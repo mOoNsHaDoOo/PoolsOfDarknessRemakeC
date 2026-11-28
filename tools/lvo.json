@@ -1,0 +1,2283 @@
+{
+ "null": {
+  "0": [
+   "AddICRVector",
+   "bit,interrupt",
+   "d0,a1"
+  ],
+  "-6": [
+   "RemICRVector",
+   "bit",
+   "d0"
+  ],
+  "-12": [
+   "AbleICR",
+   "mask",
+   "d0"
+  ],
+  "-18": [
+   "SetICR",
+   "mask",
+   "d0"
+  ]
+ },
+ "_ConsoleDevice": {
+  "-42": [
+   "CDInputHandler",
+   "events,device",
+   "A0/A1"
+  ],
+  "-48": [
+   "RawKeyConvert",
+   "events,buffer,length,keyMap",
+   "A0/A1,D1/A2"
+  ]
+ },
+ "_DiskfontBase": {
+  "-30": [
+   "OpenDiskFont",
+   "textAttr",
+   "A0"
+  ],
+  "-36": [
+   "AvailFonts",
+   "buffer,bufBytes,flags",
+   "A0,D0/D1"
+  ],
+  "-42": [
+   "NewFontContents",
+   "fontsLock,fontName",
+   "A0/A1"
+  ],
+  "-48": [
+   "DisposeFontContents",
+   "fontContentsHeader",
+   "A1"
+  ]
+ },
+ "_DOSBase": {
+  "-30": [
+   "Open",
+   "name,accessMode",
+   "D1/D2"
+  ],
+  "-36": [
+   "Close",
+   "file",
+   "D1"
+  ],
+  "-42": [
+   "Read",
+   "file,buffer,length",
+   "D1/D2/D3"
+  ],
+  "-48": [
+   "Write",
+   "file,buffer,length",
+   "D1/D2/D3"
+  ],
+  "-54": [
+   "Input",
+   "",
+   ""
+  ],
+  "-60": [
+   "Output",
+   "",
+   ""
+  ],
+  "-66": [
+   "Seek",
+   "file,position,offset",
+   "D1/D2/D3"
+  ],
+  "-72": [
+   "DeleteFile",
+   "name",
+   "D1"
+  ],
+  "-78": [
+   "Rename",
+   "oldName,newName",
+   "D1/D2"
+  ],
+  "-84": [
+   "Lock",
+   "name,type",
+   "D1/D2"
+  ],
+  "-90": [
+   "UnLock",
+   "lock",
+   "D1"
+  ],
+  "-96": [
+   "DupLock",
+   "lock",
+   "D1"
+  ],
+  "-102": [
+   "Examine",
+   "lock,fileInfoBlock",
+   "D1/D2"
+  ],
+  "-108": [
+   "ExNext",
+   "lock,fileInfoBlock",
+   "D1/D2"
+  ],
+  "-114": [
+   "Info",
+   "lock,parameterBlock",
+   "D1/D2"
+  ],
+  "-120": [
+   "CreateDir",
+   "name",
+   "D1"
+  ],
+  "-126": [
+   "CurrentDir",
+   "lock",
+   "D1"
+  ],
+  "-132": [
+   "IoErr",
+   "",
+   ""
+  ],
+  "-138": [
+   "CreateProc",
+   "name,pri,segList,stackSize",
+   "D1/D2/D3/D4"
+  ],
+  "-144": [
+   "Exit",
+   "returnCode",
+   "D1"
+  ],
+  "-150": [
+   "LoadSeg",
+   "fileName",
+   "D1"
+  ],
+  "-156": [
+   "UnLoadSeg",
+   "segment",
+   "D1"
+  ],
+  "-162": [
+   "GetPacket",
+   "wait",
+   "D1"
+  ],
+  "-168": [
+   "QueuePacket",
+   "packet",
+   "D1"
+  ],
+  "-174": [
+   "DeviceProc",
+   "name",
+   "D1"
+  ],
+  "-180": [
+   "SetComment",
+   "name,comment",
+   "D1/D2"
+  ],
+  "-186": [
+   "SetProtection",
+   "name,mask",
+   "D1/D2"
+  ],
+  "-192": [
+   "DateStamp",
+   "date",
+   "D1"
+  ],
+  "-198": [
+   "Delay",
+   "timeout",
+   "D1"
+  ],
+  "-204": [
+   "WaitForChar",
+   "file,timeout",
+   "D1/D2"
+  ],
+  "-210": [
+   "ParentDir",
+   "lock",
+   "D1"
+  ],
+  "-216": [
+   "IsInteractive",
+   "file",
+   "D1"
+  ],
+  "-222": [
+   "Execute",
+   "string,file,file",
+   "D1/D2/D3"
+  ]
+ },
+ "_SysBase": {
+  "-30": [
+   "Supervisor",
+   "",
+   ""
+  ],
+  "-36": [
+   "ExitIntr",
+   "",
+   ""
+  ],
+  "-42": [
+   "Schedule",
+   "",
+   ""
+  ],
+  "-48": [
+   "Reschedule",
+   "",
+   ""
+  ],
+  "-54": [
+   "Switch",
+   "",
+   ""
+  ],
+  "-60": [
+   "Dispatch",
+   "",
+   ""
+  ],
+  "-66": [
+   "Exception",
+   "",
+   ""
+  ],
+  "-72": [
+   "InitCode",
+   "startClass,version",
+   "D0/D1"
+  ],
+  "-78": [
+   "InitStruct",
+   "initTable,memory,size",
+   "A1/A2,D0"
+  ],
+  "-84": [
+   "MakeLibrary",
+   "funcInit,structInit,libInit,dataSize,codeSize",
+   "A0/A1/A2,D0/D1"
+  ],
+  "-90": [
+   "MakeFunctions",
+   "target,functionArray,funcDispBase",
+   "A0,A1,A2"
+  ],
+  "-96": [
+   "FindResident",
+   "name",
+   "A1"
+  ],
+  "-102": [
+   "InitResident",
+   "resident,segList",
+   "A1,D1"
+  ],
+  "-108": [
+   "Alert",
+   "alertNum,parameters",
+   "D7,A5"
+  ],
+  "-114": [
+   "Debug",
+   "",
+   ""
+  ],
+  "-120": [
+   "Disable",
+   "",
+   ""
+  ],
+  "-126": [
+   "Enable",
+   "",
+   ""
+  ],
+  "-132": [
+   "Forbid",
+   "",
+   ""
+  ],
+  "-138": [
+   "Permit",
+   "",
+   ""
+  ],
+  "-144": [
+   "SetSR",
+   "newSR,mask",
+   "D0/D1"
+  ],
+  "-150": [
+   "SuperState",
+   "",
+   ""
+  ],
+  "-156": [
+   "UserState",
+   "sysStack",
+   "D0"
+  ],
+  "-162": [
+   "SetIntVector",
+   "intNumber,interrupt",
+   "D0/A1"
+  ],
+  "-168": [
+   "AddIntServer",
+   "intNumber,interrupt",
+   "D0/A1"
+  ],
+  "-174": [
+   "RemIntServer",
+   "intNumber,interrupt",
+   "D0/A1"
+  ],
+  "-180": [
+   "Cause",
+   "interrupt",
+   "A1"
+  ],
+  "-186": [
+   "Allocate",
+   "freeList,byteSize",
+   "A0,D0"
+  ],
+  "-192": [
+   "Deallocate",
+   "freeList,memoryBlock,byteSize",
+   "A0/A1,D0"
+  ],
+  "-198": [
+   "AllocMem",
+   "byteSize,requirements",
+   "D0/D1"
+  ],
+  "-204": [
+   "AllocAbs",
+   "byteSize,location",
+   "D0/A1"
+  ],
+  "-210": [
+   "FreeMem",
+   "memoryBlock,byteSize",
+   "A1,D0"
+  ],
+  "-216": [
+   "AvailMem",
+   "requirements",
+   "D1"
+  ],
+  "-222": [
+   "AllocEntry",
+   "entry",
+   "A0"
+  ],
+  "-228": [
+   "FreeEntry",
+   "entry",
+   "A0"
+  ],
+  "-234": [
+   "Insert",
+   "list,node,pred",
+   "A0/A1/A2"
+  ],
+  "-240": [
+   "AddHead",
+   "list,node",
+   "A0/A1"
+  ],
+  "-246": [
+   "AddTail",
+   "list,node",
+   "A0/A1"
+  ],
+  "-252": [
+   "Remove",
+   "node",
+   "A1"
+  ],
+  "-258": [
+   "RemHead",
+   "list",
+   "A0"
+  ],
+  "-264": [
+   "RemTail",
+   "list",
+   "A0"
+  ],
+  "-270": [
+   "Enqueue",
+   "list,node",
+   "A0/A1"
+  ],
+  "-276": [
+   "FindName",
+   "list,name",
+   "A0/A1"
+  ],
+  "-282": [
+   "AddTask",
+   "task,initPC,finalPC",
+   "A1/A2/A3"
+  ],
+  "-288": [
+   "RemTask",
+   "task",
+   "A1"
+  ],
+  "-294": [
+   "FindTask",
+   "name",
+   "A1"
+  ],
+  "-300": [
+   "SetTaskPri",
+   "task,priority",
+   "A1,D0"
+  ],
+  "-306": [
+   "SetSignal",
+   "newSignals,signalSet",
+   "D0/D1"
+  ],
+  "-312": [
+   "SetExcept",
+   "newSignals,signalSet",
+   "D0/D1"
+  ],
+  "-318": [
+   "Wait",
+   "signalSet",
+   "D0"
+  ],
+  "-324": [
+   "Signal",
+   "task,signalSet",
+   "A1,D0"
+  ],
+  "-330": [
+   "AllocSignal",
+   "signalNum",
+   "D0"
+  ],
+  "-336": [
+   "FreeSignal",
+   "signalNum",
+   "D0"
+  ],
+  "-342": [
+   "AllocTrap",
+   "trapNum",
+   "D0"
+  ],
+  "-348": [
+   "FreeTrap",
+   "trapNum",
+   "D0"
+  ],
+  "-354": [
+   "AddPort",
+   "port",
+   "A1"
+  ],
+  "-360": [
+   "RemPort",
+   "port",
+   "A1"
+  ],
+  "-366": [
+   "PutMsg",
+   "port,message",
+   "A0/A1"
+  ],
+  "-372": [
+   "GetMsg",
+   "port",
+   "A0"
+  ],
+  "-378": [
+   "ReplyMsg",
+   "message",
+   "A1"
+  ],
+  "-384": [
+   "WaitPort",
+   "port",
+   "A0"
+  ],
+  "-390": [
+   "FindPort",
+   "name",
+   "A1"
+  ],
+  "-396": [
+   "AddLibrary",
+   "library",
+   "A1"
+  ],
+  "-402": [
+   "RemLibrary",
+   "library",
+   "A1"
+  ],
+  "-408": [
+   "OldOpenLibrary",
+   "libName",
+   "A1"
+  ],
+  "-414": [
+   "CloseLibrary",
+   "library",
+   "A1"
+  ],
+  "-420": [
+   "SetFunction",
+   "library,funcOffset,funcEntry",
+   "A1,A0,D0"
+  ],
+  "-426": [
+   "SumLibrary",
+   "library",
+   "A1"
+  ],
+  "-432": [
+   "AddDevice",
+   "device",
+   "A1"
+  ],
+  "-438": [
+   "RemDevice",
+   "device",
+   "A1"
+  ],
+  "-444": [
+   "OpenDevice",
+   "devName,unit,ioRequest,flags",
+   "A0,D0/A1,D1"
+  ],
+  "-450": [
+   "CloseDevice",
+   "ioRequest",
+   "A1"
+  ],
+  "-456": [
+   "DoIO",
+   "ioRequest",
+   "A1"
+  ],
+  "-462": [
+   "SendIO",
+   "ioRequest",
+   "A1"
+  ],
+  "-468": [
+   "CheckIO",
+   "ioRequest",
+   "A1"
+  ],
+  "-474": [
+   "WaitIO",
+   "ioRequest",
+   "A1"
+  ],
+  "-480": [
+   "AbortIO",
+   "ioRequest",
+   "A1"
+  ],
+  "-486": [
+   "AddResource",
+   "resource",
+   "A1"
+  ],
+  "-492": [
+   "RemResource",
+   "resource",
+   "A1"
+  ],
+  "-498": [
+   "OpenResource",
+   "resName,version",
+   "A1,D0"
+  ],
+  "-504": [
+   "RawIOInit",
+   "",
+   ""
+  ],
+  "-510": [
+   "RawMayGetChar",
+   "",
+   ""
+  ],
+  "-516": [
+   "RawPutChar",
+   "char",
+   "d0"
+  ],
+  "-522": [
+   "RawDoFmt",
+   "",
+   "A0/A1/A2/A3"
+  ],
+  "-528": [
+   "GetCC",
+   "",
+   ""
+  ],
+  "-534": [
+   "TypeOfMem",
+   "address",
+   "A1"
+  ],
+  "-540": [
+   "Procure",
+   "semaport,bidMsg",
+   "A0/A1"
+  ],
+  "-546": [
+   "Vacate",
+   "semaport",
+   "A0"
+  ],
+  "-552": [
+   "OpenLibrary",
+   "libName,version",
+   "A1,D0"
+  ],
+  "-558": [
+   "InitSemaphore",
+   "sigSem",
+   "A0"
+  ],
+  "-564": [
+   "ObtainSemaphore",
+   "sigSem",
+   "A0"
+  ],
+  "-570": [
+   "ReleaseSemaphore",
+   "sigSem",
+   "A0"
+  ],
+  "-576": [
+   "AttemptSemaphore",
+   "sigSem",
+   "A0"
+  ],
+  "-582": [
+   "ObtainSemaphoreList",
+   "sigSem",
+   "A0"
+  ],
+  "-588": [
+   "ReleaseSemaphoreList",
+   "sigSem",
+   "A0"
+  ],
+  "-594": [
+   "FindSemaphore",
+   "sigSem",
+   "A1"
+  ],
+  "-600": [
+   "AddSemaphore",
+   "sigSem",
+   "A1"
+  ],
+  "-606": [
+   "RemSemaphore",
+   "sigSem",
+   "A1"
+  ],
+  "-612": [
+   "SumKickData",
+   "",
+   ""
+  ],
+  "-618": [
+   "AddMemList",
+   "size,attributes,pri,base,name",
+   "D0/D1/D2/A0/A1"
+  ],
+  "-624": [
+   "CopyMem",
+   "source,dest,size",
+   "A0/A1,D0"
+  ],
+  "-630": [
+   "CopyMemQuick",
+   "source,dest,size",
+   "A0/A1,D0"
+  ]
+ },
+ "_ExpansionBase": {
+  "-30": [
+   "AddConfigDev",
+   "configDev",
+   "A0"
+  ],
+  "-36": [
+   "expansionUnused",
+   "",
+   ""
+  ],
+  "-42": [
+   "AllocBoardMem",
+   "slotSpec",
+   "D0"
+  ],
+  "-48": [
+   "AllocConfigDev",
+   "",
+   ""
+  ],
+  "-54": [
+   "AllocExpansionMem",
+   "numSlots,SlotAlign,SlotOffset",
+   "D0/D1/D2"
+  ],
+  "-60": [
+   "ConfigBoard",
+   "board,configDev",
+   "A0/A1"
+  ],
+  "-66": [
+   "ConfigChain",
+   "baseAddr",
+   "A0"
+  ],
+  "-72": [
+   "FindConfigDev",
+   "oldConfigDev,manufacturer,product",
+   "A0,D0/D1"
+  ],
+  "-78": [
+   "FreeBoardMem",
+   "startSlot,slotSpec",
+   "D0/D1"
+  ],
+  "-84": [
+   "FreeConfigDev",
+   "configDev",
+   "A0"
+  ],
+  "-90": [
+   "FreeExpansionMem",
+   "startSlot,numSlots",
+   "D0/D1"
+  ],
+  "-96": [
+   "ReadExpansionByte",
+   "board,offset",
+   "A0,D0"
+  ],
+  "-102": [
+   "ReadExpansionRom",
+   "board,configDev",
+   "A0/A1"
+  ],
+  "-108": [
+   "RemConfigDev",
+   "configDev",
+   "A0"
+  ],
+  "-114": [
+   "WriteExpansionByte",
+   "board,offset,byte",
+   "A0,D0/D1"
+  ],
+  "-120": [
+   "ObtainConfigBinding",
+   "",
+   ""
+  ],
+  "-126": [
+   "ReleaseConfigBinding",
+   "",
+   ""
+  ],
+  "-132": [
+   "SetCurrentBinding",
+   "currentBinding,bindingSize",
+   "A0,D0"
+  ],
+  "-138": [
+   "GetCurrentBinding",
+   "currentBinding,bindingSize",
+   "A0,D0"
+  ],
+  "-144": [
+   "MakeDosNode",
+   "parmPacket",
+   "A0"
+  ],
+  "-150": [
+   "AddDosNode",
+   "bootPri,flags,dosNode",
+   "D0/D1/A0"
+  ]
+ },
+ "_GfxBase": {
+  "-30": [
+   "BltBitMap",
+   "srcBitMap,srcX,srcY,destBitMap,destX,destY,sizeX,sizeY,minterm,mask,tempA",
+   "A0,D0/D1,A1,D2/D3/D4/D5/D6/D7/A2"
+  ],
+  "-36": [
+   "BltTemplate",
+   "source,srcX,srcMod,destRastPort,destX,destY,sizeX,sizeY",
+   "A0,D0/D1/A1,D2/D3/D4/D5"
+  ],
+  "-42": [
+   "ClearEOL",
+   "rastPort",
+   "A1"
+  ],
+  "-48": [
+   "ClearScreen",
+   "rastPort",
+   "A1"
+  ],
+  "-54": [
+   "TextLength",
+   "RastPort,string,count",
+   "A1,A0,D0"
+  ],
+  "-60": [
+   "Text",
+   "RastPort,string,count",
+   "A1,A0,D0"
+  ],
+  "-66": [
+   "SetFont",
+   "RastPortID,textFont",
+   "A1,A0"
+  ],
+  "-72": [
+   "OpenFont",
+   "textAttr",
+   "A0"
+  ],
+  "-78": [
+   "CloseFont",
+   "textFont",
+   "A1"
+  ],
+  "-84": [
+   "AskSoftStyle",
+   "rastPort",
+   "A1"
+  ],
+  "-90": [
+   "SetSoftStyle",
+   "rastPort,style,enable",
+   "A1,D0/D1"
+  ],
+  "-96": [
+   "AddBob",
+   "bob,rastPort",
+   "A0,A1"
+  ],
+  "-102": [
+   "AddVSprite",
+   "vSprite,rastPort",
+   "A0/A1"
+  ],
+  "-108": [
+   "DoCollision",
+   "rasPort",
+   "A1"
+  ],
+  "-114": [
+   "DrawGList",
+   "rastPort,viewPort",
+   "A1,A0"
+  ],
+  "-120": [
+   "InitGels",
+   "dummyHead,dummyTail,GelsInfo",
+   "A0/A1/A2"
+  ],
+  "-126": [
+   "InitMasks",
+   "vSprite",
+   "A0"
+  ],
+  "-132": [
+   "RemIBob",
+   "bob,rastPort,viewPort",
+   "A0/A1/A2"
+  ],
+  "-138": [
+   "RemVSprite",
+   "vSprite",
+   "A0"
+  ],
+  "-144": [
+   "SetCollision",
+   "type,routine,gelsInfo",
+   "D0/A0/A1"
+  ],
+  "-150": [
+   "SortGList",
+   "rastPort",
+   "A1"
+  ],
+  "-156": [
+   "AddAnimOb",
+   "obj,animationKey,rastPort",
+   "A0/A1/A2"
+  ],
+  "-162": [
+   "Animate",
+   "animationKey,rastPort",
+   "A0/A1"
+  ],
+  "-168": [
+   "GetGBuffers",
+   "animationObj,rastPort,doubleBuffer",
+   "A0/A1,D0"
+  ],
+  "-174": [
+   "InitGMasks",
+   "animationObj",
+   "A0"
+  ],
+  "-180": [
+   "DrawEllipse",
+   "rastPort,cx,cy,a,b",
+   "A1,D0/D1/D2/D3"
+  ],
+  "-186": [
+   "AreaEllipse",
+   "rastPort,cx,cy,a,b",
+   "A1,D0/D1/D2/D3"
+  ],
+  "-192": [
+   "LoadRGB4",
+   "viewPort,colors,count",
+   "A0/A1,D0"
+  ],
+  "-198": [
+   "InitRastPort",
+   "rastPort",
+   "A1"
+  ],
+  "-204": [
+   "InitVPort",
+   "viewPort",
+   "A0"
+  ],
+  "-210": [
+   "MrgCop",
+   "view",
+   "A1"
+  ],
+  "-216": [
+   "MakeVPort",
+   "view,viewPort",
+   "A0/A1"
+  ],
+  "-222": [
+   "LoadView",
+   "view",
+   "A1"
+  ],
+  "-228": [
+   "WaitBlit",
+   "",
+   ""
+  ],
+  "-234": [
+   "SetRast",
+   "rastPort,color",
+   "A1,D0"
+  ],
+  "-240": [
+   "Move",
+   "rastPort,x,y",
+   "A1,D0/D1"
+  ],
+  "-246": [
+   "Draw",
+   "rastPort,x,y",
+   "A1,D0/D1"
+  ],
+  "-252": [
+   "AreaMove",
+   "rastPort,x,y",
+   "A1,D0/D1"
+  ],
+  "-258": [
+   "AreaDraw",
+   "rastPort,x,y",
+   "A1,D0/D1"
+  ],
+  "-264": [
+   "AreaEnd",
+   "rastPort",
+   "A1"
+  ],
+  "-270": [
+   "WaitTOF",
+   "",
+   ""
+  ],
+  "-276": [
+   "QBlit",
+   "blit",
+   "A1"
+  ],
+  "-282": [
+   "InitArea",
+   "areaInfo,vectorTable,vectorTableSize",
+   "A0/A1,D0"
+  ],
+  "-288": [
+   "SetRGB4",
+   "viewPort,index,r,g,b",
+   "A0,D0/D1/D2/D3"
+  ],
+  "-294": [
+   "QBSBlit",
+   "blit",
+   "A1"
+  ],
+  "-300": [
+   "BltClear",
+   "memory,size,flags",
+   "A1,D0/D1"
+  ],
+  "-306": [
+   "RectFill",
+   "rastPort,xl,yl,xu,yu",
+   "A1,D0/D1/D2/D3"
+  ],
+  "-312": [
+   "BltPattern",
+   "rastPort,ras,xl,yl,maxX,maxY,fillBytes",
+   "a1,a0,D0/D1/D2/D3/D4"
+  ],
+  "-318": [
+   "ReadPixel",
+   "rastPort,x,y",
+   "A1,D0/D1"
+  ],
+  "-324": [
+   "WritePixel",
+   "rastPort,x,y",
+   "A1,D0/D1"
+  ],
+  "-330": [
+   "Flood",
+   "rastPort,mode,x,y",
+   "A1,D2,D0/D1"
+  ],
+  "-336": [
+   "PolyDraw",
+   "rastPort,count,polyTable",
+   "A1,D0,A0"
+  ],
+  "-342": [
+   "SetAPen",
+   "rastPort,pen",
+   "A1,D0"
+  ],
+  "-348": [
+   "SetBPen",
+   "rastPort,pen",
+   "A1,D0"
+  ],
+  "-354": [
+   "SetDrMd",
+   "rastPort,drawMode",
+   "A1,D0"
+  ],
+  "-360": [
+   "InitView",
+   "view",
+   "A1"
+  ],
+  "-366": [
+   "CBump",
+   "copperList",
+   "A1"
+  ],
+  "-372": [
+   "CMove",
+   "copperList,destination,data",
+   "A1,D0/D1"
+  ],
+  "-378": [
+   "CWait",
+   "copperList,x,y",
+   "A1,D0/D1"
+  ],
+  "-384": [
+   "VBeamPos",
+   "",
+   ""
+  ],
+  "-390": [
+   "InitBitMap",
+   "bitMap,depth,width,height",
+   "A0,D0/D1/D2"
+  ],
+  "-396": [
+   "ScrollRaster",
+   "rastPort,dX,dY,minx,miny,maxx,maxy",
+   "A1,D0/D1/D2/D3/D4/D5"
+  ],
+  "-402": [
+   "WaitBOVP",
+   "viewport",
+   "a0"
+  ],
+  "-408": [
+   "GetSprite",
+   "simplesprite,num",
+   "a0,d0"
+  ],
+  "-414": [
+   "FreeSprite",
+   "num",
+   "d0"
+  ],
+  "-420": [
+   "ChangeSprite",
+   "vp,simplesprite,data",
+   "a0/a1/a2"
+  ],
+  "-426": [
+   "MoveSprite",
+   "viewport,simplesprite,x,y",
+   "a0/a1,d0/d1"
+  ],
+  "-432": [
+   "LockLayerRom",
+   "layer",
+   "a5"
+  ],
+  "-438": [
+   "UnlockLayerRom",
+   "layer",
+   "a5"
+  ],
+  "-444": [
+   "SyncSBitMap",
+   "l",
+   "a0"
+  ],
+  "-450": [
+   "CopySBitMap",
+   "l",
+   "a0"
+  ],
+  "-456": [
+   "OwnBlitter",
+   "",
+   ""
+  ],
+  "-462": [
+   "DisownBlitter",
+   "",
+   ""
+  ],
+  "-468": [
+   "InitTmpRas",
+   "tmpras,buff,size",
+   "a0/a1,d0"
+  ],
+  "-474": [
+   "AskFont",
+   "rastPort,textAttr",
+   "A1,A0"
+  ],
+  "-480": [
+   "AddFont",
+   "textFont",
+   "A1"
+  ],
+  "-486": [
+   "RemFont",
+   "textFont",
+   "A1"
+  ],
+  "-492": [
+   "AllocRaster",
+   "width,height",
+   "D0/D1"
+  ],
+  "-498": [
+   "FreeRaster",
+   "planeptr,width,height",
+   "A0,D0/D1"
+  ],
+  "-504": [
+   "AndRectRegion",
+   "rgn,rect",
+   "A0/A1"
+  ],
+  "-510": [
+   "OrRectRegion",
+   "rgn,rect",
+   "A0/A1"
+  ],
+  "-516": [
+   "NewRegion",
+   "",
+   ""
+  ],
+  "-522": [
+   "ClearRectRegion",
+   "rgn",
+   "A0/A1"
+  ],
+  "-528": [
+   "ClearRegion",
+   "rgn",
+   "A0"
+  ],
+  "-534": [
+   "DisposeRegion",
+   "rgn",
+   "A0"
+  ],
+  "-540": [
+   "FreeVPortCopLists",
+   "viewport",
+   "a0"
+  ],
+  "-546": [
+   "FreeCopList",
+   "coplist",
+   "a0"
+  ],
+  "-552": [
+   "ClipBlit",
+   "srcrp,srcX,srcY,destrp,destX,destY,sizeX,sizeY,minterm",
+   "A0,D0/D1,A1,D2/D3/D4/D5/D6"
+  ],
+  "-558": [
+   "XorRectRegion",
+   "rgn,rect",
+   "a0/a1"
+  ],
+  "-564": [
+   "FreeCprList",
+   "cprlist",
+   "a0"
+  ],
+  "-570": [
+   "GetColorMap",
+   "entries",
+   "d0"
+  ],
+  "-576": [
+   "FreeColorMap",
+   "colormap",
+   "a0"
+  ],
+  "-582": [
+   "GetRGB4",
+   "colormap,entry",
+   "a0,d0"
+  ],
+  "-588": [
+   "ScrollVPort",
+   "vp",
+   "a0"
+  ],
+  "-594": [
+   "UCopperListInit",
+   "copperlist,num",
+   "a0,d0"
+  ],
+  "-600": [
+   "FreeGBuffers",
+   "animationObj,rastPort,doubleBuffer",
+   "A0/A1,D0"
+  ],
+  "-606": [
+   "BltBitMapRastPort",
+   "srcbm,srcx,srcy,destrp,destX,destY,sizeX,sizeY,minterm",
+   "A0,D0/D1,A1,D2/D3/D4/D5/D6"
+  ],
+  "-612": [
+   "OrRegionRegion",
+   "src,dst",
+   "a0/a1"
+  ],
+  "-618": [
+   "XorRegionRegion",
+   "src,dst",
+   "a0/a1"
+  ],
+  "-624": [
+   "AndRegionRegion",
+   "src,dst",
+   "a0/a1"
+  ],
+  "-630": [
+   "SetRGB4CM",
+   "cm,i,r,g,b",
+   "a0,d0/d1/d2/d3"
+  ],
+  "-636": [
+   "BltMaskBitMapRastPort",
+   "srcbm,srcx,srcy,destrp,destX,destY,sizeX,sizeY,minterm,bltmask",
+   "A0,D0/D1,A1,D2/D3/D4/D5/D6,A2"
+  ],
+  "-642": [
+   "GraphicsReserved1",
+   "",
+   ""
+  ],
+  "-648": [
+   "GraphicsReserved2",
+   "",
+   ""
+  ],
+  "-654": [
+   "AttemptLockLayerRom",
+   "layer",
+   "a5"
+  ]
+ },
+ "_IconBase": {
+  "-30": [
+   "GetWBObject",
+   "name",
+   "A0"
+  ],
+  "-36": [
+   "PutWBObject",
+   "name,object",
+   "A0/A1"
+  ],
+  "-42": [
+   "GetIcon",
+   "name,icon,freelist",
+   "A0/A1/A2"
+  ],
+  "-48": [
+   "PutIcon",
+   "name,icon",
+   "A0/A1"
+  ],
+  "-54": [
+   "FreeFreeList",
+   "freelist",
+   "A0"
+  ],
+  "-60": [
+   "FreeWBObject",
+   "WBObject",
+   "A0"
+  ],
+  "-66": [
+   "AllocWBObject",
+   "",
+   ""
+  ],
+  "-72": [
+   "AddFreeList",
+   "freelist,mem,size",
+   "A0/A1/A2"
+  ],
+  "-78": [
+   "GetDiskObject",
+   "name",
+   "A0"
+  ],
+  "-84": [
+   "PutDiskObject",
+   "name,diskobj",
+   "A0,A1"
+  ],
+  "-90": [
+   "FreeDiskObject",
+   "diskobj",
+   "A0"
+  ],
+  "-96": [
+   "FindToolType",
+   "toolTypeArray,typeName",
+   "A0/A1"
+  ],
+  "-102": [
+   "MatchToolValue",
+   "typeString,value",
+   "A0/A1"
+  ],
+  "-108": [
+   "BumpRevision",
+   "newname,oldname",
+   "A0/A1"
+  ]
+ },
+ "_IntuitionBase": {
+  "-30": [
+   "OpenIntuition",
+   "",
+   ""
+  ],
+  "-36": [
+   "Intuition",
+   "ievent",
+   "A0"
+  ],
+  "-42": [
+   "AddGadget",
+   "AddPtr,Gadget,Position",
+   "A0/A1,D0"
+  ],
+  "-48": [
+   "ClearDMRequest",
+   "Window",
+   "A0"
+  ],
+  "-54": [
+   "ClearMenuStrip",
+   "Window",
+   "A0"
+  ],
+  "-60": [
+   "ClearPointer",
+   "Window",
+   "A0"
+  ],
+  "-66": [
+   "CloseScreen",
+   "Screen",
+   "A0"
+  ],
+  "-72": [
+   "CloseWindow",
+   "Window",
+   "A0"
+  ],
+  "-78": [
+   "CloseWorkBench",
+   "",
+   ""
+  ],
+  "-84": [
+   "CurrentTime",
+   "Seconds,Micros",
+   "A0/A1"
+  ],
+  "-90": [
+   "DisplayAlert",
+   "AlertNumber,String,Height",
+   "D0/A0,D1"
+  ],
+  "-96": [
+   "DisplayBeep",
+   "Screen",
+   "A0"
+  ],
+  "-102": [
+   "DoubleClick",
+   "sseconds,smicros,cseconds,cmicros",
+   "D0/D1/D2/D3"
+  ],
+  "-108": [
+   "DrawBorder",
+   "RPort,Border,LeftOffset,TopOffset",
+   "A0/A1,D0/D1"
+  ],
+  "-114": [
+   "DrawImage",
+   "RPort,Image,LeftOffset,TopOffset",
+   "A0/A1,D0/D1"
+  ],
+  "-120": [
+   "EndRequest",
+   "requester,window",
+   "A0/A1"
+  ],
+  "-126": [
+   "GetDefPrefs",
+   "preferences,size",
+   "A0,D0"
+  ],
+  "-132": [
+   "GetPrefs",
+   "preferences,size",
+   "A0,D0"
+  ],
+  "-138": [
+   "InitRequester",
+   "req",
+   "A0"
+  ],
+  "-144": [
+   "ItemAddress",
+   "MenuStrip,MenuNumber",
+   "A0,D0"
+  ],
+  "-150": [
+   "ModifyIDCMP",
+   "Window,Flags",
+   "A0,D0"
+  ],
+  "-156": [
+   "ModifyProp",
+   "Gadget,Ptr,Req,Flags,HPos,VPos,HBody,VBody",
+   "A0/A1/A2,D0/D1/D2/D3/D4"
+  ],
+  "-162": [
+   "MoveScreen",
+   "Screen,dx,dy",
+   "A0,D0/D1"
+  ],
+  "-168": [
+   "MoveWindow",
+   "window,dx,dy",
+   "A0,D0/D1"
+  ],
+  "-174": [
+   "OffGadget",
+   "Gadget,Ptr,Req",
+   "A0/A1/A2"
+  ],
+  "-180": [
+   "OffMenu",
+   "Window,MenuNumber",
+   "A0,D0"
+  ],
+  "-186": [
+   "OnGadget",
+   "Gadget,Ptr,Req",
+   "A0/A1/A2"
+  ],
+  "-192": [
+   "OnMenu",
+   "Window,MenuNumber",
+   "A0,D0"
+  ],
+  "-198": [
+   "OpenScreen",
+   "OSargs",
+   "A0"
+  ],
+  "-204": [
+   "OpenWindow",
+   "OWargs",
+   "A0"
+  ],
+  "-210": [
+   "OpenWorkBench",
+   "",
+   ""
+  ],
+  "-216": [
+   "PrintIText",
+   "rp,itext,left,top",
+   "A0/A1,D0/D1"
+  ],
+  "-222": [
+   "RefreshGadgets",
+   "Gadgets,Ptr,Req",
+   "A0/A1/A2"
+  ],
+  "-228": [
+   "RemoveGadget",
+   "RemPtr,Gadget",
+   "A0/A1"
+  ],
+  "-234": [
+   "ReportMouse",
+   "Boolean,Window",
+   "D0/A0"
+  ],
+  "-240": [
+   "Request",
+   "Requester,Window",
+   "A0/A1"
+  ],
+  "-246": [
+   "ScreenToBack",
+   "Screen",
+   "A0"
+  ],
+  "-252": [
+   "ScreenToFront",
+   "Screen",
+   "A0"
+  ],
+  "-258": [
+   "SetDMRequest",
+   "Window,req",
+   "A0/A1"
+  ],
+  "-264": [
+   "SetMenuStrip",
+   "Window,Menu",
+   "A0/A1"
+  ],
+  "-270": [
+   "SetPointer",
+   "Window,Pointer,Height,Width,Xoffset,Yoffset",
+   "A0/A1,D0/D1/D2/D3"
+  ],
+  "-276": [
+   "SetWindowTitles",
+   "window,windowtitle,screentitle",
+   "A0/A1/A2"
+  ],
+  "-282": [
+   "ShowTitle",
+   "Screen,ShowIt",
+   "A0,D0"
+  ],
+  "-288": [
+   "SizeWindow",
+   "window,dx,dy",
+   "A0,D0/D1"
+  ],
+  "-294": [
+   "ViewAddress",
+   "",
+   ""
+  ],
+  "-300": [
+   "ViewPortAddress",
+   "window",
+   "A0"
+  ],
+  "-306": [
+   "WindowToBack",
+   "window",
+   "A0"
+  ],
+  "-312": [
+   "WindowToFront",
+   "window",
+   "A0"
+  ],
+  "-318": [
+   "WindowLimits",
+   "window,minwidth,minheight,maxwidth,maxheight",
+   "A0,D0/D1/D2/D3"
+  ],
+  "-324": [
+   "SetPrefs",
+   "preferences,size,flag",
+   "A0,D0/D1"
+  ],
+  "-330": [
+   "IntuiTextLength",
+   "itext",
+   "A0"
+  ],
+  "-336": [
+   "WBenchToBack",
+   "",
+   ""
+  ],
+  "-342": [
+   "WBenchToFront",
+   "",
+   ""
+  ],
+  "-348": [
+   "AutoRequest",
+   "Window,Body,PText,NText,PFlag,NFlag,W,H",
+   "A0,A1,A2,A3,D0,D1,D2,D3"
+  ],
+  "-354": [
+   "BeginRefresh",
+   "Window",
+   "A0"
+  ],
+  "-360": [
+   "BuildSysRequest",
+   "Window,Body,PosText,NegText,Flags,W,H",
+   "A0,A1,A2,A3,D0,D1,D2"
+  ],
+  "-366": [
+   "EndRefresh",
+   "Window,Complete",
+   "A0,D0"
+  ],
+  "-372": [
+   "FreeSysRequest",
+   "Window",
+   "A0"
+  ],
+  "-378": [
+   "MakeScreen",
+   "Screen",
+   "A0"
+  ],
+  "-384": [
+   "RemakeDisplay",
+   "",
+   ""
+  ],
+  "-390": [
+   "RethinkDisplay",
+   "",
+   ""
+  ],
+  "-396": [
+   "AllocRemember",
+   "RememberKey,Size,Flags",
+   "A0,D0,D1"
+  ],
+  "-402": [
+   "AlohaWorkbench",
+   "wbport",
+   "A0"
+  ],
+  "-408": [
+   "FreeRemember",
+   "RememberKey,ReallyForget",
+   "A0,D0"
+  ],
+  "-414": [
+   "LockIBase",
+   "dontknow",
+   "D0"
+  ],
+  "-420": [
+   "UnlockIBase",
+   "IBLock",
+   "A0"
+  ],
+  "-426": [
+   "GetScreenData",
+   "buffer,size,type,screen",
+   "A0,D0,D1,A1"
+  ],
+  "-432": [
+   "RefreshGList",
+   "Gadgets,Ptr,Req,NumGad",
+   "A0/A1/A2,D0"
+  ],
+  "-438": [
+   "AddGList",
+   "AddPtr,Gadget,Position,NumGad,Requester",
+   "A0/A1,D0/D1/A2"
+  ],
+  "-444": [
+   "RemoveGList",
+   "RemPtr,Gadget,NumGad",
+   "A0/A1,D0"
+  ],
+  "-450": [
+   "ActivateWindow",
+   "Window",
+   "A0"
+  ],
+  "-456": [
+   "RefreshWindowFrame",
+   "Window",
+   "A0"
+  ],
+  "-462": [
+   "ActivateGadget",
+   "Gadgets,Window,Req",
+   "A0/A1/A2"
+  ],
+  "-468": [
+   "NewModifyProp",
+   "Gadget,Ptr,Req,Flags,HPos,VPos,HBody,VBody,NumGad",
+   "A0/A1/A2,D0/D1/D2/D3/D4/D5"
+  ]
+ },
+ "_LayersBase": {
+  "-30": [
+   "InitLayers",
+   "li",
+   "A0"
+  ],
+  "-36": [
+   "CreateUpfrontLayer",
+   "li,bm,x0,y0,x1,y1,flags,bm2",
+   "A0/A1,D0/D1/D2/D3/D4,A2"
+  ],
+  "-42": [
+   "CreateBehindLayer",
+   "li,bm,x0,y0,x1,y1,flags,bm2",
+   "A0/A1,D0/D1/D2/D3/D4,A2"
+  ],
+  "-48": [
+   "UpfrontLayer",
+   "li,layer",
+   "A0/A1"
+  ],
+  "-54": [
+   "BehindLayer",
+   "li,layer",
+   "A0/A1"
+  ],
+  "-60": [
+   "MoveLayer",
+   "li,layer,dx,dy",
+   "A0/A1,D0/D1"
+  ],
+  "-66": [
+   "SizeLayer",
+   "li,layer,dx,dy",
+   "A0/A1,D0/D1"
+  ],
+  "-72": [
+   "ScrollLayer",
+   "li,layer,dx,dy",
+   "A0/A1,D0/D1"
+  ],
+  "-78": [
+   "BeginUpdate",
+   "layer",
+   "A0"
+  ],
+  "-84": [
+   "EndUpdate",
+   "layer,flag",
+   "A0,d0"
+  ],
+  "-90": [
+   "DeleteLayer",
+   "li,layer",
+   "A0/A1"
+  ],
+  "-96": [
+   "LockLayer",
+   "li,layer",
+   "A0/A1"
+  ],
+  "-102": [
+   "UnlockLayer",
+   "layer",
+   "A0"
+  ],
+  "-108": [
+   "LockLayers",
+   "li",
+   "A0"
+  ],
+  "-114": [
+   "UnlockLayers",
+   "li",
+   "A0"
+  ],
+  "-120": [
+   "LockLayerInfo",
+   "li",
+   "A0"
+  ],
+  "-126": [
+   "SwapBitsRastPortClipRect",
+   "rp,cr",
+   "A0/A1"
+  ],
+  "-132": [
+   "WhichLayer",
+   "li,x,y",
+   "a0,d0/d1"
+  ],
+  "-138": [
+   "UnlockLayerInfo",
+   "li",
+   "A0"
+  ],
+  "-144": [
+   "NewLayerInfo",
+   "",
+   ""
+  ],
+  "-150": [
+   "DisposeLayerInfo",
+   "li",
+   "a0"
+  ],
+  "-156": [
+   "FattenLayerInfo",
+   "li",
+   "a0"
+  ],
+  "-162": [
+   "ThinLayerInfo",
+   "li",
+   "a0"
+  ],
+  "-168": [
+   "MoveLayerInFrontOf",
+   "layer_to_move,layer_to_be_infront_of",
+   "a0/a1"
+  ],
+  "-174": [
+   "InstallClipRegion",
+   "layer,region",
+   "a0/a1"
+  ]
+ },
+ "_MathBase": {
+  "-30": [
+   "SPFix",
+   "float",
+   "D0"
+  ],
+  "-36": [
+   "SPFlt",
+   "integer",
+   "D0"
+  ],
+  "-42": [
+   "SPCmp",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-48": [
+   "SPTst",
+   "float",
+   "D1"
+  ],
+  "-54": [
+   "SPAbs",
+   "float",
+   "D0"
+  ],
+  "-60": [
+   "SPNeg",
+   "float",
+   "D0"
+  ],
+  "-66": [
+   "SPAdd",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-72": [
+   "SPSub",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-78": [
+   "SPMul",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-84": [
+   "SPDiv",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-90": [
+   "SPFloor",
+   "float",
+   "D0"
+  ],
+  "-96": [
+   "SPCeil",
+   "float",
+   "D0"
+  ]
+ },
+ "_MathIeeeDoubBasBase": {
+  "-30": [
+   "IEEEDPFix",
+   "double",
+   "D0/D1"
+  ],
+  "-36": [
+   "IEEEDPFlt",
+   "integer",
+   "D0"
+  ],
+  "-42": [
+   "IEEEDPCmp",
+   "double,double",
+   "D0/D1/D2/D3"
+  ],
+  "-48": [
+   "IEEEDPTst",
+   "double",
+   "D0/D1"
+  ],
+  "-54": [
+   "IEEEDPAbs",
+   "double",
+   "D0/D1"
+  ],
+  "-60": [
+   "IEEEDPNeg",
+   "double",
+   "D0/D1"
+  ],
+  "-66": [
+   "IEEEDPAdd",
+   "double,double",
+   "D0/D1/D2/D3"
+  ],
+  "-72": [
+   "IEEEDPSub",
+   "double,double",
+   "D0/D1/D2/D3"
+  ],
+  "-78": [
+   "IEEEDPMul",
+   "double,double",
+   "D0/D1/D2/D3"
+  ],
+  "-84": [
+   "IEEEDPDiv",
+   "double,double",
+   "D0/D1/D2/D3"
+  ],
+  "-90": [
+   "IEEEDPFloor",
+   "double",
+   "D0/D1"
+  ],
+  "-96": [
+   "IEEEDPCeil",
+   "double",
+   "D0/D1"
+  ]
+ },
+ "_MathIeeeDoubTransBase": {
+  "-30": [
+   "IEEEDPAtan",
+   "double",
+   "D0/D1"
+  ],
+  "-36": [
+   "IEEEDPSin",
+   "double",
+   "D0/D1"
+  ],
+  "-42": [
+   "IEEEDPCos",
+   "double",
+   "D0/D1"
+  ],
+  "-48": [
+   "IEEEDPTan",
+   "double",
+   "D0/D1"
+  ],
+  "-54": [
+   "IEEEDPSincos",
+   "double,pf2",
+   "A0,D0/D1"
+  ],
+  "-60": [
+   "IEEEDPSinh",
+   "double",
+   "D0/D1"
+  ],
+  "-66": [
+   "IEEEDPCosh",
+   "double",
+   "D0/D1"
+  ],
+  "-72": [
+   "IEEEDPTanh",
+   "double",
+   "D0/D1"
+  ],
+  "-78": [
+   "IEEEDPExp",
+   "double",
+   "D0/D1"
+  ],
+  "-84": [
+   "IEEEDPLog",
+   "double",
+   "D0/D1"
+  ],
+  "-90": [
+   "IEEEDPPow",
+   "exp,arg",
+   "D2/D3,D0/D1"
+  ],
+  "-96": [
+   "IEEEDPSqrt",
+   "double",
+   "D0/D1"
+  ],
+  "-102": [
+   "IEEEDPTieee",
+   "double",
+   "D0/D1"
+  ],
+  "-108": [
+   "IEEEDPFieee",
+   "single",
+   "D0"
+  ],
+  "-114": [
+   "IEEEDPAsin",
+   "double",
+   "D0/D1"
+  ],
+  "-120": [
+   "IEEEDPAcos",
+   "double",
+   "D0/D1"
+  ],
+  "-126": [
+   "IEEEDPLog10",
+   "double",
+   "D0/D1"
+  ]
+ },
+ "_MathTransBase": {
+  "-30": [
+   "SPAtan",
+   "float",
+   "D0"
+  ],
+  "-36": [
+   "SPSin",
+   "float",
+   "D0"
+  ],
+  "-42": [
+   "SPCos",
+   "float",
+   "D0"
+  ],
+  "-48": [
+   "SPTan",
+   "float",
+   "D0"
+  ],
+  "-54": [
+   "SPSincos",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-60": [
+   "SPSinh",
+   "float",
+   "D0"
+  ],
+  "-66": [
+   "SPCosh",
+   "float",
+   "D0"
+  ],
+  "-72": [
+   "SPTanh",
+   "float",
+   "D0"
+  ],
+  "-78": [
+   "SPExp",
+   "float",
+   "D0"
+  ],
+  "-84": [
+   "SPLog",
+   "float",
+   "D0"
+  ],
+  "-90": [
+   "SPPow",
+   "leftFloat,rightFloat",
+   "D1,D0"
+  ],
+  "-96": [
+   "SPSqrt",
+   "float",
+   "D0"
+  ],
+  "-102": [
+   "SPTieee",
+   "float",
+   "D0"
+  ],
+  "-108": [
+   "SPFieee",
+   "integer",
+   "D0"
+  ],
+  "-114": [
+   "SPAsin",
+   "float",
+   "D0"
+  ],
+  "-120": [
+   "SPAcos",
+   "float",
+   "D0"
+  ],
+  "-126": [
+   "SPLog10",
+   "float",
+   "D0"
+  ]
+ },
+ "_PotgoBase": {
+  "-6": [
+   "AllocPotBits",
+   "bits",
+   "D0"
+  ],
+  "-12": [
+   "FreePotBits",
+   "bits",
+   "D0"
+  ],
+  "-18": [
+   "WritePotgo",
+   "word,mask",
+   "D0,D1"
+  ]
+ },
+ "_RomBootBase": {
+  "-30": [
+   "RomBoot",
+   "",
+   ""
+  ]
+ },
+ "_TimerBase": {
+  "-42": [
+   "AddTime",
+   "dest,src",
+   "A0/A1"
+  ],
+  "-48": [
+   "SubTime",
+   "dest,src",
+   "A0/A1"
+  ],
+  "-54": [
+   "CmpTime",
+   "dest,src",
+   "A0/A1"
+  ]
+ },
+ "_TranslatorBase": {
+  "-30": [
+   "Translate",
+   "inputString,inputLength,outputBuffer,bufferSize",
+   "A0,D0/A1,D1"
+  ]
+ }
+}
