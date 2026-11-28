@@ -1,0 +1,7 @@
+# Licensed game data and executables: never commit
+orig/
+*.adf
+build/
+ghidra_proj/
+__pycache__/
+*.pyc
