@@ -1,0 +1,7 @@
+#!/bin/sh
+# Run a SAS/C 6.58 tool (sc, asm, slink, omd, ...) under vamos.
+# SC: is the installed SAS/C tree (licensed, never part of this repo):
+# set SASC=/path/to/sc (default /home/user/dl/tools/sc).
+SASC=${SASC:-/home/user/dl/tools/sc}
+exec vamos -q -V SC:$SASC -a INCLUDE:SC:include -a LIB:SC:lib -a LIBS:SC:libs \
+  -a ENV:SC:env -a ENVARC:SC:env -V HOST:$PWD --cwd HOST: -p SC:c -s 64 -m 8192 -- "$@"

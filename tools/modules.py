@@ -1,0 +1,306 @@
+#!/usr/bin/env python3
+"""Split the program into assembler modules for the hybrid SAS/C build.
+
+  asm/data.asm        the whole DATA hunk (initialised data, ALV thunks,
+                      BSS) in original order; every label is exported
+  asm/mNNNNN.asm      one file per original Lattice object module
+                      (modules end with their block of string constants)
+
+Functions listed in c_funcs.txt (one address per line) are left out of
+the assembler modules: their C version in src/ is linked instead.
+
+All global symbols get the C linker underscore (_FUN_1a2b4, _DAT_757a4)
+so C code can refer to them as FUN_1a2b4 / DAT_757a4.
+
+usage: modules.py EXE OUTDIR [--names names.json] [--cfuncs list] [--modmap out.json]
+"""
+import sys, os, json, argparse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import disasm
+import emit
+from disasm import A4BASE
+
+
+class ModEmitter(emit.Emitter):
+    def __init__(self, p, names, cfuncs):
+        super().__init__(p, names, verify=False)
+        self.cfuncs = cfuncs
+        self.cur_refs = None
+        self.defined = None
+        self.pending = []
+        self.cur_range = None
+
+    def name(self, a):
+        """symbol text without recording a reference (for comments)"""
+        r = self.cur_refs
+        self.cur_refs = None
+        try:
+            return self.sym(a)
+        finally:
+            self.cur_refs = r
+
+    def sym(self, a):
+        s = super().sym(a)
+        if self.cur_refs is not None:
+            self.cur_refs.add(a)
+        if s == '_LinkerDB' or s.startswith('_'):
+            return s
+        return '_' + s
+
+    def fmt(self, ins):
+        mn, ops = super().fmt(ins)
+        if self.cur_range is None:
+            return mn, ops
+        s, e = self.cur_range
+        if mn.endswith('.s'):
+            mn = mn[:-2] + '.w'   # sizes change in the modular build: always word branches
+        for i, kind, t in self.p.op_refs(ins):
+            if kind in ('pc', 'br') and (not (s <= t < e) or t in self.cfuncs):
+                nm = self.sym(t)
+                if kind == 'pc':
+                    ops = ops.replace(nm + '(pc)', nm)
+                elif mn.split('.')[0] in ('bsr', 'bra'):
+                    mn = 'jsr' if mn.startswith('bsr') else 'jmp'
+        return mn, ops
+
+    # record the labels a module defines
+    def deflabel(self, w, a):
+        w('%s:' % self.sym(a))
+        if self.defined is not None:
+            self.defined.add(a)
+            self.cur_refs.discard(a)
+
+    def func_extent(self, f):
+        """[f, end): the instructions of f, its switch tables and padding"""
+        p = self.p
+        a = f
+        while a < p.cend:
+            o = p.owner.get(a)
+            if o is None:
+                if p.b(a, 2) == b'\0\0' and (a + 2) not in self.need_label:
+                    a += 2
+                    continue
+                break
+            if o in p.insn and p.fn_of.get(o) == f:
+                a = o + p.insn[o].size
+                continue
+            if o in p.jtabs:
+                a = o + 2 * p.jtabs[o][1]
+                continue
+            break
+        return a
+
+    def emit_range(self, w, s, e):
+        p = self.p
+        a = s
+        while a < e:
+            if a in p.funcs and a in p.insn and a in self.cfuncs:
+                end = self.func_extent(a)
+                w('')
+                w('; %s [$%05x-$%05x] is implemented in C (src/)' % (self.name(a), a, end))
+                self.cur_refs.add(a)
+                a = end
+                continue
+            if a in p.insn:
+                if a in p.funcs:
+                    w('')
+                    w(';' + '-' * 70)
+                    callers = sorted({p.fn_of.get(x, x) for x in p.xrefs.get(a, ())})
+                    tag = ' (unreferenced)' if a in p.dead else ''
+                    w('; %s%s   [$%05x]' % (self.name(a), tag, a))
+                    if callers:
+                        cs = sorted({self.name(c) if c in p.funcs else '$%x' % c for c in callers})
+                        w('; called from: ' + ', '.join(cs[:8]) + (' ...' if len(cs) > 8 else ''))
+                    w(';' + '-' * 70)
+                if a in self.need_label:
+                    self.deflabel(w, a)
+                ins = p.insn[a]
+                mn, ops = self.fmt(ins)
+                w('\t%s\t%s' % (mn, ops) if ops else '\t%s' % mn)
+                for x in self.interior.get(a, ()):
+                    w('%s\tequ\t%s+%d' % (self.sym(x), self.sym(a), x - a))
+                    self.defined.add(x); self.cur_refs.discard(x)
+                a += ins.size
+            else:
+                n = a
+                while n < e and n not in p.insn:
+                    n += 1
+                self.emit_bytes(w, a, n, incode=True)
+                a = n
+
+    def emit_bytes(self, w, s, e, incode=False):
+        # same as Emitter.emit_bytes but labels go through deflabel()
+        p = self.p
+        a = s
+        while a < e:
+            if a in self.need_label:
+                self.deflabel(w, a)
+            if a in p.reloc:
+                w('\tdc.l\t%s' % self.sym(p.l(a)))
+                a += 4
+                continue
+            if a in p.alv and not incode:
+                w('\tjmp\t%s' % self.sym(p.alv[a]))
+                a += 6
+                continue
+            if incode and a in p.jtabs:
+                b, n, tg = p.jtabs[a]
+                for i in range(n):
+                    w('\tdc.w\t%s-%s' % (self.sym(tg[i]), self.sym(b)))
+                a += 2 * n
+                continue
+            n = a + 1
+            while n < e and n not in self.need_label and n not in p.reloc and \
+                    not (n in p.alv and not incode) and not (incode and n in p.jtabs):
+                n += 1
+            self.emit_run(w, a, n)
+            a = n
+
+    def emit_bss(self, w, s, e, verify=False):
+        labs = sorted(a for a in self.need_label if s <= a < e) + [e]
+        a = s
+        for nxt in labs:
+            if nxt > a:
+                w('\tds.b\t%d' % (nxt - a))
+                a = nxt
+            if nxt < e:
+                self.deflabel(w, nxt)
+
+    def module(self, path, title, body_fn):
+        self.cur_refs = set(); self.defined = set()
+        body = []
+        body_fn(body.append)
+        refs = {a for a in self.cur_refs if a not in self.defined and a != A4BASE}
+        self.pending.append((path, title, set(self.defined), refs, A4BASE in self.cur_refs, body))
+        self.cur_refs = None; self.defined = None
+
+    def finish(self):
+        """write all modules; export only what other modules use"""
+        used = set()
+        for path, title, defined, refs, db, body in self.pending:
+            used |= refs
+        for path, title, defined, refs, db, body in self.pending:
+            self.write(path, title, {a for a in defined if a in used or a in self.p.funcs},
+                       refs, db, body)
+
+    def write(self, path, title, xdefs, refs, db, body):
+        H = []
+        H.append('; ' + title)
+        H.append('; Pools of Darkness (Amiga, SSI 1992) - reconstructed source')
+        H.append('; generated by tools/modules.py; assemble with SAS/C asm (see Makefile)')
+        H.append('')
+        H.append('\tinclude\t"pod.i"')
+        H.append('')
+        for a in sorted(xdefs):
+            H.append('\txdef\t%s' % self.sym(a))
+        for a in sorted(refs):
+            H.append('\txref\t%s' % self.sym(a))
+        if db:
+            H.append('\txref\t_LinkerDB')
+        H.append('')
+        open(path, 'w').write('\n'.join(H + body + ['', '\tend', '']))
+
+
+def module_bounds(p):
+    """start addresses of the original object modules: a function preceded
+    by a block of string constants starts a new module"""
+    fl = sorted(f for f in p.funcs if f in p.insn)
+    starts = [p.code.base]
+    for f in fl[1:]:
+        a = f - 1
+        n = 0
+        while a >= p.code.base and a not in p.insn and p.owner.get(a) is None:
+            a -= 1
+            n += 1
+        gap = p.b(f - n, n)
+        if n >= 4 and gap.strip(b'\0'):
+            k = 0; best = 0
+            for c in gap:
+                k = k + 1 if 32 <= c < 127 else 0
+                best = max(best, k)
+            if best >= 4:
+                starts.append(f)
+    return starts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('exe'); ap.add_argument('outdir')
+    ap.add_argument('--names'); ap.add_argument('--cfuncs'); ap.add_argument('--modmap')
+    a = ap.parse_args()
+    p = disasm.analyse(a.exe)
+    names = json.load(open(a.names)) if a.names and os.path.exists(a.names) else {}
+    cf = set()
+    if a.cfuncs and os.path.exists(a.cfuncs):
+        for l in open(a.cfuncs):
+            l = l.split('#')[0].strip()
+            if l:
+                cf.add(int(l.split()[0], 16))
+    e = ModEmitter(p, names, cf)
+    e.a4_general = set()
+    for x, ins in p.insn.items():
+        if ins.op_str.replace(' ', '').endswith(',a4') and not ins.mnemonic.startswith(('cmp', 'tst')):
+            if x != 0x5a4ce:
+                f = p.fn_of[x]
+                e.a4_general |= {y for y, g in p.fn_of.items() if g == f}
+    e.label_targets()
+    os.makedirs(a.outdir, exist_ok=True)
+    starts = module_bounds(p)
+    # SAS asm has a limited external symbol table: split modules with too
+    # many labels at data (string) boundaries, outside any function
+    MAXL = 150
+    ext = []
+    bnd = starts + [p.cend]
+    for s0, t0 in zip(bnd, bnd[1:]):
+        ext.append(s0)
+        labs = sorted(x for x in e.need_label if s0 <= x < t0)
+        if len(labs) <= MAXL:
+            continue
+        cnt = 0
+        for x in labs:
+            cnt += 1
+            if cnt >= MAXL and x not in p.insn and p.owner.get(x) is None and x != s0:
+                ext.append(x)
+                cnt = 0
+    starts = sorted(set(ext)) + [p.cend]
+    mods = []
+    for s, t in zip(starts, starts[1:]):
+        name = 'm%05x' % s
+        fns = [f for f in sorted(p.funcs) if s <= f < t and f in p.insn]
+        mods.append({'name': name, 'start': hex(s), 'end': hex(t), 'functions': [hex(f) for f in fns]})
+        e.module(os.path.join(a.outdir, name + '.asm'),
+                 'module %s: code $%05x-$%05x, %d functions' % (name, s, t, len(fns)),
+                 lambda w, s=s, t=t: (setattr(e, 'cur_range', (s, t)), w('\tsection\ttext,code'),
+                                      e.emit_range(w, s, t), setattr(e, 'cur_range', None)))
+    d = p.data
+    # DATA hunk split into consecutive __MERGED pieces (cut only at 4-byte
+    # aligned label addresses so slink adds no padding between pieces)
+    def cuts(lo, hi):
+        labs = sorted(x for x in e.need_label if lo <= x < hi)
+        out = [lo]; cnt = 0
+        for x in labs:
+            cnt += 1
+            if cnt >= 110 and (x - d.base) % 4 == 0 and x > out[-1]:
+                out.append(x); cnt = 0
+        return out + [hi]
+    k = 0
+    dc = cuts(d.base, d.base + d.filesize)
+    for lo, hi in zip(dc, dc[1:]):
+        e.module(os.path.join(a.outdir, 'data%02d.asm' % k), 'DATA hunk $%05x-$%05x (initialised)' % (lo, hi),
+                 lambda w, lo=lo, hi=hi: (w('\tsection\t__MERGED,data'), e.emit_bytes(w, lo, hi)))
+        k += 1
+    bc = cuts(d.base + d.filesize, d.end)
+    for lo, hi in zip(bc, bc[1:]):
+        e.module(os.path.join(a.outdir, 'data%02d.asm' % k), 'DATA hunk $%05x-$%05x (BSS)' % (lo, hi),
+                 lambda w, lo=lo, hi=hi: (w('\tsection\t__MERGED,bss'), e.emit_bss(w, lo, hi)))
+        k += 1
+    e.module(os.path.join(a.outdir, 'data%02d.asm' % k), 'hunk 2 of the original: 4 byte BSS, never referenced',
+             lambda w: (w('\tsection\tbss2,bss'), w('\tds.l\t1')))
+    e.finish()
+    if a.modmap:
+        json.dump(mods, open(a.modmap, 'w'), indent=1)
+    print('modules', len(mods), 'C functions', len(cf))
+
+
+if __name__ == '__main__':
+    main()
