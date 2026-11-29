@@ -9,7 +9,6 @@
 	xdef	_FUN_37bd4
 	xdef	_FUN_37f40
 	xdef	_FUN_3815c
-	xdef	_FUN_38160
 	xref	_FUN_374d8
 	xref	_FUN_374da
 	xref	_FUN_37608
@@ -17,6 +16,7 @@
 	xref	_FUN_37798
 	xref	_FUN_37ed4
 	xref	_FUN_37f0a
+	xref	_FUN_38160
 	xref	_FUN_38174
 	xref	_FUN_3817c
 	xref	_FUN_38184
@@ -34,7 +34,6 @@
 	xref	_ALV_70888
 	xref	_ALV_70906
 	xref	_ALV_709d2
-	xref	_ALV_70b40
 	xref	_ALV_70bb8
 	xref	_DAT_71c2c
 	xref	_DAT_71c35
@@ -1073,18 +1072,7 @@ _LAB_38146:
 _FUN_3815c:
 	move.l	-(a3),0(a2)
 
-;----------------------------------------------------------------------
-; _FUN_38160   [$38160]
-; called from: $704a0, _FUN_2d8a0
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_38160:
-	pea	_FUN_37f40(pc)
-	move.w	#1,-(sp)
-	jsr	_ALV_70b40(a4)                     ; far call -> _FUN_58778
-	move.l	d0,_DAT_74f30(a4)
-	addq.w	#6,sp
-	rts
+; _FUN_38160 [$38160-$38174] is implemented in C (src/)
 
 ; _FUN_38174 [$38174-$3817c] is implemented in C (src/)
 

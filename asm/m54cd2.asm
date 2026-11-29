@@ -4,54 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_54cd2
-	xref	_FUN_54bae
-	xref	_AddTask
-	xref	_AllocMem
-	xref	_DAT_755da
-	xref	_DAT_755db
-	xref	_DAT_755e0
-	xref	_DAT_755e4
+	xref	_FUN_54cd2
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_54cd2   [$54cd2]
-; called from: $70a04, _FUN_3fcf4, _FUN_5439a
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_54cd2:
-	pea	($10003).l
-	pea	($300).w
-	jsr	_AllocMem
-	move.l	d0,_DAT_755e0(a4)
-	pea	($10003).l
-	pea	($5c).w
-	jsr	_AllocMem
-	move.l	d0,_DAT_755e4(a4)
-	movea.l	_DAT_755e4(a4),a0
-	move.l	_DAT_755e0(a4),58(a0)
-	movea.l	_DAT_755e0(a4),a0
-	adda.l	#$300,a0
-	movea.l	_DAT_755e4(a4),a1
-	move.l	a0,62(a1)
-	movea.l	_DAT_755e4(a4),a1
-	move.l	a0,54(a1)
-	movea.l	_DAT_755e4(a4),a0
-	move.b	#1,8(a0)
-	movea.l	_DAT_755e4(a4),a0
-	move.b	#1,9(a0)
-	movea.l	_DAT_755e4(a4),a0
-	lea	_LAB_54d60(pc),a1
-	move.l	a1,10(a0)
-	move.b	#1,_DAT_755da(a4)
-	move.b	#1,_DAT_755db(a4)
-	clr.l	-(sp)
-	pea	_FUN_54bae
-	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_AddTask
-	lea	28(sp),sp
-	rts
+; _FUN_54cd2 [$54cd2-$54d60] is implemented in C (src/)
 _LAB_54d60:
 	dc.b	'Music.task',0
 	dc.b	$00

@@ -33,11 +33,8 @@
 	xdef	_ALV_707ec
 	xdef	_ALV_707f2
 	xdef	_ALV_707f8
-	xdef	_ALV_707fe
 	xdef	_ALV_70804
 	xdef	_ALV_7080a
-	xdef	_ALV_70810
-	xdef	_ALV_70816
 	xdef	_ALV_70822
 	xdef	_ALV_70828
 	xdef	_ALV_7082e

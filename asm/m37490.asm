@@ -4,38 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_37490
-	xref	_ALV_70810
-	xref	_ALV_708e2
-	xref	_ALV_70a44
-	xref	_DAT_779e0
+	xdef	_LAB_374cc
+	xref	_FUN_37490
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_37490   [$37490]
-; called from: $7046a, _FUN_37260, _FUN_4dd14
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_37490:
-	link.w	a5,#$ffd6
-	cmpi.b	#$5a,_DAT_779e0(a4)
-	beq.w	_LAB_374c8
-	move.b	_DAT_779e0(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	pea	_LAB_374cc(pc)
-	pea	-41(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
-	pea	_ALV_70810(a4)
-	move.w	#1,-(sp)
-	pea	-41(a5)
-	move.w	#$53,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
-	lea	22(sp),sp
-_LAB_374c8:
-	unlk	a5
-	rts
+; _FUN_37490 [$37490-$374cc] is implemented in C (src/)
 _LAB_374cc:
 	dc.b	'Vault%c.DAT',0
 

@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2b4d8
 	xdef	_FUN_2b6c6
 	xdef	_FUN_2b8f0
 	xdef	_LAB_2bb82
@@ -62,6 +61,7 @@
 	xref	_FUN_29d7e
 	xref	_FUN_29e4a
 	xref	_FUN_2b408
+	xref	_FUN_2b4d8
 	xref	_FUN_2b982
 	xref	_FUN_2b99a
 	xref	_FUN_2ba3c
@@ -77,10 +77,8 @@
 	xref	_ALV_705ac
 	xref	_ALV_70636
 	xref	_ALV_7072c
-	xref	_ALV_707f2
 	xref	_ALV_7087c
 	xref	_DAT_70e80
-	xref	_DAT_71ba0
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_77942
@@ -89,218 +87,7 @@
 
 ; _FUN_2b408 [$2b408-$2b4d8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2b4d8   [$2b4d8]
-; called from: $702c0, _FUN_2fc4a, _FUN_35bf0, _FUN_3dea2, _FUN_42f9e, _FUN_4d0de
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_2b4d8:
-	movem.l	d2-d7/a2,-(sp)
-	movea.l	32(sp),a2
-	moveq	#0,d6
-	moveq	#0,d3
-_LAB_2b4e4:
-	cmpi.b	#6,d3
-	bgt.w	_LAB_2b6ba
-	tst.b	d6
-	bne.w	_LAB_2b6ba
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_2b6b4
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	cmpi.b	#$28,0(a0,d0.w)
-	bcc.w	_LAB_2b6b4
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	move.b	0(a0,d0.w),d2
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
-	move.l	d0,d5
-	move.b	88(a2),d0
-	ext.w	d0
-	muls.w	#7,d0
-	move.b	d3,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	lea	_DAT_71ba0(a4),a0
-	move.b	0(a0,d0.l),d0
-	cmp.b	d2,d0
-	addq.w	#8,sp
-	bhi.w	_LAB_2b560
-	moveq	#1,d4
-	bra.w	_LAB_2b562
-_LAB_2b560:
-	moveq	#0,d4
-_LAB_2b562:
-	tst.b	d4
-	bne.w	_LAB_2b69c
-	move.b	88(a2),d0
-	ext.w	d0
-	bra.w	_LAB_2b68c
-_LAB_2b572:
-	cmpi.b	#2,d3
-	bne.w	_LAB_2b596
-	cmpi.b	#8,d2
-	bne.w	_LAB_2b586
-	cmpi.b	#$11,113(a2)
-	beq.w	_LAB_2b594
-_LAB_2b586:
-	cmpi.b	#7,d2
-	bne.w	_LAB_2b596
-	cmpi.b	#$11,113(a2)
-	bcc.w	_LAB_2b596
-_LAB_2b594:
-	moveq	#1,d4
-_LAB_2b596:
-	bra.w	_LAB_2b69c
-_LAB_2b59a:
-	cmpi.b	#2,d3
-	bne.w	_LAB_2b5be
-	cmpi.b	#6,d2
-	bne.w	_LAB_2b5ae
-	cmpi.b	#$11,113(a2)
-	beq.w	_LAB_2b5bc
-_LAB_2b5ae:
-	cmpi.b	#5,d2
-	bne.w	_LAB_2b5be
-	cmpi.b	#$11,113(a2)
-	bcc.w	_LAB_2b5be
-_LAB_2b5bc:
-	moveq	#1,d4
-_LAB_2b5be:
-	cmpi.b	#5,d3
-	bne.w	_LAB_2b5e2
-	cmpi.b	#9,d2
-	bne.w	_LAB_2b5d2
-	cmpi.b	#$11,115(a2)
-	bcs.w	_LAB_2b5e0
-_LAB_2b5d2:
-	cmpi.b	#$a,d2
-	bne.w	_LAB_2b5e2
-	cmpi.b	#$11,115(a2)
-	bne.w	_LAB_2b5e2
-_LAB_2b5e0:
-	moveq	#1,d4
-_LAB_2b5e2:
-	bra.w	_LAB_2b69c
-_LAB_2b5e6:
-	cmpi.b	#2,d3
-	bne.w	_LAB_2b5fc
-	cmpi.b	#5,d2
-	bne.w	_LAB_2b5fc
-	cmpi.b	#$12,113(a2)
-	bcc.w	_LAB_2b5fc
-	moveq	#1,d4
-_LAB_2b5fc:
-	tst.b	d3
-	bne.w	_LAB_2b608
-	cmpi.b	#7,d2
-	bcs.w	_LAB_2b608
-	moveq	#1,d4
-_LAB_2b608:
-	bra.w	_LAB_2b69c
-_LAB_2b60c:
-	cmpi.b	#2,d3
-	beq.w	_LAB_2b618
-	cmpi.b	#4,d3
-	bne.w	_LAB_2b636
-_LAB_2b618:
-	cmpi.b	#7,d2
-	bne.w	_LAB_2b626
-	cmpi.b	#$11,113(a2)
-	beq.w	_LAB_2b634
-_LAB_2b626:
-	cmpi.b	#6,d2
-	bne.w	_LAB_2b636
-	cmpi.b	#$11,113(a2)
-	bcc.w	_LAB_2b636
-_LAB_2b634:
-	moveq	#1,d4
-_LAB_2b636:
-	cmpi.b	#5,d3
-	bne.w	_LAB_2b65a
-	cmpi.b	#7,d2
-	bne.w	_LAB_2b64a
-	cmpi.b	#$11,115(a2)
-	beq.w	_LAB_2b658
-_LAB_2b64a:
-	cmpi.b	#6,d2
-	bne.w	_LAB_2b65a
-	cmpi.b	#$11,115(a2)
-	bcc.w	_LAB_2b65a
-_LAB_2b658:
-	moveq	#1,d4
-_LAB_2b65a:
-	bra.w	_LAB_2b69c
-_LAB_2b65c:
-	cmpi.b	#2,d3
-	bne.w	_LAB_2b680
-	cmpi.b	#5,d2
-	bne.w	_LAB_2b670
-	cmpi.b	#$11,113(a2)
-	beq.w	_LAB_2b67e
-_LAB_2b670:
-	cmpi.b	#4,d2
-	bne.w	_LAB_2b680
-	cmpi.b	#$11,113(a2)
-	bcc.w	_LAB_2b680
-_LAB_2b67e:
-	moveq	#1,d4
-_LAB_2b680:
-	bra.w	_LAB_2b69c
-_JTAB_2b682:
-	dc.w	_LAB_2b59a-_LAB_2b69a
-	dc.w	_LAB_2b60c-_LAB_2b69a
-	dc.w	_LAB_2b572-_LAB_2b69a
-	dc.w	_LAB_2b5e6-_LAB_2b69a
-	dc.w	_LAB_2b65c-_LAB_2b69a
-_LAB_2b68c:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_2b69c
-	add.w	d0,d0
-	move.w	_JTAB_2b682(pc,d0.w),d0
-_LAB_2b698:
-	jmp	_LAB_2b69a(pc,d0.w)
-_LAB_2b69a	equ	_LAB_2b698+2
-_LAB_2b69c:
-	move.l	68(a2),d0
-	cmp.l	d5,d0
-	blt.w	_LAB_2b6b0
-	tst.l	d5
-	ble.w	_LAB_2b6b0
-	tst.b	d4
-	bne.w	_LAB_2b6b0
-	moveq	#1,d0
-	bra.w	_LAB_2b6b2
-_LAB_2b6b0:
-	moveq	#0,d0
-_LAB_2b6b2:
-	move.b	d0,d6
-_LAB_2b6b4:
-	addq.b	#1,d3
-	bra.w	_LAB_2b4e4
-_LAB_2b6ba:
-	move.b	d6,d7
-	move.b	d7,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d7/a2
-	rts
+; _FUN_2b4d8 [$2b4d8-$2b6c6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2b6c6   [$2b6c6]

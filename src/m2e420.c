@@ -40,6 +40,7 @@ extern volatile UBYTE DAT_77a1d;
 extern volatile ULONG DAT_77a4a;
 extern __far UBYTE LAB_2e53c;
 extern __far UBYTE LAB_2e5a8;
+extern __far BYTE LAB_2e61d[];
 
 /*
  * FUN_2e420   [$2e420, original module m2e420]
@@ -117,6 +118,28 @@ void FUN_2e55c(void)
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p2 = FUN_2d2e0(&LAB_2e5a8,10,0);
   FUN_20ae0(p1,p2,(UWORD)DAT_76eac);
+  return;
+}
+
+/*
+ * FUN_2e5aa   [$2e5aa, original module m2e420]
+ * called from: FUN_2fdfa
+ */
+void FUN_2e5aa(void)
+
+{
+  WORD p1;
+  LONG p2;
+  BYTE local_55 [145];   /* Ghidra: 81 */
+  
+  FUN_20208(2);
+  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  p2 = FUN_2d128((LONG)FUN_2e61c,10,0,0x28);
+  FUN_5ab68((LONG)local_55,p2);
+  if (local_55[0] == '\0') {
+    FUN_5ab68((LONG)local_55,(LONG)LAB_2e61d);
+  }
+  FUN_20e64(p1,local_55);
   return;
 }
 

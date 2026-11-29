@@ -6,6 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_73e6e;
+extern volatile ULONG DAT_73f24;
+extern volatile ULONG DAT_7571c;
 extern volatile LONG DAT_77f86;
 
 /*
@@ -95,6 +97,41 @@ BYTE FUN_56f08(void)
   
   cVar1 = FUN_54ff0();
   return cVar1;
+}
+
+/*
+ * FUN_56f10   [$56f10, original module m56eb6]
+ * called from: FUN_5703e
+ */
+void FUN_56f10(void)
+
+{
+  LONG lVar1;
+  UWORD uVar2;
+  
+  uVar2 = 0;
+  do {
+    if ((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] == 0) {
+      lVar1 = AllocMem(0x44,0x10003);
+      (&DAT_73f24)[(LONG)(WORD)uVar2 * 2] = lVar1;
+    }
+    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0xe) =
+         *(ULONG *)(DAT_77f86 + 0xe);
+    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x14) =
+         *(ULONG *)(DAT_77f86 + 0x14);
+    *(LONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x18) = (LONG)(1 << (uVar2 & 0x3f));
+    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x1c) = 3;
+    *(UBYTE *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x1e) = 0x10;
+    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x20) =
+         *(UWORD *)(DAT_77f86 + 0x20);
+    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x22) = DAT_7571c;
+    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x26) = 2;
+    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2a) = 200;
+    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2c) = 0;
+    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2e) = 0;
+    uVar2 = uVar2 + 1;
+  } while ((WORD)uVar2 < 4);
+  return;
 }
 
 /*

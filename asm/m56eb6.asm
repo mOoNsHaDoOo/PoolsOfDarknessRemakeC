@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_56f10
 	xref	_FUN_56eb6
 	xref	_FUN_56ed0
 	xref	_FUN_56ee2
@@ -12,11 +11,8 @@
 	xref	_FUN_56efa
 	xref	_FUN_56f02
 	xref	_FUN_56f08
+	xref	_FUN_56f10
 	xref	_FUN_5703e
-	xref	_ALV_70c0c
-	xref	_DAT_73f24
-	xref	_DAT_7571c
-	xref	_DAT_77f86
 
 	section	text,code
 
@@ -34,108 +30,7 @@
 
 ; _FUN_56f08 [$56f08-$56f10] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56f10   [$56f10]
-; called from: _FUN_5703e
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_56f10:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-_LAB_56f16:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	tst.l	0(a0,d0.l)
-	bne.w	_LAB_56f44
-	pea	($10003).l
-	pea	($44).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#3,d1
-	lea	_DAT_73f24(a4),a0
-	move.l	d0,0(a0,d1.l)
-	addq.w	#8,sp
-_LAB_56f44:
-	movea.l	_DAT_77f86(a4),a0
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a1
-	movea.l	0(a1,d0.l),a1
-	move.l	14(a0),14(a1)
-	movea.l	_DAT_77f86(a4),a0
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a1
-	movea.l	0(a1,d0.l),a1
-	move.l	20(a0),20(a1)
-	moveq	#1,d0
-	asl.w	d2,d0
-	ext.l	d0
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#3,d1
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d1.l),a0
-	move.l	d0,24(a0)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	move.w	#3,28(a0)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	move.b	#$10,30(a0)
-	movea.l	_DAT_77f86(a4),a0
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a1
-	movea.l	0(a1,d0.l),a1
-	move.w	32(a0),32(a1)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	move.l	_DAT_7571c(a4),34(a0)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	move.l	#2,38(a0)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	move.w	#$c8,42(a0)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	clr.w	44(a0)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	movea.l	0(a0,d0.l),a0
-	clr.w	46(a0)
-	addq.w	#1,d2
-	cmpi.w	#3,d2
-	ble.w	_LAB_56f16
-	movem.l	(sp)+,d2
-	rts
+; _FUN_56f10 [$56f10-$5703e] is implemented in C (src/)
 
 ; _FUN_5703e [$5703e-$5708e] is implemented in C (src/)
 _LAB_5708e:

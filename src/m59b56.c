@@ -6,6 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_73f62;
+extern volatile UBYTE DAT_75744;
+extern volatile UBYTE DAT_75745;
+extern UBYTE * volatile DAT_75746;
 extern volatile WORD DAT_75772;
 extern volatile WORD DAT_75774;
 extern volatile LONG DAT_75776;
@@ -148,4 +151,23 @@ WORD FUN_59d8a(void)
     cVar1 = '\0';
   }
   return (WORD)cVar1;
+}
+
+/*
+ * FUN_59ebe   [$59ebe, original module m59b56]
+ * called from: FUN_59efc, FUN_5a114
+ */
+void FUN_59ebe(UBYTE *p1)
+
+{
+  *(UWORD *)(p1 + 0x1c) = 2;
+  if (p1 == DAT_75746) {
+    *(UBYTE **)(p1 + 0x28) = &DAT_75745;
+  }
+  else {
+    *(UBYTE **)(p1 + 0x28) = &DAT_75744;
+  }
+  *(ULONG *)(p1 + 0x24) = 1;
+  SendIO(p1);
+  return;
 }

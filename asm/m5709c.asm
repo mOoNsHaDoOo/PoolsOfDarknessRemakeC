@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_FUN_5709c
-	xdef	_FUN_571ca
-	xdef	_FUN_571da
 	xdef	_FUN_5726e
 	xdef	_FUN_572d0
 	xdef	_FUN_57486
 	xref	_FUN_5703e
+	xref	_FUN_571ca
+	xref	_FUN_571da
 	xref	_FUN_5726c
 	xref	_FUN_5729a
 	xref	_FUN_572a6
@@ -18,19 +18,14 @@
 	xref	_FUN_57410
 	xref	_FUN_574ba
 	xref	_FUN_574f8
-	xref	_FUN_5750c
 	xref	_FUN_5a93e
 	xref	_FUN_5a950
-	xref	_FUN_5a9e2
-	xref	_CloseDevice
 	xref	_ALV_7087c
 	xref	_ALV_70a20
 	xref	_ALV_70c0c
-	xref	_ALV_70c1e
 	xref	_DAT_73e70
 	xref	_DAT_73e82
 	xref	_DAT_73eb8
-	xref	_DAT_73f24
 	xref	_DAT_7570a
 	xref	_DAT_7570e
 	xref	_DAT_75710
@@ -130,69 +125,9 @@ _LAB_57168:
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_571ca   [$571ca]
-; called from: $70af4, _FUN_3fa6c, _FUN_571da
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_571ca:
-	jsr	_FUN_5726e(pc)
-	move.l	_DAT_77f86(a4),-(sp)
-	jsr	_CloseDevice
-	addq.w	#4,sp
-	rts
+; _FUN_571ca [$571ca-$571da] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_571da   [$571da]
-; called from: $70afa, _FUN_4efd4
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_571da:
-	movem.l	d2,-(sp)
-	jsr	_FUN_5750c
-	moveq	#0,d2
-_LAB_571e4:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_5720c
-	pea	($44).w
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#3,d0
-	lea	_DAT_73f24(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	addq.w	#8,sp
-_LAB_5720c:
-	addq.w	#1,d2
-	cmpi.w	#3,d2
-	ble.w	_LAB_571e4
-	bsr.w	_FUN_571ca
-	pea	($12).w
-	move.l	_DAT_7571c(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	pea	($36).w
-	move.l	_DAT_75718(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	pea	($6c).w
-	move.l	_DAT_75714(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	pea	($200).w
-	move.l	_DAT_75710(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	movea.l	_DAT_77f86(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
-	pea	($44).w
-	move.l	_DAT_77f86(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	clr.b	_DAT_7570e(a4)
-	lea	44(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_571da [$571da-$5726c] is implemented in C (src/)
 
 ; _FUN_5726c [$5726c-$5726e] is implemented in C (src/)
 

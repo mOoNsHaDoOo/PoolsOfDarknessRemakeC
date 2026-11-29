@@ -7,6 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG DAT_755e8;
 extern volatile LONG DAT_755ec;
+extern UBYTE * volatile DAT_755f0;
 extern volatile BYTE DAT_77f3c;
 extern volatile LONG DAT_77f42;
 extern volatile UWORD DAT_77f5a;
@@ -23,6 +24,20 @@ extern volatile WORD DAT_77f76;
 extern volatile WORD DAT_77f78;
 extern volatile WORD DAT_77f7e;
 extern volatile WORD DAT_77f80;
+
+/*
+ * FUN_54462   [$54462, original module m54424]
+ * called from: FUN_4e276
+ */
+void FUN_54462(void)
+
+{
+  FUN_54d6c();
+  CloseDevice(DAT_755f0);
+  FUN_5a9e2(*(UBYTE **)(DAT_755f0 + 0xe));
+  FreeMem(DAT_755f0,0x28);
+  return;
+}
 
 /*
  * FUN_544d4   [$544d4, original module m54424]

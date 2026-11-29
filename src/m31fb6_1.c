@@ -74,7 +74,7 @@ void FUN_3212a(UBYTE *p1)
         FUN_29b9e((LONG)LAB_32309);
         break;
       case 2:
-        FUN_28a28((LONG)CurrentPlayer,
+        FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
                   *(UBYTE **)(CurrentPlayer + 0xc + (LONG)(WORD)(BYTE)bVar3 * 4),0,0,0,0);
         lVar1 = FUN_3d578((LONG)LAB_32315,*(ULONG *)(lVar1 + 0xc + (LONG)(WORD)(BYTE)bVar3 * 4));
         FUN_29b9e(lVar1);

@@ -39,6 +39,7 @@ LIBBASE = {0x77f94: 0xA10000, 0x77f82: 0xA20000, 0x77fb2: 0xA20000,
 LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'intuition'}
 ARGSIZE = {}
 ARGLAYOUT = {}
+LIBREGS = {}                         # (lib, lvo offset) -> argument registers (NDK 1.3 FD)
 VARIADIC = set()                     # names of variadic callees                         # function name -> bytes of stack parameters
 RUNTIME = 0x5a000
 ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
@@ -131,8 +132,10 @@ class Runner:
         if 0xA00000 <= pc < 0xA50000:
             base = (pc + 0xffff) & ~0xffff
             off = base - pc
+            used = LIBREGS.get((LIBNAME.get(base), off))
+            rl = used if used is not None else ['D0', 'D1', 'A0', 'A1']
             regs = tuple(('STK' if STACK_TOP - 0x40000 <= v < STACK_TOP else self.norm_ptr(v, v))
-                         for v in (cpu.r_reg(r) for r in REGS[:2] + REGS[8:10]))
+                         for v in (cpu.r_reg(getattr(MK.Register, r)) for r in rl))
             self.events.append(('lib', LIBNAME.get(base, hex(base)), off, regs))
             self.ret(hash_ret(self.events))
             return
@@ -151,7 +154,14 @@ class Runner:
                 if psz == 4:
                     x = struct.unpack('>I', v)[0]
                     if STACK_TOP - 0x40000 <= x < STACK_TOP:
-                        mem.w16(x & ~1, (len(self.events) * 37 + k) & 0xff)
+                        # emulate an output parameter: same value in both
+                        # bytes, so a char local reads it at an odd (Lattice)
+                        # or even (SAS/C) address alike
+                        v = (len(self.events) * 37 + k) & 0x7f
+                        if x & 1:
+                            mem.w8(x, v)
+                        else:
+                            mem.w16(x, v * 0x101)
                         v = b'STK'
                     else:
                         v = self.norm_ptr(x, v)
@@ -199,6 +209,8 @@ class Runner:
         if lo <= x < hi or in_a or (self.name == 'B' and self.img.bases[1] <= x < 0x70000):
             if x in self.entries:
                 return ('FN', self.entries[x])
+            if self.mem.r16(x) == 0x4ef9 and self.mem.r32(x + 2) in self.entries:
+                return ('FN', self.entries[self.mem.r32(x + 2)])     # ALV made by slink
             return ('PTR', bytes(self.mem.r_block(x, 16)).split(b'\0')[0])
         # an ALV thunk (jmp abs.l in DATA) stands for the function it jumps to
         if 0x70000 <= x < 0x77fdc and self.mem.r16(x) == 0x4ef9:
@@ -327,6 +339,11 @@ def setup():
         f = l.split()
         if f and f[0] == 'FUNC':
             apply[int(f[1], 16)] = (int(f[3]), f[4:])
+    lvo = json.load(open(os.path.join(ROOT, 'tools/lvo.json')))
+    for key, lib in (('_SysBase', 'exec'), ('_DOSBase', 'dos'), ('_GfxBase', 'graphics'),
+                     ('_IntuitionBase', 'intuition')):
+        for off, (nm, args, regs) in lvo.get(key, {}).items():
+            LIBREGS[(lib, -int(off))] = [r.strip().upper() for r in regs.replace(',', '/').split('/') if r.strip()]
     for f, fr in frames.items():
         ARGSIZE['FUN_%05x' % int(f, 16)] = sum(s for o, s, k in fr['params'])
         ARGLAYOUT['FUN_%05x' % int(f, 16)] = [s for o, s, k in fr['params']]

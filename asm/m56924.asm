@@ -8,15 +8,13 @@
 	xdef	_FUN_56968
 	xdef	_FUN_56990
 	xdef	_FUN_569e6
-	xdef	_FUN_56ace
+	xdef	_LAB_56ae8
 	xref	_FUN_56926
 	xref	_FUN_56946
 	xref	_FUN_569ba
 	xref	_FUN_56a0e
 	xref	_FUN_56a60
-	xref	_Open
-	xref	_DAT_75700
-	xref	_DAT_75702
+	xref	_FUN_56ace
 
 	section	text,code
 _LAB_56924:
@@ -103,18 +101,7 @@ _LAB_56a06:
 
 ; _FUN_56a60 [$56a60-$56ace] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56ace (unreferenced)   [$56ace]
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_56ace:
-	pea	($3ee).w
-	pea	_LAB_56ae8(pc)
-	jsr	_Open
-	move.l	d0,_DAT_75702(a4)
-	move.w	#1,_DAT_75700(a4)
-	addq.w	#8,sp
-	rts
+; _FUN_56ace [$56ace-$56ae8] is implemented in C (src/)
 _LAB_56ae8:
 	dc.b	'PAR:',0
 	dc.b	$00

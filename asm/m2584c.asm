@@ -4,87 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2585a
-	xref	_FUN_23fae
+	xdef	_LAB_25919
 	xref	_FUN_2584c
-	xref	_ALV_70132
-	xref	_ALV_70222
-	xref	_ALV_705d0
-	xref	_DAT_72050
-	xref	_DAT_76ad0
-	xref	_DAT_76ad2
+	xref	_FUN_2585a
 
 	section	text,code
 
 ; _FUN_2584c [$2584c-$2585a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2585a   [$2585a]
-; called from: _FUN_26a40
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_2585a:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.w	_DAT_76ad2(a4),d0
-	andi.w	#1,d0
-	beq.w	_LAB_258b8
-	move.w	_DAT_76ad2(a4),d0
-	andi.w	#8,d0
-	beq.w	_LAB_258b8
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_2590e(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
-	moveq	#0,d0
-	move.b	401(a2),d0
-	move.w	d0,d2
-	add.w	_DAT_76ad0(a4),d2
-	moveq	#0,d0
-	move.b	129(a2),d0
-	cmp.w	d2,d0
-	lea	12(sp),sp
-	bcc.w	_LAB_258aa
-	move.b	129(a2),401(a2)
-	bra.w	_LAB_258ae
-_LAB_258aa:
-	move.b	d2,401(a2)
-_LAB_258ae:
-	clr.w	-(sp)
-	jsr	_FUN_23fae
-	addq.w	#2,sp
-	bra.w	_LAB_25908
-_LAB_258b8:
-	move.w	_DAT_76ad2(a4),d0
-	andi.w	#4,d0
-	beq.w	_LAB_25900
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	move.w	#3,-(sp)
-	move.w	#$2a,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	move.l	_DAT_72050(a4),-(sp)
-	pea	_LAB_25919(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
-	clr.w	-(sp)
-	jsr	_FUN_23fae
-	lea	26(sp),sp
-	bra.w	_LAB_25908
-_LAB_25900:
-	clr.w	-(sp)
-	jsr	_FUN_23fae
-	addq.w	#2,sp
-_LAB_25908:
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_2585a [$2585a-$2590e] is implemented in C (src/)
 _LAB_2590e:
 	dc.b	'Is Healed.',0
 _LAB_25919:

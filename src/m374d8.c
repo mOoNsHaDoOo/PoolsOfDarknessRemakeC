@@ -11,6 +11,7 @@ extern volatile UBYTE DAT_71c3c;
 extern volatile UBYTE DAT_72361;
 extern volatile BYTE DAT_72362;
 extern UBYTE * volatile DAT_734de;
+extern volatile LONG DAT_74f30;
 extern volatile LONG DAT_74f8a;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_757c8;
@@ -209,6 +210,17 @@ void FUN_37f0a(WORD p1)
     (&DAT_757c8)[uVar1 * 2] = bVar2;
     uVar1 = (ULONG)(UBYTE)(bVar2 + 1);
   }
+  return;
+}
+
+/*
+ * FUN_38160   [$38160, original module m374d8]
+ * called from: FUN_2d8a0
+ */
+void FUN_38160(void)
+
+{
+  DAT_74f30 = FUN_58778(1,FUN_37f40);
   return;
 }
 

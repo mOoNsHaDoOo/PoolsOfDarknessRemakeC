@@ -4,62 +4,28 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_56afe
 	xdef	_FUN_56b36
-	xdef	_FUN_56bd4
 	xdef	_FUN_56cba
-	xdef	_FUN_56d46
-	xref	_FUN_55bee
+	xdef	_LAB_56ea0
+	xdef	_LAB_56ea4
+	xdef	_LAB_56ea6
 	xref	_FUN_55d04
 	xref	_FUN_55ee0
-	xref	_FUN_55fe2
 	xref	_FUN_56a0e
 	xref	_FUN_56aee
+	xref	_FUN_56afe
 	xref	_FUN_56b2e
+	xref	_FUN_56bd4
 	xref	_FUN_56c70
 	xref	_FUN_56ca6
-	xref	_Examine
-	xref	_ParentDir
-	xref	_Write
-	xref	_FindTask
-	xref	_ALV_709a2
-	xref	_ALV_70a20
-	xref	_ALV_70be8
-	xref	_ALV_70bee
-	xref	_ALV_70c00
-	xref	_ALV_70c06
-	xref	_DAT_73e52
-	xref	_DAT_755f4
-	xref	_DAT_755f8
-	xref	_DAT_75700
-	xref	_DAT_75702
+	xref	_FUN_56d46
 	xref	_DOSBase
 
 	section	text,code
 
 ; _FUN_56aee [$56aee-$56afe] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56afe (unreferenced)   [$56afe]
-; stack parameters: 4(sp) addr
-;----------------------------------------------------------------------
-_FUN_56afe:
-	pea	($1).w
-	pea	9(sp)
-	move.l	_DAT_75702(a4),-(sp)
-	jsr	_Write
-	cmpi.l	#1,d0
-	lea	12(sp),sp
-	bne.w	_LAB_56b22
-	move.w	#1,_DAT_75700(a4)
-	bra.w	_LAB_56b26
-_LAB_56b22:
-	clr.w	_DAT_75700(a4)
-_LAB_56b26:
-	bne.w	_LAB_56b2c
-	jsr	_ALV_709a2(a4)                     ; far call -> _FUN_52fe0
-_LAB_56b2c:
-	rts
+; _FUN_56afe [$56afe-$56b2e] is implemented in C (src/)
 
 ; _FUN_56b2e [$56b2e-$56b36] is implemented in C (src/)
 
@@ -142,67 +108,7 @@ _LAB_56bcc:
 	moveq	#-1,d0
 	bra.w	_LAB_56bb2
 
-;----------------------------------------------------------------------
-; _FUN_56bd4   [$56bd4]
-; called from: _FUN_4fbaa
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_56bd4:
-	link.w	a5,#$ffb0
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	move.l	a2,-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	cmpi.b	#$3a,-76(a5)
-	addq.w	#8,sp
-	bne.w	_LAB_56c10
-	clr.b	-76(a5)
-	pea	-79(a5)
-	jsr	_FUN_56b36(pc)
-	tst.w	d0
-	addq.w	#4,sp
-	bgt.w	_LAB_56c10
-	moveq	#-1,d0
-_LAB_56c08:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_56c10:
-	lea	_DAT_755f8(a4),a0
-	move.l	a0,d0
-	addq.l	#3,d0
-	andi.l	#$fffffffc,d0
-	move.l	d0,_DAT_755f4(a4)
-	tst.l	_DAT_73e52(a4)
-	beq.w	_LAB_56c36
-	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
-	clr.l	_DAT_73e52(a4)
-	addq.w	#4,sp
-_LAB_56c36:
-	pea	(-$2).w
-	move.l	a2,-(sp)
-	jsr	_ALV_70c00(a4)                     ; far call -> _Lock
-	move.l	d0,_DAT_73e52(a4)
-	addq.w	#8,sp
-	beq.w	_LAB_56c6c
-	move.l	_DAT_755f4(a4),-(sp)
-	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_Examine
-	tst.l	d0
-	addq.w	#8,sp
-	beq.w	_LAB_56c5e
-	moveq	#0,d0
-	bra.w	_LAB_56c08
-_LAB_56c5e:
-	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
-	clr.l	_DAT_73e52(a4)
-	addq.w	#4,sp
-_LAB_56c6c:
-	moveq	#-1,d0
-	bra.w	_LAB_56c08
+; _FUN_56bd4 [$56bd4-$56c70] is implemented in C (src/)
 
 ; _FUN_56c70 [$56c70-$56ca6] is implemented in C (src/)
 
@@ -277,140 +183,7 @@ _LAB_56d3e:
 	moveq	#0,d0
 	bra.w	_LAB_56d28
 
-;----------------------------------------------------------------------
-; _FUN_56d46   [$56d46]
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_56d46:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	28(sp),a2
-	lea	_DAT_755f8(a4),a0
-	move.l	a0,d0
-	andi.l	#$fffffffc,d0
-	move.l	d0,_DAT_755f4(a4)
-	clr.b	(a2)
-	clr.l	-(sp)
-	jsr	_FindTask
-	move.l	d0,d4
-	movea.l	d4,a0
-	tst.l	152(a0)
-	addq.w	#4,sp
-	bne.w	_LAB_56dac
-	move.w	#1,-(sp)
-	pea	_LAB_56ea0(pc)
-	jsr	_FUN_56cba(pc)
-	movea.l	d0,a3
-	move.l	a3,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
-	move.w	d0,d2
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.w	#2,-(sp)
-	movea.w	d2,a0
-	adda.l	a2,a0
-	move.l	a0,-(sp)
-	pea	_LAB_56ea4(pc)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	lea	30(sp),sp
-	bra.w	_LAB_56e9a
-_LAB_56dac:
-	movea.l	d4,a0
-	move.l	152(a0),d3
-	bra.w	_LAB_56e94
-_LAB_56db6:
-	move.l	_DAT_755f4(a4),-(sp)
-	move.l	d3,-(sp)
-	jsr	_Examine
-	tst.l	d0
-	addq.w	#8,sp
-	bne.w	_LAB_56dd0
-	pea	_LAB_56ea6(pc)
-	jsr	_FUN_55bee
-	addq.w	#4,sp
-_LAB_56dd0:
-	move.l	d3,-(sp)
-	jsr	_ParentDir
-	ext.l	d0
-	move.l	d0,d5
-	addq.w	#4,sp
-	bne.w	_LAB_56e2e
-	move.w	#2,-(sp)
-	movea.l	_DAT_755f4(a4),a0
-	addq.l	#8,a0
-	move.l	a0,-(sp)
-	jsr	_FUN_56cba(pc)
-	movea.l	d0,a3
-	move.l	a3,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#$4f,-(sp)
-	jsr	_FUN_55fe2
-	move.w	d0,d2
-	moveq	#$4f,d0
-	sub.w	d2,d0
-	move.w	d0,-(sp)
-	movea.w	d2,a0
-	adda.l	a2,a0
-	move.l	a0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.b	#$3a,-1(a2,d2.w)
-	lea	30(sp),sp
-	bra.w	_LAB_56e7e
-_LAB_56e2e:
-	movea.l	_DAT_755f4(a4),a0
-	addq.l	#8,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#$4f,-(sp)
-	jsr	_FUN_55fe2
-	move.w	d0,d2
-	moveq	#$4f,d0
-	sub.w	d2,d0
-	move.w	d0,-(sp)
-	movea.w	d2,a0
-	adda.l	a2,a0
-	move.l	a0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	movea.l	_DAT_755f4(a4),a0
-	addq.l	#8,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	movea.l	d4,a0
-	cmp.l	152(a0),d3
-	lea	24(sp),sp
-	beq.w	_LAB_56e7e
-	move.b	#$2f,-1(a2,d2.w)
-_LAB_56e7e:
-	clr.b	78(a2)
-	movea.l	d4,a0
-	cmp.l	152(a0),d3
-	beq.w	_LAB_56e92
-	move.l	d3,-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
-	addq.w	#4,sp
-_LAB_56e92:
-	move.l	d5,d3
-_LAB_56e94:
-	tst.l	d3
-	bne.w	_LAB_56db6
-_LAB_56e9a:
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _FUN_56d46 [$56d46-$56ea0] is implemented in C (src/)
 _LAB_56ea0:
 	dc.b	$53,$59,$53,$00
 _LAB_56ea4:

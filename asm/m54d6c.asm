@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_54d6c
-	xdef	_FUN_54da4
 	xdef	_FUN_54dd4
 	xdef	_FUN_54ea6
+	xref	_FUN_54d6c
+	xref	_FUN_54da4
 	xref	_FUN_54e34
 	xref	_FUN_54ff0
 	xref	_FUN_59efc
@@ -17,68 +17,23 @@
 	xref	_FUN_5aa28
 	xref	_FUN_5aa38
 	xref	_DoIO
-	xref	_FreeMem
 	xref	_GetMsg
 	xref	_OpenDevice
-	xref	_RemTask
-	xref	_SendIO
 	xref	_DAT_73e12
 	xref	_DAT_73e13
 	xref	_DAT_755bc
 	xref	_DAT_755bd
 	xref	_DAT_755be
-	xref	_DAT_755c0
 	xref	_DAT_755c6
 	xref	_DAT_755ca
 	xref	_DAT_755cc
 	xref	_DAT_755d6
-	xref	_DAT_755da
-	xref	_DAT_755db
-	xref	_DAT_755e0
-	xref	_DAT_755e4
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_54d6c   [$54d6c]
-; called from: $70a0a, _FUN_3fcc0, _FUN_54462
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_54d6c:
-	clr.b	_DAT_755db(a4)
-_LAB_54d70:
-	tst.b	_DAT_755da(a4)
-	beq.w	_LAB_54d78
-	bra.w	_LAB_54d70
-_LAB_54d78:
-	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_RemTask
-	pea	($300).w
-	move.l	_DAT_755e0(a4),-(sp)
-	jsr	_FreeMem
-	pea	($5c).w
-	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_FreeMem
-	lea	20(sp),sp
-	rts
+; _FUN_54d6c [$54d6c-$54da4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_54da4   [$54da4]
-; called from: _FUN_54dd4, _FUN_54ea6
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_54da4:
-	movea.l	_DAT_755d6(a4),a0
-	move.w	#9,28(a0)
-	lea	_DAT_755c0(a4),a0
-	movea.l	_DAT_755d6(a4),a1
-	move.l	a0,40(a1)
-	movea.l	_DAT_755d6(a4),a0
-	move.l	#$16,36(a0)
-	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_SendIO
-	addq.w	#4,sp
-	rts
+; _FUN_54da4 [$54da4-$54dd4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_54dd4   [$54dd4]
@@ -114,7 +69,7 @@ _LAB_54e0a:
 	add.l	d1,d0
 	lea	_DAT_73e13(a4),a0
 	move.b	0(a0,d0.l),_DAT_755be(a4)
-	jsr	_FUN_54da4(pc)
+	jsr	_FUN_54da4
 	bra.w	_FUN_54dd4
 _LAB_54e32:
 	rts
@@ -197,7 +152,7 @@ _LAB_54f36:
 	move.w	#1,-2(a5)
 	move.l	_DAT_755d6(a4),-(sp)
 	jsr	_DoIO
-	jsr	_FUN_54da4(pc)
+	jsr	_FUN_54da4
 	move.b	#1,_DAT_73e12(a4)
 	addq.w	#8,sp
 _LAB_54fb8:

@@ -7,6 +7,15 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UWORD DAT_70e7e;
 extern UBYTE DAT_749d0;
+extern __far BYTE LAB_272f5[];
+extern __far BYTE LAB_2730e[];
+extern __far BYTE LAB_27329[];
+extern __far BYTE LAB_2733e[];
+extern __far BYTE LAB_27358[];
+extern __far BYTE LAB_27372[];
+extern __far BYTE LAB_2738b[];
+extern __far BYTE LAB_273a4[];
+extern __far BYTE LAB_273b7[];
 
 /*
  * FUN_27030   [$27030, original module m27030]
@@ -68,4 +77,49 @@ LONG FUN_2716e(WORD p1,LONG p2)
 {
   FUN_5ab68((LONG)&DAT_749d0,p2);
   return 1;
+}
+
+/*
+ * FUN_27180   [$27180, original module m27030]
+ * called from: FUN_273d8
+ */
+void FUN_27180(void)
+
+{
+    LONG frame_[14];   /* original stack frame: auStack_28=-$28, local_20=-$20 */
+  UBYTE bVar1;
+  LONG p1;
+  LONG lVar2;
+  BYTE cVar3;
+
+  
+  FUN_4fa6e(0x53,"write.me",0,FUN_2716e);
+  bVar1 = true;
+  p1 = Lock((LONG)&DAT_749d0,-2);
+  if (p1 != 0) {
+    lVar2 = Info(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
+    if ((lVar2 != 0) && ((*(LONG *)((UBYTE *)frame_ + 8)) == 0x52)) {
+      bVar1 = false;
+    }
+    UnLock(p1);
+  }
+  if (bVar1) {
+    FUN_2c564(1);
+    FUN_4df80();
+    FUN_2cb00(6,4,0xf,0,(LONG)LAB_272f5);
+    FUN_2cb00(6,6,0xf,0,(LONG)LAB_2730e);
+    FUN_2cb00(6,8,0xf,0,(LONG)LAB_27329);
+    FUN_2cb00(6,10,0xf,0,(LONG)LAB_2733e);
+    FUN_2cb00(6,0xc,0xf,0,(LONG)LAB_27358);
+    FUN_2cb00(6,0xe,0xf,0,(LONG)LAB_27372);
+    FUN_2cb00(6,0x10,0xf,0,(LONG)LAB_2738b);
+    FUN_2cb00(6,0x12,0xf,0,(LONG)LAB_273a4);
+    FUN_2c564(0);
+    FUN_2c5e8();
+    cVar3 = FUN_39a7a((LONG)LAB_273b7,"Yes No",10,10);
+    if (cVar3 == 'N') {
+      FUN_4892e();
+    }
+  }
+  return;
 }

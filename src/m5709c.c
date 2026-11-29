@@ -6,8 +6,54 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_73e56;
+extern volatile ULONG DAT_73f24;
 extern volatile UBYTE DAT_7570a;
-extern volatile BYTE DAT_7570e;
+extern volatile UBYTE DAT_7570e;
+extern UBYTE * volatile DAT_75710;
+extern UBYTE * volatile DAT_75714;
+extern UBYTE * volatile DAT_75718;
+extern UBYTE * volatile DAT_7571c;
+extern UBYTE * volatile DAT_77f86;
+
+/*
+ * FUN_571ca   [$571ca, original module m5709c]
+ * called from: FUN_3fa6c, FUN_571da
+ */
+void FUN_571ca(void)
+
+{
+  FUN_5726e();
+  CloseDevice(DAT_77f86);
+  return;
+}
+
+/*
+ * FUN_571da   [$571da, original module m5709c]
+ * called from: FUN_4efd4
+ */
+void FUN_571da(void)
+
+{
+  WORD iVar1;
+  
+  FUN_5750c();
+  iVar1 = 0;
+  do {
+    if ((&DAT_73f24)[(LONG)iVar1 * 2] != 0) {
+      FreeMem((UBYTE *)(&DAT_73f24)[(LONG)iVar1 * 2],0x44);
+    }
+    iVar1 = iVar1 + 1;
+  } while (iVar1 < 4);
+  FUN_571ca();
+  FreeMem(DAT_7571c,0x12);
+  FreeMem(DAT_75718,0x36);
+  FreeMem(DAT_75714,0x6c);
+  FreeMem(DAT_75710,0x200);
+  FUN_5a9e2(*(UBYTE **)(DAT_77f86 + 0xe));
+  FreeMem(DAT_77f86,0x44);
+  DAT_7570e = 0;
+  return;
+}
 
 /*
  * FUN_5726c   [$5726c, original module m5709c]
@@ -17,30 +63,6 @@ void FUN_5726c(void)
 
 {
   return;
-}
-
-/*
- * FUN_5729a   [$5729a, original module m5709c]
- * called from: FUN_3fa40, FUN_3fa6c, FUN_3fd10
- */
-void FUN_5729a(WORD p1)
-
-{
-  DAT_7570e = (BYTE)p1;
-  if ((BYTE)p1 == '\0') {
-    FUN_5726e();
-  }
-  return;
-}
-
-/*
- * FUN_572a6   [$572a6, original module m5709c]
- * called from: FUN_3fa6c, FUN_3faf0, FUN_3fd10, FUN_57542, FUN_575e0, FUN_57648
- */
-BYTE FUN_572a6(void)
-
-{
-  return DAT_7570e;
 }
 
 /*

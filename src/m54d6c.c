@@ -6,7 +6,42 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_73e12;
+extern volatile UBYTE DAT_755c0;
 extern UBYTE * volatile DAT_755d6;
+extern volatile BYTE DAT_755da;
+extern volatile UBYTE DAT_755db;
+extern UBYTE * volatile DAT_755e0;
+extern UBYTE * volatile DAT_755e4;
+
+/*
+ * FUN_54d6c   [$54d6c, original module m54d6c]
+ * called from: FUN_3fcc0, FUN_54462
+ */
+void FUN_54d6c(void)
+
+{
+  DAT_755db = 0;
+  do {
+  } while (DAT_755da != '\0');
+  RemTask(DAT_755e4);
+  FreeMem(DAT_755e0,0x300);
+  FreeMem(DAT_755e4,0x5c);
+  return;
+}
+
+/*
+ * FUN_54da4   [$54da4, original module m54d6c]
+ * called from: FUN_54dd4, FUN_54ea6
+ */
+void FUN_54da4(void)
+
+{
+  *(UWORD *)(DAT_755d6 + 0x1c) = 9;
+  *(UBYTE **)(DAT_755d6 + 0x28) = &DAT_755c0;
+  *(ULONG *)(DAT_755d6 + 0x24) = 0x16;
+  SendIO(DAT_755d6);
+  return;
+}
 
 /*
  * FUN_54e34   [$54e34, original module m54d6c]

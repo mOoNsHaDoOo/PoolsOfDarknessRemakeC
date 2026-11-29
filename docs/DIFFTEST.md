@@ -81,3 +81,17 @@ elimina tutti in modo sistematico.
 | Ghidra stampa l'estensione con segno di un oggetto `undefined1/2` come `(int)x`: in C, con `x` dichiarato `UBYTE`, diventa senza segno (`0xBE` → `0x00BE` invece di `0xFFBE`) | il convertitore rende esplicita l'estensione: `(WORD)(BYTE)x` / `(UWORD)(UBYTE)x` |
 | Indirizzo di una stringa nell'hunk CODE senza etichetta (anche a indirizzo dispari) scritto come costante | anche queste costanti diventano simboli (`LAB_xxxxx`, `__far`) |
 | Tester: puntatori al codice originale nel run B, thunk ALV passati come puntatori a funzione, frame SAS/C più profondi, puntatori dentro gli argomenti variadici | normalizzati come gli argomenti fissi |
+
+## Gruppi residui (giro successivo)
+
+| Problema | Rimedio |
+|---|---|
+| La ricomposizione `(WORD)(x>>16),(WORD)x → (LONG)x` veniva applicata a tutte le chiamate, togliendo un argomento a funzioni con due parametri word | limitata agli argomenti delle funzioni variadiche |
+| Indirizzo di stringa costruito da Ghidra con `CONCAT22(hi, lo)` di due costanti separate | queste funzioni restano in assembler |
+| Tester: registri non usati da una funzione OS confrontati comunque | solo i registri dichiarati nell'FD dell'NDK 1.3 |
+| Tester: puntatore a funzione passato tramite un ALV generato da slink | l'ALV è seguito fino alla funzione |
+| Tester: parametro di uscita `char` (indirizzo dispari in Lattice, pari in SAS/C) | il valore simulato ha i due byte uguali |
+
+Restano casi singoli o dovuti a input casuali fuori dominio (es. indice di una
+tabella locale da 32 byte preso da un byte casuale fino a 255): la differenza
+riguarda solo letture oltre la fine della tabella.

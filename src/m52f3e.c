@@ -11,11 +11,14 @@ extern volatile UWORD DAT_7398c;
 extern volatile UBYTE DAT_73a0c;
 extern UBYTE DAT_73a0d;
 extern UBYTE DAT_73d0d;
-extern volatile LONG DAT_7559a;
+extern UBYTE * volatile DAT_7559a;
 extern volatile WORD DAT_755ae;
 extern volatile BYTE DAT_755b0;
 extern volatile BYTE DAT_755b1;
 extern volatile BYTE DAT_755b2;
+extern volatile ULONG DAT_755e8;
+extern volatile ULONG DAT_755ec;
+extern UBYTE * volatile DAT_755f0;
 extern volatile WORD DAT_77de8;
 extern volatile WORD DAT_77dea;
 extern volatile WORD DAT_77dec;
@@ -64,6 +67,26 @@ void FUN_52f98(void)
 
 {
   FUN_52f9c();
+  return;
+}
+
+/*
+ * FUN_52f9c   [$52f9c, original module m52f3e]
+ * called from: FUN_2c5e8, FUN_2c76c, FUN_52f98, FUN_5320a, FUN_53e98
+ */
+void FUN_52f9c(void)
+
+{
+  LONG lVar1;
+  LONG lVar2;
+  
+  DAT_755b1 = '\x01' - DAT_755b1;
+  DAT_755b0 = '\x01' - DAT_755b0;
+  ScreenToFront((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
+  lVar1 = FUN_54424();
+  do {
+    lVar2 = FUN_54424();
+  } while (lVar2 == lVar1);
   return;
 }
 
@@ -304,12 +327,30 @@ void FUN_53650(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_537f8   [$537f8, original module m52f3e]
+ * FUN_53760   [$53760, original module m52f3e]
  */
-void FUN_537f8(void)
+void FUN_53760(WORD p1)
 
 {
-  *(UBYTE *)(DAT_7559a + 0x18) = 0xff;
+  DAT_7559a = (UBYTE *)((&DAT_77f06)[(WORD)DAT_755b0] + 0x54);
+  if ((p1 & 0x100U) == 0) {
+    SetAPen(DAT_7559a,(LONG)(WORD)(p1 & 0x1f));
+    SetDrMd(DAT_7559a,0);
+  }
+  else {
+    SetDrMd(DAT_7559a,2);
+    DAT_7559a[0x18] = (UBYTE)p1 & 0x1f;
+  }
+  return;
+}
+
+/*
+ * FUN_537ce   [$537ce, original module m52f3e]
+ */
+void FUN_537ce(WORD p1,WORD p2,WORD p3,WORD p4)
+
+{
+  RectFill(DAT_7559a,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
   return;
 }
 
@@ -633,5 +674,28 @@ void FUN_53fcc(LONG p1,WORD p2,WORD p3)
     puVar1 = puVar1 + DAT_77f3a;
     p2 = p2 + -1;
   }
+  return;
+}
+
+/*
+ * FUN_5439a   [$5439a, original module m52f3e]
+ * called from: FUN_4e220
+ */
+void FUN_5439a(void)
+
+{
+  LONG lVar1;
+  
+  DAT_755f0 = (UBYTE *)AllocMem(0x28,0x10003);
+  DAT_755f0[8] = 5;
+  DAT_755f0[9] = 0;
+  lVar1 = FUN_5a950((UBYTE *)0x0,0,0);
+  *(LONG *)(DAT_755f0 + 0xe) = lVar1;
+  OpenDevice("timer.device",0,(LONG)DAT_755f0,0);
+  *(UWORD *)(DAT_755f0 + 0x1c) = 10;
+  DoIO(DAT_755f0);
+  DAT_755ec = *(ULONG *)(DAT_755f0 + 0x20);
+  DAT_755e8 = *(ULONG *)(DAT_755f0 + 0x24);
+  FUN_54cd2();
   return;
 }

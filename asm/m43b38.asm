@@ -4,82 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_43b38
-	xref	_FUN_45db4
-	xref	_ALV_70108
-	xref	_ALV_7011a
-	xref	_ALV_70162
-	xref	_ALV_701e6
-	xref	_ALV_70282
-	xref	_DAT_7347a
-	xref	_CurrentPlayer
-	xref	_DAT_757f2
+	xref	_FUN_43b38
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_43b38   [$43b38]
-; called from: _FUN_44d32
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_43b38:
-	link.w	a5,#$fffc
-	move.l	_DAT_757f2(a4),-4(a5)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
-	pea	-4(a5)
-	move.w	#$b,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
-	movea.l	-4(a5),a0
-	moveq	#0,d0
-	move.b	391(a0),d0
-	move.w	d0,-(sp)
-	move.l	-4(a5),-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7011a(a4)                     ; far call -> _FUN_22d80
-	tst.b	d0
-	lea	20(sp),sp
-	beq.w	_LAB_43be6
-	move.l	_DAT_7347a(a4),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#$79,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	move.w	#$79,-(sp)
-	jsr	_FUN_45db4
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$1b,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
-	pea	_LAB_43bea(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#$79,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	move.w	#$79,-(sp)
-	jsr	_FUN_45db4
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$76,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
-	lea	40(sp),sp
-_LAB_43be6:
-	unlk	a5
-	rts
+; _FUN_43b38 [$43b38-$43bea] is implemented in C (src/)
 _LAB_43bea:
 	dc.b	'begins to dance wildly',0
 	dc.b	$00

@@ -159,7 +159,7 @@ void FUN_3264e(UBYTE *p1)
           p1[0x3a] = 0xff;
           puVar4[0x3a] = puVar4[0x3a] - (-1 - bVar5);
           bVar5 = puVar4[0x3a];
-          FUN_28a28((LONG)CurrentPlayer,puVar4,0,0,0,0);
+          FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,puVar4,0,0,0,0);
           p1 = puVar4;
         }
       }

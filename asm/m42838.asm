@@ -4,67 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42838
-	xref	_ALV_70222
-	xref	_ALV_7071a
-	xref	_ALV_7072c
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_ALV_7074a
-	xref	_ALV_7075c
-	xref	_CurrentPlayer
-	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_FUN_42838
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42838   [$42838]
-; called from: _FUN_44d32
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_42838:
-	movem.l	a2,-(sp)
-	movea.l	_CurrentPlayer(a4),a2
-	move.l	a2,-(sp)
-	jsr	_ALV_7074a(a4)                     ; far call -> _FUN_49610
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7071a(a4)                     ; far call -> _FUN_48f3e
-	clr.w	-(sp)
-	move.b	_DAT_76c51(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7075c(a4)                     ; far call -> _FUN_49ace
-	move.w	#8,-(sp)
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_428ac(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
-	lea	36(sp),sp
-	movem.l	(sp)+,a2
-	rts
+; _FUN_42838 [$42838-$428ac] is implemented in C (src/)
 _LAB_428ac:
 	dc.b	'teleports',0
 

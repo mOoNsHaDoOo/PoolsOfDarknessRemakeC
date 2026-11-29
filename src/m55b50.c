@@ -7,8 +7,12 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG DAT_73e2e;
 extern ULONG * volatile DAT_73e4e;
+extern volatile UWORD DAT_75700;
+extern volatile LONG DAT_75702;
 extern UBYTE * volatile DAT_75706;
+extern __far BYTE LAB_55c70[];
 extern __far BYTE LAB_56924[];
+extern __far BYTE LAB_56ae8[];
 
 /*
  * FUN_55b54   [$55b54, original module m55b50]
@@ -88,6 +92,28 @@ void FUN_55c06(WORD p1)
   puVar1 = DAT_75706 + 1;
   *DAT_75706 = (UBYTE)p1;
   DAT_75706 = puVar1;
+  return;
+}
+
+/*
+ * FUN_55c38   [$55c38, original module m55b50]
+ */
+void FUN_55c38(LONG p1,...)
+
+{
+  WORD sVar1;
+  LONG p1_00;
+  UWORD uStack00000008;
+  UBYTE *p2;
+  UBYTE *p1_01;
+  UBYTE auStack_104 [320];   /* Ghidra: 256 */
+  
+  p1_01 = auStack_104;
+  FUN_55c14((LONG)p1_01,(LONG)LAB_55c70,p1,&uStack00000008);
+  sVar1 = FUN_5ab76(auStack_104);
+  p2 = auStack_104;
+  p1_00 = Output();
+  Write(p1_00,(LONG)p2,CONCAT22(sVar1,(WORD)((ULONG)p1_01 >> 0x10)));
   return;
 }
 
@@ -228,6 +254,24 @@ void FUN_55d6e(WORD p1)
 }
 
 /*
+ * FUN_55d7c   [$55d7c, original module m55b50]
+ * called from: FUN_55d6e
+ */
+void FUN_55d7c(WORD p1)
+
+{
+  LONG p1_00;
+  LONG p2;
+  LONG p3;
+  
+  p3 = 1;
+  p2 = (LONG)&p1 + 1;
+  p1_00 = Output();
+  Write(p1_00,p2,p3);
+  return;
+}
+
+/*
  * FUN_55d94   [$55d94, original module m55b50]
  * called from: FUN_4f84c
  */
@@ -261,6 +305,71 @@ LONG FUN_55dd0(WORD p1)
 
 {
   return (&DAT_73e2e)[p1];
+}
+
+/*
+ * FUN_55de2   [$55de2, original module m55b50]
+ * called from: FUN_36310, FUN_370b8, FUN_4da5e
+ */
+WORD FUN_55de2(WORD p1,LONG p2,WORD p3)
+
+{
+  LONG lVar1;
+  
+  lVar1 = Write((&DAT_73e2e)[p1],p2,(LONG)p3);
+  return (WORD)lVar1;
+}
+
+/*
+ * FUN_55e06   [$55e06, original module m55b50]
+ */
+void FUN_55e06(WORD p1,WORD p2)
+
+{
+  Seek((&DAT_73e2e)[p1],(LONG)p2 << 7,-1);
+  return;
+}
+
+/*
+ * FUN_55e2e   [$55e2e, original module m55b50]
+ * called from: FUN_2c020, FUN_35270, FUN_36b78, FUN_370b8, FUN_51328, FUN_51db6, FUN_51e4e
+ */
+LONG FUN_55e2e(WORD p1,LONG p2,WORD p3)
+
+{
+  LONG lVar1;
+  
+  if (p3 == 0) {
+    p3 = -1;
+  }
+  else if (p3 == 1) {
+    p3 = 0;
+  }
+  else if (p3 == 2) {
+    p3 = 1;
+  }
+  lVar1 = Seek((&DAT_73e2e)[p1],p2,(LONG)p3);
+  if (lVar1 < 0) {
+    lVar1 = -1;
+  }
+  else {
+    lVar1 = Seek((&DAT_73e2e)[p1],0,0);
+  }
+  return lVar1;
+}
+
+/*
+ * FUN_55e9c   [$55e9c, original module m55b50]
+ * called from: FUN_51a06, FUN_520b6
+ */
+LONG FUN_55e9c(WORD p1)
+
+{
+  LONG lVar1;
+  
+  lVar1 = Seek((&DAT_73e2e)[p1],0,1);
+  lVar1 = Seek((&DAT_73e2e)[p1],lVar1,-1);
+  return lVar1;
 }
 
 /*
@@ -441,6 +550,18 @@ WORD FUN_5606c(UBYTE *p1,UBYTE *p2)
     sVar1 = 0;
   }
   return sVar1;
+}
+
+/*
+ * FUN_560ea   [$560ea, original module m55b50]
+ * called from: FUN_4f84c
+ */
+LONG FUN_560ea(WORD p1)
+
+{
+  Close((&DAT_73e2e)[p1]);
+  (&DAT_73e2e)[p1] = 0xffffffff;
+  return 0;
 }
 
 /*
@@ -715,4 +836,15 @@ WORD FUN_56a60(UBYTE *p1,UBYTE *p2)
     p1 = p1 + 1;
     p2 = p2 + 1;
   } while( true );
+}
+
+/*
+ * FUN_56ace   [$56ace, original module m55b50]
+ */
+void FUN_56ace(void)
+
+{
+  DAT_75702 = Open((LONG)LAB_56ae8,0x3ee);
+  DAT_75700 = 1;
+  return;
 }

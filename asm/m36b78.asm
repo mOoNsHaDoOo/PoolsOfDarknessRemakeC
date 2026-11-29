@@ -5,30 +5,22 @@
 	include	"pod.i"
 
 	xdef	_FUN_36b78
-	xdef	_FUN_36cc8
-	xref	_FUN_355c2
+	xdef	_LAB_36d5c
 	xref	_FUN_35bf0
+	xref	_FUN_36cc8
 	xref	_FUN_3736c
 	xref	_ALV_701e6
 	xref	_ALV_702b8
 	xref	_ALV_70594
 	xref	_ALV_7059a
-	xref	_ALV_706a2
 	xref	_ALV_706f0
-	xref	_ALV_708e2
 	xref	_ALV_70a74
 	xref	_ALV_70a98
-	xref	_ALV_70ab0
-	xref	_ALV_70be8
 	xref	_DAT_74e24
-	xref	_DAT_74e2c
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
 	xref	_DAT_772d2
 	xref	_DAT_775a2
-	xref	_DAT_779e0
-	xref	_DAT_77ae8
 
 	section	text,code
 
@@ -167,58 +159,7 @@ _LAB_36cbe:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_36cc8   [$36cc8]
-; called from: _FUN_36d62
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_36cc8:
-	link.w	a5,#$ffb0
-	movea.l	_DAT_757ac(a4),a0
-	move.b	58(a0),_DAT_77ae8(a4)
-	move.b	#$5a,_DAT_779e0(a4)
-	move.l	_DAT_74e2c(a4),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	move.l	8(a5),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70ab0(a4)                     ; far call -> _FUN_568da
-	pea	_FUN_36b78(pc)
-	clr.w	-(sp)
-	pea	-79(a5)
-	clr.w	-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
-	lea	28(sp),sp
-_LAB_36d08:
-	tst.l	_CurrentPlayer(a4)
-	beq.w	_LAB_36d52
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$80,147(a0)
-	bcc.w	_LAB_36d26
-	move.w	#1,-(sp)
-	jsr	_FUN_355c2
-	addq.w	#2,sp
-	bra.w	_LAB_36d48
-_LAB_36d26:
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	189(a0),d0
-	move.w	d0,-(sp)
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	181(a0),d0
-	move.w	d0,-(sp)
-	pea	_LAB_36d5c(pc)
-	jsr	_ALV_706a2(a4)                     ; far call -> _FUN_46cea
-	addq.w	#8,sp
-_LAB_36d48:
-	movea.l	_CurrentPlayer(a4),a0
-	move.l	(a0),_CurrentPlayer(a4)
-	bra.w	_LAB_36d08
-_LAB_36d52:
-	move.l	_PartyList(a4),_CurrentPlayer(a4)
-	unlk	a5
-	rts
+; _FUN_36cc8 [$36cc8-$36d5c] is implemented in C (src/)
 _LAB_36d5c:
 	dc.b	'CPIC',0
 	dc.b	$00

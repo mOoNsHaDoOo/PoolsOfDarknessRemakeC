@@ -7,15 +7,9 @@
 	xdef	_LAB_55b50
 	xdef	_FUN_55bee
 	xdef	_FUN_55c14
-	xdef	_FUN_55c38
-	xdef	_FUN_55d7c
-	xdef	_FUN_55de2
-	xdef	_FUN_55e06
-	xdef	_FUN_55e2e
-	xdef	_FUN_55e9c
+	xdef	_LAB_55c70
 	xdef	_FUN_560a4
 	xdef	_FUN_560c8
-	xdef	_FUN_560ea
 	xdef	_FUN_561e2
 	xdef	_FUN_56262
 	xref	_FUN_55b54
@@ -23,6 +17,7 @@
 	xref	_FUN_55bb0
 	xref	_FUN_55bde
 	xref	_FUN_55c06
+	xref	_FUN_55c38
 	xref	_FUN_55c74
 	xref	_FUN_55c96
 	xref	_FUN_55cb8
@@ -31,8 +26,13 @@
 	xref	_FUN_55d28
 	xref	_FUN_55d4c
 	xref	_FUN_55d6e
+	xref	_FUN_55d7c
 	xref	_FUN_55d94
 	xref	_FUN_55dd0
+	xref	_FUN_55de2
+	xref	_FUN_55e06
+	xref	_FUN_55e2e
+	xref	_FUN_55e9c
 	xref	_FUN_55ee0
 	xref	_FUN_55f26
 	xref	_FUN_55f74
@@ -42,6 +42,7 @@
 	xref	_FUN_56034
 	xref	_FUN_56050
 	xref	_FUN_5606c
+	xref	_FUN_560ea
 	xref	_FUN_56120
 	xref	_FUN_56140
 	xref	_FUN_56168
@@ -51,14 +52,9 @@
 	xref	_FUN_5685a
 	xref	_FUN_56886
 	xref	_FUN_568da
-	xref	_Close
-	xref	_Output
 	xref	_Read
-	xref	_Seek
-	xref	_Write
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
-	xref	_ALV_70bee
 	xref	_DAT_73e2e
 	xref	_DAT_75706
 
@@ -107,28 +103,7 @@ _FUN_55c14:
 	lea	16(sp),sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_55c38   [$55c38]
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_FUN_55c38:
-	link.w	a5,#$ff00
-	pea	12(a5)
-	move.l	8(a5),-(sp)
-	pea	_LAB_55c70(pc)
-	pea	-256(a5)
-	bsr.w	_FUN_55c14
-	pea	-256(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	pea	-256(a5)
-	jsr	_Output
-	move.l	d0,-(sp)
-	jsr	_Write
-	lea	26(sp),sp
-	unlk	a5
-	rts
+; _FUN_55c38 [$55c38-$55c70] is implemented in C (src/)
 _LAB_55c70:
 	dc.b	$25,$72,$00,$00
 
@@ -148,145 +123,19 @@ _LAB_55c70:
 
 ; _FUN_55d6e [$55d6e-$55d7c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55d7c   [$55d7c]
-; called from: _FUN_55d6e
-; stack parameters: 4(sp) addr
-;----------------------------------------------------------------------
-_FUN_55d7c:
-	pea	($1).w
-	pea	9(sp)
-	jsr	_Output
-	move.l	d0,-(sp)
-	jsr	_Write
-	lea	12(sp),sp
-	rts
+; _FUN_55d7c [$55d7c-$55d94] is implemented in C (src/)
 
 ; _FUN_55d94 [$55d94-$55dd0] is implemented in C (src/)
 
 ; _FUN_55dd0 [$55dd0-$55de2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55de2   [$55de2]
-; called from: $70a70, _FUN_36310, _FUN_370b8, _FUN_4da5e
-; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
-;----------------------------------------------------------------------
-_FUN_55de2:
-	movea.w	10(sp),a0
-	move.l	a0,-(sp)
-	move.l	10(sp),-(sp)
-	move.w	12(sp),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Write
-	lea	12(sp),sp
-	rts
+; _FUN_55de2 [$55de2-$55e06] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55e06 (unreferenced)   [$55e06]
-; stack parameters: 4(sp) word, 6(sp) word
-;----------------------------------------------------------------------
-_FUN_55e06:
-	pea	(-$1).w
-	move.w	10(sp),d0
-	ext.l	d0
-	asl.l	#7,d0
-	move.l	d0,-(sp)
-	move.w	12(sp),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Seek
-	lea	12(sp),sp
-	rts
+; _FUN_55e06 [$55e06-$55e2e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55e2e   [$55e2e]
-; called from: $70a76, _FUN_2c020, _FUN_35270, _FUN_36b78, _FUN_370b8, _FUN_51328, _FUN_51db6, _FUN_51e4e
-; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
-;----------------------------------------------------------------------
-_FUN_55e2e:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d3
-	move.w	18(sp),d2
-	move.w	d2,d0
-	bra.w	_LAB_55e4a
-_LAB_55e3e:
-	moveq	#-1,d2
-	bra.w	_LAB_55e56
-_LAB_55e42:
-	moveq	#0,d2
-	bra.w	_LAB_55e56
-_LAB_55e46:
-	moveq	#1,d2
-	bra.w	_LAB_55e56
-_LAB_55e4a:
-	tst.w	d0
-	beq.w	_LAB_55e3e
-	subq.w	#1,d0
-	beq.w	_LAB_55e42
-	subq.w	#1,d0
-	beq.w	_LAB_55e46
-_LAB_55e56:
-	movea.w	d2,a0
-	move.l	a0,-(sp)
-	move.l	18(sp),-(sp)
-	move.w	d3,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Seek
-	tst.l	d0
-	lea	12(sp),sp
-	bge.w	_LAB_55e80
-	moveq	#-1,d0
-_LAB_55e7a:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_55e80:
-	clr.l	-(sp)
-	clr.l	-(sp)
-	move.w	d3,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Seek
-	lea	12(sp),sp
-	bra.w	_LAB_55e7a
+; _FUN_55e2e [$55e2e-$55e9c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55e9c   [$55e9c]
-; called from: _FUN_51a06, _FUN_520b6
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_FUN_55e9c:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d3
-	pea	($1).w
-	clr.l	-(sp)
-	move.w	d3,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Seek
-	move.l	d0,d2
-	pea	(-$1).w
-	move.l	d2,-(sp)
-	move.w	d3,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Seek
-	lea	24(sp),sp
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_55e9c [$55e9c-$55ee0] is implemented in C (src/)
 
 ; _FUN_55ee0 [$55ee0-$55f26] is implemented in C (src/)
 
@@ -341,29 +190,7 @@ _FUN_560c8:
 	lea	12(sp),sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_560ea   [$560ea]
-; called from: _FUN_4f84c
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_FUN_560ea:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Close
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	#$ffffffff,0(a0,d0.l)
-	moveq	#0,d0
-	addq.w	#4,sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_560ea [$560ea-$56120] is implemented in C (src/)
 
 ; _FUN_56120 [$56120-$56140] is implemented in C (src/)
 

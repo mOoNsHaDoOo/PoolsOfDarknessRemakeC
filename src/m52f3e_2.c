@@ -7,36 +7,44 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_738e2;
 extern UBYTE DAT_7398c;
-extern volatile BYTE DAT_755b1;
-extern volatile ULONG DAT_77f06;
+extern volatile LONG DAT_77f06;
+extern volatile LONG DAT_77f0a;
 extern volatile WORD DAT_77f3a;
 extern UBYTE * volatile DAT_77f42;
 
 /*
- * FUN_53e98   [$53e98, original module m52f3e_2]
- * called from: FUN_2c5e8, FUN_2c76c, FUN_50890
+ * FUN_53d88   [$53d88, original module m52f3e_2]
+ * called from: FUN_53dee, FUN_53e88
  */
-void FUN_53e98(LONG p1)
+void FUN_53d88(WORD p1)
 
 {
   LONG lVar1;
   
-  FUN_53e28((UBYTE *)p1);
   if (DAT_738e2 == '\0') {
-    lVar1 = 0x10;
+    if ((BYTE)p1 == '\0') {
+      lVar1 = 0x10;
+    }
+    else {
+      lVar1 = 0x14;
+    }
   }
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&DAT_7398c,lVar1);
-  FUN_52f9c();
+  LoadRGB4(DAT_77f06 + 0x2c,(LONG)&DAT_7398c,lVar1);
   if (DAT_738e2 == '\0') {
-    lVar1 = 0x10;
+    if ((BYTE)p1 == '\0') {
+      lVar1 = 0x10;
+    }
+    else {
+      lVar1 = 0x14;
+    }
   }
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&DAT_7398c,lVar1);
+  LoadRGB4(DAT_77f0a + 0x2c,(LONG)&DAT_7398c,lVar1);
   return;
 }
 

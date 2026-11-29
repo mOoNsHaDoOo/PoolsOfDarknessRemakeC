@@ -4,24 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_52122
-	xref	_FUN_520b6
-	xref	_ALV_708e2
+	xref	_FUN_52122
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_52122 (unreferenced)   [$52122]
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_52122:
-	pea	_FUN_520b6
-	clr.w	-(sp)
-	pea	_LAB_5213a(pc)
-	move.w	#$41,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
-	lea	12(sp),sp
-	rts
+; _FUN_52122 [$52122-$5213a] is implemented in C (src/)
 _LAB_5213a:
 	dc.b	'table.dec',0
 

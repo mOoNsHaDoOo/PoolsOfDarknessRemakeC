@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_54424
-	xdef	_FUN_54462
 	xdef	_FUN_54492
 	xdef	_FUN_544e8
 	xdef	_FUN_54740
@@ -14,6 +13,7 @@
 	xdef	_FUN_54bae
 	xref	_FUN_4f06a
 	xref	_FUN_53fc2
+	xref	_FUN_54462
 	xref	_FUN_544d4
 	xref	_FUN_544da
 	xref	_FUN_5454a
@@ -22,7 +22,6 @@
 	xref	_FUN_546b2
 	xref	_FUN_549a8
 	xref	_FUN_54a9a
-	xref	_FUN_54d6c
 	xref	_FUN_5a44a
 	xref	_FUN_5a950
 	xref	_FUN_5a9e2
@@ -86,23 +85,7 @@ _FUN_54424:
 	move.l	d1,d0
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_54462   [$54462]
-; called from: _FUN_4e276
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_54462:
-	jsr	_FUN_54d6c
-	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_CloseDevice
-	movea.l	_DAT_755f0(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
-	pea	($28).w
-	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_FreeMem
-	lea	16(sp),sp
-	rts
+; _FUN_54462 [$54462-$54492] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_54492   [$54492]

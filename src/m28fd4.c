@@ -5,9 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_7325e;
+extern volatile BYTE DAT_75e26;
+extern volatile BYTE DAT_76ad4;
 extern __far BYTE LAB_29068[];
 extern __far BYTE LAB_2906a[];
 extern __far BYTE LAB_2911e[];
+extern __far UBYTE LAB_292a6;
+extern __far BYTE LAB_292a8[];
+extern __far BYTE LAB_292b2[];
+extern __far BYTE LAB_292b5[];
+extern __far BYTE LAB_292c0[];
 
 /*
  * FUN_28fd4   [$28fd4, original module m28fd4]
@@ -66,6 +74,48 @@ void FUN_2906e(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
     uVar2 = FUN_3d10a((LONG)auStack_2d);
     lVar1 = FUN_3d578((LONG)LAB_2911e,(UWORD)(UBYTE)p1[0x81]);
     FUN_2cb00((uVar2 & 0xff) + (p2 & 0xffU),p3 & 0xff,10,0,lVar1);
+  }
+  return;
+}
+
+/*
+ * FUN_29122   [$29122, original module m28fd4]
+ * called from: FUN_13a64, FUN_13b8e, FUN_17710, FUN_185cc, FUN_18be8, FUN_1930c, FUN_19d44, FUN_1a252 ...
+ */
+void FUN_29122(UBYTE *p1)
+
+{
+  UBYTE bVar1;
+  BYTE cVar2;
+  
+  if (DAT_75e26 != '\0') {
+    DAT_75e26 = '\0';
+    FUN_2d546(0x17,1,0x26,0x15);
+    FUN_29bce(p1,&LAB_292a6,1,0);
+    FUN_2cb00(0x17,3,10,0,(LONG)LAB_292a8);
+    FUN_2906e(p1,0x21,3,0,0);
+    FUN_2cb00(0x17,5,10,0,(LONG)LAB_292b2);
+    FUN_28fd4(p1,0x1a,5);
+    DAT_76ad4 = '\x05';
+    if (*(LONG *)(p1 + 0xc) != 0) {
+      FUN_28a28((WORD)((ULONG)p1 >> 0x10),(WORD)p1,*(UBYTE **)(p1 + 0xc),0,0,0,0);
+      FUN_2cde2(0x17,7,0x26,9,10,0,1,*(UBYTE **)(p1 + 0xc));
+    }
+    bVar1 = DAT_76ad4 + 1;
+    if (p1[0x184] == '\0') {
+      FUN_2cb00(0x17,bVar1 + 1,0xf,0,*(LONG *)(&DAT_7325e + (LONG)(WORD)(BYTE)p1[0x5e] * 4));
+    }
+    else {
+      cVar2 = FUN_292ca((LONG)p1);
+      if (cVar2 == '\0') {
+        if (**(BYTE **)(p1 + 0x40) != '\0') {
+          FUN_2cb00(0x17,bVar1 + 1,0xf,0,(LONG)LAB_292c0);
+        }
+      }
+      else {
+        FUN_2cb00(0x17,bVar1 + 1,0xf,0,(LONG)LAB_292b5);
+      }
+    }
   }
   return;
 }

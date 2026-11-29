@@ -6,7 +6,6 @@
 
 	xdef	_FUN_59b62
 	xdef	_FUN_59db6
-	xdef	_FUN_59ebe
 	xdef	_FUN_59efc
 	xdef	_FUN_59f68
 	xdef	_FUN_5a10c
@@ -24,6 +23,7 @@
 	xref	_FUN_59d74
 	xref	_FUN_59d8a
 	xref	_FUN_59da0
+	xref	_FUN_59ebe
 	xref	_FUN_5a336
 	xref	_FUN_5a950
 	xref	_FUN_5a9e2
@@ -35,7 +35,6 @@
 	xref	_FreeMem
 	xref	_GetMsg
 	xref	_OpenDevice
-	xref	_SendIO
 	xref	_Wait
 	xref	_SetPointer
 	xref	_DAT_73f62
@@ -218,30 +217,7 @@ _LAB_59e4e:
 _LAB_59ebc:
 	bra.w	_LAB_59e46
 
-;----------------------------------------------------------------------
-; _FUN_59ebe   [$59ebe]
-; called from: _FUN_59efc, _FUN_5a114
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_59ebe:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.w	#2,28(a2)
-	cmpa.l	_DAT_75746(a4),a2
-	bne.w	_LAB_59edc
-	lea	_DAT_75745(a4),a0
-	move.l	a0,40(a2)
-	bra.w	_LAB_59ee4
-_LAB_59edc:
-	lea	_DAT_75744(a4),a0
-	move.l	a0,40(a2)
-_LAB_59ee4:
-	move.l	#1,36(a2)
-	move.l	a2,-(sp)
-	jsr	_SendIO
-	addq.w	#4,sp
-	movem.l	(sp)+,a2
-	rts
+; _FUN_59ebe [$59ebe-$59efc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_59efc   [$59efc]
@@ -265,7 +241,7 @@ _LAB_59f0a:
 	move.b	_DAT_75744(a4),_DAT_75743(a4)
 	move.b	#1,_DAT_75742(a4)
 	move.l	_DAT_7574a(a4),-(sp)
-	bsr.w	_FUN_59ebe
+	jsr	_FUN_59ebe
 	moveq	#1,d0
 	addq.w	#4,sp
 	bra.w	_LAB_59f08
@@ -279,7 +255,7 @@ _LAB_59f36:
 	move.b	_DAT_75745(a4),_DAT_75743(a4)
 	move.b	#1,_DAT_75742(a4)
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_59ebe(pc)
+	jsr	_FUN_59ebe
 	moveq	#1,d0
 	addq.w	#4,sp
 	bra.w	_LAB_59f08
@@ -555,7 +531,7 @@ _LAB_5a1c4:
 	move.l	_DAT_7574a(a4),-(sp)
 	jsr	_DoIO
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_59ebe(pc)
+	jsr	_FUN_59ebe
 	clr.l	-(sp)
 	clr.l	-(sp)
 	jsr	_FUN_5a950
@@ -586,7 +562,7 @@ _LAB_5a1c4:
 	move.l	_DAT_75746(a4),-(sp)
 	jsr	_DoIO
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_59ebe(pc)
+	jsr	_FUN_59ebe
 	lea	54(sp),sp
 _LAB_5a2a0:
 	jsr	_FUN_59efc(pc)

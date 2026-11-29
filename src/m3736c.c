@@ -5,47 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern volatile LONG DAT_757ac;
-extern LONG * volatile PartyList;
-
-/*
- * FUN_3736c   [$3736c, original module m3736c]
- * called from: FUN_28112, FUN_36856, FUN_368dc, FUN_36b78
- */
-void FUN_3736c(UBYTE *p1)
-
-{
-  LONG *plVar1;
-  BYTE acStack_c [72];   /* Ghidra: 8 */
-  
-  p1[0xbd] = 0xff;
-  if (PartyList == (LONG *)0x0) {
-    PartyList = (LONG *)p1;
-  }
-  else {
-    for (plVar1 = PartyList; *plVar1 != 0; plVar1 = (LONG *)*plVar1) {
-    }
-    *plVar1 = (LONG)p1;
-  }
-  CurrentPlayer = p1;
-  FUN_553be(acStack_c,8,0);
-  for (plVar1 = PartyList; plVar1 != (LONG *)0x0; plVar1 = (LONG *)*plVar1) {
-    if (*(UBYTE *)((LONG)plVar1 + 0xbd) < 8) {
-      acStack_c[(WORD)(UWORD)*(UBYTE *)((LONG)plVar1 + 0xbd)] = '\x01';
-    }
-  }
-  CurrentPlayer[0xbd] = 0;
-  while (((UBYTE)CurrentPlayer[0xbd] < 8 && (acStack_c[(WORD)(UWORD)(UBYTE)CurrentPlayer[0xbd]] != '\0')))
-  {
-    CurrentPlayer[0xbd] = CurrentPlayer[0xbd] + '\x01';
-  }
-  *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + '\x01';
-  if ((p1[0x93] & 0x80) != 0) {
-    FUN_4c210(p1);
-  }
-  return;
-}
+extern volatile BYTE DAT_779e0;
+extern __far BYTE LAB_37484[];
 
 /*
  * FUN_37432   [$37432, original module m3736c]
@@ -56,5 +17,22 @@ void FUN_37432(WORD p1,WORD p2,WORD p3)
 {
   FUN_38438((UBYTE *)&p1);
   FUN_38438((UBYTE *)&p3);
+  return;
+}
+
+/*
+ * FUN_37446   [$37446, original module m3736c]
+ * called from: FUN_37260, FUN_4dd14
+ */
+void FUN_37446(void)
+
+{
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  
+  FUN_4d9b6();
+  if (DAT_779e0 != 'Z') {
+    FUN_55c14((LONG)auStack_2d,(LONG)LAB_37484,(WORD)DAT_779e0);
+    FUN_4fa6e(0x53,auStack_2d,0,FUN_4db74);
+  }
   return;
 }

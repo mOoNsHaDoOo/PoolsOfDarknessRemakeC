@@ -4,18 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_52f4e
-	xdef	_FUN_52f9c
 	xdef	_LAB_5341a
 	xdef	_FUN_53470
-	xdef	_FUN_53760
-	xdef	_FUN_537ce
 	xdef	_FUN_54178
 	xdef	_FUN_5417a
-	xdef	_FUN_5439a
 	xref	_FUN_52f3e
+	xref	_FUN_52f4e
 	xref	_FUN_52f8e
 	xref	_FUN_52f98
+	xref	_FUN_52f9c
 	xref	_FUN_52fe0
 	xref	_FUN_53000
 	xref	_FUN_5320a
@@ -26,6 +23,8 @@
 	xref	_FUN_533d8
 	xref	_FUN_5341e
 	xref	_FUN_53650
+	xref	_FUN_53760
+	xref	_FUN_537ce
 	xref	_FUN_537f8
 	xref	_FUN_53804
 	xref	_FUN_539f4
@@ -48,29 +47,11 @@
 	xref	_FUN_54008
 	xref	_FUN_5404a
 	xref	_FUN_54116
-	xref	_LAB_54416
-	xref	_FUN_54cd2
-	xref	_FUN_55bb0
-	xref	_FUN_5a950
-	xref	_AllocMem
-	xref	_DoIO
-	xref	_OpenDevice
-	xref	_ALV_709fc
-	xref	_ALV_70c18
-	xref	_ALV_70c30
-	xref	_ALV_70c3c
-	xref	_ALV_70c48
-	xref	_ALV_70c54
-	xref	_ALV_70c5a
-	xref	_ALV_70c6c
-	xref	_DAT_738d8
-	xref	_GfxBase
-	xref	_IntuitionBase
+	xref	_FUN_5439a
 	xref	_DAT_738e2
 	xref	_DAT_73a0c
 	xref	_DAT_73a0d
 	xref	_DAT_73e10
-	xref	_DAT_7559a
 	xref	_DAT_7559e
 	xref	_DAT_755a0
 	xref	_DAT_755a2
@@ -80,78 +61,21 @@
 	xref	_DAT_755aa
 	xref	_DAT_755ac
 	xref	_DAT_755b0
-	xref	_DAT_755b1
-	xref	_DAT_755e8
-	xref	_DAT_755ec
-	xref	_DAT_755f0
-	xref	_DAT_77f06
-	xref	_DAT_77f0a
 	xref	_DAT_77f0e
-	xref	_DAT_77f36
 	xref	_DAT_77f3a
-	xref	_DAT_77f3e
 	xref	_DAT_77f42
 
 	section	text,code
 
 ; _FUN_52f3e [$52f3e-$52f4e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_52f4e   [$52f4e]
-; called from: _FUN_52f8e
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_52f4e:
-	move.l	_DAT_77f36(a4),-(sp)
-	jsr	_ALV_70c5a(a4)                     ; far call -> _CloseWindow
-	move.l	_DAT_77f3e(a4),-(sp)
-	jsr	_ALV_70c5a(a4)                     ; far call -> _CloseWindow
-	move.l	_DAT_77f06(a4),-(sp)
-	jsr	_ALV_70c54(a4)                     ; far call -> _CloseScreen
-	move.l	_DAT_77f0a(a4),-(sp)
-	jsr	_ALV_70c54(a4)                     ; far call -> _CloseScreen
-	jsr	_FUN_55bb0
-	move.l	_GfxBase(a4),-(sp)
-	jsr	_ALV_70c18(a4)                     ; far call -> _CloseLibrary
-	move.l	_IntuitionBase(a4),-(sp)
-	jsr	_ALV_70c18(a4)                     ; far call -> _CloseLibrary
-	move.b	#1,_DAT_738d8(a4)
-	lea	24(sp),sp
-	rts
+; _FUN_52f4e [$52f4e-$52f8e] is implemented in C (src/)
 
 ; _FUN_52f8e [$52f8e-$52f98] is implemented in C (src/)
 
 ; _FUN_52f98 [$52f98-$52f9c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_52f9c   [$52f9c]
-; called from: $7099e, _FUN_2c5e8, _FUN_2c76c, _FUN_52f98, _FUN_5320a, _FUN_53e98
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_52f9c:
-	movem.l	d2,-(sp)
-	moveq	#1,d0
-	sub.b	_DAT_755b1(a4),d0
-	move.b	d0,_DAT_755b1(a4)
-	moveq	#1,d0
-	sub.b	_DAT_755b0(a4),d0
-	move.b	d0,_DAT_755b0(a4)
-	move.b	_DAT_755b1(a4),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77f06(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70c6c(a4)                     ; far call -> _ScreenToFront
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
-	move.l	d0,d2
-	addq.w	#4,sp
-_LAB_52fd2:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
-	cmp.l	d2,d0
-	beq.w	_LAB_52fd2
-	movem.l	(sp)+,d2
-	rts
+; _FUN_52f9c [$52f9c-$52fe0] is implemented in C (src/)
 
 ; _FUN_52fe0 [$52fe0-$53000] is implemented in C (src/)
 
@@ -352,65 +276,9 @@ _LAB_5364a:
 
 ; _FUN_53650 [$53650-$53760] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_53760   [$53760]
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_FUN_53760:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	move.b	_DAT_755b0(a4),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77f06(a4),a0
-	move.l	0(a0,d0.l),_DAT_7559a(a4)
-	addi.l	#$54,_DAT_7559a(a4)
-	btst	#8,d2
-	beq.w	_LAB_537a8
-	pea	($2).w
-	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c48(a4)                     ; far call -> _SetDrMd
-	move.w	d2,d0
-	andi.w	#$1f,d0
-	movea.l	_DAT_7559a(a4),a0
-	move.b	d0,24(a0)
-	addq.w	#8,sp
-	bra.w	_LAB_537c8
-_LAB_537a8:
-	move.w	d2,d0
-	andi.w	#$1f,d0
-	ext.l	d0
-	move.l	d0,-(sp)
-	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c3c(a4)                     ; far call -> _SetAPen
-	clr.l	-(sp)
-	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c48(a4)                     ; far call -> _SetDrMd
-	lea	16(sp),sp
-_LAB_537c8:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_53760 [$53760-$537ce] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_537ce (unreferenced)   [$537ce]
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_FUN_537ce:
-	movea.w	8(sp),a0
-	subq.l	#1,a0
-	move.l	a0,-(sp)
-	movea.w	14(sp),a0
-	subq.l	#1,a0
-	move.l	a0,-(sp)
-	movea.w	12(sp),a0
-	move.l	a0,-(sp)
-	movea.w	18(sp),a0
-	move.l	a0,-(sp)
-	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c30(a4)                     ; far call -> _RectFill
-	lea	20(sp),sp
-	rts
+; _FUN_537ce [$537ce-$537f8] is implemented in C (src/)
 
 ; _FUN_537f8 [$537f8-$53804] is implemented in C (src/)
 
@@ -758,40 +626,6 @@ _LAB_54394:
 	movem.l	(sp)+,d2-d7/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5439a   [$5439a]
-; called from: _FUN_4e220
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5439a:
-	pea	($10003).l
-	pea	($28).w
-	jsr	_AllocMem
-	move.l	d0,_DAT_755f0(a4)
-	movea.l	_DAT_755f0(a4),a0
-	move.b	#5,8(a0)
-	movea.l	_DAT_755f0(a4),a0
-	clr.b	9(a0)
-	clr.l	-(sp)
-	clr.l	-(sp)
-	jsr	_FUN_5a950
-	movea.l	_DAT_755f0(a4),a0
-	move.l	d0,14(a0)
-	clr.l	-(sp)
-	move.l	_DAT_755f0(a4),-(sp)
-	clr.l	-(sp)
-	pea	_LAB_54416
-	jsr	_OpenDevice
-	movea.l	_DAT_755f0(a4),a0
-	move.w	#$a,28(a0)
-	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_DoIO
-	movea.l	_DAT_755f0(a4),a0
-	move.l	32(a0),_DAT_755ec(a4)
-	movea.l	_DAT_755f0(a4),a0
-	move.l	36(a0),_DAT_755e8(a4)
-	jsr	_FUN_54cd2
-	lea	36(sp),sp
-	rts
+; _FUN_5439a [$5439a-$54416] is implemented in C (src/)
 
 	end

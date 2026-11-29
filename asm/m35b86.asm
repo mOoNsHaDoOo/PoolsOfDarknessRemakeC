@@ -4,10 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_35b86
-	xdef	_FUN_35bb6
 	xdef	_FUN_35bf0
-	xref	_FUN_357de
+	xref	_FUN_35b86
+	xref	_FUN_35bb6
 	xref	_FUN_35fd8
 	xref	_ALV_70156
 	xref	_ALV_702be
@@ -15,61 +14,18 @@
 	xref	_ALV_703ea
 	xref	_ALV_70594
 	xref	_ALV_7059a
-	xref	_ALV_708e2
 	xref	_ALV_70a98
-	xref	_ALV_70ab0
-	xref	_ALV_70be8
 	xref	_SpellTable
 	xref	_DAT_74e24
-	xref	_DAT_74e2c
 	xref	_DAT_757a2
 	xref	_DAT_76ae0
 	xref	_DAT_775a2
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_35b86   [$35b86]
-; called from: _FUN_362b6
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_35b86:
-	link.w	a5,#$ffd6
-	move.l	8(a5),-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	move.l	12(a5),_DAT_74e24(a4)
-	pea	_FUN_357de
-	clr.w	-(sp)
-	pea	-41(a5)
-	move.w	#$53,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
-	lea	20(sp),sp
-	unlk	a5
-	rts
+; _FUN_35b86 [$35b86-$35bb6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_35bb6   [$35bb6]
-; called from: _FUN_362b6
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_35bb6:
-	link.w	a5,#$ffb0
-	move.l	12(a5),_DAT_74e24(a4)
-	move.l	_DAT_74e2c(a4),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	move.l	8(a5),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70ab0(a4)                     ; far call -> _FUN_568da
-	pea	_FUN_35bf0(pc)
-	clr.w	-(sp)
-	pea	-79(a5)
-	clr.w	-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
-	lea	28(sp),sp
-	unlk	a5
-	rts
+; _FUN_35bb6 [$35bb6-$35bf0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_35bf0   [$35bf0]

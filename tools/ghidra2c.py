@@ -130,6 +130,47 @@ def fix_undefined_ext(c, body, a):
     return c
 
 
+def concat_address(body):
+    """CONCAT22(hi, lo) where hi/lo are assigned constants that together
+    form an address inside the program (a pointer split by Ghidra into two
+    words): such an address can not be relocated by the converter"""
+    for m in re.finditer(r'CONCAT22\((\w+),\s*(\w+)\)', body):
+        def consts(v):
+            if re.match(r'^(0x[0-9a-f]+|\d+)$', v):
+                return {int(v, 0)}
+            return {int(x, 0) for x in re.findall(r'\b%s\s*=\s*(0x[0-9a-f]+|\d+);' % re.escape(v), body)}
+        for h in consts(m.group(1)):
+            for l in consts(m.group(2)):
+                a = (h << 16) | (l & 0xffff)
+                if 0x10000 <= a < 0x5d2e0 or 0x70000 <= a < 0x80000:
+                    return True
+    return False
+
+
+VARIADIC_NAMES = set()
+MERGE_RX = re.compile(r'\(WORD\)\(\(ULONG\)([A-Za-z_][\w.>-]*|\(\w+\)[A-Za-z_]\w*) >> 0x10\),\s*\(WORD\)\1(?=[,)])')
+
+
+def merge_variadic_longs(t):
+    out = []
+    i = 0
+    rx = re.compile(r'\b(%s)\(' % '|'.join(map(re.escape, sorted(VARIADIC_NAMES)))) if VARIADIC_NAMES else None
+    while rx:
+        m = rx.search(t, i)
+        if not m:
+            break
+        j = m.end()
+        depth = 1
+        while j < len(t) and depth:
+            depth += {'(': 1, ')': -1}.get(t[j], 0)
+            j += 1
+        out.append(t[i:m.end()])
+        out.append(MERGE_RX.sub(r'(LONG)\1', t[m.end():j]))
+        i = j
+    out.append(t[i:])
+    return ''.join(out)
+
+
 def load_names():
     p = os.path.join(ROOT, 'tools/names.json')
     return {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
@@ -189,6 +230,8 @@ def main():
     for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
         if l.startswith('FUNC ') and l.rstrip().endswith('...'):
             variadic.add(int(l.split()[1], 16))
+    for v in variadic:
+        VARIADIC_NAMES.add(addr_name(v, names, p))
     skip_manual = set()
     sm = os.path.join(ROOT, 'c_skip.txt')
     if os.path.exists(sm):
@@ -215,6 +258,8 @@ def main():
         reason = None
         if a in manual:
             reason = 'hand-written (c_manual.txt)'
+        elif concat_address(body):
+            reason = 'program address split into two words (CONCAT22)'
         elif a in a4gen:
             reason = 'a4 general'
         elif a in interior:
@@ -264,9 +309,9 @@ def main():
         t = SYMRX.sub(symrep, t)
         # variadic calls: Ghidra splits a long argument into two words
         # "(WORD)((ULONG)x >> 0x10),(WORD)x"; the pushed bytes are the same
-        # as one long, so write it as one
-        t = re.sub(r'\(WORD\)\(\(ULONG\)([A-Za-z_][\w.>-]*|\(\w+\)[A-Za-z_]\w*) >> 0x10\),\s*\(WORD\)\1(?=[,)])',
-                   r'(LONG)\1', t)
+        # as one long, so write it as one -- only inside calls to variadic
+        # functions (elsewhere the two words are two real parameters)
+        t = merge_variadic_longs(t)
 
         # numeric constants that are really addresses of code/data objects
         def numrep(m):

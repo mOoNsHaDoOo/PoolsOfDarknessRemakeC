@@ -9,7 +9,9 @@ extern UBYTE * volatile CurrentPlayer;
 extern volatile UBYTE DAT_72727;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_75b12;
+extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_76ad2;
+extern volatile BYTE DAT_77902;
 
 /*
  * FUN_24da8   [$24da8, original module m24da8]
@@ -31,6 +33,25 @@ void FUN_24da8(UBYTE *p1,UBYTE *p2)
       if (DAT_75b12 != '\x05') {
         FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
       }
+    }
+  }
+  return;
+}
+
+/*
+ * FUN_24e6a   [$24e6a, original module m24da8]
+ * called from: FUN_26a40
+ */
+void FUN_24e6a(UBYTE *p1,UBYTE *p2,WORD p3)
+
+{
+  if ((BYTE)p3 == '\0') {
+    if (p1[0x5f] == (BYTE)((ULONG)(LONG)(WORD)((UBYTE)p2[4] & 0x80) / 0x80)) {
+      FUN_2402c((WORD)((ULONG)p1 >> 0x10),(WORD)p1,(WORD)((ULONG)p2 >> 0x10),(WORD)p2,0);
+    }
+    else {
+      DAT_76952 = DAT_76952 + -1;
+      DAT_77902 = DAT_77902 + -1;
     }
   }
   return;
