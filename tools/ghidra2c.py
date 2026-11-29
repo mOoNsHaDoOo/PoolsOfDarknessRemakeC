@@ -102,6 +102,34 @@ def frame_transform(c):
     return '\n'.join(lines[:b + 1] + hdr + keep + [''] + [body])
 
 
+def fix_undefined_ext(c, body, a):
+    """Ghidra prints a sign extension of an 'undefined1/2' object as a plain
+    signed cast, e.g. (int)DAT_x, and a zero extension as (uint)DAT_x.
+    In C the result depends on the declared type (UBYTE/UWORD here), so
+    make the extension explicit: (WORD)(BYTE)x  /  (UWORD)(UBYTE)x."""
+    und = {}
+    gf = os.path.join(GH, 'c', '%05x.g' % a)
+    if os.path.exists(gf):
+        for l in open(gf):
+            ga, t, n, gname = l.rstrip('\n').split('|')
+            if t in ('undefined1', 'undefined', 'undefined2'):
+                und[int(ga, 16)] = 1 if t != 'undefined2' else 2
+    names = []
+    for ad, sz in und.items():
+        for nm in set(re.findall(r'\b(?:DAT|LAB)_%05x\b' % ad, c)):
+            names.append((nm, sz))
+    # locals declared undefined1/undefined2
+    for m in re.finditer(r'^\s+(UBYTE|UWORD) (\w+);', c, re.M):
+        if re.search(r'undefined[12]? %s;' % m.group(2), body):
+            names.append((m.group(2), 1 if m.group(1) == 'UBYTE' else 2))
+    for nm, sz in names:
+        sg, us = ('BYTE', 'UBYTE') if sz == 1 else ('WORD', 'UWORD')
+        tgt = r'(\(&%s\)\[[^\]\[]*\]|\b%s\b(?!\s*\[))' % (nm, nm)
+        c = re.sub(r'\((WORD|LONG)\)\s*' + tgt, lambda m: '(%s)(%s)%s' % (m.group(1), sg, m.group(2)), c)
+        c = re.sub(r'\((UWORD|ULONG)\)\s*' + tgt, lambda m: '(%s)(%s)%s' % (m.group(1), us, m.group(2)), c)
+    return c
+
+
 def load_names():
     p = os.path.join(ROOT, 'tools/names.json')
     return {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
@@ -245,7 +273,16 @@ def main():
             v = int(m.group(1), 16)
             if v % 0x100 == 0:
                 return m.group(0)
-            if p.in_code(v) and (v in p.labels or v in p.funcs):
+            def code_string(x):
+                # NUL-terminated text inside a data area of the code hunk
+                o = p.owner.get(x)
+                if o is not None and o in p.insn:
+                    return False
+                k = 0
+                while p.in_code(x + k) and 32 <= p.b(x + k, 1)[0] < 127 and k < 200:
+                    k += 1
+                return k >= 1 and p.b(x + k, 1) == b'\0'
+            if p.in_code(v) and (v in p.labels or v in p.funcs or code_string(v)):
                 if v in p.funcs and v in p.insn:
                     return '(LONG)%s' % addr_name(v, names, p)
                 used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
@@ -355,6 +392,7 @@ def main():
     cf = []
     for a, body in sorted(bodies.items()):
         c = conv(body, a)
+        c = fix_undefined_ext(c, body, a)
         if split_struct(body):
             c = frame_transform(c)
         # local arrays: Ghidra sizes them from the accesses it sees; string

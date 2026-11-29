@@ -6,11 +6,61 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG CurrentPlayer;
+extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
+extern volatile ULONG DAT_75e2a;
+extern volatile UBYTE DAT_76c50;
+extern volatile BYTE DAT_76c51;
 extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
+extern volatile UBYTE DAT_76d44;
+extern __far UBYTE LAB_41aa8;
 extern __far BYTE LAB_41ba6[];
+
+/*
+ * FUN_419a4   [$419a4, original module m419a4]
+ * called from: FUN_44d32
+ */
+void FUN_419a4(void)
+
+{
+  WORD sVar1;
+  UBYTE bVar2;
+  ULONG uVar3;
+  UWORD uVar4;
+  WORD p5;
+  UBYTE *p6;
+  
+  DAT_76c53 = 1;
+  if (DAT_758e2 == 0x85) {
+    sVar1 = FUN_22f4e(1,3);
+    bVar2 = (BYTE)sVar1 * '\x02' + 1;
+  }
+  else {
+    bVar2 = FUN_2aad2((UWORD)DAT_758e2,0);
+  }
+  if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
+    FUN_37bd4((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
+    for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
+      *(ULONG *)(&DAT_757ee + uVar3 * 4) = (&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar3 * 4]]
+      ;
+    }
+    DAT_76c52 = DAT_76d44;
+  }
+  FUN_49334((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,0,8);
+  if (DAT_758e2 == 0x73) {
+    uVar4 = (UWORD)bVar2;
+  }
+  else {
+    uVar4 = 0;
+  }
+  p6 = &LAB_41aa8;
+  p5 = 9;
+  sVar1 = FUN_22f82((UWORD)bVar2,6);
+  FUN_45e88((UWORD)DAT_758e2,0,0,uVar4 + sVar1,p5,(LONG)p6);
+  return;
+}
 
 /*
  * FUN_41aaa   [$41aaa, original module m419a4]

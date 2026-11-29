@@ -7,6 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731be;
+extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_74e14;
 extern volatile BYTE DAT_74e19;
 extern volatile LONG DAT_757ac;
@@ -22,6 +23,8 @@ extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2e;
 extern UBYTE DAT_76f96;
 extern volatile BYTE DAT_772b6;
+extern volatile UBYTE DAT_772c0;
+extern volatile UBYTE DAT_772c1;
 extern volatile WORD DAT_772c6;
 extern volatile WORD DAT_772c8;
 extern volatile WORD DAT_772ce;
@@ -264,6 +267,28 @@ void FUN_30436(void)
   DAT_76ea4 = DAT_76ea4 + 1;
   FUN_5ab68((LONG)auStack_2d,(LONG)DAT_731be);
   FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
+  FUN_381ee();
+  return;
+}
+
+/*
+ * FUN_30470   [$30470, original module m2fdfa]
+ * called from: FUN_2fdfa
+ */
+void FUN_30470(void)
+
+{
+  BYTE cVar1;
+  
+  DAT_76ea4 = DAT_76ea4 + 1;
+  FUN_4891c((LONG)&DAT_772c0,4);
+  cVar1 = FUN_38292(DAT_7347a);
+  if (cVar1 == '\0') {
+    DAT_772c1 = 1;
+  }
+  else {
+    DAT_772c0 = 1;
+  }
   FUN_381ee();
   return;
 }

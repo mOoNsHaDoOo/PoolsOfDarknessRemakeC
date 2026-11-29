@@ -9,11 +9,13 @@ extern volatile WORD DAT_7235e;
 extern volatile UBYTE DAT_72362;
 extern volatile BYTE DAT_72363;
 extern volatile BYTE DAT_72368;
+extern UBYTE * volatile DAT_731ba;
 extern volatile LONG DAT_74e30;
 extern volatile LONG DAT_74e34;
 extern volatile BYTE DAT_74e38;
 extern volatile BYTE DAT_74e39;
 extern volatile BYTE DAT_74f2c;
+extern volatile UBYTE DAT_757c6;
 extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_77930;
 extern volatile WORD DAT_77932;
@@ -171,6 +173,31 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   }
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
   return cVar1;
+}
+
+/*
+ * FUN_39a7a   [$39a7a, original module m38cec]
+ * called from: FUN_1153c, FUN_115b0, FUN_12cda, FUN_14722, FUN_1a252, FUN_2121e, FUN_27180, FUN_273d8 ...
+ */
+BYTE FUN_39a7a(LONG p1,UBYTE *p2,WORD p3,WORD p4)
+
+{
+  WORD sVar1;
+  BYTE cVar2;
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
+  
+  cVar2 = (BYTE)p4;
+  sVar1 = FUN_56a0e(p2,DAT_731ba);
+  if (sVar1 == 0) {
+    FUN_38a84((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+    cVar2 = FUN_38e8e((WORD)cVar2,auStack_54);
+  }
+  else {
+    FUN_383a4((WORD)cVar2);
+    cVar2 = '\r';
+    DAT_757c6 = 0;
+  }
+  return cVar2;
 }
 
 /*

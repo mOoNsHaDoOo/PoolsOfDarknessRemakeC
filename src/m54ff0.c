@@ -16,6 +16,9 @@ extern volatile WORD DAT_77de8;
 extern volatile UWORD DAT_77dea;
 extern volatile WORD DAT_77dec;
 extern volatile UWORD DAT_77dee;
+extern __far BYTE LAB_55b48[];
+extern __far BYTE LAB_55b4b[];
+extern __far BYTE LAB_55b50[];
 
 /*
  * FUN_54ff0   [$54ff0, original module m54ff0]
@@ -348,4 +351,31 @@ LONG FUN_55ad4(LONG p1)
     lVar1 = 0;
   }
   return lVar1;
+}
+
+/*
+ * FUN_55aea   [$55aea, original module m54ff0]
+ */
+LONG FUN_55aea(LONG p1,...)
+
+{
+  WORD sVar1;
+  UWORD uStack00000008;
+  
+  FUN_55bee((LONG)LAB_55b48,p1,&uStack00000008);
+  do {
+    sVar1 = FUN_59f68();
+    if (sVar1 == 8) break;
+    if (sVar1 == 0x20) {
+L_55b04:
+      FUN_55bee((LONG)LAB_55b4b);
+      return 1;
+    }
+    if (sVar1 == 0x4e) break;
+    if (sVar1 == 0x59) goto L_55b04;
+    if (sVar1 == 0x6e) break;
+    if (sVar1 == 0x79) goto L_55b04;
+  } while (sVar1 != 0x7f);
+  FUN_55bee((LONG)LAB_55b50);
+  return 0;
 }

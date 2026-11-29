@@ -20,7 +20,8 @@
 	xdef	_FUN_557aa
 	xdef	_FUN_55958
 	xdef	_FUN_559dc
-	xdef	_FUN_55aea
+	xdef	_LAB_55b48
+	xdef	_LAB_55b4b
 	xref	_FUN_53f12
 	xref	_FUN_53f18
 	xref	_FUN_54ff0
@@ -39,11 +40,9 @@
 	xref	_FUN_55a6c
 	xref	_FUN_55a9a
 	xref	_FUN_55ad4
-	xref	_LAB_55b50
-	xref	_FUN_55bee
+	xref	_FUN_55aea
 	xref	_FUN_59a14
 	xref	_FUN_5a362
-	xref	_ALV_70ba6
 	xref	_DAT_77de8
 	xref	_DAT_77dea
 	xref	_DAT_77dec
@@ -959,48 +958,7 @@ _LAB_55a20:
 
 ; _FUN_55ad4 [$55ad4-$55aea] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55aea (unreferenced)   [$55aea]
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_FUN_55aea:
-	pea	8(sp)
-	move.l	8(sp),-(sp)
-	pea	_LAB_55b48(pc)
-	jsr	_FUN_55bee
-	lea	12(sp),sp
-_LAB_55afe:
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
-	bra.w	_LAB_55b20
-_LAB_55b04:
-	pea	_LAB_55b4b(pc)
-	jsr	_FUN_55bee
-	moveq	#1,d0
-	addq.w	#4,sp
-_LAB_55b10:
-	rts
-_LAB_55b12:
-	pea	_LAB_55b50
-	jsr	_FUN_55bee
-	moveq	#0,d0
-	addq.w	#4,sp
-	bra.w	_LAB_55b10
-_LAB_55b20:
-	subq.w	#8,d0
-	beq.w	_LAB_55b12
-	subi.w	#$18,d0
-	beq.w	_LAB_55b04
-	subi.w	#$2e,d0
-	beq.w	_LAB_55b12
-	subi.w	#$b,d0
-	beq.w	_LAB_55b04
-	subi.w	#$15,d0
-	beq.w	_LAB_55b12
-	subi.w	#$b,d0
-	beq.w	_LAB_55b04
-	subq.w	#6,d0
-	beq.w	_LAB_55b12
-	bra.w	_LAB_55afe
+; _FUN_55aea [$55aea-$55b48] is implemented in C (src/)
 _LAB_55b48:
 	dc.b	$25,$72,$00
 _LAB_55b4b:

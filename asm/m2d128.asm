@@ -9,7 +9,6 @@
 	xdef	_LAB_2d49a
 	xdef	_FUN_2d49e
 	xdef	_FUN_2d524
-	xdef	_FUN_2d730
 	xdef	_FUN_2d746
 	xref	_FUN_2cb00
 	xref	_FUN_2d460
@@ -21,9 +20,9 @@
 	xref	_FUN_2d5d4
 	xref	_FUN_2d614
 	xref	_FUN_2d636
+	xref	_FUN_2d730
 	xref	_ALV_70330
 	xref	_ALV_704da
-	xref	_ALV_706de
 	xref	_ALV_70870
 	xref	_ALV_70894
 	xref	_ALV_7089a
@@ -409,19 +408,7 @@ _FUN_2d524:
 
 ; _FUN_2d636 [$2d636-$2d730] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2d730   [$2d730]
-; called from: _FUN_2cde2, _FUN_2d636
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_2d730:
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
-	move.l	_DAT_731ba(a4),-(sp)
-	move.w	#$f,-(sp)
-	clr.w	-(sp)
-	jsr	_FUN_2d49e(pc)
-	addq.w	#8,sp
-	rts
+; _FUN_2d730 [$2d730-$2d746] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2d746 (unreferenced)   [$2d746]

@@ -4,13 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_11722
+	xdef	_LAB_117f2
 	xdef	_FUN_11ae4
 	xdef	_FUN_11b8a
 	xdef	_FUN_11f2e
-	xref	_FUN_113f4
-	xref	_FUN_1153c
-	xref	_FUN_115b0
+	xref	_FUN_11722
 	xref	_FUN_117f4
 	xref	_FUN_11862
 	xref	_FUN_11950
@@ -18,25 +16,14 @@
 	xref	_FUN_11bb6
 	xref	_FUN_11d14
 	xref	_FUN_11ed2
-	xref	_ALV_7004e
 	xref	_ALV_700fc
 	xref	_ALV_70126
 	xref	_ALV_70156
-	xref	_ALV_701aa
-	xref	_ALV_701bc
 	xref	_ALV_70222
 	xref	_ALV_7024c
-	xref	_ALV_70288
-	xref	_ALV_70402
-	xref	_ALV_70498
-	xref	_ALV_70516
 	xref	_ALV_7065a
-	xref	_DAT_735a2
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
-	xref	_DAT_757b0
-	xref	_DAT_757c6
 	xref	_DAT_757f2
 	xref	_DAT_758e2
 	xref	_DAT_75a7c
@@ -44,94 +31,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_11722   [$11722]
-; called from: _FUN_12566
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_11722:
-	movem.l	d2-d3,-(sp)
-	move.b	#$ff,d2
-	moveq	#1,d3
-	move.b	#1,_DAT_757b0(a4)
-_LAB_11732:
-	cmpi.b	#5,d2
-	beq.w	_LAB_117ec
-	move.w	#5,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_735a2(a4),-(sp)
-	pea	_LAB_117f2(pc)
-	jsr	_ALV_70516(a4)                     ; far call -> _FUN_39666
-	move.b	d0,d2
-	move.b	_DAT_757b0(a4),d3
-	tst.b	_DAT_757c6(a4)
-	lea	14(sp),sp
-	beq.w	_LAB_11796
-	cmpi.b	#$1b,d2
-	bne.w	_LAB_11770
-	moveq	#5,d2
-	bra.w	_LAB_11794
-_LAB_11770:
-	clr.w	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
-	lea	14(sp),sp
-_LAB_11794:
-	bra.w	_LAB_117e8
-_LAB_11796:
-	moveq	#0,d0
-	move.b	d2,d0
-	bra.w	_LAB_117d4
-_LAB_1179c:
-	jsr	_FUN_113f4
-	bra.w	_LAB_117e4
-_LAB_117a2:
-	movea.l	_DAT_757ac(a4),a0
-	cmpi.b	#1,32(a0)
-	bls.w	_LAB_117b2
-	jsr	_ALV_701aa(a4)                     ; far call -> _FUN_28604
-_LAB_117b2:
-	bra.w	_LAB_117e4
-_LAB_117b4:
-	jsr	_FUN_115b0
-	bra.w	_LAB_117e4
-_LAB_117ba:
-	jsr	_ALV_7004e(a4)                     ; far call -> _FUN_1d9a4
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
-	bra.w	_LAB_117e4
-_LAB_117c4:
-	jsr	_FUN_1153c
-	bra.w	_LAB_117e4
-_JTAB_117ca:
-	dc.w	_LAB_1179c-_LAB_117e2
-	dc.w	_LAB_117a2-_LAB_117e2
-	dc.w	_LAB_117b4-_LAB_117e2
-	dc.w	_LAB_117ba-_LAB_117e2
-	dc.w	_LAB_117c4-_LAB_117e2
-_LAB_117d4:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_117e4
-	add.w	d0,d0
-	move.w	_JTAB_117ca(pc,d0.w),d0
-_LAB_117e0:
-	jmp	_LAB_117e2(pc,d0.w)
-_LAB_117e2	equ	_LAB_117e0+2
-_LAB_117e4:
-	move.b	d3,_DAT_757b0(a4)
-_LAB_117e8:
-	bra.w	_LAB_11732
-_LAB_117ec:
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_11722 [$11722-$117f2] is implemented in C (src/)
 _LAB_117f2:
 	dc.b	$00,$00
 

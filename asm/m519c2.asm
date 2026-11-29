@@ -4,17 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51a2a
+	xdef	_LAB_51aba
+	xdef	_LAB_51abe
 	xref	_FUN_519c2
 	xref	_FUN_51a06
-	xref	_ALV_7088e
-	xref	_ALV_708e2
-	xref	_ALV_7092a
-	xref	_ALV_70948
-	xref	_ALV_70a20
-	xref	_ALV_70aaa
-	xref	_ALV_70be8
-	xref	_DAT_75598
+	xref	_FUN_51a2a
 
 	section	text,code
 
@@ -22,56 +16,7 @@
 
 ; _FUN_51a06 [$51a06-$51a2a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_51a2a   [$51a2a]
-; called from: _FUN_4fd9c, _FUN_51f66
-; stack parameters: 4(sp) byte, 6(sp) long, 10(sp) word
-;----------------------------------------------------------------------
-_FUN_51a2a:
-	link.w	a5,#$ffa0
-	movem.l	d2,-(sp)
-	move.w	14(a5),d2
-	move.l	10(a5),-(sp)
-	pea	-95(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	clr.w	-(sp)
-	pea	_LAB_51aba(pc)
-	pea	-95(a5)
-	jsr	_ALV_70aaa(a4)                     ; far call -> _FUN_56768
-	move.w	d2,-(sp)
-	pea	-95(a5)
-	jsr	_ALV_7092a(a4)                     ; far call -> _FUN_50d58
-	tst.b	d0
-	lea	24(sp),sp
-	bne.w	_LAB_51a80
-	move.w	d2,_DAT_75598(a4)
-	pea	_FUN_51a06
-	clr.w	-(sp)
-	pea	-95(a5)
-	move.b	9(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
-	lea	12(sp),sp
-_LAB_51a80:
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.w	d2,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	cmpi.l	#$474c4942,-16(a5)
-	lea	10(sp),sp
-	beq.w	_LAB_51ab2
-	pea	-95(a5)
-	pea	_LAB_51abe(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	addq.w	#8,sp
-_LAB_51ab2:
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_51a2a [$51a2a-$51aba] is implemented in C (src/)
 _LAB_51aba:
 	dc.b	$47,$4c,$42,$00
 _LAB_51abe:

@@ -6,6 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile WORD DAT_75598;
+extern __far BYTE LAB_51aba[];
+extern __far BYTE LAB_51abe[];
 
 /*
  * FUN_519c2   [$519c2, original module m519c2]
@@ -44,4 +46,35 @@ WORD FUN_51a06(WORD p1)
   p2 = FUN_55e9c(p1);
   cVar1 = FUN_519c2(p1,p2,p3);
   return (WORD)cVar1;
+}
+
+/*
+ * FUN_51a2a   [$51a2a, original module m519c2]
+ * called from: FUN_4fd9c, FUN_51f66
+ */
+void FUN_51a2a(WORD p1,LONG p2,WORD p3)
+
+{
+  BYTE cVar1;
+  UBYTE *p1_00;
+  LONG *p2_00;
+  WORD p3_00;
+  UBYTE auStack_63 [143];   /* Ghidra: 79 */
+  LONG local_14 [68];   /* Ghidra: 4 */
+  
+  FUN_5ab68((LONG)auStack_63,p2);
+  FUN_56768(auStack_63,(LONG)LAB_51aba,0);
+  cVar1 = FUN_50d58((LONG)auStack_63,p3);
+  if (cVar1 == '\0') {
+    DAT_75598 = p3;
+    FUN_4fa6e((WORD)(BYTE)p1,auStack_63,0,FUN_51a06);
+  }
+  p3_00 = 0x10;
+  p2_00 = local_14;
+  p1_00 = (UBYTE *)FUN_51420(p3);
+  FUN_553a0(p1_00,(UBYTE *)p2_00,p3_00);
+  if (local_14[0] != 0x474c4942) {
+    FUN_4e5b8((LONG)LAB_51abe,(LONG)auStack_63);
+  }
+  return;
 }

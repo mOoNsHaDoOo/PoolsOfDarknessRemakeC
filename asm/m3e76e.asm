@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_3e76e
-	xdef	_FUN_3ead2
 	xdef	_LAB_3ec48
 	xdef	_LAB_3ec55
 	xdef	_LAB_3ec59
@@ -93,16 +92,12 @@
 	xref	_FUN_38192
 	xref	_FUN_3819a
 	xref	_FUN_3b94e
-	xref	_FUN_3dfea
-	xref	_FUN_3e296
 	xref	_FUN_3e5d0
 	xref	_FUN_3ea3a
+	xref	_FUN_3ead2
 	xref	_ALV_701bc
-	xref	_ALV_701e6
 	xref	_ALV_70288
-	xref	_ALV_702d0
 	xref	_ALV_70372
-	xref	_ALV_7038a
 	xref	_ALV_703a2
 	xref	_ALV_703d8
 	xref	_ALV_70402
@@ -114,35 +109,16 @@
 	xref	_ALV_70552
 	xref	_ALV_70636
 	xref	_ALV_70690
-	xref	_ALV_706cc
-	xref	_ALV_706f0
-	xref	_ALV_707fe
-	xref	_ALV_70822
 	xref	_ALV_70a26
-	xref	_DAT_731ba
 	xref	_DAT_7343e
 	xref	_DAT_73442
 	xref	_DAT_7347a
 	xref	_DAT_73586
-	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_DAT_757c8
-	xref	_DAT_75b12
-	xref	_DAT_75b43
-	xref	_DAT_75e23
-	xref	_DAT_75e24
-	xref	_DAT_76ad4
-	xref	_DAT_76c4c
-	xref	_DAT_772c0
-	xref	_DAT_772c1
-	xref	_DAT_7759f
 	xref	_DAT_779d3
-	xref	_DAT_77a0c
-	xref	_DAT_77b21
-	xref	_DAT_77b22
 	xref	_DAT_77b23
 
 	section	text,code
@@ -428,114 +404,7 @@ _LAB_3ea22:
 
 ; _FUN_3ea3a [$3ea3a-$3ead2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3ead2   [$3ead2]
-; called from: $70626, _FUN_2edae
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_3ead2:
-	link.w	a5,#$fffc
-	movem.l	a2-a3,-(sp)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	46(a0)
-	move.w	#4,-(sp)
-	pea	_DAT_772c0(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
-	clr.b	_DAT_77b21(a4)
-	tst.b	_DAT_75e23(a4)
-	addq.w	#6,sp
-	bne.w	_LAB_3eafe
-	jsr	_FUN_3dfea
-_LAB_3eafe:
-	move.b	#6,_DAT_75b12(a4)
-	jsr	_FUN_3ea3a
-	tst.b	_DAT_75e23(a4)
-	beq.w	_LAB_3eb16
-_LAB_3eb0e:
-	movem.l	(sp)+,a2-a3
-	unlk	a5
-	rts
-_LAB_3eb16:
-	movea.l	_PartyList(a4),a3
-	move.b	#1,_DAT_772c1(a4)
-_LAB_3eb20:
-	move.l	a3,d0
-	beq.w	_LAB_3eb30
-	move.l	a3,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
-	movea.l	(a3),a3
-	addq.w	#4,sp
-	bra.w	_LAB_3eb20
-_LAB_3eb30:
-	tst.b	_DAT_75b43(a4)
-	bne.w	_LAB_3eb8e
-	tst.b	_DAT_77b22(a4)
-	beq.w	_LAB_3eb5e
-	movea.l	_DAT_76c4c(a4),a2
-_LAB_3eb40:
-	move.l	a2,d0
-	beq.w	_LAB_3eb58
-	move.l	a2,-4(a5)
-	movea.l	42(a2),a2
-	pea	-4(a5)
-	jsr	_ALV_706f0(a4)                     ; far call -> _FUN_48a04
-	addq.w	#4,sp
-	bra.w	_LAB_3eb40
-_LAB_3eb58:
-	clr.l	_DAT_76c4c(a4)
-	bra.w	_LAB_3eb68
-_LAB_3eb5e:
-	move.b	#1,_DAT_772c0(a4)
-	clr.b	_DAT_772c1(a4)
-_LAB_3eb68:
-	tst.b	_DAT_75e23(a4)
-	bne.w	_LAB_3eb88
-	move.l	_DAT_77a0c(a4),-(sp)
-	jsr	_FUN_3e296
-	tst.b	_DAT_779d3(a4)
-	addq.w	#4,sp
-	bne.w	_LAB_3eb84
-	tst.b	_DAT_77b23(a4)
-	beq.w	_LAB_3eb88
-_LAB_3eb84:
-	jsr	_FUN_3e76e(pc)
-_LAB_3eb88:
-	jsr	_ALV_707fe(a4)                     ; far call -> _FUN_4d9b6
-	bra.w	_LAB_3ebd2
-_LAB_3eb8e:
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
-	move.b	#2,_DAT_7759f(a4)
-	move.b	#6,_DAT_76ad4(a4)
-	pea	_LAB_3ec10(pc)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$25,-(sp)
-	move.w	#5,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
-	move.l	_DAT_731ba(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _FUN_2d49e
-	lea	26(sp),sp
-_LAB_3ebd2:
-	move.b	#1,_DAT_75e24(a4)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	1(a0)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	47(a0)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	28(a0)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	30(a0)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	29(a0)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	31(a0)
-	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
-	bra.w	_LAB_3eb0e
+; _FUN_3ead2 [$3ead2-$3ec10] is implemented in C (src/)
 _LAB_3ec10:
 	dc.b	'The monsters rejoice, for the party has been destroyed!',0
 _LAB_3ec48:

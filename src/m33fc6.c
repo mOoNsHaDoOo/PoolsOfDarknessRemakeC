@@ -5,16 +5,52 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CurrentPlayer;
 extern volatile UBYTE DAT_7130a;
 extern volatile UBYTE DAT_71e81;
 extern volatile UBYTE DAT_71e91;
 extern volatile UBYTE DAT_71e98;
 extern volatile UBYTE DAT_71e9f;
+extern volatile LONG DAT_73492;
+extern UBYTE * volatile DAT_734e6;
 extern volatile LONG DAT_74e1c;
 extern UBYTE * volatile DAT_74e20;
+extern volatile BYTE DAT_757c6;
+extern volatile UBYTE DAT_779c1;
 extern __far BYTE LAB_350c4[];
 extern __far BYTE LAB_350c7[];
 extern __far BYTE LAB_351cc[];
+
+/*
+ * FUN_33fc6   [$33fc6, original module m33fc6]
+ */
+WORD FUN_33fc6(void)
+
+{
+  UBYTE uVar1;
+  UBYTE bVar2;
+  
+  uVar1 = DAT_779c1;
+  DAT_779c1 = 1;
+  do {
+    FUN_37f0a(1);
+    bVar2 = FUN_39a7a(DAT_73492,DAT_734e6,1,0);
+    if (DAT_757c6 != '\0') {
+      if (bVar2 == 0x1b) {
+        bVar2 = 1;
+        DAT_757c6 = '\0';
+      }
+      else {
+        FUN_28cbc(CurrentPlayer,0);
+        FUN_33ad4((UWORD)bVar2);
+        FUN_28cbc(CurrentPlayer,1);
+      }
+    }
+  } while ((DAT_757c6 != '\0') || (bVar2 < 2));
+  FUN_28cbc(CurrentPlayer,1);
+  DAT_779c1 = uVar1;
+  return (WORD)(bVar2 == 0);
+}
 
 /*
  * FUN_34060   [$34060, original module m33fc6]

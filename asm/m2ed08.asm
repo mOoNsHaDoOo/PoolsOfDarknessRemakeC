@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_2ef8a
-	xdef	_FUN_2f1d0
 	xref	_FUN_2ed08
 	xref	_FUN_2ed12
 	xref	_FUN_2edae
@@ -13,25 +12,12 @@
 	xref	_FUN_2f0d6
 	xref	_FUN_2f156
 	xref	_FUN_2f1c0
+	xref	_FUN_2f1d0
 	xref	_ALV_70066
 	xref	_ALV_7006c
-	xref	_ALV_700de
 	xref	_ALV_700f0
-	xref	_ALV_70114
-	xref	_ALV_70120
-	xref	_ALV_70126
-	xref	_ALV_70372
-	xref	_ALV_7038a
 	xref	_ALV_70594
 	xref	_ALV_705a6
-	xref	_ALV_705ee
-	xref	_ALV_70822
-	xref	_DAT_731ba
-	xref	_PartyList
-	xref	_CurrentPlayer
-	xref	_DAT_757ac
-	xref	_DAT_75b43
-	xref	_DAT_76ad4
 	xref	_DAT_76ae0
 	xref	_DAT_76c40
 	xref	_DAT_76c44
@@ -39,7 +25,6 @@
 	xref	_DAT_76c4c
 	xref	_DAT_76e96
 	xref	_DAT_76ea4
-	xref	_DAT_7759f
 
 	section	text,code
 
@@ -173,275 +158,7 @@ _LAB_2f0c8:
 
 ; _FUN_2f1c0 [$2f1c0-$2f1d0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2f1d0   [$2f1d0]
-; called from: _FUN_2fdfa
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_2f1d0:
-	link.w	a5,#$fff4
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.l	_CurrentPlayer(a4),-10(a5)
-	clr.b	-11(a5)
-	movea.l	_PartyList(a4),a2
-	move.w	#5,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,d3
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,-1(a5)
-	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,-2(a5)
-	move.w	#4,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,-4(a5)
-	move.w	#5,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,-3(a5)
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	moveq	#0,d1
-	move.b	-4(a5),d1
-	move.w	d0,d2
-	add.w	d1,d2
-	move.b	d3,d0
-	andi.b	#$10,d0
-	move.b	d0,-12(a5)
-	btst	#6,d3
-	lea	16(sp),sp
-	beq.w	_LAB_2f262
-	move.b	#1,-11(a5)
-	bra.w	_LAB_2f27c
-_LAB_2f262:
-	movea.l	_DAT_757ac(a4),a0
-	moveq	#0,d0
-	move.b	32(a0),d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	move.b	d0,-5(a5)
-	addq.w	#4,sp
-_LAB_2f27c:
-	move.b	d3,d0
-	andi.b	#$80,d0
-	beq.w	_LAB_2f38a
-	move.b	d3,d7
-	andi.b	#$f,d7
-	move.b	-3(a5),d4
-	andi.b	#7,d4
-	tst.b	-11(a5)
-	beq.w	_LAB_2f2f0
-_LAB_2f29a:
-	move.l	a2,d0
-	beq.w	_LAB_2f2ec
-	btst	#5,d3
-	beq.w	_LAB_2f2b0
-	move.l	a2,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-	bra.w	_LAB_2f2e8
-_LAB_2f2b0:
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_2f2d8
-	move.l	a2,-(sp)
-	move.w	d2,d0
-	lsr.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-	bra.w	_LAB_2f2e8
-_LAB_2f2d8:
-	tst.b	-12(a5)
-	beq.w	_LAB_2f2e8
-	move.l	a2,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-_LAB_2f2e8:
-	movea.l	(a2),a2
-	bra.w	_LAB_2f29a
-_LAB_2f2ec:
-	bra.w	_LAB_2f388
-_LAB_2f2f0:
-	move.b	-3(a5),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_2f342
-	tst.b	d4
-	beq.w	_LAB_2f31c
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	subq.w	#1,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_2f32a
-_LAB_2f31c:
-	move.l	_CurrentPlayer(a4),-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-	bra.w	_LAB_2f340
-_LAB_2f32a:
-	tst.b	-12(a5)
-	beq.w	_LAB_2f340
-	move.l	_CurrentPlayer(a4),-(sp)
-	move.w	d2,d0
-	lsr.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-_LAB_2f340:
-	bra.w	_LAB_2f388
-_LAB_2f342:
-	moveq	#2,d6
-	bra.w	_LAB_2f34a
-_LAB_2f346:
-	movea.l	(a2),a2
-	addq.b	#1,d6
-_LAB_2f34a:
-	cmp.b	-5(a5),d6
-	bls.w	_LAB_2f346
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_2f378
-	move.l	a2,-(sp)
-	move.w	d2,d0
-	lsr.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-	bra.w	_LAB_2f388
-_LAB_2f378:
-	tst.b	-12(a5)
-	beq.w	_LAB_2f388
-	move.l	a2,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-_LAB_2f388:
-	bra.w	_LAB_2f3fe
-_LAB_2f38a:
-	moveq	#1,d6
-	bra.w	_LAB_2f3fa
-_LAB_2f38e:
-	movea.l	_PartyList(a4),a2
-	movea.l	_DAT_757ac(a4),a0
-	moveq	#0,d0
-	move.b	32(a0),d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	move.b	d0,-5(a5)
-	moveq	#1,d5
-	addq.w	#4,sp
-_LAB_2f3ae:
-	cmp.b	-5(a5),d5
-	bcc.w	_LAB_2f3ba
-	movea.l	(a2),a2
-	addq.b	#1,d5
-	bra.w	_LAB_2f3ae
-_LAB_2f3ba:
-	moveq	#0,d0
-	move.b	-3(a5),d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70114(a4)                     ; far call -> _FUN_22cee
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_2f3d8
-	move.l	a2,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_700de(a4)                     ; far call -> _FUN_2186a
-	addq.w	#6,sp
-_LAB_2f3d8:
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	moveq	#0,d1
-	move.b	-4(a5),d1
-	move.w	d0,d2
-	add.w	d1,d2
-	addq.w	#4,sp
-	addq.b	#1,d6
-_LAB_2f3fa:
-	cmp.b	d3,d6
-	bls.w	_LAB_2f38e
-_LAB_2f3fe:
-	movea.l	_PartyList(a4),a3
-	move.b	#1,_DAT_75b43(a4)
-_LAB_2f408:
-	move.l	a3,d0
-	beq.w	_LAB_2f41a
-	tst.b	388(a3)
-	beq.w	_LAB_2f416
-	clr.b	_DAT_75b43(a4)
-_LAB_2f416:
-	movea.l	(a3),a3
-	bra.w	_LAB_2f408
-_LAB_2f41a:
-	tst.b	_DAT_75b43(a4)
-	beq.w	_LAB_2f45e
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
-	move.b	#2,_DAT_7759f(a4)
-	move.b	#2,_DAT_76ad4(a4)
-	pea	_LAB_2f47c(pc)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
-	move.w	#$bb8,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
-	lea	20(sp),sp
-_LAB_2f45e:
-	move.l	-10(a5),_CurrentPlayer(a4)
-	move.l	_DAT_731ba(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _FUN_2d49e
-	addq.w	#8,sp
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _FUN_2f1d0 [$2f1d0-$2f47c] is implemented in C (src/)
 _LAB_2f47c:
 	dc.b	'The entire party is killed!',0
 

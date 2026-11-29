@@ -29,13 +29,10 @@
 	xdef	_DAT_76d44
 	xdef	_DAT_76d45
 	xdef	_DAT_76d46
-	xdef	_DAT_76d47
 	xdef	_DAT_76d48
-	xdef	_DAT_76d49
 	xdef	_DAT_76d4a
 	xdef	_DAT_76d4b
 	xdef	_DAT_76d4c
-	xdef	_DAT_76d4d
 	xdef	_DAT_76d4e
 	xdef	_DAT_76d50
 	xdef	_DAT_76e44

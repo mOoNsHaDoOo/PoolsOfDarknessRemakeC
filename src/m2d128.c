@@ -6,6 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_721b8;
+extern UBYTE * volatile DAT_731ba;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_77acc;
 extern volatile UBYTE DAT_77acd;
@@ -116,5 +117,17 @@ void FUN_2d614(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   DAT_77acd = (UBYTE)p4;
   DAT_77acc = (UBYTE)p5;
   FUN_2d5d4();
+  return;
+}
+
+/*
+ * FUN_2d730   [$2d730, original module m2d128]
+ * called from: FUN_2cde2, FUN_2d636
+ */
+void FUN_2d730(void)
+
+{
+  FUN_489ce();
+  FUN_2d49e(0,0xf,DAT_731ba);
   return;
 }

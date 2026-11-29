@@ -36,11 +36,9 @@
 	xdef	_ALV_703cc
 	xdef	_ALV_703d2
 	xdef	_ALV_703d8
-	xdef	_ALV_703de
 	xdef	_ALV_703e4
 	xdef	_ALV_703ea
 	xdef	_ALV_703f0
-	xdef	_ALV_703f6
 	xdef	_ALV_703fc
 	xdef	_ALV_70402
 	xdef	_ALV_70408

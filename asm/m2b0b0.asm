@@ -4,14 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2b132
 	xdef	_FUN_2b278
 	xref	_FUN_29bce
 	xref	_FUN_2b0b0
 	xref	_FUN_2b0e6
+	xref	_FUN_2b132
 	xref	_FUN_2b1aa
 	xref	_PartyList
-	xref	_DAT_76968
 
 	section	text,code
 
@@ -19,62 +18,7 @@
 
 ; _FUN_2b0e6 [$2b0e6-$2b132] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2b132   [$2b132]
-; called from: $702ae, _FUN_16f84, _FUN_18a0c, _FUN_1a252, _FUN_1a40a, _FUN_1a518, _FUN_24c8a
-; stack parameters: 4(sp) long, 8(sp) ptr
-;----------------------------------------------------------------------
-_FUN_2b132:
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.l	24(sp),d4
-	movea.l	28(sp),a2
-	moveq	#0,d3
-	movea.l	d4,a0
-	movea.l	12(a0),a3
-	clr.l	(a2)
-	moveq	#0,d2
-	move.l	a3,d0
-	beq.w	_LAB_2b194
-	moveq	#0,d0
-	move.b	46(a3),d0
-	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
-	move.b	14(a0,d0.l),d2
-	moveq	#0,d0
-	move.b	d2,d0
-	andi.w	#$10,d0
-	beq.w	_LAB_2b16a
-	move.l	a3,(a2)
-_LAB_2b16a:
-	moveq	#0,d0
-	move.b	d2,d0
-	andi.w	#8,d0
-	beq.w	_LAB_2b194
-	moveq	#0,d0
-	move.b	d2,d0
-	andi.w	#1,d0
-	beq.w	_LAB_2b184
-	movea.l	d4,a0
-	move.l	56(a0),(a2)
-_LAB_2b184:
-	moveq	#0,d0
-	move.b	d2,d0
-	andi.w	#$80,d0
-	beq.w	_LAB_2b194
-	movea.l	d4,a0
-	move.l	60(a0),(a2)
-_LAB_2b194:
-	tst.l	(a2)
-	bne.w	_LAB_2b19e
-	cmpi.b	#$a,d2
-	bne.w	_LAB_2b1a0
-_LAB_2b19e:
-	moveq	#1,d3
-_LAB_2b1a0:
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _FUN_2b132 [$2b132-$2b1aa] is implemented in C (src/)
 
 ; _FUN_2b1aa [$2b1aa-$2b278] is implemented in C (src/)
 

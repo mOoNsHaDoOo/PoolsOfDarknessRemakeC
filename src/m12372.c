@@ -6,8 +6,24 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_73322;
+extern UBYTE * volatile DAT_733e6;
+extern UBYTE * volatile DAT_7347a;
+extern UBYTE * volatile DAT_7359a;
+extern volatile BYTE DAT_757a2;
 extern volatile LONG DAT_757ac;
+extern volatile UBYTE DAT_757b0;
+extern volatile BYTE DAT_757c6;
+extern volatile UBYTE DAT_757c8;
 extern volatile UBYTE DAT_75b11;
+extern volatile UBYTE DAT_75b12;
+extern volatile UWORD DAT_75b14;
+extern UBYTE DAT_75b16;
+extern UBYTE DAT_75b2b;
+extern volatile UBYTE DAT_75b40;
+extern volatile UBYTE DAT_75b41;
+extern volatile BYTE DAT_75b42;
+extern volatile UBYTE DAT_75b43;
 extern volatile UBYTE RestTimeField;
 
 /*
@@ -74,4 +90,102 @@ void FUN_12372(UBYTE *p1)
     }
   }
   return;
+}
+
+/*
+ * FUN_12566   [$12566, original module m12372]
+ * called from: FUN_2f792
+ */
+void FUN_12566(UBYTE *p1)
+
+{
+    LONG frame_[6];   /* original stack frame: local_6=-$6, uStack_5=-$5 */
+  UBYTE uVar1;
+  UBYTE bVar2;
+  BYTE cVar3;
+  UBYTE uVar4;
+
+  
+  uVar1 = DAT_75b12;
+  DAT_75b12 = 2;
+  DAT_75b14 = 0;
+  FUN_553be(&RestTimeField,0xe,0);
+  FUN_5ab68((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
+  DAT_75b41 = DAT_75b40;
+  FUN_2ac02();
+  FUN_2d546(1,0x11,0x26,0x16);
+  FUN_2cb00(1,0x12,10,0,(LONG)DAT_733e6);
+  FUN_10232();
+  *p1 = 0;
+  bVar2 = 0xff;
+  uVar4 = 1;
+  do {
+    while( true ) {
+      if ((*p1 != '\0') || (bVar2 == 7)) {
+        FUN_10232();
+        DAT_75b12 = uVar1;
+        FUN_2ad2e();
+        FUN_29ca6();
+        FUN_381ee();
+        return;
+      }
+      FUN_553be(&DAT_757c8,0x28,0xff);
+      (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
+      for (DAT_757a2 = '\0'; DAT_757a2 < '\b'; DAT_757a2 = DAT_757a2 + '\x01') {
+        if ((((DAT_757a2 != '\x02') && (DAT_757a2 != '\x04')) ||
+            (*(UBYTE *)(DAT_757ac + 0x2c) < 100)) || (*(BYTE *)(DAT_757ac + 0x2b) != '\x01')) {
+          FUN_37ed4((WORD)DAT_757a2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+        }
+      }
+      DAT_757b0 = uVar4;
+      bVar2 = FUN_39666((LONG)DAT_7347a,DAT_7359a,1,1);
+      uVar4 = DAT_757b0;
+      if (DAT_757c6 == '\0') break;
+      if (bVar2 == 0x1b) {
+        bVar2 = 7;
+      }
+      else {
+        FUN_28cbc(CurrentPlayer,0);
+        FUN_33ad4((UWORD)bVar2);
+        FUN_28cbc(CurrentPlayer,1);
+      }
+    }
+    if (bVar2 < 7) {
+                    /* WARNING: Switch is manually overridden */
+      switch((UWORD)bVar2 + (UWORD)bVar2) {
+      case 0:
+        FUN_3149e(&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+        break;
+      case 2:
+        FUN_1120c(p1);
+        break;
+      case 4:
+        ComputeRestTime(p1);
+        break;
+      case 6:
+        FUN_11722();
+        break;
+      case 8:
+        FUN_12372(p1);
+        break;
+      case 10:
+        if (((CurrentPlayer == (UBYTE *)0x0) || (DAT_75b42 != '\0')) ||
+           (cVar3 = FUN_38292("Game not saved. Load anyway? "), cVar3 != '\0')) {
+          FUN_2ddc0(1);
+          DAT_75b43 = 1;
+          return;
+        }
+        break;
+      case 0xc:
+        FUN_37260();
+        cVar3 = FUN_38292(DAT_73322);
+        if (cVar3 != '\0') {
+          FUN_4892e();
+        }
+      }
+    }
+    if (bVar2 != 7) {
+      FUN_381ee();
+    }
+  } while( true );
 }

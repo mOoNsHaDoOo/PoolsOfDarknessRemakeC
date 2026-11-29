@@ -8,7 +8,7 @@
 	xdef	_FUN_4e340
 	xdef	_FUN_4e442
 	xdef	_FUN_4e562
-	xdef	_FUN_4e58c
+	xdef	_LAB_4e5b4
 	xdef	_LAB_4e672
 	xref	_FUN_4e220
 	xref	_FUN_4e29c
@@ -27,6 +27,7 @@
 	xref	_FUN_4e514
 	xref	_FUN_4e52e
 	xref	_FUN_4e538
+	xref	_FUN_4e58c
 	xref	_FUN_4e5b8
 	xref	_FUN_4efd4
 	xref	_FUN_4fd9a
@@ -178,23 +179,7 @@ _FUN_4e562:
 _LAB_4e588:
 	dc.b	$76,$6b,$61,$00
 
-;----------------------------------------------------------------------
-; _FUN_4e58c   [$4e58c]
-; called from: $7088a, _FUN_1d248, _FUN_1f640, _FUN_2cb00, _FUN_2cd42, _FUN_2d8a0, _FUN_37f40, _FUN_4e6aa ...
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) long, 14(sp) addr
-;----------------------------------------------------------------------
-_FUN_4e58c:
-	move.w	8(sp),-(sp)
-	jsr	_FUN_4e4c6
-	move.w	8(sp),-(sp)
-	move.w	8(sp),-(sp)
-	jsr	_FUN_4e4e0
-	pea	20(sp)
-	move.l	20(sp),-(sp)
-	pea	_LAB_4e5b4(pc)
-	bsr.w	_FUN_4e562
-	lea	18(sp),sp
-	rts
+; _FUN_4e58c [$4e58c-$4e5b4] is implemented in C (src/)
 _LAB_4e5b4:
 	dc.b	$25,$72,$00,$00
 

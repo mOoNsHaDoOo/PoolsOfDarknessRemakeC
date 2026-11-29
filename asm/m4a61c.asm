@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4a696
 	xdef	_FUN_4a6e8
 	xdef	_FUN_4a74e
 	xref	_FUN_4a206
@@ -14,6 +13,7 @@
 	xref	_FUN_4a4b2
 	xref	_FUN_4a54c
 	xref	_FUN_4a61c
+	xref	_FUN_4a696
 	xref	_ALV_701c2
 	xref	_ALV_701f2
 	xref	_ALV_70288
@@ -29,7 +29,6 @@
 	xref	_ALV_70a44
 	xref	_ALV_70be8
 	xref	_DAT_7250a
-	xref	_DAT_7346e
 	xref	_DAT_73472
 	xref	_DAT_73476
 	xref	_DAT_7347a
@@ -45,36 +44,7 @@
 
 ; _FUN_4a61c [$4a61c-$4a696] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4a696   [$4a696]
-; called from: _FUN_4a74e
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_4a696:
-	movem.l	d2,-(sp)
-	moveq	#1,d2
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#7,94(a0)
-	beq.w	_LAB_4a6b4
-	move.l	_DAT_7346e(a4),-(sp)
-	jsr	_FUN_4a206
-	move.b	d0,d2
-	addq.w	#4,sp
-_LAB_4a6b4:
-	cmpi.b	#1,d2
-	bne.w	_LAB_4a6e2
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#7,94(a0)
-	bne.w	_LAB_4a6e2
-	movea.l	_CurrentPlayer(a4),a0
-	clr.b	94(a0)
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	#1,388(a0)
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	#1,401(a0)
-_LAB_4a6e2:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_4a696 [$4a696-$4a6e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_4a6e8   [$4a6e8]
@@ -318,7 +288,7 @@ _LAB_4a984:
 	jsr	_FUN_4a61c
 	bra.w	_LAB_4a9c2
 _LAB_4a98a:
-	jsr	_FUN_4a696(pc)
+	jsr	_FUN_4a696
 	bra.w	_LAB_4a9c2
 _LAB_4a990:
 	jsr	_FUN_4a6e8(pc)

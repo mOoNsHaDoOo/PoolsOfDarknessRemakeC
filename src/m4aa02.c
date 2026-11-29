@@ -5,21 +5,80 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_7347a;
+extern UBYTE * volatile DAT_7358e;
 extern volatile LONG DAT_757ac;
+extern volatile UBYTE DAT_757c6;
+extern volatile UBYTE DAT_75b12;
 extern volatile UBYTE DAT_75f24;
 extern volatile WORD DAT_75f2c;
+extern UBYTE DAT_76c40;
 extern volatile UBYTE DAT_77929;
 extern volatile UBYTE DAT_7792a;
 extern volatile UBYTE DAT_7792b;
 extern volatile UBYTE DAT_7792c;
+extern volatile UBYTE DAT_779bf;
 extern UBYTE * volatile DAT_779ec;
 extern volatile ULONG DAT_779f0;
 extern volatile BYTE DAT_779f4;
 extern volatile BYTE DAT_779f5;
 extern volatile BYTE DAT_779f6;
 extern volatile UBYTE DAT_779f7;
+extern volatile UBYTE DAT_77a3c;
 extern volatile LONG DAT_77d78;
 extern volatile LONG DAT_77d7c;
+
+/*
+ * FUN_4ab7c   [$4ab7c, original module m4aa02]
+ * called from: FUN_2edae
+ */
+void FUN_4ab7c(void)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  
+  DAT_75b12 = 1;
+  DAT_779bf = 0;
+  FUN_2ac02();
+  DAT_779bf = 1;
+  FUN_28e32(CurrentPlayer);
+  FUN_4891c((LONG)&DAT_76c40,0xc);
+  DAT_77a3c = 0;
+  bVar1 = false;
+  do {
+    FUN_37f0a(3);
+    bVar2 = FUN_39666((LONG)DAT_7347a,DAT_7358e,1,0);
+    if (DAT_757c6 != '\0') {
+      if (bVar2 == 0x1b) {
+        bVar2 = 3;
+      }
+      else if ((bVar2 == 0x84) || (bVar2 == 0x88)) {
+        FUN_33ad4((UWORD)bVar2);
+        bVar2 = 0xff;
+      }
+    }
+    if (bVar2 < 4) {
+                    /* WARNING: Switch is manually overridden */
+      switch((UWORD)bVar2 + (UWORD)bVar2) {
+      case 0:
+        FUN_4a74e();
+        break;
+      case 2:
+        FUN_3149e(&DAT_757c6);
+        break;
+      case 4:
+        FUN_4aa02();
+        break;
+      case 6:
+        bVar1 = true;
+      }
+    }
+    FUN_28e32(CurrentPlayer);
+  } while (!bVar1);
+  return;
+}
 
 /*
  * FUN_4ac54   [$4ac54, original module m4aa02]

@@ -73,3 +73,11 @@ Ognuna è diventata una regola automatica:
 Il test differenziale allinea il DATA agli indirizzi originali, perciò non può
 accorgersi di indirizzi assoluti cablati: per questo il convertitore li
 elimina tutti in modo sistematico.
+
+## Correzioni dal giro sui "chiamate diverse"
+
+| Problema | Rimedio |
+|---|---|
+| Ghidra stampa l'estensione con segno di un oggetto `undefined1/2` come `(int)x`: in C, con `x` dichiarato `UBYTE`, diventa senza segno (`0xBE` → `0x00BE` invece di `0xFFBE`) | il convertitore rende esplicita l'estensione: `(WORD)(BYTE)x` / `(UWORD)(UBYTE)x` |
+| Indirizzo di una stringa nell'hunk CODE senza etichetta (anche a indirizzo dispari) scritto come costante | anche queste costanti diventano simboli (`LAB_xxxxx`, `__far`) |
+| Tester: puntatori al codice originale nel run B, thunk ALV passati come puntatori a funzione, frame SAS/C più profondi, puntatori dentro gli argomenti variadici | normalizzati come gli argomenti fissi |

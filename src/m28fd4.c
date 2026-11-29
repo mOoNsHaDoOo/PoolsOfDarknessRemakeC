@@ -7,6 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern __far BYTE LAB_29068[];
 extern __far BYTE LAB_2906a[];
+extern __far BYTE LAB_2911e[];
 
 /*
  * FUN_28fd4   [$28fd4, original module m28fd4]
@@ -32,5 +33,39 @@ void FUN_28fd4(UBYTE *p1,WORD p2,WORD p3)
   }
   uVar3 = CONCAT22(p2,p3) & 0xff00ff;
   FUN_2cb00((WORD)(uVar3 >> 0x10),(WORD)uVar3,10,0,(LONG)auStack_55);
+  return;
+}
+
+/*
+ * FUN_2906e   [$2906e, original module m28fd4]
+ * called from: FUN_28cbc, FUN_28e32, FUN_29122, FUN_30fe0, FUN_3b3b8
+ */
+void FUN_2906e(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
+
+{
+  LONG lVar1;
+  UWORD uVar2;
+  WORD p3_00;
+  ULONG uVar3;
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  
+  if ((UBYTE)p1[0x191] < (UBYTE)p1[0x81]) {
+    p3_00 = 4;
+  }
+  else {
+    p3_00 = 10;
+  }
+  if ((BYTE)p4 != '\0') {
+    p3_00 = 0xf;
+  }
+  lVar1 = FUN_296cc((UWORD)(UBYTE)p1[0x191]);
+  FUN_5ab68((LONG)auStack_2d,lVar1);
+  uVar3 = CONCAT22(p2,p3) & 0xff00ff;
+  FUN_2cb00((WORD)(uVar3 >> 0x10),(WORD)uVar3,p3_00,0,(LONG)auStack_2d);
+  if ((BYTE)p5 != '\0') {
+    uVar2 = FUN_3d10a((LONG)auStack_2d);
+    lVar1 = FUN_3d578((LONG)LAB_2911e,(UWORD)(UBYTE)p1[0x81]);
+    FUN_2cb00((uVar2 & 0xff) + (p2 & 0xffU),p3 & 0xff,10,0,lVar1);
+  }
   return;
 }

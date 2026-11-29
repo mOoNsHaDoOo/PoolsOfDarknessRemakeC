@@ -5,8 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD DAT_7235e;
 extern volatile BYTE DAT_72360;
 extern volatile WORD DAT_72366;
+extern UBYTE * volatile DAT_731ba;
 extern volatile ULONG DAT_74e30;
 extern UBYTE * volatile DAT_74e34;
 extern volatile BYTE DAT_74f2c;
@@ -16,6 +18,42 @@ extern volatile UBYTE DAT_757c9;
 extern volatile BYTE DAT_77922;
 extern volatile WORD DAT_77930;
 extern volatile WORD DAT_77932;
+
+/*
+ * FUN_39666   [$39666, original module m38cec_1]
+ * called from: FUN_1120c, FUN_113f4, FUN_11722, FUN_12566, FUN_3e5d0, FUN_3e76e, FUN_3f7ea, FUN_4ab7c ...
+ */
+BYTE FUN_39666(LONG p1,UBYTE *p2,WORD p3,WORD p4)
+
+{
+  WORD sVar1;
+  BYTE cVar2;
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
+  
+  cVar2 = (BYTE)p4;
+  DAT_77930 = 0x1f50;
+  DAT_77932 = 0x1f84;
+  sVar1 = FUN_56a0e(p2,DAT_731ba);
+  if (sVar1 == 0) {
+    if ((DAT_7235e != 0xc) && (DAT_7235e != 0xd)) {
+      FUN_3909a(2);
+    }
+    sVar1 = FUN_38a84((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+    FUN_38b72(sVar1);
+    FUN_3896e(DAT_77930,DAT_77932);
+    cVar2 = FUN_38e8e((WORD)cVar2,auStack_54);
+  }
+  else {
+    FUN_38b72(1);
+    FUN_3909a(2);
+    FUN_38300();
+    FUN_3896e(DAT_77930,DAT_77932);
+    FUN_38e8e((WORD)cVar2,(UBYTE *)0x0);
+    DAT_757c6 = 0;
+    cVar2 = '\r';
+  }
+  return cVar2;
+}
 
 /*
  * FUN_39734   [$39734, original module m38cec_1]

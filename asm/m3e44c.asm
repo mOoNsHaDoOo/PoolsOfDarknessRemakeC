@@ -4,71 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3e44c
 	xdef	_LAB_3e734
 	xdef	_LAB_3e74b
 	xdef	_LAB_3e75c
+	xref	_FUN_3e44c
 	xref	_FUN_3e4d4
 	xref	_FUN_3e5d0
-	xref	_ALV_701b6
-	xref	_ALV_70498
-	xref	_ALV_70522
-	xref	_DAT_734ce
-	xref	_DAT_7357e
-	xref	_DAT_76c4c
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3e44c   [$3e44c]
-; called from: _FUN_3e4d4
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) long, 16(sp) long
-;----------------------------------------------------------------------
-_FUN_3e44c:
-	link.w	a5,#$fffe
-	movem.l	d2/a2-a3,-(sp)
-	move.l	16(a5),d2
-	move.b	#1,-1(a5)
-	movea.l	_DAT_76c4c(a4),a2
-_LAB_3e462:
-	move.l	a2,d0
-	beq.w	_LAB_3e480
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	clr.l	-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
-	movea.l	42(a2),a2
-	lea	16(sp),sp
-	bra.w	_LAB_3e462
-_LAB_3e480:
-	movea.l	_DAT_76c4c(a4),a3
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
-	move.l	d2,-(sp)
-	move.l	20(a5),-(sp)
-	pea	-1(a5)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	a3,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_7357e(a4),-(sp)
-	move.l	_DAT_734ce(a4),-(sp)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
-	movea.l	8(a5),a0
-	move.b	d0,(a0)
-	movea.l	d2,a0
-	movea.l	12(a5),a1
-	move.l	(a0),(a1)
-	lea	38(sp),sp
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
+; _FUN_3e44c [$3e44c-$3e4d4] is implemented in C (src/)
 
 ; _FUN_3e4d4 [$3e4d4-$3e5d0] is implemented in C (src/)
 

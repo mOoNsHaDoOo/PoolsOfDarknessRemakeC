@@ -6,9 +6,96 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_7347a;
+extern UBYTE * volatile DAT_7350a;
+extern volatile UBYTE DAT_757b0;
+extern volatile BYTE DAT_757c6;
 extern volatile UWORD DAT_75b14;
 extern __far BYTE LAB_12e66[];
 extern ULONG * volatile PartyList;
+extern volatile WORD RestMinutes;
+extern volatile UBYTE RestTimeField;
+
+/*
+ * FUN_12cda   [$12cda, original module m12cda]
+ * called from: FUN_132b2
+ */
+BYTE FUN_12cda(void)
+
+{
+  UBYTE bVar1;
+  BYTE cVar2;
+  BYTE cVar3;
+  
+  DAT_757b0 = 1;
+  cVar3 = '\0';
+  cVar2 = '\x02';
+  do {
+    FUN_12bca((WORD)cVar2);
+    FUN_37f0a(6);
+    bVar1 = FUN_39a7a((LONG)DAT_7347a,DAT_7350a,1,0);
+    if (DAT_757c6 == '\0') goto L_12d54;
+    if (bVar1 - 0x82 < 7) {
+                    /* WARNING: Switch is manually overridden */
+      switch(bVar1 - 0x82) {
+      case 0:
+      case 4:
+        bVar1 = 0xff;
+        break;
+      default:
+        goto switchD_00012d50_caseD_83;
+      case 2:
+        bVar1 = 5;
+        break;
+      case 6:
+        bVar1 = 4;
+      }
+    }
+    else {
+switchD_00012d50_caseD_83:
+      bVar1 = 6;
+    }
+L_12d54:
+    if (bVar1 < 6) {
+                    /* WARNING: Switch is manually overridden */
+      switch((UWORD)bVar1 + (UWORD)bVar1) {
+      case 0:
+        cVar3 = '\x01';
+        break;
+      case 2:
+        cVar2 = '\x04';
+        break;
+      case 4:
+        cVar2 = '\x03';
+        break;
+      case 6:
+        cVar2 = '\x02';
+        break;
+      case 8:
+        if (cVar2 == '\x02') {
+          RestMinutes = RestMinutes + 5;
+        }
+        else {
+          *(WORD *)(&RestTimeField + (LONG)(WORD)cVar2 * 2) =
+               *(WORD *)(&RestTimeField + (LONG)(WORD)cVar2 * 2) + 1;
+        }
+        FUN_129c0();
+        break;
+      case 10:
+        if (cVar2 == '\x02') {
+          FUN_12a96(5,1);
+        }
+        else {
+          FUN_12a96(1,(WORD)cVar2);
+        }
+        FUN_129c0();
+      }
+    }
+    if ((bVar1 == 6) || (bVar1 == 0)) {
+      return cVar3;
+    }
+  } while( true );
+}
 
 /*
  * FUN_12dec   [$12dec, original module m12cda]

@@ -49,7 +49,7 @@ void FUN_12920(UBYTE *p1)
   ULONG *puVar2;
   
   for (cVar1 = '\0'; cVar1 < '\a'; cVar1 = cVar1 + '\x01') {
-    if ((UWORD)(&DAT_71dd2)[(WORD)cVar1] <= *(UWORD *)(p1 + (LONG)(WORD)cVar1 * 2)) {
+    if ((UWORD)(UWORD)(&DAT_71dd2)[(WORD)cVar1] <= *(UWORD *)(p1 + (LONG)(WORD)cVar1 * 2)) {
       if (cVar1 == '\x06') {
         for (puVar2 = PartyList; puVar2 != (ULONG *)0x0; puVar2 = (ULONG *)*puVar2) {
           *(WORD *)((LONG)puVar2 + 0x52) = *(WORD *)((LONG)puVar2 + 0x52) + 1;

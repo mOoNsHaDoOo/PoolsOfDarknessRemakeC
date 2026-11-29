@@ -5,11 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_731ba;
+extern UBYTE * volatile DAT_731be;
+extern UBYTE * volatile DAT_734e2;
+extern volatile LONG DAT_757ac;
+extern volatile BYTE DAT_757c6;
+extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
 extern volatile BYTE DAT_75f23;
 extern volatile BYTE DAT_75f24;
+extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_772c2;
@@ -17,7 +25,69 @@ extern volatile UBYTE DAT_772c3;
 extern volatile UBYTE DAT_772c4;
 extern volatile UBYTE DAT_772c5;
 extern volatile UBYTE DAT_7743b;
+extern volatile UBYTE DAT_7759f;
+extern __far BYTE LAB_21962[];
+extern __far BYTE LAB_21971[];
 extern ULONG * volatile PartyList;
+
+/*
+ * FUN_2121e   [$2121e, original module m2121e]
+ * called from: FUN_2ebc0, FUN_30436, FUN_30548
+ */
+BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
+
+{
+    LONG frame_[16];   /* original stack frame: local_2e=-$2e, auStack_2d=-$2d */
+  WORD sVar1;
+  UBYTE bVar2;
+
+  
+  sVar1 = FUN_56a0e(DAT_731be,p2);
+  FUN_21160(p2,((UBYTE *)((UBYTE *)frame_ + 3)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+  if (sVar1 == 0) {
+    FUN_37f0a((*(UBYTE *)((UBYTE *)frame_ + 2)) - 1);
+    do {
+      bVar2 = FUN_39a7a((LONG)p1,p2,1,(WORD)(BYTE)p4);
+      if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
+        if ((DAT_75b12 != '\x03') && (*(BYTE *)(DAT_757ac + 0x22) == '\x01')) {
+          FUN_28cbc(CurrentPlayer,0);
+          FUN_33ad4((UWORD)bVar2);
+          FUN_28cbc(CurrentPlayer,1);
+        }
+        bVar2 = 0xff;
+      }
+    } while (((*(UBYTE *)((UBYTE *)frame_ + 2)) <= bVar2) &&
+            (((bVar2 != 0x1b || (DAT_757c6 == '\0')) || ((BYTE)p3 == '\0'))));
+    if (bVar2 == 0x1b) {
+      bVar2 = 0;
+    }
+  }
+  else {
+    FUN_383a4((WORD)(BYTE)p4);
+    bVar2 = 0;
+  }
+  return bVar2;
+}
+
+/*
+ * FUN_21312   [$21312, original module m2121e]
+ * called from: FUN_2ea6a
+ */
+void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,LONG p7,WORD p8,LONG p9,LONG p10
+              ,LONG p11)
+
+{
+  UBYTE uStack_61;
+  UBYTE auStack_60 [115];   /* Ghidra: 51 */
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  
+  FUN_5ab68((LONG)auStack_60,p2);
+  FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
+  FUN_37f0a(0);
+  FUN_39b60(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
+            (UBYTE *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
+  return;
+}
 
 /*
  * FUN_21386   [$21386, original module m2121e]
@@ -156,6 +226,43 @@ void FUN_2181e(UBYTE *p1,LONG p2)
     if (bVar1 < *(UBYTE *)p2) {
       *(UBYTE *)p2 = bVar1;
     }
+  }
+  return;
+}
+
+/*
+ * FUN_2186a   [$2186a, original module m2121e]
+ * called from: FUN_2f1d0
+ */
+void FUN_2186a(WORD p1,UBYTE *p2)
+
+{
+    LONG frame_[27];   /* original stack frame: auStack_59=-$59, auStack_55=-$55 */
+  UBYTE bVar1;
+  LONG p2_00;
+
+  
+  if (p2[0x184] != '\0') {
+    FUN_3d0b6(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)));
+    if ((UBYTE)p2[0x191] + 10 < (UWORD)p1) {
+      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),(LONG)LAB_21962,(WORD)((ULONG)(p2 + 0x60) >> 0x10),(WORD)(p2 + 0x60),
+                " dies. ");
+    }
+    else {
+      p2_00 = FUN_3d578((LONG)LAB_21971,p2 + 0x60,2,0x197c,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)),
+                        " points of Damage.");
+      FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),p2_00);
+    }
+    bVar1 = 0x16 < DAT_76ad4;
+    if (bVar1) {
+      DAT_76ad4 = 0x11;
+      FUN_2d49e(0xf,0,DAT_731ba);
+    }
+    DAT_7759f = 0x26;
+    FUN_2cde2(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
+    FUN_2a704(p2,p1);
+    FUN_2d546(0x11,1,0x26,0xf);
+    FUN_28e32(CurrentPlayer);
   }
   return;
 }

@@ -13,6 +13,7 @@ extern volatile UBYTE DAT_71d56;
 extern volatile UBYTE DAT_71d57;
 extern volatile UBYTE DAT_71da2;
 extern volatile UBYTE DAT_71dc7;
+extern UBYTE * volatile DAT_73446;
 extern UBYTE * volatile DAT_73452;
 extern volatile UBYTE DAT_7502a;
 extern volatile UBYTE DAT_75b10;
@@ -559,7 +560,7 @@ void FUN_497c4(UBYTE *p1)
       if ((*(BYTE *)(*(LONG *)(p1 + 0x40) + 0x15) == '\0') && (p1[0x5e] != '\b')) {
         cVar4 = FUN_49d3a((WORD)cVar2,(WORD)cVar3);
         DAT_768fe = DAT_768fe + 1;
-        (&DAT_768fe)[(LONG)(WORD)(UWORD)DAT_768fe * 10] = cVar4;
+        (&DAT_768fe)[(LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10] = cVar4;
         if ((*(BYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) != '\x1d') &&
            (*(BYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) != '\x1c')) {
           if (p1[0x5e] == '\a') {
@@ -569,9 +570,9 @@ void FUN_497c4(UBYTE *p1)
             *(UBYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) = 0x1f;
           }
         }
-        *(UBYTE **)(&DAT_768f6 + (LONG)(WORD)(UWORD)DAT_768fe * 10) = p1;
-        *(WORD *)(&DAT_768fa + (LONG)(WORD)(UWORD)DAT_768fe * 10) = (WORD)cVar2;
-        *(WORD *)(&DAT_768fc + (LONG)(WORD)(UWORD)DAT_768fe * 10) = (WORD)cVar3;
+        *(UBYTE **)(&DAT_768f6 + (LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10) = p1;
+        *(WORD *)(&DAT_768fa + (LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10) = (WORD)cVar2;
+        *(WORD *)(&DAT_768fc + (LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10) = (WORD)cVar3;
       }
       FUN_2d4f0();
       FUN_48f3e(0,0,(UWORD)bVar1);
@@ -842,6 +843,21 @@ BYTE FUN_4a02a(UBYTE *p1,UBYTE *p2)
   p2_00 = (WORD)cVar1;
   cVar1 = FUN_4958c((LONG)p1);
   cVar1 = FUN_49e56((WORD)cVar1,p2_00,p3,p4);
+  return cVar1;
+}
+
+/*
+ * FUN_4a206   [$4a206, original module m4890a]
+ * called from: FUN_4a238, FUN_4a4b2, FUN_4a54c, FUN_4a61c, FUN_4a696, FUN_4a6e8
+ */
+BYTE FUN_4a206(LONG p1)
+
+{
+  BYTE cVar1;
+  
+  FUN_29bce(CurrentPlayer,(UBYTE *)p1,0,0);
+  cVar1 = FUN_38292(DAT_73446);
+  FUN_29ca6();
   return cVar1;
 }
 

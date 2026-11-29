@@ -131,7 +131,7 @@ class Runner:
         if 0xA00000 <= pc < 0xA50000:
             base = (pc + 0xffff) & ~0xffff
             off = base - pc
-            regs = tuple(('STK' if STACK_TOP - 0x10000 <= v < STACK_TOP else self.norm_ptr(v, v))
+            regs = tuple(('STK' if STACK_TOP - 0x40000 <= v < STACK_TOP else self.norm_ptr(v, v))
                          for v in (cpu.r_reg(r) for r in REGS[:2] + REGS[8:10]))
             self.events.append(('lib', LIBNAME.get(base, hex(base)), off, regs))
             self.ret(hash_ret(self.events))
@@ -150,7 +150,7 @@ class Runner:
                 v = args[k:k + psz]
                 if psz == 4:
                     x = struct.unpack('>I', v)[0]
-                    if STACK_TOP - 0x10000 <= x < STACK_TOP:
+                    if STACK_TOP - 0x40000 <= x < STACK_TOP:
                         mem.w16(x & ~1, (len(self.events) * 37 + k) & 0xff)
                         v = b'STK'
                     else:
@@ -169,19 +169,42 @@ class Runner:
                     npop = mem.r16(ra + 2)
                 extra = npop - n
                 if 0 < extra <= 64:
-                    norm.append(('VA', bytes(mem.r_block(sp + 4 + n, extra))))
+                    norm.append(('VA', self.norm_va(bytes(mem.r_block(sp + 4 + n, extra)))))
             self.events.append(('call', nm, tuple(norm)))
             self.ret(hash_ret(self.events))
+
+    def norm_va(self, b):
+        """variadic bytes: replace 4-byte stack/code pointers (at any even
+        offset) by symbolic tokens, like the fixed arguments"""
+        out = []
+        i = 0
+        while i < len(b):
+            if i + 4 <= len(b):
+                x = int.from_bytes(b[i:i + 4], 'big')
+                if STACK_TOP - 0x40000 <= x < STACK_TOP:
+                    out.append('STK'); i += 4; continue
+                v = self.norm_ptr(x, None)
+                if v is not None:
+                    out.append(v); i += 4; continue
+            out.append(b[i:i + 2]); i += 2
+        return tuple(out)
 
     def norm_ptr(self, x, v):
         """pointers into code (strings/tables kept in the code hunk) or to C
         string literals differ between A and B: compare what they point to"""
         lo = self.img.bases[0]
         hi = lo + self.img.hunks[0].alloc
-        if lo <= x < hi or (self.name == 'B' and self.img.bases[1] <= x < 0x70000):
+        # B's memory also holds the original code (pointers kept in DATA)
+        in_a = self.name == 'B' and ACODE <= x < ACODE + 0x4d2e0
+        if lo <= x < hi or in_a or (self.name == 'B' and self.img.bases[1] <= x < 0x70000):
             if x in self.entries:
                 return ('FN', self.entries[x])
             return ('PTR', bytes(self.mem.r_block(x, 16)).split(b'\0')[0])
+        # an ALV thunk (jmp abs.l in DATA) stands for the function it jumps to
+        if 0x70000 <= x < 0x77fdc and self.mem.r16(x) == 0x4ef9:
+            t = self.mem.r32(x + 2)
+            if t in self.entries:
+                return ('FN', self.entries[t])
         return v
 
     def ret(self, d0):
@@ -400,7 +423,7 @@ def test(addr, ncases=24):
                     va = [x for x in e[2] if isinstance(x, tuple) and x[:1] == ('VA',)]
                     vo = [x for x in o[2] if isinstance(x, tuple) and x[:1] == ('VA',)]
                     if va and vo:
-                        k = min(len(va[0][1]), len(vo[0][1]))
+                        k = max(0, min(len(va[0][1]), len(vo[0][1])) - 1)   # last item may be cut by the pop size
                         a.append(('VA', va[0][1][:k]))
                     e = (e[0], e[1], tuple(a))
                 out.append(e)

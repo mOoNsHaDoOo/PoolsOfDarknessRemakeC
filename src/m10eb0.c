@@ -5,7 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern void * volatile DAT_71fa8;
+extern UBYTE * volatile DAT_7347a;
+extern UBYTE * volatile DAT_73542;
 extern UBYTE * volatile DAT_757c2;
+extern __far BYTE LAB_111f2[];
+extern __far BYTE LAB_111f6[];
+extern __far BYTE LAB_1120a[];
+extern ULONG * volatile PartyList;
 
 /*
  * FUN_10eb0   [$10eb0, original module m10eb0]
@@ -19,5 +26,85 @@ void FUN_10eb0(WORD p1,LONG p2,UBYTE *p3)
   *(ULONG *)(*(LONG *)p3 + 0x2a) = 0;
   FUN_5ab68(*(LONG *)p3,p2);
   *(UBYTE *)(*(LONG *)p3 + 0x29) = (UBYTE)p1;
+  return;
+}
+
+/*
+ * FUN_10ef6   [$10ef6, original module m10eb0]
+ * called from: FUN_1120c
+ */
+void FUN_10ef6(void)
+
+{
+    LONG frame_[18];   /* original stack frame: local_38=-$38, auStack_36=-$36, local_d=-$d, local_c=-$c, local_8=-$8 */
+  UBYTE bVar1;
+  UBYTE bVar2;
+  LONG p2;
+  BYTE cVar3;
+  UBYTE *pbVar4;
+  ULONG *puVar5;
+  UBYTE **p3;
+
+  
+  FUN_3d302((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)),0x2e,DAT_757c2);
+  (*(UBYTE * *)((UBYTE *)frame_ + 44)) = (*(UBYTE * *)((UBYTE *)frame_ + 48));
+  (*(UBYTE * *)((UBYTE *)frame_ + 48))[0x29] = 1;
+  *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 48)) + 0x2a) = 0;
+  puVar5 = PartyList;
+  FUN_5ab68((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 48)),(LONG)(PartyList + 0x18));
+  for (; puVar5 != (ULONG *)0x0; puVar5 = (ULONG *)*puVar5) {
+    cVar3 = '\0';
+    if (puVar5 != PartyList) {
+      FUN_10eb0(1,(LONG)(puVar5 + 0x18),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+    }
+    for (pbVar4 = (UBYTE *)puVar5[1]; pbVar4 != (UBYTE *)0x0; pbVar4 = *(UBYTE **)(pbVar4 + 6)) {
+      bVar2 = true;
+      bVar1 = *pbVar4;
+      if ((((((((bVar1 == 1) || (bVar1 == 2)) || (bVar1 == 4)) ||
+             (((bVar1 == 5 || (bVar1 == 6)) || ((bVar1 == 8 || ((bVar1 == 9 || (bVar1 == 10))))))))
+            || ((bVar1 == 0xc ||
+                (((((bVar1 == 0xd || (bVar1 == 0xe)) || (bVar1 == 0xf)) ||
+                  ((bVar1 == 0x10 || (bVar1 == 0x11)))) || (bVar1 == 0x13)))))) ||
+           (((bVar1 == 0x14 || (bVar1 == 0x15)) ||
+            (((bVar1 == 0x17 || (((bVar1 == 0x18 || (bVar1 == 0x19)) || (bVar1 == 0x1c)))) ||
+             (((bVar1 == 0x1d || (bVar1 == 0x20)) || (bVar1 == 0x21)))))))) ||
+          ((((bVar1 == 0x22 || (bVar1 == 0x23)) ||
+            (((bVar1 == 0x24 || (((bVar1 == 0x25 || (bVar1 == 0x26)) || (bVar1 == 0x27)))) ||
+             (((bVar1 == 0x29 || (bVar1 == 0x2a)) || (bVar1 == 0x2d)))))) ||
+           (((((bVar1 == 0x2e || (bVar1 == 0x31)) ||
+              ((bVar1 == 0x32 ||
+               ((((bVar1 == 0x36 || (bVar1 == 0x37)) || (bVar1 == 0x38)) ||
+                ((bVar1 == 0x39 || (bVar1 == 0x3d)))))))) || (bVar1 == 0x3e)) ||
+            ((bVar1 == 0x3f || (bVar1 == 0x44)))))))) ||
+         ((((((bVar1 == 0x45 || (((bVar1 == 0x47 || (bVar1 == 0x4a)) || (bVar1 == 0x4b)))) ||
+             (((bVar1 == 0x4e || (bVar1 == 0x59)) || (bVar1 == 0x5c)))) ||
+            ((bVar1 == 0x5d || (bVar1 == 0x62)))) ||
+           ((bVar1 == 0x73 || (((bVar1 == 0x77 || (bVar1 == 0x79)) || (bVar1 == 0x7a)))))) ||
+          ((bVar1 == 0x7b || (bVar1 == 0x7e)))))) {
+        FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&DAT_71fa8)[*pbVar4]);
+      }
+      else {
+        bVar2 = false;
+      }
+      if (bVar2) {
+        cVar3 = cVar3 + '\x01';
+        p3 = &(*(UBYTE * *)((UBYTE *)frame_ + 44));
+        p2 = FUN_3d578((LONG)LAB_111f2,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
+        FUN_10eb0(0,p2,(UBYTE *)p3);
+      }
+    }
+    if (cVar3 == '\0') {
+      FUN_10eb0(0,(LONG)LAB_111f6,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+    }
+    FUN_10eb0(0,(LONG)LAB_1120a,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+  }
+  (*(UBYTE *)((UBYTE *)frame_ + 43)) = 1;
+  (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
+  FUN_4df80();
+  FUN_37f0a(1);
+  FUN_39b60((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(UBYTE * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
+            (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+  FUN_38438((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)));
+  FUN_2ac02();
   return;
 }

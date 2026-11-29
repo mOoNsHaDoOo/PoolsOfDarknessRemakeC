@@ -15,8 +15,11 @@ extern volatile WORD DAT_74f86;
 extern volatile WORD DAT_74f88;
 extern volatile WORD DAT_74f8e;
 extern UBYTE * volatile DAT_757c2;
+extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_757c8;
 extern volatile UBYTE DAT_757c9;
+extern __far BYTE LAB_38790[];
+extern __far BYTE LAB_38792[];
 extern __far BYTE LAB_38ce6[];
 extern __far BYTE LAB_38ce7[];
 
@@ -218,6 +221,44 @@ WORD FUN_3854a(UBYTE *p1,UBYTE *p2)
     } while (!bVar2);
   }
   return iVar4;
+}
+
+/*
+ * FUN_386a4   [$386a4, original module m38396]
+ * called from: FUN_38a84, FUN_39b60
+ */
+void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
+
+{
+  WORD iVar1;
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  
+  DAT_757c6 = 0;
+  if (*p3 == '\0') {
+    iVar1 = 0x1f44;
+  }
+  else {
+    FUN_5ab68((LONG)auStack_2d,(LONG)p3);
+    iVar1 = FUN_5ab76(auStack_2d);
+    if ((p3[(LONG)iVar1 + -1] == ' ') || (p3[(LONG)iVar1 + -1] == '@')) {
+      if (p3[(LONG)iVar1 + -2] == ':') {
+        iVar1 = iVar1 + -1;
+        auStack_2d[iVar1] = 0;
+      }
+    }
+    else if (p3[(LONG)iVar1 + -1] != ':') {
+      FUN_5a8d6((LONG)auStack_2d,(LONG)LAB_38790);
+      iVar1 = iVar1 + 1;
+    }
+    if ((BYTE)p5 != '\0') {
+      FUN_2cb00(0,0x18,10,6,(LONG)LAB_38792,auStack_2d);
+    }
+    iVar1 = iVar1 * 4 + 0x1f44;
+  }
+  if (((BYTE)p5 != '\0') && (FUN_587c6(7), **(BYTE **)p2 != '\0')) {
+    FUN_385d0(iVar1,p1,p2);
+  }
+  return;
 }
 
 /*

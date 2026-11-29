@@ -4,13 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_33fc6
 	xdef	_FUN_34096
 	xdef	_FUN_345aa
 	xdef	_FUN_345ec
 	xdef	_FUN_34a82
 	xdef	_FUN_34b54
-	xref	_FUN_33ad4
+	xref	_FUN_33fc6
 	xref	_FUN_34060
 	xref	_FUN_3406a
 	xref	_FUN_3430c
@@ -20,12 +19,9 @@
 	xref	_FUN_34d44
 	xref	_FUN_34f52
 	xref	_FUN_350ca
-	xref	_ALV_701bc
 	xref	_ALV_702ca
 	xref	_ALV_7036c
 	xref	_ALV_703a2
-	xref	_ALV_70498
-	xref	_ALV_7051c
 	xref	_ALV_7064e
 	xref	_ALV_709c0
 	xref	_ALV_70a80
@@ -38,74 +34,11 @@
 	xref	_ALV_70bbe
 	xref	_DAT_71e91
 	xref	_DAT_71e9f
-	xref	_DAT_73492
-	xref	_DAT_734e6
 	xref	_DAT_74e20
-	xref	_CurrentPlayer
-	xref	_DAT_757c6
-	xref	_DAT_779c1
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_33fc6 (unreferenced)   [$33fc6]
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_33fc6:
-	movem.l	d2-d4,-(sp)
-	move.b	_DAT_779c1(a4),d4
-	move.b	#1,_DAT_779c1(a4)
-_LAB_33fd4:
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_734e6(a4),-(sp)
-	move.l	_DAT_73492(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
-	move.b	d0,d2
-	tst.b	_DAT_757c6(a4)
-	lea	14(sp),sp
-	beq.w	_LAB_3402c
-	cmpi.b	#$1b,d2
-	bne.w	_LAB_34008
-	moveq	#1,d2
-	clr.b	_DAT_757c6(a4)
-	bra.w	_LAB_3402c
-_LAB_34008:
-	clr.w	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_FUN_33ad4
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
-	lea	14(sp),sp
-_LAB_3402c:
-	tst.b	_DAT_757c6(a4)
-	bne.w	_LAB_33fd4
-	cmpi.b	#1,d2
-	bls.w	_LAB_33fd4
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
-	tst.b	d2
-	addq.w	#6,sp
-	bne.w	_LAB_3404e
-	moveq	#1,d0
-	bra.w	_LAB_34050
-_LAB_3404e:
-	moveq	#0,d0
-_LAB_34050:
-	move.b	d0,d3
-	move.b	d4,_DAT_779c1(a4)
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _FUN_33fc6 [$33fc6-$34060] is implemented in C (src/)
 
 ; _FUN_34060 [$34060-$3406a] is implemented in C (src/)
 

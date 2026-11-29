@@ -169,19 +169,19 @@ BYTE FUN_45944(WORD p1)
   if (DAT_77b7c != 0) {
     if (bVar1) {
       uVar3 = 0;
-      bVar4 = (&DAT_72727)[(ULONG)DAT_77b80 * 0x10];
+      bVar4 = (&DAT_72727)[(ULONG)(UBYTE)DAT_77b80 * 0x10];
       FUN_3d302((UBYTE *)&local_8,0x2e,DAT_757c2);
       *(LONG *)(local_8 + 0x2a) = DAT_77b7c;
       DAT_77b7c = local_8;
       FUN_5ab68(local_8,(LONG)(DAT_72fe6 +
-                              (LONG)(WORD)(UWORD)(UBYTE)(&DAT_72727)[(ULONG)DAT_77b80 * 0x10] *
+                              (LONG)(WORD)(UWORD)(UBYTE)(&DAT_72727)[(ULONG)(UBYTE)DAT_77b80 * 0x10] *
                               0x29));
       *(UBYTE *)(DAT_77b7c + 0x29) = 1;
       p1_01 = DAT_77b7c;
       do {
         bVar5 = bVar4;
         if ((&DAT_77b80)[uVar3] != '\0') {
-          bVar5 = (&DAT_72727)[(ULONG)(&DAT_77b80)[uVar3] * 0x10];
+          bVar5 = (&DAT_72727)[(ULONG)(UBYTE)(&DAT_77b80)[uVar3] * 0x10];
         }
         if (bVar4 < bVar5) {
           FUN_3d302((UBYTE *)&local_8,0x2e,DAT_757c2);

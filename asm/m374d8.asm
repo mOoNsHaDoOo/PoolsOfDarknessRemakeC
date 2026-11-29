@@ -10,7 +10,6 @@
 	xdef	_FUN_37f40
 	xdef	_FUN_3815c
 	xdef	_FUN_38160
-	xdef	_FUN_38292
 	xref	_FUN_374d8
 	xref	_FUN_374da
 	xref	_FUN_37608
@@ -29,8 +28,8 @@
 	xref	_FUN_381ee
 	xref	_FUN_38244
 	xref	_FUN_38276
+	xref	_FUN_38292
 	xref	_FUN_38300
-	xref	_FUN_39a7a
 	xref	_ALV_706fc
 	xref	_ALV_70888
 	xref	_ALV_70906
@@ -39,14 +38,11 @@
 	xref	_ALV_70bb8
 	xref	_DAT_71c2c
 	xref	_DAT_71c35
-	xref	_DAT_734de
 	xref	_DAT_74f30
-	xref	_DAT_757c6
 	xref	_DAT_7629c
 	xref	_DAT_768fd
 	xref	_DAT_76c50
 	xref	_DAT_76d44
-	xref	_DAT_772b6
 
 	section	text,code
 
@@ -1112,58 +1108,7 @@ _FUN_38160:
 
 ; _FUN_38276 [$38276-$38292] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_38292   [$38292]
-; called from: $704d6, _FUN_12566, _FUN_132b2, _FUN_14190, _FUN_142c4, _FUN_1a1f4, _FUN_1fc9a, _FUN_27c40 ...
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_38292:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.w	#1,-(sp)
-	jsr	_FUN_37f0a
-	addq.w	#2,sp
-_LAB_382a4:
-	move.b	_DAT_772b6(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_734de(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_39a7a
-	move.b	d0,d2
-	tst.b	_DAT_757c6(a4)
-	lea	12(sp),sp
-	beq.w	_LAB_382e2
-	cmpi.b	#$d,d2
-	bne.w	_LAB_382d0
-	moveq	#0,d2
-	bra.w	_LAB_382e2
-_LAB_382d0:
-	cmpi.b	#$1b,d2
-	beq.w	_LAB_382dc
-	cmpi.b	#$60,d2
-	bne.w	_LAB_382e0
-_LAB_382dc:
-	moveq	#1,d2
-	bra.w	_LAB_382e2
-_LAB_382e0:
-	moveq	#2,d2
-_LAB_382e2:
-	tst.b	d2
-	bcs.w	_LAB_382a4
-	cmpi.b	#1,d2
-	bhi.w	_LAB_382a4
-	tst.b	d2
-	bne.w	_LAB_382f4
-	moveq	#1,d0
-	bra.w	_LAB_382f6
-_LAB_382f4:
-	moveq	#0,d0
-_LAB_382f6:
-	andi.w	#$ff,d0
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_38292 [$38292-$38300] is implemented in C (src/)
 
 ; _FUN_38300 [$38300-$38374] is implemented in C (src/)
 

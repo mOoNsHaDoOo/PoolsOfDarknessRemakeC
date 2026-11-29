@@ -7,15 +7,9 @@
 	xdef	_FUN_38cec
 	xdef	_FUN_38e8e
 	xdef	_FUN_391e8
-	xdef	_FUN_39666
-	xdef	_FUN_39a7a
 	xdef	_FUN_39b4e
 	xdef	_LAB_39df4
 	xref	_FUN_3819a
-	xref	_FUN_38300
-	xref	_FUN_383a4
-	xref	_FUN_3896e
-	xref	_FUN_38a84
 	xref	_FUN_38b72
 	xref	_FUN_38b7a
 	xref	_FUN_3909a
@@ -23,8 +17,10 @@
 	xref	_FUN_3920c
 	xref	_FUN_394a8
 	xref	_FUN_395e0
+	xref	_FUN_39666
 	xref	_FUN_39734
 	xref	_FUN_39834
+	xref	_FUN_39a7a
 	xref	_FUN_39ae4
 	xref	_FUN_39b60
 	xref	_FUN_39d90
@@ -33,7 +29,6 @@
 	xref	_ALV_7039c
 	xref	_ALV_705f4
 	xref	_ALV_70864
-	xref	_ALV_70ac2
 	xref	_ALV_70b5e
 	xref	_ALV_70b6a
 	xref	_ALV_70b8e
@@ -41,7 +36,6 @@
 	xref	_DAT_72360
 	xref	_DAT_72362
 	xref	_DAT_72363
-	xref	_DAT_731ba
 	xref	_DAT_74f2e
 	xref	_DAT_74f2f
 	xref	_DAT_74f86
@@ -55,8 +49,6 @@
 	xref	_DAT_77435
 	xref	_DAT_7791e
 	xref	_DAT_77922
-	xref	_DAT_77930
-	xref	_DAT_77932
 	xref	_DAT_77ab7
 	xref	_DAT_77ab8
 	xref	_DAT_77ab9
@@ -452,125 +444,13 @@ _LAB_39208:
 
 ; _FUN_395e0 [$395e0-$39666] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_39666   [$39666]
-; called from: $70518, _FUN_1120c, _FUN_113f4, _FUN_11722, _FUN_12566, _FUN_3e5d0, _FUN_3e76e, _FUN_3f7ea ...
-; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) addr, 14(sp) byte
-;----------------------------------------------------------------------
-_FUN_39666:
-	link.w	a5,#$ffb0
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	12(a5),a2
-	move.b	19(a5),d3
-	move.w	#$1f50,_DAT_77930(a4)
-	move.w	#$1f84,_DAT_77932(a4)
-	move.l	_DAT_731ba(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_396ce
-	move.w	#1,-(sp)
-	jsr	_FUN_38b72
-	move.w	#2,-(sp)
-	jsr	_FUN_3909a
-	jsr	_FUN_38300
-	move.w	_DAT_77932(a4),-(sp)
-	move.w	_DAT_77930(a4),-(sp)
-	jsr	_FUN_3896e
-	pea	_DAT_757c6(a4)
-	clr.l	-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_38e8e(pc)
-	clr.b	_DAT_757c6(a4)
-	moveq	#$d,d2
-	lea	18(sp),sp
-	bra.w	_LAB_39728
-_LAB_396ce:
-	cmpi.w	#$c,_DAT_7235e(a4)
-	beq.w	_LAB_396e8
-	cmpi.w	#$d,_DAT_7235e(a4)
-	beq.w	_LAB_396e8
-	move.w	#2,-(sp)
-	jsr	_FUN_3909a
-	addq.w	#2,sp
-_LAB_396e8:
-	pea	17(a5)
-	move.l	8(a5),-(sp)
-	pea	-80(a5)
-	move.l	a2,-(sp)
-	jsr	_FUN_38a84
-	lea	16(sp),sp
-	move.w	d0,-(sp)
-	jsr	_FUN_38b72
-	move.w	_DAT_77932(a4),-(sp)
-	move.w	_DAT_77930(a4),-(sp)
-	jsr	_FUN_3896e
-	pea	_DAT_757c6(a4)
-	pea	-80(a5)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_38e8e(pc)
-	move.b	d0,d2
-	lea	16(sp),sp
-_LAB_39728:
-	moveq	#0,d0
-	move.b	d2,d0
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _FUN_39666 [$39666-$39734] is implemented in C (src/)
 
 ; _FUN_39734 [$39734-$39834] is implemented in C (src/)
 
 ; _FUN_39834 [$39834-$39a7a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_39a7a   [$39a7a]
-; called from: $7051e, _FUN_1153c, _FUN_115b0, _FUN_12cda, _FUN_14722, _FUN_1a252, _FUN_2121e, _FUN_27180 ...
-; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) addr, 14(sp) byte
-;----------------------------------------------------------------------
-_FUN_39a7a:
-	link.w	a5,#$ffb0
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	12(a5),a2
-	move.b	19(a5),d3
-	move.l	_DAT_731ba(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_39aae
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_383a4
-	moveq	#$d,d2
-	clr.b	_DAT_757c6(a4)
-	addq.w	#2,sp
-	bra.w	_LAB_39ad8
-_LAB_39aae:
-	pea	17(a5)
-	move.l	8(a5),-(sp)
-	pea	-80(a5)
-	move.l	a2,-(sp)
-	jsr	_FUN_38a84
-	pea	_DAT_757c6(a4)
-	pea	-80(a5)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_38e8e(pc)
-	move.b	d0,d2
-	lea	26(sp),sp
-_LAB_39ad8:
-	moveq	#0,d0
-	move.b	d2,d0
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _FUN_39a7a [$39a7a-$39ae4] is implemented in C (src/)
 
 ; _FUN_39ae4 [$39ae4-$39b4e] is implemented in C (src/)
 

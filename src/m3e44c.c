@@ -6,6 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
+extern volatile LONG DAT_734ce;
+extern UBYTE * volatile DAT_7357e;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
 extern volatile BYTE DAT_75b12;
@@ -13,6 +15,31 @@ extern UBYTE * volatile DAT_76c4c;
 extern __far BYTE LAB_3e734[];
 extern __far BYTE LAB_3e74b[];
 extern __far BYTE LAB_3e75c[];
+
+/*
+ * FUN_3e44c   [$3e44c, original module m3e44c]
+ * called from: FUN_3e4d4
+ */
+void FUN_3e44c(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
+
+{
+  UBYTE *p7;
+  BYTE cVar1;
+  UBYTE *p3_00;
+  UBYTE local_5;
+  
+  local_5 = 1;
+  for (p3_00 = DAT_76c4c; p7 = DAT_76c4c, p3_00 != (UBYTE *)0x0;
+      p3_00 = *(UBYTE **)(p3_00 + 0x2a)) {
+    FUN_28a28(0,0,p3_00,0,0,0,0);
+  }
+  FUN_37f0a(1);
+  cVar1 = FUN_39b60(DAT_734ce,(LONG)DAT_7357e,1,1,0x26,0x16,p7,1,0,&local_5,
+                    (UBYTE *)p4,(UBYTE *)p3);
+  *p1 = cVar1;
+  *(ULONG *)p2 = *(ULONG *)p3;
+  return;
+}
 
 /*
  * FUN_3e4d4   [$3e4d4, original module m3e44c]

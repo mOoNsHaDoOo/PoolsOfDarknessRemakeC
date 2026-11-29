@@ -9,7 +9,6 @@
 	xdef	_FUN_48cbc
 	xdef	_FUN_48daa
 	xdef	_FUN_48f3e
-	xdef	_FUN_4a206
 	xref	_FUN_4890a
 	xref	_FUN_4890c
 	xref	_FUN_48914
@@ -42,11 +41,9 @@
 	xref	_FUN_49e56
 	xref	_FUN_4a02a
 	xref	_FUN_4a078
+	xref	_FUN_4a206
 	xref	_FUN_4a238
 	xref	_FUN_4a29c
-	xref	_ALV_70222
-	xref	_ALV_70228
-	xref	_ALV_704d4
 	xref	_ALV_70648
 	xref	_ALV_706a8
 	xref	_ALV_706cc
@@ -54,8 +51,6 @@
 	xref	_ALV_7093c
 	xref	_ALV_70a14
 	xref	_ALV_70bf4
-	xref	_DAT_73446
-	xref	_CurrentPlayer
 	xref	_DAT_75e2a
 	xref	_DAT_7629c
 	xref	_DAT_7641a
@@ -675,28 +670,7 @@ _LAB_490ac:
 
 ; _FUN_4a078 [$4a078-$4a206] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4a206   [$4a206]
-; called from: _FUN_4a238, _FUN_4a4b2, _FUN_4a54c, _FUN_4a61c, _FUN_4a696, _FUN_4a6e8
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_4a206:
-	movem.l	d2,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	12(sp),-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
-	clr.w	-(sp)
-	move.l	_DAT_73446(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
-	move.b	d0,d2
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	18(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_4a206 [$4a206-$4a238] is implemented in C (src/)
 
 ; _FUN_4a238 [$4a238-$4a29c] is implemented in C (src/)
 

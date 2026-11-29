@@ -10,10 +10,13 @@ extern volatile UBYTE DAT_71c3b;
 extern volatile UBYTE DAT_71c3c;
 extern volatile UBYTE DAT_72361;
 extern volatile BYTE DAT_72362;
+extern UBYTE * volatile DAT_734de;
 extern volatile LONG DAT_74f8a;
+extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
 extern volatile LONG DAT_75e2a;
+extern volatile BYTE DAT_772b6;
 extern __far BYTE LAB_38374[];
 
 /*
@@ -157,7 +160,7 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
   while (((*(BYTE *)(DAT_75e2a + 8) != '\0' ||
           ((WORD)(UWORD)(UBYTE)(&DAT_71c3c)
                             [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
-                                             (LONG)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32) * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))
+                                             (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32) * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))
           ) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
     FUN_3766e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
     cVar2 = FUN_3766e((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
@@ -326,6 +329,33 @@ void FUN_38276(void)
   FUN_505e6(8000,8000,1,6);
   FUN_38a7c();
   return;
+}
+
+/*
+ * FUN_38292   [$38292, original module m374d8]
+ * called from: FUN_12566, FUN_132b2, FUN_14190, FUN_142c4, FUN_1a1f4, FUN_1fc9a, FUN_27c40, FUN_283de ...
+ */
+BYTE FUN_38292(UBYTE *p1)
+
+{
+  UBYTE bVar1;
+  
+  FUN_37f0a(1);
+  do {
+    bVar1 = FUN_39a7a((LONG)p1,DAT_734de,1,(WORD)DAT_772b6);
+    if (DAT_757c6 != '\0') {
+      if (bVar1 == 0xd) {
+        bVar1 = 0;
+      }
+      else if ((bVar1 == 0x1b) || (bVar1 == 0x60)) {
+        bVar1 = 1;
+      }
+      else {
+        bVar1 = 2;
+      }
+    }
+  } while (1 < bVar1);
+  return bVar1 == 0;
 }
 
 /*
