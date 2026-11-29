@@ -8,7 +8,22 @@
 extern volatile WORD DAT_75590;
 extern volatile WORD DAT_75592;
 extern volatile LONG DAT_75594;
+extern __far BYTE LAB_51fa0[];
 extern __far BYTE LAB_520b2[];
+
+/*
+ * FUN_51f66   [$51f66, original module m51f66]
+ */
+void FUN_51f66(WORD p1,LONG p2,WORD p3)
+
+{
+  UBYTE auStack_53 [143];   /* Ghidra: 79 */
+  
+  FUN_5ab68((LONG)auStack_53,p2);
+  FUN_56768(auStack_53,(LONG)LAB_51fa0,0);
+  FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
+  return;
+}
 
 /*
  * FUN_52024   [$52024, original module m51f66]

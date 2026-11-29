@@ -6,7 +6,6 @@
 
 	xdef	_FUN_25a8c
 	xdef	_FUN_25b3c
-	xdef	_FUN_25c02
 	xref	_FUN_259d0
 	xref	_FUN_259e8
 	xref	_FUN_25a22
@@ -15,11 +14,7 @@
 	xref	_FUN_25b0c
 	xref	_FUN_25bb6
 	xref	_FUN_25bd2
-	xref	_ALV_70120
-	xref	_ALV_70162
-	xref	_ALV_7024c
-	xref	_PartyList
-	xref	_DAT_76c53
+	xref	_FUN_25c02
 	xref	_DAT_77902
 	xref	_DAT_77903
 
@@ -181,58 +176,7 @@ _LAB_25bb4:
 
 ; _FUN_25bd2 [$25bd2-$25c02] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_25c02   [$25c02]
-; called from: _FUN_26a40
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_25c02:
-	link.w	a5,#$fffc
-	movem.l	a2-a3,-(sp)
-	movea.l	8(a5),a3
-	move.b	#1,_DAT_76c53(a4)
-	clr.l	-4(a5)
-	movea.l	_PartyList(a4),a2
-_LAB_25c1c:
-	move.l	a2,d0
-	beq.w	_LAB_25c7e
-	move.b	95(a2),d0
-	cmp.b	95(a3),d0
-	beq.w	_LAB_25c7a
-	tst.b	94(a2)
-	bne.w	_LAB_25c7a
-	move.w	#$fffc,-(sp)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_25c7a
-	pea	-4(a5)
-	move.w	#$78,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_25c7a
-	pea	_LAB_25c8a(pc)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$78,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
-	lea	20(sp),sp
-_LAB_25c7a:
-	movea.l	(a2),a2
-	bra.w	_LAB_25c1c
-_LAB_25c7e:
-	clr.b	_DAT_76c53(a4)
-	movem.l	(sp)+,a2-a3
-	unlk	a5
-	rts
+; _FUN_25c02 [$25c02-$25c8a] is implemented in C (src/)
 _LAB_25c8a:
 	dc.b	'is terrified',0
 	dc.b	$00

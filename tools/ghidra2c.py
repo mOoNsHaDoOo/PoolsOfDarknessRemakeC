@@ -59,6 +59,49 @@ def split_struct(body):
     return False
 
 
+STACKVAR = re.compile(r'\b((?:local|[a-z]{0,3}Stack)_([0-9a-f]+))\b')
+
+
+def frame_transform(c):
+    """Map Ghidra's stack variables onto one array with the original frame
+    layout.  local_X / xxStack_X lives at entry_sp - X in the original;
+    here at frame_ + (K - X), K = frame size.  Needed when a callee fills a
+    structure through a pointer to one local: the neighbouring locals must
+    be where the original code expects them."""
+    lines = c.split('\n')
+    try:
+        b = lines.index('{')
+    except ValueError:
+        return c
+    decl = {}
+    keep = []
+    i = b + 1
+    while i < len(lines) and lines[i].strip():
+        m = re.match(r'^\s+(.+?)\s*\b((?:local|[a-z]{0,3}Stack)_([0-9a-f]+))\s*(?:\[(\d+)\])?;', lines[i])
+        if m:
+            decl[m.group(2)] = (m.group(1).strip(), int(m.group(3), 16), m.group(4))
+        else:
+            keep.append(lines[i])
+        i += 1
+    if not decl:
+        return c
+    k = max(x for t, x, n in decl.values())
+    k = (k + 3) & ~3
+    body = '\n'.join(lines[i:])
+
+    def rep(m):
+        nm = m.group(1)
+        if nm not in decl:
+            return nm
+        t, x, n = decl[nm]
+        addr = '((UBYTE *)frame_ + %d)' % (k - x)
+        return '((%s *)%s)' % (t, addr) if n else '(*(%s *)%s)' % (t, addr)
+    body = STACKVAR.sub(rep, body)
+    hdr = ['    LONG frame_[%d];   /* original stack frame: %s */' % (k // 4 + 4,
+           ', '.join('%s=-$%x' % (nm, x) for nm, (t, x, n) in sorted(decl.items(), key=lambda d: -d[1][1])))]
+    return '\n'.join(lines[:b + 1] + hdr + keep + [''] + [body])
+
+
 def load_names():
     p = os.path.join(ROOT, 'tools/names.json')
     return {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
@@ -150,8 +193,6 @@ def main():
             reason = 'runtime library'
         elif not frames.get(hex(a), {}).get('ok', False):
             reason = 'frame analysis'
-        elif split_struct(body):
-            reason = 'address of a local passed out, adjacent locals (stack struct)'
         else:
             for rx in REJECT:
                 if rx == '<':
@@ -221,6 +262,8 @@ def main():
          '#ifndef POD_PROTOS_H', '#define POD_PROTOS_H', '']
     mh = open(os.path.join(ROOT, 'include/pod_manual.h')).read()
     manual_protos = set(re.findall(r'\b(\w+)\s*\(', mh))
+    # library functions declared (with #pragma libcall) in pod_lib13.h
+    manual_protos |= set(re.findall(r'^LONG (\w+)\(', open(os.path.join(ROOT, 'include/pod_lib13.h')).read(), re.M))
     for a, sig in sorted(protos.items()):
         if addr_name(a, names, p) in manual_protos:
             continue                  # readable prototype in pod_manual.h
@@ -303,6 +346,8 @@ def main():
     cf = []
     for a, body in sorted(bodies.items()):
         c = conv(body, a)
+        if split_struct(body):
+            c = frame_transform(c)
         # local arrays: Ghidra sizes them from the accesses it sees; string
         # buffers can be longer in practice and the SAS/C frame layout is
         # different from Lattice's, so give every local array headroom

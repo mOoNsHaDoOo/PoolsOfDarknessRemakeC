@@ -7,8 +7,33 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_75b12;
 extern volatile ULONG DAT_76c40;
+extern volatile UBYTE DAT_77a3c;
 extern __far BYTE LAB_3bde4[];
 extern ULONG * volatile PartyList;
+
+/*
+ * FUN_3b8a4   [$3b8a4, original module m3b8a4]
+ * called from: FUN_3e76e, FUN_3f7ea, FUN_4dd14
+ */
+void FUN_3b8a4(void)
+
+{
+  BYTE cVar1;
+  ULONG *p1;
+  
+  DAT_77a3c = 1;
+  for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
+    if ((*(BYTE *)((LONG)p1 + 0x93) == '\0') || (*(BYTE *)((LONG)p1 + 0x93) == -0x4d)) {
+      for (cVar1 = '\0'; cVar1 < '\x03'; cVar1 = cVar1 + '\x01') {
+        (&DAT_76c40)[(WORD)cVar1] =
+             (ULONG)*(UWORD *)((LONG)p1 + (LONG)(WORD)cVar1 * 2 + 0x4c) + (&DAT_76c40)[(WORD)cVar1];
+        FUN_3b564((UBYTE *)p1,*(WORD *)((LONG)p1 + (LONG)(WORD)cVar1 * 2 + 0x4c));
+      }
+      FUN_553be((UBYTE *)(p1 + 0x13),6,0);
+    }
+  }
+  return;
+}
 
 /*
  * FUN_3b920   [$3b920, original module m3b8a4]

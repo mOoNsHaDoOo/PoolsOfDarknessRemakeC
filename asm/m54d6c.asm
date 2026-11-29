@@ -16,12 +16,12 @@
 	xref	_FUN_5a9e2
 	xref	_FUN_5aa28
 	xref	_FUN_5aa38
-	xref	_FUN_5aef2
-	xref	_FUN_5af16
-	xref	_FUN_5af2c
-	xref	_FUN_5af3e
-	xref	_FUN_5af70
-	xref	_FUN_5af82
+	xref	_DoIO
+	xref	_FreeMem
+	xref	_GetMsg
+	xref	_OpenDevice
+	xref	_RemTask
+	xref	_SendIO
 	xref	_DAT_73e12
 	xref	_DAT_73e13
 	xref	_DAT_755bc
@@ -52,13 +52,13 @@ _LAB_54d70:
 	bra.w	_LAB_54d70
 _LAB_54d78:
 	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_FUN_5af70
+	jsr	_RemTask
 	pea	($300).w
 	move.l	_DAT_755e0(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	pea	($5c).w
 	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	lea	20(sp),sp
 	rts
 
@@ -76,7 +76,7 @@ _FUN_54da4:
 	movea.l	_DAT_755d6(a4),a0
 	move.l	#$16,36(a0)
 	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5af82
+	jsr	_SendIO
 	addq.w	#4,sp
 	rts
 
@@ -88,7 +88,7 @@ _FUN_54da4:
 _FUN_54dd4:
 	movea.l	_DAT_755d6(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5af2c
+	jsr	_GetMsg
 	tst.w	d0
 	addq.w	#4,sp
 	beq.w	_LAB_54e32
@@ -161,7 +161,7 @@ _LAB_54efc:
 	move.l	_DAT_755d6(a4),-(sp)
 	pea	($1).w
 	pea	_LAB_54fe0(pc)
-	jsr	_FUN_5af3e
+	jsr	_OpenDevice
 	tst.w	d0
 	lea	16(sp),sp
 	beq.w	_LAB_54f36
@@ -183,7 +183,7 @@ _LAB_54f36:
 	movea.l	_DAT_755d6(a4),a1
 	move.l	a0,40(a1)
 	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	movea.l	_DAT_755d6(a4),a0
 	move.w	#$d,28(a0)
 	movea.l	_DAT_755d6(a4),a0
@@ -196,7 +196,7 @@ _LAB_54f36:
 	move.w	#1,-4(a5)
 	move.w	#1,-2(a5)
 	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	jsr	_FUN_54da4(pc)
 	move.b	#1,_DAT_73e12(a4)
 	addq.w	#8,sp

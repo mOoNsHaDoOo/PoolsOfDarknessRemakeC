@@ -139,6 +139,11 @@ def main():
         L.append('FUNC 0x%x %s %d %s' % (fa, name, r, ' '.join((str(s) + ('p' if k == 'ptr' else '')) for o, s, k in fr['params'])))
     for a, t in sorted(p.alv.items()):
         L.append('ALV 0x%x 0x%x' % (a, t))
+    # switch tables known to the disassembler: jump table overrides
+    for tab, (b, n, tg) in sorted(p.jtabs.items()):
+        j = p.owner.get(b)
+        if j in p.insn:
+            L.append('JTAB 0x%x %s' % (j, ' '.join('0x%x' % t for t in tg)))
     # calls through ALV thunks: override to the real target
     for a in sorted(p.insn):
         i = p.insn[a]

@@ -17,7 +17,7 @@ extern volatile LONG DAT_77f8a;
 void FUN_574f8(void)
 
 {
-  DAT_75722 = FUN_5aea8(0x3000,3);
+  DAT_75722 = AllocMem(0x3000,3);
   return;
 }
 

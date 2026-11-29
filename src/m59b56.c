@@ -49,8 +49,8 @@ void FUN_59bca(void)
 {
   DAT_77f8e = DAT_77f8e + -1;
   if (DAT_77f8e == 0) {
-    FUN_5b0f6(DAT_77f36,DAT_75776,1,1,0,0);
-    FUN_5b0f6(DAT_77f3e,DAT_75776,1,1,0,0);
+    SetPointer(DAT_77f36,DAT_75776,1,1,0,0);
+    SetPointer(DAT_77f3e,DAT_75776,1,1,0,0);
   }
   return;
 }
@@ -74,8 +74,8 @@ void FUN_59c0e(void)
 {
   DAT_77f8e = DAT_77f8e + 1;
   if (DAT_77f8e == 1) {
-    FUN_5b0f6(DAT_77f36,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
-    FUN_5b0f6(DAT_77f3e,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
+    SetPointer(DAT_77f36,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
+    SetPointer(DAT_77f3e,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
   }
   return;
 }

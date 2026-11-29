@@ -7,8 +7,6 @@
 	xdef	_FUN_10000
 	xdef	_FUN_10008
 	xdef	_FUN_10010
-	xdef	_FUN_10232
-	xdef	_FUN_10250
 	xdef	_LAB_10484
 	xdef	_LAB_104a4
 	xdef	_LAB_104bb
@@ -18,12 +16,11 @@
 	xref	_PlayerMemorizeMinutes
 	xref	_FUN_10158
 	xref	_FUN_10198
+	xref	_FUN_10232
+	xref	_FUN_10250
 	xref	_FUN_103be
 	xref	_FUN_5a45c
-	xref	_SpellTable
 	xref	_DAT_74990
-	xref	_PartyList
-	xref	_CurrentPlayer
 
 	section	text,code
 
@@ -62,168 +59,9 @@ _FUN_10010:
 
 ; _FUN_10198 [$10198-$10232] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_10232   [$10232]
-; called from: _FUN_12566
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_10232:
-	movem.l	a2,-(sp)
-	movea.l	_PartyList(a4),a2
-_LAB_1023a:
-	move.l	a2,d0
-	beq.w	_LAB_1024a
-	move.l	a2,-(sp)
-	jsr	_FUN_10198
-	movea.l	(a2),a2
-	addq.w	#4,sp
-	bra.w	_LAB_1023a
-_LAB_1024a:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_10232 [$10232-$10250] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_10250   [$10250]
-; called from: _FUN_105ac, _FUN_108f4
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
-;----------------------------------------------------------------------
-_FUN_10250:
-	movem.l	d2-d6,-(sp)
-	move.b	25(sp),d2
-	move.b	27(sp),d6
-	moveq	#0,d4
-	moveq	#0,d5
-	bra.w	_LAB_102c4
-_LAB_10262:
-	moveq	#0,d0
-	move.b	d5,d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$cc,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_102c2
-	moveq	#0,d0
-	move.b	d5,d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$cc,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	andi.w	#$7f,d1
-	ext.l	d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a0
-	move.b	1(a0,d1.l),d1
-	cmp.b	d2,d1
-	bne.w	_LAB_102c2
-	moveq	#0,d0
-	move.b	d5,d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$cc,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	andi.w	#$7f,d1
-	ext.l	d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a0
-	move.b	0(a0,d1.l),d1
-	cmp.b	d6,d1
-	bne.w	_LAB_102c2
-	addq.b	#1,d4
-_LAB_102c2:
-	addq.b	#1,d5
-_LAB_102c4:
-	cmpi.b	#$8c,d5
-	bls.w	_LAB_10262
-	movea.l	28(sp),a0
-	move.b	d4,(a0)
-	move.b	d6,d0
-	ext.w	d0
-	muls.w	#9,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$169,a0
-	move.b	0(a0,d0.l),d0
-	cmp.b	d4,d0
-	bcc.w	_LAB_10310
-	move.b	d6,d0
-	ext.w	d0
-	muls.w	#9,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$169,a0
-	move.b	0(a0,d0.l),d4
-_LAB_10310:
-	move.b	d6,d0
-	ext.w	d0
-	muls.w	#9,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$169,a0
-	move.b	0(a0,d0.l),d3
-	sub.b	d4,d3
-	cmpi.b	#2,d6
-	bne.w	_LAB_10388
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$c,115(a0)
-	bcc.w	_LAB_1034a
-	cmpi.b	#6,d2
-	bls.w	_LAB_1034a
-	moveq	#0,d3
-_LAB_1034a:
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$e,115(a0)
-	bcc.w	_LAB_1035e
-	cmpi.b	#7,d2
-	bls.w	_LAB_1035e
-	moveq	#0,d3
-_LAB_1035e:
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$10,115(a0)
-	bcc.w	_LAB_10372
-	cmpi.b	#8,d2
-	bls.w	_LAB_10372
-	moveq	#0,d3
-_LAB_10372:
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$12,115(a0)
-	bcc.w	_LAB_10386
-	cmpi.b	#9,d2
-	bls.w	_LAB_10386
-	moveq	#0,d3
-_LAB_10386:
-	bra.w	_LAB_103b4
-_LAB_10388:
-	tst.b	d6
-	bne.w	_LAB_103b4
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$11,117(a0)
-	bcc.w	_LAB_103a0
-	cmpi.b	#6,d2
-	bls.w	_LAB_103a0
-	moveq	#0,d3
-_LAB_103a0:
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#$12,117(a0)
-	bcc.w	_LAB_103b4
-	cmpi.b	#7,d2
-	bls.w	_LAB_103b4
-	moveq	#0,d3
-_LAB_103b4:
-	moveq	#0,d0
-	move.b	d3,d0
-	movem.l	(sp)+,d2-d6
-	rts
+; _FUN_10250 [$10250-$103be] is implemented in C (src/)
 
 ; _FUN_103be [$103be-$10484] is implemented in C (src/)
 _LAB_10484:

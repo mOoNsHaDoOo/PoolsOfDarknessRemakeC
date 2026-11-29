@@ -86,3 +86,29 @@ LONG FUN_526c6(UBYTE *p1,LONG p2,WORD p3,UBYTE *p4)
   lVar1 = FUN_52c4e(p1_00,p2_00,p1 + 2,*(WORD *)(p6 + 0x1002),lVar1,p6,(UBYTE *)&p2);
   return lVar1;
 }
+
+/*
+ * FUN_5271e   [$5271e, original module m525da]
+ * called from: FUN_2c020, FUN_2c384
+ */
+void FUN_5271e(LONG p1,WORD p2,LONG p3)
+
+{
+    LONG frame_[10];   /* original stack frame: local_18=-$18, local_14=-$14, local_10=-$10, local_c=-$c, local_a=-$a, local_9=-$9, local_8=-$8 */
+  BYTE cVar1;
+
+  
+  cVar1 = FUN_50d58(p1,p2);
+  if (cVar1 == '\0') {
+    (*(ULONG *)((UBYTE *)frame_ + 4)) = 0x474c4942;
+    (*(ULONG *)((UBYTE *)frame_ + 0)) = 0x14;
+    (*(ULONG *)((UBYTE *)frame_ + 8)) = 0x14;
+    (*(UWORD *)((UBYTE *)frame_ + 12)) = 0;
+    (*(UBYTE *)((UBYTE *)frame_ + 14)) = 0;
+    (*(UBYTE *)((UBYTE *)frame_ + 15)) = 0;
+    (*(LONG *)((UBYTE *)frame_ + 16)) = p3;
+    FUN_50f04((LONG)&(*(ULONG *)((UBYTE *)frame_ + 4)),0x10);
+    FUN_50f04((LONG)&(*(ULONG *)((UBYTE *)frame_ + 0)),4);
+  }
+  return;
+}

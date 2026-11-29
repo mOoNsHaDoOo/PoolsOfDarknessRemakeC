@@ -5,11 +5,10 @@
 	include	"pod.i"
 
 	xdef	_FUN_58a8a
-	xdef	_FUN_58c28
 	xdef	_FUN_58cd6
 	xdef	_LAB_58d4e
-	xref	_FUN_56ee2
 	xref	_FUN_589be
+	xref	_FUN_58c28
 	xref	_FUN_58cf0
 	xref	_FUN_58d6a
 	xref	_ALV_70912
@@ -204,88 +203,7 @@ _LAB_58c22:
 	moveq	#-1,d0
 	bra.w	_LAB_58b2a
 
-;----------------------------------------------------------------------
-; _FUN_58c28   [$58c28]
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_58c28:
-	link.w	a5,#$fffc
-	movem.l	d2-d3/a2,-(sp)
-	pea	-4(a5)
-	pea	-2(a5)
-	jsr	_FUN_56ee2
-	moveq	#0,d2
-	movea.l	_DAT_77f8a(a4),a2
-	addq.w	#8,sp
-	bra.w	_LAB_58c4e
-_LAB_58c46:
-	addq.w	#1,d2
-	adda.l	#$20,a2
-_LAB_58c4e:
-	cmp.w	_DAT_7572c(a4),d2
-	bge.w	_LAB_58c6e
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#2,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	tst.w	d0
-	lea	10(sp),sp
-	beq.w	_LAB_58c46
-_LAB_58c6e:
-	cmp.w	_DAT_7572c(a4),d2
-	bge.w	_LAB_58c92
-	tst.w	20(a2)
-	beq.w	_LAB_58c80
-	move.w	20(a2),d3
-	bra.w	_LAB_58c90
-_LAB_58c80:
-	tst.w	_DAT_7385e(a4)
-	bge.w	_LAB_58c8a
-	moveq	#1,d0
-	bra.w	_LAB_58c8e
-_LAB_58c8a:
-	move.w	_DAT_77d98(a4),d0
-_LAB_58c8e:
-	move.w	d0,d3
-_LAB_58c90:
-	bra.w	_LAB_58ca6
-_LAB_58c92:
-	tst.w	_DAT_7385e(a4)
-	bge.w	_LAB_58c9c
-	moveq	#2,d0
-	bra.w	_LAB_58ca2
-_LAB_58c9c:
-	move.w	_DAT_77d98(a4),d0
-	addq.w	#1,d0
-_LAB_58ca2:
-	move.w	d0,d3
-	moveq	#-1,d2
-_LAB_58ca6:
-	tst.w	d3
-	blt.w	_LAB_58cc4
-	move.w	d3,-(sp)
-	tst.w	_DAT_7385e(a4)
-	bge.w	_LAB_58cb6
-	moveq	#0,d0
-	bra.w	_LAB_58cba
-_LAB_58cb6:
-	move.w	_DAT_7385e(a4),d0
-_LAB_58cba:
-	move.w	d0,-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
-	addq.w	#4,sp
-	bra.w	_LAB_58ccc
-_LAB_58cc4:
-	clr.l	-(sp)
-	jsr	_ALV_70b9a(a4)                     ; far call -> _FUN_59db6
-	addq.w	#4,sp
-_LAB_58ccc:
-	move.w	d2,d0
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _FUN_58c28 [$58c28-$58cd6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_58cd6   [$58cd6]

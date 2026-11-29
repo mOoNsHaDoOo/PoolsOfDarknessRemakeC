@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71fa3;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75b12;
@@ -166,6 +167,35 @@ void FUN_2eef8(void)
     }
     else {
       bVar4 = bVar4 + 1;
+    }
+  }
+  return;
+}
+
+/*
+ * FUN_2f0d6   [$2f0d6, original module m2ed08]
+ * called from: FUN_2fdfa
+ */
+void FUN_2f0d6(void)
+
+{
+  BYTE cVar1;
+  UBYTE bVar2;
+  UBYTE bVar3;
+  ULONG *p2;
+  
+  FUN_20208(3);
+  cVar1 = FUN_20324(1);
+  bVar2 = FUN_20324(2);
+  bVar3 = FUN_20324(3);
+  if (cVar1 == '\0') {
+    FUN_215bc(100 - (UWORD)bVar2,CurrentPlayer);
+    FUN_21616((UWORD)bVar3,(LONG)CurrentPlayer);
+  }
+  else {
+    for (p2 = PartyList; p2 != (ULONG *)0x0; p2 = (ULONG *)*p2) {
+      FUN_215bc(100 - (UWORD)bVar2,(UBYTE *)p2);
+      FUN_21616((UWORD)bVar3,(LONG)p2);
     }
   }
   return;

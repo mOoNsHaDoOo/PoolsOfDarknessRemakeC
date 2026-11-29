@@ -5,25 +5,19 @@
 	include	"pod.i"
 
 	xdef	_FUN_251c8
-	xdef	_FUN_2529a
+	xdef	_LAB_25334
+	xdef	_LAB_2533a
 	xref	_FUN_23fae
 	xref	_FUN_25160
 	xref	_FUN_25162
 	xref	_FUN_251be
 	xref	_FUN_25222
 	xref	_FUN_2526e
-	xref	_ALV_700f6
-	xref	_ALV_70120
-	xref	_ALV_70162
-	xref	_ALV_7024c
-	xref	_ALV_70390
-	xref	_ALV_705d0
-	xref	_DAT_72084
+	xref	_FUN_2529a
 	xref	_DAT_76ad0
 	xref	_DAT_76ad3
 	xref	_DAT_77902
 	xref	_DAT_77904
-	xref	_DAT_77918
 
 	section	text,code
 
@@ -79,61 +73,7 @@ _LAB_25220:
 
 ; _FUN_2526e [$2526e-$2529a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2529a   [$2529a]
-; called from: _FUN_25344, _FUN_259d0
-; stack parameters: 4(sp) ptr, 8(sp) byte
-;----------------------------------------------------------------------
-_FUN_2529a:
-	link.w	a5,#$fffc
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	tst.l	64(a2)
-	bne.w	_LAB_252b4
-_LAB_252ac:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_252b4:
-	movea.l	64(a2),a0
-	move.l	12(a0),_DAT_77918(a4)
-	move.b	13(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
-	move.b	d0,d2
-	move.l	_DAT_72084(a4),-(sp)
-	pea	_LAB_25334(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$37,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
-	pea	-4(a5)
-	move.w	#$37,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
-	tst.b	d0
-	lea	38(sp),sp
-	beq.w	_LAB_25330
-	pea	_LAB_2533a(pc)
-	move.w	#6,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
-	lea	10(sp),sp
-_LAB_25330:
-	bra.w	_LAB_252ac
+; _FUN_2529a [$2529a-$25334] is implemented in C (src/)
 _LAB_25334:
 	dc.b	'is %s',0
 _LAB_2533a:

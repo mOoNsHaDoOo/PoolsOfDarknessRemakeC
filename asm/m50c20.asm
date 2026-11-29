@@ -50,7 +50,7 @@ _FUN_50c58:
 	asl.l	d1,d0
 	move.l	d0,-(sp)
 	pea	($20002).l
-	jsr	_ALV_70c12(a4)                     ; far call -> _FUN_5aebc
+	jsr	_ALV_70c12(a4)                     ; far call -> _AvailMem
 	addq.w	#4,sp
 	subi.l	#$a000,d0
 	move.l	d0,-(sp)
@@ -66,7 +66,7 @@ _FUN_50c58:
 	move.l	d0,d2
 	pea	($2).w
 	move.l	d2,-(sp)
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	movea.l	d0,a2
 	tst.l	d0
 	lea	32(sp),sp
@@ -78,7 +78,7 @@ _FUN_50c58:
 	moveq	#$a,d0
 	asl.l	d0,d2
 	move.l	d2,-(sp)
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	movea.l	d0,a2
 	addq.w	#8,sp
 _LAB_50ce4:

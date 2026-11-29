@@ -6,9 +6,16 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG CurrentPlayer;
+extern volatile UBYTE DAT_7272d;
+extern volatile UBYTE DAT_757ee;
+extern volatile ULONG DAT_757f2;
+extern volatile UBYTE DAT_76c52;
 extern UBYTE * volatile DAT_77a3e;
+extern volatile LONG DAT_77a6e;
 extern volatile ULONG DAT_77c14;
 extern volatile UBYTE DAT_77d77;
+extern __far BYTE LAB_4612e[];
+extern volatile ULONG PartyList;
 
 /*
  * FUN_45896   [$45896, original module m45728_1]
@@ -43,6 +50,47 @@ void FUN_45896(WORD p1,WORD p2)
       else {
         FUN_45728((WORD)(BYTE)p1,(WORD)(BYTE)p2);
       }
+    }
+  }
+  return;
+}
+
+/*
+ * FUN_46052   [$46052, original module m45728_1]
+ * called from: FUN_1349a, FUN_44d32
+ */
+void FUN_46052(WORD p1,WORD p2,UBYTE *p3)
+
+{
+  BYTE cVar1;
+  
+  DAT_757f2 = CurrentPlayer;
+  DAT_76c52 = 1;
+  *p3 = 1;
+  cVar1 = (&DAT_7272d)[(ULONG)(UBYTE)p1 * 0x10];
+  if (cVar1 != '\x01') {
+    if (cVar1 == '\x02') {
+      FUN_2ac02();
+      if (DAT_77a6e != 0) {
+        DAT_757f2 = DAT_77a6e;
+      }
+      FUN_2af22((LONG)LAB_4612e,1,1,(UBYTE *)&DAT_757f2);
+      DAT_77a6e = DAT_757f2;
+      if (DAT_757f2 == 0) {
+        DAT_76c52 = 0;
+        *p3 = 0;
+      }
+    }
+    else if (cVar1 == '\x03') {
+      *(ULONG *)(&DAT_757ee + (ULONG)DAT_76c52 * 4) = PartyList;
+      while (**(LONG **)(&DAT_757ee + (ULONG)DAT_76c52 * 4) != 0) {
+        *(ULONG *)(&DAT_757ee + (LONG)(WORD)(DAT_76c52 + 1) * 4) =
+             **(ULONG **)(&DAT_757ee + (ULONG)DAT_76c52 * 4);
+        DAT_76c52 = DAT_76c52 + 1;
+      }
+    }
+    else {
+      *p3 = 0;
     }
   }
   return;

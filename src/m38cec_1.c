@@ -5,7 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE DAT_72360;
+extern volatile WORD DAT_72366;
+extern volatile ULONG DAT_74e30;
+extern UBYTE * volatile DAT_74e34;
 extern volatile BYTE DAT_74f2c;
+extern volatile UBYTE DAT_757c6;
+extern volatile UBYTE DAT_757c8;
+extern volatile UBYTE DAT_757c9;
+extern volatile BYTE DAT_77922;
 extern volatile WORD DAT_77930;
 extern volatile WORD DAT_77932;
 
@@ -31,4 +39,110 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
   }
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
   return cVar1;
+}
+
+/*
+ * FUN_39b60   [$39b60, original module m38cec_1]
+ * called from: FUN_10ef6, FUN_21312, FUN_28112, FUN_283de, FUN_3190a, FUN_3335c, FUN_3362c, FUN_3be9a ...
+ */
+BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
+              UBYTE *p10,UBYTE *p11,UBYTE *p12)
+
+{
+    LONG frame_[33];   /* original stack frame: uStack_73=-$73, local_72=-$72, local_22=-$22, local_20=-$20, local_1e=-$1e, local_1c=-$1c, local_1a=-$1a, local_18=-$18, local_16=-$16, local_14=-$14, local_12=-$12, local_e=-$e, local_a=-$a, uStack_5=-$5 */
+  BYTE cVar2;
+  WORD p1_00;
+  WORD sVar1;
+  UBYTE bVar3;
+  WORD iVar4;
+  WORD *p1_01;
+
+  
+  if (p7 == (UBYTE *)0x0) {
+    cVar2 = '\x1b';
+  }
+  else {
+    p1_00 = FUN_38a84(p2,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+    sVar1 = FUN_55fe2(*(WORD *)p11,DAT_72366);
+    (*(WORD *)((UBYTE *)frame_ + 92)) = FUN_55ffe(0,sVar1);
+    DAT_74e34 = p7;
+    iVar4 = 0;
+    for (; p7 != (UBYTE *)0x0; p7 = *(UBYTE **)(p7 + 0x2a)) {
+      if ((iVar4 == *(WORD *)p11) && (p7[0x29] != '\0')) {
+        *(WORD *)p11 = *(WORD *)p11 + 1;
+      }
+      iVar4 = iVar4 + 1;
+    }
+    (*(WORD *)((UBYTE *)frame_ + 82)) = (WORD)(BYTE)p4 << 2;
+    (*(WORD *)((UBYTE *)frame_ + 84)) = (WORD)(BYTE)p3 << 2;
+    (*(WORD *)((UBYTE *)frame_ + 86)) = (WORD)(BYTE)p6 - (WORD)(BYTE)p4;
+    (*(WORD *)((UBYTE *)frame_ + 88)) = (WORD)(BYTE)p5 - (WORD)(BYTE)p3;
+    if ((WORD)(BYTE)p6 - (WORD)(BYTE)p4 < iVar4) {
+      (*(WORD *)((UBYTE *)frame_ + 90)) = 2;
+    }
+    else {
+      (*(WORD *)((UBYTE *)frame_ + 90)) = 0;
+    }
+    (*(UWORD *)((UBYTE *)frame_ + 94)) = *(UWORD *)p11;
+    (*(WORD *)((UBYTE *)frame_ + 96)) = p1_00 + 1;
+    (*(CODE * *)((UBYTE *)frame_ + 98)) = FUN_39ae4;
+    (*(CODE * *)((UBYTE *)frame_ + 102)) = FUN_39b4e;
+    (*(ULONG *)((UBYTE *)frame_ + 106)) = 0;
+    if ((*(WORD *)((UBYTE *)frame_ + 90)) == 0) {
+      if ((BYTE)p5 != '&') {
+        (*(WORD *)((UBYTE *)frame_ + 88)) = (*(WORD *)((UBYTE *)frame_ + 88)) + 1;
+      }
+    }
+    else if ((BYTE)p5 == '&') {
+      (*(WORD *)((UBYTE *)frame_ + 88)) = (*(WORD *)((UBYTE *)frame_ + 88)) + -1;
+    }
+    FUN_38a7c();
+    FUN_587b0();
+    FUN_2c53c(1);
+    FUN_2c564(1);
+    FUN_381ee();
+    FUN_386a4(p1_00,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,0,1);
+    FUN_589be(1);
+    FUN_2c564(0);
+    FUN_2c5e8();
+    p1_01 = &(*(WORD *)((UBYTE *)frame_ + 82));
+    FUN_34d44((UBYTE *)p1_01,(WORD)(BYTE)*p10);
+    *p10 = 0;
+    FUN_58cf0(1,0x21,0x40,(WORD)((ULONG)p1_01 >> 0x10));
+    sVar1 = FUN_38cec(0);
+    if (DAT_72360 == '\0') {
+      FUN_58cd6();
+      if (sVar1 == 0) {
+        cVar2 = '\x1b';
+        DAT_757c6 = 1;
+      }
+      else if (p1_00 < sVar1) {
+        cVar2 = *((BYTE * *)((UBYTE *)frame_ + 2))[0];
+      }
+      else {
+        cVar2 = *((BYTE * *)((UBYTE *)frame_ + 2))[sVar1 + -1];
+      }
+      bVar3 = 0;
+      while ((bVar3 < 0x14 && ((&DAT_757c9)[(ULONG)bVar3 * 2] != cVar2))) {
+        bVar3 = bVar3 + 1;
+      }
+      if (bVar3 < 0x14) {
+        cVar2 = (&DAT_757c8)[(ULONG)bVar3 * 2];
+      }
+      else if (cVar2 == '\x1b') {
+        cVar2 = '\x1b';
+      }
+      else {
+        cVar2 = -1;
+      }
+      *(UWORD *)p11 = (*(UWORD *)((UBYTE *)frame_ + 94));
+      FUN_39ae4(*(WORD *)p11,&(*(UBYTE *)((UBYTE *)frame_ + 111)));
+      *(ULONG *)p12 = DAT_74e30;
+      DAT_72366 = (*(WORD *)((UBYTE *)frame_ + 92));
+    }
+    else {
+      cVar2 = DAT_77922;
+    }
+  }
+  return cVar2;
 }

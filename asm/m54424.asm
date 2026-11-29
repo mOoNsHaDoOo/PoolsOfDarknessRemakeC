@@ -27,15 +27,15 @@
 	xref	_FUN_5a950
 	xref	_FUN_5a9e2
 	xref	_FUN_5ab10
-	xref	_FUN_5aea8
-	xref	_FUN_5aece
-	xref	_FUN_5aef2
-	xref	_FUN_5af16
-	xref	_FUN_5af3e
-	xref	_FUN_5af94
-	xref	_FUN_5afce
-	xref	_FUN_5aff4
-	xref	_FUN_5b07c
+	xref	_AllocMem
+	xref	_CloseDevice
+	xref	_DoIO
+	xref	_FreeMem
+	xref	_OpenDevice
+	xref	_SetTaskPri
+	xref	_DisownBlitter
+	xref	_OwnBlitter
+	xref	_WaitBlit
 	xref	_DAT_755da
 	xref	_DAT_755db
 	xref	_DAT_755dc
@@ -67,7 +67,7 @@
 ;----------------------------------------------------------------------
 _FUN_54424:
 	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	movea.l	_DAT_755f0(a4),a0
 	move.l	32(a0),d0
 	sub.l	_DAT_755ec(a4),d0
@@ -94,13 +94,13 @@ _FUN_54424:
 _FUN_54462:
 	jsr	_FUN_54d6c
 	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_FUN_5aece
+	jsr	_CloseDevice
 	movea.l	_DAT_755f0(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
 	pea	($28).w
 	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	lea	16(sp),sp
 	rts
 
@@ -111,7 +111,7 @@ _FUN_54462:
 ;----------------------------------------------------------------------
 _FUN_54492:
 	move.l	_DAT_755f0(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	movea.l	_DAT_755f0(a4),a0
 	move.l	32(a0),d0
 	sub.l	_DAT_755ec(a4),d0
@@ -143,12 +143,12 @@ _FUN_54492:
 ;----------------------------------------------------------------------
 _FUN_544e8:
 	movem.l	d2/a2-a3,-(sp)
-	jsr	_FUN_5aff4
+	jsr	_OwnBlitter
 	lea	_DAT_77f5a(a4),a0
 	movea.l	a0,a3
 	movea.l	#$dff040,a2
 _LAB_544fe:
-	jsr	_FUN_5b07c
+	jsr	_WaitBlit
 	btst	#6,($dff002).l
 	bne.w	_LAB_544fe
 	move.l	(a3)+,(a2)+
@@ -170,7 +170,7 @@ _LAB_544fe:
 	move.w	(a0),($dff058).l
 	tst.b	17(sp)
 	bne.w	_LAB_54544
-	jsr	_FUN_5afce
+	jsr	_DisownBlitter
 _LAB_54544:
 	movem.l	(sp)+,d2/a2-a3
 	rts
@@ -294,7 +294,7 @@ _LAB_54854:
 	ble.w	_LAB_54884
 	addq.w	#1,d2
 _LAB_5485a:
-	jsr	_FUN_5b07c
+	jsr	_WaitBlit
 	btst	#6,($dff002).l
 	bne.w	_LAB_5485a
 	move.w	d2,d0
@@ -305,7 +305,7 @@ _LAB_5485a:
 	move.w	d3,($dff058).l
 	bra.w	_LAB_54854
 _LAB_54884:
-	jsr	_FUN_5afce
+	jsr	_DisownBlitter
 	movem.l	(sp)+,d2-d5/a2
 	rts
 
@@ -365,7 +365,7 @@ _LAB_5491e:
 	jsr	_FUN_544e8(pc)
 	addq.w	#2,sp
 _LAB_54928:
-	jsr	_FUN_5b07c
+	jsr	_WaitBlit
 	move.w	($dff002).l,d4
 	btst	#$e,d4
 	bne.w	_LAB_54928
@@ -377,7 +377,7 @@ _LAB_54944:
 	moveq	#1,d0
 _LAB_54946:
 	move.b	d0,d5
-	jsr	_FUN_5afce
+	jsr	_DisownBlitter
 	tst.b	d5
 	bne.w	_LAB_5499e
 	tst.w	d3
@@ -429,7 +429,7 @@ _FUN_54bae:
 	jsr	_FUN_5a44a
 	pea	($10003).l
 	pea	($28).w
-	jsr	_FUN_5aea8
+	jsr	_AllocMem
 	move.l	d0,_DAT_755dc(a4)
 	movea.l	_DAT_755dc(a4),a0
 	move.b	#5,8(a0)
@@ -444,7 +444,7 @@ _FUN_54bae:
 	move.l	_DAT_755dc(a4),-(sp)
 	clr.l	-(sp)
 	pea	_LAB_54cc4(pc)
-	jsr	_FUN_5af3e
+	jsr	_OpenDevice
 	lea	32(sp),sp
 _LAB_54c02:
 	tst.b	_DAT_755db(a4)
@@ -456,11 +456,11 @@ _LAB_54c02:
 	movea.l	_DAT_755dc(a4),a0
 	move.l	#$2710,36(a0)
 	move.l	_DAT_755dc(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	movea.l	_DAT_755dc(a4),a0
 	move.w	#$a,28(a0)
 	move.l	_DAT_755dc(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	movea.l	_DAT_755dc(a4),a0
 	move.l	32(a0),d0
 	sub.l	_DAT_755ec(a4),d0
@@ -483,17 +483,17 @@ _LAB_54c02:
 	bra.w	_LAB_54c02
 _LAB_54c86:
 	move.l	_DAT_755dc(a4),-(sp)
-	jsr	_FUN_5aece
+	jsr	_CloseDevice
 	movea.l	_DAT_755dc(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
 	pea	($28).w
 	move.l	_DAT_755dc(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	clr.b	_DAT_755da(a4)
 	pea	(-$1).w
 	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_FUN_5af94
+	jsr	_SetTaskPri
 	lea	24(sp),sp
 _LAB_54cc2:
 	bra.w	_LAB_54cc2

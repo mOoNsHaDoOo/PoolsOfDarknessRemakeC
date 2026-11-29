@@ -12,6 +12,7 @@ extern volatile UWORD DAT_749ae;
 extern volatile UWORD DAT_749b0;
 extern volatile UBYTE DAT_749b2;
 extern volatile UBYTE DAT_76e77;
+extern volatile UBYTE DAT_76e7c;
 extern volatile UBYTE DAT_76e82;
 
 /*
@@ -88,5 +89,18 @@ void FUN_1d21c(void)
   FUN_34060();
   DAT_76e77 = *(UBYTE *)(CurrentPlayer + 0xbb);
   DAT_749b2 = 1;
+  return;
+}
+
+/*
+ * FUN_1d232   [$1d232, original module m1cef4]
+ * called from: FUN_1d5a8
+ */
+void FUN_1d232(void)
+
+{
+  FUN_34060();
+  DAT_76e7c = *(UBYTE *)(CurrentPlayer + 0xbc);
+  DAT_749b2 = 2;
   return;
 }

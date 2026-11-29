@@ -5,17 +5,10 @@
 	include	"pod.i"
 
 	xdef	_FUN_4892e
-	xdef	_FUN_48a38
-	xdef	_FUN_48a98
 	xdef	_FUN_48b0e
 	xdef	_FUN_48cbc
 	xdef	_FUN_48daa
 	xdef	_FUN_48f3e
-	xdef	_FUN_490e4
-	xdef	_FUN_49334
-	xdef	_FUN_4964e
-	xdef	_FUN_497c4
-	xdef	_FUN_49ace
 	xdef	_FUN_49e56
 	xdef	_FUN_4a206
 	xref	_FUN_4890a
@@ -28,15 +21,22 @@
 	xref	_FUN_489e4
 	xref	_FUN_48a04
 	xref	_FUN_48a24
+	xref	_FUN_48a38
+	xref	_FUN_48a98
 	xref	_FUN_48b02
 	xref	_FUN_48eda
 	xref	_FUN_490b4
+	xref	_FUN_490e4
 	xref	_FUN_491c0
+	xref	_FUN_49334
 	xref	_FUN_49488
 	xref	_FUN_4958c
 	xref	_FUN_495b8
 	xref	_FUN_495e4
 	xref	_FUN_49610
+	xref	_FUN_4964e
+	xref	_FUN_497c4
+	xref	_FUN_49ace
 	xref	_FUN_49ca4
 	xref	_FUN_49d22
 	xref	_FUN_49d3a
@@ -46,34 +46,21 @@
 	xref	_FUN_4a29c
 	xref	_ALV_70222
 	xref	_ALV_70228
-	xref	_ALV_7031e
-	xref	_ALV_70330
-	xref	_ALV_70390
 	xref	_ALV_704d4
 	xref	_ALV_70570
-	xref	_ALV_705ee
-	xref	_ALV_70636
 	xref	_ALV_70648
 	xref	_ALV_706a8
 	xref	_ALV_706cc
 	xref	_ALV_7085e
 	xref	_ALV_7093c
 	xref	_ALV_70a14
-	xref	_ALV_70a26
 	xref	_ALV_70bf4
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
-	xref	_DAT_71c3a
-	xref	_DAT_71d56
 	xref	_DAT_73446
 	xref	_CurrentPlayer
-	xref	_DAT_75b12
 	xref	_DAT_75e2a
 	xref	_DAT_7629c
 	xref	_DAT_7641a
-	xref	_DAT_768f6
 	xref	_DAT_768fd
-	xref	_DAT_768fe
 	xref	_DAT_77945
 	xref	_DAT_77981
 
@@ -114,98 +101,9 @@ _FUN_4892e:
 
 ; _FUN_48a24 [$48a24-$48a38] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_48a38   [$48a38]
-; called from: $706fe, _FUN_37bd4, _FUN_48b0e, _FUN_48daa, _FUN_48f3e, _FUN_490e4, _FUN_4964e, _FUN_497c4
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) ptr
-;----------------------------------------------------------------------
-_FUN_48a38:
-	movem.l	d2-d4/a2,-(sp)
-	move.b	21(sp),d3
-	move.b	23(sp),d4
-	movea.l	24(sp),a2
-	moveq	#0,d2
-	tst.b	d3
-	bne.w	_LAB_48a58
-	move.b	d2,d0
-	ext.w	d0
-_LAB_48a52:
-	movem.l	(sp)+,d2-d4/a2
-	rts
-_LAB_48a58:
-	moveq	#0,d0
-	move.b	d3,d0
-	muls.w	#$c,d0
-	moveq	#0,d1
-	move.b	d4,d1
-	add.l	d1,d1
-	add.l	d1,d0
-	lea	_DAT_71d56(a4),a0
-	move.b	0(a0,d0.l),(a2)
-	moveq	#0,d0
-	move.b	d3,d0
-	muls.w	#$c,d0
-	moveq	#0,d1
-	move.b	d4,d1
-	add.l	d1,d1
-	add.l	d1,d0
-	lea	_DAT_71d56(a4),a0
-	movea.l	28(sp),a1
-	move.b	1(a0,d0.l),(a1)
-	tst.b	(a2)
-	blt.w	_LAB_48a92
-	moveq	#1,d2
-_LAB_48a92:
-	move.b	d2,d0
-	ext.w	d0
-	bra.w	_LAB_48a52
+; _FUN_48a38 [$48a38-$48a98] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_48a98   [$48a98]
-; called from: _FUN_491c0
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_48a98:
-	movem.l	d2,-(sp)
-	moveq	#1,d2
-	bra.w	_LAB_48af6
-_LAB_48aa0:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	movea.l	_DAT_75e2a(a4),a1
-	move.w	0(a0,d0.l),d0
-	sub.w	2(a1),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	lea	_DAT_77945(a4),a0
-	move.b	d0,0(a0,d1.w)
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	movea.l	_DAT_75e2a(a4),a1
-	move.w	2(a0,d0.l),d0
-	sub.w	4(a1),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	lea	_DAT_77981(a4),a0
-	move.b	d0,0(a0,d1.w)
-	addq.b	#1,d2
-_LAB_48af6:
-	cmp.b	_DAT_768fd(a4),d2
-	bls.w	_LAB_48aa0
-	movem.l	(sp)+,d2
-	rts
+; _FUN_48a98 [$48a98-$48b02] is implemented in C (src/)
 
 ; _FUN_48b02 [$48b02-$48b0e] is implemented in C (src/)
 
@@ -242,7 +140,7 @@ _LAB_48b44:
 	moveq	#0,d0
 	move.b	7(a0),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_48a38(pc)
+	jsr	_FUN_48a38
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_48c06
@@ -331,7 +229,7 @@ _LAB_48c08:
 	asl.l	#2,d0
 	lea	_DAT_75e2a(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_FUN_490e4(pc)
+	jsr	_FUN_490e4
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_48cb0
@@ -420,7 +318,7 @@ _FUN_48cbc:
 	asl.l	#2,d0
 	lea	_DAT_75e2a(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_FUN_490e4(pc)
+	jsr	_FUN_490e4
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_48d9e
@@ -506,7 +404,7 @@ _LAB_48de6:
 	moveq	#0,d1
 	move.b	5(a0,d0.l),d1
 	move.w	d1,-(sp)
-	jsr	_FUN_48a38(pc)
+	jsr	_FUN_48a38
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_48e6a
@@ -660,7 +558,7 @@ _LAB_48fea:
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_48a38(pc)
+	jsr	_FUN_48a38
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_4906e
@@ -744,249 +642,11 @@ _LAB_490ac:
 
 ; _FUN_490b4 [$490b4-$490e4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_490e4   [$490e4]
-; called from: $70728, _FUN_13a64, _FUN_16b92, _FUN_1930c, _FUN_22822, _FUN_2a510, _FUN_43dc4, _FUN_46142 ...
-; stack parameters: 4(sp) long, 8(sp) byte
-;----------------------------------------------------------------------
-_FUN_490e4:
-	link.w	a5,#$fffe
-	movem.l	d2-d5,-(sp)
-	move.b	13(a5),d5
-	moveq	#1,d2
-	move.l	8(a5),-(sp)
-	jsr	_FUN_49610
-	move.b	d0,d3
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	tst.b	5(a0,d0.l)
-	addq.w	#4,sp
-	bne.w	_LAB_4911c
-	moveq	#0,d2
-	bra.w	_LAB_491ba
-_LAB_4911c:
-	moveq	#0,d4
-	bra.w	_LAB_491b2
-_LAB_49122:
-	pea	-2(a5)
-	pea	-1(a5)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	moveq	#0,d1
-	move.b	5(a0,d0.l),d1
-	move.w	d1,-(sp)
-	jsr	_FUN_48a38(pc)
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_491b0
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	_DAT_77981(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	_DAT_77945(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.b	-1(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_FUN_490b4
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_491a4
-	moveq	#0,d2
-	tst.b	d5
-	beq.w	_LAB_491a2
-	move.b	d2,d0
-	ext.w	d0
-_LAB_4919a:
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
-_LAB_491a2:
-	bra.w	_LAB_491b0
-_LAB_491a4:
-	moveq	#1,d2
-	tst.b	d5
-	bne.w	_LAB_491b0
-	move.b	d2,d0
-	ext.w	d0
-	bra.w	_LAB_4919a
-_LAB_491b0:
-	addq.b	#1,d4
-_LAB_491b2:
-	cmpi.b	#5,d4
-	bls.w	_LAB_49122
-_LAB_491ba:
-	move.b	d2,d0
-	ext.w	d0
-	bra.w	_LAB_4919a
+; _FUN_490e4 [$490e4-$491c0] is implemented in C (src/)
 
 ; _FUN_491c0 [$491c0-$49334] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_49334   [$49334]
-; called from: $7072e, _FUN_14190, _FUN_142c4, _FUN_16f84, _FUN_18334, _FUN_183e0, _FUN_1a40a, _FUN_1a518 ...
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte
-;----------------------------------------------------------------------
-_FUN_49334:
-	movem.l	d2-d7/a2,-(sp)
-	move.b	33(sp),d5
-	move.b	35(sp),d6
-	move.b	39(sp),d7
-	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)                     ; far call -> _FUN_2c53c
-	moveq	#0,d0
-	move.b	d7,d0
-	lea	_DAT_71c2c(a4),a0
-	move.b	d5,d2
-	add.b	0(a0,d0.w),d2
-	moveq	#0,d0
-	move.b	d7,d0
-	lea	_DAT_71c35(a4),a0
-	move.b	d6,d3
-	add.b	0(a0,d0.w),d3
-	moveq	#0,d0
-	move.b	39(sp),d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_491c0
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_4941a
-	jsr	_FUN_49d22
-	moveq	#1,d4
-	bra.w	_LAB_4940e
-_LAB_49390:
-	moveq	#0,d0
-	move.b	d4,d0
-	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
-	movea.l	0(a0,d0.l),a2
-	move.l	a2,d0
-	beq.w	_LAB_4940c
-	tst.b	388(a2)
-	beq.w	_LAB_4940c
-	moveq	#0,d0
-	move.b	d4,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	tst.b	5(a0,d0.l)
-	bls.w	_LAB_4940c
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_490e4(pc)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_4940c
-	moveq	#0,d0
-	move.b	189(a2),d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	movea.l	64(a2),a0
-	moveq	#0,d0
-	move.b	11(a0),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	lea	_DAT_77981(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	lea	_DAT_77945(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
-	lea	10(sp),sp
-_LAB_4940c:
-	addq.b	#1,d4
-_LAB_4940e:
-	cmp.b	_DAT_768fd(a4),d4
-	bls.w	_LAB_49390
-	jsr	_ALV_70a14(a4)                     ; far call -> _FUN_55110
-_LAB_4941a:
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_48cbc(pc)
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
-	sub.w	4(a0),d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
-	sub.w	2(a0),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_490b4
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_4946c
-	cmpi.b	#$31,d2
-	ble.w	_LAB_49458
-	moveq	#$31,d2
-_LAB_49458:
-	tst.b	d2
-	bge.w	_LAB_4945e
-	moveq	#0,d2
-_LAB_4945e:
-	cmpi.b	#$18,d3
-	ble.w	_LAB_49466
-	moveq	#$18,d3
-_LAB_49466:
-	tst.b	d3
-	bge.w	_LAB_4946c
-	moveq	#0,d3
-_LAB_4946c:
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_48b0e(pc)
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d7/a2
-	rts
+; _FUN_49334 [$49334-$49488] is implemented in C (src/)
 
 ; _FUN_49488 [$49488-$4958c] is implemented in C (src/)
 
@@ -998,620 +658,11 @@ _LAB_4946c:
 
 ; _FUN_49610 [$49610-$4964e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4964e   [$4964e]
-; called from: $70752, _FUN_142c4, _FUN_15970, _FUN_169ca, _FUN_17d36, _FUN_22822, _FUN_49ace
-; stack parameters: 4(sp) long, 8(sp) byte, 10(sp) ptr, 14(sp) ptr, 18(sp) ptr
-;----------------------------------------------------------------------
-_FUN_4964e:
-	link.w	a5,#$fffa
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	14(a5),a3
-	movea.l	18(a5),a2
-	clr.b	(a3)
-	move.b	#$17,(a2)
-	moveq	#1,d4
-	movea.l	22(a5),a0
-	clr.b	(a0)
-	move.l	8(a5),-(sp)
-	jsr	_FUN_49610
-	move.b	d0,d2
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	move.b	1(a0,d0.l),d7
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	move.b	3(a0,d0.l),-3(a5)
-	moveq	#0,d3
-	addq.w	#4,sp
-	bra.w	_LAB_497b4
-_LAB_496aa:
-	pea	-5(a5)
-	pea	-4(a5)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	moveq	#0,d1
-	move.b	5(a0,d0.l),d1
-	move.w	d1,-(sp)
-	jsr	_FUN_48a38(pc)
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_497b2
-	move.b	d7,d0
-	ext.w	d0
-	move.b	-4(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	moveq	#0,d1
-	move.b	13(a5),d1
-	lea	_DAT_71c2c(a4),a0
-	move.b	0(a0,d1.w),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.b	d0,d5
-	move.b	-3(a5),d0
-	ext.w	d0
-	move.b	-5(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	moveq	#0,d1
-	move.b	13(a5),d1
-	lea	_DAT_71c35(a4),a0
-	move.b	0(a0,d1.w),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.b	d0,d6
-	pea	-2(a5)
-	pea	-1(a5)
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_48eda
-	move.b	-1(a5),d0
-	cmp.b	d2,d0
-	lea	12(sp),sp
-	bne.w	_LAB_4974a
-	clr.b	-1(a5)
-_LAB_4974a:
-	tst.b	-1(a5)
-	bls.w	_LAB_49754
-	move.b	-1(a5),(a3)
-_LAB_49754:
-	cmpi.b	#$1b,-2(a5)
-	beq.w	_LAB_49774
-	cmpi.b	#$1c,-2(a5)
-	beq.w	_LAB_49774
-	cmpi.b	#$1d,-2(a5)
-	beq.w	_LAB_49774
-	cmpi.b	#$20,-2(a5)
-	bne.w	_LAB_4977c
-_LAB_49774:
-	movea.l	22(a5),a0
-	move.b	-2(a5),(a0)
-_LAB_4977c:
-	tst.b	-2(a5)
-	beq.w	_LAB_49786
-	tst.b	(a2)
-	bne.w	_LAB_4978a
-_LAB_49786:
-	clr.b	(a2)
-	bra.w	_LAB_497b2
-_LAB_4978a:
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	asl.l	#2,d0
-	lea	_DAT_71c3a(a4),a0
-	move.b	0(a0,d0.l),d0
-	cmp.b	d4,d0
-	bcs.w	_LAB_497b2
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	asl.l	#2,d0
-	lea	_DAT_71c3a(a4),a0
-	move.b	0(a0,d0.l),d4
-	move.b	-2(a5),(a2)
-_LAB_497b2:
-	addq.b	#1,d3
-_LAB_497b4:
-	cmpi.b	#5,d3
-	bls.w	_LAB_496aa
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _FUN_4964e [$4964e-$497c4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_497c4   [$497c4]
-; called from: $70758, _FUN_17fdc, _FUN_18be8, _FUN_21e06, _FUN_2376e
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_497c4:
-	link.w	a5,#$fffe
-	movem.l	d2-d6/a2,-(sp)
-	movea.l	8(a5),a2
-	cmpi.b	#5,_DAT_75b12(a4)
-	beq.w	_LAB_497ea
-	move.w	#6,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
-	addq.w	#2,sp
-	bra.w	_LAB_49aca
-_LAB_497ea:
-	moveq	#1,d2
-_LAB_497ec:
-	cmpi.b	#9,d2
-	bcc.w	_LAB_4980a
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	move.l	0(a0,d0.l),d0
-	cmp.l	a2,d0
-	beq.w	_LAB_4980a
-	addq.b	#1,d2
-	bra.w	_LAB_497ec
-_LAB_4980a:
-	cmpi.b	#9,d2
-	bcc.w	_LAB_49818
-_LAB_49810:
-	movem.l	(sp)+,d2-d6/a2
-	unlk	a5
-	rts
-_LAB_49818:
-	move.l	a2,-(sp)
-	jsr	_FUN_49610
-	move.b	d0,d3
-	move.l	a2,-(sp)
-	jsr	_FUN_4958c
-	move.b	d0,d4
-	move.l	a2,-(sp)
-	jsr	_FUN_495b8
-	move.b	d0,d5
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_490e4(pc)
-	tst.b	d0
-	lea	18(sp),sp
-	bne.w	_LAB_4985c
-	move.w	#8,-(sp)
-	move.w	#3,-(sp)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_49334(pc)
-	addq.w	#8,sp
-_LAB_4985c:
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_FUN_48f3e(pc)
-	move.w	#6,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
-	jsr	_FUN_49d22
-	moveq	#0,d6
-	addq.w	#8,sp
-	bra.w	_LAB_49958
-_LAB_4987e:
-	moveq	#0,d2
-	bra.w	_LAB_49940
-_LAB_49884:
-	pea	-2(a5)
-	pea	-1(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	moveq	#0,d1
-	move.b	5(a0,d0.l),d1
-	move.w	d1,-(sp)
-	jsr	_FUN_48a38(pc)
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_4993e
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	_DAT_77981(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	_DAT_77945(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.b	-1(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_FUN_490b4
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_4993e
-	move.w	#$18,-(sp)
-	moveq	#0,d0
-	move.b	d6,d0
-	andi.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	_DAT_77981(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	_DAT_77945(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.b	-1(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
-	lea	10(sp),sp
-_LAB_4993e:
-	addq.b	#1,d2
-_LAB_49940:
-	cmpi.b	#5,d2
-	bls.w	_LAB_49884
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
-	move.w	#$a,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
-	addq.w	#2,sp
-	addq.b	#1,d6
-_LAB_49958:
-	cmpi.b	#8,d6
-	bls.w	_LAB_4987e
-	jsr	_ALV_70a14(a4)                     ; far call -> _FUN_55110
-	movea.l	64(a2),a0
-	tst.b	21(a0)
-	bne.w	_LAB_49a58
-	cmpi.b	#8,94(a2)
-	beq.w	_LAB_49a58
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_49d3a
-	move.b	d0,d6
-	addq.b	#1,_DAT_768fe(a4)
-	moveq	#0,d0
-	move.b	_DAT_768fe(a4),d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	move.b	d6,8(a0,d0.l)
-	move.b	d5,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d4,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
-	cmpi.b	#$1d,9(a0,d0.l)
-	addq.w	#4,sp
-	beq.w	_LAB_49a1a
-	move.b	d5,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d4,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
-	cmpi.b	#$1c,9(a0,d0.l)
-	beq.w	_LAB_49a1a
-	cmpi.b	#7,94(a2)
-	bne.w	_LAB_49a00
-	move.b	d5,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d4,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
-	move.b	#$1e,9(a0,d0.l)
-	bra.w	_LAB_49a1a
-_LAB_49a00:
-	move.b	d5,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d4,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
-	move.b	#$1f,9(a0,d0.l)
-_LAB_49a1a:
-	moveq	#0,d0
-	move.b	_DAT_768fe(a4),d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	move.l	a2,0(a0,d0.l)
-	move.b	d4,d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_DAT_768fe(a4),d1
-	muls.w	#$a,d1
-	lea	_DAT_768f6(a4),a0
-	move.w	d0,4(a0,d1.l)
-	move.b	d5,d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_DAT_768fe(a4),d1
-	muls.w	#$a,d1
-	lea	_DAT_768f6(a4),a0
-	move.w	d0,6(a0,d1.l)
-_LAB_49a58:
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_FUN_48f3e(pc)
-	move.l	a2,-(sp)
-	jsr	_FUN_49610
-	andi.w	#$ff,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	clr.b	5(a0,d0.l)
-	jsr	_FUN_48daa(pc)
-	move.w	#8,-(sp)
-	move.w	#3,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
-	movea.w	4(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
-	movea.w	2(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	jsr	_FUN_49334(pc)
-	movea.l	64(a2),a0
-	clr.w	4(a0)
-	movea.l	64(a2),a0
-	clr.b	8(a0)
-	movea.l	64(a2),a0
-	clr.b	9(a0)
-	lea	18(sp),sp
-_LAB_49aca:
-	bra.w	_LAB_49810
+; _FUN_497c4 [$497c4-$49ace] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_49ace   [$49ace]
-; called from: $7075e, _FUN_142c4, _FUN_23c32, _FUN_42838, _FUN_4358a
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
-;----------------------------------------------------------------------
-_FUN_49ace:
-	link.w	a5,#$fffc
-	movem.l	d2-d7/a2,-(sp)
-	movea.l	8(a5),a2
-	move.b	13(a5),d6
-	move.b	15(a5),d7
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_49c96
-	moveq	#0,d4
-	move.l	a2,-(sp)
-	jsr	_FUN_49610
-	move.b	d0,d3
-	move.b	130(a2),d0
-	andi.b	#$7f,d0
-	addq.w	#4,sp
-	move.b	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	move.b	(sp)+,d1
-	move.b	d1,5(a0,d0.l)
-	moveq	#0,d0
-	move.b	d6,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	move.w	(sp)+,d1
-	move.w	d1,0(a0,d0.l)
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	move.w	(sp)+,d1
-	move.w	d1,2(a0,d0.l)
-	pea	-3(a5)
-	pea	-2(a5)
-	pea	-1(a5)
-	move.w	#8,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_4964e(pc)
-	tst.b	-1(a5)
-	lea	18(sp),sp
-	bne.w	_LAB_49b90
-	tst.b	-2(a5)
-	beq.w	_LAB_49b90
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	asl.l	#2,d0
-	lea	_DAT_71c3a(a4),a0
-	cmpi.b	#$ff,0(a0,d0.l)
-	bne.w	_LAB_49baa
-_LAB_49b90:
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	clr.b	5(a0,d0.l)
-	bra.w	_LAB_49c94
-_LAB_49baa:
-	moveq	#1,d4
-	tst.b	17(a5)
-	beq.w	_LAB_49c90
-	movea.l	64(a2),a0
-	tst.b	21(a0)
-	bne.w	_LAB_49c90
-	moveq	#1,d2
-	bra.w	_LAB_49c1c
-_LAB_49bc4:
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	move.l	0(a0,d0.l),d0
-	cmp.l	a2,d0
-	bne.w	_LAB_49c1a
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	cmpi.b	#$1f,8(a0,d0.l)
-	beq.w	_LAB_49bfe
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	move.b	8(a0,d0.l),-2(a5)
-_LAB_49bfe:
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
-	addq.w	#8,sp
-_LAB_49c1a:
-	addq.b	#1,d2
-_LAB_49c1c:
-	cmp.b	_DAT_768fe(a4),d2
-	bls.w	_LAB_49bc4
-	moveq	#0,d5
-	moveq	#1,d2
-	bra.w	_LAB_49c6e
-_LAB_49c28:
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_49c6c
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	moveq	#0,d1
-	move.b	d6,d1
-	move.w	4(a0,d0.l),d0
-	cmp.w	d1,d0
-	bne.w	_LAB_49c6c
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$a,d0
-	lea	_DAT_768f6(a4),a0
-	moveq	#0,d1
-	move.b	d7,d1
-	move.w	6(a0,d0.l),d0
-	cmp.w	d1,d0
-	bne.w	_LAB_49c6c
-	moveq	#1,d5
-_LAB_49c6c:
-	addq.b	#1,d2
-_LAB_49c6e:
-	cmp.b	_DAT_768fe(a4),d2
-	bls.w	_LAB_49c28
-	tst.b	d5
-	bne.w	_LAB_49c90
-	moveq	#0,d0
-	move.b	d7,d0
-	muls.w	#$32,d0
-	moveq	#0,d1
-	move.b	d6,d1
-	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
-	move.b	-2(a5),9(a0,d0.l)
-_LAB_49c90:
-	jsr	_FUN_48daa(pc)
-_LAB_49c94:
-	bra.w	_LAB_49c98
-_LAB_49c96:
-	moveq	#1,d4
-_LAB_49c98:
-	move.b	d4,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d7/a2
-	unlk	a5
-	rts
+; _FUN_49ace [$49ace-$49ca4] is implemented in C (src/)
 
 ; _FUN_49ca4 [$49ca4-$49d22] is implemented in C (src/)
 

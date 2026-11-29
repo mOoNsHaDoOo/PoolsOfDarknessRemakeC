@@ -9,6 +9,25 @@ extern volatile LONG DAT_76968;
 extern volatile UWORD DAT_76ae0;
 
 /*
+ * FUN_2b0b0   [$2b0b0, original module m2b0b0]
+ * called from: FUN_13f6c, FUN_146a4, FUN_16f84, FUN_17372, FUN_185cc, FUN_18a0c, FUN_19596, FUN_1a252 ...
+ */
+BYTE FUN_2b0b0(UBYTE *p1)
+
+{
+  BYTE cVar1;
+  
+  if ((*(LONG *)(p1 + 0xc) == 0) ||
+     (*(UBYTE *)(DAT_76968 + 0xc + (ULONG)*(UBYTE *)(*(LONG *)(p1 + 0xc) + 0x2e) * 0x10) < 2)) {
+    cVar1 = '\0';
+  }
+  else {
+    cVar1 = '\x01';
+  }
+  return cVar1;
+}
+
+/*
  * FUN_2b0e6   [$2b0e6, original module m2b0b0]
  * called from: FUN_13f6c, FUN_146a4, FUN_16f84, FUN_185cc, FUN_1930c, FUN_1a252, FUN_1a40a, FUN_1a518
  */
@@ -27,6 +46,41 @@ BYTE FUN_2b0e6(UBYTE *p1)
     cVar1 = '\x01';
   }
   return cVar1;
+}
+
+/*
+ * FUN_2b132   [$2b132, original module m2b0b0]
+ * called from: FUN_16f84, FUN_18a0c, FUN_1a252, FUN_1a40a, FUN_1a518, FUN_24c8a
+ */
+BYTE FUN_2b132(LONG p1,UBYTE *p2)
+
+{
+  LONG lVar1;
+  UBYTE bVar2;
+  BYTE cVar3;
+  
+  cVar3 = '\0';
+  lVar1 = *(LONG *)(p1 + 0xc);
+  *(ULONG *)p2 = 0;
+  bVar2 = 0;
+  if (lVar1 != 0) {
+    bVar2 = *(UBYTE *)(DAT_76968 + 0xe + (ULONG)*(UBYTE *)(lVar1 + 0x2e) * 0x10);
+    if ((bVar2 & 0x10) != 0) {
+      *(LONG *)p2 = lVar1;
+    }
+    if ((bVar2 & 8) != 0) {
+      if ((bVar2 & 1) != 0) {
+        *(ULONG *)p2 = *(ULONG *)(p1 + 0x38);
+      }
+      if ((bVar2 & 0x80) != 0) {
+        *(ULONG *)p2 = *(ULONG *)(p1 + 0x3c);
+      }
+    }
+  }
+  if ((*(LONG *)p2 != 0) || (bVar2 == 10)) {
+    cVar3 = '\x01';
+  }
+  return cVar3;
 }
 
 /*

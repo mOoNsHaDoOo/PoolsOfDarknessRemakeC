@@ -18,13 +18,13 @@ void FUN_54e34(void)
   UBYTE local_5;
   
   if (DAT_73e12 != '\0') {
-    FUN_5ae7e(DAT_755d6);
+    AbortIO(DAT_755d6);
     *(UWORD *)(DAT_755d6 + 0x1c) = 0xb;
     *(ULONG *)(DAT_755d6 + 0x24) = 1;
     local_5 = 0;
     *(UBYTE **)(DAT_755d6 + 0x28) = &local_5;
-    FUN_5aef2(DAT_755d6);
-    FUN_5aece(DAT_755d6);
+    DoIO(DAT_755d6);
+    CloseDevice(DAT_755d6);
     FUN_5a9e2(*(UBYTE **)(DAT_755d6 + 0xe));
     FUN_5aa38((LONG)DAT_755d6);
     DAT_73e12 = '\0';

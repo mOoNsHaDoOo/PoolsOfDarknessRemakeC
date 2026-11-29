@@ -5,9 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_71c2c;
+extern volatile UBYTE DAT_71c35;
 extern volatile BYTE DAT_7502a;
 extern volatile ULONG DAT_75e2a;
+extern volatile UBYTE DAT_762a1;
 extern volatile UBYTE DAT_768fd;
+extern volatile ULONG DAT_77942;
+extern volatile UBYTE DAT_77981;
 
 /*
  * FUN_48914   [$48914, original module m4890a_1]
@@ -17,6 +22,62 @@ BYTE FUN_48914(void)
 
 {
   return DAT_7502a;
+}
+
+/*
+ * FUN_49334   [$49334, original module m4890a_1]
+ * called from: FUN_14190, FUN_142c4, FUN_16f84, FUN_18334, FUN_183e0, FUN_1a40a, FUN_1a518, FUN_1ad2a ...
+ */
+void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
+
+{
+  LONG p1_00;
+  BYTE cVar2;
+  WORD iVar1;
+  BYTE cVar3;
+  BYTE cVar4;
+  ULONG uVar5;
+  
+  FUN_2c53c(1);
+  cVar3 = (&DAT_71c2c)[(WORD)(p4 & 0xff)] + (BYTE)p1;
+  cVar4 = (&DAT_71c35)[(WORD)(p4 & 0xff)] + (BYTE)p2;
+  cVar2 = FUN_491c0((WORD)cVar3,(WORD)cVar4,p3 & 0xff);
+  if (cVar2 != '\0') {
+    FUN_49d22();
+    for (uVar5 = 1; (UBYTE)uVar5 <= DAT_768fd; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
+      p1_00 = (&DAT_75e2a)[uVar5];
+      if (((p1_00 != 0) && (*(BYTE *)(p1_00 + 0x184) != '\0')) &&
+         (iVar1 = (WORD)uVar5, (&DAT_762a1)[(LONG)iVar1 * 6] != '\0')) {
+        cVar2 = FUN_490e4(p1_00,0);
+        if (cVar2 != '\0') {
+          FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)iVar1 + 3),
+                    (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)*(UBYTE *)(*(LONG *)(p1_00 + 0x40) + 0xb)
+                    ,0,(UWORD)*(UBYTE *)(p1_00 + 0xbd));
+        }
+      }
+    }
+    FUN_55110();
+  }
+  FUN_48cbc((WORD)(BYTE)p1,(WORD)(BYTE)p2);
+  cVar2 = FUN_490b4((WORD)cVar3 - *(WORD *)(DAT_75e2a + 2),(WORD)cVar4 - *(WORD *)(DAT_75e2a + 4))
+  ;
+  if (cVar2 == '\0') {
+    if ('1' < cVar3) {
+      cVar3 = '1';
+    }
+    if (cVar3 < '\0') {
+      cVar3 = '\0';
+    }
+    if ('\x18' < cVar4) {
+      cVar4 = '\x18';
+    }
+    if (cVar4 < '\0') {
+      cVar4 = '\0';
+    }
+  }
+  FUN_48b0e((WORD)cVar3,(WORD)cVar4);
+  FUN_2c5e8();
+  return;
 }
 
 /*

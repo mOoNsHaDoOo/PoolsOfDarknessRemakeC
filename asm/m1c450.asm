@@ -4,13 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1c450
 	xdef	_LAB_1c469
-	xdef	_LAB_1c47a
 	xdef	_LAB_1c495
-	xdef	_LAB_1c49f
 	xdef	_LAB_1c4b1
-	xdef	_LAB_1c4bb
 
 	section	text,code
 _LAB_1c450:

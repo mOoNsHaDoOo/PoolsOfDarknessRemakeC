@@ -5,11 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG CurrentPlayer;
+extern UBYTE * volatile DAT_71fac;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
+extern __far BYTE LAB_405d4[];
 
 /*
  * FUN_40522   [$40522, original module m40522]
@@ -49,4 +52,18 @@ L_40578:
     }
     uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1);
   } while( true );
+}
+
+/*
+ * FUN_405b0   [$405b0, original module m40522]
+ * called from: FUN_44b98
+ */
+void FUN_405b0(void)
+
+{
+  LONG p2;
+  
+  p2 = FUN_3d578((LONG)LAB_405d4,(WORD)((ULONG)DAT_71fac >> 0x10));
+  FUN_40524((WORD)*(BYTE *)(CurrentPlayer + 0x5f),p2);
+  return;
 }

@@ -333,13 +333,34 @@ class Prog:
                     if c in self.insn or c in self.jtabs or c in self.tried_dead:
                         continue
                     self.tried_dead.add(c)
-                    if self.is_string(c):
+                    if self.is_string(c) or self.short_string(c):
                         continue
                     if self.probe_strict(c):
                         self.dead.add(c); self.addfunc(c); self.drain(); new = True
                         break
             if not new:
                 break
+
+    def short_string(self, a):
+        """a run of short C strings (e.g. "%s", "'s", " ") followed, at
+        the next even address, by a function prologue: string constants
+        that a lea/pea points to, not code"""
+        n = a
+        nstr = 0
+        while n < a + 64:
+            k = 0
+            while self.in_code(n + k) and 32 <= self.b(n + k, 1)[0] < 127:
+                k += 1
+            if k == 0 or k > 40 or self.b(n + k, 1) != b'\0':
+                break
+            nstr += 1
+            n += k + 1
+            while self.b(n, 1) == b'\0' and not (n & 1 == 0 and self.b(n, 2) in (b'\x4e\x55', b'\x48\xe7')):
+                n += 1
+            if n & 1 == 0 and self.b(n, 2) in (b'\x4e\x55', b'\x48\xe7'):
+                return True
+            n += n & 1 if self.b(n, 1) == b'\0' else 0
+        return False
 
     def is_string(self, a):
         """at least 4 printable characters followed by NUL"""
@@ -372,7 +393,7 @@ class Prog:
         while self.cand - done:
             for v in sorted(self.cand - done):
                 done.add(v)
-                if v not in self.insn and self.probe(v):
+                if v not in self.insn and not self.short_string(v) and self.probe(v):
                     self.addfunc(v); self.drain()
                     self.cfuncs.add(v)
                 elif v not in self.insn:

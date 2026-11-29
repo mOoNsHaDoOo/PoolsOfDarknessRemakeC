@@ -4,80 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40d80
-	xref	_FUN_45e88
-	xref	_ALV_7024c
-	xref	_ALV_705d0
-	xref	_DAT_71fd4
-	xref	_PartyList
-	xref	_CurrentPlayer
-	xref	_DAT_757ee
-	xref	_DAT_758e2
-	xref	_DAT_76c52
-	xref	_DAT_77b7a
+	xdef	_LAB_40e20
+	xref	_FUN_40d80
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40d80   [$40d80]
-; called from: _FUN_44b98
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_40d80:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	401(a0),_DAT_77b7a(a4)
-	clr.b	_DAT_76c52(a4)
-	movea.l	_PartyList(a4),a2
-_LAB_40d9a:
-	move.l	a2,d0
-	beq.w	_LAB_40df0
-	moveq	#0,d0
-	move.b	197(a2),d0
-	andi.w	#$10,d0
-	beq.w	_LAB_40dec
-	tst.b	388(a2)
-	beq.w	_LAB_40dec
-	pea	-4(a5)
-	move.w	#$33,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_40dec
-	move.b	_DAT_77b7a(a4),d0
-	cmp.b	401(a2),d0
-	bcs.w	_LAB_40dec
-	move.b	401(a2),d0
-	sub.b	d0,_DAT_77b7a(a4)
-	addq.b	#1,_DAT_76c52(a4)
-	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	move.l	a2,0(a0,d0.l)
-_LAB_40dec:
-	movea.l	(a2),a2
-	bra.w	_LAB_40d9a
-_LAB_40df0:
-	move.l	_DAT_71fd4(a4),-(sp)
-	pea	_LAB_40e20(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _FUN_40d80 [$40d80-$40e20] is implemented in C (src/)
 _LAB_40e20:
 	dc.b	'is %s',0
 

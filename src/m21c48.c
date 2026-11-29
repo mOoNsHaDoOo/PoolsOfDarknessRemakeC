@@ -8,10 +8,15 @@
 extern volatile LONG CurrentPlayer;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_758e2;
+extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
+extern volatile UBYTE DAT_76c50;
+extern UBYTE DAT_76c54;
+extern volatile UBYTE DAT_76d44;
 extern volatile UWORD DAT_775a2;
 extern volatile BYTE DAT_77702;
+extern ULONG * volatile PartyList;
 extern volatile UBYTE SpellTable;
 
 /*
@@ -155,6 +160,73 @@ void FUN_21f76(UBYTE *p1)
        ((DAT_76ad0 = 0, DAT_77702 != '[' && (DAT_77702 != 'R')))) {
       DAT_77702 = '\0';
     }
+  }
+  return;
+}
+
+/*
+ * FUN_21fee   [$21fee, original module m21c48]
+ * called from: FUN_22176
+ */
+void FUN_21fee(UBYTE *p1,WORD p2)
+
+{
+    LONG frame_[66];   /* original stack frame: local_f8=-$f8, auStack_f4=-$f4 */
+  UBYTE bVar1;
+  BYTE cVar2;
+  UBYTE bVar3;
+  WORD p2_00;
+  UWORD p5;
+  ULONG uVar4;
+  WORD p3;
+  ULONG *p1_00;
+  WORD p4;
+
+  
+  p1_00 = PartyList;
+  bVar1 = false;
+  cVar2 = FUN_2a6c6(*(UBYTE **)p1,p2 & 0xff,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  if (cVar2 == '\0') {
+    if (((((BYTE)p2 == '\x15') || ((BYTE)p2 == '-')) || ((BYTE)p2 == '.')) || ((BYTE)p2 == '1')) {
+      FUN_3d4ca((LONG)&DAT_76c54,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),0xf0);
+      while ((p1_00 != (ULONG *)0x0 && (!bVar1))) {
+        cVar2 = FUN_2a6c6((UBYTE *)p1_00,p2 & 0xff,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+        if (cVar2 != '\0') {
+          if (DAT_75b12 == '\x05') {
+            if ((BYTE)p2 == '1') {
+              p3 = 6;
+            }
+            else {
+              p3 = 1;
+            }
+            bVar3 = FUN_495e4((LONG)p1_00);
+            p5 = (UWORD)bVar3;
+            p4 = 0xff;
+            cVar2 = FUN_495b8((LONG)p1_00);
+            p2_00 = (WORD)cVar2;
+            cVar2 = FUN_4958c((LONG)p1_00);
+            FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
+            for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+              cVar2 = FUN_49610(*(UBYTE **)p1);
+              if (cVar2 == (&DAT_76c50)[uVar4 * 4]) {
+                bVar1 = true;
+              }
+            }
+          }
+          else {
+            bVar1 = true;
+          }
+        }
+        p1_00 = (ULONG *)*p1_00;
+      }
+      FUN_3d4ca((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&DAT_76c54,0xf0);
+    }
+  }
+  else {
+    bVar1 = true;
+  }
+  if (bVar1) {
+    FUN_22124(p2 & 0xff,*(UBYTE **)p1,(*(UBYTE * *)((UBYTE *)frame_ + 0)),0);
   }
   return;
 }

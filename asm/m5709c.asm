@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_FUN_5709c
+	xdef	_FUN_571ca
 	xdef	_FUN_571da
 	xdef	_FUN_5726e
 	xdef	_FUN_572d0
 	xdef	_FUN_57486
 	xref	_FUN_5703e
-	xref	_FUN_571ca
 	xref	_FUN_5726c
 	xref	_FUN_5729a
 	xref	_FUN_572a6
@@ -22,6 +22,7 @@
 	xref	_FUN_5a93e
 	xref	_FUN_5a950
 	xref	_FUN_5a9e2
+	xref	_CloseDevice
 	xref	_ALV_7087c
 	xref	_ALV_70a20
 	xref	_ALV_70c0c
@@ -50,7 +51,7 @@ _FUN_5709c:
 	jsr	_FUN_574f8
 	pea	($10003).l
 	pea	($44).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	move.l	d0,_DAT_77f86(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
@@ -60,7 +61,7 @@ _FUN_5709c:
 	jsr	_FUN_5703e
 	pea	($10003).l
 	pea	($12).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	move.l	d0,_DAT_7571c(a4)
 	move.w	#$12,-(sp)
 	move.l	_DAT_7571c(a4),-(sp)
@@ -68,7 +69,7 @@ _FUN_5709c:
 	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	pea	($10003).l
 	pea	($36).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	move.l	d0,_DAT_75718(a4)
 	move.w	#$36,-(sp)
 	move.l	_DAT_75718(a4),-(sp)
@@ -77,7 +78,7 @@ _FUN_5709c:
 	lea	52(sp),sp
 	pea	($10003).l
 	pea	($6c).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	move.l	d0,_DAT_75714(a4)
 	move.w	#$6c,-(sp)
 	move.l	_DAT_75714(a4),-(sp)
@@ -85,7 +86,7 @@ _FUN_5709c:
 	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	pea	($10003).l
 	pea	($200).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
+	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
 	move.l	d0,_DAT_75710(a4)
 	moveq	#0,d2
 	lea	26(sp),sp
@@ -129,7 +130,17 @@ _LAB_57168:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_571ca [$571ca-$571da] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_571ca   [$571ca]
+; called from: $70af4, _FUN_3fa6c, _FUN_571da
+; stack parameters: none
+;----------------------------------------------------------------------
+_FUN_571ca:
+	jsr	_FUN_5726e(pc)
+	move.l	_DAT_77f86(a4),-(sp)
+	jsr	_CloseDevice
+	addq.w	#4,sp
+	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_571da   [$571da]
@@ -153,31 +164,31 @@ _LAB_571e4:
 	asl.l	#3,d0
 	lea	_DAT_73f24(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	addq.w	#8,sp
 _LAB_5720c:
 	addq.w	#1,d2
 	cmpi.w	#3,d2
 	ble.w	_LAB_571e4
-	jsr	_FUN_571ca
+	bsr.w	_FUN_571ca
 	pea	($12).w
 	move.l	_DAT_7571c(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	pea	($36).w
 	move.l	_DAT_75718(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	pea	($6c).w
 	move.l	_DAT_75714(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	pea	($200).w
 	move.l	_DAT_75710(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	movea.l	_DAT_77f86(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
 	pea	($44).w
 	move.l	_DAT_77f86(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	clr.b	_DAT_7570e(a4)
 	lea	44(sp),sp
 	movem.l	(sp)+,d2

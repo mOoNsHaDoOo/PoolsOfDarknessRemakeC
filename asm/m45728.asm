@@ -4,30 +4,26 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_45728
 	xdef	_FUN_45944
-	xdef	_FUN_45cf0
-	xdef	_FUN_45db4
 	xdef	_FUN_45e88
 	xdef	_LAB_4612e
 	xref	_FUN_44fde
-	xref	_FUN_452ee
 	xref	_FUN_45490
+	xref	_FUN_45728
 	xref	_FUN_45842
 	xref	_FUN_45896
+	xref	_FUN_45cf0
+	xref	_FUN_45db4
 	xref	_FUN_46052
 	xref	_ALV_70108
 	xref	_ALV_7011a
 	xref	_ALV_70120
-	xref	_ALV_70126
 	xref	_ALV_7015c
 	xref	_ALV_70162
 	xref	_ALV_701e6
-	xref	_ALV_7024c
 	xref	_ALV_70282
 	xref	_ALV_70594
 	xref	_ALV_706cc
-	xref	_ALV_707ec
 	xref	_ALV_70be8
 	xref	_DAT_721a8
 	xref	_SpellTable
@@ -36,124 +32,15 @@
 	xref	_DAT_757c2
 	xref	_DAT_757ee
 	xref	_DAT_758e2
-	xref	_DAT_76968
 	xref	_DAT_76ad2
 	xref	_DAT_76c52
-	xref	_DAT_779be
-	xref	_DAT_77a3e
 	xref	_DAT_77b7c
 	xref	_DAT_77b80
-	xref	_DAT_77c14
 	xref	_DAT_77d77
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_45728   [$45728]
-; called from: _FUN_45842, _FUN_45896, _FUN_45944
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_FUN_45728:
-	link.w	a5,#$fffc
-	movem.l	d2-d3,-(sp)
-	move.b	9(a5),d3
-	tst.b	11(a5)
-	beq.w	_LAB_4575a
-	movea.l	_DAT_77a3e(a4),a0
-	moveq	#0,d0
-	move.b	46(a0),d0
-	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
-	cmpi.b	#$c,0(a0,d0.l)
-	bne.w	_LAB_4575a
-_LAB_45752:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
-_LAB_4575a:
-	pea	-4(a5)
-	move.w	#$10,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_4579a
-	clr.w	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
-	tst.b	d0
-	addq.w	#6,sp
-	bls.w	_LAB_457ae
-	movea.l	_DAT_77a3e(a4),a0
-	moveq	#0,d0
-	move.b	46(a0),d0
-	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
-	cmpi.b	#$c,0(a0,d0.l)
-	bne.w	_LAB_457ae
-_LAB_4579a:
-	movea.l	_DAT_77a3e(a4),a0
-	move.b	54(a0),d0
-	andi.b	#$f8,d0
-	movea.l	_DAT_77a3e(a4),a0
-	move.b	d0,54(a0)
-_LAB_457ae:
-	movea.l	_DAT_77a3e(a4),a0
-	move.b	54(a0),d0
-	andi.b	#7,d0
-	bne.w	_LAB_4583e
-	moveq	#1,d2
-	bra.w	_LAB_45838
-_LAB_457c2:
-	tst.b	d3
-	beq.w	_LAB_457d6
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	_DAT_77a3e(a4),a0
-	cmpi.b	#$80,62(a0,d0.w)
-	bhi.w	_LAB_457e8
-_LAB_457d6:
-	tst.b	d3
-	bne.w	_LAB_45836
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	_DAT_77a3e(a4),a0
-	tst.b	62(a0,d0.w)
-	bls.w	_LAB_45836
-_LAB_457e8:
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	_DAT_77a3e(a4),a0
-	moveq	#0,d1
-	move.b	62(a0,d0.w),d1
-	move.w	d1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_44fde
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_45836
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	_DAT_77a3e(a4),a0
-	moveq	#0,d1
-	move.b	62(a0,d0.w),d1
-	move.w	d1,-(sp)
-	jsr	_FUN_452ee
-	moveq	#0,d0
-	move.b	_DAT_77d77(a4),d0
-	asl.l	#2,d0
-	lea	_DAT_77c14(a4),a0
-	move.l	_DAT_77a3e(a4),0(a0,d0.l)
-	addq.b	#1,_DAT_77d77(a4)
-	addq.w	#2,sp
-_LAB_45836:
-	addq.b	#1,d2
-_LAB_45838:
-	cmpi.b	#3,d2
-	bls.w	_LAB_457c2
-_LAB_4583e:
-	bra.w	_LAB_45752
+; _FUN_45728 [$45728-$45842] is implemented in C (src/)
 
 ; _FUN_45842 [$45842-$45896] is implemented in C (src/)
 
@@ -328,7 +215,7 @@ _LAB_45af2:
 	clr.b	_DAT_77d77(a4)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_45728(pc)
+	jsr	_FUN_45728
 	moveq	#0,d6
 	addq.w	#4,sp
 	bra.w	_LAB_45be0
@@ -513,187 +400,9 @@ _LAB_45ce4:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_45cf0   [$45cf0]
-; called from: $70686, _FUN_1960e, _FUN_19700, _FUN_1ba16, _FUN_1bb10
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_45cf0:
-	movem.l	d2-d4,-(sp)
-	move.b	17(sp),d3
-	moveq	#4,d4
-	tst.b	_DAT_779be(a4)
-	bne.w	_LAB_45d42
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
-	moveq	#0,d1
-	move.b	d0,d1
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	addq.w	#4,sp
-	move.w	d1,-(sp)
-	moveq	#0,d1
-	move.b	3(a0,d0.l),d1
-	move.w	(sp)+,d0
-	muls.w	d1,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	2(a0,d1.l),d0
-	move.w	(sp)+,d1
-	add.w	d0,d1
-	move.b	d1,d2
-	bra.w	_LAB_45d78
-_LAB_45d42:
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	move.l	d0,-(sp)
-	moveq	#0,d0
-	move.l	(sp)+,d1
-	move.b	3(a0,d1.l),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	2(a0,d1.l),d0
-	move.w	(sp)+,d1
-	add.w	d0,d1
-	move.b	d1,d2
-_LAB_45d78:
-	cmpi.b	#$7d,d3
-	bne.w	_LAB_45d8a
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#4,d0
-	move.b	d0,d2
-_LAB_45d8a:
-	tst.b	d2
-	bne.w	_LAB_45da0
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	tst.b	6(a0,d0.l)
-	beq.w	_LAB_45da0
-	moveq	#1,d2
-_LAB_45da0:
-	cmpi.b	#$ff,d2
-	bne.w	_LAB_45da8
-	moveq	#1,d2
-_LAB_45da8:
-	move.b	d2,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _FUN_45cf0 [$45cf0-$45db4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_45db4   [$45db4]
-; called from: _FUN_407fa, _FUN_411ce, _FUN_42478, _FUN_42648, _FUN_42798, _FUN_428b6, _FUN_429e8, _FUN_42b18 ...
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_45db4:
-	movem.l	d2-d4,-(sp)
-	move.b	17(sp),d3
-	moveq	#0,d0
-	move.b	d3,d0
-	bra.w	_LAB_45e58
-_LAB_45dc4:
-	move.w	#$ec4,d2
-	bra.w	_LAB_45e7e
-_LAB_45dcc:
-	move.w	#4,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	move.w	d0,d2
-	addq.w	#4,sp
-	bra.w	_LAB_45e7e
-_LAB_45de0:
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	muls.w	#$a,d0
-	move.w	d0,d2
-	addi.w	#$28,d2
-	addq.w	#4,sp
-	bra.w	_LAB_45e7e
-_LAB_45dfc:
-	move.w	#$5a0,d2
-	bra.w	_LAB_45e7e
-_LAB_45e02:
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	move.w	d0,d2
-	addq.w	#1,d2
-	addq.w	#4,sp
-	bra.w	_LAB_45e7e
-_LAB_45e16:
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
-	moveq	#0,d1
-	move.b	d0,d1
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	addq.w	#4,sp
-	move.w	d1,-(sp)
-	moveq	#0,d1
-	move.b	5(a0,d0.l),d1
-	move.w	(sp)+,d0
-	muls.w	d1,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	4(a0,d1.l),d0
-	move.w	(sp)+,d1
-	move.w	d1,d2
-	add.w	d0,d2
-	bra.w	_LAB_45e7e
-_LAB_45e58:
-	subi.w	#$1a,d0
-	beq.w	_LAB_45dc4
-	subi.w	#$5f,d0
-	beq.w	_LAB_45e02
-	subq.w	#1,d0
-	beq.w	_LAB_45dfc
-	subq.w	#5,d0
-	beq.w	_LAB_45dcc
-	subq.w	#1,d0
-	beq.w	_LAB_45de0
-	subq.w	#2,d0
-	beq.w	_LAB_45dcc
-	bra.w	_LAB_45e16
-_LAB_45e7e:
-	move.w	d2,d4
-	move.w	d4,d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _FUN_45db4 [$45db4-$45e88] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_45e88   [$45e88]
@@ -856,7 +565,7 @@ _LAB_45fd0:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45db4(pc)
+	jsr	_FUN_45db4
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	moveq	#0,d0

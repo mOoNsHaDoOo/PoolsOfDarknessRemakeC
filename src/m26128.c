@@ -7,8 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
 extern volatile BYTE DAT_75b12;
+extern volatile ULONG DAT_75e2a;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
+extern volatile UBYTE DAT_76c58;
 extern UBYTE * volatile DAT_77918;
 
 /*
@@ -101,6 +103,51 @@ void FUN_26224(LONG p1)
 
 {
   FUN_2aa5e((UBYTE *)p1);
+  return;
+}
+
+/*
+ * FUN_26230   [$26230, original module m26128]
+ * called from: FUN_26a40
+ */
+void FUN_26230(UBYTE *p1,UBYTE *p2,WORD p3)
+
+{
+  UBYTE bVar1;
+  BYTE cVar2;
+  WORD p2_00;
+  UWORD p5;
+  WORD p3_00;
+  WORD p4;
+  
+  if (*(LONG *)(p1 + 0x40) != 0) {
+    if ((BYTE)p3 == '\0') {
+      p1[0x185] = 1;
+      if (((p1[0x93] & 0x80) == 0) || (p1[0x93] == -0x4d)) {
+        p1[0x93] = 0xb3;
+      }
+      else {
+        p1[0x93] = 0xb2;
+      }
+      *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
+      bVar1 = FUN_495e4((LONG)p1);
+      p5 = (UWORD)bVar1;
+      p4 = 0xff;
+      p3_00 = 0xff;
+      cVar2 = FUN_495b8((LONG)p1);
+      p2_00 = (WORD)cVar2;
+      cVar2 = FUN_4958c((LONG)p1);
+      FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4,p5);
+      *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = (&DAT_75e2a)[DAT_76c58];
+      p1[0x5f] = *(UBYTE *)(*(LONG *)(*(LONG *)(p1 + 0x40) + 0xc) + 0x5f) ^ 1;
+    }
+    else {
+      if (p1[0x93] == -0x4d) {
+        p1[0x93] = 0;
+      }
+      p1[0x5f] = p2[4];
+    }
+  }
   return;
 }
 

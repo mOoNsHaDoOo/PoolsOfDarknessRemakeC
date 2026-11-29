@@ -5,32 +5,49 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_738d8;
+extern volatile BYTE DAT_738e2;
+extern UBYTE DAT_7398c;
 extern volatile WORD DAT_755ae;
 extern volatile BYTE DAT_755b0;
-extern UBYTE * volatile DAT_77f06;
-extern UBYTE * volatile DAT_77f0a;
+extern volatile LONG DAT_77f06;
+extern volatile LONG DAT_77f0a;
 extern volatile ULONG DAT_77f0e;
-extern UBYTE * volatile DAT_77f36;
 extern volatile WORD DAT_77f3a;
-extern UBYTE * volatile DAT_77f3e;
 extern volatile ULONG DAT_77f42;
 
 /*
- * FUN_52f4e   [$52f4e, original module m52f3e_1]
- * called from: FUN_52f8e
+ * FUN_53d88   [$53d88, original module m52f3e_1]
+ * called from: FUN_53dee, FUN_53e88
  */
-void FUN_52f4e(void)
+void FUN_53d88(WORD p1)
 
 {
-  FUN_5b0ae(DAT_77f36);
-  FUN_5b0ae(DAT_77f3e);
-  FUN_5b09c(DAT_77f06);
-  FUN_5b09c(DAT_77f0a);
-  FUN_55bb0();
-  FUN_5aee0(GfxBase);
-  FUN_5aee0(IntuitionBase);
-  DAT_738d8 = 1;
+  LONG lVar1;
+  
+  if (DAT_738e2 == '\0') {
+    if ((BYTE)p1 == '\0') {
+      lVar1 = 0x10;
+    }
+    else {
+      lVar1 = 0x14;
+    }
+  }
+  else {
+    lVar1 = 0x20;
+  }
+  LoadRGB4(DAT_77f06 + 0x2c,(LONG)&DAT_7398c,lVar1);
+  if (DAT_738e2 == '\0') {
+    if ((BYTE)p1 == '\0') {
+      lVar1 = 0x10;
+    }
+    else {
+      lVar1 = 0x14;
+    }
+  }
+  else {
+    lVar1 = 0x20;
+  }
+  LoadRGB4(DAT_77f0a + 0x2c,(LONG)&DAT_7398c,lVar1);
   return;
 }
 

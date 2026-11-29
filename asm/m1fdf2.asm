@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_20054
 	xdef	_FUN_20208
 	xdef	_LAB_20514
 	xref	_FUN_1fdf2
+	xref	_FUN_20054
 	xref	_FUN_20192
 	xref	_FUN_20206
 	xref	_FUN_20324
@@ -16,12 +16,6 @@
 	xref	_FUN_20714
 	xref	_FUN_20ee0
 	xref	_FUN_2101c
-	xref	_ALV_701e6
-	xref	_ALV_705a6
-	xref	_ALV_706cc
-	xref	_ALV_706ea
-	xref	_DAT_71bca
-	xref	_DAT_76e96
 	xref	_DAT_76ea4
 	xref	_DAT_76ea6
 	xref	_DAT_76eaa
@@ -33,125 +27,7 @@
 
 ; _FUN_1fdf2 [$1fdf2-$20054] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_20054   [$20054]
-; called from: _FUN_1fc9a
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_20054:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	28(sp),a2
-	tst.b	159(a2)
-	bhi.w	_LAB_20074
-	tst.b	161(a2)
-	bhi.w	_LAB_20074
-	tst.b	160(a2)
-	bhi.w	_LAB_20074
-	tst.b	158(a2)
-	bls.w	_LAB_20078
-_LAB_20074:
-	moveq	#1,d2
-	bra.w	_LAB_2008e
-_LAB_20078:
-	tst.b	163(a2)
-	bls.w	_LAB_20082
-	moveq	#2,d2
-	bra.w	_LAB_2008e
-_LAB_20082:
-	tst.b	157(a2)
-	bls.w	_LAB_2008c
-	moveq	#3,d2
-	bra.w	_LAB_2008e
-_LAB_2008c:
-	moveq	#4,d2
-_LAB_2008e:
-	clr.b	199(a2)
-	moveq	#1,d3
-	bra.w	_LAB_20176
-_LAB_20098:
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
-	movea.l	d0,a3
-	move.w	#4,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	muls.w	#$c,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d1
-	add.l	d1,d0
-	lea	_DAT_71bca(a4),a0
-	move.b	1(a0,d0.l),d4
-	tst.b	d4
-	addq.w	#6,sp
-	beq.w	_LAB_20174
-	moveq	#0,d0
-	move.b	d4,d0
-	muls.w	#$14,d0
-	movea.l	_DAT_76e96(a4),a0
-	cmpi.b	#$ff,0(a0,d0.l)
-	beq.w	_LAB_20174
-	lea	199(a2),a0
-	addq.b	#1,(a0)
-	move.w	#$14,-(sp)
-	lea	46(a3),a0
-	move.l	a0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	muls.w	#$14,d0
-	add.l	_DAT_76e96(a4),d0
-	move.l	d0,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
-	clr.l	42(a3)
-	clr.b	41(a3)
-	tst.l	8(a2)
-	lea	10(sp),sp
-	bne.w	_LAB_2011e
-	move.l	a3,8(a2)
-	bra.w	_LAB_2012e
-_LAB_2011e:
-	move.l	8(a2),d5
-	move.l	a3,8(a2)
-	movea.l	8(a2),a0
-	move.l	d5,42(a0)
-_LAB_2012e:
-	movea.l	8(a2),a0
-	move.b	54(a0),d0
-	andi.b	#$f8,d0
-	movea.l	8(a2),a0
-	move.b	d0,54(a0)
-	cmpi.b	#5,d3
-	bne.w	_LAB_2014e
-	cmpi.b	#1,d2
-	beq.w	_LAB_2015a
-_LAB_2014e:
-	cmpi.b	#4,d3
-	bne.w	_LAB_20164
-	cmpi.b	#4,d2
-	bne.w	_LAB_20164
-_LAB_2015a:
-	movea.l	8(a2),a0
-	move.b	#$32,58(a0)
-_LAB_20164:
-	cmpi.b	#4,d3
-	beq.w	_LAB_20174
-	movea.l	8(a2),a0
-	move.b	#1,53(a0)
-_LAB_20174:
-	addq.b	#1,d3
-_LAB_20176:
-	cmpi.b	#6,d3
-	bls.w	_LAB_20098
-	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
-	move.b	#3,199(a2)
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _FUN_20054 [$20054-$20192] is implemented in C (src/)
 
 ; _FUN_20192 [$20192-$20206] is implemented in C (src/)
 

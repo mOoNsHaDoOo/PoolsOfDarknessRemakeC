@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_3e76e
-	xdef	_FUN_3ea3a
 	xdef	_FUN_3ead2
 	xdef	_LAB_3ec48
 	xdef	_LAB_3ec55
@@ -97,10 +96,10 @@
 	xref	_FUN_3dfea
 	xref	_FUN_3e296
 	xref	_FUN_3e5d0
+	xref	_FUN_3ea3a
 	xref	_ALV_701bc
 	xref	_ALV_701e6
 	xref	_ALV_70288
-	xref	_ALV_702b8
 	xref	_ALV_702d0
 	xref	_ALV_70372
 	xref	_ALV_7038a
@@ -113,7 +112,6 @@
 	xref	_ALV_70516
 	xref	_ALV_70540
 	xref	_ALV_70552
-	xref	_ALV_7059a
 	xref	_ALV_70636
 	xref	_ALV_70690
 	xref	_ALV_706cc
@@ -136,7 +134,6 @@
 	xref	_DAT_75b43
 	xref	_DAT_75e23
 	xref	_DAT_75e24
-	xref	_DAT_75f30
 	xref	_DAT_76ad4
 	xref	_DAT_76c4c
 	xref	_DAT_772c0
@@ -429,66 +426,7 @@ _LAB_3ea22:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3ea3a   [$3ea3a]
-; called from: _FUN_3ead2
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_3ea3a:
-	movem.l	a2-a3,-(sp)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	21(a0)
-	movea.l	_PartyList(a4),a2
-_LAB_3ea4a:
-	move.l	a2,d0
-	beq.w	_LAB_3eac6
-	movea.l	64(a2),a0
-	cmpi.b	#1,21(a0)
-	beq.w	_LAB_3ea62
-	cmpi.b	#1,95(a2)
-	bne.w	_LAB_3eaa4
-_LAB_3ea62:
-	move.b	#1,_DAT_77b21(a4)
-	tst.b	388(a2)
-	bne.w	_LAB_3ea7a
-	movea.l	_DAT_757ac(a4),a0
-	adda.l	#$15,a0
-	addq.b	#1,(a0)
-_LAB_3ea7a:
-	movea.l	(a2),a3
-	move.l	a2,_CurrentPlayer(a4)
-	move.w	#1,-(sp)
-	movea.l	64(a2),a0
-	cmpi.b	#1,21(a0)
-	bne.w	_LAB_3ea94
-	moveq	#1,d0
-	bra.w	_LAB_3ea96
-_LAB_3ea94:
-	moveq	#0,d0
-_LAB_3ea96:
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
-	movea.l	a3,a2
-	addq.w	#4,sp
-	bra.w	_LAB_3eac4
-_LAB_3eaa4:
-	tst.l	64(a2)
-	beq.w	_LAB_3eac2
-	pea	_DAT_75f30(a4)
-	move.w	#$1a,-(sp)
-	move.l	64(a2),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _FUN_3d3fc
-	clr.l	64(a2)
-	lea	10(sp),sp
-_LAB_3eac2:
-	movea.l	(a2),a2
-_LAB_3eac4:
-	bra.w	_LAB_3ea4a
-_LAB_3eac6:
-	move.l	_PartyList(a4),_CurrentPlayer(a4)
-	movem.l	(sp)+,a2-a3
-	rts
+; _FUN_3ea3a [$3ea3a-$3ead2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3ead2   [$3ead2]
@@ -510,7 +448,7 @@ _FUN_3ead2:
 	jsr	_FUN_3dfea
 _LAB_3eafe:
 	move.b	#6,_DAT_75b12(a4)
-	jsr	_FUN_3ea3a(pc)
+	jsr	_FUN_3ea3a
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_3eb16
 _LAB_3eb0e:

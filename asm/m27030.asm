@@ -155,7 +155,7 @@ _FUN_27180:
 	moveq	#1,d3
 	pea	(-$2).w
 	pea	_DAT_749d0(a4)
-	jsr	_ALV_70c00(a4)                     ; far call -> _FUN_5add4
+	jsr	_ALV_70c00(a4)                     ; far call -> _Lock
 	move.l	d0,d2
 	lea	20(sp),sp
 	beq.w	_LAB_271e2
@@ -166,7 +166,7 @@ _FUN_27180:
 	movea.l	d0,a2
 	move.l	a2,-(sp)
 	move.l	d2,-(sp)
-	jsr	_ALV_70bfa(a4)                     ; far call -> _FUN_5adbc
+	jsr	_ALV_70bfa(a4)                     ; far call -> _Info
 	tst.l	d0
 	addq.w	#8,sp
 	beq.w	_LAB_271da
@@ -175,7 +175,7 @@ _FUN_27180:
 	moveq	#0,d3
 _LAB_271da:
 	move.l	d2,-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _FUN_5ae54
+	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
 	addq.w	#4,sp
 _LAB_271e2:
 	tst.b	d3

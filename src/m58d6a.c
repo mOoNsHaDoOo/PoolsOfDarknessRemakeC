@@ -55,6 +55,68 @@ LONG FUN_58dbc(WORD p1,WORD p2)
 }
 
 /*
+ * FUN_58ef2   [$58ef2, original module m58d6a]
+ * called from: FUN_59060, FUN_592cc, FUN_5951a
+ */
+void FUN_58ef2(UBYTE *p1,WORD p2,WORD p3)
+
+{
+    LONG frame_[7];   /* original stack frame: local_c=-$c, auStack_a=-$a, local_8=-$8, local_6=-$6 */
+  WORD sVar1;
+  WORD p3_00;
+  ULONG uVar2;
+
+  
+  if (p3 != p2) {
+    if (-1 < p2) {
+      if ((p1[0x1c] & 0x40) == 0) {
+        (*(WORD *)((UBYTE *)frame_ + 6)) = p2;
+        FUN_5a3dc(p2,8000,0x1f44,0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)));
+        FUN_5507a(p2,8000,(*(WORD *)((UBYTE *)frame_ + 6)),0x1fe0);
+        uVar2 = CONCAT22(*(WORD *)(p1 + 0x1a) >> 10,*(UWORD *)(p1 + 0x1a)) & 0xffff03ff;
+        FUN_505e6(*(WORD *)(p1 + 0x10),*(WORD *)(p1 + 0x12),(WORD)(uVar2 >> 0x10),(WORD)uVar2);
+        FUN_55110();
+      }
+      else {
+        (*(WORD *)((UBYTE *)frame_ + 6)) = *(WORD *)(p1 + 0x10);
+        (*(UWORD *)((UBYTE *)frame_ + 4)) = p2;
+        sVar1 = FUN_53f18();
+        if (sVar1 < 0x280) {
+          sVar1 = FUN_53f18();
+          if (sVar1 < 0x1e0) {
+            (*(UWORD *)((UBYTE *)frame_ + 4)) = (*(UWORD *)((UBYTE *)frame_ + 4)) & 0xfffe;
+          }
+          else {
+            (*(UWORD *)((UBYTE *)frame_ + 4)) = (*(UWORD *)((UBYTE *)frame_ + 4)) - (WORD)(*(UWORD *)((UBYTE *)frame_ + 4)) % 3;
+          }
+        }
+        else {
+          (*(UWORD *)((UBYTE *)frame_ + 4)) = (*(UWORD *)((UBYTE *)frame_ + 4)) & 0xfffc;
+        }
+        FUN_5a362(0,*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x12),((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
+        if ((*(WORD *)((UBYTE *)frame_ + 0)) <= (WORD)(*(UWORD *)((UBYTE *)frame_ + 4))) {
+          FUN_5a3dc((*(WORD *)((UBYTE *)frame_ + 6)),(*(UWORD *)((UBYTE *)frame_ + 4)),0,7999,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)));
+        }
+        FUN_27722();
+      }
+    }
+    if ((p1[0x1c] & 0x40) == 0) {
+      if (*(WORD *)(p1 + 0x1a) == 0) {
+        p3_00 = 0;
+      }
+      else {
+        p3_00 = *(WORD *)(p1 + 0x1a) >> 10;
+      }
+      FUN_505e6(p3,*(WORD *)(p1 + 0x12),p3_00,0x13);
+    }
+    else {
+      FUN_27722();
+    }
+  }
+  return;
+}
+
+/*
  * FUN_59060   [$59060, original module m58d6a]
  * called from: FUN_590c4, FUN_5951a
  */
@@ -85,6 +147,81 @@ void FUN_59060(UBYTE *p1,WORD p2)
     FUN_58ef2(p1,p2_00,p3);
   }
   return;
+}
+
+/*
+ * FUN_592cc   [$592cc, original module m58d6a]
+ * called from: FUN_5951a
+ */
+BYTE FUN_592cc(UBYTE *p1,WORD p2)
+
+{
+    LONG frame_[10];   /* original stack frame: local_18=-$18, local_16=-$16, local_14=-$14, local_12=-$12, auStack_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
+  WORD sVar2;
+  BYTE cVar5;
+  WORD iVar3;
+  WORD p2_00;
+  LONG lVar1;
+  WORD sVar4;
+
+  
+  if ((p1[0x1c] & 0x40) == 0) {
+    FUN_5a362(*(WORD *)(p1 + 0x10) + -0x14,*(WORD *)(p1 + 0x12) + -6,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 18)),
+              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 16)));
+    FUN_5a362(*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x10) + 0x14,*(WORD *)(p1 + 0x12) + 10,
+              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 12)));
+    FUN_5a362(*(WORD *)(p1 + 0x10),0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),((UBYTE *)((UBYTE *)frame_ + 8)));
+    FUN_5a362(*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x10),0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)),((UBYTE *)((UBYTE *)frame_ + 8)));
+  }
+  else {
+    FUN_5a362(*(WORD *)(p1 + 0x10) + -8,*(WORD *)(p1 + 0x12) + -0x14,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 18)),
+              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 16)));
+    FUN_5a362(*(WORD *)(p1 + 0x10) + 0xe,*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x12) + 0x14,
+              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 12)));
+    FUN_5a362(0,*(WORD *)(p1 + 0x12),((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)));
+    FUN_5a362(0,*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x12),((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)));
+    FUN_5a362(*(WORD *)(p1 + 0x10),0,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 10)));
+  }
+  sVar2 = FUN_58e2e(p1,**(WORD **)(p1 + 8));
+  sVar4 = sVar2;
+  do {
+    cVar5 = FUN_56ed0((LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
+    if (((((*(WORD *)((UBYTE *)frame_ + 2)) < (*(WORD *)((UBYTE *)frame_ + 18))) || ((*(WORD *)((UBYTE *)frame_ + 14)) <= (*(WORD *)((UBYTE *)frame_ + 2)))) || ((*(WORD *)((UBYTE *)frame_ + 0)) < (*(WORD *)((UBYTE *)frame_ + 16)))) ||
+       ((*(WORD *)((UBYTE *)frame_ + 12)) <= (*(WORD *)((UBYTE *)frame_ + 0)))) {
+      (*(WORD *)((UBYTE *)frame_ + 10)) = sVar2;
+    }
+    else {
+      if ((p1[0x1c] & 0x40) == 0) {
+        iVar3 = (*(WORD *)((UBYTE *)frame_ + 2));
+      }
+      else {
+        iVar3 = (*(WORD *)((UBYTE *)frame_ + 0));
+      }
+      p2_00 = FUN_55fe2((*(WORD *)((UBYTE *)frame_ + 4)),p2 + iVar3);
+      (*(WORD *)((UBYTE *)frame_ + 10)) = FUN_55ffe((*(WORD *)((UBYTE *)frame_ + 6)),p2_00);
+    }
+    if ((*(WORD *)((UBYTE *)frame_ + 10)) != sVar4) {
+      FUN_58ef2(p1,sVar4,(*(WORD *)((UBYTE *)frame_ + 10)));
+      sVar4 = (*(WORD *)((UBYTE *)frame_ + 10));
+    }
+  } while (cVar5 == '\0');
+  if ((*(WORD *)((UBYTE *)frame_ + 10)) == sVar2) {
+    cVar5 = '\0';
+  }
+  else {
+    FUN_5a91a();
+    lVar1 = FUN_5aac2();
+    **(UWORD **)(p1 + 8) = (WORD)lVar1;
+    if (*(LONG *)(p1 + 4) != 0) {
+      (**(CODE **)(p1 + 4))((WORD)((LONG)p1 - DAT_77f8a >> 5),0);
+    }
+    sVar4 = FUN_58e2e(p1,**(WORD **)(p1 + 8));
+    if (sVar4 != (*(WORD *)((UBYTE *)frame_ + 10))) {
+      FUN_58ef2(p1,(*(WORD *)((UBYTE *)frame_ + 10)),sVar4);
+    }
+    cVar5 = '\x01';
+  }
+  return cVar5;
 }
 
 /*

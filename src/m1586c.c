@@ -5,12 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_70cd1;
 extern volatile UBYTE DAT_70ce5;
 extern volatile UBYTE DAT_70ce6;
 extern volatile UBYTE DAT_71c2c;
 extern volatile UBYTE DAT_71c35;
 extern volatile LONG DAT_757ac;
+extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE DAT_75b12;
+extern volatile ULONG DAT_75b8e;
+extern volatile UBYTE DAT_75e21;
+extern volatile UBYTE DAT_75e22;
+extern volatile UBYTE DAT_75e24;
+extern volatile UBYTE DAT_75e28;
+extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_75f22;
+extern volatile UWORD DAT_75f30;
 extern volatile UBYTE DAT_76092;
 extern volatile BYTE DAT_7640a;
 extern volatile BYTE DAT_7640b;
@@ -23,6 +33,51 @@ extern volatile UBYTE DAT_76413;
 extern volatile UBYTE DAT_76414;
 extern volatile BYTE DAT_76415;
 extern volatile BYTE DAT_76416;
+extern volatile UBYTE DAT_768fe;
+extern volatile UBYTE DAT_76950;
+extern volatile UBYTE DAT_76951;
+extern volatile UBYTE DAT_76952;
+extern volatile ULONG DAT_76954;
+extern volatile UBYTE DAT_76958;
+extern volatile UBYTE DAT_76959;
+extern volatile UBYTE DAT_7695a;
+extern __far BYTE LAB_16618[];
+extern ULONG * volatile PartyList;
+
+/*
+ * FUN_1586c   [$1586c, original module m1586c]
+ * called from: FUN_16506
+ */
+void FUN_1586c(void)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  ULONG *p1;
+  
+  bVar2 = 0;
+  for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
+    FUN_29400((UBYTE *)p1);
+    bVar2 = bVar2 + 1;
+    FUN_3d302((UBYTE *)(p1 + 0x10),0x1a,(UBYTE *)&DAT_75f30);
+    FUN_553be((UBYTE *)p1[0x10],0x1a,0);
+    if (*(UBYTE *)(DAT_757ac + 0x20) < bVar2) {
+      *(UBYTE *)(p1[0x10] + 0x15) = 1;
+    }
+    *(UBYTE *)(p1[0x10] + 0xb) =
+         (&DAT_70cd1)[(WORD)((ULONG)(LONG)(WORD)(UWORD)DAT_75f22 / 2)];
+    if (*(BYTE *)((LONG)p1 + 0x5f) == '\x01') {
+      *(BYTE *)(p1[0x10] + 0xb) = (BYTE)((ULONG)(LONG)(WORD)(*(UBYTE *)(p1[0x10] + 0xb) + 4) % 8);
+    }
+    bVar1 = *(UBYTE *)((LONG)p1 + 0x93) & 0x7f;
+    if (((*(BYTE *)((LONG)p1 + 0x5f) == '\0') && (*(BYTE *)(p1[0x10] + 0x15) == '\x01')) &&
+       ((bVar1 == 0 || (0x66 < bVar1)))) {
+      *(BYTE *)((LONG)p1 + 0x93) = *(BYTE *)(DAT_757ac + 0x20) + -0x80;
+    }
+    *(UBYTE *)(p1[0x10] + 0x18) = 1;
+  }
+  return;
+}
 
 /*
  * FUN_15944   [$15944, original module m1586c]
@@ -96,5 +151,59 @@ void FUN_15fd8(void)
       }
     }
   }
+  return;
+}
+
+/*
+ * FUN_16506   [$16506, original module m1586c]
+ * called from: FUN_138e2
+ */
+void FUN_16506(void)
+
+{
+  BYTE cVar1;
+  WORD p6;
+  ULONG *local_8;
+  
+  DAT_76950 = 0;
+  DAT_75e24 = 0;
+  p6 = 4;
+  FUN_27034(4);
+  DAT_76951 = 0xff;
+  DAT_75b12 = 4;
+  FUN_381ee();
+  DAT_75b12 = 5;
+  FUN_2cb00(0,0x18,10,0,(LONG)LAB_16618,p6);
+  DAT_75e28 = 0;
+  DAT_75e21 = 0;
+  DAT_75e22 = 0xf;
+  DAT_76952 = 0;
+  DAT_768fe = 0;
+  DAT_75b8e = 0;
+  DAT_76954 = 0;
+  FUN_4891c(0x76900,0x50);
+  *(UBYTE *)(DAT_757ac + 0x36) = 0;
+  FUN_157c4();
+  FUN_489d2();
+  FUN_1586c();
+  FUN_489d2();
+  FUN_16196();
+  FUN_489d2();
+  cVar1 = FUN_4958c((LONG)PartyList);
+  *(WORD *)(DAT_75e2a + 2) = cVar1 + -3;
+  cVar1 = FUN_495b8((LONG)PartyList);
+  *(WORD *)(DAT_75e2a + 4) = cVar1 + -3;
+  FUN_2aef2();
+  FUN_2c57e((UBYTE *)0x0);
+  for (local_8 = PartyList; local_8 != (ULONG *)0x0; local_8 = (ULONG *)*local_8) {
+    *(UBYTE *)(local_8[0x10] + 0x13) = 0;
+    FUN_22176(8,(UBYTE *)&local_8);
+  }
+  FUN_1a13a();
+  DAT_76958 = 0;
+  DAT_76959 = 0;
+  DAT_75b12 = 5;
+  DAT_7695a = 0;
+  DAT_758e2 = 0;
   return;
 }

@@ -5,9 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CurrentPlayer;
+extern volatile UBYTE DAT_70d96;
+extern volatile LONG DAT_757ac;
+extern volatile UBYTE DAT_75e26;
 extern volatile LONG DAT_76968;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
+extern volatile BYTE DAT_76ad5;
+extern volatile BYTE DAT_76ad6;
+extern volatile ULONG DAT_76ad8;
+extern __far BYTE LAB_18e06[];
+extern __far BYTE LAB_18e1d[];
 
 /*
  * FUN_18a0c   [$18a0c, original module m18a0c]
@@ -56,5 +65,140 @@ void FUN_18a0c(UBYTE *p1)
   else {
     p1[0x189] = bVar1;
   }
+  return;
+}
+
+/*
+ * FUN_18b30   [$18b30, original module m18a0c]
+ * called from: FUN_16f84, FUN_185cc, FUN_1a518, FUN_1ac50, FUN_1b224
+ */
+BYTE FUN_18b30(UBYTE *p1,UBYTE *p2,WORD p3)
+
+{
+  ULONG uVar1;
+  UBYTE bVar2;
+  
+  uVar1 = CurrentPlayer;
+  if (p2 == (UBYTE *)0x0) {
+    bVar2 = false;
+  }
+  else if (p1 == p2) {
+    bVar2 = true;
+  }
+  else {
+    DAT_76ad6 = '\0';
+    CurrentPlayer = p1;
+    FUN_22176(1,(UBYTE *)&p2);
+    CurrentPlayer = (UBYTE *)uVar1;
+    if ((DAT_76ad6 == '\0') && ((p2[0x5f] != p1[0x5f] || ((BYTE)p3 != '\0')))) {
+      DAT_76ad8 = *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc);
+      *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc) = p2;
+      FUN_22176(0,(UBYTE *)&p1);
+      *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = DAT_76ad8;
+    }
+    else {
+      DAT_76ad6 = '\x01';
+    }
+    bVar2 = DAT_76ad6 == '\0';
+  }
+  return bVar2;
+}
+
+/*
+ * FUN_18be8   [$18be8, original module m18a0c]
+ * called from: FUN_13b8e, FUN_16828
+ */
+void FUN_18be8(UBYTE *p1)
+
+{
+    LONG frame_[7];   /* original stack frame: local_9=-$9, local_8=-$8 */
+  UBYTE bVar1;
+  UWORD uVar2;
+  BYTE cVar4;
+  UBYTE bVar5;
+  BYTE cVar6;
+  WORD sVar3;
+  BYTE cVar7;
+  BYTE cVar8;
+  BYTE cVar9;
+
+  
+  FUN_29bce(p1,"turns undead...",10,0);
+  FUN_381ee();
+  FUN_2d4f0();
+  bVar1 = false;
+  *(BYTE *)(*(LONG *)(p1 + 0x40) + 0x13) = *(BYTE *)(*(LONG *)(p1 + 0x40) + 0x13) + '\x01';
+  (*(BYTE *)((UBYTE *)frame_ + 3)) = '\r';
+  cVar9 = '\x06';
+  uVar2 = FUN_22f4e(1,0x14);
+  cVar4 = FUN_4d01e(p1,0);
+  bVar5 = FUN_4d01e(p1,3);
+  if ((WORD)cVar4 < (WORD)(bVar5 - 2)) {
+    cVar4 = FUN_4d01e(p1,3);
+    cVar4 = cVar4 + -2;
+  }
+  if ('\b' < cVar4) {
+    if (cVar4 < '\x0e') {
+      cVar4 = '\t';
+    }
+    else {
+      cVar4 = '\n';
+    }
+  }
+  if ((WORD)cVar4 < (WORD)(UWORD)*(UBYTE *)(DAT_757ac + 0xf)) {
+    cVar4 = '\0';
+  }
+  else {
+    cVar4 = cVar4 - *(BYTE *)(DAT_757ac + 0xf);
+  }
+  cVar7 = -1;
+  while ((cVar6 = FUN_18e30((LONG)p1,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar6 != '\0' &&
+         (cVar7 != '\0'))) {
+    cVar6 = (&DAT_70d96)[(LONG)(WORD)cVar4 + (LONG)((BYTE)(*(UBYTE * *)((UBYTE *)frame_ + 4))[0x5a] + -1) * 0xb];
+    if (cVar7 == -1) {
+      if (cVar6 < '\0') {
+        sVar3 = FUN_22f4e(1,6);
+        cVar7 = (BYTE)sVar3 + '\x06';
+      }
+      else {
+        sVar3 = FUN_22f4e(1,0xc);
+        cVar7 = (BYTE)sVar3;
+      }
+    }
+    cVar8 = FUN_3d07a((WORD)cVar6);
+    if ((WORD)(uVar2 & 0xff) < (WORD)cVar8) {
+      (*(BYTE *)((UBYTE *)frame_ + 3)) = (*(BYTE *)((UBYTE *)frame_ + 3)) + -1;
+    }
+    else {
+      bVar1 = true;
+      FUN_49ca4((*(UBYTE * *)((UBYTE *)frame_ + 4)),3,0);
+      DAT_75e26 = 1;
+      FUN_29122((*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      if (cVar6 < '\x01') {
+        FUN_29bce((*(UBYTE * *)((UBYTE *)frame_ + 4)),"Is destroyed",10,0);
+        FUN_497c4((*(UBYTE * *)((UBYTE *)frame_ + 4)));
+        (*(UBYTE * *)((UBYTE *)frame_ + 4))[0x5e] = 8;
+        (*(UBYTE * *)((UBYTE *)frame_ + 4))[0x184] = 0;
+      }
+      else {
+        FUN_23026((*(UBYTE * *)((UBYTE *)frame_ + 4)),3,(LONG)LAB_18e06);
+      }
+      if (cVar9 != '\0') {
+        cVar9 = cVar9 + -1;
+      }
+      cVar8 = cVar7 + -1;
+      if (((cVar8 == '\0') && (cVar9 != '\0')) && (cVar6 < '\0')) {
+        cVar8 = cVar7;
+      }
+      cVar7 = cVar8;
+      FUN_29ca6();
+    }
+  }
+  if (!bVar1) {
+    FUN_29b9e((LONG)LAB_18e1d);
+  }
+  FUN_2a872();
+  DAT_76ad5 = FUN_2aa5e(p1);
+  FUN_29ca6();
   return;
 }

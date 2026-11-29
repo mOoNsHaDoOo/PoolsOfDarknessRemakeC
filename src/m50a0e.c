@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern __far BYTE LAB_50af8[];
 
 /*
  * FUN_50a0e   [$50a0e, original module m50a0e]
@@ -18,6 +19,40 @@ void FUN_50a0e(LONG p1,LONG p2)
   sVar1 = FUN_53f1e();
   if (sVar1 == 3) {
     FUN_553a0((UBYTE *)p1,(UBYTE *)p2,0x20);
+  }
+  return;
+}
+
+/*
+ * FUN_50a30   [$50a30, original module m50a0e]
+ * called from: FUN_2c7e4
+ */
+void FUN_50a30(LONG p1,WORD p2,LONG p3)
+
+{
+    LONG frame_[71];   /* original stack frame: auStack_10c=-$10c, local_c=-$c, local_6=-$6, local_5=-$5 */
+  UBYTE *p1_00;
+  WORD sVar1;
+  WORD p2_00;
+
+  
+  p1_00 = (UBYTE *)FUN_4fe28((UBYTE *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
+  if (p1_00 != (UBYTE *)0x0) {
+    FUN_50a0e(p3,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
+    p2_00 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 262)) * ((WORD *)((UBYTE *)frame_ + 256))[0];
+    if (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) == 1) {
+      p1_00 = p1_00 + p2_00;
+    }
+    else if ((((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) != 0) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) != 5)) {
+      FUN_4e5b8((LONG)LAB_50af8,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 263)));
+    }
+    sVar1 = FUN_53f22();
+    if ((sVar1 == 5) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf0) == 0xe0)) {
+      FUN_55722(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
+    }
+    else {
+      FUN_556aa(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
+    }
   }
   return;
 }

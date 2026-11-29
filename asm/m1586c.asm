@@ -4,32 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1586c
 	xdef	_FUN_15970
 	xdef	_FUN_15ad0
 	xdef	_FUN_16196
-	xdef	_FUN_16506
+	xdef	_LAB_16618
 	xref	_FUN_14994
-	xref	_FUN_157c4
+	xref	_FUN_1586c
 	xref	_FUN_15944
 	xref	_FUN_15fd8
-	xref	_FUN_1a13a
-	xref	_ALV_70108
-	xref	_ALV_70192
-	xref	_ALV_701e6
+	xref	_FUN_16506
 	xref	_ALV_70264
-	xref	_ALV_70294
 	xref	_ALV_702b8
-	xref	_ALV_7032a
-	xref	_ALV_7036c
-	xref	_ALV_704c2
-	xref	_ALV_70594
 	xref	_ALV_705a0
-	xref	_ALV_706cc
 	xref	_ALV_706e4
 	xref	_ALV_7070e
-	xref	_ALV_70738
-	xref	_ALV_7073e
 	xref	_ALV_70750
 	xref	_ALV_70768
 	xref	_ALV_70a26
@@ -43,21 +31,13 @@
 	xref	_DAT_71c3a
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
-	xref	_DAT_758e2
 	xref	_DAT_75b12
-	xref	_DAT_75b8e
 	xref	_DAT_75cf2
 	xref	_DAT_75cf3
-	xref	_DAT_75e21
-	xref	_DAT_75e22
-	xref	_DAT_75e24
-	xref	_DAT_75e28
 	xref	_DAT_75e2a
 	xref	_DAT_75f20
 	xref	_DAT_75f21
 	xref	_DAT_75f22
-	xref	_DAT_75f30
 	xref	_DAT_76090
 	xref	_DAT_76092
 	xref	_DAT_7629c
@@ -77,91 +57,10 @@
 	xref	_DAT_768fc
 	xref	_DAT_768fd
 	xref	_DAT_768fe
-	xref	_DAT_76900
-	xref	_DAT_76950
-	xref	_DAT_76951
-	xref	_DAT_76952
-	xref	_DAT_76954
-	xref	_DAT_76958
-	xref	_DAT_76959
-	xref	_DAT_7695a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_1586c   [$1586c]
-; called from: _FUN_16506
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_1586c:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d3
-_LAB_15876:
-	move.l	a2,d0
-	beq.w	_LAB_1593e
-	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
-	addq.b	#1,d3
-	pea	_DAT_75f30(a4)
-	move.w	#$1a,-(sp)
-	lea	64(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
-	clr.w	-(sp)
-	move.w	#$1a,-(sp)
-	move.l	64(a2),-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
-	movea.l	_DAT_757ac(a4),a0
-	cmp.b	32(a0),d3
-	lea	22(sp),sp
-	bls.w	_LAB_158bc
-	movea.l	64(a2),a0
-	move.b	#1,21(a0)
-_LAB_158bc:
-	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	lea	_DAT_70cd1(a4),a0
-	movea.l	64(a2),a1
-	move.b	0(a0,d0.w),11(a1)
-	cmpi.b	#1,95(a2)
-	bne.w	_LAB_158fa
-	movea.l	64(a2),a0
-	moveq	#0,d0
-	move.b	11(a0),d0
-	addq.w	#4,d0
-	ext.l	d0
-	divs.w	#8,d0
-	swap	d0
-	movea.l	64(a2),a0
-	move.b	d0,11(a0)
-_LAB_158fa:
-	move.b	147(a2),d2
-	andi.b	#$7f,d2
-	tst.b	95(a2)
-	bne.w	_LAB_1592e
-	movea.l	64(a2),a0
-	cmpi.b	#1,21(a0)
-	bne.w	_LAB_1592e
-	tst.b	d2
-	beq.w	_LAB_1591e
-	cmpi.b	#$66,d2
-	bls.w	_LAB_1592e
-_LAB_1591e:
-	movea.l	_DAT_757ac(a4),a0
-	move.b	32(a0),d0
-	subi.b	#$80,d0
-	move.b	d0,147(a2)
-_LAB_1592e:
-	movea.l	64(a2),a0
-	move.b	#1,24(a0)
-	movea.l	(a2),a2
-	bra.w	_LAB_15876
-_LAB_1593e:
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_1586c [$1586c-$15944] is implemented in C (src/)
 
 ; _FUN_15944 [$15944-$15970] is implemented in C (src/)
 
@@ -1078,85 +977,7 @@ _LAB_164f8:
 	movem.l	(sp)+,d2-d6/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_16506   [$16506]
-; called from: _FUN_138e2
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_16506:
-	link.w	a5,#$fffc
-	clr.b	_DAT_76950(a4)
-	clr.b	_DAT_75e24(a4)
-	move.w	#4,-(sp)
-	jsr	_ALV_70192(a4)                     ; far call -> _FUN_27034
-	move.b	#$ff,_DAT_76951(a4)
-	move.b	#4,_DAT_75b12(a4)
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
-	move.b	#5,_DAT_75b12(a4)
-	pea	_LAB_16618(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$18,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	clr.b	_DAT_75e28(a4)
-	clr.b	_DAT_75e21(a4)
-	move.b	#$f,_DAT_75e22(a4)
-	clr.b	_DAT_76952(a4)
-	clr.b	_DAT_768fe(a4)
-	clr.l	_DAT_75b8e(a4)
-	clr.l	_DAT_76954(a4)
-	move.w	#$50,-(sp)
-	pea	_DAT_76900(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	54(a0)
-	jsr	_FUN_157c4
-	jsr	_ALV_706e4(a4)                     ; far call -> _FUN_489d2
-	jsr	_FUN_1586c(pc)
-	jsr	_ALV_706e4(a4)                     ; far call -> _FUN_489d2
-	jsr	_FUN_16196(pc)
-	jsr	_ALV_706e4(a4)                     ; far call -> _FUN_489d2
-	move.l	_PartyList(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
-	ext.w	d0
-	subq.w	#3,d0
-	movea.l	_DAT_75e2a(a4),a0
-	move.w	d0,2(a0)
-	move.l	_PartyList(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
-	ext.w	d0
-	subq.w	#3,d0
-	movea.l	_DAT_75e2a(a4),a0
-	move.w	d0,4(a0)
-	jsr	_ALV_70294(a4)                     ; far call -> _FUN_2aef2
-	clr.l	-(sp)
-	jsr	_ALV_7032a(a4)                     ; far call -> _FUN_2c57e
-	move.l	_PartyList(a4),-4(a5)
-	lea	32(sp),sp
-_LAB_165ca:
-	tst.l	-4(a5)
-	beq.w	_LAB_165f4
-	movea.l	-4(a5),a0
-	movea.l	64(a0),a0
-	clr.b	19(a0)
-	pea	-4(a5)
-	move.w	#8,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
-	movea.l	-4(a5),a0
-	move.l	(a0),-4(a5)
-	addq.w	#6,sp
-	bra.w	_LAB_165ca
-_LAB_165f4:
-	jsr	_FUN_1a13a
-	clr.b	_DAT_76958(a4)
-	clr.b	_DAT_76959(a4)
-	move.b	#5,_DAT_75b12(a4)
-	clr.b	_DAT_7695a(a4)
-	move.l	_PartyList(a4),-4(a5)
-	clr.b	_DAT_758e2(a4)
-	unlk	a5
-	rts
+; _FUN_16506 [$16506-$16618] is implemented in C (src/)
 _LAB_16618:
 	dc.b	'A battle begins...',0
 	dc.b	$00

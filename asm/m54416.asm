@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_LAB_54416
 
 	section	text,code
 _LAB_54416:

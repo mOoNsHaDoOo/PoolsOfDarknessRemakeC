@@ -4,13 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3b8a4
 	xdef	_FUN_3b94e
 	xdef	_LAB_3bde4
 	xref	_FUN_3b4f8
 	xref	_FUN_3b548
-	xref	_FUN_3b564
 	xref	_FUN_3b57e
+	xref	_FUN_3b8a4
 	xref	_FUN_3b920
 	xref	_FUN_3bcbe
 	xref	_FUN_3bd34
@@ -23,64 +22,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3b8a4   [$3b8a4]
-; called from: $70542, _FUN_3e76e, _FUN_3f7ea, _FUN_4dd14
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_3b8a4:
-	movem.l	d2/a2,-(sp)
-	movea.l	_PartyList(a4),a2
-	move.b	#1,_DAT_77a3c(a4)
-_LAB_3b8b2:
-	move.l	a2,d0
-	beq.w	_LAB_3b91a
-	tst.b	147(a2)
-	beq.w	_LAB_3b8c4
-	cmpi.b	#$b3,147(a2)
-	bne.w	_LAB_3b916
-_LAB_3b8c4:
-	moveq	#0,d2
-	bra.w	_LAB_3b8fe
-_LAB_3b8c8:
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	d0,a0
-	lea	_DAT_76c40(a4),a1
-	adda.l	a1,a0
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	moveq	#0,d1
-	move.w	76(a2,d0.l),d1
-	add.l	d1,(a0)
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	move.w	76(a2,d0.l),-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_3b564
-	addq.w	#6,sp
-	addq.b	#1,d2
-_LAB_3b8fe:
-	cmpi.b	#2,d2
-	ble.w	_LAB_3b8c8
-	clr.w	-(sp)
-	move.w	#6,-(sp)
-	lea	76(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
-	addq.w	#8,sp
-_LAB_3b916:
-	movea.l	(a2),a2
-	bra.w	_LAB_3b8b2
-_LAB_3b91a:
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_3b8a4 [$3b8a4-$3b920] is implemented in C (src/)
 
 ; _FUN_3b920 [$3b920-$3b94e] is implemented in C (src/)
 

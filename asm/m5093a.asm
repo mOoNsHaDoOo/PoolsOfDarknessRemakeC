@@ -4,94 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5093a
-	xref	_FUN_4fe28
-	xref	_FUN_5564e
-	xref	_ALV_7088e
+	xdef	_LAB_509f2
+	xref	_FUN_5093a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_5093a   [$5093a]
-; called from: $70920, _FUN_2c4a8
-; stack parameters: 4(sp) long, 8(sp) word
-;----------------------------------------------------------------------
-_FUN_5093a:
-	link.w	a5,#$fff8
-	movem.l	d2-d4/a2,-(sp)
-	pea	-8(a5)
-	move.w	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_FUN_4fe28
-	movea.l	d0,a2
-	tst.l	d0
-	lea	10(sp),sp
-	bne.w	_LAB_50964
-_LAB_5095c:
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
-_LAB_50964:
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	move.w	d0,d2
-	move.b	-1(a5),d0
-	andi.b	#$f0,d0
-	beq.w	_LAB_5098e
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	andi.w	#$f0,d0
-	cmpi.w	#$e0,d0
-	bne.w	_LAB_5098a
-	moveq	#5,d4
-	bra.w	_LAB_5098c
-_LAB_5098a:
-	moveq	#1,d4
-_LAB_5098c:
-	bra.w	_LAB_50990
-_LAB_5098e:
-	moveq	#4,d4
-_LAB_50990:
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	andi.w	#$f,d0
-	cmpi.w	#1,d0
-	bne.w	_LAB_509a4
-	addq.w	#1,d4
-	bra.w	_LAB_509d0
-_LAB_509a4:
-	move.b	-1(a5),d0
-	andi.b	#$f,d0
-	beq.w	_LAB_509d0
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	andi.w	#$f,d0
-	cmpi.w	#5,d0
-	beq.w	_LAB_509d0
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	pea	_LAB_509f2(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	addq.w	#6,sp
-_LAB_509d0:
-	subq.w	#1,d4
-	blt.w	_LAB_509ee
-	move.w	-8(a5),d3
-_LAB_509d8:
-	subq.w	#1,d3
-	blt.w	_LAB_509ec
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_5564e
-	movea.w	d2,a0
-	adda.l	a0,a2
-	addq.w	#6,sp
-	bra.w	_LAB_509d8
-_LAB_509ec:
-	bra.w	_LAB_509d0
-_LAB_509ee:
-	bra.w	_LAB_5095c
+; _FUN_5093a [$5093a-$509f2] is implemented in C (src/)
 _LAB_509f2:
 	dc.b	'Invalid type (%x) to Mirror',0
 

@@ -13,9 +13,13 @@ extern volatile LONG DAT_757ac;
 extern volatile LONG DAT_75e2a;
 extern volatile BYTE DAT_75f1e;
 extern volatile BYTE DAT_75f1f;
+extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile BYTE DAT_75f26;
 extern volatile BYTE DAT_75f27;
+extern volatile BYTE DAT_75f28;
+extern volatile BYTE DAT_75f29;
+extern volatile UBYTE DAT_75f2a;
 extern volatile WORD DAT_75f2c;
 
 /*
@@ -155,6 +159,34 @@ void FUN_14ad6(void)
 }
 
 /*
+ * FUN_14f30   [$14f30, original module m14846]
+ * called from: FUN_157c4
+ */
+void FUN_14f30(void)
+
+{
+    LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
+
+  
+  FUN_553be((UBYTE *)(DAT_75e2a + 9),0x4e2,0x16);
+  for (DAT_75f1f = -2; DAT_75f1f < '\x03'; DAT_75f1f = DAT_75f1f + '\x01') {
+    for (DAT_75f1e = -6; DAT_75f1e < '\a'; DAT_75f1e = DAT_75f1e + '\x01') {
+      (*(BYTE *)((UBYTE *)frame_ + 3)) = DAT_75f1e + DAT_75f20;
+      (*(BYTE *)((UBYTE *)frame_ + 2)) = DAT_75f1f + DAT_75f21;
+      DAT_75f26 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),6);
+      DAT_75f27 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),0);
+      DAT_75f28 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),2);
+      DAT_75f29 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),4);
+      FUN_14a1a();
+      FUN_14ad6();
+      FUN_14b62(&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+      FUN_14d4e(&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+    }
+  }
+  return;
+}
+
+/*
  * FUN_15058   [$15058, original module m14846]
  * called from: FUN_15128
  */
@@ -246,6 +278,69 @@ void FUN_152ce(void)
 }
 
 /*
+ * FUN_15468   [$15468, original module m14846]
+ * called from: FUN_15792
+ */
+void FUN_15468(void)
+
+{
+  UBYTE bVar1;
+  WORD iVar2;
+  BYTE cVar3;
+  BYTE cVar4;
+  
+  iVar2 = 0x32;
+  bVar1 = FUN_1502c();
+  if ((bVar1 & 0x10) != 0) {
+    iVar2 = 0x3c;
+  }
+  bVar1 = FUN_1502c();
+  if ((bVar1 & 0x20) != 0) {
+    iVar2 = iVar2 + 0x1e;
+  }
+  bVar1 = FUN_1502c();
+  if ((bVar1 & 0x40) != 0) {
+    iVar2 = iVar2 + 0x14;
+  }
+  bVar1 = FUN_1502c();
+  if ((bVar1 & 4) != 0) {
+    iVar2 = iVar2 + -10;
+  }
+  bVar1 = FUN_1502c();
+  if ((DAT_70cb0 & bVar1) != 0) {
+    iVar2 = iVar2 + -0x14;
+  }
+  bVar1 = FUN_1502c();
+  if ((bVar1 & 0x80) != 0) {
+    iVar2 = iVar2 + -0x32;
+  }
+  for (cVar3 = '\0'; cVar3 < '2'; cVar3 = cVar3 + '\x01') {
+    for (cVar4 = '\0'; cVar4 < '\x19'; cVar4 = cVar4 + '\x01') {
+      if ((&DAT_71c3d)
+          [(ULONG)*(UBYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar3 + (LONG)(WORD)cVar4 * 0x32) * 4] ==
+          '%') {
+        if ((-0x1f < iVar2) && (iVar2 < 10)) {
+          FUN_15624((WORD)cVar3,(WORD)cVar4,0,0,0,0x1e,0xf);
+        }
+        if ((9 < iVar2) && (iVar2 < 0x1e)) {
+          FUN_15624((WORD)cVar3,(WORD)cVar4,0,1,5,0x14,10);
+        }
+        if ((0x1d < iVar2) && (iVar2 < 0x46)) {
+          FUN_15624((WORD)cVar3,(WORD)cVar4,0,2,5,10,5);
+        }
+        if ((0x45 < iVar2) && (iVar2 < 0x5a)) {
+          FUN_15624((WORD)cVar3,(WORD)cVar4,10,2,10,10,1);
+        }
+        if ((0x59 < iVar2) && (iVar2 < 0x6f)) {
+          FUN_15624((WORD)cVar3,(WORD)cVar4,0xf,5,0xf,10,1);
+        }
+      }
+    }
+  }
+  return;
+}
+
+/*
  * FUN_15624   [$15624, original module m14846]
  * called from: FUN_15468
  */
@@ -287,6 +382,21 @@ void FUN_15624(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
     *(BYTE *)(DAT_75e2a + 9 + (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) =
          (BYTE)sVar2 + '1';
   }
+  return;
+}
+
+/*
+ * FUN_15792   [$15792, original module m14846]
+ * called from: FUN_157c4
+ */
+void FUN_15792(void)
+
+{
+  FUN_553be((UBYTE *)(DAT_75e2a + 9),0x4e2,0x45);
+  DAT_75f2a = *(UBYTE *)(DAT_757ac + 0x1a2);
+  FUN_15128();
+  FUN_152ce();
+  FUN_15468();
   return;
 }
 

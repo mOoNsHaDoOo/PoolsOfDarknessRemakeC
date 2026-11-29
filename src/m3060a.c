@@ -6,6 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile WORD DAT_76ea4;
+extern __far BYTE LAB_308c4[];
 extern __far BYTE LAB_30912[];
 
 /*
@@ -110,6 +111,33 @@ L_30832:
     }
   }
   goto L_307f2;
+}
+
+/*
+ * FUN_3084e   [$3084e, original module m3060a]
+ * called from: FUN_2f7ec, FUN_308c6, FUN_30918
+ */
+void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
+
+{
+    LONG frame_[9];   /* original stack frame: local_14=-$14, auStack_10=-$10 */
+  WORD p4_00;
+
+  
+  (*(UBYTE * *)((UBYTE *)frame_ + 0)) = (UBYTE *)0x0;
+  FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),p1);
+  FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_308c4);
+  if ((BYTE)p4 == '\0') {
+    p4_00 = 0;
+  }
+  else {
+    p4_00 = 0xf;
+  }
+  FUN_2c16e(((UBYTE *)((UBYTE *)frame_ + 4)),p2 & 0xff,3,p4_00,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  FUN_2c4f8(0,0,1,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  FUN_2c76c((WORD)(BYTE)p3,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  FUN_2bff6((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  return;
 }
 
 /*

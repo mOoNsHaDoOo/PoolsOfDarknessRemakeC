@@ -8,9 +8,72 @@
 extern UBYTE * volatile CurrentPlayer;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
+extern volatile BYTE DAT_75b12;
+extern UBYTE * volatile DAT_76c4c;
 extern __far BYTE LAB_3e734[];
 extern __far BYTE LAB_3e74b[];
 extern __far BYTE LAB_3e75c[];
+
+/*
+ * FUN_3e4d4   [$3e4d4, original module m3e44c]
+ * called from: FUN_3e5d0
+ */
+void FUN_3e4d4(void)
+
+{
+    LONG frame_[9];   /* original stack frame: local_11=-$11, local_10=-$10, local_e=-$e, local_9=-$9, local_8=-$8 */
+  UBYTE bVar1;
+  WORD sVar2;
+  UBYTE *puVar3;
+
+  
+  (*(UBYTE * *)((UBYTE *)frame_ + 12)) = (UBYTE *)0x0;
+  (*(UBYTE * *)((UBYTE *)frame_ + 6)) = DAT_76c4c;
+  (*(UWORD *)((UBYTE *)frame_ + 4)) = 0;
+  FUN_4df80();
+  DAT_757b0 = 1;
+  do {
+    FUN_3e44c(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 12)),(LONG)&(*(UBYTE * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
+    if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
+      bVar1 = false;
+      FUN_3f3a0((*(UBYTE * *)((UBYTE *)frame_ + 12)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      puVar3 = DAT_76c4c;
+      if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
+        if (DAT_75b12 == '\n') {
+          if ((*(UBYTE * *)((UBYTE *)frame_ + 12))[0x2e] == 'I') {
+            sVar2 = FUN_4da58();
+            FUN_4da50(sVar2 - ((UBYTE)(*(UBYTE * *)((UBYTE *)frame_ + 12))[0x3a] + 1));
+          }
+          else {
+            sVar2 = FUN_4da58();
+            FUN_4da50(sVar2 + -1);
+          }
+        }
+        if (puVar3 == (*(UBYTE * *)((UBYTE *)frame_ + 12))) {
+          DAT_76c4c = *(UBYTE **)((*(UBYTE * *)((UBYTE *)frame_ + 12)) + 0x2a);
+        }
+        else {
+          for (; *(UBYTE **)(puVar3 + 0x2a) != (*(UBYTE * *)((UBYTE *)frame_ + 12)); puVar3 = *(UBYTE **)(puVar3 + 0x2a))
+          {
+          }
+          *(ULONG *)(puVar3 + 0x2a) = *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 12)) + 0x2a);
+        }
+        *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 12)) + 0x2a) = 0;
+        if ((*(UBYTE * *)((UBYTE *)frame_ + 12)) != (UBYTE *)0x0) {
+          FUN_48a04((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 12)));
+        }
+        if (DAT_76c4c == (UBYTE *)0x0) {
+          bVar1 = true;
+        }
+      }
+    }
+    else {
+      bVar1 = true;
+    }
+  } while (!bVar1);
+  FUN_2ac02();
+  return;
+}
 
 /*
  * FUN_3e5d0   [$3e5d0, original module m3e44c]

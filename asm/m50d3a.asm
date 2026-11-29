@@ -40,7 +40,7 @@ _FUN_50d3a:
 	sub.l	_DAT_77e20(a4),d0
 	move.l	d0,-(sp)
 	move.l	_DAT_77e20(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	lea	12(sp),sp
 	rts
 

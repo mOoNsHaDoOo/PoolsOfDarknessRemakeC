@@ -5,15 +5,15 @@
 	include	"pod.i"
 
 	xdef	_FUN_419a4
-	xdef	_FUN_41b8a
+	xdef	_LAB_41ba6
 	xref	_FUN_41aaa
+	xref	_FUN_41b8a
 	xref	_FUN_45e88
 	xref	_ALV_70126
 	xref	_ALV_7012c
 	xref	_ALV_70282
 	xref	_ALV_7048c
 	xref	_ALV_7072c
-	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757ee
 	xref	_DAT_758e2
@@ -132,21 +132,7 @@ _LAB_41aa8:
 
 ; _FUN_41aaa [$41aaa-$41b8a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_41b8a   [$41b8a]
-; called from: _FUN_44d32
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_41b8a:
-	pea	_LAB_41ba6(pc)
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	95(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#$2a,-(sp)
-	jsr	_FUN_41aaa
-	addq.w	#8,sp
-	rts
+; _FUN_41b8a [$41b8a-$41ba6] is implemented in C (src/)
 _LAB_41ba6:
 	dc.b	'is Hasted',0
 

@@ -88,6 +88,21 @@ public class PodApply extends GhidraScript {
                 }
                 break;
             }
+            case "JTAB": {
+                // switch table recovered by tools/disasm.py
+                Address j = A(f[1]);
+                Function fn = getFunctionContaining(j);
+                if (fn == null) break;
+                ArrayList<Address> tg = new ArrayList<>();
+                for (int i = 2; i < f.length; i++) {
+                    Address t = A(f[i]);
+                    tg.add(t);
+                    rm.addMemoryReference(j, t, RefType.COMPUTED_JUMP, SourceType.USER_DEFINED, 0);
+                    disassemble(t);
+                }
+                new ghidra.program.model.pcode.JumpTable(j, tg, true).writeOverride(fn);
+                break;
+            }
             case "CALL": case "LIBCALL": {
                 Address from = A(f[1]), to = A(f[2]);
                 for (Reference r : rm.getReferencesFrom(from)) rm.delete(r);

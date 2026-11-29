@@ -18,6 +18,9 @@ extern volatile UBYTE DAT_7147c;
 extern volatile UBYTE DAT_7189e;
 extern volatile UBYTE DAT_71de0;
 extern volatile UBYTE DAT_71e7a;
+extern volatile UBYTE DAT_71eac;
+extern volatile UBYTE DAT_71f3c;
+extern volatile UBYTE DAT_71f6c;
 extern volatile UBYTE DAT_721a8;
 extern volatile UBYTE DAT_72727;
 extern volatile BYTE DAT_757a2;
@@ -393,6 +396,46 @@ void FUN_4c584(UBYTE *p1)
         }
       }
     }
+  }
+  return;
+}
+
+/*
+ * FUN_4c7b6   [$4c7b6, original module m4be16]
+ * called from: FUN_1ef0e, FUN_4c210, FUN_4ca76
+ */
+void FUN_4c7b6(UBYTE *p1)
+
+{
+  UBYTE bVar2;
+  WORD sVar1;
+  UWORD uVar3;
+  UBYTE bVar4;
+  
+  bVar2 = FUN_4d01e(p1,6);
+  if (0x12 < bVar2) {
+    bVar2 = 0x12;
+  }
+  uVar3 = 1;
+  while (bVar4 = (UBYTE)uVar3, bVar4 < 9) {
+    sVar1 = FUN_5601a((WORD)(BYTE)(&DAT_71f3c)
+                                 [(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(BYTE)p1[0x58] * 8]);
+    if ((BYTE)(&DAT_71f3c)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(BYTE)p1[0x58] * 8] < '\0' &&
+        (WORD)(UWORD)(UBYTE)(&DAT_71eac)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(bVar2 - 1) * 8] <
+        sVar1) {
+      p1[(LONG)(WORD)uVar3 + 0x8a] = 0;
+    }
+    else {
+      p1[(LONG)(WORD)uVar3 + 0x8a] =
+           (&DAT_71f3c)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(BYTE)p1[0x58] * 8] +
+           (&DAT_71eac)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(bVar2 - 1) * 8];
+      if (bVar4 < 6) {
+        p1[(LONG)(WORD)uVar3 + 0x8a] =
+             p1[(LONG)(WORD)uVar3 + 0x8a] +
+             (&DAT_71f6c)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)((UBYTE)p1[0x77] - 9) * 5];
+      }
+    }
+    uVar3 = (UWORD)(UBYTE)(bVar4 + 1);
   }
   return;
 }

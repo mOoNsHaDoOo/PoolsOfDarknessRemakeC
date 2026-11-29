@@ -8,19 +8,6 @@
 extern volatile UBYTE DAT_73e56;
 extern volatile UBYTE DAT_7570a;
 extern volatile BYTE DAT_7570e;
-extern UBYTE * volatile DAT_77f86;
-
-/*
- * FUN_571ca   [$571ca, original module m5709c]
- * called from: FUN_3fa6c, FUN_571da
- */
-void FUN_571ca(void)
-
-{
-  FUN_5726e();
-  FUN_5aece(DAT_77f86);
-  return;
-}
 
 /*
  * FUN_5726c   [$5726c, original module m5709c]

@@ -4,106 +4,26 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51f66
-	xdef	_FUN_51fa0
+	xdef	_LAB_51fa0
 	xdef	_LAB_520b2
 	xdef	_FUN_520b6
-	xref	_FUN_4fe22
-	xref	_FUN_51a2a
-	xref	_FUN_51b80
-	xref	_FUN_51c3a
+	xref	_FUN_51f66
+	xref	_FUN_51fa4
 	xref	_FUN_52024
 	xref	_FUN_52066
-	xref	_FUN_521e6
-	xref	_FUN_552e2
 	xref	_FUN_55e9c
 	xref	_ALV_7088e
-	xref	_ALV_70948
-	xref	_ALV_70a20
 	xref	_ALV_70a38
 	xref	_ALV_70a98
-	xref	_ALV_70aaa
-	xref	_ALV_70be8
 	xref	_DAT_7558c
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_51f66 (unreferenced)   [$51f66]
-; stack parameters: 4(sp) byte, 6(sp) long, 10(sp) word
-;----------------------------------------------------------------------
-_FUN_51f66:
-	link.w	a5,#$ffb0
-	move.l	10(a5),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	clr.w	-(sp)
-	pea	_FUN_51fa0(pc)
-	pea	-79(a5)
-	jsr	_ALV_70aaa(a4)                     ; far call -> _FUN_56768
-	move.w	14(a5),-(sp)
-	pea	-79(a5)
-	move.b	9(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_51a2a
-	lea	26(sp),sp
-	unlk	a5
-	rts
+; _FUN_51f66 [$51f66-$51fa0] is implemented in C (src/)
+_LAB_51fa0:
+	dc.b	$42,$54,$58,$00
 
-;----------------------------------------------------------------------
-; _FUN_51fa0 (unreferenced)   [$51fa0]
-; called from: _FUN_51f66
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr
-;----------------------------------------------------------------------
-_FUN_51fa0:
-	clr.w	(a4)
-	addq.b	#4,d0
-	movem.l	d2-d3/a2-a3,-(sp)
-	move.w	22(sp),d3
-	movea.l	24(sp),a3
-	move.w	20(sp),-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
-	movea.l	d0,a2
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_51c3a
-	move.w	d0,d2
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_51b80
-	movea.l	d0,a2
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.b	(a3),d0
-	ext.w	d0
-	btst	#7,d0
-	lea	24(sp),sp
-	beq.w	_LAB_5201a
-	move.b	(a3),d0
-	ext.w	d0
-	andi.w	#$7f,d0
-	asl.w	#8,d0
-	move.b	1(a3),d1
-	ext.w	d1
-	andi.w	#$ff,d1
-	move.w	d0,d2
-	or.w	d1,d2
-	jsr	_FUN_521e6
-	jsr	_FUN_4fe22
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	lea	2(a2),a0
-	move.l	a0,-(sp)
-	jsr	_FUN_552e2
-	lea	14(sp),sp
-_LAB_5201a:
-	clr.b	0(a3,d2.w)
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
+; _FUN_51fa4 [$51fa4-$52024] is implemented in C (src/)
 
 ; _FUN_52024 [$52024-$52066] is implemented in C (src/)
 

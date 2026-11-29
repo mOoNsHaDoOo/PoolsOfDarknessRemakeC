@@ -9,7 +9,6 @@
 	xdef	_FUN_1d06e
 	xdef	_FUN_1d150
 	xdef	_FUN_1d1b6
-	xdef	_FUN_1d232
 	xdef	_FUN_1d248
 	xref	_FUN_1c7f4
 	xref	_FUN_1cef8
@@ -18,9 +17,9 @@
 	xref	_FUN_1cf76
 	xref	_FUN_1cf7e
 	xref	_FUN_1d21c
+	xref	_FUN_1d232
 	xref	_ALV_7032a
 	xref	_ALV_7036c
-	xref	_ALV_7040e
 	xref	_ALV_70426
 	xref	_ALV_705d0
 	xref	_ALV_707da
@@ -46,9 +45,7 @@
 	xref	_DAT_7499e
 	xref	_DAT_749ae
 	xref	_DAT_749b0
-	xref	_DAT_749b2
 	xref	_CurrentPlayer
-	xref	_DAT_76e7c
 	xref	_DAT_76e84
 	xref	_DAT_76e85
 	xref	_DAT_76e86
@@ -321,17 +318,7 @@ _LAB_1d1f6:
 
 ; _FUN_1d21c [$1d21c-$1d232] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_1d232   [$1d232]
-; called from: _FUN_1d5a8
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_1d232:
-	jsr	_ALV_7040e(a4)                     ; far call -> _FUN_34060
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	188(a0),_DAT_76e7c(a4)
-	move.b	#2,_DAT_749b2(a4)
-	rts
+; _FUN_1d232 [$1d232-$1d248] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1d248   [$1d248]

@@ -4,15 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5271e
 	xdef	_FUN_5277e
 	xref	_FUN_515ea
 	xref	_FUN_525da
 	xref	_FUN_52658
 	xref	_FUN_526c6
+	xref	_FUN_5271e
 	xref	_ALV_7088e
-	xref	_ALV_7092a
-	xref	_ALV_70930
 	xref	_ALV_70948
 	xref	_ALV_7095a
 	xref	_ALV_70a20
@@ -25,36 +23,7 @@
 
 ; _FUN_526c6 [$526c6-$5271e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5271e   [$5271e]
-; called from: $70980, _FUN_2c020, _FUN_2c384
-; stack parameters: 4(sp) long, 8(sp) word, 10(sp) long
-;----------------------------------------------------------------------
-_FUN_5271e:
-	link.w	a5,#$ffec
-	move.w	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7092a(a4)                     ; far call -> _FUN_50d58
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_5277a
-	move.l	#$474c4942,-16(a5)
-	move.l	#$14,-20(a5)
-	move.l	#$14,-12(a5)
-	clr.w	-8(a5)
-	clr.b	-6(a5)
-	clr.b	-5(a5)
-	move.l	14(a5),-4(a5)
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	jsr	_ALV_70930(a4)                     ; far call -> _FUN_50f04
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	jsr	_ALV_70930(a4)                     ; far call -> _FUN_50f04
-	lea	12(sp),sp
-_LAB_5277a:
-	unlk	a5
-	rts
+; _FUN_5271e [$5271e-$5277e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5277e   [$5277e]

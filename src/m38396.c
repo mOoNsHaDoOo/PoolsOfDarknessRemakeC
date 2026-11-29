@@ -11,6 +11,8 @@ extern volatile WORD DAT_74f2e;
 extern volatile ULONG DAT_74f30;
 extern volatile UBYTE DAT_74f34;
 extern volatile UBYTE DAT_74f85;
+extern volatile WORD DAT_74f86;
+extern volatile WORD DAT_74f88;
 extern volatile WORD DAT_74f8e;
 extern UBYTE * volatile DAT_757c2;
 extern volatile UBYTE DAT_757c6;
@@ -256,6 +258,22 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
   if (((BYTE)p5 != '\0') && (FUN_587c6(7), **(BYTE **)p2 != '\0')) {
     FUN_385d0(iVar1,p1,p2);
   }
+  return;
+}
+
+/*
+ * FUN_38796   [$38796, original module m38396]
+ * called from: FUN_394a8
+ */
+void FUN_38796(WORD p1,WORD p2,WORD p3)
+
+{
+    LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
+
+  
+  FUN_5a3a4(0x1f44,0x1f44,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
+  DAT_74f88 = (*(WORD *)((UBYTE *)frame_ + 2)) / 0xc;
+  DAT_74f86 = (*(WORD *)((UBYTE *)frame_ + 0)) / 0xc;
   return;
 }
 

@@ -12,6 +12,8 @@ extern volatile LONG DAT_757ac;
 extern volatile UWORD DAT_757ba;
 extern volatile WORD DAT_757bc;
 extern volatile UBYTE DAT_75b81;
+extern __far BYTE LAB_12bc2[];
+extern __far BYTE LAB_12bc6[];
 extern ULONG * volatile PartyList;
 extern volatile UBYTE RestTimeField;
 
@@ -79,6 +81,22 @@ void FUN_129c0(void)
     if (99 < DAT_757ba) {
       DAT_757ba = 99;
     }
+  }
+  return;
+}
+
+/*
+ * FUN_12b80   [$12b80, original module m12792]
+ * called from: FUN_12bca, FUN_2ad2e
+ */
+void FUN_12b80(WORD p1,UBYTE *p2)
+
+{
+  if ((UBYTE)p1 < 10) {
+    FUN_55c14((LONG)p2,(LONG)LAB_12bc2,p1 & 0xff);
+  }
+  else {
+    FUN_55c14((LONG)p2,(LONG)LAB_12bc6,p1 & 0xff);
   }
   return;
 }

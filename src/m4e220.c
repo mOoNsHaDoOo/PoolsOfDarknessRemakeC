@@ -52,6 +52,28 @@ BYTE FUN_4e29c(void)
 }
 
 /*
+ * FUN_4e2be   [$4e2be, original module m4e220]
+ * called from: FUN_307cc, FUN_489d2, FUN_4e2f2, FUN_4e340, FUN_4e5b8, FUN_4ed8a, FUN_4fa6e
+ */
+void FUN_4e2be(void)
+
+{
+    LONG frame_[6];   /* original stack frame: auStack_8=-$8, auStack_6=-$6 */
+  BYTE cVar2;
+  WORD sVar1;
+
+  
+  while (cVar2 = FUN_56efa(), cVar2 != '\0') {
+    FUN_56f02();
+  }
+  do {
+    sVar1 = FUN_56eb6(7,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
+  } while (sVar1 != 0);
+  FUN_56f08();
+  return;
+}
+
+/*
  * FUN_4e2f2   [$4e2f2, original module m4e220]
  * called from: FUN_2d49e, FUN_4ed36, FUN_4f84c
  */

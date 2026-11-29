@@ -5,18 +5,16 @@
 	include	"pod.i"
 
 	xdef	_FUN_2ef8a
-	xdef	_FUN_2f0d6
 	xdef	_FUN_2f1d0
 	xref	_FUN_2ed08
 	xref	_FUN_2ed12
 	xref	_FUN_2edae
 	xref	_FUN_2eef8
+	xref	_FUN_2f0d6
 	xref	_FUN_2f156
 	xref	_FUN_2f1c0
 	xref	_ALV_70066
 	xref	_ALV_7006c
-	xref	_ALV_700cc
-	xref	_ALV_700d2
 	xref	_ALV_700de
 	xref	_ALV_700f0
 	xref	_ALV_70114
@@ -169,60 +167,7 @@ _LAB_2f0c8:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2f0d6   [$2f0d6]
-; called from: _FUN_2fdfa
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_2f0d6:
-	movem.l	d2-d5/a2,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,d4
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,d5
-	moveq	#0,d0
-	move.b	d5,d0
-	moveq	#$64,d3
-	sub.w	d0,d3
-	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,d2
-	tst.b	d4
-	addq.w	#8,sp
-	bne.w	_LAB_2f12c
-	move.l	_CurrentPlayer(a4),-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_700cc(a4)                     ; far call -> _FUN_215bc
-	move.l	_CurrentPlayer(a4),-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_700d2(a4)                     ; far call -> _FUN_21616
-	lea	12(sp),sp
-	bra.w	_LAB_2f150
-_LAB_2f12c:
-	movea.l	_PartyList(a4),a2
-_LAB_2f130:
-	move.l	a2,d0
-	beq.w	_LAB_2f150
-	move.l	a2,-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_700cc(a4)                     ; far call -> _FUN_215bc
-	move.l	a2,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_700d2(a4)                     ; far call -> _FUN_21616
-	movea.l	(a2),a2
-	lea	12(sp),sp
-	bra.w	_LAB_2f130
-_LAB_2f150:
-	movem.l	(sp)+,d2-d5/a2
-	rts
+; _FUN_2f0d6 [$2f0d6-$2f156] is implemented in C (src/)
 
 ; _FUN_2f156 [$2f156-$2f1c0] is implemented in C (src/)
 

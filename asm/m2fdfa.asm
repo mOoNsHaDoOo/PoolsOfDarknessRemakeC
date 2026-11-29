@@ -10,7 +10,6 @@
 	xdef	_FUN_301e4
 	xdef	_LAB_3046e
 	xdef	_FUN_30470
-	xdef	_FUN_304a8
 	xdef	_FUN_30548
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
@@ -63,6 +62,7 @@
 	xref	_FUN_2fc4a
 	xref	_FUN_30118
 	xref	_FUN_30436
+	xref	_FUN_304a8
 	xref	_FUN_3060a
 	xref	_FUN_3062a
 	xref	_FUN_30680
@@ -72,8 +72,6 @@
 	xref	_ALV_7006c
 	xref	_ALV_70072
 	xref	_ALV_70078
-	xref	_ALV_70090
-	xref	_ALV_70096
 	xref	_ALV_700a8
 	xref	_ALV_701c2
 	xref	_ALV_701ec
@@ -91,7 +89,6 @@
 	xref	_ALV_706c0
 	xref	_ALV_706c6
 	xref	_ALV_706cc
-	xref	_ALV_70ac2
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
 	xref	_ALV_70be8
@@ -116,10 +113,6 @@
 	xref	_DAT_76ea2
 	xref	_DAT_76ea4
 	xref	_DAT_76ea6
-	xref	_DAT_76eab
-	xref	_DAT_76eed
-	xref	_DAT_76f2e
-	xref	_DAT_76f96
 	xref	_DAT_772b6
 	xref	_DAT_772c0
 	xref	_DAT_772c1
@@ -283,7 +276,7 @@ _LAB_2ff66:
 	jsr	_FUN_2f5e6
 	bra.w	_LAB_3005e
 _LAB_2ff6e:
-	jsr	_FUN_304a8(pc)
+	jsr	_FUN_304a8
 	bra.w	_LAB_3005e
 _LAB_2ff76:
 	jsr	_FUN_2fa9a
@@ -697,75 +690,7 @@ _LAB_304a2:
 	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_304a8   [$304a8]
-; called from: _FUN_2fdfa
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_304a8:
-	link.w	a5,#$ffd6
-	movem.l	d2-d4/a2,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
-	pea	_DAT_76f96(a4)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	moveq	#0,d0
-	move.b	_DAT_76f2e(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eed(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
-	move.w	d0,d4
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d2
-	moveq	#0,d3
-	lea	14(sp),sp
-_LAB_304e6:
-	move.l	a2,d0
-	beq.w	_LAB_30516
-	tst.b	d2
-	bne.w	_LAB_30516
-	pea	-41(a5)
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_30510
-	move.b	147(a2),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_30510
-	moveq	#1,d2
-	bra.w	_LAB_30514
-_LAB_30510:
-	movea.l	(a2),a2
-	addq.b	#1,d3
-_LAB_30514:
-	bra.w	_LAB_304e6
-_LAB_30516:
-	tst.b	d2
-	bne.w	_LAB_30520
-	move.b	#$ff,d3
-	bra.w	_LAB_3052a
-_LAB_30520:
-	tst.b	388(a2)
-	bne.w	_LAB_3052a
-	ori.b	#$80,d3
-_LAB_3052a:
-	moveq	#0,d0
-	move.b	_DAT_76eab(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.w	d4,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
-	addq.w	#6,sp
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _FUN_304a8 [$304a8-$30548] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_30548   [$30548]

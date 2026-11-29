@@ -5,7 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile DAT_72050;
+extern volatile WORD DAT_76ad0;
+extern volatile UWORD DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern __far BYTE LAB_25919[];
 
 /*
  * FUN_2584c   [$2584c, original module m2584c]
@@ -16,6 +20,41 @@ void FUN_2584c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 {
   if ((BYTE)p5 == '\0') {
     DAT_77902 = DAT_77902 + '\x01';
+  }
+  return;
+}
+
+/*
+ * FUN_2585a   [$2585a, original module m2584c]
+ * called from: FUN_26a40
+ */
+void FUN_2585a(UBYTE *p1)
+
+{
+  UBYTE *p2;
+  ULONG uVar1;
+  
+  if (((DAT_76ad2 & 1) == 0) || ((DAT_76ad2 & 8) == 0)) {
+    if ((DAT_76ad2 & 4) == 0) {
+      FUN_23fae(0);
+    }
+    else {
+      FUN_22fac(p1,0x2a,3,0xff,0);
+      uVar1 = 0xa0001;
+      p2 = (UBYTE *)FUN_3d578((LONG)LAB_25919,(WORD)((ULONG)DAT_72050 >> 0x10));
+      FUN_29bce(p1,p2,(WORD)((ULONG)uVar1 >> 0x10),(WORD)uVar1);
+      FUN_23fae(0);
+    }
+  }
+  else {
+    FUN_29bce(p1,"Is Healed.",10,1);
+    if ((UWORD)(UBYTE)p1[0x81] < DAT_76ad0 + (UWORD)(UBYTE)p1[0x191]) {
+      p1[0x191] = p1[0x81];
+    }
+    else {
+      p1[0x191] = (BYTE)(DAT_76ad0 + (UWORD)(UBYTE)p1[0x191]);
+    }
+    FUN_23fae(0);
   }
   return;
 }

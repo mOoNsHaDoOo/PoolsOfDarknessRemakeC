@@ -5,10 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG CurrentPlayer;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
+extern __far BYTE LAB_41ba6[];
 
 /*
  * FUN_41aaa   [$41aaa, original module m419a4]
@@ -41,5 +43,16 @@ void FUN_41aaa(WORD p1,WORD p2,LONG p3)
       FUN_22176(0x12,&DAT_757ee + uVar3 * 4);
     }
   }
+  return;
+}
+
+/*
+ * FUN_41b8a   [$41b8a, original module m419a4]
+ * called from: FUN_44d32
+ */
+void FUN_41b8a(void)
+
+{
+  FUN_41aaa(0x2a,(WORD)*(BYTE *)(CurrentPlayer + 0x5f),(LONG)LAB_41ba6);
   return;
 }

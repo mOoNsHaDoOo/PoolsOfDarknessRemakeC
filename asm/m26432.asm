@@ -4,35 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_26432
-	xref	_ALV_70222
-	xref	_ALV_705d0
-	xref	_DAT_7216c
-	xref	_DAT_73282
+	xdef	_LAB_26464
+	xref	_FUN_26432
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_26432   [$26432]
-; called from: _FUN_26a40
-; stack parameters: 4(sp) long, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_FUN_26432:
-	tst.b	13(sp)
-	bne.w	_LAB_26462
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	move.l	_DAT_7216c(a4),-(sp)
-	move.l	_DAT_73282(a4),-(sp)
-	pea	_LAB_26464(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	move.l	12(sp),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
-	lea	12(sp),sp
-_LAB_26462:
-	rts
+; _FUN_26432 [$26432-$26464] is implemented in C (src/)
 _LAB_26464:
 	dc.b	'%s%s',0
 	dc.b	$00

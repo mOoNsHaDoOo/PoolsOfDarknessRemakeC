@@ -6,8 +6,8 @@
 
 	xdef	_FUN_54cd2
 	xref	_FUN_54bae
-	xref	_FUN_5ae90
-	xref	_FUN_5aea8
+	xref	_AddTask
+	xref	_AllocMem
 	xref	_DAT_755da
 	xref	_DAT_755db
 	xref	_DAT_755e0
@@ -23,11 +23,11 @@
 _FUN_54cd2:
 	pea	($10003).l
 	pea	($300).w
-	jsr	_FUN_5aea8
+	jsr	_AllocMem
 	move.l	d0,_DAT_755e0(a4)
 	pea	($10003).l
 	pea	($5c).w
-	jsr	_FUN_5aea8
+	jsr	_AllocMem
 	move.l	d0,_DAT_755e4(a4)
 	movea.l	_DAT_755e4(a4),a0
 	move.l	_DAT_755e0(a4),58(a0)
@@ -49,7 +49,7 @@ _FUN_54cd2:
 	clr.l	-(sp)
 	pea	_FUN_54bae
 	move.l	_DAT_755e4(a4),-(sp)
-	jsr	_FUN_5ae90
+	jsr	_AddTask
 	lea	28(sp),sp
 	rts
 _LAB_54d60:

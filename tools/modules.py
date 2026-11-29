@@ -303,7 +303,7 @@ def main():
         cnt = 0
         for x in labs:
             cnt += 1
-            if cnt >= MAXL and x not in p.insn and p.owner.get(x) is None and x != s0:
+            if cnt >= MAXL and x % 2 == 0 and x not in p.insn and p.owner.get(x) is None and x != s0:
                 ext.append(x)
                 cnt = 0
     starts = sorted(set(ext)) + [p.cend]

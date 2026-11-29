@@ -16,7 +16,7 @@ extern volatile LONG DAT_75702;
 void FUN_56aee(void)
 
 {
-  FUN_5ad56(DAT_75702);
+  Close(DAT_75702);
   FUN_52fe0();
   return;
 }
@@ -43,9 +43,9 @@ LONG FUN_56c70(void)
     lVar1 = 0;
   }
   else {
-    lVar1 = FUN_5ad8c(DAT_73e52,DAT_755f4);
+    lVar1 = ExNext(DAT_73e52,DAT_755f4);
     if (lVar1 == 0) {
-      FUN_5ae54(DAT_73e52);
+      UnLock(DAT_73e52);
       DAT_73e52 = 0;
       lVar1 = 0;
     }

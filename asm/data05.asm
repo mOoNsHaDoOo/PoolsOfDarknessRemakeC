@@ -14,7 +14,6 @@
 	xdef	_ALV_70732
 	xdef	_ALV_70738
 	xdef	_ALV_7073e
-	xdef	_ALV_70744
 	xdef	_ALV_7074a
 	xdef	_ALV_70750
 	xdef	_ALV_70756
@@ -26,12 +25,8 @@
 	xdef	_ALV_7078c
 	xdef	_ALV_70792
 	xdef	_ALV_70798
-	xdef	_ALV_707a4
-	xdef	_ALV_707aa
 	xdef	_ALV_707b6
 	xdef	_ALV_707bc
-	xdef	_ALV_707c2
-	xdef	_ALV_707c8
 	xdef	_ALV_707ce
 	xdef	_ALV_707d4
 	xdef	_ALV_707da
@@ -48,14 +43,12 @@
 	xdef	_ALV_70828
 	xdef	_ALV_7082e
 	xdef	_ALV_70834
-	xdef	_ALV_7083a
 	xdef	_ALV_70846
 	xdef	_ALV_7084c
 	xdef	_ALV_70852
 	xdef	_ALV_70858
 	xdef	_ALV_7085e
 	xdef	_ALV_70864
-	xdef	_ALV_7086a
 	xref	_FUN_48cbc
 	xref	_FUN_48daa
 	xref	_FUN_48eda

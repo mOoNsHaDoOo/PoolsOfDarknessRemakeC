@@ -4,96 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_12e80
-	xref	_FUN_12bca
-	xref	_ALV_7066c
-	xref	_SpellTable
-	xref	_DAT_75b11
+	xdef	_LAB_12f48
+	xref	_FUN_12e80
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_12e80   [$12e80]
-; called from: _FUN_131a2, _FUN_13234
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_FUN_12e80:
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	24(sp),a2
-	movea.l	28(sp),a3
-	tst.b	_DAT_75b11(a4)
-	beq.w	_LAB_12e9e
-	moveq	#0,d4
-	moveq	#0,d0
-	move.b	d4,d0
-_LAB_12e98:
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
-_LAB_12e9e:
-	moveq	#0,d3
-	moveq	#0,d2
-	tst.b	388(a2)
-	beq.w	_LAB_12f3e
-_LAB_12eaa:
-	cmpi.b	#$8c,d2
-	bhi.w	_LAB_12f3e
-	tst.b	d3
-	bne.w	_LAB_12f3e
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	a2,a0
-	adda.w	#$cc,a0
-	move.b	0(a0,d0.w),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_12f38
-	tst.b	(a3)
-	beq.w	_LAB_12ef6
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	a2,a0
-	adda.w	#$cc,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	andi.w	#$7f,d1
-	ext.l	d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a0
-	moveq	#0,d0
-	move.b	1(a0,d1.l),d0
-	move.b	d0,d3
-	bra.w	_LAB_12f38
-_LAB_12ef6:
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	d0,a0
-	adda.l	a2,a0
-	adda.l	#$cc,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subi.w	#$80,d0
-	move.b	d0,(a0)
-	clr.w	-(sp)
-	jsr	_FUN_12bca
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	a2,a0
-	adda.w	#$cc,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	d1,-(sp)
-	pea	_LAB_12f48(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_7066c(a4)                     ; far call -> _FUN_44742
-	move.b	#1,(a3)
-	lea	12(sp),sp
-_LAB_12f38:
-	addq.b	#1,d2
-	bra.w	_LAB_12eaa
-_LAB_12f3e:
-	move.b	d3,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	bra.w	_LAB_12e98
+; _FUN_12e80 [$12e80-$12f48] is implemented in C (src/)
 _LAB_12f48:
 	dc.b	'has memorized',0
 

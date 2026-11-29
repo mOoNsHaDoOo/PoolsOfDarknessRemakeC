@@ -7,7 +7,6 @@
 	xdef	_FUN_385d0
 	xdef	_LAB_38790
 	xdef	_LAB_38792
-	xdef	_FUN_38796
 	xdef	_FUN_387da
 	xdef	_FUN_388ac
 	xdef	_FUN_3896e
@@ -24,6 +23,7 @@
 	xref	_FUN_384e2
 	xref	_FUN_3854a
 	xref	_FUN_386a4
+	xref	_FUN_38796
 	xref	_FUN_38a7c
 	xref	_FUN_38a84
 	xref	_FUN_38b72
@@ -45,8 +45,6 @@
 	xref	_DAT_74f2a
 	xref	_DAT_74f2c
 	xref	_DAT_74f85
-	xref	_DAT_74f86
-	xref	_DAT_74f88
 	xref	_DAT_74f8e
 	xref	_PartyList
 	xref	_CurrentPlayer
@@ -168,31 +166,7 @@ _LAB_38790:
 _LAB_38792:
 	dc.b	$25,$73,$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_38796   [$38796]
-; called from: _FUN_394a8
-; stack parameters: 4(sp) word (unused), 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_FUN_38796:
-	link.w	a5,#$fffc
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	12(a5),-(sp)
-	move.w	10(a5),-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f44,-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d0
-	ext.l	d0
-	divs.w	#$c,d0
-	move.w	d0,_DAT_74f88(a4)
-	move.w	-4(a5),d0
-	ext.l	d0
-	divs.w	#$c,d0
-	move.w	d0,_DAT_74f86(a4)
-	lea	16(sp),sp
-	unlk	a5
-	rts
+; _FUN_38796 [$38796-$387da] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_387da   [$387da]

@@ -61,11 +61,11 @@
 _FUN_52d44:
 	clr.l	-(sp)
 	pea	_LAB_52f1a(pc)
-	jsr	_ALV_70c24(a4)                     ; far call -> _FUN_5af5a
+	jsr	_ALV_70c24(a4)                     ; far call -> _OpenLibrary
 	move.l	d0,_GfxBase(a4)
 	clr.l	-(sp)
 	pea	_LAB_52f2b(pc)
-	jsr	_ALV_70c24(a4)                     ; far call -> _FUN_5af5a
+	jsr	_ALV_70c24(a4)                     ; far call -> _OpenLibrary
 	move.l	d0,_IntuitionBase(a4)
 	tst.b	_DAT_738e2(a4)
 	lea	16(sp),sp
@@ -74,7 +74,7 @@ _FUN_52d44:
 	move.w	#5,_DAT_73944(a4)
 _LAB_52d76:
 	pea	_DAT_738ec(a4)
-	jsr	_ALV_70c60(a4)                     ; far call -> _FUN_5b0c0
+	jsr	_ALV_70c60(a4)                     ; far call -> _OpenScreen
 	move.l	d0,_DAT_77f06(a4)
 	movea.l	_DAT_77f06(a4),a0
 	move.l	192(a0),_DAT_77f0e(a4)
@@ -92,7 +92,7 @@ _LAB_52d76:
 _LAB_52dbc:
 	clr.l	-(sp)
 	move.l	_DAT_77f06(a4),-(sp)
-	jsr	_ALV_70c72(a4)                     ; far call -> _FUN_5b114
+	jsr	_ALV_70c72(a4)                     ; far call -> _ShowTitle
 	tst.b	_DAT_738e2(a4)
 	beq.w	_LAB_52dd0
 	moveq	#$20,d0
@@ -105,13 +105,13 @@ _LAB_52dd2:
 	movea.l	_DAT_77f06(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70c2a(a4)                     ; far call -> _FUN_5afdc
+	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
 	move.l	_DAT_77f06(a4),_DAT_7392a(a4)
 	pea	_DAT_7390c(a4)
-	jsr	_ALV_70c66(a4)                     ; far call -> _FUN_5b0d2
+	jsr	_ALV_70c66(a4)                     ; far call -> _OpenWindow
 	move.l	d0,_DAT_77f36(a4)
 	move.l	_DAT_77f36(a4),-(sp)
-	jsr	_ALV_70c4e(a4)                     ; far call -> _FUN_5b08a
+	jsr	_ALV_70c4e(a4)                     ; far call -> _ClearMenuStrip
 	move.w	#$14,_DAT_77f3a(a4)
 	move.b	#1,_DAT_77f3c(a4)
 	move.b	#1,_DAT_755b2(a4)
@@ -131,9 +131,9 @@ _LAB_52e2e:
 	movea.l	_DAT_77f06(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70c2a(a4)                     ; far call -> _FUN_5afdc
+	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
 	pea	_DAT_7393c(a4)
-	jsr	_ALV_70c60(a4)                     ; far call -> _FUN_5b0c0
+	jsr	_ALV_70c60(a4)                     ; far call -> _OpenScreen
 	move.l	d0,_DAT_77f0a(a4)
 	movea.l	_DAT_77f0a(a4),a0
 	move.l	192(a0),_DAT_77f22(a4)
@@ -151,7 +151,7 @@ _LAB_52e2e:
 _LAB_52e8c:
 	clr.l	-(sp)
 	move.l	_DAT_77f0a(a4),-(sp)
-	jsr	_ALV_70c72(a4)                     ; far call -> _FUN_5b114
+	jsr	_ALV_70c72(a4)                     ; far call -> _ShowTitle
 	tst.b	_DAT_738e2(a4)
 	beq.w	_LAB_52ea0
 	moveq	#$20,d0
@@ -164,13 +164,13 @@ _LAB_52ea2:
 	movea.l	_DAT_77f0a(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70c2a(a4)                     ; far call -> _FUN_5afdc
+	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
 	move.l	_DAT_77f0a(a4),_DAT_7397a(a4)
 	pea	_DAT_7395c(a4)
-	jsr	_ALV_70c66(a4)                     ; far call -> _FUN_5b0d2
+	jsr	_ALV_70c66(a4)                     ; far call -> _OpenWindow
 	move.l	d0,_DAT_77f3e(a4)
 	move.l	_DAT_77f3e(a4),-(sp)
-	jsr	_ALV_70c4e(a4)                     ; far call -> _FUN_5b08a
+	jsr	_ALV_70c4e(a4)                     ; far call -> _ClearMenuStrip
 	clr.w	-(sp)
 	jsr	_FUN_53362
 	clr.w	-(sp)
@@ -189,9 +189,9 @@ _LAB_52ef2:
 	movea.l	_DAT_77f0a(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70c2a(a4)                     ; far call -> _FUN_5afdc
+	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
 	move.l	_DAT_77f06(a4),-(sp)
-	jsr	_ALV_70c6c(a4)                     ; far call -> _FUN_5b0e4
+	jsr	_ALV_70c6c(a4)                     ; far call -> _ScreenToFront
 	clr.b	_DAT_738d8(a4)
 	lea	50(sp),sp
 	rts

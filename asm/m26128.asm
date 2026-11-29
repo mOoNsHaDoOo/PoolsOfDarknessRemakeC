@@ -4,23 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_26230
 	xref	_FUN_26128
 	xref	_FUN_26148
 	xref	_FUN_26168
 	xref	_FUN_26174
 	xref	_FUN_261cc
 	xref	_FUN_26224
+	xref	_FUN_26230
 	xref	_FUN_262f6
 	xref	_FUN_2634e
 	xref	_FUN_2637e
 	xref	_FUN_263b2
-	xref	_ALV_7048c
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_ALV_70744
-	xref	_DAT_75e2a
-	xref	_DAT_76c58
 
 	section	text,code
 
@@ -36,77 +30,7 @@
 
 ; _FUN_26224 [$26224-$26230] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_26230   [$26230]
-; called from: _FUN_26a40
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) byte
-;----------------------------------------------------------------------
-_FUN_26230:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	64(a2)
-	bne.w	_LAB_26244
-_LAB_2623e:
-	movem.l	(sp)+,a2
-	rts
-_LAB_26244:
-	tst.b	17(sp)
-	bne.w	_LAB_262dc
-	move.b	#1,389(a2)
-	move.b	147(a2),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_26264
-	cmpi.b	#$b3,147(a2)
-	bne.w	_LAB_2626c
-_LAB_26264:
-	move.b	#$b3,147(a2)
-	bra.w	_LAB_26272
-_LAB_2626c:
-	move.b	#$b2,147(a2)
-_LAB_26272:
-	movea.l	64(a2),a0
-	clr.l	12(a0)
-	move.l	a2,-(sp)
-	jsr	_ALV_70744(a4)                     ; far call -> _FUN_495e4
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	move.w	#$ff,-(sp)
-	move.w	#$ff,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
-	moveq	#0,d0
-	move.b	_DAT_76c58(a4),d0
-	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
-	movea.l	64(a2),a1
-	move.l	0(a0,d0.l),12(a1)
-	movea.l	64(a2),a0
-	movea.l	12(a0),a0
-	move.b	95(a0),d0
-	bchg	#0,d0
-	move.b	d0,95(a2)
-	lea	10(sp),sp
-	bra.w	_LAB_262f2
-_LAB_262dc:
-	cmpi.b	#$b3,147(a2)
-	bne.w	_LAB_262e8
-	clr.b	147(a2)
-_LAB_262e8:
-	movea.l	12(sp),a0
-	move.b	4(a0),95(a2)
-_LAB_262f2:
-	bra.w	_LAB_2623e
+; _FUN_26230 [$26230-$262f6] is implemented in C (src/)
 
 ; _FUN_262f6 [$262f6-$2634e] is implemented in C (src/)
 

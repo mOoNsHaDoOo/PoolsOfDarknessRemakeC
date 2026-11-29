@@ -12,7 +12,6 @@
 	xdef	_ALV_70b5e
 	xdef	_ALV_70b64
 	xdef	_ALV_70b6a
-	xdef	_ALV_70b70
 	xdef	_ALV_70b7c
 	xdef	_ALV_70b82
 	xdef	_ALV_70b88
@@ -37,6 +36,7 @@
 	xdef	_ALV_70c06
 	xdef	_ALV_70c0c
 	xdef	_ALV_70c12
+	xdef	_ALV_70c18
 	xdef	_ALV_70c1e
 	xdef	_ALV_70c24
 	xdef	_ALV_70c2a
@@ -44,6 +44,8 @@
 	xdef	_ALV_70c3c
 	xdef	_ALV_70c48
 	xdef	_ALV_70c4e
+	xdef	_ALV_70c54
+	xdef	_ALV_70c5a
 	xdef	_ALV_70c60
 	xdef	_ALV_70c66
 	xdef	_ALV_70c6c
@@ -90,27 +92,27 @@
 	xref	_FUN_5ab68
 	xref	_FUN_5ab76
 	xref	_FUN_5ab88
-	xref	_FUN_5adbc
-	xref	_FUN_5add4
-	xref	_FUN_5ae54
-	xref	_FUN_5aea8
-	xref	_FUN_5aebc
-	xref	_FUN_5aee0
-	xref	_FUN_5af16
-	xref	_FUN_5af5a
-	xref	_FUN_5afdc
-	xref	_FUN_5b002
-	xref	_FUN_5b01e
-	xref	_FUN_5b03a
-	xref	_FUN_5b050
-	xref	_FUN_5b066
-	xref	_FUN_5b08a
-	xref	_FUN_5b09c
-	xref	_FUN_5b0ae
-	xref	_FUN_5b0c0
-	xref	_FUN_5b0d2
-	xref	_FUN_5b0e4
-	xref	_FUN_5b114
+	xref	_Info
+	xref	_Lock
+	xref	_UnLock
+	xref	_AllocMem
+	xref	_AvailMem
+	xref	_CloseLibrary
+	xref	_FreeMem
+	xref	_OpenLibrary
+	xref	_LoadRGB4
+	xref	_RectFill
+	xref	_ScrollRaster
+	xref	_SetAPen
+	xref	_SetBPen
+	xref	_SetDrMd
+	xref	_ClearMenuStrip
+	xref	_CloseScreen
+	xref	_CloseWindow
+	xref	_OpenScreen
+	xref	_OpenWindow
+	xref	_ScreenToFront
+	xref	_ShowTitle
 	xref	_FUN_5bb32
 	xref	_FUN_5bc58
 	xref	_FUN_5be28
@@ -183,47 +185,47 @@ _ALV_70bee:
 _ALV_70bf4:
 	jmp	_FUN_5ab88
 _ALV_70bfa:
-	jmp	_FUN_5adbc
+	jmp	_Info
 _ALV_70c00:
-	jmp	_FUN_5add4
+	jmp	_Lock
 _ALV_70c06:
-	jmp	_FUN_5ae54
+	jmp	_UnLock
 _ALV_70c0c:
-	jmp	_FUN_5aea8
+	jmp	_AllocMem
 _ALV_70c12:
-	jmp	_FUN_5aebc
+	jmp	_AvailMem
 _ALV_70c18:
-	jmp	_FUN_5aee0
+	jmp	_CloseLibrary
 _ALV_70c1e:
-	jmp	_FUN_5af16
+	jmp	_FreeMem
 _ALV_70c24:
-	jmp	_FUN_5af5a
+	jmp	_OpenLibrary
 _ALV_70c2a:
-	jmp	_FUN_5afdc
+	jmp	_LoadRGB4
 _ALV_70c30:
-	jmp	_FUN_5b002
+	jmp	_RectFill
 _ALV_70c36:
-	jmp	_FUN_5b01e
+	jmp	_ScrollRaster
 _ALV_70c3c:
-	jmp	_FUN_5b03a
+	jmp	_SetAPen
 _ALV_70c42:
-	jmp	_FUN_5b050
+	jmp	_SetBPen
 _ALV_70c48:
-	jmp	_FUN_5b066
+	jmp	_SetDrMd
 _ALV_70c4e:
-	jmp	_FUN_5b08a
+	jmp	_ClearMenuStrip
 _ALV_70c54:
-	jmp	_FUN_5b09c
+	jmp	_CloseScreen
 _ALV_70c5a:
-	jmp	_FUN_5b0ae
+	jmp	_CloseWindow
 _ALV_70c60:
-	jmp	_FUN_5b0c0
+	jmp	_OpenScreen
 _ALV_70c66:
-	jmp	_FUN_5b0d2
+	jmp	_OpenWindow
 _ALV_70c6c:
-	jmp	_FUN_5b0e4
+	jmp	_ScreenToFront
 _ALV_70c72:
-	jmp	_FUN_5b114
+	jmp	_ShowTitle
 _ALV_70c78:
 	jmp	_FUN_5bb32
 _ALV_70c7e:

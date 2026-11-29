@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_71bcb;
 extern volatile UBYTE DAT_71fa3;
 extern volatile UBYTE DAT_721a8;
 extern volatile UBYTE DAT_721a9;
@@ -23,6 +24,7 @@ extern volatile UBYTE DAT_75e29;
 extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
+extern volatile LONG DAT_76e96;
 extern volatile BYTE DAT_76ea2;
 extern volatile UWORD DAT_76ea4;
 extern volatile LONG DAT_76ea6;
@@ -103,6 +105,70 @@ void FUN_1fdf2(UBYTE *p1)
       }
     }
   }
+  return;
+}
+
+/*
+ * FUN_20054   [$20054, original module m1fdf2]
+ * called from: FUN_1fc9a
+ */
+void FUN_20054(UBYTE *p1)
+
+{
+  ULONG uVar1;
+  UBYTE bVar2;
+  LONG p1_00;
+  WORD iVar3;
+  UWORD uVar4;
+  UBYTE bVar5;
+  
+  if ((((p1[0x9f] == '\0') && (p1[0xa1] == '\0')) && (p1[0xa0] == '\0')) && (p1[0x9e] == '\0')) {
+    if (p1[0xa3] == '\0') {
+      if (p1[0x9d] == '\0') {
+        iVar3 = 4;
+      }
+      else {
+        iVar3 = 3;
+      }
+    }
+    else {
+      iVar3 = 2;
+    }
+  }
+  else {
+    iVar3 = 1;
+  }
+  p1[199] = 0;
+  uVar4 = 1;
+  while (bVar5 = (UBYTE)uVar4, bVar5 < 7) {
+    p1_00 = FUN_489e4();
+    FUN_4891c(p1_00,4);
+    bVar2 = (&DAT_71bcb)[(LONG)(WORD)(uVar4 - 1) * 2 + (LONG)(iVar3 + -1) * 0xc];
+    if ((bVar2 != 0) && (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14) != -1)) {
+      p1[199] = p1[199] + '\x01';
+      FUN_3d4ca(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14,p1_00 + 0x2e,0x14);
+      *(ULONG *)(p1_00 + 0x2a) = 0;
+      *(UBYTE *)(p1_00 + 0x29) = 0;
+      if (*(LONG *)(p1 + 8) == 0) {
+        *(LONG *)(p1 + 8) = p1_00;
+      }
+      else {
+        uVar1 = *(ULONG *)(p1 + 8);
+        *(LONG *)(p1 + 8) = p1_00;
+        *(ULONG *)(*(LONG *)(p1 + 8) + 0x2a) = uVar1;
+      }
+      *(UBYTE *)(*(LONG *)(p1 + 8) + 0x36) = *(UBYTE *)(*(LONG *)(p1 + 8) + 0x36) & 0xf8;
+      if (((bVar5 == 5) && ((BYTE)iVar3 == '\x01')) || ((bVar5 == 4 && ((BYTE)iVar3 == '\x04')))) {
+        *(UBYTE *)(*(LONG *)(p1 + 8) + 0x3a) = 0x32;
+      }
+      if (bVar5 != 4) {
+        *(UBYTE *)(*(LONG *)(p1 + 8) + 0x35) = 1;
+      }
+    }
+    uVar4 = (UWORD)(UBYTE)(bVar5 + 1);
+  }
+  FUN_29400(p1);
+  p1[199] = 3;
   return;
 }
 

@@ -17,6 +17,10 @@ extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile BYTE DAT_75f24;
 extern volatile WORD DAT_76ea4;
+extern volatile UBYTE DAT_76eab;
+extern volatile UBYTE DAT_76eed;
+extern volatile UBYTE DAT_76f2e;
+extern UBYTE DAT_76f96;
 extern volatile BYTE DAT_772b6;
 extern volatile WORD DAT_772c6;
 extern volatile WORD DAT_772c8;
@@ -25,6 +29,7 @@ extern volatile BYTE DAT_7743c;
 extern volatile UBYTE DAT_77a0a;
 extern __far BYTE LAB_301e2[];
 extern __far UBYTE LAB_3046e;
+extern ULONG * volatile PartyList;
 
 /*
  * FUN_30118   [$30118, original module m2fdfa]
@@ -74,5 +79,47 @@ void FUN_30436(void)
   FUN_5ab68((LONG)auStack_2d,(LONG)DAT_731be);
   FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
   FUN_381ee();
+  return;
+}
+
+/*
+ * FUN_304a8   [$304a8, original module m2fdfa]
+ * called from: FUN_2fdfa
+ */
+void FUN_304a8(void)
+
+{
+  UBYTE bVar1;
+  WORD p1;
+  WORD sVar2;
+  UBYTE bVar3;
+  ULONG *puVar4;
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  
+  FUN_20208(2);
+  FUN_5ab68((LONG)auStack_2d,(LONG)&DAT_76f96);
+  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  bVar1 = false;
+  bVar3 = 0;
+  puVar4 = PartyList;
+  while ((puVar4 != (ULONG *)0x0 && (!bVar1))) {
+    sVar2 = FUN_56a0e((UBYTE *)(puVar4 + 0x18),auStack_2d);
+    if ((sVar2 == 0) || ((*(UBYTE *)((LONG)puVar4 + 0x93) & 0x80) == 0)) {
+      puVar4 = (ULONG *)*puVar4;
+      bVar3 = bVar3 + 1;
+    }
+    else {
+      bVar1 = true;
+    }
+  }
+  if (bVar1) {
+    if (*(BYTE *)(puVar4 + 0x61) == '\0') {
+      bVar3 = bVar3 | 0x80;
+    }
+  }
+  else {
+    bVar3 = 0xff;
+  }
+  FUN_20ae0(p1,(UWORD)bVar3,(UWORD)DAT_76eab);
   return;
 }

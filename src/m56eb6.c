@@ -109,7 +109,7 @@ void FUN_5703e(void)
   *(UBYTE *)(DAT_77f86 + 0x1e) = 0x40;
   *(UBYTE **)(DAT_77f86 + 0x22) = &DAT_73e6e;
   *(ULONG *)(DAT_77f86 + 0x26) = 1;
-  FUN_5af3e("audio.device",0,DAT_77f86,0);
+  OpenDevice("audio.device",0,DAT_77f86,0);
   FUN_56f10();
   return;
 }

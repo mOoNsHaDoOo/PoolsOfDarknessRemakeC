@@ -17,9 +17,9 @@
 	xref	_FUN_5a4d6
 	xref	_FUN_5a9e2
 	xref	_FUN_5aa38
-	xref	_FUN_5aece
-	xref	_FUN_5aef2
-	xref	_FUN_5af16
+	xref	_CloseDevice
+	xref	_DoIO
+	xref	_FreeMem
 	xref	_DAT_74990
 	xref	_DAT_7573e
 	xref	_DAT_75746
@@ -45,14 +45,14 @@ _FUN_5a2da:
 ;----------------------------------------------------------------------
 _FUN_5a2de:
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_5aece
+	jsr	_CloseDevice
 	movea.l	_DAT_7574a(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
 	move.l	_DAT_7574a(a4),-(sp)
 	jsr	_FUN_5aa38
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_5aece
+	jsr	_CloseDevice
 	movea.l	_DAT_75746(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
@@ -60,7 +60,7 @@ _FUN_5a2de:
 	jsr	_FUN_5aa38
 	pea	($100).w
 	move.l	_DAT_7573e(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	lea	32(sp),sp
 	rts
 
@@ -77,7 +77,7 @@ _FUN_5a336:
 	movea.w	16(sp),a0
 	move.l	a0,36(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	addq.w	#4,sp
 	movem.l	(sp)+,a2
 	rts

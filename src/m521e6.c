@@ -8,7 +8,7 @@
 
 /*
  * FUN_521e6   [$521e6, original module m521e6]
- * called from: FUN_51fa0, FUN_52290
+ * called from: FUN_51fa4, FUN_52290
  */
 void FUN_521e6(void)
 

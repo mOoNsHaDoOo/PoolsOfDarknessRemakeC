@@ -4,53 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_414f0
-	xref	_FUN_45e88
-	xref	_ALV_70102
-	xref	_ALV_7024c
-	xref	_ALV_705d0
-	xref	_DAT_72030
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xdef	_LAB_4154c
+	xref	_FUN_414f0
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_414f0   [$414f0]
-; called from: _FUN_44b98
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_414f0:
-	link.w	a5,#$fffc
-	move.l	_DAT_72030(a4),-(sp)
-	pea	_LAB_4154c(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	pea	-4(a5)
-	move.w	#$22,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
-	tst.b	d0
-	lea	24(sp),sp
-	beq.w	_LAB_41548
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	move.w	#$22,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
-	lea	12(sp),sp
-_LAB_41548:
-	unlk	a5
-	rts
+; _FUN_414f0 [$414f0-$4154c] is implemented in C (src/)
 _LAB_4154c:
 	dc.b	'is %s',0
 

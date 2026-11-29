@@ -5,14 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern volatile LONG CurrentPlayer;
+extern volatile UBYTE DAT_72727;
 extern volatile BYTE DAT_757a2;
-extern volatile LONG DAT_757ac;
-extern __far BYTE LAB_10484[];
-extern __far BYTE LAB_104a4[];
-extern __far BYTE LAB_104bb[];
-extern __far BYTE LAB_104cb[];
-extern __far BYTE LAB_104db[];
+extern ULONG * volatile PartyList;
+extern volatile UBYTE SpellTable;
 
 /*
  * FUN_10006   [$10006, original module m10000]
@@ -79,36 +76,71 @@ void FUN_10198(UBYTE *p1)
 }
 
 /*
- * FUN_103be   [$103be, original module m10000]
- * called from: FUN_104ee, FUN_108f4, FUN_10b10
+ * FUN_10232   [$10232, original module m10000]
+ * called from: FUN_12566
  */
-BYTE FUN_103be(WORD p1)
+void FUN_10232(void)
 
 {
-  UWORD uVar1;
-  UBYTE bVar2;
-  BYTE local_2d [105];   /* Ghidra: 41 */
+  ULONG *p1;
   
-  local_2d[0] = '\0';
-  if (((BYTE)p1 == '\x01') && (*(BYTE *)(DAT_757ac + 2) != '\0')) {
-    FUN_5ab68((LONG)local_2d,(LONG)LAB_10484);
+  for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
+    FUN_10198((UBYTE *)p1);
   }
-  else if ((CurrentPlayer[0x5e] == '\x01') || (CurrentPlayer[0x184] == '\0')) {
-    FUN_5ab68((LONG)local_2d,(LONG)LAB_104a4);
-    uVar1 = p1 & 0xff;
-    if (uVar1 == 1) {
-      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104bb);
-    }
-    else if (uVar1 == 2) {
-      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104cb);
-    }
-    else if (uVar1 == 3) {
-      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104db);
+  return;
+}
+
+/*
+ * FUN_10250   [$10250, original module m10000]
+ * called from: FUN_105ac, FUN_108f4
+ */
+BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
+
+{
+  BYTE cVar1;
+  UBYTE bVar2;
+  UWORD uVar3;
+  
+  bVar2 = 0;
+  for (uVar3 = 0; (UBYTE)uVar3 < 0x8d; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
+    if (((*(BYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)uVar3) != '\0') &&
+        ((&DAT_72727)
+         [(LONG)(WORD)(*(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)uVar3) & 0x7f) * 0x10] == (UBYTE)p1)
+        ) && ((&SpellTable)
+              [(LONG)(WORD)(*(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)uVar3) & 0x7f) * 0x10] ==
+              (BYTE)p2)) {
+      bVar2 = bVar2 + 1;
     }
   }
-  bVar2 = local_2d[0] != '\0';
-  if (bVar2) {
-    FUN_29bce(CurrentPlayer,local_2d,10,1);
+  *p3 = bVar2;
+  if (*(UBYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)p2 * 9) <
+      bVar2) {
+    bVar2 = *(UBYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)p2 * 9
+                     );
   }
-  return !bVar2;
+  cVar1 = *(BYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)p2 * 9)
+          - bVar2;
+  if ((BYTE)p2 == '\x02') {
+    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0xc) && (6 < (UBYTE)p1)) {
+      cVar1 = '\0';
+    }
+    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0xe) && (7 < (UBYTE)p1)) {
+      cVar1 = '\0';
+    }
+    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0x10) && (8 < (UBYTE)p1)) {
+      cVar1 = '\0';
+    }
+    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0x12) && (9 < (UBYTE)p1)) {
+      cVar1 = '\0';
+    }
+  }
+  else if ((BYTE)p2 == '\0') {
+    if ((*(UBYTE *)(CurrentPlayer + 0x75) < 0x11) && (6 < (UBYTE)p1)) {
+      cVar1 = '\0';
+    }
+    if ((*(UBYTE *)(CurrentPlayer + 0x75) < 0x12) && (7 < (UBYTE)p1)) {
+      cVar1 = '\0';
+    }
+  }
+  return cVar1;
 }

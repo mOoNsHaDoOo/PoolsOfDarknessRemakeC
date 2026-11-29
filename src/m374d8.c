@@ -6,11 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_71c12;
+extern volatile UBYTE DAT_71c3b;
+extern volatile UBYTE DAT_71c3c;
 extern volatile UBYTE DAT_72361;
 extern volatile BYTE DAT_72362;
 extern volatile LONG DAT_74f8a;
 extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
+extern volatile LONG DAT_75e2a;
 extern __far BYTE LAB_38374[];
 
 /*
@@ -117,6 +120,56 @@ BYTE FUN_3766e(UBYTE *p1)
   }
   p1[0x17] = (&DAT_71c12)[(LONG)(WORD)cVar1 + (LONG)(WORD)cVar2 * 3];
   return cVar3;
+}
+
+/*
+ * FUN_37798   [$37798, original module m374d8]
+ * called from: FUN_16f84, FUN_1a252, FUN_1a518, FUN_1bb10, FUN_1c0fc, FUN_37bd4, FUN_43cea, FUN_46614
+ */
+BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
+
+{
+    LONG frame_[17];   /* original stack frame: local_34=-$34, local_32=-$32, local_30=-$30, local_2e=-$2e, local_24=-$24, local_1c=-$1c, local_1a=-$1a, local_18=-$18, local_16=-$16, local_12=-$12, local_10=-$10, local_e=-$e, local_c=-$c, local_6=-$6 */
+  WORD iVar1;
+  BYTE cVar2;
+
+  
+  iVar1 = *(WORD *)p5;
+  (*(WORD *)((UBYTE *)frame_ + 24)) = (WORD)(BYTE)p1;
+  (*(WORD *)((UBYTE *)frame_ + 26)) = (WORD)(BYTE)p2;
+  (*(WORD *)((UBYTE *)frame_ + 28)) = (WORD)(BYTE)*p3;
+  (*(WORD *)((UBYTE *)frame_ + 30)) = (WORD)*(BYTE *)p4;
+  FUN_37608((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
+  (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
+  (*(UWORD *)((UBYTE *)frame_ + 2)) = (UWORD)(UBYTE)(&DAT_71c3b)
+                         [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
+                                          (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
+  if ((*(WORD *)((UBYTE *)frame_ + 36)) < (*(WORD *)((UBYTE *)frame_ + 34))) {
+    (*(WORD *)((UBYTE *)frame_ + 4)) = (*(WORD *)((UBYTE *)frame_ + 34));
+  }
+  else {
+    (*(WORD *)((UBYTE *)frame_ + 4)) = (*(WORD *)((UBYTE *)frame_ + 36));
+  }
+  (*(UWORD *)((UBYTE *)frame_ + 6)) = (UWORD)(UBYTE)(&DAT_71c3b)
+                         [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
+                                          (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
+  FUN_37608((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
+  while (((*(BYTE *)(DAT_75e2a + 8) != '\0' ||
+          ((WORD)(UWORD)(UBYTE)(&DAT_71c3c)
+                            [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
+                                             (LONG)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32) * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))
+          ) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
+    FUN_3766e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
+    cVar2 = FUN_3766e((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
+    if (cVar2 == '\0') {
+      *(UWORD *)p5 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46));
+      return '\x01';
+    }
+  }
+  *p3 = (UBYTE)(*(UWORD *)((UBYTE *)frame_ + 38));
+  *(UBYTE *)p4 = (UBYTE)(*(UWORD *)((UBYTE *)frame_ + 40));
+  *(UWORD *)p5 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46));
+  return '\0';
 }
 
 /*

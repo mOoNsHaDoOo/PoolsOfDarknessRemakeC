@@ -7,7 +7,6 @@
 	xdef	_FUN_2de78
 	xdef	_FUN_2deca
 	xdef	_FUN_2dff8
-	xdef	_FUN_2e054
 	xdef	_FUN_2e156
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
@@ -15,6 +14,7 @@
 	xref	_FUN_2de40
 	xref	_FUN_2de64
 	xref	_FUN_2df98
+	xref	_FUN_2e054
 	xref	_FUN_2e0a8
 	xref	_ALV_70066
 	xref	_ALV_7006c
@@ -27,7 +27,6 @@
 	xref	_ALV_70192
 	xref	_ALV_70594
 	xref	_ALV_706a2
-	xref	_DAT_74e18
 	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_DAT_757ac
@@ -48,7 +47,6 @@
 	xref	_DAT_775a1
 	xref	_DAT_775a2
 	xref	_DAT_779cc
-	xref	_DAT_77a02
 
 	section	text,code
 
@@ -223,44 +221,7 @@ _LAB_2e04e:
 	movem.l	(sp)+,d2-d3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2e054   [$2e054]
-; called from: _FUN_2fdfa
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_2e054:
-	movem.l	d2-d3/a2,-(sp)
-	move.b	#1,_DAT_74e18(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
-	moveq	#0,d3
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
-	move.b	d0,d2
-	movea.l	_PartyList(a4),a2
-	andi.b	#$7f,d2
-	tst.b	d2
-	addq.w	#4,sp
-	bls.w	_LAB_2e08e
-_LAB_2e080:
-	cmp.b	d2,d3
-	bcc.w	_LAB_2e08e
-	move.l	a2,d0
-	beq.w	_LAB_2e08e
-	movea.l	(a2),a2
-	addq.b	#1,d3
-	bra.w	_LAB_2e080
-_LAB_2e08e:
-	move.l	a2,d0
-	beq.w	_LAB_2e09c
-	move.l	a2,_CurrentPlayer(a4)
-	clr.b	_DAT_77a02(a4)
-	bra.w	_LAB_2e0a2
-_LAB_2e09c:
-	move.b	#1,_DAT_77a02(a4)
-_LAB_2e0a2:
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_2e054 [$2e054-$2e0a8] is implemented in C (src/)
 
 ; _FUN_2e0a8 [$2e0a8-$2e156] is implemented in C (src/)
 

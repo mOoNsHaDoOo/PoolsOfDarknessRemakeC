@@ -6,8 +6,22 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_74f9e;
+extern volatile LONG DAT_757ac;
+extern __far BYTE LAB_3d0cc[];
 extern __far BYTE LAB_3d3be[];
 extern __far BYTE LAB_3d3dd[];
+
+/*
+ * FUN_3d030   [$3d030, original module m3cfc4]
+ * called from: FUN_3c992
+ */
+void FUN_3d030(void)
+
+{
+  FUN_2ca12((*(UBYTE *)(DAT_757ac + 0x26) + 1) * 4 + 8000,
+            (*(UBYTE *)(DAT_757ac + 0x25) + 1) * 4 + 8000,4,4);
+  return;
+}
 
 /*
  * FUN_3d068   [$3d068, original module m3cfc4]
@@ -20,6 +34,17 @@ BYTE FUN_3d068(WORD p1)
   
   cVar1 = FUN_55d04((WORD)(BYTE)p1);
   return cVar1;
+}
+
+/*
+ * FUN_3d0b6   [$3d0b6, original module m3cfc4]
+ * called from: FUN_2186a, FUN_296cc, FUN_296e6, FUN_30fe0, FUN_3c114, FUN_3d8a4
+ */
+void FUN_3d0b6(WORD p1,LONG p2)
+
+{
+  FUN_55c14(p2,(LONG)LAB_3d0cc,p1);
+  return;
 }
 
 /*

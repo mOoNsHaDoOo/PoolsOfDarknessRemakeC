@@ -16,9 +16,6 @@ extern volatile WORD DAT_755ae;
 extern volatile BYTE DAT_755b0;
 extern volatile BYTE DAT_755b1;
 extern volatile BYTE DAT_755b2;
-extern volatile ULONG DAT_755e8;
-extern volatile ULONG DAT_755ec;
-extern UBYTE * volatile DAT_755f0;
 extern volatile WORD DAT_77de8;
 extern volatile WORD DAT_77dea;
 extern volatile WORD DAT_77dec;
@@ -78,7 +75,7 @@ void FUN_52fe0(void)
 
 {
   if (DAT_738d8 == '\0') {
-    FUN_5b0e4((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
+    ScreenToFront((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
   }
   return;
 }
@@ -293,14 +290,14 @@ void FUN_53650(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
     lVar1 = (&DAT_77f06)[(WORD)DAT_755b0];
     p1_00 = (UBYTE *)(lVar1 + 0x54);
     if ((sVar2 & 0x100U) == 0) {
-      FUN_5b03a(p1_00,(LONG)(WORD)(sVar2 & 0x1f));
-      FUN_5b066(p1_00,0);
+      SetAPen(p1_00,(LONG)(WORD)(sVar2 & 0x1f));
+      SetDrMd(p1_00,0);
     }
     else {
-      FUN_5b066(p1_00,2);
+      SetDrMd(p1_00,2);
       *(UBYTE *)(lVar1 + 0x6c) = (UBYTE)sVar2 & 0x1f;
     }
-    FUN_5b002(p1_00,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
+    RectFill(p1_00,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
     *(UBYTE *)(lVar1 + 0x6c) = 0xff;
   }
   return;
@@ -395,9 +392,9 @@ void FUN_539f4(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
     }
     else {
       lVar1 = (&DAT_77f06)[(WORD)DAT_755b0];
-      FUN_5b050((UBYTE *)(lVar1 + 0x54),(LONG)(WORD)(p4_00 & 0x1f));
-      FUN_5b01e((UBYTE *)(lVar1 + 0x54),(LONG)p6,(LONG)p5,(LONG)p2,(LONG)p1,(LONG)p4 + -1,
-                (LONG)p3 + -1);
+      SetBPen((UBYTE *)(lVar1 + 0x54),(LONG)(WORD)(p4_00 & 0x1f));
+      ScrollRaster((UBYTE *)(lVar1 + 0x54),(LONG)p6,(LONG)p5,(LONG)p2,(LONG)p1,(LONG)p4 + -1,
+                   (LONG)p3 + -1);
     }
   }
   return;
@@ -585,6 +582,22 @@ BYTE FUN_53f30(void)
 }
 
 /*
+ * FUN_53f34   [$53f34, original module m52f3e]
+ * called from: FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e, FUN_53b3a
+ */
+void FUN_53f34(WORD p1)
+
+{
+  LONG lVar1;
+  
+  lVar1 = (LONG)DAT_755ae;
+  DAT_755ae = p1;
+  DAT_77f42 = (&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)p1] +
+                 (DAT_77f42 - (&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + lVar1]);
+  return;
+}
+
+/*
  * FUN_53f88   [$53f88, original module m52f3e]
  * called from: FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e, FUN_53470, FUN_53b3a
  */
@@ -620,28 +633,5 @@ void FUN_53fcc(LONG p1,WORD p2,WORD p3)
     puVar1 = puVar1 + DAT_77f3a;
     p2 = p2 + -1;
   }
-  return;
-}
-
-/*
- * FUN_5439a   [$5439a, original module m52f3e]
- * called from: FUN_4e220
- */
-void FUN_5439a(void)
-
-{
-  LONG lVar1;
-  
-  DAT_755f0 = (UBYTE *)FUN_5aea8(0x28,0x10003);
-  DAT_755f0[8] = 5;
-  DAT_755f0[9] = 0;
-  lVar1 = FUN_5a950((UBYTE *)0x0,0,0);
-  *(LONG *)(DAT_755f0 + 0xe) = lVar1;
-  FUN_5af3e("timer.device",0,(LONG)DAT_755f0,0);
-  *(UWORD *)(DAT_755f0 + 0x1c) = 10;
-  FUN_5aef2(DAT_755f0);
-  DAT_755ec = *(ULONG *)(DAT_755f0 + 0x20);
-  DAT_755e8 = *(ULONG *)(DAT_755f0 + 0x24);
-  FUN_54cd2();
   return;
 }

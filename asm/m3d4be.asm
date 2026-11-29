@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_3d524
-	xdef	_FUN_3d56a
 	xdef	_FUN_3d578
 	xdef	_FUN_3d5a4
 	xdef	_FUN_3d650
@@ -21,6 +20,7 @@
 	xref	_FUN_3d4f8
 	xref	_FUN_3d508
 	xref	_FUN_3d516
+	xref	_FUN_3d56a
 	xref	_FUN_3d83a
 	xref	_FUN_3da24
 	xref	_ALV_70192
@@ -104,16 +104,7 @@ _LAB_3d560:
 _LAB_3d568:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_3d56a   [$3d56a]
-; called from: _FUN_3d578
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_3d56a:
-	movea.l	_DAT_74f94(a4),a0
-	addq.l	#1,_DAT_74f94(a4)
-	move.b	5(sp),(a0)
-	rts
+; _FUN_3d56a [$3d56a-$3d578] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3d578   [$3d578]
@@ -124,7 +115,7 @@ _FUN_3d578:
 	lea	_DAT_74f9e(a4),a0
 	move.l	a0,_DAT_74f94(a4)
 	clr.l	-(sp)
-	pea	_FUN_3d56a(pc)
+	pea	_FUN_3d56a
 	pea	16(sp)
 	move.l	16(sp),-(sp)
 	jsr	_ALV_70aa4(a4)                     ; far call -> _FUN_56262

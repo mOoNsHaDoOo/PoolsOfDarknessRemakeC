@@ -4,82 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_104ee
-	xref	_FUN_103be
-	xref	_ALV_70222
-	xref	_ALV_70288
-	xref	_ALV_703a2
-	xref	_ALV_70408
-	xref	_ALV_70690
-	xref	_CurrentPlayer
-	xref	_DAT_757b0
+	xref	_FUN_104ee
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_104ee   [$104ee]
-; called from: $70014, _FUN_1120c, _FUN_3ca36
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_104ee:
-	link.w	a5,#$fffc
-	movem.l	d2-d3,-(sp)
-	moveq	#0,d3
-	move.w	#$ffff,-2(a5)
-	move.b	#1,_DAT_757b0(a4)
-	move.w	#1,-(sp)
-	jsr	_FUN_103be
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_10584
-_LAB_10512:
-	pea	-3(a5)
-	pea	-2(a5)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70408(a4)                     ; far call -> _FUN_33b64
-	move.b	d0,d2
-	tst.b	d2
-	lea	12(sp),sp
-	beq.w	_LAB_1055e
-	moveq	#1,d3
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
-	pea	-4(a5)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70690(a4)                     ; far call -> _FUN_46142
-	lea	18(sp),sp
-	bra.w	_LAB_10580
-_LAB_1055e:
-	tst.b	-3(a5)
-	beq.w	_LAB_10568
-	moveq	#1,d3
-	bra.w	_LAB_10580
-_LAB_10568:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_10594(pc)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
-	lea	12(sp),sp
-_LAB_10580:
-	tst.b	d2
-	bne.w	_LAB_10512
-_LAB_10584:
-	tst.b	d3
-	beq.w	_LAB_1058c
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
-_LAB_1058c:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
+; _FUN_104ee [$104ee-$10594] is implemented in C (src/)
 _LAB_10594:
 	dc.b	'has no spells memorized',0
 

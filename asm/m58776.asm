@@ -4,44 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_58778
 	xdef	_LAB_589a0
 	xref	_FUN_58776
+	xref	_FUN_58778
 	xref	_FUN_587b0
 	xref	_FUN_587c6
-	xref	_DAT_73f46
 
 	section	text,code
 
 ; _FUN_58776 [$58776-$58778] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_58778   [$58778]
-; called from: $70b42, _FUN_38160
-; stack parameters: 4(sp) word, 6(sp) ptr
-;----------------------------------------------------------------------
-_FUN_58778:
-	movem.l	d2/a2-a3,-(sp)
-	move.w	16(sp),d2
-	movea.l	18(sp),a3
-	move.w	d2,d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73f46(a4),a0
-	movea.l	0(a0,d0.l),a2
-	move.l	a3,d0
-	beq.w	_LAB_587a8
-	move.w	d2,d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73f46(a4),a0
-	move.l	a3,0(a0,d0.l)
-_LAB_587a8:
-	move.l	a2,d0
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _FUN_58778 [$58778-$587b0] is implemented in C (src/)
 
 ; _FUN_587b0 [$587b0-$587c6] is implemented in C (src/)
 

@@ -8,6 +8,8 @@
 extern volatile BYTE DAT_75e21;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_76ad2;
+extern volatile UBYTE DAT_76c53;
+extern ULONG * volatile PartyList;
 
 /*
  * FUN_259d0   [$259d0, original module m259d0]
@@ -126,5 +128,33 @@ void FUN_25bd2(UBYTE *p1)
   else {
     p1[0x18a] = 4;
   }
+  return;
+}
+
+/*
+ * FUN_25c02   [$25c02, original module m259d0]
+ * called from: FUN_26a40
+ */
+void FUN_25c02(UBYTE *p1)
+
+{
+  BYTE cVar1;
+  ULONG *p1_00;
+  ULONG local_8;
+  
+  DAT_76c53 = 1;
+  local_8 = 0;
+  for (p1_00 = PartyList; p1_00 != (ULONG *)0x0; p1_00 = (ULONG *)*p1_00) {
+    if ((*(BYTE *)((LONG)p1_00 + 0x5f) != p1[0x5f]) && (*(BYTE *)((LONG)p1_00 + 0x5e) == '\0')) {
+      cVar1 = FUN_22e88((UBYTE *)p1_00,1,-4);
+      if (cVar1 == '\0') {
+        cVar1 = FUN_2a6c6((UBYTE *)p1_00,0x78,(UBYTE *)&local_8);
+        if (cVar1 == '\0') {
+          FUN_23ab6((LONG)p1_00,0x78,0,0,1,1,0,"is terrified");
+        }
+      }
+    }
+  }
+  DAT_76c53 = 0;
   return;
 }

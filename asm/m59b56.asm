@@ -29,15 +29,15 @@
 	xref	_FUN_5a9e2
 	xref	_FUN_5aa28
 	xref	_FUN_5aa38
-	xref	_FUN_5aea8
-	xref	_FUN_5aece
-	xref	_FUN_5aef2
-	xref	_FUN_5af16
-	xref	_FUN_5af2c
-	xref	_FUN_5af3e
-	xref	_FUN_5af82
-	xref	_FUN_5afaa
-	xref	_FUN_5b0f6
+	xref	_AllocMem
+	xref	_CloseDevice
+	xref	_DoIO
+	xref	_FreeMem
+	xref	_GetMsg
+	xref	_OpenDevice
+	xref	_SendIO
+	xref	_Wait
+	xref	_SetPointer
 	xref	_DAT_73f62
 	xref	_DAT_73f64
 	xref	_DAT_73fa4
@@ -76,9 +76,9 @@ _FUN_59b62:
 	movea.l	_DAT_75764(a4),a1
 	move.l	a0,40(a1)
 	move.l	_DAT_75764(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	move.l	_DAT_75764(a4),-(sp)
-	jsr	_FUN_5aece
+	jsr	_CloseDevice
 	movea.l	_DAT_75764(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
@@ -86,10 +86,10 @@ _FUN_59b62:
 	jsr	_FUN_5aa38
 	pea	($4c).w
 	move.l	_DAT_75776(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	pea	($4c).w
 	move.l	_DAT_7577a(a4),-(sp)
-	jsr	_FUN_5af16
+	jsr	_FreeMem
 	clr.b	_DAT_73f62(a4)
 	lea	32(sp),sp
 	rts
@@ -204,7 +204,7 @@ _LAB_59e4e:
 	pea	($10).w
 	move.l	_DAT_7577a(a4),-(sp)
 	move.l	_DAT_77f36(a4),-(sp)
-	jsr	_FUN_5b0f6
+	jsr	_SetPointer
 	movea.w	_DAT_75772(a4),a0
 	move.l	a0,-(sp)
 	movea.w	_DAT_75774(a4),a0
@@ -213,7 +213,7 @@ _LAB_59e4e:
 	pea	($10).w
 	move.l	_DAT_7577a(a4),-(sp)
 	move.l	_DAT_77f3e(a4),-(sp)
-	jsr	_FUN_5b0f6
+	jsr	_SetPointer
 	lea	48(sp),sp
 _LAB_59ebc:
 	bra.w	_LAB_59e46
@@ -238,7 +238,7 @@ _LAB_59edc:
 _LAB_59ee4:
 	move.l	#1,36(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_5af82
+	jsr	_SendIO
 	addq.w	#4,sp
 	movem.l	(sp)+,a2
 	rts
@@ -258,7 +258,7 @@ _LAB_59f08:
 _LAB_59f0a:
 	movea.l	_DAT_7574a(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5af2c
+	jsr	_GetMsg
 	tst.l	d0
 	addq.w	#4,sp
 	beq.w	_LAB_59f36
@@ -272,7 +272,7 @@ _LAB_59f0a:
 _LAB_59f36:
 	movea.l	_DAT_75746(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5af2c
+	jsr	_GetMsg
 	tst.l	d0
 	addq.w	#4,sp
 	beq.w	_LAB_59f64
@@ -299,7 +299,7 @@ _LAB_59f6c:
 	tst.b	d0
 	bne.w	_LAB_59f80
 	pea	(-$1).w
-	jsr	_FUN_5afaa
+	jsr	_Wait
 	addq.w	#4,sp
 	bra.w	_LAB_59f6c
 _LAB_59f80:
@@ -507,7 +507,7 @@ _FUN_5a114:
 	move.l	_DAT_7574a(a4),-(sp)
 	clr.l	-(sp)
 	pea	_LAB_5a2b6(pc)
-	jsr	_FUN_5af3e
+	jsr	_OpenDevice
 	move.w	#4,-(sp)
 	pea	_LAB_5a2c5(pc)
 	move.l	_DAT_7574a(a4),-(sp)
@@ -520,10 +520,10 @@ _FUN_5a114:
 	movea.l	_DAT_7574a(a4),a0
 	move.l	#$20,36(a0)
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	pea	($10003).l
 	pea	($100).w
-	jsr	_FUN_5aea8
+	jsr	_AllocMem
 	move.l	d0,_DAT_7573e(a4)
 	move.w	#$100,-(sp)
 	move.l	_DAT_7573e(a4),-(sp)
@@ -553,7 +553,7 @@ _LAB_5a1c4:
 	movea.l	_DAT_7574a(a4),a0
 	move.w	#$a,28(a0)
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	move.l	_DAT_7574a(a4),-(sp)
 	jsr	_FUN_59ebe(pc)
 	clr.l	-(sp)
@@ -571,7 +571,7 @@ _LAB_5a1c4:
 	move.l	_DAT_75746(a4),-(sp)
 	clr.l	-(sp)
 	pea	_LAB_5a2ca(pc)
-	jsr	_FUN_5af3e
+	jsr	_OpenDevice
 	move.w	#4,-(sp)
 	pea	_LAB_5a2d9(pc)
 	move.l	_DAT_75746(a4),-(sp)
@@ -584,7 +584,7 @@ _LAB_5a1c4:
 	movea.l	_DAT_75746(a4),a0
 	move.l	#$20,36(a0)
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_5aef2
+	jsr	_DoIO
 	move.l	_DAT_75746(a4),-(sp)
 	jsr	_FUN_59ebe(pc)
 	lea	54(sp),sp

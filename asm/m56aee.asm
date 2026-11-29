@@ -18,10 +18,10 @@
 	xref	_FUN_56b2e
 	xref	_FUN_56c70
 	xref	_FUN_56ca6
-	xref	_FUN_5ada4
-	xref	_FUN_5ae12
-	xref	_FUN_5ae66
-	xref	_FUN_5af04
+	xref	_Examine
+	xref	_ParentDir
+	xref	_Write
+	xref	_FindTask
 	xref	_ALV_709a2
 	xref	_ALV_70a20
 	xref	_ALV_70be8
@@ -47,7 +47,7 @@ _FUN_56afe:
 	pea	($1).w
 	pea	9(sp)
 	move.l	_DAT_75702(a4),-(sp)
-	jsr	_FUN_5ae66
+	jsr	_Write
 	cmpi.l	#1,d0
 	lea	12(sp),sp
 	bne.w	_LAB_56b22
@@ -177,19 +177,19 @@ _LAB_56c10:
 	tst.l	_DAT_73e52(a4)
 	beq.w	_LAB_56c36
 	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _FUN_5ae54
+	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
 	clr.l	_DAT_73e52(a4)
 	addq.w	#4,sp
 _LAB_56c36:
 	pea	(-$2).w
 	move.l	a2,-(sp)
-	jsr	_ALV_70c00(a4)                     ; far call -> _FUN_5add4
+	jsr	_ALV_70c00(a4)                     ; far call -> _Lock
 	move.l	d0,_DAT_73e52(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_56c6c
 	move.l	_DAT_755f4(a4),-(sp)
 	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_FUN_5ada4
+	jsr	_Examine
 	tst.l	d0
 	addq.w	#8,sp
 	beq.w	_LAB_56c5e
@@ -197,7 +197,7 @@ _LAB_56c36:
 	bra.w	_LAB_56c08
 _LAB_56c5e:
 	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _FUN_5ae54
+	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
 	clr.l	_DAT_73e52(a4)
 	addq.w	#4,sp
 _LAB_56c6c:
@@ -290,7 +290,7 @@ _FUN_56d46:
 	move.l	d0,_DAT_755f4(a4)
 	clr.b	(a2)
 	clr.l	-(sp)
-	jsr	_FUN_5af04
+	jsr	_FindTask
 	move.l	d0,d4
 	movea.l	d4,a0
 	tst.l	152(a0)
@@ -322,7 +322,7 @@ _LAB_56dac:
 _LAB_56db6:
 	move.l	_DAT_755f4(a4),-(sp)
 	move.l	d3,-(sp)
-	jsr	_FUN_5ada4
+	jsr	_Examine
 	tst.l	d0
 	addq.w	#8,sp
 	bne.w	_LAB_56dd0
@@ -331,7 +331,7 @@ _LAB_56db6:
 	addq.w	#4,sp
 _LAB_56dd0:
 	move.l	d3,-(sp)
-	jsr	_FUN_5ae12
+	jsr	_ParentDir
 	ext.l	d0
 	move.l	d0,d5
 	addq.w	#4,sp
@@ -401,7 +401,7 @@ _LAB_56e7e:
 	cmp.l	152(a0),d3
 	beq.w	_LAB_56e92
 	move.l	d3,-(sp)
-	jsr	_ALV_70c06(a4)                     ; far call -> _FUN_5ae54
+	jsr	_ALV_70c06(a4)                     ; far call -> _UnLock
 	addq.w	#4,sp
 _LAB_56e92:
 	move.l	d5,d3

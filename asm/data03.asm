@@ -53,7 +53,6 @@
 	xdef	_ALV_70564
 	xdef	_ALV_7056a
 	xdef	_ALV_70570
-	xdef	_ALV_70576
 	xdef	_ALV_7057c
 	xdef	_ALV_70582
 	xdef	_ALV_70588

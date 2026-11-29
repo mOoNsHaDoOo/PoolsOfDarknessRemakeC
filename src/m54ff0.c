@@ -320,7 +320,7 @@ WORD FUN_55a9a(LONG p1)
     sVar2 = -1;
   }
   else {
-    lVar1 = FUN_5adec(p1,0x3ee);
+    lVar1 = Open(p1,0x3ee);
     if (lVar1 == 0) {
       sVar2 = -1;
     }
@@ -340,7 +340,7 @@ LONG FUN_55ad4(LONG p1)
 {
   LONG lVar1;
   
-  lVar1 = FUN_5ad7a(p1);
+  lVar1 = DeleteFile(p1);
   if (lVar1 == 0) {
     lVar1 = -1;
   }

@@ -6,9 +6,13 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_72084;
 extern volatile UBYTE DAT_72727;
 extern volatile UBYTE DAT_758e2;
 extern volatile UWORD DAT_76ad0;
+extern UBYTE * volatile DAT_77918;
+extern __far BYTE LAB_25334[];
+extern __far BYTE LAB_2533a[];
 
 /*
  * FUN_25160   [$25160, original module m25160]
@@ -86,6 +90,31 @@ void FUN_2526e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) &&
      ((UBYTE)(&DAT_72727)[(ULONG)DAT_758e2 * 0x10] < 4)) {
     FUN_23fae(0);
+  }
+  return;
+}
+
+/*
+ * FUN_2529a   [$2529a, original module m25160]
+ * called from: FUN_25344, FUN_259d0
+ */
+void FUN_2529a(UBYTE *p1,WORD p2)
+
+{
+  BYTE cVar1;
+  UBYTE *p8;
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
+  
+  if (*(LONG *)(p1 + 0x40) != 0) {
+    DAT_77918 = *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc);
+    cVar1 = FUN_22e88(DAT_77918,0,(WORD)(BYTE)p2);
+    p8 = (UBYTE *)FUN_3d578((LONG)LAB_25334,(WORD)((ULONG)DAT_72084 >> 0x10));
+    FUN_23ab6((LONG)DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
+    FUN_2d4f0();
+    cVar1 = FUN_2a6c6(DAT_77918,0x37,auStack_8);
+    if (cVar1 != '\0') {
+      FUN_21e06(DAT_77918,6,(LONG)LAB_2533a);
+    }
   }
   return;
 }

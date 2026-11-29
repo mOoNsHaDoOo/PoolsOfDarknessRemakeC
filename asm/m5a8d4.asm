@@ -27,54 +27,6 @@
 	xdef	_FUN_5acec
 	xdef	_FUN_5acf2
 	xdef	_FUN_5ad44
-	xdef	_FUN_5ad56
-	xdef	_FUN_5ad68
-	xdef	_FUN_5ad7a
-	xdef	_FUN_5ad8c
-	xdef	_FUN_5ada4
-	xdef	_FUN_5adbc
-	xdef	_FUN_5add4
-	xdef	_FUN_5adec
-	xdef	_FUN_5ae04
-	xdef	_FUN_5ae12
-	xdef	_FUN_5ae24
-	xdef	_FUN_5ae3c
-	xdef	_FUN_5ae54
-	xdef	_FUN_5ae66
-	xdef	_FUN_5ae7e
-	xdef	_FUN_5ae90
-	xdef	_FUN_5aea8
-	xdef	_FUN_5aebc
-	xdef	_FUN_5aece
-	xdef	_FUN_5aee0
-	xdef	_FUN_5aef2
-	xdef	_FUN_5af04
-	xdef	_FUN_5af16
-	xdef	_FUN_5af2c
-	xdef	_FUN_5af3e
-	xdef	_FUN_5af5a
-	xdef	_FUN_5af70
-	xdef	_FUN_5af82
-	xdef	_FUN_5af94
-	xdef	_FUN_5afaa
-	xdef	_FUN_5afbc
-	xdef	_FUN_5afce
-	xdef	_FUN_5afdc
-	xdef	_FUN_5aff4
-	xdef	_FUN_5b002
-	xdef	_FUN_5b01e
-	xdef	_FUN_5b03a
-	xdef	_FUN_5b050
-	xdef	_FUN_5b066
-	xdef	_FUN_5b07c
-	xdef	_FUN_5b08a
-	xdef	_FUN_5b09c
-	xdef	_FUN_5b0ae
-	xdef	_FUN_5b0c0
-	xdef	_FUN_5b0d2
-	xdef	_FUN_5b0e4
-	xdef	_FUN_5b0f6
-	xdef	_FUN_5b114
 	xdef	_FUN_5b12a
 	xdef	_FUN_5b170
 	xdef	_FUN_5b258
@@ -93,11 +45,57 @@
 	xdef	_FUN_5b876
 	xdef	_FUN_5b8c6
 	xdef	_FUN_5b8ea
+	xref	_Close
+	xref	_CreateDir
+	xref	_DeleteFile
+	xref	_ExNext
+	xref	_Examine
+	xref	_Info
+	xref	_Lock
+	xref	_Open
+	xref	_Output
+	xref	_ParentDir
+	xref	_Read
+	xref	_Seek
+	xref	_UnLock
+	xref	_Write
+	xref	_AbortIO
+	xref	_AddTask
+	xref	_AllocMem
+	xref	_AvailMem
+	xref	_CloseDevice
+	xref	_CloseLibrary
+	xref	_DoIO
+	xref	_FindTask
+	xref	_FreeMem
+	xref	_GetMsg
+	xref	_OpenDevice
+	xref	_OpenLibrary
+	xref	_RemTask
+	xref	_SendIO
+	xref	_SetTaskPri
+	xref	_Wait
+	xref	_WaitIO
+	xref	_DisownBlitter
+	xref	_LoadRGB4
+	xref	_OwnBlitter
+	xref	_RectFill
+	xref	_ScrollRaster
+	xref	_SetAPen
+	xref	_SetBPen
+	xref	_SetDrMd
+	xref	_WaitBlit
+	xref	_ClearMenuStrip
+	xref	_CloseScreen
+	xref	_CloseWindow
+	xref	_OpenScreen
+	xref	_OpenWindow
+	xref	_ScreenToFront
+	xref	_SetPointer
+	xref	_ShowTitle
 	xref	_LAB_5b930
 	xref	_FUN_5c1d6
 	xref	_FUN_5c2ba
-	xref	_GfxBase
-	xref	_IntuitionBase
 	xref	_DAT_73fae
 	xref	_DAT_73fb4
 	xref	_DAT_74538
@@ -735,638 +733,101 @@ _FUN_5ad44:
 	move.l	a0,8(a0)
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5ad56   [$5ad56]
-; called from: _FUN_560ea, _FUN_56aee
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5ad56:
-	move.l	a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	move.l	8(sp),d1
-	jsr	-36(a6)                            ; dos.library Close(file:D1)
-	movea.l	(sp)+,a6
-	rts
+; _Close [$5ad56-$5ad68] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ad68   [$5ad68]
-; called from: _FUN_56924
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5ad68:
-	move.l	a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	move.l	8(sp),d1
-	jsr	-120(a6)                           ; dos.library CreateDir(name:D1)
-	movea.l	(sp)+,a6
-	rts
+; _CreateDir [$5ad68-$5ad7a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ad7a   [$5ad7a]
-; called from: _FUN_55ad4
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5ad7a:
-	move.l	a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	move.l	8(sp),d1
-	jsr	-72(a6)                            ; dos.library DeleteFile(name:D1)
-	movea.l	(sp)+,a6
-	rts
+; _DeleteFile [$5ad7a-$5ad8c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ad8c   [$5ad8c]
-; called from: _FUN_56c70
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5ad8c:
-	movem.l	d2/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	12(sp),d1-d2
-	jsr	-108(a6)                           ; dos.library ExNext(lock:D1, fileInfoBlock:D2)
-	movem.l	(sp)+,d2/a6
-	rts
+; _ExNext [$5ad8c-$5ada4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ada4   [$5ada4]
-; called from: _FUN_56bd4, _FUN_56d46
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5ada4:
-	movem.l	d2/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	12(sp),d1-d2
-	jsr	-102(a6)                           ; dos.library Examine(lock:D1, fileInfoBlock:D2)
-	movem.l	(sp)+,d2/a6
-	rts
+; _Examine [$5ada4-$5adbc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5adbc   [$5adbc]
-; called from: $70bfc, _FUN_27180
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5adbc:
-	movem.l	d2/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	12(sp),d1-d2
-	jsr	-114(a6)                           ; dos.library Info(lock:D1, parameterBlock:D2)
-	movem.l	(sp)+,d2/a6
-	rts
+; _Info [$5adbc-$5add4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5add4   [$5add4]
-; called from: $70c02, _FUN_27180, _FUN_56bd4
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5add4:
-	movem.l	d2/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	12(sp),d1-d2
-	jsr	-84(a6)                            ; dos.library Lock(name:D1, type:D2)
-	movem.l	(sp)+,d2/a6
-	rts
+; _Lock [$5add4-$5adec] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5adec   [$5adec]
-; called from: _FUN_55a9a, _FUN_55d94, _FUN_56ace
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5adec:
-	movem.l	d2/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	12(sp),d1-d2
-	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
-	movem.l	(sp)+,d2/a6
-	rts
+; _Open [$5adec-$5ae04] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae04   [$5ae04]
-; called from: _FUN_55c38, _FUN_55d7c
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5ae04:
-	move.l	a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	jsr	-60(a6)                            ; dos.library Output()
-	movea.l	(sp)+,a6
-	rts
+; _Output [$5ae04-$5ae12] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae12   [$5ae12]
-; called from: _FUN_56d46
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5ae12:
-	move.l	a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	move.l	8(sp),d1
-	jsr	-210(a6)                           ; dos.library ParentDir(lock:D1)
-	movea.l	(sp)+,a6
-	rts
+; _ParentDir [$5ae12-$5ae24] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae24   [$5ae24]
-; called from: _FUN_560a4, _FUN_560c8
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_FUN_5ae24:
-	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	16(sp),d1-d3
-	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
-	movem.l	(sp)+,d2-d3/a6
-	rts
+; _Read [$5ae24-$5ae3c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae3c   [$5ae3c]
-; called from: _FUN_55e06, _FUN_55e2e, _FUN_55e9c
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_FUN_5ae3c:
-	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	16(sp),d1-d3
-	jsr	-66(a6)                            ; dos.library Seek(file:D1, position:D2, offset:D3)
-	movem.l	(sp)+,d2-d3/a6
-	rts
+; _Seek [$5ae3c-$5ae54] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae54   [$5ae54]
-; called from: $70c08, _FUN_27180, _FUN_56924, _FUN_56bd4, _FUN_56c70, _FUN_56d46
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5ae54:
-	move.l	a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	move.l	8(sp),d1
-	jsr	-90(a6)                            ; dos.library UnLock(lock:D1)
-	movea.l	(sp)+,a6
-	rts
+; _UnLock [$5ae54-$5ae66] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae66   [$5ae66]
-; called from: _FUN_55c38, _FUN_55d7c, _FUN_55de2, _FUN_56afe
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_FUN_5ae66:
-	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DOSBase(a4),a6
-	movem.l	16(sp),d1-d3
-	jsr	-48(a6)                            ; dos.library Write(file:D1, buffer:D2, length:D3)
-	movem.l	(sp)+,d2-d3/a6
-	rts
+; _Write [$5ae66-$5ae7e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae7e   [$5ae7e]
-; called from: $54e44, _FUN_54e34
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5ae7e:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-480(a6)                           ; exec.library AbortIO(ioRequest:A1)
-	movea.l	(sp)+,a6
-	rts
+; _AbortIO [$5ae7e-$5ae90] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ae90   [$5ae90]
-; called from: $54d56, _FUN_54cd2
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_FUN_5ae90:
-	movem.l	a2-a3/a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movem.l	16(sp),a1-a3
-	jsr	-282(a6)                           ; exec.library AddTask(task:A1, initPC:A2, finalPC:A3)
-	movem.l	(sp)+,a2-a3/a6
-	rts
+; _AddTask [$5ae90-$5aea8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aea8   [$5aea8]
-; called from: $543a6, $54bc0, $54cde, $54cf2, $59ae4, $59af8, $5a1a4, $70c0e ...
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5aea8:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movem.l	8(sp),d0-d1
-	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	movea.l	(sp)+,a6
-	rts
+; _AllocMem [$5aea8-$5aebc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aebc   [$5aebc]
-; called from: $70c14, _FUN_50c58, _FUN_55b60
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5aebc:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	move.l	8(sp),d1
-	jsr	-216(a6)                           ; exec.library AvailMem(requirements:D1)
-	movea.l	(sp)+,a6
-	rts
+; _AvailMem [$5aebc-$5aece] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aece   [$5aece]
-; called from: $5446c, $54c8c, $54e7e, $59b88, $5a2e4, $5a306, _FUN_54462, _FUN_54bae ...
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5aece:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-450(a6)                           ; exec.library CloseDevice(ioRequest:A1)
-	movea.l	(sp)+,a6
-	rts
+; _CloseDevice [$5aece-$5aee0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aee0   [$5aee0]
-; called from: $70c1a, _FUN_52f4e
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5aee0:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
-	movea.l	(sp)+,a6
-	rts
+; _CloseLibrary [$5aee0-$5aef2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aef2   [$5aef2]
-; called from: $543f4, $5442a, $54498, $54c2c, $54c40, $54e74, $54f64, $54fa8 ...
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5aef2:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-456(a6)                           ; exec.library DoIO(ioRequest:A1)
-	movea.l	(sp)+,a6
-	rts
+; _DoIO [$5aef2-$5af04] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af04   [$5af04]
-; called from: _FUN_56d46
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5af04:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-294(a6)                           ; exec.library FindTask(name:A1)
-	movea.l	(sp)+,a6
-	rts
+; _FindTask [$5af04-$5af16] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af16   [$5af16]
-; called from: $54488, $54ca8, $54d8c, $54d9a, $59bae, $59bbc, $5a32c, $70c20 ...
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5af16:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	move.l	12(sp),d0
-	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
-	movea.l	(sp)+,a6
-	rts
+; _FreeMem [$5af16-$5af2c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af2c   [$5af2c]
-; called from: $54dde, $59f14, $59f40, _FUN_54dd4, _FUN_59efc
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5af2c:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
-	movea.l	(sp)+,a6
-	rts
+; _GetMsg [$5af2c-$5af3e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af3e   [$5af3e]
-; called from: $543e0, $54bfa, $54f0c, $59aa0, $5a158, $5a254, _FUN_5439a, _FUN_54bae ...
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long
-;----------------------------------------------------------------------
-_FUN_5af3e:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a0
-	movem.l	12(sp),d0/a1
-	move.l	20(sp),d1
-	jsr	-444(a6)                           ; exec.library OpenDevice(devName:A0, unit:D0, ioRequest:A1, flags:D1)
-	movea.l	(sp)+,a6
-	rts
+; _OpenDevice [$5af3e-$5af5a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af5a   [$5af5a]
-; called from: $70c26, _FUN_52d44
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5af5a:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	move.l	12(sp),d0
-	jsr	-552(a6)                           ; exec.library OpenLibrary(libName:A1, version:D0)
-	movea.l	(sp)+,a6
-	rts
+; _OpenLibrary [$5af5a-$5af70] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af70   [$5af70]
-; called from: $54d7e, _FUN_54d6c
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5af70:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-288(a6)                           ; exec.library RemTask(task:A1)
-	movea.l	(sp)+,a6
-	rts
+; _RemTask [$5af70-$5af82] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af82   [$5af82]
-; called from: $54dcc, $59ef0, _FUN_54da4, _FUN_59ebe
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5af82:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-462(a6)                           ; exec.library SendIO(ioRequest:A1)
-	movea.l	(sp)+,a6
-	rts
+; _SendIO [$5af82-$5af94] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5af94   [$5af94]
-; called from: $54cba, _FUN_54bae
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5af94:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	move.l	12(sp),d0
-	jsr	-300(a6)                           ; exec.library SetTaskPri(task:A1, priority:D0)
-	movea.l	(sp)+,a6
-	rts
+; _SetTaskPri [$5af94-$5afaa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5afaa   [$5afaa]
-; called from: $59f78, _FUN_59f68
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5afaa:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	move.l	8(sp),d0
-	jsr	-318(a6)                           ; exec.library Wait(signalSet:D0)
-	movea.l	(sp)+,a6
-	rts
+; _Wait [$5afaa-$5afbc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5afbc   [$5afbc]
-; called from: _FUN_5750c, _FUN_57678
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5afbc:
-	move.l	a6,-(sp)
-	movea.l	_SysBase(a4),a6
-	movea.l	8(sp),a1
-	jsr	-474(a6)                           ; exec.library WaitIO(ioRequest:A1)
-	movea.l	(sp)+,a6
-	rts
+; _WaitIO [$5afbc-$5afce] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5afce   [$5afce]
-; called from: $54540, $54886, $5494a, _FUN_544e8, _FUN_547e6, _FUN_54890
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5afce:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	jsr	-462(a6)                           ; graphics.library DisownBlitter()
-	movea.l	(sp)+,a6
-	rts
+; _DisownBlitter [$5afce-$5afdc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5afdc   [$5afdc]
-; called from: $70c2c, _FUN_52d44, _FUN_53d88, _FUN_53e98
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_FUN_5afdc:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	movem.l	8(sp),a0-a1
-	move.l	16(sp),d0
-	jsr	-192(a6)                           ; graphics.library LoadRGB4(viewPort:A0, colors:A1, count:D0)
-	movea.l	(sp)+,a6
-	rts
+; _LoadRGB4 [$5afdc-$5aff4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aff4   [$5aff4]
-; called from: $544ee, _FUN_544e8
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5aff4:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	jsr	-456(a6)                           ; graphics.library OwnBlitter()
-	movea.l	(sp)+,a6
-	rts
+; _OwnBlitter [$5aff4-$5b002] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b002   [$5b002]
-; called from: $70c32, _FUN_53650, _FUN_537ce
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long
-;----------------------------------------------------------------------
-_FUN_5b002:
-	movem.l	d2-d3/a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	movea.l	16(sp),a1
-	movem.l	20(sp),d0-d3
-	jsr	-306(a6)                           ; graphics.library RectFill(rastPort:A1, xl:D0, yl:D1, xu:D2, yu:D3)
-	movem.l	(sp)+,d2-d3/a6
-	rts
+; _RectFill [$5b002-$5b01e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b01e   [$5b01e]
-; called from: $70c38, _FUN_539f4
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long, 24(sp) long, 28(sp) long
-;----------------------------------------------------------------------
-_FUN_5b01e:
-	movem.l	d2-d5/a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	movea.l	24(sp),a1
-	movem.l	28(sp),d0-d5
-	jsr	-396(a6)                           ; graphics.library ScrollRaster(rastPort:A1, dX:D0, dY:D1, minx:D2, miny:D3, maxx:D4, maxy:D5)
-	movem.l	(sp)+,d2-d5/a6
-	rts
+; _ScrollRaster [$5b01e-$5b03a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b03a   [$5b03a]
-; called from: $70c3e, _FUN_53650, _FUN_53760
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5b03a:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	movea.l	8(sp),a1
-	move.l	12(sp),d0
-	jsr	-342(a6)                           ; graphics.library SetAPen(rastPort:A1, pen:D0)
-	movea.l	(sp)+,a6
-	rts
+; _SetAPen [$5b03a-$5b050] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b050   [$5b050]
-; called from: $70c44, _FUN_539f4
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5b050:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	movea.l	8(sp),a1
-	move.l	12(sp),d0
-	jsr	-348(a6)                           ; graphics.library SetBPen(rastPort:A1, pen:D0)
-	movea.l	(sp)+,a6
-	rts
+; _SetBPen [$5b050-$5b066] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b066   [$5b066]
-; called from: $70c4a, _FUN_53650, _FUN_53760
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5b066:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	movea.l	8(sp),a1
-	move.l	12(sp),d0
-	jsr	-354(a6)                           ; graphics.library SetDrMd(rastPort:A1, drawMode:D0)
-	movea.l	(sp)+,a6
-	rts
+; _SetDrMd [$5b066-$5b07c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b07c   [$5b07c]
-; called from: $54500, $5485c, $5492a, _FUN_544e8, _FUN_547e6, _FUN_54890
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5b07c:
-	move.l	a6,-(sp)
-	movea.l	_GfxBase(a4),a6
-	jsr	-228(a6)                           ; graphics.library WaitBlit()
-	movea.l	(sp)+,a6
-	rts
+; _WaitBlit [$5b07c-$5b08a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b08a   [$5b08a]
-; called from: $70c50, _FUN_52d44
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5b08a:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-54(a6)                            ; intuition.library ClearMenuStrip(Window:A0)
-	movea.l	(sp)+,a6
-	rts
+; _ClearMenuStrip [$5b08a-$5b09c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b09c   [$5b09c]
-; called from: $70c56, _FUN_52f4e
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5b09c:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-66(a6)                            ; intuition.library CloseScreen(Screen:A0)
-	movea.l	(sp)+,a6
-	rts
+; _CloseScreen [$5b09c-$5b0ae] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b0ae   [$5b0ae]
-; called from: $70c5c, _FUN_52f4e
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5b0ae:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-72(a6)                            ; intuition.library CloseWindow(Window:A0)
-	movea.l	(sp)+,a6
-	rts
+; _CloseWindow [$5b0ae-$5b0c0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b0c0   [$5b0c0]
-; called from: $70c62, _FUN_52d44
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5b0c0:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-198(a6)                           ; intuition.library OpenScreen(OSargs:A0)
-	movea.l	(sp)+,a6
-	rts
+; _OpenScreen [$5b0c0-$5b0d2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b0d2   [$5b0d2]
-; called from: $70c68, _FUN_52d44
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5b0d2:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-204(a6)                           ; intuition.library OpenWindow(OWargs:A0)
-	movea.l	(sp)+,a6
-	rts
+; _OpenWindow [$5b0d2-$5b0e4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b0e4   [$5b0e4]
-; called from: $70c6e, _FUN_52d44, _FUN_52f9c, _FUN_52fe0
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5b0e4:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	jsr	-252(a6)                           ; intuition.library ScreenToFront(Screen:A0)
-	movea.l	(sp)+,a6
-	rts
+; _ScreenToFront [$5b0e4-$5b0f6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b0f6   [$5b0f6]
-; called from: $59be6, $59c00, $59c38, $59c5a, $59e92, $59eb4, _FUN_59bca, _FUN_59c0e ...
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long, 24(sp) long
-;----------------------------------------------------------------------
-_FUN_5b0f6:
-	movem.l	d2-d3/a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movem.l	16(sp),a0-a1
-	movem.l	24(sp),d0-d3
-	jsr	-270(a6)                           ; intuition.library SetPointer(Window:A0, Pointer:A1, Height:D0, Width:D1, Xoffset:D2, Yoffset:D3)
-	movem.l	(sp)+,d2-d3/a6
-	rts
+; _SetPointer [$5b0f6-$5b114] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5b114   [$5b114]
-; called from: $70c74, _FUN_52d44
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5b114:
-	move.l	a6,-(sp)
-	movea.l	_IntuitionBase(a4),a6
-	movea.l	8(sp),a0
-	move.l	12(sp),d0
-	jsr	-282(a6)                           ; intuition.library ShowTitle(Screen:A0, ShowIt:D0)
-	movea.l	(sp)+,a6
-	rts
+; _ShowTitle [$5b114-$5b12a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5b12a   [$5b12a]
