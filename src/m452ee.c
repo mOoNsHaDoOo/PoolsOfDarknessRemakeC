@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_7250a;
 extern volatile UBYTE DAT_72727;
 extern volatile BYTE DAT_72fe6[];
 extern UBYTE * volatile DAT_757c2;
@@ -60,7 +61,8 @@ void FUN_452ee(WORD p1)
   else {
     FUN_5ab68(local_8,(LONG)LAB_45486);
   }
-  p2 = FUN_3d578((LONG)LAB_4548b,(WORD)((ULONG)local_8 >> 0x10));
+  p2 = FUN_3d578((LONG)LAB_4548b,(LONG)local_8,
+                 *(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
   FUN_5ab68(local_8,p2);
   *(UBYTE *)(local_8 + 0x29) = 0;
   (&DAT_77b80)[uVar1] = (UBYTE)p1 & 0x7f;

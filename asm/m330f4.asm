@@ -4,15 +4,160 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_332c8
-	xdef	_LAB_33304
-	xdef	_LAB_33315
-	xdef	_LAB_3333d
-	xref	_FUN_330f4
+	xdef	_FUN_330f4
+	xref	_ALV_701b6
+	xref	_ALV_7021c
+	xref	_ALV_70372
+	xref	_ALV_70390
+	xref	_ALV_703a2
+	xref	_ALV_704d4
+	xref	_ALV_705d0
+	xref	_CurrentPlayer
+	xref	_DAT_76c40
+	xref	_DAT_77ae4
 
 	section	text,code
 
-; _FUN_330f4 [$330f4-$33296] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_330f4   [$330f4]
+; called from: _FUN_3190a
+; stack parameters: 4(sp) ptr, 8(sp) ptr
+;----------------------------------------------------------------------
+_FUN_330f4:
+	movem.l	d2-d4/a2,-(sp)
+	movea.l	20(sp),a2
+	cmpi.b	#$49,46(a2)
+	bne.w	_LAB_33130
+	pea	_LAB_33296(pc)
+	move.w	#1,-(sp)
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	move.w	#$16,-(sp)
+	move.w	#$26,-(sp)
+	move.w	#$15,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	lea	18(sp),sp
+_LAB_3312a:
+	movem.l	(sp)+,d2-d4/a2
+	rts
+_LAB_33130:
+	moveq	#0,d2
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	move.l	a2,-(sp)
+	move.l	_DAT_77ae4(a4),-(sp)
+	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	move.l	a2,-(sp)
+	pea	_LAB_332c8(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#8,sp
+	move.l	d0,-(sp)
+	move.w	#1,-(sp)
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	move.w	#$16,-(sp)
+	move.w	#$26,-(sp)
+	move.w	#$15,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	move.w	#1,-(sp)
+	pea	_LAB_332f5(pc)
+	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	tst.b	d0
+	lea	40(sp),sp
+	beq.w	_LAB_331dc
+	move.l	_DAT_76c40(a4),d4
+	movea.l	_CurrentPlayer(a4),a0
+	moveq	#0,d0
+	move.w	76(a0),d0
+	move.l	d0,d3
+	cmpi.l	#$14,d3
+	blt.w	_LAB_331ae
+	moveq	#1,d2
+	movea.l	_CurrentPlayer(a4),a0
+	adda.l	#$4c,a0
+	addi.w	#$ffec,(a0)
+	bra.w	_LAB_331dc
+_LAB_331ae:
+	move.l	d4,d0
+	add.l	d3,d0
+	cmpi.l	#$14,d0
+	blt.w	_LAB_331ce
+	moveq	#1,d2
+	movea.l	_CurrentPlayer(a4),a0
+	clr.w	76(a0)
+	moveq	#$14,d0
+	sub.l	d3,d0
+	sub.l	d0,_DAT_76c40(a4)
+	bra.w	_LAB_331dc
+_LAB_331ce:
+	pea	_LAB_33304(pc)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	addq.w	#4,sp
+_LAB_331dc:
+	tst.b	d2
+	beq.w	_LAB_33274
+	move.b	54(a2),d0
+	andi.b	#7,d0
+	bne.w	_LAB_3321e
+	move.l	a2,-(sp)
+	pea	_LAB_33315(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#8,sp
+	move.l	d0,-(sp)
+	move.w	#1,-(sp)
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	move.w	#$16,-(sp)
+	move.w	#$26,-(sp)
+	move.w	#$15,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	lea	18(sp),sp
+	bra.w	_LAB_33274
+_LAB_3321e:
+	move.b	54(a2),d0
+	andi.b	#$f8,d0
+	move.b	d0,54(a2)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	move.l	a2,-(sp)
+	move.l	_DAT_77ae4(a4),-(sp)
+	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	move.l	a2,-(sp)
+	pea	_LAB_3333d(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#8,sp
+	move.l	d0,-(sp)
+	move.w	#1,-(sp)
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	move.w	#$16,-(sp)
+	move.w	#$26,-(sp)
+	move.w	#$15,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	movea.l	58(sp),a0
+	move.b	#1,(a0)
+	lea	34(sp),sp
+_LAB_33274:
+	tst.b	d2
+	beq.w	_LAB_3327c
+	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+_LAB_3327c:
+	move.w	#$16,-(sp)
+	move.w	#$26,-(sp)
+	move.w	#$15,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	addq.w	#8,sp
+	bra.w	_LAB_3312a
 _LAB_33296:
 	dc.b	'Fool! You must remove them from the bundle first!',0
 _LAB_332c8:

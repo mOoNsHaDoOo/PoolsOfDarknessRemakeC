@@ -38,7 +38,8 @@ LIBBASE = {0x77f94: 0xA10000, 0x77f82: 0xA20000, 0x77fb2: 0xA20000,
            0x738da: 0xA30000, 0x738de: 0xA40000}
 LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'intuition'}
 ARGSIZE = {}
-ARGLAYOUT = {}                         # function name -> bytes of stack parameters
+ARGLAYOUT = {}
+VARIADIC = set()                     # names of variadic callees                         # function name -> bytes of stack parameters
 RUNTIME = 0x5a000
 ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
 MAXSTEPS = 200000
@@ -156,6 +157,19 @@ class Runner:
                         v = self.norm_ptr(x, v)
                 norm.append(v)
                 k += psz
+            if nm in VARIADIC:
+                # extra arguments: as many bytes as the caller pops after
+                # the call (addq.w #n,sp / lea n(sp),sp at the return address)
+                ra = mem.r32(sp)
+                op = mem.r16(ra)
+                npop = 0
+                if op & 0xf1ff == 0x504f:
+                    npop = ((op >> 9) & 7) or 8
+                elif op == 0x4fef:
+                    npop = mem.r16(ra + 2)
+                extra = npop - n
+                if 0 < extra <= 64:
+                    norm.append(('VA', bytes(mem.r_block(sp + 4 + n, extra))))
             self.events.append(('call', nm, tuple(norm)))
             self.ret(hash_ret(self.events))
 
@@ -293,6 +307,11 @@ def setup():
     for f, fr in frames.items():
         ARGSIZE['FUN_%05x' % int(f, 16)] = sum(s for o, s, k in fr['params'])
         ARGLAYOUT['FUN_%05x' % int(f, 16)] = [s for o, s, k in fr['params']]
+        ps = fr['params']
+        if len(ps) >= 2 and ps[-1][2] == 'addr' and sum(1 for x in ps if x[2] == 'addr') == 1:
+            VARIADIC.add('FUN_%05x' % int(f, 16))
+            ARGSIZE['FUN_%05x' % int(f, 16)] = sum(x[1] for x in ps[:-1])
+            ARGLAYOUT['FUN_%05x' % int(f, 16)] = [x[1] for x in ps[:-1]]
     ea = {}
     for f in db['functions']:
         a = int(f, 16)
@@ -372,6 +391,21 @@ def test(addr, ncases=24):
             if fa != fb or ea[:fa] != eb[:fb]:
                 return addr, 'FAIL', 'case %d: fault/events differ: A=%s B=%s' % (case, ea[:(fa or 0) + 1][-2:], eb[:(fb or 0) + 1][-2:])
             continue
+        def trimva(ev, other):
+            out = []
+            for i, e in enumerate(ev):
+                o = other[i] if i < len(other) else None
+                if e[0] == 'call' and o and o[0] == 'call' and e[1] == o[1]:
+                    a = [x for x in e[2] if not (isinstance(x, tuple) and x[:1] == ('VA',))]
+                    va = [x for x in e[2] if isinstance(x, tuple) and x[:1] == ('VA',)]
+                    vo = [x for x in o[2] if isinstance(x, tuple) and x[:1] == ('VA',)]
+                    if va and vo:
+                        k = min(len(va[0][1]), len(vo[0][1]))
+                        a.append(('VA', va[0][1][:k]))
+                    e = (e[0], e[1], tuple(a))
+                out.append(e)
+            return out
+        ea, eb = trimva(ea, eb), trimva(eb, ea)
         if ea != eb:
             k = next((i for i in range(min(len(ea), len(eb))) if ea[i] != eb[i]), min(len(ea), len(eb)))
             return addr, 'FAIL', 'case %d: events differ at #%d: A=%s B=%s' % (

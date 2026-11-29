@@ -51,7 +51,7 @@ void FUN_28cbc(UBYTE *p1,WORD p2)
           FUN_29cde((UBYTE *)p1_00,(UWORD)bVar2,p2_00,0);
         }
         else {
-          FUN_2cb00((UWORD)bVar2,p2_00,0xf,0,(LONG)LAB_28e2e,(WORD)((ULONG)(p1_00 + 0x18) >> 0x10));
+          FUN_2cb00((UWORD)bVar2,p2_00,0xf,0,(LONG)LAB_28e2e,p1_00 + 0x18);
         }
         if (*(UBYTE *)((LONG)p1_00 + 0x187) < 0x33) {
           iVar1 = 1;

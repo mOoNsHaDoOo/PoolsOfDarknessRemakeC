@@ -335,13 +335,10 @@ void FUN_38276(void)
 void FUN_38300(void)
 
 {
-  WORD p6;
-  
   FUN_489ce();
-  p6 = 1;
   FUN_2c53c(1);
   FUN_381ee();
-  FUN_2cb00(7,0x18,10,6,(LONG)LAB_38374,p6);
+  FUN_2cb00(7,0x18,10,6,(LONG)LAB_38374);
   FUN_38a7c();
   FUN_587b0();
   FUN_587c6(1);

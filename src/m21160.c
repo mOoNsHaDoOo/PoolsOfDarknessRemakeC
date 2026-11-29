@@ -29,7 +29,7 @@ void FUN_21160(UBYTE *p1,UBYTE *p2,LONG p3)
     }
     if (p1[(WORD)uVar2] == '~') {
       FUN_3d2ae(p1,uVar2 + 1,1);
-      FUN_55c14((LONG)p2,(LONG)LAB_21218,(WORD)((ULONG)p2 >> 0x10));
+      FUN_55c14((LONG)p2,(LONG)LAB_21218,(LONG)p2,(WORD)(BYTE)p1[(WORD)uVar2]);
       *(BYTE *)p3 = *(BYTE *)p3 + '\x01';
     }
     uVar2 = (UWORD)(UBYTE)((BYTE)uVar2 + 1);

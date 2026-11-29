@@ -28,6 +28,9 @@ convertiti), leggibile e commentato.
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3); il build ibrido arriva all'intro e al
   titolo in FS-UAE
+* 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
+  sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
+  argomenti e il test differenziale confronta anche quelli variabili
 * 543 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)

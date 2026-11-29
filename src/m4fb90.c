@@ -9,13 +9,16 @@ extern volatile UBYTE DAT_73882;
 extern volatile LONG DAT_73884;
 extern volatile UBYTE DAT_73888;
 extern volatile UWORD DAT_7388a;
+extern volatile LONG DAT_73894;
 extern volatile LONG DAT_75098;
 extern volatile UBYTE DAT_7509c;
 extern volatile UBYTE DAT_7509d;
 extern volatile LONG DAT_7509e;
+extern volatile LONG DAT_752a6;
 extern __far UBYTE LAB_4fce4;
 extern __far BYTE LAB_4fce8[];
 extern __far BYTE LAB_4fdd8[];
+extern __far BYTE LAB_4fe0a[];
 
 /*
  * FUN_4fb90   [$4fb90, original module m4fb90]
@@ -137,5 +140,20 @@ void FUN_4fd9c(WORD p1,LONG p2,WORD p3)
   FUN_5ab68((LONG)auStack_53,p2);
   FUN_56768(auStack_53,(LONG)LAB_4fdd8,1);
   FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
+  return;
+}
+
+/*
+ * FUN_4fddc   [$4fddc, original module m4fb90]
+ * called from: FUN_2d7f2
+ */
+void FUN_4fddc(LONG p1)
+
+{
+  DAT_73894 = FUN_55b60(p1);
+  if (DAT_73894 == 0) {
+    FUN_4e5b8((LONG)LAB_4fe0a);
+  }
+  DAT_752a6 = p1;
   return;
 }

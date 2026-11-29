@@ -4,64 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51b80
-	xref	_ALV_7088e
-	xref	_ALV_70a20
+	xdef	_LAB_51c06
+	xdef	_LAB_51c24
+	xref	_FUN_51b80
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_51b80   [$51b80]
-; called from: $70962, _FUN_2c57e, _FUN_2c5e8, _FUN_2c6f0, _FUN_2c76c, _FUN_2c804, _FUN_3faf0, _FUN_4fe28 ...
-; stack parameters: 4(sp) ptr, 8(sp) word
-;----------------------------------------------------------------------
-_FUN_51b80:
-	link.w	a5,#$ffec
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d2
-	move.w	#$10,-(sp)
-	pea	-20(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	cmpi.l	#$474c4942,-20(a5)
-	lea	10(sp),sp
-	beq.w	_LAB_51bc0
-	pea	_LAB_51c06(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	moveq	#0,d0
-	addq.w	#4,sp
-_LAB_51bb8:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_51bc0:
-	tst.w	d2
-	blt.w	_LAB_51bca
-	cmp.w	-12(a5),d2
-	blt.w	_LAB_51bde
-_LAB_51bca:
-	move.w	-12(a5),-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_51c24(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	moveq	#0,d0
-	addq.w	#8,sp
-	bra.w	_LAB_51bb8
-_LAB_51bde:
-	move.w	#4,-(sp)
-	pea	-4(a5)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	add.l	a2,d0
-	addi.l	#$10,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.l	-4(a5),d0
-	add.l	a2,d0
-	lea	10(sp),sp
-	bra.w	_LAB_51bb8
+; _FUN_51b80 [$51b80-$51c06] is implemented in C (src/)
 _LAB_51c06:
 	dc.b	'LBIBase: Invalid Library File',0
 _LAB_51c24:

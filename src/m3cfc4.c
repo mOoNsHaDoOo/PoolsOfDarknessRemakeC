@@ -212,7 +212,7 @@ void FUN_3d302(UBYTE *p1,WORD p2,UBYTE *p3)
   ULONG uVar3;
   
   if (*(WORD *)(p3 + 2) < p2) {
-    FUN_4e5b8((LONG)LAB_3d3be,p2);
+    FUN_4e5b8((LONG)LAB_3d3be,p2,*(UWORD *)(p3 + 2));
   }
   else {
     uVar3 = 0;
@@ -231,7 +231,7 @@ void FUN_3d302(UBYTE *p1,WORD p2,UBYTE *p3)
       *(LONG *)p1 = *(LONG *)(p3 + 4) + (LONG)(iVar1 * *(WORD *)(p3 + 2));
     }
     else {
-      FUN_4e5b8((LONG)LAB_3d3dd,iVar1 + 1);
+      FUN_4e5b8((LONG)LAB_3d3dd,iVar1 + 1,*(UWORD *)p3);
       *(ULONG *)p1 = 0;
     }
   }

@@ -69,12 +69,13 @@ void FUN_33d78(UBYTE *p1)
     bVar2 = FUN_4d01e(p1,3);
     cVar3 = FUN_23b9e(local_8,(UWORD)bVar2 * 2,p3);
     if (cVar3 == '\0') {
-      lVar1 = FUN_3d578((LONG)LAB_33e69,(WORD)((ULONG)(local_8 + 0x60) >> 0x10));
+      lVar1 = FUN_3d578((LONG)LAB_33e69,(WORD)((ULONG)(local_8 + 0x60) >> 0x10),(WORD)(local_8 + 0x60));
       FUN_29b9e(lVar1);
     }
     else {
       FUN_28cbc(local_8,1);
-      lVar1 = FUN_3d578((LONG)LAB_33e56,(WORD)((ULONG)(local_8 + 0x60) >> 0x10));
+      lVar1 = FUN_3d578((LONG)LAB_33e56,(WORD)((ULONG)(local_8 + 0x60) >> 0x10),(WORD)(local_8 + 0x60),3,
+                        0x3e5b);
       FUN_29b9e(lVar1);
     }
     FUN_22fac(p1,0x8c,0x5a0,0,0);

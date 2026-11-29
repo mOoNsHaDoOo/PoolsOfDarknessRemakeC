@@ -138,7 +138,7 @@ def main():
         name = names.get(fa, 'FUN_%05x' % fa)
         ps = fr['params']
         va = ''
-        if ps and ps[-1][2] == 'addr':
+        if len(ps) >= 2 and ps[-1][2] == 'addr' and sum(1 for x in ps if x[2] == 'addr') == 1:
             # the address of the last parameter is taken: va_start of a
             # variadic function (printf family): fixed part only + '...'
             ps = ps[:-1]

@@ -4,58 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51952
-	xdef	_FUN_51968
+	xdef	_LAB_519a6
+	xref	_FUN_51952
 	xref	_FUN_51966
-	xref	_FUN_523f0
-	xref	_ALV_7088e
-	xref	_DAT_77ee4
-	xref	_DAT_77ee6
-	xref	_DAT_77ef6
+	xref	_FUN_51968
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_51952   [$51952]
-; called from: _FUN_4e220
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_51952:
-	clr.w	_DAT_77ee4(a4)
-	pea	_FUN_523f0
-	pea	($474c4942).l
-	bsr.w	_FUN_51968
-	addq.w	#8,sp
-	rts
+; _FUN_51952 [$51952-$51966] is implemented in C (src/)
 
 ; _FUN_51966 [$51966-$51968] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_51968   [$51968]
-; called from: _FUN_4fd7e, _FUN_51952
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_51968:
-	cmpi.w	#3,_DAT_77ee4(a4)
-	bge.w	_LAB_5199a
-	move.w	_DAT_77ee4(a4),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77ee6(a4),a0
-	move.l	4(sp),0(a0,d0.l)
-	move.w	_DAT_77ee4(a4),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77ef6(a4),a0
-	move.l	8(sp),0(a0,d0.l)
-	addq.w	#1,_DAT_77ee4(a4)
-	bra.w	_LAB_519a4
-_LAB_5199a:
-	pea	_LAB_519a6(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	addq.w	#4,sp
-_LAB_519a4:
-	rts
+; _FUN_51968 [$51968-$519a6] is implemented in C (src/)
 _LAB_519a6:
 	dc.b	'Too many library signatures',0
 

@@ -162,18 +162,16 @@ void FUN_16506(void)
 
 {
   BYTE cVar1;
-  WORD p6;
   ULONG *local_8;
   
   DAT_76950 = 0;
   DAT_75e24 = 0;
-  p6 = 4;
   FUN_27034(4);
   DAT_76951 = 0xff;
   DAT_75b12 = 4;
   FUN_381ee();
   DAT_75b12 = 5;
-  FUN_2cb00(0,0x18,10,0,(LONG)LAB_16618,p6);
+  FUN_2cb00(0,0x18,10,0,(LONG)LAB_16618);
   DAT_75e28 = 0;
   DAT_75e21 = 0;
   DAT_75e22 = 0xf;

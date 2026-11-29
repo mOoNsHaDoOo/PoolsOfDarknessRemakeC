@@ -21,7 +21,8 @@ void FUN_414f0(void)
   BYTE cVar1;
   UBYTE *local_8;
   
-  p6 = FUN_3d578((LONG)LAB_4154c,(WORD)((ULONG)DAT_72030 >> 0x10));
+  p6 = FUN_3d578((LONG)LAB_4154c,(LONG)DAT_72030)
+  ;
   FUN_45e88((UWORD)DAT_758e2,0,1,0,0,p6);
   cVar1 = FUN_2a6c6(DAT_757f2,0x22,(UBYTE *)&local_8);
   if (cVar1 != '\0') {

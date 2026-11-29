@@ -38,7 +38,7 @@ void FUN_40d80(void)
       }
     }
   }
-  p6 = FUN_3d578((LONG)LAB_40e20,(WORD)((ULONG)DAT_71fd4 >> 0x10));
+  p6 = FUN_3d578((LONG)LAB_40e20,DAT_71fd4);
   FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p6);
   return;
 }

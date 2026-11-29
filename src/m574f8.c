@@ -8,7 +8,13 @@
 extern volatile UBYTE DAT_73f45;
 extern volatile UBYTE DAT_75720;
 extern volatile LONG DAT_75722;
+extern volatile ULONG DAT_75726;
+extern volatile UBYTE DAT_7572a;
+extern volatile UBYTE DAT_7572b;
+extern volatile LONG DAT_7572e;
+extern volatile WORD DAT_75732;
 extern volatile LONG DAT_77f8a;
+extern __far BYTE LAB_58756[];
 
 /*
  * FUN_574f8   [$574f8, original module m574f8]
@@ -201,5 +207,24 @@ void FUN_5836e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   else {
     FUN_578c2(p1,p2,(UBYTE *)CONCAT22(p3,p4));
   }
+  return;
+}
+
+/*
+ * FUN_5871c   [$5871c, original module m574f8]
+ * called from: FUN_2d7f2
+ */
+void FUN_5871c(WORD p1)
+
+{
+  DAT_75732 = p1;
+  DAT_7572e = FUN_55b54(p1 << 5);
+  if (DAT_7572e == 0) {
+    FUN_55bee((LONG)LAB_58756);
+    FUN_5ab88(1);
+  }
+  DAT_7572a = 0;
+  DAT_7572b = 0;
+  DAT_75726 = 0;
   return;
 }

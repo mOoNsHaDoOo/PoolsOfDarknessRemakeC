@@ -10,8 +10,6 @@ extern volatile WORD DAT_75034;
 extern volatile UWORD DAT_75036;
 extern volatile UWORD DAT_75038;
 extern volatile LONG DAT_77d94;
-extern __far BYTE LAB_4e588[];
-extern __far BYTE LAB_4e5b4[];
 extern __far BYTE LAB_4e672[];
 
 /*
@@ -288,46 +286,23 @@ void FUN_4e52e(WORD p1,WORD p2)
 }
 
 /*
- * FUN_4e562   [$4e562, original module m4e220]
- * called from: FUN_4e58c, FUN_4e5b8
- */
-void FUN_4e562(LONG p1,WORD p2)
-
-{
-  FUN_56262((UBYTE *)p1,(LONG)&p2,FUN_4e538,(LONG)LAB_4e588,(LONG)FUN_4e4fa);
-  return;
-}
-
-/*
- * FUN_4e58c   [$4e58c, original module m4e220]
- * called from: FUN_1d248, FUN_1f640, FUN_2cb00, FUN_2cd42, FUN_2d8a0, FUN_37f40, FUN_4e6aa, FUN_4ec0c ...
- */
-void FUN_4e58c(WORD p1,WORD p2,WORD p3,LONG p4,WORD p5)
-
-{
-  FUN_4e4c6(p3);
-  FUN_4e4e0(p1,p2);
-  FUN_4e562((LONG)LAB_4e5b4,(WORD)((ULONG)p4 >> 0x10));
-  return;
-}
-
-/*
  * FUN_4e5b8   [$4e5b8, original module m4e220]
  * called from: FUN_26eea, FUN_27724, FUN_3d302, FUN_3d3fc, FUN_3da52, FUN_3fa6c, FUN_4bd9a, FUN_4e67c ...
  */
-void FUN_4e5b8(LONG p1,WORD p2)
+void FUN_4e5b8(LONG p1,...)
 
 {
   BYTE cVar2;
   BYTE cVar3;
   WORD sVar1;
+  UWORD uStack00000008;
   
   cVar2 = FUN_5338a();
   FUN_53362(1);
   FUN_53650(0x1fa0,8000,0x1fa4,0x1fe0,0xf);
   FUN_4e4c6(0xf0);
   FUN_4e4e0(0x1fa0,8000);
-  FUN_4e562((LONG)LAB_4e672,(WORD)((ULONG)p1 >> 0x10));
+  FUN_4e562((LONG)LAB_4e672,p1,&uStack00000008);
   FUN_574ba();
   FUN_4e2be();
   do {

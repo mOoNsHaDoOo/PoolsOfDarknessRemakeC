@@ -10,7 +10,7 @@
 	xdef	_FUN_39666
 	xdef	_FUN_39a7a
 	xdef	_FUN_39b4e
-	xdef	_FUN_39d90
+	xdef	_LAB_39df4
 	xref	_FUN_3819a
 	xref	_FUN_38300
 	xref	_FUN_383a4
@@ -27,26 +27,20 @@
 	xref	_FUN_39834
 	xref	_FUN_39ae4
 	xref	_FUN_39b60
+	xref	_FUN_39d90
 	xref	_FUN_39e18
-	xref	_FUN_3b3b8
 	xref	_ALV_70036
-	xref	_ALV_7036c
 	xref	_ALV_7039c
-	xref	_ALV_704c2
 	xref	_ALV_705f4
-	xref	_ALV_706de
 	xref	_ALV_70864
 	xref	_ALV_70ac2
 	xref	_ALV_70b5e
 	xref	_ALV_70b6a
-	xref	_ALV_70b82
-	xref	_ALV_70b88
 	xref	_ALV_70b8e
 	xref	_DAT_7235e
 	xref	_DAT_72360
 	xref	_DAT_72362
 	xref	_DAT_72363
-	xref	_DAT_72368
 	xref	_DAT_731ba
 	xref	_DAT_74f2e
 	xref	_DAT_74f2f
@@ -595,42 +589,7 @@ _FUN_39b4e:
 
 ; _FUN_39b60 [$39b60-$39d90] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_39d90   [$39d90]
-; called from: _FUN_3a1b8, _FUN_3a3f2, _FUN_3a55a, _FUN_3a6ec, _FUN_3a856, _FUN_3aa40, _FUN_3abbe, _FUN_3b04e ...
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_39d90:
-	movem.l	d2,-(sp)
-	move.b	9(sp),d2
-	cmpi.b	#6,d2
-	bne.w	_LAB_39dd4
-	cmpi.b	#6,_DAT_72368(a4)
-	beq.w	_LAB_39dd4
-	jsr	_ALV_70b82(a4)                     ; far call -> _FUN_59bca
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
-	pea	_LAB_39df4(pc)
-	move.w	#6,-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$18,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	move.w	#6,-(sp)
-	clr.w	-(sp)
-	jsr	_FUN_3b3b8
-	lea	16(sp),sp
-	bra.w	_LAB_39dea
-_LAB_39dd4:
-	cmpi.b	#6,_DAT_72368(a4)
-	bne.w	_LAB_39dea
-	cmpi.b	#6,d2
-	beq.w	_LAB_39dea
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
-	jsr	_ALV_70b88(a4)                     ; far call -> _FUN_59c0e
-_LAB_39dea:
-	move.b	d2,_DAT_72368(a4)
-	movem.l	(sp)+,d2
-	rts
+; _FUN_39d90 [$39d90-$39df4] is implemented in C (src/)
 _LAB_39df4:
 	dc.b	'Edit Name: Press return when done.',0
 	dc.b	$00

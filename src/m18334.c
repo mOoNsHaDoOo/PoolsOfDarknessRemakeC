@@ -43,7 +43,7 @@ void FUN_18334(UBYTE *p1)
         cVar2 = FUN_495b8((LONG)p1);
         p2 = (WORD)cVar2;
         cVar2 = FUN_4958c((LONG)p1);
-        FUN_49334((WORD)cVar2,p2,(WORD)((ULONG)uVar4 >> 0x10),(WORD)uVar4);
+        FUN_49334((WORD)cVar2,p2,(LONG)uVar4);
         *(UBYTE *)(*(LONG *)(p1_00 + 0x40) + 9) = 0;
         FUN_1929c((LONG)p1_00,p1);
         FUN_1930c(p1_00,(LONG)p1,0,0,(LONG)&uStack_5);

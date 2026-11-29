@@ -27,8 +27,9 @@ void FUN_50b16(WORD p1,WORD p2)
   UBYTE local_5;
   
   p3 = &uStack_c;
+  sVar2 = p2;
   puVar1 = (UBYTE *)FUN_51420(p1);
-  puVar1 = (UBYTE *)FUN_4fe28(puVar1,p2,(LONG)p3);
+  puVar1 = (UBYTE *)FUN_4fe28(puVar1,sVar2,(LONG)p3);
   if (puVar1 != (UBYTE *)0x0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
@@ -57,7 +58,7 @@ void FUN_50b16(WORD p1,WORD p2)
       FUN_53f10();
     }
     else {
-      FUN_4e5b8((LONG)LAB_50c04,p1);
+      FUN_4e5b8((LONG)LAB_50c04,p1,p2);
     }
   }
   return;

@@ -5,16 +5,13 @@
 	include	"pod.i"
 
 	xdef	_FUN_4f1bc
-	xdef	_FUN_4f206
+	xdef	_LAB_4f22a
 	xref	_FUN_4f100
+	xref	_FUN_4f206
 	xref	_FUN_4f3b6
-	xref	_FUN_55bee
 	xref	_ALV_708e2
-	xref	_ALV_70a38
 	xref	_ALV_70aaa
 	xref	_ALV_70be8
-	xref	_ALV_70bf4
-	xref	_DAT_75092
 	xref	_DAT_77de4
 
 	section	text,code
@@ -47,23 +44,7 @@ _FUN_4f1bc:
 _LAB_4f202:
 	dc.b	$73,$6c,$62,$00
 
-;----------------------------------------------------------------------
-; _FUN_4f206 (unreferenced)   [$4f206]
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_FUN_4f206:
-	move.w	4(sp),-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
-	move.l	d0,_DAT_75092(a4)
-	addq.w	#2,sp
-	bne.w	_LAB_4f228
-	pea	_LAB_4f22a(pc)
-	jsr	_FUN_55bee
-	move.w	#1,-(sp)
-	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
-	addq.w	#6,sp
-_LAB_4f228:
-	rts
+; _FUN_4f206 [$4f206-$4f22a] is implemented in C (src/)
 _LAB_4f22a:
 	dc.b	'Insufficient memory in MLoad'
 	dc.b	$0a,$00

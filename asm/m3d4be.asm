@@ -11,7 +11,12 @@
 	xdef	_FUN_3d6fc
 	xdef	_FUN_3d766
 	xdef	_FUN_3d7d0
-	xdef	_FUN_3d8a4
+	xdef	_LAB_3d9f8
+	xdef	_LAB_3d9fc
+	xdef	_LAB_3da12
+	xdef	_LAB_3da17
+	xdef	_LAB_3da1b
+	xdef	_LAB_3da1f
 	xref	_FUN_3d10a
 	xref	_FUN_3d4be
 	xref	_FUN_3d4ca
@@ -22,36 +27,18 @@
 	xref	_FUN_3d516
 	xref	_FUN_3d56a
 	xref	_FUN_3d83a
-	xref	_FUN_3da24
-	xref	_ALV_70192
-	xref	_ALV_702e8
-	xref	_ALV_702ee
-	xref	_ALV_702fa
+	xref	_FUN_3d8a4
 	xref	_ALV_70330
-	xref	_ALV_7036c
-	xref	_ALV_704c2
-	xref	_ALV_7057c
-	xref	_ALV_705d0
-	xref	_ALV_706de
 	xref	_ALV_7087c
 	xref	_ALV_708d6
 	xref	_ALV_709fc
 	xref	_ALV_70aa4
-	xref	_ALV_70ac2
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
-	xref	_ALV_70be8
 	xref	_DAT_74f94
 	xref	_DAT_74f98
 	xref	_DAT_74f9a
 	xref	_DAT_74f9e
-	xref	_DAT_75b16
-	xref	_DAT_75b40
-	xref	_DAT_77a73
-	xref	_DAT_77ab6
-	xref	_DAT_77ab7
-	xref	_DAT_77ab8
-	xref	_DAT_77ab9
 
 	section	text,code
 
@@ -478,133 +465,7 @@ _LAB_3d838:
 
 ; _FUN_3d83a [$3d83a-$3d8a4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d8a4   [$3d8a4]
-; called from: $705fc, _FUN_20608, _FUN_2ac02, _FUN_2e46a
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) word (unused), 12(sp) ptr
-;----------------------------------------------------------------------
-_FUN_3d8a4:
-	link.w	a5,#$fffe
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.b	13(a5),d2
-	movea.l	16(a5),a3
-	pea	_LAB_3d9f8(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	addq.w	#8,sp
-	tst.w	d0
-	beq.w	_LAB_3d8cc
-	moveq	#2,d0
-	bra.w	_LAB_3d8ce
-_LAB_3d8cc:
-	moveq	#0,d0
-_LAB_3d8ce:
-	move.w	d0,-(sp)
-	jsr	_ALV_70192(a4)                     ; far call -> _FUN_27034
-	pea	_DAT_75b16(a4)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	tst.w	d0
-	lea	10(sp),sp
-	beq.w	_LAB_3d8ec
-	cmp.b	_DAT_75b40(a4),d2
-	beq.w	_LAB_3d8f2
-_LAB_3d8ec:
-	cmpi.b	#$ff,d2
-	bne.w	_LAB_3d8fa
-_LAB_3d8f2:
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
-_LAB_3d8fa:
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
-	pea	_LAB_3d9fc(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$18,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	jsr	_FUN_3da24
-	move.l	a2,-(sp)
-	pea	_DAT_75b16(a4)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	move.b	d2,_DAT_75b40(a4)
-	pea	-2(a5)
-	moveq	#0,d0
-	move.b	_DAT_77a73(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _FUN_3d0b6
-	move.w	#$32,-(sp)
-	jsr	_ALV_702e8(a4)                     ; far call -> _FUN_2c166
-	lea	2(a3),a0
-	move.l	a0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	pea	-2(a5)
-	move.l	a2,-(sp)
-	pea	_LAB_3da12(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	jsr	_ALV_702ee(a4)                     ; far call -> _FUN_2c16e
-	move.l	2(a3),-(sp)
-	jsr	_ALV_702fa(a4)                     ; far call -> _FUN_2c418
-	move.b	d0,(a3)
-	pea	_LAB_3da17(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	lea	54(sp),sp
-	tst.w	d0
-	beq.w	_LAB_3d990
-	moveq	#0,d0
-	move.b	(a3),d0
-	subq.w	#1,d0
-	move.b	d0,(a3)
-	move.b	#1,1(a3)
-	bra.w	_LAB_3d994
-_LAB_3d990:
-	clr.b	1(a3)
-_LAB_3d994:
-	moveq	#0,d0
-	move.b	(a3),d0
-	subq.w	#1,d0
-	move.b	d0,_DAT_77ab8(a4)
-	pea	_LAB_3da1b(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_3d9c2
-	cmpi.b	#$2c,d2
-	beq.w	_LAB_3d9ba
-	cmpi.b	#$89,d2
-	bne.w	_LAB_3d9c2
-_LAB_3d9ba:
-	move.b	#3,_DAT_77ab7(a4)
-	bra.w	_LAB_3d9e4
-_LAB_3d9c2:
-	pea	_LAB_3da1f(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_3d9e0
-	cmpi.b	#$8f,d2
-	bne.w	_LAB_3d9e0
-	move.b	#1,_DAT_77ab7(a4)
-	bra.w	_LAB_3d9e4
-_LAB_3d9e0:
-	clr.b	_DAT_77ab7(a4)
-_LAB_3d9e4:
-	clr.b	_DAT_77ab6(a4)
-	clr.b	_DAT_77ab9(a4)
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
-	bra.w	_LAB_3d8f2
+; _FUN_3d8a4 [$3d8a4-$3d9f8] is implemented in C (src/)
 _LAB_3d9f8:
 	dc.b	$50,$49,$43,$00
 _LAB_3d9fc:

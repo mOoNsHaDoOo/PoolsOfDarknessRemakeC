@@ -4,13 +4,64 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_41fb2
-	xdef	_LAB_41fb3
-	xref	_FUN_41f36
+	xdef	_FUN_41f36
+	xref	_ALV_70126
+	xref	_ALV_7015c
+	xref	_ALV_70162
+	xref	_ALV_70222
+	xref	_ALV_705d0
+	xref	_DAT_72030
+	xref	_DAT_757f2
+	xref	_DAT_76ad2
 
 	section	text,code
 
-; _FUN_41f36 [$41f36-$41fb2] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_41f36   [$41f36]
+; called from: _FUN_44d32
+; stack parameters: none
+;----------------------------------------------------------------------
+_FUN_41f36:
+	movem.l	a2,-(sp)
+	movea.l	_DAT_757f2(a4),a2
+	move.w	#8,_DAT_76ad2(a4)
+	pea	_LAB_41fb2(pc)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	move.w	#$22,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
+	move.w	#1,-(sp)
+	move.w	#$a,-(sp)
+	move.l	_DAT_72030(a4),-(sp)
+	pea	_LAB_41fb3(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#8,sp
+	move.l	d0,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	cmpi.b	#4,401(a2)
+	lea	32(sp),sp
+	bls.w	_LAB_41fac
+	clr.w	-(sp)
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	addq.w	#4,sp
+	moveq	#0,d1
+	move.b	401(a2),d1
+	sub.w	d0,d1
+	move.w	d1,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_7015c(a4)                     ; far call -> _FUN_2376e
+	lea	10(sp),sp
+_LAB_41fac:
+	movem.l	(sp)+,a2
+	rts
 _LAB_41fb2:
 	dc.b	$00
 _LAB_41fb3:

@@ -157,6 +157,10 @@ def main():
             l = l.split('#')[0].strip()
             if l:
                 manual.add(int(l.split()[0], 16))
+    variadic = set()
+    for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
+        if l.startswith('FUNC ') and l.rstrip().endswith('...'):
+            variadic.add(int(l.split()[1], 16))
     skip_manual = set()
     sm = os.path.join(ROOT, 'c_skip.txt')
     if os.path.exists(sm):
@@ -230,6 +234,11 @@ def main():
         # thunk calls (*_FUN_x)( -> FUN_x(
         t = re.sub(r'\(\*_(FUN_[0-9a-f]+)\)\(', r'\1(', t)
         t = SYMRX.sub(symrep, t)
+        # variadic calls: Ghidra splits a long argument into two words
+        # "(WORD)((ULONG)x >> 0x10),(WORD)x"; the pushed bytes are the same
+        # as one long, so write it as one
+        t = re.sub(r'\(WORD\)\(\(ULONG\)([A-Za-z_][\w.>-]*|\(\w+\)[A-Za-z_]\w*) >> 0x10\),\s*\(WORD\)\1(?=[,)])',
+                   r'(LONG)\1', t)
 
         # numeric constants that are really addresses of code/data objects
         def numrep(m):

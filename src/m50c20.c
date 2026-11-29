@@ -5,6 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UWORD DAT_752ac;
+extern volatile UWORD DAT_752ae;
+extern volatile UWORD DAT_752b0;
+extern volatile LONG DAT_752b2;
+extern volatile LONG DAT_752b6;
+extern volatile UWORD DAT_752ba;
+extern volatile UBYTE DAT_752ec;
+extern volatile UBYTE DAT_77df0;
+extern volatile LONG DAT_77e20;
+extern __far BYTE LAB_50d20[];
 
 /*
  * FUN_50c20   [$50c20, original module m50c20]
@@ -30,4 +40,38 @@ LONG FUN_50c3c(LONG p1,LONG p2)
     p1 = p2;
   }
   return p1;
+}
+
+/*
+ * FUN_50c58   [$50c58, original module m50c20]
+ * called from: FUN_4e220
+ */
+void FUN_50c58(WORD p1,WORD p2)
+
+{
+  LONG lVar1;
+  LONG lVar2;
+  
+  DAT_752ba = 0;
+  FUN_553be(&DAT_77df0,0x30,-1);
+  FUN_553be(&DAT_752ec,0x2a0,0);
+  lVar2 = (LONG)p2 << 10;
+  lVar1 = AvailMem(0x20002);
+  lVar1 = FUN_50c3c((LONG)p1 << 10,lVar1 + -0xa000);
+  lVar2 = FUN_50c20(lVar1,lVar2);
+  lVar1 = AllocMem(lVar2,2);
+  if (lVar1 == 0) {
+    lVar2 = (LONG)p1 << 10;
+    lVar1 = AllocMem(lVar2,2);
+  }
+  DAT_752b6 = lVar1 + lVar2;
+  DAT_77e20 = lVar1;
+  if ((lVar1 == 0) || (lVar2 < (LONG)p1 * 0x400)) {
+    FUN_4e5b8((LONG)LAB_50d20);
+  }
+  DAT_752b2 = lVar2;
+  DAT_752ac = 0;
+  DAT_752ae = 0;
+  DAT_752b0 = 0;
+  return;
 }

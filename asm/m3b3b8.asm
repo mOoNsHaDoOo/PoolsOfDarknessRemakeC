@@ -4,105 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3b3b8
 	xdef	_LAB_3b616
+	xref	_FUN_3b3b8
 	xref	_FUN_3b484
 	xref	_FUN_3b4f8
 	xref	_FUN_3b548
 	xref	_FUN_3b564
 	xref	_FUN_3b57e
 	xref	_FUN_3b598
-	xref	_ALV_701ce
-	xref	_ALV_7036c
-	xref	_ALV_70378
-	xref	_ALV_703d2
-	xref	_CurrentPlayer
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3b3b8   [$3b3b8]
-; called from: _FUN_39d90, _FUN_3a1b8, _FUN_3a3f2, _FUN_3a55a, _FUN_3a6ec, _FUN_3a856, _FUN_3aa40, _FUN_3abbe ...
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_FUN_3b3b8:
-	movem.l	d2-d3,-(sp)
-	move.b	13(sp),d2
-	move.b	15(sp),d3
-	moveq	#0,d0
-	move.b	d3,d0
-	bra.w	_LAB_3b46e
-_LAB_3b3cc:
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_703d2(a4)                     ; far call -> _FUN_312d2
-	addq.w	#4,sp
-	bra.w	_LAB_3b47e
-_LAB_3b3e2:
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	move.w	#$1f,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701ce(a4)                     ; far call -> _FUN_2906e
-	lea	12(sp),sp
-	bra.w	_LAB_3b47e
-_LAB_3b400:
-	tst.b	d2
-	beq.w	_LAB_3b43a
-	move.w	#$10,-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70378(a4)                     ; far call -> _FUN_2d0e4
-	movea.l	_CurrentPlayer(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	lea	20(sp),sp
-	bra.w	_LAB_3b45c
-_LAB_3b43a:
-	movea.l	_CurrentPlayer(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	lea	12(sp),sp
-_LAB_3b45c:
-	bra.w	_LAB_3b47e
-_JTAB_3b45e:
-	dc.w	_LAB_3b3cc-_LAB_3b47c
-	dc.w	_LAB_3b3cc-_LAB_3b47c
-	dc.w	_LAB_3b3cc-_LAB_3b47c
-	dc.w	_LAB_3b3cc-_LAB_3b47c
-	dc.w	_LAB_3b3cc-_LAB_3b47c
-	dc.w	_LAB_3b3cc-_LAB_3b47c
-	dc.w	_LAB_3b400-_LAB_3b47c
-	dc.w	_LAB_3b3e2-_LAB_3b47c
-_LAB_3b46e:
-	cmpi.w	#8,d0
-	bcc.w	_LAB_3b47e
-	add.w	d0,d0
-	move.w	_JTAB_3b45e(pc,d0.w),d0
-_LAB_3b47a:
-	jmp	_LAB_3b47c(pc,d0.w)
-_LAB_3b47c	equ	_LAB_3b47a+2
-_LAB_3b47e:
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_3b3b8 [$3b3b8-$3b484] is implemented in C (src/)
 
 ; _FUN_3b484 [$3b484-$3b4f8] is implemented in C (src/)
 

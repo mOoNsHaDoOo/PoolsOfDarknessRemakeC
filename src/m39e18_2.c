@@ -142,7 +142,7 @@ void FUN_3abbe(void)
             }
           }
           if (bVar1) {
-            FUN_2d460((LONG)LAB_3b037,4,0,(WORD)((ULONG)(CurrentPlayer + 0x18) >> 0x10));
+            FUN_2d460((LONG)LAB_3b037,4,0,CurrentPlayer + 0x18);
             return;
           }
           FUN_3b3b8(0,(UWORD)DAT_72368);
@@ -189,7 +189,7 @@ void FUN_3abbe(void)
       }
     }
     if (bVar1) {
-      FUN_2d460((LONG)LAB_3b020,4,0,(WORD)((ULONG)(CurrentPlayer + 0x18) >> 0x10));
+      FUN_2d460((LONG)LAB_3b020,4,0,CurrentPlayer + 0x18);
     }
     else {
       FUN_3b3b8(0,(UWORD)DAT_72368);

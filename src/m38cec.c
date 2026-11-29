@@ -8,6 +8,7 @@
 extern volatile WORD DAT_7235e;
 extern volatile UBYTE DAT_72362;
 extern volatile BYTE DAT_72363;
+extern volatile BYTE DAT_72368;
 extern volatile LONG DAT_74e30;
 extern volatile LONG DAT_74e34;
 extern volatile BYTE DAT_74e38;
@@ -16,6 +17,7 @@ extern volatile BYTE DAT_74f2c;
 extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_77930;
 extern volatile WORD DAT_77932;
+extern __far BYTE LAB_39df4[];
 
 /*
  * FUN_3909a   [$3909a, original module m38cec]
@@ -204,4 +206,25 @@ LONG FUN_39ae4(WORD p1,UBYTE *p2)
     lVar1 = DAT_74e30;
   }
   return lVar1;
+}
+
+/*
+ * FUN_39d90   [$39d90, original module m38cec]
+ * called from: FUN_3a1b8, FUN_3a3f2, FUN_3a55a, FUN_3a6ec, FUN_3a856, FUN_3aa40, FUN_3abbe, FUN_3b04e ...
+ */
+void FUN_39d90(WORD p1)
+
+{
+  if (((BYTE)p1 == '\x06') && (DAT_72368 != '\x06')) {
+    FUN_59bca();
+    FUN_381ee();
+    FUN_2cb00(0,0x18,10,6,(LONG)LAB_39df4);
+    FUN_3b3b8(0,6);
+  }
+  else if ((DAT_72368 == '\x06') && ((BYTE)p1 != '\x06')) {
+    FUN_489ce();
+    FUN_59c0e();
+  }
+  DAT_72368 = (BYTE)p1;
+  return;
 }

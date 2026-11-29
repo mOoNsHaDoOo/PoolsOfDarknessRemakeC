@@ -9,27 +9,20 @@
 	xdef	_FUN_584a0
 	xdef	_FUN_58642
 	xdef	_FUN_586be
-	xdef	_FUN_5871c
-	xref	_FUN_55bee
+	xdef	_LAB_58756
 	xref	_FUN_56ed0
 	xref	_FUN_577aa
 	xref	_FUN_578c2
 	xref	_FUN_580aa
 	xref	_FUN_5836e
+	xref	_FUN_5871c
 	xref	_ALV_70888
 	xref	_ALV_7090c
-	xref	_ALV_70a38
 	xref	_ALV_70bb8
 	xref	_ALV_70bbe
 	xref	_ALV_70bc4
 	xref	_ALV_70bee
-	xref	_ALV_70bf4
 	xref	_DAT_73f4a
-	xref	_DAT_75726
-	xref	_DAT_7572a
-	xref	_DAT_7572b
-	xref	_DAT_7572e
-	xref	_DAT_75732
 	xref	_DAT_77f8a
 
 	section	text,code
@@ -468,30 +461,7 @@ _LAB_58708:
 	lea	10(sp),sp
 	bra.w	_LAB_586f8
 
-;----------------------------------------------------------------------
-; _FUN_5871c   [$5871c]
-; called from: $70b36, _FUN_2d7f2
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_FUN_5871c:
-	move.w	4(sp),_DAT_75732(a4)
-	move.w	_DAT_75732(a4),d0
-	asl.w	#5,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
-	move.l	d0,_DAT_7572e(a4)
-	addq.w	#2,sp
-	bne.w	_LAB_58748
-	pea	_LAB_58756(pc)
-	jsr	_FUN_55bee
-	move.w	#1,-(sp)
-	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
-	addq.w	#6,sp
-_LAB_58748:
-	clr.b	_DAT_7572a(a4)
-	clr.b	_DAT_7572b(a4)
-	clr.l	_DAT_75726(a4)
-	rts
+; _FUN_5871c [$5871c-$58756] is implemented in C (src/)
 _LAB_58756:
 	dc.b	'Insufficient memory in DLInit'
 	dc.b	$0a,$00,$00

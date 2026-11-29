@@ -210,7 +210,8 @@ void FUN_2437e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 2) != '\0') {
       p4_00 = 1;
       p3_00 = 10;
-      p2_00 = (UBYTE *)FUN_3d578((LONG)LAB_243f6,(WORD)((ULONG)DAT_71ffc >> 0x10));
+      p2_00 = (UBYTE *)
+              FUN_3d578((LONG)LAB_243f6,(LONG)DAT_71ffc);
       FUN_29bce(p1,p2_00,p3_00,p4_00);
     }
     if (**(BYTE **)(p1 + 0x40) != '\0') {

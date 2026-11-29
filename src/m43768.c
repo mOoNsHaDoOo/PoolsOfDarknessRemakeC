@@ -29,7 +29,7 @@ void FUN_43768(void)
   uVar2 = 1;
   do {
     if (DAT_76c52 < (UBYTE)uVar2) {
-      p6 = FUN_3d578((LONG)LAB_437fc,(WORD)((ULONG)DAT_7200c >> 0x10));
+      p6 = FUN_3d578((LONG)LAB_437fc,DAT_7200c);
       FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p6);
       return;
     }

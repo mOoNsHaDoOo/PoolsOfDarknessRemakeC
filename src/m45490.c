@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_7250a;
 extern volatile UBYTE DAT_72727;
 extern UBYTE * volatile DAT_757c2;
 extern volatile LONG DAT_77b7c;
@@ -93,12 +94,15 @@ void FUN_45490(WORD p1)
   else {
     FUN_5ab68((*(LONG *)((UBYTE *)frame_ + 4)),(LONG)LAB_45716);
   }
-  lVar4 = FUN_3d578((LONG)LAB_4571b,(WORD)((ULONG)(*(LONG *)((UBYTE *)frame_ + 4)) >> 0x10));
+  lVar4 = FUN_3d578((LONG)LAB_4571b,(LONG)(*(LONG *)((UBYTE *)frame_ + 4)),
+                    (WORD)((ULONG)*(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4) >> 0x10
+                         ),(WORD)*(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
   FUN_5ab68((*(LONG *)((UBYTE *)frame_ + 4)),lVar4);
   *(UBYTE *)((*(LONG *)((UBYTE *)frame_ + 4)) + 0x29) = 0;
   if (1 < (UBYTE)(&DAT_77ce0)[(WORD)uVar5]) {
-    FUN_296cc((UWORD)(UBYTE)(&DAT_77ce0)[(WORD)uVar5]);
-    lVar4 = FUN_3d578((LONG)LAB_45720,(WORD)((ULONG)(*(LONG *)((UBYTE *)frame_ + 4)) >> 0x10));
+    lVar4 = FUN_296cc((UWORD)(UBYTE)(&DAT_77ce0)[(WORD)uVar5]);
+    lVar4 = FUN_3d578((LONG)LAB_45720,(LONG)(*(LONG *)((UBYTE *)frame_ + 4)),(WORD)((ULONG)lVar4 >> 0x10)
+                      ,(WORD)lVar4);
     FUN_5ab68((*(LONG *)((UBYTE *)frame_ + 4)),lVar4);
   }
   if ((UWORD)(UBYTE)(&DAT_77b80)[(WORD)uVar5] != (p1 & 0x7fU)) {

@@ -15,15 +15,16 @@ extern __far BYTE LAB_3ef45[];
 void FUN_3eece(LONG p1,UBYTE *p2)
 
 {
-  WORD sVar1;
-  BYTE cVar2;
+  UWORD uVar1;
+  UBYTE bVar2;
   LONG p2_00;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  sVar1 = FUN_3d10a((LONG)p2);
+  uVar1 = FUN_3d10a((LONG)p2);
   FUN_5ab68((LONG)auStack_2d,(LONG)LAB_3ef44);
-  for (cVar2 = (BYTE)sVar1; cVar2 != '\0'; cVar2 = cVar2 + -1) {
-    p2_00 = FUN_3d578((LONG)LAB_3ef45,(WORD)((ULONG)auStack_2d >> 0x10));
+  for (bVar2 = (UBYTE)uVar1; bVar2 != 0; bVar2 = bVar2 - 1) {
+    p2_00 = FUN_3d578((LONG)LAB_3ef45,(LONG)auStack_2d,
+                      (WORD)(BYTE)p2[(LONG)(WORD)(UWORD)bVar2 + -1] - (uVar1 & 0xff));
     FUN_5ab68((LONG)auStack_2d,p2_00);
   }
   FUN_5ab68(p1,(LONG)auStack_2d);

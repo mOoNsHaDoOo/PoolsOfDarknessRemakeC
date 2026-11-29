@@ -116,7 +116,7 @@ LONG FUN_296e6(WORD p1)
 LONG FUN_296fc(LONG p1)
 
 {
-  FUN_55c14((LONG)&DAT_74a3c,(LONG)LAB_29718,(WORD)((ULONG)p1 >> 0x10));
+  FUN_55c14((LONG)&DAT_74a3c,(LONG)LAB_29718,p1);
   return (LONG)&DAT_74a3c;
 }
 
@@ -370,7 +370,7 @@ void FUN_29b9e(LONG p1)
 
 {
   FUN_381ee();
-  FUN_2cb00(0,0x18,10,6,(LONG)LAB_29bca,(WORD)((ULONG)p1 >> 0x10));
+  FUN_2cb00(0,0x18,10,6,(LONG)LAB_29bca,p1);
   FUN_2d508();
   FUN_381ee();
   return;

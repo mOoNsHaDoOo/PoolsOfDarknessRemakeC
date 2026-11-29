@@ -41,7 +41,7 @@ void FUN_33e7a(UBYTE *p1)
       if (cVar1 == '\0') {
         FUN_22fac(p1,0x6e,0x2760,0,1);
       }
-      p1_00 = FUN_3d578((LONG)LAB_33fb0,(WORD)((ULONG)(p1 + 0x60) >> 0x10));
+      p1_00 = FUN_3d578((LONG)LAB_33fb0,p1 + 0x60);
       FUN_29b9e(p1_00);
     }
     FUN_309c4();

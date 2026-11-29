@@ -5,26 +5,19 @@
 	include	"pod.i"
 
 	xdef	_FUN_12cda
-	xdef	_FUN_12dec
+	xdef	_LAB_12e66
 	xref	_FUN_129c0
 	xref	_FUN_12a96
 	xref	_FUN_12bca
-	xref	_ALV_70168
-	xref	_ALV_701c2
-	xref	_ALV_70228
-	xref	_ALV_7036c
-	xref	_ALV_70396
+	xref	_FUN_12dec
 	xref	_ALV_70498
 	xref	_ALV_7051c
 	xref	_DAT_7347a
 	xref	_DAT_7350a
-	xref	_PartyList
-	xref	_CurrentPlayer
 	xref	_DAT_757b0
 	xref	_RestTimeField
 	xref	_RestMinutes
 	xref	_DAT_757c6
-	xref	_DAT_75b14
 
 	section	text,code
 
@@ -164,58 +157,7 @@ _LAB_12de2:
 	movem.l	(sp)+,d2-d5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_12dec   [$12dec]
-; called from: _FUN_132b2
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_12dec:
-	movem.l	d2/a2,-(sp)
-	addq.w	#1,_DAT_75b14(a4)
-	cmpi.w	#$120,_DAT_75b14(a4)
-	bcs.w	_LAB_12e60
-	moveq	#0,d2
-	movea.l	_PartyList(a4),a2
-_LAB_12e02:
-	move.l	a2,d0
-	beq.w	_LAB_12e1e
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_12e1a
-	moveq	#1,d2
-_LAB_12e1a:
-	movea.l	(a2),a2
-	bra.w	_LAB_12e02
-_LAB_12e1e:
-	tst.b	13(sp)
-	beq.w	_LAB_12e2c
-	clr.w	-(sp)
-	jsr	_FUN_12bca
-	addq.w	#2,sp
-_LAB_12e2c:
-	pea	_LAB_12e66(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$13,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	tst.b	d2
-	lea	12(sp),sp
-	beq.w	_LAB_12e54
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
-	addq.w	#4,sp
-_LAB_12e54:
-	jsr	_ALV_70396(a4)                     ; far call -> _FUN_2d508
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
-	clr.w	_DAT_75b14(a4)
-_LAB_12e60:
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_12dec [$12dec-$12e66] is implemented in C (src/)
 _LAB_12e66:
 	dc.b	'The Whole Party Is Healed',0
 

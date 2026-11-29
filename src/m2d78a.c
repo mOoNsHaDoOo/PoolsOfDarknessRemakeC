@@ -96,7 +96,7 @@ void FUN_2d78a(UBYTE *p1,WORD p2)
   while( true ) {
     sVar1 = FUN_3d10a((LONG)p1);
     if ((WORD)(p2 & 0xffU) <= sVar1) break;
-    p2_00 = FUN_3d578((LONG)LAB_2d7c4,(WORD)((ULONG)p1 >> 0x10));
+    p2_00 = FUN_3d578((LONG)LAB_2d7c4,p1);
     FUN_5ab68((LONG)p1,p2_00);
   }
   return;
@@ -154,15 +154,14 @@ void FUN_2d8a0(void)
 
 {
   UWORD uVar1;
-  WORD sVar2;
+  WORD p4;
   
-  sVar2 = 0x31;
   FUN_533d8(0x31,(LONG)LAB_2dbc6);
   FUN_34060();
-  FUN_4e58c(0x1fa0,8000,0xb,(LONG)LAB_2dbca,sVar2);
-  sVar2 = 0x31;
+  FUN_4e58c(0x1fa0,8000,0xb,(LONG)LAB_2dbca);
+  p4 = 0x31;
   FUN_4fd9c(0x31,(LONG)LAB_2dbe0,0);
-  FUN_50890(0,0,0,sVar2);
+  FUN_50890(0,0,0,p4);
   FUN_3fcc0();
   FUN_2c8d6();
   FUN_38160();

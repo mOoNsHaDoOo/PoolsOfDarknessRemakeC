@@ -38,7 +38,7 @@ void FUN_3643e(UBYTE *p1,LONG p2)
     while ((cVar3 == '\0' &&
            (cVar3 = FUN_4f84c(0x73,(LONG)local_2d,0,(UBYTE *)0x0), cVar3 != '\0'))) {
       FUN_4df80();
-      lVar1 = FUN_3d578((LONG)LAB_3657d,(WORD)((ULONG)(p1 + 0x60) >> 0x10));
+      lVar1 = FUN_3d578((LONG)LAB_3657d,(WORD)((ULONG)(p1 + 0x60) >> 0x10),(WORD)(p1 + 0x60));
       FUN_5ab68((LONG)auStack_56,lVar1);
       cVar3 = FUN_38292(auStack_56);
       if (cVar3 == '\0') {

@@ -4,22 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_50c58
+	xdef	_LAB_50d20
 	xref	_FUN_50c20
 	xref	_FUN_50c3c
-	xref	_ALV_7088e
-	xref	_ALV_70a26
-	xref	_ALV_70c0c
-	xref	_ALV_70c12
-	xref	_DAT_752ac
-	xref	_DAT_752ae
-	xref	_DAT_752b0
-	xref	_DAT_752b2
-	xref	_DAT_752b6
-	xref	_DAT_752ba
-	xref	_DAT_752ec
-	xref	_DAT_77df0
-	xref	_DAT_77e20
+	xref	_FUN_50c58
 
 	section	text,code
 
@@ -27,84 +15,7 @@
 
 ; _FUN_50c3c [$50c3c-$50c58] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_50c58   [$50c58]
-; called from: _FUN_4e220
-; stack parameters: 4(sp) word, 6(sp) word
-;----------------------------------------------------------------------
-_FUN_50c58:
-	movem.l	d2-d3/a2,-(sp)
-	move.w	16(sp),d3
-	clr.w	_DAT_752ba(a4)
-	move.w	#$ffff,-(sp)
-	move.w	#$30,-(sp)
-	pea	_DAT_77df0(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
-	clr.w	-(sp)
-	move.w	#$2a0,-(sp)
-	pea	_DAT_752ec(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
-	move.w	34(sp),d0
-	ext.l	d0
-	moveq	#$a,d1
-	asl.l	d1,d0
-	move.l	d0,-(sp)
-	pea	($20002).l
-	jsr	_ALV_70c12(a4)                     ; far call -> _AvailMem
-	addq.w	#4,sp
-	subi.l	#$a000,d0
-	move.l	d0,-(sp)
-	move.w	d3,d0
-	ext.l	d0
-	moveq	#$a,d1
-	asl.l	d1,d0
-	move.l	d0,-(sp)
-	jsr	_FUN_50c3c
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	jsr	_FUN_50c20
-	move.l	d0,d2
-	pea	($2).w
-	move.l	d2,-(sp)
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	movea.l	d0,a2
-	tst.l	d0
-	lea	32(sp),sp
-	bne.w	_LAB_50ce4
-	pea	($2).w
-	move.w	d3,d0
-	ext.l	d0
-	move.l	d0,d2
-	moveq	#$a,d0
-	asl.l	d0,d2
-	move.l	d2,-(sp)
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	movea.l	d0,a2
-	addq.w	#8,sp
-_LAB_50ce4:
-	move.l	d2,d0
-	add.l	a2,d0
-	move.l	d0,_DAT_752b6(a4)
-	move.l	a2,_DAT_77e20(a4)
-	move.l	a2,d0
-	beq.w	_LAB_50d00
-	move.w	d3,d0
-	ext.l	d0
-	moveq	#$a,d1
-	asl.l	d1,d0
-	cmp.l	d2,d0
-	ble.w	_LAB_50d0a
-_LAB_50d00:
-	pea	_LAB_50d20(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	addq.w	#4,sp
-_LAB_50d0a:
-	move.l	d2,_DAT_752b2(a4)
-	clr.w	_DAT_752ac(a4)
-	clr.w	_DAT_752ae(a4)
-	clr.w	_DAT_752b0(a4)
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_50c58 [$50c58-$50d20] is implemented in C (src/)
 _LAB_50d20:
 	dc.b	'Insufficient FAR Memory!',0
 	dc.b	$00

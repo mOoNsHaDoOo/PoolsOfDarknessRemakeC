@@ -5,6 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD DAT_77ee4;
+extern volatile ULONG DAT_77ee6;
+extern volatile ULONG DAT_77ef6;
+extern __far BYTE LAB_525a8[];
+extern __far BYTE LAB_525c3[];
 
 /*
  * FUN_5227a   [$5227a, original module m5227a]
@@ -17,4 +22,76 @@ LONG FUN_5227a(LONG p1,LONG p2,WORD p3)
   
   lVar1 = FUN_558a0(p1,p2);
   return lVar1;
+}
+
+/*
+ * FUN_523f0   [$523f0, original module m5227a]
+ * called from: FUN_51952, FUN_519c2
+ */
+LONG FUN_523f0(WORD p1,LONG p2,LONG p3)
+
+{
+    LONG frame_[10];   /* original stack frame: local_18=-$18, local_14=-$14, local_10=-$10, local_c=-$c, local_a=-$a, local_9=-$9, local_8=-$8 */
+  CODE *pcVar1;
+  LONG lVar2;
+  LONG lVar3;
+  LONG lVar4;
+  WORD iVar5;
+  UBYTE *puVar6;
+  WORD p3_00;
+
+  
+  lVar2 = FUN_51420(p1);
+  puVar6 = (UBYTE *)(lVar2 + p2);
+  FUN_553a0(puVar6,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),0x10);
+  if ((*(LONG *)((UBYTE *)frame_ + 4)) != 0x474c4942) {
+    FUN_4e5b8((LONG)LAB_525a8);
+  }
+  if ((*(BYTE *)((UBYTE *)frame_ + 14)) != '\0') {
+    FUN_52290(p1,p2,p3,(*(ULONG *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
+    p3 = (*(ULONG *)((UBYTE *)frame_ + 8));
+    (*(BYTE *)((UBYTE *)frame_ + 14)) = '\0';
+    lVar2 = FUN_51420(p1);
+    puVar6 = (UBYTE *)(lVar2 + p2);
+  }
+  if (((*(ULONG *)((UBYTE *)frame_ + 8)) & 1) != 0) {
+    (*(ULONG *)((UBYTE *)frame_ + 8)) = (*(ULONG *)((UBYTE *)frame_ + 8)) + 1;
+  }
+  if (((*(LONG *)((UBYTE *)frame_ + 4)) == 0x474c4942) && ((*(ULONG *)((UBYTE *)frame_ + 8)) == p3)) {
+    for (iVar5 = 0; ((&DAT_77ee6)[iVar5] != (*(LONG *)((UBYTE *)frame_ + 16)) && (iVar5 < DAT_77ee4)); iVar5 = iVar5 + 1
+        ) {
+    }
+    if (iVar5 < DAT_77ee4) {
+      pcVar1 = (CODE *)(&DAT_77ef6)[iVar5];
+      puVar6 = puVar6 + 0x10;
+      FUN_553a0(puVar6,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),4);
+      lVar2 = 0;
+      iVar5 = 0;
+      while (lVar4 = (*(LONG *)((UBYTE *)frame_ + 0)), iVar5 < (*(WORD *)((UBYTE *)frame_ + 12))) {
+        FUN_553a0(puVar6 + 4,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),4);
+        (*(LONG *)((UBYTE *)frame_ + 0)) = lVar2 + (*(LONG *)((UBYTE *)frame_ + 0));
+        if ((iVar5 != 0) || ((*(BYTE *)((UBYTE *)frame_ + 15)) == '\0')) {
+          lVar3 = (*pcVar1)(p1,lVar4 + p2,(*(LONG *)((UBYTE *)frame_ + 0)) - lVar4);
+          if (lVar3 < 0) {
+            return 0;
+          }
+          lVar2 = lVar4 + lVar2 + (lVar3 - (*(LONG *)((UBYTE *)frame_ + 0)));
+          (*(LONG *)((UBYTE *)frame_ + 0)) = lVar3 + lVar4;
+        }
+        iVar5 = iVar5 + 1;
+        lVar4 = FUN_51420(p1);
+        puVar6 = (UBYTE *)(lVar4 + p2 + (LONG)iVar5 * 4 + 0x10);
+        FUN_553a0((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),puVar6,4);
+      }
+      (*(ULONG *)((UBYTE *)frame_ + 8)) = lVar2 + (*(ULONG *)((UBYTE *)frame_ + 8));
+    }
+    p3_00 = 0x10;
+    lVar2 = FUN_51420(p1);
+    FUN_553a0((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),(UBYTE *)(lVar2 + p2),p3_00);
+  }
+  else {
+    FUN_4e5b8((LONG)LAB_525c3);
+    (*(ULONG *)((UBYTE *)frame_ + 8)) = 0xffffffff;
+  }
+  return (*(ULONG *)((UBYTE *)frame_ + 8));
 }

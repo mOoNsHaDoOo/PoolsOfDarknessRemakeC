@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_24e6a
 	xdef	_FUN_24ec4
 	xdef	_FUN_24fa8
+	xref	_FUN_2402c
 	xref	_FUN_24da8
 	xref	_FUN_24e2e
 	xref	_FUN_24e4c
-	xref	_FUN_24e6a
 	xref	_FUN_24f04
 	xref	_FUN_24f34
 	xref	_FUN_24f36
@@ -26,6 +27,7 @@
 	xref	_DAT_757f2
 	xref	_DAT_75cf8
 	xref	_DAT_75e29
+	xref	_DAT_76952
 	xref	_DAT_76ad0
 	xref	_DAT_76ad3
 	xref	_DAT_77901
@@ -40,7 +42,47 @@
 
 ; _FUN_24e4c [$24e4c-$24e6a] is implemented in C (src/)
 
-; _FUN_24e6a [$24e6a-$24ec4] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_24e6a   [$24e6a]
+; called from: _FUN_26a40
+; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) byte
+;----------------------------------------------------------------------
+_FUN_24e6a:
+	movem.l	d2-d3/a2-a3,-(sp)
+	movea.l	20(sp),a2
+	movea.l	24(sp),a3
+	move.b	29(sp),d3
+	tst.b	d3
+	beq.w	_LAB_24e84
+_LAB_24e7e:
+	movem.l	(sp)+,d2-d3/a2-a3
+	rts
+_LAB_24e84:
+	moveq	#0,d0
+	move.b	4(a3),d0
+	andi.w	#$80,d0
+	ext.l	d0
+	divs.w	#$80,d0
+	move.b	d0,d2
+	move.b	95(a2),d0
+	cmp.b	d2,d0
+	bne.w	_LAB_24eb2
+	move.b	d3,d0
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a3,-(sp)
+	move.l	a2,-(sp)
+	jsr	_FUN_2402c
+	lea	10(sp),sp
+	bra.w	_LAB_24ec2
+_LAB_24eb2:
+	subq.b	#1,_DAT_76952(a4)
+	moveq	#0,d0
+	move.b	_DAT_77902(a4),d0
+	subq.w	#1,d0
+	move.b	d0,_DAT_77902(a4)
+_LAB_24ec2:
+	bra.w	_LAB_24e7e
 
 ;----------------------------------------------------------------------
 ; _FUN_24ec4   [$24ec4]

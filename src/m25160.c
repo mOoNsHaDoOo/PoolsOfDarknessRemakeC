@@ -108,7 +108,8 @@ void FUN_2529a(UBYTE *p1,WORD p2)
   if (*(LONG *)(p1 + 0x40) != 0) {
     DAT_77918 = *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc);
     cVar1 = FUN_22e88(DAT_77918,0,(WORD)(BYTE)p2);
-    p8 = (UBYTE *)FUN_3d578((LONG)LAB_25334,(WORD)((ULONG)DAT_72084 >> 0x10));
+    p8 = (UBYTE *)
+         FUN_3d578((LONG)LAB_25334,(LONG)DAT_72084);
     FUN_23ab6((LONG)DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
     FUN_2d4f0();
     cVar1 = FUN_2a6c6(DAT_77918,0x37,auStack_8);

@@ -6,14 +6,16 @@
 
 	xdef	_FUN_1b4a4
 	xdef	_FUN_1bb10
+	xdef	_FUN_1c09e
 	xref	_FUN_1b466
 	xref	_FUN_1b680
 	xref	_FUN_1ba16
 	xref	_FUN_1bf74
 	xref	_FUN_1bffc
-	xref	_FUN_1c09e
 	xref	_FUN_1c0fc
 	xref	_FUN_1c188
+	xref	_ALV_7023a
+	xref	_ALV_70240
 	xref	_ALV_7025e
 	xref	_ALV_702dc
 	xref	_ALV_70480
@@ -666,7 +668,45 @@ _LAB_1bf66:
 
 ; _FUN_1bffc [$1bffc-$1c09e] is implemented in C (src/)
 
-; _FUN_1c09e [$1c09e-$1c0fc] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_1c09e   [$1c09e]
+; called from: _FUN_1c188
+; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr
+;----------------------------------------------------------------------
+_FUN_1c09e:
+	movem.l	a2-a3,-(sp)
+	movea.l	14(sp),a2
+	movea.l	18(sp),a3
+	moveq	#0,d0
+	move.b	13(sp),d0
+	move.w	d0,-(sp)
+	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	move.w	#$1e,-(sp)
+	move.w	#1,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a3,-(sp)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a3,-(sp)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	lea	14(sp),sp
+	movem.l	(sp)+,a2-a3
+	rts
 
 ; _FUN_1c0fc [$1c0fc-$1c188] is implemented in C (src/)
 

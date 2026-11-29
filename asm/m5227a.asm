@@ -5,22 +5,20 @@
 	include	"pod.i"
 
 	xdef	_FUN_52290
-	xdef	_FUN_523f0
+	xdef	_LAB_525a8
+	xdef	_LAB_525c3
 	xref	_FUN_4fe22
 	xref	_FUN_515ea
 	xref	_FUN_521e6
 	xref	_FUN_5227a
+	xref	_FUN_523f0
 	xref	_FUN_52658
 	xref	_FUN_526c6
 	xref	_FUN_552e2
-	xref	_ALV_7088e
 	xref	_ALV_70948
 	xref	_ALV_70a1a
 	xref	_ALV_70a20
 	xref	_DAT_7558c
-	xref	_DAT_77ee4
-	xref	_DAT_77ee6
-	xref	_DAT_77ef6
 
 	section	text,code
 
@@ -170,168 +168,7 @@ _LAB_523cc:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_523f0   [$523f0]
-; called from: _FUN_51952, _FUN_519c2
-; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long
-;----------------------------------------------------------------------
-_FUN_523f0:
-	link.w	a5,#$ffec
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.w	8(a5),d3
-	move.l	10(a5),d4
-	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
-	movea.l	d4,a2
-	adda.l	d0,a2
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	cmpi.l	#$474c4942,-16(a5)
-	lea	12(sp),sp
-	beq.w	_LAB_52430
-	pea	_LAB_525a8(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	addq.w	#4,sp
-_LAB_52430:
-	tst.b	-6(a5)
-	beq.w	_LAB_52466
-	move.b	-6(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	-12(a5),-(sp)
-	move.l	14(a5),-(sp)
-	move.l	d4,-(sp)
-	move.w	d3,-(sp)
-	jsr	_FUN_52290(pc)
-	move.l	-12(a5),14(a5)
-	clr.b	-6(a5)
-	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
-	movea.l	d4,a2
-	adda.l	d0,a2
-	lea	18(sp),sp
-_LAB_52466:
-	btst	#0,-9(a5)
-	beq.w	_LAB_52472
-	addq.l	#1,-12(a5)
-_LAB_52472:
-	cmpi.l	#$474c4942,-16(a5)
-	bne.w	_LAB_52486
-	move.l	-12(a5),d0
-	cmp.l	14(a5),d0
-	beq.w	_LAB_5249a
-_LAB_52486:
-	pea	_LAB_525c3(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	moveq	#-1,d0
-	addq.w	#4,sp
-_LAB_52492:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_5249a:
-	moveq	#0,d2
-	bra.w	_LAB_524a0
-_LAB_5249e:
-	addq.w	#1,d2
-_LAB_524a0:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77ee6(a4),a0
-	move.l	0(a0,d0.l),d0
-	cmp.l	-4(a5),d0
-	beq.w	_LAB_524ba
-	cmp.w	_DAT_77ee4(a4),d2
-	blt.w	_LAB_5249e
-_LAB_524ba:
-	cmp.w	_DAT_77ee4(a4),d2
-	bge.w	_LAB_52582
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77ef6(a4),a0
-	movea.l	0(a0,d0.l),a3
-	lea	16(a2),a2
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	moveq	#0,d6
-	moveq	#0,d2
-	lea	10(sp),sp
-	bra.w	_LAB_52576
-_LAB_524ee:
-	move.l	-20(a5),d5
-	lea	4(a2),a2
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	add.l	d6,-20(a5)
-	tst.w	d2
-	lea	10(sp),sp
-	bne.w	_LAB_52516
-	tst.b	-5(a5)
-	bne.w	_LAB_5254a
-_LAB_52516:
-	move.l	-20(a5),d0
-	sub.l	d5,d0
-	move.l	d0,-(sp)
-	move.l	d4,d0
-	add.l	d5,d0
-	move.l	d0,-(sp)
-	move.w	d3,-(sp)
-	jsr	(a3)
-	move.l	d0,d7
-	lea	10(sp),sp
-	bge.w	_LAB_52536
-	moveq	#0,d0
-	bra.w	_LAB_52492
-_LAB_52536:
-	move.l	d7,d0
-	sub.l	-20(a5),d0
-	add.l	d6,d0
-	move.l	d0,d6
-	add.l	d5,d6
-	move.l	d5,d0
-	add.l	d7,d0
-	move.l	d0,-20(a5)
-_LAB_5254a:
-	addq.w	#1,d2
-	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#2,d1
-	add.l	d4,d1
-	movea.l	d1,a2
-	adda.l	d0,a2
-	adda.l	#$10,a2
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	pea	-20(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	lea	12(sp),sp
-_LAB_52576:
-	cmp.w	-8(a5),d2
-	blt.w	_LAB_524ee
-	add.l	d6,-12(a5)
-_LAB_52582:
-	move.w	#$10,-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
-	addq.w	#2,sp
-	movea.l	d4,a0
-	adda.l	d0,a0
-	move.l	a0,-(sp)
-	pea	-16(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	move.l	-12(a5),d0
-	lea	10(sp),sp
-	bra.w	_LAB_52492
+; _FUN_523f0 [$523f0-$525a8] is implemented in C (src/)
 _LAB_525a8:
 	dc.b	'_LBConvert: Bad Lib Header',0
 _LAB_525c3:

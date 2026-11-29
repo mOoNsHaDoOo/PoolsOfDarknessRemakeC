@@ -5,8 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE DAT_735ae;
 extern volatile LONG DAT_76968;
 extern volatile UBYTE DAT_77935;
+extern __far BYTE LAB_28c96[];
+extern __far BYTE LAB_28c9c[];
+extern __far BYTE LAB_28ca2[];
+extern __far BYTE LAB_28ca5[];
+extern __far BYTE LAB_28ca7[];
+extern __far BYTE LAB_28caa[];
+extern __far BYTE LAB_28caf[];
+extern __far BYTE LAB_28cb4[];
+extern __far BYTE LAB_28cb6[];
+extern __far BYTE LAB_28cb9[];
+extern ULONG * volatile PartyList;
 
 /*
  * FUN_28748   [$28748, original module m28748]
@@ -164,4 +176,112 @@ void FUN_289d6(UBYTE *p1)
     p1[0x192] = bVar3;
   }
   return;
+}
+
+/*
+ * FUN_28a28   [$28a28, original module m28748]
+ * called from: FUN_29122, FUN_309c4, FUN_3190a, FUN_3212a, FUN_3264e, FUN_32a52, FUN_32d7a, FUN_330f4 ...
+ */
+void FUN_28a28(WORD p1,WORD p2,UBYTE *p3,WORD p4,WORD p5,WORD p6,WORD p7)
+
+{
+  UBYTE bVar1;
+  BYTE cVar3;
+  LONG lVar2;
+  BYTE cVar4;
+  UWORD uVar5;
+  UWORD p1_00;
+  ULONG *p1_01;
+  UWORD uVar6;
+  UBYTE auStack_31 [105];   /* Ghidra: 41 */
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
+  
+  *p3 = 0;
+  uVar6 = (UWORD)((ULONG)p3 >> 0x10);
+  if ((BYTE)p6 != '\0') {
+    if (p3[0x35] == '\0') {
+      FUN_5ab68((LONG)p3,(LONG)LAB_28c9c);
+    }
+    else {
+      FUN_5ab68((LONG)p3,(LONG)LAB_28c96);
+    }
+  }
+  bVar1 = false;
+  p1_01 = PartyList;
+  while ((p1_01 != (ULONG *)0x0 && (!bVar1))) {
+    cVar3 = FUN_2a6c6((UBYTE *)p1_01,5,auStack_8);
+    if (cVar3 != '\0') {
+      bVar1 = true;
+    }
+    p1_01 = (ULONG *)*p1_01;
+  }
+  if ((bVar1) && ((('\0' < (BYTE)p3[0x33] || ('\0' < (BYTE)p3[0x34])) || (p3[0x37] != '\0')))) {
+    FUN_5a8d6((LONG)p3,(LONG)LAB_28ca2);
+  }
+  if ((p3[0x3a] != '\0') && (p3[0x2e] != 'I')) {
+    lVar2 = FUN_296cc((UWORD)(UBYTE)p3[0x3a]);
+    FUN_5a8d6((LONG)p3,lVar2);
+    FUN_5a8d6((LONG)p3,(LONG)LAB_28ca5);
+  }
+  p1_00 = 0;
+  uVar5 = 1;
+  while( true ) {
+    if (3 < (UBYTE)uVar5) break;
+    if ((p3[(LONG)(WORD)uVar5 + 0x2f] != '\0') &&
+       (((WORD)(UWORD)(UBYTE)p3[0x36] >> (3 - uVar5 & 0x3f) & 1U) == 0)) {
+      p1_00 = (UWORD)(UBYTE)((UBYTE)p1_00 + (BYTE)(1 << (uVar5 - 1 & 0x3f)));
+    }
+    uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1);
+  }
+  bVar1 = false;
+  uVar5 = 3;
+  do {
+    cVar3 = (BYTE)uVar5;
+    if (cVar3 == '\0') {
+      if ((BYTE)p7 != '\0') {
+        FUN_2cb00(p4 & 0xff,p5 & 0xff,10,0,(LONG)p3);
+      }
+      return;
+    }
+    if (((WORD)p1_00 >> (uVar5 - 1 & 0x3f) & 1U) != 0) {
+      if ((p3[0x2e] == 'I') && (cVar3 == '\x02')) {
+        lVar2 = FUN_3d578((LONG)LAB_28ca7,(UWORD)(UBYTE)p3[0x3a]);
+        FUN_5ab68((LONG)auStack_31,lVar2);
+        lVar2 = FUN_3d578((LONG)LAB_28caa,uVar6,(WORD)p3,(LONG)auStack_31);
+        FUN_5ab68((LONG)p3,lVar2);
+      }
+      else {
+        lVar2 = FUN_3d578((LONG)LAB_28caf,uVar6,(WORD)p3,
+                          (WORD)((ULONG)*(ULONG *)
+                                        (&DAT_735ae +
+                                        (ULONG)(UBYTE)p3[(LONG)(WORD)uVar5 + 0x2f] * 4) >> 0x10),
+                          (WORD)*(ULONG *)
+                                (&DAT_735ae + (ULONG)(UBYTE)p3[(LONG)(WORD)uVar5 + 0x2f] * 4));
+        FUN_5ab68((LONG)p3,lVar2);
+      }
+      if (((UBYTE)p3[0x3a] < 2) || (bVar1)) {
+        FUN_5a8d6((LONG)p3,(LONG)LAB_28cb4);
+      }
+      else {
+        if (((1 << (uVar5 - 1 & 0x3f) != p1_00) && ((cVar3 != '\x01' || ((UBYTE)p1_00 < 5)))) &&
+           ((cVar3 != '\x01' || (p3[0x2e] != 'I')))) {
+          if (cVar3 == '\x02') {
+            cVar4 = FUN_3d4be(p1_00);
+            if (cVar4 == '\0') goto L_28c40;
+          }
+          if (((cVar3 != '\x03') ||
+              ((((p3[0x2e] != '7' && (p3[0x2e] != '\x1e')) && (p3[0x2e] != '\x05')) &&
+               ((p3[0x2e] != '\a' && (p3[0x2e] != '\f')))))) || (p3[0x32] == ']')) {
+            FUN_5a8d6((LONG)p3,(LONG)LAB_28cb9);
+            goto L_28c5c;
+          }
+        }
+L_28c40:
+        FUN_5a8d6((LONG)p3,(LONG)LAB_28cb6);
+        bVar1 = true;
+      }
+    }
+L_28c5c:
+    uVar5 = (UWORD)(UBYTE)(cVar3 - 1);
+  } while( true );
 }

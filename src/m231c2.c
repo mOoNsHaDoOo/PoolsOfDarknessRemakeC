@@ -247,23 +247,23 @@ void FUN_2376e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
       FUN_5ab68((LONG)auStack_55,(LONG)LAB_23a34);
     }
     else {
-      FUN_55c14((LONG)auStack_55,(LONG)LAB_23a16,DAT_76ad0);
+      FUN_55c14((LONG)auStack_55,(LONG)LAB_23a16,DAT_76ad0," points of damage ");
     }
     uVar1 = DAT_76ad2 & 0xfff7;
     if (uVar1 == 1) {
-      lVar2 = FUN_3d578((LONG)LAB_23a4d,(WORD)((ULONG)auStack_55 >> 0x10));
+      lVar2 = FUN_3d578((LONG)LAB_23a4d,auStack_55);
       FUN_5ab68((LONG)auStack_55,lVar2);
     }
     else if (uVar1 == 2) {
-      lVar2 = FUN_3d578((LONG)LAB_23a59,(WORD)((ULONG)auStack_55 >> 0x10));
+      lVar2 = FUN_3d578((LONG)LAB_23a59,auStack_55);
       FUN_5ab68((LONG)auStack_55,lVar2);
     }
     else if (uVar1 == 4) {
-      lVar2 = FUN_3d578((LONG)LAB_23a65,(WORD)((ULONG)auStack_55 >> 0x10));
+      lVar2 = FUN_3d578((LONG)LAB_23a65,auStack_55);
       FUN_5ab68((LONG)auStack_55,lVar2);
     }
     else if ((DAT_76ad2 & 8) == DAT_76ad2) {
-      lVar2 = FUN_3d578((LONG)LAB_23a78,(WORD)((ULONG)auStack_55 >> 0x10));
+      lVar2 = FUN_3d578((LONG)LAB_23a78,auStack_55);
       FUN_5ab68((LONG)auStack_55,lVar2);
     }
     DAT_75e26 = 1;
@@ -280,7 +280,7 @@ void FUN_2376e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
       FUN_5ab68((LONG)auStack_55,(LONG)LAB_23a92);
       if ((p1[0xc6] & 8) == 0) {
         if (p1[0x5e] == '\x05') {
-          lVar2 = FUN_3d578((LONG)LAB_23a9c,(WORD)((ULONG)auStack_55 >> 0x10));
+          lVar2 = FUN_3d578((LONG)LAB_23a9c,auStack_55);
           FUN_5ab68((LONG)auStack_55,lVar2);
         }
         if (((p1[0x5e] == '\x06') || (p1[0x5e] == '\b')) || (p1[0x5e] == '\a')) {

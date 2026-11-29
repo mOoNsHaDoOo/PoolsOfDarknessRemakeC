@@ -5,30 +5,27 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern volatile LONG DAT_76c40;
-extern __far BYTE LAB_3b616[];
+extern volatile LONG CurrentPlayer;
+extern volatile UBYTE DAT_721a8;
+extern volatile UBYTE SpellTable;
 
 /*
- * FUN_3b598   [$3b598, original module m3b3b8_1]
- * called from: FUN_3c114
+ * FUN_3b484   [$3b484, original module m3b3b8_1]
+ * called from: FUN_3a02c
  */
-void FUN_3b598(WORD p1)
+void FUN_3b484(void)
 
 {
-  BYTE cVar1;
-  LONG local_8;
+  WORD iVar1;
+  ULONG uVar2;
   
-  cVar1 = FUN_3b4f8(CurrentPlayer,(ULONG)(UWORD)p1,(UBYTE *)&local_8);
-  if (cVar1 == '\0') {
-    *(WORD *)(CurrentPlayer + 0x4c) = p1 + *(WORD *)(CurrentPlayer + 0x4c);
-    FUN_3b57e(CurrentPlayer,p1);
-  }
-  else {
-    FUN_29b9e((LONG)LAB_3b616);
-    *(WORD *)(CurrentPlayer + 0x4c) = (WORD)local_8 + *(WORD *)(CurrentPlayer + 0x4c);
-    FUN_3b57e(CurrentPlayer,(WORD)local_8);
-    DAT_76c40 = ((ULONG)(UWORD)p1 - local_8) + DAT_76c40;
+  for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
+    if ((&SpellTable)[uVar2 * 0x10] == '\x02') {
+      iVar1 = (WORD)uVar2;
+      *(UBYTE *)(CurrentPlayer + 0x159 + (LONG)(WORD)((ULONG)(LONG)iVar1 / 8)) =
+           ~(&DAT_721a8)[(WORD)((ULONG)(LONG)iVar1 % 8)] &
+           *(UBYTE *)(CurrentPlayer + 0x159 + (LONG)(WORD)((ULONG)(LONG)iVar1 / 8));
+    }
   }
   return;
 }

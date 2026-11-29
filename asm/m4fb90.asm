@@ -7,17 +7,14 @@
 	xdef	_LAB_4fce4
 	xdef	_LAB_4fce8
 	xdef	_LAB_4fdd8
-	xdef	_FUN_4fddc
+	xdef	_LAB_4fe0a
 	xref	_FUN_4fb90
 	xref	_FUN_4fbaa
 	xref	_FUN_4fcec
 	xref	_FUN_4fd7e
 	xref	_FUN_4fd9a
 	xref	_FUN_4fd9c
-	xref	_ALV_7088e
-	xref	_ALV_70a3e
-	xref	_DAT_73894
-	xref	_DAT_752a6
+	xref	_FUN_4fddc
 
 	section	text,code
 
@@ -39,27 +36,7 @@ _LAB_4fce8:
 _LAB_4fdd8:
 	dc.b	$54,$4c,$42,$00
 
-;----------------------------------------------------------------------
-; _FUN_4fddc   [$4fddc]
-; called from: $70902, _FUN_2d7f2
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_4fddc:
-	movem.l	d2,-(sp)
-	move.l	8(sp),d2
-	move.l	d2,-(sp)
-	jsr	_ALV_70a3e(a4)                     ; far call -> _FUN_55b60
-	move.l	d0,_DAT_73894(a4)
-	tst.l	_DAT_73894(a4)
-	addq.w	#4,sp
-	bne.w	_LAB_4fe00
-	pea	_LAB_4fe0a(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	addq.w	#4,sp
-_LAB_4fe00:
-	move.l	d2,_DAT_752a6(a4)
-	movem.l	(sp)+,d2
-	rts
+; _FUN_4fddc [$4fddc-$4fe0a] is implemented in C (src/)
 _LAB_4fe0a:
 	dc.b	'Out of memory in DBInit',0
 

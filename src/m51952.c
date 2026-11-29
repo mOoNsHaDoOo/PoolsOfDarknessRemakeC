@@ -5,6 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UWORD DAT_77ee4;
+
+/*
+ * FUN_51952   [$51952, original module m51952]
+ * called from: FUN_4e220
+ */
+void FUN_51952(void)
+
+{
+  DAT_77ee4 = 0;
+  FUN_51968(0x474c4942,(LONG)FUN_523f0);
+  return;
+}
 
 /*
  * FUN_51966   [$51966, original module m51952]

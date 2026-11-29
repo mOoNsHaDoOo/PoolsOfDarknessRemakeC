@@ -6,9 +6,13 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
+extern volatile UBYTE DAT_71bfa;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75b40;
+extern volatile UBYTE DAT_75f20;
+extern volatile UBYTE DAT_75f21;
+extern volatile UBYTE DAT_75f22;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_77433;
 extern volatile UBYTE DAT_77434;
@@ -16,6 +20,13 @@ extern volatile BYTE DAT_779bf;
 extern volatile UBYTE DAT_779c0;
 extern __far UBYTE LAB_2ad26;
 extern __far UBYTE LAB_2ad2a;
+extern __far BYTE LAB_2aebc[];
+extern __far BYTE LAB_2aec3[];
+extern __far UBYTE LAB_2aeca;
+extern __far BYTE LAB_2aecc[];
+extern __far BYTE LAB_2aece[];
+extern __far BYTE LAB_2aed6[];
+extern __far BYTE LAB_2aee4[];
 
 /*
  * FUN_2ac02   [$2ac02, original module m2aad2]
@@ -65,6 +76,51 @@ void FUN_2ac02(void)
       FUN_3d83a(3,3,1,0);
       FUN_28e32(CurrentPlayer);
       DAT_77433 = 1;
+    }
+  }
+  return;
+}
+
+/*
+ * FUN_2ad2e   [$2ad2e, original module m2aad2]
+ * called from: ComputeRestTime, FUN_12372, FUN_12566, FUN_2199c, FUN_273d8, FUN_2ac02, FUN_2e856, FUN_2f4f8 ...
+ */
+void FUN_2ad2e(void)
+
+{
+    LONG frame_[17];   /* original stack frame: local_33=-$33, auStack_a=-$a, auStack_7=-$7 */
+  UBYTE bVar1;
+  UBYTE bVar2;
+  LONG lVar3;
+
+  
+  bVar2 = DAT_75f21;
+  bVar1 = DAT_75f20;
+  if (DAT_75b12 != '\x03') {
+    ((UBYTE *)((UBYTE *)frame_ + 1))[0] = 0;
+    FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 6) + (UWORD)*(UBYTE *)(DAT_757ac + 7) * 10,((UBYTE *)((UBYTE *)frame_ + 42)));
+    FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 8),((UBYTE *)((UBYTE *)frame_ + 45)));
+    if (*(BYTE *)(DAT_757ac + 0x1a) == '\0') {
+      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aebc,(UWORD)bVar1,(UWORD)bVar2);
+    }
+    lVar3 = FUN_3d578((LONG)LAB_2aec3,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)),
+                      (WORD)((ULONG)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3) >> 0x10),
+                      (WORD)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3),&LAB_2aeca);
+    FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
+    FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc);
+    lVar3 = FUN_3d578((LONG)LAB_2aece,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
+    FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
+    FUN_2d546(0x11,0xf,0x26,0xf);
+    if (DAT_75b12 == '\x02') {
+      lVar3 = FUN_3d578((LONG)LAB_2aed6,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");
+      FUN_2cb00(0x11,0xf,10,0,lVar3);
+    }
+    else if ((*(UBYTE *)(DAT_757ac + 0x19) & 1) == 0) {
+      FUN_2cb00(0x11,0xf,10,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
+    }
+    else {
+      lVar3 = FUN_3d578((LONG)LAB_2aee4,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," search");
+      FUN_2cb00(0x11,0xf,10,0,lVar3);
     }
   }
   return;

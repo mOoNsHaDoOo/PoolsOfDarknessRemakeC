@@ -89,6 +89,8 @@ class Frame:
                         r = M.M68K_REG_A0 + (p.w(a) & 7)
                     if m in (3, 6):
                         d = s16(p.w(lay[i][0])) if m == 6 else 0
+                        if base == 'lea' and ops[-1].type == M.M68K_OP_REG and ops[-1].reg == M.M68K_REG_A7:
+                            continue        # lea d(sp),sp: stack adjustment, not an access
                         s = 0 if base in ('lea', 'pea') else (sz if base != 'movem' else 0)
                         offs = [d]
                         if base == 'movem' and i == 0:

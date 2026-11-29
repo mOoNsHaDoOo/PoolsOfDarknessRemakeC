@@ -48,6 +48,7 @@
 	xdef	_ALV_70858
 	xdef	_ALV_7085e
 	xdef	_ALV_70864
+	xdef	_ALV_7086a
 	xref	_FUN_48cbc
 	xref	_FUN_48daa
 	xref	_FUN_48eda

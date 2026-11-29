@@ -5,15 +5,9 @@
 	include	"pod.i"
 
 	xdef	_LAB_3da50
-	xdef	_FUN_3da52
+	xdef	_LAB_3dab4
 	xref	_FUN_3da24
-	xref	_ALV_70318
-	xref	_ALV_7032a
-	xref	_ALV_70330
-	xref	_ALV_705ee
-	xref	_ALV_706d2
-	xref	_ALV_7088e
-	xref	_DAT_77436
+	xref	_FUN_3da52
 
 	section	text,code
 
@@ -21,46 +15,7 @@
 _LAB_3da50:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_3da52   [$3da52]
-; called from: $70608, _FUN_20608
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_3da52:
-	movem.l	d2,-(sp)
-	move.b	9(sp),d2
-	cmpi.b	#1,d2
-	bcs.w	_LAB_3da66
-	cmpi.b	#3,d2
-	bls.w	_LAB_3da74
-_LAB_3da66:
-	pea	_LAB_3dab4(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
-	addq.w	#4,sp
-_LAB_3da74:
-	tst.l	_DAT_77436(a4)
-	beq.w	_LAB_3da9e
-	move.l	_DAT_77436(a4),-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70318(a4)                     ; far call -> _FUN_2c4f8
-	move.l	_DAT_77436(a4),-(sp)
-	jsr	_ALV_7032a(a4)                     ; far call -> _FUN_2c57e
-	lea	14(sp),sp
-	bra.w	_LAB_3daa4
-_LAB_3da9e:
-	movem.l	(sp)+,d2
-	rts
-_LAB_3daa4:
-	move.w	#$12c,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
-	addq.w	#2,sp
-	bra.w	_LAB_3da9e
+; _FUN_3da52 [$3da52-$3dab4] is implemented in C (src/)
 _LAB_3dab4:
 	dc.b	'Illegal range in Show3DSprite.',0
 	dc.b	$00

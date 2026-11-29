@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_28fd4
-	xdef	_LAB_2911e
+	xdef	_LAB_29068
+	xdef	_LAB_2906a
+	xdef	_FUN_2906e
 	xdef	_FUN_29122
 	xref	_FUN_28a28
-	xref	_FUN_2906e
+	xref	_FUN_28fd4
 	xref	_FUN_292ca
 	xref	_FUN_296cc
 	xref	_FUN_29bce
 	xref	_ALV_7036c
 	xref	_ALV_70372
 	xref	_ALV_703a2
+	xref	_ALV_70588
 	xref	_ALV_705d0
-	xref	_ALV_70a8c
-	xref	_ALV_70bd0
 	xref	_ALV_70be8
 	xref	_DAT_7325e
 	xref	_DAT_75e26
@@ -25,66 +25,85 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_28fd4   [$28fd4]
-; called from: $701ca, _FUN_28cbc, _FUN_28e32, _FUN_29122, _FUN_30fe0
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
-;----------------------------------------------------------------------
-_FUN_28fd4:
-	link.w	a5,#$ffae
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	moveq	#0,d0
-	move.b	391(a2),d0
-	move.w	d0,d2
-	subi.w	#$3c,d2
-	moveq	#0,d0
-	move.b	391(a2),d0
-	subi.w	#$3c,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	jsr	_FUN_296cc
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	pea	_LAB_29068(pc)
-	pea	-81(a5)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	tst.w	d2
-	lea	16(sp),sp
-	ble.w	_LAB_2903e
-	pea	-81(a5)
-	pea	_LAB_2906a(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	addq.w	#8,sp
-_LAB_2903e:
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	moveq	#0,d0
-	move.b	15(a5),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	13(a5),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	lea	12(sp),sp
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
+; _FUN_28fd4 [$28fd4-$29068] is implemented in C (src/)
 _LAB_29068:
 	dc.b	$20,$00
 _LAB_2906a:
 	dc.b	$2d,$25,$73,$00
 
-; _FUN_2906e [$2906e-$2911e] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_2906e   [$2906e]
+; called from: $701d0, _FUN_28cbc, _FUN_28e32, _FUN_29122, _FUN_30fe0, _FUN_3b3b8
+; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
+;----------------------------------------------------------------------
+_FUN_2906e:
+	link.w	a5,#$ffd6
+	movem.l	d2-d5/a2,-(sp)
+	movea.l	8(a5),a2
+	move.b	13(a5),d4
+	move.b	15(a5),d5
+	move.b	401(a2),d0
+	cmp.b	129(a2),d0
+	bcc.w	_LAB_29090
+	moveq	#4,d2
+	bra.w	_LAB_29092
+_LAB_29090:
+	moveq	#$a,d2
+_LAB_29092:
+	tst.b	17(a5)
+	beq.w	_LAB_2909a
+	moveq	#$f,d2
+_LAB_2909a:
+	moveq	#0,d0
+	move.b	401(a2),d0
+	move.w	d0,-(sp)
+	jsr	_FUN_296cc
+	addq.w	#2,sp
+	move.l	d0,-(sp)
+	pea	-41(a5)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	pea	-41(a5)
+	clr.w	-(sp)
+	moveq	#0,d0
+	move.b	d2,d0
+	move.w	d0,-(sp)
+	moveq	#0,d0
+	move.b	d5,d0
+	move.w	d0,-(sp)
+	moveq	#0,d0
+	move.b	d4,d0
+	move.w	d0,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	tst.b	19(a5)
+	lea	20(sp),sp
+	beq.w	_LAB_29116
+	pea	-41(a5)
+	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	move.b	d0,d3
+	moveq	#0,d0
+	move.b	129(a2),d0
+	move.w	d0,-(sp)
+	pea	_LAB_2911e(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#6,sp
+	move.l	d0,-(sp)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	moveq	#0,d0
+	move.b	d5,d0
+	move.w	d0,-(sp)
+	moveq	#0,d0
+	move.b	d4,d0
+	moveq	#0,d1
+	move.b	d3,d1
+	add.w	d1,d0
+	move.w	d0,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	lea	16(sp),sp
+_LAB_29116:
+	movem.l	(sp)+,d2-d5/a2
+	unlk	a5
+	rts
 _LAB_2911e:
 	dc.b	$2f,$25,$64,$00
 
@@ -134,7 +153,7 @@ _LAB_29136:
 	move.w	d0,-(sp)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_2906e
+	jsr	_FUN_2906e(pc)
 	addq.b	#2,d2
 	pea	_LAB_292b2(pc)
 	clr.w	-(sp)
@@ -152,7 +171,7 @@ _LAB_29136:
 	move.w	d0,-(sp)
 	move.w	#$1a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_28fd4(pc)
+	jsr	_FUN_28fd4
 	move.b	d2,d0
 	addq.b	#1,d0
 	move.b	d0,_DAT_76ad4(a4)

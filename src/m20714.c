@@ -293,8 +293,9 @@ void FUN_2101c(WORD p1,WORD p2)
   uVar3 = 0;
   if (cVar2 == '\0') {
     while (*(BYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)) != '\0') {
-      lVar1 = FUN_3d578((LONG)LAB_21156,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
-                                       0x10));
+      lVar1 = FUN_3d578((LONG)LAB_21156,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >> 0x10
+                                     ),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
+                        (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)));
       FUN_5ab68((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }
@@ -306,8 +307,9 @@ void FUN_2101c(WORD p1,WORD p2)
   }
   else if (cVar2 == '\x02') {
     while (*(BYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)) != '\0') {
-      lVar1 = FUN_3d578((LONG)LAB_2115b,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
-                                       0x10));
+      lVar1 = FUN_3d578((LONG)LAB_2115b,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >> 0x10
+                                     ),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
+                        (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)));
       FUN_5ab68((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }

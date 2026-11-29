@@ -23,25 +23,22 @@ void FUN_30f1c(void)
   WORD p3;
   WORD p4;
   UBYTE *p5;
-  UBYTE *puVar4;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   FUN_2d546(0x14,9,0x26,0xf);
   p2_00 = 9;
   for (cVar2 = '\0'; cVar2 < '\x03'; cVar2 = cVar2 + '\x01') {
     if (*(WORD *)(CurrentPlayer + 0x4c + (LONG)(WORD)cVar2 * 2) != 0) {
-      puVar4 = auStack_2d;
-      FUN_5ab68((LONG)puVar4,(LONG)(&DAT_73252)[(WORD)cVar2]);
+      FUN_5ab68((LONG)auStack_2d,(LONG)(&DAT_73252)[(WORD)cVar2]);
       cVar3 = (BYTE)p2_00;
-      FUN_2cb00(0x14,p2_00,10,0,(LONG)auStack_2d,(WORD)((ULONG)puVar4 >> 0x10));
+      FUN_2cb00(0x14,p2_00,10,0,(LONG)auStack_2d);
       p2 = FUN_296e6(*(WORD *)(CurrentPlayer + 0x4c + (LONG)(WORD)cVar2 * 2));
-      puVar4 = auStack_2d;
-      FUN_5ab68((LONG)puVar4,p2);
+      FUN_5ab68((LONG)auStack_2d,p2);
       p5 = auStack_2d;
       p4 = 0;
       p3 = 10;
       sVar1 = FUN_3d10a((LONG)auStack_2d);
-      FUN_2cb00(0x26 - sVar1,p2_00,p3,p4,(LONG)p5,(WORD)((ULONG)puVar4 >> 0x10));
+      FUN_2cb00(0x26 - sVar1,p2_00,p3,p4,(LONG)p5);
       p2_00 = (UWORD)(UBYTE)(cVar3 + 1);
     }
   }

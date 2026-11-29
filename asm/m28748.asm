@@ -4,21 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_28a28
+	xdef	_LAB_28c96
+	xdef	_LAB_28c9c
+	xdef	_LAB_28ca2
+	xdef	_LAB_28ca5
+	xdef	_LAB_28ca7
+	xdef	_LAB_28caa
+	xdef	_LAB_28caf
+	xdef	_LAB_28cb4
+	xdef	_LAB_28cb6
+	xdef	_LAB_28cb9
 	xref	_FUN_28748
 	xref	_FUN_28750
 	xref	_FUN_2888c
 	xref	_FUN_288f6
 	xref	_FUN_289d6
-	xref	_FUN_296cc
-	xref	_FUN_2a6c6
-	xref	_ALV_7036c
-	xref	_ALV_705a0
-	xref	_ALV_705d0
-	xref	_ALV_70bd0
-	xref	_ALV_70be8
-	xref	_DAT_735ae
-	xref	_PartyList
+	xref	_FUN_28a28
 
 	section	text,code
 
@@ -32,253 +33,7 @@
 
 ; _FUN_289d6 [$289d6-$28a28] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_28a28   [$28a28]
-; called from: $701b8, _FUN_29122, _FUN_309c4, _FUN_3190a, _FUN_3212a, _FUN_3264e, _FUN_32a52, _FUN_32d7a ...
-; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) ptr, 12(sp) byte, 14(sp) byte, 16(sp) byte, 18(sp) byte
-;----------------------------------------------------------------------
-_FUN_28a28:
-	link.w	a5,#$ffd2
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	12(a5),a2
-	clr.b	(a2)
-	tst.b	21(a5)
-	beq.w	_LAB_28a5c
-	tst.b	53(a2)
-	beq.w	_LAB_28a50
-	pea	_LAB_28c96(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	addq.w	#8,sp
-	bra.w	_LAB_28a5c
-_LAB_28a50:
-	pea	_LAB_28c9c(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	addq.w	#8,sp
-_LAB_28a5c:
-	moveq	#0,d3
-	movea.l	_PartyList(a4),a3
-_LAB_28a62:
-	move.l	a3,d0
-	beq.w	_LAB_28a86
-	tst.b	d3
-	bne.w	_LAB_28a86
-	pea	-4(a5)
-	move.w	#5,-(sp)
-	move.l	a3,-(sp)
-	jsr	_FUN_2a6c6
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_28a82
-	moveq	#1,d3
-_LAB_28a82:
-	movea.l	(a3),a3
-	bra.w	_LAB_28a62
-_LAB_28a86:
-	tst.b	d3
-	beq.w	_LAB_28aa8
-	tst.b	51(a2)
-	bgt.w	_LAB_28a9c
-	tst.b	52(a2)
-	bgt.w	_LAB_28a9c
-	tst.b	55(a2)
-	beq.w	_LAB_28aa8
-_LAB_28a9c:
-	pea	_LAB_28ca2(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	addq.w	#8,sp
-_LAB_28aa8:
-	tst.b	58(a2)
-	bls.w	_LAB_28ada
-	cmpi.b	#$49,46(a2)
-	beq.w	_LAB_28ada
-	moveq	#0,d0
-	move.b	58(a2),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_296cc
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	pea	_LAB_28ca5(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	lea	16(sp),sp
-_LAB_28ada:
-	moveq	#0,d4
-	moveq	#1,d2
-	bra.w	_LAB_28b14
-_LAB_28ae0:
-	moveq	#0,d0
-	move.b	d2,d0
-	tst.b	47(a2,d0.w)
-	beq.w	_LAB_28b12
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#3,d1
-	sub.w	d0,d1
-	moveq	#0,d0
-	move.b	54(a2),d0
-	asr.w	d1,d0
-	btst	#0,d0
-	bne.w	_LAB_28b12
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	moveq	#0,d0
-	move.b	d4,d0
-	add.w	d0,d1
-	move.b	d1,d4
-_LAB_28b12:
-	addq.b	#1,d2
-_LAB_28b14:
-	cmpi.b	#3,d2
-	bls.w	_LAB_28ae0
-	moveq	#0,d5
-	moveq	#3,d2
-	bra.w	_LAB_28c60
-_LAB_28b22:
-	moveq	#0,d0
-	move.b	d4,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	subq.w	#1,d1
-	asr.w	d1,d0
-	andi.w	#1,d0
-	ble.w	_LAB_28c5c
-	cmpi.b	#$49,46(a2)
-	bne.w	_LAB_28b80
-	cmpi.b	#2,d2
-	bne.w	_LAB_28b80
-	moveq	#0,d0
-	move.b	58(a2),d0
-	move.w	d0,-(sp)
-	pea	_LAB_28ca7(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	addq.w	#6,sp
-	move.l	d0,-(sp)
-	pea	-45(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	pea	-45(a5)
-	move.l	a2,-(sp)
-	pea	_LAB_28caa(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	lea	16(sp),sp
-	bra.w	_LAB_28bac
-_LAB_28b80:
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#0,d1
-	move.b	47(a2,d0.w),d1
-	asl.l	#2,d1
-	lea	_DAT_735ae(a4),a0
-	move.l	0(a0,d1.l),-(sp)
-	move.l	a2,-(sp)
-	pea	_LAB_28caf(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
-	addq.w	#8,sp
-_LAB_28bac:
-	cmpi.b	#2,58(a2)
-	bcs.w	_LAB_28bb8
-	tst.b	d5
-	beq.w	_LAB_28bc8
-_LAB_28bb8:
-	pea	_LAB_28cb4(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	addq.w	#8,sp
-	bra.w	_LAB_28c5c
-_LAB_28bc8:
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	moveq	#0,d0
-	move.b	d4,d0
-	cmp.w	d0,d1
-	beq.w	_LAB_28c40
-	cmpi.b	#1,d2
-	bne.w	_LAB_28be6
-	cmpi.b	#4,d4
-	bhi.w	_LAB_28c40
-_LAB_28be6:
-	cmpi.b	#1,d2
-	bne.w	_LAB_28bf4
-	cmpi.b	#$49,46(a2)
-	beq.w	_LAB_28c40
-_LAB_28bf4:
-	cmpi.b	#2,d2
-	bne.w	_LAB_28c0a
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_705a0(a4)                     ; far call -> _FUN_3d4be
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_28c40
-_LAB_28c0a:
-	cmpi.b	#3,d2
-	bne.w	_LAB_28c50
-	cmpi.b	#$37,46(a2)
-	beq.w	_LAB_28c38
-	cmpi.b	#$1e,46(a2)
-	beq.w	_LAB_28c38
-	cmpi.b	#5,46(a2)
-	beq.w	_LAB_28c38
-	cmpi.b	#7,46(a2)
-	beq.w	_LAB_28c38
-	cmpi.b	#$c,46(a2)
-	bne.w	_LAB_28c50
-_LAB_28c38:
-	cmpi.b	#$5d,50(a2)
-	beq.w	_LAB_28c50
-_LAB_28c40:
-	pea	_LAB_28cb6(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	moveq	#1,d5
-	addq.w	#8,sp
-	bra.w	_LAB_28c5c
-_LAB_28c50:
-	pea	_LAB_28cb9(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
-	addq.w	#8,sp
-_LAB_28c5c:
-	addi.b	#$ff,d2
-_LAB_28c60:
-	cmpi.b	#1,d2
-	bcc.w	_LAB_28b22
-	tst.b	23(a5)
-	beq.w	_LAB_28c8e
-	move.l	a2,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	moveq	#0,d0
-	move.b	19(a5),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	17(a5),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	lea	12(sp),sp
-_LAB_28c8e:
-	movem.l	(sp)+,d2-d5/a2-a3
-	unlk	a5
-	rts
+; _FUN_28a28 [$28a28-$28c96] is implemented in C (src/)
 _LAB_28c96:
 	dc.b	' Yes'
 	dc.b	$09,$00

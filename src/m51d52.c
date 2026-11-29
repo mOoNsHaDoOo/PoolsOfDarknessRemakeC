@@ -88,7 +88,7 @@ LONG FUN_51e4e(WORD p1,WORD p2)
   if (sVar3 == 0x10) {
     if ((((LONG *)((UBYTE *)frame_ + 8))[0] == 0x474c4942) && ((*(BYTE *)((UBYTE *)frame_ + 18)) == '\0')) {
       if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 16)) <= p2)) {
-        FUN_4e5b8((LONG)LAB_51f50,p2);
+        FUN_4e5b8((LONG)LAB_51f50,p2,(*(WORD *)((UBYTE *)frame_ + 16)));
         lVar1 = 0;
       }
       else {

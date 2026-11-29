@@ -5,31 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_7385e;
-extern volatile BYTE DAT_7387e;
-extern volatile WORD DAT_77d98;
 extern volatile BYTE DAT_77de2;
-
-/*
- * FUN_4ed36   [$4ed36, original module m4e6aa_1]
- */
-void FUN_4ed36(LONG p1,WORD p2)
-
-{
-  FUN_53362(1);
-  FUN_4ec0c(p1,(LONG)&p2);
-  if (DAT_7387e != '\0') {
-    FUN_4e376();
-  }
-  if (-1 < DAT_7385e) {
-    FUN_5070c(DAT_7385e,DAT_77d98 + 1);
-  }
-  FUN_4e2f2();
-  if (-1 < DAT_7385e) {
-    FUN_5070c(DAT_7385e,DAT_77d98);
-  }
-  return;
-}
 
 /*
  * FUN_4f036   [$4f036, original module m4e6aa_1]

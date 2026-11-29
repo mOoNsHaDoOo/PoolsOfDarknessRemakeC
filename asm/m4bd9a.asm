@@ -4,48 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4bd9a
-	xref	_ALV_70180
-	xref	_ALV_70186
-	xref	_ALV_706d2
-	xref	_ALV_7088e
-	xref	_DAT_757ac
-	xref	_DAT_77d7c
+	xdef	_LAB_4bdf0
+	xdef	_LAB_4bdf5
+	xref	_FUN_4bd9a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4bd9a   [$4bd9a]
-; called from: $707ac, _FUN_2e856, _FUN_36a78
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_4bd9a:
-	link.w	a5,#$fffe
-	movem.l	d2,-(sp)
-	move.b	9(a5),d2
-	move.w	#$33,-(sp)
-	jsr	_ALV_70180(a4)                     ; far call -> _FUN_26e66
-	move.l	_DAT_77d7c(a4),-(sp)
-	pea	-2(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	clr.l	-(sp)
-	pea	_LAB_4bdf0(pc)
-	jsr	_ALV_70186(a4)                     ; far call -> _FUN_26eea
-	cmpi.w	#$400,-2(a5)
-	lea	20(sp),sp
-	beq.w	_LAB_4bde0
-	pea	_LAB_4bdf5(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
-	addq.w	#4,sp
-_LAB_4bde0:
-	movea.l	_DAT_757ac(a4),a0
-	move.b	d2,198(a0)
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_4bd9a [$4bd9a-$4bdf0] is implemented in C (src/)
 _LAB_4bdf0:
 	dc.b	'GEO1',0
 _LAB_4bdf5:

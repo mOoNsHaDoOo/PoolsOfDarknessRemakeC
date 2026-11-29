@@ -191,12 +191,12 @@ void FUN_515ea(WORD p1,LONG p2,LONG p3)
   
   lVar1 = FUN_5144c(p1);
   if ((p2 < 0) || (lVar1 < p2)) {
-    FUN_4e5b8((LONG)LAB_5169e,(WORD)((ULONG)p2 >> 0x10));
+    FUN_4e5b8((LONG)LAB_5169e,(LONG)p2);
   }
   else {
     if (p3 < 0) {
       if (lVar1 < p2 - p3) {
-        FUN_4e5b8((LONG)LAB_516ba,(WORD)((ULONG)p3 >> 0x10));
+        FUN_4e5b8((LONG)LAB_516ba,(LONG)p3);
         return;
       }
     }

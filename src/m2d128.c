@@ -16,17 +16,18 @@ extern volatile UBYTE DAT_77ad1;
 extern volatile UBYTE DAT_77ad2;
 extern volatile UBYTE DAT_77ad3;
 extern __far BYTE LAB_2d49a[];
-extern __far BYTE LAB_2d774[];
 
 /*
  * FUN_2d460   [$2d460, original module m2d128]
  * called from: FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_3ca36, FUN_4ca76, FUN_4d0de
  */
-void FUN_2d460(LONG p1,WORD p2,WORD p3,WORD p4)
+void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
 
 {
+  UWORD uStack0000000c;
+  
   FUN_381ee();
-  FUN_2cb00(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a,(WORD)((ULONG)p1 >> 0x10));
+  FUN_2cb00(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a,p1,&uStack0000000c);
   FUN_2c5e8();
   FUN_2d508();
   FUN_381ee();
@@ -115,19 +116,5 @@ void FUN_2d614(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   DAT_77acd = (UBYTE)p4;
   DAT_77acc = (UBYTE)p5;
   FUN_2d5d4();
-  return;
-}
-
-/*
- * FUN_2d746   [$2d746, original module m2d128]
- */
-void FUN_2d746(void)
-
-{
-  WORD p6;
-  
-  p6 = 0x15;
-  FUN_2d546(0x15,0x18,0x27,0x18);
-  FUN_2cb00(0,0x18,10,0,(LONG)LAB_2d774,p6);
   return;
 }

@@ -9,6 +9,7 @@
 	xdef	_DAT_72050
 	xdef	_DAT_72084
 	xdef	_DAT_72150
+	xdef	_DAT_7216c
 	xdef	_DAT_721a8
 	xdef	_DAT_721a9
 	xdef	_DAT_721aa

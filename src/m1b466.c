@@ -328,32 +328,6 @@ void FUN_1bffc(void)
 }
 
 /*
- * FUN_1c09e   [$1c09e, original module m1b466]
- * called from: FUN_1c188
- */
-void FUN_1c09e(WORD p1,UBYTE *p2,UBYTE *p3)
-
-{
-  BYTE cVar1;
-  WORD p4;
-  WORD p3_00;
-  WORD p2_00;
-  ULONG uVar2;
-  
-  FUN_29dd6(p1 & 0xff);
-  uVar2 = 0x1001e;
-  cVar1 = FUN_495b8((LONG)p2);
-  p4 = (WORD)cVar1;
-  cVar1 = FUN_4958c((LONG)p2);
-  p3_00 = (WORD)cVar1;
-  cVar1 = FUN_495b8((LONG)p3);
-  p2_00 = (WORD)cVar1;
-  cVar1 = FUN_4958c((LONG)p3);
-  FUN_29e70((WORD)cVar1,p2_00,p3_00,p4,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
-  return;
-}
-
-/*
  * FUN_1c0fc   [$1c0fc, original module m1b466]
  * called from: FUN_1c188
  */
@@ -457,7 +431,7 @@ void FUN_1c188(UBYTE *p1)
               DAT_758e2 = 0x42;
               uVar12 = 0;
               sVar8 = FUN_22f82(2,8);
-              FUN_2376e(p2,sVar8 + 1,(WORD)((ULONG)uVar12 >> 0x10),(WORD)uVar12);
+              FUN_2376e(p2,sVar8 + 1,(LONG)uVar12);
               FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
             }
           }

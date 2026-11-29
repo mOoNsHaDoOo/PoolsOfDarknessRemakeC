@@ -34,6 +34,7 @@
 	xdef	_DAT_7272e
 	xdef	_DAT_7272f
 	xdef	_DAT_72730
+	xdef	_DAT_72731
 	xdef	_DAT_72733
 	xref	_LAB_3ec48
 	xref	_LAB_3ec55
@@ -571,6 +572,7 @@ _DAT_7272e:
 	dc.l	_LAB_40509
 _DAT_7272f	equ	_DAT_7272e+1
 _DAT_72730	equ	_DAT_7272e+2
+_DAT_72731	equ	_DAT_7272e+3
 	dc.b	$00
 _DAT_72733:
 	dc.b	$00

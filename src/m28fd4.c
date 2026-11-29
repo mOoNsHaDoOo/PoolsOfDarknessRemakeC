@@ -5,42 +5,32 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern __far BYTE LAB_2911e[];
+extern __far BYTE LAB_29068[];
+extern __far BYTE LAB_2906a[];
 
 /*
- * FUN_2906e   [$2906e, original module m28fd4]
- * called from: FUN_28cbc, FUN_28e32, FUN_29122, FUN_30fe0, FUN_3b3b8
+ * FUN_28fd4   [$28fd4, original module m28fd4]
+ * called from: FUN_28cbc, FUN_28e32, FUN_29122, FUN_30fe0
  */
-void FUN_2906e(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void FUN_28fd4(UBYTE *p1,WORD p2,WORD p3)
 
 {
-  LONG lVar1;
-  UWORD uVar2;
-  WORD p3_00;
+  UBYTE bVar1;
+  WORD p1_00;
+  LONG lVar2;
   ULONG uVar3;
-  UBYTE *puVar4;
-  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
-  if ((UBYTE)p1[0x191] < (UBYTE)p1[0x81]) {
-    p3_00 = 4;
+  bVar1 = p1[0x187];
+  p1_00 = FUN_5601a((UBYTE)p1[0x187] - 0x3c);
+  lVar2 = FUN_296cc(p1_00);
+  FUN_5ab68((LONG)auStack_55,lVar2);
+  FUN_5a8d6((LONG)auStack_55,(LONG)LAB_29068);
+  if (0 < (WORD)(bVar1 - 0x3c)) {
+    lVar2 = FUN_3d578((LONG)LAB_2906a,(LONG)auStack_55);
+    FUN_5ab68((LONG)auStack_55,lVar2);
   }
-  else {
-    p3_00 = 10;
-  }
-  if ((BYTE)p4 != '\0') {
-    p3_00 = 0xf;
-  }
-  lVar1 = FUN_296cc((UWORD)(UBYTE)p1[0x191]);
-  puVar4 = auStack_2d;
-  FUN_5ab68((LONG)puVar4,lVar1);
   uVar3 = CONCAT22(p2,p3) & 0xff00ff;
-  FUN_2cb00((WORD)(uVar3 >> 0x10),(WORD)uVar3,p3_00,0,(LONG)auStack_2d,
-            (WORD)((ULONG)puVar4 >> 0x10));
-  if ((BYTE)p5 != '\0') {
-    puVar4 = auStack_2d;
-    uVar2 = FUN_3d10a((LONG)puVar4);
-    lVar1 = FUN_3d578((LONG)LAB_2911e,(UWORD)(UBYTE)p1[0x81]);
-    FUN_2cb00((uVar2 & 0xff) + (p2 & 0xffU),p3 & 0xff,10,0,lVar1,(WORD)((ULONG)puVar4 >> 0x10));
-  }
+  FUN_2cb00((WORD)(uVar3 >> 0x10),(WORD)uVar3,10,0,(LONG)auStack_55);
   return;
 }

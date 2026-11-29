@@ -8,7 +8,20 @@
 extern UBYTE * volatile DAT_74f94;
 extern volatile WORD DAT_74f98;
 extern volatile LONG DAT_74f9a;
+extern volatile UBYTE DAT_75b16;
+extern volatile BYTE DAT_75b40;
 extern UBYTE * volatile DAT_77436;
+extern volatile UBYTE DAT_77a73;
+extern volatile UBYTE DAT_77ab6;
+extern volatile UBYTE DAT_77ab7;
+extern volatile BYTE DAT_77ab8;
+extern volatile UBYTE DAT_77ab9;
+extern __far UBYTE LAB_3d9f8;
+extern __far BYTE LAB_3d9fc[];
+extern __far BYTE LAB_3da12[];
+extern __far UBYTE LAB_3da17;
+extern __far UBYTE LAB_3da1b;
+extern __far UBYTE LAB_3da1f;
 
 /*
  * FUN_3d4be   [$3d4be, original module m3d4be]
@@ -122,6 +135,76 @@ void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
     }
     FUN_2c57e(DAT_77436);
     FUN_2c5e8();
+  }
+  return;
+}
+
+/*
+ * FUN_3d8a4   [$3d8a4, original module m3d4be]
+ * called from: FUN_20608, FUN_2ac02, FUN_2e46a
+ */
+void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
+
+{
+  WORD sVar1;
+  UWORD p2_00;
+  UBYTE *p1_00;
+  BYTE cVar2;
+  WORD p4_00;
+  UBYTE *p5;
+  UBYTE auStack_6 [66];   /* Ghidra: 2 */
+  
+  sVar1 = FUN_56a0e(p1,&LAB_3d9f8);
+  if (sVar1 == 0) {
+    sVar1 = 0;
+  }
+  else {
+    sVar1 = 2;
+  }
+  FUN_27034(sVar1);
+  sVar1 = FUN_56a0e(p1,&DAT_75b16);
+  if (((sVar1 == 0) || ((BYTE)p2 != DAT_75b40)) && ((BYTE)p2 != -1)) {
+    FUN_381ee();
+    FUN_2cb00(0,0x18,10,0,(LONG)LAB_3d9fc);
+    FUN_3da24();
+    FUN_5ab68((LONG)&DAT_75b16,(LONG)p1);
+    DAT_75b40 = (BYTE)p2;
+    FUN_3d0b6((UWORD)DAT_77a73,(LONG)auStack_6);
+    FUN_2c166(0x32);
+    p5 = p4 + 2;
+    p4_00 = 0;
+    sVar1 = 0;
+    p2_00 = p2 & 0xff;
+    p1_00 = (UBYTE *)FUN_3d578((LONG)LAB_3da12,p1,auStack_6);
+    FUN_2c16e(p1_00,p2_00,sVar1,p4_00,p5);
+    cVar2 = FUN_2c418(*(UBYTE **)(p4 + 2));
+    *p4 = cVar2;
+    sVar1 = FUN_56a0e(p1,&LAB_3da17);
+    if (sVar1 == 0) {
+      p4[1] = 0;
+    }
+    else {
+      *p4 = *p4 + -1;
+      p4[1] = 1;
+    }
+    DAT_77ab8 = *p4 + -1;
+    sVar1 = FUN_56a0e(p1,&LAB_3da1b);
+    if ((sVar1 == 0) || (((BYTE)p2 != ',' && ((BYTE)p2 != -0x77)))) {
+      sVar1 = FUN_56a0e(p1,&LAB_3da1f);
+      if ((sVar1 == 0) || ((BYTE)p2 != -0x71)) {
+        DAT_77ab7 = 0;
+      }
+      else {
+        DAT_77ab7 = 1;
+      }
+    }
+    else {
+      DAT_77ab7 = 3;
+    }
+    DAT_77ab6 = 0;
+    DAT_77ab9 = 0;
+    FUN_489ce();
+    FUN_381ee();
   }
   return;
 }

@@ -418,12 +418,14 @@ void FUN_50890(WORD p1,WORD p2,WORD p3,WORD p4)
 {
     LONG frame_[199];   /* original stack frame: auStack_30c=-$30c, auStack_c=-$c, local_5=-$5 */
   UBYTE *puVar1;
+  WORD p2_00;
   UBYTE *p3_00;
 
   
   p3_00 = ((UBYTE *)((UBYTE *)frame_ + 768));
+  p2_00 = p2;
   puVar1 = (UBYTE *)FUN_51420(p1);
-  puVar1 = (UBYTE *)FUN_4fe28(puVar1,p2,(LONG)p3_00);
+  puVar1 = (UBYTE *)FUN_4fe28(puVar1,p2_00,(LONG)p3_00);
   if (puVar1 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 775)) & 0xf) == 8) {
       FUN_553a0(puVar1,((UBYTE *)((UBYTE *)frame_ + 0)),0x300);
@@ -435,7 +437,7 @@ void FUN_50890(WORD p1,WORD p2,WORD p3,WORD p4)
       }
     }
     else {
-      FUN_4e5b8((LONG)LAB_5091e,p1);
+      FUN_4e5b8((LONG)LAB_5091e,p1,p2);
     }
   }
   return;

@@ -5,26 +5,34 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
-extern volatile UBYTE DAT_721a8;
-extern volatile UBYTE SpellTable;
+extern UBYTE * volatile CurrentPlayer;
+extern volatile LONG DAT_76c40;
+extern __far BYTE LAB_3b616[];
 
 /*
- * FUN_3b484   [$3b484, original module m3b3b8]
- * called from: FUN_3a02c
+ * FUN_3b3b8   [$3b3b8, original module m3b3b8]
+ * called from: FUN_39d90, FUN_3a1b8, FUN_3a3f2, FUN_3a55a, FUN_3a6ec, FUN_3a856, FUN_3aa40, FUN_3abbe ...
  */
-void FUN_3b484(void)
+void FUN_3b3b8(WORD p1,WORD p2)
 
 {
-  WORD iVar1;
-  ULONG uVar2;
-  
-  for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
-    if ((&SpellTable)[uVar2 * 0x10] == '\x02') {
-      iVar1 = (WORD)uVar2;
-      *(UBYTE *)(CurrentPlayer + 0x159 + (LONG)(WORD)((ULONG)(LONG)iVar1 / 8)) =
-           ~(&DAT_721a8)[(WORD)((ULONG)(LONG)iVar1 % 8)] &
-           *(UBYTE *)(CurrentPlayer + 0x159 + (LONG)(WORD)((ULONG)(LONG)iVar1 / 8));
+  if ((p2 & 0xffU) < 8) {
+                    /* WARNING: Switch is manually overridden */
+    switch((p2 & 0xffU) + (p2 & 0xffU)) {
+    default:
+      FUN_312d2((WORD)(BYTE)p2,(WORD)(BYTE)p1);
+      break;
+    case 0xc:
+      if ((BYTE)p1 == '\0') {
+        FUN_2cb00(1,1,10,0,(LONG)(CurrentPlayer + 0x60));
+      }
+      else {
+        FUN_2d0e4(1,1,0,0x10);
+        FUN_2cb00(1,1,0xf,0,(LONG)(CurrentPlayer + 0x60));
+      }
+      break;
+    case 0xe:
+      FUN_2906e(CurrentPlayer,0x1f,3,(WORD)(BYTE)p1,0);
     }
   }
   return;
@@ -89,5 +97,29 @@ void FUN_3b57e(UBYTE *p1,WORD p2)
 
 {
   *(WORD *)(p1 + 0x56) = p2 + *(WORD *)(p1 + 0x56);
+  return;
+}
+
+/*
+ * FUN_3b598   [$3b598, original module m3b3b8]
+ * called from: FUN_3c114
+ */
+void FUN_3b598(WORD p1)
+
+{
+  BYTE cVar1;
+  LONG local_8;
+  
+  cVar1 = FUN_3b4f8(CurrentPlayer,(ULONG)(UWORD)p1,(UBYTE *)&local_8);
+  if (cVar1 == '\0') {
+    *(WORD *)(CurrentPlayer + 0x4c) = p1 + *(WORD *)(CurrentPlayer + 0x4c);
+    FUN_3b57e(CurrentPlayer,p1);
+  }
+  else {
+    FUN_29b9e((LONG)LAB_3b616);
+    *(WORD *)(CurrentPlayer + 0x4c) = (WORD)local_8 + *(WORD *)(CurrentPlayer + 0x4c);
+    FUN_3b57e(CurrentPlayer,(WORD)local_8);
+    DAT_76c40 = ((ULONG)(UWORD)p1 - local_8) + DAT_76c40;
+  }
   return;
 }

@@ -4,36 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51ad4
-	xref	_ALV_7088e
-	xref	_ALV_70a20
+	xdef	_LAB_51b0c
+	xref	_FUN_51ad4
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_51ad4   [$51ad4]
-; called from: $7095c, _FUN_2c418, _FUN_5277e, _FUN_528be, _FUN_529c6, _FUN_52abe
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_51ad4:
-	link.w	a5,#$fff0
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
-	cmpi.l	#$474c4942,-16(a5)
-	lea	10(sp),sp
-	beq.w	_LAB_51b06
-	pea	_LAB_51b0c(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
-	moveq	#0,d0
-	addq.w	#4,sp
-_LAB_51b02:
-	unlk	a5
-	rts
-_LAB_51b06:
-	move.w	-8(a5),d0
-	bra.w	_LAB_51b02
+; _FUN_51ad4 [$51ad4-$51b0c] is implemented in C (src/)
 _LAB_51b0c:
 	dc.b	'LBCount: Invalid Library File',0
 

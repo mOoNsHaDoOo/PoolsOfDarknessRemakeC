@@ -24,7 +24,7 @@ void FUN_4f354(WORD p1)
     FUN_4f278(p1,0);
   }
   else {
-    FUN_4e5b8((LONG)LAB_4f39c,p1);
+    FUN_4e5b8((LONG)LAB_4f39c,p1,(UWORD)DAT_75090);
   }
   DAT_77de0 = uVar1;
   return;

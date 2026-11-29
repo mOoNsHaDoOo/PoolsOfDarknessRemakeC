@@ -4,12 +4,82 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42630
-	xref	_FUN_42584
+	xdef	_FUN_42584
+	xref	_ALV_700f6
+	xref	_ALV_70108
+	xref	_ALV_70120
+	xref	_ALV_7012c
+	xref	_ALV_7015c
+	xref	_ALV_70222
+	xref	_DAT_757f2
+	xref	_DAT_76ad0
+	xref	_DAT_76ad2
 
 	section	text,code
 
-; _FUN_42584 [$42584-$42630] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_42584   [$42584]
+; called from: _FUN_44d32
+; stack parameters: none
+;----------------------------------------------------------------------
+_FUN_42584:
+	link.w	a5,#$fffc
+	move.l	_DAT_757f2(a4),-4(a5)
+	move.w	#$40,_DAT_76ad2(a4)
+	move.w	#$43,_DAT_76ad0(a4)
+	pea	-4(a5)
+	move.w	#9,-(sp)
+	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	tst.w	_DAT_76ad0(a4)
+	addq.w	#6,sp
+	beq.w	_LAB_42614
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	move.l	-4(a5),-(sp)
+	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	tst.b	d0
+	addq.w	#8,sp
+	bne.w	_LAB_425ea
+	movea.l	-4(a5),a0
+	tst.b	198(a0)
+	beq.w	_LAB_425d0
+	moveq	#1,d0
+	bra.w	_LAB_425d2
+_LAB_425d0:
+	moveq	#0,d0
+_LAB_425d2:
+	bne.w	_LAB_425ea
+	pea	_LAB_42630(pc)
+	move.w	#6,-(sp)
+	move.l	-4(a5),-(sp)
+	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	lea	10(sp),sp
+	bra.w	_LAB_42612
+_LAB_425ea:
+	move.w	#8,_DAT_76ad2(a4)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	move.w	#8,-(sp)
+	move.w	#2,-(sp)
+	jsr	_ALV_7012c(a4)                     ; far call -> _FUN_22f82
+	addq.w	#4,sp
+	addq.w	#1,d0
+	move.w	d0,-(sp)
+	move.l	-4(a5),-(sp)
+	jsr	_ALV_7015c(a4)                     ; far call -> _FUN_2376e
+	lea	10(sp),sp
+_LAB_42612:
+	bra.w	_LAB_4262c
+_LAB_42614:
+	move.w	#1,-(sp)
+	move.w	#$a,-(sp)
+	pea	_LAB_42639(pc)
+	move.l	-4(a5),-(sp)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	lea	12(sp),sp
+_LAB_4262c:
+	unlk	a5
+	rts
 _LAB_42630:
 	dc.b	'is slain',0
 _LAB_42639:
