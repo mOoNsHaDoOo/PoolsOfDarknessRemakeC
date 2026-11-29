@@ -67,7 +67,7 @@ void FUN_50c58(WORD p1,WORD p2)
   DAT_752b6 = lVar1 + lVar2;
   DAT_77e20 = lVar1;
   if ((lVar1 == 0) || (lVar2 < (LONG)p1 * 0x400)) {
-    FUN_4e5b8((LONG)LAB_50d20);
+    FUN_4e5b8((LONG)LAB_50d20 /* "Insufficient FAR Memory!" */);
   }
   DAT_752b2 = lVar2;
   DAT_752ac = 0;

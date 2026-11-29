@@ -52,7 +52,7 @@ _LAB_266a4:
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735fe(a4),-(sp)
 	pea	_LAB_26861(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -71,7 +71,7 @@ _LAB_266e2:
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735ee(a4),-(sp)
 	pea	_LAB_26866(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -90,7 +90,7 @@ _LAB_26720:
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735f6(a4),-(sp)
 	pea	_LAB_2686b(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -109,7 +109,7 @@ _LAB_2675e:
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735e2(a4),-(sp)
 	pea	_LAB_26870(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -128,7 +128,7 @@ _LAB_2679c:
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735be(a4),-(sp)
 	pea	_LAB_26875(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -147,7 +147,7 @@ _LAB_267d8:
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735e6(a4),-(sp)
 	pea	_LAB_2687a(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)

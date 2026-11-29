@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern __far BYTE LAB_41fea[];
 
@@ -20,7 +20,7 @@ void FUN_41fba(void)
   
   cVar1 = FUN_2315a(DAT_757f2,0x2a);
   if (cVar1 == '\0') {
-    FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41fea);
+    FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41fea /* "is Speedy" */);
   }
   return;
 }

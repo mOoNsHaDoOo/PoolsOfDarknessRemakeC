@@ -5,7 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
+extern volatile UBYTE DAT_757b0;
+extern volatile BYTE DAT_757b1;
+extern volatile UBYTE DAT_757c0;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_10832   [$10832, original module m107a4]
@@ -14,22 +18,96 @@ extern volatile LONG CurrentPlayer;
 void FUN_10832(void)
 
 {
-  UBYTE uVar1;
+  UBYTE bVar1;
   UBYTE bVar2;
   UBYTE bVar3;
   
-  for (bVar2 = 0; bVar3 = bVar2, bVar2 < 0x8c; bVar2 = bVar2 + 1) {
+  for (bVar2 = 0; bVar3 = bVar2, bVar2 < 0x8c; bVar2++) {
     while (bVar3 = bVar3 + 1, bVar3 < 0x8d) {
-      if ((*(BYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar2) == '\0') ||
-         (((*(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar3) & 0x7f) <
-           (*(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar2) & 0x7f) &&
-          (*(BYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar3) != '\0')))) {
-        uVar1 = *(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar2);
-        *(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar2) =
-             *(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar3);
-        *(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)(UWORD)bVar3) = uVar1;
+      if ((CurrentPlayer->spellbook[(WORD)(UWORD)bVar2] == 0) ||
+         (((CurrentPlayer->spellbook[(WORD)(UWORD)bVar3] & 0x7f) <
+           (CurrentPlayer->spellbook[(WORD)(UWORD)bVar2] & 0x7f) &&
+          (CurrentPlayer->spellbook[(WORD)(UWORD)bVar3] != 0)))) {
+        bVar1 = CurrentPlayer->spellbook[(WORD)(UWORD)bVar2];
+        CurrentPlayer->spellbook[(WORD)(UWORD)bVar2] = CurrentPlayer->spellbook[(WORD)(UWORD)bVar3];
+        CurrentPlayer->spellbook[(WORD)(UWORD)bVar3] = bVar1;
       }
     }
+  }
+  return;
+}
+
+/*
+ * FUN_108f4   [$108f4, original module m107a4]
+ * called from: FUN_1120c
+ */
+void FUN_108f4(void)
+
+{
+    LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6, local_5=-$5 */
+  BYTE cVar1;
+  UBYTE bVar2;
+  UWORD uVar3;
+  UBYTE bVar4;
+
+  
+  cVar1 = FUN_103be(2);
+  if (cVar1 == '\0') {
+    if (CurrentPlayer->active != 0) {
+      FUN_29bce(CurrentPlayer,"cannot memorize any spells",10,1);
+    }
+  }
+  else {
+    bVar4 = false;
+    (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
+    DAT_757b0 = 1;
+    (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_45944(5);
+    if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
+      FUN_33b64(5,5,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      (*(UBYTE *)((UBYTE *)frame_ + 2)) = 1;
+    }
+    else {
+      cVar1 = FUN_33b64(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      bVar4 = cVar1 != '\0';
+      if (!bVar4) {
+        FUN_10158(CurrentPlayer);
+      }
+    }
+    (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
+    FUN_4e06c();
+    while (!bVar4) {
+      cVar1 = FUN_105ac();
+      bVar4 = cVar1 == '\0';
+      if (bVar4) {
+        FUN_29bce(CurrentPlayer,"cannot memorize any spells",10,1);
+      }
+      else {
+        bVar2 = FUN_33b64(1,2,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+        if (bVar2 == 0) {
+          bVar4 = true;
+        }
+        else {
+          cVar1 = FUN_10250((UWORD)SpellTable[bVar2].spell_level,
+                            (WORD)(BYTE)SpellTable[bVar2].spell_class,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+          if ((cVar1 != '\0') || ((SpellTable[bVar2].spell_class == 2 && (DAT_757b1 != '\0')))) {
+            DAT_757c0 = 0;
+            for (uVar3 = 0; CurrentPlayer->spellbook[(WORD)uVar3] != 0;
+                uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1)) {
+            }
+            CurrentPlayer->spellbook[(WORD)uVar3] = bVar2 + 0x80;
+            FUN_10832();
+          }
+        }
+      }
+    }
+    if ((*(WORD *)((UBYTE *)frame_ + 0)) != -1) {
+      (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
+      cVar1 = FUN_33b64(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      if (((*(BYTE *)((UBYTE *)frame_ + 3)) != '\0') && (cVar1 == '\0')) {
+        FUN_10158(CurrentPlayer);
+      }
+    }
+    FUN_2ac02();
   }
   return;
 }

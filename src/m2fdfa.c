@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_7347a;
-extern UBYTE * volatile DAT_74e14;
+extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e19;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b12;
@@ -33,7 +33,7 @@ extern volatile UBYTE DAT_7759e;
 extern volatile UBYTE DAT_77a0a;
 extern __far BYTE LAB_301e2[];
 extern __far UBYTE LAB_3046e;
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2fdfa   [$2fdfa, original module m2fdfa]
@@ -240,7 +240,7 @@ void FUN_30118(void)
       *(UBYTE *)(DAT_757ac + 0x16) = DAT_77a0a;
     }
     if (DAT_74e19 == '\0') {
-      if (((DAT_7743c != '\x04') || (DAT_75b12 == '\x04')) || (DAT_75b12 == '\x04')) {
+      if (((DAT_7743c != 4) || (DAT_75b12 == 4)) || (DAT_75b12 == 4)) {
         FUN_20192();
       }
       DAT_74e19 = '\0';
@@ -264,7 +264,7 @@ void FUN_30436(void)
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   strcpy((LONG)auStack_2d,(LONG)DAT_731be);
   FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
   FUN_381ee();
@@ -280,8 +280,8 @@ void FUN_30470(void)
 {
   BYTE cVar1;
   
-  DAT_76ea4 = DAT_76ea4 + 1;
-  FUN_4891c((LONG)&DAT_772c0,4);
+  DAT_76ea4++;
+  FUN_4891c((Player *)&DAT_772c0,4);
   cVar1 = FUN_38292(DAT_7347a);
   if (cVar1 == '\0') {
     DAT_772c1 = 1;
@@ -304,7 +304,7 @@ void FUN_304a8(void)
   WORD p1;
   WORD sVar2;
   UBYTE bVar3;
-  ULONG *puVar4;
+  Player *pPVar4;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   FUN_20208(2);
@@ -312,19 +312,19 @@ void FUN_304a8(void)
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   bVar1 = false;
   bVar3 = 0;
-  puVar4 = PartyList;
-  while ((puVar4 != (ULONG *)0x0 && (!bVar1))) {
-    sVar2 = FUN_56a0e((UBYTE *)(puVar4 + 0x18),auStack_2d);
-    if ((sVar2 == 0) || ((*(UBYTE *)((LONG)puVar4 + 0x93) & 0x80) == 0)) {
-      puVar4 = (ULONG *)*puVar4;
-      bVar3 = bVar3 + 1;
+  pPVar4 = PartyList;
+  while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
+    sVar2 = FUN_56a0e(pPVar4->name,auStack_2d);
+    if ((sVar2 == 0) || ((pPVar4->control & 0x80) == 0)) {
+      pPVar4 = pPVar4->next;
+      bVar3++;
     }
     else {
       bVar1 = true;
     }
   }
   if (bVar1) {
-    if (*(BYTE *)(puVar4 + 0x61) == '\0') {
+    if (pPVar4->active == 0) {
       bVar3 = bVar3 | 0x80;
     }
   }

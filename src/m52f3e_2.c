@@ -65,11 +65,11 @@ void FUN_54008(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     sVar2 = p3;
     while (0 < sVar2) {
       *puVar3 = *p1;
-      puVar3 = puVar3 + 1;
-      p1 = p1 + 1;
+      puVar3++;
+      p1++;
       sVar2 = sVar2 + -1;
     }
-    p1 = p1 + p4;
+    p1 += p4;
     puVar3 = puVar3 + (iVar1 - p3);
     p2 = p2 + -1;
   }
@@ -93,13 +93,13 @@ void FUN_54116(UBYTE *p1,LONG p2,WORD p3,WORD p4,WORD p5)
     sVar2 = p4;
     while (0 < sVar2) {
       *pbVar3 = *p1 ^ ~*(UBYTE *)p2 & *pbVar3;
-      pbVar3 = pbVar3 + 1;
+      pbVar3++;
       p2 = (LONG)(p2 + 1);
-      p1 = p1 + 1;
+      p1++;
       sVar2 = sVar2 + -1;
     }
-    p2 = p2 + p5;
-    p1 = p1 + p5;
+    p2 += p5;
+    p1 += p5;
     pbVar3 = pbVar3 + (iVar1 - p4);
     p3 = p3 + -1;
   }

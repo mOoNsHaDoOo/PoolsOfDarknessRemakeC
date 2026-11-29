@@ -69,5 +69,20 @@
  "0x5aa38": "DeleteStdIO",
  "0x5aa44": "CreateExtIO",
  "0x5aa88": "DeleteExtIO",
- "0x5ad44": "NewList"
+ "0x5ad44": "NewList",
+ "0x3d302": "PoolAlloc",
+ "0x3d3fc": "PoolFree",
+ "0x22fac": "AddEffect",
+ "0x309c4": "ShowCharacterSheet",
+ "0x30fe0": "ShowCombatStats",
+ "0x2cb00": "PrintAt",
+ "0x3d578": "FormatText",
+ "0x296cc": "ByteToText",
+ "0x296e6": "WordToText",
+ "0x296fc": "LongToText",
+ "0x3d0b6": "IntToText",
+ "0x2d78a": "PadLeft",
+ "0x4cf8a": "DualClassLevel",
+ "0x29400": "RecalcStats",
+ "0x77ae4": "SheetPlayer"
 }

@@ -8,7 +8,7 @@
 extern volatile UWORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_77702;
-extern UBYTE * volatile DAT_77918;
+extern Player * volatile DAT_77918;
 
 /*
  * FUN_23efa   [$23efa, original module m23efa]
@@ -42,8 +42,8 @@ void FUN_23f46(UBYTE *p1,WORD p2,WORD p3)
 {
   BYTE cVar1;
   
-  DAT_77918 = *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc);
+  DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
   cVar1 = FUN_22e88(DAT_77918,0,(WORD)(BYTE)p3);
-  FUN_23ab6((LONG)DAT_77918,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
+  FUN_23ab6(DAT_77918,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
   return;
 }

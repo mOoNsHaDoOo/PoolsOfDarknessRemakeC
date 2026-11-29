@@ -20,7 +20,7 @@ extern __far BYTE LAB_5192e[];
 void FUN_516d2(LONG p1,LONG p2,LONG p3)
 
 {
-  FUN_557aa(p1,p2,p3);
+  FUN_557aa((Player *)p1,(Player *)p2,p3);
   return;
 }
 
@@ -35,10 +35,10 @@ BYTE FUN_51834(WORD p1)
   WORD iVar2;
   
   if ((BYTE)p1 == '\0') {
-    DAT_752ac = DAT_752ac + 1;
+    DAT_752ac++;
   }
   else {
-    DAT_752ae = DAT_752ae + 1;
+    DAT_752ae++;
   }
   sVar1 = FUN_4e442(3);
   if (sVar1 == 0) {
@@ -47,7 +47,7 @@ BYTE FUN_51834(WORD p1)
       sVar1 = FUN_56968(&DAT_77df0,0x30,(WORD)(BYTE)(&DAT_752bc)[iVar2]);
       if (0x2f < sVar1) {
         FUN_516e8((WORD)(BYTE)(&DAT_752bc)[iVar2]);
-        return '\x01';
+        return 1;
       }
     }
   }
@@ -57,7 +57,7 @@ BYTE FUN_51834(WORD p1)
       sVar1 = FUN_56968(&DAT_77df0,0x30,iVar2);
       if (0x2f < sVar1) {
         FUN_516e8(iVar2);
-        return '\x01';
+        return 1;
       }
     }
   }
@@ -72,10 +72,10 @@ void FUN_518d4(WORD p1)
 
 {
   if ((p1 < 0) || (0x2f < p1)) {
-    FUN_4e5b8((LONG)LAB_51914,p1);
+    FUN_4e5b8((LONG)LAB_51914 /* "Invalid group number (%d)" */,p1);
   }
   if (((WORD)(BYTE)(&DAT_77df0)[p1] & 0x80U) != 0) {
-    FUN_4e5b8((LONG)LAB_5192e,p1);
+    FUN_4e5b8((LONG)LAB_5192e /* "Refrencing a non-loaded group (%d)" */,p1);
   }
   return;
 }

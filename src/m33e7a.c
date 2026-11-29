@@ -8,13 +8,13 @@
 extern volatile UBYTE DAT_75b10;
 extern __far BYTE LAB_33f7a[];
 extern __far BYTE LAB_33fb0[];
-extern UBYTE * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_33e7a   [$33e7a, original module m33e7a]
  * called from: FUN_3149e
  */
-void FUN_33e7a(UBYTE *p1)
+void FUN_33e7a(Player *p1)
 
 {
     LONG frame_[7];   /* original stack frame: auStack_c=-$c, local_8=-$8 */
@@ -23,28 +23,28 @@ void FUN_33e7a(UBYTE *p1)
 
   
   FUN_2ac02();
-  (*(UBYTE * *)((UBYTE *)frame_ + 4)) = PartyList;
-  FUN_2af22((LONG)LAB_33f7a,1,0,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
-  if ((*(UBYTE * *)((UBYTE *)frame_ + 4)) == (UBYTE *)0x0) {
-    FUN_309c4();
+  (*(Player * *)((UBYTE *)frame_ + 4)) = PartyList;
+  FUN_2af22((LONG)LAB_33f7a /* "Cure whom? " */,1,0,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
+  if ((*(Player * *)((UBYTE *)frame_ + 4)) == (Player *)0x0) {
+    ShowCharacterSheet();
   }
   else {
-    FUN_29bce((*(UBYTE * *)((UBYTE *)frame_ + 4)),"is not diseased",0,0);
+    FUN_29bce((*(Player * *)((UBYTE *)frame_ + 4)),"is not diseased",0,0);
     cVar1 = FUN_38292("cure anyway: ");
     FUN_29ca6();
-    if (cVar1 == '\x01') {
+    if (cVar1 == 1) {
       DAT_75b10 = 0;
-      if (p1[0x80] != '\0') {
-        p1[0x80] = p1[0x80] + -1;
+      if (p1->unk_080 != 0) {
+        p1->unk_080--;
       }
       cVar1 = FUN_2a6c6(p1,0x6e,((UBYTE *)((UBYTE *)frame_ + 0)));
       if (cVar1 == '\0') {
-        FUN_22fac(p1,0x6e,0x2760,0,1);
+        AddEffect(p1,0x6e,0x2760,0,1);
       }
-      p1_00 = FUN_3d578((LONG)LAB_33fb0,p1 + 0x60);
+      p1_00 = FormatText((LONG)LAB_33fb0 /* "%s cures the healthy" */,p1->name);
       FUN_29b9e(p1_00);
     }
-    FUN_309c4();
+    ShowCharacterSheet();
   }
   return;
 }

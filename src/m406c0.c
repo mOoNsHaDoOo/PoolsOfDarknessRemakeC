@@ -15,6 +15,6 @@ extern __far BYTE LAB_406de[];
 void FUN_406c0(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_406de);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_406de /* "is cold-resistant" */);
   return;
 }

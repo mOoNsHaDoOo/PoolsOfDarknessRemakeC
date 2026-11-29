@@ -245,7 +245,7 @@ _LAB_27e3e:
 	clr.w	-(sp)
 	move.w	#8,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	lea	12(sp),sp
 	bra.w	_LAB_27e7a
 _LAB_27e58:
@@ -254,7 +254,7 @@ _LAB_27e58:
 	clr.w	-(sp)
 	move.w	#$69,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	lea	12(sp),sp
 	bra.w	_LAB_27e7a
 _LAB_27e72:

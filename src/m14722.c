@@ -30,8 +30,8 @@ void FUN_14722(void)
   bVar3 = 0xff;
   while (bVar3 != 2) {
     puVar4 = &LAB_14845;
-    lVar1 = FUN_296cc((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
-    lVar1 = FUN_3d578((LONG)LAB_1483a,(LONG)DAT_734ba,1,0x4843,(LONG)lVar1,puVar4);
+    lVar1 = ByteToText((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
+    lVar1 = FormatText((LONG)LAB_1483a /* "%s%s%s%s" */,(LONG)DAT_734ba,1,0x4843,(LONG)lVar1,puVar4);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),lVar1);
     FUN_553be(&DAT_757c8,0x28,0xff);
     (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
@@ -59,7 +59,7 @@ void FUN_14722(void)
       *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + -1;
     }
     else if (bVar3 == 1) {
-      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + '\x01';
+      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + 1;
     }
   }
   return;

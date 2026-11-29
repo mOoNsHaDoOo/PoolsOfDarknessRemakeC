@@ -5,26 +5,26 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_280e0   [$280e0, original module m280e0]
  * called from: FUN_28112, FUN_283de
  */
-BYTE FUN_280e0(UBYTE *p1)
+BYTE FUN_280e0(Player *p1)
 
 {
   WORD sVar1;
-  ULONG *puVar2;
+  Player *pPVar2;
   
-  puVar2 = PartyList;
+  pPVar2 = PartyList;
   while( true ) {
-    if (puVar2 == (ULONG *)0x0) {
+    if (pPVar2 == (Player *)0x0) {
       return '\0';
     }
-    sVar1 = FUN_56a0e((UBYTE *)(puVar2 + 0x18),p1);
+    sVar1 = FUN_56a0e(pPVar2->name,(UBYTE *)p1);
     if (sVar1 != 0) break;
-    puVar2 = (ULONG *)*puVar2;
+    pPVar2 = pPVar2->next;
   }
-  return '\x01';
+  return 1;
 }

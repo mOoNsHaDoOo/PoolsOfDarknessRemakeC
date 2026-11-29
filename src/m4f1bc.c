@@ -16,7 +16,7 @@ void FUN_4f206(WORD p1)
 {
   DAT_75092 = FUN_55b54(p1);
   if (DAT_75092 == 0) {
-    FUN_55bee((LONG)LAB_4f22a);
+    FUN_55bee((LONG)LAB_4f22a /* "Insufficient memory in MLoad\n" */);
     FUN_5ab88(1);
   }
   return;

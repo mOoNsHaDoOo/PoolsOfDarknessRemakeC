@@ -5,13 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71c2c;
 extern volatile UBYTE DAT_71c35;
-extern volatile UBYTE DAT_72727;
-extern volatile UBYTE DAT_7272c;
-extern volatile UBYTE DAT_72730;
-extern volatile UBYTE DAT_72734;
 extern volatile UBYTE DAT_758e2;
 extern volatile ULONG DAT_75e2a;
 extern volatile UWORD DAT_76ad2;
@@ -22,7 +18,8 @@ extern volatile WORD DAT_76d48;
 extern __far BYTE LAB_1c469[];
 extern __far BYTE LAB_1c495[];
 extern __far BYTE LAB_1c4b1[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_1b466   [$1b466, original module m1b466]
@@ -41,7 +38,7 @@ void FUN_1b466(WORD p1)
  * FUN_1b680   [$1b680, original module m1b466]
  * called from: FUN_1960e, FUN_1ba16, FUN_1bb10
  */
-BYTE FUN_1b680(UBYTE *p1,WORD p2,WORD p3)
+BYTE FUN_1b680(Player *p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -50,7 +47,7 @@ BYTE FUN_1b680(UBYTE *p1,WORD p2,WORD p3)
   UBYTE bVar4;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  if (p1[0x5f] != (BYTE)p3) {
+  if (p1->combat_side != (UBYTE)p3) {
     return -10;
   }
   bVar4 = false;
@@ -64,7 +61,7 @@ BYTE FUN_1b680(UBYTE *p1,WORD p2,WORD p3)
   }
   if (uVar2 == 3) goto L_1b70e;
   if (uVar2 == 10) {
-    if (((p1[0xc6] & 2) != 0) && (p1[0x82] == '\x01')) {
+    if (((p1->unk_0c6 & 2) != 0) && (p1->unk_082 == 1)) {
       bVar4 = true;
     }
     goto L_1b9b4;
@@ -76,14 +73,14 @@ L_1b76a:
     goto L_1b9b4;
   }
   if (uVar2 == 0x15) {
-    if (((UBYTE)p1[0x89] < 5) && (cVar3 = FUN_2a6c6(p1,0x35,auStack_8), cVar3 == '\0')) {
+    if ((p1->unk_089 < 5) && (cVar3 = FUN_2a6c6(p1,0x35,auStack_8), cVar3 == '\0')) {
       bVar4 = true;
     }
     goto L_1b9b4;
   }
   if (uVar2 == 0x17) {
 L_1b7b2:
-    if ((((BYTE)p1[0x58] < '\x06') && ((p1[0xc6] & 2) != 0)) &&
+    if ((((BYTE)p1->race < 6) && ((p1->unk_0c6 & 2) != 0)) &&
        (cVar3 = FUN_2a6c6(p1,0x34,auStack_8), cVar3 == '\0')) {
       bVar4 = true;
     }
@@ -114,14 +111,14 @@ L_1b7b2:
   }
   if (uVar2 != 0x3a) {
     if (uVar2 == 0x44) {
-      bVar4 = (p1[0xc6] & 0x10) == 0;
+      bVar4 = (p1->unk_0c6 & 0x10) == 0;
       goto L_1b9b4;
     }
     if (uVar2 != 0x47) {
       if (uVar2 == 0x4a) goto L_1b822;
       if (uVar2 == 0x4c) {
 L_1b85a:
-        bVar4 = (p1[0xc6] & 8) == 0;
+        bVar4 = (p1->unk_0c6 & 8) == 0;
         goto L_1b9b4;
       }
       if (uVar2 != 0x51) {
@@ -135,12 +132,12 @@ L_1b85a:
           goto L_1b9b4;
         }
         if (uVar2 == 0x5b) {
-          bVar4 = (UBYTE)p1[0x89] < 6;
+          bVar4 = p1->unk_089 < 6;
           goto L_1b9b4;
         }
         if (uVar2 != 0x5e) {
           if (uVar2 == 0x60) {
-            if (((BYTE)p1[0x58] < '\x06') || ((p1[0xc5] & 2) != 0)) {
+            if (((BYTE)p1->race < 6) || ((p1->unk_0c5 & 2) != 0)) {
               bVar4 = false;
             }
             else {
@@ -158,12 +155,11 @@ L_1b85a:
             }
             if (uVar2 != 0x85) {
               if (uVar2 != 0x86) {
-                if ((&DAT_72730)[(ULONG)(UBYTE)p2 * 0x10] == 0) {
+                if (SpellTable[(UBYTE)p2].unk_00a == 0) {
                   bVar4 = true;
                 }
                 else {
-                  cVar3 = FUN_2a6c6(p1,(UWORD)(UBYTE)(&DAT_72730)[(ULONG)(UBYTE)p2 * 0x10],auStack_8
-                                   );
+                  cVar3 = FUN_2a6c6(p1,(UWORD)SpellTable[(UBYTE)p2].unk_00a,auStack_8);
                   if (cVar3 == '\0') {
                     bVar4 = true;
                   }
@@ -180,14 +176,14 @@ L_1b822:
         }
       }
 L_1b884:
-      bVar4 = (p1[0xc6] & 2) != 0;
+      bVar4 = (p1->unk_0c6 & 2) != 0;
       goto L_1b9b4;
     }
   }
 L_1b70e:
-  bVar4 = (UBYTE)p1[0x191] < (UBYTE)p1[0x81];
+  bVar4 = p1->hp < p1->hp_max;
 L_1b9b4:
-  bVar1 = (&DAT_72727)[(ULONG)(UBYTE)p2 * 0x10];
+  bVar1 = SpellTable[(UBYTE)p2].spell_level;
   if (bVar4) {
     if ((bVar1 < 5) && (cVar3 = FUN_2a6c6(p1,0x39,auStack_8), cVar3 != '\0')) {
       bVar4 = false;
@@ -195,7 +191,7 @@ L_1b9b4:
     if ((bVar1 < 4) && (cVar3 = FUN_2a6c6(p1,0x3f,auStack_8), cVar3 != '\0')) {
       bVar4 = false;
     }
-    if (100 < (UBYTE)p1[0xca]) {
+    if (100 < p1->unk_0ca) {
       bVar4 = false;
     }
   }
@@ -206,10 +202,10 @@ L_1b9b4:
  * FUN_1ba16   [$1ba16, original module m1b466]
  * called from: FUN_17cc8
  */
-BYTE FUN_1ba16(UBYTE *p1,WORD p2)
+BYTE FUN_1ba16(Player *p1,WORD p2)
 
 {
-  BYTE cVar1;
+  UBYTE bVar1;
   BYTE cVar2;
   UBYTE bVar3;
   UBYTE bVar4;
@@ -218,33 +214,33 @@ BYTE FUN_1ba16(UBYTE *p1,WORD p2)
   UWORD p5;
   WORD p4;
   
-  if ((&DAT_72734)[(ULONG)(UBYTE)p2 * 0x10] == '\0') {
-    cVar1 = p1[0x5f];
+  if (SpellTable[(UBYTE)p2].unk_00e == 0) {
+    bVar1 = p1->combat_side;
   }
   else {
-    cVar1 = FUN_2a854(p1);
+    bVar1 = FUN_2a854(p1);
   }
-  if ((&DAT_7272c)[(ULONG)(UBYTE)p2 * 0x10] == '\0') {
-    cVar2 = FUN_1b680(p1,p2 & 0xff,(WORD)cVar1);
+  if (SpellTable[(UBYTE)p2].unk_006 == 0) {
+    cVar2 = FUN_1b680(p1,p2 & 0xff,(WORD)(BYTE)bVar1);
   }
   else {
     bVar3 = FUN_45cf0(p2 & 0xff);
-    bVar4 = FUN_495e4((LONG)p1);
+    bVar4 = FUN_495e4(p1);
     p5 = (UWORD)bVar4;
     p4 = 0xff;
     p3 = (UWORD)bVar3;
-    cVar2 = FUN_495b8((LONG)p1);
+    cVar2 = FUN_495b8(p1);
     p2_00 = (WORD)cVar2;
-    cVar2 = FUN_4958c((LONG)p1);
+    cVar2 = FUN_4958c(p1);
     FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
     bVar4 = DAT_76d44;
     bVar3 = 1;
     cVar2 = '\0';
     if (DAT_76d44 != 0) {
-      while ((bVar3 <= bVar4 && (cVar2 < '\x01'))) {
-        cVar2 = FUN_1b680((UBYTE *)(&DAT_75e2a)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
-                          p2 & 0xff,(WORD)cVar1);
-        bVar3 = bVar3 + 1;
+      while ((bVar3 <= bVar4 && (cVar2 < 1))) {
+        cVar2 = FUN_1b680((Player *)(&DAT_75e2a)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
+                          p2 & 0xff,(WORD)(BYTE)bVar1);
+        bVar3++;
       }
     }
   }
@@ -255,7 +251,7 @@ BYTE FUN_1ba16(UBYTE *p1,WORD p2)
  * FUN_1bf74   [$1bf74, original module m1b466]
  * called from: FUN_1bffc
  */
-BYTE FUN_1bf74(UBYTE *p1)
+BYTE FUN_1bf74(Player *p1)
 
 {
   BYTE cVar2;
@@ -267,20 +263,20 @@ BYTE FUN_1bf74(UBYTE *p1)
   if (cVar2 == '\0') {
     iVar4 = 0;
   }
-  else if (cVar2 == '\x01') {
+  else if (cVar2 == 1) {
     iVar4 = 0x14;
   }
-  else if (cVar2 == '\x02') {
+  else if (cVar2 == 2) {
     iVar4 = 0x28;
   }
   else {
     iVar4 = 0x50;
   }
-  if ((UBYTE)p1[0x7b] < 0xe) {
+  if (p1->ability[AB_CHA].current < 0xe) {
     bVar3 = 0;
   }
   else {
-    bVar3 = p1[0x7b] * '\x05' + 0xbf;
+    bVar3 = p1->ability[AB_CHA].current * 5 + 0xbf;
   }
   sVar1 = FUN_22f4e(1,100);
   return sVar1 < (WORD)((UWORD)bVar3 + iVar4);
@@ -294,30 +290,28 @@ void FUN_1bffc(void)
 
 {
   BYTE cVar1;
-  ULONG *puVar2;
-  ULONG *puVar3;
+  Player *pPVar2;
+  Player *pPVar3;
   
-  for (puVar2 = PartyList; puVar2 != (ULONG *)0x0; puVar2 = (ULONG *)*puVar2) {
-    if (*(BYTE *)((LONG)puVar2 + 0x5f) == '\0') {
-      *(UBYTE *)((LONG)puVar2 + 0x185) = *(UBYTE *)((LONG)puVar2 + 0x93) & 0x80;
+  for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
+    if (pPVar2->combat_side == 0) {
+      pPVar2->auto_control = pPVar2->control & 0x80;
     }
     else {
-      *(UBYTE *)((LONG)puVar2 + 0x185) = 1;
+      pPVar2->auto_control = 1;
     }
   }
-  for (puVar2 = PartyList; puVar2 != (ULONG *)0x0; puVar2 = (ULONG *)*puVar2) {
-    if ((*(BYTE *)((LONG)puVar2 + 0x5f) == '\0') && ((*(UBYTE *)((LONG)puVar2 + 0x93) & 0x80) == 0))
-    {
-      cVar1 = FUN_4d01e((UBYTE *)puVar2,3);
-      if ((cVar1 != '\0') && (*(BYTE *)((LONG)puVar2 + 0x5e) == '\0')) {
-        for (puVar3 = PartyList; puVar3 != (ULONG *)0x0; puVar3 = (ULONG *)*puVar3) {
-          if ((((*(BYTE *)((LONG)puVar3 + 0x5f) == '\0') &&
-               ((*(UBYTE *)((LONG)puVar3 + 0x93) & 0x80) != 0)) &&
-              (*(BYTE *)((LONG)puVar3 + 0x185) != '\0')) &&
-             ((*(BYTE *)((LONG)puVar3 + 0x5e) == '\0' && (3 < *(UBYTE *)((LONG)puVar3 + 0x73))))) {
-            cVar1 = FUN_1bf74((UBYTE *)puVar2);
+  for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
+    if ((pPVar2->combat_side == 0) && ((pPVar2->control & 0x80) == 0)) {
+      cVar1 = FUN_4d01e(pPVar2,3);
+      if ((cVar1 != '\0') && (pPVar2->status == 0)) {
+        for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+          if ((((pPVar3->combat_side == 0) && ((pPVar3->control & 0x80) != 0)) &&
+              (pPVar3->auto_control != 0)) &&
+             ((pPVar3->status == 0 && (3 < pPVar3->ability[AB_INT].current)))) {
+            cVar1 = FUN_1bf74(pPVar2);
             if (cVar1 != '\0') {
-              *(UBYTE *)((LONG)puVar3 + 0x185) = 0;
+              pPVar3->auto_control = 0;
             }
           }
         }
@@ -331,7 +325,7 @@ void FUN_1bffc(void)
  * FUN_1c09e   [$1c09e, original module m1b466]
  * called from: FUN_1c188
  */
-void FUN_1c09e(WORD p1,UBYTE *p2,UBYTE *p3)
+void FUN_1c09e(WORD p1,Player *p2,UBYTE *p3)
 
 {
   BYTE cVar1;
@@ -342,13 +336,13 @@ void FUN_1c09e(WORD p1,UBYTE *p2,UBYTE *p3)
   
   FUN_29dd6(p1 & 0xff);
   uVar2 = 0x1001e;
-  cVar1 = FUN_495b8((LONG)p2);
+  cVar1 = FUN_495b8(p2);
   p4 = (WORD)cVar1;
-  cVar1 = FUN_4958c((LONG)p2);
+  cVar1 = FUN_4958c(p2);
   p3_00 = (WORD)cVar1;
-  cVar1 = FUN_495b8((LONG)p3);
+  cVar1 = FUN_495b8((Player *)p3);
   p2_00 = (WORD)cVar1;
-  cVar1 = FUN_4958c((LONG)p3);
+  cVar1 = FUN_4958c((Player *)p3);
   FUN_29e70((WORD)cVar1,p2_00,p3_00,p4,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
   return;
 }
@@ -368,15 +362,15 @@ void FUN_1c0fc(WORD p1,LONG p2,UBYTE *p3,UBYTE *p4)
 
   
   *p4 = 1;
-  cVar1 = FUN_1b224(p3,0xff,0,(WORD)(BYTE)p1,0);
+  cVar1 = FUN_1b224((Player *)p3,0xff,0,(WORD)(BYTE)p1,0);
   if (cVar1 != '\0') {
-    (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_4958c(*(LONG *)(*(LONG *)(p3 + 0x40) + 0xc));
-    (*(BYTE *)((UBYTE *)frame_ + 2)) = FUN_495b8(*(LONG *)(*(LONG *)(p3 + 0x40) + 0xc));
+    (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_4958c(*(Player **)(*(LONG *)(p3 + 0x40) + 0xc));
+    (*(BYTE *)((UBYTE *)frame_ + 2)) = FUN_495b8(*(Player **)(*(LONG *)(p3 + 0x40) + 0xc));
     p4_00 = &(*(BYTE *)((UBYTE *)frame_ + 2));
     p3_00 = &(*(BYTE *)((UBYTE *)frame_ + 3));
-    cVar1 = FUN_495b8((LONG)p3);
+    cVar1 = FUN_495b8((Player *)p3);
     p2_00 = (WORD)cVar1;
-    cVar1 = FUN_4958c((LONG)p3);
+    cVar1 = FUN_4958c((Player *)p3);
     cVar1 = FUN_37798((WORD)cVar1,p2_00,p3_00,(LONG)p4_00,(UBYTE *)p2);
     if (cVar1 != '\0') {
       *p4 = 0;
@@ -393,7 +387,7 @@ void FUN_1c188(UBYTE *p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_7=-$7, local_6=-$6 */
-  UBYTE *p2;
+  Player *p2;
   UBYTE bVar1;
   UBYTE bVar2;
   UBYTE bVar3;
@@ -415,17 +409,17 @@ void FUN_1c188(UBYTE *p1)
   bVar3 = false;
   bVar2 = false;
   bVar1 = false;
-  cVar10 = '\x04';
+  cVar10 = 4;
   (*(UBYTE *)((UBYTE *)frame_ + 1)) = 0;
   *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
   FUN_1c0fc(1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
   do {
     DAT_76ad2 = 8;
-    p2 = *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc);
-    bVar9 = FUN_2a994(p1,p2);
+    p2 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
+    bVar9 = FUN_2a994((Player *)p1,p2);
     (*(UWORD *)((UBYTE *)frame_ + 2)) = (UWORD)bVar9;
     cVar10 = cVar10 + -1;
-    if (p2 != (UBYTE *)0x0) {
+    if (p2 != (Player *)0x0) {
       if ((2 < (*(UWORD *)((UBYTE *)frame_ + 2))) || (bVar1)) {
         if ((3 < (*(UWORD *)((UBYTE *)frame_ + 2))) || (bVar2)) {
           if ((4 < (*(UWORD *)((UBYTE *)frame_ + 2))) || (bVar3)) {
@@ -452,7 +446,7 @@ void FUN_1c188(UBYTE *p1)
             }
             else {
               bVar4 = true;
-              FUN_29bce(p1,"Causes Serious Wounds",10,1);
+              FUN_29bce((Player *)p1,"Causes Serious Wounds",10,1);
               FUN_1c09e(0x13,p2,p1);
               DAT_758e2 = 0x42;
               uVar12 = 0;
@@ -464,33 +458,33 @@ void FUN_1c188(UBYTE *p1)
           else {
             DAT_76ad2 = 0x48;
             bVar3 = true;
-            FUN_29bce(p1,"fires a death ray",10,1);
+            FUN_29bce((Player *)p1,"fires a death ray",10,1);
             FUN_1c09e(0x13,p2,p1);
             cVar11 = FUN_22e88(p2,0,0);
             if (cVar11 == '\0') {
-              FUN_21e06(p2,6,(LONG)LAB_1c4b1);
+              FUN_21e06(p2,6,(LONG)LAB_1c4b1 /* "is killed" */);
             }
             FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
           }
         }
         else {
           bVar2 = true;
-          FUN_29bce(p1,"fires a flesh to stone ray",10,1);
+          FUN_29bce((Player *)p1,"fires a flesh to stone ray",10,1);
           FUN_1c09e(0x13,p2,p1);
           cVar11 = FUN_22e88(p2,1,0);
           if (cVar11 == '\0') {
-            FUN_21e06(p2,7,(LONG)LAB_1c495);
+            FUN_21e06(p2,7,(LONG)LAB_1c495 /* "is Stoned" */);
           }
           FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
         }
       }
       else {
         bVar1 = true;
-        FUN_29bce(p1,"fires a disintegrate ray",10,1);
+        FUN_29bce((Player *)p1,"fires a disintegrate ray",10,1);
         FUN_1c09e(0x13,p2,p1);
         cVar11 = FUN_22e88(p2,3,0);
         if (cVar11 == '\0') {
-          FUN_21e06(p2,8,(LONG)LAB_1c469);
+          FUN_21e06(p2,8,(LONG)LAB_1c469 /* "is disintegrated" */);
         }
         FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
       }

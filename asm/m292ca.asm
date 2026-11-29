@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_29400
+	xdef	_RecalcStats
 	xdef	_LAB_29718
 	xdef	_FUN_29812
 	xdef	_FUN_29988
@@ -16,9 +16,9 @@
 	xref	_FUN_288f6
 	xref	_FUN_292ca
 	xref	_FUN_29312
-	xref	_FUN_296cc
-	xref	_FUN_296e6
-	xref	_FUN_296fc
+	xref	_ByteToText
+	xref	_WordToText
+	xref	_LongToText
 	xref	_FUN_2971c
 	xref	_FUN_297a2
 	xref	_FUN_29894
@@ -68,11 +68,11 @@
 ; _FUN_29312 [$29312-$29400] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_29400   [$29400]
+; _RecalcStats   [$29400]
 ; called from: $701e8, _FUN_13a64, _FUN_1586c, _FUN_17710, _FUN_18eae, _FUN_1930c, _FUN_20054, _FUN_2446a ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_29400:
+_RecalcStats:
 	link.w	a5,#$fff8
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -345,11 +345,11 @@ _LAB_2969a:
 	unlk	a5
 	rts
 
-; _FUN_296cc [$296cc-$296e6] is implemented in C (src/)
+; _ByteToText [$296cc-$296e6] is implemented in C (src/)
 
-; _FUN_296e6 [$296e6-$296fc] is implemented in C (src/)
+; _WordToText [$296e6-$296fc] is implemented in C (src/)
 
-; _FUN_296fc [$296fc-$29718] is implemented in C (src/)
+; _LongToText [$296fc-$29718] is implemented in C (src/)
 _LAB_29718:
 	dc.b	$25,$6c,$75,$00
 
@@ -531,7 +531,7 @@ _LAB_29bca:
 
 ;----------------------------------------------------------------------
 ; _FUN_29cde   [$29cde]
-; called from: $70230, _FUN_17fdc, _FUN_28cbc, _FUN_28e32, _FUN_29bce, _FUN_309c4, _FUN_316e6, _FUN_3190a ...
+; called from: $70230, _FUN_17fdc, _FUN_28cbc, _FUN_28e32, _FUN_29bce, _FUN_316e6, _FUN_3190a, _FUN_33b64 ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_29cde:
@@ -571,7 +571,7 @@ _LAB_29d18:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	tst.b	45(sp)
 	lea	16(sp),sp
 	beq.w	_LAB_29d72
@@ -591,7 +591,7 @@ _LAB_29d18:
 	move.b	d3,d1
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 _LAB_29d72:
 	movem.l	(sp)+,d2-d4/a2

@@ -29,7 +29,7 @@ void FUN_2d636(WORD p1,UBYTE *p2)
   if ((WORD)(((UWORD)DAT_77ace - (UWORD)DAT_77ad0) + 1) < sVar2) {
     uVar3 = (UWORD)DAT_77ace;
     do {
-      uVar3 = uVar3 - 1;
+      uVar3--;
     } while (p2[(WORD)uVar3] != ' ');
     if ((WORD)uVar3 < 0) {
       uVar3 = DAT_77ace - 1;
@@ -50,9 +50,9 @@ void FUN_2d636(WORD p1,UBYTE *p2)
       }
       FUN_2d5d4();
     }
-    FUN_2cb00((UWORD)DAT_77ad3,(UWORD)DAT_77ad2,p1 & 0xff,(UWORD)DAT_77acc,(LONG)p2);
-    DAT_77ad1 = '\x01';
-    DAT_77ad2 = DAT_77ad2 + 1;
+    PrintAt((UWORD)DAT_77ad3,(UWORD)DAT_77ad2,p1 & 0xff,(UWORD)DAT_77acc,(LONG)p2);
+    DAT_77ad1 = 1;
+    DAT_77ad2++;
   }
   return;
 }

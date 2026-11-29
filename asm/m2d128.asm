@@ -10,7 +10,7 @@
 	xdef	_FUN_2d49e
 	xdef	_FUN_2d524
 	xdef	_FUN_2d746
-	xref	_FUN_2cb00
+	xref	_PrintAt
 	xref	_FUN_2d460
 	xref	_FUN_2d4f0
 	xref	_FUN_2d508
@@ -425,7 +425,7 @@ _FUN_2d746:
 	move.w	#$a,-(sp)
 	move.w	#$18,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_2cb00
+	jsr	_PrintAt
 	lea	20(sp),sp
 	rts
 _LAB_2d774:

@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern volatile UBYTE DAT_72734;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_76c53;
 extern volatile LONG DAT_77918;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_245f0   [$245f0, original module m245f0]
@@ -42,7 +42,7 @@ void FUN_2461a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
      (DAT_77918 = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
      (*(UBYTE *)(DAT_77918 + 0xc5) & 0x80) != 0)) {
-    DAT_76952 = DAT_76952 + '\x01';
+    DAT_76952++;
   }
   return;
 }
@@ -57,16 +57,16 @@ void FUN_24654(UBYTE *p1,UBYTE *p2,WORD p3)
   WORD sVar1;
   BYTE cVar2;
   
-  if (((BYTE)p3 == '\0') && (DAT_75b12 == '\x05')) {
+  if (((BYTE)p3 == '\0') && (DAT_75b12 == 5)) {
     sVar1 = FUN_22f4e(1,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)p2[4] / 0x20) + 1);
     if ((1 < sVar1) &&
-       ((DAT_76c53 == '\0' ||
-        ((DAT_758e2 != 0 && ((&DAT_72734)[(ULONG)DAT_758e2 * 0x10] == '\0')))))) {
+       ((DAT_76c53 == '\0' || ((DAT_758e2 != 0 && (SpellTable[DAT_758e2].unk_00e == 0))))))
+    {
       FUN_23fae(0);
-      FUN_29bce(p1,"lost an image",10,1);
+      FUN_29bce((Player *)p1,"lost an image",10,1);
       cVar2 = ((UBYTE)p2[4] >> 5) - 1;
       if (cVar2 == '\0') {
-        FUN_21e98((LONG)p1,0x1c,(UBYTE *)0x0);
+        FUN_21e98((Player *)p1,0x1c,(UBYTE *)0x0);
       }
       else {
         p2[4] = p2[4] & 0x1f | cVar2 * ' ';

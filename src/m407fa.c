@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_77b7a;
 extern volatile UBYTE DAT_77b7b;
@@ -18,7 +18,7 @@ void FUN_407fa(void)
 
 {
     LONG frame_[7];   /* original stack frame: auStack_a=-$a, local_5=-$5 */
-  UBYTE *p1;
+  Player *p1;
   UBYTE bVar1;
   BYTE cVar2;
   UWORD p4;
@@ -77,7 +77,7 @@ switchD_00040894_caseD_0:
   p5 = 1;
   p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
   p3 = FUN_45db4((UWORD)DAT_758e2);
-  FUN_22fac(p1,0xc,p3,p4,p5);
+  AddEffect(p1,0xc,p3,p4,p5);
   FUN_233ac(p1,0);
   return;
 }

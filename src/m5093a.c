@@ -33,10 +33,10 @@ void FUN_5093a(LONG p1,WORD p2)
       iVar3 = 1;
     }
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) == 1) {
-      iVar3 = iVar3 + 1;
+      iVar3++;
     }
     else if ((((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) != 0) && (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) != 5)) {
-      FUN_4e5b8((LONG)LAB_509f2,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7)));
+      FUN_4e5b8((LONG)LAB_509f2 /* "Invalid type (%x) to Mirror" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7)));
     }
     while (iVar1 = iVar3 + -1, 0 < iVar3) {
       iVar2 = ((WORD *)((UBYTE *)frame_ + 0))[0];

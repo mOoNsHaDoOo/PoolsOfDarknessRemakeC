@@ -67,18 +67,18 @@ _FUN_16b92:
 	ext.l	d0
 	divs.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_LAB_16f4a(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$18,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 	bra.w	_LAB_16c2c
 _LAB_16bf2:
@@ -88,18 +88,18 @@ _LAB_16bf2:
 	ext.l	d0
 	divs.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_LAB_16f67(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$18,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 _LAB_16c2c:
 	move.l	a2,-(sp)

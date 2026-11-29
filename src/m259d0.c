@@ -9,7 +9,7 @@ extern volatile BYTE DAT_75e21;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c53;
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_259d0   [$259d0, original module m259d0]
@@ -34,7 +34,7 @@ void FUN_259e8(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   UBYTE bVar1;
   
   if (((BYTE)p4 == '\0') &&
-     (bVar1 = FUN_2a994(p1,*(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc)), bVar1 < 2)) {
+     (bVar1 = FUN_2a994((Player *)p1,*(Player **)(*(LONG *)(p1 + 0x40) + 0xc)), bVar1 < 2)) {
     FUN_23f46(p1,100,0);
   }
   return;
@@ -139,18 +139,18 @@ void FUN_25c02(UBYTE *p1)
 
 {
   BYTE cVar1;
-  ULONG *p1_00;
+  Player *p1_00;
   ULONG local_8;
   
   DAT_76c53 = 1;
   local_8 = 0;
-  for (p1_00 = PartyList; p1_00 != (ULONG *)0x0; p1_00 = (ULONG *)*p1_00) {
-    if ((*(BYTE *)((LONG)p1_00 + 0x5f) != p1[0x5f]) && (*(BYTE *)((LONG)p1_00 + 0x5e) == '\0')) {
-      cVar1 = FUN_22e88((UBYTE *)p1_00,1,-4);
+  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    if ((p1_00->combat_side != p1[0x5f]) && (p1_00->status == 0)) {
+      cVar1 = FUN_22e88(p1_00,1,-4);
       if (cVar1 == '\0') {
-        cVar1 = FUN_2a6c6((UBYTE *)p1_00,0x78,(UBYTE *)&local_8);
+        cVar1 = FUN_2a6c6(p1_00,0x78,(UBYTE *)&local_8);
         if (cVar1 == '\0') {
-          FUN_23ab6((LONG)p1_00,0x78,0,0,1,1,0,"is terrified");
+          FUN_23ab6(p1_00,0x78,0,0,1,1,0,"is terrified");
         }
       }
     }

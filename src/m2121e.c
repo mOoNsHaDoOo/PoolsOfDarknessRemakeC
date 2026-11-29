@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_734e2;
@@ -28,7 +28,7 @@ extern volatile UBYTE DAT_7743b;
 extern volatile UBYTE DAT_7759f;
 extern __far BYTE LAB_21962[];
 extern __far BYTE LAB_21971[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2121e   [$2121e, original module m2121e]
@@ -49,7 +49,7 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
     do {
       bVar2 = FUN_39a7a((LONG)p1,p2,1,(WORD)(BYTE)p4);
       if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
-        if ((DAT_75b12 != '\x03') && (*(BYTE *)(DAT_757ac + 0x22) == '\x01')) {
+        if ((DAT_75b12 != 3) && (*(BYTE *)(DAT_757ac + 0x22) == 1)) {
           FUN_28cbc(CurrentPlayer,0);
           FUN_33ad4((UWORD)bVar2);
           FUN_28cbc(CurrentPlayer,1);
@@ -73,8 +73,8 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
  * FUN_21312   [$21312, original module m2121e]
  * called from: FUN_2ea6a
  */
-void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,LONG p7,WORD p8,LONG p9,LONG p10
-              ,LONG p11)
+void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,LONG p9,
+              LONG p10,LONG p11)
 
 {
   UBYTE uStack_61;
@@ -85,7 +85,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,LONG p7,WORD p8,L
   FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
   FUN_37f0a(0);
   FUN_39b60(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
-            (UBYTE *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
+            (Player *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
   return;
 }
 
@@ -167,32 +167,32 @@ void FUN_21502(void)
                     /* WARNING: Switch is manually overridden */
     switch((UWORD)DAT_75f22 + (UWORD)DAT_75f22) {
     case 0:
-      if (DAT_75f21 < '\x01') {
-        DAT_75f21 = '\x0f';
+      if (DAT_75f21 < 1) {
+        DAT_75f21 = 0xf;
       }
       else {
         DAT_75f21 = DAT_75f21 + -1;
       }
       break;
     case 4:
-      if (DAT_75f20 < '\x0f') {
-        DAT_75f20 = DAT_75f20 + '\x01';
+      if (DAT_75f20 < 0xf) {
+        DAT_75f20++;
       }
       else {
         DAT_75f20 = '\0';
       }
       break;
     case 8:
-      if (DAT_75f21 < '\x0f') {
-        DAT_75f21 = DAT_75f21 + '\x01';
+      if (DAT_75f21 < 0xf) {
+        DAT_75f21++;
       }
       else {
         DAT_75f21 = '\0';
       }
       break;
     case 0xc:
-      if (DAT_75f20 < '\x01') {
-        DAT_75f20 = '\x0f';
+      if (DAT_75f20 < 1) {
+        DAT_75f20 = 0xf;
       }
       else {
         DAT_75f20 = DAT_75f20 + -1;
@@ -212,13 +212,13 @@ void FUN_2181e(UBYTE *p1,LONG p2)
 
 {
   UBYTE bVar1;
-  ULONG *p1_00;
+  Player *p1_00;
   
   p1_00 = PartyList;
-  *p1 = *(UBYTE *)((LONG)PartyList + 0x192);
-  *(UBYTE *)p2 = *(UBYTE *)((LONG)p1_00 + 0x192);
-  for (; p1_00 != (ULONG *)0x0; p1_00 = (ULONG *)*p1_00) {
-    bVar1 = FUN_29312((UBYTE *)p1_00);
+  *p1 = PartyList->movement;
+  *(UBYTE *)p2 = p1_00->movement;
+  for (; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    bVar1 = FUN_29312(p1_00);
     bVar1 = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2);
     if ((UBYTE)*p1 < bVar1) {
       *p1 = bVar1;
@@ -234,7 +234,7 @@ void FUN_2181e(UBYTE *p1,LONG p2)
  * FUN_2186a   [$2186a, original module m2121e]
  * called from: FUN_2f1d0
  */
-void FUN_2186a(WORD p1,UBYTE *p2)
+void FUN_2186a(WORD p1,Player *p2)
 
 {
     LONG frame_[27];   /* original stack frame: auStack_59=-$59, auStack_55=-$55 */
@@ -242,15 +242,14 @@ void FUN_2186a(WORD p1,UBYTE *p2)
   LONG p2_00;
 
   
-  if (p2[0x184] != '\0') {
-    FUN_3d0b6(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)));
-    if ((UBYTE)p2[0x191] + 10 < (UWORD)p1) {
-      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),(LONG)LAB_21962,(WORD)((ULONG)(p2 + 0x60) >> 0x10),(WORD)(p2 + 0x60),
-                " dies. ");
+  if (p2->active != 0) {
+    IntToText(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)));
+    if (p2->hp + 10 < (UWORD)p1) {
+      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),(LONG)LAB_21962 /* "  %s%s" */,(LONG)p2->name," dies. ");
     }
     else {
-      p2_00 = FUN_3d578((LONG)LAB_21971,p2 + 0x60,2,0x197c,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)),
-                        " points of Damage.");
+      p2_00 = FormatText((LONG)LAB_21971 /* "  %s%s%s%s" */,p2->name,2,0x197c,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)),
+                         " points of Damage.");
       strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),p2_00);
     }
     bVar1 = 0x16 < DAT_76ad4;

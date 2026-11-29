@@ -4,59 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42722
-	xref	_FUN_46a3e
-	xref	_ALV_70102
-	xref	_ALV_7024c
-	xref	_DAT_757ee
-	xref	_DAT_76c52
+	xdef	_LAB_4278c
+	xref	_FUN_42722
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42722   [$42722]
-; called from: _FUN_44d32
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_42722:
-	link.w	a5,#$fffc
-	movem.l	d2,-(sp)
-	pea	_LAB_4278c(pc)
-	clr.w	-(sp)
-	jsr	_FUN_46a3e
-	moveq	#1,d2
-	addq.w	#6,sp
-	bra.w	_LAB_4277e
-_LAB_4273a:
-	pea	-4(a5)
-	move.w	#$b,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_4277c
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	move.w	#$b,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
-	lea	12(sp),sp
-_LAB_4277c:
-	addq.b	#1,d2
-_LAB_4277e:
-	cmp.b	_DAT_76c52(a4),d2
-	bls.w	_LAB_4273a
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_42722 [$42722-$4278c] is implemented in C (src/)
 _LAB_4278c:
 	dc.b	'is charmed',0
 	dc.b	$00

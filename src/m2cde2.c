@@ -14,6 +14,6 @@ extern __far BYTE LAB_2d122[];
 void FUN_2d0e4(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  FUN_2cb00(p1 & 0xff,p2 & 0xff,p3 & 0xff,p3 & 0xff,(LONG)LAB_2d122,p4 & 0xff);
+  PrintAt(p1 & 0xff,p2 & 0xff,p3 & 0xff,p3 & 0xff,(LONG)LAB_2d122 /* "%( %)" */,p4 & 0xff);
   return;
 }

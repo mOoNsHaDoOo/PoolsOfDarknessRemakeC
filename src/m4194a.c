@@ -15,6 +15,6 @@ extern __far BYTE LAB_41968[];
 void FUN_4194a(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41968);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41968 /* "has been cursed!" */);
   return;
 }

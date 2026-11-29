@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern LONG * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71ba0;
 extern volatile LONG DAT_73796;
 extern volatile LONG DAT_757ac;
@@ -32,7 +32,7 @@ extern volatile WORD DAT_775a2;
 extern volatile UWORD DAT_775a4;
 extern volatile LONG DAT_775a6;
 extern volatile UBYTE DAT_779cc;
-extern LONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2b408   [$2b408, original module m2b408]
@@ -41,38 +41,39 @@ extern LONG * volatile PartyList;
 void FUN_2b408(WORD p1,WORD p2)
 
 {
-  LONG *plVar1;
+  Player *pPVar1;
   
-  if (PartyList != (LONG *)0x0) {
-    plVar1 = PartyList;
+  if (PartyList != (Player *)0x0) {
+    pPVar1 = PartyList;
     if (PartyList == CurrentPlayer) {
       if ((BYTE)p2 != '\0') {
-        FUN_46c60((UWORD)*(UBYTE *)((LONG)CurrentPlayer + 0xbd));
+        FUN_46c60((UWORD)CurrentPlayer->unk_0bd);
       }
-      PartyList = (LONG *)*CurrentPlayer;
-      plVar1 = (LONG *)*CurrentPlayer;
+      PartyList = CurrentPlayer->next;
+      pPVar1 = CurrentPlayer->next;
       FUN_2b2ea((LONG)&CurrentPlayer);
-      CurrentPlayer = plVar1;
+      CurrentPlayer = pPVar1;
       if ((BYTE)p1 == '\0') {
         *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + -1;
       }
     }
     else {
-      for (; ((LONG *)*plVar1 != CurrentPlayer && (*plVar1 != 0)); plVar1 = (LONG *)*plVar1) {
+      for (; (pPVar1->next != CurrentPlayer && (pPVar1->next != (Player *)0x0));
+          pPVar1 = pPVar1->next) {
       }
-      if (*plVar1 != 0) {
+      if (pPVar1->next != (Player *)0x0) {
         if ((BYTE)p2 != '\0') {
-          FUN_46c60((UWORD)*(UBYTE *)((LONG)CurrentPlayer + 0xbd));
+          FUN_46c60((UWORD)CurrentPlayer->unk_0bd);
         }
-        *plVar1 = *CurrentPlayer;
+        pPVar1->next = CurrentPlayer->next;
         FUN_2b2ea((LONG)&CurrentPlayer);
-        CurrentPlayer = plVar1;
+        CurrentPlayer = pPVar1;
         if ((BYTE)p1 == '\0') {
           *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + -1;
         }
       }
     }
-    if (CurrentPlayer == (LONG *)0x0) {
+    if (CurrentPlayer == (Player *)0x0) {
       CurrentPlayer = PartyList;
     }
   }
@@ -83,7 +84,7 @@ void FUN_2b408(WORD p1,WORD p2)
  * FUN_2b4d8   [$2b4d8, original module m2b408]
  * called from: FUN_2fc4a, FUN_35bf0, FUN_3dea2, FUN_42f9e, FUN_4d0de
  */
-BYTE FUN_2b4d8(UBYTE *p1)
+BYTE FUN_2b4d8(Player *p1)
 
 {
   UBYTE bVar1;
@@ -93,47 +94,47 @@ BYTE FUN_2b4d8(UBYTE *p1)
   
   bVar2 = false;
   cVar4 = '\0';
-  while ((cVar4 < '\a' && (!bVar2))) {
-    if ((p1[(LONG)(WORD)cVar4 + 0x9d] != '\0') && ((UBYTE)p1[(LONG)(WORD)cVar4 + 0x9d] < 0x28)) {
-      bVar1 = p1[(LONG)(WORD)cVar4 + 0x9d];
+  while ((cVar4 < 7 && (!bVar2))) {
+    if ((p1->level[(WORD)cVar4] != 0) && (p1->level[(WORD)cVar4] < 0x28)) {
+      bVar1 = p1->level[(WORD)cVar4];
       lVar3 = FUN_4d068((WORD)((ULONG)p1 >> 0x10),(WORD)p1,bVar1 + 1,(WORD)cVar4);
-      bVar2 = (UBYTE)(&DAT_71ba0)[(LONG)(WORD)cVar4 + (LONG)(WORD)(BYTE)p1[0x58] * 7] <= bVar1;
-      if ((!bVar2) && ((UWORD)(WORD)(BYTE)p1[0x58] < 5)) {
+      bVar2 = (UBYTE)(&DAT_71ba0)[(LONG)(WORD)cVar4 + (LONG)(WORD)(BYTE)p1->race * 7] <= bVar1;
+      if ((!bVar2) && ((UWORD)(WORD)(BYTE)p1->race < 5)) {
                     /* WARNING: Switch is manually overridden */
-        switch((WORD)(BYTE)p1[0x58]) {
+        switch((WORD)(BYTE)p1->race) {
         case 0:
-          if ((cVar4 == '\x02') &&
-             (((bVar1 == 6 && (p1[0x71] == '\x11')) || ((bVar1 == 5 && ((UBYTE)p1[0x71] < 0x11))))))
-          {
+          if ((cVar4 == 2) &&
+             (((bVar1 == 6 && (p1->ability[AB_STR].current == 0x11)) ||
+              ((bVar1 == 5 && (p1->ability[AB_STR].current < 0x11)))))) {
             bVar2 = true;
           }
-          if ((cVar4 == '\x05') &&
-             (((bVar1 == 9 && ((UBYTE)p1[0x73] < 0x11)) || ((bVar1 == 10 && (p1[0x73] == '\x11'))))))
-          {
+          if ((cVar4 == 5) &&
+             (((bVar1 == 9 && (p1->ability[AB_INT].current < 0x11)) ||
+              ((bVar1 == 10 && (p1->ability[AB_INT].current == 0x11)))))) {
             bVar2 = true;
           }
           break;
         case 1:
-          if (((cVar4 == '\x02') || (cVar4 == '\x04')) &&
-             (((bVar1 == 7 && (p1[0x71] == '\x11')) || ((bVar1 == 6 && ((UBYTE)p1[0x71] < 0x11))))))
-          {
+          if (((cVar4 == 2) || (cVar4 == 4)) &&
+             (((bVar1 == 7 && (p1->ability[AB_STR].current == 0x11)) ||
+              ((bVar1 == 6 && (p1->ability[AB_STR].current < 0x11)))))) {
             bVar2 = true;
           }
-          if ((cVar4 == '\x05') &&
-             (((bVar1 == 7 && (p1[0x73] == '\x11')) || ((bVar1 == 6 && ((UBYTE)p1[0x73] < 0x11))))))
-          {
+          if ((cVar4 == 5) &&
+             (((bVar1 == 7 && (p1->ability[AB_INT].current == 0x11)) ||
+              ((bVar1 == 6 && (p1->ability[AB_INT].current < 0x11)))))) {
             bVar2 = true;
           }
           break;
         case 2:
-          if ((cVar4 == '\x02') &&
-             (((bVar1 == 8 && (p1[0x71] == '\x11')) || ((bVar1 == 7 && ((UBYTE)p1[0x71] < 0x11))))))
-          {
+          if ((cVar4 == 2) &&
+             (((bVar1 == 8 && (p1->ability[AB_STR].current == 0x11)) ||
+              ((bVar1 == 7 && (p1->ability[AB_STR].current < 0x11)))))) {
             bVar2 = true;
           }
           break;
         case 3:
-          if (((cVar4 == '\x02') && (bVar1 == 5)) && ((UBYTE)p1[0x71] < 0x12)) {
+          if (((cVar4 == 2) && (bVar1 == 5)) && (p1->ability[AB_STR].current < 0x12)) {
             bVar2 = true;
           }
           if ((cVar4 == '\0') && (6 < bVar1)) {
@@ -141,21 +142,21 @@ BYTE FUN_2b4d8(UBYTE *p1)
           }
           break;
         case 4:
-          if ((cVar4 == '\x02') &&
-             (((bVar1 == 5 && (p1[0x71] == '\x11')) || ((bVar1 == 4 && ((UBYTE)p1[0x71] < 0x11))))))
-          {
+          if ((cVar4 == 2) &&
+             (((bVar1 == 5 && (p1->ability[AB_STR].current == 0x11)) ||
+              ((bVar1 == 4 && (p1->ability[AB_STR].current < 0x11)))))) {
             bVar2 = true;
           }
         }
       }
-      if (((*(LONG *)(p1 + 0x44) < lVar3) || (lVar3 < 1)) || (bVar2)) {
+      if ((((LONG)p1->experience < lVar3) || (lVar3 < 1)) || (bVar2)) {
         bVar2 = false;
       }
       else {
         bVar2 = true;
       }
     }
-    cVar4 = cVar4 + '\x01';
+    cVar4++;
   }
   return bVar2;
 }
@@ -189,11 +190,11 @@ void FUN_2b99a(WORD p1,WORD p2)
     FUN_29d7e((p2 & 0xffU) + (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) % 4),
               (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) / 4),0,0);
   }
-  else if (((BYTE)p1 == '\x03') || ((BYTE)p1 == '\x05')) {
-    FUN_29d7e((p2 & 0xffU) + 1,1,0,(WORD)((BYTE)p1 == '\x05'));
+  else if (((BYTE)p1 == 3) || ((BYTE)p1 == 5)) {
+    FUN_29d7e((p2 & 0xffU) + 1,1,0,(WORD)((BYTE)p1 == 5));
   }
   else {
-    FUN_29d7e((p2 & 0xffU) + 1,0,0,(WORD)((BYTE)p1 == '\a'));
+    FUN_29d7e((p2 & 0xffU) + 1,0,0,(WORD)((BYTE)p1 == 7));
   }
   return;
 }

@@ -230,7 +230,7 @@ _FUN_5a93e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
-; called from: $70bde, _FUN_215bc, _FUN_25e8c, _FUN_2d524, _FUN_2fc4a, _FUN_3b94e, _FUN_3d3fc, _FUN_3d7d0 ...
+; called from: $70bde, _FUN_215bc, _FUN_25e8c, _FUN_2d524, _FUN_2fc4a, _FUN_3b94e, _FUN_3d7d0, _FUN_3dd32 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:

@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern LONG * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71c2c;
 extern volatile UBYTE DAT_71c35;
 extern volatile LONG DAT_757ac;
@@ -13,7 +13,7 @@ extern volatile UBYTE DAT_7629c;
 extern volatile UBYTE DAT_7629e;
 extern volatile UBYTE DAT_762a1;
 extern __far BYTE LAB_4434e[];
-extern LONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_4417a   [$4417a, original module m4417a]
@@ -29,68 +29,68 @@ void FUN_4417a(void)
   UBYTE bVar4;
   BYTE cVar5;
   BYTE cVar6;
-  LONG *plVar7;
-  LONG *p1;
+  Player *pPVar7;
+  Player *p1;
 
   
   bVar3 = false;
   cVar6 = '\0';
   (*(BYTE *)((UBYTE *)frame_ + 5)) = '\0';
-  plVar7 = PartyList;
+  pPVar7 = PartyList;
   if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
     (*(BYTE *)((UBYTE *)frame_ + 2)) = 'E';
   }
   else {
-    (*(BYTE *)((UBYTE *)frame_ + 2)) = '\x17';
+    (*(BYTE *)((UBYTE *)frame_ + 2)) = 0x17;
   }
-  for (; (p1 = PartyList, plVar7 != (LONG *)0x0 && (*(BYTE *)((LONG)plVar7 + 0x5e) != '\t'));
-      plVar7 = (LONG *)*plVar7) {
+  for (; (p1 = PartyList, pPVar7 != (Player *)0x0 && (pPVar7->status != 9)); pPVar7 = pPVar7->next)
+  {
   }
   do {
-    if ('\a' < cVar6) {
-      if (((p1 == (LONG *)0x0) || (*p1 == 0)) || (*(BYTE *)((LONG)p1 + 0x5e) == '\t')) {
+    if (7 < cVar6) {
+      if (((p1 == (Player *)0x0) || (p1->next == (Player *)0x0)) || (p1->status == 9)) {
         bVar3 = true;
         p1 = CurrentPlayer;
       }
       else {
-        p1 = (LONG *)*p1;
+        p1 = p1->next;
       }
       cVar6 = '\0';
     }
-    if ((plVar7 == (LONG *)0x0) || ((*(BYTE *)((UBYTE *)frame_ + 5)) == '\x02')) {
+    if ((pPVar7 == (Player *)0x0) || ((*(BYTE *)((UBYTE *)frame_ + 5)) == 2)) {
       bVar3 = true;
     }
     else {
-      *(UBYTE *)((LONG)plVar7 + 0x5f) = *(UBYTE *)((LONG)CurrentPlayer + 0x5f);
-      (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_4958c((LONG)p1);
-      (*(BYTE *)((UBYTE *)frame_ + 6)) = FUN_495b8((LONG)p1);
+      pPVar7->combat_side = CurrentPlayer->combat_side;
+      (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_4958c(p1);
+      (*(BYTE *)((UBYTE *)frame_ + 6)) = FUN_495b8(p1);
       cVar5 = '\0';
       do {
         cVar1 = (&DAT_71c2c)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 7));
         cVar2 = (&DAT_71c35)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 6));
-        if (((cVar1 < '2') && (-1 < cVar1)) && ((cVar2 < '\x19' && (-1 < cVar2)))) {
+        if (((cVar1 < '2') && (-1 < cVar1)) && ((cVar2 < 0x19 && (-1 < cVar2)))) {
           FUN_48eda((WORD)cVar1,(WORD)cVar2,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 4)));
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(BYTE *)((UBYTE *)frame_ + 4)) == (*(BYTE *)((UBYTE *)frame_ + 2)))) {
-            bVar4 = FUN_49610((UBYTE *)plVar7);
-            (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = *(UBYTE *)((LONG)plVar7 + 0x82) & 7;
+            bVar4 = FUN_49610(pPVar7);
+            (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->unk_082 & 7;
             *(WORD *)(&DAT_7629c + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar1;
             *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
-            cVar5 = FUN_23c32((UBYTE *)plVar7,(UWORD)*(UBYTE *)((LONG)plVar7 + 0x81),(LONG)LAB_4434e);
+            cVar5 = FUN_23c32(pPVar7,(UWORD)pPVar7->hp_max,(LONG)LAB_4434e /* "gates in" */);
             if (cVar5 != '\0') {
-              (*(BYTE *)((UBYTE *)frame_ + 5)) = (*(BYTE *)((UBYTE *)frame_ + 5)) + '\x01';
-              plVar7 = (LONG *)*plVar7;
-              if ((plVar7 == (LONG *)0x0) || (*(BYTE *)((LONG)plVar7 + 0x5e) != '\t')) {
+              (*(BYTE *)((UBYTE *)frame_ + 5)) = (*(BYTE *)((UBYTE *)frame_ + 5)) + 1;
+              pPVar7 = pPVar7->next;
+              if ((pPVar7 == (Player *)0x0) || (pPVar7->status != 9)) {
                 bVar3 = true;
               }
             }
           }
-          cVar6 = cVar6 + '\x01';
+          cVar6++;
         }
-      } while ((cVar5 == '\0') && (cVar6 < '\b'));
+      } while ((cVar5 == '\0') && (cVar6 < 8));
     }
   } while (!bVar3);
   if ((*(BYTE *)((UBYTE *)frame_ + 5)) == '\0') {
-    FUN_29bce((UBYTE *)CurrentPlayer,"summons is not answered",10,1);
+    FUN_29bce(CurrentPlayer,"summons is not answered",10,1);
   }
   return;
 }

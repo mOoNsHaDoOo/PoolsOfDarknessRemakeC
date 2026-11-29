@@ -58,7 +58,7 @@ _LAB_28426:
 	beq.w	_LAB_28454
 	move.l	-12(a5),-(sp)
 	pea	_LAB_285dc(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	-12(a5),-(sp)
@@ -107,7 +107,7 @@ _LAB_284ca:
 	add.l	-12(a5),d0
 	move.l	d0,-(sp)
 	pea	_LAB_285e1(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-53(a5)
@@ -155,7 +155,7 @@ _LAB_28562:
 	move.l	_DAT_757c2(a4),-(sp)
 	move.w	#$2e,-(sp)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _FUN_3d3fc
+	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
 	movea.l	-8(a5),a0
 	cmpa.l	a3,a0
 	lea	10(sp),sp
@@ -178,7 +178,7 @@ _LAB_285a6:
 	move.l	_DAT_757c2(a4),-(sp)
 	move.w	#$2e,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _FUN_3d3fc
+	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
 	lea	10(sp),sp
 _LAB_285b8:
 	cmpi.b	#1,d2

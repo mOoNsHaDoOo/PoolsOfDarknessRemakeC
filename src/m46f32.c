@@ -26,7 +26,7 @@ void FUN_46f32(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   
   p1_00 = p1 * 0xc + 0x1f44;
   if (p2 < -900) {
-    p2 = p2 + 1000;
+    p2 += 1000;
   }
   p2_00 = p2 * 0xc + 0x1f44;
   if ((UBYTE)p3 < 4) {
@@ -80,10 +80,10 @@ void FUN_47084(WORD p1,WORD p2)
   
   bVar1 = (UBYTE)p1 < 200;
   if (bVar1) {
-    FUN_55c14((LONG)auStack_12,(LONG)LAB_47148,1);
+    FUN_55c14((LONG)auStack_12,(LONG)LAB_47148 /* "8x8D%d" */,1);
   }
   else {
-    FUN_55c14((LONG)auStack_12,(LONG)LAB_47140,0);
+    FUN_55c14((LONG)auStack_12,(LONG)LAB_47140 /* "8x8DA%d" */,0);
   }
   *(UWORD *)(&DAT_731b2 + (ULONG)(UBYTE)p2 * 2) = p1 & 0xff;
   *(UWORD *)(&DAT_75022 + (ULONG)(UBYTE)p2 * 2) = (UWORD)bVar1;

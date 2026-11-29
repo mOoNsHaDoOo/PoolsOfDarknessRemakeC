@@ -133,7 +133,7 @@ void FUN_546b2(WORD p1,WORD p2,WORD p3)
     iVar2 = p2 >> 1;
     while (0 < iVar2) {
       *psVar1 = p3;
-      psVar1 = psVar1 + 1;
+      psVar1++;
       iVar2 = iVar2 + -1;
     }
     if (DAT_77f3c == '\0') {

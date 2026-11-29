@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_30fe0
+	xdef	_ShowCombatStats
 	xref	_FUN_30f1c
 	xref	_ALV_701c8
 	xref	_ALV_701ce
@@ -26,22 +26,22 @@
 ; _FUN_30f1c [$30f1c-$30fe0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_30fe0   [$30fe0]
-; called from: $703ce, _FUN_1e7b2, _FUN_309c4, _FUN_3b170
+; _ShowCombatStats   [$30fe0]
+; called from: $703ce, _FUN_1e7b2, _FUN_3b170, _ShowCharacterSheet
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_30fe0:
+_ShowCombatStats:
 	link.w	a5,#$ffd6
 	movem.l	d2/a2,-(sp)
 	movea.l	_CurrentPlayer(a4),a2
 	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	pea	_LAB_31284(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#3,-(sp)
 	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#3,-(sp)
 	move.w	#$25,-(sp)
 	move.w	#3,-(sp)
@@ -58,7 +58,7 @@ _FUN_30fe0:
 	move.w	#$f,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	cmpi.b	#1,391(a2)
 	lea	48(sp),sp
 	bcs.w	_LAB_3105e
@@ -99,82 +99,82 @@ _LAB_31088:
 	move.w	#$f,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	86(a2),-(sp)
-	jsr	_ALV_701f2(a4)                     ; far call -> _FUN_296e6
+	jsr	_ALV_701f2(a4)                     ; far call -> _WordToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#5,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
+	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
 	pea	-41(a5)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#$21,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	54(sp),sp
 	pea	_LAB_312a8(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#$12,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	-41(a5)
 	moveq	#0,d0
 	move.b	390(a2),d0
 	moveq	#$3c,d1
 	sub.w	d0,d1
 	move.w	d1,-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _FUN_3d0b6
+	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
 	move.w	#2,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
+	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
 	pea	-41(a5)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$12,-(sp)
 	move.w	#$10,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	_LAB_312b0(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#$12,-(sp)
 	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	a2,-(sp)
 	jsr	_ALV_701e0(a4)                     ; far call -> _FUN_29312
 	lea	52(sp),sp
 	moveq	#0,d0
 	move.b	402(a2),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#3,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
+	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
 	pea	-41(a5)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$12,-(sp)
 	move.w	#$23,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#0,d0
 	move.b	397(a2),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	moveq	#0,d0
 	move.b	395(a2),d0
 	move.w	d0,-(sp)
 	pea	_LAB_312b9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	10(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -185,12 +185,12 @@ _LAB_31088:
 	move.b	399(a2),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
 	pea	_LAB_312bf(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -205,12 +205,12 @@ _LAB_31206:
 	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
 	pea	_LAB_312c5(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -222,16 +222,16 @@ _LAB_31240:
 	move.w	#$f,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#7,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
+	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
 	pea	-41(a5)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#$b,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	30(sp),sp
 	movem.l	(sp)+,d2/a2
 	unlk	a5

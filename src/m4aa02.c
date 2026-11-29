@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7358e;
 extern volatile LONG DAT_757ac;
@@ -13,7 +13,7 @@ extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_75b12;
 extern volatile UBYTE DAT_75f24;
 extern volatile WORD DAT_75f2c;
-extern UBYTE DAT_76c40;
+extern volatile ULONG DAT_76c40;
 extern volatile UBYTE DAT_77929;
 extern volatile UBYTE DAT_7792a;
 extern volatile UBYTE DAT_7792b;
@@ -44,7 +44,7 @@ void FUN_4ab7c(void)
   FUN_2ac02();
   DAT_779bf = 1;
   FUN_28e32(CurrentPlayer);
-  FUN_4891c((LONG)&DAT_76c40,0xc);
+  FUN_4891c((Player *)&DAT_76c40,0xc);
   DAT_77a3c = 0;
   bVar1 = false;
   do {
@@ -101,9 +101,9 @@ void FUN_4ac54(WORD p1,WORD p2,WORD p3)
   sVar2 = FUN_55ffe(0,(WORD)(BYTE)sVar2);
   sVar3 = FUN_55fe2(5,(WORD)(BYTE)((BYTE)p2 + -5));
   sVar3 = FUN_55ffe(0,(WORD)(BYTE)sVar3);
-  for (cVar7 = '\0'; cVar7 < '\v'; cVar7 = cVar7 + '\x01') {
+  for (cVar7 = '\0'; cVar7 < 11; cVar7++) {
     cVar1 = (BYTE)sVar3 + cVar7;
-    for (cVar6 = '\0'; cVar6 < '\v'; cVar6 = cVar6 + '\x01') {
+    for (cVar6 = '\0'; cVar6 < 11; cVar6++) {
       cVar5 = (BYTE)sVar2 + cVar6;
       p3_00 = 0x100;
       cVar4 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,0);
@@ -112,15 +112,15 @@ void FUN_4ac54(WORD p1,WORD p2,WORD p3)
       }
       cVar4 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,2);
       if (cVar4 != '\0') {
-        p3_00 = p3_00 + 2;
+        p3_00 += 2;
       }
       cVar4 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,4);
       if (cVar4 != '\0') {
-        p3_00 = p3_00 + 4;
+        p3_00 += 4;
       }
       cVar5 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,6);
       if (cVar5 != '\0') {
-        p3_00 = p3_00 + 8;
+        p3_00 += 8;
       }
       FUN_47150(cVar6 + 2,cVar7 + 2,p3_00,1,0);
     }
@@ -172,26 +172,26 @@ void FUN_4ae00(void)
   cVar1 = DAT_779f4;
   if ((DAT_75f24 & 0x80) == 0) {
     DAT_779f5 = DAT_779f4;
-    DAT_779f4 = '\x01';
-    if ((*(BYTE *)(DAT_757ac + 0x3a) == '\0') || (*(BYTE *)(DAT_757ac + 0x3a) == '\x04')) {
+    DAT_779f4 = 1;
+    if ((*(BYTE *)(DAT_757ac + 0x3a) == '\0') || (*(BYTE *)(DAT_757ac + 0x3a) == 4)) {
       if (*(UBYTE *)(DAT_757ac + 8) < 0xe) {
         if (*(BYTE *)(DAT_757ac + 0x3b) != '\0') {
-          DAT_779f4 = '\x03';
+          DAT_779f4 = 3;
         }
       }
       else {
-        DAT_779f4 = '\x02';
+        DAT_779f4 = 2;
       }
     }
     else {
-      DAT_779f4 = '\x04';
+      DAT_779f4 = 4;
     }
     if (cVar1 != DAT_779f4) {
       FUN_2bff6((UBYTE *)&DAT_779f0);
       FUN_2c166(0x32);
       FUN_2c16e("skygrnd1",(WORD)DAT_779f4,0,7,(UBYTE *)&DAT_779f0);
       FUN_2cad0();
-      DAT_779f6 = '\x01';
+      DAT_779f6 = 1;
     }
     if (DAT_779f6 != '\0') {
       DAT_779f7 = 1;
@@ -206,7 +206,7 @@ void FUN_4ae00(void)
     FUN_2c42e(2,2,1,0,DAT_779ec);
     if (DAT_779f6 == '\0') {
       DAT_779f7 = 1;
-      DAT_779f6 = '\x01';
+      DAT_779f6 = 1;
     }
   }
   return;

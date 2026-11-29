@@ -10,7 +10,7 @@ extern volatile UBYTE DAT_757b0;
 extern volatile ULONG DAT_75e2a;
 extern volatile UBYTE DAT_7629d;
 extern volatile UBYTE DAT_7629f;
-extern volatile LONG DAT_76ad8;
+extern Player * volatile DAT_76ad8;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
 extern volatile UBYTE DAT_76d4e;
@@ -20,20 +20,21 @@ extern volatile BYTE DAT_76e45;
 extern volatile BYTE DAT_76e46;
 extern volatile BYTE DAT_76e47;
 extern volatile BYTE DAT_76e48;
-extern UBYTE * volatile DAT_76e4a;
+extern Player * volatile DAT_76e4a;
 
 /*
  * FUN_1aa22   [$1aa22, original module m1aa22]
  * called from: FUN_1ac50, FUN_1ad2a
  */
-LONG FUN_1aa22(WORD p1,LONG p2)
+LONG FUN_1aa22(WORD p1,Player *p2)
 
 {
   UBYTE bVar1;
   LONG lVar2;
+  Player *pPVar3;
   
-  DAT_76ad8 = (&DAT_75e2a)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
-  if (DAT_76ad8 == 0) {
+  DAT_76ad8 = (Player *)(&DAT_75e2a)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
+  if (DAT_76ad8 == (Player *)0x0) {
     DAT_76ad8 = p2;
   }
   if (DAT_76e44 == 0) {
@@ -51,7 +52,7 @@ LONG FUN_1aa22(WORD p1,LONG p2)
     DAT_76d4e = 1;
   }
   lVar2 = (&DAT_75e2a)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
-  if (((BYTE)p1 != '\0') && (*(BYTE *)(lVar2 + 0x5f) != '\x01')) {
+  if (((BYTE)p1 != '\0') && (*(BYTE *)(lVar2 + 0x5f) != 1)) {
     bVar1 = false;
     DAT_757a2 = '\0';
     while (((WORD)DAT_757a2 < (WORD)(UWORD)DAT_76e44 && (!bVar1))) {
@@ -68,16 +69,16 @@ LONG FUN_1aa22(WORD p1,LONG p2)
       else {
         bVar1 = true;
       }
-      DAT_757a2 = DAT_757a2 + '\x01';
+      DAT_757a2++;
     }
   }
-  lVar2 = (&DAT_75e2a)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
+  pPVar3 = (Player *)(&DAT_75e2a)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
   DAT_76e47 = (&DAT_7629d)
                  [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
   DAT_76e48 = (&DAT_7629f)
                  [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
-  if (((lVar2 == 0) || (DAT_76e47 < '\0')) || (DAT_76e48 < '\0')) {
-    lVar2 = DAT_76ad8;
+  if (((pPVar3 == (Player *)0x0) || (DAT_76e47 < '\0')) || (DAT_76e48 < '\0')) {
+    pPVar3 = DAT_76ad8;
     DAT_76e47 = DAT_76e45;
     DAT_76e48 = DAT_76e46;
   }
@@ -86,17 +87,17 @@ LONG FUN_1aa22(WORD p1,LONG p2)
   }
   DAT_76e45 = DAT_76e47;
   DAT_76e46 = DAT_76e48;
-  return lVar2;
+  return (LONG)pPVar3;
 }
 
 /*
  * FUN_1ac50   [$1ac50, original module m1aa22]
  * called from: FUN_1ad2a
  */
-void FUN_1ac50(UBYTE *p1)
+void FUN_1ac50(Player *p1)
 
 {
-  UBYTE *p2;
+  Player *p2;
   UBYTE bVar1;
   BYTE cVar2;
   WORD p2_00;
@@ -106,28 +107,28 @@ void FUN_1ac50(UBYTE *p1)
   WORD p4;
   
   DAT_76d4e = 1;
-  bVar1 = FUN_495e4((LONG)p1);
+  bVar1 = FUN_495e4(p1);
   p5 = (UWORD)bVar1;
   p4 = 0xff;
   p3 = 0xff;
-  cVar2 = FUN_495b8((LONG)p1);
+  cVar2 = FUN_495b8(p1);
   p2_00 = (WORD)cVar2;
-  cVar2 = FUN_4958c((LONG)p1);
+  cVar2 = FUN_4958c(p1);
   FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
   DAT_76e44 = 0;
   for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-    p2 = (UBYTE *)(&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar3 * 4]];
+    p2 = (Player *)(&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar3 * 4]];
     cVar2 = FUN_18b30(p1,p2,0);
     if (cVar2 != '\0') {
-      DAT_76e44 = DAT_76e44 + 1;
+      DAT_76e44++;
       *(ULONG *)(&DAT_76d50 + (ULONG)DAT_76e44 * 4) =
            *(ULONG *)(&DAT_76c50 + uVar3 * 4);
-      if (p2 == *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc)) {
+      if (p2 == p1->turn->target) {
         DAT_76d4e = DAT_76e44;
       }
     }
   }
-  DAT_76e4a = (UBYTE *)FUN_1aa22(0,(LONG)p1);
+  DAT_76e4a = (Player *)FUN_1aa22(0,p1);
   if (DAT_76e4a != p1) {
     DAT_757b0 = 4;
   }

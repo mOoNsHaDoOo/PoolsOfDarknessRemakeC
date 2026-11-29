@@ -218,7 +218,7 @@ LONG FUN_39ae4(WORD p1,UBYTE *p2)
   }
   else {
     DAT_74e30 = DAT_74e34;
-    for (iVar2 = 0; iVar2 < p1; iVar2 = iVar2 + 1) {
+    for (iVar2 = 0; iVar2 < p1; iVar2++) {
       if (DAT_74e30 == 0) {
         return 0;
       }
@@ -242,13 +242,13 @@ LONG FUN_39ae4(WORD p1,UBYTE *p2)
 void FUN_39d90(WORD p1)
 
 {
-  if (((BYTE)p1 == '\x06') && (DAT_72368 != '\x06')) {
+  if (((BYTE)p1 == 6) && (DAT_72368 != 6)) {
     FUN_59bca();
     FUN_381ee();
-    FUN_2cb00(0,0x18,10,6,(LONG)LAB_39df4);
+    PrintAt(0,0x18,10,6,(LONG)LAB_39df4 /* "Edit Name: Press return when done." */);
     FUN_3b3b8(0,6);
   }
-  else if ((DAT_72368 == '\x06') && ((BYTE)p1 != '\x06')) {
+  else if ((DAT_72368 == 6) && ((BYTE)p1 != 6)) {
     FUN_489ce();
     FUN_59c0e();
   }

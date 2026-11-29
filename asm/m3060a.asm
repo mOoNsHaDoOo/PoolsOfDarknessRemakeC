@@ -117,7 +117,7 @@ _LAB_3071e:
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
 	pea	_DAT_76c4c(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	movea.l	_DAT_76c4c(a4),a0
 	lea	-90(a5),a1
 	moveq	#$10,d0
@@ -132,7 +132,7 @@ _LAB_3077c:
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
 	pea	_DAT_76c4c(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	movea.l	_DAT_76c4c(a4),a0
 	lea	-90(a5),a1
 	moveq	#$10,d0

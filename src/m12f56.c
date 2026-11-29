@@ -6,88 +6,89 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_721a8;
-extern volatile UBYTE DAT_72727;
 extern volatile BYTE DAT_757a2;
 extern volatile BYTE DAT_75b11;
 extern __far BYTE LAB_1318a[];
 extern __far BYTE LAB_13196[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_12f56   [$12f56, original module m12f56]
  * called from: FUN_131a2, FUN_13234
  */
-BYTE FUN_12f56(UBYTE *p1,LONG p2)
+BYTE FUN_12f56(Player *p1,LONG p2)
 
 {
   UBYTE bVar1;
-  BYTE cVar2;
+  UBYTE bVar2;
   BYTE cVar3;
   UBYTE bVar4;
   LONG lVar5;
-  UBYTE *p1_00;
+  Player *p1_00;
   
   if (DAT_75b11 == '\0') {
-    cVar2 = '\0';
-    p1_00 = *(UBYTE **)(p1 + 8);
-    while ((p1_00 != (UBYTE *)0x0 && (cVar2 == '\0'))) {
+    bVar2 = 0;
+    p1_00 = (Player *)p1->items;
+    while ((p1_00 != (Player *)0x0 && (bVar2 == 0))) {
       cVar3 = ItemHoldsSpells(p1_00);
       if (cVar3 != '\0') {
-        if (p1_00[0x2e] == 'I') {
-          lVar5 = *(LONG *)(p1_00 + 0x42);
-          for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)(UBYTE)p1_00[0x3a];
-              DAT_757a2 = DAT_757a2 + '\x01') {
+        if (*(BYTE *)((LONG)p1_00->readied + 0x22) == 'I') {
+          lVar5 = *(LONG *)((LONG)&p1_00->turn + 2);
+          for (DAT_757a2 = 1;
+              (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)((LONG)p1_00->readied + 0x2e);
+              DAT_757a2 = DAT_757a2 + 1) {
             bVar4 = 1;
-            while ((bVar4 < 4 && (cVar2 == '\0'))) {
+            while ((bVar4 < 4 && (bVar2 == 0))) {
               if (0x80 < *(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4)) {
                 if (*(BYTE *)p2 == '\0') {
                   bVar1 = *(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4) & 0x7f;
-                  p1[(LONG)((WORD)(bVar1 - 1) / 8) + 0x159] =
+                  p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d] =
                        (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] |
-                       p1[(LONG)((WORD)(bVar1 - 1) / 8) + 0x159];
-                  FUN_4461e((LONG)p1,p1_00,(UWORD)bVar1);
+                       p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d];
+                  FUN_4461e(p1,p1_00,(UWORD)bVar1);
                   FUN_12bca(0);
-                  FUN_44742(p1,(LONG)LAB_1318a,(UWORD)bVar1);
+                  FUN_44742(p1,(LONG)LAB_1318a /* "has scribed" */,(UWORD)bVar1);
                   *(UBYTE *)p2 = 1;
                 }
                 else {
-                  cVar2 = (&DAT_72727)
-                          [(LONG)(WORD)(*(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4) & 0x7f) *
-                           0x10];
+                  bVar2 = SpellTable[(WORD)(*(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4) & 0x7f)]
+                          .spell_level;
                 }
               }
-              bVar4 = bVar4 + 1;
+              bVar4++;
             }
             lVar5 = *(LONG *)(lVar5 + 0x42);
           }
         }
         else {
           bVar4 = 1;
-          while ((bVar4 < 4 && (cVar2 == '\0'))) {
-            if (0x80 < (UBYTE)p1_00[(LONG)(WORD)(UWORD)bVar4 + 0x3e]) {
+          while ((bVar4 < 4 && (bVar2 == 0))) {
+            if (0x80 < *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32)) {
               if (*(BYTE *)p2 == '\0') {
-                bVar1 = p1_00[(LONG)(WORD)(UWORD)bVar4 + 0x3e] & 0x7f;
-                p1[(LONG)((WORD)(bVar1 - 1) / 8) + 0x159] =
+                bVar1 = *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32) & 0x7f;
+                p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d] =
                      (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] |
-                     p1[(LONG)((WORD)(bVar1 - 1) / 8) + 0x159];
-                FUN_4461e((LONG)p1,p1_00,(UWORD)bVar1);
+                     p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d];
+                FUN_4461e(p1,p1_00,(UWORD)bVar1);
                 FUN_12bca(0);
-                FUN_44742(p1,(LONG)LAB_13196,(UWORD)bVar1);
+                FUN_44742(p1,(LONG)LAB_13196 /* "has scribed" */,(UWORD)bVar1);
                 *(UBYTE *)p2 = 1;
               }
               else {
-                cVar2 = (&DAT_72727)
-                        [(LONG)(WORD)((UBYTE)p1_00[(LONG)(WORD)(UWORD)bVar4 + 0x3e] & 0x7f) * 0x10];
+                bVar2 = SpellTable
+                        [(WORD)(*(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32) &
+                              0x7f)].spell_level;
               }
             }
-            bVar4 = bVar4 + 1;
+            bVar4++;
           }
         }
       }
-      p1_00 = *(UBYTE **)(p1_00 + 0x2a);
+      p1_00 = *(Player **)((LONG)p1_00->readied + 0x1e);
     }
   }
   else {
-    cVar2 = '\0';
+    bVar2 = 0;
   }
-  return cVar2;
+  return bVar2;
 }

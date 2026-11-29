@@ -5,38 +5,40 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern LONG * volatile CurrentPlayer;
-extern LONG * volatile DAT_77938;
-extern LONG * volatile PartyList;
+extern Player * volatile CurrentPlayer;
+extern Player * volatile DAT_77938;
+extern Player * volatile PartyList;
 
 /*
  * FUN_339c6   [$339c6, original module m339c6]
  * called from: FUN_3237a, FUN_3f3a0
  */
-BYTE FUN_339c6(LONG p1,WORD p2,UBYTE *p3)
+BYTE FUN_339c6(Player *p1,WORD p2,Player *p3)
 
 {
   UBYTE bVar1;
   WORD sVar2;
   BYTE cVar3;
   WORD iVar4;
-  LONG lVar5;
+  Item *pIVar5;
   
-  FUN_29400((UBYTE *)p1);
+  RecalcStats(p1);
   cVar3 = '\0';
   bVar1 = false;
-  lVar5 = *(LONG *)(p1 + 8);
-  if ((p3[0x3a] != '\0') && ((BYTE)p2 != '\0')) {
-    for (; (!bVar1 && (lVar5 != 0)); lVar5 = *(LONG *)(lVar5 + 0x2a)) {
-      if (((((*(BYTE *)(lVar5 + 0x30) == p3[0x30]) && (*(BYTE *)(lVar5 + 0x31) == p3[0x31])) &&
-           (*(BYTE *)(lVar5 + 0x32) == p3[0x32])) &&
-          ((((*(BYTE *)(lVar5 + 0x2e) == p3[0x2e] && (*(BYTE *)(lVar5 + 0x33) == p3[0x33])) &&
-            ((*(BYTE *)(lVar5 + 0x34) == p3[0x34] &&
-             ((*(BYTE *)(lVar5 + 0x37) == p3[0x37] &&
-              (*(WORD *)(lVar5 + 0x38) == *(WORD *)(p3 + 0x38))))))) &&
-           (*(BYTE *)(lVar5 + 0x3f) == p3[0x3f])))) &&
-         (((*(UBYTE *)(lVar5 + 0x3f) < 2 && (*(BYTE *)(lVar5 + 0x40) == p3[0x40])) &&
-          (*(BYTE *)(lVar5 + 0x41) == p3[0x41])))) {
+  pIVar5 = p1->items;
+  if ((*(BYTE *)((LONG)p3->readied + 0x2e) != '\0') && ((BYTE)p2 != '\0')) {
+    for (; (!bVar1 && (pIVar5 != (Item *)0x0)); pIVar5 = pIVar5->next) {
+      if (((((pIVar5->unk_030 == *(UBYTE *)(p3->readied + 9)) &&
+            (pIVar5->unk_031 == *(UBYTE *)((LONG)p3->readied + 0x25))) &&
+           (pIVar5->unk_032 == *(UBYTE *)((LONG)p3->readied + 0x26))) &&
+          ((((pIVar5->type == *(UBYTE *)((LONG)p3->readied + 0x22) &&
+             (pIVar5->unk_033 == *(UBYTE *)((LONG)p3->readied + 0x27))) &&
+            ((pIVar5->unk_034 == *(UBYTE *)(p3->readied + 10) &&
+             ((pIVar5->unk_037 == *(UBYTE *)((LONG)p3->readied + 0x2b) &&
+              (pIVar5->w_038 == *(UWORD *)(p3->readied + 0xb))))))) &&
+           (pIVar5->spell_slot[1] == *(UBYTE *)((LONG)p3->readied + 0x33))))) &&
+         (((pIVar5->spell_slot[1] < 2 && (pIVar5->spell_slot[2] == *(UBYTE *)&p3->turn)) &&
+          (pIVar5->spell_slot[3] == *(UBYTE *)((LONG)&p3->turn + 1))))) {
         bVar1 = true;
       }
       else {
@@ -44,16 +46,16 @@ BYTE FUN_339c6(LONG p1,WORD p2,UBYTE *p3)
       }
     }
   }
-  if ((0xf < *(UBYTE *)(p1 + 199)) && (!bVar1)) {
-    cVar3 = '\x01';
+  if ((0xf < p1->unk_0c7) && (!bVar1)) {
+    cVar3 = 1;
   }
-  iVar4 = *(WORD *)(p3 + 0x38);
-  if (p3[0x3a] != '\0') {
-    iVar4 = iVar4 * (UWORD)(UBYTE)p3[0x3a];
+  iVar4 = *(WORD *)(p3->readied + 0xb);
+  if (*(BYTE *)((LONG)p3->readied + 0x2e) != '\0') {
+    iVar4 = iVar4 * (UWORD)*(UBYTE *)((LONG)p3->readied + 0x2e);
   }
   sVar2 = FUN_29988(p1);
-  if (sVar2 + 0x5dcU < (UWORD)(iVar4 + *(WORD *)(p1 + 0x56))) {
-    cVar3 = '\x01';
+  if (sVar2 + 0x5dcU < iVar4 + p1->encumbrance) {
+    cVar3 = 1;
   }
   return cVar3;
 }
@@ -66,36 +68,36 @@ void FUN_33ad4(WORD p1)
 
 {
   UWORD uVar1;
-  LONG *plVar2;
+  Player *pPVar2;
   
   DAT_77938 = CurrentPlayer;
   uVar1 = p1 & 0xff;
-  if ((PartyList != (LONG *)0x0) &&
+  if ((PartyList != (Player *)0x0) &&
      ((((uVar1 == 0x87 || (uVar1 == 0x85)) || (uVar1 == 0x84)) || (uVar1 == 0x88)))) {
-    plVar2 = PartyList;
+    pPVar2 = PartyList;
     if (uVar1 - 0x84 < 5) {
                     /* WARNING: Switch is manually overridden */
       switch(uVar1 - 0x84) {
       default:
-        if (*CurrentPlayer != 0) {
-          plVar2 = (LONG *)*CurrentPlayer;
+        if (CurrentPlayer->next != (Player *)0x0) {
+          pPVar2 = CurrentPlayer->next;
         }
         break;
       case 2:
         break;
       case 3:
         if (PartyList == CurrentPlayer) {
-          for (; *plVar2 != 0; plVar2 = (LONG *)*plVar2) {
+          for (; pPVar2->next != (Player *)0x0; pPVar2 = pPVar2->next) {
           }
         }
         else {
-          for (; (plVar2 != (LONG *)0x0 && ((LONG *)*plVar2 != CurrentPlayer));
-              plVar2 = (LONG *)*plVar2) {
+          for (; (pPVar2 != (Player *)0x0 && (pPVar2->next != CurrentPlayer)); pPVar2 = pPVar2->next
+              ) {
           }
         }
       }
     }
-    CurrentPlayer = plVar2;
+    CurrentPlayer = pPVar2;
   }
   return;
 }

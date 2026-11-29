@@ -14,7 +14,7 @@ extern volatile WORD DAT_757bc;
 extern volatile UBYTE DAT_75b81;
 extern __far BYTE LAB_12bc2[];
 extern __far BYTE LAB_12bc6[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 extern volatile UBYTE RestTimeField;
 
 /*
@@ -46,13 +46,13 @@ void FUN_12920(UBYTE *p1)
 
 {
   BYTE cVar1;
-  ULONG *puVar2;
+  Player *pPVar2;
   
-  for (cVar1 = '\0'; cVar1 < '\a'; cVar1 = cVar1 + '\x01') {
+  for (cVar1 = '\0'; cVar1 < 7; cVar1++) {
     if ((UWORD)(UWORD)(&DAT_71dd2)[(WORD)cVar1] <= *(UWORD *)(p1 + (LONG)(WORD)cVar1 * 2)) {
-      if (cVar1 == '\x06') {
-        for (puVar2 = PartyList; puVar2 != (ULONG *)0x0; puVar2 = (ULONG *)*puVar2) {
-          *(WORD *)((LONG)puVar2 + 0x52) = *(WORD *)((LONG)puVar2 + 0x52) + 1;
+      if (cVar1 == 6) {
+        for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
+          pPVar2->age++;
         }
         *(WORD *)(p1 + 0xc) = *(WORD *)(p1 + 0xc) - DAT_71dde;
         DAT_75b81 = 1;
@@ -93,10 +93,10 @@ void FUN_12b80(WORD p1,UBYTE *p2)
 
 {
   if ((UBYTE)p1 < 10) {
-    FUN_55c14((LONG)p2,(LONG)LAB_12bc2,p1 & 0xff);
+    FUN_55c14((LONG)p2,(LONG)LAB_12bc2 /* "0%d" */,p1 & 0xff);
   }
   else {
-    FUN_55c14((LONG)p2,(LONG)LAB_12bc6,p1 & 0xff);
+    FUN_55c14((LONG)p2,(LONG)LAB_12bc6 /* "%d" */,p1 & 0xff);
   }
   return;
 }

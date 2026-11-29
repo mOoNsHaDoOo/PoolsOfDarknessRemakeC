@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_733e2;
 extern UBYTE * volatile DAT_734ba;
 extern UBYTE * volatile DAT_7353a;
@@ -16,6 +16,7 @@ extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_757c8;
 extern __far BYTE LAB_11326[];
 extern __far BYTE LAB_1171c[];
+extern Player * volatile PartyList;
 
 /*
  * FUN_1120c   [$1120c, original module m1120a]
@@ -37,7 +38,7 @@ void FUN_1120c(UBYTE *p1)
     p1_00 = 0;
     while (bVar1 = (UBYTE)p1_00, bVar1 < 6) {
       if (((bVar1 != 4) || (*(UBYTE *)(DAT_757ac + 0x2c) < 100)) ||
-         (*(BYTE *)(DAT_757ac + 0x2b) != '\x01')) {
+         (*(BYTE *)(DAT_757ac + 0x2b) != 1)) {
         FUN_37ed4(p1_00,&local_5);
       }
       p1_00 = (UWORD)(UBYTE)(bVar1 + 1);
@@ -76,6 +77,85 @@ void FUN_1120c(UBYTE *p1)
 }
 
 /*
+ * FUN_11328   [$11328, original module m1120a]
+ * called from: FUN_113f4
+ */
+void FUN_11328(void)
+
+{
+  Player *pPVar1;
+  Player *pPVar2;
+  Player *pPVar3;
+  
+  pPVar3 = (Player *)0x0;
+  pPVar1 = PartyList;
+  pPVar2 = PartyList;
+  if (PartyList == CurrentPlayer) {
+    for (; pPVar2->next != (Player *)0x0; pPVar2 = pPVar2->next) {
+    }
+  }
+  else {
+    while (pPVar2 = pPVar1, pPVar2->next != CurrentPlayer) {
+      pPVar3 = pPVar2;
+      pPVar1 = pPVar2->next;
+    }
+  }
+  pPVar1 = CurrentPlayer->next;
+  if (PartyList == CurrentPlayer) {
+    if (pPVar1 != (Player *)0x0) {
+      PartyList = pPVar1;
+    }
+    pPVar2->next = CurrentPlayer;
+    CurrentPlayer->next = (Player *)0x0;
+  }
+  else {
+    pPVar2->next = pPVar1;
+    CurrentPlayer->next = pPVar2;
+    if ((pPVar2 == PartyList) || (pPVar3 == (Player *)0x0)) {
+      PartyList = CurrentPlayer;
+    }
+    else {
+      pPVar3->next = CurrentPlayer;
+    }
+  }
+  return;
+}
+
+/*
+ * FUN_11398   [$11398, original module m1120a]
+ * called from: FUN_113f4, FUN_387da
+ */
+void FUN_11398(void)
+
+{
+  Player *pPVar1;
+  Player *pPVar2;
+  
+  pPVar2 = PartyList;
+  if (PartyList != CurrentPlayer) {
+    for (; pPVar2->next != CurrentPlayer; pPVar2 = pPVar2->next) {
+    }
+  }
+  pPVar1 = CurrentPlayer->next;
+  if (pPVar1 == (Player *)0x0) {
+    CurrentPlayer->next = PartyList;
+    PartyList = CurrentPlayer;
+    pPVar2->next = (Player *)0x0;
+  }
+  else {
+    CurrentPlayer->next = pPVar1->next;
+    if (PartyList == CurrentPlayer) {
+      PartyList = pPVar1;
+    }
+    if (pPVar2 != CurrentPlayer) {
+      pPVar2->next = pPVar1;
+    }
+    pPVar1->next = CurrentPlayer;
+  }
+  return;
+}
+
+/*
  * FUN_115b0   [$115b0, original module m1120a]
  * called from: FUN_11722
  */
@@ -89,10 +169,11 @@ void FUN_115b0(void)
   
   uVar3 = 1;
   do {
-    lVar1 = FUN_296cc((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
-    lVar1 = FUN_3d578((LONG)LAB_1171c,(LONG)DAT_733e2,
-                      (LONG)lVar1);
-    FUN_2cb00(1,0x12,10,0,lVar1);
+    lVar1 = ByteToText((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
+    lVar1 = FormatText((LONG)LAB_1171c /* "%s%s" */,(WORD)((ULONG)DAT_733e2 >> 0x10)
+                       ,(WORD)DAT_733e2,
+                       (LONG)lVar1);
+    PrintAt(1,0x12,10,0,lVar1);
     FUN_553be(&DAT_757c8,0x28,0xff);
     local_5 = 0;
     if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
@@ -111,12 +192,12 @@ void FUN_115b0(void)
           *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + -1;
         }
       }
-      else if ((cVar2 == '\x01') && (*(UBYTE *)(DAT_757ac + 0x12) < 9)) {
-        *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + '\x01';
+      else if ((cVar2 == 1) && (*(UBYTE *)(DAT_757ac + 0x12) < 9)) {
+        *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + 1;
       }
     }
-    else if (cVar2 == '\x1b') {
-      cVar2 = '\x02';
+    else if (cVar2 == 0x1b) {
+      cVar2 = 2;
     }
     else if (cVar2 == -0x7c) {
       if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
@@ -124,9 +205,9 @@ void FUN_115b0(void)
       }
     }
     else if ((cVar2 == -0x78) && (*(UBYTE *)(DAT_757ac + 0x12) < 9)) {
-      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + '\x01';
+      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + 1;
     }
-  } while (cVar2 != '\x02');
+  } while (cVar2 != 2);
   FUN_29ca6();
   return;
 }

@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 
 /*
  * FUN_414c6   [$414c6, original module m414c6]

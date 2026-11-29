@@ -106,17 +106,17 @@ void FUN_27180(void)
   if (bVar1) {
     FUN_2c564(1);
     FUN_4df80();
-    FUN_2cb00(6,4,0xf,0,(LONG)LAB_272f5);
-    FUN_2cb00(6,6,0xf,0,(LONG)LAB_2730e);
-    FUN_2cb00(6,8,0xf,0,(LONG)LAB_27329);
-    FUN_2cb00(6,10,0xf,0,(LONG)LAB_2733e);
-    FUN_2cb00(6,0xc,0xf,0,(LONG)LAB_27358);
-    FUN_2cb00(6,0xe,0xf,0,(LONG)LAB_27372);
-    FUN_2cb00(6,0x10,0xf,0,(LONG)LAB_2738b);
-    FUN_2cb00(6,0x12,0xf,0,(LONG)LAB_273a4);
+    PrintAt(6,4,0xf,0,(LONG)LAB_272f5 /* "WARNING: You are playing" */);
+    PrintAt(6,6,0xf,0,(LONG)LAB_2730e /* "on a write protected disk;" */);
+    PrintAt(6,8,0xf,0,(LONG)LAB_27329 /* "Please duplicate the" */);
+    PrintAt(6,10,0xf,0,(LONG)LAB_2733e /* "Masters and continue play" */);
+    PrintAt(6,0xc,0xf,0,(LONG)LAB_27358 /* "off of the copies. If you" */);
+    PrintAt(6,0xe,0xf,0,(LONG)LAB_27372 /* "play off write protected" */);
+    PrintAt(6,0x10,0xf,0,(LONG)LAB_2738b /* "disks you will be unable" */);
+    PrintAt(6,0x12,0xf,0,(LONG)LAB_273a4 /* "to save your game." */);
     FUN_2c564(0);
     FUN_2c5e8();
-    cVar3 = FUN_39a7a((LONG)LAB_273b7,"Yes No",10,10);
+    cVar3 = FUN_39a7a((LONG)LAB_273b7 /* "Do you wish to continue? " */,"Yes No",10,10);
     if (cVar3 == 'N') {
       FUN_4892e();
     }

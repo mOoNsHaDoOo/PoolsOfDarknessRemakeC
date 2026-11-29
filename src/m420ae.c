@@ -28,6 +28,6 @@ void FUN_420ae(void)
 void FUN_420c6(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_420e4);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_420e4 /* "is paralyzed" */);
   return;
 }

@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71bfa;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b12;
@@ -52,14 +52,14 @@ void FUN_2ac02(void)
       break;
     case 2:
       FUN_4e02e();
-      FUN_3d8a4(&LAB_2ad26,0x80,0,&DAT_77434);
+      FUN_3d8a4(&LAB_2ad26 /* "PIC" */,0x80,0,&DAT_77434);
       FUN_3d83a(3,3,1,0);
       FUN_28e32(CurrentPlayer);
       FUN_2ad2e();
       DAT_77433 = 1;
       break;
     case 3:
-      if ((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x24) == '\x01')) {
+      if ((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x24) == 1)) {
         FUN_20192();
       }
       break;
@@ -72,7 +72,7 @@ void FUN_2ac02(void)
       break;
     case 6:
       FUN_4e02e();
-      FUN_3d8a4(&LAB_2ad2a,0x81,0,&DAT_77434);
+      FUN_3d8a4(&LAB_2ad2a /* "PIC" */,0x81,0,&DAT_77434);
       FUN_3d83a(3,3,1,0);
       FUN_28e32(CurrentPlayer);
       DAT_77433 = 1;
@@ -96,31 +96,31 @@ void FUN_2ad2e(void)
   
   bVar2 = DAT_75f21;
   bVar1 = DAT_75f20;
-  if (DAT_75b12 != '\x03') {
+  if (DAT_75b12 != 3) {
     ((UBYTE *)((UBYTE *)frame_ + 1))[0] = 0;
     FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 6) + (UWORD)*(UBYTE *)(DAT_757ac + 7) * 10,((UBYTE *)((UBYTE *)frame_ + 42)));
     FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 8),((UBYTE *)((UBYTE *)frame_ + 45)));
     if (*(BYTE *)(DAT_757ac + 0x1a) == '\0') {
-      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aebc,(UWORD)bVar1,(UWORD)bVar2);
+      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aebc /* "%d,%d " */,(UWORD)bVar1,(UWORD)bVar2);
     }
-    lVar3 = FUN_3d578((LONG)LAB_2aec3,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)),
-                      (WORD)((ULONG)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3) >> 0x10),
-                      (WORD)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3),&LAB_2aeca);
+    lVar3 = FormatText((LONG)LAB_2aec3 /* "%s%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)),
+                       (WORD)((ULONG)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3) >> 0x10),
+                       (WORD)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3),&LAB_2aeca /* " " */);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
-    FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc);
-    lVar3 = FUN_3d578((LONG)LAB_2aece,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
+    FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc /* " " */);
+    lVar3 = FormatText((LONG)LAB_2aece /* "%s%s:%s" */,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     FUN_2d546(0x11,0xf,0x26,0xf);
-    if (DAT_75b12 == '\x02') {
-      lVar3 = FUN_3d578((LONG)LAB_2aed6,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");
-      FUN_2cb00(0x11,0xf,10,0,lVar3);
+    if (DAT_75b12 == 2) {
+      lVar3 = FormatText((LONG)LAB_2aed6 /* "%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");
+      PrintAt(0x11,0xf,10,0,lVar3);
     }
     else if ((*(UBYTE *)(DAT_757ac + 0x19) & 1) == 0) {
-      FUN_2cb00(0x11,0xf,10,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
+      PrintAt(0x11,0xf,10,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
     }
     else {
-      lVar3 = FUN_3d578((LONG)LAB_2aee4,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," search");
-      FUN_2cb00(0x11,0xf,10,0,lVar3);
+      lVar3 = FormatText((LONG)LAB_2aee4 /* "%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," search");
+      PrintAt(0x11,0xf,10,0,lVar3);
     }
   }
   return;

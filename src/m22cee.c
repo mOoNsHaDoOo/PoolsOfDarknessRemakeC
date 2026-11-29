@@ -20,7 +20,7 @@ extern volatile UBYTE DAT_77904;
  * FUN_22cee   [$22cee, original module m22cee]
  * called from: FUN_2f1d0
  */
-BYTE FUN_22cee(UBYTE *p1,WORD p2)
+BYTE FUN_22cee(Player *p1,WORD p2)
 
 {
   WORD iVar1;
@@ -30,20 +30,20 @@ BYTE FUN_22cee(UBYTE *p1,WORD p2)
   bVar2 = false;
   sVar3 = FUN_22f4e(1,0x14);
   DAT_76952 = (BYTE)sVar3;
-  if ('\x01' < DAT_76952) {
-    DAT_77900 = '\x10' < DAT_76952;
-    if (DAT_76952 == '\x14') {
+  if (1 < DAT_76952) {
+    DAT_77900 = 0x10 < DAT_76952;
+    if (DAT_76952 == 0x14) {
       DAT_76952 = 'd';
     }
     FUN_22176(0x10,(UBYTE *)&p1);
     if (-1 < DAT_76952) {
       iVar1 = (p2 & 0xffU) + (WORD)DAT_76952;
-      bVar2 = (WORD)(UWORD)(UBYTE)p1[0x187] < iVar1;
-      if ((DAT_77900 == '\0') || (iVar1 <= (WORD)(UWORD)(UBYTE)p1[0x187])) {
+      bVar2 = (WORD)(UWORD)p1->armor_class < iVar1;
+      if ((DAT_77900 == '\0') || (iVar1 <= (WORD)(UWORD)p1->armor_class)) {
         DAT_77900 = '\0';
       }
       else {
-        DAT_77900 = '\x01';
+        DAT_77900 = 1;
       }
     }
   }
@@ -54,7 +54,7 @@ BYTE FUN_22cee(UBYTE *p1,WORD p2)
  * FUN_22d80   [$22d80, original module m22cee]
  * called from: FUN_18eae, FUN_43b38, FUN_45e88
  */
-BYTE FUN_22d80(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -68,24 +68,24 @@ BYTE FUN_22d80(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   FUN_230be(p1);
   sVar3 = FUN_22f4e(1,0x14);
   DAT_76952 = (BYTE)sVar3;
-  if ('\x01' < DAT_76952) {
-    DAT_77900 = '\x10' < DAT_76952;
-    if (DAT_76952 == '\x14') {
+  if (1 < DAT_76952) {
+    DAT_77900 = 0x10 < DAT_76952;
+    if (DAT_76952 == 0x14) {
       DAT_76952 = 'd';
     }
     FUN_22176(10,(UBYTE *)&p1);
     FUN_22176(0x10,(UBYTE *)&p2);
-    if (p1[0x5f] == '\0') {
+    if (p1->combat_side == 0) {
       cVar4 = *(BYTE *)(DAT_757ac + 0x2f);
       bVar1 = *(UBYTE *)(DAT_757ac + 0x27);
       if (bVar1 < 6) {
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar1 + (UWORD)bVar1) {
         case 2:
-          cVar4 = cVar4 + '\x02';
+          cVar4 += 2;
           break;
         case 4:
-          cVar4 = cVar4 + '\x01';
+          cVar4++;
           break;
         case 8:
           cVar4 = cVar4 + -1;
@@ -99,9 +99,9 @@ BYTE FUN_22d80(UBYTE *p1,WORD p2,WORD p3,WORD p4)
       cVar4 = *(BYTE *)(DAT_757ac + 1);
     }
     if ((-1 < DAT_76952) &&
-       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)cVar4 + (UWORD)(UBYTE)p1[0x186] + (WORD)DAT_76952))) {
+       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)cVar4 + (UWORD)p1->thac0 + (WORD)DAT_76952))) {
       bVar2 = true;
-      cVar5 = '\x01';
+      cVar5 = 1;
     }
     if ((DAT_77900 == '\0') || (!bVar2)) {
       DAT_77900 = 0;
@@ -117,7 +117,7 @@ BYTE FUN_22d80(UBYTE *p1,WORD p2,WORD p3,WORD p4)
  * FUN_22e88   [$22e88, original module m22cee]
  * called from: FUN_1c188, FUN_22822, FUN_23f46, FUN_247b8, FUN_248f4, FUN_24fa8, FUN_2529a, FUN_2535a ...
  */
-BYTE FUN_22e88(UBYTE *p1,WORD p2,WORD p3)
+BYTE FUN_22e88(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -140,10 +140,10 @@ BYTE FUN_22e88(UBYTE *p1,WORD p2,WORD p3)
     DAT_77901 = true;
   }
   else {
-    DAT_77902 = (BYTE)p3 + p1[0xc9] + DAT_77902;
+    DAT_77902 = (BYTE)p3 + p1->unk_0c9 + DAT_77902;
     DAT_77903 = cVar1;
     FUN_22176(0xc,(UBYTE *)&p1);
-    DAT_77901 = (UBYTE)p1[(LONG)(WORD)cVar1 + 0x83] <= DAT_77902;
+    DAT_77901 = *(UBYTE *)((LONG)(p1->ability + 9) + (LONG)(WORD)cVar1 + 1) <= DAT_77902;
   }
   return DAT_77901;
 }
@@ -163,29 +163,29 @@ WORD FUN_22f82(WORD p1,WORD p2)
 }
 
 /*
- * FUN_22fac   [$22fac, original module m22cee]
+ * AddEffect   [$22fac, original module m22cee]
  * called from: FUN_1da82, FUN_1e524, FUN_22822, FUN_233ac, FUN_23ab6, FUN_23fd0, FUN_24d2a, FUN_24da8 ...
  */
-void FUN_22fac(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  LONG lVar1;
-  UBYTE *local_8;
+  Effect *pEVar1;
+  Effect *local_8;
   
-  FUN_3d302((UBYTE *)&local_8,10,(UBYTE *)&DAT_775a2);
-  if (*(LONG *)(p1 + 4) == 0) {
-    *(UBYTE **)(p1 + 4) = local_8;
+  PoolAlloc((UBYTE *)&local_8,10,(UBYTE *)&DAT_775a2);
+  if (p1->effects == (Effect *)0x0) {
+    p1->effects = local_8;
   }
   else {
-    for (lVar1 = *(LONG *)(p1 + 4); *(LONG *)(lVar1 + 6) != 0; lVar1 = *(LONG *)(lVar1 + 6)) {
+    for (pEVar1 = p1->effects; pEVar1->next != (Effect *)0x0; pEVar1 = pEVar1->next) {
     }
-    *(UBYTE **)(lVar1 + 6) = local_8;
+    pEVar1->next = local_8;
   }
-  *(ULONG *)(local_8 + 6) = 0;
-  *local_8 = (UBYTE)p2;
-  *(WORD *)(local_8 + 2) = p3;
-  local_8[5] = (UBYTE)p5;
-  local_8[4] = (UBYTE)p4;
+  local_8->next = (Effect *)0x0;
+  local_8->type = (UBYTE)p2;
+  local_8->duration = p3;
+  local_8->call_on_remove = (UBYTE)p5;
+  local_8->param = (UBYTE)p4;
   return;
 }
 
@@ -193,20 +193,20 @@ void FUN_22fac(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_23026   [$23026, original module m22cee]
  * called from: FUN_1747c, FUN_1895c, FUN_18be8
  */
-void FUN_23026(UBYTE *p1,WORD p2,LONG p3)
+void FUN_23026(Player *p1,WORD p2,LONG p3)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   
-  if (p1[0x184] != '\0') {
+  if (p1->active != 0) {
     bVar1 = FUN_49610(p1);
     FUN_49ca4(p1,3,0);
     FUN_29bce(p1,(UBYTE *)p3,10,1);
-    p1[0x184] = 0;
-    p1[0x5e] = (UBYTE)p2;
-    if (p1[0x5e] != '\x03') {
-      p1[0x191] = 0;
+    p1->active = 0;
+    p1->status = (UBYTE)p2;
+    if (p1->status != 3) {
+      p1->hp = 0;
     }
     FUN_48f3e(0,0,(UWORD)bVar1);
     FUN_2c5e8();
@@ -224,7 +224,7 @@ void FUN_23026(UBYTE *p1,WORD p2,LONG p3)
  * FUN_230be   [$230be, original module m22cee]
  * called from: FUN_18eae, FUN_22d80, FUN_46142
  */
-void FUN_230be(UBYTE *p1)
+void FUN_230be(Player *p1)
 
 {
   BYTE cVar1;
@@ -233,7 +233,7 @@ void FUN_230be(UBYTE *p1)
   while( true ) {
     cVar1 = FUN_2a6c6(p1,0x19,(UBYTE *)&local_8);
     if (cVar1 == '\0') break;
-    FUN_21e98((LONG)p1,0x19,local_8);
+    FUN_21e98(p1,0x19,local_8);
   }
   return;
 }
@@ -242,7 +242,7 @@ void FUN_230be(UBYTE *p1)
  * FUN_230fc   [$230fc, original module m22cee]
  * called from: FUN_1349a, FUN_17fdc, FUN_21e06, FUN_23026, FUN_2376e
  */
-void FUN_230fc(UBYTE *p1)
+void FUN_230fc(Player *p1)
 
 {
   BYTE cVar1;
@@ -250,11 +250,11 @@ void FUN_230fc(UBYTE *p1)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   for (uVar2 = 1; (UBYTE)uVar2 < 0x10; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-    FUN_21e98((LONG)p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + (LONG)&DAT_70e5b),(UBYTE *)0x0);
+    FUN_21e98(p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + (LONG)&DAT_70e5b),(UBYTE *)0x0);
   }
   cVar1 = FUN_2a6c6(p1,0x4d,auStack_8);
-  if ((cVar1 != '\0') && (p1[0x93] == -0x4d)) {
-    p1[0x5f] = 0;
+  if ((cVar1 != '\0') && (p1->control == 0xb3)) {
+    p1->combat_side = 0;
   }
   return;
 }
@@ -263,7 +263,7 @@ void FUN_230fc(UBYTE *p1)
  * FUN_2315a   [$2315a, original module m22cee]
  * called from: FUN_412e0, FUN_4134a, FUN_4146e, FUN_41876, FUN_41aaa, FUN_41fba
  */
-BYTE FUN_2315a(UBYTE *p1,WORD p2)
+BYTE FUN_2315a(Player *p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -272,7 +272,7 @@ BYTE FUN_2315a(UBYTE *p1,WORD p2)
   cVar1 = FUN_2a6c6(p1,p2 & 0xff,(UBYTE *)&local_8);
   if (cVar1 != '\0') {
     FUN_29bce(p1,"is Cured",10,1);
-    FUN_21e98((LONG)p1,p2 & 0xff,local_8);
+    FUN_21e98(p1,p2 & 0xff,local_8);
   }
   return cVar1 != '\0';
 }

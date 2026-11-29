@@ -11,14 +11,14 @@ extern __far BYTE LAB_357da[];
  * FUN_35790   [$35790, original module m35790]
  * called from: FUN_28604
  */
-void FUN_35790(UBYTE *p1)
+void FUN_35790(Player *p1)
 
 {
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
-  strcpy((LONG)auStack_55,(LONG)(p1 + 0x60));
+  strcpy((LONG)auStack_55,(LONG)p1->name);
   FUN_26e2a(auStack_55);
-  FUN_56768(auStack_55,(LONG)LAB_357da,1);
+  FUN_56768(auStack_55,(LONG)LAB_357da /* "pc" */,1);
   FUN_4f84c(0x53,(LONG)auStack_55,3,(UBYTE *)0x0);
   return;
 }

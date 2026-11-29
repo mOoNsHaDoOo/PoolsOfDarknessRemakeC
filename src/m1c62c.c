@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_749a6;
 extern volatile UWORD DAT_749a8;
 extern volatile UBYTE DAT_749b2;
@@ -22,7 +22,7 @@ extern volatile UWORD DAT_76e7a;
  * FUN_1c62c   [$1c62c, original module m1c62c]
  * called from: FUN_1c4d2
  */
-BYTE FUN_1c62c(UBYTE *p1,WORD p2)
+BYTE FUN_1c62c(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -35,13 +35,13 @@ BYTE FUN_1c62c(UBYTE *p1,WORD p2)
   WORD p4;
   UBYTE uVar6;
   
-  cVar2 = FUN_495e4((LONG)p1);
+  cVar2 = FUN_495e4(p1);
   uVar6 = 0;
   p4 = 0xff;
   p3 = p2 & 0xff;
-  cVar3 = FUN_495b8((LONG)p1);
+  cVar3 = FUN_495b8(p1);
   p2_00 = (WORD)cVar3;
-  cVar3 = FUN_4958c((LONG)p1);
+  cVar3 = FUN_4958c(p1);
   FUN_37bd4((WORD)cVar3,p2_00,p3,p4,CONCAT11(uVar6,cVar2));
   bVar1 = DAT_76d44;
   bVar5 = 0;
@@ -49,8 +49,9 @@ BYTE FUN_1c62c(UBYTE *p1,WORD p2)
     for (uVar4 = 1; (UBYTE)uVar4 <= bVar1; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       cVar2 = FUN_2a854(p1);
       if (cVar2 == *(BYTE *)((&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f)) {
-        bVar5 = bVar5 + 1;
-        FUN_3d4ca((LONG)(&DAT_76c50 + uVar4 * 4),(LONG)(&DAT_76c50 + (ULONG)bVar5 * 4),4);
+        bVar5++;
+        FUN_3d4ca((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
+                  ,4);
       }
     }
     DAT_76d44 = bVar5;
@@ -78,43 +79,43 @@ void FUN_1c70c(void)
 void FUN_1c70e(void)
 
 {
-  if (*(BYTE *)(CurrentPlayer + 0x58) == '\x04') {
-    *(UBYTE *)(CurrentPlayer + 0xbb) = 3;
+  if (CurrentPlayer->race == 4) {
+    CurrentPlayer->unk_0bb = 3;
   }
-  else if (*(BYTE *)(CurrentPlayer + 0x5c) == '\x01') {
-    if (*(BYTE *)(CurrentPlayer + 0xbe) == '\x02') {
-      *(UBYTE *)(CurrentPlayer + 0xbb) = 9;
+  else if (CurrentPlayer->sex == 1) {
+    if (CurrentPlayer->unk_0be == 2) {
+      CurrentPlayer->unk_0bb = 9;
     }
     else {
-      *(UBYTE *)(CurrentPlayer + 0xbb) = 7;
+      CurrentPlayer->unk_0bb = 7;
     }
   }
-  else if (*(BYTE *)(CurrentPlayer + 0xbe) == '\x02') {
-    *(UBYTE *)(CurrentPlayer + 0xbb) = 5;
+  else if (CurrentPlayer->unk_0be == 2) {
+    CurrentPlayer->unk_0bb = 5;
   }
   else {
-    *(UBYTE *)(CurrentPlayer + 0xbb) = 0;
+    CurrentPlayer->unk_0bb = 0;
   }
-  if (*(BYTE *)(CurrentPlayer + 0x9d) == '\0') {
-    if (*(BYTE *)(CurrentPlayer + 0xa1) == '\0') {
-      if ((*(BYTE *)(CurrentPlayer + 0xa0) == '\0') && (*(BYTE *)(CurrentPlayer + 0x9f) == '\0')) {
-        if (*(BYTE *)(CurrentPlayer + 0xa2) == '\0') {
-          *(UBYTE *)(CurrentPlayer + 0xbc) = 5;
+  if (CurrentPlayer->level[0] == 0) {
+    if (CurrentPlayer->level[4] == 0) {
+      if ((CurrentPlayer->level[3] == 0) && (CurrentPlayer->level[2] == 0)) {
+        if (CurrentPlayer->level[5] == 0) {
+          CurrentPlayer->unk_0bc = 5;
         }
         else {
-          *(UBYTE *)(CurrentPlayer + 0xbc) = 0x1d;
+          CurrentPlayer->unk_0bc = 0x1d;
         }
       }
       else {
-        *(UBYTE *)(CurrentPlayer + 0xbc) = 0x18;
+        CurrentPlayer->unk_0bc = 0x18;
       }
     }
     else {
-      *(UBYTE *)(CurrentPlayer + 0xbc) = 1;
+      CurrentPlayer->unk_0bc = 1;
     }
   }
   else {
-    *(UBYTE *)(CurrentPlayer + 0xbc) = 0x17;
+    CurrentPlayer->unk_0bc = 0x17;
   }
   return;
 }
@@ -162,7 +163,7 @@ void FUN_1c884(void)
 void FUN_1c886(void)
 
 {
-  *(UBYTE *)(CurrentPlayer + 0xbb) = DAT_76e77;
+  CurrentPlayer->unk_0bb = DAT_76e77;
   return;
 }
 
@@ -192,11 +193,11 @@ void FUN_1c9f0(void)
     FUN_355c2(1);
     FUN_46f32(iVar1 % 7,iVar1 / 7,0,0,0xf);
     FUN_2c5e8();
-    *(BYTE *)(CurrentPlayer + 0xbb) = *(BYTE *)(CurrentPlayer + 0xbb) + '\x01';
-    if (0xd < *(UBYTE *)(CurrentPlayer + 0xbb)) {
-      *(UBYTE *)(CurrentPlayer + 0xbb) = 0;
+    CurrentPlayer->unk_0bb++;
+    if (0xd < CurrentPlayer->unk_0bb) {
+      CurrentPlayer->unk_0bb = 0;
     }
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 0xe);
   FUN_46c60(0xf);
   FUN_2c5e8();

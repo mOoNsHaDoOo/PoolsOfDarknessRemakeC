@@ -15,6 +15,6 @@ extern __far BYTE LAB_40cb4[];
 void FUN_40c96(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40cb4);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40cb4 /* "is fire resistant" */);
   return;
 }

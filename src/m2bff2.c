@@ -62,7 +62,7 @@ LONG FUN_2c020(WORD p1)
         FUN_512a4(DAT_74d7e);
         return 0;
       }
-      if (DAT_74d7c == '\x02') {
+      if (DAT_74d7c == 2) {
         FUN_5277e(DAT_74d84,1,0);
         lVar1 = FUN_55e2e(p1,0,0);
         if (((lVar1 < 0) || (sVar2 = FUN_51db6(p1,DAT_74d86 + 0x80), sVar2 < 1)) ||

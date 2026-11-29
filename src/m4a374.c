@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_75b10;
 extern __far BYTE LAB_4a60a[];
 
@@ -37,15 +37,15 @@ void FUN_4a374(WORD p1)
       break;
     case 8:
       uVar2 = FUN_22f4e(1,4);
-      if ((UWORD)(UBYTE)CurrentPlayer[0x81] < (uVar2 & 0xff) + (UWORD)(UBYTE)CurrentPlayer[0x191]) {
+      if ((UWORD)CurrentPlayer->hp_max < (uVar2 & 0xff) + (UWORD)CurrentPlayer->hp) {
         bVar3 = 0;
       }
       else {
-        bVar3 = (CurrentPlayer[0x81] - CurrentPlayer[0x191]) - (BYTE)uVar2;
+        bVar3 = (CurrentPlayer->hp_max - CurrentPlayer->hp) - (BYTE)uVar2;
       }
       FUN_23b9e(CurrentPlayer,(UWORD)bVar3,0);
-      FUN_21e98((LONG)CurrentPlayer,0x21,(UBYTE *)0x0);
-      FUN_21e98((LONG)CurrentPlayer,0x44,(UBYTE *)0x0);
+      FUN_21e98(CurrentPlayer,0x21,(UBYTE *)0x0);
+      FUN_21e98(CurrentPlayer,0x44,(UBYTE *)0x0);
       FUN_233ac(CurrentPlayer,1);
       FUN_233ac(CurrentPlayer,2);
     }
@@ -64,23 +64,23 @@ void FUN_4a54c(void)
   BYTE cVar2;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  cVar2 = '\x01';
+  cVar2 = 1;
   cVar1 = FUN_2a6c6(CurrentPlayer,0x37,auStack_8);
   if (cVar1 == '\0') {
-    cVar2 = FUN_4a206((LONG)LAB_4a60a);
+    cVar2 = FUN_4a206((LONG)LAB_4a60a /* "is not poisoned." */);
   }
-  if (((cVar2 == '\x01') && (cVar1 != '\0')) &&
+  if (((cVar2 == 1) && (cVar1 != '\0')) &&
      (cVar1 = FUN_2a6c6(CurrentPlayer,0x37,auStack_8), cVar1 != '\0')) {
-    if (CurrentPlayer[0x191] == '\0') {
-      CurrentPlayer[0x191] = 1;
+    if (CurrentPlayer->hp == 0) {
+      CurrentPlayer->hp = 1;
     }
     DAT_75b10 = 1;
-    FUN_21e98((LONG)CurrentPlayer,0x37,(UBYTE *)0x0);
-    FUN_21e98((LONG)CurrentPlayer,0x16,(UBYTE *)0x0);
-    FUN_21e98((LONG)CurrentPlayer,0xf,(UBYTE *)0x0);
+    FUN_21e98(CurrentPlayer,0x37,(UBYTE *)0x0);
+    FUN_21e98(CurrentPlayer,0x16,(UBYTE *)0x0);
+    FUN_21e98(CurrentPlayer,0xf,(UBYTE *)0x0);
     DAT_75b10 = 0;
-    CurrentPlayer[0x184] = 1;
-    CurrentPlayer[0x5e] = 0;
+    CurrentPlayer->active = 1;
+    CurrentPlayer->status = 0;
   }
   return;
 }

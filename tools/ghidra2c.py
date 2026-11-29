@@ -19,17 +19,23 @@ function.  Everything else stays in assembler.
 usage: ghidra2c.py  (paths are fixed relative to the repository)
 """
 import sys, os, re, json, glob, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tidy_c import tidy, string_comments
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GH = os.path.join(ROOT, 'build/ghidra_full')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
-REJECT = [r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
+STRUCTS = tuple(x['name'] for x in json.load(open(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/structs.json')))['structs'])
+REJECT = [r'\._\d+_\d+_\b', r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
           r'Could not recover', r'indirect jump', r'undefined8', r'longlong', r'\bfloat\b',
           r'\bdouble\b', r'\bin_stack', r'Bad instruction', r'__return_storage_ptr__',
           r'\bSUB[0-9]{2}\b', r'\bZEXT', r'\bSEXT', r'POPCOUNT', r'LZCOUNT', r'\bCARRY[0-9]',
           r'\bSCARRY', r'\bSBORROW', r'WARNING: Could not', r'\bswi\(', r'\btrap\(', r'Supervisor',
-          r'unknown', r'<', r'\(ram,']
+          r'unknown', r'<', r'\(ram,',
+          # arrays of structs on the stack: no headroom can be given safely
+          r'(?m)^\s+(?:%s) \w+ \[\d+\];' % '|'.join(STRUCTS)]
 # '<' rejects stray template-ish artefacts; real comparisons are kept: see below
 
 TYPEMAP = [
@@ -288,8 +294,22 @@ def main():
     used_globals = collections.defaultdict(set)
     addrconst = {}
 
+    # functions renamed in tools/names.json after the Ghidra pass: Ghidra
+    # still prints the old name, translate it by address
+    renamed = {}
+    for l in open(os.path.join(GH, 'functions.txt')):
+        f = l.split()
+        # (code only: Ghidra gives the ALV thunks in the DATA hunk the name
+        # of their target too)
+        if len(f) >= 2 and not f[1].startswith('FUN_') and p.in_code(int(f[0], 16)):
+            cur = addr_name(int(f[0], 16), names, p)
+            if cur != f[1]:
+                renamed[f[1]] = cur
+
     def conv(text, a):
         t = text
+        if renamed:
+            t = re.sub(r'\b(%s)\b' % '|'.join(map(re.escape, renamed)), lambda m: renamed[m.group(1)], t)
         for rx, rep in TYPEMAP:
             t = re.sub(rx, rep, t)
 
@@ -387,7 +407,7 @@ def main():
         m3 = re.match(r'^(const )?([A-Za-z_][A-Za-z0-9_]*)((?: ?\*)*)$', t)
         if not m3:
             t = 'UBYTE'
-        elif m3.group(2) not in ('UBYTE', 'UWORD', 'ULONG', 'BYTE', 'WORD', 'LONG', 'void', 'CODE'):
+        elif m3.group(2) not in ('UBYTE', 'UWORD', 'ULONG', 'BYTE', 'WORD', 'LONG', 'void', 'CODE') + STRUCTS:
             t = 'UBYTE' + m3.group(3)       # unknown Ghidra type: keep pointer level
         if t.startswith('CODE') and '*' not in t:
             t = 'UBYTE'
@@ -440,6 +460,8 @@ def main():
     for a, body in sorted(bodies.items()):
         c = conv(body, a)
         c = fix_undefined_ext(c, body, a)
+        # constant indexes of known arrays by their names
+        c = re.sub(r'->ability\[(\d)\]', lambda m: '->ability[%s]' % ('AB_STR', 'AB_INT', 'AB_WIS', 'AB_DEX', 'AB_CON', 'AB_CHA')[int(m.group(1))], c)
         if split_struct(body):
             c = frame_transform(c)
         # local arrays: Ghidra sizes them from the accesses it sees; string
@@ -448,6 +470,19 @@ def main():
         c = re.sub(r'^(\s+(?:UBYTE|BYTE|UWORD|WORD|ULONG|LONG) \w+ )\[(\d+)\];',
                    lambda m: '%s[%d];   /* Ghidra: %s */' % (m.group(1), int(m.group(2)) + 64, m.group(2)),
                    c, flags=re.M)
+        # struct variables on the stack: Ghidra types a stack buffer after
+        # the struct pointer it is passed as, but the buffer can be longer
+        # (e.g. $60 bytes cleared in an Item of $46): give them the same
+        # headroom as the arrays, inside a union
+        def struct_local(m):
+            return '%sunion { %s v; UBYTE pad[sizeof(%s) + 64]; } %s;   /* Ghidra: %s */' % (
+                m.group(1), m.group(2), m.group(2), m.group(3), m.group(2))
+        sl = re.findall(r'^\s+(?:%s) (\w+);' % '|'.join(STRUCTS), c, flags=re.M)
+        c = re.sub(r'^(\s+)(%s) (\w+);' % '|'.join(STRUCTS), struct_local, c, flags=re.M)
+        for v in sl:
+            c = re.sub(r'\b%s\b(?! *;   /\* Ghidra)' % v, v + '.v', c)
+        c = tidy(c)
+        c = string_comments(c, p.b)
         ex = externs_of(c, a)
         m = mod_of.get(a, 'misc')
         # functions of one file must agree on the type of every global:

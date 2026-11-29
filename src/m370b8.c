@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern ULONG * volatile DAT_74e24;
+extern Player * volatile DAT_74e24;
 extern volatile LONG DAT_757ac;
 extern UBYTE DAT_75b12;
 extern UBYTE DAT_75f20;
@@ -13,7 +13,7 @@ extern UBYTE DAT_75f2c;
 extern UBYTE DAT_75f2e;
 extern volatile LONG DAT_76e96;
 extern UBYTE DAT_7743c;
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_370b8   [$370b8, original module m370b8]
@@ -33,7 +33,7 @@ LONG FUN_370b8(WORD p1)
   BYTE cVar11;
   LONG lVar2;
   ULONG uVar3;
-  ULONG *puVar12;
+  Player *pPVar12;
   WORD local_6;
   
   sVar4 = FUN_55de2(p1,DAT_757ac + 1,0x400);
@@ -42,19 +42,19 @@ LONG FUN_370b8(WORD p1)
   sVar7 = FUN_55de2(p1,(LONG)&DAT_75b12,1);
   sVar8 = FUN_55de2(p1,(LONG)&DAT_75f2c,2);
   sVar9 = FUN_55de2(p1,(LONG)&DAT_75f2e,2);
-  puVar12 = PartyList;
-  for (local_6 = 0; (puVar12 != (ULONG *)0x0 && (local_6 < 8)); local_6 = local_6 + 1) {
-    puVar12 = (ULONG *)*puVar12;
+  pPVar12 = PartyList;
+  for (local_6 = 0; (pPVar12 != (Player *)0x0 && (local_6 < 8)); local_6++) {
+    pPVar12 = pPVar12->next;
   }
   sVar10 = FUN_55de2(p1,(LONG)&local_6,2);
   bVar1 = (((((sVar4 != 0x400 || sVar5 != 6) || sVar6 != 1) || sVar7 != 1) || sVar8 != 2) ||
           sVar9 != 2) || sVar10 != 2;
-  puVar12 = PartyList;
-  while ((puVar12 != (ULONG *)0x0 && (local_6 < 8))) {
-    DAT_74e24 = puVar12;
+  pPVar12 = PartyList;
+  while ((pPVar12 != (Player *)0x0 && (local_6 < 8))) {
+    DAT_74e24 = pPVar12;
     cVar11 = FUN_36310(p1);
     bVar1 = (UBYTE)(bVar1 | cVar11 == '\0');
-    puVar12 = (ULONG *)*puVar12;
+    pPVar12 = pPVar12->next;
   }
   lVar2 = FUN_55e2e(p1,0,1);
   if ((lVar2 < 0x2a4c) &&

@@ -78,15 +78,15 @@ _LAB_3c166:
 	pea	-41(a5)
 	movea.l	_CurrentPlayer(a4),a0
 	move.w	78(a0),-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _FUN_3d0b6
+	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
 	pea	-82(a5)
 	movea.l	_CurrentPlayer(a4),a0
 	move.w	80(a0),-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _FUN_3d0b6
+	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
 	pea	-41(a5)
 	move.l	_DAT_732be(a4),-(sp)
 	pea	_LAB_3c7ed(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -94,7 +94,7 @@ _LAB_3c166:
 	pea	-82(a5)
 	move.l	_DAT_732c2(a4),-(sp)
 	pea	_LAB_3c7f2(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
@@ -110,20 +110,20 @@ _LAB_3c166:
 	move.w	#$f,-(sp)
 	move.w	#7,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	-41(a5)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#9,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	62(sp),sp
 	pea	-82(a5)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
@@ -312,12 +312,12 @@ _LAB_3c3d8	equ	_LAB_3c3d6+2
 _LAB_3c3da:
 	pea	-41(a5)
 	move.w	d2,-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _FUN_3d0b6
+	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
 	pea	_LAB_3c7fe(pc)
 	pea	-41(a5)
 	move.l	_DAT_732ca(a4),-(sp)
 	pea	_LAB_3c7f7(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -327,7 +327,7 @@ _LAB_3c3da:
 	move.w	#$f,-(sp)
 	move.w	#$c,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
@@ -580,12 +580,12 @@ _LAB_3c694	equ	_LAB_3c692+2
 _LAB_3c696:
 	pea	-82(a5)
 	move.w	d2,-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _FUN_3d0b6
+	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
 	pea	_LAB_3c810(pc)
 	pea	-82(a5)
 	move.l	_DAT_732ce(a4),-(sp)
 	pea	_LAB_3c809(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -595,7 +595,7 @@ _LAB_3c696:
 	move.w	#$f,-(sp)
 	move.w	#$c,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
@@ -681,7 +681,7 @@ _LAB_3c7b2:
 	beq.w	_LAB_3c7ae
 _LAB_3c7c2:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	addq.w	#4,sp
 _LAB_3c7cc:
 	tst.b	d6

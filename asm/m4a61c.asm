@@ -159,12 +159,12 @@ _LAB_4a7e4:
 	move.w	#$f,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	401(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701f2(a4)                     ; far call -> _FUN_296e6
+	jsr	_ALV_701f2(a4)                     ; far call -> _WordToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-46(a5)
@@ -190,12 +190,12 @@ _LAB_4a85c:
 	move.w	d0,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#$12,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	129(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701f2(a4)                     ; far call -> _FUN_296e6
+	jsr	_ALV_701f2(a4)                     ; far call -> _WordToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_LAB_4a9f9(pc)
@@ -209,7 +209,7 @@ _LAB_4a85c:
 	move.b	d6,d0
 	addi.w	#$12,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	_DAT_73476(a4),-(sp)
 	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
@@ -219,7 +219,7 @@ _LAB_4a85c:
 	move.w	#$f,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	56(sp),sp
 	move.w	#1,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a

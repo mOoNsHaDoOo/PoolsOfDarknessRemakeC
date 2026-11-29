@@ -17,16 +17,16 @@ void FUN_36856(WORD p1)
 
 {
   ULONG uVar1;
-  UBYTE *local_8;
+  Player *local_8;
   
   if (*(UBYTE *)(DAT_757ac + 0x20) < 8) {
-    FUN_3d302((UBYTE *)&local_8,0x194,(UBYTE *)&DAT_772d2);
+    PoolAlloc((UBYTE *)&local_8,0x194,(UBYTE *)&DAT_772d2);
     FUN_36598(p1 & 0xff,1,local_8);
     FUN_3736c(local_8);
-    local_8[0x93] = local_8[0x93] | 0x80;
-    local_8[0xb5] = (UBYTE)p1;
-    uVar1 = CONCAT22(p1,(UWORD)(UBYTE)local_8[0xbd]) & 0xffffff;
-    FUN_46cea(&LAB_368d6,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
+    local_8->control = local_8->control | 0x80;
+    local_8->unk_0b5 = (UBYTE)p1;
+    uVar1 = CONCAT22(p1,(UWORD)local_8->unk_0bd) & 0xffffff;
+    FUN_46cea(&LAB_368d6 /* "CPIC" */,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
   }
   return;
 }

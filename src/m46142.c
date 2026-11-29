@@ -5,10 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
-extern volatile UBYTE DAT_7272e;
-extern volatile UBYTE DAT_7272f;
-extern volatile UBYTE DAT_72730;
+extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_731a0;
 extern volatile UBYTE DAT_74ffc;
 extern volatile UBYTE DAT_757ee;
@@ -16,6 +13,7 @@ extern volatile UBYTE DAT_758e2;
 extern volatile ULONG DAT_75cf4;
 extern volatile UBYTE DAT_76c52;
 extern UBYTE * volatile DAT_77942;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_46516   [$46516, original module m46142]
@@ -47,7 +45,7 @@ void FUN_46552(UBYTE *p1,UBYTE *p2)
   else {
     *p1 = 0x31;
   }
-  if ((BYTE)*p2 < '\x19') {
+  if ((BYTE)*p2 < 0x19) {
     if ((BYTE)*p2 < '\0') {
       *p2 = 0;
     }
@@ -102,69 +100,67 @@ void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
 void FUN_46a3e(WORD p1,LONG p2)
 
 {
-  UBYTE *p1_00;
+  Player *p1_00;
   BYTE cVar4;
   WORD iVar1;
   WORD iVar2;
   WORD iVar3;
   BYTE cVar5;
-  BYTE cVar6;
   UWORD p4;
+  UBYTE bVar6;
   UBYTE bVar7;
   UBYTE bVar8;
   WORD sVar9;
   WORD p6;
   UBYTE *p8;
   
-  cVar6 = '\0';
-  for (bVar8 = DAT_76c52; bVar8 != 0; bVar8 = bVar8 - 1) {
-    if (*(LONG *)(&DAT_757ee + (ULONG)bVar8 * 4) != 0) {
-      p1_00 = *(UBYTE **)(&DAT_757ee + (ULONG)bVar8 * 4);
-      if (bVar8 < DAT_76c52) {
+  cVar5 = '\0';
+  for (bVar7 = DAT_76c52; bVar7 != 0; bVar7 = bVar7 - 1) {
+    if (*(LONG *)(&DAT_757ee + (ULONG)bVar7 * 4) != 0) {
+      p1_00 = *(Player **)(&DAT_757ee + (ULONG)bVar7 * 4);
+      if (bVar7 < DAT_76c52) {
         FUN_3faf0(3);
         FUN_29dd6(0x13);
         p6 = 0x1e;
         sVar9 = 4;
-        cVar4 = FUN_495b8((LONG)p1_00);
+        cVar4 = FUN_495b8(p1_00);
         iVar1 = (WORD)cVar4;
-        cVar4 = FUN_4958c((LONG)p1_00);
+        cVar4 = FUN_4958c(p1_00);
         iVar2 = (WORD)cVar4;
         cVar4 = FUN_495b8(CurrentPlayer);
         iVar3 = (WORD)cVar4;
         cVar4 = FUN_4958c(CurrentPlayer);
         FUN_29e70((WORD)cVar4,iVar3,iVar2,iVar1,sVar9,p6);
       }
-      if (((DAT_758e2 == 0x4f) || (DAT_758e2 == 0x51)) && (bVar8 == DAT_76c52)) {
-        cVar5 = '\x01';
-        cVar4 = '\x01';
+      if (((DAT_758e2 == 0x4f) || (DAT_758e2 == 0x51)) && (bVar7 == DAT_76c52)) {
+        cVar4 = 1;
+        bVar8 = 1;
       }
       else {
-        cVar5 = FUN_22e88(p1_00,(WORD)(BYTE)(&DAT_7272f)[(ULONG)DAT_758e2 * 0x10],(WORD)(BYTE)p1
-                         );
-        cVar4 = (&DAT_7272e)[(ULONG)DAT_758e2 * 0x10];
+        cVar4 = FUN_22e88(p1_00,(WORD)(BYTE)SpellTable[DAT_758e2].unk_009,(WORD)(BYTE)p1);
+        bVar8 = SpellTable[DAT_758e2].unk_008;
       }
-      if ((p1_00[0x58] == '\x06') && ((DAT_758e2 == 0x17 || (DAT_758e2 == 0x31)))) {
-        cVar5 = '\x01';
+      if ((p1_00->race == 6) && ((DAT_758e2 == 0x17 || (DAT_758e2 == 0x31)))) {
+        cVar4 = 1;
       }
-      if (((p1_00[0xc5] & 0x40) == 0) && (DAT_758e2 == 0x6c)) {
-        cVar5 = '\x01';
+      if (((p1_00->unk_0c5 & 0x40) == 0) && (DAT_758e2 == 0x6c)) {
+        cVar4 = 1;
       }
       if (DAT_758e2 == 0x51) {
-        cVar6 = FUN_2aad2(0x51,1);
-        bVar7 = *(BYTE *)(CurrentPlayer + 0x5f) * -0x80 + cVar6;
-        cVar6 = '\x01';
+        cVar5 = FUN_2aad2(0x51,1);
+        bVar6 = CurrentPlayer->combat_side * -0x80 + cVar5;
+        cVar5 = 1;
       }
       else {
-        bVar7 = FUN_2aad2((UWORD)DAT_758e2,1);
+        bVar6 = FUN_2aad2((UWORD)DAT_758e2,1);
       }
-      iVar1 = (WORD)cVar5;
-      iVar2 = (WORD)cVar4;
-      iVar3 = (WORD)cVar6;
-      p4 = (UWORD)bVar7;
+      iVar1 = (WORD)cVar4;
+      iVar2 = (WORD)(BYTE)bVar8;
+      iVar3 = (WORD)cVar5;
+      p4 = (UWORD)bVar6;
       p8 = (UBYTE *)p2;
       sVar9 = FUN_45db4((UWORD)DAT_758e2);
-      FUN_23ab6((LONG)p1_00,(UWORD)(UBYTE)(&DAT_72730)[(ULONG)DAT_758e2 * 0x10],sVar9,p4,iVar3,
-                iVar2,iVar1,p8);
+      FUN_23ab6(p1_00,(UWORD)SpellTable[DAT_758e2].unk_00a,sVar9,p4,iVar3,iVar2,iVar1,p8);
     }
   }
   return;

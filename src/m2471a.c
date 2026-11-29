@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_75b12;
 extern volatile WORD DAT_76ad0;
 
@@ -29,17 +29,17 @@ void FUN_2471a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void FUN_24730(UBYTE *p1)
 
 {
-  if ((*(LONG *)(p1 + 0x40) != 0) && (DAT_75b12 == '\x05')) {
+  if ((*(LONG *)(p1 + 0x40) != 0) && (DAT_75b12 == 5)) {
     if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 2) != '\0') {
-      FUN_29bce(p1,"is coughing",10,1);
+      FUN_29bce((Player *)p1,"is coughing",10,1);
     }
     *(UBYTE *)(*(LONG *)(p1 + 0x40) + 2) = 0;
     *(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0;
-    FUN_29400(p1);
+    RecalcStats((Player *)p1);
     p1[0x187] = p1[0x187] + -2;
     p1[0x188] = p1[0x188] + -2;
-    if (p1 == CurrentPlayer) {
-      FUN_29122(p1);
+    if ((Player *)p1 == CurrentPlayer) {
+      FUN_29122((Player *)p1);
     }
   }
   return;

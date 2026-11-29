@@ -12,7 +12,7 @@ extern volatile UBYTE DAT_72361;
 extern volatile BYTE DAT_72362;
 extern UBYTE * volatile DAT_734de;
 extern volatile LONG DAT_74f30;
-extern volatile LONG DAT_74f8a;
+extern Player * volatile DAT_74f8a;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
@@ -86,41 +86,41 @@ BYTE FUN_3766e(UBYTE *p1)
   BYTE cVar3;
   
   cVar3 = '\0';
-  cVar1 = '\x01';
-  cVar2 = '\x01';
+  cVar1 = 1;
+  cVar2 = 1;
   if (*(WORD *)(p1 + 10) < *(WORD *)(p1 + 0xc)) {
     if (*(WORD *)(p1 + 0x10) != *(WORD *)(p1 + 6)) {
       *(WORD *)(p1 + 0x10) = *(WORD *)(p1 + 0x14) + *(WORD *)(p1 + 0x10);
-      cVar2 = (BYTE)*(UWORD *)(p1 + 0x14) + '\x01';
+      cVar2 = (BYTE)*(UWORD *)(p1 + 0x14) + 1;
       *(WORD *)(p1 + 8) = *(WORD *)(p1 + 10) + *(WORD *)(p1 + 8);
       *(WORD *)(p1 + 8) = *(WORD *)(p1 + 10) + *(WORD *)(p1 + 8);
-      p1[0x16] = p1[0x16] + '\x01';
-      p1[0x16] = p1[0x16] + '\x01';
+      p1[0x16] = p1[0x16] + 1;
+      p1[0x16] = p1[0x16] + 1;
       if (*(WORD *)(p1 + 0xc) <= *(WORD *)(p1 + 8)) {
         *(WORD *)(p1 + 8) = *(WORD *)(p1 + 8) - *(WORD *)(p1 + 0xc);
         *(WORD *)(p1 + 8) = *(WORD *)(p1 + 8) - *(WORD *)(p1 + 0xc);
         *(WORD *)(p1 + 0xe) = *(WORD *)(p1 + 0x12) + *(WORD *)(p1 + 0xe);
-        cVar1 = (BYTE)*(UWORD *)(p1 + 0x12) + '\x01';
-        p1[0x16] = p1[0x16] + '\x01';
+        cVar1 = (BYTE)*(UWORD *)(p1 + 0x12) + 1;
+        p1[0x16] = p1[0x16] + 1;
       }
-      cVar3 = '\x01';
+      cVar3 = 1;
     }
   }
   else if (*(WORD *)(p1 + 0xe) != *(WORD *)(p1 + 4)) {
     *(WORD *)(p1 + 0xe) = *(WORD *)(p1 + 0x12) + *(WORD *)(p1 + 0xe);
-    cVar1 = (BYTE)*(UWORD *)(p1 + 0x12) + '\x01';
+    cVar1 = (BYTE)*(UWORD *)(p1 + 0x12) + 1;
     *(WORD *)(p1 + 8) = *(WORD *)(p1 + 0xc) + *(WORD *)(p1 + 8);
     *(WORD *)(p1 + 8) = *(WORD *)(p1 + 0xc) + *(WORD *)(p1 + 8);
-    p1[0x16] = p1[0x16] + '\x01';
-    p1[0x16] = p1[0x16] + '\x01';
+    p1[0x16] = p1[0x16] + 1;
+    p1[0x16] = p1[0x16] + 1;
     if (*(WORD *)(p1 + 10) <= *(WORD *)(p1 + 8)) {
       *(WORD *)(p1 + 8) = *(WORD *)(p1 + 8) - *(WORD *)(p1 + 10);
       *(WORD *)(p1 + 8) = *(WORD *)(p1 + 8) - *(WORD *)(p1 + 10);
       *(WORD *)(p1 + 0x10) = *(WORD *)(p1 + 0x14) + *(WORD *)(p1 + 0x10);
-      cVar2 = (BYTE)*(UWORD *)(p1 + 0x14) + '\x01';
-      p1[0x16] = p1[0x16] + '\x01';
+      cVar2 = (BYTE)*(UWORD *)(p1 + 0x14) + 1;
+      p1[0x16] = p1[0x16] + 1;
     }
-    cVar3 = '\x01';
+    cVar3 = 1;
   }
   p1[0x17] = (&DAT_71c12)[(LONG)(WORD)cVar1 + (LONG)(WORD)cVar2 * 3];
   return cVar3;
@@ -167,7 +167,7 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
     cVar2 = FUN_3766e((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
     if (cVar2 == '\0') {
       *(UWORD *)p5 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46));
-      return '\x01';
+      return 1;
     }
   }
   *p3 = (UBYTE)(*(UWORD *)((UBYTE *)frame_ + 38));
@@ -190,7 +190,7 @@ LONG FUN_37ed4(WORD p1,UBYTE *p2)
   }
   bVar1 = *p2;
   (&DAT_757c8)[(ULONG)bVar1 * 2] = (UBYTE)p1;
-  *p2 = *p2 + '\x01';
+  *p2 = *p2 + 1;
   return (ULONG)bVar1 * 2;
 }
 
@@ -238,21 +238,11 @@ BYTE FUN_38174(void)
  * FUN_38184   [$38184, original module m374d8]
  * called from: FUN_2af22, FUN_388ac
  */
-void FUN_38184(LONG p1)
+void FUN_38184(Player *p1)
 
 {
   DAT_74f8a = p1;
   return;
-}
-
-/*
- * FUN_3818c   [$3818c, original module m374d8]
- * called from: FUN_2af22, FUN_2f522, FUN_388ac
- */
-LONG FUN_3818c(void)
-
-{
-  return DAT_74f8a;
 }
 
 /*
@@ -275,7 +265,7 @@ LONG FUN_381a2(WORD p1,UBYTE *p2)
 {
   WORD iVar1;
   
-  for (iVar1 = 0; (p2 != (UBYTE *)0x0 && (iVar1 != p1)); iVar1 = iVar1 + 1) {
+  for (iVar1 = 0; (p2 != (UBYTE *)0x0 && (iVar1 != p1)); iVar1++) {
     p2 = *(UBYTE **)(p2 + 0x2a);
   }
   if (iVar1 != p1) {
@@ -294,7 +284,7 @@ WORD FUN_381d0(UBYTE *p1)
   
   iVar1 = 0;
   for (; p1 != (UBYTE *)0x0; p1 = *(UBYTE **)(p1 + 0x2a)) {
-    iVar1 = iVar1 + 1;
+    iVar1++;
   }
   return iVar1;
 }
@@ -307,7 +297,7 @@ void FUN_381ee(void)
 
 {
   FUN_5507a(0x1f9d,8000,0x1fa4,0x1fe0);
-  if (DAT_75b12 == '\x05') {
+  if (DAT_75b12 == 5) {
     FUN_505e6(8000,8000,1,6);
   }
   else {
@@ -380,7 +370,7 @@ void FUN_38300(void)
   FUN_489ce();
   FUN_2c53c(1);
   FUN_381ee();
-  FUN_2cb00(7,0x18,10,6,(LONG)LAB_38374);
+  PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
   FUN_38a7c();
   FUN_587b0();
   FUN_587c6(1);

@@ -121,10 +121,10 @@ WORD FUN_55200(LONG p1)
  * FUN_553a0   [$553a0, original module m54ff0]
  * called from: FUN_12372, FUN_1cf8c, FUN_1d9a4, FUN_26eea, FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c ...
  */
-void FUN_553a0(UBYTE *p1,UBYTE *p2,WORD p3)
+void FUN_553a0(Player *p1,UBYTE *p2,WORD p3)
 
 {
-  FUN_557aa((LONG)p1,(LONG)p2,(ULONG)(UWORD)p3);
+  FUN_557aa(p1,(Player *)p2,(ULONG)(UWORD)p3);
   return;
 }
 
@@ -174,7 +174,7 @@ void FUN_5564e(UBYTE *p1,WORD p2)
       *puVar5 = *puVar4;
       *puVar4 = uVar2;
       iVar3 = iVar3 + -1;
-      puVar4 = puVar4 + 1;
+      puVar4++;
     } while (iVar3 != -1);
   }
   iVar3 = p2 + -1;
@@ -184,7 +184,7 @@ void FUN_5564e(UBYTE *p1,WORD p2)
              | (bVar1 >> 3 & 1) != 0) << 1 | (bVar1 >> 4 & 1) != 0) << 1 | (bVar1 >> 5 & 1) != 0) <<
            1 | (bVar1 >> 6 & 1) != 0) << 1 | (BYTE)bVar1 < '\0';
     iVar3 = iVar3 + -1;
-    p1 = p1 + 1;
+    p1++;
   } while (iVar3 != -1);
   return;
 }
@@ -193,100 +193,104 @@ void FUN_5564e(UBYTE *p1,WORD p2)
  * FUN_558a0   [$558a0, original module m54ff0]
  * called from: FUN_5227a
  */
-LONG FUN_558a0(LONG p1,LONG p2)
+LONG FUN_558a0(Player *p1,LONG p2)
 
 {
   UBYTE bVar1;
   UBYTE bVar2;
   UBYTE bVar3;
   WORD iVar4;
-  WORD iVar5;
-  UWORD uVar6;
-  UBYTE *pbVar7;
-  UBYTE *pbVar8;
+  Player **ppPVar5;
+  WORD iVar6;
+  UWORD uVar7;
+  UBYTE *puVar8;
+  Player *pPVar9;
+  UBYTE *puVar10;
   
   while( true ) {
     while( true ) {
       while( true ) {
-        pbVar7 = (UBYTE *)(p1 + 1);
-        bVar1 = *(UBYTE *)p1;
+        pPVar9 = (Player *)((LONG)&p1->next + 1);
+        bVar1 = *(UBYTE *)&p1->next;
         if ((bVar1 & 0x80) != 0) break;
-        p1 = p1 + 2;
-        bVar2 = *pbVar7;
-        iVar5 = ((UBYTE)((BYTE)bVar2 >> 3) & 3) - 1;
-        pbVar7 = (UBYTE *)p1;
-        pbVar8 = (UBYTE *)p2;
+        p1 = (Player *)((LONG)&p1->next + 2);
+        bVar2 = *(UBYTE *)&pPVar9->next;
+        iVar6 = ((UBYTE)((BYTE)bVar2 >> 3) & 3) - 1;
+        pPVar9 = p1;
+        puVar8 = (UBYTE *)p2;
         if (((BYTE)bVar2 >> 3 & 3U) != 0) {
           do {
-            p1 = (LONG)(pbVar7 + 1);
-            p2 = (LONG)(pbVar8 + 1);
-            *pbVar8 = *pbVar7;
-            iVar5 = iVar5 + -1;
-            pbVar7 = (UBYTE *)p1;
-            pbVar8 = (UBYTE *)p2;
-          } while (iVar5 != -1);
+            p1 = (Player *)((LONG)&pPVar9->next + 1);
+            p2 = (LONG)(puVar8 + 1);
+            *puVar8 = *(UBYTE *)&pPVar9->next;
+            iVar6 = iVar6 + -1;
+            pPVar9 = p1;
+            puVar8 = (UBYTE *)p2;
+          } while (iVar6 != -1);
         }
         iVar4 = (bVar2 & 0xe0) << 2;
-        iVar5 = (bVar2 & 7) + 2;
-        pbVar7 = (UBYTE *)(p2 + (-1 - (LONG)CONCAT11((BYTE)((UWORD)iVar4 >> 8),bVar1 | (UBYTE)iVar4)));
-        pbVar8 = (UBYTE *)p2;
+        iVar6 = (bVar2 & 7) + 2;
+        puVar8 = (UBYTE *)
+                 (p2 + (-1 - (LONG)CONCAT11((BYTE)((UWORD)iVar4 >> 8),bVar1 | (UBYTE)iVar4)));
+        puVar10 = (UBYTE *)p2;
         do {
-          p2 = (LONG)(pbVar8 + 1);
-          *pbVar8 = *pbVar7;
-          iVar5 = iVar5 + -1;
-          pbVar7 = pbVar7 + 1;
-          pbVar8 = (UBYTE *)p2;
-        } while (iVar5 != -1);
+          p2 = (LONG)(puVar10 + 1);
+          *puVar10 = *puVar8;
+          iVar6 = iVar6 + -1;
+          puVar8++;
+          puVar10 = (UBYTE *)p2;
+        } while (iVar6 != -1);
       }
       if ((bVar1 & 0x40) != 0) break;
-      pbVar8 = (UBYTE *)(p1 + 2);
-      bVar2 = *pbVar7;
-      p1 = p1 + 3;
-      bVar3 = *pbVar8;
-      iVar5 = (bVar3 & 3) - 1;
-      pbVar7 = (UBYTE *)p1;
-      pbVar8 = (UBYTE *)p2;
+      ppPVar5 = &p1->next;
+      bVar2 = *(UBYTE *)&pPVar9->next;
+      p1 = (Player *)((LONG)&p1->next + 3);
+      bVar3 = *(UBYTE *)((LONG)ppPVar5 + 2);
+      iVar6 = (bVar3 & 3) - 1;
+      pPVar9 = p1;
+      puVar8 = (UBYTE *)p2;
       if ((bVar3 & 3) != 0) {
         do {
-          p1 = (LONG)(pbVar7 + 1);
-          p2 = (LONG)(pbVar8 + 1);
-          *pbVar8 = *pbVar7;
-          iVar5 = iVar5 + -1;
-          pbVar7 = (UBYTE *)p1;
-          pbVar8 = (UBYTE *)p2;
-        } while (iVar5 != -1);
+          p1 = (Player *)((LONG)&pPVar9->next + 1);
+          p2 = (LONG)(puVar8 + 1);
+          *puVar8 = *(UBYTE *)&pPVar9->next;
+          iVar6 = iVar6 + -1;
+          pPVar9 = p1;
+          puVar8 = (UBYTE *)p2;
+        } while (iVar6 != -1);
       }
       iVar4 = (bVar2 & 0xe0) << 1;
-      iVar5 = (bVar2 & 0x1f) + 2;
-      pbVar7 = (UBYTE *)(p2 + (-1 - (LONG)(WORD)((bVar3 & 0xfc) << 7 |
-                                              CONCAT11((BYTE)((UWORD)iVar4 >> 8),
-                                                       bVar1 & 0x3f | (UBYTE)iVar4))));
-      pbVar8 = (UBYTE *)p2;
+      iVar6 = (bVar2 & 0x1f) + 2;
+      puVar8 = (UBYTE *)
+               (p2 + (-1 - (LONG)(WORD)((bVar3 & 0xfc) << 7 |
+                                      CONCAT11((BYTE)((UWORD)iVar4 >> 8),bVar1 & 0x3f | (UBYTE)iVar4))
+                     ));
+      puVar10 = (UBYTE *)p2;
       do {
-        p2 = (LONG)(pbVar8 + 1);
-        *pbVar8 = *pbVar7;
-        iVar5 = iVar5 + -1;
-        pbVar7 = pbVar7 + 1;
-        pbVar8 = (UBYTE *)p2;
-      } while (iVar5 != -1);
+        p2 = (LONG)(puVar10 + 1);
+        *puVar10 = *puVar8;
+        iVar6 = iVar6 + -1;
+        puVar8++;
+        puVar10 = (UBYTE *)p2;
+      } while (iVar6 != -1);
     }
     if ((bVar1 & 0x20) != 0) break;
-    uVar6 = bVar1 & 0xf;
+    uVar7 = bVar1 & 0xf;
     if ((bVar1 & 0x10) == 0) {
-      uVar6 = (uVar6 + 1) * 4;
+      uVar7 = (uVar7 + 1) * 4;
     }
-    iVar5 = uVar6 - 1;
-    pbVar8 = (UBYTE *)p2;
+    iVar6 = uVar7 - 1;
+    puVar8 = (UBYTE *)p2;
     do {
-      p1 = (LONG)(pbVar7 + 1);
-      p2 = (LONG)(pbVar8 + 1);
-      *pbVar8 = *pbVar7;
-      iVar5 = iVar5 + -1;
-      pbVar7 = (UBYTE *)p1;
-      pbVar8 = (UBYTE *)p2;
-    } while (iVar5 != -1);
+      p1 = (Player *)((LONG)&pPVar9->next + 1);
+      p2 = (LONG)(puVar8 + 1);
+      *puVar8 = *(UBYTE *)&pPVar9->next;
+      iVar6 = iVar6 + -1;
+      pPVar9 = p1;
+      puVar8 = (UBYTE *)p2;
+    } while (iVar6 != -1);
   }
-  return (LONG)pbVar7;
+  return (LONG)pPVar9;
 }
 
 /*
@@ -303,7 +307,7 @@ WORD FUN_55a6c(void)
     if ((&DAT_73e2e)[iVar1] == -1) {
       return iVar1;
     }
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 8);
   return -1;
 }
@@ -362,13 +366,13 @@ LONG FUN_55aea(LONG p1,...)
   WORD sVar1;
   UWORD uStack00000008;
   
-  FUN_55bee((LONG)LAB_55b48,p1,&uStack00000008);
+  FUN_55bee((LONG)LAB_55b48 /* "%r" */,p1,&uStack00000008);
   do {
     sVar1 = FUN_59f68();
     if (sVar1 == 8) break;
     if (sVar1 == 0x20) {
 L_55b04:
-      FUN_55bee((LONG)LAB_55b4b);
+      FUN_55bee((LONG)LAB_55b4b /* "Yes\n" */);
       return 1;
     }
     if (sVar1 == 0x4e) break;
@@ -376,6 +380,6 @@ L_55b04:
     if (sVar1 == 0x6e) break;
     if (sVar1 == 0x79) goto L_55b04;
   } while (sVar1 != 0x7f);
-  FUN_55bee((LONG)LAB_55b50);
+  FUN_55bee((LONG)LAB_55b50 /* "No\n" */);
   return 0;
 }

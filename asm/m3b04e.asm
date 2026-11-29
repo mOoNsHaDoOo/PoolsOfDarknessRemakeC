@@ -74,7 +74,7 @@ _LAB_3b1d2:
 	movem.l	(sp)+,d2-d3
 	rts
 _LAB_3b1d8:
-	jsr	_ALV_703c0(a4)                     ; far call -> _FUN_309c4
+	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	moveq	#0,d3
 	bra.w	_LAB_3b1fc
 _LAB_3b1e0:
@@ -233,7 +233,7 @@ _LAB_3b35e:
 	jsr	_FUN_39e18
 	addq.w	#2,sp
 _LAB_3b366:
-	jsr	_ALV_703cc(a4)                     ; far call -> _FUN_30fe0
+	jsr	_ALV_703cc(a4)                     ; far call -> _ShowCombatStats
 	moveq	#0,d0
 	move.b	_DAT_72368(a4),d0
 	move.w	d0,-(sp)

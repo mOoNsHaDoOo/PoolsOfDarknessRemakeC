@@ -6,11 +6,10 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_72150;
-extern volatile BYTE DAT_72e7e;
-extern volatile UBYTE DAT_72e80;
-extern volatile LONG DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_76c53;
 extern __far BYTE LAB_43976[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_43802   [$43802, original module m43802]
@@ -19,7 +18,7 @@ extern __far BYTE LAB_43976[];
 void FUN_43802(void)
 
 {
-  LONG p1;
+  Player *p1;
   WORD sVar1;
   UBYTE bVar2;
   UBYTE *p8;
@@ -28,7 +27,7 @@ void FUN_43802(void)
   
   p1 = DAT_757f2;
   DAT_76c53 = 1;
-  bVar2 = *(UBYTE *)(DAT_757f2 + 0x191);
+  bVar2 = DAT_757f2->hp;
   if (bVar2 < 0x5b) {
                     /* WARNING: Switch is manually overridden */
     switch((UWORD)bVar2 + (UWORD)bVar2) {
@@ -80,11 +79,11 @@ void FUN_43802(void)
 override_jmp_00043924_case_0:
     bVar2 = 0;
   }
-  p8 = (UBYTE *)FUN_3d578((LONG)LAB_43976,DAT_72150);
-  lVar4 = (ULONG)(UWORD)(WORD)DAT_72e7e << 0x10;
+  p8 = (UBYTE *)FormatText((LONG)LAB_43976 /* "is %s" */,DAT_72150);
+  lVar4 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].unk_008 << 0x10;
   sVar1 = 0;
   bVar3 = FUN_2aad2(0x75,1);
-  FUN_23ab6(p1,(UWORD)DAT_72e80,(UWORD)bVar2,(UWORD)bVar3,sVar1,(WORD)((ULONG)lVar4 >> 0x10),
-            (WORD)lVar4,p8);
+  FUN_23ab6(p1,(UWORD)SpellTable[0x75].unk_00a,(UWORD)bVar2,(UWORD)bVar3,sVar1,
+            (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4,p8);
   return;
 }

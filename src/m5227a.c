@@ -15,7 +15,7 @@ extern __far BYTE LAB_525c3[];
  * FUN_5227a   [$5227a, original module m5227a]
  * called from: FUN_52290
  */
-LONG FUN_5227a(LONG p1,LONG p2,WORD p3)
+LONG FUN_5227a(Player *p1,LONG p2,WORD p3)
 
 {
   LONG lVar1;
@@ -33,65 +33,65 @@ LONG FUN_523f0(WORD p1,LONG p2,LONG p3)
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, local_14=-$14, local_10=-$10, local_c=-$c, local_a=-$a, local_9=-$9, local_8=-$8 */
   CODE *pcVar1;
-  LONG lVar2;
+  Player *pPVar2;
   LONG lVar3;
   LONG lVar4;
   WORD iVar5;
-  UBYTE *puVar6;
+  Player *pPVar6;
   WORD p3_00;
 
   
-  lVar2 = FUN_51420(p1);
-  puVar6 = (UBYTE *)(lVar2 + p2);
-  FUN_553a0(puVar6,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),0x10);
-  if ((*(LONG *)((UBYTE *)frame_ + 4)) != 0x474c4942) {
-    FUN_4e5b8((LONG)LAB_525a8);
+  lVar3 = FUN_51420(p1);
+  pPVar6 = (Player *)(lVar3 + p2);
+  FUN_553a0(pPVar6,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),0x10);
+  if ((*(Player * *)((UBYTE *)frame_ + 4)) != (Player *)0x474c4942) {
+    FUN_4e5b8((LONG)LAB_525a8 /* "_LBConvert: Bad Lib Header" */);
   }
   if ((*(BYTE *)((UBYTE *)frame_ + 14)) != '\0') {
-    FUN_52290(p1,p2,p3,(*(ULONG *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
-    p3 = (*(ULONG *)((UBYTE *)frame_ + 8));
+    FUN_52290(p1,p2,p3,(*(Item * *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
+    p3 = (LONG)(*(Item * *)((UBYTE *)frame_ + 8));
     (*(BYTE *)((UBYTE *)frame_ + 14)) = '\0';
-    lVar2 = FUN_51420(p1);
-    puVar6 = (UBYTE *)(lVar2 + p2);
+    lVar3 = FUN_51420(p1);
+    pPVar6 = (Player *)(lVar3 + p2);
   }
-  if (((*(ULONG *)((UBYTE *)frame_ + 8)) & 1) != 0) {
-    (*(ULONG *)((UBYTE *)frame_ + 8)) = (*(ULONG *)((UBYTE *)frame_ + 8)) + 1;
+  if (((ULONG)(*(Item * *)((UBYTE *)frame_ + 8)) & 1) != 0) {
+    (*(Item * *)((UBYTE *)frame_ + 8)) = (Item *)((*(Item * *)((UBYTE *)frame_ + 8))->name + 1);
   }
-  if (((*(LONG *)((UBYTE *)frame_ + 4)) == 0x474c4942) && ((*(ULONG *)((UBYTE *)frame_ + 8)) == p3)) {
-    for (iVar5 = 0; ((&DAT_77ee6)[iVar5] != (*(LONG *)((UBYTE *)frame_ + 16)) && (iVar5 < DAT_77ee4)); iVar5 = iVar5 + 1
-        ) {
+  if (((*(Player * *)((UBYTE *)frame_ + 4)) == (Player *)0x474c4942) && ((*(Item * *)((UBYTE *)frame_ + 8)) == (Item *)p3)) {
+    for (iVar5 = 0; ((Item *)(&DAT_77ee6)[iVar5] != (*(Item * *)((UBYTE *)frame_ + 16)) && (iVar5 < DAT_77ee4));
+        iVar5 = iVar5 + 1) {
     }
     if (iVar5 < DAT_77ee4) {
       pcVar1 = (CODE *)(&DAT_77ef6)[iVar5];
-      puVar6 = puVar6 + 0x10;
-      FUN_553a0(puVar6,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),4);
-      lVar2 = 0;
+      pPVar6 = (Player *)(pPVar6->readied + 1);
+      FUN_553a0(pPVar6,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)),4);
+      lVar3 = 0;
       iVar5 = 0;
-      while (lVar4 = (*(LONG *)((UBYTE *)frame_ + 0)), iVar5 < (*(WORD *)((UBYTE *)frame_ + 12))) {
-        FUN_553a0(puVar6 + 4,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),4);
-        (*(LONG *)((UBYTE *)frame_ + 0)) = lVar2 + (*(LONG *)((UBYTE *)frame_ + 0));
+      while (pPVar2 = (*(Player * *)((UBYTE *)frame_ + 0)), iVar5 < (*(WORD *)((UBYTE *)frame_ + 12))) {
+        FUN_553a0((Player *)&pPVar6->effects,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)),4);
+        (*(Player * *)((UBYTE *)frame_ + 0)) = (Player *)((LONG)(*(Player * *)((UBYTE *)frame_ + 0))->readied + lVar3 + -0xc);
         if ((iVar5 != 0) || ((*(BYTE *)((UBYTE *)frame_ + 15)) == '\0')) {
-          lVar3 = (*pcVar1)(p1,lVar4 + p2,(*(LONG *)((UBYTE *)frame_ + 0)) - lVar4);
-          if (lVar3 < 0) {
+          lVar4 = (*pcVar1)(p1,(LONG)pPVar2->readied + p2 + -0xc,(LONG)(*(Player * *)((UBYTE *)frame_ + 0)) - (LONG)pPVar2);
+          if (lVar4 < 0) {
             return 0;
           }
-          lVar2 = lVar4 + lVar2 + (lVar3 - (*(LONG *)((UBYTE *)frame_ + 0)));
-          (*(LONG *)((UBYTE *)frame_ + 0)) = lVar3 + lVar4;
+          lVar3 = (LONG)pPVar2 + lVar3 + (lVar4 - (LONG)(*(Player * *)((UBYTE *)frame_ + 0)));
+          (*(Player * *)((UBYTE *)frame_ + 0)) = (Player *)((LONG)pPVar2->readied + lVar4 + -0xc);
         }
-        iVar5 = iVar5 + 1;
+        iVar5++;
         lVar4 = FUN_51420(p1);
-        puVar6 = (UBYTE *)(lVar4 + p2 + (LONG)iVar5 * 4 + 0x10);
-        FUN_553a0((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),puVar6,4);
+        pPVar6 = (Player *)(lVar4 + p2 + (LONG)iVar5 * 4 + 0x10);
+        FUN_553a0((Player *)&(*(Player * *)((UBYTE *)frame_ + 0)),(UBYTE *)pPVar6,4);
       }
-      (*(ULONG *)((UBYTE *)frame_ + 8)) = lVar2 + (*(ULONG *)((UBYTE *)frame_ + 8));
+      (*(Item * *)((UBYTE *)frame_ + 8)) = (Item *)((*(Item * *)((UBYTE *)frame_ + 8))->name + lVar3);
     }
     p3_00 = 0x10;
-    lVar2 = FUN_51420(p1);
-    FUN_553a0((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),(UBYTE *)(lVar2 + p2),p3_00);
+    lVar3 = FUN_51420(p1);
+    FUN_553a0((Player *)&(*(Player * *)((UBYTE *)frame_ + 4)),(UBYTE *)(lVar3 + p2),p3_00);
   }
   else {
-    FUN_4e5b8((LONG)LAB_525c3);
-    (*(ULONG *)((UBYTE *)frame_ + 8)) = 0xffffffff;
+    FUN_4e5b8((LONG)LAB_525c3 /* "Invalid library header" */);
+    (*(Item * *)((UBYTE *)frame_ + 8)) = (Item *)0xffffffff;
   }
-  return (*(ULONG *)((UBYTE *)frame_ + 8));
+  return (LONG)(*(Item * *)((UBYTE *)frame_ + 8));
 }

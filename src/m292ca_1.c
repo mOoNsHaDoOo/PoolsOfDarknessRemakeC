@@ -14,7 +14,7 @@ extern volatile UBYTE DAT_77981;
  * FUN_2a510   [$2a510, original module m292ca_1]
  * called from: FUN_2376e, FUN_23ab6, FUN_23c32, FUN_24072, FUN_248f4, FUN_4146e, FUN_415ce, FUN_41876 ...
  */
-void FUN_2a510(UBYTE *p1,WORD p2,UBYTE *p3)
+void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
 
 {
   BYTE cVar1;
@@ -28,7 +28,7 @@ void FUN_2a510(UBYTE *p1,WORD p2,UBYTE *p3)
   WORD sVar8;
   WORD sVar9;
   
-  if (DAT_75b12 == '\x05') {
+  if (DAT_75b12 == 5) {
     if ((BYTE)p2 == '\0') {
       sVar7 = 0x19;
     }
@@ -36,13 +36,13 @@ void FUN_2a510(UBYTE *p1,WORD p2,UBYTE *p3)
       sVar7 = 0x17;
     }
     FUN_29dd6(sVar7);
-    cVar2 = FUN_490e4((LONG)p1,1);
+    cVar2 = FUN_490e4(p1,1);
     if (cVar2 == '\0') {
       sVar9 = 8;
       sVar7 = 3;
-      cVar2 = FUN_495b8((LONG)p1);
+      cVar2 = FUN_495b8(p1);
       p2_00 = (WORD)cVar2;
-      cVar2 = FUN_4958c((LONG)p1);
+      cVar2 = FUN_4958c(p1);
       FUN_49334((WORD)cVar2,p2_00,sVar7,sVar9);
     }
     if ((BYTE)p2 == '\0') {
@@ -59,10 +59,10 @@ void FUN_2a510(UBYTE *p1,WORD p2,UBYTE *p3)
       bVar5 = *(UBYTE *)(DAT_757ac + 0x12);
     }
     bVar3 = FUN_49610(p1);
-    cVar2 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar3 + 3) * '\x03';
+    cVar2 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar3 + 3) * 3;
     bVar3 = FUN_49610(p1);
-    cVar1 = (&DAT_77981)[(WORD)(UWORD)bVar3] * '\x03';
-    for (bVar3 = 0; bVar3 <= bVar5; bVar3 = bVar3 + 1) {
+    cVar1 = (&DAT_77981)[(WORD)(UWORD)bVar3] * 3;
+    for (bVar3 = 0; bVar3 <= bVar5; bVar3++) {
       for (uVar4 = 0; (UBYTE)uVar4 < 4; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
         FUN_2c564(2);
         sVar8 = 0xc;

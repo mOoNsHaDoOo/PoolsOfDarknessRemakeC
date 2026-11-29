@@ -37,13 +37,13 @@ BYTE FUN_3d068(WORD p1)
 }
 
 /*
- * FUN_3d0b6   [$3d0b6, original module m3cfc4]
- * called from: FUN_2186a, FUN_296cc, FUN_296e6, FUN_30fe0, FUN_3c114, FUN_3d8a4
+ * IntToText   [$3d0b6, original module m3cfc4]
+ * called from: ByteToText, FUN_2186a, FUN_3c114, FUN_3d8a4, ShowCombatStats, WordToText
  */
-void FUN_3d0b6(WORD p1,LONG p2)
+void IntToText(WORD p1,LONG p2)
 
 {
-  FUN_55c14(p2,(LONG)LAB_3d0cc,p1);
+  FUN_55c14(p2,(LONG)LAB_3d0cc /* "%d" */,p1);
   return;
 }
 
@@ -54,21 +54,21 @@ void FUN_3d0b6(WORD p1,LONG p2)
 LONG FUN_3d0d0(LONG p1,WORD p2,WORD p3)
 
 {
-  FUN_553a0((UBYTE *)(p1 + p2 + -1),&DAT_74f9e,p3);
+  FUN_553a0((Player *)(p1 + p2 + -1),&DAT_74f9e,p3);
   (&DAT_74f9e)[p3] = 0;
   return (LONG)&DAT_74f9e;
 }
 
 /*
  * FUN_3d10a   [$3d10a, original module m3cfc4]
- * called from: FUN_20e64, FUN_21160, FUN_2906e, FUN_29cde, FUN_2cde2, FUN_2d636, FUN_2d78a, FUN_309c4 ...
+ * called from: FUN_20e64, FUN_21160, FUN_2906e, FUN_29cde, FUN_2cde2, FUN_2d636, FUN_30f1c, FUN_316e6 ...
  */
 WORD FUN_3d10a(LONG p1)
 
 {
   WORD sVar1;
   
-  sVar1 = strlen((UBYTE *)p1);
+  sVar1 = strlen((Player *)p1);
   return sVar1;
 }
 
@@ -88,8 +88,8 @@ WORD FUN_3d116(LONG p1,UBYTE *p2)
     }
     cVar1 = FUN_55ee0((UBYTE *)p1,p2);
     if (cVar1 != '\0') break;
-    p2 = p2 + 1;
-    iVar2 = iVar2 + 1;
+    p2++;
+    iVar2++;
   }
   return iVar2;
 }
@@ -120,13 +120,13 @@ void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
     cVar3 = FUN_55ce2((WORD)*pcVar1);
     if (cVar3 == '\0') break;
     uVar5 = (WORD)*pcVar1 - 0x30;
-    for (iVar4 = iVar6; iVar4 != 0; iVar4 = iVar4 + -1) {
+    for (iVar4 = iVar6; iVar4 != 0; iVar4--) {
       uVar5 = uVar5 * 10;
     }
     *(ULONG *)p2 = (ULONG)uVar5 + *(LONG *)p2;
-    iVar6 = iVar6 + 1;
+    iVar6++;
   }
-  sVar2 = strlen(p1);
+  sVar2 = strlen((Player *)p1);
   *(WORD *)p3 = (sVar2 - iVar6) + -1;
   return;
 }
@@ -157,13 +157,13 @@ void FUN_3d1d2(UBYTE *p1,LONG p2,LONG p3)
     cVar4 = FUN_55ce2((WORD)*pcVar1);
     if (cVar4 == '\0') break;
     lVar2 = (LONG)(*pcVar1 + -0x30);
-    for (iVar5 = iVar6; iVar5 != 0; iVar5 = iVar5 + -1) {
+    for (iVar5 = iVar6; iVar5 != 0; iVar5--) {
       lVar2 = lVar2 * 10;
     }
     *(LONG *)p2 = lVar2 + *(LONG *)p2;
-    iVar6 = iVar6 + 1;
+    iVar6++;
   }
-  sVar3 = strlen(p1);
+  sVar3 = strlen((Player *)p1);
   *(WORD *)p3 = (sVar3 - iVar6) + -1;
   return;
 }
@@ -176,13 +176,13 @@ void FUN_3d262(UBYTE *p1,LONG p2,WORD p3)
 {
   WORD p3_00;
   WORD sVar1;
-  UBYTE *p1_00;
+  Player *p1_00;
   
-  p3_00 = strlen(p1);
-  p1_00 = (UBYTE *)(p2 + p3 + -1);
+  p3_00 = strlen((Player *)p1);
+  p1_00 = (Player *)(p2 + p3 + -1);
   sVar1 = strlen(p1_00);
-  FUN_553a0(p1_00,p1_00 + p3_00,sVar1 + 1);
-  FUN_553a0(p1,p1_00,p3_00);
+  FUN_553a0(p1_00,(UBYTE *)((LONG)p1_00->readied + (LONG)p3_00 + -0xc),sVar1 + 1);
+  FUN_553a0((Player *)p1,(UBYTE *)p1_00,p3_00);
   return;
 }
 
@@ -195,16 +195,16 @@ void FUN_3d2ae(UBYTE *p1,WORD p2,WORD p3)
 {
   WORD sVar1;
   
-  sVar1 = strlen(p1 + (LONG)p3 + (LONG)p2 + -1);
-  FUN_553a0(p1 + (LONG)p3 + (LONG)p2 + -1,p1 + (LONG)p2 + -1,sVar1 + 1);
+  sVar1 = strlen((Player *)(p1 + (LONG)p3 + (LONG)p2 + -1));
+  FUN_553a0((Player *)(p1 + (LONG)p3 + (LONG)p2 + -1),p1 + (LONG)p2 + -1,sVar1 + 1);
   return;
 }
 
 /*
- * FUN_3d302   [$3d302, original module m3cfc4]
- * called from: FUN_10eb0, FUN_10ef6, FUN_1586c, FUN_1930c, FUN_2051a, FUN_2147e, FUN_21a2a, FUN_22fac ...
+ * PoolAlloc   [$3d302, original module m3cfc4]
+ * called from: AddEffect, FUN_10eb0, FUN_10ef6, FUN_1586c, FUN_1930c, FUN_2051a, FUN_2147e, FUN_21a2a ...
  */
-void FUN_3d302(UBYTE *p1,WORD p2,UBYTE *p3)
+void PoolAlloc(UBYTE *p1,WORD p2,UBYTE *p3)
 
 {
   WORD iVar1;
@@ -212,7 +212,7 @@ void FUN_3d302(UBYTE *p1,WORD p2,UBYTE *p3)
   ULONG uVar3;
   
   if (*(WORD *)(p3 + 2) < p2) {
-    FUN_4e5b8((LONG)LAB_3d3be,p2,*(UWORD *)(p3 + 2));
+    FUN_4e5b8((LONG)LAB_3d3be /* "New memory size error! (%d/%d)" */,p2,*(UWORD *)(p3 + 2));
   }
   else {
     uVar3 = 0;
@@ -223,7 +223,7 @@ void FUN_3d302(UBYTE *p1,WORD p2,UBYTE *p3)
     }
     bVar2 = 0;
     while ((bVar2 < 8 && (((UWORD)(UBYTE)p3[(LONG)iVar1 + 8] & 1 << ((ULONG)bVar2 & 0x3f)) != 0))) {
-      bVar2 = bVar2 + 1;
+      bVar2++;
     }
     iVar1 = (UWORD)bVar2 + iVar1 * 8;
     if (iVar1 < *(WORD *)p3) {
@@ -231,7 +231,7 @@ void FUN_3d302(UBYTE *p1,WORD p2,UBYTE *p3)
       *(LONG *)p1 = *(LONG *)(p3 + 4) + (LONG)(iVar1 * *(WORD *)(p3 + 2));
     }
     else {
-      FUN_4e5b8((LONG)LAB_3d3dd,iVar1 + 1,*(UWORD *)p3);
+      FUN_4e5b8((LONG)LAB_3d3dd /* "Out of dynamic memory! (%d/%d)" */,iVar1 + 1,*(UWORD *)p3);
       *(ULONG *)p1 = 0;
     }
   }

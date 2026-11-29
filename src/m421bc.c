@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_75b10;
 extern __far UBYTE LAB_421ec;
@@ -54,13 +54,13 @@ void FUN_421ee(void)
 void FUN_42220(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   p1 = DAT_757f2;
-  if (DAT_757f2[0x5e] == '\x01') {
-    DAT_757f2 = (UBYTE *)0x0;
+  if (DAT_757f2->status == 1) {
+    DAT_757f2 = (Player *)0x0;
   }
   else {
     cVar1 = FUN_2a6c6(DAT_757f2,0x37,auStack_8);
@@ -68,17 +68,17 @@ void FUN_42220(void)
       FUN_29bce(p1,"is unaffected",10,1);
     }
     else {
-      if (p1[0x191] == '\0') {
-        p1[0x191] = 1;
+      if (p1->hp == 0) {
+        p1->hp = 1;
       }
       DAT_75b10 = 1;
-      FUN_21e98((LONG)p1,0x37,(UBYTE *)0x0);
-      FUN_21e98((LONG)p1,0x16,(UBYTE *)0x0);
-      FUN_21e98((LONG)p1,0xf,(UBYTE *)0x0);
+      FUN_21e98(p1,0x37,(UBYTE *)0x0);
+      FUN_21e98(p1,0x16,(UBYTE *)0x0);
+      FUN_21e98(p1,0xf,(UBYTE *)0x0);
       DAT_75b10 = 0;
       FUN_29bce(p1,"is unpoisoned",10,1);
-      p1[0x184] = 1;
-      p1[0x5e] = 0;
+      p1->active = 1;
+      p1->status = 0;
     }
   }
   return;

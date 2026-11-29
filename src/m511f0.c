@@ -35,7 +35,7 @@ BYTE FUN_511f0(LONG p1)
     if (lVar1 < DAT_752b2) {
       DAT_752b2 = FUN_5144c(-1);
     }
-    cVar2 = '\x01';
+    cVar2 = 1;
   }
   return cVar2;
 }
@@ -55,9 +55,9 @@ void FUN_5124e(void)
     if ((BYTE)(&DAT_77df0)[iVar1] == DAT_752ba) {
       (&DAT_77df0)[iVar1] = 0xff;
     }
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 0x30);
-  FUN_553a0(&DAT_752bd,&DAT_752bc,DAT_752ba);
+  FUN_553a0((Player *)&DAT_752bd,&DAT_752bc,DAT_752ba);
   return;
 }
 
@@ -160,7 +160,7 @@ LONG FUN_5144c(WORD p1)
   if (p1 < 0) {
     lVar1 = DAT_752b6 - DAT_77e20;
     if (p1 != -2) {
-      for (p3 = 0; p3 < DAT_752ba; p3 = p3 + 1) {
+      for (p3 = 0; p3 < DAT_752ba; p3++) {
         sVar2 = FUN_56968(&DAT_77df0,0x30,p3);
         if (sVar2 < 0x30) {
           lVar1 = lVar1 - ((&DAT_77e20)[p3 + 1] - (&DAT_77e20)[p3]);
@@ -182,7 +182,7 @@ LONG FUN_5144c(WORD p1)
  * FUN_515ea   [$515ea, original module m511f0]
  * called from: FUN_52290, FUN_5277e, FUN_528be, FUN_529c6
  */
-void FUN_515ea(WORD p1,LONG p2,LONG p3)
+void FUN_515ea(WORD p1,Player *p2,LONG p3)
 
 {
   LONG lVar1;
@@ -190,13 +190,13 @@ void FUN_515ea(WORD p1,LONG p2,LONG p3)
   LONG lVar2;
   
   lVar1 = FUN_5144c(p1);
-  if ((p2 < 0) || (lVar1 < p2)) {
-    FUN_4e5b8((LONG)LAB_5169e,(LONG)p2);
+  if (((LONG)p2 < 0) || (lVar1 < (LONG)p2)) {
+    FUN_4e5b8((LONG)LAB_5169e /* "FCInsDel: Invalid offset %l" */,(LONG)p2);
   }
   else {
     if (p3 < 0) {
-      if (lVar1 < p2 - p3) {
-        FUN_4e5b8((LONG)LAB_516ba,(LONG)p3);
+      if (lVar1 < (LONG)p2 - p3) {
+        FUN_4e5b8((LONG)LAB_516ba /* "FCInsDel: bad length %l" */,(LONG)p3);
         return;
       }
     }
@@ -208,12 +208,14 @@ void FUN_515ea(WORD p1,LONG p2,LONG p3)
     }
     if (p3 < 0) {
       lVar2 = FUN_51420(p1);
-      FUN_516d2((lVar2 + p2) - p3,lVar2 + p2,p3 + (lVar1 - p2));
+      lVar2 = (LONG)p2->readied + lVar2 + -0xc;
+      FUN_516d2(lVar2 - p3,lVar2,p3 + (lVar1 - (LONG)p2));
     }
     FUN_514fc(p1,p3);
     if (0 < p3) {
       lVar2 = FUN_51420(p1);
-      FUN_516d2(lVar2 + p2,lVar2 + p2 + p3,lVar1 - p2);
+      lVar2 = (LONG)p2->readied + lVar2 + -0xc;
+      FUN_516d2(lVar2,lVar2 + p3,lVar1 - (LONG)p2);
     }
   }
   return;

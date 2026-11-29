@@ -12,27 +12,27 @@ extern __far BYTE LAB_51c24[];
  * FUN_51b80   [$51b80, original module m51b80]
  * called from: FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c, FUN_2c804, FUN_3faf0, FUN_4fe28, FUN_51d52 ...
  */
-LONG FUN_51b80(UBYTE *p1,WORD p2)
+LONG FUN_51b80(Player *p1,WORD p2)
 
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, local_10=-$10, local_8=-$8 */
-  UBYTE *puVar1;
+  LONG lVar1;
 
   
   FUN_553a0(p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] == 0x474c4942) {
     if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 8)) <= p2)) {
-      FUN_4e5b8((LONG)LAB_51c24,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
-      puVar1 = (UBYTE *)0x0;
+      FUN_4e5b8((LONG)LAB_51c24 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
+      lVar1 = 0;
     }
     else {
-      FUN_553a0(p1 + (LONG)p2 * 4 + 0x10,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),4);
-      puVar1 = p1 + (*(LONG *)((UBYTE *)frame_ + 16));
+      FUN_553a0((Player *)(p1->readied + (LONG)p2 + 1),(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),4);
+      lVar1 = (LONG)p1->readied + (*(LONG *)((UBYTE *)frame_ + 16)) + -0xc;
     }
   }
   else {
-    FUN_4e5b8((LONG)LAB_51c06);
-    puVar1 = (UBYTE *)0x0;
+    FUN_4e5b8((LONG)LAB_51c06 /* "LBIBase: Invalid Library File" */);
+    lVar1 = 0;
   }
-  return (LONG)puVar1;
+  return lVar1;
 }

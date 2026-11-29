@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_77702;
 extern __far BYTE LAB_42360[];
@@ -17,15 +17,15 @@ extern __far BYTE LAB_42360[];
 void FUN_422e8(void)
 
 {
-  ULONG local_8;
+  Player *local_8;
   
-  if (*(LONG *)(CurrentPlayer + 0x40) != 0) {
+  if (CurrentPlayer->turn != (CombatTurn *)0x0) {
     FUN_45e88((UWORD)DAT_758e2,0,0,0,8,(LONG)LAB_42360);
-    local_8 = *(ULONG *)(*(LONG *)(CurrentPlayer + 0x40) + 0xc);
+    local_8 = CurrentPlayer->turn->target;
     DAT_77702 = '@';
     FUN_22176(9,(UBYTE *)&local_8);
     if (DAT_77702 == '@') {
-      FUN_22124(0x40,CurrentPlayer,(UBYTE *)0x0,0);
+      FUN_22124(0x40,CurrentPlayer,(Player *)0x0,0);
     }
   }
   return;

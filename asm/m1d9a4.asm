@@ -145,7 +145,7 @@ _LAB_1dac0:
 	clr.w	-(sp)
 	move.w	#8,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	lea	12(sp),sp
 	bra.w	_LAB_1dc2a
 _LAB_1dae6:
@@ -155,7 +155,7 @@ _LAB_1dae6:
 	clr.w	-(sp)
 	move.w	#$69,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	lea	12(sp),sp
 	bra.w	_LAB_1dc2a
 _LAB_1db06:
@@ -177,7 +177,7 @@ _LAB_1db3c:
 	clr.w	-(sp)
 	move.w	#$69,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	move.l	#$b71b0,68(a2)
 	lea	12(sp),sp
 	bra.w	_LAB_1dc2a

@@ -16,33 +16,34 @@ extern volatile ULONG DAT_77ef6;
 BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
 
 {
-  UBYTE *puVar1;
+  Player *pPVar1;
   LONG lVar2;
   LONG lVar3;
   BYTE cVar5;
+  Player *p1_00;
   WORD sVar4;
   WORD iVar6;
   UWORD uVar7;
   UWORD uVar8;
-  LONG local_8;
+  Player *local_8;
   
   sVar4 = p4;
-  puVar1 = (UBYTE *)FUN_51420(p3);
-  lVar2 = FUN_51c3a(puVar1,sVar4);
+  pPVar1 = (Player *)FUN_51420(p3);
+  lVar2 = FUN_51c3a(pPVar1,sVar4);
   FUN_529c6(p3,p4,p2 - lVar2);
   sVar4 = p4;
   lVar2 = p2;
-  puVar1 = (UBYTE *)FUN_51420(p3);
-  lVar3 = FUN_51b80(puVar1,sVar4);
+  pPVar1 = (Player *)FUN_51420(p3);
+  lVar3 = FUN_51b80(pPVar1,sVar4);
   lVar2 = FUN_560c8(p1,lVar3,lVar2);
   if (lVar2 == p2) {
-    for (iVar6 = 0; ((&DAT_77ee6)[iVar6] != p5 && (iVar6 < DAT_77ee4)); iVar6 = iVar6 + 1) {
+    for (iVar6 = 0; ((&DAT_77ee6)[iVar6] != p5 && (iVar6 < DAT_77ee4)); iVar6++) {
     }
     if (iVar6 < DAT_77ee4) {
       sVar4 = p4;
       lVar2 = p2;
-      puVar1 = (UBYTE *)FUN_51420(p3);
-      lVar3 = FUN_51b80(puVar1,sVar4);
+      pPVar1 = (Player *)FUN_51420(p3);
+      lVar3 = FUN_51b80(pPVar1,sVar4);
       uVar7 = (UWORD)((ULONG)lVar3 >> 0x10);
       uVar8 = (UWORD)lVar3;
       lVar3 = FUN_51420(p3);
@@ -52,20 +53,20 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
       }
       if (lVar2 != p2) {
         lVar3 = FUN_51420(p3);
-        puVar1 = (UBYTE *)(lVar3 + (LONG)(p4 + 1) * 4 + 0x10);
+        pPVar1 = (Player *)(lVar3 + (LONG)(p4 + 1) * 4 + 0x10);
         while( true ) {
-          p4 = p4 + 1;
-          lVar3 = FUN_51420(p3);
-          sVar4 = FUN_51ad4(lVar3);
+          p4++;
+          p1_00 = (Player *)FUN_51420(p3);
+          sVar4 = FUN_51ad4(p1_00);
           if (sVar4 < p4) break;
-          FUN_553a0(puVar1,(UBYTE *)&local_8,4);
-          local_8 = (lVar2 - p2) + local_8;
-          FUN_553a0((UBYTE *)&local_8,puVar1,4);
-          puVar1 = puVar1 + 4;
+          FUN_553a0(pPVar1,(UBYTE *)&local_8,4);
+          local_8 = (Player *)((lVar2 - p2) + (LONG)local_8);
+          FUN_553a0((Player *)&local_8,(UBYTE *)pPVar1,4);
+          pPVar1 = (Player *)&pPVar1->effects;
         }
       }
     }
-    cVar5 = '\x01';
+    cVar5 = 1;
   }
   else {
     cVar5 = '\0';

@@ -12,17 +12,17 @@ extern volatile UWORD DAT_76ae0;
  * FUN_2b0b0   [$2b0b0, original module m2b0b0]
  * called from: FUN_13f6c, FUN_146a4, FUN_16f84, FUN_17372, FUN_185cc, FUN_18a0c, FUN_19596, FUN_1a252 ...
  */
-BYTE FUN_2b0b0(UBYTE *p1)
+BYTE FUN_2b0b0(Player *p1)
 
 {
   BYTE cVar1;
   
-  if ((*(LONG *)(p1 + 0xc) == 0) ||
-     (*(UBYTE *)(DAT_76968 + 0xc + (ULONG)*(UBYTE *)(*(LONG *)(p1 + 0xc) + 0x2e) * 0x10) < 2)) {
+  if ((p1->readied[0] == (Item *)0x0) ||
+     (*(UBYTE *)(DAT_76968 + 0xc + (ULONG)p1->readied[0]->type * 0x10) < 2)) {
     cVar1 = '\0';
   }
   else {
-    cVar1 = '\x01';
+    cVar1 = 1;
   }
   return cVar1;
 }
@@ -31,19 +31,18 @@ BYTE FUN_2b0b0(UBYTE *p1)
  * FUN_2b0e6   [$2b0e6, original module m2b0b0]
  * called from: FUN_13f6c, FUN_146a4, FUN_16f84, FUN_185cc, FUN_1930c, FUN_1a252, FUN_1a40a, FUN_1a518
  */
-BYTE FUN_2b0e6(UBYTE *p1)
+BYTE FUN_2b0e6(Player *p1)
 
 {
   BYTE cVar1;
   
   cVar1 = FUN_2b0b0(p1);
   if ((cVar1 == '\0') ||
-     ((*(UBYTE *)(DAT_76968 + 0xe + (ULONG)*(UBYTE *)(*(LONG *)(p1 + 0xc) + 0x2e) * 0x10) & 0x14)
-      != 0x14)) {
+     ((*(UBYTE *)(DAT_76968 + 0xe + (ULONG)p1->readied[0]->type * 0x10) & 0x14) != 0x14)) {
     cVar1 = '\0';
   }
   else {
-    cVar1 = '\x01';
+    cVar1 = 1;
   }
   return cVar1;
 }
@@ -57,7 +56,7 @@ LONG FUN_2b1aa(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,W
 {
   UBYTE *local_8;
   
-  FUN_3d302((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
+  PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
   FUN_553be(local_8,0x46,0);
   local_8[0x2e] = (UBYTE)p1;
   local_8[0x30] = (UBYTE)p2;

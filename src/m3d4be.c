@@ -37,10 +37,10 @@ BYTE FUN_3d4be(WORD p1)
  * FUN_3d4ca   [$3d4ca, original module m3d4be]
  * called from: FUN_1930c, FUN_1c62c, FUN_20054, FUN_20e64, FUN_21fee, FUN_29b3c, FUN_2a8a8, FUN_2a994 ...
  */
-void FUN_3d4ca(LONG p1,LONG p2,WORD p3)
+void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 
 {
-  FUN_553a0((UBYTE *)p1,(UBYTE *)p2,p3);
+  FUN_553a0(p1,(UBYTE *)p2,p3);
   return;
 }
 
@@ -105,7 +105,7 @@ void FUN_3d516(WORD p1,LONG p2)
 
 /*
  * FUN_3d56a   [$3d56a, original module m3d4be]
- * called from: FUN_3d578
+ * called from: FormatText
  */
 void FUN_3d56a(WORD p1)
 
@@ -154,7 +154,7 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
   UBYTE *p5;
   UBYTE auStack_6 [66];   /* Ghidra: 2 */
   
-  sVar1 = FUN_56a0e(p1,&LAB_3d9f8);
+  sVar1 = FUN_56a0e(p1,&LAB_3d9f8 /* "PIC" */);
   if (sVar1 == 0) {
     sVar1 = 0;
   }
@@ -165,21 +165,21 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
   sVar1 = FUN_56a0e(p1,&DAT_75b16);
   if (((sVar1 == 0) || ((BYTE)p2 != DAT_75b40)) && ((BYTE)p2 != -1)) {
     FUN_381ee();
-    FUN_2cb00(0,0x18,10,0,(LONG)LAB_3d9fc);
+    PrintAt(0,0x18,10,0,(LONG)LAB_3d9fc /* "Loading...Please Wait" */);
     FUN_3da24();
     strcpy((LONG)&DAT_75b16,(LONG)p1);
     DAT_75b40 = (BYTE)p2;
-    FUN_3d0b6((UWORD)DAT_77a73,(LONG)auStack_6);
+    IntToText((UWORD)DAT_77a73,(LONG)auStack_6);
     FUN_2c166(0x32);
     p5 = p4 + 2;
     p4_00 = 0;
     sVar1 = 0;
     p2_00 = p2 & 0xff;
-    p1_00 = (UBYTE *)FUN_3d578((LONG)LAB_3da12,p1,auStack_6);
+    p1_00 = (UBYTE *)FormatText((LONG)LAB_3da12 /* "%s%s" */,p1,auStack_6);
     FUN_2c16e(p1_00,p2_00,sVar1,p4_00,p5);
     cVar2 = FUN_2c418(*(UBYTE **)(p4 + 2));
     *p4 = cVar2;
-    sVar1 = FUN_56a0e(p1,&LAB_3da17);
+    sVar1 = FUN_56a0e(p1,&LAB_3da17 /* "PIC" */);
     if (sVar1 == 0) {
       p4[1] = 0;
     }
@@ -188,9 +188,9 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
       p4[1] = 1;
     }
     DAT_77ab8 = *p4 + -1;
-    sVar1 = FUN_56a0e(p1,&LAB_3da1b);
+    sVar1 = FUN_56a0e(p1,&LAB_3da1b /* "PIC" */);
     if ((sVar1 == 0) || (((BYTE)p2 != ',' && ((BYTE)p2 != -0x77)))) {
-      sVar1 = FUN_56a0e(p1,&LAB_3da1f);
+      sVar1 = FUN_56a0e(p1,&LAB_3da1f /* "PIC" */);
       if ((sVar1 == 0) || ((BYTE)p2 != -0x71)) {
         DAT_77ab7 = 0;
       }

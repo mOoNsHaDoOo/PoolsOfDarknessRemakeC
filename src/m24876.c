@@ -32,8 +32,8 @@ void FUN_248b2(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
   if ((BYTE)p3 == '\0') {
-    FUN_22124(0x2b,p1,p2,0);
-    FUN_22124(0x2c,p1,p2,0);
+    FUN_22124(0x2b,(Player *)p1,(Player *)p2,0);
+    FUN_22124(0x2c,(Player *)p1,(Player *)p2,0);
   }
   return;
 }
@@ -65,17 +65,17 @@ void FUN_248f4(UBYTE *p1,LONG p2,WORD p3)
       case 0x10:
       case 0x12:
       case 0x14:
-        FUN_21e98((LONG)p1,0x23,(UBYTE *)0x0);
+        FUN_21e98((Player *)p1,0x23,(UBYTE *)0x0);
         *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x12) = 1;
         p1[0x185] = 1;
         if ((p1[0x93] & 0x80) == 0) {
           p1[0x93] = 0xb3;
         }
         *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
-        FUN_23ab6((LONG)p1,0x6f,10,0,1,1,0,"runs away");
+        FUN_23ab6((Player *)p1,0x6f,10,0,1,1,0,"runs away");
         break;
       default:
-        FUN_2a510(p1,1,"is confused");
+        FUN_2a510((Player *)p1,1,"is confused");
         FUN_29ca6();
         FUN_24020((LONG)p1);
         break;
@@ -99,17 +99,17 @@ void FUN_248f4(UBYTE *p1,LONG p2,WORD p3)
       case 0x9c:
       case 0x9e:
       case 0xa0:
-        FUN_23ab6((LONG)p1,0x4d,1,(WORD)(BYTE)p1[0x5f],1,1,0,"goes berserk");
-        FUN_22124(0x4d,p1,(UBYTE *)0x0,0);
+        FUN_23ab6((Player *)p1,0x4d,1,(WORD)(BYTE)p1[0x5f],1,1,0,"goes berserk");
+        FUN_22124(0x4d,(Player *)p1,(Player *)0x0,0);
         break;
       case 0xa2:
-        FUN_2a510(p1,1,"is enraged");
+        FUN_2a510((Player *)p1,1,"is enraged");
         FUN_29ca6();
       }
     }
-    cVar2 = FUN_22e88(p1,4,-2);
+    cVar2 = FUN_22e88((Player *)p1,4,-2);
     if (cVar2 != '\0') {
-      FUN_21e98((LONG)p1,0x23,(UBYTE *)0x0);
+      FUN_21e98((Player *)p1,0x23,(UBYTE *)0x0);
     }
   }
   return;

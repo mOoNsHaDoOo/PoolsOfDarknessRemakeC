@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_75b10;
 
 /*
@@ -21,12 +21,12 @@ BYTE FUN_412e0(void)
   FUN_2315a(DAT_757f2,0x22);
   cVar1 = FUN_2315a(DAT_757f2,0x2b);
   if (cVar1 != '\0') {
-    FUN_21e98((LONG)DAT_757f2,0x2c,(UBYTE *)0x0);
-    FUN_21e98((LONG)DAT_757f2,0x1f,(UBYTE *)0x0);
+    FUN_21e98(DAT_757f2,0x2c,(UBYTE *)0x0);
+    FUN_21e98(DAT_757f2,0x1f,(UBYTE *)0x0);
     FUN_233ac(DAT_757f2,0);
   }
   DAT_75b10 = 0;
-  return '\x01';
+  return 1;
 }
 
 /*
@@ -36,7 +36,7 @@ BYTE FUN_412e0(void)
 void FUN_4134a(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   BYTE cVar2;
   UWORD uVar1;
   UBYTE bVar3;
@@ -57,11 +57,11 @@ void FUN_4134a(void)
     FUN_233ac(p1,2);
   }
   uVar1 = FUN_22f4e(1,4);
-  if ((UWORD)(UBYTE)p1[0x81] < (uVar1 & 0xff) + (UWORD)(UBYTE)p1[0x191]) {
+  if ((UWORD)p1->hp_max < (uVar1 & 0xff) + (UWORD)p1->hp) {
     bVar3 = 0;
   }
   else {
-    bVar3 = (p1[0x81] - p1[0x191]) - (BYTE)uVar1;
+    bVar3 = (p1->hp_max - p1->hp) - (BYTE)uVar1;
   }
   cVar2 = FUN_23b9e(p1,(UWORD)bVar3,0);
   if (cVar2 != '\0') {

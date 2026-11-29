@@ -71,10 +71,10 @@
 	xref	_FUN_29122
 	xref	_FUN_292ca
 	xref	_FUN_29312
-	xref	_FUN_29400
-	xref	_FUN_296cc
-	xref	_FUN_296e6
-	xref	_FUN_296fc
+	xref	_RecalcStats
+	xref	_ByteToText
+	xref	_WordToText
+	xref	_LongToText
 	xref	_FUN_297a2
 	xref	_FUN_29988
 	xref	_FUN_29a4c
@@ -155,13 +155,13 @@ _ALV_701da:
 _ALV_701e0:
 	jmp	_FUN_29312
 _ALV_701e6:
-	jmp	_FUN_29400
+	jmp	_RecalcStats
 _ALV_701ec:
-	jmp	_FUN_296cc
+	jmp	_ByteToText
 _ALV_701f2:
-	jmp	_FUN_296e6
+	jmp	_WordToText
 _ALV_701f8:
-	jmp	_FUN_296fc
+	jmp	_LongToText
 _ALV_701fe:
 	jmp	_FUN_297a2
 _ALV_70204:

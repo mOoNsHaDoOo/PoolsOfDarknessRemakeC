@@ -246,7 +246,7 @@ _LAB_133aa:
 	move.w	#$f,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#1,d2
 	moveq	#1,d6
 	jsr	_ALV_70396(a4)                     ; far call -> _FUN_2d508

@@ -13,7 +13,7 @@
 #define SPELLBOOK_SIZE   0x8d   /* entries in Player.spellbook */
 #define SPELL_SELECTED   0x80   /* high bit: selected for memorizing/scribing */
 #define SPELL_ID_MASK    0x7f
-#define ITEM_CONTAINER   'I'    /* Item.unk_2e: holds other spell items */
+#define ITEM_CONTAINER   'I'    /* Item.type: holds other spell items */
 
 /* level of the spell whose id is in the low 7 bits of entry */
 #define SPELL_LEVEL(entry)  (SpellTable[(entry) & SPELL_ID_MASK].spell_level)
@@ -34,7 +34,7 @@ WORD PlayerMemorizeMinutes(struct Player *pl)
     struct Item *it, *holder;
 
     for (i = 0; i <= SPELLBOOK_SIZE - 1; i++) {
-        if ((pl->spellbook[i] & SPELL_SELECTED) && pl->can_memorize) {
+        if ((pl->spellbook[i] & SPELL_SELECTED) && pl->active) {
             lvl = SPELL_LEVEL(pl->spellbook[i]);
             if (lvl > book_max)
                 book_max = lvl;
@@ -46,7 +46,7 @@ WORD PlayerMemorizeMinutes(struct Player *pl)
         if (!ItemHoldsSpells(it))
             continue;
         /* a container ('I') is scanned through its chain of contents */
-        holder = (it->unk_2e == ITEM_CONTAINER) ? it->contents : it;
+        holder = (it->type == ITEM_CONTAINER) ? it->contents : it;
         do {
             for (i = 1; i <= 3; i++) {
                 if (holder->spell_slot[i] & SPELL_SELECTED) {
@@ -57,7 +57,7 @@ WORD PlayerMemorizeMinutes(struct Player *pl)
                 }
             }
             holder = holder->contents;
-        } while (it->unk_2e == ITEM_CONTAINER && holder != NULL);
+        } while (it->type == ITEM_CONTAINER && holder != NULL);
     }
 
     flag = 0;
@@ -104,5 +104,5 @@ BYTE ItemHoldsSpells(struct Item *it)
 {
     if (it == NULL)
         return 0;
-    return (BYTE)(it->unk_2e == 0x27 || it->unk_2e == 0x28 || it->unk_2e == ITEM_CONTAINER);
+    return (BYTE)(it->type == 0x27 || it->type == 0x28 || it->type == ITEM_CONTAINER);
 }

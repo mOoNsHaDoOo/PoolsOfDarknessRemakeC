@@ -14,6 +14,7 @@
 	xdef	_ALV_70732
 	xdef	_ALV_70738
 	xdef	_ALV_7073e
+	xdef	_ALV_70744
 	xdef	_ALV_7074a
 	xdef	_ALV_70750
 	xdef	_ALV_70756
@@ -81,7 +82,7 @@
 	xref	_FUN_4c7b6
 	xref	_FUN_4ca76
 	xref	_FUN_4ceea
-	xref	_FUN_4cf8a
+	xref	_DualClassLevel
 	xref	_FUN_4cfd6
 	xref	_FUN_4cff8
 	xref	_FUN_4d01e
@@ -179,7 +180,7 @@ _ALV_707ce:
 _ALV_707d4:
 	jmp	_FUN_4ceea
 _ALV_707da:
-	jmp	_FUN_4cf8a
+	jmp	_DualClassLevel
 _ALV_707e0:
 	jmp	_FUN_4cfd6
 _ALV_707e6:

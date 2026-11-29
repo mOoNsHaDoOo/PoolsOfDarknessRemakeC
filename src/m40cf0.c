@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern __far BYTE LAB_40d74[];
 
@@ -16,24 +16,24 @@ extern __far BYTE LAB_40d74[];
 void FUN_40cf0(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   p1 = DAT_757f2;
-  if (DAT_757f2[0x5e] == '\x01') {
-    DAT_757f2 = (UBYTE *)0x0;
+  if (DAT_757f2->status == 1) {
+    DAT_757f2 = (Player *)0x0;
   }
   else {
     cVar1 = FUN_2a6c6(DAT_757f2,0x37,auStack_8);
     if (cVar1 != '\0') {
-      if (p1[0x191] == '\0') {
-        p1[0x191] = 1;
+      if (p1->hp == 0) {
+        p1->hp = 1;
       }
-      p1[0x5e] = 0;
-      p1[0x184] = 1;
-      FUN_45e88((UWORD)DAT_758e2,0xff,1,0,0,(LONG)LAB_40d74);
-      FUN_22fac(p1,0xf,10,0xff,1);
+      p1->status = 0;
+      p1->active = 1;
+      FUN_45e88((UWORD)DAT_758e2,0xff,1,0,0,(LONG)LAB_40d74 /* "is affected" */);
+      AddEffect(p1,0xf,10,0xff,1);
     }
   }
   return;

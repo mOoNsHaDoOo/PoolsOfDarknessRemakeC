@@ -17,7 +17,7 @@ extern __far BYTE LAB_1418e[];
  * FUN_13f6c   [$13f6c, original module m13f6c]
  * called from: FUN_13b8e
  */
-void FUN_13f6c(UBYTE *p1,UBYTE *p2)
+void FUN_13f6c(Player *p1,UBYTE *p2)
 
 {
   WORD iVar1;
@@ -31,17 +31,16 @@ void FUN_13f6c(UBYTE *p1,UBYTE *p2)
   
   local_5 = 0;
   FUN_37ed4(1,&local_5);
-  if (p1[199] != '\0') {
+  if (p1->unk_0c7 != 0) {
     FUN_37ed4(2,&local_5);
   }
   bVar3 = false;
   for (uVar7 = 0; (UBYTE)uVar7 < 0x8d; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
-    if ((p1[(LONG)(WORD)uVar7 + 0xcc] & 0x7f) != 0) {
+    if ((p1->spellbook[(WORD)uVar7] & 0x7f) != 0) {
       bVar3 = true;
     }
   }
-  if (((bVar3) && (*(BYTE *)(*(LONG *)(p1 + 0x40) + 1) != '\0')) &&
-     (*(BYTE *)(DAT_757ac + 2) == '\0')) {
+  if (((bVar3) && (p1->turn->unk_001 != 0)) && (*(BYTE *)(DAT_757ac + 2) == '\0')) {
     FUN_37ed4(3,&local_5);
   }
   cVar4 = FUN_4d01e(p1,0);
@@ -51,7 +50,7 @@ void FUN_13f6c(UBYTE *p1,UBYTE *p2)
   }
   else {
 L_1400e:
-    if (*(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x13) < DAT_75e27) {
+    if (p1->turn->unk_013 < DAT_75e27) {
       FUN_37ed4(4,&local_5);
     }
   }
@@ -73,11 +72,11 @@ L_14050:
   }
   DAT_75e29 = '\0';
   do {
-    cVar4 = FUN_495b8((LONG)p1);
+    cVar4 = FUN_495b8(p1);
     iVar1 = *(WORD *)(DAT_75e2a + 4);
-    cVar6 = FUN_4958c((LONG)p1);
+    cVar6 = FUN_4958c(p1);
     iVar2 = *(WORD *)(DAT_75e2a + 2);
-    if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 8) == '\0') {
+    if (p1->turn->unk_008 == 0) {
       FUN_3909a(0xb);
     }
     else {
@@ -87,19 +86,19 @@ L_14050:
                       cVar4 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);
     *p2 = cVar4;
     if (DAT_757c6 != '\0') {
-      if ((((*p2 == '\x01') || (*p2 == '\x11')) ||
-          ((*p2 == '\r' || ((*p2 == '\x18' || (*p2 == '\x12')))))) ||
+      if ((((*p2 == 1) || (*p2 == 0x11)) ||
+          ((*p2 == '\r' || ((*p2 == 0x18 || (*p2 == 0x12)))))) ||
          ((*p2 == -0x78 ||
           (((((*p2 == -0x7c || (*p2 == -0x7a)) || (*p2 == -0x7e)) ||
             ((*p2 == -0x7d || (*p2 == -0x7f)))) || ((*p2 == -0x79 || (*p2 == -0x7b)))))))) {
-        DAT_75e29 = '\x01';
+        DAT_75e29 = 1;
       }
       else {
         *p2 = 0xff;
       }
     }
     if ((UBYTE)*p2 < 0xd) {
-      DAT_75e29 = '\x01';
+      DAT_75e29 = 1;
     }
   } while (DAT_75e29 == '\0');
   FUN_38276();

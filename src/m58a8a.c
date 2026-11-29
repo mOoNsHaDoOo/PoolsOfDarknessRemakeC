@@ -29,8 +29,8 @@ WORD FUN_58c28(void)
   while ((iVar2 < DAT_7572c &&
          (iVar1 = (*(CODE *)*puVar3)((WORD)((ULONG)puVar3 >> 0x10),(WORD)puVar3,2,(*(UWORD *)((UBYTE *)frame_ + 2)),(*(UWORD *)((UBYTE *)frame_ + 0))),
          iVar1 == 0))) {
-    iVar2 = iVar2 + 1;
-    puVar3 = puVar3 + 8;
+    iVar2++;
+    puVar3 += 8;
   }
   if (iVar2 < DAT_7572c) {
     if (*(WORD *)(puVar3 + 5) == 0) {

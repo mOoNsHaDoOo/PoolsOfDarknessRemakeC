@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_2c5e8
-	xdef	_FUN_2cb00
+	xdef	_PrintAt
 	xdef	_FUN_2cd42
 	xdef	_FUN_2cdbc
 	xref	_FUN_2c418
@@ -222,11 +222,11 @@ _LAB_2c6e8:
 ; _FUN_2cae0 [$2cae0-$2cb00] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2cb00   [$2cb00]
+; _PrintAt   [$2cb00]
 ; called from: $7036e, _FUN_105ac, _FUN_115b0, _FUN_12566, _FUN_12bca, _FUN_12dec, _FUN_132b2, _FUN_16506 ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
-_FUN_2cb00:
+_PrintAt:
 	link.w	a5,#$ffc8
 	movem.l	d2-d5,-(sp)
 	move.b	9(a5),d2

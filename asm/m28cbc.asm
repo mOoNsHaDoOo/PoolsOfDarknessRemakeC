@@ -68,7 +68,7 @@ _LAB_28e66:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	_LAB_28fcb(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
@@ -76,7 +76,7 @@ _LAB_28e66:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$21,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	addq.b	#2,d2
 	movea.l	_PartyList(a4),a2
 	lea	24(sp),sp
@@ -109,7 +109,7 @@ _LAB_28eba:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 	bra.w	_LAB_28f22
 _LAB_28f0a:

@@ -17,18 +17,18 @@ void FUN_43264(void)
 {
   BYTE cVar1;
   
-  if (DAT_76c52 == '\x01') {
+  if (DAT_76c52 == 1) {
     cVar1 = -4;
   }
-  else if (DAT_76c52 == '\x02') {
+  else if (DAT_76c52 == 2) {
     cVar1 = -2;
   }
-  else if (DAT_76c52 == '\x03') {
+  else if (DAT_76c52 == 3) {
     cVar1 = -1;
   }
   else {
     cVar1 = '\0';
   }
-  FUN_46a3e((WORD)cVar1,(LONG)LAB_432a4);
+  FUN_46a3e((WORD)cVar1,(LONG)LAB_432a4 /* "is held" */);
   return;
 }

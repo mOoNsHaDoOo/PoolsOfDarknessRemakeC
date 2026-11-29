@@ -48,7 +48,7 @@ WORD FUN_59c72(WORD p1,UBYTE *p2,UBYTE *p3)
       }
       *(UWORD *)p2 = DAT_75796;
       *(UWORD *)p3 = DAT_75798;
-      DAT_75783 = '\x01';
+      DAT_75783 = 1;
       DAT_75785 = 1;
       sVar1 = 2;
     }
@@ -61,7 +61,7 @@ WORD FUN_59c72(WORD p1,UBYTE *p2,UBYTE *p3)
     }
     *(UWORD *)p2 = DAT_7579a;
     *(UWORD *)p3 = DAT_7579c;
-    DAT_75784 = '\x01';
+    DAT_75784 = 1;
     DAT_75785 = 0;
     sVar1 = 1;
   }
@@ -78,7 +78,7 @@ BYTE FUN_59da0(void)
   BYTE cVar1;
   
   if ((DAT_75784 == '\0') || (DAT_75783 == '\0')) {
-    cVar1 = '\x01';
+    cVar1 = 1;
   }
   else {
     cVar1 = '\0';

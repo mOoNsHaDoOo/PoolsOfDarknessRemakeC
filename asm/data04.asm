@@ -48,7 +48,7 @@
 	xref	_FUN_3d508
 	xref	_FUN_3d516
 	xref	_FUN_3d524
-	xref	_FUN_3d578
+	xref	_FormatText
 	xref	_FUN_3d5a4
 	xref	_FUN_3d650
 	xref	_FUN_3d6fc
@@ -119,7 +119,7 @@ _ALV_705c4:
 _ALV_705ca:
 	jmp	_FUN_3d524
 _ALV_705d0:
-	jmp	_FUN_3d578
+	jmp	_FormatText
 _ALV_705d6:
 	jmp	_FUN_3d5a4
 _ALV_705dc:

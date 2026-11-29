@@ -20,10 +20,10 @@ void FUN_51968(LONG p1,LONG p2)
   if (DAT_77ee4 < 3) {
     (&DAT_77ee6)[DAT_77ee4] = p1;
     (&DAT_77ef6)[DAT_77ee4] = p2;
-    DAT_77ee4 = DAT_77ee4 + 1;
+    DAT_77ee4++;
   }
   else {
-    FUN_4e5b8((LONG)LAB_519a6);
+    FUN_4e5b8((LONG)LAB_519a6 /* "Too many library signatures" */);
   }
   return;
 }

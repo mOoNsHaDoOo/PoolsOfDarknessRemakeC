@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_3335c
-	xref	_FUN_309c4
+	xref	_ShowCharacterSheet
 	xref	_FUN_30f1c
 	xref	_ALV_701f2
 	xref	_ALV_70288
@@ -55,7 +55,7 @@ _LAB_33364:
 	moveq	#1,d7
 	bra.w	_LAB_3360a
 _LAB_33392:
-	jsr	_FUN_309c4
+	jsr	_ShowCharacterSheet
 _LAB_33396:
 	jsr	_FUN_30f1c
 	move.l	-4(a5),_DAT_77a6e(a4)
@@ -79,7 +79,7 @@ _LAB_333b6:
 	move.l	_DAT_757c2(a4),-(sp)
 	move.w	#$2e,-(sp)
 	pea	-10(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	movea.l	-10(a5),a0
 	clr.l	42(a0)
 	lea	10(sp),sp
@@ -89,7 +89,7 @@ _LAB_333f2:
 	move.l	_DAT_757c2(a4),-(sp)
 	move.w	#$2e,-(sp)
 	pea	-10(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	movea.l	-10(a5),a0
 	move.l	-14(a5),42(a0)
 	lea	10(sp),sp
@@ -100,7 +100,7 @@ _LAB_33416:
 	add.l	d0,d0
 	movea.l	_CurrentPlayer(a4),a0
 	move.w	76(a0,d0.l),-(sp)
-	jsr	_ALV_701f2(a4)                     ; far call -> _FUN_296e6
+	jsr	_ALV_701f2(a4)                     ; far call -> _WordToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-46(a5)
@@ -131,7 +131,7 @@ _LAB_33416:
 _LAB_33478:
 	pea	-70(a5)
 	pea	_LAB_33619(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-70(a5)
@@ -151,7 +151,7 @@ _LAB_33494:
 	lea	_DAT_73252(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	pea	_LAB_3361d(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	20(sp),sp
 	move.l	d0,-(sp)
 	move.l	-10(a5),-(sp)
@@ -209,7 +209,7 @@ _LAB_33550:
 	pea	-111(a5)
 	move.l	_DAT_732ba(a4),-(sp)
 	pea	_LAB_33625(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	pea	-111(a5)

@@ -108,7 +108,7 @@ _LAB_446d2:
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _FUN_3d3fc
+	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
 	lea	10(sp),sp
 _LAB_446e8:
 	bra.w	_LAB_4473e
@@ -175,14 +175,14 @@ _FUN_44742:
 	lea	_DAT_7250a(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	pea	_LAB_44822(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$17,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	24(sp),sp
 	bra.w	_LAB_4480e
 _LAB_4479c:
@@ -206,7 +206,7 @@ _LAB_4479c:
 	addq.w	#4,sp
 	addq.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
@@ -216,7 +216,7 @@ _LAB_4479c:
 	move.w	#$a,-(sp)
 	move.w	#$14,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	jsr	_ALV_70396(a4)                     ; far call -> _FUN_2d508
 	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
 	lea	42(sp),sp

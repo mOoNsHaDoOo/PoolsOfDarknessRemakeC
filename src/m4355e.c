@@ -15,6 +15,6 @@ extern __far BYTE LAB_4357c[];
 void FUN_4355e(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_4357c);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_4357c /* "is protected" */);
   return;
 }

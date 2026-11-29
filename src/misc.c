@@ -31,21 +31,21 @@ void FUN_34a28(WORD p1)
 void FUN_51fa4(WORD p1,WORD p2,UBYTE *p3)
 
 {
-  UBYTE *puVar1;
+  Player *pPVar1;
   LONG lVar2;
   UBYTE *p4;
   UWORD p3_00;
   
-  puVar1 = (UBYTE *)FUN_51420(p1);
-  lVar2 = FUN_51c3a(puVar1,p2);
+  pPVar1 = (Player *)FUN_51420(p1);
+  lVar2 = FUN_51c3a(pPVar1,p2);
   p3_00 = (UWORD)lVar2;
-  puVar1 = (UBYTE *)FUN_51b80(puVar1,p2);
-  FUN_553a0(puVar1,p3,p3_00);
+  pPVar1 = (Player *)FUN_51b80(pPVar1,p2);
+  FUN_553a0(pPVar1,p3,p3_00);
   if (((WORD)(BYTE)*p3 & 0x80U) != 0) {
     p3_00 = (UWORD)(UBYTE)p3[1] | ((WORD)(BYTE)*p3 & 0x7fU) << 8;
     FUN_521e6();
     p4 = (UBYTE *)FUN_4fe22();
-    FUN_552e2(puVar1 + 2,p3,p3_00,p4);
+    FUN_552e2((Player *)((LONG)&pPVar1->next + 2),p3,p3_00,p4);
   }
   p3[(WORD)p3_00] = 0;
   return;

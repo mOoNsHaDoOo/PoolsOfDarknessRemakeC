@@ -5,38 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
 extern volatile BYTE DAT_75b42;
-extern volatile BYTE DAT_76952;
 extern volatile WORD DAT_76ad0;
 extern volatile UBYTE DAT_76ad2;
 extern volatile BYTE DAT_77902;
-
-/*
- * FUN_24e2e   [$24e2e, original module m24da8_1]
- * called from: FUN_26a40
- */
-void FUN_24e2e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
-
-{
-  if (((BYTE)p5 == '\0') && ((*(UBYTE *)(CurrentPlayer + 0xc5) & 4) != 0)) {
-    DAT_76952 = DAT_76952 + -4;
-  }
-  return;
-}
-
-/*
- * FUN_24e4c   [$24e4c, original module m24da8_1]
- * called from: FUN_26a40
- */
-void FUN_24e4c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
-
-{
-  if (((BYTE)p5 == '\0') && ((*(UBYTE *)(CurrentPlayer + 0xc5) & 0x20) != 0)) {
-    DAT_76952 = DAT_76952 + -4;
-  }
-  return;
-}
 
 /*
  * FUN_24f04   [$24f04, original module m24da8_1]
@@ -52,7 +24,7 @@ void FUN_24f04(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
       }
     }
     else {
-      DAT_77902 = DAT_77902 + '\x02';
+      DAT_77902 += 2;
     }
   }
   return;

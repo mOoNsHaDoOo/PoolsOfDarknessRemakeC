@@ -13,10 +13,11 @@ extern __far BYTE LAB_50c04[];
 void FUN_50b16(WORD p1,WORD p2)
 
 {
-  UBYTE *puVar1;
-  BYTE cVar3;
-  WORD sVar2;
-  WORD iVar4;
+  UBYTE *p1_00;
+  Player *p1_01;
+  BYTE cVar2;
+  WORD sVar1;
+  WORD iVar3;
   UBYTE *p3;
   UBYTE auStack_34c [832];   /* Ghidra: 768 */
   UBYTE auStack_4c [128];   /* Ghidra: 64 */
@@ -27,38 +28,39 @@ void FUN_50b16(WORD p1,WORD p2)
   UBYTE local_5;
   
   p3 = &uStack_c;
-  sVar2 = p2;
-  puVar1 = (UBYTE *)FUN_51420(p1);
-  puVar1 = (UBYTE *)FUN_4fe28(puVar1,sVar2,(LONG)p3);
-  if (puVar1 != (UBYTE *)0x0) {
+  sVar1 = p2;
+  p1_00 = (UBYTE *)FUN_51420(p1);
+  p1_01 = (Player *)FUN_4fe28(p1_00,sVar1,(LONG)p3);
+  if (p1_01 != (Player *)0x0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
-        cVar3 = FUN_53f30();
-        if (cVar3 == '\0') {
-          sVar2 = FUN_53f1e();
-          if (sVar2 == 0) {
-            iVar4 = 0x100;
+        cVar2 = FUN_53f30();
+        if (cVar2 == '\0') {
+          sVar1 = FUN_53f1e();
+          if (sVar1 == 0) {
+            iVar3 = 0x100;
           }
           else {
-            iVar4 = 0x10;
+            iVar3 = 0x10;
           }
         }
         else {
-          iVar4 = 0x100;
+          iVar3 = 0x100;
         }
       }
       else {
-        iVar4 = local_8;
+        iVar3 = local_8;
       }
       if ((local_b & 2) == 0) {
         local_6 = 0;
       }
-      FUN_553a0(puVar1,auStack_34c,iVar4 * 3);
-      FUN_553a0(puVar1 + iVar4 * 3,auStack_4c,(UWORD)local_6 << 2);
+      FUN_553a0(p1_01,auStack_34c,iVar3 * 3);
+      FUN_553a0((Player *)((LONG)p1_01->readied + (LONG)(iVar3 * 3) + -0xc),auStack_4c,
+                (UWORD)local_6 << 2);
       FUN_53f10();
     }
     else {
-      FUN_4e5b8((LONG)LAB_50c04,p1,p2);
+      FUN_4e5b8((LONG)LAB_50c04 /* "Invalid TPalette call %d %d" */,p1,p2);
     }
   }
   return;

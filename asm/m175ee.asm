@@ -6,9 +6,9 @@
 
 	xdef	_FUN_17710
 	xdef	_FUN_17ba6
-	xdef	_FUN_17c04
 	xdef	_FUN_17fdc
 	xref	_FUN_175ee
+	xref	_FUN_17c04
 	xref	_FUN_17cc8
 	xref	_FUN_17d34
 	xref	_FUN_17d36
@@ -33,7 +33,6 @@
 	xref	_ALV_705d0
 	xref	_ALV_70756
 	xref	_ALV_70be8
-	xref	_SpellTable
 	xref	_DAT_76968
 	xref	_DAT_769a8
 	xref	_DAT_769a9
@@ -379,7 +378,7 @@ _LAB_17a84:
 	addq.w	#4,sp
 _LAB_17a9a:
 	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	tst.l	16(a2)
 	addq.w	#4,sp
 	beq.w	_LAB_17ace
@@ -404,7 +403,7 @@ _LAB_17ada:
 	move.b	#1,-16(a5)
 _LAB_17ae0:
 	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	move.l	a2,-(sp)
 	jsr	_FUN_18a0c
 	move.b	#1,-15(a5)
@@ -452,7 +451,7 @@ _LAB_17b4c:
 	addq.w	#4,sp
 _LAB_17b6a:
 	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	tst.l	-8(a5)
 	addq.w	#4,sp
 	beq.w	_LAB_17b82
@@ -463,7 +462,7 @@ _LAB_17b82:
 	move.b	#1,-16(a5)
 _LAB_17b88:
 	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	tst.b	-16(a5)
 	addq.w	#4,sp
 	beq.w	_LAB_17b9e
@@ -518,94 +517,7 @@ _LAB_17bfa:
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_17c04   [$17c04]
-; called from: _FUN_17cc8
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_FUN_17c04:
-	movem.l	d2-d6/a2,-(sp)
-	movea.l	28(sp),a2
-	moveq	#0,d6
-	bra.w	_LAB_17cba
-_LAB_17c12:
-	moveq	#0,d0
-	move.b	d6,d0
-	movea.l	32(sp),a0
-	adda.w	#$cc,a0
-	move.b	0(a0,d0.w),d3
-	tst.b	d3
-	bls.w	_LAB_17cb8
-	cmpi.b	#$80,d3
-	bcc.w	_LAB_17cb8
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	tst.b	11(a0,d0.l)
-	beq.w	_LAB_17cb8
-	moveq	#0,d5
-	moveq	#0,d2
-_LAB_17c44:
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	tst.w	0(a2,d0.l)
-	bne.w	_LAB_17c62
-	moveq	#0,d0
-	move.b	d3,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	add.l	d1,d1
-	move.w	d0,0(a2,d1.l)
-	moveq	#1,d5
-	bra.w	_LAB_17cb4
-_LAB_17c62:
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	move.w	0(a2,d0.l),d0
-	ext.l	d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	moveq	#0,d1
-	move.b	d3,d1
-	asl.l	#4,d1
-	lea	_SpellTable(a4),a1
-	move.b	13(a0,d0.l),d0
-	cmp.b	13(a1,d1.l),d0
-	bls.w	_LAB_17c8c
-	addq.b	#1,d2
-	bra.w	_LAB_17cb4
-_LAB_17c8c:
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	move.b	1(a2,d0.l),d4
-	moveq	#0,d0
-	move.b	d3,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	add.l	d1,d1
-	move.w	d0,0(a2,d1.l)
-	move.b	d4,d3
-	addq.b	#1,d2
-	tst.b	d3
-	beq.w	_LAB_17cb2
-	cmpi.b	#$8c,d2
-	bls.w	_LAB_17c8c
-_LAB_17cb2:
-	moveq	#1,d5
-_LAB_17cb4:
-	tst.b	d5
-	beq.w	_LAB_17c44
-_LAB_17cb8:
-	addq.b	#1,d6
-_LAB_17cba:
-	cmpi.b	#$8c,d6
-	bls.w	_LAB_17c12
-	movem.l	(sp)+,d2-d6/a2
-	rts
+; _FUN_17c04 [$17c04-$17cc8] is implemented in C (src/)
 
 ; _FUN_17cc8 [$17cc8-$17d34] is implemented in C (src/)
 
@@ -694,12 +606,12 @@ _LAB_18084:
 	bra.w	_LAB_1811e
 _LAB_180a2:
 	move.w	d5,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
 	pea	_LAB_182c7(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
@@ -709,7 +621,7 @@ _LAB_180a2:
 	bne.w	_LAB_180ea
 	pea	-82(a5)
 	pea	_LAB_182d8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
@@ -719,7 +631,7 @@ _LAB_180a2:
 _LAB_180ea:
 	pea	-82(a5)
 	pea	_LAB_182e2(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
@@ -728,7 +640,7 @@ _LAB_180ea:
 _LAB_18104:
 	pea	-82(a5)
 	pea	_LAB_182ed(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
@@ -743,7 +655,7 @@ _LAB_1811e:
 _LAB_1812a:
 	pea	-82(a5)
 	pea	_LAB_182f9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-82(a5)
@@ -824,7 +736,7 @@ _LAB_181ce:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 	bra.w	_LAB_1824e
 _LAB_18220:

@@ -8,7 +8,7 @@
 extern volatile UBYTE DAT_747a0;
 extern volatile BYTE DAT_74ff6;
 extern volatile BYTE DAT_74ff7;
-extern UBYTE * volatile DAT_74ff8;
+extern Player * volatile DAT_74ff8;
 
 /*
  * FUN_3faf0   [$3faf0, original module m3faf0]

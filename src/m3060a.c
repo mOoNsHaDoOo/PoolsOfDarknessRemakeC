@@ -51,7 +51,7 @@ void FUN_3062a(void)
 void FUN_30680(void)
 
 {
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   return;
 }
 
@@ -126,7 +126,7 @@ void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
   
   (*(UBYTE * *)((UBYTE *)frame_ + 0)) = (UBYTE *)0x0;
   strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),p1);
-  FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_308c4);
+  FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_308c4 /* "1" */);
   if ((BYTE)p4 == '\0') {
     p4_00 = 0;
   }
@@ -153,13 +153,13 @@ void FUN_308c6(void)
   FUN_2c166(0x31);
   p2 = 2;
   do {
-    FUN_3084e((LONG)LAB_30912,p2,1,1);
+    FUN_3084e((LONG)LAB_30912 /* "title" */,p2,1,1);
     cVar1 = FUN_307cc(10);
-    if (cVar1 == '\x1b') {
+    if (cVar1 == 0x1b) {
       FUN_59c0e();
       return;
     }
-    p2 = p2 + 1;
+    p2++;
   } while (p2 < 6);
   FUN_59c0e();
   return;

@@ -47,8 +47,8 @@ void FUN_3fc3e(void)
   DAT_74ff7 = 0;
   lVar1 = FUN_5bb32();
   if (lVar1 == 0) {
-    FUN_4fb90(0,1,(LONG)LAB_3fc90,0x33);
-    cVar2 = FUN_4f84c(0x31,(LONG)LAB_3fc94,0,FUN_3fc0e);
+    FUN_4fb90(0,1,(LONG)LAB_3fc90 /* "Pod" */,0x33);
+    cVar2 = FUN_4f84c(0x31,(LONG)LAB_3fc94 /* "pod.mx" */,0,FUN_3fc0e);
     if (cVar2 == '\0') {
       FUN_5bc58();
     }

@@ -5,9 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
+extern volatile UBYTE DAT_721a8;
 extern volatile LONG DAT_76c40;
 extern __far BYTE LAB_3b616[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_3b3b8   [$3b3b8, original module m3b3b8]
@@ -24,11 +26,11 @@ void FUN_3b3b8(WORD p1,WORD p2)
       break;
     case 0xc:
       if ((BYTE)p1 == '\0') {
-        FUN_2cb00(1,1,10,0,(LONG)(CurrentPlayer + 0x60));
+        PrintAt(1,1,10,0,(LONG)CurrentPlayer->name);
       }
       else {
         FUN_2d0e4(1,1,0,0x10);
-        FUN_2cb00(1,1,0xf,0,(LONG)(CurrentPlayer + 0x60));
+        PrintAt(1,1,0xf,0,(LONG)CurrentPlayer->name);
       }
       break;
     case 0xe:
@@ -39,23 +41,44 @@ void FUN_3b3b8(WORD p1,WORD p2)
 }
 
 /*
+ * FUN_3b484   [$3b484, original module m3b3b8]
+ * called from: FUN_3a02c
+ */
+void FUN_3b484(void)
+
+{
+  WORD iVar1;
+  ULONG uVar2;
+  
+  for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
+    if (SpellTable[uVar2].spell_class == 2) {
+      iVar1 = (WORD)uVar2;
+      CurrentPlayer->spellbook[(LONG)(WORD)((ULONG)(LONG)iVar1 / 8) + 0x8d] =
+           ~(&DAT_721a8)[(WORD)((ULONG)(LONG)iVar1 % 8)] &
+           CurrentPlayer->spellbook[(LONG)(WORD)((ULONG)(LONG)iVar1 / 8) + 0x8d];
+    }
+  }
+  return;
+}
+
+/*
  * FUN_3b4f8   [$3b4f8, original module m3b3b8]
  * called from: FUN_32d7a, FUN_3b598, FUN_3b94e, FUN_3bd34, FUN_3c114
  */
-BYTE FUN_3b4f8(UBYTE *p1,LONG p2,UBYTE *p3)
+BYTE FUN_3b4f8(Player *p1,LONG p2,UBYTE *p3)
 
 {
   UWORD uVar1;
   BYTE cVar2;
   
-  uVar1 = FUN_3b548((LONG)p1);
-  if ((LONG)(ULONG)uVar1 < (LONG)(p2 + (ULONG)*(UWORD *)(p1 + 0x56))) {
-    cVar2 = '\x01';
-    if (uVar1 < *(UWORD *)(p1 + 0x56)) {
+  uVar1 = FUN_3b548(p1);
+  if ((LONG)(ULONG)uVar1 < (LONG)(p2 + (ULONG)p1->encumbrance)) {
+    cVar2 = 1;
+    if (uVar1 < p1->encumbrance) {
       *(ULONG *)p3 = 0;
     }
     else {
-      *(ULONG *)p3 = (ULONG)(uVar1 - *(WORD *)(p1 + 0x56));
+      *(ULONG *)p3 = (ULONG)(uVar1 - p1->encumbrance);
     }
   }
   else {
@@ -69,7 +92,7 @@ BYTE FUN_3b4f8(UBYTE *p1,LONG p2,UBYTE *p3)
  * FUN_3b548   [$3b548, original module m3b3b8]
  * called from: FUN_3b4f8, FUN_3b7fc, FUN_3b94e
  */
-WORD FUN_3b548(LONG p1)
+WORD FUN_3b548(Player *p1)
 
 {
   WORD sVar1;
@@ -82,10 +105,10 @@ WORD FUN_3b548(LONG p1)
  * FUN_3b564   [$3b564, original module m3b3b8]
  * called from: FUN_3b7fc, FUN_3b8a4, FUN_3bcbe
  */
-void FUN_3b564(UBYTE *p1,WORD p2)
+void FUN_3b564(Player *p1,WORD p2)
 
 {
-  *(WORD *)(p1 + 0x56) = *(WORD *)(p1 + 0x56) - p2;
+  p1->encumbrance -= p2;
   return;
 }
 
@@ -93,10 +116,10 @@ void FUN_3b564(UBYTE *p1,WORD p2)
  * FUN_3b57e   [$3b57e, original module m3b3b8]
  * called from: FUN_3b598, FUN_3b7fc, FUN_3b94e, FUN_3bd34
  */
-void FUN_3b57e(UBYTE *p1,WORD p2)
+void FUN_3b57e(Player *p1,WORD p2)
 
 {
-  *(WORD *)(p1 + 0x56) = p2 + *(WORD *)(p1 + 0x56);
+  p1->encumbrance = p2 + p1->encumbrance;
   return;
 }
 
@@ -112,12 +135,12 @@ void FUN_3b598(WORD p1)
   
   cVar1 = FUN_3b4f8(CurrentPlayer,(ULONG)(UWORD)p1,(UBYTE *)&local_8);
   if (cVar1 == '\0') {
-    *(WORD *)(CurrentPlayer + 0x4c) = p1 + *(WORD *)(CurrentPlayer + 0x4c);
+    CurrentPlayer->w_04c = p1 + CurrentPlayer->w_04c;
     FUN_3b57e(CurrentPlayer,p1);
   }
   else {
-    FUN_29b9e((LONG)LAB_3b616);
-    *(WORD *)(CurrentPlayer + 0x4c) = (WORD)local_8 + *(WORD *)(CurrentPlayer + 0x4c);
+    FUN_29b9e((LONG)LAB_3b616 /* "Overloaded. Money will be put in Pool." */);
+    CurrentPlayer->w_04c = (WORD)local_8 + CurrentPlayer->w_04c;
     FUN_3b57e(CurrentPlayer,(WORD)local_8);
     DAT_76c40 = ((ULONG)(UWORD)p1 - local_8) + DAT_76c40;
   }

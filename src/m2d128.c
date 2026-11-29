@@ -28,7 +28,7 @@ void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
   UWORD uStack0000000c;
   
   FUN_381ee();
-  FUN_2cb00(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a,p1,&uStack0000000c);
+  PrintAt(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a /* "%r" */,p1,&uStack0000000c);
   FUN_2c5e8();
   FUN_2d508();
   FUN_381ee();

@@ -9,22 +9,23 @@ extern volatile BYTE DAT_75b12;
 extern __far BYTE LAB_33e4a[];
 extern __far BYTE LAB_33e56[];
 extern __far BYTE LAB_33e69[];
-extern UBYTE * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_33cd2   [$33cd2, original module m33cd2]
  * called from: FUN_3149e
  */
-BYTE FUN_33cd2(UBYTE *p1)
+BYTE FUN_33cd2(Player *p1)
 
 {
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  if ((((p1[0x59] == '\x03') || ((p1[0xa7] != '\0' && (cVar1 = FUN_4cff8(p1), cVar1 != '\0')))) &&
-      (DAT_75b12 != '\x05')) &&
-     ((p1[0x5e] == '\0' && (cVar1 = FUN_2a6c6(p1,0x8c,auStack_8), cVar1 == '\0')))) {
-    return '\x01';
+  if ((((p1->char_class == 3) ||
+       ((p1->level_former[3] != 0 && (cVar1 = FUN_4cff8(p1), cVar1 != '\0')))) &&
+      (DAT_75b12 != 5)) &&
+     ((p1->status == 0 && (cVar1 = FUN_2a6c6(p1,0x8c,auStack_8), cVar1 == '\0')))) {
+    return 1;
   }
   return '\0';
 }
@@ -33,14 +34,15 @@ BYTE FUN_33cd2(UBYTE *p1)
  * FUN_33d30   [$33d30, original module m33cd2]
  * called from: FUN_3149e
  */
-BYTE FUN_33d30(UBYTE *p1)
+BYTE FUN_33d30(Player *p1)
 
 {
   BYTE cVar1;
   
-  if ((((p1[0x59] == '\x03') || ((p1[0xa7] != '\0' && (cVar1 = FUN_4cff8(p1), cVar1 != '\0')))) &&
-      (DAT_75b12 != '\x05')) && ((p1[0x5e] == '\0' && (p1[0x80] != '\0')))) {
-    return '\x01';
+  if ((((p1->char_class == 3) ||
+       ((p1->level_former[3] != 0 && (cVar1 = FUN_4cff8(p1), cVar1 != '\0')))) &&
+      (DAT_75b12 != 5)) && ((p1->status == 0 && (p1->unk_080 != 0)))) {
+    return 1;
   }
   return '\0';
 }
@@ -49,37 +51,36 @@ BYTE FUN_33d30(UBYTE *p1)
  * FUN_33d78   [$33d78, original module m33cd2]
  * called from: FUN_3149e
  */
-void FUN_33d78(UBYTE *p1)
+void FUN_33d78(Player *p1)
 
 {
   UBYTE bVar2;
   BYTE cVar3;
   LONG lVar1;
   WORD p3;
-  UBYTE *local_8;
+  Player *local_8;
   
   FUN_2ac02();
   local_8 = PartyList;
-  FUN_2af22((LONG)LAB_33e4a,1,0,(UBYTE *)&local_8);
-  if (local_8 == (UBYTE *)0x0) {
-    FUN_309c4();
+  FUN_2af22((LONG)LAB_33e4a /* "Heal whom? " */,1,0,(UBYTE *)&local_8);
+  if (local_8 == (Player *)0x0) {
+    ShowCharacterSheet();
   }
   else {
     p3 = 0;
     bVar2 = FUN_4d01e(p1,3);
     cVar3 = FUN_23b9e(local_8,(UWORD)bVar2 * 2,p3);
     if (cVar3 == '\0') {
-      lVar1 = FUN_3d578((LONG)LAB_33e69,(WORD)((ULONG)(local_8 + 0x60) >> 0x10),(WORD)(local_8 + 0x60));
+      lVar1 = FormatText((LONG)LAB_33e69 /* "%s is unaffected" */,(LONG)local_8->name);
       FUN_29b9e(lVar1);
     }
     else {
       FUN_28cbc(local_8,1);
-      lVar1 = FUN_3d578((LONG)LAB_33e56,(WORD)((ULONG)(local_8 + 0x60) >> 0x10),(WORD)(local_8 + 0x60),3,
-                        0x3e5b);
+      lVar1 = FormatText((LONG)LAB_33e56 /* "%s%s" */,(LONG)local_8->name,3,0x3e5b);
       FUN_29b9e(lVar1);
     }
-    FUN_22fac(p1,0x8c,0x5a0,0,0);
-    FUN_309c4();
+    AddEffect(p1,0x8c,0x5a0,0,0);
+    ShowCharacterSheet();
   }
   return;
 }

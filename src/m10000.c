@@ -5,11 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
-extern volatile UBYTE DAT_72727;
+extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_757a2;
-extern ULONG * volatile PartyList;
-extern volatile UBYTE SpellTable;
+extern volatile LONG DAT_757ac;
+extern __far BYTE LAB_10484[];
+extern __far BYTE LAB_104a4[];
+extern __far BYTE LAB_104bb[];
+extern __far BYTE LAB_104cb[];
+extern __far BYTE LAB_104db[];
+extern Player * volatile PartyList;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_10006   [$10006, original module m10000]
@@ -24,17 +29,17 @@ void FUN_10006(void)
  * FUN_10158   [$10158, original module m10000]
  * called from: FUN_108f4
  */
-void FUN_10158(UBYTE *p1)
+void FUN_10158(Player *p1)
 
 {
   UWORD uVar1;
   
   for (uVar1 = 0; (UBYTE)uVar1 < 0x8d; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
-    if ((p1[(LONG)(WORD)uVar1 + 0xcc] & 0x80) != 0) {
-      p1[(LONG)(WORD)uVar1 + 0xcc] = 0;
+    if ((p1->spellbook[(WORD)uVar1] & 0x80) != 0) {
+      p1->spellbook[(WORD)uVar1] = 0;
     }
   }
-  p1[0x7e] = 0;
+  p1->rest_flag = 0;
   return;
 }
 
@@ -42,22 +47,23 @@ void FUN_10158(UBYTE *p1)
  * FUN_10198   [$10198, original module m10000]
  * called from: FUN_10232, FUN_10b10
  */
-void FUN_10198(UBYTE *p1)
+void FUN_10198(Player *p1)
 
 {
   BYTE cVar1;
   UWORD uVar2;
-  UBYTE *p1_00;
+  Player *p1_00;
   LONG lVar3;
   
-  for (p1_00 = *(UBYTE **)(p1 + 8); p1_00 != (UBYTE *)0x0;
-      p1_00 = *(UBYTE **)(p1_00 + 0x2a)) {
+  for (p1_00 = (Player *)p1->items; p1_00 != (Player *)0x0;
+      p1_00 = *(Player **)((LONG)p1_00->readied + 0x1e)) {
     cVar1 = ItemHoldsSpells(p1_00);
     if (cVar1 != '\0') {
-      if (p1_00[0x2e] == 'I') {
-        lVar3 = *(LONG *)(p1_00 + 0x42);
-        for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)(UBYTE)p1_00[0x3a];
-            DAT_757a2 = DAT_757a2 + '\x01') {
+      if (*(BYTE *)((LONG)p1_00->readied + 0x22) == 'I') {
+        lVar3 = *(LONG *)((LONG)&p1_00->turn + 2);
+        for (DAT_757a2 = 1;
+            (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)((LONG)p1_00->readied + 0x2e);
+            DAT_757a2 = DAT_757a2 + 1) {
           for (uVar2 = 1; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
             *(UBYTE *)(lVar3 + 0x3e + (LONG)(WORD)uVar2) =
                  *(UBYTE *)(lVar3 + 0x3e + (LONG)(WORD)uVar2) & 0x7f;
@@ -67,7 +73,8 @@ void FUN_10198(UBYTE *p1)
       }
       else {
         for (uVar2 = 1; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-          p1_00[(LONG)(WORD)uVar2 + 0x3e] = p1_00[(LONG)(WORD)uVar2 + 0x3e] & 0x7f;
+          *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)uVar2 + 0x32) =
+               *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)uVar2 + 0x32) & 0x7f;
         }
       }
     }
@@ -82,10 +89,10 @@ void FUN_10198(UBYTE *p1)
 void FUN_10232(void)
 
 {
-  ULONG *p1;
+  Player *p1;
   
-  for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
-    FUN_10198((UBYTE *)p1);
+  for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+    FUN_10198(p1);
   }
   return;
 }
@@ -103,44 +110,76 @@ BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
   
   bVar2 = 0;
   for (uVar3 = 0; (UBYTE)uVar3 < 0x8d; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-    if (((*(BYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)uVar3) != '\0') &&
-        ((&DAT_72727)
-         [(LONG)(WORD)(*(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)uVar3) & 0x7f) * 0x10] == (UBYTE)p1)
-        ) && ((&SpellTable)
-              [(LONG)(WORD)(*(UBYTE *)(CurrentPlayer + 0xcc + (LONG)(WORD)uVar3) & 0x7f) * 0x10] ==
-              (BYTE)p2)) {
-      bVar2 = bVar2 + 1;
+    if (((CurrentPlayer->spellbook[(WORD)uVar3] != 0) &&
+        (SpellTable[(WORD)(CurrentPlayer->spellbook[(WORD)uVar3] & 0x7f)].spell_level == (UBYTE)p1)) &&
+       (SpellTable[(WORD)(CurrentPlayer->spellbook[(WORD)uVar3] & 0x7f)].spell_class == (UBYTE)p2)) {
+      bVar2++;
     }
   }
   *p3 = bVar2;
-  if (*(UBYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)p2 * 9) <
-      bVar2) {
-    bVar2 = *(UBYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)p2 * 9
-                     );
+  if (CurrentPlayer->spells_per_level[(LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)(UBYTE)p2 * 9]
+      < bVar2) {
+    bVar2 = CurrentPlayer->spells_per_level
+            [(LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)(UBYTE)p2 * 9];
   }
-  cVar1 = *(BYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)p2 * 9)
-          - bVar2;
-  if ((BYTE)p2 == '\x02') {
-    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0xc) && (6 < (UBYTE)p1)) {
+  cVar1 = CurrentPlayer->spells_per_level
+          [(LONG)(WORD)((p1 & 0xffU) - 1) + (LONG)(WORD)(BYTE)(UBYTE)p2 * 9] - bVar2;
+  if ((UBYTE)p2 == 2) {
+    if ((CurrentPlayer->ability[AB_INT].current < 0xc) && (6 < (UBYTE)p1)) {
       cVar1 = '\0';
     }
-    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0xe) && (7 < (UBYTE)p1)) {
+    if ((CurrentPlayer->ability[AB_INT].current < 0xe) && (7 < (UBYTE)p1)) {
       cVar1 = '\0';
     }
-    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0x10) && (8 < (UBYTE)p1)) {
+    if ((CurrentPlayer->ability[AB_INT].current < 0x10) && (8 < (UBYTE)p1)) {
       cVar1 = '\0';
     }
-    if ((*(UBYTE *)(CurrentPlayer + 0x73) < 0x12) && (9 < (UBYTE)p1)) {
+    if ((CurrentPlayer->ability[AB_INT].current < 0x12) && (9 < (UBYTE)p1)) {
       cVar1 = '\0';
     }
   }
-  else if ((BYTE)p2 == '\0') {
-    if ((*(UBYTE *)(CurrentPlayer + 0x75) < 0x11) && (6 < (UBYTE)p1)) {
+  else if ((UBYTE)p2 == 0) {
+    if ((CurrentPlayer->ability[AB_WIS].current < 0x11) && (6 < (UBYTE)p1)) {
       cVar1 = '\0';
     }
-    if ((*(UBYTE *)(CurrentPlayer + 0x75) < 0x12) && (7 < (UBYTE)p1)) {
+    if ((CurrentPlayer->ability[AB_WIS].current < 0x12) && (7 < (UBYTE)p1)) {
       cVar1 = '\0';
     }
   }
   return cVar1;
+}
+
+/*
+ * FUN_103be   [$103be, original module m10000]
+ * called from: FUN_104ee, FUN_108f4, FUN_10b10
+ */
+BYTE FUN_103be(WORD p1)
+
+{
+  UWORD uVar1;
+  UBYTE bVar2;
+  BYTE local_2d [105];   /* Ghidra: 41 */
+  
+  local_2d[0] = '\0';
+  if (((BYTE)p1 == 1) && (*(BYTE *)(DAT_757ac + 2) != '\0')) {
+    strcpy((LONG)local_2d,(LONG)LAB_10484 /* "cannot cast spells in this area" */);
+  }
+  else if ((CurrentPlayer->status == 1) || (CurrentPlayer->active == 0)) {
+    strcpy((LONG)local_2d,(LONG)LAB_104a4 /* "is in no condition to " */);
+    uVar1 = p1 & 0xff;
+    if (uVar1 == 1) {
+      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104bb /* "cast any spells" */);
+    }
+    else if (uVar1 == 2) {
+      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104cb /* "memorize spells" */);
+    }
+    else if (uVar1 == 3) {
+      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104db /* "scribe any scrolls" */);
+    }
+  }
+  bVar2 = local_2d[0] != '\0';
+  if (bVar2) {
+    FUN_29bce(CurrentPlayer,local_2d,10,1);
+  }
+  return !bVar2;
 }

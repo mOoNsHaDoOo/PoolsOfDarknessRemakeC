@@ -73,7 +73,7 @@
 	xref	_FUN_2cad4
 	xref	_FUN_2cad6
 	xref	_FUN_2cad8
-	xref	_FUN_2cb00
+	xref	_PrintAt
 	xref	_FUN_2cde2
 	xref	_FUN_2d0e4
 	xref	_FUN_2d128
@@ -83,13 +83,13 @@
 	xref	_FUN_2d508
 	xref	_FUN_2d524
 	xref	_FUN_2d546
-	xref	_FUN_2d78a
+	xref	_PadLeft
 	xref	_FUN_2ddc0
 	xref	_FUN_301e4
 	xref	_FUN_30918
-	xref	_FUN_309c4
+	xref	_ShowCharacterSheet
 	xref	_FUN_30f1c
-	xref	_FUN_30fe0
+	xref	_ShowCombatStats
 	xref	_FUN_312d2
 	xref	_FUN_3149e
 	xref	_FUN_3190a
@@ -162,7 +162,7 @@ _ALV_70360:
 _ALV_70366:
 	jmp	_FUN_2cad8
 _ALV_7036c:
-	jmp	_FUN_2cb00
+	jmp	_PrintAt
 _ALV_70372:
 	jmp	_FUN_2cde2
 _ALV_70378:
@@ -182,7 +182,7 @@ _ALV_7039c:
 _ALV_703a2:
 	jmp	_FUN_2d546
 _ALV_703a8:
-	jmp	_FUN_2d78a
+	jmp	_PadLeft
 _ALV_703ae:
 	jmp	_FUN_2ddc0
 _ALV_703b4:
@@ -190,11 +190,11 @@ _ALV_703b4:
 _ALV_703ba:
 	jmp	_FUN_30918
 _ALV_703c0:
-	jmp	_FUN_309c4
+	jmp	_ShowCharacterSheet
 _ALV_703c6:
 	jmp	_FUN_30f1c
 _ALV_703cc:
-	jmp	_FUN_30fe0
+	jmp	_ShowCombatStats
 _ALV_703d2:
 	jmp	_FUN_312d2
 _ALV_703d8:

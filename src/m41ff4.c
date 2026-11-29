@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile BYTE DAT_76c52;
 
 /*
@@ -24,7 +24,7 @@ void FUN_41ff4(void)
     sVar1 = FUN_22f4e(2,8);
     cVar2 = FUN_23b9e(DAT_757f2,sVar1 + 1,p3);
     if (cVar2 != '\0') {
-      FUN_2a7be(DAT_757f2);
+      FUN_2a7be((UBYTE *)DAT_757f2);
     }
   }
   return;
@@ -50,7 +50,7 @@ void FUN_4202a(void)
   p4 = (UWORD)local_5;
   p5 = 1;
   sVar1 = FUN_22f4e(1,4);
-  FUN_22fac(DAT_757f2,0x71,sVar1 * 10 + 0x28,p4,p5);
+  AddEffect(DAT_757f2,0x71,sVar1 * 10 + 0x28,p4,p5);
   FUN_233ac(DAT_757f2,0);
   return;
 }

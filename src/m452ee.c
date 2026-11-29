@@ -6,7 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_7250a;
-extern volatile UBYTE DAT_72727;
 extern volatile BYTE DAT_72fe6[];
 extern UBYTE * volatile DAT_757c2;
 extern volatile LONG DAT_77b7c;
@@ -14,6 +13,7 @@ extern volatile UBYTE DAT_77b80;
 extern __far BYTE LAB_45486[];
 extern __far BYTE LAB_45489[];
 extern __far BYTE LAB_4548b[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_452ee   [$452ee, original module m452ee]
@@ -24,45 +24,44 @@ void FUN_452ee(WORD p1)
 {
   LONG p2;
   UWORD uVar1;
-  BYTE cVar2;
+  UBYTE bVar2;
   LONG local_8;
   
   local_8 = DAT_77b7c;
   if (DAT_77b7c == 0) {
-    FUN_3d302((UBYTE *)&local_8,0x2e,DAT_757c2);
+    PoolAlloc((UBYTE *)&local_8,0x2e,DAT_757c2);
     DAT_77b7c = local_8;
-    cVar2 = '\0';
+    bVar2 = 0;
     uVar1 = 0;
   }
   else {
     uVar1 = 1;
     for (; *(LONG *)(local_8 + 0x2a) != 0; local_8 = *(LONG *)(local_8 + 0x2a)) {
       if (*(BYTE *)(local_8 + 0x29) == '\0') {
-        uVar1 = uVar1 + 1;
+        uVar1++;
       }
     }
-    cVar2 = (&DAT_72727)[(ULONG)(UBYTE)(&DAT_77b80)[uVar1 - 1] * 0x10];
-    FUN_3d302((UBYTE *)(local_8 + 0x2a),0x2e,DAT_757c2);
+    bVar2 = SpellTable[(UBYTE)(&DAT_77b80)[uVar1 - 1]].spell_level;
+    PoolAlloc((UBYTE *)(local_8 + 0x2a),0x2e,DAT_757c2);
     local_8 = *(LONG *)(local_8 + 0x2a);
   }
   *(ULONG *)(local_8 + 0x2a) = 0;
-  if (cVar2 != (&DAT_72727)[(LONG)(WORD)(p1 & 0x7f) * 0x10]) {
-    strcpy(local_8,(LONG)(DAT_72fe6 +
-                            (LONG)(WORD)(UWORD)(UBYTE)(&DAT_72727)[(LONG)(WORD)(p1 & 0x7f) * 0x10] *
-                            0x29));
+  if (bVar2 != SpellTable[(WORD)(p1 & 0x7f)].spell_level) {
+    strcpy(local_8,(LONG)(DAT_72fe6 /* "Special" */ +
+                         (LONG)(WORD)(UWORD)SpellTable[(WORD)(p1 & 0x7f)].spell_level * 0x29));
     *(UBYTE *)(local_8 + 0x29) = 1;
-    FUN_3d302((UBYTE *)(local_8 + 0x2a),0x2e,DAT_757c2);
+    PoolAlloc((UBYTE *)(local_8 + 0x2a),0x2e,DAT_757c2);
     local_8 = *(LONG *)(local_8 + 0x2a);
     *(ULONG *)(local_8 + 0x2a) = 0;
   }
   if ((p1 & 0x80U) == 0) {
-    strcpy(local_8,(LONG)LAB_45489);
+    strcpy(local_8,(LONG)LAB_45489 /* "\t" */);
   }
   else {
-    strcpy(local_8,(LONG)LAB_45486);
+    strcpy(local_8,(LONG)LAB_45486 /* " *" */);
   }
-  p2 = FUN_3d578((LONG)LAB_4548b,(LONG)local_8,
-                 *(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
+  p2 = FormatText((LONG)LAB_4548b /* "%s%s" */,(LONG)local_8,
+                  *(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
   strcpy(local_8,p2);
   *(UBYTE *)(local_8 + 0x29) = 0;
   (&DAT_77b80)[uVar1] = (UBYTE)p1 & 0x7f;

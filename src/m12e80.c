@@ -5,43 +5,42 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_72727;
 extern volatile BYTE DAT_75b11;
 extern __far BYTE LAB_12f48[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_12e80   [$12e80, original module m12e80]
  * called from: FUN_131a2, FUN_13234
  */
-BYTE FUN_12e80(UBYTE *p1,UBYTE *p2)
+BYTE FUN_12e80(Player *p1,UBYTE *p2)
 
 {
-  BYTE cVar1;
+  UBYTE bVar1;
   UBYTE bVar2;
   
   if (DAT_75b11 == '\0') {
-    cVar1 = '\0';
+    bVar1 = 0;
     bVar2 = 0;
-    if (p1[0x184] != '\0') {
-      while ((bVar2 < 0x8d && (cVar1 == '\0'))) {
-        if ((p1[(LONG)(WORD)(UWORD)bVar2 + 0xcc] & 0x80) != 0) {
+    if (p1->active != 0) {
+      while ((bVar2 < 0x8d && (bVar1 == 0))) {
+        if ((p1->spellbook[(WORD)(UWORD)bVar2] & 0x80) != 0) {
           if (*p2 == '\0') {
-            p1[(ULONG)bVar2 + 0xcc] = p1[(ULONG)bVar2 + 0xcc] + -0x80;
+            p1->spellbook[bVar2] = p1->spellbook[bVar2] + 0x80;
             FUN_12bca(0);
-            FUN_44742(p1,(LONG)LAB_12f48,(UWORD)(UBYTE)p1[(LONG)(WORD)(UWORD)bVar2 + 0xcc]);
+            FUN_44742(p1,(LONG)LAB_12f48 /* "has memorized" */,(UWORD)p1->spellbook[(WORD)(UWORD)bVar2]);
             *p2 = 1;
           }
           else {
-            cVar1 = (&DAT_72727)
-                    [(LONG)(WORD)((UBYTE)p1[(LONG)(WORD)(UWORD)bVar2 + 0xcc] & 0x7f) * 0x10];
+            bVar1 = SpellTable[(WORD)(p1->spellbook[(WORD)(UWORD)bVar2] & 0x7f)].spell_level;
           }
         }
-        bVar2 = bVar2 + 1;
+        bVar2++;
       }
     }
   }
   else {
-    cVar1 = '\0';
+    bVar1 = 0;
   }
-  return cVar1;
+  return bVar1;
 }

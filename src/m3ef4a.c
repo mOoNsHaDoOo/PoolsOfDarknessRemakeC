@@ -9,7 +9,7 @@ extern void * volatile DAT_7236a;
 extern volatile UBYTE DAT_7236e;
 extern volatile UBYTE DAT_7236f;
 extern volatile UBYTE DAT_72372;
-extern UBYTE DAT_77924;
+extern volatile UBYTE DAT_77924;
 extern volatile UBYTE DAT_77925;
 extern volatile UBYTE DAT_77926;
 extern volatile UBYTE DAT_77927;
@@ -41,11 +41,11 @@ BYTE FUN_3ef4a(void)
   BYTE *pcVar5;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_4891c((LONG)&DAT_77924,5);
+  FUN_4891c((Player *)&DAT_77924,5);
   FUN_4df80();
   DAT_77b24 = '\0';
   do {
-    DAT_77b24 = DAT_77b24 + '\x01';
+    DAT_77b24++;
     strcpy((LONG)&DAT_77b25,(LONG)LAB_3f16e);
     DAT_77925 = 1;
     sVar2 = FUN_3d4e0(0x15);
@@ -57,26 +57,26 @@ BYTE FUN_3ef4a(void)
     FUN_3eece((LONG)&DAT_77b25,*(UBYTE **)
                        (&DAT_72372 +
                        (ULONG)DAT_77b4f * 4 + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14));
-    FUN_2cb00(3,2,0xb,0,(LONG)LAB_3f16f);
+    PrintAt(3,2,0xb,0,(LONG)LAB_3f16f /* " journal, page " */);
     pcVar5 = ")\t\t\t\t ";
-    lVar1 = FUN_296cc((UWORD)(UBYTE)(&DAT_7236e)[(LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
-    lVar1 = FUN_3d578((LONG)LAB_3f17f,3,0xf186,(LONG)lVar1,pcVar5);
-    FUN_2cb00(0x11,2,7,0,lVar1);
-    FUN_2cb00(3,4,0xb,0,(LONG)LAB_3f190);
+    lVar1 = ByteToText((UWORD)(UBYTE)(&DAT_7236e)[(LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
+    lVar1 = FormatText((LONG)LAB_3f17f /* "%s%s%s" */,3,0xf186,(LONG)lVar1,pcVar5);
+    PrintAt(0x11,2,7,0,lVar1);
+    PrintAt(3,4,0xb,0,(LONG)LAB_3f190 /* " what is word # " */);
     uVar3 = 3;
     uVar4 = 0xf1a6;
-    lVar1 = FUN_296cc((UWORD)(UBYTE)(&DAT_7236f)
-                                  [(ULONG)DAT_77b4f + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
-    lVar1 = FUN_3d578((LONG)LAB_3f1a1,(LONG)lVar1,uVar3,uVar4);
-    FUN_2cb00(0x13,4,7,0,lVar1);
-    FUN_2cb00(3,6,0xb,0,(LONG)LAB_3f1aa);
+    lVar1 = ByteToText((UWORD)(UBYTE)(&DAT_7236f)
+                                   [(ULONG)DAT_77b4f + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
+    lVar1 = FormatText((LONG)LAB_3f1a1 /* "%s%s" */,(LONG)lVar1,uVar3,uVar4);
+    PrintAt(0x13,4,7,0,lVar1);
+    PrintAt(3,6,0xb,0,(LONG)LAB_3f1aa /* " type anything.    " */);
     FUN_2d546(4,8,0x26,8);
     FUN_3eece((LONG)auStack_2d,(&DAT_7236a)[(LONG)(WORD)(UWORD)DAT_77b4e * 5]);
-    FUN_2cb00(4,8,7,0,(LONG)auStack_2d);
-    lVar1 = FUN_2d128((LONG)LAB_3f1be,9,0,0x14);
+    PrintAt(4,8,7,0,(LONG)auStack_2d);
+    lVar1 = FUN_2d128((LONG)LAB_3f1be /* "Enter " */,9,0,0x14);
     strcpy((LONG)&DAT_77b50,lVar1);
     DAT_77926 = 1;
-  } while ((DAT_77b24 != '\x03') && (sVar2 = FUN_56a0e(&DAT_77b25,&DAT_77b25), sVar2 == 0))
+  } while ((DAT_77b24 != 3) && (sVar2 = FUN_56a0e(&DAT_77b25,&DAT_77b25), sVar2 == 0))
   ;
   DAT_77927 = 1;
   sVar2 = FUN_56a0e(&DAT_77b25,&DAT_77b25);

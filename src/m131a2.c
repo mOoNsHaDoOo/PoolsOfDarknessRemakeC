@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75b81;
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_13234   [$13234, original module m131a2]
@@ -17,23 +17,22 @@ void FUN_13234(UBYTE *p1)
 {
   BYTE cVar1;
   UWORD uVar2;
-  ULONG *p1_00;
+  Player *p1_00;
   UBYTE local_5;
   
-  *p1 = *p1 + '\x01';
+  *p1 = *p1 + 1;
   if (0xb < (UBYTE)*p1) {
     *p1 = 0;
     uVar2 = 1;
-    for (p1_00 = PartyList; p1_00 != (ULONG *)0x0; p1_00 = (ULONG *)*p1_00) {
-      if (('\0' < *(BYTE *)((LONG)p1_00 + 0x7e)) &&
-         (*(BYTE *)((LONG)p1_00 + 0x7e) = *(BYTE *)((LONG)p1_00 + 0x7e) + -1,
-         *(BYTE *)((LONG)p1_00 + 0x7e) == '\0')) {
+    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+      if (('\0' < (BYTE)p1_00->rest_flag) &&
+         (p1_00->rest_flag = p1_00->rest_flag - 1, p1_00->rest_flag == 0)) {
         local_5 = 1;
-        cVar1 = FUN_12f56((UBYTE *)p1_00,(LONG)&local_5);
+        cVar1 = FUN_12f56(p1_00,(LONG)&local_5);
         if (cVar1 == '\0') {
-          cVar1 = FUN_12e80((UBYTE *)p1_00,&local_5);
+          cVar1 = FUN_12e80(p1_00,&local_5);
         }
-        (&DAT_75b81)[(WORD)uVar2] = cVar1 * '\x03';
+        (&DAT_75b81)[(WORD)uVar2] = cVar1 * 3;
       }
       uVar2 = (UWORD)(UBYTE)((BYTE)uVar2 + 1);
     }

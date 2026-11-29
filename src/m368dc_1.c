@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern ULONG * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71fa3;
 extern volatile LONG DAT_757ac;
 extern volatile WORD DAT_75f2c;
@@ -14,7 +14,7 @@ extern volatile UBYTE DAT_779e0;
 extern volatile BYTE DAT_77ae8;
 extern volatile UBYTE DAT_77ae9;
 extern __far UBYTE LAB_36b72;
-extern volatile ULONG PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_36a78   [$36a78, original module m368dc_1]
@@ -26,16 +26,15 @@ void FUN_36a78(LONG p1)
   DAT_77ae8 = *(BYTE *)(DAT_757ac + 0x3a);
   DAT_779e0 = DAT_77ae9;
   FUN_4fa6e(0x53,(UBYTE *)p1,0,FUN_368dc);
-  for (; CurrentPlayer != (ULONG *)0x0; CurrentPlayer = (ULONG *)*CurrentPlayer) {
-    if (*(UBYTE *)((LONG)CurrentPlayer + 0x93) < 0x80) {
+  for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
+    if (CurrentPlayer->control < 0x80) {
       FUN_355c2(1);
     }
     else {
-      FUN_46cea(&LAB_36b72,(UWORD)*(UBYTE *)((LONG)CurrentPlayer + 0xb5),
-                (UWORD)*(UBYTE *)((LONG)CurrentPlayer + 0xbd));
+      FUN_46cea(&LAB_36b72 /* "CPIC" */,(UWORD)CurrentPlayer->unk_0b5,(UWORD)CurrentPlayer->unk_0bd);
     }
   }
-  CurrentPlayer = (ULONG *)PartyList;
+  CurrentPlayer = PartyList;
   if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
     FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)*(UBYTE *)(DAT_757ac + 0x3a)]);
   }
@@ -44,7 +43,7 @@ void FUN_36a78(LONG p1)
     FUN_4bcf6(DAT_75f2c,DAT_75f2e);
   }
   if (DAT_77ae8 != *(BYTE *)(DAT_757ac + 0x3a)) {
-    if (*(BYTE *)(DAT_757ac + 0x3a) == '\x04') {
+    if (*(BYTE *)(DAT_757ac + 0x3a) == 4) {
       FUN_4e1bc(0);
     }
     else {

@@ -45,10 +45,10 @@ void FUN_587c6(WORD p1)
       case 7:
       case 8:
         if (DAT_75732 <= DAT_7572c) {
-          FUN_4e5b8((LONG)LAB_589a0,DAT_7572c,DAT_75732);
+          FUN_4e5b8((LONG)LAB_589a0 /* "To many dialog items (%d/%d)" */,DAT_7572c,DAT_75732);
           return;
         }
-        DAT_7572c = DAT_7572c + 1;
+        DAT_7572c++;
         p1_00 = puVar4 + 8;
         FUN_553be((UBYTE *)p1_00,0x20,0);
         if (p1 == 8) {

@@ -75,7 +75,7 @@ _LAB_270c2:
 	move.w	#$a,-(sp)
 	move.w	#$18,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	22(sp),sp
 _LAB_270ee:
 	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
@@ -127,13 +127,13 @@ _FUN_2713c:
 	move.w	#$a,-(sp)
 	move.w	#5,-(sp)
 	move.w	#$b,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	_DAT_73482(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#6,-(sp)
 	move.w	#4,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	24(sp),sp
 	rts
 

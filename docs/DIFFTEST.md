@@ -95,3 +95,12 @@ elimina tutti in modo sistematico.
 Restano casi singoli o dovuti a input casuali fuori dominio (es. indice di una
 tabella locale da 32 byte preso da un byte casuale fino a 255): la differenza
 riguarda solo letture oltre la fine della tabella.
+
+## Giro delle strutture (tipi dei parametri e dei globali)
+
+| Problema | Rimedio |
+|---|---|
+| L'inferenza dei tipi (`tools/infer_types.py`) votava `Item *` per il buffer di `strcpy`/`memset`/`memcpy` e per gli argomenti delle `printf`: Ghidra tipava allora i buffer locali come `Item` e la SAS/C riservava 72 byte dove la funzione ne azzera 96 (`$2C6F0`) | le funzioni variadiche non votano; stringhe, buffer locali, costanti e indirizzi del DATA votano contro; i tipi precedenti restano solo se non contraddetti |
+| Struct locali per valore: stesso rischio di trabocco degli array | dichiarate in una `union` con 64 byte di margine; gli array di struct sullo stack restano in assembler |
+| Controllo di boot: lo scatto a 60 s cadeva a volte in una dissolvenza dell'intro (pochi colori) e dava falsi colpevoli alla bisezione, perché l'emulatore va in tempo reale e il carico della macchina cambia i tempi | uno scatto ogni 10 s: nessuno deve mostrare il Guru, almeno uno deve essere un'immagine |
+| La bisezione interrotta lasciava in `c_skip.txt` l'elenco temporaneo | `bisect_uae.py` ripristina il file anche su SIGTERM |

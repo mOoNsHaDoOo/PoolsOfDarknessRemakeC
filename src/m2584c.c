@@ -19,7 +19,7 @@ void FUN_2584c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_77902 = DAT_77902 + '\x01';
+    DAT_77902++;
   }
   return;
 }
@@ -39,15 +39,15 @@ void FUN_2585a(UBYTE *p1)
       FUN_23fae(0);
     }
     else {
-      FUN_22fac(p1,0x2a,3,0xff,0);
+      AddEffect((Player *)p1,0x2a,3,0xff,0);
       uVar1 = 0xa0001;
-      p2 = (UBYTE *)FUN_3d578((LONG)LAB_25919,DAT_72050);
-      FUN_29bce(p1,p2,(WORD)((ULONG)uVar1 >> 0x10),(WORD)uVar1);
+      p2 = (UBYTE *)FormatText((LONG)LAB_25919 /* "is %s" */,DAT_72050);
+      FUN_29bce((Player *)p1,p2,(WORD)((ULONG)uVar1 >> 0x10),(WORD)uVar1);
       FUN_23fae(0);
     }
   }
   else {
-    FUN_29bce(p1,"Is Healed.",10,1);
+    FUN_29bce((Player *)p1,"Is Healed.",10,1);
     if ((UWORD)(UBYTE)p1[0x81] < DAT_76ad0 + (UWORD)(UBYTE)p1[0x191]) {
       p1[0x191] = p1[0x81];
     }

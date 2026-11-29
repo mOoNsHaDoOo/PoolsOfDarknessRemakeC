@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75b42;
 extern volatile UBYTE DAT_76ea2;
@@ -33,7 +33,7 @@ extern __far BYTE LAB_2fa82[];
 extern __far BYTE LAB_2fa88[];
 extern __far BYTE LAB_2fa8e[];
 extern __far BYTE LAB_2fa94[];
-extern LONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2f5e6   [$2f5e6, original module m2f5e6]
@@ -48,8 +48,8 @@ void FUN_2f5e6(void)
   bVar1 = FUN_20324(1);
   FUN_36856((UWORD)bVar1);
   bVar1 = FUN_20324(2);
-  CurrentPlayer[0x93] = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) | 0x80;
-  FUN_29400(CurrentPlayer);
+  CurrentPlayer->control = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) | 0x80;
+  RecalcStats(CurrentPlayer);
   FUN_28e32(CurrentPlayer);
   return;
 }
@@ -63,26 +63,26 @@ void FUN_2f642(void)
 {
   UBYTE bVar1;
   UBYTE bVar2;
-  BYTE cVar3;
+  UBYTE bVar3;
   WORD p1;
   WORD p1_00;
   UWORD p2;
   UBYTE bVar4;
-  LONG *plVar5;
+  Player *pPVar5;
   
   bVar2 = false;
   FUN_20208(3);
-  cVar3 = FUN_20324(1);
+  bVar3 = FUN_20324(1);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p1_00 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   p2 = 1;
   bVar4 = 0;
-  plVar5 = PartyList;
-  while ((bVar1 = false, plVar5 != (LONG *)0x0 && (!bVar2))) {
+  pPVar5 = PartyList;
+  while ((bVar1 = false, pPVar5 != (Player *)0x0 && (!bVar2))) {
     p2 = 0;
-    if (*(BYTE *)(plVar5 + 0x61) != '\0') {
+    if (pPVar5->active != 0) {
       do {
-        if (*(BYTE *)((LONG)plVar5 + (LONG)(WORD)p2 + 0xcc) == cVar3) {
+        if (pPVar5->spellbook[(WORD)p2] == bVar3) {
           bVar2 = true;
         }
         else if ((UBYTE)p2 < 0x8c) {
@@ -93,9 +93,9 @@ void FUN_2f642(void)
         }
       } while ((!bVar1) && (!bVar2));
     }
-    plVar5 = (LONG *)*plVar5;
-    if ((plVar5 != (LONG *)0x0) && (!bVar2)) {
-      bVar4 = bVar4 + 1;
+    pPVar5 = pPVar5->next;
+    if ((pPVar5 != (Player *)0x0) && (!bVar2)) {
+      bVar4++;
     }
   }
   if (!bVar2) {
@@ -125,7 +125,7 @@ void FUN_2f718(void)
   }
   else if (sVar1 == 3) {
     FUN_3d83a(3,3,1,(UWORD)DAT_77ab9);
-    DAT_77ab9 = DAT_77ab9 + 1;
+    DAT_77ab9++;
     if (DAT_77ab8 < DAT_77ab9) {
       DAT_77ab9 = DAT_77ab7;
     }
@@ -152,7 +152,7 @@ void FUN_2f792(void)
   }
   DAT_76ea2 = 1;
   FUN_20192();
-  if ((*(BYTE *)(DAT_757ac + 0x22) == '\0') || (*(BYTE *)(DAT_757ac + 0x24) == '\x01')) {
+  if ((*(BYTE *)(DAT_757ac + 0x22) == '\0') || (*(BYTE *)(DAT_757ac + 0x24) == 1)) {
     FUN_3cfc4();
   }
   DAT_75b42 = 0;
@@ -176,67 +176,67 @@ void FUN_2f7ec(void)
   FUN_3faf0(0x10);
   FUN_59bca();
   FUN_4e494(0);
-  FUN_3084e((LONG)LAB_2fa58,1,1,1);
+  FUN_3084e((LONG)LAB_2fa58 /* "final" */,1,1,1);
   FUN_4e494(0);
   lVar1 = FUN_54424();
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x90);
   lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa5e,2,0,1);
+  FUN_3084e((LONG)LAB_2fa5e /* "final" */,2,0,1);
   FUN_4e494(0);
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x48);
   lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa64,3,0,1);
+  FUN_3084e((LONG)LAB_2fa64 /* "final" */,3,0,1);
   FUN_4e494(0);
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x48);
   lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa6a,4,0,1);
+  FUN_3084e((LONG)LAB_2fa6a /* "final" */,4,0,1);
   FUN_4e494(0);
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x48);
-  FUN_3084e((LONG)LAB_2fa70,5,0,1);
+  FUN_3084e((LONG)LAB_2fa70 /* "final" */,5,0,1);
   FUN_4e494(0);
   lVar1 = FUN_54424();
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x90);
-  FUN_3084e((LONG)LAB_2fa76,6,1,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
-  do {
-    lVar2 = FUN_54424();
-  } while (lVar2 < lVar1 + 0x90);
-  lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa7c,7,0,1);
-  FUN_4e494(0);
-  do {
-    lVar2 = FUN_54424();
-  } while (lVar2 < lVar1 + 0x48);
-  FUN_3084e((LONG)LAB_2fa82,8,0,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
-  do {
-    lVar2 = FUN_54424();
-  } while (lVar2 < lVar1 + 0x90);
-  FUN_3084e((LONG)LAB_2fa88,9,1,1);
+  FUN_3084e((LONG)LAB_2fa76 /* "final" */,6,1,1);
   FUN_4e494(0);
   lVar1 = FUN_54424();
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x90);
   lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa8e,10,0,1);
+  FUN_3084e((LONG)LAB_2fa7c /* "final" */,7,0,1);
   FUN_4e494(0);
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x48);
-  FUN_3084e((LONG)LAB_2fa94,0xb,0,1);
+  FUN_3084e((LONG)LAB_2fa82 /* "final" */,8,0,1);
+  FUN_4e494(0);
+  lVar1 = FUN_54424();
+  do {
+    lVar2 = FUN_54424();
+  } while (lVar2 < lVar1 + 0x90);
+  FUN_3084e((LONG)LAB_2fa88 /* "final" */,9,1,1);
+  FUN_4e494(0);
+  lVar1 = FUN_54424();
+  do {
+    lVar2 = FUN_54424();
+  } while (lVar2 < lVar1 + 0x90);
+  lVar1 = FUN_54424();
+  FUN_3084e((LONG)LAB_2fa8e /* "final" */,10,0,1);
+  FUN_4e494(0);
+  do {
+    lVar2 = FUN_54424();
+  } while (lVar2 < lVar1 + 0x48);
+  FUN_3084e((LONG)LAB_2fa94 /* "final" */,0xb,0,1);
   FUN_4e494(0);
   lVar1 = FUN_54424();
   do {

@@ -23,9 +23,9 @@ BYTE FUN_351ea(UBYTE *p1,UBYTE *p2)
     if (cVar1 != '\0') {
       return cVar1;
     }
-    cVar1 = FUN_39a7a((LONG)LAB_35254,"Try again Exit",0,(WORD)(DAT_75b12 == '\x02'));
-    if (cVar1 == '\x01') break;
+    cVar1 = FUN_39a7a((LONG)LAB_35254 /* "Save error:" */,"Try again Exit",0,(WORD)(DAT_75b12 == 2));
+    if (cVar1 == 1) break;
     FUN_37f0a(1);
   }
-  return '\x01';
+  return 1;
 }

@@ -5,18 +5,29 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile CurrentPlayer;
+extern volatile UBYTE DAT_70e49;
+extern volatile UBYTE DAT_70e53;
+extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
 extern volatile BYTE DAT_75f23;
 extern volatile BYTE DAT_75f24;
+extern volatile UWORD DAT_76ae0;
 extern volatile UBYTE DAT_76ea2;
 extern volatile BYTE DAT_772b6;
 extern volatile BYTE DAT_772b7;
 extern volatile UBYTE DAT_772b8;
+extern volatile UBYTE DAT_772ba;
+extern volatile UWORD DAT_772d2;
 extern volatile BYTE DAT_7743a;
 extern volatile BYTE DAT_7743b;
 extern volatile BYTE DAT_775a0;
+extern volatile UBYTE DAT_775a1;
+extern volatile UWORD DAT_775a2;
+extern __far UBYTE LAB_21c42;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2199c   [$2199c, original module m2199c]
@@ -39,5 +50,135 @@ void FUN_2199c(void)
     DAT_7743a = '\0';
     DAT_75f23 = FUN_4b1de((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
   }
+  return;
+}
+
+/*
+ * FUN_21a2a   [$21a2a, original module m2199c]
+ * called from: FUN_2edae
+ */
+void FUN_21a2a(void)
+
+{
+    LONG frame_[11];   /* original stack frame: local_1a=-$1a, local_16=-$16, local_12=-$12, local_e=-$e, local_a=-$a, local_5=-$5 */
+  ULONG uVar1;
+  Effect *pEVar2;
+  Effect *pEVar3;
+  BYTE *pcVar4;
+  ULONG *puVar5;
+  ULONG *puVar6;
+  WORD iVar7;
+  UBYTE bVar8;
+  Player *pPVar9;
+  Item *pIVar10;
+  Item *pIVar11;
+  Player *pPVar12;
+  ULONG *puVar13;
+  ULONG *puVar14;
+  Player *pPVar15;
+
+  
+  (*(Player * *)((UBYTE *)frame_ + 10)) = CurrentPlayer;
+  (*(Player * *)((UBYTE *)frame_ + 18)) = (Player *)0x0;
+  FUN_2051a((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2],
+            (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 2)));
+  puVar6 = (*(ULONG * *)((UBYTE *)frame_ + 6));
+  puVar5 = (*(ULONG * *)((UBYTE *)frame_ + 2));
+  (*(Player * *)((UBYTE *)frame_ + 14))->status = 9;
+  (*(Player * *)((UBYTE *)frame_ + 14))->control = (*(Player * *)((UBYTE *)frame_ + 14))->control | 0x32;
+  pPVar15 = PartyList;
+  (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2];
+  FUN_46cea(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)DAT_772ba);
+  (*(Player * *)((UBYTE *)frame_ + 14))->unk_0bd = DAT_772ba;
+  for (; pPVar15->next != (Player *)0x0; pPVar15 = pPVar15->next) {
+  }
+  pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 14));
+  pPVar15 = pPVar15->next;
+  pPVar15->next = (Player *)0x0;
+  DAT_775a1++;
+  bVar8 = 2;
+  while ((bVar8 < 0xb && (DAT_775a1 < 0x3f))) {
+    PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 18)),0x194,(UBYTE *)&DAT_772d2);
+    pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 18));
+    pPVar15 = pPVar15->next;
+    iVar7 = 100;
+    pPVar9 = pPVar15;
+    pPVar12 = (*(Player * *)((UBYTE *)frame_ + 14));
+    do {
+      pPVar9->next = pPVar12->next;
+      iVar7 = iVar7 + -1;
+      pPVar9 = (Player *)&pPVar9->effects;
+      pPVar12 = (Player *)&pPVar12->effects;
+    } while (iVar7 != -1);
+    pPVar15->next = (Player *)0x0;
+    pPVar15->effects = (Effect *)0x0;
+    pPVar15->items = (Item *)0x0;
+    bVar8++;
+    DAT_775a1++;
+    for (; (*(ULONG * *)((UBYTE *)frame_ + 6)) != (ULONG *)0x0; (*(ULONG * *)((UBYTE *)frame_ + 6)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 6)) + 0x2a)) {
+      if (pPVar15->items == (Item *)0x0) {
+        PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&DAT_76ae0);
+        iVar7 = 0x10;
+        pIVar10 = pPVar15->items;
+        puVar14 = (*(ULONG * *)((UBYTE *)frame_ + 6));
+        do {
+          puVar13 = puVar14 + 1;
+          pcVar4 = pIVar10->name;
+          *(ULONG *)pIVar10->name = *puVar14;
+          iVar7 = iVar7 + -1;
+          pIVar10 = (Item *)(pcVar4 + 4);
+          puVar14 = puVar13;
+        } while (iVar7 != -1);
+        *(UWORD *)((Item *)(pcVar4 + 4))->name = *(UWORD *)puVar13;
+        pPVar15->items->next = (Item *)0x0;
+      }
+      else {
+        pIVar10 = pPVar15->items;
+        PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&DAT_76ae0);
+        iVar7 = 0x10;
+        pIVar11 = pPVar15->items;
+        puVar14 = (*(ULONG * *)((UBYTE *)frame_ + 6));
+        do {
+          puVar13 = puVar14 + 1;
+          pcVar4 = pIVar11->name;
+          *(ULONG *)pIVar11->name = *puVar14;
+          iVar7 = iVar7 + -1;
+          pIVar11 = (Item *)(pcVar4 + 4);
+          puVar14 = puVar13;
+        } while (iVar7 != -1);
+        *(UWORD *)((Item *)(pcVar4 + 4))->name = *(UWORD *)puVar13;
+        pPVar15->items->next = pIVar10;
+      }
+    }
+    (*(ULONG * *)((UBYTE *)frame_ + 6)) = puVar6;
+    for (; (*(ULONG * *)((UBYTE *)frame_ + 2)) != (ULONG *)0x0; (*(ULONG * *)((UBYTE *)frame_ + 2)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 2)) + 6)) {
+      if (pPVar15->effects == (Effect *)0x0) {
+        PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&DAT_775a2);
+        pEVar2 = pPVar15->effects;
+        uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));
+        pEVar2->type = (BYTE)((ULONG)uVar1 >> 0x18);
+        pEVar2->unk_001 = (BYTE)((ULONG)uVar1 >> 0x10);
+        pEVar2->duration = (WORD)uVar1;
+        *(ULONG *)&pEVar2->param = (*(ULONG * *)((UBYTE *)frame_ + 2))[1];
+        *(UWORD *)((LONG)&pEVar2->next + 2) = *(UWORD *)((*(ULONG * *)((UBYTE *)frame_ + 2)) + 2);
+        pPVar15->effects->next = (Effect *)0x0;
+      }
+      else {
+        pEVar2 = pPVar15->effects;
+        PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&DAT_775a2);
+        pEVar3 = pPVar15->effects;
+        uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));
+        pEVar3->type = (BYTE)((ULONG)uVar1 >> 0x18);
+        pEVar3->unk_001 = (BYTE)((ULONG)uVar1 >> 0x10);
+        pEVar3->duration = (WORD)uVar1;
+        *(ULONG *)&pEVar3->param = (*(ULONG * *)((UBYTE *)frame_ + 2))[1];
+        *(UWORD *)((LONG)&pEVar3->next + 2) = *(UWORD *)((*(ULONG * *)((UBYTE *)frame_ + 2)) + 2);
+        pPVar15->effects->next = pEVar2;
+      }
+    }
+    (*(ULONG * *)((UBYTE *)frame_ + 2)) = puVar5;
+  }
+  DAT_772ba++;
+  CurrentPlayer = (*(Player * *)((UBYTE *)frame_ + 10));
   return;
 }

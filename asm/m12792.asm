@@ -386,7 +386,7 @@ _LAB_12bea:
 	move.w	#$a,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#$b,d3
 	moveq	#4,d2
 	lea	12(sp),sp
@@ -413,7 +413,7 @@ _LAB_12c24:
 	move.b	d3,d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	_LAB_12cd7(pc)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -422,7 +422,7 @@ _LAB_12c24:
 	move.b	d3,d0
 	addq.w	#3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	addq.b	#3,d3
 	lea	30(sp),sp
 	subq.b	#1,d2
@@ -446,7 +446,7 @@ _LAB_12c84:
 	move.b	d3,d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	18(sp),sp
 	movem.l	(sp)+,d2-d3
 	unlk	a5

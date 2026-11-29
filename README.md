@@ -24,14 +24,14 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1167 in C o librerie SAS/C** (1107 generate, verificate dal test differenziale; 3 scritte a
+* **1172 in C o librerie SAS/C** (1112 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
-  tramite le pragma dell'NDK 1.3); il build ibrido arriva all'intro e al
-  titolo in FS-UAE
+  tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
+  il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 453 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 448 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
 
@@ -46,6 +46,29 @@ aritmetici a registri, `strcat`/`strncat`/`strncpy` (lo startup usa dei loro
 ingressi alternativi che ricadono nel corpo della funzione) e il driver audio
 scritto a mano. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
 scrivono -1 anche nel reply port prima di `FreeMem` (memoria subito liberata).
+
+### Leggibilità del C generato
+
+Il C generato usa le strutture di `include/pod_structs.h` invece degli
+accessi a puntatore con offset (`p->armor_class`, `p->turn->initiative`,
+`CurrentPlayer->ability[AB_INT].current` al posto di `*(byte *)(p + 0x187)`).
+Le strutture sono descritte una volta sola in `tools/structs.json` (campi
+ricavati dalle schermate del gioco che li stampano e confrontati con le
+strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
+
+1. `tools/gen_structs.py` genera `include/pod_structs.h`, `docs/STRUCTURES.md`
+   e i tipi per Ghidra (struct, globali tipati, parametri tipati);
+2. Ghidra applica i tipi e decompila con i nomi dei campi;
+3. `tools/infer_types.py` propaga i tipi puntatore-a-struct ai parametri
+   delle funzioni chiamate (voto sugli argomenti delle chiamate; stringhe,
+   buffer e costanti votano contro; le funzioni variadiche non votano);
+4. `tools/ghidra2c.py` + `tools/tidy_c.py` ripuliscono il C (locali non
+   usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
+   dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "Armor Class" */)`).
+
+I nomi delle funzioni e dei globali compresi (`PrintAt`, `FormatText`,
+`PoolAlloc`, `AddEffect`, `RecalcStats`, `ShowCharacterSheet`, `SheetPlayer`,
+...) stanno in `tools/names.json` e valgono ovunque (C, assembler, test).
 
 ## Struttura
 

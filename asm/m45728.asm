@@ -5,14 +5,13 @@
 	include	"pod.i"
 
 	xdef	_FUN_45e88
-	xdef	_LAB_4612e
+	xdef	_FUN_46052
 	xref	_FUN_45728
 	xref	_FUN_45842
 	xref	_FUN_45896
 	xref	_FUN_45944
 	xref	_FUN_45cf0
 	xref	_FUN_45db4
-	xref	_FUN_46052
 	xref	_ALV_70108
 	xref	_ALV_7011a
 	xref	_ALV_70120
@@ -20,12 +19,17 @@
 	xref	_ALV_70162
 	xref	_ALV_701e6
 	xref	_ALV_70282
+	xref	_ALV_70288
+	xref	_ALV_7029a
 	xref	_SpellTable
+	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_DAT_757ee
+	xref	_DAT_757f2
 	xref	_DAT_758e2
 	xref	_DAT_76ad2
 	xref	_DAT_76c52
+	xref	_DAT_77a6e
 
 	section	text,code
 
@@ -123,7 +127,7 @@ _LAB_45f24:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
@@ -227,7 +231,89 @@ _LAB_46042:
 	clr.w	_DAT_76ad2(a4)
 	bra.w	_LAB_45eae
 
-; _FUN_46052 [$46052-$4612e] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_46052   [$46052]
+; called from: $7068c, _FUN_1349a, _FUN_44d32
+; stack parameters: 4(sp) byte, 6(sp) word (unused), 8(sp) ptr
+;----------------------------------------------------------------------
+_FUN_46052:
+	movem.l	a2,-(sp)
+	movea.l	12(sp),a2
+	move.l	_CurrentPlayer(a4),_DAT_757f2(a4)
+	move.b	#1,_DAT_76c52(a4)
+	move.b	#1,(a2)
+	moveq	#0,d0
+	move.b	9(sp),d0
+	asl.l	#4,d0
+	lea	_SpellTable(a4),a0
+	move.b	7(a0,d0.l),d0
+	ext.w	d0
+	bra.w	_LAB_46116
+_LAB_46080:
+	bra.w	_LAB_46128
+_LAB_46084:
+	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	tst.l	_DAT_77a6e(a4)
+	beq.w	_LAB_46094
+	move.l	_DAT_77a6e(a4),_DAT_757f2(a4)
+_LAB_46094:
+	pea	_DAT_757f2(a4)
+	move.w	#1,-(sp)
+	move.w	#1,-(sp)
+	pea	_LAB_4612e(pc)
+	jsr	_ALV_7029a(a4)                     ; far call -> _FUN_2af22
+	move.l	_DAT_757f2(a4),_DAT_77a6e(a4)
+	tst.l	_DAT_757f2(a4)
+	lea	12(sp),sp
+	bne.w	_LAB_460be
+	clr.b	_DAT_76c52(a4)
+	clr.b	(a2)
+_LAB_460be:
+	bra.w	_LAB_46128
+_LAB_460c0:
+	moveq	#0,d0
+	move.b	_DAT_76c52(a4),d0
+	asl.l	#2,d0
+	lea	_DAT_757ee(a4),a0
+	move.l	_PartyList(a4),0(a0,d0.l)
+_LAB_460d2:
+	moveq	#0,d0
+	move.b	_DAT_76c52(a4),d0
+	asl.l	#2,d0
+	lea	_DAT_757ee(a4),a0
+	movea.l	0(a0,d0.l),a0
+	tst.l	(a0)
+	beq.w	_LAB_46110
+	moveq	#0,d0
+	move.b	_DAT_76c52(a4),d0
+	asl.l	#2,d0
+	lea	_DAT_757ee(a4),a0
+	movea.l	0(a0,d0.l),a0
+	moveq	#0,d0
+	move.b	_DAT_76c52(a4),d0
+	addq.w	#1,d0
+	ext.l	d0
+	asl.l	#2,d0
+	lea	_DAT_757ee(a4),a1
+	move.l	(a0),0(a1,d0.l)
+	addq.b	#1,_DAT_76c52(a4)
+	bra.w	_LAB_460d2
+_LAB_46110:
+	bra.w	_LAB_46128
+_LAB_46112:
+	clr.b	(a2)
+	bra.w	_LAB_46128
+_LAB_46116:
+	subq.w	#1,d0
+	beq.w	_LAB_46080
+	subq.w	#1,d0
+	beq.w	_LAB_46084
+	subq.w	#1,d0
+	beq.w	_LAB_460c0
+	bra.w	_LAB_46112
+_LAB_46128:
+	movem.l	(sp)+,a2
+	rts
 _LAB_4612e:
 	dc.b	'Cast Spell on whom',0
 	dc.b	$00

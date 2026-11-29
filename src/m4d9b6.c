@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_73592;
 extern volatile WORD DAT_7385a;
 extern volatile WORD DAT_7502c;
@@ -13,14 +13,13 @@ extern volatile ULONG DAT_7502e;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern UBYTE DAT_757c8;
+extern volatile UBYTE DAT_757c8;
 extern volatile UBYTE DAT_75b12;
 extern volatile UWORD DAT_76ae0;
-extern UBYTE DAT_76c40;
-extern volatile LONG DAT_76c4c;
-extern volatile LONG DAT_76e96;
+extern volatile ULONG DAT_76c40;
+extern Item * volatile DAT_76c4c;
 extern volatile UBYTE DAT_779bf;
-extern volatile LONG DAT_779c8;
+extern Item * volatile DAT_779c8;
 extern volatile UBYTE DAT_779d2;
 extern volatile UBYTE DAT_779d3;
 extern volatile UBYTE DAT_779e0;
@@ -35,29 +34,29 @@ extern __far UBYTE LAB_4e1b8;
 void FUN_4d9b6(void)
 
 {
-  LONG lVar1;
-  LONG lVar2;
+  Item *pIVar1;
+  Item *pIVar2;
   
-  FUN_4891c((LONG)&DAT_76c40,0xc);
+  FUN_4891c((Player *)&DAT_76c40,0xc);
   DAT_779c8 = DAT_76c4c;
-  while (DAT_779c8 != 0) {
-    if (*(BYTE *)(DAT_779c8 + 0x2e) == 'I') {
-      lVar2 = *(LONG *)(DAT_779c8 + 0x42);
-      for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)(DAT_779c8 + 0x3a);
-          DAT_757a2 = DAT_757a2 + '\x01') {
-        lVar1 = lVar2;
-        if (lVar2 != 0) {
-          lVar1 = *(LONG *)(lVar2 + 0x42);
-          FUN_3d3fc(lVar2,0x46,(UBYTE *)&DAT_76ae0);
+  while (DAT_779c8 != (Item *)0x0) {
+    if (DAT_779c8->type == 0x49) {
+      pIVar2 = DAT_779c8->contents;
+      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)DAT_779c8->unk_03a;
+          DAT_757a2 = DAT_757a2 + 1) {
+        pIVar1 = pIVar2;
+        if (pIVar2 != (Item *)0x0) {
+          pIVar1 = pIVar2->contents;
+          PoolFree((LONG)pIVar2,0x46,(UBYTE *)&DAT_76ae0);
         }
-        lVar2 = lVar1;
+        pIVar2 = pIVar1;
       }
     }
-    lVar2 = DAT_779c8;
-    DAT_779c8 = *(LONG *)(DAT_779c8 + 0x2a);
-    FUN_3d3fc(lVar2,0x46,(UBYTE *)&DAT_76ae0);
+    pIVar2 = DAT_779c8;
+    DAT_779c8 = DAT_779c8->next;
+    PoolFree((LONG)pIVar2,0x46,(UBYTE *)&DAT_76ae0);
   }
-  DAT_76c4c = 0;
+  DAT_76c4c = (Item *)0x0;
   return;
 }
 
@@ -80,60 +79,6 @@ WORD FUN_4da58(void)
 
 {
   return DAT_7502c;
-}
-
-/*
- * FUN_4da5e   [$4da5e, original module m4d9b6]
- * called from: FUN_37490
- */
-LONG FUN_4da5e(WORD p1)
-
-{
-    LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
-  WORD sVar1;
-  WORD iVar2;
-  LONG lVar3;
-  LONG lVar4;
-
-  
-  sVar1 = FUN_55de2(p1,(LONG)&DAT_76c40,0xc);
-  if (sVar1 == 0xc) {
-    (*(WORD *)((UBYTE *)frame_ + 2)) = 0;
-    for (lVar3 = DAT_76c4c; lVar3 != 0; lVar3 = *(LONG *)(lVar3 + 0x2a)) {
-      (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + 1;
-    }
-    (*(UWORD *)((UBYTE *)frame_ + 0)) = 0xffff;
-    iVar2 = 0;
-    sVar1 = FUN_55de2(p1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)),4);
-    if (sVar1 == 4) {
-      for (lVar3 = DAT_76c4c; lVar3 != 0; lVar3 = *(LONG *)(lVar3 + 0x2a)) {
-        sVar1 = FUN_55de2(p1,lVar3 + 0x2e,0x14);
-        if (sVar1 != 0x14) {
-          return 0;
-        }
-        iVar2 = iVar2 + 1;
-        if (*(BYTE *)(lVar3 + 0x2e) == 'I') {
-          lVar4 = lVar3;
-          for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)(lVar3 + 0x3a);
-              DAT_757a2 = DAT_757a2 + '\x01') {
-            lVar4 = *(LONG *)(lVar4 + 0x42);
-            sVar1 = FUN_55de2(p1,lVar4 + 0x2e,0x14);
-            if (sVar1 != 0x14) {
-              return 0;
-            }
-            iVar2 = iVar2 + 1;
-          }
-        }
-      }
-      if ((iVar2 < 200) &&
-         (sVar1 = FUN_55de2(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
-        return 0;
-      }
-      FUN_4d9b6();
-      return 1;
-    }
-  }
-  return 0;
 }
 
 /*
@@ -160,7 +105,7 @@ void FUN_4dd14(void)
   bVar1 = false;
   uVar3 = 1;
   do {
-    FUN_4891c((LONG)&DAT_757c8,0x28);
+    FUN_4891c((Player *)&DAT_757c8,0x28);
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
     FUN_37ed4(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     FUN_3c0d2(&DAT_779d3,&DAT_779d2);
@@ -168,11 +113,11 @@ void FUN_4dd14(void)
       FUN_37ed4(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     FUN_37ed4(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
-    if (((*(WORD *)(CurrentPlayer + 0x4c) != 0) || (*(WORD *)(CurrentPlayer + 0x4e) != 0)) ||
-       (*(WORD *)(CurrentPlayer + 0x50) != 0)) {
+    if (((CurrentPlayer->w_04c != 0) || (CurrentPlayer->w_04e != 0)) || (CurrentPlayer->w_050 != 0))
+    {
       FUN_37ed4(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    if (*(LONG *)(CurrentPlayer + 8) != 0) {
+    if (CurrentPlayer->items != (Item *)0x0) {
       FUN_37ed4(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     FUN_37ed4(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
@@ -264,7 +209,7 @@ void FUN_4df80(void)
 
 /*
  * FUN_4dff4   [$4dff4, original module m4d9b6]
- * called from: FUN_309c4
+ * called from: ShowCharacterSheet
  */
 void FUN_4dff4(void)
 
@@ -356,7 +301,7 @@ void FUN_4e120(void)
 
 {
   FUN_2c166(0x33);
-  FUN_2c16e(&LAB_4e1b8,1,0,0,(UBYTE *)&DAT_7502e);
+  FUN_2c16e(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&DAT_7502e);
   FUN_2c53c(0);
   FUN_2d546(1,1,0x26,0xd);
   FUN_505e6(8000,8000,1,1);

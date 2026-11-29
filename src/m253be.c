@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_75b12;
 extern volatile LONG DAT_76968;
 extern volatile WORD DAT_76ad0;
@@ -55,11 +55,11 @@ void FUN_25442(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) {
     p1[0x73] = 3;
     p1[0x75] = 3;
-    FUN_29bce(p1,"loses intellect",10,1);
-    if ((DAT_75b12 == '\x05') &&
+    FUN_29bce((Player *)p1,"loses intellect",10,1);
+    if ((DAT_75b12 == 5) &&
        (*(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0, **(BYTE **)(p1 + 0x40) != '\0')) {
-      FUN_29bce(p1,"lost a spell",0xc,1);
-      FUN_29a4c(p1,(UWORD)**(UBYTE **)(p1 + 0x40));
+      FUN_29bce((Player *)p1,"lost a spell",0xc,1);
+      FUN_29a4c((Player *)p1,(UWORD)**(UBYTE **)(p1 + 0x40));
       **(UBYTE **)(p1 + 0x40) = 0;
     }
     for (uVar1 = 0; (UBYTE)uVar1 < 0x8d; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {

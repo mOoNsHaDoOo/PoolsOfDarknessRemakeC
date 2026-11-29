@@ -5,9 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7346a;
-extern UBYTE * volatile DAT_757f2;
+extern UBYTE * volatile DAT_7346e;
+extern Player * volatile DAT_757f2;
 
 /*
  * FUN_4a61c   [$4a61c, original module m4a61c]
@@ -18,19 +19,40 @@ void FUN_4a61c(void)
 {
   UBYTE bVar1;
   BYTE cVar2;
-  LONG lVar3;
+  Item *pIVar3;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   bVar1 = false;
-  for (lVar3 = *(LONG *)(CurrentPlayer + 8); lVar3 != 0 && !bVar1; lVar3 = *(LONG *)(lVar3 + 0x2a)) {
-    if (*(BYTE *)(lVar3 + 0x37) != '\0') {
+  for (pIVar3 = CurrentPlayer->items; pIVar3 != (Item *)0x0 && !bVar1; pIVar3 = pIVar3->next) {
+    if (pIVar3->unk_037 != 0) {
       bVar1 = true;
     }
   }
   if (((!bVar1) && (cVar2 = FUN_2a6c6(CurrentPlayer,0x24,auStack_8), cVar2 == '\0')) &&
-     (cVar2 = FUN_4a206((LONG)DAT_7346a), cVar2 == '\x01')) {
+     (cVar2 = FUN_4a206((LONG)DAT_7346a), cVar2 == 1)) {
     DAT_757f2 = CurrentPlayer;
     FUN_41876();
+  }
+  return;
+}
+
+/*
+ * FUN_4a696   [$4a696, original module m4a61c]
+ * called from: FUN_4a74e
+ */
+void FUN_4a696(void)
+
+{
+  BYTE cVar1;
+  
+  cVar1 = 1;
+  if (CurrentPlayer->status != 7) {
+    cVar1 = FUN_4a206((LONG)DAT_7346e);
+  }
+  if ((cVar1 == 1) && (CurrentPlayer->status == 7)) {
+    CurrentPlayer->status = 0;
+    CurrentPlayer->active = 1;
+    CurrentPlayer->hp = 1;
   }
   return;
 }

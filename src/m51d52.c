@@ -16,19 +16,19 @@ WORD FUN_51d52(LONG p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_a=-$a, local_8=-$8, local_6=-$6 */
-  UBYTE *puVar1;
+  Player *pPVar1;
 
   
-  puVar1 = (UBYTE *)FUN_51b80((UBYTE *)p1,0);
-  FUN_553a0(puVar1,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),2);
-  puVar1 = puVar1 + 2;
+  pPVar1 = (Player *)FUN_51b80((Player *)p1,0);
+  FUN_553a0(pPVar1,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),2);
+  pPVar1 = (Player *)((LONG)&pPVar1->next + 2);
   do {
     if ((*(WORD *)((UBYTE *)frame_ + 2)) < 1) {
       return -1;
     }
     (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + -1;
-    FUN_553a0(puVar1,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)),4);
-    puVar1 = puVar1 + 4;
+    FUN_553a0(pPVar1,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)),4);
+    pPVar1 = (Player *)&pPVar1->effects;
   } while ((*(WORD *)((UBYTE *)frame_ + 4)) != p2);
   return (*(WORD *)((UBYTE *)frame_ + 6));
 }
@@ -88,7 +88,7 @@ LONG FUN_51e4e(WORD p1,WORD p2)
   if (sVar3 == 0x10) {
     if ((((LONG *)((UBYTE *)frame_ + 8))[0] == 0x474c4942) && ((*(BYTE *)((UBYTE *)frame_ + 18)) == '\0')) {
       if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 16)) <= p2)) {
-        FUN_4e5b8((LONG)LAB_51f50,p2,(*(WORD *)((UBYTE *)frame_ + 16)));
+        FUN_4e5b8((LONG)LAB_51f50 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 16)));
         lVar1 = 0;
       }
       else {
@@ -105,7 +105,7 @@ LONG FUN_51e4e(WORD p1,WORD p2)
       }
     }
     else {
-      FUN_4e5b8((LONG)LAB_51f36,(WORD)(*(BYTE *)((UBYTE *)frame_ + 18)));
+      FUN_4e5b8((LONG)LAB_51f36 /* "Invalid Library File (%d)" */,(WORD)(*(BYTE *)((UBYTE *)frame_ + 18)));
       lVar1 = -1;
     }
   }

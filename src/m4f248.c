@@ -55,7 +55,7 @@ void FUN_4f278(WORD p1,LONG p2)
   while (p2 == 0) {
     p2 = FUN_54492();
   }
-  for (iVar2 = 0; iVar2 < (WORD)(UWORD)*(UBYTE *)((LONG)psVar3 + 3); iVar2 = iVar2 + 1) {
+  for (iVar2 = 0; iVar2 < (WORD)(UWORD)*(UBYTE *)((LONG)psVar3 + 3); iVar2++) {
     (&DAT_77da6)[(LONG)iVar2 * 0xe] = *(UBYTE *)(psVar3 + 1);
     (&DAT_77da7)[(LONG)iVar2 * 0xe] = 3;
     (&DAT_77da2)[(LONG)iVar2 * 7] = sVar1;

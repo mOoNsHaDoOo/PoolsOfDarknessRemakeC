@@ -47,7 +47,7 @@ BYTE FUN_4e29c(void)
      (cVar1 = FUN_56f08(), cVar1 == '\0')) {
     return '\0';
   }
-  return '\x01';
+  return 1;
 }
 
 /*
@@ -288,7 +288,7 @@ void FUN_4e52e(WORD p1,WORD p2)
 
 /*
  * FUN_4e58c   [$4e58c, original module m4e220]
- * called from: FUN_1d248, FUN_1f640, FUN_2cb00, FUN_2cd42, FUN_2d8a0, FUN_37f40, FUN_4e6aa, FUN_4ec0c ...
+ * called from: FUN_1d248, FUN_1f640, FUN_2cd42, FUN_2d8a0, FUN_37f40, FUN_4e6aa, FUN_4ec0c, FUN_50f72 ...
  */
 void FUN_4e58c(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
@@ -297,13 +297,13 @@ void FUN_4e58c(WORD p1,WORD p2,WORD p3,LONG p4,...)
   
   FUN_4e4c6(p3);
   FUN_4e4e0(p1,p2);
-  FUN_4e562((LONG)LAB_4e5b4,p4,&uStack0000000e);
+  FUN_4e562((LONG)LAB_4e5b4 /* "%r" */,p4,&uStack0000000e);
   return;
 }
 
 /*
  * FUN_4e5b8   [$4e5b8, original module m4e220]
- * called from: FUN_26eea, FUN_27724, FUN_3d302, FUN_3d3fc, FUN_3da52, FUN_3fa6c, FUN_4bd9a, FUN_4e67c ...
+ * called from: FUN_26eea, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4bd9a, FUN_4e67c, FUN_4f100, FUN_4f354 ...
  */
 void FUN_4e5b8(LONG p1,...)
 
@@ -318,7 +318,7 @@ void FUN_4e5b8(LONG p1,...)
   FUN_53650(0x1fa0,8000,0x1fa4,0x1fe0,0xf);
   FUN_4e4c6(0xf0);
   FUN_4e4e0(0x1fa0,8000);
-  FUN_4e562((LONG)LAB_4e672,p1,&uStack00000008);
+  FUN_4e562((LONG)LAB_4e672 /* "Error: %r" */,p1,&uStack00000008);
   FUN_574ba();
   FUN_4e2be();
   do {

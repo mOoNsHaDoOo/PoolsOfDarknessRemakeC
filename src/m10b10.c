@@ -5,14 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_721a8;
-extern volatile UBYTE DAT_72727;
 extern __far BYTE LAB_10e2c[];
 extern __far BYTE LAB_10e48[];
 extern __far BYTE LAB_10e6c[];
 extern __far BYTE LAB_10e90[];
-extern volatile UBYTE SpellTable;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_10b10   [$10b10, original module m10b10]
@@ -29,15 +28,16 @@ void FUN_10b10(void)
   UBYTE bVar5;
   UWORD uVar6;
   UBYTE bVar7;
-  UBYTE *p1;
-  LONG lVar8;
+  Player *p1;
+  Item *pIVar8;
   LONG lVar9;
-  UBYTE bVar10;
+  Item *pIVar10;
+  UBYTE bVar11;
 
   
   cVar4 = FUN_103be(3);
   if (cVar4 != '\0') {
-    bVar10 = false;
+    bVar11 = false;
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
     (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_45944(6);
     if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
@@ -46,16 +46,16 @@ void FUN_10b10(void)
     else {
       bVar3 = true;
       cVar4 = FUN_33b64(6,9,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
-      bVar10 = cVar4 != '\0';
-      if (!bVar10) {
+      bVar11 = cVar4 != '\0';
+      if (!bVar11) {
         FUN_10198(CurrentPlayer);
       }
     }
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
-    while (!bVar10) {
+    while (!bVar11) {
       bVar5 = FUN_33b64(3,3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       if (bVar5 == 0) {
-        bVar10 = true;
+        bVar11 = true;
         if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
           FUN_29bce(CurrentPlayer,"has no copyable scrolls",10,1);
         }
@@ -66,84 +66,82 @@ void FUN_10b10(void)
       else {
         bVar3 = true;
         if (((&DAT_721a8)[(WORD)(bVar5 - 1) % 8] &
-            CurrentPlayer[(LONG)((WORD)(bVar5 - 1) / 8) + 0x159]) == 0) {
-          p1 = *(UBYTE **)(CurrentPlayer + 8);
+            CurrentPlayer->spellbook[(LONG)((WORD)(bVar5 - 1) / 8) + 0x8d]) == 0) {
+          p1 = (Player *)CurrentPlayer->items;
           bVar2 = false;
-          while ((p1 != (UBYTE *)0x0 && (!bVar2))) {
+          while ((p1 != (Player *)0x0 && (!bVar2))) {
             cVar4 = ItemHoldsSpells(p1);
             if (cVar4 != '\0') {
-              if (p1[0x2e] == 'I') {
-                lVar8 = *(LONG *)(p1 + 0x42);
-                for (bVar7 = 1; bVar7 <= (UBYTE)p1[0x3a]; bVar7 = bVar7 + 1) {
+              if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
+                lVar9 = *(LONG *)((LONG)&p1->turn + 2);
+                for (bVar7 = 1; bVar7 <= *(UBYTE *)((LONG)p1->readied + 0x2e); bVar7++) {
                   for (uVar6 = 1; (UBYTE)uVar6 < 4; uVar6 = (UWORD)(UBYTE)((UBYTE)uVar6 + 1)) {
-                    if (((!bVar2) && ((*(UBYTE *)(lVar8 + 0x3e + (LONG)(WORD)uVar6) & 0x80) != 0)) &&
-                       ((*(UBYTE *)(lVar8 + 0x3e + (LONG)(WORD)uVar6) & 0x7f) == bVar5)) {
-                      FUN_29b9e((LONG)LAB_10e48);
+                    if (((!bVar2) && ((*(UBYTE *)(lVar9 + 0x3e + (LONG)(WORD)uVar6) & 0x80) != 0)) &&
+                       ((*(UBYTE *)(lVar9 + 0x3e + (LONG)(WORD)uVar6) & 0x7f) == bVar5)) {
+                      FUN_29b9e((LONG)LAB_10e48 /* "You are already scribing that spell" */);
                       bVar2 = true;
                     }
                   }
-                  lVar8 = *(LONG *)(lVar8 + 0x42);
+                  lVar9 = *(LONG *)(lVar9 + 0x42);
                 }
               }
               else {
                 for (uVar6 = 1; (UBYTE)uVar6 < 4; uVar6 = (UWORD)(UBYTE)((UBYTE)uVar6 + 1)) {
-                  if (((p1[(LONG)(WORD)uVar6 + 0x3e] & 0x80) != 0) &&
-                     ((p1[(LONG)(WORD)uVar6 + 0x3e] & 0x7f) == bVar5)) {
-                    FUN_29b9e((LONG)LAB_10e6c);
+                  if (((*(UBYTE *)((LONG)p1->readied + (LONG)(WORD)uVar6 + 0x32) & 0x80) != 0) &&
+                     ((*(UBYTE *)((LONG)p1->readied + (LONG)(WORD)uVar6 + 0x32) & 0x7f) == bVar5)) {
+                    FUN_29b9e((LONG)LAB_10e6c /* "You are already scribing that spell" */);
                     bVar2 = true;
                   }
                 }
               }
             }
-            p1 = *(UBYTE **)(p1 + 0x2a);
+            p1 = *(Player **)((LONG)p1->readied + 0x1e);
           }
           if (!bVar2) {
-            if (CurrentPlayer
-                [(LONG)(WORD)((UBYTE)(&DAT_72727)[(ULONG)bVar5 * 0x10] - 1) +
-                 (LONG)(WORD)(BYTE)(&SpellTable)[(ULONG)bVar5 * 0x10] * 9 + 0x169] == '\0') {
-              FUN_29b9e((LONG)LAB_10e90);
+            if (CurrentPlayer->spells_per_level
+                [(LONG)(WORD)(SpellTable[bVar5].spell_level - 1) +
+                 (LONG)(WORD)(BYTE)SpellTable[bVar5].spell_class * 9] == 0) {
+              FUN_29b9e((LONG)LAB_10e90 /* "You can not scribe that spell." */);
             }
             else {
-              lVar8 = *(LONG *)(CurrentPlayer + 8);
-              while ((lVar8 != 0 && (!bVar2))) {
-                if (*(BYTE *)(lVar8 + 0x2e) == 'I') {
-                  lVar9 = *(LONG *)(lVar8 + 0x42);
-                  for (bVar7 = 1; bVar7 <= *(UBYTE *)(lVar8 + 0x3a); bVar7 = bVar7 + 1) {
+              pIVar8 = CurrentPlayer->items;
+              while ((pIVar8 != (Item *)0x0 && (!bVar2))) {
+                if (pIVar8->type == 0x49) {
+                  pIVar10 = pIVar8->contents;
+                  for (bVar7 = 1; bVar7 <= pIVar8->unk_03a; bVar7++) {
                     uVar6 = 1;
                     do {
-                      if (*(UBYTE *)(lVar9 + 0x3e + (LONG)(WORD)uVar6) == bVar5) {
-                        *(UBYTE *)(lVar9 + 0x3e + (LONG)(WORD)uVar6) =
-                             *(UBYTE *)(lVar9 + 0x3e + (LONG)(WORD)uVar6) | 0x80;
+                      if (pIVar10->spell_slot[(WORD)uVar6] == bVar5) {
+                        pIVar10->spell_slot[(WORD)uVar6] = pIVar10->spell_slot[(WORD)uVar6] | 0x80;
                         bVar2 = true;
                       }
                       bVar1 = (BYTE)uVar6 + 1;
                       uVar6 = (UWORD)bVar1;
                     } while ((bVar1 < 4) && (!bVar2));
-                    lVar9 = *(LONG *)(lVar9 + 0x42);
+                    pIVar10 = pIVar10->contents;
                     if (bVar2) {
-                      bVar7 = *(UBYTE *)(lVar8 + 0x3a);
+                      bVar7 = pIVar8->unk_03a;
                     }
                   }
                 }
                 else {
                   uVar6 = 1;
                   do {
-                    if (*(UBYTE *)(lVar8 + 0x3e + (LONG)(WORD)uVar6) == bVar5) {
-                      *(UBYTE *)(lVar8 + 0x3e + (LONG)(WORD)uVar6) =
-                           *(UBYTE *)(lVar8 + 0x3e + (LONG)(WORD)uVar6) | 0x80;
+                    if (pIVar8->spell_slot[(WORD)uVar6] == bVar5) {
+                      pIVar8->spell_slot[(WORD)uVar6] = pIVar8->spell_slot[(WORD)uVar6] | 0x80;
                       bVar2 = true;
                     }
                     bVar7 = (BYTE)uVar6 + 1;
                     uVar6 = (UWORD)bVar7;
                   } while ((bVar7 < 4) && (!bVar2));
                 }
-                lVar8 = *(LONG *)(lVar8 + 0x2a);
+                pIVar8 = pIVar8->next;
               }
             }
           }
         }
         else {
-          FUN_29b9e((LONG)LAB_10e2c);
+          FUN_29b9e((LONG)LAB_10e2c /* "You already know that spell" */);
         }
       }
     }

@@ -42,7 +42,7 @@ void FUN_571da(void)
     if ((&DAT_73f24)[(LONG)iVar1 * 2] != 0) {
       FreeMem((UBYTE *)(&DAT_73f24)[(LONG)iVar1 * 2],0x44);
     }
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 4);
   FUN_571ca();
   FreeMem(DAT_7571c,0x12);

@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e19;
 extern volatile UBYTE DAT_74e1a;
 extern volatile LONG DAT_757ac;
@@ -54,7 +54,7 @@ void FUN_2e420(void)
     FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)*(UBYTE *)(DAT_757ac + 0x37),
               &DAT_772b8);
   }
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   return;
 }
 
@@ -67,7 +67,7 @@ void FUN_2e46a(WORD p1)
 {
   FUN_54424();
   if ((UBYTE)p1 == 0xff) {
-    if (((DAT_7743c != '\x04') || (DAT_75b12 == '\x04')) &&
+    if (((DAT_7743c != 4) || (DAT_75b12 == 4)) &&
        ((DAT_772b6 != '\0' || (DAT_7743a != '\0')))) {
       DAT_76950 = 0;
       DAT_77433 = 1;
@@ -82,9 +82,9 @@ void FUN_2e46a(WORD p1)
   else {
     DAT_77433 = 1;
     DAT_772b9 = 1;
-    DAT_772b6 = '\x01';
+    DAT_772b6 = 1;
     if ((UBYTE)p1 < 0xf0) {
-      FUN_3d8a4(&LAB_2e53c,p1 & 0xff,0,&DAT_77434);
+      FUN_3d8a4(&LAB_2e53c /* "PIC" */,p1 & 0xff,0,&DAT_77434);
       FUN_3d83a(3,3,1,0);
       DAT_77433 = 1;
     }
@@ -92,7 +92,7 @@ void FUN_2e46a(WORD p1)
       FUN_3dad4(p1 & 0xff);
       FUN_3db3a();
       DAT_77433 = 1;
-      if (DAT_75b12 == '\x03') {
+      if (DAT_75b12 == 3) {
         FUN_3cfc4();
       }
       else {
@@ -137,7 +137,7 @@ void FUN_2e5aa(void)
   p2 = FUN_2d128((LONG)FUN_2e61c,10,0,0x28);
   strcpy((LONG)local_55,p2);
   if (local_55[0] == '\0') {
-    strcpy((LONG)local_55,(LONG)LAB_2e61d);
+    strcpy((LONG)local_55,(LONG)LAB_2e61d /* " " */);
   }
   FUN_20e64(p1,local_55);
   return;
@@ -150,7 +150,7 @@ void FUN_2e5aa(void)
 void FUN_2e7e6(void)
 
 {
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   if ((&DAT_772aa)[(WORD)(UWORD)DAT_7759e] == '\0') {
     FUN_216a0();
   }
@@ -198,7 +198,7 @@ void FUN_2e856(void)
     DAT_76951 = 0;
     FUN_4bcf6((UWORD)bVar2,0);
   }
-  if (((DAT_7743c == '\x03') && (DAT_75b12 != '\x03')) && (DAT_779c0 != '\0')) {
+  if (((DAT_7743c == 3) && (DAT_75b12 != 3)) && (DAT_779c0 != '\0')) {
     FUN_4e02e();
     FUN_28e32(CurrentPlayer);
     FUN_2ad2e();

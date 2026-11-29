@@ -38,7 +38,7 @@ _FUN_41f36:
 	move.w	#$a,-(sp)
 	move.l	_DAT_72030(a4),-(sp)
 	pea	_LAB_41fb3(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	a2,-(sp)

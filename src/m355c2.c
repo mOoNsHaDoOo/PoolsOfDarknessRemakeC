@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71ea6;
 extern volatile UBYTE DAT_7234b;
 extern volatile UBYTE DAT_7234e;
@@ -24,22 +24,18 @@ void FUN_355c2(WORD p1)
   UBYTE *puVar1;
   UWORD uVar2;
   UBYTE bVar3;
-  UBYTE abStackY_8024 [32788];   /* Ghidra: 32724 */
   WORD p3;
   ULONG uVar4;
   UBYTE abStack_24 [96];   /* Ghidra: 32 */
   
-  uVar4 = (ULONG)CONCAT12(*(UBYTE *)(CurrentPlayer + 0xbc),(UWORD)*(UBYTE *)(CurrentPlayer + 0xbd))
-  ;
+  uVar4 = (ULONG)CONCAT12(CurrentPlayer->unk_0bc,(UWORD)CurrentPlayer->unk_0bd);
   puVar1 = (UBYTE *)
-           FUN_3d578((LONG)LAB_35780,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)*(UBYTE *)(CurrentPlayer + 0xbe)])
-  ;
+           FormatText((LONG)LAB_35780 /* "CBODY%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->unk_0be]);
   FUN_46cea(puVar1,(WORD)(uVar4 >> 0x10),(WORD)uVar4);
-  p3 = *(UBYTE *)(CurrentPlayer + 0xbd) + 0x4a;
-  uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0xbb);
+  p3 = CurrentPlayer->unk_0bd + 0x4a;
+  uVar2 = (UWORD)CurrentPlayer->unk_0bb;
   puVar1 = (UBYTE *)
-           FUN_3d578((LONG)LAB_35788,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)*(UBYTE *)(CurrentPlayer + 0xbe)])
-  ;
+           FormatText((LONG)LAB_35788 /* "CHEAD%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->unk_0be]);
   FUN_46cea(puVar1,uVar2,p3);
   if ((BYTE)p1 != '\0') {
     uVar2 = 0;
@@ -49,14 +45,16 @@ void FUN_355c2(WORD p1)
     }
     for (uVar2 = 0; (UBYTE)uVar2 < 6; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
       abStack_24[(WORD)(UWORD)(UBYTE)(&DAT_7234e)[(WORD)(UWORD)(UBYTE)(&DAT_71ea6)[(WORD)uVar2]]] =
-           (&DAT_7234e)[(WORD)(*(UBYTE *)(CurrentPlayer + 0xbf + (LONG)(WORD)uVar2) & 0xf)];
+           (&DAT_7234e)
+           [(WORD)((UBYTE)CurrentPlayer->damage_bonus_base[(LONG)(WORD)uVar2 + 0xe] & 0xf)];
       abStack_24[(WORD)(UWORD)(UBYTE)(&DAT_72356)[(WORD)(UWORD)(UBYTE)(&DAT_71ea6)[(WORD)uVar2]]] =
-           (&DAT_7234e)[(WORD)(*(UBYTE *)(CurrentPlayer + 0xbf + (LONG)(WORD)uVar2) & 0xf0) >> 4];
+           (&DAT_7234e)
+           [(WORD)((UBYTE)CurrentPlayer->damage_bonus_base[(LONG)(WORD)uVar2 + 0xe] & 0xf0) >> 4];
     }
-    FUN_2c7e4((LONG)abStack_24,(UWORD)*(UBYTE *)(CurrentPlayer + 0xbd),DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,*(UBYTE *)(CurrentPlayer + 0xbd) + 0x25,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,*(UBYTE *)(CurrentPlayer + 0xbd) + 0x4a,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,*(UBYTE *)(CurrentPlayer + 0xbd) + 0x6f,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,(UWORD)CurrentPlayer->unk_0bd,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->unk_0bd + 0x25,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->unk_0bd + 0x4a,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->unk_0bd + 0x6f,DAT_77942);
   }
   FUN_27032();
   FUN_489ce();

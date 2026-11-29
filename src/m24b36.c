@@ -36,12 +36,12 @@ void FUN_24b80(UBYTE *p1,UBYTE *p2,WORD p3)
   if ((BYTE)p3 == '\0') {
     if ((p2[4] & 0x20) == 0) {
       p2[4] = p2[4] + ' ';
-      FUN_29bce(p1,&LAB_24be2,10,1);
+      FUN_29bce((Player *)p1,&LAB_24be2 /* "ages" */,10,1);
       *(WORD *)(p1 + 0x52) = *(WORD *)(p1 + 0x52) + 1;
       DAT_75b81 = 1;
     }
-    DAT_7791c = DAT_7791c * '\x02';
-    DAT_76acd = DAT_76acd * '\x02';
+    DAT_7791c = DAT_7791c * 2;
+    DAT_76acd = DAT_76acd * 2;
   }
   return;
 }

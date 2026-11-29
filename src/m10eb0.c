@@ -12,7 +12,7 @@ extern UBYTE * volatile DAT_757c2;
 extern __far BYTE LAB_111f2[];
 extern __far BYTE LAB_111f6[];
 extern __far BYTE LAB_1120a[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_10eb0   [$10eb0, original module m10eb0]
@@ -21,7 +21,7 @@ extern ULONG * volatile PartyList;
 void FUN_10eb0(WORD p1,LONG p2,UBYTE *p3)
 
 {
-  FUN_3d302((UBYTE *)(*(LONG *)p3 + 0x2a),0x2e,DAT_757c2);
+  PoolAlloc((UBYTE *)(*(LONG *)p3 + 0x2a),0x2e,DAT_757c2);
   *(ULONG *)p3 = *(ULONG *)(*(LONG *)p3 + 0x2a);
   *(ULONG *)(*(LONG *)p3 + 0x2a) = 0;
   strcpy(*(LONG *)p3,p2);
@@ -41,25 +41,25 @@ void FUN_10ef6(void)
   UBYTE bVar2;
   LONG p2;
   BYTE cVar3;
-  UBYTE *pbVar4;
-  ULONG *puVar5;
-  UBYTE **p3;
+  Effect *pEVar4;
+  Player *pPVar5;
+  Player **p3;
 
   
-  FUN_3d302((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)),0x2e,DAT_757c2);
-  (*(UBYTE * *)((UBYTE *)frame_ + 44)) = (*(UBYTE * *)((UBYTE *)frame_ + 48));
-  (*(UBYTE * *)((UBYTE *)frame_ + 48))[0x29] = 1;
-  *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 48)) + 0x2a) = 0;
-  puVar5 = PartyList;
-  strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 48)),(LONG)(PartyList + 0x18));
-  for (; puVar5 != (ULONG *)0x0; puVar5 = (ULONG *)*puVar5) {
+  PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 48)),0x2e,DAT_757c2);
+  (*(Player * *)((UBYTE *)frame_ + 44)) = (*(Player * *)((UBYTE *)frame_ + 48));
+  *(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 48))->readied + 0x1d) = 1;
+  *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 48))->readied + 0x1e) = 0;
+  pPVar5 = PartyList;
+  strcpy((LONG)(*(Player * *)((UBYTE *)frame_ + 48)),(LONG)PartyList->name);
+  for (; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
     cVar3 = '\0';
-    if (puVar5 != PartyList) {
-      FUN_10eb0(1,(LONG)(puVar5 + 0x18),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+    if (pPVar5 != PartyList) {
+      FUN_10eb0(1,(LONG)pPVar5->name,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
     }
-    for (pbVar4 = (UBYTE *)puVar5[1]; pbVar4 != (UBYTE *)0x0; pbVar4 = *(UBYTE **)(pbVar4 + 6)) {
+    for (pEVar4 = pPVar5->effects; pEVar4 != (Effect *)0x0; pEVar4 = pEVar4->next) {
       bVar2 = true;
-      bVar1 = *pbVar4;
+      bVar1 = pEVar4->type;
       if ((((((((bVar1 == 1) || (bVar1 == 2)) || (bVar1 == 4)) ||
              (((bVar1 == 5 || (bVar1 == 6)) || ((bVar1 == 8 || ((bVar1 == 9 || (bVar1 == 10))))))))
             || ((bVar1 == 0xc ||
@@ -81,30 +81,30 @@ void FUN_10ef6(void)
             ((bVar1 == 0x5d || (bVar1 == 0x62)))) ||
            ((bVar1 == 0x73 || (((bVar1 == 0x77 || (bVar1 == 0x79)) || (bVar1 == 0x7a)))))) ||
           ((bVar1 == 0x7b || (bVar1 == 0x7e)))))) {
-        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&DAT_71fa8)[*pbVar4]);
+        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&DAT_71fa8)[pEVar4->type]);
       }
       else {
         bVar2 = false;
       }
       if (bVar2) {
-        cVar3 = cVar3 + '\x01';
-        p3 = &(*(UBYTE * *)((UBYTE *)frame_ + 44));
-        p2 = FUN_3d578((LONG)LAB_111f2,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
+        cVar3++;
+        p3 = &(*(Player * *)((UBYTE *)frame_ + 44));
+        p2 = FormatText((LONG)LAB_111f2 /* " %s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
         FUN_10eb0(0,p2,(UBYTE *)p3);
       }
     }
     if (cVar3 == '\0') {
-      FUN_10eb0(0,(LONG)LAB_111f6,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+      FUN_10eb0(0,(LONG)LAB_111f6 /* " <No Spell Effects>" */,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
     }
-    FUN_10eb0(0,(LONG)LAB_1120a,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+    FUN_10eb0(0,(LONG)LAB_1120a /* " " */,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
   }
   (*(UBYTE *)((UBYTE *)frame_ + 43)) = 1;
   (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
   FUN_4df80();
   FUN_37f0a(1);
-  FUN_39b60((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(UBYTE * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
-            (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
-  FUN_38438((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)));
+  FUN_39b60((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(Player * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
+            (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
+  FUN_38438((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 48)));
   FUN_2ac02();
   return;
 }

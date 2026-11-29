@@ -9,7 +9,7 @@
 	xref	_FUN_4c210
 	xref	_FUN_4ceea
 	xref	_FUN_4cf3a
-	xref	_FUN_4cf8a
+	xref	_DualClassLevel
 	xref	_FUN_4cfd6
 	xref	_FUN_4cff8
 	xref	_FUN_4d01e
@@ -44,7 +44,7 @@
 
 ; _FUN_4cf3a [$4cf3a-$4cf8a] is implemented in C (src/)
 
-; _FUN_4cf8a [$4cf8a-$4cfd6] is implemented in C (src/)
+; _DualClassLevel [$4cf8a-$4cfd6] is implemented in C (src/)
 
 ; _FUN_4cfd6 [$4cfd6-$4cff8] is implemented in C (src/)
 
@@ -624,7 +624,7 @@ _LAB_4d5cc:
 	addq.w	#4,sp
 	addq.w	#4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#0,d2
 	lea	30(sp),sp
 	bra.w	_LAB_4d71e
@@ -658,11 +658,11 @@ _LAB_4d63c:
 	move.b	0(a0,d0.w),d1
 	addq.w	#1,d1
 	move.w	d1,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_LAB_4d967(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
@@ -671,7 +671,7 @@ _LAB_4d63c:
 	move.b	-3(a5),d0
 	move.w	d0,-(sp)
 	move.w	#6,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 	bra.w	_LAB_4d71c
 _LAB_4d6c6:
@@ -689,11 +689,11 @@ _LAB_4d6c6:
 	move.b	0(a0,d0.w),d1
 	addq.w	#1,d1
 	move.w	d1,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_LAB_4d979(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
@@ -702,7 +702,7 @@ _LAB_4d6c6:
 	move.b	-3(a5),d0
 	move.w	d0,-(sp)
 	move.w	#6,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 _LAB_4d71c:
 	addq.b	#1,d2
@@ -834,7 +834,7 @@ _LAB_4d85c:
 	clr.w	-(sp)
 	move.w	#$69,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	lea	12(sp),sp
 _LAB_4d8a4:
 	movea.l	_CurrentPlayer(a4),a0
@@ -852,7 +852,7 @@ _LAB_4d8a4:
 	clr.w	-(sp)
 	move.w	#8,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	lea	12(sp),sp
 _LAB_4d8de:
 	movea.l	_CurrentPlayer(a4),a0

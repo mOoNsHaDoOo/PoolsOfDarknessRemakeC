@@ -20,7 +20,7 @@ void FUN_51f66(WORD p1,LONG p2,WORD p3)
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   strcpy((LONG)auStack_53,p2);
-  FUN_56768(auStack_53,(LONG)LAB_51fa0,0);
+  FUN_56768(auStack_53,(LONG)LAB_51fa0 /* "BTX" */,0);
   FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
   return;
 }
@@ -41,7 +41,7 @@ WORD FUN_52024(WORD p1)
   if (0 < DAT_75590) {
     sVar2 = FUN_560a4(p1,DAT_75594,DAT_75590);
     if (sVar2 == DAT_75590) {
-      cVar3 = '\x01';
+      cVar3 = 1;
       goto L_5205e;
     }
   }
@@ -61,7 +61,7 @@ WORD FUN_52066(WORD p1,LONG p2,WORD p3,LONG p4)
   DAT_75592 = p3;
   DAT_75594 = p4;
   strcpy((LONG)auStack_53,p2);
-  FUN_56768(auStack_53,(LONG)LAB_520b2,0);
+  FUN_56768(auStack_53,(LONG)LAB_520b2 /* "GLB" */,0);
   FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,FUN_52024);
   return DAT_75590;
 }

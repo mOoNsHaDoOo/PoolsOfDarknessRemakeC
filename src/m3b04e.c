@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 
 /*
  * FUN_3b04e   [$3b04e, original module m3b04e]
@@ -37,13 +37,13 @@ L_3b064:
   }
   if (uVar1 == 2) {
 L_3b086:
-    CurrentPlayer[0x81] = CurrentPlayer[0x81] + '\x01';
+    CurrentPlayer->hp_max++;
     bVar3 = FUN_34096(CurrentPlayer);
-    if (bVar3 < (UBYTE)CurrentPlayer[0x81]) {
-      cVar2 = FUN_34096(CurrentPlayer);
-      CurrentPlayer[0x81] = cVar2;
+    if (bVar3 < CurrentPlayer->hp_max) {
+      bVar3 = FUN_34096(CurrentPlayer);
+      CurrentPlayer->hp_max = bVar3;
     }
-    CurrentPlayer[0x191] = CurrentPlayer[0x81];
+    CurrentPlayer->hp = CurrentPlayer->hp_max;
   }
   else {
     if (uVar1 != 3) {
@@ -62,13 +62,13 @@ L_3b086:
         goto L_3b064;
       }
     }
-    CurrentPlayer[0x81] = CurrentPlayer[0x81] + -1;
+    CurrentPlayer->hp_max--;
     bVar3 = FUN_39e28(CurrentPlayer);
-    if ((UBYTE)CurrentPlayer[0x81] < bVar3) {
-      cVar2 = FUN_39e28(CurrentPlayer);
-      CurrentPlayer[0x81] = cVar2;
+    if (CurrentPlayer->hp_max < bVar3) {
+      bVar3 = FUN_39e28(CurrentPlayer);
+      CurrentPlayer->hp_max = bVar3;
     }
-    CurrentPlayer[0x191] = CurrentPlayer[0x81];
+    CurrentPlayer->hp = CurrentPlayer->hp_max;
   }
 L_3b162:
   FUN_3b3b8(0,7);

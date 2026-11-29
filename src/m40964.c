@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile BYTE DAT_76c52;
 
 /*
@@ -15,17 +15,17 @@ extern volatile BYTE DAT_76c52;
 void FUN_40964(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   p1 = DAT_757f2;
-  if ((DAT_757f2 != (UBYTE *)0x0) && (DAT_76c52 != '\0')) {
+  if ((DAT_757f2 != (Player *)0x0) && (DAT_76c52 != '\0')) {
     cVar1 = FUN_22e88(DAT_757f2,4,0);
     if (cVar1 == '\0') {
       cVar1 = FUN_2a6c6(p1,0xc,auStack_8);
       if (cVar1 != '\0') {
-        FUN_21e98((LONG)p1,0xc,(UBYTE *)0x0);
+        FUN_21e98(p1,0xc,(UBYTE *)0x0);
         FUN_233ac(p1,0);
         FUN_29bce(p1,"has been reduced",10,1);
       }

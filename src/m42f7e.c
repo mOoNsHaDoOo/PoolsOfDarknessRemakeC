@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_71e91;
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
@@ -31,61 +31,61 @@ void FUN_42f7e(void)
 void FUN_42f9e(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   LONG lVar1;
   BYTE cVar2;
-  BYTE cVar3;
+  UBYTE bVar3;
   BYTE cVar4;
-  LONG lVar5;
-  UBYTE bVar6;
+  BYTE cVar5;
+  ULONG uVar6;
   WORD p1_00;
   UBYTE local_6;
   
   p1 = DAT_757f2;
-  bVar6 = 0;
-  cVar4 = '\x11';
-  lVar5 = 0x7fffffff;
+  bVar3 = 0;
+  cVar5 = 0x11;
+  uVar6 = 0x7fffffff;
   local_6 = 0;
-  for (cVar3 = '\0'; cVar3 < '\a'; cVar3 = cVar3 + '\x01') {
-    if (DAT_757f2[(LONG)(WORD)cVar3 + 0x96] != '\0') {
-      local_6 = local_6 + 1;
+  for (cVar4 = '\0'; cVar4 < 7; cVar4++) {
+    if (DAT_757f2->level[(LONG)(WORD)cVar4 + -7] != 0) {
+      local_6++;
     }
   }
-  for (cVar3 = '\0'; p1_00 = (WORD)((ULONG)p1 >> 0x10), cVar3 < '\a'; cVar3 = cVar3 + '\x01') {
-    if ((UBYTE)p1[(LONG)(WORD)cVar3 + 0x9d] < (UBYTE)p1[(LONG)(WORD)cVar3 + 0x96]) {
-      bVar6 = (p1[(LONG)(WORD)cVar3 + 0x96] - p1[(LONG)(WORD)cVar3 + 0x9d]) + bVar6;
-      lVar1 = FUN_4d068(p1_00,(WORD)p1,(UBYTE)p1[(LONG)(WORD)cVar3 + 0x9d] + 1,(WORD)cVar3);
-      if (lVar1 <= lVar5) {
-        lVar5 = FUN_4d068(p1_00,(WORD)p1,(UBYTE)p1[(LONG)(WORD)cVar3 + 0x9d] + 1,(WORD)cVar3);
-        cVar4 = cVar3;
+  for (cVar4 = '\0'; p1_00 = (WORD)((ULONG)p1 >> 0x10), cVar4 < 7; cVar4++) {
+    if (p1->level[(WORD)cVar4] < p1->level[(LONG)(WORD)cVar4 + -7]) {
+      bVar3 = (p1->level[(LONG)(WORD)cVar4 + -7] - p1->level[(WORD)cVar4]) + bVar3;
+      lVar1 = FUN_4d068(p1_00,(WORD)p1,p1->level[(WORD)cVar4] + 1,(WORD)cVar4);
+      if (lVar1 <= (LONG)uVar6) {
+        uVar6 = FUN_4d068(p1_00,(WORD)p1,p1->level[(WORD)cVar4] + 1,(WORD)cVar4);
+        cVar5 = cVar4;
       }
     }
   }
-  if (cVar4 != '\x11') {
-    if ((UBYTE)p1[0x81] < (UBYTE)p1[0xb6]) {
-      cVar3 = (BYTE)((WORD)((UWORD)(UBYTE)p1[0xb6] - (UWORD)(UBYTE)p1[0x81]) / (WORD)(UWORD)bVar6);
-      if ((UBYTE)p1[(LONG)(WORD)cVar4 + 0x9d] + 1 < (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar4]) {
-        cVar2 = FUN_2b8f0(p1,(WORD)cVar4);
+  if (cVar5 != 0x11) {
+    if (p1->hp_max < p1->unk_0b6) {
+      cVar4 = (BYTE)((WORD)((UWORD)p1->unk_0b6 - (UWORD)p1->hp_max) / (WORD)(UWORD)bVar3);
+      if (p1->level[(WORD)cVar5] + 1 < (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar5]) {
+        cVar2 = FUN_2b8f0(p1,(WORD)cVar5);
         cVar2 = (BYTE)((WORD)cVar2 / (WORD)(UWORD)local_6);
       }
       else {
         cVar2 = '\0';
       }
-      p1[0x191] = cVar3 + p1[0x191];
-      p1[0xb8] = p1[0xb8] + (cVar3 - cVar2);
-      p1[0x81] = cVar3 + p1[0x81];
+      p1->hp = cVar4 + p1->hp;
+      p1->unk_0b8 = p1->unk_0b8 + (cVar4 - cVar2);
+      p1->hp_max = cVar4 + p1->hp_max;
     }
-    p1[(LONG)(WORD)cVar4 + 0x9d] = p1[(LONG)(WORD)cVar4 + 0x9d] + '\x01';
+    p1->level[(WORD)cVar5] = p1->level[(WORD)cVar5] + 1;
     FUN_4c210(p1);
-    if ((bVar6 == 1) && (*(LONG *)(p1 + 0x44) < *(LONG *)(p1 + 0x48))) {
-      *(ULONG *)(p1 + 0x44) = *(ULONG *)(p1 + 0x48);
+    if ((bVar3 == 1) && ((LONG)p1->experience < (LONG)p1->experience_max)) {
+      p1->experience = p1->experience_max;
     }
     else {
-      *(LONG *)(p1 + 0x44) = lVar5;
+      p1->experience = uVar6;
     }
   }
-  cVar3 = FUN_2b4d8(p1);
-  p1[0xcb] = cVar3;
+  bVar3 = FUN_2b4d8(p1);
+  p1->unk_0cb = bVar3;
   return;
 }
 
@@ -96,14 +96,14 @@ void FUN_42f9e(void)
 void FUN_43178(void)
 
 {
-  UBYTE *local_8;
+  Player *local_8;
   
   local_8 = DAT_757f2;
   DAT_76ad2 = 0x48;
   DAT_76ad0 = 0xff;
   FUN_22176(9,(UBYTE *)&local_8);
-  if (((local_8[0xc6] & 8) == 0) && (DAT_76ad0 != 0)) {
-    FUN_21e06(local_8,8,(LONG)LAB_431e4);
+  if (((local_8->unk_0c6 & 8) == 0) && (DAT_76ad0 != 0)) {
+    FUN_21e06(local_8,8,(LONG)LAB_431e4 /* "is destroyed" */);
   }
   else {
     FUN_29bce(local_8,"is unaffected",10,1);

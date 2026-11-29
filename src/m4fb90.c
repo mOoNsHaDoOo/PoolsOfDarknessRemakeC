@@ -82,8 +82,8 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
       strcpy((LONG)&uStack_53,p2);
     }
     else {
-      FUN_4f7b0(&uStack_53,(WORD)(BYTE)p1,(&DAT_7388a)[iVar4],&LAB_4fce4);
-      sVar2 = strlen(&uStack_53);
+      FUN_4f7b0(&uStack_53,(WORD)(BYTE)p1,(&DAT_7388a)[iVar4],&LAB_4fce4 /* "*.*" */);
+      sVar2 = strlen((Player *)&uStack_53);
       auStack_52[(LONG)sVar2 + -5] = 0;
     }
     sVar2 = FUN_56bd4(&uStack_53);
@@ -94,7 +94,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
     piVar6 = &DAT_7388a + iVar4;
     *piVar6 = *piVar6 + 1;
     if (*piVar6 < 3) {
-      if (((&DAT_7388a)[iVar4] == 2) && (sVar2 = FUN_56b36((LONG)LAB_4fce8), sVar2 < 1)) {
+      if (((&DAT_7388a)[iVar4] == 2) && (sVar2 = FUN_56b36((LONG)LAB_4fce8 /* "DF1" */), sVar2 < 1)) {
         (&DAT_7388a)[iVar4] = 0;
         iVar1 = iVar5 + -2;
       }
@@ -103,7 +103,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
       (&DAT_7388a)[iVar4] = 0;
     }
   }
-  return '\x01';
+  return 1;
 }
 
 /*
@@ -138,7 +138,7 @@ void FUN_4fd9c(WORD p1,LONG p2,WORD p3)
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   strcpy((LONG)auStack_53,p2);
-  FUN_56768(auStack_53,(LONG)LAB_4fdd8,1);
+  FUN_56768(auStack_53,(LONG)LAB_4fdd8 /* "TLB" */,1);
   FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
   return;
 }
@@ -152,7 +152,7 @@ void FUN_4fddc(LONG p1)
 {
   DAT_73894 = FUN_55b60(p1);
   if (DAT_73894 == 0) {
-    FUN_4e5b8((LONG)LAB_4fe0a);
+    FUN_4e5b8((LONG)LAB_4fe0a /* "Out of memory in DBInit" */);
   }
   DAT_752a6 = p1;
   return;

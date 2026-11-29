@@ -5,36 +5,45 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71329;
 extern UBYTE DAT_71480;
-extern volatile UBYTE DAT_72727;
+extern volatile BYTE DAT_75b12;
+extern volatile LONG DAT_76968;
 extern volatile UBYTE DAT_77703;
-extern volatile UBYTE SpellTable;
+extern __far BYTE LAB_322fc[];
+extern __far BYTE LAB_32309[];
+extern __far BYTE LAB_32315[];
+extern __far BYTE LAB_32326[];
+extern __far BYTE LAB_3233b[];
+extern __far BYTE LAB_3234f[];
+extern __far BYTE LAB_32365[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_31fb6   [$31fb6, original module m31fb6]
  * called from: FUN_3212a
  */
-void FUN_31fb6(UBYTE *p1,WORD p2)
+void FUN_31fb6(Player *p1,WORD p2)
 
 {
-  UBYTE *puVar1;
+  Player *pPVar1;
   UBYTE bVar2;
   UWORD uVar3;
   
-  puVar1 = CurrentPlayer;
-  if ((p1[0x41] & 0x7f) < 10) {
+  pPVar1 = CurrentPlayer;
+  bVar2 = *(UBYTE *)((LONG)&p1->turn + 1);
+  if ((bVar2 & 0x7f) < 10) {
                     /* WARNING: Switch is manually overridden */
-    switch(p1[0x41] * '\x02') {
-    case '\0':
+    switch(bVar2 * 2) {
+    case 0:
       DAT_77703 = 1;
-      FUN_22124((UWORD)(UBYTE)p1[0x40],CurrentPlayer,p1,(UWORD)((BYTE)p2 == '\0'));
+      FUN_22124((UWORD)*(UBYTE *)&p1->turn,CurrentPlayer,p1,(UWORD)((BYTE)p2 == '\0'));
       break;
-    case '\x02':
+    case 2:
       if ((BYTE)p2 == '\0') {
         bVar2 = FUN_4d01e(CurrentPlayer,5);
-        puVar1[0x17f] = 0;
+        pPVar1->spells_per_level[0x16] = 0;
         if (bVar2 < 0x1e) {
           if (bVar2 < 2) {
             bVar2 = 2;
@@ -43,34 +52,131 @@ void FUN_31fb6(UBYTE *p1,WORD p2)
         else {
           bVar2 = 0x1d;
         }
-        puVar1[0x17f] =
+        pPVar1->spells_per_level[0x16] =
              *(BYTE *)((LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71329 * 0x105 + (LONG)&DAT_71480)
-             + puVar1[0x17f];
+             + pPVar1->spells_per_level[0x16];
         bVar2 = 0;
         for (uVar3 = 0; (UBYTE)uVar3 < 0x8d; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if ((((puVar1[(LONG)(WORD)uVar3 + 0xcc] != '\0') &&
-               ((&SpellTable)[(ULONG)(UBYTE)puVar1[(LONG)(WORD)uVar3 + 0xcc] * 0x10] == '\x02')) &&
-              ((&DAT_72727)[(ULONG)(UBYTE)puVar1[(LONG)(WORD)uVar3 + 0xcc] * 0x10] == '\x05')) &&
-             (bVar2 = bVar2 + 1, (UBYTE)puVar1[0x17f] < bVar2)) {
-            puVar1[(LONG)(WORD)uVar3 + 0xcc] = 0;
+          if ((((pPVar1->spellbook[(WORD)uVar3] != 0) &&
+               (SpellTable[pPVar1->spellbook[(WORD)uVar3]].spell_class == 2)) &&
+              (SpellTable[pPVar1->spellbook[(WORD)uVar3]].spell_level == 5)) &&
+             (bVar2 = bVar2 + 1, pPVar1->spells_per_level[0x16] < bVar2)) {
+            pPVar1->spellbook[(WORD)uVar3] = 0;
           }
         }
       }
       else {
-        CurrentPlayer[0x17f] = CurrentPlayer[0x17f] * '\x02';
+        CurrentPlayer->spells_per_level[0x16] = CurrentPlayer->spells_per_level[0x16] * 2;
       }
       break;
-    case '\x06':
+    case 6:
       FUN_233ac(CurrentPlayer,0);
       break;
-    case '\n':
+    case 10:
       FUN_233ac(CurrentPlayer,0);
       break;
-    case '\x12':
+    case 0x12:
       if ((BYTE)p2 == '\0') {
-        FUN_21e98((LONG)CurrentPlayer,0x17,(UBYTE *)0x0);
+        FUN_21e98(CurrentPlayer,0x17,(UBYTE *)0x0);
       }
     }
+  }
+  return;
+}
+
+/*
+ * FUN_3212a   [$3212a, original module m31fb6]
+ * called from: FUN_17710, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_3190a, FUN_4c210, FUN_4ca76
+ */
+void FUN_3212a(Player *p1)
+
+{
+  UBYTE bVar1;
+  Player *pPVar2;
+  LONG p1_00;
+  UWORD uVar3;
+  UBYTE bVar4;
+  
+  pPVar2 = CurrentPlayer;
+  bVar1 = *(UBYTE *)((LONG)&p1->turn + 1) & 0x80;
+  if (*(BYTE *)((LONG)p1->readied + 0x29) == '\0') {
+    uVar3 = 0;
+    if (2 < (UWORD)*(UBYTE *)(DAT_76968 + 1 + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10) +
+            (UWORD)CurrentPlayer->unk_0c8) {
+      uVar3 = 3;
+    }
+    bVar4 = *(UBYTE *)(DAT_76968 + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10);
+    if (bVar4 < 10) {
+                    /* WARNING: Switch is manually overridden */
+      switch((UWORD)bVar4 + (UWORD)bVar4) {
+      default:
+        if (CurrentPlayer->readied[(WORD)(BYTE)bVar4] != (Item *)0x0) {
+          uVar3 = 2;
+        }
+        break;
+      case 0x12:
+        if (CurrentPlayer->readied[10] != (Item *)0x0) {
+          uVar3 = 2;
+        }
+      }
+    }
+    if ((*(BYTE *)((LONG)p1->readied + 0x22) == 0x1e) &&
+       (CurrentPlayer->readied[0xb] != (Item *)0x0)) {
+      uVar3 = 2;
+      bVar4 = 0xb;
+    }
+    if (((*(BYTE *)((LONG)p1->readied + 0x22) == 12) ||
+        (*(BYTE *)((LONG)p1->readied + 0x22) == 'J')) &&
+       (CurrentPlayer->readied[0xc] != (Item *)0x0)) {
+      uVar3 = 2;
+      bVar4 = 0xc;
+    }
+    if ((CurrentPlayer->unk_0b7 &
+        *(UBYTE *)(DAT_76968 + 0xd + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10)) == 0) {
+      uVar3 = 1;
+    }
+    if (uVar3 < 7) {
+                    /* WARNING: Switch is manually overridden */
+      switch(uVar3) {
+      case 0:
+        *(UBYTE *)((LONG)p1->readied + 0x29) = 1;
+        if (bVar1 != 0) {
+          FUN_31fb6(p1,1);
+        }
+        break;
+      case 1:
+        FUN_29b9e((LONG)LAB_32309 /* "Wrong Class" */);
+        break;
+      case 2:
+        FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
+                  (Player *)CurrentPlayer->readied[(WORD)(BYTE)bVar4],0,0,0,0);
+        p1_00 = FormatText((LONG)LAB_32315 /* "already using %s" */,pPVar2->readied[(WORD)(BYTE)bVar4]);
+        FUN_29b9e(p1_00);
+        break;
+      case 3:
+        if ((DAT_75b12 != 5) || (CurrentPlayer->auto_control == 0)) {
+          FUN_29b9e((LONG)LAB_32326 /* "Your hands are full!" */);
+        }
+        break;
+      case 4:
+        FUN_29b9e((LONG)LAB_3233b /* "Wrong Magical Order" */);
+        break;
+      case 5:
+        FUN_29b9e((LONG)LAB_3234f /* "Usable Only By Kender" */);
+        break;
+      case 6:
+        FUN_29b9e((LONG)LAB_32365 /* "Thief Level Too Low" */);
+      }
+    }
+  }
+  else if (*(BYTE *)((LONG)p1->readied + 0x2b) == '\0') {
+    *(UBYTE *)((LONG)p1->readied + 0x29) = 0;
+    if (bVar1 != 0) {
+      FUN_31fb6(p1,0);
+    }
+  }
+  else {
+    FUN_29b9e((LONG)LAB_322fc /* "It's Cursed!" */);
   }
   return;
 }

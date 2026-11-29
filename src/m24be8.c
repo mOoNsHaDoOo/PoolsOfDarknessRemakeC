@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern volatile UBYTE DAT_72727;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_76952;
 extern volatile UWORD DAT_76ad0;
 extern volatile BYTE DAT_76adc;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_24be8   [$24be8, original module m24be8]
@@ -19,8 +19,7 @@ extern volatile BYTE DAT_76adc;
 void FUN_24be8(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) &&
-     ((UBYTE)(&DAT_72727)[(ULONG)DAT_758e2 * 0x10] < 8)) {
+  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) && (SpellTable[DAT_758e2].spell_level < 8)) {
     FUN_23fae(0);
   }
   return;
@@ -36,12 +35,12 @@ void FUN_24c12(UBYTE *p1,WORD p2)
   UBYTE bVar2;
   WORD sVar1;
   
-  if (*(LONG *)(CurrentPlayer + 0xc) != 0) {
-    bVar2 = FUN_2a994(CurrentPlayer,p1);
+  if (CurrentPlayer->readied[0] != (Item *)0x0) {
+    bVar2 = FUN_2a994(CurrentPlayer,(Player *)p1);
     if (1 < bVar2) {
       sVar1 = FUN_22f4e(1,100);
       if (sVar1 <= (WORD)(p2 & 0xffU)) {
-        FUN_29bce(p1,"Avoids it",10,1);
+        FUN_29bce((Player *)p1,"Avoids it",10,1);
         DAT_76ad0 = 0;
         DAT_76952 = 0xff;
         DAT_76adc = DAT_76adc + -1;

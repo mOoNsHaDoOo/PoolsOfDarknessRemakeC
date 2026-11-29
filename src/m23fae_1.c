@@ -20,7 +20,7 @@ void FUN_2404c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
       DAT_76961 = 0;
     }
     else {
-      DAT_76961 = DAT_76961 - 5;
+      DAT_76961 -= 5;
     }
     DAT_76952 = DAT_76952 + -1;
   }

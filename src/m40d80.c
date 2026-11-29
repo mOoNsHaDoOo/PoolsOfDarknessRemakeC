@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71fd4;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_77b7a;
 extern __far BYTE LAB_40e20[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_40d80   [$40d80, original module m40d80]
@@ -23,22 +23,22 @@ void FUN_40d80(void)
 {
   BYTE cVar1;
   LONG p6;
-  ULONG *p1;
+  Player *p1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  DAT_77b7a = *(UBYTE *)(CurrentPlayer + 0x191);
+  DAT_77b7a = CurrentPlayer->hp;
   DAT_76c52 = 0;
-  for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
-    if (((*(UBYTE *)((LONG)p1 + 0xc5) & 0x10) != 0) && (*(BYTE *)(p1 + 0x61) != '\0')) {
-      cVar1 = FUN_2a6c6((UBYTE *)p1,0x33,auStack_8);
-      if ((cVar1 == '\0') && (*(UBYTE *)((LONG)p1 + 0x191) <= DAT_77b7a)) {
-        DAT_77b7a = DAT_77b7a - *(BYTE *)((LONG)p1 + 0x191);
-        DAT_76c52 = DAT_76c52 + 1;
-        *(ULONG **)(&DAT_757ee + (ULONG)DAT_76c52 * 4) = p1;
+  for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+    if (((p1->unk_0c5 & 0x10) != 0) && (p1->active != 0)) {
+      cVar1 = FUN_2a6c6(p1,0x33,auStack_8);
+      if ((cVar1 == '\0') && (p1->hp <= DAT_77b7a)) {
+        DAT_77b7a -= p1->hp;
+        DAT_76c52++;
+        *(Player **)(&DAT_757ee + (ULONG)DAT_76c52 * 4) = p1;
       }
     }
   }
-  p6 = FUN_3d578((LONG)LAB_40e20,DAT_71fd4);
+  p6 = FormatText((LONG)LAB_40e20 /* "is %s" */,DAT_71fd4);
   FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p6);
   return;
 }

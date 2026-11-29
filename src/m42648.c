@@ -17,7 +17,7 @@ extern volatile UBYTE DAT_76c53;
 void FUN_42648(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   BYTE cVar1;
   WORD p7;
   WORD p3;
@@ -31,7 +31,7 @@ void FUN_42648(void)
   if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
     for (uVar2 = 1; (UBYTE)uVar2 <= DAT_76c52; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if (*(LONG *)(&DAT_757ee + uVar2 * 4) != 0) {
-        p1 = *(UBYTE **)(&DAT_757ee + uVar2 * 4);
+        p1 = *(Player **)(&DAT_757ee + uVar2 * 4);
         cVar1 = FUN_22e88(p1,4,0);
         p8 = "is entangled";
         p7 = (WORD)cVar1;
@@ -39,7 +39,7 @@ void FUN_42648(void)
         p5 = 0;
         p4 = 0;
         p3 = FUN_45db4(0x4e);
-        FUN_23ab6((LONG)p1,0x1b,p3,p4,p5,p6,p7,p8);
+        FUN_23ab6(p1,0x1b,p3,p4,p5,p6,p7,p8);
       }
     }
   }

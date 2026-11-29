@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern __far BYTE LAB_3148e[];
 extern __far BYTE LAB_31492[];
 extern __far BYTE LAB_31495[];
@@ -14,7 +14,7 @@ extern __far BYTE LAB_3149c[];
 
 /*
  * FUN_312d2   [$312d2, original module m312d2]
- * called from: FUN_1e7b2, FUN_309c4, FUN_3b3b8
+ * called from: FUN_1e7b2, FUN_3b3b8, ShowCharacterSheet
  */
 void FUN_312d2(WORD p1,WORD p2)
 
@@ -32,32 +32,31 @@ void FUN_312d2(WORD p1,WORD p2)
   }
   bVar2 = 5;
   FUN_2d546(5,(BYTE)p1 + 9,0xb,(BYTE)p1 + 9);
-  if (*(UBYTE *)(CurrentPlayer + 0x71 + (LONG)(WORD)(BYTE)p1 * 2) < 10) {
+  if (CurrentPlayer->ability[(WORD)(BYTE)p1].current < 10) {
     bVar2 = 6;
   }
-  lVar1 = FUN_296cc((UWORD)*(UBYTE *)(CurrentPlayer + 0x71 + (LONG)(WORD)(BYTE)p1 * 2));
-  FUN_2cb00((UWORD)bVar2,(BYTE)p1 + 9,p3,0,lVar1);
-  if ((((BYTE)p1 == '\0') && (*(BYTE *)(CurrentPlayer + 0x71) == '\x12')) &&
-     (*(BYTE *)(CurrentPlayer + 0x7c) != '\0')) {
-    lVar1 = FUN_296cc((UWORD)*(UBYTE *)(CurrentPlayer + 0x7c));
+  lVar1 = ByteToText((UWORD)CurrentPlayer->ability[(WORD)(BYTE)p1].current);
+  PrintAt((UWORD)bVar2,(BYTE)p1 + 9,p3,0,lVar1);
+  if ((((BYTE)p1 == '\0') && (CurrentPlayer->ability[AB_STR].current == 0x12)) &&
+     (CurrentPlayer->exc_strength != 0)) {
+    lVar1 = ByteToText((UWORD)CurrentPlayer->exc_strength);
     strcpy((LONG)auStack_2d,lVar1);
-    if (*(UBYTE *)(CurrentPlayer + 0x7c) < 10) {
-      lVar1 = FUN_3d578((LONG)LAB_3148e,(LONG)auStack_2d);
+    if (CurrentPlayer->exc_strength < 10) {
+      lVar1 = FormatText((LONG)LAB_3148e /* "0%s" */,(LONG)auStack_2d);
       strcpy((LONG)auStack_2d,lVar1);
     }
-    if (*(BYTE *)(CurrentPlayer + 0x7c) == 'd') {
-      strcpy((LONG)auStack_2d,(LONG)LAB_31492);
+    if (CurrentPlayer->exc_strength == 100) {
+      strcpy((LONG)auStack_2d,(LONG)LAB_31492 /* "00" */);
     }
-    lVar1 = FUN_3d578((LONG)LAB_31495,(LONG)auStack_2d);
-    FUN_2cb00(7,9,p3,0,lVar1);
+    lVar1 = FormatText((LONG)LAB_31495 /* "(%s)" */,(LONG)auStack_2d);
+    PrintAt(7,9,p3,0,lVar1);
   }
-  if ((*(BYTE *)(CurrentPlayer + 0x71 + (LONG)(WORD)(BYTE)p1 * 2) ==
-       *(BYTE *)(CurrentPlayer + 0x70 + (LONG)(WORD)(BYTE)p1 * 2)) &&
-     (((BYTE)p1 != '\0' || (*(BYTE *)(CurrentPlayer + 0x7d) == *(BYTE *)(CurrentPlayer + 0x7c))))) {
-    FUN_2cb00(0xc,(BYTE)p1 + 9,p3,0,(LONG)LAB_3149c);
+  if ((CurrentPlayer->ability[(WORD)(BYTE)p1].current == CurrentPlayer->ability[(WORD)(BYTE)p1].base)
+     && (((BYTE)p1 != '\0' || (CurrentPlayer->exc_strength_base == CurrentPlayer->exc_strength)))) {
+    PrintAt(0xc,(BYTE)p1 + 9,p3,0,(LONG)LAB_3149c /* " " */);
   }
   else {
-    FUN_2cb00(0xc,(BYTE)p1 + 9,p3,0,(LONG)LAB_3149a);
+    PrintAt(0xc,(BYTE)p1 + 9,p3,0,(LONG)LAB_3149a /* "*" */);
   }
   return;
 }

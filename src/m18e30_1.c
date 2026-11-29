@@ -11,28 +11,27 @@ extern volatile LONG DAT_76968;
  * FUN_19596   [$19596, original module m18e30_1]
  * called from: FUN_18eae
  */
-void FUN_19596(UBYTE *p1,LONG p2,UBYTE *p3)
+void FUN_19596(Player *p1,Player *p2,UBYTE *p3)
 
 {
   BYTE cVar1;
   BYTE cVar2;
   
-  cVar1 = FUN_2a994(p1,(UBYTE *)p2);
+  cVar1 = FUN_2a994(p1,p2);
   cVar2 = FUN_2b0b0(p1);
   if (cVar2 == '\0') {
     cVar2 = cVar1;
   }
   else {
-    cVar2 = (BYTE)((LONG)(WORD)(*(UBYTE *)(DAT_76968 + 0xc +
-                                        (ULONG)*(UBYTE *)(*(LONG *)(p1 + 0xc) + 0x2e) * 0x10) - 1) /
-                  3);
+    cVar2 = (BYTE)((LONG)(WORD)(*(UBYTE *)(DAT_76968 + 0xc + (ULONG)p1->readied[0]->type * 0x10) -
+                              1) / 3);
   }
   if (cVar2 < cVar1) {
-    cVar1 = cVar1 - cVar2;
-    *p3 = *p3 + '\x02';
+    cVar1 -= cVar2;
+    *p3 = *p3 + 2;
   }
   if (cVar2 < cVar1) {
-    *p3 = *p3 + '\x03';
+    *p3 = *p3 + 3;
   }
   return;
 }

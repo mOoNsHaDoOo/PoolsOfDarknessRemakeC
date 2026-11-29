@@ -24,37 +24,37 @@ void FUN_2b2ea(LONG p1)
   LONG lVar2;
   
   if (p1 == 0) {
-    FUN_29b9e((LONG)LAB_2b3f2);
+    FUN_29b9e((LONG)LAB_2b3f2 /* "disposing a nil char" */);
   }
   if (*(LONG *)(*(LONG *)p1 + 0x40) != 0) {
-    FUN_3d3fc(*(LONG *)(*(LONG *)p1 + 0x40),0x1a,(UBYTE *)&DAT_75f30);
+    PoolFree(*(LONG *)(*(LONG *)p1 + 0x40),0x1a,(UBYTE *)&DAT_75f30);
   }
   DAT_779c8 = *(LONG *)(*(LONG *)p1 + 8);
   while (DAT_779c8 != 0) {
     if (*(BYTE *)(DAT_779c8 + 0x2e) == 'I') {
       lVar1 = *(LONG *)(DAT_779c8 + 0x42);
-      for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)(DAT_779c8 + 0x3a);
-          DAT_757a2 = DAT_757a2 + '\x01') {
+      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)(DAT_779c8 + 0x3a);
+          DAT_757a2 = DAT_757a2 + 1) {
         lVar2 = lVar1;
         if (lVar1 != 0) {
           lVar2 = *(LONG *)(lVar1 + 0x42);
-          FUN_3d3fc(lVar1,0x46,(UBYTE *)&DAT_76ae0);
+          PoolFree(lVar1,0x46,(UBYTE *)&DAT_76ae0);
         }
         lVar1 = lVar2;
       }
     }
     lVar1 = DAT_779c8;
     DAT_779c8 = *(LONG *)(DAT_779c8 + 0x2a);
-    FUN_3d3fc(lVar1,0x46,(UBYTE *)&DAT_76ae0);
+    PoolFree(lVar1,0x46,(UBYTE *)&DAT_76ae0);
   }
   *(ULONG *)(*(LONG *)p1 + 8) = 0;
   lVar1 = *(LONG *)(*(LONG *)p1 + 4);
   while (lVar1 != 0) {
     lVar2 = *(LONG *)(lVar1 + 6);
-    FUN_3d3fc(lVar1,10,(UBYTE *)&DAT_775a2);
+    PoolFree(lVar1,10,(UBYTE *)&DAT_775a2);
     lVar1 = lVar2;
   }
-  FUN_3d3fc(*(LONG *)p1,0x194,(UBYTE *)&DAT_772d2);
+  PoolFree(*(LONG *)p1,0x194,(UBYTE *)&DAT_772d2);
   *(ULONG *)p1 = 0;
   return;
 }

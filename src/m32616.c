@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_76ae0;
 extern __far BYTE LAB_329cc[];
 extern __far BYTE LAB_329ef[];
 extern __far BYTE LAB_32a01[];
 extern __far BYTE LAB_32a2a[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_32616   [$32616, original module m32616]
@@ -21,14 +21,14 @@ WORD FUN_32616(void)
 
 {
   WORD iVar1;
-  LONG lVar2;
-  ULONG *puVar3;
+  Item *pIVar2;
+  Player *pPVar3;
   
   iVar1 = 0;
-  for (puVar3 = PartyList; puVar3 != (ULONG *)0x0; puVar3 = (ULONG *)*puVar3) {
-    for (lVar2 = puVar3[2]; lVar2 != 0; lVar2 = *(LONG *)(lVar2 + 0x2a)) {
-      if (*(BYTE *)(lVar2 + 0x2e) == 'I') {
-        iVar1 = (UWORD)*(UBYTE *)(lVar2 + 0x3a) + iVar1;
+  for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+    for (pIVar2 = pPVar3->items; pIVar2 != (Item *)0x0; pIVar2 = pIVar2->next) {
+      if (pIVar2->type == 0x49) {
+        iVar1 = (UWORD)pIVar2->unk_03a + iVar1;
       }
     }
   }
@@ -39,133 +39,149 @@ WORD FUN_32616(void)
  * FUN_3264e   [$3264e, original module m32616]
  * called from: FUN_3190a, FUN_3f3a0
  */
-void FUN_3264e(UBYTE *p1)
+void FUN_3264e(Player *p1)
 
 {
-  UBYTE *puVar1;
-  LONG lVar2;
+  Player *pPVar1;
+  BYTE *pcVar2;
+  LONG p1_00;
   WORD sVar3;
-  UBYTE *puVar4;
+  Player *pPVar4;
   UBYTE bVar5;
   UBYTE bVar6;
-  UBYTE *puVar7;
+  Item *pIVar7;
+  Player *pPVar8;
   
-  if (((p1[0x2e] == '\'') || (p1[0x2e] == '(')) || (p1[0x2e] == 'I')) {
-    if ((UBYTE)p1[0x3a] < 10) {
+  if (((*(BYTE *)((LONG)p1->readied + 0x22) == '\'') || (*(BYTE *)((LONG)p1->readied + 0x22) == '(')
+      ) || (*(BYTE *)((LONG)p1->readied + 0x22) == 'I')) {
+    if (*(UBYTE *)((LONG)p1->readied + 0x2e) < 10) {
       bVar5 = 0;
-      for (lVar2 = *(LONG *)(CurrentPlayer + 8); lVar2 != 0; lVar2 = *(LONG *)(lVar2 + 0x2a)) {
-        if (((*(BYTE *)(lVar2 + 0x2e) == 'I') && (*(UBYTE *)(lVar2 + 0x3a) < 10)) ||
-           ((*(BYTE *)(lVar2 + 0x2e) == '\'' || (*(BYTE *)(lVar2 + 0x2e) == '(')))) {
-          bVar5 = bVar5 + 1;
+      for (pIVar7 = CurrentPlayer->items; pIVar7 != (Item *)0x0; pIVar7 = pIVar7->next) {
+        if (((pIVar7->type == 0x49) && (pIVar7->unk_03a < 10)) ||
+           ((pIVar7->type == 0x27 || (pIVar7->type == 0x28)))) {
+          bVar5++;
         }
       }
       bVar6 = 0;
-      for (lVar2 = *(LONG *)(CurrentPlayer + 8); lVar2 != 0; lVar2 = *(LONG *)(lVar2 + 0x2a)) {
-        if ((*(BYTE *)(lVar2 + 0x2e) == '\'') || (*(BYTE *)(lVar2 + 0x2e) == '(')) {
-          bVar6 = bVar6 + 1;
+      for (pIVar7 = CurrentPlayer->items; pIVar7 != (Item *)0x0; pIVar7 = pIVar7->next) {
+        if ((pIVar7->type == 0x27) || (pIVar7->type == 0x28)) {
+          bVar6++;
         }
       }
       sVar3 = FUN_32616();
       if ((WORD)((UWORD)bVar6 + sVar3) < 0x79) {
         if (bVar5 < 2) {
-          FUN_29b9e((LONG)LAB_32a01);
+          FUN_29b9e((LONG)LAB_32a01 /* "There are no similar items to join with." */);
         }
         else {
-          if (p1[0x2e] == 'I') {
-            puVar4 = p1;
-            for (bVar5 = 1; bVar5 <= (UBYTE)p1[0x3a]; bVar5 = bVar5 + 1) {
-              puVar4 = *(UBYTE **)(puVar4 + 0x42);
+          if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
+            pPVar4 = p1;
+            for (bVar5 = 1; bVar5 <= *(UBYTE *)((LONG)p1->readied + 0x2e); bVar5++) {
+              pPVar4 = *(Player **)((LONG)&pPVar4->turn + 2);
             }
-            *(ULONG *)(puVar4 + 0x42) = 0;
+            *(ULONG *)((LONG)&pPVar4->turn + 2) = 0;
           }
           else {
-            FUN_3d302(p1 + 0x42,0x46,(UBYTE *)&DAT_76ae0);
-            puVar4 = *(UBYTE **)(p1 + 0x42);
-            FUN_553a0(p1,puVar4,0x46);
-            *(ULONG *)(puVar4 + 0x42) = 0;
-            p1[0x35] = 0;
-            p1[0x32] = 0x4d;
-            p1[0x31] = 1;
-            p1[0x30] = 0x27;
-            p1[0x3f] = 0;
-            p1[0x40] = 0;
-            p1[0x41] = 0;
-            p1[0x3a] = 1;
-            p1[0x2e] = 0x49;
-            p1[0x36] = 0;
+            PoolAlloc((UBYTE *)((LONG)&p1->turn + 2),0x46,(UBYTE *)&DAT_76ae0);
+            pPVar4 = *(Player **)((LONG)&p1->turn + 2);
+            FUN_553a0(p1,(UBYTE *)pPVar4,0x46);
+            *(ULONG *)((LONG)&pPVar4->turn + 2) = 0;
+            *(UBYTE *)((LONG)p1->readied + 0x29) = 0;
+            *(UBYTE *)((LONG)p1->readied + 0x26) = 0x4d;
+            *(UBYTE *)((LONG)p1->readied + 0x25) = 1;
+            *(UBYTE *)(p1->readied + 9) = 0x27;
+            *(UBYTE *)((LONG)p1->readied + 0x33) = 0;
+            *(UBYTE *)&p1->turn = 0;
+            *(UBYTE *)((LONG)&p1->turn + 1) = 0;
+            *(UBYTE *)((LONG)p1->readied + 0x2e) = 1;
+            *(UBYTE *)((LONG)p1->readied + 0x22) = 0x49;
+            *(UBYTE *)((LONG)p1->readied + 0x2a) = 0;
           }
-          puVar7 = *(UBYTE **)(CurrentPlayer + 8);
-          while ((puVar7 != (UBYTE *)0x0 && ((UBYTE)p1[0x3a] < 10))) {
-            puVar1 = *(UBYTE **)(puVar7 + 0x2a);
-            if ((puVar7 != p1) &&
-               ((((puVar7[0x2e] == 'I' && ((UBYTE)puVar7[0x3a] < 10)) &&
-                 ((UWORD)(UBYTE)p1[0x3a] + (UWORD)(UBYTE)puVar7[0x3a] < 0xb)) ||
-                ((puVar7[0x2e] == '\'' || (puVar7[0x2e] == '(')))))) {
-              FUN_3d302(puVar4 + 0x42,0x46,(UBYTE *)&DAT_76ae0);
-              puVar4 = *(UBYTE **)(puVar4 + 0x42);
-              if (puVar7[0x2e] == 'I') {
-                FUN_553a0(*(UBYTE **)(puVar7 + 0x42),puVar4,0x46);
-                *(WORD *)(p1 + 0x3c) = *(WORD *)(puVar7 + 0x3c) + *(WORD *)(p1 + 0x3c);
-                p1[0x3a] = puVar7[0x3a] + p1[0x3a];
-                for (bVar5 = 1; (WORD)(UWORD)bVar5 <= (WORD)((UBYTE)puVar7[0x3a] - 1); bVar5 = bVar5 + 1
-                    ) {
-                  puVar4 = *(UBYTE **)(puVar4 + 0x42);
+          pPVar8 = (Player *)CurrentPlayer->items;
+          while ((pPVar8 != (Player *)0x0 && (*(UBYTE *)((LONG)p1->readied + 0x2e) < 10))) {
+            pPVar1 = *(Player **)((LONG)pPVar8->readied + 0x1e);
+            if ((pPVar8 != p1) &&
+               ((((*(BYTE *)((LONG)pPVar8->readied + 0x22) == 'I' &&
+                  (*(UBYTE *)((LONG)pPVar8->readied + 0x2e) < 10)) &&
+                 ((UWORD)*(UBYTE *)((LONG)p1->readied + 0x2e) +
+                  (UWORD)*(UBYTE *)((LONG)pPVar8->readied + 0x2e) < 0xb)) ||
+                ((*(BYTE *)((LONG)pPVar8->readied + 0x22) == '\'' ||
+                 (*(BYTE *)((LONG)pPVar8->readied + 0x22) == '(')))))) {
+              PoolAlloc((UBYTE *)((LONG)&pPVar4->turn + 2),0x46,(UBYTE *)&DAT_76ae0);
+              pPVar4 = *(Player **)((LONG)&pPVar4->turn + 2);
+              if (*(BYTE *)((LONG)pPVar8->readied + 0x22) == 'I') {
+                FUN_553a0(*(Player **)((LONG)&pPVar8->turn + 2),(UBYTE *)pPVar4,0x46);
+                *(WORD *)(p1->readied + 0xc) =
+                     *(WORD *)(pPVar8->readied + 0xc) + *(WORD *)(p1->readied + 0xc);
+                pcVar2 = (BYTE *)((LONG)p1->readied + 0x2e);
+                *pcVar2 = *(BYTE *)((LONG)pPVar8->readied + 0x2e) + *pcVar2;
+                for (bVar5 = 1;
+                    (WORD)(UWORD)bVar5 <= (WORD)(*(UBYTE *)((LONG)pPVar8->readied + 0x2e) - 1);
+                    bVar5 = bVar5 + 1) {
+                  pPVar4 = *(Player **)((LONG)&pPVar4->turn + 2);
                 }
               }
               else {
-                FUN_553a0(puVar7,puVar4,0x46);
-                p1[0x3a] = p1[0x3a] + '\x01';
-                *(WORD *)(p1 + 0x3c) = *(WORD *)(puVar4 + 0x3c) + *(WORD *)(p1 + 0x3c);
-                *(ULONG *)(puVar4 + 0x42) = 0;
+                FUN_553a0(pPVar8,(UBYTE *)pPVar4,0x46);
+                pcVar2 = (BYTE *)((LONG)p1->readied + 0x2e);
+                *pcVar2 = *pcVar2 + 1;
+                *(WORD *)(p1->readied + 0xc) =
+                     *(WORD *)(pPVar4->readied + 0xc) + *(WORD *)(p1->readied + 0xc);
+                *(ULONG *)((LONG)&pPVar4->turn + 2) = 0;
               }
-              p1[0x31] = p1[0x3a];
-              *(UWORD *)(p1 + 0x38) = (UWORD)(UBYTE)p1[0x3a];
-              *(ULONG *)(puVar7 + 0x42) = 0;
-              FUN_29a92(CurrentPlayer,puVar7);
+              *(UBYTE *)((LONG)p1->readied + 0x25) = *(UBYTE *)((LONG)p1->readied + 0x2e);
+              *(UWORD *)(p1->readied + 0xb) = (UWORD)*(UBYTE *)((LONG)p1->readied + 0x2e);
+              *(ULONG *)((LONG)&pPVar8->turn + 2) = 0;
+              FUN_29a92(CurrentPlayer,pPVar8);
             }
-            puVar7 = puVar1;
+            pPVar8 = pPVar1;
           }
         }
       }
       else {
-        FUN_29b9e((LONG)LAB_329ef);
+        FUN_29b9e((LONG)LAB_329ef /* "Too many Bundles!" */);
       }
     }
     else {
-      lVar2 = FUN_3d578((LONG)LAB_329cc,10);
-      FUN_29b9e(lVar2);
+      p1_00 = FormatText((LONG)LAB_329cc /* "Bundles are limited to %d scrolls." */,10);
+      FUN_29b9e(p1_00);
     }
   }
-  else if (p1[0x3a] == '\0') {
-    FUN_29b9e((LONG)LAB_32a2a);
+  else if (*(BYTE *)((LONG)p1->readied + 0x2e) == '\0') {
+    FUN_29b9e((LONG)LAB_32a2a /* "That cannot be joined with other items" */);
   }
   else {
-    bVar5 = p1[0x3a];
-    puVar4 = *(UBYTE **)(CurrentPlayer + 8);
-    while (puVar4 != (UBYTE *)0x0) {
-      puVar7 = *(UBYTE **)(puVar4 + 0x2a);
-      if (((((puVar4 != p1) && (puVar4[0x30] == p1[0x30])) &&
-           ((puVar4[0x31] == p1[0x31] &&
-            (((puVar4[0x32] == p1[0x32] && (puVar4[0x2e] == p1[0x2e])) && (puVar4[0x33] == p1[0x33])
-             ))))) && ((puVar4[0x34] == p1[0x34] && (puVar4[0x37] == p1[0x37])))) &&
-         ((puVar4[0x3f] == puVar4[0x3f] &&
-          ((((UBYTE)puVar4[0x3f] < 2 && (puVar4[0x40] == puVar4[0x40])) &&
-           (puVar4[0x41] == puVar4[0x41])))))) {
-        if ((UWORD)(UBYTE)puVar4[0x3a] + (UWORD)bVar5 < 0x100) {
-          bVar5 = puVar4[0x3a] + bVar5;
-          FUN_29a92(CurrentPlayer,puVar4);
+    bVar5 = *(UBYTE *)((LONG)p1->readied + 0x2e);
+    pPVar4 = (Player *)CurrentPlayer->items;
+    while (pPVar4 != (Player *)0x0) {
+      pPVar8 = *(Player **)((LONG)pPVar4->readied + 0x1e);
+      if (((((pPVar4 != p1) && (*(BYTE *)(pPVar4->readied + 9) == *(BYTE *)(p1->readied + 9))) &&
+           ((*(BYTE *)((LONG)pPVar4->readied + 0x25) == *(BYTE *)((LONG)p1->readied + 0x25) &&
+            (((*(BYTE *)((LONG)pPVar4->readied + 0x26) == *(BYTE *)((LONG)p1->readied + 0x26) &&
+              (*(BYTE *)((LONG)pPVar4->readied + 0x22) == *(BYTE *)((LONG)p1->readied + 0x22))) &&
+             (*(BYTE *)((LONG)pPVar4->readied + 0x27) == *(BYTE *)((LONG)p1->readied + 0x27)))))))
+          && ((*(BYTE *)(pPVar4->readied + 10) == *(BYTE *)(p1->readied + 10) &&
+              (*(BYTE *)((LONG)pPVar4->readied + 0x2b) == *(BYTE *)((LONG)p1->readied + 0x2b))))) &&
+         ((*(BYTE *)((LONG)pPVar4->readied + 0x33) == *(BYTE *)((LONG)pPVar4->readied + 0x33) &&
+          (((*(UBYTE *)((LONG)pPVar4->readied + 0x33) < 2 &&
+            (*(BYTE *)&pPVar4->turn == *(BYTE *)&pPVar4->turn)) &&
+           (*(BYTE *)((LONG)&pPVar4->turn + 1) == *(BYTE *)((LONG)&pPVar4->turn + 1))))))) {
+        if ((UWORD)*(UBYTE *)((LONG)pPVar4->readied + 0x2e) + (UWORD)bVar5 < 0x100) {
+          bVar5 = *(BYTE *)((LONG)pPVar4->readied + 0x2e) + bVar5;
+          FUN_29a92(CurrentPlayer,pPVar4);
         }
         else {
-          p1[0x3a] = 0xff;
-          puVar4[0x3a] = puVar4[0x3a] - (-1 - bVar5);
-          bVar5 = puVar4[0x3a];
-          FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,puVar4,0,0,0,0);
-          p1 = puVar4;
+          *(UBYTE *)((LONG)p1->readied + 0x2e) = 0xff;
+          *(UBYTE *)((LONG)pPVar4->readied + 0x2e) =
+               *(BYTE *)((LONG)pPVar4->readied + 0x2e) - (-1 - bVar5);
+          bVar5 = *(UBYTE *)((LONG)pPVar4->readied + 0x2e);
+          FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,pPVar4,0,0,0,0);
+          p1 = pPVar4;
         }
       }
-      puVar4 = puVar7;
+      pPVar4 = pPVar8;
     }
-    p1[0x3a] = bVar5;
+    *(UBYTE *)((LONG)p1->readied + 0x2e) = bVar5;
   }
   return;
 }

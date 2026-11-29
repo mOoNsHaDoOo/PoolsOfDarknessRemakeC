@@ -36,6 +36,6 @@ void FUN_42bee(void)
 void FUN_42c24(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42c42);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42c42 /* "is protected" */);
   return;
 }

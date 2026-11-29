@@ -16,7 +16,7 @@ extern volatile UBYTE DAT_76c53;
 void FUN_42798(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   WORD sVar1;
   BYTE cVar2;
   WORD p7;
@@ -33,7 +33,7 @@ void FUN_42798(void)
   }
   for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76c52; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
     if (*(LONG *)(&DAT_757ee + uVar3 * 4) != 0) {
-      p1 = *(UBYTE **)(&DAT_757ee + uVar3 * 4);
+      p1 = *(Player **)(&DAT_757ee + uVar3 * 4);
       cVar2 = FUN_22e88(p1,4,0);
       p8 = "is confused";
       p7 = (WORD)cVar2;
@@ -41,7 +41,7 @@ void FUN_42798(void)
       p5 = 0;
       p4 = 0;
       sVar1 = FUN_45db4(0x52);
-      FUN_23ab6((LONG)p1,0x23,sVar1,p4,p5,p6,p7,p8);
+      FUN_23ab6(p1,0x23,sVar1,p4,p5,p6,p7,p8);
     }
   }
   DAT_76c53 = 0;

@@ -8,30 +8,30 @@
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_77936;
-extern ULONG * volatile DAT_77938;
+extern Player * volatile DAT_77938;
 extern volatile UBYTE DAT_7793c;
 extern volatile UBYTE DAT_7793d;
 extern volatile UBYTE DAT_7793e;
 extern volatile BYTE DAT_7793f;
 extern __far BYTE LAB_28e2e[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_28cbc   [$28cbc, original module m28cbc]
  * called from: FUN_1120c, FUN_113f4, FUN_1153c, FUN_11722, FUN_12566, FUN_2121e, FUN_2428c, FUN_24da8 ...
  */
-void FUN_28cbc(UBYTE *p1,WORD p2)
+void FUN_28cbc(Player *p1,WORD p2)
 
 {
   WORD iVar1;
   UWORD p2_00;
   UBYTE bVar2;
-  ULONG *p1_00;
+  Player *p1_00;
   
-  if (((DAT_75b12 != '\x03') || (*(BYTE *)(DAT_757ac + 0x24) != '\x01')) &&
+  if (((DAT_75b12 != 3) || (*(BYTE *)(DAT_757ac + 0x24) != 1)) &&
      (DAT_77936 == '\0')) {
-    if (DAT_77938 == (ULONG *)0x0) {
-      DAT_77938 = (ULONG *)p1;
+    if (DAT_77938 == (Player *)0x0) {
+      DAT_77938 = p1;
     }
     if (DAT_75b12 == '\0') {
       bVar2 = 1;
@@ -41,35 +41,33 @@ void FUN_28cbc(UBYTE *p1,WORD p2)
     }
     DAT_7793d = 4;
     DAT_7793e = 0x26;
-    DAT_7793f = '\x03';
+    DAT_7793f = 3;
     p2_00 = 4;
     DAT_7793c = bVar2;
-    for (p1_00 = PartyList; p1_00 != (ULONG *)0x0; p1_00 = (ULONG *)*p1_00) {
-      DAT_7793f = DAT_7793f + '\x01';
-      if ((p1_00 == DAT_77938) || (p1_00 == (ULONG *)p1)) {
-        if (((BYTE)p2 == '\0') || (p1_00 != (ULONG *)p1)) {
-          FUN_29cde((UBYTE *)p1_00,(UWORD)bVar2,p2_00,0);
+    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+      DAT_7793f++;
+      if ((p1_00 == DAT_77938) || (p1_00 == p1)) {
+        if (((BYTE)p2 == '\0') || (p1_00 != p1)) {
+          FUN_29cde(p1_00,(UWORD)bVar2,p2_00,0);
         }
         else {
-          FUN_2cb00((UWORD)bVar2,p2_00,0xf,0,(LONG)LAB_28e2e,p1_00 + 0x18);
+          PrintAt((UWORD)bVar2,p2_00,0xf,0,(LONG)LAB_28e2e /* "%s" */,p1_00->name);
         }
-        if (*(UBYTE *)((LONG)p1_00 + 0x187) < 0x33) {
+        if (p1_00->armor_class < 0x33) {
           iVar1 = 1;
         }
-        else if ((*(UBYTE *)((LONG)p1_00 + 0x187) < 0x3d) && (0x32 < *(UBYTE *)((LONG)p1_00 + 0x187)))
-        {
+        else if ((p1_00->armor_class < 0x3d) && (0x32 < p1_00->armor_class)) {
           iVar1 = 2;
         }
-        else if ((*(UBYTE *)((LONG)p1_00 + 0x187) < 0x46) && (0x3c < *(UBYTE *)((LONG)p1_00 + 0x187)))
-        {
+        else if ((p1_00->armor_class < 0x46) && (0x3c < p1_00->armor_class)) {
           iVar1 = 1;
         }
         else {
           iVar1 = 0;
         }
-        FUN_28fd4((UBYTE *)p1_00,iVar1 + 0x20,p2_00);
-        if (*(UBYTE *)((LONG)p1_00 + 0x191) < 100) {
-          if (*(UBYTE *)((LONG)p1_00 + 0x191) < 10) {
+        FUN_28fd4(p1_00,iVar1 + 0x20,p2_00);
+        if (p1_00->hp < 100) {
+          if (p1_00->hp < 10) {
             iVar1 = 2;
           }
           else {
@@ -79,12 +77,12 @@ void FUN_28cbc(UBYTE *p1,WORD p2)
         else {
           iVar1 = 0;
         }
-        FUN_2906e((UBYTE *)p1_00,iVar1 + 0x24,p2_00,0,0);
+        FUN_2906e(p1_00,iVar1 + 0x24,p2_00,0,0);
       }
       p2_00 = (UWORD)(UBYTE)((BYTE)p2_00 + 1);
     }
     FUN_2d546((UWORD)bVar2,p2_00,0x26,p2_00);
-    DAT_77938 = (ULONG *)0x0;
+    DAT_77938 = (Player *)0x0;
   }
   return;
 }

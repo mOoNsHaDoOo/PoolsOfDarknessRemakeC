@@ -37,6 +37,6 @@ void FUN_40a2c(void)
 void FUN_40a8a(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40aa8);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40aa8 /* "is shielded" */);
   return;
 }

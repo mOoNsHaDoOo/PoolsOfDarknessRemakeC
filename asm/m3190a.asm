@@ -218,13 +218,13 @@ _LAB_31ace:
 	addq.w	#4,sp
 	addq.w	#4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	_DAT_732ea(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.b	#1,-2(a5)
 	moveq	#0,d4
 	clr.b	_DAT_77a5a(a4)
@@ -360,7 +360,7 @@ _LAB_31c6c:
 	bne.w	_LAB_31d48
 	move.l	a2,-(sp)
 	pea	_LAB_31f34(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)
@@ -382,7 +382,7 @@ _LAB_31c6c:
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
 	pea	_DAT_76c4c(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.l	_DAT_76c4c(a4),_DAT_779c8(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_31d12
@@ -392,7 +392,7 @@ _LAB_31cec:
 	movea.l	_DAT_779c8(a4),a0
 	adda.l	#$2a,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	movea.l	_DAT_779c8(a4),a0
 	move.l	42(a0),_DAT_779c8(a4)
 	lea	10(sp),sp
@@ -419,7 +419,7 @@ _LAB_31d36:
 _LAB_31d48:
 	move.l	a2,-(sp)
 	pea	_LAB_31f55(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)
@@ -499,7 +499,7 @@ _LAB_31e1a:
 	move.l	a2,-(sp)
 	move.l	_DAT_732ee(a4),-(sp)
 	pea	_LAB_31fae(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)
@@ -583,7 +583,7 @@ _LAB_31f0c:
 _LAB_31f0e	equ	_LAB_31f0c+2
 _LAB_31f10:
 	move.l	a3,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	addq.w	#4,sp
 _LAB_31f18:
 	move.b	199(a3),d0

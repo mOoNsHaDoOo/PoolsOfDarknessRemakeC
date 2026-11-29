@@ -80,8 +80,8 @@ void FUN_52f9c(void)
   LONG lVar1;
   LONG lVar2;
   
-  DAT_755b1 = '\x01' - DAT_755b1;
-  DAT_755b0 = '\x01' - DAT_755b0;
+  DAT_755b1 = 1 - DAT_755b1;
+  DAT_755b0 = 1 - DAT_755b0;
   ScreenToFront((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
   lVar1 = FUN_54424();
   do {
@@ -111,30 +111,30 @@ void FUN_53000(void)
 
 {
   if (DAT_755b2 == '\0') {
-    FUN_553a0((UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],
+    FUN_553a0((Player *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],
               (UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    FUN_553a0((UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],
+    FUN_553a0((Player *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],
               (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    FUN_553a0((UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],
+    FUN_553a0((Player *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],
               (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    FUN_553a0((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],
+    FUN_553a0((Player *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],
               (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],8000);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],
+      FUN_553a0((Player *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],
                 (UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],8000);
     }
   }
   else {
-    FUN_553a0((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
+    FUN_553a0((Player *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
               (UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],8000);
-    FUN_553a0((UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
+    FUN_553a0((Player *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
               (UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],8000);
-    FUN_553a0((UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
+    FUN_553a0((Player *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
               (UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],8000);
-    FUN_553a0((UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],
+    FUN_553a0((Player *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],
               (UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],8000);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],
+      FUN_553a0((Player *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],
                 (UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],8000);
     }
   }
@@ -193,7 +193,7 @@ void FUN_53362(WORD p1)
 
 {
   if (((BYTE)p1 != '\0') != (UBYTE)DAT_755b2) {
-    DAT_755b0 = '\x01' - DAT_755b0;
+    DAT_755b0 = 1 - DAT_755b0;
     DAT_755b2 = (BYTE)p1 != '\0';
   }
   return;
@@ -244,7 +244,7 @@ void FUN_533d8(WORD p1,LONG p2)
   
   strcpy((LONG)auStack_53,p2);
   DAT_73a0c = 0;
-  FUN_56768(auStack_53,(LONG)LAB_5341a,1);
+  FUN_56768(auStack_53,(LONG)LAB_5341a /* "FON" */,1);
   FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,FUN_53392);
   return;
 }
@@ -285,7 +285,7 @@ void FUN_5341e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_53650   [$53650, original module m52f3e]
- * called from: FUN_1d248, FUN_2c900, FUN_2cb00, FUN_2d128, FUN_2d2e0, FUN_2d546, FUN_2d58a, FUN_3abbe ...
+ * called from: FUN_1d248, FUN_2c900, FUN_2d128, FUN_2d2e0, FUN_2d546, FUN_2d58a, FUN_3abbe, FUN_4e494 ...
  */
 void FUN_53650(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -372,7 +372,7 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
               (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p2 * 0x28,
               (p1 - iVar1) + 1,-0x28);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
+      FUN_553a0((Player *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
                 (UBYTE *)
                 ((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)((p1 - p3) * 0x28)),
                 (p1 - iVar1) * 0x28 + 0x28);
@@ -386,7 +386,7 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
               (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p1 * 0x28,
               (p2 - iVar1) + 1,0x28);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(iVar1 * 0x28)),
+      FUN_553a0((Player *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(iVar1 * 0x28)),
                 (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
                 (p2 - iVar1) * 0x28 + 0x28);
     }
@@ -419,8 +419,8 @@ void FUN_539f4(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
   FUN_5a362(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
   FUN_5a3dc(p1,p2,p5,p6,(UBYTE *)&p5,(UBYTE *)&p6);
-  p5 = p5 - p1;
-  p6 = p6 - p2;
+  p5 -= p1;
+  p6 -= p2;
   p1 = FUN_55ffe(0,p1);
   p2 = FUN_55ffe(0,p2);
   sVar2 = FUN_53f12();
@@ -532,12 +532,12 @@ void FUN_53e28(UBYTE *p1)
     pbVar4 = p1 + 1;
     bVar1 = *p1;
     pbVar5 = p1 + 2;
-    p1 = p1 + 3;
+    p1 += 3;
     (&DAT_7398c)[iVar3] =
          (WORD)((ULONG)(LONG)(WORD)(*pbVar5 + 8) / 0x11) +
          (WORD)((ULONG)(LONG)(WORD)(*pbVar4 + 8) / 0x11) * 0x10 +
          (WORD)((ULONG)(LONG)(WORD)(bVar1 + 8) / 0x11) * 0x100;
-    iVar3 = iVar3 + 1;
+    iVar3++;
   }
   return;
 }
@@ -668,10 +668,10 @@ void FUN_53fcc(LONG p1,WORD p2,WORD p3)
     while (0 < iVar2) {
       *(UWORD *)p1 = *puVar3;
       p1 = (LONG)(p1 + 2);
-      puVar3 = puVar3 + 1;
+      puVar3++;
       iVar2 = iVar2 + -1;
     }
-    puVar1 = puVar1 + DAT_77f3a;
+    puVar1 += DAT_77f3a;
     p2 = p2 + -1;
   }
   return;

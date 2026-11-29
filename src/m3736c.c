@@ -5,8 +5,48 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile CurrentPlayer;
+extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_779e0;
 extern __far BYTE LAB_37484[];
+extern Player * volatile PartyList;
+
+/*
+ * FUN_3736c   [$3736c, original module m3736c]
+ * called from: FUN_28112, FUN_36856, FUN_368dc, FUN_36b78
+ */
+void FUN_3736c(Player *p1)
+
+{
+  Player *pPVar1;
+  BYTE acStack_c [72];   /* Ghidra: 8 */
+  
+  p1->unk_0bd = 0xff;
+  if (PartyList == (Player *)0x0) {
+    PartyList = p1;
+  }
+  else {
+    for (pPVar1 = PartyList; pPVar1->next != (Player *)0x0; pPVar1 = pPVar1->next) {
+    }
+    pPVar1->next = p1;
+  }
+  CurrentPlayer = p1;
+  FUN_553be(acStack_c,8,0);
+  for (pPVar1 = PartyList; pPVar1 != (Player *)0x0; pPVar1 = pPVar1->next) {
+    if (pPVar1->unk_0bd < 8) {
+      acStack_c[(WORD)(UWORD)pPVar1->unk_0bd] = 1;
+    }
+  }
+  CurrentPlayer->unk_0bd = 0;
+  while ((CurrentPlayer->unk_0bd < 8 && (acStack_c[(WORD)(UWORD)CurrentPlayer->unk_0bd] != '\0'))) {
+    CurrentPlayer->unk_0bd++;
+  }
+  *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + 1;
+  if ((p1->control & 0x80) != 0) {
+    FUN_4c210(p1);
+  }
+  return;
+}
 
 /*
  * FUN_37432   [$37432, original module m3736c]
@@ -31,7 +71,7 @@ void FUN_37446(void)
   
   FUN_4d9b6();
   if (DAT_779e0 != 'Z') {
-    FUN_55c14((LONG)auStack_2d,(LONG)LAB_37484,(WORD)DAT_779e0);
+    FUN_55c14((LONG)auStack_2d,(LONG)LAB_37484 /* "Vault%c.DAT" */,(WORD)DAT_779e0);
     FUN_4fa6e(0x53,auStack_2d,0,FUN_4db74);
   }
   return;

@@ -355,7 +355,7 @@ _LAB_1ea68:
 	tst.b	0(a0,d0.w)
 	bhi.w	_LAB_1eaa8
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707da(a4)                     ; far call -> _FUN_4cf8a
+	jsr	_ALV_707da(a4)                     ; far call -> _DualClassLevel
 	move.b	d2,d1
 	ext.w	d1
 	movea.l	_CurrentPlayer(a4),a0
@@ -393,7 +393,7 @@ _LAB_1eaba:
 	move.w	(sp)+,d0
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-42(a5)
@@ -413,8 +413,8 @@ _LAB_1eafc:
 	move.w	#$f,-(sp)
 	move.w	#7,-(sp)
 	move.w	#7,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
-	jsr	_ALV_703cc(a4)                     ; far call -> _FUN_30fe0
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	jsr	_ALV_703cc(a4)                     ; far call -> _ShowCombatStats
 	jsr	_ALV_703c6(a4)                     ; far call -> _FUN_30f1c
 	lea	20(sp),sp
 	movem.l	(sp)+,d2-d7/a2
@@ -708,7 +708,7 @@ _LAB_1ee74:
 _LAB_1ee76	equ	_LAB_1ee74+2
 _LAB_1ee78:
 	move.l	a2,_CurrentPlayer(a4)
-	jsr	_ALV_703c0(a4)                     ; far call -> _FUN_309c4
+	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	move.l	a2,-(sp)
 	jsr	_FUN_1e7b2(pc)
 	addq.w	#4,sp
@@ -721,7 +721,7 @@ _LAB_1ee88:
 	jsr	_ALV_70528(a4)                     ; far call -> _FUN_3b170
 	clr.w	-(sp)
 	jsr	_FUN_1c7e4
-	jsr	_ALV_703c0(a4)                     ; far call -> _FUN_309c4
+	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	addq.w	#4,sp
 _LAB_1eeac:
 	cmpi.w	#1,_DAT_76e88(a4)
@@ -743,7 +743,7 @@ _LAB_1eed8:
 	movem.l	(sp)+,d2/a2
 	rts
 _LAB_1eede:
-	jsr	_ALV_703c0(a4)                     ; far call -> _FUN_309c4
+	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	moveq	#0,d2
 	bra.w	_LAB_1eefe
 _LAB_1eee6:

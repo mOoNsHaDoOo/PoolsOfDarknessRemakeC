@@ -75,7 +75,7 @@ void FUN_59c0a(void)
 void FUN_59c0e(void)
 
 {
-  DAT_77f8e = DAT_77f8e + 1;
+  DAT_77f8e++;
   if (DAT_77f8e == 1) {
     SetPointer(DAT_77f36,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
     SetPointer(DAT_77f3e,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
@@ -107,8 +107,8 @@ BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
   if ((DAT_75785 == '\0') && (DAT_75780 == '\0')) {
     *(UWORD *)p1 = DAT_7578e;
     *(UWORD *)p2 = DAT_75790;
-    DAT_75780 = '\x01';
-    cVar1 = '\x01';
+    DAT_75780 = 1;
+    cVar1 = 1;
   }
   else if ((DAT_75785 == '\0') || (DAT_7577f != '\0')) {
     FUN_59d74(p1,p2);
@@ -117,8 +117,8 @@ BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
   else {
     *(UWORD *)p1 = DAT_75786;
     *(UWORD *)p2 = DAT_75788;
-    DAT_7577f = '\x01';
-    cVar1 = '\x01';
+    DAT_7577f = 1;
+    cVar1 = 1;
   }
   return cVar1;
 }
@@ -145,7 +145,7 @@ WORD FUN_59d8a(void)
   BYTE cVar1;
   
   if ((DAT_75782 == '\0') || (DAT_75781 == '\0')) {
-    cVar1 = '\x01';
+    cVar1 = 1;
   }
   else {
     cVar1 = '\0';

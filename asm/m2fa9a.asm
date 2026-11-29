@@ -122,7 +122,7 @@ _LAB_2fd1e:
 	lea	96(a2),a0
 	move.l	a0,-(sp)
 	pea	_LAB_2fdd4(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)

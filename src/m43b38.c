@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7347a;
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 
 /*
  * FUN_43b38   [$43b38, original module m43b38]
@@ -26,13 +26,13 @@ void FUN_43b38(void)
   WORD sVar5;
   ULONG uVar6;
   UBYTE *p8_00;
-  UBYTE *local_8;
+  Player *local_8;
   
   local_8 = DAT_757f2;
-  FUN_29400(DAT_757f2);
+  RecalcStats(DAT_757f2);
   FUN_22176(0xb,(UBYTE *)&local_8);
   cVar2 = FUN_22d80(CurrentPlayer,(WORD)((ULONG)local_8 >> 0x10),(WORD)local_8,
-                    (UWORD)(UBYTE)local_8[0x187]);
+                    (UWORD)local_8->armor_class);
   if (cVar2 != '\0') {
     uVar6 = 0;
     sVar5 = 0;
@@ -40,8 +40,7 @@ void FUN_43b38(void)
     bVar3 = FUN_2aad2(0x79,1);
     uVar4 = (UWORD)bVar3;
     sVar1 = FUN_45db4(0x79);
-    FUN_23ab6((LONG)local_8,0x1b,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00)
-    ;
+    FUN_23ab6(local_8,0x1b,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00);
     p8 = "begins to dance wildly";
     p7 = 0;
     p6 = 0;
@@ -49,7 +48,7 @@ void FUN_43b38(void)
     bVar3 = FUN_2aad2(0x79,1);
     uVar4 = (UWORD)bVar3;
     sVar1 = FUN_45db4(0x79);
-    FUN_23ab6((LONG)local_8,0x76,sVar1,uVar4,sVar5,p6,p7,p8);
+    FUN_23ab6(local_8,0x76,sVar1,uVar4,sVar5,p6,p7,p8);
   }
   return;
 }

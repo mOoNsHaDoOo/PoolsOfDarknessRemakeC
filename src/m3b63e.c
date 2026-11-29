@@ -24,21 +24,21 @@ WORD FUN_3b63e(LONG p1,UBYTE *p2,WORD p3)
 
   
   FUN_381ee();
-  FUN_2cb00(0,0x18,p3 & 0xff,0,(LONG)p2);
-  uVar1 = strlen(p2);
-  FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 17)),(LONG)LAB_3b7f4,(LONG)p1);
+  PrintAt(0,0x18,p3 & 0xff,0,(LONG)p2);
+  uVar1 = strlen((Player *)p2);
+  FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 17)),(LONG)LAB_3b7f4 /* "%l" */,(LONG)p1);
   ((UBYTE *)((UBYTE *)frame_ + 10))[0] = 0;
   FUN_2c5e8();
   bVar4 = (UBYTE)uVar1;
   do {
     bVar3 = FUN_48946();
     if (bVar3 == 8) {
-      sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 10)));
+      sVar2 = strlen((Player *)((UBYTE *)((UBYTE *)frame_ + 10)));
       if (0 < sVar2) {
-        sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 10)));
+        sVar2 = strlen((Player *)((UBYTE *)((UBYTE *)frame_ + 10)));
         p2_00 = FUN_3d0d0((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),1,sVar2 + -1);
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),p2_00);
-        bVar4 = bVar4 - 1;
+        bVar4--;
         FUN_2d0e4((UWORD)bVar4,0x18,0,1);
       }
     }
@@ -46,17 +46,17 @@ WORD FUN_3b63e(LONG p1,UBYTE *p2,WORD p3)
               (((bVar3 == 0x33 || (bVar3 == 0x34)) ||
                ((bVar3 == 0x35 || ((bVar3 == 0x36 || (bVar3 == 0x37)))))))) || (bVar3 == 0x38)) ||
             (bVar3 == 0x39)) {
-      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)LAB_3b7f7,(LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(UWORD)bVar3);
+      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)LAB_3b7f7 /* "%s%c" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(UWORD)bVar3);
       FUN_3d1d2(((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)&(*(LONG *)((UBYTE *)frame_ + 6)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
       if (p1 < (*(LONG *)((UBYTE *)frame_ + 6))) {
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)((UBYTE *)((UBYTE *)frame_ + 17)));
-        sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 17)));
+        sVar2 = strlen((Player *)((UBYTE *)((UBYTE *)frame_ + 17)));
         bVar4 = (UBYTE)uVar1 + (BYTE)sVar2;
       }
       else {
-        bVar4 = bVar4 + 1;
+        bVar4++;
       }
-      FUN_2cb00(uVar1 & 0xff,0x18,0xf,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 10)));
+      PrintAt(uVar1 & 0xff,0x18,0xf,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 10)));
     }
   } while (((bVar3 != 0xd) && (bVar3 != 0x1b)) && (bVar3 != 0x60));
   FUN_381ee();

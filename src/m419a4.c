@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
@@ -35,7 +35,7 @@ void FUN_419a4(void)
   DAT_76c53 = 1;
   if (DAT_758e2 == 0x85) {
     sVar1 = FUN_22f4e(1,3);
-    bVar2 = (BYTE)sVar1 * '\x02' + 1;
+    bVar2 = (BYTE)sVar1 * 2 + 1;
   }
   else {
     bVar2 = FUN_2aad2((UWORD)DAT_758e2,0);
@@ -78,7 +78,7 @@ void FUN_41aaa(WORD p1,WORD p2,LONG p3)
   for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76c52; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
     if ((*(BYTE *)(*(LONG *)(&DAT_757ee + uVar3 * 4) + 0x5f) == (BYTE)p2) && (cVar1 != '\0')) {
       cVar1 = cVar1 + -1;
-      cVar2 = FUN_2315a(*(UBYTE **)(&DAT_757ee + uVar3 * 4),p1 & 0xff);
+      cVar2 = FUN_2315a(*(Player **)(&DAT_757ee + uVar3 * 4),p1 & 0xff);
       if (cVar2 != '\0') {
         *(ULONG *)(&DAT_757ee + uVar3 * 4) = 0;
       }
@@ -103,6 +103,6 @@ void FUN_41aaa(WORD p1,WORD p2,LONG p3)
 void FUN_41b8a(void)
 
 {
-  FUN_41aaa(0x2a,(WORD)*(BYTE *)(CurrentPlayer + 0x5f),(LONG)LAB_41ba6);
+  FUN_41aaa(0x2a,(WORD)(BYTE)CurrentPlayer->combat_side,(LONG)LAB_41ba6 /* "is Hasted" */);
   return;
 }

@@ -18,6 +18,7 @@ void FUN_43c02(void)
 
 {
   LONG lVar1;
+  Player *p1;
   WORD p3;
   UBYTE bVar2;
   UBYTE bVar3;
@@ -34,23 +35,23 @@ void FUN_43c02(void)
     if ((*(UBYTE *)(lVar1 + 0x81) < 0x65) && ((UWORD)bVar2 + (UWORD)*(UBYTE *)(lVar1 + 0x81) < 0x65)) {
       bVar2 = *(BYTE *)(lVar1 + 0x81) + bVar2;
     }
-    bVar3 = bVar3 + 1;
+    bVar3++;
   }
   FUN_22f4e(1,4);
   bVar3 = 1;
   bVar2 = 0;
   while ((bVar3 <= DAT_76c52 && (bVar2 < 0x65))) {
-    lVar1 = *(LONG *)(&DAT_757ee + (ULONG)bVar3 * 4);
-    if ((*(UBYTE *)(lVar1 + 0x81) < 0x65) && ((UWORD)bVar2 + (UWORD)*(UBYTE *)(lVar1 + 0x81) < 0x65)) {
-      bVar2 = *(BYTE *)(lVar1 + 0x81) + bVar2;
+    p1 = *(Player **)(&DAT_757ee + (ULONG)bVar3 * 4);
+    if ((p1->hp_max < 0x65) && ((UWORD)bVar2 + (UWORD)p1->hp_max < 0x65)) {
+      bVar2 = p1->hp_max + bVar2;
       p8 = "is blinded";
       uVar4 = 0;
       p5 = 0;
       p4 = 0;
       p3 = FUN_45db4((UWORD)DAT_758e2);
-      FUN_23ab6(lVar1,0x21,p3,p4,p5,(WORD)((ULONG)uVar4 >> 0x10),(WORD)uVar4,p8);
+      FUN_23ab6(p1,0x21,p3,p4,p5,(WORD)((ULONG)uVar4 >> 0x10),(WORD)uVar4,p8);
     }
-    bVar3 = bVar3 + 1;
+    bVar3++;
   }
   return;
 }

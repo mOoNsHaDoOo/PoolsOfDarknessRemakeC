@@ -35,28 +35,28 @@ void FUN_57542(WORD p1,WORD p2,WORD p3)
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, auStack_6=-$6 */
   BYTE cVar2;
-  UBYTE *puVar1;
+  Player *pPVar1;
 
   
   cVar2 = FUN_572a6();
   if (cVar2 != '\0') {
     if (DAT_73f45 == '\0') {
-      puVar1 = (UBYTE *)FUN_51420(p1);
+      pPVar1 = (Player *)FUN_51420(p1);
     }
     else {
-      puVar1 = (UBYTE *)FUN_51420((WORD)DAT_75720);
-      puVar1 = (UBYTE *)FUN_51b80(puVar1,p1);
+      pPVar1 = (Player *)FUN_51420((WORD)DAT_75720);
+      pPVar1 = (Player *)FUN_51b80(pPVar1,p1);
     }
-    FUN_553a0(puVar1,((UBYTE *)((UBYTE *)frame_ + 2)),2);
+    FUN_553a0(pPVar1,((UBYTE *)((UBYTE *)frame_ + 2)),2);
     (*(WORD *)((UBYTE *)frame_ + 0)) = p2;
-    FUN_553a0((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),puVar1,2);
+    FUN_553a0((Player *)&(*(WORD *)((UBYTE *)frame_ + 0)),(UBYTE *)pPVar1,2);
     do {
       if (p3 < 1) break;
-      FUN_57678(puVar1);
+      FUN_57678(pPVar1);
       cVar2 = FUN_4e29c();
       p3 = p3 + -1;
     } while (cVar2 == '\0');
-    FUN_553a0(((UBYTE *)((UBYTE *)frame_ + 2)),puVar1,2);
+    FUN_553a0((Player *)((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)pPVar1,2);
   }
   return;
 }

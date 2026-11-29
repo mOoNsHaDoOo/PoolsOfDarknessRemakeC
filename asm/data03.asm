@@ -19,8 +19,6 @@
 	xdef	_ALV_70498
 	xdef	_ALV_704a4
 	xdef	_ALV_704aa
-	xdef	_ALV_704b0
-	xdef	_ALV_704b6
 	xdef	_ALV_704bc
 	xdef	_ALV_704c2
 	xdef	_ALV_704c8
@@ -32,7 +30,6 @@
 	xdef	_ALV_704f8
 	xdef	_ALV_704fe
 	xdef	_ALV_70504
-	xdef	_ALV_70510
 	xdef	_ALV_70516
 	xdef	_ALV_7051c
 	xdef	_ALV_70522
@@ -41,7 +38,6 @@
 	xdef	_ALV_70534
 	xdef	_ALV_7053a
 	xdef	_ALV_70540
-	xdef	_ALV_70546
 	xdef	_ALV_7054c
 	xdef	_ALV_70552
 	xdef	_ALV_70558
@@ -107,12 +103,12 @@
 	xref	_FUN_3d068
 	xref	_FUN_3d07a
 	xref	_FUN_3d098
-	xref	_FUN_3d0b6
+	xref	_IntToText
 	xref	_FUN_3d0d0
 	xref	_FUN_3d10a
 	xref	_FUN_3d2ae
-	xref	_FUN_3d302
-	xref	_FUN_3d3fc
+	xref	_PoolAlloc
+	xref	_PoolFree
 
 	section	__MERGED,data
 _ALV_70438:
@@ -224,7 +220,7 @@ _ALV_70570:
 _ALV_70576:
 	jmp	_FUN_3d098
 _ALV_7057c:
-	jmp	_FUN_3d0b6
+	jmp	_IntToText
 _ALV_70582:
 	jmp	_FUN_3d0d0
 _ALV_70588:
@@ -232,8 +228,8 @@ _ALV_70588:
 _ALV_7058e:
 	jmp	_FUN_3d2ae
 _ALV_70594:
-	jmp	_FUN_3d302
+	jmp	_PoolAlloc
 _ALV_7059a:
-	jmp	_FUN_3d3fc
+	jmp	_PoolFree
 
 	end

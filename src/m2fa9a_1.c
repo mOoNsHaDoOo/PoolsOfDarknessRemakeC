@@ -5,11 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern UBYTE * volatile DAT_74e14;
+extern Player * volatile CurrentPlayer;
+extern Player * volatile DAT_74e14;
 extern volatile WORD DAT_76ea4;
-extern volatile UBYTE DAT_772c0;
-extern volatile UBYTE DAT_772c1;
 
 /*
  * FUN_2fb4a   [$2fb4a, original module m2fa9a_1]
@@ -18,33 +16,9 @@ extern volatile UBYTE DAT_772c1;
 void FUN_2fb4a(void)
 
 {
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   FUN_2b408(0,1);
   DAT_74e14 = CurrentPlayer;
   FUN_28e32(CurrentPlayer);
-  return;
-}
-
-/*
- * FUN_2fb6a   [$2fb6a, original module m2fa9a_1]
- * called from: FUN_2fdfa
- */
-void FUN_2fb6a(void)
-
-{
-  UBYTE bVar1;
-  BYTE cVar2;
-  UBYTE auStack_8 [68];   /* Ghidra: 4 */
-  
-  FUN_553be(&DAT_772c0,6,0);
-  FUN_20208(1);
-  bVar1 = FUN_20324(1);
-  cVar2 = FUN_2a6c6(CurrentPlayer,(UWORD)bVar1,auStack_8);
-  if (cVar2 == '\0') {
-    DAT_772c1 = 1;
-  }
-  else {
-    DAT_772c0 = 1;
-  }
   return;
 }

@@ -12,7 +12,7 @@ extern __far BYTE LAB_51ce0[];
  * FUN_51c3a   [$51c3a, original module m51c3a]
  * called from: FUN_2c804, FUN_51fa4, FUN_528be, FUN_529c6, FUN_52abe
  */
-LONG FUN_51c3a(UBYTE *p1,WORD p2)
+LONG FUN_51c3a(Player *p1,WORD p2)
 
 {
     LONG frame_[11];   /* original stack frame: local_1c=-$1c, local_14=-$14, local_c=-$c, local_8=-$8 */
@@ -21,16 +21,16 @@ LONG FUN_51c3a(UBYTE *p1,WORD p2)
   FUN_553a0(p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] == 0x474c4942) {
     if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 8)) <= p2)) {
-      FUN_4e5b8((LONG)LAB_51ce0,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
+      FUN_4e5b8((LONG)LAB_51ce0 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
       (*(LONG *)((UBYTE *)frame_ + 20)) = 0;
     }
     else {
-      FUN_553a0(p1 + (LONG)p2 * 4 + 0x10,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),8);
+      FUN_553a0((Player *)(p1->readied + (LONG)p2 + 1),(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),8);
       (*(LONG *)((UBYTE *)frame_ + 20)) = (*(LONG *)((UBYTE *)frame_ + 20)) - (*(LONG *)((UBYTE *)frame_ + 16));
     }
   }
   else {
-    FUN_4e5b8((LONG)LAB_51cc2);
+    FUN_4e5b8((LONG)LAB_51cc2 /* "LBISize: Invalid Library File" */);
     (*(LONG *)((UBYTE *)frame_ + 20)) = 0;
   }
   return (*(LONG *)((UBYTE *)frame_ + 20));

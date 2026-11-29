@@ -31,7 +31,7 @@ void FUN_37260(void)
   do {
     FUN_37f0a(7);
     bVar2 = FUN_39a7a(DAT_734aa,DAT_73532,0,
-                      (WORD)(DAT_75b12 == '\x02'));
+                      (WORD)(DAT_75b12 == 2));
     if (bVar2 < 10) break;
   } while ((DAT_757c6 == '\0') || (bVar2 != 0x1b));
   if (bVar2 < 10) {
@@ -39,9 +39,9 @@ void FUN_37260(void)
     cVar3 = FUN_3516c();
     if (cVar3 != '\0') {
       FUN_381ee();
-      FUN_2cb00(0,0x18,10,0,(LONG)LAB_37346);
-      FUN_55c14((LONG)auStack_2d,(LONG)LAB_3735b,3,0x7360,(WORD)cVar1);
-      FUN_56768(auStack_2d,(LONG)LAB_37367,1);
+      PrintAt(0,0x18,10,0,(LONG)LAB_37346 /* "Saving...Please Wait" */);
+      FUN_55c14((LONG)auStack_2d,(LONG)LAB_3735b /* "%s%c" */,3,0x7360,(WORD)cVar1);
+      FUN_56768(auStack_2d,(LONG)LAB_37367 /* "pty" */,1);
       DAT_77934 = 1;
       cVar3 = FUN_351ea(auStack_2d,FUN_370b8);
       if (cVar3 == '\0') {

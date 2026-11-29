@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7200c;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
@@ -29,13 +29,13 @@ void FUN_43768(void)
   uVar2 = 1;
   do {
     if (DAT_76c52 < (UBYTE)uVar2) {
-      p6 = FUN_3d578((LONG)LAB_437fc,DAT_7200c);
+      p6 = FormatText((LONG)LAB_437fc /* "is %s" */,DAT_7200c);
       FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p6);
       return;
     }
-    if (*(BYTE *)(*(LONG *)(&DAT_757ee + uVar2 * 4) + 0x5f) == *(BYTE *)(CurrentPlayer + 0x5f)) {
-      if (DAT_75b12 == '\x05') {
-        cVar1 = FUN_2a8a8(*(UBYTE **)(&DAT_757ee + uVar2 * 4),1,0);
+    if (*(UBYTE *)(*(LONG *)(&DAT_757ee + uVar2 * 4) + 0x5f) == CurrentPlayer->combat_side) {
+      if (DAT_75b12 == 5) {
+        cVar1 = FUN_2a8a8(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_437b8;
       }
     }

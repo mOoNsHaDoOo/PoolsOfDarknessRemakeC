@@ -38,7 +38,7 @@ BYTE FUN_23fd0(LONG p1,WORD p2,WORD p3,WORD p4)
   
   bVar1 = DAT_75b10 == '\0';
   if (bVar1) {
-    FUN_22fac((UBYTE *)p1,p2 & 0xff,p4,p3 & 0xff,1);
+    AddEffect((Player *)p1,p2 & 0xff,p4,p3 & 0xff,1);
   }
   return bVar1;
 }
@@ -63,7 +63,7 @@ void FUN_2400e(WORD p1)
 void FUN_24020(LONG p1)
 
 {
-  FUN_2aa5e((UBYTE *)p1);
+  FUN_2aa5e((Player *)p1);
   return;
 }
 
@@ -75,8 +75,8 @@ void FUN_2402c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_77902 = DAT_77902 + '\x01';
-    DAT_76952 = DAT_76952 + '\x01';
+    DAT_77902++;
+    DAT_76952++;
   }
   return;
 }
@@ -89,8 +89,8 @@ void FUN_2403c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_76961 = DAT_76961 + '\x05';
-    DAT_76952 = DAT_76952 + '\x01';
+    DAT_76961 += 5;
+    DAT_76952++;
   }
   return;
 }
@@ -106,10 +106,10 @@ void FUN_24072(UBYTE *p1,UBYTE *p2)
     p2[4] = p2[4] - (p1[0x18a] + p1[0x189]);
   }
   else {
-    FUN_21e98((LONG)p1,3,(UBYTE *)0x0);
+    FUN_21e98((Player *)p1,3,(UBYTE *)0x0);
   }
-  FUN_2a510(p1,1,"is fighting with snakes");
+  FUN_2a510((Player *)p1,1,"is fighting with snakes");
   FUN_29ca6();
-  FUN_2aa5e(p1);
+  FUN_2aa5e((Player *)p1);
   return;
 }

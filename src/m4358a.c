@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_75b12;
 extern volatile LONG DAT_75e2a;
@@ -24,7 +24,7 @@ extern __far BYTE LAB_436f2[];
 void FUN_4358a(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   LONG lVar1;
   LONG lVar2;
   BYTE cVar3;
@@ -33,14 +33,14 @@ void FUN_4358a(void)
   WORD p4;
   
   p1 = DAT_757f2;
-  if (DAT_757f2[0x5e] == '\a') {
-    DAT_757f2[0x5e] = 0;
-    p1[0x184] = 1;
-    p1[0x191] = 1;
+  if (DAT_757f2->status == 7) {
+    DAT_757f2->status = 0;
+    p1->active = 1;
+    p1->hp = 1;
     FUN_29bce(p1,"is no longer a statue",10,0);
-    if (DAT_75b12 == '\x05') {
+    if (DAT_75b12 == 5) {
       uVar4 = 1;
-      while (*(UBYTE **)(&DAT_768f6 + (LONG)(WORD)uVar4 * 10) != p1) {
+      while (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar4 * 10) != p1) {
         uVar4 = (UWORD)(UBYTE)((BYTE)uVar4 + 1);
       }
       *(UBYTE *)(DAT_75e2a + 9 +
@@ -54,11 +54,11 @@ void FUN_4358a(void)
         *(ULONG *)(&DAT_768fa + lVar1) = *(ULONG *)(&DAT_768fa + lVar2);
         *(UWORD *)(&DAT_768fe + lVar1) = *(UWORD *)(&DAT_768fe + lVar2);
       }
-      DAT_768fe = DAT_768fe - 1;
+      DAT_768fe--;
       p4 = 1;
-      cVar3 = FUN_495b8((LONG)p1);
+      cVar3 = FUN_495b8(p1);
       p3 = (WORD)cVar3;
-      cVar3 = FUN_4958c((LONG)p1);
+      cVar3 = FUN_4958c(p1);
       cVar3 = FUN_49ace(p1,(WORD)cVar3,p3,p4);
       if (cVar3 != '\0') {
         FUN_49334((WORD)DAT_76c50,(WORD)DAT_76c51,0,8);

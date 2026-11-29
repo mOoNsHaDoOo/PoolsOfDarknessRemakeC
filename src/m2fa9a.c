@@ -5,14 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG CurrentPlayer;
-extern volatile ULONG DAT_74e14;
+extern Player * volatile CurrentPlayer;
+extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b40;
 extern volatile UBYTE DAT_7695a;
 extern volatile UWORD DAT_76ea4;
+extern volatile UBYTE DAT_772c0;
+extern volatile UBYTE DAT_772c1;
 extern volatile BYTE DAT_77a00;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2fa9a   [$2fa9a, original module m2fa9a]
@@ -37,24 +40,89 @@ void FUN_2fa9a(void)
   if (cVar3 == '\0') {
     FUN_27c40(0);
     if ((((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x22) == '\0')) &&
-        (*(BYTE *)(DAT_757ac + 0x24) == '\x01')) && (DAT_77a00 == '\0')) {
+        (*(BYTE *)(DAT_757ac + 0x24) == 1)) && (DAT_77a00 == '\0')) {
       FUN_2ac02();
       FUN_3cfc4();
     }
   }
-  else if (cVar3 == '\x01') {
+  else if (cVar3 == 1) {
     FUN_2f7ec();
   }
-  else if (cVar3 == '\x02') {
+  else if (cVar3 == 2) {
     FUN_4892e();
   }
   else {
     DAT_76ea4 = uVar2;
     if ((cVar3 == '\t') &&
-       (FUN_2f792(), DAT_76ea4 = uVar2, *(BYTE *)(DAT_757ac + 0x24) == '\x01')) {
+       (FUN_2f792(), DAT_76ea4 = uVar2, *(BYTE *)(DAT_757ac + 0x24) == 1)) {
       FUN_2ddd0();
     }
   }
   DAT_7695a = uVar1;
+  return;
+}
+
+/*
+ * FUN_2fb6a   [$2fb6a, original module m2fa9a]
+ * called from: FUN_2fdfa
+ */
+void FUN_2fb6a(void)
+
+{
+  UBYTE bVar1;
+  BYTE cVar2;
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
+  
+  FUN_553be(&DAT_772c0,6,0);
+  FUN_20208(1);
+  bVar1 = FUN_20324(1);
+  cVar2 = FUN_2a6c6(CurrentPlayer,(UWORD)bVar1,auStack_8);
+  if (cVar2 == '\0') {
+    DAT_772c1 = 1;
+  }
+  else {
+    DAT_772c0 = 1;
+  }
+  return;
+}
+
+/*
+ * FUN_2fbc2   [$2fbc2, original module m2fa9a]
+ * called from: FUN_2fdfa
+ */
+void FUN_2fbc2(void)
+
+{
+  Player *pPVar1;
+  UBYTE bVar2;
+  Player *pPVar3;
+  UBYTE bVar4;
+  Player *p1;
+  Player *p1_00;
+  
+  FUN_20208(1);
+  bVar4 = FUN_20324(1);
+  pPVar3 = CurrentPlayer;
+  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    bVar2 = false;
+    p1 = (Player *)p1_00->items;
+    while (p1 != (Player *)0x0) {
+      pPVar1 = *(Player **)((LONG)p1->readied + 0x1e);
+      if (((bVar4 & 0x7f) == *(UBYTE *)((LONG)p1->readied + 0x22)) &&
+         (((bVar4 & 0x80) == 0 || (*(BYTE *)((LONG)p1->readied + 0x27) != '\0')))) {
+        CurrentPlayer = p1_00;
+        if (*(BYTE *)((LONG)p1->readied + 0x29) != '\0') {
+          FUN_3212a(p1);
+        }
+        FUN_29a92(p1_00,p1);
+        bVar2 = true;
+      }
+      p1 = pPVar1;
+    }
+    if (bVar2) {
+      RecalcStats(p1_00);
+    }
+  }
+  CurrentPlayer = pPVar3;
   return;
 }

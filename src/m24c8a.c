@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_7791c;
 
@@ -13,20 +13,20 @@ extern volatile UBYTE DAT_7791c;
  * FUN_24c8a   [$24c8a, original module m24c8a]
  * called from: FUN_24ccc, FUN_25162, FUN_253be, FUN_25402, FUN_25920, FUN_25958, FUN_25990
  */
-LONG FUN_24c8a(UBYTE *p1)
+LONG FUN_24c8a(Player *p1)
 
 {
   BYTE cVar1;
-  LONG local_8;
+  Item *local_8;
   
-  local_8 = 0;
-  if (*(LONG *)(p1 + 0xc) != 0) {
-    cVar1 = FUN_2b132((LONG)p1,(UBYTE *)&local_8);
-    if ((cVar1 == '\0') || (local_8 == 0)) {
-      local_8 = *(LONG *)(p1 + 0xc);
+  local_8 = (Item *)0x0;
+  if (p1->readied[0] != (Item *)0x0) {
+    cVar1 = FUN_2b132(p1,(UBYTE *)&local_8);
+    if ((cVar1 == '\0') || (local_8 == (Item *)0x0)) {
+      local_8 = p1->readied[0];
     }
   }
-  return local_8;
+  return (LONG)local_8;
 }
 
 /*
@@ -71,10 +71,10 @@ void FUN_24d2a(UBYTE *p1,UBYTE *p2)
   cVar1 = FUN_23fd0((LONG)p1,0x2b,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar1 != '\0') {
     if ((UBYTE)p1[0x71] < 4) {
-      FUN_22fac(p1,0x1f,0,0xff,0);
+      AddEffect((Player *)p1,0x1f,0,0xff,0);
     }
     else {
-      FUN_29bce(p1,"is weakened",10,1);
+      FUN_29bce((Player *)p1,"is weakened",10,1);
       p1[0x71] = p1[0x71] + -1;
     }
   }

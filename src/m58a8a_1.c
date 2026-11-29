@@ -19,7 +19,7 @@ void FUN_58cf0(WORD p1,WORD p2,WORD p3,WORD p4)
 {
   if (DAT_7572b != '\0') {
     if ((p1 < 0) || (DAT_7572c <= p1)) {
-      FUN_4e5b8((LONG)LAB_58d4e,p1,DAT_7572c);
+      FUN_4e5b8((LONG)LAB_58d4e /* "DLItem index %d/%d invalid" */,p1,DAT_7572c);
     }
     else {
       (**(CODE **)(DAT_77f8a + (LONG)p1 * 0x20))(DAT_77f8a + (LONG)p1 * 0x20,p2,p3,p4);

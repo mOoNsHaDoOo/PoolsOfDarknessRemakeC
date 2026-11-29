@@ -33,7 +33,7 @@ WORD FUN_38a84(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
       goto L_38ad0;
     }
   }
-  DAT_72365 = '\x01';
+  DAT_72365 = 1;
 L_38ad0:
   strcpy((LONG)&DAT_74eda,(LONG)&DAT_74f34);
   strcpy((LONG)&DAT_74e8a,(LONG)&DAT_74f34);

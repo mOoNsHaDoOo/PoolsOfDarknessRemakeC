@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_77703;
 
 /*
@@ -17,25 +17,25 @@ void FUN_41876(void)
 {
   UBYTE bVar1;
   BYTE cVar2;
-  UBYTE *p3;
+  Player *p3;
   
   cVar2 = FUN_2315a(DAT_757f2,0x2b);
   if (cVar2 == '\0') {
     bVar1 = false;
-    p3 = *(UBYTE **)(DAT_757f2 + 8);
-    while ((p3 != (UBYTE *)0x0 && (!bVar1))) {
-      if (p3[0x37] != '\0') {
+    p3 = (Player *)DAT_757f2->items;
+    while ((p3 != (Player *)0x0 && (!bVar1))) {
+      if (*(BYTE *)((LONG)p3->readied + 0x2b) != '\0') {
         bVar1 = true;
-        p3[0x35] = 0;
-        if ((p3[0x41] & 0x80) != 0) {
+        *(UBYTE *)((LONG)p3->readied + 0x29) = 0;
+        if (((ULONG)p3->turn & 0x800000) != 0) {
           DAT_77703 = 1;
           FUN_22124(0x7f,DAT_757f2,p3,1);
-          for (cVar2 = '\0'; cVar2 < '\x06'; cVar2 = cVar2 + '\x01') {
+          for (cVar2 = '\0'; cVar2 < 6; cVar2++) {
             FUN_233ac(DAT_757f2,(WORD)cVar2);
           }
         }
       }
-      p3 = *(UBYTE **)(p3 + 0x2a);
+      p3 = *(Player **)((LONG)p3->readied + 0x1e);
     }
     if (bVar1) {
       FUN_2a510(DAT_757f2,1,"has an item un-cursed");

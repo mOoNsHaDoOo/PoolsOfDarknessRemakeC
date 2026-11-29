@@ -49,7 +49,7 @@ void FUN_256d2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_7791c = DAT_7791c * '\x02';
+    DAT_7791c = DAT_7791c * 2;
   }
   return;
 }
@@ -68,9 +68,9 @@ void FUN_256e4(UBYTE *p1,WORD p2,WORD p3,WORD p4)
      (DAT_77918 = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
      (*(UBYTE *)(DAT_77918 + 0xc6) & 1) != 0)) {
     sVar1 = FUN_22f82(6,6);
-    cVar2 = FUN_29914((LONG)p1);
+    cVar2 = FUN_29914((Player *)p1);
     DAT_76ad0 = cVar2 + sVar1;
-    DAT_76952 = DAT_76952 + '\x01';
+    DAT_76952++;
   }
   return;
 }
@@ -111,20 +111,20 @@ void FUN_25756(UBYTE *p1,WORD p2,WORD p3,WORD p4)
       else {
         p1[0x93] = 0xb2;
       }
-      if (DAT_75b12 == '\x05') {
+      if (DAT_75b12 == 5) {
         *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
-        bVar1 = FUN_495e4((LONG)p1);
+        bVar1 = FUN_495e4((Player *)p1);
         p5 = (UWORD)bVar1;
         p4_00 = 0xff;
         p3_00 = 0xff;
-        cVar2 = FUN_495b8((LONG)p1);
+        cVar2 = FUN_495b8((Player *)p1);
         p2_00 = (WORD)cVar2;
-        cVar2 = FUN_4958c((LONG)p1);
+        cVar2 = FUN_4958c((Player *)p1);
         FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4_00,p5);
         *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = (&DAT_75e2a)[DAT_76c58];
         *(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0;
         p1[0x5f] = *(UBYTE *)(*(LONG *)(*(LONG *)(p1 + 0x40) + 0xc) + 0x5f) ^ 1;
-        FUN_29bce(p1,"goes berserk",10,1);
+        FUN_29bce((Player *)p1,"goes berserk",10,1);
       }
     }
     else {

@@ -129,7 +129,7 @@ void FUN_56f10(void)
     *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2a) = 200;
     *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2c) = 0;
     *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2e) = 0;
-    uVar2 = uVar2 + 1;
+    uVar2++;
   } while ((WORD)uVar2 < 4);
   return;
 }

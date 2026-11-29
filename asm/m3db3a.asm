@@ -355,7 +355,7 @@ _FUN_3e296:
 	move.w	#$a,-(sp)
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#0,d2
 	move.l	_DAT_76c4c(a4),-96(a5)
 	lea	12(sp),sp
@@ -386,7 +386,7 @@ _LAB_3e304:
 	move.w	#$a,-(sp)
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#0,d2
 	lea	12(sp),sp
 	bra.w	_LAB_3e34c
@@ -396,7 +396,7 @@ _LAB_3e332:
 	move.w	#$a,-(sp)
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 _LAB_3e34c:
 	move.l	d2,-(sp)
@@ -406,7 +406,7 @@ _LAB_3e34c:
 	move.l	d2,-(sp)
 	move.l	_DAT_73436(a4),-(sp)
 	pea	_LAB_3e446(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-92(a5)
@@ -420,13 +420,13 @@ _LAB_3e34c:
 	move.w	#$a,-(sp)
 	move.w	#5,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	_DAT_7343a(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#7,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	24(sp),sp
 _LAB_3e3b4:
 	clr.b	_DAT_779d3(a4)
@@ -447,7 +447,7 @@ _LAB_3e3dc:
 	move.w	#$a,-(sp)
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 	bra.w	_LAB_3e412
 _LAB_3e3f8:
@@ -456,7 +456,7 @@ _LAB_3e3f8:
 	move.w	#$a,-(sp)
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 _LAB_3e412:
 	clr.w	-(sp)

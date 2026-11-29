@@ -11,15 +11,15 @@ extern __far BYTE LAB_51b0c[];
  * FUN_51ad4   [$51ad4, original module m51ad4]
  * called from: FUN_2c418, FUN_5277e, FUN_528be, FUN_529c6, FUN_52abe
  */
-WORD FUN_51ad4(LONG p1)
+WORD FUN_51ad4(Player *p1)
 
 {
     LONG frame_[9];   /* original stack frame: local_14=-$14, local_c=-$c */
 
   
-  FUN_553a0((UBYTE *)p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
+  FUN_553a0(p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] != 0x474c4942) {
-    FUN_4e5b8((LONG)LAB_51b0c);
+    FUN_4e5b8((LONG)LAB_51b0c /* "LBCount: Invalid Library File" */);
     (*(WORD *)((UBYTE *)frame_ + 8)) = 0;
   }
   return (*(WORD *)((UBYTE *)frame_ + 8));

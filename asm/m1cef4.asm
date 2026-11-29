@@ -344,7 +344,7 @@ _FUN_1d248:
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	147(a0),d0
 	andi.b	#$80,d0
@@ -361,7 +361,7 @@ _FUN_1d248:
 	addq.w	#4,sp
 	addq.w	#3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	12(sp),sp
 _LAB_1d2ce:
 	moveq	#1,d2
@@ -381,7 +381,7 @@ _LAB_1d2ce:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	-81(a5)
 	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	moveq	#0,d1
@@ -405,7 +405,7 @@ _LAB_1d2ce:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	-81(a5)
 	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	moveq	#0,d1
@@ -416,7 +416,7 @@ _LAB_1d2ce:
 	movea.l	_CurrentPlayer(a4),a0
 	move.w	82(a0),-(sp)
 	pea	_LAB_1d55d(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#6,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
@@ -425,7 +425,7 @@ _LAB_1d2ce:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	60(sp),sp
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	93(a0),d0
@@ -441,7 +441,7 @@ _LAB_1d2ce:
 	move.w	#$a,-(sp)
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	89(a0),d0
 	ext.w	d0
@@ -465,7 +465,7 @@ _LAB_1d3f2:
 	tst.b	0(a0,d0.w)
 	bls.w	_LAB_1d44e
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707da(a4)                     ; far call -> _FUN_4cf8a
+	jsr	_ALV_707da(a4)                     ; far call -> _DualClassLevel
 	move.b	d3,d1
 	ext.w	d1
 	movea.l	_CurrentPlayer(a4),a0
@@ -481,7 +481,7 @@ _LAB_1d3f2:
 	move.l	0(a0,d0.l),-(sp)
 	pea	-81(a5)
 	pea	_LAB_1d564(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-81(a5)
@@ -499,7 +499,7 @@ _LAB_1d456:
 	move.w	#$a,-(sp)
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	_LAB_1d56a(pc)
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1f50,-(sp)

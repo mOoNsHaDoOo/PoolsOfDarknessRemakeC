@@ -23,8 +23,8 @@ void FUN_26432(LONG p1,WORD p2,WORD p3,WORD p4)
   if ((BYTE)p4 == '\0') {
     p4_00 = 1;
     p3_00 = 10;
-    p2_00 = (UBYTE *)FUN_3d578((LONG)LAB_26464,DAT_73282,DAT_7216c);
-    FUN_29bce((UBYTE *)p1,p2_00,p3_00,p4_00);
+    p2_00 = (UBYTE *)FormatText((LONG)LAB_26464 /* "%s%s" */,DAT_73282,DAT_7216c);
+    FUN_29bce((Player *)p1,p2_00,p3_00,p4_00);
   }
   return;
 }

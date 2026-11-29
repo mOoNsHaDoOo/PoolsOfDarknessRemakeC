@@ -68,7 +68,7 @@ _LAB_36bcc:
 	pea	_DAT_772d2(a4)
 	move.w	#$194,-(sp)
 	pea	-6(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.l	-6(a5),_DAT_74e24(a4)
 	move.w	d4,-(sp)
 	jsr	_FUN_35bf0
@@ -113,7 +113,7 @@ _LAB_36c38:
 	move.w	#$a,-(sp)
 	movea.l	-6(a5),a0
 	move.l	4(a0),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _FUN_3d3fc
+	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
 	movea.l	-6(a5),a0
 	move.l	a3,4(a0)
 	lea	10(sp),sp
@@ -122,7 +122,7 @@ _LAB_36c70:
 	bra.w	_LAB_36c84
 _LAB_36c72:
 	move.l	-6(a5),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	move.l	-6(a5),-(sp)
 	jsr	_FUN_3736c
 	addq.w	#8,sp

@@ -6,13 +6,13 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_75b12;
-extern volatile UBYTE SpellTable;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_44fde   [$44fde, original module m44b98]
  * called from: FUN_45728, FUN_45944
  */
-BYTE FUN_44fde(UBYTE *p1,WORD p2,WORD p3)
+BYTE FUN_44fde(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -20,41 +20,41 @@ BYTE FUN_44fde(UBYTE *p1,WORD p2,WORD p3)
   UBYTE bVar3;
   
   cVar1 = '\0';
-  if ((UWORD)(WORD)(BYTE)(&SpellTable)[(ULONG)((UBYTE)p2 & 0x7f) * 0x10] < 5) {
+  if ((UWORD)(WORD)(BYTE)SpellTable[(UBYTE)p2 & 0x7f].spell_class < 5) {
                     /* WARNING: Switch is manually overridden */
-    switch((WORD)(BYTE)(&SpellTable)[(ULONG)((UBYTE)p2 & 0x7f) * 0x10]) {
+    switch((WORD)(BYTE)SpellTable[(UBYTE)p2 & 0x7f].spell_class) {
     case 0:
-      if (((UBYTE)p1[0x75] < 9) ||
+      if ((p1->ability[AB_WIS].current < 9) ||
          ((cVar1 = FUN_4d01e(p1,0), cVar1 == '\0' && (bVar3 = FUN_4d01e(p1,3), bVar3 < 9)))) {
         cVar1 = '\0';
       }
       else {
-        cVar1 = '\x01';
+        cVar1 = 1;
       }
       break;
     case 1:
-      if (((UBYTE)p1[0x75] < 9) || (cVar1 = FUN_4d01e(p1,4), cVar1 == '\0')) {
+      if ((p1->ability[AB_WIS].current < 9) || (cVar1 = FUN_4d01e(p1,4), cVar1 == '\0')) {
         cVar1 = '\0';
       }
       else {
-        cVar1 = '\x01';
+        cVar1 = 1;
       }
       break;
     case 2:
       cVar1 = '\0';
-      if (8 < (UBYTE)p1[0x73]) {
+      if (8 < p1->ability[AB_INT].current) {
         cVar2 = FUN_4d01e(p1,5);
         cVar1 = '\0';
         if ((cVar2 != '\0') &&
-           (((p1[0x58] != '\x05' || (*(LONG *)(p1 + 0x14) == 0)) || (DAT_75b12 != '\x05')))) {
-          cVar1 = '\x01';
+           (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (DAT_75b12 != 5)))) {
+          cVar1 = 1;
         }
         bVar3 = FUN_4d01e(p1,4);
         if (8 < bVar3) {
-          cVar1 = '\x01';
+          cVar1 = 1;
         }
         if (((BYTE)p3 != '\0') && (bVar3 = FUN_4d01e(p1,6), 10 < bVar3)) {
-          cVar1 = '\x01';
+          cVar1 = 1;
         }
       }
       break;

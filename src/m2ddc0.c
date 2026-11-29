@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e12;
-extern volatile ULONG DAT_74e14;
+extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
 extern volatile UBYTE DAT_74e1a;
 extern volatile LONG DAT_757ac;
@@ -58,10 +58,10 @@ void FUN_2ddd0(void)
   FUN_553be(&DAT_772b8,2,0);
   DAT_772b6 = 0;
   DAT_74e1a = 1;
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   while (DAT_772bc != 0) {
     lVar1 = *(LONG *)(DAT_772bc + 2);
-    FUN_3d3fc(DAT_772bc,6,(UBYTE *)&DAT_7743e);
+    PoolFree(DAT_772bc,6,(UBYTE *)&DAT_7743e);
     DAT_772bc = lVar1;
   }
   DAT_76ad4 = 0x11;
@@ -108,7 +108,7 @@ void FUN_2df98(void)
   FUN_20208(2);
   bVar2 = FUN_20324(1);
   if (bVar2 != 0xff) {
-    bVar2 = bVar2 + 1;
+    bVar2++;
   }
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   uVar1 = FUN_3d4e0((UWORD)bVar2);

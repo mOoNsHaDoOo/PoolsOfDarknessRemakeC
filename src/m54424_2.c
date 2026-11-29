@@ -50,7 +50,7 @@ void FUN_549a8(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   if ((p7_00 != 0) && (DAT_77f60 = 0, p6 == -1)) {
     DAT_77f76 = p4 + -2;
     DAT_77f78 = DAT_77f78 + -2;
-    DAT_77f80 = DAT_77f80 + 1;
+    DAT_77f80++;
     p7_00 = 0;
   }
   DAT_77f6e = DAT_77f62;
@@ -95,7 +95,7 @@ void FUN_54a9a(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
   if ((p8_00 != 0) && (DAT_77f60 = 0, p7 == -1)) {
     DAT_77f76 = p5 + -2;
     DAT_77f78 = DAT_77f78 + -2;
-    DAT_77f80 = DAT_77f80 + 1;
+    DAT_77f80++;
     p8_00 = 0;
   }
   DAT_77f6e = DAT_77f62;

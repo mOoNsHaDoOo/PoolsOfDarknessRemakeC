@@ -117,13 +117,13 @@ _FUN_46142:
 	move.w	#$a,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	_DAT_73296(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$14,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#1,-(sp)
 	move.l	_DAT_73292(a4),-(sp)
 	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
@@ -144,13 +144,13 @@ _LAB_461d0:
 	move.w	#$a,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	_DAT_7329e(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$14,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#1,-(sp)
 	move.l	_DAT_732a2(a4),-(sp)
 	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292

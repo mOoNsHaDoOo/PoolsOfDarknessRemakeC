@@ -219,7 +219,7 @@ BYTE FUN_592cc(UBYTE *p1,WORD p2)
     if (sVar4 != (*(WORD *)((UBYTE *)frame_ + 10))) {
       FUN_58ef2(p1,(*(WORD *)((UBYTE *)frame_ + 10)),sVar4);
     }
-    cVar5 = '\x01';
+    cVar5 = 1;
   }
   return cVar5;
 }

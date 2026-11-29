@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern volatile UBYTE DAT_72727;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_24da8   [$24da8, original module m24da8]
@@ -25,15 +25,41 @@ void FUN_24da8(UBYTE *p1,UBYTE *p2)
   cVar1 = FUN_23fd0((LONG)p1,0x2c,(UWORD)(UBYTE)p2[4],10);
   if (cVar1 != '\0') {
     if ((UBYTE)p1[0x191] < 2) {
-      FUN_22fac(p1,0x1f,0,0xff,0);
+      AddEffect((Player *)p1,0x1f,0,0xff,0);
     }
     else {
       DAT_76ad2 = 0;
-      FUN_2376e(p1,1,0,0);
-      if (DAT_75b12 != '\x05') {
-        FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
+      FUN_2376e((Player *)p1,1,0,0);
+      if (DAT_75b12 != 5) {
+        FUN_28cbc((Player *)p1,(WORD)((Player *)p1 == CurrentPlayer));
       }
     }
+  }
+  return;
+}
+
+/*
+ * FUN_24e2e   [$24e2e, original module m24da8]
+ * called from: FUN_26a40
+ */
+void FUN_24e2e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+
+{
+  if (((BYTE)p5 == '\0') && ((CurrentPlayer->unk_0c5 & 4) != 0)) {
+    DAT_76952 = DAT_76952 + -4;
+  }
+  return;
+}
+
+/*
+ * FUN_24e4c   [$24e4c, original module m24da8]
+ * called from: FUN_26a40
+ */
+void FUN_24e4c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+
+{
+  if (((BYTE)p5 == '\0') && ((CurrentPlayer->unk_0c5 & 0x20) != 0)) {
+    DAT_76952 = DAT_76952 + -4;
   }
   return;
 }
@@ -75,10 +101,10 @@ void FUN_24f36(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    FUN_22fac(p1,0x19,1,0xc,0);
+    AddEffect((Player *)p1,0x19,1,0xc,0);
   }
-  else if (DAT_75b12 == '\x05') {
-    FUN_21e98((LONG)p1,0x19,(UBYTE *)0x0);
+  else if (DAT_75b12 == 5) {
+    FUN_21e98((Player *)p1,0x19,(UBYTE *)0x0);
   }
   return;
 }
@@ -90,8 +116,7 @@ void FUN_24f36(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 void FUN_24f7c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) &&
-     ((UBYTE)(&DAT_72727)[(ULONG)DAT_758e2 * 0x10] < 5)) {
+  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) && (SpellTable[DAT_758e2].spell_level < 5)) {
     FUN_23fae(0);
   }
   return;

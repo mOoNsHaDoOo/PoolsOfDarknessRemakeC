@@ -14,7 +14,7 @@
 	xref	_ALV_705d0
 	xref	_CurrentPlayer
 	xref	_DAT_76c40
-	xref	_DAT_77ae4
+	xref	_SheetPlayer
 
 	section	text,code
 
@@ -48,11 +48,11 @@ _LAB_33130:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	move.l	_DAT_77ae4(a4),-(sp)
+	move.l	_SheetPlayer(a4),-(sp)
 	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
 	move.l	a2,-(sp)
 	pea	_LAB_332c8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)
@@ -106,7 +106,7 @@ _LAB_331dc:
 	bne.w	_LAB_3321e
 	move.l	a2,-(sp)
 	pea	_LAB_33315(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)
@@ -128,11 +128,11 @@ _LAB_3321e:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	move.l	_DAT_77ae4(a4),-(sp)
+	move.l	_SheetPlayer(a4),-(sp)
 	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
 	move.l	a2,-(sp)
 	pea	_LAB_3333d(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.w	#1,-(sp)

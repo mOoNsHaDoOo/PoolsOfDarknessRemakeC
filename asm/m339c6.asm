@@ -115,7 +115,7 @@ _LAB_33c0c:
 	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
 	move.l	a2,-(sp)
 	pea	_LAB_33cc8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
@@ -128,7 +128,7 @@ _LAB_33c0c:
 	addq.w	#4,sp
 	addq.w	#4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	a3,-(sp)
 	moveq	#0,d0
 	move.b	d3,d0

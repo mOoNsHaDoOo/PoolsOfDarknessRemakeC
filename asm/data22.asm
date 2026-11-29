@@ -9,7 +9,7 @@
 	xdef	_DAT_77adc
 	xdef	_DAT_77ae1
 	xdef	_DAT_77ae2
-	xdef	_DAT_77ae4
+	xdef	_SheetPlayer
 	xdef	_DAT_77ae8
 	xdef	_DAT_77ae9
 	xdef	_DAT_77aee
@@ -132,7 +132,7 @@ _DAT_77ae1:
 	ds.b	1
 _DAT_77ae2:
 	ds.b	2
-_DAT_77ae4:
+_SheetPlayer:
 	ds.b	4
 _DAT_77ae8:
 	ds.b	1

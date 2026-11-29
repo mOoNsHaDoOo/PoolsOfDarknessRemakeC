@@ -48,7 +48,7 @@ void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
         return;
       }
       if (sVar1 == 0x3f) {
-        FUN_4e5b8((LONG)LAB_4fb88,(LONG)p2);
+        FUN_4e5b8((LONG)LAB_4fb88 /* "On '%s'" */,(LONG)p2);
       }
     }
     if ((BYTE)p1 == 'S') {

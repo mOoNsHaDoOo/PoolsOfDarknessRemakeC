@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71ffc;
 extern volatile BYTE DAT_758e2;
 extern volatile BYTE DAT_76952;
@@ -15,19 +15,6 @@ extern volatile UBYTE DAT_76ad2;
 extern volatile BYTE DAT_77902;
 extern volatile LONG DAT_77918;
 extern __far BYTE LAB_243f6[];
-
-/*
- * FUN_240e0   [$240e0, original module m240e0]
- * called from: FUN_26a40
- */
-void FUN_240e0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
-
-{
-  if (((BYTE)p5 == '\0') && ((*(UBYTE *)(CurrentPlayer + 0xc5) & 1) != 0)) {
-    DAT_76952 = DAT_76952 + -7;
-  }
-  return;
-}
 
 /*
  * FUN_240fc   [$240fc, original module m240e0]
@@ -52,7 +39,7 @@ void FUN_2410e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
      (DAT_77918 = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
      (*(UBYTE *)(DAT_77918 + 0xc6) & 4) != 0)) {
-    DAT_76952 = DAT_76952 + '\x01';
+    DAT_76952++;
   }
   return;
 }
@@ -65,9 +52,9 @@ void FUN_24148(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') &&
-     (((*(BYTE *)(CurrentPlayer + 0x5d) == '\x02' || (*(BYTE *)(CurrentPlayer + 0x5d) == '\x05')) ||
-      (*(BYTE *)(CurrentPlayer + 0x5d) == '\b')))) {
-    DAT_77902 = DAT_77902 + '\x02';
+     (((CurrentPlayer->alignment == 2 || (CurrentPlayer->alignment == 5)) ||
+      (CurrentPlayer->alignment == 8)))) {
+    DAT_77902 += 2;
     DAT_76952 = DAT_76952 + -2;
   }
   return;
@@ -81,9 +68,9 @@ void FUN_2417c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') &&
-     (((*(BYTE *)(CurrentPlayer + 0x5d) == '\0' || (*(BYTE *)(CurrentPlayer + 0x5d) == '\x03')) ||
-      (*(BYTE *)(CurrentPlayer + 0x5d) == '\x06')))) {
-    DAT_77902 = DAT_77902 + '\x02';
+     (((CurrentPlayer->alignment == 0 || (CurrentPlayer->alignment == 3)) ||
+      (CurrentPlayer->alignment == 6)))) {
+    DAT_77902 += 2;
     DAT_76952 = DAT_76952 + -2;
   }
   return;
@@ -130,7 +117,7 @@ void FUN_24272(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 {
   if ((BYTE)p5 == '\0') {
     if (((UBYTE)DAT_76ad2 & 8) == 0) {
-      DAT_77902 = DAT_77902 + '\x01';
+      DAT_77902++;
     }
     DAT_76952 = DAT_76952 + -1;
   }
@@ -168,8 +155,8 @@ void FUN_242fc(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     if ((UBYTE)p1[0x187] < 0x39) {
       p1[0x187] = 0x39;
     }
-    DAT_77902 = DAT_77902 + '\x01';
-    if (DAT_758e2 == '\x0f') {
+    DAT_77902++;
+    if (DAT_758e2 == 0xf) {
       DAT_76ad0 = 0;
     }
   }
@@ -211,11 +198,11 @@ void FUN_2437e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
       p4_00 = 1;
       p3_00 = 10;
       p2_00 = (UBYTE *)
-              FUN_3d578((LONG)LAB_243f6,(LONG)DAT_71ffc);
-      FUN_29bce(p1,p2_00,p3_00,p4_00);
+              FormatText((LONG)LAB_243f6 /* "is %s" */,(LONG)DAT_71ffc);
+      FUN_29bce((Player *)p1,p2_00,p3_00,p4_00);
     }
     if (**(BYTE **)(p1 + 0x40) != '\0') {
-      FUN_29a4c(p1,(UWORD)**(UBYTE **)(p1 + 0x40));
+      FUN_29a4c((Player *)p1,(UWORD)**(UBYTE **)(p1 + 0x40));
     }
     **(UBYTE **)(p1 + 0x40) = 0;
     *(UBYTE *)(*(LONG *)(p1 + 0x40) + 2) = 0;

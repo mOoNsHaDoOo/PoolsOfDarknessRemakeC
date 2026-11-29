@@ -14,7 +14,7 @@ extern __far BYTE LAB_175e2[];
  * FUN_1747c   [$1747c, original module m1747c]
  * called from: FUN_1662c
  */
-BYTE FUN_1747c(UBYTE *p1)
+BYTE FUN_1747c(Player *p1)
 
 {
   UBYTE bVar1;
@@ -22,35 +22,35 @@ BYTE FUN_1747c(UBYTE *p1)
   BYTE cVar3;
   
   cVar3 = '\0';
-  *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x16) = 0;
-  if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 0x12) == '\0') {
-    if ((p1[0x93] & 0x80) != 0) {
-      DAT_76961 = p1[0x93] * '\x02';
+  p1->turn->unk_016 = 0;
+  if (p1->turn->unk_012 == 0) {
+    if ((p1->control & 0x80) != 0) {
+      DAT_76961 = p1->control * 2;
       FUN_22176(0x11,(UBYTE *)&p1);
       if (((WORD)(UWORD)DAT_76961 <
-           100 - (WORD)((ULONG)(LONG)(WORD)((UWORD)(UBYTE)p1[0x191] * 100) /
-                      (ULONG)(LONG)(WORD)(UWORD)(UBYTE)p1[0x81])) || (DAT_76961 == 0)) {
+           100 - (WORD)((ULONG)(LONG)(WORD)((UWORD)p1->hp * 100) / (ULONG)(LONG)(WORD)(UWORD)p1->hp_max))
+         || (DAT_76961 == 0)) {
         DAT_76961 = DAT_76962;
         FUN_22176(0x11,(UBYTE *)&p1);
         if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)*(UBYTE *)(DAT_757ac + 0x1b))) ||
-           ((DAT_76961 == 0 || (p1[0x5f] == '\0')))) {
+           ((DAT_76961 == 0 || (p1->combat_side == 0)))) {
           bVar1 = FUN_1a1a4(p1);
           bVar2 = FUN_29312(p1);
           if ((UWORD)((ULONG)(LONG)(WORD)(UWORD)bVar2 / 2) < (UWORD)bVar1) {
-            if (5 < (UBYTE)p1[0x73]) {
-              FUN_23026(p1,4,(LONG)LAB_175e2);
+            if (5 < p1->ability[AB_INT].current) {
+              FUN_23026(p1,4,(LONG)LAB_175e2 /* "Surrenders" */);
               cVar3 = FUN_2aa5e(p1);
             }
           }
           else {
-            *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x16) = 1;
+            p1->turn->unk_016 = 1;
           }
         }
       }
     }
   }
   else {
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x16) = 1;
+    p1->turn->unk_016 = 1;
     FUN_29bce(p1,"is forced to flee",10,1);
   }
   return cVar3;

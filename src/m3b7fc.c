@@ -17,9 +17,9 @@ void FUN_3b7fc(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
   WORD p2_00;
   UWORD uVar1;
   
-  uVar1 = FUN_3b548(*(LONG *)p2);
+  uVar1 = FUN_3b548(*(Player **)p2);
   if ((LONG)(ULONG)uVar1 < (LONG)(p3 + (ULONG)*(UWORD *)(*(LONG *)p2 + 0x56))) {
-    FUN_29b9e((LONG)LAB_3b898);
+    FUN_29b9e((LONG)LAB_3b898 /* "Overloaded" */);
     FUN_2d4f0();
     FUN_489ce();
   }
@@ -27,10 +27,10 @@ void FUN_3b7fc(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
     p2_00 = (WORD)p3;
     *(WORD *)(*(LONG *)p1 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2) =
          *(WORD *)(*(LONG *)p1 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2) - p2_00;
-    FUN_3b564(*(UBYTE **)p1,p2_00);
+    FUN_3b564(*(Player **)p1,p2_00);
     *(WORD *)(*(LONG *)p2 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2) =
          p2_00 + *(WORD *)(*(LONG *)p2 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2);
-    FUN_3b57e(*(UBYTE **)p2,p2_00);
+    FUN_3b57e(*(Player **)p2,p2_00);
   }
   return;
 }

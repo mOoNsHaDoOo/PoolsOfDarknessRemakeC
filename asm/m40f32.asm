@@ -49,7 +49,7 @@ _FUN_40f32:
 	pea	_DAT_75b92(a4)
 	move.w	#$22,-(sp)
 	pea	-4(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.w	#$22,-(sp)
 	move.l	-4(a5),-(sp)
 	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
@@ -379,7 +379,7 @@ _LAB_4127e:
 	move.w	d0,-(sp)
 	move.w	#$26,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac

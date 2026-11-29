@@ -5,14 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
+extern volatile UBYTE DAT_7695a;
 extern volatile BYTE DAT_76ad4;
 extern volatile WORD DAT_76ea4;
+extern UBYTE DAT_76f96;
 extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
 extern volatile UBYTE DAT_779c0;
+extern volatile UBYTE DAT_77a02;
 extern volatile BYTE DAT_77a07;
 extern volatile UBYTE DAT_77a08;
+extern __far BYTE LAB_2f5cd[];
 
 /*
  * FUN_2f498   [$2f498, original module m2f498]
@@ -38,12 +42,12 @@ void FUN_2f498(void)
 void FUN_2f4d2(void)
 
 {
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   if (DAT_77a07 != '\0') {
     DAT_77a07 = '\0';
   }
   DAT_7759f = 1;
-  DAT_76ad4 = DAT_76ad4 + '\x01';
+  DAT_76ad4++;
   return;
 }
 
@@ -54,7 +58,7 @@ void FUN_2f4d2(void)
 void FUN_2f4f8(void)
 
 {
-  DAT_76ea4 = DAT_76ea4 + 1;
+  DAT_76ea4++;
   DAT_77936 = 0;
   FUN_4e02e();
   FUN_28e32(CurrentPlayer);
@@ -62,5 +66,32 @@ void FUN_2f4f8(void)
   FUN_2ad2e();
   DAT_779c0 = 0;
   DAT_77a08 = 1;
+  return;
+}
+
+/*
+ * FUN_2f522   [$2f522, original module m2f498]
+ * called from: FUN_2fdfa
+ */
+void FUN_2f522(void)
+
+{
+  UBYTE uVar1;
+  WORD sVar2;
+  UBYTE auStack_55 [145];   /* Ghidra: 81 */
+  
+  uVar1 = DAT_7695a;
+  DAT_7695a = 0;
+  DAT_77a02 = 0;
+  FUN_20208(1);
+  FUN_2d546(1,0x11,0x26,0x16);
+  strcpy((LONG)auStack_55,(LONG)&DAT_76f96);
+  sVar2 = FUN_56a0e(auStack_55,"who will attempt to disarm the trap?");
+  if (sVar2 != 0) {
+    strcpy((LONG)auStack_55,(LONG)LAB_2f5cd /* "Who will try to disarm?" */);
+  }
+  FUN_2af22((LONG)auStack_55,0,0,(UBYTE *)&CurrentPlayer);
+  DAT_7695a = uVar1;
+  CurrentPlayer = (Player *)FUN_3818c();
   return;
 }

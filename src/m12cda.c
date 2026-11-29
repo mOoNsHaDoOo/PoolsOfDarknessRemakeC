@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7350a;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
 extern volatile UWORD DAT_75b14;
 extern __far BYTE LAB_12e66[];
-extern ULONG * volatile PartyList;
-extern volatile WORD RestMinutes;
+extern Player * volatile PartyList;
+extern volatile UWORD RestMinutes;
 extern volatile UBYTE RestTimeField;
 
 /*
@@ -29,7 +29,7 @@ BYTE FUN_12cda(void)
   
   DAT_757b0 = 1;
   cVar3 = '\0';
-  cVar2 = '\x02';
+  cVar2 = 2;
   do {
     FUN_12bca((WORD)cVar2);
     FUN_37f0a(6);
@@ -60,20 +60,20 @@ L_12d54:
                     /* WARNING: Switch is manually overridden */
       switch((UWORD)bVar1 + (UWORD)bVar1) {
       case 0:
-        cVar3 = '\x01';
+        cVar3 = 1;
         break;
       case 2:
-        cVar2 = '\x04';
+        cVar2 = 4;
         break;
       case 4:
-        cVar2 = '\x03';
+        cVar2 = 3;
         break;
       case 6:
-        cVar2 = '\x02';
+        cVar2 = 2;
         break;
       case 8:
-        if (cVar2 == '\x02') {
-          RestMinutes = RestMinutes + 5;
+        if (cVar2 == 2) {
+          RestMinutes += 5;
         }
         else {
           *(WORD *)(&RestTimeField + (LONG)(WORD)cVar2 * 2) =
@@ -82,7 +82,7 @@ L_12d54:
         FUN_129c0();
         break;
       case 10:
-        if (cVar2 == '\x02') {
+        if (cVar2 == 2) {
           FUN_12a96(5,1);
         }
         else {
@@ -106,13 +106,13 @@ void FUN_12dec(WORD p1)
 {
   UBYTE bVar1;
   BYTE cVar2;
-  ULONG *p1_00;
+  Player *p1_00;
   
-  DAT_75b14 = DAT_75b14 + 1;
+  DAT_75b14++;
   if (0x11f < DAT_75b14) {
     bVar1 = false;
-    for (p1_00 = PartyList; p1_00 != (ULONG *)0x0; p1_00 = (ULONG *)*p1_00) {
-      cVar2 = FUN_23b9e((UBYTE *)p1_00,1,0);
+    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+      cVar2 = FUN_23b9e(p1_00,1,0);
       if (cVar2 != '\0') {
         bVar1 = true;
       }
@@ -120,7 +120,7 @@ void FUN_12dec(WORD p1)
     if ((BYTE)p1 != '\0') {
       FUN_12bca(0);
     }
-    FUN_2cb00(1,0x13,10,0,(LONG)LAB_12e66);
+    PrintAt(1,0x13,10,0,(LONG)LAB_12e66 /* "The Whole Party Is Healed" */);
     if (bVar1) {
       FUN_28e32(CurrentPlayer);
     }

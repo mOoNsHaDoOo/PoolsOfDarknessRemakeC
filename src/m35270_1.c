@@ -28,17 +28,17 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
   
   *(ULONG *)p3 = 0;
   *(ULONG *)p2 = 0;
-  if (DAT_77934 == '\x02') {
+  if (DAT_77934 == 2) {
     DAT_74e2c = "/Secret Drawer/SAVE";
-    cVar2 = FUN_4fbaa(0,(LONG)LAB_354d2,p1,1,0);
+    cVar2 = FUN_4fbaa(0,(LONG)LAB_354d2 /* "/Secret Drawer/SAVE" */,p1,1,0);
     if (cVar2 == '\0') {
       FUN_37f0a(1);
-      cVar2 = FUN_39a7a((LONG)LAB_354e6,"Ok Exit",0,0);
-      if (cVar2 == '\x01') {
+      cVar2 = FUN_39a7a((LONG)LAB_354e6 /* "Place Secret save disk in DF0:" */,"Ok Exit",0,0);
+      if (cVar2 == 1) {
         return;
       }
       DAT_74e2c = "DF0:SAVE";
-      FUN_4fbaa(0,(LONG)LAB_3550d,p1,1,0);
+      FUN_4fbaa(0,(LONG)LAB_3550d /* "DF0:SAVE" */,p1,1,0);
     }
   }
   else {
@@ -49,8 +49,8 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
     bVar1 = true;
     do {
       if (bVar1) {
-        FUN_3d302((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,DAT_757c2);
-        FUN_3d302((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,DAT_757c2);
+        PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,DAT_757c2);
+        PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,DAT_757c2);
         if ((*(UBYTE * *)((UBYTE *)frame_ + 80)) == (UBYTE *)0x0) {
           *(ULONG *)p2 = 0;
           *(ULONG *)p3 = 0;
@@ -61,8 +61,8 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
         bVar1 = false;
       }
       else {
-        FUN_3d302((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a,0x2e,DAT_757c2);
-        FUN_3d302((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a,0x2e,DAT_757c2);
+        PoolAlloc((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a,0x2e,DAT_757c2);
+        PoolAlloc((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a,0x2e,DAT_757c2);
         if (*(LONG *)((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a) == 0) {
           *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a) = *(ULONG *)p2;
           *(ULONG *)p2 = *(ULONG *)(*(LONG *)p2 + 0x2a);
@@ -76,10 +76,10 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
       FUN_553be((*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,0);
       strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
       DAT_74e28 = (*(UBYTE * *)((UBYTE *)frame_ + 84));
-      if (DAT_77934 == '\x01') {
+      if (DAT_77934 == 1) {
         FUN_4fa6e(0x53,p2_00,0,FUN_35270);
       }
-      else if (DAT_77934 == '\x02') {
+      else if (DAT_77934 == 2) {
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
         FUN_568da(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
         FUN_4fa6e(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,FUN_352b6);

@@ -12,7 +12,7 @@
 	xdef	_LAB_3d3dd
 	xref	_FUN_3d030
 	xref	_FUN_3d068
-	xref	_FUN_3d0b6
+	xref	_IntToText
 	xref	_FUN_3d0d0
 	xref	_FUN_3d10a
 	xref	_FUN_3d116
@@ -20,7 +20,7 @@
 	xref	_FUN_3d1d2
 	xref	_FUN_3d262
 	xref	_FUN_3d2ae
-	xref	_FUN_3d302
+	xref	_PoolAlloc
 	xref	_ALV_70348
 	xref	_ALV_70906
 	xref	_DAT_757ac
@@ -115,7 +115,7 @@ _LAB_3d0ae:
 	movem.l	(sp)+,d2-d4
 	rts
 
-; _FUN_3d0b6 [$3d0b6-$3d0cc] is implemented in C (src/)
+; _IntToText [$3d0b6-$3d0cc] is implemented in C (src/)
 _LAB_3d0cc:
 	dc.b	$25,$64,$00,$00
 
@@ -133,7 +133,7 @@ _LAB_3d0cc:
 
 ; _FUN_3d2ae [$3d2ae-$3d302] is implemented in C (src/)
 
-; _FUN_3d302 [$3d302-$3d3be] is implemented in C (src/)
+; _PoolAlloc [$3d302-$3d3be] is implemented in C (src/)
 _LAB_3d3be:
 	dc.b	'New memory size error! (%d/%d)',0
 _LAB_3d3dd:

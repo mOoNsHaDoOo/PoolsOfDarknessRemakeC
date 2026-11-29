@@ -48,10 +48,10 @@ WORD FUN_4ea98(WORD p1,WORD p2,UBYTE *p3,WORD p4)
   }
   sVar1 = FUN_5601a(p2);
   for (uVar3 = (ULONG)(UWORD)-sVar1; (WORD)uVar3 < -9; uVar3 = (LONG)(WORD)uVar3 / 10 & 0xffff) {
-    p3_00 = p3_00 + 1;
+    p3_00++;
   }
   if (p3 != (UBYTE *)0x0) {
-    FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)LAB_4eb40,(LONG)p3,(WORD)((ULONG)&p4 >> 0x10),
+    FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)LAB_4eb40 /* "%r" */,(LONG)p3,(WORD)((ULONG)&p4 >> 0x10),
               (WORD)&p4);
   }
   while( true ) {
@@ -121,7 +121,7 @@ LONG FUN_4eb9c(WORD p1,WORD p2)
   LONG lVar1;
   
   if (DAT_7385c < 4) {
-    DAT_7385c = DAT_7385c + 1;
+    DAT_7385c++;
   }
   *(WORD *)(&DAT_73860 + (LONG)DAT_7385c * 2) = p1;
   *(WORD *)(&DAT_7386a + (LONG)DAT_7385c * 2) = p2 << 2;
@@ -181,7 +181,7 @@ void FUN_4ef9e(void)
   iVar1 = 0;
   do {
     *(ULONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) = 0;
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 5);
   DAT_77de0 = 0xffff;
   DAT_77de2 = 1;
@@ -214,7 +214,7 @@ void FUN_4efdc(void)
   iVar1 = 0;
   do {
     *(ULONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) = 0;
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 5);
   FUN_5726e();
   return;
@@ -231,9 +231,9 @@ BYTE FUN_4f008(void)
   BYTE cVar2;
   
   cVar2 = '\0';
-  for (iVar1 = 0; iVar1 < 5; iVar1 = iVar1 + 1) {
+  for (iVar1 = 0; iVar1 < 5; iVar1++) {
     if (*(LONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) != 0) {
-      cVar2 = cVar2 + '\x01';
+      cVar2++;
     }
   }
   return cVar2;
@@ -268,7 +268,7 @@ LONG FUN_4f100(WORD p1)
   if ((DAT_75092 == 0) &&
      (DAT_75092 = FUN_55b54(*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2)),
      DAT_75092 == 0)) {
-    FUN_4e5b8((LONG)LAB_4f19e);
+    FUN_4e5b8((LONG)LAB_4f19e /* "Insufficient memory in MLoad" */);
     uVar1 = 0;
   }
   else {

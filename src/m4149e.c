@@ -15,6 +15,6 @@ extern __far BYTE LAB_414bc[];
 void FUN_4149e(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_414bc);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_414bc /* "is blind" */);
   return;
 }

@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_72030;
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern __far BYTE LAB_4154c[];
 
@@ -19,10 +19,10 @@ void FUN_414f0(void)
 {
   LONG p6;
   BYTE cVar1;
-  UBYTE *local_8;
+  Player *local_8;
   
-  p6 = FUN_3d578((LONG)LAB_4154c,(LONG)DAT_72030)
-  ;
+  p6 = FormatText((LONG)LAB_4154c /* "is %s" */,(WORD)((ULONG)DAT_72030 >> 0x10),(WORD)DAT_72030
+                 );
   FUN_45e88((UWORD)DAT_758e2,0,1,0,0,p6);
   cVar1 = FUN_2a6c6(DAT_757f2,0x22,(UBYTE *)&local_8);
   if (cVar1 != '\0') {

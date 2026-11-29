@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_72084;
-extern volatile UBYTE DAT_72727;
 extern volatile UBYTE DAT_758e2;
 extern volatile UWORD DAT_76ad0;
-extern UBYTE * volatile DAT_77918;
+extern Player * volatile DAT_77918;
 extern __far BYTE LAB_25334[];
 extern __far BYTE LAB_2533a[];
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_25160   [$25160, original module m25160]
@@ -35,8 +35,8 @@ void FUN_25162(WORD p1)
   
   lVar1 = FUN_24c8a(CurrentPlayer);
   if (lVar1 == 0) {
-    if (CurrentPlayer[0x58] == '\x06') {
-      if ((UBYTE)CurrentPlayer[0x89] < (UBYTE)((BYTE)p1 * '\x02' + 3U)) {
+    if (CurrentPlayer->race == 6) {
+      if (CurrentPlayer->unk_089 < (UBYTE)((BYTE)p1 * 2 + 3U)) {
         DAT_76ad0 = 0;
       }
     }
@@ -72,7 +72,7 @@ void FUN_25222(UBYTE *p1,UBYTE *p2)
   
   cVar1 = FUN_23fd0((LONG)p1,0x3e,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar1 != '\0') {
-    cVar1 = FUN_23b9e(p1,1,1);
+    cVar1 = FUN_23b9e((Player *)p1,1,1);
     if (cVar1 != '\0') {
       FUN_2a7be(p1);
     }
@@ -87,8 +87,7 @@ void FUN_25222(UBYTE *p1,UBYTE *p2)
 void FUN_2526e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) &&
-     ((UBYTE)(&DAT_72727)[(ULONG)DAT_758e2 * 0x10] < 4)) {
+  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) && (SpellTable[DAT_758e2].spell_level < 4)) {
     FUN_23fae(0);
   }
   return;
@@ -106,15 +105,15 @@ void FUN_2529a(UBYTE *p1,WORD p2)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if (*(LONG *)(p1 + 0x40) != 0) {
-    DAT_77918 = *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc);
+    DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
     cVar1 = FUN_22e88(DAT_77918,0,(WORD)(BYTE)p2);
     p8 = (UBYTE *)
-         FUN_3d578((LONG)LAB_25334,(LONG)DAT_72084);
-    FUN_23ab6((LONG)DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
+         FormatText((LONG)LAB_25334 /* "is %s" */,(LONG)DAT_72084);
+    FUN_23ab6(DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
     FUN_2d4f0();
     cVar1 = FUN_2a6c6(DAT_77918,0x37,auStack_8);
     if (cVar1 != '\0') {
-      FUN_21e06(DAT_77918,6,(LONG)LAB_2533a);
+      FUN_21e06(DAT_77918,6,(LONG)LAB_2533a /* "is killed" */);
     }
   }
   return;

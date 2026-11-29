@@ -15,6 +15,6 @@ extern __far BYTE LAB_4399a[];
 void FUN_4397c(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_4399a);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_4399a /* "is covered in flame" */);
   return;
 }

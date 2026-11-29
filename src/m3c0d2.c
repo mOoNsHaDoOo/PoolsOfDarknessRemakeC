@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG DAT_76c40;
-extern volatile LONG DAT_76c4c;
+extern Item * volatile DAT_76c4c;
 
 /*
  * FUN_3c0d2   [$3c0d2, original module m3c0d2]
@@ -19,12 +19,12 @@ void FUN_3c0d2(UBYTE *p1,UBYTE *p2)
   
   *p1 = 0;
   *p2 = 0;
-  for (cVar1 = '\0'; cVar1 < '\x03'; cVar1 = cVar1 + '\x01') {
+  for (cVar1 = '\0'; cVar1 < 3; cVar1++) {
     if ((&DAT_76c40)[(WORD)cVar1] != 0) {
       *p1 = 1;
     }
   }
-  if (DAT_76c4c != 0) {
+  if (DAT_76c4c != (Item *)0x0) {
     *p2 = 1;
   }
   return;

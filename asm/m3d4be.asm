@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_3d524
-	xdef	_FUN_3d578
+	xdef	_FormatText
 	xdef	_FUN_3d5a4
 	xdef	_FUN_3d650
 	xdef	_FUN_3d6fc
@@ -94,11 +94,11 @@ _LAB_3d568:
 ; _FUN_3d56a [$3d56a-$3d578] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3d578   [$3d578]
+; _FormatText   [$3d578]
 ; called from: $705d2, _FUN_10ef6, _FUN_115b0, _FUN_13546, _FUN_14722, _FUN_16b92, _FUN_17fdc, _FUN_1a252 ...
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_3d578:
+_FormatText:
 	lea	_DAT_74f9e(a4),a0
 	move.l	a0,_DAT_74f94(a4)
 	clr.l	-(sp)

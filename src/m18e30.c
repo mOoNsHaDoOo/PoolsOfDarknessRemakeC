@@ -5,19 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern volatile UBYTE DAT_7272c;
-extern volatile UBYTE DAT_72734;
+extern Player * volatile CurrentPlayer;
 extern volatile ULONG DAT_75e2a;
 extern volatile ULONG DAT_76968;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76c51;
+extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_18e30   [$18e30, original module m18e30]
  * called from: FUN_16828, FUN_18be8
  */
-BYTE FUN_18e30(LONG p1,UBYTE *p2,LONG p3)
+BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
 
 {
   LONG lVar1;
@@ -28,7 +27,7 @@ BYTE FUN_18e30(LONG p1,UBYTE *p2,LONG p3)
   
   cVar4 = '\0';
   *(ULONG *)p2 = 0;
-  bVar2 = FUN_2a8a8((UBYTE *)p1,0xff,0);
+  bVar2 = FUN_2a8a8(p1,0xff,0);
   cVar5 = '\0';
   for (uVar3 = 1; (UBYTE)uVar3 <= bVar2; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
     lVar1 = (&DAT_75e2a)[*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar3 + 3)];
@@ -36,7 +35,7 @@ BYTE FUN_18e30(LONG p1,UBYTE *p2,LONG p3)
         && (cVar4 < *(BYTE *)(lVar1 + 0x5a))) && (*(BYTE *)(lVar1 + 0x5a) <= *(BYTE *)p3)) {
       cVar4 = *(BYTE *)(lVar1 + 0x5a);
       *(LONG *)p2 = lVar1;
-      cVar5 = '\x01';
+      cVar5 = 1;
     }
   }
   *(BYTE *)p3 = cVar4;
@@ -47,23 +46,24 @@ BYTE FUN_18e30(LONG p1,UBYTE *p2,LONG p3)
  * FUN_1929c   [$1929c, original module m18e30]
  * called from: FUN_146a4, FUN_16f84, FUN_18334, FUN_1a40a, FUN_1c4d2
  */
-void FUN_1929c(LONG p1,UBYTE *p2)
+void FUN_1929c(Player *p1,Player *p2)
 
 {
   LONG lVar1;
   UBYTE bVar2;
   UWORD uVar3;
+  UBYTE *pbVar4;
   
-  *(BYTE *)(*(LONG *)(p2 + 0x40) + 0x11) = *(BYTE *)(*(LONG *)(p2 + 0x40) + 0x11) + '\x01';
-  bVar2 = FUN_4a02a(p2,(UBYTE *)p1);
-  lVar1 = (LONG)(WORD)(((UWORD)bVar2 - (UWORD)*(UBYTE *)(*(LONG *)(p2 + 0x40) + 0xb)) + 8) % 8;
+  pbVar4 = &p2->turn->unk_011;
+  *pbVar4 = *pbVar4 + 1;
+  bVar2 = FUN_4a02a(p2,p1);
+  lVar1 = (LONG)(WORD)(((UWORD)bVar2 - (UWORD)p2->turn->unk_00b) + 8) % 8;
   uVar3 = (UWORD)lVar1 & 0xff;
   bVar2 = (UBYTE)lVar1;
   if (4 < bVar2) {
     uVar3 = (UWORD)(UBYTE)(8 - bVar2);
   }
-  *(BYTE *)(*(LONG *)(p2 + 0x40) + 0x14) =
-       (BYTE)((ULONG)(LONG)(WORD)(uVar3 + *(UBYTE *)(*(LONG *)(p2 + 0x40) + 0x14)) % 8);
+  p2->turn->unk_014 = (UBYTE)((ULONG)(LONG)(WORD)(uVar3 + p2->turn->unk_014) % 8);
   return;
 }
 
@@ -78,39 +78,39 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
   UBYTE bVar1;
   BYTE cVar2;
   BYTE cVar3;
-  BYTE cVar4;
+  UBYTE bVar4;
   WORD p3_00;
   WORD p4_00;
   
-  cVar4 = '\0';
+  cVar3 = '\0';
   *(UBYTE *)p5 = 1;
-  cVar3 = (&DAT_72734)[(ULONG)*(UBYTE *)p4 * 0x10];
-  p5_00 = (WORD)(cVar3 == '\0');
+  bVar4 = SpellTable[*(UBYTE *)p4].unk_00e == 0;
+  p5_00 = (WORD)bVar4;
   p4_00 = 1;
   p3_00 = 0;
   bVar1 = FUN_45cf0((UWORD)*(UBYTE *)p4);
   cVar2 = FUN_1b224(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5_00);
   if (cVar2 != '\0') {
-    *(ULONG *)p3 = *(ULONG *)(*(LONG *)(CurrentPlayer + 0x40) + 0xc);
-    if (cVar3 == '\0') {
-      *p2 = CurrentPlayer[0x5f];
+    *(Player **)p3 = CurrentPlayer->turn->target;
+    if (bVar4) {
+      *p2 = CurrentPlayer->combat_side;
     }
     else {
-      cVar3 = FUN_2a854(CurrentPlayer);
-      *p2 = cVar3;
+      cVar2 = FUN_2a854(CurrentPlayer);
+      *p2 = cVar2;
     }
-    cVar3 = FUN_1b680(*(UBYTE **)p3,(UWORD)*(UBYTE *)p4,(WORD)(BYTE)*p2);
-    *(UBYTE *)p5 = '\0' < cVar3;
+    cVar2 = FUN_1b680(*(Player **)p3,(UWORD)*(UBYTE *)p4,(WORD)(BYTE)*p2);
+    *(UBYTE *)p5 = '\0' < cVar2;
     if (*(BYTE *)p5 != '\0') {
-      *(ULONG *)p1 = *(ULONG *)(*(LONG *)(CurrentPlayer + 0x40) + 0xc);
-      cVar3 = FUN_4958c(*(LONG *)p1);
-      *(WORD *)(p1 + 4) = (WORD)cVar3;
-      cVar3 = FUN_495b8(*(LONG *)p1);
-      *(WORD *)(p1 + 6) = (WORD)cVar3;
-      cVar4 = '\x01';
+      *(Player **)p1 = CurrentPlayer->turn->target;
+      cVar2 = FUN_4958c(*(Player **)p1);
+      *(WORD *)(p1 + 4) = (WORD)cVar2;
+      cVar2 = FUN_495b8(*(Player **)p1);
+      *(WORD *)(p1 + 6) = (WORD)cVar2;
+      cVar3 = 1;
     }
   }
-  return cVar4;
+  return cVar3;
 }
 
 /*
@@ -141,12 +141,12 @@ BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
     p7 = p4;
     bVar1 = FUN_45cf0(p1 & 0xff);
     FUN_1ad2a(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5,(LONG)p6,p7);
-    *(ULONG *)(*(LONG *)(CurrentPlayer + 0x40) + 0xc) = *(ULONG *)p1_00;
+    CurrentPlayer->turn->target = *(Player **)p1_00;
   }
   else if ((BYTE)p3 == '\0') {
     (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
-  else if ((&DAT_7272c)[(ULONG)(UBYTE)p1 * 0x10] == '\b') {
+  else if (SpellTable[(UBYTE)p1].unk_006 == 8) {
     (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
   else {

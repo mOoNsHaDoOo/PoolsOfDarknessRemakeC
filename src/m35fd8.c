@@ -5,9 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_74e24;
+extern Player * volatile DAT_74e24;
 extern volatile BYTE DAT_757a2;
 extern volatile BYTE DAT_77934;
+extern __far BYTE LAB_3657a[];
+extern __far BYTE LAB_3657d[];
+extern __far BYTE LAB_36588[];
 
 /*
  * FUN_35fd8   [$35fd8, original module m35fd8]
@@ -20,9 +23,9 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
   WORD p1_00;
   WORD p3;
   
-  FUN_4891c((LONG)p2,0x194);
-  FUN_3d4ca((LONG)p1,(LONG)(p2 + 0x60),0x10);
-  FUN_3d4ca((LONG)(p1 + 0x10),(LONG)(p2 + 0x70),0xc);
+  FUN_4891c((Player *)p2,0x194);
+  FUN_3d4ca((Player *)p1,(Player *)(p2 + 0x60),0x10);
+  FUN_3d4ca((Player *)(p1 + 0x10),(Player *)(p2 + 0x70),0xc);
   p2[0x7c] = p1[0x1c];
   p2[0x7d] = p1[0x1d];
   p2[0x7e] = p1[0x69];
@@ -33,15 +36,15 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
   *(UWORD *)(p2 + 0x52) = *(UWORD *)(p1 + 0x6e);
   p2[0x81] = p1[0x70];
   p2[0x82] = p1[0x81];
-  FUN_3d4ca((LONG)(p1 + 0x82),(LONG)(p2 + 0x83),5);
+  FUN_3d4ca((Player *)(p1 + 0x82),(Player *)(p2 + 0x83),5);
   p2[0x88] = p1[0x87];
   p2[0x89] = p1[0x88];
   p2[0x5a] = p1[0x8c];
-  FUN_3d4ca((LONG)(p1 + 0x8d),(LONG)(p2 + 0x8b),8);
+  FUN_3d4ca((Player *)(p1 + 0x8d),(Player *)(p2 + 0x8b),8);
   *(ULONG *)(p2 + 4) = *(ULONG *)(p1 + 0x96);
   p2[0x93] = p1[0x9a];
-  FUN_3d4ca((LONG)(p1 + 0xa6),(LONG)(p2 + 0x4c),6);
-  FUN_3d4ca((LONG)(p1 + 0xac),(LONG)(p2 + 0x9d),8);
+  FUN_3d4ca((Player *)(p1 + 0xa6),(Player *)(p2 + 0x4c),6);
+  FUN_3d4ca((Player *)(p1 + 0xac),(Player *)(p2 + 0x9d),8);
   p2[0x5c] = p1[0xba];
   p2[0x5d] = p1[0xbb];
   p2[0xab] = p1[0xbc];
@@ -64,7 +67,7 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
   p2[0xbc] = p1[0xf0];
   p2[0xbd] = p1[0xf1];
   p2[0xbe] = p1[0xf2];
-  FUN_3d4ca((LONG)(p1 + 0xf3),(LONG)(p2 + 0xbf),6);
+  FUN_3d4ca((Player *)(p1 + 0xf3),(Player *)(p2 + 0xbf),6);
   p2[0xc5] = p1[0xf9];
   p2[0xc6] = p1[0xfa];
   p2[199] = p1[0xfc];
@@ -80,7 +83,7 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
   p2[0x5f] = p1[0x145];
   p2[0x185] = p1[0x146];
   p2[0x186] = p1[0x147];
-  FUN_3d4ca((LONG)(p1 + 0x148),(LONG)(p2 + 0x187),2);
+  FUN_3d4ca((Player *)(p1 + 0x148),(Player *)(p2 + 0x187),2);
   p2[0x189] = p1[0x14a];
   p2[0x18a] = p1[0x14b];
   p2[0x18b] = p1[0x14c];
@@ -91,21 +94,22 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
   p2[400] = p1[0x151];
   p2[0x191] = p1[0x152];
   p2[0x192] = p1[0x153];
-  FUN_3d4ca((LONG)(p1 + 0x71),(LONG)(p2 + 0x159),0xf);
+  FUN_3d4ca((Player *)(p1 + 0x71),(Player *)(p2 + 0x159),0xf);
   p1_00 = 0;
   do {
     if (p1_00 != 2) {
       p3 = 7;
       sVar1 = FUN_55fe2(p1_00,2);
-      FUN_3d4ca((LONG)(p1 + (LONG)p1_00 * 7 + 0xce),(LONG)(p2 + (LONG)sVar1 * 9 + 0x169),p3);
+      FUN_3d4ca((Player *)(p1 + (LONG)p1_00 * 7 + 0xce),(Player *)(p2 + (LONG)sVar1 * 9 + 0x169),p3)
+      ;
     }
-    p1_00 = p1_00 + 1;
+    p1_00++;
   } while (p1_00 < 4);
   p2[0x8a] = p1[0x89];
   p2[0x94] = p1[0x9b];
   p2[0x5b] = p1[0x9c];
   p2[0x95] = p1[0x9d];
-  FUN_3d4ca((LONG)(p1 + 0xb3),(LONG)(p2 + 0xa4),7);
+  FUN_3d4ca((Player *)(p1 + 0xb3),(Player *)(p2 + 0xa4),7);
   p2[0xb4] = p1[0xc5];
   p2[0x58] = p2[0x58] + -1;
   *(ULONG *)(p2 + 0x40) = 0;
@@ -119,18 +123,18 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
  * FUN_362b6   [$362b6, original module m35fd8]
  * called from: FUN_28112
  */
-void FUN_362b6(UBYTE *p1,UBYTE *p2)
+void FUN_362b6(UBYTE *p1,Player *p2)
 
 {
-  FUN_553be(p2,0x194,0);
-  if (DAT_77934 == '\x01') {
-    FUN_35b86((LONG)p1,(LONG)p2);
+  FUN_553be((UBYTE *)p2,0x194,0);
+  if (DAT_77934 == 1) {
+    FUN_35b86((LONG)p1,p2);
   }
-  else if (DAT_77934 == '\x02') {
-    FUN_35bb6((LONG)p1,(LONG)p2);
+  else if (DAT_77934 == 2) {
+    FUN_35bb6((LONG)p1,p2);
   }
   FUN_489ce();
-  FUN_29400(p2);
+  RecalcStats(p2);
   FUN_4c210(p2);
   return;
 }
@@ -142,44 +146,97 @@ void FUN_362b6(UBYTE *p1,UBYTE *p2)
 BYTE FUN_36310(WORD p1)
 
 {
-  ULONG uVar1;
-  WORD sVar2;
-  LONG lVar3;
-  WORD iVar4;
-  LONG lVar5;
-  UBYTE bVar6;
+  WORD sVar1;
+  Item *pIVar2;
+  WORD iVar3;
+  Item *pIVar4;
+  Effect *p2;
+  UBYTE bVar5;
   
-  iVar4 = 0;
-  for (lVar5 = *(LONG *)(DAT_74e24 + 8); lVar5 != 0; lVar5 = *(LONG *)(lVar5 + 0x2a)) {
-    iVar4 = iVar4 + 1;
+  iVar3 = 0;
+  for (pIVar4 = DAT_74e24->items; pIVar4 != (Item *)0x0; pIVar4 = pIVar4->next) {
+    iVar3++;
   }
-  uVar1 = *(ULONG *)(DAT_74e24 + 8);
-  *(LONG *)(DAT_74e24 + 8) = (LONG)iVar4;
-  sVar2 = FUN_55de2(p1,DAT_74e24,0x194);
-  bVar6 = sVar2 != 0x194;
-  *(ULONG *)(DAT_74e24 + 8) = uVar1;
-  lVar5 = *(LONG *)(DAT_74e24 + 8);
-  while ((lVar5 != 0 && (!bVar6))) {
-    sVar2 = FUN_55de2(p1,lVar5 + 0x2e,0x14);
-    bVar6 = sVar2 != 0x14;
-    if ((!bVar6) && (*(BYTE *)(lVar5 + 0x2e) == 'I')) {
-      lVar3 = lVar5;
-      for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)(lVar5 + 0x3a);
-          DAT_757a2 = DAT_757a2 + '\x01') {
-        if (!bVar6) {
-          lVar3 = *(LONG *)(lVar3 + 0x42);
-          sVar2 = FUN_55de2(p1,lVar3 + 0x2e,0x14);
-          bVar6 = sVar2 != 0x14;
+  pIVar4 = DAT_74e24->items;
+  DAT_74e24->items = (Item *)(LONG)iVar3;
+  sVar1 = FUN_55de2(p1,(LONG)DAT_74e24,0x194);
+  bVar5 = sVar1 != 0x194;
+  DAT_74e24->items = pIVar4;
+  pIVar4 = DAT_74e24->items;
+  while ((pIVar4 != (Item *)0x0 && (!bVar5))) {
+    sVar1 = FUN_55de2(p1,(LONG)&pIVar4->type,0x14);
+    bVar5 = sVar1 != 0x14;
+    if ((!bVar5) && (pIVar4->type == 0x49)) {
+      pIVar2 = pIVar4;
+      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar4->unk_03a;
+          DAT_757a2 = DAT_757a2 + 1) {
+        if (!bVar5) {
+          pIVar2 = pIVar2->contents;
+          sVar1 = FUN_55de2(p1,(LONG)&pIVar2->type,0x14);
+          bVar5 = sVar1 != 0x14;
         }
       }
     }
-    lVar5 = *(LONG *)(lVar5 + 0x2a);
+    pIVar4 = pIVar4->next;
   }
-  lVar5 = *(LONG *)(DAT_74e24 + 4);
-  while ((lVar5 != 0 && (!bVar6))) {
-    sVar2 = FUN_55de2(p1,lVar5,10);
-    lVar5 = *(LONG *)(lVar5 + 6);
-    bVar6 = sVar2 != 10;
+  p2 = DAT_74e24->effects;
+  while ((p2 != (Effect *)0x0 && (!bVar5))) {
+    sVar1 = FUN_55de2(p1,(LONG)p2,10);
+    p2 = p2->next;
+    bVar5 = sVar1 != 10;
   }
-  return !bVar6;
+  return !bVar5;
+}
+
+/*
+ * FUN_3643e   [$3643e, original module m35fd8]
+ * called from: FUN_1fc9a, FUN_27c40
+ */
+void FUN_3643e(Player *p1,LONG p2)
+
+{
+  BYTE cVar2;
+  LONG lVar1;
+  BYTE cVar3;
+  UBYTE auStack_56 [105];   /* Ghidra: 41 */
+  BYTE local_2d [105];   /* Ghidra: 41 */
+  
+  cVar3 = *(BYTE *)p2 != '\0';
+  if ((UBYTE)cVar3) {
+    strcpy((LONG)local_2d,p2);
+    FUN_56768(local_2d,(LONG)LAB_3657a /* "pc" */,1);
+  }
+  else {
+    strcpy((LONG)local_2d,(LONG)p1->name);
+    FUN_26e2a(local_2d);
+    FUN_56768(local_2d,(LONG)LAB_3657a /* "pc" */,1);
+  }
+  cVar2 = FUN_3516c();
+  if (cVar2 != '\0') {
+    while ((cVar3 == '\0' &&
+           (cVar3 = FUN_4f84c(0x73,(LONG)local_2d,0,(UBYTE *)0x0), cVar3 != '\0'))) {
+      FUN_4df80();
+      lVar1 = FormatText((LONG)LAB_3657d /* "Update %s?" */,(LONG)p1->name);
+      strcpy((LONG)auStack_56,lVar1);
+      cVar3 = FUN_38292(auStack_56);
+      if (cVar3 == '\0') {
+        FUN_381ee();
+        do {
+          lVar1 = FUN_2d128((LONG)LAB_36588 /* "New file name:" */,10,0,0xf);
+          strcpy((LONG)local_2d,lVar1);
+          FUN_26e2a(local_2d);
+          if (local_2d[0] != '\0') break;
+          cVar2 = FUN_2cad8();
+        } while (cVar2 != '\0');
+        cVar2 = FUN_2cad8();
+        if (cVar2 == '\0') {
+          return;
+        }
+        FUN_56768(local_2d,(LONG)LAB_3657a /* "pc" */,1);
+      }
+    }
+    DAT_74e24 = p1;
+    FUN_351ea(local_2d,FUN_36310);
+  }
+  return;
 }

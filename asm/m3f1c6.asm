@@ -124,7 +124,7 @@ _LAB_3f28e:
 _LAB_3f294:
 	move.w	d2,-(sp)
 	pea	_LAB_3f39d(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#6,sp
 	move.l	d0,-(sp)
 	pea	-17(a5)
@@ -307,7 +307,7 @@ _LAB_3f45e:
 	addq.w	#4,sp
 _LAB_3f46c:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
+	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	addq.w	#4,sp
 _LAB_3f476:
 	movem.l	(sp)+,d2-d3/a2-a3

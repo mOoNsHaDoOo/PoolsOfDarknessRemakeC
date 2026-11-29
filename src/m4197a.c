@@ -15,6 +15,6 @@ extern __far BYTE LAB_41998[];
 void FUN_4197a(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41998);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41998 /* "is blinking" */);
   return;
 }

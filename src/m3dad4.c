@@ -31,7 +31,7 @@ void FUN_3dad4(WORD p1)
     p4 = 0;
     p3 = 0;
     p2 = p1 & 0xff;
-    p1_00 = (UBYTE *)FUN_3d578((LONG)LAB_3db30,(UWORD)DAT_77a73);
+    p1_00 = (UBYTE *)FormatText((LONG)LAB_3db30 /* "bigpic%d" */,(UWORD)DAT_77a73);
     FUN_2c16e(p1_00,p2,p3,p4,(UBYTE *)p5);
     DAT_76951 = (BYTE)p1;
     DAT_74ff0 = (BYTE)p1;

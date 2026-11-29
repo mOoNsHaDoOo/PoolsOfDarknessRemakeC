@@ -18,7 +18,7 @@ BYTE FUN_41552(WORD p1,UBYTE *p2)
   WORD sVar1;
   
   if ((UBYTE)p1 < (UBYTE)*p2) {
-    DAT_77b7a = (*p2 - (UBYTE)p1) * '\x05' + 0x32;
+    DAT_77b7a = (*p2 - (UBYTE)p1) * 5 + 0x32;
   }
   else if ((UBYTE)*p2 < (UBYTE)p1) {
     DAT_77b7a = (DAT_77b7b - *p2) * -2 + 0x32;

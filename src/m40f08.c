@@ -15,6 +15,6 @@ extern __far BYTE LAB_40f26[];
 void FUN_40f08(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40f26);
+  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40f26 /* "is weakened" */);
   return;
 }

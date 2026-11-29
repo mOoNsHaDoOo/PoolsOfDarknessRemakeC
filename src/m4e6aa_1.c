@@ -22,7 +22,7 @@ void FUN_4f036(WORD p1)
   }
   else {
     cVar1 = FUN_4f008();
-    if ('\x01' < cVar1) {
+    if (1 < cVar1) {
       FUN_5726c();
     }
   }

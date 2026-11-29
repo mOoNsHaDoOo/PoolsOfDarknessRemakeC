@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern ULONG * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75b12;
@@ -14,7 +14,7 @@ extern volatile BYTE DAT_75e23;
 extern volatile UBYTE DAT_75e24;
 extern volatile UWORD DAT_75f30;
 extern volatile UBYTE DAT_76ad4;
-extern volatile LONG DAT_76c4c;
+extern Item * volatile DAT_76c4c;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_7759f;
@@ -23,7 +23,7 @@ extern volatile LONG DAT_77a0c;
 extern volatile UBYTE DAT_77b21;
 extern volatile BYTE DAT_77b22;
 extern volatile BYTE DAT_77b23;
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_3ea3a   [$3ea3a, original module m3e76e]
@@ -32,28 +32,28 @@ extern ULONG * volatile PartyList;
 void FUN_3ea3a(void)
 
 {
-  ULONG *puVar1;
-  ULONG *puVar2;
+  Player *pPVar1;
+  Player *pPVar2;
   
   *(UBYTE *)(DAT_757ac + 0x15) = 0;
-  puVar2 = PartyList;
-  while (puVar2 != (ULONG *)0x0) {
-    if ((*(BYTE *)(puVar2[0x10] + 0x15) == '\x01') || (*(BYTE *)((LONG)puVar2 + 0x5f) == '\x01')) {
+  pPVar2 = PartyList;
+  while (pPVar2 != (Player *)0x0) {
+    if ((pPVar2->turn->unk_015 == 1) || (pPVar2->combat_side == 1)) {
       DAT_77b21 = 1;
-      if (*(BYTE *)(puVar2 + 0x61) == '\0') {
-        *(BYTE *)(DAT_757ac + 0x15) = *(BYTE *)(DAT_757ac + 0x15) + '\x01';
+      if (pPVar2->active == 0) {
+        *(BYTE *)(DAT_757ac + 0x15) = *(BYTE *)(DAT_757ac + 0x15) + 1;
       }
-      puVar1 = (ULONG *)*puVar2;
-      CurrentPlayer = puVar2;
-      FUN_2b408((WORD)(*(BYTE *)(puVar2[0x10] + 0x15) == '\x01'),1);
-      puVar2 = puVar1;
+      pPVar1 = pPVar2->next;
+      CurrentPlayer = pPVar2;
+      FUN_2b408((WORD)(pPVar2->turn->unk_015 == 1),1);
+      pPVar2 = pPVar1;
     }
     else {
-      if (puVar2[0x10] != 0) {
-        FUN_3d3fc(puVar2[0x10],0x1a,(UBYTE *)&DAT_75f30);
-        puVar2[0x10] = 0;
+      if (pPVar2->turn != (CombatTurn *)0x0) {
+        PoolFree((LONG)pPVar2->turn,0x1a,(UBYTE *)&DAT_75f30);
+        pPVar2->turn = (CombatTurn *)0x0;
       }
-      puVar2 = (ULONG *)*puVar2;
+      pPVar2 = pPVar2->next;
     }
   }
   CurrentPlayer = PartyList;
@@ -67,13 +67,13 @@ void FUN_3ea3a(void)
 void FUN_3ead2(void)
 
 {
-  LONG lVar1;
-  LONG lVar2;
-  ULONG *p1;
-  LONG local_8;
+  Item *pIVar1;
+  Item *pIVar2;
+  Player *p1;
+  Item *local_8;
   
   *(UBYTE *)(DAT_757ac + 0x2e) = 0;
-  FUN_4891c((LONG)&DAT_772c0,4);
+  FUN_4891c((Player *)&DAT_772c0,4);
   DAT_77b21 = 0;
   if (DAT_75e23 == '\0') {
     FUN_3dfea();
@@ -82,8 +82,8 @@ void FUN_3ead2(void)
   FUN_3ea3a();
   if (DAT_75e23 == '\0') {
     DAT_772c1 = 1;
-    for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
-      FUN_29400((UBYTE *)p1);
+    for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+      RecalcStats(p1);
     }
     if (DAT_75b43 == '\0') {
       if (DAT_77b22 == '\0') {
@@ -91,14 +91,14 @@ void FUN_3ead2(void)
         DAT_772c1 = 0;
       }
       else {
-        lVar2 = DAT_76c4c;
-        while (lVar2 != 0) {
-          lVar1 = *(LONG *)(lVar2 + 0x2a);
-          local_8 = lVar2;
+        pIVar2 = DAT_76c4c;
+        while (pIVar2 != (Item *)0x0) {
+          pIVar1 = pIVar2->next;
+          local_8 = pIVar2;
           FUN_48a04((UBYTE *)&local_8);
-          lVar2 = lVar1;
+          pIVar2 = pIVar1;
         }
-        DAT_76c4c = 0;
+        DAT_76c4c = (Item *)0x0;
       }
       if (DAT_75e23 == '\0') {
         FUN_3e296(DAT_77a0c);

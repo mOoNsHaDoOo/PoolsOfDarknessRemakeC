@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 
 /*
  * FUN_42134   [$42134, original module m42134]
@@ -14,14 +14,14 @@ extern UBYTE * volatile CurrentPlayer;
 void FUN_42134(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   WORD sVar1;
   
   p1 = CurrentPlayer;
   sVar1 = FUN_22f4e(1,4);
-  *(WORD *)(p1 + 0x52) = *(WORD *)(p1 + 0x52) - (sVar1 + 1);
-  if (*(UWORD *)(p1 + 0x52) < 0x12) {
-    *(UWORD *)(p1 + 0x52) = 0x12;
+  p1->age = p1->age - (sVar1 + 1);
+  if (p1->age < 0x12) {
+    p1->age = 0x12;
     FUN_29bce(p1,"is now 18 years old",10,1);
   }
   else {

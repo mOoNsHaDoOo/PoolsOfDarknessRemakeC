@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757f2;
+extern Player * volatile DAT_757f2;
 
 /*
  * FUN_43200   [$43200, original module m43200]
@@ -14,15 +14,15 @@ extern UBYTE * volatile DAT_757f2;
 void FUN_43200(void)
 
 {
-  UBYTE *p1;
+  Player *p1;
   
   p1 = DAT_757f2;
-  if (((DAT_757f2[0x5e] == '\x06') && (DAT_757f2[0x78] != '\0')) &&
-     ('\0' < (BYTE)DAT_757f2[0x58])) {
-    FUN_21e98((LONG)DAT_757f2,0x37,(UBYTE *)0x0);
-    p1[0x5e] = 0;
-    p1[0x184] = 1;
-    p1[0x191] = p1[0x81];
+  if (((DAT_757f2->status == 6) && (DAT_757f2->ability[AB_CON].base != 0)) &&
+     ('\0' < (BYTE)DAT_757f2->race)) {
+    FUN_21e98(DAT_757f2,0x37,(UBYTE *)0x0);
+    p1->status = 0;
+    p1->active = 1;
+    p1->hp = p1->hp_max;
     FUN_29bce(p1,"is ressurected",10,1);
   }
   return;

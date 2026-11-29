@@ -95,6 +95,7 @@
 	xdef	_DAT_768fc
 	xdef	_DAT_768fd
 	xdef	_DAT_768fe
+	xdef	_DAT_76900
 	xdef	_DAT_76950
 	xdef	_DAT_76951
 	xdef	_DAT_76952

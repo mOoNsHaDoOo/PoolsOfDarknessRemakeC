@@ -4,18 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3d3fc
+	xdef	_PoolFree
 	xref	_ALV_7088e
 	xref	_ALV_70bdc
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3d3fc   [$3d3fc]
+; _PoolFree   [$3d3fc]
 ; called from: $7059c, _FUN_1349a, _FUN_21e98, _FUN_23d4a, _FUN_2446a, _FUN_28112, _FUN_283de, _FUN_2b2ea ...
 ; stack parameters: 4(sp) long, 8(sp) word, 10(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3d3fc:
+_PoolFree:
 	movem.l	d2-d5/a2,-(sp)
 	move.w	28(sp),d5
 	movea.l	30(sp),a2

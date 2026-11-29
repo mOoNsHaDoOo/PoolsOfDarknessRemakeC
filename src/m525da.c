@@ -20,10 +20,10 @@ WORD FUN_525da(WORD p1,UBYTE *p2,WORD p3)
   iVar2 = 0;
   do {
     pcVar3 = p2 + 0x100;
-    for (iVar1 = 0x100; iVar1 < 0x400; iVar1 = iVar1 + 1) {
+    for (iVar1 = 0x100; iVar1 < 0x400; iVar1++) {
       if ((*pcVar3 < '\0') && (iVar1 != p1)) {
         *pcVar3 = '\0';
-        iVar2 = iVar2 + 1;
+        iVar2++;
         if (iVar1 < p3) {
           p3 = iVar1;
         }
@@ -31,14 +31,14 @@ WORD FUN_525da(WORD p1,UBYTE *p2,WORD p3)
       else if ('\0' < *pcVar3) {
         *pcVar3 = -1;
       }
-      pcVar3 = pcVar3 + 1;
+      pcVar3++;
     }
     pcVar3 = p2 + 0x100;
-    for (iVar1 = 0x100; iVar1 < 0x400; iVar1 = iVar1 + 1) {
+    for (iVar1 = 0x100; iVar1 < 0x400; iVar1++) {
       if (*pcVar3 != '\0') {
         p2[*(WORD *)(p2 + (LONG)iVar1 * 2 + 0x802)] = 1;
       }
-      pcVar3 = pcVar3 + 1;
+      pcVar3++;
     }
   } while (iVar2 < 0x55);
   return p3;
@@ -59,7 +59,7 @@ void FUN_52658(UBYTE *p1)
   iVar1 = 0;
   do {
     p1[(LONG)iVar1 + 0x402] = (BYTE)iVar1;
-    iVar1 = iVar1 + 1;
+    iVar1++;
   } while (iVar1 < 0x100);
   FUN_553be(p1 + 0x802,0x200,-1);
   *(UWORD *)(p1 + 0x1002) = 0x100;
@@ -70,7 +70,7 @@ void FUN_52658(UBYTE *p1)
  * FUN_526c6   [$526c6, original module m525da]
  * called from: FUN_52290
  */
-LONG FUN_526c6(UBYTE *p1,LONG p2,WORD p3,UBYTE *p4)
+LONG FUN_526c6(Player *p1,LONG p2,WORD p3,UBYTE *p4)
 
 {
   UWORD p1_00;
@@ -80,10 +80,11 @@ LONG FUN_526c6(UBYTE *p1,LONG p2,WORD p3,UBYTE *p4)
   
   p6 = p4;
   lVar1 = p2 + p3;
-  p1_00 = *(UWORD *)p1;
+  p1_00 = *(UWORD *)&p1->next;
   p2_00 = p1_00 >> 6;
   FUN_52bf8((UBYTE *)&p2,p2_00,p4);
-  lVar1 = FUN_52c4e(p1_00,p2_00,p1 + 2,*(WORD *)(p6 + 0x1002),lVar1,p6,(UBYTE *)&p2);
+  lVar1 = FUN_52c4e(p1_00,p2_00,(UBYTE *)((LONG)&p1->next + 2),*(WORD *)(p6 + 0x1002),lVar1,p6,
+                    (UBYTE *)&p2);
   return lVar1;
 }
 

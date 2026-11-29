@@ -25,11 +25,11 @@ void FUN_35516(UBYTE *p1,UBYTE *p2,WORD p3)
     *(ULONG *)p1 = 0;
   }
   else {
-    if (DAT_77934 == '\x01') {
-      FUN_352d8((LONG)LAB_3558a,p1,p2);
+    if (DAT_77934 == 1) {
+      FUN_352d8((LONG)LAB_3558a /* "pc" */,p1,p2);
     }
-    else if (DAT_77934 == '\x02') {
-      FUN_352d8((LONG)LAB_3558d,p1,p2);
+    else if (DAT_77934 == 2) {
+      FUN_352d8((LONG)LAB_3558d /* "who" */,p1,p2);
     }
     if (*(LONG *)p1 == 0) {
       if ((BYTE)p3 == '\0') {

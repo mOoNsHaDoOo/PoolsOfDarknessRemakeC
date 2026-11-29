@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_76e7c;
 
@@ -26,7 +26,7 @@ void FUN_1cba8(void)
 void FUN_1cbaa(void)
 
 {
-  *(UBYTE *)(CurrentPlayer + 0xbc) = DAT_76e7c;
+  CurrentPlayer->unk_0bc = DAT_76e7c;
   return;
 }
 
@@ -41,7 +41,7 @@ void FUN_1cd14(void)
   FUN_2d546(1,1,0x26,0x16);
   FUN_4e082();
   FUN_2c5e8();
-  for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2 = DAT_757a2 + '\x01') {
+  for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2++) {
     FUN_2c53c(1);
     if (DAT_757a2 == '\0') {
       FUN_46f32(0,0,0,0,0x1f);
@@ -52,9 +52,9 @@ void FUN_1cd14(void)
     FUN_355c2(1);
     FUN_46f32((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
     FUN_2c5e8();
-    *(BYTE *)(CurrentPlayer + 0xbc) = *(BYTE *)(CurrentPlayer + 0xbc) + '\x01';
-    if (0x1f < *(UBYTE *)(CurrentPlayer + 0xbc)) {
-      *(UBYTE *)(CurrentPlayer + 0xbc) = 0;
+    CurrentPlayer->unk_0bc++;
+    if (0x1f < CurrentPlayer->unk_0bc) {
+      CurrentPlayer->unk_0bc = 0;
     }
   }
   FUN_46c60(0xf);

@@ -10,24 +10,24 @@
  * FUN_4ceea   [$4ceea, original module m4ceea]
  * called from: FUN_27724, FUN_4ca76
  */
-BYTE FUN_4ceea(UBYTE *p1)
+BYTE FUN_4ceea(Player *p1)
 
 {
   BYTE cVar1;
   BYTE cVar2;
   
-  if (p1[0x58] == '\x05') {
+  if (p1->race == 5) {
     cVar2 = '\0';
-    while ((cVar2 < '\x06' && (p1[(LONG)(WORD)cVar2 + 0xa4] == '\0'))) {
-      cVar2 = cVar2 + '\x01';
+    while ((cVar2 < 6 && (p1->level_former[(WORD)cVar2] == 0))) {
+      cVar2++;
     }
-    cVar1 = '\x11';
-    if (p1[(LONG)(WORD)cVar2 + 0xa4] != '\0') {
+    cVar1 = 0x11;
+    if (p1->level_former[(WORD)cVar2] != 0) {
       cVar1 = cVar2;
     }
   }
   else {
-    cVar1 = '\x11';
+    cVar1 = 0x11;
   }
   return cVar1;
 }
@@ -36,91 +36,92 @@ BYTE FUN_4ceea(UBYTE *p1)
  * FUN_4cf3a   [$4cf3a, original module m4ceea]
  * called from: FUN_4c92e, FUN_4ca76
  */
-BYTE FUN_4cf3a(UBYTE *p1)
+BYTE FUN_4cf3a(Player *p1)
 
 {
   BYTE cVar1;
   BYTE cVar2;
   
-  if (p1[0x58] == '\x05') {
+  if (p1->race == 5) {
     cVar2 = '\0';
-    while ((cVar2 < '\x06' && (p1[(LONG)(WORD)cVar2 + 0x9d] == '\0'))) {
-      cVar2 = cVar2 + '\x01';
+    while ((cVar2 < 6 && (p1->level[(WORD)cVar2] == 0))) {
+      cVar2++;
     }
-    cVar1 = '\x11';
-    if (p1[(LONG)(WORD)cVar2 + 0x9d] != '\0') {
+    cVar1 = 0x11;
+    if (p1->level[(WORD)cVar2] != 0) {
       cVar1 = cVar2;
     }
   }
   else {
-    cVar1 = '\x11';
+    cVar1 = 0x11;
   }
   return cVar1;
 }
 
 /*
- * FUN_4cf8a   [$4cf8a, original module m4ceea]
- * called from: FUN_1d248, FUN_1e7b2, FUN_309c4, FUN_4ca76, FUN_4cff8
+ * DualClassLevel   [$4cf8a, original module m4ceea]
+ * called from: FUN_1d248, FUN_1e7b2, FUN_4ca76, FUN_4cff8, ShowCharacterSheet
  */
-BYTE FUN_4cf8a(UBYTE *p1)
+BYTE DualClassLevel(Player *p1)
 
 {
-  BYTE cVar1;
+  UBYTE bVar1;
+  BYTE cVar2;
   
-  if (p1[0x58] == '\x05') {
-    cVar1 = '\0';
-    while ((cVar1 < '\x06' && (p1[(LONG)(WORD)cVar1 + 0x9d] == '\0'))) {
-      cVar1 = cVar1 + '\x01';
+  if (p1->race == 5) {
+    cVar2 = '\0';
+    while ((cVar2 < 6 && (p1->level[(WORD)cVar2] == 0))) {
+      cVar2++;
     }
-    cVar1 = p1[(LONG)(WORD)cVar1 + 0x9d];
+    bVar1 = p1->level[(WORD)cVar2];
   }
   else {
-    cVar1 = '\0';
+    bVar1 = 0;
   }
-  return cVar1;
+  return bVar1;
 }
 
 /*
  * FUN_4cfd6   [$4cfd6, original module m4ceea]
  * called from: FUN_27724, FUN_4ca76
  */
-BYTE FUN_4cfd6(UBYTE *p1)
+BYTE FUN_4cfd6(Player *p1)
 
 {
-  return p1[0x58] == '\x05';
+  return p1->race == 5;
 }
 
 /*
  * FUN_4cff8   [$4cff8, original module m4ceea]
  * called from: FUN_33cd2, FUN_33d30, FUN_4c210, FUN_4d01e, FUN_4d0de
  */
-BYTE FUN_4cff8(UBYTE *p1)
+BYTE FUN_4cff8(Player *p1)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_4cf8a(p1);
-  return (BYTE)p1[0x8a] < cVar1;
+  cVar1 = DualClassLevel(p1);
+  return (BYTE)p1->unk_08a < cVar1;
 }
 
 /*
  * FUN_4d01e   [$4d01e, original module m4ceea]
  * called from: FUN_13b8e, FUN_13f6c, FUN_16828, FUN_168b6, FUN_17f1c, FUN_18be8, FUN_19f24, FUN_1bf74 ...
  */
-BYTE FUN_4d01e(UBYTE *p1,WORD p2)
+BYTE FUN_4d01e(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   UBYTE bVar3;
   
-  bVar1 = p1[(LONG)(WORD)(BYTE)p2 + 0x9d];
+  bVar1 = p1->level[(WORD)(BYTE)p2];
   cVar2 = FUN_4cff8(p1);
   if (cVar2 == '\0') {
     bVar3 = 0;
   }
   else {
-    bVar3 = p1[(LONG)(WORD)(BYTE)p2 + 0xa4];
+    bVar3 = p1->level_former[(WORD)(BYTE)p2];
   }
   if (bVar3 < bVar1) {
     bVar3 = bVar1;

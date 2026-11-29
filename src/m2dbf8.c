@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
 extern volatile UBYTE DAT_757f0;
@@ -24,7 +24,7 @@ extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_75f20;
 extern volatile UBYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
-extern UBYTE DAT_75f2c;
+extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
@@ -54,7 +54,7 @@ extern volatile UBYTE DAT_77a26;
 extern volatile UBYTE DAT_77a27;
 extern volatile UWORD DAT_77a48;
 extern __far BYTE LAB_2ddb6[];
-extern volatile ULONG PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_2dbf8   [$2dbf8, original module m2dbf8]
@@ -75,12 +75,12 @@ void FUN_2dbf8(void)
   DAT_75f21 = 0xd;
   DAT_75f22 = 2;
   DAT_779c1 = 1;
-  FUN_4891c((LONG)&DAT_75f2c,4);
+  FUN_4891c((Player *)&DAT_75f2c,4);
   DAT_75e24 = 1;
   DAT_772d0 = 0;
   DAT_75b8c = 0;
-  PartyList = 0;
-  CurrentPlayer = 0;
+  PartyList = (Player *)0x0;
+  CurrentPlayer = (Player *)0x0;
   DAT_77938 = 0;
   DAT_76ea4 = 0x8000;
   *(UBYTE *)(DAT_757ac + 0x12) = 4;
@@ -145,7 +145,7 @@ void FUN_2dd8c(void)
 {
   UBYTE auStack_19 [85];   /* Ghidra: 21 */
   
-  strcpy((LONG)auStack_19,(LONG)LAB_2ddb6);
+  strcpy((LONG)auStack_19,(LONG)LAB_2ddb6 /* "item.dat" */);
   FUN_4fa6e(0x31,auStack_19,0,FUN_2dd50);
   return;
 }

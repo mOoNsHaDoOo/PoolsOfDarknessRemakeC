@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75b12;
 extern volatile UBYTE DAT_75f20;
@@ -42,14 +42,14 @@ BYTE FUN_20748(WORD p1)
   if ((p1 == 0) || (0x400 < (UWORD)p1)) {
     if (((UWORD)p1 < 0x401) || (0x800 < (UWORD)p1)) {
       if (((UWORD)p1 < 0x8000) || (0x9dff < (UWORD)p1)) {
-        cVar1 = '\x04';
+        cVar1 = 4;
       }
       else {
-        cVar1 = '\x02';
+        cVar1 = 2;
       }
     }
     else {
-      cVar1 = '\x01';
+      cVar1 = 1;
     }
   }
   else {
@@ -75,73 +75,73 @@ WORD FUN_207c6(WORD p1)
          ((((p1 == 0x412 || (p1 == 0x413)) || (p1 == 0x414)) || ((p1 == 0x415 || (p1 == 0x416))))))
         || (p1 == 0x417)) ||
        (((p1 == 0x418 || (p1 == 0x419)) || ((p1 == 0x41a || ((p1 == 0x41b || (p1 == 0x41c)))))))) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x70 +
-                             ((ULONG)uVar1 & 1) + (ULONG)(p1 - 0x411U >> 1) * 2);
+      uVar2 = (UWORD)(&CurrentPlayer->ability[p1 - 0x411U >> 1].base)[(ULONG)uVar1 & 1];
     }
     else if (p1 == 0x41d) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x7c);
+      uVar2 = (UWORD)CurrentPlayer->exc_strength;
     }
     else if (p1 == 0x41e) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x7d);
+      uVar2 = (UWORD)CurrentPlayer->exc_strength_base;
     }
     else if (p1 == 0x4ae) {
-      uVar2 = (UWORD)*(BYTE *)(CurrentPlayer + 0x58);
+      uVar2 = (UWORD)(BYTE)CurrentPlayer->race;
     }
     else if (p1 == 0x4af) {
-      uVar2 = (UWORD)*(BYTE *)(CurrentPlayer + 0x59);
+      uVar2 = (UWORD)(BYTE)CurrentPlayer->char_class;
     }
     else if ((p1 == 0x4b1) || (p1 == 0x4b2)) {
-      uVar2 = *(UWORD *)(CurrentPlayer + 0x52);
+      uVar2 = CurrentPlayer->age;
     }
     else if (p1 == 0x4b3) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x81);
+      uVar2 = (UWORD)CurrentPlayer->hp_max;
     }
     else if (p1 == 0x538) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x88);
+      uVar2 = (UWORD)CurrentPlayer->movement_base;
     }
     else if ((((p1 == 0x53c) || (p1 == 0x53d)) || (p1 == 0x53e)) ||
             (((p1 == 0x53f || (p1 == 0x540)) || ((p1 == 0x541 || ((p1 == 0x542 || (p1 == 0x543))))))
             )) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x8b + (ULONG)(p1 - 0x53c));
+      uVar2 = (UWORD)*(UBYTE *)((LONG)(CurrentPlayer->ability + 0xd) + (ULONG)(p1 - 0x53c) + 1);
     }
     else if ((((p1 == 0x54c) || (p1 == 0x54d)) || (p1 == 0x54e)) ||
             (((p1 == 0x54f || (p1 == 0x550)) || (p1 == 0x551)))) {
-      uVar2 = *(UWORD *)(CurrentPlayer + 0x4c + (LONG)(WORD)(BYTE)(p1 - 0x54cU >> 1) * 2);
+      uVar2 = *(UWORD *)
+               ((LONG)CurrentPlayer->readied + (LONG)(WORD)(BYTE)(p1 - 0x54cU >> 1) * 2 + 0x40);
     }
     else if (((p1 == 0x552) || (p1 == 0x553)) ||
             ((p1 == 0x554 || ((((p1 == 0x555 || (p1 == 0x556)) || (p1 == 0x557)) || (p1 == 0x558))))
             )) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x9d + (ULONG)(p1 - 0x552));
+      uVar2 = (UWORD)CurrentPlayer->level[p1 - 0x552];
     }
     else if (((p1 == 0x559) || (p1 == 0x55a)) ||
             (((p1 == 0x55b || ((p1 == 0x55c || (p1 == 0x55d)))) || ((p1 == 0x55e || (p1 == 0x55f))))
             )) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0xa4 + (ULONG)(p1 - 0x559));
+      uVar2 = (UWORD)CurrentPlayer->level_former[p1 - 0x559];
     }
     else if (p1 == 0x567) {
-      uVar2 = (UWORD)*(BYTE *)(CurrentPlayer + 0x5c);
+      uVar2 = (UWORD)(BYTE)CurrentPlayer->sex;
     }
     else if (p1 == 0x568) {
-      uVar2 = (UWORD)*(BYTE *)(CurrentPlayer + 0x5d);
+      uVar2 = (UWORD)(BYTE)CurrentPlayer->alignment;
     }
     else if (p1 == 0x571) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0xb3);
+      uVar2 = (UWORD)CurrentPlayer->armor_class_base;
     }
     else if (p1 == 0x5ec) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0xca);
+      uVar2 = (UWORD)CurrentPlayer->unk_0ca;
     }
     else if (p1 == 0x5ee) {
-      uVar2 = (UWORD)*(BYTE *)(CurrentPlayer + 0x5e);
+      uVar2 = (UWORD)(BYTE)CurrentPlayer->status;
     }
     else if (p1 == 0x5f0) {
-      uVar2 = (UWORD)*(BYTE *)(CurrentPlayer + 0x5f);
+      uVar2 = (UWORD)(BYTE)CurrentPlayer->combat_side;
     }
     else if (p1 == 0x5fd) {
-      uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0x191);
+      uVar2 = (UWORD)CurrentPlayer->hp;
     }
   }
   else {
-    uVar2 = (UWORD)*(UBYTE *)(CurrentPlayer + 0xcc + (ULONG)(p1 - 0x41f));
+    uVar2 = (UWORD)CurrentPlayer->spellbook[p1 - 0x41f];
   }
   return uVar2;
 }
@@ -159,10 +159,10 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
   BYTE cVar4;
   
   if ((UBYTE)p3 < 2) {
-    cVar4 = '\x01';
+    cVar4 = 1;
   }
   else {
-    cVar4 = '\x02';
+    cVar4 = 2;
   }
   cVar2 = FUN_20748(p1);
   uVar3 = (UBYTE)p2;
@@ -188,7 +188,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
         }
         else {
           bVar1 = false;
-          p2 = p2 - 4;
+          p2 -= 4;
         }
       } while (!bVar1);
       DAT_7743b = 1;
@@ -232,7 +232,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
         FUN_2ac02();
       }
     }
-    if (cVar4 == '\x01') {
+    if (cVar4 == 1) {
       *(BYTE *)(DAT_757ac + (ULONG)(UWORD)p1) = (BYTE)p2;
     }
     else {
@@ -240,11 +240,11 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
       *(BYTE *)(DAT_757ac + (ULONG)(p1 + 1)) = (BYTE)((UWORD)p2 >> 8);
     }
   }
-  else if (cVar2 == '\x01') {
+  else if (cVar2 == 1) {
     FUN_21cda(p1,p2);
   }
-  else if (cVar2 == '\x02') {
-    if (cVar4 == '\x01') {
+  else if (cVar2 == 2) {
+    if (cVar4 == 1) {
       *(UBYTE *)(DAT_76ea6 + (ULONG)(UWORD)p1) = uVar3;
     }
     else {
@@ -268,11 +268,11 @@ void FUN_20e64(WORD p1,UBYTE *p2)
   cVar2 = FUN_20748(p1);
   uVar1 = FUN_3d10a((LONG)p2);
   if (cVar2 == '\0') {
-    FUN_3d4ca((LONG)p2,DAT_757ac + (ULONG)(UWORD)p1,uVar1 & 0xff);
+    FUN_3d4ca((Player *)p2,(Player *)(DAT_757ac + (ULONG)(UWORD)p1),uVar1 & 0xff);
     *(UBYTE *)(DAT_757ac + (ULONG)(p1 + (uVar1 & 0xff))) = 0;
   }
-  else if ((cVar2 == '\x01') && (p1 == 0x401)) {
-    strcpy(CurrentPlayer + 0x60,(LONG)p2);
+  else if ((cVar2 == 1) && (p1 == 0x401)) {
+    strcpy((LONG)CurrentPlayer->name,(LONG)p2);
   }
   return;
 }
@@ -293,23 +293,23 @@ void FUN_2101c(WORD p1,WORD p2)
   uVar3 = 0;
   if (cVar2 == '\0') {
     while (*(BYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)) != '\0') {
-      lVar1 = FUN_3d578((LONG)LAB_21156,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >> 0x10
-                                     ),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
-                        (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)));
+      lVar1 = FormatText((LONG)LAB_21156 /* "%s%c" */,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
+                                      0x10),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
+                         (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)));
       strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }
   }
-  else if (cVar2 == '\x01') {
+  else if (cVar2 == 1) {
     if (p2 == 0x401) {
-      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),CurrentPlayer + 0x60);
+      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),(LONG)CurrentPlayer->name);
     }
   }
-  else if (cVar2 == '\x02') {
+  else if (cVar2 == 2) {
     while (*(BYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)) != '\0') {
-      lVar1 = FUN_3d578((LONG)LAB_2115b,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >> 0x10
-                                     ),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
-                        (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)));
+      lVar1 = FormatText((LONG)LAB_2115b /* "%s%c" */,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
+                                      0x10),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
+                         (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)));
       strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }

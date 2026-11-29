@@ -5,50 +5,37 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern LONG * volatile CurrentPlayer;
-extern LONG * volatile PartyList;
+extern Player * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_7347a;
+extern UBYTE * volatile DAT_735a6;
+extern volatile LONG DAT_757ac;
+extern volatile BYTE DAT_757b0;
+extern volatile BYTE DAT_757c6;
 
 /*
- * FUN_11328   [$11328, original module m1120a_1]
- * called from: FUN_113f4
+ * FUN_1153c   [$1153c, original module m1120a_1]
+ * called from: FUN_11722
  */
-void FUN_11328(void)
+void FUN_1153c(void)
 
 {
-  LONG *plVar1;
-  LONG *plVar2;
-  LONG *plVar3;
+  UBYTE bVar1;
+  BYTE cVar2;
   
-  plVar3 = (LONG *)0x0;
-  plVar1 = PartyList;
-  plVar2 = PartyList;
-  if (PartyList == CurrentPlayer) {
-    for (; *plVar2 != 0; plVar2 = (LONG *)*plVar2) {
+  cVar2 = *(BYTE *)(DAT_757ac + 0x27);
+  DAT_757b0 = cVar2;
+  FUN_37f0a(4);
+  bVar1 = FUN_39a7a((LONG)DAT_7347a,DAT_735a6,0,1);
+  if (DAT_757c6 == '\0') {
+    if (bVar1 < 5) {
+      cVar2 = bVar1 + 1;
     }
   }
   else {
-    while (plVar2 = plVar1, (LONG *)*plVar2 != CurrentPlayer) {
-      plVar3 = plVar2;
-      plVar1 = (LONG *)*plVar2;
-    }
+    FUN_28cbc(CurrentPlayer,0);
+    FUN_33ad4((UWORD)bVar1);
+    FUN_28cbc(CurrentPlayer,1);
   }
-  plVar1 = (LONG *)*CurrentPlayer;
-  if (PartyList == CurrentPlayer) {
-    if (plVar1 != (LONG *)0x0) {
-      PartyList = plVar1;
-    }
-    *plVar2 = (LONG)CurrentPlayer;
-    *CurrentPlayer = 0;
-  }
-  else {
-    *plVar2 = (LONG)plVar1;
-    *CurrentPlayer = (LONG)plVar2;
-    if ((plVar2 == PartyList) || (plVar3 == (LONG *)0x0)) {
-      PartyList = CurrentPlayer;
-    }
-    else {
-      *plVar3 = (LONG)CurrentPlayer;
-    }
-  }
+  *(BYTE *)(DAT_757ac + 0x27) = cVar2;
   return;
 }

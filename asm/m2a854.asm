@@ -4,13 +4,21 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_2a994
 	xdef	_LAB_2aac8
 	xref	_FUN_2a854
 	xref	_FUN_2a872
 	xref	_FUN_2a8a8
-	xref	_FUN_2a994
 	xref	_FUN_2aa5e
 	xref	_FUN_2aa90
+	xref	_ALV_7048c
+	xref	_ALV_705a6
+	xref	_ALV_70738
+	xref	_ALV_7073e
+	xref	_ALV_70744
+	xref	_DAT_75e2a
+	xref	_DAT_76c50
+	xref	_DAT_76d44
 
 	section	text,code
 
@@ -20,7 +28,81 @@
 
 ; _FUN_2a8a8 [$2a8a8-$2a994] is implemented in C (src/)
 
-; _FUN_2a994 [$2a994-$2aa5e] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_2a994   [$2a994]
+; called from: $70272, _FUN_16f84, _FUN_19596, _FUN_19f24, _FUN_1a40a, _FUN_1c188, _FUN_1c4d2, _FUN_24c12 ...
+; stack parameters: 4(sp) ptr, 8(sp) ptr
+;----------------------------------------------------------------------
+_FUN_2a994:
+	link.w	a5,#$fc04
+	movem.l	d2-d3/a2-a3,-(sp)
+	movea.l	8(a5),a2
+	movea.l	12(a5),a3
+	move.w	#4,-(sp)
+	pea	-1020(a5)
+	pea	_DAT_76c50(a4)
+	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	movea.l	_DAT_75e2a(a4),a0
+	move.b	#1,8(a0)
+	move.l	a2,-(sp)
+	jsr	_ALV_70744(a4)                     ; far call -> _FUN_495e4
+	addq.w	#4,sp
+	moveq	#0,d1
+	move.b	d0,d1
+	move.w	d1,-(sp)
+	move.w	#$ff,-(sp)
+	move.w	#$ff,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
+	movea.l	_DAT_75e2a(a4),a0
+	clr.b	8(a0)
+	moveq	#1,d2
+	lea	20(sp),sp
+_LAB_2a9fe:
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#2,d0
+	lea	_DAT_76c50(a4),a0
+	moveq	#0,d1
+	move.b	0(a0,d0.l),d1
+	asl.l	#2,d1
+	lea	_DAT_75e2a(a4),a0
+	move.l	0(a0,d1.l),d1
+	cmp.l	a3,d1
+	beq.w	_LAB_2aa26
+	cmp.b	_DAT_76d44(a4),d2
+	bcc.w	_LAB_2aa26
+	addq.b	#1,d2
+	bra.w	_LAB_2a9fe
+_LAB_2aa26:
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#2,d0
+	lea	_DAT_76c50(a4),a0
+	moveq	#0,d1
+	move.b	1(a0,d0.l),d1
+	ext.l	d1
+	divs.w	#2,d1
+	move.b	d1,d3
+	move.w	#4,-(sp)
+	pea	_DAT_76c50(a4)
+	pea	-1020(a5)
+	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	moveq	#0,d0
+	move.b	d3,d0
+	lea	10(sp),sp
+	movem.l	(sp)+,d2-d3/a2-a3
+	unlk	a5
+	rts
 
 ; _FUN_2aa5e [$2aa5e-$2aa90] is implemented in C (src/)
 

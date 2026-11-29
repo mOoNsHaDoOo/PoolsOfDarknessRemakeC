@@ -19,7 +19,7 @@ extern volatile UBYTE DAT_7629f;
  * FUN_183e0   [$183e0, original module m18334_1]
  * called from: FUN_142c4, FUN_16b92
  */
-void FUN_183e0(UBYTE *p1,WORD p2)
+void FUN_183e0(Player *p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -30,6 +30,7 @@ void FUN_183e0(UBYTE *p1,WORD p2)
   BYTE cVar6;
   UBYTE bVar7;
   WORD p3;
+  UBYTE *pbVar8;
   
   bVar4 = FUN_49610(p1);
   cVar6 = (&DAT_7629d)[(LONG)(WORD)(UWORD)bVar4 * 6];
@@ -40,21 +41,22 @@ void FUN_183e0(UBYTE *p1,WORD p2)
   if (cVar5 == '\0') {
     bVar7 = (&DAT_71c3a)
             [(ULONG)*(UBYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) * 4] *
-            '\x02';
+            2;
   }
   else {
     bVar7 = (&DAT_71c3a)
             [(ULONG)*(UBYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) * 4] *
-            '\x03';
+            3;
   }
-  if (*(UBYTE *)(*(LONG *)(p1 + 0x40) + 8) < bVar7) {
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 8) = 0;
+  if (p1->turn->unk_008 < bVar7) {
+    p1->turn->unk_008 = 0;
   }
   else {
-    *(BYTE *)(*(LONG *)(p1 + 0x40) + 8) = *(BYTE *)(*(LONG *)(p1 + 0x40) + 8) - bVar7;
+    pbVar8 = &p1->turn->unk_008;
+    *pbVar8 = *pbVar8 - bVar7;
   }
   p3 = 1;
-  if (p1[0x185] != '\0') {
+  if (p1->auto_control != 0) {
     p3 = 3;
     cVar5 = FUN_490b4((WORD)cVar2 - *(WORD *)(DAT_75e2a + 2),
                       (WORD)cVar3 - *(WORD *)(DAT_75e2a + 4));
@@ -71,12 +73,12 @@ void FUN_183e0(UBYTE *p1,WORD p2)
   if (DAT_75e25 != '\0') {
     FUN_49334((WORD)cVar2,(WORD)cVar3,p3,8);
   }
-  *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x11) = 0;
-  *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x14) = 0;
+  p1->turn->unk_011 = 0;
+  p1->turn->unk_014 = 0;
   FUN_3faf0(0xb);
   FUN_18334(p1);
-  if ((p1[0x184] == '\0') || (cVar6 = FUN_292ca((LONG)p1), cVar6 != '\0')) {
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 8) = 0;
+  if ((p1->active == 0) || (cVar6 = FUN_292ca(p1), cVar6 != '\0')) {
+    p1->turn->unk_008 = 0;
     return;
   }
   return;

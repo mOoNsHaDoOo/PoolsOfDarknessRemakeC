@@ -25,13 +25,57 @@ BYTE FUN_48914(void)
 }
 
 /*
+ * FUN_48b0e   [$48b0e, original module m4890a_1]
+ * called from: FUN_49334
+ */
+void FUN_48b0e(WORD p1,WORD p2)
+
+{
+    LONG frame_[6];   /* original stack frame: uStack_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
+  BYTE cVar1;
+  BYTE cVar2;
+  BYTE cVar3;
+  UWORD p2_00;
+
+  
+  cVar1 = (BYTE)p1 - (BYTE)*(UWORD *)(DAT_75e2a + 2);
+  cVar2 = (BYTE)p2 - (BYTE)*(UWORD *)(DAT_75e2a + 4);
+  FUN_49d22();
+  for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
+    cVar3 = FUN_48a38((UWORD)*(UBYTE *)(DAT_75e2a + 7),p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+    if (cVar3 != '\0') {
+      cVar3 = FUN_490b4((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2);
+      if (cVar3 != '\0') {
+        FUN_4a078((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2,(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)(BYTE)p1,
+                  (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)p2);
+        if (*(BYTE *)(DAT_75e2a + 6) != '\0') {
+          FUN_46f32((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2,0,0,0x1e);
+        }
+      }
+    }
+  }
+  FUN_48eda((WORD)(BYTE)p1,(WORD)(BYTE)p2,&(*(UBYTE *)((UBYTE *)frame_ + 1)),&(*(UBYTE *)((UBYTE *)frame_ + 0)));
+  if ((*(UBYTE *)((UBYTE *)frame_ + 1)) != 0) {
+    cVar1 = FUN_490e4((Player *)(&DAT_75e2a)[(*(UBYTE *)((UBYTE *)frame_ + 1))],0);
+    if (cVar1 != '\0') {
+      FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)) + 3),
+                (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1))],
+                (UWORD)*(UBYTE *)(*(LONG *)((&DAT_75e2a)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0x40) + 0xb),0,
+                (UWORD)*(UBYTE *)((&DAT_75e2a)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0xbd));
+    }
+  }
+  FUN_55110();
+  return;
+}
+
+/*
  * FUN_49334   [$49334, original module m4890a_1]
  * called from: FUN_14190, FUN_142c4, FUN_16f84, FUN_18334, FUN_183e0, FUN_1a40a, FUN_1a518, FUN_1ad2a ...
  */
 void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  LONG p1_00;
+  Player *p1_00;
   BYTE cVar2;
   WORD iVar1;
   BYTE cVar3;
@@ -45,14 +89,14 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
   if (cVar2 != '\0') {
     FUN_49d22();
     for (uVar5 = 1; (UBYTE)uVar5 <= DAT_768fd; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
-      p1_00 = (&DAT_75e2a)[uVar5];
-      if (((p1_00 != 0) && (*(BYTE *)(p1_00 + 0x184) != '\0')) &&
+      p1_00 = (Player *)(&DAT_75e2a)[uVar5];
+      if (((p1_00 != (Player *)0x0) && (p1_00->active != 0)) &&
          (iVar1 = (WORD)uVar5, (&DAT_762a1)[(LONG)iVar1 * 6] != '\0')) {
         cVar2 = FUN_490e4(p1_00,0);
         if (cVar2 != '\0') {
           FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)iVar1 + 3),
-                    (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)*(UBYTE *)(*(LONG *)(p1_00 + 0x40) + 0xb)
-                    ,0,(UWORD)*(UBYTE *)(p1_00 + 0xbd));
+                    (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)p1_00->turn->unk_00b,0,
+                    (UWORD)p1_00->unk_0bd);
         }
       }
     }
@@ -68,8 +112,8 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
     if (cVar3 < '\0') {
       cVar3 = '\0';
     }
-    if ('\x18' < cVar4) {
-      cVar4 = '\x18';
+    if (0x18 < cVar4) {
+      cVar4 = 0x18;
     }
     if (cVar4 < '\0') {
       cVar4 = '\0';
@@ -84,7 +128,7 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
  * FUN_49610   [$49610, original module m4890a_1]
  * called from: FUN_142c4, FUN_183e0, FUN_185cc, FUN_1b3b4, FUN_1c4d2, FUN_21fee, FUN_23026, FUN_2a510 ...
  */
-BYTE FUN_49610(UBYTE *p1)
+BYTE FUN_49610(Player *p1)
 
 {
   UBYTE bVar1;
@@ -94,8 +138,8 @@ BYTE FUN_49610(UBYTE *p1)
   bVar1 = false;
   bVar2 = 0;
   do {
-    bVar2 = bVar2 + 1;
-    if ((UBYTE *)(&DAT_75e2a)[bVar2] == p1) {
+    bVar2++;
+    if ((Player *)(&DAT_75e2a)[bVar2] == p1) {
       bVar1 = true;
     }
   } while ((!bVar1) && (bVar2 != DAT_768fd));

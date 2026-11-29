@@ -29,7 +29,7 @@ _FUN_28604:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_286dc(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
@@ -53,7 +53,7 @@ _FUN_28604:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_286fd(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
@@ -64,7 +64,7 @@ _LAB_2867c:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_28713(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
@@ -82,7 +82,7 @@ _LAB_286b0:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_28729(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e

@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG CurrentPlayer;
-extern UBYTE * volatile DAT_74e24;
+extern Player * volatile CurrentPlayer;
+extern Player * volatile DAT_74e24;
 extern volatile LONG DAT_757ac;
 extern UBYTE DAT_75b12;
 extern UBYTE DAT_75f20;
@@ -15,7 +15,7 @@ extern UBYTE DAT_75f2e;
 extern volatile UWORD DAT_772d2;
 extern UBYTE DAT_7743c;
 extern volatile UBYTE DAT_77a72;
-extern volatile ULONG PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_368dc   [$368dc, original module m368dc]
@@ -50,18 +50,18 @@ WORD FUN_368dc(WORD p1)
   *(UBYTE *)(DAT_757ac + 0x20) = 0;
   iVar10 = 0;
   while ((iVar10 < (*(WORD *)((UBYTE *)frame_ + 6)) && (!bVar1))) {
-    FUN_3d302((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
-    DAT_74e24 = (*(UBYTE * *)((UBYTE *)frame_ + 2));
+    PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
+    DAT_74e24 = (*(Player * *)((UBYTE *)frame_ + 2));
     cVar9 = FUN_357de(p1);
     bVar1 = (UBYTE)(bVar1 | cVar9 == '\0');
     if (bVar1) {
-      FUN_3d3fc((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
+      PoolFree((LONG)(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
     }
     else {
-      FUN_29400((*(UBYTE * *)((UBYTE *)frame_ + 2)));
-      FUN_3736c((*(UBYTE * *)((UBYTE *)frame_ + 2)));
+      RecalcStats((*(Player * *)((UBYTE *)frame_ + 2)));
+      FUN_3736c((*(Player * *)((UBYTE *)frame_ + 2)));
     }
-    iVar10 = iVar10 + 1;
+    iVar10++;
   }
   CurrentPlayer = PartyList;
   return (WORD)!bVar1;

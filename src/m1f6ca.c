@@ -13,7 +13,7 @@ extern volatile UWORD DAT_749ba;
 extern volatile UWORD DAT_749bc;
 extern volatile UWORD DAT_749be;
 extern volatile BYTE DAT_76e82;
-extern volatile LONG DAT_76e8c;
+extern Player * volatile DAT_76e8c;
 
 /*
  * FUN_1f6ca   [$1f6ca, original module m1f6ca]
@@ -32,10 +32,10 @@ BYTE FUN_1f6ca(void)
   DAT_749ba = 1;
   DAT_749b8 = 1;
   DAT_749b6 = 3;
-  *(UBYTE *)(DAT_76e8c + 0x58) = 5;
-  *(UBYTE *)(DAT_76e8c + 0x5d) = 0;
-  *(UBYTE *)(DAT_76e8c + 0x5c) = 0;
-  *(UBYTE *)(DAT_76e8c + 0x59) = 2;
+  DAT_76e8c->race = 5;
+  DAT_76e8c->alignment = 0;
+  DAT_76e8c->sex = 0;
+  DAT_76e8c->char_class = 2;
   FUN_38a7c();
   FUN_587b0();
   FUN_587c6(2);

@@ -25,7 +25,7 @@
 _FUN_405b0:
 	move.l	_DAT_71fac(a4),-(sp)
 	pea	_LAB_405d4(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	movea.l	_CurrentPlayer(a4),a0

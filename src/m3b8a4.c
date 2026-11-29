@@ -9,7 +9,7 @@ extern volatile BYTE DAT_75b12;
 extern volatile ULONG DAT_76c40;
 extern volatile UBYTE DAT_77a3c;
 extern __far BYTE LAB_3bde4[];
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_3b8a4   [$3b8a4, original module m3b8a4]
@@ -19,17 +19,18 @@ void FUN_3b8a4(void)
 
 {
   BYTE cVar1;
-  ULONG *p1;
+  Player *p1;
   
   DAT_77a3c = 1;
-  for (p1 = PartyList; p1 != (ULONG *)0x0; p1 = (ULONG *)*p1) {
-    if ((*(BYTE *)((LONG)p1 + 0x93) == '\0') || (*(BYTE *)((LONG)p1 + 0x93) == -0x4d)) {
-      for (cVar1 = '\0'; cVar1 < '\x03'; cVar1 = cVar1 + '\x01') {
+  for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+    if ((p1->control == 0) || (p1->control == 0xb3)) {
+      for (cVar1 = '\0'; cVar1 < 3; cVar1++) {
         (&DAT_76c40)[(WORD)cVar1] =
-             (ULONG)*(UWORD *)((LONG)p1 + (LONG)(WORD)cVar1 * 2 + 0x4c) + (&DAT_76c40)[(WORD)cVar1];
-        FUN_3b564((UBYTE *)p1,*(WORD *)((LONG)p1 + (LONG)(WORD)cVar1 * 2 + 0x4c));
+             (ULONG)*(UWORD *)((LONG)p1->readied + (LONG)(WORD)cVar1 * 2 + 0x40) +
+             (&DAT_76c40)[(WORD)cVar1];
+        FUN_3b564(p1,*(WORD *)((LONG)p1->readied + (LONG)(WORD)cVar1 * 2 + 0x40));
       }
-      FUN_553be((UBYTE *)(p1 + 0x13),6,0);
+      FUN_553be((UBYTE *)&p1->w_04c,6,0);
     }
   }
   return;
@@ -43,12 +44,12 @@ BYTE FUN_3b920(void)
 
 {
   BYTE cVar1;
-  ULONG *puVar2;
+  Player *pPVar2;
   
   cVar1 = '\0';
-  for (puVar2 = PartyList; puVar2 != (ULONG *)0x0; puVar2 = (ULONG *)*puVar2) {
-    if ((*(BYTE *)((LONG)puVar2 + 0x93) == '\0') || (*(BYTE *)((LONG)puVar2 + 0x93) == -0x4d)) {
-      cVar1 = cVar1 + '\x01';
+  for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
+    if ((pPVar2->control == 0) || (pPVar2->control == 0xb3)) {
+      cVar1++;
     }
   }
   return cVar1;
@@ -58,13 +59,13 @@ BYTE FUN_3b920(void)
  * FUN_3bcbe   [$3bcbe, original module m3b8a4]
  * called from: FUN_3362c
  */
-void FUN_3bcbe(UBYTE *p1,LONG p2,WORD p3)
+void FUN_3bcbe(Player *p1,LONG p2,WORD p3)
 
 {
-  *(WORD *)(p1 + (LONG)(WORD)(BYTE)p3 * 2 + 0x4c) =
-       *(WORD *)(p1 + (LONG)(WORD)(BYTE)p3 * 2 + 0x4c) - (WORD)p2;
+  *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) =
+       *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) - (WORD)p2;
   FUN_3b564(p1,(WORD)p2);
-  if (((DAT_75b12 == '\x06') || (DAT_75b12 == '\x01')) || (DAT_75b12 == '\n')) {
+  if (((DAT_75b12 == 6) || (DAT_75b12 == 1)) || (DAT_75b12 == '\n')) {
     (&DAT_76c40)[(WORD)(BYTE)p3] = p2 + (&DAT_76c40)[(WORD)(BYTE)p3];
   }
   return;
@@ -74,7 +75,7 @@ void FUN_3bcbe(UBYTE *p1,LONG p2,WORD p3)
  * FUN_3bd34   [$3bd34, original module m3b8a4]
  * called from: FUN_3be9a
  */
-void FUN_3bd34(UBYTE *p1,LONG p2,WORD p3)
+void FUN_3bd34(Player *p1,LONG p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -86,12 +87,12 @@ void FUN_3bd34(UBYTE *p1,LONG p2,WORD p3)
       p2 = (&DAT_76c40)[(WORD)(BYTE)p3];
     }
     (&DAT_76c40)[(WORD)(BYTE)p3] = (&DAT_76c40)[(WORD)(BYTE)p3] - p2;
-    *(WORD *)(p1 + (LONG)(WORD)(BYTE)p3 * 2 + 0x4c) =
-         (WORD)p2 + *(WORD *)(p1 + (LONG)(WORD)(BYTE)p3 * 2 + 0x4c);
+    *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) =
+         (WORD)p2 + *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40);
     FUN_3b57e(p1,(WORD)p2);
   }
   else {
-    FUN_29b9e((LONG)LAB_3bde4);
+    FUN_29b9e((LONG)LAB_3bde4 /* "Overloaded" */);
     FUN_2d4f0();
     FUN_489ce();
   }

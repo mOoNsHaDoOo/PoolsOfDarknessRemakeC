@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern ULONG * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_74e2c;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_779e0;
 extern volatile UBYTE DAT_77ae8;
 extern __far UBYTE LAB_36d5c;
-extern volatile ULONG PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_36cc8   [$36cc8, original module m36b78]
@@ -27,15 +27,14 @@ void FUN_36cc8(LONG p1)
   strcpy((LONG)auStack_53,DAT_74e2c);
   FUN_568da(auStack_53,p1);
   FUN_4fa6e(0,auStack_53,0,FUN_36b78);
-  for (; CurrentPlayer != (ULONG *)0x0; CurrentPlayer = (ULONG *)*CurrentPlayer) {
-    if (*(UBYTE *)((LONG)CurrentPlayer + 0x93) < 0x80) {
+  for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
+    if (CurrentPlayer->control < 0x80) {
       FUN_355c2(1);
     }
     else {
-      FUN_46cea(&LAB_36d5c,(UWORD)*(UBYTE *)((LONG)CurrentPlayer + 0xb5),
-                (UWORD)*(UBYTE *)((LONG)CurrentPlayer + 0xbd));
+      FUN_46cea(&LAB_36d5c /* "CPIC" */,(UWORD)CurrentPlayer->unk_0b5,(UWORD)CurrentPlayer->unk_0bd);
     }
   }
-  CurrentPlayer = (ULONG *)PartyList;
+  CurrentPlayer = PartyList;
   return;
 }

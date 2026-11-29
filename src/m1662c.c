@@ -11,7 +11,7 @@ extern volatile BYTE DAT_75e29;
  * FUN_1662c   [$1662c, original module m1662c]
  * called from: FUN_13a64, FUN_13b8e
  */
-void FUN_1662c(UBYTE *p1)
+void FUN_1662c(Player *p1)
 
 {
   WORD sVar1;
@@ -19,19 +19,19 @@ void FUN_1662c(UBYTE *p1)
   BYTE cVar3;
   BYTE local_5;
   
-  if (*(LONG *)(*(LONG *)(p1 + 0x40) + 0xc) == 0) {
+  if (p1->turn->target == (Player *)0x0) {
     FUN_1b224(p1,0xff,1,0,0);
   }
   local_5 = FUN_173c0(p1);
   FUN_381ee();
   FUN_29ca6();
-  if (p1[0x184] == '\0') {
+  if (p1->active == 0) {
     local_5 = FUN_2aa5e(p1);
   }
-  bVar2 = *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x17);
+  bVar2 = p1->turn->unk_017;
   if (((bVar2 == 0) || (4 < bVar2)) || (sVar1 = FUN_22f4e(1,4), sVar1 == 1)) {
     sVar1 = FUN_22f4e(1,8);
-    if ((BYTE)sVar1 == '\b') {
+    if ((BYTE)sVar1 == 8) {
       sVar1 = FUN_22f4e(1,2);
       bVar2 = (BYTE)sVar1 + 4;
     }
@@ -40,28 +40,26 @@ void FUN_1662c(UBYTE *p1)
       bVar2 = (UBYTE)sVar1;
     }
   }
-  *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x17) = bVar2;
+  p1->turn->unk_017 = bVar2;
   if (local_5 == '\0') {
     local_5 = FUN_1747c(p1);
   }
-  if ((*(BYTE *)(*(LONG *)(p1 + 0x40) + 0x16) != '\0') &&
-     (*(BYTE *)(*(LONG *)(p1 + 0x40) + 0x12) == '\0')) {
+  if ((p1->turn->unk_016 != 0) && (p1->turn->unk_012 == 0)) {
     FUN_29bce(p1,"flees in panic",10,1);
   }
   if (local_5 == '\0') {
     cVar3 = FUN_168a6();
     if (cVar3 == '\0') {
-      if (**(BYTE **)(p1 + 0x40) == '\0') {
+      if (p1->turn->unk_000 == 0) {
         cVar3 = FUN_16828(p1);
         if (cVar3 == '\0') {
           cVar3 = FUN_168b6(p1);
           if (cVar3 == '\0') {
-            FUN_17710(p1,*(LONG *)(*(LONG *)(p1 + 0x40) + 0xc));
+            FUN_17710(p1,(LONG)p1->turn->target);
             local_5 = FUN_173c0(p1);
             while (local_5 == '\0') {
               cVar3 = FUN_1b224(p1,0xff,1,0,0);
-              if (((cVar3 == '\0') || (*(WORD *)(*(LONG *)(p1 + 0x40) + 4) < 1)) ||
-                 (p1[0x184] == '\0')) {
+              if (((cVar3 == '\0') || (p1->turn->initiative < 1)) || (p1->active == 0)) {
                 local_5 = FUN_17372(p1);
               }
               else {
@@ -75,7 +73,7 @@ void FUN_1662c(UBYTE *p1)
         }
       }
       else {
-        FUN_46142((UWORD)**(UBYTE **)(p1 + 0x40),1,1,&local_5);
+        FUN_46142((UWORD)p1->turn->unk_000,1,1,&local_5);
         FUN_2aa5e(p1);
       }
     }

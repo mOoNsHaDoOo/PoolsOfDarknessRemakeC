@@ -129,7 +129,7 @@ _LAB_2e636:
 	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_701f2(a4)                     ; far call -> _FUN_296e6
+	jsr	_ALV_701f2(a4)                     ; far call -> _WordToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_DAT_76f96(a4)
@@ -188,7 +188,7 @@ _FUN_2e6de:
 	pea	_DAT_7743e(a4)
 	move.w	#6,-(sp)
 	move.l	_DAT_772bc(a4),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _FUN_3d3fc
+	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
 	move.l	a2,_DAT_772bc(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_2e71a
@@ -501,7 +501,7 @@ _LAB_2ec48:
 	move.l	d0,-(sp)
 	pea	-81(a5)
 	pea	_LAB_2ecf9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-81(a5)
@@ -524,7 +524,7 @@ _LAB_2ec76:
 	move.l	d0,-(sp)
 	pea	-81(a5)
 	pea	_LAB_2ed00(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-81(a5)

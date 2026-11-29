@@ -20,6 +20,99 @@ public class PodApply extends GhidraScript {
     AddressSpace sp;
     Address A(String s) { return sp.getAddress(Long.decode(s)); }
 
+    HashMap<String, StructureDataType> structs = new HashMap<>();
+
+    DataType tdt(String t) {
+        int ptr = 0;
+        while (t.endsWith("*")) { ptr++; t = t.substring(0, t.length() - 1); }
+        DataType b;
+        switch (t) {
+            case "UBYTE": b = ByteDataType.dataType; break;
+            case "BYTE": b = SignedByteDataType.dataType; break;
+            case "char": b = CharDataType.dataType; break;
+            case "UWORD": b = UnsignedShortDataType.dataType; break;
+            case "WORD": b = ShortDataType.dataType; break;
+            case "ULONG": b = UnsignedLongDataType.dataType; break;
+            case "LONG": b = LongDataType.dataType; break;
+            case "void": b = VoidDataType.dataType; break;
+            default:
+                b = structs.get(t);
+                if (b == null) b = ByteDataType.dataType;
+        }
+        for (int i = 0; i < ptr; i++) b = new PointerDataType(b);
+        return b;
+    }
+
+    void applyTypes(List<String> lines) throws Exception {
+        DataTypeManager dtm = currentProgram.getDataTypeManager();
+        // structs first (pointer members may refer to any struct)
+        for (String line : lines) {
+            String[] f = line.trim().split("\\s+");
+            if (f.length >= 3 && f[0].equals("STRUCT")) {
+                structs.put(f[1], new StructureDataType(f[1], Integer.parseInt(f[2])));
+            }
+        }
+        for (String line : lines) {
+            String[] f = line.trim().split("\\s+");
+            if (f.length >= 6 && f[0].equals("FIELD")) {
+                StructureDataType sd = structs.get(f[1]);
+                int off = Integer.parseInt(f[2]);
+                int cnt = Integer.parseInt(f[4]);
+                DataType ft = tdt(f[3]);
+                if (cnt > 1) ft = new ArrayDataType(ft, cnt, ft.getLength());
+                sd.replaceAtOffset(off, ft, ft.getLength(), f[5], null);
+            }
+        }
+        HashMap<String, DataType> added = new HashMap<>();
+        for (Map.Entry<String, StructureDataType> e : structs.entrySet()) {
+            added.put(e.getKey(), dtm.addDataType(e.getValue(), DataTypeConflictHandler.REPLACE_HANDLER));
+        }
+        // use the resolved (managed) structs from now on
+        for (Map.Entry<String, DataType> e : added.entrySet()) structs.put(e.getKey(), (StructureDataType) null);
+        HashMap<String, DataType> managed = added;
+        int ng = 0, np = 0;
+        for (String line : lines) {
+            String[] f = line.trim().split("\\s+");
+            try {
+            if (f.length >= 3 && f[0].equals("LABEL")) {
+                createLabel(A(f[1]), f[2], true, SourceType.USER_DEFINED);
+            } else if (f.length >= 3 && f[0].equals("GTYPE")) {
+                String ts = f[2];
+                int n = 0;
+                if (ts.endsWith("]")) {
+                    n = Integer.parseInt(ts.substring(ts.indexOf('[') + 1, ts.length() - 1));
+                    ts = ts.substring(0, ts.indexOf('['));
+                }
+                DataType t = mtdt(ts, managed);
+                if (n > 0) t = new ArrayDataType(t, n, t.getLength());
+                Address a = A(f[1]);
+                clearListing(a, a.add(Math.max(t.getLength(), 1) - 1));
+                createData(a, t);
+                ng++;
+            } else if (f.length >= 4 && f[0].equals("PTYPE")) {
+                Function fn = getFunctionAt(A(f[1]));
+                if (fn == null) continue;
+                int idx = Integer.parseInt(f[2]);
+                if (idx < fn.getParameterCount()) {
+                    Parameter prm = fn.getParameter(idx);
+                    DataType t = mtdt(f[3], managed);
+                    if (t.getLength() == prm.getLength()) { prm.setDataType(t, SourceType.USER_DEFINED); np++; }
+                }
+            }
+            } catch (Exception e) { println("ERR " + line + " : " + e); }
+        }
+        println("types: structs " + managed.size() + " globals " + ng + " params " + np);
+    }
+
+    DataType mtdt(String t, HashMap<String, DataType> managed) {
+        int ptr = 0;
+        while (t.endsWith("*")) { ptr++; t = t.substring(0, t.length() - 1); }
+        DataType b = managed.get(t);
+        if (b == null) b = tdt(t);
+        for (int i = 0; i < ptr; i++) b = new PointerDataType(b);
+        return b;
+    }
+
     DataType dt(int size) {
         switch (size) {
             case 1: return CharDataType.dataType;
@@ -33,6 +126,8 @@ public class PodApply extends GhidraScript {
     public void run() throws Exception {
         sp = currentProgram.getAddressFactory().getDefaultAddressSpace();
         List<String> lines = Files.readAllLines(Paths.get(getScriptArgs()[0]));
+        List<String> tlines = getScriptArgs().length > 1 && Files.exists(Paths.get(getScriptArgs()[1]))
+            ? Files.readAllLines(Paths.get(getScriptArgs()[1])) : new ArrayList<String>();
         Memory mem = currentProgram.getMemory();
         // block for fake library entry points
         Address lb = sp.getAddress(0x200000);
@@ -143,5 +238,6 @@ public class PodApply extends GhidraScript {
             } catch (Exception e) { println("ERR " + line + " : " + e); }
         }
         println("applied FUNC " + nf + " overrides " + nc + " LIBFN " + nl);
+        applyTypes(tlines);
     }
 }

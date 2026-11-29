@@ -483,7 +483,7 @@ _LAB_346b8:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 _LAB_34758:
 	clr.w	-(sp)
@@ -529,7 +529,7 @@ _LAB_34758:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 _LAB_347d0:
 	move.w	d7,d0
@@ -570,7 +570,7 @@ _LAB_347e8:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 _LAB_34848:
 	clr.w	-(sp)
@@ -618,7 +618,7 @@ _LAB_34848:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 _LAB_348c4:
 	moveq	#0,d5
@@ -681,7 +681,7 @@ _LAB_3493a:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 	bra.w	_LAB_34986
 _LAB_3495c:
@@ -698,7 +698,7 @@ _LAB_3495c:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	16(sp),sp
 _LAB_34986:
 	addq.w	#4,d5

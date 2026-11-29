@@ -8,14 +8,14 @@
 	xdef	_LAB_2dbc6
 	xdef	_LAB_2dbca
 	xdef	_LAB_2dbe0
-	xref	_FUN_2d78a
+	xref	_PadLeft
 	xref	_FUN_2d7c8
 	xref	_FUN_2d7f2
 	xref	_FUN_2d8a0
 
 	section	text,code
 
-; _FUN_2d78a [$2d78a-$2d7c4] is implemented in C (src/)
+; _PadLeft [$2d78a-$2d7c4] is implemented in C (src/)
 _LAB_2d7c4:
 	dc.b	$20,$25,$73,$00
 

@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_28750
 	xdef	_LAB_28c96
 	xdef	_LAB_28c9c
 	xdef	_LAB_28ca2
@@ -15,17 +16,133 @@
 	xdef	_LAB_28cb6
 	xdef	_LAB_28cb9
 	xref	_FUN_28748
-	xref	_FUN_28750
 	xref	_FUN_2888c
 	xref	_FUN_288f6
 	xref	_FUN_289d6
 	xref	_FUN_28a28
+	xref	_FUN_297a2
+	xref	_FUN_29894
+	xref	_FUN_29914
+	xref	_DAT_76968
 
 	section	text,code
 
 ; _FUN_28748 [$28748-$28750] is implemented in C (src/)
 
-; _FUN_28750 [$28750-$2888c] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_28750   [$28750]
+; called from: _RecalcStats
+; stack parameters: 4(sp) ptr
+;----------------------------------------------------------------------
+_FUN_28750:
+	movem.l	d2-d3/a2-a3,-(sp)
+	movea.l	20(sp),a2
+	movea.l	12(a2),a3
+	move.l	a3,d0
+	beq.w	_LAB_28886
+	move.b	46(a3),d2
+	move.b	127(a2),390(a2)
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	btst	#1,14(a0,d0.l)
+	beq.w	_LAB_28794
+	move.l	a2,-(sp)
+	jsr	_FUN_297a2
+	ext.w	d0
+	moveq	#0,d1
+	move.b	390(a2),d1
+	add.w	d1,d0
+	move.b	d0,390(a2)
+	addq.w	#4,sp
+_LAB_28794:
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	move.b	11(a0,d0.l),399(a2)
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	btst	#2,14(a0,d0.l)
+	beq.w	_LAB_287da
+	move.l	a2,-(sp)
+	jsr	_FUN_29894
+	ext.w	d0
+	moveq	#0,d1
+	move.b	390(a2),d1
+	add.w	d1,d0
+	move.b	d0,390(a2)
+	move.l	a2,-(sp)
+	jsr	_FUN_29914
+	add.b	399(a2),d0
+	move.b	d0,399(a2)
+	addq.w	#8,sp
+_LAB_287da:
+	move.b	51(a3),d3
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	move.b	14(a0,d0.l),d0
+	andi.b	#$80,d0
+	beq.w	_LAB_28800
+	tst.l	60(a2)
+	beq.w	_LAB_28800
+	movea.l	60(a2),a0
+	add.b	51(a0),d3
+_LAB_28800:
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	moveq	#0,d1
+	move.b	14(a0,d0.l),d1
+	andi.w	#1,d1
+	ble.w	_LAB_28824
+	tst.l	56(a2)
+	beq.w	_LAB_28824
+	movea.l	56(a2),a0
+	add.b	51(a0),d3
+_LAB_28824:
+	move.b	399(a2),d0
+	add.b	d3,d0
+	move.b	d0,399(a2)
+	tst.b	88(a2)
+	bne.w	_LAB_28856
+	cmpi.b	#$15,46(a3)
+	bcs.w	_LAB_28844
+	cmpi.b	#$1b,46(a3)
+	bls.w	_LAB_28854
+_LAB_28844:
+	cmpi.b	#$13,46(a3)
+	beq.w	_LAB_28854
+	cmpi.b	#$12,46(a3)
+	bne.w	_LAB_28856
+_LAB_28854:
+	addq.b	#1,d3
+_LAB_28856:
+	moveq	#0,d0
+	move.b	390(a2),d0
+	move.b	d3,d1
+	ext.w	d1
+	add.w	d1,d0
+	move.b	d0,390(a2)
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	move.b	9(a0,d0.l),395(a2)
+	moveq	#0,d0
+	move.b	d2,d0
+	asl.l	#4,d0
+	movea.l	_DAT_76968(a4),a0
+	move.b	10(a0,d0.l),397(a2)
+_LAB_28886:
+	movem.l	(sp)+,d2-d3/a2-a3
+	rts
 
 ; _FUN_2888c [$2888c-$288f6] is implemented in C (src/)
 

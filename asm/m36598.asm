@@ -142,7 +142,7 @@ _LAB_36676:
 	move.w	#$a,-(sp)
 	lea	4(a3),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.l	4(a3),d2
 	lea	10(sp),sp
 _LAB_36700:
@@ -170,7 +170,7 @@ _LAB_36700:
 	movea.l	d2,a0
 	addq.l	#6,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	movea.l	d2,a0
 	move.l	6(a0),d2
 	lea	10(sp),sp
@@ -191,7 +191,7 @@ _LAB_36772:
 	move.w	#$46,-(sp)
 	lea	8(a3),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	lea	10(sp),sp
 _LAB_36788:
 	movea.l	8(a3),a2
@@ -229,7 +229,7 @@ _LAB_367ea:
 	move.w	#$46,-(sp)
 	lea	42(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _FUN_3d302
+	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	lea	10(sp),sp
 _LAB_36800:
 	movea.l	42(a2),a2

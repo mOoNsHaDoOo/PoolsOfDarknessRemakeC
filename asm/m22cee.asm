@@ -9,7 +9,7 @@
 	xref	_FUN_22d80
 	xref	_FUN_22e88
 	xref	_FUN_22f82
-	xref	_FUN_22fac
+	xref	_AddEffect
 	xref	_FUN_23026
 	xref	_FUN_230be
 	xref	_FUN_230fc
@@ -57,7 +57,7 @@ _LAB_22f7a:
 
 ; _FUN_22f82 [$22f82-$22fac] is implemented in C (src/)
 
-; _FUN_22fac [$22fac-$23026] is implemented in C (src/)
+; _AddEffect [$22fac-$23026] is implemented in C (src/)
 
 ; _FUN_23026 [$23026-$230be] is implemented in C (src/)
 

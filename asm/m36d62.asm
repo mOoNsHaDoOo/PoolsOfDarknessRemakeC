@@ -262,7 +262,7 @@ _LAB_36fd6:
 	move.w	#$a,-(sp)
 	move.w	#$18,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _FUN_2cb00
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.b	#1,_DAT_772d0(a4)
 	move.b	_DAT_77934(a4),d0
 	ext.w	d0

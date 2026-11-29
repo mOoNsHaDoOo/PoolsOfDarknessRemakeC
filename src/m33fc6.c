@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_7130a;
 extern volatile UBYTE DAT_71e81;
 extern volatile UBYTE DAT_71e91;
@@ -83,7 +83,7 @@ BYTE FUN_3406a(void)
  * FUN_3430c   [$3430c, original module m33fc6]
  * called from: FUN_1e7b2, FUN_25e8c, FUN_4d0de
  */
-void FUN_3430c(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -97,11 +97,11 @@ void FUN_3430c(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   
   bVar5 = 0;
   uVar7 = 0;
-  for (cVar6 = '\0'; cVar6 < '\a'; cVar6 = cVar6 + '\x01') {
-    if ((p1[(LONG)(WORD)cVar6 + 0x9d] != '\0') &&
+  for (cVar6 = '\0'; cVar6 < 7; cVar6++) {
+    if ((p1->level[(WORD)cVar6] != 0) &&
        (((UWORD)(UBYTE)(&DAT_71e81)[(WORD)cVar6] & p2 & 0xffU) != 0)) {
-      if ((UBYTE)p1[(LONG)(WORD)cVar6 + 0x9d] < (UBYTE)(&DAT_71e91)[(WORD)cVar6]) {
-        if ((UBYTE)p1[(LONG)(WORD)cVar6 + 0x9d] < 2) {
+      if (p1->level[(WORD)cVar6] < (UBYTE)(&DAT_71e91)[(WORD)cVar6]) {
+        if (p1->level[(WORD)cVar6] < 2) {
           bVar8 = (&DAT_71e98)[(WORD)cVar6];
         }
         else {
@@ -136,50 +136,50 @@ void FUN_3430c(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     }
   }
   if ((BYTE)p3 == '\0') {
-    p1[0x191] = 0;
-    p1[0xb8] = 0;
-    p1[0x81] = 0;
+    p1->hp = 0;
+    p1->unk_0b8 = 0;
+    p1->hp_max = 0;
   }
   else {
     bVar5 = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar5 / (ULONG)(LONG)(WORD)(p3 & 0xff));
     if (bVar5 == 0) {
       bVar5 = 1;
     }
-    bVar8 = p1[0x81] - p1[0x191];
+    bVar8 = p1->hp_max - p1->hp;
     cVar6 = (BYTE)((ULONG)(LONG)(WORD)uVar7 / (ULONG)(LONG)(WORD)(p3 & 0xff));
     if ((BYTE)p4 == '\0') {
-      if (bVar5 < (UBYTE)p1[0xb8]) {
-        p1[0xb8] = p1[0xb8] - bVar5;
+      if (bVar5 < p1->unk_0b8) {
+        p1->unk_0b8 -= bVar5;
       }
       else {
-        p1[0xb8] = 0;
+        p1->unk_0b8 = 0;
       }
       bVar5 = cVar6 + bVar5;
       bVar4 = FUN_34096(p1);
-      if ((WORD)(UWORD)bVar4 < (WORD)((UWORD)(UBYTE)p1[0x81] - (UWORD)bVar5)) {
-        bVar5 = p1[0x81] - bVar4;
+      if ((WORD)(UWORD)bVar4 < (WORD)((UWORD)p1->hp_max - (UWORD)bVar5)) {
+        bVar5 = p1->hp_max - bVar4;
       }
-      if ((UBYTE)p1[0x81] < bVar5) {
-        p1[0x81] = 0;
-      }
-      else {
-        p1[0x81] = p1[0x81] - bVar5;
-      }
-      if ((UBYTE)p1[0x81] < bVar8) {
-        p1[0x191] = 0;
+      if (p1->hp_max < bVar5) {
+        p1->hp_max = 0;
       }
       else {
-        p1[0x191] = p1[0x81] - bVar8;
+        p1->hp_max -= bVar5;
+      }
+      if (p1->hp_max < bVar8) {
+        p1->hp = 0;
+      }
+      else {
+        p1->hp = p1->hp_max - bVar8;
       }
     }
     else {
-      p1[0xb8] = bVar5 + p1[0xb8];
-      p1[0x81] = bVar5 + cVar6 + p1[0x81];
-      if ((UBYTE)p1[0x81] < bVar8) {
-        p1[0x191] = 0;
+      p1->unk_0b8 = bVar5 + p1->unk_0b8;
+      p1->hp_max = bVar5 + cVar6 + p1->hp_max;
+      if (p1->hp_max < bVar8) {
+        p1->hp = 0;
       }
       else {
-        p1[0x191] = p1[0x81] - bVar8;
+        p1->hp = p1->hp_max - bVar8;
       }
     }
   }
@@ -190,34 +190,35 @@ void FUN_3430c(UBYTE *p1,WORD p2,WORD p3,WORD p4)
  * FUN_34528   [$34528, original module m33fc6]
  * called from: FUN_3430c, FUN_39e28
  */
-BYTE FUN_34528(UBYTE *p1,WORD p2)
+BYTE FUN_34528(Player *p1,WORD p2)
 
 {
-  BYTE cVar1;
+  UWORD uVar1;
+  BYTE cVar2;
   
-  cVar1 = (&DAT_7130a)[(WORD)(UWORD)(UBYTE)p1[0x79]];
-  if ((((((BYTE)p2 == '\x02') || ((BYTE)p2 == '\x04')) || ((BYTE)p2 == '\x03')) ||
-      ((BYTE)p2 == '\x01')) && ((UBYTE)p1[0x79] - 0x11 < 9)) {
+  cVar2 = (&DAT_7130a)[(WORD)(UWORD)p1->ability[AB_CON].current];
+  if ((((((BYTE)p2 == 2) || ((BYTE)p2 == 4)) || ((BYTE)p2 == 3)) ||
+      ((BYTE)p2 == 1)) && (uVar1 = p1->ability[AB_CON].current - 0x11, uVar1 < 9)) {
                     /* WARNING: Switch is manually overridden */
-    switch((UBYTE)p1[0x79] - 0x11) {
+    switch(uVar1) {
     case 0:
-      cVar1 = cVar1 + '\x01';
+      cVar2++;
       break;
     case 1:
-      cVar1 = cVar1 + '\x02';
+      cVar2 += 2;
       break;
     case 2:
     case 3:
-      cVar1 = cVar1 + '\x03';
+      cVar2 += 3;
       break;
     default:
-      cVar1 = cVar1 + '\x04';
+      cVar2 += 4;
       break;
     case 7:
-      cVar1 = cVar1 + '\x05';
+      cVar2 += 5;
     }
   }
-  return cVar1;
+  return cVar2;
 }
 
 /*
@@ -332,9 +333,9 @@ WORD FUN_34f52(WORD p1,WORD p2,UBYTE *p3)
     if (((iVar2 <= iVar1) && (iVar1 - iVar2 < iVar3)) && (iVar1 < (*(WORD *)((UBYTE *)frame_ + 2)))) {
       iVar3 = (*(WORD *)((UBYTE *)frame_ + 6)) + (iVar1 - iVar2) * 4;
       uVar5 = (**(CODE **)(p3 + 0x10))(iVar1,&(*(BYTE *)((UBYTE *)frame_ + 1)));
-      FUN_2cb00((*(WORD *)((UBYTE *)frame_ + 4)) + -8000 >> 2,iVar3 + -8000 >> 2,10,0,(LONG)LAB_350c4,uVar5);
+      PrintAt((*(WORD *)((UBYTE *)frame_ + 4)) + -8000 >> 2,iVar3 + -8000 >> 2,10,0,(LONG)LAB_350c4 /* "%s" */,uVar5);
     }
-    FUN_2cb00((*(WORD *)((UBYTE *)frame_ + 4)) + -8000 >> 2,(*(WORD *)((UBYTE *)frame_ + 6)) + (sVar6 - iVar2) * 4 + -8000 >> 2,0xf,0,(LONG)LAB_350c7,uVar4);
+    PrintAt((*(WORD *)((UBYTE *)frame_ + 4)) + -8000 >> 2,(*(WORD *)((UBYTE *)frame_ + 6)) + (sVar6 - iVar2) * 4 + -8000 >> 2,0xf,0,(LONG)LAB_350c7 /* "%s" */,uVar4);
     *(WORD *)(p3 + 0xc) = sVar6;
   }
   else {
@@ -369,12 +370,12 @@ BYTE FUN_350ca(WORD p1,UBYTE *p2)
       iVar3 = iVar3 + -1;
     }
     else {
-      iVar3 = iVar3 + 1;
+      iVar3++;
     }
     sVar2 = FUN_34f52(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
     if (sVar2 < 0) {
       if (iVar3 < 1) {
-        iVar3 = iVar3 + 2;
+        iVar3 += 2;
       }
       else {
         iVar3 = iVar3 + -2;
@@ -402,11 +403,11 @@ BYTE FUN_3516c(void)
       do {
         lVar1 = FUN_4fcec(&uStack_5);
       } while (lVar1 != 0);
-      return '\x01';
+      return 1;
     }
     FUN_37f0a(1);
     FUN_52fe0();
-    cVar2 = FUN_39a7a((LONG)LAB_351cc,"Ok Exit",0,0);
-  } while (cVar2 != '\x01');
+    cVar2 = FUN_39a7a((LONG)LAB_351cc /* "Please insert disk 3." */,"Ok Exit",0,0);
+  } while (cVar2 != 1);
   return '\0';
 }

@@ -376,11 +376,11 @@ _FUN_30548:
 	move.b	#$11,_DAT_76ad4(a4)
 	move.b	#1,_DAT_7759f(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _FUN_296cc
+	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	_LAB_305e2(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)

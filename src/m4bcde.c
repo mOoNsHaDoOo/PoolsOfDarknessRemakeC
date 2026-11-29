@@ -41,7 +41,7 @@ void FUN_4bcf6(WORD p1,WORD p2)
             (UBYTE *)(DAT_77d78 + (LONG)(WORD)(p2 & 0xff) * 0x30c));
   uVar1 = 0;
   do {
-    uVar1 = uVar1 + 0x30c;
+    uVar1 += 0x30c;
   } while (uVar1 < local_6);
   FUN_47084(p1 & 0xff,p2 & 0xff);
   DAT_77433 = 1;

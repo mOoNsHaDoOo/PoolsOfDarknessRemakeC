@@ -12,7 +12,7 @@ extern volatile UBYTE DAT_75f22;
 extern volatile UBYTE DAT_75f23;
 extern volatile UBYTE DAT_75f24;
 extern volatile LONG DAT_76ea6;
-extern ULONG * volatile PartyList;
+extern Player * volatile PartyList;
 
 /*
  * FUN_20cbc   [$20cbc, original module m20714_1]
@@ -25,25 +25,24 @@ WORD FUN_20cbc(WORD p1,WORD p2)
   BYTE cVar3;
   BYTE cVar4;
   UWORD uVar2;
-  ULONG *p1_00;
+  Player *p1_00;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if ((UBYTE)p2 < 2) {
-    cVar4 = '\x01';
+    cVar4 = 1;
   }
   else {
-    cVar4 = '\x02';
+    cVar4 = 2;
   }
   cVar3 = FUN_20748(p1);
   uVar2 = 0;
   if (cVar3 == '\0') {
     if (p1 == 0x10) {
       p1_00 = PartyList;
-      while ((p1_00 != (ULONG *)0x0 &&
-             (cVar4 = FUN_2a6c6((UBYTE *)p1_00,5,auStack_8), cVar4 == '\0'))) {
-        p1_00 = (ULONG *)*p1_00;
+      while ((p1_00 != (Player *)0x0 && (cVar4 = FUN_2a6c6(p1_00,5,auStack_8), cVar4 == '\0'))) {
+        p1_00 = p1_00->next;
       }
-      uVar2 = (UWORD)(p1_00 != (ULONG *)0x0);
+      uVar2 = (UWORD)(p1_00 != (Player *)0x0);
     }
     else if (p1 == 0x11) {
       if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
@@ -69,7 +68,7 @@ WORD FUN_20cbc(WORD p1,WORD p2)
     else if (p1 == 0x35) {
       uVar2 = (UWORD)DAT_75f21;
     }
-    else if (cVar4 == '\x01') {
+    else if (cVar4 == 1) {
       uVar2 = (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(UWORD)p1);
     }
     else {
@@ -77,11 +76,11 @@ WORD FUN_20cbc(WORD p1,WORD p2)
                        *(UBYTE *)(DAT_757ac + (ULONG)(UWORD)p1));
     }
   }
-  else if (cVar3 == '\x01') {
+  else if (cVar3 == 1) {
     uVar2 = FUN_207c6(p1);
   }
-  else if (cVar3 == '\x02') {
-    if (cVar4 == '\x01') {
+  else if (cVar3 == 2) {
+    if (cVar4 == 1) {
       uVar2 = (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(UWORD)p1);
     }
     else {

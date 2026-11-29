@@ -6,7 +6,7 @@ Bisection over c_funcs.txt: build with a subset of the C functions (the
 others forced back to assembler through a temporary skip list), boot in
 FS-UAE (tools/uae_check.py), narrow down.  Prints the culprits.
 usage: bisect_uae.py"""
-import os, subprocess, sys
+import os, subprocess, sys, signal
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 allc = [l.split()[0] for l in open('c_funcs.txt') if l.strip() and not l.startswith('#')]
@@ -14,6 +14,9 @@ manual = {l.split()[0] for l in open('c_manual.txt') if l.strip() and not l.star
     if os.path.exists('c_manual.txt') else set()
 cands = [a for a in allc if a not in manual]
 base_skip = open('c_skip.txt').read()
+# killed (pkill, timeout): raise SystemExit so that the finally clause below
+# puts the original c_skip.txt back
+signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))
 
 
 def build(enabled):

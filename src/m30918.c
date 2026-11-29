@@ -39,7 +39,7 @@ void FUN_30918(void)
     }
     FUN_3084e((LONG)p1,p2,p3,p4);
     cVar1 = FUN_307cc(10);
-    if (cVar1 == '\x1b') {
+    if (cVar1 == 0x1b) {
       FUN_59c0e();
       return;
     }
@@ -48,7 +48,7 @@ void FUN_30918(void)
       return;
     }
     FUN_4e494(0);
-    p2_00 = p2_00 + 1;
+    p2_00++;
   } while (p2_00 < 10);
   FUN_308c6();
   return;

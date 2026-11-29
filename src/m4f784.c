@@ -41,16 +41,16 @@ void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
   else {
     *p1 = 0;
     if (p3 != 0) {
-      strcpy((LONG)p1,(LONG)LAB_4f83c);
+      strcpy((LONG)p1,(LONG)LAB_4f83c /* "DF0:" */);
       p1[2] = (BYTE)p3 + p1[2] + -1;
     }
     if (DAT_73882 != '\0') {
       if ((BYTE)p2 == 'S') {
-        FUN_5a8d6((LONG)p1,(LONG)LAB_4f841);
+        FUN_5a8d6((LONG)p1,(LONG)LAB_4f841 /* "SAVE" */);
       }
       else if (' ' < (BYTE)p2) {
-        FUN_5a8d6((LONG)p1,(LONG)LAB_4f846);
-        sVar1 = strlen(p1);
+        FUN_5a8d6((LONG)p1,(LONG)LAB_4f846 /* "DISKA" */);
+        sVar1 = strlen((Player *)p1);
         p1[(LONG)sVar1 + -1] = (BYTE)p2;
       }
     }

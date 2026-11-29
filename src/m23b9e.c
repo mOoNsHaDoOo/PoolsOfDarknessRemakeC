@@ -23,29 +23,28 @@ extern __far BYTE LAB_23ede[];
  * FUN_23b9e   [$23b9e, original module m23b9e]
  * called from: FUN_11ed2, FUN_12dec, FUN_25222, FUN_33d78, FUN_40606, FUN_4134a, FUN_41ff4, FUN_420f8 ...
  */
-BYTE FUN_23b9e(UBYTE *p1,WORD p2,WORD p3)
+BYTE FUN_23b9e(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
   
   cVar1 = '\0';
-  if (((((p1[0x5e] == '\0') || (p1[0x5e] == '\x01')) || (p1[0x5e] == '\x04')) ||
-      (p1[0x5e] == '\x05')) &&
-     ((((UBYTE)p1[0x191] < (UBYTE)p1[0x81] && ((BYTE)p3 != '\0')) || ((BYTE)p3 == '\0')))) {
-    p1[0x191] = (BYTE)p2 + p1[0x191];
-    if ((UBYTE)p1[0x81] < (UBYTE)p1[0x191]) {
-      p1[0x191] = p1[0x81];
+  if (((((p1->status == 0) || (p1->status == 1)) || (p1->status == 4)) || (p1->status == 5)) &&
+     (((p1->hp < p1->hp_max && ((BYTE)p3 != '\0')) || ((BYTE)p3 == '\0')))) {
+    p1->hp = (BYTE)p2 + p1->hp;
+    if (p1->hp_max < p1->hp) {
+      p1->hp = p1->hp_max;
     }
-    if (p1[0x184] == '\0') {
-      if (p1[0x5e] == '\x05') {
-        p1[0x5e] = 4;
+    if (p1->active == 0) {
+      if (p1->status == 5) {
+        p1->status = 4;
       }
-      if ((p1[0x5e] == '\x04') && (DAT_75b12 != '\x05')) {
-        p1[0x5e] = 0;
-        p1[0x184] = 1;
+      if ((p1->status == 4) && (DAT_75b12 != 5)) {
+        p1->status = 0;
+        p1->active = 1;
       }
     }
-    cVar1 = '\x01';
+    cVar1 = 1;
   }
   return cVar1;
 }
@@ -54,7 +53,7 @@ BYTE FUN_23b9e(UBYTE *p1,WORD p2,WORD p3)
  * FUN_23c32   [$23c32, original module m23b9e]
  * called from: FUN_4417a
  */
-BYTE FUN_23c32(UBYTE *p1,WORD p2,LONG p3)
+BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
 
 {
   UBYTE uVar1;
@@ -63,26 +62,26 @@ BYTE FUN_23c32(UBYTE *p1,WORD p2,LONG p3)
   WORD p4;
   
   p4 = 1;
-  cVar2 = FUN_495b8((LONG)p1);
+  cVar2 = FUN_495b8(p1);
   p3_00 = (WORD)cVar2;
-  cVar2 = FUN_4958c((LONG)p1);
+  cVar2 = FUN_4958c(p1);
   cVar2 = FUN_49ace(p1,(WORD)cVar2,p3_00,p4);
   if (cVar2 == '\0') {
     cVar2 = '\0';
   }
   else {
-    p1[0x5e] = 0;
-    p1[0x184] = 1;
-    p1[0x191] = (UBYTE)p2;
+    p1->status = 0;
+    p1->active = 1;
+    p1->hp = (UBYTE)p2;
     uVar1 = DAT_75e25;
-    if (DAT_75b12 == '\x05') {
+    if (DAT_75b12 == 5) {
       DAT_75e25 = 1;
       FUN_49ca4(p1,3,0);
     }
     DAT_75e25 = uVar1;
     FUN_2a510(p1,1,(UBYTE *)p3);
     FUN_2a872();
-    cVar2 = '\x01';
+    cVar2 = 1;
   }
   return cVar2;
 }
@@ -135,7 +134,7 @@ void FUN_23d4a(WORD p1)
   while (p1_00 != 0) {
     lVar1 = *(LONG *)(p1_00 + 4);
     if ((BYTE)p1 == '\0') {
-      bVar8 = '\x01' < *(BYTE *)(p1_00 + 0x1e);
+      bVar8 = 1 < *(BYTE *)(p1_00 + 0x1e);
     }
     else {
       bVar8 = *(BYTE *)(p1_00 + 0x1e) != -1;
@@ -176,7 +175,7 @@ void FUN_23d4a(WORD p1)
       else {
         *(LONG *)(lVar7 + 4) = lVar1;
       }
-      FUN_3d3fc(p1_00,0x22,(UBYTE *)&DAT_75b92);
+      PoolFree(p1_00,0x22,(UBYTE *)&DAT_75b92);
       p1_00 = lVar7;
     }
     lVar7 = p1_00;
@@ -184,7 +183,7 @@ void FUN_23d4a(WORD p1)
   }
   if (bVar4) {
     FUN_23cbe();
-    FUN_29b9e((LONG)LAB_23ede);
+    FUN_29b9e((LONG)LAB_23ede /* "The air clears a little..." */);
   }
   return;
 }

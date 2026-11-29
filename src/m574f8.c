@@ -53,7 +53,7 @@ void FUN_57648(WORD p1,UBYTE *p2)
       if (p1 < 1) {
         return;
       }
-      FUN_57678(p2);
+      FUN_57678((Player *)p2);
       cVar1 = FUN_4e29c();
       p1 = p1 + -1;
     } while (cVar1 == '\0');
@@ -145,7 +145,7 @@ void FUN_580aa(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     }
     break;
   case 0x10:
-    for (iVar1 = 1; iVar1 <= *(WORD *)(p1 + 0x16); iVar1 = iVar1 + 1) {
+    for (iVar1 = 1; iVar1 <= *(WORD *)(p1 + 0x16); iVar1++) {
       FUN_581e4(p1 + (LONG)iVar1 * 0x20,p2,0,0);
     }
   default:
@@ -220,7 +220,7 @@ void FUN_5871c(WORD p1)
   DAT_75732 = p1;
   DAT_7572e = FUN_55b54(p1 << 5);
   if (DAT_7572e == 0) {
-    FUN_55bee((LONG)LAB_58756);
+    FUN_55bee((LONG)LAB_58756 /* "Insufficient memory in DLInit\n" */);
     FUN_5ab88(1);
   }
   DAT_7572a = 0;

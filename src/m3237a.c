@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
-extern UBYTE * volatile DAT_77a6e;
+extern Player * volatile CurrentPlayer;
+extern Player * volatile DAT_77a6e;
 extern __far BYTE LAB_3240a[];
 extern __far BYTE LAB_3241b[];
 
@@ -14,28 +14,28 @@ extern __far BYTE LAB_3241b[];
  * FUN_3237a   [$3237a, original module m3237a]
  * called from: FUN_3190a
  */
-void FUN_3237a(UBYTE *p1)
+void FUN_3237a(Player *p1)
 
 {
   BYTE cVar1;
-  UBYTE *local_8;
+  Player *local_8;
   
   local_8 = DAT_77a6e;
   FUN_2ac02();
-  FUN_2af22((LONG)LAB_3240a,1,1,(UBYTE *)&local_8);
-  if (local_8 != (UBYTE *)0x0) {
+  FUN_2af22((LONG)LAB_3240a /* "Trade with whom?" */,1,1,(UBYTE *)&local_8);
+  if (local_8 != (Player *)0x0) {
     DAT_77a6e = local_8;
-    cVar1 = FUN_339c6((LONG)local_8,0,p1);
+    cVar1 = FUN_339c6(local_8,0,p1);
     if (cVar1 == '\0') {
-      FUN_29b3c(local_8,(LONG)p1);
-      if (p1[0x2e] == 'I') {
-        *(ULONG *)(p1 + 0x42) = 0;
+      FUN_29b3c(local_8,p1);
+      if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
+        *(ULONG *)((LONG)&p1->turn + 2) = 0;
       }
       FUN_29a92(CurrentPlayer,p1);
-      FUN_29400(local_8);
+      RecalcStats(local_8);
     }
     else {
-      FUN_29b9e((LONG)LAB_3241b);
+      FUN_29b9e((LONG)LAB_3241b /* "Overloaded" */);
     }
   }
   return;

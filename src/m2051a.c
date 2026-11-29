@@ -24,8 +24,8 @@ void FUN_2051a(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 {
   *(ULONG *)p2 = 0;
-  FUN_3d302(p2,0x194,(UBYTE *)&DAT_772d2);
-  FUN_36598(p1 & 0xff,0,*(UBYTE **)p2);
+  PoolAlloc(p2,0x194,(UBYTE *)&DAT_772d2);
+  FUN_36598(p1 & 0xff,0,*(Player **)p2);
   *(ULONG *)p3 = *(ULONG *)(*(LONG *)p2 + 8);
   *(ULONG *)p4 = *(ULONG *)(*(LONG *)p2 + 4);
   return;
@@ -56,14 +56,14 @@ void FUN_20608(WORD p1,WORD p2,WORD p3,UBYTE *p4)
       DAT_76ea2 = 1;
       FUN_20192();
     }
-    if (DAT_75b12 == '\x04') {
+    if (DAT_75b12 == 4) {
       FUN_3da52((UWORD)(UBYTE)((BYTE)p3 + 1));
     }
   }
   if ((((p4[1] == '\0') && ((BYTE)p2 != -1)) && (((BYTE)p3 == '\0' || ((BYTE)p1 == -1)))) &&
-     (DAT_75b12 == '\x04')) {
+     (DAT_75b12 == 4)) {
     DAT_772b6 = 1;
-    FUN_3d8a4(&LAB_20710,p2 & 0xff,0,&DAT_77434);
+    FUN_3d8a4(&LAB_20710 /* "PIC" */,p2 & 0xff,0,&DAT_77434);
     p4[1] = 1;
     FUN_3d83a(3,3,1,0);
     DAT_77433 = 1;

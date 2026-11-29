@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7350e;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
@@ -13,10 +13,10 @@ extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76ad4;
 extern volatile BYTE DAT_7759f;
-extern UBYTE * volatile DAT_77a6e;
-extern volatile LONG DAT_77ae4;
+extern Player * volatile DAT_77a6e;
 extern __far BYTE LAB_316e4[];
 extern __far BYTE LAB_3187c[];
+extern Player * volatile SheetPlayer;
 
 /*
  * FUN_3149e   [$3149e, original module m3149a]
@@ -36,7 +36,7 @@ void FUN_3149e(UBYTE *p1)
   *p1 = 0;
   bVar3 = 0xff;
   DAT_77a6e = CurrentPlayer;
-  FUN_309c4();
+  ShowCharacterSheet();
   FUN_553be(&DAT_757c8,0x28,0xff);
   uVar5 = 1;
   while ((bVar3 != 7 && (*p1 == '\0'))) {
@@ -44,23 +44,23 @@ void FUN_3149e(UBYTE *p1)
     (*(BYTE *)((UBYTE *)frame_ + 7)) = '\0';
     bVar1 = false;
     for (uVar4 = 0; (UBYTE)uVar4 < 0x8d; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-      if ((*(UBYTE *)(DAT_77ae4 + 0xcc + (LONG)(WORD)uVar4) & 0x7f) != 0) {
-        (*(BYTE *)((UBYTE *)frame_ + 7)) = '\x01';
+      if ((SheetPlayer->spellbook[(WORD)uVar4] & 0x7f) != 0) {
+        (*(BYTE *)((UBYTE *)frame_ + 7)) = 1;
       }
     }
-    for (cVar2 = '\0'; cVar2 < '\x03'; cVar2 = cVar2 + '\x01') {
-      if (*(WORD *)(DAT_77ae4 + 0x4c + (LONG)(WORD)cVar2 * 2) != 0) {
+    for (cVar2 = '\0'; cVar2 < 3; cVar2++) {
+      if (*(WORD *)((LONG)SheetPlayer->readied + (LONG)(WORD)cVar2 * 2 + 0x40) != 0) {
         bVar1 = true;
       }
     }
-    if (*(LONG *)(DAT_77ae4 + 8) != 0) {
+    if (SheetPlayer->items != (Item *)0x0) {
       FUN_37ed4(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if ((*(BYTE *)((UBYTE *)frame_ + 7)) != '\0') {
       FUN_37ed4(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    if ((((*(UBYTE *)(DAT_77ae4 + 0x93) < 0x80) || (*(BYTE *)(DAT_77ae4 + 0x184) == '\0')) ||
-        (*(BYTE *)(DAT_77ae4 + 0x5e) == '\x01')) && ((bVar1 && (DAT_75b12 != '\x05')))) {
+    if ((((SheetPlayer->control < 0x80) || (SheetPlayer->active == 0)) || (SheetPlayer->status == 1)
+        ) && ((bVar1 && (DAT_75b12 != 5)))) {
       FUN_37ed4(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if (bVar1) {
@@ -111,10 +111,10 @@ void FUN_3149e(UBYTE *p1)
       }
     }
     if ((*p1 == '\0') && (bVar3 < 3)) {
-      FUN_309c4();
+      ShowCharacterSheet();
     }
   }
-  if (DAT_75b12 == '\x05') {
+  if (DAT_75b12 == 5) {
     FUN_48b02();
   }
   FUN_2ac02();
@@ -125,27 +125,30 @@ void FUN_3149e(UBYTE *p1)
  * FUN_316e6   [$316e6, original module m3149a]
  * called from: FUN_3190a
  */
-BYTE FUN_316e6(UBYTE *p1)
+BYTE FUN_316e6(Player *p1)
 
 {
   BYTE cVar2;
   WORD sVar1;
-  UBYTE *puVar3;
+  Player *pPVar3;
   UBYTE bVar4;
   
   bVar4 = false;
-  if (p1[0x35] == '\0') {
+  if (*(BYTE *)((LONG)p1->readied + 0x29) == '\0') {
     cVar2 = ItemHoldsSpells(p1);
     if (cVar2 == '\0') {
       bVar4 = true;
     }
-    else if ((((p1[0x3f] & 0x80) == 0) && ((p1[0x40] & 0x80) == 0)) && ((p1[0x41] & 0x80) == 0)) {
-      if (p1[0x2e] == 'I') {
-        for (puVar3 = p1; *(LONG *)(puVar3 + 0x42) != 0; puVar3 = *(UBYTE **)(puVar3 + 0x42)) {
-          if ((((p1[0x3f] & 0x80) != 0) || ((p1[0x40] & 0x80) != 0)) || ((p1[0x41] & 0x80) != 0)) {
+    else if ((((*(UBYTE *)((LONG)p1->readied + 0x33) & 0x80) == 0) &&
+             (((ULONG)p1->turn & 0x80000000) == 0)) && (((ULONG)p1->turn & 0x800000) == 0)) {
+      if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
+        for (pPVar3 = p1; *(LONG *)((LONG)&pPVar3->turn + 2) != 0;
+            pPVar3 = *(Player **)((LONG)&pPVar3->turn + 2)) {
+          if ((((*(UBYTE *)((LONG)p1->readied + 0x33) & 0x80) != 0) ||
+              (((ULONG)p1->turn & 0x80000000) != 0)) || (((ULONG)p1->turn & 0x800000) != 0)) {
             FUN_29cde(CurrentPlayer,1,0x15,0);
-            sVar1 = FUN_3d10a((LONG)(CurrentPlayer + 0x60));
-            DAT_7759f = (BYTE)sVar1 + '\x02';
+            sVar1 = FUN_3d10a((LONG)CurrentPlayer->name);
+            DAT_7759f = (BYTE)sVar1 + 2;
             DAT_76ad4 = 0x15;
             FUN_2cde2(1,0x15,0x26,0x16,4,0,0," was going to scribe from that bundle");
             FUN_38292("is it Okay to lose it? ");
@@ -161,8 +164,8 @@ BYTE FUN_316e6(UBYTE *p1)
     }
     else {
       FUN_29cde(CurrentPlayer,1,0x15,0);
-      sVar1 = FUN_3d10a((LONG)(CurrentPlayer + 0x60));
-      DAT_7759f = (BYTE)sVar1 + '\x02';
+      sVar1 = FUN_3d10a((LONG)CurrentPlayer->name);
+      DAT_7759f = (BYTE)sVar1 + 2;
       DAT_76ad4 = 0x15;
       FUN_2cde2(1,0x15,0x26,0x16,4,0,0," was going to scribe from that scroll");
       cVar2 = FUN_38292("is it Okay to lose it? ");
@@ -170,7 +173,7 @@ BYTE FUN_316e6(UBYTE *p1)
     }
   }
   else {
-    FUN_29b9e((LONG)LAB_3187c);
+    FUN_29b9e((LONG)LAB_3187c /* "Must be unreadied" */);
   }
   FUN_2d546(1,0x15,0x26,0x16);
   return bVar4;

@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_74e24;
+extern Player * volatile DAT_74e24;
 extern volatile LONG DAT_74e2c;
 
 /*
  * FUN_35b86   [$35b86, original module m35b86]
  * called from: FUN_362b6
  */
-void FUN_35b86(LONG p1,LONG p2)
+void FUN_35b86(LONG p1,Player *p2)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
@@ -27,7 +27,7 @@ void FUN_35b86(LONG p1,LONG p2)
  * FUN_35bb6   [$35bb6, original module m35b86]
  * called from: FUN_362b6
  */
-void FUN_35bb6(LONG p1,LONG p2)
+void FUN_35bb6(LONG p1,Player *p2)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */

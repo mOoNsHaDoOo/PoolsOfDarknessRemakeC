@@ -16,7 +16,7 @@
 	xref	_FUN_22e88
 	xref	_FUN_22f4e
 	xref	_FUN_22f82
-	xref	_FUN_22fac
+	xref	_AddEffect
 	xref	_FUN_2376e
 	xref	_FUN_23ab6
 	xref	_ALV_7020a
@@ -290,7 +290,7 @@ _LAB_22a60:
 	clr.w	-(sp)
 	move.w	#$37,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22fac
+	jsr	_AddEffect
 	pea	_LAB_22ca7(pc)
 	move.w	#6,-(sp)
 	move.l	8(a5),-(sp)
@@ -316,7 +316,7 @@ _LAB_22aa2:
 	clr.w	-(sp)
 	move.w	#$37,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22fac
+	jsr	_AddEffect
 	pea	_LAB_22cbd(pc)
 	move.w	#6,-(sp)
 	move.l	8(a5),-(sp)
@@ -343,7 +343,7 @@ _LAB_22af8:
 	clr.w	-(sp)
 	move.w	#$37,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22fac
+	jsr	_AddEffect
 	pea	_LAB_22cd3(pc)
 	move.w	#6,-(sp)
 	move.l	8(a5),-(sp)

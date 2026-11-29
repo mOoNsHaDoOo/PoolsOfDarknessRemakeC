@@ -94,7 +94,7 @@
 	xref	_FUN_22e88
 	xref	_FUN_22f4e
 	xref	_FUN_22f82
-	xref	_FUN_22fac
+	xref	_AddEffect
 	xref	_FUN_23026
 	xref	_FUN_230be
 	xref	_FUN_230fc
@@ -208,7 +208,7 @@ _ALV_70126:
 _ALV_7012c:
 	jmp	_FUN_22f82
 _ALV_70132:
-	jmp	_FUN_22fac
+	jmp	_AddEffect
 _ALV_70138:
 	jmp	_FUN_23026
 _ALV_7013e:

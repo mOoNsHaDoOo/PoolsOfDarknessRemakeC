@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG CurrentPlayer;
+extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_757b1;
 extern __far BYTE LAB_1077a[];
 extern __far BYTE LAB_10787[];
@@ -25,23 +25,22 @@ BYTE FUN_105ac(void)
   UWORD uVar4;
   UWORD uVar5;
   UWORD uVar6;
-  BYTE acStackY_1804b [98325];   /* Ghidra: 98261 */
   UBYTE uStack_4f;
   BYTE local_4e [97];   /* Ghidra: 33 */
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   DAT_757b1 = 0;
   bVar1 = false;
-  for (cVar3 = '\0'; cVar3 < '\x03'; cVar3 = cVar3 + '\x01') {
+  for (cVar3 = '\0'; cVar3 < 3; cVar3++) {
     local_4e[(WORD)cVar3] = '\0';
     for (uVar4 = 1; (UBYTE)uVar4 < 10; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
       cVar2 = FUN_10250(uVar4,(WORD)cVar3,&uStack_4f);
       local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar4 - 1) * 3 + 3] = cVar2;
-      if (*(BYTE *)(CurrentPlayer + 0x169 + (LONG)(WORD)(uVar4 - 1) + (LONG)(WORD)cVar3 * 9) == '\0') {
+      if (CurrentPlayer->spells_per_level[(LONG)(WORD)(uVar4 - 1) + (LONG)(WORD)cVar3 * 9] == 0) {
         local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar4 - 1) * 3 + 3] = -1;
       }
       else {
-        local_4e[(WORD)cVar3] = '\x01';
+        local_4e[(WORD)cVar3] = 1;
         bVar1 = true;
       }
     }
@@ -49,23 +48,23 @@ BYTE FUN_105ac(void)
   if (bVar1) {
     FUN_2d546(1,0x11,0x26,0x16);
     uVar4 = 1;
-    for (cVar3 = '\0'; cVar3 < '\x03'; cVar3 = cVar3 + '\x01') {
+    for (cVar3 = '\0'; cVar3 < 3; cVar3++) {
       if (local_4e[(WORD)cVar3] != '\0') {
         if (cVar3 == '\0') {
-          strcpy((LONG)auStack_2d,(LONG)LAB_1077a);
+          strcpy((LONG)auStack_2d,(LONG)LAB_1077a /* "    Cleric :" */);
         }
-        else if (cVar3 == '\x01') {
-          strcpy((LONG)auStack_2d,(LONG)LAB_10787);
+        else if (cVar3 == 1) {
+          strcpy((LONG)auStack_2d,(LONG)LAB_10787 /* "     Druid :" */);
         }
-        else if (cVar3 == '\x02') {
-          strcpy((LONG)auStack_2d,(LONG)LAB_10794);
+        else if (cVar3 == 2) {
+          strcpy((LONG)auStack_2d,(LONG)LAB_10794 /* "Magic-User :" */);
         }
-        FUN_2cb00(1,uVar4 + 0x11,10,0,(LONG)auStack_2d);
+        PrintAt(1,uVar4 + 0x11,10,0,(LONG)auStack_2d);
         uVar6 = 0xd;
         for (uVar5 = 1; (UBYTE)uVar5 < 10; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
           if (-1 < local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar5 - 1) * 3 + 3]) {
-            FUN_2cb00(uVar6 + 1,uVar4 + 0x11,10,0,(LONG)LAB_107a1,
-                      local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar5 - 1) * 3 + 3]);
+            PrintAt(uVar6 + 1,uVar4 + 0x11,10,0,(LONG)LAB_107a1 /* "%d" */,
+                    local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar5 - 1) * 3 + 3]);
           }
           uVar6 = (UWORD)(UBYTE)((BYTE)uVar6 + 3);
         }
