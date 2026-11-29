@@ -9,24 +9,15 @@
 	xdef	_FUN_5a8ea
 	xdef	_FUN_5a91a
 	xdef	_FUN_5a93e
-	xdef	_FUN_5a950
-	xdef	_FUN_5a9e2
-	xdef	_FUN_5aa28
-	xdef	_FUN_5aa38
-	xdef	_FUN_5aa44
-	xdef	_FUN_5aa88
 	xdef	_FUN_5aac2
 	xdef	_FUN_5aaea
 	xdef	_FUN_5ab04
 	xdef	_FUN_5ab10
 	xdef	_FUN_5ab1a
-	xdef	_FUN_5ab68
-	xdef	_FUN_5ab76
 	xdef	_FUN_5ab88
 	xdef	_FUN_5abba
 	xdef	_FUN_5acec
 	xdef	_FUN_5acf2
-	xdef	_FUN_5ad44
 	xdef	_FUN_5b12a
 	xdef	_FUN_5b170
 	xdef	_FUN_5b258
@@ -45,6 +36,15 @@
 	xdef	_FUN_5b876
 	xdef	_FUN_5b8c6
 	xdef	_FUN_5b8ea
+	xref	_CreatePort
+	xref	_DeletePort
+	xref	_CreateStdIO
+	xref	_DeleteStdIO
+	xref	_CreateExtIO
+	xref	_DeleteExtIO
+	xref	_strcpy
+	xref	_strlen
+	xref	_NewList
 	xref	_Close
 	xref	_CreateDir
 	xref	_DeleteFile
@@ -216,169 +216,17 @@ _FUN_5a93e:
 	movea.l	(sp)+,a6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5a950   [$5a950]
-; called from: $543c6, $54be0, $54ec8, $59a80, $5a122, $5a21e, _FUN_5439a, _FUN_54bae ...
-; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) byte
-;----------------------------------------------------------------------
-_FUN_5a950:
-	movem.l	d2/a2-a3/a6,-(sp)
-	movea.l	20(sp),a3
-	moveq	#-1,d0
-	movea.l	_SysBase(a4),a6
-	jsr	-330(a6)                           ; exec.library AllocSignal(signalNum:D0)
-	ext.w	d0
-	ext.l	d0
-	move.l	d0,d2
-	cmpi.l	#$ffffffff,d0
-	bne.w	_LAB_5a978
-	moveq	#0,d0
-_LAB_5a972:
-	movem.l	(sp)+,d2/a2-a3/a6
-	rts
-_LAB_5a978:
-	move.l	#$10001,d1
-	moveq	#$22,d0
-	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	movea.l	d0,a2
-	tst.l	d0
-	bne.w	_LAB_5a99c
-	move.l	d2,d0
-	movea.l	_SysBase(a4),a6
-	jsr	-336(a6)                           ; exec.library FreeSignal(signalNum:D0)
-	moveq	#0,d0
-	bra.w	_LAB_5a972
-_LAB_5a99c:
-	move.l	a3,10(a2)
-	move.b	27(sp),9(a2)
-	move.b	#4,8(a2)
-	clr.b	14(a2)
-	move.b	d2,15(a2)
-	suba.l	a1,a1
-	movea.l	_SysBase(a4),a6
-	jsr	-294(a6)                           ; exec.library FindTask(name:A1)
-	move.l	d0,16(a2)
-	move.l	a3,d0
-	beq.w	_LAB_5a9d2
-	movea.l	a2,a1
-	movea.l	_SysBase(a4),a6
-	jsr	-354(a6)                           ; exec.library AddPort(port:A1)
-	bra.w	_LAB_5a9de
-_LAB_5a9d2:
-	lea	20(a2),a0
-	move.l	a0,-(sp)
-	jsr	_FUN_5ad44(pc)
-	addq.w	#4,sp
-_LAB_5a9de:
-	move.l	a2,d0
-	bra.w	_LAB_5a972
+; _CreatePort [$5a950-$5a9e2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5a9e2   [$5a9e2]
-; called from: $5447a, $54c9a, $54e8c, $54ef2, $54f22, $59b96, $5a2f2, $5a314 ...
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5a9e2:
-	movem.l	a2/a6,-(sp)
-	movea.l	12(sp),a2
-	tst.l	10(a2)
-	beq.w	_LAB_5a9fa
-	movea.l	a2,a1
-	movea.l	_SysBase(a4),a6
-	jsr	-360(a6)                           ; exec.library RemPort(port:A1)
-_LAB_5a9fa:
-	move.b	#$ff,8(a2)
-	move.l	#$ffffffff,20(a2)
-	moveq	#0,d0
-	move.b	15(a2),d0
-	movea.l	_SysBase(a4),a6
-	jsr	-336(a6)                           ; exec.library FreeSignal(signalNum:D0)
-	moveq	#$22,d0
-	movea.l	a2,a1
-	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
-	movem.l	(sp)+,a2/a6
-	rts
+; _DeletePort [$5a9e2-$5aa28] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aa28   [$5aa28]
-; called from: $54ee2, $59a8a, $5a12c, $5a228, _FUN_54ea6, _FUN_59a72, _FUN_5a114
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5aa28:
-	pea	($30).w
-	move.l	8(sp),-(sp)
-	jsr	_FUN_5aa44(pc)
-	addq.w	#8,sp
-	rts
+; _CreateStdIO [$5aa28-$5aa38] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aa38   [$5aa38]
-; called from: $54e96, $54f2c, $59ba0, $5a2fc, $5a31e, _FUN_54e34, _FUN_54ea6, _FUN_59b62 ...
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_FUN_5aa38:
-	move.l	4(sp),-(sp)
-	jsr	_FUN_5aa88(pc)
-	addq.w	#4,sp
-	rts
+; _DeleteStdIO [$5aa38-$5aa44] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aa44   [$5aa44]
-; called from: _FUN_5aa28
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5aa44:
-	movem.l	d2/a2-a3/a6,-(sp)
-	movea.l	20(sp),a3
-	move.l	24(sp),d2
-	move.l	a3,d0
-	bne.w	_LAB_5aa5c
-	moveq	#0,d0
-_LAB_5aa56:
-	movem.l	(sp)+,d2/a2-a3/a6
-	rts
-_LAB_5aa5c:
-	move.l	#$10001,d1
-	move.l	d2,d0
-	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	movea.l	d0,a2
-	tst.l	d0
-	bne.w	_LAB_5aa76
-	moveq	#0,d0
-	bra.w	_LAB_5aa56
-_LAB_5aa76:
-	move.b	#5,8(a2)
-	move.w	d2,18(a2)
-	move.l	a3,14(a2)
-	move.l	a2,d0
-	bra.w	_LAB_5aa56
+; _CreateExtIO [$5aa44-$5aa88] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5aa88   [$5aa88]
-; called from: _FUN_5aa38
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5aa88:
-	movem.l	a2/a6,-(sp)
-	movea.l	12(sp),a2
-	move.l	a2,d0
-	bne.w	_LAB_5aa9a
-_LAB_5aa94:
-	movem.l	(sp)+,a2/a6
-	rts
-_LAB_5aa9a:
-	move.b	#$ff,8(a2)
-	move.l	#$ffffffff,20(a2)
-	move.l	#$ffffffff,24(a2)
-	moveq	#0,d0
-	move.w	18(a2),d0
-	movea.l	a2,a1
-	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
-	bra.w	_LAB_5aa94
+; _DeleteExtIO [$5aa88-$5aac2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
@@ -503,34 +351,9 @@ _LAB_5ab5e:
 	move.w	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5ab68   [$5ab68]
-; called from: $70bea, _FUN_103be, _FUN_105ac, _FUN_10eb0, _FUN_10ef6, _FUN_12566, _FUN_13546, _FUN_14722 ...
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5ab68:
-	movem.l	4(sp),a0-a1
-	move.l	a0,d0
-_LAB_5ab70:
-	move.b	(a1)+,(a0)+
-	bne.w	_LAB_5ab70
-	rts
+; _strcpy [$5ab68-$5ab76] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5ab76   [$5ab76]
-; called from: $70bf0, _FUN_1d248, _FUN_26eea, _FUN_2c16e, _FUN_2cb00, _FUN_3335c, _FUN_385d0, _FUN_386a4 ...
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5ab76:
-	movea.l	4(sp),a0
-	move.l	a0,d0
-_LAB_5ab7c:
-	tst.b	(a0)+
-	bne.w	_LAB_5ab7c
-	subq.w	#1,a0
-	suba.l	d0,a0
-	move.l	a0,d0
-	rts
+; _strlen [$5ab76-$5ab88] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab88   [$5ab88]
@@ -720,18 +543,7 @@ _LAB_5ad3e:
 	moveq	#0,d0
 	bra.w	_LAB_5ad26
 
-;----------------------------------------------------------------------
-; _FUN_5ad44   [$5ad44]
-; called from: _FUN_5a950
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5ad44:
-	movea.l	4(sp),a0
-	move.l	a0,(a0)
-	addq.l	#4,(a0)
-	clr.l	4(a0)
-	move.l	a0,8(a0)
-	rts
+; _NewList [$5ad44-$5ad56] is implemented in C (src/)
 
 ; _Close [$5ad56-$5ad68] is implemented in C (src/)
 

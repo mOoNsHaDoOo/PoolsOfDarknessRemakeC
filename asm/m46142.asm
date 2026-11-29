@@ -889,7 +889,7 @@ _LAB_46d22:
 	lea	_DAT_74ffc(a4),a0
 	move.b	d0,0(a0,d1.w)
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	move.b	-1(a2,d0.w),d0
 	ext.w	d0
@@ -901,7 +901,7 @@ _LAB_46d22:
 	addi.b	#$40,d3
 _LAB_46d56:
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	subq.w	#1,d0
 	move.w	d0,-(sp)
@@ -942,7 +942,7 @@ _LAB_46dac:
 	jsr	_ALV_702e8(a4)                     ; far call -> _FUN_2c166
 	move.l	a2,-(sp)
 	pea	-83(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	_LAB_46f26(pc)
 	pea	-83(a5)
 	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6

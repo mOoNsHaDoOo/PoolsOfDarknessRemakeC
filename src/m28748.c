@@ -200,10 +200,10 @@ void FUN_28a28(WORD p1,WORD p2,UBYTE *p3,WORD p4,WORD p5,WORD p6,WORD p7)
   uVar6 = (UWORD)((ULONG)p3 >> 0x10);
   if ((BYTE)p6 != '\0') {
     if (p3[0x35] == '\0') {
-      FUN_5ab68((LONG)p3,(LONG)LAB_28c9c);
+      strcpy((LONG)p3,(LONG)LAB_28c9c);
     }
     else {
-      FUN_5ab68((LONG)p3,(LONG)LAB_28c96);
+      strcpy((LONG)p3,(LONG)LAB_28c96);
     }
   }
   bVar1 = false;
@@ -246,9 +246,9 @@ void FUN_28a28(WORD p1,WORD p2,UBYTE *p3,WORD p4,WORD p5,WORD p6,WORD p7)
     if (((WORD)p1_00 >> (uVar5 - 1 & 0x3f) & 1U) != 0) {
       if ((p3[0x2e] == 'I') && (cVar3 == '\x02')) {
         lVar2 = FUN_3d578((LONG)LAB_28ca7,(UWORD)(UBYTE)p3[0x3a]);
-        FUN_5ab68((LONG)auStack_31,lVar2);
+        strcpy((LONG)auStack_31,lVar2);
         lVar2 = FUN_3d578((LONG)LAB_28caa,uVar6,(WORD)p3,(LONG)auStack_31);
-        FUN_5ab68((LONG)p3,lVar2);
+        strcpy((LONG)p3,lVar2);
       }
       else {
         lVar2 = FUN_3d578((LONG)LAB_28caf,uVar6,(WORD)p3,
@@ -257,7 +257,7 @@ void FUN_28a28(WORD p1,WORD p2,UBYTE *p3,WORD p4,WORD p5,WORD p6,WORD p7)
                                         (ULONG)(UBYTE)p3[(LONG)(WORD)uVar5 + 0x2f] * 4) >> 0x10),
                           (WORD)*(ULONG *)
                                 (&DAT_735ae + (ULONG)(UBYTE)p3[(LONG)(WORD)uVar5 + 0x2f] * 4));
-        FUN_5ab68((LONG)p3,lVar2);
+        strcpy((LONG)p3,lVar2);
       }
       if (((UBYTE)p3[0x3a] < 2) || (bVar1)) {
         FUN_5a8d6((LONG)p3,(LONG)LAB_28cb4);

@@ -355,6 +355,8 @@ def main():
     manual_protos = set(re.findall(r'\b(\w+)\s*\(', mh))
     # library functions declared (with #pragma libcall) in pod_lib13.h
     manual_protos |= set(re.findall(r'^LONG (\w+)\(', open(os.path.join(ROOT, 'include/pod_lib13.h')).read(), re.M))
+    # C library / amiga.lib functions declared in pod_libc.h
+    manual_protos |= set(re.findall(r'\b(\w+)\(', open(os.path.join(ROOT, 'include/pod_libc.h')).read()))
     for a, sig in sorted(protos.items()):
         if addr_name(a, names, p) in manual_protos:
             continue                  # readable prototype in pod_manual.h

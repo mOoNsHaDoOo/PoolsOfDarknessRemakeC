@@ -32,7 +32,7 @@ void FUN_14722(void)
     puVar4 = &LAB_14845;
     lVar1 = FUN_296cc((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
     lVar1 = FUN_3d578((LONG)LAB_1483a,(LONG)DAT_734ba,1,0x4843,(LONG)lVar1,puVar4);
-    FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),lVar1);
+    strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),lVar1);
     FUN_553be(&DAT_757c8,0x28,0xff);
     (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
     if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {

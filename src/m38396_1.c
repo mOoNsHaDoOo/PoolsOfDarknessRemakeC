@@ -35,9 +35,9 @@ WORD FUN_38a84(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
   }
   DAT_72365 = '\x01';
 L_38ad0:
-  FUN_5ab68((LONG)&DAT_74eda,(LONG)&DAT_74f34);
-  FUN_5ab68((LONG)&DAT_74e8a,(LONG)&DAT_74f34);
-  FUN_5ab68((LONG)&DAT_74e3a,(LONG)p3);
+  strcpy((LONG)&DAT_74eda,(LONG)&DAT_74f34);
+  strcpy((LONG)&DAT_74e8a,(LONG)&DAT_74f34);
+  strcpy((LONG)&DAT_74e3a,(LONG)p3);
   sVar1 = FUN_3854a(&DAT_74eda,p2);
   FUN_38b72(sVar1);
   if (DAT_72365 != '\0') {

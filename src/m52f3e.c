@@ -242,7 +242,7 @@ void FUN_533d8(WORD p1,LONG p2)
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
-  FUN_5ab68((LONG)auStack_53,p2);
+  strcpy((LONG)auStack_53,p2);
   DAT_73a0c = 0;
   FUN_56768(auStack_53,(LONG)LAB_5341a,1);
   FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,FUN_53392);
@@ -689,7 +689,7 @@ void FUN_5439a(void)
   DAT_755f0 = (UBYTE *)AllocMem(0x28,0x10003);
   DAT_755f0[8] = 5;
   DAT_755f0[9] = 0;
-  lVar1 = FUN_5a950((UBYTE *)0x0,0,0);
+  lVar1 = CreatePort((UBYTE *)0x0,0,0);
   *(LONG *)(DAT_755f0 + 0xe) = lVar1;
   OpenDevice("timer.device",0,(LONG)DAT_755f0,0);
   *(UWORD *)(DAT_755f0 + 0x1c) = 10;

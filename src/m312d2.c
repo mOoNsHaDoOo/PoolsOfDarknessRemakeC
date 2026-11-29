@@ -40,13 +40,13 @@ void FUN_312d2(WORD p1,WORD p2)
   if ((((BYTE)p1 == '\0') && (*(BYTE *)(CurrentPlayer + 0x71) == '\x12')) &&
      (*(BYTE *)(CurrentPlayer + 0x7c) != '\0')) {
     lVar1 = FUN_296cc((UWORD)*(UBYTE *)(CurrentPlayer + 0x7c));
-    FUN_5ab68((LONG)auStack_2d,lVar1);
+    strcpy((LONG)auStack_2d,lVar1);
     if (*(UBYTE *)(CurrentPlayer + 0x7c) < 10) {
       lVar1 = FUN_3d578((LONG)LAB_3148e,(LONG)auStack_2d);
-      FUN_5ab68((LONG)auStack_2d,lVar1);
+      strcpy((LONG)auStack_2d,lVar1);
     }
     if (*(BYTE *)(CurrentPlayer + 0x7c) == 'd') {
-      FUN_5ab68((LONG)auStack_2d,(LONG)LAB_31492);
+      strcpy((LONG)auStack_2d,(LONG)LAB_31492);
     }
     lVar1 = FUN_3d578((LONG)LAB_31495,(LONG)auStack_2d);
     FUN_2cb00(7,9,p3,0,lVar1);

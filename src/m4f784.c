@@ -36,12 +36,12 @@ void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
   WORD sVar1;
   
   if ((BYTE)p2 == '\0') {
-    FUN_5ab68((LONG)p1,(LONG)p4);
+    strcpy((LONG)p1,(LONG)p4);
   }
   else {
     *p1 = 0;
     if (p3 != 0) {
-      FUN_5ab68((LONG)p1,(LONG)LAB_4f83c);
+      strcpy((LONG)p1,(LONG)LAB_4f83c);
       p1[2] = (BYTE)p3 + p1[2] + -1;
     }
     if (DAT_73882 != '\0') {
@@ -50,7 +50,7 @@ void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
       }
       else if (' ' < (BYTE)p2) {
         FUN_5a8d6((LONG)p1,(LONG)LAB_4f846);
-        sVar1 = FUN_5ab76(p1);
+        sVar1 = strlen(p1);
         p1[(LONG)sVar1 + -1] = (BYTE)p2;
       }
     }

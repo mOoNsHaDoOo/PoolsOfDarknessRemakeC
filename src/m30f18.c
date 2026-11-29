@@ -29,11 +29,11 @@ void FUN_30f1c(void)
   p2_00 = 9;
   for (cVar2 = '\0'; cVar2 < '\x03'; cVar2 = cVar2 + '\x01') {
     if (*(WORD *)(CurrentPlayer + 0x4c + (LONG)(WORD)cVar2 * 2) != 0) {
-      FUN_5ab68((LONG)auStack_2d,(LONG)(&DAT_73252)[(WORD)cVar2]);
+      strcpy((LONG)auStack_2d,(LONG)(&DAT_73252)[(WORD)cVar2]);
       cVar3 = (BYTE)p2_00;
       FUN_2cb00(0x14,p2_00,10,0,(LONG)auStack_2d);
       p2 = FUN_296e6(*(WORD *)(CurrentPlayer + 0x4c + (LONG)(WORD)cVar2 * 2));
-      FUN_5ab68((LONG)auStack_2d,p2);
+      strcpy((LONG)auStack_2d,p2);
       p5 = auStack_2d;
       p4 = 0;
       p3 = 10;

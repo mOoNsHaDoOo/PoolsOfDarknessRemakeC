@@ -251,8 +251,8 @@ BYTE FUN_1e640(UBYTE *p1)
 L_1e64c:
   do {
     p2 = FUN_2d128((LONG)LAB_1e6b4,10,0,0xf);
-    FUN_5ab68((LONG)(p1 + 0x60),p2);
-    FUN_5ab68((LONG)local_14,(LONG)(p1 + 0x60));
+    strcpy((LONG)(p1 + 0x60),p2);
+    strcpy((LONG)local_14,(LONG)(p1 + 0x60));
     FUN_26e2a(local_14);
     if (local_14[0] == '\0') {
       cVar1 = FUN_2cad8();

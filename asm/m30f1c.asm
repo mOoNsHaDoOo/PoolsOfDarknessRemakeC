@@ -105,7 +105,7 @@ _LAB_31088:
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#5,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
@@ -154,7 +154,7 @@ _LAB_31088:
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#3,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
@@ -178,7 +178,7 @@ _LAB_31088:
 	lea	10(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	tst.b	399(a2)
 	lea	34(sp),sp
 	ble.w	_LAB_31206
@@ -194,7 +194,7 @@ _LAB_31088:
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 _LAB_31206:
 	tst.b	399(a2)
@@ -214,7 +214,7 @@ _LAB_31206:
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 _LAB_31240:
 	pea	_LAB_312cb(pc)

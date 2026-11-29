@@ -548,7 +548,7 @@ _FUN_26eea:
 	move.b	17(a5),d4
 	movea.l	22(a5),a3
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,d2
 	subq.w	#1,d2
 	move.b	0(a2,d2.w),d0
@@ -564,7 +564,7 @@ _FUN_26eea:
 	subi.w	#$30,d3
 	move.l	a2,-(sp)
 	pea	-158(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	-158(a5),a0
 	clr.b	0(a0,d2.w)
 	pea	-158(a5)
@@ -577,7 +577,7 @@ _FUN_26eea:
 	move.w	d0,-(sp)
 	pea	_LAB_27017(pc)
 	pea	-158(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	ext.l	d0
 	lea	-158(a5),a0

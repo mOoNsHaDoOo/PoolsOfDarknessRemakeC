@@ -24,16 +24,28 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1158 in C** (1107 generate, verificate dal test differenziale; 3 scritte a
+* **1167 in C o librerie SAS/C** (1107 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3); il build ibrido arriva all'intro e al
   titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 462 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 453 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
+
+### Runtime Lattice → librerie SAS/C
+
+`strcpy` e `strlen` vengono da `scs.lib` (libreria C di SAS/C con int a 16 bit,
+come il gioco); `CreatePort`, `DeletePort`, `CreateExtIO`, `DeleteExtIO`,
+`CreateStdIO`, `DeleteStdIO`, `NewList` da `amiga.lib`; i 48 stub delle
+librerie OS sono chiamate dirette con le pragma dell'NDK 1.3. Restano in
+assembler lo startup/exit di Lattice (strutture dati proprie), gli helper
+aritmetici a registri, `strcat`/`strncat`/`strncpy` (lo startup usa dei loro
+ingressi alternativi che ricadono nel corpo della funzione) e il driver audio
+scritto a mano. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
+scrivono -1 anche nel reply port prima di `FreeMem` (memoria subito liberata).
 
 ## Struttura
 

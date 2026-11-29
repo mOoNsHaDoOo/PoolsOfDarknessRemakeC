@@ -68,7 +68,7 @@ WORD FUN_3d10a(LONG p1)
 {
   WORD sVar1;
   
-  sVar1 = FUN_5ab76((UBYTE *)p1);
+  sVar1 = strlen((UBYTE *)p1);
   return sVar1;
 }
 
@@ -126,7 +126,7 @@ void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
     *(ULONG *)p2 = (ULONG)uVar5 + *(LONG *)p2;
     iVar6 = iVar6 + 1;
   }
-  sVar2 = FUN_5ab76(p1);
+  sVar2 = strlen(p1);
   *(WORD *)p3 = (sVar2 - iVar6) + -1;
   return;
 }
@@ -163,7 +163,7 @@ void FUN_3d1d2(UBYTE *p1,LONG p2,LONG p3)
     *(LONG *)p2 = lVar2 + *(LONG *)p2;
     iVar6 = iVar6 + 1;
   }
-  sVar3 = FUN_5ab76(p1);
+  sVar3 = strlen(p1);
   *(WORD *)p3 = (sVar3 - iVar6) + -1;
   return;
 }
@@ -178,9 +178,9 @@ void FUN_3d262(UBYTE *p1,LONG p2,WORD p3)
   WORD sVar1;
   UBYTE *p1_00;
   
-  p3_00 = FUN_5ab76(p1);
+  p3_00 = strlen(p1);
   p1_00 = (UBYTE *)(p2 + p3 + -1);
-  sVar1 = FUN_5ab76(p1_00);
+  sVar1 = strlen(p1_00);
   FUN_553a0(p1_00,p1_00 + p3_00,sVar1 + 1);
   FUN_553a0(p1,p1_00,p3_00);
   return;
@@ -195,7 +195,7 @@ void FUN_3d2ae(UBYTE *p1,WORD p2,WORD p3)
 {
   WORD sVar1;
   
-  sVar1 = FUN_5ab76(p1 + (LONG)p3 + (LONG)p2 + -1);
+  sVar1 = strlen(p1 + (LONG)p3 + (LONG)p2 + -1);
   FUN_553a0(p1 + (LONG)p3 + (LONG)p2 + -1,p1 + (LONG)p2 + -1,sVar1 + 1);
   return;
 }

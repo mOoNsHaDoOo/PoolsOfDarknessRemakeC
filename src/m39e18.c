@@ -111,7 +111,7 @@ void FUN_39fb4(void)
   CurrentPlayer[0x7c] = DAT_77af4;
   CurrentPlayer[0x81] = DAT_77af5;
   CurrentPlayer[0x191] = CurrentPlayer[0x81];
-  FUN_5ab68((LONG)(CurrentPlayer + 0x60),(LONG)&DAT_77af6);
+  strcpy((LONG)(CurrentPlayer + 0x60),(LONG)&DAT_77af6);
   FUN_29400(CurrentPlayer);
   DAT_74f92 = 1;
   return;

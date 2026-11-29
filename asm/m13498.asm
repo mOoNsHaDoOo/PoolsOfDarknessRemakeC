@@ -216,13 +216,13 @@ _LAB_135d2:
 	bne.w	_LAB_1366a
 	move.l	_DAT_737e2(a4),-(sp)
 	pea	-6(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_13678
 _LAB_1366a:
 	move.l	_DAT_737e6(a4),-(sp)
 	pea	-6(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 _LAB_13678:
 	move.l	_DAT_737de(a4),-(sp)
@@ -280,7 +280,7 @@ _LAB_1370c:
 _LAB_13712:
 	move.l	_DAT_737ee(a4),-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_13780
 _LAB_13722:
@@ -293,7 +293,7 @@ _LAB_13722:
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_13780
 _LAB_1374a:
@@ -307,7 +307,7 @@ _LAB_1374a:
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_13780
 _LAB_13776:

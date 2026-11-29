@@ -23,8 +23,8 @@
 	xref	_FUN_549a8
 	xref	_FUN_54a9a
 	xref	_FUN_5a44a
-	xref	_FUN_5a950
-	xref	_FUN_5a9e2
+	xref	_CreatePort
+	xref	_DeletePort
 	xref	_FUN_5ab10
 	xref	_AllocMem
 	xref	_CloseDevice
@@ -420,7 +420,7 @@ _FUN_54bae:
 	clr.b	9(a0)
 	clr.l	-(sp)
 	clr.l	-(sp)
-	jsr	_FUN_5a950
+	jsr	_CreatePort
 	movea.l	_DAT_755dc(a4),a0
 	move.l	d0,14(a0)
 	clr.l	-(sp)
@@ -469,7 +469,7 @@ _LAB_54c86:
 	jsr	_CloseDevice
 	movea.l	_DAT_755dc(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
+	jsr	_DeletePort
 	pea	($28).w
 	move.l	_DAT_755dc(a4),-(sp)
 	jsr	_FreeMem

@@ -110,7 +110,7 @@ void FUN_55c38(LONG p1,...)
   
   p1_01 = auStack_104;
   FUN_55c14((LONG)p1_01,(LONG)LAB_55c70,p1,&uStack00000008);
-  sVar1 = FUN_5ab76(auStack_104);
+  sVar1 = strlen(auStack_104);
   p2 = auStack_104;
   p1_00 = Output();
   Write(p1_00,(LONG)p2,CONCAT22(sVar1,(WORD)((ULONG)p1_01 >> 0x10)));
@@ -643,7 +643,7 @@ void FUN_56768(UBYTE *p1,LONG p2,WORD p3)
   WORD sVar1;
   BYTE *pcVar2;
   
-  sVar1 = FUN_5ab76(p1);
+  sVar1 = strlen(p1);
   for (pcVar2 = p1 + sVar1; ((p1 < pcVar2 && (*pcVar2 != '.')) && (*pcVar2 != '/'));
       pcVar2 = pcVar2 + -1) {
   }
@@ -652,7 +652,7 @@ void FUN_56768(UBYTE *p1,LONG p2,WORD p3)
   }
   if (((BYTE)p3 != '\0') || (*pcVar2 == '\0')) {
     *pcVar2 = '.';
-    FUN_5ab68((LONG)(pcVar2 + 1),p2);
+    strcpy((LONG)(pcVar2 + 1),p2);
   }
   return;
 }
@@ -667,14 +667,14 @@ void FUN_567bc(UBYTE *p1,LONG p2)
   WORD sVar1;
   BYTE *p2_00;
   
-  sVar1 = FUN_5ab76(p1);
+  sVar1 = strlen(p1);
   for (p2_00 = p1 + sVar1; ((p1 < p2_00 && (*p2_00 != '/')) && (*p2_00 != ':')); p2_00 = p2_00 + -1)
   {
   }
   if ((*p2_00 == '/') || (*p2_00 == ':')) {
     p2_00 = p2_00 + 1;
   }
-  FUN_5ab68(p2,(LONG)p2_00);
+  strcpy(p2,(LONG)p2_00);
   return;
 }
 
@@ -688,13 +688,13 @@ void FUN_56806(UBYTE *p1,LONG p2)
   WORD sVar1;
   BYTE *pcVar2;
   
-  sVar1 = FUN_5ab76(p1);
+  sVar1 = strlen(p1);
   for (pcVar2 = p1 + sVar1;
       (((p1 < pcVar2 && (*pcVar2 != '/')) && (*pcVar2 != ':')) && (*pcVar2 != '.'));
       pcVar2 = pcVar2 + -1) {
   }
   if (*pcVar2 == '.') {
-    FUN_5ab68(p2,(LONG)(pcVar2 + 1));
+    strcpy(p2,(LONG)(pcVar2 + 1));
   }
   else {
     *(UBYTE *)p2 = 0;
@@ -724,8 +724,8 @@ void FUN_56886(LONG p1,UBYTE *p2)
   WORD sVar1;
   BYTE *pcVar2;
   
-  FUN_5ab68((LONG)p2,p1);
-  sVar1 = FUN_5ab76(p2);
+  strcpy((LONG)p2,p1);
+  sVar1 = strlen(p2);
   for (pcVar2 = p2 + sVar1; ((p2 < pcVar2 && (*pcVar2 != '/')) && (*pcVar2 != ':'));
       pcVar2 = pcVar2 + -1) {
   }
@@ -748,7 +748,7 @@ void FUN_568da(UBYTE *p1,LONG p2)
   WORD sVar1;
   
   if (*p1 != '\0') {
-    sVar1 = FUN_5ab76(p1);
+    sVar1 = strlen(p1);
     if ((p1[(LONG)sVar1 + -1] != '/') && (p1[(LONG)sVar1 + -1] != ':')) {
       FUN_5a8d6((LONG)p1,(LONG)LAB_56924);
     }

@@ -384,7 +384,7 @@ _FUN_30548:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	-41(a5)
 	move.w	#1,-(sp)
 	clr.w	-(sp)
@@ -396,7 +396,7 @@ _FUN_30548:
 	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
 	move.l	_DAT_731be(a4),-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.b	_DAT_772b6(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)

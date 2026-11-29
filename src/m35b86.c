@@ -17,7 +17,7 @@ void FUN_35b86(LONG p1,LONG p2)
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_5ab68((LONG)auStack_2d,p1);
+  strcpy((LONG)auStack_2d,p1);
   DAT_74e24 = p2;
   FUN_4fa6e(0x53,auStack_2d,0,FUN_357de);
   return;
@@ -33,7 +33,7 @@ void FUN_35bb6(LONG p1,LONG p2)
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   DAT_74e24 = p2;
-  FUN_5ab68((LONG)auStack_53,DAT_74e2c);
+  strcpy((LONG)auStack_53,DAT_74e2c);
   FUN_568da(auStack_53,p1);
   FUN_4fa6e(0,auStack_53,0,FUN_35bf0);
   return;

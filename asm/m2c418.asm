@@ -283,7 +283,7 @@ _LAB_2cb56:
 	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
 	addq.w	#1,-12(a5)
 	pea	-55(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,-6(a5)
 	pea	-10(a5)
 	pea	-14(a5)
@@ -371,7 +371,7 @@ _LAB_2cc82:
 	move.w	-2(a5),-(sp)
 	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
 	pea	-55(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,-6(a5)
 	moveq	#0,d0
 	move.b	d3,d0

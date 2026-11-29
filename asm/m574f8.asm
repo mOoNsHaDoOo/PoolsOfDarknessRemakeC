@@ -794,7 +794,7 @@ _LAB_57d60:
 	pea	-4(a5)
 	pea	-2(a5)
 	move.l	12(a2),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	add.w	d0,d0
 	move.w	-8(a5),d1
@@ -939,7 +939,7 @@ _LAB_57f42:
 	pea	-8(a5)
 	pea	-6(a5)
 	move.l	12(a2),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	asl.w	#2,d0
 	addi.w	#$1f40,d0

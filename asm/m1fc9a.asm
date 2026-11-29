@@ -109,7 +109,7 @@ _LAB_1fcf8:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-445(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#1,-(sp)
 	pea	-445(a5)
 	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292

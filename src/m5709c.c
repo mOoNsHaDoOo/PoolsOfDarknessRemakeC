@@ -49,7 +49,7 @@ void FUN_571da(void)
   FreeMem(DAT_75718,0x36);
   FreeMem(DAT_75714,0x6c);
   FreeMem(DAT_75710,0x200);
-  FUN_5a9e2(*(UBYTE **)(DAT_77f86 + 0xe));
+  DeletePort(*(UBYTE **)(DAT_77f86 + 0xe));
   FreeMem(DAT_77f86,0x44);
   DAT_7570e = 0;
   return;

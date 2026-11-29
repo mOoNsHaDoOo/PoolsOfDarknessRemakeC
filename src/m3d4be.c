@@ -167,7 +167,7 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     FUN_381ee();
     FUN_2cb00(0,0x18,10,0,(LONG)LAB_3d9fc);
     FUN_3da24();
-    FUN_5ab68((LONG)&DAT_75b16,(LONG)p1);
+    strcpy((LONG)&DAT_75b16,(LONG)p1);
     DAT_75b40 = (BYTE)p2;
     FUN_3d0b6((UWORD)DAT_77a73,(LONG)auStack_6);
     FUN_2c166(0x32);

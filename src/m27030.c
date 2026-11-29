@@ -75,7 +75,7 @@ void FUN_27034(WORD p1)
 LONG FUN_2716e(WORD p1,LONG p2)
 
 {
-  FUN_5ab68((LONG)&DAT_749d0,p2);
+  strcpy((LONG)&DAT_749d0,p2);
   return 1;
 }
 

@@ -4,6 +4,7 @@
 
 #include "pod_types.h"
 #include "pod_lib13.h"
+#include "pod_libc.h"
 #include "pod_structs.h"
 #include "pod_manual.h"
 #include "pod_protos.h"

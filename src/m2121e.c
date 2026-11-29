@@ -81,7 +81,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,LONG p7,WORD p8,L
   UBYTE auStack_60 [115];   /* Ghidra: 51 */
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_5ab68((LONG)auStack_60,p2);
+  strcpy((LONG)auStack_60,p2);
   FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
   FUN_37f0a(0);
   FUN_39b60(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
@@ -251,7 +251,7 @@ void FUN_2186a(WORD p1,UBYTE *p2)
     else {
       p2_00 = FUN_3d578((LONG)LAB_21971,p2 + 0x60,2,0x197c,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)),
                         " points of Damage.");
-      FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),p2_00);
+      strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),p2_00);
     }
     bVar1 = 0x16 < DAT_76ad4;
     if (bVar1) {

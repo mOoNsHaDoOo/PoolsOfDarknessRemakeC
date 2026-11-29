@@ -140,7 +140,7 @@ _LAB_50e44:
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	_DAT_77df0(a4),a0
 	move.b	_DAT_752bb(a4),0(a0,d2.w)
 	move.w	_DAT_752ba(a4),-(sp)

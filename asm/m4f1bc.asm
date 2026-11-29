@@ -24,7 +24,7 @@ _FUN_4f1bc:
 	link.w	a5,#$ffb0
 	move.l	10(a5),-(sp)
 	pea	-79(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#1,-(sp)
 	pea	_LAB_4f202(pc)
 	pea	-79(a5)

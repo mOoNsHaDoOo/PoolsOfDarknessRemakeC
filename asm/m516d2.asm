@@ -138,7 +138,7 @@ _LAB_51788:
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	20(sp),sp
 	addq.w	#1,d2
 _LAB_51816:

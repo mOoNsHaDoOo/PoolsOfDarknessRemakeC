@@ -238,8 +238,8 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
     iVar1 = 0x1f44;
   }
   else {
-    FUN_5ab68((LONG)auStack_2d,(LONG)p3);
-    iVar1 = FUN_5ab76(auStack_2d);
+    strcpy((LONG)auStack_2d,(LONG)p3);
+    iVar1 = strlen(auStack_2d);
     if ((p3[(LONG)iVar1 + -1] == ' ') || (p3[(LONG)iVar1 + -1] == '@')) {
       if (p3[(LONG)iVar1 + -2] == ':') {
         iVar1 = iVar1 + -1;
@@ -326,7 +326,7 @@ void FUN_38b80(UBYTE *p1)
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   sVar2 = FUN_3d10a((LONG)p1);
-  FUN_5ab68((LONG)&DAT_74f34,(LONG)LAB_38ce6);
+  strcpy((LONG)&DAT_74f34,(LONG)LAB_38ce6);
   uVar6 = 0;
   cVar7 = '\0';
   bVar4 = 0;
@@ -353,9 +353,9 @@ void FUN_38b80(UBYTE *p1)
            (((BYTE)p1[(WORD)(UWORD)bVar5] < '0' || ('9' < (BYTE)p1[(WORD)(UWORD)bVar5])))) break;
       } while (bVar5 < (UBYTE)sVar2);
       lVar1 = FUN_3d0d0((LONG)p1,bVar4 + 1,(UWORD)bVar5 - (UWORD)bVar4);
-      FUN_5ab68((LONG)auStack_55,lVar1);
+      strcpy((LONG)auStack_55,lVar1);
       lVar1 = FUN_3d578((LONG)LAB_38ce7,&DAT_74f34,auStack_55);
-      FUN_5ab68((LONG)&DAT_74f34,lVar1);
+      strcpy((LONG)&DAT_74f34,lVar1);
       uVar6 = (ULONG)(UBYTE)((BYTE)uVar6 + 1);
       bVar4 = bVar5;
     }

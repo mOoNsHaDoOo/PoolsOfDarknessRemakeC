@@ -28,7 +28,7 @@ _FUN_3f49a:
 	addq.w	#6,sp
 	move.l	d0,-(sp)
 	pea	-12(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#$a,-(sp)
 	pea	-12(a5)
 	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a
@@ -48,7 +48,7 @@ _FUN_3f49a:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-12(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#$a,-(sp)
 	pea	-12(a5)
 	jsr	_ALV_703a8(a4)                     ; far call -> _FUN_2d78a

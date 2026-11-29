@@ -79,11 +79,11 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
       return '\0';
     }
     if ((BYTE)p1 == '\0') {
-      FUN_5ab68((LONG)&uStack_53,p2);
+      strcpy((LONG)&uStack_53,p2);
     }
     else {
       FUN_4f7b0(&uStack_53,(WORD)(BYTE)p1,(&DAT_7388a)[iVar4],&LAB_4fce4);
-      sVar2 = FUN_5ab76(&uStack_53);
+      sVar2 = strlen(&uStack_53);
       auStack_52[(LONG)sVar2 + -5] = 0;
     }
     sVar2 = FUN_56bd4(&uStack_53);
@@ -137,7 +137,7 @@ void FUN_4fd9c(WORD p1,LONG p2,WORD p3)
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
-  FUN_5ab68((LONG)auStack_53,p2);
+  strcpy((LONG)auStack_53,p2);
   FUN_56768(auStack_53,(LONG)LAB_4fdd8,1);
   FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
   return;

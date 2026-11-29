@@ -12,10 +12,10 @@
 	xref	_FUN_54ff0
 	xref	_FUN_59efc
 	xref	_FUN_59f68
-	xref	_FUN_5a950
-	xref	_FUN_5a9e2
-	xref	_FUN_5aa28
-	xref	_FUN_5aa38
+	xref	_CreatePort
+	xref	_DeletePort
+	xref	_CreateStdIO
+	xref	_DeleteStdIO
 	xref	_DoIO
 	xref	_GetMsg
 	xref	_OpenDevice
@@ -90,7 +90,7 @@ _FUN_54ea6:
 	clr.b	_DAT_755be(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
-	jsr	_FUN_5a950
+	jsr	_CreatePort
 	movea.l	d0,a2
 	tst.l	d0
 	addq.w	#8,sp
@@ -102,12 +102,12 @@ _LAB_54ed6:
 	rts
 _LAB_54ede:
 	move.l	a2,-(sp)
-	jsr	_FUN_5aa28
+	jsr	_CreateStdIO
 	move.l	d0,_DAT_755d6(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_54efc
 	move.l	a2,-(sp)
-	jsr	_FUN_5a9e2
+	jsr	_DeletePort
 	moveq	#0,d0
 	addq.w	#4,sp
 	bra.w	_LAB_54ed6
@@ -122,9 +122,9 @@ _LAB_54efc:
 	beq.w	_LAB_54f36
 	movea.l	_DAT_755d6(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
+	jsr	_DeletePort
 	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5aa38
+	jsr	_DeleteStdIO
 	moveq	#0,d0
 	addq.w	#8,sp
 	bra.w	_LAB_54ed6

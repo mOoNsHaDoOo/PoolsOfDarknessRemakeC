@@ -1109,6 +1109,15 @@
 0x59d8a FUN_59d8a
 0x59da0 FUN_59da0
 0x59ebe FUN_59ebe
+0x5a950 CreatePort
+0x5a9e2 DeletePort
+0x5aa28 CreateStdIO
+0x5aa38 DeleteStdIO
+0x5aa44 CreateExtIO
+0x5aa88 DeleteExtIO
+0x5ab68 strcpy
+0x5ab76 strlen
+0x5ad44 NewList
 0x5ad56 Close
 0x5ad68 CreateDir
 0x5ad7a DeleteFile

@@ -916,10 +916,10 @@ void FUN_4a29c(void)
     }
     FUN_233ac(CurrentPlayer,0);
     DAT_75b10 = 0;
-    FUN_5ab68((LONG)auStack_31,(LONG)LAB_4a36a);
+    strcpy((LONG)auStack_31,(LONG)LAB_4a36a);
   }
   else {
-    FUN_5ab68((LONG)auStack_31,(LONG)LAB_4a35a);
+    strcpy((LONG)auStack_31,(LONG)LAB_4a35a);
   }
   FUN_29bce(CurrentPlayer,auStack_31,0,1);
   return;

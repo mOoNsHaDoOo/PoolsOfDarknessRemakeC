@@ -26,10 +26,10 @@ BYTE FUN_103be(WORD p1)
   
   local_2d[0] = '\0';
   if (((BYTE)p1 == '\x01') && (*(BYTE *)(DAT_757ac + 2) != '\0')) {
-    FUN_5ab68((LONG)local_2d,(LONG)LAB_10484);
+    strcpy((LONG)local_2d,(LONG)LAB_10484);
   }
   else if ((CurrentPlayer[0x5e] == '\x01') || (CurrentPlayer[0x184] == '\0')) {
-    FUN_5ab68((LONG)local_2d,(LONG)LAB_104a4);
+    strcpy((LONG)local_2d,(LONG)LAB_104a4);
     uVar1 = p1 & 0xff;
     if (uVar1 == 1) {
       FUN_5a8d6((LONG)local_2d,(LONG)LAB_104bb);

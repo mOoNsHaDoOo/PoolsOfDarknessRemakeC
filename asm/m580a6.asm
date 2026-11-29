@@ -108,7 +108,7 @@ _LAB_582aa:
 	tst.l	12(a2)
 	beq.w	_LAB_582be
 	move.l	12(a2),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,d2
 	addq.w	#4,sp
 	bra.w	_LAB_582c0

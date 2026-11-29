@@ -15,8 +15,8 @@
 	xdef	_FUN_5a45c
 	xref	_FUN_5a4ce
 	xref	_FUN_5a4d6
-	xref	_FUN_5a9e2
-	xref	_FUN_5aa38
+	xref	_DeletePort
+	xref	_DeleteStdIO
 	xref	_CloseDevice
 	xref	_DoIO
 	xref	_FreeMem
@@ -48,16 +48,16 @@ _FUN_5a2de:
 	jsr	_CloseDevice
 	movea.l	_DAT_7574a(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
+	jsr	_DeletePort
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_5aa38
+	jsr	_DeleteStdIO
 	move.l	_DAT_75746(a4),-(sp)
 	jsr	_CloseDevice
 	movea.l	_DAT_75746(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
+	jsr	_DeletePort
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_5aa38
+	jsr	_DeleteStdIO
 	pea	($100).w
 	move.l	_DAT_7573e(a4),-(sp)
 	jsr	_FreeMem

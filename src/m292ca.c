@@ -563,10 +563,10 @@ void FUN_2a7be(UBYTE *p1)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   if (p1[0x191] == p1[0x81]) {
-    FUN_5ab68((LONG)auStack_2d,(LONG)LAB_2a830);
+    strcpy((LONG)auStack_2d,(LONG)LAB_2a830);
   }
   else {
-    FUN_5ab68((LONG)auStack_2d,(LONG)LAB_2a840);
+    strcpy((LONG)auStack_2d,(LONG)LAB_2a840);
   }
   FUN_29bce(p1,auStack_2d,10,1);
   if (DAT_75b12 != '\x05') {

@@ -19,7 +19,7 @@
 	xref	_FUN_574ba
 	xref	_FUN_574f8
 	xref	_FUN_5a93e
-	xref	_FUN_5a950
+	xref	_CreatePort
 	xref	_ALV_7087c
 	xref	_ALV_70a20
 	xref	_ALV_70c0c
@@ -50,7 +50,7 @@ _FUN_5709c:
 	move.l	d0,_DAT_77f86(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
-	jsr	_FUN_5a950
+	jsr	_CreatePort
 	movea.l	_DAT_77f86(a4),a0
 	move.l	d0,14(a0)
 	jsr	_FUN_5703e

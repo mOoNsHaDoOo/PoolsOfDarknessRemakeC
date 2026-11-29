@@ -173,7 +173,7 @@ BYTE FUN_45944(WORD p1)
       FUN_3d302((UBYTE *)&local_8,0x2e,DAT_757c2);
       *(LONG *)(local_8 + 0x2a) = DAT_77b7c;
       DAT_77b7c = local_8;
-      FUN_5ab68(local_8,(LONG)(DAT_72fe6 +
+      strcpy(local_8,(LONG)(DAT_72fe6 +
                               (LONG)(WORD)(UWORD)(UBYTE)(&DAT_72727)[(ULONG)(UBYTE)DAT_77b80 * 0x10] *
                               0x29));
       *(UBYTE *)(DAT_77b7c + 0x29) = 1;
@@ -188,7 +188,7 @@ BYTE FUN_45944(WORD p1)
           *(ULONG *)(local_8 + 0x2a) = *(ULONG *)(p1_01 + 0x2a);
           *(LONG *)(p1_01 + 0x2a) = local_8;
           p1_01 = *(LONG *)(p1_01 + 0x2a);
-          FUN_5ab68(p1_01,(LONG)(DAT_72fe6 + (LONG)(WORD)(UWORD)bVar5 * 0x29));
+          strcpy(p1_01,(LONG)(DAT_72fe6 + (LONG)(WORD)(UWORD)bVar5 * 0x29));
           *(UBYTE *)(p1_01 + 0x29) = 1;
         }
         uVar3 = (ULONG)((WORD)uVar3 + 1);

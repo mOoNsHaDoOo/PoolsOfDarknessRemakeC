@@ -410,7 +410,7 @@ _LAB_3e34c:
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-92(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	movea.l	_DAT_757ac(a4),a0
 	tst.b	31(a0)
 	lea	20(sp),sp

@@ -36,27 +36,27 @@ _LAB_3be1a:
 	moveq	#1,d3
 	pea	_LAB_3be76(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c
 _LAB_3be2a:
 	pea	_LAB_3be7c(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	moveq	#0,d3
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c
 _LAB_3be3a:
 	pea	_LAB_3be86(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	moveq	#0,d3
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c
 _LAB_3be4a:
 	pea	_LAB_3be90(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	moveq	#2,d3
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c

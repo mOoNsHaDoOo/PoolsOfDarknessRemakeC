@@ -24,7 +24,7 @@ void FUN_10eb0(WORD p1,LONG p2,UBYTE *p3)
   FUN_3d302((UBYTE *)(*(LONG *)p3 + 0x2a),0x2e,DAT_757c2);
   *(ULONG *)p3 = *(ULONG *)(*(LONG *)p3 + 0x2a);
   *(ULONG *)(*(LONG *)p3 + 0x2a) = 0;
-  FUN_5ab68(*(LONG *)p3,p2);
+  strcpy(*(LONG *)p3,p2);
   *(UBYTE *)(*(LONG *)p3 + 0x29) = (UBYTE)p1;
   return;
 }
@@ -51,7 +51,7 @@ void FUN_10ef6(void)
   (*(UBYTE * *)((UBYTE *)frame_ + 48))[0x29] = 1;
   *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 48)) + 0x2a) = 0;
   puVar5 = PartyList;
-  FUN_5ab68((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 48)),(LONG)(PartyList + 0x18));
+  strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 48)),(LONG)(PartyList + 0x18));
   for (; puVar5 != (ULONG *)0x0; puVar5 = (ULONG *)*puVar5) {
     cVar3 = '\0';
     if (puVar5 != PartyList) {
@@ -81,7 +81,7 @@ void FUN_10ef6(void)
             ((bVar1 == 0x5d || (bVar1 == 0x62)))) ||
            ((bVar1 == 0x73 || (((bVar1 == 0x77 || (bVar1 == 0x79)) || (bVar1 == 0x7a)))))) ||
           ((bVar1 == 0x7b || (bVar1 == 0x7e)))))) {
-        FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&DAT_71fa8)[*pbVar4]);
+        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&DAT_71fa8)[*pbVar4]);
       }
       else {
         bVar2 = false;

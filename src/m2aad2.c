@@ -106,10 +106,10 @@ void FUN_2ad2e(void)
     lVar3 = FUN_3d578((LONG)LAB_2aec3,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)),
                       (WORD)((ULONG)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3) >> 0x10),
                       (WORD)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3),&LAB_2aeca);
-    FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
+    strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc);
     lVar3 = FUN_3d578((LONG)LAB_2aece,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
-    FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
+    strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     FUN_2d546(0x11,0xf,0x26,0xf);
     if (DAT_75b12 == '\x02') {
       lVar3 = FUN_3d578((LONG)LAB_2aed6,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");

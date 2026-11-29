@@ -24,7 +24,7 @@ void FUN_36cc8(LONG p1)
   
   DAT_77ae8 = *(UBYTE *)(DAT_757ac + 0x3a);
   DAT_779e0 = 0x5a;
-  FUN_5ab68((LONG)auStack_53,DAT_74e2c);
+  strcpy((LONG)auStack_53,DAT_74e2c);
   FUN_568da(auStack_53,p1);
   FUN_4fa6e(0,auStack_53,0,FUN_36b78);
   for (; CurrentPlayer != (ULONG *)0x0; CurrentPlayer = (ULONG *)*CurrentPlayer) {

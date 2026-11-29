@@ -85,7 +85,7 @@ _LAB_385e4:
 	ext.l	d0
 	asl.l	#2,d0
 	move.l	0(a2,d0.l),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,d5
 	tst.b	_DAT_72364(a4)
 	addq.w	#4,sp

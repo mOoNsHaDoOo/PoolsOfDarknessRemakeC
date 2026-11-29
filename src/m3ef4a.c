@@ -46,7 +46,7 @@ BYTE FUN_3ef4a(void)
   DAT_77b24 = '\0';
   do {
     DAT_77b24 = DAT_77b24 + '\x01';
-    FUN_5ab68((LONG)&DAT_77b25,(LONG)LAB_3f16e);
+    strcpy((LONG)&DAT_77b25,(LONG)LAB_3f16e);
     DAT_77925 = 1;
     sVar2 = FUN_3d4e0(0x15);
     DAT_77b4e = (UBYTE)sVar2;
@@ -74,7 +74,7 @@ BYTE FUN_3ef4a(void)
     FUN_3eece((LONG)auStack_2d,(&DAT_7236a)[(LONG)(WORD)(UWORD)DAT_77b4e * 5]);
     FUN_2cb00(4,8,7,0,(LONG)auStack_2d);
     lVar1 = FUN_2d128((LONG)LAB_3f1be,9,0,0x14);
-    FUN_5ab68((LONG)&DAT_77b50,lVar1);
+    strcpy((LONG)&DAT_77b50,lVar1);
     DAT_77926 = 1;
   } while ((DAT_77b24 != '\x03') && (sVar2 = FUN_56a0e(&DAT_77b25,&DAT_77b25), sVar2 == 0))
   ;

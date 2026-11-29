@@ -27,10 +27,10 @@ void FUN_2f522(void)
   DAT_77a02 = 0;
   FUN_20208(1);
   FUN_2d546(1,0x11,0x26,0x16);
-  FUN_5ab68((LONG)auStack_55,(LONG)&DAT_76f96);
+  strcpy((LONG)auStack_55,(LONG)&DAT_76f96);
   sVar2 = FUN_56a0e(auStack_55,"who will attempt to disarm the trap?");
   if (sVar2 != 0) {
-    FUN_5ab68((LONG)auStack_55,(LONG)LAB_2f5cd);
+    strcpy((LONG)auStack_55,(LONG)LAB_2f5cd);
   }
   FUN_2af22((LONG)auStack_55,0,0,(UBYTE *)&CurrentPlayer);
   DAT_7695a = uVar1;

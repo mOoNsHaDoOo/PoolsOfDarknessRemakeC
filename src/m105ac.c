@@ -52,13 +52,13 @@ BYTE FUN_105ac(void)
     for (cVar3 = '\0'; cVar3 < '\x03'; cVar3 = cVar3 + '\x01') {
       if (local_4e[(WORD)cVar3] != '\0') {
         if (cVar3 == '\0') {
-          FUN_5ab68((LONG)auStack_2d,(LONG)LAB_1077a);
+          strcpy((LONG)auStack_2d,(LONG)LAB_1077a);
         }
         else if (cVar3 == '\x01') {
-          FUN_5ab68((LONG)auStack_2d,(LONG)LAB_10787);
+          strcpy((LONG)auStack_2d,(LONG)LAB_10787);
         }
         else if (cVar3 == '\x02') {
-          FUN_5ab68((LONG)auStack_2d,(LONG)LAB_10794);
+          strcpy((LONG)auStack_2d,(LONG)LAB_10794);
         }
         FUN_2cb00(1,uVar4 + 0x11,10,0,(LONG)auStack_2d);
         uVar6 = 0xd;

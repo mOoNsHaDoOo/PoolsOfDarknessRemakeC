@@ -145,7 +145,7 @@ void FUN_2dd8c(void)
 {
   UBYTE auStack_19 [85];   /* Ghidra: 21 */
   
-  FUN_5ab68((LONG)auStack_19,(LONG)LAB_2ddb6);
+  strcpy((LONG)auStack_19,(LONG)LAB_2ddb6);
   FUN_4fa6e(0x31,auStack_19,0,FUN_2dd50);
   return;
 }

@@ -53,3 +53,14 @@
 0x5b0e4 ScreenToFront
 0x5b0f6 SetPointer
 0x5b114 ShowTitle
+# Lattice runtime replaced by the SAS/C libraries (scs.lib: short-int C
+# library; amiga.lib: exec support functions), see include/pod_libc.h
+0x5ab68 strcpy
+0x5ab76 strlen
+0x5a950 CreatePort
+0x5a9e2 DeletePort
+0x5aa28 CreateStdIO
+0x5aa38 DeleteStdIO
+0x5aa44 CreateExtIO
+0x5aa88 DeleteExtIO
+0x5ad44 NewList

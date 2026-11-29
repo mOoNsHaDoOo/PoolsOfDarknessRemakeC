@@ -60,8 +60,8 @@ void FUN_54e34(void)
     *(UBYTE **)(DAT_755d6 + 0x28) = &local_5;
     DoIO(DAT_755d6);
     CloseDevice(DAT_755d6);
-    FUN_5a9e2(*(UBYTE **)(DAT_755d6 + 0xe));
-    FUN_5aa38((LONG)DAT_755d6);
+    DeletePort(*(UBYTE **)(DAT_755d6 + 0xe));
+    DeleteStdIO((LONG)DAT_755d6);
     DAT_73e12 = '\0';
   }
   return;

@@ -96,7 +96,7 @@ _LAB_2c1b0:
 	movea.l	(a3),a0
 	move.w	d0,2(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,d3
 	subq.w	#1,d3
 	move.b	0(a2,d3.w),d0
@@ -114,7 +114,7 @@ _LAB_2c1b0:
 	subi.w	#$30,d4
 	move.l	a2,-(sp)
 	pea	-89(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	-89(a5),a0
 	clr.b	0(a0,d3.w)
 	pea	-89(a5)
@@ -123,7 +123,7 @@ _LAB_2c1b0:
 	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
 	move.l	a2,-(sp)
 	pea	-89(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.b	-85(a5)
 	moveq	#0,d0
 	move.b	d5,d0

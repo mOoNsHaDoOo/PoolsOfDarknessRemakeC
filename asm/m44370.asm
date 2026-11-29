@@ -66,7 +66,7 @@ _LAB_443b0:
 	moveq	#9,d4
 	pea	_LAB_445ce(pc)
 	pea	-23(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	cmpi.b	#$53,(a3)
 	addq.w	#8,sp
 	bne.w	_LAB_443e2
@@ -84,7 +84,7 @@ _LAB_443e4:
 	moveq	#7,d4
 	pea	_LAB_445d3(pc)
 	pea	-23(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_4442c
 _LAB_443fe:
@@ -93,7 +93,7 @@ _LAB_443fe:
 	moveq	#6,d4
 	pea	_LAB_445d8(pc)
 	pea	-23(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_4442c
 _LAB_44418:

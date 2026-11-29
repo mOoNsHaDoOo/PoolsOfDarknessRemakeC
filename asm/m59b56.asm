@@ -25,10 +25,10 @@
 	xref	_FUN_59da0
 	xref	_FUN_59ebe
 	xref	_FUN_5a336
-	xref	_FUN_5a950
-	xref	_FUN_5a9e2
-	xref	_FUN_5aa28
-	xref	_FUN_5aa38
+	xref	_CreatePort
+	xref	_DeletePort
+	xref	_CreateStdIO
+	xref	_DeleteStdIO
 	xref	_AllocMem
 	xref	_CloseDevice
 	xref	_DoIO
@@ -80,9 +80,9 @@ _FUN_59b62:
 	jsr	_CloseDevice
 	movea.l	_DAT_75764(a4),a0
 	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
+	jsr	_DeletePort
 	move.l	_DAT_75764(a4),-(sp)
-	jsr	_FUN_5aa38
+	jsr	_DeleteStdIO
 	pea	($4c).w
 	move.l	_DAT_75776(a4),-(sp)
 	jsr	_FreeMem
@@ -470,10 +470,10 @@ _FUN_5a114:
 	movem.l	d2/a2-a3,-(sp)
 	clr.l	-(sp)
 	clr.l	-(sp)
-	jsr	_FUN_5a950
+	jsr	_CreatePort
 	movea.l	d0,a2
 	move.l	a2,-(sp)
-	jsr	_FUN_5aa28
+	jsr	_CreateStdIO
 	move.l	d0,_DAT_7574a(a4)
 	movea.l	_DAT_7574a(a4),a0
 	move.l	_DAT_77f3e(a4),40(a0)
@@ -534,10 +534,10 @@ _LAB_5a1c4:
 	jsr	_FUN_59ebe
 	clr.l	-(sp)
 	clr.l	-(sp)
-	jsr	_FUN_5a950
+	jsr	_CreatePort
 	movea.l	d0,a2
 	move.l	a2,-(sp)
-	jsr	_FUN_5aa28
+	jsr	_CreateStdIO
 	move.l	d0,_DAT_75746(a4)
 	movea.l	_DAT_75746(a4),a0
 	move.l	_DAT_77f36(a4),40(a0)

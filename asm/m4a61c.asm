@@ -131,7 +131,7 @@ _LAB_4a788:
 	lea	_DAT_7250a(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	move.l	-26(a5),-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	movea.l	-26(a5),a0
 	clr.b	41(a0)
 	movea.l	-26(a5),a0
@@ -168,7 +168,7 @@ _LAB_4a7e4:
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-46(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	-46(a5)
 	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
 	move.b	d0,d6

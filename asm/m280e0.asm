@@ -113,7 +113,7 @@ _LAB_281b8:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 _LAB_281e6:
 	movea.l	-12(a5),a0
@@ -168,7 +168,7 @@ _LAB_28246:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	moveq	#0,d2
 	tst.l	_PartyList(a4)
 	lea	36(sp),sp

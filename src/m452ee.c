@@ -47,7 +47,7 @@ void FUN_452ee(WORD p1)
   }
   *(ULONG *)(local_8 + 0x2a) = 0;
   if (cVar2 != (&DAT_72727)[(LONG)(WORD)(p1 & 0x7f) * 0x10]) {
-    FUN_5ab68(local_8,(LONG)(DAT_72fe6 +
+    strcpy(local_8,(LONG)(DAT_72fe6 +
                             (LONG)(WORD)(UWORD)(UBYTE)(&DAT_72727)[(LONG)(WORD)(p1 & 0x7f) * 0x10] *
                             0x29));
     *(UBYTE *)(local_8 + 0x29) = 1;
@@ -56,14 +56,14 @@ void FUN_452ee(WORD p1)
     *(ULONG *)(local_8 + 0x2a) = 0;
   }
   if ((p1 & 0x80U) == 0) {
-    FUN_5ab68(local_8,(LONG)LAB_45489);
+    strcpy(local_8,(LONG)LAB_45489);
   }
   else {
-    FUN_5ab68(local_8,(LONG)LAB_45486);
+    strcpy(local_8,(LONG)LAB_45486);
   }
   p2 = FUN_3d578((LONG)LAB_4548b,(LONG)local_8,
                  *(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
-  FUN_5ab68(local_8,p2);
+  strcpy(local_8,p2);
   *(UBYTE *)(local_8 + 0x29) = 0;
   (&DAT_77b80)[uVar1] = (UBYTE)p1 & 0x7f;
   return;

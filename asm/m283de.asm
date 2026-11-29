@@ -62,7 +62,7 @@ _LAB_28426:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 _LAB_28454:
 	movea.l	-12(a5),a0
@@ -111,7 +111,7 @@ _LAB_284ca:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-53(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.w	-(sp)
 	pea	-53(a5)
 	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292

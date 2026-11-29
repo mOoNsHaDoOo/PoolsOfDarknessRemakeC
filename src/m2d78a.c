@@ -97,7 +97,7 @@ void FUN_2d78a(UBYTE *p1,WORD p2)
     sVar1 = FUN_3d10a((LONG)p1);
     if ((WORD)(p2 & 0xffU) <= sVar1) break;
     p2_00 = FUN_3d578((LONG)LAB_2d7c4,p1);
-    FUN_5ab68((LONG)p1,p2_00);
+    strcpy((LONG)p1,p2_00);
   }
   return;
 }

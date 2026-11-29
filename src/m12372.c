@@ -110,7 +110,7 @@ void FUN_12566(UBYTE *p1)
   DAT_75b12 = 2;
   DAT_75b14 = 0;
   FUN_553be(&RestTimeField,0xe,0);
-  FUN_5ab68((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
+  strcpy((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
   DAT_75b41 = DAT_75b40;
   FUN_2ac02();
   FUN_2d546(1,0x11,0x26,0x16);

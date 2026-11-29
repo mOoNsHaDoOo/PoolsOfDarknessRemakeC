@@ -78,7 +78,7 @@ _FUN_4e6aa:
 	tst.b	(a2)
 	beq.w	_LAB_4e6d2
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	cmpi.b	#1,1(a2,d0.w)
 	addq.w	#4,sp
 	bne.w	_LAB_4e6d2
@@ -191,7 +191,7 @@ _LAB_4e7f6:
 	tst.l	8(a5)
 	beq.w	_LAB_4e824
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	muls.w	d4,d0
 	add.w	d0,d3
 	addq.w	#4,sp
@@ -278,7 +278,7 @@ _LAB_4e8f6:
 	tst.b	d5
 	beq.w	_LAB_4e906
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,d2
 	moveq	#0,d5
 	addq.w	#4,sp
@@ -297,7 +297,7 @@ _LAB_4e920:
 	tst.b	d5
 	beq.w	_LAB_4e968
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	addq.w	#1,d0
 	move.w	d0,-(sp)
@@ -359,7 +359,7 @@ _LAB_4e9c2:
 	tst.b	d5
 	beq.w	_LAB_4ea08
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	addq.w	#1,d0
 	move.w	d0,-(sp)
@@ -525,7 +525,7 @@ _FUN_4ec0c:
 	lea	_DAT_73874(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	pea	-84(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	addq.w	#4,sp
 	add.w	d0,d0
 	move.w	#$1f90,d1

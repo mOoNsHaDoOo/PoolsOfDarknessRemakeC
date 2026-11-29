@@ -78,8 +78,8 @@
 	xref	_FUN_5a91a
 	xref	_FUN_5aac2
 	xref	_FUN_5aaea
-	xref	_FUN_5ab68
-	xref	_FUN_5ab76
+	xref	_strcpy
+	xref	_strlen
 	xref	_FUN_5ab88
 	xref	_Info
 	xref	_Lock
@@ -168,9 +168,9 @@ _ALV_70bdc:
 _ALV_70be2:
 	jmp	_FUN_5aaea
 _ALV_70be8:
-	jmp	_FUN_5ab68
+	jmp	_strcpy
 _ALV_70bee:
-	jmp	_FUN_5ab76
+	jmp	_strlen
 _ALV_70bf4:
 	jmp	_FUN_5ab88
 _ALV_70bfa:

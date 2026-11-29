@@ -95,7 +95,7 @@ _LAB_3bf1a:
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	movea.l	-4(a5),a0
 	clr.b	41(a0)
 	lea	20(sp),sp
@@ -151,7 +151,7 @@ _LAB_3bfe0:
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	pea	-64(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_3c042
 _LAB_3c01e:
@@ -163,7 +163,7 @@ _LAB_3c01e:
 	lea	16(sp),sp
 	move.l	d0,-(sp)
 	pea	-64(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 _LAB_3c042:
 	move.w	#$a,-(sp)

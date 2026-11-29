@@ -272,7 +272,7 @@ void FUN_20e64(WORD p1,UBYTE *p2)
     *(UBYTE *)(DAT_757ac + (ULONG)(p1 + (uVar1 & 0xff))) = 0;
   }
   else if ((cVar2 == '\x01') && (p1 == 0x401)) {
-    FUN_5ab68(CurrentPlayer + 0x60,(LONG)p2);
+    strcpy(CurrentPlayer + 0x60,(LONG)p2);
   }
   return;
 }
@@ -296,13 +296,13 @@ void FUN_2101c(WORD p1,WORD p2)
       lVar1 = FUN_3d578((LONG)LAB_21156,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >> 0x10
                                      ),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
                         (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)));
-      FUN_5ab68((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
+      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }
   }
   else if (cVar2 == '\x01') {
     if (p2 == 0x401) {
-      FUN_5ab68((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),CurrentPlayer + 0x60);
+      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),CurrentPlayer + 0x60);
     }
   }
   else if (cVar2 == '\x02') {
@@ -310,7 +310,7 @@ void FUN_2101c(WORD p1,WORD p2)
       lVar1 = FUN_3d578((LONG)LAB_2115b,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >> 0x10
                                      ),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
                         (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)));
-      FUN_5ab68((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
+      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }
   }

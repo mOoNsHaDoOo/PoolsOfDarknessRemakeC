@@ -33,11 +33,11 @@ void FUN_28fd4(UBYTE *p1,WORD p2,WORD p3)
   bVar1 = p1[0x187];
   p1_00 = FUN_5601a((UBYTE)p1[0x187] - 0x3c);
   lVar2 = FUN_296cc(p1_00);
-  FUN_5ab68((LONG)auStack_55,lVar2);
+  strcpy((LONG)auStack_55,lVar2);
   FUN_5a8d6((LONG)auStack_55,(LONG)LAB_29068);
   if (0 < (WORD)(bVar1 - 0x3c)) {
     lVar2 = FUN_3d578((LONG)LAB_2906a,(LONG)auStack_55);
-    FUN_5ab68((LONG)auStack_55,lVar2);
+    strcpy((LONG)auStack_55,lVar2);
   }
   uVar3 = CONCAT22(p2,p3) & 0xff00ff;
   FUN_2cb00((WORD)(uVar3 >> 0x10),(WORD)uVar3,10,0,(LONG)auStack_55);
@@ -67,7 +67,7 @@ void FUN_2906e(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
     p3_00 = 0xf;
   }
   lVar1 = FUN_296cc((UWORD)(UBYTE)p1[0x191]);
-  FUN_5ab68((LONG)auStack_2d,lVar1);
+  strcpy((LONG)auStack_2d,lVar1);
   uVar3 = CONCAT22(p2,p3) & 0xff00ff;
   FUN_2cb00((WORD)(uVar3 >> 0x10),(WORD)uVar3,p3_00,0,(LONG)auStack_2d);
   if ((BYTE)p5 != '\0') {

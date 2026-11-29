@@ -16,7 +16,7 @@ void FUN_35790(UBYTE *p1)
 {
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
-  FUN_5ab68((LONG)auStack_55,(LONG)(p1 + 0x60));
+  strcpy((LONG)auStack_55,(LONG)(p1 + 0x60));
   FUN_26e2a(auStack_55);
   FUN_56768(auStack_55,(LONG)LAB_357da,1);
   FUN_4f84c(0x53,(LONG)auStack_55,3,(UBYTE *)0x0);

@@ -93,7 +93,7 @@ _LAB_2afbc:
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-42(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)

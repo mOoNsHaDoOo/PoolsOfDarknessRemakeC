@@ -125,7 +125,7 @@ void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
 
   
   (*(UBYTE * *)((UBYTE *)frame_ + 0)) = (UBYTE *)0x0;
-  FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),p1);
+  strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),p1);
   FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_308c4);
   if ((BYTE)p4 == '\0') {
     p4_00 = 0;

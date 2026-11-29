@@ -99,7 +99,7 @@ _LAB_3b1fc:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_DAT_77af6(a4)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.b	_DAT_74f91(a4)
 	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
 	tst.b	d0

@@ -214,7 +214,7 @@ _LAB_5a69e:
 	movea.w	d2,a0
 	adda.l	_DAT_77fae(a4),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.l	d5,-(sp)
 	move.l	a3,-(sp)
 	move.l	_DAT_77fae(a4),-(sp)
@@ -320,7 +320,7 @@ _LAB_5a7b0:
 	movea.l	_DAT_77fa6(a4),a0
 	move.l	a2,0(a0,d0.l)
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	adda.l	d0,a2
 	addq.l	#1,a2
 	addq.w	#4,sp

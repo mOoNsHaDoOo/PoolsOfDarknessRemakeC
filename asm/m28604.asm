@@ -33,7 +33,7 @@ _FUN_28604:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.w	-(sp)
 	pea	-41(a5)
 	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292

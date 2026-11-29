@@ -62,7 +62,7 @@ void FUN_51a2a(WORD p1,LONG p2,WORD p3)
   UBYTE auStack_63 [143];   /* Ghidra: 79 */
   LONG local_14 [68];   /* Ghidra: 4 */
   
-  FUN_5ab68((LONG)auStack_63,p2);
+  strcpy((LONG)auStack_63,p2);
   FUN_56768(auStack_63,(LONG)LAB_51aba,0);
   cVar1 = FUN_50d58((LONG)auStack_63,p3);
   if (cVar1 == '\0') {

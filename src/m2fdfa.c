@@ -229,7 +229,7 @@ void FUN_30118(void)
 {
   do {
     FUN_3da24();
-    FUN_5ab68((LONG)&DAT_75b2b,(LONG)LAB_301e2);
+    strcpy((LONG)&DAT_75b2b,(LONG)LAB_301e2);
     DAT_75b41 = 0xff;
     DAT_74e19 = '\0';
     DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
@@ -265,7 +265,7 @@ void FUN_30436(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   DAT_76ea4 = DAT_76ea4 + 1;
-  FUN_5ab68((LONG)auStack_2d,(LONG)DAT_731be);
+  strcpy((LONG)auStack_2d,(LONG)DAT_731be);
   FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
   FUN_381ee();
   return;
@@ -308,7 +308,7 @@ void FUN_304a8(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   FUN_20208(2);
-  FUN_5ab68((LONG)auStack_2d,(LONG)&DAT_76f96);
+  strcpy((LONG)auStack_2d,(LONG)&DAT_76f96);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   bVar1 = false;
   bVar3 = 0;

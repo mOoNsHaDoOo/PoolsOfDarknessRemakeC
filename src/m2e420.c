@@ -135,9 +135,9 @@ void FUN_2e5aa(void)
   FUN_20208(2);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p2 = FUN_2d128((LONG)FUN_2e61c,10,0,0x28);
-  FUN_5ab68((LONG)local_55,p2);
+  strcpy((LONG)local_55,p2);
   if (local_55[0] == '\0') {
-    FUN_5ab68((LONG)local_55,(LONG)LAB_2e61d);
+    strcpy((LONG)local_55,(LONG)LAB_2e61d);
   }
   FUN_20e64(p1,local_55);
   return;

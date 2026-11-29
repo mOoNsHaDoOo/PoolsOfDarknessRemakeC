@@ -45,7 +45,7 @@ _LAB_3f1d6:
 	beq.w	_LAB_3f320
 	pea	_DAT_7355e(a4)
 	pea	-48(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	tst.w	60(a2)
 	addq.w	#8,sp
 	bne.w	_LAB_3f1f6
@@ -128,9 +128,9 @@ _LAB_3f294:
 	addq.w	#6,sp
 	move.l	d0,-(sp)
 	pea	-17(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	-17(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.b	d0,d4
 	moveq	#0,d3
 	lea	12(sp),sp
@@ -155,7 +155,7 @@ _LAB_3f2e2:
 	cmp.b	d4,d3
 	bcs.w	_LAB_3f2bc
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.b	d0,d4
 	moveq	#0,d3
 	addq.w	#4,sp
@@ -173,7 +173,7 @@ _LAB_3f308:
 	bcs.w	_LAB_3f2f4
 	pea	-48(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	movea.l	42(a2),a2
 	addq.w	#8,sp
 	bra.w	_LAB_3f1d6

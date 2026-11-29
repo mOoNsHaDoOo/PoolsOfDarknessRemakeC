@@ -65,7 +65,7 @@ WORD FUN_56bd4(UBYTE *p1)
   LONG lVar1;
 
   
-  FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)p1);
+  strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)p1);
   if ((*(BYTE *)((UBYTE *)frame_ + 4)) == ':') {
     (*(BYTE *)((UBYTE *)frame_ + 4)) = '\0';
     sVar2 = FUN_56b36((LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
@@ -108,7 +108,7 @@ void FUN_56d46(UBYTE *p1)
   lVar1 = FindTask((UBYTE *)0x0);
   if (*(LONG *)(lVar1 + 0x98) == 0) {
     puVar2 = (UBYTE *)FUN_56cba((LONG)LAB_56ea0,1);
-    sVar4 = FUN_5ab76(puVar2);
+    sVar4 = strlen(puVar2);
     FUN_553a0(puVar2,p1,sVar4);
     FUN_553a0(&LAB_56ea4,p1 + sVar4,2);
   }
@@ -122,14 +122,14 @@ void FUN_56d46(UBYTE *p1)
       sVar4 = ParentDir(p1_00);
       if ((LONG)sVar4 == 0) {
         puVar2 = (UBYTE *)FUN_56cba((LONG)(DAT_755f4 + 8),2);
-        sVar5 = FUN_5ab76(puVar2);
+        sVar5 = strlen(puVar2);
         sVar5 = FUN_55fe2(0x4f,sVar5 + 1);
         FUN_553a0(p1,p1 + sVar5,0x4f - sVar5);
         FUN_553a0(puVar2,p1,sVar5);
         p1[(LONG)sVar5 + -1] = 0x3a;
       }
       else {
-        sVar5 = FUN_5ab76(DAT_755f4 + 8);
+        sVar5 = strlen(DAT_755f4 + 8);
         sVar5 = FUN_55fe2(0x4f,sVar5 + 1);
         FUN_553a0(p1,p1 + sVar5,0x4f - sVar5);
         FUN_553a0(DAT_755f4 + 8,p1,sVar5);

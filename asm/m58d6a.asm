@@ -22,8 +22,8 @@
 	xref	_FUN_59bca
 	xref	_FUN_59db6
 	xref	_FUN_5a4ce
-	xref	_FUN_5a950
-	xref	_FUN_5aa28
+	xref	_CreatePort
+	xref	_CreateStdIO
 	xref	_AllocMem
 	xref	_DoIO
 	xref	_OpenDevice
@@ -806,10 +806,10 @@ _FUN_59a72:
 	clr.b	_DAT_7577e(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
-	jsr	_FUN_5a950
+	jsr	_CreatePort
 	movea.l	d0,a2
 	move.l	a2,-(sp)
-	jsr	_FUN_5aa28
+	jsr	_CreateStdIO
 	move.l	d0,_DAT_75764(a4)
 	clr.l	-(sp)
 	move.l	_DAT_75764(a4),-(sp)

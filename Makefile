@@ -34,7 +34,7 @@ build/cobj/%.o: src/%.c $(wildcard include/*.h) | build/cobj
 build/pod.with: $(AOBJ) $(COBJ) $(DOBJ)
 	echo "FROM" > $@
 	for o in $(AOBJ) $(COBJ) $(DOBJ); do echo "  $$o" >> $@; done
-	echo "LIB SC:lib/sc.lib SC:lib/amiga.lib" >> $@
+	echo "LIB SC:lib/scs.lib SC:lib/amiga.lib" >> $@
 	echo "TO build/pod" >> $@
 	echo "NOICONS SMALLCODE SMALLDATA ADDSYM MAP build/pod.map HLSXF PLAIN" >> $@
 

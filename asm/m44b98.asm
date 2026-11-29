@@ -576,7 +576,7 @@ _FUN_450f2:
 	movea.l	10(a5),a3
 	move.l	_DAT_73486(a4),-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	moveq	#$16,d4
 	moveq	#0,d6
 	move.w	#1,-(sp)
@@ -590,53 +590,53 @@ _FUN_450f2:
 _LAB_45130:
 	move.l	_DAT_734ea(a4),-(sp)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_451f8
 _LAB_45142:
 	move.l	_DAT_734ee(a4),-(sp)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_451f8
 _LAB_45154:
 	move.l	_DAT_734f6(a4),-(sp)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_451f8
 _LAB_45166:
 	move.l	_DAT_734fa(a4),-(sp)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	addq.w	#8,sp
 	bra.w	_LAB_451f8
 _LAB_45178:
 	move.l	_DAT_734ae(a4),-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.l	_DAT_734f2(a4),-(sp)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	16(sp),sp
 	bra.w	_LAB_451f8
 _LAB_45196:
 	move.l	_DAT_734b2(a4),-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.l	_DAT_734f2(a4),-(sp)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	16(sp),sp
 	bra.w	_LAB_451f8
 _LAB_451b4:
 	moveq	#-1,d6
 	move.l	_DAT_7347a(a4),-(sp)
 	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	_LAB_452e8(pc)
 	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	16(sp),sp
 	bra.w	_LAB_451f8
 _JTAB_451d4:

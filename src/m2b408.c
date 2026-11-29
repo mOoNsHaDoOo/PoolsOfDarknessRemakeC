@@ -296,6 +296,6 @@ void FUN_2bb42(WORD p1)
 void FUN_2bb72(void)
 
 {
-  FUN_5ab68((LONG)&DAT_76e52,DAT_73796);
+  strcpy((LONG)&DAT_76e52,DAT_73796);
   return;
 }

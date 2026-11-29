@@ -74,13 +74,13 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
       }
       FUN_553be((*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,0);
       FUN_553be((*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,0);
-      FUN_5ab68((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
+      strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
       DAT_74e28 = (*(UBYTE * *)((UBYTE *)frame_ + 84));
       if (DAT_77934 == '\x01') {
         FUN_4fa6e(0x53,p2_00,0,FUN_35270);
       }
       else if (DAT_77934 == '\x02') {
-        FUN_5ab68((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
+        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
         FUN_568da(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
         FUN_4fa6e(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,FUN_352b6);
       }

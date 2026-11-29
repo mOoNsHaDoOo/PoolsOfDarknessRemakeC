@@ -34,7 +34,7 @@ void FUN_54462(void)
 {
   FUN_54d6c();
   CloseDevice(DAT_755f0);
-  FUN_5a9e2(*(UBYTE **)(DAT_755f0 + 0xe));
+  DeletePort(*(UBYTE **)(DAT_755f0 + 0xe));
   FreeMem(DAT_755f0,0x28);
   return;
 }

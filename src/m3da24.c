@@ -20,7 +20,7 @@ void FUN_3da24(void)
 {
   FUN_2bff6((UBYTE *)&DAT_77436);
   FUN_4891c((LONG)&DAT_77434,6);
-  FUN_5ab68((LONG)&DAT_75b16,(LONG)LAB_3da50);
+  strcpy((LONG)&DAT_75b16,(LONG)LAB_3da50);
   DAT_75b40 = 0xff;
   return;
 }
