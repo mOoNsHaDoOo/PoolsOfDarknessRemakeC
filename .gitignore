@@ -5,3 +5,4 @@ build/
 ghidra_proj/
 __pycache__/
 *.pyc
+*.bundle
