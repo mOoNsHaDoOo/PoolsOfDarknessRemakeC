@@ -7,9 +7,10 @@
 	xdef	_FUN_3149a
 	xdef	_LAB_3149c
 	xdef	_FUN_3149e
-	xdef	_FUN_316e6
+	xdef	_LAB_3187c
 	xref	_FUN_309c4
 	xref	_FUN_30f1c
+	xref	_FUN_316e6
 	xref	_FUN_3190a
 	xref	_FUN_3335c
 	xref	_FUN_3362c
@@ -18,26 +19,17 @@
 	xref	_FUN_33d30
 	xref	_FUN_33d78
 	xref	_FUN_33e7a
-	xref	_ALV_7021c
-	xref	_ALV_7022e
 	xref	_ALV_70288
-	xref	_ALV_70372
-	xref	_ALV_703a2
 	xref	_ALV_70492
-	xref	_ALV_704d4
 	xref	_ALV_7051c
-	xref	_ALV_70588
-	xref	_ALV_70660
 	xref	_ALV_70702
 	xref	_ALV_70a26
 	xref	_DAT_7350e
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_DAT_757c8
 	xref	_DAT_75b12
-	xref	_DAT_76ad4
-	xref	_DAT_7759f
 	xref	_DAT_77a6e
 	xref	_DAT_77ae4
 
@@ -62,7 +54,7 @@ _FUN_3149e:
 	movea.l	8(a5),a2
 	clr.b	(a2)
 	move.b	#$ff,d2
-	move.l	_DAT_757a8(a4),_DAT_77a6e(a4)
+	move.l	_CurrentPlayer(a4),_DAT_77a6e(a4)
 	jsr	_FUN_309c4
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
@@ -160,7 +152,7 @@ _LAB_315b2:
 	jsr	_ALV_70492(a4)
 	addq.w	#6,sp
 _LAB_315c0:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_33cd2
 	tst.b	d0
 	addq.w	#4,sp
@@ -172,7 +164,7 @@ _LAB_315c0:
 	jsr	_ALV_70492(a4)
 	addq.w	#6,sp
 _LAB_315e4:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_33d30
 	tst.b	d0
 	addq.w	#4,sp
@@ -230,12 +222,12 @@ _LAB_31674:
 	addq.w	#2,sp
 	bra.w	_LAB_316ba
 _LAB_31684:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_33d78
 	addq.w	#4,sp
 	bra.w	_LAB_316ba
 _LAB_31690:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_33e7a
 	addq.w	#4,sp
 	bra.w	_LAB_316ba
@@ -275,145 +267,7 @@ _LAB_316d8:
 _LAB_316e4:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_316e6   [$316e6]
-; called from: _FUN_3190a
-;----------------------------------------------------------------------
-_FUN_316e6:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	16(sp),a2
-	moveq	#0,d2
-	tst.b	53(a2)
-	beq.w	_LAB_31704
-	pea	_LAB_3187c(pc)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_31860
-_LAB_31704:
-	move.l	a2,-(sp)
-	jsr	_ALV_70660(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_31716
-	moveq	#1,d2
-	bra.w	_LAB_31860
-_LAB_31716:
-	move.b	63(a2),d0
-	andi.b	#$80,d0
-	bne.w	_LAB_31734
-	move.b	64(a2),d0
-	andi.b	#$80,d0
-	bne.w	_LAB_31734
-	move.b	65(a2),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_3179a
-_LAB_31734:
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7022e(a4)
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)
-	addq.w	#2,d0
-	move.b	d0,_DAT_7759f(a4)
-	move.b	#$15,_DAT_76ad4(a4)
-	pea	_LAB_3188e(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)
-	clr.w	-(sp)
-	pea	_LAB_318b4(pc)
-	jsr	_ALV_704d4(a4)
-	tst.b	d0
-	lea	38(sp),sp
-	beq.w	_LAB_31796
-	moveq	#1,d2
-_LAB_31796:
-	bra.w	_LAB_31860
-_LAB_3179a:
-	cmpi.b	#$49,46(a2)
-	bne.w	_LAB_3185e
-	movea.l	a2,a3
-	moveq	#0,d2
-_LAB_317a8:
-	tst.l	66(a3)
-	beq.w	_LAB_3185a
-	move.b	63(a2),d0
-	andi.b	#$80,d0
-	bne.w	_LAB_317d0
-	move.b	64(a2),d0
-	andi.b	#$80,d0
-	bne.w	_LAB_317d0
-	move.b	65(a2),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_31852
-_LAB_317d0:
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7022e(a4)
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)
-	addq.w	#2,d0
-	move.b	d0,_DAT_7759f(a4)
-	move.b	#$15,_DAT_76ad4(a4)
-	pea	_LAB_318cc(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)
-	clr.w	-(sp)
-	pea	_LAB_318f2(pc)
-	jsr	_ALV_704d4(a4)
-	tst.b	d0
-	lea	38(sp),sp
-	beq.w	_LAB_31832
-	moveq	#0,d2
-_LAB_31832:
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#8,sp
-_LAB_3184c:
-	movem.l	(sp)+,d2/a2-a3
-	rts
-_LAB_31852:
-	movea.l	66(a3),a3
-	bra.w	_LAB_317a8
-_LAB_3185a:
-	moveq	#1,d2
-	bra.w	_LAB_31860
-_LAB_3185e:
-	moveq	#1,d2
-_LAB_31860:
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#8,sp
-	bra.w	_LAB_3184c
+; _FUN_316e6 [$316e6-$3187c] is implemented in C (src/)
 _LAB_3187c:
 	dc.b	'Must be unreadied',0
 _LAB_3188e:

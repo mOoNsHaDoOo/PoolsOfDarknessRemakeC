@@ -4,28 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_406c0
-	xref	_FUN_45e88
-	xref	_DAT_758e2
+	xdef	_LAB_406de
+	xref	_FUN_406c0
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_406c0   [$406c0]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_406c0:
-	pea	_LAB_406de(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_406c0 [$406c0-$406de] is implemented in C (src/)
 _LAB_406de:
 	dc.b	'is cold-resistant',0
 

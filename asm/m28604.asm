@@ -4,94 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_28604
-	xref	_ALV_701c2
-	xref	_ALV_7021c
-	xref	_ALV_702b8
-	xref	_ALV_7042c
-	xref	_ALV_704d4
-	xref	_ALV_705d0
-	xref	_ALV_70be8
-	xref	_DAT_757a8
+	xdef	_LAB_286dc
+	xdef	_LAB_286fd
+	xdef	_LAB_28713
+	xdef	_LAB_28729
+	xref	_FUN_28604
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_28604   [$28604]
-; called from: $701ac, _FUN_11722, _FUN_27c40
-;----------------------------------------------------------------------
-_FUN_28604:
-	link.w	a5,#$ffd6
-	tst.l	_DAT_757a8(a4)
-	beq.w	_LAB_286ce
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_286dc(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)
-	clr.w	-(sp)
-	pea	-41(a5)
-	jsr	_ALV_704d4(a4)
-	tst.b	d0
-	lea	14(sp),sp
-	beq.w	_LAB_286b0
-	clr.w	-(sp)
-	pea	_LAB_286ee(pc)
-	jsr	_ALV_704d4(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_286b0
-	movea.l	_DAT_757a8(a4),a0
-	tst.b	388(a0)
-	bne.w	_LAB_2867c
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_286fd(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_2869a
-_LAB_2867c:
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_28713(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-_LAB_2869a:
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7042c(a4)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)
-	addq.w	#8,sp
-	bra.w	_LAB_286ce
-_LAB_286b0:
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_28729(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-_LAB_286ce:
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_701c2(a4)
-	addq.w	#4,sp
-	unlk	a5
-	rts
+; _FUN_28604 [$28604-$286dc] is implemented in C (src/)
 _LAB_286dc:
 	dc.b	'Drop %s forever? ',0
 _LAB_286ee:

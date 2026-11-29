@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_52d34
 	xdef	_FUN_52d44
+	xref	_FUN_52d34
 	xref	_FUN_53362
 	xref	_ALV_70882
 	xref	_ALV_70c24
@@ -16,8 +16,8 @@
 	xref	_ALV_70c6c
 	xref	_ALV_70c72
 	xref	_DAT_738d8
-	xref	_DAT_738da
-	xref	_DAT_738de
+	xref	_GfxBase
+	xref	_IntuitionBase
 	xref	_DAT_738e2
 	xref	_DAT_738ec
 	xref	_DAT_738f4
@@ -51,16 +51,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_52d34   [$52d34]
-; called from: $70998, _FUN_273d8
-;----------------------------------------------------------------------
-_FUN_52d34:
-	btst	#0,5(sp)
-	beq.w	_LAB_52d42
-	move.b	#1,_DAT_738e2(a4)
-_LAB_52d42:
-	rts
+; _FUN_52d34 [$52d34-$52d44] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_52d44   [$52d44]
@@ -70,11 +61,11 @@ _FUN_52d44:
 	clr.l	-(sp)
 	pea	_LAB_52f1a(pc)
 	jsr	_ALV_70c24(a4)
-	move.l	d0,_DAT_738da(a4)
+	move.l	d0,_GfxBase(a4)
 	clr.l	-(sp)
 	pea	_LAB_52f2b(pc)
 	jsr	_ALV_70c24(a4)
-	move.l	d0,_DAT_738de(a4)
+	move.l	d0,_IntuitionBase(a4)
 	tst.b	_DAT_738e2(a4)
 	lea	16(sp),sp
 	beq.w	_LAB_52d76

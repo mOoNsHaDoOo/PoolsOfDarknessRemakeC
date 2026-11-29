@@ -57,6 +57,19 @@ public class PodExport extends GhidraScript {
                 if (r != null && r.decompileCompleted()) {
                     cw.print(r.getDecompiledFunction().getC());
                     n++;
+                    ghidra.program.model.pcode.HighFunction hf = r.getHighFunction();
+                    if (hf != null) {
+                        try (PrintWriter gw = new PrintWriter(new File(cdir, String.format("%05x.g", f.getEntryPoint().getOffset())))) {
+                            Iterator<ghidra.program.model.pcode.HighSymbol> it = hf.getGlobalSymbolMap().getSymbols();
+                            while (it.hasNext()) {
+                                ghidra.program.model.pcode.HighSymbol hs = it.next();
+                                Address ga = hs.getStorage().getMinAddress();
+                                if (ga == null) continue;
+                                gw.println(String.format("0x%x|%s|%d|%s", ga.getOffset(), hs.getDataType().getDisplayName(),
+                                    hs.getDataType().getLength(), hs.getName()));
+                            }
+                        }
+                    }
                 } else {
                     cw.println("/* decompilation failed: " + (r == null ? "null" : r.getErrorMessage()) + " */");
                     bad++;

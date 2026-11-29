@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Turn the Ghidra decompilation (build/ghidra_full/c) into C89 source for
+SAS/C 6.58 (SHORTINTEGERS: int is 16 bits, like Lattice -w in the original).
+
+Generates
+  include/pod_types.h    explicit-size types and Ghidra helper macros
+  include/pod_lib13.h    AmigaOS 1.3 library prototypes + #pragma libcall,
+                         generated from the NDK 1.3 .fd files
+  include/pod_protos.h   prototypes of every game function
+  include/pod_globals.h  extern declarations of the DATA hunk objects
+  src/mNNNNN.c           the converted functions, grouped by original module
+  c_funcs.txt            functions now taken from C (asm/ leaves them out)
+
+A function is converted only when its decompilation is free of artefacts
+that mean "Ghidra could not model this" (unaffected registers, inputs in
+registers, unrecovered jump tables, ...) and it is a normal stack-ABI
+function.  Everything else stays in assembler.
+
+usage: ghidra2c.py  (paths are fixed relative to the repository)
+"""
+import sys, os, re, json, glob, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GH = os.path.join(ROOT, 'build/ghidra_full')
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+
+REJECT = [r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
+          r'Could not recover', r'indirect jump', r'undefined8', r'longlong', r'\bfloat\b',
+          r'\bdouble\b', r'\bin_stack', r'Bad instruction', r'__return_storage_ptr__',
+          r'\bSUB[0-9]{2}\b', r'\bZEXT', r'\bSEXT', r'POPCOUNT', r'LZCOUNT', r'\bCARRY[0-9]',
+          r'\bSCARRY', r'\bSBORROW', r'WARNING: Could not', r'\bswi\(', r'\btrap\(', r'Supervisor',
+          r'unknown', r'<', r'\(ram,']
+# '<' rejects stray template-ish artefacts; real comparisons are kept: see below
+
+TYPEMAP = [
+    (r'\bundefined1\b', 'UBYTE'), (r'\bundefined2\b', 'UWORD'), (r'\bundefined4\b', 'ULONG'),
+    (r'\bundefined\b', 'UBYTE'), (r'\bbyte\b', 'UBYTE'), (r'\buchar\b', 'UBYTE'),
+    (r'\bushort\b', 'UWORD'), (r'\bshort\b', 'WORD'), (r'\buint\b', 'UWORD'), (r'\bint\b', 'WORD'),
+    (r'\bulong\b', 'ULONG'), (r'\blong\b', 'LONG'), (r'\bbool\b', 'UBYTE'), (r'\bchar\b', 'BYTE'),
+    (r'\bcode\b', 'CODE'), (r'\bdword\b', 'ULONG'), (r'\bword\b', 'UWORD'),
+]
+
+
+def load_names():
+    p = os.path.join(ROOT, 'tools/names.json')
+    return {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
+
+
+def addr_name(a, names, p):
+    if a in names:
+        return names[a]
+    if p.in_code(a):
+        if a in p.funcs and a in p.insn:
+            return 'FUN_%05x' % a
+        return 'LAB_%05x' % a
+    if a in p.alv:
+        return 'ALV_%05x' % a
+    return 'DAT_%05x' % a
+
+
+SYMRX = re.compile(r'\b_?(?:FUN|DAT|LAB|PTR_[A-Za-z0-9_]*?|s_[A-Za-z0-9_]*?|u_[A-Za-z0-9_]*?|'
+                   r'BYTE|WORD|DWORD|PTR|switchdataD|caseD)_([0-9a-fA-F]{5,8})\b')
+
+
+def main():
+    import disasm
+    p = disasm.analyse(os.path.join(ROOT, 'orig/pod.exe'))
+    names = load_names()
+    frames = json.load(open(os.path.join(ROOT, 'build/frames.json')))
+    mods = json.load(open(os.path.join(ROOT, 'build/modmap.json')))
+    mod_of = {}
+    for m in mods:
+        for f in m['functions']:
+            mod_of[int(f, 16)] = m['name']
+    gtypes = {}
+    for l in open(os.path.join(GH, 'globals.txt')):
+        a, n, t = l.split()
+        gtypes[int(a, 16)] = (int(n), t)
+    a4gen = set()
+    for x, ins in p.insn.items():
+        if ins.op_str.replace(' ', '').endswith(',a4') and not ins.mnemonic.startswith(('cmp', 'tst')):
+            a4gen.add(p.fn_of[x])
+    # functions whose interior is the target of references from outside
+    interior = set()
+    for t, srcs in p.xrefs.items():
+        f = p.fn_of.get(p.owner.get(t, -1))
+        if f is None or t == f:
+            continue
+        for s in srcs:
+            if p.fn_of.get(s) != f:
+                interior.add(f)
+    manual = set()
+    mf = os.path.join(ROOT, 'c_manual.txt')
+    if os.path.exists(mf):
+        for l in open(mf):
+            l = l.split('#')[0].strip()
+            if l:
+                manual.add(int(l.split()[0], 16))
+    skip_manual = set()
+    sm = os.path.join(ROOT, 'c_skip.txt')
+    if os.path.exists(sm):
+        for l in open(sm):
+            l = l.split('#')[0].strip()
+            if l:
+                skip_manual.add(int(l, 16))
+
+    protos = {}
+    bodies = {}
+    why = collections.Counter()
+    for fn in sorted(glob.glob(os.path.join(GH, 'c', '*.c'))):
+        a = int(os.path.basename(fn)[:-2], 16)
+        if not p.in_code(a) or a not in p.funcs:
+            continue
+        txt = open(fn).read()
+        txt = re.sub(r'/\* WARNING: (Unknown calling convention|Removing unreachable block[^*]*|'
+                     r'Globals starting with[^*]*|Variable defined which should be unmapped[^*]*)\s*\*/\n*', '', txt)
+        sig_end = txt.find('\n{')
+        sig = ' '.join(txt[:sig_end].split())
+        sig = re.sub(r'/\*.*?\*/', '', sig).strip()
+        protos[a] = sig
+        body = txt
+        reason = None
+        if a in manual:
+            reason = 'hand-written (c_manual.txt)'
+        elif a in a4gen:
+            reason = 'a4 general'
+        elif a in interior:
+            reason = 'interior entry'
+        elif a in skip_manual:
+            reason = 'manual skip'
+        elif a >= 0x5a000:
+            reason = 'runtime library'
+        elif not frames.get(hex(a), {}).get('ok', False):
+            reason = 'frame analysis'
+        else:
+            for rx in REJECT:
+                if rx == '<':
+                    continue
+                if re.search(rx, body):
+                    reason = rx
+                    break
+        if reason:
+            why[reason] += 1
+            continue
+        bodies[a] = body
+    print('convertible', len(bodies), 'rejected', sum(why.values()))
+    for k, v in why.most_common():
+        print('   %5d %s' % (v, k))
+
+    used_globals = collections.defaultdict(set)
+    addrconst = {}
+
+    def conv(text, a):
+        t = text
+        for rx, rep in TYPEMAP:
+            t = re.sub(rx, rep, t)
+
+        def symrep(m):
+            ad = int(m.group(1), 16)
+            full = m.group(0)
+            if full.startswith(('caseD', 'switchdataD')):
+                return full
+            nm = addr_name(ad, names, p)
+            if not nm.startswith('FUN_') and nm not in names.values() or nm.startswith(('DAT_', 'LAB_', 'ALV_')):
+                used_globals[a].add(ad)
+            elif ad in names:
+                used_globals[a].add(ad)
+            return nm
+        # thunk calls (*_FUN_x)( -> FUN_x(
+        t = re.sub(r'\(\*_(FUN_[0-9a-f]+)\)\(', r'\1(', t)
+        t = SYMRX.sub(symrep, t)
+
+        # numeric constants that are really addresses of code/data objects
+        def numrep(m):
+            v = int(m.group(1), 16)
+            if v % 0x100 == 0:
+                return m.group(0)
+            if p.in_code(v) and (v in p.labels or v in p.funcs):
+                if v in p.funcs and v in p.insn:
+                    return '(LONG)%s' % addr_name(v, names, p)
+                used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
+                return '(LONG)%s' % addr_name(v, names, p)
+            if p.in_data(v) and v in p.labels:
+                used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
+                return '(LONG)&%s' % addr_name(v, names, p)
+            return m.group(0)
+        t = re.sub(r'(?<![\w.])0x([0-9a-f]{5})\b(?![\w(])', numrep, t)
+        # goto labels inside the function keep a distinct prefix
+        t = re.sub(r'\bLAB_([0-9a-f]{5})\b(?=:|;)', lambda m: 'L_' + m.group(1)
+                   if int(m.group(1), 16) in p.owner and p.fn_of.get(p.owner[int(m.group(1), 16)]) == a
+                   else m.group(0), t)
+        t = re.sub(r'goto LAB_([0-9a-f]{5});', lambda m: 'goto L_%s;' % m.group(1), t)
+        return t
+
+    # prototypes
+    P = ['/* pod_protos.h - prototypes of all game functions (generated by tools/ghidra2c.py)',
+         ' * Types follow the original Lattice -w ABI: WORD/BYTE arguments are',
+         ' * pushed as 16-bit words, LONG and pointers as 32-bit longs. */',
+         '#ifndef POD_PROTOS_H', '#define POD_PROTOS_H', '']
+    mh = open(os.path.join(ROOT, 'include/pod_manual.h')).read()
+    manual_protos = set(re.findall(r'\b(\w+)\s*\(', mh))
+    for a, sig in sorted(protos.items()):
+        if addr_name(a, names, p) in manual_protos:
+            continue                  # readable prototype in pod_manual.h
+        s = conv(sig, -1)
+        if not s.strip() or '(' not in s:
+            continue
+        if 'CODE' in s and '*' not in s.split('(')[0]:
+            pass
+        if '...' in s:
+            s = s
+        P.append(s + ';')
+    P += ['', '#endif', '']
+    open(os.path.join(ROOT, 'include/pod_protos.h'), 'w').write('\n'.join(P))
+
+    def ctype(t, nm):
+        """Ghidra data type display name -> C declaration of nm"""
+        arr = ''
+        m2 = re.match(r'(.*?)\s*\[(\d+)\]$', t)
+        if m2:
+            t, arr = m2.group(1), '[%s]' % m2.group(2)
+        for rx, rep in TYPEMAP:
+            t = re.sub(rx, rep, t)
+        t = re.sub(r'\b(pointer|addr|pointer32)\b', 'void *', t).strip()
+        if t.startswith('void *') and t.count('*') > 1:
+            t = 'void *'
+        if re.search(r'string|CString', t) and '*' not in t:
+            return 'BYTE %s[]' % nm
+        m3 = re.match(r'^(const )?([A-Za-z_][A-Za-z0-9_]*)((?: ?\*)*)$', t)
+        if not m3:
+            t = 'UBYTE'
+        elif m3.group(2) not in ('UBYTE', 'UWORD', 'ULONG', 'BYTE', 'WORD', 'LONG', 'void', 'CODE'):
+            t = 'UBYTE' + m3.group(3)       # unknown Ghidra type: keep pointer level
+        if t.startswith('CODE') and '*' not in t:
+            t = 'UBYTE'
+        return '%s %s%s' % (t, nm, arr)
+
+    clabels = set()
+
+    def externs_of(c, a):
+        """{name: declaration} of the DATA objects used by function a"""
+        gf = os.path.join(GH, 'c', '%05x.g' % a)
+        res = {}
+        if not os.path.exists(gf):
+            return res
+        done = set()
+        for l in open(gf):
+            ga, t, n, gname = l.rstrip('\n').split('|')
+            ga = int(ga, 16)
+            nm = addr_name(ga, names, p)
+            if nm.startswith('FUN_') or ga in p.alv or nm in ('SysBase', 'DOSBase', 'GfxBase', 'IntuitionBase'):
+                continue
+            if ga >= 0x200000 or not (p.in_code(ga) or p.in_data(ga)):
+                continue
+            if nm in done or not re.search(r'\b%s\b' % nm, c):
+                continue
+            done.add(nm)
+            clabels.add(ga)
+            # objects inside the CODE hunk (string constants) are not in the
+            # near data section: address them absolutely
+            if p.in_code(ga):
+                res[nm] = 'extern __far %s;' % ctype(t, nm)
+            else:
+                # volatile: every access goes to memory as in the original
+                # (variables changed by interrupt code, busy-wait loops)
+                d = ctype(t, nm)
+                if '*' in d.split(nm)[0]:
+                    d = d.replace('*' + ' ' + nm, '* volatile ' + nm) if ('* ' + nm) in d else d.replace(nm, 'volatile ' + nm, 1)
+                else:
+                    d = 'volatile ' + d
+                res[nm] = 'extern %s;' % d
+        for ga in addrconst.get(a, ()):
+            nm = addr_name(ga, names, p)
+            if nm not in res:
+                clabels.add(ga)
+                res[nm] = ('extern __far BYTE %s[];' if p.in_code(ga) else 'extern UBYTE %s;') % nm
+        return res
+
+    out = collections.defaultdict(list)
+    file_ext = {}
+    cf = []
+    for a, body in sorted(bodies.items()):
+        c = conv(body, a)
+        ex = externs_of(c, a)
+        m = mod_of.get(a, 'misc')
+        # functions of one file must agree on the type of every global:
+        # otherwise the function goes to the next file of the module
+        k = 0
+        while True:
+            mk = m if k == 0 else '%s_%d' % (m, k)
+            fx = file_ext.setdefault(mk, {})
+            if all(fx.get(n, d) == d for n, d in ex.items()):
+                fx.update(ex)
+                m = mk
+                break
+            k += 1
+        fr = frames.get(hex(a), {})
+        callers = sorted({addr_name(p.fn_of.get(x, x), names, p) for x in p.xrefs.get(a, ()) if p.fn_of.get(x)})
+        hdr = ['/*', ' * %s   [$%05x, original module %s]' % (addr_name(a, names, p), a, m)]
+        if callers:
+            hdr.append(' * called from: ' + ', '.join(callers[:8]) + (' ...' if len(callers) > 8 else ''))
+        hdr.append(' */')
+        out[m].append('\n'.join(hdr) + '\n' + c.strip() + '\n')
+        cf.append(a)
+    # globals
+    allg = set()
+    for s in used_globals.values():
+        allg |= s
+    G = ['/* pod_globals.h - DATA hunk objects used by the C code (generated).',
+         ' * They are defined, in their original order, by asm/data*.asm. */',
+         '#ifndef POD_GLOBALS_H', '#define POD_GLOBALS_H', '']
+    for g in sorted(allg):
+        nm = addr_name(g, names, p)
+        if nm in ('SysBase', 'DOSBase', 'GfxBase', 'IntuitionBase'):
+            continue
+        n, t = gtypes.get(g, (1, 'undefined1'))
+        t = t.replace('_', ' ')
+        ct = t
+        for rx, rep in TYPEMAP:
+            ct = re.sub(rx, rep, ct)
+        arr = ''
+        m2 = re.match(r'(.*)\[(\d+)\]$', ct)
+        if m2:
+            ct, arr = m2.group(1), '[%s]' % m2.group(2)
+        if 'string' in ct or 'TerminatedCString' in ct or ct.startswith('ds'):
+            ct, arr = 'BYTE', '[]'
+        if not re.match(r'^[A-Za-z_][A-Za-z0-9_ ]*\**$', ct.strip()):
+            ct = {1: 'UBYTE', 2: 'UWORD', 4: 'ULONG'}.get(n, 'UBYTE')
+            arr = '' if n in (1, 2, 4) else '[]'
+        if ct.strip() in ('pointer', 'addr'):
+            ct = 'void *'
+        if 'CODE' in ct and '*' in ct:
+            ct = 'CODE *'
+        G.append('extern %s %s%s;' % (ct.strip(), nm, arr))
+    G += ['', '#endif', '']
+    open(os.path.join(ROOT, 'include/pod_globals.h'), 'w').write('\n'.join(G))
+    os.makedirs(os.path.join(ROOT, 'src'), exist_ok=True)
+    for f in glob.glob(os.path.join(ROOT, 'src', 'm*.c')):
+        if re.match(r'm[0-9a-f]{5}(_\d+)?\.c$', os.path.basename(f)):     # generated files only
+            os.remove(f)
+    for m, fs in out.items():
+        open(os.path.join(ROOT, 'src', m + '.c'), 'w').write(
+            '/* %s.c - functions of original module %s, reconstructed in C.\n'
+            ' * Generated by tools/ghidra2c.py from the Ghidra decompilation;\n'
+            ' * compile with SAS/C 6.58 (see Makefile). */\n\n#include "pod.h"\n\n' % (m, m.split('_')[0])
+            + '/* DATA hunk objects used here (defined in asm/data*.asm) */\n'
+            + ''.join(d + '\n' for n, d in sorted(file_ext.get(m, {}).items())) + '\n'
+            + '\n'.join(fs))
+    open(os.path.join(ROOT, 'build/c_labels.txt'), 'w').write(''.join('0x%x\n' % x for x in sorted(clabels)))
+    open(os.path.join(ROOT, 'c_funcs.txt'), 'w').write(
+        '# functions taken from src/ instead of asm/ (generated by tools/ghidra2c.py)\n' +
+        ''.join('0x%x %s\n' % (a, addr_name(a, names, p)) for a in sorted(cf + sorted(manual))))
+    print('modules', len(out), 'functions', len(cf), 'globals', len(allg))
+
+
+if __name__ == '__main__':
+    main()

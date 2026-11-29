@@ -89,10 +89,17 @@ class Frame:
                     if m in (3, 6):
                         d = s16(p.w(lay[i][0])) if m == 6 else 0
                         s = 0 if base in ('lea', 'pea') else (sz if base != 'movem' else 0)
-                        if r == M.M68K_REG_A7:
-                            self.access(sp + d, s, ins)
-                        elif r == M.M68K_REG_A5 and a5 is not None:
-                            self.access(a5 + d, s, ins)
+                        offs = [d]
+                        if base == 'movem' and i == 0:
+                            # movem.x d(sp),regs: reads one parameter per register
+                            rb = ops[1].register_bits
+                            offs = [d + k * sz for k in range(bin(rb).count('1'))]
+                            s = sz
+                        for d in offs:
+                            if r == M.M68K_REG_A7:
+                                self.access(sp + d, s, ins)
+                            elif r == M.M68K_REG_A5 and a5 is not None:
+                                self.access(a5 + d, s, ins)
                 # stack pointer effects
                 nsp = sp
                 for op in ops:

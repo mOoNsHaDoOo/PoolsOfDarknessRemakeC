@@ -4,15 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1a40a
 	xdef	_FUN_1a518
 	xref	_FUN_18b30
-	xref	_FUN_1929c
-	xref	_FUN_1930c
-	xref	_FUN_1a1f4
+	xref	_FUN_1a40a
 	xref	_ALV_701d4
 	xref	_ALV_7026a
-	xref	_ALV_70270
 	xref	_ALV_702a0
 	xref	_ALV_702a6
 	xref	_ALV_702ac
@@ -56,109 +52,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_1a40a   [$1a40a]
-; called from: _FUN_1ad2a
-;----------------------------------------------------------------------
-_FUN_1a40a:
-	link.w	a5,#$fffc
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	movea.l	12(a5),a3
-	move.b	17(a5),d4
-	move.l	18(a5),d3
-	move.l	22(a5),d2
-	clr.l	-4(a5)
-	movea.l	d3,a0
-	move.b	#1,(a0)
-	cmpi.b	#1,d4
-	bne.w	_LAB_1a448
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_1a1f4
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_1a448
-	movea.l	d3,a0
-	clr.b	(a0)
-_LAB_1a448:
-	movea.l	d3,a0
-	tst.b	(a0)
-	beq.w	_LAB_1a502
-	movea.l	d2,a0
-	move.l	a3,(a0)
-	move.l	a3,-(sp)
-	jsr	_ALV_70738(a4)
-	ext.w	d0
-	movea.l	d2,a0
-	move.w	d0,4(a0)
-	move.l	a3,-(sp)
-	jsr	_ALV_7073e(a4)
-	ext.w	d0
-	movea.l	d2,a0
-	move.w	d0,6(a0)
-	movea.l	_DAT_75e2a(a4),a0
-	clr.b	6(a0)
-	move.w	#8,-(sp)
-	move.w	#3,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
-	movea.w	4(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
-	movea.w	2(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	jsr	_ALV_7072c(a4)
-	cmpi.b	#1,d4
-	lea	16(sp),sp
-	bne.w	_LAB_1a500
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_1929c
-	move.l	a2,-(sp)
-	jsr	_ALV_702a0(a4)
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_1a4ec
-	pea	-4(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_702ac(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_1a4ec
-	move.l	a2,-(sp)
-	jsr	_ALV_702a6(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_1a4ec
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70270(a4)
-	cmpi.b	#1,d0
-	addq.w	#8,sp
-	bne.w	_LAB_1a4ec
-	clr.l	-4(a5)
-_LAB_1a4ec:
-	move.l	d3,-(sp)
-	move.l	-4(a5),-(sp)
-	clr.w	-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_1930c
-	lea	18(sp),sp
-_LAB_1a500:
-	bra.w	_LAB_1a510
-_LAB_1a502:
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.l	d2,-(sp)
-	jsr	_ALV_70a26(a4)
-	addq.w	#8,sp
-_LAB_1a510:
-	movem.l	(sp)+,d2-d4/a2-a3
-	unlk	a5
-	rts
+; _FUN_1a40a [$1a40a-$1a518] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1a518   [$1a518]

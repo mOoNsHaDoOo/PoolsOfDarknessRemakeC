@@ -23,7 +23,7 @@
 	xref	_DAT_73226
 	xref	_DAT_7324a
 	xref	_DAT_7325e
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_77ae4
 
 	section	text,code
@@ -35,7 +35,7 @@
 _FUN_309c4:
 	link.w	a5,#$ffae
 	movem.l	d2-d5,-(sp)
-	move.l	_DAT_757a8(a4),_DAT_77ae4(a4)
+	move.l	_CurrentPlayer(a4),_DAT_77ae4(a4)
 	jsr	_ALV_70828(a4)
 	clr.w	-(sp)
 	move.w	#1,-(sp)

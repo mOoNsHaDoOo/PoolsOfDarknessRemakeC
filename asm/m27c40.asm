@@ -51,8 +51,8 @@
 	xref	_DAT_73326
 	xref	_DAT_74a22
 	xref	_DAT_74a24
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_PartyList
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_75b12
 	xref	_DAT_75b40
@@ -96,9 +96,9 @@ _LAB_27c88:
 	jsr	_ALV_7031e(a4)
 	addq.w	#2,sp
 _LAB_27c92:
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_27d1a
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	move.b	#1,_DAT_73287(a4)
 	move.b	#1,_DAT_73288(a4)
@@ -119,7 +119,7 @@ _LAB_27cc6:
 	move.b	#1,_DAT_7328b(a4)
 	move.b	#1,_DAT_7328c(a4)
 	moveq	#0,d3
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 	bra.w	_LAB_27cf2
 _LAB_27ce4:
 	move.b	147(a2),d0
@@ -162,7 +162,7 @@ _LAB_27d48:
 _LAB_27d5e:
 	cmpi.w	#1,d2
 	bne.w	_LAB_27d6e
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	addq.w	#4,sp
 _LAB_27d6e:
@@ -203,7 +203,7 @@ _LAB_27dc4:
 _LAB_27dc8:
 	tst.b	_DAT_7328a(a4)
 	beq.w	_LAB_27e88
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707ce(a4)
 	move.b	d0,d4
 	cmpi.b	#$11,d4
@@ -211,27 +211,27 @@ _LAB_27dc8:
 	beq.w	_LAB_27e7a
 	pea	-6(a5)
 	move.w	#8,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7024c(a4)
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_27e0e
 	clr.l	-(sp)
 	move.w	#8,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_700fc(a4)
 	lea	10(sp),sp
 _LAB_27e0e:
 	pea	-6(a5)
 	move.w	#$69,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7024c(a4)
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_27e38
 	clr.l	-(sp)
 	move.w	#$69,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_700fc(a4)
 	lea	10(sp),sp
 _LAB_27e38:
@@ -243,7 +243,7 @@ _LAB_27e3e:
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
 	move.w	#8,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70132(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_27e7a
@@ -252,7 +252,7 @@ _LAB_27e58:
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
 	move.w	#$69,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70132(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_27e7a
@@ -286,14 +286,14 @@ _LAB_27eae:
 _LAB_27eb2:
 	tst.b	_DAT_7328d(a4)
 	beq.w	_LAB_27f0a
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_27f0a
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	147(a0),d0
 	andi.b	#$80,d0
 	bne.w	_LAB_27ee8
 	pea	_LAB_280c0(pc)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70438(a4)
 	move.w	#1,-(sp)
 	clr.w	-(sp)
@@ -304,7 +304,7 @@ _LAB_27ee8:
 	jsr	_ALV_70822(a4)
 	jsr	_FUN_28604
 _LAB_27ef0:
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f06
 	tst.b	d5
 	beq.w	_LAB_27f00
@@ -319,7 +319,7 @@ _LAB_27f0a:
 _LAB_27f0e:
 	tst.b	_DAT_7328e(a4)
 	beq.w	_LAB_27f7e
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_27f34
 	tst.b	_DAT_75b42(a4)
 	bne.w	_LAB_27f34
@@ -333,7 +333,7 @@ _LAB_27f34:
 	tst.b	d5
 	beq.w	_LAB_27f66
 _LAB_27f38:
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_27f4c
 	move.w	#1,-(sp)
 	clr.w	-(sp)
@@ -342,7 +342,7 @@ _LAB_27f38:
 	bra.w	_LAB_27f38
 _LAB_27f4c:
 	jsr	_ALV_7044a(a4)
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f64
 	jsr	_FUN_2dbf8
 	move.b	_DAT_75b12(a4),_DAT_7743c(a4)
@@ -363,7 +363,7 @@ _LAB_27f7e:
 _LAB_27f82:
 	tst.b	_DAT_7328f(a4)
 	beq.w	_LAB_27f92
-	tst.l	_DAT_757a4(a4)
+	tst.l	_PartyList(a4)
 	beq.w	_LAB_27f92
 	jsr	_ALV_70450(a4)
 _LAB_27f92:
@@ -371,7 +371,7 @@ _LAB_27f92:
 _LAB_27f96:
 	tst.b	_DAT_73290(a4)
 	beq.w	_LAB_28034
-	tst.l	_DAT_757a4(a4)
+	tst.l	_PartyList(a4)
 	bne.w	_LAB_27fac
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_28034
@@ -395,7 +395,7 @@ _LAB_27fbe:
 _LAB_27fe6:
 	jsr	_ALV_7082e(a4)
 _LAB_27fea:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	addq.w	#4,sp
 	bra.w	_LAB_28020
@@ -405,7 +405,7 @@ _LAB_27ff6:
 	bra.w	_LAB_28014
 _LAB_27ffe:
 	jsr	_ALV_7082e(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	addq.w	#4,sp
 	bra.w	_LAB_28020
@@ -436,7 +436,7 @@ _LAB_28036:
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_28078
-	tst.l	_DAT_757a4(a4)
+	tst.l	_PartyList(a4)
 	beq.w	_LAB_28074
 	tst.b	_DAT_75b42(a4)
 	bne.w	_LAB_28074

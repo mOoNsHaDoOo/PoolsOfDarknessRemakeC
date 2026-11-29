@@ -4,45 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40eae
-	xref	_FUN_45e88
-	xref	_ALV_70126
-	xref	_ALV_70282
-	xref	_DAT_758e2
+	xdef	_LAB_40efa
+	xref	_FUN_40eae
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40eae   [$40eae]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40eae:
-	movem.l	d2,-(sp)
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	asl.w	#5,d0
-	move.b	d0,d2
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)
-	or.b	d0,d2
-	pea	_LAB_40efa(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	22(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_40eae [$40eae-$40efa] is implemented in C (src/)
 _LAB_40efa:
 	dc.b	'is duplicated',0
 

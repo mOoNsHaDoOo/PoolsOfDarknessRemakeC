@@ -4,16 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3b04e
 	xdef	_FUN_3b170
-	xref	_FUN_34096
 	xref	_FUN_390a2
 	xref	_FUN_39d90
 	xref	_FUN_39e18
 	xref	_FUN_39e20
-	xref	_FUN_39e28
-	xref	_FUN_39fb4
-	xref	_FUN_3a02c
 	xref	_FUN_3a1b8
 	xref	_FUN_3a3f2
 	xref	_FUN_3a55a
@@ -21,6 +16,7 @@
 	xref	_FUN_3a856
 	xref	_FUN_3aa40
 	xref	_FUN_3abbe
+	xref	_FUN_3b04e
 	xref	_FUN_3b3b8
 	xref	_ALV_70048
 	xref	_ALV_70384
@@ -33,7 +29,7 @@
 	xref	_DAT_73362
 	xref	_DAT_74f91
 	xref	_DAT_74f92
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_77aee
 	xref	_DAT_77af4
 	xref	_DAT_77af5
@@ -42,113 +38,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3b04e   [$3b04e]
-; called from: _FUN_3b170
-;----------------------------------------------------------------------
-_FUN_3b04e:
-	moveq	#0,d0
-	move.b	5(sp),d0
-	bra.w	_LAB_3b11e
-_LAB_3b058:
-	clr.w	-(sp)
-	jsr	_FUN_39d90
-	addq.w	#2,sp
-	bra.w	_LAB_3b162
-_LAB_3b064:
-	jsr	_ALV_70048(a4)
-	tst.b	d0
-	beq.w	_LAB_3b078
-	move.w	#5,-(sp)
-	jsr	_FUN_39d90
-	addq.w	#2,sp
-	bra.w	_LAB_3b082
-_LAB_3b078:
-	move.w	#6,-(sp)
-	jsr	_FUN_39d90
-	addq.w	#2,sp
-_LAB_3b082:
-	bra.w	_LAB_3b162
-_LAB_3b086:
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$81,a0
-	addq.b	#1,(a0)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_34096
-	movea.l	_DAT_757a8(a4),a0
-	cmp.b	129(a0),d0
-	addq.w	#4,sp
-	bcc.w	_LAB_3b0b8
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_34096
-	movea.l	_DAT_757a8(a4),a0
-	move.b	d0,129(a0)
-	addq.w	#4,sp
-_LAB_3b0b8:
-	movea.l	_DAT_757a8(a4),a0
-	movea.l	_DAT_757a8(a4),a1
-	move.b	129(a0),401(a1)
-	bra.w	_LAB_3b162
-_LAB_3b0ca:
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$81,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_39e28
-	movea.l	_DAT_757a8(a4),a0
-	cmp.b	129(a0),d0
-	addq.w	#4,sp
-	bls.w	_LAB_3b102
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_39e28
-	movea.l	_DAT_757a8(a4),a0
-	move.b	d0,129(a0)
-	addq.w	#4,sp
-_LAB_3b102:
-	movea.l	_DAT_757a8(a4),a0
-	movea.l	_DAT_757a8(a4),a1
-	move.b	129(a0),401(a1)
-	bra.w	_LAB_3b162
-_LAB_3b112:
-	jsr	_FUN_3a02c
-	bra.w	_LAB_3b162
-_LAB_3b118:
-	jsr	_FUN_39fb4
-	bra.w	_LAB_3b162
-_LAB_3b11e:
-	tst.w	d0
-	beq.w	_LAB_3b058
-	subq.w	#1,d0
-	beq.w	_LAB_3b064
-	subq.w	#1,d0
-	beq.w	_LAB_3b086
-	subq.w	#1,d0
-	beq.w	_LAB_3b0ca
-	subq.w	#1,d0
-	beq.w	_LAB_3b112
-	subq.w	#1,d0
-	beq.w	_LAB_3b118
-	subi.w	#$7d,d0
-	beq.w	_LAB_3b086
-	subq.w	#2,d0
-	beq.w	_LAB_3b058
-	subq.w	#1,d0
-	beq.w	_LAB_3b058
-	subq.w	#1,d0
-	beq.w	_LAB_3b0ca
-	subq.w	#1,d0
-	beq.w	_LAB_3b064
-	subq.w	#1,d0
-	beq.w	_LAB_3b064
-_LAB_3b162:
-	move.w	#7,-(sp)
-	clr.w	-(sp)
-	jsr	_FUN_3b3b8
-	addq.w	#4,sp
-	rts
+; _FUN_3b04e [$3b04e-$3b170] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3b170   [$3b170]
@@ -156,13 +46,13 @@ _LAB_3b162:
 ;----------------------------------------------------------------------
 _FUN_3b170:
 	movem.l	d2-d3,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.l	#$16e361,68(a0)
 	beq.w	_LAB_3b1d8
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.l	#$b71b0,68(a0)
 	beq.w	_LAB_3b1d8
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.l	#$7a120,68(a0)
 	beq.w	_LAB_3b1d8
 	move.w	#3,-(sp)
@@ -171,7 +61,7 @@ _FUN_3b170:
 	addq.w	#2,sp
 	beq.w	_LAB_3b1d8
 	move.l	_DAT_73362(a4),-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	clr.w	-(sp)
@@ -191,7 +81,7 @@ _LAB_3b1e0:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	d3,d1
 	ext.w	d1
 	lea	_DAT_77aee(a4),a1
@@ -200,11 +90,11 @@ _LAB_3b1e0:
 _LAB_3b1fc:
 	cmpi.b	#5,d3
 	ble.w	_LAB_3b1e0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	124(a0),_DAT_77af4(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	129(a0),_DAT_77af5(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_DAT_77af6(a4)
@@ -315,7 +205,7 @@ _LAB_3b32e:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3b04e(pc)
+	jsr	_FUN_3b04e
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _JTAB_3b33c:

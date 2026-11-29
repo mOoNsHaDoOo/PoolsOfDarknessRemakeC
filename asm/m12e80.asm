@@ -7,7 +7,7 @@
 	xdef	_FUN_12e80
 	xref	_FUN_12bca
 	xref	_ALV_7066c
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_75b11
 
 	section	text,code
@@ -56,7 +56,7 @@ _LAB_12eaa:
 	andi.w	#$7f,d1
 	ext.l	d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	moveq	#0,d0
 	move.b	1(a0,d1.l),d0
 	move.b	d0,d3

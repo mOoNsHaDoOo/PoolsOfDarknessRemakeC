@@ -6,31 +6,25 @@
 
 	xdef	_FUN_3cfc4
 	xdef	_FUN_3d030
-	xdef	_FUN_3d068
 	xdef	_FUN_3d07a
 	xdef	_FUN_3d098
 	xdef	_FUN_3d0b6
 	xdef	_FUN_3d0cc
-	xdef	_FUN_3d0d0
-	xdef	_FUN_3d10a
-	xdef	_FUN_3d116
-	xdef	_FUN_3d146
-	xdef	_FUN_3d1d2
-	xdef	_FUN_3d262
-	xdef	_FUN_3d2ae
-	xdef	_FUN_3d302
+	xdef	_LAB_3d3be
+	xdef	_LAB_3d3dd
+	xref	_FUN_3d068
+	xref	_FUN_3d0d0
+	xref	_FUN_3d10a
+	xref	_FUN_3d116
+	xref	_FUN_3d146
+	xref	_FUN_3d1d2
+	xref	_FUN_3d262
+	xref	_FUN_3d2ae
+	xref	_FUN_3d302
 	xref	_ALV_70348
 	xref	_ALV_7034e
-	xref	_ALV_7088e
 	xref	_ALV_70906
-	xref	_ALV_70a20
 	xref	_ALV_70a44
-	xref	_ALV_70a50
-	xref	_ALV_70a56
-	xref	_ALV_70a7a
-	xref	_ALV_70ab6
-	xref	_ALV_70bee
-	xref	_DAT_74f9e
 	xref	_DAT_757ac
 
 	section	text,code
@@ -102,18 +96,7 @@ _FUN_3d030:
 	addq.w	#8,sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3d068   [$3d068]
-; called from: $7056c, _FUN_46cea
-;----------------------------------------------------------------------
-_FUN_3d068:
-	move.b	5(sp),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a56(a4)
-	ext.w	d0
-	addq.w	#2,sp
-	rts
+; _FUN_3d068 [$3d068-$3d07a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3d07a   [$3d07a]
@@ -173,361 +156,21 @@ _FUN_3d0b6:
 _FUN_3d0cc:
 	move.l	-(a4),0(a2)
 
-;----------------------------------------------------------------------
-; _FUN_3d0d0   [$3d0d0]
-; called from: $70584, _FUN_2d636, _FUN_38b80, _FUN_3b63e, _FUN_46cea
-;----------------------------------------------------------------------
-_FUN_3d0d0:
-	movem.l	d2,-(sp)
-	move.w	14(sp),d2
-	move.w	d2,-(sp)
-	pea	_DAT_74f9e(a4)
-	movea.w	18(sp),a0
-	adda.l	14(sp),a0
-	adda.l	#$ffffffff,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)
-	lea	_DAT_74f9e(a4),a0
-	clr.b	0(a0,d2.w)
-	lea	_DAT_74f9e(a4),a0
-	move.l	a0,d0
-	lea	10(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_3d0d0 [$3d0d0-$3d10a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d10a   [$3d10a]
-; called from: $7058a, _FUN_20e64, _FUN_21160, _FUN_2906e, _FUN_29cde, _FUN_2cde2, _FUN_2d636, _FUN_2d78a ...
-;----------------------------------------------------------------------
-_FUN_3d10a:
-	move.l	4(sp),-(sp)
-	jsr	_ALV_70bee(a4)
-	addq.w	#4,sp
-	rts
+; _FUN_3d10a [$3d10a-$3d116] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d116   [$3d116]
-;----------------------------------------------------------------------
-_FUN_3d116:
-	movem.l	d2/a2,-(sp)
-	movea.l	16(sp),a2
-	moveq	#0,d2
-	bra.w	_LAB_3d13e
-_LAB_3d122:
-	move.l	a2,-(sp)
-	move.l	16(sp),-(sp)
-	jsr	_ALV_70a7a(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_3d13a
-	move.w	d2,d0
-_LAB_3d134:
-	movem.l	(sp)+,d2/a2
-	rts
-_LAB_3d13a:
-	addq.l	#1,a2
-	addq.w	#1,d2
-_LAB_3d13e:
-	tst.b	(a2)
-	bne.w	_LAB_3d122
-	moveq	#0,d0
-	bra.w	_LAB_3d134
+; _FUN_3d116 [$3d116-$3d146] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d146   [$3d146]
-; called from: _FUN_3b63e
-;----------------------------------------------------------------------
-_FUN_3d146:
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	32(sp),a3
-	move.l	36(sp),d5
-	move.l	40(sp),d6
-	movea.l	d5,a0
-	clr.l	(a0)
-	moveq	#0,d4
-	move.w	d4,d3
-	clr.w	-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70ab6(a4)
-	movea.l	d0,a2
-	adda.l	#$ffffffff,a2
-	addq.w	#6,sp
-	bra.w	_LAB_3d1c8
-_LAB_3d172:
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_3d1ac
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,d3
-	subi.w	#$30,d3
-	move.w	d4,d2
-_LAB_3d18e:
-	tst.w	d2
-	bls.w	_LAB_3d1a2
-	swap	d3
-	clr.w	d3
-	swap	d3
-	mulu.w	#$a,d3
-	addi.w	#$ffff,d2
-	bra.w	_LAB_3d18e
-_LAB_3d1a2:
-	moveq	#0,d0
-	move.w	d3,d0
-	movea.l	d5,a0
-	add.l	d0,(a0)
-	bra.w	_LAB_3d1c4
-_LAB_3d1ac:
-	move.l	a3,-(sp)
-	jsr	_ALV_70bee(a4)
-	sub.w	d4,d0
-	addi.w	#$ffff,d0
-	movea.l	d6,a0
-	move.w	d0,(a0)
-	addq.w	#4,sp
-_LAB_3d1be:
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
-_LAB_3d1c4:
-	addq.w	#1,d4
-	subq.l	#1,a2
-_LAB_3d1c8:
-	cmpa.l	a3,a2
-	bcc.w	_LAB_3d172
-	movea.l	d6,a0
-	clr.w	(a0)
-	bra.w	_LAB_3d1be
+; _FUN_3d146 [$3d146-$3d1d2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d1d2   [$3d1d2]
-; called from: _FUN_3b63e
-;----------------------------------------------------------------------
-_FUN_3d1d2:
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	32(sp),a3
-	move.l	36(sp),d5
-	move.l	40(sp),d6
-	movea.l	d5,a0
-	clr.l	(a0)
-	moveq	#0,d4
-	moveq	#0,d0
-	move.w	d4,d0
-	move.l	d0,d3
-	clr.w	-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70ab6(a4)
-	movea.l	d0,a2
-	adda.l	#$ffffffff,a2
-	addq.w	#6,sp
-	bra.w	_LAB_3d258
-_LAB_3d202:
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_3d23c
-	move.b	(a2),d0
-	ext.w	d0
-	subi.w	#$30,d0
-	ext.l	d0
-	move.l	d0,d3
-	move.w	d4,d2
-_LAB_3d220:
-	tst.w	d2
-	bls.w	_LAB_3d236
-	move.l	d3,d0
-	move.l	d0,d1
-	lsl.l	#2,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	move.l	d0,d3
-	addi.w	#$ffff,d2
-	bra.w	_LAB_3d220
-_LAB_3d236:
-	movea.l	d5,a0
-	add.l	d3,(a0)
-	bra.w	_LAB_3d254
-_LAB_3d23c:
-	move.l	a3,-(sp)
-	jsr	_ALV_70bee(a4)
-	sub.w	d4,d0
-	addi.w	#$ffff,d0
-	movea.l	d6,a0
-	move.w	d0,(a0)
-	addq.w	#4,sp
-_LAB_3d24e:
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
-_LAB_3d254:
-	addq.w	#1,d4
-	subq.l	#1,a2
-_LAB_3d258:
-	cmpa.l	a3,a2
-	bcc.w	_LAB_3d202
-	movea.l	d6,a0
-	clr.w	(a0)
-	bra.w	_LAB_3d24e
+; _FUN_3d1d2 [$3d1d2-$3d262] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d262   [$3d262]
-;----------------------------------------------------------------------
-_FUN_3d262:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	16(sp),a3
-	move.l	a3,-(sp)
-	jsr	_ALV_70bee(a4)
-	move.w	d0,d2
-	movea.w	28(sp),a0
-	movea.l	a0,a2
-	adda.l	24(sp),a2
-	adda.l	#$ffffffff,a2
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	movea.w	d2,a0
-	adda.l	a2,a0
-	move.l	a0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70a20(a4)
-	lea	24(sp),sp
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _FUN_3d262 [$3d262-$3d2ae] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d2ae   [$3d2ae]
-; called from: $70590, _FUN_21160, _FUN_38b80
-;----------------------------------------------------------------------
-_FUN_3d2ae:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.w	20(sp),d2
-	move.w	22(sp),d3
-	movea.w	d2,a0
-	movea.w	d3,a1
-	adda.l	a1,a0
-	adda.l	a2,a0
-	adda.l	#$ffffffff,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70bee(a4)
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	movea.w	d2,a0
-	adda.l	a2,a0
-	adda.l	#$ffffffff,a0
-	move.l	a0,-(sp)
-	movea.w	d2,a0
-	movea.w	d3,a1
-	adda.l	a1,a0
-	adda.l	a2,a0
-	adda.l	#$ffffffff,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)
-	lea	10(sp),sp
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_3d2ae [$3d2ae-$3d302] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d302   [$3d302]
-; called from: $70596, _FUN_10eb0, _FUN_10ef6, _FUN_1586c, _FUN_1930c, _FUN_2051a, _FUN_2147e, _FUN_21a2a ...
-;----------------------------------------------------------------------
-_FUN_3d302:
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	32(sp),a3
-	move.w	36(sp),d6
-	movea.l	38(sp),a2
-	cmp.w	2(a2),d6
-	ble.w	_LAB_3d32e
-	move.w	2(a2),-(sp)
-	move.w	d6,-(sp)
-	pea	_LAB_3d3be(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#8,sp
-_LAB_3d328:
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
-_LAB_3d32e:
-	moveq	#0,d3
-_LAB_3d330:
-	moveq	#0,d0
-	move.b	d3,d0
-	move.b	8(a2,d0.w),d4
-	cmpi.b	#$ff,d4
-	bne.w	_LAB_3d34e
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	(a2),d1
-	subq.w	#1,d1
-	cmp.w	d1,d0
-	bge.w	_LAB_3d34e
-	addq.b	#1,d3
-	bra.w	_LAB_3d330
-_LAB_3d34e:
-	moveq	#0,d2
-_LAB_3d350:
-	cmpi.b	#8,d2
-	bcc.w	_LAB_3d36a
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	moveq	#0,d0
-	move.b	d4,d0
-	and.w	d0,d1
-	beq.w	_LAB_3d36a
-	addq.b	#1,d2
-	bra.w	_LAB_3d350
-_LAB_3d36a:
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.w	#3,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	move.w	d0,d5
-	add.w	d1,d5
-	cmp.w	(a2),d5
-	blt.w	_LAB_3d392
-	move.w	(a2),-(sp)
-	move.w	d5,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	pea	_LAB_3d3dd(pc)
-	jsr	_ALV_7088e(a4)
-	clr.l	(a3)
-	addq.w	#8,sp
-	bra.w	_LAB_3d328
-_LAB_3d392:
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	moveq	#0,d0
-	move.b	d3,d0
-	movea.l	d0,a0
-	adda.l	a2,a0
-	addq.l	#8,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	or.w	d0,d1
-	move.b	d1,(a0)
-	move.w	d5,d0
-	muls.w	2(a2),d0
-	ext.l	d0
-	add.l	4(a2),d0
-	move.l	d0,(a3)
-	bra.w	_LAB_3d328
+; _FUN_3d302 [$3d302-$3d3be] is implemented in C (src/)
 _LAB_3d3be:
 	dc.b	'New memory size error! (%d/%d)',0
 _LAB_3d3dd:

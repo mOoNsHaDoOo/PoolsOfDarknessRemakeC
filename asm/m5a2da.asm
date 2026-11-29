@@ -24,9 +24,9 @@
 	xref	_DAT_7573e
 	xref	_DAT_75746
 	xref	_DAT_7574a
-	xref	_DAT_77f82
+	xref	_DOSBase
 	xref	_DAT_77f90
-	xref	_DAT_77f94
+	xref	_SysBase
 
 	section	text,code
 
@@ -217,7 +217,7 @@ _LAB_5a472:
 _LAB_5a478:
 	move.l	sp,_DAT_77f90(a4)
 	movea.l	($4).w,a6
-	move.l	a6,_DAT_77f94(a4)
+	move.l	a6,_SysBase(a4)
 	movem.l	d0/a0,-(sp)
 	btst	#4,297(a6)
 	beq.w	_LAB_5a4a0
@@ -229,7 +229,7 @@ _LAB_5a49a:
 _LAB_5a4a0:
 	lea	_LAB_5a4c2(pc),a1
 	jsr	-408(a6)
-	move.l	d0,_DAT_77f82(a4)
+	move.l	d0,_DOSBase(a4)
 	bne.w	_LAB_5a4ba
 	move.l	#$38007,d7
 	jsr	-108(a6)

@@ -4,18 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_35790
+	xdef	_LAB_357da
 	xdef	_FUN_357de
-	xref	_ALV_7017a
+	xref	_FUN_35790
 	xref	_ALV_70384
 	xref	_ALV_703ea
 	xref	_ALV_70594
 	xref	_ALV_7059a
-	xref	_ALV_708dc
 	xref	_ALV_70a26
 	xref	_ALV_70a98
-	xref	_ALV_70aaa
-	xref	_ALV_70be8
 	xref	_DAT_74e24
 	xref	_DAT_757a2
 	xref	_DAT_76ae0
@@ -24,31 +21,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_35790   [$35790]
-; called from: $7042e, _FUN_28604
-;----------------------------------------------------------------------
-_FUN_35790:
-	link.w	a5,#$ffae
-	movea.l	8(a5),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)
-	pea	-81(a5)
-	jsr	_ALV_7017a(a4)
-	move.w	#1,-(sp)
-	pea	_LAB_357da(pc)
-	pea	-81(a5)
-	jsr	_ALV_70aaa(a4)
-	clr.l	-(sp)
-	move.w	#3,-(sp)
-	pea	-81(a5)
-	move.w	#$53,-(sp)
-	jsr	_ALV_708dc(a4)
-	lea	34(sp),sp
-	unlk	a5
-	rts
+; _FUN_35790 [$35790-$357da] is implemented in C (src/)
 _LAB_357da:
 	dc.b	$70,$63,$00,$00
 

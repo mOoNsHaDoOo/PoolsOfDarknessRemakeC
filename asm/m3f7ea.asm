@@ -5,12 +5,13 @@
 	include	"pod.i"
 
 	xdef	_FUN_3f7ea
-	xdef	_FUN_3fa40
-	xdef	_FUN_3fa6c
+	xdef	_LAB_3fade
 	xref	_FUN_3b94e
 	xref	_FUN_3be9a
 	xref	_FUN_3c114
 	xref	_FUN_3f560
+	xref	_FUN_3fa40
+	xref	_FUN_3fa6c
 	xref	_ALV_701b6
 	xref	_ALV_701bc
 	xref	_ALV_701c2
@@ -26,26 +27,11 @@
 	xref	_ALV_70540
 	xref	_ALV_70552
 	xref	_ALV_706cc
-	xref	_ALV_70876
-	xref	_ALV_7088e
-	xref	_ALV_70ae6
-	xref	_ALV_70af2
-	xref	_ALV_70b04
-	xref	_ALV_70b0a
-	xref	_ALV_70b10
-	xref	_ALV_70b28
-	xref	_ALV_70c84
-	xref	_ALV_70c8a
-	xref	_ALV_70c90
-	xref	_ALV_70c96
 	xref	_DAT_73412
 	xref	_DAT_73416
 	xref	_DAT_7347a
 	xref	_DAT_7355a
-	xref	_DAT_74ff5
-	xref	_DAT_74ff6
-	xref	_DAT_74ff7
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_DAT_75b12
@@ -69,7 +55,7 @@ _FUN_3f7ea:
 	clr.b	_DAT_779bf(a4)
 	jsr	_ALV_70288(a4)
 	move.b	#1,_DAT_779bf(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	move.w	#$c,-(sp)
 	pea	_DAT_76c40(a4)
@@ -141,14 +127,14 @@ _LAB_3f89a:
 	bra.w	_LAB_3f8f4
 _LAB_3f8c6:
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	move.b	#$ff,d2
 	lea	14(sp),sp
@@ -291,74 +277,9 @@ _LAB_3fa2c:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3fa40   [$3fa40]
-; called from: _FUN_3faf0, _FUN_3fcf4
-;----------------------------------------------------------------------
-_FUN_3fa40:
-	tst.b	_DAT_74ff7(a4)
-	beq.w	_LAB_3fa6a
-	tst.b	_DAT_74ff6(a4)
-	beq.w	_LAB_3fa6a
-	jsr	_ALV_70c90(a4)
-	jsr	_ALV_70c84(a4)
-	jsr	_ALV_70ae6(a4)
-	move.b	_DAT_74ff5(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b0a(a4)
-	clr.b	_DAT_74ff6(a4)
-	addq.w	#2,sp
-_LAB_3fa6a:
-	rts
+; _FUN_3fa40 [$3fa40-$3fa6c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3fa6c   [$3fa6c]
-; called from: _FUN_3faf0
-;----------------------------------------------------------------------
-_FUN_3fa6c:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	tst.b	_DAT_74ff7(a4)
-	bne.w	_LAB_3fa98
-	tst.w	d2
-	beq.w	_LAB_3fa96
-	jsr	_ALV_70b28(a4)
-	move.w	#6,-(sp)
-	jsr	_ALV_70876(a4)
-	jsr	_ALV_70b28(a4)
-	addq.w	#2,sp
-_LAB_3fa90:
-	movem.l	(sp)+,d2
-	rts
-_LAB_3fa96:
-	moveq	#0,d2
-_LAB_3fa98:
-	tst.b	_DAT_74ff7(a4)
-	beq.w	_LAB_3fadc
-	jsr	_ALV_70b10(a4)
-	move.b	d0,_DAT_74ff5(a4)
-	jsr	_ALV_70b04(a4)
-	clr.w	-(sp)
-	jsr	_ALV_70b0a(a4)
-	jsr	_ALV_70af2(a4)
-	movea.w	d2,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70c96(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_3face
-	move.w	d2,-(sp)
-	pea	_LAB_3fade(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#6,sp
-_LAB_3face:
-	clr.l	-(sp)
-	jsr	_ALV_70c8a(a4)
-	move.b	#1,_DAT_74ff6(a4)
-	addq.w	#4,sp
-_LAB_3fadc:
-	bra.w	_LAB_3fa90
+; _FUN_3fa6c [$3fa6c-$3fade] is implemented in C (src/)
 _LAB_3fade:
 	dc.b	'Song not found %d',0
 

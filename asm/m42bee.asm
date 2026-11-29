@@ -4,55 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42bee
-	xdef	_FUN_42c24
-	xref	_FUN_45e88
-	xref	_ALV_7012c
-	xref	_DAT_758e2
-	xref	_DAT_76c53
+	xdef	_LAB_42c22
+	xdef	_LAB_42c42
+	xref	_FUN_42bee
+	xref	_FUN_42c24
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42bee   [$42bee]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42bee:
-	move.b	#1,_DAT_76c53(a4)
-	pea	_LAB_42c22(pc)
-	move.w	#8,-(sp)
-	move.w	#$a,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_42bee [$42bee-$42c22] is implemented in C (src/)
 _LAB_42c22:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_42c24   [$42c24]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42c24:
-	pea	_LAB_42c42(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_42c24 [$42c24-$42c42] is implemented in C (src/)
 _LAB_42c42:
 	dc.b	'is protected',0
 	dc.b	$00

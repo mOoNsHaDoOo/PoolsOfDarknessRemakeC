@@ -96,8 +96,8 @@
 	xref	_LAB_5b930
 	xref	_FUN_5c1d6
 	xref	_FUN_5c2ba
-	xref	_DAT_738da
-	xref	_DAT_738de
+	xref	_GfxBase
+	xref	_IntuitionBase
 	xref	_DAT_73fae
 	xref	_DAT_73fb4
 	xref	_DAT_74538
@@ -109,9 +109,9 @@
 	xref	_DAT_74876
 	xref	_DAT_7487a
 	xref	_DAT_74886
-	xref	_DAT_77f82
+	xref	_DOSBase
 	xref	_DAT_77f90
-	xref	_DAT_77f94
+	xref	_SysBase
 	xref	_DAT_77f98
 	xref	_DAT_77fa2
 	xref	_DAT_77fa6
@@ -221,7 +221,7 @@ _FUN_5a950:
 	movem.l	d2/a2-a3/a6,-(sp)
 	movea.l	20(sp),a3
 	moveq	#-1,d0
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-330(a6)
 	ext.w	d0
 	ext.l	d0
@@ -235,13 +235,13 @@ _LAB_5a972:
 _LAB_5a978:
 	move.l	#$10001,d1
 	moveq	#$22,d0
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-198(a6)
 	movea.l	d0,a2
 	tst.l	d0
 	bne.w	_LAB_5a99c
 	move.l	d2,d0
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-336(a6)
 	moveq	#0,d0
 	bra.w	_LAB_5a972
@@ -252,13 +252,13 @@ _LAB_5a99c:
 	clr.b	14(a2)
 	move.b	d2,15(a2)
 	suba.l	a1,a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-294(a6)
 	move.l	d0,16(a2)
 	move.l	a3,d0
 	beq.w	_LAB_5a9d2
 	movea.l	a2,a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-354(a6)
 	bra.w	_LAB_5a9de
 _LAB_5a9d2:
@@ -280,18 +280,18 @@ _FUN_5a9e2:
 	tst.l	10(a2)
 	beq.w	_LAB_5a9fa
 	movea.l	a2,a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-360(a6)
 _LAB_5a9fa:
 	move.b	#$ff,8(a2)
 	move.l	#$ffffffff,20(a2)
 	moveq	#0,d0
 	move.b	15(a2),d0
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-336(a6)
 	moveq	#$22,d0
 	movea.l	a2,a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)
 	movem.l	(sp)+,a2/a6
 	rts
@@ -334,7 +334,7 @@ _LAB_5aa56:
 _LAB_5aa5c:
 	move.l	#$10001,d1
 	move.l	d2,d0
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-198(a6)
 	movea.l	d0,a2
 	tst.l	d0
@@ -367,7 +367,7 @@ _LAB_5aa9a:
 	moveq	#0,d0
 	move.w	18(a2),d0
 	movea.l	a2,a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)
 	bra.w	_LAB_5aa94
 
@@ -567,7 +567,7 @@ _LAB_5abd8:
 	add.l	d1,d0
 	lsl.l	#1,d0
 	movea.l	_DAT_77f98(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)
 _LAB_5abf8:
 	tst.l	_DAT_77fbe(a4)
@@ -578,7 +578,7 @@ _LAB_5ac04:
 	tst.l	_DAT_73fb4(a4)
 	beq.w	_LAB_5ac16
 	move.l	_DAT_73fb4(a4),d1
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	jsr	-90(a6)
 _LAB_5ac16:
 	tst.l	_DAT_77fc2(a4)
@@ -589,25 +589,25 @@ _LAB_5ac24:
 	tst.l	_DAT_77fca(a4)
 	beq.w	_LAB_5ac36
 	movea.l	_DAT_77fca(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)
 _LAB_5ac36:
 	tst.l	_DAT_77fce(a4)
 	beq.w	_LAB_5ac48
 	movea.l	_DAT_77fce(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)
 _LAB_5ac48:
 	tst.l	_DAT_77fd2(a4)
 	beq.w	_LAB_5ac5a
 	movea.l	_DAT_77fd2(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)
 _LAB_5ac5a:
 	tst.l	_DAT_77fd6(a4)
 	beq.w	_LAB_5ac6c
 	movea.l	_DAT_77fd6(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)
 _LAB_5ac6c:
 	movem.l	a5-a6,-(sp)
@@ -628,26 +628,26 @@ _LAB_5ac8c:
 	movea.w	_DAT_77fac(a4),a0
 	move.l	a0,d0
 	movea.l	_DAT_77fae(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)
 	move.w	_DAT_77faa(a4),d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
 	movea.l	_DAT_77fa6(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)
 _LAB_5acc2:
 	bra.w	_LAB_5acd8
 _LAB_5acc4:
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-132(a6)
 	movea.l	_DAT_77fa2(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	jsr	-378(a6)
 _LAB_5acd8:
-	movea.l	_DAT_77f82(a4),a1
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_DOSBase(a4),a1
+	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)
 	move.l	d3,d0
 	movea.l	_DAT_77f90(a4),sp
@@ -693,7 +693,7 @@ _LAB_5ad2c:
 	btst	#7,4(a2)
 	bne.w	_LAB_5ad3e
 	move.l	(a2),d1
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	jsr	-36(a6)
 _LAB_5ad3e:
 	clr.l	(a2)
@@ -718,7 +718,7 @@ _FUN_5ad44:
 ;----------------------------------------------------------------------
 _FUN_5ad56:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
 	jsr	-36(a6)
 	movea.l	(sp)+,a6
@@ -730,7 +730,7 @@ _FUN_5ad56:
 ;----------------------------------------------------------------------
 _FUN_5ad68:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
 	jsr	-120(a6)
 	movea.l	(sp)+,a6
@@ -742,7 +742,7 @@ _FUN_5ad68:
 ;----------------------------------------------------------------------
 _FUN_5ad7a:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
 	jsr	-72(a6)
 	movea.l	(sp)+,a6
@@ -754,7 +754,7 @@ _FUN_5ad7a:
 ;----------------------------------------------------------------------
 _FUN_5ad8c:
 	movem.l	d2/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
 	jsr	-108(a6)
 	movem.l	(sp)+,d2/a6
@@ -766,7 +766,7 @@ _FUN_5ad8c:
 ;----------------------------------------------------------------------
 _FUN_5ada4:
 	movem.l	d2/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
 	jsr	-102(a6)
 	movem.l	(sp)+,d2/a6
@@ -778,7 +778,7 @@ _FUN_5ada4:
 ;----------------------------------------------------------------------
 _FUN_5adbc:
 	movem.l	d2/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
 	jsr	-114(a6)
 	movem.l	(sp)+,d2/a6
@@ -790,7 +790,7 @@ _FUN_5adbc:
 ;----------------------------------------------------------------------
 _FUN_5add4:
 	movem.l	d2/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
 	jsr	-84(a6)
 	movem.l	(sp)+,d2/a6
@@ -802,7 +802,7 @@ _FUN_5add4:
 ;----------------------------------------------------------------------
 _FUN_5adec:
 	movem.l	d2/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
 	jsr	-30(a6)
 	movem.l	(sp)+,d2/a6
@@ -814,7 +814,7 @@ _FUN_5adec:
 ;----------------------------------------------------------------------
 _FUN_5ae04:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	jsr	-60(a6)
 	movea.l	(sp)+,a6
 	rts
@@ -825,7 +825,7 @@ _FUN_5ae04:
 ;----------------------------------------------------------------------
 _FUN_5ae12:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
 	jsr	-210(a6)
 	movea.l	(sp)+,a6
@@ -837,7 +837,7 @@ _FUN_5ae12:
 ;----------------------------------------------------------------------
 _FUN_5ae24:
 	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	16(sp),d1-d3
 	jsr	-42(a6)
 	movem.l	(sp)+,d2-d3/a6
@@ -849,7 +849,7 @@ _FUN_5ae24:
 ;----------------------------------------------------------------------
 _FUN_5ae3c:
 	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	16(sp),d1-d3
 	jsr	-66(a6)
 	movem.l	(sp)+,d2-d3/a6
@@ -861,7 +861,7 @@ _FUN_5ae3c:
 ;----------------------------------------------------------------------
 _FUN_5ae54:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
 	jsr	-90(a6)
 	movea.l	(sp)+,a6
@@ -873,7 +873,7 @@ _FUN_5ae54:
 ;----------------------------------------------------------------------
 _FUN_5ae66:
 	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DAT_77f82(a4),a6
+	movea.l	_DOSBase(a4),a6
 	movem.l	16(sp),d1-d3
 	jsr	-48(a6)
 	movem.l	(sp)+,d2-d3/a6
@@ -885,7 +885,7 @@ _FUN_5ae66:
 ;----------------------------------------------------------------------
 _FUN_5ae7e:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-480(a6)
 	movea.l	(sp)+,a6
@@ -897,7 +897,7 @@ _FUN_5ae7e:
 ;----------------------------------------------------------------------
 _FUN_5ae90:
 	movem.l	a2-a3/a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movem.l	16(sp),a1-a3
 	jsr	-282(a6)
 	movem.l	(sp)+,a2-a3/a6
@@ -909,7 +909,7 @@ _FUN_5ae90:
 ;----------------------------------------------------------------------
 _FUN_5aea8:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movem.l	8(sp),d0-d1
 	jsr	-198(a6)
 	movea.l	(sp)+,a6
@@ -921,7 +921,7 @@ _FUN_5aea8:
 ;----------------------------------------------------------------------
 _FUN_5aebc:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	move.l	8(sp),d1
 	jsr	-216(a6)
 	movea.l	(sp)+,a6
@@ -933,7 +933,7 @@ _FUN_5aebc:
 ;----------------------------------------------------------------------
 _FUN_5aece:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-450(a6)
 	movea.l	(sp)+,a6
@@ -945,7 +945,7 @@ _FUN_5aece:
 ;----------------------------------------------------------------------
 _FUN_5aee0:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-414(a6)
 	movea.l	(sp)+,a6
@@ -957,7 +957,7 @@ _FUN_5aee0:
 ;----------------------------------------------------------------------
 _FUN_5aef2:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-456(a6)
 	movea.l	(sp)+,a6
@@ -969,7 +969,7 @@ _FUN_5aef2:
 ;----------------------------------------------------------------------
 _FUN_5af04:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-294(a6)
 	movea.l	(sp)+,a6
@@ -981,7 +981,7 @@ _FUN_5af04:
 ;----------------------------------------------------------------------
 _FUN_5af16:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
 	jsr	-210(a6)
@@ -994,7 +994,7 @@ _FUN_5af16:
 ;----------------------------------------------------------------------
 _FUN_5af2c:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-372(a6)
 	movea.l	(sp)+,a6
@@ -1006,7 +1006,7 @@ _FUN_5af2c:
 ;----------------------------------------------------------------------
 _FUN_5af3e:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a0
 	movem.l	12(sp),d0/a1
 	move.l	20(sp),d1
@@ -1020,7 +1020,7 @@ _FUN_5af3e:
 ;----------------------------------------------------------------------
 _FUN_5af5a:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
 	jsr	-552(a6)
@@ -1033,7 +1033,7 @@ _FUN_5af5a:
 ;----------------------------------------------------------------------
 _FUN_5af70:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-288(a6)
 	movea.l	(sp)+,a6
@@ -1045,7 +1045,7 @@ _FUN_5af70:
 ;----------------------------------------------------------------------
 _FUN_5af82:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-462(a6)
 	movea.l	(sp)+,a6
@@ -1057,7 +1057,7 @@ _FUN_5af82:
 ;----------------------------------------------------------------------
 _FUN_5af94:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
 	jsr	-300(a6)
@@ -1070,7 +1070,7 @@ _FUN_5af94:
 ;----------------------------------------------------------------------
 _FUN_5afaa:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	move.l	8(sp),d0
 	jsr	-318(a6)
 	movea.l	(sp)+,a6
@@ -1082,7 +1082,7 @@ _FUN_5afaa:
 ;----------------------------------------------------------------------
 _FUN_5afbc:
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94(a4),a6
+	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	jsr	-474(a6)
 	movea.l	(sp)+,a6
@@ -1094,7 +1094,7 @@ _FUN_5afbc:
 ;----------------------------------------------------------------------
 _FUN_5afce:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	jsr	-462(a6)
 	movea.l	(sp)+,a6
 	rts
@@ -1105,7 +1105,7 @@ _FUN_5afce:
 ;----------------------------------------------------------------------
 _FUN_5afdc:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	movem.l	8(sp),a0-a1
 	move.l	16(sp),d0
 	jsr	-192(a6)
@@ -1118,7 +1118,7 @@ _FUN_5afdc:
 ;----------------------------------------------------------------------
 _FUN_5aff4:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	jsr	-456(a6)
 	movea.l	(sp)+,a6
 	rts
@@ -1129,7 +1129,7 @@ _FUN_5aff4:
 ;----------------------------------------------------------------------
 _FUN_5b002:
 	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	movea.l	16(sp),a1
 	movem.l	20(sp),d0-d3
 	jsr	-306(a6)
@@ -1142,7 +1142,7 @@ _FUN_5b002:
 ;----------------------------------------------------------------------
 _FUN_5b01e:
 	movem.l	d2-d5/a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	movea.l	24(sp),a1
 	movem.l	28(sp),d0-d5
 	jsr	-396(a6)
@@ -1155,7 +1155,7 @@ _FUN_5b01e:
 ;----------------------------------------------------------------------
 _FUN_5b03a:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
 	jsr	-342(a6)
@@ -1168,7 +1168,7 @@ _FUN_5b03a:
 ;----------------------------------------------------------------------
 _FUN_5b050:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
 	jsr	-348(a6)
@@ -1181,7 +1181,7 @@ _FUN_5b050:
 ;----------------------------------------------------------------------
 _FUN_5b066:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
 	jsr	-354(a6)
@@ -1194,7 +1194,7 @@ _FUN_5b066:
 ;----------------------------------------------------------------------
 _FUN_5b07c:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738da(a4),a6
+	movea.l	_GfxBase(a4),a6
 	jsr	-228(a6)
 	movea.l	(sp)+,a6
 	rts
@@ -1205,7 +1205,7 @@ _FUN_5b07c:
 ;----------------------------------------------------------------------
 _FUN_5b08a:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-54(a6)
 	movea.l	(sp)+,a6
@@ -1217,7 +1217,7 @@ _FUN_5b08a:
 ;----------------------------------------------------------------------
 _FUN_5b09c:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-66(a6)
 	movea.l	(sp)+,a6
@@ -1229,7 +1229,7 @@ _FUN_5b09c:
 ;----------------------------------------------------------------------
 _FUN_5b0ae:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-72(a6)
 	movea.l	(sp)+,a6
@@ -1241,7 +1241,7 @@ _FUN_5b0ae:
 ;----------------------------------------------------------------------
 _FUN_5b0c0:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-198(a6)
 	movea.l	(sp)+,a6
@@ -1253,7 +1253,7 @@ _FUN_5b0c0:
 ;----------------------------------------------------------------------
 _FUN_5b0d2:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-204(a6)
 	movea.l	(sp)+,a6
@@ -1265,7 +1265,7 @@ _FUN_5b0d2:
 ;----------------------------------------------------------------------
 _FUN_5b0e4:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	jsr	-252(a6)
 	movea.l	(sp)+,a6
@@ -1277,7 +1277,7 @@ _FUN_5b0e4:
 ;----------------------------------------------------------------------
 _FUN_5b0f6:
 	movem.l	d2-d3/a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movem.l	16(sp),a0-a1
 	movem.l	24(sp),d0-d3
 	jsr	-270(a6)
@@ -1290,7 +1290,7 @@ _FUN_5b0f6:
 ;----------------------------------------------------------------------
 _FUN_5b114:
 	move.l	a6,-(sp)
-	movea.l	_DAT_738de(a4),a6
+	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	move.l	12(sp),d0
 	jsr	-282(a6)

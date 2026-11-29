@@ -4,68 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3237a
-	xref	_FUN_339c6
-	xref	_ALV_701e6
-	xref	_ALV_70210
-	xref	_ALV_70216
-	xref	_ALV_7021c
-	xref	_ALV_70288
-	xref	_ALV_7029a
-	xref	_DAT_757a8
-	xref	_DAT_77a6e
+	xdef	_LAB_3240a
+	xdef	_LAB_3241b
+	xref	_FUN_3237a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3237a   [$3237a]
-; called from: _FUN_3190a
-;----------------------------------------------------------------------
-_FUN_3237a:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	move.l	_DAT_77a6e(a4),-4(a5)
-	jsr	_ALV_70288(a4)
-	pea	-4(a5)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	pea	_LAB_3240a(pc)
-	jsr	_ALV_7029a(a4)
-	tst.l	-4(a5)
-	lea	12(sp),sp
-	beq.w	_LAB_32402
-	move.l	-4(a5),_DAT_77a6e(a4)
-	move.l	a2,-(sp)
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_FUN_339c6
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_323d4
-	pea	_LAB_3241b(pc)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_32402
-_LAB_323d4:
-	move.l	a2,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70216(a4)
-	cmpi.b	#$49,46(a2)
-	addq.w	#8,sp
-	bne.w	_LAB_323ec
-	clr.l	66(a2)
-_LAB_323ec:
-	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_70210(a4)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_701e6(a4)
-	lea	12(sp),sp
-_LAB_32402:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _FUN_3237a [$3237a-$3240a] is implemented in C (src/)
 _LAB_3240a:
 	dc.b	'Trade with whom?',0
 _LAB_3241b:

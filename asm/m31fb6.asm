@@ -15,8 +15,8 @@
 	xref	_ALV_707ec
 	xref	_DAT_71329
 	xref	_DAT_7147c
-	xref	_DAT_72726
-	xref	_DAT_757a8
+	xref	_SpellTable
+	xref	_CurrentPlayer
 	xref	_DAT_75b12
 	xref	_DAT_76968
 	xref	_DAT_77703
@@ -32,7 +32,7 @@ _FUN_31fb6:
 	movea.l	36(sp),a3
 	move.b	41(sp),d5
 	moveq	#0,d4
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	move.b	65(a3),d6
 	andi.b	#$7f,d6
 	moveq	#0,d0
@@ -110,7 +110,7 @@ _LAB_32066:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmpi.b	#2,0(a0,d1.l)
 	bne.w	_LAB_320c8
 	moveq	#0,d0
@@ -120,7 +120,7 @@ _LAB_32066:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmpi.b	#5,1(a0,d1.l)
 	bne.w	_LAB_320c8
 	addq.b	#1,d4
@@ -192,7 +192,7 @@ _FUN_3212a:
 	movea.l	24(sp),a2
 	move.b	65(a2),d4
 	andi.b	#$80,d4
-	movea.l	_DAT_757a8(a4),a3
+	movea.l	_CurrentPlayer(a4),a3
 	tst.b	53(a2)
 	beq.w	_LAB_3216c
 	tst.b	55(a2)

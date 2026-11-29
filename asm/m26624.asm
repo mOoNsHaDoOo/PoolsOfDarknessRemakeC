@@ -4,40 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_26624
-	xref	_ALV_700f6
-	xref	_DAT_75b12
-	xref	_DAT_77900
+	xdef	_LAB_2666c
+	xref	_FUN_26624
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_26624   [$26624]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_26624:
-	movem.l	a2,-(sp)
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_26666
-	tst.b	17(sp)
-	bne.w	_LAB_26666
-	tst.b	_DAT_77900(a4)
-	beq.w	_LAB_26666
-	movea.l	8(sp),a0
-	movea.l	64(a0),a0
-	movea.l	12(a0),a2
-	moveq	#0,d0
-	move.b	198(a2),d0
-	andi.w	#$20,d0
-	bne.w	_LAB_26666
-	pea	_LAB_2666c(pc)
-	move.w	#6,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700f6(a4)
-	lea	10(sp),sp
-_LAB_26666:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_26624 [$26624-$2666c] is implemented in C (src/)
 _LAB_2666c:
 	dc.b	'is beheaded',0
 

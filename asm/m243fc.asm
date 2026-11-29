@@ -4,48 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_243fc
-	xref	_ALV_700f6
-	xref	_ALV_700fc
-	xref	_ALV_7024c
-	xref	_DAT_75b10
+	xdef	_LAB_24458
+	xref	_FUN_243fc
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_243fc   [$243fc]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_243fc:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	tst.b	17(a5)
-	bne.w	_LAB_24450
-	pea	-4(a5)
-	move.w	#$37,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_24436
-	pea	_LAB_24458(pc)
-	move.w	#6,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700f6(a4)
-	lea	10(sp),sp
-_LAB_24436:
-	move.b	#1,_DAT_75b10(a4)
-	clr.l	-(sp)
-	move.w	#$f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.b	_DAT_75b10(a4)
-	lea	10(sp),sp
-_LAB_24450:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _FUN_243fc [$243fc-$24458] is implemented in C (src/)
 _LAB_24458:
 	dc.b	'dies from poison',0
 	dc.b	$00

@@ -4,70 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_35516
-	xref	_FUN_3516c
-	xref	_FUN_352d8
-	xref	_ALV_7021c
-	xref	_DAT_77934
+	xdef	_LAB_3558a
+	xdef	_LAB_3558d
+	xref	_FUN_35516
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_35516   [$35516]
-; called from: $70422, _FUN_28112, _FUN_283de
-;----------------------------------------------------------------------
-_FUN_35516:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a2
-	movea.l	16(sp),a3
-	jsr	_FUN_3516c
-	tst.b	d0
-	bne.w	_LAB_35534
-	clr.l	(a3)
-	clr.l	(a2)
-_LAB_3552e:
-	movem.l	(sp)+,a2-a3
-	rts
-_LAB_35534:
-	move.b	_DAT_77934(a4),d0
-	ext.w	d0
-	bra.w	_LAB_35560
-_LAB_3553c:
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	pea	_LAB_3558a(pc)
-	jsr	_FUN_352d8
-	lea	12(sp),sp
-	bra.w	_LAB_35568
-_LAB_3554e:
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	pea	_LAB_3558d(pc)
-	jsr	_FUN_352d8
-	lea	12(sp),sp
-	bra.w	_LAB_35568
-_LAB_35560:
-	subq.w	#1,d0
-	beq.w	_LAB_3553c
-	subq.w	#1,d0
-	beq.w	_LAB_3554e
-_LAB_35568:
-	tst.l	(a2)
-	bne.w	_LAB_35588
-	tst.b	21(sp)
-	beq.w	_LAB_3557a
-	lea	_LAB_35591(pc),a0
-	move.l	a0,d0
-	bra.w	_LAB_35580
-_LAB_3557a:
-	lea	_LAB_355aa(pc),a0
-	move.l	a0,d0
-_LAB_35580:
-	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-_LAB_35588:
-	bra.w	_LAB_3552e
+; _FUN_35516 [$35516-$3558a] is implemented in C (src/)
 _LAB_3558a:
 	dc.b	$70,$63,$00
 _LAB_3558d:

@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_41552
 	xdef	_FUN_415ce
+	xref	_FUN_41552
 	xref	_ALV_700fc
 	xref	_ALV_70126
 	xref	_ALV_70174
@@ -30,64 +30,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_41552   [$41552]
-; called from: _FUN_415ce
-;----------------------------------------------------------------------
-_FUN_41552:
-	movem.l	d2-d3/a2,-(sp)
-	move.b	17(sp),d2
-	movea.l	18(sp),a2
-	move.b	(a2),d0
-	cmp.b	d2,d0
-	bls.w	_LAB_41580
-	moveq	#0,d0
-	move.b	(a2),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	sub.w	d1,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#2,d0
-	add.l	d1,d0
-	addi.w	#$32,d0
-	move.b	d0,_DAT_77b7a(a4)
-	bra.w	_LAB_415a4
-_LAB_41580:
-	move.b	(a2),d0
-	cmp.b	d2,d0
-	bcc.w	_LAB_4159e
-	moveq	#0,d0
-	move.b	_DAT_77b7b(a4),d0
-	moveq	#0,d1
-	move.b	(a2),d1
-	sub.w	d1,d0
-	add.w	d0,d0
-	moveq	#$32,d1
-	sub.w	d0,d1
-	move.b	d1,_DAT_77b7a(a4)
-	bra.w	_LAB_415a4
-_LAB_4159e:
-	move.b	#$32,_DAT_77b7a(a4)
-_LAB_415a4:
-	move.w	#$64,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	moveq	#0,d1
-	move.b	_DAT_77b7a(a4),d1
-	cmp.w	d1,d0
-	addq.w	#4,sp
-	bgt.w	_LAB_415c0
-	moveq	#1,d0
-	bra.w	_LAB_415c2
-_LAB_415c0:
-	moveq	#0,d0
-_LAB_415c2:
-	move.b	d0,d3
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_41552 [$41552-$415ce] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_415ce   [$415ce]
@@ -269,7 +212,7 @@ _LAB_4175a:
 	moveq	#0,d0
 	move.b	31(a3),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_41552(pc)
+	jsr	_FUN_41552
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_417ce

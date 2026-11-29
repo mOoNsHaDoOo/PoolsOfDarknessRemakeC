@@ -31,7 +31,7 @@
 	xref	_DAT_749ac
 	xref	_DAT_749ae
 	xref	_DAT_749b0
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_76e84
 	xref	_DAT_76e86
 
@@ -45,15 +45,15 @@ _FUN_1d5a8:
 	move.w	#1,_DAT_749b0(a4)
 	move.w	#3,_DAT_749ae(a4)
 	move.w	#4,_DAT_749ac(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	187(a0),d0
 	move.w	d0,_DAT_76e84(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	188(a0),d0
 	move.w	d0,_DAT_76e86(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.b	#2,190(a0)
 	bne.w	_LAB_1d5ea
 	move.w	#2,_DAT_749aa(a4)

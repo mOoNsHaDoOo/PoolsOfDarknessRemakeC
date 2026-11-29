@@ -4,28 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_439ae
-	xref	_FUN_45e88
-	xref	_DAT_758e2
+	xdef	_LAB_439cc
+	xref	_FUN_439ae
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_439ae   [$439ae]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_439ae:
-	pea	_LAB_439cc(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_439ae [$439ae-$439cc] is implemented in C (src/)
 _LAB_439cc:
 	dc.b	'is protected',0
 	dc.b	$00

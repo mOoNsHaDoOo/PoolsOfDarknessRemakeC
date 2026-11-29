@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_27722
 	xdef	_FUN_27724
+	xref	_FUN_27722
 	xref	_ALV_701c2
 	xref	_ALV_70402
 	xref	_ALV_705ca
@@ -19,7 +19,7 @@
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
 	xref	_DAT_73289
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_76e8b
 	xref	_DAT_7792d
@@ -27,12 +27,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_27722   [$27722]
-; called from: $701a0, _FUN_58ef2
-;----------------------------------------------------------------------
-_FUN_27722:
-	rts
+; _FUN_27722 [$27722-$27724] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_27724   [$27724]
@@ -74,7 +69,7 @@ _LAB_27766:
 	moveq	#0,d0
 	bra.w	_LAB_27760
 _LAB_27774:
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_278a8
 	cmpi.w	#$4a,d2
 	beq.w	_LAB_27788
@@ -134,12 +129,12 @@ _LAB_277f8:
 	cmpi.w	#$104,d2
 	bne.w	_LAB_278a8
 _LAB_27812:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707e0(a4)
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_27834
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707d4(a4)
 	cmpi.b	#$11,d0
 	addq.w	#4,sp
@@ -162,14 +157,14 @@ _LAB_2784c:
 _LAB_27850:
 	move.w	d2,-(sp)
 	jsr	_ALV_70402(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707e0(a4)
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_27882
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707d4(a4)
 	cmpi.b	#$11,d0
 	addq.w	#4,sp

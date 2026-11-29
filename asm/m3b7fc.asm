@@ -4,82 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3b7fc
-	xref	_FUN_3b548
-	xref	_FUN_3b564
-	xref	_FUN_3b57e
-	xref	_ALV_7021c
-	xref	_ALV_70390
-	xref	_ALV_706de
+	xdef	_LAB_3b898
+	xref	_FUN_3b7fc
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3b7fc   [$3b7fc]
-; called from: $7053c, _FUN_3335c
-;----------------------------------------------------------------------
-_FUN_3b7fc:
-	movem.l	d2-d3/a2-a3,-(sp)
-	movea.l	20(sp),a3
-	movea.l	24(sp),a2
-	move.l	28(sp),d2
-	move.b	33(sp),d3
-	move.l	(a2),-(sp)
-	jsr	_FUN_3b548
-	moveq	#0,d1
-	move.w	d0,d1
-	movea.l	(a2),a0
-	moveq	#0,d0
-	move.w	86(a0),d0
-	add.l	d2,d0
-	cmp.l	d0,d1
-	addq.w	#4,sp
-	blt.w	_LAB_3b880
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	movea.l	(a3),a0
-	moveq	#0,d1
-	move.w	76(a0,d0.l),d1
-	sub.l	d2,d1
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	movea.l	(a3),a0
-	move.w	d1,76(a0,d0.l)
-	move.w	d2,-(sp)
-	move.l	(a3),-(sp)
-	jsr	_FUN_3b564
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	movea.l	(a2),a0
-	moveq	#0,d1
-	move.w	76(a0,d0.l),d1
-	add.l	d2,d1
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	movea.l	(a2),a0
-	move.w	d1,76(a0,d0.l)
-	move.w	d2,-(sp)
-	move.l	(a2),-(sp)
-	jsr	_FUN_3b57e
-	lea	12(sp),sp
-	bra.w	_LAB_3b892
-_LAB_3b880:
-	pea	_LAB_3b898(pc)
-	jsr	_ALV_7021c(a4)
-	jsr	_ALV_70390(a4)
-	jsr	_ALV_706de(a4)
-	addq.w	#4,sp
-_LAB_3b892:
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
+; _FUN_3b7fc [$3b7fc-$3b898] is implemented in C (src/)
 _LAB_3b898:
 	dc.b	'Overloaded',0
 	dc.b	$00

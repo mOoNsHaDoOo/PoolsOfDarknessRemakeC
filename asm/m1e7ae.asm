@@ -9,15 +9,9 @@
 	xdef	_FUN_1eb3a
 	xdef	_FUN_1eb3e
 	xdef	_FUN_1ef0e
-	xdef	_FUN_1efec
-	xdef	_FUN_1eff4
-	xdef	_FUN_1f016
 	xdef	_FUN_1f160
-	xdef	_FUN_1f23a
 	xdef	_FUN_1f294
 	xdef	_FUN_1f38c
-	xdef	_FUN_1f3ac
-	xdef	_FUN_1f3b2
 	xdef	_FUN_1f3c4
 	xdef	_FUN_1f640
 	xref	_FUN_1c7e4
@@ -25,6 +19,12 @@
 	xref	_FUN_1dc30
 	xref	_FUN_1e524
 	xref	_FUN_1e6c4
+	xref	_FUN_1efec
+	xref	_FUN_1eff4
+	xref	_FUN_1f016
+	xref	_FUN_1f23a
+	xref	_FUN_1f3ac
+	xref	_FUN_1f3b2
 	xref	_LAB_1f6a4
 	xref	_LAB_1f6b3
 	xref	_LAB_1f6bf
@@ -55,24 +55,21 @@
 	xref	_DAT_71de0
 	xref	_DAT_71e7a
 	xref	_DAT_721a8
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_749b4
 	xref	_DAT_749b6
-	xref	_DAT_749b8
 	xref	_DAT_749ba
 	xref	_DAT_749bc
 	xref	_DAT_749be
 	xref	_DAT_749c0
 	xref	_DAT_757a2
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
-	xref	_DAT_76e82
 	xref	_DAT_76e88
 	xref	_DAT_76e8a
 	xref	_DAT_76e8b
 	xref	_DAT_76e8c
 	xref	_DAT_76e90
-	xref	_DAT_76e91
 	xref	_DAT_76e92
 	xref	_DAT_76e93
 	xref	_DAT_76e94
@@ -100,13 +97,13 @@ _FUN_1e7b2:
 _LAB_1e7c2:
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$9d,a0
 	tst.b	0(a0,d0.w)
 	bls.w	_LAB_1e7e6
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$9d,a0
 	move.b	#1,0(a0,d0.w)
 _LAB_1e7e6:
@@ -287,7 +284,7 @@ _LAB_1e95e:
 	ext.w	d0
 	ext.l	d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmpi.b	#1,1(a0,d0.l)
 	bne.w	_LAB_1e9cc
 	move.b	_DAT_757a2(a4),d0
@@ -370,22 +367,22 @@ _LAB_1ea3e:
 _LAB_1ea68:
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$9d,a0
 	tst.b	0(a0,d0.w)
 	bhi.w	_LAB_1eaa8
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707da(a4)
 	move.b	d2,d1
 	ext.w	d1
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$a4,a0
 	cmp.b	0(a0,d1.w),d0
 	addq.w	#4,sp
 	bls.w	_LAB_1eafa
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$a4,a0
 	tst.b	0(a0,d0.w)
 	bls.w	_LAB_1eafa
@@ -399,13 +396,13 @@ _LAB_1eaa8:
 _LAB_1eaba:
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$9d,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$a4,a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
@@ -731,7 +728,7 @@ _LAB_1ee74:
 	jmp	_LAB_1ee76(pc,d0.w)
 _LAB_1ee76	equ	_LAB_1ee74+2
 _LAB_1ee78:
-	move.l	a2,_DAT_757a8(a4)
+	move.l	a2,_CurrentPlayer(a4)
 	jsr	_ALV_703c0(a4)
 	move.l	a2,-(sp)
 	jsr	_FUN_1e7b2(pc)
@@ -854,159 +851,16 @@ _LAB_1efce:
 	ble.w	_LAB_1ef60
 	move.l	_DAT_76e8c(a4),-(sp)
 	jsr	_ALV_707c2(a4)
-	move.l	_DAT_76e8c(a4),_DAT_757a8(a4)
+	move.l	_DAT_76e8c(a4),_CurrentPlayer(a4)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_1efec   [$1efec]
-; called from: _FUN_1f6ca
-;----------------------------------------------------------------------
-_FUN_1efec:
-	move.b	#1,_DAT_76e82(a4)
-	rts
+; _FUN_1efec [$1efec-$1eff4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_1eff4   [$1eff4]
-; called from: _FUN_1f38c, _FUN_1f3ac
-;----------------------------------------------------------------------
-_FUN_1eff4:
-	move.w	_DAT_749bc(a4),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	add.w	_DAT_749ba(a4),d0
-	addi.w	#$fffc,d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	d0,93(a0)
-	rts
+; _FUN_1eff4 [$1eff4-$1f016] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_1f016   [$1f016]
-; called from: _FUN_1f38c, _FUN_1f3c4
-;----------------------------------------------------------------------
-_FUN_1f016:
-	movem.l	d2,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	89(a0),d1
-	ext.w	d1
-	add.w	d1,d0
-	muls.w	#$c,d0
-	lea	_DAT_7123e(a4),a0
-	move.b	0(a0,d0.l),_DAT_76e90(a4)
-	clr.b	_DAT_76e91(a4)
-	clr.b	_DAT_757a2(a4)
-	bra.w	_LAB_1f0a0
-_LAB_1f044:
-	move.w	_DAT_749bc(a4),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	add.w	_DAT_749ba(a4),d0
-	addi.w	#$fffc,d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	d0,93(a0)
-	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	89(a0),d1
-	ext.w	d1
-	add.w	d1,d0
-	muls.w	#$c,d0
-	move.b	_DAT_757a2(a4),d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	lea	_DAT_7123e(a4),a0
-	movea.l	_DAT_76e8c(a4),a1
-	move.b	1(a0,d0.l),d0
-	cmp.b	93(a1),d0
-	bne.w	_LAB_1f09c
-	move.b	#1,_DAT_76e91(a4)
-_LAB_1f09c:
-	addq.b	#1,_DAT_757a2(a4)
-_LAB_1f0a0:
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_DAT_76e90(a4),d1
-	cmp.w	d1,d0
-	bge.w	_LAB_1f0b6
-	tst.b	_DAT_76e91(a4)
-	beq.w	_LAB_1f044
-_LAB_1f0b6:
-	tst.b	_DAT_76e91(a4)
-	bne.w	_LAB_1f15a
-	moveq	#0,d2
-	move.w	#1,_DAT_749ba(a4)
-	bra.w	_LAB_1f13e
-_LAB_1f0c8:
-	move.w	_DAT_749bc(a4),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	add.w	_DAT_749ba(a4),d0
-	addi.w	#$fffc,d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	d0,93(a0)
-	clr.b	_DAT_757a2(a4)
-	bra.w	_LAB_1f126
-_LAB_1f0ee:
-	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	89(a0),d1
-	ext.w	d1
-	add.w	d1,d0
-	muls.w	#$c,d0
-	move.b	_DAT_757a2(a4),d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	lea	_DAT_7123e(a4),a0
-	movea.l	_DAT_76e8c(a4),a1
-	move.b	1(a0,d0.l),d0
-	cmp.b	93(a1),d0
-	bne.w	_LAB_1f122
-	moveq	#1,d2
-_LAB_1f122:
-	addq.b	#1,_DAT_757a2(a4)
-_LAB_1f126:
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_DAT_76e90(a4),d1
-	cmp.w	d1,d0
-	bge.w	_LAB_1f13a
-	tst.b	d2
-	beq.w	_LAB_1f0ee
-_LAB_1f13a:
-	addq.w	#1,_DAT_749ba(a4)
-_LAB_1f13e:
-	cmpi.w	#3,_DAT_749ba(a4)
-	bhi.w	_LAB_1f14c
-	tst.b	d2
-	beq.w	_LAB_1f0c8
-_LAB_1f14c:
-	addi.w	#$ffff,_DAT_749ba(a4)
-	tst.b	d2
-	bne.w	_LAB_1f15a
-	jsr	_FUN_1f23a(pc)
-_LAB_1f15a:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_1f016 [$1f016-$1f160] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1f160   [$1f160]
@@ -1098,50 +952,7 @@ _LAB_1f22c:
 	movem.l	(sp)+,d2-d4
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_1f23a   [$1f23a]
-; called from: _FUN_1f016, _FUN_1f3c4
-;----------------------------------------------------------------------
-_FUN_1f23a:
-	move.w	_DAT_749b6(a4),d0
-	addi.w	#$ffff,d0
-	bra.w	_LAB_1f282
-_LAB_1f244:
-	move.w	#1,_DAT_749bc(a4)
-	move.w	#1,_DAT_749ba(a4)
-	bra.w	_LAB_1f292
-_LAB_1f252:
-	move.w	#2,_DAT_749bc(a4)
-	move.w	#2,_DAT_749ba(a4)
-	bra.w	_LAB_1f292
-_JTAB_1f260:
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f252-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f252-_LAB_1f290
-	dc.w	_LAB_1f244-_LAB_1f290
-	dc.w	_LAB_1f252-_LAB_1f290
-	dc.w	_LAB_1f252-_LAB_1f290
-	dc.w	_LAB_1f252-_LAB_1f290
-_LAB_1f282:
-	cmpi.w	#$11,d0
-	bcc.w	_LAB_1f292
-	add.w	d0,d0
-	move.w	_JTAB_1f260(pc,d0.w),d0
-_LAB_1f28e:
-	jmp	_LAB_1f290(pc,d0.w)
-_LAB_1f290	equ	_LAB_1f28e+2
-_LAB_1f292:
-	rts
+; _FUN_1f23a [$1f23a-$1f294] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1f294   [$1f294]
@@ -1253,33 +1064,18 @@ _LAB_1f382:
 ;----------------------------------------------------------------------
 _FUN_1f38c:
 	jsr	_FUN_1f160(pc)
-	jsr	_FUN_1f016(pc)
+	jsr	_FUN_1f016
 	move.w	_DAT_749ba(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$20,-(sp)
 	jsr	_ALV_70b6a(a4)
-	jsr	_FUN_1eff4(pc)
+	jsr	_FUN_1eff4
 	addq.w	#6,sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_1f3ac   [$1f3ac]
-; called from: _FUN_1f6ca
-;----------------------------------------------------------------------
-_FUN_1f3ac:
-	jsr	_FUN_1eff4(pc)
-	rts
+; _FUN_1f3ac [$1f3ac-$1f3b2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_1f3b2   [$1f3b2]
-; called from: _FUN_1f6ca
-;----------------------------------------------------------------------
-_FUN_1f3b2:
-	move.w	_DAT_749b8(a4),d0
-	addi.w	#$ffff,d0
-	movea.l	_DAT_76e8c(a4),a0
-	move.b	d0,92(a0)
-	rts
+; _FUN_1f3b2 [$1f3b2-$1f3c4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1f3c4   [$1f3c4]
@@ -1424,7 +1220,7 @@ _LAB_1f550:
 	addi.b	#$ff,_DAT_76e93(a4)
 	tst.b	_DAT_76e92(a4)
 	beq.w	_LAB_1f564
-	jsr	_FUN_1f016(pc)
+	jsr	_FUN_1f016
 	bra.w	_LAB_1f616
 _LAB_1f564:
 	clr.b	_DAT_76e94(a4)
@@ -1488,7 +1284,7 @@ _LAB_1f5fa:
 	move.w	d0,_DAT_749bc(a4)
 	bra.w	_LAB_1f616
 _LAB_1f612:
-	jsr	_FUN_1f23a(pc)
+	jsr	_FUN_1f23a
 _LAB_1f616:
 	jsr	_FUN_1f160(pc)
 	move.w	_DAT_749bc(a4),-(sp)

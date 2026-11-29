@@ -4,13 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40ab4
+	xdef	_LAB_40afc
 	xdef	_FUN_40afe
+	xref	_FUN_40ab4
 	xref	_FUN_45e88
 	xref	_ALV_70126
-	xref	_ALV_7012c
 	xref	_ALV_7024c
-	xref	_ALV_70282
 	xref	_DAT_757ee
 	xref	_DAT_758e2
 	xref	_DAT_76c52
@@ -20,37 +19,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40ab4   [$40ab4]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40ab4:
-	pea	_LAB_40afc(pc)
-	move.w	#$c,-(sp)
-	move.w	#8,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	(sp)+,d0
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_40ab4 [$40ab4-$40afc] is implemented in C (src/)
 _LAB_40afc:
 	dc.b	$00,$00
 

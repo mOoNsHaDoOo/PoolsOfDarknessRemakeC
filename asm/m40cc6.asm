@@ -4,28 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40cc6
-	xref	_FUN_45e88
-	xref	_DAT_758e2
+	xdef	_LAB_40ce4
+	xref	_FUN_40cc6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40cc6   [$40cc6]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40cc6:
-	pea	_LAB_40ce4(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_40cc6 [$40cc6-$40ce4] is implemented in C (src/)
 _LAB_40ce4:
 	dc.b	'is silenced',0
 

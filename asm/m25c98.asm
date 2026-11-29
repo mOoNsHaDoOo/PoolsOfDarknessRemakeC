@@ -16,7 +16,7 @@
 	xref	_ALV_70bdc
 	xref	_DAT_7132c
 	xref	_DAT_71e81
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_757b1
 
 	section	text,code
@@ -58,12 +58,12 @@ _LAB_25cb8:
 	moveq	#0,d0
 	move.b	d5,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	0(a0,d0.l),d3
 	moveq	#0,d0
 	move.b	d5,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	1(a0,d0.l),d4
 	move.b	d3,d0
 	ext.w	d0
@@ -160,12 +160,12 @@ _LAB_25dc6:
 	moveq	#0,d0
 	move.b	d5,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	0(a0,d0.l),d3
 	moveq	#0,d0
 	move.b	d5,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	1(a0,d0.l),d4
 	move.b	d3,d0
 	ext.w	d0

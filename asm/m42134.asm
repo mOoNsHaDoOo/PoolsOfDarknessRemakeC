@@ -4,48 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42134
-	xref	_ALV_70126
-	xref	_ALV_70222
-	xref	_DAT_757a8
+	xref	_FUN_42134
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42134   [$42134]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42134:
-	movem.l	a2,-(sp)
-	movea.l	_DAT_757a8(a4),a2
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	addq.w	#1,d0
-	move.w	82(a2),d1
-	sub.w	d0,d1
-	move.w	d1,82(a2)
-	cmpi.w	#$12,82(a2)
-	addq.w	#4,sp
-	bcc.w	_LAB_4217c
-	move.w	#$12,82(a2)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_42198(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-	bra.w	_LAB_42192
-_LAB_4217c:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_421ac(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_42192:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_42134 [$42134-$42198] is implemented in C (src/)
 _LAB_42198:
 	dc.b	'is now 18 years old',0
 _LAB_421ac:

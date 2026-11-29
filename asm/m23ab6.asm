@@ -4,94 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_23ab6
-	xref	_FUN_21e98
-	xref	_FUN_22176
-	xref	_FUN_22fac
-	xref	_ALV_70222
-	xref	_ALV_70228
-	xref	_ALV_70246
-	xref	_ALV_7024c
-	xref	_DAT_77702
+	xref	_FUN_23ab6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_23ab6   [$23ab6]
-; called from: $70164, _FUN_22822, _FUN_23f46, _FUN_248f4, _FUN_2529a, _FUN_25554, _FUN_25c02, _FUN_2646a ...
-;----------------------------------------------------------------------
-_FUN_23ab6:
-	link.w	a5,#$fffc
-	movem.l	d2/a2,-(sp)
-	move.b	13(a5),d2
-	movea.l	24(a5),a2
-	move.b	d2,_DAT_77702(a4)
-	pea	8(a5)
-	move.w	#9,-(sp)
-	jsr	_FUN_22176
-	tst.b	_DAT_77702(a4)
-	addq.w	#6,sp
-	beq.w	_LAB_23aec
-	tst.b	23(a5)
-	beq.w	_LAB_23b08
-	cmpi.b	#1,21(a5)
-	bne.w	_LAB_23b08
-_LAB_23aec:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_23b90(pc)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-	bra.w	_LAB_23b88
-_LAB_23b08:
-	pea	-4(a5)
-	moveq	#0,d0
-	move.b	_DAT_77702(a4),d0
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_23b44
-	movea.l	-4(a5),a0
-	tst.w	2(a0)
-	beq.w	_LAB_23b44
-	move.l	-4(a5),-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_FUN_21e98
-	lea	10(sp),sp
-_LAB_23b44:
-	move.b	19(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	17(a5),d0
-	move.w	d0,-(sp)
-	move.w	14(a5),-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_FUN_22fac
-	move.l	a2,d0
-	lea	12(sp),sp
-	beq.w	_LAB_23b88
-	tst.b	(a2)
-	beq.w	_LAB_23b88
-	move.l	a2,-(sp)
-	move.w	#1,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70246(a4)
-	jsr	_ALV_70228(a4)
-	lea	10(sp),sp
-_LAB_23b88:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
+; _FUN_23ab6 [$23ab6-$23b90] is implemented in C (src/)
 _LAB_23b90:
 	dc.b	'is Unaffected',0
 

@@ -4,43 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_406f0
+	xdef	_LAB_40724
 	xdef	_FUN_40726
+	xref	_FUN_406f0
 	xref	_FUN_45e88
 	xref	_ALV_70102
 	xref	_ALV_70222
 	xref	_ALV_7024c
 	xref	_ALV_70282
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757f2
 	xref	_DAT_758e2
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_406f0   [$406f0]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_406f0:
-	pea	_LAB_40724(pc)
-	move.w	#9,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_406f0 [$406f0-$40724] is implemented in C (src/)
 _LAB_40724:
 	dc.b	$00,$00
 
@@ -93,7 +71,7 @@ _LAB_40774:
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	95(a0),d0
 	ext.w	d0
 	asl.w	#7,d0

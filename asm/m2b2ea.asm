@@ -4,116 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2b2ea
-	xref	_FUN_29b9e
-	xref	_ALV_7059a
-	xref	_DAT_757a2
-	xref	_DAT_75f30
-	xref	_DAT_76ae0
-	xref	_DAT_772d2
-	xref	_DAT_775a2
-	xref	_DAT_779c8
+	xdef	_LAB_2b3f2
+	xref	_FUN_2b2ea
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2b2ea   [$2b2ea]
-; called from: _FUN_2b408
-;----------------------------------------------------------------------
-_FUN_2b2ea:
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.l	24(sp),d3
-	tst.l	d3
-	bne.w	_LAB_2b300
-	pea	_LAB_2b3f2(pc)
-	jsr	_FUN_29b9e
-	addq.w	#4,sp
-_LAB_2b300:
-	movea.l	d3,a0
-	movea.l	(a0),a0
-	tst.l	64(a0)
-	beq.w	_LAB_2b322
-	pea	_DAT_75f30(a4)
-	move.w	#$1a,-(sp)
-	movea.l	d3,a0
-	movea.l	(a0),a0
-	move.l	64(a0),-(sp)
-	jsr	_ALV_7059a(a4)
-	lea	10(sp),sp
-_LAB_2b322:
-	movea.l	d3,a0
-	movea.l	(a0),a0
-	move.l	8(a0),_DAT_779c8(a4)
-_LAB_2b32c:
-	tst.l	_DAT_779c8(a4)
-	beq.w	_LAB_2b3a4
-	movea.l	_DAT_779c8(a4),a0
-	cmpi.b	#$49,46(a0)
-	bne.w	_LAB_2b382
-	movea.l	_DAT_779c8(a4),a0
-	movea.l	66(a0),a3
-	move.b	#1,_DAT_757a2(a4)
-	bra.w	_LAB_2b36e
-_LAB_2b34e:
-	move.l	a3,d0
-	beq.w	_LAB_2b36a
-	movea.l	a3,a2
-	movea.l	66(a3),a3
-	pea	_DAT_76ae0(a4)
-	move.w	#$46,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7059a(a4)
-	lea	10(sp),sp
-_LAB_2b36a:
-	addq.b	#1,_DAT_757a2(a4)
-_LAB_2b36e:
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	movea.l	_DAT_779c8(a4),a0
-	moveq	#0,d1
-	move.b	58(a0),d1
-	cmp.w	d1,d0
-	ble.w	_LAB_2b34e
-_LAB_2b382:
-	movea.l	_DAT_779c8(a4),a2
-	movea.l	_DAT_779c8(a4),a0
-	move.l	42(a0),_DAT_779c8(a4)
-	pea	_DAT_76ae0(a4)
-	move.w	#$46,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7059a(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_2b32c
-_LAB_2b3a4:
-	movea.l	d3,a0
-	movea.l	(a0),a0
-	clr.l	8(a0)
-	movea.l	d3,a0
-	movea.l	(a0),a0
-	move.l	4(a0),d2
-_LAB_2b3b4:
-	tst.l	d2
-	beq.w	_LAB_2b3d4
-	move.l	d2,d4
-	movea.l	d2,a0
-	move.l	6(a0),d2
-	pea	_DAT_775a2(a4)
-	move.w	#$a,-(sp)
-	move.l	d4,-(sp)
-	jsr	_ALV_7059a(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_2b3b4
-_LAB_2b3d4:
-	pea	_DAT_772d2(a4)
-	move.w	#$194,-(sp)
-	movea.l	d3,a0
-	move.l	(a0),-(sp)
-	jsr	_ALV_7059a(a4)
-	movea.l	d3,a0
-	clr.l	(a0)
-	lea	10(sp),sp
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _FUN_2b2ea [$2b2ea-$2b3f2] is implemented in C (src/)
 _LAB_2b3f2:
 	dc.b	'disposing a nil char',0
 	dc.b	$00

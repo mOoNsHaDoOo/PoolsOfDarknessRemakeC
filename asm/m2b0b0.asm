@@ -5,16 +5,13 @@
 	include	"pod.i"
 
 	xdef	_FUN_2b0b0
-	xdef	_FUN_2b0e6
 	xdef	_FUN_2b132
-	xdef	_FUN_2b1aa
 	xdef	_FUN_2b278
 	xref	_FUN_29bce
-	xref	_ALV_70594
-	xref	_ALV_70a26
-	xref	_DAT_757a4
+	xref	_FUN_2b0e6
+	xref	_FUN_2b1aa
+	xref	_PartyList
 	xref	_DAT_76968
-	xref	_DAT_76ae0
 
 	section	text,code
 
@@ -44,44 +41,7 @@ _LAB_2b0dc:
 	movem.l	(sp)+,d2/a2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2b0e6   [$2b0e6]
-; called from: $702a8, _FUN_13f6c, _FUN_146a4, _FUN_16f84, _FUN_185cc, _FUN_1930c, _FUN_1a252, _FUN_1a40a ...
-;----------------------------------------------------------------------
-_FUN_2b0e6:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.l	a2,-(sp)
-	bsr.w	_FUN_2b0b0
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_2b124
-	movea.l	12(a2),a0
-	moveq	#0,d0
-	move.b	46(a0),d0
-	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
-	moveq	#0,d1
-	move.b	14(a0,d0.l),d1
-	andi.w	#$14,d1
-	cmpi.w	#$14,d1
-	bne.w	_LAB_2b11c
-	moveq	#1,d0
-	bra.w	_LAB_2b11e
-_LAB_2b11c:
-	moveq	#0,d0
-_LAB_2b11e:
-	beq.w	_LAB_2b124
-	moveq	#1,d0
-	bra.w	_LAB_2b126
-_LAB_2b124:
-	moveq	#0,d0
-_LAB_2b126:
-	move.b	d0,d2
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_2b0e6 [$2b0e6-$2b132] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2b132   [$2b132]
@@ -139,56 +99,7 @@ _LAB_2b1a0:
 	movem.l	(sp)+,d2-d4/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2b1aa   [$2b1aa]
-;----------------------------------------------------------------------
-_FUN_2b1aa:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	pea	_DAT_76ae0(a4)
-	move.w	#$46,-(sp)
-	pea	-4(a5)
-	jsr	_ALV_70594(a4)
-	clr.w	-(sp)
-	move.w	#$46,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70a26(a4)
-	movea.l	-4(a5),a0
-	move.b	9(a5),46(a0)
-	movea.l	-4(a5),a0
-	move.b	11(a5),48(a0)
-	movea.l	-4(a5),a0
-	move.b	13(a5),49(a0)
-	movea.l	-4(a5),a0
-	move.b	15(a5),50(a0)
-	movea.l	-4(a5),a0
-	move.b	17(a5),51(a0)
-	movea.l	-4(a5),a0
-	move.b	19(a5),52(a0)
-	movea.l	-4(a5),a0
-	move.b	21(a5),53(a0)
-	movea.l	-4(a5),a0
-	move.b	23(a5),54(a0)
-	movea.l	-4(a5),a0
-	move.b	25(a5),55(a0)
-	movea.l	-4(a5),a0
-	move.w	26(a5),56(a0)
-	movea.l	-4(a5),a0
-	move.b	29(a5),58(a0)
-	movea.l	-4(a5),a0
-	move.w	30(a5),60(a0)
-	movea.l	-4(a5),a0
-	move.b	33(a5),63(a0)
-	movea.l	-4(a5),a0
-	move.b	35(a5),64(a0)
-	movea.l	-4(a5),a0
-	move.b	37(a5),65(a0)
-	movea.l	-4(a5),a2
-	move.l	a2,d0
-	lea	18(sp),sp
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _FUN_2b1aa [$2b1aa-$2b278] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2b278   [$2b278]
@@ -198,7 +109,7 @@ _FUN_2b278:
 	movem.l	d2-d4/a2,-(sp)
 	move.b	21(sp),d2
 	moveq	#0,d3
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_2b286:
 	move.l	a2,d0
 	beq.w	_LAB_2b2d2

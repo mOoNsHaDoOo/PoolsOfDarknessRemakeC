@@ -112,8 +112,8 @@
 	xref	_DAT_74882
 	xref	_DAT_74886
 	xref	_DAT_7488a
-	xref	_DAT_77f82
-	xref	_DAT_77f94
+	xref	_DOSBase
+	xref	_SysBase
 
 	section	text,code
 
@@ -178,7 +178,7 @@ _LAB_5bd24:
 	lea	_LAB_5bca2,a0
 	moveq	#0,d0
 	moveq	#0,d1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-444(a6)
 	addq.w	#2,sp
 	tst.l	d0
@@ -248,7 +248,7 @@ _LAB_5be60:
 	move.b	_DAT_74812,d0
 	jsr	_FUN_5c2ba(pc)
 	movea.l	_DAT_74872,a1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-450(a6)
 	clr.l	_DAT_74886
 _LAB_5be8e:
@@ -351,7 +351,7 @@ _LAB_5bfa6:
 	movea.l	d3,a0
 	tst.l	8(a0)
 	beq.w	_LAB_5c026
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
 	jsr	-372(a6)
 	tst.l	d0
@@ -377,7 +377,7 @@ _LAB_5bfa6:
 	movea.l	d4,a1
 	tst.b	31(a1)
 	beq.w	_LAB_5c022
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-378(a6)
 	bra.w	_LAB_5c120
 _LAB_5c022:
@@ -386,7 +386,7 @@ _LAB_5c026:
 	movea.l	d3,a0
 	tst.l	12(a0)
 	beq.w	_LAB_5c0bc
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
 	jsr	-372(a6)
 	tst.l	d0
@@ -418,7 +418,7 @@ _LAB_5c092:
 	movea.l	d4,a1
 	tst.b	31(a1)
 	beq.w	_LAB_5c0ba
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-378(a6)
 	movea.l	d3,a0
 	tst.l	8(a0)
@@ -884,7 +884,7 @@ _LAB_5c5a0:
 	movea.l	d0,a1
 	move.l	_DAT_747c2,d0
 	move.b	d1,_DAT_7479f
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-324(a6)
 	bra.w	_LAB_5c658
 _LAB_5c5dc:
@@ -1018,7 +1018,7 @@ _FUN_5c75e:
 	ext.l	d0
 	move.l	d0,_DAT_74816
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
 	jsr	-180(a6)
 	movea.l	(sp)+,a6
@@ -1164,7 +1164,7 @@ _LAB_5c8ea:
 	move.w	d4,8(sp)
 	move.w	#1,_DAT_74814
 	move.l	sp,_DAT_74816
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
 	jsr	-180(a6)
 _LAB_5c91e:
@@ -1201,7 +1201,7 @@ _LAB_5c954:
 	move.w	d3,12(sp)
 	move.w	#2,_DAT_74814
 	move.l	sp,_DAT_74816
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
 	jsr	-180(a6)
 _LAB_5c988:
@@ -1220,7 +1220,7 @@ _FUN_5c9a0:
 	move.w	#3,_DAT_74814
 	move.l	d0,_DAT_74816
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
 	jsr	-180(a6)
 	movea.l	(sp)+,a6
@@ -1239,7 +1239,7 @@ _FUN_5c9d0:
 	movea.l	a0,a2
 	btst	#3,50(a2)
 	beq.w	_LAB_5ca58
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
 	jsr	-372(a6)
 	tst.l	d0
@@ -1287,7 +1287,7 @@ _FUN_5ca60:
 	move.w	#4,_DAT_74814
 	move.l	d0,_DAT_74816
 	move.l	a6,-(sp)
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
 	jsr	-180(a6)
 	movea.l	(sp)+,a6
@@ -1372,7 +1372,7 @@ _LAB_5cb78:
 	movea.l	d0,a5
 	moveq	#0,d3
 	moveq	#0,d2
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
 	jsr	-372(a6)
 	tst.l	d0
@@ -1414,7 +1414,7 @@ _LAB_5cb78:
 	subq.w	#1,d0
 	btst	#1,d0
 	beq.w	_LAB_5cc8a
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
 	jsr	-372(a6)
 	tst.l	d0
@@ -1463,7 +1463,7 @@ _LAB_5ccb4:
 	bra.w	_LAB_5ccd6
 _LAB_5ccc2:
 	movea.l	a3,a1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-378(a6)
 	suba.l	a3,a3
 	bclr	#3,50(a5)
@@ -1485,7 +1485,7 @@ _LAB_5ccec:
 	move.w	d0,($dff096).l
 	bra.w	_LAB_5cd20
 _LAB_5cd0a:
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-378(a6)
 	moveq	#0,d3
 	movea.l	d2,a1
@@ -1602,7 +1602,7 @@ _FUN_5ce70:
 	move.l	d1,d3
 	moveq	#$10,d0
 	move.l	#$10000,d1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-198(a6)
 	tst.l	d0
 	beq.w	_LAB_5ceb2
@@ -1641,7 +1641,7 @@ _FUN_5cec4:
 	adda.w	d0,a0
 	movea.l	(a0),a2
 	clr.l	(a0)
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 _LAB_5cede:
 	move.l	a2,d0
 	beq.w	_LAB_5cefe
@@ -1667,7 +1667,7 @@ _FUN_5cf04:
 	lea	_DAT_73fb8,a2
 	mulu.w	#$16,d0
 	adda.w	d0,a2
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	move.l	4(a2),d0
 	beq.w	_LAB_5cf32
 	movea.l	d0,a1
@@ -1716,7 +1716,7 @@ _LAB_5cf70:
 _LAB_5cf78:
 	cmpi.w	#2,d2
 	beq.w	_LAB_5cfd2
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	lea	_DAT_7475c,a2
 	move.l	a2,_DAT_747ca
 	move.w	_DAT_747fc,d3
@@ -1758,7 +1758,7 @@ _FUN_5cfd8:
 	bsr.w	_FUN_5be28
 	move.w	d4,d0
 	bsr.w	_FUN_5cf56
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	move.l	a2,d1
 	beq.w	_LAB_5d01c
 	moveq	#0,d7
@@ -1838,7 +1838,7 @@ _LAB_5d0e4:
 	bra.w	_LAB_5d132
 _LAB_5d0f0:
 	move.l	#$10000,d1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-198(a6)
 	tst.l	d0
 	beq.w	_LAB_5d294
@@ -1849,7 +1849,7 @@ _LAB_5d0f0:
 	move.l	a2,d1
 	move.l	d0,d2
 	move.l	4(sp),d3
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	jsr	-42(a6)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
@@ -1888,7 +1888,7 @@ _LAB_5d154:
 	mulu.w	#4,d6
 	move.l	d6,d0
 	moveq	#0,d1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-198(a6)
 	tst.l	d0
 	beq.w	_LAB_5d294
@@ -1897,7 +1897,7 @@ _LAB_5d154:
 	move.l	a2,d1
 	move.l	d0,d2
 	move.l	d6,d3
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	jsr	-42(a6)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
@@ -1905,7 +1905,7 @@ _LAB_5d154:
 	mulu.w	#4,d6
 	move.l	d6,d0
 	moveq	#0,d1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-198(a6)
 	tst.l	d0
 	beq.w	_LAB_5d294
@@ -1914,7 +1914,7 @@ _LAB_5d154:
 	move.l	a2,d1
 	move.l	d0,d2
 	move.l	d6,d3
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	jsr	-42(a6)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
@@ -1938,7 +1938,7 @@ _LAB_5d226:
 	move.l	4(a0),d2
 	move.l	8(sp),d3
 	add.l	12(sp),d3
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	jsr	-42(a6)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
@@ -1953,7 +1953,7 @@ _LAB_5d25a:
 	tst.l	d7
 	bne.w	_LAB_5d26e
 	move.l	a2,d1
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	jsr	-36(a6)
 _LAB_5d26e:
 	moveq	#$3f,d2
@@ -1976,7 +1976,7 @@ _LAB_5d294:
 	tst.l	d7
 	bne.w	_LAB_5d2a4
 	move.l	a2,d1
-	movea.l	_DAT_77f82,a6
+	movea.l	_DOSBase,a6
 	jsr	-36(a6)
 _LAB_5d2a4:
 	moveq	#0,d0

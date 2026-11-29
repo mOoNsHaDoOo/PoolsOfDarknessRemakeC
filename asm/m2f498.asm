@@ -4,138 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2f498
-	xdef	_FUN_2f4d2
-	xdef	_FUN_2f4f8
-	xdef	_FUN_2f522
-	xref	_ALV_70024
-	xref	_ALV_70066
-	xref	_ALV_7006c
-	xref	_ALV_701c2
-	xref	_ALV_7028e
-	xref	_ALV_7029a
-	xref	_ALV_703a2
-	xref	_ALV_704b6
-	xref	_ALV_7082e
-	xref	_ALV_70ac2
-	xref	_ALV_70be8
-	xref	_DAT_757a8
-	xref	_DAT_7695a
-	xref	_DAT_76ad4
-	xref	_DAT_76ea4
-	xref	_DAT_76f96
-	xref	_DAT_7759f
-	xref	_DAT_77936
-	xref	_DAT_779c0
-	xref	_DAT_77a02
-	xref	_DAT_77a07
-	xref	_DAT_77a08
+	xdef	_LAB_2f5cd
+	xref	_FUN_2f498
+	xref	_FUN_2f4d2
+	xref	_FUN_2f4f8
+	xref	_FUN_2f522
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2f498   [$2f498]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2f498:
-	movem.l	d2-d3,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d2
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d3
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70024(a4)
-	lea	10(sp),sp
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_2f498 [$2f498-$2f4d2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2f4d2   [$2f4d2]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2f4d2:
-	addq.w	#1,_DAT_76ea4(a4)
-	tst.b	_DAT_77a07(a4)
-	beq.w	_LAB_2f4ec
-	move.b	#1,_DAT_7759f(a4)
-	addq.b	#1,_DAT_76ad4(a4)
-	clr.b	_DAT_77a07(a4)
-	bra.w	_LAB_2f4f6
-_LAB_2f4ec:
-	move.b	#1,_DAT_7759f(a4)
-	addq.b	#1,_DAT_76ad4(a4)
-_LAB_2f4f6:
-	rts
+; _FUN_2f4d2 [$2f4d2-$2f4f8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2f4f8   [$2f4f8]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2f4f8:
-	addq.w	#1,_DAT_76ea4(a4)
-	clr.b	_DAT_77936(a4)
-	jsr	_ALV_7082e(a4)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_701c2(a4)
-	jsr	_ALV_7028e(a4)
-	jsr	_ALV_7028e(a4)
-	clr.b	_DAT_779c0(a4)
-	move.b	#1,_DAT_77a08(a4)
-	addq.w	#4,sp
-	rts
+; _FUN_2f4f8 [$2f4f8-$2f522] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2f522   [$2f522]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2f522:
-	link.w	a5,#$ffae
-	movem.l	d2,-(sp)
-	move.b	_DAT_7695a(a4),d2
-	clr.b	_DAT_7695a(a4)
-	clr.b	_DAT_77a02(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)
-	pea	_DAT_76f96(a4)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)
-	pea	_LAB_2f5a8(pc)
-	pea	-81(a5)
-	jsr	_ALV_70ac2(a4)
-	tst.w	d0
-	lea	26(sp),sp
-	beq.w	_LAB_2f580
-	pea	_LAB_2f5cd(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)
-	addq.w	#8,sp
-_LAB_2f580:
-	pea	_DAT_757a8(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	pea	-81(a5)
-	jsr	_ALV_7029a(a4)
-	move.b	d2,_DAT_7695a(a4)
-	jsr	_ALV_704b6(a4)
-	move.l	d0,_DAT_757a8(a4)
-	lea	12(sp),sp
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_2f522 [$2f522-$2f5a8] is implemented in C (src/)
 _LAB_2f5a8:
 	dc.b	'who will attempt to disarm the trap?',0
 _LAB_2f5cd:

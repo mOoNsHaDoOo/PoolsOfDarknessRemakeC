@@ -12,7 +12,7 @@
 	xref	_ALV_701e6
 	xref	_ALV_70282
 	xref	_DAT_7347a
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757f2
 
 	section	text,code
@@ -34,7 +34,7 @@ _FUN_43b38:
 	move.b	391(a0),d0
 	move.w	d0,-(sp)
 	move.l	-4(a5),-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7011a(a4)
 	tst.b	d0
 	lea	20(sp),sp

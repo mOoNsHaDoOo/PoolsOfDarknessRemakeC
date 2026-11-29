@@ -4,138 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_245f0
-	xdef	_FUN_2461a
-	xdef	_FUN_24654
-	xref	_FUN_23fae
-	xref	_ALV_700fc
-	xref	_ALV_70126
-	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_DAT_72726
-	xref	_DAT_757a8
-	xref	_DAT_758e2
-	xref	_DAT_75b12
-	xref	_DAT_76952
-	xref	_DAT_76c53
-	xref	_DAT_77918
+	xref	_FUN_245f0
+	xref	_FUN_2461a
+	xref	_FUN_24654
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_245f0   [$245f0]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_245f0:
-	link.w	a5,#$fffc
-	tst.b	17(a5)
-	bne.w	_LAB_24616
-	pea	-4(a5)
-	move.w	#$18,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_24616
-	subq.b	#4,_DAT_76952(a4)
-_LAB_24616:
-	unlk	a5
-	rts
+; _FUN_245f0 [$245f0-$2461a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2461a   [$2461a]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2461a:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	64(a2)
-	bne.w	_LAB_2462e
-_LAB_24628:
-	movem.l	(sp)+,a2
-	rts
-_LAB_2462e:
-	tst.b	17(sp)
-	bne.w	_LAB_24652
-	movea.l	64(a2),a0
-	move.l	12(a0),_DAT_77918(a4)
-	movea.l	_DAT_77918(a4),a0
-	moveq	#0,d0
-	move.b	197(a0),d0
-	andi.w	#$80,d0
-	beq.w	_LAB_24652
-	addq.b	#1,_DAT_76952(a4)
-_LAB_24652:
-	bra.w	_LAB_24628
+; _FUN_2461a [$2461a-$24654] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_24654   [$24654]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24654:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	16(sp),a3
-	movea.l	20(sp),a2
-	tst.b	25(sp)
-	bne.w	_LAB_24706
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_24706
-	moveq	#0,d0
-	move.b	4(a2),d0
-	ext.l	d0
-	divs.w	#$20,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	cmpi.w	#1,d0
-	addq.w	#4,sp
-	ble.w	_LAB_24706
-	tst.b	_DAT_76c53(a4)
-	beq.w	_LAB_246b0
-	tst.b	_DAT_758e2(a4)
-	bls.w	_LAB_24706
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
-	tst.b	14(a0,d0.l)
-	bne.w	_LAB_24706
-_LAB_246b0:
-	clr.w	-(sp)
-	jsr	_FUN_23fae
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_2470c(pc)
-	move.l	a3,-(sp)
-	jsr	_ALV_70222(a4)
-	move.b	4(a2),d2
-	lsr.b	#5,d2
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	move.b	d0,d2
-	tst.b	d2
-	lea	14(sp),sp
-	bne.w	_LAB_246f0
-	clr.l	-(sp)
-	move.w	#$1c,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_700fc(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_24706
-_LAB_246f0:
-	asl.b	#5,d2
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#0,d1
-	move.b	4(a2),d1
-	andi.w	#$1f,d1
-	or.w	d1,d0
-	move.b	d0,4(a2)
-_LAB_24706:
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _FUN_24654 [$24654-$2470c] is implemented in C (src/)
 _LAB_2470c:
 	dc.b	'lost an image',0
 

@@ -4,66 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3f49a
-	xref	_ALV_7036c
-	xref	_ALV_703a8
-	xref	_ALV_705d0
-	xref	_ALV_70be8
-	xref	_DAT_757a8
-	xref	_DAT_76c40
+	xdef	_LAB_3f536
+	xdef	_LAB_3f539
+	xdef	_LAB_3f54b
+	xdef	_LAB_3f54f
+	xref	_FUN_3f49a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3f49a   [$3f49a]
-; called from: _FUN_3f560
-;----------------------------------------------------------------------
-_FUN_3f49a:
-	link.w	a5,#$fff4
-	movea.l	_DAT_757a8(a4),a0
-	move.w	76(a0),-(sp)
-	pea	_LAB_3f536(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#6,sp
-	move.l	d0,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_70be8(a4)
-	move.w	#$a,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_703a8(a4)
-	pea	-12(a5)
-	pea	_LAB_3f539(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)
-	move.l	_DAT_76c40(a4),-(sp)
-	pea	_LAB_3f54b(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_70be8(a4)
-	move.w	#$a,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_703a8(a4)
-	pea	-12(a5)
-	pea	_LAB_3f54f(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)
-	lea	52(sp),sp
-	unlk	a5
-	rts
+; _FUN_3f49a [$3f49a-$3f536] is implemented in C (src/)
 _LAB_3f536:
 	dc.b	$25,$64,$00
 _LAB_3f539:

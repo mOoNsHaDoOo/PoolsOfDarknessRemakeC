@@ -19,8 +19,8 @@
 	xref	_ALV_70666
 	xref	_ALV_70690
 	xref	_ALV_707ec
-	xref	_DAT_72726
-	xref	_DAT_757a8
+	xref	_SpellTable
+	xref	_CurrentPlayer
 	xref	_DAT_75b12
 	xref	_DAT_76ad4
 	xref	_DAT_779be
@@ -83,7 +83,7 @@ _LAB_32ade:
 _LAB_32ae8:
 	cmpi.b	#5,_DAT_75b12(a4)
 	bne.w	_LAB_32afe
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.b	389(a0)
 	bne.w	_LAB_32afe
 	jsr	_ALV_70294(a4)
@@ -93,7 +93,7 @@ _LAB_32afe:
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_32d60(pc)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70222(a4)
 	cmpi.b	#5,_DAT_75b12(a4)
 	lea	12(sp),sp
@@ -109,7 +109,7 @@ _LAB_32afe:
 	move.w	#$17,-(sp)
 	move.w	#5,-(sp)
 	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701b6(a4)
 	lea	28(sp),sp
 	bra.w	_LAB_32b70
@@ -119,7 +119,7 @@ _LAB_32b54:
 	move.w	#$16,-(sp)
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701b6(a4)
 	lea	16(sp),sp
 _LAB_32b70:
@@ -134,13 +134,13 @@ _LAB_32b78:
 	beq.w	_LAB_32c3c
 	jsr	_ALV_70228(a4)
 	move.w	#5,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707ec(a4)
 	tst.b	d0
 	addq.w	#6,sp
 	bhi.w	_LAB_32bb2
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707ec(a4)
 	tst.b	d0
 	addq.w	#6,sp
@@ -148,7 +148,7 @@ _LAB_32b78:
 _LAB_32bb2:
 	move.l	a3,-(sp)
 	clr.w	-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	389(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -160,7 +160,7 @@ _LAB_32bb2:
 	bra.w	_LAB_32c38
 _LAB_32bd2:
 	move.w	#6,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707ec(a4)
 	cmpi.b	#9,d0
 	addq.w	#6,sp
@@ -173,7 +173,7 @@ _LAB_32bd2:
 	bgt.w	_LAB_32c1a
 	move.l	a3,-(sp)
 	clr.w	-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	389(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -190,7 +190,7 @@ _LAB_32c1a:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	pea	_LAB_32d73(pc)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70222(a4)
 	lea	12(sp),sp
 _LAB_32c38:
@@ -258,7 +258,7 @@ _LAB_32c82:
 _LAB_32cb2:
 	move.l	a3,-(sp)
 	clr.w	-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	389(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -274,10 +274,10 @@ _LAB_32cd0:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	tst.b	11(a0,d0.l)
 	beq.w	_LAB_32cf8
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70276(a4)
 	move.b	d0,(a3)
 	addq.w	#4,sp
@@ -293,7 +293,7 @@ _LAB_32cf8:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70666(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_32d58
@@ -317,7 +317,7 @@ _LAB_32d3a:
 	tst.b	63(a2)
 	bne.w	_LAB_32d58
 	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70210(a4)
 	addq.w	#8,sp
 _LAB_32d58:

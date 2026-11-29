@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""Differential test: original (assembler) function vs. reconstructed C.
+
+Both executables are loaded into two emulated 68000s (Musashi through the
+machine68k module of amitools):
+
+  A = orig/pod.exe   code at $010000, data at $070000, A4 = $077FFE
+  B = build/pod      code at $100000, data placed so that every original
+                     global sits at the same address as in A
+                     (A4 = B's _LinkerDB)
+
+For every test case both machines get the same random memory (heap,
+BSS, arguments), then the function under test runs until it returns.
+Every call to another game function is intercepted (recorded with its
+stack arguments and answered with a deterministic fake result); every
+AmigaOS library call goes to a fake library base and is recorded with
+its register arguments.  Lattice/SAS runtime helpers (long multiply,
+divide, ...) are executed, not intercepted.
+
+A function passes when, for all cases, the return value (masked to its
+size), the call log and the final memory (data, heap, argument area)
+are identical.
+
+usage: difftest.py [-n CASES] [-j JOBS] [ADDR ...]      (default: all of c_funcs.txt)
+"""
+import sys, os, json, random, struct, hashlib, argparse, multiprocessing
+import machine68k as MK
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import hunkfile
+
+RAM_KB = 12 * 1024
+HEAP = (0x200000, 0x400000)          # random bytes, pointers point here
+STACK_TOP = 0x1F0000
+END_MAGIC = 0x0FF000                 # return address of the function under test
+LIBBASE = {0x77f94: 0xA10000, 0x77f82: 0xA20000, 0x77fb2: 0xA20000,
+           0x738da: 0xA30000, 0x738de: 0xA40000}
+LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'intuition'}
+ARGSIZE = {}
+ARGLAYOUT = {}                         # function name -> bytes of stack parameters
+RUNTIME = 0x5a000
+ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
+MAXSTEPS = 200000
+REGS = [getattr(MK.Register, r) for r in ('D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7',
+                                         'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6')]
+
+
+class Image:
+    def __init__(self, path, code_base, data_base=None, align_data=False):
+        hs = hunkfile.load(path)
+        self.hunks = hs
+        self.sym = {}
+        bases = [code_base]
+        if align_data:
+            # place DATA so that _DAT_xxxxx lands on xxxxx
+            d = hs[1].symbols
+            shifts = {int(n[5:], 16) - off for n, off in d.items() if n.startswith('_DAT_')}
+            assert len(shifts) == 1, 'data layout differs from the original: %s' % sorted(shifts)[:4]
+            bases.append(shifts.pop())
+        else:
+            bases.append(data_base)
+        while len(bases) < len(hs):
+            bases.append(bases[-1] + ((hs[len(bases) - 1].alloc + 15) & ~15))
+        self.bases = bases
+        self.blobs = []
+        for h, b in zip(hs, bases):
+            data = bytearray(h.alloc)
+            data[:len(h.data)] = h.data
+            self.blobs.append(data)
+        for h, data in zip(hs, self.blobs):
+            for tgt, offs in h.relocs.items():
+                for o in offs:
+                    v = struct.unpack('>I', data[o:o + 4])[0] + bases[tgt]
+                    data[o:o + 4] = struct.pack('>I', v & 0xffffffff)
+        for h, b in zip(hs, bases):
+            for n, off in getattr(h, 'symbols', {}).items():
+                self.sym[n] = b + off
+        self.code = (bases[0], bases[0] + hs[0].alloc)
+
+
+_MACHINE = []
+
+
+class Runner:
+    """Musashi is a single global CPU: both images share one machine and
+    are run one after the other (memory is reloaded for each run)."""
+    def __init__(self, img, entries, a4, name):
+        self.img, self.entries, self.a4, self.name = img, entries, a4, name
+        if not _MACHINE:
+            _MACHINE.append(MK.Machine(MK.CPUType.M68000, RAM_KB))
+        self.m = _MACHINE[0]
+        self.mem, self.cpu = self.m.mem, self.m.cpu
+        self.steps = 0; self.stop = False; self.events = []; self.target = None
+        self.cpu.set_instr_hook_callback(self.hook)
+        self.mem.set_invalid_func(self.invalid)
+
+    def load(self, base_mem):
+        mem = self.mem
+        mem.w_block(0, base_mem)
+        for b, blob in zip(self.img.bases, self.img.blobs):
+            if b < 0x100000 + 0x80000 and b >= 0x10000 and b < 0x70000 + 0x10000 and blob is self.img.blobs[1]:
+                pass
+            mem.w_block(b, bytes(blob)) if b != self.img.bases[1] else None
+        # code only: data is part of base_mem (identical in A and B)
+        mem.w16(END_MAGIC, 0x60fe)
+        mem.w32(0, STACK_TOP)
+        mem.w32(4, 0xA10000)          # ExecBase pointer at $4
+
+    def invalid(self, mode, width, addr):
+        self.events.append(('fault', addr & 0xffffff))
+        self.stop = True
+        self.m.abort_execute()
+
+    def hook(self, pc):
+        self.steps += 1
+        if self.stop:
+            self.m.abort_execute()
+            return
+        if pc == END_MAGIC:
+            self.stop = True
+            self.m.abort_execute()
+            return
+        if self.steps > MAXSTEPS:
+            self.events.append(('timeout',))
+            self.stop = True
+            self.m.abort_execute()
+            return
+        cpu, mem = self.cpu, self.mem
+        if 0xA00000 <= pc < 0xA50000:
+            base = (pc + 0xffff) & ~0xffff
+            off = base - pc
+            regs = tuple(('STK' if STACK_TOP - 0x10000 <= v < STACK_TOP else self.norm_ptr(v, v))
+                         for v in (cpu.r_reg(r) for r in REGS[:2] + REGS[8:10]))
+            self.events.append(('lib', LIBNAME.get(base, hex(base)), off, regs))
+            self.ret(hash_ret(self.events))
+            return
+        if pc in self.entries and pc != self.target:
+            sp = cpu.r_sp()
+            nm = self.entries[pc]
+            n = ARGSIZE.get(nm, 0)
+            args = bytes(mem.r_block(sp + 4, n)) if n else b''
+            # pointers to the caller's locals: frame layouts differ between
+            # Lattice and SAS/C, so record them symbolically and emulate the
+            # callee writing an output word there
+            norm = []
+            k = 0
+            for psz in ARGLAYOUT.get(nm, []):
+                v = args[k:k + psz]
+                if psz == 4:
+                    x = struct.unpack('>I', v)[0]
+                    if STACK_TOP - 0x10000 <= x < STACK_TOP:
+                        mem.w16(x & ~1, (len(self.events) * 37 + k) & 0xff)
+                        v = b'STK'
+                    else:
+                        v = self.norm_ptr(x, v)
+                norm.append(v)
+                k += psz
+            self.events.append(('call', nm, tuple(norm)))
+            self.ret(hash_ret(self.events))
+
+    def norm_ptr(self, x, v):
+        """pointers into code (strings/tables kept in the code hunk) or to C
+        string literals differ between A and B: compare what they point to"""
+        lo = self.img.bases[0]
+        hi = lo + self.img.hunks[0].alloc
+        if lo <= x < hi or (self.name == 'B' and self.img.bases[1] <= x < 0x70000):
+            if x in self.entries:
+                return ('FN', self.entries[x])
+            return ('PTR', bytes(self.mem.r_block(x, 16)).split(b'\0')[0])
+        return v
+
+    def ret(self, d0):
+        cpu, mem = self.cpu, self.mem
+        sp = cpu.r_sp()
+        cpu.w_reg(MK.Register.D0, d0)
+        cpu.w_pc(mem.r32(sp))
+        cpu.w_sp(sp + 4)
+
+    def run(self, target, args, regs_seed):
+        cpu, mem = self.cpu, self.mem
+        self.target = target
+        self.events = []
+        self.steps = 0
+        self.stop = False
+        cpu.pulse_reset()
+        sp = STACK_TOP - 64
+        mem.w_block(sp - len(args), args)
+        sp -= len(args)
+        sp -= 4
+        mem.w32(sp, END_MAGIC)
+        cpu.w_sp(sp)
+        rnd = random.Random(regs_seed)
+        for r in REGS:
+            cpu.w_reg(r, rnd.randrange(0x200000, 0x400000) & ~1)
+        cpu.w_reg(MK.Register.A4, self.a4)
+        cpu.w_sr(0x0000)               # user mode
+        cpu.w_usp(sp)
+        cpu.w_sp(sp)
+        cpu.w_pc(target)
+        n = 0
+        while not self.stop and n < 4000:
+            self.m.execute(2000)
+            n += 1
+        d0 = cpu.r_reg(MK.Register.D0)
+        return d0, self.events
+
+
+def hash_ret(events):
+    h = hashlib.md5(repr(len(events)).encode() + repr(events[-1][:2]).encode()).digest()
+    # small values: game code often uses results as booleans or small ints
+    v = struct.unpack('>I', h[:4])[0]
+    return v & 0x7 if v & 0x100 else v & 0xffff
+
+
+def make_memory(seed, orig_data):
+    rnd = random.Random(seed)
+    mem = bytearray(RAM_KB * 1024)
+    mem[HEAP[0]:HEAP[1]] = rnd.randbytes(HEAP[1] - HEAP[0])
+    # heap: mostly small values and valid heap pointers (linked structures),
+    # so that pointer chains rarely leave RAM
+    import array
+    words = array.array('H', rnd.randbytes(HEAP[1] - HEAP[0]))
+    n = len(words)
+    for i in range(0, n, 2):
+        r = words[i] & 0xff
+        if r < 90:          # heap pointer
+            v = HEAP[0] + ((words[i + 1] * 64) % (HEAP[1] - HEAP[0] - 0x400))
+            words[i] = v >> 16; words[i + 1] = v & 0xfffe
+        elif r < 200:       # small numbers
+            words[i] = 0; words[i + 1] &= 0x1f
+    words.byteswap() if sys.byteorder == 'little' else None
+    mem[HEAP[0]:HEAP[1]] = words.tobytes()
+    # DATA hunk of the original: initialised part as is, BSS random
+    d0 = 0x70000
+    mem[d0:d0 + len(orig_data)] = orig_data
+    bss0, bss1 = 0x70000 + 0x4990, 0x70000 + 0x7fdc
+    for o in range(bss0, bss1, 2):
+        r = rnd.random()
+        if r < 0.15 and (o & 3) == 0 and o + 4 <= bss1:
+            mem[o:o + 4] = struct.pack('>I', rnd.randrange(HEAP[0], HEAP[1] - 0x400) & ~1)
+        elif r < 0.5:
+            mem[o:o + 2] = struct.pack('>H', rnd.randrange(0, 8))
+        else:
+            mem[o:o + 2] = struct.pack('>H', rnd.randrange(0, 0x10000) if r > 0.8 else 0)
+    for a, b in LIBBASE.items():
+        mem[a:a + 4] = struct.pack('>I', b)
+    return mem
+
+
+def make_args(params, rnd):
+    out = b''
+    for sz, kind in params:
+        if sz == 4:
+            if kind == 'ptr' or rnd.random() < 0.6:
+                v = rnd.randrange(HEAP[0], HEAP[1] - 0x400) & ~1
+            else:
+                v = rnd.choice([0, 1, 2, 3, 10, 0xffff, rnd.randrange(0, 1 << 32)])
+            out += struct.pack('>I', v)
+        else:
+            v = rnd.choice([0, 1, 2, 3, 4, 5, 7, 8, 10, 0x7f, 0xff, 0xffff, rnd.randrange(0, 0x10000),
+                            rnd.randrange(0, 40)])
+            out += struct.pack('>H', v & 0xffff)
+    return out + bytes(rnd.randrange(256) for _ in range(16))
+
+
+def mem_diff(ma, mb, ranges):
+    for s, e in ranges:
+        a = bytes(ma.r_block(s, e - s))
+        b = bytes(mb.r_block(s, e - s))
+        if a != b:
+            i = next(i for i in range(len(a)) if a[i] != b[i])
+            return s + i, a[i:i + 8].hex(), b[i:i + 8].hex()
+    return None
+
+
+_G = {}
+
+
+def setup():
+    if _G:
+        return _G
+    # code far from the region that random small values can point to
+    A = Image(os.path.join(ROOT, 'orig/pod.exe'), ACODE, 0x70000)
+    B = Image(os.path.join(ROOT, 'build/pod'), BCODE, align_data=True)
+    db = json.load(open(os.path.join(ROOT, 'build/db.json')))
+    frames = json.load(open(os.path.join(ROOT, 'build/frames.json')))
+    apply = {}
+    for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
+        f = l.split()
+        if f and f[0] == 'FUNC':
+            apply[int(f[1], 16)] = (int(f[3]), f[4:])
+    for f, fr in frames.items():
+        ARGSIZE['FUN_%05x' % int(f, 16)] = sum(s for o, s, k in fr['params'])
+        ARGLAYOUT['FUN_%05x' % int(f, 16)] = [s for o, s, k in fr['params']]
+    ea = {}
+    for f in db['functions']:
+        a = int(f, 16)
+        if a < RUNTIME:
+            ea[a - 0x10000 + ACODE] = 'FUN_%05x' % a
+    names = {int(k, 16): v for k, v in json.load(open(os.path.join(ROOT, 'tools/names.json'))).items()}
+    eb = {}
+    for a, nm in ea.items():
+        f = a - ACODE + 0x10000
+        v = B.sym.get('_' + names.get(f, nm))
+        if v is not None:
+            eb[v] = nm               # log calls under the address-based name
+    _G['names'] = names
+    ra = Runner(A, ea, 0x77ffe, 'A')
+    # B's A4: operand of the startup's LEA _LinkerDB,A4
+    code = bytes(B.blobs[0])
+    i = code.find(b'\x49\xf9')
+    while i >= 0 and not (B.bases[1] <= struct.unpack('>I', code[i + 2:i + 6])[0] < B.bases[1] + 0x10000):
+        i = code.find(b'\x49\xf9', i + 2)
+    eb.update(ea)                  # calls through original code pointers
+    rb = Runner(B, eb, struct.unpack('>I', code[i + 2:i + 6])[0], 'B')
+    orig_data = bytes(A.blobs[1][:0x4990])
+    codeptrs = [0x70000 + o for o in A.hunks[1].relocs.get(0, [])]
+    # A/B: copy code (data is in the shared random memory image)
+    _G.update(A=A, B=B, ra=ra, rb=rb, apply=apply, frames=frames, orig_data=orig_data,
+              codeptrs=codeptrs)
+    return _G
+
+
+def test(addr, ncases=24):
+    g = setup()
+    A, B, ra, rb = g['A'], g['B'], g['ra'], g['rb']
+    name = g['names'].get(addr, 'FUN_%05x' % addr)
+    tb = B.sym.get('_' + name)
+    if tb is None:
+        return addr, 'nosym', ''
+    fr = g['frames'].get(hex(addr), {})
+    params = [(s, k) for o, s, k in fr.get('params', [])]
+    ret = g['apply'].get(addr, (4, []))[0]
+    mask = {0: 0, 1: 0xff, 2: 0xffff, 4: 0xffffffff}[ret]
+    nargs = sum(s for s, k in params)
+    ranges = [(0x70000, 0x70000 + 0x7fdc), HEAP]
+    if nargs:
+        ranges.append((STACK_TOP - 64 - nargs - 16, STACK_TOP - 64 - 16))
+    for case in range(ncases):
+        seed = addr * 1000 + case
+        base = make_memory(seed, g['orig_data'])
+        rnd = random.Random(seed + 7)
+        args = make_args(params, rnd)
+        def load(r):
+            r.mem.w_block(0, bytes(base))
+            img = r.img
+            r.mem.w_block(img.bases[0], bytes(img.blobs[0]))
+            if r is rb:
+                # B's own data that precedes the original globals (C string literals)
+                lo = img.bases[1]
+                r.mem.w_block(lo, bytes(img.blobs[1][:0x70000 - lo]))
+                # code pointers stored in DATA keep the original (A) values,
+                # so both runs read identical data; A's code is present too
+                # and calls through those pointers are intercepted by name
+                r.mem.w_block(A.bases[0], bytes(A.blobs[0]))
+            r.mem.w16(END_MAGIC, 0x60fe)
+            r.mem.w32(0, STACK_TOP)
+            r.mem.w32(4, 0xA10000)
+        snaps = []
+        for r, t in ((ra, addr), (rb, tb)):
+            load(r)
+            r.cpu.set_instr_hook_callback(r.hook)
+            r.mem.set_invalid_func(r.invalid)
+            d, ev = r.run(t if r is rb else addr - 0x10000 + ACODE, args, seed)
+            snaps.append((d, ev, [bytes(r.mem.r_block(s0, e0 - s0)) for s0, e0 in ranges]))
+        (da, ea, sa), (db_, eb, sb) = snaps
+        # a fault (random pointer outside RAM) ends the comparable part
+        fa = next((i for i, e in enumerate(ea) if e[0] == 'fault'), None)
+        fb = next((i for i, e in enumerate(eb) if e[0] == 'fault'), None)
+        if fa is not None or fb is not None:
+            if fa != fb or ea[:fa] != eb[:fb]:
+                return addr, 'FAIL', 'case %d: fault/events differ: A=%s B=%s' % (case, ea[:(fa or 0) + 1][-2:], eb[:(fb or 0) + 1][-2:])
+            continue
+        if ea != eb:
+            k = next((i for i in range(min(len(ea), len(eb))) if ea[i] != eb[i]), min(len(ea), len(eb)))
+            return addr, 'FAIL', 'case %d: events differ at #%d: A=%s B=%s' % (
+                case, k, ea[k] if k < len(ea) else None, eb[k] if k < len(eb) else None)
+        if ea and ea[-1][0] in ('timeout',):
+            continue
+        if (da & mask) != (db_ & mask):
+            return addr, 'FAIL', 'case %d: d0 A=%x B=%x (ret size %d)' % (case, da & mask, db_ & mask, ret)
+        md = None
+        for (s0, e0), x, y in zip(ranges, sa, sb):
+            if x != y:
+                x = bytearray(x); y = bytearray(y)
+                for q in g['codeptrs']:          # relocated code pointers differ legitimately
+                    if s0 <= q < e0:
+                        x[q - s0:q - s0 + 4] = y[q - s0:q - s0 + 4] = b'\0\0\0\0'
+                if x != y:
+                    i = next(i for i in range(len(x)) if x[i] != y[i])
+                    md = (s0 + i, bytes(x[i:i + 8]).hex(), bytes(y[i:i + 8]).hex())
+                    break
+        if md:
+            # code pointers in data differ legitimately (relocated)
+            return addr, 'FAIL', 'case %d: memory differs at $%x A=%s B=%s' % ((case,) + md)
+    return addr, 'ok', ''
+
+
+def worker(args):
+    addr, n = args
+    try:
+        return test(addr, n)
+    except Exception as e:
+        return addr, 'ERROR', repr(e)[:200]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('addrs', nargs='*')
+    ap.add_argument('-n', type=int, default=24)
+    ap.add_argument('-j', type=int, default=4)
+    ap.add_argument('-o', default=os.path.join(ROOT, 'build/difftest.json'))
+    a = ap.parse_args()
+    if a.addrs:
+        addrs = [int(x, 16) for x in a.addrs]
+    else:
+        addrs = [int(l.split()[0], 16) for l in open(os.path.join(ROOT, 'c_funcs.txt'))
+                 if l.strip() and not l.startswith('#')]
+    res = {}
+    with multiprocessing.Pool(a.j) as pool:
+        for addr, st, msg in pool.imap_unordered(worker, [(x, a.n) for x in addrs]):
+            res[hex(addr)] = [st, msg]
+            if st != 'ok' or len(addrs) < 20:
+                print('%05x %s %s' % (addr, st, msg), flush=True)
+    json.dump(res, open(a.o, 'w'), indent=0)
+    from collections import Counter
+    print(Counter(v[0] for v in res.values()))
+
+
+if __name__ == '__main__':
+    main()

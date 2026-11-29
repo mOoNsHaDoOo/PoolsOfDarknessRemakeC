@@ -4,21 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_426d8
-	xref	_FUN_46a3e
+	xdef	_LAB_426e6
+	xref	_FUN_426d8
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_426d8   [$426d8]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_426d8:
-	pea	_LAB_426e6(pc)
-	clr.w	-(sp)
-	jsr	_FUN_46a3e
-	addq.w	#6,sp
-	rts
+; _FUN_426d8 [$426d8-$426e6] is implemented in C (src/)
 _LAB_426e6:
 	dc.b	'is highlighted',0
 	dc.b	$00

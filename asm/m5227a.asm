@@ -4,16 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5227a
 	xdef	_FUN_52290
 	xdef	_FUN_523f0
 	xref	_FUN_4fe22
 	xref	_FUN_515ea
 	xref	_FUN_521e6
+	xref	_FUN_5227a
 	xref	_FUN_52658
 	xref	_FUN_526c6
 	xref	_FUN_552e2
-	xref	_FUN_558a0
 	xref	_ALV_7088e
 	xref	_ALV_70948
 	xref	_ALV_70a1a
@@ -25,17 +24,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_5227a   [$5227a]
-; called from: _FUN_52290
-;----------------------------------------------------------------------
-_FUN_5227a:
-	move.w	12(sp),-(sp)
-	move.l	10(sp),-(sp)
-	move.l	10(sp),-(sp)
-	jsr	_FUN_558a0
-	lea	10(sp),sp
-	rts
+; _FUN_5227a [$5227a-$52290] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_52290   [$52290]
@@ -140,7 +129,7 @@ _LAB_52392:
 	move.w	d2,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_5227a(pc)
+	jsr	_FUN_5227a
 	movea.l	d0,a2
 	lea	10(sp),sp
 	bra.w	_LAB_523c0

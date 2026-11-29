@@ -6,19 +6,18 @@
 
 	xdef	_FUN_51f66
 	xdef	_FUN_51fa0
-	xdef	_FUN_52024
-	xdef	_FUN_52066
+	xdef	_LAB_520b2
 	xdef	_FUN_520b6
 	xref	_FUN_4fe22
 	xref	_FUN_51a2a
 	xref	_FUN_51b80
 	xref	_FUN_51c3a
-	xref	_FUN_51e4e
+	xref	_FUN_52024
+	xref	_FUN_52066
 	xref	_FUN_521e6
 	xref	_FUN_552e2
 	xref	_FUN_55e9c
 	xref	_ALV_7088e
-	xref	_ALV_708e2
 	xref	_ALV_70948
 	xref	_ALV_70a20
 	xref	_ALV_70a38
@@ -26,9 +25,6 @@
 	xref	_ALV_70aaa
 	xref	_ALV_70be8
 	xref	_DAT_7558c
-	xref	_DAT_75590
-	xref	_DAT_75592
-	xref	_DAT_75594
 
 	section	text,code
 
@@ -107,61 +103,9 @@ _LAB_5201a:
 	movem.l	(sp)+,d2-d3/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_52024 (unreferenced)   [$52024]
-; called from: _FUN_52066
-;----------------------------------------------------------------------
-_FUN_52024:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	move.w	_DAT_75592(a4),-(sp)
-	move.w	d2,-(sp)
-	jsr	_FUN_51e4e
-	move.w	d0,_DAT_75590(a4)
-	tst.w	_DAT_75590(a4)
-	addq.w	#4,sp
-	ble.w	_LAB_5205c
-	move.w	_DAT_75590(a4),-(sp)
-	move.l	_DAT_75594(a4),-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a98(a4)
-	cmp.w	_DAT_75590(a4),d0
-	addq.w	#8,sp
-	bne.w	_LAB_5205c
-	moveq	#1,d0
-	bra.w	_LAB_5205e
-_LAB_5205c:
-	moveq	#0,d0
-_LAB_5205e:
-	ext.w	d0
-	movem.l	(sp)+,d2
-	rts
+; _FUN_52024 [$52024-$52066] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_52066 (unreferenced)   [$52066]
-;----------------------------------------------------------------------
-_FUN_52066:
-	link.w	a5,#$ffb0
-	move.w	14(a5),_DAT_75592(a4)
-	move.l	16(a5),_DAT_75594(a4)
-	move.l	10(a5),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70be8(a4)
-	clr.w	-(sp)
-	pea	_LAB_520b2(pc)
-	pea	-79(a5)
-	jsr	_ALV_70aaa(a4)
-	pea	_FUN_52024(pc)
-	clr.w	-(sp)
-	pea	-79(a5)
-	move.b	9(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)
-	move.w	_DAT_75590(a4),d0
-	lea	30(sp),sp
-	unlk	a5
-	rts
+; _FUN_52066 [$52066-$520b2] is implemented in C (src/)
 _LAB_520b2:
 	dc.b	$47,$4c,$42,$00
 

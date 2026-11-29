@@ -49,7 +49,7 @@
 	xref	_DAT_7347a
 	xref	_DAT_734da
 	xref	_DAT_757a2
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_75b12
 	xref	_DAT_75e23
@@ -200,7 +200,7 @@ _LAB_27566:
 	bra.w	_LAB_27592
 _LAB_27580:
 	jsr	_ALV_7082e(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	jsr	_ALV_7028e(a4)
 	addq.w	#4,sp
@@ -240,7 +240,7 @@ _LAB_275c4:
 	bra.w	_LAB_27608
 _LAB_275f6:
 	jsr	_ALV_7082e(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	jsr	_ALV_7028e(a4)
 	addq.w	#4,sp

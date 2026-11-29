@@ -6,10 +6,10 @@
 
 	xdef	_FUN_137fa
 	xdef	_FUN_138e2
-	xdef	_FUN_13a64
 	xdef	_FUN_13b8e
 	xref	_FUN_1349a
 	xref	_FUN_13546
+	xref	_FUN_13a64
 	xref	_FUN_13f6c
 	xref	_FUN_14190
 	xref	_FUN_142c4
@@ -28,7 +28,6 @@
 	xref	_ALV_70108
 	xref	_ALV_70126
 	xref	_ALV_701d4
-	xref	_ALV_701e6
 	xref	_ALV_7021c
 	xref	_ALV_70264
 	xref	_ALV_70276
@@ -44,10 +43,6 @@
 	xref	_ALV_70690
 	xref	_ALV_706c0
 	xref	_ALV_706de
-	xref	_ALV_70708
-	xref	_ALV_70726
-	xref	_ALV_70738
-	xref	_ALV_7073e
 	xref	_ALV_70762
 	xref	_ALV_707ec
 	xref	_ALV_70a26
@@ -56,8 +51,7 @@
 	xref	_DAT_733f6
 	xref	_DAT_733fa
 	xref	_DAT_757a2
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_PartyList
 	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
@@ -73,7 +67,6 @@
 	xref	_DAT_75e22
 	xref	_DAT_75e23
 	xref	_DAT_75e24
-	xref	_DAT_75e25
 	xref	_DAT_75e26
 	xref	_DAT_75e27
 	xref	_DAT_75e28
@@ -86,7 +79,7 @@
 ;----------------------------------------------------------------------
 _FUN_137fa:
 	movem.l	d2-d7/a2-a3,-(sp)
-	move.l	_DAT_757a4(a4),d7
+	move.l	_PartyList(a4),d7
 	clr.w	-(sp)
 	move.w	#$124,-(sp)
 	pea	_DAT_75cfc(a4)
@@ -206,7 +199,7 @@ _FUN_138e2:
 _LAB_13914:
 	move.b	#1,-1(a5)
 _LAB_1391a:
-	move.l	_DAT_757a4(a4),-6(a5)
+	move.l	_PartyList(a4),-6(a5)
 _LAB_13920:
 	tst.l	-6(a5)
 	beq.w	_LAB_1393e
@@ -221,7 +214,7 @@ _LAB_1393e:
 	tst.b	-1(a5)
 	bne.w	_LAB_13a48
 	jsr	_ALV_70264(a4)
-	move.l	_DAT_757a4(a4),-6(a5)
+	move.l	_PartyList(a4),-6(a5)
 _LAB_13950:
 	tst.l	-6(a5)
 	beq.w	_LAB_1396a
@@ -245,7 +238,7 @@ _LAB_13982:
 	tst.b	-1(a5)
 	bne.w	_LAB_13a26
 	move.l	-6(a5),-(sp)
-	jsr	_FUN_13a64(pc)
+	jsr	_FUN_13a64
 	addq.b	#1,_DAT_75e20(a4)
 	cmpi.b	#$48,_DAT_75e20(a4)
 	addq.w	#4,sp
@@ -319,105 +312,7 @@ _LAB_13a52:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_13a64   [$13a64]
-; called from: _FUN_138e2
-;----------------------------------------------------------------------
-_FUN_13a64:
-	movea.l	4(sp),a0
-	movea.l	64(a0),a0
-	clr.b	17(a0)
-	movea.l	4(sp),a0
-	movea.l	64(a0),a0
-	clr.b	20(a0)
-	movea.l	4(sp),a0
-	movea.l	64(a0),a0
-	clr.b	9(a0)
-	pea	4(sp)
-	move.w	#7,-(sp)
-	jsr	_ALV_70108(a4)
-	movea.l	10(sp),a0
-	movea.l	64(a0),a0
-	tst.w	4(a0)
-	addq.w	#6,sp
-	ble.w	_LAB_13b8c
-	movea.l	4(sp),a0
-	movea.l	64(a0),a0
-	cmpi.w	#$14,4(a0)
-	bne.w	_LAB_13ac4
-	movea.l	4(sp),a0
-	movea.l	64(a0),a0
-	move.w	#$13,4(a0)
-_LAB_13ac4:
-	move.l	4(sp),_DAT_757a8(a4)
-	movea.l	4(sp),a0
-	tst.b	95(a0)
-	beq.w	_LAB_13ae4
-	clr.w	-(sp)
-	move.l	6(sp),-(sp)
-	jsr	_ALV_70726(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_13ae8
-_LAB_13ae4:
-	moveq	#1,d0
-	bra.w	_LAB_13aea
-_LAB_13ae8:
-	moveq	#0,d0
-_LAB_13aea:
-	move.b	d0,_DAT_75e25(a4)
-	move.w	#1,-(sp)
-	move.w	#2,-(sp)
-	move.l	8(sp),-(sp)
-	jsr	_ALV_70762(a4)
-	move.l	12(sp),-(sp)
-	jsr	_ALV_701e6(a4)
-	move.b	#1,_DAT_75e26(a4)
-	move.l	16(sp),-(sp)
-	jsr	_ALV_701d4(a4)
-	pea	20(sp)
-	move.w	#$f,-(sp)
-	jsr	_ALV_70108(a4)
-	movea.l	26(sp),a0
-	movea.l	64(a0),a0
-	tst.b	(a0)
-	lea	22(sp),sp
-	bne.w	_LAB_13b3e
-	pea	4(sp)
-	move.w	#$15,-(sp)
-	jsr	_ALV_70108(a4)
-	addq.w	#6,sp
-_LAB_13b3e:
-	movea.l	4(sp),a0
-	movea.l	64(a0),a0
-	tst.w	4(a0)
-	ble.w	_LAB_13b6a
-	movea.l	4(sp),a0
-	tst.b	389(a0)
-	beq.w	_LAB_13b62
-	move.l	4(sp),-(sp)
-	jsr	_FUN_1662c
-	addq.w	#4,sp
-	bra.w	_LAB_13b6a
-_LAB_13b62:
-	move.l	4(sp),-(sp)
-	bsr.w	_FUN_13b8e
-	addq.w	#4,sp
-_LAB_13b6a:
-	move.l	4(sp),-(sp)
-	jsr	_ALV_7073e(a4)
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	6(sp),-(sp)
-	jsr	_ALV_70738(a4)
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70708(a4)
-	addq.w	#4,sp
-_LAB_13b8c:
-	rts
+; _FUN_13a64 [$13a64-$13b8e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_13b8e   [$13b8e]
@@ -656,7 +551,7 @@ _LAB_13e00:
 	lea	10(sp),sp
 	bra.w	_LAB_13f1c
 _LAB_13e1a:
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_13e1e:
 	move.l	a2,d0
 	beq.w	_LAB_13e32
@@ -696,7 +591,7 @@ _LAB_13e66:
 	move.b	d0,_DAT_75e20(a4)
 	movea.l	64(a3),a0
 	move.w	#$14,4(a0)
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_13e80:
 	move.l	a2,d0
 	beq.w	_LAB_13e90

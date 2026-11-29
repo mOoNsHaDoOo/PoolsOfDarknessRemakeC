@@ -4,163 +4,37 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_26128
-	xdef	_FUN_26148
-	xdef	_FUN_26168
-	xdef	_FUN_26174
-	xdef	_FUN_261cc
-	xdef	_FUN_26224
 	xdef	_FUN_26230
-	xdef	_FUN_262f6
-	xdef	_FUN_2634e
-	xdef	_FUN_2637e
-	xdef	_FUN_263b2
-	xref	_FUN_25162
-	xref	_FUN_25e8c
-	xref	_ALV_70120
-	xref	_ALV_7012c
-	xref	_ALV_7015c
-	xref	_ALV_70222
-	xref	_ALV_70270
-	xref	_ALV_70276
+	xref	_FUN_26128
+	xref	_FUN_26148
+	xref	_FUN_26168
+	xref	_FUN_26174
+	xref	_FUN_261cc
+	xref	_FUN_26224
+	xref	_FUN_262f6
+	xref	_FUN_2634e
+	xref	_FUN_2637e
+	xref	_FUN_263b2
 	xref	_ALV_7048c
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_ALV_70744
-	xref	_ALV_707ec
-	xref	_DAT_757a8
-	xref	_DAT_75b12
 	xref	_DAT_75e2a
-	xref	_DAT_76ad0
-	xref	_DAT_76ad2
 	xref	_DAT_76c58
-	xref	_DAT_77918
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_26128   [$26128]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_26128:
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_26146
-	move.w	#1,-(sp)
-	movea.l	6(sp),a0
-	movea.l	64(a0),a0
-	move.l	12(a0),-(sp)
-	jsr	_FUN_25e8c
-	addq.w	#6,sp
-_LAB_26146:
-	rts
+; _FUN_26128 [$26128-$26148] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_26148   [$26148]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_26148:
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_26166
-	move.w	#2,-(sp)
-	movea.l	6(sp),a0
-	movea.l	64(a0),a0
-	move.l	12(a0),-(sp)
-	jsr	_FUN_25e8c
-	addq.w	#6,sp
-_LAB_26166:
-	rts
+; _FUN_26148 [$26148-$26168] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_26168   [$26168]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_26168:
-	move.w	#1,-(sp)
-	jsr	_FUN_25162
-	addq.w	#2,sp
-	rts
+; _FUN_26168 [$26168-$26174] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_26174   [$26174]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_26174:
-	movem.l	a2,-(sp)
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_261c6
-	movea.l	8(sp),a0
-	movea.l	64(a0),a0
-	movea.l	12(a0),a2
-	move.l	a2,d0
-	beq.w	_LAB_261c6
-	move.w	#9,_DAT_76ad2(a4)
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)
-	addq.w	#8,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#2,-(sp)
-	move.w	#6,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7015c(a4)
-	lea	10(sp),sp
-_LAB_261c6:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_26174 [$26174-$261cc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_261cc   [$261cc]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_261cc:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.b	17(sp)
-	beq.w	_LAB_261e0
-_LAB_261da:
-	movem.l	(sp)+,a2
-	rts
-_LAB_261e0:
-	movea.l	64(a2),a0
-	move.l	12(a0),_DAT_77918(a4)
-	move.l	_DAT_77918(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70270(a4)
-	cmpi.b	#1,d0
-	addq.w	#8,sp
-	bls.w	_LAB_261fe
-	bra.w	_LAB_261da
-_LAB_261fe:
-	movea.l	_DAT_77918(a4),a0
-	moveq	#0,d0
-	move.b	197(a0),d0
-	andi.w	#8,d0
-	beq.w	_LAB_26222
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	moveq	#0,d1
-	move.b	d0,d1
-	add.w	d1,_DAT_76ad0(a4)
-	addq.w	#6,sp
-_LAB_26222:
-	bra.w	_LAB_261da
+; _FUN_261cc [$261cc-$26224] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_26224   [$26224]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_26224:
-	move.l	4(sp),-(sp)
-	jsr	_ALV_70276(a4)
-	addq.w	#4,sp
-	rts
+; _FUN_26224 [$26224-$26230] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_26230   [$26230]
@@ -233,129 +107,13 @@ _LAB_262e8:
 _LAB_262f2:
 	bra.w	_LAB_2623e
 
-;----------------------------------------------------------------------
-; _FUN_262f6   [$262f6]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_262f6:
-	movem.l	a2,-(sp)
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_26348
-	movea.l	8(sp),a0
-	movea.l	64(a0),a0
-	movea.l	12(a0),a2
-	move.l	a2,d0
-	beq.w	_LAB_26348
-	move.w	#9,_DAT_76ad2(a4)
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)
-	addq.w	#8,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#2,-(sp)
-	move.w	#6,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7015c(a4)
-	lea	10(sp),sp
-_LAB_26348:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_262f6 [$262f6-$2634e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2634e   [$2634e]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2634e:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.b	17(sp)
-	beq.w	_LAB_26378
-	move.w	#3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	moveq	#0,d1
-	move.b	d0,d1
-	ext.l	d1
-	divs.w	#5,d1
-	addq.w	#1,d1
-	move.b	d1,128(a2)
-	addq.w	#6,sp
-_LAB_26378:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_2634e [$2634e-$2637e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2637e   [$2637e]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2637e:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	64(a2)
-	bne.w	_LAB_26392
-_LAB_2638c:
-	movem.l	(sp)+,a2
-	rts
-_LAB_26392:
-	tst.b	17(sp)
-	beq.w	_LAB_263b0
-	cmpi.b	#$b3,147(a2)
-	bne.w	_LAB_263a8
-	clr.b	147(a2)
-	clr.b	389(a2)
-_LAB_263a8:
-	movea.l	64(a2),a0
-	clr.b	18(a0)
-_LAB_263b0:
-	bra.w	_LAB_2638c
+; _FUN_2637e [$2637e-$263b2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_263b2   [$263b2]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_263b2:
-	movem.l	d2-d3,-(sp)
-	tst.b	21(sp)
-	beq.w	_LAB_263c2
-_LAB_263bc:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_263c2:
-	move.l	12(sp),-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_70270(a4)
-	cmpi.b	#2,d0
-	addq.w	#8,sp
-	bcc.w	_LAB_26424
-	move.w	_DAT_76ad0(a4),d2
-	move.w	_DAT_76ad0(a4),d0
-	add.w	d0,d0
-	move.w	d0,_DAT_76ad0(a4)
-	tst.w	_DAT_76ad0(a4)
-	ble.w	_LAB_26424
-	move.w	_DAT_76ad2(a4),d3
-	move.w	#8,_DAT_76ad2(a4)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_26426(pc)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_70222(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	_DAT_76ad0(a4),-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7015c(a4)
-	move.w	d2,_DAT_76ad0(a4)
-	move.w	d3,_DAT_76ad2(a4)
-	lea	22(sp),sp
-_LAB_26424:
-	bra.w	_LAB_263bc
+; _FUN_263b2 [$263b2-$26426] is implemented in C (src/)
 _LAB_26426:
 	dc.b	'gets zapped',0
 

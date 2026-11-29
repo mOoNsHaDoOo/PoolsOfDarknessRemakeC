@@ -4,23 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_12372
 	xdef	_FUN_12566
 	xref	_FUN_10232
-	xref	_FUN_107a4
+	xref	_ComputeRestTime
 	xref	_FUN_1120c
 	xref	_FUN_11722
-	xref	_FUN_11862
-	xref	_FUN_11970
-	xref	_FUN_11ae4
-	xref	_FUN_11b8a
-	xref	_FUN_11bb6
-	xref	_FUN_11d14
-	xref	_FUN_11ed2
-	xref	_FUN_11f2e
-	xref	_FUN_132b2
+	xref	_FUN_12372
 	xref	_ALV_701bc
-	xref	_ALV_701c2
 	xref	_ALV_70228
 	xref	_ALV_70288
 	xref	_ALV_7028e
@@ -35,7 +25,6 @@
 	xref	_ALV_704d4
 	xref	_ALV_70516
 	xref	_ALV_706d2
-	xref	_ALV_70a20
 	xref	_ALV_70a26
 	xref	_ALV_70be8
 	xref	_DAT_73322
@@ -43,13 +32,12 @@
 	xref	_DAT_7347a
 	xref	_DAT_7359a
 	xref	_DAT_757a2
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757b0
-	xref	_DAT_757b2
+	xref	_RestTimeField
 	xref	_DAT_757c6
 	xref	_DAT_757c8
-	xref	_DAT_75b11
 	xref	_DAT_75b12
 	xref	_DAT_75b14
 	xref	_DAT_75b16
@@ -61,147 +49,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_12372   [$12372]
-; called from: _FUN_12566
-;----------------------------------------------------------------------
-_FUN_12372:
-	link.w	a5,#$ffca
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	movea.l	_DAT_757ac(a4),a0
-	tst.b	2(a0)
-	beq.w	_LAB_12390
-_LAB_12388:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_12390:
-	clr.w	-26(a5)
-	clr.w	-30(a5)
-	clr.w	-34(a5)
-	clr.w	-38(a5)
-	clr.w	-42(a5)
-	clr.w	-46(a5)
-	clr.w	-24(a5)
-	clr.w	-50(a5)
-	clr.b	(a2)
-	clr.w	-2(a5)
-	jsr	_FUN_11b8a
-	tst.w	d0
-	bne.w	_LAB_123c0
-	bra.w	_LAB_12388
-_LAB_123c0:
-	pea	-38(a5)
-	pea	-42(a5)
-	pea	-26(a5)
-	pea	-30(a5)
-	pea	-46(a5)
-	pea	-34(a5)
-	pea	-24(a5)
-	pea	-2(a5)
-	jsr	_FUN_11970
-	move.w	#$e,-(sp)
-	pea	-22(a5)
-	pea	_DAT_757b2(a4)
-	jsr	_ALV_70a20(a4)
-	pea	-2(a5)
-	pea	-4(a5)
-	pea	-6(a5)
-	pea	-8(a5)
-	pea	-54(a5)
-	jsr	_FUN_11bb6
-	lea	62(sp),sp
-	move.b	#1,_DAT_75b11(a4)
-	clr.w	-(sp)
-	jsr	_FUN_132b2
-	move.b	d0,(a2)
-	clr.b	_DAT_75b11(a4)
-	tst.b	(a2)
-	addq.w	#2,sp
-	bne.w	_LAB_12562
-	pea	-4(a5)
-	pea	-6(a5)
-	pea	-8(a5)
-	pea	-54(a5)
-	pea	-2(a5)
-	jsr	_FUN_11ae4
-	pea	-24(a5)
-	pea	-50(a5)
-	pea	-38(a5)
-	pea	-46(a5)
-	pea	-42(a5)
-	pea	-26(a5)
-	pea	-30(a5)
-	pea	-34(a5)
-	jsr	_FUN_11f2e
-	lea	52(sp),sp
-	pea	-2(a5)
-	jsr	_FUN_11ed2
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_701c2(a4)
-	jsr	_ALV_7028e(a4)
-	move.w	#$e,-(sp)
-	pea	_DAT_757b2(a4)
-	pea	-22(a5)
-	jsr	_ALV_70a20(a4)
-	move.w	#$e,-(sp)
-	pea	-22(a5)
-	pea	_DAT_757b2(a4)
-	jsr	_ALV_70a20(a4)
-	pea	-52(a5)
-	pea	-48(a5)
-	pea	-44(a5)
-	pea	-40(a5)
-	pea	-36(a5)
-	pea	-32(a5)
-	pea	-28(a5)
-	jsr	_FUN_11862
-	lea	56(sp),sp
-	pea	-50(a5)
-	pea	-24(a5)
-	pea	-38(a5)
-	pea	-46(a5)
-	pea	-26(a5)
-	pea	-42(a5)
-	pea	-30(a5)
-	pea	-34(a5)
-	pea	-52(a5)
-	pea	-28(a5)
-	pea	-40(a5)
-	pea	-48(a5)
-	pea	-44(a5)
-	pea	-36(a5)
-	pea	-32(a5)
-	jsr	_FUN_11d14
-	lea	60(sp),sp
-	move.b	#1,_DAT_75b11(a4)
-	clr.w	-(sp)
-	jsr	_FUN_132b2
-	move.b	d0,(a2)
-	clr.b	_DAT_75b11(a4)
-	tst.b	(a2)
-	addq.w	#2,sp
-	bne.w	_LAB_12562
-	pea	-24(a5)
-	pea	-50(a5)
-	pea	-38(a5)
-	pea	-46(a5)
-	pea	-42(a5)
-	pea	-26(a5)
-	pea	-30(a5)
-	pea	-34(a5)
-	jsr	_FUN_11f2e
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_701c2(a4)
-	jsr	_ALV_7028e(a4)
-	move.w	#$e,-(sp)
-	pea	_DAT_757b2(a4)
-	pea	-22(a5)
-	jsr	_ALV_70a20(a4)
-	lea	46(sp),sp
-_LAB_12562:
-	bra.w	_LAB_12388
+; _FUN_12372 [$12372-$12566] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_12566   [$12566]
@@ -216,7 +64,7 @@ _FUN_12566:
 	clr.w	_DAT_75b14(a4)
 	clr.w	-(sp)
 	move.w	#$e,-(sp)
-	pea	_DAT_757b2(a4)
+	pea	_RestTimeField(a4)
 	jsr	_ALV_70a26(a4)
 	pea	_DAT_75b16(a4)
 	pea	_DAT_75b2b(a4)
@@ -293,14 +141,14 @@ _LAB_12646:
 	bra.w	_LAB_126a4
 _LAB_12680:
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	lea	14(sp),sp
 _LAB_126a4:
@@ -321,7 +169,7 @@ _LAB_126be:
 	bra.w	_LAB_12750
 _LAB_126ca:
 	move.l	a2,-(sp)
-	jsr	_FUN_107a4
+	jsr	_ComputeRestTime
 	addq.w	#4,sp
 	bra.w	_LAB_12750
 _LAB_126d4:
@@ -329,11 +177,11 @@ _LAB_126d4:
 	bra.w	_LAB_12750
 _LAB_126da:
 	move.l	a2,-(sp)
-	jsr	_FUN_12372(pc)
+	jsr	_FUN_12372
 	addq.w	#4,sp
 	bra.w	_LAB_12750
 _LAB_126e4:
-	tst.l	_DAT_757a8(a4)
+	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_12700
 	tst.b	_DAT_75b42(a4)
 	bne.w	_LAB_12700

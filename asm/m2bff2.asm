@@ -7,25 +7,15 @@
 	xdef	_FUN_2bff2
 	xdef	_LAB_2bff3
 	xdef	_LAB_2bff4
-	xdef	_FUN_2bff6
-	xdef	_FUN_2c020
-	xdef	_FUN_2c166
 	xdef	_FUN_2c16e
+	xref	_FUN_2bff6
+	xref	_FUN_2c020
+	xref	_FUN_2c166
 	xref	_ALV_708e2
 	xref	_ALV_708fa
 	xref	_ALV_7092a
-	xref	_ALV_70936
-	xref	_ALV_7093c
-	xref	_ALV_70942
-	xref	_ALV_70954
-	xref	_ALV_70972
-	xref	_ALV_70978
-	xref	_ALV_7097e
-	xref	_ALV_70984
-	xref	_ALV_70990
 	xref	_ALV_70a44
 	xref	_ALV_70a50
-	xref	_ALV_70a74
 	xref	_ALV_70be8
 	xref	_ALV_70bee
 	xref	_DAT_721b0
@@ -47,160 +37,11 @@ _FUN_2bff2:
 _LAB_2bff3	equ	_FUN_2bff2+1
 _LAB_2bff4	equ	_FUN_2bff2+2
 
-;----------------------------------------------------------------------
-; _FUN_2bff6   [$2bff6]
-; called from: $702e4, _FUN_1349a, _FUN_2c16e, _FUN_2c384, _FUN_2d8a0, _FUN_2e856, _FUN_3084e, _FUN_3da24 ...
-;----------------------------------------------------------------------
-_FUN_2bff6:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	(a2)
-	beq.w	_LAB_2c01a
-	movea.l	(a2),a0
-	tst.w	(a0)
-	blt.w	_LAB_2c012
-	movea.l	(a2),a0
-	move.w	(a0),-(sp)
-	jsr	_ALV_7093c(a4)
-	addq.w	#2,sp
-_LAB_2c012:
-	movea.l	(a2),a0
-	move.w	#$ffff,(a0)
-	clr.l	(a2)
-_LAB_2c01a:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_2bff6 [$2bff6-$2c020] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2c020   [$2c020]
-; called from: _FUN_2c16e, _FUN_2c2f0
-;----------------------------------------------------------------------
-_FUN_2c020:
-	movem.l	d2-d4,-(sp)
-	move.w	16(sp),d2
-	move.w	_DAT_74d86(a4),-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70972(a4)
-	move.w	d0,d4
-	addq.w	#4,sp
-	bgt.w	_LAB_2c052
-	move.w	_DAT_74d82(a4),d0
-	muls.w	#$64,d0
-	add.w	_DAT_74d86(a4),d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70972(a4)
-	move.w	d0,d4
-	addq.w	#4,sp
-	ble.w	_LAB_2c060
-_LAB_2c052:
-	move.w	d4,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70978(a4)
-	move.l	d0,d3
-	addq.w	#4,sp
-	bge.w	_LAB_2c068
-_LAB_2c060:
-	moveq	#0,d0
-_LAB_2c062:
-	movem.l	(sp)+,d2-d4
-	rts
-_LAB_2c068:
-	tst.b	_DAT_74d7c(a4)
-	beq.w	_LAB_2c148
-	jsr	_ALV_70936(a4)
-	pea	($54494c45).l
-	move.w	_DAT_74d84(a4),-(sp)
-	move.l	_DAT_74d7e(a4),-(sp)
-	jsr	_ALV_7097e(a4)
-	clr.l	-(sp)
-	clr.w	-(sp)
-	move.w	_DAT_74d84(a4),-(sp)
-	jsr	_ALV_70984(a4)
-	pea	($54494c45).l
-	clr.w	-(sp)
-	move.w	_DAT_74d84(a4),-(sp)
-	move.l	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70990(a4)
-	tst.b	d0
-	lea	32(sp),sp
-	bne.w	_LAB_2c0c4
-	move.w	_DAT_74d84(a4),-(sp)
-	jsr	_ALV_7093c(a4)
-	move.l	_DAT_74d7e(a4),-(sp)
-	jsr	_ALV_70942(a4)
-	moveq	#0,d0
-	addq.w	#6,sp
-	bra.w	_LAB_2c062
-_LAB_2c0c4:
-	cmpi.b	#2,_DAT_74d7c(a4)
-	bne.w	_LAB_2c146
-	clr.l	-(sp)
-	move.w	#1,-(sp)
-	move.w	_DAT_74d84(a4),-(sp)
-	jsr	_ALV_70984(a4)
-	clr.w	-(sp)
-	clr.l	-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	tst.l	d0
-	lea	16(sp),sp
-	blt.w	_LAB_2c12e
-	move.w	_DAT_74d86(a4),d0
-	addi.w	#$80,d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70972(a4)
-	move.w	d0,d4
-	addq.w	#4,sp
-	ble.w	_LAB_2c12e
-	move.w	d4,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70978(a4)
-	move.l	d0,d3
-	addq.w	#4,sp
-	blt.w	_LAB_2c12e
-	pea	($54494c45).l
-	move.w	#1,-(sp)
-	move.w	_DAT_74d84(a4),-(sp)
-	move.l	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70990(a4)
-	tst.b	d0
-	lea	14(sp),sp
-	bne.w	_LAB_2c146
-_LAB_2c12e:
-	move.w	_DAT_74d84(a4),-(sp)
-	jsr	_ALV_7093c(a4)
-	move.l	_DAT_74d7e(a4),-(sp)
-	jsr	_ALV_70942(a4)
-	moveq	#0,d0
-	addq.w	#6,sp
-	bra.w	_LAB_2c062
-_LAB_2c146:
-	bra.w	_LAB_2c160
-_LAB_2c148:
-	move.w	_DAT_74d84(a4),-(sp)
-	move.l	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70954(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_2c160
-	moveq	#0,d0
-	bra.w	_LAB_2c062
-_LAB_2c160:
-	moveq	#1,d0
-	bra.w	_LAB_2c062
+; _FUN_2c020 [$2c020-$2c166] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2c166   [$2c166]
-; called from: $702ea, _FUN_2d8a0, _FUN_2f7ec, _FUN_308c6, _FUN_30918, _FUN_3d8a4, _FUN_3dad4, _FUN_46bec ...
-;----------------------------------------------------------------------
-_FUN_2c166:
-	move.b	5(sp),_DAT_721b0(a4)
-	rts
+; _FUN_2c166 [$2c166-$2c16e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2c16e   [$2c16e]
@@ -215,7 +56,7 @@ _FUN_2c16e:
 	tst.l	(a3)
 	beq.w	_LAB_2c18e
 	move.l	a3,-(sp)
-	jsr	_FUN_2bff6(pc)
+	jsr	_FUN_2bff6
 	addq.w	#4,sp
 _LAB_2c18e:
 	moveq	#0,d2
@@ -321,7 +162,7 @@ _LAB_2c28e:
 	bne.w	_LAB_2c2a6
 	move.b	#2,_DAT_74d7c(a4)
 _LAB_2c2a6:
-	pea	_FUN_2c020(pc)
+	pea	_FUN_2c020
 	clr.w	-(sp)
 	pea	-79(a5)
 	move.b	_DAT_721b0(a4),d0

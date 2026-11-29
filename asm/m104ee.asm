@@ -11,7 +11,7 @@
 	xref	_ALV_703a2
 	xref	_ALV_70408
 	xref	_ALV_70690
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757b0
 
 	section	text,code
@@ -65,7 +65,7 @@ _LAB_10568:
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_10594(pc)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70222(a4)
 	lea	12(sp),sp
 _LAB_10580:

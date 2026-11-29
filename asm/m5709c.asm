@@ -5,32 +5,27 @@
 	include	"pod.i"
 
 	xdef	_FUN_5709c
-	xdef	_FUN_571ca
 	xdef	_FUN_571da
-	xdef	_FUN_5726c
 	xdef	_FUN_5726e
-	xdef	_FUN_5729a
-	xdef	_FUN_572a6
-	xdef	_FUN_572ae
 	xdef	_FUN_572d0
-	xdef	_FUN_57410
 	xdef	_FUN_57486
-	xdef	_FUN_574ba
 	xref	_FUN_5703e
+	xref	_FUN_571ca
+	xref	_FUN_5726c
+	xref	_FUN_5729a
+	xref	_FUN_572a6
+	xref	_FUN_572ae
+	xref	_FUN_57410
+	xref	_FUN_574ba
 	xref	_FUN_574f8
 	xref	_FUN_5750c
-	xref	_FUN_59a70
 	xref	_FUN_5a93e
 	xref	_FUN_5a950
 	xref	_FUN_5a9e2
-	xref	_FUN_5aece
 	xref	_ALV_7087c
-	xref	_ALV_709fc
 	xref	_ALV_70a20
-	xref	_ALV_70a80
 	xref	_ALV_70c0c
 	xref	_ALV_70c1e
-	xref	_DAT_73e56
 	xref	_DAT_73e70
 	xref	_DAT_73e82
 	xref	_DAT_73eb8
@@ -133,16 +128,7 @@ _LAB_57168:
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_571ca   [$571ca]
-; called from: $70af4, _FUN_3fa6c, _FUN_571da
-;----------------------------------------------------------------------
-_FUN_571ca:
-	jsr	_FUN_5726e(pc)
-	move.l	_DAT_77f86(a4),-(sp)
-	jsr	_FUN_5aece
-	addq.w	#4,sp
-	rts
+; _FUN_571ca [$571ca-$571da] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_571da   [$571da]
@@ -171,7 +157,7 @@ _LAB_5720c:
 	addq.w	#1,d2
 	cmpi.w	#3,d2
 	ble.w	_LAB_571e4
-	bsr.w	_FUN_571ca
+	jsr	_FUN_571ca
 	pea	($12).w
 	move.l	_DAT_7571c(a4),-(sp)
 	jsr	_ALV_70c1e(a4)
@@ -195,12 +181,7 @@ _LAB_5720c:
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5726c   [$5726c]
-; called from: $70b00, _FUN_4f036, _FUN_4f278
-;----------------------------------------------------------------------
-_FUN_5726c:
-	rts
+; _FUN_5726c [$5726c-$5726e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5726e   [$5726e]
@@ -222,42 +203,11 @@ _LAB_57274:
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5729a   [$5729a]
-; called from: $70b0c, _FUN_3fa40, _FUN_3fa6c, _FUN_3fd10
-;----------------------------------------------------------------------
-_FUN_5729a:
-	move.b	5(sp),_DAT_7570e(a4)
-	bne.w	_LAB_572a4
-	bsr.w	_FUN_5726e
-_LAB_572a4:
-	rts
+; _FUN_5729a [$5729a-$572a6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_572a6   [$572a6]
-; called from: $70b12, _FUN_3fa6c, _FUN_3faf0, _FUN_3fd10, _FUN_57542, _FUN_575e0, _FUN_57648
-;----------------------------------------------------------------------
-_FUN_572a6:
-	move.b	_DAT_7570e(a4),d0
-	ext.w	d0
-	rts
+; _FUN_572a6 [$572a6-$572ae] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_572ae   [$572ae]
-; called from: $70b18, _FUN_4f3b6
-;----------------------------------------------------------------------
-_FUN_572ae:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	tst.w	d2
-	blt.w	_LAB_572ca
-	cmpi.w	#3,d2
-	bgt.w	_LAB_572ca
-	lea	_DAT_7570a(a4),a0
-	move.b	11(sp),0(a0,d2.w)
-_LAB_572ca:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_572ae [$572ae-$572d0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_572d0   [$572d0]
@@ -371,59 +321,7 @@ _LAB_5740a:
 	movem.l	(sp)+,d2-d4
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_57410   [$57410]
-; called from: $70b24, _FUN_4f3b6
-;----------------------------------------------------------------------
-_FUN_57410:
-	movem.l	d2-d4,-(sp)
-	move.w	18(sp),d2
-	move.w	20(sp),d4
-	tst.w	d4
-	bge.w	_LAB_57426
-	moveq	#0,d4
-	move.w	d4,d3
-	bra.w	_LAB_57472
-_LAB_57426:
-	move.w	d2,d0
-	ext.l	d0
-	divs.w	#$c,d0
-	swap	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_73e56(a4),a0
-	move.w	0(a0,d0.l),d3
-	move.w	d2,d0
-	ext.l	d0
-	divs.w	#$c,d0
-	move.w	d0,d2
-	subq.w	#5,d2
-	tst.w	d2
-	bge.w	_LAB_57460
-	move.w	d2,d0
-	neg.w	d0
-	move.w	d0,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70a80(a4)
-	asl.w	d0,d3
-	addq.w	#4,sp
-	bra.w	_LAB_57472
-_LAB_57460:
-	tst.w	d2
-	beq.w	_LAB_57472
-	move.w	d2,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70a80(a4)
-	lsr.w	d0,d3
-	addq.w	#4,sp
-_LAB_57472:
-	move.w	d4,-(sp)
-	move.w	d3,-(sp)
-	move.w	20(sp),-(sp)
-	jsr	_FUN_572d0(pc)
-	addq.w	#6,sp
-	movem.l	(sp)+,d2-d4
-	rts
+; _FUN_57410 [$57410-$57486] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_57486   [$57486]
@@ -443,32 +341,7 @@ _FUN_57486:
 	movem.l	(sp)+,a2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_574ba   [$574ba]
-; called from: $70b2a, _FUN_3fa6c, _FUN_4e5b8, _FUN_58a8a
-;----------------------------------------------------------------------
-_FUN_574ba:
-	movem.l	d2,-(sp)
-	jsr	_FUN_5726e(pc)
-	move.w	#$7f,-(sp)
-	move.w	#$2f8,-(sp)
-	clr.w	-(sp)
-	jsr	_FUN_572d0(pc)
-	jsr	_ALV_709fc(a4)
-	move.l	d0,d2
-	addq.w	#6,sp
-_LAB_574d8:
-	jsr	_ALV_709fc(a4)
-	move.l	d2,d1
-	addq.l	#8,d1
-	cmp.l	d1,d0
-	bge.w	_LAB_574ea
-	jsr	_FUN_59a70
-	bra.w	_LAB_574d8
-_LAB_574ea:
-	jsr	_FUN_5726e(pc)
-	movem.l	(sp)+,d2
-	rts
+; _FUN_574ba [$574ba-$574f4] is implemented in C (src/)
 	dc.b	'NuNu'
 
 	end

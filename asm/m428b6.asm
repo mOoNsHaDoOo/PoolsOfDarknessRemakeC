@@ -13,7 +13,7 @@
 	xref	_ALV_7024c
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ee
 	xref	_DAT_75b12
 	xref	_DAT_76c50
@@ -38,7 +38,7 @@ _LAB_428cc:
 	unlk	a5
 	rts
 _LAB_428d4:
-	movea.l	_DAT_757a8(a4),a3
+	movea.l	_CurrentPlayer(a4),a3
 	move.w	#6,-(sp)
 	move.w	#3,-(sp)
 	move.b	_DAT_76c51(a4),d0

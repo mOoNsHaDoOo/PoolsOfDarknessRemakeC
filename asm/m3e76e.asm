@@ -126,8 +126,8 @@
 	xref	_DAT_73442
 	xref	_DAT_7347a
 	xref	_DAT_73586
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_PartyList
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
@@ -180,36 +180,36 @@ _LAB_3e7a8:
 	bne.w	_LAB_3e822
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	cmpi.b	#5,0(a0,d0.w)
 	beq.w	_LAB_3e802
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	cmpi.b	#$b,0(a0,d0.w)
 	beq.w	_LAB_3e802
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	cmpi.b	#$4d,0(a0,d0.w)
 	beq.w	_LAB_3e802
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	cmpi.b	#$67,0(a0,d0.w)
 	bne.w	_LAB_3e81e
 _LAB_3e802:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.b	388(a0)
 	beq.w	_LAB_3e81e
 	moveq	#1,d3
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	move.b	0(a0,d0.w),d5
 _LAB_3e81e:
@@ -295,14 +295,14 @@ _LAB_3e8d4:
 	bra.w	_LAB_3e912
 _LAB_3e8d8:
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	move.b	#$ff,d4
 	lea	14(sp),sp
@@ -436,7 +436,7 @@ _FUN_3ea3a:
 	movem.l	a2-a3,-(sp)
 	movea.l	_DAT_757ac(a4),a0
 	clr.b	21(a0)
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_3ea4a:
 	move.l	a2,d0
 	beq.w	_LAB_3eac6
@@ -454,7 +454,7 @@ _LAB_3ea62:
 	addq.b	#1,(a0)
 _LAB_3ea7a:
 	movea.l	(a2),a3
-	move.l	a2,_DAT_757a8(a4)
+	move.l	a2,_CurrentPlayer(a4)
 	move.w	#1,-(sp)
 	movea.l	64(a2),a0
 	cmpi.b	#1,21(a0)
@@ -484,7 +484,7 @@ _LAB_3eac2:
 _LAB_3eac4:
 	bra.w	_LAB_3ea4a
 _LAB_3eac6:
-	move.l	_DAT_757a4(a4),_DAT_757a8(a4)
+	move.l	_PartyList(a4),_CurrentPlayer(a4)
 	movem.l	(sp)+,a2-a3
 	rts
 
@@ -515,7 +515,7 @@ _LAB_3eb0e:
 	unlk	a5
 	rts
 _LAB_3eb16:
-	movea.l	_DAT_757a4(a4),a3
+	movea.l	_PartyList(a4),a3
 	move.b	#1,_DAT_772c1(a4)
 _LAB_3eb20:
 	move.l	a3,d0

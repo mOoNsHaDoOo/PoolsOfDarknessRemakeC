@@ -4,101 +4,39 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_27030
-	xdef	_FUN_27032
-	xdef	_FUN_27034
 	xdef	_FUN_27090
 	xdef	_FUN_270fa
 	xdef	_FUN_2713c
-	xdef	_FUN_2716e
 	xdef	_FUN_27180
+	xref	_FUN_27030
+	xref	_FUN_27032
+	xref	_FUN_27034
+	xref	_FUN_2716e
 	xref	_ALV_70324
 	xref	_ALV_70330
 	xref	_ALV_7036c
 	xref	_ALV_704c2
 	xref	_ALV_7051c
-	xref	_ALV_70600
-	xref	_ALV_70618
-	xref	_ALV_706b4
 	xref	_ALV_706d2
-	xref	_ALV_7079e
 	xref	_ALV_70822
 	xref	_ALV_708a6
 	xref	_ALV_708b8
 	xref	_ALV_708e2
 	xref	_ALV_70a44
-	xref	_ALV_70be8
 	xref	_ALV_70bfa
 	xref	_ALV_70c00
 	xref	_ALV_70c06
-	xref	_DAT_70e7e
 	xref	_DAT_7347e
 	xref	_DAT_73482
 	xref	_DAT_749d0
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_27030 (unreferenced)   [$27030]
-;----------------------------------------------------------------------
-_FUN_27030:
-	rts
+; _FUN_27030 [$27030-$27032] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_27032   [$27032]
-; called from: $7018e, _FUN_355c2
-;----------------------------------------------------------------------
-_FUN_27032:
-	rts
+; _FUN_27032 [$27032-$27034] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_27034   [$27034]
-; called from: $70194, _FUN_16506, _FUN_27c40, _FUN_2e156, _FUN_2f7ec, _FUN_30918, _FUN_3d8a4, _FUN_3dad4 ...
-;----------------------------------------------------------------------
-_FUN_27034:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	cmp.w	_DAT_70e7e(a4),d2
-	beq.w	_LAB_27086
-	move.w	_DAT_70e7e(a4),d0
-	bra.w	_LAB_27076
-_LAB_27048:
-	jsr	_ALV_70600(a4)
-	jsr	_ALV_706b4(a4)
-	jsr	_ALV_7079e(a4)
-	bra.w	_LAB_27086
-_LAB_27056:
-	jsr	_ALV_70600(a4)
-	bra.w	_LAB_27086
-_LAB_2705c:
-	jsr	_ALV_70618(a4)
-	bra.w	_LAB_27086
-_LAB_27062:
-	bra.w	_LAB_27086
-_LAB_27064:
-	bra.w	_LAB_27086
-_LAB_27066:
-	bra.w	_LAB_27086
-_JTAB_27068:
-	dc.w	_LAB_27048-_LAB_27084
-	dc.w	_LAB_27086-_LAB_27084
-	dc.w	_LAB_27056-_LAB_27084
-	dc.w	_LAB_2705c-_LAB_27084
-	dc.w	_LAB_27062-_LAB_27084
-	dc.w	_LAB_27064-_LAB_27084
-	dc.w	_LAB_27066-_LAB_27084
-_LAB_27076:
-	cmpi.w	#7,d0
-	bcc.w	_LAB_27086
-	add.w	d0,d0
-	move.w	_JTAB_27068(pc,d0.w),d0
-_LAB_27082:
-	jmp	_LAB_27084(pc,d0.w)
-_LAB_27084	equ	_LAB_27082+2
-_LAB_27086:
-	move.w	d2,_DAT_70e7e(a4)
-	movem.l	(sp)+,d2
-	rts
+; _FUN_27034 [$27034-$27090] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_27090   [$27090]
@@ -196,17 +134,7 @@ _FUN_2713c:
 	lea	24(sp),sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2716e   [$2716e]
-; called from: _FUN_27180
-;----------------------------------------------------------------------
-_FUN_2716e:
-	move.l	6(sp),-(sp)
-	pea	_DAT_749d0(a4)
-	jsr	_ALV_70be8(a4)
-	moveq	#1,d0
-	addq.w	#8,sp
-	rts
+; _FUN_2716e [$2716e-$27180] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_27180   [$27180]
@@ -215,7 +143,7 @@ _FUN_2716e:
 _FUN_27180:
 	link.w	a5,#$ffd8
 	movem.l	d2-d5/a2,-(sp)
-	pea	_FUN_2716e(pc)
+	pea	_FUN_2716e
 	clr.w	-(sp)
 	pea	_LAB_272ec(pc)
 	move.w	#$53,-(sp)

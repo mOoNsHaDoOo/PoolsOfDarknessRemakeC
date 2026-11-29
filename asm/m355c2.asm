@@ -13,7 +13,7 @@
 	xref	_DAT_71ea6
 	xref	_DAT_7234b
 	xref	_DAT_7234e
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_77942
 
 	section	text,code
@@ -25,15 +25,15 @@
 _FUN_355c2:
 	link.w	a5,#$ffe0
 	movem.l	d2,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	188(a0),d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	190(a0),d0
 	lea	_DAT_7234b(a4),a0
@@ -45,16 +45,16 @@ _FUN_355c2:
 	addq.w	#6,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_706a2(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
 	addi.w	#$4a,d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	187(a0),d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	190(a0),d0
 	lea	_DAT_7234b(a4),a0
@@ -85,7 +85,7 @@ _LAB_35668:
 _LAB_35674:
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$bf,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
@@ -105,7 +105,7 @@ _LAB_35674:
 	move.b	0(a0,d1.w),0(a1,d0.w)
 	moveq	#0,d0
 	move.b	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$bf,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
@@ -129,14 +129,14 @@ _LAB_356f8:
 	cmpi.b	#6,d2
 	bcs.w	_LAB_35674
 	move.l	_DAT_77942(a4),-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
 	move.w	d0,-(sp)
 	pea	-32(a5)
 	jsr	_ALV_70336(a4)
 	move.l	_DAT_77942(a4),-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
 	addi.w	#$25,d0
@@ -144,7 +144,7 @@ _LAB_356f8:
 	pea	-32(a5)
 	jsr	_ALV_70336(a4)
 	move.l	_DAT_77942(a4),-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
 	addi.w	#$4a,d0
@@ -152,7 +152,7 @@ _LAB_356f8:
 	pea	-32(a5)
 	jsr	_ALV_70336(a4)
 	move.l	_DAT_77942(a4),-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
 	addi.w	#$6f,d0

@@ -1,0 +1,4 @@
+# functions written by hand (readable), see src/*.c without the m prefix
+0x10018 PlayerMemorizeMinutes
+0x107a4 ComputeRestTime
+0x445ea ItemHoldsSpells

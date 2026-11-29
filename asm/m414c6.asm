@@ -4,29 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_414c6
-	xref	_FUN_412e0
-	xref	_ALV_70222
-	xref	_DAT_757f2
+	xref	_FUN_414c6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_414c6   [$414c6]
-; called from: _FUN_44b98, _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_414c6:
-	jsr	_FUN_412e0
-	tst.b	d0
-	beq.w	_LAB_414e4
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_414e6(pc)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_414e4:
-	rts
+; _FUN_414c6 [$414c6-$414e6] is implemented in C (src/)
 _LAB_414e6:
 	dc.b	'is cured',0
 	dc.b	$00

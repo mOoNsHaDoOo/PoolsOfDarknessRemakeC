@@ -27,7 +27,7 @@
 	xref	_ALV_707ec
 	xref	_DAT_734c6
 	xref	_DAT_73546
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_757ac
 	xref	_DAT_757c6
 	xref	_DAT_75cf2
@@ -262,7 +262,7 @@ _FUN_14190:
 	jsr	_ALV_70174(a4)
 	addq.b	#1,_DAT_75e21(a4)
 	jsr	_FUN_1a13a
-	move.l	_DAT_757a4(a4),-4(a5)
+	move.l	_PartyList(a4),-4(a5)
 	moveq	#1,d2
 	addq.w	#6,sp
 _LAB_141c0:

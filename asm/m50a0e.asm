@@ -4,114 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_50a0e
-	xdef	_FUN_50a30
-	xref	_FUN_4fe28
-	xref	_FUN_556aa
-	xref	_FUN_55722
-	xref	_ALV_7088e
-	xref	_ALV_709d8
-	xref	_ALV_709de
-	xref	_ALV_70a20
+	xdef	_LAB_50af8
+	xref	_FUN_50a0e
+	xref	_FUN_50a30
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_50a0e   [$50a0e]
-; called from: _FUN_50a30
-;----------------------------------------------------------------------
-_FUN_50a0e:
-	jsr	_ALV_709d8(a4)
-	bra.w	_LAB_50a2a
-_LAB_50a14:
-	move.w	#$20,-(sp)
-	move.l	10(sp),-(sp)
-	move.l	10(sp),-(sp)
-	jsr	_ALV_70a20(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_50a2e
-_LAB_50a2a:
-	subq.w	#3,d0
-	beq.w	_LAB_50a14
-_LAB_50a2e:
-	rts
+; _FUN_50a0e [$50a0e-$50a30] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_50a30   [$50a30]
-; called from: $70926, _FUN_2c7e4
-;----------------------------------------------------------------------
-_FUN_50a30:
-	link.w	a5,#$fef8
-	movem.l	d2/a2,-(sp)
-	pea	-8(a5)
-	move.w	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_FUN_4fe28
-	movea.l	d0,a2
-	tst.l	d0
-	lea	10(sp),sp
-	bne.w	_LAB_50a5a
-_LAB_50a52:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_50a5a:
-	pea	-264(a5)
-	move.l	14(a5),-(sp)
-	bsr.w	_FUN_50a0e
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	move.w	d0,d2
-	muls.w	-8(a5),d2
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	andi.w	#$f,d0
-	cmpi.w	#1,d0
-	addq.w	#8,sp
-	bne.w	_LAB_50a88
-	movea.w	d2,a0
-	adda.l	a0,a2
-	bra.w	_LAB_50ab4
-_LAB_50a88:
-	move.b	-1(a5),d0
-	andi.b	#$f,d0
-	beq.w	_LAB_50ab4
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	andi.w	#$f,d0
-	cmpi.w	#5,d0
-	beq.w	_LAB_50ab4
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	pea	_LAB_50af8(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#6,sp
-_LAB_50ab4:
-	jsr	_ALV_709de(a4)
-	cmpi.w	#5,d0
-	bne.w	_LAB_50ae2
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	andi.w	#$f0,d0
-	cmpi.w	#$e0,d0
-	bne.w	_LAB_50ae2
-	pea	-264(a5)
-	move.w	d2,-(sp)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_55722
-	lea	12(sp),sp
-	bra.w	_LAB_50af4
-_LAB_50ae2:
-	pea	-264(a5)
-	move.w	d2,-(sp)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_556aa
-	lea	12(sp),sp
-_LAB_50af4:
-	bra.w	_LAB_50a52
+; _FUN_50a30 [$50a30-$50af8] is implemented in C (src/)
 _LAB_50af8:
 	dc.b	'Invalid type (%x) to ClrTran',0
 	dc.b	$00

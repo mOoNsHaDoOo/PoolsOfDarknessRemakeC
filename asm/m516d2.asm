@@ -4,18 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_516d2
 	xdef	_FUN_516e8
-	xdef	_FUN_51834
-	xdef	_FUN_518d4
-	xref	_FUN_557aa
-	xref	_ALV_7087c
-	xref	_ALV_7088e
+	xdef	_LAB_51914
+	xdef	_LAB_5192e
+	xref	_FUN_516d2
+	xref	_FUN_51834
+	xref	_FUN_518d4
 	xref	_ALV_70a20
-	xref	_ALV_70abc
 	xref	_ALV_70be8
-	xref	_DAT_752ac
-	xref	_DAT_752ae
 	xref	_DAT_752ba
 	xref	_DAT_752bc
 	xref	_DAT_752ec
@@ -24,17 +20,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_516d2   [$516d2]
-; called from: _FUN_514fc, _FUN_515ea, _FUN_516e8
-;----------------------------------------------------------------------
-_FUN_516d2:
-	move.l	12(sp),-(sp)
-	move.l	12(sp),-(sp)
-	move.l	12(sp),-(sp)
-	jsr	_FUN_557aa
-	lea	12(sp),sp
-	rts
+; _FUN_516d2 [$516d2-$516e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_516e8   [$516e8]
@@ -127,7 +113,7 @@ _LAB_51788:
 	asl.l	#2,d0
 	lea	_DAT_77e20(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_FUN_516d2(pc)
+	jsr	_FUN_516d2
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
@@ -164,109 +150,9 @@ _LAB_51816:
 	movem.l	(sp)+,d2-d4
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_51834   [$51834]
-; called from: _FUN_50d58, _FUN_51194
-;----------------------------------------------------------------------
-_FUN_51834:
-	movem.l	d2,-(sp)
-	tst.b	9(sp)
-	beq.w	_LAB_51844
-	addq.w	#1,_DAT_752ae(a4)
-	bra.w	_LAB_51848
-_LAB_51844:
-	addq.w	#1,_DAT_752ac(a4)
-_LAB_51848:
-	move.w	#3,-(sp)
-	jsr	_ALV_7087c(a4)
-	tst.w	d0
-	addq.w	#2,sp
-	beq.w	_LAB_5188c
-	move.w	_DAT_752ba(a4),d2
-	subq.w	#1,d2
-	bra.w	_LAB_51886
-_LAB_5185e:
-	move.w	d2,-(sp)
-	move.w	#$30,-(sp)
-	pea	_DAT_77df0(a4)
-	jsr	_ALV_70abc(a4)
-	cmpi.w	#$30,d0
-	addq.w	#8,sp
-	blt.w	_LAB_51884
-	move.w	d2,-(sp)
-	jsr	_FUN_516e8(pc)
-	moveq	#1,d0
-	addq.w	#2,sp
-_LAB_5187e:
-	movem.l	(sp)+,d2
-	rts
-_LAB_51884:
-	subq.w	#1,d2
-_LAB_51886:
-	tst.w	d2
-	bge.w	_LAB_5185e
-	bra.w	_LAB_518d0
-_LAB_5188c:
-	move.w	_DAT_752ba(a4),d2
-	subq.w	#1,d2
-	bra.w	_LAB_518cc
-_LAB_51894:
-	lea	_DAT_752bc(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#$30,-(sp)
-	pea	_DAT_77df0(a4)
-	jsr	_ALV_70abc(a4)
-	cmpi.w	#$30,d0
-	addq.w	#8,sp
-	blt.w	_LAB_518ca
-	lea	_DAT_752bc(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_516e8(pc)
-	moveq	#1,d0
-	addq.w	#2,sp
-	bra.w	_LAB_5187e
-_LAB_518ca:
-	subq.w	#1,d2
-_LAB_518cc:
-	tst.w	d2
-	bge.w	_LAB_51894
-_LAB_518d0:
-	moveq	#0,d0
-	bra.w	_LAB_5187e
+; _FUN_51834 [$51834-$518d4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_518d4   [$518d4]
-; called from: _FUN_51420
-;----------------------------------------------------------------------
-_FUN_518d4:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	tst.w	d2
-	blt.w	_LAB_518e6
-	cmpi.w	#$30,d2
-	blt.w	_LAB_518f2
-_LAB_518e6:
-	move.w	d2,-(sp)
-	pea	_LAB_51914(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#6,sp
-_LAB_518f2:
-	lea	_DAT_77df0(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	btst	#7,d0
-	beq.w	_LAB_5190e
-	move.w	d2,-(sp)
-	pea	_LAB_5192e(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#6,sp
-_LAB_5190e:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_518d4 [$518d4-$51914] is implemented in C (src/)
 _LAB_51914:
 	dc.b	'Invalid group number (%d)',0
 _LAB_5192e:

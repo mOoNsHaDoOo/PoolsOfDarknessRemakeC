@@ -4,66 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2c2f0
-	xref	_FUN_2c020
-	xref	_ALV_708e2
-	xref	_ALV_7092a
-	xref	_ALV_70a44
-	xref	_DAT_74d7c
-	xref	_DAT_74d7e
-	xref	_DAT_74d82
-	xref	_DAT_74d84
-	xref	_DAT_74d86
+	xdef	_LAB_2c378
+	xdef	_LAB_2c37f
+	xref	_FUN_2c2f0
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2c2f0   [$2c2f0]
-; called from: $702f6, _FUN_4e1bc
-;----------------------------------------------------------------------
-_FUN_2c2f0:
-	link.w	a5,#$ff62
-	movem.l	d2-d4/a2,-(sp)
-	move.b	9(a5),d2
-	movea.l	10(a5),a2
-	move.w	14(a5),d3
-	move.w	16(a5),d4
-	move.l	a2,-(sp)
-	pea	_LAB_2c378(pc)
-	pea	-158(a5)
-	jsr	_ALV_70a44(a4)
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	pea	_LAB_2c37f(pc)
-	pea	-79(a5)
-	jsr	_ALV_70a44(a4)
-	move.w	d4,-(sp)
-	pea	-79(a5)
-	jsr	_ALV_7092a(a4)
-	tst.b	d0
-	lea	32(sp),sp
-	bne.w	_LAB_2c370
-	lea	-79(a5),a0
-	move.l	a0,_DAT_74d7e(a4)
-	move.w	d3,_DAT_74d86(a4)
-	move.w	d4,_DAT_74d84(a4)
-	move.b	d2,d0
-	ext.w	d0
-	subi.w	#$30,d0
-	move.w	d0,_DAT_74d82(a4)
-	clr.b	_DAT_74d7c(a4)
-	pea	_FUN_2c020
-	clr.w	-(sp)
-	pea	-158(a5)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)
-	lea	12(sp),sp
-_LAB_2c370:
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _FUN_2c2f0 [$2c2f0-$2c378] is implemented in C (src/)
 _LAB_2c378:
 	dc.b	'%s.tlb',0
 _LAB_2c37f:

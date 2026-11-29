@@ -4,50 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_43264
-	xref	_FUN_46a3e
-	xref	_DAT_76c52
+	xdef	_LAB_432a4
+	xref	_FUN_43264
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_43264   [$43264]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_43264:
-	movem.l	d2,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
-	bra.w	_LAB_43280
-_LAB_43270:
-	moveq	#-4,d2
-	bra.w	_LAB_4328e
-_LAB_43274:
-	moveq	#-2,d2
-	bra.w	_LAB_4328e
-_LAB_43278:
-	moveq	#-1,d2
-	bra.w	_LAB_4328e
-_LAB_4327c:
-	moveq	#0,d2
-	bra.w	_LAB_4328e
-_LAB_43280:
-	subq.w	#1,d0
-	beq.w	_LAB_43270
-	subq.w	#1,d0
-	beq.w	_LAB_43274
-	subq.w	#1,d0
-	beq.w	_LAB_43278
-	bra.w	_LAB_4327c
-_LAB_4328e:
-	pea	_LAB_432a4(pc)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_46a3e
-	addq.w	#6,sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_43264 [$43264-$432a4] is implemented in C (src/)
 _LAB_432a4:
 	dc.b	'is held',0
 

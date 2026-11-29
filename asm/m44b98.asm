@@ -6,7 +6,6 @@
 
 	xdef	_FUN_44b98
 	xdef	_FUN_44d32
-	xdef	_FUN_44fde
 	xdef	_FUN_450f2
 	xref	_FUN_405b0
 	xref	_FUN_405da
@@ -114,13 +113,12 @@
 	xref	_FUN_4482c
 	xref	_FUN_449c8
 	xref	_FUN_44ad6
+	xref	_FUN_44fde
 	xref	_ALV_70498
 	xref	_ALV_704ec
 	xref	_ALV_70522
 	xref	_ALV_7068a
-	xref	_ALV_707ec
 	xref	_ALV_70be8
-	xref	_DAT_72726
 	xref	_DAT_7347a
 	xref	_DAT_73486
 	xref	_DAT_734ae
@@ -259,7 +257,6 @@
 	xref	_DAT_75b04
 	xref	_DAT_75b08
 	xref	_DAT_75b10
-	xref	_DAT_75b12
 	xref	_DAT_75cf8
 	xref	_DAT_7784c
 	xref	_DAT_77850
@@ -563,133 +560,7 @@ _FUN_44d32:
 	jsr	_FUN_44b98(pc)
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_44fde   [$44fde]
-; called from: _FUN_45728, _FUN_45944
-;----------------------------------------------------------------------
-_FUN_44fde:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.b	21(sp),d3
-	andi.b	#$7f,d3
-	moveq	#0,d2
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
-	move.b	0(a0,d0.l),d0
-	ext.w	d0
-	bra.w	_LAB_450d8
-_LAB_45004:
-	cmpi.b	#8,117(a2)
-	bls.w	_LAB_45010
-	moveq	#1,d0
-	bra.w	_LAB_45012
-_LAB_45010:
-	moveq	#0,d0
-_LAB_45012:
-	beq.w	_LAB_45038
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	bhi.w	_LAB_45034
-	move.w	#3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	cmpi.b	#8,d0
-	addq.w	#6,sp
-	bls.w	_LAB_45038
-_LAB_45034:
-	moveq	#1,d0
-	bra.w	_LAB_4503a
-_LAB_45038:
-	moveq	#0,d0
-_LAB_4503a:
-	move.b	d0,d2
-	bra.w	_LAB_450e8
-_LAB_45040:
-	cmpi.b	#8,117(a2)
-	bls.w	_LAB_4504c
-	moveq	#1,d0
-	bra.w	_LAB_4504e
-_LAB_4504c:
-	moveq	#0,d0
-_LAB_4504e:
-	beq.w	_LAB_45064
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	bls.w	_LAB_45064
-	moveq	#1,d0
-	bra.w	_LAB_45066
-_LAB_45064:
-	moveq	#0,d0
-_LAB_45066:
-	move.b	d0,d2
-	bra.w	_LAB_450e8
-_LAB_4506a:
-	cmpi.b	#8,115(a2)
-	bls.w	_LAB_450c8
-	move.w	#5,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	bls.w	_LAB_4509a
-	cmpi.b	#5,88(a2)
-	bne.w	_LAB_45098
-	tst.l	20(a2)
-	beq.w	_LAB_45098
-	cmpi.b	#5,_DAT_75b12(a4)
-	beq.w	_LAB_4509a
-_LAB_45098:
-	moveq	#1,d2
-_LAB_4509a:
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	cmpi.b	#8,d0
-	addq.w	#6,sp
-	bls.w	_LAB_450ae
-	moveq	#1,d2
-_LAB_450ae:
-	tst.b	23(sp)
-	beq.w	_LAB_450c8
-	move.w	#6,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	cmpi.b	#$a,d0
-	addq.w	#6,sp
-	bls.w	_LAB_450c8
-	moveq	#1,d2
-_LAB_450c8:
-	bra.w	_LAB_450e8
-_LAB_450ca:
-	moveq	#0,d2
-	bra.w	_LAB_450e8
-_JTAB_450ce:
-	dc.w	_LAB_45004-_LAB_450e6
-	dc.w	_LAB_45040-_LAB_450e6
-	dc.w	_LAB_4506a-_LAB_450e6
-	dc.w	_LAB_450e8-_LAB_450e6
-	dc.w	_LAB_450ca-_LAB_450e6
-_LAB_450d8:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_450e8
-	add.w	d0,d0
-	move.w	_JTAB_450ce(pc,d0.w),d0
-_LAB_450e4:
-	jmp	_LAB_450e6(pc,d0.w)
-_LAB_450e6	equ	_LAB_450e4+2
-_LAB_450e8:
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_44fde [$44fde-$450f2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_450f2   [$450f2]

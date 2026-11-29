@@ -4,80 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2471a
-	xdef	_FUN_24730
-	xref	_ALV_701d4
-	xref	_ALV_701e6
-	xref	_ALV_70222
-	xref	_DAT_757a8
-	xref	_DAT_75b12
-	xref	_DAT_76ad0
+	xref	_FUN_2471a
+	xref	_FUN_24730
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2471a   [$2471a]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2471a:
-	tst.b	13(sp)
-	bne.w	_LAB_2472e
-	move.w	_DAT_76ad0(a4),d0
-	ext.l	d0
-	divs.w	#4,d0
-	sub.w	d0,_DAT_76ad0(a4)
-_LAB_2472e:
-	rts
+; _FUN_2471a [$2471a-$24730] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_24730   [$24730]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24730:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	64(a2)
-	bne.w	_LAB_24744
-_LAB_2473e:
-	movem.l	(sp)+,a2
-	rts
-_LAB_24744:
-	cmpi.b	#5,_DAT_75b12(a4)
-	bne.w	_LAB_247aa
-	movea.l	64(a2),a0
-	tst.b	2(a0)
-	beq.w	_LAB_2476c
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_247ac(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_2476c:
-	movea.l	64(a2),a0
-	clr.b	2(a0)
-	movea.l	64(a2),a0
-	clr.b	1(a0)
-	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)
-	lea	391(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#2,d0
-	move.b	d0,(a0)
-	lea	392(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#2,d0
-	move.b	d0,(a0)
-	cmpa.l	_DAT_757a8(a4),a2
-	addq.w	#4,sp
-	bne.w	_LAB_247aa
-	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)
-	addq.w	#4,sp
-_LAB_247aa:
-	bra.w	_LAB_2473e
+; _FUN_24730 [$24730-$247ac] is implemented in C (src/)
 _LAB_247ac:
 	dc.b	'is coughing',0
 

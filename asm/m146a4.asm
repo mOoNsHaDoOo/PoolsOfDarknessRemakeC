@@ -4,60 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_146a4
-	xref	_FUN_1929c
-	xref	_FUN_1930c
-	xref	_FUN_1a1f4
-	xref	_ALV_7021c
-	xref	_ALV_702a0
-	xref	_ALV_702a6
+	xdef	_LAB_1470c
+	xref	_FUN_146a4
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_146a4   [$146a4]
-; called from: _FUN_142c4
-;----------------------------------------------------------------------
-_FUN_146a4:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a2
-	movea.l	16(sp),a3
-	move.l	a2,-(sp)
-	jsr	_ALV_702a0(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_146d4
-	move.l	a2,-(sp)
-	jsr	_ALV_702a6(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_146d4
-	pea	_LAB_1470c(pc)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_14706
-_LAB_146d4:
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_1a1f4
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_14706
-	movea.l	64(a2),a0
-	move.l	a3,12(a0)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_1929c
-	move.l	28(sp),-(sp)
-	clr.l	-(sp)
-	clr.w	-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_1930c
-	lea	26(sp),sp
-_LAB_14706:
-	movem.l	(sp)+,a2-a3
-	rts
+; _FUN_146a4 [$146a4-$1470c] is implemented in C (src/)
 _LAB_1470c:
 	dc.b	'Not with that weapon',0
 	dc.b	$00

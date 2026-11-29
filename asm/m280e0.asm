@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_280e0
 	xdef	_FUN_28112
+	xref	_FUN_280e0
 	xref	_ALV_7021c
 	xref	_ALV_703a2
 	xref	_ALV_70420
@@ -20,13 +20,12 @@
 	xref	_ALV_70594
 	xref	_ALV_7059a
 	xref	_ALV_705d0
-	xref	_ALV_70ac2
 	xref	_ALV_70be8
 	xref	_DAT_73366
 	xref	_DAT_7336a
 	xref	_DAT_7351a
 	xref	_DAT_73522
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_757ac
 	xref	_DAT_757c6
 	xref	_DAT_772d2
@@ -34,34 +33,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_280e0   [$280e0]
-; called from: _FUN_28112, _FUN_283de
-;----------------------------------------------------------------------
-_FUN_280e0:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a3
-	movea.l	_DAT_757a4(a4),a2
-_LAB_280ec:
-	move.l	a2,d0
-	beq.w	_LAB_2810e
-	move.l	a3,-(sp)
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70ac2(a4)
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_2810a
-	moveq	#1,d0
-_LAB_28104:
-	movem.l	(sp)+,a2-a3
-	rts
-_LAB_2810a:
-	movea.l	(a2),a2
-	bra.w	_LAB_280ec
-_LAB_2810e:
-	moveq	#0,d0
-	bra.w	_LAB_28104
+; _FUN_280e0 [$280e0-$28112] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_28112   [$28112]
@@ -130,7 +102,7 @@ _LAB_281b8:
 	tst.l	-12(a5)
 	beq.w	_LAB_281f2
 	move.l	-12(a5),-(sp)
-	jsr	_FUN_280e0(pc)
+	jsr	_FUN_280e0
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_281e6
@@ -197,7 +169,7 @@ _LAB_28246:
 	move.l	-12(a5),-(sp)
 	jsr	_ALV_70be8(a4)
 	moveq	#0,d2
-	tst.l	_DAT_757a4(a4)
+	tst.l	_PartyList(a4)
 	lea	36(sp),sp
 	bne.w	_LAB_282c8
 	movea.l	_DAT_757ac(a4),a0
@@ -209,7 +181,7 @@ _LAB_28246:
 	addq.w	#6,sp
 	bra.w	_LAB_2838e
 _LAB_282c8:
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 	moveq	#0,d4
 _LAB_282ce:
 	move.l	a2,d0

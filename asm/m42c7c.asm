@@ -6,8 +6,9 @@
 
 	xdef	_FUN_42c7c
 	xdef	_FUN_42d32
-	xdef	_FUN_42df0
+	xdef	_LAB_42e0e
 	xdef	_FUN_42e10
+	xref	_FUN_42df0
 	xref	_FUN_45e88
 	xref	_FUN_46614
 	xref	_ALV_70102
@@ -19,7 +20,7 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_DAT_71fd4
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757f2
 	xref	_DAT_758e2
 	xref	_DAT_76c50
@@ -35,7 +36,7 @@
 _FUN_42c7c:
 	movem.l	d2-d3/a2,-(sp)
 	move.b	#1,_DAT_76c53(a4)
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.b	_DAT_758e2(a4),d0
@@ -188,22 +189,7 @@ _LAB_42de2:
 _LAB_42dee:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_42df0   [$42df0]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42df0:
-	pea	_LAB_42e0e(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_42df0 [$42df0-$42e0e] is implemented in C (src/)
 _LAB_42e0e:
 	dc.b	$00,$00
 
@@ -245,7 +231,7 @@ _LAB_42e3c:
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	95(a0),d0
 	ext.w	d0
 	asl.w	#7,d0

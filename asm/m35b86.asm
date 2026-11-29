@@ -19,7 +19,7 @@
 	xref	_ALV_70a98
 	xref	_ALV_70ab0
 	xref	_ALV_70be8
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_74e24
 	xref	_DAT_74e2c
 	xref	_DAT_757a2
@@ -245,7 +245,7 @@ _LAB_35dac:
 	andi.w	#$7f,d0
 	ext.l	d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmpi.b	#2,0(a0,d0.l)
 	blt.w	_LAB_35ddc
 	moveq	#$27,d0

@@ -4,28 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40f08
-	xref	_FUN_45e88
-	xref	_DAT_758e2
+	xdef	_LAB_40f26
+	xref	_FUN_40f08
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40f08   [$40f08]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40f08:
-	pea	_LAB_40f26(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_40f08 [$40f08-$40f26] is implemented in C (src/)
 _LAB_40f26:
 	dc.b	'is weakened',0
 

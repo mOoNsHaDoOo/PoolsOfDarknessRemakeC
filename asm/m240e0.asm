@@ -5,42 +5,27 @@
 	include	"pod.i"
 
 	xdef	_FUN_240e0
-	xdef	_FUN_240fc
-	xdef	_FUN_2410e
-	xdef	_FUN_24148
-	xdef	_FUN_2417c
 	xdef	_FUN_241ae
-	xdef	_FUN_241d0
 	xdef	_LAB_24270
-	xdef	_FUN_24272
-	xdef	_FUN_2428a
-	xdef	_FUN_2428c
-	xdef	_FUN_242fa
-	xdef	_FUN_242fc
-	xdef	_FUN_2432e
 	xdef	_FUN_2435c
-	xdef	_FUN_2437e
-	xref	_FUN_23fae
-	xref	_FUN_23fd0
-	xref	_FUN_2400e
-	xref	_ALV_70126
-	xref	_ALV_7015c
-	xref	_ALV_701bc
-	xref	_ALV_7020a
-	xref	_ALV_70222
-	xref	_ALV_70264
-	xref	_ALV_705d0
-	xref	_DAT_71ffc
-	xref	_DAT_757a8
-	xref	_DAT_758e2
-	xref	_DAT_75b12
+	xdef	_LAB_243f6
+	xref	_FUN_240fc
+	xref	_FUN_2410e
+	xref	_FUN_24148
+	xref	_FUN_2417c
+	xref	_FUN_241d0
+	xref	_FUN_24272
+	xref	_FUN_2428a
+	xref	_FUN_2428c
+	xref	_FUN_242fa
+	xref	_FUN_242fc
+	xref	_FUN_2432e
+	xref	_FUN_2437e
+	xref	_CurrentPlayer
 	xref	_DAT_76952
-	xref	_DAT_76961
 	xref	_DAT_76ad0
-	xref	_DAT_76ad2
 	xref	_DAT_76ad3
 	xref	_DAT_77902
-	xref	_DAT_77918
 
 	section	text,code
 
@@ -51,7 +36,7 @@
 _FUN_240e0:
 	tst.b	13(sp)
 	bne.w	_LAB_240fa
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	197(a0),d0
 	andi.w	#1,d0
@@ -60,88 +45,13 @@ _FUN_240e0:
 _LAB_240fa:
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_240fc   [$240fc]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_240fc:
-	tst.b	13(sp)
-	bne.w	_LAB_2410c
-	move.w	#4,-(sp)
-	jsr	_FUN_2400e
-	addq.w	#2,sp
-_LAB_2410c:
-	rts
+; _FUN_240fc [$240fc-$2410e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2410e   [$2410e]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2410e:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	64(a2)
-	bne.w	_LAB_24122
-_LAB_2411c:
-	movem.l	(sp)+,a2
-	rts
-_LAB_24122:
-	tst.b	17(sp)
-	bne.w	_LAB_24146
-	movea.l	64(a2),a0
-	move.l	12(a0),_DAT_77918(a4)
-	movea.l	_DAT_77918(a4),a0
-	moveq	#0,d0
-	move.b	198(a0),d0
-	andi.w	#4,d0
-	beq.w	_LAB_24146
-	addq.b	#1,_DAT_76952(a4)
-_LAB_24146:
-	bra.w	_LAB_2411c
+; _FUN_2410e [$2410e-$24148] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_24148   [$24148]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24148:
-	tst.b	13(sp)
-	bne.w	_LAB_2417a
-	movea.l	_DAT_757a8(a4),a0
-	cmpi.b	#2,93(a0)
-	beq.w	_LAB_24172
-	movea.l	_DAT_757a8(a4),a0
-	cmpi.b	#5,93(a0)
-	beq.w	_LAB_24172
-	movea.l	_DAT_757a8(a4),a0
-	cmpi.b	#8,93(a0)
-	bne.w	_LAB_2417a
-_LAB_24172:
-	addq.b	#2,_DAT_77902(a4)
-	subq.b	#2,_DAT_76952(a4)
-_LAB_2417a:
-	rts
+; _FUN_24148 [$24148-$2417c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2417c   [$2417c]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2417c:
-	tst.b	13(sp)
-	bne.w	_LAB_241ac
-	movea.l	_DAT_757a8(a4),a0
-	tst.b	93(a0)
-	beq.w	_LAB_241a4
-	movea.l	_DAT_757a8(a4),a0
-	cmpi.b	#3,93(a0)
-	beq.w	_LAB_241a4
-	movea.l	_DAT_757a8(a4),a0
-	cmpi.b	#6,93(a0)
-	bne.w	_LAB_241ac
-_LAB_241a4:
-	addq.b	#2,_DAT_77902(a4)
-	subq.b	#2,_DAT_76952(a4)
-_LAB_241ac:
-	rts
+; _FUN_2417c [$2417c-$241ae] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_241ae   [$241ae]
@@ -160,181 +70,21 @@ _FUN_241ae:
 _LAB_241ce:
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_241d0   [$241d0]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_241d0:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a2
-	movea.l	16(sp),a3
-	tst.l	64(a2)
-	bne.w	_LAB_241e8
-_LAB_241e2:
-	movem.l	(sp)+,a2-a3
-	rts
-_LAB_241e8:
-	tst.b	21(sp)
-	beq.w	_LAB_24214
-	moveq	#0,d0
-	move.b	4(a3),d0
-	andi.w	#$40,d0
-	ext.l	d0
-	divs.w	#$40,d0
-	move.b	d0,95(a2)
-	cmpi.b	#$b3,147(a2)
-	bne.w	_LAB_24212
-	clr.b	147(a2)
-	clr.b	389(a2)
-_LAB_24212:
-	bra.w	_LAB_2426c
-_LAB_24214:
-	btst	#5,4(a3)
-	bne.w	_LAB_24266
-	moveq	#0,d0
-	move.b	4(a3),d0
-	move.b	95(a2),d1
-	ext.w	d1
-	asl.w	#6,d1
-	add.w	d1,d0
-	addi.w	#$20,d0
-	move.b	d0,4(a3)
-	moveq	#0,d0
-	move.b	4(a3),d0
-	ext.l	d0
-	divs.w	#$80,d0
-	move.b	d0,95(a2)
-	move.b	#1,389(a2)
-	move.b	147(a2),d0
-	andi.b	#$80,d0
-	bne.w	_LAB_2425a
-	move.b	#$b3,147(a2)
-_LAB_2425a:
-	movea.l	64(a2),a0
-	clr.l	12(a0)
-	jsr	_ALV_70264(a4)
-_LAB_24266:
-	move.b	#$64,_DAT_76961(a4)
-_LAB_2426c:
-	bra.w	_LAB_241e2
+; _FUN_241d0 [$241d0-$24270] is implemented in C (src/)
 _LAB_24270:
 	dc.b	$4e,$75
 
-;----------------------------------------------------------------------
-; _FUN_24272   [$24272]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24272:
-	tst.b	13(sp)
-	bne.w	_LAB_24288
-	btst	#3,_DAT_76ad3(a4)
-	bne.w	_LAB_24284
-	addq.b	#1,_DAT_77902(a4)
-_LAB_24284:
-	subq.b	#1,_DAT_76952(a4)
-_LAB_24288:
-	rts
+; _FUN_24272 [$24272-$2428a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2428a   [$2428a]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2428a:
-	rts
+; _FUN_2428a [$2428a-$2428c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2428c   [$2428c]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2428c:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.w	#$a,-(sp)
-	movea.l	14(sp),a0
-	moveq	#0,d0
-	move.b	4(a0),d0
-	move.w	d0,-(sp)
-	move.w	#$1a,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_23fd0
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_242f4
-	cmpi.b	#1,401(a2)
-	bls.w	_LAB_242f4
-	clr.w	_DAT_76ad2(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7015c(a4)
-	cmpi.b	#5,_DAT_75b12(a4)
-	lea	10(sp),sp
-	beq.w	_LAB_242f4
-	cmpa.l	_DAT_757a8(a4),a2
-	bne.w	_LAB_242e6
-	moveq	#1,d0
-	bra.w	_LAB_242e8
-_LAB_242e6:
-	moveq	#0,d0
-_LAB_242e8:
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_701bc(a4)
-	addq.w	#6,sp
-_LAB_242f4:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_2428c [$2428c-$242fa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_242fa   [$242fa]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_242fa:
-	rts
+; _FUN_242fa [$242fa-$242fc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_242fc   [$242fc]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_242fc:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.b	17(sp)
-	bne.w	_LAB_24328
-	cmpi.b	#$39,391(a2)
-	bcc.w	_LAB_24318
-	move.b	#$39,391(a2)
-_LAB_24318:
-	addq.b	#1,_DAT_77902(a4)
-	cmpi.b	#$f,_DAT_758e2(a4)
-	bne.w	_LAB_24328
-	clr.w	_DAT_76ad0(a4)
-_LAB_24328:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_242fc [$242fc-$2432e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2432e   [$2432e]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2432e:
-	tst.b	13(sp)
-	bne.w	_LAB_2435a
-	move.w	#$64,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	cmpi.w	#$1e,d0
-	addq.w	#4,sp
-	bgt.w	_LAB_2435a
-	move.w	#$b,-(sp)
-	jsr	_FUN_23fae
-	move.w	#$35,-(sp)
-	jsr	_FUN_23fae
-	addq.w	#4,sp
-_LAB_2435a:
-	rts
+; _FUN_2432e [$2432e-$2435c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2435c   [$2435c]
@@ -353,54 +103,7 @@ _FUN_2435c:
 _LAB_2437c:
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2437e   [$2437e]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2437e:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.l	64(a2)
-	bne.w	_LAB_24392
-_LAB_2438c:
-	movem.l	(sp)+,a2
-	rts
-_LAB_24392:
-	tst.b	17(sp)
-	bne.w	_LAB_243f4
-	movea.l	64(a2),a0
-	tst.b	2(a0)
-	beq.w	_LAB_243c4
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	move.l	_DAT_71ffc(a4),-(sp)
-	pea	_LAB_243f6(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_243c4:
-	movea.l	64(a2),a0
-	tst.b	(a0)
-	bls.w	_LAB_243de
-	movea.l	64(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7020a(a4)
-	addq.w	#6,sp
-_LAB_243de:
-	movea.l	64(a2),a0
-	clr.b	(a0)
-	movea.l	64(a2),a0
-	clr.b	2(a0)
-	movea.l	64(a2),a0
-	clr.b	1(a0)
-_LAB_243f4:
-	bra.w	_LAB_2438c
+; _FUN_2437e [$2437e-$243f6] is implemented in C (src/)
 _LAB_243f6:
 	dc.b	'is %s',0
 

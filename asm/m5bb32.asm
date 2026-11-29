@@ -11,7 +11,7 @@
 	xref	_FUN_5b872
 	xref	_FUN_5be28
 	xref	_FUN_5cf56
-	xref	_DAT_738da
+	xref	_GfxBase
 	xref	_DAT_74748
 	xref	_DAT_7475c
 	xref	_DAT_7479e
@@ -19,7 +19,7 @@
 	xref	_DAT_747b2
 	xref	_DAT_7482a
 	xref	_DAT_7486e
-	xref	_DAT_77f94
+	xref	_SysBase
 
 	section	text,code
 
@@ -33,7 +33,7 @@ _FUN_5bb32:
 	bne.w	_LAB_5bc4a
 	move.l	#$440,d0
 	move.l	#$10001,d1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-198(a6)
 	lea	_DAT_7486e,a0
 	move.l	d0,(a0)
@@ -73,7 +73,7 @@ _FUN_5bb32:
 	cmpi.w	#$24,20(a6)
 	bpl.w	_LAB_5bc0c
 	move.l	#$369e9a,4(a0)
-	movea.l	_DAT_738da,a1
+	movea.l	_GfxBase,a1
 	btst	#2,207(a1)
 	beq.w	_LAB_5bc1c
 	move.l	#$361f0f,4(a0)
@@ -93,7 +93,7 @@ _LAB_5bc1c:
 	jsr	_FUN_5b63a
 	moveq	#5,d0
 	lea	_DAT_7482a,a1
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	jsr	-168(a6)
 _LAB_5bc4a:
 	moveq	#0,d0
@@ -114,7 +114,7 @@ _FUN_5bc58:
 	jsr	_FUN_5be28
 	moveq	#0,d0
 	jsr	_FUN_5cf56
-	movea.l	_DAT_77f94,a6
+	movea.l	_SysBase,a6
 	tst.l	_DAT_747b2
 	beq.w	_LAB_5bc84
 	moveq	#5,d0

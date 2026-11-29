@@ -4,65 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_422e8
+	xdef	_LAB_42360
 	xdef	_FUN_42362
+	xref	_FUN_422e8
 	xref	_FUN_45e88
 	xref	_ALV_70102
-	xref	_ALV_70108
 	xref	_ALV_701da
 	xref	_ALV_70222
 	xref	_ALV_7024c
 	xref	_ALV_70282
-	xref	_DAT_757a8
 	xref	_DAT_757f2
 	xref	_DAT_758e2
-	xref	_DAT_77702
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_422e8   [$422e8]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_422e8:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	_DAT_757a8(a4),a0
-	tst.l	64(a0)
-	bne.w	_LAB_42302
-_LAB_422fa:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_42302:
-	pea	_LAB_42360(pc)
-	move.w	#8,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	movea.l	_DAT_757a8(a4),a0
-	movea.l	64(a0),a0
-	move.l	12(a0),-4(a5)
-	move.b	#$40,_DAT_77702(a4)
-	pea	-4(a5)
-	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)
-	suba.l	a2,a2
-	cmpi.b	#$40,_DAT_77702(a4)
-	lea	20(sp),sp
-	bne.w	_LAB_4235e
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	move.w	#$40,-(sp)
-	jsr	_ALV_70102(a4)
-	lea	12(sp),sp
-_LAB_4235e:
-	bra.w	_LAB_422fa
+; _FUN_422e8 [$422e8-$42360] is implemented in C (src/)
 _LAB_42360:
 	dc.b	$00,$00
 

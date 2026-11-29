@@ -4,25 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2aef2
 	xdef	_FUN_2af22
 	xref	_FUN_28e32
+	xref	_FUN_2aef2
 	xref	_ALV_70498
 	xref	_ALV_704b0
 	xref	_ALV_704b6
 	xref	_ALV_70510
 	xref	_ALV_705d0
-	xref	_ALV_70702
-	xref	_ALV_7072c
-	xref	_ALV_70840
 	xref	_ALV_70be8
 	xref	_DAT_734e6
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_PartyList
+	xref	_CurrentPlayer
 	xref	_DAT_757c6
 	xref	_DAT_757f0
 	xref	_DAT_75b12
-	xref	_DAT_75e2a
 	xref	_DAT_7695a
 	xref	_DAT_779c1
 	xref	_DAT_779c2
@@ -30,26 +26,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2aef2   [$2aef2]
-; called from: $70296, _FUN_13b8e, _FUN_16506, _FUN_19d44, _FUN_32a52
-;----------------------------------------------------------------------
-_FUN_2aef2:
-	jsr	_ALV_70840(a4)
-	jsr	_ALV_70702(a4)
-	move.w	#8,-(sp)
-	move.w	#$ff,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
-	movea.w	4(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
-	movea.w	2(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	jsr	_ALV_7072c(a4)
-	addq.w	#8,sp
-	rts
+; _FUN_2aef2 [$2aef2-$2af22] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2af22   [$2af22]
@@ -65,7 +42,7 @@ _FUN_2af22:
 	jsr	_ALV_704b0(a4)
 	move.b	_DAT_779c1(a4),d6
 	move.b	15(a5),_DAT_757f0(a4)
-	move.l	_DAT_757a8(a4),_DAT_779c2(a4)
+	move.l	_CurrentPlayer(a4),_DAT_779c2(a4)
 	move.b	#$ff,d2
 	move.b	_DAT_7695a(a4),-1(a5)
 	clr.b	_DAT_7695a(a4)
@@ -147,7 +124,7 @@ _LAB_2b016:
 	movea.l	(a2),a2
 	move.l	a2,d0
 	bne.w	_LAB_2b020
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_2b020:
 	bra.w	_LAB_2b07a
 _LAB_2b022:
@@ -158,13 +135,13 @@ _LAB_2b022:
 	movea.l	_DAT_779c2(a4),a2
 	bra.w	_LAB_2b038
 _LAB_2b034:
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 _LAB_2b038:
 	bra.w	_LAB_2b05a
 _LAB_2b03a:
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 	movea.l	(a3),a0
-	cmpa.l	_DAT_757a4(a4),a0
+	cmpa.l	_PartyList(a4),a0
 	beq.w	_LAB_2b052
 _LAB_2b046:
 	movea.l	(a2),a0

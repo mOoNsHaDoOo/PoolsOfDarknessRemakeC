@@ -4,8 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1585a
-	xdef	_LAB_15863
 
 	section	text,code
 _LAB_1585a:

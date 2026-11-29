@@ -4,45 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_420ae
-	xdef	_FUN_420c6
+	xdef	_LAB_420e4
 	xdef	_LAB_420f2
-	xref	_FUN_41bb0
-	xref	_FUN_45e88
-	xref	_DAT_758e2
-	xref	_DAT_76ad2
+	xref	_FUN_420ae
+	xref	_FUN_420c6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_420ae   [$420ae]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_420ae:
-	move.w	#$c,_DAT_76ad2(a4)
-	clr.w	-(sp)
-	move.w	#$14,-(sp)
-	move.w	#3,-(sp)
-	jsr	_FUN_41bb0
-	addq.w	#6,sp
-	rts
+; _FUN_420ae [$420ae-$420c6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_420c6   [$420c6]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_420c6:
-	pea	_LAB_420e4(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_420c6 [$420c6-$420e4] is implemented in C (src/)
 _LAB_420e4:
 	dc.b	'is paralyzed',0
 	dc.b	$00

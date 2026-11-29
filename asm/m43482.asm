@@ -4,79 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_43482
-	xref	_ALV_700f6
-	xref	_ALV_70108
-	xref	_ALV_70120
-	xref	_ALV_70210
-	xref	_ALV_70222
-	xref	_DAT_757f2
-	xref	_DAT_76ad0
-	xref	_DAT_76ad2
+	xdef	_LAB_43534
+	xref	_FUN_43482
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_43482   [$43482]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_43482:
-	link.w	a5,#$fffc
-	movem.l	d2,-(sp)
-	move.w	#$48,_DAT_76ad2(a4)
-	move.l	_DAT_757f2(a4),-4(a5)
-	move.w	#$ff,_DAT_76ad0(a4)
-	pea	-4(a5)
-	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)
-	tst.w	_DAT_76ad0(a4)
-	addq.w	#6,sp
-	beq.w	_LAB_43514
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70120(a4)
-	move.b	d0,d2
-	tst.b	d2
-	addq.w	#8,sp
-	bne.w	_LAB_434fa
-	pea	_LAB_43534(pc)
-	move.w	#6,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_700f6(a4)
-	lea	10(sp),sp
-_LAB_434da:
-	movea.l	-4(a5),a0
-	tst.l	8(a0)
-	beq.w	_LAB_434f8
-	movea.l	-4(a5),a0
-	move.l	8(a0),-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70210(a4)
-	addq.w	#8,sp
-	bra.w	_LAB_434da
-_LAB_434f8:
-	bra.w	_LAB_43512
-_LAB_434fa:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_43542(pc)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_43512:
-	bra.w	_LAB_4352c
-_LAB_43514:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_43550(pc)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_4352c:
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_43482 [$43482-$43534] is implemented in C (src/)
 _LAB_43534:
 	dc.b	'disintegrates',0
 _LAB_43542:

@@ -4,70 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42648
-	xref	_FUN_45db4
-	xref	_ALV_70120
-	xref	_ALV_70162
-	xref	_DAT_757ac
-	xref	_DAT_757ee
-	xref	_DAT_76c52
-	xref	_DAT_76c53
+	xref	_FUN_42648
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42648   [$42648]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42648:
-	movem.l	d2-d3/a2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
-	movea.l	_DAT_757ac(a4),a0
-	tst.b	34(a0)
-	bne.w	_LAB_426c0
-	moveq	#1,d2
-	bra.w	_LAB_426ba
-_LAB_42660:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_426b8
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	movea.l	0(a0,d0.l),a2
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)
-	move.b	d0,d3
-	pea	_LAB_426ca(pc)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$4e,-(sp)
-	jsr	_FUN_45db4
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$1b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)
-	lea	28(sp),sp
-_LAB_426b8:
-	addq.b	#1,d2
-_LAB_426ba:
-	cmp.b	_DAT_76c52(a4),d2
-	bls.w	_LAB_42660
-_LAB_426c0:
-	clr.b	_DAT_76c53(a4)
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_42648 [$42648-$426ca] is implemented in C (src/)
 _LAB_426ca:
 	dc.b	'is entangled',0
 	dc.b	$00

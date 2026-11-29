@@ -4,56 +4,36 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4fb90
 	xdef	_FUN_4fbaa
 	xdef	_FUN_4fce4
-	xdef	_FUN_4fcec
-	xdef	_FUN_4fd7e
-	xdef	_FUN_4fd9a
 	xdef	_FUN_4fd9c
 	xdef	_FUN_4fdd8
 	xdef	_FUN_4fddc
 	xref	_FUN_4f7b0
-	xref	_FUN_4fe9e
-	xref	_FUN_5062a
-	xref	_FUN_51968
+	xref	_FUN_4fb90
+	xref	_FUN_4fcec
+	xref	_FUN_4fd7e
+	xref	_FUN_4fd9a
 	xref	_FUN_51a2a
-	xref	_FUN_56806
 	xref	_FUN_56b36
 	xref	_FUN_56bd4
-	xref	_FUN_56c70
-	xref	_FUN_56ca6
 	xref	_ALV_7088e
 	xref	_ALV_70a3e
 	xref	_ALV_70a4a
 	xref	_ALV_70a50
 	xref	_ALV_70aaa
-	xref	_ALV_70ac2
 	xref	_ALV_70be8
 	xref	_ALV_70bee
-	xref	_DAT_73882
-	xref	_DAT_73884
-	xref	_DAT_73888
 	xref	_DAT_7388a
 	xref	_DAT_73894
 	xref	_DAT_75098
 	xref	_DAT_7509c
 	xref	_DAT_7509d
-	xref	_DAT_7509e
 	xref	_DAT_752a6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4fb90   [$4fb90]
-; called from: $708ea, _FUN_273d8, _FUN_3fc3e
-;----------------------------------------------------------------------
-_FUN_4fb90:
-	move.l	4(sp),_DAT_7509e(a4)
-	move.b	9(sp),_DAT_73882(a4)
-	move.l	10(sp),_DAT_73884(a4)
-	move.b	15(sp),_DAT_73888(a4)
-	rts
+; _FUN_4fb90 [$4fb90-$4fbaa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_4fbaa   [$4fbaa]
@@ -198,92 +178,11 @@ _LAB_4fce8:
 	neg.w	d6
 	move.w	d0,-(a0)
 
-;----------------------------------------------------------------------
-; _FUN_4fcec   [$4fcec]
-; called from: $708f6, _FUN_3516c, _FUN_352d8, _FUN_36d62
-;----------------------------------------------------------------------
-_FUN_4fcec:
-	link.w	a5,#$ffb0
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	8(a5),a3
-_LAB_4fcf8:
-	jsr	_FUN_56c70
-	movea.l	d0,a2
-	tst.l	d0
-	beq.w	_LAB_4fd7a
-	jsr	_FUN_56ca6
-	move.w	d0,d2
-	andi.w	#$10,d2
-	tst.w	d2
-	beq.w	_LAB_4fd16
-	tst.b	_DAT_7509d(a4)
-	beq.w	_LAB_4fcf8
-_LAB_4fd16:
-	tst.w	d2
-	bne.w	_LAB_4fd20
-	tst.b	_DAT_7509c(a4)
-	beq.w	_LAB_4fcf8
-_LAB_4fd20:
-	tst.w	d2
-	beq.w	_LAB_4fd40
-	cmpi.b	#$2e,(a2)
-	bne.w	_LAB_4fd3e
-	tst.b	1(a2)
-	beq.w	_LAB_4fcf8
-	cmpi.b	#$2e,1(a2)
-	bne.w	_LAB_4fd3e
-	tst.b	2(a2)
-	beq.w	_LAB_4fcf8
-_LAB_4fd3e:
-	bra.w	_LAB_4fd64
-_LAB_4fd40:
-	tst.l	_DAT_75098(a4)
-	beq.w	_LAB_4fd64
-	pea	-79(a5)
-	move.l	a2,-(sp)
-	jsr	_FUN_56806
-	pea	-79(a5)
-	move.l	_DAT_75098(a4),-(sp)
-	jsr	_ALV_70ac2(a4)
-	tst.w	d0
-	lea	16(sp),sp
-	beq.w	_LAB_4fcf8
-_LAB_4fd64:
-	tst.w	d2
-	beq.w	_LAB_4fd6e
-	move.b	#1,(a3)
-	bra.w	_LAB_4fd70
-_LAB_4fd6e:
-	clr.b	(a3)
-_LAB_4fd70:
-	move.l	a2,d0
-_LAB_4fd72:
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
-_LAB_4fd7a:
-	moveq	#0,d0
-	bra.w	_LAB_4fd72
+; _FUN_4fcec [$4fcec-$4fd7e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4fd7e   [$4fd7e]
-; called from: _FUN_4e220
-;----------------------------------------------------------------------
-_FUN_4fd7e:
-	pea	_FUN_4fe9e
-	pea	($54494c45).l
-	jsr	_FUN_51968
-	move.w	#8,-(sp)
-	jsr	_FUN_5062a
-	lea	10(sp),sp
-	rts
+; _FUN_4fd7e [$4fd7e-$4fd9a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4fd9a   [$4fd9a]
-; called from: _FUN_4e276
-;----------------------------------------------------------------------
-_FUN_4fd9a:
-	rts
+; _FUN_4fd9a [$4fd9a-$4fd9c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_4fd9c   [$4fd9c]

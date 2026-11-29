@@ -4,143 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_24c8a
-	xdef	_FUN_24ccc
-	xdef	_FUN_24d00
-	xdef	_FUN_24d2a
-	xref	_FUN_23fd0
-	xref	_FUN_24c12
-	xref	_ALV_70132
-	xref	_ALV_70222
-	xref	_ALV_702ac
-	xref	_DAT_757a8
-	xref	_DAT_76acd
-	xref	_DAT_7791c
+	xref	_FUN_24c8a
+	xref	_FUN_24ccc
+	xref	_FUN_24d00
+	xref	_FUN_24d2a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_24c8a   [$24c8a]
-; called from: _FUN_24ccc, _FUN_25162, _FUN_253be, _FUN_25402, _FUN_25920, _FUN_25958, _FUN_25990
-;----------------------------------------------------------------------
-_FUN_24c8a:
-	link.w	a5,#$fffc
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	clr.l	-4(a5)
-	tst.l	12(a2)
-	beq.w	_LAB_24cbe
-	pea	-4(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_702ac(a4)
-	move.b	d0,d2
-	tst.b	d2
-	addq.w	#8,sp
-	beq.w	_LAB_24cb8
-	tst.l	-4(a5)
-	bne.w	_LAB_24cbe
-_LAB_24cb8:
-	move.l	12(a2),-4(a5)
-_LAB_24cbe:
-	movea.l	-4(a5),a3
-	move.l	a3,d0
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
+; _FUN_24c8a [$24c8a-$24ccc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_24ccc   [$24ccc]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24ccc:
-	tst.b	13(sp)
-	beq.w	_LAB_24cd4
-_LAB_24cd2:
-	rts
-_LAB_24cd4:
-	move.l	_DAT_757a8(a4),-(sp)
-	bsr.w	_FUN_24c8a
-	tst.l	d0
-	addq.w	#4,sp
-	beq.w	_LAB_24cfe
-	move.l	_DAT_757a8(a4),-(sp)
-	bsr.w	_FUN_24c8a
-	movea.l	d0,a0
-	tst.b	51(a0)
-	addq.w	#4,sp
-	bne.w	_LAB_24cfe
-	move.w	#$64,-(sp)
-	move.l	6(sp),-(sp)
-	jsr	_FUN_24c12
-	addq.w	#6,sp
-_LAB_24cfe:
-	bra.w	_LAB_24cd2
+; _FUN_24ccc [$24ccc-$24d00] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_24d00   [$24d00]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24d00:
-	tst.b	13(sp)
-	beq.w	_LAB_24d08
-_LAB_24d06:
-	rts
-_LAB_24d08:
-	moveq	#0,d0
-	move.b	_DAT_7791c(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.b	d0,_DAT_7791c(a4)
-	moveq	#0,d0
-	move.b	_DAT_76acd(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.b	d0,_DAT_76acd(a4)
-	bra.w	_LAB_24d06
+; _FUN_24d00 [$24d00-$24d2a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_24d2a   [$24d2a]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24d2a:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.w	#$3c,-(sp)
-	movea.l	14(sp),a0
-	moveq	#0,d0
-	move.b	4(a0),d0
-	move.w	d0,-(sp)
-	move.w	#$2b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_23fd0
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_24d96
-	cmpi.b	#3,113(a2)
-	bls.w	_LAB_24d80
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_24d9c(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	113(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	lea	12(sp),sp
-	bra.w	_LAB_24d96
-_LAB_24d80:
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$1f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)
-	lea	12(sp),sp
-_LAB_24d96:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_24d2a [$24d2a-$24d9c] is implemented in C (src/)
 _LAB_24d9c:
 	dc.b	'is weakened',0
 

@@ -4,55 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3dad4
-	xref	_ALV_70192
-	xref	_ALV_702e8
-	xref	_ALV_702ee
-	xref	_ALV_705d0
-	xref	_DAT_74ff0
-	xref	_DAT_76951
-	xref	_DAT_77a4a
-	xref	_DAT_77a73
+	xdef	_LAB_3db30
+	xref	_FUN_3dad4
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3dad4   [$3dad4]
-; called from: $7060e, _FUN_20192, _FUN_2e46a, _FUN_2edae, _FUN_36a78, _FUN_3db3a
-;----------------------------------------------------------------------
-_FUN_3dad4:
-	movem.l	d2,-(sp)
-	move.b	9(sp),d2
-	move.w	#3,-(sp)
-	jsr	_ALV_70192(a4)
-	move.b	_DAT_76951(a4),d0
-	cmp.b	d2,d0
-	addq.w	#2,sp
-	bne.w	_LAB_3daf4
-_LAB_3daee:
-	movem.l	(sp)+,d2
-	rts
-_LAB_3daf4:
-	move.w	#$32,-(sp)
-	jsr	_ALV_702e8(a4)
-	pea	_DAT_77a4a(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_77a73(a4),d0
-	move.w	d0,-(sp)
-	pea	_LAB_3db30(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#6,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_702ee(a4)
-	move.b	d2,_DAT_76951(a4)
-	move.b	d2,_DAT_74ff0(a4)
-	lea	16(sp),sp
-	bra.w	_LAB_3daee
+; _FUN_3dad4 [$3dad4-$3db30] is implemented in C (src/)
 _LAB_3db30:
 	dc.b	'bigpic%d',0
 	dc.b	$00

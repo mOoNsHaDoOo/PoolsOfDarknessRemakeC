@@ -6,21 +6,20 @@
 
 	xdef	_FUN_4a374
 	xdef	_FUN_4a4b2
-	xdef	_FUN_4a54c
+	xdef	_LAB_4a60a
 	xref	_FUN_4a206
+	xref	_FUN_4a54c
 	xref	_ALV_700fc
 	xref	_ALV_70126
 	xref	_ALV_70156
 	xref	_ALV_70168
-	xref	_ALV_7024c
 	xref	_DAT_7345a
 	xref	_DAT_7345e
 	xref	_DAT_73462
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757f2
 	xref	_DAT_758e2
 	xref	_DAT_75a10
-	xref	_DAT_75b10
 
 	section	text,code
 
@@ -42,7 +41,7 @@ _LAB_4a382:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70168(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_4a4ac
@@ -56,7 +55,7 @@ _LAB_4a3a8:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70168(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_4a4ac
@@ -70,7 +69,7 @@ _LAB_4a3d0:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70168(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_4a4ac
@@ -79,13 +78,13 @@ _LAB_4a3f8:
 	move.w	#1,-(sp)
 	jsr	_ALV_70126(a4)
 	move.b	d0,d2
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	401(a0),d0
 	moveq	#0,d1
 	move.b	d2,d1
 	add.w	d1,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d1
 	move.b	129(a0),d1
 	cmp.w	d1,d0
@@ -94,10 +93,10 @@ _LAB_4a3f8:
 	moveq	#0,d2
 	bra.w	_LAB_4a448
 _LAB_4a42a:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	129(a0),d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d1
 	move.b	401(a0),d1
 	sub.w	d1,d0
@@ -110,21 +109,21 @@ _LAB_4a448:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70168(a4)
 	clr.l	-(sp)
 	move.w	#$21,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_700fc(a4)
 	clr.l	-(sp)
 	move.w	#$44,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_700fc(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70156(a4)
 	move.w	#2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70156(a4)
 	lea	40(sp),sp
 	bra.w	_LAB_4a4ac
@@ -152,7 +151,7 @@ _LAB_4a4ac:
 ;----------------------------------------------------------------------
 _FUN_4a4b2:
 	movem.l	d2-d5/a2,-(sp)
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	moveq	#0,d4
 	moveq	#0,d3
 	moveq	#1,d2
@@ -217,71 +216,7 @@ _LAB_4a546:
 	movem.l	(sp)+,d2-d5/a2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_4a54c   [$4a54c]
-; called from: _FUN_4a74e
-;----------------------------------------------------------------------
-_FUN_4a54c:
-	link.w	a5,#$fffc
-	movem.l	d2-d3,-(sp)
-	moveq	#0,d2
-	moveq	#1,d3
-	pea	-4(a5)
-	move.w	#$37,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_4a572
-	moveq	#1,d2
-_LAB_4a572:
-	tst.b	d2
-	bne.w	_LAB_4a582
-	pea	_LAB_4a60a(pc)
-	jsr	_FUN_4a206
-	move.b	d0,d3
-	addq.w	#4,sp
-_LAB_4a582:
-	cmpi.b	#1,d3
-	bne.w	_LAB_4a602
-	tst.b	d2
-	beq.w	_LAB_4a602
-	pea	-4(a5)
-	move.w	#$37,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_4a602
-	movea.l	_DAT_757a8(a4),a0
-	tst.b	401(a0)
-	bne.w	_LAB_4a5b8
-	movea.l	_DAT_757a8(a4),a0
-	move.b	#1,401(a0)
-_LAB_4a5b8:
-	move.b	#1,_DAT_75b10(a4)
-	clr.l	-(sp)
-	move.w	#$37,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.l	-(sp)
-	move.w	#$16,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.l	-(sp)
-	move.w	#$f,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.b	_DAT_75b10(a4)
-	movea.l	_DAT_757a8(a4),a0
-	move.b	#1,388(a0)
-	movea.l	_DAT_757a8(a4),a0
-	clr.b	94(a0)
-	lea	30(sp),sp
-_LAB_4a602:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
+; _FUN_4a54c [$4a54c-$4a60a] is implemented in C (src/)
 _LAB_4a60a:
 	dc.b	'is not poisoned.',0
 	dc.b	$00

@@ -4,95 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4bcde
-	xdef	_FUN_4bcf6
-	xref	_FUN_47084
-	xref	_FUN_4bc96
-	xref	_ALV_70180
-	xref	_ALV_70186
-	xref	_ALV_702e2
-	xref	_ALV_70354
-	xref	_DAT_75f2c
-	xref	_DAT_75f2e
-	xref	_DAT_77433
-	xref	_DAT_779e7
-	xref	_DAT_779ec
-	xref	_DAT_779f0
-	xref	_DAT_779f4
-	xref	_DAT_77d78
+	xref	_FUN_4bcde
+	xref	_FUN_4bcf6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4bcde   [$4bcde]
-; called from: $707a0, _FUN_27034
-;----------------------------------------------------------------------
-_FUN_4bcde:
-	pea	_DAT_779ec(a4)
-	jsr	_ALV_702e2(a4)
-	pea	_DAT_779f0(a4)
-	jsr	_ALV_702e2(a4)
-	clr.b	_DAT_779f4(a4)
-	addq.w	#8,sp
-	rts
+; _FUN_4bcde [$4bcde-$4bcf6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4bcf6   [$4bcf6]
-; called from: $707a6, _FUN_2e856, _FUN_36a78
-;----------------------------------------------------------------------
-_FUN_4bcf6:
-	link.w	a5,#$fffe
-	movem.l	d2-d5,-(sp)
-	move.b	9(a5),d4
-	move.b	11(a5),d5
-	move.w	#$32,-(sp)
-	jsr	_ALV_70180(a4)
-	moveq	#0,d0
-	move.b	d5,d0
-	muls.w	#$30c,d0
-	add.l	_DAT_77d78(a4),d0
-	move.l	d0,-(sp)
-	pea	-2(a5)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	clr.l	-(sp)
-	pea	_LAB_4bd90(pc)
-	jsr	_ALV_70186(a4)
-	moveq	#0,d2
-	moveq	#1,d3
-	lea	20(sp),sp
-_LAB_4bd38:
-	addi.w	#$30c,d2
-	addq.w	#1,d3
-	cmp.w	-2(a5),d2
-	bcs.w	_LAB_4bd38
-	moveq	#0,d0
-	move.b	d5,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_FUN_47084
-	move.b	#1,_DAT_77433(a4)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_FUN_4bc96
-	pea	_DAT_779e7(a4)
-	move.w	#$73,-(sp)
-	move.w	#$20,-(sp)
-	jsr	_ALV_70354(a4)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,_DAT_75f2c(a4)
-	moveq	#0,d0
-	move.b	d5,d0
-	move.w	d0,_DAT_75f2e(a4)
-	lea	14(sp),sp
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _FUN_4bcf6 [$4bcf6-$4bd90] is implemented in C (src/)
 _LAB_4bd90:
 	dc.b	'WALLDEF1',0
 	dc.b	$00

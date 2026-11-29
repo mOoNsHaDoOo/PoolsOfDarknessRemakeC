@@ -4,31 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2584c
 	xdef	_FUN_2585a
 	xref	_FUN_23fae
+	xref	_FUN_2584c
 	xref	_ALV_70132
 	xref	_ALV_70222
 	xref	_ALV_705d0
 	xref	_DAT_72050
 	xref	_DAT_76ad0
 	xref	_DAT_76ad2
-	xref	_DAT_77902
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2584c   [$2584c]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_2584c:
-	tst.b	13(sp)
-	beq.w	_LAB_25854
-_LAB_25852:
-	rts
-_LAB_25854:
-	addq.b	#1,_DAT_77902(a4)
-	bra.w	_LAB_25852
+; _FUN_2584c [$2584c-$2585a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2585a   [$2585a]

@@ -4,76 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42798
-	xref	_FUN_45db4
-	xref	_ALV_70120
-	xref	_ALV_70126
-	xref	_ALV_70162
-	xref	_DAT_757ee
-	xref	_DAT_76c52
-	xref	_DAT_76c53
+	xref	_FUN_42798
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42798   [$42798]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42798:
-	movem.l	d2-d4/a2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
-	move.w	#8,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)
-	move.b	d0,d3
-	move.b	_DAT_76c52(a4),d0
-	cmp.b	d3,d0
-	addq.w	#4,sp
-	bls.w	_LAB_427be
-	move.b	d3,_DAT_76c52(a4)
-_LAB_427be:
-	moveq	#1,d2
-	bra.w	_LAB_4281c
-_LAB_427c2:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_4281a
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	movea.l	0(a0,d0.l),a2
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)
-	move.b	d0,d4
-	pea	_LAB_4282c(pc)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$52,-(sp)
-	jsr	_FUN_45db4
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$23,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)
-	lea	28(sp),sp
-_LAB_4281a:
-	addq.b	#1,d2
-_LAB_4281c:
-	cmp.b	_DAT_76c52(a4),d2
-	bls.w	_LAB_427c2
-	clr.b	_DAT_76c53(a4)
-	movem.l	(sp)+,d2-d4/a2
-	rts
+; _FUN_42798 [$42798-$4282c] is implemented in C (src/)
 _LAB_4282c:
 	dc.b	'is confused',0
 

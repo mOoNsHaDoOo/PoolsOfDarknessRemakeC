@@ -1,1 +1,16 @@
-{}
+{
+ "0x77f94": "SysBase",
+ "0x77f82": "DOSBase",
+ "0x738da": "GfxBase",
+ "0x738de": "IntuitionBase",
+ "0x107a4": "ComputeRestTime",
+ "0x10018": "PlayerMemorizeMinutes",
+ "0x757a4": "PartyList",
+ "0x757a8": "CurrentPlayer",
+ "0x72726": "SpellTable",
+ "0x757b2": "RestTimeField",
+ "0x757b4": "RestMinutes",
+ "0x757b6": "RestTensOfMinutes",
+ "0x757b8": "RestHours",
+ "0x445ea": "ItemHoldsSpells"
+}

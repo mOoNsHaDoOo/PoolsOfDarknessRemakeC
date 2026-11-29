@@ -4,55 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40e26
-	xdef	_FUN_40e58
-	xref	_FUN_45e88
-	xref	_ALV_70102
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xdef	_LAB_40e56
+	xdef	_LAB_40e76
+	xref	_FUN_40e26
+	xref	_FUN_40e58
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40e26   [$40e26]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40e26:
-	pea	_LAB_40e56(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	clr.w	-(sp)
-	clr.l	-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_70102(a4)
-	lea	26(sp),sp
-	rts
+; _FUN_40e26 [$40e26-$40e56] is implemented in C (src/)
 _LAB_40e56:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_40e58   [$40e58]
-; called from: _FUN_44b98, _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_40e58:
-	pea	_LAB_40e76(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_40e58 [$40e58-$40e76] is implemented in C (src/)
 _LAB_40e76:
 	dc.b	'is invisible',0
 	dc.b	$00

@@ -9,7 +9,7 @@
 	xref	_ALV_7026a
 	xref	_ALV_705d0
 	xref	_DAT_7200c
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ee
 	xref	_DAT_758e2
 	xref	_DAT_75b12
@@ -33,7 +33,7 @@ _LAB_43776:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	movea.l	0(a0,d0.l),a0
-	movea.l	_DAT_757a8(a4),a1
+	movea.l	_CurrentPlayer(a4),a1
 	move.b	95(a0),d0
 	cmp.b	95(a1),d0
 	bne.w	_LAB_437b8

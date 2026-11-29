@@ -4,102 +4,35 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_56eb6
-	xdef	_FUN_56ed0
-	xdef	_FUN_56ee2
-	xdef	_FUN_56ef2
-	xdef	_FUN_56efa
-	xdef	_FUN_56f02
-	xdef	_FUN_56f08
 	xdef	_FUN_56f10
-	xdef	_FUN_5703e
-	xref	_FUN_54ff0
-	xref	_FUN_59d74
-	xref	_FUN_59da0
-	xref	_FUN_5af3e
-	xref	_ALV_70b8e
-	xref	_ALV_70b94
-	xref	_ALV_70ba0
-	xref	_ALV_70ba6
+	xref	_FUN_56eb6
+	xref	_FUN_56ed0
+	xref	_FUN_56ee2
+	xref	_FUN_56ef2
+	xref	_FUN_56efa
+	xref	_FUN_56f02
+	xref	_FUN_56f08
+	xref	_FUN_5703e
 	xref	_ALV_70c0c
-	xref	_DAT_73e6e
 	xref	_DAT_73f24
 	xref	_DAT_7571c
 	xref	_DAT_77f86
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_56eb6   [$56eb6]
-; called from: $70aca, _FUN_4e2be, _FUN_58a8a
-;----------------------------------------------------------------------
-_FUN_56eb6:
-	move.l	10(sp),-(sp)
-	move.l	10(sp),-(sp)
-	move.b	13(sp),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b8e(a4)
-	lea	10(sp),sp
-	rts
+; _FUN_56eb6 [$56eb6-$56ed0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56ed0   [$56ed0]
-; called from: _FUN_578c2, _FUN_584a0, _FUN_590c4, _FUN_592cc
-;----------------------------------------------------------------------
-_FUN_56ed0:
-	move.l	8(sp),-(sp)
-	move.l	8(sp),-(sp)
-	jsr	_ALV_70b94(a4)
-	ext.w	d0
-	addq.w	#8,sp
-	rts
+; _FUN_56ed0 [$56ed0-$56ee2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56ee2   [$56ee2]
-; called from: _FUN_58c28
-;----------------------------------------------------------------------
-_FUN_56ee2:
-	move.l	8(sp),-(sp)
-	move.l	8(sp),-(sp)
-	jsr	_FUN_59d74
-	addq.w	#8,sp
-	rts
+; _FUN_56ee2 [$56ee2-$56ef2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56ef2   [$56ef2]
-; called from: $70ad0, _FUN_4e29c
-;----------------------------------------------------------------------
-_FUN_56ef2:
-	jsr	_FUN_59da0
-	ext.w	d0
-	rts
+; _FUN_56ef2 [$56ef2-$56efa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56efa   [$56efa]
-; called from: $70ad6, _FUN_4e29c, _FUN_4e2be, _FUN_58a8a
-;----------------------------------------------------------------------
-_FUN_56efa:
-	jsr	_ALV_70ba0(a4)
-	ext.w	d0
-	rts
+; _FUN_56efa [$56efa-$56f02] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56f02   [$56f02]
-; called from: $70adc, _FUN_4e2be, _FUN_58a8a
-;----------------------------------------------------------------------
-_FUN_56f02:
-	jsr	_ALV_70ba6(a4)
-	rts
+; _FUN_56f02 [$56f02-$56f08] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56f08   [$56f08]
-; called from: $70ae2, _FUN_4e29c, _FUN_4e2be
-;----------------------------------------------------------------------
-_FUN_56f08:
-	jsr	_FUN_54ff0
-	ext.w	d0
-	rts
+; _FUN_56f08 [$56f08-$56f10] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_56f10   [$56f10]
@@ -203,30 +136,7 @@ _LAB_56f44:
 	movem.l	(sp)+,d2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5703e   [$5703e]
-; called from: $70ae8, _FUN_3fa40, _FUN_5709c
-;----------------------------------------------------------------------
-_FUN_5703e:
-	movea.l	_DAT_77f86(a4),a0
-	move.b	#$7f,9(a0)
-	movea.l	_DAT_77f86(a4),a0
-	move.w	#$20,28(a0)
-	movea.l	_DAT_77f86(a4),a0
-	move.b	#$40,30(a0)
-	lea	_DAT_73e6e(a4),a0
-	movea.l	_DAT_77f86(a4),a1
-	move.l	a0,34(a1)
-	movea.l	_DAT_77f86(a4),a0
-	move.l	#1,38(a0)
-	clr.l	-(sp)
-	move.l	_DAT_77f86(a4),-(sp)
-	clr.l	-(sp)
-	pea	_LAB_5708e(pc)
-	jsr	_FUN_5af3e
-	jsr	_FUN_56f10(pc)
-	lea	16(sp),sp
-	rts
+; _FUN_5703e [$5703e-$5708e] is implemented in C (src/)
 _LAB_5708e:
 	dc.b	'audio.device',0
 	dc.b	$00

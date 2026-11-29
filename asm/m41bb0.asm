@@ -6,16 +6,12 @@
 
 	xdef	_FUN_41bb0
 	xdef	_FUN_41e5a
-	xdef	_FUN_41ecc
-	xdef	_FUN_41f0e
-	xref	_FUN_41aaa
+	xref	_FUN_41ecc
+	xref	_FUN_41f0e
 	xref	_ALV_70120
-	xref	_ALV_7012c
 	xref	_ALV_7015c
 	xref	_ALV_7023a
 	xref	_ALV_70240
-	xref	_ALV_7025e
-	xref	_ALV_70282
 	xref	_ALV_70474
 	xref	_ALV_7047a
 	xref	_ALV_706cc
@@ -23,11 +19,9 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_DAT_71c3a
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
-	xref	_DAT_758e2
 	xref	_DAT_75e2a
-	xref	_DAT_76ad2
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c53
@@ -44,11 +38,11 @@ _FUN_41bb0:
 	move.w	8(a5),d2
 	move.w	#$14,-(sp)
 	jsr	_ALV_7023a(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70738(a4)
 	ext.w	d0
 	move.w	d0,-8(a5)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7073e(a4)
 	ext.w	d0
 	move.w	d0,-10(a5)
@@ -306,48 +300,9 @@ _LAB_41ec4:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_41ecc   [$41ecc]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_41ecc:
-	movem.l	d2,-(sp)
-	move.w	#$c,_DAT_76ad2(a4)
-	move.w	#6,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	jsr	_ALV_7012c(a4)
-	move.w	d0,d2
-	move.w	#1,-(sp)
-	move.w	d2,-(sp)
-	move.w	#7,-(sp)
-	jsr	_FUN_41bb0(pc)
-	lea	10(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_41ecc [$41ecc-$41f0e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_41f0e   [$41f0e]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_41f0e:
-	pea	_LAB_41f2c(pc)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_7025e(a4)
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#$27,-(sp)
-	jsr	_FUN_41aaa
-	addq.w	#8,sp
-	rts
+; _FUN_41f0e [$41f0e-$41f2c] is implemented in C (src/)
 _LAB_41f2c:
 	dc.b	'is Slowed',0
 

@@ -4,125 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_519c2
-	xdef	_FUN_51a06
-	xdef	_FUN_51a2a
-	xref	_FUN_51328
-	xref	_FUN_523f0
-	xref	_FUN_55e9c
-	xref	_ALV_7088e
-	xref	_ALV_708e2
-	xref	_ALV_7092a
-	xref	_ALV_70936
-	xref	_ALV_70948
-	xref	_ALV_7094e
-	xref	_ALV_70a20
-	xref	_ALV_70aaa
-	xref	_ALV_70be8
-	xref	_DAT_75598
+	xdef	_LAB_51aba
+	xdef	_LAB_51abe
+	xref	_FUN_519c2
+	xref	_FUN_51a06
+	xref	_FUN_51a2a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_519c2   [$519c2]
-; called from: $70956, _FUN_2c020, _FUN_51a06
-;----------------------------------------------------------------------
-_FUN_519c2:
-	movem.l	d2,-(sp)
-	move.w	14(sp),d2
-	move.l	10(sp),-(sp)
-	move.w	12(sp),-(sp)
-	jsr	_FUN_51328
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_519fe
-	move.w	d2,-(sp)
-	jsr	_ALV_7094e(a4)
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	clr.l	-(sp)
-	move.w	d2,-(sp)
-	jsr	_FUN_523f0
-	tst.l	d0
-	lea	10(sp),sp
-	blt.w	_LAB_519fe
-	moveq	#1,d0
-_LAB_519f8:
-	movem.l	(sp)+,d2
-	rts
-_LAB_519fe:
-	jsr	_ALV_70936(a4)
-	moveq	#0,d0
-	bra.w	_LAB_519f8
+; _FUN_519c2 [$519c2-$51a06] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_51a06   [$51a06]
-; called from: _FUN_51a2a
-;----------------------------------------------------------------------
-_FUN_51a06:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	move.w	_DAT_75598(a4),-(sp)
-	move.w	d2,-(sp)
-	jsr	_FUN_55e9c
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	bsr.w	_FUN_519c2
-	ext.w	d0
-	addq.w	#8,sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_51a06 [$51a06-$51a2a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_51a2a   [$51a2a]
-; called from: _FUN_4fd9c, _FUN_51f66
-;----------------------------------------------------------------------
-_FUN_51a2a:
-	link.w	a5,#$ffa0
-	movem.l	d2,-(sp)
-	move.w	14(a5),d2
-	move.l	10(a5),-(sp)
-	pea	-95(a5)
-	jsr	_ALV_70be8(a4)
-	clr.w	-(sp)
-	pea	_LAB_51aba(pc)
-	pea	-95(a5)
-	jsr	_ALV_70aaa(a4)
-	move.w	d2,-(sp)
-	pea	-95(a5)
-	jsr	_ALV_7092a(a4)
-	tst.b	d0
-	lea	24(sp),sp
-	bne.w	_LAB_51a80
-	move.w	d2,_DAT_75598(a4)
-	pea	_FUN_51a06(pc)
-	clr.w	-(sp)
-	pea	-95(a5)
-	move.b	9(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)
-	lea	12(sp),sp
-_LAB_51a80:
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.w	d2,-(sp)
-	jsr	_ALV_70948(a4)
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)
-	cmpi.l	#$474c4942,-16(a5)
-	lea	10(sp),sp
-	beq.w	_LAB_51ab2
-	pea	-95(a5)
-	pea	_LAB_51abe(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#8,sp
-_LAB_51ab2:
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_51a2a [$51a2a-$51aba] is implemented in C (src/)
 _LAB_51aba:
 	dc.b	$47,$4c,$42,$00
 _LAB_51abe:

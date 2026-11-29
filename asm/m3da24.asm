@@ -4,40 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3da24
+	xdef	_LAB_3da50
 	xdef	_FUN_3da52
-	xref	_ALV_702e2
+	xref	_FUN_3da24
 	xref	_ALV_70318
 	xref	_ALV_7032a
 	xref	_ALV_70330
 	xref	_ALV_705ee
-	xref	_ALV_706cc
 	xref	_ALV_706d2
 	xref	_ALV_7088e
-	xref	_ALV_70be8
-	xref	_DAT_75b16
-	xref	_DAT_75b40
-	xref	_DAT_77434
 	xref	_DAT_77436
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3da24   [$3da24]
-; called from: $70602, _FUN_27034, _FUN_2edae, _FUN_30118, _FUN_3cf34, _FUN_3d8a4
-;----------------------------------------------------------------------
-_FUN_3da24:
-	pea	_DAT_77436(a4)
-	jsr	_ALV_702e2(a4)
-	move.w	#6,-(sp)
-	pea	_DAT_77434(a4)
-	jsr	_ALV_706cc(a4)
-	pea	_LAB_3da50(pc)
-	pea	_DAT_75b16(a4)
-	jsr	_ALV_70be8(a4)
-	move.b	#$ff,_DAT_75b40(a4)
-	lea	18(sp),sp
-	rts
+; _FUN_3da24 [$3da24-$3da50] is implemented in C (src/)
 _LAB_3da50:
 	dc.b	$00,$00
 

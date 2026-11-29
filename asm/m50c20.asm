@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_50c20
-	xdef	_FUN_50c3c
 	xdef	_FUN_50c58
+	xref	_FUN_50c20
+	xref	_FUN_50c3c
 	xref	_ALV_7088e
 	xref	_ALV_70a26
 	xref	_ALV_70c0c
@@ -23,41 +23,9 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_50c20   [$50c20]
-; called from: _FUN_50c58
-;----------------------------------------------------------------------
-_FUN_50c20:
-	movem.l	d2-d3,-(sp)
-	move.l	12(sp),d2
-	move.l	16(sp),d3
-	cmp.l	d3,d2
-	bgt.w	_LAB_50c38
-	move.l	d2,d0
-_LAB_50c32:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_50c38:
-	move.l	d3,d0
-	bra.w	_LAB_50c32
+; _FUN_50c20 [$50c20-$50c3c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_50c3c   [$50c3c]
-; called from: _FUN_50c58
-;----------------------------------------------------------------------
-_FUN_50c3c:
-	movem.l	d2-d3,-(sp)
-	move.l	12(sp),d2
-	move.l	16(sp),d3
-	cmp.l	d3,d2
-	blt.w	_LAB_50c54
-	move.l	d2,d0
-_LAB_50c4e:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_50c54:
-	move.l	d3,d0
-	bra.w	_LAB_50c4e
+; _FUN_50c3c [$50c3c-$50c58] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_50c58   [$50c58]
@@ -90,10 +58,10 @@ _FUN_50c58:
 	moveq	#$a,d1
 	asl.l	d1,d0
 	move.l	d0,-(sp)
-	bsr.w	_FUN_50c3c
+	jsr	_FUN_50c3c
 	addq.w	#8,sp
 	move.l	d0,-(sp)
-	jsr	_FUN_50c20(pc)
+	jsr	_FUN_50c20
 	move.l	d0,d2
 	pea	($2).w
 	move.l	d2,-(sp)

@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_13498
 	xdef	_FUN_1349a
 	xdef	_FUN_13546
+	xref	_FUN_13498
 	xref	_ALV_700f6
 	xref	_ALV_70144
 	xref	_ALV_70222
@@ -33,7 +33,7 @@
 	xref	_DAT_737f2
 	xref	_DAT_737f6
 	xref	_DAT_737fa
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_75b81
 	xref	_DAT_75b8e
 	xref	_DAT_75b92
@@ -43,11 +43,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_13498 (unreferenced)   [$13498]
-;----------------------------------------------------------------------
-_FUN_13498:
-	rts
+; _FUN_13498 [$13498-$1349a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1349a   [$1349a]
@@ -69,7 +65,7 @@ _LAB_134a2:
 	lea	10(sp),sp
 	bra.w	_LAB_134a2
 _LAB_134ca:
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_134ce:
 	move.l	a2,d0
 	beq.w	_LAB_1350e
@@ -124,7 +120,7 @@ _LAB_13526:
 _FUN_13546:
 	link.w	a5,#$ffd0
 	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	_DAT_757a4(a4),a3
+	movea.l	_PartyList(a4),a3
 _LAB_13552:
 	move.l	a3,d0
 	beq.w	_LAB_137d2
@@ -258,7 +254,7 @@ _LAB_13678:
 	move.w	#8,-(sp)
 	move.l	a3,-(sp)
 	jsr	_ALV_700f6(a4)
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 	moveq	#0,d4
 	lea	44(sp),sp
 _LAB_136ea:

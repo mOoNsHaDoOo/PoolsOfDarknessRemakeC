@@ -9,7 +9,7 @@
 	xref	_ALV_705d0
 	xref	_ALV_70be8
 	xref	_DAT_7250a
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_72fe6
 	xref	_DAT_757c2
 	xref	_DAT_77b7c
@@ -60,7 +60,7 @@ _LAB_4534a:
 	moveq	#0,d0
 	move.b	0(a0,d1.l),d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	1(a0,d0.l),d4
 	move.l	_DAT_757c2(a4),-(sp)
 	move.w	#$2e,-(sp)
@@ -79,7 +79,7 @@ _LAB_4538e:
 	andi.w	#$7f,d0
 	ext.l	d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmp.b	1(a0,d0.l),d4
 	beq.w	_LAB_4540e
 	moveq	#0,d0
@@ -87,7 +87,7 @@ _LAB_4538e:
 	andi.w	#$7f,d0
 	ext.l	d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	moveq	#0,d1
 	move.b	1(a0,d0.l),d1
 	muls.w	#$29,d1

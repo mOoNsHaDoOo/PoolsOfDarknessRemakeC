@@ -4,38 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_409e6
-	xref	_FUN_45e88
-	xref	_ALV_70126
-	xref	_ALV_70156
-	xref	_DAT_757a8
-	xref	_DAT_758e2
+	xref	_FUN_409e6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_409e6   [$409e6]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_409e6:
-	pea	_LAB_40a20(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#4,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	move.w	#5,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_70156(a4)
-	lea	20(sp),sp
-	rts
+; _FUN_409e6 [$409e6-$40a20] is implemented in C (src/)
 _LAB_40a20:
 	dc.b	'is friendly',0
 

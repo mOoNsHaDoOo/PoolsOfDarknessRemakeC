@@ -1,0 +1,85 @@
+# Pools of Darkness (Amiga) — ricostruzione del sorgente
+
+Ricostruzione del sorgente di **Pools of Darkness** (SSI, 1992, versione Amiga 1.0
+del 1992-03-09) a partire dall'eseguibile originale, con l'obiettivo di un
+sorgente **C89 compilabile con SAS/C 6.58** (più i moduli assembler non ancora
+convertiti), leggibile e commentato.
+
+> I file del gioco, il Kickstart, Workbench e SAS/C sono materiale con licenza:
+> **non sono nel repository** (vedi `.gitignore`). Gli script li cercano in
+> `orig/` e nelle cartelle indicate da variabili d'ambiente.
+
+## Stato
+
+| Parte | Stato |
+|---|---|
+| Disassemblato Capstone (ricorsivo) | 1638 funzioni, 94.8k istruzioni, 0 decode errati |
+| Cross-check con Ghidra | 90.660 istruzioni in comune, **0 disaccordi di lunghezza**, 2 soli conflitti di confine, entrambi analizzati (`docs/CROSSCHECK.md`) |
+| Round trip ASM | il file unico rigenera con vasm un eseguibile **identico** (codice, dati, rilocazioni) — `make verify` |
+| Build modulare SAS/C | 353 moduli `asm/m*.asm` + `asm/data*.asm`, assemblati con SAS/C `asm`, linkati con `slink`; gira in FS-UAE |
+| C generato | funzioni convertite automaticamente in `src/mXXXXX.c` (elenco in `c_funcs.txt`), ognuna **verificata per equivalenza** con l'originale dal test differenziale (`tools/difftest.py`) |
+| C leggibile | funzioni riscritte a mano con nomi, strutture e commenti (`src/rest.c`, ...), verificate allo stesso modo; strutture in `include/pod_structs.h`, nomi in `tools/names.json` |
+
+## Struttura
+
+```
+asm/            sorgenti assembler generati (un file per modulo oggetto Lattice
+                originale; data*.asm = l'hunk DATA nell'ordine originale)
+src/            funzioni ricostruite in C89 (SAS/C 6.58, SHORTINTEGERS)
+include/        pod.h e header: tipi, prototipi, strutture, chiamate AmigaOS 1.3
+tools/          tutta la catena di analisi e build (Python + script Ghidra)
+docs/           documentazione tecnica
+c_funcs.txt     funzioni prese dal C invece che dall'assembler
+c_skip.txt      funzioni lasciate in assembler (e perché)
+```
+
+## Catena di strumenti
+
+1. `tools/hunkfile.py` — carica gli hunk AmigaDOS e produce un'immagine piatta
+   rilocata (CODE `$010000`, DATA `$070000`, A4 = `$077FFE`).
+2. `tools/disasm.py` — analisi ricorsiva con **Capstone**: funzioni, thunk ALV
+   (le 539 `jmp` nell'hunk DATA generate da blink per le chiamate oltre ±32K),
+   tabelle `switch` Lattice, codice morto, riferimenti small-data via A4.
+3. `tools/emit.py` — sorgente Motorola riassemblabile (round trip byte-exact).
+4. `tools/ghidra/*` — **Ghidra** headless: import, cross-check, firme con
+   storage personalizzato (ABI Lattice `-w`: int a 16 bit), thunk ALV, chiamate
+   di libreria con gli argomenti nei registri (LVO dagli FD dell'NDK 1.3),
+   esportazione del decompilato. Compiler spec `68000_lattice.cspec` (int = 2 byte).
+5. `tools/crosscheck.py` — confronto Capstone/Ghidra.
+6. `tools/frames.py`, `tools/sigs.py` — layout dei parametri sullo stack,
+   dimensione del valore di ritorno, chiamate AmigaOS.
+7. `tools/modules.py` — divide in moduli per il build SAS/C.
+8. `tools/ghidra2c.py` — decompilato Ghidra → C89 per SAS/C.
+9. `tools/difftest.py` — **test differenziale**: esegue la funzione originale
+   e quella compilata da SAS/C in un 68000 emulato (Musashi/machine68k) con la
+   stessa memoria casuale, intercettando chiamate a funzioni e librerie;
+   confronta valore di ritorno, sequenza di chiamate e memoria finale.
+10. `tools/iterate.sh` — un giro completo: converti, compila, linka, testa;
+    le funzioni non equivalenti tornano in assembler.
+11. `tools/uae_hd.sh`, `tools/uae_check.py` — avvio headless in FS-UAE.
+
+## Build
+
+Requisiti: SAS/C 6.58 installato (variabile `SASC`, default
+`/home/user/dl/tools/sc`), `vamos` (amitools), Python 3 con capstone.
+
+```bash
+make -j4
+```
+
+Il risultato è `build/pod`. Per il round trip byte-exact dell'originale:
+
+```bash
+make verify
+```
+
+Dettagli in `docs/BUILD.md`, `docs/CROSSCHECK.md`, `docs/DIFFTEST.md`,
+`docs/STRUCTURES.md`.
+
+## Test in emulatore
+
+`tools/uae_hd.sh` avvia FS-UAE (compilato dai sorgenti 3.2.35) senza display
+(Xvfb), Kickstart 1.3, A500 con 512K chip + 512K slow + 1MB fast, avvio da una
+cartella HD con l'installazione su disco del gioco e il nostro eseguibile.
+Il codice SAS/C non ottimizzato usa più stack del Lattice originale: la
+startup-sequence di test esegue `stack 40000`.

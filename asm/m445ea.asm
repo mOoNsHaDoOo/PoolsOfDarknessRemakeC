@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_445ea
 	xdef	_FUN_4461e
 	xdef	_FUN_44742
+	xref	_ItemHoldsSpells
 	xref	_ALV_70210
 	xref	_ALV_70222
 	xref	_ALV_70228
@@ -25,31 +25,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_445ea   [$445ea]
-; called from: $70662, _FUN_10018, _FUN_10198, _FUN_10b10, _FUN_12f56, _FUN_316e6, _FUN_3190a, _FUN_32a52 ...
-;----------------------------------------------------------------------
-_FUN_445ea:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.l	a2,d0
-	beq.w	_LAB_44612
-	cmpi.b	#$27,46(a2)
-	beq.w	_LAB_4460e
-	cmpi.b	#$28,46(a2)
-	beq.w	_LAB_4460e
-	cmpi.b	#$49,46(a2)
-	bne.w	_LAB_44612
-_LAB_4460e:
-	moveq	#1,d2
-	bra.w	_LAB_44614
-_LAB_44612:
-	moveq	#0,d2
-_LAB_44614:
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2/a2
-	rts
+; _ItemHoldsSpells [$445ea-$4461e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_4461e   [$4461e]

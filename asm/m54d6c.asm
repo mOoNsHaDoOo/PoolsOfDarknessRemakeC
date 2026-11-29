@@ -7,8 +7,8 @@
 	xdef	_FUN_54d6c
 	xdef	_FUN_54da4
 	xdef	_FUN_54dd4
-	xdef	_FUN_54e34
 	xdef	_FUN_54ea6
+	xref	_FUN_54e34
 	xref	_FUN_54ff0
 	xref	_FUN_59efc
 	xref	_FUN_59f68
@@ -16,8 +16,6 @@
 	xref	_FUN_5a9e2
 	xref	_FUN_5aa28
 	xref	_FUN_5aa38
-	xref	_FUN_5ae7e
-	xref	_FUN_5aece
 	xref	_FUN_5aef2
 	xref	_FUN_5af16
 	xref	_FUN_5af2c
@@ -118,38 +116,7 @@ _LAB_54e0a:
 _LAB_54e32:
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_54e34   [$54e34]
-; called from: _FUN_54ea6
-;----------------------------------------------------------------------
-_FUN_54e34:
-	link.w	a5,#$fffe
-	tst.b	_DAT_73e12(a4)
-	beq.w	_LAB_54ea2
-	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5ae7e
-	movea.l	_DAT_755d6(a4),a0
-	move.w	#$b,28(a0)
-	movea.l	_DAT_755d6(a4),a0
-	move.l	#1,36(a0)
-	clr.b	-1(a5)
-	lea	-1(a5),a0
-	movea.l	_DAT_755d6(a4),a1
-	move.l	a0,40(a1)
-	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5aef2
-	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5aece
-	movea.l	_DAT_755d6(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_FUN_5a9e2
-	move.l	_DAT_755d6(a4),-(sp)
-	jsr	_FUN_5aa38
-	clr.b	_DAT_73e12(a4)
-	lea	20(sp),sp
-_LAB_54ea2:
-	unlk	a5
-	rts
+; _FUN_54e34 [$54e34-$54ea6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_54ea6   [$54ea6]
@@ -242,7 +209,7 @@ _LAB_54fce:
 	bra.w	_LAB_54fb8
 _LAB_54fd0:
 	jsr	_FUN_59f68
-	jsr	_FUN_54e34(pc)
+	jsr	_FUN_54e34
 	moveq	#0,d0
 	bra.w	_LAB_54ed6
 _LAB_54fe0:

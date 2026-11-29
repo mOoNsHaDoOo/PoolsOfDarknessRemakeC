@@ -29,6 +29,7 @@ class ModEmitter(emit.Emitter):
         self.defined = None
         self.pending = []
         self.cur_range = None
+        self.extra_exports = set()
 
     def name(self, a):
         """symbol text without recording a reference (for comments)"""
@@ -135,13 +136,19 @@ class ModEmitter(emit.Emitter):
         while a < e:
             if a in self.need_label:
                 self.deflabel(w, a)
-            if a in p.reloc:
-                w('\tdc.l\t%s' % self.sym(p.l(a)))
-                a += 4
-                continue
-            if a in p.alv and not incode:
-                w('\tjmp\t%s' % self.sym(p.alv[a]))
-                a += 6
+            if a in p.reloc or (a in p.alv and not incode):
+                n = 4 if a in p.reloc else 6
+                inner = [x for x in range(a + 1, a + n) if x in self.need_label]
+                if inner and a not in self.need_label:
+                    self.deflabel(w, a)
+                if n == 4:
+                    w('\tdc.l\t%s' % self.sym(p.l(a)))
+                else:
+                    w('\tjmp\t%s' % self.sym(p.alv[a]))
+                for x in inner:      # label inside a pointer (C reads one word of it)
+                    w('%s\tequ\t%s+%d' % (self.sym(x), self.sym(a), x - a))
+                    self.defined.add(x); self.cur_refs.discard(x)
+                a += n
                 continue
             if incode and a in p.jtabs:
                 b, n, tg = p.jtabs[a]
@@ -176,7 +183,7 @@ class ModEmitter(emit.Emitter):
 
     def finish(self):
         """write all modules; export only what other modules use"""
-        used = set()
+        used = set(self.extra_exports)
         for path, title, defined, refs, db, body in self.pending:
             used |= refs
         for path, title, defined, refs, db, body in self.pending:
@@ -244,6 +251,12 @@ def main():
                 f = p.fn_of[x]
                 e.a4_general |= {y for y, g in p.fn_of.items() if g == f}
     e.label_targets()
+    cl = os.path.join(os.path.dirname(a.outdir.rstrip('/')) or '.', 'build', 'c_labels.txt')
+    if os.path.exists(cl):          # objects the C code refers to need a label
+        for l in open(cl):
+            if l.strip():
+                e.need_label.add(int(l, 16))
+                e.extra_exports.add(int(l, 16))
     os.makedirs(a.outdir, exist_ok=True)
     starts = module_bounds(p)
     # SAS asm has a limited external symbol table: split modules with too
@@ -276,11 +289,15 @@ def main():
     # DATA hunk split into consecutive __MERGED pieces (cut only at 4-byte
     # aligned label addresses so slink adds no padding between pieces)
     def cuts(lo, hi):
-        labs = sorted(x for x in e.need_label if lo <= x < hi)
+        # weight: defined labels + outgoing references (relocated pointers)
+        ev = sorted([(x, 1) for x in e.need_label if lo <= x < hi] +
+                    [(x, 1) for x in p.reloc if lo <= x < hi])
         out = [lo]; cnt = 0
-        for x in labs:
-            cnt += 1
-            if cnt >= 110 and (x - d.base) % 4 == 0 and x > out[-1]:
+        for x, w_ in ev:
+            cnt += w_
+            inside = any((x - k) in p.reloc for k in (1, 2, 3)) or \
+                any((x - k) in p.alv for k in range(1, 6))
+            if cnt >= 120 and (x - d.base) % 4 == 0 and x > out[-1] and x in e.need_label and not inside:
                 out.append(x); cnt = 0
         return out + [hi]
     k = 0

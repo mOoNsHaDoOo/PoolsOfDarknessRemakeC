@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_25514
 	xdef	_FUN_25554
+	xref	_FUN_25514
 	xref	_ALV_70120
 	xref	_ALV_70126
 	xref	_ALV_70162
@@ -18,38 +18,12 @@
 	xref	_ALV_7073e
 	xref	_DAT_757f2
 	xref	_DAT_75cf8
-	xref	_DAT_76952
 	xref	_DAT_76ad2
 	xref	_DAT_77918
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_25514   [$25514]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_25514:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	tst.b	17(a5)
-	bne.w	_LAB_2554c
-	moveq	#0,d0
-	move.b	197(a2),d0
-	andi.w	#$45,d0
-	beq.w	_LAB_2554c
-	pea	-4(a5)
-	move.w	#$18,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_2554c
-	subq.b	#4,_DAT_76952(a4)
-_LAB_2554c:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _FUN_25514 [$25514-$25554] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_25554   [$25554]

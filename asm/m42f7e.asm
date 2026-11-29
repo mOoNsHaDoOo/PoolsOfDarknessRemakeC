@@ -4,44 +4,24 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42f7e
+	xdef	_LAB_42f9c
 	xdef	_FUN_42f9e
 	xdef	_FUN_43156
-	xdef	_FUN_43178
-	xref	_FUN_45e88
-	xref	_ALV_700f6
-	xref	_ALV_70108
-	xref	_ALV_70222
+	xdef	_LAB_431e4
+	xref	_FUN_42f7e
+	xref	_FUN_43178
 	xref	_ALV_702be
 	xref	_ALV_702ca
 	xref	_ALV_707b6
 	xref	_ALV_707f2
 	xref	_DAT_71e91
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757f2
-	xref	_DAT_758e2
-	xref	_DAT_76ad0
-	xref	_DAT_76ad2
 	xref	_DAT_77894
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42f7e   [$42f7e]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42f7e:
-	pea	_LAB_42f9c(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_42f7e [$42f7e-$42f9c] is implemented in C (src/)
 _LAB_42f9c:
 	dc.b	$00,$00
 
@@ -230,53 +210,18 @@ _LAB_43142:
 ; called from: _FUN_44d32
 ;----------------------------------------------------------------------
 _FUN_43156:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	movea.l	64(a0),a0
 	move.l	_DAT_757f2(a4),12(a0)
 	clr.w	-(sp)
 	clr.l	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	movea.l	_DAT_77894(a4),a0
 	jsr	(a0)
 	lea	10(sp),sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_43178   [$43178]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_43178:
-	link.w	a5,#$fffc
-	move.l	_DAT_757f2(a4),-4(a5)
-	move.w	#$48,_DAT_76ad2(a4)
-	move.w	#$ff,_DAT_76ad0(a4)
-	pea	-4(a5)
-	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)
-	movea.l	-4(a5),a0
-	moveq	#0,d0
-	move.b	198(a0),d0
-	andi.w	#8,d0
-	addq.w	#6,sp
-	bne.w	_LAB_431c8
-	tst.w	_DAT_76ad0(a4)
-	beq.w	_LAB_431c8
-	pea	_LAB_431e4(pc)
-	move.w	#8,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_700f6(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_431e0
-_LAB_431c8:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_431f1(pc)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_431e0:
-	unlk	a5
-	rts
+; _FUN_43178 [$43178-$431e4] is implemented in C (src/)
 _LAB_431e4:
 	dc.b	'is destroyed',0
 _LAB_431f1:

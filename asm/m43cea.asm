@@ -27,7 +27,7 @@
 	xref	_ALV_7073e
 	xref	_DAT_72fd6
 	xref	_DAT_72fde
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ee
 	xref	_DAT_757f2
 	xref	_DAT_75e25
@@ -152,7 +152,7 @@ _FUN_43dc4:
 	movem.l	d2-d6/a2,-(sp)
 	move.b	#1,_DAT_76c53(a4)
 	move.w	#9,_DAT_76ad2(a4)
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	move.l	a2,-(sp)
 	jsr	_ALV_70738(a4)
 	move.b	d0,-3(a5)

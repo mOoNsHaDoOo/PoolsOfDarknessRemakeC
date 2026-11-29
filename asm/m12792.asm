@@ -4,68 +4,34 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_12792
 	xdef	_FUN_127fa
-	xdef	_FUN_12920
-	xdef	_FUN_129c0
 	xdef	_FUN_129f6
 	xdef	_FUN_12a96
 	xdef	_FUN_12b80
 	xdef	_FUN_12bc6
 	xdef	_FUN_12bca
+	xref	_FUN_12792
+	xref	_FUN_12920
+	xref	_FUN_129c0
 	xref	_ALV_700fc
 	xref	_ALV_7036c
-	xref	_ALV_705b8
-	xref	_ALV_705be
 	xref	_ALV_706cc
 	xref	_ALV_70a26
 	xref	_ALV_70a44
 	xref	_DAT_71dd2
-	xref	_DAT_71dda
-	xref	_DAT_71dde
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_757ac
-	xref	_DAT_757b2
-	xref	_DAT_757b4
-	xref	_DAT_757b6
-	xref	_DAT_757b8
+	xref	_RestTimeField
+	xref	_RestMinutes
+	xref	_RestTensOfMinutes
+	xref	_RestHours
 	xref	_DAT_757ba
-	xref	_DAT_757bc
 	xref	_DAT_75b12
 	xref	_DAT_75b44
-	xref	_DAT_75b81
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_12792 (unreferenced)   [$12792]
-;----------------------------------------------------------------------
-_FUN_12792:
-	movem.l	d2,-(sp)
-	move.w	20(sp),d2
-	movea.l	_DAT_757ac(a4),a0
-	move.b	9(sp),5(a0)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	11(sp),6(a0)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	13(sp),7(a0)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	15(sp),8(a0)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	17(sp),9(a0)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	19(sp),10(a0)
-	move.w	d2,-(sp)
-	jsr	_ALV_705be(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	d0,11(a0)
-	move.w	d2,-(sp)
-	jsr	_ALV_705b8(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	d0,12(a0)
-	addq.w	#4,sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_12792 [$12792-$127fa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_127fa   [$127fa]
@@ -133,7 +99,7 @@ _LAB_12888:
 	move.b	d5,d3
 _LAB_1288a:
 	moveq	#1,d2
-	movea.l	_DAT_757a4(a4),a3
+	movea.l	_PartyList(a4),a3
 _LAB_12890:
 	move.l	a3,d0
 	beq.w	_LAB_1290a
@@ -197,99 +163,9 @@ _LAB_12918:
 _LAB_1291c:
 	bra.w	_LAB_12844
 
-;----------------------------------------------------------------------
-; _FUN_12920   [$12920]
-; called from: _FUN_129c0, _FUN_129f6
-;----------------------------------------------------------------------
-_FUN_12920:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	16(sp),a3
-	moveq	#0,d2
-	bra.w	_LAB_129b2
-_LAB_1292e:
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_DAT_71dd2(a4),a0
-	move.w	0(a3,d0.l),d0
-	cmp.w	0(a0,d1.l),d0
-	bcs.w	_LAB_129b0
-	cmpi.b	#6,d2
-	beq.w	_LAB_1298c
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#1,d0
-	ext.l	d0
-	movea.l	d0,a0
-	adda.l	a0,a0
-	adda.l	a3,a0
-	addq.w	#1,(a0)
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_DAT_71dd2(a4),a0
-	move.w	0(a3,d0.l),d0
-	sub.w	0(a0,d1.l),d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d1
-	move.w	d0,0(a3,d1.l)
-	bra.w	_LAB_129b0
-_LAB_1298c:
-	movea.l	_DAT_757a4(a4),a2
-_LAB_12990:
-	move.l	a2,d0
-	beq.w	_LAB_1299e
-	lea	82(a2),a0
-	addq.w	#1,(a0)
-	movea.l	(a2),a2
-	bra.w	_LAB_12990
-_LAB_1299e:
-	move.w	12(a3),d0
-	sub.w	_DAT_71dde(a4),d0
-	move.w	d0,12(a3)
-	move.b	#1,_DAT_75b81(a4)
-_LAB_129b0:
-	addq.b	#1,d2
-_LAB_129b2:
-	cmpi.b	#6,d2
-	ble.w	_LAB_1292e
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _FUN_12920 [$12920-$129c0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_129c0   [$129c0]
-; called from: _FUN_12a96, _FUN_12cda
-;----------------------------------------------------------------------
-_FUN_129c0:
-	pea	_DAT_757b2(a4)
-	jsr	_FUN_12920(pc)
-	tst.w	_DAT_757bc(a4)
-	addq.w	#4,sp
-	bls.w	_LAB_129f4
-	move.w	_DAT_71dda(a4),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	mulu.w	_DAT_757bc(a4),d0
-	add.w	d0,_DAT_757ba(a4)
-	clr.w	_DAT_757bc(a4)
-	cmpi.w	#$63,_DAT_757ba(a4)
-	bls.w	_LAB_129f4
-	move.w	#$63,_DAT_757ba(a4)
-_LAB_129f4:
-	rts
+; _FUN_129c0 [$129c0-$129f6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_129f6   [$129f6]
@@ -330,7 +206,7 @@ _LAB_12a34:
 	adda.l	a1,a0
 	addq.w	#1,(a0)
 	pea	-14(a5)
-	jsr	_FUN_12920(pc)
+	jsr	_FUN_12920
 	addq.w	#4,sp
 	addq.b	#1,d3
 _LAB_12a52:
@@ -374,11 +250,11 @@ _FUN_12a96:
 	move.b	23(sp),d4
 	tst.w	_DAT_757ba(a4)
 	bne.w	_LAB_12ac0
-	tst.w	_DAT_757b8(a4)
+	tst.w	_RestHours(a4)
 	bne.w	_LAB_12ac0
-	tst.w	_DAT_757b6(a4)
+	tst.w	_RestTensOfMinutes(a4)
 	bne.w	_LAB_12ac0
-	tst.w	_DAT_757b4(a4)
+	tst.w	_RestMinutes(a4)
 	bne.w	_LAB_12ac0
 _LAB_12aba:
 	movem.l	(sp)+,d2-d5
@@ -390,7 +266,7 @@ _LAB_12ac0:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d1
-	lea	_DAT_757b2(a4),a0
+	lea	_RestTimeField(a4),a0
 	cmp.w	0(a0,d1.l),d0
 	bls.w	_LAB_12b62
 	move.b	d4,d2
@@ -400,7 +276,7 @@ _LAB_12adc:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_757b2(a4),a0
+	lea	_RestTimeField(a4),a0
 	tst.w	0(a0,d0.l)
 	bne.w	_LAB_12af8
 	cmpi.b	#5,d2
@@ -411,7 +287,7 @@ _LAB_12af8:
 	cmpi.b	#5,d2
 	bne.w	_LAB_12b10
 	move.w	#$e,-(sp)
-	pea	_DAT_757b2(a4)
+	pea	_RestTimeField(a4)
 	jsr	_ALV_706cc(a4)
 	moveq	#0,d5
 	addq.w	#6,sp
@@ -425,7 +301,7 @@ _LAB_12b14:
 	ext.l	d0
 	movea.l	d0,a0
 	adda.l	a0,a0
-	lea	_DAT_757b2(a4),a1
+	lea	_RestTimeField(a4),a1
 	adda.l	a1,a0
 	addi.w	#$ffff,(a0)
 	move.b	d3,d0
@@ -434,7 +310,7 @@ _LAB_12b14:
 	ext.l	d0
 	movea.l	d0,a0
 	adda.l	a0,a0
-	lea	_DAT_757b2(a4),a1
+	lea	_RestTimeField(a4),a1
 	adda.l	a1,a0
 	move.b	d3,d0
 	ext.w	d0
@@ -461,12 +337,12 @@ _LAB_12b62:
 	ext.l	d0
 	movea.l	d0,a0
 	adda.l	a0,a0
-	lea	_DAT_757b2(a4),a1
+	lea	_RestTimeField(a4),a1
 	adda.l	a1,a0
 	moveq	#0,d0
 	move.b	d5,d0
 	sub.w	d0,(a0)
-	jsr	_FUN_129c0(pc)
+	jsr	_FUN_129c0
 	bra.w	_LAB_12aba
 
 ;----------------------------------------------------------------------
@@ -550,7 +426,7 @@ _LAB_12c24:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_757b2(a4),a0
+	lea	_RestTimeField(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_FUN_12b80(pc)
 	pea	-55(a5)
@@ -583,12 +459,12 @@ _LAB_12c84:
 	cmpi.b	#3,d2
 	bge.w	_LAB_12c24
 	pea	-55(a5)
-	move.w	_DAT_757b6(a4),d0
+	move.w	_RestTensOfMinutes(a4),d0
 	swap	d0
 	clr.w	d0
 	swap	d0
 	mulu.w	#$a,d0
-	add.w	_DAT_757b4(a4),d0
+	add.w	_RestMinutes(a4),d0
 	move.w	d0,-(sp)
 	jsr	_FUN_12b80(pc)
 	pea	-55(a5)

@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_24876
-	xdef	_FUN_248b2
 	xdef	_FUN_248f4
 	xref	_FUN_24020
+	xref	_FUN_24876
+	xref	_FUN_248b2
 	xref	_ALV_700fc
 	xref	_ALV_70102
 	xref	_ALV_70120
@@ -15,68 +15,12 @@
 	xref	_ALV_70162
 	xref	_ALV_70228
 	xref	_ALV_70246
-	xref	_DAT_76952
-	xref	_DAT_77902
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_24876   [$24876]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_24876:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	tst.b	17(sp)
-	bne.w	_LAB_248ac
-	subq.b	#4,_DAT_76952(a4)
-	lea	391(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#4,d0
-	move.b	d0,(a0)
-	lea	392(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#4,d0
-	move.b	d0,(a0)
-	moveq	#0,d0
-	move.b	_DAT_77902(a4),d0
-	subq.w	#4,d0
-	move.b	d0,_DAT_77902(a4)
-_LAB_248ac:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_24876 [$24876-$248b2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_248b2   [$248b2]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_248b2:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	16(sp),a2
-	movea.l	20(sp),a3
-	move.b	25(sp),d2
-	tst.b	d2
-	bne.w	_LAB_248ee
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	move.w	#$2b,-(sp)
-	jsr	_ALV_70102(a4)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	move.w	#$2c,-(sp)
-	jsr	_ALV_70102(a4)
-	lea	24(sp),sp
-_LAB_248ee:
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _FUN_248b2 [$248b2-$248f4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_248f4   [$248f4]

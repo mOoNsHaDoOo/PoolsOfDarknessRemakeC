@@ -12,7 +12,7 @@
 	xref	_ALV_703a2
 	xref	_ALV_705d0
 	xref	_ALV_70be8
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 
 	section	text,code
 
@@ -49,7 +49,7 @@ _LAB_312ea:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.b	#$a,113(a0,d0.l)
 	addq.w	#8,sp
 	bcc.w	_LAB_31326
@@ -59,7 +59,7 @@ _LAB_31326:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d1
 	move.b	113(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -81,13 +81,13 @@ _LAB_31326:
 	tst.b	d2
 	lea	12(sp),sp
 	bne.w	_LAB_31408
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.b	#$12,113(a0)
 	bne.w	_LAB_31408
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.b	124(a0)
 	bls.w	_LAB_31408
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	124(a0),d0
 	move.w	d0,-(sp)
@@ -96,7 +96,7 @@ _LAB_31326:
 	move.l	d0,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_70be8(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.b	#$a,124(a0)
 	addq.w	#8,sp
 	bcc.w	_LAB_313c6
@@ -109,7 +109,7 @@ _LAB_31326:
 	jsr	_ALV_70be8(a4)
 	addq.w	#8,sp
 _LAB_313c6:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	cmpi.b	#$64,124(a0)
 	bne.w	_LAB_313e0
 	pea	_LAB_31492(pc)
@@ -135,19 +135,19 @@ _LAB_31408:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	d2,d1
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d1
-	movea.l	_DAT_757a8(a4),a1
+	movea.l	_CurrentPlayer(a4),a1
 	move.b	113(a0,d0.l),d0
 	cmp.b	112(a1,d1.l),d0
 	bne.w	_LAB_31440
 	tst.b	d2
 	bne.w	_LAB_31464
-	movea.l	_DAT_757a8(a4),a0
-	movea.l	_DAT_757a8(a4),a1
+	movea.l	_CurrentPlayer(a4),a0
+	movea.l	_CurrentPlayer(a4),a1
 	move.b	125(a0),d0
 	cmp.b	124(a1),d0
 	beq.w	_LAB_31464

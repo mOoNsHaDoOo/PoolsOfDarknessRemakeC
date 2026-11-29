@@ -4,13 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_56aee
 	xdef	_FUN_56afe
-	xdef	_FUN_56b2e
 	xdef	_FUN_56b36
 	xdef	_FUN_56bd4
-	xdef	_FUN_56c70
-	xdef	_FUN_56ca6
 	xdef	_FUN_56cba
 	xdef	_FUN_56d46
 	xref	_FUN_55bee
@@ -18,8 +14,10 @@
 	xref	_FUN_55ee0
 	xref	_FUN_55fe2
 	xref	_FUN_56a0e
-	xref	_FUN_5ad56
-	xref	_FUN_5ad8c
+	xref	_FUN_56aee
+	xref	_FUN_56b2e
+	xref	_FUN_56c70
+	xref	_FUN_56ca6
 	xref	_FUN_5ada4
 	xref	_FUN_5ae12
 	xref	_FUN_5ae66
@@ -35,19 +33,11 @@
 	xref	_DAT_755f8
 	xref	_DAT_75700
 	xref	_DAT_75702
-	xref	_DAT_77f82
+	xref	_DOSBase
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_56aee (unreferenced)   [$56aee]
-;----------------------------------------------------------------------
-_FUN_56aee:
-	move.l	_DAT_75702(a4),-(sp)
-	jsr	_FUN_5ad56
-	jsr	_ALV_709a2(a4)
-	addq.w	#4,sp
-	rts
+; _FUN_56aee [$56aee-$56afe] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_56afe (unreferenced)   [$56afe]
@@ -70,13 +60,7 @@ _LAB_56b26:
 _LAB_56b2c:
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_56b2e (unreferenced)   [$56b2e]
-;----------------------------------------------------------------------
-_FUN_56b2e:
-	move.w	_DAT_75700(a4),d0
-	ext.w	d0
-	rts
+; _FUN_56b2e [$56b2e-$56b36] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_56b36   [$56b36]
@@ -98,7 +82,7 @@ _LAB_56b42:
 _LAB_56b52:
 	tst.b	(a3)
 	bne.w	_LAB_56b42
-	movea.l	_DAT_77f82(a4),a0
+	movea.l	_DOSBase(a4),a0
 	move.l	34(a0),d3
 	movea.l	d3,a0
 	move.l	24(a0),d0
@@ -217,48 +201,9 @@ _LAB_56c6c:
 	moveq	#-1,d0
 	bra.w	_LAB_56c08
 
-;----------------------------------------------------------------------
-; _FUN_56c70   [$56c70]
-; called from: _FUN_4fcec
-;----------------------------------------------------------------------
-_FUN_56c70:
-	tst.l	_DAT_73e52(a4)
-	bne.w	_LAB_56c7a
-	moveq	#0,d0
-_LAB_56c78:
-	rts
-_LAB_56c7a:
-	move.l	_DAT_755f4(a4),-(sp)
-	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_FUN_5ad8c
-	tst.l	d0
-	addq.w	#8,sp
-	beq.w	_LAB_56c94
-	move.l	_DAT_755f4(a4),d0
-	addq.l	#8,d0
-	bra.w	_LAB_56c78
-_LAB_56c94:
-	move.l	_DAT_73e52(a4),-(sp)
-	jsr	_ALV_70c06(a4)
-	clr.l	_DAT_73e52(a4)
-	moveq	#0,d0
-	addq.w	#4,sp
-	bra.w	_LAB_56c78
+; _FUN_56c70 [$56c70-$56ca6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_56ca6   [$56ca6]
-; called from: _FUN_4fcec
-;----------------------------------------------------------------------
-_FUN_56ca6:
-	movea.l	_DAT_755f4(a4),a0
-	tst.l	120(a0)
-	blt.w	_LAB_56cb6
-	move.w	#$ff,d0
-_LAB_56cb4:
-	rts
-_LAB_56cb6:
-	moveq	#0,d0
-	bra.w	_LAB_56cb4
+; _FUN_56ca6 [$56ca6-$56cba] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_56cba   [$56cba]
@@ -266,7 +211,7 @@ _LAB_56cb6:
 ;----------------------------------------------------------------------
 _FUN_56cba:
 	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	_DAT_77f82(a4),a0
+	movea.l	_DOSBase(a4),a0
 	move.l	34(a0),d4
 	movea.l	d4,a0
 	move.l	24(a0),d0

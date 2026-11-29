@@ -4,58 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3eece
-	xref	_ALV_70588
-	xref	_ALV_705d0
-	xref	_ALV_70be8
+	xdef	_LAB_3ef44
+	xdef	_LAB_3ef45
+	xref	_FUN_3eece
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3eece   [$3eece]
-; called from: _FUN_3ef4a
-;----------------------------------------------------------------------
-_FUN_3eece:
-	link.w	a5,#$ffd6
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	12(a5),a2
-	move.l	a2,-(sp)
-	jsr	_ALV_70588(a4)
-	move.b	d0,d3
-	pea	_LAB_3ef44(pc)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)
-	move.b	d3,d2
-	lea	12(sp),sp
-	bra.w	_LAB_3ef28
-_LAB_3eef6:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.b	-1(a2,d0.w),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	d3,d1
-	sub.w	d1,d0
-	move.w	d0,-(sp)
-	pea	-41(a5)
-	pea	_LAB_3ef45(pc)
-	jsr	_ALV_705d0(a4)
-	lea	10(sp),sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)
-	addq.w	#8,sp
-	addi.b	#$ff,d2
-_LAB_3ef28:
-	cmpi.b	#1,d2
-	bcc.w	_LAB_3eef6
-	pea	-41(a5)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70be8(a4)
-	addq.w	#8,sp
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _FUN_3eece [$3eece-$3ef44] is implemented in C (src/)
 _LAB_3ef44:
 	dc.b	$00
 _LAB_3ef45:

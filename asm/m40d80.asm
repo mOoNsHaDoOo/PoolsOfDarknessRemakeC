@@ -9,8 +9,8 @@
 	xref	_ALV_7024c
 	xref	_ALV_705d0
 	xref	_DAT_71fd4
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_PartyList
+	xref	_CurrentPlayer
 	xref	_DAT_757ee
 	xref	_DAT_758e2
 	xref	_DAT_76c52
@@ -25,10 +25,10 @@
 _FUN_40d80:
 	link.w	a5,#$fffc
 	movem.l	a2,-(sp)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	401(a0),_DAT_77b7a(a4)
 	clr.b	_DAT_76c52(a4)
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_40d9a:
 	move.l	a2,d0
 	beq.w	_LAB_40df0

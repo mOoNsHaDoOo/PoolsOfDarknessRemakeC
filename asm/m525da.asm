@@ -4,192 +4,26 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_525da
-	xdef	_FUN_52658
-	xdef	_FUN_526c6
-	xdef	_FUN_5271e
 	xdef	_FUN_5277e
 	xref	_FUN_515ea
-	xref	_FUN_52bf8
-	xref	_FUN_52c4e
+	xref	_FUN_525da
+	xref	_FUN_52658
+	xref	_FUN_526c6
+	xref	_FUN_5271e
 	xref	_ALV_7088e
-	xref	_ALV_7092a
-	xref	_ALV_70930
 	xref	_ALV_70948
 	xref	_ALV_7095a
 	xref	_ALV_70a20
-	xref	_ALV_70a26
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_525da   [$525da]
-; called from: _FUN_52c4e
-;----------------------------------------------------------------------
-_FUN_525da:
-	movem.l	d2-d5/a2-a3,-(sp)
-	move.w	28(sp),d5
-	movea.l	30(sp),a3
-	move.w	34(sp),d4
-	moveq	#0,d3
-_LAB_525ec:
-	move.w	#$100,d2
-	lea	256(a3),a2
-	bra.w	_LAB_52616
-_LAB_525f6:
-	tst.b	(a2)
-	bge.w	_LAB_5260a
-	cmp.w	d5,d2
-	beq.w	_LAB_5260a
-	clr.b	(a2)
-	addq.w	#1,d3
-	cmp.w	d4,d2
-	bge.w	_LAB_52608
-	move.w	d2,d4
-_LAB_52608:
-	bra.w	_LAB_52612
-_LAB_5260a:
-	tst.b	(a2)
-	ble.w	_LAB_52612
-	move.b	#$ff,(a2)
-_LAB_52612:
-	addq.w	#1,d2
-	addq.l	#1,a2
-_LAB_52616:
-	cmpi.w	#$400,d2
-	blt.w	_LAB_525f6
-	move.w	#$100,d2
-	lea	256(a3),a2
-	bra.w	_LAB_52644
-_LAB_52626:
-	tst.b	(a2)
-	beq.w	_LAB_52640
-	move.w	d2,d0
-	ext.l	d0
-	add.l	d0,d0
-	movea.l	a3,a0
-	adda.w	#$802,a0
-	move.w	0(a0,d0.l),d0
-	move.b	#1,0(a3,d0.w)
-_LAB_52640:
-	addq.w	#1,d2
-	addq.l	#1,a2
-_LAB_52644:
-	cmpi.w	#$400,d2
-	blt.w	_LAB_52626
-	cmpi.w	#$55,d3
-	blt.w	_LAB_525ec
-	move.w	d4,d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _FUN_525da [$525da-$52658] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_52658   [$52658]
-; called from: _FUN_52290
-;----------------------------------------------------------------------
-_FUN_52658:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.w	#$ffff,-(sp)
-	move.w	#$100,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a26(a4)
-	clr.w	-(sp)
-	move.w	#$300,-(sp)
-	lea	256(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)
-	clr.w	-(sp)
-	move.w	#2,-(sp)
-	lea	1024(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)
-	moveq	#0,d2
-	lea	24(sp),sp
-_LAB_52694:
-	movea.l	a2,a0
-	adda.w	#$402,a0
-	move.b	d2,0(a0,d2.w)
-	addq.w	#1,d2
-	cmpi.w	#$100,d2
-	blt.w	_LAB_52694
-	move.w	#$ffff,-(sp)
-	move.w	#$200,-(sp)
-	lea	2050(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)
-	move.w	#$100,4098(a2)
-	addq.w	#8,sp
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_52658 [$52658-$526c6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_526c6   [$526c6]
-; called from: _FUN_52290
-;----------------------------------------------------------------------
-_FUN_526c6:
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	24(sp),a2
-	movea.l	34(sp),a3
-	movea.w	32(sp),a0
-	move.l	a0,d4
-	add.l	28(sp),d4
-	moveq	#0,d0
-	move.b	(a2)+,d0
-	move.w	d0,d2
-	asl.w	#8,d2
-	moveq	#0,d0
-	move.b	(a2)+,d0
-	or.w	d0,d2
-	move.w	d2,d3
-	lsr.w	#6,d3
-	move.l	a3,-(sp)
-	move.w	d3,-(sp)
-	pea	34(sp)
-	jsr	_FUN_52bf8
-	pea	38(sp)
-	move.l	a3,-(sp)
-	move.l	d4,-(sp)
-	move.w	4098(a3),-(sp)
-	move.l	a2,-(sp)
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_FUN_52c4e
-	movea.l	d0,a2
-	move.l	a2,d0
-	lea	32(sp),sp
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _FUN_526c6 [$526c6-$5271e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5271e   [$5271e]
-; called from: $70980, _FUN_2c020, _FUN_2c384
-;----------------------------------------------------------------------
-_FUN_5271e:
-	link.w	a5,#$ffec
-	move.w	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7092a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_5277a
-	move.l	#$474c4942,-16(a5)
-	move.l	#$14,-20(a5)
-	move.l	#$14,-12(a5)
-	clr.w	-8(a5)
-	clr.b	-6(a5)
-	clr.b	-5(a5)
-	move.l	14(a5),-4(a5)
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	jsr	_ALV_70930(a4)
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	jsr	_ALV_70930(a4)
-	lea	12(sp),sp
-_LAB_5277a:
-	unlk	a5
-	rts
+; _FUN_5271e [$5271e-$5277e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5277e   [$5277e]

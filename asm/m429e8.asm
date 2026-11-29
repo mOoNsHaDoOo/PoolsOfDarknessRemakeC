@@ -14,7 +14,7 @@
 	xref	_DAT_732aa
 	xref	_DAT_7348a
 	xref	_DAT_734fe
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 
 	section	text,code
 
@@ -26,7 +26,7 @@ _FUN_429e8:
 	movem.l	d2-d3,-(sp)
 	moveq	#0,d2
 _LAB_429ee:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.b	389(a0)
 	beq.w	_LAB_42a0c
 	move.w	#2,-(sp)
@@ -61,7 +61,7 @@ _LAB_42a32:
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$32,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70162(a4)
 	pea	_LAB_42b09(pc)
 	clr.w	-(sp)
@@ -73,7 +73,7 @@ _LAB_42a32:
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$70,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70162(a4)
 	moveq	#1,d2
 	lea	40(sp),sp
@@ -89,7 +89,7 @@ _LAB_42a82:
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$36,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70162(a4)
 	pea	_LAB_42b17(pc)
 	clr.w	-(sp)
@@ -101,7 +101,7 @@ _LAB_42a82:
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$70,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70162(a4)
 	moveq	#1,d2
 	lea	40(sp),sp

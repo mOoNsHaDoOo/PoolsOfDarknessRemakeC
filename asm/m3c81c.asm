@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3c81c
-	xdef	_FUN_3c81e
-	xdef	_FUN_3c8c0
 	xdef	_FUN_3c992
 	xdef	_FUN_3ca36
-	xdef	_FUN_3cf34
 	xref	_FUN_39734
 	xref	_FUN_39834
+	xref	_FUN_3c81c
+	xref	_FUN_3c81e
+	xref	_FUN_3c8c0
+	xref	_FUN_3cf34
 	xref	_FUN_3d030
 	xref	_ALV_70012
 	xref	_ALV_70024
@@ -26,12 +26,7 @@
 	xref	_ALV_704c2
 	xref	_ALV_70564
 	xref	_ALV_705ca
-	xref	_ALV_705ee
-	xref	_ALV_70600
-	xref	_ALV_70636
-	xref	_ALV_70786
 	xref	_ALV_7078c
-	xref	_ALV_70792
 	xref	_ALV_70798
 	xref	_ALV_70a26
 	xref	_ALV_70a92
@@ -40,21 +35,18 @@
 	xref	_DAT_733ea
 	xref	_DAT_7347a
 	xref	_DAT_7353e
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_DAT_757c8
 	xref	_DAT_75b12
-	xref	_DAT_75e29
 	xref	_DAT_75f20
 	xref	_DAT_75f21
 	xref	_DAT_75f22
 	xref	_DAT_75f23
-	xref	_DAT_75f24
 	xref	_DAT_7695a
 	xref	_DAT_76e52
-	xref	_DAT_76ea2
 	xref	_DAT_76ea4
 	xref	_DAT_772c8
 	xref	_DAT_77432
@@ -63,144 +55,11 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3c81c (unreferenced)   [$3c81c]
-;----------------------------------------------------------------------
-_FUN_3c81c:
-	rts
+; _FUN_3c81c [$3c81c-$3c81e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3c81e   [$3c81e]
-; called from: _FUN_3ca36
-;----------------------------------------------------------------------
-_FUN_3c81e:
-	movem.l	d2-d4,-(sp)
-	move.b	_DAT_75f20(a4),d0
-	ext.w	d0
-	move.w	d0,d2
-	move.b	_DAT_75f21(a4),d0
-	ext.w	d0
-	move.w	d0,d3
-	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
-	move.w	d0,d4
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	33(a0)
-	move.w	d4,-(sp)
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70786(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_3c8ba
-	lea	_DAT_71c2c(a4),a0
-	move.b	0(a0,d4.w),d0
-	ext.w	d0
-	add.w	d0,d2
-	lea	_DAT_71c35(a4),a0
-	move.b	0(a0,d4.w),d0
-	ext.w	d0
-	add.w	d0,d3
-	cmpi.w	#$f,d2
-	ble.w	_LAB_3c880
-	move.b	#$f,_DAT_75f20(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	#1,33(a0)
-_LAB_3c880:
-	tst.w	d2
-	bge.w	_LAB_3c892
-	clr.b	_DAT_75f20(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	#1,33(a0)
-_LAB_3c892:
-	cmpi.w	#$f,d3
-	ble.w	_LAB_3c8a8
-	move.b	#$f,_DAT_75f21(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	#1,33(a0)
-_LAB_3c8a8:
-	tst.w	d3
-	bge.w	_LAB_3c8ba
-	clr.b	_DAT_75f21(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	#1,33(a0)
-_LAB_3c8ba:
-	movem.l	(sp)+,d2-d4
-	rts
+; _FUN_3c81e [$3c81e-$3c8c0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3c8c0   [$3c8c0]
-; called from: _FUN_3cf34
-;----------------------------------------------------------------------
-_FUN_3c8c0:
-	move.w	#$b,-(sp)
-	jsr	_ALV_70636(a4)
-	move.w	#$32,-(sp)
-	jsr	_ALV_705ee(a4)
-	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
-	lea	_DAT_71c2c(a4),a0
-	move.b	0(a0,d0.w),d0
-	add.b	d0,_DAT_75f20(a4)
-	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
-	lea	_DAT_71c35(a4),a0
-	move.b	0(a0,d0.w),d0
-	add.b	d0,_DAT_75f21(a4)
-	tst.b	_DAT_75f20(a4)
-	addq.w	#4,sp
-	bge.w	_LAB_3c902
-	move.b	#$f,_DAT_75f20(a4)
-_LAB_3c902:
-	cmpi.b	#$f,_DAT_75f20(a4)
-	ble.w	_LAB_3c90e
-	clr.b	_DAT_75f20(a4)
-_LAB_3c90e:
-	tst.b	_DAT_75f21(a4)
-	bge.w	_LAB_3c91a
-	move.b	#$f,_DAT_75f21(a4)
-_LAB_3c91a:
-	cmpi.b	#$f,_DAT_75f21(a4)
-	ble.w	_LAB_3c926
-	clr.b	_DAT_75f21(a4)
-_LAB_3c926:
-	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
-	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7078c(a4)
-	move.b	d0,_DAT_75f23(a4)
-	move.b	_DAT_75f21(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70792(a4)
-	move.b	d0,_DAT_75f24(a4)
-	movea.l	_DAT_757ac(a4),a0
-	moveq	#0,d0
-	move.b	25(a0),d0
-	andi.w	#1,d0
-	lea	10(sp),sp
-	ble.w	_LAB_3c982
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70024(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_3c990
-_LAB_3c982:
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70024(a4)
-	addq.w	#4,sp
-_LAB_3c990:
-	rts
+; _FUN_3c8c0 [$3c8c0-$3c992] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3c992   [$3c992]
@@ -357,7 +216,7 @@ _LAB_3cb18:
 _LAB_3cb28:
 	bra.w	_LAB_3cbe4
 _LAB_3cb2c:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.b	94(a0)
 	bne.w	_LAB_3cb3a
 	jsr	_ALV_70012(a4)
@@ -395,14 +254,14 @@ _LAB_3cb6c:
 	bra.w	_LAB_3cbe4
 _LAB_3cb9c:
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	jsr	_ALV_7028e(a4)
 	lea	14(sp),sp
@@ -430,7 +289,7 @@ _LAB_3cbe8:
 	move.b	d2,d0
 	bra.w	_LAB_3cd3c
 _LAB_3cbf0:
-	jsr	_FUN_3c81e(pc)
+	jsr	_FUN_3c81e
 	moveq	#1,d3
 	jsr	_ALV_7028e(a4)
 	move.b	#$ff,d2
@@ -542,7 +401,7 @@ _LAB_3cd26:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	addq.w	#6,sp
 	bra.w	_LAB_3cd5e
@@ -734,64 +593,7 @@ _LAB_3cf22:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3cf34   [$3cf34]
-; called from: $70560, _FUN_301e4
-;----------------------------------------------------------------------
-_FUN_3cf34:
-	clr.b	_DAT_75e29(a4)
-	move.b	_DAT_75b12(a4),d0
-	ext.w	d0
-	bra.w	_LAB_3cfb0
-_LAB_3cf40:
-	movea.l	_DAT_757ac(a4),a0
-	cmpi.b	#$ff,3(a0)
-	bcc.w	_LAB_3cf86
-	move.b	#1,_DAT_76ea2(a4)
-	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
-	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70786(a4)
-	cmpi.b	#1,d0
-	addq.w	#6,sp
-	bne.w	_LAB_3cf80
-	move.b	#1,_DAT_75e29(a4)
-	jsr	_FUN_3c8c0(pc)
-_LAB_3cf80:
-	jsr	_ALV_7028e(a4)
-	bra.w	_LAB_3cf8e
-_LAB_3cf86:
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	3(a0)
-_LAB_3cf8e:
-	bra.w	_LAB_3cfba
-_LAB_3cf90:
-	movea.l	_DAT_757ac(a4),a0
-	cmpi.b	#$ff,3(a0)
-	bcc.w	_LAB_3cfa4
-	jsr	_FUN_3c992(pc)
-	jsr	_ALV_7028e(a4)
-_LAB_3cfa4:
-	bra.w	_LAB_3cfba
-_LAB_3cfa6:
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	3(a0)
-	bra.w	_LAB_3cfba
-_LAB_3cfb0:
-	subq.w	#3,d0
-	beq.w	_LAB_3cf90
-	subq.w	#1,d0
-	beq.w	_LAB_3cf40
-	bra.w	_LAB_3cfa6
-_LAB_3cfba:
-	jsr	_ALV_70600(a4)
-	rts
+; _FUN_3cf34 [$3cf34-$3cfc0] is implemented in C (src/)
 	dc.b	'NuNu'
 
 	end

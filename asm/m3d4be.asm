@@ -4,13 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3d4be
-	xdef	_FUN_3d4ca
-	xdef	_FUN_3d4e0
-	xdef	_FUN_3d4ec
-	xdef	_FUN_3d4f8
-	xdef	_FUN_3d508
-	xdef	_FUN_3d516
 	xdef	_FUN_3d524
 	xdef	_FUN_3d56a
 	xdef	_FUN_3d578
@@ -19,17 +12,21 @@
 	xdef	_FUN_3d6fc
 	xdef	_FUN_3d766
 	xdef	_FUN_3d7d0
-	xdef	_FUN_3d83a
 	xdef	_FUN_3d8a4
 	xref	_FUN_3d10a
+	xref	_FUN_3d4be
+	xref	_FUN_3d4ca
+	xref	_FUN_3d4e0
+	xref	_FUN_3d4ec
+	xref	_FUN_3d4f8
+	xref	_FUN_3d508
+	xref	_FUN_3d516
+	xref	_FUN_3d83a
 	xref	_FUN_3da24
 	xref	_ALV_70192
 	xref	_ALV_702e8
 	xref	_ALV_702ee
 	xref	_ALV_702fa
-	xref	_ALV_70318
-	xref	_ALV_7031e
-	xref	_ALV_7032a
 	xref	_ALV_70330
 	xref	_ALV_7036c
 	xref	_ALV_704c2
@@ -39,10 +36,8 @@
 	xref	_ALV_7087c
 	xref	_ALV_708d6
 	xref	_ALV_709fc
-	xref	_ALV_70a20
 	xref	_ALV_70aa4
 	xref	_ALV_70ac2
-	xref	_ALV_70ba0
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
 	xref	_ALV_70be8
@@ -52,7 +47,6 @@
 	xref	_DAT_74f9e
 	xref	_DAT_75b16
 	xref	_DAT_75b40
-	xref	_DAT_77436
 	xref	_DAT_77a73
 	xref	_DAT_77ab6
 	xref	_DAT_77ab7
@@ -61,77 +55,19 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3d4be   [$3d4be]
-; called from: $705a2, _FUN_142c4, _FUN_15ad0, _FUN_169ca, _FUN_183e0, _FUN_18afe, _FUN_28a28, _FUN_2b99a
-;----------------------------------------------------------------------
-_FUN_3d4be:
-	move.w	4(sp),d0
-	andi.w	#1,d0
-	ext.w	d0
-	rts
+; _FUN_3d4be [$3d4be-$3d4ca] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d4ca   [$3d4ca]
-; called from: $705a8, _FUN_1930c, _FUN_1c62c, _FUN_20054, _FUN_20e64, _FUN_21fee, _FUN_29b3c, _FUN_2a8a8 ...
-;----------------------------------------------------------------------
-_FUN_3d4ca:
-	move.w	12(sp),-(sp)
-	move.l	10(sp),-(sp)
-	move.l	10(sp),-(sp)
-	jsr	_ALV_70a20(a4)
-	lea	10(sp),sp
-	rts
+; _FUN_3d4ca [$3d4ca-$3d4e0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d4e0   [$3d4e0]
-; called from: $705ae, _FUN_1dc30, _FUN_22f4e, _FUN_2b6c6, _FUN_2ba3c, _FUN_2df98, _FUN_3c114, _FUN_3ef4a
-;----------------------------------------------------------------------
-_FUN_3d4e0:
-	move.w	4(sp),-(sp)
-	jsr	_ALV_7087c(a4)
-	addq.w	#2,sp
-	rts
+; _FUN_3d4e0 [$3d4e0-$3d4ec] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d4ec   [$3d4ec]
-; called from: $705b4, _FUN_132b2, _FUN_173c0, _FUN_3abbe
-;----------------------------------------------------------------------
-_FUN_3d4ec:
-	jsr	_ALV_70330(a4)
-	jsr	_ALV_70ba0(a4)
-	ext.w	d0
-	rts
+; _FUN_3d4ec [$3d4ec-$3d4f8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d4f8   [$3d4f8]
-; called from: $705ba, _FUN_12792
-;----------------------------------------------------------------------
-_FUN_3d4f8:
-	move.w	4(sp),d0
-	asr.w	#8,d0
-	andi.w	#$ff,d0
-	andi.w	#$ff,d0
-	rts
+; _FUN_3d4f8 [$3d4f8-$3d508] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d508   [$3d508]
-; called from: $705c0, _FUN_12792
-;----------------------------------------------------------------------
-_FUN_3d508:
-	move.w	4(sp),d0
-	andi.w	#$ff,d0
-	andi.w	#$ff,d0
-	rts
+; _FUN_3d508 [$3d508-$3d516] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3d516   [$3d516]
-; called from: $705c6, _FUN_273d8
-;----------------------------------------------------------------------
-_FUN_3d516:
-	move.w	4(sp),_DAT_74f98(a4)
-	move.l	6(sp),_DAT_74f9a(a4)
-	rts
+; _FUN_3d516 [$3d516-$3d524] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3d524   [$3d524]
@@ -541,48 +477,7 @@ _LAB_3d82a:
 _LAB_3d838:
 	bra.w	_LAB_3d7dc
 
-;----------------------------------------------------------------------
-; _FUN_3d83a   [$3d83a]
-; called from: $705f6, _FUN_20608, _FUN_2ac02, _FUN_2e46a, _FUN_2f718, _FUN_38cec
-;----------------------------------------------------------------------
-_FUN_3d83a:
-	movem.l	d2-d4,-(sp)
-	move.w	16(sp),d2
-	move.w	18(sp),d3
-	move.b	23(sp),d4
-	tst.l	_DAT_77436(a4)
-	beq.w	_LAB_3d89e
-	tst.b	21(sp)
-	beq.w	_LAB_3d890
-	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)
-	tst.b	d4
-	addq.w	#2,sp
-	bls.w	_LAB_3d878
-	move.l	_DAT_77436(a4),-(sp)
-	move.w	#1,-(sp)
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70318(a4)
-	lea	10(sp),sp
-_LAB_3d878:
-	move.l	_DAT_77436(a4),-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70318(a4)
-	lea	10(sp),sp
-_LAB_3d890:
-	move.l	_DAT_77436(a4),-(sp)
-	jsr	_ALV_7032a(a4)
-	jsr	_ALV_70330(a4)
-	addq.w	#4,sp
-_LAB_3d89e:
-	movem.l	(sp)+,d2-d4
-	rts
+; _FUN_3d83a [$3d83a-$3d8a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3d8a4   [$3d8a4]

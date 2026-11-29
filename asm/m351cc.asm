@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_LAB_351cc
-	xdef	_LAB_351e2
 
 	section	text,code
 _LAB_351cc:

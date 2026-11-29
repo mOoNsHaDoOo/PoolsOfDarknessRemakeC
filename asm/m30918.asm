@@ -4,84 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_30918
-	xref	_FUN_307cc
-	xref	_FUN_3084e
-	xref	_FUN_308c6
-	xref	_ALV_70192
-	xref	_ALV_702e8
-	xref	_ALV_7032a
-	xref	_ALV_70636
-	xref	_ALV_70882
-	xref	_ALV_709ae
-	xref	_ALV_70a86
-	xref	_ALV_70b82
-	xref	_ALV_70b88
+	xref	_FUN_30918
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_30918   [$30918]
-; called from: $703bc, _FUN_273d8
-;----------------------------------------------------------------------
-_FUN_30918:
-	movem.l	d2-d3,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70192(a4)
-	clr.w	-(sp)
-	jsr	_ALV_709ae(a4)
-	clr.l	-(sp)
-	jsr	_ALV_7032a(a4)
-	move.w	#$e,-(sp)
-	jsr	_ALV_70636(a4)
-	move.w	#$31,-(sp)
-	jsr	_ALV_702e8(a4)
-	jsr	_ALV_70b82(a4)
-	moveq	#0,d2
-	lea	12(sp),sp
-_LAB_3094a:
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.w	d2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70a86(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	tst.w	d2
-	beq.w	_LAB_3096c
-	lea	_LAB_309b8(pc),a0
-	move.l	a0,d0
-	bra.w	_LAB_30972
-_LAB_3096c:
-	lea	_LAB_309be(pc),a0
-	move.l	a0,d0
-_LAB_30972:
-	move.l	d0,-(sp)
-	jsr	_FUN_3084e
-	move.w	#$a,-(sp)
-	jsr	_FUN_307cc
-	move.b	d0,d3
-	cmpi.b	#$1b,d0
-	lea	12(sp),sp
-	bne.w	_LAB_30996
-	jsr	_ALV_70b88(a4)
-_LAB_30990:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_30996:
-	cmpi.b	#$20,d3
-	beq.w	_LAB_309a2
-	jsr	_FUN_308c6
-	bra.w	_LAB_30990
-_LAB_309a2:
-	clr.w	-(sp)
-	jsr	_ALV_70882(a4)
-	addq.w	#2,sp
-	addq.w	#1,d2
-	cmpi.w	#9,d2
-	ble.w	_LAB_3094a
-	jsr	_FUN_308c6
-	bra.w	_LAB_30990
+; _FUN_30918 [$30918-$309b8] is implemented in C (src/)
 _LAB_309b8:
 	dc.b	'intro',0
 _LAB_309be:

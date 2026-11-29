@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_10eb0
 	xdef	_FUN_10ef6
+	xref	_FUN_10eb0
 	xref	_FUN_1120a
 	xref	_ALV_70288
 	xref	_ALV_70498
@@ -18,36 +18,12 @@
 	xref	_DAT_71fa8
 	xref	_DAT_7347a
 	xref	_DAT_73542
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_757c2
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_10eb0   [$10eb0]
-; called from: _FUN_10ef6
-;----------------------------------------------------------------------
-_FUN_10eb0:
-	movem.l	a2,-(sp)
-	movea.l	14(sp),a2
-	move.l	_DAT_757c2(a4),-(sp)
-	move.w	#$2e,-(sp)
-	movea.l	(a2),a0
-	adda.l	#$2a,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)
-	movea.l	(a2),a0
-	move.l	42(a0),(a2)
-	movea.l	(a2),a0
-	clr.l	42(a0)
-	move.l	20(sp),-(sp)
-	move.l	(a2),-(sp)
-	jsr	_ALV_70be8(a4)
-	movea.l	(a2),a0
-	move.b	27(sp),41(a0)
-	lea	18(sp),sp
-	movem.l	(sp)+,a2
-	rts
+; _FUN_10eb0 [$10eb0-$10ef6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_10ef6   [$10ef6]
@@ -65,7 +41,7 @@ _FUN_10ef6:
 	move.b	#1,41(a0)
 	movea.l	-8(a5),a0
 	clr.l	42(a0)
-	movea.l	_DAT_757a4(a4),a3
+	movea.l	_PartyList(a4),a3
 	lea	96(a3),a0
 	move.l	a0,-(sp)
 	move.l	-8(a5),-(sp)
@@ -75,13 +51,13 @@ _LAB_10f3c:
 	move.l	a3,d0
 	beq.w	_LAB_11190
 	moveq	#0,d4
-	cmpa.l	_DAT_757a4(a4),a3
+	cmpa.l	_PartyList(a4),a3
 	beq.w	_LAB_10f60
 	pea	-8(a5)
 	lea	96(a3),a0
 	move.l	a0,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_10eb0(pc)
+	jsr	_FUN_10eb0
 	lea	10(sp),sp
 _LAB_10f60:
 	movea.l	4(a3),a2
@@ -231,7 +207,7 @@ _LAB_11136:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_10eb0(pc)
+	jsr	_FUN_10eb0
 	lea	10(sp),sp
 _LAB_1115a:
 	movea.l	6(a2),a2
@@ -242,13 +218,13 @@ _LAB_11162:
 	pea	-8(a5)
 	pea	_LAB_111f6(pc)
 	clr.w	-(sp)
-	jsr	_FUN_10eb0(pc)
+	jsr	_FUN_10eb0
 	lea	10(sp),sp
 _LAB_11178:
 	pea	-8(a5)
 	pea	_FUN_1120a
 	clr.w	-(sp)
-	jsr	_FUN_10eb0(pc)
+	jsr	_FUN_10eb0
 	movea.l	(a3),a3
 	lea	10(sp),sp
 	bra.w	_LAB_10f3c

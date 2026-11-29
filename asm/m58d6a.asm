@@ -5,21 +5,20 @@
 	include	"pod.i"
 
 	xdef	_FUN_58d6a
-	xdef	_FUN_58dbc
 	xdef	_FUN_58e2e
-	xdef	_FUN_58ef2
-	xdef	_FUN_59060
 	xdef	_FUN_590c4
-	xdef	_FUN_592cc
 	xdef	_FUN_5951a
-	xdef	_FUN_5995a
 	xdef	_FUN_59a14
-	xdef	_FUN_59a70
 	xdef	_FUN_59a72
-	xref	_FUN_53f18
 	xref	_FUN_55608
 	xref	_FUN_56ed0
 	xref	_FUN_578c2
+	xref	_FUN_58dbc
+	xref	_FUN_58ef2
+	xref	_FUN_59060
+	xref	_FUN_592cc
+	xref	_FUN_5995a
+	xref	_FUN_59a70
 	xref	_FUN_59bca
 	xref	_FUN_59db6
 	xref	_FUN_5a4ce
@@ -28,14 +27,9 @@
 	xref	_FUN_5aea8
 	xref	_FUN_5aef2
 	xref	_FUN_5af3e
-	xref	_ALV_7019e
 	xref	_ALV_70906
 	xref	_ALV_7090c
 	xref	_ALV_709fc
-	xref	_ALV_70a0e
-	xref	_ALV_70a14
-	xref	_ALV_70a80
-	xref	_ALV_70a86
 	xref	_ALV_70bb8
 	xref	_ALV_70bbe
 	xref	_ALV_70bc4
@@ -58,20 +52,6 @@
 	xref	_DAT_75783
 	xref	_DAT_75784
 	xref	_DAT_75785
-	xref	_DAT_75786
-	xref	_DAT_75788
-	xref	_DAT_7578a
-	xref	_DAT_7578c
-	xref	_DAT_7578e
-	xref	_DAT_75790
-	xref	_DAT_75792
-	xref	_DAT_75794
-	xref	_DAT_75796
-	xref	_DAT_75798
-	xref	_DAT_7579a
-	xref	_DAT_7579c
-	xref	_DAT_7579e
-	xref	_DAT_757a0
 	xref	_DAT_77f8a
 	xref	_DAT_77f8e
 
@@ -114,61 +94,7 @@ _LAB_58db6:
 	movem.l	(sp)+,d2-d6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_58dbc   [$58dbc]
-;----------------------------------------------------------------------
-_FUN_58dbc:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d2
-	move.w	14(sp),d3
-	move.w	d3,d0
-	bra.w	_LAB_58e06
-_LAB_58dcc:
-	move.w	d3,d0
-	subi.w	#$10,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#5,d0
-	movea.l	_DAT_77f8a(a4),a0
-	move.b	28(a0,d0.l),d0
-	ext.w	d0
-	and.w	d0,d1
-	beq.w	_LAB_58dee
-	moveq	#1,d0
-	bra.w	_LAB_58df0
-_LAB_58dee:
-	moveq	#0,d0
-_LAB_58df0:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_58df6:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#5,d0
-	movea.l	_DAT_77f8a(a4),a0
-	move.w	24(a0,d0.l),d0
-	bra.w	_LAB_58df0
-_LAB_58e06:
-	subi.w	#$10,d0
-	beq.w	_LAB_58dcc
-	subq.w	#1,d0
-	beq.w	_LAB_58dcc
-	subq.w	#1,d0
-	beq.w	_LAB_58dcc
-	subq.w	#1,d0
-	beq.w	_LAB_58dcc
-	subq.w	#1,d0
-	beq.w	_LAB_58dcc
-	subq.w	#1,d0
-	beq.w	_LAB_58dcc
-	subq.w	#1,d0
-	beq.w	_LAB_58dcc
-	subi.w	#$e,d0
-	beq.w	_LAB_58df6
-	moveq	#0,d0
-	bra.w	_LAB_58df0
+; _FUN_58dbc [$58dbc-$58e2e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_58e2e   [$58e2e]
@@ -238,180 +164,9 @@ _LAB_58eec:
 	move.w	-2(a5),d0
 	bra.w	_LAB_58ee4
 
-;----------------------------------------------------------------------
-; _FUN_58ef2   [$58ef2]
-; called from: _FUN_59060, _FUN_592cc, _FUN_5951a
-;----------------------------------------------------------------------
-_FUN_58ef2:
-	link.w	a5,#$fff8
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d2
-	move.w	14(a5),d3
-	cmp.w	d2,d3
-	bne.w	_LAB_58f12
-_LAB_58f0a:
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
-_LAB_58f12:
-	tst.w	d2
-	blt.w	_LAB_59016
-	btst	#6,28(a2)
-	beq.w	_LAB_58fc0
-	move.w	16(a2),-2(a5)
-	move.w	d2,-4(a5)
-	jsr	_FUN_53f18
-	cmpi.w	#$280,d0
-	blt.w	_LAB_58f3e
-	andi.w	#$fffc,-4(a5)
-	bra.w	_LAB_58f60
-_LAB_58f3e:
-	jsr	_FUN_53f18
-	cmpi.w	#$1e0,d0
-	blt.w	_LAB_58f5a
-	move.w	-4(a5),d0
-	ext.l	d0
-	divs.w	#3,d0
-	swap	d0
-	sub.w	d0,-4(a5)
-	bra.w	_LAB_58f60
-_LAB_58f5a:
-	bclr	#0,-3(a5)
-_LAB_58f60:
-	pea	-8(a5)
-	pea	-6(a5)
-	move.w	18(a2),d0
-	add.w	22(a2),d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)
-	move.w	-4(a5),d0
-	cmp.w	-8(a5),d0
-	lea	12(sp),sp
-	blt.w	_LAB_58fa4
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	#$1f3f,-(sp)
-	clr.w	-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bc4(a4)
-	lea	16(sp),sp
-_LAB_58fa4:
-	move.w	#2,-(sp)
-	move.w	#$2c,-(sp)
-	clr.w	-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_7019e(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_59016
-_LAB_58fc0:
-	move.w	d2,-2(a5)
-	pea	-4(a5)
-	pea	-2(a5)
-	clr.w	-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f40,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70bc4(a4)
-	move.w	#$1fe0,-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#$1f40,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a0e(a4)
-	move.w	26(a2),d0
-	andi.w	#$3ff,d0
-	move.w	d0,-(sp)
-	move.w	26(a2),d0
-	moveq	#$a,d1
-	asr.w	d1,d0
-	move.w	d0,-(sp)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)
-	jsr	_ALV_70a14(a4)
-	lea	32(sp),sp
-_LAB_59016:
-	btst	#6,28(a2)
-	beq.w	_LAB_59038
-	move.w	#2,-(sp)
-	move.w	#$23,-(sp)
-	clr.w	-(sp)
-	move.w	d3,-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_7019e(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_5905c
-_LAB_59038:
-	move.w	#$13,-(sp)
-	tst.w	26(a2)
-	beq.w	_LAB_5904c
-	move.w	26(a2),d0
-	moveq	#$a,d1
-	asr.w	d1,d0
-	bra.w	_LAB_5904e
-_LAB_5904c:
-	moveq	#0,d0
-_LAB_5904e:
-	move.w	d0,-(sp)
-	move.w	18(a2),-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_70906(a4)
-	addq.w	#8,sp
-_LAB_5905c:
-	bra.w	_LAB_58f0a
+; _FUN_58ef2 [$58ef2-$59060] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_59060   [$59060]
-; called from: _FUN_590c4, _FUN_5951a
-;----------------------------------------------------------------------
-_FUN_59060:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.w	20(sp),d3
-	movea.l	8(a2),a0
-	move.w	(a0),d2
-	cmp.w	24(a2),d2
-	blt.w	_LAB_59084
-	move.w	24(a2),d2
-	subq.w	#1,d2
-	movea.l	8(a2),a0
-	move.w	d2,(a0)
-_LAB_59084:
-	tst.w	d2
-	bge.w	_LAB_59090
-	moveq	#0,d2
-	movea.l	8(a2),a0
-	move.w	d2,(a0)
-_LAB_59090:
-	cmp.w	d3,d2
-	bne.w	_LAB_5909a
-_LAB_59094:
-	movem.l	(sp)+,d2-d3/a2
-	rts
-_LAB_5909a:
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58e2e(pc)
-	addq.w	#6,sp
-	move.w	d0,-(sp)
-	tst.w	d3
-	blt.w	_LAB_590b6
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58e2e(pc)
-	addq.w	#6,sp
-	bra.w	_LAB_590b8
-_LAB_590b6:
-	moveq	#-1,d0
-_LAB_590b8:
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58ef2(pc)
-	addq.w	#8,sp
-	bra.w	_LAB_59094
+; _FUN_59060 [$59060-$590c4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_590c4   [$590c4]
@@ -544,7 +299,7 @@ _LAB_591e0:
 _LAB_5921a:
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_59060(pc)
+	jsr	_FUN_59060
 	tst.w	d3
 	addq.w	#6,sp
 	bge.w	_LAB_59296
@@ -609,209 +364,7 @@ _LAB_592c0:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_592cc   [$592cc]
-; called from: _FUN_5951a
-;----------------------------------------------------------------------
-_FUN_592cc:
-	link.w	a5,#$ffec
-	movem.l	d2-d6/a2,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d6
-	btst	#6,28(a2)
-	beq.w	_LAB_5936a
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	18(a2),d0
-	subi.w	#$14,d0
-	move.w	d0,-(sp)
-	move.w	16(a2),d0
-	subq.w	#8,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-8(a5)
-	pea	-6(a5)
-	move.w	18(a2),d0
-	add.w	22(a2),d0
-	addi.w	#$14,d0
-	move.w	d0,-(sp)
-	move.w	16(a2),d0
-	addi.w	#$e,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-14(a5)
-	pea	-12(a5)
-	move.w	18(a2),-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-16(a5)
-	pea	-12(a5)
-	move.w	18(a2),d0
-	add.w	22(a2),d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-10(a5)
-	pea	-12(a5)
-	clr.w	-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)
-	lea	60(sp),sp
-	bra.w	_LAB_593da
-_LAB_5936a:
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	18(a2),d0
-	subq.w	#6,d0
-	move.w	d0,-(sp)
-	move.w	16(a2),d0
-	subi.w	#$14,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-8(a5)
-	pea	-6(a5)
-	move.w	18(a2),d0
-	addi.w	#$a,d0
-	move.w	d0,-(sp)
-	move.w	16(a2),d0
-	add.w	22(a2),d0
-	addi.w	#$14,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-12(a5)
-	pea	-14(a5)
-	clr.w	-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)
-	pea	-12(a5)
-	pea	-16(a5)
-	clr.w	-(sp)
-	move.w	16(a2),d0
-	add.w	22(a2),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)
-	lea	48(sp),sp
-_LAB_593da:
-	movea.l	8(a2),a0
-	move.w	(a0),-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58e2e(pc)
-	move.w	d0,d2
-	move.w	d0,d5
-	addq.w	#6,sp
-_LAB_593ec:
-	pea	-20(a5)
-	pea	-18(a5)
-	jsr	_FUN_56ed0
-	move.b	d0,d3
-	move.w	-18(a5),d0
-	cmp.w	-2(a5),d0
-	addq.w	#8,sp
-	blt.w	_LAB_59424
-	move.w	-18(a5),d0
-	cmp.w	-6(a5),d0
-	bge.w	_LAB_59424
-	move.w	-20(a5),d0
-	cmp.w	-4(a5),d0
-	blt.w	_LAB_59424
-	move.w	-20(a5),d0
-	cmp.w	-8(a5),d0
-	blt.w	_LAB_5942a
-_LAB_59424:
-	move.w	d5,-10(a5)
-	bra.w	_LAB_59462
-_LAB_5942a:
-	btst	#6,28(a2)
-	beq.w	_LAB_59438
-	move.w	-20(a5),d0
-	bra.w	_LAB_5943c
-_LAB_59438:
-	move.w	-18(a5),d0
-_LAB_5943c:
-	move.w	d0,-10(a5)
-	move.w	-10(a5),d0
-	add.w	d6,d0
-	move.w	d0,-(sp)
-	move.w	-16(a5),-(sp)
-	jsr	_ALV_70a80(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.w	-14(a5),-(sp)
-	jsr	_ALV_70a86(a4)
-	move.w	d0,-10(a5)
-	addq.w	#4,sp
-_LAB_59462:
-	move.w	-10(a5),d0
-	cmp.w	d2,d0
-	beq.w	_LAB_5947c
-	move.w	-10(a5),-(sp)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58ef2(pc)
-	move.w	-10(a5),d2
-	addq.w	#8,sp
-_LAB_5947c:
-	tst.b	d3
-	beq.w	_LAB_593ec
-	move.w	-10(a5),d0
-	cmp.w	d5,d0
-	beq.w	_LAB_59516
-	move.w	24(a2),d0
-	subq.w	#1,d0
-	ext.l	d0
-	move.l	d0,d4
-	move.w	-10(a5),d0
-	sub.w	-14(a5),d0
-	ext.l	d0
-	move.l	d4,d1
-	jsr	_ALV_70bd6(a4)
-	move.l	d0,d4
-	move.w	-16(a5),d0
-	sub.w	-14(a5),d0
-	asr.w	#1,d0
-	ext.l	d0
-	add.l	d0,d4
-	move.l	d4,d0
-	move.w	-16(a5),d1
-	sub.w	-14(a5),d1
-	ext.l	d1
-	jsr	_ALV_70bdc(a4)
-	move.l	d0,d4
-	movea.l	8(a2),a0
-	move.w	d4,(a0)
-	tst.l	4(a2)
-	beq.w	_LAB_594e8
-	clr.w	-(sp)
-	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
-	asr.l	#5,d0
-	move.w	d0,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#4,sp
-_LAB_594e8:
-	movea.l	8(a2),a0
-	move.w	(a0),-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58e2e(pc)
-	move.w	d0,d2
-	cmp.w	-10(a5),d0
-	addq.w	#6,sp
-	beq.w	_LAB_5950c
-	move.w	d2,-(sp)
-	move.w	-10(a5),-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_58ef2(pc)
-	addq.w	#8,sp
-_LAB_5950c:
-	moveq	#1,d0
-_LAB_5950e:
-	movem.l	(sp)+,d2-d6/a2
-	unlk	a5
-	rts
-_LAB_59516:
-	moveq	#0,d0
-	bra.w	_LAB_5950e
+; _FUN_592cc [$592cc-$5951a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5951a   [$5951a]
@@ -905,7 +458,7 @@ _LAB_595d6:
 _LAB_5960a:
 	move.w	#$ffff,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_59060(pc)
+	jsr	_FUN_59060
 	addq.w	#6,sp
 	bra.w	_LAB_59954
 _LAB_5961a:
@@ -1092,7 +645,7 @@ _LAB_59834:
 	sub.w	14(a5),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_592cc(pc)
+	jsr	_FUN_592cc
 	ext.w	d0
 	addq.w	#6,sp
 	bra.w	_LAB_59666
@@ -1108,7 +661,7 @@ _LAB_5984e:
 	move.w	14(a5),(a0)
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_59060(pc)
+	jsr	_FUN_59060
 	addq.w	#6,sp
 _LAB_59874:
 	bra.w	_LAB_59954
@@ -1122,7 +675,7 @@ _LAB_59878:
 	beq.w	_LAB_5989e
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_59060(pc)
+	jsr	_FUN_59060
 	addq.w	#6,sp
 _LAB_5989e:
 	bra.w	_LAB_59954
@@ -1158,7 +711,7 @@ _LAB_598e6:
 	move.w	d0,-(sp)
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_58ef2(pc)
+	jsr	_FUN_58ef2
 	addq.w	#8,sp
 _LAB_59902:
 	bra.w	_LAB_59954
@@ -1194,64 +747,7 @@ _LAB_59954:
 	moveq	#0,d0
 	bra.w	_LAB_59666
 
-;----------------------------------------------------------------------
-; _FUN_5995a   [$5995a]
-; called from: _FUN_59a14
-;----------------------------------------------------------------------
-_FUN_5995a:
-	move.w	4(sp),d0
-	bra.w	_LAB_599f4
-_LAB_59962:
-	move.w	8(sp),_DAT_7579e(a4)
-	move.w	6(sp),_DAT_757a0(a4)
-	bra.w	_LAB_59a12
-_LAB_59972:
-	move.w	_DAT_7579e(a4),_DAT_7579c(a4)
-	move.w	_DAT_757a0(a4),_DAT_7579a(a4)
-	clr.b	_DAT_75784(a4)
-	clr.b	_DAT_75782(a4)
-	bra.w	_LAB_59a12
-_LAB_5998a:
-	move.w	_DAT_7579e(a4),_DAT_75794(a4)
-	move.w	_DAT_757a0(a4),_DAT_75792(a4)
-	move.b	#1,_DAT_75782(a4)
-	tst.b	_DAT_75780(a4)
-	beq.w	_LAB_599b2
-	move.w	_DAT_7579e(a4),_DAT_75790(a4)
-	move.w	_DAT_757a0(a4),_DAT_7578e(a4)
-	clr.b	_DAT_75780(a4)
-_LAB_599b2:
-	bra.w	_LAB_59a12
-_LAB_599b4:
-	move.w	_DAT_7579e(a4),_DAT_75798(a4)
-	move.w	_DAT_757a0(a4),_DAT_75796(a4)
-	clr.b	_DAT_75783(a4)
-	clr.b	_DAT_75781(a4)
-	bra.w	_LAB_59a12
-_LAB_599ca:
-	move.w	_DAT_7579e(a4),_DAT_7578c(a4)
-	move.w	_DAT_757a0(a4),_DAT_7578a(a4)
-	move.b	#1,_DAT_75781(a4)
-	tst.b	_DAT_7577f(a4)
-	beq.w	_LAB_599f2
-	move.w	_DAT_7579e(a4),_DAT_75788(a4)
-	move.w	_DAT_757a0(a4),_DAT_75786(a4)
-	clr.b	_DAT_7577f(a4)
-_LAB_599f2:
-	bra.w	_LAB_59a12
-_LAB_599f4:
-	subi.w	#$68,d0
-	beq.w	_LAB_59972
-	subq.w	#1,d0
-	beq.w	_LAB_599b4
-	subi.w	#$7f,d0
-	beq.w	_LAB_5998a
-	subq.w	#1,d0
-	beq.w	_LAB_599ca
-	subi.w	#$16,d0
-	beq.w	_LAB_59962
-_LAB_59a12:
-	rts
+; _FUN_5995a [$5995a-$59a14] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_59a14   [$59a14]
@@ -1270,7 +766,7 @@ _LAB_59a28:
 	move.w	10(a2),-(sp)
 	move.w	12(a2),-(sp)
 	move.w	6(a2),-(sp)
-	jsr	_FUN_5995a(pc)
+	jsr	_FUN_5995a
 	addq.w	#6,sp
 	bra.w	_LAB_59a60
 _LAB_59a44:
@@ -1293,12 +789,7 @@ _LAB_59a62:
 	movem.l	(sp)+,a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_59a70   [$59a70]
-; called from: _FUN_574ba, _FUN_59c72, _FUN_59d18, _FUN_59d74, _FUN_59efc
-;----------------------------------------------------------------------
-_FUN_59a70:
-	rts
+; _FUN_59a70 [$59a70-$59a72] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_59a72   [$59a72]

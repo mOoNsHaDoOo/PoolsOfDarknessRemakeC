@@ -4,23 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4e67c
-	xref	_FUN_4e5b8
+	xdef	_LAB_4e698
+	xref	_FUN_4e67c
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4e67c (unreferenced)   [$4e67c]
-;----------------------------------------------------------------------
-_FUN_4e67c:
-	move.w	12(sp),-(sp)
-	move.l	10(sp),-(sp)
-	move.l	10(sp),-(sp)
-	pea	_LAB_4e698(pc)
-	jsr	_FUN_4e5b8
-	moveq	#1,d0
-	lea	14(sp),sp
-	rts
+; _FUN_4e67c [$4e67c-$4e698] is implemented in C (src/)
 _LAB_4e698:
 	dc.b	'!(%s) in %s ln %d',0
 

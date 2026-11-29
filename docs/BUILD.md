@@ -1,0 +1,65 @@
+# Build
+
+## Requisiti (non nel repository)
+
+| Cosa | Dove lo cercano gli script |
+|---|---|
+| Eseguibile originale (`Pools of Darkness`, disco 1) | `orig/pod.exe` |
+| SAS/C 6.58 installato (6.50 + patch 6.55-6.58) | `$SASC` (default `/home/user/dl/tools/sc`) |
+| vamos (amitools ≥ 0.10, con machine68k) | `PATH` |
+| Python 3 + capstone 5 | |
+| vasm (solo per `make verify`) | `tools/rt.sh` |
+| Ghidra 12 + JDK 25 (solo per rigenerare il decompilato) | `$GHIDRA` |
+| FS-UAE + Kickstart 1.3 (solo per il test in emulatore) | `$UAE`, `$KICK` |
+
+SAS/C gira sotto **vamos** (`tools/vsc`), quindi tutto il build avviene su Linux
+con i tool originali Amiga.
+
+## Opzioni di compilazione
+
+Il gioco originale è stato compilato con Lattice C 5 con interi a 16 bit (`-w`):
+gli argomenti `int`/`short`/`char` sono passati come word sullo stack.
+Con SAS/C 6.58 lo stesso ABI si ottiene con:
+
+```
+sc DATA=NEAR CODE=NEAR SHORTINTEGERS NOSTACKCHECK ...
+```
+
+così funzioni C e funzioni ancora in assembler si chiamano a vicenda senza
+adattatori. Le variabili globali stanno tutte nella sezione `__MERGED`
+(dati "near", indirizzati via A4). Unica differenza rispetto a Lattice: slink
+pone `_LinkerDB` a inizio dati + `$8000` (Lattice: `$7FFE`), quindi gli
+spiazzamenti A4 cambiano di 2 ma sono tutti simbolici.
+
+## Il build ibrido
+
+```
+asm/m*.asm      ->  SAS/C asm  ->  build/obj/*.o
+asm/data*.asm   ->  SAS/C asm  ->  build/obj/data*.o   (l'hunk DATA, in ordine)
+src/*.c         ->  SAS/C sc   ->  build/cobj/*.o
+slink  (SMALLCODE SMALLDATA, sc.lib per gli helper aritmetici)  -> build/pod
+```
+
+* L'hunk DATA è emesso in pezzi consecutivi tagliati solo a indirizzi
+  allineati a 4: slink non inserisce padding e l'adiacenza degli oggetti
+  (tabelle lette oltre l'etichetta, ecc.) resta quella originale.
+* Le stringhe costanti che il compilatore originale aveva messo nell'hunk
+  CODE restano nei moduli assembler; il C le dichiara `extern __far`.
+* Riferimenti PC-relativi tra moduli diversi diventano assoluti (SAS asm non
+  accetta `jsr esterno(pc)`); i salti corti diventano `.w`.
+
+## Il ciclo di conversione (`tools/iterate.sh`)
+
+1. `tools/ghidra2c.py` converte il decompilato Ghidra in C (salta le funzioni
+   in `c_skip.txt` e quelle con artefatti non modellabili).
+2. Compilazione di tutti i file C; le funzioni rifiutate da SAS/C vanno in
+   `c_skip.txt`.
+3. `tools/modules.py` rigenera `asm/` senza le funzioni presenti in C.
+4. Link, poi `tools/difftest.py` confronta ogni funzione C con l'originale;
+   le funzioni non equivalenti vanno in `c_skip.txt`.
+
+## Round trip byte-exact
+
+`make verify` emette il disassemblato completo in un solo file (riferimenti
+A4 scritti come differenza di simboli) e lo assembla con vasm: l'eseguibile
+ottenuto ha codice, dati e rilocazioni identici all'originale.

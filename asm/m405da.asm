@@ -9,7 +9,7 @@
 	xref	_ALV_7025e
 	xref	_ALV_705d0
 	xref	_DAT_71fb0
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 
 	section	text,code
 
@@ -23,7 +23,7 @@ _FUN_405da:
 	jsr	_ALV_705d0(a4)
 	addq.w	#8,sp
 	move.l	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7025e(a4)
 	addq.w	#4,sp
 	ext.w	d0

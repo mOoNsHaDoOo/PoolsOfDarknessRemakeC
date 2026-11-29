@@ -4,31 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4146e
-	xref	_ALV_7014a
-	xref	_ALV_70246
-	xref	_DAT_757f2
+	xref	_FUN_4146e
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4146e   [$4146e]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_4146e:
-	move.w	#$21,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_7014a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_41494
-	pea	_LAB_41496(pc)
-	move.w	#1,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70246(a4)
-	lea	10(sp),sp
-_LAB_41494:
-	rts
+; _FUN_4146e [$4146e-$41496] is implemented in C (src/)
 _LAB_41496:
 	dc.b	'can see',0
 

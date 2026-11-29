@@ -4,27 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_54ff0
-	xdef	_FUN_55018
-	xdef	_FUN_55064
 	xdef	_FUN_5507a
-	xdef	_FUN_55110
-	xdef	_FUN_5512e
-	xdef	_FUN_551cc
-	xdef	_FUN_551e6
-	xdef	_FUN_55200
 	xdef	_FUN_55226
 	xdef	_FUN_552e2
 	xdef	_FUN_5535e
-	xdef	_FUN_553a0
 	xdef	_FUN_553be
 	xdef	_FUN_55402
 	xdef	_FUN_554a8
 	xdef	_FUN_55568
 	xdef	_FUN_55608
 	xdef	_FUN_55614
-	xdef	_FUN_5563a
-	xdef	_FUN_55642
 	xdef	_FUN_5564e
 	xdef	_FUN_556aa
 	xdef	_FUN_55722
@@ -32,33 +21,28 @@
 	xdef	_FUN_558a0
 	xdef	_FUN_55958
 	xdef	_FUN_559dc
-	xdef	_FUN_55a6c
-	xdef	_FUN_55a9a
-	xdef	_FUN_55ad4
 	xdef	_FUN_55aea
 	xref	_FUN_53f12
 	xref	_FUN_53f18
-	xref	_FUN_54dd4
+	xref	_FUN_54ff0
+	xref	_FUN_55018
+	xref	_FUN_55064
+	xref	_FUN_55110
+	xref	_FUN_5512e
+	xref	_FUN_551cc
+	xref	_FUN_551e6
+	xref	_FUN_55200
+	xref	_FUN_553a0
+	xref	_FUN_5563a
+	xref	_FUN_55642
+	xref	_FUN_55a6c
+	xref	_FUN_55a9a
+	xref	_FUN_55ad4
 	xref	_LAB_55b50
 	xref	_FUN_55bee
-	xref	_FUN_55fe2
-	xref	_FUN_55ffe
 	xref	_FUN_59a14
 	xref	_FUN_5a362
-	xref	_FUN_5ad7a
-	xref	_FUN_5adec
 	xref	_ALV_70ba6
-	xref	_DAT_73e12
-	xref	_DAT_73e1c
-	xref	_DAT_73e25
-	xref	_DAT_73e2e
-	xref	_DAT_755b4
-	xref	_DAT_755b6
-	xref	_DAT_755b8
-	xref	_DAT_755ba
-	xref	_DAT_755bc
-	xref	_DAT_755bd
-	xref	_DAT_755be
 	xref	_DAT_77de8
 	xref	_DAT_77dea
 	xref	_DAT_77dec
@@ -66,79 +50,11 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_54ff0   [$54ff0]
-; called from: _FUN_54ea6, _FUN_55018, _FUN_56f08
-;----------------------------------------------------------------------
-_FUN_54ff0:
-	tst.b	_DAT_73e12(a4)
-	beq.w	_LAB_55014
-	jsr	_FUN_54dd4
-	clr.b	_DAT_755bc(a4)
-	tst.b	_DAT_755bd(a4)
-	bne.w	_LAB_5500a
-	tst.b	_DAT_755bc(a4)
-	beq.w	_LAB_5500e
-_LAB_5500a:
-	moveq	#1,d0
-	bra.w	_LAB_55010
-_LAB_5500e:
-	moveq	#0,d0
-_LAB_55010:
-	ext.w	d0
-_LAB_55012:
-	rts
-_LAB_55014:
-	moveq	#0,d0
-	bra.w	_LAB_55012
+; _FUN_54ff0 [$54ff0-$55018] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55018   [$55018]
-;----------------------------------------------------------------------
-_FUN_55018:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a2
-	movea.l	16(sp),a3
-	tst.b	_DAT_73e12(a4)
-	beq.w	_LAB_5505c
-	jsr	_FUN_54dd4
-	move.b	_DAT_755be(a4),d0
-	ext.w	d0
-	lea	_DAT_73e1c(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.w	d0,(a2)
-	move.b	_DAT_755be(a4),d0
-	ext.w	d0
-	lea	_DAT_73e25(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.w	d0,(a3)
-	bsr.w	_FUN_54ff0
-	ext.w	d0
-_LAB_55056:
-	movem.l	(sp)+,a2-a3
-	rts
-_LAB_5505c:
-	clr.w	(a3)
-	clr.w	(a2)
-	moveq	#0,d0
-	bra.w	_LAB_55056
+; _FUN_55018 [$55018-$55064] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55064 (unreferenced)   [$55064]
-;----------------------------------------------------------------------
-_FUN_55064:
-	tst.b	_DAT_73e12(a4)
-	beq.w	_LAB_55076
-	jsr	_FUN_54dd4
-	move.b	_DAT_755be(a4),d0
-	ext.w	d0
-_LAB_55074:
-	rts
-_LAB_55076:
-	moveq	#0,d0
-	bra.w	_LAB_55074
+; _FUN_55064 [$55064-$5507a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5507a   [$5507a]
@@ -190,106 +106,15 @@ _LAB_550fe:
 _LAB_5510e:
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_55110   [$55110]
-; called from: $70a16, _FUN_381ee, _FUN_38244, _FUN_48b0e, _FUN_48cbc, _FUN_49334, _FUN_49488, _FUN_497c4 ...
-;----------------------------------------------------------------------
-_FUN_55110:
-	clr.w	_DAT_77dee(a4)
-	clr.w	_DAT_77dea(a4)
-	jsr	_FUN_53f12
-	move.w	d0,_DAT_77de8(a4)
-	jsr	_FUN_53f18
-	move.w	d0,_DAT_77dec(a4)
-	rts
+; _FUN_55110 [$55110-$5512e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5512e (unreferenced)   [$5512e]
-;----------------------------------------------------------------------
-_FUN_5512e:
-	pea	6(sp)
-	pea	8(sp)
-	move.w	14(sp),-(sp)
-	move.w	14(sp),-(sp)
-	jsr	_FUN_5a362
-	pea	22(sp)
-	pea	24(sp)
-	move.w	30(sp),-(sp)
-	move.w	30(sp),-(sp)
-	jsr	_FUN_5a362
-	move.w	28(sp),-(sp)
-	move.w	_DAT_77dea(a4),-(sp)
-	jsr	_FUN_55ffe
-	move.w	d0,_DAT_77dea(a4)
-	move.w	34(sp),-(sp)
-	move.w	_DAT_77dee(a4),-(sp)
-	jsr	_FUN_55ffe
-	move.w	d0,_DAT_77dee(a4)
-	move.w	40(sp),-(sp)
-	move.w	_DAT_77de8(a4),-(sp)
-	jsr	_FUN_55fe2
-	move.w	d0,_DAT_77de8(a4)
-	move.w	46(sp),-(sp)
-	move.w	_DAT_77dec(a4),-(sp)
-	jsr	_FUN_55fe2
-	move.w	d0,_DAT_77dec(a4)
-	move.w	_DAT_77dea(a4),d0
-	cmp.w	_DAT_77de8(a4),d0
-	lea	40(sp),sp
-	bge.w	_LAB_551ba
-	move.w	_DAT_77dee(a4),d0
-	cmp.w	_DAT_77dec(a4),d0
-	blt.w	_LAB_551ca
-_LAB_551ba:
-	clr.w	_DAT_77dec(a4)
-	clr.w	_DAT_77de8(a4)
-	clr.w	_DAT_77dee(a4)
-	clr.w	_DAT_77dea(a4)
-_LAB_551ca:
-	rts
+; _FUN_5512e [$5512e-$551cc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_551cc (unreferenced)   [$551cc]
-;----------------------------------------------------------------------
-_FUN_551cc:
-	move.w	_DAT_77dea(a4),_DAT_755b8(a4)
-	move.w	_DAT_77dee(a4),_DAT_755ba(a4)
-	move.w	_DAT_77de8(a4),_DAT_755b4(a4)
-	move.w	_DAT_77dec(a4),_DAT_755b6(a4)
-	rts
+; _FUN_551cc [$551cc-$551e6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_551e6 (unreferenced)   [$551e6]
-;----------------------------------------------------------------------
-_FUN_551e6:
-	move.w	_DAT_755b8(a4),_DAT_77dea(a4)
-	move.w	_DAT_755ba(a4),_DAT_77dee(a4)
-	move.w	_DAT_755b4(a4),_DAT_77de8(a4)
-	move.w	_DAT_755b6(a4),_DAT_77dec(a4)
-	rts
+; _FUN_551e6 [$551e6-$55200] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55200 (unreferenced)   [$55200]
-;----------------------------------------------------------------------
-_FUN_55200:
-	move.l	4(sp),d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	asr.l	#1,d0
-	asr.w	#1,d0
-	rts
+; _FUN_55200 [$55200-$55226] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_55226   [$55226]
@@ -480,26 +305,11 @@ _LAB_55390:
 	unlk	a6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_553a0   [$553a0]
-; called from: $59e66, $5a1ba, $70a22, _FUN_12372, _FUN_1cf8c, _FUN_1d9a4, _FUN_26eea, _FUN_2c57e ...
-;----------------------------------------------------------------------
-_FUN_553a0:
-	movea.l	4(sp),a0
-	movea.l	8(sp),a1
-	moveq	#0,d0
-	move.w	12(sp),d0
-	move.l	d0,-(sp)
-	move.l	a1,-(sp)
-	move.l	a0,-(sp)
-	jsr	_FUN_557aa(pc)
-	addq.l	#6,sp
-	addq.l	#6,sp
-	rts
+; _FUN_553a0 [$553a0-$553be] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_553be   [$553be]
-; called from: $70a28, _FUN_107a4, _FUN_1120c, _FUN_113f4, _FUN_115b0, _FUN_12566, _FUN_127fa, _FUN_132b2 ...
+; called from: $70a28, _ComputeRestTime, _FUN_1120c, _FUN_113f4, _FUN_115b0, _FUN_12566, _FUN_127fa, _FUN_132b2 ...
 ;----------------------------------------------------------------------
 _FUN_553be:
 	movea.l	4(sp),a0
@@ -749,25 +559,9 @@ _FUN_55614:
 	unlk	a6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5563a   [$5563a]
-; called from: $70a2e, _FUN_36598
-;----------------------------------------------------------------------
-_FUN_5563a:
-	move.w	4(sp),d0
-	ror.w	#8,d0
-	rts
+; _FUN_5563a [$5563a-$55642] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55642   [$55642]
-; called from: $70a34, _FUN_36598
-;----------------------------------------------------------------------
-_FUN_55642:
-	move.l	4(sp),d0
-	ror.w	#8,d0
-	swap	d0
-	ror.w	#8,d0
-	rts
+; _FUN_55642 [$55642-$5564e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5564e   [$5564e]
@@ -1267,78 +1061,11 @@ _LAB_55a20:
 	unlk	a6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_55a6c   [$55a6c]
-; called from: _FUN_55a9a, _FUN_55d94
-;----------------------------------------------------------------------
-_FUN_55a6c:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-_LAB_55a72:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	cmpi.l	#$ffffffff,0(a0,d0.l)
-	bne.w	_LAB_55a8e
-	move.w	d2,d0
-_LAB_55a88:
-	movem.l	(sp)+,d2
-	rts
-_LAB_55a8e:
-	addq.w	#1,d2
-	cmpi.w	#8,d2
-	blt.w	_LAB_55a72
-	moveq	#-1,d0
-	bra.w	_LAB_55a88
+; _FUN_55a6c [$55a6c-$55a9a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55a9a   [$55a9a]
-; called from: _FUN_4f84c
-;----------------------------------------------------------------------
-_FUN_55a9a:
-	movem.l	d2-d3,-(sp)
-	bsr.w	_FUN_55a6c
-	move.w	d0,d2
-	bge.w	_LAB_55aac
-	moveq	#-1,d0
-_LAB_55aa6:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_55aac:
-	pea	($3ee).w
-	move.l	16(sp),-(sp)
-	jsr	_FUN_5adec
-	move.l	d0,d3
-	addq.w	#8,sp
-	bne.w	_LAB_55ac2
-	moveq	#-1,d0
-	bra.w	_LAB_55aa6
-_LAB_55ac2:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
-	move.l	d3,0(a0,d0.l)
-	move.w	d2,d0
-	bra.w	_LAB_55aa6
+; _FUN_55a9a [$55a9a-$55ad4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_55ad4   [$55ad4]
-; called from: _FUN_4f84c
-;----------------------------------------------------------------------
-_FUN_55ad4:
-	move.l	4(sp),-(sp)
-	jsr	_FUN_5ad7a
-	tst.l	d0
-	addq.w	#4,sp
-	bne.w	_LAB_55ae6
-	moveq	#-1,d0
-_LAB_55ae4:
-	rts
-_LAB_55ae6:
-	moveq	#0,d0
-	bra.w	_LAB_55ae4
+; _FUN_55ad4 [$55ad4-$55aea] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_55aea (unreferenced)   [$55aea]

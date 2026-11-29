@@ -4,172 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_33cd2
-	xdef	_FUN_33d30
-	xdef	_FUN_33d78
-	xref	_FUN_309c4
-	xref	_ALV_70132
-	xref	_ALV_70168
-	xref	_ALV_701bc
-	xref	_ALV_7021c
-	xref	_ALV_7024c
-	xref	_ALV_70288
-	xref	_ALV_7029a
-	xref	_ALV_705d0
-	xref	_ALV_707e6
-	xref	_ALV_707ec
-	xref	_DAT_757a4
-	xref	_DAT_75b12
+	xdef	_LAB_33e4a
+	xdef	_LAB_33e56
+	xdef	_LAB_33e69
+	xref	_FUN_33cd2
+	xref	_FUN_33d30
+	xref	_FUN_33d78
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_33cd2   [$33cd2]
-; called from: _FUN_3149e
-;----------------------------------------------------------------------
-_FUN_33cd2:
-	link.w	a5,#$fffc
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	cmpi.b	#3,89(a2)
-	beq.w	_LAB_33cf8
-	tst.b	167(a2)
-	bls.w	_LAB_33d20
-	move.l	a2,-(sp)
-	jsr	_ALV_707e6(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_33d20
-_LAB_33cf8:
-	cmpi.b	#5,_DAT_75b12(a4)
-	beq.w	_LAB_33d20
-	tst.b	94(a2)
-	bne.w	_LAB_33d20
-	pea	-4(a5)
-	move.w	#$8c,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_33d20
-	moveq	#1,d0
-	bra.w	_LAB_33d22
-_LAB_33d20:
-	moveq	#0,d0
-_LAB_33d22:
-	move.b	d0,d2
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
+; _FUN_33cd2 [$33cd2-$33d30] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_33d30   [$33d30]
-; called from: _FUN_3149e
-;----------------------------------------------------------------------
-_FUN_33d30:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	cmpi.b	#3,89(a2)
-	beq.w	_LAB_33d52
-	tst.b	167(a2)
-	bls.w	_LAB_33d6a
-	move.l	a2,-(sp)
-	jsr	_ALV_707e6(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_33d6a
-_LAB_33d52:
-	cmpi.b	#5,_DAT_75b12(a4)
-	beq.w	_LAB_33d6a
-	tst.b	94(a2)
-	bne.w	_LAB_33d6a
-	tst.b	128(a2)
-	bls.w	_LAB_33d6a
-	moveq	#1,d0
-	bra.w	_LAB_33d6c
-_LAB_33d6a:
-	moveq	#0,d0
-_LAB_33d6c:
-	move.b	d0,d2
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_33d30 [$33d30-$33d78] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_33d78   [$33d78]
-; called from: _FUN_3149e
-;----------------------------------------------------------------------
-_FUN_33d78:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	jsr	_ALV_70288(a4)
-	move.l	_DAT_757a4(a4),-4(a5)
-	pea	-4(a5)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	pea	_LAB_33e4a(pc)
-	jsr	_ALV_7029a(a4)
-	tst.l	-4(a5)
-	lea	12(sp),sp
-	bne.w	_LAB_33db6
-	jsr	_FUN_309c4
-_LAB_33dae:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_33db6:
-	clr.w	-(sp)
-	move.w	#3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
-	addq.w	#6,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	add.w	d1,d1
-	move.w	d1,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_70168(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_33e0e
-	move.w	#1,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_701bc(a4)
-	pea	_LAB_33e5b(pc)
-	movea.l	-4(a5),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_33e56(pc)
-	jsr	_ALV_705d0(a4)
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_33e2c
-_LAB_33e0e:
-	movea.l	-4(a5),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_33e69(pc)
-	jsr	_ALV_705d0(a4)
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
-	addq.w	#4,sp
-_LAB_33e2c:
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$5a0,-(sp)
-	move.w	#$8c,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)
-	jsr	_FUN_309c4
-	lea	12(sp),sp
-	bra.w	_LAB_33dae
+; _FUN_33d78 [$33d78-$33e4a] is implemented in C (src/)
 _LAB_33e4a:
 	dc.b	'Heal whom? ',0
 _LAB_33e56:

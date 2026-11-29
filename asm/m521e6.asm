@@ -4,33 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_521e6
-	xref	_FUN_4fe22
-	xref	_FUN_52144
+	xref	_FUN_521e6
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_521e6   [$521e6]
-; called from: _FUN_51fa0, _FUN_52290
-;----------------------------------------------------------------------
-_FUN_521e6:
-	clr.w	-(sp)
-	pea	_LAB_5223a(pc)
-	move.w	#8,-(sp)
-	pea	_LAB_5222f(pc)
-	move.w	#6,-(sp)
-	pea	_LAB_52225(pc)
-	move.w	#5,-(sp)
-	pea	_LAB_52223(pc)
-	move.w	#4,-(sp)
-	pea	_LAB_52220(pc)
-	move.w	#3,-(sp)
-	jsr	_FUN_4fe22
-	move.l	d0,-(sp)
-	jsr	_FUN_52144
-	lea	36(sp),sp
-	rts
+; _FUN_521e6 [$521e6-$52220] is implemented in C (src/)
 _LAB_52220:
 	dc.b	$20,$65,$00
 _LAB_52223:

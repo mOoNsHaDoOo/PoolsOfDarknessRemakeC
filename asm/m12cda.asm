@@ -18,11 +18,11 @@
 	xref	_ALV_7051c
 	xref	_DAT_7347a
 	xref	_DAT_7350a
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_PartyList
+	xref	_CurrentPlayer
 	xref	_DAT_757b0
-	xref	_DAT_757b2
-	xref	_DAT_757b4
+	xref	_RestTimeField
+	xref	_RestMinutes
 	xref	_DAT_757c6
 	xref	_DAT_75b14
 
@@ -105,7 +105,7 @@ _LAB_12d66:
 _LAB_12d6a:
 	cmpi.b	#2,d3
 	bne.w	_LAB_12d76
-	addq.w	#5,_DAT_757b4(a4)
+	addq.w	#5,_RestMinutes(a4)
 	bra.w	_LAB_12d88
 _LAB_12d76:
 	move.b	d3,d0
@@ -113,7 +113,7 @@ _LAB_12d76:
 	ext.l	d0
 	movea.l	d0,a0
 	adda.l	a0,a0
-	lea	_DAT_757b2(a4),a1
+	lea	_RestTimeField(a4),a1
 	adda.l	a1,a0
 	addq.w	#1,(a0)
 _LAB_12d88:
@@ -173,7 +173,7 @@ _FUN_12dec:
 	cmpi.w	#$120,_DAT_75b14(a4)
 	bcs.w	_LAB_12e60
 	moveq	#0,d2
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_12e02:
 	move.l	a2,d0
 	beq.w	_LAB_12e1e
@@ -204,7 +204,7 @@ _LAB_12e2c:
 	tst.b	d2
 	lea	12(sp),sp
 	beq.w	_LAB_12e54
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	addq.w	#4,sp
 _LAB_12e54:

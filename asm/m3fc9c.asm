@@ -4,54 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3fc9c
-	xdef	_FUN_3fcc0
-	xref	_ALV_708e2
-	xref	_ALV_70a08
-	xref	_ALV_70a9e
-	xref	_DAT_74ff4
-	xref	_DAT_74ff7
-	xref	_DAT_74ff8
+	xref	_FUN_3fc9c
+	xref	_FUN_3fcc0
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3fc9c   [$3fc9c]
-; called from: _FUN_3fcc0
-;----------------------------------------------------------------------
-_FUN_3fc9c:
-	pea	($ec00).l
-	move.l	_DAT_74ff8(a4),-(sp)
-	move.w	12(sp),-(sp)
-	jsr	_ALV_70a9e(a4)
-	tst.l	d0
-	lea	10(sp),sp
-	ble.w	_LAB_3fcba
-	moveq	#1,d0
-	bra.w	_LAB_3fcbc
-_LAB_3fcba:
-	moveq	#0,d0
-_LAB_3fcbc:
-	ext.w	d0
-	rts
+; _FUN_3fc9c [$3fc9c-$3fcc0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3fcc0   [$3fcc0]
-; called from: $70644, _FUN_2d8a0
-;----------------------------------------------------------------------
-_FUN_3fcc0:
-	tst.b	_DAT_74ff7(a4)
-	beq.w	_LAB_3fcca
-	jsr	_ALV_70a08(a4)
-_LAB_3fcca:
-	pea	_FUN_3fc9c(pc)
-	clr.w	-(sp)
-	pea	_LAB_3fce8(pc)
-	move.w	#$31,-(sp)
-	jsr	_ALV_708e2(a4)
-	move.b	#1,_DAT_74ff4(a4)
-	lea	12(sp),sp
-	rts
+; _FUN_3fcc0 [$3fcc0-$3fce8] is implemented in C (src/)
 _LAB_3fce8:
 	dc.b	'sounds.glb',0
 	dc.b	$00

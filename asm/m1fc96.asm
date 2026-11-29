@@ -20,7 +20,7 @@
 	xref	_ALV_70be8
 	xref	_DAT_71ea6
 	xref	_DAT_7499e
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_76e8c
 
 	section	text,code
@@ -86,7 +86,7 @@ _LAB_1fcf8:
 	movea.l	_DAT_76e8c(a4),a0
 	move.b	#$d,189(a0)
 	move.w	#$a,_DAT_7499e(a4)
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	jsr	_FUN_1f6ca
 	tst.b	d0
 	beq.w	_LAB_1fddc
@@ -132,7 +132,7 @@ _LAB_1fcf8:
 	jsr	_ALV_70438(a4)
 	lea	16(sp),sp
 _LAB_1fddc:
-	move.l	a2,_DAT_757a8(a4)
+	move.l	a2,_CurrentPlayer(a4)
 	movem.l	(sp)+,d2/a2
 	unlk	a5
 	rts

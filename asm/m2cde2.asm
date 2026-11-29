@@ -5,10 +5,10 @@
 	include	"pod.i"
 
 	xdef	_FUN_2cde2
-	xdef	_FUN_2d0e4
-	xref	_FUN_2cb00
+	xdef	_LAB_2d122
 	xref	_FUN_2cd42
 	xref	_FUN_2cdc0
+	xref	_FUN_2d0e4
 	xref	_FUN_2d546
 	xref	_FUN_2d730
 	xref	_ALV_70330
@@ -327,33 +327,7 @@ _LAB_2d0c8:
 _LAB_2d0e0:
 	bra.w	_LAB_2ce2a
 
-;----------------------------------------------------------------------
-; _FUN_2d0e4   [$2d0e4]
-; called from: $7037a, _FUN_3b3b8, _FUN_3b63e
-;----------------------------------------------------------------------
-_FUN_2d0e4:
-	movem.l	d2,-(sp)
-	move.b	13(sp),d2
-	moveq	#0,d0
-	move.b	15(sp),d0
-	move.w	d0,-(sp)
-	pea	_LAB_2d122(pc)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	21(sp),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	21(sp),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_2cb00
-	lea	14(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_2d0e4 [$2d0e4-$2d122] is implemented in C (src/)
 _LAB_2d122:
 	dc.b	'%( %)',0
 

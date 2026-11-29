@@ -4,28 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4397c
-	xref	_FUN_45e88
-	xref	_DAT_758e2
+	xdef	_LAB_4399a
+	xref	_FUN_4397c
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4397c   [$4397c]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_4397c:
-	pea	_LAB_4399a(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_4397c [$4397c-$4399a] is implemented in C (src/)
 _LAB_4399a:
 	dc.b	'is covered in flame',0
 

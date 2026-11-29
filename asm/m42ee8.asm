@@ -4,64 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42ee8
-	xdef	_FUN_42f08
+	xdef	_LAB_42f06
 	xdef	_LAB_42f3c
-	xref	_FUN_45e88
-	xref	_ALV_70126
-	xref	_ALV_70168
-	xref	_ALV_70258
-	xref	_DAT_757f2
-	xref	_DAT_758e2
-	xref	_DAT_76c52
+	xref	_FUN_42ee8
+	xref	_FUN_42f08
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42ee8   [$42ee8]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42ee8:
-	pea	_LAB_42f06(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_42ee8 [$42ee8-$42f06] is implemented in C (src/)
 _LAB_42f06:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_42f08   [$42f08]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42f08:
-	tst.b	_DAT_76c52(a4)
-	bne.w	_LAB_42f10
-_LAB_42f0e:
-	rts
-_LAB_42f10:
-	clr.w	-(sp)
-	move.w	#8,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70168(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_42f3a
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70258(a4)
-	addq.w	#4,sp
-_LAB_42f3a:
-	bra.w	_LAB_42f0e
+; _FUN_42f08 [$42f08-$42f3c] is implemented in C (src/)
 _LAB_42f3c:
 	dc.b	'Bg?<',0
 	dc.b	$04

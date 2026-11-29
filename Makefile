@@ -15,7 +15,7 @@ DASMS   = $(sort $(wildcard asm/data*.asm))
 DOBJ    = $(patsubst asm/%.asm,build/obj/%.o,$(DASMS))
 CSRC    = $(wildcard src/*.c)
 AOBJ    = $(patsubst asm/%.asm,build/obj/%.o,$(ASMS))
-COBJ    = $(patsubst src/%.c,build/obj/%.o,$(CSRC))
+COBJ    = $(patsubst src/%.c,build/cobj/%.o,$(CSRC))
 
 all: build/pod
 
@@ -25,24 +25,28 @@ build/obj:
 build/obj/%.o: asm/%.asm asm/pod.i | build/obj
 	$(VSC) asm -iasm/ -obuild/obj/$*.o $< > build/obj/$*.alog 2>&1 || (cat build/obj/$*.alog; exit 1)
 
-build/obj/%.o: src/%.c $(wildcard include/*.h) | build/obj
-	$(VSC) sc $(CFLAGS) OBJNAME=build/obj/$*.o $< > build/obj/$*.clog 2>&1 || (cat build/obj/$*.clog; exit 1)
+build/cobj:
+	mkdir -p build/cobj
+
+build/cobj/%.o: src/%.c $(wildcard include/*.h) | build/cobj
+	$(VSC) sc $(CFLAGS) OBJNAME=build/cobj/$*.o $< > build/cobj/$*.clog 2>&1 || (cat build/cobj/$*.clog; exit 1)
 
 build/pod.with: $(AOBJ) $(COBJ) $(DOBJ)
 	echo "FROM" > $@
 	for o in $(AOBJ) $(COBJ) $(DOBJ); do echo "  $$o" >> $@; done
 	echo "LIB SC:lib/sc.lib SC:lib/amiga.lib" >> $@
 	echo "TO build/pod" >> $@
-	echo "NOICONS SMALLCODE SMALLDATA MAP build/pod.map HLSXF PLAIN" >> $@
+	echo "NOICONS SMALLCODE SMALLDATA ADDSYM MAP build/pod.map HLSXF PLAIN" >> $@
 
 build/pod: build/pod.with
-	$(VSC) slink WITH build/pod.with > build/slink.log 2>&1; cat build/slink.log | tail -5
+	$(VSC) slink WITH build/pod.with < /dev/null > build/slink.log 2>&1; tail -3 build/slink.log
+	@if grep -q "Undefined symbols" build/slink.log; then grep -A20 "Undefined symbols" build/slink.log; rm -f build/pod; exit 1; fi
 	test -f build/pod
 
 verify:
 	tools/rt.sh && python3 -I tools/cmp_exe.py orig/pod.exe build/verify.exe
 
 clean:
-	rm -rf build/obj build/pod build/pod.with build/pod.map
+	rm -rf build/obj build/cobj build/pod build/pod.with build/pod.map
 
 .PHONY: all verify clean

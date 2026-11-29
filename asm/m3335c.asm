@@ -26,7 +26,7 @@
 	xref	_DAT_732d6
 	xref	_DAT_732da
 	xref	_DAT_734e6
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757c2
 	xref	_DAT_757c6
 	xref	_DAT_77a6e
@@ -69,7 +69,7 @@ _LAB_333b6:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.w	76(a0,d0.l)
 	beq.w	_LAB_334d4
 	addq.w	#1,-20(a5)
@@ -97,7 +97,7 @@ _LAB_33416:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.w	76(a0,d0.l),-(sp)
 	jsr	_ALV_701f2(a4)
 	addq.w	#2,sp
@@ -219,7 +219,7 @@ _LAB_33550:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d1
 	move.w	76(a0,d0.l),d1
 	move.l	d1,-(sp)
@@ -232,7 +232,7 @@ _LAB_33550:
 	move.w	-114(a5),d0
 	move.l	d0,-(sp)
 	pea	-4(a5)
-	pea	_DAT_757a8(a4)
+	pea	_CurrentPlayer(a4)
 	jsr	_ALV_7053a(a4)
 	moveq	#1,d3
 	moveq	#1,d7
@@ -244,7 +244,7 @@ _LAB_335d6:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.w	76(a0,d0.l)
 	bls.w	_LAB_335ec
 	moveq	#0,d7

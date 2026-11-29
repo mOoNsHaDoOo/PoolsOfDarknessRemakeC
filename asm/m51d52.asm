@@ -5,13 +5,12 @@
 	include	"pod.i"
 
 	xdef	_FUN_51d52
-	xdef	_FUN_51db6
-	xdef	_FUN_51e4e
+	xdef	_LAB_51f36
+	xdef	_LAB_51f50
 	xref	_FUN_51b80
-	xref	_ALV_7088e
+	xref	_FUN_51db6
+	xref	_FUN_51e4e
 	xref	_ALV_70a20
-	xref	_ALV_70a74
-	xref	_ALV_70a98
 
 	section	text,code
 
@@ -56,166 +55,9 @@ _LAB_51db2:
 	moveq	#-1,d0
 	bra.w	_LAB_51da8
 
-;----------------------------------------------------------------------
-; _FUN_51db6   [$51db6]
-; called from: $70974, _FUN_26e6e, _FUN_2c020
-;----------------------------------------------------------------------
-_FUN_51db6:
-	link.w	a5,#$fffa
-	movem.l	d2-d4,-(sp)
-	move.w	8(a5),d2
-	move.w	10(a5),d4
-	move.w	#1,-(sp)
-	clr.l	-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	move.l	d0,d3
-	clr.w	-(sp)
-	move.w	d2,-(sp)
-	bsr.w	_FUN_51e4e
-	tst.l	d0
-	lea	12(sp),sp
-	ble.w	_LAB_51df8
-	move.w	#2,-(sp)
-	pea	-6(a5)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a98(a4)
-	cmpi.w	#2,d0
-	addq.w	#8,sp
-	beq.w	_LAB_51e02
-_LAB_51df8:
-	moveq	#-1,d0
-_LAB_51dfa:
-	movem.l	(sp)+,d2-d4
-	unlk	a5
-	rts
-_LAB_51e02:
-	subq.w	#1,-6(a5)
-	blt.w	_LAB_51e3e
-	move.w	#4,-(sp)
-	pea	-4(a5)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a98(a4)
-	cmpi.w	#4,d0
-	addq.w	#8,sp
-	beq.w	_LAB_51e22
-	moveq	#-1,d0
-	bra.w	_LAB_51dfa
-_LAB_51e22:
-	move.w	-4(a5),d0
-	cmp.w	d4,d0
-	bne.w	_LAB_51e3c
-	clr.w	-(sp)
-	move.l	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	move.w	-2(a5),d0
-	addq.w	#8,sp
-	bra.w	_LAB_51dfa
-_LAB_51e3c:
-	bra.w	_LAB_51e02
-_LAB_51e3e:
-	clr.w	-(sp)
-	move.l	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	moveq	#0,d0
-	addq.w	#8,sp
-	bra.w	_LAB_51dfa
+; _FUN_51db6 [$51db6-$51e4e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_51e4e   [$51e4e]
-; called from: $7097a, _FUN_26e6e, _FUN_2c020, _FUN_51db6, _FUN_52024
-;----------------------------------------------------------------------
-_FUN_51e4e:
-	link.w	a5,#$ffe8
-	movem.l	d2-d5,-(sp)
-	move.w	8(a5),d2
-	move.w	10(a5),d3
-	move.w	#1,-(sp)
-	clr.l	-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	move.l	d0,d4
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a98(a4)
-	cmpi.w	#$10,d0
-	lea	16(sp),sp
-	beq.w	_LAB_51e8e
-	moveq	#-1,d0
-_LAB_51e86:
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
-_LAB_51e8e:
-	cmpi.l	#$474c4942,-16(a5)
-	bne.w	_LAB_51e9e
-	tst.b	-6(a5)
-	beq.w	_LAB_51eb4
-_LAB_51e9e:
-	move.b	-6(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	pea	_LAB_51f36(pc)
-	jsr	_ALV_7088e(a4)
-	moveq	#-1,d0
-	addq.w	#6,sp
-	bra.w	_LAB_51e86
-_LAB_51eb4:
-	tst.w	d3
-	blt.w	_LAB_51ebe
-	cmp.w	-8(a5),d3
-	blt.w	_LAB_51ed2
-_LAB_51ebe:
-	move.w	-8(a5),-(sp)
-	move.w	d3,-(sp)
-	pea	_LAB_51f50(pc)
-	jsr	_ALV_7088e(a4)
-	moveq	#0,d0
-	addq.w	#8,sp
-	bra.w	_LAB_51e86
-_LAB_51ed2:
-	move.w	d3,d0
-	ext.l	d0
-	asl.l	#2,d0
-	add.l	d4,d0
-	move.l	d0,d5
-	addi.l	#$10,d5
-	clr.w	-(sp)
-	move.l	d5,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	cmp.l	d5,d0
-	addq.w	#8,sp
-	bne.w	_LAB_51f08
-	move.w	#8,-(sp)
-	pea	-24(a5)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a98(a4)
-	cmpi.w	#8,d0
-	addq.w	#8,sp
-	beq.w	_LAB_51f0e
-_LAB_51f08:
-	moveq	#-1,d0
-	bra.w	_LAB_51e86
-_LAB_51f0e:
-	clr.w	-(sp)
-	move.l	d4,d0
-	add.l	-24(a5),d0
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)
-	tst.l	d0
-	addq.w	#8,sp
-	bge.w	_LAB_51f2a
-	moveq	#-1,d0
-	bra.w	_LAB_51e86
-_LAB_51f2a:
-	move.l	-20(a5),d0
-	sub.l	-24(a5),d0
-	bra.w	_LAB_51e86
+; _FUN_51e4e [$51e4e-$51f36] is implemented in C (src/)
 _LAB_51f36:
 	dc.b	'Invalid Library File (%d)',0
 _LAB_51f50:

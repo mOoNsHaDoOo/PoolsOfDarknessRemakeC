@@ -4,213 +4,71 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2e420
-	xdef	_FUN_2e46a
+	xdef	_LAB_2e53c
 	xdef	_FUN_2e540
-	xdef	_FUN_2e55c
+	xdef	_LAB_2e5a8
 	xdef	_FUN_2e5aa
 	xdef	_FUN_2e61c
 	xdef	_FUN_2e620
 	xdef	_FUN_2e6de
 	xdef	_FUN_2e720
-	xdef	_FUN_2e7e6
-	xdef	_FUN_2e800
-	xdef	_FUN_2e856
-	xdef	_FUN_2e900
-	xdef	_FUN_2e990
 	xdef	_FUN_2ea04
 	xdef	_FUN_2ea6a
 	xdef	_FUN_2ebc0
-	xref	_FUN_2d2e0
 	xref	_FUN_2ddd0
-	xref	_ALV_70060
+	xref	_FUN_2e420
+	xref	_FUN_2e46a
+	xref	_FUN_2e55c
+	xref	_FUN_2e7e6
+	xref	_FUN_2e800
+	xref	_FUN_2e856
+	xref	_FUN_2e900
+	xref	_FUN_2e990
 	xref	_ALV_70066
 	xref	_ALV_7006c
-	xref	_ALV_70072
-	xref	_ALV_70078
-	xref	_ALV_7008a
 	xref	_ALV_70090
 	xref	_ALV_70096
-	xref	_ALV_7009c
 	xref	_ALV_700a2
 	xref	_ALV_700a8
 	xref	_ALV_700ae
-	xref	_ALV_700ba
-	xref	_ALV_700d8
-	xref	_ALV_701c2
 	xref	_ALV_701f2
-	xref	_ALV_7028e
-	xref	_ALV_702e2
 	xref	_ALV_70372
 	xref	_ALV_7037e
 	xref	_ALV_703a2
 	xref	_ALV_704c2
 	xref	_ALV_704e6
 	xref	_ALV_704ec
-	xref	_ALV_70564
 	xref	_ALV_7059a
 	xref	_ALV_705d0
-	xref	_ALV_705f4
-	xref	_ALV_705fa
-	xref	_ALV_7060c
-	xref	_ALV_70612
 	xref	_ALV_706cc
-	xref	_ALV_707a4
-	xref	_ALV_707aa
-	xref	_ALV_7082e
-	xref	_ALV_709fc
-	xref	_ALV_70a26
 	xref	_ALV_70be8
-	xref	_DAT_74e19
-	xref	_DAT_74e1a
-	xref	_DAT_757a8
 	xref	_DAT_757ac
 	xref	_DAT_757b0
-	xref	_DAT_75b12
 	xref	_DAT_75e24
-	xref	_DAT_75f2c
-	xref	_DAT_76950
-	xref	_DAT_76951
 	xref	_DAT_76ad4
-	xref	_DAT_76ea2
 	xref	_DAT_76ea4
 	xref	_DAT_76eab
-	xref	_DAT_76eac
 	xref	_DAT_76ead
 	xref	_DAT_76eec
 	xref	_DAT_76eed
-	xref	_DAT_76eee
 	xref	_DAT_76f2d
 	xref	_DAT_76f2e
-	xref	_DAT_76f2f
 	xref	_DAT_76f6e
 	xref	_DAT_76f96
 	xref	_DAT_772b6
-	xref	_DAT_772b8
-	xref	_DAT_772b9
 	xref	_DAT_772bc
-	xref	_DAT_772bf
 	xref	_DAT_772c0
 	xref	_DAT_772c1
-	xref	_DAT_77433
-	xref	_DAT_77434
-	xref	_DAT_7743a
-	xref	_DAT_7743c
 	xref	_DAT_7743e
 	xref	_DAT_7759e
 	xref	_DAT_7759f
-	xref	_DAT_77936
-	xref	_DAT_779c0
 	xref	_DAT_77a05
-	xref	_DAT_77a0a
-	xref	_DAT_77a1c
-	xref	_DAT_77a1d
-	xref	_DAT_77a4a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2e420   [$2e420]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e420:
-	movea.l	_DAT_757ac(a4),a0
-	tst.b	55(a0)
-	bls.w	_LAB_2e464
-	movea.l	_DAT_757ac(a4),a0
-	adda.l	#$37,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	pea	_DAT_772b8(a4)
-	movea.l	_DAT_757ac(a4),a0
-	moveq	#0,d0
-	move.b	55(a0),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_77a1c(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_77a1d(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7008a(a4)
-	lea	10(sp),sp
-_LAB_2e464:
-	addq.w	#1,_DAT_76ea4(a4)
-	rts
+; _FUN_2e420 [$2e420-$2e46a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2e46a   [$2e46a]
-; called from: _FUN_2e540
-;----------------------------------------------------------------------
-_FUN_2e46a:
-	movem.l	d2,-(sp)
-	move.b	9(sp),d2
-	jsr	_ALV_709fc(a4)
-	cmpi.b	#$ff,d2
-	beq.w	_LAB_2e4f6
-	move.b	#1,_DAT_77433(a4)
-	move.b	#1,_DAT_772b9(a4)
-	move.b	#1,_DAT_772b6(a4)
-	cmpi.b	#$f0,d2
-	bcs.w	_LAB_2e4c4
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7060c(a4)
-	jsr	_ALV_70612(a4)
-	move.b	#1,_DAT_77433(a4)
-	cmpi.b	#3,_DAT_75b12(a4)
-	addq.w	#2,sp
-	bne.w	_LAB_2e4b8
-	jsr	_ALV_70564(a4)
-	bra.w	_LAB_2e4be
-_LAB_2e4b8:
-	move.b	#1,_DAT_77936(a4)
-_LAB_2e4be:
-	clr.b	_DAT_76ea2(a4)
-	bra.w	_LAB_2e4f4
-_LAB_2e4c4:
-	pea	_DAT_77434(a4)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	pea	_LAB_2e53c(pc)
-	jsr	_ALV_705fa(a4)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#3,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_705f4(a4)
-	move.b	#1,_DAT_77433(a4)
-	lea	20(sp),sp
-_LAB_2e4f4:
-	bra.w	_LAB_2e536
-_LAB_2e4f6:
-	cmpi.b	#4,_DAT_7743c(a4)
-	bne.w	_LAB_2e506
-	cmpi.b	#4,_DAT_75b12(a4)
-	bne.w	_LAB_2e52e
-_LAB_2e506:
-	tst.b	_DAT_772b6(a4)
-	bne.w	_LAB_2e512
-	tst.b	_DAT_7743a(a4)
-	beq.w	_LAB_2e52e
-_LAB_2e512:
-	clr.b	_DAT_76950(a4)
-	move.b	#1,_DAT_77433(a4)
-	move.b	#1,_DAT_76ea2(a4)
-	jsr	_ALV_70060(a4)
-	clr.b	_DAT_772b6(a4)
-	clr.b	_DAT_7743a(a4)
-_LAB_2e52e:
-	clr.b	_DAT_772b8(a4)
-	clr.b	_DAT_772b9(a4)
-_LAB_2e536:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_2e46a [$2e46a-$2e53c] is implemented in C (src/)
 _LAB_2e53c:
 	dc.b	$50,$49,$43,$00
 
@@ -225,40 +83,11 @@ _FUN_2e540:
 	jsr	_ALV_7006c(a4)
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_FUN_2e46a(pc)
+	jsr	_FUN_2e46a
 	addq.w	#4,sp
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2e55c   [$2e55c]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e55c:
-	movem.l	d2-d3,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)
-	moveq	#0,d0
-	move.b	_DAT_76f2e(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eed(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)
-	move.w	d0,d3
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_2e5a8(pc)
-	jsr	_FUN_2d2e0
-	move.w	d0,d2
-	moveq	#0,d0
-	move.b	_DAT_76eac(a4),d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_70096(a4)
-	lea	20(sp),sp
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_2e55c [$2e55c-$2e5a8] is implemented in C (src/)
 _LAB_2e5a8:
 	dc.b	$00,$00
 
@@ -495,211 +324,15 @@ _LAB_2e7e0:
 	movem.l	(sp)+,d2-d3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_2e7e6   [$2e7e6]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e7e6:
-	addq.w	#1,_DAT_76ea4(a4)
-	moveq	#0,d0
-	move.b	_DAT_7759e(a4),d0
-	lea	_DAT_772bf(a4),a0
-	tst.b	-21(a0,d0.w)
-	bne.w	_LAB_2e7fe
-	jsr	_ALV_700d8(a4)
-_LAB_2e7fe:
-	rts
+; _FUN_2e7e6 [$2e7e6-$2e800] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2e800   [$2e800]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e800:
-	movem.l	d2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	_DAT_77a0a(a4),22(a0)
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d2
-	move.b	d2,_DAT_77a0a(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70078(a4)
-	jsr	_ALV_70072(a4)
-	move.b	#1,_DAT_74e1a(a4)
-	move.b	#1,_DAT_74e19(a4)
-	clr.w	-(sp)
-	move.w	#2,-(sp)
-	pea	_DAT_772b8(a4)
-	jsr	_ALV_70a26(a4)
-	lea	14(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_2e800 [$2e800-$2e856] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2e856   [$2e856]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e856:
-	movem.l	d2-d3,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d2
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d3
-	cmpi.b	#$7f,d2
-	addq.w	#6,sp
-	bcc.w	_LAB_2e8a4
-	movea.l	_DAT_757ac(a4),a0
-	tst.b	34(a0)
-	beq.w	_LAB_2e8a4
-	movea.l	_DAT_757ac(a4),a0
-	move.b	d2,19(a0)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_707aa(a4)
-	movea.l	_DAT_757ac(a4),a0
-	clr.b	3(a0)
-	addq.w	#2,sp
-_LAB_2e8a4:
-	cmpi.b	#$ff,d3
-	beq.w	_LAB_2e8ce
-	moveq	#0,d0
-	move.b	d3,d0
-	cmp.w	_DAT_75f2c(a4),d0
-	beq.w	_LAB_2e8ce
-	pea	_DAT_77a4a(a4)
-	jsr	_ALV_702e2(a4)
-	clr.b	_DAT_76951(a4)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_707a4(a4)
-	addq.w	#8,sp
-_LAB_2e8ce:
-	cmpi.b	#3,_DAT_7743c(a4)
-	bne.w	_LAB_2e8fa
-	cmpi.b	#3,_DAT_75b12(a4)
-	beq.w	_LAB_2e8fa
-	tst.b	_DAT_779c0(a4)
-	beq.w	_LAB_2e8fa
-	jsr	_ALV_7082e(a4)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_701c2(a4)
-	jsr	_ALV_7028e(a4)
-	clr.b	_DAT_779c0(a4)
-	addq.w	#4,sp
-_LAB_2e8fa:
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_2e856 [$2e856-$2e900] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2e900   [$2e900]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e900:
-	link.w	a5,#$fff8
-	movem.l	d2,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.w	d0,-8(a5)
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.w	d0,-6(a5)
-	moveq	#0,d0
-	move.b	_DAT_76f2f(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eee(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)
-	move.w	d0,-4(a5)
-	cmpi.b	#$2f,_DAT_7759e(a4)
-	lea	10(sp),sp
-	bne.w	_LAB_2e958
-	move.w	-8(a5),d0
-	and.w	-6(a5),d0
-	move.b	d0,d2
-	bra.w	_LAB_2e962
-_LAB_2e958:
-	move.w	-8(a5),d0
-	or.w	-6(a5),d0
-	move.b	d0,d2
-_LAB_2e962:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_700ba(a4)
-	moveq	#0,d0
-	move.b	_DAT_76ead(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),-(sp)
-	jsr	_ALV_70096(a4)
-	lea	10(sp),sp
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_2e900 [$2e900-$2e990] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_2e990   [$2e990]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_2e990:
-	movem.l	d2-d6,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)
-	moveq	#0,d0
-	move.b	_DAT_76f2d(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eec(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)
-	move.w	d0,d2
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d6
-	moveq	#0,d0
-	move.b	_DAT_76f2f(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eee(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)
-	move.w	d0,d3
-	moveq	#0,d0
-	move.b	d6,d0
-	move.w	d0,d4
-	add.w	d2,d4
-	moveq	#0,d0
-	move.b	_DAT_76ead(a4),d0
-	move.w	d0,-(sp)
-	move.w	d4,-(sp)
-	jsr	_ALV_7009c(a4)
-	move.w	d0,d5
-	moveq	#0,d0
-	move.b	_DAT_76ead(a4),d0
-	move.w	d0,-(sp)
-	move.w	d5,-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_70096(a4)
-	lea	22(sp),sp
-	movem.l	(sp)+,d2-d6
-	rts
+; _FUN_2e990 [$2e990-$2ea04] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2ea04   [$2ea04]

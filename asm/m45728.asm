@@ -5,16 +5,17 @@
 	include	"pod.i"
 
 	xdef	_FUN_45728
-	xdef	_FUN_45842
-	xdef	_FUN_45896
 	xdef	_FUN_45944
 	xdef	_FUN_45cf0
 	xdef	_FUN_45db4
 	xdef	_FUN_45e88
-	xdef	_FUN_46052
+	xdef	_LAB_4612e
 	xref	_FUN_44fde
 	xref	_FUN_452ee
 	xref	_FUN_45490
+	xref	_FUN_45842
+	xref	_FUN_45896
+	xref	_FUN_46052
 	xref	_ALV_70108
 	xref	_ALV_7011a
 	xref	_ALV_70120
@@ -24,28 +25,22 @@
 	xref	_ALV_701e6
 	xref	_ALV_7024c
 	xref	_ALV_70282
-	xref	_ALV_70288
-	xref	_ALV_7029a
 	xref	_ALV_70594
-	xref	_ALV_70660
 	xref	_ALV_706cc
 	xref	_ALV_707ec
 	xref	_ALV_70be8
 	xref	_DAT_721a8
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_72fe6
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757c2
 	xref	_DAT_757ee
-	xref	_DAT_757f2
 	xref	_DAT_758e2
 	xref	_DAT_76968
 	xref	_DAT_76ad2
 	xref	_DAT_76c52
 	xref	_DAT_779be
 	xref	_DAT_77a3e
-	xref	_DAT_77a6e
 	xref	_DAT_77b7c
 	xref	_DAT_77b80
 	xref	_DAT_77c14
@@ -77,13 +72,13 @@ _LAB_45752:
 _LAB_4575a:
 	pea	-4(a5)
 	move.w	#$10,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7024c(a4)
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_4579a
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707ec(a4)
 	tst.b	d0
 	addq.w	#6,sp
@@ -132,7 +127,7 @@ _LAB_457e8:
 	moveq	#0,d1
 	move.b	62(a0,d0.w),d1
 	move.w	d1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_44fde
 	tst.b	d0
 	addq.w	#8,sp
@@ -159,110 +154,9 @@ _LAB_45838:
 _LAB_4583e:
 	bra.w	_LAB_45752
 
-;----------------------------------------------------------------------
-; _FUN_45842   [$45842]
-; called from: _FUN_45944
-;----------------------------------------------------------------------
-_FUN_45842:
-	movem.l	d2-d3,-(sp)
-	move.b	13(sp),d3
-	moveq	#0,d2
-_LAB_4584c:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77c14(a4),a0
-	clr.l	0(a0,d0.l)
-	addq.w	#1,d2
-	cmpi.w	#$32,d2
-	ble.w	_LAB_4584c
-	clr.b	_DAT_77d77(a4)
-	movea.l	_DAT_77a3e(a4),a0
-	move.l	66(a0),_DAT_77a3e(a4)
-_LAB_45870:
-	tst.l	_DAT_77a3e(a4)
-	beq.w	_LAB_45890
-	clr.w	-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45728(pc)
-	movea.l	_DAT_77a3e(a4),a0
-	move.l	66(a0),_DAT_77a3e(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_45870
-_LAB_45890:
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_45842 [$45842-$45896] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_45896   [$45896]
-; called from: _FUN_45944
-;----------------------------------------------------------------------
-_FUN_45896:
-	movem.l	d2-d4/a2,-(sp)
-	move.b	21(sp),d2
-	move.b	23(sp),d3
-	moveq	#0,d4
-_LAB_458a4:
-	move.w	d4,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77c14(a4),a0
-	clr.l	0(a0,d0.l)
-	addq.w	#1,d4
-	cmpi.w	#$32,d4
-	ble.w	_LAB_458a4
-	clr.b	_DAT_77d77(a4)
-	movea.l	_DAT_757a8(a4),a0
-	move.l	8(a0),_DAT_77a3e(a4)
-_LAB_458c8:
-	tst.l	_DAT_77a3e(a4)
-	beq.w	_LAB_4593e
-	move.l	_DAT_77a3e(a4),-(sp)
-	jsr	_ALV_70660(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_45932
-	movea.l	_DAT_77a3e(a4),a0
-	cmpi.b	#$49,46(a0)
-	bne.w	_LAB_45920
-	movea.l	_DAT_77a3e(a4),a2
-	movea.l	_DAT_77a3e(a4),a0
-	move.l	66(a0),_DAT_77a3e(a4)
-_LAB_458f6:
-	tst.l	_DAT_77a3e(a4)
-	beq.w	_LAB_4591a
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45728(pc)
-	movea.l	_DAT_77a3e(a4),a0
-	move.l	66(a0),_DAT_77a3e(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_458f6
-_LAB_4591a:
-	move.l	a2,_DAT_77a3e(a4)
-	bra.w	_LAB_45932
-_LAB_45920:
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45728(pc)
-	addq.w	#4,sp
-_LAB_45932:
-	movea.l	_DAT_77a3e(a4),a0
-	move.l	42(a0),_DAT_77a3e(a4)
-	bra.w	_LAB_458c8
-_LAB_4593e:
-	movem.l	(sp)+,d2-d4/a2
-	rts
+; _FUN_45896 [$45896-$45944] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_45944   [$45944]
@@ -287,33 +181,33 @@ _LAB_4596c:
 _LAB_45970:
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	tst.b	0(a0,d0.l)
 	bls.w	_LAB_459d8
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	andi.w	#$7f,d1
 	move.w	d1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_44fde
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_459d8
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	cmpi.b	#$80,0(a0,d0.l)
 	bcc.w	_LAB_459d8
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
@@ -332,7 +226,7 @@ _LAB_459e4:
 _LAB_459e8:
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	move.b	0(a0,d0.l),d0
 	andi.b	#$80,d0
@@ -340,20 +234,20 @@ _LAB_459e8:
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	andi.w	#$7f,d1
 	move.w	d1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_44fde
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_45a40
 	moveq	#0,d0
 	move.w	d2,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$cc,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
@@ -375,7 +269,7 @@ _LAB_45a52:
 	lsr.w	#3,d0
 	moveq	#0,d1
 	move.w	d0,d1
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$159,a0
 	move.b	0(a0,d1.l),d1
 	ext.w	d1
@@ -393,14 +287,14 @@ _LAB_45a52:
 	moveq	#0,d0
 	move.w	d2,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	0(a0,d0.l),d0
 	ext.w	d0
 	muls.w	#9,d0
 	moveq	#0,d1
 	move.w	d2,d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.l	d0,-(sp)
 	moveq	#0,d0
 	move.b	1(a0,d1.l),d0
@@ -408,13 +302,13 @@ _LAB_45a52:
 	ext.l	d0
 	move.l	(sp)+,d1
 	add.l	d0,d1
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$169,a0
 	tst.b	0(a0,d1.l)
 	bls.w	_LAB_45ae4
 	clr.w	-(sp)
 	move.w	d2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_44fde
 	tst.b	d0
 	addq.w	#8,sp
@@ -438,21 +332,21 @@ _LAB_45af2:
 	bra.w	_LAB_45be0
 _LAB_45b06:
 	clr.w	-(sp)
-	jsr	_FUN_45842(pc)
+	jsr	_FUN_45842
 	moveq	#0,d6
 	addq.w	#2,sp
 	bra.w	_LAB_45be0
 _LAB_45b14:
 	move.w	#1,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_45896(pc)
+	jsr	_FUN_45896
 	moveq	#0,d6
 	addq.w	#4,sp
 	bra.w	_LAB_45be0
 _LAB_45b26:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_45896(pc)
+	jsr	_FUN_45896
 	moveq	#0,d6
 	addq.w	#4,sp
 	bra.w	_LAB_45be0
@@ -463,18 +357,18 @@ _LAB_45b3e:
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	1(a0,d0.l),d3
 	moveq	#0,d0
 	move.b	d3,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$17a,a0
 	tst.b	0(a0,d0.w)
 	bls.w	_LAB_45bb6
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmpi.b	#2,0(a0,d0.l)
 	bne.w	_LAB_45bb6
 	moveq	#0,d0
@@ -482,7 +376,7 @@ _LAB_45b3e:
 	subq.w	#1,d0
 	ext.l	d0
 	divs.w	#8,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$159,a0
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
@@ -539,7 +433,7 @@ _LAB_45be0:
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	1(a0,d1.l),d3
 	move.l	_DAT_757c2(a4),-(sp)
 	move.w	#$2e,-(sp)
@@ -554,7 +448,7 @@ _LAB_45be0:
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	moveq	#0,d0
 	move.b	1(a0,d1.l),d0
 	muls.w	#$29,d0
@@ -580,7 +474,7 @@ _LAB_45c68:
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	1(a0,d1.l),d3
 _LAB_45c90:
 	cmp.b	d3,d5
@@ -637,7 +531,7 @@ _FUN_45cf0:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	addq.w	#4,sp
 	move.w	d1,-(sp)
 	moveq	#0,d1
@@ -647,7 +541,7 @@ _FUN_45cf0:
 	moveq	#0,d1
 	move.b	d3,d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	2(a0,d1.l),d0
@@ -659,7 +553,7 @@ _LAB_45d42:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.l	d0,-(sp)
 	moveq	#0,d0
 	move.l	(sp)+,d1
@@ -672,7 +566,7 @@ _LAB_45d42:
 	moveq	#0,d1
 	move.b	d3,d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	2(a0,d1.l),d0
@@ -693,7 +587,7 @@ _LAB_45d8a:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	tst.b	6(a0,d0.l)
 	beq.w	_LAB_45da0
 	moveq	#1,d2
@@ -759,7 +653,7 @@ _LAB_45e16:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	addq.w	#4,sp
 	move.w	d1,-(sp)
 	moveq	#0,d1
@@ -769,7 +663,7 @@ _LAB_45e16:
 	moveq	#0,d1
 	move.b	d3,d1
 	asl.l	#4,d1
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	4(a0,d1.l),d0
@@ -844,7 +738,7 @@ _LAB_45ed4:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	tst.b	8(a0,d0.l)
 	bne.w	_LAB_45efa
 	moveq	#0,d4
@@ -854,7 +748,7 @@ _LAB_45efa:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	9(a0,d0.l),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -870,7 +764,7 @@ _LAB_45f24:
 	moveq	#0,d0
 	move.b	_DAT_758e2(a4),d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	cmpi.b	#$ff,2(a0,d0.l)
 	bne.w	_LAB_45f98
 	moveq	#0,d0
@@ -900,7 +794,7 @@ _LAB_45f24:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7011a(a4)
 	tst.b	d0
 	lea	20(sp),sp
@@ -916,7 +810,7 @@ _LAB_45f98:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	8(a0,d0.l),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -934,7 +828,7 @@ _LAB_45fd0:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	tst.b	10(a0,d0.l)
 	bls.w	_LAB_46040
 	move.l	38(sp),-(sp)
@@ -944,7 +838,7 @@ _LAB_45fd0:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	8(a0,d0.l),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -963,7 +857,7 @@ _LAB_45fd0:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	moveq	#0,d1
 	move.b	10(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -982,88 +876,7 @@ _LAB_46042:
 	clr.w	_DAT_76ad2(a4)
 	bra.w	_LAB_45eae
 
-;----------------------------------------------------------------------
-; _FUN_46052   [$46052]
-; called from: $7068c, _FUN_1349a, _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_46052:
-	movem.l	a2,-(sp)
-	movea.l	12(sp),a2
-	move.l	_DAT_757a8(a4),_DAT_757f2(a4)
-	move.b	#1,_DAT_76c52(a4)
-	move.b	#1,(a2)
-	moveq	#0,d0
-	move.b	9(sp),d0
-	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
-	move.b	7(a0,d0.l),d0
-	ext.w	d0
-	bra.w	_LAB_46116
-_LAB_46080:
-	bra.w	_LAB_46128
-_LAB_46084:
-	jsr	_ALV_70288(a4)
-	tst.l	_DAT_77a6e(a4)
-	beq.w	_LAB_46094
-	move.l	_DAT_77a6e(a4),_DAT_757f2(a4)
-_LAB_46094:
-	pea	_DAT_757f2(a4)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	pea	_LAB_4612e(pc)
-	jsr	_ALV_7029a(a4)
-	move.l	_DAT_757f2(a4),_DAT_77a6e(a4)
-	tst.l	_DAT_757f2(a4)
-	lea	12(sp),sp
-	bne.w	_LAB_460be
-	clr.b	_DAT_76c52(a4)
-	clr.b	(a2)
-_LAB_460be:
-	bra.w	_LAB_46128
-_LAB_460c0:
-	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	move.l	_DAT_757a4(a4),0(a0,d0.l)
-_LAB_460d2:
-	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	movea.l	0(a0,d0.l),a0
-	tst.l	(a0)
-	beq.w	_LAB_46110
-	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	movea.l	0(a0,d0.l),a0
-	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
-	addq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a1
-	move.l	(a0),0(a1,d0.l)
-	addq.b	#1,_DAT_76c52(a4)
-	bra.w	_LAB_460d2
-_LAB_46110:
-	bra.w	_LAB_46128
-_LAB_46112:
-	clr.b	(a2)
-	bra.w	_LAB_46128
-_LAB_46116:
-	subq.w	#1,d0
-	beq.w	_LAB_46080
-	subq.w	#1,d0
-	beq.w	_LAB_46084
-	subq.w	#1,d0
-	beq.w	_LAB_460c0
-	bra.w	_LAB_46112
-_LAB_46128:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_46052 [$46052-$4612e] is implemented in C (src/)
 _LAB_4612e:
 	dc.b	'Cast Spell on whom',0
 	dc.b	$00

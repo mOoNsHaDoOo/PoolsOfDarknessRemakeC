@@ -5,16 +5,16 @@
 	include	"pod.i"
 
 	xdef	_FUN_46142
-	xdef	_FUN_46516
-	xdef	_FUN_46552
-	xdef	_FUN_46588
 	xdef	_FUN_46614
 	xdef	_FUN_46a3e
-	xdef	_FUN_46bea
-	xdef	_FUN_46bec
-	xdef	_FUN_46c60
 	xdef	_FUN_46cea
 	xref	_FUN_45db4
+	xref	_FUN_46516
+	xref	_FUN_46552
+	xref	_FUN_46588
+	xref	_FUN_46bea
+	xref	_FUN_46bec
+	xref	_FUN_46c60
 	xref	_ALV_70120
 	xref	_ALV_7013e
 	xref	_ALV_70162
@@ -32,7 +32,6 @@
 	xref	_ALV_7033c
 	xref	_ALV_70354
 	xref	_ALV_7036c
-	xref	_ALV_70474
 	xref	_ALV_7047a
 	xref	_ALV_70480
 	xref	_ALV_70486
@@ -57,12 +56,11 @@
 	xref	_DAT_71c2c
 	xref	_DAT_71c35
 	xref	_DAT_7250a
-	xref	_DAT_72726
+	xref	_SpellTable
 	xref	_DAT_73180
 	xref	_DAT_73188
 	xref	_DAT_73190
 	xref	_DAT_73198
-	xref	_DAT_731a0
 	xref	_DAT_73292
 	xref	_DAT_73296
 	xref	_DAT_7329a
@@ -73,13 +71,12 @@
 	xref	_DAT_732ae
 	xref	_DAT_74ffc
 	xref	_DAT_757a2
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757ee
 	xref	_DAT_758e2
 	xref	_DAT_758e4
 	xref	_DAT_75b12
-	xref	_DAT_75cf4
 	xref	_DAT_75cf8
 	xref	_DAT_75e25
 	xref	_DAT_75e2a
@@ -102,14 +99,14 @@ _FUN_46142:
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	37(sp),d2
 	movea.l	42(sp),a3
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	moveq	#1,d6
 	cmpi.b	#5,_DAT_75b12(a4)
 	beq.w	_LAB_4621a
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	tst.b	7(a0,d0.l)
 	bne.w	_LAB_4621a
 	tst.b	_DAT_779be(a4)
@@ -468,128 +465,11 @@ _LAB_46510:
 	movem.l	(sp)+,d2-d7/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_46516   [$46516]
-; called from: _FUN_46614
-;----------------------------------------------------------------------
-_FUN_46516:
-	movem.l	a2,-(sp)
-	movea.l	16(sp),a2
-	move.b	9(sp),d0
-	ext.w	d0
-	move.w	d0,(a2)
-	move.b	11(sp),d0
-	ext.w	d0
-	move.w	d0,2(a2)
-	move.b	13(sp),d0
-	ext.w	d0
-	move.w	d0,4(a2)
-	move.b	15(sp),d0
-	ext.w	d0
-	move.w	d0,6(a2)
-	move.l	a2,-(sp)
-	jsr	_ALV_70474(a4)
-	addq.w	#4,sp
-	movem.l	(sp)+,a2
-	rts
+; _FUN_46516 [$46516-$46552] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_46552   [$46552]
-; called from: _FUN_46614
-;----------------------------------------------------------------------
-_FUN_46552:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a2
-	movea.l	16(sp),a3
-	cmpi.b	#$31,(a2)
-	ble.w	_LAB_4656a
-	move.b	#$31,(a2)
-	bra.w	_LAB_46570
-_LAB_4656a:
-	tst.b	(a2)
-	bge.w	_LAB_46570
-	clr.b	(a2)
-_LAB_46570:
-	cmpi.b	#$18,(a3)
-	ble.w	_LAB_4657c
-	move.b	#$18,(a3)
-	bra.w	_LAB_46582
-_LAB_4657c:
-	tst.b	(a3)
-	bge.w	_LAB_46582
-	clr.b	(a3)
-_LAB_46582:
-	movem.l	(sp)+,a2-a3
-	rts
+; _FUN_46552 [$46552-$46588] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_46588   [$46588]
-; called from: _FUN_46614
-;----------------------------------------------------------------------
-_FUN_46588:
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	32(sp),a2
-	move.l	36(sp),d6
-	movea.l	40(sp),a3
-	move.l	44(sp),d4
-	move.l	48(sp),d5
-_LAB_465a0:
-	move.l	d4,-(sp)
-	jsr	_ALV_7047a(a4)
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_465b0
-	moveq	#1,d0
-	bra.w	_LAB_465b2
-_LAB_465b0:
-	moveq	#0,d0
-_LAB_465b2:
-	movea.l	d5,a0
-	move.b	d0,(a0)
-	movea.l	d5,a0
-	tst.b	(a0)
-	bne.w	_LAB_46608
-	move.l	d6,-(sp)
-	move.l	a3,-(sp)
-	movea.l	d4,a0
-	move.w	16(a0),-(sp)
-	movea.l	d4,a0
-	move.w	14(a0),-(sp)
-	jsr	_ALV_70714(a4)
-	moveq	#1,d2
-	moveq	#0,d3
-	tst.b	(a3)
-	lea	12(sp),sp
-	bls.w	_LAB_46608
-_LAB_465dc:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.b	-1(a2,d0.w),d0
-	cmp.b	(a3),d0
-	bne.w	_LAB_465ec
-	moveq	#1,d3
-	bra.w	_LAB_46604
-_LAB_465ec:
-	moveq	#0,d0
-	move.b	d2,d0
-	tst.b	-1(a2,d0.w)
-	bne.w	_LAB_46602
-	moveq	#0,d0
-	move.b	d2,d0
-	move.b	(a3),-1(a2,d0.w)
-	moveq	#1,d3
-	bra.w	_LAB_46604
-_LAB_46602:
-	addq.b	#1,d2
-_LAB_46604:
-	tst.b	d3
-	beq.w	_LAB_465dc
-_LAB_46608:
-	movea.l	d5,a0
-	tst.b	(a0)
-	beq.w	_LAB_465a0
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
+; _FUN_46588 [$46588-$46614] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_46614   [$46614]
@@ -612,7 +492,7 @@ _FUN_46614:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516(pc)
+	jsr	_FUN_46516
 	lea	12(sp),sp
 _LAB_4664a:
 	pea	-28(a5)
@@ -722,7 +602,7 @@ _LAB_46752:
 _LAB_46756:
 	pea	15(a5)
 	pea	13(a5)
-	jsr	_FUN_46552(pc)
+	jsr	_FUN_46552
 	moveq	#0,d0
 	move.b	19(a5),d0
 	move.w	d0,-114(a5)
@@ -749,7 +629,7 @@ _LAB_46756:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516(pc)
+	jsr	_FUN_46516
 	move.w	#$1e,-(sp)
 	pea	-110(a5)
 	jsr	_ALV_706cc(a4)
@@ -833,7 +713,7 @@ _LAB_46856:
 	move.b	d1,-2(a5)
 	pea	-2(a5)
 	pea	-1(a5)
-	jsr	_FUN_46552(pc)
+	jsr	_FUN_46552
 	moveq	#0,d0
 	move.b	d7,d0
 	lea	_DAT_73190(a4),a0
@@ -848,7 +728,7 @@ _LAB_46856:
 	move.b	d1,-4(a5)
 	pea	-4(a5)
 	pea	-3(a5)
-	jsr	_FUN_46552(pc)
+	jsr	_FUN_46552
 	pea	-28(a5)
 	move.b	-4(a5),d0
 	ext.w	d0
@@ -862,13 +742,13 @@ _LAB_46856:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516(pc)
+	jsr	_FUN_46516
 	pea	-29(a5)
 	pea	-28(a5)
 	pea	-111(a5)
 	pea	-112(a5)
 	pea	-110(a5)
-	jsr	_FUN_46588(pc)
+	jsr	_FUN_46588
 	cmpi.b	#2,17(a5)
 	lea	48(sp),sp
 	bls.w	_LAB_4696a
@@ -885,13 +765,13 @@ _LAB_46856:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516(pc)
+	jsr	_FUN_46516
 	pea	-29(a5)
 	pea	-28(a5)
 	pea	-111(a5)
 	pea	-112(a5)
 	pea	-110(a5)
-	jsr	_FUN_46588(pc)
+	jsr	_FUN_46588
 	lea	32(sp),sp
 _LAB_4696a:
 	cmpi.b	#$ff,17(a5)
@@ -942,7 +822,7 @@ _LAB_469de:
 	asl.l	#2,d1
 	lea	_DAT_75e2a(a4),a0
 	move.l	0(a0,d1.l),d1
-	cmp.l	_DAT_757a8(a4),d1
+	cmp.l	_CurrentPlayer(a4),d1
 	beq.w	_LAB_46a26
 	addq.b	#1,_DAT_76c52(a4)
 	moveq	#0,d0
@@ -1009,12 +889,12 @@ _LAB_46a4c:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7073e(a4)
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70738(a4)
 	addq.w	#4,sp
 	ext.w	d0
@@ -1039,7 +919,7 @@ _LAB_46ae2:
 	moveq	#0,d0
 	move.b	_DAT_758e2(a4),d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	9(a0,d0.l),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -1049,7 +929,7 @@ _LAB_46ae2:
 	moveq	#0,d0
 	move.b	_DAT_758e2(a4),d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	move.b	8(a0,d0.l),d4
 	addq.w	#8,sp
 _LAB_46b18:
@@ -1079,7 +959,7 @@ _LAB_46b48:
 	jsr	_ALV_70282(a4)
 	moveq	#0,d1
 	move.b	d0,d1
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	95(a0),d0
 	ext.w	d0
 	asl.w	#7,d0
@@ -1119,7 +999,7 @@ _LAB_46b8e:
 	moveq	#0,d0
 	move.b	_DAT_758e2(a4),d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	moveq	#0,d1
 	move.b	10(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -1134,114 +1014,11 @@ _LAB_46bdc:
 	movem.l	(sp)+,d2-d6/a2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_46bea (unreferenced)   [$46bea]
-;----------------------------------------------------------------------
-_FUN_46bea:
-	rts
+; _FUN_46bea [$46bea-$46bec] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_46bec   [$46bec]
-; called from: $70698, _FUN_157c4
-;----------------------------------------------------------------------
-_FUN_46bec:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.b	21(sp),d2
-	move.b	23(sp),d3
-	move.w	#$32,-(sp)
-	jsr	_ALV_702e8(a4)
-	tst.b	d3
-	addq.w	#2,sp
-	beq.w	_LAB_46c2c
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,_DAT_731a0(a4)
-	pea	_DAT_75cf4(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_702ee(a4)
-	lea	14(sp),sp
-	bra.w	_LAB_46c44
-_LAB_46c2c:
-	pea	_DAT_75cf4(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_702ee(a4)
-	lea	14(sp),sp
-_LAB_46c44:
-	pea	_DAT_779e8(a4)
-	move.w	#$20,-(sp)
-	move.w	#$20,-(sp)
-	jsr	_ALV_70354(a4)
-	jsr	_ALV_706de(a4)
-	addq.w	#8,sp
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_46bec [$46bec-$46c60] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_46c60   [$46c60]
-; called from: $7069e, _FUN_1349a, _FUN_1c9f0, _FUN_1cd14, _FUN_2b408
-;----------------------------------------------------------------------
-_FUN_46c60:
-	movem.l	d2,-(sp)
-	move.b	9(sp),d2
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.l	-(sp)
-	jsr	_ALV_7033c(a4)
-	cmpi.b	#$25,d2
-	lea	14(sp),sp
-	bcc.w	_LAB_46ce4
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$25,d0
-	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.l	-(sp)
-	jsr	_ALV_7033c(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_74ffc(a4),a0
-	tst.b	0(a0,d0.w)
-	lea	14(sp),sp
-	beq.w	_LAB_46ce4
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$4a,d0
-	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.l	-(sp)
-	jsr	_ALV_7033c(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$6f,d0
-	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.l	-(sp)
-	jsr	_ALV_7033c(a4)
-	lea	28(sp),sp
-_LAB_46ce4:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_46c60 [$46c60-$46cea] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_46cea   [$46cea]

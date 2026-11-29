@@ -11,7 +11,7 @@
 	xref	_FUN_29cde
 	xref	_ALV_7036c
 	xref	_ALV_703a2
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_757ac
 	xref	_DAT_75b12
 	xref	_DAT_77936
@@ -59,7 +59,7 @@ _LAB_28cfe:
 	move.b	#$26,_DAT_7793e(a4)
 	move.b	#3,_DAT_7793f(a4)
 	moveq	#4,d3
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_28d1a:
 	move.l	a2,d0
 	beq.w	_LAB_28e0a
@@ -228,7 +228,7 @@ _LAB_28e66:
 	move.w	#$21,-(sp)
 	jsr	_ALV_7036c(a4)
 	addq.b	#2,d2
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 	lea	24(sp),sp
 _LAB_28eba:
 	move.l	a2,d0

@@ -4,72 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40a2c
-	xdef	_FUN_40a8a
-	xref	_FUN_45e88
-	xref	_ALV_7012c
-	xref	_ALV_70282
-	xref	_DAT_758e2
+	xdef	_LAB_40a88
+	xdef	_LAB_40aa8
+	xref	_FUN_40a2c
+	xref	_FUN_40a8a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40a2c   [$40a2c]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40a2c:
-	movem.l	d2,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)
-	move.b	d0,d2
-	addq.b	#1,d2
-	pea	_LAB_40a88(pc)
-	move.w	#8,-(sp)
-	move.w	#4,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d2,d1
-	ext.l	d1
-	divs.w	#2,d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	18(sp),sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_40a2c [$40a2c-$40a88] is implemented in C (src/)
 _LAB_40a88:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_40a8a   [$40a8a]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40a8a:
-	pea	_LAB_40aa8(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_40a8a [$40a8a-$40aa8] is implemented in C (src/)
 _LAB_40aa8:
 	dc.b	'is shielded',0
 

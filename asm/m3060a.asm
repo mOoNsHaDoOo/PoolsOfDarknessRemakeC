@@ -4,112 +4,37 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3060a
-	xdef	_FUN_3062a
-	xdef	_FUN_30680
 	xdef	_FUN_30686
-	xdef	_FUN_307ca
-	xdef	_FUN_307cc
-	xdef	_FUN_3084e
 	xdef	_FUN_308c4
-	xdef	_FUN_308c6
-	xref	_FUN_2c76c
-	xref	_FUN_2ddd0
+	xdef	_LAB_30912
+	xref	_FUN_3060a
+	xref	_FUN_3062a
+	xref	_FUN_30680
+	xref	_FUN_307ca
+	xref	_FUN_307cc
+	xref	_FUN_3084e
+	xref	_FUN_308c6
 	xref	_ALV_70066
 	xref	_ALV_7006c
-	xref	_ALV_700e4
 	xref	_ALV_700f0
 	xref	_ALV_702d0
-	xref	_ALV_702e2
-	xref	_ALV_702e8
-	xref	_ALV_702ee
-	xref	_ALV_70318
-	xref	_ALV_7039c
-	xref	_ALV_703a2
 	xref	_ALV_70594
 	xref	_ALV_705a6
 	xref	_ALV_70630
-	xref	_ALV_70636
-	xref	_ALV_7064e
-	xref	_ALV_70654
-	xref	_ALV_706de
-	xref	_ALV_70864
-	xref	_ALV_7086a
-	xref	_ALV_70b88
-	xref	_ALV_70ba0
-	xref	_ALV_70ba6
-	xref	_ALV_70bd0
-	xref	_ALV_70be8
 	xref	_DAT_721cc
 	xref	_DAT_721e2
 	xref	_DAT_721f8
 	xref	_DAT_76ae0
 	xref	_DAT_76c4c
 	xref	_DAT_76e96
-	xref	_DAT_76ea4
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3060a   [$3060a]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_3060a:
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)
-	jsr	_ALV_700e4(a4)
-	jsr	_FUN_2ddd0
-	addq.w	#8,sp
-	rts
+; _FUN_3060a [$3060a-$3062a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3062a   [$3062a]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_3062a:
-	movem.l	d2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)
-	move.b	d0,d2
-	move.b	d2,d0
-	andi.b	#$80,d0
-	addq.w	#4,sp
-	beq.w	_LAB_30660
-	moveq	#0,d0
-	move.b	d2,d0
-	andi.w	#$7f,d0
-	addi.w	#$d,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70636(a4)
-	addq.w	#2,sp
-	bra.w	_LAB_3067a
-_LAB_30660:
-	cmpi.b	#$f,d2
-	bcc.w	_LAB_3067a
-	cmpi.b	#1,d2
-	bls.w	_LAB_3067a
-	moveq	#0,d0
-	move.b	d2,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70636(a4)
-	addq.w	#2,sp
-_LAB_3067a:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_3062a [$3062a-$30680] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_30680   [$30680]
-; called from: _FUN_2fdfa
-;----------------------------------------------------------------------
-_FUN_30680:
-	addq.w	#1,_DAT_76ea4(a4)
-	rts
+; _FUN_30680 [$30680-$30686] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_30686   [$30686]
@@ -230,120 +155,11 @@ _LAB_307b0:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_307ca (unreferenced)   [$307ca]
-;----------------------------------------------------------------------
-_FUN_307ca:
-	rts
+; _FUN_307ca [$307ca-$307cc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_307cc   [$307cc]
-; called from: _FUN_308c6, _FUN_30918
-;----------------------------------------------------------------------
-_FUN_307cc:
-	movem.l	d2-d5,-(sp)
-	jsr	_ALV_706de(a4)
-	jsr	_ALV_7039c(a4)
-	move.l	d0,d5
-	move.w	20(sp),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	mulu.w	#$50,d0
-	moveq	#0,d1
-	move.w	d0,d1
-	move.l	d1,d2
-	add.l	d5,d2
-	moveq	#$20,d3
-_LAB_307f2:
-	jsr	_ALV_70864(a4)
-	tst.b	d0
-	bne.w	_LAB_30804
-	jsr	_ALV_7039c(a4)
-	cmp.l	d2,d0
-	bge.w	_LAB_30804
-	bra.w	_LAB_307f2
-_LAB_30804:
-	jsr	_ALV_70ba0(a4)
-	tst.b	d0
-	beq.w	_LAB_3082e
-	jsr	_ALV_70ba6(a4)
-	move.w	d0,d3
-	cmpi.w	#$13,d3
-	bne.w	_LAB_3081e
-	jsr	_ALV_7064e(a4)
-	bra.w	_LAB_3082c
-_LAB_3081e:
-	cmpi.w	#$14,d3
-	bne.w	_LAB_3082a
-	jsr	_ALV_70654(a4)
-	bra.w	_LAB_3082c
-_LAB_3082a:
-	bra.w	_LAB_30832
-_LAB_3082c:
-	bra.w	_LAB_30830
-_LAB_3082e:
-	bra.w	_LAB_30832
-_LAB_30830:
-	bra.w	_LAB_307f2
-_LAB_30832:
-	jsr	_ALV_7039c(a4)
-	cmp.l	d2,d0
-	blt.w	_LAB_3083e
-	moveq	#$20,d4
-	bra.w	_LAB_30840
-_LAB_3083e:
-	move.b	d3,d4
-_LAB_30840:
-	jsr	_ALV_7086a(a4)
-	move.b	d4,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d5
-	rts
+; _FUN_307cc [$307cc-$3084e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3084e   [$3084e]
-; called from: _FUN_2f7ec, _FUN_308c6, _FUN_30918
-;----------------------------------------------------------------------
-_FUN_3084e:
-	link.w	a5,#$fff0
-	clr.l	-16(a5)
-	move.l	8(a5),-(sp)
-	pea	-12(a5)
-	jsr	_ALV_70be8(a4)
-	pea	_FUN_308c4(pc)
-	pea	-12(a5)
-	jsr	_ALV_70bd0(a4)
-	pea	-16(a5)
-	tst.b	17(a5)
-	beq.w	_LAB_3087c
-	moveq	#$f,d0
-	bra.w	_LAB_3087e
-_LAB_3087c:
-	moveq	#0,d0
-_LAB_3087e:
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	moveq	#0,d0
-	move.b	13(a5),d0
-	move.w	d0,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_702ee(a4)
-	move.l	-16(a5),-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70318(a4)
-	move.l	-16(a5),-(sp)
-	move.b	15(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FUN_2c76c
-	pea	-16(a5)
-	jsr	_ALV_702e2(a4)
-	lea	50(sp),sp
-	unlk	a5
-	rts
+; _FUN_3084e [$3084e-$308c4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_308c4   [$308c4]
@@ -352,37 +168,7 @@ _LAB_3087e:
 _FUN_308c4:
 	move.w	d0,-(a0)
 
-;----------------------------------------------------------------------
-; _FUN_308c6   [$308c6]
-; called from: _FUN_30918
-;----------------------------------------------------------------------
-_FUN_308c6:
-	movem.l	d2,-(sp)
-	move.w	#$31,-(sp)
-	jsr	_ALV_702e8(a4)
-	moveq	#2,d2
-	addq.w	#2,sp
-_LAB_308d6:
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_30912(pc)
-	jsr	_FUN_3084e(pc)
-	move.w	#$a,-(sp)
-	jsr	_FUN_307cc(pc)
-	cmpi.b	#$1b,d0
-	lea	12(sp),sp
-	bne.w	_LAB_30904
-	jsr	_ALV_70b88(a4)
-_LAB_308fe:
-	movem.l	(sp)+,d2
-	rts
-_LAB_30904:
-	addq.w	#1,d2
-	cmpi.w	#5,d2
-	ble.w	_LAB_308d6
-	jsr	_ALV_70b88(a4)
-	bra.w	_LAB_308fe
+; _FUN_308c6 [$308c6-$30912] is implemented in C (src/)
 _LAB_30912:
 	dc.b	'title',0
 

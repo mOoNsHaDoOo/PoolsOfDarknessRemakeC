@@ -4,8 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_47150
-	xdef	_FUN_4724e
 	xdef	_LAB_47276
 	xdef	_LAB_47298
 	xdef	_LAB_472bc
@@ -144,148 +142,14 @@
 	xdef	_LAB_47a8c
 	xdef	_LAB_47ab0
 	xdef	_LAB_47ac8
-	xref	_FUN_47084
-	xref	_ALV_702e2
-	xref	_ALV_70300
-	xref	_ALV_70318
-	xref	_DAT_71c1c
-	xref	_DAT_71c24
-	xref	_DAT_731b2
-	xref	_DAT_75022
-	xref	_DAT_77a5c
-	xref	_DAT_77a73
+	xref	_FUN_47150
+	xref	_FUN_4724e
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_47150   [$47150]
-; called from: _FUN_4ac54, _FUN_4af88
-;----------------------------------------------------------------------
-_FUN_47150:
-	movem.l	d2-d6,-(sp)
-	move.b	25(sp),d5
-	move.b	27(sp),d6
-	move.w	28(sp),d3
-	moveq	#0,d2
-_LAB_47162:
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_DAT_71c24(a4),a0
-	move.w	0(a0,d0.l),d0
-	cmp.w	d3,d0
-	bcc.w	_LAB_47178
-	addq.b	#1,d2
-	bra.w	_LAB_47162
-_LAB_47178:
-	tst.w	d3
-	beq.w	_LAB_47182
-	cmpi.b	#3,d2
-	bls.w	_LAB_47188
-_LAB_47182:
-	movem.l	(sp)+,d2-d6
-	rts
-_LAB_47188:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_77a5c(a4),a0
-	tst.l	0(a0,d0.l)
-	bne.w	_LAB_471dc
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_DAT_731b2(a4),a0
-	tst.w	0(a0,d0.l)
-	bge.w	_LAB_471aa
-	bra.w	_LAB_47182
-_LAB_471aa:
-	move.b	_DAT_77a73(a4),d4
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_DAT_75022(a4),a0
-	move.b	1(a0,d0.l),_DAT_77a73(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_DAT_731b2(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_FUN_47084
-	move.b	d4,_DAT_77a73(a4)
-	addq.w	#4,sp
-_LAB_471dc:
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_DAT_71c1c(a4),a0
-	sub.w	0(a0,d0.l),d3
-	tst.b	31(sp)
-	beq.w	_LAB_47222
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_77a5c(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	moveq	#0,d0
-	move.b	37(sp),d0
-	move.w	d0,-(sp)
-	move.w	d3,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70300(a4)
-	lea	12(sp),sp
-	bra.w	_LAB_4724a
-_LAB_47222:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_77a5c(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	move.w	d3,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70318(a4)
-	lea	10(sp),sp
-_LAB_4724a:
-	bra.w	_LAB_47182
+; _FUN_47150 [$47150-$4724e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4724e   [$4724e]
-; called from: $706b6, _FUN_27034
-;----------------------------------------------------------------------
-_FUN_4724e:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-_LAB_47254:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77a5c(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_702e2(a4)
-	addq.w	#4,sp
-	addq.w	#1,d2
-	cmpi.w	#3,d2
-	ble.w	_LAB_47254
-	movem.l	(sp)+,d2
-	rts
+; _FUN_4724e [$4724e-$47276] is implemented in C (src/)
 _LAB_47276:
 	dc.b	'Press button or enter to continue',0
 _LAB_47298:

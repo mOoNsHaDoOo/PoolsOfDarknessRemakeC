@@ -5,22 +5,19 @@
 	include	"pod.i"
 
 	xdef	_FUN_3b8a4
-	xdef	_FUN_3b920
 	xdef	_FUN_3b94e
-	xdef	_FUN_3bcbe
-	xdef	_FUN_3bd34
+	xdef	_LAB_3bde4
 	xref	_FUN_3b4f8
 	xref	_FUN_3b548
 	xref	_FUN_3b564
 	xref	_FUN_3b57e
-	xref	_ALV_7021c
-	xref	_ALV_70390
-	xref	_ALV_706de
+	xref	_FUN_3b920
+	xref	_FUN_3bcbe
+	xref	_FUN_3bd34
 	xref	_ALV_70a26
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
-	xref	_DAT_757a4
-	xref	_DAT_75b12
+	xref	_PartyList
 	xref	_DAT_76c40
 	xref	_DAT_77a3c
 
@@ -32,7 +29,7 @@
 ;----------------------------------------------------------------------
 _FUN_3b8a4:
 	movem.l	d2/a2,-(sp)
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 	move.b	#1,_DAT_77a3c(a4)
 _LAB_3b8b2:
 	move.l	a2,d0
@@ -84,32 +81,7 @@ _LAB_3b91a:
 	movem.l	(sp)+,d2/a2
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3b920   [$3b920]
-; called from: _FUN_3b94e
-;----------------------------------------------------------------------
-_FUN_3b920:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	_DAT_757a4(a4),a2
-	moveq	#0,d2
-_LAB_3b92a:
-	move.l	a2,d0
-	beq.w	_LAB_3b942
-	tst.b	147(a2)
-	beq.w	_LAB_3b93c
-	cmpi.b	#$b3,147(a2)
-	bne.w	_LAB_3b93e
-_LAB_3b93c:
-	addq.b	#1,d2
-_LAB_3b93e:
-	movea.l	(a2),a2
-	bra.w	_LAB_3b92a
-_LAB_3b942:
-	move.b	d2,d3
-	moveq	#0,d0
-	move.b	d3,d0
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_3b920 [$3b920-$3b94e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3b94e   [$3b94e]
@@ -118,8 +90,8 @@ _LAB_3b942:
 _FUN_3b94e:
 	link.w	a5,#$fff0
 	movem.l	d2-d3/a2,-(sp)
-	movea.l	_DAT_757a4(a4),a2
-	bsr.w	_FUN_3b920
+	movea.l	_PartyList(a4),a2
+	jsr	_FUN_3b920
 	move.b	d0,d3
 	clr.w	-(sp)
 	move.w	#4,-(sp)
@@ -332,7 +304,7 @@ _LAB_3bb6a:
 	lea	-16(a5),a0
 	tst.w	0(a0,d0.l)
 	bls.w	_LAB_3bc64
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_3bb82:
 	move.l	a2,d0
 	beq.w	_LAB_3bc64
@@ -459,127 +431,9 @@ _LAB_3bcb0:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3bcbe   [$3bcbe]
-; called from: $70548, _FUN_3362c
-;----------------------------------------------------------------------
-_FUN_3bcbe:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.l	20(sp),d3
-	move.b	25(sp),d2
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	moveq	#0,d1
-	move.w	76(a2,d0.l),d1
-	sub.l	d3,d1
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	move.w	d1,76(a2,d0.l)
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_3b564
-	cmpi.b	#6,_DAT_75b12(a4)
-	addq.w	#6,sp
-	beq.w	_LAB_3bd0c
-	cmpi.b	#1,_DAT_75b12(a4)
-	beq.w	_LAB_3bd0c
-	cmpi.b	#$a,_DAT_75b12(a4)
-	bne.w	_LAB_3bd2e
-_LAB_3bd0c:
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
-	move.l	0(a0,d0.l),d0
-	add.l	d3,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	_DAT_76c40(a4),a0
-	move.l	d0,0(a0,d1.l)
-_LAB_3bd2e:
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _FUN_3bcbe [$3bcbe-$3bd34] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3bd34   [$3bd34]
-; called from: _FUN_3be9a
-;----------------------------------------------------------------------
-_FUN_3bd34:
-	link.w	a5,#$fffc
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	8(a5),a2
-	move.l	12(a5),d2
-	move.b	17(a5),d3
-	pea	-4(a5)
-	move.l	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_3b4f8
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_3bd70
-	pea	_LAB_3bde4(pc)
-	jsr	_ALV_7021c(a4)
-	jsr	_ALV_70390(a4)
-	jsr	_ALV_706de(a4)
-	addq.w	#4,sp
-	bra.w	_LAB_3bddc
-_LAB_3bd70:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
-	move.l	0(a0,d0.l),d0
-	cmp.l	d2,d0
-	bge.w	_LAB_3bd94
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
-	move.l	0(a0,d0.l),d2
-_LAB_3bd94:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
-	move.l	0(a0,d0.l),d0
-	sub.l	d2,d0
-	move.b	d3,d1
-	ext.w	d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	_DAT_76c40(a4),a0
-	move.l	d0,0(a0,d1.l)
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	moveq	#0,d1
-	move.w	76(a2,d0.l),d1
-	add.l	d2,d1
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	move.w	d1,76(a2,d0.l)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_FUN_3b57e
-	addq.w	#6,sp
-_LAB_3bddc:
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _FUN_3bd34 [$3bd34-$3bde4] is implemented in C (src/)
 _LAB_3bde4:
 	dc.b	'Overloaded',0
 	dc.b	$00

@@ -4,57 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_351ea
-	xref	_ALV_70498
-	xref	_ALV_7051c
-	xref	_ALV_708dc
-	xref	_DAT_75b12
+	xdef	_LAB_35254
+	xref	_FUN_351ea
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_351ea   [$351ea]
-; called from: _FUN_3643e, _FUN_37260
-;----------------------------------------------------------------------
-_FUN_351ea:
-	movem.l	a2-a3,-(sp)
-	movea.l	12(sp),a2
-	movea.l	16(sp),a3
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)
-	addq.w	#2,sp
-_LAB_35200:
-	move.l	a3,-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	move.w	#$53,-(sp)
-	jsr	_ALV_708dc(a4)
-	tst.b	d0
-	lea	12(sp),sp
-	bne.w	_LAB_3524e
-	cmpi.b	#2,_DAT_75b12(a4)
-	bne.w	_LAB_35224
-	moveq	#1,d0
-	bra.w	_LAB_35226
-_LAB_35224:
-	moveq	#0,d0
-_LAB_35226:
-	ext.w	d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	pea	_LAB_35260(pc)
-	pea	_LAB_35254(pc)
-	jsr	_ALV_7051c(a4)
-	cmpi.b	#1,d0
-	lea	12(sp),sp
-	beq.w	_LAB_3524e
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)
-	addq.w	#2,sp
-	bra.w	_LAB_35200
-_LAB_3524e:
-	movem.l	(sp)+,a2-a3
-	rts
+; _FUN_351ea [$351ea-$35254] is implemented in C (src/)
 _LAB_35254:
 	dc.b	'Save error:',0
 _LAB_35260:

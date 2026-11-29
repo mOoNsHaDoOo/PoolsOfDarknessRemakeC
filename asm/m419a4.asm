@@ -5,17 +5,15 @@
 	include	"pod.i"
 
 	xdef	_FUN_419a4
-	xdef	_FUN_41aaa
 	xdef	_FUN_41b8a
+	xref	_FUN_41aaa
 	xref	_FUN_45e88
-	xref	_ALV_70108
 	xref	_ALV_70126
 	xref	_ALV_7012c
-	xref	_ALV_7014a
 	xref	_ALV_70282
 	xref	_ALV_7048c
 	xref	_ALV_7072c
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757ee
 	xref	_DAT_758e2
@@ -131,102 +129,7 @@ _LAB_41a6e:
 _LAB_41aa8:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_41aaa   [$41aaa]
-; called from: _FUN_41b8a, _FUN_41f0e
-;----------------------------------------------------------------------
-_FUN_41aaa:
-	movem.l	d2-d3,-(sp)
-	move.b	#1,_DAT_76c53(a4)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)
-	move.b	d0,d3
-	moveq	#1,d2
-	addq.w	#4,sp
-	bra.w	_LAB_41b2e
-_LAB_41aca:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	movea.l	0(a0,d0.l),a0
-	move.b	95(a0),d0
-	cmp.b	15(sp),d0
-	bne.w	_LAB_41b1e
-	tst.b	d3
-	bls.w	_LAB_41b1e
-	moveq	#0,d0
-	move.b	d3,d0
-	subq.w	#1,d0
-	move.b	d0,d3
-	moveq	#0,d0
-	move.b	13(sp),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7014a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_41b1c
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	clr.l	0(a0,d0.l)
-_LAB_41b1c:
-	bra.w	_LAB_41b2c
-_LAB_41b1e:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	clr.l	0(a0,d0.l)
-_LAB_41b2c:
-	addq.b	#1,d2
-_LAB_41b2e:
-	cmp.b	_DAT_76c52(a4),d2
-	bls.w	_LAB_41aca
-	move.l	16(sp),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	moveq	#1,d2
-	lea	14(sp),sp
-	bra.w	_LAB_41b7e
-_LAB_41b54:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_41b7c
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	move.w	#$12,-(sp)
-	jsr	_ALV_70108(a4)
-	addq.w	#6,sp
-_LAB_41b7c:
-	addq.b	#1,d2
-_LAB_41b7e:
-	cmp.b	_DAT_76c52(a4),d2
-	bls.w	_LAB_41b54
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_41aaa [$41aaa-$41b8a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_41b8a   [$41b8a]
@@ -234,12 +137,12 @@ _LAB_41b7e:
 ;----------------------------------------------------------------------
 _FUN_41b8a:
 	pea	_LAB_41ba6(pc)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	95(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.w	#$2a,-(sp)
-	jsr	_FUN_41aaa(pc)
+	jsr	_FUN_41aaa
 	addq.w	#8,sp
 	rts
 _LAB_41ba6:

@@ -22,7 +22,7 @@
 	xref	_DAT_732ba
 	xref	_DAT_732d2
 	xref	_DAT_734e6
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757c2
 	xref	_DAT_757c6
 	xref	_DAT_76c40
@@ -181,7 +181,7 @@ _LAB_3c042:
 	moveq	#0,d0
 	move.w	d6,d0
 	move.l	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_FUN_3bd34
 	pea	-12(a5)
 	jsr	_ALV_704ec(a4)

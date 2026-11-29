@@ -71,8 +71,13 @@ def load(path):
         elif t == HUNK_END:
             pass
         elif t == HUNK_SYMBOL:
-            while u():
-                p -= 4; c = u(); p += c * 4 + 4
+            cur.symbols = getattr(cur, 'symbols', {})
+            while True:
+                c = u()
+                if not c:
+                    break
+                nm = d[p:p + c * 4].rstrip(b'\0').decode('latin1'); p += c * 4
+                cur.symbols[nm] = u()
         elif t == HUNK_DEBUG:
             c = u(); p += c * 4
         else:

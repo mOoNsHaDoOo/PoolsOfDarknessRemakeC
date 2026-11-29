@@ -22,7 +22,7 @@
 	xref	_ALV_70a8c
 	xref	_ALV_70be8
 	xref	_DAT_73252
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 
 	section	text,code
 
@@ -54,7 +54,7 @@ _LAB_30f42:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	tst.w	76(a0,d0.l)
 	bls.w	_LAB_30fce
 	move.b	d2,d0
@@ -77,7 +77,7 @@ _LAB_30f42:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.w	76(a0,d0.l),-(sp)
 	jsr	_ALV_701f2(a4)
 	addq.w	#2,sp
@@ -115,7 +115,7 @@ _LAB_30fd0:
 _FUN_30fe0:
 	link.w	a5,#$ffd6
 	movem.l	d2/a2,-(sp)
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	move.l	a2,-(sp)
 	jsr	_ALV_701e6(a4)
 	pea	_LAB_31284(pc)

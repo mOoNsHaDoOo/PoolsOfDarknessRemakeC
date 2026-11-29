@@ -4,103 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42410
-	xdef	_FUN_42446
-	xdef	_FUN_42478
-	xref	_FUN_45db4
-	xref	_FUN_45e88
-	xref	_ALV_70126
-	xref	_ALV_7012c
-	xref	_ALV_70162
-	xref	_ALV_70168
-	xref	_ALV_70258
-	xref	_DAT_757a8
-	xref	_DAT_757f2
-	xref	_DAT_758e2
-	xref	_DAT_76c52
+	xdef	_LAB_42476
+	xdef	_LAB_424ba
+	xdef	_LAB_424bb
+	xref	_FUN_42410
+	xref	_FUN_42446
+	xref	_FUN_42478
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_42410   [$42410]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42410:
-	tst.b	_DAT_76c52(a4)
-	bne.w	_LAB_42418
-_LAB_42416:
-	rts
-_LAB_42418:
-	clr.w	-(sp)
-	move.w	#8,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70126(a4)
-	addq.w	#4,sp
-	addq.w	#3,d0
-	move.w	d0,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70168(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_42444
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70258(a4)
-	addq.w	#4,sp
-_LAB_42444:
-	bra.w	_LAB_42416
+; _FUN_42410 [$42410-$42446] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_42446   [$42446]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42446:
-	pea	_LAB_42476(pc)
-	move.w	#8,-(sp)
-	move.w	#8,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	addq.w	#3,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_42446 [$42446-$42476] is implemented in C (src/)
 _LAB_42476:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_42478   [$42478]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42478:
-	pea	_LAB_424ba(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$49,-(sp)
-	jsr	_FUN_45db4
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#4,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_ALV_70162(a4)
-	pea	_LAB_424bb(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	34(sp),sp
-	rts
+; _FUN_42478 [$42478-$424ba] is implemented in C (src/)
 _LAB_424ba:
 	dc.b	$00
 _LAB_424bb:

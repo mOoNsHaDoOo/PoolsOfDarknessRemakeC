@@ -9,7 +9,7 @@
 	xref	_ALV_7036c
 	xref	_ALV_703a2
 	xref	_ALV_70be8
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757b1
 
 	section	text,code
@@ -65,7 +65,7 @@ _LAB_105d2:
 	subq.w	#1,d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$169,a0
 	tst.b	0(a0,d0.l)
 	bne.w	_LAB_1064c

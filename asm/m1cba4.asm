@@ -5,20 +5,17 @@
 	include	"pod.i"
 
 	xdef	_FUN_1cba4
-	xdef	_FUN_1cba8
-	xdef	_FUN_1cbaa
 	xdef	_FUN_1cbb6
-	xdef	_FUN_1cd14
 	xdef	_FUN_1ce06
+	xref	_FUN_1cba8
+	xref	_FUN_1cbaa
+	xref	_FUN_1cd14
 	xref	_ALV_7031e
 	xref	_ALV_70330
-	xref	_ALV_703a2
 	xref	_ALV_70414
 	xref	_ALV_70426
 	xref	_ALV_704f8
-	xref	_ALV_7069c
 	xref	_ALV_706a8
-	xref	_ALV_70840
 	xref	_ALV_70a8c
 	xref	_ALV_70b46
 	xref	_ALV_70b4c
@@ -32,8 +29,7 @@
 	xref	_DAT_749a6
 	xref	_DAT_749a8
 	xref	_DAT_749b2
-	xref	_DAT_757a2
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_76e7c
 	xref	_DAT_76e7e
 	xref	_DAT_76e80
@@ -47,21 +43,9 @@ _FUN_1cba4:
 	moveq	#$69,d4
 	moveq	#0,d2
 
-;----------------------------------------------------------------------
-; _FUN_1cba8   [$1cba8]
-; called from: _FUN_1ce06
-;----------------------------------------------------------------------
-_FUN_1cba8:
-	rts
+; _FUN_1cba8 [$1cba8-$1cbaa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_1cbaa   [$1cbaa]
-; called from: _FUN_1ce06
-;----------------------------------------------------------------------
-_FUN_1cbaa:
-	movea.l	_DAT_757a8(a4),a0
-	move.b	_DAT_76e7c(a4),188(a0)
-	rts
+; _FUN_1cbaa [$1cbaa-$1cbb6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1cbb6   [$1cbb6]
@@ -136,7 +120,7 @@ _FUN_1cbb6:
 	ext.l	d0
 	divs.w	#$20,d0
 	swap	d0
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	move.b	d0,188(a0)
 	move.w	#1,-(sp)
 	jsr	_ALV_70426(a4)
@@ -179,97 +163,14 @@ _LAB_1ccfc:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_1cd14   [$1cd14]
-; called from: _FUN_1ce06
-;----------------------------------------------------------------------
-_FUN_1cd14:
-	clr.w	-(sp)
-	jsr	_ALV_7031e(a4)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)
-	jsr	_ALV_70840(a4)
-	jsr	_ALV_70330(a4)
-	clr.b	_DAT_757a2(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_1cdf0
-_LAB_1cd42:
-	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)
-	tst.b	_DAT_757a2(a4)
-	addq.w	#2,sp
-	bne.w	_LAB_1cd68
-	move.w	#$1f,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_706a8(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_1cd96
-_LAB_1cd68:
-	move.w	#$1e,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	ext.l	d0
-	divs.w	#7,d0
-	move.w	d0,-(sp)
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	ext.l	d0
-	divs.w	#7,d0
-	swap	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)
-	lea	10(sp),sp
-_LAB_1cd96:
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)
-	move.w	#$f,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	ext.l	d0
-	divs.w	#7,d0
-	move.w	d0,-(sp)
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	ext.l	d0
-	divs.w	#7,d0
-	swap	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)
-	jsr	_ALV_70330(a4)
-	movea.l	_DAT_757a8(a4),a0
-	addq.b	#1,188(a0)
-	movea.l	_DAT_757a8(a4),a0
-	cmpi.b	#$1f,188(a0)
-	lea	12(sp),sp
-	bls.w	_LAB_1cdec
-	movea.l	_DAT_757a8(a4),a0
-	clr.b	188(a0)
-_LAB_1cdec:
-	addq.b	#1,_DAT_757a2(a4)
-_LAB_1cdf0:
-	cmpi.b	#$1f,_DAT_757a2(a4)
-	ble.w	_LAB_1cd42
-	move.w	#$f,-(sp)
-	jsr	_ALV_7069c(a4)
-	addq.w	#2,sp
-	rts
+; _FUN_1cd14 [$1cd14-$1ce06] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1ce06   [$1ce06]
 ; called from: _FUN_1d9a4
 ;----------------------------------------------------------------------
 _FUN_1ce06:
-	jsr	_FUN_1cd14(pc)
+	jsr	_FUN_1cd14
 	clr.w	_DAT_76e7e(a4)
 	clr.w	_DAT_76e80(a4)
 	clr.w	_DAT_749a8(a4)
@@ -280,7 +181,7 @@ _FUN_1ce06:
 	jsr	_ALV_70b46(a4)
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
-	pea	_FUN_1cbaa(pc)
+	pea	_FUN_1cbaa
 	move.w	#$22,-(sp)
 	move.w	#4,-(sp)
 	move.w	#$24,-(sp)
@@ -294,7 +195,7 @@ _FUN_1ce06:
 	move.w	#$1f9e,-(sp)
 	move.w	#1,-(sp)
 	move.w	#$15,-(sp)
-	pea	_FUN_1cba8(pc)
+	pea	_FUN_1cba8
 	move.w	#$22,-(sp)
 	move.w	#4,-(sp)
 	move.w	#$24,-(sp)

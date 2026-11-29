@@ -4,9 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3fcf4
-	xdef	_FUN_3fd10
-	xdef	_FUN_3fd28
 	xdef	_LAB_3fd66
 	xdef	_LAB_3fd6c
 	xdef	_LAB_3fd72
@@ -144,86 +141,17 @@
 	xdef	_LAB_404dd
 	xdef	_LAB_404f2
 	xdef	_LAB_40509
-	xref	_FUN_3fa40
-	xref	_ALV_708d0
-	xref	_ALV_70a02
-	xref	_ALV_70b04
-	xref	_ALV_70b0a
-	xref	_ALV_70b10
-	xref	_ALV_70c7e
-	xref	_DAT_7479e
-	xref	_DAT_747a1
-	xref	_DAT_74ff4
-	xref	_DAT_74ff7
+	xref	_FUN_3fcf4
+	xref	_FUN_3fd10
+	xref	_FUN_3fd28
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_3fcf4   [$3fcf4]
-; called from: $7064a, _FUN_273d8, _FUN_4892e
-;----------------------------------------------------------------------
-_FUN_3fcf4:
-	jsr	_FUN_3fa40
-	tst.b	_DAT_74ff7(a4)
-	beq.w	_LAB_3fd06
-	jsr	_ALV_70c7e(a4)
-	jsr	_ALV_70a02(a4)
-_LAB_3fd06:
-	clr.b	_DAT_74ff7(a4)
-	jsr	_ALV_70b04(a4)
-	rts
+; _FUN_3fcf4 [$3fcf4-$3fd10] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3fd10   [$3fd10]
-; called from: $70650, _FUN_138e2, _FUN_27724, _FUN_30060, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
-;----------------------------------------------------------------------
-_FUN_3fd10:
-	jsr	_ALV_70b10(a4)
-	tst.b	d0
-	bne.w	_LAB_3fd1c
-	moveq	#1,d0
-	bra.w	_LAB_3fd1e
-_LAB_3fd1c:
-	moveq	#0,d0
-_LAB_3fd1e:
-	move.w	d0,-(sp)
-	jsr	_ALV_70b0a(a4)
-	addq.w	#2,sp
-	rts
+; _FUN_3fd10 [$3fd10-$3fd28] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3fd28   [$3fd28]
-; called from: $70656, _FUN_138e2, _FUN_27724, _FUN_30060, _FUN_307cc, _FUN_3846a, _FUN_384e2, _FUN_48946
-;----------------------------------------------------------------------
-_FUN_3fd28:
-	tst.b	_DAT_74ff4(a4)
-	bne.w	_LAB_3fd32
-	moveq	#1,d0
-	bra.w	_LAB_3fd34
-_LAB_3fd32:
-	moveq	#0,d0
-_LAB_3fd34:
-	move.b	d0,_DAT_74ff4(a4)
-	tst.b	_DAT_74ff7(a4)
-	beq.w	_LAB_3fd56
-	tst.b	_DAT_74ff4(a4)
-	beq.w	_LAB_3fd48
-	moveq	#$40,d0
-	bra.w	_LAB_3fd4a
-_LAB_3fd48:
-	moveq	#0,d0
-_LAB_3fd4a:
-	move.b	d0,_DAT_7479e(a4)
-	move.b	#1,_DAT_747a1(a4)
-	bra.w	_LAB_3fd64
-_LAB_3fd56:
-	move.b	_DAT_74ff4(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708d0(a4)
-	addq.w	#2,sp
-_LAB_3fd64:
-	rts
+; _FUN_3fd28 [$3fd28-$3fd66] is implemented in C (src/)
 _LAB_3fd66:
 	dc.b	'Bless',0
 _LAB_3fd6c:

@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_131a2
-	xdef	_FUN_13234
 	xdef	_FUN_132b2
 	xref	_FUN_129f6
 	xref	_FUN_12a96
@@ -14,6 +13,7 @@
 	xref	_FUN_12dec
 	xref	_FUN_12e80
 	xref	_FUN_12f56
+	xref	_FUN_13234
 	xref	_ALV_70126
 	xref	_ALV_70228
 	xref	_ALV_7036c
@@ -23,11 +23,11 @@
 	xref	_ALV_704d4
 	xref	_ALV_705b2
 	xref	_ALV_70a26
-	xref	_DAT_757a4
+	xref	_PartyList
 	xref	_DAT_757ac
-	xref	_DAT_757b4
-	xref	_DAT_757b6
-	xref	_DAT_757b8
+	xref	_RestMinutes
+	xref	_RestTensOfMinutes
+	xref	_RestHours
 	xref	_DAT_757ba
 	xref	_DAT_75b44
 	xref	_DAT_75b81
@@ -44,7 +44,7 @@ _FUN_131a2:
 	link.w	a5,#$fffe
 	movem.l	d2-d3/a2,-(sp)
 	moveq	#1,d2
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_131b0:
 	move.l	a2,d0
 	beq.w	_LAB_1322c
@@ -103,65 +103,11 @@ _LAB_1322c:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_13234   [$13234]
-; called from: _FUN_132b2
-;----------------------------------------------------------------------
-_FUN_13234:
-	link.w	a5,#$fffe
-	movem.l	d2-d3/a2-a3,-(sp)
-	movea.l	8(a5),a3
-	addq.b	#1,(a3)
-	cmpi.b	#$c,(a3)
-	bcs.w	_LAB_132aa
-	clr.b	(a3)
-	moveq	#1,d3
-	movea.l	_DAT_757a4(a4),a2
-_LAB_13250:
-	move.l	a2,d0
-	beq.w	_LAB_132aa
-	tst.b	126(a2)
-	ble.w	_LAB_132a4
-	lea	126(a2),a0
-	subq.b	#1,(a0)
-	tst.b	126(a2)
-	bne.w	_LAB_132a4
-	move.b	#1,-1(a5)
-	pea	-1(a5)
-	move.l	a2,-(sp)
-	jsr	_FUN_12f56
-	move.b	d0,d2
-	tst.b	d2
-	addq.w	#8,sp
-	bne.w	_LAB_1328c
-	pea	-1(a5)
-	move.l	a2,-(sp)
-	jsr	_FUN_12e80
-	move.b	d0,d2
-	addq.w	#8,sp
-_LAB_1328c:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	lea	_DAT_75b81(a4),a0
-	move.b	d0,0(a0,d1.w)
-_LAB_132a4:
-	movea.l	(a2),a2
-	addq.b	#1,d3
-	bra.w	_LAB_13250
-_LAB_132aa:
-	movem.l	(sp)+,d2-d3/a2-a3
-	unlk	a5
-	rts
+; _FUN_13234 [$13234-$132b2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_132b2   [$132b2]
-; called from: _FUN_107a4, _FUN_12372
+; called from: _ComputeRestTime, _FUN_12372
 ;----------------------------------------------------------------------
 _FUN_132b2:
 	link.w	a5,#$fffe
@@ -169,7 +115,7 @@ _FUN_132b2:
 	move.b	9(a5),d3
 	moveq	#0,d6
 	moveq	#1,d5
-	movea.l	_DAT_757a4(a4),a2
+	movea.l	_PartyList(a4),a2
 _LAB_132c6:
 	move.l	a2,d0
 	beq.w	_LAB_132dc
@@ -219,11 +165,11 @@ _LAB_13334:
 	bne.w	_LAB_1343e
 	tst.w	_DAT_757ba(a4)
 	bhi.w	_LAB_13354
-	tst.w	_DAT_757b8(a4)
+	tst.w	_RestHours(a4)
 	bhi.w	_LAB_13354
-	tst.w	_DAT_757b6(a4)
+	tst.w	_RestTensOfMinutes(a4)
 	bhi.w	_LAB_13354
-	tst.w	_DAT_757b4(a4)
+	tst.w	_RestMinutes(a4)
 	bls.w	_LAB_1343e
 _LAB_13354:
 	tst.b	d3
@@ -269,7 +215,7 @@ _LAB_133aa:
 	jsr	_FUN_12dec
 	jsr	_FUN_131a2(pc)
 	pea	-1(a5)
-	jsr	_FUN_13234(pc)
+	jsr	_FUN_13234
 	movea.l	_DAT_757ac(a4),a0
 	tst.b	43(a0)
 	lea	10(sp),sp

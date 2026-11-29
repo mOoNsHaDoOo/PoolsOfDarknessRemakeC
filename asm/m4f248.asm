@@ -4,160 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4f248
-	xdef	_FUN_4f278
-	xdef	_FUN_4f354
-	xref	_FUN_4efdc
-	xref	_FUN_4f008
-	xref	_FUN_4f07e
-	xref	_FUN_54492
-	xref	_ALV_7088e
-	xref	_ALV_70afe
-	xref	_DAT_7503e
-	xref	_DAT_75090
-	xref	_DAT_75092
-	xref	_DAT_77d9a
-	xref	_DAT_77de0
+	xdef	_LAB_4f39c
+	xref	_FUN_4f248
+	xref	_FUN_4f278
+	xref	_FUN_4f354
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4f248 (unreferenced)   [$4f248]
-;----------------------------------------------------------------------
-_FUN_4f248:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	cmp.w	_DAT_77de0(a4),d2
-	beq.w	_LAB_4f25a
-	jsr	_FUN_4efdc
-_LAB_4f25a:
-	jsr	_FUN_4f008
-	tst.b	d0
-	bne.w	_LAB_4f26e
-	tst.w	d2
-	blt.w	_LAB_4f26e
-	move.w	d2,-(sp)
-	jsr	_FUN_4f354(pc)
-	addq.w	#2,sp
-_LAB_4f26e:
-	move.w	d2,_DAT_77de0(a4)
-	movem.l	(sp)+,d2
-	rts
+; _FUN_4f248 [$4f248-$4f278] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4f278   [$4f278]
-; called from: _FUN_4f354, _FUN_4f3b6
-;----------------------------------------------------------------------
-_FUN_4f278:
-	movem.l	d2-d5/a2-a3,-(sp)
-	move.w	28(sp),d5
-	move.l	30(sp),d3
-	move.w	d5,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_7503e(a4),a0
-	moveq	#0,d1
-	move.w	0(a0,d0.l),d1
-	movea.l	d1,a2
-	adda.l	_DAT_75092(a4),a2
-	move.w	d5,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_7503e(a4),a0
-	moveq	#0,d1
-	move.w	0(a0,d0.l),d1
-	movea.l	d1,a3
-	adda.l	_DAT_75092(a4),a3
-	adda.l	#$e,a3
-	move.w	(a2),-(sp)
-	jsr	_FUN_4f07e
-	move.w	d0,d4
-	cmpi.b	#1,3(a2)
-	addq.w	#2,sp
-	bls.w	_LAB_4f2cc
-	jsr	_ALV_70afe(a4)
-_LAB_4f2cc:
-	tst.l	d3
-	bne.w	_LAB_4f2d8
-	jsr	_FUN_54492
-	move.l	d0,d3
-	bra.w	_LAB_4f2cc
-_LAB_4f2d8:
-	moveq	#0,d2
-	bra.w	_LAB_4f344
-_LAB_4f2dc:
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_DAT_77d9a(a4),a0
-	move.b	2(a2),12(a0,d0.l)
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_DAT_77d9a(a4),a0
-	move.b	#3,13(a0,d0.l)
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_DAT_77d9a(a4),a0
-	move.w	d4,8(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	add.l	d0,d0
-	moveq	#0,d1
-	move.w	4(a2,d0.l),d1
-	add.l	a3,d1
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_DAT_77d9a(a4),a0
-	move.l	d1,4(a0,d0.l)
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_DAT_77d9a(a4),a0
-	clr.w	10(a0,d0.l)
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_DAT_77d9a(a4),a0
-	move.l	d3,0(a0,d0.l)
-	addq.w	#1,d2
-_LAB_4f344:
-	moveq	#0,d0
-	move.b	3(a2),d0
-	cmp.w	d2,d0
-	bgt.w	_LAB_4f2dc
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _FUN_4f278 [$4f278-$4f354] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4f354   [$4f354]
-; called from: _FUN_4f248
-;----------------------------------------------------------------------
-_FUN_4f354:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d2
-	move.w	_DAT_77de0(a4),d3
-	jsr	_FUN_4efdc
-	moveq	#0,d0
-	move.b	_DAT_75090(a4),d0
-	cmp.w	d2,d0
-	ble.w	_LAB_4f372
-	tst.w	d2
-	bge.w	_LAB_4f388
-_LAB_4f372:
-	moveq	#0,d0
-	move.b	_DAT_75090(a4),d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_4f39c(pc)
-	jsr	_ALV_7088e(a4)
-	addq.w	#8,sp
-	bra.w	_LAB_4f392
-_LAB_4f388:
-	clr.l	-(sp)
-	move.w	d2,-(sp)
-	jsr	_FUN_4f278(pc)
-	addq.w	#6,sp
-_LAB_4f392:
-	move.w	d3,_DAT_77de0(a4)
-	movem.l	(sp)+,d2-d3
-	rts
+; _FUN_4f354 [$4f354-$4f39c] is implemented in C (src/)
 _LAB_4f39c:
 	dc.b	'Song out of range (%d/%d)',0
 

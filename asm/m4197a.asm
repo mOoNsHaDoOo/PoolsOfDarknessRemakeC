@@ -4,28 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4197a
-	xref	_FUN_45e88
-	xref	_DAT_758e2
+	xdef	_LAB_41998
+	xref	_FUN_4197a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4197a   [$4197a]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_4197a:
-	pea	_LAB_41998(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_4197a [$4197a-$41998] is implemented in C (src/)
 _LAB_41998:
 	dc.b	'is blinking',0
 

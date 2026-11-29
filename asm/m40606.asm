@@ -4,86 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40606
-	xdef	_FUN_4063a
-	xdef	_FUN_4066a
-	xref	_FUN_45e88
-	xref	_ALV_70126
-	xref	_ALV_7012c
-	xref	_ALV_70168
-	xref	_ALV_70258
-	xref	_DAT_757f2
-	xref	_DAT_758e2
-	xref	_DAT_76c52
+	xdef	_LAB_40668
+	xdef	_LAB_40688
+	xref	_FUN_40606
+	xref	_FUN_4063a
+	xref	_FUN_4066a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_40606   [$40606]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_40606:
-	tst.b	_DAT_76c52(a4)
-	bne.w	_LAB_4060e
-_LAB_4060c:
-	rts
-_LAB_4060e:
-	clr.w	-(sp)
-	move.w	#8,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70168(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_40638
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70258(a4)
-	addq.w	#4,sp
-_LAB_40638:
-	bra.w	_LAB_4060c
+; _FUN_40606 [$40606-$4063a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4063a   [$4063a]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_4063a:
-	pea	_LAB_40668(pc)
-	move.w	#8,-(sp)
-	move.w	#8,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_4063a [$4063a-$40668] is implemented in C (src/)
 _LAB_40668:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_4066a   [$4066a]
-; called from: _FUN_44b98, _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_4066a:
-	pea	_LAB_40688(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_4066a [$4066a-$40688] is implemented in C (src/)
 _LAB_40688:
 	dc.b	'is affected',0
 

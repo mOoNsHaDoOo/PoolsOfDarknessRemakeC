@@ -6,18 +6,14 @@
 
 	xdef	_FUN_40f32
 	xdef	_FUN_411ce
-	xdef	_FUN_412e0
-	xdef	_FUN_4134a
+	xref	_FUN_412e0
+	xref	_FUN_4134a
 	xref	_FUN_45db4
-	xref	_ALV_700fc
 	xref	_ALV_7010e
 	xref	_ALV_70126
 	xref	_ALV_70132
-	xref	_ALV_7014a
 	xref	_ALV_70150
 	xref	_ALV_70156
-	xref	_ALV_70168
-	xref	_ALV_70222
 	xref	_ALV_70282
 	xref	_ALV_70594
 	xref	_ALV_706cc
@@ -28,10 +24,9 @@
 	xref	_DAT_71c35
 	xref	_DAT_71c3a
 	xref	_DAT_71dc7
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757f2
 	xref	_DAT_758e2
-	xref	_DAT_75b10
 	xref	_DAT_75b8e
 	xref	_DAT_75b92
 	xref	_DAT_75e2a
@@ -62,7 +57,7 @@ _FUN_40f32:
 	movea.l	-4(a5),a0
 	move.b	_DAT_76c51(a4),29(a0)
 	movea.l	-4(a5),a0
-	move.l	_DAT_757a8(a4),(a0)
+	move.l	_CurrentPlayer(a4),(a0)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	_DAT_758e2(a4),d0
@@ -392,140 +387,9 @@ _LAB_412d8:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_412e0   [$412e0]
-; called from: _FUN_4134a, _FUN_414c6
-;----------------------------------------------------------------------
-_FUN_412e0:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-	move.b	#1,_DAT_75b10(a4)
-	move.w	#$22,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_7014a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	moveq	#1,d2
-	move.w	#$2b,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_7014a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_4133c
-	moveq	#1,d2
-	clr.l	-(sp)
-	move.w	#$2c,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.l	-(sp)
-	move.w	#$1f,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.w	-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70156(a4)
-	lea	26(sp),sp
-_LAB_4133c:
-	clr.b	_DAT_75b10(a4)
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2
-	rts
+; _FUN_412e0 [$412e0-$4134a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_4134a   [$4134a]
-; called from: _FUN_44b98
-;----------------------------------------------------------------------
-_FUN_4134a:
-	movem.l	d2/a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
-	bsr.w	_FUN_412e0
-	tst.b	d0
-	beq.w	_LAB_4136c
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_41436(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_4136c:
-	move.w	#$21,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7014a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_41390
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_4143f(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_41390:
-	move.w	#$44,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7014a(a4)
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_413c8
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_41452(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)
-	move.w	#2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)
-	lea	24(sp),sp
-_LAB_413c8:
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)
-	move.b	d0,d2
-	moveq	#0,d0
-	move.b	401(a2),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	add.w	d1,d0
-	moveq	#0,d1
-	move.b	129(a2),d1
-	cmp.w	d1,d0
-	addq.w	#4,sp
-	ble.w	_LAB_413f2
-	moveq	#0,d2
-	bra.w	_LAB_41408
-_LAB_413f2:
-	moveq	#0,d0
-	move.b	129(a2),d0
-	moveq	#0,d1
-	move.b	401(a2),d1
-	sub.w	d1,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	sub.w	d1,d0
-	move.b	d0,d2
-_LAB_41408:
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70168(a4)
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_41430
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_41464(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_41430:
-	movem.l	(sp)+,d2/a2
-	rts
+; _FUN_4134a [$4134a-$41436] is implemented in C (src/)
 _LAB_41436:
 	dc.b	'is cured',0
 _LAB_4143f:

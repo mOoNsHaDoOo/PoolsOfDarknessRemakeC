@@ -5,22 +5,18 @@
 	include	"pod.i"
 
 	xdef	_FUN_3b3b8
-	xdef	_FUN_3b484
-	xdef	_FUN_3b4f8
-	xdef	_FUN_3b548
-	xdef	_FUN_3b564
-	xdef	_FUN_3b57e
-	xdef	_FUN_3b598
+	xdef	_LAB_3b616
+	xref	_FUN_3b484
+	xref	_FUN_3b4f8
+	xref	_FUN_3b548
+	xref	_FUN_3b564
+	xref	_FUN_3b57e
+	xref	_FUN_3b598
 	xref	_ALV_701ce
-	xref	_ALV_70204
-	xref	_ALV_7021c
 	xref	_ALV_7036c
 	xref	_ALV_70378
 	xref	_ALV_703d2
-	xref	_DAT_721a8
-	xref	_DAT_72726
-	xref	_DAT_757a8
-	xref	_DAT_76c40
+	xref	_CurrentPlayer
 
 	section	text,code
 
@@ -52,7 +48,7 @@ _LAB_3b3e2:
 	move.w	d0,-(sp)
 	move.w	#3,-(sp)
 	move.w	#$1f,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701ce(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_3b47e
@@ -64,7 +60,7 @@ _LAB_3b400:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70378(a4)
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	clr.w	-(sp)
@@ -75,7 +71,7 @@ _LAB_3b400:
 	lea	20(sp),sp
 	bra.w	_LAB_3b45c
 _LAB_3b43a:
-	movea.l	_DAT_757a8(a4),a0
+	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	clr.w	-(sp)
@@ -107,185 +103,17 @@ _LAB_3b47e:
 	movem.l	(sp)+,d2-d3
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_3b484   [$3b484]
-; called from: _FUN_3a02c
-;----------------------------------------------------------------------
-_FUN_3b484:
-	movem.l	d2,-(sp)
-	moveq	#1,d2
-	bra.w	_LAB_3b4ec
-_LAB_3b48c:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
-	cmpi.b	#2,0(a0,d0.l)
-	bne.w	_LAB_3b4ea
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#8,d0
-	movea.l	_DAT_757a8(a4),a0
-	adda.w	#$159,a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	d2,d1
-	ext.l	d1
-	divs.w	#8,d1
-	swap	d1
-	lea	_DAT_721a8(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	0(a0,d1.w),d0
-	not.w	d0
-	move.w	(sp)+,d1
-	and.w	d0,d1
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#8,d0
-	movea.l	_DAT_757a8(a4),a0
-	adda.w	#$159,a0
-	move.b	d1,0(a0,d0.w)
-_LAB_3b4ea:
-	addq.b	#1,d2
-_LAB_3b4ec:
-	cmpi.b	#$7e,d2
-	bls.w	_LAB_3b48c
-	movem.l	(sp)+,d2
-	rts
+; _FUN_3b484 [$3b484-$3b4f8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3b4f8   [$3b4f8]
-; called from: $70530, _FUN_32d7a, _FUN_3b598, _FUN_3b94e, _FUN_3bd34, _FUN_3c114
-;----------------------------------------------------------------------
-_FUN_3b4f8:
-	movem.l	d2-d3/a2-a3,-(sp)
-	movea.l	20(sp),a2
-	movea.l	28(sp),a3
-	move.l	a2,-(sp)
-	bsr.w	_FUN_3b548
-	move.w	d0,d2
-	moveq	#0,d0
-	move.w	86(a2),d0
-	add.l	28(sp),d0
-	moveq	#0,d1
-	move.w	d2,d1
-	cmp.l	d1,d0
-	addq.w	#4,sp
-	ble.w	_LAB_3b53a
-	moveq	#1,d3
-	move.w	86(a2),d0
-	cmp.w	d2,d0
-	bls.w	_LAB_3b52c
-	clr.l	(a3)
-	bra.w	_LAB_3b538
-_LAB_3b52c:
-	move.w	d2,d0
-	sub.w	86(a2),d0
-	moveq	#0,d1
-	move.w	d0,d1
-	move.l	d1,(a3)
-_LAB_3b538:
-	bra.w	_LAB_3b53e
-_LAB_3b53a:
-	moveq	#0,d3
-	clr.l	(a3)
-_LAB_3b53e:
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
+; _FUN_3b4f8 [$3b4f8-$3b548] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3b548   [$3b548]
-; called from: _FUN_3b4f8, _FUN_3b7fc, _FUN_3b94e
-;----------------------------------------------------------------------
-_FUN_3b548:
-	movem.l	d2,-(sp)
-	move.l	8(sp),-(sp)
-	jsr	_ALV_70204(a4)
-	move.w	d0,d2
-	addi.w	#$5dc,d2
-	move.w	d2,d0
-	addq.w	#4,sp
-	movem.l	(sp)+,d2
-	rts
+; _FUN_3b548 [$3b548-$3b564] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3b564   [$3b564]
-; called from: _FUN_3b7fc, _FUN_3b8a4, _FUN_3bcbe
-;----------------------------------------------------------------------
-_FUN_3b564:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.w	86(a2),d0
-	sub.w	12(sp),d0
-	move.w	d0,86(a2)
-	movem.l	(sp)+,a2
-	rts
+; _FUN_3b564 [$3b564-$3b57e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3b57e   [$3b57e]
-; called from: _FUN_3b598, _FUN_3b7fc, _FUN_3b94e, _FUN_3bd34
-;----------------------------------------------------------------------
-_FUN_3b57e:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.w	86(a2),d0
-	add.w	12(sp),d0
-	move.w	d0,86(a2)
-	movem.l	(sp)+,a2
-	rts
+; _FUN_3b57e [$3b57e-$3b598] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_3b598   [$3b598]
-; called from: _FUN_3c114
-;----------------------------------------------------------------------
-_FUN_3b598:
-	link.w	a5,#$fffc
-	movem.l	d2,-(sp)
-	move.w	8(a5),d2
-	pea	-4(a5)
-	moveq	#0,d0
-	move.w	d2,d0
-	move.l	d0,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_3b4f8(pc)
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_3b5f6
-	pea	_LAB_3b616(pc)
-	jsr	_ALV_7021c(a4)
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$4c,a0
-	moveq	#0,d0
-	move.w	(a0),d0
-	add.l	-4(a5),d0
-	move.w	d0,(a0)
-	move.w	-2(a5),-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	bsr.w	_FUN_3b57e
-	moveq	#0,d0
-	move.w	d2,d0
-	sub.l	-4(a5),d0
-	add.l	d0,_DAT_76c40(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_3b60e
-_LAB_3b5f6:
-	movea.l	_DAT_757a8(a4),a0
-	adda.l	#$4c,a0
-	add.w	d2,(a0)
-	move.w	d2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_3b57e(pc)
-	addq.w	#6,sp
-_LAB_3b60e:
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _FUN_3b598 [$3b598-$3b616] is implemented in C (src/)
 _LAB_3b616:
 	dc.b	'Overloaded. Money will be put in Pool.',0
 	dc.b	$00

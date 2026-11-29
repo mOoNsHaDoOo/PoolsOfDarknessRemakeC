@@ -4,42 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_43200
-	xref	_ALV_700fc
-	xref	_ALV_70222
-	xref	_DAT_757f2
+	xref	_FUN_43200
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_43200   [$43200]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_43200:
-	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
-	cmpi.b	#6,94(a2)
-	bne.w	_LAB_4324e
-	tst.b	120(a2)
-	bls.w	_LAB_4324e
-	tst.b	88(a2)
-	ble.w	_LAB_4324e
-	clr.l	-(sp)
-	move.w	#$37,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.b	94(a2)
-	move.b	#1,388(a2)
-	move.b	129(a2),401(a2)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_43254(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	22(sp),sp
-_LAB_4324e:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_43200 [$43200-$43254] is implemented in C (src/)
 _LAB_43254:
 	dc.b	'is ressurected',0
 	dc.b	$00

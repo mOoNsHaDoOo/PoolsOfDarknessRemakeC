@@ -4,126 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_421bc
-	xdef	_FUN_421ee
-	xdef	_FUN_42220
-	xref	_FUN_45e88
-	xref	_ALV_700fc
-	xref	_ALV_7012c
-	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_DAT_757f2
-	xref	_DAT_758e2
-	xref	_DAT_75b10
+	xdef	_LAB_421ec
+	xdef	_LAB_4221e
+	xref	_FUN_421bc
+	xref	_FUN_421ee
+	xref	_FUN_42220
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_421bc   [$421bc]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_421bc:
-	pea	_LAB_421ec(pc)
-	move.w	#8,-(sp)
-	move.w	#4,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_421bc [$421bc-$421ec] is implemented in C (src/)
 _LAB_421ec:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_421ee   [$421ee]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_421ee:
-	pea	_LAB_4221e(pc)
-	move.w	#8,-(sp)
-	move.w	#8,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_7012c(a4)
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
-	move.w	d0,-(sp)
-	jsr	_FUN_45e88
-	lea	14(sp),sp
-	rts
+; _FUN_421ee [$421ee-$4221e] is implemented in C (src/)
 _LAB_4221e:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_42220   [$42220]
-; called from: _FUN_44d32
-;----------------------------------------------------------------------
-_FUN_42220:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
-	cmpi.b	#1,94(a2)
-	bne.w	_LAB_4223c
-	clr.l	_DAT_757f2(a4)
-	bra.w	_LAB_422c4
-_LAB_4223c:
-	pea	-4(a5)
-	move.w	#$37,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_422ae
-	tst.b	401(a2)
-	bne.w	_LAB_4225e
-	move.b	#1,401(a2)
-_LAB_4225e:
-	move.b	#1,_DAT_75b10(a4)
-	clr.l	-(sp)
-	move.w	#$37,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.l	-(sp)
-	move.w	#$16,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.l	-(sp)
-	move.w	#$f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
-	clr.b	_DAT_75b10(a4)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_422cc(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	move.b	#1,388(a2)
-	clr.b	94(a2)
-	lea	42(sp),sp
-	bra.w	_LAB_422c4
-_LAB_422ae:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_422da(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
-	lea	12(sp),sp
-_LAB_422c4:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _FUN_42220 [$42220-$422cc] is implemented in C (src/)
 _LAB_422cc:
 	dc.b	'is unpoisoned',0
 _LAB_422da:

@@ -41,7 +41,7 @@
 	xref	_DAT_732f6
 	xref	_DAT_7347a
 	xref	_DAT_73512
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
@@ -62,7 +62,7 @@ _FUN_3190a:
 	link.w	a5,#$fff6
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	8(a5),d6
-	movea.l	_DAT_757a8(a4),a3
+	movea.l	_CurrentPlayer(a4),a3
 	movea.l	8(a3),a2
 	clr.w	-4(a5)
 	move.b	#1,-2(a5)
@@ -436,7 +436,7 @@ _LAB_31d48:
 	lea	24(sp),sp
 	beq.w	_LAB_31d9a
 	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70210(a4)
 	move.b	#1,-2(a5)
 	addq.w	#8,sp
@@ -516,7 +516,7 @@ _LAB_31e1a:
 	lea	40(sp),sp
 	beq.w	_LAB_31e92
 	move.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70210(a4)
 	move.b	#1,-2(a5)
 	addq.w	#8,sp

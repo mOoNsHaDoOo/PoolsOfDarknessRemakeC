@@ -14,8 +14,8 @@
 	xref	_ALV_70408
 	xref	_ALV_70690
 	xref	_ALV_70762
-	xref	_DAT_72726
-	xref	_DAT_757a8
+	xref	_SpellTable
+	xref	_CurrentPlayer
 	xref	_DAT_75cfc
 	xref	_DAT_75e20
 	xref	_DAT_75e25
@@ -32,7 +32,7 @@ _FUN_19d44:
 	movem.l	d2-d6/a2-a3,-(sp)
 	move.b	11(a5),d6
 	move.l	12(a5),d4
-	movea.l	_DAT_757a8(a4),a2
+	movea.l	_CurrentPlayer(a4),a2
 	move.b	#1,-3(a5)
 	move.w	#$ffff,-2(a5)
 	movea.l	d4,a0
@@ -53,7 +53,7 @@ _LAB_19d88:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	tst.b	11(a0,d0.l)
 	bne.w	_LAB_19da8
 	pea	_LAB_19f04(pc)
@@ -79,7 +79,7 @@ _LAB_19dd4:
 	moveq	#0,d0
 	move.b	d3,d0
 	asl.l	#4,d0
-	lea	_DAT_72726(a4),a0
+	lea	_SpellTable(a4),a0
 	moveq	#0,d1
 	move.b	12(a0,d0.l),d1
 	ext.l	d1

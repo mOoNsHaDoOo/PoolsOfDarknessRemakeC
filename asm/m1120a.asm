@@ -6,18 +6,18 @@
 
 	xdef	_FUN_1120a
 	xdef	_FUN_1120c
-	xdef	_FUN_11328
-	xdef	_FUN_11398
 	xdef	_FUN_113f4
 	xdef	_FUN_1153c
 	xdef	_FUN_115b0
 	xref	_FUN_10008
 	xref	_FUN_10010
 	xref	_FUN_104ee
-	xref	_FUN_107a4
+	xref	_ComputeRestTime
 	xref	_FUN_108f4
 	xref	_FUN_10b10
 	xref	_FUN_10ef6
+	xref	_FUN_11328
+	xref	_FUN_11398
 	xref	_ALV_701bc
 	xref	_ALV_701c2
 	xref	_ALV_701ec
@@ -40,8 +40,7 @@
 	xref	_DAT_7353a
 	xref	_DAT_7359e
 	xref	_DAT_735a6
-	xref	_DAT_757a4
-	xref	_DAT_757a8
+	xref	_CurrentPlayer
 	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
@@ -119,14 +118,14 @@ _LAB_11284:
 	lea	12(sp),sp
 	beq.w	_LAB_112d8
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	lea	14(sp),sp
 	bra.w	_LAB_1131a
@@ -148,7 +147,7 @@ _LAB_112f0:
 	bra.w	_LAB_1131a
 _LAB_112f6:
 	move.l	a2,-(sp)
-	jsr	_FUN_107a4
+	jsr	_ComputeRestTime
 	addq.w	#4,sp
 	bra.w	_LAB_1131a
 _JTAB_11300:
@@ -174,102 +173,9 @@ _LAB_1131e:
 _LAB_11326:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _FUN_11328   [$11328]
-; called from: _FUN_113f4
-;----------------------------------------------------------------------
-_FUN_11328:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	_DAT_757a4(a4),a2
-	suba.l	a3,a3
-	cmpa.l	_DAT_757a8(a4),a2
-	bne.w	_LAB_11342
-_LAB_11338:
-	tst.l	(a2)
-	beq.w	_LAB_11340
-	movea.l	(a2),a2
-	bra.w	_LAB_11338
-_LAB_11340:
-	bra.w	_LAB_11350
-_LAB_11342:
-	movea.l	(a2),a0
-	cmpa.l	_DAT_757a8(a4),a0
-	beq.w	_LAB_11350
-	movea.l	a2,a3
-	movea.l	(a2),a2
-	bra.w	_LAB_11342
-_LAB_11350:
-	movea.l	_DAT_757a8(a4),a0
-	move.l	(a0),d2
-	movea.l	_DAT_757a4(a4),a0
-	cmpa.l	_DAT_757a8(a4),a0
-	bne.w	_LAB_11374
-	tst.l	d2
-	beq.w	_LAB_11368
-	move.l	d2,_DAT_757a4(a4)
-_LAB_11368:
-	move.l	_DAT_757a8(a4),(a2)
-	movea.l	_DAT_757a8(a4),a0
-	clr.l	(a0)
-	bra.w	_LAB_11392
-_LAB_11374:
-	move.l	d2,(a2)
-	movea.l	_DAT_757a8(a4),a0
-	move.l	a2,(a0)
-	cmpa.l	_DAT_757a4(a4),a2
-	beq.w	_LAB_11386
-	move.l	a3,d0
-	bne.w	_LAB_1138e
-_LAB_11386:
-	move.l	_DAT_757a8(a4),_DAT_757a4(a4)
-	bra.w	_LAB_11392
-_LAB_1138e:
-	move.l	_DAT_757a8(a4),(a3)
-_LAB_11392:
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _FUN_11328 [$11328-$11398] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_11398   [$11398]
-; called from: $7001a, _FUN_113f4, _FUN_387da
-;----------------------------------------------------------------------
-_FUN_11398:
-	movem.l	a2-a3,-(sp)
-	movea.l	_DAT_757a4(a4),a2
-	cmpa.l	_DAT_757a8(a4),a2
-	beq.w	_LAB_113b2
-_LAB_113a6:
-	movea.l	(a2),a0
-	cmpa.l	_DAT_757a8(a4),a0
-	beq.w	_LAB_113b2
-	movea.l	(a2),a2
-	bra.w	_LAB_113a6
-_LAB_113b2:
-	movea.l	_DAT_757a8(a4),a0
-	movea.l	(a0),a3
-	move.l	a3,d0
-	bne.w	_LAB_113ce
-	movea.l	_DAT_757a8(a4),a0
-	move.l	_DAT_757a4(a4),(a0)
-	move.l	_DAT_757a8(a4),_DAT_757a4(a4)
-	move.l	a3,(a2)
-	bra.w	_LAB_113ee
-_LAB_113ce:
-	movea.l	_DAT_757a8(a4),a0
-	move.l	(a3),(a0)
-	movea.l	_DAT_757a4(a4),a0
-	cmpa.l	_DAT_757a8(a4),a0
-	bne.w	_LAB_113e2
-	move.l	a3,_DAT_757a4(a4)
-_LAB_113e2:
-	cmpa.l	_DAT_757a8(a4),a2
-	beq.w	_LAB_113ea
-	move.l	a3,(a2)
-_LAB_113ea:
-	move.l	_DAT_757a8(a4),(a3)
-_LAB_113ee:
-	movem.l	(sp)+,a2-a3
-	rts
+; _FUN_11398 [$11398-$113f4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_113f4   [$113f4]
@@ -319,14 +225,14 @@ _LAB_11442:
 	tst.b	d0
 	bne.w	_LAB_1149e
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	lea	14(sp),sp
 	bra.w	_LAB_114d8
@@ -335,10 +241,10 @@ _LAB_1149e:
 	move.b	d2,d0
 	bra.w	_LAB_114ba
 _LAB_114a4:
-	jsr	_FUN_11328(pc)
+	jsr	_FUN_11328
 	bra.w	_LAB_114ce
 _LAB_114aa:
-	jsr	_FUN_11398(pc)
+	jsr	_FUN_11398
 	bra.w	_LAB_114ce
 _JTAB_114b0:
 	dc.w	_LAB_114aa-_LAB_114cc
@@ -356,7 +262,7 @@ _LAB_114ca:
 	jmp	_LAB_114cc(pc,d0.w)
 _LAB_114cc	equ	_LAB_114ca+2
 _LAB_114ce:
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)
 	addq.w	#4,sp
 _LAB_114d8:
@@ -386,7 +292,7 @@ _LAB_114fa:
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.l	_DAT_733de(a4),-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70222(a4)
 	lea	12(sp),sp
 	bra.w	_LAB_11526
@@ -423,14 +329,14 @@ _FUN_1153c:
 	lea	14(sp),sp
 	beq.w	_LAB_11598
 	clr.w	-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)
 	move.w	#1,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
+	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)
 	lea	14(sp),sp
 	bra.w	_LAB_115a2

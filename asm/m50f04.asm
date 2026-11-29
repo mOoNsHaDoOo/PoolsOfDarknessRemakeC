@@ -4,14 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_50f04
 	xdef	_FUN_50f72
-	xref	_FUN_511f0
+	xref	_FUN_50f04
 	xref	_FUN_5144c
 	xref	_ALV_70888
 	xref	_ALV_7088e
 	xref	_ALV_709ae
-	xref	_ALV_70a20
 	xref	_DAT_752ac
 	xref	_DAT_752ae
 	xref	_DAT_752b0
@@ -25,52 +23,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_50f04   [$50f04]
-; called from: $70932, _FUN_26eea, _FUN_5271e
-;----------------------------------------------------------------------
-_FUN_50f04:
-	movem.l	d2-d3/a2,-(sp)
-	move.w	20(sp),d3
-	move.w	_DAT_752ba(a4),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
-	move.w	_DAT_752ba(a4),d1
-	subq.w	#1,d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	_DAT_77e20(a4),a1
-	move.l	0(a0,d0.l),d0
-	sub.l	0(a1,d1.l),d0
-	move.l	d0,d2
-	movea.w	d3,a0
-	move.l	a0,-(sp)
-	jsr	_FUN_511f0
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_50f46
-	moveq	#0,d0
-_LAB_50f40:
-	movem.l	(sp)+,d2-d3/a2
-	rts
-_LAB_50f46:
-	move.w	_DAT_752ba(a4),d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
-	movea.l	d2,a2
-	adda.l	0(a0,d0.l),a2
-	move.w	d3,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	move.l	22(sp),-(sp)
-	jsr	_ALV_70a20(a4)
-	moveq	#1,d0
-	lea	10(sp),sp
-	bra.w	_LAB_50f40
+; _FUN_50f04 [$50f04-$50f72] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_50f72   [$50f72]

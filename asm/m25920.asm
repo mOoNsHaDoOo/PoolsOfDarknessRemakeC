@@ -4,94 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_25920
-	xdef	_FUN_25958
-	xdef	_FUN_25990
-	xref	_FUN_24c8a
-	xref	_ALV_700f6
-	xref	_DAT_757a8
-	xref	_DAT_76ad0
+	xdef	_LAB_259c6
+	xref	_FUN_25920
+	xref	_FUN_25958
+	xref	_FUN_25990
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_25920   [$25920]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_25920:
-	movem.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_24c8a
-	movea.l	d0,a2
-	move.l	a2,d0
-	addq.w	#4,sp
-	beq.w	_LAB_25952
-	cmpi.b	#3,51(a2)
-	bge.w	_LAB_25940
-	moveq	#1,d0
-	bra.w	_LAB_25942
-_LAB_25940:
-	moveq	#0,d0
-_LAB_25942:
-	beq.w	_LAB_25952
-	move.w	_DAT_76ad0(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.w	d0,_DAT_76ad0(a4)
-_LAB_25952:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_25920 [$25920-$25958] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_25958   [$25958]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_25958:
-	movem.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_24c8a
-	movea.l	d0,a2
-	move.l	a2,d0
-	addq.w	#4,sp
-	beq.w	_LAB_2598a
-	cmpi.b	#4,51(a2)
-	bge.w	_LAB_25978
-	moveq	#1,d0
-	bra.w	_LAB_2597a
-_LAB_25978:
-	moveq	#0,d0
-_LAB_2597a:
-	beq.w	_LAB_2598a
-	move.w	_DAT_76ad0(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.w	d0,_DAT_76ad0(a4)
-_LAB_2598a:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_25958 [$25958-$25990] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_25990   [$25990]
-; called from: _FUN_26a40
-;----------------------------------------------------------------------
-_FUN_25990:
-	movem.l	a2,-(sp)
-	move.l	_DAT_757a8(a4),-(sp)
-	jsr	_FUN_24c8a
-	movea.l	d0,a2
-	move.l	a2,d0
-	addq.w	#4,sp
-	beq.w	_LAB_259c0
-	cmpi.b	#$4a,46(a2)
-	bne.w	_LAB_259c0
-	pea	_LAB_259c6(pc)
-	move.w	#6,-(sp)
-	move.l	14(sp),-(sp)
-	jsr	_ALV_700f6(a4)
-	lea	10(sp),sp
-_LAB_259c0:
-	movem.l	(sp)+,a2
-	rts
+; _FUN_25990 [$25990-$259c6] is implemented in C (src/)
 _LAB_259c6:
 	dc.b	'is slain',0
 	dc.b	$00
