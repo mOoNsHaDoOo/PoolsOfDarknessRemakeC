@@ -6,14 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_71c12;
-extern volatile UBYTE DAT_71c3b;
-extern volatile UBYTE DAT_71c3c;
 extern volatile UBYTE DAT_72361;
 extern volatile BYTE DAT_72362;
 extern volatile LONG DAT_74f8a;
 extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
-extern volatile LONG DAT_75e2a;
 extern __far BYTE LAB_38374[];
 
 /*
@@ -120,68 +117,6 @@ BYTE FUN_3766e(UBYTE *p1)
   }
   p1[0x17] = (&DAT_71c12)[(LONG)(WORD)cVar1 + (LONG)(WORD)cVar2 * 3];
   return cVar3;
-}
-
-/*
- * FUN_37798   [$37798, original module m374d8]
- * called from: FUN_16f84, FUN_1a252, FUN_1a518, FUN_1bb10, FUN_1c0fc, FUN_37bd4, FUN_43cea, FUN_46614
- */
-BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
-
-{
-  WORD iVar1;
-  BYTE cVar2;
-  UWORD local_34;
-  UWORD local_32;
-  WORD local_30;
-  UWORD local_2e;
-  WORD local_24;
-  WORD local_1c;
-  WORD local_1a;
-  WORD local_18;
-  WORD local_16;
-  WORD local_12;
-  WORD local_10;
-  UWORD local_e;
-  UWORD local_c;
-  UBYTE local_6;
-  
-  iVar1 = *(WORD *)p5;
-  local_1c = (WORD)(BYTE)p1;
-  local_1a = (WORD)(BYTE)p2;
-  local_18 = (WORD)(BYTE)*p3;
-  local_16 = (WORD)*(BYTE *)p4;
-  FUN_37608((UBYTE *)&local_1c);
-  local_34 = 0;
-  local_32 = (UWORD)(UBYTE)(&DAT_71c3b)
-                         [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
-                                          (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
-  if (local_10 < local_12) {
-    local_30 = local_12;
-  }
-  else {
-    local_30 = local_10;
-  }
-  local_2e = (UWORD)(UBYTE)(&DAT_71c3b)
-                         [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
-                                          (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
-  FUN_37608((UBYTE *)&local_34);
-  while (((*(BYTE *)(DAT_75e2a + 8) != '\0' ||
-          ((WORD)(UWORD)(UBYTE)(&DAT_71c3c)
-                            [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
-                                             (LONG)local_e + (LONG)local_c * 0x32) * 4] <= local_24)
-          ) && ((UWORD)local_6 <= iVar1 * 2 + 1U))) {
-    FUN_3766e((UBYTE *)&local_34);
-    cVar2 = FUN_3766e((UBYTE *)&local_1c);
-    if (cVar2 == '\0') {
-      *(UWORD *)p5 = (UWORD)local_6;
-      return '\x01';
-    }
-  }
-  *p3 = (UBYTE)local_e;
-  *(UBYTE *)p4 = (UBYTE)local_c;
-  *(UWORD *)p5 = (UWORD)local_6;
-  return '\0';
 }
 
 /*

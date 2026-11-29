@@ -33,7 +33,7 @@ void FUN_32d7a(UBYTE *p1)
   BYTE cVar3;
   UWORD p2;
   WORD p2_00;
-  UBYTE auStack_31 [41];
+  UBYTE auStack_31 [105];   /* Ghidra: 41 */
   LONG local_8;
   
   p2 = 0;

@@ -27,6 +27,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_22d80   [$22d80]
 ; called from: $7011c, _FUN_18eae, _FUN_43b38, _FUN_45e88
+; stack parameters: 4(sp) ptr, 8(sp) addr, 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_22d80:
 	movem.l	d2-d4,-(sp)
@@ -140,6 +141,7 @@ _LAB_22e7e:
 ;----------------------------------------------------------------------
 ; _FUN_22f4e   [$22f4e]
 ; called from: $70128, _FUN_11ae4, _FUN_132b2, _FUN_137fa, _FUN_15058, _FUN_15128, _FUN_152ce, _FUN_15624 ...
+; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_22f4e:
 	movem.l	d2-d4,-(sp)
@@ -153,7 +155,7 @@ _LAB_22f60:
 	moveq	#0,d0
 	move.b	19(sp),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ac(a4)
+	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
 	add.w	d3,d0
 	move.w	d0,d3
 	addq.w	#1,d3

@@ -37,6 +37,7 @@ class Frame:
         self.p, self.f = p, f
         self.params = collections.defaultdict(set)   # offset -> sizes
         self.addr_taken = set()
+        self.fpr = M.M68K_REG_A5
         self.ptrs = set()
         self.ok = True
         self.why = ''
@@ -98,7 +99,7 @@ class Frame:
                         for d in offs:
                             if r == M.M68K_REG_A7:
                                 self.access(sp + d, s, ins)
-                            elif r == M.M68K_REG_A5 and a5 is not None:
+                            elif r == self.fpr and a5 is not None:
                                 self.access(a5 + d, s, ins)
                 # stack pointer effects
                 nsp = sp
@@ -120,6 +121,7 @@ class Frame:
                 elif base == 'pea':
                     nsp -= 4
                 elif base == 'link':
+                    self.fpr = ops[0].reg       # A5 for Lattice, A6 in hand-written code
                     nsp -= 4
                     a5 = nsp
                     nsp += s16(ops[1].imm)
@@ -143,7 +145,7 @@ class Frame:
                     else:
                         self.fail('sp modified by %s %s at %x' % (mn, ins.op_str, a))
                         return
-                if ops and ops[-1].type == M.M68K_OP_REG and ops[-1].reg == M.M68K_REG_A5 \
+                if ops and ops[-1].type == M.M68K_OP_REG and ops[-1].reg == self.fpr \
                         and base not in ('link', 'unlk', 'cmpa', 'tst'):
                     a5 = None          # a5 reused as a general register
                 # control flow

@@ -12,6 +12,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_52144   [$52144]
 ; called from: _FUN_521e6
+; stack parameters: 4(sp) ptr, 8(sp) addr
 ;----------------------------------------------------------------------
 _FUN_52144:
 	movem.l	d2-d6/a2-a3,-(sp)
@@ -70,7 +71,7 @@ _LAB_521a4:
 	beq.w	_LAB_521c8
 	move.w	d4,-(sp)
 	pea	_LAB_521ce(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	addq.w	#6,sp
 _LAB_521c8:
 	movem.l	(sp)+,d2-d6/a2-a3

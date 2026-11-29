@@ -73,6 +73,7 @@
 	xdef	_DAT_7629e
 	xdef	_DAT_7629f
 	xdef	_DAT_762a1
+	xdef	_DAT_762a2
 	xdef	_DAT_7640a
 	xdef	_DAT_7640b
 	xdef	_DAT_7640c

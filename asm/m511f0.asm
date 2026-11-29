@@ -40,6 +40,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_512a4   [$512a4]
 ; called from: $70944, _FUN_2c020, _FUN_50d3a
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_512a4:
 	link.w	a5,#$ffb0
@@ -51,7 +52,7 @@ _FUN_512a4:
 	move.w	#$ffff,-(sp)
 	move.w	#$30,-(sp)
 	pea	_DAT_77df0(a4)
-	jsr	_ALV_70a26(a4)
+	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
 	addq.w	#8,sp
 	bra.w	_LAB_51310
 _LAB_512cc:
@@ -69,7 +70,7 @@ _LAB_512e0:
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70ac2(a4)
+	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_51308
@@ -101,6 +102,7 @@ _LAB_51310:
 ;----------------------------------------------------------------------
 ; _FUN_514fc   [$514fc]
 ; called from: _FUN_515ea
+; stack parameters: 4(sp) word, 6(sp) long
 ;----------------------------------------------------------------------
 _FUN_514fc:
 	movem.l	d2-d3,-(sp)

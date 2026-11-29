@@ -64,6 +64,24 @@ class ModEmitter(emit.Emitter):
                     mn = 'jsr' if mn.startswith('bsr') else 'jmp'
         return mn, ops
 
+    def comment(self, ins):
+        """end-of-line comment: AmigaOS call or real target of an ALV call"""
+        lc = self.libcalls.get(hex(ins.address))
+        if lc:
+            lib, name, off = lc
+            ent = self.lvo.get(lib, {}).get(str(off))
+            args = ''
+            if ent and ent[1]:
+                args = ', '.join('%s:%s' % x for x in zip(ent[1].split(','), ent[2].replace(',', '/').split('/')))
+            libname = {'_SysBase': 'exec', '_DOSBase': 'dos', '_GfxBase': 'graphics',
+                       '_IntuitionBase': 'intuition'}.get(lib, lib)
+            return '%s.library %s(%s)' % (libname, name, args)
+        if ins.mnemonic in ('jsr', 'jmp'):
+            for i, k, t in self.p.op_refs(ins):
+                if k == 'a4' and t in self.p.alv:
+                    return 'far call -> %s' % self.name(self.p.alv[t])
+        return None
+
     # record the labels a module defines
     def deflabel(self, w, a):
         w('%s:' % self.sym(a))
@@ -112,12 +130,21 @@ class ModEmitter(emit.Emitter):
                     if callers:
                         cs = sorted({self.name(c) if c in p.funcs else '$%x' % c for c in callers})
                         w('; called from: ' + ', '.join(cs[:8]) + (' ...' if len(cs) > 8 else ''))
+                    fr = self.frames.get(hex(a))
+                    if fr:
+                        ps = ', '.join('%d(sp) %s' % (o + 4, k if k != 'gap' else 'word (unused)')
+                                       for o, sz, k in fr['params'])
+                        w('; stack parameters: ' + (ps or 'none'))
                     w(';' + '-' * 70)
                 if a in self.need_label:
                     self.deflabel(w, a)
                 ins = p.insn[a]
                 mn, ops = self.fmt(ins)
-                w('\t%s\t%s' % (mn, ops) if ops else '\t%s' % mn)
+                line = '\t%s\t%s' % (mn, ops) if ops else '\t%s' % mn
+                c = self.comment(ins)
+                if c:
+                    line = '%-40s; %s' % (line, c)
+                w(line)
                 for x in self.interior.get(a, ()):
                     w('%s\tequ\t%s+%d' % (self.sym(x), self.sym(a), x - a))
                     self.defined.add(x); self.cur_refs.discard(x)
@@ -250,6 +277,10 @@ def main():
             if x != 0x5a4ce:
                 f = p.fn_of[x]
                 e.a4_general |= {y for y, g in p.fn_of.items() if g == f}
+    root = os.path.dirname(os.path.abspath(__file__)) + '/..'
+    e.frames = json.load(open(os.path.join(root, 'build/frames.json')))
+    e.libcalls = json.load(open(os.path.join(root, 'build/libcalls.json')))
+    e.lvo = json.load(open(os.path.join(root, 'tools/lvo.json')))
     e.label_targets()
     cl = os.path.join(os.path.dirname(a.outdir.rstrip('/')) or '.', 'build', 'c_labels.txt')
     if os.path.exists(cl):          # objects the C code refers to need a label

@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_21fee
 	xdef	_FUN_22124
 	xdef	_FUN_22176
 	xdef	_FUN_22822
@@ -12,7 +13,6 @@
 	xref	_FUN_21e06
 	xref	_FUN_21e98
 	xref	_FUN_21f76
-	xref	_FUN_21fee
 	xref	_FUN_22e88
 	xref	_FUN_22f4e
 	xref	_FUN_22f82
@@ -25,17 +25,26 @@
 	xref	_ALV_7024c
 	xref	_ALV_70276
 	xref	_ALV_70390
+	xref	_ALV_7048c
+	xref	_ALV_705a6
 	xref	_ALV_70726
 	xref	_ALV_7072c
 	xref	_ALV_70738
 	xref	_ALV_7073e
+	xref	_ALV_70744
+	xref	_ALV_7074a
 	xref	_ALV_70750
+	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_DAT_758e2
+	xref	_DAT_75b12
 	xref	_DAT_75e25
 	xref	_DAT_76ad0
 	xref	_DAT_76ad2
+	xref	_DAT_76c50
 	xref	_DAT_76c53
+	xref	_DAT_76c54
+	xref	_DAT_76d44
 	xref	_DAT_77700
 	xref	_DAT_77703
 	xref	_DAT_778fc
@@ -53,11 +62,139 @@
 
 ; _FUN_21f76 [$21f76-$21fee] is implemented in C (src/)
 
-; _FUN_21fee [$21fee-$22124] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_21fee   [$21fee]
+; called from: _FUN_22176
+; stack parameters: 4(sp) ptr, 8(sp) byte
+;----------------------------------------------------------------------
+_FUN_21fee:
+	link.w	a5,#$ff0c
+	movem.l	d2-d5/a2-a3,-(sp)
+	movea.l	8(a5),a3
+	move.b	13(a5),d4
+	moveq	#0,d2
+	movea.l	_PartyList(a4),a2
+	pea	-244(a5)
+	moveq	#0,d0
+	move.b	d4,d0
+	move.w	d0,-(sp)
+	move.l	(a3),-(sp)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	tst.b	d0
+	lea	10(sp),sp
+	beq.w	_LAB_22022
+	moveq	#1,d2
+	bra.w	_LAB_22104
+_LAB_22022:
+	cmpi.b	#$15,d4
+	beq.w	_LAB_2203c
+	cmpi.b	#$2d,d4
+	beq.w	_LAB_2203c
+	cmpi.b	#$2e,d4
+	beq.w	_LAB_2203c
+	cmpi.b	#$31,d4
+	bne.w	_LAB_22104
+_LAB_2203c:
+	move.w	#$f0,-(sp)
+	pea	-240(a5)
+	pea	_DAT_76c54(a4)
+	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	lea	10(sp),sp
+_LAB_22050:
+	move.l	a2,d0
+	beq.w	_LAB_220f0
+	tst.b	d2
+	bne.w	_LAB_220f0
+	pea	-244(a5)
+	moveq	#0,d0
+	move.b	d4,d0
+	move.w	d0,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	tst.b	d0
+	lea	10(sp),sp
+	beq.w	_LAB_220ea
+	cmpi.b	#5,_DAT_75b12(a4)
+	bne.w	_LAB_220e8
+	cmpi.b	#$31,d4
+	bne.w	_LAB_22086
+	moveq	#6,d5
+	bra.w	_LAB_22088
+_LAB_22086:
+	moveq	#1,d5
+_LAB_22088:
+	move.l	a2,-(sp)
+	jsr	_ALV_70744(a4)                     ; far call -> _FUN_495e4
+	addq.w	#4,sp
+	moveq	#0,d1
+	move.b	d0,d1
+	move.w	d1,-(sp)
+	move.w	#$ff,-(sp)
+	moveq	#0,d0
+	move.b	d5,d0
+	move.w	d0,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	addq.w	#4,sp
+	ext.w	d0
+	move.w	d0,-(sp)
+	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
+	moveq	#1,d3
+	lea	10(sp),sp
+	bra.w	_LAB_220e0
+_LAB_220c4:
+	move.l	(a3),-(sp)
+	jsr	_ALV_7074a(a4)                     ; far call -> _FUN_49610
+	moveq	#0,d1
+	move.b	d3,d1
+	asl.l	#2,d1
+	lea	_DAT_76c50(a4),a0
+	cmp.b	0(a0,d1.l),d0
+	addq.w	#4,sp
+	bne.w	_LAB_220de
+	moveq	#1,d2
+_LAB_220de:
+	addq.b	#1,d3
+_LAB_220e0:
+	cmp.b	_DAT_76d44(a4),d3
+	bls.w	_LAB_220c4
+	bra.w	_LAB_220ea
+_LAB_220e8:
+	moveq	#1,d2
+_LAB_220ea:
+	movea.l	(a2),a2
+	bra.w	_LAB_22050
+_LAB_220f0:
+	move.w	#$f0,-(sp)
+	pea	_DAT_76c54(a4)
+	pea	-240(a5)
+	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	lea	10(sp),sp
+_LAB_22104:
+	tst.b	d2
+	beq.w	_LAB_2211c
+	clr.w	-(sp)
+	move.l	-244(a5),-(sp)
+	move.l	(a3),-(sp)
+	moveq	#0,d0
+	move.b	d4,d0
+	move.w	d0,-(sp)
+	bsr.w	_FUN_22124
+	lea	12(sp),sp
+_LAB_2211c:
+	movem.l	(sp)+,d2-d5/a2-a3
+	unlk	a5
+	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_22124   [$22124]
 ; called from: $70104, _FUN_21e98, _FUN_21fee, _FUN_22822, _FUN_248b2, _FUN_248f4, _FUN_31fb6, _FUN_40726 ...
+; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr, 14(sp) byte
 ;----------------------------------------------------------------------
 _FUN_22124:
 	movem.l	d2/a2-a3,-(sp)
@@ -95,6 +232,7 @@ _LAB_22170:
 ;----------------------------------------------------------------------
 ; _FUN_22176   [$22176]
 ; called from: $7010a, _FUN_138e2, _FUN_13a64, _FUN_14190, _FUN_16506, _FUN_16f84, _FUN_1747c, _FUN_17d36 ...
+; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_22176:
 	movem.l	a2,-(sp)
@@ -107,125 +245,125 @@ _LAB_22188:
 _LAB_2218c:
 	move.w	#$19,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$45,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$25,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	18(sp),sp
 	bra.w	_LAB_2281c
 _LAB_221b2:
 	move.w	#$56,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$65,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$66,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$79,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$41,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$73,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$20,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$58,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	48(sp),sp
 	bra.w	_LAB_2281c
 _LAB_2220a:
 	move.w	#$40,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$56,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$65,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$66,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$79,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$41,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$20,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$68,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$6c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	54(sp),sp
 	bra.w	_LAB_2281c
 _LAB_2226c:
 	move.w	#$1d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$69,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$78,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$4b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$74,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	30(sp),sp
 	bra.w	_LAB_2281c
 _LAB_222a6:
 	move.w	#$1c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$29,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$3c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$42,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$43,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$50,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$51,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$70,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$52,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	54(sp),sp
 	move.w	#$67,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$7d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	12(sp),sp
 	bra.w	_LAB_2281c
 _LAB_22320:
@@ -233,53 +371,53 @@ _LAB_22320:
 	jsr	_FUN_21f76
 	move.w	#$a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$11,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$14,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#6,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$28,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$32,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$36,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	52(sp),sp
 	move.w	#$3d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$49,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$4f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$5d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$62,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$3f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$39,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$77,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.l	(a2),-(sp)
 	jsr	_FUN_23efa
 	lea	52(sp),sp
@@ -287,37 +425,37 @@ _LAB_22320:
 _LAB_223d8:
 	move.w	#3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$34,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$35,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$6a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$33,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	42(sp),sp
 	bra.w	_LAB_2281c
 _LAB_22426:
 	move.w	#$38,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$59,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$64,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	18(sp),sp
 	bra.w	_LAB_2281c
 _LAB_2244c:
@@ -325,154 +463,154 @@ _LAB_2244c:
 	jsr	_FUN_21f76
 	move.w	#$12,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$28,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$39,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$3f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$4c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$4f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$5c,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	52(sp),sp
 	move.w	#$5f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$7b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	12(sp),sp
 	bra.w	_LAB_2281c
 _LAB_224c2:
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$24,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$31,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$78,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	42(sp),sp
 	bra.w	_LAB_2281c
 _LAB_22510:
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#8,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#9,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$11,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1e,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$2d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$2e,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	54(sp),sp
 	move.w	#$76,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$47,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$7a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	18(sp),sp
 	bra.w	_LAB_2281c
 _LAB_22594:
 	move.w	#8,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#9,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$11,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$14,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$24,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$2d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	54(sp),sp
 	move.w	#$2e,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$31,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$32,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$36,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$3d,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$5e,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$61,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$7e,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	48(sp),sp
 	bra.w	_LAB_2281c
 _LAB_2264a:
@@ -480,122 +618,122 @@ _LAB_2264a:
 _LAB_2264e:
 	move.w	#$46,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$53,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$54,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$55,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$5a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$5b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$60,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$3a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$75,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	54(sp),sp
 	move.w	#$72,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	addq.w	#6,sp
 	bra.w	_LAB_2281c
 _LAB_226bc:
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$15,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$1e,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$44,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$52,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	30(sp),sp
 	bra.w	_LAB_2281c
 _LAB_226f6:
 	move.w	#$19,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$45,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$25,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$2f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$30,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$59,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	36(sp),sp
 	bra.w	_LAB_2281c
 _LAB_2273a:
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	12(sp),sp
 	bra.w	_LAB_2281c
 _LAB_22756:
 	move.w	#$4a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$27,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$2a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$63,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	24(sp),sp
 	bra.w	_LAB_2281c
 _LAB_22786:
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$17,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	12(sp),sp
 	bra.w	_LAB_2281c
 _LAB_227a0:
 	move.w	#$32,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	move.w	#$36,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	lea	12(sp),sp
 	bra.w	_LAB_2281c
 _LAB_227ba:
 	move.w	#$23,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	addq.w	#6,sp
 	bra.w	_LAB_2281c
 _LAB_227c8:
@@ -605,7 +743,7 @@ _LAB_227ca:
 _LAB_227cc:
 	move.w	#$64,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_21fee
+	jsr	_FUN_21fee(pc)
 	addq.w	#6,sp
 	bra.w	_LAB_2281c
 _JTAB_227da:
@@ -649,6 +787,7 @@ _LAB_2281c:
 ;----------------------------------------------------------------------
 ; _FUN_22822   [$22822]
 ; called from: $70110, _FUN_14190, _FUN_142c4, _FUN_16b92, _FUN_40f32
+; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_22822:
 	link.w	a5,#$fff4
@@ -667,7 +806,7 @@ _LAB_2283c:
 	pea	-2(a5)
 	move.w	#8,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70750(a4)
+	jsr	_ALV_70750(a4)                     ; far call -> _FUN_4964e
 	tst.b	-11(a5)
 	lea	18(sp),sp
 	beq.w	_LAB_22c5a
@@ -678,7 +817,7 @@ _LAB_2283c:
 _LAB_22876:
 	move.w	#1,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70726(a4)
+	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_228b8
@@ -687,16 +826,16 @@ _LAB_22876:
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7073e(a4)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70738(a4)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)
+	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
 	addq.w	#8,sp
 _LAB_228b8:
 	moveq	#0,d0
@@ -710,7 +849,7 @@ _LAB_228c2:
 	pea	-6(a5)
 	move.w	#$1f,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_22a2a
@@ -748,7 +887,7 @@ _LAB_228c2:
 	pea	-10(a5)
 	move.w	#$1e,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_229be
@@ -766,16 +905,16 @@ _LAB_228c2:
 	move.w	#$c,-(sp)
 	pea	_LAB_22c72(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
 	movea.l	8(a5),a0
 	movea.l	64(a0),a0
 	moveq	#0,d0
 	move.b	(a0),d0
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7020a(a4)
+	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70276(a4)
+	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
 	lea	22(sp),sp
 _LAB_229be:
 	move.l	a2,_CurrentPlayer(a4)
@@ -801,7 +940,7 @@ _LAB_229c4:
 	pea	-6(a5)
 	move.w	#$1f,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_22a26
@@ -834,8 +973,8 @@ _LAB_22a60:
 	move.w	#$a,-(sp)
 	pea	_LAB_22c9b(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	jsr	_ALV_70390(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
@@ -860,8 +999,8 @@ _LAB_22aa2:
 	move.w	#$a,-(sp)
 	pea	_LAB_22cb1(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	jsr	_ALV_70390(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
@@ -887,8 +1026,8 @@ _LAB_22af8:
 	move.w	#$a,-(sp)
 	pea	_LAB_22cc7(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	jsr	_ALV_70390(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
@@ -960,8 +1099,8 @@ _LAB_22bde:
 	move.w	#$a,-(sp)
 	pea	_LAB_22cdd(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)
-	jsr	_ALV_70390(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#8,-(sp)

@@ -6,6 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile WORD DAT_70e7e;
+extern UBYTE DAT_749d0;
 
 /*
  * FUN_27030   [$27030, original module m27030]
@@ -64,6 +65,6 @@ void FUN_27034(WORD p1)
 LONG FUN_2716e(WORD p1,LONG p2)
 
 {
-  FUN_5ab68(0x749d0,p2);
+  FUN_5ab68((LONG)&DAT_749d0,p2);
   return 1;
 }

@@ -76,7 +76,7 @@ void FUN_47084(WORD p1,WORD p2)
 
 {
   UBYTE bVar1;
-  UBYTE auStack_12 [14];
+  UBYTE auStack_12 [78];   /* Ghidra: 14 */
   
   bVar1 = (UBYTE)p1 < 200;
   if (bVar1) {

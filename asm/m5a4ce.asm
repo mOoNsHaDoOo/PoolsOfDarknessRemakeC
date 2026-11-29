@@ -38,6 +38,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_5a4ce   [$5a4ce]
 ; called from: $59a20, $5a452, _FUN_59a14, _FUN_5a44a, _FUN_5a45c
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a4ce:
 	lea	_LinkerDB,a4
@@ -46,6 +47,7 @@ _FUN_5a4ce:
 ;----------------------------------------------------------------------
 ; _FUN_5a4d6   [$5a4d6]
 ; called from: _FUN_5a45c
+; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a4d6:
 	movem.l	a2-a3/a6,-(sp)
@@ -60,13 +62,13 @@ _FUN_5a4d6:
 	lsl.l	#1,d0
 	move.l	(sp)+,d1
 	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	move.l	d0,_DAT_77f98(a4)
 	bne.w	_LAB_5a51c
 	move.l	d7,-(sp)
 	move.l	#$10000,d7
 	movea.l	_SysBase(a4),a6
-	jsr	-108(a6)
+	jsr	-108(a6)                           ; exec.library Alert(alertNum:D7, parameters:A5)
 	move.l	(sp)+,d7
 	movea.l	_DAT_77f90(a4),sp
 	rts
@@ -86,7 +88,7 @@ _LAB_5a51c:
 	move.l	#$4d414e58,(a0)
 	suba.l	a1,a1
 	movea.l	_SysBase(a4),a6
-	jsr	-294(a6)
+	jsr	-294(a6)                           ; exec.library FindTask(name:A1)
 	movea.l	d0,a2
 	tst.l	172(a2)
 	beq.w	_LAB_5a596
@@ -106,10 +108,10 @@ _LAB_5a51c:
 _LAB_5a596:
 	lea	92(a2),a0
 	movea.l	_SysBase(a4),a6
-	jsr	-384(a6)
+	jsr	-384(a6)                           ; exec.library WaitPort(port:A0)
 	lea	92(a2),a0
 	movea.l	_SysBase(a4),a6
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	move.l	d0,_DAT_77fa2(a4)
 	movea.l	_DAT_77fa2(a4),a0
 	tst.l	36(a0)
@@ -118,7 +120,7 @@ _LAB_5a596:
 	movea.l	36(a0),a0
 	move.l	(a0),d1
 	movea.l	_DOSBase(a4),a6
-	jsr	-126(a6)
+	jsr	-126(a6)                           ; dos.library CurrentDir(lock:D1)
 	move.l	_DAT_77fa2(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_FUN_5a80a(pc)
@@ -127,11 +129,11 @@ _LAB_5a5da:
 	move.l	_DAT_77fa2(a4),_DAT_77fa6(a4)
 _LAB_5a5e0:
 	movea.l	_DOSBase(a4),a6
-	jsr	-54(a6)
+	jsr	-54(a6)                            ; dos.library Input()
 	movea.l	_DAT_77f98(a4),a0
 	move.l	d0,(a0)
 	movea.l	_DOSBase(a4),a6
-	jsr	-60(a6)
+	jsr	-60(a6)                            ; dos.library Output()
 	movea.l	_DAT_77f98(a4),a0
 	move.l	d0,6(a0)
 	tst.l	164(a2)
@@ -141,17 +143,17 @@ _LAB_5a5e0:
 	lea	_FUN_5a640(pc),a0
 	move.l	a0,d1
 	movea.l	_DOSBase(a4),a6
-	jsr	-30(a6)
+	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
 	move.l	(sp)+,d2
 	movea.l	_DAT_77f98(a4),a0
 	move.l	d0,12(a0)
 _LAB_5a624:
 	move.l	_DAT_77fa6(a4),-(sp)
 	move.w	_DAT_77faa(a4),-(sp)
-	jsr	_ALV_70198(a4)
+	jsr	_ALV_70198(a4)                     ; far call -> _FUN_273d8
 	addq.w	#6,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_70bf4(a4)
+	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
 	addq.w	#2,sp
 	movem.l	(sp)+,a2-a3/a6
 	rts
@@ -159,6 +161,7 @@ _LAB_5a624:
 ;----------------------------------------------------------------------
 ; _FUN_5a640   [$5a640]
 ; called from: _FUN_5a4d6
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a640:
 	move.l	d0,d5
@@ -166,6 +169,7 @@ _FUN_5a640:
 ;----------------------------------------------------------------------
 ; _FUN_5a642   [$5a642]
 ; called from: _FUN_5a4d6
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a642:
 	movem.l	d2-d5/a2-a3/a6,-(sp)
@@ -197,7 +201,7 @@ _LAB_5a674:
 	movea.w	_DAT_77fac(a4),a0
 	move.l	a0,d0
 	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	move.l	d0,_DAT_77fae(a4)
 	bne.w	_LAB_5a69e
 _LAB_5a698:
@@ -217,7 +221,7 @@ _LAB_5a69e:
 	movea.w	d2,a0
 	adda.l	_DAT_77fae(a4),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	move.l	d5,-(sp)
 	move.l	a3,-(sp)
 	move.l	_DAT_77fae(a4),-(sp)
@@ -307,7 +311,7 @@ _LAB_5a784:
 	ext.l	d0
 	asl.l	#2,d0
 	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	move.l	d0,_DAT_77fa6(a4)
 	bne.w	_LAB_5a7a8
 	clr.w	_DAT_77faa(a4)
@@ -323,7 +327,7 @@ _LAB_5a7b0:
 	movea.l	_DAT_77fa6(a4),a0
 	move.l	a2,0(a0,d0.l)
 	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)
+	jsr	_ALV_70bee(a4)                     ; far call -> _FUN_5ab76
 	adda.l	d0,a2
 	addq.l	#1,a2
 	addq.w	#4,sp
@@ -341,6 +345,7 @@ _LAB_5a7cc:
 ;----------------------------------------------------------------------
 ; _FUN_5a7e4   [$5a7e4]
 ; called from: _FUN_5a642
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a7e4:
 	move.l	d0,d0
@@ -348,6 +353,7 @@ _FUN_5a7e4:
 ;----------------------------------------------------------------------
 ; _FUN_5a7e6   [$5a7e6]
 ; called from: _FUN_5a642
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a7e6:
 	movem.l	4(sp),a0-a1
@@ -368,6 +374,7 @@ _LAB_5a7f8:
 ;----------------------------------------------------------------------
 ; _FUN_5a80a   [$5a80a]
 ; called from: _FUN_5a4d6
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a80a:
 	movem.l	d2-d5/a2-a3/a6,-(sp)
@@ -376,7 +383,7 @@ _FUN_5a80a:
 	moveq	#0,d0
 	lea	_LAB_5a8c0(pc),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-552(a6)
+	jsr	-552(a6)                           ; exec.library OpenLibrary(libName:A1, version:D0)
 	move.l	d0,_DAT_77fb2(a4)
 	bne.w	_LAB_5a830
 _LAB_5a82a:
@@ -387,21 +394,21 @@ _LAB_5a830:
 	movea.l	36(a0),a0
 	movea.l	4(a0),a0
 	movea.l	_DAT_77fb2(a4),a6
-	jsr	-78(a6)
+	jsr	-78(a6)                            ; dos.library Rename(oldName:D1, newName:D2)
 	movea.l	d0,a2
 	tst.l	d0
 	beq.w	_LAB_5a8ac
 	lea	_LAB_5a8cd(pc),a1
 	movea.l	54(a2),a0
 	movea.l	_DAT_77fb2(a4),a6
-	jsr	-96(a6)
+	jsr	-96(a6)                            ; dos.library DupLock(lock:D1)
 	move.l	d0,d2
 	beq.w	_LAB_5a8a2
 	move.l	d2,-(sp)
 	move.l	#$3ed,d2
 	move.l	(sp),d1
 	movea.l	_DOSBase(a4),a6
-	jsr	-30(a6)
+	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
 	move.l	(sp)+,d2
 	move.l	d0,d4
 	beq.w	_LAB_5a8a2
@@ -416,17 +423,17 @@ _LAB_5a830:
 	lea	_FUN_5a8d4,a0
 	move.l	a0,d1
 	movea.l	_DOSBase(a4),a6
-	jsr	-30(a6)
+	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
 	move.l	(sp)+,d2
 	move.l	d0,160(a3)
 _LAB_5a8a2:
 	movea.l	a2,a0
 	movea.l	_DAT_77fb2(a4),a6
-	jsr	-90(a6)
+	jsr	-90(a6)                            ; dos.library UnLock(lock:D1)
 _LAB_5a8ac:
 	movea.l	_DAT_77fb2(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 	clr.l	_DAT_77fb2(a4)
 	bra.w	_LAB_5a82a
 _LAB_5a8c0:

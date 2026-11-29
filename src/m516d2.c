@@ -20,7 +20,7 @@ extern __far BYTE LAB_5192e[];
 void FUN_516d2(LONG p1,LONG p2,LONG p3)
 
 {
-  FUN_557aa();
+  FUN_557aa(p1,p2,p3);
   return;
 }
 

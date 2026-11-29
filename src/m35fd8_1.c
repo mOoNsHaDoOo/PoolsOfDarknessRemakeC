@@ -20,8 +20,8 @@ void FUN_3643e(UBYTE *p1,LONG p2)
   BYTE cVar2;
   LONG lVar1;
   BYTE cVar3;
-  UBYTE auStack_56 [41];
-  BYTE local_2d [41];
+  UBYTE auStack_56 [105];   /* Ghidra: 41 */
+  BYTE local_2d [105];   /* Ghidra: 41 */
   
   cVar3 = *(BYTE *)p2 != '\0';
   if ((UBYTE)cVar3) {

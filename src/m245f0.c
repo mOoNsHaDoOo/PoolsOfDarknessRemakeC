@@ -21,7 +21,7 @@ void FUN_245f0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   BYTE cVar1;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if ((BYTE)p5 == '\0') {
     cVar1 = FUN_2a6c6(CurrentPlayer,0x18,auStack_8);

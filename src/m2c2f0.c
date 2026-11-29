@@ -22,8 +22,8 @@ void FUN_2c2f0(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 {
   BYTE cVar1;
   WORD p3_00;
-  UBYTE auStack_a2 [79];
-  UBYTE auStack_53 [79];
+  UBYTE auStack_a2 [143];   /* Ghidra: 79 */
+  UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   p3_00 = (WORD)((ULONG)p2 >> 0x10);
   FUN_55c14((LONG)auStack_a2,(LONG)LAB_2c378,p3_00);

@@ -31,7 +31,7 @@ LONG FUN_3d0d0(LONG p1,WORD p2,WORD p3)
 {
   FUN_553a0((UBYTE *)(p1 + p2 + -1),&DAT_74f9e,p3);
   (&DAT_74f9e)[p3] = 0;
-  return 0x74f9e;
+  return (LONG)&DAT_74f9e;
 }
 
 /*

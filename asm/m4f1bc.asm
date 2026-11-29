@@ -21,23 +21,24 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4f1bc (unreferenced)   [$4f1bc]
+; stack parameters: 4(sp) byte, 6(sp) long
 ;----------------------------------------------------------------------
 _FUN_4f1bc:
 	link.w	a5,#$ffb0
 	move.l	10(a5),-(sp)
 	pea	-79(a5)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	move.w	#1,-(sp)
 	pea	_LAB_4f202(pc)
 	pea	-79(a5)
-	jsr	_ALV_70aaa(a4)
+	jsr	_ALV_70aaa(a4)                     ; far call -> _FUN_56768
 	pea	_FUN_4f100
 	clr.w	-(sp)
 	pea	-79(a5)
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)
+	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
 	lea	_FUN_4f3b6,a0
 	move.l	a0,_DAT_77de4(a4)
 	lea	30(sp),sp
@@ -48,17 +49,18 @@ _LAB_4f202:
 
 ;----------------------------------------------------------------------
 ; _FUN_4f206 (unreferenced)   [$4f206]
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_4f206:
 	move.w	4(sp),-(sp)
-	jsr	_ALV_70a38(a4)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
 	move.l	d0,_DAT_75092(a4)
 	addq.w	#2,sp
 	bne.w	_LAB_4f228
 	pea	_LAB_4f22a(pc)
 	jsr	_FUN_55bee
 	move.w	#1,-(sp)
-	jsr	_ALV_70bf4(a4)
+	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
 	addq.w	#6,sp
 _LAB_4f228:
 	rts

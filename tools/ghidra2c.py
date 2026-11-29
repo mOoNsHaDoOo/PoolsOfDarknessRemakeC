@@ -41,6 +41,24 @@ TYPEMAP = [
 ]
 
 
+def split_struct(body):
+    """True when the address of a local variable is passed to another
+    function while other locals lie just above it in the original frame:
+    the callee probably fills a structure that Ghidra split into separate
+    variables, whose relative layout SAS/C does not preserve."""
+    offs = {int(m, 16) for m in re.findall(r'\b(?:local|auStack|abStack|acStack|uStack)_([0-9a-f]+)\b', body)}
+    # local arrays are passed by address implicitly
+    for m in re.finditer(r'\b(?:local|auStack|abStack|acStack)_([0-9a-f]+)\s*\[', body):
+        x = int(m.group(1), 16)
+        if any(x - 24 <= y < x for y in offs):
+            return True
+    for m in re.finditer(r'&local_([0-9a-f]+)\b', body):
+        x = int(m.group(1), 16)
+        if any(x - 24 <= y < x for y in offs):
+            return True
+    return False
+
+
 def load_names():
     p = os.path.join(ROOT, 'tools/names.json')
     return {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
@@ -132,6 +150,8 @@ def main():
             reason = 'runtime library'
         elif not frames.get(hex(a), {}).get('ok', False):
             reason = 'frame analysis'
+        elif split_struct(body):
+            reason = 'address of a local passed out, adjacent locals (stack struct)'
         else:
             for rx in REJECT:
                 if rx == '<':
@@ -180,7 +200,9 @@ def main():
                     return '(LONG)%s' % addr_name(v, names, p)
                 used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
                 return '(LONG)%s' % addr_name(v, names, p)
-            if p.in_data(v) and v in p.labels:
+            if p.in_data(v):
+                # any constant inside the DATA hunk is an address: the DATA
+                # hunk moves in the rebuilt program (C literals come first)
                 used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
                 return '(LONG)&%s' % addr_name(v, names, p)
             return m.group(0)
@@ -281,6 +303,12 @@ def main():
     cf = []
     for a, body in sorted(bodies.items()):
         c = conv(body, a)
+        # local arrays: Ghidra sizes them from the accesses it sees; string
+        # buffers can be longer in practice and the SAS/C frame layout is
+        # different from Lattice's, so give every local array headroom
+        c = re.sub(r'^(\s+(?:UBYTE|BYTE|UWORD|WORD|ULONG|LONG) \w+ )\[(\d+)\];',
+                   lambda m: '%s[%d];   /* Ghidra: %s */' % (m.group(1), int(m.group(2)) + 64, m.group(2)),
+                   c, flags=re.M)
         ex = externs_of(c, a)
         m = mod_of.get(a, 'misc')
         # functions of one file must agree on the type of every global:

@@ -15,6 +15,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_37490   [$37490]
 ; called from: $7046a, _FUN_37260, _FUN_4dd14
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_37490:
 	link.w	a5,#$ffd6
@@ -25,12 +26,12 @@ _FUN_37490:
 	move.w	d0,-(sp)
 	pea	_LAB_374cc(pc)
 	pea	-41(a5)
-	jsr	_ALV_70a44(a4)
+	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
 	pea	_ALV_70810(a4)
 	move.w	#1,-(sp)
 	pea	-41(a5)
 	move.w	#$53,-(sp)
-	jsr	_ALV_708e2(a4)
+	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
 	lea	22(sp),sp
 _LAB_374c8:
 	unlk	a5

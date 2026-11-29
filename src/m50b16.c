@@ -18,8 +18,8 @@ void FUN_50b16(WORD p1,WORD p2)
   WORD sVar2;
   WORD iVar4;
   UBYTE *p3;
-  UBYTE auStack_34c [768];
-  UBYTE auStack_4c [64];
+  UBYTE auStack_34c [832];   /* Ghidra: 768 */
+  UBYTE auStack_4c [128];   /* Ghidra: 64 */
   UBYTE uStack_c;
   UBYTE local_b;
   WORD local_8;

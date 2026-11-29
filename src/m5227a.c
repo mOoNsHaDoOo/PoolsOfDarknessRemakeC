@@ -15,6 +15,6 @@ LONG FUN_5227a(LONG p1,LONG p2,WORD p3)
 {
   LONG lVar1;
   
-  lVar1 = FUN_558a0();
+  lVar1 = FUN_558a0(p1,p2);
   return lVar1;
 }

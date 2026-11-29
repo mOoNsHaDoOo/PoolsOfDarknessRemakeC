@@ -20,7 +20,7 @@ void FUN_28604(void)
 {
   LONG lVar1;
   BYTE cVar2;
-  UBYTE auStack_2d [41];
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   if (CurrentPlayer != (UBYTE *)0x0) {
     lVar1 = FUN_3d578((LONG)LAB_286dc,(WORD)((ULONG)(CurrentPlayer + 0x60) >> 0x10));

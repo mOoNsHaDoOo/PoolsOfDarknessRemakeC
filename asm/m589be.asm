@@ -19,6 +19,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_589be   [$589be]
 ; called from: $70b54, _FUN_1cada, _FUN_1ce06, _FUN_1cf8c, _FUN_1d5a8, _FUN_1f6ca, _FUN_278cc, _FUN_38300 ...
+; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_589be:
 	movem.l	d2/a2,-(sp)
@@ -61,6 +62,7 @@ _LAB_58a0e:
 ;----------------------------------------------------------------------
 ; _FUN_58a1a   [$58a1a]
 ; called from: $70b5a, _FUN_1cada, _FUN_1ce06, _FUN_1d5a8, _FUN_1e6c4, _FUN_1f6ca, _FUN_278cc, _FUN_38396
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_58a1a:
 	movem.l	d2/a2,-(sp)
@@ -68,7 +70,7 @@ _FUN_58a1a:
 	tst.b	_DAT_7572b(a4)
 	bne.w	_LAB_58a34
 	pea	_LAB_58a70(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	addq.w	#4,sp
 	bra.w	_LAB_58a52
 _LAB_58a34:

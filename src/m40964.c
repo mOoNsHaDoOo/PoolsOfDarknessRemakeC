@@ -17,7 +17,7 @@ void FUN_40964(void)
 {
   UBYTE *p1;
   BYTE cVar1;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   p1 = DAT_757f2;
   if ((DAT_757f2 != (UBYTE *)0x0) && (DAT_76c52 != '\0')) {

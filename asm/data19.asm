@@ -24,6 +24,7 @@
 	xdef	_DAT_76c51
 	xdef	_DAT_76c52
 	xdef	_DAT_76c53
+	xdef	_DAT_76c54
 	xdef	_DAT_76c58
 	xdef	_DAT_76d44
 	xdef	_DAT_76d45

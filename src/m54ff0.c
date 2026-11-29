@@ -121,7 +121,7 @@ WORD FUN_55200(LONG p1)
 void FUN_553a0(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
-  FUN_557aa();
+  FUN_557aa((LONG)p1,(LONG)p2,(ULONG)(UWORD)p3);
   return;
 }
 
@@ -146,6 +146,144 @@ LONG FUN_55642(LONG p1)
   
   uVar1 = (UWORD)((ULONG)p1 >> 0x10);
   return CONCAT22((UWORD)p1 << 8 | (UWORD)p1 >> 8,uVar1 << 8 | uVar1 >> 8);
+}
+
+/*
+ * FUN_5564e   [$5564e, original module m54ff0]
+ * called from: FUN_5093a
+ */
+void FUN_5564e(UBYTE *p1,WORD p2)
+
+{
+  UBYTE bVar1;
+  UBYTE uVar2;
+  WORD iVar3;
+  UBYTE *puVar4;
+  UBYTE *puVar5;
+  
+  puVar5 = p1 + p2;
+  if ((UWORD)p2 >> 1 != 0) {
+    iVar3 = ((UWORD)p2 >> 1) - 1;
+    puVar4 = p1;
+    do {
+      puVar5 = puVar5 + -1;
+      uVar2 = *puVar5;
+      *puVar5 = *puVar4;
+      *puVar4 = uVar2;
+      iVar3 = iVar3 + -1;
+      puVar4 = puVar4 + 1;
+    } while (iVar3 != -1);
+  }
+  iVar3 = p2 + -1;
+  do {
+    bVar1 = *p1;
+    *p1 = ((((((((bVar1 & 1) != 0) << 1 | (bVar1 >> 1 & 1) != 0) << 1 | (bVar1 >> 2 & 1) != 0) << 1
+             | (bVar1 >> 3 & 1) != 0) << 1 | (bVar1 >> 4 & 1) != 0) << 1 | (bVar1 >> 5 & 1) != 0) <<
+           1 | (bVar1 >> 6 & 1) != 0) << 1 | (BYTE)bVar1 < '\0';
+    iVar3 = iVar3 + -1;
+    p1 = p1 + 1;
+  } while (iVar3 != -1);
+  return;
+}
+
+/*
+ * FUN_558a0   [$558a0, original module m54ff0]
+ * called from: FUN_5227a
+ */
+LONG FUN_558a0(LONG p1,LONG p2)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  UBYTE bVar3;
+  WORD iVar4;
+  WORD iVar5;
+  UWORD uVar6;
+  UBYTE *pbVar7;
+  UBYTE *pbVar8;
+  
+  while( true ) {
+    while( true ) {
+      while( true ) {
+        pbVar7 = (UBYTE *)(p1 + 1);
+        bVar1 = *(UBYTE *)p1;
+        if ((bVar1 & 0x80) != 0) break;
+        p1 = p1 + 2;
+        bVar2 = *pbVar7;
+        iVar5 = ((UBYTE)((BYTE)bVar2 >> 3) & 3) - 1;
+        pbVar7 = (UBYTE *)p1;
+        pbVar8 = (UBYTE *)p2;
+        if (((BYTE)bVar2 >> 3 & 3U) != 0) {
+          do {
+            p1 = (LONG)(pbVar7 + 1);
+            p2 = (LONG)(pbVar8 + 1);
+            *pbVar8 = *pbVar7;
+            iVar5 = iVar5 + -1;
+            pbVar7 = (UBYTE *)p1;
+            pbVar8 = (UBYTE *)p2;
+          } while (iVar5 != -1);
+        }
+        iVar4 = (bVar2 & 0xe0) << 2;
+        iVar5 = (bVar2 & 7) + 2;
+        pbVar7 = (UBYTE *)(p2 + (-1 - (LONG)CONCAT11((BYTE)((UWORD)iVar4 >> 8),bVar1 | (UBYTE)iVar4)));
+        pbVar8 = (UBYTE *)p2;
+        do {
+          p2 = (LONG)(pbVar8 + 1);
+          *pbVar8 = *pbVar7;
+          iVar5 = iVar5 + -1;
+          pbVar7 = pbVar7 + 1;
+          pbVar8 = (UBYTE *)p2;
+        } while (iVar5 != -1);
+      }
+      if ((bVar1 & 0x40) != 0) break;
+      pbVar8 = (UBYTE *)(p1 + 2);
+      bVar2 = *pbVar7;
+      p1 = p1 + 3;
+      bVar3 = *pbVar8;
+      iVar5 = (bVar3 & 3) - 1;
+      pbVar7 = (UBYTE *)p1;
+      pbVar8 = (UBYTE *)p2;
+      if ((bVar3 & 3) != 0) {
+        do {
+          p1 = (LONG)(pbVar7 + 1);
+          p2 = (LONG)(pbVar8 + 1);
+          *pbVar8 = *pbVar7;
+          iVar5 = iVar5 + -1;
+          pbVar7 = (UBYTE *)p1;
+          pbVar8 = (UBYTE *)p2;
+        } while (iVar5 != -1);
+      }
+      iVar4 = (bVar2 & 0xe0) << 1;
+      iVar5 = (bVar2 & 0x1f) + 2;
+      pbVar7 = (UBYTE *)(p2 + (-1 - (LONG)(WORD)((bVar3 & 0xfc) << 7 |
+                                              CONCAT11((BYTE)((UWORD)iVar4 >> 8),
+                                                       bVar1 & 0x3f | (UBYTE)iVar4))));
+      pbVar8 = (UBYTE *)p2;
+      do {
+        p2 = (LONG)(pbVar8 + 1);
+        *pbVar8 = *pbVar7;
+        iVar5 = iVar5 + -1;
+        pbVar7 = pbVar7 + 1;
+        pbVar8 = (UBYTE *)p2;
+      } while (iVar5 != -1);
+    }
+    if ((bVar1 & 0x20) != 0) break;
+    uVar6 = bVar1 & 0xf;
+    if ((bVar1 & 0x10) == 0) {
+      uVar6 = (uVar6 + 1) * 4;
+    }
+    iVar5 = uVar6 - 1;
+    pbVar8 = (UBYTE *)p2;
+    do {
+      p1 = (LONG)(pbVar7 + 1);
+      p2 = (LONG)(pbVar8 + 1);
+      *pbVar8 = *pbVar7;
+      iVar5 = iVar5 + -1;
+      pbVar7 = (UBYTE *)p1;
+      pbVar8 = (UBYTE *)p2;
+    } while (iVar5 != -1);
+  }
+  return (LONG)pbVar7;
 }
 
 /*

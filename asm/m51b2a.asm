@@ -12,18 +12,19 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_51b2a (unreferenced)   [$51b2a]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_51b2a:
 	link.w	a5,#$fff0
 	move.w	#$10,-(sp)
 	pea	-16(a5)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	cmpi.l	#$474c4942,-16(a5)
 	lea	10(sp),sp
 	beq.w	_LAB_51b5c
 	pea	_LAB_51b62(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	moveq	#0,d0
 	addq.w	#4,sp
 _LAB_51b58:

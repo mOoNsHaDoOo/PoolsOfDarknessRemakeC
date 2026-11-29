@@ -26,7 +26,7 @@ WORD FUN_20cbc(WORD p1,WORD p2)
   BYTE cVar4;
   UWORD uVar2;
   ULONG *p1_00;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if ((UBYTE)p2 < 2) {
     cVar4 = '\x01';

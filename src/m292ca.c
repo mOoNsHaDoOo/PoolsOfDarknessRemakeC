@@ -7,6 +7,9 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71d9e;
+extern UBYTE DAT_74a26;
+extern UBYTE DAT_74a30;
+extern UBYTE DAT_74a3c;
 extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75b8a;
 extern volatile UBYTE DAT_75cf2;
@@ -27,7 +30,7 @@ BYTE FUN_292ca(LONG p1)
   BYTE cVar1;
   UWORD uVar2;
   BYTE cVar3;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar3 = '\0';
   for (uVar2 = 0; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
@@ -46,8 +49,8 @@ BYTE FUN_292ca(LONG p1)
 LONG FUN_296cc(WORD p1)
 
 {
-  FUN_3d0b6(p1 & 0xff,0x74a26);
-  return 0x74a26;
+  FUN_3d0b6(p1 & 0xff,(LONG)&DAT_74a26);
+  return (LONG)&DAT_74a26;
 }
 
 /*
@@ -57,8 +60,8 @@ LONG FUN_296cc(WORD p1)
 LONG FUN_296e6(WORD p1)
 
 {
-  FUN_3d0b6(p1,0x74a30);
-  return 0x74a30;
+  FUN_3d0b6(p1,(LONG)&DAT_74a30);
+  return (LONG)&DAT_74a30;
 }
 
 /*
@@ -68,8 +71,8 @@ LONG FUN_296e6(WORD p1)
 LONG FUN_296fc(LONG p1)
 
 {
-  FUN_55c14(0x74a3c,(LONG)LAB_29718,(WORD)((ULONG)p1 >> 0x10));
-  return 0x74a3c;
+  FUN_55c14((LONG)&DAT_74a3c,(LONG)LAB_29718,(WORD)((ULONG)p1 >> 0x10));
+  return (LONG)&DAT_74a3c;
 }
 
 /*
@@ -512,7 +515,7 @@ void FUN_2a704(UBYTE *p1,WORD p2)
 void FUN_2a7be(UBYTE *p1)
 
 {
-  UBYTE auStack_2d [41];
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   if (p1[0x191] == p1[0x81]) {
     FUN_5ab68((LONG)auStack_2d,(LONG)LAB_2a830);

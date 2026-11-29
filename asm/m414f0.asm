@@ -18,12 +18,13 @@
 ;----------------------------------------------------------------------
 ; _FUN_414f0   [$414f0]
 ; called from: _FUN_44b98
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_414f0:
 	link.w	a5,#$fffc
 	move.l	_DAT_72030(a4),-(sp)
 	pea	_LAB_4154c(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)
@@ -37,7 +38,7 @@ _FUN_414f0:
 	pea	-4(a5)
 	move.w	#$22,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	24(sp),sp
 	beq.w	_LAB_41548
@@ -45,7 +46,7 @@ _FUN_414f0:
 	move.l	-4(a5),-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
 	move.w	#$22,-(sp)
-	jsr	_ALV_70102(a4)
+	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
 	lea	12(sp),sp
 _LAB_41548:
 	unlk	a5

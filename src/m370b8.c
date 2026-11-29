@@ -7,7 +7,12 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern ULONG * volatile DAT_74e24;
 extern volatile LONG DAT_757ac;
+extern UBYTE DAT_75b12;
+extern UBYTE DAT_75f20;
+extern UBYTE DAT_75f2c;
+extern UBYTE DAT_75f2e;
 extern volatile LONG DAT_76e96;
+extern UBYTE DAT_7743c;
 extern ULONG * volatile PartyList;
 
 /*
@@ -32,11 +37,11 @@ LONG FUN_370b8(WORD p1)
   WORD local_6;
   
   sVar4 = FUN_55de2(p1,DAT_757ac + 1,0x400);
-  sVar5 = FUN_55de2(p1,0x75f20,6);
-  sVar6 = FUN_55de2(p1,0x7743c,1);
-  sVar7 = FUN_55de2(p1,0x75b12,1);
-  sVar8 = FUN_55de2(p1,0x75f2c,2);
-  sVar9 = FUN_55de2(p1,0x75f2e,2);
+  sVar5 = FUN_55de2(p1,(LONG)&DAT_75f20,6);
+  sVar6 = FUN_55de2(p1,(LONG)&DAT_7743c,1);
+  sVar7 = FUN_55de2(p1,(LONG)&DAT_75b12,1);
+  sVar8 = FUN_55de2(p1,(LONG)&DAT_75f2c,2);
+  sVar9 = FUN_55de2(p1,(LONG)&DAT_75f2e,2);
   puVar12 = PartyList;
   for (local_6 = 0; (puVar12 != (ULONG *)0x0 && (local_6 < 8)); local_6 = local_6 + 1) {
     puVar12 = (ULONG *)*puVar12;

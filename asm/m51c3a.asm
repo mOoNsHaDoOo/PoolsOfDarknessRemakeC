@@ -13,6 +13,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_51c3a   [$51c3a]
 ; called from: $70968, _FUN_2c804, _FUN_51fa0, _FUN_528be, _FUN_529c6, _FUN_52abe
+; stack parameters: 4(sp) ptr, 8(sp) word
 ;----------------------------------------------------------------------
 _FUN_51c3a:
 	link.w	a5,#$ffe8
@@ -22,12 +23,12 @@ _FUN_51c3a:
 	move.w	#$10,-(sp)
 	pea	-24(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	cmpi.l	#$474c4942,-24(a5)
 	lea	10(sp),sp
 	beq.w	_LAB_51c7a
 	pea	_LAB_51cc2(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	moveq	#0,d0
 	addq.w	#4,sp
 _LAB_51c72:
@@ -43,7 +44,7 @@ _LAB_51c84:
 	move.w	-16(a5),-(sp)
 	move.w	d2,-(sp)
 	pea	_LAB_51ce0(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	moveq	#0,d0
 	addq.w	#8,sp
 	bra.w	_LAB_51c72
@@ -56,7 +57,7 @@ _LAB_51c98:
 	add.l	a2,d0
 	addi.l	#$10,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	move.l	-4(a5),d0
 	sub.l	-8(a5),d0
 	lea	10(sp),sp

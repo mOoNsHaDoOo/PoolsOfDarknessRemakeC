@@ -14,11 +14,9 @@
 	xdef	_FUN_55568
 	xdef	_FUN_55608
 	xdef	_FUN_55614
-	xdef	_FUN_5564e
 	xdef	_FUN_556aa
 	xdef	_FUN_55722
 	xdef	_FUN_557aa
-	xdef	_FUN_558a0
 	xdef	_FUN_55958
 	xdef	_FUN_559dc
 	xdef	_FUN_55aea
@@ -35,6 +33,8 @@
 	xref	_FUN_553a0
 	xref	_FUN_5563a
 	xref	_FUN_55642
+	xref	_FUN_5564e
+	xref	_FUN_558a0
 	xref	_FUN_55a6c
 	xref	_FUN_55a9a
 	xref	_FUN_55ad4
@@ -59,6 +59,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_5507a   [$5507a]
 ; called from: $70a10, _FUN_381ee, _FUN_38244, _FUN_49d22, _FUN_4b374, _FUN_58ef2
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _FUN_5507a:
 	pea	_DAT_77dee(a4)
@@ -119,6 +120,7 @@ _LAB_5510e:
 ;----------------------------------------------------------------------
 ; _FUN_55226   [$55226]
 ; called from: _FUN_5011a
+; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word, 14(sp) word
 ;----------------------------------------------------------------------
 _FUN_55226:
 	movea.l	4(sp),a0
@@ -213,6 +215,7 @@ _LAB_5524e:
 ;----------------------------------------------------------------------
 ; _FUN_552e2   [$552e2]
 ; called from: _FUN_51fa0, _FUN_52290
+; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word, 14(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_552e2:
 	link.w	a6,#0
@@ -272,6 +275,7 @@ _LAB_55356:
 ;----------------------------------------------------------------------
 ; _FUN_5535e   [$5535e]
 ; called from: $70a1c, _FUN_36598, _FUN_5011a, _FUN_52290
+; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
 _FUN_5535e:
 	link.w	a6,#0
@@ -310,6 +314,7 @@ _LAB_55390:
 ;----------------------------------------------------------------------
 ; _FUN_553be   [$553be]
 ; called from: $70a28, _ComputeRestTime, _FUN_1120c, _FUN_113f4, _FUN_115b0, _FUN_12566, _FUN_127fa, _FUN_132b2 ...
+; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _FUN_553be:
 	movea.l	4(sp),a0
@@ -346,6 +351,7 @@ _LAB_553fc:
 ;----------------------------------------------------------------------
 ; _FUN_55402 (unreferenced)   [$55402]
 ; called from: _FUN_53214
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) long, 28(sp) long, 32(sp) long
 ;----------------------------------------------------------------------
 _FUN_55402:
 	link.w	a6,#0
@@ -415,6 +421,7 @@ _LAB_554a0:
 ;----------------------------------------------------------------------
 ; _FUN_554a8   [$554a8]
 ; called from: _FUN_53214
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) ptr, 28(sp) long, 32(sp) long, 36(sp) long, 40(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_554a8:
 	link.w	a6,#0
@@ -493,6 +500,7 @@ _LAB_55560:
 ;----------------------------------------------------------------------
 ; _FUN_55568   [$55568]
 ; called from: _FUN_53804
+; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) ptr, 16(sp) ptr, 20(sp) word, 22(sp) word, 24(sp) word, 26(sp) word
 ;----------------------------------------------------------------------
 _FUN_55568:
 	link.w	a6,#0
@@ -536,6 +544,7 @@ _LAB_55598:
 ;----------------------------------------------------------------------
 ; _FUN_55608   [$55608]
 ; called from: $59aaa, _FUN_59a72
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_55608:
 	movem.l	a0-a1,-(sp)
@@ -545,6 +554,7 @@ _FUN_55608:
 
 ;----------------------------------------------------------------------
 ; _FUN_55614 (unreferenced)   [$55614]
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_55614:
 	link.w	a6,#0
@@ -563,57 +573,12 @@ _FUN_55614:
 
 ; _FUN_55642 [$55642-$5564e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5564e   [$5564e]
-; called from: _FUN_5093a
-;----------------------------------------------------------------------
-_FUN_5564e:
-	link.w	a6,#0
-	move.l	d2,-(sp)
-	movea.l	8(a6),a0
-	movea.l	a0,a1
-	move.w	12(a6),d2
-	adda.w	d2,a1
-	lsr.w	#1,d2
-	beq.w	_LAB_55672
-	subq.w	#1,d2
-_LAB_55666:
-	move.b	-(a1),d0
-	move.b	(a0),d1
-	move.b	d1,(a1)
-	move.b	d0,(a0)+
-	dbra	d2,_LAB_55666
-_LAB_55672:
-	move.w	12(a6),d2
-	subq.w	#1,d2
-	movea.l	8(a6),a0
-_LAB_5567c:
-	move.b	(a0),d0
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	lsr.b	#1,d0
-	roxl.b	#1,d1
-	move.b	d1,(a0)+
-	dbra	d2,_LAB_5567c
-	move.l	(sp)+,d2
-	unlk	a6
-	rts
+; _FUN_5564e [$5564e-$556aa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_556aa   [$556aa]
 ; called from: _FUN_50a30
+; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_556aa:
 	link.w	a6,#0
@@ -672,6 +637,7 @@ _LAB_5571a:
 ;----------------------------------------------------------------------
 ; _FUN_55722   [$55722]
 ; called from: _FUN_50a30
+; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_55722:
 	link.w	a6,#0
@@ -738,6 +704,7 @@ _LAB_557a2:
 ;----------------------------------------------------------------------
 ; _FUN_557aa   [$557aa]
 ; called from: _FUN_516d2, _FUN_553a0
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_557aa:
 	link.w	a6,#0
@@ -849,95 +816,12 @@ _LAB_55898:
 	unlk	a6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_558a0   [$558a0]
-; called from: _FUN_5227a
-;----------------------------------------------------------------------
-_FUN_558a0:
-	link.w	a6,#0
-	movem.l	d4-d6/a4-a5,-(sp)
-	movem.l	8(a6),a4-a5
-_LAB_558ae:
-	move.b	(a4)+,d4
-	btst	#7,d4
-	bne.w	_LAB_558e8
-	move.b	(a4)+,d5
-	move.b	d5,d0
-	asr.b	#3,d0
-	andi.w	#3,d0
-	subq.w	#1,d0
-	blt.w	_LAB_558ca
-_LAB_558c4:
-	move.b	(a4)+,(a5)+
-	dbra	d0,_LAB_558c4
-_LAB_558ca:
-	move.b	d5,d0
-	asl.w	#2,d0
-	andi.w	#$380,d0
-	or.b	d4,d0
-	movea.l	a5,a0
-	suba.w	d0,a0
-	subq.l	#1,a0
-	andi.w	#7,d5
-	addq.w	#2,d5
-_LAB_558e0:
-	move.b	(a0)+,(a5)+
-	dbra	d5,_LAB_558e0
-	bra.w	_LAB_558ae
-_LAB_558e8:
-	btst	#6,d4
-	bne.w	_LAB_5592c
-	move.b	(a4)+,d5
-	move.b	(a4)+,d6
-	move.b	d6,d0
-	andi.w	#3,d0
-	subq.w	#1,d0
-	blt.w	_LAB_55902
-_LAB_558fc:
-	move.b	(a4)+,(a5)+
-	dbra	d0,_LAB_558fc
-_LAB_55902:
-	move.b	d5,d0
-	andi.w	#$e0,d0
-	asl.w	#1,d0
-	andi.b	#$3f,d4
-	or.b	d4,d0
-	asl.w	#7,d6
-	andi.w	#$7e00,d6
-	or.w	d6,d0
-	movea.l	a5,a0
-	suba.w	d0,a0
-	subq.l	#1,a0
-	andi.w	#$1f,d5
-	addq.w	#2,d5
-_LAB_55924:
-	move.b	(a0)+,(a5)+
-	dbra	d5,_LAB_55924
-	bra.w	_LAB_558ae
-_LAB_5592c:
-	btst	#5,d4
-	bne.w	_LAB_5594e
-	move.b	d4,d0
-	andi.w	#$f,d0
-	btst	#4,d4
-	bne.w	_LAB_55942
-	addq.w	#1,d0
-	asl.w	#2,d0
-_LAB_55942:
-	subq.w	#1,d0
-_LAB_55944:
-	move.b	(a4)+,(a5)+
-	dbra	d0,_LAB_55944
-	bra.w	_LAB_558ae
-_LAB_5594e:
-	move.l	a4,d0
-	movem.l	(sp)+,d4-d6/a4-a5
-	unlk	a6
-	rts
+; _FUN_558a0 [$558a0-$55958] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_55958   [$55958]
 ; called from: _FUN_5404a
+; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) word, 22(sp) word
 ;----------------------------------------------------------------------
 _FUN_55958:
 	link.w	a6,#0
@@ -998,6 +882,7 @@ _LAB_5599a:
 ;----------------------------------------------------------------------
 ; _FUN_559dc   [$559dc]
 ; called from: _FUN_5404a
+; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) word, 22(sp) word
 ;----------------------------------------------------------------------
 _FUN_559dc:
 	link.w	a6,#0
@@ -1069,6 +954,7 @@ _LAB_55a20:
 
 ;----------------------------------------------------------------------
 ; _FUN_55aea (unreferenced)   [$55aea]
+; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FUN_55aea:
 	pea	8(sp)
@@ -1077,7 +963,7 @@ _FUN_55aea:
 	jsr	_FUN_55bee
 	lea	12(sp),sp
 _LAB_55afe:
-	jsr	_ALV_70ba6(a4)
+	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
 	bra.w	_LAB_55b20
 _LAB_55b04:
 	pea	_LAB_55b4b(pc)

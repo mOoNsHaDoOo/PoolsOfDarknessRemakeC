@@ -5,15 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_72360;
-extern volatile WORD DAT_72366;
-extern volatile ULONG DAT_74e30;
-extern UBYTE * volatile DAT_74e34;
 extern volatile BYTE DAT_74f2c;
-extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
-extern volatile UBYTE DAT_757c9;
-extern volatile BYTE DAT_77922;
 extern volatile WORD DAT_77930;
 extern volatile WORD DAT_77932;
 
@@ -26,7 +18,7 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
 {
   WORD p1_00;
   BYTE cVar1;
-  UBYTE auStack_54 [80];
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   DAT_77930 = 0x1f50;
   DAT_77932 = 0x1f84;
@@ -39,122 +31,4 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
   }
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
   return cVar1;
-}
-
-/*
- * FUN_39b60   [$39b60, original module m38cec_1]
- * called from: FUN_10ef6, FUN_21312, FUN_28112, FUN_283de, FUN_3190a, FUN_3335c, FUN_3362c, FUN_3be9a ...
- */
-BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
-              UBYTE *p10,UBYTE *p11,UBYTE *p12)
-
-{
-  BYTE cVar2;
-  WORD p1_00;
-  WORD sVar1;
-  UBYTE bVar3;
-  WORD iVar4;
-  WORD *p1_01;
-  UBYTE uStack_73;
-  BYTE *local_72 [20];
-  WORD local_22;
-  WORD local_20;
-  WORD local_1e;
-  WORD local_1c;
-  WORD local_1a;
-  WORD local_18;
-  UWORD local_16;
-  WORD local_14;
-  CODE *local_12;
-  CODE *local_e;
-  ULONG local_a;
-  UBYTE uStack_5;
-  
-  if (p7 == (UBYTE *)0x0) {
-    cVar2 = '\x1b';
-  }
-  else {
-    p1_00 = FUN_38a84(p2,(UBYTE *)local_72,(UBYTE *)p1,&uStack_73);
-    sVar1 = FUN_55fe2(*(WORD *)p11,DAT_72366);
-    local_18 = FUN_55ffe(0,sVar1);
-    DAT_74e34 = p7;
-    iVar4 = 0;
-    for (; p7 != (UBYTE *)0x0; p7 = *(UBYTE **)(p7 + 0x2a)) {
-      if ((iVar4 == *(WORD *)p11) && (p7[0x29] != '\0')) {
-        *(WORD *)p11 = *(WORD *)p11 + 1;
-      }
-      iVar4 = iVar4 + 1;
-    }
-    local_22 = (WORD)(BYTE)p4 << 2;
-    local_20 = (WORD)(BYTE)p3 << 2;
-    local_1e = (WORD)(BYTE)p6 - (WORD)(BYTE)p4;
-    local_1c = (WORD)(BYTE)p5 - (WORD)(BYTE)p3;
-    if ((WORD)(BYTE)p6 - (WORD)(BYTE)p4 < iVar4) {
-      local_1a = 2;
-    }
-    else {
-      local_1a = 0;
-    }
-    local_16 = *(UWORD *)p11;
-    local_14 = p1_00 + 1;
-    local_12 = FUN_39ae4;
-    local_e = FUN_39b4e;
-    local_a = 0;
-    if (local_1a == 0) {
-      if ((BYTE)p5 != '&') {
-        local_1c = local_1c + 1;
-      }
-    }
-    else if ((BYTE)p5 == '&') {
-      local_1c = local_1c + -1;
-    }
-    FUN_38a7c();
-    FUN_587b0();
-    FUN_2c53c(1);
-    FUN_2c564(1);
-    FUN_381ee();
-    FUN_386a4(p1_00,(UBYTE *)local_72,(UBYTE *)p1,0,1);
-    FUN_589be(1);
-    FUN_2c564(0);
-    FUN_2c5e8();
-    p1_01 = &local_22;
-    FUN_34d44((UBYTE *)p1_01,(WORD)(BYTE)*p10);
-    *p10 = 0;
-    FUN_58cf0(1,0x21,0x40,(WORD)((ULONG)p1_01 >> 0x10));
-    sVar1 = FUN_38cec(0);
-    if (DAT_72360 == '\0') {
-      FUN_58cd6();
-      if (sVar1 == 0) {
-        cVar2 = '\x1b';
-        DAT_757c6 = 1;
-      }
-      else if (p1_00 < sVar1) {
-        cVar2 = *local_72[0];
-      }
-      else {
-        cVar2 = *local_72[sVar1 + -1];
-      }
-      bVar3 = 0;
-      while ((bVar3 < 0x14 && ((&DAT_757c9)[(ULONG)bVar3 * 2] != cVar2))) {
-        bVar3 = bVar3 + 1;
-      }
-      if (bVar3 < 0x14) {
-        cVar2 = (&DAT_757c8)[(ULONG)bVar3 * 2];
-      }
-      else if (cVar2 == '\x1b') {
-        cVar2 = '\x1b';
-      }
-      else {
-        cVar2 = -1;
-      }
-      *(UWORD *)p11 = local_16;
-      FUN_39ae4(*(WORD *)p11,&uStack_5);
-      *(ULONG *)p12 = DAT_74e30;
-      DAT_72366 = local_18;
-    }
-    else {
-      cVar2 = DAT_77922;
-    }
-  }
-  return cVar2;
 }

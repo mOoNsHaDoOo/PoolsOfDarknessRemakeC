@@ -54,7 +54,7 @@ BYTE FUN_1e640(UBYTE *p1)
 {
   LONG p2;
   BYTE cVar1;
-  BYTE local_14 [16];
+  BYTE local_14 [80];   /* Ghidra: 16 */
   
 L_1e64c:
   do {

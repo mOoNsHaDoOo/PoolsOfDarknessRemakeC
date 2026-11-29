@@ -26,6 +26,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_5bb32   [$5bb32]
 ; called from: $70c7a, _FUN_3fc3e
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5bb32:
 	move.l	a6,-(sp)
@@ -34,7 +35,7 @@ _FUN_5bb32:
 	move.l	#$440,d0
 	move.l	#$10001,d1
 	movea.l	_SysBase,a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	lea	_DAT_7486e,a0
 	move.l	d0,(a0)
 	beq.w	_LAB_5bc50
@@ -94,7 +95,7 @@ _LAB_5bc1c:
 	moveq	#5,d0
 	lea	_DAT_7482a,a1
 	movea.l	_SysBase,a6
-	jsr	-168(a6)
+	jsr	-168(a6)                           ; exec.library AddIntServer(intNumber:D0, interrupt:A1)
 _LAB_5bc4a:
 	moveq	#0,d0
 	movea.l	(sp)+,a6
@@ -108,6 +109,7 @@ _LAB_5bc50:
 ;----------------------------------------------------------------------
 ; _FUN_5bc58   [$5bc58]
 ; called from: $70c80, _FUN_3fc0e, _FUN_3fc3e, _FUN_3fcf4, _FUN_5bb32
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5bc58:
 	move.l	a6,-(sp)
@@ -119,14 +121,14 @@ _FUN_5bc58:
 	beq.w	_LAB_5bc84
 	moveq	#5,d0
 	lea	_DAT_7482a,a1
-	jsr	-174(a6)
+	jsr	-174(a6)                           ; exec.library RemIntServer(intNumber:D0, interrupt:A1)
 	clr.l	_DAT_747b2
 _LAB_5bc84:
 	move.l	_DAT_7486e,d0
 	beq.w	_LAB_5bc9e
 	movea.l	d0,a1
 	move.l	#$440,d0
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	clr.l	_DAT_7486e
 _LAB_5bc9e:
 	movea.l	(sp)+,a6

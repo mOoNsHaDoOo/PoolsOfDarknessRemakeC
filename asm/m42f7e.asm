@@ -28,6 +28,7 @@ _LAB_42f9c:
 ;----------------------------------------------------------------------
 ; _FUN_42f9e   [$42f9e]
 ; called from: _FUN_44d32
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_42f9e:
 	link.w	a5,#$fffe
@@ -90,7 +91,7 @@ _LAB_42fde:
 	addq.w	#1,d1
 	move.w	d1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)
+	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
 	cmp.l	d4,d0
 	addq.w	#8,sp
 	bgt.w	_LAB_4306c
@@ -106,7 +107,7 @@ _LAB_42fde:
 	addq.w	#1,d1
 	move.w	d1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)
+	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
 	move.l	d0,d4
 	move.b	d2,d3
 	addq.w	#8,sp
@@ -150,7 +151,7 @@ _LAB_4306e:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_702ca(a4)
+	jsr	_ALV_702ca(a4)                     ; far call -> _FUN_2b8f0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	-2(a5),d1
@@ -185,7 +186,7 @@ _LAB_4310c:
 	adda.l	#$9d,a0
 	addq.b	#1,(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_707b6(a4)
+	jsr	_ALV_707b6(a4)                     ; far call -> _FUN_4c210
 	cmpi.b	#1,d6
 	addq.w	#4,sp
 	bne.w	_LAB_4313e
@@ -198,7 +199,7 @@ _LAB_4313e:
 	move.l	d4,68(a2)
 _LAB_43142:
 	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)
+	jsr	_ALV_702be(a4)                     ; far call -> _FUN_2b4d8
 	move.b	d0,203(a2)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d7/a2
@@ -208,6 +209,7 @@ _LAB_43142:
 ;----------------------------------------------------------------------
 ; _FUN_43156   [$43156]
 ; called from: _FUN_44d32
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_43156:
 	movea.l	_CurrentPlayer(a4),a0

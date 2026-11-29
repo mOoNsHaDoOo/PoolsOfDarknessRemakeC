@@ -6,6 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_738e2;
+extern UBYTE DAT_7398c;
 extern volatile LONG DAT_77f06;
 extern volatile LONG DAT_77f0a;
 extern volatile WORD DAT_77f3a;
@@ -31,7 +32,7 @@ void FUN_53d88(WORD p1)
   else {
     lVar1 = 0x20;
   }
-  FUN_5afdc(DAT_77f06 + 0x2c,0x7398c,lVar1);
+  FUN_5afdc(DAT_77f06 + 0x2c,(LONG)&DAT_7398c,lVar1);
   if (DAT_738e2 == '\0') {
     if ((BYTE)p1 == '\0') {
       lVar1 = 0x10;
@@ -43,7 +44,7 @@ void FUN_53d88(WORD p1)
   else {
     lVar1 = 0x20;
   }
-  FUN_5afdc(DAT_77f0a + 0x2c,0x7398c,lVar1);
+  FUN_5afdc(DAT_77f0a + 0x2c,(LONG)&DAT_7398c,lVar1);
   return;
 }
 

@@ -39,6 +39,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_26230   [$26230]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_26230:
 	movem.l	a2,-(sp)
@@ -66,7 +67,7 @@ _LAB_26272:
 	movea.l	64(a2),a0
 	clr.l	12(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_70744(a4)
+	jsr	_ALV_70744(a4)                     ; far call -> _FUN_495e4
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -74,16 +75,16 @@ _LAB_26272:
 	move.w	#$ff,-(sp)
 	move.w	#$ff,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7048c(a4)
+	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
 	moveq	#0,d0
 	move.b	_DAT_76c58(a4),d0
 	asl.l	#2,d0

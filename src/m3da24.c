@@ -5,7 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE DAT_75b16;
 extern volatile UBYTE DAT_75b40;
+extern UBYTE DAT_77434;
 extern volatile ULONG DAT_77436;
 extern __far BYTE LAB_3da50[];
 
@@ -17,8 +19,8 @@ void FUN_3da24(void)
 
 {
   FUN_2bff6((UBYTE *)&DAT_77436);
-  FUN_4891c(0x77434,6);
-  FUN_5ab68(0x75b16,(LONG)LAB_3da50);
+  FUN_4891c((LONG)&DAT_77434,6);
+  FUN_5ab68((LONG)&DAT_75b16,(LONG)LAB_3da50);
   DAT_75b40 = 0xff;
   return;
 }

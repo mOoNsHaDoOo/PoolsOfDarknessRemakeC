@@ -24,6 +24,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_3f560   [$3f560]
 ; called from: _FUN_3f7ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3f560:
 	link.w	a5,#$fff4
@@ -31,7 +32,7 @@ _FUN_3f560:
 	clr.l	-4(a5)
 	move.l	_DAT_76c4c(a4),-10(a5)
 	clr.w	-12(a5)
-	jsr	_ALV_70822(a4)
+	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
 	move.b	#1,_DAT_74ff2(a4)
 _LAB_3f580:
 	jsr	_FUN_3f49a
@@ -161,10 +162,10 @@ _LAB_3f68a:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_3f7b6(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	lea	12(sp),sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
 	addq.w	#4,sp
 	bra.w	_LAB_3f70e
 _LAB_3f6ea:
@@ -173,10 +174,10 @@ _LAB_3f6ea:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_3f7c2(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	lea	12(sp),sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
 	addq.w	#4,sp
 _LAB_3f70e:
 	bra.w	_LAB_3f7a8
@@ -209,10 +210,10 @@ _LAB_3f712:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_3f7d0(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	lea	12(sp),sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
 	addq.w	#4,sp
 	bra.w	_LAB_3f79c
 _LAB_3f778:
@@ -221,16 +222,16 @@ _LAB_3f778:
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_3f7dc(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	lea	12(sp),sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
 	addq.w	#4,sp
 _LAB_3f79c:
 	bra.w	_LAB_3f7a8
 _LAB_3f79e:
 	move.l	_DAT_7340e(a4),-(sp)
-	jsr	_ALV_7021c(a4)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
 	addq.w	#4,sp
 _LAB_3f7a8:
 	tst.b	d4

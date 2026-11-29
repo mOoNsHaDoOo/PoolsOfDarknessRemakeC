@@ -14,7 +14,7 @@ extern __far BYTE LAB_357da[];
 void FUN_35790(UBYTE *p1)
 
 {
-  UBYTE auStack_55 [81];
+  UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   FUN_5ab68((LONG)auStack_55,(LONG)(p1 + 0x60));
   FUN_26e2a(auStack_55);

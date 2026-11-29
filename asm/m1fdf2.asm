@@ -36,6 +36,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_20054   [$20054]
 ; called from: _FUN_1fc9a
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_20054:
 	movem.l	d2-d5/a2-a3,-(sp)
@@ -68,11 +69,11 @@ _LAB_2008e:
 	moveq	#1,d3
 	bra.w	_LAB_20176
 _LAB_20098:
-	jsr	_ALV_706ea(a4)
+	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
 	movea.l	d0,a3
 	move.w	#4,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_706cc(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
 	moveq	#0,d0
 	move.b	d2,d0
 	subq.w	#1,d0
@@ -104,7 +105,7 @@ _LAB_20098:
 	muls.w	#$14,d0
 	add.l	_DAT_76e96(a4),d0
 	move.l	d0,-(sp)
-	jsr	_ALV_705a6(a4)
+	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
 	clr.l	42(a3)
 	clr.b	41(a3)
 	tst.l	8(a2)
@@ -146,7 +147,7 @@ _LAB_20176:
 	cmpi.b	#6,d3
 	bls.w	_LAB_20098
 	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)
+	jsr	_ALV_701e6(a4)                     ; far call -> _FUN_29400
 	move.b	#3,199(a2)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d5/a2-a3
@@ -159,6 +160,7 @@ _LAB_20176:
 ;----------------------------------------------------------------------
 ; _FUN_20208   [$20208]
 ; called from: $70068, _FUN_203ba, _FUN_216a0, _FUN_2de40, _FUN_2de64, _FUN_2de78, _FUN_2deca, _FUN_2df98 ...
+; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_20208:
 	movem.l	d2-d5,-(sp)

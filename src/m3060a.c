@@ -113,33 +113,6 @@ L_30832:
 }
 
 /*
- * FUN_3084e   [$3084e, original module m3060a]
- * called from: FUN_2f7ec, FUN_308c6, FUN_30918
- */
-void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
-
-{
-  WORD p4_00;
-  UBYTE *local_14;
-  UBYTE auStack_10 [12];
-  
-  local_14 = (UBYTE *)0x0;
-  FUN_5ab68((LONG)auStack_10,p1);
-  FUN_5a8d6((LONG)auStack_10,(LONG)FUN_308c4);
-  if ((BYTE)p4 == '\0') {
-    p4_00 = 0;
-  }
-  else {
-    p4_00 = 0xf;
-  }
-  FUN_2c16e(auStack_10,p2 & 0xff,3,p4_00,(UBYTE *)&local_14);
-  FUN_2c4f8(0,0,1,local_14);
-  FUN_2c76c((WORD)(BYTE)p3,local_14);
-  FUN_2bff6((UBYTE *)&local_14);
-  return;
-}
-
-/*
  * FUN_308c6   [$308c6, original module m3060a]
  * called from: FUN_30918
  */

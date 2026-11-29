@@ -15,6 +15,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_2c384   [$2c384]
 ; called from: _FUN_2d8a0
+; stack parameters: 4(sp) ptr, 8(sp) word
 ;----------------------------------------------------------------------
 _FUN_2c384:
 	movem.l	d2-d3/a2,-(sp)
@@ -60,7 +61,7 @@ _LAB_2c3be:
 	pea	($54494c45).l
 	move.w	d2,-(sp)
 	pea	_LAB_2c412(pc)
-	jsr	_ALV_7097e(a4)
+	jsr	_ALV_7097e(a4)                     ; far call -> _FUN_5271e
 	lea	10(sp),sp
 _LAB_2c3f4:
 	move.w	d3,d0
@@ -70,7 +71,7 @@ _LAB_2c3f4:
 	clr.l	-(sp)
 	clr.w	-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70984(a4)
+	jsr	_ALV_70984(a4)                     ; far call -> _FUN_5277e
 	addq.w	#8,sp
 	bra.w	_LAB_2c3f4
 _LAB_2c40c:

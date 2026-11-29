@@ -196,7 +196,7 @@ void FUN_2c6f0(UBYTE *p1)
   WORD p2;
   UBYTE *p2_00;
   WORD p3;
-  UBYTE auStack_64 [96];
+  UBYTE auStack_64 [160];   /* Ghidra: 96 */
   
   if (p1 == (UBYTE *)0x0) {
     FUN_553be(auStack_64,0x60,0);
@@ -227,7 +227,7 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
   WORD p2_00;
   UBYTE *p2_01;
   WORD p3;
-  UBYTE auStack_64 [96];
+  UBYTE auStack_64 [160];   /* Ghidra: 96 */
   
   if ((BYTE)p1 == '\0') {
     p3 = 0x60;

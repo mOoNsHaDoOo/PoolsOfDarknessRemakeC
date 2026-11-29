@@ -6,9 +6,13 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_738d8;
+extern volatile WORD DAT_755ae;
+extern volatile BYTE DAT_755b0;
 extern UBYTE * volatile DAT_77f06;
 extern UBYTE * volatile DAT_77f0a;
+extern volatile ULONG DAT_77f0e;
 extern UBYTE * volatile DAT_77f36;
+extern volatile WORD DAT_77f3a;
 extern UBYTE * volatile DAT_77f3e;
 extern volatile ULONG DAT_77f42;
 
@@ -38,4 +42,26 @@ LONG FUN_53fc2(void)
 
 {
   return DAT_77f42 & 0xfffffffe;
+}
+
+/*
+ * FUN_5404a   [$5404a, original module m52f3e_1]
+ * called from: FUN_4ff78
+ */
+void FUN_5404a(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
+
+{
+  if (p6 == 4) {
+    FUN_55958(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
+              (WORD)DAT_77f42 -
+              (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,p5,
+              DAT_77f3a * 2 - p4);
+  }
+  else {
+    FUN_559dc(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
+              (WORD)DAT_77f42 -
+              (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,p5,
+              DAT_77f3a * 2 - p4);
+  }
+  return;
 }

@@ -10,6 +10,7 @@
 	xdef	_DAT_70e28
 	xdef	_DAT_70e48
 	xdef	_DAT_70e52
+	xdef	_DAT_70e5b
 	xdef	_DAT_70e6c
 	xdef	_DAT_70e7d
 	xdef	_DAT_70e7e
@@ -63,7 +64,6 @@
 	xdef	_DAT_71c39
 	xdef	_DAT_71c3a
 	xdef	_DAT_71c3b
-	xdef	_DAT_71c3c
 	xdef	_DAT_71c3d
 	xdef	_DAT_71d56
 	xdef	_DAT_71d9e
@@ -157,7 +157,9 @@ _DAT_70e28:
 _DAT_70e48:
 	dc.b	$00,$3b,$00,$06,$00,$02,$00,$08,$00,$3b
 _DAT_70e52:
-	dc.b	$00,$3b,$00,$06,$00,$02,$00,$08,$00,$3b
+	dc.b	$00,$3b,$00,$06,$00,$02,$00,$08,$00
+_DAT_70e5b:
+	dc.b	$3b
 _DAT_70e5c:
 	dc.b	$03,$0b,$15,$17,$1b,$1e,$1f
 	dc.b	'#45Mjkov',0
@@ -483,9 +485,7 @@ _DAT_71c39:
 _DAT_71c3a:
 	dc.b	$01
 _DAT_71c3b:
-	dc.b	$00
-_DAT_71c3c:
-	dc.b	$ff
+	dc.b	$00,$ff
 _DAT_71c3d:
 	dc.b	$00,$ff,$01,$02,$00,$ff,$01,$02,$01,$ff,$01,$02,$02,$ff,$01,$02
 	dc.b	$03,$01,$01,$00,$04,$ff,$01,$02,$05,$ff,$01,$02,$06,$ff,$01,$02

@@ -86,34 +86,3 @@ LONG FUN_526c6(UBYTE *p1,LONG p2,WORD p3,UBYTE *p4)
   lVar1 = FUN_52c4e(p1_00,p2_00,p1 + 2,*(WORD *)(p6 + 0x1002),lVar1,p6,(UBYTE *)&p2);
   return lVar1;
 }
-
-/*
- * FUN_5271e   [$5271e, original module m525da]
- * called from: FUN_2c020, FUN_2c384
- */
-void FUN_5271e(LONG p1,WORD p2,LONG p3)
-
-{
-  BYTE cVar1;
-  ULONG local_18;
-  ULONG local_14;
-  ULONG local_10;
-  UWORD local_c;
-  UBYTE local_a;
-  UBYTE local_9;
-  LONG local_8;
-  
-  cVar1 = FUN_50d58(p1,p2);
-  if (cVar1 == '\0') {
-    local_14 = 0x474c4942;
-    local_18 = 0x14;
-    local_10 = 0x14;
-    local_c = 0;
-    local_a = 0;
-    local_9 = 0;
-    local_8 = p3;
-    FUN_50f04((LONG)&local_14,0x10);
-    FUN_50f04((LONG)&local_18,4);
-  }
-  return;
-}

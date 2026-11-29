@@ -10,8 +10,8 @@ extern volatile WORD DAT_7502c;
 extern volatile ULONG DAT_7502e;
 extern volatile BYTE DAT_757a2;
 extern volatile UWORD DAT_76ae0;
+extern UBYTE DAT_76c40;
 extern volatile LONG DAT_76c4c;
-extern volatile LONG DAT_76e96;
 extern volatile LONG DAT_779c8;
 extern __far UBYTE LAB_4e1b8;
 
@@ -25,7 +25,7 @@ void FUN_4d9b6(void)
   LONG lVar1;
   LONG lVar2;
   
-  FUN_4891c(0x76c40,0xc);
+  FUN_4891c((LONG)&DAT_76c40,0xc);
   DAT_779c8 = DAT_76c4c;
   while (DAT_779c8 != 0) {
     if (*(BYTE *)(DAT_779c8 + 0x2e) == 'I') {
@@ -67,60 +67,6 @@ WORD FUN_4da58(void)
 
 {
   return DAT_7502c;
-}
-
-/*
- * FUN_4da5e   [$4da5e, original module m4d9b6]
- * called from: FUN_37490
- */
-LONG FUN_4da5e(WORD p1)
-
-{
-  WORD sVar1;
-  WORD iVar2;
-  LONG lVar3;
-  LONG lVar4;
-  UWORD local_8;
-  WORD local_6;
-  
-  sVar1 = FUN_55de2(p1,0x76c40,0xc);
-  if (sVar1 == 0xc) {
-    local_6 = 0;
-    for (lVar3 = DAT_76c4c; lVar3 != 0; lVar3 = *(LONG *)(lVar3 + 0x2a)) {
-      local_6 = local_6 + 1;
-    }
-    local_8 = 0xffff;
-    iVar2 = 0;
-    sVar1 = FUN_55de2(p1,(LONG)&local_8,4);
-    if (sVar1 == 4) {
-      for (lVar3 = DAT_76c4c; lVar3 != 0; lVar3 = *(LONG *)(lVar3 + 0x2a)) {
-        sVar1 = FUN_55de2(p1,lVar3 + 0x2e,0x14);
-        if (sVar1 != 0x14) {
-          return 0;
-        }
-        iVar2 = iVar2 + 1;
-        if (*(BYTE *)(lVar3 + 0x2e) == 'I') {
-          lVar4 = lVar3;
-          for (DAT_757a2 = '\x01'; (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)(lVar3 + 0x3a);
-              DAT_757a2 = DAT_757a2 + '\x01') {
-            lVar4 = *(LONG *)(lVar4 + 0x42);
-            sVar1 = FUN_55de2(p1,lVar4 + 0x2e,0x14);
-            if (sVar1 != 0x14) {
-              return 0;
-            }
-            iVar2 = iVar2 + 1;
-          }
-        }
-      }
-      if ((iVar2 < 200) &&
-         (sVar1 = FUN_55de2(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
-        return 0;
-      }
-      FUN_4d9b6();
-      return 1;
-    }
-  }
-  return 0;
 }
 
 /*

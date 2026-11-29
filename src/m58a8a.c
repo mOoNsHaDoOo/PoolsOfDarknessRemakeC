@@ -5,66 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_7385e;
+extern volatile BYTE DAT_7572b;
 extern volatile WORD DAT_7572c;
-extern volatile WORD DAT_77d98;
-extern ULONG * volatile DAT_77f8a;
+extern volatile LONG DAT_77f8a;
+extern __far BYTE LAB_58d4e[];
 
 /*
- * FUN_58c28   [$58c28, original module m58a8a]
+ * FUN_58cf0   [$58cf0, original module m58a8a]
+ * called from: FUN_1c892, FUN_1cbb6, FUN_1cf8c, FUN_1f160, FUN_1f294, FUN_1f38c, FUN_1f3c4, FUN_27724 ...
  */
-WORD FUN_58c28(void)
+void FUN_58cf0(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  WORD iVar1;
-  WORD p1;
-  WORD iVar2;
-  ULONG *puVar3;
-  UWORD local_8;
-  UWORD local_6;
-  
-  FUN_56ee2((LONG)&local_6,(LONG)&local_8);
-  iVar2 = 0;
-  puVar3 = DAT_77f8a;
-  while ((iVar2 < DAT_7572c &&
-         (iVar1 = (*(CODE *)*puVar3)((WORD)((ULONG)puVar3 >> 0x10),(WORD)puVar3,2,local_6,local_8),
-         iVar1 == 0))) {
-    iVar2 = iVar2 + 1;
-    puVar3 = puVar3 + 8;
-  }
-  if (iVar2 < DAT_7572c) {
-    if (*(WORD *)(puVar3 + 5) == 0) {
-      if (DAT_7385e < 0) {
-        iVar1 = 1;
-      }
-      else {
-        iVar1 = DAT_77d98;
-      }
+  if (DAT_7572b != '\0') {
+    if ((p1 < 0) || (DAT_7572c <= p1)) {
+      FUN_4e5b8((LONG)LAB_58d4e,p1);
     }
     else {
-      iVar1 = *(WORD *)(puVar3 + 5);
+      (**(CODE **)(DAT_77f8a + (LONG)p1 * 0x20))(DAT_77f8a + (LONG)p1 * 0x20,p2,p3,p4);
     }
   }
-  else {
-    if (DAT_7385e < 0) {
-      iVar1 = 2;
-    }
-    else {
-      iVar1 = DAT_77d98 + 1;
-    }
-    iVar2 = -1;
-  }
-  if (iVar1 < 0) {
-    FUN_59db6((UBYTE *)0x0);
-  }
-  else {
-    if (DAT_7385e < 0) {
-      p1 = 0;
-    }
-    else {
-      p1 = DAT_7385e;
-    }
-    FUN_5070c(p1,iVar1);
-  }
-  return iVar2;
+  return;
 }

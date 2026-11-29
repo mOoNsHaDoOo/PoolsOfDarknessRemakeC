@@ -19,7 +19,7 @@ void FUN_4a61c(void)
   UBYTE bVar1;
   BYTE cVar2;
   LONG lVar3;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   bVar1 = false;
   for (lVar3 = *(LONG *)(CurrentPlayer + 8); lVar3 != 0 && !bVar1; lVar3 = *(LONG *)(lVar3 + 0x2a)) {

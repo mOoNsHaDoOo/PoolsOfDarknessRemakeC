@@ -21,7 +21,7 @@ void FUN_3f49a(void)
 {
   LONG lVar1;
   UBYTE *puVar2;
-  UBYTE auStack_10 [12];
+  UBYTE auStack_10 [76];   /* Ghidra: 12 */
   
   lVar1 = FUN_3d578((LONG)LAB_3f536,*(WORD *)(CurrentPlayer + 0x4c));
   FUN_5ab68((LONG)auStack_10,lVar1);

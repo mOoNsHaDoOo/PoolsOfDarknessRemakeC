@@ -7,6 +7,10 @@ HD=$(cd "$1" && pwd); OUT=$2; SECS=${3:-60}; IV=${4:-10}; KEYS=$5
 KICK=${KICK:-"/home/user/dl/tools/Kickstarts/Kickstart v1.3 rev 34.5 (1987)(Commodore)(A500-A1000-A2000-CDTV).rom"}
 UAE=${UAE:-/home/user/dl/tools/fsuae-inst/bin/fs-uae}
 mkdir -p "$OUT"; rm -f "$OUT"/shot_*.png
+# test boot script: SAS/C code needs more stack than the Lattice original
+# (c/Stack comes from Workbench 1.3, not from the game disk)
+mkdir -p "$HD/s"
+printf 'SetPatch >nil:\nstack 200000\npod\n' > "$HD/s/startup-sequence"
 cat > "$OUT/pod.fs-uae" <<CFG
 [fs-uae]
 amiga_model = A500

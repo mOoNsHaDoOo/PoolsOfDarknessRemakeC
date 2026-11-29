@@ -16,6 +16,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_42722   [$42722]
 ; called from: _FUN_44d32
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_42722:
 	link.w	a5,#$fffc
@@ -34,7 +35,7 @@ _LAB_4273a:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_4277c
@@ -46,7 +47,7 @@ _LAB_4273a:
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	move.w	#$b,-(sp)
-	jsr	_ALV_70102(a4)
+	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
 	lea	12(sp),sp
 _LAB_4277c:
 	addq.b	#1,d2

@@ -7,35 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_72733;
 extern volatile LONG DAT_757ac;
-extern volatile UBYTE DAT_75e27;
 extern volatile BYTE DAT_75e28;
-
-/*
- * FUN_16828   [$16828, original module m16828]
- * called from: FUN_1662c
- */
-BYTE FUN_16828(UBYTE *p1)
-
-{
-  BYTE cVar1;
-  UBYTE bVar2;
-  BYTE cVar3;
-  UBYTE local_9;
-  UBYTE auStack_8 [4];
-  
-  cVar3 = '\0';
-  if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 0x16) != '\0') {
-    return '\0';
-  }
-  local_9 = 0xd;
-  if ((*(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x13) < DAT_75e27) &&
-     (((cVar1 = FUN_4d01e(p1,0), cVar1 != '\0' || (bVar2 = FUN_4d01e(p1,3), 2 < bVar2)) &&
-      (cVar1 = FUN_18e30((LONG)p1,auStack_8,(LONG)&local_9), cVar1 != '\0')))) {
-    cVar3 = '\x01';
-    FUN_18be8(p1);
-  }
-  return cVar3;
-}
 
 /*
  * FUN_168a6   [$168a6, original module m16828]
@@ -58,7 +30,7 @@ BYTE FUN_168b6(UBYTE *p1)
   BYTE cVar3;
   BYTE cVar4;
   WORD sVar1;
-  BYTE local_9 [5];
+  BYTE local_9 [69];   /* Ghidra: 5 */
   
   if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 0x16) == '\0') {
     if (((*(BYTE *)(DAT_757ac + 2) == '\0') && (*(BYTE *)(*(LONG *)(p1 + 0x40) + 1) != '\0')) &&

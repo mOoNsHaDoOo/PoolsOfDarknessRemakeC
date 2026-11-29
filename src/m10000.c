@@ -87,7 +87,7 @@ BYTE FUN_103be(WORD p1)
 {
   UWORD uVar1;
   UBYTE bVar2;
-  BYTE local_2d [41];
+  BYTE local_2d [105];   /* Ghidra: 41 */
   
   local_2d[0] = '\0';
   if (((BYTE)p1 == '\x01') && (*(BYTE *)(DAT_757ac + 2) != '\0')) {

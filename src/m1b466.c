@@ -10,14 +10,9 @@ extern volatile UBYTE DAT_72727;
 extern volatile UBYTE DAT_7272c;
 extern volatile UBYTE DAT_72730;
 extern volatile UBYTE DAT_72734;
-extern volatile UBYTE DAT_758e2;
 extern volatile ULONG DAT_75e2a;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
-extern __far BYTE LAB_1c469[];
-extern __far BYTE LAB_1c495[];
-extern __far BYTE LAB_1c4b1[];
 extern ULONG * volatile PartyList;
 
 /*
@@ -31,7 +26,7 @@ BYTE FUN_1b680(UBYTE *p1,WORD p2,WORD p3)
   UWORD uVar2;
   BYTE cVar3;
   UBYTE bVar4;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if (p1[0x5f] != (BYTE)p3) {
     return -10;
@@ -333,151 +328,5 @@ void FUN_1c09e(WORD p1,UBYTE *p2,UBYTE *p3)
   p2_00 = (WORD)cVar1;
   cVar1 = FUN_4958c((LONG)p3);
   FUN_29e70((WORD)cVar1,p2_00,p3_00,p4,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
-  return;
-}
-
-/*
- * FUN_1c0fc   [$1c0fc, original module m1b466]
- * called from: FUN_1c188
- */
-void FUN_1c0fc(WORD p1,LONG p2,UBYTE *p3,UBYTE *p4)
-
-{
-  BYTE cVar1;
-  WORD p2_00;
-  BYTE *p3_00;
-  BYTE *p4_00;
-  BYTE local_6;
-  BYTE local_5;
-  
-  *p4 = 1;
-  cVar1 = FUN_1b224(p3,0xff,0,(WORD)(BYTE)p1,0);
-  if (cVar1 != '\0') {
-    local_5 = FUN_4958c(*(LONG *)(*(LONG *)(p3 + 0x40) + 0xc));
-    local_6 = FUN_495b8(*(LONG *)(*(LONG *)(p3 + 0x40) + 0xc));
-    p4_00 = &local_6;
-    p3_00 = &local_5;
-    cVar1 = FUN_495b8((LONG)p3);
-    p2_00 = (WORD)cVar1;
-    cVar1 = FUN_4958c((LONG)p3);
-    cVar1 = FUN_37798((WORD)cVar1,p2_00,p3_00,(LONG)p4_00,(UBYTE *)p2);
-    if (cVar1 != '\0') {
-      *p4 = 0;
-    }
-  }
-  return;
-}
-
-/*
- * FUN_1c188   [$1c188, original module m1b466]
- * called from: FUN_26a40
- */
-void FUN_1c188(UBYTE *p1)
-
-{
-  UBYTE *p2;
-  UBYTE bVar1;
-  UBYTE bVar2;
-  UBYTE bVar3;
-  UBYTE bVar4;
-  UBYTE bVar5;
-  UBYTE bVar6;
-  UBYTE bVar7;
-  UBYTE bVar9;
-  BYTE cVar10;
-  BYTE cVar11;
-  WORD sVar8;
-  ULONG uVar12;
-  UBYTE local_7;
-  UWORD local_6;
-  
-  bVar7 = false;
-  bVar6 = false;
-  bVar5 = false;
-  bVar4 = false;
-  bVar3 = false;
-  bVar2 = false;
-  bVar1 = false;
-  cVar10 = '\x04';
-  local_7 = 0;
-  *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
-  FUN_1c0fc(1,(LONG)&local_6,p1,&local_7);
-  do {
-    DAT_76ad2 = 8;
-    p2 = *(UBYTE **)(*(LONG *)(p1 + 0x40) + 0xc);
-    bVar9 = FUN_2a994(p1,p2);
-    local_6 = (UWORD)bVar9;
-    cVar10 = cVar10 + -1;
-    if (p2 != (UBYTE *)0x0) {
-      if ((2 < local_6) || (bVar1)) {
-        if ((3 < local_6) || (bVar2)) {
-          if ((4 < local_6) || (bVar3)) {
-            if ((5 < local_6) || (bVar4)) {
-              if (bVar5) {
-                if (bVar6) {
-                  if (!bVar7) {
-                    DAT_758e2 = 0x15;
-                    FUN_46142(0x15,1,1,&local_7);
-                    bVar7 = true;
-                  }
-                }
-                else {
-                  DAT_758e2 = 0x37;
-                  FUN_46142(0x37,1,1,&local_7);
-                  bVar6 = true;
-                }
-              }
-              else {
-                DAT_758e2 = 0x54;
-                FUN_46142(0x54,1,1,&local_7);
-                bVar5 = true;
-              }
-            }
-            else {
-              bVar4 = true;
-              FUN_29bce(p1,"Causes Serious Wounds",10,1);
-              FUN_1c09e(0x13,p2,p1);
-              DAT_758e2 = 0x42;
-              uVar12 = 0;
-              sVar8 = FUN_22f82(2,8);
-              FUN_2376e(p2,sVar8 + 1,(WORD)((ULONG)uVar12 >> 0x10),(WORD)uVar12);
-              FUN_1c0fc(0,(LONG)&local_6,p1,&local_7);
-            }
-          }
-          else {
-            DAT_76ad2 = 0x48;
-            bVar3 = true;
-            FUN_29bce(p1,"fires a death ray",10,1);
-            FUN_1c09e(0x13,p2,p1);
-            cVar11 = FUN_22e88(p2,0,0);
-            if (cVar11 == '\0') {
-              FUN_21e06(p2,6,(LONG)LAB_1c4b1);
-            }
-            FUN_1c0fc(0,(LONG)&local_6,p1,&local_7);
-          }
-        }
-        else {
-          bVar2 = true;
-          FUN_29bce(p1,"fires a flesh to stone ray",10,1);
-          FUN_1c09e(0x13,p2,p1);
-          cVar11 = FUN_22e88(p2,1,0);
-          if (cVar11 == '\0') {
-            FUN_21e06(p2,7,(LONG)LAB_1c495);
-          }
-          FUN_1c0fc(0,(LONG)&local_6,p1,&local_7);
-        }
-      }
-      else {
-        bVar1 = true;
-        FUN_29bce(p1,"fires a disintegrate ray",10,1);
-        FUN_1c09e(0x13,p2,p1);
-        cVar11 = FUN_22e88(p2,3,0);
-        if (cVar11 == '\0') {
-          FUN_21e06(p2,8,(LONG)LAB_1c469);
-        }
-        FUN_1c0fc(0,(LONG)&local_6,p1,&local_7);
-      }
-    }
-  } while ((cVar10 != '\0') && (*(LONG *)(*(LONG *)(p1 + 0x40) + 0xc) != 0));
   return;
 }

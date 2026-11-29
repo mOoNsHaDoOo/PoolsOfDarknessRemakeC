@@ -37,6 +37,9 @@
 	xdef	_DAT_74a20
 	xdef	_DAT_74a22
 	xdef	_DAT_74a24
+	xdef	_DAT_74a26
+	xdef	_DAT_74a30
+	xdef	_DAT_74a3c
 	xdef	_DAT_74a48
 	xdef	_DAT_74d18
 	xdef	_DAT_74d78

@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE DAT_70e5b;
 extern volatile UBYTE DAT_762a1;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_775a2;
@@ -58,7 +59,7 @@ BYTE FUN_22e88(UBYTE *p1,WORD p2,WORD p3)
   BYTE cVar1;
   WORD sVar2;
   BYTE cVar3;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar1 = (BYTE)p2;
   DAT_77901 = 1;
@@ -182,10 +183,10 @@ void FUN_230fc(UBYTE *p1)
 {
   BYTE cVar1;
   UWORD uVar2;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   for (uVar2 = 1; (UBYTE)uVar2 < 0x10; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-    FUN_21e98((LONG)p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + 0x70e5b),(UBYTE *)0x0);
+    FUN_21e98((LONG)p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + (LONG)&DAT_70e5b),(UBYTE *)0x0);
   }
   cVar1 = FUN_2a6c6(p1,0x4d,auStack_8);
   if ((cVar1 != '\0') && (p1[0x93] == -0x4d)) {

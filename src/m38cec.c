@@ -37,7 +37,7 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
 {
   WORD p1_00;
   BYTE cVar1;
-  UBYTE auStack_54 [80];
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
@@ -64,7 +64,7 @@ BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   BYTE cVar1;
   WORD p1_00;
   BYTE cVar2;
-  UBYTE auStack_54 [80];
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   cVar2 = (BYTE)p5;
   cVar1 = (BYTE)p6;
@@ -102,7 +102,7 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
 {
   WORD p1_00;
   BYTE cVar1;
-  UBYTE auStack_54 [80];
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
@@ -125,7 +125,7 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
 {
   WORD p1_00;
   BYTE cVar1;
-  UBYTE auStack_54 [80];
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   FUN_3909a(7);
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
@@ -152,7 +152,7 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 {
   WORD p1_00;
   BYTE cVar1;
-  UBYTE auStack_54 [80];
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   FUN_38a7c();
   FUN_3909a(4);

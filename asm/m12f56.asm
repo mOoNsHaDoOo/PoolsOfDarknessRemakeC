@@ -19,6 +19,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_12f56   [$12f56]
 ; called from: _FUN_131a2, _FUN_13234
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_12f56:
 	movem.l	d2-d7/a2-a3,-(sp)
@@ -42,7 +43,7 @@ _LAB_12f7a:
 	bne.w	_LAB_13180
 	moveq	#1,d3
 	move.l	a3,-(sp)
-	jsr	_ALV_70660(a4)
+	jsr	_ALV_70660(a4)                     ; far call -> _ItemHoldsSpells
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_13178
@@ -119,7 +120,7 @@ _LAB_12ff8:
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70666(a4)
+	jsr	_ALV_70666(a4)                     ; far call -> _FUN_4461e
 	clr.w	-(sp)
 	jsr	_FUN_12bca
 	moveq	#0,d0
@@ -127,7 +128,7 @@ _LAB_12ff8:
 	move.w	d0,-(sp)
 	pea	_LAB_1318a(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_7066c(a4)
+	jsr	_ALV_7066c(a4)                     ; far call -> _FUN_44742
 	movea.l	d6,a0
 	move.b	#1,(a0)
 	lea	22(sp),sp
@@ -211,7 +212,7 @@ _LAB_130ec:
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70666(a4)
+	jsr	_ALV_70666(a4)                     ; far call -> _FUN_4461e
 	clr.w	-(sp)
 	jsr	_FUN_12bca
 	moveq	#0,d0
@@ -219,7 +220,7 @@ _LAB_130ec:
 	move.w	d0,-(sp)
 	pea	_LAB_13196(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_7066c(a4)
+	jsr	_ALV_7066c(a4)                     ; far call -> _FUN_44742
 	movea.l	d6,a0
 	move.b	#1,(a0)
 	lea	22(sp),sp

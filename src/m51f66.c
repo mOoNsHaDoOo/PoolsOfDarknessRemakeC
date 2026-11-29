@@ -41,7 +41,7 @@ L_5205e:
 WORD FUN_52066(WORD p1,LONG p2,WORD p3,LONG p4)
 
 {
-  UBYTE auStack_53 [79];
+  UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   DAT_75592 = p3;
   DAT_75594 = p4;

@@ -107,9 +107,9 @@ BYTE FUN_2a994(UBYTE *p1,UBYTE *p2)
   ULONG uVar3;
   WORD p3;
   WORD p4;
-  UBYTE auStack_400 [1020];
+  UBYTE auStack_400 [1084];   /* Ghidra: 1020 */
   
-  FUN_3d4ca(0x76c50,(LONG)auStack_400,4);
+  FUN_3d4ca((LONG)&DAT_76c50,(LONG)auStack_400,4);
   *(UBYTE *)(DAT_75e2a + 8) = 1;
   bVar1 = FUN_495e4((LONG)p1);
   p5 = (UWORD)bVar1;
@@ -125,7 +125,7 @@ BYTE FUN_2a994(UBYTE *p1,UBYTE *p2)
       ((UBYTE)uVar3 < DAT_76d44)); uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
   }
   bVar1 = (&DAT_76c51)[uVar3 * 4];
-  FUN_3d4ca((LONG)auStack_400,0x76c50,4);
+  FUN_3d4ca((LONG)auStack_400,(LONG)&DAT_76c50,4);
   return (BYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2);
 }
 

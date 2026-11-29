@@ -43,13 +43,14 @@
 ;----------------------------------------------------------------------
 ; _FUN_5709c   [$5709c]
 ; called from: $70aee, _FUN_4ef9e
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5709c:
 	movem.l	d2,-(sp)
 	jsr	_FUN_574f8
 	pea	($10003).l
 	pea	($44).w
-	jsr	_ALV_70c0c(a4)
+	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
 	move.l	d0,_DAT_77f86(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
@@ -59,38 +60,38 @@ _FUN_5709c:
 	jsr	_FUN_5703e
 	pea	($10003).l
 	pea	($12).w
-	jsr	_ALV_70c0c(a4)
+	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
 	move.l	d0,_DAT_7571c(a4)
 	move.w	#$12,-(sp)
 	move.l	_DAT_7571c(a4),-(sp)
 	pea	_DAT_73e70(a4)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	pea	($10003).l
 	pea	($36).w
-	jsr	_ALV_70c0c(a4)
+	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
 	move.l	d0,_DAT_75718(a4)
 	move.w	#$36,-(sp)
 	move.l	_DAT_75718(a4),-(sp)
 	pea	_DAT_73e82(a4)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	lea	52(sp),sp
 	pea	($10003).l
 	pea	($6c).w
-	jsr	_ALV_70c0c(a4)
+	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
 	move.l	d0,_DAT_75714(a4)
 	move.w	#$6c,-(sp)
 	move.l	_DAT_75714(a4),-(sp)
 	pea	_DAT_73eb8(a4)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	pea	($10003).l
 	pea	($200).w
-	jsr	_ALV_70c0c(a4)
+	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
 	move.l	d0,_DAT_75710(a4)
 	moveq	#0,d2
 	lea	26(sp),sp
 _LAB_5714c:
 	move.w	#$100,-(sp)
-	jsr	_ALV_7087c(a4)
+	jsr	_ALV_7087c(a4)                     ; far call -> _FUN_4e442
 	movea.l	_DAT_75710(a4),a0
 	move.b	d0,0(a0,d2.w)
 	addq.w	#2,sp
@@ -133,6 +134,7 @@ _LAB_57168:
 ;----------------------------------------------------------------------
 ; _FUN_571da   [$571da]
 ; called from: $70afa, _FUN_4efd4
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_571da:
 	movem.l	d2,-(sp)
@@ -151,7 +153,7 @@ _LAB_571e4:
 	asl.l	#3,d0
 	lea	_DAT_73f24(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70c1e(a4)
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
 	addq.w	#8,sp
 _LAB_5720c:
 	addq.w	#1,d2
@@ -160,22 +162,22 @@ _LAB_5720c:
 	jsr	_FUN_571ca
 	pea	($12).w
 	move.l	_DAT_7571c(a4),-(sp)
-	jsr	_ALV_70c1e(a4)
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
 	pea	($36).w
 	move.l	_DAT_75718(a4),-(sp)
-	jsr	_ALV_70c1e(a4)
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
 	pea	($6c).w
 	move.l	_DAT_75714(a4),-(sp)
-	jsr	_ALV_70c1e(a4)
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
 	pea	($200).w
 	move.l	_DAT_75710(a4),-(sp)
-	jsr	_ALV_70c1e(a4)
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
 	movea.l	_DAT_77f86(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_FUN_5a9e2
 	pea	($44).w
 	move.l	_DAT_77f86(a4),-(sp)
-	jsr	_ALV_70c1e(a4)
+	jsr	_ALV_70c1e(a4)                     ; far call -> _FUN_5af16
 	clr.b	_DAT_7570e(a4)
 	lea	44(sp),sp
 	movem.l	(sp)+,d2
@@ -186,6 +188,7 @@ _LAB_5720c:
 ;----------------------------------------------------------------------
 ; _FUN_5726e   [$5726e]
 ; called from: $70b06, _FUN_3fa6c, _FUN_3faf0, _FUN_3fcf4, _FUN_4efdc, _FUN_4f036, _FUN_4f3b6, _FUN_571ca ...
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5726e:
 	movem.l	d2,-(sp)
@@ -212,6 +215,7 @@ _LAB_57274:
 ;----------------------------------------------------------------------
 ; _FUN_572d0   [$572d0]
 ; called from: $70b1e, _FUN_4e376, _FUN_57410, _FUN_574ba
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
 _FUN_572d0:
 	movem.l	d2-d4,-(sp)
@@ -326,6 +330,7 @@ _LAB_5740a:
 ;----------------------------------------------------------------------
 ; _FUN_57486   [$57486]
 ; called from: _FUN_57678
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) word, 18(sp) word, 20(sp) word
 ;----------------------------------------------------------------------
 _FUN_57486:
 	movem.l	a2,-(sp)

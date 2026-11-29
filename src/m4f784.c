@@ -18,7 +18,7 @@ LONG FUN_4f784(WORD p1)
 
 {
   WORD sVar1;
-  UBYTE auStack_204 [512];
+  UBYTE auStack_204 [576];   /* Ghidra: 512 */
   
   do {
     sVar1 = FUN_560a4(p1,(LONG)auStack_204,0x200);

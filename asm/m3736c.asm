@@ -4,28 +4,109 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_3736c
 	xdef	_FUN_37446
-	xref	_FUN_3736c
 	xref	_FUN_37432
+	xref	_ALV_707b6
 	xref	_ALV_707fe
 	xref	_ALV_70816
 	xref	_ALV_708e2
+	xref	_ALV_70a26
 	xref	_ALV_70a44
+	xref	_PartyList
+	xref	_CurrentPlayer
+	xref	_DAT_757ac
 	xref	_DAT_779e0
 
 	section	text,code
 
-; _FUN_3736c [$3736c-$37432] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_3736c   [$3736c]
+; called from: $70458, _FUN_28112, _FUN_36856, _FUN_368dc, _FUN_36b78
+; stack parameters: 4(sp) ptr
+;----------------------------------------------------------------------
+_FUN_3736c:
+	link.w	a5,#$fff8
+	movem.l	a2-a3,-(sp)
+	movea.l	8(a5),a3
+	move.b	#$ff,189(a3)
+	tst.l	_PartyList(a4)
+	bne.w	_LAB_3738a
+	move.l	a3,_PartyList(a4)
+	bra.w	_LAB_37398
+_LAB_3738a:
+	movea.l	_PartyList(a4),a2
+_LAB_3738e:
+	tst.l	(a2)
+	beq.w	_LAB_37396
+	movea.l	(a2),a2
+	bra.w	_LAB_3738e
+_LAB_37396:
+	move.l	a3,(a2)
+_LAB_37398:
+	move.l	a3,_CurrentPlayer(a4)
+	clr.w	-(sp)
+	move.w	#8,-(sp)
+	pea	-8(a5)
+	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	movea.l	_PartyList(a4),a2
+	addq.w	#8,sp
+_LAB_373b0:
+	move.l	a2,d0
+	beq.w	_LAB_373d6
+	tst.b	189(a2)
+	bcs.w	_LAB_373d2
+	cmpi.b	#7,189(a2)
+	bhi.w	_LAB_373d2
+	moveq	#0,d0
+	move.b	189(a2),d0
+	lea	-8(a5),a0
+	move.b	#1,0(a0,d0.w)
+_LAB_373d2:
+	movea.l	(a2),a2
+	bra.w	_LAB_373b0
+_LAB_373d6:
+	movea.l	_CurrentPlayer(a4),a0
+	clr.b	189(a0)
+_LAB_373de:
+	movea.l	_CurrentPlayer(a4),a0
+	cmpi.b	#8,189(a0)
+	bcc.w	_LAB_3740c
+	movea.l	_CurrentPlayer(a4),a0
+	moveq	#0,d0
+	move.b	189(a0),d0
+	lea	-8(a5),a0
+	tst.b	0(a0,d0.w)
+	beq.w	_LAB_3740c
+	movea.l	_CurrentPlayer(a4),a0
+	adda.l	#$bd,a0
+	addq.b	#1,(a0)
+	bra.w	_LAB_373de
+_LAB_3740c:
+	movea.l	_DAT_757ac(a4),a0
+	adda.l	#$20,a0
+	addq.b	#1,(a0)
+	move.b	147(a3),d0
+	andi.b	#$80,d0
+	beq.w	_LAB_3742a
+	move.l	a3,-(sp)
+	jsr	_ALV_707b6(a4)                     ; far call -> _FUN_4c210
+	addq.w	#4,sp
+_LAB_3742a:
+	movem.l	(sp)+,a2-a3
+	unlk	a5
+	rts
 
 ; _FUN_37432 [$37432-$37446] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_37446   [$37446]
 ; called from: $70464, _FUN_37260, _FUN_4dd14
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_37446:
 	link.w	a5,#$ffd6
-	jsr	_ALV_707fe(a4)
+	jsr	_ALV_707fe(a4)                     ; far call -> _FUN_4d9b6
 	cmpi.b	#$5a,_DAT_779e0(a4)
 	beq.w	_LAB_37480
 	move.b	_DAT_779e0(a4),d0
@@ -33,12 +114,12 @@ _FUN_37446:
 	move.w	d0,-(sp)
 	pea	_LAB_37484(pc)
 	pea	-41(a5)
-	jsr	_ALV_70a44(a4)
+	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
 	pea	_ALV_70816(a4)
 	clr.w	-(sp)
 	pea	-41(a5)
 	move.w	#$53,-(sp)
-	jsr	_ALV_708e2(a4)
+	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
 	lea	22(sp),sp
 _LAB_37480:
 	unlk	a5

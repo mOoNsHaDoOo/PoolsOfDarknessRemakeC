@@ -21,6 +21,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_1c4d2   [$1c4d2]
 ; called from: _FUN_16f84
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_1c4d2:
 	movem.l	d2-d7/a2-a3,-(sp)
@@ -36,7 +37,7 @@ _FUN_1c4d2:
 	bne.w	_LAB_1c61a
 	move.l	d4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70270(a4)
+	jsr	_ALV_70270(a4)                     ; far call -> _FUN_2a994
 	cmpi.b	#1,d0
 	addq.w	#8,sp
 	bne.w	_LAB_1c61a
@@ -81,7 +82,7 @@ _LAB_1c566:
 	move.w	#$a,-(sp)
 	pea	_LAB_1c624(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
 	moveq	#0,d0
 	move.b	_DAT_7696c(a4),d0
 	asl.l	#2,d0
@@ -95,7 +96,7 @@ _LAB_1c566:
 	lea	_DAT_7696b(a4),a0
 	move.b	_DAT_7696c(a4),0(a0,d0.w)
 	move.l	d4,-(sp)
-	jsr	_ALV_7074a(a4)
+	jsr	_ALV_7074a(a4)                     ; far call -> _FUN_49610
 	move.b	d0,_DAT_7696c(a4)
 	addq.w	#4,sp
 _LAB_1c5aa:

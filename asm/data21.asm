@@ -108,6 +108,8 @@
 	xdef	_DAT_77a6e
 	xdef	_DAT_77a72
 	xdef	_DAT_77a73
+	xdef	_DAT_77a76
+	xdef	_DAT_77a9a
 	xdef	_DAT_77ab6
 	xdef	_DAT_77ab7
 	xdef	_DAT_77ab8

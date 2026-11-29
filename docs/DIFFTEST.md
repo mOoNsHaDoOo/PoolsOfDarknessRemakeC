@@ -51,6 +51,25 @@ Normalizzazioni necessarie perché le due versioni sono compilate diversamente:
   osservabili (entrambe le versioni vanno in timeout): per questo il C
   generato dichiara `volatile` tutti i globali.
 * Il consumo di stack non è confrontato: il codice SAS/C non ottimizzato usa
-  più stack del Lattice originale; il test in emulatore usa `stack 40000`.
+  più stack del Lattice originale; il test in emulatore usa `stack 200000`.
 * Il comportamento temporale (vblank, blitter) non è modellato: l'ultima
   verifica è l'avvio in FS-UAE (`tools/uae_check.py`, `tools/bisect_uae.py`).
+
+## Errori trovati solo in emulatore (e regole aggiunte al convertitore)
+
+La bisezione in FS-UAE (`tools/bisect_uae.py`, `tools/bisect_loop.sh`) ha
+trovato classi di errori che il test differenziale per costruzione non vede.
+Ognuna è diventata una regola automatica:
+
+| Problema | Esempio | Rimedio |
+|---|---|---|
+| Parametri letti con `movem.l 4(sp),a0-a1` non riconosciuti → chiamate troncate | `strcpy` Lattice `$5AB68` | `tools/frames.py` conta le letture MOVEM |
+| Funzioni con `link a6` (codice scritto a mano) senza parametri | `$557AA` | frame pointer generico |
+| Buffer locale dimensionato da Ghidra sugli accessi visti, poi traboccato | nome file in `$3084E` | margine di 64 byte su ogni array locale |
+| Struttura sullo stack riempita da una funzione chiamata, spezzata da Ghidra in variabili separate | `$5050C`, `$50890` | queste funzioni restano in assembler |
+| Indirizzo di un oggetto del DATA scritto come costante numerica | tavolozza `$7398C` in `$53D88` (schermo nero) | ogni costante nell'intervallo DATA diventa `&simbolo` |
+| Campo che coincide con un puntatore a codice rilocato | `SpellTable[0]` | nel test B usa gli stessi puntatori di A |
+
+Il test differenziale allinea il DATA agli indirizzi originali, perciò non può
+accorgersi di indirizzi assoluti cablati: per questo il convertitore li
+elimina tutti in modo sistematico.

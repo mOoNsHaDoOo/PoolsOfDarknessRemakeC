@@ -120,6 +120,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_5bcb0   [$5bcb0]
 ; called from: _FUN_5c796, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5bcb0:
 	movem.l	d2/a2-a3/a6,-(sp)
@@ -179,7 +180,7 @@ _LAB_5bd24:
 	moveq	#0,d0
 	moveq	#0,d1
 	movea.l	_SysBase,a6
-	jsr	-444(a6)
+	jsr	-444(a6)                           ; exec.library OpenDevice(devName:A0, unit:D0, ioRequest:A1, flags:D1)
 	addq.w	#2,sp
 	tst.l	d0
 	bne.w	_LAB_5be20
@@ -198,17 +199,17 @@ _LAB_5bdd6:
 	movea.l	a2,a0
 	movea.l	a3,a1
 	moveq	#$44,d0
-	jsr	-624(a6)
+	jsr	-624(a6)                           ; exec.library CopyMem(source:A0, dest:A1, size:D0)
 	move.w	#3,28(a3)
 	movea.l	a3,a1
-	jsr	-378(a6)
+	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 	lea	68(a3),a3
 	dbra	d2,_LAB_5bdd6
 	movea.l	a2,a0
 	movea.l	_DAT_7487a,a3
 	movea.l	a3,a1
 	moveq	#$44,d0
-	jsr	-624(a6)
+	jsr	-624(a6)                           ; exec.library CopyMem(source:A0, dest:A1, size:D0)
 	move.w	#$c,28(a3)
 	move.l	_DAT_74882,d0
 	move.l	d0,14(a2)
@@ -225,6 +226,7 @@ _LAB_5be20:
 ;----------------------------------------------------------------------
 ; _FUN_5be28   [$5be28]
 ; called from: $70c86, _FUN_3fa40, _FUN_5bc58, _FUN_5cfd8
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5be28:
 	movem.l	d2/a2/a6,-(sp)
@@ -249,7 +251,7 @@ _LAB_5be60:
 	jsr	_FUN_5c2ba(pc)
 	movea.l	_DAT_74872,a1
 	movea.l	_SysBase,a6
-	jsr	-450(a6)
+	jsr	-450(a6)                           ; exec.library CloseDevice(ioRequest:A1)
 	clr.l	_DAT_74886
 _LAB_5be8e:
 	movem.l	(sp)+,d2/a2/a6
@@ -258,6 +260,7 @@ _LAB_5be8e:
 ;----------------------------------------------------------------------
 ; _FUN_5be94   [$5be94]
 ; called from: _FUN_5c2ea, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5be94:
 	movem.l	d2-d5/a2-a3/a5-a6,-(sp)
@@ -353,7 +356,7 @@ _LAB_5bfa6:
 	beq.w	_LAB_5c026
 	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5c120
 	movea.l	d0,a1
@@ -378,7 +381,7 @@ _LAB_5bfa6:
 	tst.b	31(a1)
 	beq.w	_LAB_5c022
 	movea.l	_SysBase,a6
-	jsr	-378(a6)
+	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 	bra.w	_LAB_5c120
 _LAB_5c022:
 	bsr.w	_FUN_5c134
@@ -388,7 +391,7 @@ _LAB_5c026:
 	beq.w	_LAB_5c0bc
 	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5c120
 	movea.l	d0,a1
@@ -419,7 +422,7 @@ _LAB_5c092:
 	tst.b	31(a1)
 	beq.w	_LAB_5c0ba
 	movea.l	_SysBase,a6
-	jsr	-378(a6)
+	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 	movea.l	d3,a0
 	tst.l	8(a0)
 	beq.w	_LAB_5c120
@@ -464,6 +467,7 @@ _LAB_5c120:
 ;----------------------------------------------------------------------
 ; _FUN_5c134   [$5c134]
 ; called from: _FUN_5be94, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c134:
 	move.l	a1,d0
@@ -491,6 +495,7 @@ _LAB_5c17a:
 ;----------------------------------------------------------------------
 ; _FUN_5c17c   [$5c17c]
 ; called from: _FUN_5c2ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c17c:
 	move.l	a2,-(sp)
@@ -528,6 +533,7 @@ _LAB_5c1d2:
 ;----------------------------------------------------------------------
 ; _FUN_5c1d6   [$5c1d6]
 ; called from: _FUN_5b680
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c1d6:
 	tst.b	14(a0)
@@ -552,6 +558,7 @@ _LAB_5c206:
 ;----------------------------------------------------------------------
 ; _FUN_5c208   [$5c208]
 ; called from: _FUN_5be28, _FUN_5c796, _FUN_5c894
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c208:
 	movem.l	d2/a2,-(sp)
@@ -581,6 +588,7 @@ _LAB_5c22e:
 ;----------------------------------------------------------------------
 ; _FUN_5c24e   [$5c24e]
 ; called from: _FUN_5c2ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c24e:
 	moveq	#0,d0
@@ -594,6 +602,7 @@ _FUN_5c24e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c266 (unreferenced)   [$5c266]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c266:
 	move.l	4(sp),d0
@@ -601,6 +610,7 @@ _FUN_5c266:
 ;----------------------------------------------------------------------
 ; _FUN_5c26a   [$5c26a]
 ; called from: _FUN_5c2ea, _FUN_5c796
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c26a:
 	lea	_DAT_747a2,a0
@@ -617,6 +627,7 @@ _FUN_5c26a:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c290 (unreferenced)   [$5c290]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c290:
 	lea	_DAT_747a2,a0
@@ -626,6 +637,7 @@ _FUN_5c290:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c29e (unreferenced)   [$5c29e]
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c29e:
 	movea.l	4(sp),a0
@@ -637,6 +649,7 @@ _FUN_5c29e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c2b6 (unreferenced)   [$5c2b6]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c2b6:
 	move.l	4(sp),d0
@@ -644,6 +657,7 @@ _FUN_5c2b6:
 ;----------------------------------------------------------------------
 ; _FUN_5c2ba   [$5c2ba]
 ; called from: _FUN_5b680, _FUN_5be28, _FUN_5c796
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c2ba:
 	move.w	d0,d1
@@ -659,6 +673,7 @@ _LAB_5c2cc:
 ;----------------------------------------------------------------------
 ; _FUN_5c2d6   [$5c2d6]
 ; called from: _FUN_5bcb0, _FUN_5c2ba
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c2d6:
 	move.b	($bfe001).l,d0
@@ -673,6 +688,7 @@ _LAB_5c2e6:
 ;----------------------------------------------------------------------
 ; _FUN_5c2ea   [$5c2ea]
 ; called from: _FUN_5d2c6
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c2ea:
 	movem.l	d2-d5/a2-a3/a6,-(sp)
@@ -885,7 +901,7 @@ _LAB_5c5a0:
 	move.l	_DAT_747c2,d0
 	move.b	d1,_DAT_7479f
 	movea.l	_SysBase,a6
-	jsr	-324(a6)
+	jsr	-324(a6)                           ; exec.library Signal(task:A1, signalSet:D0)
 	bra.w	_LAB_5c658
 _LAB_5c5dc:
 	cmpi.b	#2,d0
@@ -981,6 +997,7 @@ _LAB_5c6f2:
 ;----------------------------------------------------------------------
 ; _FUN_5c71a   [$5c71a]
 ; called from: _FUN_5c796, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c71a:
 	movea.l	_DAT_747ce,a0
@@ -1011,6 +1028,7 @@ _LAB_5c752:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c75e (unreferenced)   [$5c75e]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c75e:
 	move.l	4(sp),d0
@@ -1020,7 +1038,7 @@ _FUN_5c75e:
 	move.l	a6,-(sp)
 	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
-	jsr	-180(a6)
+	jsr	-180(a6)                           ; exec.library Cause(interrupt:A1)
 	movea.l	(sp)+,a6
 _LAB_5c786:
 	tst.w	_DAT_74814
@@ -1031,6 +1049,7 @@ _LAB_5c786:
 ;----------------------------------------------------------------------
 ; _FUN_5c796   [$5c796]
 ; called from: $70c8c, _FUN_3fa6c
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c796:
 	move.l	4(sp),d0
@@ -1038,6 +1057,7 @@ _FUN_5c796:
 ;----------------------------------------------------------------------
 ; _FUN_5c79a   [$5c79a]
 ; called from: _FUN_5c83a
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c79a:
 	move.w	d2,-(sp)
@@ -1079,6 +1099,7 @@ _LAB_5c834:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c83a (unreferenced)   [$5c83a]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c83a:
 	move.l	4(sp),d0
@@ -1091,6 +1112,7 @@ _LAB_5c84c:
 ;----------------------------------------------------------------------
 ; _FUN_5c84e   [$5c84e]
 ; called from: $70c92, _FUN_3fa40
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c84e:
 	movem.l	d2/a2,-(sp)
@@ -1111,6 +1133,7 @@ _LAB_5c874:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c882 (unreferenced)   [$5c882]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c882:
 	bset	#0,_DAT_74811
@@ -1120,6 +1143,7 @@ _FUN_5c882:
 ;----------------------------------------------------------------------
 ; _FUN_5c894   [$5c894]
 ; called from: $70c98, _FUN_3fa6c
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c894:
 	move.l	4(sp),d0
@@ -1140,6 +1164,7 @@ _LAB_5c8c8:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c8cc   [$5c8cc]
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c8cc:
 	movem.l	d2-d4/a6,-(sp)
@@ -1152,6 +1177,7 @@ _FUN_5c8cc:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c8e6   [$5c8e6]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c8e6:
 	movem.l	d2-d4/a6,-(sp)
@@ -1166,7 +1192,7 @@ _LAB_5c8ea:
 	move.l	sp,_DAT_74816
 	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
-	jsr	-180(a6)
+	jsr	-180(a6)                           ; exec.library Cause(interrupt:A1)
 _LAB_5c91e:
 	tst.w	_DAT_74814
 	bne.w	_LAB_5c91e
@@ -1177,6 +1203,7 @@ _LAB_5c91e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c936   [$5c936]
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c936:
 	movem.l	d2-d3/a6,-(sp)
@@ -1189,6 +1216,7 @@ _FUN_5c936:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c950   [$5c950]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c950:
 	movem.l	d2-d3/a6,-(sp)
@@ -1203,7 +1231,7 @@ _LAB_5c954:
 	move.l	sp,_DAT_74816
 	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
-	jsr	-180(a6)
+	jsr	-180(a6)                           ; exec.library Cause(interrupt:A1)
 _LAB_5c988:
 	tst.w	_DAT_74814
 	bne.w	_LAB_5c988
@@ -1214,6 +1242,7 @@ _LAB_5c988:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c9a0 (unreferenced)   [$5c9a0]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5c9a0:
 	move.l	4(sp),d0
@@ -1222,7 +1251,7 @@ _FUN_5c9a0:
 	move.l	a6,-(sp)
 	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
-	jsr	-180(a6)
+	jsr	-180(a6)                           ; exec.library Cause(interrupt:A1)
 	movea.l	(sp)+,a6
 _LAB_5c9c6:
 	tst.w	_DAT_74814
@@ -1232,6 +1261,7 @@ _LAB_5c9c6:
 ;----------------------------------------------------------------------
 ; _FUN_5c9d0   [$5c9d0]
 ; called from: _FUN_5c2ea, _FUN_5c9d0, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c9d0:
 	movem.l	d2/a2-a3/a6,-(sp)
@@ -1241,7 +1271,7 @@ _FUN_5c9d0:
 	beq.w	_LAB_5ca58
 	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5ca58
 	movea.l	d0,a3
@@ -1281,6 +1311,7 @@ _LAB_5ca58:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ca60 (unreferenced)   [$5ca60]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ca60:
 	move.l	4(sp),d0
@@ -1289,7 +1320,7 @@ _FUN_5ca60:
 	move.l	a6,-(sp)
 	movea.l	_SysBase,a6
 	lea	_DAT_74856,a1
-	jsr	-180(a6)
+	jsr	-180(a6)                           ; exec.library Cause(interrupt:A1)
 	movea.l	(sp)+,a6
 _LAB_5ca86:
 	tst.w	_DAT_74814
@@ -1300,6 +1331,7 @@ _LAB_5ca86:
 ;----------------------------------------------------------------------
 ; _FUN_5ca96   [$5ca96]
 ; called from: _FUN_5d2d2
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ca96:
 	movem.l	d2-d3/a2-a3/a5-a6,-(sp)
@@ -1374,7 +1406,7 @@ _LAB_5cb78:
 	moveq	#0,d2
 	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5ce6a
 	movea.l	d0,a3
@@ -1416,7 +1448,7 @@ _LAB_5cb78:
 	beq.w	_LAB_5cc8a
 	movea.l	_SysBase,a6
 	movea.l	_DAT_7487e,a0
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5cc8a
 	movea.l	d0,a3
@@ -1464,7 +1496,7 @@ _LAB_5ccb4:
 _LAB_5ccc2:
 	movea.l	a3,a1
 	movea.l	_SysBase,a6
-	jsr	-378(a6)
+	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 	suba.l	a3,a3
 	bclr	#3,50(a5)
 _LAB_5ccd6:
@@ -1486,7 +1518,7 @@ _LAB_5ccec:
 	bra.w	_LAB_5cd20
 _LAB_5cd0a:
 	movea.l	_SysBase,a6
-	jsr	-378(a6)
+	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 	moveq	#0,d3
 	movea.l	d2,a1
 	bclr	#3,50(a1)
@@ -1594,6 +1626,7 @@ _LAB_5ce6a:
 ;----------------------------------------------------------------------
 ; _FUN_5ce70   [$5ce70]
 ; called from: _FUN_5cfd8
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ce70:
 	movem.l	d2-d3/a2-a3/a6,-(sp)
@@ -1603,14 +1636,14 @@ _FUN_5ce70:
 	moveq	#$10,d0
 	move.l	#$10000,d1
 	movea.l	_SysBase,a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	tst.l	d0
 	beq.w	_LAB_5ceb2
 	movea.l	d0,a3
 	move.l	d2,d0
 	add.l	d3,d0
 	moveq	#2,d1
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	move.l	d0,4(a3)
 	beq.w	_LAB_5ceb8
 	move.l	d2,8(a3)
@@ -1625,13 +1658,14 @@ _LAB_5ceb2:
 _LAB_5ceb8:
 	moveq	#$10,d0
 	movea.l	a3,a1
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	moveq	#0,d0
 	bra.w	_LAB_5ceb2
 
 ;----------------------------------------------------------------------
 ; _FUN_5cec4   [$5cec4]
 ; called from: _FUN_5cf56
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5cec4:
 	movem.l	a2/a6,-(sp)
@@ -1648,11 +1682,11 @@ _LAB_5cede:
 	movea.l	4(a2),a1
 	move.l	8(a2),d0
 	add.l	12(a2),d0
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	movea.l	(a2),a1
 	exg.l	a1,a2
 	moveq	#$10,d0
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	bra.w	_LAB_5cede
 _LAB_5cefe:
 	movem.l	(sp)+,a2/a6
@@ -1661,6 +1695,7 @@ _LAB_5cefe:
 ;----------------------------------------------------------------------
 ; _FUN_5cf04   [$5cf04]
 ; called from: _FUN_5cf56
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5cf04:
 	movem.l	a2/a6,-(sp)
@@ -1673,7 +1708,7 @@ _FUN_5cf04:
 	movea.l	d0,a1
 	move.w	12(a2),d0
 	mulu.w	#4,d0
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	clr.l	4(a2)
 _LAB_5cf32:
 	move.l	8(a2),d0
@@ -1681,7 +1716,7 @@ _LAB_5cf32:
 	movea.l	d0,a1
 	move.w	14(a2),d0
 	mulu.w	#4,d0
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	clr.l	8(a2)
 _LAB_5cf4a:
 	clr.l	(a2)
@@ -1690,6 +1725,7 @@ _LAB_5cf4a:
 
 ;----------------------------------------------------------------------
 ; _FUN_5cf52 (unreferenced)   [$5cf52]
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5cf52:
 	move.l	4(sp),d0
@@ -1697,6 +1733,7 @@ _FUN_5cf52:
 ;----------------------------------------------------------------------
 ; _FUN_5cf56   [$5cf56]
 ; called from: _FUN_5bc58, _FUN_5cfd8
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5cf56:
 	movem.l	d2-d3/a2/a6,-(sp)
@@ -1727,7 +1764,7 @@ _LAB_5cf98:
 	moveq	#6,d1
 	jsr	_FUN_5b8c6
 	movea.l	(a2),a1
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	clr.l	(a2)
 	clr.l	4(a2)
 _LAB_5cfb0:
@@ -1745,6 +1782,7 @@ _LAB_5cfd2:
 ;----------------------------------------------------------------------
 ; _FUN_5cfd8   [$5cfd8]
 ; called from: $70c9e, _FUN_3fc0e
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5cfd8:
 	movea.l	4(sp),a0
@@ -1763,7 +1801,7 @@ _FUN_5cfd8:
 	beq.w	_LAB_5d01c
 	moveq	#0,d7
 	move.l	#$3ed,d2
-	jsr	-30(a6)
+	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
 	tst.l	d0
 	beq.w	_LAB_5d28a
 	movea.l	d0,a2
@@ -1774,7 +1812,7 @@ _LAB_5d01e:
 	move.l	a2,d1
 	move.l	sp,d2
 	moveq	#4,d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	cmpi.l	#$4d585458,(sp)
@@ -1782,7 +1820,7 @@ _LAB_5d01e:
 	move.l	a2,d1
 	move.l	sp,d2
 	moveq	#4,d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	cmpi.w	#2,d4
@@ -1804,12 +1842,12 @@ _LAB_5d08a:
 	move.l	a2,d1
 	move.l	#$100,d2
 	moveq	#0,d3
-	jsr	-66(a6)
+	jsr	-66(a6)                            ; dos.library Seek(file:D1, position:D2, offset:D3)
 _LAB_5d09e:
 	move.l	a2,d1
 	move.l	sp,d2
 	moveq	#2,d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	move.w	(sp),d5
@@ -1819,7 +1857,7 @@ _LAB_5d0b8:
 	move.l	a2,d1
 	move.l	sp,d2
 	moveq	#4,d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	move.l	(sp),d0
@@ -1834,12 +1872,12 @@ _LAB_5d0e4:
 	move.l	a2,d1
 	move.l	d0,d2
 	moveq	#0,d3
-	jsr	-66(a6)
+	jsr	-66(a6)                            ; dos.library Seek(file:D1, position:D2, offset:D3)
 	bra.w	_LAB_5d132
 _LAB_5d0f0:
 	move.l	#$10000,d1
 	movea.l	_SysBase,a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	tst.l	d0
 	beq.w	_LAB_5d294
 	move.l	d0,(a3)
@@ -1850,7 +1888,7 @@ _LAB_5d0f0:
 	move.l	d0,d2
 	move.l	4(sp),d3
 	movea.l	_DOSBase,a6
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	addq.w	#8,a3
@@ -1861,7 +1899,7 @@ _LAB_5d132:
 	move.l	a2,d1
 	move.l	sp,d2
 	moveq	#2,d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	move.w	(sp),d5
@@ -1870,7 +1908,7 @@ _LAB_5d154:
 	move.l	a2,d1
 	move.l	sp,d2
 	moveq	#$14,d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	lea	_DAT_7488a,a3
@@ -1889,7 +1927,7 @@ _LAB_5d154:
 	move.l	d6,d0
 	moveq	#0,d1
 	movea.l	_SysBase,a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	tst.l	d0
 	beq.w	_LAB_5d294
 	move.l	d0,4(a5)
@@ -1898,7 +1936,7 @@ _LAB_5d154:
 	move.l	d0,d2
 	move.l	d6,d3
 	movea.l	_DOSBase,a6
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	move.w	18(sp),d6
@@ -1906,7 +1944,7 @@ _LAB_5d154:
 	move.l	d6,d0
 	moveq	#0,d1
 	movea.l	_SysBase,a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	tst.l	d0
 	beq.w	_LAB_5d294
 	move.l	d0,8(a5)
@@ -1915,7 +1953,7 @@ _LAB_5d154:
 	move.l	d0,d2
 	move.l	d6,d3
 	movea.l	_DOSBase,a6
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	moveq	#0,d6
@@ -1939,7 +1977,7 @@ _LAB_5d226:
 	move.l	8(sp),d3
 	add.l	12(sp),d3
 	movea.l	_DOSBase,a6
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	move.l	8(sp),d2
@@ -1954,7 +1992,7 @@ _LAB_5d25a:
 	bne.w	_LAB_5d26e
 	move.l	a2,d1
 	movea.l	_DOSBase,a6
-	jsr	-36(a6)
+	jsr	-36(a6)                            ; dos.library Close(file:D1)
 _LAB_5d26e:
 	moveq	#$3f,d2
 	lea	_DAT_73fb8,a2
@@ -1977,7 +2015,7 @@ _LAB_5d294:
 	bne.w	_LAB_5d2a4
 	move.l	a2,d1
 	movea.l	_DOSBase,a6
-	jsr	-36(a6)
+	jsr	-36(a6)                            ; dos.library Close(file:D1)
 _LAB_5d2a4:
 	moveq	#0,d0
 	bra.w	_LAB_5d28a
@@ -1985,6 +2023,7 @@ _LAB_5d2a4:
 ;----------------------------------------------------------------------
 ; _FUN_5d2a8   [$5d2a8]
 ; called from: $7483c
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5d2a8:
 	tst.l	_DAT_74886
@@ -1994,13 +2033,14 @@ _FUN_5d2a8:
 _LAB_5d2b4:
 	movea.l	($4).w,a6
 	lea	_DAT_74840,a1
-	jsr	-180(a6)
+	jsr	-180(a6)                           ; exec.library Cause(interrupt:A1)
 	moveq	#0,d0
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5d2c6   [$5d2c6]
 ; called from: $74852
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5d2c6:
 	move.l	a6,-(sp)
@@ -2012,6 +2052,7 @@ _FUN_5d2c6:
 ;----------------------------------------------------------------------
 ; _FUN_5d2d2   [$5d2d2]
 ; called from: $74868
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5d2d2:
 	move.l	a6,-(sp)

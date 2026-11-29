@@ -4,13 +4,114 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_33f7a
-	xdef	_LAB_33fb0
-	xref	_FUN_33e7a
+	xdef	_FUN_33e7a
+	xref	_FUN_309c4
+	xref	_ALV_70132
+	xref	_ALV_7021c
+	xref	_ALV_70222
+	xref	_ALV_70228
+	xref	_ALV_7024c
+	xref	_ALV_70288
+	xref	_ALV_7029a
+	xref	_ALV_704d4
+	xref	_ALV_705d0
+	xref	_PartyList
+	xref	_DAT_75b10
 
 	section	text,code
 
-; _FUN_33e7a [$33e7a-$33f7a] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_33e7a   [$33e7a]
+; called from: _FUN_3149e
+; stack parameters: 4(sp) ptr
+;----------------------------------------------------------------------
+_FUN_33e7a:
+	link.w	a5,#$fff8
+	movem.l	d2-d3/a2,-(sp)
+	movea.l	8(a5),a2
+	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	move.l	_PartyList(a4),-4(a5)
+	pea	-4(a5)
+	clr.w	-(sp)
+	move.w	#1,-(sp)
+	pea	_LAB_33f7a(pc)
+	jsr	_ALV_7029a(a4)                     ; far call -> _FUN_2af22
+	tst.l	-4(a5)
+	lea	12(sp),sp
+	bne.w	_LAB_33eb8
+	jsr	_FUN_309c4
+_LAB_33eb0:
+	movem.l	(sp)+,d2-d3/a2
+	unlk	a5
+	rts
+_LAB_33eb8:
+	moveq	#0,d2
+	moveq	#1,d3
+	tst.b	d2
+	bne.w	_LAB_33ee4
+	clr.w	-(sp)
+	clr.w	-(sp)
+	pea	_LAB_33f86(pc)
+	move.l	-4(a5),-(sp)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	clr.w	-(sp)
+	pea	_LAB_33f96(pc)
+	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	move.b	d0,d3
+	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
+	lea	18(sp),sp
+_LAB_33ee4:
+	cmpi.b	#1,d3
+	bne.w	_LAB_33f72
+	move.b	#1,_DAT_75b10(a4)
+	clr.b	_DAT_75b10(a4)
+	tst.b	128(a2)
+	bls.w	_LAB_33f08
+	lea	128(a2),a0
+	moveq	#0,d0
+	move.b	(a0),d0
+	subq.w	#1,d0
+	move.b	d0,(a0)
+_LAB_33f08:
+	pea	-8(a5)
+	move.w	#$6e,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	tst.b	d0
+	lea	10(sp),sp
+	bne.w	_LAB_33f36
+	move.w	#1,-(sp)
+	clr.w	-(sp)
+	move.w	#$2760,-(sp)
+	move.w	#$6e,-(sp)
+	move.l	a2,-(sp)
+	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
+	lea	12(sp),sp
+_LAB_33f36:
+	tst.b	d2
+	beq.w	_LAB_33f5a
+	movea.l	-4(a5),a0
+	adda.l	#$60,a0
+	move.l	a0,-(sp)
+	pea	_LAB_33fa4(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#8,sp
+	move.l	d0,-(sp)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	addq.w	#4,sp
+	bra.w	_LAB_33f72
+_LAB_33f5a:
+	lea	96(a2),a0
+	move.l	a0,-(sp)
+	pea	_LAB_33fb0(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
+	addq.w	#8,sp
+	move.l	d0,-(sp)
+	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	addq.w	#4,sp
+_LAB_33f72:
+	jsr	_FUN_309c4
+	bra.w	_LAB_33eb0
 _LAB_33f7a:
 	dc.b	'Cure whom? ',0
 _LAB_33f86:

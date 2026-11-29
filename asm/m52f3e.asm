@@ -87,6 +87,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_52f9c   [$52f9c]
 ; called from: $7099e, _FUN_2c5e8, _FUN_2c76c, _FUN_52f98, _FUN_5320a, _FUN_53e98
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_52f9c:
 	movem.l	d2,-(sp)
@@ -102,12 +103,12 @@ _FUN_52f9c:
 	asl.l	#2,d0
 	lea	_DAT_77f06(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70c6c(a4)
-	jsr	_ALV_709fc(a4)
+	jsr	_ALV_70c6c(a4)                     ; far call -> _FUN_5b0e4
+	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
 	move.l	d0,d2
 	addq.w	#4,sp
 _LAB_52fd2:
-	jsr	_ALV_709fc(a4)
+	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
 	cmp.l	d2,d0
 	beq.w	_LAB_52fd2
 	movem.l	(sp)+,d2
@@ -136,6 +137,7 @@ _LAB_5341a:
 ;----------------------------------------------------------------------
 ; _FUN_53470   [$53470]
 ; called from: _FUN_4e538
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_53470:
 	link.w	a5,#$fffe
@@ -313,6 +315,7 @@ _LAB_5364a:
 
 ;----------------------------------------------------------------------
 ; _FUN_53760   [$53760]
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_53760:
 	movem.l	d2,-(sp)
@@ -328,7 +331,7 @@ _FUN_53760:
 	beq.w	_LAB_537a8
 	pea	($2).w
 	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c48(a4)
+	jsr	_ALV_70c48(a4)                     ; far call -> _FUN_5b066
 	move.w	d2,d0
 	andi.w	#$1f,d0
 	movea.l	_DAT_7559a(a4),a0
@@ -341,10 +344,10 @@ _LAB_537a8:
 	ext.l	d0
 	move.l	d0,-(sp)
 	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c3c(a4)
+	jsr	_ALV_70c3c(a4)                     ; far call -> _FUN_5b03a
 	clr.l	-(sp)
 	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c48(a4)
+	jsr	_ALV_70c48(a4)                     ; far call -> _FUN_5b066
 	lea	16(sp),sp
 _LAB_537c8:
 	movem.l	(sp)+,d2
@@ -352,6 +355,7 @@ _LAB_537c8:
 
 ;----------------------------------------------------------------------
 ; _FUN_537ce (unreferenced)   [$537ce]
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _FUN_537ce:
 	movea.w	8(sp),a0
@@ -365,7 +369,7 @@ _FUN_537ce:
 	movea.w	18(sp),a0
 	move.l	a0,-(sp)
 	move.l	_DAT_7559a(a4),-(sp)
-	jsr	_ALV_70c30(a4)
+	jsr	_ALV_70c30(a4)                     ; far call -> _FUN_5b002
 	lea	20(sp),sp
 	rts
 
@@ -402,6 +406,7 @@ _FUN_537ce:
 ;----------------------------------------------------------------------
 ; _FUN_53f34   [$53f34]
 ; called from: $709e6, _FUN_2c956, _FUN_2ca12, _FUN_4ff78, _FUN_500c2, _FUN_5011a, _FUN_5024e, _FUN_53b3a
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_53f34:
 	movem.l	d2,-(sp)
@@ -446,6 +451,7 @@ _FUN_53f34:
 ;----------------------------------------------------------------------
 ; _FUN_54178   [$54178]
 ; called from: _FUN_500c2
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_54178:
 	rts
@@ -453,6 +459,7 @@ _FUN_54178:
 ;----------------------------------------------------------------------
 ; _FUN_5417a   [$5417a]
 ; called from: _FUN_5024e
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) long, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5417a:
 	movem.l	d2-d7/a2-a3,-(sp)

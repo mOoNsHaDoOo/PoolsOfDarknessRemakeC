@@ -29,6 +29,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_52290   [$52290]
 ; called from: _FUN_523f0
+; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long, 14(sp) long, 18(sp) word
 ;----------------------------------------------------------------------
 _FUN_52290:
 	link.w	a5,#$fffe
@@ -41,14 +42,14 @@ _FUN_52290:
 	move.l	18(a5),d5
 	sub.l	14(a5),d5
 	move.w	d6,-(sp)
-	jsr	_ALV_70948(a4)
+	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	movea.l	d7,a3
 	adda.l	d0,a3
 	adda.l	#$10,a3
 	move.w	#2,-(sp)
 	pea	-2(a5)
 	move.l	a3,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	movea.w	-2(a5),a0
 	add.l	a0,d5
 	move.l	d5,-(sp)
@@ -57,7 +58,7 @@ _FUN_52290:
 	move.w	d6,-(sp)
 	jsr	_FUN_515ea
 	move.w	d6,-(sp)
-	jsr	_ALV_70948(a4)
+	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	movea.l	d7,a3
 	adda.l	d0,a3
 	adda.l	#$10,a3
@@ -92,7 +93,7 @@ _LAB_5233a:
 	move.w	d2,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)
+	jsr	_ALV_70a1a(a4)                     ; far call -> _FUN_5535e
 	movea.l	d0,a2
 	lea	10(sp),sp
 	bra.w	_LAB_523c0
@@ -172,6 +173,7 @@ _LAB_523cc:
 ;----------------------------------------------------------------------
 ; _FUN_523f0   [$523f0]
 ; called from: _FUN_51952, _FUN_519c2
+; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long
 ;----------------------------------------------------------------------
 _FUN_523f0:
 	link.w	a5,#$ffec
@@ -179,18 +181,18 @@ _FUN_523f0:
 	move.w	8(a5),d3
 	move.l	10(a5),d4
 	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)
+	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	movea.l	d4,a2
 	adda.l	d0,a2
 	move.w	#$10,-(sp)
 	pea	-16(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	cmpi.l	#$474c4942,-16(a5)
 	lea	12(sp),sp
 	beq.w	_LAB_52430
 	pea	_LAB_525a8(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	addq.w	#4,sp
 _LAB_52430:
 	tst.b	-6(a5)
@@ -206,7 +208,7 @@ _LAB_52430:
 	move.l	-12(a5),14(a5)
 	clr.b	-6(a5)
 	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)
+	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	movea.l	d4,a2
 	adda.l	d0,a2
 	lea	18(sp),sp
@@ -222,7 +224,7 @@ _LAB_52472:
 	beq.w	_LAB_5249a
 _LAB_52486:
 	pea	_LAB_525c3(pc)
-	jsr	_ALV_7088e(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
 	moveq	#-1,d0
 	addq.w	#4,sp
 _LAB_52492:
@@ -256,7 +258,7 @@ _LAB_524ba:
 	move.w	#4,-(sp)
 	pea	-20(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	moveq	#0,d6
 	moveq	#0,d2
 	lea	10(sp),sp
@@ -267,7 +269,7 @@ _LAB_524ee:
 	move.w	#4,-(sp)
 	pea	-20(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	add.l	d6,-20(a5)
 	tst.w	d2
 	lea	10(sp),sp
@@ -300,7 +302,7 @@ _LAB_52536:
 _LAB_5254a:
 	addq.w	#1,d2
 	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)
+	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	move.w	d2,d1
 	ext.l	d1
 	asl.l	#2,d1
@@ -311,7 +313,7 @@ _LAB_5254a:
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
 	pea	-20(a5)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	lea	12(sp),sp
 _LAB_52576:
 	cmp.w	-8(a5),d2
@@ -320,13 +322,13 @@ _LAB_52576:
 _LAB_52582:
 	move.w	#$10,-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)
+	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	addq.w	#2,sp
 	movea.l	d4,a0
 	adda.l	d0,a0
 	move.l	a0,-(sp)
 	pea	-16(a5)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	move.l	-12(a5),d0
 	lea	10(sp),sp
 	bra.w	_LAB_52492

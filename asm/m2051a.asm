@@ -18,6 +18,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_20560   [$20560]
 ; called from: $70086, _FUN_2e0a8, _FUN_2edae
+; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
 _FUN_20560:
 	movem.l	d2-d7,-(sp)
@@ -48,7 +49,7 @@ _LAB_2058e:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7078c(a4)
+	jsr	_ALV_7078c(a4)                     ; far call -> _FUN_4b1de
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_205fa

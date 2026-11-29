@@ -15,6 +15,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_12e80   [$12e80]
 ; called from: _FUN_131a2, _FUN_13234
+; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_12e80:
 	movem.l	d2-d4/a2-a3,-(sp)
@@ -82,7 +83,7 @@ _LAB_12ef6:
 	move.w	d1,-(sp)
 	pea	_LAB_12f48(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_7066c(a4)
+	jsr	_ALV_7066c(a4)                     ; far call -> _FUN_44742
 	move.b	#1,(a3)
 	lea	12(sp),sp
 _LAB_12f38:

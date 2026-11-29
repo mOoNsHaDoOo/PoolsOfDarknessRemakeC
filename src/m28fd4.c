@@ -19,7 +19,7 @@ void FUN_2906e(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5)
   WORD p3_00;
   ULONG uVar3;
   UBYTE *puVar4;
-  UBYTE auStack_2d [41];
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   if ((UBYTE)p1[0x191] < (UBYTE)p1[0x81]) {
     p3_00 = 4;

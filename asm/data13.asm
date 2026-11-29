@@ -56,6 +56,7 @@
 	xdef	_DAT_739cc
 	xdef	_DAT_73a0c
 	xdef	_DAT_73a0d
+	xdef	_DAT_73d0d
 	xdef	_DAT_73e10
 	xdef	_DAT_73e12
 	xdef	_DAT_73e13

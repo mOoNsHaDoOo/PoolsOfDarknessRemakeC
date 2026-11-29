@@ -16,15 +16,16 @@
 ;----------------------------------------------------------------------
 ; _FUN_405da   [$405da]
 ; called from: _FUN_44b98
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_405da:
 	move.l	_DAT_71fb0(a4),-(sp)
 	pea	_LAB_40600(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7025e(a4)
+	jsr	_ALV_7025e(a4)                     ; far call -> _FUN_2a854
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)

@@ -32,12 +32,20 @@ def build(enabled):
                        '--cfuncs c_funcs.txt >/dev/null && make -j3 > build/bisect_make.log 2>&1', shell=True, check=True)
         r = subprocess.run(['python3', 'tools/uae_check.py'], capture_output=True, text=True)
         print('  %d functions in C: %s' % (len(enabled), r.stdout.strip()), flush=True)
+        if r.returncode == 0:
+            # remember the largest configuration that boots in FS-UAE
+            gs = 'build/good_set.txt'
+            old_n = sum(1 for _ in open(gs)) if os.path.exists(gs) else -1
+            if len(enabled) > old_n:
+                open(gs, 'w').write(''.join(a + '\n' for a in enabled))
         return r.returncode == 0
     finally:
         open('c_skip.txt', 'w').write(base_skip)
 
 
-good, bad = [], list(cands)
+# GOOD_PREFIX=n: the first n candidates are already known to work
+n0 = int(os.environ.get('GOOD_PREFIX', '0'))
+good, bad = list(cands[:n0]), list(cands[n0:])
 culprits = []
 if build(good + bad):
     print('everything works'); bad = []

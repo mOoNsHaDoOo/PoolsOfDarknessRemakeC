@@ -16,6 +16,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_432ac   [$432ac]
 ; called from: _FUN_44d32
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_432ac:
 	movem.l	a2,-(sp)
@@ -24,7 +25,7 @@ _FUN_432ac:
 	beq.w	_LAB_4332c
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
+	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
 	tst.b	d0
 	addq.w	#6,sp
 	bls.w	_LAB_432f6
@@ -34,7 +35,7 @@ _FUN_432ac:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$6d,-(sp)
-	jsr	_ALV_70282(a4)
+	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -42,7 +43,7 @@ _FUN_432ac:
 	clr.w	-(sp)
 	move.w	#$77,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)
+	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
 	lea	20(sp),sp
 	bra.w	_LAB_4332c
 _LAB_432f6:
@@ -52,7 +53,7 @@ _LAB_432f6:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)
+	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
 	addq.w	#6,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -63,7 +64,7 @@ _LAB_432f6:
 	move.w	d0,-(sp)
 	move.w	#$14,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)
+	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
 	lea	20(sp),sp
 _LAB_4332c:
 	movem.l	(sp)+,a2

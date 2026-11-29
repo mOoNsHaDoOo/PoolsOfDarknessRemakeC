@@ -11,8 +11,6 @@ extern volatile WORD DAT_74f2e;
 extern volatile ULONG DAT_74f30;
 extern volatile UBYTE DAT_74f34;
 extern volatile UBYTE DAT_74f85;
-extern volatile WORD DAT_74f86;
-extern volatile WORD DAT_74f88;
 extern volatile WORD DAT_74f8e;
 extern UBYTE * volatile DAT_757c2;
 extern volatile UBYTE DAT_757c6;
@@ -231,7 +229,7 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
 
 {
   WORD iVar1;
-  UBYTE auStack_2d [41];
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   DAT_757c6 = 0;
   if (*p3 == '\0') {
@@ -258,22 +256,6 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
   if (((BYTE)p5 != '\0') && (FUN_587c6(7), **(BYTE **)p2 != '\0')) {
     FUN_385d0(iVar1,p1,p2);
   }
-  return;
-}
-
-/*
- * FUN_38796   [$38796, original module m38396]
- * called from: FUN_394a8
- */
-void FUN_38796(WORD p1,WORD p2,WORD p3)
-
-{
-  WORD local_8;
-  WORD local_6;
-  
-  FUN_5a3a4(0x1f44,0x1f44,p2,p3,(UBYTE *)&local_6,(UBYTE *)&local_8);
-  DAT_74f88 = local_6 / 0xc;
-  DAT_74f86 = local_8 / 0xc;
   return;
 }
 
@@ -323,17 +305,17 @@ void FUN_38b80(UBYTE *p1)
   UBYTE bVar5;
   ULONG uVar6;
   BYTE cVar7;
-  UBYTE auStack_55 [81];
+  UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   sVar2 = FUN_3d10a((LONG)p1);
-  FUN_5ab68(0x74f34,(LONG)LAB_38ce6);
+  FUN_5ab68((LONG)&DAT_74f34,(LONG)LAB_38ce6);
   uVar6 = 0;
   cVar7 = '\0';
   bVar4 = 0;
   do {
     while( true ) {
       if ((UBYTE)sVar2 <= bVar4) {
-        uVar3 = FUN_3d10a(0x74f34);
+        uVar3 = FUN_3d10a((LONG)&DAT_74f34);
         if ((*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == ' ') ||
            (*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == '@')) {
           FUN_3d2ae(&DAT_74f34,uVar3 & 0xff,1);
@@ -355,7 +337,7 @@ void FUN_38b80(UBYTE *p1)
       lVar1 = FUN_3d0d0((LONG)p1,bVar4 + 1,(UWORD)bVar5 - (UWORD)bVar4);
       FUN_5ab68((LONG)auStack_55,lVar1);
       lVar1 = FUN_3d578((LONG)LAB_38ce7,7);
-      FUN_5ab68(0x74f34,lVar1);
+      FUN_5ab68((LONG)&DAT_74f34,lVar1);
       uVar6 = (ULONG)(UBYTE)((BYTE)uVar6 + 1);
       bVar4 = bVar5;
     }

@@ -45,6 +45,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_24ec4   [$24ec4]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_24ec4:
 	tst.b	13(sp)
@@ -90,6 +91,7 @@ _LAB_24f02:
 ;----------------------------------------------------------------------
 ; _FUN_24fa8   [$24fa8]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_24fa8:
 	link.w	a5,#$fffc
@@ -108,7 +110,7 @@ _LAB_24fc2:
 	movea.l	_DAT_75cf8(a4),a0
 	jsr	(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_7025e(a4)
+	jsr	_ALV_7025e(a4)                     ; far call -> _FUN_2a854
 	movea.l	_DAT_757f2(a4),a0
 	cmp.b	95(a0),d0
 	lea	12(sp),sp
@@ -122,43 +124,43 @@ _LAB_24fec:
 	move.w	#$a,-(sp)
 	pea	_LAB_25136(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
 	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)
+	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7073e(a4)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70738(a4)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)
+	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
 	pea	-4(a5)
 	move.w	#$3b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	36(sp),sp
 	beq.w	_LAB_250da
 	pea	-4(a5)
 	move.w	#$48,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_250da
@@ -166,58 +168,58 @@ _LAB_24fec:
 	move.w	#$c,-(sp)
 	pea	_LAB_2513f(pc)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70222(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7073e(a4)
+	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70738(a4)
+	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)
+	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
 	move.l	a2,_DAT_77918(a4)
 	lea	24(sp),sp
 _LAB_250da:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70120(a4)
+	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_25132
 	pea	-4(a5)
 	move.w	#$7e,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_25132
 	pea	-4(a5)
 	move.w	#$4f,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_25132
 	pea	_LAB_2514c(pc)
 	move.w	#7,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_700f6(a4)
+	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
 	lea	10(sp),sp
 _LAB_25132:
 	bra.w	_LAB_24fba

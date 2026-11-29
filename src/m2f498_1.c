@@ -7,6 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG CurrentPlayer;
 extern volatile UBYTE DAT_7695a;
+extern UBYTE DAT_76f96;
 extern volatile UBYTE DAT_77a02;
 extern __far BYTE LAB_2f5cd[];
 
@@ -19,14 +20,14 @@ void FUN_2f522(void)
 {
   UBYTE uVar1;
   WORD sVar2;
-  UBYTE auStack_55 [81];
+  UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   uVar1 = DAT_7695a;
   DAT_7695a = 0;
   DAT_77a02 = 0;
   FUN_20208(1);
   FUN_2d546(1,0x11,0x26,0x16);
-  FUN_5ab68((LONG)auStack_55,0x76f96);
+  FUN_5ab68((LONG)auStack_55,(LONG)&DAT_76f96);
   sVar2 = FUN_56a0e(auStack_55,"who will attempt to disarm the trap?");
   if (sVar2 != 0) {
     FUN_5ab68((LONG)auStack_55,(LONG)LAB_2f5cd);

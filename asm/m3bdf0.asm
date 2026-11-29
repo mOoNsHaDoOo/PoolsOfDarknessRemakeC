@@ -12,6 +12,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_3bdf0   [$3bdf0]
 ; called from: $7054e, _FUN_3335c, _FUN_3362c, _FUN_3be9a
+; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_3bdf0:
 	movem.l	d2-d3/a2-a3,-(sp)
@@ -35,27 +36,27 @@ _LAB_3be1a:
 	moveq	#1,d3
 	pea	_LAB_3be76(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c
 _LAB_3be2a:
 	pea	_LAB_3be7c(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	moveq	#0,d3
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c
 _LAB_3be3a:
 	pea	_LAB_3be86(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	moveq	#0,d3
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c
 _LAB_3be4a:
 	pea	_LAB_3be90(pc)
 	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	moveq	#2,d3
 	addq.w	#8,sp
 	bra.w	_LAB_3be6c

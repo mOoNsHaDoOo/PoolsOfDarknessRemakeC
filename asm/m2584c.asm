@@ -21,6 +21,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_2585a   [$2585a]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2585a:
 	movem.l	d2/a2,-(sp)
@@ -35,7 +36,7 @@ _FUN_2585a:
 	move.w	#$a,-(sp)
 	pea	_LAB_2590e(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
 	moveq	#0,d0
 	move.b	401(a2),d0
 	move.w	d0,d2
@@ -63,16 +64,16 @@ _LAB_258b8:
 	move.w	#3,-(sp)
 	move.w	#$2a,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)
+	jsr	_ALV_70132(a4)                     ; far call -> _FUN_22fac
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	move.l	_DAT_72050(a4),-(sp)
 	pea	_LAB_25919(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)
+	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
 	clr.w	-(sp)
 	jsr	_FUN_23fae
 	lea	26(sp),sp

@@ -25,6 +25,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_516e8   [$516e8]
 ; called from: _FUN_512a4, _FUN_51834
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_516e8:
 	movem.l	d2-d4,-(sp)
@@ -69,7 +70,7 @@ _LAB_51722:
 	adda.l	a1,a0
 	addq.l	#1,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)
+	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
 	lea	10(sp),sp
 _LAB_5175e:
 	lea	_DAT_752bc(a4),a0
@@ -137,7 +138,7 @@ _LAB_51788:
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70be8(a4)
+	jsr	_ALV_70be8(a4)                     ; far call -> _FUN_5ab68
 	lea	20(sp),sp
 	addq.w	#1,d2
 _LAB_51816:

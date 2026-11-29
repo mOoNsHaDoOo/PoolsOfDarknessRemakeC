@@ -12,13 +12,14 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_52122 (unreferenced)   [$52122]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_52122:
 	pea	_FUN_520b6
 	clr.w	-(sp)
 	pea	_LAB_5213a(pc)
 	move.w	#$41,-(sp)
-	jsr	_ALV_708e2(a4)
+	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
 	lea	12(sp),sp
 	rts
 _LAB_5213a:

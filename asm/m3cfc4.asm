@@ -32,6 +32,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_3cfc4   [$3cfc4]
 ; called from: $70566, _FUN_2e46a, _FUN_2edae, _FUN_2f792, _FUN_2fa9a, _FUN_3c992
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3cfc4:
 	move.w	#4,-(sp)
@@ -50,7 +51,7 @@ _FUN_3cfc4:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70348(a4)
+	jsr	_ALV_70348(a4)                     ; far call -> _FUN_2c956
 	move.w	#$1d,-(sp)
 	clr.w	-(sp)
 	movea.l	_DAT_757ac(a4),a0
@@ -67,13 +68,14 @@ _FUN_3cfc4:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70906(a4)
+	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
 	lea	16(sp),sp
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_3d030   [$3d030]
 ; called from: _FUN_3c992
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3d030:
 	move.w	#4,-(sp)
@@ -92,7 +94,7 @@ _FUN_3d030:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7034e(a4)
+	jsr	_ALV_7034e(a4)                     ; far call -> _FUN_2ca12
 	addq.w	#8,sp
 	rts
 
@@ -101,6 +103,7 @@ _FUN_3d030:
 ;----------------------------------------------------------------------
 ; _FUN_3d07a   [$3d07a]
 ; called from: $70572, _FUN_18be8, _FUN_49e56
+; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_3d07a:
 	movem.l	d2-d3,-(sp)
@@ -121,6 +124,7 @@ _LAB_3d08e:
 ;----------------------------------------------------------------------
 ; _FUN_3d098   [$3d098]
 ; called from: $70578, _FUN_11d14
+; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d098:
 	movem.l	d2-d4,-(sp)
@@ -140,18 +144,20 @@ _LAB_3d0ae:
 ;----------------------------------------------------------------------
 ; _FUN_3d0b6   [$3d0b6]
 ; called from: $7057e, _FUN_2186a, _FUN_296cc, _FUN_296e6, _FUN_30fe0, _FUN_3c114, _FUN_3d8a4
+; stack parameters: 4(sp) word, 6(sp) long
 ;----------------------------------------------------------------------
 _FUN_3d0b6:
 	move.w	4(sp),-(sp)
 	pea	_FUN_3d0cc(pc)
 	move.l	12(sp),-(sp)
-	jsr	_ALV_70a44(a4)
+	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
 	lea	10(sp),sp
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_3d0cc   [$3d0cc]
 ; called from: _FUN_3d0b6
+; stack parameters: 4(sp) long, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d0cc:
 	move.l	-(a4),0(a2)

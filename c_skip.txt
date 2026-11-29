@@ -305,3 +305,10 @@
 0x4a696   # difftest
 0x2b408   # difftest
 0x3736c   # difftest
+0x3084e   # FS-UAE bisection (local buffer overflow)
+0x5050c   # FS-UAE bisection (locals filled as a struct)
+0x50890   # FS-UAE bisection (locals filled as a struct)
+0x552e2
+0x5535e   # difftest timeout
+0x55568   # difftest timeout
+0x557aa   # difftest timeout

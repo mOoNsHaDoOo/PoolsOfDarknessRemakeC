@@ -93,7 +93,7 @@ BYTE FUN_17cc8(UBYTE *p1)
   UBYTE bVar1;
   BYTE cVar2;
   
-  FUN_4891c(0x769b2,0x11a);
+  FUN_4891c((LONG)&DAT_769b2,0x11a);
   FUN_17c04(&DAT_769b2,p1);
   bVar1 = false;
   DAT_76acc = 0;

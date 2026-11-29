@@ -24,6 +24,7 @@ extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_75f20;
 extern volatile UBYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
+extern UBYTE DAT_75f2c;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
@@ -74,7 +75,7 @@ void FUN_2dbf8(void)
   DAT_75f21 = 0xd;
   DAT_75f22 = 2;
   DAT_779c1 = 1;
-  FUN_4891c(0x75f2c,4);
+  FUN_4891c((LONG)&DAT_75f2c,4);
   DAT_75e24 = 1;
   DAT_772d0 = 0;
   DAT_75b8c = 0;
@@ -142,7 +143,7 @@ WORD FUN_2dd50(WORD p1)
 void FUN_2dd8c(void)
 
 {
-  UBYTE auStack_19 [21];
+  UBYTE auStack_19 [85];   /* Ghidra: 21 */
   
   FUN_5ab68((LONG)auStack_19,(LONG)LAB_2ddb6);
   FUN_4fa6e(0x31,auStack_19,0,FUN_2dd50);

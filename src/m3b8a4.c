@@ -53,7 +53,7 @@ void FUN_3bd34(UBYTE *p1,LONG p2,WORD p3)
 
 {
   BYTE cVar1;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar1 = FUN_3b4f8(p1,p2,auStack_8);
   if (cVar1 == '\0') {

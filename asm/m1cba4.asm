@@ -38,6 +38,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_1cba4 (unreferenced)   [$1cba4]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1cba4:
 	moveq	#$69,d4
@@ -50,6 +51,7 @@ _FUN_1cba4:
 ;----------------------------------------------------------------------
 ; _FUN_1cbb6   [$1cbb6]
 ; called from: _FUN_1ce06
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
 _FUN_1cbb6:
 	link.w	a5,#$fffc
@@ -57,14 +59,14 @@ _FUN_1cbb6:
 	move.w	10(a5),d3
 	move.w	12(a5),d4
 	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)
+	jsr	_ALV_7031e(a4)                     ; far call -> _FUN_2c53c
 	pea	-4(a5)
 	pea	-2(a5)
 	move.w	d4,-(sp)
 	move.w	d3,-(sp)
 	move.w	#$1f44,-(sp)
 	move.w	#$1f44,-(sp)
-	jsr	_ALV_70bbe(a4)
+	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
 	move.w	-2(a5),d0
 	ext.l	d0
 	divs.w	#$c,d0
@@ -92,9 +94,9 @@ _FUN_1cbb6:
 	divs.w	#7,d0
 	swap	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)
+	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)
+	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -107,13 +109,13 @@ _FUN_1cbb6:
 	divs.w	#7,d0
 	swap	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)
+	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
 	move.w	#$1f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	_DAT_76e7e(a4),-(sp)
 	move.w	_DAT_76e80(a4),-(sp)
-	jsr	_ALV_706a8(a4)
+	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
 	moveq	#0,d0
 	move.b	_DAT_76e7c(a4),d0
 	add.w	d2,d0
@@ -123,42 +125,42 @@ _FUN_1cbb6:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	d0,188(a0)
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)
+	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	_DAT_76e7e(a4),-(sp)
 	move.w	_DAT_76e80(a4),-(sp)
-	jsr	_ALV_706a8(a4)
+	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
 	lea	44(sp),sp
 	bra.w	_LAB_1ccfc
 _LAB_1ccbe:
 	move.w	d3,d0
 	sub.w	_DAT_749a8(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)
+	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
 	cmpi.w	#5,d0
 	addq.w	#2,sp
 	bge.w	_LAB_1ccfc
 	move.w	d4,d0
 	sub.w	_DAT_749a6(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)
+	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
 	cmpi.w	#5,d0
 	addq.w	#2,sp
 	bge.w	_LAB_1ccfc
-	jsr	_ALV_70414(a4)
+	jsr	_ALV_70414(a4)                     ; far call -> _FUN_3406a
 	tst.b	d0
 	beq.w	_LAB_1ccfc
 	move.w	#$14,-(sp)
 	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)
+	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
 	addq.w	#4,sp
 _LAB_1ccfc:
 	move.w	d3,_DAT_749a8(a4)
 	move.w	d4,_DAT_749a6(a4)
 	move.w	d2,_DAT_74992(a4)
-	jsr	_ALV_70330(a4)
+	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
 	movem.l	(sp)+,d2-d4
 	unlk	a5
 	rts
@@ -168,6 +170,7 @@ _LAB_1ccfc:
 ;----------------------------------------------------------------------
 ; _FUN_1ce06   [$1ce06]
 ; called from: _FUN_1d9a4
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1ce06:
 	jsr	_FUN_1cd14
@@ -177,8 +180,8 @@ _FUN_1ce06:
 	clr.w	_DAT_749a6(a4)
 	clr.w	_DAT_749a4(a4)
 	clr.w	_DAT_74992(a4)
-	jsr	_ALV_704f8(a4)
-	jsr	_ALV_70b46(a4)
+	jsr	_ALV_704f8(a4)                     ; far call -> _FUN_38a7c
+	jsr	_ALV_70b46(a4)                     ; far call -> _FUN_587b0
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
 	pea	_FUN_1cbaa
@@ -220,13 +223,13 @@ _FUN_1ce06:
 	move.w	#$1f44,-(sp)
 	move.w	#$1f44,-(sp)
 	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)
+	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
 	lea	94(sp),sp
 	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)
+	jsr	_ALV_70b52(a4)                     ; far call -> _FUN_589be
 	clr.l	-(sp)
-	jsr	_ALV_70b58(a4)
-	jsr	_ALV_70b64(a4)
+	jsr	_ALV_70b58(a4)                     ; far call -> _FUN_58a1a
+	jsr	_ALV_70b64(a4)                     ; far call -> _FUN_58cd6
 	clr.b	_DAT_749b2(a4)
 	addq.w	#6,sp
 	rts

@@ -82,4 +82,5 @@ Dettagli in `docs/BUILD.md`, `docs/CROSSCHECK.md`, `docs/DIFFTEST.md`,
 (Xvfb), Kickstart 1.3, A500 con 512K chip + 512K slow + 1MB fast, avvio da una
 cartella HD con l'installazione su disco del gioco e il nostro eseguibile.
 Il codice SAS/C non ottimizzato usa più stack del Lattice originale: la
-startup-sequence di test esegue `stack 40000`.
+startup-sequence di test esegue `stack 200000` (comando `Stack` preso dal
+Workbench 1.3, il disco del gioco non lo contiene).

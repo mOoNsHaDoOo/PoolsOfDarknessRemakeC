@@ -34,7 +34,7 @@ void FUN_2fb6a(void)
 {
   UBYTE bVar1;
   BYTE cVar2;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   FUN_553be(&DAT_772c0,6,0);
   FUN_20208(1);

@@ -8,8 +8,6 @@
 extern UBYTE * volatile DAT_73f24;
 extern UBYTE * volatile DAT_73f2c;
 extern volatile BYTE DAT_73f44;
-extern volatile BYTE DAT_73f45;
-extern volatile BYTE DAT_75720;
 extern UBYTE * volatile DAT_75722;
 
 /*
@@ -24,39 +22,5 @@ void FUN_5750c(void)
     FUN_5afbc(DAT_73f2c);
   }
   FUN_5af16(DAT_75722,0x3000);
-  return;
-}
-
-/*
- * FUN_57542   [$57542, original module m574f8_1]
- */
-void FUN_57542(WORD p1,WORD p2,WORD p3)
-
-{
-  BYTE cVar2;
-  UBYTE *puVar1;
-  WORD local_8;
-  UBYTE auStack_6 [2];
-  
-  cVar2 = FUN_572a6();
-  if (cVar2 != '\0') {
-    if (DAT_73f45 == '\0') {
-      puVar1 = (UBYTE *)FUN_51420(p1);
-    }
-    else {
-      puVar1 = (UBYTE *)FUN_51420((WORD)DAT_75720);
-      puVar1 = (UBYTE *)FUN_51b80(puVar1,p1);
-    }
-    FUN_553a0(puVar1,auStack_6,2);
-    local_8 = p2;
-    FUN_553a0((UBYTE *)&local_8,puVar1,2);
-    do {
-      if (p3 < 1) break;
-      FUN_57678(puVar1);
-      cVar2 = FUN_4e29c();
-      p3 = p3 + -1;
-    } while (cVar2 == '\0');
-    FUN_553a0(auStack_6,puVar1,2);
-  }
   return;
 }

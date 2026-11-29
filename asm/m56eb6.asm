@@ -37,6 +37,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_56f10   [$56f10]
 ; called from: _FUN_5703e
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_56f10:
 	movem.l	d2,-(sp)
@@ -50,7 +51,7 @@ _LAB_56f16:
 	bne.w	_LAB_56f44
 	pea	($10003).l
 	pea	($44).w
-	jsr	_ALV_70c0c(a4)
+	jsr	_ALV_70c0c(a4)                     ; far call -> _FUN_5aea8
 	move.w	d2,d1
 	ext.l	d1
 	asl.l	#3,d1

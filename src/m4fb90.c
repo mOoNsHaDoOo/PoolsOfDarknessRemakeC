@@ -37,7 +37,7 @@ LONG FUN_4fcec(UBYTE *p1)
   BYTE *p1_00;
   UWORD uVar1;
   WORD sVar2;
-  UBYTE auStack_53 [79];
+  UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   do {
     while( true ) {

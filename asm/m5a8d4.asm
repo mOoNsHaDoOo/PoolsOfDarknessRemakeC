@@ -134,6 +134,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_5a8d4   [$5a8d4]
 ; called from: _FUN_5a80a
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d4:
 	move.l	d0,d5
@@ -141,6 +142,7 @@ _FUN_5a8d4:
 ;----------------------------------------------------------------------
 ; _FUN_5a8d6   [$5a8d6]
 ; called from: $70bd2, _FUN_103be, _FUN_1e7b2, _FUN_20ee0, _FUN_28a28, _FUN_28fd4, _FUN_2ad2e, _FUN_3084e ...
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d6:
 	movem.l	4(sp),a0-a1
@@ -157,6 +159,7 @@ _LAB_5a8e4:
 ;----------------------------------------------------------------------
 ; _FUN_5a8ea   [$5a8ea]
 ; called from: _FUN_5a642
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8ea:
 	movem.l	4(sp),a0-a1
@@ -182,6 +185,7 @@ _LAB_5a90c:
 ;----------------------------------------------------------------------
 ; _FUN_5a91a   [$5a91a]
 ; called from: $70bd8, _FUN_215bc, _FUN_3dd32, _FUN_4d068, _FUN_4e442, _FUN_58e2e, _FUN_592cc
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a91a:
 	movem.l	d2-d3,-(sp)
@@ -204,6 +208,7 @@ _FUN_5a91a:
 ;----------------------------------------------------------------------
 ; _FUN_5a93e   [$5a93e]
 ; called from: _FUN_57486
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a93e:
 	move.l	a6,-(sp)
@@ -216,13 +221,14 @@ _FUN_5a93e:
 ;----------------------------------------------------------------------
 ; _FUN_5a950   [$5a950]
 ; called from: $543c6, $54be0, $54ec8, $59a80, $5a122, $5a21e, _FUN_5439a, _FUN_54bae ...
+; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_5a950:
 	movem.l	d2/a2-a3/a6,-(sp)
 	movea.l	20(sp),a3
 	moveq	#-1,d0
 	movea.l	_SysBase(a4),a6
-	jsr	-330(a6)
+	jsr	-330(a6)                           ; exec.library AllocSignal(signalNum:D0)
 	ext.w	d0
 	ext.l	d0
 	move.l	d0,d2
@@ -236,13 +242,13 @@ _LAB_5a978:
 	move.l	#$10001,d1
 	moveq	#$22,d0
 	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	movea.l	d0,a2
 	tst.l	d0
 	bne.w	_LAB_5a99c
 	move.l	d2,d0
 	movea.l	_SysBase(a4),a6
-	jsr	-336(a6)
+	jsr	-336(a6)                           ; exec.library FreeSignal(signalNum:D0)
 	moveq	#0,d0
 	bra.w	_LAB_5a972
 _LAB_5a99c:
@@ -253,13 +259,13 @@ _LAB_5a99c:
 	move.b	d2,15(a2)
 	suba.l	a1,a1
 	movea.l	_SysBase(a4),a6
-	jsr	-294(a6)
+	jsr	-294(a6)                           ; exec.library FindTask(name:A1)
 	move.l	d0,16(a2)
 	move.l	a3,d0
 	beq.w	_LAB_5a9d2
 	movea.l	a2,a1
 	movea.l	_SysBase(a4),a6
-	jsr	-354(a6)
+	jsr	-354(a6)                           ; exec.library AddPort(port:A1)
 	bra.w	_LAB_5a9de
 _LAB_5a9d2:
 	lea	20(a2),a0
@@ -273,6 +279,7 @@ _LAB_5a9de:
 ;----------------------------------------------------------------------
 ; _FUN_5a9e2   [$5a9e2]
 ; called from: $5447a, $54c9a, $54e8c, $54ef2, $54f22, $59b96, $5a2f2, $5a314 ...
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a9e2:
 	movem.l	a2/a6,-(sp)
@@ -281,24 +288,25 @@ _FUN_5a9e2:
 	beq.w	_LAB_5a9fa
 	movea.l	a2,a1
 	movea.l	_SysBase(a4),a6
-	jsr	-360(a6)
+	jsr	-360(a6)                           ; exec.library RemPort(port:A1)
 _LAB_5a9fa:
 	move.b	#$ff,8(a2)
 	move.l	#$ffffffff,20(a2)
 	moveq	#0,d0
 	move.b	15(a2),d0
 	movea.l	_SysBase(a4),a6
-	jsr	-336(a6)
+	jsr	-336(a6)                           ; exec.library FreeSignal(signalNum:D0)
 	moveq	#$22,d0
 	movea.l	a2,a1
 	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	movem.l	(sp)+,a2/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aa28   [$5aa28]
 ; called from: $54ee2, $59a8a, $5a12c, $5a228, _FUN_54ea6, _FUN_59a72, _FUN_5a114
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5aa28:
 	pea	($30).w
@@ -310,6 +318,7 @@ _FUN_5aa28:
 ;----------------------------------------------------------------------
 ; _FUN_5aa38   [$5aa38]
 ; called from: $54e96, $54f2c, $59ba0, $5a2fc, $5a31e, _FUN_54e34, _FUN_54ea6, _FUN_59b62 ...
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5aa38:
 	move.l	4(sp),-(sp)
@@ -320,6 +329,7 @@ _FUN_5aa38:
 ;----------------------------------------------------------------------
 ; _FUN_5aa44   [$5aa44]
 ; called from: _FUN_5aa28
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5aa44:
 	movem.l	d2/a2-a3/a6,-(sp)
@@ -335,7 +345,7 @@ _LAB_5aa5c:
 	move.l	#$10001,d1
 	move.l	d2,d0
 	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	movea.l	d0,a2
 	tst.l	d0
 	bne.w	_LAB_5aa76
@@ -351,6 +361,7 @@ _LAB_5aa76:
 ;----------------------------------------------------------------------
 ; _FUN_5aa88   [$5aa88]
 ; called from: _FUN_5aa38
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5aa88:
 	movem.l	a2/a6,-(sp)
@@ -368,12 +379,13 @@ _LAB_5aa9a:
 	move.w	18(a2),d0
 	movea.l	a2,a1
 	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	bra.w	_LAB_5aa94
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
 ; called from: $70bde, _FUN_215bc, _FUN_25e8c, _FUN_2d524, _FUN_2fc4a, _FUN_3b94e, _FUN_3d3fc, _FUN_3d7d0 ...
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:
 	move.l	d1,-(sp)
@@ -403,6 +415,7 @@ _LAB_5aae2:
 ;----------------------------------------------------------------------
 ; _FUN_5aaea   [$5aaea]
 ; called from: $70be4, _FUN_3b94e, _FUN_3d7d0, _FUN_561e2
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aaea:
 	move.l	d1,-(sp)
@@ -423,6 +436,7 @@ _LAB_5aafe:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab04 (unreferenced)   [$5ab04]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ab04:
 	move.l	d1,-(sp)
@@ -435,6 +449,7 @@ _FUN_5ab04:
 ;----------------------------------------------------------------------
 ; _FUN_5ab10   [$5ab10]
 ; called from: $54456, $544c8, $54c6e, _FUN_54424, _FUN_54492, _FUN_54bae
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ab10:
 	move.l	d1,-(sp)
@@ -446,6 +461,7 @@ _FUN_5ab10:
 ;----------------------------------------------------------------------
 ; _FUN_5ab1a   [$5ab1a]
 ; called from: _FUN_5aac2, _FUN_5aaea, _FUN_5ab04, _FUN_5ab10
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ab1a:
 	swap	d1
@@ -492,6 +508,7 @@ _LAB_5ab5e:
 ;----------------------------------------------------------------------
 ; _FUN_5ab68   [$5ab68]
 ; called from: $70bea, _FUN_103be, _FUN_105ac, _FUN_10eb0, _FUN_10ef6, _FUN_12566, _FUN_13546, _FUN_14722 ...
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ab68:
 	movem.l	4(sp),a0-a1
@@ -504,6 +521,7 @@ _LAB_5ab70:
 ;----------------------------------------------------------------------
 ; _FUN_5ab76   [$5ab76]
 ; called from: $70bf0, _FUN_1d248, _FUN_26eea, _FUN_2c16e, _FUN_2cb00, _FUN_3335c, _FUN_385d0, _FUN_386a4 ...
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5ab76:
 	movea.l	4(sp),a0
@@ -519,6 +537,7 @@ _LAB_5ab7c:
 ;----------------------------------------------------------------------
 ; _FUN_5ab88   [$5ab88]
 ; called from: $70bf6, _FUN_273d8, _FUN_4892e, _FUN_4e5b8, _FUN_4f206, _FUN_4fa6e, _FUN_5871c, _FUN_5a4d6 ...
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5ab88:
 	tst.l	_DAT_77fb6(a4)
@@ -543,6 +562,7 @@ _LAB_5abae:
 ;----------------------------------------------------------------------
 ; _FUN_5abba   [$5abba]
 ; called from: _FUN_5ab88
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5abba:
 	movem.l	d2-d3/a6,-(sp)
@@ -568,7 +588,7 @@ _LAB_5abd8:
 	lsl.l	#1,d0
 	movea.l	_DAT_77f98(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 _LAB_5abf8:
 	tst.l	_DAT_77fbe(a4)
 	beq.w	_LAB_5ac04
@@ -579,7 +599,7 @@ _LAB_5ac04:
 	beq.w	_LAB_5ac16
 	move.l	_DAT_73fb4(a4),d1
 	movea.l	_DOSBase(a4),a6
-	jsr	-90(a6)
+	jsr	-90(a6)                            ; dos.library UnLock(lock:D1)
 _LAB_5ac16:
 	tst.l	_DAT_77fc2(a4)
 	beq.w	_LAB_5ac24
@@ -590,32 +610,32 @@ _LAB_5ac24:
 	beq.w	_LAB_5ac36
 	movea.l	_DAT_77fca(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac36:
 	tst.l	_DAT_77fce(a4)
 	beq.w	_LAB_5ac48
 	movea.l	_DAT_77fce(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac48:
 	tst.l	_DAT_77fd2(a4)
 	beq.w	_LAB_5ac5a
 	movea.l	_DAT_77fd2(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac5a:
 	tst.l	_DAT_77fd6(a4)
 	beq.w	_LAB_5ac6c
 	movea.l	_DAT_77fd6(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 _LAB_5ac6c:
 	movem.l	a5-a6,-(sp)
 	movea.l	($4).w,a6
 	btst	#4,297(a6)
 	beq.w	_LAB_5ac8c
 	lea	_LAB_5ac86(pc),a5
-	jsr	-30(a6)
+	jsr	-30(a6)                            ; exec.library Supervisor()
 	bra.w	_LAB_5ac8c
 _LAB_5ac86:
 	dc.b	$42,$a7,$f3,$5f,$4e,$73
@@ -629,32 +649,33 @@ _LAB_5ac8c:
 	move.l	a0,d0
 	movea.l	_DAT_77fae(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	move.w	_DAT_77faa(a4),d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
 	movea.l	_DAT_77fa6(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 _LAB_5acc2:
 	bra.w	_LAB_5acd8
 _LAB_5acc4:
 	movea.l	_SysBase(a4),a6
-	jsr	-132(a6)
+	jsr	-132(a6)                           ; exec.library Forbid()
 	movea.l	_DAT_77fa2(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-378(a6)
+	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 _LAB_5acd8:
 	movea.l	_DOSBase(a4),a1
 	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 	move.l	d3,d0
 	movea.l	_DAT_77f90(a4),sp
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5acec (unreferenced)   [$5acec]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5acec:
 	movem.l	(sp)+,d2-d3/a6
@@ -663,6 +684,7 @@ _FUN_5acec:
 ;----------------------------------------------------------------------
 ; _FUN_5acf2   [$5acf2]
 ; called from: _FUN_5abba
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5acf2:
 	jmp	_LAB_5acf6(pc)
@@ -694,7 +716,7 @@ _LAB_5ad2c:
 	bne.w	_LAB_5ad3e
 	move.l	(a2),d1
 	movea.l	_DOSBase(a4),a6
-	jsr	-36(a6)
+	jsr	-36(a6)                            ; dos.library Close(file:D1)
 _LAB_5ad3e:
 	clr.l	(a2)
 	moveq	#0,d0
@@ -703,6 +725,7 @@ _LAB_5ad3e:
 ;----------------------------------------------------------------------
 ; _FUN_5ad44   [$5ad44]
 ; called from: _FUN_5a950
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5ad44:
 	movea.l	4(sp),a0
@@ -715,294 +738,319 @@ _FUN_5ad44:
 ;----------------------------------------------------------------------
 ; _FUN_5ad56   [$5ad56]
 ; called from: _FUN_560ea, _FUN_56aee
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ad56:
 	move.l	a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
-	jsr	-36(a6)
+	jsr	-36(a6)                            ; dos.library Close(file:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ad68   [$5ad68]
 ; called from: _FUN_56924
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ad68:
 	move.l	a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
-	jsr	-120(a6)
+	jsr	-120(a6)                           ; dos.library CreateDir(name:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ad7a   [$5ad7a]
 ; called from: _FUN_55ad4
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ad7a:
 	move.l	a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
-	jsr	-72(a6)
+	jsr	-72(a6)                            ; dos.library DeleteFile(name:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ad8c   [$5ad8c]
 ; called from: _FUN_56c70
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ad8c:
 	movem.l	d2/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
-	jsr	-108(a6)
+	jsr	-108(a6)                           ; dos.library ExNext(lock:D1, fileInfoBlock:D2)
 	movem.l	(sp)+,d2/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ada4   [$5ada4]
 ; called from: _FUN_56bd4, _FUN_56d46
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ada4:
 	movem.l	d2/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
-	jsr	-102(a6)
+	jsr	-102(a6)                           ; dos.library Examine(lock:D1, fileInfoBlock:D2)
 	movem.l	(sp)+,d2/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5adbc   [$5adbc]
 ; called from: $70bfc, _FUN_27180
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5adbc:
 	movem.l	d2/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
-	jsr	-114(a6)
+	jsr	-114(a6)                           ; dos.library Info(lock:D1, parameterBlock:D2)
 	movem.l	(sp)+,d2/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5add4   [$5add4]
 ; called from: $70c02, _FUN_27180, _FUN_56bd4
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5add4:
 	movem.l	d2/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
-	jsr	-84(a6)
+	jsr	-84(a6)                            ; dos.library Lock(name:D1, type:D2)
 	movem.l	(sp)+,d2/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5adec   [$5adec]
 ; called from: _FUN_55a9a, _FUN_55d94, _FUN_56ace
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5adec:
 	movem.l	d2/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	12(sp),d1-d2
-	jsr	-30(a6)
+	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
 	movem.l	(sp)+,d2/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae04   [$5ae04]
 ; called from: _FUN_55c38, _FUN_55d7c
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ae04:
 	move.l	a6,-(sp)
 	movea.l	_DOSBase(a4),a6
-	jsr	-60(a6)
+	jsr	-60(a6)                            ; dos.library Output()
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae12   [$5ae12]
 ; called from: _FUN_56d46
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ae12:
 	move.l	a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; dos.library ParentDir(lock:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae24   [$5ae24]
 ; called from: _FUN_560a4, _FUN_560c8
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ae24:
 	movem.l	d2-d3/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	16(sp),d1-d3
-	jsr	-42(a6)
+	jsr	-42(a6)                            ; dos.library Read(file:D1, buffer:D2, length:D3)
 	movem.l	(sp)+,d2-d3/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae3c   [$5ae3c]
 ; called from: _FUN_55e06, _FUN_55e2e, _FUN_55e9c
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ae3c:
 	movem.l	d2-d3/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	16(sp),d1-d3
-	jsr	-66(a6)
+	jsr	-66(a6)                            ; dos.library Seek(file:D1, position:D2, offset:D3)
 	movem.l	(sp)+,d2-d3/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae54   [$5ae54]
 ; called from: $70c08, _FUN_27180, _FUN_56924, _FUN_56bd4, _FUN_56c70, _FUN_56d46
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ae54:
 	move.l	a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	move.l	8(sp),d1
-	jsr	-90(a6)
+	jsr	-90(a6)                            ; dos.library UnLock(lock:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae66   [$5ae66]
 ; called from: _FUN_55c38, _FUN_55d7c, _FUN_55de2, _FUN_56afe
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ae66:
 	movem.l	d2-d3/a6,-(sp)
 	movea.l	_DOSBase(a4),a6
 	movem.l	16(sp),d1-d3
-	jsr	-48(a6)
+	jsr	-48(a6)                            ; dos.library Write(file:D1, buffer:D2, length:D3)
 	movem.l	(sp)+,d2-d3/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae7e   [$5ae7e]
 ; called from: $54e44, _FUN_54e34
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5ae7e:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-480(a6)
+	jsr	-480(a6)                           ; exec.library AbortIO(ioRequest:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5ae90   [$5ae90]
 ; called from: $54d56, _FUN_54cd2
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5ae90:
 	movem.l	a2-a3/a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movem.l	16(sp),a1-a3
-	jsr	-282(a6)
+	jsr	-282(a6)                           ; exec.library AddTask(task:A1, initPC:A2, finalPC:A3)
 	movem.l	(sp)+,a2-a3/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aea8   [$5aea8]
 ; called from: $543a6, $54bc0, $54cde, $54cf2, $59ae4, $59af8, $5a1a4, $70c0e ...
+; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5aea8:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movem.l	8(sp),d0-d1
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aebc   [$5aebc]
 ; called from: $70c14, _FUN_50c58, _FUN_55b60
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5aebc:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	move.l	8(sp),d1
-	jsr	-216(a6)
+	jsr	-216(a6)                           ; exec.library AvailMem(requirements:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aece   [$5aece]
 ; called from: $5446c, $54c8c, $54e7e, $59b88, $5a2e4, $5a306, _FUN_54462, _FUN_54bae ...
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5aece:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-450(a6)
+	jsr	-450(a6)                           ; exec.library CloseDevice(ioRequest:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aee0   [$5aee0]
 ; called from: $70c1a, _FUN_52f4e
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5aee0:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-414(a6)
+	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aef2   [$5aef2]
 ; called from: $543f4, $5442a, $54498, $54c2c, $54c40, $54e74, $54f64, $54fa8 ...
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5aef2:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-456(a6)
+	jsr	-456(a6)                           ; exec.library DoIO(ioRequest:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af04   [$5af04]
 ; called from: _FUN_56d46
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5af04:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-294(a6)
+	jsr	-294(a6)                           ; exec.library FindTask(name:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af16   [$5af16]
 ; called from: $54488, $54ca8, $54d8c, $54d9a, $59bae, $59bbc, $5a32c, $70c20 ...
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5af16:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
-	jsr	-210(a6)
+	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af2c   [$5af2c]
 ; called from: $54dde, $59f14, $59f40, _FUN_54dd4, _FUN_59efc
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5af2c:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-372(a6)
+	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af3e   [$5af3e]
 ; called from: $543e0, $54bfa, $54f0c, $59aa0, $5a158, $5a254, _FUN_5439a, _FUN_54bae ...
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long
 ;----------------------------------------------------------------------
 _FUN_5af3e:
 	move.l	a6,-(sp)
@@ -1010,296 +1058,320 @@ _FUN_5af3e:
 	movea.l	8(sp),a0
 	movem.l	12(sp),d0/a1
 	move.l	20(sp),d1
-	jsr	-444(a6)
+	jsr	-444(a6)                           ; exec.library OpenDevice(devName:A0, unit:D0, ioRequest:A1, flags:D1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af5a   [$5af5a]
 ; called from: $70c26, _FUN_52d44
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5af5a:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
-	jsr	-552(a6)
+	jsr	-552(a6)                           ; exec.library OpenLibrary(libName:A1, version:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af70   [$5af70]
 ; called from: $54d7e, _FUN_54d6c
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5af70:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-288(a6)
+	jsr	-288(a6)                           ; exec.library RemTask(task:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af82   [$5af82]
 ; called from: $54dcc, $59ef0, _FUN_54da4, _FUN_59ebe
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5af82:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-462(a6)
+	jsr	-462(a6)                           ; exec.library SendIO(ioRequest:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5af94   [$5af94]
 ; called from: $54cba, _FUN_54bae
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5af94:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
-	jsr	-300(a6)
+	jsr	-300(a6)                           ; exec.library SetTaskPri(task:A1, priority:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5afaa   [$5afaa]
 ; called from: $59f78, _FUN_59f68
+; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_5afaa:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	move.l	8(sp),d0
-	jsr	-318(a6)
+	jsr	-318(a6)                           ; exec.library Wait(signalSet:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5afbc   [$5afbc]
 ; called from: _FUN_5750c, _FUN_57678
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5afbc:
 	move.l	a6,-(sp)
 	movea.l	_SysBase(a4),a6
 	movea.l	8(sp),a1
-	jsr	-474(a6)
+	jsr	-474(a6)                           ; exec.library WaitIO(ioRequest:A1)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5afce   [$5afce]
 ; called from: $54540, $54886, $5494a, _FUN_544e8, _FUN_547e6, _FUN_54890
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5afce:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
-	jsr	-462(a6)
+	jsr	-462(a6)                           ; graphics.library DisownBlitter()
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5afdc   [$5afdc]
 ; called from: $70c2c, _FUN_52d44, _FUN_53d88, _FUN_53e98
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_5afdc:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
 	movem.l	8(sp),a0-a1
 	move.l	16(sp),d0
-	jsr	-192(a6)
+	jsr	-192(a6)                           ; graphics.library LoadRGB4(viewPort:A0, colors:A1, count:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5aff4   [$5aff4]
 ; called from: $544ee, _FUN_544e8
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aff4:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
-	jsr	-456(a6)
+	jsr	-456(a6)                           ; graphics.library OwnBlitter()
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b002   [$5b002]
 ; called from: $70c32, _FUN_53650, _FUN_537ce
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b002:
 	movem.l	d2-d3/a6,-(sp)
 	movea.l	_GfxBase(a4),a6
 	movea.l	16(sp),a1
 	movem.l	20(sp),d0-d3
-	jsr	-306(a6)
+	jsr	-306(a6)                           ; graphics.library RectFill(rastPort:A1, xl:D0, yl:D1, xu:D2, yu:D3)
 	movem.l	(sp)+,d2-d3/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b01e   [$5b01e]
 ; called from: $70c38, _FUN_539f4
+; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long, 24(sp) long, 28(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b01e:
 	movem.l	d2-d5/a6,-(sp)
 	movea.l	_GfxBase(a4),a6
 	movea.l	24(sp),a1
 	movem.l	28(sp),d0-d5
-	jsr	-396(a6)
+	jsr	-396(a6)                           ; graphics.library ScrollRaster(rastPort:A1, dX:D0, dY:D1, minx:D2, miny:D3, maxx:D4, maxy:D5)
 	movem.l	(sp)+,d2-d5/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b03a   [$5b03a]
 ; called from: $70c3e, _FUN_53650, _FUN_53760
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b03a:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
-	jsr	-342(a6)
+	jsr	-342(a6)                           ; graphics.library SetAPen(rastPort:A1, pen:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b050   [$5b050]
 ; called from: $70c44, _FUN_539f4
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b050:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
-	jsr	-348(a6)
+	jsr	-348(a6)                           ; graphics.library SetBPen(rastPort:A1, pen:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b066   [$5b066]
 ; called from: $70c4a, _FUN_53650, _FUN_53760
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b066:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
 	movea.l	8(sp),a1
 	move.l	12(sp),d0
-	jsr	-354(a6)
+	jsr	-354(a6)                           ; graphics.library SetDrMd(rastPort:A1, drawMode:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b07c   [$5b07c]
 ; called from: $54500, $5485c, $5492a, _FUN_544e8, _FUN_547e6, _FUN_54890
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b07c:
 	move.l	a6,-(sp)
 	movea.l	_GfxBase(a4),a6
-	jsr	-228(a6)
+	jsr	-228(a6)                           ; graphics.library WaitBlit()
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b08a   [$5b08a]
 ; called from: $70c50, _FUN_52d44
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5b08a:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-54(a6)
+	jsr	-54(a6)                            ; intuition.library ClearMenuStrip(Window:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b09c   [$5b09c]
 ; called from: $70c56, _FUN_52f4e
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5b09c:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-66(a6)
+	jsr	-66(a6)                            ; intuition.library CloseScreen(Screen:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b0ae   [$5b0ae]
 ; called from: $70c5c, _FUN_52f4e
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5b0ae:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-72(a6)
+	jsr	-72(a6)                            ; intuition.library CloseWindow(Window:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b0c0   [$5b0c0]
 ; called from: $70c62, _FUN_52d44
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5b0c0:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-198(a6)
+	jsr	-198(a6)                           ; intuition.library OpenScreen(OSargs:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b0d2   [$5b0d2]
 ; called from: $70c68, _FUN_52d44
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5b0d2:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-204(a6)
+	jsr	-204(a6)                           ; intuition.library OpenWindow(OWargs:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b0e4   [$5b0e4]
 ; called from: $70c6e, _FUN_52d44, _FUN_52f9c, _FUN_52fe0
+; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5b0e4:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
-	jsr	-252(a6)
+	jsr	-252(a6)                           ; intuition.library ScreenToFront(Screen:A0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b0f6   [$5b0f6]
 ; called from: $59be6, $59c00, $59c38, $59c5a, $59e92, $59eb4, _FUN_59bca, _FUN_59c0e ...
+; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) long, 24(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b0f6:
 	movem.l	d2-d3/a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movem.l	16(sp),a0-a1
 	movem.l	24(sp),d0-d3
-	jsr	-270(a6)
+	jsr	-270(a6)                           ; intuition.library SetPointer(Window:A0, Pointer:A1, Height:D0, Width:D1, Xoffset:D2, Yoffset:D3)
 	movem.l	(sp)+,d2-d3/a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b114   [$5b114]
 ; called from: $70c74, _FUN_52d44
+; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5b114:
 	move.l	a6,-(sp)
 	movea.l	_IntuitionBase(a4),a6
 	movea.l	8(sp),a0
 	move.l	12(sp),d0
-	jsr	-282(a6)
+	jsr	-282(a6)                           ; intuition.library ShowTitle(Screen:A0, ShowIt:D0)
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5b12a   [$5b12a]
 ; called from: _FUN_5b386
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b12a:
 	lea	_DAT_747a2,a1
@@ -1336,6 +1408,7 @@ _LAB_5b16e:
 ;----------------------------------------------------------------------
 ; _FUN_5b170   [$5b170]
 ; called from: _FUN_5be94, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b170:
 	movem.l	d2-d5/a2,-(sp)
@@ -1424,6 +1497,7 @@ _LAB_5b252:
 ;----------------------------------------------------------------------
 ; _FUN_5b258   [$5b258]
 ; called from: _FUN_5b170
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b258:
 	lea	_LAB_5b16e(pc),a2
@@ -1455,6 +1529,7 @@ _LAB_5b292:
 ;----------------------------------------------------------------------
 ; _FUN_5b294   [$5b294]
 ; called from: _FUN_5b386, _FUN_5be94
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b294:
 	movem.l	d2-d3/a2-a3,-(sp)
@@ -1527,6 +1602,7 @@ _LAB_5b34c:
 ;----------------------------------------------------------------------
 ; _FUN_5b354   [$5b354]
 ; called from: _FUN_5b386
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b354:
 	movem.l	d2-d3,-(sp)
@@ -1555,6 +1631,7 @@ _LAB_5b382:
 ;----------------------------------------------------------------------
 ; _FUN_5b386   [$5b386]
 ; called from: _FUN_5b57e
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b386:
 	move.l	(a2),d0
@@ -1719,6 +1796,7 @@ _LAB_5b57c:
 ;----------------------------------------------------------------------
 ; _FUN_5b57e   [$5b57e]
 ; called from: _FUN_5c2ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b57e:
 	movem.l	d2-d4/a2-a3/a5-a6,-(sp)
@@ -1742,6 +1820,7 @@ _LAB_5b5a0:
 ;----------------------------------------------------------------------
 ; _FUN_5b5bc   [$5b5bc]
 ; called from: _FUN_5b608, _FUN_5be28, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b5bc:
 	movem.l	d2/a6,-(sp)
@@ -1768,6 +1847,7 @@ _LAB_5b602:
 ;----------------------------------------------------------------------
 ; _FUN_5b608   [$5b608]
 ; called from: _FUN_5b386, _FUN_5be94, _FUN_5c208, _FUN_5c84e, _FUN_5ca96
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b608:
 	movea.l	(a0),a1
@@ -1789,6 +1869,7 @@ _LAB_5b620:
 ;----------------------------------------------------------------------
 ; _FUN_5b63a   [$5b63a]
 ; called from: _FUN_5b680, _FUN_5bb32, _FUN_5bcb0, _FUN_5c208
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b63a:
 	move.w	#$1f4,6(a0)
@@ -1811,6 +1892,7 @@ _LAB_5b66c:
 ;----------------------------------------------------------------------
 ; _FUN_5b680   [$5b680]
 ; called from: _FUN_5c2ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b680:
 	move.b	(a1),d0
@@ -1957,6 +2039,7 @@ _LAB_5b81c:
 ;----------------------------------------------------------------------
 ; _FUN_5b81e   [$5b81e]
 ; called from: _FUN_5c2ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b81e:
 	moveq	#0,d0
@@ -1977,6 +2060,7 @@ _FUN_5b81e:
 ;----------------------------------------------------------------------
 ; _FUN_5b84a   [$5b84a]
 ; called from: _FUN_5c2ea
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b84a:
 	move.l	d4,-(sp)
@@ -2001,6 +2085,7 @@ _LAB_5b868:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b86c (unreferenced)   [$5b86c]
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b86c:
 	bsr.w	_FUN_5b876
@@ -2010,6 +2095,7 @@ _FUN_5b86c:
 ;----------------------------------------------------------------------
 ; _FUN_5b872   [$5b872]
 ; called from: _FUN_5b354, _FUN_5bb32, _FUN_5c26a
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b872:
 	bsr.w	_FUN_5b876
@@ -2018,6 +2104,7 @@ _FUN_5b872:
 ;----------------------------------------------------------------------
 ; _FUN_5b876   [$5b876]
 ; called from: _FUN_5b84a, _FUN_5b86c, _FUN_5b872
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b876:
 	movem.l	d2-d3,-(sp)
@@ -2063,6 +2150,7 @@ _LAB_5b8bc:
 ;----------------------------------------------------------------------
 ; _FUN_5b8c6   [$5b8c6]
 ; called from: _FUN_5b294, _FUN_5c2ea, _FUN_5cf56, _FUN_5cfd8
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b8c6:
 	movem.l	d2-d3,-(sp)
@@ -2085,6 +2173,7 @@ _FUN_5b8c6:
 ;----------------------------------------------------------------------
 ; _FUN_5b8ea   [$5b8ea]
 ; called from: _FUN_5b294
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b8ea:
 	move.l	d2,-(sp)

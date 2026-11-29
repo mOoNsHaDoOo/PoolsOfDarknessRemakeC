@@ -19,7 +19,7 @@ BYTE FUN_33cd2(UBYTE *p1)
 
 {
   BYTE cVar1;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if ((((p1[0x59] == '\x03') || ((p1[0xa7] != '\0' && (cVar1 = FUN_4cff8(p1), cVar1 != '\0')))) &&
       (DAT_75b12 != '\x05')) &&

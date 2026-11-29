@@ -42,6 +42,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_4aa02   [$4aa02]
 ; called from: _FUN_4ab7c
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4aa02:
 	link.w	a5,#$fffc
@@ -53,11 +54,11 @@ _LAB_4aa0e:
 	clr.l	-(sp)
 	move.w	#$44,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
+	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
 	clr.l	-(sp)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
+	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
 	moveq	#1,d4
 	lea	20(sp),sp
 	bra.w	_LAB_4aa52
@@ -70,7 +71,7 @@ _LAB_4aa34:
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
+	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
 	lea	10(sp),sp
 	addq.b	#1,d4
 _LAB_4aa52:
@@ -79,7 +80,7 @@ _LAB_4aa52:
 	pea	-4(a5)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_4aab6
@@ -91,15 +92,15 @@ _LAB_4aa7a:
 	clr.l	-(sp)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
+	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
 	clr.l	-(sp)
 	move.w	#$16,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
+	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
 	clr.l	-(sp)
 	move.w	#$f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)
+	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
 	clr.b	_DAT_75b10(a4)
 	move.b	#1,388(a2)
 	clr.b	94(a2)
@@ -156,7 +157,7 @@ _LAB_4ab30:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)
+	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
 	addq.w	#6,sp
 	addq.b	#1,d5
 _LAB_4ab40:
@@ -183,29 +184,30 @@ _LAB_4ab74:
 ;----------------------------------------------------------------------
 ; _FUN_4ab7c   [$4ab7c]
 ; called from: $70776, _FUN_2edae
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4ab7c:
 	movem.l	d2-d3,-(sp)
 	move.b	#1,_DAT_75b12(a4)
 	clr.b	_DAT_779bf(a4)
-	jsr	_ALV_70288(a4)
+	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
 	move.b	#1,_DAT_779bf(a4)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)
+	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
 	move.w	#$c,-(sp)
 	pea	_DAT_76c40(a4)
-	jsr	_ALV_706cc(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
 	clr.b	_DAT_77a3c(a4)
 	moveq	#0,d3
 	lea	10(sp),sp
 _LAB_4abb2:
 	move.w	#3,-(sp)
-	jsr	_ALV_70498(a4)
+	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_7358e(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_70516(a4)
+	jsr	_ALV_70516(a4)                     ; far call -> _FUN_39666
 	move.b	d0,d2
 	tst.b	_DAT_757c6(a4)
 	lea	14(sp),sp
@@ -220,7 +222,7 @@ _LAB_4abe2:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)
+	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.b	#$ff,d2
 	addq.w	#2,sp
 	bra.w	_LAB_4ac04
@@ -240,7 +242,7 @@ _LAB_4ac0a:
 	bra.w	_LAB_4ac3e
 _LAB_4ac10:
 	pea	_DAT_757c6(a4)
-	jsr	_ALV_703d8(a4)
+	jsr	_ALV_703d8(a4)                     ; far call -> _FUN_3149e
 	addq.w	#4,sp
 	bra.w	_LAB_4ac3e
 _LAB_4ac1c:
@@ -264,7 +266,7 @@ _LAB_4ac3a:
 _LAB_4ac3c	equ	_LAB_4ac3a+2
 _LAB_4ac3e:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)
+	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
 	addq.w	#4,sp
 	tst.b	d3
 	beq.w	_LAB_4abb2

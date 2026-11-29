@@ -216,7 +216,7 @@ void FUN_203ba(void)
 void FUN_204da(WORD p1)
 
 {
-  UBYTE auStack_6 [2];
+  UBYTE auStack_6 [66];   /* Ghidra: 2 */
   
   DAT_772d1 = 0;
   FUN_26e66(0x33);

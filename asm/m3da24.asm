@@ -24,6 +24,7 @@ _LAB_3da50:
 ;----------------------------------------------------------------------
 ; _FUN_3da52   [$3da52]
 ; called from: $70608, _FUN_20608
+; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_3da52:
 	movem.l	d2,-(sp)
@@ -34,8 +35,8 @@ _FUN_3da52:
 	bls.w	_LAB_3da74
 _LAB_3da66:
 	pea	_LAB_3dab4(pc)
-	jsr	_ALV_7088e(a4)
-	jsr	_ALV_706d2(a4)
+	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
 	addq.w	#4,sp
 _LAB_3da74:
 	tst.l	_DAT_77436(a4)
@@ -46,9 +47,9 @@ _LAB_3da74:
 	move.w	d0,-(sp)
 	move.w	#3,-(sp)
 	move.w	#3,-(sp)
-	jsr	_ALV_70318(a4)
+	jsr	_ALV_70318(a4)                     ; far call -> _FUN_2c4f8
 	move.l	_DAT_77436(a4),-(sp)
-	jsr	_ALV_7032a(a4)
+	jsr	_ALV_7032a(a4)                     ; far call -> _FUN_2c57e
 	lea	14(sp),sp
 	bra.w	_LAB_3daa4
 _LAB_3da9e:
@@ -56,8 +57,8 @@ _LAB_3da9e:
 	rts
 _LAB_3daa4:
 	move.w	#$12c,-(sp)
-	jsr	_ALV_705ee(a4)
-	jsr	_ALV_70330(a4)
+	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
 	addq.w	#2,sp
 	bra.w	_LAB_3da9e
 _LAB_3dab4:

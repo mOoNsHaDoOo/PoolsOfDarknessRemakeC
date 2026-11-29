@@ -14,22 +14,23 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_42f42 (unreferenced)   [$42f42]
+; stack parameters: 4(sp) addr
 ;----------------------------------------------------------------------
 _FUN_42f42:
 	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)
+	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
 	addq.w	#4,sp
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70168(a4)
+	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_42f72
 	pea	_LAB_42f74(pc)
 	move.w	#1,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70246(a4)
+	jsr	_ALV_70246(a4)                     ; far call -> _FUN_2a510
 	lea	10(sp),sp
 _LAB_42f72:
 	rts

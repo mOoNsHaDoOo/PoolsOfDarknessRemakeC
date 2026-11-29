@@ -5,6 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_4e276
+	xdef	_FUN_4e2be
 	xdef	_FUN_4e340
 	xdef	_FUN_4e442
 	xdef	_LAB_4e588
@@ -12,7 +13,6 @@
 	xdef	_LAB_4e672
 	xref	_FUN_4e220
 	xref	_FUN_4e29c
-	xref	_FUN_4e2be
 	xref	_FUN_4e2f2
 	xref	_FUN_4e304
 	xref	_FUN_4e376
@@ -39,6 +39,10 @@
 	xref	_ALV_708ca
 	xref	_ALV_708d6
 	xref	_ALV_709fc
+	xref	_ALV_70ac8
+	xref	_ALV_70ad4
+	xref	_ALV_70ada
+	xref	_ALV_70ae0
 	xref	_ALV_70b7c
 	xref	_ALV_70bb2
 	xref	_ALV_70bd6
@@ -52,22 +56,48 @@
 ;----------------------------------------------------------------------
 ; _FUN_4e276   [$4e276]
 ; called from: $70860, _FUN_273d8, _FUN_4892e, _FUN_4e5b8, _FUN_4fa6e
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4e276:
 	jsr	_FUN_4fd9a
 	jsr	_FUN_51966
 	jsr	_FUN_50d3a
-	jsr	_ALV_70bb2(a4)
+	jsr	_ALV_70bb2(a4)                     ; far call -> _FUN_5a2de
 	jsr	_FUN_4e440
 	jsr	_FUN_54462
-	jsr	_ALV_70b7c(a4)
+	jsr	_ALV_70b7c(a4)                     ; far call -> _FUN_59b62
 	jsr	_FUN_4efd4
 	jsr	_FUN_52f8e
 	rts
 
 ; _FUN_4e29c [$4e29c-$4e2be] is implemented in C (src/)
 
-; _FUN_4e2be [$4e2be-$4e2f2] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_4e2be   [$4e2be]
+; called from: $7086c, _FUN_307cc, _FUN_489d2, _FUN_4e2f2, _FUN_4e340, _FUN_4e5b8, _FUN_4ed8a, _FUN_4fa6e
+; stack parameters: none
+;----------------------------------------------------------------------
+_FUN_4e2be:
+	link.w	a5,#$fffc
+_LAB_4e2c2:
+	jsr	_ALV_70ad4(a4)                     ; far call -> _FUN_56efa
+	tst.b	d0
+	beq.w	_LAB_4e2d0
+	jsr	_ALV_70ada(a4)                     ; far call -> _FUN_56f02
+	bra.w	_LAB_4e2c2
+_LAB_4e2d0:
+	pea	-4(a5)
+	pea	-2(a5)
+	move.w	#7,-(sp)
+	jsr	_ALV_70ac8(a4)                     ; far call -> _FUN_56eb6
+	tst.w	d0
+	lea	10(sp),sp
+	beq.w	_LAB_4e2ea
+	bra.w	_LAB_4e2d0
+_LAB_4e2ea:
+	jsr	_ALV_70ae0(a4)                     ; far call -> _FUN_56f08
+	unlk	a5
+	rts
 
 ; _FUN_4e2f2 [$4e2f2-$4e304] is implemented in C (src/)
 
@@ -76,27 +106,28 @@ _FUN_4e276:
 ;----------------------------------------------------------------------
 ; _FUN_4e340   [$4e340]
 ; called from: $70878, _FUN_3fa6c
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_4e340:
 	movem.l	d2,-(sp)
-	jsr	_ALV_709fc(a4)
+	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
 	move.w	8(sp),d1
 	muls.w	#7,d1
 	ext.l	d1
 	move.l	d0,d2
 	add.l	d1,d2
 _LAB_4e356:
-	jsr	_ALV_709fc(a4)
+	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
 	cmp.l	d2,d0
 	bge.w	_LAB_4e36c
-	jsr	_ALV_708ca(a4)
+	jsr	_ALV_708ca(a4)                     ; far call -> _FUN_4f008
 	tst.b	d0
 	beq.w	_LAB_4e36a
-	jsr	_ALV_708d6(a4)
+	jsr	_ALV_708d6(a4)                     ; far call -> _FUN_4f05e
 _LAB_4e36a:
 	bra.w	_LAB_4e356
 _LAB_4e36c:
-	jsr	_FUN_4e2be
+	jsr	_FUN_4e2be(pc)
 	movem.l	(sp)+,d2
 	rts
 
@@ -111,6 +142,7 @@ _LAB_4e36c:
 ;----------------------------------------------------------------------
 ; _FUN_4e442   [$4e442]
 ; called from: $7087e, _FUN_2b6c6, _FUN_3d4e0, _FUN_3d7d0, _FUN_4eb62, _FUN_51834, _FUN_5709c
+; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_4e442:
 	movem.l	d2-d3,-(sp)
@@ -128,17 +160,17 @@ _LAB_4e458:
 	move.l	d2,d0
 	movea.w	d3,a0
 	move.l	a0,d1
-	jsr	_ALV_70bdc(a4)
+	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	move.l	d0,d2
 	move.l	_DAT_77d94(a4),d0
 	move.l	#$6d25,d1
-	jsr	_ALV_70bd6(a4)
+	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
 	addq.l	#1,d0
 	move.l	d0,_DAT_77d94(a4)
 	move.l	_DAT_77d94(a4),d0
 	andi.l	#$3fffffff,d0
 	move.l	d2,d1
-	jsr	_ALV_70bdc(a4)
+	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	bra.w	_LAB_4e452
 
 ; _FUN_4e494 [$4e494-$4e4b2] is implemented in C (src/)

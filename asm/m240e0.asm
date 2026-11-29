@@ -32,6 +32,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_240e0   [$240e0]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_240e0:
 	tst.b	13(sp)
@@ -56,6 +57,7 @@ _LAB_240fa:
 ;----------------------------------------------------------------------
 ; _FUN_241ae   [$241ae]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_241ae:
 	tst.b	13(sp)
@@ -89,6 +91,7 @@ _LAB_24270:
 ;----------------------------------------------------------------------
 ; _FUN_2435c   [$2435c]
 ; called from: _FUN_26a40
+; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2435c:
 	tst.b	13(sp)

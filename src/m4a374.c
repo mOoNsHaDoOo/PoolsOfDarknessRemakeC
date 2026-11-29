@@ -18,7 +18,7 @@ void FUN_4a54c(void)
 {
   BYTE cVar1;
   BYTE cVar2;
-  UBYTE auStack_8 [4];
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar2 = '\x01';
   cVar1 = FUN_2a6c6(CurrentPlayer,0x37,auStack_8);

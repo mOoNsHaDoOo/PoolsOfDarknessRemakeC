@@ -18,7 +18,7 @@ void FUN_3eece(LONG p1,UBYTE *p2)
   WORD sVar1;
   BYTE cVar2;
   LONG p2_00;
-  UBYTE auStack_2d [41];
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   sVar1 = FUN_3d10a((LONG)p2);
   FUN_5ab68((LONG)auStack_2d,(LONG)LAB_3ef44);

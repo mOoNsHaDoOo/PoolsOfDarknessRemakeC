@@ -21,6 +21,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_40d80   [$40d80]
 ; called from: _FUN_44b98
+; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_40d80:
 	link.w	a5,#$fffc
@@ -41,7 +42,7 @@ _LAB_40d9a:
 	pea	-4(a5)
 	move.w	#$33,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)
+	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_40dec
@@ -62,7 +63,7 @@ _LAB_40dec:
 _LAB_40df0:
 	move.l	_DAT_71fd4(a4),-(sp)
 	pea	_LAB_40e20(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	clr.w	-(sp)

@@ -13,12 +13,9 @@ extern volatile LONG DAT_757ac;
 extern volatile LONG DAT_75e2a;
 extern volatile BYTE DAT_75f1e;
 extern volatile BYTE DAT_75f1f;
-extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile BYTE DAT_75f26;
 extern volatile BYTE DAT_75f27;
-extern volatile BYTE DAT_75f28;
-extern volatile BYTE DAT_75f29;
 extern volatile WORD DAT_75f2c;
 
 /*
@@ -153,34 +150,6 @@ void FUN_14ad6(void)
     FUN_14880(4,0,0x16);
     FUN_14880(3,1,0x16);
     FUN_14880(4,1,0x16);
-  }
-  return;
-}
-
-/*
- * FUN_14f30   [$14f30, original module m14846]
- * called from: FUN_157c4
- */
-void FUN_14f30(void)
-
-{
-  BYTE local_6;
-  BYTE local_5;
-  
-  FUN_553be((UBYTE *)(DAT_75e2a + 9),0x4e2,0x16);
-  for (DAT_75f1f = -2; DAT_75f1f < '\x03'; DAT_75f1f = DAT_75f1f + '\x01') {
-    for (DAT_75f1e = -6; DAT_75f1e < '\a'; DAT_75f1e = DAT_75f1e + '\x01') {
-      local_5 = DAT_75f1e + DAT_75f20;
-      local_6 = DAT_75f1f + DAT_75f21;
-      DAT_75f26 = FUN_14994((WORD)local_5,(WORD)local_6,6);
-      DAT_75f27 = FUN_14994((WORD)local_5,(WORD)local_6,0);
-      DAT_75f28 = FUN_14994((WORD)local_5,(WORD)local_6,2);
-      DAT_75f29 = FUN_14994((WORD)local_5,(WORD)local_6,4);
-      FUN_14a1a();
-      FUN_14ad6();
-      FUN_14b62(&local_5,&local_6);
-      FUN_14d4e(&local_5,&local_6);
-    }
   }
   return;
 }

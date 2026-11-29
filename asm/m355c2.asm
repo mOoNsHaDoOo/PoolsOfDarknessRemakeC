@@ -21,6 +21,7 @@
 ;----------------------------------------------------------------------
 ; _FUN_355c2   [$355c2]
 ; called from: $70428, _FUN_1c892, _FUN_1c9f0, _FUN_1cbb6, _FUN_1cd14, _FUN_1cef8, _FUN_1cf34, _FUN_1d06e ...
+; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_355c2:
 	link.w	a5,#$ffe0
@@ -41,10 +42,10 @@ _FUN_355c2:
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
 	pea	_LAB_35780(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	addq.w	#6,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_706a2(a4)
+	jsr	_ALV_706a2(a4)                     ; far call -> _FUN_46cea
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
@@ -62,10 +63,10 @@ _FUN_355c2:
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
 	pea	_LAB_35788(pc)
-	jsr	_ALV_705d0(a4)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FUN_3d578
 	addq.w	#6,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_706a2(a4)
+	jsr	_ALV_706a2(a4)                     ; far call -> _FUN_46cea
 	tst.b	9(a5)
 	lea	16(sp),sp
 	beq.w	_LAB_35770
@@ -134,7 +135,7 @@ _LAB_356f8:
 	move.b	189(a0),d0
 	move.w	d0,-(sp)
 	pea	-32(a5)
-	jsr	_ALV_70336(a4)
+	jsr	_ALV_70336(a4)                     ; far call -> _FUN_2c7e4
 	move.l	_DAT_77942(a4),-(sp)
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
@@ -142,7 +143,7 @@ _LAB_356f8:
 	addi.w	#$25,d0
 	move.w	d0,-(sp)
 	pea	-32(a5)
-	jsr	_ALV_70336(a4)
+	jsr	_ALV_70336(a4)                     ; far call -> _FUN_2c7e4
 	move.l	_DAT_77942(a4),-(sp)
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
@@ -150,7 +151,7 @@ _LAB_356f8:
 	addi.w	#$4a,d0
 	move.w	d0,-(sp)
 	pea	-32(a5)
-	jsr	_ALV_70336(a4)
+	jsr	_ALV_70336(a4)                     ; far call -> _FUN_2c7e4
 	move.l	_DAT_77942(a4),-(sp)
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
@@ -158,11 +159,11 @@ _LAB_356f8:
 	addi.w	#$6f,d0
 	move.w	d0,-(sp)
 	pea	-32(a5)
-	jsr	_ALV_70336(a4)
+	jsr	_ALV_70336(a4)                     ; far call -> _FUN_2c7e4
 	lea	40(sp),sp
 _LAB_35770:
-	jsr	_ALV_7018c(a4)
-	jsr	_ALV_706de(a4)
+	jsr	_ALV_7018c(a4)                     ; far call -> _FUN_27032
+	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
 	movem.l	(sp)+,d2
 	unlk	a5
 	rts
