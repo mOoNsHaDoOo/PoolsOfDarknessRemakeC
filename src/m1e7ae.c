@@ -8,7 +8,7 @@
 extern UBYTE * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71de0;
 extern volatile UBYTE DAT_71e7a;
-extern volatile UWORD DAT_749b6;
+extern volatile WORD DAT_749b6;
 extern volatile UWORD DAT_749ba;
 extern volatile UWORD DAT_749bc;
 extern volatile UBYTE DAT_76e82;
@@ -68,29 +68,17 @@ void FUN_1efec(void)
 void FUN_1f23a(void)
 
 {
-  switch(DAT_749b6) {
-  case 1:
-  case 2:
-  case 3:
-  case 4:
-  case 5:
-  case 6:
-  case 8:
-  case 9:
-  case 10:
-  case 0xb:
-  case 0xc:
-  case 0xe:
-    DAT_749bc = 1;
-    DAT_749ba = 1;
-    break;
-  case 7:
-  case 0xd:
-  case 0xf:
-  case 0x10:
-  case 0x11:
-    DAT_749bc = 2;
-    DAT_749ba = 2;
+  if (DAT_749b6 - 1U < 0x11) {
+                    /* WARNING: Switch is manually overridden */
+    switch(DAT_749b6 - 1U) {
+    default:
+      DAT_749bc = 1;
+      DAT_749ba = 1;
+      break;
+    case 6:
+      DAT_749bc = 2;
+      DAT_749ba = 2;
+    }
   }
   return;
 }

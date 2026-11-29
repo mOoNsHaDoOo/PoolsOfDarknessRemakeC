@@ -109,6 +109,8 @@ void FUN_580aa(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   WORD p3_00;
   WORD iVar1;
   
+  if (0x1e < (UWORD)p2) goto switchD_000581dc_caseD_1;
+                    /* WARNING: Switch is manually overridden */
   switch(p2) {
   case 0:
     if (*(LONG *)(p1 + 8) == 0) {
@@ -137,23 +139,11 @@ void FUN_580aa(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     }
     break;
   case 0x10:
-  case 0x11:
-  case 0x12:
-  case 0x13:
-  case 0x14:
-  case 0x15:
-  case 0x16:
-  case 0x18:
-  case 0x19:
-  case 0x1a:
-  case 0x1b:
-  case 0x1c:
-  case 0x1d:
-  case 0x1e:
     for (iVar1 = 1; iVar1 <= *(WORD *)(p1 + 0x16); iVar1 = iVar1 + 1) {
       FUN_581e4(p1 + (LONG)iVar1 * 0x20,p2,0,0);
     }
   default:
+switchD_000581dc_caseD_1:
     FUN_578c2(p1,p2,(UBYTE *)CONCAT22(p3,p4));
   }
   return;

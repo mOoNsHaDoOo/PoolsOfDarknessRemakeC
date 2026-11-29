@@ -230,3 +230,211 @@ void FUN_21fee(UBYTE *p1,WORD p2)
   }
   return;
 }
+
+/*
+ * FUN_22176   [$22176, original module m21c48]
+ * called from: FUN_138e2, FUN_13a64, FUN_14190, FUN_16506, FUN_16f84, FUN_1747c, FUN_17d36, FUN_17f1c ...
+ */
+void FUN_22176(WORD p1,UBYTE *p2)
+
+{
+  if ((p1 & 0xffU) < 0x19) {
+                    /* WARNING: Switch is manually overridden */
+    switch((p1 & 0xffU) + (p1 & 0xffU)) {
+    case 0:
+      break;
+    case 2:
+      FUN_21fee(p2,0x19);
+      FUN_21fee(p2,0x45);
+      FUN_21fee(p2,0x25);
+      break;
+    case 4:
+      FUN_21fee(p2,0x56);
+      FUN_21fee(p2,0x65);
+      FUN_21fee(p2,0x66);
+      FUN_21fee(p2,0x79);
+      FUN_21fee(p2,0x41);
+      FUN_21fee(p2,0x73);
+      FUN_21fee(p2,0x20);
+      FUN_21fee(p2,0x58);
+      break;
+    case 6:
+      FUN_21fee(p2,0x40);
+      FUN_21fee(p2,0x56);
+      FUN_21fee(p2,0x65);
+      FUN_21fee(p2,0x66);
+      FUN_21fee(p2,0x79);
+      FUN_21fee(p2,0x41);
+      FUN_21fee(p2,0x20);
+      FUN_21fee(p2,0x68);
+      FUN_21fee(p2,0x6c);
+      break;
+    case 8:
+      FUN_21fee(p2,0x1d);
+      FUN_21fee(p2,0x69);
+      FUN_21fee(p2,0x78);
+      FUN_21fee(p2,0x4b);
+      FUN_21fee(p2,0x74);
+      break;
+    case 10:
+      FUN_21fee(p2,0x1c);
+      FUN_21fee(p2,0x29);
+      FUN_21fee(p2,0x3c);
+      FUN_21fee(p2,0x42);
+      FUN_21fee(p2,0x43);
+      FUN_21fee(p2,0x50);
+      FUN_21fee(p2,0x51);
+      FUN_21fee(p2,0x70);
+      FUN_21fee(p2,0x52);
+      FUN_21fee(p2,0x67);
+      FUN_21fee(p2,0x7d);
+      break;
+    case 0xc:
+      FUN_21f76(*(UBYTE **)p2);
+      FUN_21fee(p2,10);
+      FUN_21fee(p2,0x11);
+      FUN_21fee(p2,0x14);
+      FUN_21fee(p2,0x1c);
+      FUN_21fee(p2,6);
+      FUN_21fee(p2,0x28);
+      FUN_21fee(p2,0x32);
+      FUN_21fee(p2,0x36);
+      FUN_21fee(p2,0x3d);
+      FUN_21fee(p2,0x49);
+      FUN_21fee(p2,0x4f);
+      FUN_21fee(p2,0x5d);
+      FUN_21fee(p2,0x62);
+      FUN_21fee(p2,0x3f);
+      FUN_21fee(p2,0x39);
+      FUN_21fee(p2,0x77);
+      FUN_23efa(*(UBYTE **)p2);
+      break;
+    case 0xe:
+      FUN_21fee(p2,3);
+      FUN_21fee(p2,0x1b);
+      FUN_21fee(p2,0x1f);
+      FUN_21fee(p2,0x34);
+      FUN_21fee(p2,0x35);
+      FUN_21fee(p2,0x6a);
+      FUN_21fee(p2,0x33);
+      break;
+    case 0x10:
+      FUN_21fee(p2,0x38);
+      FUN_21fee(p2,0x59);
+      FUN_21fee(p2,100);
+      break;
+    case 0x12:
+      FUN_21f76(*(UBYTE **)p2);
+      FUN_21fee(p2,0x12);
+      FUN_21fee(p2,0x1c);
+      FUN_21fee(p2,0x28);
+      FUN_21fee(p2,0x39);
+      FUN_21fee(p2,0x3f);
+      FUN_21fee(p2,0x4c);
+      FUN_21fee(p2,0x4f);
+      FUN_21fee(p2,0x5c);
+      FUN_21fee(p2,0x5f);
+      FUN_21fee(p2,0x7b);
+      break;
+    case 0x14:
+      FUN_21fee(p2,1);
+      FUN_21fee(p2,2);
+      FUN_21fee(p2,0x1a);
+      FUN_21fee(p2,0x21);
+      FUN_21fee(p2,0x24);
+      FUN_21fee(p2,0x31);
+      FUN_21fee(p2,0x78);
+      break;
+    case 0x16:
+      FUN_21fee(p2,4);
+      FUN_21fee(p2,8);
+      FUN_21fee(p2,9);
+      FUN_21fee(p2,0xd);
+      FUN_21fee(p2,0x11);
+      FUN_21fee(p2,0x1e);
+      FUN_21fee(p2,0x21);
+      FUN_21fee(p2,0x2d);
+      FUN_21fee(p2,0x2e);
+      FUN_21fee(p2,0x76);
+      FUN_21fee(p2,0x47);
+      FUN_21fee(p2,0x7a);
+      break;
+    case 0x18:
+      FUN_21fee(p2,8);
+      FUN_21fee(p2,9);
+      FUN_21fee(p2,10);
+      FUN_21fee(p2,0xd);
+      FUN_21fee(p2,0x11);
+      FUN_21fee(p2,0x14);
+      FUN_21fee(p2,0x21);
+      FUN_21fee(p2,0x24);
+      FUN_21fee(p2,0x2d);
+      FUN_21fee(p2,0x2e);
+      FUN_21fee(p2,0x31);
+      FUN_21fee(p2,0x32);
+      FUN_21fee(p2,0x36);
+      FUN_21fee(p2,0x3d);
+      FUN_21fee(p2,0x5e);
+      FUN_21fee(p2,0x61);
+      FUN_21fee(p2,0x7e);
+      break;
+    case 0x1a:
+      break;
+    case 0x1c:
+      FUN_21fee(p2,0x46);
+      FUN_21fee(p2,0x53);
+      FUN_21fee(p2,0x54);
+      FUN_21fee(p2,0x55);
+      FUN_21fee(p2,0x5a);
+      FUN_21fee(p2,0x5b);
+      FUN_21fee(p2,0x60);
+      FUN_21fee(p2,0x3a);
+      FUN_21fee(p2,0x75);
+      FUN_21fee(p2,0x72);
+      break;
+    case 0x1e:
+      FUN_21fee(p2,0xb);
+      FUN_21fee(p2,0x15);
+      FUN_21fee(p2,0x1e);
+      FUN_21fee(p2,0x44);
+      FUN_21fee(p2,0x52);
+      break;
+    case 0x20:
+      FUN_21fee(p2,0x19);
+      FUN_21fee(p2,0x45);
+      FUN_21fee(p2,0x25);
+      FUN_21fee(p2,0x2f);
+      FUN_21fee(p2,0x30);
+      FUN_21fee(p2,0x59);
+      break;
+    case 0x22:
+      FUN_21fee(p2,1);
+      FUN_21fee(p2,0xb);
+      break;
+    case 0x24:
+      FUN_21fee(p2,0x4a);
+      FUN_21fee(p2,0x27);
+      FUN_21fee(p2,0x2a);
+      FUN_21fee(p2,99);
+      break;
+    case 0x26:
+      FUN_21fee(p2,0xb);
+      FUN_21fee(p2,0x17);
+      break;
+    case 0x28:
+      FUN_21fee(p2,0x32);
+      FUN_21fee(p2,0x36);
+      break;
+    case 0x2a:
+      FUN_21fee(p2,0x23);
+      break;
+    case 0x2c:
+      break;
+    case 0x2e:
+      break;
+    case 0x30:
+      FUN_21fee(p2,100);
+    }
+  }
+  return;
+}

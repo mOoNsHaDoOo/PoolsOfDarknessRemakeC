@@ -5,12 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE DAT_75f20;
+extern volatile BYTE DAT_75f21;
+extern volatile UBYTE DAT_75f22;
+extern volatile BYTE DAT_75f23;
+extern volatile BYTE DAT_75f24;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_772c2;
 extern volatile UBYTE DAT_772c3;
 extern volatile UBYTE DAT_772c4;
 extern volatile UBYTE DAT_772c5;
+extern volatile UBYTE DAT_7743b;
 extern ULONG * volatile PartyList;
 
 /*
@@ -77,6 +83,55 @@ void FUN_21420(WORD p1,WORD p2)
   if ((UWORD)p2 <= (UWORD)p1) {
     DAT_772c5 = 1;
   }
+  return;
+}
+
+/*
+ * FUN_21502   [$21502, original module m2121e]
+ * called from: FUN_2f718
+ */
+void FUN_21502(void)
+
+{
+  if (DAT_75f22 < 7) {
+                    /* WARNING: Switch is manually overridden */
+    switch((UWORD)DAT_75f22 + (UWORD)DAT_75f22) {
+    case 0:
+      if (DAT_75f21 < '\x01') {
+        DAT_75f21 = '\x0f';
+      }
+      else {
+        DAT_75f21 = DAT_75f21 + -1;
+      }
+      break;
+    case 4:
+      if (DAT_75f20 < '\x0f') {
+        DAT_75f20 = DAT_75f20 + '\x01';
+      }
+      else {
+        DAT_75f20 = '\0';
+      }
+      break;
+    case 8:
+      if (DAT_75f21 < '\x0f') {
+        DAT_75f21 = DAT_75f21 + '\x01';
+      }
+      else {
+        DAT_75f21 = '\0';
+      }
+      break;
+    case 0xc:
+      if (DAT_75f20 < '\x01') {
+        DAT_75f20 = '\x0f';
+      }
+      else {
+        DAT_75f20 = DAT_75f20 + -1;
+      }
+    }
+  }
+  DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
+  DAT_75f23 = FUN_4b1de((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
+  DAT_7743b = 1;
   return;
 }
 

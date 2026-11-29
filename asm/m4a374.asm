@@ -4,15 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4a374
 	xdef	_FUN_4a4b2
 	xdef	_LAB_4a60a
 	xref	_FUN_4a206
+	xref	_FUN_4a374
 	xref	_FUN_4a54c
-	xref	_ALV_700fc
-	xref	_ALV_70126
-	xref	_ALV_70156
-	xref	_ALV_70168
 	xref	_DAT_7345a
 	xref	_DAT_7345e
 	xref	_DAT_73462
@@ -23,128 +19,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_4a374   [$4a374]
-; called from: _FUN_4a74e
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_FUN_4a374:
-	movem.l	d2,-(sp)
-	moveq	#0,d0
-	move.b	9(sp),d0
-	bra.w	_LAB_4a49c
-_LAB_4a382:
-	move.w	#8,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	move.b	d0,d2
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
-	lea	12(sp),sp
-	bra.w	_LAB_4a4ac
-_LAB_4a3a8:
-	move.w	#8,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	addq.w	#1,d0
-	move.b	d0,d2
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
-	lea	12(sp),sp
-	bra.w	_LAB_4a4ac
-_LAB_4a3d0:
-	move.w	#8,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	addq.w	#3,d0
-	move.b	d0,d2
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
-	lea	12(sp),sp
-	bra.w	_LAB_4a4ac
-_LAB_4a3f8:
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
-	move.b	d0,d2
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	401(a0),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	add.w	d1,d0
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d1
-	move.b	129(a0),d1
-	cmp.w	d1,d0
-	addq.w	#4,sp
-	ble.w	_LAB_4a42a
-	moveq	#0,d2
-	bra.w	_LAB_4a448
-_LAB_4a42a:
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	129(a0),d0
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d1
-	move.b	401(a0),d1
-	sub.w	d1,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	sub.w	d1,d0
-	move.b	d0,d2
-_LAB_4a448:
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
-	clr.l	-(sp)
-	move.w	#$21,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
-	clr.l	-(sp)
-	move.w	#$44,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
-	move.w	#2,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
-	lea	40(sp),sp
-	bra.w	_LAB_4a4ac
-_JTAB_4a492:
-	dc.w	_LAB_4a4ac-_LAB_4a4aa
-	dc.w	_LAB_4a382-_LAB_4a4aa
-	dc.w	_LAB_4a3a8-_LAB_4a4aa
-	dc.w	_LAB_4a3d0-_LAB_4a4aa
-	dc.w	_LAB_4a3f8-_LAB_4a4aa
-_LAB_4a49c:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_4a4ac
-	add.w	d0,d0
-	move.w	_JTAB_4a492(pc,d0.w),d0
-_LAB_4a4a8:
-	jmp	_LAB_4a4aa(pc,d0.w)
-_LAB_4a4aa	equ	_LAB_4a4a8+2
-_LAB_4a4ac:
-	movem.l	(sp)+,d2
-	rts
+; _FUN_4a374 [$4a374-$4a4b2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_4a4b2   [$4a4b2]

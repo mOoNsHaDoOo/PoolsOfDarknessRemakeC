@@ -59,7 +59,9 @@ public class PodApply extends GhidraScript {
                 int ret = Integer.parseInt(f[3]);
                 List<Variable> ps = new ArrayList<>();
                 int off = 4;
+                boolean va = false;
                 for (int i = 4; i < f.length; i++) {
+                    if (f[i].equals("...")) { va = true; continue; }
                     boolean ptr = f[i].endsWith("p");
                     int sz = Integer.parseInt(f[i].replace("p", ""));
                     ps.add(new ParameterImpl("p" + (i - 3), ptr ? new PointerDataType() : dt(sz), new VariableStorage(currentProgram, off, sz), currentProgram));
@@ -72,6 +74,7 @@ public class PodApply extends GhidraScript {
                     rp = new ReturnParameterImpl(dt(ret), new VariableStorage(currentProgram, r), currentProgram);
                 }
                 fn.updateFunction(null, rp, ps, Function.FunctionUpdateType.CUSTOM_STORAGE, true, SourceType.USER_DEFINED);
+                fn.setVarArgs(va);
                 nf++;
                 break;
             }
@@ -100,7 +103,7 @@ public class PodApply extends GhidraScript {
                     rm.addMemoryReference(j, t, RefType.COMPUTED_JUMP, SourceType.USER_DEFINED, 0);
                     disassemble(t);
                 }
-                new ghidra.program.model.pcode.JumpTable(j, tg, true).writeOverride(fn);
+                new ghidra.program.model.pcode.JumpTable(j, tg, true, 0).writeOverride(fn);
                 break;
             }
             case "CALL": case "LIBCALL": {

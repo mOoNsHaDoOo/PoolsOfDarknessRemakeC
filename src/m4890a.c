@@ -724,6 +724,105 @@ BYTE FUN_49d3a(WORD p1,WORD p2)
 }
 
 /*
+ * FUN_49e56   [$49e56, original module m4890a]
+ * called from: FUN_4a02a
+ */
+BYTE FUN_49e56(WORD p1,WORD p2,WORD p3,WORD p4)
+
+{
+  UBYTE bVar1;
+  BYTE cVar4;
+  WORD iVar2;
+  WORD iVar3;
+  UBYTE local_6;
+  
+  cVar4 = FUN_3d07a(p3 - p1);
+  iVar2 = (WORD)cVar4;
+  cVar4 = FUN_3d07a(p4 - p2);
+  iVar3 = (WORD)cVar4;
+  local_6 = 0;
+  bVar1 = false;
+  while (!bVar1) {
+    if (local_6 < 8) {
+                    /* WARNING: Switch is manually overridden */
+      switch((UWORD)local_6 + (UWORD)local_6) {
+      case 0:
+        if ((p2 < p4) || (iVar3 < (iVar2 * 0x26a) / 0x100)) {
+          bVar1 = false;
+        }
+        else {
+          bVar1 = true;
+        }
+        break;
+      case 2:
+        if (((p4 < p2) && (p1 < p3)) &&
+           ((iVar3 <= (iVar2 * 0x26a) / 0x100 && ((iVar2 * 0x6a) / 0x100 <= iVar3)))) {
+          bVar1 = true;
+        }
+        else {
+          bVar1 = false;
+        }
+        break;
+      case 4:
+        if ((p3 < p1) || ((iVar2 * 0x6a) / 0x100 < iVar3)) {
+          bVar1 = false;
+        }
+        else {
+          bVar1 = true;
+        }
+        break;
+      case 6:
+        if ((((p2 < p4) && (p1 < p3)) && (iVar3 <= (iVar2 * 0x26a) / 0x100)) &&
+           ((iVar2 * 0x6a) / 0x100 <= iVar3)) {
+          bVar1 = true;
+        }
+        else {
+          bVar1 = false;
+        }
+        break;
+      case 8:
+        if ((p4 < p2) || (iVar3 < (iVar2 * 0x26a) / 0x100)) {
+          bVar1 = false;
+        }
+        else {
+          bVar1 = true;
+        }
+        break;
+      case 10:
+        if (((p2 < p4) && (p3 < p1)) &&
+           ((iVar3 <= (iVar2 * 0x26a) / 0x100 && ((iVar2 * 0x6a) / 0x100 <= iVar3)))) {
+          bVar1 = true;
+        }
+        else {
+          bVar1 = false;
+        }
+        break;
+      case 0xc:
+        if ((p1 < p3) || ((iVar2 * 0x6a) / 0x100 < iVar3)) {
+          bVar1 = false;
+        }
+        else {
+          bVar1 = true;
+        }
+        break;
+      case 0xe:
+        if ((((p4 < p2) && (p3 < p1)) && (iVar3 <= (iVar2 * 0x26a) / 0x100)) &&
+           ((iVar2 * 0x6a) / 0x100 <= iVar3)) {
+          bVar1 = true;
+        }
+        else {
+          bVar1 = false;
+        }
+      }
+    }
+    if (!bVar1) {
+      local_6 = local_6 + 1;
+    }
+  }
+  return local_6;
+}
+
+/*
  * FUN_4a02a   [$4a02a, original module m4890a]
  * called from: FUN_16b92, FUN_16f84, FUN_18eae, FUN_1929c, FUN_1930c, FUN_19f24, FUN_19fd4, FUN_44370 ...
  */

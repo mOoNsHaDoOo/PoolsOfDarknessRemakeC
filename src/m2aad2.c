@@ -7,7 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
-extern volatile UBYTE DAT_75b12;
+extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75b40;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_77433;
@@ -25,45 +25,47 @@ void FUN_2ac02(void)
 
 {
   DAT_76ea2 = 1;
-  switch(DAT_75b12) {
-  case 0:
-    FUN_4df80();
-    break;
-  case 1:
-  case 10:
-    if (DAT_779bf != '\0') {
+  if ((UWORD)(WORD)DAT_75b12 < 0xb) {
+                    /* WARNING: Switch is manually overridden */
+    switch((WORD)DAT_75b12) {
+    case 0:
+      FUN_4df80();
+      break;
+    case 1:
+      if (DAT_779bf != '\0') {
+        FUN_4e02e();
+      }
+      FUN_3d83a(3,3,1,0);
+      FUN_28e32(CurrentPlayer);
+      FUN_2ad2e();
+      break;
+    case 2:
       FUN_4e02e();
-    }
-    FUN_3d83a(3,3,1,0);
-    FUN_28e32(CurrentPlayer);
-    FUN_2ad2e();
-    break;
-  case 2:
-    FUN_4e02e();
-    FUN_3d8a4(&LAB_2ad26,0x80,0,&DAT_77434);
-    FUN_3d83a(3,3,1,0);
-    FUN_28e32(CurrentPlayer);
-    FUN_2ad2e();
-    DAT_77433 = 1;
-    break;
-  case 3:
-    if ((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x24) == '\x01')) {
+      FUN_3d8a4(&LAB_2ad26,0x80,0,&DAT_77434);
+      FUN_3d83a(3,3,1,0);
+      FUN_28e32(CurrentPlayer);
+      FUN_2ad2e();
+      DAT_77433 = 1;
+      break;
+    case 3:
+      if ((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x24) == '\x01')) {
+        FUN_20192();
+      }
+      break;
+    case 4:
+      FUN_4e02e();
       FUN_20192();
+      FUN_28e32(CurrentPlayer);
+      FUN_2ad2e();
+      DAT_779c0 = 0;
+      break;
+    case 6:
+      FUN_4e02e();
+      FUN_3d8a4(&LAB_2ad2a,0x81,0,&DAT_77434);
+      FUN_3d83a(3,3,1,0);
+      FUN_28e32(CurrentPlayer);
+      DAT_77433 = 1;
     }
-    break;
-  case 4:
-    FUN_4e02e();
-    FUN_20192();
-    FUN_28e32(CurrentPlayer);
-    FUN_2ad2e();
-    DAT_779c0 = 0;
-    break;
-  case 6:
-    FUN_4e02e();
-    FUN_3d8a4(&LAB_2ad2a,0x81,0,&DAT_77434);
-    FUN_3d83a(3,3,1,0);
-    FUN_28e32(CurrentPlayer);
-    DAT_77433 = 1;
   }
   return;
 }

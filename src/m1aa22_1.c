@@ -73,40 +73,62 @@ void FUN_1ad2a(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
       DAT_757c6 = '\0';
     }
     if (DAT_757c6 == '\0') {
-      switch(DAT_76e50) {
-      case 0:
-        (*(BYTE *)((UBYTE *)frame_ + 3)) = '\x01';
-        DAT_76e4a = (UBYTE *)FUN_1aa22(1,(LONG)p1);
-        cVar3 = FUN_4958c((LONG)DAT_76e4a);
-        cVar4 = FUN_495b8((LONG)DAT_76e4a);
-        break;
-      case 1:
-        (*(BYTE *)((UBYTE *)frame_ + 3)) = '\x01';
-        DAT_76e4a = (UBYTE *)FUN_1aa22(-1,(LONG)p1);
-        cVar3 = FUN_4958c((LONG)DAT_76e4a);
-        cVar4 = FUN_495b8((LONG)DAT_76e4a);
-        break;
-      case 2:
-        FUN_1a518((LONG)p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
-                  &(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
-        if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
+      if (DAT_76e50 < 6) {
+                    /* WARNING: Switch is manually overridden */
+        switch(DAT_76e50) {
+        case 0:
           (*(BYTE *)((UBYTE *)frame_ + 3)) = '\x01';
-        }
-        else {
-          DAT_76e4a = *(UBYTE **)p7;
-          cVar3 = p7[5];
-          cVar4 = p7[7];
-        }
-        if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') || ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
-          if ((p1 != (UBYTE *)0x0) && ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
-            DAT_75e26 = 1;
-            FUN_29122(p1);
+          DAT_76e4a = (UBYTE *)FUN_1aa22(1,(LONG)p1);
+          cVar3 = FUN_4958c((LONG)DAT_76e4a);
+          cVar4 = FUN_495b8((LONG)DAT_76e4a);
+          break;
+        case 1:
+          (*(BYTE *)((UBYTE *)frame_ + 3)) = '\x01';
+          DAT_76e4a = (UBYTE *)FUN_1aa22(-1,(LONG)p1);
+          cVar3 = FUN_4958c((LONG)DAT_76e4a);
+          cVar4 = FUN_495b8((LONG)DAT_76e4a);
+          break;
+        case 2:
+          FUN_1a518((LONG)p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+                    &(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
+          if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
+            (*(BYTE *)((UBYTE *)frame_ + 3)) = '\x01';
           }
-        }
-        else {
-          DAT_76e50 = 3;
-          bVar1 = true;
-          DAT_757b0 = 4;
+          else {
+            DAT_76e4a = *(UBYTE **)p7;
+            cVar3 = p7[5];
+            cVar4 = p7[7];
+          }
+          if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') || ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
+            if ((p1 != (UBYTE *)0x0) && ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
+              DAT_75e26 = 1;
+              FUN_29122(p1);
+            }
+          }
+          else {
+            DAT_76e50 = 3;
+            bVar1 = true;
+            DAT_757b0 = 4;
+            if (DAT_76e4a == (UBYTE *)0x0) {
+              *(ULONG *)p7 = 0;
+            }
+            else {
+              *(UBYTE **)p7 = DAT_76e4a;
+            }
+            *(UBYTE *)p6 = 1;
+            if ((BYTE)p3 == '\x01') {
+              FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
+            }
+            if (*(BYTE *)p6 == '\0') {
+              *(UBYTE *)(DAT_75e2a + 6) = 0;
+              FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
+            }
+          }
+          DAT_757b0 = 3;
+          break;
+        case 3:
+          *(WORD *)(p7 + 4) = (WORD)cVar3;
+          *(WORD *)(p7 + 6) = (WORD)cVar4;
           if (DAT_76e4a == (UBYTE *)0x0) {
             *(ULONG *)p7 = 0;
           }
@@ -121,37 +143,18 @@ void FUN_1ad2a(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             *(UBYTE *)(DAT_75e2a + 6) = 0;
             FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
           }
-        }
-        DAT_757b0 = 3;
-        break;
-      case 3:
-        *(WORD *)(p7 + 4) = (WORD)cVar3;
-        *(WORD *)(p7 + 6) = (WORD)cVar4;
-        if (DAT_76e4a == (UBYTE *)0x0) {
-          *(ULONG *)p7 = 0;
-        }
-        else {
-          *(UBYTE **)p7 = DAT_76e4a;
-        }
-        *(UBYTE *)p6 = 1;
-        if ((BYTE)p3 == '\x01') {
-          FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
-        }
-        if (*(BYTE *)p6 == '\0') {
-          *(UBYTE *)(DAT_75e2a + 6) = 0;
+          bVar1 = true;
+          break;
+        case 4:
+          *(UBYTE *)(DAT_75e2a + 6) = 1;
+          *(UBYTE *)(DAT_75e2a + 7) = 1;
           FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
+          *(UBYTE *)(DAT_75e2a + 6) = 0;
+          DAT_76e4f = '\0';
+          break;
+        case 5:
+          bVar1 = true;
         }
-        bVar1 = true;
-        break;
-      case 4:
-        *(UBYTE *)(DAT_75e2a + 6) = 1;
-        *(UBYTE *)(DAT_75e2a + 7) = 1;
-        FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
-        *(UBYTE *)(DAT_75e2a + 6) = 0;
-        DAT_76e4f = '\0';
-        break;
-      case 5:
-        bVar1 = true;
       }
     }
     else if ((((DAT_76e50 == 0x88) || (DAT_76e50 == 0x84)) || (DAT_76e50 == 0x82)) ||

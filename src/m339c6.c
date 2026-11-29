@@ -73,22 +73,25 @@ void FUN_33ad4(WORD p1)
   if ((PartyList != (LONG *)0x0) &&
      ((((uVar1 == 0x87 || (uVar1 == 0x85)) || (uVar1 == 0x84)) || (uVar1 == 0x88)))) {
     plVar2 = PartyList;
-    switch(uVar1) {
-    case 0x84:
-    case 0x85:
-      if (*CurrentPlayer != 0) {
-        plVar2 = (LONG *)*CurrentPlayer;
-      }
-      break;
-    case 0x87:
-    case 0x88:
-      if (PartyList == CurrentPlayer) {
-        for (; *plVar2 != 0; plVar2 = (LONG *)*plVar2) {
+    if (uVar1 - 0x84 < 5) {
+                    /* WARNING: Switch is manually overridden */
+      switch(uVar1 - 0x84) {
+      default:
+        if (*CurrentPlayer != 0) {
+          plVar2 = (LONG *)*CurrentPlayer;
         }
-      }
-      else {
-        for (; (plVar2 != (LONG *)0x0 && ((LONG *)*plVar2 != CurrentPlayer));
-            plVar2 = (LONG *)*plVar2) {
+        break;
+      case 2:
+        break;
+      case 3:
+        if (PartyList == CurrentPlayer) {
+          for (; *plVar2 != 0; plVar2 = (LONG *)*plVar2) {
+          }
+        }
+        else {
+          for (; (plVar2 != (LONG *)0x0 && ((LONG *)*plVar2 != CurrentPlayer));
+              plVar2 = (LONG *)*plVar2) {
+          }
         }
       }
     }

@@ -37,3 +37,80 @@ void FUN_248b2(UBYTE *p1,UBYTE *p2,WORD p3)
   }
   return;
 }
+
+/*
+ * FUN_248f4   [$248f4, original module m24876]
+ * called from: FUN_26a40
+ */
+void FUN_248f4(UBYTE *p1,LONG p2,WORD p3)
+
+{
+  UWORD uVar1;
+  BYTE cVar2;
+  
+  if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p3 == '\0')) {
+    uVar1 = FUN_22f4e(1,100);
+    if ((uVar1 & 0xff) < 0x65) {
+                    /* WARNING: Switch is manually overridden */
+      switch((uVar1 & 0xff) + (uVar1 & 0xff)) {
+      case 0:
+        break;
+      case 2:
+      case 4:
+      case 6:
+      case 8:
+      case 10:
+      case 0xc:
+      case 0xe:
+      case 0x10:
+      case 0x12:
+      case 0x14:
+        FUN_21e98((LONG)p1,0x23,(UBYTE *)0x0);
+        *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x12) = 1;
+        p1[0x185] = 1;
+        if ((p1[0x93] & 0x80) == 0) {
+          p1[0x93] = 0xb3;
+        }
+        *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
+        FUN_23ab6((LONG)p1,0x6f,10,0,1,1,0,"runs away");
+        break;
+      default:
+        FUN_2a510(p1,1,"is confused");
+        FUN_29ca6();
+        FUN_24020((LONG)p1);
+        break;
+      case 0x7a:
+      case 0x7c:
+      case 0x7e:
+      case 0x80:
+      case 0x82:
+      case 0x84:
+      case 0x86:
+      case 0x88:
+      case 0x8a:
+      case 0x8c:
+      case 0x8e:
+      case 0x90:
+      case 0x92:
+      case 0x94:
+      case 0x96:
+      case 0x98:
+      case 0x9a:
+      case 0x9c:
+      case 0x9e:
+      case 0xa0:
+        FUN_23ab6((LONG)p1,0x4d,1,(WORD)(BYTE)p1[0x5f],1,1,0,"goes berserk");
+        FUN_22124(0x4d,p1,(UBYTE *)0x0,0);
+        break;
+      case 0xa2:
+        FUN_2a510(p1,1,"is enraged");
+        FUN_29ca6();
+      }
+    }
+    cVar2 = FUN_22e88(p1,4,-2);
+    if (cVar2 != '\0') {
+      FUN_21e98((LONG)p1,0x23,(UBYTE *)0x0);
+    }
+  }
+  return;
+}

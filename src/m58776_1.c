@@ -18,130 +18,133 @@ extern __far BYTE LAB_589a0[];
 void FUN_587c6(WORD p1)
 
 {
-  WORD *piVar2;
-  WORD *piVar1;
-  WORD *piVar3;
+  UWORD *puVar2;
+  UWORD *puVar1;
+  UWORD *puVar3;
   ULONG *puVar4;
   ULONG *p1_00;
   
-  piVar1 = &p1;
+  puVar1 = (UWORD *)&p1;
   puVar4 = (ULONG *)(DAT_77f8a + (LONG)DAT_7572c * 0x20 + -0x20);
   do {
-    piVar2 = piVar1 + 1;
-    p1 = *piVar1;
-    piVar3 = piVar2;
+    puVar2 = puVar1 + 1;
+    p1 = *puVar1;
+    puVar3 = puVar2;
     p1_00 = puVar4;
-    switch(p1) {
-    case 0:
-      return;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-      if (DAT_75732 <= DAT_7572c) {
-        FUN_4e5b8((LONG)LAB_589a0,DAT_7572c);
+    if ((UWORD)p1 < 0x2b) {
+                    /* WARNING: Switch is manually overridden */
+      switch(p1) {
+      case 0:
         return;
-      }
-      DAT_7572c = DAT_7572c + 1;
-      p1_00 = puVar4 + 8;
-      FUN_553be((UBYTE *)p1_00,0x20,0);
-      if (p1 == 8) {
-        *p1_00 = *(ULONG *)piVar2;
-        piVar3 = piVar1 + 3;
-      }
-      else {
-        *p1_00 = (&DAT_73f46)[p1 + -1];
-        if (p1 == 2) {
-          piVar3 = piVar1 + 2;
-          *(WORD *)((LONG)puVar4 + 0x36) = *piVar2;
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+      case 8:
+        if (DAT_75732 <= DAT_7572c) {
+          FUN_4e5b8((LONG)LAB_589a0,DAT_7572c);
+          return;
         }
-        else if (p1 == 7) {
-          puVar4[9] = *(ULONG *)piVar2;
-          piVar3 = piVar1 + 3;
+        DAT_7572c = DAT_7572c + 1;
+        p1_00 = puVar4 + 8;
+        FUN_553be((UBYTE *)p1_00,0x20,0);
+        if (p1 == 8) {
+          *p1_00 = *(ULONG *)puVar2;
+          puVar3 = puVar1 + 3;
         }
         else {
-          *(WORD *)(puVar4 + 0xc) = *piVar2;
-          *(WORD *)((LONG)puVar4 + 0x32) = piVar1[2];
-          if (p1 == 5) {
-            *(WORD *)((LONG)puVar4 + 0x36) = piVar1[3];
-            piVar3 = piVar1 + 5;
-            *(WORD *)(puVar4 + 0xe) = piVar1[4];
+          *p1_00 = (&DAT_73f46)[p1 + -1];
+          if (p1 == 2) {
+            puVar3 = puVar1 + 2;
+            *(UWORD *)((LONG)puVar4 + 0x36) = *puVar2;
+          }
+          else if (p1 == 7) {
+            puVar4[9] = *(ULONG *)puVar2;
+            puVar3 = puVar1 + 3;
           }
           else {
-            puVar4[0xb] = *(ULONG *)(piVar1 + 3);
-            piVar3 = piVar1 + 5;
+            *(UWORD *)(puVar4 + 0xc) = *puVar2;
+            *(UWORD *)((LONG)puVar4 + 0x32) = puVar1[2];
+            if (p1 == 5) {
+              *(UWORD *)((LONG)puVar4 + 0x36) = puVar1[3];
+              puVar3 = puVar1 + 5;
+              *(UWORD *)(puVar4 + 0xe) = puVar1[4];
+            }
+            else {
+              puVar4[0xb] = *(ULONG *)(puVar1 + 3);
+              puVar3 = puVar1 + 5;
+            }
           }
         }
+        break;
+      case 0x10:
+      case 0x11:
+      case 0x12:
+      case 0x13:
+      case 0x14:
+      case 0x15:
+      case 0x16:
+        *(UBYTE *)(puVar4 + 7) = *(UBYTE *)(puVar4 + 7) | (UBYTE)(1 << (p1 - 0x10U & 0x3f));
+        break;
+      case 0x18:
+      case 0x19:
+      case 0x1a:
+      case 0x1b:
+      case 0x1c:
+      case 0x1d:
+      case 0x1e:
+        *(UBYTE *)(puVar4 + 7) = *(UBYTE *)(puVar4 + 7) & ~(UBYTE)(1 << (p1 - 0x10U & 0x3f));
+        break;
+      case 0x20:
+        *(BYTE *)((LONG)puVar4 + 0x1d) = (BYTE)*puVar2;
+        puVar3 = puVar1 + 2;
+        break;
+      case 0x21:
+        *(BYTE *)((LONG)puVar4 + 0x1e) = (BYTE)*puVar2;
+        puVar3 = puVar1 + 2;
+        break;
+      case 0x22:
+        puVar4[1] = *(ULONG *)puVar2;
+        puVar3 = puVar1 + 3;
+        break;
+      case 0x23:
+        puVar4[2] = *(ULONG *)puVar2;
+        puVar3 = puVar1 + 3;
+        break;
+      case 0x24:
+        *(UWORD *)(puVar4 + 6) = *puVar2;
+        puVar3 = puVar1 + 2;
+        break;
+      case 0x25:
+        *(UWORD *)((LONG)puVar4 + 0x1a) = *puVar2;
+        puVar3 = puVar1 + 2;
+        break;
+      case 0x26:
+        *(BYTE *)((LONG)puVar4 + 0x1f) = (BYTE)*puVar2;
+        puVar3 = puVar1 + 2;
+        break;
+      case 0x27:
+        puVar4[3] = *(ULONG *)puVar2;
+        puVar3 = puVar1 + 3;
+        break;
+      case 0x28:
+        *(UWORD *)(puVar4 + 4) = *puVar2;
+        *(UWORD *)((LONG)puVar4 + 0x12) = puVar1[2];
+        puVar3 = puVar1 + 3;
+        break;
+      case 0x29:
+        *(UWORD *)(puVar4 + 5) = *puVar2;
+        puVar3 = puVar1 + 2;
+        break;
+      case 0x2a:
+        *(UWORD *)((LONG)puVar4 + 0x16) = *puVar2;
+        puVar3 = puVar1 + 2;
       }
-      break;
-    case 0x10:
-    case 0x11:
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-      *(UBYTE *)(puVar4 + 7) = *(UBYTE *)(puVar4 + 7) | (UBYTE)(1 << (p1 - 0x10U & 0x3f));
-      break;
-    case 0x18:
-    case 0x19:
-    case 0x1a:
-    case 0x1b:
-    case 0x1c:
-    case 0x1d:
-    case 0x1e:
-      *(UBYTE *)(puVar4 + 7) = *(UBYTE *)(puVar4 + 7) & ~(UBYTE)(1 << (p1 - 0x10U & 0x3f));
-      break;
-    case 0x20:
-      *(BYTE *)((LONG)puVar4 + 0x1d) = (BYTE)*piVar2;
-      piVar3 = piVar1 + 2;
-      break;
-    case 0x21:
-      *(BYTE *)((LONG)puVar4 + 0x1e) = (BYTE)*piVar2;
-      piVar3 = piVar1 + 2;
-      break;
-    case 0x22:
-      puVar4[1] = *(ULONG *)piVar2;
-      piVar3 = piVar1 + 3;
-      break;
-    case 0x23:
-      puVar4[2] = *(ULONG *)piVar2;
-      piVar3 = piVar1 + 3;
-      break;
-    case 0x24:
-      *(WORD *)(puVar4 + 6) = *piVar2;
-      piVar3 = piVar1 + 2;
-      break;
-    case 0x25:
-      *(WORD *)((LONG)puVar4 + 0x1a) = *piVar2;
-      piVar3 = piVar1 + 2;
-      break;
-    case 0x26:
-      *(BYTE *)((LONG)puVar4 + 0x1f) = (BYTE)*piVar2;
-      piVar3 = piVar1 + 2;
-      break;
-    case 0x27:
-      puVar4[3] = *(ULONG *)piVar2;
-      piVar3 = piVar1 + 3;
-      break;
-    case 0x28:
-      *(WORD *)(puVar4 + 4) = *piVar2;
-      *(WORD *)((LONG)puVar4 + 0x12) = piVar1[2];
-      piVar3 = piVar1 + 3;
-      break;
-    case 0x29:
-      *(WORD *)(puVar4 + 5) = *piVar2;
-      piVar3 = piVar1 + 2;
-      break;
-    case 0x2a:
-      *(WORD *)((LONG)puVar4 + 0x16) = *piVar2;
-      piVar3 = piVar1 + 2;
     }
-    piVar1 = piVar3;
+    puVar1 = puVar3;
     puVar4 = p1_00;
   } while( true );
 }

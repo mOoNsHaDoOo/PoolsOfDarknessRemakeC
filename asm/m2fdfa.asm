@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2fdfa
 	xdef	_FUN_30060
 	xdef	_LAB_301e2
 	xdef	_FUN_301e4
@@ -13,60 +12,11 @@
 	xdef	_FUN_30548
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
-	xref	_FUN_2ddd0
-	xref	_FUN_2de40
-	xref	_FUN_2de64
-	xref	_FUN_2de78
-	xref	_FUN_2deca
-	xref	_FUN_2df98
-	xref	_FUN_2dff8
-	xref	_FUN_2e054
-	xref	_FUN_2e0a8
-	xref	_FUN_2e156
-	xref	_FUN_2e420
-	xref	_FUN_2e540
-	xref	_FUN_2e55c
-	xref	_FUN_2e5aa
-	xref	_FUN_2e620
-	xref	_FUN_2e6de
-	xref	_FUN_2e720
-	xref	_FUN_2e7e6
-	xref	_FUN_2e800
-	xref	_FUN_2e856
-	xref	_FUN_2e900
-	xref	_FUN_2e990
-	xref	_FUN_2ea04
-	xref	_FUN_2ea6a
-	xref	_FUN_2ebc0
-	xref	_FUN_2ed08
-	xref	_FUN_2ed12
-	xref	_FUN_2edae
-	xref	_FUN_2eef8
-	xref	_FUN_2ef8a
-	xref	_FUN_2f0d6
-	xref	_FUN_2f156
-	xref	_FUN_2f1c0
-	xref	_FUN_2f1d0
-	xref	_FUN_2f498
-	xref	_FUN_2f4d2
-	xref	_FUN_2f4f8
-	xref	_FUN_2f522
-	xref	_FUN_2f5e6
-	xref	_FUN_2f642
-	xref	_FUN_2f718
 	xref	_FUN_2f792
-	xref	_FUN_2fa9a
-	xref	_FUN_2fb4a
-	xref	_FUN_2fb6a
-	xref	_FUN_2fbc2
-	xref	_FUN_2fc4a
+	xref	_FUN_2fdfa
 	xref	_FUN_30118
 	xref	_FUN_30436
 	xref	_FUN_304a8
-	xref	_FUN_3060a
-	xref	_FUN_3062a
-	xref	_FUN_30680
-	xref	_FUN_30686
 	xref	_ALV_70060
 	xref	_ALV_70066
 	xref	_ALV_7006c
@@ -130,262 +80,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2fdfa   [$2fdfa]
-; called from: _FUN_30060
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_2fdfa:
-	moveq	#0,d0
-	move.b	_DAT_7759e(a4),d0
-	bra.w	_LAB_3004a
-_LAB_2fe04:
-	jsr	_FUN_2ddd0
-	bra.w	_LAB_3005e
-_LAB_2fe0c:
-	jsr	_FUN_2de40
-	bra.w	_LAB_3005e
-_LAB_2fe14:
-	jsr	_FUN_2de64
-	bra.w	_LAB_3005e
-_LAB_2fe1c:
-	jsr	_FUN_2de78
-	bra.w	_LAB_3005e
-_LAB_2fe24:
-	jsr	_FUN_2deca
-	bra.w	_LAB_3005e
-_LAB_2fe2c:
-	jsr	_FUN_2df98
-	bra.w	_LAB_3005e
-_LAB_2fe34:
-	jsr	_FUN_2dff8
-	bra.w	_LAB_3005e
-_LAB_2fe3c:
-	jsr	_FUN_2e054
-	bra.w	_LAB_3005e
-_LAB_2fe44:
-	jsr	_FUN_2e156
-	bra.w	_LAB_3005e
-_LAB_2fe4c:
-	jsr	_FUN_2e0a8
-	bra.w	_LAB_3005e
-_LAB_2fe54:
-	jsr	_FUN_2e420
-	bra.w	_LAB_3005e
-_LAB_2fe5c:
-	jsr	_FUN_2e540
-	bra.w	_LAB_3005e
-_LAB_2fe64:
-	jsr	_FUN_2e55c
-	bra.w	_LAB_3005e
-_LAB_2fe6c:
-	jsr	_FUN_2e5aa
-	bra.w	_LAB_3005e
-_LAB_2fe74:
-	jsr	_FUN_2e620
-	bra.w	_LAB_3005e
-_LAB_2fe7c:
-	jsr	_FUN_2e6de
-	bra.w	_LAB_3005e
-_LAB_2fe84:
-	jsr	_FUN_2e720
-	bra.w	_LAB_3005e
-_LAB_2fe8c:
-	jsr	_FUN_2ea6a
-	bra.w	_LAB_3005e
-_LAB_2fe94:
-	jsr	_FUN_2e7e6
-	bra.w	_LAB_3005e
-_LAB_2fe9c:
-	jsr	_FUN_2ed08
-	bra.w	_LAB_3005e
-_LAB_2fea4:
-	jsr	_FUN_30436
-	bra.w	_LAB_3005e
-_LAB_2feac:
-	jsr	_FUN_2ed12
-	bra.w	_LAB_3005e
-_LAB_2feb4:
-	jsr	_FUN_30548(pc)
-	bra.w	_LAB_3005e
-_LAB_2febc:
-	jsr	_FUN_2e800
-	bra.w	_LAB_3005e
-_LAB_2fec4:
-	jsr	_FUN_2e856
-	bra.w	_LAB_3005e
-_LAB_2fecc:
-	jsr	_FUN_30470(pc)
-	bra.w	_LAB_3005e
-_LAB_2fed4:
-	jsr	_FUN_3060a
-	bra.w	_LAB_3005e
-_LAB_2fedc:
-	jsr	_FUN_2edae
-	bra.w	_LAB_3005e
-_LAB_2fee4:
-	jsr	_FUN_2eef8
-	bra.w	_LAB_3005e
-_LAB_2feec:
-	jsr	_FUN_2ef8a
-	bra.w	_LAB_3005e
-_LAB_2fef4:
-	jsr	_FUN_2f0d6
-	bra.w	_LAB_3005e
-_LAB_2fefc:
-	jsr	_FUN_30680
-	bra.w	_LAB_3005e
-_LAB_2ff04:
-	jsr	_FUN_2e990
-	bra.w	_LAB_3005e
-_LAB_2ff0c:
-	clr.w	-(sp)
-	jsr	_FUN_2ebc0
-	addq.w	#2,sp
-	bra.w	_LAB_3005e
-_LAB_2ff18:
-	jsr	_FUN_3062a
-	bra.w	_LAB_3005e
-_LAB_2ff20:
-	jsr	_FUN_2f718
-	bra.w	_LAB_3005e
-_LAB_2ff28:
-	jsr	_FUN_2f1d0
-	bra.w	_LAB_3005e
-_LAB_2ff30:
-	jsr	_FUN_2e900
-	bra.w	_LAB_3005e
-_LAB_2ff38:
-	move.w	#1,-(sp)
-	jsr	_FUN_2ebc0
-	addq.w	#2,sp
-	bra.w	_LAB_3005e
-_LAB_2ff46:
-	jsr	_FUN_2f156
-	bra.w	_LAB_3005e
-_LAB_2ff4e:
-	jsr	_FUN_2f4d2
-	bra.w	_LAB_3005e
-_LAB_2ff56:
-	jsr	_FUN_2f498
-	bra.w	_LAB_3005e
-_LAB_2ff5e:
-	jsr	_FUN_2ea04
-	bra.w	_LAB_3005e
-_LAB_2ff66:
-	jsr	_FUN_2f5e6
-	bra.w	_LAB_3005e
-_LAB_2ff6e:
-	jsr	_FUN_304a8
-	bra.w	_LAB_3005e
-_LAB_2ff76:
-	jsr	_FUN_2fa9a
-	bra.w	_LAB_3005e
-_LAB_2ff7e:
-	jsr	_FUN_2f522
-	bra.w	_LAB_3005e
-_LAB_2ff86:
-	jsr	_FUN_2f1c0
-	bra.w	_LAB_3005e
-_LAB_2ff8e:
-	jsr	_FUN_2f642
-	bra.w	_LAB_3005e
-_LAB_2ff96:
-	jsr	_FUN_30686
-	bra.w	_LAB_3005e
-_LAB_2ff9e:
-	jsr	_FUN_2f4f8
-	bra.w	_LAB_3005e
-_LAB_2ffa6:
-	jsr	_FUN_2fb4a
-	bra.w	_LAB_3005e
-_LAB_2ffae:
-	jsr	_FUN_2fb6a
-	bra.w	_LAB_3005e
-_LAB_2ffb6:
-	jsr	_FUN_2fbc2
-	bra.w	_LAB_3005e
-_LAB_2ffbe:
-	jsr	_FUN_2fc4a
-	bra.w	_LAB_3005e
-_JTAB_2ffc6:
-	dc.w	_LAB_2fe04-_LAB_3005c
-	dc.w	_LAB_2fe0c-_LAB_3005c
-	dc.w	_LAB_2fe14-_LAB_3005c
-	dc.w	_LAB_2fe1c-_LAB_3005c
-	dc.w	_LAB_2fe24-_LAB_3005c
-	dc.w	_LAB_2fe24-_LAB_3005c
-	dc.w	_LAB_2fe24-_LAB_3005c
-	dc.w	_LAB_2fe24-_LAB_3005c
-	dc.w	_LAB_2fe2c-_LAB_3005c
-	dc.w	_LAB_2fe34-_LAB_3005c
-	dc.w	_LAB_2fe3c-_LAB_3005c
-	dc.w	_LAB_2fe44-_LAB_3005c
-	dc.w	_LAB_2fe4c-_LAB_3005c
-	dc.w	_LAB_2fe54-_LAB_3005c
-	dc.w	_LAB_2fe5c-_LAB_3005c
-	dc.w	_LAB_2fe64-_LAB_3005c
-	dc.w	_LAB_2fe6c-_LAB_3005c
-	dc.w	_LAB_2fe74-_LAB_3005c
-	dc.w	_LAB_2fe74-_LAB_3005c
-	dc.w	_LAB_2fe7c-_LAB_3005c
-	dc.w	_LAB_2fe84-_LAB_3005c
-	dc.w	_LAB_2fe8c-_LAB_3005c
-	dc.w	_LAB_2fe94-_LAB_3005c
-	dc.w	_LAB_2fe94-_LAB_3005c
-	dc.w	_LAB_2fe94-_LAB_3005c
-	dc.w	_LAB_2fe94-_LAB_3005c
-	dc.w	_LAB_2fe94-_LAB_3005c
-	dc.w	_LAB_2fe94-_LAB_3005c
-	dc.w	_LAB_2fe9c-_LAB_3005c
-	dc.w	_LAB_2fea4-_LAB_3005c
-	dc.w	_LAB_2feac-_LAB_3005c
-	dc.w	_LAB_2feb4-_LAB_3005c
-	dc.w	_LAB_2febc-_LAB_3005c
-	dc.w	_LAB_2fec4-_LAB_3005c
-	dc.w	_LAB_2fecc-_LAB_3005c
-	dc.w	_LAB_2fed4-_LAB_3005c
-	dc.w	_LAB_2fedc-_LAB_3005c
-	dc.w	_LAB_2fee4-_LAB_3005c
-	dc.w	_LAB_2fee4-_LAB_3005c
-	dc.w	_LAB_2feec-_LAB_3005c
-	dc.w	_LAB_2fef4-_LAB_3005c
-	dc.w	_LAB_2fefc-_LAB_3005c
-	dc.w	_LAB_2ff04-_LAB_3005c
-	dc.w	_LAB_2ff0c-_LAB_3005c
-	dc.w	_LAB_2ff18-_LAB_3005c
-	dc.w	_LAB_2ff20-_LAB_3005c
-	dc.w	_LAB_2ff28-_LAB_3005c
-	dc.w	_LAB_2ff30-_LAB_3005c
-	dc.w	_LAB_2ff30-_LAB_3005c
-	dc.w	_LAB_2ff38-_LAB_3005c
-	dc.w	_LAB_2ff46-_LAB_3005c
-	dc.w	_LAB_2ff4e-_LAB_3005c
-	dc.w	_LAB_2ff56-_LAB_3005c
-	dc.w	_LAB_2ff5e-_LAB_3005c
-	dc.w	_LAB_2ff66-_LAB_3005c
-	dc.w	_LAB_2ff6e-_LAB_3005c
-	dc.w	_LAB_2ff76-_LAB_3005c
-	dc.w	_LAB_2ff7e-_LAB_3005c
-	dc.w	_LAB_2ff86-_LAB_3005c
-	dc.w	_LAB_2ff8e-_LAB_3005c
-	dc.w	_LAB_2ff96-_LAB_3005c
-	dc.w	_LAB_2ff9e-_LAB_3005c
-	dc.w	_LAB_2ffa6-_LAB_3005c
-	dc.w	_LAB_2ffae-_LAB_3005c
-	dc.w	_LAB_2ffb6-_LAB_3005c
-	dc.w	_LAB_2ffbe-_LAB_3005c
-_LAB_3004a:
-	cmpi.w	#$42,d0
-	bcc.w	_LAB_3005e
-	add.w	d0,d0
-	lea	_JTAB_2ffc6(pc),a0
-	move.w	0(a0,d0.w),d0
-_LAB_3005a:
-	jmp	_LAB_3005c(pc,d0.w)
-_LAB_3005c	equ	_LAB_3005a+2
-_LAB_3005e:
-	rts
+; _FUN_2fdfa [$2fdfa-$30060] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_30060   [$30060]
@@ -419,7 +114,7 @@ _LAB_300a2:
 	move.w	_DAT_76ea4(a4),d0
 	movea.l	_DAT_76ea6(a4),a0
 	move.b	0(a0,d0.l),_DAT_7759e(a4)
-	jsr	_FUN_2fdfa(pc)
+	jsr	_FUN_2fdfa
 	tst.b	_DAT_75e23(a4)
 	bne.w	_LAB_300cc
 	addq.w	#1,d3

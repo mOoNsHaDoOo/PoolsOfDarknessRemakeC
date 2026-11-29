@@ -22,4 +22,4 @@ make -j3 > build/make.log 2>&1 || { tail -20 build/make.log; exit 1; }
 python3 -I tools/difftest.py -j 3 -n ${CASES:-24} > build/difftest.log 2>&1
 tail -1 build/difftest.log
 if [ $(grep -c " ERROR " build/difftest.log) -gt 20 ]; then echo "difftest broken, c_skip.txt untouched"; exit 1; fi
-grep " FAIL \| ERROR \| nosym " build/difftest.log | awk '{print "0x"$1"   # difftest"}' >> c_skip.txt
+grep " FAIL \| ERROR \| nosym " build/difftest.log | awk '{print "0x"$1"   # difftest: "substr($0, index($0,$3), 60)}' >> c_skip.txt

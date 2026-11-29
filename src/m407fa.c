@@ -19,7 +19,8 @@ void FUN_407fa(void)
 {
     LONG frame_[7];   /* original stack frame: auStack_a=-$a, local_5=-$5 */
   UBYTE *p1;
-  BYTE cVar1;
+  UBYTE bVar1;
+  BYTE cVar2;
   UWORD p4;
   WORD p3;
   WORD p5;
@@ -28,50 +29,55 @@ void FUN_407fa(void)
   p1 = DAT_757f2;
   DAT_77b7a = 0x12;
   DAT_77b7b = 0;
-  cVar1 = FUN_2aad2((UWORD)DAT_758e2,0);
-  switch(cVar1) {
-  default:
-    DAT_77b7a = 0x16;
-    break;
-  case '\x01':
-    DAT_77b7b = 0;
-    break;
-  case '\x02':
-    DAT_77b7b = 1;
-    break;
-  case '\x03':
-    DAT_77b7b = 0x33;
-    break;
-  case '\x04':
-    DAT_77b7b = 0x4c;
-    break;
-  case '\x05':
-    DAT_77b7b = 0x5b;
-    break;
-  case '\x06':
-    DAT_77b7b = 100;
-    break;
-  case '\a':
-    DAT_77b7a = 0x13;
-    break;
-  case '\b':
-    DAT_77b7a = 0x14;
-    break;
-  case '\t':
-    DAT_77b7a = 0x15;
-  }
-  cVar1 = FUN_23226(p1,(UWORD)DAT_77b7a,(UWORD)DAT_77b7b,&(*(UBYTE *)((UBYTE *)frame_ + 7)));
-  if (((cVar1 == '\0') || (cVar1 = FUN_2a6c6(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 2))), cVar1 != '\0')) ||
-     (cVar1 = FUN_2a6c6(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 2))), cVar1 != '\0')) {
-    FUN_29bce(p1,"is unaffected",10,1);
+  bVar1 = FUN_2aad2((UWORD)DAT_758e2,0);
+  if (bVar1 < 10) {
+                    /* WARNING: Switch is manually overridden */
+    switch(bVar1) {
+    case 0:
+      goto switchD_00040894_caseD_0;
+    case 1:
+      DAT_77b7b = 0;
+      break;
+    case 2:
+      DAT_77b7b = 1;
+      break;
+    case 3:
+      DAT_77b7b = 0x33;
+      break;
+    case 4:
+      DAT_77b7b = 0x4c;
+      break;
+    case 5:
+      DAT_77b7b = 0x5b;
+      break;
+    case 6:
+      DAT_77b7b = 100;
+      break;
+    case 7:
+      DAT_77b7a = 0x13;
+      break;
+    case 8:
+      DAT_77b7a = 0x14;
+      break;
+    case 9:
+      DAT_77b7a = 0x15;
+    }
   }
   else {
-    FUN_29bce(p1,"is stronger",10,1);
-    p5 = 1;
-    p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
-    p3 = FUN_45db4((UWORD)DAT_758e2);
-    FUN_22fac(p1,0xc,p3,p4,p5);
-    FUN_233ac(p1,0);
+switchD_00040894_caseD_0:
+    DAT_77b7a = 0x16;
   }
+  cVar2 = FUN_23226(p1,(UWORD)DAT_77b7a,(UWORD)DAT_77b7b,&(*(UBYTE *)((UBYTE *)frame_ + 7)));
+  if (((cVar2 == '\0') || (cVar2 = FUN_2a6c6(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) ||
+     (cVar2 = FUN_2a6c6(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) {
+    FUN_29bce(p1,"is unaffected",10,1);
+    return;
+  }
+  FUN_29bce(p1,"is stronger",10,1);
+  p5 = 1;
+  p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
+  p3 = FUN_45db4((UWORD)DAT_758e2);
+  FUN_22fac(p1,0xc,p3,p4,p5);
+  FUN_233ac(p1,0);
   return;
 }

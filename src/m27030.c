@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_70e7e;
+extern volatile UWORD DAT_70e7e;
 extern UBYTE DAT_749d0;
 
 /*
@@ -34,7 +34,8 @@ void FUN_27032(void)
 void FUN_27034(WORD p1)
 
 {
-  if (p1 != DAT_70e7e) {
+  if ((p1 != DAT_70e7e) && (DAT_70e7e < 7)) {
+                    /* WARNING: Switch is manually overridden */
     switch(DAT_70e7e) {
     case 0:
       FUN_3da24();

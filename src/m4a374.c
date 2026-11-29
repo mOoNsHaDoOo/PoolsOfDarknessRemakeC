@@ -10,6 +10,50 @@ extern volatile UBYTE DAT_75b10;
 extern __far BYTE LAB_4a60a[];
 
 /*
+ * FUN_4a374   [$4a374, original module m4a374]
+ * called from: FUN_4a74e
+ */
+void FUN_4a374(WORD p1)
+
+{
+  WORD sVar1;
+  UWORD uVar2;
+  UBYTE bVar3;
+  
+  if ((p1 & 0xffU) < 5) {
+                    /* WARNING: Switch is manually overridden */
+    switch((p1 & 0xffU) + (p1 & 0xffU)) {
+    case 2:
+      uVar2 = FUN_22f4e(1,8);
+      FUN_23b9e(CurrentPlayer,uVar2 & 0xff,0);
+      break;
+    case 4:
+      sVar1 = FUN_22f4e(2,8);
+      FUN_23b9e(CurrentPlayer,sVar1 + 1U & 0xff,0);
+      break;
+    case 6:
+      sVar1 = FUN_22f4e(3,8);
+      FUN_23b9e(CurrentPlayer,sVar1 + 3U & 0xff,0);
+      break;
+    case 8:
+      uVar2 = FUN_22f4e(1,4);
+      if ((UWORD)(UBYTE)CurrentPlayer[0x81] < (uVar2 & 0xff) + (UWORD)(UBYTE)CurrentPlayer[0x191]) {
+        bVar3 = 0;
+      }
+      else {
+        bVar3 = (CurrentPlayer[0x81] - CurrentPlayer[0x191]) - (BYTE)uVar2;
+      }
+      FUN_23b9e(CurrentPlayer,(UWORD)bVar3,0);
+      FUN_21e98((LONG)CurrentPlayer,0x21,(UBYTE *)0x0);
+      FUN_21e98((LONG)CurrentPlayer,0x44,(UBYTE *)0x0);
+      FUN_233ac(CurrentPlayer,1);
+      FUN_233ac(CurrentPlayer,2);
+    }
+  }
+  return;
+}
+
+/*
  * FUN_4a54c   [$4a54c, original module m4a374]
  * called from: FUN_4a74e
  */

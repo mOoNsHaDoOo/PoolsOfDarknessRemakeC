@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_43cea
 	xdef	_FUN_43dc4
 	xdef	_FUN_4408e
+	xref	_FUN_43cea
 	xref	_FUN_46614
 	xref	_ALV_700f6
 	xref	_ALV_70108
@@ -17,7 +17,6 @@
 	xref	_ALV_70240
 	xref	_ALV_702c4
 	xref	_ALV_702d6
-	xref	_ALV_70480
 	xref	_ALV_70486
 	xref	_ALV_7048c
 	xref	_ALV_706cc
@@ -25,8 +24,6 @@
 	xref	_ALV_70732
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_DAT_72fd6
-	xref	_DAT_72fde
 	xref	_CurrentPlayer
 	xref	_DAT_757ee
 	xref	_DAT_757f2
@@ -42,107 +39,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_43cea   [$43cea]
-; called from: _FUN_43dc4
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) ptr, 16(sp) long, 20(sp) long, 24(sp) ptr, 28(sp) ptr, 32(sp) long
-;----------------------------------------------------------------------
-_FUN_43cea:
-	movem.l	d2-d6/a2-a3,-(sp)
-	move.b	35(sp),d3
-	move.l	44(sp),d6
-	move.l	48(sp),d4
-	movea.l	52(sp),a3
-	movea.l	56(sp),a2
-	move.l	60(sp),d2
-	movea.l	d2,a0
-	move.w	#$ff,(a0)
-	moveq	#0,d0
-	move.b	33(sp),d0
-	bra.w	_LAB_43d7c
-_LAB_43d14:
-	move.b	(a3),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	d3,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_DAT_72fd6(a4),a0
-	add.w	0(a0,d1.l),d0
-	move.b	d0,(a2)
-	movea.l	d6,a0
-	move.b	(a0),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	d3,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_DAT_72fde(a4),a0
-	add.w	0(a0,d1.l),d0
-	movea.l	d4,a0
-	move.b	d0,(a0)
-	bra.w	_LAB_43d8c
-_LAB_43d4a:
-	move.b	(a3),(a2)
-	bra.w	_LAB_43d8c
-_LAB_43d4e:
-	move.b	(a3),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	d3,d1
-	subq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_DAT_72fd6(a4),a0
-	add.w	0(a0,d1.l),d0
-	move.b	d0,(a2)
-	movea.l	d6,a0
-	movea.l	d4,a1
-	move.b	(a0),(a1)
-	bra.w	_LAB_43d8c
-_LAB_43d6e:
-	move.b	(a3),(a2)
-	bra.w	_LAB_43d8c
-_JTAB_43d72:
-	dc.w	_LAB_43d8c-_LAB_43d8a
-	dc.w	_LAB_43d14-_LAB_43d8a
-	dc.w	_LAB_43d4a-_LAB_43d8a
-	dc.w	_LAB_43d4e-_LAB_43d8a
-	dc.w	_LAB_43d6e-_LAB_43d8a
-_LAB_43d7c:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_43d8c
-	add.w	d0,d0
-	move.w	_JTAB_43d72(pc,d0.w),d0
-_LAB_43d88:
-	jmp	_LAB_43d8a(pc,d0.w)
-_LAB_43d8a	equ	_LAB_43d88+2
-_LAB_43d8c:
-	move.l	d2,-(sp)
-	move.l	d4,-(sp)
-	move.l	a2,-(sp)
-	movea.l	48(sp),a0
-	move.b	(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	movea.l	54(sp),a0
-	move.b	(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70480(a4)                     ; far call -> _FUN_37798
-	move.b	d0,d5
-	movea.l	d2,a0
-	move.w	(a0),d0
-	lsr.w	#1,d0
-	movea.l	d2,a0
-	move.w	d0,(a0)
-	move.b	d5,d0
-	ext.w	d0
-	lea	16(sp),sp
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
+; _FUN_43cea [$43cea-$43dc4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_43dc4   [$43dc4]
@@ -186,7 +83,7 @@ _LAB_43e14:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_43cea(pc)
+	jsr	_FUN_43cea
 	move.b	d0,d5
 	addq.b	#1,d2
 	lea	32(sp),sp

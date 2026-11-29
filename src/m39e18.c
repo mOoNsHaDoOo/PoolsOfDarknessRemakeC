@@ -61,22 +61,26 @@ BYTE FUN_39e28(UBYTE *p1)
         bVar5 = bVar5 + 1;
         uVar1 = ((UWORD)(UBYTE)p1[(LONG)(WORD)cVar3 + 0x9d] - (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar3])
                 + 1;
-        switch(cVar3) {
-        case '\0':
-          iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 9;
-          break;
-        case '\x02':
-        case '\x03':
-          iVar4 = iVar4 + (uVar1 & 0xff) * 3 + 9;
-          break;
-        case '\x04':
-          iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 0xb;
-          break;
-        case '\x05':
-          iVar4 = iVar4 + (uVar1 & 0xff) + 0xb;
-          break;
-        case '\x06':
-          iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 10;
+        if ((UWORD)(WORD)cVar3 < 7) {
+                    /* WARNING: Switch is manually overridden */
+          switch((WORD)cVar3) {
+          case 0:
+            iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 9;
+            break;
+          case 1:
+            break;
+          default:
+            iVar4 = iVar4 + (uVar1 & 0xff) * 3 + 9;
+            break;
+          case 4:
+            iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 0xb;
+            break;
+          case 5:
+            iVar4 = iVar4 + (uVar1 & 0xff) + 0xb;
+            break;
+          case 6:
+            iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 10;
+          }
         }
         cVar2 = FUN_34528(p1,(WORD)cVar3);
         iVar6 = (WORD)cVar2 * ((UBYTE)(&DAT_71e91)[(WORD)cVar3] - 1) + iVar6;

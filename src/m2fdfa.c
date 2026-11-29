@@ -26,10 +26,196 @@ extern volatile WORD DAT_772c6;
 extern volatile WORD DAT_772c8;
 extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_7743c;
+extern volatile UBYTE DAT_7759e;
 extern volatile UBYTE DAT_77a0a;
 extern __far BYTE LAB_301e2[];
 extern __far UBYTE LAB_3046e;
 extern ULONG * volatile PartyList;
+
+/*
+ * FUN_2fdfa   [$2fdfa, original module m2fdfa]
+ * called from: FUN_30060
+ */
+void FUN_2fdfa(void)
+
+{
+  if (DAT_7759e < 0x42) {
+                    /* WARNING: Switch is manually overridden */
+    switch((UWORD)DAT_7759e + (UWORD)DAT_7759e) {
+    case 0:
+      FUN_2ddd0();
+      break;
+    case 2:
+      FUN_2de40();
+      break;
+    case 4:
+      FUN_2de64();
+      break;
+    case 6:
+      FUN_2de78();
+      break;
+    case 8:
+    case 10:
+    case 0xc:
+    case 0xe:
+      FUN_2deca();
+      break;
+    case 0x10:
+      FUN_2df98();
+      break;
+    case 0x12:
+      FUN_2dff8();
+      break;
+    case 0x14:
+      FUN_2e054();
+      break;
+    case 0x16:
+      FUN_2e156();
+      break;
+    case 0x18:
+      FUN_2e0a8();
+      break;
+    case 0x1a:
+      FUN_2e420();
+      break;
+    case 0x1c:
+      FUN_2e540();
+      break;
+    case 0x1e:
+      FUN_2e55c();
+      break;
+    case 0x20:
+      FUN_2e5aa();
+      break;
+    case 0x22:
+    case 0x24:
+      FUN_2e620();
+      break;
+    case 0x26:
+      FUN_2e6de();
+      break;
+    case 0x28:
+      FUN_2e720();
+      break;
+    case 0x2a:
+      FUN_2ea6a();
+      break;
+    default:
+      FUN_2e7e6();
+      break;
+    case 0x38:
+      FUN_2ed08();
+      break;
+    case 0x3a:
+      FUN_30436();
+      break;
+    case 0x3c:
+      FUN_2ed12();
+      break;
+    case 0x3e:
+      FUN_30548();
+      break;
+    case 0x40:
+      FUN_2e800();
+      break;
+    case 0x42:
+      FUN_2e856();
+      break;
+    case 0x44:
+      FUN_30470();
+      break;
+    case 0x46:
+      FUN_3060a();
+      break;
+    case 0x48:
+      FUN_2edae();
+      break;
+    case 0x4a:
+    case 0x4c:
+      FUN_2eef8();
+      break;
+    case 0x4e:
+      FUN_2ef8a();
+      break;
+    case 0x50:
+      FUN_2f0d6();
+      break;
+    case 0x52:
+      FUN_30680();
+      break;
+    case 0x54:
+      FUN_2e990();
+      break;
+    case 0x56:
+      FUN_2ebc0(0);
+      break;
+    case 0x58:
+      FUN_3062a();
+      break;
+    case 0x5a:
+      FUN_2f718();
+      break;
+    case 0x5c:
+      FUN_2f1d0();
+      break;
+    case 0x5e:
+    case 0x60:
+      FUN_2e900();
+      break;
+    case 0x62:
+      FUN_2ebc0(1);
+      break;
+    case 100:
+      FUN_2f156();
+      break;
+    case 0x66:
+      FUN_2f4d2();
+      break;
+    case 0x68:
+      FUN_2f498();
+      break;
+    case 0x6a:
+      FUN_2ea04();
+      break;
+    case 0x6c:
+      FUN_2f5e6();
+      break;
+    case 0x6e:
+      FUN_304a8();
+      break;
+    case 0x70:
+      FUN_2fa9a();
+      break;
+    case 0x72:
+      FUN_2f522();
+      break;
+    case 0x74:
+      FUN_2f1c0();
+      break;
+    case 0x76:
+      FUN_2f642();
+      break;
+    case 0x78:
+      FUN_30686();
+      break;
+    case 0x7a:
+      FUN_2f4f8();
+      break;
+    case 0x7c:
+      FUN_2fb4a();
+      break;
+    case 0x7e:
+      FUN_2fb6a();
+      break;
+    case 0x80:
+      FUN_2fbc2();
+      break;
+    case 0x82:
+      FUN_2fc4a();
+    }
+  }
+  return;
+}
 
 /*
  * FUN_30118   [$30118, original module m2fdfa]

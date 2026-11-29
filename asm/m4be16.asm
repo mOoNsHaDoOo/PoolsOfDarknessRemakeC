@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_4c584
 	xdef	_FUN_4ca76
 	xref	_FUN_4be16
 	xref	_FUN_4be54
 	xref	_FUN_4c210
 	xref	_FUN_4c462
-	xref	_FUN_4c584
 	xref	_FUN_4c7b6
 	xref	_FUN_4c92e
 	xref	_LAB_4ce6a
@@ -26,6 +26,7 @@
 	xref	_FUN_4cf3a
 	xref	_FUN_4cf8a
 	xref	_FUN_4cfd6
+	xref	_FUN_4d01e
 	xref	_ALV_701e6
 	xref	_ALV_70384
 	xref	_ALV_703e4
@@ -39,6 +40,7 @@
 	xref	_ALV_70ac2
 	xref	_ALV_70be8
 	xref	_DAT_710a0
+	xref	_DAT_7189e
 	xref	_DAT_721a9
 	xref	_DAT_721aa
 	xref	_DAT_721ab
@@ -68,7 +70,260 @@
 
 ; _FUN_4c462 [$4c462-$4c584] is implemented in C (src/)
 
-; _FUN_4c584 [$4c584-$4c7b6] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_4c584   [$4c584]
+; called from: $707c4, _FUN_1ef0e, _FUN_4c210, _FUN_4ca76
+; stack parameters: 4(sp) ptr
+;----------------------------------------------------------------------
+_FUN_4c584:
+	movem.l	d2-d7/a2-a3,-(sp)
+	movea.l	36(sp),a3
+	moveq	#0,d3
+	movea.l	8(a3),a2
+_LAB_4c592:
+	move.l	a2,d0
+	beq.w	_LAB_4c5c4
+	tst.b	d3
+	bne.w	_LAB_4c5c4
+	cmpi.b	#$80,65(a2)
+	bls.w	_LAB_4c5be
+	tst.b	53(a2)
+	beq.w	_LAB_4c5be
+	move.b	65(a2),d5
+	andi.b	#$7f,d5
+	cmpi.b	#6,d5
+	bne.w	_LAB_4c5ba
+	moveq	#1,d0
+	bra.w	_LAB_4c5bc
+_LAB_4c5ba:
+	moveq	#0,d0
+_LAB_4c5bc:
+	move.b	d0,d3
+_LAB_4c5be:
+	movea.l	42(a2),a2
+	bra.w	_LAB_4c592
+_LAB_4c5c4:
+	moveq	#0,d2
+	bra.w	_LAB_4c7a8
+_LAB_4c5ca:
+	move.b	d2,d0
+	ext.w	d0
+	movea.l	a3,a0
+	adda.w	#$83,a0
+	move.b	#$14,0(a0,d0.w)
+	moveq	#0,d4
+	bra.w	_LAB_4c79e
+_LAB_4c5e0:
+	move.b	d4,d0
+	ext.w	d0
+	move.w	d0,-(sp)
+	move.l	a3,-(sp)
+	jsr	_FUN_4d01e
+	move.b	d0,d7
+	tst.b	d7
+	addq.w	#6,sp
+	bls.w	_LAB_4c79c
+	cmpi.b	#$15,d7
+	bls.w	_LAB_4c600
+	moveq	#$15,d6
+	bra.w	_LAB_4c602
+_LAB_4c600:
+	move.b	d7,d6
+_LAB_4c602:
+	move.b	d4,d0
+	ext.w	d0
+	muls.w	#$6e,d0
+	move.l	d0,-(sp)
+	moveq	#0,d0
+	move.b	d6,d0
+	ext.l	d0
+	move.l	d0,d1
+	lsl.l	#2,d0
+	add.l	d1,d0
+	move.l	(sp)+,d1
+	add.l	d0,d1
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	add.l	d0,d1
+	lea	_DAT_7189e(a4),a0
+	move.b	d2,d0
+	ext.w	d0
+	movea.l	a3,a1
+	adda.w	#$83,a1
+	move.b	0(a0,d1.l),d1
+	cmp.b	0(a1,d0.w),d1
+	bcc.w	_LAB_4c672
+	move.b	d4,d0
+	ext.w	d0
+	muls.w	#$6e,d0
+	move.l	d0,-(sp)
+	moveq	#0,d0
+	move.b	d6,d0
+	ext.l	d0
+	move.l	d0,d1
+	lsl.l	#2,d0
+	add.l	d1,d0
+	move.l	(sp)+,d1
+	add.l	d0,d1
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	add.l	d0,d1
+	lea	_DAT_7189e(a4),a0
+	move.b	d2,d0
+	ext.w	d0
+	movea.l	a3,a1
+	adda.w	#$83,a1
+	move.b	0(a0,d1.l),0(a1,d0.w)
+_LAB_4c672:
+	tst.b	d2
+	bne.w	_LAB_4c71e
+	tst.b	d3
+	beq.w	_LAB_4c71e
+	moveq	#0,d0
+	move.b	121(a3),d0
+	bra.w	_LAB_4c70c
+_LAB_4c688:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#1,(a0)
+	bra.w	_LAB_4c71e
+_LAB_4c69e:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#2,(a0)
+	bra.w	_LAB_4c71e
+_LAB_4c6b2:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#3,(a0)
+	bra.w	_LAB_4c71e
+_LAB_4c6c6:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#4,(a0)
+	bra.w	_LAB_4c71e
+_LAB_4c6da:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#5,(a0)
+	bra.w	_LAB_4c71e
+_JTAB_4c6ee:
+	dc.w	_LAB_4c688-_LAB_4c71c
+	dc.w	_LAB_4c688-_LAB_4c71c
+	dc.w	_LAB_4c688-_LAB_4c71c
+	dc.w	_LAB_4c69e-_LAB_4c71c
+	dc.w	_LAB_4c69e-_LAB_4c71c
+	dc.w	_LAB_4c69e-_LAB_4c71c
+	dc.w	_LAB_4c69e-_LAB_4c71c
+	dc.w	_LAB_4c6b2-_LAB_4c71c
+	dc.w	_LAB_4c6b2-_LAB_4c71c
+	dc.w	_LAB_4c6b2-_LAB_4c71c
+	dc.w	_LAB_4c6c6-_LAB_4c71c
+	dc.w	_LAB_4c6c6-_LAB_4c71c
+	dc.w	_LAB_4c6c6-_LAB_4c71c
+	dc.w	_LAB_4c6c6-_LAB_4c71c
+	dc.w	_LAB_4c6da-_LAB_4c71c
+_LAB_4c70c:
+	subq.w	#4,d0
+	cmpi.w	#$f,d0
+	bcc.w	_LAB_4c71e
+	add.w	d0,d0
+	move.w	_JTAB_4c6ee(pc,d0.w),d0
+_LAB_4c71a:
+	jmp	_LAB_4c71c(pc,d0.w)
+_LAB_4c71c	equ	_LAB_4c71a+2
+_LAB_4c71e:
+	tst.b	d2
+	bne.w	_LAB_4c79c
+	moveq	#0,d0
+	move.b	121(a3),d0
+	bra.w	_LAB_4c788
+_LAB_4c72a:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#1,(a0)
+	bra.w	_LAB_4c79c
+_LAB_4c73e:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#2,(a0)
+	bra.w	_LAB_4c79c
+_LAB_4c752:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#3,(a0)
+	bra.w	_LAB_4c79c
+_LAB_4c766:
+	move.b	d2,d0
+	ext.w	d0
+	ext.l	d0
+	movea.l	d0,a0
+	adda.l	a3,a0
+	adda.l	#$83,a0
+	addq.b	#4,(a0)
+	bra.w	_LAB_4c79c
+_JTAB_4c77a:
+	dc.w	_LAB_4c72a-_LAB_4c79a
+	dc.w	_LAB_4c72a-_LAB_4c79a
+	dc.w	_LAB_4c73e-_LAB_4c79a
+	dc.w	_LAB_4c73e-_LAB_4c79a
+	dc.w	_LAB_4c752-_LAB_4c79a
+	dc.w	_LAB_4c752-_LAB_4c79a
+	dc.w	_LAB_4c766-_LAB_4c79a
+_LAB_4c788:
+	subi.w	#$13,d0
+	cmpi.w	#7,d0
+	bcc.w	_LAB_4c79c
+	add.w	d0,d0
+	move.w	_JTAB_4c77a(pc,d0.w),d0
+_LAB_4c798:
+	jmp	_LAB_4c79a(pc,d0.w)
+_LAB_4c79a	equ	_LAB_4c798+2
+_LAB_4c79c:
+	addq.b	#1,d4
+_LAB_4c79e:
+	cmpi.b	#6,d4
+	ble.w	_LAB_4c5e0
+	addq.b	#1,d2
+_LAB_4c7a8:
+	cmpi.b	#4,d2
+	ble.w	_LAB_4c5ca
+	movem.l	(sp)+,d2-d7/a2-a3
+	rts
 
 ; _FUN_4c7b6 [$4c7b6-$4c92e] is implemented in C (src/)
 
@@ -369,7 +624,7 @@ _LAB_4cda6:
 	move.l	a2,-(sp)
 	jsr	_FUN_4be16
 	move.l	a2,-(sp)
-	jsr	_FUN_4c584
+	jsr	_FUN_4c584(pc)
 	move.l	a2,-(sp)
 	jsr	_FUN_4c7b6
 	move.l	8(a2),_DAT_77d90(a4)

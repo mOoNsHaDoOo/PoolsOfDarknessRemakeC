@@ -20,6 +20,18 @@ convertiti), leggibile e commentato.
 | C generato | funzioni convertite automaticamente in `src/mXXXXX.c` (elenco in `c_funcs.txt`), ognuna **verificata per equivalenza** con l'originale dal test differenziale (`tools/difftest.py`) |
 | C leggibile | funzioni riscritte a mano con nomi, strutture e commenti (`src/rest.c`, ...), verificate allo stesso modo; strutture in `include/pod_structs.h`, nomi in `tools/names.json` |
 
+### Stato della conversione (ultimo giro)
+
+* 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
+  sono più prese per funzioni)
+* **1077 in C** (1026 generate, verificate dal test differenziale; 3 scritte a
+  mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
+  tramite le pragma dell'NDK 1.3); il build ibrido arriva all'intro e al
+  titolo in FS-UAE
+* 543 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+  passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
+  esclusi dal test differenziale (motivo in `c_skip.txt`)
+
 ## Struttura
 
 ```

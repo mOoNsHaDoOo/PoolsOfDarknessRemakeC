@@ -9,7 +9,6 @@
 	xdef	_FUN_48cbc
 	xdef	_FUN_48daa
 	xdef	_FUN_48f3e
-	xdef	_FUN_49e56
 	xdef	_FUN_4a206
 	xref	_FUN_4890a
 	xref	_FUN_4890c
@@ -40,6 +39,7 @@
 	xref	_FUN_49ca4
 	xref	_FUN_49d22
 	xref	_FUN_49d3a
+	xref	_FUN_49e56
 	xref	_FUN_4a02a
 	xref	_FUN_4a078
 	xref	_FUN_4a238
@@ -47,7 +47,6 @@
 	xref	_ALV_70222
 	xref	_ALV_70228
 	xref	_ALV_704d4
-	xref	_ALV_70570
 	xref	_ALV_70648
 	xref	_ALV_706a8
 	xref	_ALV_706cc
@@ -670,229 +669,7 @@ _LAB_490ac:
 
 ; _FUN_49d3a [$49d3a-$49e56] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_49e56   [$49e56]
-; called from: _FUN_4a02a
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_FUN_49e56:
-	link.w	a5,#$fffe
-	movem.l	d2-d7/a2,-(sp)
-	move.w	8(a5),d5
-	move.w	10(a5),d6
-	move.w	12(a5),d7
-	movea.w	14(a5),a2
-	move.w	d7,d0
-	sub.w	d5,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70570(a4)                     ; far call -> _FUN_3d07a
-	ext.w	d0
-	move.w	d0,d2
-	move.w	a2,d0
-	sub.w	d6,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70570(a4)                     ; far call -> _FUN_3d07a
-	ext.w	d0
-	move.w	d0,d3
-	clr.b	-2(a5)
-	moveq	#0,d4
-	addq.w	#4,sp
-_LAB_49e92:
-	tst.b	d4
-	bne.w	_LAB_4a016
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	bra.w	_LAB_49ffa
-_LAB_49ea2:
-	cmpa.w	d6,a2
-	bge.w	_LAB_49ece
-	cmp.w	d5,d7
-	ble.w	_LAB_49ece
-	move.w	d2,d0
-	muls.w	#$26a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_49ece
-	move.w	d2,d0
-	muls.w	#$6a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	bgt.w	_LAB_49ece
-	moveq	#1,d0
-	bra.w	_LAB_49ed0
-_LAB_49ece:
-	moveq	#0,d0
-_LAB_49ed0:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49ed6:
-	cmpa.w	d6,a2
-	ble.w	_LAB_49f02
-	cmp.w	d5,d7
-	ble.w	_LAB_49f02
-	move.w	d2,d0
-	muls.w	#$26a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_49f02
-	move.w	d2,d0
-	muls.w	#$6a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	bgt.w	_LAB_49f02
-	moveq	#1,d0
-	bra.w	_LAB_49f04
-_LAB_49f02:
-	moveq	#0,d0
-_LAB_49f04:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49f0a:
-	cmpa.w	d6,a2
-	ble.w	_LAB_49f36
-	cmp.w	d5,d7
-	bge.w	_LAB_49f36
-	move.w	d2,d0
-	muls.w	#$26a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_49f36
-	move.w	d2,d0
-	muls.w	#$6a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	bgt.w	_LAB_49f36
-	moveq	#1,d0
-	bra.w	_LAB_49f38
-_LAB_49f36:
-	moveq	#0,d0
-_LAB_49f38:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49f3e:
-	cmpa.w	d6,a2
-	bge.w	_LAB_49f6a
-	cmp.w	d5,d7
-	bge.w	_LAB_49f6a
-	move.w	d2,d0
-	muls.w	#$26a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_49f6a
-	move.w	d2,d0
-	muls.w	#$6a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	bgt.w	_LAB_49f6a
-	moveq	#1,d0
-	bra.w	_LAB_49f6c
-_LAB_49f6a:
-	moveq	#0,d0
-_LAB_49f6c:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49f72:
-	cmpa.w	d6,a2
-	bgt.w	_LAB_49f8a
-	move.w	d2,d0
-	muls.w	#$26a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	bgt.w	_LAB_49f8a
-	moveq	#1,d0
-	bra.w	_LAB_49f8c
-_LAB_49f8a:
-	moveq	#0,d0
-_LAB_49f8c:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49f90:
-	cmp.w	d5,d7
-	blt.w	_LAB_49fa8
-	move.w	d2,d0
-	muls.w	#$6a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_49fa8
-	moveq	#1,d0
-	bra.w	_LAB_49faa
-_LAB_49fa8:
-	moveq	#0,d0
-_LAB_49faa:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49fae:
-	cmpa.w	d6,a2
-	blt.w	_LAB_49fc6
-	move.w	d2,d0
-	muls.w	#$26a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	bgt.w	_LAB_49fc6
-	moveq	#1,d0
-	bra.w	_LAB_49fc8
-_LAB_49fc6:
-	moveq	#0,d0
-_LAB_49fc8:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_LAB_49fcc:
-	cmp.w	d5,d7
-	bgt.w	_LAB_49fe4
-	move.w	d2,d0
-	muls.w	#$6a,d0
-	ext.l	d0
-	divs.w	#$100,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_49fe4
-	moveq	#1,d0
-	bra.w	_LAB_49fe6
-_LAB_49fe4:
-	moveq	#0,d0
-_LAB_49fe6:
-	move.b	d0,d4
-	bra.w	_LAB_4a00a
-_JTAB_49fea:
-	dc.w	_LAB_49f72-_LAB_4a008
-	dc.w	_LAB_49ea2-_LAB_4a008
-	dc.w	_LAB_49f90-_LAB_4a008
-	dc.w	_LAB_49ed6-_LAB_4a008
-	dc.w	_LAB_49fae-_LAB_4a008
-	dc.w	_LAB_49f0a-_LAB_4a008
-	dc.w	_LAB_49fcc-_LAB_4a008
-	dc.w	_LAB_49f3e-_LAB_4a008
-_LAB_49ffa:
-	cmpi.w	#8,d0
-	bcc.w	_LAB_4a00a
-	add.w	d0,d0
-	move.w	_JTAB_49fea(pc,d0.w),d0
-_LAB_4a006:
-	jmp	_LAB_4a008(pc,d0.w)
-_LAB_4a008	equ	_LAB_4a006+2
-_LAB_4a00a:
-	tst.b	d4
-	bne.w	_LAB_4a012
-	addq.b	#1,-2(a5)
-_LAB_4a012:
-	bra.w	_LAB_49e92
-_LAB_4a016:
-	move.b	-2(a5),-1(a5)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	movem.l	(sp)+,d2-d7/a2
-	unlk	a5
-	rts
+; _FUN_49e56 [$49e56-$4a02a] is implemented in C (src/)
 
 ; _FUN_4a02a [$4a02a-$4a078] is implemented in C (src/)
 

@@ -34,159 +34,163 @@ void FUN_1dc30(WORD p1,UBYTE *p2)
 {
   WORD sVar1;
   
-  switch((BYTE)p1) {
-  case '\0':
-    if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
-       (*(UWORD *)(&DAT_7119e + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
-    }
-    if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
-       (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
-       (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -2;
-    }
-    if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
-       (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_71040)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_71040)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)(&DAT_71042)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-        (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_71042)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
-    }
-    if ((p2[0x71] == '\x12') &&
-       ((((p2[0x9f] != '\0' || (p2[0xa1] != '\0')) || (p2[0xa0] != '\0')) || (p2[0x9e] != '\0')))) {
-      sVar1 = FUN_3d4e0(100);
-      p2[0x7c] = (BYTE)sVar1 + '\x01';
-      if ((UBYTE)(&DAT_71044)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-          (UBYTE)p2[0x7c]) {
-        p2[0x7c] = (&DAT_71044)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+  if ((UWORD)(WORD)(BYTE)p1 < 6) {
+                    /* WARNING: Switch is manually overridden */
+    switch((WORD)(BYTE)p1) {
+    case 0:
+      if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
+         (*(UWORD *)(&DAT_7119e + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
       }
-    }
-    break;
-  case '\x01':
-    if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
-    }
-    if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_71046)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71046)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)(&DAT_71047)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-        (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71047)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
-    }
-    break;
-  case '\x02':
-    if (*(UWORD *)(p2 + 0x52) <= *(UWORD *)(&DAT_7119e + (LONG)(WORD)(BYTE)p2[0x58] * 10)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
-    }
-    if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
-    }
-    if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_71048)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71048)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)(&DAT_71049)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-        (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71049)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
-    }
-    if ((((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] < 0xd) && ((BYTE)p2[0x59] < '\t')) &&
-       ('\v' < (BYTE)p2[0x59])) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = 0xd;
-    }
-    break;
-  case '\x03':
-    if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -2;
-    }
-    if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_7104a)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104a)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)(&DAT_7104b)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-        (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104b)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
-    }
-    break;
-  case '\x04':
-    if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_7104c)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104c)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)(&DAT_7104d)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-        (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104d)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
-    }
-    break;
-  case '\x05':
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_7104e)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104e)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)(&DAT_7104f)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
-        (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104f)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
-    }
-    if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
-      p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
+         (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
+         (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -2;
+      }
+      if ((p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] != '\0') &&
+         (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52))) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_71040)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_71040)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)(&DAT_71042)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+          (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_71042)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      }
+      if ((p2[0x71] == '\x12') &&
+         ((((p2[0x9f] != '\0' || (p2[0xa1] != '\0')) || (p2[0xa0] != '\0')) || (p2[0x9e] != '\0'))))
+      {
+        sVar1 = FUN_3d4e0(100);
+        p2[0x7c] = (BYTE)sVar1 + '\x01';
+        if ((UBYTE)(&DAT_71044)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+            (UBYTE)p2[0x7c]) {
+          p2[0x7c] = (&DAT_71044)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+        }
+      }
+      break;
+    case 1:
+      if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
+      }
+      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_71046)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71046)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)(&DAT_71047)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+          (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71047)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      }
+      break;
+    case 2:
+      if (*(UWORD *)(p2 + 0x52) <= *(UWORD *)(&DAT_7119e + (LONG)(WORD)(BYTE)p2[0x58] * 10)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
+      }
+      if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
+      }
+      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + '\x01';
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_71048)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71048)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)(&DAT_71049)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+          (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_71049)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      }
+      if ((((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] < 0xd) && ((BYTE)p2[0x59] < '\t')) &&
+         ('\v' < (BYTE)p2[0x59])) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = 0xd;
+      }
+      break;
+    case 3:
+      if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -2;
+      }
+      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_7104a)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104a)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)(&DAT_7104b)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+          (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104b)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      }
+      break;
+    case 4:
+      if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2[0x58] * 10) < *(UWORD *)(p2 + 0x52)) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] + -1;
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_7104c)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104c)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)(&DAT_7104d)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+          (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104d)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      }
+      break;
+    case 5:
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_7104e)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104e)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)(&DAT_7104f)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
+          (UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] = (&DAT_7104f)[(LONG)(WORD)(BYTE)p2[0x58] * 0x10];
+      }
+      if ((UBYTE)p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] <
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6]) {
+        p2[(LONG)(WORD)(BYTE)p1 * 2 + 0x71] =
+             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2[0x59] * 6];
+      }
     }
   }
   return;
@@ -199,32 +203,35 @@ void FUN_1dc30(WORD p1,UBYTE *p2)
 void FUN_1e524(UBYTE *p1)
 
 {
-  switch(p1[0x58]) {
-  case 0:
-    p1[0xbe] = 2;
-    FUN_22fac(p1,0x5f,0,0xff,0);
-    break;
-  case 1:
-    p1[0xbe] = 2;
-    FUN_22fac(p1,0x12,0,0xff,0);
-    break;
-  case 2:
-    p1[0xbe] = 1;
-    FUN_22fac(p1,0x2f,0,0xff,0);
-    FUN_22fac(p1,0x1a,0,0xff,0);
-    FUN_22fac(p1,0x61,0,0xff,0);
-    break;
-  case 3:
-    p1[0xbe] = 1;
-    FUN_22fac(p1,0x30,0,0xff,0);
-    FUN_22fac(p1,7,0,0xff,0);
-    FUN_22fac(p1,0x61,0,0xff,0);
-    break;
-  case 4:
-    p1[0xbe] = 1;
-    FUN_22fac(p1,0x61,0,0xff,0);
-    break;
-  default:
+  if ((UWORD)(WORD)(BYTE)p1[0x58] < 5) {
+                    /* WARNING: Switch is manually overridden */
+    switch((WORD)(BYTE)p1[0x58]) {
+    case 0:
+      p1[0xbe] = 2;
+      FUN_22fac(p1,0x5f,0,0xff,0);
+      break;
+    case 1:
+      p1[0xbe] = 2;
+      FUN_22fac(p1,0x12,0,0xff,0);
+      break;
+    case 2:
+      p1[0xbe] = 1;
+      FUN_22fac(p1,0x2f,0,0xff,0);
+      FUN_22fac(p1,0x1a,0,0xff,0);
+      FUN_22fac(p1,0x61,0,0xff,0);
+      break;
+    case 3:
+      p1[0xbe] = 1;
+      FUN_22fac(p1,0x30,0,0xff,0);
+      FUN_22fac(p1,7,0,0xff,0);
+      FUN_22fac(p1,0x61,0,0xff,0);
+      break;
+    case 4:
+      p1[0xbe] = 1;
+      FUN_22fac(p1,0x61,0,0xff,0);
+    }
+  }
+  else {
     p1[0xbe] = 2;
   }
   return;

@@ -6,8 +6,19 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile CurrentPlayer;
+extern UBYTE * volatile DAT_733f6;
+extern UBYTE * volatile DAT_733fa;
+extern volatile BYTE DAT_757a2;
+extern volatile UBYTE DAT_757b0;
+extern volatile BYTE DAT_757c6;
+extern volatile UBYTE DAT_75cfc;
+extern volatile BYTE DAT_75e20;
 extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_75e26;
+extern volatile UBYTE DAT_75e27;
+extern volatile BYTE DAT_75e28;
+extern __far BYTE LAB_13f5a[];
+extern ULONG * volatile PartyList;
 
 /*
  * FUN_13a64   [$13a64, original module m137fa]
@@ -56,5 +67,160 @@ void FUN_13a64(UBYTE *p1)
   p2 = (WORD)cVar1;
   cVar1 = FUN_4958c((LONG)p1);
   FUN_48cbc((WORD)cVar1,p2);
+  return;
+}
+
+/*
+ * FUN_13b8e   [$13b8e, original module m137fa]
+ * called from: FUN_13a64
+ */
+void FUN_13b8e(UBYTE *p1)
+
+{
+    LONG frame_[8];   /* original stack frame: auStack_10=-$10, local_6=-$6, local_5=-$5 */
+  UBYTE bVar1;
+  BYTE cVar2;
+  LONG lVar3;
+  ULONG *puVar4;
+
+  
+  if (p1[0x184] == '\0') {
+    FUN_2aa5e(p1);
+  }
+  else if (**(BYTE **)(p1 + 0x40) == '\0') {
+    (*(BYTE *)((UBYTE *)frame_ + 10)) = '\0';
+    while ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
+      DAT_757b0 = 1;
+      FUN_13f6c(p1,&(*(UBYTE *)((UBYTE *)frame_ + 11)));
+      if (DAT_757c6 == '\0') {
+        if ((*(UBYTE *)((UBYTE *)frame_ + 11)) < 0xc) {
+                    /* WARNING: Switch is manually overridden */
+          switch((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)) + (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11))) {
+          case 0:
+            FUN_142c4(p1,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            break;
+          case 2:
+            FUN_1ad2a(p1,0xff,1,0,1,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)),((UBYTE *)((UBYTE *)frame_ + 0)));
+            break;
+          case 4:
+            DAT_757b0 = 2;
+            FUN_3190a((LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            FUN_18a0c(p1);
+            if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
+              FUN_2aef2();
+            }
+            break;
+          case 6:
+            FUN_19d44(0,0,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            break;
+          case 8:
+            cVar2 = FUN_4d01e(p1,0);
+            if (((cVar2 != '\0') || (bVar1 = FUN_4d01e(p1,3), 2 < bVar1)) &&
+               (*(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x13) < DAT_75e27)) {
+              FUN_18be8(p1);
+              (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
+            }
+            break;
+          case 10:
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa90(p1);
+            break;
+          case 0xc:
+            FUN_14848(p1);
+            FUN_381ee();
+            FUN_489ce();
+            FUN_3d7d0(200);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = '\x01';
+            FUN_1662c(p1);
+            break;
+          case 0xe:
+            *(UWORD *)(*(LONG *)(p1 + 0x40) + 4) = 1;
+            DAT_757a2 = DAT_75e20;
+            lVar3 = *(LONG *)(&DAT_75cfc + (LONG)(DAT_75e20 + 1) * 4);
+            while ((lVar3 != 0 && (DAT_757a2 < 'H'))) {
+              *(LONG *)(&DAT_75cfc + (LONG)(WORD)DAT_757a2 * 4) = lVar3;
+              DAT_757a2 = DAT_757a2 + '\x01';
+              lVar3 = *(LONG *)(&DAT_75cfc + (LONG)(DAT_757a2 + 1) * 4);
+            }
+            *(UBYTE **)(&DAT_75cfc + (LONG)(WORD)DAT_757a2 * 4) = p1;
+            DAT_75e20 = DAT_75e20 + -1;
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = '\x01';
+            break;
+          case 0x10:
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2b278(1);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
+            break;
+          case 0x12:
+            FUN_3149e(&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            FUN_18a0c(p1);
+            if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
+              FUN_2aef2();
+            }
+            break;
+          case 0x14:
+            FUN_14722();
+            break;
+          case 0x16:
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
+          }
+        }
+      }
+      else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 1) {
+L_13e66:
+        DAT_75e20 = DAT_75e20 + -1;
+        *(UWORD *)(*(LONG *)(p1 + 0x40) + 4) = 0x14;
+        for (puVar4 = PartyList; puVar4 != (ULONG *)0x0; puVar4 = (ULONG *)*puVar4) {
+          FUN_14848((UBYTE *)puVar4);
+        }
+        FUN_381ee();
+        FUN_3d7d0(200);
+        (*(BYTE *)((UBYTE *)frame_ + 10)) = '\x01';
+      }
+      else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0xd) {
+        DAT_75e28 = DAT_75e28 == '\0';
+        if ((UBYTE)DAT_75e28) {
+          FUN_29b9e((LONG)DAT_733f6);
+        }
+        else {
+          FUN_29b9e((LONG)DAT_733fa);
+        }
+      }
+      else {
+        if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x11) goto L_13e66;
+        if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x18) {
+          cVar2 = FUN_1b3b4();
+          if (cVar2 == '\0') {
+            FUN_29b9e((LONG)LAB_13f5a);
+          }
+          else {
+            FUN_49ca4(p1,3,0);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = '\x01';
+          }
+        }
+        else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x20) {
+          for (puVar4 = PartyList; puVar4 != (ULONG *)0x0; puVar4 = (ULONG *)*puVar4) {
+            if (*(UBYTE *)((LONG)puVar4 + 0x93) < 0x80) {
+              *(UBYTE *)((LONG)puVar4 + 0x185) = 0;
+            }
+          }
+        }
+        else if (((((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x81) || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x82)) || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x83)) ||
+                ((((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x84 || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x85)) ||
+                 (((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x86 || (((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x87 || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x88)))))))) {
+          FUN_142c4(p1,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(BYTE *)((UBYTE *)frame_ + 10)));
+        }
+      }
+      if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
+        FUN_49ca4(p1,2,1);
+        DAT_75e26 = 1;
+        FUN_29122(p1);
+      }
+    }
+  }
+  else {
+    bVar1 = **(UBYTE **)(p1 + 0x40);
+    **(UBYTE **)(p1 + 0x40) = 0;
+    FUN_46142((UWORD)bVar1,0,1,&(*(BYTE *)((UBYTE *)frame_ + 10)));
+    FUN_2aa5e(p1);
+  }
   return;
 }

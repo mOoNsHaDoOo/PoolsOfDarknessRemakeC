@@ -98,8 +98,9 @@ BYTE FUN_2b4d8(UBYTE *p1)
       bVar1 = p1[(LONG)(WORD)cVar4 + 0x9d];
       lVar3 = FUN_4d068((WORD)((ULONG)p1 >> 0x10),(WORD)p1,bVar1 + 1,(WORD)cVar4);
       bVar2 = (UBYTE)(&DAT_71ba0)[(LONG)(WORD)cVar4 + (LONG)(WORD)(BYTE)p1[0x58] * 7] <= bVar1;
-      if (!bVar2) {
-        switch(p1[0x58]) {
+      if ((!bVar2) && ((UWORD)(WORD)(BYTE)p1[0x58] < 5)) {
+                    /* WARNING: Switch is manually overridden */
+        switch((WORD)(BYTE)p1[0x58]) {
         case 0:
           if ((cVar4 == '\x02') &&
              (((bVar1 == 6 && (p1[0x71] == '\x11')) || ((bVar1 == 5 && ((UBYTE)p1[0x71] < 0x11))))))

@@ -136,7 +136,14 @@ def main():
             if r == 4 and rc:
                 r = 4
         name = names.get(fa, 'FUN_%05x' % fa)
-        L.append('FUNC 0x%x %s %d %s' % (fa, name, r, ' '.join((str(s) + ('p' if k == 'ptr' else '')) for o, s, k in fr['params'])))
+        ps = fr['params']
+        va = ''
+        if ps and ps[-1][2] == 'addr':
+            # the address of the last parameter is taken: va_start of a
+            # variadic function (printf family): fixed part only + '...'
+            ps = ps[:-1]
+            va = ' ...'
+        L.append('FUNC 0x%x %s %d %s%s' % (fa, name, r, ' '.join((str(s) + ('p' if k == 'ptr' else '')) for o, s, k in ps), va))
     for a, t in sorted(p.alv.items()):
         L.append('ALV 0x%x 0x%x' % (a, t))
     # switch tables known to the disassembler: jump table overrides

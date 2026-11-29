@@ -170,22 +170,25 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
     if (p1 == 0x11) {
       do {
         bVar1 = true;
-        switch(p2) {
-        case 0:
-          DAT_75f22 = 0;
-          break;
-        case 1:
-          DAT_75f22 = 2;
-          break;
-        case 2:
-          DAT_75f22 = 4;
-          break;
-        case 3:
-          DAT_75f22 = 6;
-          break;
-        default:
+        if ((UWORD)p2 < 4) {
+                    /* WARNING: Switch is manually overridden */
+          switch(p2) {
+          case 0:
+            DAT_75f22 = 0;
+            break;
+          case 1:
+            DAT_75f22 = 2;
+            break;
+          case 2:
+            DAT_75f22 = 4;
+            break;
+          case 3:
+            DAT_75f22 = 6;
+          }
+        }
+        else {
           bVar1 = false;
-          p2 = p2 + -4;
+          p2 = p2 - 4;
         }
       } while (!bVar1);
       DAT_7743b = 1;

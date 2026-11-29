@@ -81,18 +81,19 @@ void FUN_3430c(UBYTE *p1,WORD p2,WORD p3,WORD p4)
         cVar3 = FUN_34528(p1,(WORD)cVar6);
         uVar7 = (UWORD)(UBYTE)((BYTE)uVar7 + cVar3 * bVar8);
       }
-      else {
-        switch(cVar6) {
-        case '\0':
-        case '\x04':
-        case '\x06':
+      else if ((UWORD)(WORD)cVar6 < 7) {
+                    /* WARNING: Switch is manually overridden */
+        switch((WORD)cVar6) {
+        default:
           bVar5 = 2;
           break;
-        case '\x02':
-        case '\x03':
+        case 1:
+          break;
+        case 2:
+        case 3:
           bVar5 = 3;
           break;
-        case '\x05':
+        case 5:
           bVar5 = 1;
         }
       }
@@ -159,26 +160,24 @@ BYTE FUN_34528(UBYTE *p1,WORD p2)
   BYTE cVar1;
   
   cVar1 = (&DAT_7130a)[(WORD)(UWORD)(UBYTE)p1[0x79]];
-  if (((((BYTE)p2 == '\x02') || ((BYTE)p2 == '\x04')) || ((BYTE)p2 == '\x03')) ||
-     ((BYTE)p2 == '\x01')) {
-    switch(p1[0x79]) {
-    case 0x11:
+  if ((((((BYTE)p2 == '\x02') || ((BYTE)p2 == '\x04')) || ((BYTE)p2 == '\x03')) ||
+      ((BYTE)p2 == '\x01')) && ((UBYTE)p1[0x79] - 0x11 < 9)) {
+                    /* WARNING: Switch is manually overridden */
+    switch((UBYTE)p1[0x79] - 0x11) {
+    case 0:
       cVar1 = cVar1 + '\x01';
       break;
-    case 0x12:
+    case 1:
       cVar1 = cVar1 + '\x02';
       break;
-    case 0x13:
-    case 0x14:
+    case 2:
+    case 3:
       cVar1 = cVar1 + '\x03';
       break;
-    case 0x15:
-    case 0x16:
-    case 0x17:
+    default:
       cVar1 = cVar1 + '\x04';
       break;
-    case 0x18:
-    case 0x19:
+    case 7:
       cVar1 = cVar1 + '\x05';
     }
   }
@@ -192,23 +191,29 @@ BYTE FUN_34528(UBYTE *p1,WORD p2)
 void FUN_34c80(WORD p1,WORD p2)
 
 {
-  switch(p2) {
-  default:
+  if (p2 + 2U < 5) {
+                    /* WARNING: Switch is manually overridden */
+    switch(p2 + 2U) {
+    case 0:
+      FUN_345ec(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
+                *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      break;
+    case 1:
+      FUN_345ec(*(WORD *)(DAT_74e20 + 10) + -1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      break;
+    case 2:
+      goto switchD_00034d3a_caseD_0;
+    case 3:
+      FUN_345ec(*(WORD *)(DAT_74e20 + 10) + 1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      break;
+    case 4:
+      FUN_345ec(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
+                *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+    }
+  }
+  else {
+switchD_00034d3a_caseD_0:
     FUN_345ec(*(WORD *)(DAT_74e20 + 10),*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-    break;
-  case 1:
-    FUN_345ec(*(WORD *)(DAT_74e20 + 10) + 1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-    break;
-  case 2:
-    FUN_345ec(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
-              *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-    break;
-  case -2:
-    FUN_345ec(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
-              *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-    break;
-  case -1:
-    FUN_345ec(*(WORD *)(DAT_74e20 + 10) + -1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
   }
   return;
 }

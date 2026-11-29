@@ -15,7 +15,6 @@ extern volatile UBYTE DAT_71327;
 extern volatile UBYTE DAT_71328;
 extern volatile UBYTE DAT_71329;
 extern volatile UBYTE DAT_7147c;
-extern volatile UBYTE DAT_7189e;
 extern volatile UBYTE DAT_71de0;
 extern volatile UBYTE DAT_71e7a;
 extern volatile UBYTE DAT_71eac;
@@ -69,9 +68,10 @@ void FUN_4be54(UBYTE *p1)
     if (0x1d < bVar2) {
       bVar2 = 0x1d;
     }
-    if (bVar2 != 0) {
-      switch(cVar5) {
-      case '\0':
+    if ((bVar2 != 0) && ((UWORD)(WORD)cVar5 < 6)) {
+                    /* WARNING: Switch is manually overridden */
+      switch((WORD)cVar5) {
+      case 0:
         FUN_4c462(p1);
         for (uVar3 = 1; (UBYTE)uVar3 < 0x7f; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
           if (((&SpellTable)[uVar3 * 0x10] == '\0') &&
@@ -82,7 +82,7 @@ void FUN_4be54(UBYTE *p1)
           }
         }
         break;
-      case '\x03':
+      case 3:
         if (8 < bVar2) {
           for (uVar4 = 1; (UBYTE)uVar4 < 5; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
             p1[(LONG)(WORD)(uVar4 - 1) + 0x169] =
@@ -101,7 +101,7 @@ void FUN_4be54(UBYTE *p1)
           }
         }
         break;
-      case '\x04':
+      case 4:
         if (7 < bVar2) {
           for (uVar4 = 1; (UBYTE)uVar4 < 5; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
             p1[(LONG)(WORD)(uVar4 - 1) + 0x172] =
@@ -130,7 +130,7 @@ void FUN_4be54(UBYTE *p1)
           }
         }
         break;
-      case '\x05':
+      case 5:
         for (uVar4 = 1; (UBYTE)uVar4 < 10; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
           p1[(LONG)(WORD)(uVar4 - 1) + 0x17b] =
                (&DAT_7147c)
@@ -177,23 +177,26 @@ void FUN_4c210(UBYTE *p1)
     if ((UBYTE)p1[0x89] < bVar2) {
       p1[0x89] = bVar2;
     }
-    switch(cVar3) {
-    case '\x01':
-    case '\x02':
-    case '\x03':
-      if (6 < bVar2) {
-        p1[0xab] = 3;
-      }
-      if (0xc < bVar2) {
-        p1[0xab] = 4;
-      }
-      break;
-    case '\x04':
-      if (7 < bVar2) {
-        p1[0xab] = 3;
-      }
-      if (0xe < bVar2) {
-        p1[0xab] = 4;
+    if ((UWORD)(WORD)cVar3 < 5) {
+                    /* WARNING: Switch is manually overridden */
+      switch((WORD)cVar3) {
+      case 0:
+        break;
+      default:
+        if (6 < bVar2) {
+          p1[0xab] = 3;
+        }
+        if (0xc < bVar2) {
+          p1[0xab] = 4;
+        }
+        break;
+      case 4:
+        if (7 < bVar2) {
+          p1[0xab] = 3;
+        }
+        if (0xe < bVar2) {
+          p1[0xab] = 4;
+        }
       }
     }
   }
@@ -226,31 +229,35 @@ void FUN_4c210(UBYTE *p1)
   if (cVar3 != '\0') {
     for (cVar3 = '\0'; cVar3 < '\a'; cVar3 = cVar3 + '\x01') {
       bVar2 = p1[(LONG)(WORD)cVar3 + 0xa4];
-      switch(cVar3) {
-      case '\x02':
-      case '\x03':
-        if (bVar2 < 0xd) {
-          if (6 < bVar2) {
-            p1[0xab] = 3;
+      if ((WORD)cVar3 - 2U < 5) {
+                    /* WARNING: Switch is manually overridden */
+        switch((WORD)cVar3 - 2U) {
+        default:
+          if (bVar2 < 0xd) {
+            if (6 < bVar2) {
+              p1[0xab] = 3;
+            }
           }
-        }
-        else {
-          p1[0xab] = 4;
-        }
-        break;
-      case '\x04':
-        if (bVar2 < 0xf) {
-          if (7 < bVar2) {
-            p1[0xab] = 3;
+          else {
+            p1[0xab] = 4;
           }
-        }
-        else {
-          p1[0xab] = 4;
-        }
-        break;
-      case '\x06':
-        if (bVar2 != 0) {
-          FUN_4c7b6(p1);
+          break;
+        case 2:
+          if (bVar2 < 0xf) {
+            if (7 < bVar2) {
+              p1[0xab] = 3;
+            }
+          }
+          else {
+            p1[0xab] = 4;
+          }
+          break;
+        case 3:
+          break;
+        case 4:
+          if (bVar2 != 0) {
+            FUN_4c7b6(p1);
+          }
         }
       }
     }
@@ -307,94 +314,6 @@ void FUN_4c462(UBYTE *p1)
     }
     if ((UBYTE)p1[0x75] < 0x12) {
       p1[0x16f] = 0;
-    }
-  }
-  return;
-}
-
-/*
- * FUN_4c584   [$4c584, original module m4be16]
- * called from: FUN_1ef0e, FUN_4c210, FUN_4ca76
- */
-void FUN_4c584(UBYTE *p1)
-
-{
-  UBYTE bVar1;
-  BYTE cVar2;
-  BYTE cVar3;
-  LONG lVar4;
-  UBYTE bVar5;
-  
-  bVar5 = false;
-  lVar4 = *(LONG *)(p1 + 8);
-  while ((lVar4 != 0 && (!bVar5))) {
-    if ((0x80 < *(UBYTE *)(lVar4 + 0x41)) && (*(BYTE *)(lVar4 + 0x35) != '\0')) {
-      bVar5 = (*(UBYTE *)(lVar4 + 0x41) & 0x7f) == 6;
-    }
-    lVar4 = *(LONG *)(lVar4 + 0x2a);
-  }
-  for (cVar2 = '\0'; cVar2 < '\x05'; cVar2 = cVar2 + '\x01') {
-    p1[(LONG)(WORD)cVar2 + 0x83] = 0x14;
-    for (cVar3 = '\0'; cVar3 < '\a'; cVar3 = cVar3 + '\x01') {
-      bVar1 = FUN_4d01e(p1,(WORD)cVar3);
-      if (bVar1 != 0) {
-        if (0x15 < bVar1) {
-          bVar1 = 0x15;
-        }
-        if ((UBYTE)(&DAT_7189e)
-                  [(LONG)(WORD)cVar2 + (LONG)(WORD)(UWORD)bVar1 * 5 + (LONG)(WORD)cVar3 * 0x6e] <
-            (UBYTE)p1[(LONG)(WORD)cVar2 + 0x83]) {
-          p1[(LONG)(WORD)cVar2 + 0x83] =
-               (&DAT_7189e)
-               [(LONG)(WORD)cVar2 + (LONG)(WORD)(UWORD)bVar1 * 5 + (LONG)(WORD)cVar3 * 0x6e];
-        }
-        if ((cVar2 == '\0') && (bVar5)) {
-          switch(p1[0x79]) {
-          case 4:
-          case 5:
-          case 6:
-            p1[0x83] = p1[0x83] + '\x01';
-            break;
-          case 7:
-          case 8:
-          case 9:
-          case 10:
-            p1[0x83] = p1[0x83] + '\x02';
-            break;
-          case 0xb:
-          case 0xc:
-          case 0xd:
-            p1[0x83] = p1[0x83] + '\x03';
-            break;
-          case 0xe:
-          case 0xf:
-          case 0x10:
-          case 0x11:
-            p1[0x83] = p1[0x83] + '\x04';
-            break;
-          case 0x12:
-            p1[0x83] = p1[0x83] + '\x05';
-          }
-        }
-        if (cVar2 == '\0') {
-          switch(p1[0x79]) {
-          case 0x13:
-          case 0x14:
-            p1[0x83] = p1[0x83] + '\x01';
-            break;
-          case 0x15:
-          case 0x16:
-            p1[0x83] = p1[0x83] + '\x02';
-            break;
-          case 0x17:
-          case 0x18:
-            p1[0x83] = p1[0x83] + '\x03';
-            break;
-          case 0x19:
-            p1[0x83] = p1[0x83] + '\x04';
-          }
-        }
-      }
     }
   }
   return;

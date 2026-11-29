@@ -20,44 +20,47 @@ BYTE FUN_44fde(UBYTE *p1,WORD p2,WORD p3)
   UBYTE bVar3;
   
   cVar1 = '\0';
-  switch((&SpellTable)[(ULONG)((UBYTE)p2 & 0x7f) * 0x10]) {
-  case 0:
-    if (((UBYTE)p1[0x75] < 9) ||
-       ((cVar1 = FUN_4d01e(p1,0), cVar1 == '\0' && (bVar3 = FUN_4d01e(p1,3), bVar3 < 9)))) {
-      cVar1 = '\0';
-    }
-    else {
-      cVar1 = '\x01';
-    }
-    break;
-  case 1:
-    if (((UBYTE)p1[0x75] < 9) || (cVar1 = FUN_4d01e(p1,4), cVar1 == '\0')) {
-      cVar1 = '\0';
-    }
-    else {
-      cVar1 = '\x01';
-    }
-    break;
-  case 2:
-    cVar1 = '\0';
-    if (8 < (UBYTE)p1[0x73]) {
-      cVar2 = FUN_4d01e(p1,5);
-      cVar1 = '\0';
-      if ((cVar2 != '\0') &&
-         (((p1[0x58] != '\x05' || (*(LONG *)(p1 + 0x14) == 0)) || (DAT_75b12 != '\x05')))) {
+  if ((UWORD)(WORD)(BYTE)(&SpellTable)[(ULONG)((UBYTE)p2 & 0x7f) * 0x10] < 5) {
+                    /* WARNING: Switch is manually overridden */
+    switch((WORD)(BYTE)(&SpellTable)[(ULONG)((UBYTE)p2 & 0x7f) * 0x10]) {
+    case 0:
+      if (((UBYTE)p1[0x75] < 9) ||
+         ((cVar1 = FUN_4d01e(p1,0), cVar1 == '\0' && (bVar3 = FUN_4d01e(p1,3), bVar3 < 9)))) {
+        cVar1 = '\0';
+      }
+      else {
         cVar1 = '\x01';
       }
-      bVar3 = FUN_4d01e(p1,4);
-      if (8 < bVar3) {
+      break;
+    case 1:
+      if (((UBYTE)p1[0x75] < 9) || (cVar1 = FUN_4d01e(p1,4), cVar1 == '\0')) {
+        cVar1 = '\0';
+      }
+      else {
         cVar1 = '\x01';
       }
-      if (((BYTE)p3 != '\0') && (bVar3 = FUN_4d01e(p1,6), 10 < bVar3)) {
-        cVar1 = '\x01';
+      break;
+    case 2:
+      cVar1 = '\0';
+      if (8 < (UBYTE)p1[0x73]) {
+        cVar2 = FUN_4d01e(p1,5);
+        cVar1 = '\0';
+        if ((cVar2 != '\0') &&
+           (((p1[0x58] != '\x05' || (*(LONG *)(p1 + 0x14) == 0)) || (DAT_75b12 != '\x05')))) {
+          cVar1 = '\x01';
+        }
+        bVar3 = FUN_4d01e(p1,4);
+        if (8 < bVar3) {
+          cVar1 = '\x01';
+        }
+        if (((BYTE)p3 != '\0') && (bVar3 = FUN_4d01e(p1,6), 10 < bVar3)) {
+          cVar1 = '\x01';
+        }
       }
+      break;
+    case 4:
+      cVar1 = '\0';
     }
-    break;
-  case 4:
-    cVar1 = '\0';
   }
   return cVar1;
 }

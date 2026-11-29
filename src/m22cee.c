@@ -6,6 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE DAT_70e5b;
+extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_762a1;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_775a2;
@@ -47,6 +48,69 @@ BYTE FUN_22cee(UBYTE *p1,WORD p2)
     }
   }
   return bVar2;
+}
+
+/*
+ * FUN_22d80   [$22d80, original module m22cee]
+ * called from: FUN_18eae, FUN_43b38, FUN_45e88
+ */
+BYTE FUN_22d80(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  WORD sVar3;
+  BYTE cVar4;
+  BYTE cVar5;
+  
+  bVar2 = false;
+  cVar5 = '\0';
+  FUN_230be(p1);
+  sVar3 = FUN_22f4e(1,0x14);
+  DAT_76952 = (BYTE)sVar3;
+  if ('\x01' < DAT_76952) {
+    DAT_77900 = '\x10' < DAT_76952;
+    if (DAT_76952 == '\x14') {
+      DAT_76952 = 'd';
+    }
+    FUN_22176(10,(UBYTE *)&p1);
+    FUN_22176(0x10,(UBYTE *)&p2);
+    if (p1[0x5f] == '\0') {
+      cVar4 = *(BYTE *)(DAT_757ac + 0x2f);
+      bVar1 = *(UBYTE *)(DAT_757ac + 0x27);
+      if (bVar1 < 6) {
+                    /* WARNING: Switch is manually overridden */
+        switch((UWORD)bVar1 + (UWORD)bVar1) {
+        case 2:
+          cVar4 = cVar4 + '\x02';
+          break;
+        case 4:
+          cVar4 = cVar4 + '\x01';
+          break;
+        case 8:
+          cVar4 = cVar4 + -1;
+          break;
+        case 10:
+          cVar4 = cVar4 + -2;
+        }
+      }
+    }
+    else {
+      cVar4 = *(BYTE *)(DAT_757ac + 1);
+    }
+    if ((-1 < DAT_76952) &&
+       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)cVar4 + (UWORD)(UBYTE)p1[0x186] + (WORD)DAT_76952))) {
+      bVar2 = true;
+      cVar5 = '\x01';
+    }
+    if ((DAT_77900 == '\0') || (!bVar2)) {
+      DAT_77900 = 0;
+    }
+    else {
+      DAT_77900 = 1;
+    }
+  }
+  return cVar5;
 }
 
 /*
