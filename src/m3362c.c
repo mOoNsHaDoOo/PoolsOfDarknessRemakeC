@@ -39,7 +39,7 @@ void ChooseCoinType(WORD p1)
   
   do {
     if ((BYTE)p1 != '\0') {
-      FUN_30f1c();
+      ShowMoney();
     }
     (*(Player * *)((UBYTE *)frame_ + 90)) = (Player *)0x0;
     (*(Player * *)((UBYTE *)frame_ + 86)) = (Player *)0x0;
@@ -90,9 +90,9 @@ void ChooseCoinType(WORD p1)
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 9;
       (*(UBYTE *)((UBYTE *)frame_ + 1)) = 0xf;
     }
-    cVar5 = FUN_39b60((LONG)DAT_732d2,DAT_734e6,sVar3,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 2)),
-                      0x26,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)),(UBYTE *)(*(Player * *)((UBYTE *)frame_ + 90)),1,1,&(*(UBYTE *)((UBYTE *)frame_ + 81)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 94)),
-                      (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 86)));
+    cVar5 = ListMenu((LONG)DAT_732d2,DAT_734e6,sVar3,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 2)),0x26
+                     ,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)),(*(Player * *)((UBYTE *)frame_ + 90)),1,1,&(*(UBYTE *)((UBYTE *)frame_ + 81)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 94)),
+                     (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 86)));
     if ((((*(Player * *)((UBYTE *)frame_ + 86)) == (Player *)0x0) || (cVar5 == 1)) ||
        ((DAT_757c6 != '\0' && (cVar5 == 0x1b)))) {
       bVar1 = true;

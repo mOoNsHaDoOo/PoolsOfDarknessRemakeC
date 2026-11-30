@@ -63,7 +63,7 @@ void FUN_4134a(void)
   else {
     bVar3 = (p1->hp_max - p1->hp) - (BYTE)uVar1;
   }
-  cVar2 = FUN_23b9e(p1,(UWORD)bVar3,0);
+  cVar2 = HealPlayer(p1,(UWORD)bVar3,0);
   if (cVar2 != '\0') {
     PlayerMessage(p1,"is Healed",10,0);
   }

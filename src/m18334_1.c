@@ -74,7 +74,7 @@ void CombatStep(Player *p1,WORD p2)
   }
   p1->turn->attacks_received = 0;
   p1->turn->off_facing_sum = 0;
-  FUN_3faf0(0xb);
+  PlaySound(0xb);
   GuardAttacks(p1);
   if ((p1->active == 0) || (cVar6 = FUN_292ca(p1), cVar6 != '\0')) {
     p1->turn->movement_left = 0;

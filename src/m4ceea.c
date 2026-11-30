@@ -93,7 +93,7 @@ BYTE FUN_4cfd6(Player *p1)
 
 /*
  * FormerClassActive   [$4cff8, original module m4ceea]
- * called from: ClassLevel, FUN_33cd2, FUN_33d30, FUN_4c210, TrainCharacter
+ * called from: CanCureDisease, CanLayOnHands, ClassLevel, FUN_4c210, TrainCharacter
  */
 BYTE FormerClassActive(Player *p1)
 

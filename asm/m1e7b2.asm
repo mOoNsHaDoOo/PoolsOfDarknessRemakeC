@@ -415,7 +415,7 @@ _LAB_1eafc:
 	move.w	#7,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	jsr	_ALV_703cc(a4)                     ; far call -> _ShowCombatStats
-	jsr	_ALV_703c6(a4)                     ; far call -> _FUN_30f1c
+	jsr	_ALV_703c6(a4)                     ; far call -> _ShowMoney
 	lea	20(sp),sp
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5

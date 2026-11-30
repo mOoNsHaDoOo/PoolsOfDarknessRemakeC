@@ -11,10 +11,10 @@ extern volatile BYTE DAT_74ff7;
 extern Player * volatile DAT_74ff8;
 
 /*
- * FUN_3faf0   [$3faf0, original module m3faf0]
+ * PlaySound   [$3faf0, original module m3faf0]
  * called from: AffectSpellTargets, BreathLightning, CastSpell, CombatStep, CombatantFalls, EclParlay, FUN_273d8, FUN_2b6c6 ...
  */
-void FUN_3faf0(WORD p1)
+void PlaySound(WORD p1)
 
 {
   BYTE cVar1;

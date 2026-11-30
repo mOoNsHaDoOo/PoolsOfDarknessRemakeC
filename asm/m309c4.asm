@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_ShowCharacterSheet
-	xref	_FUN_30f1c
+	xref	_ShowMoney
 	xref	_ShowCombatStats
 	xref	_FUN_312d2
 	xref	_ALV_701b6
@@ -30,7 +30,7 @@
 
 ;----------------------------------------------------------------------
 ; _ShowCharacterSheet   [$309c4]
-; called from: $703c2, _CharacterViewMenu, _FUN_1eb3e, _FUN_33d78, _FUN_3b170, _PaladinCureDisease, _TradeMoney
+; called from: $703c2, _CharacterViewMenu, _FUN_1eb3e, _FUN_3b170, _LayOnHands, _PaladinCureDisease, _TradeMoney
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ShowCharacterSheet:
@@ -431,7 +431,7 @@ _LAB_30e22:
 _LAB_30e50:
 	cmpi.b	#5,d3
 	ble.w	_LAB_30da0
-	jsr	_FUN_30f1c
+	jsr	_ShowMoney
 	jsr	_ShowCombatStats
 	movea.l	_SheetPlayer(a4),a0
 	tst.l	12(a0)

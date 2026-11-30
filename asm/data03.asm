@@ -53,7 +53,7 @@
 	xref	_ReadMonsterRecord
 	xref	_FUN_36856
 	xref	_FUN_36d62
-	xref	_FUN_37260
+	xref	_ChooseSaveSlot
 	xref	_AddToParty
 	xref	_FUN_37432
 	xref	_FUN_37446
@@ -86,9 +86,9 @@
 	xref	_FUN_3920c
 	xref	_FUN_394a8
 	xref	_FUN_395e0
-	xref	_FUN_39666
+	xref	_WaitContinue
 	xref	_ChooseMenu
-	xref	_FUN_39b60
+	xref	_ListMenu
 	xref	_FUN_3b170
 	xref	_FUN_3b4f8
 	xref	_FUN_3b63e
@@ -120,7 +120,7 @@ _ALV_70444:
 _ALV_7044a:
 	jmp	_FUN_36d62
 _ALV_70450:
-	jmp	_FUN_37260
+	jmp	_ChooseSaveSlot
 _ALV_70456:
 	jmp	_AddToParty
 _ALV_7045c:
@@ -186,11 +186,11 @@ _ALV_7050a:
 _ALV_70510:
 	jmp	_FUN_395e0
 _ALV_70516:
-	jmp	_FUN_39666
+	jmp	_WaitContinue
 _ALV_7051c:
 	jmp	_ChooseMenu
 _ALV_70522:
-	jmp	_FUN_39b60
+	jmp	_ListMenu
 _ALV_70528:
 	jmp	_FUN_3b170
 _ALV_7052e:

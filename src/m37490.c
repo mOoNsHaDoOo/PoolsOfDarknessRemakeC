@@ -10,7 +10,7 @@ extern __far BYTE LAB_374cc[];
 
 /*
  * FUN_37490   [$37490, original module m37490]
- * called from: FUN_37260, VaultMenu
+ * called from: ChooseSaveSlot, VaultMenu
  */
 void FUN_37490(void)
 

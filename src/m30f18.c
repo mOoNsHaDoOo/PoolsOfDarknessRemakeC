@@ -9,10 +9,10 @@ extern Player * volatile CurrentPlayer;
 extern void * volatile DAT_73252;
 
 /*
- * FUN_30f1c   [$30f1c, original module m30f18]
+ * ShowMoney   [$30f1c, original module m30f18]
  * called from: CharacterViewMenu, ChooseCoinType, FUN_1e7b2, ShowCharacterSheet, TradeMoney
  */
-void FUN_30f1c(void)
+void ShowMoney(void)
 
 {
   LONG p2;

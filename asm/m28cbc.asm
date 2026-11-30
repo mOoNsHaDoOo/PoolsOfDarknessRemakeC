@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_LAB_28e2e
-	xdef	_FUN_28e32
-	xref	_FUN_28cbc
+	xdef	_ShowPartyList
+	xref	_PrintPartyRow
 	xref	_PrintArmorClass
 	xref	_PrintHitPoints
 	xref	_PrintPlayerName
@@ -23,16 +23,16 @@
 
 	section	text,code
 
-; _FUN_28cbc [$28cbc-$28e2e] is implemented in C (src/)
+; _PrintPartyRow [$28cbc-$28e2e] is implemented in C (src/)
 _LAB_28e2e:
 	dc.b	$25,$73,$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_28e32   [$28e32]
-; called from: $701c4, _AskAreYouSure, _EclAddExperience, _EclAddNpc, _EclClearBox, _EclDump, _EclLoadFiles, _ExploreMenu ...
+; _ShowPartyList   [$28e32]
+; called from: $701c4, _AskAreYouSure, _ChooseCharacter, _EclAddExperience, _EclAddNpc, _EclClearBox, _EclDump, _EclLoadFiles ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_28e32:
+_ShowPartyList:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	28(sp),a3
 	cmpi.b	#3,_GameMode(a4)

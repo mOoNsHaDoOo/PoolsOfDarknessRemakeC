@@ -112,7 +112,7 @@ void FUN_12dec(WORD p1)
   if (0x11f < DAT_75b14) {
     bVar1 = false;
     for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-      cVar2 = FUN_23b9e(p1_00,1,0);
+      cVar2 = HealPlayer(p1_00,1,0);
       if (cVar2 != '\0') {
         bVar1 = true;
       }
@@ -122,7 +122,7 @@ void FUN_12dec(WORD p1)
     }
     PrintAt(1,0x13,10,0,(LONG)LAB_12e66 /* "The Whole Party Is Healed" */);
     if (bVar1) {
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
     }
     WaitGameSpeed();
     FUN_29ca6();

@@ -203,7 +203,7 @@ void FUN_4efd4(void)
 
 /*
  * FUN_4efdc   [$4efdc, original module m4e6aa]
- * called from: FUN_3faf0, FUN_4efd4, FUN_4f248, FUN_4f354
+ * called from: FUN_4efd4, FUN_4f248, FUN_4f354, PlaySound
  */
 void FUN_4efdc(void)
 
@@ -222,7 +222,7 @@ void FUN_4efdc(void)
 
 /*
  * FUN_4f008   [$4f008, original module m4e6aa]
- * called from: FUN_3faf0, FUN_4e304, FUN_4e340, FUN_4f036, FUN_4f248, FUN_4f3b6
+ * called from: FUN_4e304, FUN_4e340, FUN_4f036, FUN_4f248, FUN_4f3b6, PlaySound
  */
 BYTE FUN_4f008(void)
 
@@ -241,7 +241,7 @@ BYTE FUN_4f008(void)
 
 /*
  * FUN_4f05e   [$4f05e, original module m4e6aa]
- * called from: FUN_3d7d0, FUN_3faf0, FUN_4e2f2, FUN_4e304, FUN_4e340, FUN_4e376, FUN_4fa6e
+ * called from: FUN_3d7d0, FUN_4e2f2, FUN_4e304, FUN_4e340, FUN_4e376, FUN_4fa6e, PlaySound
  */
 void FUN_4f05e(void)
 

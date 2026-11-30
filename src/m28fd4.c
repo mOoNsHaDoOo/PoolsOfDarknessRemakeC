@@ -19,7 +19,7 @@ extern __far BYTE LAB_292c0[];
 
 /*
  * PrintArmorClass   [$28fd4, original module m28fd4]
- * called from: FUN_28cbc, FUN_28e32, FUN_29122, ShowCombatStats
+ * called from: FUN_29122, PrintPartyRow, ShowCombatStats, ShowPartyList
  */
 void PrintArmorClass(Player *p1,WORD p2,WORD p3)
 
@@ -46,7 +46,7 @@ void PrintArmorClass(Player *p1,WORD p2,WORD p3)
 
 /*
  * PrintHitPoints   [$2906e, original module m28fd4]
- * called from: FUN_28cbc, FUN_28e32, FUN_29122, FUN_3b3b8, ShowCombatStats
+ * called from: FUN_29122, FUN_3b3b8, PrintPartyRow, ShowCombatStats, ShowPartyList
  */
 void PrintHitPoints(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 

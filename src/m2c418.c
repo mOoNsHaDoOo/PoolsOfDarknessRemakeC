@@ -137,7 +137,7 @@ void FUN_2c53c(WORD p1)
 
 /*
  * FUN_2c564   [$2c564, original module m2c418]
- * called from: AnimateMissile, FUN_27180, FUN_278cc, FUN_38a84, FUN_39b60, LoadGameMenu, ShowCombatHit
+ * called from: AnimateMissile, FUN_27180, FUN_278cc, FUN_38a84, ListMenu, LoadGameMenu, ShowCombatHit
  */
 void FUN_2c564(WORD p1)
 

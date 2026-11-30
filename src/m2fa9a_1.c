@@ -19,6 +19,6 @@ void EclDump(void)
   EclPC++;
   RemoveCurrentMember(0,1);
   DAT_74e14 = CurrentPlayer;
-  FUN_28e32(CurrentPlayer);
+  ShowPartyList(CurrentPlayer);
   return;
 }

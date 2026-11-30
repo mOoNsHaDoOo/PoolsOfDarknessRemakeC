@@ -17,10 +17,10 @@ extern __far BYTE LAB_28e2e[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_28cbc   [$28cbc, original module m28cbc]
- * called from: AltMenu, CampMagicMenu, CampMenu, ExploreMenu, FUN_1153c, FUN_2121e, FUN_2428c, FUN_24da8 ...
+ * PrintPartyRow   [$28cbc, original module m28cbc]
+ * called from: AltMenu, CampMagicMenu, CampMenu, DifficultyMenu, ExploreMenu, FUN_2121e, FUN_2428c, FUN_24da8 ...
  */
-void FUN_28cbc(Player *p1,WORD p2)
+void PrintPartyRow(Player *p1,WORD p2)
 
 {
   WORD iVar1;

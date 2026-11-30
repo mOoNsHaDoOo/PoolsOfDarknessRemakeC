@@ -246,7 +246,7 @@ _LAB_38882:
 	addq.w	#2,sp
 _LAB_3889a:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 _LAB_388a4:
 	movem.l	(sp)+,d2-d4/a2
@@ -326,7 +326,7 @@ _LAB_3894a:
 _LAB_3895a:
 	jsr	_FUN_3818c
 	move.l	d0,-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d4/a2
 	unlk	a5
@@ -334,7 +334,7 @@ _LAB_3895a:
 
 ;----------------------------------------------------------------------
 ; _FUN_3896e   [$3896e]
-; called from: $704f4, _FUN_278cc, _FUN_395e0, _FUN_39666, _FUN_39734
+; called from: $704f4, _FUN_278cc, _FUN_395e0, _FUN_39734, _WaitContinue
 ; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
 _FUN_3896e:

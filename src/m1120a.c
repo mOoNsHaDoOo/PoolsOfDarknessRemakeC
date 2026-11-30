@@ -45,7 +45,7 @@ void CampMagicMenu(UBYTE *p1)
       p1_00 = (UWORD)(UBYTE)(bVar1 + 1);
     }
     DAT_757b0 = uVar2;
-    bVar1 = FUN_39666((LONG)LAB_11326,DAT_7359e,1,1);
+    bVar1 = WaitContinue((LONG)LAB_11326,DAT_7359e,1,1);
     uVar2 = DAT_757b0;
     if (DAT_757c6 == '\0') {
       if (bVar1 < 5) {
@@ -58,7 +58,7 @@ void CampMagicMenu(UBYTE *p1)
           MemorizeMenu();
           break;
         case 4:
-          FUN_10b10();
+          ScribeMenu();
           break;
         case 6:
           FUN_10ef6();
@@ -69,9 +69,9 @@ void CampMagicMenu(UBYTE *p1)
       }
     }
     else {
-      FUN_28cbc(CurrentPlayer,0);
+      PrintPartyRow(CurrentPlayer,0);
       FUN_33ad4((UWORD)bVar1);
-      FUN_28cbc(CurrentPlayer,1);
+      PrintPartyRow(CurrentPlayer,1);
     }
   }
   return;
@@ -157,10 +157,10 @@ void FUN_11398(void)
 }
 
 /*
- * FUN_1153c   [$1153c, original module m1120a]
+ * DifficultyMenu   [$1153c, original module m1120a]
  * called from: AltMenu
  */
-void FUN_1153c(void)
+void DifficultyMenu(void)
 
 {
   UBYTE bVar1;
@@ -176,9 +176,9 @@ void FUN_1153c(void)
     }
   }
   else {
-    FUN_28cbc(CurrentPlayer,0);
+    PrintPartyRow(CurrentPlayer,0);
     FUN_33ad4((UWORD)bVar1);
-    FUN_28cbc(CurrentPlayer,1);
+    PrintPartyRow(CurrentPlayer,1);
   }
   GameVars->unk_027 = bVar2;
   return;

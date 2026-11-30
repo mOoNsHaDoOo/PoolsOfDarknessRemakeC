@@ -23,7 +23,7 @@ _FUN_420f8:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _FUN_23b9e
+	jsr	_ALV_70168(a4)                     ; far call -> _HealPlayer
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_42128

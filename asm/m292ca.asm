@@ -531,7 +531,7 @@ _LAB_29bca:
 
 ;----------------------------------------------------------------------
 ; _PrintPlayerName   [$29cde]
-; called from: $70230, _AppraiseGems, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DealDamage, _DropItemToVault, _FUN_28cbc ...
+; called from: $70230, _AppraiseGems, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DealDamage, _DropItemToVault, _PlayerMessage ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _PrintPlayerName:

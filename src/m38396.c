@@ -225,7 +225,7 @@ WORD FUN_3854a(UBYTE *p1,UBYTE *p2)
 
 /*
  * FUN_386a4   [$386a4, original module m38396]
- * called from: FUN_38a84, FUN_39b60
+ * called from: FUN_38a84, ListMenu
  */
 void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
 
@@ -290,7 +290,7 @@ void FUN_38a7c(void)
 
 /*
  * FUN_38b72   [$38b72, original module m38396]
- * called from: FUN_38a84, FUN_38e8e, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39666, FUN_39734 ...
+ * called from: FUN_38a84, FUN_38e8e, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39734, FUN_39834 ...
  */
 void FUN_38b72(WORD p1)
 

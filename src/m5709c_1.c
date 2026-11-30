@@ -23,7 +23,7 @@ void FUN_5729a(WORD p1)
 
 /*
  * FUN_572a6   [$572a6, original module m5709c_1]
- * called from: FUN_3fa6c, FUN_3faf0, FUN_3fd10, FUN_57542, FUN_575e0, FUN_57648
+ * called from: FUN_3fa6c, FUN_3fd10, FUN_57542, FUN_575e0, FUN_57648, PlaySound
  */
 BYTE FUN_572a6(void)
 

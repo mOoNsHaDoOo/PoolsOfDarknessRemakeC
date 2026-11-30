@@ -119,7 +119,7 @@ void AffectSpellTargets(WORD p1,LONG p2)
     if (*(LONG *)(&DAT_757ee + (ULONG)bVar7 * 4) != 0) {
       p1_00 = *(Player **)(&DAT_757ee + (ULONG)bVar7 * 4);
       if (bVar7 < DAT_76c52) {
-        FUN_3faf0(3);
+        PlaySound(3);
         LoadMissileFrames(0x13);
         p6 = 0x1e;
         sVar9 = 4;

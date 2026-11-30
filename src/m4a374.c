@@ -25,15 +25,15 @@ void TempleCureWounds(WORD p1)
     switch((p1 & 0xffU) + (p1 & 0xffU)) {
     case 2:
       uVar2 = RollDice(1,8);
-      FUN_23b9e(CurrentPlayer,uVar2 & 0xff,0);
+      HealPlayer(CurrentPlayer,uVar2 & 0xff,0);
       break;
     case 4:
       sVar1 = RollDice(2,8);
-      FUN_23b9e(CurrentPlayer,sVar1 + 1U & 0xff,0);
+      HealPlayer(CurrentPlayer,sVar1 + 1U & 0xff,0);
       break;
     case 6:
       sVar1 = RollDice(3,8);
-      FUN_23b9e(CurrentPlayer,sVar1 + 3U & 0xff,0);
+      HealPlayer(CurrentPlayer,sVar1 + 3U & 0xff,0);
       break;
     case 8:
       uVar2 = RollDice(1,4);
@@ -43,7 +43,7 @@ void TempleCureWounds(WORD p1)
       else {
         bVar3 = (CurrentPlayer->hp_max - CurrentPlayer->hp) - (BYTE)uVar2;
       }
-      FUN_23b9e(CurrentPlayer,(UWORD)bVar3,0);
+      HealPlayer(CurrentPlayer,(UWORD)bVar3,0);
       RemoveEffect(CurrentPlayer,EF_BLIND,(Player *)0x0);
       RemoveEffect(CurrentPlayer,EF_MENTALLY_ENFEEBLED,(Player *)0x0);
       FUN_233ac(CurrentPlayer,1);

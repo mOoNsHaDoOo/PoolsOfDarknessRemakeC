@@ -537,7 +537,7 @@ void CombatantFalls(Player *p1)
         CenterView((WORD)cVar2,(WORD)cVar3,3,8);
       }
       DrawCombatCellAt(0,0,(UWORD)bVar1);
-      FUN_3faf0(6);
+      PlaySound(6);
       ClipCombatView();
       for (uVar5 = 0; (UBYTE)uVar5 < 9; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
         for (p2 = 0; (UBYTE)p2 < 6; p2 = (UWORD)(UBYTE)((UBYTE)p2 + 1)) {
@@ -587,7 +587,7 @@ void CombatantFalls(Player *p1)
     }
   }
   else {
-    FUN_3faf0(6);
+    PlaySound(6);
     WaitShort();
   }
   return;

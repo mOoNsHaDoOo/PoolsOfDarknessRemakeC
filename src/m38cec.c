@@ -23,7 +23,7 @@ extern __far BYTE LAB_39df4[];
 
 /*
  * FUN_3909a   [$3909a, original module m38cec]
- * called from: BuildCombatMenu, CombatMove, FUN_278cc, FUN_383a4, FUN_390a2, FUN_3920c, FUN_395e0, FUN_39666 ...
+ * called from: BuildCombatMenu, CombatMove, FUN_278cc, FUN_383a4, FUN_390a2, FUN_3920c, FUN_395e0, FUN_39734 ...
  */
 void FUN_3909a(WORD p1)
 
@@ -122,7 +122,7 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
 
 /*
  * FUN_395e0   [$395e0, original module m38cec]
- * called from: FUN_2af22
+ * called from: ChooseCharacter
  */
 BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
 
@@ -177,7 +177,7 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 /*
  * ChooseMenu   [$39a7a, original module m38cec]
- * called from: AddCharacterMenu, AppraiseGems, AskYesNo, CharacterViewMenu, CombatSpeedMenu, FUN_1153c, FUN_1a252, FUN_2121e ...
+ * called from: AddCharacterMenu, AppraiseGems, AskYesNo, CharacterViewMenu, ChooseSaveSlot, CombatSpeedMenu, DifficultyMenu, FUN_1a252 ...
  */
 BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -202,7 +202,7 @@ BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_39ae4   [$39ae4, original module m38cec]
- * called from: FUN_39b60
+ * called from: ListMenu
  */
 LONG FUN_39ae4(WORD p1,UBYTE *p2)
 

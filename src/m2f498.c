@@ -61,7 +61,7 @@ void EclClearBox(void)
   EclPC++;
   DAT_77936 = 0;
   FUN_4e02e();
-  FUN_28e32(CurrentPlayer);
+  ShowPartyList(CurrentPlayer);
   ShowPositionLine();
   ShowPositionLine();
   DAT_779c0 = 0;
@@ -90,7 +90,7 @@ void EclWho(void)
   if (sVar2 != 0) {
     strcpy((LONG)auStack_55,(LONG)LAB_2f5cd /* "Who will try to disarm?" */);
   }
-  FUN_2af22((LONG)auStack_55,0,0,(UBYTE *)&CurrentPlayer);
+  ChooseCharacter((LONG)auStack_55,0,0,(UBYTE *)&CurrentPlayer);
   DAT_7695a = uVar1;
   CurrentPlayer = (Player *)FUN_3818c();
   return;

@@ -6,13 +6,13 @@
 
 	xdef	_LAB_3fc90
 	xdef	_LAB_3fc94
-	xref	_FUN_3faf0
+	xref	_PlaySound
 	xref	_FUN_3fc0e
 	xref	_FUN_3fc3e
 
 	section	text,code
 
-; _FUN_3faf0 [$3faf0-$3fc0e] is implemented in C (src/)
+; _PlaySound [$3faf0-$3fc0e] is implemented in C (src/)
 
 ; _FUN_3fc0e [$3fc0e-$3fc3e] is implemented in C (src/)
 

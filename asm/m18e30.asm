@@ -96,7 +96,7 @@ _ResolveAttack:
 	addq.w	#4,sp
 	beq.w	_LAB_18f94
 	move.w	#8,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	addq.w	#2,sp
 _LAB_18f00:
 	movea.l	8(a5),a0
@@ -308,7 +308,7 @@ _LAB_1916e:
 	adda.l	a1,a0
 	addq.b	#1,(a0)
 	move.w	#8,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	moveq	#1,d5
 	moveq	#0,d0
 	move.b	d2,d0
@@ -370,7 +370,7 @@ _LAB_1921a:
 	tst.l	22(a5)
 	bne.w	_LAB_19236
 	move.w	#$a,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	addq.w	#2,sp
 _LAB_19236:
 	clr.w	-(sp)

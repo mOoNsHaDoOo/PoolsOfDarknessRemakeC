@@ -84,7 +84,7 @@ _LAB_28460:
 	move.w	#1,-(sp)
 	move.l	_DAT_73526(a4),-(sp)
 	move.l	_DAT_7336e(a4),-(sp)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d2
 	tst.b	_DAT_757c6(a4)
 	lea	38(sp),sp

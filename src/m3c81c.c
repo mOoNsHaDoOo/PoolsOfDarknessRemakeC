@@ -73,7 +73,7 @@ void MoveForward(void)
 void WalkForward(void)
 
 {
-  FUN_3faf0(0xb);
+  PlaySound(0xb);
   FUN_3d7d0(0x32);
   PartyX = (&DirDX)[(WORD)(UWORD)PartyFacing] + PartyX;
   PartyY = (&DirDY)[(WORD)(UWORD)PartyFacing] + PartyY;

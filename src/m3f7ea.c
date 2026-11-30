@@ -11,7 +11,7 @@ extern volatile BYTE DAT_74ff7;
 
 /*
  * FUN_3fa40   [$3fa40, original module m3f7ea]
- * called from: FUN_3faf0, FUN_3fcf4
+ * called from: FUN_3fcf4, PlaySound
  */
 void FUN_3fa40(void)
 

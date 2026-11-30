@@ -89,7 +89,7 @@ _LAB_286b0:
 	addq.w	#4,sp
 _LAB_286ce:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 	unlk	a5
 	rts

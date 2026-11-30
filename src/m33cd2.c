@@ -12,10 +12,10 @@ extern __far BYTE LAB_33e69[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_33cd2   [$33cd2, original module m33cd2]
+ * CanLayOnHands   [$33cd2, original module m33cd2]
  * called from: CharacterViewMenu
  */
-BYTE FUN_33cd2(Player *p1)
+BYTE CanLayOnHands(Player *p1)
 
 {
   BYTE cVar1;
@@ -31,27 +31,27 @@ BYTE FUN_33cd2(Player *p1)
 }
 
 /*
- * FUN_33d30   [$33d30, original module m33cd2]
+ * CanCureDisease   [$33d30, original module m33cd2]
  * called from: CharacterViewMenu
  */
-BYTE FUN_33d30(Player *p1)
+BYTE CanCureDisease(Player *p1)
 
 {
   BYTE cVar1;
   
   if ((((p1->char_class == 3) ||
        ((p1->level_former[3] != 0 && (cVar1 = FormerClassActive(p1), cVar1 != '\0')))) &&
-      (GameMode != 5)) && ((p1->status == 0 && (p1->unk_080 != 0)))) {
+      (GameMode != 5)) && ((p1->status == 0 && (p1->cure_disease_uses != 0)))) {
     return 1;
   }
   return '\0';
 }
 
 /*
- * FUN_33d78   [$33d78, original module m33cd2]
+ * LayOnHands   [$33d78, original module m33cd2]
  * called from: CharacterViewMenu
  */
-void FUN_33d78(Player *p1)
+void LayOnHands(Player *p1)
 
 {
   UBYTE bVar2;
@@ -60,22 +60,22 @@ void FUN_33d78(Player *p1)
   WORD p3;
   Player *local_8;
   
-  FUN_2ac02();
+  RedrawScreen();
   local_8 = PartyList;
-  FUN_2af22((LONG)LAB_33e4a /* "Heal whom? " */,1,0,(UBYTE *)&local_8);
+  ChooseCharacter((LONG)LAB_33e4a /* "Heal whom? " */,1,0,(UBYTE *)&local_8);
   if (local_8 == (Player *)0x0) {
     ShowCharacterSheet();
   }
   else {
     p3 = 0;
     bVar2 = ClassLevel(p1,3);
-    cVar3 = FUN_23b9e(local_8,(UWORD)bVar2 * 2,p3);
+    cVar3 = HealPlayer(local_8,(UWORD)bVar2 * 2,p3);
     if (cVar3 == '\0') {
       lVar1 = FormatText((LONG)LAB_33e69 /* "%s is unaffected" */,(LONG)local_8->name);
       ShowStatus(lVar1);
     }
     else {
-      FUN_28cbc(local_8,1);
+      PrintPartyRow(local_8,1);
       lVar1 = FormatText((LONG)LAB_33e56 /* "%s%s" */,(LONG)local_8->name,3,0x3e5b);
       ShowStatus(lVar1);
     }

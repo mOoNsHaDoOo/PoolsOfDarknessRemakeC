@@ -213,7 +213,7 @@ _LAB_3cb18:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	_DAT_733ea(a4),-(sp)
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	addq.w	#8,sp
 _LAB_3cb28:
 	bra.w	_LAB_3cbe4
@@ -257,14 +257,14 @@ _LAB_3cb6c:
 _LAB_3cb9c:
 	clr.w	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	lea	14(sp),sp
 	bra.w	_LAB_3cbe4
@@ -404,7 +404,7 @@ _LAB_3cd26:
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#6,sp
 	bra.w	_LAB_3cd5e
 _LAB_3cd3c:

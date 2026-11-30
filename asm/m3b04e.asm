@@ -68,7 +68,7 @@ _FUN_3b170:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_3b38a(pc)
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	lea	16(sp),sp
 _LAB_3b1d2:
 	movem.l	(sp)+,d2-d3

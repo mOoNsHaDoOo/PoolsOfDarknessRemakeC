@@ -36,7 +36,7 @@ void AltMenu(void)
   DAT_757b0 = 1;
   while (bVar2 != 5) {
     MenuInitEntries(5);
-    bVar2 = FUN_39666((LONG)LAB_117f2,DAT_735a2,1,1);
+    bVar2 = WaitContinue((LONG)LAB_117f2,DAT_735a2,1,1);
     uVar1 = DAT_757b0;
     if (DAT_757c6 == '\0') {
       DAT_757b0 = uVar1;
@@ -59,11 +59,11 @@ void AltMenu(void)
           break;
         case 6:
           FUN_1d9a4();
-          FUN_2ac02();
+          RedrawScreen();
           DAT_757b0 = uVar1;
           break;
         case 8:
-          FUN_1153c();
+          DifficultyMenu();
           DAT_757b0 = uVar1;
         }
       }
@@ -73,9 +73,9 @@ void AltMenu(void)
       DAT_757b0 = uVar1;
     }
     else {
-      FUN_28cbc(CurrentPlayer,0);
+      PrintPartyRow(CurrentPlayer,0);
       FUN_33ad4((UWORD)bVar2);
-      FUN_28cbc(CurrentPlayer,1);
+      PrintPartyRow(CurrentPlayer,1);
     }
   }
   return;
@@ -292,7 +292,7 @@ void FUN_11ed2(UBYTE *p1)
         p2 = 0;
       }
       if (p2 != 0) {
-        cVar1 = FUN_23b9e(p1_00,p2,0);
+        cVar1 = HealPlayer(p1_00,p2,0);
         if ((cVar1 != '\0') && (p2 <= *(UWORD *)p1)) {
           *(UWORD *)p1 = *(WORD *)p1 - p2;
         }

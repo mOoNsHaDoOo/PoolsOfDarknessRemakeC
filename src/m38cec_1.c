@@ -10,7 +10,7 @@ extern volatile BYTE DAT_72360;
 extern volatile WORD DAT_72366;
 extern UBYTE * volatile DAT_731ba;
 extern volatile ULONG DAT_74e30;
-extern UBYTE * volatile DAT_74e34;
+extern Player * volatile DAT_74e34;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_757c9;
@@ -20,10 +20,10 @@ extern volatile WORD DAT_77932;
 extern volatile UBYTE MenuEntries;
 
 /*
- * FUN_39666   [$39666, original module m38cec_1]
+ * WaitContinue   [$39666, original module m38cec_1]
  * called from: AltMenu, CampMagicMenu, CampMenu, PartyOrderMenu, ShopMenu, TakeMenu, TempleMenu, TreasureMenu ...
  */
-BYTE FUN_39666(LONG p1,UBYTE *p2,WORD p3,WORD p4)
+BYTE WaitContinue(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -80,11 +80,11 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_39b60   [$39b60, original module m38cec_1]
+ * ListMenu   [$39b60, original module m38cec_1]
  * called from: AddCharacterMenu, ChooseCoinType, DropItemToVault, FUN_10ef6, FUN_21312, FUN_283de, FUN_450f2, FUN_4ca76 ...
  */
-BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
-              UBYTE *p10,UBYTE *p11,UBYTE *p12)
+BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p8,WORD p9,
+             UBYTE *p10,UBYTE *p11,UBYTE *p12)
 
 {
     LONG frame_[33];   /* original stack frame: uStack_73=-$73, local_72=-$72, local_22=-$22, local_20=-$20, local_1e=-$1e, local_1c=-$1c, local_1a=-$1a, local_18=-$18, local_16=-$16, local_14=-$14, local_12=-$12, local_e=-$e, local_a=-$a, uStack_5=-$5 */
@@ -96,7 +96,7 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8
   WORD *p1_01;
 
   
-  if (p7 == (UBYTE *)0x0) {
+  if (p7 == (Player *)0x0) {
     cVar2 = 0x1b;
   }
   else {
@@ -105,8 +105,8 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8
     (*(WORD *)((UBYTE *)frame_ + 92)) = FUN_55ffe(0,sVar1);
     DAT_74e34 = p7;
     iVar4 = 0;
-    for (; p7 != (UBYTE *)0x0; p7 = *(UBYTE **)(p7 + 0x2a)) {
-      if ((iVar4 == *(WORD *)p11) && (p7[0x29] != '\0')) {
+    for (; p7 != (Player *)0x0; p7 = *(Player **)((LONG)p7->readied + 0x1e)) {
+      if ((iVar4 == *(WORD *)p11) && (*(BYTE *)((LONG)p7->readied + 0x1d) != '\0')) {
         *(WORD *)p11 = *(WORD *)p11 + 1;
       }
       iVar4++;

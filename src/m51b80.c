@@ -10,7 +10,7 @@ extern __far BYTE LAB_51c24[];
 
 /*
  * FUN_51b80   [$51b80, original module m51b80]
- * called from: FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c, FUN_2c804, FUN_3faf0, FUN_4fe28, FUN_51d52 ...
+ * called from: FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c, FUN_2c804, FUN_4fe28, FUN_51d52, FUN_51fa4 ...
  */
 LONG FUN_51b80(Player *p1,WORD p2)
 

@@ -95,7 +95,7 @@ _LAB_3d568:
 
 ;----------------------------------------------------------------------
 ; _FormatText   [$3d578]
-; called from: $705d2, _AddCharacterMenu, _AppraiseGems, _AskAreYouSure, _CastSpellMessage, _CheckOldAge, _ChooseCoinType, _ChooseSpell ...
+; called from: $705d2, _AddCharacterMenu, _AppraiseGems, _AskAreYouSure, _CastSpellMessage, _CheckOldAge, _ChooseCharacter, _ChooseCoinType ...
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FormatText:

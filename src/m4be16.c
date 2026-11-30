@@ -217,7 +217,7 @@ void FUN_4c210(Player *p1)
          ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar3]->type].class_mask) == 0)) &&
         (p1->readied[(WORD)cVar3]->cursed == 0)) && (p1->readied[(WORD)cVar3]->readied != 0)) {
       CurrentPlayer = p1;
-      FUN_3212a(p1->readied[(WORD)cVar3]->name);
+      FUN_3212a((Player *)p1->readied[(WORD)cVar3]);
     }
   }
   CurrentPlayer = pPVar1;

@@ -11,7 +11,7 @@
 	xdef	_FUN_2d524
 	xdef	_FUN_2d746
 	xref	_PrintAt
-	xref	_FUN_2d460
+	xref	_ShowMessageLine
 	xref	_WaitShort
 	xref	_WaitGameSpeed
 	xref	_FUN_2d53c
@@ -332,7 +332,7 @@ _LAB_2d452:
 	unlk	a5
 	rts
 
-; _FUN_2d460 [$2d460-$2d49a] is implemented in C (src/)
+; _ShowMessageLine [$2d460-$2d49a] is implemented in C (src/)
 _LAB_2d49a:
 	dc.b	$25,$72,$00,$00
 

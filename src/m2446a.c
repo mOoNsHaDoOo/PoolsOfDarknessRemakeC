@@ -22,8 +22,8 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
   local_8 = (Player *)p1->items;
   bVar1 = false;
   while ((local_8 != (Player *)0x0 && (!bVar1))) {
-    if ((*(UBYTE *)((LONG)local_8->readied + 0x22) == 6) &&
-       (*(UBYTE *)((LONG)local_8->readied + 0x26) == 0x79)) {
+    if ((*(BYTE *)((LONG)local_8->readied + 0x22) == 6) &&
+       (*(BYTE *)((LONG)local_8->readied + 0x26) == 'y')) {
       bVar1 = true;
     }
     else {
@@ -31,7 +31,7 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
     }
   }
   if (((BYTE)p4 != '\0') && (local_8 != (Player *)0x0)) {
-    FUN_29a92(p1,(UBYTE *)local_8);
+    FUN_29a92(p1,local_8);
   }
   if ((((BYTE)p4 == '\0') && (!bVar1)) && (p1->item_count < 0x10)) {
     PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
@@ -48,8 +48,8 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
     local_8 = (Player *)p1->items;
     bVar1 = false;
     while ((local_8 != (Player *)0x0 && (!bVar1))) {
-      if ((*(UBYTE *)((LONG)local_8->readied + 0x26) == 0x79) &&
-         (*(UBYTE *)((LONG)local_8->readied + 0x22) == 6)) {
+      if ((*(BYTE *)((LONG)local_8->readied + 0x26) == 'y') &&
+         (*(BYTE *)((LONG)local_8->readied + 0x22) == 6)) {
         bVar1 = true;
       }
       else {
@@ -58,7 +58,7 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
     }
     CurrentPlayer = p1;
     if ((local_8 != (Player *)0x0) && (p1->readied[0] == (Item *)0x0)) {
-      FUN_3212a((UBYTE *)local_8);
+      FUN_3212a(local_8);
       *(UBYTE *)((LONG)local_8->readied + 0x29) = 1;
     }
     CurrentPlayer = pPVar2;

@@ -33,8 +33,8 @@ void TakeItemsMenu(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
     PrintItemName(0,0,p3_00,0,0,0,0);
   }
   MenuInitEntries(1);
-  cVar1 = FUN_39b60(DAT_734ce,(LONG)DAT_7357e,1,1,0x26,0x16,p7->name,1,0,&local_5,
-                    (UBYTE *)p4,(UBYTE *)p3);
+  cVar1 = ListMenu(DAT_734ce,(LONG)DAT_7357e,1,1,0x26,0x16,(Player *)p7,1,0,
+                   &local_5,(UBYTE *)p4,(UBYTE *)p3);
   *p1 = cVar1;
   *(ULONG *)p2 = *(ULONG *)p3;
   return;
@@ -96,7 +96,7 @@ void FUN_3e4d4(void)
       bVar1 = true;
     }
   } while (!bVar1);
-  FUN_2ac02();
+  RedrawScreen();
   return;
 }
 
@@ -118,19 +118,19 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
   }
   else if (*p2 == '\0') {
     TakeMoney();
-    FUN_2ac02();
+    RedrawScreen();
   }
   else {
     do {
       if ((*p1 == '\0') || (*p2 == '\0')) {
         if (*p1 == '\0') {
           MenuInitEntries(1);
-          cVar3 = FUN_39666((LONG)LAB_3e75c /* "Take:" */,"Items Exit",1,1);
+          cVar3 = WaitContinue((LONG)LAB_3e75c /* "Take:" */,"Items Exit",1,1);
           bVar2 = cVar3 + 1;
         }
         else {
           MenuInitEntries(1);
-          bVar2 = FUN_39666((LONG)LAB_3e74b /* "Take:" */,"Money Exit",1,1);
+          bVar2 = WaitContinue((LONG)LAB_3e74b /* "Take:" */,"Money Exit",1,1);
           if (bVar2 == 1) {
             bVar2 = 2;
           }
@@ -138,12 +138,12 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
       }
       else {
         MenuInitEntries(2);
-        bVar2 = FUN_39666((LONG)LAB_3e734 /* "Take:" */,"Money Items Exit",1,1);
+        bVar2 = WaitContinue((LONG)LAB_3e734 /* "Take:" */,"Money Items Exit",1,1);
       }
       if (DAT_757c6 == '\0') {
         if (bVar2 == 0) {
           TakeMoney();
-          FUN_2ac02();
+          RedrawScreen();
         }
         else if (bVar2 == 1) {
           FUN_3e4d4();
@@ -152,24 +152,24 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
           bVar1 = true;
         }
         else {
-          FUN_28cbc(CurrentPlayer,0);
+          PrintPartyRow(CurrentPlayer,0);
           FUN_33ad4((UWORD)bVar2);
-          FUN_28cbc(CurrentPlayer,1);
+          PrintPartyRow(CurrentPlayer,1);
         }
       }
       else if (bVar2 == 0x1b) {
         bVar1 = true;
       }
       else {
-        FUN_28cbc(CurrentPlayer,0);
+        PrintPartyRow(CurrentPlayer,0);
         FUN_33ad4((UWORD)bVar2);
-        FUN_28cbc(CurrentPlayer,1);
+        PrintPartyRow(CurrentPlayer,1);
       }
       FUN_3c0d2(p1,p2);
       if (*p2 == '\0') {
         bVar1 = true;
       }
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
     } while (!bVar1);
   }
   return;

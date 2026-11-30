@@ -112,7 +112,7 @@ _LAB_2fd0c:
 	bra.w	_LAB_2fcc0
 _LAB_2fd10:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 	bra.w	_LAB_2fda2
 _LAB_2fd1e:

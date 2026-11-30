@@ -229,7 +229,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
           FUN_4e1bc(p2);
         }
         GameVars->unk_03a = bVar3;
-        FUN_2ac02();
+        RedrawScreen();
       }
     }
     if (cVar4 == 1) {

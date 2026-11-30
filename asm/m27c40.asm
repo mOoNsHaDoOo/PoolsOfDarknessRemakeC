@@ -100,7 +100,7 @@ _LAB_27c92:
 	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_27d1a
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	move.b	#1,_DAT_73287(a4)
 	move.b	#1,_DAT_73288(a4)
 	movea.l	_GameVars(a4),a0
@@ -164,7 +164,7 @@ _LAB_27d5e:
 	cmpi.w	#1,d2
 	bne.w	_LAB_27d6e
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 _LAB_27d6e:
 	move.w	d2,d0
@@ -366,7 +366,7 @@ _LAB_27f82:
 	beq.w	_LAB_27f92
 	tst.l	_PartyList(a4)
 	beq.w	_LAB_27f92
-	jsr	_ALV_70450(a4)                     ; far call -> _FUN_37260
+	jsr	_ALV_70450(a4)                     ; far call -> _ChooseSaveSlot
 _LAB_27f92:
 	bra.w	_LAB_280a2
 _LAB_27f96:
@@ -397,7 +397,7 @@ _LAB_27fe6:
 	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
 _LAB_27fea:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 	bra.w	_LAB_28020
 _LAB_27ff6:
@@ -407,7 +407,7 @@ _LAB_27ff6:
 _LAB_27ffe:
 	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 	bra.w	_LAB_28020
 _LAB_2800e:
@@ -447,7 +447,7 @@ _LAB_28036:
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_2806e
-	jsr	_ALV_70450(a4)                     ; far call -> _FUN_37260
+	jsr	_ALV_70450(a4)                     ; far call -> _ChooseSaveSlot
 	bra.w	_LAB_28072
 _LAB_2806e:
 	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_ShowCombatStats
-	xref	_FUN_30f1c
+	xref	_ShowMoney
 	xref	_ALV_701c8
 	xref	_ALV_701ce
 	xref	_ALV_701e0
@@ -23,7 +23,7 @@
 
 	section	text,code
 
-; _FUN_30f1c [$30f1c-$30fe0] is implemented in C (src/)
+; _ShowMoney [$30f1c-$30fe0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ShowCombatStats   [$30fe0]

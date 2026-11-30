@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xdef	_LAB_23ede
-	xref	_FUN_23b9e
+	xref	_HealPlayer
 	xref	_FUN_23c32
 	xref	_FUN_23cbe
 	xref	_AgeClouds
 
 	section	text,code
 
-; _FUN_23b9e [$23b9e-$23c32] is implemented in C (src/)
+; _HealPlayer [$23b9e-$23c32] is implemented in C (src/)
 
 ; _FUN_23c32 [$23c32-$23cbe] is implemented in C (src/)
 

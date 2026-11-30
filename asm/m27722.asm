@@ -159,7 +159,7 @@ _LAB_27850:
 	move.w	d2,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_707e0(a4)                     ; far call -> _FUN_4cfd6
 	tst.b	d0

@@ -22,9 +22,9 @@ void PaladinCureDisease(Player *p1)
   LONG p1_00;
 
   
-  FUN_2ac02();
+  RedrawScreen();
   (*(Player * *)((UBYTE *)frame_ + 4)) = PartyList;
-  FUN_2af22((LONG)LAB_33f7a /* "Cure whom? " */,1,0,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
+  ChooseCharacter((LONG)LAB_33f7a /* "Cure whom? " */,1,0,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
   if ((*(Player * *)((UBYTE *)frame_ + 4)) == (Player *)0x0) {
     ShowCharacterSheet();
   }
@@ -34,8 +34,8 @@ void PaladinCureDisease(Player *p1)
     FUN_29ca6();
     if (cVar1 == 1) {
       DAT_75b10 = 0;
-      if (p1->unk_080 != 0) {
-        p1->unk_080--;
+      if (p1->cure_disease_uses != 0) {
+        p1->cure_disease_uses--;
       }
       cVar1 = FindEffect(p1,0x6e,((UBYTE *)((UBYTE *)frame_ + 0)));
       if (cVar1 == '\0') {

@@ -252,7 +252,7 @@ _FUN_46052:
 _LAB_46080:
 	bra.w	_LAB_46128
 _LAB_46084:
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	tst.l	_DAT_77a6e(a4)
 	beq.w	_LAB_46094
 	move.l	_DAT_77a6e(a4),_DAT_757f2(a4)
@@ -261,7 +261,7 @@ _LAB_46094:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	pea	_LAB_4612e(pc)
-	jsr	_ALV_7029a(a4)                     ; far call -> _FUN_2af22
+	jsr	_ALV_7029a(a4)                     ; far call -> _ChooseCharacter
 	move.l	_DAT_757f2(a4),_DAT_77a6e(a4)
 	tst.l	_DAT_757f2(a4)
 	lea	12(sp),sp

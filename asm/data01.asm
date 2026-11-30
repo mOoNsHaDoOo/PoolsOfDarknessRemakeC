@@ -51,7 +51,7 @@
 	xdef	_ALV_702be
 	xdef	_ALV_702c4
 	xdef	_ALV_702ca
-	xref	_FUN_23b9e
+	xref	_HealPlayer
 	xref	_FUN_23c32
 	xref	_AgeClouds
 	xref	_FUN_26e2a
@@ -65,8 +65,8 @@
 	xref	_AskAreYouSure
 	xref	_FUN_28748
 	xref	_PrintItemName
-	xref	_FUN_28cbc
-	xref	_FUN_28e32
+	xref	_PrintPartyRow
+	xref	_ShowPartyList
 	xref	_PrintArmorClass
 	xref	_PrintHitPoints
 	xref	_FUN_29122
@@ -99,10 +99,10 @@
 	xref	_ResetCombatTurn
 	xref	_CombatGuard
 	xref	_FUN_2aad2
-	xref	_FUN_2ac02
+	xref	_RedrawScreen
 	xref	_ShowPositionLine
 	xref	_CenterViewOnCursor
-	xref	_FUN_2af22
+	xref	_ChooseCharacter
 	xref	_FUN_2b0b0
 	xref	_FUN_2b0e6
 	xref	_FUN_2b132
@@ -114,7 +114,7 @@
 
 	section	__MERGED,data
 _ALV_70168:
-	jmp	_FUN_23b9e
+	jmp	_HealPlayer
 _ALV_7016e:
 	jmp	_FUN_23c32
 _ALV_70174:
@@ -142,9 +142,9 @@ _ALV_701b0:
 _ALV_701b6:
 	jmp	_PrintItemName
 _ALV_701bc:
-	jmp	_FUN_28cbc
+	jmp	_PrintPartyRow
 _ALV_701c2:
-	jmp	_FUN_28e32
+	jmp	_ShowPartyList
 _ALV_701c8:
 	jmp	_PrintArmorClass
 _ALV_701ce:
@@ -210,13 +210,13 @@ _ALV_7027c:
 _ALV_70282:
 	jmp	_FUN_2aad2
 _ALV_70288:
-	jmp	_FUN_2ac02
+	jmp	_RedrawScreen
 _ALV_7028e:
 	jmp	_ShowPositionLine
 _ALV_70294:
 	jmp	_CenterViewOnCursor
 _ALV_7029a:
-	jmp	_FUN_2af22
+	jmp	_ChooseCharacter
 _ALV_702a0:
 	jmp	_FUN_2b0b0
 _ALV_702a6:

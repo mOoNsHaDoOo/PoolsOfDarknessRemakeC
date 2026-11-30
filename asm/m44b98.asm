@@ -707,7 +707,7 @@ _LAB_4523a:
 	move.w	#1,-(sp)
 	pea	-88(a5)
 	pea	-47(a5)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d2
 	lea	36(sp),sp
 	tst.b	d2

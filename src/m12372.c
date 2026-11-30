@@ -61,11 +61,11 @@ void FUN_12372(UBYTE *p1)
       DAT_75b11 = 0;
       if (*p1 == '\0') {
         FUN_11ae4((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)));
-        CampFix((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
-                  (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),
-                  (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
+        CampFix((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14))
+                ,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),
+                (LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
         FUN_11ed2((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
-        FUN_28e32(CurrentPlayer);
+        ShowPartyList(CurrentPlayer);
         ShowPositionLine();
         MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
@@ -80,9 +80,9 @@ void FUN_12372(UBYTE *p1)
         DAT_75b11 = 0;
         if (*p1 == '\0') {
           CampFix((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
-                    (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),
-                    (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
-          FUN_28e32(CurrentPlayer);
+                  (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),
+                  (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
+          ShowPartyList(CurrentPlayer);
           ShowPositionLine();
           MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         }
@@ -112,7 +112,7 @@ void CampMenu(UBYTE *p1)
   SetMem(&RestTimeField,0xe,0);
   strcpy((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
   DAT_75b41 = DAT_75b40;
-  FUN_2ac02();
+  RedrawScreen();
   ClearTextArea(1,0x11,0x26,0x16);
   PrintAt(1,0x12,10,0,(LONG)DAT_733e6);
   FUN_10232();
@@ -138,16 +138,17 @@ void CampMenu(UBYTE *p1)
         }
       }
       DAT_757b0 = uVar4;
-      bVar2 = FUN_39666((LONG)DAT_7347a,DAT_7359a,1,1);
+      bVar2 = WaitContinue((LONG)DAT_7347a,DAT_7359a,1,
+                           1);
       uVar4 = DAT_757b0;
       if (DAT_757c6 == '\0') break;
       if (bVar2 == 0x1b) {
         bVar2 = 7;
       }
       else {
-        FUN_28cbc(CurrentPlayer,0);
+        PrintPartyRow(CurrentPlayer,0);
         FUN_33ad4((UWORD)bVar2);
-        FUN_28cbc(CurrentPlayer,1);
+        PrintPartyRow(CurrentPlayer,1);
       }
     }
     if (bVar2 < 7) {
@@ -177,7 +178,7 @@ void CampMenu(UBYTE *p1)
         }
         break;
       case 0xc:
-        FUN_37260();
+        ChooseSaveSlot();
         cVar3 = AskYesNo(DAT_73322);
         if (cVar3 != '\0') {
           FUN_4892e();

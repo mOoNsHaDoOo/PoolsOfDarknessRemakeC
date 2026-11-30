@@ -532,5 +532,21 @@
  "0x424fe": "SpellRaiseDead",
  "0x41828": "SpellPrayer",
  "0x71fa8": "EffectNames",
- "0x71da2": "DiseaseEffects"
+ "0x71da2": "DiseaseEffects",
+ "0x28e32": "ShowPartyList",
+ "0x28cbc": "PrintPartyRow",
+ "0x2ac02": "RedrawScreen",
+ "0x39666": "WaitContinue",
+ "0x39b60": "ListMenu",
+ "0x10b10": "ScribeMenu",
+ "0x37260": "ChooseSaveSlot",
+ "0x1153c": "DifficultyMenu",
+ "0x30f1c": "ShowMoney",
+ "0x33d78": "LayOnHands",
+ "0x33cd2": "CanLayOnHands",
+ "0x33d30": "CanCureDisease",
+ "0x23b9e": "HealPlayer",
+ "0x2af22": "ChooseCharacter",
+ "0x3faf0": "PlaySound",
+ "0x2d460": "ShowMessageLine"
 }

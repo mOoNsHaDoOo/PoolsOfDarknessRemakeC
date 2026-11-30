@@ -289,7 +289,7 @@ _LAB_58ccc:
 
 ;----------------------------------------------------------------------
 ; _EndGadgets   [$58cd6]
-; called from: $70b66, _FUN_1cada, _FUN_1ce06, _FUN_1d5a8, _FUN_1e6c4, _FUN_1f6ca, _FUN_278cc, _FUN_39b60
+; called from: $70b66, _FUN_1cada, _FUN_1ce06, _FUN_1d5a8, _FUN_1e6c4, _FUN_1f6ca, _FUN_278cc, _ListMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _EndGadgets:

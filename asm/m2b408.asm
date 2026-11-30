@@ -111,7 +111,7 @@ _FUN_2b6c6:
 	moveq	#0,d0
 	move.b	13(a5),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	clr.w	-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)

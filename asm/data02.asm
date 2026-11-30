@@ -77,7 +77,7 @@
 	xref	_PrintTextBox
 	xref	_FUN_2d0e4
 	xref	_FUN_2d128
-	xref	_FUN_2d460
+	xref	_ShowMessageLine
 	xref	_FUN_2d49e
 	xref	_WaitShort
 	xref	_WaitGameSpeed
@@ -88,7 +88,7 @@
 	xref	_FUN_301e4
 	xref	_PlayTitleIntro
 	xref	_ShowCharacterSheet
-	xref	_FUN_30f1c
+	xref	_ShowMoney
 	xref	_ShowCombatStats
 	xref	_FUN_312d2
 	xref	_CharacterViewMenu
@@ -170,7 +170,7 @@ _ALV_70378:
 _ALV_7037e:
 	jmp	_FUN_2d128
 _ALV_70384:
-	jmp	_FUN_2d460
+	jmp	_ShowMessageLine
 _ALV_7038a:
 	jmp	_FUN_2d49e
 _ALV_70390:
@@ -192,7 +192,7 @@ _ALV_703ba:
 _ALV_703c0:
 	jmp	_ShowCharacterSheet
 _ALV_703c6:
-	jmp	_FUN_30f1c
+	jmp	_ShowMoney
 _ALV_703cc:
 	jmp	_ShowCombatStats
 _ALV_703d2:

@@ -123,7 +123,7 @@ void KnockOut(Player *p1,WORD p2,LONG p3)
     WaitShort();
     FUN_29ca6();
     if (GameMode != 5) {
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
     }
   }
   return;

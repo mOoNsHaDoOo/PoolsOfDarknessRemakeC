@@ -23,7 +23,7 @@ void PlayTitleIntro(void)
   FUN_27034(5);
   SelectDrawBuffer(0);
   FUN_2c57e((UBYTE *)0x0);
-  FUN_3faf0(0xe);
+  PlaySound(0xe);
   FUN_2c166(0x31);
   HidePointer();
   p2_00 = 0;

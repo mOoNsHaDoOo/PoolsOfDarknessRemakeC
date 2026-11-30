@@ -88,53 +88,60 @@ void FUN_31fb6(Player *p1,WORD p2)
  * FUN_3212a   [$3212a, original module m31fb6]
  * called from: DropItemToVault, EclDestroyItems, FUN_17710, FUN_21616, FUN_2446a, FUN_4c210, FUN_4ca76
  */
-void FUN_3212a(UBYTE *p1)
+void FUN_3212a(Player *p1)
 
 {
-  Player *pPVar1;
+  UBYTE bVar1;
+  Player *pPVar2;
   LONG p1_00;
-  UWORD uVar2;
-  UBYTE bVar3;
+  UWORD uVar3;
+  UBYTE bVar4;
   
-  pPVar1 = CurrentPlayer;
-  if (p1[0x35] == '\0') {
-    uVar2 = 0;
-    if (2 < (UWORD)ItemTypes[(UBYTE)p1[0x2e]].hands + (UWORD)CurrentPlayer->hands_used) {
-      uVar2 = 3;
+  pPVar2 = CurrentPlayer;
+  bVar1 = *(UBYTE *)((LONG)&p1->turn + 1) & 0x80;
+  if (*(BYTE *)((LONG)p1->readied + 0x29) == '\0') {
+    uVar3 = 0;
+    if (2 < (UWORD)ItemTypes[*(UBYTE *)((LONG)p1->readied + 0x22)].hands +
+            (UWORD)CurrentPlayer->hands_used) {
+      uVar3 = 3;
     }
-    bVar3 = ItemTypes[(UBYTE)p1[0x2e]].slot;
-    if (bVar3 < 10) {
+    bVar4 = ItemTypes[*(UBYTE *)((LONG)p1->readied + 0x22)].slot;
+    if (bVar4 < 10) {
                     /* WARNING: Switch is manually overridden */
-      switch((UWORD)bVar3 + (UWORD)bVar3) {
+      switch((UWORD)bVar4 + (UWORD)bVar4) {
       default:
-        if (CurrentPlayer->readied[(WORD)(BYTE)bVar3] != (Item *)0x0) {
-          uVar2 = 2;
+        if (CurrentPlayer->readied[(WORD)(BYTE)bVar4] != (Item *)0x0) {
+          uVar3 = 2;
         }
         break;
       case 0x12:
         if (CurrentPlayer->readied[10] != (Item *)0x0) {
-          uVar2 = 2;
+          uVar3 = 2;
         }
       }
     }
-    if ((p1[0x2e] == 0x1e) && (CurrentPlayer->readied[0xb] != (Item *)0x0)) {
-      uVar2 = 2;
-      bVar3 = 0xb;
+    if ((*(BYTE *)((LONG)p1->readied + 0x22) == 0x1e) &&
+       (CurrentPlayer->readied[0xb] != (Item *)0x0)) {
+      uVar3 = 2;
+      bVar4 = 0xb;
     }
-    if (((p1[0x2e] == 12) || (p1[0x2e] == 'J')) && (CurrentPlayer->readied[0xc] != (Item *)0x0)) {
-      uVar2 = 2;
-      bVar3 = 0xc;
+    if (((*(BYTE *)((LONG)p1->readied + 0x22) == 12) ||
+        (*(BYTE *)((LONG)p1->readied + 0x22) == 'J')) &&
+       (CurrentPlayer->readied[0xc] != (Item *)0x0)) {
+      uVar3 = 2;
+      bVar4 = 0xc;
     }
-    if ((CurrentPlayer->weapon_mask & ItemTypes[(UBYTE)p1[0x2e]].class_mask) == 0) {
-      uVar2 = 1;
+    if ((CurrentPlayer->weapon_mask & ItemTypes[*(UBYTE *)((LONG)p1->readied + 0x22)].class_mask) ==
+        0) {
+      uVar3 = 1;
     }
-    if (uVar2 < 7) {
+    if (uVar3 < 7) {
                     /* WARNING: Switch is manually overridden */
-      switch(uVar2) {
+      switch(uVar3) {
       case 0:
-        p1[0x35] = 1;
-        if ((p1[0x41] & 0x80) != 0) {
-          FUN_31fb6((Player *)p1,1);
+        *(UBYTE *)((LONG)p1->readied + 0x29) = 1;
+        if (bVar1 != 0) {
+          FUN_31fb6(p1,1);
         }
         break;
       case 1:
@@ -142,8 +149,8 @@ void FUN_3212a(UBYTE *p1)
         break;
       case 2:
         PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
-                      CurrentPlayer->readied[(WORD)(BYTE)bVar3],0,0,0,0);
-        p1_00 = FormatText((LONG)LAB_32315 /* "already using %s" */,pPVar1->readied[(WORD)(BYTE)bVar3]);
+                      CurrentPlayer->readied[(WORD)(BYTE)bVar4],0,0,0,0);
+        p1_00 = FormatText((LONG)LAB_32315 /* "already using %s" */,pPVar2->readied[(WORD)(BYTE)bVar4]);
         ShowStatus(p1_00);
         break;
       case 3:
@@ -162,10 +169,10 @@ void FUN_3212a(UBYTE *p1)
       }
     }
   }
-  else if (p1[0x37] == '\0') {
-    p1[0x35] = 0;
-    if ((p1[0x41] & 0x80) != 0) {
-      FUN_31fb6((Player *)p1,0);
+  else if (*(BYTE *)((LONG)p1->readied + 0x2b) == '\0') {
+    *(UBYTE *)((LONG)p1->readied + 0x29) = 0;
+    if (bVar1 != 0) {
+      FUN_31fb6(p1,0);
     }
   }
   else {

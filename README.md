@@ -66,24 +66,30 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
    usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
    dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "Armor Class" */)`).
 
-Stato dei nomi: `Player` ha 382 byte su 404 con un nome, `Item` 68 su 70,
+Stato dei nomi: `Player` ha 383 byte su 404 con un nome, `Item` 68 su 70,
 `SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
 oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). Circa 400 funzioni del gioco hanno un
+`Gadget` (elementi dell'interfaccia). Circa 450 funzioni del gioco hanno un
 nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
 `TrainCharacter`, `CastSpell`, ...), l'interfaccia (`PrintAt`, `ChooseMenu`,
 `AskYesNo`, ...), la grafica (blitter, bitplane, palette, clipping, immagini
-compresse, gadget dell'interfaccia, puntatore del mouse), il combattimento (`CombatMainLoop`,
+compresse, gadget dell'interfaccia, puntatore del mouse), l'accampamento, i negozi, il
+tempio e i tesori (`CampMenu`, `MemorizeMenu`, `ScribeMenu`, `ShopMenu`,
+`TreasureMenu`, `VaultMenu`, `TempleMenu` e i suoi servizi, `LayOnHands`,
+...), il combattimento (`CombatMainLoop`,
 `BuildTurnOrder`, `PlayerCombatTurn`, `MonsterTurn`, `AiPickTarget`,
 `AttackTarget`, `ResolveAttack`, `RecordAttack`, `LineOfSight`,
 `FindInArea`, la mappa di combattimento, gli effetti e gli attacchi speciali
 dei mostri), la mappa e la vista
 3D (`Draw3DView`, `MoveForward`, `WallType`, `SquareFlags`, `LoadWallSet`,
 `DrawOverheadMap`, ...) e il sistema (display, timer, file, tastiera,
-console, audio). I nomi stanno in
+console, audio). Gli effetti (benedizione, veleno,
+cecità, ...) sono costanti `EF_*` ricavate dalla tabella dei nomi degli
+effetti del gioco stesso (DATA $71FA8): `FindEffect(p1, EF_POISONED, ...)`.
+I nomi stanno in
 `tools/names.json` e valgono ovunque (C, assembler, test); quelli dati dopo
 il passaggio di Ghidra vengono tradotti da `ghidra2c.py`, anche nei sorgenti
 scritti a mano. Un nome uguale a una funzione dell'NDK 1.3 viene rifiutato

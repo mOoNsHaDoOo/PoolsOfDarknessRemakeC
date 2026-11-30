@@ -27,7 +27,7 @@ void FUN_42410(void)
   if (DAT_76c52 != '\0') {
     p3 = 0;
     sVar1 = RollDice(3,8);
-    cVar2 = FUN_23b9e(DAT_757f2,sVar1 + 3,p3);
+    cVar2 = HealPlayer(DAT_757f2,sVar1 + 3,p3);
     if (cVar2 != '\0') {
       FUN_2a7be(DAT_757f2);
     }

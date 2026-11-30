@@ -276,17 +276,17 @@ _LAB_46314:
 	bra.w	_LAB_4635a
 _LAB_46336:
 	move.w	#$c,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	addq.w	#2,sp
 	bra.w	_LAB_46366
 _LAB_46342:
 	move.w	#9,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	addq.w	#2,sp
 	bra.w	_LAB_46366
 _LAB_4634e:
 	move.w	#3,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	addq.w	#2,sp
 	bra.w	_LAB_46366
 _LAB_4635a:

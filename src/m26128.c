@@ -187,7 +187,7 @@ void FUN_2634e(Player *p1,WORD p2,WORD p3,WORD p4)
   
   if ((BYTE)p4 != '\0') {
     bVar1 = ClassLevel(p1,3);
-    p1->unk_080 = (BYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 5) + 1;
+    p1->cure_disease_uses = (BYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 5) + 1;
   }
   return;
 }

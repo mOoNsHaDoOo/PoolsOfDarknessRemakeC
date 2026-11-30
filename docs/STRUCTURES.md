@@ -169,6 +169,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$7D` | `UBYTE` | `exc_strength_base` | base exceptional strength |
 | `$7E` | `UBYTE` | `rest_flag` | 0, 4 or 6: what resting will do |
 | `$7F` | `UBYTE` | `thac0_base` | encoded base THAC0 (60 - THAC0), copied into thac0 |
+| `$80` | `UBYTE` | `cure_disease_uses` | paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease) |
 | `$81` | `UBYTE` | `hp_max` | maximum hit points (healing stops here) |
 | `$82` | `UBYTE` | `combat_size` | shape/size on the combat map (bits 0-2, > 1 large) |
 | `$83` | `UBYTE[5]` | `saving_throw` | saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88) |

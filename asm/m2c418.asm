@@ -223,7 +223,7 @@ _LAB_2c6e8:
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _ChooseSpell, _DealDamage ...
+; called from: $7036e, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _ChooseSaveSlot, _ChooseSpell ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:

@@ -45,7 +45,7 @@ void FUN_10158(Player *p1)
 
 /*
  * FUN_10198   [$10198, original module m10000]
- * called from: FUN_10232, FUN_10b10
+ * called from: FUN_10232, ScribeMenu
  */
 void FUN_10198(Player *p1)
 
@@ -151,7 +151,7 @@ BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_103be   [$103be, original module m10000]
- * called from: CampCastMenu, FUN_10b10, MemorizeMenu
+ * called from: CampCastMenu, MemorizeMenu, ScribeMenu
  */
 BYTE FUN_103be(WORD p1)
 

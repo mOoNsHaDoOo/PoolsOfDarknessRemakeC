@@ -199,7 +199,7 @@ void EclLoadFiles(void)
   }
   if (((DAT_7743c == 3) && (GameMode != 3)) && (DAT_779c0 != '\0')) {
     FUN_4e02e();
-    FUN_28e32(CurrentPlayer);
+    ShowPartyList(CurrentPlayer);
     ShowPositionLine();
     DAT_779c0 = '\0';
   }

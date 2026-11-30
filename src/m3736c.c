@@ -63,7 +63,7 @@ void FUN_37432(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_37446   [$37446, original module m3736c]
- * called from: FUN_37260, VaultMenu
+ * called from: ChooseSaveSlot, VaultMenu
  */
 void FUN_37446(void)
 

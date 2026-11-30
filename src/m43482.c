@@ -32,7 +32,7 @@ void FUN_43482(void)
     if (cVar1 == '\0') {
       KnockOut(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
       while (local_8->items != (Item *)0x0) {
-        FUN_29a92(local_8,local_8->items->name);
+        FUN_29a92(local_8,(Player *)local_8->items);
       }
     }
     else {

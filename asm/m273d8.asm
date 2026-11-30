@@ -158,7 +158,7 @@ _LAB_274f0:
 	tst.b	_DAT_77923(a4)
 	bne.w	_LAB_27592
 	move.w	#$ff,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	move.w	#1,-(sp)
 	jsr	_ALV_701a4(a4)                     ; far call -> _LoadGameMenu
 	pea	_DAT_76e52(a4)
@@ -202,7 +202,7 @@ _LAB_27566:
 _LAB_27580:
 	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	addq.w	#4,sp
 _LAB_27592:
@@ -228,7 +228,7 @@ _LAB_275c4:
 	clr.w	-(sp)
 	jsr	_ALV_703ae(a4)                     ; far call -> _FUN_2ddc0
 	move.w	#$ff,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	move.w	#1,-(sp)
 	jsr	_ALV_701a4(a4)                     ; far call -> _LoadGameMenu
 	cmpi.b	#3,_GameMode(a4)
@@ -242,7 +242,7 @@ _LAB_275c4:
 _LAB_275f6:
 	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	addq.w	#4,sp
 _LAB_27608:

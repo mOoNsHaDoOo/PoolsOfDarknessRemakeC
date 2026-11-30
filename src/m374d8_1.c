@@ -22,7 +22,7 @@ void FUN_3817c(WORD p1)
 
 /*
  * FUN_3818c   [$3818c, original module m374d8_1]
- * called from: EclWho, FUN_2af22, FUN_388ac
+ * called from: ChooseCharacter, EclWho, FUN_388ac
  */
 LONG FUN_3818c(void)
 

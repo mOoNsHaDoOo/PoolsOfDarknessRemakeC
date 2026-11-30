@@ -194,7 +194,7 @@ _LAB_3f320:
 	move.w	#1,-(sp)
 	move.l	_DAT_73556(a4),-(sp)
 	move.l	_DAT_734ce(a4),-(sp)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	movea.l	8(a5),a0
 	move.b	d0,(a0)
 	movea.l	d5,a0

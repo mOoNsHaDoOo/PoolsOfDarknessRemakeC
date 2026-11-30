@@ -151,9 +151,9 @@ void VaultMenu(void)
   
   GameMode = 10;
   DAT_779bf = 1;
-  FUN_2ac02();
+  RedrawScreen();
   DAT_779bf = 1;
-  FUN_28e32(CurrentPlayer);
+  ShowPartyList(CurrentPlayer);
   FUN_4d9b6();
   FUN_37446();
   DAT_77a3c = 0;
@@ -178,7 +178,7 @@ void VaultMenu(void)
     MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     DAT_757b0 = uVar3;
     FUN_3909a(2);
-    bVar2 = FUN_39666((LONG)LAB_4df06,DAT_73592,1,0);
+    bVar2 = WaitContinue((LONG)LAB_4df06,DAT_73592,1,0);
     uVar3 = DAT_757b0;
     if ((DAT_757c6 != '\0') && (bVar2 == 0x1b)) {
       DAT_757c6 = '\0';
@@ -204,7 +204,7 @@ void VaultMenu(void)
           break;
         case 8:
           DropItemToVault((LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
-          FUN_2ac02();
+          RedrawScreen();
           break;
         case 10:
           bVar1 = true;
@@ -212,9 +212,9 @@ void VaultMenu(void)
       }
     }
     else if (((bVar2 == 0x84) || (bVar2 == 0x88)) || ((bVar2 == 0x87 || (bVar2 == 0x85)))) {
-      FUN_28cbc(CurrentPlayer,0);
+      PrintPartyRow(CurrentPlayer,0);
       FUN_33ad4((UWORD)bVar2);
-      FUN_28cbc(CurrentPlayer,1);
+      PrintPartyRow(CurrentPlayer,1);
     }
   } while (!bVar1);
   DAT_779e0 = 0x54;
@@ -280,7 +280,7 @@ void FUN_4dff4(void)
 
 /*
  * FUN_4e02e   [$4e02e, original module m4d9b6]
- * called from: EclClearBox, EclLoadFiles, FUN_273d8, FUN_2ac02, LoadGameMenu
+ * called from: EclClearBox, EclLoadFiles, FUN_273d8, LoadGameMenu, RedrawScreen
  */
 void FUN_4e02e(void)
 

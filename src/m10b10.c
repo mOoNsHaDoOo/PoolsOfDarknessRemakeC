@@ -14,10 +14,10 @@ extern __far BYTE LAB_10e90[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_10b10   [$10b10, original module m10b10]
+ * ScribeMenu   [$10b10, original module m10b10]
  * called from: CampMagicMenu
  */
-void FUN_10b10(void)
+void ScribeMenu(void)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, local_5=-$5 */
@@ -153,7 +153,7 @@ void FUN_10b10(void)
       }
     }
     if (bVar3) {
-      FUN_2ac02();
+      RedrawScreen();
     }
   }
   return;

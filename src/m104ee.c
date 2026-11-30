@@ -41,7 +41,7 @@ void CampCastMenu(void)
     }
   }
   if (bVar1) {
-    FUN_2ac02();
+    RedrawScreen();
   }
   return;
 }

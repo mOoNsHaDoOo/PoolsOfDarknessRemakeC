@@ -467,7 +467,7 @@ void FUN_55f74(UBYTE *p1,WORD p2)
 
 /*
  * FUN_55fe2   [$55fe2, original module m55b50]
- * called from: DrawOverheadMap, FUN_2d128, FUN_345ec, FUN_34f52, FUN_350ca, FUN_35fd8, FUN_39b60, FUN_50632 ...
+ * called from: DrawOverheadMap, FUN_2d128, FUN_345ec, FUN_34f52, FUN_350ca, FUN_35fd8, FUN_50632, FUN_5070c ...
  */
 WORD FUN_55fe2(WORD p1,WORD p2)
 
@@ -480,7 +480,7 @@ WORD FUN_55fe2(WORD p1,WORD p2)
 
 /*
  * FUN_55ffe   [$55ffe, original module m55b50]
- * called from: DrawOverheadMap, FUN_345ec, FUN_34f52, FUN_350ca, FUN_39b60, FUN_5024e, FUN_50632, FUN_50d58 ...
+ * called from: DrawOverheadMap, FUN_345ec, FUN_34f52, FUN_350ca, FUN_5024e, FUN_50632, FUN_50d58, FUN_592cc ...
  */
 WORD FUN_55ffe(WORD p1,WORD p2)
 
@@ -635,7 +635,7 @@ void FUN_56168(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 /*
  * FUN_56768   [$56768, original module m55b50]
- * called from: FUN_35790, FUN_3643e, FUN_36d62, FUN_37260, FUN_4f1bc, FUN_4fd9c, FUN_51a2a, FUN_51f66 ...
+ * called from: ChooseSaveSlot, FUN_35790, FUN_3643e, FUN_36d62, FUN_4f1bc, FUN_4fd9c, FUN_51a2a, FUN_51f66 ...
  */
 void FUN_56768(UBYTE *p1,LONG p2,WORD p3)
 
@@ -787,7 +787,7 @@ WORD FUN_569ba(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_56a0e   [$56a0e, original module m55b50]
- * called from: ChooseMenu, EclLoadPieces, EclWho, FUN_2121e, FUN_280e0, FUN_2d49e, FUN_39666, FUN_3abbe ...
+ * called from: ChooseMenu, EclLoadPieces, EclWho, FUN_2121e, FUN_280e0, FUN_2d49e, FUN_3abbe, FUN_3d8a4 ...
  */
 WORD FUN_56a0e(UBYTE *p1,UBYTE *p2)
 

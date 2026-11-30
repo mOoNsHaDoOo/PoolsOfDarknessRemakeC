@@ -12,7 +12,7 @@
 	xref	_CampMagicMenu
 	xref	_FUN_11328
 	xref	_FUN_11398
-	xref	_FUN_1153c
+	xref	_DifficultyMenu
 	xref	_GameSpeedMenu
 	xref	_ALV_701bc
 	xref	_ALV_701c2
@@ -80,7 +80,7 @@ _LAB_11442:
 	move.w	#1,-(sp)
 	move.l	_DAT_73536(a4),-(sp)
 	move.l	_DAT_734b6(a4),-(sp)
-	jsr	_ALV_70516(a4)                     ; far call -> _FUN_39666
+	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d3
 	tst.b	_DAT_757c6(a4)
@@ -91,14 +91,14 @@ _LAB_11442:
 	bne.w	_LAB_1149e
 	clr.w	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	lea	14(sp),sp
 	bra.w	_LAB_114d8
 _LAB_1149e:
@@ -128,7 +128,7 @@ _LAB_114ca:
 _LAB_114cc	equ	_LAB_114ca+2
 _LAB_114ce:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 _LAB_114d8:
 	bra.w	_LAB_11526
@@ -173,7 +173,7 @@ _LAB_1152a:
 	movem.l	(sp)+,d2-d3
 	rts
 
-; _FUN_1153c [$1153c-$115b0] is implemented in C (src/)
+; _DifficultyMenu [$1153c-$115b0] is implemented in C (src/)
 
 ; _GameSpeedMenu [$115b0-$1171c] is implemented in C (src/)
 _LAB_1171c:

@@ -35,11 +35,11 @@ void EclParlay(void)
   bVar1 = EclEvalOperand(1);
   if ((bVar1 & 0x80) == 0) {
     if ((bVar1 < 0xf) && (1 < bVar1)) {
-      FUN_3faf0(bVar1 + 1);
+      PlaySound(bVar1 + 1);
     }
   }
   else {
-    FUN_3faf0((bVar1 & 0x7f) + 0xd);
+    PlaySound((bVar1 & 0x7f) + 0xd);
   }
   return;
 }

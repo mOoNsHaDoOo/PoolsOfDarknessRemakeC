@@ -78,7 +78,7 @@ _LAB_449e8:
 	move.l	a2,-(sp)
 	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	move.w	#9,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	move.w	#$14,-(sp)
 	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$32,-(sp)

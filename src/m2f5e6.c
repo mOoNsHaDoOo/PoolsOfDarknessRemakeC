@@ -50,7 +50,7 @@ void EclAddNpc(void)
   bVar1 = EclEvalOperand(2);
   CurrentPlayer->control = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) | 0x80;
   RecalcStats(CurrentPlayer);
-  FUN_28e32(CurrentPlayer);
+  ShowPartyList(CurrentPlayer);
   return;
 }
 
@@ -147,7 +147,7 @@ void FUN_2f792(void)
   RunEcl(DAT_772ca);
   CampMenu(&local_5);
   if (local_5 != '\0') {
-    FUN_2ac02();
+    RedrawScreen();
     RunEcl(DAT_772cc);
   }
   DAT_76ea2 = 1;
@@ -173,7 +173,7 @@ void FUN_2f7ec(void)
   FUN_2c166(0x33);
   SelectDrawBuffer(0);
   FUN_2c57e((UBYTE *)0x0);
-  FUN_3faf0(0x10);
+  PlaySound(0x10);
   HidePointer();
   FUN_4e494(0);
   FUN_3084e((LONG)LAB_2fa58 /* "final" */,1,1,1);
@@ -243,6 +243,6 @@ void FUN_2f7ec(void)
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x90);
   ShowPointer();
-  FUN_2ac02();
+  RedrawScreen();
   return;
 }

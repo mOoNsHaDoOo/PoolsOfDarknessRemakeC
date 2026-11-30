@@ -19,10 +19,10 @@ extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2d49a[];
 
 /*
- * FUN_2d460   [$2d460, original module m2d128]
+ * ShowMessageLine   [$2d460, original module m2d128]
  * called from: ExploreMenu, FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_4ca76, TrainCharacter
  */
-void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
+void ShowMessageLine(LONG p1,WORD p2,WORD p3,...)
 
 {
   UWORD uStack0000000c;
@@ -48,7 +48,7 @@ void WaitShort(void)
 
 /*
  * WaitGameSpeed   [$2d508, original module m2d128]
- * called from: AskStopResting, CastSpellMessage, DamagePlayer, FUN_12dec, FUN_2d460, PlayerMessage, ShowStatus
+ * called from: AskStopResting, CastSpellMessage, DamagePlayer, FUN_12dec, PlayerMessage, ShowMessageLine, ShowStatus
  */
 void WaitGameSpeed(void)
 

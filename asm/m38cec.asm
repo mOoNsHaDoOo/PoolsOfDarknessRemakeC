@@ -17,12 +17,12 @@
 	xref	_FUN_3920c
 	xref	_FUN_394a8
 	xref	_FUN_395e0
-	xref	_FUN_39666
+	xref	_WaitContinue
 	xref	_FUN_39734
 	xref	_FUN_39834
 	xref	_ChooseMenu
 	xref	_FUN_39ae4
-	xref	_FUN_39b60
+	xref	_ListMenu
 	xref	_FUN_39d90
 	xref	_FUN_39e18
 	xref	_ALV_70036
@@ -58,7 +58,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_38cec   [$38cec]
-; called from: _FUN_38e8e, _FUN_39b60
+; called from: _FUN_38e8e, _ListMenu
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_38cec:
@@ -201,7 +201,7 @@ _LAB_38e84:
 
 ;----------------------------------------------------------------------
 ; _FUN_38e8e   [$38e8e]
-; called from: _ChooseMenu, _FUN_383a4, _FUN_390a2, _FUN_3920c, _FUN_394a8, _FUN_395e0, _FUN_39666, _FUN_39734 ...
+; called from: _ChooseMenu, _FUN_383a4, _FUN_390a2, _FUN_3920c, _FUN_394a8, _FUN_395e0, _FUN_39734, _FUN_39834 ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_38e8e:
@@ -444,7 +444,7 @@ _LAB_39208:
 
 ; _FUN_395e0 [$395e0-$39666] is implemented in C (src/)
 
-; _FUN_39666 [$39666-$39734] is implemented in C (src/)
+; _WaitContinue [$39666-$39734] is implemented in C (src/)
 
 ; _FUN_39734 [$39734-$39834] is implemented in C (src/)
 
@@ -456,7 +456,7 @@ _LAB_39208:
 
 ;----------------------------------------------------------------------
 ; _FUN_39b4e   [$39b4e]
-; called from: _FUN_39b60
+; called from: _ListMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_39b4e:
@@ -467,7 +467,7 @@ _FUN_39b4e:
 	addq.w	#4,sp
 	rts
 
-; _FUN_39b60 [$39b60-$39d90] is implemented in C (src/)
+; _ListMenu [$39b60-$39d90] is implemented in C (src/)
 
 ; _FUN_39d90 [$39d90-$39df4] is implemented in C (src/)
 _LAB_39df4:

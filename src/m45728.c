@@ -114,7 +114,7 @@ void FUN_45896(WORD p1,WORD p2)
 
 /*
  * FUN_45944   [$45944, original module m45728]
- * called from: ChooseSpell, FUN_10b10, MemorizeMenu
+ * called from: ChooseSpell, MemorizeMenu, ScribeMenu
  */
 BYTE FUN_45944(WORD p1)
 

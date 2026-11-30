@@ -31,7 +31,7 @@ void FUN_24da8(Player *p1,UBYTE *p2)
       DAT_76ad2 = 0;
       DamagePlayer(p1,1,0,0);
       if (GameMode != 5) {
-        FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
+        PrintPartyRow(p1,(WORD)(p1 == CurrentPlayer));
       }
     }
   }

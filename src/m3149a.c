@@ -71,11 +71,11 @@ void CharacterViewMenu(UBYTE *p1)
         MenuAddEntry(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
       }
     }
-    cVar2 = FUN_33cd2(CurrentPlayer);
+    cVar2 = CanLayOnHands(CurrentPlayer);
     if ((cVar2 != '\0') && (GameMode != '\n')) {
       MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    cVar2 = FUN_33d30(CurrentPlayer);
+    cVar2 = CanCureDisease(CurrentPlayer);
     if ((cVar2 != '\0') && (GameMode != '\n')) {
       MenuAddEntry(6,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
@@ -101,10 +101,10 @@ void CharacterViewMenu(UBYTE *p1)
         break;
       default:
         ChooseCoinType(1);
-        FUN_30f1c();
+        ShowMoney();
         break;
       case 10:
-        FUN_33d78(CurrentPlayer);
+        LayOnHands(CurrentPlayer);
         break;
       case 0xc:
         PaladinCureDisease(CurrentPlayer);
@@ -117,7 +117,7 @@ void CharacterViewMenu(UBYTE *p1)
   if (GameMode == 5) {
     FUN_48b02();
   }
-  FUN_2ac02();
+  RedrawScreen();
   return;
 }
 

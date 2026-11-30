@@ -344,7 +344,7 @@ _LAB_35f20:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_35fc6(pc)
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	addq.w	#8,sp
 _LAB_35f48:
 	tst.b	d2

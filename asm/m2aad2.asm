@@ -14,7 +14,7 @@
 	xdef	_LAB_2aece
 	xdef	_LAB_2aed6
 	xdef	_LAB_2aee4
-	xref	_FUN_2ac02
+	xref	_RedrawScreen
 	xref	_ShowPositionLine
 	xref	_ALV_707ec
 	xref	_SpellTable
@@ -152,7 +152,7 @@ _LAB_2abf6:
 	movem.l	(sp)+,d2-d5
 	rts
 
-; _FUN_2ac02 [$2ac02-$2ad26] is implemented in C (src/)
+; _RedrawScreen [$2ac02-$2ad26] is implemented in C (src/)
 _LAB_2ad26:
 	dc.b	$50,$49,$43,$00
 _LAB_2ad2a:

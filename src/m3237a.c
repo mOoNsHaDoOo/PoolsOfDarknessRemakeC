@@ -21,8 +21,8 @@ void FUN_3237a(Player *p1)
   Player *local_8;
   
   local_8 = DAT_77a6e;
-  FUN_2ac02();
-  FUN_2af22((LONG)LAB_3240a /* "Trade with whom?" */,1,1,(UBYTE *)&local_8);
+  RedrawScreen();
+  ChooseCharacter((LONG)LAB_3240a /* "Trade with whom?" */,1,1,(UBYTE *)&local_8);
   if (local_8 != (Player *)0x0) {
     DAT_77a6e = local_8;
     cVar1 = FUN_339c6(local_8,0,p1);
@@ -31,7 +31,7 @@ void FUN_3237a(Player *p1)
       if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
         *(ULONG *)((LONG)&p1->turn + 2) = 0;
       }
-      FUN_29a92(CurrentPlayer,(UBYTE *)p1);
+      FUN_29a92(CurrentPlayer,p1);
       RecalcStats(local_8);
     }
     else {

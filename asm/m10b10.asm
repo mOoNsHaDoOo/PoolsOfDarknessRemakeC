@@ -8,11 +8,11 @@
 	xdef	_LAB_10e48
 	xdef	_LAB_10e6c
 	xdef	_LAB_10e90
-	xref	_FUN_10b10
+	xref	_ScribeMenu
 
 	section	text,code
 
-; _FUN_10b10 [$10b10-$10e14] is implemented in C (src/)
+; _ScribeMenu [$10b10-$10e14] is implemented in C (src/)
 _LAB_10e14:
 	dc.b	'has no copyable scrolls',0
 _LAB_10e2c:

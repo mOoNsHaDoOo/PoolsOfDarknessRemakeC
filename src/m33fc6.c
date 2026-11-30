@@ -41,13 +41,13 @@ WORD FUN_33fc6(void)
         DAT_757c6 = '\0';
       }
       else {
-        FUN_28cbc(CurrentPlayer,0);
+        PrintPartyRow(CurrentPlayer,0);
         FUN_33ad4((UWORD)bVar2);
-        FUN_28cbc(CurrentPlayer,1);
+        PrintPartyRow(CurrentPlayer,1);
       }
     }
   } while ((DAT_757c6 != '\0') || (bVar2 < 2));
-  FUN_28cbc(CurrentPlayer,1);
+  PrintPartyRow(CurrentPlayer,1);
   DAT_779c1 = uVar1;
   return (WORD)(bVar2 == 0);
 }
@@ -257,7 +257,7 @@ switchD_00034d3a_caseD_0:
 
 /*
  * FUN_34d44   [$34d44, original module m33fc6]
- * called from: FUN_39b60
+ * called from: ListMenu
  */
 void FUN_34d44(UBYTE *p1,WORD p2)
 
@@ -388,7 +388,7 @@ BYTE FUN_350ca(WORD p1,UBYTE *p2)
 
 /*
  * FUN_3516c   [$3516c, original module m33fc6]
- * called from: FUN_35516, FUN_3643e, FUN_36d62, FUN_37260
+ * called from: ChooseSaveSlot, FUN_35516, FUN_3643e, FUN_36d62
  */
 BYTE FUN_3516c(void)
 

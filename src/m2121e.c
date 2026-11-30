@@ -50,9 +50,9 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
       bVar2 = ChooseMenu((LONG)p1,p2,1,(WORD)(BYTE)p4);
       if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
         if ((GameMode != 3) && (GameVars->unk_022 == 1)) {
-          FUN_28cbc(CurrentPlayer,0);
+          PrintPartyRow(CurrentPlayer,0);
           FUN_33ad4((UWORD)bVar2);
-          FUN_28cbc(CurrentPlayer,1);
+          PrintPartyRow(CurrentPlayer,1);
         }
         bVar2 = 0xff;
       }
@@ -84,8 +84,8 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
   strcpy((LONG)auStack_60,p2);
   FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
   MenuInitEntries(0);
-  FUN_39b60(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
-            p7->name,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
+  ListMenu(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
+           (Player *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
   return;
 }
 
@@ -261,7 +261,7 @@ void ShowDamage(WORD p1,Player *p2)
     PrintTextBox(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
     UpdateDyingStatus(p2,p1);
     ClearTextArea(0x11,1,0x26,0xf);
-    FUN_28e32(CurrentPlayer);
+    ShowPartyList(CurrentPlayer);
   }
   return;
 }

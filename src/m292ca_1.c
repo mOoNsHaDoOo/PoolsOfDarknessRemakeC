@@ -46,10 +46,10 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
       CenterView((WORD)cVar2,p2_00,sVar7,sVar9);
     }
     if ((BYTE)p2 == '\0') {
-      FUN_3faf0(4);
+      PlaySound(4);
     }
     else {
-      FUN_3faf0(5);
+      PlaySound(5);
     }
     PlayerMessage(p1,p3,10,0);
     if ((BYTE)p2 == '\0') {

@@ -247,7 +247,7 @@ void FUN_30118(void)
       RunEcl(DAT_772c6);
       if ((DAT_74e19 == '\0') && (RunEcl(DAT_772c8), DAT_74e19 == '\0')) {
         CurrentPlayer = DAT_74e14;
-        FUN_28e32(DAT_74e14);
+        ShowPartyList(DAT_74e14);
       }
     }
   } while (DAT_74e19 != '\0');

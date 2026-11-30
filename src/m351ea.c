@@ -10,7 +10,7 @@ extern __far BYTE LAB_35254[];
 
 /*
  * FUN_351ea   [$351ea, original module m351ea]
- * called from: FUN_3643e, FUN_37260
+ * called from: ChooseSaveSlot, FUN_3643e
  */
 BYTE FUN_351ea(UBYTE *p1,UBYTE *p2)
 

@@ -20,10 +20,10 @@ extern volatile BYTE GameMode;
 extern __far BYTE LAB_23ede[];
 
 /*
- * FUN_23b9e   [$23b9e, original module m23b9e]
- * called from: FUN_11ed2, FUN_12dec, FUN_25222, FUN_33d78, FUN_40606, FUN_4134a, FUN_41ff4, FUN_420f8 ...
+ * HealPlayer   [$23b9e, original module m23b9e]
+ * called from: FUN_11ed2, FUN_12dec, FUN_25222, FUN_40606, FUN_4134a, FUN_41ff4, FUN_420f8, FUN_42410 ...
  */
-BYTE FUN_23b9e(Player *p1,WORD p2,WORD p3)
+BYTE HealPlayer(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;

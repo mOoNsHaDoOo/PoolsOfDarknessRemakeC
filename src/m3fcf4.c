@@ -29,7 +29,7 @@ void FUN_3fcf4(void)
 
 /*
  * FUN_3fd10   [$3fd10, original module m3fcf4]
- * called from: CombatMainLoop, FUN_27724, FUN_307cc, FUN_34b54, FUN_3846a, FUN_384e2, FUN_3faf0, FUN_48946 ...
+ * called from: CombatMainLoop, FUN_27724, FUN_307cc, FUN_34b54, FUN_3846a, FUN_384e2, FUN_48946, PlaySound ...
  */
 void FUN_3fd10(void)
 

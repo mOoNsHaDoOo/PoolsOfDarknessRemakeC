@@ -129,7 +129,7 @@ _LAB_33ac8:
 
 ;----------------------------------------------------------------------
 ; _ChooseSpell   [$33b64]
-; called from: $7040a, _BeginCasting, _CampCastMenu, _CharacterViewMenu, _FUN_10b10, _MemorizeMenu, _TrainCharacter, _UseItemInCombat
+; called from: $7040a, _BeginCasting, _CampCastMenu, _CharacterViewMenu, _MemorizeMenu, _ScribeMenu, _TrainCharacter, _UseItemInCombat
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) long
 ;----------------------------------------------------------------------
 _ChooseSpell:

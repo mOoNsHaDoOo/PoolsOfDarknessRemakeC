@@ -149,7 +149,7 @@ struct Player {
     UBYTE exc_strength_base;          /* +$7D: base exceptional strength */
     UBYTE rest_flag;                  /* +$7E: 0, 4 or 6: what resting will do */
     UBYTE thac0_base;                 /* +$7F: encoded base THAC0 (60 - THAC0), copied into thac0 */
-    UBYTE unk_080;                      /* +$80..+$80: not known yet */
+    UBYTE cure_disease_uses;          /* +$80: paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease) */
     UBYTE hp_max;                     /* +$81: maximum hit points (healing stops here) */
     UBYTE combat_size;                /* +$82: shape/size on the combat map (bits 0-2, > 1 large) */
     UBYTE saving_throw[5];            /* +$83: saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88) */

@@ -7,17 +7,17 @@
 	xdef	_LAB_33e4a
 	xdef	_LAB_33e56
 	xdef	_LAB_33e69
-	xref	_FUN_33cd2
-	xref	_FUN_33d30
-	xref	_FUN_33d78
+	xref	_CanLayOnHands
+	xref	_CanCureDisease
+	xref	_LayOnHands
 
 	section	text,code
 
-; _FUN_33cd2 [$33cd2-$33d30] is implemented in C (src/)
+; _CanLayOnHands [$33cd2-$33d30] is implemented in C (src/)
 
-; _FUN_33d30 [$33d30-$33d78] is implemented in C (src/)
+; _CanCureDisease [$33d30-$33d78] is implemented in C (src/)
 
-; _FUN_33d78 [$33d78-$33e4a] is implemented in C (src/)
+; _LayOnHands [$33d78-$33e4a] is implemented in C (src/)
 _LAB_33e4a:
 	dc.b	'Heal whom? ',0
 _LAB_33e56:

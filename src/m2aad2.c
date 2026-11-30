@@ -29,10 +29,10 @@ extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
 
 /*
- * FUN_2ac02   [$2ac02, original module m2aad2]
- * called from: AltMenu, CampCastMenu, CampMenu, CharacterViewMenu, EclCombat, EclProgram, FUN_10b10, FUN_10ef6 ...
+ * RedrawScreen   [$2ac02, original module m2aad2]
+ * called from: AltMenu, CampCastMenu, CampMenu, CharacterViewMenu, EclCombat, EclProgram, FUN_10ef6, FUN_20ae0 ...
  */
-void FUN_2ac02(void)
+void RedrawScreen(void)
 
 {
   DAT_76ea2 = 1;
@@ -47,14 +47,14 @@ void FUN_2ac02(void)
         FUN_4e02e();
       }
       FUN_3d83a(3,3,1,0);
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       break;
     case 2:
       FUN_4e02e();
       FUN_3d8a4(&LAB_2ad26 /* "PIC" */,0x80,0,&DAT_77434);
       FUN_3d83a(3,3,1,0);
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       DAT_77433 = 1;
       break;
@@ -66,7 +66,7 @@ void FUN_2ac02(void)
     case 4:
       FUN_4e02e();
       RedrawView();
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       DAT_779c0 = 0;
       break;
@@ -74,7 +74,7 @@ void FUN_2ac02(void)
       FUN_4e02e();
       FUN_3d8a4(&LAB_2ad2a /* "PIC" */,0x81,0,&DAT_77434);
       FUN_3d83a(3,3,1,0);
-      FUN_28e32(CurrentPlayer);
+      ShowPartyList(CurrentPlayer);
       DAT_77433 = 1;
     }
   }

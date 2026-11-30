@@ -15,7 +15,7 @@ extern volatile UBYTE DAT_74f34;
 
 /*
  * FUN_38a84   [$38a84, original module m38396_1]
- * called from: ChooseMenu, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39666, FUN_39734, FUN_39834 ...
+ * called from: ChooseMenu, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39734, FUN_39834, ListMenu ...
  */
 WORD FUN_38a84(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 

@@ -6,13 +6,13 @@
 
 	xdef	_LAB_2b0a8
 	xref	_CenterViewOnCursor
-	xref	_FUN_2af22
+	xref	_ChooseCharacter
 
 	section	text,code
 
 ; _CenterViewOnCursor [$2aef2-$2af22] is implemented in C (src/)
 
-; _FUN_2af22 [$2af22-$2b0a8] is implemented in C (src/)
+; _ChooseCharacter [$2af22-$2b0a8] is implemented in C (src/)
 _LAB_2b0a8:
 	dc.b	'%s%s',0
 _LAB_2b0ad:

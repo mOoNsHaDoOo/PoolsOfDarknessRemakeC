@@ -40,7 +40,7 @@ void FUN_57534(WORD p1)
 
 /*
  * FUN_57648   [$57648, original module m574f8]
- * called from: FUN_3faf0
+ * called from: PlaySound
  */
 void FUN_57648(WORD p1,Player *p2)
 

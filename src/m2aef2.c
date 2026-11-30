@@ -32,10 +32,10 @@ void CenterViewOnCursor(void)
 }
 
 /*
- * FUN_2af22   [$2af22, original module m2aef2]
- * called from: EclWho, FUN_3237a, FUN_33d78, FUN_46052, PaladinCureDisease, TradeMoney
+ * ChooseCharacter   [$2af22, original module m2aef2]
+ * called from: EclWho, FUN_3237a, FUN_46052, LayOnHands, PaladinCureDisease, TradeMoney
  */
-void FUN_2af22(LONG p1,WORD p2,WORD p3,UBYTE *p4)
+void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
   UBYTE uVar1;
@@ -55,7 +55,7 @@ void FUN_2af22(LONG p1,WORD p2,WORD p3,UBYTE *p4)
   local_5 = DAT_7695a;
   DAT_7695a = 0;
   while ((1 < bVar3 && (bVar3 != 0x1b))) {
-    FUN_28e32(*(Player **)p4);
+    ShowPartyList(*(Player **)p4);
     if ((GameMode == 2) || (GameMode == 6)) {
       cVar4 = 1;
     }

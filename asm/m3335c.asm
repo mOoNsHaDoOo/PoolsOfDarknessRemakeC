@@ -6,7 +6,7 @@
 
 	xdef	_TradeMoney
 	xref	_ShowCharacterSheet
-	xref	_FUN_30f1c
+	xref	_ShowMoney
 	xref	_ALV_701f2
 	xref	_ALV_70288
 	xref	_ALV_7029a
@@ -43,12 +43,12 @@ _TradeMoney:
 	movem.l	d2-d7,-(sp)
 _LAB_33364:
 	move.l	_DAT_77a6e(a4),-4(a5)
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	pea	-4(a5)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_732d6(a4),-(sp)
-	jsr	_ALV_7029a(a4)                     ; far call -> _FUN_2af22
+	jsr	_ALV_7029a(a4)                     ; far call -> _ChooseCharacter
 	tst.l	-4(a5)
 	lea	12(sp),sp
 	bne.w	_LAB_33392
@@ -57,7 +57,7 @@ _LAB_33364:
 _LAB_33392:
 	jsr	_ShowCharacterSheet
 _LAB_33396:
-	jsr	_FUN_30f1c
+	jsr	_ShowMoney
 	move.l	-4(a5),_DAT_77a6e(a4)
 	clr.l	-10(a5)
 	clr.l	-14(a5)
@@ -181,7 +181,7 @@ _LAB_334d6:
 	move.w	#$14,-(sp)
 	move.l	_DAT_734e6(a4),-(sp)
 	move.l	_DAT_732d2(a4),-(sp)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d6
 	cmpi.b	#1,d6
 	lea	38(sp),sp

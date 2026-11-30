@@ -89,7 +89,7 @@ _FUN_4ca76:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_4ce6a
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	moveq	#$11,d0
 	addq.w	#8,sp
 _LAB_4ca9c:
@@ -113,7 +113,7 @@ _LAB_4cac0:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_4ce8b
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	moveq	#$11,d0
 	lea	16(sp),sp
 	bra.w	_LAB_4ca9c
@@ -197,7 +197,7 @@ _LAB_4cbc2:
 	move.w	#6,-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_4ceb1
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	pea	_DAT_77d82(a4)
 	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
 	moveq	#$11,d0
@@ -225,7 +225,7 @@ _LAB_4cc1e:
 	move.w	#1,-(sp)
 	pea	_LAB_4cec9
 	pea	_LAB_4cec8
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,_DAT_77d8e(a4)
 	tst.b	_DAT_757c6(a4)
 	lea	38(sp),sp
@@ -356,7 +356,7 @@ _LAB_4cda6:
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_4ced5
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	clr.w	-(sp)
 	move.w	#$8d,-(sp)
 	lea	204(a2),a0

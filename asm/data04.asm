@@ -66,7 +66,7 @@
 	xref	_FUN_3ead2
 	xref	_FUN_3ef4a
 	xref	_ShopMenu
-	xref	_FUN_3faf0
+	xref	_PlaySound
 	xref	_FUN_3fc3e
 	xref	_FUN_3fcc0
 	xref	_FUN_3fcf4
@@ -154,7 +154,7 @@ _ALV_7062a:
 _ALV_70630:
 	jmp	_ShopMenu
 _ALV_70636:
-	jmp	_FUN_3faf0
+	jmp	_PlaySound
 _ALV_7063c:
 	jmp	_FUN_3fc3e
 _ALV_70642:

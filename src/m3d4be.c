@@ -120,7 +120,7 @@ void FUN_3d56a(WORD p1)
 
 /*
  * FUN_3d83a   [$3d83a, original module m3d4be]
- * called from: EclCall, FUN_20608, FUN_2ac02, FUN_2e46a, FUN_38cec
+ * called from: EclCall, FUN_20608, FUN_2e46a, FUN_38cec, RedrawScreen
  */
 void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -141,7 +141,7 @@ void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_3d8a4   [$3d8a4, original module m3d4be]
- * called from: FUN_20608, FUN_2ac02, FUN_2e46a
+ * called from: FUN_20608, FUN_2e46a, RedrawScreen
  */
 void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
 

@@ -54,10 +54,10 @@ _ShopMenu:
 	move.b	_GameMode(a4),_DAT_7743c(a4)
 	move.b	#1,_GameMode(a4)
 	clr.b	_DAT_779bf(a4)
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	move.b	#1,_DAT_779bf(a4)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	move.w	#$c,-(sp)
 	pea	_DAT_76c40(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
@@ -117,7 +117,7 @@ _LAB_3f89a:
 	move.w	#1,-(sp)
 	move.l	_DAT_7355a(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_70516(a4)                     ; far call -> _FUN_39666
+	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d5
 	tst.b	_DAT_757c6(a4)
@@ -129,14 +129,14 @@ _LAB_3f89a:
 _LAB_3f8c6:
 	clr.w	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	move.b	#$ff,d2
 	lea	14(sp),sp
 	bra.w	_LAB_3f90c
@@ -247,12 +247,12 @@ _LAB_3f9f8:
 	move.b	d2,d0
 	bra.w	_LAB_3fa1c
 _LAB_3f9fe:
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	bra.w	_LAB_3fa2c
 _LAB_3fa04:
 	tst.b	-5(a5)
 	beq.w	_LAB_3fa0e
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 _LAB_3fa0e:
 	bra.w	_LAB_3fa2c
 _JTAB_3fa10:

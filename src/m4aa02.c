@@ -41,15 +41,15 @@ void TempleMenu(void)
   
   GameMode = 1;
   DAT_779bf = 0;
-  FUN_2ac02();
+  RedrawScreen();
   DAT_779bf = 1;
-  FUN_28e32(CurrentPlayer);
+  ShowPartyList(CurrentPlayer);
   ClearMem((LONG)&DAT_76c40,0xc);
   DAT_77a3c = 0;
   bVar1 = false;
   do {
     MenuInitEntries(3);
-    bVar2 = FUN_39666((LONG)DAT_7347a,DAT_7358e,1,0);
+    bVar2 = WaitContinue((LONG)DAT_7347a,DAT_7358e,1,0);
     if (DAT_757c6 != '\0') {
       if (bVar2 == 0x1b) {
         bVar2 = 3;
@@ -75,7 +75,7 @@ void TempleMenu(void)
         bVar1 = true;
       }
     }
-    FUN_28e32(CurrentPlayer);
+    ShowPartyList(CurrentPlayer);
   } while (!bVar1);
   return;
 }

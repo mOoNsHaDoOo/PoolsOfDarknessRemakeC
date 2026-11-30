@@ -72,7 +72,7 @@ void FUN_25222(Player *p1,UBYTE *p2)
   
   cVar1 = FUN_23fd0(p1,0x3e,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar1 != '\0') {
-    cVar1 = FUN_23b9e(p1,1,1);
+    cVar1 = HealPlayer(p1,1,1);
     if (cVar1 != '\0') {
       FUN_2a7be(p1);
     }

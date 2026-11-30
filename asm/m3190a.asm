@@ -244,7 +244,7 @@ _LAB_31b2c:
 	move.w	#1,-(sp)
 	move.l	_DAT_73512(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d3
 	movea.l	-10(a5),a2
 	move.b	_DAT_757b0(a4),d7

@@ -12,7 +12,7 @@ extern __far BYTE LAB_3fade[];
 
 /*
  * FUN_3fa6c   [$3fa6c, original module m3f7ea_1]
- * called from: FUN_3faf0
+ * called from: PlaySound
  */
 void FUN_3fa6c(WORD p1)
 

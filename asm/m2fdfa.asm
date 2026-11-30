@@ -178,7 +178,7 @@ _LAB_301e8:
 _LAB_30226:
 	move.b	#$10,_DAT_77a0a(a4)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
 _LAB_30236:
 	bra.w	_LAB_30242
@@ -230,7 +230,7 @@ _LAB_302ac:
 	beq.w	_LAB_302d0
 	cmpi.b	#1,_DAT_779c0(a4)
 	bne.w	_LAB_302c6
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 _LAB_302c6:
 	move.b	#1,_DAT_76ea2(a4)
 	jsr	_ALV_70060(a4)                     ; far call -> _RedrawView

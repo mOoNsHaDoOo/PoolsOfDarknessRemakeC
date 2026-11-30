@@ -33,7 +33,7 @@ void FUN_35fd8(UBYTE *p1,Player *p2)
   p2->thac0_base = p1[0x6a];
   p2->race = p1[0x6b];
   p2->char_class = p1[0x6c];
-  p2->unk_080 = p1[0x6d];
+  p2->cure_disease_uses = p1[0x6d];
   p2->age = *(UWORD *)(p1 + 0x6e);
   p2->hp_max = p1[0x70];
   p2->combat_size = p1[0x81];

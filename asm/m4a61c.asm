@@ -235,7 +235,7 @@ _LAB_4a85c:
 	move.w	#2,-(sp)
 	move.l	_DAT_7358a(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_70522(a4)                     ; far call -> _FUN_39b60
+	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d3
 	tst.b	_DAT_757c6(a4)
 	lea	38(sp),sp
@@ -332,9 +332,9 @@ _LAB_4a9d2:
 	beq.w	_LAB_4a7e4
 	pea	-26(a5)
 	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
+	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#8,sp
 	movem.l	(sp)+,d2-d6
 	unlk	a5

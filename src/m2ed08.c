@@ -130,7 +130,7 @@ void EclCombat(void)
   GameVars->flags = GameVars->flags & 1;
   SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
-  if ((((bVar3) && (FUN_2ac02(), GameVars->unk_022 == 0)) && (DAT_75b43 == '\0')) &&
+  if ((((bVar3) && (RedrawScreen(), GameVars->unk_022 == 0)) && (DAT_75b43 == '\0')) &&
      (GameVars->unk_024 == 1)) {
     FUN_3cfc4();
   }

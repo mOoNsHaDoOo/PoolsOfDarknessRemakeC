@@ -196,7 +196,7 @@ LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
 /*
  * MenuInitEntries   [$37f0a, original module m374d8]
- * called from: AddCharacterMenu, AltMenu, AskYesNo, ChooseCoinType, CombatMove, FUN_10ef6, FUN_1153c, FUN_2121e ...
+ * called from: AddCharacterMenu, AltMenu, AskYesNo, ChooseCharacter, ChooseCoinType, ChooseSaveSlot, CombatMove, DifficultyMenu ...
  */
 void MenuInitEntries(WORD p1)
 
@@ -236,7 +236,7 @@ BYTE FUN_38174(void)
 
 /*
  * FUN_38184   [$38184, original module m374d8]
- * called from: FUN_2af22, FUN_388ac
+ * called from: ChooseCharacter, FUN_388ac
  */
 void FUN_38184(Player *p1)
 
@@ -291,7 +291,7 @@ WORD FUN_381d0(UBYTE *p1)
 
 /*
  * ClearStatusLine   [$381ee, original module m374d8]
- * called from: AppraiseGems, AskStopResting, CampMenu, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, ExploreMenu, FUN_27090 ...
+ * called from: AppraiseGems, AskStopResting, CampMenu, ChooseSaveSlot, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, ExploreMenu ...
  */
 void ClearStatusLine(void)
 
@@ -362,7 +362,7 @@ BYTE AskYesNo(UBYTE *p1)
 
 /*
  * FUN_38300   [$38300, original module m374d8]
- * called from: FUN_38396, FUN_383a4, FUN_39666
+ * called from: FUN_38396, FUN_383a4, WaitContinue
  */
 void FUN_38300(void)
 

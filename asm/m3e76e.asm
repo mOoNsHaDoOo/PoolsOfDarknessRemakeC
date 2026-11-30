@@ -132,7 +132,7 @@ _TreasureMenu:
 	link.w	a5,#$fffe
 	movem.l	d2-d7,-(sp)
 	moveq	#0,d6
-	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
+	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	moveq	#1,d7
 _LAB_3e77e:
 	move.w	#$ff,-(sp)
@@ -255,7 +255,7 @@ _LAB_3e898:
 	move.w	#1,-(sp)
 	move.l	_DAT_73586(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_70516(a4)                     ; far call -> _FUN_39666
+	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d4
 	move.b	_DAT_757b0(a4),d7
 	tst.b	_DAT_757c6(a4)
@@ -270,14 +270,14 @@ _LAB_3e8d4:
 _LAB_3e8d8:
 	clr.w	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
+	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
 	move.b	#$ff,d4
 	lea	14(sp),sp
 	bra.w	_LAB_3e912
@@ -396,7 +396,7 @@ _LAB_3ea22:
 	tst.b	d6
 	beq.w	_LAB_3e77e
 	move.w	#$ff,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
+	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	addq.w	#2,sp
 	movem.l	(sp)+,d2-d7
 	unlk	a5

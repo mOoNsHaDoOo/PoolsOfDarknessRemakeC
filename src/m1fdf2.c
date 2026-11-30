@@ -175,7 +175,7 @@ void FUN_20054(Player *p1)
 
 /*
  * RedrawView   [$20192, original module m1fdf2]
- * called from: FUN_20608, FUN_20ae0, FUN_2ac02, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4, UpdateAfterMove
+ * called from: FUN_20608, FUN_20ae0, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4, RedrawScreen, UpdateAfterMove
  */
 void RedrawView(void)
 

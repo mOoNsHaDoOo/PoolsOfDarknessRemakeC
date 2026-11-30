@@ -116,7 +116,7 @@ _TrainCharacter:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_4d924(pc)
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	addq.w	#8,sp
 _LAB_4d100:
 	movem.l	(sp)+,d2-d7
@@ -590,7 +590,7 @@ _LAB_4d598:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	_LAB_4d943(pc)
-	jsr	_ALV_70384(a4)                     ; far call -> _FUN_2d460
+	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	addq.w	#8,sp
 _LAB_4d5c8:
 	bra.w	_LAB_4d100

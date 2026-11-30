@@ -707,6 +707,13 @@
      "encoded base THAC0 (60 - THAC0), copied into thac0"
     ],
     [
+     128,
+     "UBYTE",
+     1,
+     "cure_disease_uses",
+     "paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease)"
+    ],
+    [
      129,
      "UBYTE",
      1,

@@ -107,7 +107,7 @@ void MemorizeMenu(void)
         FUN_10158(CurrentPlayer);
       }
     }
-    FUN_2ac02();
+    RedrawScreen();
   }
   return;
 }
