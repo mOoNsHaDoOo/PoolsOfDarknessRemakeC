@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_AiRateWeapon
 	xdef	_AiReadyBestWeapon
 	xdef	_AiNextSpellCandidate
 	xdef	_DealDamage
+	xref	_AiRateWeapon
 	xref	_AiSortCombatSpells
 	xref	_AiChooseSpell
 	xref	_FUN_17d34
@@ -46,132 +46,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _AiRateWeapon   [$175ee]
-; called from: _AiReadyBestWeapon
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_AiRateWeapon:
-	link.w	a5,#$fff0
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	12(a5),a2
-	lea	-16(a5),a0
-	moveq	#0,d0
-	move.b	46(a2),d0
-	asl.l	#4,d0
-	movea.l	d0,a1
-	adda.l	_ItemTypes(a4),a1
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	moveq	#0,d0
-	move.b	-6(a5),d0
-	moveq	#0,d1
-	move.b	-7(a5),d1
-	muls.w	d1,d0
-	move.b	d0,d2
-	tst.b	51(a2)
-	ble.w	_LAB_1763a
-	moveq	#0,d0
-	move.b	d2,d0
-	move.b	51(a2),d1
-	ext.w	d1
-	asl.w	#3,d1
-	add.w	d1,d0
-	move.b	d0,d2
-_LAB_1763a:
-	tst.b	-5(a5)
-	ble.w	_LAB_17650
-	moveq	#0,d0
-	move.b	d2,d0
-	move.b	-5(a5),d1
-	ext.w	d1
-	add.w	d1,d1
-	add.w	d1,d0
-	move.b	d0,d2
-_LAB_17650:
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	andi.w	#8,d0
-	ble.w	_LAB_1766e
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#0,d1
-	move.b	-11(a5),d1
-	add.w	d1,d1
-	add.w	d1,d0
-	subq.w	#2,d0
-	move.b	d0,d2
-_LAB_1766e:
-	cmpi.b	#1,-15(a5)
-	bhi.w	_LAB_17678
-	addq.b	#3,d2
-_LAB_17678:
-	moveq	#0,d0
-	move.b	-15(a5),d0
-	movea.l	8(a5),a0
-	moveq	#0,d1
-	move.b	200(a0),d1
-	add.w	d1,d0
-	cmpi.w	#3,d0
-	blt.w	_LAB_17692
-	moveq	#0,d2
-_LAB_17692:
-	tst.b	55(a2)
-	beq.w	_LAB_1769a
-	moveq	#0,d2
-_LAB_1769a:
-	cmpi.b	#1,-9(a5)
-	bhi.w	_LAB_176a8
-	tst.b	_DAT_769a8(a4)
-	bne.w	_LAB_176b8
-_LAB_176a8:
-	move.b	-9(a5),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_176c4
-	tst.b	_DAT_769a9(a4)
-	beq.w	_LAB_176c4
-_LAB_176b8:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.b	d0,d2
-_LAB_176c4:
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	andi.w	#8,d0
-	bne.w	_LAB_176dc
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	andi.w	#$10,d0
-	beq.w	_LAB_176f0
-_LAB_176dc:
-	move.b	51(a2),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_DAT_769aa(a4),d1
-	cmp.w	d1,d0
-	bge.w	_LAB_176ee
-	moveq	#0,d2
-_LAB_176ee:
-	bra.w	_LAB_17702
-_LAB_176f0:
-	move.b	51(a2),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_DAT_769ab(a4),d1
-	cmp.w	d1,d0
-	bge.w	_LAB_17702
-	moveq	#0,d2
-_LAB_17702:
-	move.b	d2,d3
-	moveq	#0,d0
-	move.b	d3,d0
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _AiRateWeapon [$175ee-$17710] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AiReadyBestWeapon   [$17710]
@@ -320,7 +195,7 @@ _LAB_17886:
 	beq.w	_LAB_17914
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_AiRateWeapon(pc)
+	jsr	_AiRateWeapon
 	move.b	d0,d2
 	moveq	#0,d0
 	move.b	d3,d0

@@ -24,14 +24,14 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1167 in C o librerie SAS/C** (1107 generate, verificate dal test differenziale; 3 scritte a
+* **1179 in C o librerie SAS/C** (1119 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 453 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 441 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
 

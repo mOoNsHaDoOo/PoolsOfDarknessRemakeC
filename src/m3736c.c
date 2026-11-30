@@ -5,49 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_779e0;
-extern volatile GameVars * GameVars;
 extern __far BYTE LAB_37484[];
-extern Player * volatile PartyList;
-
-/*
- * AddToParty   [$3736c, original module m3736c]
- * called from: AddCharacterMenu, AddNpcToParty, ReadImportParty, ReadSaveGame
- */
-void AddToParty(Player *p1)
-
-{
-  Player *pPVar1;
-  BYTE acStack_c [72];   /* Ghidra: 8 */
-  
-  p1->icon_slot = 0xff;
-  if (PartyList == (Player *)0x0) {
-    PartyList = p1;
-  }
-  else {
-    for (pPVar1 = PartyList; pPVar1->next != (Player *)0x0; pPVar1 = pPVar1->next) {
-    }
-    pPVar1->next = p1;
-  }
-  CurrentPlayer = p1;
-  SetMem(acStack_c,8,0);
-  for (pPVar1 = PartyList; pPVar1 != (Player *)0x0; pPVar1 = pPVar1->next) {
-    if (pPVar1->icon_slot < 8) {
-      acStack_c[(WORD)(UWORD)pPVar1->icon_slot] = 1;
-    }
-  }
-  CurrentPlayer->icon_slot = 0;
-  while ((CurrentPlayer->icon_slot < 8 && (acStack_c[(WORD)(UWORD)CurrentPlayer->icon_slot] != '\0')))
-  {
-    CurrentPlayer->icon_slot++;
-  }
-  GameVars->party_count++;
-  if ((p1->control & 0x80) != 0) {
-    UpdateClassAbilities(p1);
-  }
-  return;
-}
 
 /*
  * FUN_37432   [$37432, original module m3736c]

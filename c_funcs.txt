@@ -70,6 +70,7 @@
 0x17372 FUN_17372
 0x173c0 CheckCombatHotkeys
 0x1747c ForceFlee
+0x175ee AiRateWeapon
 0x17c04 AiSortCombatSpells
 0x17cc8 AiChooseSpell
 0x17d34 FUN_17d34
@@ -353,6 +354,7 @@
 0x2af22 ChooseCharacter
 0x2b0b0 HasRangedWeapon
 0x2b0e6 FUN_2b0e6
+0x2b132 GetAmmunition
 0x2b1aa MakeItem
 0x2b2ea FreePlayer
 0x2b4d8 CanAdvanceLevel
@@ -517,8 +519,8 @@
 0x368dc ReadSaveGame
 0x36a78 LoadSavedGame
 0x36cc8 LoadImportParty
+0x370b8 WriteSaveGame
 0x37260 ChooseSaveSlot
-0x3736c AddToParty
 0x37432 FUN_37432
 0x37446 LoadVaultFile
 0x37490 SaveVaultFile
@@ -1101,6 +1103,7 @@
 0x58778 SetGadgetClass
 0x587b0 BeginGadgets
 0x587c6 AddUiGadget
+0x58c28 UpdateGadgetPointer
 0x58dbc FUN_58dbc
 0x58ef2 SliderDrawKnob
 0x59060 SliderUpdate

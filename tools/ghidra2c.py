@@ -31,7 +31,7 @@ STRUCTS = tuple(x['name'] for x in json.load(open(os.path.join(
 EFNAMES = {v: d for d, v, doc in json.load(open(os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/structs.json'))).get('defines', [])
     if d.startswith('EF_')}
-REJECT = [r'\._\d+_\d+_\b', r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
+REJECT = [r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
           r'Could not recover', r'indirect jump', r'undefined8', r'longlong', r'\bfloat\b',
           r'\bdouble\b', r'\bin_stack', r'Bad instruction', r'__return_storage_ptr__',
           r'\bSUB[0-9]{2}\b', r'\bZEXT', r'\bSEXT', r'POPCOUNT', r'LZCOUNT', r'\bCARRY[0-9]',
@@ -495,6 +495,11 @@ def main():
     for a, body in sorted(bodies.items()):
         c = conv(body, a)
         c = fix_undefined_ext(c, body, a)
+        # Ghidra's partial access x._O_S_: S bytes at byte offset O of x in
+        # memory (big-endian: p1._1_1_ is the low byte of a word p1)
+        c = re.sub(r'\b(\w+)\._(\d+)_(\d+)_\b',
+                   lambda m: '(*(%s *)((UBYTE *)&%s + %s))' % ({'1': 'UBYTE', '2': 'UWORD', '4': 'ULONG'}[m.group(3)],
+                                                             m.group(1), m.group(2)) if m.group(3) in '124' else m.group(0), c)
         # constant indexes of known arrays by their names
         c = re.sub(r'->ability\[(\d)\]', lambda m: '->ability[%s]' % ('AB_STR', 'AB_INT', 'AB_WIS', 'AB_DEX', 'AB_CON', 'AB_CHA')[int(m.group(1))], c)
         if split_struct(body):

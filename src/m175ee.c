@@ -5,6 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE DAT_769a8;
+extern volatile BYTE DAT_769a9;
+extern volatile UBYTE DAT_769aa;
+extern volatile UBYTE DAT_769ab;
 extern volatile UWORD DAT_769b0;
 extern volatile UBYTE DAT_769b2;
 extern volatile UBYTE DAT_76acc;
@@ -13,7 +17,75 @@ extern volatile UBYTE DAT_76ace;
 extern volatile WORD DamageAmount;
 extern volatile UWORD DamageType;
 extern volatile GameVars * GameVars;
+extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
+
+/*
+ * AiRateWeapon   [$175ee, original module m175ee]
+ * called from: AiReadyBestWeapon
+ */
+BYTE AiRateWeapon(Player *p1,Player *p2)
+
+{
+  UBYTE uVar3;
+  UBYTE uVar5;
+  ULONG uVar1;
+  UBYTE uVar4;
+  UBYTE uVar6;
+  ULONG uVar2;
+  UBYTE bVar7;
+  UWORD uVar8;
+  BYTE cVar9;
+  ItemType *pIVar10;
+  
+  pIVar10 = ItemTypes + *(UBYTE *)((LONG)p2->readied + 0x22);
+  uVar3 = pIVar10->hands;
+  (*(UBYTE *)((UBYTE *)&uVar1 + 0)) = pIVar10->large_damage_bonus;
+  (*(UBYTE *)((UBYTE *)&uVar1 + 1)) = pIVar10->rate;
+  (*(UBYTE *)((UBYTE *)&uVar1 + 2)) = pIVar10->armor_class;
+  (*(UBYTE *)((UBYTE *)&uVar1 + 3)) = pIVar10->damage_kind;
+  uVar4 = pIVar10->dice_count;
+  uVar5 = pIVar10->dice_sides;
+  uVar6 = pIVar10->damage_bonus;
+  (*(UBYTE *)((UBYTE *)&uVar2 + 0)) = pIVar10->range;
+  (*(UBYTE *)((UBYTE *)&uVar2 + 1)) = pIVar10->class_mask;
+  (*(UBYTE *)((UBYTE *)&uVar2 + 2)) = pIVar10->weapon_flags;
+  (*(UBYTE *)((UBYTE *)&uVar2 + 3)) = pIVar10->unk_00f;
+  bVar7 = uVar5 * uVar4;
+  if ('\0' < *(BYTE *)((LONG)p2->readied + 0x27)) {
+    bVar7 = *(BYTE *)((LONG)p2->readied + 0x27) * 8 + bVar7;
+  }
+  if ('\0' < (BYTE)uVar6) {
+    bVar7 = uVar6 * 2 + bVar7;
+  }
+  if ((uVar2 & 0x800) != 0) {
+    bVar7 = ((*(UBYTE *)((UBYTE *)&uVar1 + 1)) * 2 + bVar7) - 2;
+  }
+  if ((UBYTE)uVar3 < 2) {
+    bVar7 += 3;
+  }
+  uVar8 = (UWORD)bVar7;
+  if (2 < (UWORD)p1->hands_used + (UWORD)(UBYTE)uVar3) {
+    uVar8 = 0;
+  }
+  if (*(BYTE *)((LONG)p2->readied + 0x2b) != '\0') {
+    uVar8 = 0;
+  }
+  cVar9 = (BYTE)uVar8;
+  if ((((UBYTE)(UBYTE)uVar1 < 2) && (DAT_769a8 != '\0')) ||
+     (((uVar1 & 0x80) != 0 && (DAT_769a9 != '\0')))) {
+    cVar9 = (BYTE)((ULONG)(LONG)(WORD)uVar8 / 2);
+  }
+  if (((uVar2 & 0x800) == 0) && ((uVar2 & 0x1000) == 0)) {
+    if ((WORD)*(BYTE *)((LONG)p2->readied + 0x27) < (WORD)(UWORD)DAT_769ab) {
+      cVar9 = '\0';
+    }
+  }
+  else if ((WORD)*(BYTE *)((LONG)p2->readied + 0x27) < (WORD)(UWORD)DAT_769aa) {
+    cVar9 = '\0';
+  }
+  return cVar9;
+}
 
 /*
  * AiSortCombatSpells   [$17c04, original module m175ee]

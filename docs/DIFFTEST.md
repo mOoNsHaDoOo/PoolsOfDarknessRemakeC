@@ -109,3 +109,11 @@ riguarda solo letture oltre la fine della tabella.
 | Un globale con un nome (etichetta in Ghidra) ma senza tipo resta `undefined` per il decompilatore, che smette di dedurne il segno dal codice: `PartyX` passato come `$00C1` invece di `$FFC1`, `p1 < ClipTop` confrontato senza segno | in Ghidra solo i globali con un tipo esplicito ricevono l'etichetta; gli altri restano `DAT_xxxxx` e prendono il nome solo nel C (`ghidra2c.py`); l'estensione di segno esplicita vale anche per i nomi |
 | Funzione passata come callback (`ReadPaletteFile`): una volta rinominata era dichiarata come variabile | le funzioni si riconoscono per indirizzo, non dal prefisso `FUN_` |
 | Altri nomi di funzioni dell'NDK (`AddGadget`, `DrawImage` di intuition) | rifiutati dal controllo dei nomi, rinominati (`AddUiGadget`, `DrawPicture`) |
+
+## Giro "funzioni rimanenti"
+
+| Problema | Rimedio |
+|---|---|
+| Valore di ritorno dichiarato `char` ma letto come word da una parte dei chiamanti (`EclEvalOperand`: `moveq #0,d0` + `move.b`, oppure la word di `EclReadVar`): Ghidra mostrava `extraout_var` nei chiamanti | `sigs.py`: un byte caricato dopo `moveq #0,d0` vale 32 bit; se la funzione garantisce il valore più largo letto da qualche chiamante, vale quello |
+| Funzioni chiamate con un numero diverso di argomenti (`GadgetMessage` con 2, 3 o 4 word, `LoadResourcePalette`): Ghidra riempiva quelli mancanti con `unaff_D2` | `sigs.py`: se i chiamanti tolgono dallo stack quantità diverse, la funzione è variadica e la parte fissa è quella comune |
+| Accessi parziali di Ghidra `x._O_S_` (es. `p1._1_1_ = 0`: il byte basso di un parametro word) | `ghidra2c.py`: `(*(UBYTE *)((UBYTE *)&p1 + 1))`; l'offset è in memoria (big-endian), verificato sull'assembler |
