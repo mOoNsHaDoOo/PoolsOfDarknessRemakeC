@@ -7,9 +7,9 @@
 	xdef	_LAB_28e2e
 	xdef	_FUN_28e32
 	xref	_FUN_28cbc
-	xref	_FUN_28fd4
-	xref	_FUN_2906e
-	xref	_FUN_29cde
+	xref	_PrintArmorClass
+	xref	_PrintHitPoints
+	xref	_PrintPlayerName
 	xref	_ALV_7036c
 	xref	_ALV_703a2
 	xref	_PartyList
@@ -29,7 +29,7 @@ _LAB_28e2e:
 
 ;----------------------------------------------------------------------
 ; _FUN_28e32   [$28e32]
-; called from: $701c4, _FUN_113f4, _FUN_12372, _FUN_12dec, _FUN_2186a, _FUN_21e06, _FUN_273d8, _FUN_27724 ...
+; called from: $701c4, _AskAreYouSure, _FUN_113f4, _FUN_12372, _FUN_12dec, _FUN_21e06, _FUN_273d8, _FUN_27724 ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_28e32:
@@ -94,7 +94,7 @@ _LAB_28eba:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	cmpa.l	a3,a2
 	addq.w	#8,sp
 	bne.w	_LAB_28f0a
@@ -121,7 +121,7 @@ _LAB_28f0a:
 	move.b	d5,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_29cde
+	jsr	_PrintPlayerName
 	lea	10(sp),sp
 _LAB_28f22:
 	move.b	391(a2),d4
@@ -153,7 +153,7 @@ _LAB_28f4a:
 	addi.w	#$20,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_28fd4
+	jsr	_PrintArmorClass
 	move.b	401(a2),d4
 	cmpi.b	#$63,d4
 	addq.w	#8,sp
@@ -178,7 +178,7 @@ _LAB_28f7a:
 	addi.w	#$24,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_2906e
+	jsr	_PrintHitPoints
 	addq.b	#1,d2
 	movea.l	(a2),a2
 	lea	12(sp),sp
@@ -196,7 +196,7 @@ _LAB_28fa0:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	addq.w	#8,sp
 _LAB_28fc2:
 	bra.w	_LAB_28e54

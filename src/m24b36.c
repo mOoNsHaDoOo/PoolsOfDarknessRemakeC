@@ -30,14 +30,14 @@ void FUN_24b36(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_24b80   [$24b80, original module m24b36]
  * called from: FUN_26a40
  */
-void FUN_24b80(UBYTE *p1,UBYTE *p2,WORD p3)
+void FUN_24b80(Player *p1,UBYTE *p2,WORD p3)
 
 {
   if ((BYTE)p3 == '\0') {
     if ((p2[4] & 0x20) == 0) {
       p2[4] = p2[4] + ' ';
-      FUN_29bce((Player *)p1,&LAB_24be2 /* "ages" */,10,1);
-      *(WORD *)(p1 + 0x52) = *(WORD *)(p1 + 0x52) + 1;
+      PlayerMessage(p1,&LAB_24be2 /* "ages" */,10,1);
+      p1->age++;
       DAT_75b81 = 1;
     }
     DAT_7791c = DAT_7791c * 2;

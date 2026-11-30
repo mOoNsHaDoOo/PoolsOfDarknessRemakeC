@@ -43,14 +43,14 @@ void FUN_424fe(void)
   if ((((DAT_757f2->status == 6) || (DAT_757f2->status == 1)) &&
       (DAT_757f2->ability[AB_CON].base != 0)) && (DAT_757f2->race != 0)) {
     DAT_75b10 = 1;
-    FUN_21e98(DAT_757f2,0x37,(UBYTE *)0x0);
+    RemoveEffect(DAT_757f2,0x37,(Player *)0x0);
     DAT_75b10 = 0;
     p1->status = 0;
     p1->active = 1;
     p1->ability[AB_CON].base = p1->ability[AB_CON].base - 1;
     FUN_233ac(p1,4);
     p1->hp = 1;
-    FUN_29bce(p1,"is raised",10,1);
+    PlayerMessage(p1,"is raised",10,1);
   }
   return;
 }

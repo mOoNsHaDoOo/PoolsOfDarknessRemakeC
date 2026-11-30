@@ -16,106 +16,109 @@ extern __far BYTE LAB_36588[];
  * FUN_35fd8   [$35fd8, original module m35fd8]
  * called from: FUN_35bf0
  */
-void FUN_35fd8(UBYTE *p1,UBYTE *p2)
+void FUN_35fd8(UBYTE *p1,Player *p2)
 
 {
-  WORD sVar1;
+  UWORD uVar1;
+  WORD sVar2;
   WORD p1_00;
   WORD p3;
   
-  FUN_4891c((Player *)p2,0x194);
-  FUN_3d4ca((Player *)p1,(Player *)(p2 + 0x60),0x10);
-  FUN_3d4ca((Player *)(p1 + 0x10),(Player *)(p2 + 0x70),0xc);
-  p2[0x7c] = p1[0x1c];
-  p2[0x7d] = p1[0x1d];
-  p2[0x7e] = p1[0x69];
-  p2[0x7f] = p1[0x6a];
-  p2[0x58] = p1[0x6b];
-  p2[0x59] = p1[0x6c];
-  p2[0x80] = p1[0x6d];
-  *(UWORD *)(p2 + 0x52) = *(UWORD *)(p1 + 0x6e);
-  p2[0x81] = p1[0x70];
-  p2[0x82] = p1[0x81];
-  FUN_3d4ca((Player *)(p1 + 0x82),(Player *)(p2 + 0x83),5);
-  p2[0x88] = p1[0x87];
-  p2[0x89] = p1[0x88];
-  p2[0x5a] = p1[0x8c];
-  FUN_3d4ca((Player *)(p1 + 0x8d),(Player *)(p2 + 0x8b),8);
-  *(ULONG *)(p2 + 4) = *(ULONG *)(p1 + 0x96);
-  p2[0x93] = p1[0x9a];
-  FUN_3d4ca((Player *)(p1 + 0xa6),(Player *)(p2 + 0x4c),6);
-  FUN_3d4ca((Player *)(p1 + 0xac),(Player *)(p2 + 0x9d),8);
-  p2[0x5c] = p1[0xba];
-  p2[0x5d] = p1[0xbb];
-  p2[0xab] = p1[0xbc];
-  p2[0xac] = p1[0xbd];
-  p2[0xad] = p1[0xbe];
-  p2[0xae] = p1[0xbf];
-  p2[0xaf] = p1[0xc0];
-  p2[0xb0] = p1[0xc1];
-  p2[0xb1] = p1[0xc2];
-  p2[0xb2] = p1[0xc3];
-  p2[0xb3] = p1[0xc4];
-  p2[0xb5] = p1[0xc6];
-  *(ULONG *)(p2 + 0x44) = *(ULONG *)(p1 + 200);
-  p2[0xb7] = p1[0xcc];
-  p2[0xb8] = p1[0xcd];
-  *(UWORD *)(p2 + 0x54) = *(UWORD *)(p1 + 0xea);
-  p2[0xb9] = p1[0xed];
-  p2[0xba] = p1[0xee];
-  p2[0xbb] = p1[0xef];
-  p2[0xbc] = p1[0xf0];
-  p2[0xbd] = p1[0xf1];
-  p2[0xbe] = p1[0xf2];
-  FUN_3d4ca((Player *)(p1 + 0xf3),(Player *)(p2 + 0xbf),6);
-  p2[0xc5] = p1[0xf9];
-  p2[0xc6] = p1[0xfa];
-  p2[199] = p1[0xfc];
-  *(ULONG *)(p2 + 8) = *(ULONG *)(p1 + 0xfe);
-  p2[200] = p1[0x136];
-  p2[0xc9] = p1[0x137];
-  *(UWORD *)(p2 + 0x56) = *(UWORD *)(p1 + 0x138);
-  *(ULONG *)p2 = *(ULONG *)(p1 + 0x13a);
-  *(ULONG *)(p2 + 0x40) = *(ULONG *)(p1 + 0x13e);
-  p2[0xca] = p1[0x142];
-  p2[0x5e] = p1[0x143];
-  p2[0x184] = p1[0x144];
-  p2[0x5f] = p1[0x145];
-  p2[0x185] = p1[0x146];
-  p2[0x186] = p1[0x147];
-  FUN_3d4ca((Player *)(p1 + 0x148),(Player *)(p2 + 0x187),2);
-  p2[0x189] = p1[0x14a];
-  p2[0x18a] = p1[0x14b];
-  p2[0x18b] = p1[0x14c];
-  p2[0x18c] = p1[0x14d];
-  p2[0x18d] = p1[0x14e];
-  p2[0x18e] = p1[0x14f];
-  p2[399] = p1[0x150];
-  p2[400] = p1[0x151];
-  p2[0x191] = p1[0x152];
-  p2[0x192] = p1[0x153];
-  FUN_3d4ca((Player *)(p1 + 0x71),(Player *)(p2 + 0x159),0xf);
+  ClearMem((LONG)p2,0x194);
+  FUN_3d4ca((Player *)p1,(Player *)p2->name,0x10);
+  FUN_3d4ca((Player *)(p1 + 0x10),(Player *)p2->ability,0xc);
+  p2->exc_strength = p1[0x1c];
+  p2->exc_strength_base = p1[0x1d];
+  p2->rest_flag = p1[0x69];
+  p2->thac0_base = p1[0x6a];
+  p2->race = p1[0x6b];
+  p2->char_class = p1[0x6c];
+  p2->unk_080 = p1[0x6d];
+  p2->age = *(UWORD *)(p1 + 0x6e);
+  p2->hp_max = p1[0x70];
+  p2->combat_size = p1[0x81];
+  FUN_3d4ca((Player *)(p1 + 0x82),(Player *)p2->saving_throw,5);
+  p2->movement_base = p1[0x87];
+  p2->highest_level = p1[0x88];
+  p2->unk_05a = p1[0x8c];
+  FUN_3d4ca((Player *)(p1 + 0x8d),(Player *)&p2->unk_08b,8);
+  p2->effects = *(Effect **)(p1 + 0x96);
+  p2->control = p1[0x9a];
+  FUN_3d4ca((Player *)(p1 + 0xa6),(Player *)&p2->w_04c,6);
+  FUN_3d4ca((Player *)(p1 + 0xac),(Player *)p2->level,8);
+  p2->sex = p1[0xba];
+  p2->alignment = p1[0xbb];
+  p2->attacks_base[0] = p1[0xbc];
+  p2->attacks_base[1] = p1[0xbd];
+  p2->damage_dice_base[0] = p1[0xbe];
+  p2->damage_dice_base[1] = p1[0xbf];
+  p2->damage_sides_base[0] = p1[0xc0];
+  p2->damage_sides_base[1] = p1[0xc1];
+  p2->damage_bonus_base[0] = p1[0xc2];
+  p2->damage_bonus_base[1] = p1[0xc3];
+  p2->armor_class_base = p1[0xc4];
+  p2->id = p1[0xc6];
+  p2->experience = *(ULONG *)(p1 + 200);
+  p2->weapon_mask = p1[0xcc];
+  p2->hp_base = p1[0xcd];
+  uVar1 = *(UWORD *)(p1 + 0xea);
+  p2->unk_054 = (BYTE)((UWORD)(UWORD)uVar1 >> 8);
+  p2->unk_055 = (BYTE)uVar1;
+  p2->unk_0b9 = p1[0xed];
+  p2->unk_0ba = p1[0xee];
+  p2->icon_head = p1[0xef];
+  p2->icon_body = p1[0xf0];
+  p2->icon_slot = p1[0xf1];
+  p2->icon_size = p1[0xf2];
+  FUN_3d4ca((Player *)(p1 + 0xf3),(Player *)p2->icon_colour,6);
+  p2->creature_flags = p1[0xf9];
+  p2->creature_flags2 = p1[0xfa];
+  p2->item_count = p1[0xfc];
+  p2->items = *(Item **)(p1 + 0xfe);
+  p2->hands_used = p1[0x136];
+  p2->save_bonus = p1[0x137];
+  p2->encumbrance = *(UWORD *)(p1 + 0x138);
+  p2->next = *(Player **)(p1 + 0x13a);
+  p2->turn = *(CombatTurn **)(p1 + 0x13e);
+  p2->unk_0ca = p1[0x142];
+  p2->status = p1[0x143];
+  p2->active = p1[0x144];
+  p2->combat_side = p1[0x145];
+  p2->auto_control = p1[0x146];
+  p2->thac0 = p1[0x147];
+  FUN_3d4ca((Player *)(p1 + 0x148),(Player *)&p2->armor_class,2);
+  p2->attacks[0] = p1[0x14a];
+  p2->attacks[1] = p1[0x14b];
+  p2->damage_dice[0] = p1[0x14c];
+  p2->damage_dice[1] = p1[0x14d];
+  p2->damage_sides[0] = p1[0x14e];
+  p2->damage_sides[1] = p1[0x14f];
+  p2->damage_bonus[0] = p1[0x150];
+  p2->damage_bonus[1] = p1[0x151];
+  p2->hp = p1[0x152];
+  p2->movement = p1[0x153];
+  FUN_3d4ca((Player *)(p1 + 0x71),(Player *)p2->known_spells,0xf);
   p1_00 = 0;
   do {
     if (p1_00 != 2) {
       p3 = 7;
-      sVar1 = FUN_55fe2(p1_00,2);
-      FUN_3d4ca((Player *)(p1 + (LONG)p1_00 * 7 + 0xce),(Player *)(p2 + (LONG)sVar1 * 9 + 0x169),p3)
-      ;
+      sVar2 = FUN_55fe2(p1_00,2);
+      FUN_3d4ca((Player *)(p1 + (LONG)p1_00 * 7 + 0xce),
+                (Player *)(p2->spells_per_level + (LONG)sVar2 * 9),p3);
     }
     p1_00++;
   } while (p1_00 < 4);
-  p2[0x8a] = p1[0x89];
-  p2[0x94] = p1[0x9b];
-  p2[0x5b] = p1[0x9c];
-  p2[0x95] = p1[0x9d];
-  FUN_3d4ca((Player *)(p1 + 0xb3),(Player *)(p2 + 0xa4),7);
-  p2[0xb4] = p1[0xc5];
-  p2[0x58] = p2[0x58] + -1;
-  *(ULONG *)(p2 + 0x40) = 0;
-  *(ULONG *)p2 = 0;
-  p2[0xc5] = 2;
-  p2[0xc6] = 2;
+  p2->dual_class_level = p1[0x89];
+  p2->unk_094 = p1[0x9b];
+  p2->unk_05b = p1[0x9c];
+  p2->unk_095 = p1[0x9d];
+  FUN_3d4ca((Player *)(p1 + 0xb3),(Player *)p2->level_former,7);
+  p2->unk_0b4 = p1[0xc5];
+  p2->race--;
+  p2->turn = (CombatTurn *)0x0;
+  p2->next = (Player *)0x0;
+  p2->creature_flags = 2;
+  p2->creature_flags2 = 2;
   return;
 }
 
@@ -126,7 +129,7 @@ void FUN_35fd8(UBYTE *p1,UBYTE *p2)
 void FUN_362b6(UBYTE *p1,Player *p2)
 
 {
-  FUN_553be((UBYTE *)p2,0x194,0);
+  SetMem((UBYTE *)p2,0x194,0);
   if (DAT_77934 == 1) {
     FUN_35b86((LONG)p1,p2);
   }
@@ -168,7 +171,7 @@ BYTE FUN_36310(WORD p1)
     bVar5 = sVar1 != 0x14;
     if ((!bVar5) && (pIVar4->type == 0x49)) {
       pIVar2 = pIVar4;
-      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar4->unk_03a;
+      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar4->quantity;
           DAT_757a2 = DAT_757a2 + 1) {
         if (!bVar5) {
           pIVar2 = pIVar2->contents;
@@ -190,7 +193,7 @@ BYTE FUN_36310(WORD p1)
 
 /*
  * FUN_3643e   [$3643e, original module m35fd8]
- * called from: FUN_1fc9a, FUN_27c40
+ * called from: FUN_1fc9a, LoadGameMenu
  */
 void FUN_3643e(Player *p1,LONG p2)
 
@@ -218,9 +221,9 @@ void FUN_3643e(Player *p1,LONG p2)
       FUN_4df80();
       lVar1 = FormatText((LONG)LAB_3657d /* "Update %s?" */,(LONG)p1->name);
       strcpy((LONG)auStack_56,lVar1);
-      cVar3 = FUN_38292(auStack_56);
+      cVar3 = AskYesNo(auStack_56);
       if (cVar3 == '\0') {
-        FUN_381ee();
+        ClearStatusLine();
         do {
           lVar1 = FUN_2d128((LONG)LAB_36588 /* "New file name:" */,10,0,0xf);
           strcpy((LONG)local_2d,lVar1);

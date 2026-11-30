@@ -14,7 +14,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_18e30   [$18e30, original module m18e30]
- * called from: FUN_16828, FUN_18be8
+ * called from: FUN_16828, TurnUndead
  */
 BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
 
@@ -57,7 +57,7 @@ void FUN_1929c(Player *p1,Player *p2)
   pbVar4 = &p2->turn->unk_011;
   *pbVar4 = *pbVar4 + 1;
   bVar2 = FUN_4a02a(p2,p1);
-  lVar1 = (LONG)(WORD)(((UWORD)bVar2 - (UWORD)p2->turn->unk_00b) + 8) % 8;
+  lVar1 = (LONG)(WORD)(((UWORD)bVar2 - (UWORD)p2->turn->facing) + 8) % 8;
   uVar3 = (UWORD)lVar1 & 0xff;
   bVar2 = (UBYTE)lVar1;
   if (4 < bVar2) {
@@ -154,7 +154,7 @@ BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
   }
   bVar2 = (*(BYTE *)((UBYTE *)frame_ + 7)) == '\0';
   if (bVar2) {
-    FUN_553be(p1_00,10,0);
+    SetMem(p1_00,10,0);
   }
   else {
     DAT_76c50 = p1_00[5];

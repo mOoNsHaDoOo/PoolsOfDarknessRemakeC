@@ -80,42 +80,42 @@ void FUN_1c70e(void)
 
 {
   if (CurrentPlayer->race == 4) {
-    CurrentPlayer->unk_0bb = 3;
+    CurrentPlayer->icon_head = 3;
   }
   else if (CurrentPlayer->sex == 1) {
-    if (CurrentPlayer->unk_0be == 2) {
-      CurrentPlayer->unk_0bb = 9;
+    if (CurrentPlayer->icon_size == 2) {
+      CurrentPlayer->icon_head = 9;
     }
     else {
-      CurrentPlayer->unk_0bb = 7;
+      CurrentPlayer->icon_head = 7;
     }
   }
-  else if (CurrentPlayer->unk_0be == 2) {
-    CurrentPlayer->unk_0bb = 5;
+  else if (CurrentPlayer->icon_size == 2) {
+    CurrentPlayer->icon_head = 5;
   }
   else {
-    CurrentPlayer->unk_0bb = 0;
+    CurrentPlayer->icon_head = 0;
   }
   if (CurrentPlayer->level[0] == 0) {
     if (CurrentPlayer->level[4] == 0) {
       if ((CurrentPlayer->level[3] == 0) && (CurrentPlayer->level[2] == 0)) {
         if (CurrentPlayer->level[5] == 0) {
-          CurrentPlayer->unk_0bc = 5;
+          CurrentPlayer->icon_body = 5;
         }
         else {
-          CurrentPlayer->unk_0bc = 0x1d;
+          CurrentPlayer->icon_body = 0x1d;
         }
       }
       else {
-        CurrentPlayer->unk_0bc = 0x18;
+        CurrentPlayer->icon_body = 0x18;
       }
     }
     else {
-      CurrentPlayer->unk_0bc = 1;
+      CurrentPlayer->icon_body = 1;
     }
   }
   else {
-    CurrentPlayer->unk_0bc = 0x17;
+    CurrentPlayer->icon_body = 0x17;
   }
   return;
 }
@@ -163,7 +163,7 @@ void FUN_1c884(void)
 void FUN_1c886(void)
 
 {
-  CurrentPlayer->unk_0bb = DAT_76e77;
+  CurrentPlayer->icon_head = DAT_76e77;
   return;
 }
 
@@ -177,7 +177,7 @@ void FUN_1c9f0(void)
   WORD iVar1;
   
   FUN_2c53c(0);
-  FUN_2d546(1,1,0x26,0x16);
+  ClearTextArea(1,1,0x26,0x16);
   FUN_4e082();
   FUN_2c5e8();
   FUN_2c53c(1);
@@ -193,9 +193,9 @@ void FUN_1c9f0(void)
     FUN_355c2(1);
     FUN_46f32(iVar1 % 7,iVar1 / 7,0,0,0xf);
     FUN_2c5e8();
-    CurrentPlayer->unk_0bb++;
-    if (0xd < CurrentPlayer->unk_0bb) {
-      CurrentPlayer->unk_0bb = 0;
+    CurrentPlayer->icon_head++;
+    if (0xd < CurrentPlayer->icon_head) {
+      CurrentPlayer->icon_head = 0;
     }
     iVar1++;
   } while (iVar1 < 0xe);

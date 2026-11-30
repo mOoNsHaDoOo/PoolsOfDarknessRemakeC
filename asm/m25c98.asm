@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_25c98
-	xdef	_FUN_25e8c
+	xdef	_DrainLevels
 	xref	_ALV_700f6
 	xref	_ALV_70222
 	xref	_ALV_70390
@@ -23,7 +23,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_25c98   [$25c98]
-; called from: _FUN_25e8c
+; called from: _DrainLevels
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_25c98:
@@ -32,7 +32,7 @@ _FUN_25c98:
 	movea.l	8(a5),a2
 	move.w	#$36,-(sp)
 	pea	-54(a5)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	moveq	#0,d2
 	addq.w	#6,sp
 	bra.w	_LAB_25db8
@@ -225,11 +225,11 @@ _LAB_25e7c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_25e8c   [$25e8c]
+; _DrainLevels   [$25e8c]
 ; called from: _FUN_26128, _FUN_26148
 ; stack parameters: 4(sp) ptr, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_25e8c:
+_DrainLevels:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2,-(sp)
 	movea.l	8(a5),a2
@@ -244,7 +244,7 @@ _LAB_25ea4:
 	move.w	#$a,-(sp)
 	pea	_LAB_260ee(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	move.b	#1,-1(a5)
 	lea	12(sp),sp
@@ -288,7 +288,7 @@ _LAB_25f00:
 	move.b	d5,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
+	jsr	_ALV_707f2(a4)                     ; far call -> _ExperienceForLevel
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.b	d3,d0
@@ -298,7 +298,7 @@ _LAB_25f00:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
+	jsr	_ALV_707f2(a4)                     ; far call -> _ExperienceForLevel
 	addq.w	#8,sp
 	move.l	(sp)+,d1
 	cmp.l	d0,d1
@@ -369,7 +369,7 @@ _LAB_25fc4:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
+	jsr	_ALV_707f2(a4)                     ; far call -> _ExperienceForLevel
 	move.l	d0,d6
 	move.b	d2,d0
 	ext.w	d0
@@ -378,7 +378,7 @@ _LAB_25fc4:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_707f2(a4)                     ; far call -> _FUN_4d068
+	jsr	_ALV_707f2(a4)                     ; far call -> _ExperienceForLevel
 	move.l	d0,d7
 	lea	16(sp),sp
 	bra.w	_LAB_25ffe

@@ -28,14 +28,14 @@ void FUN_355c2(WORD p1)
   ULONG uVar4;
   UBYTE abStack_24 [96];   /* Ghidra: 32 */
   
-  uVar4 = (ULONG)CONCAT12(CurrentPlayer->unk_0bc,(UWORD)CurrentPlayer->unk_0bd);
+  uVar4 = (ULONG)CONCAT12(CurrentPlayer->icon_body,(UWORD)CurrentPlayer->icon_slot);
   puVar1 = (UBYTE *)
-           FormatText((LONG)LAB_35780 /* "CBODY%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->unk_0be]);
+           FormatText((LONG)LAB_35780 /* "CBODY%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->icon_size]);
   FUN_46cea(puVar1,(WORD)(uVar4 >> 0x10),(WORD)uVar4);
-  p3 = CurrentPlayer->unk_0bd + 0x4a;
-  uVar2 = (UWORD)CurrentPlayer->unk_0bb;
+  p3 = CurrentPlayer->icon_slot + 0x4a;
+  uVar2 = (UWORD)CurrentPlayer->icon_head;
   puVar1 = (UBYTE *)
-           FormatText((LONG)LAB_35788 /* "CHEAD%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->unk_0be]);
+           FormatText((LONG)LAB_35788 /* "CHEAD%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->icon_size]);
   FUN_46cea(puVar1,uVar2,p3);
   if ((BYTE)p1 != '\0') {
     uVar2 = 0;
@@ -45,16 +45,14 @@ void FUN_355c2(WORD p1)
     }
     for (uVar2 = 0; (UBYTE)uVar2 < 6; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
       abStack_24[(WORD)(UWORD)(UBYTE)(&DAT_7234e)[(WORD)(UWORD)(UBYTE)(&DAT_71ea6)[(WORD)uVar2]]] =
-           (&DAT_7234e)
-           [(WORD)((UBYTE)CurrentPlayer->damage_bonus_base[(LONG)(WORD)uVar2 + 0xe] & 0xf)];
+           (&DAT_7234e)[(WORD)(CurrentPlayer->icon_colour[(WORD)uVar2] & 0xf)];
       abStack_24[(WORD)(UWORD)(UBYTE)(&DAT_72356)[(WORD)(UWORD)(UBYTE)(&DAT_71ea6)[(WORD)uVar2]]] =
-           (&DAT_7234e)
-           [(WORD)((UBYTE)CurrentPlayer->damage_bonus_base[(LONG)(WORD)uVar2 + 0xe] & 0xf0) >> 4];
+           (&DAT_7234e)[(WORD)(CurrentPlayer->icon_colour[(WORD)uVar2] & 0xf0) >> 4];
     }
-    FUN_2c7e4((LONG)abStack_24,(UWORD)CurrentPlayer->unk_0bd,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->unk_0bd + 0x25,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->unk_0bd + 0x4a,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->unk_0bd + 0x6f,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,(UWORD)CurrentPlayer->icon_slot,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->icon_slot + 0x25,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->icon_slot + 0x4a,DAT_77942);
+    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->icon_slot + 0x6f,DAT_77942);
   }
   FUN_27032();
   FUN_489ce();

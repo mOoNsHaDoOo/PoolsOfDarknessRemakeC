@@ -24,7 +24,7 @@ extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_75f20;
 extern volatile UBYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
-extern volatile UWORD DAT_75f2c;
+extern UBYTE DAT_75f2c;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
@@ -58,24 +58,24 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_2dbf8   [$2dbf8, original module m2dbf8]
- * called from: FUN_273d8, FUN_27c40
+ * called from: FUN_273d8, LoadGameMenu
  */
 void FUN_2dbf8(void)
 
 {
-  FUN_553be((UBYTE *)(DAT_757ac + 1),0x400,0);
+  SetMem((UBYTE *)(DAT_757ac + 1),0x400,0);
   *(UBYTE *)(DAT_757ac + 0x27) = 3;
   *(UBYTE *)(DAT_757ac + 0x22) = 1;
   *(UBYTE *)(DAT_757ac + 0x16) = 0;
   DAT_779e0 = 0x5a;
   *(UBYTE *)(DAT_757ac + 0x39) = 0xb;
-  FUN_553be((UBYTE *)(DAT_76ea6 + 0x8000),0x1e00,0);
-  FUN_553be(&DAT_75f20,6,0);
+  SetMem((UBYTE *)(DAT_76ea6 + 0x8000),0x1e00,0);
+  SetMem(&DAT_75f20,6,0);
   DAT_75f20 = 7;
   DAT_75f21 = 0xd;
   DAT_75f22 = 2;
   DAT_779c1 = 1;
-  FUN_4891c((Player *)&DAT_75f2c,4);
+  ClearMem((LONG)&DAT_75f2c,4);
   DAT_75e24 = 1;
   DAT_772d0 = 0;
   DAT_75b8c = 0;
@@ -105,7 +105,7 @@ void FUN_2dbf8(void)
   DAT_77a04 = 0;
   DAT_75e25 = 1;
   DAT_76951 = 0xff;
-  FUN_381ee();
+  ClearStatusLine();
   DAT_757b0 = 1;
   DAT_75b12 = 4;
   DAT_7743c = 0;
@@ -131,8 +131,8 @@ WORD FUN_2dd50(WORD p1)
 {
   WORD sVar1;
   
-  FUN_553be(DAT_76e96,0x13ec,0xff);
-  sVar1 = FUN_560a4(p1,(LONG)(DAT_76e96 + 0x14),0x13d8);
+  SetMem(DAT_76e96,0x13ec,0xff);
+  sVar1 = ReadFile(p1,(LONG)(DAT_76e96 + 0x14),0x13d8);
   return (WORD)(sVar1 == 0x13d8);
 }
 

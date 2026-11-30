@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_41876
+	xref	_RemoveCurse
 
 	section	text,code
 
-; _FUN_41876 [$41876-$41926] is implemented in C (src/)
+; _RemoveCurse [$41876-$41926] is implemented in C (src/)
 _LAB_41926:
 	dc.b	'is un-cursed',0
 _LAB_41933:

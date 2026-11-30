@@ -26,7 +26,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_1b224   [$1b224]
-; called from: _FUN_1662c, _FUN_16b92, _FUN_16f84, _FUN_1960e, _FUN_1c0fc
+; called from: _FUN_16b92, _FUN_16f84, _FUN_1960e, _FUN_1c0fc, _FleeInPanic
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _FUN_1b224:
@@ -94,7 +94,7 @@ _LAB_1b2ae:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d2
 	addq.w	#4,sp
 _LAB_1b2dc:

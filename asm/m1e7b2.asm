@@ -108,7 +108,7 @@ _LAB_1e7f8:
 _LAB_1e80a:
 	move.w	#6,-(sp)
 	move.w	#3,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addq.w	#1,d0
 	move.b	d0,d4
 	move.b	88(a2),d0
@@ -239,7 +239,7 @@ _LAB_1e8ee:
 	move.w	#$1b,-(sp)
 	lea	361(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d2
 	addq.w	#8,sp
 	bra.w	_LAB_1e9e4
@@ -336,7 +336,7 @@ _LAB_1e9e4:
 	clr.b	_DAT_76e8b(a4)
 	lea	10(sp),sp
 _LAB_1ea3e:
-	jsr	_ALV_707f8(a4)                     ; far call -> _FUN_4d0de
+	jsr	_ALV_707f8(a4)                     ; far call -> _TrainCharacter
 	tst.b	_DAT_76e8a(a4)
 	beq.w	_LAB_1ea3e
 	move.b	-43(a5),_DAT_76e8b(a4)
@@ -459,7 +459,7 @@ _FUN_1eb3e:
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
 	move.w	d1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1

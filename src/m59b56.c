@@ -45,7 +45,7 @@ void FUN_59b56(void)
 
 /*
  * FUN_59bca   [$59bca, original module m59b56]
- * called from: FUN_2f7ec, FUN_30918, FUN_39d90, FUN_4e6aa, FUN_59a72, FUN_59c0a
+ * called from: FUN_2f7ec, FUN_39d90, FUN_4e6aa, FUN_59a72, FUN_59c0a, PlayTitleIntro
  */
 void FUN_59bca(void)
 
@@ -70,7 +70,7 @@ void FUN_59c0a(void)
 
 /*
  * FUN_59c0e   [$59c0e, original module m59b56]
- * called from: FUN_273d8, FUN_2f7ec, FUN_308c6, FUN_30918, FUN_39d90, FUN_4e6aa
+ * called from: FUN_273d8, FUN_2f7ec, FUN_308c6, FUN_39d90, FUN_4e6aa, PlayTitleIntro
  */
 void FUN_59c0e(void)
 

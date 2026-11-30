@@ -102,7 +102,7 @@ _LAB_4167a:
 _LAB_41680:
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	moveq	#0,d1
 	move.b	_DAT_77b7a(a4),d1
 	cmp.w	d1,d0
@@ -113,7 +113,7 @@ _LAB_41680:
 	move.b	(a2),d0
 	move.w	d0,-(sp)
 	move.l	d3,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	moveq	#1,d5
 	lea	10(sp),sp
 _LAB_416ac:

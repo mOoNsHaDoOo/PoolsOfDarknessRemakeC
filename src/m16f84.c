@@ -18,7 +18,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_16f84   [$16f84, original module m16f84]
- * called from: FUN_1662c
+ * called from: FleeInPanic
  */
 BYTE FUN_16f84(Player *p1)
 
@@ -44,7 +44,7 @@ BYTE FUN_16f84(Player *p1)
   bVar6 = true;
   (*(BYTE *)((UBYTE *)frame_ + 11)) = '\0';
   FUN_22176(0xe,(UBYTE *)&p1);
-  if ((p1->combat_side == 0) && (cVar3 = FUN_2b278(1), cVar3 != '\0')) {
+  if ((p1->combat_side == 0) && (cVar3 = BandageDying(1), cVar3 != '\0')) {
     p1->turn->initiative = 0;
   }
   if (p1->turn->initiative == 0) {
@@ -107,13 +107,13 @@ BYTE FUN_16f84(Player *p1)
           }
           else {
             FUN_16b92(p1);
-            if (p1->turn->unk_000 != 0) {
+            if (p1->turn->spell != 0) {
               bVar6 = false;
             }
           }
         }
         else {
-          uVar2 = FUN_22f4e(1,(UWORD)bVar4);
+          uVar2 = RollDice(1,(UWORD)bVar4);
           p2 = (Player *)
                (&DAT_75e2a)[*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)(uVar2 & 0xff) + 3)];
           cVar3 = FUN_2b0b0(p1);
@@ -125,7 +125,7 @@ BYTE FUN_16f84(Player *p1)
             }
           }
           else {
-            FUN_17710(p1,(LONG)p1->turn->target);
+            FUN_17710(p1,p1->turn->target);
             (*(BYTE *)((UBYTE *)frame_ + 11)) = 1;
           }
         }
@@ -143,16 +143,16 @@ BYTE FUN_16f84(Player *p1)
         cVar3 = FUN_1c4d2(p1,p2);
         if (cVar3 == '\0') {
           FUN_1929c(p1,p2);
-          (*(LONG *)((UBYTE *)frame_ + 4)) = 0;
+          (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
           cVar3 = FUN_2b0b0(p1);
           if (cVar3 != '\0') {
-            DAT_76965 = FUN_2b132(p1,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)));
+            DAT_76965 = FUN_2b132(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
             cVar3 = FUN_2b0e6(p1);
             if ((cVar3 != '\0') && (cVar3 = FUN_2a994(p1,p2), cVar3 == 1)) {
-              (*(LONG *)((UBYTE *)frame_ + 4)) = 0;
+              (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
             }
           }
-          FUN_1930c(p1,p2,0,(*(LONG *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 11)));
+          FUN_1930c(p1,p2,0,(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 11)));
           if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
             if (p2->active == 0) {
               (*(BYTE *)((UBYTE *)frame_ + 11)) = 1;
@@ -173,7 +173,7 @@ BYTE FUN_16f84(Player *p1)
 
 /*
  * FUN_17372   [$17372, original module m16f84]
- * called from: FUN_1662c, FUN_16b92, FUN_16f84
+ * called from: FUN_16b92, FUN_16f84, FleeInPanic
  */
 BYTE FUN_17372(Player *p1)
 
@@ -192,7 +192,7 @@ BYTE FUN_17372(Player *p1)
 
 /*
  * FUN_173c0   [$173c0, original module m16f84]
- * called from: FUN_1662c, FUN_16b92
+ * called from: FUN_16b92, FleeInPanic
  */
 BYTE FUN_173c0(Player *p1)
 
@@ -208,10 +208,10 @@ BYTE FUN_173c0(Player *p1)
     if (cVar1 == '\r') {
       DAT_75e28 = DAT_75e28 == '\0';
       if ((UBYTE)DAT_75e28) {
-        FUN_29b9e((LONG)LAB_17468 /* "Magic On" */);
+        ShowStatus((LONG)LAB_17468 /* "Magic On" */);
       }
       else {
-        FUN_29b9e((LONG)LAB_17471 /* "Magic Off" */);
+        ShowStatus((LONG)LAB_17471 /* "Magic Off" */);
       }
     }
     else if (cVar1 == 0x18) {

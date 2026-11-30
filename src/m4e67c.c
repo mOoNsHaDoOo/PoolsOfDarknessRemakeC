@@ -13,6 +13,6 @@ extern __far BYTE LAB_4e698[];
 LONG FUN_4e67c(LONG p1,LONG p2,WORD p3)
 
 {
-  FUN_4e5b8((LONG)LAB_4e698 /* "!(%s) in %s ln %d" */,p1,p2,p3);
+  ShowError((LONG)LAB_4e698 /* "!(%s) in %s ln %d" */,p1,p2,p3);
   return 1;
 }

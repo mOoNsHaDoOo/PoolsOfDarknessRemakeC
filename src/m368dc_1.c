@@ -31,7 +31,7 @@ void FUN_36a78(LONG p1)
       FUN_355c2(1);
     }
     else {
-      FUN_46cea(&LAB_36b72 /* "CPIC" */,(UWORD)CurrentPlayer->unk_0b5,(UWORD)CurrentPlayer->unk_0bd);
+      FUN_46cea(&LAB_36b72 /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);
     }
   }
   CurrentPlayer = PartyList;

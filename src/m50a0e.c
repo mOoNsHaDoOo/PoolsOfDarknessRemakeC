@@ -18,7 +18,7 @@ void FUN_50a0e(LONG p1,LONG p2)
   
   sVar1 = FUN_53f1e();
   if (sVar1 == 3) {
-    FUN_553a0((Player *)p1,(UBYTE *)p2,0x20);
+    MoveMem((UBYTE *)p1,(UBYTE *)p2,0x20);
   }
   return;
 }
@@ -36,7 +36,7 @@ void FUN_50a30(LONG p1,WORD p2,LONG p3)
   WORD p2_00;
 
   
-  p1_00 = (UBYTE *)FUN_4fe28((UBYTE *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
+  p1_00 = (UBYTE *)FUN_4fe28((Player *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
   if (p1_00 != (UBYTE *)0x0) {
     FUN_50a0e(p3,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
     p2_00 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 262)) * ((WORD *)((UBYTE *)frame_ + 256))[0];
@@ -44,7 +44,7 @@ void FUN_50a30(LONG p1,WORD p2,LONG p3)
       p1_00 += p2_00;
     }
     else if ((((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) != 0) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) != 5)) {
-      FUN_4e5b8((LONG)LAB_50af8 /* "Invalid type (%x) to ClrTran" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 263)));
+      ShowError((LONG)LAB_50af8 /* "Invalid type (%x) to ClrTran" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 263)));
     }
     sVar1 = FUN_53f22();
     if ((sVar1 == 5) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf0) == 0xe0)) {

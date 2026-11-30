@@ -31,7 +31,7 @@ void FUN_312d2(WORD p1,WORD p2)
     p3 = 0xf;
   }
   bVar2 = 5;
-  FUN_2d546(5,(BYTE)p1 + 9,0xb,(BYTE)p1 + 9);
+  ClearTextArea(5,(BYTE)p1 + 9,0xb,(BYTE)p1 + 9);
   if (CurrentPlayer->ability[(WORD)(BYTE)p1].current < 10) {
     bVar2 = 6;
   }

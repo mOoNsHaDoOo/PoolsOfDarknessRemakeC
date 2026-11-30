@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_22f4e
+	xdef	_RollDice
 	xref	_FUN_22cee
 	xref	_FUN_22d80
-	xref	_FUN_22e88
+	xref	_SavingThrow
 	xref	_FUN_22f82
 	xref	_AddEffect
 	xref	_FUN_23026
 	xref	_FUN_230be
 	xref	_FUN_230fc
-	xref	_FUN_2315a
+	xref	_CureEffect
 	xref	_ALV_705ac
 
 	section	text,code
@@ -22,14 +22,14 @@
 
 ; _FUN_22d80 [$22d80-$22e88] is implemented in C (src/)
 
-; _FUN_22e88 [$22e88-$22f4e] is implemented in C (src/)
+; _SavingThrow [$22e88-$22f4e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_22f4e   [$22f4e]
-; called from: $70128, _FUN_11ae4, _FUN_132b2, _FUN_137fa, _FUN_15058, _FUN_15128, _FUN_152ce, _FUN_15624 ...
+; _RollDice   [$22f4e]
+; called from: $70128, _AskStopResting, _BeginCasting, _FUN_11ae4, _FUN_137fa, _FUN_15058, _FUN_15128, _FUN_152ce ...
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_22f4e:
+_RollDice:
 	movem.l	d2-d4,-(sp)
 	move.b	17(sp),d4
 	moveq	#0,d3
@@ -41,7 +41,7 @@ _LAB_22f60:
 	moveq	#0,d0
 	move.b	19(sp),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	add.w	d3,d0
 	move.w	d0,d3
 	addq.w	#1,d3
@@ -65,7 +65,7 @@ _LAB_22f7a:
 
 ; _FUN_230fc [$230fc-$2315a] is implemented in C (src/)
 
-; _FUN_2315a [$2315a-$231b8] is implemented in C (src/)
+; _CureEffect [$2315a-$231b8] is implemented in C (src/)
 _LAB_231b8:
 	dc.b	'is Cured',0
 	dc.b	$00

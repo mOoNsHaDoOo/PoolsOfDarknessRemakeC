@@ -20,7 +20,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_330f4   [$330f4]
-; called from: _FUN_3190a
+; called from: _DropItemToVault
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_330f4:
@@ -36,7 +36,7 @@ _FUN_330f4:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_3312a:
 	movem.l	(sp)+,d2-d4/a2
@@ -62,10 +62,10 @@ _LAB_33130:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.w	#1,-(sp)
 	pea	_LAB_332f5(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	40(sp),sp
 	beq.w	_LAB_331dc
@@ -95,7 +95,7 @@ _LAB_331ae:
 	bra.w	_LAB_331dc
 _LAB_331ce:
 	pea	_LAB_33304(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	addq.w	#4,sp
 _LAB_331dc:
@@ -116,7 +116,7 @@ _LAB_331dc:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 	bra.w	_LAB_33274
 _LAB_3321e:
@@ -142,7 +142,7 @@ _LAB_3321e:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	movea.l	58(sp),a0
 	move.b	#1,(a0)
 	lea	34(sp),sp
@@ -155,7 +155,7 @@ _LAB_3327c:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	addq.w	#8,sp
 	bra.w	_LAB_3312a
 _LAB_33296:

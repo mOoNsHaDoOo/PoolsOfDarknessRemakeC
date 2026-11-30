@@ -70,7 +70,7 @@ _LAB_51722:
 	adda.l	a1,a0
 	addq.l	#1,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	10(sp),sp
 _LAB_5175e:
 	lea	_DAT_752bc(a4),a0

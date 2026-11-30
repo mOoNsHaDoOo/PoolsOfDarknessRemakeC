@@ -6,7 +6,7 @@
 
 	xdef	_FUN_4e276
 	xdef	_FUN_4e340
-	xdef	_FUN_4e442
+	xdef	_RandomBelow
 	xdef	_FUN_4e562
 	xdef	_LAB_4e5b4
 	xdef	_LAB_4e672
@@ -28,7 +28,7 @@
 	xref	_FUN_4e52e
 	xref	_FUN_4e538
 	xref	_FUN_4e58c
-	xref	_FUN_4e5b8
+	xref	_ShowError
 	xref	_FUN_4efd4
 	xref	_FUN_4fd9a
 	xref	_FUN_50d3a
@@ -51,7 +51,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4e276   [$4e276]
-; called from: $70860, _FUN_273d8, _FUN_4892e, _FUN_4e5b8, _FUN_4fa6e
+; called from: $70860, _FUN_273d8, _FUN_4892e, _FUN_4fa6e, _ShowError
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4e276:
@@ -111,11 +111,11 @@ _LAB_4e36c:
 ; _FUN_4e440 [$4e440-$4e442] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4e442   [$4e442]
-; called from: $7087e, _FUN_2b6c6, _FUN_3d4e0, _FUN_3d7d0, _FUN_4eb62, _FUN_51834, _FUN_5709c
+; _RandomBelow   [$4e442]
+; called from: $7087e, _FUN_2b6c6, _FUN_3d7d0, _FUN_4eb62, _FUN_51834, _FUN_5709c, _Random
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_4e442:
+_RandomBelow:
 	movem.l	d2-d3,-(sp)
 	move.w	12(sp),d3
 	cmpi.w	#1,d3
@@ -162,7 +162,7 @@ _LAB_4e458:
 
 ;----------------------------------------------------------------------
 ; _FUN_4e562   [$4e562]
-; called from: _FUN_4e58c, _FUN_4e5b8
+; called from: _FUN_4e58c, _ShowError
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FUN_4e562:
@@ -183,7 +183,7 @@ _LAB_4e588:
 _LAB_4e5b4:
 	dc.b	$25,$72,$00,$00
 
-; _FUN_4e5b8 [$4e5b8-$4e672] is implemented in C (src/)
+; _ShowError [$4e5b8-$4e672] is implemented in C (src/)
 _LAB_4e672:
 	dc.b	'Error: %r',0
 

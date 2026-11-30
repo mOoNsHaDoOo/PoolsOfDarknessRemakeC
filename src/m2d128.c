@@ -20,24 +20,24 @@ extern __far BYTE LAB_2d49a[];
 
 /*
  * FUN_2d460   [$2d460, original module m2d128]
- * called from: FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_3ca36, FUN_4ca76, FUN_4d0de
+ * called from: FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_3ca36, FUN_4ca76, TrainCharacter
  */
 void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
 
 {
   UWORD uStack0000000c;
   
-  FUN_381ee();
+  ClearStatusLine();
   PrintAt(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a /* "%r" */,p1,&uStack0000000c);
   FUN_2c5e8();
   FUN_2d508();
-  FUN_381ee();
+  ClearStatusLine();
   return;
 }
 
 /*
  * FUN_2d4f0   [$2d4f0, original module m2d128]
- * called from: FUN_17fdc, FUN_18be8, FUN_21e06, FUN_22822, FUN_2529a, FUN_25e8c, FUN_2a510, FUN_2f718 ...
+ * called from: DrainLevels, DropItemToVault, FUN_17fdc, FUN_21e06, FUN_22822, FUN_2529a, FUN_2a510, FUN_2f718 ...
  */
 void FUN_2d4f0(void)
 
@@ -48,7 +48,7 @@ void FUN_2d4f0(void)
 
 /*
  * FUN_2d508   [$2d508, original module m2d128]
- * called from: FUN_12dec, FUN_132b2, FUN_2376e, FUN_29b9e, FUN_29bce, FUN_2d460, FUN_44742
+ * called from: AskStopResting, CastSpellMessage, DamagePlayer, FUN_12dec, FUN_2d460, PlayerMessage, ShowStatus
  */
 void FUN_2d508(void)
 
@@ -68,13 +68,13 @@ void FUN_2d53c(void)
 }
 
 /*
- * FUN_2d546   [$2d546, original module m2d128]
- * called from: FUN_104ee, FUN_105ac, FUN_12566, FUN_132b2, FUN_13546, FUN_1a518, FUN_1c9f0, FUN_1cd14 ...
+ * ClearTextArea   [$2d546, original module m2d128]
+ * called from: AskLoseScrollSpells, AskStopResting, CampCastMenu, CastSpellMessage, DropItemToVault, FUN_105ac, FUN_12566, FUN_13546 ...
  */
-void FUN_2d546(WORD p1,WORD p2,WORD p3,WORD p4)
+void ClearTextArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  FUN_53650((BYTE)p2 * 4 + 8000,(BYTE)p1 * 4 + 8000,(BYTE)p4 * 4 + 0x1f44,(BYTE)p3 * 4 + 0x1f44,0);
+  FillRect((BYTE)p2 * 4 + 8000,(BYTE)p1 * 4 + 8000,(BYTE)p4 * 4 + 0x1f44,(BYTE)p3 * 4 + 0x1f44,0);
   return;
 }
 
@@ -85,8 +85,8 @@ void FUN_2d546(WORD p1,WORD p2,WORD p3,WORD p4)
 void FUN_2d58a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  FUN_53650((BYTE)p2 * 4 + 8000,(BYTE)p1 * 4 + 8000,(BYTE)p4 * 4 + 0x1f44,(BYTE)p3 * 4 + 0x1f44,
-            (WORD)(BYTE)p5);
+  FillRect((BYTE)p2 * 4 + 8000,(BYTE)p1 * 4 + 8000,(BYTE)p4 * 4 + 0x1f44,(BYTE)p3 * 4 + 0x1f44,
+           (WORD)(BYTE)p5);
   return;
 }
 
@@ -122,7 +122,7 @@ void FUN_2d614(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_2d730   [$2d730, original module m2d128]
- * called from: FUN_2cde2, FUN_2d636
+ * called from: FUN_2d636, PrintTextBox
  */
 void FUN_2d730(void)
 

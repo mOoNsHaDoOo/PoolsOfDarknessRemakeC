@@ -18,14 +18,14 @@ void FUN_42134(void)
   WORD sVar1;
   
   p1 = CurrentPlayer;
-  sVar1 = FUN_22f4e(1,4);
+  sVar1 = RollDice(1,4);
   p1->age = p1->age - (sVar1 + 1);
   if (p1->age < 0x12) {
     p1->age = 0x12;
-    FUN_29bce(p1,"is now 18 years old",10,1);
+    PlayerMessage(p1,"is now 18 years old",10,1);
   }
   else {
-    FUN_29bce(p1,"becomes younger",10,1);
+    PlayerMessage(p1,"becomes younger",10,1);
   }
   return;
 }

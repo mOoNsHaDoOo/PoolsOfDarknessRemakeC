@@ -26,7 +26,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_1fc9a   [$1fc9a]
-; called from: $70056, _FUN_27c40
+; called from: $70056, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1fc9a:
@@ -37,7 +37,7 @@ _FUN_1fc9a:
 	clr.w	-(sp)
 	move.w	#$194,-(sp)
 	move.l	_DAT_76e8c(a4),-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d2
 	addq.w	#8,sp
 	bra.w	_LAB_1fcf8
@@ -112,7 +112,7 @@ _LAB_1fcf8:
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#1,-(sp)
 	pea	-445(a5)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	14(sp),sp
 	beq.w	_LAB_1fddc

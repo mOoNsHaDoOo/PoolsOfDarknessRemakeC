@@ -37,7 +37,7 @@ void FUN_38396(void)
 
 /*
  * FUN_383a4   [$383a4, original module m38396]
- * called from: FUN_2121e, FUN_39a7a
+ * called from: ChooseMenu, FUN_2121e
  */
 void FUN_383a4(WORD p1)
 
@@ -239,7 +239,7 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
   }
   else {
     strcpy((LONG)auStack_2d,(LONG)p3);
-    iVar1 = strlen((Player *)auStack_2d);
+    iVar1 = strlen(auStack_2d);
     if ((p3[(LONG)iVar1 + -1] == ' ') || (p3[(LONG)iVar1 + -1] == '@')) {
       if (p3[(LONG)iVar1 + -2] == ':') {
         iVar1 = iVar1 + -1;
@@ -279,7 +279,7 @@ void FUN_38796(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_38a7c   [$38a7c, original module m38396]
- * called from: FUN_1cada, FUN_1ce06, FUN_1d5a8, FUN_1e6c4, FUN_1f6ca, FUN_278cc, FUN_381ee, FUN_38276 ...
+ * called from: ClearStatusLine, FUN_1cada, FUN_1ce06, FUN_1d5a8, FUN_1e6c4, FUN_1f6ca, FUN_278cc, FUN_38276 ...
  */
 void FUN_38a7c(void)
 
@@ -325,7 +325,7 @@ void FUN_38b80(UBYTE *p1)
   BYTE cVar7;
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
-  sVar2 = FUN_3d10a((LONG)p1);
+  sVar2 = StrLength((LONG)p1);
   strcpy((LONG)&DAT_74f34,(LONG)LAB_38ce6);
   uVar6 = 0;
   cVar7 = '\0';
@@ -333,7 +333,7 @@ void FUN_38b80(UBYTE *p1)
   do {
     while( true ) {
       if ((UBYTE)sVar2 <= bVar4) {
-        uVar3 = FUN_3d10a((LONG)&DAT_74f34);
+        uVar3 = StrLength((LONG)&DAT_74f34);
         if ((*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == ' ') ||
            (*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == '@')) {
           FUN_3d2ae(&DAT_74f34,uVar3 & 0xff,1);

@@ -64,7 +64,7 @@ _LAB_1141c:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	jsr	_FUN_10010
 	tst.b	d0
 	addq.w	#8,sp
@@ -158,7 +158,7 @@ _LAB_114fa:
 	move.w	#$a,-(sp)
 	move.l	_DAT_733de(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 	bra.w	_LAB_11526
 _LAB_11522:

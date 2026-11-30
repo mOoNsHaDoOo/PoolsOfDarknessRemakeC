@@ -18,11 +18,11 @@ BYTE FUN_412e0(void)
   BYTE cVar1;
   
   DAT_75b10 = 1;
-  FUN_2315a(DAT_757f2,0x22);
-  cVar1 = FUN_2315a(DAT_757f2,0x2b);
+  CureEffect(DAT_757f2,0x22);
+  cVar1 = CureEffect(DAT_757f2,0x2b);
   if (cVar1 != '\0') {
-    FUN_21e98(DAT_757f2,0x2c,(UBYTE *)0x0);
-    FUN_21e98(DAT_757f2,0x1f,(UBYTE *)0x0);
+    RemoveEffect(DAT_757f2,0x2c,(Player *)0x0);
+    RemoveEffect(DAT_757f2,0x1f,(Player *)0x0);
     FUN_233ac(DAT_757f2,0);
   }
   DAT_75b10 = 0;
@@ -44,19 +44,19 @@ void FUN_4134a(void)
   p1 = DAT_757f2;
   cVar2 = FUN_412e0();
   if (cVar2 != '\0') {
-    FUN_29bce(p1,"is cured",10,0);
+    PlayerMessage(p1,"is cured",10,0);
   }
-  cVar2 = FUN_2315a(p1,0x21);
+  cVar2 = CureEffect(p1,0x21);
   if (cVar2 != '\0') {
-    FUN_29bce(p1,"is no longer blind",10,0);
+    PlayerMessage(p1,"is no longer blind",10,0);
   }
-  cVar2 = FUN_2315a(p1,0x44);
+  cVar2 = CureEffect(p1,0x44);
   if (cVar2 != '\0') {
-    FUN_29bce(p1,"regains intellect",10,0);
+    PlayerMessage(p1,"regains intellect",10,0);
     FUN_233ac(p1,1);
     FUN_233ac(p1,2);
   }
-  uVar1 = FUN_22f4e(1,4);
+  uVar1 = RollDice(1,4);
   if ((UWORD)p1->hp_max < (uVar1 & 0xff) + (UWORD)p1->hp) {
     bVar3 = 0;
   }
@@ -65,7 +65,7 @@ void FUN_4134a(void)
   }
   cVar2 = FUN_23b9e(p1,(UWORD)bVar3,0);
   if (cVar2 != '\0') {
-    FUN_29bce(p1,"is Healed",10,0);
+    PlayerMessage(p1,"is Healed",10,0);
   }
   return;
 }

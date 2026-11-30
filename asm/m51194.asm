@@ -42,7 +42,7 @@ _LAB_511bc:
 	addq.w	#2,sp
 	bne.w	_LAB_5119c
 	pea	_LAB_511dc(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	move.l	d2,-(sp)
 	jsr	_FUN_50f72
 	moveq	#0,d0

@@ -9,10 +9,10 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_757b0;
 
 /*
- * FUN_104ee   [$104ee, original module m104ee]
+ * CampCastMenu   [$104ee, original module m104ee]
  * called from: FUN_1120c, FUN_3ca36
  */
-void FUN_104ee(void)
+void CampCastMenu(void)
 
 {
     LONG frame_[6];   /* original stack frame: uStack_8=-$8, local_7=-$7, local_6=-$6 */
@@ -25,10 +25,10 @@ void FUN_104ee(void)
   DAT_757b0 = 1;
   bVar2 = FUN_103be(1);
   while (bVar2 != 0) {
-    bVar2 = FUN_33b64(0,1,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 1)));
+    bVar2 = ChooseSpell(0,1,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 1)));
     if (bVar2 == 0) {
       if ((*(BYTE *)((UBYTE *)frame_ + 1)) == '\0') {
-        FUN_29bce(CurrentPlayer,"has no spells memorized",10,1);
+        PlayerMessage(CurrentPlayer,"has no spells memorized",10,1);
       }
       else {
         bVar1 = true;
@@ -36,8 +36,8 @@ void FUN_104ee(void)
     }
     else {
       bVar1 = true;
-      FUN_2d546(1,0x11,0x26,0x16);
-      FUN_46142((UWORD)bVar2,0,1,&(*(UBYTE *)((UBYTE *)frame_ + 0)));
+      ClearTextArea(1,0x11,0x26,0x16);
+      CastSpell((UWORD)bVar2,0,1,&(*(UBYTE *)((UBYTE *)frame_ + 0)));
     }
   }
   if (bVar1) {

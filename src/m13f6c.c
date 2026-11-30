@@ -31,21 +31,21 @@ void FUN_13f6c(Player *p1,UBYTE *p2)
   
   local_5 = 0;
   FUN_37ed4(1,&local_5);
-  if (p1->unk_0c7 != 0) {
+  if (p1->item_count != 0) {
     FUN_37ed4(2,&local_5);
   }
   bVar3 = false;
   for (uVar7 = 0; (UBYTE)uVar7 < 0x8d; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
-    if ((p1->spellbook[(WORD)uVar7] & 0x7f) != 0) {
+    if ((p1->memorized[(WORD)uVar7] & 0x7f) != 0) {
       bVar3 = true;
     }
   }
   if (((bVar3) && (p1->turn->unk_001 != 0)) && (*(BYTE *)(DAT_757ac + 2) == '\0')) {
     FUN_37ed4(3,&local_5);
   }
-  cVar4 = FUN_4d01e(p1,0);
+  cVar4 = ClassLevel(p1,0);
   if (cVar4 == '\0') {
-    bVar5 = FUN_4d01e(p1,3);
+    bVar5 = ClassLevel(p1,3);
     if (2 < bVar5) goto L_1400e;
   }
   else {
@@ -63,7 +63,7 @@ L_1400e:
 L_14050:
   FUN_37ed4(6,&local_5);
   FUN_37ed4(7,&local_5);
-  cVar4 = FUN_2b278(0);
+  cVar4 = BandageDying(0);
   if (cVar4 != '\0') {
     FUN_37ed4(8,&local_5);
   }

@@ -29,20 +29,20 @@ void FUN_33e7a(Player *p1)
     ShowCharacterSheet();
   }
   else {
-    FUN_29bce((*(Player * *)((UBYTE *)frame_ + 4)),"is not diseased",0,0);
-    cVar1 = FUN_38292("cure anyway: ");
+    PlayerMessage((*(Player * *)((UBYTE *)frame_ + 4)),"is not diseased",0,0);
+    cVar1 = AskYesNo("cure anyway: ");
     FUN_29ca6();
     if (cVar1 == 1) {
       DAT_75b10 = 0;
       if (p1->unk_080 != 0) {
         p1->unk_080--;
       }
-      cVar1 = FUN_2a6c6(p1,0x6e,((UBYTE *)((UBYTE *)frame_ + 0)));
+      cVar1 = FindEffect(p1,0x6e,((UBYTE *)((UBYTE *)frame_ + 0)));
       if (cVar1 == '\0') {
         AddEffect(p1,0x6e,0x2760,0,1);
       }
       p1_00 = FormatText((LONG)LAB_33fb0 /* "%s cures the healthy" */,p1->name);
-      FUN_29b9e(p1_00);
+      ShowStatus(p1_00);
     }
     ShowCharacterSheet();
   }

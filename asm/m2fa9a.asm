@@ -70,7 +70,7 @@ _FUN_2fc4a:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	movea.l	_PartyList(a4),a2
 	lea	18(sp),sp
@@ -132,7 +132,7 @@ _LAB_2fd1e:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	moveq	#0,d3
 	moveq	#0,d2

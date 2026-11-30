@@ -11,21 +11,21 @@ extern __far BYTE LAB_1470c[];
  * FUN_146a4   [$146a4, original module m146a4]
  * called from: FUN_142c4
  */
-void FUN_146a4(Player *p1,UBYTE *p2,LONG p3)
+void FUN_146a4(Player *p1,Player *p2,LONG p3)
 
 {
   BYTE cVar1;
   
   cVar1 = FUN_2b0b0(p1);
   if ((cVar1 != '\0') && (cVar1 = FUN_2b0e6(p1), cVar1 == '\0')) {
-    FUN_29b9e((LONG)LAB_1470c /* "Not with that weapon" */);
+    ShowStatus((LONG)LAB_1470c /* "Not with that weapon" */);
     return;
   }
-  cVar1 = FUN_1a1f4(p1,(LONG)p2);
+  cVar1 = FUN_1a1f4(p1,p2);
   if (cVar1 != '\0') {
-    p1->turn->target = (Player *)p2;
-    FUN_1929c(p1,(Player *)p2);
-    FUN_1930c(p1,(Player *)p2,0,0,p3);
+    p1->turn->target = p2;
+    FUN_1929c(p1,p2);
+    FUN_1930c(p1,p2,0,(Player *)0x0,p3);
   }
   return;
 }

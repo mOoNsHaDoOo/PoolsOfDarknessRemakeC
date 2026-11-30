@@ -29,18 +29,18 @@ void FUN_24be8(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_24c12   [$24c12, original module m24be8]
  * called from: FUN_24ccc
  */
-void FUN_24c12(UBYTE *p1,WORD p2)
+void FUN_24c12(Player *p1,WORD p2)
 
 {
   UBYTE bVar2;
   WORD sVar1;
   
   if (CurrentPlayer->readied[0] != (Item *)0x0) {
-    bVar2 = FUN_2a994(CurrentPlayer,(Player *)p1);
+    bVar2 = FUN_2a994(CurrentPlayer,p1);
     if (1 < bVar2) {
-      sVar1 = FUN_22f4e(1,100);
+      sVar1 = RollDice(1,100);
       if (sVar1 <= (WORD)(p2 & 0xffU)) {
-        FUN_29bce((Player *)p1,"Avoids it",10,1);
+        PlayerMessage(p1,"Avoids it",10,1);
         DAT_76ad0 = 0;
         DAT_76952 = 0xff;
         DAT_76adc = DAT_76adc + -1;

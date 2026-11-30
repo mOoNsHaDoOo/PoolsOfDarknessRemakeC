@@ -144,7 +144,7 @@ _LAB_576b4:
 	move.l	_DAT_75722(a4),-(sp)
 	lea	6(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#1,-(sp)
 	move.w	#$2d,-(sp)
 	move.w	d2,-(sp)

@@ -174,7 +174,7 @@ _LAB_51088:
 	move.l	8(a5),-(sp)
 	move.w	_DAT_752ba(a4),-(sp)
 	pea	_LAB_51182(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	lea	40(sp),sp
 	movem.l	(sp)+,d2-d4
 	unlk	a5

@@ -53,15 +53,15 @@ void FUN_52658(UBYTE *p1)
 {
   WORD iVar1;
   
-  FUN_553be(p1,0x100,-1);
-  FUN_553be(p1 + 0x100,0x300,0);
-  FUN_553be(p1 + 0x400,2,0);
+  SetMem(p1,0x100,-1);
+  SetMem(p1 + 0x100,0x300,0);
+  SetMem(p1 + 0x400,2,0);
   iVar1 = 0;
   do {
     p1[(LONG)iVar1 + 0x402] = (BYTE)iVar1;
     iVar1++;
   } while (iVar1 < 0x100);
-  FUN_553be(p1 + 0x802,0x200,-1);
+  SetMem(p1 + 0x802,0x200,-1);
   *(UWORD *)(p1 + 0x1002) = 0x100;
   return;
 }

@@ -15,7 +15,7 @@
 	xref	_FUN_2d4f0
 	xref	_FUN_2d508
 	xref	_FUN_2d53c
-	xref	_FUN_2d546
+	xref	_ClearTextArea
 	xref	_FUN_2d58a
 	xref	_FUN_2d5d4
 	xref	_FUN_2d614
@@ -117,7 +117,7 @@ _LAB_2d148:
 	move.w	-4(a5),d0
 	subq.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
@@ -127,7 +127,7 @@ _LAB_2d148:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-8(a5),-(sp)
 	move.w	-12(a5),-(sp)
@@ -137,7 +137,7 @@ _LAB_2d148:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0
@@ -147,7 +147,7 @@ _LAB_2d148:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0
@@ -159,7 +159,7 @@ _LAB_2d148:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	-12(a5),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.w	#1,-(sp)
 	move.w	-2(a5),-(sp)
 	jsr	_ALV_708a0(a4)                     ; far call -> _FUN_4eb9c
@@ -260,7 +260,7 @@ _LAB_2d300:
 	move.w	-4(a5),d0
 	subq.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	lea	58(sp),sp
 	moveq	#0,d0
 	move.b	d2,d0
@@ -271,7 +271,7 @@ _LAB_2d300:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-8(a5),-(sp)
 	move.w	-12(a5),-(sp)
@@ -281,7 +281,7 @@ _LAB_2d300:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0
@@ -291,7 +291,7 @@ _LAB_2d300:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0
@@ -303,7 +303,7 @@ _LAB_2d300:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	-12(a5),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.w	#1,-(sp)
 	move.w	-2(a5),-(sp)
 	jsr	_ALV_708a0(a4)                     ; far call -> _FUN_4eb9c
@@ -338,7 +338,7 @@ _LAB_2d49a:
 
 ;----------------------------------------------------------------------
 ; _FUN_2d49e   [$2d49e]
-; called from: $7038c, _FUN_13546, _FUN_2186a, _FUN_2d730, _FUN_2f1d0, _FUN_3ead2
+; called from: $7038c, _FUN_13546, _FUN_2d730, _FUN_2f1d0, _FUN_3ead2, _ShowDamage
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2d49e:
@@ -398,7 +398,7 @@ _FUN_2d524:
 
 ; _FUN_2d53c [$2d53c-$2d546] is implemented in C (src/)
 
-; _FUN_2d546 [$2d546-$2d58a] is implemented in C (src/)
+; _ClearTextArea [$2d546-$2d58a] is implemented in C (src/)
 
 ; _FUN_2d58a [$2d58a-$2d5d4] is implemented in C (src/)
 
@@ -419,7 +419,7 @@ _FUN_2d746:
 	move.w	#$27,-(sp)
 	move.w	#$18,-(sp)
 	move.w	#$15,-(sp)
-	jsr	_FUN_2d546
+	jsr	_ClearTextArea
 	pea	_LAB_2d774(pc)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)

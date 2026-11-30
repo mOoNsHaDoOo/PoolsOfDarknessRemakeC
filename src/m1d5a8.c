@@ -25,9 +25,9 @@ BYTE FUN_1d5a8(void)
   DAT_749b0 = 1;
   DAT_749ae = 3;
   DAT_749ac = 4;
-  DAT_76e84 = (UWORD)CurrentPlayer->unk_0bb;
-  DAT_76e86 = (UWORD)CurrentPlayer->unk_0bc;
-  if (CurrentPlayer->unk_0be == 2) {
+  DAT_76e84 = (UWORD)CurrentPlayer->icon_head;
+  DAT_76e86 = (UWORD)CurrentPlayer->icon_body;
+  if (CurrentPlayer->icon_size == 2) {
     DAT_749aa = 2;
   }
   else {

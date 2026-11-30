@@ -32,7 +32,7 @@ void FUN_183e0(Player *p1,WORD p2)
   WORD p3;
   UBYTE *pbVar8;
   
-  bVar4 = FUN_49610(p1);
+  bVar4 = CombatantIndex(p1);
   cVar6 = (&DAT_7629d)[(LONG)(WORD)(UWORD)bVar4 * 6];
   cVar1 = (&DAT_7629f)[(LONG)(WORD)(UWORD)bVar4 * 6];
   cVar2 = (&DAT_71c2c)[(WORD)(p2 & 0xff)] + cVar6;

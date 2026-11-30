@@ -30,7 +30,7 @@ _FUN_4334c:
 	move.w	#$40,_DAT_76ad2(a4)
 	move.w	#$14,-(sp)
 	move.w	#4,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	add.w	d0,d0
 	move.b	d0,_DAT_77b7a(a4)
 	moveq	#1,d2

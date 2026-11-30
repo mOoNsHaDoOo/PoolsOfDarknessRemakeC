@@ -47,7 +47,7 @@ _FUN_52290:
 	move.w	#2,-(sp)
 	pea	-2(a5)
 	move.l	a3,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	movea.w	-2(a5),a0
 	add.l	a0,d5
 	move.l	d5,-(sp)

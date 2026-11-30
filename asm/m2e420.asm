@@ -148,7 +148,7 @@ _LAB_2e670:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 	bra.w	_LAB_2e6d4
 _LAB_2e6a0:
@@ -164,7 +164,7 @@ _LAB_2e6a0:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_2e6d4:
 	clr.b	_DAT_75e24(a4)
@@ -207,7 +207,7 @@ _FUN_2e720:
 	movem.l	d2-d3,-(sp)
 	move.w	#4,-(sp)
 	pea	_DAT_772c0(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.w	#4,-(sp)
 	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
 	cmpi.b	#$80,_DAT_76eab(a4)
@@ -384,7 +384,7 @@ _FUN_2ea6a:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	42(sp),sp
 _LAB_2eb0e:
 	tst.l	-86(a5)
@@ -435,7 +435,7 @@ _LAB_2eb48:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	lea	52(sp),sp
 	movem.l	(sp)+,d2-d5
 	unlk	a5
@@ -463,7 +463,7 @@ _FUN_2ebc0:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_2ebf2:
 	move.b	#1,_DAT_757b0(a4)
@@ -545,7 +545,7 @@ _LAB_2ec76:
 	move.w	d0,-(sp)
 	move.w	d5,-(sp)
 	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	lea	26(sp),sp
 	movem.l	(sp)+,d2-d6
 	unlk	a5

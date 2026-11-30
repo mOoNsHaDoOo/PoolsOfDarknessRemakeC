@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2cde2
+	xdef	_PrintTextBox
 	xdef	_LAB_2d122
 	xref	_FUN_2cd42
 	xref	_FUN_2cdc0
 	xref	_FUN_2d0e4
-	xref	_FUN_2d546
+	xref	_ClearTextArea
 	xref	_FUN_2d730
 	xref	_ALV_70330
 	xref	_ALV_704c2
@@ -23,11 +23,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_2cde2   [$2cde2]
-; called from: $70374, _FUN_13546, _FUN_17fdc, _FUN_2186a, _FUN_26678, _FUN_29122, _FUN_29bce, _FUN_2e620 ...
+; _PrintTextBox   [$2cde2]
+; called from: $70374, _AskLoseScrollSpells, _DropItemToVault, _FUN_13546, _FUN_17fdc, _FUN_26678, _FUN_29122, _FUN_2e620 ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte, 16(sp) byte, 18(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_2cde2:
+_PrintTextBox:
 	movem.l	d2-d7/a2,-(sp)
 	move.b	33(sp),d7
 	move.b	41(sp),d6
@@ -85,14 +85,14 @@ _LAB_2ce60:
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2d546
+	jsr	_ClearTextArea
 	move.b	d7,_DAT_7759f(a4)
 	move.b	43(sp),_DAT_76ad4(a4)
 	addq.w	#8,sp
 _LAB_2ce94:
 	moveq	#0,d3
 	move.l	a2,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	move.w	d0,d4
 	subq.w	#1,d4
 	tst.w	d4
@@ -223,7 +223,7 @@ _LAB_2cfbe:
 	bge.w	_LAB_2d066
 	move.b	d7,_DAT_7759f(a4)
 	move.b	35(sp),_DAT_76ad4(a4)
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	jsr	_FUN_2d730
 	moveq	#0,d0
 	move.b	39(sp),d0
@@ -237,7 +237,7 @@ _LAB_2cfbe:
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2d546
+	jsr	_ClearTextArea
 	addq.w	#8,sp
 _LAB_2d006:
 	cmp.w	d2,d3

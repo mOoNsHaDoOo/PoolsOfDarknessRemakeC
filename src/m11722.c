@@ -49,7 +49,7 @@ void FUN_11722(void)
           break;
         case 2:
           if (1 < *(UBYTE *)(DAT_757ac + 0x20)) {
-            FUN_28604();
+            AskAreYouSure();
             DAT_757b0 = uVar1;
           }
           break;
@@ -93,8 +93,8 @@ BYTE FUN_117f4(Player *p1)
   
   cVar2 = '\0';
   for (cVar1 = '\0'; cVar1 < 7; cVar1++) {
-    if (p1->level[(WORD)cVar1] < p1->level[(LONG)(WORD)cVar1 + -7]) {
-      cVar2 = cVar2 + (p1->level[(LONG)(WORD)cVar1 + -7] - p1->level[(WORD)cVar1]);
+    if (p1->level[(WORD)cVar1] < p1->level_max[(WORD)cVar1]) {
+      cVar2 = cVar2 + (p1->level_max[(WORD)cVar1] - p1->level[(WORD)cVar1]);
     }
   }
   return cVar2;
@@ -123,17 +123,17 @@ void FUN_11862(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p7)
     if (p1_00->status == 7) {
       *(WORD *)p6 = *(WORD *)p6 + 1;
     }
-    cVar1 = FUN_2a6c6(p1_00,0x24,auStack_8);
+    cVar1 = FindEffect(p1_00,0x24,auStack_8);
     if (cVar1 != '\0') {
       *(WORD *)p2 = *(WORD *)p2 + 1;
     }
-    cVar1 = FUN_2a6c6(p1_00,0x37,auStack_8);
+    cVar1 = FindEffect(p1_00,0x37,auStack_8);
     if (cVar1 != '\0') {
       *(WORD *)p5 = *(WORD *)p5 + 1;
     }
-    cVar1 = FUN_2a6c6(p1_00,0x44,auStack_8);
+    cVar1 = FindEffect(p1_00,0x44,auStack_8);
     if (cVar1 == '\0') {
-      cVar1 = FUN_2a6c6(p1_00,0x21,auStack_8);
+      cVar1 = FindEffect(p1_00,0x21,auStack_8);
       if (cVar1 != '\0') {
         *(WORD *)p3 = *(WORD *)p3 + 1;
       }
@@ -170,38 +170,38 @@ void FUN_11970(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG p7,UBYTE
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
     cVar1 = FUN_11950(p1_00);
     if (cVar1 != '\0') {
-      if ((DAT_721aa & p1_00->unk_159) != 0) {
+      if ((DAT_721aa & p1_00->known_spells[0]) != 0) {
         iVar2 = (UWORD)p1_00->spells_per_level[0] * 9 + iVar2;
       }
-      if ((DAT_721a9 & p1_00->unk_160) != 0) {
+      if ((DAT_721a9 & p1_00->known_spells[7]) != 0) {
         iVar2 = (UWORD)p1_00->spells_per_level[3] * 0x11 + iVar2;
       }
-      if ((DAT_721ae & p1_00->unk_161) != 0) {
+      if ((DAT_721ae & p1_00->known_spells[8]) != 0) {
         iVar2 = (UWORD)p1_00->spells_per_level[4] * 0x1b + iVar2;
       }
-      if ((DAT_721ab & p1_00->unk_15d) != 0) {
+      if ((DAT_721ab & p1_00->known_spells[4]) != 0) {
         iVar2 = (UWORD)p1_00->spells_per_level[5] * 0x32 + iVar2;
         *(UWORD *)p8 = (UWORD)p1_00->spells_per_level[5] + *(WORD *)p8;
       }
-      if ((DAT_721aa & p1_00->unk_161) != 0) {
+      if ((DAT_721aa & p1_00->known_spells[8]) != 0) {
         *(UWORD *)p7 = (UWORD)p1_00->spells_per_level[3] + *(WORD *)p7;
       }
-      if ((DAT_721aa & p1_00->unk_162) != 0) {
+      if ((DAT_721aa & p1_00->known_spells[9]) != 0) {
         *(UWORD *)p6 = (UWORD)p1_00->spells_per_level[4] + *(WORD *)p6;
       }
-      if ((DAT_721aa & p1_00->unk_15e) != 0) {
+      if ((DAT_721aa & p1_00->known_spells[5]) != 0) {
         *(UWORD *)p5 = (UWORD)p1_00->spells_per_level[2] + *(WORD *)p5;
       }
-      if ((DAT_721a8 & p1_00->unk_164) != 0) {
+      if ((DAT_721a8 & p1_00->known_spells[0xb]) != 0) {
         *(UWORD *)p5 = (UWORD)p1_00->spells_per_level[0x14] + *(WORD *)p5;
       }
-      if ((DAT_721a8 & p1_00->unk_167) != 0) {
+      if ((DAT_721a8 & p1_00->known_spells[0xe]) != 0) {
         *(UWORD *)p4 = (UWORD)p1_00->spells_per_level[0x17] + *(WORD *)p4;
       }
-      if ((DAT_721ac & p1_00->unk_15d) != 0) {
+      if ((DAT_721ac & p1_00->known_spells[4]) != 0) {
         *(UWORD *)p3 = (UWORD)p1_00->spells_per_level[2] + *(WORD *)p3;
       }
-      if ((DAT_721a8 & p1_00->unk_166) != 0) {
+      if ((DAT_721a8 & p1_00->known_spells[0xd]) != 0) {
         *(UWORD *)p2 = (UWORD)p1_00->spells_per_level[5] + *(WORD *)p2;
       }
     }

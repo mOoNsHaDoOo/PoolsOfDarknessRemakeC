@@ -20,7 +20,7 @@ extern Player * volatile SheetPlayer;
 
 /*
  * FUN_3149e   [$3149e, original module m3149a]
- * called from: FUN_12566, FUN_13b8e, FUN_27c40, FUN_3ca36, FUN_3e76e, FUN_3f7ea, FUN_4ab7c, FUN_4dd14
+ * called from: FUN_12566, FUN_13b8e, FUN_3ca36, FUN_3e76e, FUN_3f7ea, FUN_4ab7c, FUN_4dd14, LoadGameMenu
  */
 void FUN_3149e(UBYTE *p1)
 
@@ -37,14 +37,14 @@ void FUN_3149e(UBYTE *p1)
   bVar3 = 0xff;
   DAT_77a6e = CurrentPlayer;
   ShowCharacterSheet();
-  FUN_553be(&DAT_757c8,0x28,0xff);
+  SetMem(&DAT_757c8,0x28,0xff);
   uVar5 = 1;
   while ((bVar3 != 7 && (*p1 == '\0'))) {
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
     (*(BYTE *)((UBYTE *)frame_ + 7)) = '\0';
     bVar1 = false;
     for (uVar4 = 0; (UBYTE)uVar4 < 0x8d; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-      if ((SheetPlayer->spellbook[(WORD)uVar4] & 0x7f) != 0) {
+      if ((SheetPlayer->memorized[(WORD)uVar4] & 0x7f) != 0) {
         (*(BYTE *)((UBYTE *)frame_ + 7)) = 1;
       }
     }
@@ -81,7 +81,7 @@ void FUN_3149e(UBYTE *p1)
     }
     FUN_37ed4(7,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     DAT_757b0 = uVar5;
-    bVar3 = FUN_39a7a((LONG)LAB_316e4,DAT_7350e,0,0);
+    bVar3 = ChooseMenu((LONG)LAB_316e4,DAT_7350e,0,0);
     uVar5 = DAT_757b0;
     if ((DAT_757c6 != '\0') && (bVar3 == 0x1b)) {
       bVar3 = 7;
@@ -91,10 +91,10 @@ void FUN_3149e(UBYTE *p1)
                     /* WARNING: Switch is manually overridden */
       switch((UWORD)bVar3 + (UWORD)bVar3) {
       case 0:
-        FUN_3190a((LONG)p1);
+        DropItemToVault((LONG)p1);
         break;
       case 2:
-        FUN_33b64(0,0,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 7)));
+        ChooseSpell(0,0,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 7)));
         break;
       case 4:
         FUN_3335c();
@@ -122,10 +122,10 @@ void FUN_3149e(UBYTE *p1)
 }
 
 /*
- * FUN_316e6   [$316e6, original module m3149a]
- * called from: FUN_3190a
+ * AskLoseScrollSpells   [$316e6, original module m3149a]
+ * called from: DropItemToVault
  */
-BYTE FUN_316e6(Player *p1)
+BYTE AskLoseScrollSpells(Player *p1)
 
 {
   BYTE cVar2;
@@ -146,13 +146,13 @@ BYTE FUN_316e6(Player *p1)
             pPVar3 = *(Player **)((LONG)&pPVar3->turn + 2)) {
           if ((((*(UBYTE *)((LONG)p1->readied + 0x33) & 0x80) != 0) ||
               (((ULONG)p1->turn & 0x80000000) != 0)) || (((ULONG)p1->turn & 0x800000) != 0)) {
-            FUN_29cde(CurrentPlayer,1,0x15,0);
-            sVar1 = FUN_3d10a((LONG)CurrentPlayer->name);
+            PrintPlayerName(CurrentPlayer,1,0x15,0);
+            sVar1 = StrLength((LONG)CurrentPlayer->name);
             DAT_7759f = (BYTE)sVar1 + 2;
             DAT_76ad4 = 0x15;
-            FUN_2cde2(1,0x15,0x26,0x16,4,0,0," was going to scribe from that bundle");
-            FUN_38292("is it Okay to lose it? ");
-            FUN_2d546(1,0x15,0x26,0x16);
+            PrintTextBox(1,0x15,0x26,0x16,4,0,0," was going to scribe from that bundle");
+            AskYesNo("is it Okay to lose it? ");
+            ClearTextArea(1,0x15,0x26,0x16);
             return '\0';
           }
         }
@@ -163,18 +163,18 @@ BYTE FUN_316e6(Player *p1)
       }
     }
     else {
-      FUN_29cde(CurrentPlayer,1,0x15,0);
-      sVar1 = FUN_3d10a((LONG)CurrentPlayer->name);
+      PrintPlayerName(CurrentPlayer,1,0x15,0);
+      sVar1 = StrLength((LONG)CurrentPlayer->name);
       DAT_7759f = (BYTE)sVar1 + 2;
       DAT_76ad4 = 0x15;
-      FUN_2cde2(1,0x15,0x26,0x16,4,0,0," was going to scribe from that scroll");
-      cVar2 = FUN_38292("is it Okay to lose it? ");
+      PrintTextBox(1,0x15,0x26,0x16,4,0,0," was going to scribe from that scroll");
+      cVar2 = AskYesNo("is it Okay to lose it? ");
       bVar4 = cVar2 != '\0';
     }
   }
   else {
-    FUN_29b9e((LONG)LAB_3187c /* "Must be unreadied" */);
+    ShowStatus((LONG)LAB_3187c /* "Must be unreadied" */);
   }
-  FUN_2d546(1,0x15,0x26,0x16);
+  ClearTextArea(1,0x15,0x26,0x16);
   return bVar4;
 }

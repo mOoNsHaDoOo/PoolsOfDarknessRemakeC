@@ -31,14 +31,14 @@ void FUN_23fae(WORD p1)
  * FUN_23fd0   [$23fd0, original module m23fae]
  * called from: FUN_2428c, FUN_24d2a, FUN_24da8, FUN_25222
  */
-BYTE FUN_23fd0(LONG p1,WORD p2,WORD p3,WORD p4)
+BYTE FUN_23fd0(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
   
   bVar1 = DAT_75b10 == '\0';
   if (bVar1) {
-    AddEffect((Player *)p1,p2 & 0xff,p4,p3 & 0xff,1);
+    AddEffect(p1,p2 & 0xff,p4,p3 & 0xff,1);
   }
   return bVar1;
 }
@@ -60,10 +60,10 @@ void FUN_2400e(WORD p1)
  * FUN_24020   [$24020, original module m23fae]
  * called from: FUN_248f4, FUN_26a40
  */
-void FUN_24020(LONG p1)
+void FUN_24020(Player *p1)
 
 {
-  FUN_2aa5e((Player *)p1);
+  FUN_2aa5e(p1);
   return;
 }
 
@@ -99,17 +99,20 @@ void FUN_2403c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_24072   [$24072, original module m23fae]
  * called from: FUN_26a40
  */
-void FUN_24072(UBYTE *p1,UBYTE *p2)
+void FUN_24072(Player *p1,UBYTE *p2)
 
 {
-  if ((UBYTE)(p1[0x18a] + p1[0x189]) < (UBYTE)p2[4]) {
-    p2[4] = p2[4] - (p1[0x18a] + p1[0x189]);
+  UBYTE bVar1;
+  
+  bVar1 = p1->attacks[1] + p1->attacks[0];
+  if (bVar1 < (UBYTE)p2[4]) {
+    p2[4] = p2[4] - bVar1;
   }
   else {
-    FUN_21e98((Player *)p1,3,(UBYTE *)0x0);
+    RemoveEffect(p1,3,(Player *)0x0);
   }
-  FUN_2a510((Player *)p1,1,"is fighting with snakes");
+  FUN_2a510(p1,1,"is fighting with snakes");
   FUN_29ca6();
-  FUN_2aa5e((Player *)p1);
+  FUN_2aa5e(p1);
   return;
 }

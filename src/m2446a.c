@@ -12,14 +12,14 @@ extern volatile UWORD DAT_76ae0;
  * FUN_2446a   [$2446a, original module m2446a]
  * called from: FUN_26a40
  */
-void FUN_2446a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
   Player *pPVar2;
   Player *local_8;
   
-  local_8 = *(Player **)(p1 + 8);
+  local_8 = (Player *)p1->items;
   bVar1 = false;
   while ((local_8 != (Player *)0x0 && (!bVar1))) {
     if ((*(BYTE *)((LONG)local_8->readied + 0x22) == 6) &&
@@ -31,21 +31,21 @@ void FUN_2446a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     }
   }
   if (((BYTE)p4 != '\0') && (local_8 != (Player *)0x0)) {
-    FUN_29a92((Player *)p1,local_8);
+    FUN_29a92(p1,local_8);
   }
-  if ((((BYTE)p4 == '\0') && (!bVar1)) && ((UBYTE)p1[199] < 0x10)) {
+  if ((((BYTE)p4 == '\0') && (!bVar1)) && (p1->item_count < 0x10)) {
     PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
-    FUN_4891c(local_8,0x46);
+    ClearMem((LONG)local_8,0x46);
     *(UBYTE *)((LONG)local_8->readied + 0x22) = 6;
     *(UBYTE *)((LONG)local_8->readied + 0x25) = 6;
     *(UBYTE *)((LONG)local_8->readied + 0x26) = 0x79;
     *(UBYTE *)((LONG)local_8->readied + 0x27) = 1;
     *(UBYTE *)&local_8->turn = 0x17;
     *(UBYTE *)((LONG)&local_8->turn + 1) = 0x80;
-    FUN_29b3c((Player *)p1,local_8);
+    FUN_29b3c(p1,local_8);
     PoolFree((LONG)local_8,0x46,(UBYTE *)&DAT_76ae0);
     pPVar2 = CurrentPlayer;
-    local_8 = *(Player **)(p1 + 8);
+    local_8 = (Player *)p1->items;
     bVar1 = false;
     while ((local_8 != (Player *)0x0 && (!bVar1))) {
       if ((*(BYTE *)((LONG)local_8->readied + 0x26) == 'y') &&
@@ -56,14 +56,14 @@ void FUN_2446a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
         local_8 = *(Player **)((LONG)local_8->readied + 0x1e);
       }
     }
-    CurrentPlayer = (Player *)p1;
-    if ((local_8 != (Player *)0x0) && (*(LONG *)(p1 + 0xc) == 0)) {
+    CurrentPlayer = p1;
+    if ((local_8 != (Player *)0x0) && (p1->readied[0] == (Item *)0x0)) {
       FUN_3212a(local_8);
       *(UBYTE *)((LONG)local_8->readied + 0x29) = 1;
     }
     CurrentPlayer = pPVar2;
-    FUN_29bce((Player *)p1,"Gains an item",10,1);
+    PlayerMessage(p1,"Gains an item",10,1);
   }
-  RecalcStats((Player *)p1);
+  RecalcStats(p1);
   return;
 }

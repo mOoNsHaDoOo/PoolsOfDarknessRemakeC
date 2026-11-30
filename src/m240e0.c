@@ -17,6 +17,19 @@ extern volatile LONG DAT_77918;
 extern __far BYTE LAB_243f6[];
 
 /*
+ * FUN_240e0   [$240e0, original module m240e0]
+ * called from: FUN_26a40
+ */
+void FUN_240e0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+
+{
+  if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 1) != 0)) {
+    DAT_76952 = DAT_76952 + -7;
+  }
+  return;
+}
+
+/*
  * FUN_240fc   [$240fc, original module m240e0]
  * called from: FUN_26a40
  */
@@ -173,7 +186,7 @@ void FUN_2432e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   WORD sVar1;
   
   if ((BYTE)p5 == '\0') {
-    sVar1 = FUN_22f4e(1,100);
+    sVar1 = RollDice(1,100);
     if (sVar1 < 0x1f) {
       FUN_23fae(0xb);
       FUN_23fae(0x35);
@@ -186,27 +199,27 @@ void FUN_2432e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_2437e   [$2437e, original module m240e0]
  * called from: FUN_26a40
  */
-void FUN_2437e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_2437e(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE *p2_00;
   WORD p3_00;
   WORD p4_00;
   
-  if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) {
-    if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 2) != '\0') {
+  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) {
+    if (p1->turn->unk_002 != 0) {
       p4_00 = 1;
       p3_00 = 10;
       p2_00 = (UBYTE *)
               FormatText((LONG)LAB_243f6 /* "is %s" */,(LONG)DAT_71ffc);
-      FUN_29bce((Player *)p1,p2_00,p3_00,p4_00);
+      PlayerMessage(p1,p2_00,p3_00,p4_00);
     }
-    if (**(BYTE **)(p1 + 0x40) != '\0') {
-      FUN_29a4c((Player *)p1,(UWORD)**(UBYTE **)(p1 + 0x40));
+    if (p1->turn->spell != 0) {
+      FUN_29a4c(p1,(UWORD)p1->turn->spell);
     }
-    **(UBYTE **)(p1 + 0x40) = 0;
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 2) = 0;
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0;
+    p1->turn->spell = 0;
+    p1->turn->unk_002 = 0;
+    p1->turn->unk_001 = 0;
   }
   return;
 }

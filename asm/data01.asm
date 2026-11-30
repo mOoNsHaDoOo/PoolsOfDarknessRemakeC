@@ -23,6 +23,7 @@
 	xdef	_ALV_701ec
 	xdef	_ALV_701f2
 	xdef	_ALV_701f8
+	xdef	_ALV_70204
 	xdef	_ALV_7020a
 	xdef	_ALV_70210
 	xdef	_ALV_7021c
@@ -60,14 +61,14 @@
 	xref	_FUN_27034
 	xref	_FUN_273d8
 	xref	_FUN_27722
-	xref	_FUN_27c40
-	xref	_FUN_28604
+	xref	_LoadGameMenu
+	xref	_AskAreYouSure
 	xref	_FUN_28748
 	xref	_FUN_28a28
 	xref	_FUN_28cbc
 	xref	_FUN_28e32
-	xref	_FUN_28fd4
-	xref	_FUN_2906e
+	xref	_PrintArmorClass
+	xref	_PrintHitPoints
 	xref	_FUN_29122
 	xref	_FUN_292ca
 	xref	_FUN_29312
@@ -80,15 +81,15 @@
 	xref	_FUN_29a4c
 	xref	_FUN_29a92
 	xref	_FUN_29b3c
-	xref	_FUN_29b9e
-	xref	_FUN_29bce
+	xref	_ShowStatus
+	xref	_PlayerMessage
 	xref	_FUN_29ca6
-	xref	_FUN_29cde
+	xref	_PrintPlayerName
 	xref	_FUN_29d7e
 	xref	_FUN_29dd6
 	xref	_FUN_29e70
 	xref	_FUN_2a510
-	xref	_FUN_2a6c6
+	xref	_FindEffect
 	xref	_FUN_2a704
 	xref	_FUN_2a7be
 	xref	_FUN_2a854
@@ -105,7 +106,7 @@
 	xref	_FUN_2b0b0
 	xref	_FUN_2b0e6
 	xref	_FUN_2b132
-	xref	_FUN_2b278
+	xref	_BandageDying
 	xref	_FUN_2b408
 	xref	_FUN_2b4d8
 	xref	_FUN_2b6c6
@@ -133,9 +134,9 @@ _ALV_70198:
 _ALV_7019e:
 	jmp	_FUN_27722
 _ALV_701a4:
-	jmp	_FUN_27c40
+	jmp	_LoadGameMenu
 _ALV_701aa:
-	jmp	_FUN_28604
+	jmp	_AskAreYouSure
 _ALV_701b0:
 	jmp	_FUN_28748
 _ALV_701b6:
@@ -145,9 +146,9 @@ _ALV_701bc:
 _ALV_701c2:
 	jmp	_FUN_28e32
 _ALV_701c8:
-	jmp	_FUN_28fd4
+	jmp	_PrintArmorClass
 _ALV_701ce:
-	jmp	_FUN_2906e
+	jmp	_PrintHitPoints
 _ALV_701d4:
 	jmp	_FUN_29122
 _ALV_701da:
@@ -173,13 +174,13 @@ _ALV_70210:
 _ALV_70216:
 	jmp	_FUN_29b3c
 _ALV_7021c:
-	jmp	_FUN_29b9e
+	jmp	_ShowStatus
 _ALV_70222:
-	jmp	_FUN_29bce
+	jmp	_PlayerMessage
 _ALV_70228:
 	jmp	_FUN_29ca6
 _ALV_7022e:
-	jmp	_FUN_29cde
+	jmp	_PrintPlayerName
 _ALV_70234:
 	jmp	_FUN_29d7e
 _ALV_7023a:
@@ -189,7 +190,7 @@ _ALV_70240:
 _ALV_70246:
 	jmp	_FUN_2a510
 _ALV_7024c:
-	jmp	_FUN_2a6c6
+	jmp	_FindEffect
 _ALV_70252:
 	jmp	_FUN_2a704
 _ALV_70258:
@@ -223,7 +224,7 @@ _ALV_702a6:
 _ALV_702ac:
 	jmp	_FUN_2b132
 _ALV_702b2:
-	jmp	_FUN_2b278
+	jmp	_BandageDying
 _ALV_702b8:
 	jmp	_FUN_2b408
 _ALV_702be:

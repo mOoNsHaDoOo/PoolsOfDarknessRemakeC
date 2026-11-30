@@ -71,7 +71,7 @@ _LAB_42916:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	move.b	d0,d3
 	tst.b	d3
 	addq.w	#8,sp
@@ -89,11 +89,11 @@ _LAB_42916:
 	move.w	d0,-(sp)
 	move.w	#$6f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
+	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	pea	-4(a5)
 	move.w	#$6f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_429a0
@@ -114,7 +114,7 @@ _LAB_429a2:
 	move.w	#$a,-(sp)
 	pea	_LAB_429da(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 _LAB_429b8:
 	addq.b	#1,d2

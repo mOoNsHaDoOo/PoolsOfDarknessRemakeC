@@ -53,8 +53,8 @@ void FUN_3be9a(void)
           PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,DAT_757c2);
           *(Player **)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1e) = (*(Player * *)((UBYTE *)frame_ + 60));
         }
-        FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_3c0ba /* "%ld" */,(WORD)((ULONG)(&DAT_76c40)[(WORD)cVar4] >> 0x10),
-                  (WORD)(&DAT_76c40)[(WORD)cVar4]);
+        FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_3c0ba /* "%ld" */,(WORD)((ULONG)(&DAT_76c40)[(WORD)cVar4] >> 0x10),
+                 (WORD)(&DAT_76c40)[(WORD)cVar4]);
         lVar2 = FormatText((LONG)LAB_3c0be /* "%s %s" */,(WORD)((ULONG)(&DAT_73252)[(WORD)cVar4] >> 0x10),
                            (WORD)(&DAT_73252)[(WORD)cVar4],
                            (LONG)((UBYTE *)((UBYTE *)frame_ + 4)));

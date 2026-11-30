@@ -19,7 +19,7 @@
 	xref	_FUN_23226
 	xref	_FUN_23270
 	xref	_FUN_233ac
-	xref	_FUN_2376e
+	xref	_DamagePlayer
 	xref	_DAT_71e91
 
 	section	text,code
@@ -162,7 +162,7 @@ _LAB_233a6:
 
 ; _FUN_233ac [$233ac-$2376e] is implemented in C (src/)
 
-; _FUN_2376e [$2376e-$23a16] is implemented in C (src/)
+; _DamagePlayer [$2376e-$23a16] is implemented in C (src/)
 _LAB_23a16:
 	dc.b	'takes %d%s',0
 _LAB_23a21:

@@ -111,7 +111,7 @@ void FUN_57410(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_574ba   [$574ba, original module m5709c]
- * called from: FUN_3fa6c, FUN_4e5b8, FUN_58a8a
+ * called from: FUN_3fa6c, FUN_58a8a, ShowError
  */
 void FUN_574ba(void)
 

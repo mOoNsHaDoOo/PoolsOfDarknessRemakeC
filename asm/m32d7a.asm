@@ -22,7 +22,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_32d7a   [$32d7a]
-; called from: _FUN_3190a
+; called from: _DropItemToVault
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_32d7a:
@@ -87,7 +87,7 @@ _LAB_32dde:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	pea	_LAB_32ff7(pc)
 	pea	-45(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -132,7 +132,7 @@ _LAB_32e84:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	pea	_LAB_33032(pc)
 	pea	-45(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -151,7 +151,7 @@ _LAB_32eca:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	pea	_LAB_33069(pc)
 	pea	-45(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -159,26 +159,26 @@ _LAB_32eca:
 _LAB_32f06:
 	move.w	#1,-(sp)
 	pea	-45(a5)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_32fac
 	tst.w	d2
 	bls.w	_LAB_32f2a
 	pea	_LAB_3308a(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 	bra.w	_LAB_32f48
 _LAB_32f2a:
 	cmpi.b	#2,58(a2)
 	bcc.w	_LAB_32f3e
 	pea	_LAB_33090(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 	bra.w	_LAB_32f48
 _LAB_32f3e:
 	pea	_LAB_330b2(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_32f48:
 	move.l	a2,-(sp)
@@ -195,7 +195,7 @@ _LAB_32f48:
 	lea	20(sp),sp
 	beq.w	_LAB_32fa0
 	pea	_LAB_330cd(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$4c,a0
 	moveq	#0,d0
@@ -220,7 +220,7 @@ _LAB_32fac:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	addq.w	#8,sp
 	movem.l	(sp)+,d2-d3/a2
 	unlk	a5

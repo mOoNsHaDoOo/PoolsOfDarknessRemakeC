@@ -38,7 +38,7 @@ void FUN_35516(UBYTE *p1,UBYTE *p2,WORD p3)
       else {
         p1_00 = "No characters to delete.";
       }
-      FUN_29b9e((LONG)p1_00);
+      ShowStatus((LONG)p1_00);
     }
   }
   return;

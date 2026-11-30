@@ -94,7 +94,7 @@ void FUN_23270(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
 
 /*
  * FUN_233ac   [$233ac, original module m231c2]
- * called from: FUN_11f2e, FUN_21e98, FUN_31fb6, FUN_35bf0, FUN_407fa, FUN_40964, FUN_409e6, FUN_411ce ...
+ * called from: FUN_11f2e, FUN_31fb6, FUN_35bf0, FUN_407fa, FUN_40964, FUN_409e6, FUN_411ce, FUN_412e0 ...
  */
 void FUN_233ac(Player *p1,WORD p2)
 
@@ -113,7 +113,7 @@ void FUN_233ac(Player *p1,WORD p2)
   (*(UBYTE *)((UBYTE *)frame_ + 11)) = p1->ability[(WORD)(BYTE)p2].base;
   (*(UBYTE *)((UBYTE *)frame_ + 9)) = p1->exc_strength_base;
   for (pIVar5 = p1->items; pIVar5 != (Item *)0x0; pIVar5 = pIVar5->next) {
-    if (((0x80 < pIVar5->spell_slot[3]) && (pIVar5->unk_035 != 0)) &&
+    if (((0x80 < pIVar5->spell_slot[3]) && (pIVar5->readied != 0)) &&
        (bVar1 = pIVar5->spell_slot[3] & 0x7f, (BYTE)p2 == '\0')) {
       if (bVar1 == 3) {
         (*(UBYTE *)((UBYTE *)frame_ + 10)) = 0x12;
@@ -129,7 +129,7 @@ void FUN_233ac(Player *p1,WORD p2)
                     /* WARNING: Switch is manually overridden */
     switch((WORD)(BYTE)p2) {
     case 0:
-      cVar2 = FUN_2a6c6(p1,0x26,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,0x26,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         if ((((*(UBYTE *)((UBYTE *)frame_ + 11)) < 0x13) && ((*(UBYTE *)((UBYTE *)frame_ + 9)) < 100)) && ((*(UBYTE *)((UBYTE *)frame_ + 10)) = (*(UBYTE *)((UBYTE *)frame_ + 11)) + (*(UBYTE *)((UBYTE *)frame_ + 10)), 0x12 < (*(UBYTE *)((UBYTE *)frame_ + 10))))
@@ -148,12 +148,12 @@ void FUN_233ac(Player *p1,WORD p2)
         }
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
-      cVar2 = FUN_2a6c6(p1,0x71,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,0x71,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
-      cVar2 = FUN_2a6c6(p1,0xc,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,0xc,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
@@ -162,7 +162,7 @@ void FUN_233ac(Player *p1,WORD p2)
       p1->exc_strength = (*(UBYTE *)((UBYTE *)frame_ + 9));
       break;
     default:
-      cVar2 = FUN_2a6c6(p1,0x44,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,0x44,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         (*(UBYTE *)((UBYTE *)frame_ + 11)) = 3;
       }
@@ -173,7 +173,7 @@ void FUN_233ac(Player *p1,WORD p2)
     case 4:
       bVar4 = 0;
       bVar1 = p1->hp_max;
-      p1->hp_max = p1->unk_0b8;
+      p1->hp_max = p1->hp_base;
       for (cVar2 = '\0'; cVar2 < 7; cVar2++) {
         if (p1->level_former[(WORD)cVar2] != 0) {
           FUN_232a8((WORD)cVar2,(UWORD)p1->level_former[(WORD)cVar2],&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 11)));
@@ -185,8 +185,8 @@ void FUN_233ac(Player *p1,WORD p2)
         if ((UBYTE)(&DAT_71e91)[(WORD)cVar2] < bVar3) {
           bVar3 = (&DAT_71e91)[(WORD)cVar2];
         }
-        if (p1->unk_08a < bVar3) {
-          FUN_232a8((WORD)cVar2,(UWORD)(UBYTE)(bVar3 - p1->unk_08a),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 11)));
+        if (p1->dual_class_level < bVar3) {
+          FUN_232a8((WORD)cVar2,(UWORD)(UBYTE)(bVar3 - p1->dual_class_level),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 11)));
         }
       }
       (*(UBYTE *)((UBYTE *)frame_ + 3)) = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 3)) / (ULONG)(LONG)(WORD)(UWORD)bVar4);
@@ -204,14 +204,14 @@ void FUN_233ac(Player *p1,WORD p2)
       }
       p1->ability[AB_CON].current = (*(UBYTE *)((UBYTE *)frame_ + 11));
       if (p1->ability[AB_CON].current < 0x14) {
-        FUN_21e98(p1,0x3e,(UBYTE *)0x0);
+        RemoveEffect(p1,0x3e,(Player *)0x0);
       }
       else {
         AddEffect(p1,0x3e,0x3c,0xff,1);
       }
       break;
     case 5:
-      cVar2 = FUN_2a6c6(p1,0xe,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,0xe,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         (*(UBYTE *)((UBYTE *)frame_ + 11)) = (*(UBYTE * *)((UBYTE *)frame_ + 4))[4] + (*(UBYTE *)((UBYTE *)frame_ + 11));
       }
@@ -222,10 +222,10 @@ void FUN_233ac(Player *p1,WORD p2)
 }
 
 /*
- * FUN_2376e   [$2376e, original module m231c2]
+ * DamagePlayer   [$2376e, original module m231c2]
  * called from: FUN_1c188, FUN_22822, FUN_2428c, FUN_24da8, FUN_26174, FUN_262f6, FUN_263b2, FUN_26932 ...
  */
-void FUN_2376e(Player *p1,WORD p2,WORD p3,WORD p4)
+void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UWORD uVar1;
@@ -248,7 +248,7 @@ void FUN_2376e(Player *p1,WORD p2,WORD p3,WORD p4)
       strcpy((LONG)auStack_55,(LONG)LAB_23a34 /* "takes 1 point of damage " */);
     }
     else {
-      FUN_55c14((LONG)auStack_55,(LONG)LAB_23a16 /* "takes %d%s" */,DAT_76ad0," points of damage ");
+      FormatTo((LONG)auStack_55,(LONG)LAB_23a16 /* "takes %d%s" */,DAT_76ad0," points of damage ");
     }
     uVar1 = DAT_76ad2 & 0xfff7;
     if (uVar1 == 1) {
@@ -271,14 +271,14 @@ void FUN_2376e(Player *p1,WORD p2,WORD p3,WORD p4)
     FUN_29122(p1);
     FUN_2a510(p1,0,auStack_55);
     FUN_2a704(p1,DAT_76ad0);
-    if ((DAT_75b12 == 5) && (p1->turn->unk_001 = 0, p1->turn->unk_000 != 0)) {
-      FUN_29bce(p1,"lost a spell",0xc,1);
-      FUN_29a4c(p1,(UWORD)p1->turn->unk_000);
+    if ((DAT_75b12 == 5) && (p1->turn->unk_001 = 0, p1->turn->spell != 0)) {
+      PlayerMessage(p1,"lost a spell",0xc,1);
+      FUN_29a4c(p1,(UWORD)p1->turn->spell);
       FUN_2aa5e(p1);
     }
     if (p1->active == 0) {
       strcpy((LONG)auStack_55,(LONG)LAB_23a92 /* "Goes Down" */);
-      if ((p1->unk_0c6 & 8) == 0) {
+      if ((p1->creature_flags2 & 8) == 0) {
         if (p1->status == 5) {
           lVar2 = FormatText((LONG)LAB_23a9c /* "%s and is Dying" */,auStack_55);
           strcpy((LONG)auStack_55,lVar2);
@@ -287,7 +287,7 @@ void FUN_2376e(Player *p1,WORD p2,WORD p3,WORD p4)
           strcpy((LONG)auStack_55,(LONG)LAB_23aac /* "is killed" */);
         }
       }
-      FUN_29bce(p1,auStack_55,DAT_76ad4 + 1,0);
+      PlayerMessage(p1,auStack_55,DAT_76ad4 + 1,0);
       if (DAT_75b12 == 5) {
         FUN_230fc(p1);
         FUN_22176(0xd,(UBYTE *)&p1);

@@ -92,7 +92,7 @@ void FUN_52f9c(void)
 
 /*
  * FUN_52fe0   [$52fe0, original module m52f3e]
- * called from: FUN_3516c, FUN_4f5ee, FUN_4f84c, FUN_56aee, FUN_56afe
+ * called from: AskForDisk, FUN_3516c, FUN_4f84c, FUN_56aee, FUN_56afe
  */
 void FUN_52fe0(void)
 
@@ -111,31 +111,31 @@ void FUN_53000(void)
 
 {
   if (DAT_755b2 == '\0') {
-    FUN_553a0((Player *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],
-              (UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    FUN_553a0((Player *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],
-              (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    FUN_553a0((Player *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],
-              (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    FUN_553a0((Player *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],
-              (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],
+            (UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],
+            (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],
+            (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],
+            (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],8000);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((Player *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],
-                (UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],8000);
+      MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],
+              (UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],8000);
     }
   }
   else {
-    FUN_553a0((Player *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],8000);
-    FUN_553a0((Player *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],8000);
-    FUN_553a0((Player *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],8000);
-    FUN_553a0((Player *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
+            (UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
+            (UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
+            (UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],
+            (UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],8000);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((Player *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],
-                (UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],8000);
+      MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],
+              (UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],8000);
     }
   }
   return;
@@ -187,7 +187,7 @@ void FUN_53214(void)
 
 /*
  * FUN_53362   [$53362, original module m52f3e]
- * called from: FUN_2c53c, FUN_2c5e8, FUN_2f7ec, FUN_30918, FUN_4e5b8, FUN_4e6aa, FUN_4ed1c, FUN_4ed36 ...
+ * called from: AskForDisk, FUN_2c53c, FUN_2c5e8, FUN_2f7ec, FUN_4e6aa, FUN_4ed1c, FUN_4ed36, FUN_4ed8a ...
  */
 void FUN_53362(WORD p1)
 
@@ -201,7 +201,7 @@ void FUN_53362(WORD p1)
 
 /*
  * FUN_5338a   [$5338a, original module m52f3e]
- * called from: FUN_4e5b8, FUN_4f5ee
+ * called from: AskForDisk, ShowError
  */
 BYTE FUN_5338a(void)
 
@@ -219,9 +219,9 @@ LONG FUN_53392(WORD p1)
   WORD sVar2;
   LONG lVar1;
   
-  sVar2 = FUN_560a4(p1,(LONG)&DAT_73a0d,0x300);
+  sVar2 = ReadFile(p1,(LONG)&DAT_73a0d,0x300);
   if (sVar2 == 0x300) {
-    sVar2 = FUN_560a4(p1,(LONG)&DAT_73d0d,0x100);
+    sVar2 = ReadFile(p1,(LONG)&DAT_73d0d,0x100);
     if (sVar2 == 0x100) {
       DAT_73a0c = 1;
     }
@@ -284,10 +284,10 @@ void FUN_5341e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_53650   [$53650, original module m52f3e]
- * called from: FUN_1d248, FUN_2c900, FUN_2d128, FUN_2d2e0, FUN_2d546, FUN_2d58a, FUN_3abbe, FUN_4e494 ...
+ * FillRect   [$53650, original module m52f3e]
+ * called from: ClearTextArea, FUN_1d248, FUN_2c900, FUN_2d128, FUN_2d2e0, FUN_2d58a, FUN_3abbe, FUN_4e494 ...
  */
-void FUN_53650(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   LONG lVar1;
@@ -372,10 +372,9 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
               (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p2 * 0x28,
               (p1 - iVar1) + 1,-0x28);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((Player *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
-                (UBYTE *)
-                ((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)((p1 - p3) * 0x28)),
-                (p1 - iVar1) * 0x28 + 0x28);
+      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
+              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)((p1 - p3) * 0x28))
+              ,(p1 - iVar1) * 0x28 + 0x28);
     }
   }
   else {
@@ -386,19 +385,19 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
               (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p1 * 0x28,
               (p2 - iVar1) + 1,0x28);
     if (DAT_738e2 != '\0') {
-      FUN_553a0((Player *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(iVar1 * 0x28)),
-                (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
-                (p2 - iVar1) * 0x28 + 0x28);
+      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(iVar1 * 0x28)),
+              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
+              (p2 - iVar1) * 0x28 + 0x28);
     }
   }
   if (-1 < p4) {
     if (p3 < 1) {
       sVar2 = FUN_53f18();
-      FUN_53650(p1,0,p1 - p3,sVar2,p4);
+      FillRect(p1,0,p1 - p3,sVar2,p4);
     }
     else {
       sVar2 = FUN_53f18();
-      FUN_53650(p2 - p3,0,p2,sVar2,p4);
+      FillRect(p2 - p3,0,p2,sVar2,p4);
     }
   }
   return;

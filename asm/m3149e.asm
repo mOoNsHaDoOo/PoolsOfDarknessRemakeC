@@ -7,7 +7,7 @@
 	xdef	_LAB_316e4
 	xdef	_LAB_3187c
 	xref	_FUN_3149e
-	xref	_FUN_316e6
+	xref	_AskLoseScrollSpells
 
 	section	text,code
 
@@ -15,7 +15,7 @@
 _LAB_316e4:
 	dc.b	$00,$00
 
-; _FUN_316e6 [$316e6-$3187c] is implemented in C (src/)
+; _AskLoseScrollSpells [$316e6-$3187c] is implemented in C (src/)
 _LAB_3187c:
 	dc.b	'Must be unreadied',0
 _LAB_3188e:

@@ -9,7 +9,7 @@ extern void * volatile DAT_7236a;
 extern volatile UBYTE DAT_7236e;
 extern volatile UBYTE DAT_7236f;
 extern volatile UBYTE DAT_72372;
-extern volatile UBYTE DAT_77924;
+extern UBYTE DAT_77924;
 extern volatile UBYTE DAT_77925;
 extern volatile UBYTE DAT_77926;
 extern volatile UBYTE DAT_77927;
@@ -41,17 +41,17 @@ BYTE FUN_3ef4a(void)
   BYTE *pcVar5;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_4891c((Player *)&DAT_77924,5);
+  ClearMem((LONG)&DAT_77924,5);
   FUN_4df80();
   DAT_77b24 = '\0';
   do {
     DAT_77b24++;
     strcpy((LONG)&DAT_77b25,(LONG)LAB_3f16e);
     DAT_77925 = 1;
-    sVar2 = FUN_3d4e0(0x15);
+    sVar2 = Random(0x15);
     DAT_77b4e = (UBYTE)sVar2;
     do {
-      sVar2 = FUN_3d4e0(3);
+      sVar2 = Random(3);
       DAT_77b4f = (UBYTE)sVar2;
     } while ((&DAT_7236f)[(ULONG)DAT_77b4f + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14] == -1);
     FUN_3eece((LONG)&DAT_77b25,*(UBYTE **)
@@ -70,7 +70,7 @@ BYTE FUN_3ef4a(void)
     lVar1 = FormatText((LONG)LAB_3f1a1 /* "%s%s" */,(LONG)lVar1,uVar3,uVar4);
     PrintAt(0x13,4,7,0,lVar1);
     PrintAt(3,6,0xb,0,(LONG)LAB_3f1aa /* " type anything.    " */);
-    FUN_2d546(4,8,0x26,8);
+    ClearTextArea(4,8,0x26,8);
     FUN_3eece((LONG)auStack_2d,(&DAT_7236a)[(LONG)(WORD)(UWORD)DAT_77b4e * 5]);
     PrintAt(4,8,7,0,(LONG)auStack_2d);
     lVar1 = FUN_2d128((LONG)LAB_3f1be /* "Enter " */,9,0,0x14);

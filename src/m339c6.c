@@ -10,59 +10,8 @@ extern Player * volatile DAT_77938;
 extern Player * volatile PartyList;
 
 /*
- * FUN_339c6   [$339c6, original module m339c6]
- * called from: FUN_3237a, FUN_3f3a0
- */
-BYTE FUN_339c6(Player *p1,WORD p2,Player *p3)
-
-{
-  UBYTE bVar1;
-  WORD sVar2;
-  BYTE cVar3;
-  WORD iVar4;
-  Item *pIVar5;
-  
-  RecalcStats(p1);
-  cVar3 = '\0';
-  bVar1 = false;
-  pIVar5 = p1->items;
-  if ((*(BYTE *)((LONG)p3->readied + 0x2e) != '\0') && ((BYTE)p2 != '\0')) {
-    for (; (!bVar1 && (pIVar5 != (Item *)0x0)); pIVar5 = pIVar5->next) {
-      if (((((pIVar5->unk_030 == *(UBYTE *)(p3->readied + 9)) &&
-            (pIVar5->unk_031 == *(UBYTE *)((LONG)p3->readied + 0x25))) &&
-           (pIVar5->unk_032 == *(UBYTE *)((LONG)p3->readied + 0x26))) &&
-          ((((pIVar5->type == *(UBYTE *)((LONG)p3->readied + 0x22) &&
-             (pIVar5->unk_033 == *(UBYTE *)((LONG)p3->readied + 0x27))) &&
-            ((pIVar5->unk_034 == *(UBYTE *)(p3->readied + 10) &&
-             ((pIVar5->unk_037 == *(UBYTE *)((LONG)p3->readied + 0x2b) &&
-              (pIVar5->w_038 == *(UWORD *)(p3->readied + 0xb))))))) &&
-           (pIVar5->spell_slot[1] == *(UBYTE *)((LONG)p3->readied + 0x33))))) &&
-         (((pIVar5->spell_slot[1] < 2 && (pIVar5->spell_slot[2] == *(UBYTE *)&p3->turn)) &&
-          (pIVar5->spell_slot[3] == *(UBYTE *)((LONG)&p3->turn + 1))))) {
-        bVar1 = true;
-      }
-      else {
-        bVar1 = false;
-      }
-    }
-  }
-  if ((0xf < p1->unk_0c7) && (!bVar1)) {
-    cVar3 = 1;
-  }
-  iVar4 = *(WORD *)(p3->readied + 0xb);
-  if (*(BYTE *)((LONG)p3->readied + 0x2e) != '\0') {
-    iVar4 = iVar4 * (UWORD)*(UBYTE *)((LONG)p3->readied + 0x2e);
-  }
-  sVar2 = FUN_29988(p1);
-  if (sVar2 + 0x5dcU < iVar4 + p1->encumbrance) {
-    cVar3 = 1;
-  }
-  return cVar3;
-}
-
-/*
  * FUN_33ad4   [$33ad4, original module m339c6]
- * called from: FUN_1120c, FUN_113f4, FUN_1153c, FUN_11722, FUN_12566, FUN_2121e, FUN_27724, FUN_27c40 ...
+ * called from: FUN_1120c, FUN_113f4, FUN_1153c, FUN_11722, FUN_12566, FUN_2121e, FUN_27724, FUN_33fc6 ...
  */
 void FUN_33ad4(WORD p1)
 

@@ -109,7 +109,7 @@ _LAB_2c5fe:
 	addq.w	#6,sp
 	addq.l	#8,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	moveq	#1,d2
 	lea	10(sp),sp
 _LAB_2c632:
@@ -223,7 +223,7 @@ _LAB_2c6e8:
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _FUN_105ac, _FUN_115b0, _FUN_12566, _FUN_12bca, _FUN_12dec, _FUN_132b2, _FUN_16506 ...
+; called from: $7036e, _AskStopResting, _CastSpell, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_105ac, _FUN_115b0 ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:
@@ -237,7 +237,7 @@ _PrintAt:
 	move.l	16(a5),-(sp)
 	pea	_LAB_2cd3c(pc)
 	pea	-55(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
 	tst.b	d3
 	lea	16(sp),sp
@@ -309,7 +309,7 @@ _LAB_2cb56:
 	move.w	-4(a5),d0
 	subq.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
@@ -319,7 +319,7 @@ _LAB_2cb56:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-8(a5),-(sp)
 	move.w	-12(a5),-(sp)
@@ -329,7 +329,7 @@ _LAB_2cb56:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0
@@ -339,7 +339,7 @@ _LAB_2cb56:
 	move.w	-4(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0
@@ -351,7 +351,7 @@ _LAB_2cb56:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	-12(a5),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	lea	50(sp),sp
 	bra.w	_LAB_2cd06
 _LAB_2cc82:
@@ -391,7 +391,7 @@ _LAB_2cc82:
 	move.w	-12(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	lea	26(sp),sp
 	bra.w	_LAB_2cd06
 _LAB_2ccf8:
@@ -428,7 +428,7 @@ _LAB_2cd3f:
 
 ;----------------------------------------------------------------------
 ; _FUN_2cd42   [$2cd42]
-; called from: _FUN_2cde2
+; called from: _PrintTextBox
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2cd42:

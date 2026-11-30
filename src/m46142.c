@@ -137,13 +137,13 @@ void FUN_46a3e(WORD p1,LONG p2)
         bVar8 = 1;
       }
       else {
-        cVar4 = FUN_22e88(p1_00,(WORD)(BYTE)SpellTable[DAT_758e2].unk_009,(WORD)(BYTE)p1);
+        cVar4 = SavingThrow(p1_00,(WORD)(BYTE)SpellTable[DAT_758e2].unk_009,(WORD)(BYTE)p1);
         bVar8 = SpellTable[DAT_758e2].unk_008;
       }
       if ((p1_00->race == 6) && ((DAT_758e2 == 0x17 || (DAT_758e2 == 0x31)))) {
         cVar4 = 1;
       }
-      if (((p1_00->unk_0c5 & 0x40) == 0) && (DAT_758e2 == 0x6c)) {
+      if (((p1_00->creature_flags & 0x40) == 0) && (DAT_758e2 == 0x6c)) {
         cVar4 = 1;
       }
       if (DAT_758e2 == 0x51) {
@@ -160,7 +160,7 @@ void FUN_46a3e(WORD p1,LONG p2)
       p4 = (UWORD)bVar6;
       p8 = (UBYTE *)p2;
       sVar9 = FUN_45db4((UWORD)DAT_758e2);
-      FUN_23ab6(p1_00,(UWORD)SpellTable[DAT_758e2].unk_00a,sVar9,p4,iVar3,iVar2,iVar1,p8);
+      ApplySpellEffect(p1_00,(UWORD)SpellTable[DAT_758e2].unk_00a,sVar9,p4,iVar3,iVar2,iVar1,p8);
     }
   }
   return;

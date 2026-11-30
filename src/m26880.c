@@ -33,7 +33,7 @@ void FUN_26880(UBYTE *p1)
  * FUN_268a6   [$268a6, original module m26880]
  * called from: FUN_26a40
  */
-void FUN_268a6(UBYTE *p1,UBYTE *p2)
+void FUN_268a6(Player *p1,UBYTE *p2)
 
 {
   UWORD uVar1;
@@ -45,12 +45,12 @@ void FUN_268a6(UBYTE *p1,UBYTE *p2)
       DAT_76ad0 = 0;
       p2[4] = (BYTE)(uVar1 / 0xc);
       if (p2[4] == '\0') {
-        FUN_21e98((Player *)p1,0x77,(UBYTE *)0x0);
+        RemoveEffect(p1,0x77,(Player *)0x0);
       }
     }
     else {
       DAT_76ad0 = DAT_76ad0 + (UWORD)(UBYTE)p2[4] * -0xc;
-      FUN_21e98((Player *)p1,0x77,(UBYTE *)0x0);
+      RemoveEffect(p1,0x77,(Player *)0x0);
     }
   }
   return;
@@ -72,11 +72,11 @@ void FUN_26932(UBYTE *p1)
   if ((DAT_75b12 == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DAT_76ad2 = 9;
-    cVar1 = FUN_22e88(p1_00,4,0);
+    cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;
     p3 = 2;
     p2 = FUN_22f82(2,6);
-    FUN_2376e(p1_00,p2,p3,p4);
+    DamagePlayer(p1_00,p2,p3,p4);
   }
   return;
 }
@@ -146,15 +146,15 @@ void FUN_269f0(void)
  * FUN_269f2   [$269f2, original module m26880]
  * called from: FUN_26a40
  */
-void FUN_269f2(UBYTE *p1,UBYTE *p2,WORD p3)
+void FUN_269f2(Player *p1,UBYTE *p2,WORD p3)
 
 {
   DAT_77703 = 0;
   if ((BYTE)p3 == '\0') {
-    AddEffect((Player *)p1,(UWORD)(UBYTE)p2[0x40],0,0xff,1);
+    AddEffect(p1,(UWORD)(UBYTE)p2[0x40],0,0xff,1);
   }
   else {
-    FUN_21e98((Player *)p1,(UWORD)(UBYTE)p2[0x40],(UBYTE *)0x0);
+    RemoveEffect(p1,(UWORD)(UBYTE)p2[0x40],(Player *)0x0);
   }
   return;
 }
@@ -232,7 +232,7 @@ LONG FUN_26e6e(WORD p1)
     else {
       lVar1 = FUN_51e4e(p1,sVar2);
       if (-1 < lVar1) {
-        sVar2 = FUN_560a4(p1,DAT_749c6,(WORD)lVar1);
+        sVar2 = ReadFile(p1,DAT_749c6,(WORD)lVar1);
         if (sVar2 == lVar1) {
           DAT_749ca = (WORD)lVar1;
           return 1;

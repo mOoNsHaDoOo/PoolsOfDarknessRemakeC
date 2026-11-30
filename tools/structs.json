@@ -112,25 +112,74 @@
      "item type; $27/$28 scrolls, 'I' container of spell items"
     ],
     [
+     48,
+     "UBYTE",
+     3,
+     "name_word",
+     "words of the name (indexes into the item name words), as in DKK"
+    ],
+    [
+     51,
+     "BYTE",
+     1,
+     "bonus",
+     "magic bonus (+n) of the item"
+    ],
+    [
+     52,
+     "BYTE",
+     1,
+     "save_bonus",
+     "saving throw bonus, added to Player.save_bonus when readied"
+    ],
+    [
+     53,
+     "UBYTE",
+     1,
+     "readied",
+     "non zero: item readied (passive effects active)"
+    ],
+    [
+     54,
+     "UBYTE",
+     1,
+     "ident_flags",
+     "bits 0..2: unidentified name words"
+    ],
+    [
+     55,
+     "UBYTE",
+     1,
+     "cursed",
+     "cursed item"
+    ],
+    [
      56,
      "UWORD",
      1,
-     "w_038",
-     "word (3 uses)"
+     "weight",
+     "unit weight (1 for a gem)"
+    ],
+    [
+     58,
+     "UBYTE",
+     1,
+     "quantity",
+     "identical pieces grouped"
     ],
     [
      60,
      "UWORD",
      1,
-     "w_03c",
-     "word (3 uses)"
+     "value",
+     "value (a gem kept as an item: twice its value in gold)"
     ],
     [
      62,
      "UBYTE",
      4,
      "spell_slot",
-     "[1..3]: spell id | $80 = to be scribed"
+     "[1..3]: spells of a scroll (spell id | $80 = to be scribed); on a magic item [1] charges, [2] spell, [3] effect type (bit 7 passive)"
     ],
     [
      66,
@@ -147,6 +196,13 @@
    "doc": "Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30); same role as the DKK CombatTurn.",
    "fields": [
     [
+     0,
+     "UBYTE",
+     1,
+     "spell",
+     "spell being prepared (set by BeginCasting)"
+    ],
+    [
      4,
      "WORD",
      1,
@@ -154,11 +210,32 @@
      "initiative of the round; <= 0: turn over"
     ],
     [
+     11,
+     "UBYTE",
+     1,
+     "facing",
+     "facing of the combatant (direction 0..7)"
+    ],
+    [
      12,
      "Player *",
      1,
      "target",
      "target of the turn"
+    ],
+    [
+     16,
+     "UBYTE",
+     1,
+     "rounds_below_zero",
+     "rounds spent dying (reset by BandageDying)"
+    ],
+    [
+     21,
+     "UBYTE",
+     1,
+     "not_party",
+     "non zero: combatant beyond the party members (DKK)"
     ]
    ]
   },
@@ -343,6 +420,20 @@
      "maximum hit points (healing stops here)"
     ],
     [
+     130,
+     "UBYTE",
+     1,
+     "combat_size",
+     "shape/size on the combat map (bits 0-2, > 1 large)"
+    ],
+    [
+     131,
+     "UBYTE",
+     5,
+     "saving_throw",
+     "saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88)"
+    ],
+    [
      136,
      "UBYTE",
      1,
@@ -350,11 +441,32 @@
      "base movement, copied into movement"
     ],
     [
+     137,
+     "UBYTE",
+     1,
+     "highest_level",
+     "highest level (hit dice)"
+    ],
+    [
+     138,
+     "UBYTE",
+     1,
+     "dual_class_level",
+     "level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive)"
+    ],
+    [
      147,
      "UBYTE",
      1,
      "control",
      "control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK"
+    ],
+    [
+     150,
+     "UBYTE",
+     7,
+     "level_max",
+     "highest level reached per class (before a level drain; raised with level)"
     ],
     [
      157,
@@ -369,6 +481,13 @@
      7,
      "level_former",
      "levels of the former class of a dual-class human"
+    ],
+    [
+     171,
+     "UBYTE",
+     2,
+     "attacks_base",
+     "base attacks per 2 rounds, attacks 1 and 2 (copied into attacks)"
     ],
     [
      173,
@@ -399,11 +518,116 @@
      "encoded base armour class, copied into armor_class"
     ],
     [
+     181,
+     "UBYTE",
+     1,
+     "id",
+     "identifier (set when the record is created), as CoK +$11C"
+    ],
+    [
+     182,
+     "UBYTE",
+     1,
+     "hp_max_prev",
+     "maximum hit points before a level drain"
+    ],
+    [
+     183,
+     "UBYTE",
+     1,
+     "weapon_mask",
+     "usable weapons: sum of the class masks (DATA $71E7A)"
+    ],
+    [
+     184,
+     "UBYTE",
+     1,
+     "hp_base",
+     "maximum hit points without the constitution bonus"
+    ],
+    [
+     187,
+     "UBYTE",
+     1,
+     "icon_head",
+     "icon head part (0..$0D)"
+    ],
+    [
+     188,
+     "UBYTE",
+     1,
+     "icon_body",
+     "icon body figure (> 31: special icons)"
+    ],
+    [
+     189,
+     "UBYTE",
+     1,
+     "icon_slot",
+     "slot of the combat icons (0..7)"
+    ],
+    [
+     190,
+     "UBYTE",
+     1,
+     "icon_size",
+     "icon size (1 small, 2 large)"
+    ],
+    [
+     191,
+     "UBYTE",
+     6,
+     "icon_colour",
+     "icon colours"
+    ],
+    [
+     197,
+     "UBYTE",
+     1,
+     "creature_flags",
+     "creature type flags (bits used by effects and spells)"
+    ],
+    [
+     198,
+     "UBYTE",
+     1,
+     "creature_flags2",
+     "more creature flags (bit 3, bit 1)"
+    ],
+    [
+     199,
+     "UBYTE",
+     1,
+     "item_count",
+     "number of items owned (max 16)"
+    ],
+    [
+     200,
+     "UBYTE",
+     1,
+     "hands_used",
+     "hands used by the readied items (item type table +1)"
+    ],
+    [
+     201,
+     "BYTE",
+     1,
+     "save_bonus",
+     "saving throw bonus: sum of Item.save_bonus of the readied items"
+    ],
+    [
      204,
      "UBYTE",
      141,
-     "spellbook",
-     "spell id | $80 = selected to memorize"
+     "memorized",
+     "memorized spells: spell id | $80 = selected, still to be memorized"
+    ],
+    [
+     345,
+     "UBYTE",
+     16,
+     "known_spells",
+     "spells known: bit (n-1) % 8 of byte (n-1) / 8 for spell n (DATA $721A8 bit table)"
     ],
     [
      361,
@@ -439,6 +663,13 @@
      1,
      "armor_class",
      "encoded current armour class (sheet: Armor Class)"
+    ],
+    [
+     393,
+     "UBYTE",
+     2,
+     "attacks",
+     "attacks per 2 rounds this round, attacks 1 and 2"
     ],
     [
      395,

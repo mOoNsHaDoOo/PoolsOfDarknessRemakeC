@@ -17,10 +17,10 @@
 	xdef	_LAB_3da17
 	xdef	_LAB_3da1b
 	xdef	_LAB_3da1f
-	xref	_FUN_3d10a
+	xref	_StrLength
 	xref	_FUN_3d4be
 	xref	_FUN_3d4ca
-	xref	_FUN_3d4e0
+	xref	_Random
 	xref	_FUN_3d4ec
 	xref	_FUN_3d4f8
 	xref	_FUN_3d508
@@ -46,7 +46,7 @@
 
 ; _FUN_3d4ca [$3d4ca-$3d4e0] is implemented in C (src/)
 
-; _FUN_3d4e0 [$3d4e0-$3d4ec] is implemented in C (src/)
+; _Random [$3d4e0-$3d4ec] is implemented in C (src/)
 
 ; _FUN_3d4ec [$3d4ec-$3d4f8] is implemented in C (src/)
 
@@ -95,7 +95,7 @@ _LAB_3d568:
 
 ;----------------------------------------------------------------------
 ; _FormatText   [$3d578]
-; called from: $705d2, _FUN_10ef6, _FUN_115b0, _FUN_13546, _FUN_14722, _FUN_16b92, _FUN_17fdc, _FUN_1a252 ...
+; called from: $705d2, _AskAreYouSure, _CastSpellMessage, _ChooseSpell, _DamagePlayer, _DropItemToVault, _FUN_10ef6, _FUN_115b0 ...
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FormatText:
@@ -123,23 +123,23 @@ _FUN_3d5a4:
 	movea.l	28(sp),a2
 	movea.l	32(sp),a3
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	(sp)+,d1
 	cmp.w	d0,d1
 	bge.w	_LAB_3d5d4
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	move.w	d0,d5
 	addq.w	#4,sp
 	bra.w	_LAB_3d5de
 _LAB_3d5d4:
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	move.w	d0,d5
 	addq.w	#4,sp
 _LAB_3d5de:
@@ -147,7 +147,7 @@ _LAB_3d5de:
 	bne.w	_LAB_3d5f8
 	moveq	#1,d4
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	tst.w	d0
 	addq.w	#4,sp
 	bne.w	_LAB_3d5f4
@@ -185,11 +185,11 @@ _LAB_3d624:
 	tst.b	d4
 	bne.w	_LAB_3d646
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	(sp)+,d1
 	cmp.w	d0,d1
@@ -214,23 +214,23 @@ _FUN_3d650:
 	movea.l	28(sp),a3
 	movea.l	32(sp),a2
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	(sp)+,d1
 	cmp.w	d0,d1
 	bge.w	_LAB_3d680
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	move.w	d0,d5
 	addq.w	#4,sp
 	bra.w	_LAB_3d68a
 _LAB_3d680:
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	move.w	d0,d5
 	addq.w	#4,sp
 _LAB_3d68a:
@@ -238,7 +238,7 @@ _LAB_3d68a:
 	bne.w	_LAB_3d6a4
 	moveq	#1,d4
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	tst.w	d0
 	addq.w	#4,sp
 	bne.w	_LAB_3d6a0
@@ -276,11 +276,11 @@ _LAB_3d6d0:
 	tst.b	d4
 	bne.w	_LAB_3d6f2
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	(sp)+,d1
 	cmp.w	d0,d1
@@ -305,17 +305,17 @@ _FUN_3d6fc:
 	movea.l	28(sp),a3
 	movea.l	32(sp),a2
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	(sp)+,d1
 	cmp.w	d0,d1
 	blt.w	_LAB_3d72e
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	move.w	d0,d5
 	moveq	#0,d2
 	addq.w	#4,sp
@@ -364,17 +364,17 @@ _FUN_3d766:
 	movea.l	28(sp),a2
 	movea.l	32(sp),a3
 	move.l	a3,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	addq.w	#4,sp
 	move.w	(sp)+,d1
 	cmp.w	d0,d1
 	blt.w	_LAB_3d798
 	move.l	a2,-(sp)
-	jsr	_FUN_3d10a
+	jsr	_StrLength
 	move.w	d0,d5
 	moveq	#0,d2
 	addq.w	#4,sp
@@ -415,7 +415,7 @@ _LAB_3d7c6:
 
 ;----------------------------------------------------------------------
 ; _FUN_3d7d0   [$3d7d0]
-; called from: $705f0, _FUN_13b8e, _FUN_1930c, _FUN_29e70, _FUN_2a510, _FUN_2cde2, _FUN_2d4f0, _FUN_2d508 ...
+; called from: $705f0, _FUN_13b8e, _FUN_1930c, _FUN_29e70, _FUN_2a510, _FUN_2d4f0, _FUN_2d508, _FUN_2f1c0 ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d7d0:
@@ -446,7 +446,7 @@ _LAB_3d7e2:
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	move.l	d0,d2
 	move.w	#$3e8,-(sp)
-	jsr	_ALV_7087c(a4)                     ; far call -> _FUN_4e442
+	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow
 	cmp.w	d3,d0
 	addq.w	#2,sp
 	bge.w	_LAB_3d824

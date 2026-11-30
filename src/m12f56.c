@@ -42,12 +42,12 @@ BYTE FUN_12f56(Player *p1,LONG p2)
               if (0x80 < *(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4)) {
                 if (*(BYTE *)p2 == '\0') {
                   bVar1 = *(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4) & 0x7f;
-                  p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d] =
+                  p1->known_spells[(WORD)(bVar1 - 1) / 8] =
                        (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] |
-                       p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d];
+                       p1->known_spells[(WORD)(bVar1 - 1) / 8];
                   FUN_4461e(p1,p1_00,(UWORD)bVar1);
                   FUN_12bca(0);
-                  FUN_44742(p1,(LONG)LAB_1318a /* "has scribed" */,(UWORD)bVar1);
+                  CastSpellMessage(p1,(LONG)LAB_1318a /* "has scribed" */,(UWORD)bVar1);
                   *(UBYTE *)p2 = 1;
                 }
                 else {
@@ -66,12 +66,11 @@ BYTE FUN_12f56(Player *p1,LONG p2)
             if (0x80 < *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32)) {
               if (*(BYTE *)p2 == '\0') {
                 bVar1 = *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32) & 0x7f;
-                p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d] =
-                     (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] |
-                     p1->spellbook[(LONG)((WORD)(bVar1 - 1) / 8) + 0x8d];
+                p1->known_spells[(WORD)(bVar1 - 1) / 8] =
+                     (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] | p1->known_spells[(WORD)(bVar1 - 1) / 8];
                 FUN_4461e(p1,p1_00,(UWORD)bVar1);
                 FUN_12bca(0);
-                FUN_44742(p1,(LONG)LAB_13196 /* "has scribed" */,(UWORD)bVar1);
+                CastSpellMessage(p1,(LONG)LAB_13196 /* "has scribed" */,(UWORD)bVar1);
                 *(UBYTE *)p2 = 1;
               }
               else {

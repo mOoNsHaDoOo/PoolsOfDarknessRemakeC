@@ -46,7 +46,7 @@ void FUN_18334(Player *p1)
         FUN_49334((WORD)cVar2,p2,(WORD)((ULONG)uVar4 >> 0x10),(WORD)uVar4);
         p1_00->turn->unk_009 = 0;
         FUN_1929c(p1_00,p1);
-        FUN_1930c(p1_00,p1,0,0,(LONG)&uStack_5);
+        FUN_1930c(p1_00,p1,0,(Player *)0x0,(LONG)&uStack_5);
       }
     }
   }
@@ -78,10 +78,10 @@ void FUN_185cc(Player *p1,WORD p2)
   UBYTE abStackY_8011 [32771];   /* Ghidra: 32707 */
 
   
-  bVar3 = FUN_49610(p1);
+  bVar3 = CombatantIndex(p1);
   bVar4 = FUN_2a8a8(p1,1,0);
   if (bVar4 != 0) {
-    FUN_4891c((Player *)(((UBYTE *)((UBYTE *)frame_ + 7)) + 1),0xc);
+    ClearMem((LONG)(((UBYTE *)((UBYTE *)frame_ + 7)) + 1),0xc);
     uVar7 = 1;
     uVar8 = 1;
     while( true ) {
@@ -92,9 +92,9 @@ void FUN_185cc(Player *p1,WORD p2)
           (*(BYTE *)(*(LONG *)((&DAT_75e2a)
                                [*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar8 + 3)] + 0x40) +
                     0x12) == '\0')) &&
-         (cVar6 = FUN_2a6c6((Player *)
-                            (&DAT_75e2a)[*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar8 + 3)],
-                            0x1b,((UBYTE *)((UBYTE *)frame_ + 4))), cVar6 == '\0')) {
+         (cVar6 = FindEffect((Player *)
+                             (&DAT_75e2a)[*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar8 + 3)],
+                             0x1b,((UBYTE *)((UBYTE *)frame_ + 4))), cVar6 == '\0')) {
         ((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7] = *(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar8 + 3);
         uVar7 = (UWORD)(UBYTE)((BYTE)uVar7 + 1);
       }
@@ -135,7 +135,7 @@ void FUN_185cc(Player *p1,WORD p2)
         if ((cVar6 != '\0') &&
            ((cVar6 = FUN_2b0b0(p1_00), cVar6 == '\0' || (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0'))))
         {
-          for ((*(UBYTE *)((UBYTE *)frame_ + 0)) = p1_00->turn->unk_00b + 6; (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 0)) <= p1_00->turn->unk_00b + 10;
+          for ((*(UBYTE *)((UBYTE *)frame_ + 0)) = p1_00->turn->facing + 6; (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 0)) <= p1_00->turn->facing + 10;
               (*(UBYTE *)((UBYTE *)frame_ + 0)) = (*(UBYTE *)((UBYTE *)frame_ + 0)) + 1) {
             if (!bVar2) {
               if ((p1_00->turn->initiative < 1) && (p1_00->turn->unk_011 != 0)) {
@@ -151,20 +151,20 @@ void FUN_185cc(Player *p1,WORD p2)
                 if (cVar6 == '\0') goto L_18932;
               }
               uVar8 = 1;
-              if (p1_00->unk_0ab == 0) {
+              if (p1_00->attacks_base[0] == 0) {
                 uVar8 = 2;
               }
               for (uVar9 = 1; (UBYTE)uVar9 < 3; uVar9 = (UWORD)(UBYTE)((UBYTE)uVar9 + 1)) {
-                if (p1_00->damage_dice[(LONG)(WORD)uVar9 + -3] != 0) {
+                if (p1_00->attacks[(LONG)(WORD)uVar9 + -1] != 0) {
                   uVar8 = uVar9;
                 }
               }
-              if (p1_00->damage_dice[(LONG)(WORD)uVar8 + -3] == 0) {
-                p1_00->damage_dice[(LONG)(WORD)uVar8 + -3] = 1;
+              if (p1_00->attacks[(LONG)(WORD)uVar8 + -1] == 0) {
+                p1_00->attacks[(LONG)(WORD)uVar8 + -1] = 1;
               }
               p1_00->turn->unk_006 = (UBYTE)uVar8;
               pPVar1 = p1_00->turn->target;
-              FUN_1930c(p1_00,p1,1,0,(LONG)&DAT_76ad5);
+              FUN_1930c(p1_00,p1,1,(Player *)0x0,(LONG)&DAT_76ad5);
               bVar2 = true;
               p1_00->turn->target = pPVar1;
               if (p1->active != 0) {
@@ -207,7 +207,7 @@ BYTE FUN_1895c(Player *p1)
       bVar1 = true;
     }
     else if (bVar5 == bVar4) {
-      sVar2 = FUN_22f4e(1,2);
+      sVar2 = RollDice(1,2);
       if (sVar2 == 1) {
         bVar1 = true;
       }
@@ -217,7 +217,7 @@ BYTE FUN_1895c(Player *p1)
     FUN_23026(p1,3,(LONG)LAB_189f0 /* "Got Away" */);
   }
   else {
-    FUN_29b9e((LONG)LAB_189f9 /* "Escape is blocked" */);
+    ShowStatus((LONG)LAB_189f9 /* "Escape is blocked" */);
   }
   cVar3 = FUN_2aa5e(p1);
   return cVar3;

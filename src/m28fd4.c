@@ -18,10 +18,10 @@ extern __far BYTE LAB_292b5[];
 extern __far BYTE LAB_292c0[];
 
 /*
- * FUN_28fd4   [$28fd4, original module m28fd4]
+ * PrintArmorClass   [$28fd4, original module m28fd4]
  * called from: FUN_28cbc, FUN_28e32, FUN_29122, ShowCombatStats
  */
-void FUN_28fd4(Player *p1,WORD p2,WORD p3)
+void PrintArmorClass(Player *p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -31,7 +31,7 @@ void FUN_28fd4(Player *p1,WORD p2,WORD p3)
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   bVar1 = p1->armor_class;
-  p1_00 = FUN_5601a(p1->armor_class - 0x3c);
+  p1_00 = Abs(p1->armor_class - 0x3c);
   lVar2 = ByteToText(p1_00);
   strcpy((LONG)auStack_55,lVar2);
   FUN_5a8d6((LONG)auStack_55,(LONG)LAB_29068 /* " " */);
@@ -45,10 +45,10 @@ void FUN_28fd4(Player *p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_2906e   [$2906e, original module m28fd4]
+ * PrintHitPoints   [$2906e, original module m28fd4]
  * called from: FUN_28cbc, FUN_28e32, FUN_29122, FUN_3b3b8, ShowCombatStats
  */
-void FUN_2906e(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void PrintHitPoints(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   LONG lVar1;
@@ -71,7 +71,7 @@ void FUN_2906e(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
   uVar3 = CONCAT22(p2,p3) & 0xff00ff;
   PrintAt((WORD)(uVar3 >> 0x10),(WORD)uVar3,p3_00,0,(LONG)auStack_2d);
   if ((BYTE)p5 != '\0') {
-    uVar2 = FUN_3d10a((LONG)auStack_2d);
+    uVar2 = StrLength((LONG)auStack_2d);
     lVar1 = FormatText((LONG)LAB_2911e /* "/%d" */,(UWORD)p1->hp_max);
     PrintAt((uVar2 & 0xff) + (p2 & 0xffU),p3 & 0xff,10,0,lVar1);
   }
@@ -80,7 +80,7 @@ void FUN_2906e(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_29122   [$29122, original module m28fd4]
- * called from: FUN_13a64, FUN_13b8e, FUN_17710, FUN_185cc, FUN_18be8, FUN_1930c, FUN_19d44, FUN_1a252 ...
+ * called from: BeginCasting, DamagePlayer, FUN_13a64, FUN_13b8e, FUN_17710, FUN_185cc, FUN_1930c, FUN_1a252 ...
  */
 void FUN_29122(Player *p1)
 
@@ -90,16 +90,16 @@ void FUN_29122(Player *p1)
   
   if (DAT_75e26 != '\0') {
     DAT_75e26 = '\0';
-    FUN_2d546(0x17,1,0x26,0x15);
-    FUN_29bce(p1,&LAB_292a6 /* " " */,1,0);
+    ClearTextArea(0x17,1,0x26,0x15);
+    PlayerMessage(p1,&LAB_292a6 /* " " */,1,0);
     PrintAt(0x17,3,10,0,(LONG)LAB_292a8 /* "Hitpoints" */);
-    FUN_2906e(p1,0x21,3,0,0);
+    PrintHitPoints(p1,0x21,3,0,0);
     PrintAt(0x17,5,10,0,(LONG)LAB_292b2 /* "AC" */);
-    FUN_28fd4(p1,0x1a,5);
+    PrintArmorClass(p1,0x1a,5);
     DAT_76ad4 = 5;
     if (p1->readied[0] != (Item *)0x0) {
       FUN_28a28((WORD)((ULONG)p1 >> 0x10),(WORD)p1,(Player *)p1->readied[0],0,0,0,0);
-      FUN_2cde2(0x17,7,0x26,9,10,0,1,p1->readied[0]->name);
+      PrintTextBox(0x17,7,0x26,9,10,0,1,p1->readied[0]->name);
     }
     bVar1 = DAT_76ad4 + 1;
     if (p1->active == 0) {
@@ -108,7 +108,7 @@ void FUN_29122(Player *p1)
     else {
       cVar2 = FUN_292ca(p1);
       if (cVar2 == '\0') {
-        if (p1->turn->unk_000 != 0) {
+        if (p1->turn->spell != 0) {
           PrintAt(0x17,bVar1 + 1,0xf,0,(LONG)LAB_292c0 /* "(Casting)" */);
         }
       }

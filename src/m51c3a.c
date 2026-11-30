@@ -18,19 +18,19 @@ LONG FUN_51c3a(Player *p1,WORD p2)
     LONG frame_[11];   /* original stack frame: local_1c=-$1c, local_14=-$14, local_c=-$c, local_8=-$8 */
 
   
-  FUN_553a0(p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
+  MoveMem((UBYTE *)p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] == 0x474c4942) {
     if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 8)) <= p2)) {
-      FUN_4e5b8((LONG)LAB_51ce0 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
+      ShowError((LONG)LAB_51ce0 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
       (*(LONG *)((UBYTE *)frame_ + 20)) = 0;
     }
     else {
-      FUN_553a0((Player *)(p1->readied + (LONG)p2 + 1),(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),8);
+      MoveMem((UBYTE *)(p1->readied + (LONG)p2 + 1),(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),8);
       (*(LONG *)((UBYTE *)frame_ + 20)) = (*(LONG *)((UBYTE *)frame_ + 20)) - (*(LONG *)((UBYTE *)frame_ + 16));
     }
   }
   else {
-    FUN_4e5b8((LONG)LAB_51cc2 /* "LBISize: Invalid Library File" */);
+    ShowError((LONG)LAB_51cc2 /* "LBISize: Invalid Library File" */);
     (*(LONG *)((UBYTE *)frame_ + 20)) = 0;
   }
   return (*(LONG *)((UBYTE *)frame_ + 20));

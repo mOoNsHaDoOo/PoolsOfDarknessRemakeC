@@ -34,7 +34,7 @@ void FUN_3b3b8(WORD p1,WORD p2)
       }
       break;
     case 0xe:
-      FUN_2906e(CurrentPlayer,0x1f,3,(WORD)(BYTE)p1,0);
+      PrintHitPoints(CurrentPlayer,0x1f,3,(WORD)(BYTE)p1,0);
     }
   }
   return;
@@ -53,9 +53,9 @@ void FUN_3b484(void)
   for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
     if (SpellTable[uVar2].spell_class == 2) {
       iVar1 = (WORD)uVar2;
-      CurrentPlayer->spellbook[(LONG)(WORD)((ULONG)(LONG)iVar1 / 8) + 0x8d] =
+      CurrentPlayer->known_spells[(WORD)((ULONG)(LONG)iVar1 / 8)] =
            ~(&DAT_721a8)[(WORD)((ULONG)(LONG)iVar1 % 8)] &
-           CurrentPlayer->spellbook[(LONG)(WORD)((ULONG)(LONG)iVar1 / 8) + 0x8d];
+           CurrentPlayer->known_spells[(WORD)((ULONG)(LONG)iVar1 / 8)];
     }
   }
   return;
@@ -139,7 +139,7 @@ void FUN_3b598(WORD p1)
     FUN_3b57e(CurrentPlayer,p1);
   }
   else {
-    FUN_29b9e((LONG)LAB_3b616 /* "Overloaded. Money will be put in Pool." */);
+    ShowStatus((LONG)LAB_3b616 /* "Overloaded. Money will be put in Pool." */);
     CurrentPlayer->w_04c = (WORD)local_8 + CurrentPlayer->w_04c;
     FUN_3b57e(CurrentPlayer,(WORD)local_8);
     DAT_76c40 = ((ULONG)(UWORD)p1 - local_8) + DAT_76c40;

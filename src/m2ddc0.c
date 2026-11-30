@@ -33,7 +33,7 @@ extern volatile UBYTE DAT_77a1d;
 
 /*
  * FUN_2ddc0   [$2ddc0, original module m2ddc0]
- * called from: FUN_12566, FUN_273d8, FUN_27c40, FUN_301e4
+ * called from: FUN_12566, FUN_273d8, FUN_301e4, LoadGameMenu
  */
 void FUN_2ddc0(WORD p1)
 
@@ -55,7 +55,7 @@ void FUN_2ddd0(void)
     CurrentPlayer = DAT_74e14;
     DAT_74e18 = '\0';
   }
-  FUN_553be(&DAT_772b8,2,0);
+  SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
   DAT_74e1a = 1;
   DAT_76ea4++;
@@ -111,7 +111,7 @@ void FUN_2df98(void)
     bVar2++;
   }
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
-  uVar1 = FUN_3d4e0((UWORD)bVar2);
+  uVar1 = Random((UWORD)bVar2);
   FUN_20ae0(p1,uVar1 & 0xff,(UWORD)DAT_76eac);
   return;
 }

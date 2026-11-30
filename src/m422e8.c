@@ -25,7 +25,7 @@ void FUN_422e8(void)
     DAT_77702 = '@';
     FUN_22176(9,(UBYTE *)&local_8);
     if (DAT_77702 == '@') {
-      FUN_22124(0x40,CurrentPlayer,(Player *)0x0,0);
+      CallEffectHandler(0x40,CurrentPlayer,(Player *)0x0,0);
     }
   }
   return;

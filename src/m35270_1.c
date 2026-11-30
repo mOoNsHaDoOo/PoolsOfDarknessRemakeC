@@ -33,7 +33,7 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
     cVar2 = FUN_4fbaa(0,(LONG)LAB_354d2 /* "/Secret Drawer/SAVE" */,p1,1,0);
     if (cVar2 == '\0') {
       FUN_37f0a(1);
-      cVar2 = FUN_39a7a((LONG)LAB_354e6 /* "Place Secret save disk in DF0:" */,"Ok Exit",0,0);
+      cVar2 = ChooseMenu((LONG)LAB_354e6 /* "Place Secret save disk in DF0:" */,"Ok Exit",0,0);
       if (cVar2 == 1) {
         return;
       }
@@ -72,8 +72,8 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
         (*(UBYTE * *)((UBYTE *)frame_ + 84)) = *(UBYTE **)((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a);
         (*(UBYTE * *)((UBYTE *)frame_ + 80)) = *(UBYTE **)((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a);
       }
-      FUN_553be((*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,0);
-      FUN_553be((*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,0);
+      SetMem((*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,0);
+      SetMem((*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,0);
       strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
       DAT_74e28 = (*(UBYTE * *)((UBYTE *)frame_ + 84));
       if (DAT_77934 == 1) {

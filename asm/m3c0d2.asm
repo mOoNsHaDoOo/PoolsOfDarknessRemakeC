@@ -59,7 +59,7 @@ _FUN_3c114:
 	tst.w	80(a0)
 	bne.w	_LAB_3c14c
 	pea	_LAB_3c7da(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	movea.l	d7,a0
 	clr.b	(a0)
 	addq.w	#4,sp
@@ -104,7 +104,7 @@ _LAB_3c166:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
+	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
 	move.l	_DAT_732c6(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
@@ -127,7 +127,7 @@ _LAB_3c166:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	-87(a5)
 	movea.l	_CurrentPlayer(a4),a0
 	tst.w	78(a0)
@@ -153,7 +153,7 @@ _LAB_3c266:
 	move.w	#1,-(sp)
 	move.l	_DAT_73502(a4),-(sp)
 	move.l	_DAT_7348e(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
 	tst.b	_DAT_757c6(a4)
 	lea	18(sp),sp
@@ -174,7 +174,7 @@ _LAB_3c2a0:
 	addi.w	#$ffff,(a0)
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d5
 	moveq	#0,d0
 	move.b	d5,d0
@@ -331,7 +331,7 @@ _LAB_3c3da:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	_DAT_757c8(a4)
 	pea	-86(a5)
 	pea	($1).w
@@ -354,20 +354,20 @@ _LAB_3c460:
 	clr.w	-(sp)
 	move.l	_DAT_73506(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	cmpi.b	#1,d3
 	lea	12(sp),sp
 	bne.w	_LAB_3c4ee
 	tst.b	d4
 	bne.w	_LAB_3c4ee
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
+	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
 	movea.l	d0,a2
 	clr.w	-(sp)
 	move.w	#$46,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.l	42(a2)
 	clr.b	53(a2)
 	move.b	#$7a,50(a2)
@@ -411,7 +411,7 @@ _LAB_3c4fa:
 	addi.w	#$ffff,(a0)
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d5
 	moveq	#0,d0
 	move.b	d5,d0
@@ -419,49 +419,49 @@ _LAB_3c4fa:
 	bra.w	_LAB_3c682
 _LAB_3c52c:
 	move.w	#$1c2,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$32,d2
 	addq.w	#2,sp
 	bra.w	_LAB_3c696
 _LAB_3c540:
 	move.w	#$1f4,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$64,d2
 	addq.w	#2,sp
 	bra.w	_LAB_3c696
 _LAB_3c554:
 	move.w	#$2ee,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$96,d2
 	addq.w	#2,sp
 	bra.w	_LAB_3c696
 _LAB_3c568:
 	move.w	#$5dc,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$fa,d2
 	addq.w	#2,sp
 	bra.w	_LAB_3c696
 _LAB_3c57c:
 	move.w	#$9c4,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$1f4,d2
 	addq.w	#2,sp
 	bra.w	_LAB_3c696
 _LAB_3c590:
 	move.w	#$bb8,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$3e8,d2
 	addq.w	#2,sp
 	bra.w	_LAB_3c696
 _LAB_3c5a4:
 	move.w	#$1388,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _FUN_3d4e0
+	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.w	d0,d2
 	addi.w	#$3e8,d2
 	addq.w	#2,sp
@@ -599,7 +599,7 @@ _LAB_3c696:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	_DAT_757c8(a4)
 	pea	-86(a5)
 	pea	($1).w
@@ -622,20 +622,20 @@ _LAB_3c71c:
 	clr.w	-(sp)
 	move.l	_DAT_73506(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	cmpi.b	#1,d3
 	lea	12(sp),sp
 	bne.w	_LAB_3c7a4
 	tst.b	d4
 	bne.w	_LAB_3c7a4
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
+	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
 	movea.l	d0,a2
 	clr.w	-(sp)
 	move.w	#$46,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.l	42(a2)
 	clr.b	53(a2)
 	move.b	#$7b,50(a2)

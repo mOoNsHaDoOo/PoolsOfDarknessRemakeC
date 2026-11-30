@@ -46,13 +46,13 @@ _ShowCombatStats:
 	move.w	#$25,-(sp)
 	move.w	#3,-(sp)
 	move.w	#$1f,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	move.w	#3,-(sp)
 	move.w	#$1f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_701ce(a4)                     ; far call -> _FUN_2906e
+	jsr	_ALV_701ce(a4)                     ; far call -> _PrintHitPoints
 	pea	_LAB_31290(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
@@ -87,13 +87,13 @@ _LAB_31088:
 	move.w	#$11,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#$f,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	#$11,-(sp)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_701c8(a4)                     ; far call -> _FUN_28fd4
+	jsr	_ALV_701c8(a4)                     ; far call -> _PrintArmorClass
 	pea	_LAB_3129c(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
@@ -202,7 +202,7 @@ _LAB_31206:
 	move.b	399(a2),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText

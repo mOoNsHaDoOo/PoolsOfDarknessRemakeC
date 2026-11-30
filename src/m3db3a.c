@@ -49,7 +49,7 @@ void FUN_3db86(void)
  * FUN_3db88   [$3db88, original module m3db3a]
  * called from: FUN_3dd32
  */
-void FUN_3db88(UBYTE *p1)
+void FUN_3db88(Item *p1)
 
 {
   Item *pIVar1;
@@ -57,23 +57,22 @@ void FUN_3db88(UBYTE *p1)
   Item *pIVar3;
   Item *local_8;
   
-  bVar2 = p1[0x3a];
+  bVar2 = p1->quantity;
   local_8 = DAT_76c4c;
   while (local_8 != (Item *)0x0) {
     pIVar1 = local_8->next;
-    if ((((((local_8 != (Item *)p1) && (local_8->unk_03a != 0)) &&
-          (local_8->unk_030 == ((Item *)p1)->unk_030)) &&
-         ((local_8->unk_031 == ((Item *)p1)->unk_031 && (local_8->unk_032 == ((Item *)p1)->unk_032))
-         )) && ((local_8->type == ((Item *)p1)->type &&
-                ((local_8->unk_033 == ((Item *)p1)->unk_033 &&
-                 (local_8->unk_034 == ((Item *)p1)->unk_034)))))) &&
-       ((local_8->unk_037 == ((Item *)p1)->unk_037 &&
-        ((((local_8->w_038 == ((Item *)p1)->w_038 &&
-           (local_8->spell_slot[1] == local_8->spell_slot[1])) && (local_8->spell_slot[1] < 2)) &&
+    if ((((((local_8 != p1) && (local_8->quantity != 0)) &&
+          (local_8->name_word[0] == p1->name_word[0])) &&
+         ((local_8->name_word[1] == p1->name_word[1] && (local_8->name_word[2] == p1->name_word[2]))
+         )) && ((local_8->type == p1->type &&
+                ((local_8->bonus == p1->bonus && (local_8->save_bonus == p1->save_bonus)))))) &&
+       ((local_8->cursed == p1->cursed &&
+        ((((local_8->weight == p1->weight && (local_8->spell_slot[1] == local_8->spell_slot[1])) &&
+          (local_8->spell_slot[1] < 2)) &&
          ((local_8->spell_slot[2] == local_8->spell_slot[2] &&
           (local_8->spell_slot[3] == local_8->spell_slot[3])))))))) {
-      if ((UWORD)local_8->unk_03a + (UWORD)bVar2 < 0x100) {
-        bVar2 = local_8->unk_03a + bVar2;
+      if ((UWORD)local_8->quantity + (UWORD)bVar2 < 0x100) {
+        bVar2 = local_8->quantity + bVar2;
         pIVar3 = DAT_76c4c;
         if (local_8 == DAT_76c4c) {
           DAT_76c4c = local_8->next;
@@ -86,15 +85,15 @@ void FUN_3db88(UBYTE *p1)
         FUN_48a04((UBYTE *)&local_8);
       }
       else {
-        ((Item *)p1)->unk_03a = 0xff;
-        local_8->unk_03a = local_8->unk_03a - (-1 - bVar2);
-        bVar2 = local_8->unk_03a;
-        p1 = local_8->name;
+        p1->quantity = 0xff;
+        local_8->quantity = local_8->quantity - (-1 - bVar2);
+        bVar2 = local_8->quantity;
+        p1 = local_8;
       }
     }
     local_8 = pIVar1;
   }
-  ((Item *)p1)->unk_03a = bVar2;
+  p1->quantity = bVar2;
   return;
 }
 
@@ -115,7 +114,7 @@ void FUN_3dfea(void)
   DAT_75b43 = 1;
   DAT_77b22 = '\0';
   pPVar5 = PartyList;
-  while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->unk_015 != 1))) {
+  while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
     if (pPVar5->status == 3) {
       DAT_77b22 = 1;
     }
@@ -136,7 +135,7 @@ void FUN_3dfea(void)
   DAT_77a0b = '\0';
   pPVar5 = PartyList;
   if (DAT_75e23 == '\0') {
-    while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->unk_015 != 1))) {
+    while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
       if ((((pPVar5->status == 3) || ((pPVar5->status == 1 || (pPVar5->status == 0)))) &&
           (pPVar5->combat_side == 0)) && ((pPVar5->control & 0x80) == 0)) {
         DAT_75b43 = '\0';
@@ -149,7 +148,7 @@ void FUN_3dfea(void)
         DAT_77a10++;
       }
       for (uVar4 = 0; (UBYTE)uVar4 < 0xf; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-        FUN_21e98(pPVar5,(UWORD)(UBYTE)(&DAT_71da6)[(WORD)uVar4],(UBYTE *)0x0);
+        RemoveEffect(pPVar5,(UWORD)(UBYTE)(&DAT_71da6)[(WORD)uVar4],(Player *)0x0);
       }
       pPVar5 = pPVar5->next;
     }
@@ -159,7 +158,7 @@ void FUN_3dfea(void)
     }
     pPVar5 = PartyList;
     if (DAT_75b43 == '\0') {
-      while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->unk_015 != 1))) {
+      while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
         if (DAT_77b22 == '\0') {
           bVar2 = pPVar5->status;
           if (bVar2 == 3) {
@@ -207,7 +206,7 @@ void FUN_3dfea(void)
     else {
       bVar3 = false;
       while ((pPVar5 != (Player *)0x0 && (!bVar3))) {
-        if (pPVar5->turn->unk_015 == 1) {
+        if (pPVar5->turn->not_party == 1) {
           bVar3 = true;
         }
         else {

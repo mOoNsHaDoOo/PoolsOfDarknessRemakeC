@@ -50,7 +50,7 @@ _FUN_520b6:
 	addq.w	#4,sp
 	bne.w	_LAB_520ec
 	pea	_LAB_52108(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	moveq	#0,d0
 	addq.w	#4,sp
 _LAB_520e6:
@@ -60,7 +60,7 @@ _LAB_520ec:
 	move.w	d2,-(sp)
 	move.l	_DAT_7558c(a4),-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FUN_560a4
+	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
 	cmp.w	d2,d0
 	addq.w	#8,sp
 	bne.w	_LAB_52102

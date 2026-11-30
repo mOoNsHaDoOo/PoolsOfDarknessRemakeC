@@ -46,7 +46,7 @@ _FUN_44ad6:
 	move.w	#$a,-(sp)
 	pea	_LAB_44b92(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.l	_DAT_757f2(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a

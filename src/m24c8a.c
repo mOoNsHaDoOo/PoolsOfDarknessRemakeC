@@ -40,7 +40,7 @@ void FUN_24ccc(LONG p1,WORD p2,WORD p3,WORD p4)
   
   if ((((BYTE)p4 == '\0') && (lVar1 = FUN_24c8a(CurrentPlayer), lVar1 != 0)) &&
      (lVar1 = FUN_24c8a(CurrentPlayer), *(BYTE *)(lVar1 + 0x33) == '\0')) {
-    FUN_24c12((UBYTE *)p1,100);
+    FUN_24c12((Player *)p1,100);
   }
   return;
 }
@@ -63,19 +63,21 @@ void FUN_24d00(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_24d2a   [$24d2a, original module m24c8a]
  * called from: FUN_26a40
  */
-void FUN_24d2a(UBYTE *p1,UBYTE *p2)
+void FUN_24d2a(Player *p1,UBYTE *p2)
 
 {
-  BYTE cVar1;
+  UBYTE *pbVar1;
+  BYTE cVar2;
   
-  cVar1 = FUN_23fd0((LONG)p1,0x2b,(UWORD)(UBYTE)p2[4],0x3c);
-  if (cVar1 != '\0') {
-    if ((UBYTE)p1[0x71] < 4) {
-      AddEffect((Player *)p1,0x1f,0,0xff,0);
+  cVar2 = FUN_23fd0(p1,0x2b,(UWORD)(UBYTE)p2[4],0x3c);
+  if (cVar2 != '\0') {
+    if (p1->ability[AB_STR].current < 4) {
+      AddEffect(p1,0x1f,0,0xff,0);
     }
     else {
-      FUN_29bce((Player *)p1,"is weakened",10,1);
-      p1[0x71] = p1[0x71] + -1;
+      PlayerMessage(p1,"is weakened",10,1);
+      pbVar1 = &p1->ability[AB_STR].current;
+      *pbVar1 = *pbVar1 - 1;
     }
   }
   return;

@@ -29,7 +29,7 @@ void FUN_21c48(UBYTE *p1)
   UBYTE bVar1;
   WORD sVar2;
   
-  FUN_4891c((Player *)p1,0x14);
+  ClearMem((LONG)p1,0x14);
   *p1 = 0x27;
   p1[4] = 0x28;
   p1[3] = 0x27;
@@ -42,7 +42,7 @@ void FUN_21c48(UBYTE *p1)
   for (DAT_757a2 = 1; DAT_757a2 < 4; DAT_757a2++) {
     bVar1 = false;
     do {
-      sVar2 = FUN_22f4e(1,0x7e);
+      sVar2 = RollDice(1,0x7e);
       if (SpellTable[(UBYTE)sVar2].spell_class == 2) {
         bVar1 = true;
       }
@@ -95,21 +95,21 @@ void FUN_21cda(WORD p1,WORD p2)
     }
   }
   else {
-    CurrentPlayer->spellbook[p1 - 0x41f] = bVar1;
+    CurrentPlayer->memorized[p1 - 0x41f] = bVar1;
   }
   return;
 }
 
 /*
  * FUN_21e06   [$21e06, original module m21c48]
- * called from: FUN_13546, FUN_1c188, FUN_22822, FUN_243fc, FUN_247b8, FUN_24fa8, FUN_2529a, FUN_2535a ...
+ * called from: DrainLevels, FUN_13546, FUN_1c188, FUN_22822, FUN_243fc, FUN_247b8, FUN_24fa8, FUN_2529a ...
  */
 void FUN_21e06(Player *p1,WORD p2,LONG p3)
 
 {
   UBYTE bVar1;
   
-  FUN_29bce(p1,(UBYTE *)p3,10,0);
+  PlayerMessage(p1,(UBYTE *)p3,10,0);
   bVar1 = p1->status;
   if (((bVar1 != 6) && (bVar1 != 7)) && (bVar1 != 8)) {
     p1->status = (UBYTE)p2;
@@ -130,33 +130,31 @@ void FUN_21e06(Player *p1,WORD p2,LONG p3)
 }
 
 /*
- * FUN_21e98   [$21e98, original module m21c48]
- * called from: FUN_11f2e, FUN_127fa, FUN_230be, FUN_230fc, FUN_2315a, FUN_233ac, FUN_23ab6, FUN_24072 ...
+ * RemoveEffect   [$21e98, original module m21c48]
+ * called from: ApplySpellEffect, CureEffect, FUN_11f2e, FUN_127fa, FUN_230be, FUN_230fc, FUN_233ac, FUN_24072 ...
  */
-void FUN_21e98(Player *p1,WORD p2,UBYTE *p3)
+void RemoveEffect(Player *p1,WORD p2,Player *p3)
 
 {
   Effect *pEVar1;
   
-  if (p3 == (UBYTE *)0x0) {
-    for (p3 = &p1->effects->type;
-        ((Player *)p3 != (Player *)0x0 && (*(BYTE *)&((Player *)p3)->next != (BYTE)p2));
-        p3 = *(UBYTE **)((LONG)&((Player *)p3)->effects + 2)) {
+  if (p3 == (Player *)0x0) {
+    for (p3 = (Player *)p1->effects; (p3 != (Player *)0x0 && (*(BYTE *)&p3->next != (BYTE)p2));
+        p3 = *(Player **)((LONG)&p3->effects + 2)) {
     }
   }
-  if ((Player *)p3 != (Player *)0x0) {
-    if (*(BYTE *)((LONG)&((Player *)p3)->effects + 1) != '\0') {
-      FUN_22124(p2 & 0xff,p1,(Player *)p3,1);
+  if (p3 != (Player *)0x0) {
+    if (*(BYTE *)((LONG)&p3->effects + 1) != '\0') {
+      CallEffectHandler(p2 & 0xff,p1,p3,1);
     }
-    if ((Player *)p1->effects == (Player *)p3) {
-      p1->effects = *(Effect **)((LONG)&((Player *)p3)->effects + 2);
+    if ((Player *)p1->effects == p3) {
+      p1->effects = *(Effect **)((LONG)&p3->effects + 2);
     }
     else {
-      for (pEVar1 = p1->effects;
-          (pEVar1 != (Effect *)0x0 && ((Player *)pEVar1->next != (Player *)p3));
+      for (pEVar1 = p1->effects; (pEVar1 != (Effect *)0x0 && ((Player *)pEVar1->next != p3));
           pEVar1 = pEVar1->next) {
       }
-      pEVar1->next = *(Effect **)((LONG)&((Player *)p3)->effects + 2);
+      pEVar1->next = *(Effect **)((LONG)&p3->effects + 2);
     }
     PoolFree((LONG)p3,10,(UBYTE *)&DAT_775a2);
     if ((BYTE)p2 == 0xe) {
@@ -187,7 +185,7 @@ void FUN_21f76(UBYTE *p1)
   bVar1 = p1[0xca];
   if ((bVar1 != 0) && ((DAT_77702 != '\0' || ((DAT_76ad2 & 8) != 0)))) {
     bVar3 = FUN_2aad2((UWORD)DAT_758e2,0);
-    sVar2 = FUN_22f4e(1,100);
+    sVar2 = RollDice(1,100);
     if ((sVar2 <= (WORD)((UWORD)bVar1 + (0xb - (UWORD)bVar3) * 5)) &&
        ((DAT_76ad0 = 0, DAT_77702 != '[' && (DAT_77702 != 'R')))) {
       DAT_77702 = '\0';
@@ -217,12 +215,12 @@ void FUN_21fee(UBYTE *p1,WORD p2)
   
   p1_00 = PartyList;
   bVar1 = false;
-  cVar2 = FUN_2a6c6(*(Player **)p1,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
+  cVar2 = FindEffect(*(Player **)p1,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
   if (cVar2 == '\0') {
     if (((((BYTE)p2 == 0x15) || ((BYTE)p2 == '-')) || ((BYTE)p2 == '.')) || ((BYTE)p2 == '1')) {
       FUN_3d4ca((Player *)&DAT_76c54,(Player *)((UBYTE *)((UBYTE *)frame_ + 4)),0xf0);
       while ((p1_00 != (Player *)0x0 && (!bVar1))) {
-        cVar2 = FUN_2a6c6(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
+        cVar2 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
         if (cVar2 != '\0') {
           if (DAT_75b12 == 5) {
             if ((BYTE)p2 == '1') {
@@ -239,7 +237,7 @@ void FUN_21fee(UBYTE *p1,WORD p2)
             cVar2 = FUN_4958c(p1_00);
             FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
             for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-              cVar2 = FUN_49610(*(Player **)p1);
+              cVar2 = CombatantIndex(*(Player **)p1);
               if (cVar2 == (&DAT_76c50)[uVar4 * 4]) {
                 bVar1 = true;
               }
@@ -258,14 +256,14 @@ void FUN_21fee(UBYTE *p1,WORD p2)
     bVar1 = true;
   }
   if (bVar1) {
-    FUN_22124(p2 & 0xff,*(Player **)p1,(*(Player * *)((UBYTE *)frame_ + 0)),0);
+    CallEffectHandler(p2 & 0xff,*(Player **)p1,(*(Player * *)((UBYTE *)frame_ + 0)),0);
   }
   return;
 }
 
 /*
  * FUN_22176   [$22176, original module m21c48]
- * called from: FUN_138e2, FUN_13a64, FUN_14190, FUN_16506, FUN_16f84, FUN_1747c, FUN_17d36, FUN_17f1c ...
+ * called from: ApplySpellEffect, DamagePlayer, FUN_138e2, FUN_13a64, FUN_14190, FUN_16506, FUN_16f84, FUN_1747c ...
  */
 void FUN_22176(WORD p1,UBYTE *p2)
 

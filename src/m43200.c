@@ -19,11 +19,11 @@ void FUN_43200(void)
   p1 = DAT_757f2;
   if (((DAT_757f2->status == 6) && (DAT_757f2->ability[AB_CON].base != 0)) &&
      ('\0' < (BYTE)DAT_757f2->race)) {
-    FUN_21e98(DAT_757f2,0x37,(UBYTE *)0x0);
+    RemoveEffect(DAT_757f2,0x37,(Player *)0x0);
     p1->status = 0;
     p1->active = 1;
     p1->hp = p1->hp_max;
-    FUN_29bce(p1,"is ressurected",10,1);
+    PlayerMessage(p1,"is ressurected",10,1);
   }
   return;
 }

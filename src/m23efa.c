@@ -43,7 +43,7 @@ void FUN_23f46(UBYTE *p1,WORD p2,WORD p3)
   BYTE cVar1;
   
   DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
-  cVar1 = FUN_22e88(DAT_77918,0,(WORD)(BYTE)p3);
-  FUN_23ab6(DAT_77918,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
+  cVar1 = SavingThrow(DAT_77918,0,(WORD)(BYTE)p3);
+  ApplySpellEffect(DAT_77918,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
   return;
 }

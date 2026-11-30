@@ -176,10 +176,10 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 }
 
 /*
- * FUN_39a7a   [$39a7a, original module m38cec]
- * called from: FUN_1153c, FUN_115b0, FUN_12cda, FUN_14722, FUN_1a252, FUN_2121e, FUN_27180, FUN_273d8 ...
+ * ChooseMenu   [$39a7a, original module m38cec]
+ * called from: AskYesNo, FUN_1153c, FUN_115b0, FUN_12cda, FUN_14722, FUN_1a252, FUN_2121e, FUN_27180 ...
  */
-BYTE FUN_39a7a(LONG p1,UBYTE *p2,WORD p3,WORD p4)
+BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -244,7 +244,7 @@ void FUN_39d90(WORD p1)
 {
   if (((BYTE)p1 == 6) && (DAT_72368 != 6)) {
     FUN_59bca();
-    FUN_381ee();
+    ClearStatusLine();
     PrintAt(0,0x18,10,6,(LONG)LAB_39df4 /* "Edit Name: Press return when done." */);
     FUN_3b3b8(0,6);
   }

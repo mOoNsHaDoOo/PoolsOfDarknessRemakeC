@@ -35,7 +35,7 @@ void FUN_4e220(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_4e29c   [$4e29c, original module m4e220]
- * called from: FUN_307cc, FUN_38cec, FUN_4e2f2, FUN_4e304, FUN_4e5b8, FUN_4fa6e, FUN_57542, FUN_575e0 ...
+ * called from: FUN_307cc, FUN_38cec, FUN_4e2f2, FUN_4e304, FUN_4fa6e, FUN_57542, FUN_575e0, FUN_57648 ...
  */
 BYTE FUN_4e29c(void)
 
@@ -52,7 +52,7 @@ BYTE FUN_4e29c(void)
 
 /*
  * FUN_4e2be   [$4e2be, original module m4e220]
- * called from: FUN_307cc, FUN_489d2, FUN_4e2f2, FUN_4e340, FUN_4e5b8, FUN_4ed8a, FUN_4fa6e
+ * called from: FUN_307cc, FUN_489d2, FUN_4e2f2, FUN_4e340, FUN_4ed8a, FUN_4fa6e, ShowError
  */
 void FUN_4e2be(void)
 
@@ -205,7 +205,7 @@ void FUN_4e440(void)
 
 /*
  * FUN_4e494   [$4e494, original module m4e220]
- * called from: FUN_2d53c, FUN_2f7ec, FUN_30918, FUN_52d44
+ * called from: FUN_2d53c, FUN_2f7ec, FUN_52d44, PlayTitleIntro
  */
 void FUN_4e494(WORD p1)
 
@@ -215,7 +215,7 @@ void FUN_4e494(WORD p1)
   
   p4 = FUN_53f18();
   p3 = FUN_53f12();
-  FUN_53650(0,0,p3,p4,p1);
+  FillRect(0,0,p3,p4,p1);
   return;
 }
 
@@ -232,7 +232,7 @@ void FUN_4e4b2(WORD p1,WORD p2)
 
 /*
  * FUN_4e4c6   [$4e4c6, original module m4e220]
- * called from: FUN_4e220, FUN_4e52e, FUN_4e58c, FUN_4e5b8
+ * called from: FUN_4e220, FUN_4e52e, FUN_4e58c, ShowError
  */
 void FUN_4e4c6(WORD p1)
 
@@ -244,7 +244,7 @@ void FUN_4e4c6(WORD p1)
 
 /*
  * FUN_4e4e0   [$4e4e0, original module m4e220]
- * called from: FUN_4e58c, FUN_4e5b8
+ * called from: FUN_4e58c, ShowError
  */
 void FUN_4e4e0(WORD p1,WORD p2)
 
@@ -302,10 +302,10 @@ void FUN_4e58c(WORD p1,WORD p2,WORD p3,LONG p4,...)
 }
 
 /*
- * FUN_4e5b8   [$4e5b8, original module m4e220]
+ * ShowError   [$4e5b8, original module m4e220]
  * called from: FUN_26eea, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4bd9a, FUN_4e67c, FUN_4f100, FUN_4f354 ...
  */
-void FUN_4e5b8(LONG p1,...)
+void ShowError(LONG p1,...)
 
 {
   BYTE cVar2;
@@ -315,7 +315,7 @@ void FUN_4e5b8(LONG p1,...)
   
   cVar2 = FUN_5338a();
   FUN_53362(1);
-  FUN_53650(0x1fa0,8000,0x1fa4,0x1fe0,0xf);
+  FillRect(0x1fa0,8000,0x1fa4,0x1fe0,0xf);
   FUN_4e4c6(0xf0);
   FUN_4e4e0(0x1fa0,8000);
   FUN_4e562((LONG)LAB_4e672 /* "Error: %r" */,p1,&uStack00000008);
@@ -331,7 +331,7 @@ void FUN_4e5b8(LONG p1,...)
   }
   FUN_4e2be();
   FUN_4e4c6(0xf);
-  FUN_53650(0x1fa0,8000,0x1fa4,0x1fe0,0);
+  FillRect(0x1fa0,8000,0x1fa4,0x1fe0,0);
   FUN_53362((WORD)cVar2);
   return;
 }

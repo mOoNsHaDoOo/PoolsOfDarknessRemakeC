@@ -139,14 +139,14 @@ _LAB_1c99a:
 	move.w	d3,d0
 	sub.w	_DAT_749a8(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#5,d0
 	addq.w	#2,sp
 	bge.w	_LAB_1c9d8
 	move.w	d4,d0
 	sub.w	_DAT_749a6(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#5,d0
 	addq.w	#2,sp
 	bge.w	_LAB_1c9d8

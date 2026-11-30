@@ -31,8 +31,8 @@ extern __far BYTE LAB_1aa1c[];
  * FUN_1a518   [$1a518, original module m1a40a_1]
  * called from: FUN_1ad2a
  */
-void FUN_1a518(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
-              UBYTE *p8,LONG p9,WORD p10,WORD p11)
+void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,UBYTE *p8
+              ,LONG p9,WORD p10,WORD p11)
 
 {
     LONG frame_[9];   /* original stack frame: auStack_12=-$12, local_d=-$d, local_c=-$c, local_b=-$b, local_a=-$a, local_7=-$7, local_6=-$6 */
@@ -48,9 +48,9 @@ void FUN_1a518(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
   UWORD *p5_01;
 
   
-  FUN_553be((UBYTE *)p9,10,0);
-  cVar1 = FUN_4958c((Player *)p2);
-  cVar2 = FUN_495b8((Player *)p2);
+  SetMem((UBYTE *)p9,10,0);
+  cVar1 = FUN_4958c(p2);
+  cVar2 = FUN_495b8(p2);
   DAT_76d46 = (WORD)cVar1;
   DAT_76d48 = (WORD)cVar2;
   cVar3 = -1;
@@ -126,7 +126,7 @@ void FUN_1a518(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       }
     }
     if (p1_00 == (Player *)0x0) {
-      FUN_2d546(0x17,1,0x26,0x15);
+      ClearTextArea(0x17,1,0x26,0x15);
     }
     else {
       DAT_75e26 = 1;
@@ -160,7 +160,7 @@ void FUN_1a518(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
         }
       }
     }
-    FUN_553be(&DAT_757c8,0x28,0xff);
+    SetMem(&DAT_757c8,0x28,0xff);
     ((UBYTE *)((UBYTE *)frame_ + 14))[1] = 0;
     if (*p7 == '\0') {
       FUN_37ed4(1,((UBYTE *)((UBYTE *)frame_ + 14)) + 1);
@@ -206,7 +206,7 @@ void FUN_1a518(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
         }
         else if (cVar3 == 2) {
           FUN_48cbc((WORD)cVar1,(WORD)cVar2);
-          FUN_553be((UBYTE *)p9,10,0);
+          SetMem((UBYTE *)p9,10,0);
           *p8 = 0;
         }
         else {
@@ -215,7 +215,7 @@ void FUN_1a518(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       }
       else if (cVar3 == 0x1b) {
         FUN_48cbc((WORD)cVar1,(WORD)cVar2);
-        FUN_553be((UBYTE *)p9,10,0);
+        SetMem((UBYTE *)p9,10,0);
         *p8 = 0;
         cVar3 = 2;
       }

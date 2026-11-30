@@ -61,7 +61,7 @@ _LAB_2556e:
 	move.w	#$a,-(sp)
 	pea	_LAB_2566c(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.w	#$14,-(sp)
 	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
 	move.w	#$2d,-(sp)
@@ -90,14 +90,14 @@ _LAB_2556e:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	tst.b	d0
 	lea	34(sp),sp
 	bne.w	_LAB_25668
 	pea	-4(a5)
 	move.w	#$7e,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_25668
@@ -110,13 +110,13 @@ _LAB_2556e:
 	move.w	d0,-(sp)
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addq.w	#4,sp
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	#$23,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
+	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	lea	20(sp),sp
 _LAB_25668:
 	bra.w	_LAB_25566

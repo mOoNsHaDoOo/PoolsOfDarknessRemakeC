@@ -48,10 +48,10 @@
 	xdef	_ALV_709d2
 	xref	_FUN_4e2f2
 	xref	_FUN_4e340
-	xref	_FUN_4e442
+	xref	_RandomBelow
 	xref	_FUN_4e494
 	xref	_FUN_4e58c
-	xref	_FUN_4e5b8
+	xref	_ShowError
 	xref	_FUN_4e6aa
 	xref	_FUN_4ea98
 	xref	_FUN_4eb9c
@@ -101,7 +101,7 @@
 	xref	_FUN_53000
 	xref	_FUN_53362
 	xref	_FUN_533d8
-	xref	_FUN_53650
+	xref	_FillRect
 	xref	_FUN_539f4
 	xref	_FUN_53e88
 	xref	_FUN_53e98
@@ -113,13 +113,13 @@ _ALV_70870:
 _ALV_70876:
 	jmp	_FUN_4e340
 _ALV_7087c:
-	jmp	_FUN_4e442
+	jmp	_RandomBelow
 _ALV_70882:
 	jmp	_FUN_4e494
 _ALV_70888:
 	jmp	_FUN_4e58c
 _ALV_7088e:
-	jmp	_FUN_4e5b8
+	jmp	_ShowError
 _ALV_70894:
 	jmp	_FUN_4e6aa
 _ALV_7089a:
@@ -219,7 +219,7 @@ _ALV_709ae:
 _ALV_709b4:
 	jmp	_FUN_533d8
 _ALV_709ba:
-	jmp	_FUN_53650
+	jmp	_FillRect
 _ALV_709c0:
 	jmp	_FUN_539f4
 _ALV_709c6:

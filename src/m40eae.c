@@ -18,7 +18,7 @@ void FUN_40eae(void)
   WORD sVar1;
   UBYTE bVar2;
   
-  sVar1 = FUN_22f4e(1,4);
+  sVar1 = RollDice(1,4);
   bVar2 = FUN_2aad2((UWORD)DAT_758e2,1);
   FUN_45e88((UWORD)DAT_758e2,(UWORD)(UBYTE)(bVar2 | (UBYTE)(sVar1 << 5)),0,0,0,(LONG)LAB_40efa /* "is duplicated" */);
   return;

@@ -24,13 +24,13 @@ void FUN_10832(void)
   
   for (bVar2 = 0; bVar3 = bVar2, bVar2 < 0x8c; bVar2++) {
     while (bVar3 = bVar3 + 1, bVar3 < 0x8d) {
-      if ((CurrentPlayer->spellbook[(WORD)(UWORD)bVar2] == 0) ||
-         (((CurrentPlayer->spellbook[(WORD)(UWORD)bVar3] & 0x7f) <
-           (CurrentPlayer->spellbook[(WORD)(UWORD)bVar2] & 0x7f) &&
-          (CurrentPlayer->spellbook[(WORD)(UWORD)bVar3] != 0)))) {
-        bVar1 = CurrentPlayer->spellbook[(WORD)(UWORD)bVar2];
-        CurrentPlayer->spellbook[(WORD)(UWORD)bVar2] = CurrentPlayer->spellbook[(WORD)(UWORD)bVar3];
-        CurrentPlayer->spellbook[(WORD)(UWORD)bVar3] = bVar1;
+      if ((CurrentPlayer->memorized[(WORD)(UWORD)bVar2] == 0) ||
+         (((CurrentPlayer->memorized[(WORD)(UWORD)bVar3] & 0x7f) <
+           (CurrentPlayer->memorized[(WORD)(UWORD)bVar2] & 0x7f) &&
+          (CurrentPlayer->memorized[(WORD)(UWORD)bVar3] != 0)))) {
+        bVar1 = CurrentPlayer->memorized[(WORD)(UWORD)bVar2];
+        CurrentPlayer->memorized[(WORD)(UWORD)bVar2] = CurrentPlayer->memorized[(WORD)(UWORD)bVar3];
+        CurrentPlayer->memorized[(WORD)(UWORD)bVar3] = bVar1;
       }
     }
   }
@@ -54,7 +54,7 @@ void FUN_108f4(void)
   cVar1 = FUN_103be(2);
   if (cVar1 == '\0') {
     if (CurrentPlayer->active != 0) {
-      FUN_29bce(CurrentPlayer,"cannot memorize any spells",10,1);
+      PlayerMessage(CurrentPlayer,"cannot memorize any spells",10,1);
     }
   }
   else {
@@ -63,11 +63,11 @@ void FUN_108f4(void)
     DAT_757b0 = 1;
     (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_45944(5);
     if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
-      FUN_33b64(5,5,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      ChooseSpell(5,5,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 1;
     }
     else {
-      cVar1 = FUN_33b64(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      cVar1 = ChooseSpell(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       bVar4 = cVar1 != '\0';
       if (!bVar4) {
         FUN_10158(CurrentPlayer);
@@ -79,10 +79,10 @@ void FUN_108f4(void)
       cVar1 = FUN_105ac();
       bVar4 = cVar1 == '\0';
       if (bVar4) {
-        FUN_29bce(CurrentPlayer,"cannot memorize any spells",10,1);
+        PlayerMessage(CurrentPlayer,"cannot memorize any spells",10,1);
       }
       else {
-        bVar2 = FUN_33b64(1,2,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+        bVar2 = ChooseSpell(1,2,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
         if (bVar2 == 0) {
           bVar4 = true;
         }
@@ -91,10 +91,10 @@ void FUN_108f4(void)
                             (WORD)(BYTE)SpellTable[bVar2].spell_class,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
           if ((cVar1 != '\0') || ((SpellTable[bVar2].spell_class == 2 && (DAT_757b1 != '\0')))) {
             DAT_757c0 = 0;
-            for (uVar3 = 0; CurrentPlayer->spellbook[(WORD)uVar3] != 0;
+            for (uVar3 = 0; CurrentPlayer->memorized[(WORD)uVar3] != 0;
                 uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1)) {
             }
-            CurrentPlayer->spellbook[(WORD)uVar3] = bVar2 + 0x80;
+            CurrentPlayer->memorized[(WORD)uVar3] = bVar2 + 0x80;
             FUN_10832();
           }
         }
@@ -102,7 +102,7 @@ void FUN_108f4(void)
     }
     if ((*(WORD *)((UBYTE *)frame_ + 0)) != -1) {
       (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
-      cVar1 = FUN_33b64(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      cVar1 = ChooseSpell(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       if (((*(BYTE *)((UBYTE *)frame_ + 3)) != '\0') && (cVar1 == '\0')) {
         FUN_10158(CurrentPlayer);
       }

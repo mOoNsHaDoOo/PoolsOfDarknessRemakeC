@@ -38,14 +38,14 @@ void FUN_3ea3a(void)
   *(UBYTE *)(DAT_757ac + 0x15) = 0;
   pPVar2 = PartyList;
   while (pPVar2 != (Player *)0x0) {
-    if ((pPVar2->turn->unk_015 == 1) || (pPVar2->combat_side == 1)) {
+    if ((pPVar2->turn->not_party == 1) || (pPVar2->combat_side == 1)) {
       DAT_77b21 = 1;
       if (pPVar2->active == 0) {
         *(BYTE *)(DAT_757ac + 0x15) = *(BYTE *)(DAT_757ac + 0x15) + 1;
       }
       pPVar1 = pPVar2->next;
       CurrentPlayer = pPVar2;
-      FUN_2b408((WORD)(pPVar2->turn->unk_015 == 1),1);
+      FUN_2b408((WORD)(pPVar2->turn->not_party == 1),1);
       pPVar2 = pPVar1;
     }
     else {
@@ -73,7 +73,7 @@ void FUN_3ead2(void)
   Item *local_8;
   
   *(UBYTE *)(DAT_757ac + 0x2e) = 0;
-  FUN_4891c((Player *)&DAT_772c0,4);
+  ClearMem((LONG)&DAT_772c0,4);
   DAT_77b21 = 0;
   if (DAT_75e23 == '\0') {
     FUN_3dfea();
@@ -112,7 +112,7 @@ void FUN_3ead2(void)
       FUN_4df80();
       DAT_7759f = 2;
       DAT_76ad4 = 6;
-      FUN_2cde2(2,5,0x25,0x16,10,0,1,"The monsters rejoice, for the party has been destroyed!");
+      PrintTextBox(2,5,0x25,0x16,10,0,1,"The monsters rejoice, for the party has been destroyed!");
       FUN_2d49e(10,0,DAT_731ba);
     }
     DAT_75e24 = 1;

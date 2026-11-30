@@ -47,23 +47,23 @@ void FUN_42f9e(void)
   uVar6 = 0x7fffffff;
   local_6 = 0;
   for (cVar4 = '\0'; cVar4 < 7; cVar4++) {
-    if (DAT_757f2->level[(LONG)(WORD)cVar4 + -7] != 0) {
+    if (DAT_757f2->level_max[(WORD)cVar4] != 0) {
       local_6++;
     }
   }
   for (cVar4 = '\0'; p1_00 = (WORD)((ULONG)p1 >> 0x10), cVar4 < 7; cVar4++) {
-    if (p1->level[(WORD)cVar4] < p1->level[(LONG)(WORD)cVar4 + -7]) {
-      bVar3 = (p1->level[(LONG)(WORD)cVar4 + -7] - p1->level[(WORD)cVar4]) + bVar3;
-      lVar1 = FUN_4d068(p1_00,(WORD)p1,p1->level[(WORD)cVar4] + 1,(WORD)cVar4);
+    if (p1->level[(WORD)cVar4] < p1->level_max[(WORD)cVar4]) {
+      bVar3 = (p1->level_max[(WORD)cVar4] - p1->level[(WORD)cVar4]) + bVar3;
+      lVar1 = ExperienceForLevel(p1_00,(WORD)p1,p1->level[(WORD)cVar4] + 1,(WORD)cVar4);
       if (lVar1 <= (LONG)uVar6) {
-        uVar6 = FUN_4d068(p1_00,(WORD)p1,p1->level[(WORD)cVar4] + 1,(WORD)cVar4);
+        uVar6 = ExperienceForLevel(p1_00,(WORD)p1,p1->level[(WORD)cVar4] + 1,(WORD)cVar4);
         cVar5 = cVar4;
       }
     }
   }
   if (cVar5 != 0x11) {
-    if (p1->hp_max < p1->unk_0b6) {
-      cVar4 = (BYTE)((WORD)((UWORD)p1->unk_0b6 - (UWORD)p1->hp_max) / (WORD)(UWORD)bVar3);
+    if (p1->hp_max < p1->hp_max_prev) {
+      cVar4 = (BYTE)((WORD)((UWORD)p1->hp_max_prev - (UWORD)p1->hp_max) / (WORD)(UWORD)bVar3);
       if (p1->level[(WORD)cVar5] + 1 < (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar5]) {
         cVar2 = FUN_2b8f0(p1,(WORD)cVar5);
         cVar2 = (BYTE)((WORD)cVar2 / (WORD)(UWORD)local_6);
@@ -72,7 +72,7 @@ void FUN_42f9e(void)
         cVar2 = '\0';
       }
       p1->hp = cVar4 + p1->hp;
-      p1->unk_0b8 = p1->unk_0b8 + (cVar4 - cVar2);
+      p1->hp_base = p1->hp_base + (cVar4 - cVar2);
       p1->hp_max = cVar4 + p1->hp_max;
     }
     p1->level[(WORD)cVar5] = p1->level[(WORD)cVar5] + 1;
@@ -102,11 +102,11 @@ void FUN_43178(void)
   DAT_76ad2 = 0x48;
   DAT_76ad0 = 0xff;
   FUN_22176(9,(UBYTE *)&local_8);
-  if (((local_8->unk_0c6 & 8) == 0) && (DAT_76ad0 != 0)) {
+  if (((local_8->creature_flags2 & 8) == 0) && (DAT_76ad0 != 0)) {
     FUN_21e06(local_8,8,(LONG)LAB_431e4 /* "is destroyed" */);
   }
   else {
-    FUN_29bce(local_8,"is unaffected",10,1);
+    PlayerMessage(local_8,"is unaffected",10,1);
   }
   return;
 }

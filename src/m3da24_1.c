@@ -16,7 +16,7 @@ void FUN_3da52(WORD p1)
 
 {
   if (((UBYTE)p1 == 0) || (3 < (UBYTE)p1)) {
-    FUN_4e5b8((LONG)LAB_3dab4 /* "Illegal range in Show3DSprite." */);
+    ShowError((LONG)LAB_3dab4 /* "Illegal range in Show3DSprite." */);
     FUN_4892e();
   }
   if (DAT_77436 != (UBYTE *)0x0) {

@@ -29,8 +29,8 @@ void FUN_40d80(void)
   DAT_77b7a = CurrentPlayer->hp;
   DAT_76c52 = 0;
   for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
-    if (((p1->unk_0c5 & 0x10) != 0) && (p1->active != 0)) {
-      cVar1 = FUN_2a6c6(p1,0x33,auStack_8);
+    if (((p1->creature_flags & 0x10) != 0) && (p1->active != 0)) {
+      cVar1 = FindEffect(p1,0x33,auStack_8);
       if ((cVar1 == '\0') && (p1->hp <= DAT_77b7a)) {
         DAT_77b7a -= p1->hp;
         DAT_76c52++;

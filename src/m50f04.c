@@ -23,8 +23,8 @@ LONG FUN_50f04(LONG p1,WORD p2)
   lVar2 = (&DAT_77e20)[DAT_752ba + -1];
   cVar3 = FUN_511f0((LONG)p2);
   if (cVar3 != '\0') {
-    FUN_553a0((Player *)p1,(UBYTE *)((&DAT_77e20)[DAT_752ba + -1] + (lVar1 - lVar2)),
-              p2 + 1);
+    MoveMem((UBYTE *)p1,(UBYTE *)((&DAT_77e20)[DAT_752ba + -1] + (lVar1 - lVar2)),
+            p2 + 1);
   }
   return (ULONG)(cVar3 != '\0');
 }

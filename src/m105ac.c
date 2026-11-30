@@ -46,7 +46,7 @@ BYTE FUN_105ac(void)
     }
   }
   if (bVar1) {
-    FUN_2d546(1,0x11,0x26,0x16);
+    ClearTextArea(1,0x11,0x26,0x16);
     uVar4 = 1;
     for (cVar3 = '\0'; cVar3 < 3; cVar3++) {
       if (local_4e[(WORD)cVar3] != '\0') {

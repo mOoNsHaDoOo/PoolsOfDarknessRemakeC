@@ -38,7 +38,7 @@ _FUN_19f24:
 _LAB_19f40:
 	move.w	#6,-(sp)
 	move.l	d3,-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	tst.b	d0
 	addq.w	#6,sp
 	bls.w	_LAB_19f80

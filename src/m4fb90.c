@@ -83,7 +83,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
     }
     else {
       FUN_4f7b0(&uStack_53,(WORD)(BYTE)p1,(&DAT_7388a)[iVar4],&LAB_4fce4 /* "*.*" */);
-      sVar2 = strlen((Player *)&uStack_53);
+      sVar2 = strlen(&uStack_53);
       auStack_52[(LONG)sVar2 + -5] = 0;
     }
     sVar2 = FUN_56bd4(&uStack_53);
@@ -152,7 +152,7 @@ void FUN_4fddc(LONG p1)
 {
   DAT_73894 = FUN_55b60(p1);
   if (DAT_73894 == 0) {
-    FUN_4e5b8((LONG)LAB_4fe0a /* "Out of memory in DBInit" */);
+    ShowError((LONG)LAB_4fe0a /* "Out of memory in DBInit" */);
   }
   DAT_752a6 = p1;
   return;

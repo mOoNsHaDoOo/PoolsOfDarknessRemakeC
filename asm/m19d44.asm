@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_19d44
+	xdef	_BeginCasting
 	xref	_ALV_70126
 	xref	_ALV_701d4
 	xref	_ALV_7021c
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_19d44   [$19d44]
+; _BeginCasting   [$19d44]
 ; called from: _FUN_13b8e, _FUN_168b6
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_19d44:
+_BeginCasting:
 	link.w	a5,#$fffc
 	movem.l	d2-d6/a2-a3,-(sp)
 	move.b	11(a5),d6
@@ -45,7 +45,7 @@ _FUN_19d44:
 	pea	-2(a5)
 	move.w	#1,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70408(a4)                     ; far call -> _FUN_33b64
+	jsr	_ALV_70408(a4)                     ; far call -> _ChooseSpell
 	move.b	d0,d3
 	lea	12(sp),sp
 _LAB_19d88:
@@ -58,7 +58,7 @@ _LAB_19d88:
 	tst.b	11(a0,d0.l)
 	bne.w	_LAB_19da8
 	pea	_LAB_19f04(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	moveq	#0,d3
 	addq.w	#4,sp
 _LAB_19da8:
@@ -96,7 +96,7 @@ _LAB_19dd4:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70690(a4)                     ; far call -> _FUN_46142
+	jsr	_ALV_70690(a4)                     ; far call -> _CastSpell
 	move.l	a2,-(sp)
 	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
 	movea.l	d4,a0
@@ -110,7 +110,7 @@ _LAB_19e1e:
 	move.w	#$a,-(sp)
 	pea	_LAB_19f14(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	64(a2),a0
 	move.b	d3,(a0)
 	moveq	#0,d0
@@ -152,7 +152,7 @@ _LAB_19e7c:
 	bne.w	_LAB_19edc
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	cmpi.w	#1,d0
 	addq.w	#4,sp
 	bne.w	_LAB_19edc

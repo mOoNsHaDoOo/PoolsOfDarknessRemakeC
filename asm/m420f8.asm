@@ -18,7 +18,7 @@
 ;----------------------------------------------------------------------
 _FUN_420f8:
 	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addq.w	#4,sp
 	addq.w	#2,d0
 	move.w	d0,-(sp)

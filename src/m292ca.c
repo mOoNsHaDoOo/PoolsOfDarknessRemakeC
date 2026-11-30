@@ -36,7 +36,7 @@ BYTE FUN_292ca(Player *p1)
   
   cVar3 = '\0';
   for (uVar2 = 0; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-    cVar1 = FUN_2a6c6(p1,(UWORD)(UBYTE)(&DAT_71d9e)[(WORD)uVar2],auStack_8);
+    cVar1 = FindEffect(p1,(UWORD)(UBYTE)(&DAT_71d9e)[(WORD)uVar2],auStack_8);
     if (cVar1 != '\0') {
       cVar3 = 1;
     }
@@ -57,20 +57,20 @@ BYTE FUN_29312(Player *p1)
   
   p1->movement = p1->movement_base;
   for (p2 = p1->items; p2 != (Item *)0x0; p2 = p2->next) {
-    if (p2->unk_035 != 0) {
+    if (p2->readied != 0) {
       FUN_2888c(p1,p2->name);
     }
   }
   FUN_289d6(p1);
-  cVar1 = FUN_2a6c6(p1,0x27,auStack_8);
+  cVar1 = FindEffect(p1,0x27,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = p1->movement * 2;
   }
-  cVar1 = FUN_2a6c6(p1,0x2a,auStack_8);
+  cVar1 = FindEffect(p1,0x2a,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)p1->movement / 2);
   }
-  cVar1 = FUN_2a6c6(p1,0x4a,auStack_8);
+  cVar1 = FindEffect(p1,0x4a,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = p1->movement * 2;
   }
@@ -89,7 +89,7 @@ BYTE FUN_29312(Player *p1)
 
 /*
  * ByteToText   [$296cc, original module m292ca]
- * called from: FUN_115b0, FUN_14722, FUN_16b92, FUN_17fdc, FUN_1e7b2, FUN_28a28, FUN_28fd4, FUN_2906e ...
+ * called from: FUN_115b0, FUN_14722, FUN_16b92, FUN_17fdc, FUN_1e7b2, FUN_28a28, FUN_30548, FUN_312d2 ...
  */
 LONG ByteToText(WORD p1)
 
@@ -116,7 +116,7 @@ LONG WordToText(WORD p1)
 LONG LongToText(LONG p1)
 
 {
-  FUN_55c14((LONG)&DAT_74a3c,(LONG)LAB_29718 /* "%lu" */,p1);
+  FormatTo((LONG)&DAT_74a3c,(LONG)LAB_29718 /* "%lu" */,p1);
   return (LONG)&DAT_74a3c;
 }
 
@@ -287,7 +287,7 @@ BYTE FUN_29914(Player *p1)
 
 /*
  * FUN_29a4c   [$29a4c, original module m292ca]
- * called from: FUN_17fdc, FUN_22822, FUN_2376e, FUN_2437e, FUN_25442, FUN_46142
+ * called from: CastSpell, DamagePlayer, FUN_17fdc, FUN_22822, FUN_2437e, FUN_25442
  */
 void FUN_29a4c(Player *p1,WORD p2)
 
@@ -299,16 +299,16 @@ void FUN_29a4c(Player *p1,WORD p2)
     if (0x8c < bVar1) {
       return;
     }
-    if (p1->spellbook[(WORD)(UWORD)bVar1] == (UBYTE)p2) break;
+    if (p1->memorized[(WORD)(UWORD)bVar1] == (UBYTE)p2) break;
     bVar1++;
   }
-  p1->spellbook[(WORD)(UWORD)bVar1] = (UBYTE)p2 | 0x80;
+  p1->memorized[(WORD)(UWORD)bVar1] = (UBYTE)p2 | 0x80;
   return;
 }
 
 /*
  * FUN_29a92   [$29a92, original module m292ca]
- * called from: FUN_1930c, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_3190a, FUN_3237a, FUN_3264e, FUN_32a52 ...
+ * called from: DropItemToVault, FUN_1930c, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_3237a, FUN_3264e, FUN_32a52 ...
  */
 void FUN_29a92(Player *p1,Player *p2)
 
@@ -363,32 +363,32 @@ void FUN_29b3c(Player *p1,Player *p2)
 }
 
 /*
- * FUN_29b9e   [$29b9e, original module m292ca]
- * called from: FUN_10b10, FUN_13b8e, FUN_14190, FUN_142c4, FUN_146a4, FUN_173c0, FUN_1895c, FUN_18be8 ...
+ * ShowStatus   [$29b9e, original module m292ca]
+ * called from: AskAreYouSure, AskLoseScrollSpells, BeginCasting, CastSpell, DropItemToVault, FUN_10b10, FUN_13b8e, FUN_14190 ...
  */
-void FUN_29b9e(LONG p1)
+void ShowStatus(LONG p1)
 
 {
-  FUN_381ee();
+  ClearStatusLine();
   PrintAt(0,0x18,10,6,(LONG)LAB_29bca /* "%s" */,p1);
   FUN_2d508();
-  FUN_381ee();
+  ClearStatusLine();
   return;
 }
 
 /*
- * FUN_29bce   [$29bce, original module m292ca]
- * called from: FUN_103be, FUN_104ee, FUN_108f4, FUN_10b10, FUN_113f4, FUN_11f2e, FUN_13546, FUN_1662c ...
+ * PlayerMessage   [$29bce, original module m292ca]
+ * called from: ApplySpellEffect, BandageDying, BeginCasting, CampCastMenu, CastSpellMessage, CureEffect, DamagePlayer, DrainLevels ...
  */
-void FUN_29bce(Player *p1,UBYTE *p2,WORD p3,WORD p4)
+void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
   WORD p2_00;
   
   if (DAT_75b12 == 5) {
-    FUN_2d546(0x17,p3 & 0xff,0x26,0x15);
-    FUN_29cde(p1,0x17,p3 & 0xff,0);
-    FUN_2cde2(0x17,(p3 & 0xffU) + 1,0x26,0x15,10,0,1,p2);
+    ClearTextArea(0x17,p3 & 0xff,0x26,0x15);
+    PrintPlayerName(p1,0x17,p3 & 0xff,0);
+    PrintTextBox(0x17,(p3 & 0xffU) + 1,0x26,0x15,10,0,1,p2);
   }
   else {
     if (DAT_75b8a == '\0') {
@@ -397,9 +397,9 @@ void FUN_29bce(Player *p1,UBYTE *p2,WORD p3,WORD p4)
     else {
       p2_00 = 0x12;
     }
-    FUN_2d546(1,p2_00,0x26,0x16);
-    FUN_29cde(p1,1,p2_00 + 1,0);
-    FUN_2cde2(1,p2_00 + 2,0x26,0x16,10,0,1,p2);
+    ClearTextArea(1,p2_00,0x26,0x16);
+    PrintPlayerName(p1,1,p2_00 + 1,0);
+    PrintTextBox(1,p2_00 + 2,0x26,0x16,10,0,1,p2);
   }
   if ((BYTE)p4 != '\0') {
     FUN_2d508();
@@ -410,16 +410,16 @@ void FUN_29bce(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_29ca6   [$29ca6, original module m292ca]
- * called from: FUN_113f4, FUN_115b0, FUN_12566, FUN_12dec, FUN_132b2, FUN_1662c, FUN_17372, FUN_17fdc ...
+ * called from: ApplySpellEffect, AskStopResting, CastSpell, CastSpellMessage, DamagePlayer, FUN_113f4, FUN_115b0, FUN_12566 ...
  */
 void FUN_29ca6(void)
 
 {
   if (DAT_75b12 == 5) {
-    FUN_2d546(0x17,10,0x26,0x15);
+    ClearTextArea(0x17,10,0x26,0x15);
   }
   else {
-    FUN_2d546(1,0x12,0x26,0x16);
+    ClearTextArea(1,0x12,0x26,0x16);
   }
   return;
 }
@@ -440,7 +440,7 @@ void FUN_29d7e(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_29dd6   [$29dd6, original module m292ca]
- * called from: FUN_19fd4, FUN_1c09e, FUN_24fa8, FUN_25554, FUN_2646a, FUN_2a510, FUN_41bb0, FUN_41e5a ...
+ * called from: CastSpell, FUN_19fd4, FUN_1c09e, FUN_24fa8, FUN_25554, FUN_2646a, FUN_2a510, FUN_41bb0 ...
  */
 void FUN_29dd6(WORD p1)
 
@@ -484,10 +484,10 @@ void FUN_29e4a(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5)
 }
 
 /*
- * FUN_2a6c6   [$2a6c6, original module m292ca]
- * called from: FUN_11862, FUN_11f2e, FUN_1349a, FUN_169ca, FUN_17710, FUN_185cc, FUN_1b680, FUN_20cbc ...
+ * FindEffect   [$2a6c6, original module m292ca]
+ * called from: ApplySpellEffect, CureEffect, FUN_11862, FUN_11f2e, FUN_1349a, FUN_169ca, FUN_17710, FUN_185cc ...
  */
-BYTE FUN_2a6c6(Player *p1,WORD p2,UBYTE *p3)
+BYTE FindEffect(Player *p1,WORD p2,UBYTE *p3)
 
 {
   UBYTE bVar1;
@@ -507,7 +507,7 @@ BYTE FUN_2a6c6(Player *p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_2a704   [$2a704, original module m292ca]
- * called from: FUN_17fdc, FUN_2186a, FUN_2376e
+ * called from: DamagePlayer, FUN_17fdc, ShowDamage
  */
 void FUN_2a704(Player *p1,WORD p2)
 
@@ -532,7 +532,7 @@ void FUN_2a704(Player *p1,WORD p2)
     else {
       p1->status = 5;
       if (DAT_75b12 == 5) {
-        p1->turn->unk_010 = (UBYTE)uVar2;
+        p1->turn->rounds_below_zero = (UBYTE)uVar2;
       }
     }
   }
@@ -558,20 +558,20 @@ void FUN_2a704(Player *p1,WORD p2)
  * FUN_2a7be   [$2a7be, original module m292ca]
  * called from: FUN_25222, FUN_40606, FUN_41ff4, FUN_42410, FUN_42f08
  */
-void FUN_2a7be(UBYTE *p1)
+void FUN_2a7be(Player *p1)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  if (p1[0x191] == p1[0x81]) {
+  if (p1->hp == p1->hp_max) {
     strcpy((LONG)auStack_2d,(LONG)LAB_2a830 /* "is fully healed" */);
   }
   else {
     strcpy((LONG)auStack_2d,(LONG)LAB_2a840 /* "is partially healed" */);
   }
-  FUN_29bce((Player *)p1,auStack_2d,10,1);
+  PlayerMessage(p1,auStack_2d,10,1);
   if (DAT_75b12 != 5) {
-    FUN_28cbc((Player *)p1,(WORD)((Player *)p1 == CurrentPlayer));
+    FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
   }
   return;
 }

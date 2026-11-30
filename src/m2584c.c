@@ -28,31 +28,33 @@ void FUN_2584c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_2585a   [$2585a, original module m2584c]
  * called from: FUN_26a40
  */
-void FUN_2585a(UBYTE *p1)
+void FUN_2585a(Player *p1)
 
 {
+  UWORD uVar1;
   UBYTE *p2;
-  ULONG uVar1;
+  ULONG uVar2;
   
   if (((DAT_76ad2 & 1) == 0) || ((DAT_76ad2 & 8) == 0)) {
     if ((DAT_76ad2 & 4) == 0) {
       FUN_23fae(0);
     }
     else {
-      AddEffect((Player *)p1,0x2a,3,0xff,0);
-      uVar1 = 0xa0001;
+      AddEffect(p1,0x2a,3,0xff,0);
+      uVar2 = 0xa0001;
       p2 = (UBYTE *)FormatText((LONG)LAB_25919 /* "is %s" */,DAT_72050);
-      FUN_29bce((Player *)p1,p2,(WORD)((ULONG)uVar1 >> 0x10),(WORD)uVar1);
+      PlayerMessage(p1,p2,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
       FUN_23fae(0);
     }
   }
   else {
-    FUN_29bce((Player *)p1,"Is Healed.",10,1);
-    if ((UWORD)(UBYTE)p1[0x81] < DAT_76ad0 + (UWORD)(UBYTE)p1[0x191]) {
-      p1[0x191] = p1[0x81];
+    PlayerMessage(p1,"Is Healed.",10,1);
+    uVar1 = DAT_76ad0 + (UWORD)p1->hp;
+    if (p1->hp_max < uVar1) {
+      p1->hp = p1->hp_max;
     }
     else {
-      p1[0x191] = (BYTE)(DAT_76ad0 + (UWORD)(UBYTE)p1[0x191]);
+      p1->hp = (UBYTE)uVar1;
     }
     FUN_23fae(0);
   }

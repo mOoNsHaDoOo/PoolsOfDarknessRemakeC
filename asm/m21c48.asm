@@ -4,21 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_22124
+	xdef	_CallEffectHandler
 	xdef	_FUN_22822
 	xref	_FUN_21c48
 	xref	_FUN_21cda
 	xref	_FUN_21e06
-	xref	_FUN_21e98
+	xref	_RemoveEffect
 	xref	_FUN_21f76
 	xref	_FUN_21fee
 	xref	_FUN_22176
-	xref	_FUN_22e88
-	xref	_FUN_22f4e
+	xref	_SavingThrow
+	xref	_RollDice
 	xref	_FUN_22f82
 	xref	_AddEffect
-	xref	_FUN_2376e
-	xref	_FUN_23ab6
+	xref	_DamagePlayer
+	xref	_ApplySpellEffect
 	xref	_ALV_7020a
 	xref	_ALV_70222
 	xref	_ALV_7024c
@@ -48,18 +48,18 @@
 
 ; _FUN_21e06 [$21e06-$21e98] is implemented in C (src/)
 
-; _FUN_21e98 [$21e98-$21f76] is implemented in C (src/)
+; _RemoveEffect [$21e98-$21f76] is implemented in C (src/)
 
 ; _FUN_21f76 [$21f76-$21fee] is implemented in C (src/)
 
 ; _FUN_21fee [$21fee-$22124] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_22124   [$22124]
-; called from: $70104, _FUN_21e98, _FUN_21fee, _FUN_22822, _FUN_248b2, _FUN_248f4, _FUN_31fb6, _FUN_40726 ...
+; _CallEffectHandler   [$22124]
+; called from: $70104, _FUN_21fee, _FUN_22822, _FUN_248b2, _FUN_248f4, _FUN_31fb6, _FUN_40726, _FUN_40e26 ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr, 14(sp) byte
 ;----------------------------------------------------------------------
-_FUN_22124:
+_CallEffectHandler:
 	movem.l	d2/a2-a3,-(sp)
 	movea.l	18(sp),a2
 	movea.l	22(sp),a3
@@ -159,7 +159,7 @@ _LAB_228c2:
 	pea	-6(a5)
 	move.w	#$1f,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_22a2a
@@ -171,7 +171,7 @@ _LAB_228c2:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22e88
+	jsr	_SavingThrow
 	move.b	d0,d2
 	tst.b	d2
 	addq.w	#8,sp
@@ -186,18 +186,18 @@ _LAB_228c2:
 	move.w	#$ff,-(sp)
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_22f4e
+	jsr	_RollDice
 	addq.w	#4,sp
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	#$1e,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_23ab6
+	jsr	_ApplySpellEffect
 	clr.l	-10(a5)
 	pea	-10(a5)
 	move.w	#$1e,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_229be
@@ -205,7 +205,7 @@ _LAB_228c2:
 	move.l	-6(a5),-(sp)
 	move.l	8(a5),-(sp)
 	move.w	#$1e,-(sp)
-	jsr	_FUN_22124(pc)
+	jsr	_CallEffectHandler(pc)
 	movea.l	8(a5),a0
 	movea.l	64(a0),a0
 	tst.b	(a0)
@@ -215,7 +215,7 @@ _LAB_228c2:
 	move.w	#$c,-(sp)
 	pea	_LAB_22c72(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	8(a5),a0
 	movea.l	64(a0),a0
 	moveq	#0,d0
@@ -240,17 +240,17 @@ _LAB_229c4:
 	move.w	#$ff,-(sp)
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_22f4e
+	jsr	_RollDice
 	addq.w	#4,sp
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	#$1f,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_23ab6
+	jsr	_ApplySpellEffect
 	pea	-6(a5)
 	move.w	#$1f,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_22a26
@@ -258,7 +258,7 @@ _LAB_229c4:
 	move.l	-6(a5),-(sp)
 	move.l	8(a5),-(sp)
 	move.w	#$1f,-(sp)
-	jsr	_FUN_22124(pc)
+	jsr	_CallEffectHandler(pc)
 	lea	12(sp),sp
 _LAB_22a26:
 	move.l	a2,_CurrentPlayer(a4)
@@ -283,7 +283,7 @@ _LAB_22a60:
 	move.w	#$a,-(sp)
 	pea	_LAB_22c9b(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
@@ -301,7 +301,7 @@ _LAB_22aa2:
 	move.w	#$fffc,-(sp)
 	clr.w	-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22e88
+	jsr	_SavingThrow
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_22af4
@@ -309,7 +309,7 @@ _LAB_22aa2:
 	move.w	#$a,-(sp)
 	pea	_LAB_22cb1(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
@@ -328,7 +328,7 @@ _LAB_22af8:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22e88
+	jsr	_SavingThrow
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_22b48
@@ -336,7 +336,7 @@ _LAB_22af8:
 	move.w	#$a,-(sp)
 	pea	_LAB_22cc7(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
@@ -361,7 +361,7 @@ _LAB_22b4a:
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_2376e
+	jsr	_DamagePlayer
 	lea	10(sp),sp
 	bra.w	_LAB_22b90
 _JTAB_22b72:
@@ -400,7 +400,7 @@ _LAB_22b94:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_22e88
+	jsr	_SavingThrow
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_22c14
@@ -409,7 +409,7 @@ _LAB_22bde:
 	move.w	#$a,-(sp)
 	pea	_LAB_22cdd(pc)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -419,7 +419,7 @@ _LAB_22bde:
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_2376e
+	jsr	_DamagePlayer
 	lea	22(sp),sp
 _LAB_22c14:
 	bra.w	_LAB_22c5a
@@ -432,7 +432,7 @@ _LAB_22c16:
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_2376e
+	jsr	_DamagePlayer
 	lea	10(sp),sp
 	bra.w	_LAB_22c5a
 _LAB_22c38:

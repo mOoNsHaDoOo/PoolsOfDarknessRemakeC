@@ -171,7 +171,7 @@ _LAB_3ca74:
 	move.b	d2,d0
 	bra.w	_LAB_3cbd4
 _LAB_3cab0:
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	move.b	#1,_DAT_7695a(a4)
 	bra.w	_LAB_3cbe4
 _LAB_3cabe:
@@ -221,7 +221,7 @@ _LAB_3cb2c:
 	movea.l	_CurrentPlayer(a4),a0
 	tst.b	94(a0)
 	bne.w	_LAB_3cb3a
-	jsr	_ALV_70012(a4)                     ; far call -> _FUN_104ee
+	jsr	_ALV_70012(a4)                     ; far call -> _CampCastMenu
 _LAB_3cb3a:
 	bra.w	_LAB_3cbe4
 _LAB_3cb3e:
@@ -433,7 +433,7 @@ _LAB_3cd7c:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	tst.b	_DAT_7695a(a4)
 	addq.w	#8,sp
 	bne.w	_LAB_3ce08
@@ -466,7 +466,7 @@ _LAB_3cd7c:
 	move.b	d2,d0
 	bra.w	_LAB_3cdfc
 _LAB_3cdec:
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	move.b	#1,_DAT_7695a(a4)
 	bra.w	_LAB_3ce04
 _LAB_3cdf8:
@@ -484,7 +484,7 @@ _LAB_3ce08:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	pea	-2(a5)
 	move.w	#4,-(sp)
 	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
@@ -584,7 +584,7 @@ _LAB_3cf00:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.b	#1,_DAT_77a05(a4)
 	addq.w	#8,sp
 _LAB_3cf22:

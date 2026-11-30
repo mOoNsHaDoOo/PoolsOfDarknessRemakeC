@@ -18,7 +18,7 @@ void FUN_40e26(void)
 
 {
   FUN_45e88((UWORD)DAT_758e2,0,1,0,0,(LONG)LAB_40e56);
-  FUN_22124(0x17,DAT_757f2,(Player *)0x0,0);
+  CallEffectHandler(0x17,DAT_757f2,(Player *)0x0,0);
   return;
 }
 

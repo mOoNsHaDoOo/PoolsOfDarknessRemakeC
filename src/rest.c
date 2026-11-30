@@ -10,7 +10,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-#define SPELLBOOK_SIZE   0x8d   /* entries in Player.spellbook */
+#define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
 #define SPELL_SELECTED   0x80   /* high bit: selected for memorizing/scribing */
 #define SPELL_ID_MASK    0x7f
 #define ITEM_CONTAINER   'I'    /* Item.type: holds other spell items */
@@ -33,9 +33,9 @@ WORD PlayerMemorizeMinutes(struct Player *pl)
     UBYTE flag;
     struct Item *it, *holder;
 
-    for (i = 0; i <= SPELLBOOK_SIZE - 1; i++) {
-        if ((pl->spellbook[i] & SPELL_SELECTED) && pl->active) {
-            lvl = SPELL_LEVEL(pl->spellbook[i]);
+    for (i = 0; i <= MEMORIZED_SIZE - 1; i++) {
+        if ((pl->memorized[i] & SPELL_SELECTED) && pl->active) {
+            lvl = SPELL_LEVEL(pl->memorized[i]);
             if (lvl > book_max)
                 book_max = lvl;
             book_sum += lvl;
@@ -90,8 +90,8 @@ void ComputeRestTime(UBYTE *result)
     RestTensOfMinutes = (minutes % 60) / 10;
     RestMinutes       = minutes % 10;
 
-    *result = (UBYTE)FUN_132b2(1);
-    FUN_553be(&RestTimeField, 0xe, 0);
+    *result = (UBYTE)AskStopResting(1);
+    SetMem(&RestTimeField, 0xe, 0);
     FUN_2ad2e();
 }
 

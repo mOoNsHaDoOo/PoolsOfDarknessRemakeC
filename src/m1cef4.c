@@ -46,10 +46,10 @@ void FUN_1cf34(WORD p1,WORD p2)
 
 {
   if (p2 == 1) {
-    CurrentPlayer->unk_0be = 1;
+    CurrentPlayer->icon_size = 1;
   }
   else if (p2 == 2) {
-    CurrentPlayer->unk_0be = 2;
+    CurrentPlayer->icon_size = 2;
   }
   FUN_355c2(1);
   FUN_1c7f4(1,2);
@@ -87,7 +87,7 @@ void FUN_1d21c(void)
 
 {
   FUN_34060();
-  DAT_76e77 = CurrentPlayer->unk_0bb;
+  DAT_76e77 = CurrentPlayer->icon_head;
   DAT_749b2 = 1;
   return;
 }
@@ -100,7 +100,7 @@ void FUN_1d232(void)
 
 {
   FUN_34060();
-  DAT_76e7c = CurrentPlayer->unk_0bc;
+  DAT_76e7c = CurrentPlayer->icon_body;
   DAT_749b2 = 2;
   return;
 }

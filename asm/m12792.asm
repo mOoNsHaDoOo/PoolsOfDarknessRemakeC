@@ -45,7 +45,7 @@ _FUN_127fa:
 	move.w	#1,-(sp)
 	move.w	#$3d,-(sp)
 	pea	_DAT_75b44(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	addq.w	#8,sp
 	bra.w	_LAB_1284a
 _LAB_1281a:
@@ -143,7 +143,7 @@ _LAB_128ea:
 	move.b	(a2),d0
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	movea.l	d4,a2
 	lea	10(sp),sp
 _LAB_12902:
@@ -170,7 +170,7 @@ _LAB_1291c:
 
 ;----------------------------------------------------------------------
 ; _FUN_129f6   [$129f6]
-; called from: $70026, _FUN_132b2, _FUN_14190, _FUN_2f498, _FUN_3c8c0, _FUN_3c992, _FUN_3ca36
+; called from: $70026, _AskStopResting, _FUN_14190, _FUN_2f498, _FUN_3c8c0, _FUN_3c992, _FUN_3ca36
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_129f6:
@@ -244,7 +244,7 @@ _LAB_12a76:
 
 ;----------------------------------------------------------------------
 ; _FUN_12a96   [$12a96]
-; called from: _FUN_12cda, _FUN_132b2
+; called from: _AskStopResting, _FUN_12cda
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_12a96:
@@ -291,7 +291,7 @@ _LAB_12af8:
 	bne.w	_LAB_12b10
 	move.w	#$e,-(sp)
 	pea	_RestTimeField(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	moveq	#0,d5
 	addq.w	#6,sp
 	bra.w	_LAB_12b5e
@@ -356,7 +356,7 @@ _LAB_12bc6:
 
 ;----------------------------------------------------------------------
 ; _FUN_12bca   [$12bca]
-; called from: _FUN_12cda, _FUN_12dec, _FUN_12e80, _FUN_12f56, _FUN_132b2
+; called from: _AskStopResting, _FUN_12cda, _FUN_12dec, _FUN_12e80, _FUN_12f56
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_12bca:

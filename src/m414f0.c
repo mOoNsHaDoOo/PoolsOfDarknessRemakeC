@@ -24,9 +24,9 @@ void FUN_414f0(void)
   p6 = FormatText((LONG)LAB_4154c /* "is %s" */,(WORD)((ULONG)DAT_72030 >> 0x10),(WORD)DAT_72030
                  );
   FUN_45e88((UWORD)DAT_758e2,0,1,0,0,p6);
-  cVar1 = FUN_2a6c6(DAT_757f2,0x22,(UBYTE *)&local_8);
+  cVar1 = FindEffect(DAT_757f2,0x22,(UBYTE *)&local_8);
   if (cVar1 != '\0') {
-    FUN_22124(0x22,DAT_757f2,local_8,0);
+    CallEffectHandler(0x22,DAT_757f2,local_8,0);
   }
   return;
 }

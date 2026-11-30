@@ -25,7 +25,7 @@ void FUN_40cf0(void)
     DAT_757f2 = (Player *)0x0;
   }
   else {
-    cVar1 = FUN_2a6c6(DAT_757f2,0x37,auStack_8);
+    cVar1 = FindEffect(DAT_757f2,0x37,auStack_8);
     if (cVar1 != '\0') {
       if (p1->hp == 0) {
         p1->hp = 1;

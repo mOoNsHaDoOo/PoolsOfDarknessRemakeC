@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_4461e
-	xdef	_FUN_44742
+	xdef	_CastSpellMessage
 	xref	_ItemHoldsSpells
 	xref	_ALV_70210
 	xref	_ALV_70222
@@ -98,7 +98,7 @@ _LAB_4467c:
 	move.w	#$46,-(sp)
 	move.l	a3,-(sp)
 	move.l	66(a3),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	clr.l	66(a3)
 	move.l	d5,42(a3)
 	lea	10(sp),sp
@@ -153,11 +153,11 @@ _LAB_4473e:
 	bra.w	_LAB_44676
 
 ;----------------------------------------------------------------------
-; _FUN_44742   [$44742]
-; called from: $7066e, _FUN_12e80, _FUN_12f56, _FUN_46142
+; _CastSpellMessage   [$44742]
+; called from: $7066e, _CastSpell, _FUN_12e80, _FUN_12f56
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_44742:
+_CastSpellMessage:
 	movem.l	d2/a2,-(sp)
 	movea.l	12(sp),a2
 	move.b	21(sp),d2
@@ -167,7 +167,7 @@ _FUN_44742:
 	move.w	#$a,-(sp)
 	pea	_LAB_44814(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	jsr	_ALV_704c8(a4)                     ; far call -> _FUN_38244
 	moveq	#0,d0
 	move.b	d2,d0
@@ -190,19 +190,19 @@ _LAB_4479c:
 	move.w	#$26,-(sp)
 	move.w	#$12,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	clr.w	-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
+	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
 	move.l	34(sp),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#$13,-(sp)
 	lea	96(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	addq.w	#4,sp
 	addq.w	#2,d0
 	move.w	d0,-(sp)

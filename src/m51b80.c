@@ -19,19 +19,19 @@ LONG FUN_51b80(Player *p1,WORD p2)
   LONG lVar1;
 
   
-  FUN_553a0(p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
+  MoveMem((UBYTE *)p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] == 0x474c4942) {
     if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 8)) <= p2)) {
-      FUN_4e5b8((LONG)LAB_51c24 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
+      ShowError((LONG)LAB_51c24 /* "Invalid item (%d/%d)" */,p2,(*(WORD *)((UBYTE *)frame_ + 8)));
       lVar1 = 0;
     }
     else {
-      FUN_553a0((Player *)(p1->readied + (LONG)p2 + 1),(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),4);
+      MoveMem((UBYTE *)(p1->readied + (LONG)p2 + 1),(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 16)),4);
       lVar1 = (LONG)p1->readied + (*(LONG *)((UBYTE *)frame_ + 16)) + -0xc;
     }
   }
   else {
-    FUN_4e5b8((LONG)LAB_51c06 /* "LBIBase: Invalid Library File" */);
+    ShowError((LONG)LAB_51c06 /* "LBIBase: Invalid Library File" */);
     lVar1 = 0;
   }
   return lVar1;

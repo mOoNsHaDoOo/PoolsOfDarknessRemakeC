@@ -24,7 +24,7 @@ void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
     if (cVar2 != '\0') {
       return;
     }
-    FUN_4f5ee(1,(WORD)(BYTE)p1,(LONG)p2);
+    AskForDisk(1,(WORD)(BYTE)p1,(LONG)p2);
     FUN_4e376();
     FUN_4e2be();
     while (cVar2 = FUN_4e29c(), cVar2 == '\0') {
@@ -38,7 +38,7 @@ void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
     else {
       sVar1 = FUN_59f68();
     }
-    FUN_4f5ee(0,0,0);
+    AskForDisk(0,0,0);
     if (sVar1 == 0x51) {
       FUN_4e276();
       FUN_5ab88(1);
@@ -48,7 +48,7 @@ void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
         return;
       }
       if (sVar1 == 0x3f) {
-        FUN_4e5b8((LONG)LAB_4fb88 /* "On '%s'" */,(LONG)p2);
+        ShowError((LONG)LAB_4fb88 /* "On '%s'" */,(LONG)p2);
       }
     }
     if ((BYTE)p1 == 'S') {

@@ -676,7 +676,7 @@ _FUN_1980a:
 	movea.l	12(a5),a2
 	move.w	#4,-(sp)
 	pea	_DAT_757ee(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.b	#1,(a2)
 	clr.b	_DAT_76c52(a4)
 	clr.b	_DAT_76c53(a4)
@@ -715,7 +715,7 @@ _LAB_1987e:
 _LAB_1989a:
 	move.w	#4,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,-2(a5)
 	addq.w	#4,sp
 _LAB_198ac:
@@ -853,7 +853,7 @@ _LAB_199be:
 	bra.w	_LAB_199da
 _LAB_199d0:
 	pea	_LAB_19d00(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_199da:
 	move.l	-12(a5),-(sp)
@@ -1085,12 +1085,12 @@ _LAB_19c2c:
 	cmpa.l	_CurrentPlayer(a4),a0
 	bne.w	_LAB_19c46
 	pea	_LAB_19d16(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 	bra.w	_LAB_19c50
 _LAB_19c46:
 	pea	_LAB_19d2d(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_19c50:
 	bra.w	_LAB_19c5e

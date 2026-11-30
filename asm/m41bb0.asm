@@ -72,7 +72,7 @@ _LAB_41c20:
 	bls.w	_LAB_41e4e
 	move.w	#$18,-(sp)
 	pea	-58(a5)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.w	d7,-58(a5)
 	move.w	a2,-56(a5)
 	move.w	d7,d0
@@ -194,7 +194,7 @@ _LAB_41d70:
 	move.b	#$ff,-4(a5)
 	move.w	#$18,-(sp)
 	pea	-34(a5)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.w	d7,-34(a5)
 	move.w	a2,-32(a5)
 	move.w	-8(a5),-30(a5)
@@ -286,14 +286,14 @@ _FUN_41e5a:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	addq.w	#8,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.w	#2,-(sp)
 	move.w	12(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7015c(a4)                     ; far call -> _FUN_2376e
+	jsr	_ALV_7015c(a4)                     ; far call -> _DamagePlayer
 	move.w	#$14,-(sp)
 	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
 	lea	12(sp),sp

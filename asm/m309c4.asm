@@ -42,7 +42,7 @@ _ShowCharacterSheet:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
+	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
 	pea	_LAB_30ec0(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
@@ -344,7 +344,7 @@ _LAB_30d26:
 	move.w	#$a,-(sp)
 	move.w	#7,-(sp)
 	pea	-81(a5)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	addq.w	#4,sp
 	moveq	#$14,d1
 	sub.w	d0,d1

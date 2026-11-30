@@ -35,8 +35,8 @@ void FUN_10158(Player *p1)
   UWORD uVar1;
   
   for (uVar1 = 0; (UBYTE)uVar1 < 0x8d; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
-    if ((p1->spellbook[(WORD)uVar1] & 0x80) != 0) {
-      p1->spellbook[(WORD)uVar1] = 0;
+    if ((p1->memorized[(WORD)uVar1] & 0x80) != 0) {
+      p1->memorized[(WORD)uVar1] = 0;
     }
   }
   p1->rest_flag = 0;
@@ -110,9 +110,9 @@ BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
   
   bVar2 = 0;
   for (uVar3 = 0; (UBYTE)uVar3 < 0x8d; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-    if (((CurrentPlayer->spellbook[(WORD)uVar3] != 0) &&
-        (SpellTable[(WORD)(CurrentPlayer->spellbook[(WORD)uVar3] & 0x7f)].spell_level == (UBYTE)p1)) &&
-       (SpellTable[(WORD)(CurrentPlayer->spellbook[(WORD)uVar3] & 0x7f)].spell_class == (UBYTE)p2)) {
+    if (((CurrentPlayer->memorized[(WORD)uVar3] != 0) &&
+        (SpellTable[(WORD)(CurrentPlayer->memorized[(WORD)uVar3] & 0x7f)].spell_level == (UBYTE)p1)) &&
+       (SpellTable[(WORD)(CurrentPlayer->memorized[(WORD)uVar3] & 0x7f)].spell_class == (UBYTE)p2)) {
       bVar2++;
     }
   }
@@ -151,7 +151,7 @@ BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_103be   [$103be, original module m10000]
- * called from: FUN_104ee, FUN_108f4, FUN_10b10
+ * called from: CampCastMenu, FUN_108f4, FUN_10b10
  */
 BYTE FUN_103be(WORD p1)
 
@@ -179,7 +179,7 @@ BYTE FUN_103be(WORD p1)
   }
   bVar2 = local_2d[0] != '\0';
   if (bVar2) {
-    FUN_29bce(CurrentPlayer,local_2d,10,1);
+    PlayerMessage(CurrentPlayer,local_2d,10,1);
   }
   return !bVar2;
 }

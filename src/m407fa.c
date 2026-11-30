@@ -68,12 +68,12 @@ switchD_00040894_caseD_0:
     DAT_77b7a = 0x16;
   }
   cVar2 = FUN_23226(p1,(UWORD)DAT_77b7a,(UWORD)DAT_77b7b,&(*(UBYTE *)((UBYTE *)frame_ + 7)));
-  if (((cVar2 == '\0') || (cVar2 = FUN_2a6c6(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) ||
-     (cVar2 = FUN_2a6c6(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) {
-    FUN_29bce(p1,"is unaffected",10,1);
+  if (((cVar2 == '\0') || (cVar2 = FindEffect(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) ||
+     (cVar2 = FindEffect(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) {
+    PlayerMessage(p1,"is unaffected",10,1);
     return;
   }
-  FUN_29bce(p1,"is stronger",10,1);
+  PlayerMessage(p1,"is stronger",10,1);
   p5 = 1;
   p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
   p3 = FUN_45db4((UWORD)DAT_758e2);

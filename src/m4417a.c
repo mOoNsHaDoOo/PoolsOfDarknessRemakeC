@@ -71,8 +71,8 @@ void FUN_4417a(void)
         if (((cVar1 < '2') && (-1 < cVar1)) && ((cVar2 < 0x19 && (-1 < cVar2)))) {
           FUN_48eda((WORD)cVar1,(WORD)cVar2,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 4)));
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(BYTE *)((UBYTE *)frame_ + 4)) == (*(BYTE *)((UBYTE *)frame_ + 2)))) {
-            bVar4 = FUN_49610(pPVar7);
-            (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->unk_082 & 7;
+            bVar4 = CombatantIndex(pPVar7);
+            (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->combat_size & 7;
             *(WORD *)(&DAT_7629c + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar1;
             *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
             cVar5 = FUN_23c32(pPVar7,(UWORD)pPVar7->hp_max,(LONG)LAB_4434e /* "gates in" */);
@@ -90,7 +90,7 @@ void FUN_4417a(void)
     }
   } while (!bVar3);
   if ((*(BYTE *)((UBYTE *)frame_ + 5)) == '\0') {
-    FUN_29bce(CurrentPlayer,"summons is not answered",10,1);
+    PlayerMessage(CurrentPlayer,"summons is not answered",10,1);
   }
   return;
 }

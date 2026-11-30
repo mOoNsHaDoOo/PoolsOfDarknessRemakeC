@@ -46,13 +46,13 @@ WORD FUN_4ea98(WORD p1,WORD p2,UBYTE *p3,WORD p4)
   else {
     p3_00 = 1;
   }
-  sVar1 = FUN_5601a(p2);
+  sVar1 = Abs(p2);
   for (uVar3 = (ULONG)(UWORD)-sVar1; (WORD)uVar3 < -9; uVar3 = (LONG)(WORD)uVar3 / 10 & 0xffff) {
     p3_00++;
   }
   if (p3 != (UBYTE *)0x0) {
-    FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)LAB_4eb40 /* "%r" */,(LONG)p3,(WORD)((ULONG)&p4 >> 0x10),
-              (WORD)&p4);
+    FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)LAB_4eb40 /* "%r" */,(LONG)p3,(WORD)((ULONG)&p4 >> 0x10),
+             (WORD)&p4);
   }
   while( true ) {
     ((UBYTE *)((UBYTE *)frame_ + 0))[0] = 0;
@@ -94,7 +94,7 @@ WORD FUN_4eb62(WORD p1)
   
   uVar1 = DAT_77d94;
   DAT_77d94 = DAT_7503a;
-  sVar2 = FUN_4e442(p1);
+  sVar2 = RandomBelow(p1);
   DAT_7503a = DAT_77d94;
   DAT_77d94 = uVar1;
   return sVar2;
@@ -263,16 +263,16 @@ LONG FUN_4f100(WORD p1)
   ULONG uVar1;
   WORD sVar2;
   
-  FUN_560a4(p1,(LONG)&DAT_75088,10);
-  FUN_560a4(p1,(LONG)&DAT_7503e,(DAT_75090 + 1) * 2);
+  ReadFile(p1,(LONG)&DAT_75088,10);
+  ReadFile(p1,(LONG)&DAT_7503e,(DAT_75090 + 1) * 2);
   if ((DAT_75092 == 0) &&
      (DAT_75092 = FUN_55b54(*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2)),
      DAT_75092 == 0)) {
-    FUN_4e5b8((LONG)LAB_4f19e /* "Insufficient memory in MLoad" */);
+    ShowError((LONG)LAB_4f19e /* "Insufficient memory in MLoad" */);
     uVar1 = 0;
   }
   else {
-    sVar2 = FUN_560a4(p1,DAT_75092,*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
+    sVar2 = ReadFile(p1,DAT_75092,*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
     uVar1 = (ULONG)(UWORD)(WORD)(sVar2 == *(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
   }
   return uVar1;

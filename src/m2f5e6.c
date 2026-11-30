@@ -82,7 +82,7 @@ void FUN_2f642(void)
     p2 = 0;
     if (pPVar5->active != 0) {
       do {
-        if (pPVar5->spellbook[(WORD)p2] == bVar3) {
+        if (pPVar5->memorized[(WORD)p2] == bVar3) {
           bVar2 = true;
         }
         else if ((UBYTE)p2 < 0x8c) {

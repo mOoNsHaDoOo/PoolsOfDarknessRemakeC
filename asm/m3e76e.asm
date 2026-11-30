@@ -138,7 +138,7 @@ _LAB_3e77e:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	pea	_DAT_77b23(a4)
 	pea	_DAT_779d3(a4)
 	jsr	_ALV_70552(a4)                     ; far call -> _FUN_3c0d2
@@ -319,7 +319,7 @@ _LAB_3e954:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70690(a4)                     ; far call -> _FUN_46142
+	jsr	_ALV_70690(a4)                     ; far call -> _CastSpell
 	lea	10(sp),sp
 	bra.w	_LAB_3ea18
 _LAB_3e96e:
@@ -340,7 +340,7 @@ _LAB_3e988:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.l	_DAT_73442(a4),-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -349,10 +349,10 @@ _LAB_3e988:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	clr.w	-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	42(sp),sp
 	bne.w	_LAB_3e9e0
@@ -363,7 +363,7 @@ _LAB_3e9e0:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	addq.w	#8,sp
 _LAB_3e9f6:
 	bra.w	_LAB_3e9fa

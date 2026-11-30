@@ -28,7 +28,7 @@ BYTE FUN_22cee(Player *p1,WORD p2)
   WORD sVar3;
   
   bVar2 = false;
-  sVar3 = FUN_22f4e(1,0x14);
+  sVar3 = RollDice(1,0x14);
   DAT_76952 = (BYTE)sVar3;
   if (1 < DAT_76952) {
     DAT_77900 = 0x10 < DAT_76952;
@@ -66,7 +66,7 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
   bVar2 = false;
   cVar5 = '\0';
   FUN_230be(p1);
-  sVar3 = FUN_22f4e(1,0x14);
+  sVar3 = RollDice(1,0x14);
   DAT_76952 = (BYTE)sVar3;
   if (1 < DAT_76952) {
     DAT_77900 = 0x10 < DAT_76952;
@@ -114,10 +114,10 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_22e88   [$22e88, original module m22cee]
+ * SavingThrow   [$22e88, original module m22cee]
  * called from: FUN_1c188, FUN_22822, FUN_23f46, FUN_247b8, FUN_248f4, FUN_24fa8, FUN_2529a, FUN_2535a ...
  */
-BYTE FUN_22e88(Player *p1,WORD p2,WORD p3)
+BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -127,9 +127,9 @@ BYTE FUN_22e88(Player *p1,WORD p2,WORD p3)
   
   cVar1 = (BYTE)p2;
   DAT_77901 = 1;
-  sVar2 = FUN_22f4e(1,0x14);
+  sVar2 = RollDice(1,0x14);
   DAT_77902 = (UBYTE)sVar2;
-  cVar3 = FUN_2a6c6(p1,0x76,auStack_8);
+  cVar3 = FindEffect(p1,0x76,auStack_8);
   if (cVar3 != '\0') {
     DAT_77902 = 1;
   }
@@ -140,10 +140,10 @@ BYTE FUN_22e88(Player *p1,WORD p2,WORD p3)
     DAT_77901 = true;
   }
   else {
-    DAT_77902 = (BYTE)p3 + p1->unk_0c9 + DAT_77902;
+    DAT_77902 = (BYTE)p3 + p1->save_bonus + DAT_77902;
     DAT_77903 = cVar1;
     FUN_22176(0xc,(UBYTE *)&p1);
-    DAT_77901 = *(UBYTE *)((LONG)(p1->ability + 9) + (LONG)(WORD)cVar1 + 1) <= DAT_77902;
+    DAT_77901 = p1->saving_throw[(WORD)cVar1] <= DAT_77902;
   }
   return DAT_77901;
 }
@@ -158,13 +158,13 @@ WORD FUN_22f82(WORD p1,WORD p2)
   UWORD uVar1;
   
   DAT_77904 = (UBYTE)p1;
-  uVar1 = FUN_22f4e(p1 & 0xff,p2 & 0xff);
+  uVar1 = RollDice(p1 & 0xff,p2 & 0xff);
   return uVar1 & 0xff;
 }
 
 /*
  * AddEffect   [$22fac, original module m22cee]
- * called from: FUN_1da82, FUN_1e524, FUN_22822, FUN_233ac, FUN_23ab6, FUN_23fd0, FUN_24d2a, FUN_24da8 ...
+ * called from: ApplySpellEffect, FUN_1da82, FUN_1e524, FUN_22822, FUN_233ac, FUN_23fd0, FUN_24d2a, FUN_24da8 ...
  */
 void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -191,7 +191,7 @@ void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_23026   [$23026, original module m22cee]
- * called from: FUN_1747c, FUN_1895c, FUN_18be8
+ * called from: FUN_1747c, FUN_1895c, TurnUndead
  */
 void FUN_23026(Player *p1,WORD p2,LONG p3)
 
@@ -200,9 +200,9 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
   BYTE cVar2;
   
   if (p1->active != 0) {
-    bVar1 = FUN_49610(p1);
+    bVar1 = CombatantIndex(p1);
     FUN_49ca4(p1,3,0);
-    FUN_29bce(p1,(UBYTE *)p3,10,1);
+    PlayerMessage(p1,(UBYTE *)p3,10,1);
     p1->active = 0;
     p1->status = (UBYTE)p2;
     if (p1->status != 3) {
@@ -222,25 +222,25 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
 
 /*
  * FUN_230be   [$230be, original module m22cee]
- * called from: FUN_18eae, FUN_22d80, FUN_46142
+ * called from: CastSpell, FUN_18eae, FUN_22d80
  */
 void FUN_230be(Player *p1)
 
 {
   BYTE cVar1;
-  UBYTE *local_8;
+  Player *local_8;
   
   while( true ) {
-    cVar1 = FUN_2a6c6(p1,0x19,(UBYTE *)&local_8);
+    cVar1 = FindEffect(p1,0x19,(UBYTE *)&local_8);
     if (cVar1 == '\0') break;
-    FUN_21e98(p1,0x19,local_8);
+    RemoveEffect(p1,0x19,local_8);
   }
   return;
 }
 
 /*
  * FUN_230fc   [$230fc, original module m22cee]
- * called from: FUN_1349a, FUN_17fdc, FUN_21e06, FUN_23026, FUN_2376e
+ * called from: DamagePlayer, FUN_1349a, FUN_17fdc, FUN_21e06, FUN_23026
  */
 void FUN_230fc(Player *p1)
 
@@ -250,9 +250,9 @@ void FUN_230fc(Player *p1)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   for (uVar2 = 1; (UBYTE)uVar2 < 0x10; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-    FUN_21e98(p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + (LONG)&DAT_70e5b),(UBYTE *)0x0);
+    RemoveEffect(p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + (LONG)&DAT_70e5b),(Player *)0x0);
   }
-  cVar1 = FUN_2a6c6(p1,0x4d,auStack_8);
+  cVar1 = FindEffect(p1,0x4d,auStack_8);
   if ((cVar1 != '\0') && (p1->control == 0xb3)) {
     p1->combat_side = 0;
   }
@@ -260,19 +260,19 @@ void FUN_230fc(Player *p1)
 }
 
 /*
- * FUN_2315a   [$2315a, original module m22cee]
- * called from: FUN_412e0, FUN_4134a, FUN_4146e, FUN_41876, FUN_41aaa, FUN_41fba
+ * CureEffect   [$2315a, original module m22cee]
+ * called from: FUN_412e0, FUN_4134a, FUN_4146e, FUN_41aaa, FUN_41fba, RemoveCurse
  */
-BYTE FUN_2315a(Player *p1,WORD p2)
+BYTE CureEffect(Player *p1,WORD p2)
 
 {
   BYTE cVar1;
-  UBYTE *local_8;
+  Player *local_8;
   
-  cVar1 = FUN_2a6c6(p1,p2 & 0xff,(UBYTE *)&local_8);
+  cVar1 = FindEffect(p1,p2 & 0xff,(UBYTE *)&local_8);
   if (cVar1 != '\0') {
-    FUN_29bce(p1,"is Cured",10,1);
-    FUN_21e98(p1,p2 & 0xff,local_8);
+    PlayerMessage(p1,"is Cured",10,1);
+    RemoveEffect(p1,p2 & 0xff,local_8);
   }
   return cVar1 != '\0';
 }

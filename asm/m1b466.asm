@@ -376,7 +376,7 @@ _LAB_1bc16:
 	move.b	d0,-35(a5)
 	move.w	#$ab2,-(sp)
 	move.l	_DAT_76e68(a4),-(sp)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	movea.l	_PartyList(a4),a2
 	addq.w	#6,sp
 _LAB_1bc70:

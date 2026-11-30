@@ -25,7 +25,7 @@ void FUN_409e6(void)
   p5 = 0;
   p4 = 0;
   p3 = 1;
-  p2 = FUN_22f4e(2,4);
+  p2 = RollDice(2,4);
   FUN_45e88((UWORD)DAT_758e2,p2,p3,p4,p5,(LONG)p6);
   FUN_233ac(CurrentPlayer,5);
   return;

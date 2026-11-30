@@ -9,7 +9,7 @@
 	xdef	_LAB_18e1d
 	xref	_FUN_18a0c
 	xref	_FUN_18b30
-	xref	_FUN_18be8
+	xref	_TurnUndead
 	xref	_ALV_705a0
 	xref	_DAT_75e21
 
@@ -46,7 +46,7 @@ _LAB_18b1a:
 
 ; _FUN_18b30 [$18b30-$18be8] is implemented in C (src/)
 
-; _FUN_18be8 [$18be8-$18df6] is implemented in C (src/)
+; _TurnUndead [$18be8-$18df6] is implemented in C (src/)
 _LAB_18df6:
 	dc.b	'turns undead...',0
 _LAB_18e06:

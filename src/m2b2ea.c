@@ -24,7 +24,7 @@ void FUN_2b2ea(LONG p1)
   LONG lVar2;
   
   if (p1 == 0) {
-    FUN_29b9e((LONG)LAB_2b3f2 /* "disposing a nil char" */);
+    ShowStatus((LONG)LAB_2b3f2 /* "disposing a nil char" */);
   }
   if (*(LONG *)(*(LONG *)p1 + 0x40) != 0) {
     PoolFree(*(LONG *)(*(LONG *)p1 + 0x40),0x1a,(UBYTE *)&DAT_75f30);

@@ -59,7 +59,7 @@ _LAB_264ae:
 	move.w	#$a,-(sp)
 	pea	_LAB_26604(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.w	#$14,-(sp)
 	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
 	move.w	#$2d,-(sp)
@@ -88,14 +88,14 @@ _LAB_264ae:
 	pea	-4(a5)
 	move.w	#$3b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	36(sp),sp
 	beq.w	_LAB_265a2
 	pea	-4(a5)
 	move.w	#$48,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_265a2
@@ -103,7 +103,7 @@ _LAB_264ae:
 	move.w	#$c,-(sp)
 	pea	_LAB_2660d(pc)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
@@ -133,14 +133,14 @@ _LAB_265a2:
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_265d0
 	pea	-4(a5)
 	move.w	#$7e,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_265d4
@@ -161,7 +161,7 @@ _LAB_265d6:
 	move.w	#$a,-(sp)
 	move.w	#$34,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
+	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	lea	20(sp),sp
 _LAB_26600:
 	bra.w	_LAB_2647c

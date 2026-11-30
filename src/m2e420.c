@@ -171,7 +171,7 @@ void FUN_2e800(void)
   FUN_203ba();
   DAT_74e1a = 1;
   DAT_74e19 = 1;
-  FUN_553be(&DAT_772b8,2,0);
+  SetMem(&DAT_772b8,2,0);
   return;
 }
 

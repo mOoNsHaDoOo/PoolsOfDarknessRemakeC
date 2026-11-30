@@ -58,7 +58,7 @@
 	xref	_FUN_4958c
 	xref	_FUN_495b8
 	xref	_FUN_495e4
-	xref	_FUN_49610
+	xref	_CombatantIndex
 	xref	_FUN_4964e
 	xref	_FUN_497c4
 	xref	_FUN_49ace
@@ -78,16 +78,16 @@
 	xref	_FUN_4be54
 	xref	_FUN_4c210
 	xref	_FUN_4c462
-	xref	_FUN_4c584
+	xref	_ComputeSavingThrows
 	xref	_FUN_4c7b6
 	xref	_FUN_4ca76
 	xref	_FUN_4ceea
 	xref	_DualClassLevel
 	xref	_FUN_4cfd6
-	xref	_FUN_4cff8
-	xref	_FUN_4d01e
-	xref	_FUN_4d068
-	xref	_FUN_4d0de
+	xref	_FormerClassActive
+	xref	_ClassLevel
+	xref	_ExperienceForLevel
+	xref	_TrainCharacter
 	xref	_FUN_4d9b6
 	xref	_FUN_4da50
 	xref	_FUN_4da58
@@ -132,7 +132,7 @@ _ALV_7073e:
 _ALV_70744:
 	jmp	_FUN_495e4
 _ALV_7074a:
-	jmp	_FUN_49610
+	jmp	_CombatantIndex
 _ALV_70750:
 	jmp	_FUN_4964e
 _ALV_70756:
@@ -172,7 +172,7 @@ _ALV_707b6:
 _ALV_707bc:
 	jmp	_FUN_4c462
 _ALV_707c2:
-	jmp	_FUN_4c584
+	jmp	_ComputeSavingThrows
 _ALV_707c8:
 	jmp	_FUN_4c7b6
 _ALV_707ce:
@@ -184,13 +184,13 @@ _ALV_707da:
 _ALV_707e0:
 	jmp	_FUN_4cfd6
 _ALV_707e6:
-	jmp	_FUN_4cff8
+	jmp	_FormerClassActive
 _ALV_707ec:
-	jmp	_FUN_4d01e
+	jmp	_ClassLevel
 _ALV_707f2:
-	jmp	_FUN_4d068
+	jmp	_ExperienceForLevel
 _ALV_707f8:
-	jmp	_FUN_4d0de
+	jmp	_TrainCharacter
 _ALV_707fe:
 	jmp	_FUN_4d9b6
 _ALV_70804:

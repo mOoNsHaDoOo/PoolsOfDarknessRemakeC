@@ -17,10 +17,10 @@ extern __far BYTE LAB_5192e[];
  * FUN_516d2   [$516d2, original module m516d2]
  * called from: FUN_514fc, FUN_515ea, FUN_516e8
  */
-void FUN_516d2(LONG p1,LONG p2,LONG p3)
+void FUN_516d2(Player *p1,Player *p2,LONG p3)
 
 {
-  FUN_557aa((Player *)p1,(Player *)p2,p3);
+  FUN_557aa(p1,p2,p3);
   return;
 }
 
@@ -40,7 +40,7 @@ BYTE FUN_51834(WORD p1)
   else {
     DAT_752ae++;
   }
-  sVar1 = FUN_4e442(3);
+  sVar1 = RandomBelow(3);
   if (sVar1 == 0) {
     iVar2 = DAT_752ba;
     while (iVar2 = iVar2 + -1, -1 < iVar2) {
@@ -72,10 +72,10 @@ void FUN_518d4(WORD p1)
 
 {
   if ((p1 < 0) || (0x2f < p1)) {
-    FUN_4e5b8((LONG)LAB_51914 /* "Invalid group number (%d)" */,p1);
+    ShowError((LONG)LAB_51914 /* "Invalid group number (%d)" */,p1);
   }
   if (((WORD)(BYTE)(&DAT_77df0)[p1] & 0x80U) != 0) {
-    FUN_4e5b8((LONG)LAB_5192e /* "Refrencing a non-loaded group (%d)" */,p1);
+    ShowError((LONG)LAB_5192e /* "Refrencing a non-loaded group (%d)" */,p1);
   }
   return;
 }

@@ -60,7 +60,7 @@ BYTE FUN_4cf3a(Player *p1)
 
 /*
  * DualClassLevel   [$4cf8a, original module m4ceea]
- * called from: FUN_1d248, FUN_1e7b2, FUN_4ca76, FUN_4cff8, ShowCharacterSheet
+ * called from: FUN_1d248, FUN_1e7b2, FUN_4ca76, FormerClassActive, ShowCharacterSheet
  */
 BYTE DualClassLevel(Player *p1)
 
@@ -92,23 +92,23 @@ BYTE FUN_4cfd6(Player *p1)
 }
 
 /*
- * FUN_4cff8   [$4cff8, original module m4ceea]
- * called from: FUN_33cd2, FUN_33d30, FUN_4c210, FUN_4d01e, FUN_4d0de
+ * FormerClassActive   [$4cff8, original module m4ceea]
+ * called from: ClassLevel, FUN_33cd2, FUN_33d30, FUN_4c210, TrainCharacter
  */
-BYTE FUN_4cff8(Player *p1)
+BYTE FormerClassActive(Player *p1)
 
 {
   BYTE cVar1;
   
   cVar1 = DualClassLevel(p1);
-  return (BYTE)p1->unk_08a < cVar1;
+  return (BYTE)p1->dual_class_level < cVar1;
 }
 
 /*
- * FUN_4d01e   [$4d01e, original module m4ceea]
- * called from: FUN_13b8e, FUN_13f6c, FUN_16828, FUN_168b6, FUN_17f1c, FUN_18be8, FUN_19f24, FUN_1bf74 ...
+ * ClassLevel   [$4d01e, original module m4ceea]
+ * called from: ComputeSavingThrows, FUN_13b8e, FUN_13f6c, FUN_16828, FUN_168b6, FUN_17f1c, FUN_19f24, FUN_1bf74 ...
  */
-BYTE FUN_4d01e(Player *p1,WORD p2)
+BYTE ClassLevel(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -116,7 +116,7 @@ BYTE FUN_4d01e(Player *p1,WORD p2)
   UBYTE bVar3;
   
   bVar1 = p1->level[(WORD)(BYTE)p2];
-  cVar2 = FUN_4cff8(p1);
+  cVar2 = FormerClassActive(p1);
   if (cVar2 == '\0') {
     bVar3 = 0;
   }

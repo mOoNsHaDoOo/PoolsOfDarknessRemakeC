@@ -61,9 +61,9 @@ void FUN_37608(UBYTE *p1)
   
   *(UWORD *)(p1 + 0xe) = *(UWORD *)p1;
   *(UWORD *)(p1 + 0x10) = *(UWORD *)(p1 + 2);
-  sVar1 = FUN_5601a(*(WORD *)(p1 + 4) - *(WORD *)p1);
+  sVar1 = Abs(*(WORD *)(p1 + 4) - *(WORD *)p1);
   *(WORD *)(p1 + 10) = sVar1;
-  sVar1 = FUN_5601a(*(WORD *)(p1 + 6) - *(WORD *)(p1 + 2));
+  sVar1 = Abs(*(WORD *)(p1 + 6) - *(WORD *)(p1 + 2));
   *(WORD *)(p1 + 0xc) = sVar1;
   sVar1 = FUN_374da(*(WORD *)(p1 + 4) - *(WORD *)p1);
   *(WORD *)(p1 + 0x12) = sVar1;
@@ -178,7 +178,7 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
 /*
  * FUN_37ed4   [$37ed4, original module m374d8]
- * called from: FUN_1120c, FUN_115b0, FUN_12566, FUN_13f6c, FUN_14722, FUN_1a252, FUN_1a518, FUN_3149e ...
+ * called from: DropItemToVault, FUN_1120c, FUN_115b0, FUN_12566, FUN_13f6c, FUN_14722, FUN_1a252, FUN_1a518 ...
  */
 LONG FUN_37ed4(WORD p1,UBYTE *p2)
 
@@ -186,7 +186,7 @@ LONG FUN_37ed4(WORD p1,UBYTE *p2)
   UBYTE bVar1;
   
   if (*p2 == '\0') {
-    FUN_553be(&DAT_757c8,0x28,0xff);
+    SetMem(&DAT_757c8,0x28,0xff);
   }
   bVar1 = *p2;
   (&DAT_757c8)[(ULONG)bVar1 * 2] = (UBYTE)p1;
@@ -196,7 +196,7 @@ LONG FUN_37ed4(WORD p1,UBYTE *p2)
 
 /*
  * FUN_37f0a   [$37f0a, original module m374d8]
- * called from: FUN_10ef6, FUN_1153c, FUN_11722, FUN_12cda, FUN_142c4, FUN_1a518, FUN_2121e, FUN_21312 ...
+ * called from: AskYesNo, FUN_10ef6, FUN_1153c, FUN_11722, FUN_12cda, FUN_142c4, FUN_1a518, FUN_2121e ...
  */
 void FUN_37f0a(WORD p1)
 
@@ -204,7 +204,7 @@ void FUN_37f0a(WORD p1)
   ULONG uVar1;
   UBYTE bVar2;
   
-  FUN_553be(&DAT_757c8,0x28,0xff);
+  SetMem(&DAT_757c8,0x28,0xff);
   uVar1 = 0;
   while (bVar2 = (UBYTE)uVar1, bVar2 <= (UBYTE)p1) {
     (&DAT_757c8)[uVar1 * 2] = bVar2;
@@ -290,10 +290,10 @@ WORD FUN_381d0(UBYTE *p1)
 }
 
 /*
- * FUN_381ee   [$381ee, original module m374d8]
- * called from: FUN_12566, FUN_132b2, FUN_13b8e, FUN_16506, FUN_1662c, FUN_18be8, FUN_27090, FUN_27c40 ...
+ * ClearStatusLine   [$381ee, original module m374d8]
+ * called from: AskStopResting, FUN_12566, FUN_13b8e, FUN_16506, FUN_27090, FUN_2d460, FUN_2dbf8, FUN_2ebc0 ...
  */
-void FUN_381ee(void)
+void ClearStatusLine(void)
 
 {
   FUN_5507a(0x1f9d,8000,0x1fa4,0x1fe0);
@@ -310,7 +310,7 @@ void FUN_381ee(void)
 
 /*
  * FUN_38244   [$38244, original module m374d8]
- * called from: FUN_1a518, FUN_1ad2a, FUN_44742, FUN_46142
+ * called from: CastSpell, CastSpellMessage, FUN_1a518, FUN_1ad2a
  */
 void FUN_38244(void)
 
@@ -334,17 +334,17 @@ void FUN_38276(void)
 }
 
 /*
- * FUN_38292   [$38292, original module m374d8]
- * called from: FUN_12566, FUN_132b2, FUN_14190, FUN_142c4, FUN_1a1f4, FUN_1fc9a, FUN_27c40, FUN_283de ...
+ * AskYesNo   [$38292, original module m374d8]
+ * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CastSpell, DropItemToVault, FUN_12566, FUN_14190, FUN_142c4 ...
  */
-BYTE FUN_38292(UBYTE *p1)
+BYTE AskYesNo(UBYTE *p1)
 
 {
   UBYTE bVar1;
   
   FUN_37f0a(1);
   do {
-    bVar1 = FUN_39a7a((LONG)p1,DAT_734de,1,(WORD)DAT_772b6);
+    bVar1 = ChooseMenu((LONG)p1,DAT_734de,1,(WORD)DAT_772b6);
     if (DAT_757c6 != '\0') {
       if (bVar1 == 0xd) {
         bVar1 = 0;
@@ -369,7 +369,7 @@ void FUN_38300(void)
 {
   FUN_489ce();
   FUN_2c53c(1);
-  FUN_381ee();
+  ClearStatusLine();
   PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
   FUN_38a7c();
   FUN_587b0();

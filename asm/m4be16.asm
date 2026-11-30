@@ -9,7 +9,7 @@
 	xref	_FUN_4be54
 	xref	_FUN_4c210
 	xref	_FUN_4c462
-	xref	_FUN_4c584
+	xref	_ComputeSavingThrows
 	xref	_FUN_4c7b6
 	xref	_FUN_4c92e
 	xref	_LAB_4ce6a
@@ -68,7 +68,7 @@
 
 ; _FUN_4c462 [$4c462-$4c584] is implemented in C (src/)
 
-; _FUN_4c584 [$4c584-$4c7b6] is implemented in C (src/)
+; _ComputeSavingThrows [$4c584-$4c7b6] is implemented in C (src/)
 
 ; _FUN_4c7b6 [$4c7b6-$4c92e] is implemented in C (src/)
 
@@ -76,7 +76,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4ca76   [$4ca76]
-; called from: $707d0, _FUN_27c40
+; called from: $707d0, _LoadGameMenu
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_4ca76:
@@ -292,15 +292,15 @@ _LAB_4ccba:
 	move.w	#$1b,-(sp)
 	lea	361(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	move.w	#7,-(sp)
 	lea	150(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.w	#$8d,-(sp)
 	lea	204(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.b	d2,d0
 	ext.w	d0
 	lea	24(sp),sp
@@ -342,7 +342,7 @@ _LAB_4cd9e:
 	beq.w	_LAB_4cd4e
 _LAB_4cda6:
 	move.b	d2,89(a2)
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	move.b	d2,d3
 	move.b	d2,d0
 	ext.w	d0
@@ -361,7 +361,7 @@ _LAB_4cda6:
 	move.w	#$8d,-(sp)
 	lea	204(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	move.l	a2,-(sp)
 	jsr	_FUN_4c210
 	move.l	a2,-(sp)
@@ -369,7 +369,7 @@ _LAB_4cda6:
 	move.l	a2,-(sp)
 	jsr	_FUN_4be16
 	move.l	a2,-(sp)
-	jsr	_FUN_4c584
+	jsr	_ComputeSavingThrows
 	move.l	a2,-(sp)
 	jsr	_FUN_4c7b6
 	move.l	8(a2),_DAT_77d90(a4)

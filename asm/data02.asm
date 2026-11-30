@@ -74,7 +74,7 @@
 	xref	_FUN_2cad6
 	xref	_FUN_2cad8
 	xref	_PrintAt
-	xref	_FUN_2cde2
+	xref	_PrintTextBox
 	xref	_FUN_2d0e4
 	xref	_FUN_2d128
 	xref	_FUN_2d460
@@ -82,24 +82,24 @@
 	xref	_FUN_2d4f0
 	xref	_FUN_2d508
 	xref	_FUN_2d524
-	xref	_FUN_2d546
+	xref	_ClearTextArea
 	xref	_PadLeft
 	xref	_FUN_2ddc0
 	xref	_FUN_301e4
-	xref	_FUN_30918
+	xref	_PlayTitleIntro
 	xref	_ShowCharacterSheet
 	xref	_FUN_30f1c
 	xref	_ShowCombatStats
 	xref	_FUN_312d2
 	xref	_FUN_3149e
-	xref	_FUN_3190a
+	xref	_DropItemToVault
 	xref	_FUN_3212a
 	xref	_FUN_32616
 	xref	_FUN_3264e
 	xref	_FUN_3362c
 	xref	_FUN_339c6
 	xref	_FUN_33ad4
-	xref	_FUN_33b64
+	xref	_ChooseSpell
 	xref	_FUN_34060
 	xref	_FUN_3406a
 	xref	_FUN_3430c
@@ -164,7 +164,7 @@ _ALV_70366:
 _ALV_7036c:
 	jmp	_PrintAt
 _ALV_70372:
-	jmp	_FUN_2cde2
+	jmp	_PrintTextBox
 _ALV_70378:
 	jmp	_FUN_2d0e4
 _ALV_7037e:
@@ -180,7 +180,7 @@ _ALV_70396:
 _ALV_7039c:
 	jmp	_FUN_2d524
 _ALV_703a2:
-	jmp	_FUN_2d546
+	jmp	_ClearTextArea
 _ALV_703a8:
 	jmp	_PadLeft
 _ALV_703ae:
@@ -188,7 +188,7 @@ _ALV_703ae:
 _ALV_703b4:
 	jmp	_FUN_301e4
 _ALV_703ba:
-	jmp	_FUN_30918
+	jmp	_PlayTitleIntro
 _ALV_703c0:
 	jmp	_ShowCharacterSheet
 _ALV_703c6:
@@ -200,7 +200,7 @@ _ALV_703d2:
 _ALV_703d8:
 	jmp	_FUN_3149e
 _ALV_703de:
-	jmp	_FUN_3190a
+	jmp	_DropItemToVault
 _ALV_703e4:
 	jmp	_FUN_3212a
 _ALV_703ea:
@@ -214,7 +214,7 @@ _ALV_703fc:
 _ALV_70402:
 	jmp	_FUN_33ad4
 _ALV_70408:
-	jmp	_FUN_33b64
+	jmp	_ChooseSpell
 _ALV_7040e:
 	jmp	_FUN_34060
 _ALV_70414:

@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_30918
+	xref	_PlayTitleIntro
 
 	section	text,code
 
-; _FUN_30918 [$30918-$309b8] is implemented in C (src/)
+; _PlayTitleIntro [$30918-$309b8] is implemented in C (src/)
 _LAB_309b8:
 	dc.b	'intro',0
 _LAB_309be:

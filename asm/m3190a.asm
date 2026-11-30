@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3190a
-	xref	_FUN_316e6
+	xdef	_DropItemToVault
+	xref	_AskLoseScrollSpells
 	xref	_FUN_3212a
 	xref	_FUN_3237a
 	xref	_FUN_32426
@@ -55,11 +55,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3190a   [$3190a]
+; _DropItemToVault   [$3190a]
 ; called from: $703e0, _FUN_13b8e, _FUN_3149e, _FUN_4dd14
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_3190a:
+_DropItemToVault:
 	link.w	a5,#$fff6
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	8(a5),d6
@@ -84,7 +84,7 @@ _LAB_31930:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	-1(a5)
 	pea	-1(a5)
 	clr.w	-(sp)
@@ -207,14 +207,14 @@ _LAB_31ace:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
+	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
 	move.l	_DAT_732e6(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
 	lea	96(a3),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	addq.w	#4,sp
 	addq.w	#4,d0
 	move.w	d0,-(sp)
@@ -269,7 +269,7 @@ _LAB_31b9e:
 	tst.b	53(a2)
 	bne.w	_LAB_31bb4
 	move.l	_DAT_732f6(a4),-(sp)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	move.b	#$ff,d3
 	addq.w	#4,sp
 	bra.w	_LAB_31bec
@@ -301,7 +301,7 @@ _LAB_31bec:
 	bra.w	_LAB_31f10
 _LAB_31bf0:
 	move.l	a2,-(sp)
-	jsr	_FUN_316e6
+	jsr	_AskLoseScrollSpells
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_31c06
@@ -316,7 +316,7 @@ _LAB_31c0a:
 	bra.w	_LAB_31f10
 _LAB_31c10:
 	move.l	a2,-(sp)
-	jsr	_FUN_316e6
+	jsr	_AskLoseScrollSpells
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_31e12
@@ -370,7 +370,7 @@ _LAB_31c6c:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	jsr	_ALV_7080a(a4)                     ; far call -> _FUN_4da58
 	add.w	d5,d0
 	move.w	d0,-(sp)
@@ -429,10 +429,10 @@ _LAB_31d48:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.w	#1,-(sp)
 	pea	_LAB_31f71(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	24(sp),sp
 	beq.w	_LAB_31d9a
@@ -446,7 +446,7 @@ _LAB_31d9a:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	addq.w	#8,sp
 	bra.w	_LAB_31e10
 _LAB_31db2:
@@ -462,7 +462,7 @@ _LAB_31db2:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 	bra.w	_LAB_31e10
 _LAB_31dea:
@@ -474,7 +474,7 @@ _LAB_31dea:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_31e10:
 	bra.w	_LAB_31e16
@@ -484,7 +484,7 @@ _LAB_31e16:
 	bra.w	_LAB_31f10
 _LAB_31e1a:
 	move.l	a2,-(sp)
-	jsr	_FUN_316e6
+	jsr	_AskLoseScrollSpells
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_31eaa
@@ -509,10 +509,10 @@ _LAB_31e1a:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	clr.w	-(sp)
 	move.l	_DAT_73292(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	40(sp),sp
 	beq.w	_LAB_31e92
@@ -526,7 +526,7 @@ _LAB_31e92:
 	move.w	#$26,-(sp)
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	addq.w	#8,sp
 	bra.w	_LAB_31eae
 _LAB_31eaa:
@@ -545,7 +545,7 @@ _LAB_31eba:
 	bra.w	_LAB_31f10
 _LAB_31ec4:
 	move.l	a2,-(sp)
-	jsr	_FUN_316e6
+	jsr	_AskLoseScrollSpells
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_31eda

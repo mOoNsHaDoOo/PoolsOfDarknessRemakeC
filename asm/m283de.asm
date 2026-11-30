@@ -27,7 +27,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_283de   [$283de]
-; called from: _FUN_27c40
+; called from: _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_283de:
@@ -37,7 +37,7 @@ _FUN_283de:
 	move.w	#$26,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.b	#1,_DAT_77934(a4)
 	move.w	#1,-(sp)
 	pea	-8(a5)
@@ -114,13 +114,13 @@ _LAB_284ca:
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.w	-(sp)
 	pea	-53(a5)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	14(sp),sp
 	beq.w	_LAB_285b8
 	clr.w	-(sp)
 	pea	_LAB_285f5(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_285b8

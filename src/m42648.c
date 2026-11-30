@@ -32,14 +32,14 @@ void FUN_42648(void)
     for (uVar2 = 1; (UBYTE)uVar2 <= DAT_76c52; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if (*(LONG *)(&DAT_757ee + uVar2 * 4) != 0) {
         p1 = *(Player **)(&DAT_757ee + uVar2 * 4);
-        cVar1 = FUN_22e88(p1,4,0);
+        cVar1 = SavingThrow(p1,4,0);
         p8 = "is entangled";
         p7 = (WORD)cVar1;
         p6 = 1;
         p5 = 0;
         p4 = 0;
         p3 = FUN_45db4(0x4e);
-        FUN_23ab6(p1,0x1b,p3,p4,p5,p6,p7,p8);
+        ApplySpellEffect(p1,0x1b,p3,p4,p5,p6,p7,p8);
       }
     }
   }

@@ -570,7 +570,7 @@ _FUN_26eea:
 	pea	-158(a5)
 	pea	_LAB_27010(pc)
 	pea	-79(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	clr.b	-153(a5)
 	moveq	#0,d0
 	move.b	d4,d0
@@ -583,7 +583,7 @@ _FUN_26eea:
 	lea	-158(a5),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	move.w	#$13,-(sp)
 	pea	-158(a5)
 	jsr	_ALV_7092a(a4)                     ; far call -> _FUN_50d58
@@ -599,7 +599,7 @@ _FUN_26eea:
 	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	12(sp),sp
 	bra.w	_LAB_26fe8
 _LAB_26fac:
@@ -631,7 +631,7 @@ _LAB_26fe8:
 _LAB_26ffc:
 	move.l	a2,-(sp)
 	pea	_LAB_2701a(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#8,sp
 _LAB_27008:
 	movem.l	(sp)+,d2-d4/a2-a3

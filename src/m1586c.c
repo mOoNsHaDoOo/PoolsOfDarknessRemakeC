@@ -34,7 +34,6 @@ extern volatile UBYTE DAT_76414;
 extern volatile BYTE DAT_76415;
 extern volatile BYTE DAT_76416;
 extern volatile UBYTE DAT_768fe;
-extern volatile ULONG DAT_76900;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76952;
@@ -61,16 +60,17 @@ void FUN_1586c(void)
     RecalcStats(p1);
     bVar2++;
     PoolAlloc((UBYTE *)&p1->turn,0x1a,(UBYTE *)&DAT_75f30);
-    FUN_553be(&p1->turn->unk_000,0x1a,0);
+    SetMem(&p1->turn->spell,0x1a,0);
     if (*(UBYTE *)(DAT_757ac + 0x20) < bVar2) {
-      p1->turn->unk_015 = 1;
+      p1->turn->not_party = 1;
     }
-    p1->turn->unk_00b = (&DAT_70cd1)[(WORD)((ULONG)(LONG)(WORD)(UWORD)DAT_75f22 / 2)];
+    p1->turn->facing = (&DAT_70cd1)[(WORD)((ULONG)(LONG)(WORD)(UWORD)DAT_75f22 / 2)];
     if (p1->combat_side == 1) {
-      p1->turn->unk_00b = (UBYTE)((ULONG)(LONG)(WORD)(p1->turn->unk_00b + 4) % 8);
+      p1->turn->facing = (UBYTE)((ULONG)(LONG)(WORD)(p1->turn->facing + 4) % 8);
     }
     bVar1 = p1->control & 0x7f;
-    if (((p1->combat_side == 0) && (p1->turn->unk_015 == 1)) && ((bVar1 == 0 || (0x66 < bVar1)))) {
+    if (((p1->combat_side == 0) && (p1->turn->not_party == 1)) && ((bVar1 == 0 || (0x66 < bVar1))))
+    {
       p1->control = *(BYTE *)(DAT_757ac + 0x20) + 0x80;
     }
     p1->turn->unk_018 = 1;
@@ -168,7 +168,7 @@ void FUN_16506(void)
   FUN_27034(4);
   DAT_76951 = 0xff;
   DAT_75b12 = 4;
-  FUN_381ee();
+  ClearStatusLine();
   DAT_75b12 = 5;
   PrintAt(0,0x18,10,0,(LONG)LAB_16618 /* "A battle begins..." */);
   DAT_75e28 = 0;
@@ -178,7 +178,7 @@ void FUN_16506(void)
   DAT_768fe = 0;
   DAT_75b8e = 0;
   DAT_76954 = 0;
-  FUN_4891c((Player *)&DAT_76900,0x50);
+  ClearMem(0x76900,0x50);
   *(UBYTE *)(DAT_757ac + 0x36) = 0;
   FUN_157c4();
   FUN_489d2();

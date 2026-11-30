@@ -53,10 +53,10 @@ void FUN_12372(UBYTE *p1)
     if (sVar1 != 0) {
       FUN_11970((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),
                 (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)));
-      FUN_553a0((Player *)&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
+      MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
       FUN_11bb6(((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
       DAT_75b11 = 1;
-      cVar2 = FUN_132b2(0);
+      cVar2 = AskStopResting(0);
       *p1 = cVar2;
       DAT_75b11 = 0;
       if (*p1 == '\0') {
@@ -67,15 +67,15 @@ void FUN_12372(UBYTE *p1)
         FUN_11ed2((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
         FUN_28e32(CurrentPlayer);
         FUN_2ad2e();
-        FUN_553a0((Player *)((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
-        FUN_553a0((Player *)&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
+        MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
+        MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
         FUN_11862(((UBYTE *)((UBYTE *)frame_ + 28)),(LONG)((UBYTE *)((UBYTE *)frame_ + 24)),(LONG)((UBYTE *)((UBYTE *)frame_ + 20)),(LONG)((UBYTE *)((UBYTE *)frame_ + 16)),(LONG)((UBYTE *)((UBYTE *)frame_ + 12)),
                   (LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
         FUN_11d14(((UBYTE *)((UBYTE *)frame_ + 24)),((UBYTE *)((UBYTE *)frame_ + 20)),((UBYTE *)((UBYTE *)frame_ + 12)),((UBYTE *)((UBYTE *)frame_ + 8)),((UBYTE *)((UBYTE *)frame_ + 16)),((UBYTE *)((UBYTE *)frame_ + 28)),((UBYTE *)((UBYTE *)frame_ + 4)),
                   (LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
                   (LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)));
         DAT_75b11 = 1;
-        cVar2 = FUN_132b2(0);
+        cVar2 = AskStopResting(0);
         *p1 = cVar2;
         DAT_75b11 = 0;
         if (*p1 == '\0') {
@@ -84,7 +84,7 @@ void FUN_12372(UBYTE *p1)
                     (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
           FUN_28e32(CurrentPlayer);
           FUN_2ad2e();
-          FUN_553a0((Player *)((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
+          MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         }
       }
     }
@@ -109,11 +109,11 @@ void FUN_12566(UBYTE *p1)
   uVar1 = DAT_75b12;
   DAT_75b12 = 2;
   DAT_75b14 = 0;
-  FUN_553be(&RestTimeField,0xe,0);
+  SetMem(&RestTimeField,0xe,0);
   strcpy((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
   DAT_75b41 = DAT_75b40;
   FUN_2ac02();
-  FUN_2d546(1,0x11,0x26,0x16);
+  ClearTextArea(1,0x11,0x26,0x16);
   PrintAt(1,0x12,10,0,(LONG)DAT_733e6);
   FUN_10232();
   *p1 = 0;
@@ -126,10 +126,10 @@ void FUN_12566(UBYTE *p1)
         DAT_75b12 = uVar1;
         FUN_2ad2e();
         FUN_29ca6();
-        FUN_381ee();
+        ClearStatusLine();
         return;
       }
-      FUN_553be(&DAT_757c8,0x28,0xff);
+      SetMem(&DAT_757c8,0x28,0xff);
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
       for (DAT_757a2 = '\0'; DAT_757a2 < 8; DAT_757a2++) {
         if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) ||
@@ -170,7 +170,7 @@ void FUN_12566(UBYTE *p1)
         break;
       case 10:
         if (((CurrentPlayer == (Player *)0x0) || (DAT_75b42 != '\0')) ||
-           (cVar3 = FUN_38292("Game not saved. Load anyway? "), cVar3 != '\0')) {
+           (cVar3 = AskYesNo("Game not saved. Load anyway? "), cVar3 != '\0')) {
           FUN_2ddc0(1);
           DAT_75b43 = 1;
           return;
@@ -178,14 +178,14 @@ void FUN_12566(UBYTE *p1)
         break;
       case 0xc:
         FUN_37260();
-        cVar3 = FUN_38292(DAT_73322);
+        cVar3 = AskYesNo(DAT_73322);
         if (cVar3 != '\0') {
           FUN_4892e();
         }
       }
     }
     if (bVar2 != 7) {
-      FUN_381ee();
+      ClearStatusLine();
     }
   } while( true );
 }

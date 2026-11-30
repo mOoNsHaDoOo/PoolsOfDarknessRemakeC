@@ -12,7 +12,7 @@ extern __far BYTE LAB_3241b[];
 
 /*
  * FUN_3237a   [$3237a, original module m3237a]
- * called from: FUN_3190a
+ * called from: DropItemToVault
  */
 void FUN_3237a(Player *p1)
 
@@ -35,7 +35,7 @@ void FUN_3237a(Player *p1)
       RecalcStats(local_8);
     }
     else {
-      FUN_29b9e((LONG)LAB_3241b /* "Overloaded" */);
+      ShowStatus((LONG)LAB_3241b /* "Overloaded" */);
     }
   }
   return;

@@ -40,26 +40,26 @@ BYTE FUN_3d4be(WORD p1)
 void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 
 {
-  FUN_553a0(p1,(UBYTE *)p2,p3);
+  MoveMem((UBYTE *)p1,(UBYTE *)p2,p3);
   return;
 }
 
 /*
- * FUN_3d4e0   [$3d4e0, original module m3d4be]
- * called from: FUN_1dc30, FUN_22f4e, FUN_2b6c6, FUN_2ba3c, FUN_2df98, FUN_3c114, FUN_3ef4a
+ * Random   [$3d4e0, original module m3d4be]
+ * called from: FUN_1dc30, FUN_2b6c6, FUN_2ba3c, FUN_2df98, FUN_3c114, FUN_3ef4a, RollDice
  */
-WORD FUN_3d4e0(WORD p1)
+WORD Random(WORD p1)
 
 {
   WORD sVar1;
   
-  sVar1 = FUN_4e442(p1);
+  sVar1 = RandomBelow(p1);
   return sVar1;
 }
 
 /*
  * FUN_3d4ec   [$3d4ec, original module m3d4be]
- * called from: FUN_132b2, FUN_173c0, FUN_3abbe
+ * called from: AskStopResting, FUN_173c0, FUN_3abbe
  */
 BYTE FUN_3d4ec(void)
 
@@ -164,7 +164,7 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
   FUN_27034(sVar1);
   sVar1 = FUN_56a0e(p1,&DAT_75b16);
   if (((sVar1 == 0) || ((BYTE)p2 != DAT_75b40)) && ((BYTE)p2 != -1)) {
-    FUN_381ee();
+    ClearStatusLine();
     PrintAt(0,0x18,10,0,(LONG)LAB_3d9fc /* "Loading...Please Wait" */);
     FUN_3da24();
     strcpy((LONG)&DAT_75b16,(LONG)p1);
@@ -204,7 +204,7 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     DAT_77ab6 = 0;
     DAT_77ab9 = 0;
     FUN_489ce();
-    FUN_381ee();
+    ClearStatusLine();
   }
   return;
 }

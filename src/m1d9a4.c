@@ -72,7 +72,7 @@ void FUN_1dc30(WORD p1,UBYTE *p2)
       if ((p2[0x71] == 0x12) &&
          ((((p2[0x9f] != '\0' || (p2[0xa1] != '\0')) || (p2[0xa0] != '\0')) || (p2[0x9e] != '\0'))))
       {
-        sVar1 = FUN_3d4e0(100);
+        sVar1 = Random(100);
         p2[0x7c] = (BYTE)sVar1 + 1;
         if ((UBYTE)(&DAT_71044)[(LONG)(WORD)(BYTE)p2[0x5c] + (LONG)(WORD)(BYTE)p2[0x58] * 0x10] <
             (UBYTE)p2[0x7c]) {
@@ -200,39 +200,39 @@ void FUN_1dc30(WORD p1,UBYTE *p2)
  * FUN_1e524   [$1e524, original module m1d9a4]
  * called from: FUN_1ef0e
  */
-void FUN_1e524(UBYTE *p1)
+void FUN_1e524(Player *p1)
 
 {
-  if ((UWORD)(WORD)(BYTE)p1[0x58] < 5) {
+  if ((UWORD)(WORD)(BYTE)p1->race < 5) {
                     /* WARNING: Switch is manually overridden */
-    switch((WORD)(BYTE)p1[0x58]) {
+    switch((WORD)(BYTE)p1->race) {
     case 0:
-      p1[0xbe] = 2;
-      AddEffect((Player *)p1,0x5f,0,0xff,0);
+      p1->icon_size = 2;
+      AddEffect(p1,0x5f,0,0xff,0);
       break;
     case 1:
-      p1[0xbe] = 2;
-      AddEffect((Player *)p1,0x12,0,0xff,0);
+      p1->icon_size = 2;
+      AddEffect(p1,0x12,0,0xff,0);
       break;
     case 2:
-      p1[0xbe] = 1;
-      AddEffect((Player *)p1,0x2f,0,0xff,0);
-      AddEffect((Player *)p1,0x1a,0,0xff,0);
-      AddEffect((Player *)p1,0x61,0,0xff,0);
+      p1->icon_size = 1;
+      AddEffect(p1,0x2f,0,0xff,0);
+      AddEffect(p1,0x1a,0,0xff,0);
+      AddEffect(p1,0x61,0,0xff,0);
       break;
     case 3:
-      p1[0xbe] = 1;
-      AddEffect((Player *)p1,0x30,0,0xff,0);
-      AddEffect((Player *)p1,7,0,0xff,0);
-      AddEffect((Player *)p1,0x61,0,0xff,0);
+      p1->icon_size = 1;
+      AddEffect(p1,0x30,0,0xff,0);
+      AddEffect(p1,7,0,0xff,0);
+      AddEffect(p1,0x61,0,0xff,0);
       break;
     case 4:
-      p1[0xbe] = 1;
-      AddEffect((Player *)p1,0x61,0,0xff,0);
+      p1->icon_size = 1;
+      AddEffect(p1,0x61,0,0xff,0);
     }
   }
   else {
-    p1[0xbe] = 2;
+    p1->icon_size = 2;
   }
   return;
 }
@@ -241,7 +241,7 @@ void FUN_1e524(UBYTE *p1)
  * FUN_1e640   [$1e640, original module m1d9a4]
  * called from: FUN_1fc9a
  */
-BYTE FUN_1e640(UBYTE *p1)
+BYTE FUN_1e640(Player *p1)
 
 {
   LONG p2;
@@ -251,8 +251,8 @@ BYTE FUN_1e640(UBYTE *p1)
 L_1e64c:
   do {
     p2 = FUN_2d128((LONG)LAB_1e6b4 /* "Character name:" */,10,0,0xf);
-    strcpy((LONG)(p1 + 0x60),p2);
-    strcpy((LONG)local_14,(LONG)(p1 + 0x60));
+    strcpy((LONG)p1->name,p2);
+    strcpy((LONG)local_14,(LONG)p1->name);
     FUN_26e2a(local_14);
     if (local_14[0] == '\0') {
       cVar1 = FUN_2cad8();

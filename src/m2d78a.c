@@ -28,7 +28,7 @@ extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_75f20;
 extern volatile UBYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
-extern volatile UWORD DAT_75f2c;
+extern UBYTE DAT_75f2c;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
@@ -54,7 +54,7 @@ extern volatile ULONG DAT_77942;
 extern volatile UBYTE DAT_779c6;
 extern volatile UBYTE DAT_779cc;
 extern volatile UBYTE DAT_779e0;
-extern volatile ULONG DAT_779ec;
+extern UBYTE DAT_779ec;
 extern volatile UBYTE DAT_779f4;
 extern volatile UBYTE DAT_779f5;
 extern volatile UBYTE DAT_779f6;
@@ -69,11 +69,11 @@ extern volatile UBYTE DAT_77a26;
 extern volatile UBYTE DAT_77a27;
 extern volatile UWORD DAT_77a48;
 extern volatile ULONG DAT_77a4a;
-extern volatile UBYTE DAT_77a5c;
+extern UBYTE DAT_77a5c;
 extern volatile ULONG DAT_77a6e;
 extern volatile UBYTE DAT_77a72;
-extern volatile UBYTE DAT_77a76;
-extern volatile UBYTE DAT_77a9a;
+extern UBYTE DAT_77a76;
+extern UBYTE DAT_77a9a;
 extern volatile ULONG DAT_77ad4;
 extern volatile ULONG DAT_77ad8;
 extern volatile ULONG DAT_77adc;
@@ -94,7 +94,7 @@ void PadLeft(UBYTE *p1,WORD p2)
   LONG p2_00;
   
   while( true ) {
-    sVar1 = FUN_3d10a((LONG)p1);
+    sVar1 = StrLength((LONG)p1);
     if ((WORD)(p2 & 0xffU) <= sVar1) break;
     p2_00 = FormatText((LONG)LAB_2d7c4 /* " %s" */,p1);
     strcpy((LONG)p1,p2_00);
@@ -111,7 +111,7 @@ WORD FUN_2d7c8(WORD p1)
 {
   WORD sVar1;
   
-  sVar1 = FUN_560a4(p1,DAT_76968,0x800);
+  sVar1 = ReadFile(p1,DAT_76968,0x800);
   return (WORD)(sVar1 == 0x800);
 }
 
@@ -169,33 +169,33 @@ void FUN_2d8a0(void)
   FUN_2bb72();
   FUN_48a24();
   DAT_779fa = 0;
-  FUN_4891c((Player *)&DAT_77a5c,4);
-  FUN_553be((UBYTE *)&DAT_75cf4,4,0);
-  FUN_553be((UBYTE *)(DAT_757ac + 1),0x400,0);
+  ClearMem((LONG)&DAT_77a5c,4);
+  SetMem((UBYTE *)&DAT_75cf4,4,0);
+  SetMem((UBYTE *)(DAT_757ac + 1),0x400,0);
   *(UBYTE *)(DAT_757ac + 0x27) = 3;
   *(UBYTE *)(DAT_757ac + 0x22) = 1;
   *(UBYTE *)(DAT_757ac + 0x16) = 0;
   DAT_779e0 = 0x5a;
   *(UBYTE *)(DAT_757ac + 0x39) = 0xb;
-  FUN_553be((UBYTE *)(DAT_76ea6 + 0x8000),0x1e00,0);
-  FUN_4891c((Player *)&DAT_779ec,8);
+  SetMem((UBYTE *)(DAT_76ea6 + 0x8000),0x1e00,0);
+  ClearMem((LONG)&DAT_779ec,8);
   DAT_779f5 = 0;
   DAT_779f4 = 0;
   FUN_2c384((UBYTE *)&DAT_77942,0x99);
-  FUN_4891c((Player *)&DAT_77a76,0x24);
-  FUN_4891c((Player *)&DAT_77a9a,0x20);
+  ClearMem((LONG)&DAT_77a76,0x24);
+  ClearMem((LONG)&DAT_77a9a,0x20);
   for (uVar1 = 1; (UBYTE)uVar1 < 3; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
     *(UBYTE *)(&DAT_77a48 + (LONG)(WORD)uVar1 * 3) = 0xff;
     *(ULONG *)((LONG)&DAT_77a4a + (LONG)(WORD)uVar1 * 6) = 0;
   }
-  FUN_553be(&DAT_77434,6,0);
+  SetMem(&DAT_77434,6,0);
   DAT_77a4a = 0;
   DAT_76c4c = (Item *)0x0;
-  FUN_553be(&DAT_75f20,6,0);
+  SetMem(&DAT_75f20,6,0);
   DAT_75f20 = 7;
   DAT_75f21 = 0xd;
   DAT_75f22 = 0;
-  FUN_4891c((Player *)&DAT_75f2c,4);
+  ClearMem((LONG)&DAT_75f2c,4);
   DAT_77a72 = 1;
   DAT_75e24 = 1;
   DAT_772d0 = 0;

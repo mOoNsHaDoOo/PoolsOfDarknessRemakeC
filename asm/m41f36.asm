@@ -33,7 +33,7 @@ _FUN_41f36:
 	clr.w	-(sp)
 	move.w	#$22,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
+	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	move.l	_DAT_72030(a4),-(sp)
@@ -42,7 +42,7 @@ _FUN_41f36:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	cmpi.b	#4,401(a2)
 	lea	32(sp),sp
 	bls.w	_LAB_41fac
@@ -50,14 +50,14 @@ _FUN_41f36:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	401(a2),d1
 	sub.w	d0,d1
 	move.w	d1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7015c(a4)                     ; far call -> _FUN_2376e
+	jsr	_ALV_7015c(a4)                     ; far call -> _DamagePlayer
 	lea	10(sp),sp
 _LAB_41fac:
 	movem.l	(sp)+,a2

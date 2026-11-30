@@ -35,7 +35,7 @@ void FUN_45490(WORD p1)
   (*(LONG *)((UBYTE *)frame_ + 4)) = DAT_77b7c;
   bVar3 = false;
   if (DAT_77b7c == 0) {
-    FUN_4891c((Player *)&DAT_77ce0,0x97);
+    ClearMem((LONG)&DAT_77ce0,0x97);
     PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),0x2e,DAT_757c2);
     *(ULONG *)((*(LONG *)((UBYTE *)frame_ + 4)) + 0x2a) = 0;
     DAT_77b7c = (*(LONG *)((UBYTE *)frame_ + 4));

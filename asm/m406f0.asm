@@ -56,7 +56,7 @@ _LAB_4075c:
 	move.w	#$a,-(sp)
 	pea	_LAB_407e0(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 	bra.w	_LAB_407dc
 _LAB_40774:
@@ -85,7 +85,7 @@ _LAB_40774:
 	pea	-4(a5)
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	24(sp),sp
 	beq.w	_LAB_407dc
@@ -93,7 +93,7 @@ _LAB_40774:
 	move.l	-4(a5),-(sp)
 	move.l	a2,-(sp)
 	move.w	#$b,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
+	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
 	lea	12(sp),sp
 _LAB_407dc:
 	bra.w	_LAB_40736

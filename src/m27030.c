@@ -38,7 +38,7 @@ void FUN_27032(void)
 
 /*
  * FUN_27034   [$27034, original module m27030]
- * called from: FUN_16506, FUN_27c40, FUN_2e156, FUN_2f7ec, FUN_30918, FUN_3d8a4, FUN_3dad4, FUN_4b374
+ * called from: FUN_16506, FUN_2e156, FUN_2f7ec, FUN_3d8a4, FUN_3dad4, FUN_4b374, LoadGameMenu, PlayTitleIntro
  */
 void FUN_27034(WORD p1)
 
@@ -116,7 +116,7 @@ void FUN_27180(void)
     PrintAt(6,0x12,0xf,0,(LONG)LAB_273a4 /* "to save your game." */);
     FUN_2c564(0);
     FUN_2c5e8();
-    cVar3 = FUN_39a7a((LONG)LAB_273b7 /* "Do you wish to continue? " */,"Yes No",10,10);
+    cVar3 = ChooseMenu((LONG)LAB_273b7 /* "Do you wish to continue? " */,"Yes No",10,10);
     if (cVar3 == 'N') {
       FUN_4892e();
     }

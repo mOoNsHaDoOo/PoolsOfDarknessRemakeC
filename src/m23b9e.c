@@ -183,7 +183,7 @@ void FUN_23d4a(WORD p1)
   }
   if (bVar4) {
     FUN_23cbe();
-    FUN_29b9e((LONG)LAB_23ede /* "The air clears a little..." */);
+    ShowStatus((LONG)LAB_23ede /* "The air clears a little..." */);
   }
   return;
 }

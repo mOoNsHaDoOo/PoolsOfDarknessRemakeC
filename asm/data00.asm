@@ -46,7 +46,7 @@
 	xref	_FUN_10000
 	xref	_FUN_10008
 	xref	_FUN_10010
-	xref	_FUN_104ee
+	xref	_CampCastMenu
 	xref	_FUN_11398
 	xref	_FUN_12566
 	xref	_FUN_129f6
@@ -80,29 +80,29 @@
 	xref	_FUN_215bc
 	xref	_FUN_21616
 	xref	_FUN_216a0
-	xref	_FUN_2186a
+	xref	_ShowDamage
 	xref	_FUN_2199c
 	xref	_FUN_21a2a
 	xref	_FUN_21c48
 	xref	_FUN_21e06
-	xref	_FUN_21e98
-	xref	_FUN_22124
+	xref	_RemoveEffect
+	xref	_CallEffectHandler
 	xref	_FUN_22176
 	xref	_FUN_22822
 	xref	_FUN_22cee
 	xref	_FUN_22d80
-	xref	_FUN_22e88
-	xref	_FUN_22f4e
+	xref	_SavingThrow
+	xref	_RollDice
 	xref	_FUN_22f82
 	xref	_AddEffect
 	xref	_FUN_23026
 	xref	_FUN_230be
 	xref	_FUN_230fc
-	xref	_FUN_2315a
+	xref	_CureEffect
 	xref	_FUN_23226
 	xref	_FUN_233ac
-	xref	_FUN_2376e
-	xref	_FUN_23ab6
+	xref	_DamagePlayer
+	xref	_ApplySpellEffect
 
 	section	__MERGED,data
 _ALV_70000:
@@ -112,7 +112,7 @@ _ALV_70006:
 _ALV_7000c:
 	jmp	_FUN_10010
 _ALV_70012:
-	jmp	_FUN_104ee
+	jmp	_CampCastMenu
 _ALV_70018:
 	jmp	_FUN_11398
 _ALV_7001e:
@@ -180,7 +180,7 @@ _ALV_700d2:
 _ALV_700d8:
 	jmp	_FUN_216a0
 _ALV_700de:
-	jmp	_FUN_2186a
+	jmp	_ShowDamage
 _ALV_700e4:
 	jmp	_FUN_2199c
 _ALV_700ea:
@@ -190,9 +190,9 @@ _ALV_700f0:
 _ALV_700f6:
 	jmp	_FUN_21e06
 _ALV_700fc:
-	jmp	_FUN_21e98
+	jmp	_RemoveEffect
 _ALV_70102:
-	jmp	_FUN_22124
+	jmp	_CallEffectHandler
 _ALV_70108:
 	jmp	_FUN_22176
 _ALV_7010e:
@@ -202,9 +202,9 @@ _ALV_70114:
 _ALV_7011a:
 	jmp	_FUN_22d80
 _ALV_70120:
-	jmp	_FUN_22e88
+	jmp	_SavingThrow
 _ALV_70126:
-	jmp	_FUN_22f4e
+	jmp	_RollDice
 _ALV_7012c:
 	jmp	_FUN_22f82
 _ALV_70132:
@@ -216,14 +216,14 @@ _ALV_7013e:
 _ALV_70144:
 	jmp	_FUN_230fc
 _ALV_7014a:
-	jmp	_FUN_2315a
+	jmp	_CureEffect
 _ALV_70150:
 	jmp	_FUN_23226
 _ALV_70156:
 	jmp	_FUN_233ac
 _ALV_7015c:
-	jmp	_FUN_2376e
+	jmp	_DamagePlayer
 _ALV_70162:
-	jmp	_FUN_23ab6
+	jmp	_ApplySpellEffect
 
 	end

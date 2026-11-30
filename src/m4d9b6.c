@@ -13,11 +13,12 @@ extern volatile ULONG DAT_7502e;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
+extern UBYTE DAT_757c8;
 extern volatile UBYTE DAT_75b12;
 extern volatile UWORD DAT_76ae0;
-extern volatile ULONG DAT_76c40;
+extern UBYTE DAT_76c40;
 extern Item * volatile DAT_76c4c;
+extern volatile LONG DAT_76e96;
 extern volatile UBYTE DAT_779bf;
 extern Item * volatile DAT_779c8;
 extern volatile UBYTE DAT_779d2;
@@ -37,12 +38,12 @@ void FUN_4d9b6(void)
   Item *pIVar1;
   Item *pIVar2;
   
-  FUN_4891c((Player *)&DAT_76c40,0xc);
+  ClearMem((LONG)&DAT_76c40,0xc);
   DAT_779c8 = DAT_76c4c;
   while (DAT_779c8 != (Item *)0x0) {
     if (DAT_779c8->type == 0x49) {
       pIVar2 = DAT_779c8->contents;
-      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)DAT_779c8->unk_03a;
+      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)DAT_779c8->quantity;
           DAT_757a2 = DAT_757a2 + 1) {
         pIVar1 = pIVar2;
         if (pIVar2 != (Item *)0x0) {
@@ -62,7 +63,7 @@ void FUN_4d9b6(void)
 
 /*
  * FUN_4da50   [$4da50, original module m4d9b6]
- * called from: FUN_3190a, FUN_3e4d4, FUN_4db74
+ * called from: DropItemToVault, FUN_3e4d4, FUN_4db74
  */
 void FUN_4da50(WORD p1)
 
@@ -73,12 +74,66 @@ void FUN_4da50(WORD p1)
 
 /*
  * FUN_4da58   [$4da58, original module m4d9b6]
- * called from: FUN_3190a, FUN_3e4d4
+ * called from: DropItemToVault, FUN_3e4d4
  */
 WORD FUN_4da58(void)
 
 {
   return DAT_7502c;
+}
+
+/*
+ * FUN_4da5e   [$4da5e, original module m4d9b6]
+ * called from: FUN_37490
+ */
+LONG FUN_4da5e(WORD p1)
+
+{
+    LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
+  WORD sVar1;
+  WORD iVar2;
+  Item *pIVar3;
+  Item *pIVar4;
+
+  
+  sVar1 = FUN_55de2(p1,(LONG)&DAT_76c40,0xc);
+  if (sVar1 == 0xc) {
+    (*(WORD *)((UBYTE *)frame_ + 2)) = 0;
+    for (pIVar3 = DAT_76c4c; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
+      (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + 1;
+    }
+    (*(UWORD *)((UBYTE *)frame_ + 0)) = 0xffff;
+    iVar2 = 0;
+    sVar1 = FUN_55de2(p1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)),4);
+    if (sVar1 == 4) {
+      for (pIVar3 = DAT_76c4c; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
+        sVar1 = FUN_55de2(p1,(LONG)&pIVar3->type,0x14);
+        if (sVar1 != 0x14) {
+          return 0;
+        }
+        iVar2++;
+        if (pIVar3->type == 0x49) {
+          pIVar4 = pIVar3;
+          for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar3->quantity;
+              DAT_757a2 = DAT_757a2 + 1) {
+            pIVar4 = pIVar4->contents;
+            sVar1 = FUN_55de2(p1,(LONG)&pIVar4->type,0x14);
+            if (sVar1 != 0x14) {
+              return 0;
+            }
+            iVar2++;
+          }
+        }
+      }
+      if ((iVar2 < 200) &&
+         (sVar1 = FUN_55de2(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
+        return 0;
+      }
+      FUN_4d9b6();
+      return 1;
+    }
+  }
+  return 0;
 }
 
 /*
@@ -105,7 +160,7 @@ void FUN_4dd14(void)
   bVar1 = false;
   uVar3 = 1;
   do {
-    FUN_4891c((Player *)&DAT_757c8,0x28);
+    ClearMem((LONG)&DAT_757c8,0x28);
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
     FUN_37ed4(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     FUN_3c0d2(&DAT_779d3,&DAT_779d2);
@@ -145,10 +200,10 @@ void FUN_4dd14(void)
           break;
         case 6:
           FUN_3362c(0);
-          FUN_2d546(1,0x11,0x26,0x16);
+          ClearTextArea(1,0x11,0x26,0x16);
           break;
         case 8:
-          FUN_3190a((LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+          DropItemToVault((LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
           FUN_2ac02();
           break;
         case 10:
@@ -192,13 +247,13 @@ void FUN_4df08(WORD p1)
 
 /*
  * FUN_4df80   [$4df80, original module m4d9b6]
- * called from: FUN_10ef6, FUN_1d248, FUN_1f640, FUN_27180, FUN_273d8, FUN_27c40, FUN_2ac02, FUN_2f1d0 ...
+ * called from: ChooseSpell, FUN_10ef6, FUN_1d248, FUN_1f640, FUN_27180, FUN_273d8, FUN_2ac02, FUN_2f1d0 ...
  */
 void FUN_4df80(void)
 
 {
   FUN_2c53c(0);
-  FUN_2d546(1,1,0x26,0x16);
+  ClearTextArea(1,1,0x26,0x16);
   FUN_505e6(8000,8000,1,1);
   FUN_505e6(8000,8000,1,2);
   FUN_505e6(8000,8000,1,3);
@@ -225,7 +280,7 @@ void FUN_4dff4(void)
 
 /*
  * FUN_4e02e   [$4e02e, original module m4d9b6]
- * called from: FUN_273d8, FUN_27c40, FUN_2ac02, FUN_2e856, FUN_2f4f8
+ * called from: FUN_273d8, FUN_2ac02, FUN_2e856, FUN_2f4f8, LoadGameMenu
  */
 void FUN_4e02e(void)
 
@@ -239,7 +294,7 @@ void FUN_4e02e(void)
 
 /*
  * FUN_4e05c   [$4e05c, original module m4d9b6]
- * called from: FUN_273d8, FUN_27c40, FUN_3db3a, FUN_4a74e
+ * called from: FUN_273d8, FUN_3db3a, FUN_4a74e, LoadGameMenu
  */
 void FUN_4e05c(void)
 
@@ -270,7 +325,7 @@ void FUN_4e082(void)
 
 {
   FUN_2c53c(0);
-  FUN_2d546(0x17,1,0x26,0x15);
+  ClearTextArea(0x17,1,0x26,0x15);
   FUN_505e6(8000,8000,1,1);
   FUN_505e6(8000,8000,1,2);
   FUN_505e6(8000,8000,1,3);
@@ -282,7 +337,7 @@ void FUN_4e082(void)
 
 /*
  * FUN_4e10a   [$4e10a, original module m4d9b6]
- * called from: FUN_3190a, FUN_33b64
+ * called from: ChooseSpell, DropItemToVault
  */
 void FUN_4e10a(void)
 
@@ -295,7 +350,7 @@ void FUN_4e10a(void)
 
 /*
  * FUN_4e120   [$4e120, original module m4d9b6]
- * called from: FUN_27c40
+ * called from: LoadGameMenu
  */
 void FUN_4e120(void)
 
@@ -303,7 +358,7 @@ void FUN_4e120(void)
   FUN_2c166(0x33);
   FUN_2c16e(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&DAT_7502e);
   FUN_2c53c(0);
-  FUN_2d546(1,1,0x26,0xd);
+  ClearTextArea(1,1,0x26,0xd);
   FUN_505e6(8000,8000,1,1);
   FUN_505e6(8000,8000,1,2);
   FUN_505e6(8000,8000,1,3);

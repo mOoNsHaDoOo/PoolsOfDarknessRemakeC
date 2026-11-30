@@ -37,7 +37,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_28112   [$28112]
-; called from: _FUN_27c40
+; called from: _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_28112:
@@ -47,14 +47,14 @@ _FUN_28112:
 	move.w	#$26,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	#2,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_7351a(a4),-(sp)
 	move.l	_DAT_73366(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
 	tst.b	_DAT_757c6(a4)
 	lea	22(sp),sp
@@ -245,7 +245,7 @@ _LAB_28360:
 	cmpi.b	#2,d4
 	bls.w	_LAB_2837a
 	pea	_LAB_283c4(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_2837a:
 	pea	_DAT_772d2(a4)

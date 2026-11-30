@@ -26,6 +26,6 @@ BYTE FUN_41552(WORD p1,UBYTE *p2)
   else {
     DAT_77b7a = 0x32;
   }
-  sVar1 = FUN_22f4e(1,100);
+  sVar1 = RollDice(1,100);
   return sVar1 <= (WORD)(UWORD)DAT_77b7a;
 }

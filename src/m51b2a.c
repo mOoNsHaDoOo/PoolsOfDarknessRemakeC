@@ -16,9 +16,9 @@ LONG FUN_51b2a(LONG p1)
     LONG frame_[9];   /* original stack frame: local_14=-$14, local_8=-$8 */
 
   
-  FUN_553a0((Player *)p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
+  MoveMem((UBYTE *)p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] != 0x474c4942) {
-    FUN_4e5b8((LONG)LAB_51b62 /* "LBType: Invalid Library File" */);
+    ShowError((LONG)LAB_51b62 /* "LBType: Invalid Library File" */);
     (*(LONG *)((UBYTE *)frame_ + 12)) = 0;
   }
   return (*(LONG *)((UBYTE *)frame_ + 12));

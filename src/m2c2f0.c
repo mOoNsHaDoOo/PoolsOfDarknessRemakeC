@@ -24,8 +24,8 @@ void FUN_2c2f0(WORD p1,UBYTE *p2,WORD p3,WORD p4)
   UBYTE auStack_a2 [143];   /* Ghidra: 79 */
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
-  FUN_55c14((LONG)auStack_a2,(LONG)LAB_2c378 /* "%s.tlb" */,p2);
-  FUN_55c14((LONG)auStack_53,(LONG)LAB_2c37f /* "%s%d" */,(LONG)p2,p3);
+  FormatTo((LONG)auStack_a2,(LONG)LAB_2c378 /* "%s.tlb" */,p2);
+  FormatTo((LONG)auStack_53,(LONG)LAB_2c37f /* "%s%d" */,(LONG)p2,p3);
   cVar1 = FUN_50d58((LONG)auStack_53,p4);
   if (cVar1 == '\0') {
     DAT_74d7e = auStack_53;

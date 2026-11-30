@@ -47,13 +47,13 @@ _FUN_1d9a4:
 	move.w	#$194,-(sp)
 	move.l	_DAT_7499a(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	-808(a5),a0
 	move.l	a0,_DAT_74996(a4)
 	move.w	#$194,-(sp)
 	move.l	_DAT_74996(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	clr.b	_DAT_76e82(a4)
 	clr.b	_DAT_74994(a4)
 	clr.b	_DAT_749b2(a4)
@@ -93,7 +93,7 @@ _LAB_1da42:
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	move.l	_DAT_7499a(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	10(sp),sp
 _LAB_1da5c:
 	movea.l	_CurrentPlayer(a4),a0

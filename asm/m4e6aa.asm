@@ -157,7 +157,7 @@ _LAB_4e730:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.l	8(a5),-(sp)
 	pea	_LAB_4ea82(pc)
 	move.w	_DAT_7385c(a4),d0
@@ -251,7 +251,7 @@ _LAB_4e886:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	lea	10(sp),sp
 _LAB_4e8b8:
 	pea	-10(a5)
@@ -502,12 +502,12 @@ _FUN_4ec0c:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
 	pea	_LAB_4ed08(pc)
 	pea	-84(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	moveq	#$28,d0
 	move.w	_DAT_7385c(a4),d1
 	ext.l	d1
@@ -556,7 +556,7 @@ _FUN_4ed0c:
 
 ;----------------------------------------------------------------------
 ; _FUN_4ed1c   [$4ed1c]
-; called from: $708ba, _FUN_270fa, _FUN_2d49e, _FUN_4f5ee
+; called from: $708ba, _AskForDisk, _FUN_270fa, _FUN_2d49e
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FUN_4ed1c:

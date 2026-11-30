@@ -37,7 +37,7 @@ void FUN_4358a(void)
     DAT_757f2->status = 0;
     p1->active = 1;
     p1->hp = 1;
-    FUN_29bce(p1,"is no longer a statue",10,0);
+    PlayerMessage(p1,"is no longer a statue",10,0);
     if (DAT_75b12 == 5) {
       uVar4 = 1;
       while (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar4 * 10) != p1) {

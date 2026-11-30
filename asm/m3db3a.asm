@@ -372,7 +372,7 @@ _LAB_3e2d6:
 _LAB_3e2f4:
 	move.w	#$c,-(sp)
 	pea	_DAT_76c40(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	addq.w	#6,sp
 	bra.w	_LAB_3e34c
 _LAB_3e304:
@@ -402,7 +402,7 @@ _LAB_3e34c:
 	move.l	d2,-(sp)
 	pea	_LAB_3e443(pc)
 	pea	-11(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	move.l	d2,-(sp)
 	move.l	_DAT_73436(a4),-(sp)
 	pea	_LAB_3e446(pc)
@@ -463,7 +463,7 @@ _LAB_3e412:
 	move.w	#1,-(sp)
 	move.l	_DAT_731ba(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	lea	12(sp),sp
 	movem.l	(sp)+,d2/a2
 	unlk	a5

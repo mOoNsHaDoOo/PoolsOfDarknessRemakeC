@@ -84,7 +84,7 @@ WORD FUN_55064(void)
 
 /*
  * FUN_55110   [$55110, original module m54ff0]
- * called from: FUN_381ee, FUN_38244, FUN_48b0e, FUN_48cbc, FUN_49334, FUN_49488, FUN_497c4, FUN_4b374 ...
+ * called from: ClearStatusLine, FUN_38244, FUN_48b0e, FUN_48cbc, FUN_49334, FUN_49488, FUN_497c4, FUN_4b374 ...
  */
 void FUN_55110(void)
 
@@ -118,13 +118,13 @@ WORD FUN_55200(LONG p1)
 }
 
 /*
- * FUN_553a0   [$553a0, original module m54ff0]
+ * MoveMem   [$553a0, original module m54ff0]
  * called from: FUN_12372, FUN_1cf8c, FUN_1d9a4, FUN_26eea, FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c ...
  */
-void FUN_553a0(Player *p1,UBYTE *p2,WORD p3)
+void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
-  FUN_557aa(p1,(Player *)p2,(ULONG)(UWORD)p3);
+  FUN_557aa((Player *)p1,(Player *)p2,(ULONG)(UWORD)p3);
   return;
 }
 

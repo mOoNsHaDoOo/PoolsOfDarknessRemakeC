@@ -12,7 +12,7 @@ extern volatile UBYTE DAT_77981;
 
 /*
  * FUN_2a510   [$2a510, original module m292ca_1]
- * called from: FUN_2376e, FUN_23ab6, FUN_23c32, FUN_24072, FUN_248f4, FUN_4146e, FUN_415ce, FUN_41876 ...
+ * called from: ApplySpellEffect, DamagePlayer, FUN_23c32, FUN_24072, FUN_248f4, FUN_4146e, FUN_415ce, FUN_420f8 ...
  */
 void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
 
@@ -51,16 +51,16 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
     else {
       FUN_3faf0(5);
     }
-    FUN_29bce(p1,p3,10,0);
+    PlayerMessage(p1,p3,10,0);
     if ((BYTE)p2 == '\0') {
       bVar5 = 0;
     }
     else {
       bVar5 = *(UBYTE *)(DAT_757ac + 0x12);
     }
-    bVar3 = FUN_49610(p1);
+    bVar3 = CombatantIndex(p1);
     cVar2 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar3 + 3) * 3;
-    bVar3 = FUN_49610(p1);
+    bVar3 = CombatantIndex(p1);
     cVar1 = (&DAT_77981)[(WORD)(UWORD)bVar3] * 3;
     for (bVar3 = 0; bVar3 <= bVar5; bVar3++) {
       for (uVar4 = 0; (UBYTE)uVar4 < 4; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
@@ -86,7 +86,7 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
     }
   }
   else {
-    FUN_29bce(p1,p3,10,1);
+    PlayerMessage(p1,p3,10,1);
   }
   return;
 }

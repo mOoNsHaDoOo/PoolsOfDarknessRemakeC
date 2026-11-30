@@ -42,7 +42,7 @@
 	xdef	_ALV_706fc
 	xref	_FUN_3d4be
 	xref	_FUN_3d4ca
-	xref	_FUN_3d4e0
+	xref	_Random
 	xref	_FUN_3d4ec
 	xref	_FUN_3d4f8
 	xref	_FUN_3d508
@@ -71,16 +71,16 @@
 	xref	_FUN_3fcf4
 	xref	_FUN_3fd10
 	xref	_FUN_3fd28
-	xref	_FUN_41876
+	xref	_RemoveCurse
 	xref	_ItemHoldsSpells
 	xref	_FUN_4461e
-	xref	_FUN_44742
+	xref	_CastSpellMessage
 	xref	_FUN_44d32
 	xref	_FUN_450f2
 	xref	_FUN_45944
 	xref	_FUN_45cf0
 	xref	_FUN_46052
-	xref	_FUN_46142
+	xref	_CastSpell
 	xref	_FUN_46bec
 	xref	_FUN_46c60
 	xref	_FUN_46cea
@@ -90,12 +90,12 @@
 	xref	_FUN_4890a
 	xref	_FUN_4890c
 	xref	_FUN_48914
-	xref	_FUN_4891c
+	xref	_ClearMem
 	xref	_FUN_4892e
 	xref	_FUN_48946
 	xref	_FUN_489ce
 	xref	_FUN_489d2
-	xref	_FUN_489e4
+	xref	_NewItem
 	xref	_FUN_48a04
 	xref	_FUN_48a24
 	xref	_FUN_48a38
@@ -107,7 +107,7 @@ _ALV_705a0:
 _ALV_705a6:
 	jmp	_FUN_3d4ca
 _ALV_705ac:
-	jmp	_FUN_3d4e0
+	jmp	_Random
 _ALV_705b2:
 	jmp	_FUN_3d4ec
 _ALV_705b8:
@@ -165,13 +165,13 @@ _ALV_7064e:
 _ALV_70654:
 	jmp	_FUN_3fd28
 _ALV_7065a:
-	jmp	_FUN_41876
+	jmp	_RemoveCurse
 _ALV_70660:
 	jmp	_ItemHoldsSpells
 _ALV_70666:
 	jmp	_FUN_4461e
 _ALV_7066c:
-	jmp	_FUN_44742
+	jmp	_CastSpellMessage
 _ALV_70672:
 	jmp	_FUN_44d32
 _ALV_70678:
@@ -183,7 +183,7 @@ _ALV_70684:
 _ALV_7068a:
 	jmp	_FUN_46052
 _ALV_70690:
-	jmp	_FUN_46142
+	jmp	_CastSpell
 _ALV_70696:
 	jmp	_FUN_46bec
 _ALV_7069c:
@@ -203,7 +203,7 @@ _ALV_706c0:
 _ALV_706c6:
 	jmp	_FUN_48914
 _ALV_706cc:
-	jmp	_FUN_4891c
+	jmp	_ClearMem
 _ALV_706d2:
 	jmp	_FUN_4892e
 _ALV_706d8:
@@ -213,7 +213,7 @@ _ALV_706de:
 _ALV_706e4:
 	jmp	_FUN_489d2
 _ALV_706ea:
-	jmp	_FUN_489e4
+	jmp	_NewItem
 _ALV_706f0:
 	jmp	_FUN_48a04
 _ALV_706f6:

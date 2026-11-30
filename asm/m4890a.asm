@@ -11,11 +11,11 @@
 	xref	_FUN_4890a
 	xref	_FUN_4890c
 	xref	_FUN_48914
-	xref	_FUN_4891c
+	xref	_ClearMem
 	xref	_FUN_48946
 	xref	_FUN_489ce
 	xref	_FUN_489d2
-	xref	_FUN_489e4
+	xref	_NewItem
 	xref	_FUN_48a04
 	xref	_FUN_48a24
 	xref	_FUN_48a38
@@ -31,7 +31,7 @@
 	xref	_FUN_4958c
 	xref	_FUN_495b8
 	xref	_FUN_495e4
-	xref	_FUN_49610
+	xref	_CombatantIndex
 	xref	_FUN_4964e
 	xref	_FUN_497c4
 	xref	_FUN_49ace
@@ -66,11 +66,11 @@
 
 ; _FUN_48914 [$48914-$4891c] is implemented in C (src/)
 
-; _FUN_4891c [$4891c-$4892e] is implemented in C (src/)
+; _ClearMem [$4891c-$4892e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_4892e   [$4892e]
-; called from: $706d4, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_27c40, _FUN_2fa9a, _FUN_3da52 ...
+; called from: $706d4, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_2fa9a, _FUN_3da52, _FUN_4bd9a ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4892e:
@@ -89,7 +89,7 @@ _FUN_4892e:
 
 ; _FUN_489d2 [$489d2-$489e4] is implemented in C (src/)
 
-; _FUN_489e4 [$489e4-$48a04] is implemented in C (src/)
+; _NewItem [$489e4-$48a04] is implemented in C (src/)
 
 ; _FUN_48a04 [$48a04-$48a24] is implemented in C (src/)
 
@@ -202,7 +202,7 @@ _FUN_48daa:
 	movem.l	d2-d3,-(sp)
 	move.w	#$4e2,-(sp)
 	pea	_DAT_7641a(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	moveq	#1,d2
 	addq.w	#6,sp
 	bra.w	_LAB_48eca
@@ -488,7 +488,7 @@ _LAB_490ac:
 
 ; _FUN_495e4 [$495e4-$49610] is implemented in C (src/)
 
-; _FUN_49610 [$49610-$4964e] is implemented in C (src/)
+; _CombatantIndex [$49610-$4964e] is implemented in C (src/)
 
 ; _FUN_4964e [$4964e-$497c4] is implemented in C (src/)
 

@@ -48,7 +48,7 @@ void FUN_28cbc(Player *p1,WORD p2)
       DAT_7793f++;
       if ((p1_00 == DAT_77938) || (p1_00 == p1)) {
         if (((BYTE)p2 == '\0') || (p1_00 != p1)) {
-          FUN_29cde(p1_00,(UWORD)bVar2,p2_00,0);
+          PrintPlayerName(p1_00,(UWORD)bVar2,p2_00,0);
         }
         else {
           PrintAt((UWORD)bVar2,p2_00,0xf,0,(LONG)LAB_28e2e /* "%s" */,p1_00->name);
@@ -65,7 +65,7 @@ void FUN_28cbc(Player *p1,WORD p2)
         else {
           iVar1 = 0;
         }
-        FUN_28fd4(p1_00,iVar1 + 0x20,p2_00);
+        PrintArmorClass(p1_00,iVar1 + 0x20,p2_00);
         if (p1_00->hp < 100) {
           if (p1_00->hp < 10) {
             iVar1 = 2;
@@ -77,11 +77,11 @@ void FUN_28cbc(Player *p1,WORD p2)
         else {
           iVar1 = 0;
         }
-        FUN_2906e(p1_00,iVar1 + 0x24,p2_00,0,0);
+        PrintHitPoints(p1_00,iVar1 + 0x24,p2_00,0,0);
       }
       p2_00 = (UWORD)(UBYTE)((BYTE)p2_00 + 1);
     }
-    FUN_2d546((UWORD)bVar2,p2_00,0x26,p2_00);
+    ClearTextArea((UWORD)bVar2,p2_00,0x26,p2_00);
     DAT_77938 = (Player *)0x0;
   }
   return;

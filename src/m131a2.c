@@ -10,7 +10,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_13234   [$13234, original module m131a2]
- * called from: FUN_132b2
+ * called from: AskStopResting
  */
 void FUN_13234(UBYTE *p1)
 

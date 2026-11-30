@@ -63,20 +63,20 @@ void FUN_42220(void)
     DAT_757f2 = (Player *)0x0;
   }
   else {
-    cVar1 = FUN_2a6c6(DAT_757f2,0x37,auStack_8);
+    cVar1 = FindEffect(DAT_757f2,0x37,auStack_8);
     if (cVar1 == '\0') {
-      FUN_29bce(p1,"is unaffected",10,1);
+      PlayerMessage(p1,"is unaffected",10,1);
     }
     else {
       if (p1->hp == 0) {
         p1->hp = 1;
       }
       DAT_75b10 = 1;
-      FUN_21e98(p1,0x37,(UBYTE *)0x0);
-      FUN_21e98(p1,0x16,(UBYTE *)0x0);
-      FUN_21e98(p1,0xf,(UBYTE *)0x0);
+      RemoveEffect(p1,0x37,(Player *)0x0);
+      RemoveEffect(p1,0x16,(Player *)0x0);
+      RemoveEffect(p1,0xf,(Player *)0x0);
       DAT_75b10 = 0;
-      FUN_29bce(p1,"is unpoisoned",10,1);
+      PlayerMessage(p1,"is unpoisoned",10,1);
       p1->active = 1;
       p1->status = 0;
     }

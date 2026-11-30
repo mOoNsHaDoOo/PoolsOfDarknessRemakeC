@@ -26,7 +26,7 @@ BYTE FUN_2a854(Player *p1)
 
 /*
  * FUN_2a872   [$2a872, original module m2a854]
- * called from: FUN_138e2, FUN_14190, FUN_16196, FUN_18be8, FUN_1a1f4, FUN_23c32, FUN_241d0
+ * called from: FUN_138e2, FUN_14190, FUN_16196, FUN_1a1f4, FUN_23c32, FUN_241d0, TurnUndead
  */
 void FUN_2a872(void)
 
@@ -96,13 +96,13 @@ BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
 
 /*
  * FUN_2aa5e   [$2aa5e, original module m2a854]
- * called from: FUN_13b8e, FUN_142c4, FUN_1662c, FUN_16b92, FUN_16f84, FUN_17372, FUN_1747c, FUN_17fdc ...
+ * called from: BeginCasting, DamagePlayer, FUN_13b8e, FUN_142c4, FUN_16b92, FUN_16f84, FUN_17372, FUN_1747c ...
  */
 BYTE FUN_2aa5e(Player *p1)
 
 {
   p1->turn->initiative = 0;
-  p1->turn->unk_000 = 0;
+  p1->turn->spell = 0;
   p1->turn->unk_009 = 0;
   p1->turn->unk_008 = 0;
   return 1;
@@ -120,7 +120,7 @@ BYTE FUN_2aa90(Player *p1)
   cVar1 = FUN_2aa5e(p1);
   if (p1->turn->unk_012 == 0) {
     p1->turn->unk_009 = 1;
-    FUN_29b9e((LONG)LAB_2aac8 /* "Guarding" */);
+    ShowStatus((LONG)LAB_2aac8 /* "Guarding" */);
   }
   return cVar1;
 }

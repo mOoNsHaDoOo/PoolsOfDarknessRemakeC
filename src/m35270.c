@@ -23,7 +23,7 @@ LONG FUN_35270(WORD p1)
     uVar2 = 0;
   }
   else {
-    sVar3 = FUN_560a4(p1,DAT_74e28,0x10);
+    sVar3 = ReadFile(p1,DAT_74e28,0x10);
     uVar2 = (ULONG)(UWORD)(WORD)(sVar3 == 0x10);
   }
   return uVar2;
@@ -38,6 +38,6 @@ WORD FUN_352b6(WORD p1)
 {
   WORD sVar1;
   
-  sVar1 = FUN_560a4(p1,DAT_74e28,0x10);
+  sVar1 = ReadFile(p1,DAT_74e28,0x10);
   return (WORD)(sVar1 == 0x10);
 }

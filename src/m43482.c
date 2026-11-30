@@ -25,10 +25,10 @@ void FUN_43482(void)
   DAT_76ad0 = 0xff;
   FUN_22176(9,(UBYTE *)&local_8);
   if (DAT_76ad0 == 0) {
-    FUN_29bce(local_8,"is unaffected",10,1);
+    PlayerMessage(local_8,"is unaffected",10,1);
   }
   else {
-    cVar1 = FUN_22e88(local_8,4,0);
+    cVar1 = SavingThrow(local_8,4,0);
     if (cVar1 == '\0') {
       FUN_21e06(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
       while (local_8->items != (Item *)0x0) {
@@ -36,7 +36,7 @@ void FUN_43482(void)
       }
     }
     else {
-      FUN_29bce(local_8,"is unaffected",10,1);
+      PlayerMessage(local_8,"is unaffected",10,1);
     }
   }
   return;

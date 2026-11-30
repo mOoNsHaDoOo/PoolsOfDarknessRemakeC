@@ -446,7 +446,7 @@ _LAB_346b8:
 	move.w	d4,d0
 	sub.w	-6(a5),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmp.w	d7,d0
 	addq.w	#2,sp
 	bge.w	_LAB_348d0
@@ -657,7 +657,7 @@ _LAB_348e8:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	cmp.w	-4(a5),d6
 	addq.w	#8,sp
 	beq.w	_LAB_3495c
@@ -737,7 +737,7 @@ _LAB_349ae:
 	subi.w	#$1f40,d0
 	asr.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	d6,12(a2)
 	cmpi.w	#2,8(a2)
 	addq.w	#8,sp

@@ -48,6 +48,41 @@ BYTE FUN_2b0e6(Player *p1)
 }
 
 /*
+ * FUN_2b132   [$2b132, original module m2b0b0]
+ * called from: FUN_16f84, FUN_18a0c, FUN_1a252, FUN_1a40a, FUN_1a518, FUN_24c8a
+ */
+BYTE FUN_2b132(Player *p1,UBYTE *p2)
+
+{
+  Item *pIVar1;
+  UBYTE bVar2;
+  BYTE cVar3;
+  
+  cVar3 = '\0';
+  pIVar1 = p1->readied[0];
+  *(ULONG *)p2 = 0;
+  bVar2 = 0;
+  if (pIVar1 != (Item *)0x0) {
+    bVar2 = *(UBYTE *)(DAT_76968 + 0xe + (ULONG)pIVar1->type * 0x10);
+    if ((bVar2 & 0x10) != 0) {
+      *(Item **)p2 = pIVar1;
+    }
+    if ((bVar2 & 8) != 0) {
+      if ((bVar2 & 1) != 0) {
+        *(Item **)p2 = p1->readied[0xb];
+      }
+      if ((bVar2 & 0x80) != 0) {
+        *(Item **)p2 = p1->readied[0xc];
+      }
+    }
+  }
+  if ((*(LONG *)p2 != 0) || (bVar2 == 10)) {
+    cVar3 = 1;
+  }
+  return cVar3;
+}
+
+/*
  * FUN_2b1aa   [$2b1aa, original module m2b0b0]
  */
 LONG FUN_2b1aa(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9,
@@ -57,7 +92,7 @@ LONG FUN_2b1aa(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,W
   UBYTE *local_8;
   
   PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
-  FUN_553be(local_8,0x46,0);
+  SetMem(local_8,0x46,0);
   local_8[0x2e] = (UBYTE)p1;
   local_8[0x30] = (UBYTE)p2;
   local_8[0x31] = (UBYTE)p3;

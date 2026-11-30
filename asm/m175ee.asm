@@ -50,7 +50,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_17710   [$17710]
-; called from: _FUN_1662c, _FUN_16f84
+; called from: _FUN_16f84, _FleeInPanic
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_17710:
@@ -64,7 +64,7 @@ _FUN_17710:
 	pea	_DAT_769ac(a4)
 	move.w	#$7d,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_17746
@@ -73,7 +73,7 @@ _LAB_17746:
 	pea	_DAT_769ac(a4)
 	move.w	#$3c,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_17762
@@ -82,21 +82,21 @@ _LAB_17762:
 	pea	_DAT_769ac(a4)
 	move.w	#$50,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_177a4
 	pea	_DAT_769ac(a4)
 	move.w	#$51,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_177a4
 	pea	_DAT_769ac(a4)
 	move.w	#$67,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_177aa
@@ -109,7 +109,7 @@ _LAB_177aa:
 	pea	_DAT_769ac(a4)
 	move.w	#$29,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_177d2
@@ -118,12 +118,12 @@ _LAB_177d2:
 	pea	_DAT_769ac(a4)
 	move.w	#$42,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	move.b	d0,_DAT_769a8(a4)
 	pea	_DAT_769ac(a4)
 	move.w	#$43,-(sp)
 	move.l	d6,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	move.b	d0,_DAT_769a9(a4)
 	lea	20(sp),sp
 	bra.w	_LAB_17808
@@ -571,7 +571,7 @@ _LAB_18034:
 	move.w	#$a,-(sp)
 	pea	-82(a5)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	moveq	#$c,d2
 	clr.w	-(sp)
 	moveq	#0,d0
@@ -579,7 +579,7 @@ _LAB_18034:
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
+	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
 	addq.b	#1,d2
 	cmpi.b	#1,d3
 	lea	22(sp),sp
@@ -677,7 +677,7 @@ _LAB_18144:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_18178:
 	move.b	_DAT_76ad4(a4),d2
@@ -694,7 +694,7 @@ _LAB_18178:
 	move.w	#$c,-(sp)
 	pea	_LAB_18306(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	64(a2),a0
 	moveq	#0,d0
 	move.b	(a0),d0
@@ -720,7 +720,7 @@ _LAB_181ce:
 	move.w	d0,-(sp)
 	pea	_LAB_18313(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	moveq	#0,d0
 	move.b	198(a2),d0
 	andi.w	#8,d0
@@ -753,7 +753,7 @@ _LAB_18238:
 	move.w	d0,-(sp)
 	pea	_LAB_1832a(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 _LAB_1824e:
 	addq.b	#2,d2

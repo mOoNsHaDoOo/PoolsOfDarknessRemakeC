@@ -19,7 +19,7 @@
 	xref	_FUN_21420
 	xref	_FUN_21502
 	xref	_FUN_2181e
-	xref	_FUN_2186a
+	xref	_ShowDamage
 	xref	_ALV_70126
 	xref	_ALV_70210
 	xref	_ALV_703e4
@@ -172,7 +172,7 @@ _LAB_21664:
 _LAB_21666:
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d3
 	movea.l	42(a2),a3
 	cmp.b	d2,d3
@@ -355,7 +355,7 @@ _LAB_2181c:
 
 ; _FUN_2181e [$2181e-$2186a] is implemented in C (src/)
 
-; _FUN_2186a [$2186a-$21962] is implemented in C (src/)
+; _ShowDamage [$2186a-$21962] is implemented in C (src/)
 _LAB_21962:
 	dc.b	'  %s%s',0
 _LAB_21969:

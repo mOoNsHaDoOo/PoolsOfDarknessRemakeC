@@ -13,8 +13,8 @@ extern __far BYTE LAB_50c04[];
 void FUN_50b16(WORD p1,WORD p2)
 
 {
-  UBYTE *p1_00;
-  Player *p1_01;
+  Player *p1_00;
+  UBYTE *p1_01;
   BYTE cVar2;
   WORD sVar1;
   WORD iVar3;
@@ -29,9 +29,9 @@ void FUN_50b16(WORD p1,WORD p2)
   
   p3 = &uStack_c;
   sVar1 = p2;
-  p1_00 = (UBYTE *)FUN_51420(p1);
-  p1_01 = (Player *)FUN_4fe28(p1_00,sVar1,(LONG)p3);
-  if (p1_01 != (Player *)0x0) {
+  p1_00 = (Player *)FUN_51420(p1);
+  p1_01 = (UBYTE *)FUN_4fe28(p1_00,sVar1,(LONG)p3);
+  if (p1_01 != (UBYTE *)0x0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
         cVar2 = FUN_53f30();
@@ -54,13 +54,12 @@ void FUN_50b16(WORD p1,WORD p2)
       if ((local_b & 2) == 0) {
         local_6 = 0;
       }
-      FUN_553a0(p1_01,auStack_34c,iVar3 * 3);
-      FUN_553a0((Player *)((LONG)p1_01->readied + (LONG)(iVar3 * 3) + -0xc),auStack_4c,
-                (UWORD)local_6 << 2);
+      MoveMem(p1_01,auStack_34c,iVar3 * 3);
+      MoveMem(p1_01 + iVar3 * 3,auStack_4c,(UWORD)local_6 << 2);
       FUN_53f10();
     }
     else {
-      FUN_4e5b8((LONG)LAB_50c04 /* "Invalid TPalette call %d %d" */,p1,p2);
+      ShowError((LONG)LAB_50c04 /* "Invalid TPalette call %d %d" */,p1,p2);
     }
   }
   return;

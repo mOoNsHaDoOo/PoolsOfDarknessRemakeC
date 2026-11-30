@@ -104,3 +104,5 @@ riguarda solo letture oltre la fine della tabella.
 | Struct locali per valore: stesso rischio di trabocco degli array | dichiarate in una `union` con 64 byte di margine; gli array di struct sullo stack restano in assembler |
 | Controllo di boot: lo scatto a 60 s cadeva a volte in una dissolvenza dell'intro (pochi colori) e dava falsi colpevoli alla bisezione, perché l'emulatore va in tempo reale e il carico della macchina cambia i tempi | uno scatto ogni 10 s: nessuno deve mostrare il Guru, almeno uno deve essere un'immagine |
 | La bisezione interrotta lasciava in `c_skip.txt` l'elenco temporaneo | `bisect_uae.py` ripristina il file anche su SIGTERM |
+| Una funzione del gioco chiamata `TextLength` (come la funzione di `graphics.library`): con le pragma dell'NDK la SAS/C compilava le sue chiamate come chiamate di libreria | `ghidra2c.py` rifiuta i nomi delle funzioni dell'NDK 1.3 |
+| Parametri non tipati perché i chiamanti non passano espressioni tipate | propagazione all'indietro: un parametro convertito da Ghidra a un solo tipo di struct (perché passato a un parametro tipato) prende quel tipo |

@@ -22,7 +22,7 @@
 	xref	_FUN_53392
 	xref	_FUN_533d8
 	xref	_FUN_5341e
-	xref	_FUN_53650
+	xref	_FillRect
 	xref	_FUN_53760
 	xref	_FUN_537ce
 	xref	_FUN_537f8
@@ -274,7 +274,7 @@ _LAB_5364a:
 	moveq	#8,d0
 	bra.w	_LAB_5349c
 
-; _FUN_53650 [$53650-$53760] is implemented in C (src/)
+; _FillRect [$53650-$53760] is implemented in C (src/)
 
 ; _FUN_53760 [$53760-$537ce] is implemented in C (src/)
 

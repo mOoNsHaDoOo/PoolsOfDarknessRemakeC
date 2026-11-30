@@ -18,7 +18,7 @@ void FUN_414c6(void)
   
   cVar1 = FUN_412e0();
   if (cVar1 != '\0') {
-    FUN_29bce(DAT_757f2,"is cured",10,0);
+    PlayerMessage(DAT_757f2,"is cured",10,0);
   }
   return;
 }

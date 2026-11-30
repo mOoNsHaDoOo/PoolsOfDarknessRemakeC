@@ -117,7 +117,7 @@ void FUN_1a13a(void)
  * FUN_1a1f4   [$1a1f4, original module m19f24]
  * called from: FUN_146a4, FUN_1a40a
  */
-BYTE FUN_1a1f4(Player *p1,LONG p2)
+BYTE FUN_1a1f4(Player *p1,Player *p2)
 
 {
   UBYTE uVar1;
@@ -125,12 +125,12 @@ BYTE FUN_1a1f4(Player *p1,LONG p2)
   BYTE cVar3;
   
   uVar1 = DAT_757c6;
-  bVar2 = FUN_2a854((Player *)p2);
+  bVar2 = FUN_2a854(p2);
   if ((bVar2 == p1->combat_side) || (p1->auto_control != 0)) {
     cVar3 = 1;
   }
   else {
-    cVar3 = FUN_38292(DAT_733ee);
+    cVar3 = AskYesNo(DAT_733ee);
     if (cVar3 == '\0') {
       cVar3 = '\0';
     }
@@ -149,8 +149,7 @@ BYTE FUN_1a1f4(Player *p1,LONG p2)
  * FUN_1a252   [$1a252, original module m19f24]
  * called from: FUN_1ad2a
  */
-BYTE FUN_1a252(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,
-              WORD p9)
+BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9)
 
 {
     LONG frame_[7];   /* original stack frame: local_b=-$b, local_a=-$a, auStack_8=-$8 */
@@ -180,19 +179,19 @@ BYTE FUN_1a252(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD
     lVar2 = FormatText((LONG)LAB_1a404 /* "%s%d " */,(LONG)DAT_733f2,(*(UWORD *)((UBYTE *)frame_ + 2)));
     PrintAt(0,0x17,10,0,lVar2);
   }
-  FUN_553be(&DAT_757c8,0x28,0xff);
+  SetMem(&DAT_757c8,0x28,0xff);
   (*(UBYTE *)((UBYTE *)frame_ + 1)) = 0;
   p1_00 = 0;
   while (bVar4 = (UBYTE)p1_00, bVar4 < 6) {
     if (bVar4 == 3) {
       if (((*(UWORD *)((UBYTE *)frame_ + 2)) <= (p3 & 0xffU)) && ((BYTE)p7 != '\0')) {
         if ((BYTE)p4 == '\0') {
-          if ((((BYTE)p6 != '\0') && (p2 != (UBYTE *)0x0)) ||
-             (((BYTE)p5 != '\0' && (p2 == (UBYTE *)0x0)))) {
+          if ((((BYTE)p6 != '\0') && (p2 != (Player *)0x0)) ||
+             (((BYTE)p5 != '\0' && (p2 == (Player *)0x0)))) {
             FUN_37ed4(3,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
           }
         }
-        else if (p1 != (Player *)p2) {
+        else if (p1 != p2) {
           cVar3 = FUN_2b0b0(p1);
           if (cVar3 == '\0') {
             FUN_37ed4(3,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
@@ -213,11 +212,11 @@ BYTE FUN_1a252(Player *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD
     }
     p1_00 = (UWORD)(UBYTE)(bVar4 + 1);
   }
-  if (p2 != (UBYTE *)0x0) {
-    FUN_49ca4((Player *)p2,3,1);
+  if (p2 != (Player *)0x0) {
+    FUN_49ca4(p2,3,1);
     DAT_75e26 = 1;
-    FUN_29122((Player *)p2);
+    FUN_29122(p2);
   }
-  cVar3 = FUN_39a7a((LONG)DAT_734be,DAT_7354e,1,0);
+  cVar3 = ChooseMenu((LONG)DAT_734be,DAT_7354e,1,0);
   return cVar3;
 }

@@ -47,24 +47,23 @@ void FUN_25402(void)
  * FUN_25442   [$25442, original module m253be]
  * called from: FUN_26a40
  */
-void FUN_25442(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_25442(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UWORD uVar1;
   
-  if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) {
-    p1[0x73] = 3;
-    p1[0x75] = 3;
-    FUN_29bce((Player *)p1,"loses intellect",10,1);
-    if ((DAT_75b12 == 5) &&
-       (*(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0, **(BYTE **)(p1 + 0x40) != '\0')) {
-      FUN_29bce((Player *)p1,"lost a spell",0xc,1);
-      FUN_29a4c((Player *)p1,(UWORD)**(UBYTE **)(p1 + 0x40));
-      **(UBYTE **)(p1 + 0x40) = 0;
+  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) {
+    p1->ability[AB_INT].current = 3;
+    p1->ability[AB_WIS].current = 3;
+    PlayerMessage(p1,"loses intellect",10,1);
+    if ((DAT_75b12 == 5) && (p1->turn->unk_001 = 0, p1->turn->spell != 0)) {
+      PlayerMessage(p1,"lost a spell",0xc,1);
+      FUN_29a4c(p1,(UWORD)p1->turn->spell);
+      p1->turn->spell = 0;
     }
     for (uVar1 = 0; (UBYTE)uVar1 < 0x8d; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
-      if ((p1[(LONG)(WORD)uVar1 + 0xcc] & 0x80) != 0) {
-        p1[(LONG)(WORD)uVar1 + 0xcc] = 0;
+      if ((p1->memorized[(WORD)uVar1] & 0x80) != 0) {
+        p1->memorized[(WORD)uVar1] = 0;
       }
     }
   }

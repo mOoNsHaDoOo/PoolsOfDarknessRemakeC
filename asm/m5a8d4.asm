@@ -139,7 +139,7 @@ _FUN_5a8d4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a8d6   [$5a8d6]
-; called from: $70bd2, _FUN_103be, _FUN_1e7b2, _FUN_20ee0, _FUN_28a28, _FUN_28fd4, _FUN_2ad2e, _FUN_3084e ...
+; called from: $70bd2, _FUN_103be, _FUN_1e7b2, _FUN_20ee0, _FUN_28a28, _FUN_2ad2e, _FUN_3084e, _FUN_386a4 ...
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d6:
@@ -182,7 +182,7 @@ _LAB_5a90c:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a91a   [$5a91a]
-; called from: $70bd8, _FUN_215bc, _FUN_3dd32, _FUN_4d068, _FUN_4e442, _FUN_58e2e, _FUN_592cc
+; called from: $70bd8, _ExperienceForLevel, _FUN_215bc, _FUN_3dd32, _FUN_58e2e, _FUN_592cc, _RandomBelow
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a91a:
@@ -230,7 +230,7 @@ _FUN_5a93e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
-; called from: $70bde, _FUN_215bc, _FUN_25e8c, _FUN_2d524, _FUN_2fc4a, _FUN_3b94e, _FUN_3d7d0, _FUN_3dd32 ...
+; called from: $70bde, _DrainLevels, _FUN_215bc, _FUN_2d524, _FUN_2fc4a, _FUN_3b94e, _FUN_3d7d0, _FUN_3dd32 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:
@@ -357,7 +357,7 @@ _LAB_5ab5e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab88   [$5ab88]
-; called from: $70bf6, _FUN_273d8, _FUN_4892e, _FUN_4e5b8, _FUN_4f206, _FUN_4fa6e, _FUN_5871c, _FUN_5a4d6 ...
+; called from: $70bf6, _FUN_273d8, _FUN_4892e, _FUN_4f206, _FUN_4fa6e, _FUN_5871c, _FUN_5a4d6, _FUN_5ab88 ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5ab88:

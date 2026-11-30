@@ -27,18 +27,18 @@ void FUN_42584(void)
   DAT_76ad0 = 0x43;
   FUN_22176(9,(UBYTE *)&local_8);
   if (DAT_76ad0 == 0) {
-    FUN_29bce(local_8,"is unaffected",10,1);
+    PlayerMessage(local_8,"is unaffected",10,1);
   }
   else {
-    cVar2 = FUN_22e88(local_8,4,0);
-    if ((cVar2 == '\0') && (local_8->unk_0c6 == 0)) {
+    cVar2 = SavingThrow(local_8,4,0);
+    if ((cVar2 == '\0') && (local_8->creature_flags2 == 0)) {
       FUN_21e06(local_8,6,(LONG)LAB_42630 /* "is slain" */);
     }
     else {
       DAT_76ad2 = 8;
       uVar3 = 0;
       sVar1 = FUN_22f82(2,8);
-      FUN_2376e(local_8,sVar1 + 1,(WORD)((ULONG)uVar3 >> 0x10),(WORD)uVar3);
+      DamagePlayer(local_8,sVar1 + 1,(WORD)((ULONG)uVar3 >> 0x10),(WORD)uVar3);
     }
   }
   return;

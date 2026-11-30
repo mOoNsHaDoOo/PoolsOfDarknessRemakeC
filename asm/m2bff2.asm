@@ -120,7 +120,7 @@ _LAB_2c1b0:
 	pea	-89(a5)
 	pea	_LAB_2c2e0(pc)
 	pea	-79(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	move.l	a2,-(sp)
 	pea	-89(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -132,7 +132,7 @@ _LAB_2c1b0:
 	pea	-89(a5)
 	pea	_LAB_2c2e7(pc)
 	pea	-89(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	move.w	d2,d0
 	addq.w	#2,d0
 	move.w	d0,-(sp)

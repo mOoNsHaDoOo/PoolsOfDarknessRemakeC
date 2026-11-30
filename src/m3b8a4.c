@@ -30,7 +30,7 @@ void FUN_3b8a4(void)
              (&DAT_76c40)[(WORD)cVar1];
         FUN_3b564(p1,*(WORD *)((LONG)p1->readied + (LONG)(WORD)cVar1 * 2 + 0x40));
       }
-      FUN_553be((UBYTE *)&p1->w_04c,6,0);
+      SetMem((UBYTE *)&p1->w_04c,6,0);
     }
   }
   return;
@@ -92,7 +92,7 @@ void FUN_3bd34(Player *p1,LONG p2,WORD p3)
     FUN_3b57e(p1,(WORD)p2);
   }
   else {
-    FUN_29b9e((LONG)LAB_3bde4 /* "Overloaded" */);
+    ShowStatus((LONG)LAB_3bde4 /* "Overloaded" */);
     FUN_2d4f0();
     FUN_489ce();
   }

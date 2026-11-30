@@ -48,8 +48,7 @@ void FUN_3abbe(void)
   do {
     uVar2 = FUN_54424();
     if ((uVar2 & 0x1f) == 0) {
-      FUN_53650(0x1f44,(UWORD)DAT_74f91 * 4 + 0x1f44,0x1f48,(UWORD)DAT_74f91 * 4 + 0x1f48,0x10f)
-      ;
+      FillRect(0x1f44,(UWORD)DAT_74f91 * 4 + 0x1f44,0x1f48,(UWORD)DAT_74f91 * 4 + 0x1f48,0x10f);
       do {
         uVar2 = FUN_54424();
       } while ((uVar2 & 0x1f) == 0);
@@ -84,9 +83,9 @@ void FUN_3abbe(void)
     uVar7 = 0xffff;
   }
   if (uVar7 == 0xffff) {
-    sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+    sVar3 = StrLength((LONG)CurrentPlayer->name);
     if (sVar3 < 0xf) {
-      sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+      sVar3 = StrLength((LONG)CurrentPlayer->name);
       for (DAT_757a2 = (BYTE)sVar3 + 1; (WORD)(UWORD)DAT_74f91 < (WORD)(BYTE)DAT_757a2;
           DAT_757a2 = DAT_757a2 - 1) {
         CurrentPlayer->name[(WORD)(BYTE)DAT_757a2] =
@@ -103,12 +102,12 @@ void FUN_3abbe(void)
   else if (uVar7 == 8) {
     if (DAT_74f91 != 0) {
       DAT_74f91--;
-      sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+      sVar3 = StrLength((LONG)CurrentPlayer->name);
       bVar5 = DAT_74f91;
       if ((WORD)(UWORD)DAT_74f91 < sVar3 + -1) {
         while( true ) {
           DAT_757a2 = bVar5 + 1;
-          sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+          sVar3 = StrLength((LONG)CurrentPlayer->name);
           if (sVar3 < (BYTE)DAT_757a2) break;
           CurrentPlayer->name[(LONG)(WORD)(BYTE)DAT_757a2 + -1] =
                CurrentPlayer->name[(WORD)(BYTE)DAT_757a2];
@@ -116,7 +115,7 @@ void FUN_3abbe(void)
         }
       }
       else {
-        sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+        sVar3 = StrLength((LONG)CurrentPlayer->name);
         if (sVar3 - 1U == (UWORD)DAT_74f91) {
           CurrentPlayer->name[(WORD)(UWORD)DAT_74f91] = '\0';
         }
@@ -126,7 +125,7 @@ void FUN_3abbe(void)
   else {
     if (uVar7 != 0xd) {
       if (uVar7 == 0x82) {
-        sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+        sVar3 = StrLength((LONG)CurrentPlayer->name);
         if ((WORD)(UWORD)DAT_74f91 < sVar3) {
           DAT_74f91++;
           return;
@@ -137,7 +136,7 @@ void FUN_3abbe(void)
       if ((uVar7 != 0x84) && (uVar7 != 0x85)) {
         if (uVar7 == 0x86) {
           if (DAT_74f91 == 0) {
-            sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+            sVar3 = StrLength((LONG)CurrentPlayer->name);
             DAT_74f91 = (BYTE)sVar3;
             return;
           }
@@ -163,27 +162,27 @@ void FUN_3abbe(void)
         if (uVar7 != 0x8a) {
           return;
         }
-        sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+        sVar3 = StrLength((LONG)CurrentPlayer->name);
         if (sVar3 < 1) {
           return;
         }
-        sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+        sVar3 = StrLength((LONG)CurrentPlayer->name);
         if (sVar3 + -1 < (WORD)(UWORD)DAT_74f91) {
           return;
         }
-        sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+        sVar3 = StrLength((LONG)CurrentPlayer->name);
         if (sVar3 - 1U == (UWORD)DAT_74f91) {
           CurrentPlayer->name[(WORD)(UWORD)DAT_74f91] = '\0';
           return;
         }
-        sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+        sVar3 = StrLength((LONG)CurrentPlayer->name);
         bVar5 = DAT_74f91;
         if (sVar3 == 0) {
           return;
         }
         while( true ) {
           DAT_757a2 = bVar5 + 1;
-          sVar3 = FUN_3d10a((LONG)CurrentPlayer->name);
+          sVar3 = StrLength((LONG)CurrentPlayer->name);
           if (sVar3 < (BYTE)DAT_757a2) break;
           CurrentPlayer->name[(LONG)(WORD)(BYTE)DAT_757a2 + -1] =
                CurrentPlayer->name[(WORD)(BYTE)DAT_757a2];

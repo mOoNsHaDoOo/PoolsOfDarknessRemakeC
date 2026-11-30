@@ -86,7 +86,7 @@ void FUN_43dc4(void)
     if (4 < (UBYTE)p2) {
       return;
     }
-    FUN_4891c((Player *)&DAT_757ee,4);
+    ClearMem((LONG)&DAT_757ee,4);
     uVar5 = 1;
     do {
       cVar3 = FUN_43cea(uVar5,p2,&(*(BYTE *)((UBYTE *)frame_ + 4)),&(*(BYTE *)((UBYTE *)frame_ + 5)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 6)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 7)),&(*(BYTE *)((UBYTE *)frame_ + 3)),
@@ -122,25 +122,25 @@ void FUN_43dc4(void)
       if ((*(LONG *)(&DAT_757ee + uVar4 * 4) != 0) &&
          (*(BYTE *)(*(LONG *)(&DAT_757ee + uVar4 * 4) + 0x184) != '\0')) {
         if (bVar1 < bVar6) {
-          cVar3 = FUN_22e88(*(Player **)(&DAT_757ee + uVar4 * 4),4,0);
+          cVar3 = SavingThrow(*(Player **)(&DAT_757ee + uVar4 * 4),4,0);
           p4 = (WORD)cVar3;
           sVar7 = 2;
           sVar2 = FUN_22f82(10,4);
-          FUN_2376e(*(Player **)(&DAT_757ee + uVar4 * 4),sVar2,sVar7,p4);
+          DamagePlayer(*(Player **)(&DAT_757ee + uVar4 * 4),sVar2,sVar7,p4);
         }
         else {
           p4_00 = 0;
           sVar7 = 0;
           sVar2 = FUN_22f82(10,4);
-          FUN_2376e(*(Player **)(&DAT_757ee + uVar4 * 4),sVar2,sVar7,p4_00);
+          DamagePlayer(*(Player **)(&DAT_757ee + uVar4 * 4),sVar2,sVar7,p4_00);
         }
       }
       uVar4 = (ULONG)(UBYTE)(bVar6 + 1);
     }
     cVar3 = FUN_490e4(p1,0);
     if (cVar3 != '\0') {
-      FUN_49488(p1,(UWORD)p1->turn->unk_00b,1,1);
-      FUN_49488(p1,(UWORD)p1->turn->unk_00b,0,0);
+      FUN_49488(p1,(UWORD)p1->turn->facing,1,1);
+      FUN_49488(p1,(UWORD)p1->turn->facing,0,0);
     }
     p2 = (UWORD)(UBYTE)((UBYTE)p2 + 1);
   } while( true );

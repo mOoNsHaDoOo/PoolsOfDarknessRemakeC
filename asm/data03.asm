@@ -72,10 +72,10 @@
 	xref	_FUN_38184
 	xref	_FUN_3818c
 	xref	_FUN_381a2
-	xref	_FUN_381ee
+	xref	_ClearStatusLine
 	xref	_FUN_38244
 	xref	_FUN_38276
-	xref	_FUN_38292
+	xref	_AskYesNo
 	xref	_FUN_38396
 	xref	_FUN_383a4
 	xref	_FUN_383c8
@@ -87,7 +87,7 @@
 	xref	_FUN_394a8
 	xref	_FUN_395e0
 	xref	_FUN_39666
-	xref	_FUN_39a7a
+	xref	_ChooseMenu
 	xref	_FUN_39b60
 	xref	_FUN_3b170
 	xref	_FUN_3b4f8
@@ -105,7 +105,7 @@
 	xref	_FUN_3d098
 	xref	_IntToText
 	xref	_FUN_3d0d0
-	xref	_FUN_3d10a
+	xref	_StrLength
 	xref	_FUN_3d2ae
 	xref	_PoolAlloc
 	xref	_PoolFree
@@ -158,13 +158,13 @@ _ALV_704b6:
 _ALV_704bc:
 	jmp	_FUN_381a2
 _ALV_704c2:
-	jmp	_FUN_381ee
+	jmp	_ClearStatusLine
 _ALV_704c8:
 	jmp	_FUN_38244
 _ALV_704ce:
 	jmp	_FUN_38276
 _ALV_704d4:
-	jmp	_FUN_38292
+	jmp	_AskYesNo
 _ALV_704da:
 	jmp	_FUN_38396
 _ALV_704e0:
@@ -188,7 +188,7 @@ _ALV_70510:
 _ALV_70516:
 	jmp	_FUN_39666
 _ALV_7051c:
-	jmp	_FUN_39a7a
+	jmp	_ChooseMenu
 _ALV_70522:
 	jmp	_FUN_39b60
 _ALV_70528:
@@ -224,7 +224,7 @@ _ALV_7057c:
 _ALV_70582:
 	jmp	_FUN_3d0d0
 _ALV_70588:
-	jmp	_FUN_3d10a
+	jmp	_StrLength
 _ALV_7058e:
 	jmp	_FUN_3d2ae
 _ALV_70594:

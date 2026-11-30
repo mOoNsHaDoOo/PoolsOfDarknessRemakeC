@@ -81,7 +81,7 @@ LONG FUN_2c020(WORD p1)
 
 /*
  * FUN_2c166   [$2c166, original module m2bff2]
- * called from: FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_30918, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_46cea ...
+ * called from: FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_46cea, FUN_47084 ...
  */
 void FUN_2c166(WORD p1)
 

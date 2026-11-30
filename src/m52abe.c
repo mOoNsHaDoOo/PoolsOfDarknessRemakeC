@@ -20,12 +20,12 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
   LONG lVar2;
   LONG lVar3;
   BYTE cVar5;
-  Player *p1_00;
   WORD sVar4;
   WORD iVar6;
+  UBYTE *p1_00;
   UWORD uVar7;
   UWORD uVar8;
-  Player *local_8;
+  LONG local_8;
   
   sVar4 = p4;
   pPVar1 = (Player *)FUN_51420(p3);
@@ -53,16 +53,16 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
       }
       if (lVar2 != p2) {
         lVar3 = FUN_51420(p3);
-        pPVar1 = (Player *)(lVar3 + (LONG)(p4 + 1) * 4 + 0x10);
+        p1_00 = (UBYTE *)(lVar3 + (LONG)(p4 + 1) * 4 + 0x10);
         while( true ) {
           p4++;
-          p1_00 = (Player *)FUN_51420(p3);
-          sVar4 = FUN_51ad4(p1_00);
+          pPVar1 = (Player *)FUN_51420(p3);
+          sVar4 = FUN_51ad4(pPVar1);
           if (sVar4 < p4) break;
-          FUN_553a0(pPVar1,(UBYTE *)&local_8,4);
-          local_8 = (Player *)((lVar2 - p2) + (LONG)local_8);
-          FUN_553a0((Player *)&local_8,(UBYTE *)pPVar1,4);
-          pPVar1 = (Player *)&pPVar1->effects;
+          MoveMem(p1_00,(UBYTE *)&local_8,4);
+          local_8 = (lVar2 - p2) + local_8;
+          MoveMem((UBYTE *)&local_8,p1_00,4);
+          p1_00 += 4;
         }
       }
     }

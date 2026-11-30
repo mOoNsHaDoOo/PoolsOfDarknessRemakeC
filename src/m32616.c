@@ -28,7 +28,7 @@ WORD FUN_32616(void)
   for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
     for (pIVar2 = pPVar3->items; pIVar2 != (Item *)0x0; pIVar2 = pIVar2->next) {
       if (pIVar2->type == 0x49) {
-        iVar1 = (UWORD)pIVar2->unk_03a + iVar1;
+        iVar1 = (UWORD)pIVar2->quantity + iVar1;
       }
     }
   }
@@ -37,7 +37,7 @@ WORD FUN_32616(void)
 
 /*
  * FUN_3264e   [$3264e, original module m32616]
- * called from: FUN_3190a, FUN_3f3a0
+ * called from: DropItemToVault, FUN_3f3a0
  */
 void FUN_3264e(Player *p1)
 
@@ -57,7 +57,7 @@ void FUN_3264e(Player *p1)
     if (*(UBYTE *)((LONG)p1->readied + 0x2e) < 10) {
       bVar5 = 0;
       for (pIVar7 = CurrentPlayer->items; pIVar7 != (Item *)0x0; pIVar7 = pIVar7->next) {
-        if (((pIVar7->type == 0x49) && (pIVar7->unk_03a < 10)) ||
+        if (((pIVar7->type == 0x49) && (pIVar7->quantity < 10)) ||
            ((pIVar7->type == 0x27 || (pIVar7->type == 0x28)))) {
           bVar5++;
         }
@@ -71,7 +71,7 @@ void FUN_3264e(Player *p1)
       sVar3 = FUN_32616();
       if ((WORD)((UWORD)bVar6 + sVar3) < 0x79) {
         if (bVar5 < 2) {
-          FUN_29b9e((LONG)LAB_32a01 /* "There are no similar items to join with." */);
+          ShowStatus((LONG)LAB_32a01 /* "There are no similar items to join with." */);
         }
         else {
           if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
@@ -84,7 +84,7 @@ void FUN_3264e(Player *p1)
           else {
             PoolAlloc((UBYTE *)((LONG)&p1->turn + 2),0x46,(UBYTE *)&DAT_76ae0);
             pPVar4 = *(Player **)((LONG)&p1->turn + 2);
-            FUN_553a0(p1,(UBYTE *)pPVar4,0x46);
+            MoveMem((UBYTE *)p1,(UBYTE *)pPVar4,0x46);
             *(ULONG *)((LONG)&pPVar4->turn + 2) = 0;
             *(UBYTE *)((LONG)p1->readied + 0x29) = 0;
             *(UBYTE *)((LONG)p1->readied + 0x26) = 0x4d;
@@ -110,7 +110,7 @@ void FUN_3264e(Player *p1)
               PoolAlloc((UBYTE *)((LONG)&pPVar4->turn + 2),0x46,(UBYTE *)&DAT_76ae0);
               pPVar4 = *(Player **)((LONG)&pPVar4->turn + 2);
               if (*(BYTE *)((LONG)pPVar8->readied + 0x22) == 'I') {
-                FUN_553a0(*(Player **)((LONG)&pPVar8->turn + 2),(UBYTE *)pPVar4,0x46);
+                MoveMem(*(UBYTE **)((LONG)&pPVar8->turn + 2),(UBYTE *)pPVar4,0x46);
                 *(WORD *)(p1->readied + 0xc) =
                      *(WORD *)(pPVar8->readied + 0xc) + *(WORD *)(p1->readied + 0xc);
                 pcVar2 = (BYTE *)((LONG)p1->readied + 0x2e);
@@ -122,7 +122,7 @@ void FUN_3264e(Player *p1)
                 }
               }
               else {
-                FUN_553a0(pPVar8,(UBYTE *)pPVar4,0x46);
+                MoveMem((UBYTE *)pPVar8,(UBYTE *)pPVar4,0x46);
                 pcVar2 = (BYTE *)((LONG)p1->readied + 0x2e);
                 *pcVar2 = *pcVar2 + 1;
                 *(WORD *)(p1->readied + 0xc) =
@@ -139,16 +139,16 @@ void FUN_3264e(Player *p1)
         }
       }
       else {
-        FUN_29b9e((LONG)LAB_329ef /* "Too many Bundles!" */);
+        ShowStatus((LONG)LAB_329ef /* "Too many Bundles!" */);
       }
     }
     else {
       p1_00 = FormatText((LONG)LAB_329cc /* "Bundles are limited to %d scrolls." */,10);
-      FUN_29b9e(p1_00);
+      ShowStatus(p1_00);
     }
   }
   else if (*(BYTE *)((LONG)p1->readied + 0x2e) == '\0') {
-    FUN_29b9e((LONG)LAB_32a2a /* "That cannot be joined with other items" */);
+    ShowStatus((LONG)LAB_32a2a /* "That cannot be joined with other items" */);
   }
   else {
     bVar5 = *(UBYTE *)((LONG)p1->readied + 0x2e);

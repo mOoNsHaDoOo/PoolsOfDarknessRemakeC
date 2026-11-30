@@ -15,7 +15,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_32a52   [$32a52, original module m32a52]
- * called from: FUN_3190a
+ * called from: DropItemToVault
  */
 void FUN_32a52(Player *p1,UBYTE *p2)
 
@@ -41,10 +41,10 @@ void FUN_32a52(Player *p1,UBYTE *p2)
   else {
     DAT_77a3e = (Item *)p1;
     if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
-      bVar4 = FUN_33b64(7,1,(UBYTE *)&local_6,(LONG)&uStack_7);
+      bVar4 = ChooseSpell(7,1,(UBYTE *)&local_6,(LONG)&uStack_7);
     }
     else {
-      bVar4 = FUN_33b64(2,1,(UBYTE *)&local_6,(LONG)&uStack_7);
+      bVar4 = ChooseSpell(2,1,(UBYTE *)&local_6,(LONG)&uStack_7);
     }
   }
   if (bVar4 == 0) {
@@ -55,7 +55,7 @@ void FUN_32a52(Player *p1,UBYTE *p2)
       FUN_2aef2();
     }
     if (DAT_779be != '\0') {
-      FUN_29bce(CurrentPlayer,"uses an item",10,0);
+      PlayerMessage(CurrentPlayer,"uses an item",10,0);
       if (DAT_75b12 == 5) {
         PrintAt(0,0x17,10,0,(LONG)LAB_32d6d /* "Item:" */);
         FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,p1,5,0x17,0,1);
@@ -102,22 +102,22 @@ void FUN_32a52(Player *p1,UBYTE *p2)
       else if (bVar4 == 99) {
         bVar4 = 0x89;
       }
-      FUN_46142((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
+      CastSpell((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
     }
     else {
       FUN_29ca6();
-      cVar3 = FUN_4d01e(CurrentPlayer,5);
-      if ((cVar3 == '\0') && (cVar3 = FUN_4d01e(CurrentPlayer,0), cVar3 == '\0')) {
-        bVar5 = FUN_4d01e(CurrentPlayer,6);
-        if ((bVar5 < 10) || (sVar2 = FUN_22f4e(1,100), 0x4b < sVar2)) {
-          FUN_29bce(CurrentPlayer,"oops!",DAT_76ad4 + 1,1);
+      cVar3 = ClassLevel(CurrentPlayer,5);
+      if ((cVar3 == '\0') && (cVar3 = ClassLevel(CurrentPlayer,0), cVar3 == '\0')) {
+        bVar5 = ClassLevel(CurrentPlayer,6);
+        if ((bVar5 < 10) || (sVar2 = RollDice(1,100), 0x4b < sVar2)) {
+          PlayerMessage(CurrentPlayer,"oops!",DAT_76ad4 + 1,1);
         }
         else {
-          FUN_46142((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
+          CastSpell((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
         }
       }
       else {
-        FUN_46142((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
+        CastSpell((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
       }
     }
     DAT_779be = '\0';

@@ -22,6 +22,12 @@ for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
         VARIADIC.add(int(l.split()[1], 16))
 # arguments that are certainly not struct pointers vote against
 AGAINST = re.compile(r'^(".*"|&?[a-z]{1,2}Stack_\w+|0x[0-9a-f]*[1-9a-f][0-9a-f]*|[1-9]\d*|&DAT_\w+|&LAB_\w+|&s_\w+)$')
+# generic memory/string/file functions: any pointer goes there
+GENERIC = {'MoveMem', 'SetMem', 'ClearMem', 'strcpy', 'strlen', 'StrLength', 'FormatTo',
+           'FormatText', 'ReadFile', 'PrintAt', 'PrintTextBox', 'PoolAlloc', 'PoolFree'}
+for nm in GENERIC:
+    if nm in fnaddr:
+        VARIADIC.add(fnaddr[nm])
 votes = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
 tyrx = re.compile(r'\b(%s)\s*\*\s*(\w+)\s*[;,)]' % '|'.join(SN))
 glob_types = {}
@@ -62,7 +68,29 @@ for f in glob.glob(os.path.join(ROOT, 'build/ghidra_full/c/[1-5]*.c')):
                 votes[callee][i][typed[a]] += 1
             elif AGAINST.match(a):
                 votes[callee][i]['against'] += 1
+# backward: a parameter of the function itself that Ghidra casts to one
+# struct pointer type only (because it is passed to a typed parameter) and
+# never to another struct pointer type gets that type
+own = collections.defaultdict(dict)
+for f in glob.glob(os.path.join(ROOT, 'build/ghidra_full/c/[1-5]*.c')):
+    t = open(f).read()
+    a = int(os.path.basename(f)[:-2], 16)
+    hdr = re.search(r'^\w[\w *]*?\b\w+\(([^)]*)\)\s*\n\{', t, re.M)
+    if not hdr or a in VARIADIC:
+        continue
+    for i, decl in enumerate(x.strip() for x in hdr.group(1).split(',')):
+        m = re.match(r'^(?:undefined \*|long|ulong|undefined4) ?(p\d+)$', decl)
+        if not m:
+            continue
+        casts = set(re.findall(r'\((%s) \*\)%s\b' % ('|'.join(SN), m.group(1)), t))
+        if len(casts) == 1:
+            own[a][i] = casts.pop() + '*'
 out = {}
+for a, ps in own.items():
+    for i, ty in ps.items():
+        c = votes.get(a, {}).get(i)
+        if not (c and (c.get('against') or any(k != ty for k in c if c[k]))):
+            out.setdefault(hex(a), {})[str(i)] = ty
 for callee, ps in votes.items():
     for i, c in ps.items():
         if c.get('against'):

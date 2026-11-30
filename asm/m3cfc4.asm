@@ -8,13 +8,13 @@
 	xdef	_FUN_3d07a
 	xdef	_FUN_3d098
 	xdef	_LAB_3d0cc
+	xdef	_StrLength
 	xdef	_LAB_3d3be
 	xdef	_LAB_3d3dd
 	xref	_FUN_3d030
 	xref	_FUN_3d068
 	xref	_IntToText
 	xref	_FUN_3d0d0
-	xref	_FUN_3d10a
 	xref	_FUN_3d116
 	xref	_FUN_3d146
 	xref	_FUN_3d1d2
@@ -23,6 +23,7 @@
 	xref	_PoolAlloc
 	xref	_ALV_70348
 	xref	_ALV_70906
+	xref	_ALV_70bee
 	xref	_DAT_757ac
 
 	section	text,code
@@ -76,7 +77,7 @@ _FUN_3cfc4:
 
 ;----------------------------------------------------------------------
 ; _FUN_3d07a   [$3d07a]
-; called from: $70572, _FUN_18be8, _FUN_49e56
+; called from: $70572, _FUN_49e56, _TurnUndead
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_3d07a:
@@ -121,7 +122,16 @@ _LAB_3d0cc:
 
 ; _FUN_3d0d0 [$3d0d0-$3d10a] is implemented in C (src/)
 
-; _FUN_3d10a [$3d10a-$3d116] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _StrLength   [$3d10a]
+; called from: $7058a, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_20e64, _FUN_21160, _FUN_2d636 ...
+; stack parameters: 4(sp) long
+;----------------------------------------------------------------------
+_StrLength:
+	move.l	4(sp),-(sp)
+	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
+	addq.w	#4,sp
+	rts
 
 ; _FUN_3d116 [$3d116-$3d146] is implemented in C (src/)
 

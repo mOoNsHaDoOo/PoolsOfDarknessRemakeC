@@ -52,7 +52,7 @@ _FUN_512a4:
 	move.w	#$ffff,-(sp)
 	move.w	#$30,-(sp)
 	pea	_DAT_77df0(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	addq.w	#8,sp
 	bra.w	_LAB_51310
 _LAB_512cc:

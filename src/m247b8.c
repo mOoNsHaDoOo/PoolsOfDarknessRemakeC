@@ -12,21 +12,21 @@ extern __far BYTE LAB_24854[];
  * FUN_247b8   [$247b8, original module m247b8]
  * called from: FUN_26a40
  */
-void FUN_247b8(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_247b8(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;
   
-  if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) {
-    DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
-    cVar1 = FUN_22e88(DAT_77918,4,0);
-    if ((DAT_77918->unk_0c5 & 1 & cVar1 == '\0') == 0) {
-      FUN_29bce(DAT_77918,"resists dispel evil",10,1);
+  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) {
+    DAT_77918 = p1->turn->target;
+    cVar1 = SavingThrow(DAT_77918,4,0);
+    if ((DAT_77918->creature_flags & 1 & cVar1 == '\0') == 0) {
+      PlayerMessage(DAT_77918,"resists dispel evil",10,1);
     }
     else {
       FUN_21e06(DAT_77918,8,(LONG)LAB_24854 /* "is dispelled" */);
-      FUN_21e98((Player *)p1,4,(UBYTE *)0x0);
-      FUN_21e98((Player *)p1,0x20,(UBYTE *)0x0);
+      RemoveEffect(p1,4,(Player *)0x0);
+      RemoveEffect(p1,0x20,(Player *)0x0);
     }
   }
   return;

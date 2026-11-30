@@ -18,7 +18,7 @@ extern volatile UBYTE RestTimeField;
 
 /*
  * FUN_12cda   [$12cda, original module m12cda]
- * called from: FUN_132b2
+ * called from: AskStopResting
  */
 BYTE FUN_12cda(void)
 
@@ -33,7 +33,7 @@ BYTE FUN_12cda(void)
   do {
     FUN_12bca((WORD)cVar2);
     FUN_37f0a(6);
-    bVar1 = FUN_39a7a((LONG)DAT_7347a,DAT_7350a,1,0);
+    bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_7350a,1,0);
     if (DAT_757c6 == '\0') goto L_12d54;
     if (bVar1 - 0x82 < 7) {
                     /* WARNING: Switch is manually overridden */
@@ -99,7 +99,7 @@ L_12d54:
 
 /*
  * FUN_12dec   [$12dec, original module m12cda]
- * called from: FUN_132b2
+ * called from: AskStopResting
  */
 void FUN_12dec(WORD p1)
 

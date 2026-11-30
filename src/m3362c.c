@@ -59,9 +59,9 @@ void FUN_3362c(WORD p1)
         }
         lVar2 = WordToText(*(WORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40));
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 64)),lVar2);
-        sVar3 = FUN_3d10a((LONG)(&DAT_73252)[(WORD)cVar5]);
+        sVar3 = StrLength((LONG)(&DAT_73252)[(WORD)cVar5]);
         cVar7 = 0x12 - (BYTE)sVar3;
-        sVar3 = FUN_3d10a((LONG)((UBYTE *)((UBYTE *)frame_ + 64)));
+        sVar3 = StrLength((LONG)((UBYTE *)((UBYTE *)frame_ + 64)));
         (*(UBYTE *)((UBYTE *)frame_ + 99)) = cVar7 - (BYTE)sVar3;
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 47)),(LONG)LAB_33946);
         for (bVar6 = 1; bVar6 <= (*(UBYTE *)((UBYTE *)frame_ + 99)); bVar6++) {
@@ -101,7 +101,7 @@ void FUN_3362c(WORD p1)
       ((UBYTE *)((UBYTE *)frame_ + 6))[0] = 0;
       cVar5 = FUN_3bdf0((*(Player * *)((UBYTE *)frame_ + 86)),((UBYTE *)((UBYTE *)frame_ + 6)));
       if (DAT_75b12 == '\n') {
-        sVar3 = FUN_3d10a((LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
+        sVar3 = StrLength((LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
         if (sVar3 < 8) {
           if (cVar5 == 1) {
             lVar2 = FormatText((LONG)LAB_3396e /* "How many %swill you deposit? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));

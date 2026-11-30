@@ -23,6 +23,7 @@
 	xdef	_ALV_70a56
 	xdef	_ALV_70a5c
 	xdef	_ALV_70a62
+	xdef	_ALV_70a6e
 	xdef	_ALV_70a74
 	xdef	_ALV_70a7a
 	xdef	_ALV_70a80
@@ -56,13 +57,13 @@
 	xref	_FUN_5507a
 	xref	_FUN_55110
 	xref	_FUN_5535e
-	xref	_FUN_553a0
-	xref	_FUN_553be
+	xref	_MoveMem
+	xref	_SetMem
 	xref	_FUN_5563a
 	xref	_FUN_55642
 	xref	_FUN_55b54
 	xref	_FUN_55b60
-	xref	_FUN_55c14
+	xref	_FormatTo
 	xref	_FUN_55c96
 	xref	_FUN_55ce2
 	xref	_FUN_55d04
@@ -74,9 +75,9 @@
 	xref	_FUN_55ee0
 	xref	_FUN_55fe2
 	xref	_FUN_55ffe
-	xref	_FUN_5601a
+	xref	_Abs
 	xref	_FUN_5606c
-	xref	_FUN_560a4
+	xref	_ReadFile
 	xref	_FUN_560c8
 	xref	_FUN_56262
 	xref	_FUN_56768
@@ -131,9 +132,9 @@ _ALV_70a14:
 _ALV_70a1a:
 	jmp	_FUN_5535e
 _ALV_70a20:
-	jmp	_FUN_553a0
+	jmp	_MoveMem
 _ALV_70a26:
-	jmp	_FUN_553be
+	jmp	_SetMem
 _ALV_70a2c:
 	jmp	_FUN_5563a
 _ALV_70a32:
@@ -143,7 +144,7 @@ _ALV_70a38:
 _ALV_70a3e:
 	jmp	_FUN_55b60
 _ALV_70a44:
-	jmp	_FUN_55c14
+	jmp	_FormatTo
 _ALV_70a4a:
 	jmp	_FUN_55c96
 _ALV_70a50:
@@ -167,11 +168,11 @@ _ALV_70a80:
 _ALV_70a86:
 	jmp	_FUN_55ffe
 _ALV_70a8c:
-	jmp	_FUN_5601a
+	jmp	_Abs
 _ALV_70a92:
 	jmp	_FUN_5606c
 _ALV_70a98:
-	jmp	_FUN_560a4
+	jmp	_ReadFile
 _ALV_70a9e:
 	jmp	_FUN_560c8
 _ALV_70aa4:

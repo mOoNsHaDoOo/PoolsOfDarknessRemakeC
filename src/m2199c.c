@@ -39,7 +39,7 @@ void FUN_2199c(void)
   DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
   if ((((DAT_772b6 != '\0') || (DAT_7743a != '\0')) || (DAT_772b7 != '\0')) ||
      ((DAT_7743b != '\0' || (DAT_775a0 != '\0')))) {
-    FUN_553be(&DAT_772b8,2,0);
+    SetMem(&DAT_772b8,2,0);
     DAT_76ea2 = 1;
     FUN_20192();
     FUN_2ad2e();
@@ -89,7 +89,7 @@ void FUN_21a2a(void)
   pPVar15 = PartyList;
   (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2];
   FUN_46cea(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)DAT_772ba);
-  (*(Player * *)((UBYTE *)frame_ + 14))->unk_0bd = DAT_772ba;
+  (*(Player * *)((UBYTE *)frame_ + 14))->icon_slot = DAT_772ba;
   for (; pPVar15->next != (Player *)0x0; pPVar15 = pPVar15->next) {
   }
   pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 14));

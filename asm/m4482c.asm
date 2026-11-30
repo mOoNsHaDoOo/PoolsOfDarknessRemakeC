@@ -85,7 +85,7 @@ _LAB_44850:
 	move.w	#$a,-(sp)
 	pea	_LAB_449b8(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.l	_DAT_757f2(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
@@ -142,7 +142,7 @@ _LAB_44948:
 	clr.w	-(sp)
 	move.w	#3,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	move.b	d0,d6
 	move.b	d6,d0
 	ext.w	d0
@@ -152,7 +152,7 @@ _LAB_44948:
 	move.b	129(a2),d0
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_7015c(a4)                     ; far call -> _FUN_2376e
+	jsr	_ALV_7015c(a4)                     ; far call -> _DamagePlayer
 	lea	18(sp),sp
 _LAB_44990:
 	addq.b	#1,d2

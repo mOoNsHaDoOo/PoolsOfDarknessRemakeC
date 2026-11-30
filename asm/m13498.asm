@@ -73,7 +73,7 @@ _LAB_134ce:
 	pea	-4(a5)
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_13502
@@ -169,7 +169,7 @@ _LAB_135b8:
 	move.w	#$a,-(sp)
 	move.l	_DAT_737d6(a4),-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 _LAB_135d2:
 	tst.b	d5
@@ -181,7 +181,7 @@ _LAB_135d2:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	pea	_LAB_137e5(pc)
 	lea	96(a3),a0
 	move.l	a0,-(sp)
@@ -199,7 +199,7 @@ _LAB_135d2:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.l	_DAT_731ba(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -210,7 +210,7 @@ _LAB_135d2:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	tst.b	92(a3)
 	lea	42(sp),sp
 	bne.w	_LAB_1366a
@@ -240,7 +240,7 @@ _LAB_13678:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.l	_DAT_731ba(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -251,7 +251,7 @@ _LAB_13678:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.l	_DAT_737ea(a4),-(sp)
 	move.w	#8,-(sp)
 	move.l	a3,-(sp)
@@ -323,7 +323,7 @@ _LAB_13780:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	pea	-47(a5)
 	move.w	#1,-(sp)
 	clr.w	-(sp)
@@ -334,7 +334,7 @@ _LAB_13780:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.l	_DAT_731ba(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)

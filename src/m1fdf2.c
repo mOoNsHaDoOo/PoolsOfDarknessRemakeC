@@ -62,45 +62,45 @@ void FUN_1fdf2(Player *p1)
     for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if ((SpellTable[uVar2].spell_class == 2) && (SpellTable[uVar2].spell_level < 4)) {
         iVar1 = (WORD)uVar2;
-        p1->spellbook[(LONG)((iVar1 + -1) / 8) + 0x8d] =
-             (&DAT_721a8)[(iVar1 + -1) % 8] | p1->spellbook[(LONG)((iVar1 + -1) / 8) + 0x8d];
+        p1->known_spells[(iVar1 + -1) / 8] =
+             (&DAT_721a8)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
       }
     }
   }
   if (p1->spells_per_level[0x15] != 0) {
-    p1->unk_163 = DAT_721a9 | p1->unk_163;
-    p1->unk_163 = DAT_721ab | p1->unk_163;
-    p1->unk_163 = DAT_721af | p1->unk_163;
-    p1->unk_163 = DAT_721a8 | p1->unk_163;
-    p1->unk_163 = DAT_721aa | p1->unk_163;
-    p1->unk_163 = DAT_721ac | p1->unk_163;
-    p1->unk_163 = DAT_721ae | p1->unk_163;
+    p1->known_spells[10] = DAT_721a9 | p1->known_spells[10];
+    p1->known_spells[10] = DAT_721ab | p1->known_spells[10];
+    p1->known_spells[10] = DAT_721af | p1->known_spells[10];
+    p1->known_spells[10] = DAT_721a8 | p1->known_spells[10];
+    p1->known_spells[10] = DAT_721aa | p1->known_spells[10];
+    p1->known_spells[10] = DAT_721ac | p1->known_spells[10];
+    p1->known_spells[10] = DAT_721ae | p1->known_spells[10];
   }
   if (p1->spells_per_level[0x16] != 0) {
-    p1->unk_164 = DAT_721aa | p1->unk_164;
-    p1->unk_164 = DAT_721ab | p1->unk_164;
-    p1->unk_167 = DAT_721ad | p1->unk_167;
-    p1->unk_167 = DAT_721ae | p1->unk_167;
+    p1->known_spells[0xb] = DAT_721aa | p1->known_spells[0xb];
+    p1->known_spells[0xb] = DAT_721ab | p1->known_spells[0xb];
+    p1->known_spells[0xe] = DAT_721ad | p1->known_spells[0xe];
+    p1->known_spells[0xe] = DAT_721ae | p1->known_spells[0xe];
   }
   if (p1->spells_per_level[0x17] != 0) {
-    p1->unk_167 = DAT_721a8 | p1->unk_167;
-    p1->unk_167 = DAT_721a9 | p1->unk_167;
-    p1->unk_166 = DAT_721af | p1->unk_166;
-    p1->unk_166 = DAT_721ae | p1->unk_166;
+    p1->known_spells[0xe] = DAT_721a8 | p1->known_spells[0xe];
+    p1->known_spells[0xe] = DAT_721a9 | p1->known_spells[0xe];
+    p1->known_spells[0xd] = DAT_721af | p1->known_spells[0xd];
+    p1->known_spells[0xd] = DAT_721ae | p1->known_spells[0xd];
   }
   if (p1->spells_per_level[0x18] != 0) {
-    p1->unk_167 = DAT_721aa | p1->unk_167;
-    p1->unk_167 = DAT_721ac | p1->unk_167;
+    p1->known_spells[0xe] = DAT_721aa | p1->known_spells[0xe];
+    p1->known_spells[0xe] = DAT_721ac | p1->known_spells[0xe];
   }
   if (p1->spells_per_level[0x19] != 0) {
-    p1->unk_168 = DAT_721a8 | p1->unk_168;
+    p1->known_spells[0xf] = DAT_721a8 | p1->known_spells[0xf];
   }
   if (p1->spells_per_level[0x1a] != 0) {
     for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if (SpellTable[uVar2].spell_class == 2) {
         iVar1 = (WORD)uVar2;
-        p1->spellbook[(LONG)((iVar1 + -1) / 8) + 0x8d] =
-             (&DAT_721a8)[(iVar1 + -1) % 8] | p1->spellbook[(LONG)((iVar1 + -1) / 8) + 0x8d];
+        p1->known_spells[(iVar1 + -1) / 8] =
+             (&DAT_721a8)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
       }
     }
   }
@@ -111,19 +111,20 @@ void FUN_1fdf2(Player *p1)
  * FUN_20054   [$20054, original module m1fdf2]
  * called from: FUN_1fc9a
  */
-void FUN_20054(UBYTE *p1)
+void FUN_20054(Player *p1)
 
 {
-  ULONG uVar1;
+  Item *pIVar1;
   UBYTE bVar2;
-  Player *p1_00;
+  Item *p1_00;
   WORD iVar3;
   UWORD uVar4;
   UBYTE bVar5;
   
-  if ((((p1[0x9f] == '\0') && (p1[0xa1] == '\0')) && (p1[0xa0] == '\0')) && (p1[0x9e] == '\0')) {
-    if (p1[0xa3] == '\0') {
-      if (p1[0x9d] == '\0') {
+  if ((((p1->level[2] == 0) && (p1->level[4] == 0)) && (p1->level[3] == 0)) && (p1->level[1] == 0))
+  {
+    if (p1->level[6] == 0) {
+      if (p1->level[0] == 0) {
         iVar3 = 4;
       }
       else {
@@ -137,38 +138,38 @@ void FUN_20054(UBYTE *p1)
   else {
     iVar3 = 1;
   }
-  p1[199] = 0;
+  p1->item_count = 0;
   uVar4 = 1;
   while (bVar5 = (UBYTE)uVar4, bVar5 < 7) {
-    p1_00 = (Player *)FUN_489e4();
-    FUN_4891c(p1_00,4);
+    p1_00 = (Item *)NewItem();
+    ClearMem((LONG)p1_00,4);
     bVar2 = (&DAT_71bcb)[(LONG)(WORD)(uVar4 - 1) * 2 + (LONG)(iVar3 + -1) * 0xc];
     if ((bVar2 != 0) && (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14) != -1)) {
-      p1[199] = p1[199] + 1;
-      FUN_3d4ca((Player *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14),
-                (Player *)((LONG)p1_00->readied + 0x22),0x14);
-      *(ULONG *)((LONG)p1_00->readied + 0x1e) = 0;
-      *(UBYTE *)((LONG)p1_00->readied + 0x1d) = 0;
-      if (*(LONG *)(p1 + 8) == 0) {
-        *(Player **)(p1 + 8) = p1_00;
+      p1->item_count++;
+      FUN_3d4ca((Player *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14),(Player *)&p1_00->type,0x14
+               );
+      p1_00->next = (Item *)0x0;
+      p1_00->name[0x29] = '\0';
+      if (p1->items == (Item *)0x0) {
+        p1->items = p1_00;
       }
       else {
-        uVar1 = *(ULONG *)(p1 + 8);
-        *(Player **)(p1 + 8) = p1_00;
-        *(ULONG *)(*(LONG *)(p1 + 8) + 0x2a) = uVar1;
+        pIVar1 = p1->items;
+        p1->items = p1_00;
+        p1->items->next = pIVar1;
       }
-      *(UBYTE *)(*(LONG *)(p1 + 8) + 0x36) = *(UBYTE *)(*(LONG *)(p1 + 8) + 0x36) & 0xf8;
+      p1->items->ident_flags = p1->items->ident_flags & 0xf8;
       if (((bVar5 == 5) && ((BYTE)iVar3 == 1)) || ((bVar5 == 4 && ((BYTE)iVar3 == 4)))) {
-        *(UBYTE *)(*(LONG *)(p1 + 8) + 0x3a) = 0x32;
+        p1->items->quantity = 0x32;
       }
       if (bVar5 != 4) {
-        *(UBYTE *)(*(LONG *)(p1 + 8) + 0x35) = 1;
+        p1->items->readied = 1;
       }
     }
     uVar4 = (UWORD)(UBYTE)(bVar5 + 1);
   }
-  RecalcStats((Player *)p1);
-  p1[199] = 3;
+  RecalcStats(p1);
+  p1->item_count = 3;
   return;
 }
 
@@ -249,12 +250,12 @@ void FUN_203ba(void)
 {
   DAT_772b6 = 0;
   DAT_772b7 = 1;
-  FUN_553be(&DAT_772b8,2,0);
+  SetMem(&DAT_772b8,2,0);
   DAT_772ba = 8;
   DAT_76ea4 = 0x8000;
   DAT_75e29 = 0;
   DAT_772bc = 0;
-  FUN_553be(&DAT_772c0,4,0);
+  SetMem(&DAT_772c0,4,0);
   *(UBYTE *)(DAT_757ac + 0x2b) = 0;
   *(UBYTE *)(DAT_757ac + 0x2c) = 0;
   FUN_20208(1);

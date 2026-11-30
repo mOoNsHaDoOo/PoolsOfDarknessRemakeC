@@ -33,25 +33,25 @@ _FUN_2aad2:
 	move.b	21(sp),d5
 	clr.w	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_2ab2a
 	move.w	#5,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_2ab2a
 	move.w	#4,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	cmpi.b	#8,d0
 	addq.w	#6,sp
 	bcc.w	_LAB_2ab2a
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	cmpi.b	#9,d0
 	addq.w	#6,sp
 	bcc.w	_LAB_2ab2a
@@ -68,11 +68,11 @@ _LAB_2ab2a:
 _LAB_2ab3e:
 	clr.w	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	move.b	d0,d2
 	move.w	#3,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	move.b	d0,d3
 	cmp.b	d3,d2
 	lea	12(sp),sp
@@ -83,7 +83,7 @@ _LAB_2ab62:
 _LAB_2ab64:
 	move.w	#4,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	moveq	#0,d1
 	move.b	d0,d1
 	subq.w	#7,d1
@@ -97,11 +97,11 @@ _LAB_2ab80:
 _LAB_2ab82:
 	move.w	#5,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	move.b	d0,d2
 	move.w	#4,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _FUN_4d01e
+	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
 	moveq	#0,d1
 	move.b	d0,d1
 	subq.w	#8,d1

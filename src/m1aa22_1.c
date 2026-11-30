@@ -39,7 +39,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   DAT_757b0 = 1;
   DAT_76d4c = 0;
   FUN_29d7e(0x1e,0,0,0);
-  FUN_553be(p7,10,0);
+  SetMem(p7,10,0);
   *(UBYTE *)p6 = 0;
   DAT_76e4e = (UBYTE)p2;
   if ((UBYTE)p2 == 0xff) {
@@ -64,8 +64,8 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   DAT_76e4f = '\0';
   bVar1 = false;
   while (!bVar1) {
-    bVar5 = FUN_1a252(p1,(UBYTE *)DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,
-                      (WORD)(BYTE)p5,(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)cVar3,(WORD)cVar4);
+    bVar5 = FUN_1a252(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+                      (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)cVar3,(WORD)cVar4);
     DAT_76e50 = (UWORD)bVar5;
     if ((DAT_757c6 != '\0') && (DAT_76e50 == 0x1b)) {
       DAT_76e50 = 5;
@@ -88,8 +88,8 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           cVar4 = FUN_495b8(DAT_76e4a);
           break;
         case 2:
-          FUN_1a518(p1,(UBYTE *)DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,
-                    (WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
+          FUN_1a518(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+                    &(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
           if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
             (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
           }
@@ -116,7 +116,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             }
             *(UBYTE *)p6 = 1;
             if ((BYTE)p3 == 1) {
-              FUN_1a40a(p1,(UBYTE *)DAT_76e4a,1,p6,(LONG)p7);
+              FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
             }
             if (*(BYTE *)p6 == '\0') {
               *(UBYTE *)(DAT_75e2a + 6) = 0;
@@ -136,7 +136,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           }
           *(UBYTE *)p6 = 1;
           if ((BYTE)p3 == 1) {
-            FUN_1a40a(p1,(UBYTE *)DAT_76e4a,1,p6,(LONG)p7);
+            FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
           }
           if (*(BYTE *)p6 == '\0') {
             *(UBYTE *)(DAT_75e2a + 6) = 0;
@@ -160,8 +160,8 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             (((DAT_76e50 == 0x86 || (DAT_76e50 == 0x87)) ||
              ((DAT_76e50 == 0x85 || ((DAT_76e50 == 0x81 || (DAT_76e50 == 0x83)))))))) {
       DAT_76d4c = DAT_76e50;
-      FUN_1a518(p1,(UBYTE *)DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,
-                (WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
+      FUN_1a518(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+                &(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
       if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
         (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
       }
@@ -185,7 +185,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         }
         *(UBYTE *)p6 = 1;
         if ((BYTE)p3 == 1) {
-          FUN_1a40a(p1,(UBYTE *)DAT_76e4a,1,p6,(LONG)p7);
+          FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
         }
         if (*(BYTE *)p6 == '\0') {
           *(UBYTE *)(DAT_75e2a + 6) = 0;
@@ -228,12 +228,12 @@ BYTE FUN_1b3b4(void)
   p1 = (UBYTE *)FUN_3d524(3);
   sVar1 = FUN_5606c(p1,p2);
   if (sVar1 == 0) {
-    FUN_29b9e((LONG)LAB_1b452 /* "The Gods intervene!" */);
+    ShowStatus((LONG)LAB_1b452 /* "The Gods intervene!" */);
     for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
       if (p1_00->combat_side == 1) {
         p1_00->active = 0;
         p1_00->status = 6;
-        bVar3 = FUN_49610(p1_00);
+        bVar3 = CombatantIndex(p1_00);
         (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar3 * 6] = 0;
       }
       FUN_2aa5e(p1_00);

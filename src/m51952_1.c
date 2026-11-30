@@ -23,7 +23,7 @@ void FUN_51968(LONG p1,LONG p2)
     DAT_77ee4++;
   }
   else {
-    FUN_4e5b8((LONG)LAB_519a6 /* "Too many library signatures" */);
+    ShowError((LONG)LAB_519a6 /* "Too many library signatures" */);
   }
   return;
 }

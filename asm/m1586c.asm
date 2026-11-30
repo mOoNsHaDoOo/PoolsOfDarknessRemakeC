@@ -699,7 +699,7 @@ _LAB_161d6:
 	clr.w	-(sp)
 	move.w	#$4e2,-(sp)
 	pea	_DAT_7641a(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	_DAT_7640a(a4)
 	clr.b	_DAT_7640c(a4)
 	moveq	#0,d0

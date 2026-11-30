@@ -12,7 +12,7 @@ extern __far BYTE LAB_175e2[];
 
 /*
  * FUN_1747c   [$1747c, original module m1747c]
- * called from: FUN_1662c
+ * called from: FleeInPanic
  */
 BYTE FUN_1747c(Player *p1)
 
@@ -51,7 +51,7 @@ BYTE FUN_1747c(Player *p1)
   }
   else {
     p1->turn->unk_016 = 1;
-    FUN_29bce(p1,"is forced to flee",10,1);
+    PlayerMessage(p1,"is forced to flee",10,1);
   }
   return cVar3;
 }

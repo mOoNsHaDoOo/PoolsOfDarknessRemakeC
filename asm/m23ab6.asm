@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_23ab6
+	xref	_ApplySpellEffect
 
 	section	text,code
 
-; _FUN_23ab6 [$23ab6-$23b90] is implemented in C (src/)
+; _ApplySpellEffect [$23ab6-$23b90] is implemented in C (src/)
 _LAB_23b90:
 	dc.b	'is Unaffected',0
 

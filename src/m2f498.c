@@ -84,7 +84,7 @@ void FUN_2f522(void)
   DAT_7695a = 0;
   DAT_77a02 = 0;
   FUN_20208(1);
-  FUN_2d546(1,0x11,0x26,0x16);
+  ClearTextArea(1,0x11,0x26,0x16);
   strcpy((LONG)auStack_55,(LONG)&DAT_76f96);
   sVar2 = FUN_56a0e(auStack_55,"who will attempt to disarm the trap?");
   if (sVar2 != 0) {

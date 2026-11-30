@@ -393,7 +393,7 @@ _FUN_30548:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	move.l	_DAT_731be(a4),-(sp)
 	pea	-41(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -404,7 +404,7 @@ _FUN_30548:
 	pea	-41(a5)
 	pea	_LAB_30608(pc)
 	jsr	_ALV_700a8(a4)                     ; far call -> _FUN_2121e
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	lea	50(sp),sp
 	movem.l	(sp)+,d2
 	unlk	a5

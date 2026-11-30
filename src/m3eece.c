@@ -20,7 +20,7 @@ void FUN_3eece(LONG p1,UBYTE *p2)
   LONG p2_00;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  uVar1 = FUN_3d10a((LONG)p2);
+  uVar1 = StrLength((LONG)p2);
   strcpy((LONG)auStack_2d,(LONG)LAB_3ef44);
   for (bVar2 = (UBYTE)uVar1; bVar2 != 0; bVar2 = bVar2 - 1) {
     p2_00 = FormatText((LONG)LAB_3ef45 /* "%s%c" */,(LONG)auStack_2d,

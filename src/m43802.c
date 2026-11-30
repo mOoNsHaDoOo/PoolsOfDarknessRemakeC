@@ -63,15 +63,15 @@ void FUN_43802(void)
     case 0x38:
     case 0x3a:
     case 0x3c:
-      sVar1 = FUN_22f4e(4,4);
+      sVar1 = RollDice(4,4);
       bVar2 = (UBYTE)sVar1;
       break;
     default:
-      sVar1 = FUN_22f4e(2,4);
+      sVar1 = RollDice(2,4);
       bVar2 = (UBYTE)sVar1;
       break;
     case 0x7a:
-      sVar1 = FUN_22f4e(1,4);
+      sVar1 = RollDice(1,4);
       bVar2 = (UBYTE)sVar1;
     }
   }
@@ -83,7 +83,7 @@ override_jmp_00043924_case_0:
   lVar4 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].unk_008 << 0x10;
   sVar1 = 0;
   bVar3 = FUN_2aad2(0x75,1);
-  FUN_23ab6(p1,(UWORD)SpellTable[0x75].unk_00a,(UWORD)bVar2,(UWORD)bVar3,sVar1,
-            (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4,p8);
+  ApplySpellEffect(p1,(UWORD)SpellTable[0x75].unk_00a,(UWORD)bVar2,(UWORD)bVar3,sVar1,
+                   (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4,p8);
   return;
 }

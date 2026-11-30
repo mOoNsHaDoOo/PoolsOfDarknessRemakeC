@@ -34,7 +34,7 @@ void FUN_419a4(void)
   
   DAT_76c53 = 1;
   if (DAT_758e2 == 0x85) {
-    sVar1 = FUN_22f4e(1,3);
+    sVar1 = RollDice(1,3);
     bVar2 = (BYTE)sVar1 * 2 + 1;
   }
   else {
@@ -78,7 +78,7 @@ void FUN_41aaa(WORD p1,WORD p2,LONG p3)
   for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76c52; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
     if ((*(BYTE *)(*(LONG *)(&DAT_757ee + uVar3 * 4) + 0x5f) == (BYTE)p2) && (cVar1 != '\0')) {
       cVar1 = cVar1 + -1;
-      cVar2 = FUN_2315a(*(Player **)(&DAT_757ee + uVar3 * 4),p1 & 0xff);
+      cVar2 = CureEffect(*(Player **)(&DAT_757ee + uVar3 * 4),p1 & 0xff);
       if (cVar2 != '\0') {
         *(ULONG *)(&DAT_757ee + uVar3 * 4) = 0;
       }

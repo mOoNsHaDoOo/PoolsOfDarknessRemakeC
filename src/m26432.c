@@ -13,7 +13,7 @@ extern __far BYTE LAB_26464[];
  * FUN_26432   [$26432, original module m26432]
  * called from: FUN_26a40
  */
-void FUN_26432(LONG p1,WORD p2,WORD p3,WORD p4)
+void FUN_26432(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE *p2_00;
@@ -24,7 +24,7 @@ void FUN_26432(LONG p1,WORD p2,WORD p3,WORD p4)
     p4_00 = 1;
     p3_00 = 10;
     p2_00 = (UBYTE *)FormatText((LONG)LAB_26464 /* "%s%s" */,DAT_73282,DAT_7216c);
-    FUN_29bce((Player *)p1,p2_00,p3_00,p4_00);
+    PlayerMessage(p1,p2_00,p3_00,p4_00);
   }
   return;
 }

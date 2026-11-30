@@ -86,7 +86,7 @@ void FUN_288f6(Player *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
       else {
         p3[2] = p2[0x33] + p3[2];
       }
-      p1->unk_0c9 = p2[0x34] + p1->unk_0c9;
+      p1->save_bonus = p2[0x34] + p1->save_bonus;
     }
     else if ((((WORD)(BYTE)p3[5] < (WORD)((WORD)(BYTE)p2[0x33] + (UWORD)bVar1)) &&
              (p3[5] = p2[0x33] + bVar1, '\0' < (BYTE)p2[0x33])) && (cVar2 == 2)) {
@@ -132,7 +132,7 @@ void FUN_289d6(Player *p1)
 
 /*
  * FUN_28a28   [$28a28, original module m28748]
- * called from: FUN_29122, FUN_3190a, FUN_3212a, FUN_3264e, FUN_32a52, FUN_32d7a, FUN_330f4, FUN_3e44c ...
+ * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32a52, FUN_32d7a, FUN_330f4, FUN_3e44c ...
  */
 void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
@@ -161,7 +161,7 @@ void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
   bVar1 = false;
   p1_01 = PartyList;
   while ((p1_01 != (Player *)0x0 && (!bVar1))) {
-    cVar3 = FUN_2a6c6(p1_01,5,auStack_8);
+    cVar3 = FindEffect(p1_01,5,auStack_8);
     if (cVar3 != '\0') {
       bVar1 = true;
     }

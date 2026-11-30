@@ -20,7 +20,7 @@
 	xref	_FUN_39666
 	xref	_FUN_39734
 	xref	_FUN_39834
-	xref	_FUN_39a7a
+	xref	_ChooseMenu
 	xref	_FUN_39ae4
 	xref	_FUN_39b60
 	xref	_FUN_39d90
@@ -201,7 +201,7 @@ _LAB_38e84:
 
 ;----------------------------------------------------------------------
 ; _FUN_38e8e   [$38e8e]
-; called from: _FUN_383a4, _FUN_390a2, _FUN_3920c, _FUN_394a8, _FUN_395e0, _FUN_39666, _FUN_39734, _FUN_39834 ...
+; called from: _ChooseMenu, _FUN_383a4, _FUN_390a2, _FUN_3920c, _FUN_394a8, _FUN_395e0, _FUN_39666, _FUN_39734 ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_38e8e:
@@ -450,7 +450,7 @@ _LAB_39208:
 
 ; _FUN_39834 [$39834-$39a7a] is implemented in C (src/)
 
-; _FUN_39a7a [$39a7a-$39ae4] is implemented in C (src/)
+; _ChooseMenu [$39a7a-$39ae4] is implemented in C (src/)
 
 ; _FUN_39ae4 [$39ae4-$39b4e] is implemented in C (src/)
 

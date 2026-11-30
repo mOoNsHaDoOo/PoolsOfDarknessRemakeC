@@ -82,12 +82,12 @@ _LAB_1421a:
 	bra.w	_LAB_141c0
 _LAB_14226:
 	clr.w	-(sp)
-	jsr	_ALV_702b2(a4)                     ; far call -> _FUN_2b278
+	jsr	_ALV_702b2(a4)                     ; far call -> _BandageDying
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_1423c
 	pea	_LAB_142ac(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_1423c:
 	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
@@ -121,7 +121,7 @@ _LAB_14280:
 	bne.w	_LAB_142a4
 	clr.w	-(sp)
 	move.l	_DAT_734c6(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_142a4

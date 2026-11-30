@@ -17,12 +17,13 @@ BYTE FUN_519c2(WORD p1,LONG p2,WORD p3)
 
 {
   BYTE cVar2;
+  Item *p3_00;
   LONG lVar1;
   
   cVar2 = FUN_51328(p1,p2);
   if (cVar2 != '\0') {
-    lVar1 = FUN_5144c(p3);
-    lVar1 = FUN_523f0(p3,0,lVar1);
+    p3_00 = (Item *)FUN_5144c(p3);
+    lVar1 = FUN_523f0(p3,0,p3_00);
     if (-1 < lVar1) {
       return 1;
     }
@@ -56,7 +57,7 @@ void FUN_51a2a(WORD p1,LONG p2,WORD p3)
 
 {
   BYTE cVar1;
-  Player *p1_00;
+  UBYTE *p1_00;
   LONG *p2_00;
   WORD p3_00;
   UBYTE auStack_63 [143];   /* Ghidra: 79 */
@@ -71,10 +72,10 @@ void FUN_51a2a(WORD p1,LONG p2,WORD p3)
   }
   p3_00 = 0x10;
   p2_00 = local_14;
-  p1_00 = (Player *)FUN_51420(p3);
-  FUN_553a0(p1_00,(UBYTE *)p2_00,p3_00);
+  p1_00 = (UBYTE *)FUN_51420(p3);
+  MoveMem(p1_00,(UBYTE *)p2_00,p3_00);
   if (local_14[0] != 0x474c4942) {
-    FUN_4e5b8((LONG)LAB_51abe /* "LBLoad: Bad Lib: '%s'" */,(LONG)auStack_63);
+    ShowError((LONG)LAB_51abe /* "LBLoad: Bad Lib: '%s'" */,(LONG)auStack_63);
   }
   return;
 }

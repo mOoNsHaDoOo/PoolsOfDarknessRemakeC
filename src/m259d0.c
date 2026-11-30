@@ -28,14 +28,13 @@ void FUN_259d0(LONG p1,WORD p2,WORD p3,WORD p4)
  * FUN_259e8   [$259e8, original module m259d0]
  * called from: FUN_26a40
  */
-void FUN_259e8(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_259e8(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
   
-  if (((BYTE)p4 == '\0') &&
-     (bVar1 = FUN_2a994((Player *)p1,*(Player **)(*(LONG *)(p1 + 0x40) + 0xc)), bVar1 < 2)) {
-    FUN_23f46(p1,100,0);
+  if (((BYTE)p4 == '\0') && (bVar1 = FUN_2a994(p1,p1->turn->target), bVar1 < 2)) {
+    FUN_23f46((UBYTE *)p1,100,0);
   }
   return;
 }
@@ -92,7 +91,7 @@ void FUN_25b0c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 {
   WORD sVar1;
   
-  if (((BYTE)p5 == '\0') && (sVar1 = FUN_22f4e(1,100), sVar1 < 0x5b)) {
+  if (((BYTE)p5 == '\0') && (sVar1 = RollDice(1,100), sVar1 < 0x5b)) {
     FUN_23fae(0xb);
     FUN_23fae(0x35);
   }
@@ -121,7 +120,7 @@ void FUN_25bd2(UBYTE *p1)
 {
   WORD sVar1;
   
-  sVar1 = FUN_22f4e(1,4);
+  sVar1 = RollDice(1,4);
   if (sVar1 == 1) {
     p1[0x18a] = 8;
   }
@@ -146,11 +145,11 @@ void FUN_25c02(UBYTE *p1)
   local_8 = 0;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
     if ((p1_00->combat_side != p1[0x5f]) && (p1_00->status == 0)) {
-      cVar1 = FUN_22e88(p1_00,1,-4);
+      cVar1 = SavingThrow(p1_00,1,-4);
       if (cVar1 == '\0') {
-        cVar1 = FUN_2a6c6(p1_00,0x78,(UBYTE *)&local_8);
+        cVar1 = FindEffect(p1_00,0x78,(UBYTE *)&local_8);
         if (cVar1 == '\0') {
-          FUN_23ab6(p1_00,0x78,0,0,1,1,0,"is terrified");
+          ApplySpellEffect(p1_00,0x78,0,0,1,1,0,"is terrified");
         }
       }
     }

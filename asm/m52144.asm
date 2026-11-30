@@ -71,7 +71,7 @@ _LAB_521a4:
 	beq.w	_LAB_521c8
 	move.w	d4,-(sp)
 	pea	_LAB_521ce(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#6,sp
 _LAB_521c8:
 	movem.l	(sp)+,d2-d6/a2-a3

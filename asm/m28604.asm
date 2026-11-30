@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_28604
+	xdef	_AskAreYouSure
 	xref	_ALV_701c2
 	xref	_ALV_7021c
 	xref	_ALV_702b8
@@ -17,11 +17,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_28604   [$28604]
-; called from: $701ac, _FUN_11722, _FUN_27c40
+; _AskAreYouSure   [$28604]
+; called from: $701ac, _FUN_11722, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_28604:
+_AskAreYouSure:
 	link.w	a5,#$ffd6
 	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_286ce
@@ -36,13 +36,13 @@ _FUN_28604:
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.w	-(sp)
 	pea	-41(a5)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	14(sp),sp
 	beq.w	_LAB_286b0
 	clr.w	-(sp)
 	pea	_LAB_286ee(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_286b0
@@ -56,7 +56,7 @@ _FUN_28604:
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 	bra.w	_LAB_2869a
 _LAB_2867c:
@@ -67,7 +67,7 @@ _LAB_2867c:
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_2869a:
 	move.l	_CurrentPlayer(a4),-(sp)
@@ -85,7 +85,7 @@ _LAB_286b0:
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_286ce:
 	move.l	_CurrentPlayer(a4),-(sp)

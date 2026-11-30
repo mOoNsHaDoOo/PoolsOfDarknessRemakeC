@@ -38,7 +38,7 @@ void FUN_2fa9a(void)
   cVar3 = FUN_20324(1);
   uVar2 = DAT_76ea4;
   if (cVar3 == '\0') {
-    FUN_27c40(0);
+    LoadGameMenu(0);
     if ((((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x22) == '\0')) &&
         (*(BYTE *)(DAT_757ac + 0x24) == 1)) && (DAT_77a00 == '\0')) {
       FUN_2ac02();
@@ -73,10 +73,10 @@ void FUN_2fb6a(void)
   BYTE cVar2;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  FUN_553be(&DAT_772c0,6,0);
+  SetMem(&DAT_772c0,6,0);
   FUN_20208(1);
   bVar1 = FUN_20324(1);
-  cVar2 = FUN_2a6c6(CurrentPlayer,(UWORD)bVar1,auStack_8);
+  cVar2 = FindEffect(CurrentPlayer,(UWORD)bVar1,auStack_8);
   if (cVar2 == '\0') {
     DAT_772c1 = 1;
   }

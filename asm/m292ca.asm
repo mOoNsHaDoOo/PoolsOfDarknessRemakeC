@@ -9,7 +9,7 @@
 	xdef	_FUN_29812
 	xdef	_FUN_29988
 	xdef	_LAB_29bca
-	xdef	_FUN_29cde
+	xdef	_PrintPlayerName
 	xdef	_FUN_29e70
 	xref	_FUN_28750
 	xref	_FUN_2888c
@@ -26,8 +26,8 @@
 	xref	_FUN_29a4c
 	xref	_FUN_29a92
 	xref	_FUN_29b3c
-	xref	_FUN_29b9e
-	xref	_FUN_29bce
+	xref	_ShowStatus
+	xref	_PlayerMessage
 	xref	_FUN_29ca6
 	xref	_FUN_29d7e
 	xref	_FUN_29dd6
@@ -35,7 +35,7 @@
 	xref	_FUN_29e3e
 	xref	_FUN_29e4a
 	xref	_FUN_2a510
-	xref	_FUN_2a6c6
+	xref	_FindEffect
 	xref	_FUN_2a704
 	xref	_FUN_2a7be
 	xref	_ALV_70324
@@ -69,7 +69,7 @@
 
 ;----------------------------------------------------------------------
 ; _RecalcStats   [$29400]
-; called from: $701e8, _FUN_13a64, _FUN_1586c, _FUN_17710, _FUN_18eae, _FUN_1930c, _FUN_20054, _FUN_2446a ...
+; called from: $701e8, _DropItemToVault, _FUN_13a64, _FUN_1586c, _FUN_17710, _FUN_18eae, _FUN_1930c, _FUN_20054 ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _RecalcStats:
@@ -232,7 +232,7 @@ _LAB_29582:
 	bls.w	_LAB_29532
 	move.w	#6,-(sp)
 	pea	-7(a5)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	clr.b	-1(a5)
 	clr.b	201(a2)
 	move.b	179(a2),391(a2)
@@ -521,20 +521,20 @@ _LAB_29a44:
 
 ; _FUN_29b3c [$29b3c-$29b9e] is implemented in C (src/)
 
-; _FUN_29b9e [$29b9e-$29bca] is implemented in C (src/)
+; _ShowStatus [$29b9e-$29bca] is implemented in C (src/)
 _LAB_29bca:
 	dc.b	$25,$73,$00,$00
 
-; _FUN_29bce [$29bce-$29ca6] is implemented in C (src/)
+; _PlayerMessage [$29bce-$29ca6] is implemented in C (src/)
 
 ; _FUN_29ca6 [$29ca6-$29cde] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_29cde   [$29cde]
-; called from: $70230, _FUN_17fdc, _FUN_28cbc, _FUN_28e32, _FUN_29bce, _FUN_316e6, _FUN_3190a, _FUN_33b64 ...
+; _PrintPlayerName   [$29cde]
+; called from: $70230, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_17fdc, _FUN_28cbc, _FUN_28e32 ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_29cde:
+_PrintPlayerName:
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	20(sp),a2
 	move.b	25(sp),d3
@@ -585,7 +585,7 @@ _LAB_29d18:
 	move.w	d0,-(sp)
 	lea	96(a2),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d3,d1
@@ -613,7 +613,7 @@ _LAB_29d7b:
 
 ;----------------------------------------------------------------------
 ; _FUN_29e70   [$29e70]
-; called from: $70242, _FUN_19fd4, _FUN_1aa22, _FUN_1c09e, _FUN_24fa8, _FUN_25554, _FUN_2646a, _FUN_41bb0 ...
+; called from: $70242, _CastSpell, _FUN_19fd4, _FUN_1aa22, _FUN_1c09e, _FUN_24fa8, _FUN_25554, _FUN_2646a ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _FUN_29e70:
@@ -658,11 +658,11 @@ _LAB_29ee0:
 	move.w	#8,-(sp)
 	move.w	#$94,-(sp)
 	pea	-148(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.w	-(sp)
 	move.w	#$18,-(sp)
 	pea	-172(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d6
 	clr.b	-174(a5)
 	move.w	8(a5),d0
@@ -754,12 +754,12 @@ _LAB_29f88:
 	bne.w	_LAB_2a064
 _LAB_29ff6:
 	move.w	-182(a5),-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#6,d0
 	addq.w	#2,sp
 	bgt.w	_LAB_2a042
 	move.w	-184(a5),-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#6,d0
 	addq.w	#2,sp
 	bgt.w	_LAB_2a042
@@ -931,7 +931,7 @@ _LAB_2a1d8:
 	add.w	a2,d4
 	add.w	a3,d5
 	move.w	d4,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#3,d0
 	addq.w	#2,sp
 	bne.w	_LAB_2a20c
@@ -945,7 +945,7 @@ _LAB_2a1d8:
 	addq.w	#4,sp
 _LAB_2a20c:
 	move.w	d5,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#3,d0
 	addq.w	#2,sp
 	bne.w	_LAB_2a232
@@ -1096,7 +1096,7 @@ _LAB_2a3b0:
 	add.w	a2,d4
 	add.w	a3,d5
 	move.w	d4,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#3,d0
 	addq.w	#2,sp
 	bne.w	_LAB_2a3de
@@ -1110,7 +1110,7 @@ _LAB_2a3b0:
 	addq.w	#4,sp
 _LAB_2a3de:
 	move.w	d5,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _FUN_5601a
+	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#3,d0
 	addq.w	#2,sp
 	bne.w	_LAB_2a404
@@ -1217,7 +1217,7 @@ _LAB_2a500:
 
 ; _FUN_2a510 [$2a510-$2a6c6] is implemented in C (src/)
 
-; _FUN_2a6c6 [$2a6c6-$2a704] is implemented in C (src/)
+; _FindEffect [$2a6c6-$2a704] is implemented in C (src/)
 
 ; _FUN_2a704 [$2a704-$2a7be] is implemented in C (src/)
 

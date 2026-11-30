@@ -267,7 +267,7 @@ void FUN_30436(void)
   DAT_76ea4++;
   strcpy((LONG)auStack_2d,(LONG)DAT_731be);
   FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
-  FUN_381ee();
+  ClearStatusLine();
   return;
 }
 
@@ -281,15 +281,15 @@ void FUN_30470(void)
   BYTE cVar1;
   
   DAT_76ea4++;
-  FUN_4891c((Player *)&DAT_772c0,4);
-  cVar1 = FUN_38292(DAT_7347a);
+  ClearMem((LONG)&DAT_772c0,4);
+  cVar1 = AskYesNo(DAT_7347a);
   if (cVar1 == '\0') {
     DAT_772c1 = 1;
   }
   else {
     DAT_772c0 = 1;
   }
-  FUN_381ee();
+  ClearStatusLine();
   return;
 }
 

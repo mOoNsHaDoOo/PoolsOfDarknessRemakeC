@@ -93,10 +93,10 @@ void FUN_12b80(WORD p1,UBYTE *p2)
 
 {
   if ((UBYTE)p1 < 10) {
-    FUN_55c14((LONG)p2,(LONG)LAB_12bc2 /* "0%d" */,p1 & 0xff);
+    FormatTo((LONG)p2,(LONG)LAB_12bc2 /* "0%d" */,p1 & 0xff);
   }
   else {
-    FUN_55c14((LONG)p2,(LONG)LAB_12bc6 /* "%d" */,p1 & 0xff);
+    FormatTo((LONG)p2,(LONG)LAB_12bc6 /* "%d" */,p1 & 0xff);
   }
   return;
 }

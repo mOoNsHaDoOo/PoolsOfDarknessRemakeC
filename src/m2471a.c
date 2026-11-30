@@ -26,20 +26,20 @@ void FUN_2471a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_24730   [$24730, original module m2471a]
  * called from: FUN_26a40
  */
-void FUN_24730(UBYTE *p1)
+void FUN_24730(Player *p1)
 
 {
-  if ((*(LONG *)(p1 + 0x40) != 0) && (DAT_75b12 == 5)) {
-    if (*(BYTE *)(*(LONG *)(p1 + 0x40) + 2) != '\0') {
-      FUN_29bce((Player *)p1,"is coughing",10,1);
+  if ((p1->turn != (CombatTurn *)0x0) && (DAT_75b12 == 5)) {
+    if (p1->turn->unk_002 != 0) {
+      PlayerMessage(p1,"is coughing",10,1);
     }
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 2) = 0;
-    *(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0;
-    RecalcStats((Player *)p1);
-    p1[0x187] = p1[0x187] + -2;
-    p1[0x188] = p1[0x188] + -2;
-    if ((Player *)p1 == CurrentPlayer) {
-      FUN_29122((Player *)p1);
+    p1->turn->unk_002 = 0;
+    p1->turn->unk_001 = 0;
+    RecalcStats(p1);
+    p1->armor_class -= 2;
+    p1->unk_188 -= 2;
+    if (p1 == CurrentPlayer) {
+      FUN_29122(p1);
     }
   }
   return;

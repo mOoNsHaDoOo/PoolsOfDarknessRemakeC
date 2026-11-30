@@ -21,7 +21,7 @@ LONG FUN_4f784(WORD p1)
   UBYTE auStack_204 [576];   /* Ghidra: 512 */
   
   do {
-    sVar1 = FUN_560a4(p1,(LONG)auStack_204,0x200);
+    sVar1 = ReadFile(p1,(LONG)auStack_204,0x200);
   } while (0 < sVar1);
   return 1;
 }
@@ -50,7 +50,7 @@ void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
       }
       else if (' ' < (BYTE)p2) {
         FUN_5a8d6((LONG)p1,(LONG)LAB_4f846 /* "DISKA" */);
-        sVar1 = strlen((Player *)p1);
+        sVar1 = strlen(p1);
         p1[(LONG)sVar1 + -1] = (BYTE)p2;
       }
     }

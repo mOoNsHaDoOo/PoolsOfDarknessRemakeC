@@ -101,12 +101,12 @@ _LAB_277b6:
 	tst.b	_DAT_76e8b(a4)
 	beq.w	_LAB_277cc
 	pea	_LAB_278b3(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#4,sp
 	bra.w	_LAB_277d6
 _LAB_277cc:
 	pea	_LAB_278bf(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#4,sp
 _LAB_277d6:
 	movea.l	_DAT_757ac(a4),a0

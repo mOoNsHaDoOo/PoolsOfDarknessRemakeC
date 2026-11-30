@@ -40,7 +40,8 @@ void FUN_43b38(void)
     bVar3 = FUN_2aad2(0x79,1);
     uVar4 = (UWORD)bVar3;
     sVar1 = FUN_45db4(0x79);
-    FUN_23ab6(local_8,0x1b,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00);
+    ApplySpellEffect(local_8,0x1b,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00
+                    );
     p8 = "begins to dance wildly";
     p7 = 0;
     p6 = 0;
@@ -48,7 +49,7 @@ void FUN_43b38(void)
     bVar3 = FUN_2aad2(0x79,1);
     uVar4 = (UWORD)bVar3;
     sVar1 = FUN_45db4(0x79);
-    FUN_23ab6(local_8,0x76,sVar1,uVar4,sVar5,p6,p7,p8);
+    ApplySpellEffect(local_8,0x76,sVar1,uVar4,sVar5,p6,p7,p8);
   }
   return;
 }

@@ -112,7 +112,7 @@ _LAB_45efa:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _FUN_22e88
+	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	move.b	d0,d4
 	addq.w	#8,sp
 _LAB_45f24:
@@ -177,7 +177,7 @@ _LAB_45f98:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7015c(a4)                     ; far call -> _FUN_2376e
+	jsr	_ALV_7015c(a4)                     ; far call -> _DamagePlayer
 	lea	10(sp),sp
 _LAB_45fd0:
 	moveq	#0,d0
@@ -221,7 +221,7 @@ _LAB_45fd0:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _FUN_23ab6
+	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	lea	20(sp),sp
 _LAB_46040:
 	addq.b	#1,d2

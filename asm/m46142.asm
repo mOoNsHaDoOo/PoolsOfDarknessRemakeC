@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_46142
+	xdef	_CastSpell
 	xdef	_FUN_46614
 	xdef	_FUN_46cea
 	xref	_FUN_46516
@@ -88,11 +88,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_46142   [$46142]
-; called from: $70692, _FUN_104ee, _FUN_13b8e, _FUN_1662c, _FUN_19d44, _FUN_1c188, _FUN_32a52, _FUN_3e76e
+; _CastSpell   [$46142]
+; called from: $70692, _BeginCasting, _CampCastMenu, _FUN_13b8e, _FUN_1c188, _FUN_32a52, _FUN_3e76e, _FleeInPanic
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_46142:
+_CastSpell:
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	37(sp),d2
 	movea.l	42(sp),a3
@@ -126,7 +126,7 @@ _FUN_46142:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#1,-(sp)
 	move.l	_DAT_73292(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_461ce
@@ -153,7 +153,7 @@ _LAB_461d0:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#1,-(sp)
 	move.l	_DAT_732a2(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	30(sp),sp
 	beq.w	_LAB_46214
@@ -171,7 +171,7 @@ _LAB_4621a:
 	move.w	d0,-(sp)
 	move.l	_DAT_732a6(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7066c(a4)                     ; far call -> _FUN_44742
+	jsr	_ALV_7066c(a4)                     ; far call -> _CastSpellMessage
 	lea	10(sp),sp
 _LAB_4623a:
 	tst.b	d6
@@ -431,13 +431,13 @@ _LAB_464c0:
 	bne.w	_LAB_464d8
 	move.w	#1,-(sp)
 	move.l	_DAT_732aa(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_464fc
 _LAB_464d8:
 	move.l	_DAT_732ae(a4),-(sp)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	tst.b	_DAT_779be(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_464fa
@@ -630,7 +630,7 @@ _LAB_46756:
 	jsr	_FUN_46516
 	move.w	#$1e,-(sp)
 	pea	-110(a5)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	moveq	#1,d3
 	lea	42(sp),sp
 _LAB_467c6:

@@ -15,7 +15,7 @@ extern volatile UBYTE DAT_74f34;
 
 /*
  * FUN_38a84   [$38a84, original module m38396_1]
- * called from: FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39666, FUN_39734, FUN_39834, FUN_39a7a ...
+ * called from: ChooseMenu, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39666, FUN_39734, FUN_39834 ...
  */
 WORD FUN_38a84(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
@@ -44,7 +44,7 @@ L_38ad0:
     FUN_587b0();
     FUN_2c53c(1);
     FUN_2c564(1);
-    FUN_381ee();
+    ClearStatusLine();
   }
   FUN_386a4(sVar1,p2,p3,(WORD)(BYTE)*p4,(WORD)DAT_72365);
   if (DAT_72365 != '\0') {

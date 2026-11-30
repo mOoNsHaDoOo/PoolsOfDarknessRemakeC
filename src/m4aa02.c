@@ -13,7 +13,7 @@ extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_75b12;
 extern volatile UBYTE DAT_75f24;
 extern volatile WORD DAT_75f2c;
-extern volatile ULONG DAT_76c40;
+extern UBYTE DAT_76c40;
 extern volatile UBYTE DAT_77929;
 extern volatile UBYTE DAT_7792a;
 extern volatile UBYTE DAT_7792b;
@@ -44,7 +44,7 @@ void FUN_4ab7c(void)
   FUN_2ac02();
   DAT_779bf = 1;
   FUN_28e32(CurrentPlayer);
-  FUN_4891c((Player *)&DAT_76c40,0xc);
+  ClearMem((LONG)&DAT_76c40,0xc);
   DAT_77a3c = 0;
   bVar1 = false;
   do {

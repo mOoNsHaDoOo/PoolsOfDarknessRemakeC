@@ -179,7 +179,17 @@ def merge_variadic_longs(t):
 
 def load_names():
     p = os.path.join(ROOT, 'tools/names.json')
-    return {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
+    names = {int(k, 16): v for k, v in json.load(open(p)).items()} if os.path.exists(p) else {}
+    # a game function must not have the name of an AmigaOS 1.3 function:
+    # with the NDK pragmas SAS/C would compile its calls as library calls
+    # (TextLength of graphics.library: found by the differential test)
+    lib = open(os.path.join(ROOT, 'include/pod_lib13.h')).read()
+    osn = set(re.findall(r'#pragma (?:lib|amiga)call \w+ (\w+)', lib))
+    stubs = {a for a in names if 0x5ad56 <= a < 0x5b12a}      # the amiga.lib stubs themselves
+    bad = sorted(v for a, v in names.items() if v in osn and a not in stubs)
+    if bad:
+        sys.exit('tools/names.json: names of AmigaOS functions: ' + ', '.join(bad))
+    return names
 
 
 def addr_name(a, names, p):
@@ -202,6 +212,16 @@ def main():
     import disasm
     p = disasm.analyse(os.path.join(ROOT, 'orig/pod.exe'))
     names = load_names()
+    # hand-written sources: functions named after they were written
+    # (FUN_xxxxx -> name from tools/names.json) are renamed in place
+    for f in glob.glob(os.path.join(ROOT, 'src', '*.c')) + [os.path.join(ROOT, 'c_manual.txt')]:
+        if re.match(r'm[0-9a-f]{5}(_\d+)?\.c$', os.path.basename(f)) or not os.path.exists(f):
+            continue
+        t0 = open(f).read()
+        t1 = re.sub(r'\bFUN_([0-9a-f]{5})\b', lambda m: names.get(int(m.group(1), 16), m.group(0)), t0)
+        if t1 != t0:
+            open(f, 'w').write(t1)
+            print('renamed functions in', os.path.basename(f))
     frames = json.load(open(os.path.join(ROOT, 'build/frames.json')))
     mods = json.load(open(os.path.join(ROOT, 'build/modmap.json')))
     mod_of = {}

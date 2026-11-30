@@ -141,7 +141,7 @@ _LAB_4a788:
 	bra.w	_LAB_4a788
 _LAB_4a7cc:
 	move.l	-30(a5),-26(a5)
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	move.b	#1,-31(a5)
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
 	clr.w	-34(a5)
@@ -150,7 +150,7 @@ _LAB_4a7e4:
 	move.w	#$26,-(sp)
 	move.w	#$13,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
@@ -170,7 +170,7 @@ _LAB_4a7e4:
 	pea	-46(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	-46(a5)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	move.b	d0,d6
 	movea.l	_CurrentPlayer(a4),a0
 	movea.l	_CurrentPlayer(a4),a1
@@ -200,7 +200,7 @@ _LAB_4a85c:
 	move.l	d0,-(sp)
 	pea	_LAB_4a9f9(pc)
 	pea	-46(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	pea	-46(a5)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)

@@ -18,7 +18,7 @@ void FUN_41fba(void)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_2315a(DAT_757f2,0x2a);
+  cVar1 = CureEffect(DAT_757f2,0x2a);
   if (cVar1 == '\0') {
     FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41fea /* "is Speedy" */);
   }

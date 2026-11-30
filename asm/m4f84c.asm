@@ -6,7 +6,7 @@
 
 	xdef	_FUN_4f84c
 	xref	_FUN_4e376
-	xref	_FUN_4f5ee
+	xref	_AskForDisk
 	xref	_FUN_4f784
 	xref	_FUN_4f7b0
 	xref	_FUN_4fa6e
@@ -205,13 +205,13 @@ _LAB_4f9d4:
 _LAB_4f9d6:
 	move.w	d0,-(sp)
 	move.w	#2,-(sp)
-	jsr	_FUN_4f5ee
+	jsr	_AskForDisk
 	jsr	_FUN_4e376
 	jsr	_ALV_70870(a4)                     ; far call -> _FUN_4e2f2
 	clr.l	-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_4f5ee
+	jsr	_AskForDisk
 	lea	16(sp),sp
 _LAB_4f9f6:
 	tst.b	d2

@@ -34,7 +34,7 @@ WORD FUN_33fc6(void)
   DAT_779c1 = 1;
   do {
     FUN_37f0a(1);
-    bVar2 = FUN_39a7a(DAT_73492,DAT_734e6,1,0);
+    bVar2 = ChooseMenu(DAT_73492,DAT_734e6,1,0);
     if (DAT_757c6 != '\0') {
       if (bVar2 == 0x1b) {
         bVar2 = 1;
@@ -81,7 +81,7 @@ BYTE FUN_3406a(void)
 
 /*
  * FUN_3430c   [$3430c, original module m33fc6]
- * called from: FUN_1e7b2, FUN_25e8c, FUN_4d0de
+ * called from: DrainLevels, FUN_1e7b2, TrainCharacter
  */
 void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -107,8 +107,8 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
         else {
           bVar8 = 1;
         }
-        sVar1 = FUN_22f4e((UWORD)bVar8,(UWORD)(UBYTE)(&DAT_71e9f)[(WORD)cVar6]);
-        sVar2 = FUN_22f4e((UWORD)bVar8,(UWORD)(UBYTE)(&DAT_71e9f)[(WORD)cVar6]);
+        sVar1 = RollDice((UWORD)bVar8,(UWORD)(UBYTE)(&DAT_71e9f)[(WORD)cVar6]);
+        sVar2 = RollDice((UWORD)bVar8,(UWORD)(UBYTE)(&DAT_71e9f)[(WORD)cVar6]);
         bVar4 = (UBYTE)sVar1;
         if ((UBYTE)sVar1 < (UBYTE)sVar2) {
           bVar4 = (UBYTE)sVar2;
@@ -137,7 +137,7 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
   }
   if ((BYTE)p3 == '\0') {
     p1->hp = 0;
-    p1->unk_0b8 = 0;
+    p1->hp_base = 0;
     p1->hp_max = 0;
   }
   else {
@@ -148,11 +148,11 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
     bVar8 = p1->hp_max - p1->hp;
     cVar6 = (BYTE)((ULONG)(LONG)(WORD)uVar7 / (ULONG)(LONG)(WORD)(p3 & 0xff));
     if ((BYTE)p4 == '\0') {
-      if (bVar5 < p1->unk_0b8) {
-        p1->unk_0b8 -= bVar5;
+      if (bVar5 < p1->hp_base) {
+        p1->hp_base -= bVar5;
       }
       else {
-        p1->unk_0b8 = 0;
+        p1->hp_base = 0;
       }
       bVar5 = cVar6 + bVar5;
       bVar4 = FUN_34096(p1);
@@ -173,7 +173,7 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
       }
     }
     else {
-      p1->unk_0b8 = bVar5 + p1->unk_0b8;
+      p1->hp_base = bVar5 + p1->hp_base;
       p1->hp_max = bVar5 + cVar6 + p1->hp_max;
       if (p1->hp_max < bVar8) {
         p1->hp = 0;
@@ -407,7 +407,7 @@ BYTE FUN_3516c(void)
     }
     FUN_37f0a(1);
     FUN_52fe0();
-    cVar2 = FUN_39a7a((LONG)LAB_351cc /* "Please insert disk 3." */,"Ok Exit",0,0);
+    cVar2 = ChooseMenu((LONG)LAB_351cc /* "Please insert disk 3." */,"Ok Exit",0,0);
   } while (cVar2 != 1);
   return '\0';
 }

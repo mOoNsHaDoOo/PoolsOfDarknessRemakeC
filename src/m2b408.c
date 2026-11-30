@@ -5,10 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71ba0;
 extern volatile LONG DAT_73796;
-extern volatile LONG DAT_757ac;
 extern volatile WORD DAT_75b92;
 extern volatile UWORD DAT_75b94;
 extern volatile LONG DAT_75b96;
@@ -32,57 +30,10 @@ extern volatile WORD DAT_775a2;
 extern volatile UWORD DAT_775a4;
 extern volatile LONG DAT_775a6;
 extern volatile UBYTE DAT_779cc;
-extern Player * volatile PartyList;
-
-/*
- * FUN_2b408   [$2b408, original module m2b408]
- * called from: FUN_16196, FUN_27c40, FUN_28604, FUN_2fb4a, FUN_301e4, FUN_36b78, FUN_3dfea, FUN_3ea3a
- */
-void FUN_2b408(WORD p1,WORD p2)
-
-{
-  Player *pPVar1;
-  
-  if (PartyList != (Player *)0x0) {
-    pPVar1 = PartyList;
-    if (PartyList == CurrentPlayer) {
-      if ((BYTE)p2 != '\0') {
-        FUN_46c60((UWORD)CurrentPlayer->unk_0bd);
-      }
-      PartyList = CurrentPlayer->next;
-      pPVar1 = CurrentPlayer->next;
-      FUN_2b2ea((LONG)&CurrentPlayer);
-      CurrentPlayer = pPVar1;
-      if ((BYTE)p1 == '\0') {
-        *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + -1;
-      }
-    }
-    else {
-      for (; (pPVar1->next != CurrentPlayer && (pPVar1->next != (Player *)0x0));
-          pPVar1 = pPVar1->next) {
-      }
-      if (pPVar1->next != (Player *)0x0) {
-        if ((BYTE)p2 != '\0') {
-          FUN_46c60((UWORD)CurrentPlayer->unk_0bd);
-        }
-        pPVar1->next = CurrentPlayer->next;
-        FUN_2b2ea((LONG)&CurrentPlayer);
-        CurrentPlayer = pPVar1;
-        if ((BYTE)p1 == '\0') {
-          *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + -1;
-        }
-      }
-    }
-    if (CurrentPlayer == (Player *)0x0) {
-      CurrentPlayer = PartyList;
-    }
-  }
-  return;
-}
 
 /*
  * FUN_2b4d8   [$2b4d8, original module m2b408]
- * called from: FUN_2fc4a, FUN_35bf0, FUN_3dea2, FUN_42f9e, FUN_4d0de
+ * called from: FUN_2fc4a, FUN_35bf0, FUN_3dea2, FUN_42f9e, TrainCharacter
  */
 BYTE FUN_2b4d8(Player *p1)
 
@@ -97,7 +48,7 @@ BYTE FUN_2b4d8(Player *p1)
   while ((cVar4 < 7 && (!bVar2))) {
     if ((p1->level[(WORD)cVar4] != 0) && (p1->level[(WORD)cVar4] < 0x28)) {
       bVar1 = p1->level[(WORD)cVar4];
-      lVar3 = FUN_4d068((WORD)((ULONG)p1 >> 0x10),(WORD)p1,bVar1 + 1,(WORD)cVar4);
+      lVar3 = ExperienceForLevel((WORD)((ULONG)p1 >> 0x10),(WORD)p1,bVar1 + 1,(WORD)cVar4);
       bVar2 = (UBYTE)(&DAT_71ba0)[(LONG)(WORD)cVar4 + (LONG)(WORD)(BYTE)p1->race * 7] <= bVar1;
       if ((!bVar2) && ((UWORD)(WORD)(BYTE)p1->race < 5)) {
                     /* WARNING: Switch is manually overridden */
@@ -178,7 +129,7 @@ void FUN_2b982(void)
 
 /*
  * FUN_2b99a   [$2b99a, original module m2b408]
- * called from: FUN_19fd4, FUN_43dc4, FUN_46142
+ * called from: CastSpell, FUN_19fd4, FUN_43dc4
  */
 void FUN_2b99a(WORD p1,WORD p2)
 
@@ -208,7 +159,7 @@ BYTE FUN_2ba3c(WORD p1)
 {
   UWORD uVar1;
   
-  uVar1 = FUN_3d4e0(100);
+  uVar1 = Random(100);
   return uVar1 < (p1 & 0xffU);
 }
 

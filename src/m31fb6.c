@@ -38,11 +38,11 @@ void FUN_31fb6(Player *p1,WORD p2)
     switch(bVar2 * 2) {
     case 0:
       DAT_77703 = 1;
-      FUN_22124((UWORD)*(UBYTE *)&p1->turn,CurrentPlayer,p1,(UWORD)((BYTE)p2 == '\0'));
+      CallEffectHandler((UWORD)*(UBYTE *)&p1->turn,CurrentPlayer,p1,(UWORD)((BYTE)p2 == '\0'));
       break;
     case 2:
       if ((BYTE)p2 == '\0') {
-        bVar2 = FUN_4d01e(CurrentPlayer,5);
+        bVar2 = ClassLevel(CurrentPlayer,5);
         pPVar1->spells_per_level[0x16] = 0;
         if (bVar2 < 0x1e) {
           if (bVar2 < 2) {
@@ -57,11 +57,11 @@ void FUN_31fb6(Player *p1,WORD p2)
              + pPVar1->spells_per_level[0x16];
         bVar2 = 0;
         for (uVar3 = 0; (UBYTE)uVar3 < 0x8d; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if ((((pPVar1->spellbook[(WORD)uVar3] != 0) &&
-               (SpellTable[pPVar1->spellbook[(WORD)uVar3]].spell_class == 2)) &&
-              (SpellTable[pPVar1->spellbook[(WORD)uVar3]].spell_level == 5)) &&
+          if ((((pPVar1->memorized[(WORD)uVar3] != 0) &&
+               (SpellTable[pPVar1->memorized[(WORD)uVar3]].spell_class == 2)) &&
+              (SpellTable[pPVar1->memorized[(WORD)uVar3]].spell_level == 5)) &&
              (bVar2 = bVar2 + 1, pPVar1->spells_per_level[0x16] < bVar2)) {
-            pPVar1->spellbook[(WORD)uVar3] = 0;
+            pPVar1->memorized[(WORD)uVar3] = 0;
           }
         }
       }
@@ -77,7 +77,7 @@ void FUN_31fb6(Player *p1,WORD p2)
       break;
     case 0x12:
       if ((BYTE)p2 == '\0') {
-        FUN_21e98(CurrentPlayer,0x17,(UBYTE *)0x0);
+        RemoveEffect(CurrentPlayer,0x17,(Player *)0x0);
       }
     }
   }
@@ -86,7 +86,7 @@ void FUN_31fb6(Player *p1,WORD p2)
 
 /*
  * FUN_3212a   [$3212a, original module m31fb6]
- * called from: FUN_17710, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_3190a, FUN_4c210, FUN_4ca76
+ * called from: DropItemToVault, FUN_17710, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_4c210, FUN_4ca76
  */
 void FUN_3212a(Player *p1)
 
@@ -102,7 +102,7 @@ void FUN_3212a(Player *p1)
   if (*(BYTE *)((LONG)p1->readied + 0x29) == '\0') {
     uVar3 = 0;
     if (2 < (UWORD)*(UBYTE *)(DAT_76968 + 1 + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10) +
-            (UWORD)CurrentPlayer->unk_0c8) {
+            (UWORD)CurrentPlayer->hands_used) {
       uVar3 = 3;
     }
     bVar4 = *(UBYTE *)(DAT_76968 + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10);
@@ -131,7 +131,7 @@ void FUN_3212a(Player *p1)
       uVar3 = 2;
       bVar4 = 0xc;
     }
-    if ((CurrentPlayer->unk_0b7 &
+    if ((CurrentPlayer->weapon_mask &
         *(UBYTE *)(DAT_76968 + 0xd + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10)) == 0) {
       uVar3 = 1;
     }
@@ -145,27 +145,27 @@ void FUN_3212a(Player *p1)
         }
         break;
       case 1:
-        FUN_29b9e((LONG)LAB_32309 /* "Wrong Class" */);
+        ShowStatus((LONG)LAB_32309 /* "Wrong Class" */);
         break;
       case 2:
         FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
                   (Player *)CurrentPlayer->readied[(WORD)(BYTE)bVar4],0,0,0,0);
         p1_00 = FormatText((LONG)LAB_32315 /* "already using %s" */,pPVar2->readied[(WORD)(BYTE)bVar4]);
-        FUN_29b9e(p1_00);
+        ShowStatus(p1_00);
         break;
       case 3:
         if ((DAT_75b12 != 5) || (CurrentPlayer->auto_control == 0)) {
-          FUN_29b9e((LONG)LAB_32326 /* "Your hands are full!" */);
+          ShowStatus((LONG)LAB_32326 /* "Your hands are full!" */);
         }
         break;
       case 4:
-        FUN_29b9e((LONG)LAB_3233b /* "Wrong Magical Order" */);
+        ShowStatus((LONG)LAB_3233b /* "Wrong Magical Order" */);
         break;
       case 5:
-        FUN_29b9e((LONG)LAB_3234f /* "Usable Only By Kender" */);
+        ShowStatus((LONG)LAB_3234f /* "Usable Only By Kender" */);
         break;
       case 6:
-        FUN_29b9e((LONG)LAB_32365 /* "Thief Level Too Low" */);
+        ShowStatus((LONG)LAB_32365 /* "Thief Level Too Low" */);
       }
     }
   }
@@ -176,7 +176,7 @@ void FUN_3212a(Player *p1)
     }
   }
   else {
-    FUN_29b9e((LONG)LAB_322fc /* "It's Cursed!" */);
+    ShowStatus((LONG)LAB_322fc /* "It's Cursed!" */);
   }
   return;
 }

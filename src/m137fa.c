@@ -52,7 +52,7 @@ void FUN_13a64(Player *p1)
   DAT_75e26 = 1;
   FUN_29122(p1);
   FUN_22176(0xf,(UBYTE *)&p1);
-  if (p1->turn->unk_000 == 0) {
+  if (p1->turn->spell == 0) {
     FUN_22176(0x15,(UBYTE *)&p1);
   }
   if (0 < p1->turn->initiative) {
@@ -60,7 +60,7 @@ void FUN_13a64(Player *p1)
       FUN_13b8e(p1);
     }
     else {
-      FUN_1662c(p1);
+      FleeInPanic(p1);
     }
   }
   cVar1 = FUN_495b8(p1);
@@ -87,7 +87,7 @@ void FUN_13b8e(Player *p1)
   if (p1->active == 0) {
     FUN_2aa5e(p1);
   }
-  else if (p1->turn->unk_000 == 0) {
+  else if (p1->turn->spell == 0) {
     (*(BYTE *)((UBYTE *)frame_ + 10)) = '\0';
     while ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
       DAT_757b0 = 1;
@@ -104,20 +104,20 @@ void FUN_13b8e(Player *p1)
             break;
           case 4:
             DAT_757b0 = 2;
-            FUN_3190a((LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            DropItemToVault((LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
             FUN_18a0c(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
               FUN_2aef2();
             }
             break;
           case 6:
-            FUN_19d44(0,0,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            BeginCasting(0,0,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
             break;
           case 8:
-            cVar2 = FUN_4d01e(p1,0);
-            if (((cVar2 != '\0') || (bVar1 = FUN_4d01e(p1,3), 2 < bVar1)) &&
+            cVar2 = ClassLevel(p1,0);
+            if (((cVar2 != '\0') || (bVar1 = ClassLevel(p1,3), 2 < bVar1)) &&
                (p1->turn->unk_013 < DAT_75e27)) {
-              FUN_18be8(p1);
+              TurnUndead(p1);
               (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
             }
             break;
@@ -126,11 +126,11 @@ void FUN_13b8e(Player *p1)
             break;
           case 0xc:
             FUN_14848(p1);
-            FUN_381ee();
+            ClearStatusLine();
             FUN_489ce();
             FUN_3d7d0(200);
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
-            FUN_1662c(p1);
+            FleeInPanic(p1);
             break;
           case 0xe:
             p1->turn->initiative = 1;
@@ -146,7 +146,7 @@ void FUN_13b8e(Player *p1)
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
             break;
           case 0x10:
-            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2b278(1);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = BandageDying(1);
             (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
             break;
           case 0x12:
@@ -171,17 +171,17 @@ L_13e66:
         for (pPVar4 = PartyList; pPVar4 != (Player *)0x0; pPVar4 = pPVar4->next) {
           FUN_14848(pPVar4);
         }
-        FUN_381ee();
+        ClearStatusLine();
         FUN_3d7d0(200);
         (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
       }
       else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0xd) {
         DAT_75e28 = DAT_75e28 == '\0';
         if ((UBYTE)DAT_75e28) {
-          FUN_29b9e((LONG)DAT_733f6);
+          ShowStatus((LONG)DAT_733f6);
         }
         else {
-          FUN_29b9e((LONG)DAT_733fa);
+          ShowStatus((LONG)DAT_733fa);
         }
       }
       else {
@@ -189,7 +189,7 @@ L_13e66:
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x18) {
           cVar2 = FUN_1b3b4();
           if (cVar2 == '\0') {
-            FUN_29b9e((LONG)LAB_13f5a /* "That doesn't work" */);
+            ShowStatus((LONG)LAB_13f5a /* "That doesn't work" */);
           }
           else {
             FUN_49ca4(p1,3,0);
@@ -217,9 +217,9 @@ L_13e66:
     }
   }
   else {
-    bVar1 = p1->turn->unk_000;
-    p1->turn->unk_000 = 0;
-    FUN_46142((UWORD)bVar1,0,1,&(*(BYTE *)((UBYTE *)frame_ + 10)));
+    bVar1 = p1->turn->spell;
+    p1->turn->spell = 0;
+    CastSpell((UWORD)bVar1,0,1,&(*(BYTE *)((UBYTE *)frame_ + 10)));
     FUN_2aa5e(p1);
   }
   return;

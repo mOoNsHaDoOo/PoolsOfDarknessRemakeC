@@ -19,12 +19,12 @@ _FUN_51cf6:
 	move.w	#$10,-(sp)
 	pea	-16(a5)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	cmpi.l	#$474c4942,-16(a5)
 	lea	10(sp),sp
 	beq.w	_LAB_51d28
 	pea	_LAB_51d30(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	moveq	#0,d0
 	addq.w	#4,sp
 _LAB_51d24:

@@ -26,7 +26,7 @@ void FUN_1cba8(void)
 void FUN_1cbaa(void)
 
 {
-  CurrentPlayer->unk_0bc = DAT_76e7c;
+  CurrentPlayer->icon_body = DAT_76e7c;
   return;
 }
 
@@ -38,7 +38,7 @@ void FUN_1cd14(void)
 
 {
   FUN_2c53c(0);
-  FUN_2d546(1,1,0x26,0x16);
+  ClearTextArea(1,1,0x26,0x16);
   FUN_4e082();
   FUN_2c5e8();
   for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2++) {
@@ -52,9 +52,9 @@ void FUN_1cd14(void)
     FUN_355c2(1);
     FUN_46f32((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
     FUN_2c5e8();
-    CurrentPlayer->unk_0bc++;
-    if (0x1f < CurrentPlayer->unk_0bc) {
-      CurrentPlayer->unk_0bc = 0;
+    CurrentPlayer->icon_body++;
+    if (0x1f < CurrentPlayer->icon_body) {
+      CurrentPlayer->icon_body = 0;
     }
   }
   FUN_46c60(0xf);

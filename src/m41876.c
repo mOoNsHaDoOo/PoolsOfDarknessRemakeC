@@ -9,17 +9,17 @@ extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_77703;
 
 /*
- * FUN_41876   [$41876, original module m41876]
+ * RemoveCurse   [$41876, original module m41876]
  * called from: FUN_11f2e, FUN_44b98, FUN_44d32, FUN_4a61c
  */
-void FUN_41876(void)
+void RemoveCurse(void)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   Player *p3;
   
-  cVar2 = FUN_2315a(DAT_757f2,0x2b);
+  cVar2 = CureEffect(DAT_757f2,0x2b);
   if (cVar2 == '\0') {
     bVar1 = false;
     p3 = (Player *)DAT_757f2->items;
@@ -29,7 +29,7 @@ void FUN_41876(void)
         *(UBYTE *)((LONG)p3->readied + 0x29) = 0;
         if (((ULONG)p3->turn & 0x800000) != 0) {
           DAT_77703 = 1;
-          FUN_22124(0x7f,DAT_757f2,p3,1);
+          CallEffectHandler(0x7f,DAT_757f2,p3,1);
           for (cVar2 = '\0'; cVar2 < 6; cVar2++) {
             FUN_233ac(DAT_757f2,(WORD)cVar2);
           }

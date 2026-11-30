@@ -10,7 +10,7 @@
 	xdef	_FUN_59f68
 	xdef	_FUN_5a10c
 	xdef	_FUN_5a114
-	xref	_FUN_553a0
+	xref	_MoveMem
 	xref	_FUN_55ce2
 	xref	_FUN_59a70
 	xref	_FUN_59b56
@@ -191,7 +191,7 @@ _LAB_59e4e:
 	addq.l	#4,a0
 	move.l	a0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_553a0
+	jsr	_MoveMem
 	tst.w	_DAT_77f8e(a4)
 	lea	10(sp),sp
 	ble.w	_LAB_59ebc
@@ -504,7 +504,7 @@ _FUN_5a114:
 	move.w	#$100,-(sp)
 	move.l	_DAT_7573e(a4),-(sp)
 	move.l	-28(a5),-(sp)
-	jsr	_FUN_553a0
+	jsr	_MoveMem
 	lea	60(sp),sp
 	moveq	#0,d2
 _LAB_5a1c4:

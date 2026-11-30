@@ -11,37 +11,36 @@ extern volatile LONG DAT_75e2a;
  * FUN_1a40a   [$1a40a, original module m1a40a]
  * called from: FUN_1ad2a
  */
-void FUN_1a40a(Player *p1,UBYTE *p2,WORD p3,LONG p4,LONG p5)
+void FUN_1a40a(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
 
 {
   BYTE cVar1;
-  LONG local_8;
+  Player *local_8;
   
-  local_8 = 0;
+  local_8 = (Player *)0x0;
   *(UBYTE *)p4 = 1;
-  if (((BYTE)p3 == 1) && (cVar1 = FUN_1a1f4(p1,(LONG)p2), cVar1 == '\0')) {
+  if (((BYTE)p3 == 1) && (cVar1 = FUN_1a1f4(p1,p2), cVar1 == '\0')) {
     *(UBYTE *)p4 = 0;
   }
   if (*(BYTE *)p4 == '\0') {
-    FUN_553be((UBYTE *)p5,10,0);
+    SetMem((UBYTE *)p5,10,0);
   }
   else {
-    *(UBYTE **)p5 = p2;
-    cVar1 = FUN_4958c((Player *)p2);
+    *(Player **)p5 = p2;
+    cVar1 = FUN_4958c(p2);
     *(WORD *)(p5 + 4) = (WORD)cVar1;
-    cVar1 = FUN_495b8((Player *)p2);
+    cVar1 = FUN_495b8(p2);
     *(WORD *)(p5 + 6) = (WORD)cVar1;
     *(UBYTE *)(DAT_75e2a + 6) = 0;
     FUN_49334(*(WORD *)(DAT_75e2a + 2) + 3,*(WORD *)(DAT_75e2a + 4) + 3,3,8);
     if ((BYTE)p3 == 1) {
-      FUN_1929c(p1,(Player *)p2);
+      FUN_1929c(p1,p2);
       cVar1 = FUN_2b0b0(p1);
       if ((((cVar1 != '\0') && (cVar1 = FUN_2b132(p1,(UBYTE *)&local_8), cVar1 != '\0')) &&
-          (cVar1 = FUN_2b0e6(p1), cVar1 != '\0')) &&
-         (cVar1 = FUN_2a994(p1,(Player *)p2), cVar1 == 1)) {
-        local_8 = 0;
+          (cVar1 = FUN_2b0e6(p1), cVar1 != '\0')) && (cVar1 = FUN_2a994(p1,p2), cVar1 == 1)) {
+        local_8 = (Player *)0x0;
       }
-      FUN_1930c(p1,(Player *)p2,0,local_8,p4);
+      FUN_1930c(p1,p2,0,local_8,p4);
     }
   }
   return;

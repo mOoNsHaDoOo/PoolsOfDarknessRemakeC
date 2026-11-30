@@ -42,7 +42,7 @@
 	xref	_FUN_414f0
 	xref	_FUN_415ce
 	xref	_FUN_41828
-	xref	_FUN_41876
+	xref	_RemoveCurse
 	xref	_FUN_4194a
 	xref	_FUN_4197a
 	xref	_FUN_419a4
@@ -364,7 +364,7 @@ _FUN_44b98:
 	move.l	a0,_DAT_75988(a4)
 	lea	_FUN_41828,a0
 	move.l	a0,_DAT_7598c(a4)
-	lea	_FUN_41876,a0
+	lea	_RemoveCurse,a0
 	move.l	a0,_DAT_75990(a4)
 	lea	_FUN_4194a,a0
 	move.l	a0,_DAT_75994(a4)
@@ -483,7 +483,7 @@ _FUN_44d32:
 	move.l	a0,_DAT_75a40(a4)
 	lea	_FUN_42c24,a0
 	move.l	a0,_DAT_75a44(a4)
-	lea	_FUN_41876,a0
+	lea	_RemoveCurse,a0
 	move.l	a0,_DAT_75a48(a4)
 	lea	_FUN_42c50,a0
 	move.l	a0,_DAT_75a4c(a4)
@@ -566,7 +566,7 @@ _FUN_44d32:
 
 ;----------------------------------------------------------------------
 ; _FUN_450f2   [$450f2]
-; called from: $7067a, _FUN_33b64
+; called from: $7067a, _ChooseSpell
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_450f2:

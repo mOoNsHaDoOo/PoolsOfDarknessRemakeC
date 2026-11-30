@@ -11,7 +11,7 @@ extern volatile BYTE DAT_76952;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
-extern volatile LONG DAT_77918;
+extern Player * volatile DAT_77918;
 extern volatile BYTE DAT_7791c;
 
 /*
@@ -58,17 +58,16 @@ void FUN_256d2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_256e4   [$256e4, original module m25684]
  * called from: FUN_26a40
  */
-void FUN_256e4(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_256e4(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
   BYTE cVar2;
   
-  if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
-     (DAT_77918 = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
-     (*(UBYTE *)(DAT_77918 + 0xc6) & 1) != 0)) {
+  if (((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) &&
+     (DAT_77918 = p1->turn->target, (DAT_77918->creature_flags2 & 1) != 0)) {
     sVar1 = FUN_22f82(6,6);
-    cVar2 = FUN_29914((Player *)p1);
+    cVar2 = FUN_29914(p1);
     DAT_76ad0 = cVar2 + sVar1;
     DAT_76952++;
   }
@@ -92,7 +91,7 @@ void FUN_25742(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
  * FUN_25756   [$25756, original module m25684]
  * called from: FUN_26a40
  */
-void FUN_25756(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_25756(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -102,37 +101,37 @@ void FUN_25756(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   WORD p3_00;
   WORD p4_00;
   
-  if (*(LONG *)(p1 + 0x40) != 0) {
+  if (p1->turn != (CombatTurn *)0x0) {
     if ((BYTE)p4 == '\0') {
-      p1[0x185] = 1;
-      if (((p1[0x93] & 0x80) == 0) || (p1[0x93] == -0x4d)) {
-        p1[0x93] = 0xb3;
+      p1->auto_control = 1;
+      if (((p1->control & 0x80) == 0) || (p1->control == 0xb3)) {
+        p1->control = 0xb3;
       }
       else {
-        p1[0x93] = 0xb2;
+        p1->control = 0xb2;
       }
       if (DAT_75b12 == 5) {
-        *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
-        bVar1 = FUN_495e4((Player *)p1);
+        p1->turn->target = (Player *)0x0;
+        bVar1 = FUN_495e4(p1);
         p5 = (UWORD)bVar1;
         p4_00 = 0xff;
         p3_00 = 0xff;
-        cVar2 = FUN_495b8((Player *)p1);
+        cVar2 = FUN_495b8(p1);
         p2_00 = (WORD)cVar2;
-        cVar2 = FUN_4958c((Player *)p1);
+        cVar2 = FUN_4958c(p1);
         FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4_00,p5);
-        *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = (&DAT_75e2a)[DAT_76c58];
-        *(UBYTE *)(*(LONG *)(p1 + 0x40) + 1) = 0;
-        p1[0x5f] = *(UBYTE *)(*(LONG *)(*(LONG *)(p1 + 0x40) + 0xc) + 0x5f) ^ 1;
-        FUN_29bce((Player *)p1,"goes berserk",10,1);
+        p1->turn->target = (Player *)(&DAT_75e2a)[DAT_76c58];
+        p1->turn->unk_001 = 0;
+        p1->combat_side = p1->turn->target->combat_side ^ 1;
+        PlayerMessage(p1,"goes berserk",10,1);
       }
     }
     else {
-      if (p1[0x93] == -0x4d) {
-        p1[0x93] = 0;
-        p1[0x185] = 0;
+      if (p1->control == 0xb3) {
+        p1->control = 0;
+        p1->auto_control = 0;
       }
-      p1[0x5f] = 0;
+      p1->combat_side = 0;
     }
   }
   return;

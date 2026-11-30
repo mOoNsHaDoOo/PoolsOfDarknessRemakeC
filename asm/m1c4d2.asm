@@ -82,7 +82,7 @@ _LAB_1c566:
 	move.w	#$a,-(sp)
 	pea	_LAB_1c624(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	moveq	#0,d0
 	move.b	_DAT_7696c(a4),d0
 	asl.l	#2,d0
@@ -96,7 +96,7 @@ _LAB_1c566:
 	lea	_DAT_7696b(a4),a0
 	move.b	_DAT_7696c(a4),0(a0,d0.w)
 	move.l	d4,-(sp)
-	jsr	_ALV_7074a(a4)                     ; far call -> _FUN_49610
+	jsr	_ALV_7074a(a4)                     ; far call -> _CombatantIndex
 	move.b	d0,_DAT_7696c(a4)
 	addq.w	#4,sp
 _LAB_1c5aa:

@@ -28,12 +28,12 @@ void FUN_24876(UBYTE *p1,WORD p2,WORD p3,WORD p4)
  * FUN_248b2   [$248b2, original module m24876]
  * called from: FUN_26a40
  */
-void FUN_248b2(UBYTE *p1,UBYTE *p2,WORD p3)
+void FUN_248b2(Player *p1,Player *p2,WORD p3)
 
 {
   if ((BYTE)p3 == '\0') {
-    FUN_22124(0x2b,(Player *)p1,(Player *)p2,0);
-    FUN_22124(0x2c,(Player *)p1,(Player *)p2,0);
+    CallEffectHandler(0x2b,p1,p2,0);
+    CallEffectHandler(0x2c,p1,p2,0);
   }
   return;
 }
@@ -42,14 +42,14 @@ void FUN_248b2(UBYTE *p1,UBYTE *p2,WORD p3)
  * FUN_248f4   [$248f4, original module m24876]
  * called from: FUN_26a40
  */
-void FUN_248f4(UBYTE *p1,LONG p2,WORD p3)
+void FUN_248f4(Player *p1,LONG p2,WORD p3)
 
 {
   UWORD uVar1;
   BYTE cVar2;
   
-  if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p3 == '\0')) {
-    uVar1 = FUN_22f4e(1,100);
+  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p3 == '\0')) {
+    uVar1 = RollDice(1,100);
     if ((uVar1 & 0xff) < 0x65) {
                     /* WARNING: Switch is manually overridden */
       switch((uVar1 & 0xff) + (uVar1 & 0xff)) {
@@ -65,19 +65,19 @@ void FUN_248f4(UBYTE *p1,LONG p2,WORD p3)
       case 0x10:
       case 0x12:
       case 0x14:
-        FUN_21e98((Player *)p1,0x23,(UBYTE *)0x0);
-        *(UBYTE *)(*(LONG *)(p1 + 0x40) + 0x12) = 1;
-        p1[0x185] = 1;
-        if ((p1[0x93] & 0x80) == 0) {
-          p1[0x93] = 0xb3;
+        RemoveEffect(p1,0x23,(Player *)0x0);
+        p1->turn->unk_012 = 1;
+        p1->auto_control = 1;
+        if ((p1->control & 0x80) == 0) {
+          p1->control = 0xb3;
         }
-        *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
-        FUN_23ab6((Player *)p1,0x6f,10,0,1,1,0,"runs away");
+        p1->turn->target = (Player *)0x0;
+        ApplySpellEffect(p1,0x6f,10,0,1,1,0,"runs away");
         break;
       default:
-        FUN_2a510((Player *)p1,1,"is confused");
+        FUN_2a510(p1,1,"is confused");
         FUN_29ca6();
-        FUN_24020((LONG)p1);
+        FUN_24020(p1);
         break;
       case 0x7a:
       case 0x7c:
@@ -99,17 +99,17 @@ void FUN_248f4(UBYTE *p1,LONG p2,WORD p3)
       case 0x9c:
       case 0x9e:
       case 0xa0:
-        FUN_23ab6((Player *)p1,0x4d,1,(WORD)(BYTE)p1[0x5f],1,1,0,"goes berserk");
-        FUN_22124(0x4d,(Player *)p1,(Player *)0x0,0);
+        ApplySpellEffect(p1,0x4d,1,(WORD)(BYTE)p1->combat_side,1,1,0,"goes berserk");
+        CallEffectHandler(0x4d,p1,(Player *)0x0,0);
         break;
       case 0xa2:
-        FUN_2a510((Player *)p1,1,"is enraged");
+        FUN_2a510(p1,1,"is enraged");
         FUN_29ca6();
       }
     }
-    cVar2 = FUN_22e88((Player *)p1,4,-2);
+    cVar2 = SavingThrow(p1,4,-2);
     if (cVar2 != '\0') {
-      FUN_21e98((Player *)p1,0x23,(UBYTE *)0x0);
+      RemoveEffect(p1,0x23,(Player *)0x0);
     }
   }
   return;

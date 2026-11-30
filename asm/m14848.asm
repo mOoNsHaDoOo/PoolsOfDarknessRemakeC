@@ -613,7 +613,7 @@ _LAB_1513a:
 _LAB_15142:
 	move.w	#4,-(sp)
 	move.w	#5,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	moveq	#$22,d1
 	sub.w	d0,d1
 	move.b	d1,d2
@@ -649,7 +649,7 @@ _LAB_15178:
 	bge.w	_LAB_15296
 	move.w	#$14,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	moveq	#0,d1
 	move.b	-1(a5),d1
 	cmp.w	d1,d0
@@ -670,7 +670,7 @@ _LAB_151d6:
 	addq.b	#1,-1(a5)
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addi.w	#$34,d0
 	move.b	d3,d1
 	ext.w	d1
@@ -724,7 +724,7 @@ _LAB_1525a:
 	bge.w	_LAB_15296
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addi.w	#$37,d0
 	move.b	d3,d1
 	ext.w	d1

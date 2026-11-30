@@ -70,7 +70,7 @@ _FUN_58a1a:
 	tst.b	_DAT_7572b(a4)
 	bne.w	_LAB_58a34
 	pea	_LAB_58a70(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#4,sp
 	bra.w	_LAB_58a52
 _LAB_58a34:

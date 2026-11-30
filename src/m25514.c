@@ -11,14 +11,14 @@ extern volatile BYTE DAT_76952;
  * FUN_25514   [$25514, original module m25514]
  * called from: FUN_26a40
  */
-void FUN_25514(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void FUN_25514(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  if (((BYTE)p4 == '\0') && ((p1[0xc5] & 0x45) != 0)) {
-    cVar1 = FUN_2a6c6((Player *)p1,0x18,auStack_8);
+  if (((BYTE)p4 == '\0') && ((p1->creature_flags & 0x45) != 0)) {
+    cVar1 = FindEffect(p1,0x18,auStack_8);
     if (cVar1 == '\0') {
       DAT_76952 = DAT_76952 + -4;
     }

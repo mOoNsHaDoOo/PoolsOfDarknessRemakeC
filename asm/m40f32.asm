@@ -45,14 +45,14 @@ _FUN_40f32:
 	movem.l	d2-d7,-(sp)
 	move.w	#$12,-(sp)
 	pea	-24(a5)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	pea	_DAT_75b92(a4)
 	move.w	#$22,-(sp)
 	pea	-4(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.w	#$22,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_706cc(a4)                     ; far call -> _FUN_4891c
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	movea.l	-4(a5),a0
 	move.b	_DAT_76c50(a4),28(a0)
 	movea.l	-4(a5),a0
@@ -292,7 +292,7 @@ _FUN_411ce:
 	bls.w	_LAB_411f2
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d4
 	addq.w	#4,sp
 _LAB_411f2:
@@ -303,7 +303,7 @@ _LAB_411f2:
 _LAB_411fe:
 	move.w	#6,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d4
 	addq.w	#4,sp
 _LAB_4120e:
@@ -318,7 +318,7 @@ _LAB_4120e:
 _LAB_41226:
 	move.w	#8,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d0,d4
 	addq.w	#4,sp
 _LAB_41236:

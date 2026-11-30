@@ -169,7 +169,7 @@ void FUN_3a02c(void)
     }
   }
   DAT_77af5 = (UBYTE)((WORD)(UWORD)DAT_77af5 / (WORD)DAT_757a2);
-  CurrentPlayer->unk_0b8 = CurrentPlayer->hp_max - DAT_77af5;
+  CurrentPlayer->hp_base = CurrentPlayer->hp_max - DAT_77af5;
   for (cVar2 = '\0'; cVar2 < 6; cVar2++) {
     CurrentPlayer->ability[(WORD)cVar2].base = CurrentPlayer->ability[(WORD)cVar2].current;
   }

@@ -9,7 +9,7 @@ extern volatile BYTE DAT_749c0;
 
 /*
  * FUN_1c7ec   [$1c7ec, original module m1c62c_1]
- * called from: FUN_390a2, FUN_3aa40, FUN_3b04e, FUN_3b170, FUN_4d0de
+ * called from: FUN_390a2, FUN_3aa40, FUN_3b04e, FUN_3b170, TrainCharacter
  */
 BYTE FUN_1c7ec(void)
 

@@ -30,7 +30,7 @@ extern __far BYTE LAB_2aee4[];
 
 /*
  * FUN_2ac02   [$2ac02, original module m2aad2]
- * called from: FUN_104ee, FUN_108f4, FUN_10b10, FUN_10ef6, FUN_11722, FUN_12566, FUN_20ae0, FUN_2edae ...
+ * called from: CampCastMenu, FUN_108f4, FUN_10b10, FUN_10ef6, FUN_11722, FUN_12566, FUN_20ae0, FUN_2edae ...
  */
 void FUN_2ac02(void)
 
@@ -101,7 +101,7 @@ void FUN_2ad2e(void)
     FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 6) + (UWORD)*(UBYTE *)(DAT_757ac + 7) * 10,((UBYTE *)((UBYTE *)frame_ + 42)));
     FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 8),((UBYTE *)((UBYTE *)frame_ + 45)));
     if (*(BYTE *)(DAT_757ac + 0x1a) == '\0') {
-      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aebc /* "%d,%d " */,(UWORD)bVar1,(UWORD)bVar2);
+      FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aebc /* "%d,%d " */,(UWORD)bVar1,(UWORD)bVar2);
     }
     lVar3 = FormatText((LONG)LAB_2aec3 /* "%s%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)),
                        (WORD)((ULONG)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3) >> 0x10),
@@ -110,7 +110,7 @@ void FUN_2ad2e(void)
     FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc /* " " */);
     lVar3 = FormatText((LONG)LAB_2aece /* "%s%s:%s" */,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
-    FUN_2d546(0x11,0xf,0x26,0xf);
+    ClearTextArea(0x11,0xf,0x26,0xf);
     if (DAT_75b12 == 2) {
       lVar3 = FormatText((LONG)LAB_2aed6 /* "%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");
       PrintAt(0x11,0xf,10,0,lVar3);

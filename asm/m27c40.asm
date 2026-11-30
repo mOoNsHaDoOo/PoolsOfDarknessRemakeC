@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_27c40
+	xdef	_LoadGameMenu
 	xref	_FUN_278cc
 	xref	_FUN_28112
 	xref	_FUN_283de
-	xref	_FUN_28604
+	xref	_AskAreYouSure
 	xref	_FUN_2dbf8
 	xref	_ALV_70054
 	xref	_ALV_700fc
@@ -67,11 +67,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_27c40   [$27c40]
+; _LoadGameMenu   [$27c40]
 ; called from: $701a6, _FUN_273d8, _FUN_2fa9a
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_27c40:
+_LoadGameMenu:
 	link.w	a5,#$fffa
 	movem.l	d2-d5/a2,-(sp)
 	move.b	9(a5),d5
@@ -194,7 +194,7 @@ _LAB_27da8:
 _LAB_27dac:
 	tst.b	_DAT_73289(a4)
 	beq.w	_LAB_27dc4
-	jsr	_ALV_707f8(a4)                     ; far call -> _FUN_4d0de
+	jsr	_ALV_707f8(a4)                     ; far call -> _TrainCharacter
 	clr.b	_DAT_75b42(a4)
 	move.w	#$85,-(sp)
 	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
@@ -213,27 +213,27 @@ _LAB_27dc8:
 	pea	-6(a5)
 	move.w	#8,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_27e0e
 	clr.l	-(sp)
 	move.w	#8,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	lea	10(sp),sp
 _LAB_27e0e:
 	pea	-6(a5)
 	move.w	#$69,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_27e38
 	clr.l	-(sp)
 	move.w	#$69,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	lea	10(sp),sp
 _LAB_27e38:
 	move.b	d4,d0
@@ -303,7 +303,7 @@ _LAB_27eb2:
 	bra.w	_LAB_27ef0
 _LAB_27ee8:
 	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
-	jsr	_FUN_28604
+	jsr	_AskAreYouSure
 _LAB_27ef0:
 	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f06
@@ -326,7 +326,7 @@ _LAB_27f0e:
 	bne.w	_LAB_27f34
 	move.w	#1,-(sp)
 	pea	_LAB_280c1(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_280a2
@@ -421,7 +421,7 @@ _LAB_28014:
 	subq.w	#1,d0
 	beq.w	_LAB_27ffe
 _LAB_28020:
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	movea.l	_DAT_757ac(a4),a0
 	clr.b	48(a0)
 	clr.b	_DAT_75b42(a4)
@@ -433,7 +433,7 @@ _LAB_28036:
 	beq.w	_LAB_28078
 	clr.w	-(sp)
 	move.l	_DAT_73322(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_28078
@@ -443,7 +443,7 @@ _LAB_28036:
 	bne.w	_LAB_28074
 	clr.w	-(sp)
 	move.l	_DAT_73326(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_2806e

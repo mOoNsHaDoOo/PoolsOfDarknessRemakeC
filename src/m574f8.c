@@ -42,7 +42,7 @@ void FUN_57534(WORD p1)
  * FUN_57648   [$57648, original module m574f8]
  * called from: FUN_3faf0
  */
-void FUN_57648(WORD p1,UBYTE *p2)
+void FUN_57648(WORD p1,Player *p2)
 
 {
   BYTE cVar1;
@@ -53,7 +53,7 @@ void FUN_57648(WORD p1,UBYTE *p2)
       if (p1 < 1) {
         return;
       }
-      FUN_57678((Player *)p2);
+      FUN_57678(p2);
       cVar1 = FUN_4e29c();
       p1 = p1 + -1;
     } while (cVar1 == '\0');

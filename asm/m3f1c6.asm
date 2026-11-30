@@ -107,7 +107,7 @@ _LAB_3f266:
 	move.w	d2,-(sp)
 	pea	_LAB_3f39a(pc)
 	pea	-17(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	cmpi.b	#1,58(a2)
 	lea	10(sp),sp
 	bls.w	_LAB_3f28e
@@ -242,7 +242,7 @@ _FUN_3f3a0:
 	cmpi.w	#$78,d0
 	ble.w	_LAB_3f3da
 	pea	_LAB_3f47c(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	movea.l	d3,a0
 	move.b	#1,(a0)
 	addq.w	#4,sp
@@ -256,7 +256,7 @@ _LAB_3f3da:
 	lea	10(sp),sp
 	beq.w	_LAB_3f402
 	pea	_LAB_3f48e(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	movea.l	d3,a0
 	move.b	#1,(a0)
 	addq.w	#4,sp
@@ -268,7 +268,7 @@ _LAB_3f402:
 	movea.l	8(a0),a2
 	move.l	a2,d0
 	bne.w	_LAB_3f434
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
+	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
 	movea.l	d0,a2
 	movea.l	a2,a0
 	movea.l	a3,a1
@@ -287,7 +287,7 @@ _LAB_3f434:
 	movea.l	42(a2),a2
 	bra.w	_LAB_3f434
 _LAB_3f440:
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
+	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
 	move.l	d0,d2
 	movea.l	d2,a0
 	movea.l	a3,a1

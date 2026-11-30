@@ -61,7 +61,7 @@ _FUN_5709c:
 	move.w	#$12,-(sp)
 	move.l	_DAT_7571c(a4),-(sp)
 	pea	_DAT_73e70(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	pea	($10003).l
 	pea	($36).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
@@ -69,7 +69,7 @@ _FUN_5709c:
 	move.w	#$36,-(sp)
 	move.l	_DAT_75718(a4),-(sp)
 	pea	_DAT_73e82(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	52(sp),sp
 	pea	($10003).l
 	pea	($6c).w
@@ -78,7 +78,7 @@ _FUN_5709c:
 	move.w	#$6c,-(sp)
 	move.l	_DAT_75714(a4),-(sp)
 	pea	_DAT_73eb8(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	pea	($10003).l
 	pea	($200).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
@@ -87,7 +87,7 @@ _FUN_5709c:
 	lea	26(sp),sp
 _LAB_5714c:
 	move.w	#$100,-(sp)
-	jsr	_ALV_7087c(a4)                     ; far call -> _FUN_4e442
+	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow
 	movea.l	_DAT_75710(a4),a0
 	move.b	d0,0(a0,d2.w)
 	addq.w	#2,sp

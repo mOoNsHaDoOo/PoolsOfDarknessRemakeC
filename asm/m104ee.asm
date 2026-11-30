@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_104ee
+	xref	_CampCastMenu
 
 	section	text,code
 
-; _FUN_104ee [$104ee-$10594] is implemented in C (src/)
+; _CampCastMenu [$104ee-$10594] is implemented in C (src/)
 _LAB_10594:
 	dc.b	'has no spells memorized',0
 

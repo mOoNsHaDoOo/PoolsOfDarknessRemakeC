@@ -6,9 +6,9 @@
 
 	xdef	_LAB_55b50
 	xdef	_FUN_55bee
-	xdef	_FUN_55c14
+	xdef	_FormatTo
 	xdef	_LAB_55c70
-	xdef	_FUN_560a4
+	xdef	_ReadFile
 	xdef	_FUN_560c8
 	xdef	_FUN_561e2
 	xdef	_FUN_56262
@@ -38,7 +38,7 @@
 	xref	_FUN_55f74
 	xref	_FUN_55fe2
 	xref	_FUN_55ffe
-	xref	_FUN_5601a
+	xref	_Abs
 	xref	_FUN_56034
 	xref	_FUN_56050
 	xref	_FUN_5606c
@@ -87,11 +87,11 @@ _FUN_55bee:
 ; _FUN_55c06 [$55c06-$55c14] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_55c14   [$55c14]
-; called from: $70a46, _FUN_12b80, _FUN_142c4, _FUN_21160, _FUN_2186a, _FUN_2376e, _FUN_26eea, _FUN_27090 ...
+; _FormatTo   [$55c14]
+; called from: $70a46, _AskForDisk, _DamagePlayer, _FUN_12b80, _FUN_142c4, _FUN_21160, _FUN_26eea, _FUN_27090 ...
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) addr
 ;----------------------------------------------------------------------
-_FUN_55c14:
+_FormatTo:
 	move.l	4(sp),_DAT_75706(a4)
 	clr.l	-(sp)
 	pea	_FUN_55c06
@@ -147,7 +147,7 @@ _LAB_55c70:
 
 ; _FUN_55ffe [$55ffe-$5601a] is implemented in C (src/)
 
-; _FUN_5601a [$5601a-$56034] is implemented in C (src/)
+; _Abs [$5601a-$56034] is implemented in C (src/)
 
 ; _FUN_56034 [$56034-$56050] is implemented in C (src/)
 
@@ -156,11 +156,11 @@ _LAB_55c70:
 ; _FUN_5606c [$5606c-$560a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_560a4   [$560a4]
+; _ReadFile   [$560a4]
 ; called from: $70a9a, _FUN_26e6e, _FUN_2d7c8, _FUN_2dd50, _FUN_35270, _FUN_352b6, _FUN_357de, _FUN_35bf0 ...
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
 ;----------------------------------------------------------------------
-_FUN_560a4:
+_ReadFile:
 	movea.w	10(sp),a0
 	move.l	a0,-(sp)
 	move.l	10(sp),-(sp)
@@ -266,7 +266,7 @@ _LAB_56254:
 
 ;----------------------------------------------------------------------
 ; _FUN_56262   [$56262]
-; called from: $70aa6, _FUN_4e562, _FUN_55bee, _FUN_55c14, _FUN_56262, _FormatText
+; called from: $70aa6, _FUN_4e562, _FUN_55bee, _FUN_56262, _FormatText, _FormatTo
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) ptr, 16(sp) long, 20(sp) long
 ;----------------------------------------------------------------------
 _FUN_56262:

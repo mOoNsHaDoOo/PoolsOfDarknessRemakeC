@@ -9,7 +9,7 @@ extern __far BYTE LAB_357da[];
 
 /*
  * FUN_35790   [$35790, original module m35790]
- * called from: FUN_28604
+ * called from: AskAreYouSure
  */
 void FUN_35790(Player *p1)
 

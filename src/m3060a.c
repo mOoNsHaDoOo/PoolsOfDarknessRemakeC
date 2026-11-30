@@ -16,7 +16,7 @@ extern __far BYTE LAB_30912[];
 void FUN_3060a(void)
 
 {
-  FUN_2d546(1,0x11,0x26,0x16);
+  ClearTextArea(1,0x11,0x26,0x16);
   FUN_2199c();
   FUN_2ddd0();
   return;
@@ -66,7 +66,7 @@ void FUN_307ca(void)
 
 /*
  * FUN_307cc   [$307cc, original module m3060a]
- * called from: FUN_308c6, FUN_30918
+ * called from: FUN_308c6, PlayTitleIntro
  */
 BYTE FUN_307cc(WORD p1)
 
@@ -115,7 +115,7 @@ L_30832:
 
 /*
  * FUN_3084e   [$3084e, original module m3060a]
- * called from: FUN_2f7ec, FUN_308c6, FUN_30918
+ * called from: FUN_2f7ec, FUN_308c6, PlayTitleIntro
  */
 void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
 
@@ -142,7 +142,7 @@ void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_308c6   [$308c6, original module m3060a]
- * called from: FUN_30918
+ * called from: PlayTitleIntro
  */
 void FUN_308c6(void)
 

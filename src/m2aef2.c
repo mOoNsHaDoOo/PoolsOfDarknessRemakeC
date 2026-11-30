@@ -20,7 +20,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_2aef2   [$2aef2, original module m2aef2]
- * called from: FUN_13b8e, FUN_16506, FUN_19d44, FUN_32a52
+ * called from: BeginCasting, FUN_13b8e, FUN_16506, FUN_32a52
  */
 void FUN_2aef2(void)
 

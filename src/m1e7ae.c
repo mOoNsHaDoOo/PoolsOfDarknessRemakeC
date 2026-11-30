@@ -30,14 +30,14 @@ void FUN_1ef0e(void)
 {
   WORD iVar1;
   
-  FUN_1e524((UBYTE *)DAT_76e8c);
+  FUN_1e524(DAT_76e8c);
   DAT_76e8c->experience = 0x16e361;
-  DAT_76e8c->unk_089 = 1;
-  FUN_1da82((UBYTE *)DAT_76e8c);
+  DAT_76e8c->highest_level = 1;
+  FUN_1da82(DAT_76e8c);
   if (DAT_76e8c->level[6] != 0) {
     FUN_4c7b6(DAT_76e8c);
   }
-  DAT_76e8c->unk_0b7 = 0;
+  DAT_76e8c->weapon_mask = 0;
   DAT_76e8c->thac0_base = 0;
   iVar1 = 0;
   do {
@@ -47,11 +47,11 @@ void FUN_1ef0e(void)
         DAT_76e8c->thac0_base =
              (&DAT_71de0)[(ULONG)DAT_76e8c->level[iVar1] + (LONG)iVar1 * 0x16];
       }
-      DAT_76e8c->unk_0b7 = (&DAT_71e7a)[iVar1] + DAT_76e8c->unk_0b7;
+      DAT_76e8c->weapon_mask = (&DAT_71e7a)[iVar1] + DAT_76e8c->weapon_mask;
     }
     iVar1++;
   } while (iVar1 < 7);
-  FUN_4c584(DAT_76e8c);
+  ComputeSavingThrows(DAT_76e8c);
   CurrentPlayer = DAT_76e8c;
   return;
 }

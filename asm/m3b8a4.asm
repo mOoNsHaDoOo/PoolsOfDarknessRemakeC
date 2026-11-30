@@ -40,11 +40,11 @@ _FUN_3b94e:
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	-10(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	pea	-16(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d2
 	lea	16(sp),sp
 	bra.w	_LAB_3ba0a

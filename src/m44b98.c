@@ -25,7 +25,7 @@ BYTE FUN_44fde(Player *p1,WORD p2,WORD p3)
     switch((WORD)(BYTE)SpellTable[(UBYTE)p2 & 0x7f].spell_class) {
     case 0:
       if ((p1->ability[AB_WIS].current < 9) ||
-         ((cVar1 = FUN_4d01e(p1,0), cVar1 == '\0' && (bVar3 = FUN_4d01e(p1,3), bVar3 < 9)))) {
+         ((cVar1 = ClassLevel(p1,0), cVar1 == '\0' && (bVar3 = ClassLevel(p1,3), bVar3 < 9)))) {
         cVar1 = '\0';
       }
       else {
@@ -33,7 +33,7 @@ BYTE FUN_44fde(Player *p1,WORD p2,WORD p3)
       }
       break;
     case 1:
-      if ((p1->ability[AB_WIS].current < 9) || (cVar1 = FUN_4d01e(p1,4), cVar1 == '\0')) {
+      if ((p1->ability[AB_WIS].current < 9) || (cVar1 = ClassLevel(p1,4), cVar1 == '\0')) {
         cVar1 = '\0';
       }
       else {
@@ -43,17 +43,17 @@ BYTE FUN_44fde(Player *p1,WORD p2,WORD p3)
     case 2:
       cVar1 = '\0';
       if (8 < p1->ability[AB_INT].current) {
-        cVar2 = FUN_4d01e(p1,5);
+        cVar2 = ClassLevel(p1,5);
         cVar1 = '\0';
         if ((cVar2 != '\0') &&
            (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (DAT_75b12 != 5)))) {
           cVar1 = 1;
         }
-        bVar3 = FUN_4d01e(p1,4);
+        bVar3 = ClassLevel(p1,4);
         if (8 < bVar3) {
           cVar1 = 1;
         }
-        if (((BYTE)p3 != '\0') && (bVar3 = FUN_4d01e(p1,6), 10 < bVar3)) {
+        if (((BYTE)p3 != '\0') && (bVar3 = ClassLevel(p1,6), 10 < bVar3)) {
           cVar1 = 1;
         }
       }

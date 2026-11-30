@@ -81,7 +81,7 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
 
 /*
  * FUN_39b60   [$39b60, original module m38cec_1]
- * called from: FUN_10ef6, FUN_21312, FUN_28112, FUN_283de, FUN_3190a, FUN_3335c, FUN_3362c, FUN_3be9a ...
+ * called from: DropItemToVault, FUN_10ef6, FUN_21312, FUN_28112, FUN_283de, FUN_3335c, FUN_3362c, FUN_3be9a ...
  */
 BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p8,WORD p9,
               UBYTE *p10,UBYTE *p11,UBYTE *p12)
@@ -138,7 +138,7 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p
     FUN_587b0();
     FUN_2c53c(1);
     FUN_2c564(1);
-    FUN_381ee();
+    ClearStatusLine();
     FUN_386a4(p1_00,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,0,1);
     FUN_589be(1);
     FUN_2c564(0);

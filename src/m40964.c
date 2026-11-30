@@ -21,13 +21,13 @@ void FUN_40964(void)
   
   p1 = DAT_757f2;
   if ((DAT_757f2 != (Player *)0x0) && (DAT_76c52 != '\0')) {
-    cVar1 = FUN_22e88(DAT_757f2,4,0);
+    cVar1 = SavingThrow(DAT_757f2,4,0);
     if (cVar1 == '\0') {
-      cVar1 = FUN_2a6c6(p1,0xc,auStack_8);
+      cVar1 = FindEffect(p1,0xc,auStack_8);
       if (cVar1 != '\0') {
-        FUN_21e98(p1,0xc,(UBYTE *)0x0);
+        RemoveEffect(p1,0xc,(Player *)0x0);
         FUN_233ac(p1,0);
-        FUN_29bce(p1,"has been reduced",10,1);
+        PlayerMessage(p1,"has been reduced",10,1);
       }
     }
   }

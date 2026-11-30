@@ -37,7 +37,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_36d62   [$36d62]
-; called from: $7044c, _FUN_27c40, _FUN_301e4
+; called from: $7044c, _FUN_301e4, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_36d62:
@@ -47,14 +47,14 @@ _FUN_36d62:
 	move.w	#$26,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	#2,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_7351a(a4),-(sp)
 	move.l	_DAT_734a2(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
 	moveq	#0,d0
 	move.b	d2,d0
@@ -92,11 +92,11 @@ _LAB_36de0:
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	-51(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	pea	_LAB_37050(pc)
 	pea	_LAB_3704c(pc)
 	pea	-41(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	move.w	#1,-(sp)
 	move.l	a3,-(sp)
 	pea	-41(a5)
@@ -121,7 +121,7 @@ _LAB_36de0:
 	clr.w	-(sp)
 	pea	_LAB_3708a(pc)
 	pea	_LAB_3706b(pc)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	cmpi.b	#1,d0
 	lea	14(sp),sp
 	bne.w	_LAB_36e60
@@ -178,7 +178,7 @@ _LAB_36ee4:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
 	pea	_DAT_757c8(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d4
 	moveq	#0,d3
 	move.b	#$41,_DAT_77ae9(a4)
@@ -210,7 +210,7 @@ _LAB_36f3c:
 	clr.w	-(sp)
 	move.l	_DAT_73532(a4),-(sp)
 	move.l	_DAT_734a6(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
 	tst.b	_DAT_757c6(a4)
 	lea	12(sp),sp
@@ -256,7 +256,7 @@ _LAB_36fd6:
 	jsr	_ALV_70ab6(a4)                     ; far call -> _FUN_56946
 	movea.l	d0,a0
 	move.b	_DAT_77ae9(a4),-1(a0)
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	pea	_LAB_370a2(pc)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -285,7 +285,7 @@ _LAB_3702c:
 	beq.w	_LAB_37020
 _LAB_37034:
 	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	clr.b	_DAT_75b12(a4)
 	bra.w	_LAB_36dba
 _LAB_37044:

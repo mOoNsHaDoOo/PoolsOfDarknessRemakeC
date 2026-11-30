@@ -101,7 +101,7 @@ WORD FUN_207c6(WORD p1)
     else if ((((p1 == 0x53c) || (p1 == 0x53d)) || (p1 == 0x53e)) ||
             (((p1 == 0x53f || (p1 == 0x540)) || ((p1 == 0x541 || ((p1 == 0x542 || (p1 == 0x543))))))
             )) {
-      uVar2 = (UWORD)*(UBYTE *)((LONG)(CurrentPlayer->ability + 0xd) + (ULONG)(p1 - 0x53c) + 1);
+      uVar2 = (UWORD)CurrentPlayer->saving_throw[(ULONG)(p1 - 0x53c) + 8];
     }
     else if ((((p1 == 0x54c) || (p1 == 0x54d)) || (p1 == 0x54e)) ||
             (((p1 == 0x54f || (p1 == 0x550)) || (p1 == 0x551)))) {
@@ -141,7 +141,7 @@ WORD FUN_207c6(WORD p1)
     }
   }
   else {
-    uVar2 = (UWORD)CurrentPlayer->spellbook[p1 - 0x41f];
+    uVar2 = (UWORD)CurrentPlayer->memorized[p1 - 0x41f];
   }
   return uVar2;
 }
@@ -266,7 +266,7 @@ void FUN_20e64(WORD p1,UBYTE *p2)
   UWORD uVar1;
   
   cVar2 = FUN_20748(p1);
-  uVar1 = FUN_3d10a((LONG)p2);
+  uVar1 = StrLength((LONG)p2);
   if (cVar2 == '\0') {
     FUN_3d4ca((Player *)p2,(Player *)(DAT_757ac + (ULONG)(UWORD)p1),uVar1 & 0xff);
     *(UBYTE *)(DAT_757ac + (ULONG)(p1 + (uVar1 & 0xff))) = 0;

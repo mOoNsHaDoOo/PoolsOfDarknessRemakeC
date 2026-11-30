@@ -17,9 +17,9 @@ WORD FUN_51ad4(Player *p1)
     LONG frame_[9];   /* original stack frame: local_14=-$14, local_c=-$c */
 
   
-  FUN_553a0(p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
+  MoveMem((UBYTE *)p1,(UBYTE *)((LONG *)((UBYTE *)frame_ + 0)),0x10);
   if (((LONG *)((UBYTE *)frame_ + 0))[0] != 0x474c4942) {
-    FUN_4e5b8((LONG)LAB_51b0c /* "LBCount: Invalid Library File" */);
+    ShowError((LONG)LAB_51b0c /* "LBCount: Invalid Library File" */);
     (*(WORD *)((UBYTE *)frame_ + 8)) = 0;
   }
   return (*(WORD *)((UBYTE *)frame_ + 8));

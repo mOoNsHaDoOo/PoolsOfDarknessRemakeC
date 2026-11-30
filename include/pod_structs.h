@@ -46,23 +46,33 @@ struct Item {
     char name[42];                    /* +$00: name of the item (up to 41 characters + NUL) */
     Item * next;                      /* +$2A: next item of the same owner */
     UBYTE type;                       /* +$2E: item type; $27/$28 scrolls, 'I' container of spell items */
-    UBYTE unk_02f, unk_030, unk_031, unk_032, unk_033, unk_034, unk_035, unk_036; /* +$2F..+$36: not known yet */
-    UBYTE unk_037;                      /* +$37..+$37: not known yet */
-    UWORD w_038;                      /* +$38: word (3 uses) */
-    UBYTE unk_03a, unk_03b;              /* +$3A..+$3B: not known yet */
-    UWORD w_03c;                      /* +$3C: word (3 uses) */
-    UBYTE spell_slot[4];              /* +$3E: [1..3]: spell id | $80 = to be scribed */
+    UBYTE unk_02f;                      /* +$2F..+$2F: not known yet */
+    UBYTE name_word[3];               /* +$30: words of the name (indexes into the item name words), as in DKK */
+    BYTE bonus;                       /* +$33: magic bonus (+n) of the item */
+    BYTE save_bonus;                  /* +$34: saving throw bonus, added to Player.save_bonus when readied */
+    UBYTE readied;                    /* +$35: non zero: item readied (passive effects active) */
+    UBYTE ident_flags;                /* +$36: bits 0..2: unidentified name words */
+    UBYTE cursed;                     /* +$37: cursed item */
+    UWORD weight;                     /* +$38: unit weight (1 for a gem) */
+    UBYTE quantity;                   /* +$3A: identical pieces grouped */
+    UBYTE unk_03b;                      /* +$3B..+$3B: not known yet */
+    UWORD value;                      /* +$3C: value (a gem kept as an item: twice its value in gold) */
+    UBYTE spell_slot[4];              /* +$3E: [1..3]: spells of a scroll (spell id | $80 = to be scribed); on a magic item [1] charges, [2] spell, [3] effect type (bit 7 passive) */
     Item * contents;                  /* +$42: next item inside a container */
 };
 
 /* Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30); same role as the DKK CombatTurn. ($1A bytes) */
 struct CombatTurn {
-    UBYTE unk_000, unk_001, unk_002, unk_003; /* +$00..+$03: not known yet */
+    UBYTE spell;                      /* +$00: spell being prepared (set by BeginCasting) */
+    UBYTE unk_001, unk_002, unk_003;      /* +$01..+$03: not known yet */
     WORD initiative;                  /* +$04: initiative of the round; <= 0: turn over */
-    UBYTE unk_006, unk_007, unk_008, unk_009, unk_00a, unk_00b; /* +$06..+$0B: not known yet */
+    UBYTE unk_006, unk_007, unk_008, unk_009, unk_00a; /* +$06..+$0A: not known yet */
+    UBYTE facing;                     /* +$0B: facing of the combatant (direction 0..7) */
     Player * target;                  /* +$0C: target of the turn */
-    UBYTE unk_010, unk_011, unk_012, unk_013, unk_014, unk_015, unk_016, unk_017; /* +$10..+$17: not known yet */
-    UBYTE unk_018, unk_019;              /* +$18..+$19: not known yet */
+    UBYTE rounds_below_zero;          /* +$10: rounds spent dying (reset by BandageDying) */
+    UBYTE unk_011, unk_012, unk_013, unk_014; /* +$11..+$14: not known yet */
+    UBYTE not_party;                  /* +$15: non zero: combatant beyond the party members (DKK) */
+    UBYTE unk_016, unk_017, unk_018, unk_019; /* +$16..+$19: not known yet */
 };
 
 /* Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100 longs + 1 word). The party is a list from PartyList; CurrentPlayer is the selected member. Name at $60 and abilities at $70 as in the .PC save files (HOPE.pc). ($194 bytes) */
@@ -95,32 +105,48 @@ struct Player {
     UBYTE thac0_base;                 /* +$7F: encoded base THAC0 (60 - THAC0), copied into thac0 */
     UBYTE unk_080;                      /* +$80..+$80: not known yet */
     UBYTE hp_max;                     /* +$81: maximum hit points (healing stops here) */
-    UBYTE unk_082, unk_083, unk_084, unk_085, unk_086, unk_087; /* +$82..+$87: not known yet */
+    UBYTE combat_size;                /* +$82: shape/size on the combat map (bits 0-2, > 1 large) */
+    UBYTE saving_throw[5];            /* +$83: saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88) */
     UBYTE movement_base;              /* +$88: base movement, copied into movement */
-    UBYTE unk_089, unk_08a, unk_08b, unk_08c, unk_08d, unk_08e, unk_08f, unk_090; /* +$89..+$90: not known yet */
-    UBYTE unk_091, unk_092;              /* +$91..+$92: not known yet */
+    UBYTE highest_level;              /* +$89: highest level (hit dice) */
+    UBYTE dual_class_level;           /* +$8A: level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) */
+    UBYTE unk_08b, unk_08c, unk_08d, unk_08e, unk_08f, unk_090, unk_091, unk_092; /* +$8B..+$92: not known yet */
     UBYTE control;                    /* +$93: control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK */
-    UBYTE unk_094, unk_095, unk_096, unk_097, unk_098, unk_099, unk_09a, unk_09b; /* +$94..+$9B: not known yet */
-    UBYTE unk_09c;                      /* +$9C..+$9C: not known yet */
+    UBYTE unk_094, unk_095;              /* +$94..+$95: not known yet */
+    UBYTE level_max[7];               /* +$96: highest level reached per class (before a level drain; raised with level) */
     UBYTE level[7];                   /* +$9D: level per class (CL_*); sheet: Level */
     UBYTE level_former[7];            /* +$A4: levels of the former class of a dual-class human */
-    UBYTE unk_0ab, unk_0ac;              /* +$AB..+$AC: not known yet */
+    UBYTE attacks_base[2];            /* +$AB: base attacks per 2 rounds, attacks 1 and 2 (copied into attacks) */
     UBYTE damage_dice_base[2];        /* +$AD: base number of damage dice, attacks 1 and 2 */
     UBYTE damage_sides_base[2];       /* +$AF: base sides of the damage die, attacks 1 and 2 */
     BYTE damage_bonus_base[2];        /* +$B1: base damage bonus, attacks 1 and 2 */
     UBYTE armor_class_base;           /* +$B3: encoded base armour class, copied into armor_class */
-    UBYTE unk_0b4, unk_0b5, unk_0b6, unk_0b7, unk_0b8, unk_0b9, unk_0ba, unk_0bb; /* +$B4..+$BB: not known yet */
-    UBYTE unk_0bc, unk_0bd, unk_0be, unk_0bf, unk_0c0, unk_0c1, unk_0c2, unk_0c3; /* +$BC..+$C3: not known yet */
-    UBYTE unk_0c4, unk_0c5, unk_0c6, unk_0c7, unk_0c8, unk_0c9, unk_0ca, unk_0cb; /* +$C4..+$CB: not known yet */
-    UBYTE spellbook[141];             /* +$CC: spell id | $80 = selected to memorize */
-    UBYTE unk_159, unk_15a, unk_15b, unk_15c, unk_15d, unk_15e, unk_15f, unk_160; /* +$159..+$160: not known yet */
-    UBYTE unk_161, unk_162, unk_163, unk_164, unk_165, unk_166, unk_167, unk_168; /* +$161..+$168: not known yet */
+    UBYTE unk_0b4;                      /* +$B4..+$B4: not known yet */
+    UBYTE id;                         /* +$B5: identifier (set when the record is created), as CoK +$11C */
+    UBYTE hp_max_prev;                /* +$B6: maximum hit points before a level drain */
+    UBYTE weapon_mask;                /* +$B7: usable weapons: sum of the class masks (DATA $71E7A) */
+    UBYTE hp_base;                    /* +$B8: maximum hit points without the constitution bonus */
+    UBYTE unk_0b9, unk_0ba;              /* +$B9..+$BA: not known yet */
+    UBYTE icon_head;                  /* +$BB: icon head part (0..$0D) */
+    UBYTE icon_body;                  /* +$BC: icon body figure (> 31: special icons) */
+    UBYTE icon_slot;                  /* +$BD: slot of the combat icons (0..7) */
+    UBYTE icon_size;                  /* +$BE: icon size (1 small, 2 large) */
+    UBYTE icon_colour[6];             /* +$BF: icon colours */
+    UBYTE creature_flags;             /* +$C5: creature type flags (bits used by effects and spells) */
+    UBYTE creature_flags2;            /* +$C6: more creature flags (bit 3, bit 1) */
+    UBYTE item_count;                 /* +$C7: number of items owned (max 16) */
+    UBYTE hands_used;                 /* +$C8: hands used by the readied items (item type table +1) */
+    BYTE save_bonus;                  /* +$C9: saving throw bonus: sum of Item.save_bonus of the readied items */
+    UBYTE unk_0ca, unk_0cb;              /* +$CA..+$CB: not known yet */
+    UBYTE memorized[141];             /* +$CC: memorized spells: spell id | $80 = selected, still to be memorized */
+    UBYTE known_spells[16];           /* +$159: spells known: bit (n-1) % 8 of byte (n-1) / 8 for spell n (DATA $721A8 bit table) */
     UBYTE spells_per_level[27];       /* +$169: spells that can be memorized: [class * 9 + level - 1] */
     UBYTE active;                     /* +$184: non zero: active/standing (rests, memorizes spells); as CoK +$198 */
     UBYTE auto_control;               /* +$185: automatic control in combat (1 = AI); as CoK +$19A */
     UBYTE thac0;                      /* +$186: encoded current THAC0 (60 - THAC0; sheet: THAC0) */
     UBYTE armor_class;                /* +$187: encoded current armour class (sheet: Armor Class) */
-    UBYTE unk_188, unk_189, unk_18a;      /* +$188..+$18A: not known yet */
+    UBYTE unk_188;                      /* +$188..+$188: not known yet */
+    UBYTE attacks[2];                 /* +$189: attacks per 2 rounds this round, attacks 1 and 2 */
     UBYTE damage_dice[2];             /* +$18B: number of damage dice, attacks 1 and 2 (sheet: Damage %dd%s) */
     UBYTE damage_sides[2];            /* +$18D: sides of the damage die, attacks 1 and 2 */
     BYTE damage_bonus[2];             /* +$18F: damage bonus (signed), attacks 1 and 2 */

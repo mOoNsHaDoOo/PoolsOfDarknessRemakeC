@@ -24,14 +24,14 @@ void FUN_4a61c(void)
   
   bVar1 = false;
   for (pIVar3 = CurrentPlayer->items; pIVar3 != (Item *)0x0 && !bVar1; pIVar3 = pIVar3->next) {
-    if (pIVar3->unk_037 != 0) {
+    if (pIVar3->cursed != 0) {
       bVar1 = true;
     }
   }
-  if (((!bVar1) && (cVar2 = FUN_2a6c6(CurrentPlayer,0x24,auStack_8), cVar2 == '\0')) &&
+  if (((!bVar1) && (cVar2 = FindEffect(CurrentPlayer,0x24,auStack_8), cVar2 == '\0')) &&
      (cVar2 = FUN_4a206((LONG)DAT_7346a), cVar2 == 1)) {
     DAT_757f2 = CurrentPlayer;
-    FUN_41876();
+    RemoveCurse();
   }
   return;
 }

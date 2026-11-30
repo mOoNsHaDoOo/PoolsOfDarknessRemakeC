@@ -47,7 +47,7 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
   if (sVar1 == 0) {
     FUN_37f0a((*(UBYTE *)((UBYTE *)frame_ + 2)) - 1);
     do {
-      bVar2 = FUN_39a7a((LONG)p1,p2,1,(WORD)(BYTE)p4);
+      bVar2 = ChooseMenu((LONG)p1,p2,1,(WORD)(BYTE)p4);
       if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
         if ((DAT_75b12 != 3) && (*(BYTE *)(DAT_757ac + 0x22) == 1)) {
           FUN_28cbc(CurrentPlayer,0);
@@ -99,7 +99,7 @@ void FUN_21386(UBYTE *p1,UBYTE *p2)
   WORD sVar1;
   BYTE cVar2;
   
-  FUN_553be(&DAT_772c0,6,0);
+  SetMem(&DAT_772c0,6,0);
   sVar1 = FUN_5606c(p1,p2);
   if (sVar1 == 0) {
     DAT_772c0 = 1;
@@ -134,7 +134,7 @@ void FUN_21386(UBYTE *p1,UBYTE *p2)
 void FUN_21420(WORD p1,WORD p2)
 
 {
-  FUN_553be(&DAT_772c0,6,0);
+  SetMem(&DAT_772c0,6,0);
   if (p1 == p2) {
     DAT_772c0 = 1;
   }
@@ -231,10 +231,10 @@ void FUN_2181e(UBYTE *p1,LONG p2)
 }
 
 /*
- * FUN_2186a   [$2186a, original module m2121e]
+ * ShowDamage   [$2186a, original module m2121e]
  * called from: FUN_2f1d0
  */
-void FUN_2186a(WORD p1,Player *p2)
+void ShowDamage(WORD p1,Player *p2)
 
 {
     LONG frame_[27];   /* original stack frame: auStack_59=-$59, auStack_55=-$55 */
@@ -245,7 +245,7 @@ void FUN_2186a(WORD p1,Player *p2)
   if (p2->active != 0) {
     IntToText(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)));
     if (p2->hp + 10 < (UWORD)p1) {
-      FUN_55c14((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),(LONG)LAB_21962 /* "  %s%s" */,(LONG)p2->name," dies. ");
+      FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),(LONG)LAB_21962 /* "  %s%s" */,(LONG)p2->name," dies. ");
     }
     else {
       p2_00 = FormatText((LONG)LAB_21971 /* "  %s%s%s%s" */,p2->name,2,0x197c,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)),
@@ -258,9 +258,9 @@ void FUN_2186a(WORD p1,Player *p2)
       FUN_2d49e(0xf,0,DAT_731ba);
     }
     DAT_7759f = 0x26;
-    FUN_2cde2(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
+    PrintTextBox(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
     FUN_2a704(p2,p1);
-    FUN_2d546(0x11,1,0x26,0xf);
+    ClearTextArea(0x11,1,0x26,0xf);
     FUN_28e32(CurrentPlayer);
   }
   return;

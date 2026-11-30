@@ -25,7 +25,7 @@ void FUN_2d636(WORD p1,UBYTE *p2)
   UBYTE *puVar1;
   UWORD uVar3;
   
-  sVar2 = FUN_3d10a((LONG)p2);
+  sVar2 = StrLength((LONG)p2);
   if ((WORD)(((UWORD)DAT_77ace - (UWORD)DAT_77ad0) + 1) < sVar2) {
     uVar3 = (UWORD)DAT_77ace;
     do {
@@ -36,7 +36,7 @@ void FUN_2d636(WORD p1,UBYTE *p2)
     }
     puVar1 = (UBYTE *)FUN_3d0d0((LONG)p2,0,uVar3 - 1);
     FUN_2d636(p1 & 0xff,puVar1);
-    sVar2 = FUN_3d10a((LONG)p2);
+    sVar2 = StrLength((LONG)p2);
     puVar1 = (UBYTE *)FUN_3d0d0((LONG)p2,uVar3 + 1,sVar2 - uVar3);
     FUN_2d636(p1 & 0xff,puVar1);
   }

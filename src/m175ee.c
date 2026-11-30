@@ -64,7 +64,7 @@ BYTE FUN_175ee(Player *p1,Player *p2)
     bVar4 += 3;
   }
   uVar5 = (UWORD)bVar4;
-  if (2 < (UWORD)p1->unk_0c8 + (UWORD)local_13) {
+  if (2 < (UWORD)p1->hands_used + (UWORD)local_13) {
     uVar5 = 0;
   }
   if (*(BYTE *)((LONG)p2->readied + 0x2b) != '\0') {
@@ -106,7 +106,7 @@ void FUN_17c04(UBYTE *p1,Player *p2)
     if (0x8c < (UBYTE)uVar6) {
       return;
     }
-    bVar4 = p2->spellbook[(WORD)uVar6];
+    bVar4 = p2->memorized[(WORD)uVar6];
     if (((bVar4 != 0) && (bVar4 < 0x80)) && (SpellTable[bVar4].unk_00b != 0)) {
       bVar2 = false;
       uVar3 = 0;
@@ -148,7 +148,7 @@ BYTE FUN_17cc8(Player *p1)
   UBYTE bVar1;
   BYTE cVar2;
   
-  FUN_4891c((Player *)&DAT_769b2,0x11a);
+  ClearMem((LONG)&DAT_769b2,0x11a);
   FUN_17c04(&DAT_769b2,p1);
   bVar1 = false;
   DAT_76acc = 0;
@@ -187,11 +187,11 @@ void FUN_17d36(Player *p1)
   WORD *psVar5;
 
   
-  p1->turn->unk_000 = 0;
+  p1->turn->spell = 0;
   FUN_4964e(p1,8,&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
   p1->turn->unk_001 = 0;
   for (uVar4 = 0; (UBYTE)uVar4 < 0x8d; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-    if ((p1->spellbook[(WORD)uVar4] != 0) && (p1->spellbook[(WORD)uVar4] < 0x80)) {
+    if ((p1->memorized[(WORD)uVar4] != 0) && (p1->memorized[(WORD)uVar4] < 0x80)) {
       p1->turn->unk_001 = 1;
     }
   }
@@ -206,16 +206,16 @@ void FUN_17d36(Player *p1)
   p1->turn->unk_00a = 0;
   p1->turn->unk_006 = 2;
   FUN_18a0c(p1);
-  DAT_76acd = p1->unk_0ac;
+  DAT_76acd = p1->attacks_base[1];
   DAT_76ace = 0;
   FUN_22176(0x12,(UBYTE *)&p1);
   bVar2 = FUN_18afe((UWORD)DAT_76acd);
-  p1->unk_18a = bVar2;
+  p1->attacks[1] = bVar2;
   if (p1->active == 0) {
     p1->turn->initiative = 0;
   }
   else {
-    sVar1 = FUN_22f4e(1,6);
+    sVar1 = RollDice(1,6);
     cVar3 = FUN_297a2(p1);
     p1->turn->initiative = cVar3 + sVar1;
     if (p1->turn->initiative < 1) {
@@ -247,7 +247,7 @@ void FUN_17f1c(Player *p1,Player *p2,WORD p3)
   UBYTE bVar4;
   
   sVar1 = p3;
-  sVar2 = FUN_22f82((UWORD)p1->damage_dice[(LONG)(WORD)(p3 & 0xff) + -1],
+  sVar2 = FUN_22f82((UWORD)p1->attacks[(LONG)(WORD)(p3 & 0xff) + 1],
                     (UWORD)p1->damage_dice[(LONG)(WORD)(p3 & 0xff) + 1]);
   DAT_76ad0 = (BYTE)p1->damage_sides[(LONG)(WORD)(sVar1 & 0xff) + 1] + sVar2;
   if (DAT_76ad0 < 0) {
@@ -257,7 +257,7 @@ void FUN_17f1c(Player *p1,Player *p2,WORD p3)
   FUN_22176(5,(UBYTE *)&p2);
   cVar3 = FUN_19f24(p1,p2);
   if (cVar3 != '\0') {
-    bVar4 = FUN_4d01e(p1,6);
+    bVar4 = ClassLevel(p1,6);
     bVar4 = (BYTE)((LONG)(WORD)(bVar4 - 1) / 4) + 2;
     if (5 < bVar4) {
       bVar4 = 5;

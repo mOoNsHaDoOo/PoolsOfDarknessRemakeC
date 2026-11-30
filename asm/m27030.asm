@@ -47,7 +47,7 @@ _FUN_27090:
 	link.w	a5,#$ffd8
 	movem.l	d2,-(sp)
 	move.b	11(a5),d2
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	tst.b	9(a5)
 	beq.w	_LAB_270ee
 	cmpi.b	#$41,d2
@@ -69,7 +69,7 @@ _LAB_270c2:
 	move.w	d0,-(sp)
 	move.l	12(a5),-(sp)
 	pea	-39(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	pea	-39(a5)
 	move.w	#6,-(sp)
 	move.w	#$a,-(sp)

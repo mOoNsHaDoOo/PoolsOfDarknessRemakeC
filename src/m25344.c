@@ -32,7 +32,7 @@ void FUN_2535a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   
   if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) {
     DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
-    cVar1 = FUN_22e88(DAT_77918,1,0);
+    cVar1 = SavingThrow(DAT_77918,1,0);
     if (cVar1 == '\0') {
       FUN_21e06(DAT_77918,7,(LONG)LAB_253aa /* "is turned to stone" */);
     }

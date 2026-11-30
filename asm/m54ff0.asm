@@ -8,7 +8,7 @@
 	xdef	_FUN_55226
 	xdef	_FUN_552e2
 	xdef	_FUN_5535e
-	xdef	_FUN_553be
+	xdef	_SetMem
 	xdef	_FUN_55402
 	xdef	_FUN_55406
 	xdef	_FUN_554a8
@@ -32,7 +32,7 @@
 	xref	_FUN_551cc
 	xref	_FUN_551e6
 	xref	_FUN_55200
-	xref	_FUN_553a0
+	xref	_MoveMem
 	xref	_FUN_5563a
 	xref	_FUN_55642
 	xref	_FUN_5564e
@@ -58,7 +58,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_5507a   [$5507a]
-; called from: $70a10, _FUN_381ee, _FUN_38244, _FUN_49d22, _FUN_4b374, _FUN_58ef2
+; called from: $70a10, _ClearStatusLine, _FUN_38244, _FUN_49d22, _FUN_4b374, _FUN_58ef2
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _FUN_5507a:
@@ -309,14 +309,14 @@ _LAB_55390:
 	unlk	a6
 	rts
 
-; _FUN_553a0 [$553a0-$553be] is implemented in C (src/)
+; _MoveMem [$553a0-$553be] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_553be   [$553be]
-; called from: $70a28, _ComputeRestTime, _FUN_1120c, _FUN_113f4, _FUN_115b0, _FUN_12566, _FUN_127fa, _FUN_132b2 ...
+; _SetMem   [$553be]
+; called from: $70a28, _AskStopResting, _ClearMem, _ComputeRestTime, _DropItemToVault, _FUN_1120c, _FUN_113f4, _FUN_115b0 ...
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
-_FUN_553be:
+_SetMem:
 	movea.l	4(sp),a0
 	moveq	#0,d0
 	move.w	8(sp),d0
@@ -709,7 +709,7 @@ _LAB_557a2:
 
 ;----------------------------------------------------------------------
 ; _FUN_557aa   [$557aa]
-; called from: _FUN_516d2, _FUN_553a0
+; called from: _FUN_516d2, _MoveMem
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _FUN_557aa:

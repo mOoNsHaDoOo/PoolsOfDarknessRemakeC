@@ -21,10 +21,10 @@ void FUN_41ff4(void)
   
   if (DAT_76c52 != '\0') {
     p3 = 0;
-    sVar1 = FUN_22f4e(2,8);
+    sVar1 = RollDice(2,8);
     cVar2 = FUN_23b9e(DAT_757f2,sVar1 + 1,p3);
     if (cVar2 != '\0') {
-      FUN_2a7be((UBYTE *)DAT_757f2);
+      FUN_2a7be(DAT_757f2);
     }
   }
   return;
@@ -45,11 +45,11 @@ void FUN_4202a(void)
   
   cVar2 = FUN_23226(DAT_757f2,0x15,0,&local_5);
   if (cVar2 != '\0') {
-    FUN_29bce(DAT_757f2,"is stronger",10,1);
+    PlayerMessage(DAT_757f2,"is stronger",10,1);
   }
   p4 = (UWORD)local_5;
   p5 = 1;
-  sVar1 = FUN_22f4e(1,4);
+  sVar1 = RollDice(1,4);
   AddEffect(DAT_757f2,0x71,sVar1 * 10 + 0x28,p4,p5);
   FUN_233ac(DAT_757f2,0);
   return;

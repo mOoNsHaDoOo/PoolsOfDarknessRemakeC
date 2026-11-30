@@ -25,10 +25,10 @@
 	xref	_FUN_3819a
 	xref	_FUN_381a2
 	xref	_FUN_381d0
-	xref	_FUN_381ee
+	xref	_ClearStatusLine
 	xref	_FUN_38244
 	xref	_FUN_38276
-	xref	_FUN_38292
+	xref	_AskYesNo
 	xref	_FUN_38300
 	xref	_ALV_706fc
 	xref	_ALV_70888
@@ -173,7 +173,7 @@ _LAB_37600:
 
 ;----------------------------------------------------------------------
 ; _FUN_378f4   [$378f4]
-; called from: $70488, _FUN_185cc, _FUN_37bd4, _FUN_43dc4, _FUN_46142
+; called from: $70488, _CastSpell, _FUN_185cc, _FUN_37bd4, _FUN_43dc4
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_378f4:
@@ -1090,13 +1090,13 @@ _FUN_3815c:
 
 ; _FUN_381d0 [$381d0-$381ee] is implemented in C (src/)
 
-; _FUN_381ee [$381ee-$38244] is implemented in C (src/)
+; _ClearStatusLine [$381ee-$38244] is implemented in C (src/)
 
 ; _FUN_38244 [$38244-$38276] is implemented in C (src/)
 
 ; _FUN_38276 [$38276-$38292] is implemented in C (src/)
 
-; _FUN_38292 [$38292-$38300] is implemented in C (src/)
+; _AskYesNo [$38292-$38300] is implemented in C (src/)
 
 ; _FUN_38300 [$38300-$38374] is implemented in C (src/)
 

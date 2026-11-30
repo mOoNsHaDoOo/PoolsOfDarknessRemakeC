@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_4f3b6
-	xdef	_FUN_4f5ee
+	xdef	_AskForDisk
 	xref	_FUN_4f008
 	xref	_FUN_4f0a6
 	xref	_FUN_4f278
@@ -253,11 +253,11 @@ _LAB_4f5e6:
 	bra.w	_LAB_4f3c8
 
 ;----------------------------------------------------------------------
-; _FUN_4f5ee   [$4f5ee]
+; _AskForDisk   [$4f5ee]
 ; called from: _FUN_4f84c, _FUN_4fa6e
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_4f5ee:
+_AskForDisk:
 	link.w	a5,#$ff9c
 	movem.l	d2-d3,-(sp)
 	move.b	9(a5),d3
@@ -317,14 +317,14 @@ _LAB_4f676:
 	move.l	d0,-(sp)
 	pea	_LAB_4f726(pc)
 	pea	-99(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	lea	12(sp),sp
 	bra.w	_LAB_4f69e
 _LAB_4f68a:
 	move.l	12(a5),-(sp)
 	pea	_LAB_4f75b(pc)
 	pea	-99(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	lea	12(sp),sp
 _LAB_4f69e:
 	bra.w	_LAB_4f6d6
@@ -341,7 +341,7 @@ _LAB_4f6b2:
 	move.l	d0,-(sp)
 	pea	_LAB_4f76a(pc)
 	pea	-99(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FUN_55c14
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	lea	12(sp),sp
 	bra.w	_LAB_4f6d6
 _LAB_4f6c6:

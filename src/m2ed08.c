@@ -128,7 +128,7 @@ void FUN_2edae(void)
     DAT_75b12 = 4;
   }
   *(UBYTE *)(DAT_757ac + 0x19) = *(UBYTE *)(DAT_757ac + 0x19) & 1;
-  FUN_553be(&DAT_772b8,2,0);
+  SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
   if ((((bVar3) && (FUN_2ac02(), *(BYTE *)(DAT_757ac + 0x22) == '\0')) && (DAT_75b43 == '\0'))
      && (*(BYTE *)(DAT_757ac + 0x24) == 1)) {
@@ -219,7 +219,7 @@ void FUN_2f156(void)
   FUN_20208(1);
   bVar1 = false;
   bVar2 = FUN_20324(1);
-  FUN_553be(&DAT_772c0,6,0);
+  SetMem(&DAT_772c0,6,0);
   DAT_772c1 = 1;
   pPVar4 = PartyList;
   while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
@@ -279,25 +279,25 @@ void FUN_2f1d0(void)
   bVar5 = FUN_20324(3);
   bVar6 = FUN_20324(4);
   bVar7 = FUN_20324(5);
-  sVar2 = FUN_22f4e((UWORD)bVar4,(UWORD)bVar5);
+  sVar2 = RollDice((UWORD)bVar4,(UWORD)bVar5);
   p1 = (UWORD)bVar6 + sVar2;
   bVar10 = bVar3 & 0x10;
   bVar12 = (bVar3 & 0x40) == 0;
   if (bVar12) {
-    sVar2 = FUN_22f4e(1,(UWORD)*(UBYTE *)(DAT_757ac + 0x20));
+    sVar2 = RollDice(1,(UWORD)*(UBYTE *)(DAT_757ac + 0x20));
     local_9 = (UBYTE)sVar2;
   }
   if ((bVar3 & 0x80) == 0) {
     for (bVar10 = 1; pPVar11 = PartyList, bVar10 <= bVar3; bVar10++) {
-      sVar2 = FUN_22f4e(1,(UWORD)*(UBYTE *)(DAT_757ac + 0x20));
+      sVar2 = RollDice(1,(UWORD)*(UBYTE *)(DAT_757ac + 0x20));
       for (bVar9 = 1; bVar9 < (UBYTE)sVar2; bVar9++) {
         pPVar11 = pPVar11->next;
       }
       cVar8 = FUN_22cee(pPVar11,(UWORD)bVar7);
       if (cVar8 != '\0') {
-        FUN_2186a(p1,pPVar11);
+        ShowDamage(p1,pPVar11);
       }
-      sVar2 = FUN_22f4e((UWORD)bVar4,(UWORD)bVar5);
+      sVar2 = RollDice((UWORD)bVar4,(UWORD)bVar5);
       p1 = (UWORD)bVar6 + sVar2;
     }
   }
@@ -309,36 +309,36 @@ void FUN_2f1d0(void)
         for (bVar3 = 2; bVar3 <= local_9; bVar3++) {
           pPVar11 = pPVar11->next;
         }
-        cVar8 = FUN_22e88(pPVar11,(WORD)(BYTE)bVar5,(UWORD)bVar4);
+        cVar8 = SavingThrow(pPVar11,(WORD)(BYTE)bVar5,(UWORD)bVar4);
         if (cVar8 == '\0') {
-          FUN_2186a(p1 >> 1,pPVar11);
+          ShowDamage(p1 >> 1,pPVar11);
         }
         else if (bVar10 != 0) {
-          FUN_2186a(p1,pPVar11);
+          ShowDamage(p1,pPVar11);
         }
       }
       else if ((bVar5 == 0) ||
-              (cVar8 = FUN_22e88(CurrentPlayer,(WORD)(BYTE)(bVar5 - 1),(UWORD)bVar4), cVar8 == '\0'))
-      {
-        FUN_2186a(p1,CurrentPlayer);
+              (cVar8 = SavingThrow(CurrentPlayer,(WORD)(BYTE)(bVar5 - 1),(UWORD)bVar4), cVar8 == '\0')
+              ) {
+        ShowDamage(p1,CurrentPlayer);
       }
       else if (bVar10 != 0) {
-        FUN_2186a(p1 >> 1,CurrentPlayer);
+        ShowDamage(p1 >> 1,CurrentPlayer);
       }
     }
     else {
       for (; pPVar11 != (Player *)0x0; pPVar11 = pPVar11->next) {
         if ((bVar3 & 0x20) == 0) {
-          cVar8 = FUN_22e88(pPVar11,(WORD)(BYTE)bVar5,(UWORD)bVar4);
+          cVar8 = SavingThrow(pPVar11,(WORD)(BYTE)bVar5,(UWORD)bVar4);
           if (cVar8 == '\0') {
-            FUN_2186a(p1 >> 1,pPVar11);
+            ShowDamage(p1 >> 1,pPVar11);
           }
           else if (bVar10 != 0) {
-            FUN_2186a(p1,pPVar11);
+            ShowDamage(p1,pPVar11);
           }
         }
         else {
-          FUN_2186a(p1,pPVar11);
+          ShowDamage(p1,pPVar11);
         }
       }
     }
@@ -353,7 +353,7 @@ void FUN_2f1d0(void)
     FUN_4df80();
     DAT_7759f = 2;
     DAT_76ad4 = 2;
-    FUN_2cde2(1,1,0x26,0x16,10,0,1,"The entire party is killed!");
+    PrintTextBox(1,1,0x26,0x16,10,0,1,"The entire party is killed!");
     FUN_3d7d0(3000);
   }
   CurrentPlayer = pPVar1;

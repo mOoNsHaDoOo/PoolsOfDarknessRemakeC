@@ -56,7 +56,7 @@ _FUN_11ae4:
 _LAB_11aee:
 	move.w	#8,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	add.w	d0,d3
 	addq.w	#4,sp
 	addq.b	#1,d2
@@ -71,7 +71,7 @@ _LAB_11b00:
 _LAB_11b10:
 	move.w	#8,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	add.w	d3,d0
 	move.w	d0,d3
 	addq.w	#1,d3
@@ -88,7 +88,7 @@ _LAB_11b26:
 _LAB_11b36:
 	move.w	#8,-(sp)
 	move.w	#3,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	add.w	d3,d0
 	move.w	d0,d3
 	addq.w	#3,d3
@@ -105,7 +105,7 @@ _LAB_11b4c:
 _LAB_11b5c:
 	move.w	#8,-(sp)
 	move.w	#4,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	add.w	d3,d0
 	move.w	d0,d3
 	addq.w	#3,d3
@@ -191,25 +191,25 @@ _LAB_11f74:
 	pea	-4(a5)
 	move.w	#$44,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_11ff8
 	clr.l	-(sp)
 	move.w	#$44,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	pea	-4(a5)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	20(sp),sp
 	beq.w	_LAB_11fc4
 	clr.l	-(sp)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	lea	10(sp),sp
 _LAB_11fc4:
 	moveq	#1,d6
@@ -217,7 +217,7 @@ _LAB_11fc4:
 	move.w	#$a,-(sp)
 	pea	_LAB_122e8(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	28(a5),a0
 	addi.w	#$ffff,(a0)
 	move.w	#1,-(sp)
@@ -240,7 +240,7 @@ _LAB_11ff8:
 	move.w	#$a,-(sp)
 	pea	_LAB_122f2(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	24(a5),a0
 	addi.w	#$ffff,(a0)
 	lea	12(sp),sp
@@ -251,7 +251,7 @@ _LAB_12036:
 	pea	-4(a5)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_120b6
@@ -263,15 +263,15 @@ _LAB_12060:
 	clr.l	-(sp)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	clr.l	-(sp)
 	move.w	#$16,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	clr.l	-(sp)
 	move.w	#$f,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	clr.b	_DAT_75b10(a4)
 	move.b	#1,388(a2)
 	clr.b	94(a2)
@@ -279,7 +279,7 @@ _LAB_12060:
 	move.w	#$a,-(sp)
 	pea	_LAB_1230b(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	20(a5),a0
 	addi.w	#$ffff,(a0)
 	lea	42(sp),sp
@@ -299,7 +299,7 @@ _LAB_120c4:
 	clr.l	-(sp)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	clr.b	_DAT_75b10(a4)
 	move.b	#1,401(a2)
 	clr.b	94(a2)
@@ -314,7 +314,7 @@ _LAB_120c4:
 	move.w	#$a,-(sp)
 	pea	_LAB_12319(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	d7,a0
 	addi.w	#$ffff,(a0)
 	lea	12(sp),sp
@@ -433,7 +433,7 @@ _LAB_12232:
 	move.w	#$a,-(sp)
 	pea	_LAB_1232e(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	d5,a0
 	addi.w	#$ffff,(a0)
 	lea	12(sp),sp
@@ -444,17 +444,17 @@ _LAB_1224e:
 	pea	-4(a5)
 	move.w	#$24,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_12292
 	move.l	a2,_DAT_757f2(a4)
-	jsr	_ALV_7065a(a4)                     ; far call -> _FUN_41876
+	jsr	_ALV_7065a(a4)                     ; far call -> _RemoveCurse
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_1234c(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	movea.l	12(a5),a0
 	addi.w	#$ffff,(a0)
 	lea	12(sp),sp
@@ -467,19 +467,19 @@ _LAB_12292:
 	pea	-4(a5)
 	move.w	#$21,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_122da
 	clr.l	-(sp)
 	move.w	#$21,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _FUN_21e98
+	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_12363(pc)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	22(sp),sp
 _LAB_122da:
 	movea.l	(a2),a2

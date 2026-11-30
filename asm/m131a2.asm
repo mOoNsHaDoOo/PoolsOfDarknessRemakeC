@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_131a2
-	xdef	_FUN_132b2
+	xdef	_AskStopResting
 	xref	_FUN_129f6
 	xref	_FUN_12a96
 	xref	_FUN_12bca
@@ -38,7 +38,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_131a2   [$131a2]
-; called from: _FUN_132b2
+; called from: _AskStopResting
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_131a2:
@@ -107,11 +107,11 @@ _LAB_1322c:
 ; _FUN_13234 [$13234-$132b2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_132b2   [$132b2]
+; _AskStopResting   [$132b2]
 ; called from: _ComputeRestTime, _FUN_12372
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_132b2:
+_AskStopResting:
 	link.w	a5,#$fffe
 	movem.l	d2-d6/a2,-(sp)
 	move.b	9(a5),d3
@@ -132,7 +132,7 @@ _LAB_132dc:
 	move.w	#1,-(sp)
 	move.w	#$3d,-(sp)
 	pea	_DAT_75b44(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	-1(a5)
 	moveq	#0,d4
 	tst.b	d3
@@ -142,7 +142,7 @@ _LAB_132dc:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	clr.w	-(sp)
 	jsr	_FUN_12bca
 	lea	10(sp),sp
@@ -183,14 +183,14 @@ _LAB_13354:
 	jsr	_FUN_12bca
 	move.w	#1,-(sp)
 	pea	_LAB_13464(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_1337c
 	moveq	#1,d2
 	bra.w	_LAB_13380
 _LAB_1337c:
-	jsr	_ALV_704c2(a4)                     ; far call -> _FUN_381ee
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 _LAB_13380:
 	tst.b	d2
 	bne.w	_LAB_1343a
@@ -231,7 +231,7 @@ _LAB_133aa:
 	clr.w	_DAT_75b8c(a4)
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	movea.l	_DAT_757ac(a4),a0
 	moveq	#0,d1
 	move.b	44(a0),d1
@@ -258,7 +258,7 @@ _LAB_1343e:
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	clr.b	_DAT_75b8a(a4)
 	move.b	d6,d0
 	ext.w	d0

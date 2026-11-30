@@ -57,7 +57,7 @@ void FUN_5124e(void)
     }
     iVar1++;
   } while (iVar1 < 0x30);
-  FUN_553a0((Player *)&DAT_752bd,&DAT_752bc,DAT_752ba);
+  MoveMem(&DAT_752bd,&DAT_752bc,DAT_752ba);
   return;
 }
 
@@ -188,15 +188,16 @@ void FUN_515ea(WORD p1,Player *p2,LONG p3)
   LONG lVar1;
   BYTE cVar3;
   LONG lVar2;
+  Player *pPVar4;
   
   lVar1 = FUN_5144c(p1);
   if (((LONG)p2 < 0) || (lVar1 < (LONG)p2)) {
-    FUN_4e5b8((LONG)LAB_5169e /* "FCInsDel: Invalid offset %l" */,(LONG)p2);
+    ShowError((LONG)LAB_5169e /* "FCInsDel: Invalid offset %l" */,(LONG)p2);
   }
   else {
     if (p3 < 0) {
       if (lVar1 < (LONG)p2 - p3) {
-        FUN_4e5b8((LONG)LAB_516ba /* "FCInsDel: bad length %l" */,(LONG)p3);
+        ShowError((LONG)LAB_516ba /* "FCInsDel: bad length %l" */,(LONG)p3);
         return;
       }
     }
@@ -208,14 +209,14 @@ void FUN_515ea(WORD p1,Player *p2,LONG p3)
     }
     if (p3 < 0) {
       lVar2 = FUN_51420(p1);
-      lVar2 = (LONG)p2->readied + lVar2 + -0xc;
-      FUN_516d2(lVar2 - p3,lVar2,p3 + (lVar1 - (LONG)p2));
+      pPVar4 = (Player *)((LONG)p2->readied + lVar2 + -0xc);
+      FUN_516d2((Player *)((LONG)pPVar4 - p3),pPVar4,p3 + (lVar1 - (LONG)p2));
     }
     FUN_514fc(p1,p3);
     if (0 < p3) {
       lVar2 = FUN_51420(p1);
-      lVar2 = (LONG)p2->readied + lVar2 + -0xc;
-      FUN_516d2(lVar2,lVar2 + p3,lVar1 - (LONG)p2);
+      pPVar4 = (Player *)((LONG)p2->readied + lVar2 + -0xc);
+      FUN_516d2(pPVar4,(Player *)((LONG)pPVar4->readied + p3 + -0xc),lVar1 - (LONG)p2);
     }
   }
   return;

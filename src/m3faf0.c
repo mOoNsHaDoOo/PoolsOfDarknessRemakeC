@@ -12,13 +12,13 @@ extern Player * volatile DAT_74ff8;
 
 /*
  * FUN_3faf0   [$3faf0, original module m3faf0]
- * called from: FUN_183e0, FUN_18eae, FUN_19fd4, FUN_273d8, FUN_2a510, FUN_2b6c6, FUN_2f7ec, FUN_3062a ...
+ * called from: CastSpell, FUN_183e0, FUN_18eae, FUN_19fd4, FUN_273d8, FUN_2a510, FUN_2b6c6, FUN_2f7ec ...
  */
 void FUN_3faf0(WORD p1)
 
 {
   BYTE cVar1;
-  UBYTE *p2;
+  Player *p2;
   
   if (((UWORD)p1 < 0x16) || (p1 == 0xff)) {
     if (p1 != 2) {
@@ -52,7 +52,7 @@ void FUN_3faf0(WORD p1)
     else if (((((((p1 == 3) || (p1 == 4)) || (p1 == 5)) || ((p1 == 6 || (p1 == 7)))) ||
               ((p1 == 8 || ((p1 == 9 || (p1 == 10)))))) || (p1 == 0xb)) ||
             ((p1 == 0xc || (p1 == 0xd)))) {
-      p2 = (UBYTE *)FUN_51b80(DAT_74ff8,p1 + -3);
+      p2 = (Player *)FUN_51b80(DAT_74ff8,p1 + -3);
       FUN_57648(1,p2);
     }
     else if ((((p1 == 0xe) || (p1 == 0xf)) || (p1 == 0x10)) ||

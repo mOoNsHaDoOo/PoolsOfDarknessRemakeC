@@ -99,22 +99,22 @@ _LAB_1cfb4:
 	move.w	#$194,-(sp)
 	move.l	_DAT_74996(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	move.l	_DAT_7499a(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	20(sp),sp
 	bra.w	_LAB_1d002
 _LAB_1cfde:
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	move.l	_DAT_74996(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#$194,-(sp)
 	move.l	_DAT_74996(a4),-(sp)
 	move.l	_DAT_7499a(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	20(sp),sp
 _LAB_1d002:
 	movea.l	_CurrentPlayer(a4),a0
@@ -560,7 +560,7 @@ _LAB_1d4f0:
 	muls.w	#7,d0
 	addi.w	#$1f4c,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FUN_53650
+	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	lea	10(sp),sp
 	addq.w	#1,d5
 	cmpi.w	#4,d5

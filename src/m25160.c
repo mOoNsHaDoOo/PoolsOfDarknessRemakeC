@@ -36,7 +36,7 @@ void FUN_25162(WORD p1)
   lVar1 = FUN_24c8a(CurrentPlayer);
   if (lVar1 == 0) {
     if (CurrentPlayer->race == 6) {
-      if (CurrentPlayer->unk_089 < (UBYTE)((BYTE)p1 * 2 + 3U)) {
+      if (CurrentPlayer->highest_level < (UBYTE)((BYTE)p1 * 2 + 3U)) {
         DAT_76ad0 = 0;
       }
     }
@@ -65,14 +65,14 @@ void FUN_251be(void)
  * FUN_25222   [$25222, original module m25160]
  * called from: FUN_26a40
  */
-void FUN_25222(UBYTE *p1,UBYTE *p2)
+void FUN_25222(Player *p1,UBYTE *p2)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_23fd0((LONG)p1,0x3e,(UWORD)(UBYTE)p2[4],0x3c);
+  cVar1 = FUN_23fd0(p1,0x3e,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar1 != '\0') {
-    cVar1 = FUN_23b9e((Player *)p1,1,1);
+    cVar1 = FUN_23b9e(p1,1,1);
     if (cVar1 != '\0') {
       FUN_2a7be(p1);
     }
@@ -106,12 +106,12 @@ void FUN_2529a(UBYTE *p1,WORD p2)
   
   if (*(LONG *)(p1 + 0x40) != 0) {
     DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
-    cVar1 = FUN_22e88(DAT_77918,0,(WORD)(BYTE)p2);
+    cVar1 = SavingThrow(DAT_77918,0,(WORD)(BYTE)p2);
     p8 = (UBYTE *)
          FormatText((LONG)LAB_25334 /* "is %s" */,(LONG)DAT_72084);
-    FUN_23ab6(DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
+    ApplySpellEffect(DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
     FUN_2d4f0();
-    cVar1 = FUN_2a6c6(DAT_77918,0x37,auStack_8);
+    cVar1 = FindEffect(DAT_77918,0x37,auStack_8);
     if (cVar1 != '\0') {
       FUN_21e06(DAT_77918,6,(LONG)LAB_2533a /* "is killed" */);
     }

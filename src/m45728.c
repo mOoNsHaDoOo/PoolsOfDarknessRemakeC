@@ -30,13 +30,13 @@ void FUN_45728(WORD p1,WORD p2)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if (((BYTE)p2 == '\0') || (*(BYTE *)(DAT_76968 + (ULONG)DAT_77a3e->type * 0x10) != 12)) {
-    cVar1 = FUN_2a6c6(CurrentPlayer,0x10,auStack_8);
+    cVar1 = FindEffect(CurrentPlayer,0x10,auStack_8);
     if ((cVar1 != '\0') ||
-       ((cVar1 = FUN_4d01e(CurrentPlayer,0), cVar1 != '\0' &&
+       ((cVar1 = ClassLevel(CurrentPlayer,0), cVar1 != '\0' &&
         (*(BYTE *)(DAT_76968 + (ULONG)DAT_77a3e->type * 0x10) == 12)))) {
-      DAT_77a3e->unk_036 = DAT_77a3e->unk_036 & 0xf8;
+      DAT_77a3e->ident_flags = DAT_77a3e->ident_flags & 0xf8;
     }
-    if ((DAT_77a3e->unk_036 & 7) == 0) {
+    if ((DAT_77a3e->ident_flags & 7) == 0) {
       for (uVar2 = 1; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
         if (((((BYTE)p1 != '\0') && (0x80 < DAT_77a3e->spell_slot[(WORD)uVar2])) ||
             (((BYTE)p1 == '\0' && (DAT_77a3e->spell_slot[(WORD)uVar2] != 0)))) &&
@@ -114,7 +114,7 @@ void FUN_45896(WORD p1,WORD p2)
 
 /*
  * FUN_45944   [$45944, original module m45728]
- * called from: FUN_108f4, FUN_10b10, FUN_33b64
+ * called from: ChooseSpell, FUN_108f4, FUN_10b10
  */
 BYTE FUN_45944(WORD p1)
 
@@ -133,27 +133,26 @@ BYTE FUN_45944(WORD p1)
   bVar1 = true;
   cVar6 = '\0';
   DAT_77b7c = 0;
-  FUN_4891c((Player *)&DAT_77b80,0x93);
+  ClearMem((LONG)&DAT_77b80,0x93);
   if ((p1 & 0xffU) < 8) {
                     /* WARNING: Switch is manually overridden */
     switch((p1 & 0xffU) + (p1 & 0xffU)) {
     case 0:
       for (uVar3 = 0; (UWORD)uVar3 < 0x8d; uVar3 = (ULONG)((UWORD)uVar3 + 1)) {
-        if (((CurrentPlayer->spellbook[uVar3] != 0) &&
-            (cVar2 = FUN_44fde(CurrentPlayer,CurrentPlayer->spellbook[uVar3] & 0x7f,0),
-            cVar2 != '\0')) && (CurrentPlayer->spellbook[uVar3] < 0x80)) {
-          FUN_45490((UWORD)CurrentPlayer->spellbook[uVar3]);
+        if (((CurrentPlayer->memorized[uVar3] != 0) &&
+            (cVar2 = FUN_44fde(CurrentPlayer,CurrentPlayer->memorized[uVar3] & 0x7f,0),
+            cVar2 != '\0')) && (CurrentPlayer->memorized[uVar3] < 0x80)) {
+          FUN_45490((UWORD)CurrentPlayer->memorized[uVar3]);
         }
       }
       break;
     case 2:
       uVar3 = 1;
       while (p2 = (UWORD)uVar3, p2 < 0x7f) {
-        if (((((&DAT_721a8)[(ULONG)(p2 - 1) & 7] &
-              CurrentPlayer->spellbook[(ULONG)(p2 - 1 >> 3) + 0x8d]) != 0) &&
-            (CurrentPlayer->spells_per_level
-             [(LONG)(WORD)(SpellTable[uVar3].spell_level - 1) +
-              (LONG)(WORD)(BYTE)SpellTable[uVar3].spell_class * 9] != 0)) &&
+        if (((((&DAT_721a8)[(ULONG)(p2 - 1) & 7] & CurrentPlayer->known_spells[p2 - 1 >> 3]) != 0
+             ) && (CurrentPlayer->spells_per_level
+                   [(LONG)(WORD)(SpellTable[uVar3].spell_level - 1) +
+                    (LONG)(WORD)(BYTE)SpellTable[uVar3].spell_class * 9] != 0)) &&
            (cVar2 = FUN_44fde(CurrentPlayer,p2,0), cVar2 != '\0')) {
           FUN_45490(p2);
         }
@@ -174,18 +173,18 @@ BYTE FUN_45944(WORD p1)
         if (((CurrentPlayer->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 0x11]
               != 0) && (SpellTable[uVar3].spell_class == 2)) &&
            (p1_00 = (WORD)uVar3,
-           ((&DAT_721a8)[(p1_00 + -1) % 8] &
-           CurrentPlayer->spellbook[(LONG)((p1_00 + -1) / 8) + 0x8d]) == 0)) {
+           ((&DAT_721a8)[(p1_00 + -1) % 8] & CurrentPlayer->known_spells[(p1_00 + -1) / 8]) == 0)
+           ) {
           FUN_45490(p1_00);
         }
       }
       break;
     case 10:
       for (uVar3 = 0; (UWORD)uVar3 < 0x8d; uVar3 = (ULONG)((UWORD)uVar3 + 1)) {
-        if (((CurrentPlayer->spellbook[uVar3] & 0x80) != 0) &&
-           (cVar2 = FUN_44fde(CurrentPlayer,CurrentPlayer->spellbook[uVar3] & 0x7f,0), cVar2 != '\0'
+        if (((CurrentPlayer->memorized[uVar3] & 0x80) != 0) &&
+           (cVar2 = FUN_44fde(CurrentPlayer,CurrentPlayer->memorized[uVar3] & 0x7f,0), cVar2 != '\0'
            )) {
-          FUN_45490((UWORD)CurrentPlayer->spellbook[uVar3]);
+          FUN_45490((UWORD)CurrentPlayer->memorized[uVar3]);
         }
       }
       break;
@@ -278,7 +277,7 @@ WORD FUN_45db4(WORD p1)
     iVar1 = 0xec4;
   }
   else if (uVar3 == 0x79) {
-    sVar2 = FUN_22f4e(1,4);
+    sVar2 = RollDice(1,4);
     iVar1 = sVar2 + 1;
   }
   else if (uVar3 == 0x7a) {
@@ -287,7 +286,7 @@ WORD FUN_45db4(WORD p1)
   else {
     if (uVar3 != 0x7f) {
       if (uVar3 == 0x80) {
-        sVar2 = FUN_22f4e(1,4);
+        sVar2 = RollDice(1,4);
         return sVar2 * 10 + 0x28;
       }
       if (uVar3 != 0x82) {
@@ -296,7 +295,7 @@ WORD FUN_45db4(WORD p1)
         ;
       }
     }
-    iVar1 = FUN_22f4e(5,4);
+    iVar1 = RollDice(5,4);
   }
   return iVar1;
 }

@@ -124,7 +124,7 @@ _LAB_16c2c:
 	beq.w	_LAB_16c8e
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	moveq	#0,d1
 	move.b	_DAT_76961(a4),d1
 	add.w	d1,d0
@@ -156,7 +156,7 @@ _LAB_16cac:
 _LAB_16cca:
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	movea.l	64(a2),a0
 	move.b	d0,23(a0)
 	moveq	#0,d0

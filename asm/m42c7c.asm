@@ -152,7 +152,7 @@ _LAB_42d72:
 	pea	-4(a5)
 	move.w	#$44,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	24(sp),sp
 	beq.w	_LAB_42de2
@@ -181,7 +181,7 @@ _LAB_42dca:
 	clr.l	-(sp)
 	move.l	a2,-(sp)
 	move.w	#$44,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
+	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
 	lea	12(sp),sp
 _LAB_42de2:
 	move.b	d3,135(a2)
@@ -247,7 +247,7 @@ _LAB_42e3c:
 	pea	-4(a5)
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	24(sp),sp
 	beq.w	_LAB_42eb0
@@ -255,7 +255,7 @@ _LAB_42e3c:
 	move.l	-4(a5),-(sp)
 	move.l	a2,-(sp)
 	move.w	#$b,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _FUN_22124
+	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
 	lea	12(sp),sp
 _LAB_42eb0:
 	bra.w	_LAB_42ed4
@@ -268,7 +268,7 @@ _LAB_42eb2:
 	addq.w	#8,sp
 	move.l	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _FUN_29bce
+	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 _LAB_42ed4:
 	bra.w	_LAB_42e20

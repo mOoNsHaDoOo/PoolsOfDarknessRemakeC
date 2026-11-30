@@ -43,7 +43,7 @@ _FUN_26678:
 _LAB_266a4:
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d2,d1
 	ext.w	d1
 	add.w	d1,d0
@@ -62,7 +62,7 @@ _LAB_266a4:
 _LAB_266e2:
 	move.w	#4,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d2,d1
 	ext.w	d1
 	add.w	d1,d0
@@ -81,7 +81,7 @@ _LAB_266e2:
 _LAB_26720:
 	move.w	#8,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d2,d1
 	ext.w	d1
 	add.w	d1,d0
@@ -100,7 +100,7 @@ _LAB_26720:
 _LAB_2675e:
 	move.w	#8,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d2,d1
 	ext.w	d1
 	add.w	d1,d0
@@ -119,7 +119,7 @@ _LAB_2675e:
 _LAB_2679c:
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d2,d1
 	ext.w	d1
 	add.w	d1,d0
@@ -138,7 +138,7 @@ _LAB_2679c:
 _LAB_267d8:
 	move.w	#6,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	move.b	d2,d1
 	ext.w	d1
 	add.w	d1,d0
@@ -179,7 +179,7 @@ _LAB_26832:
 	move.w	#$26,-(sp)
 	move.w	#7,-(sp)
 	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _FUN_2cde2
+	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 	movem.l	(sp)+,d2
 	unlk	a5

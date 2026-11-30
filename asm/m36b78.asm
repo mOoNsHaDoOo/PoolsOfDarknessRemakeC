@@ -49,7 +49,7 @@ _LAB_36ba0:
 	move.w	#2,-(sp)
 	pea	-2(a5)
 	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FUN_560a4
+	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
 	cmpi.w	#2,d0
 	addq.w	#8,sp
 	beq.w	_LAB_36bbc

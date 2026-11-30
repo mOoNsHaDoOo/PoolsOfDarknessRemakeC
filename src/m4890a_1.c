@@ -95,8 +95,8 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
         cVar2 = FUN_490e4(p1_00,0);
         if (cVar2 != '\0') {
           FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)iVar1 + 3),
-                    (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)p1_00->turn->unk_00b,0,
-                    (UWORD)p1_00->unk_0bd);
+                    (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)p1_00->turn->facing,0,
+                    (UWORD)p1_00->icon_slot);
         }
       }
     }
@@ -125,10 +125,10 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_49610   [$49610, original module m4890a_1]
+ * CombatantIndex   [$49610, original module m4890a_1]
  * called from: FUN_142c4, FUN_183e0, FUN_185cc, FUN_1b3b4, FUN_1c4d2, FUN_21fee, FUN_23026, FUN_2a510 ...
  */
-BYTE FUN_49610(Player *p1)
+BYTE CombatantIndex(Player *p1)
 
 {
   UBYTE bVar1;

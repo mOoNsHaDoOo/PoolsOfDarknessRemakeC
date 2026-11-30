@@ -105,7 +105,7 @@ _FUN_273d8:
 	tst.w	d0
 	lea	42(sp),sp
 	beq.w	_LAB_2744e
-	jsr	_ALV_703ba(a4)                     ; far call -> _FUN_30918
+	jsr	_ALV_703ba(a4)                     ; far call -> _PlayTitleIntro
 _LAB_2744e:
 	clr.w	-(sp)
 	jsr	_ALV_70852(a4)                     ; far call -> _FUN_4e1bc
@@ -129,7 +129,7 @@ _LAB_2744e:
 	clr.w	-(sp)
 	move.l	_DAT_734da(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
 	clr.l	_DAT_7791e(a4)
 	move.b	#1,_DAT_77922(a4)
@@ -160,7 +160,7 @@ _LAB_274f0:
 	move.w	#$ff,-(sp)
 	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
 	move.w	#1,-(sp)
-	jsr	_ALV_701a4(a4)                     ; far call -> _FUN_27c40
+	jsr	_ALV_701a4(a4)                     ; far call -> _LoadGameMenu
 	pea	_DAT_76e52(a4)
 	move.w	#3,-(sp)
 	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
@@ -230,7 +230,7 @@ _LAB_275c4:
 	move.w	#$ff,-(sp)
 	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
 	move.w	#1,-(sp)
-	jsr	_ALV_701a4(a4)                     ; far call -> _FUN_27c40
+	jsr	_ALV_701a4(a4)                     ; far call -> _LoadGameMenu
 	cmpi.b	#3,_DAT_75b12(a4)
 	addq.w	#6,sp
 	bne.w	_LAB_275f6
@@ -279,7 +279,7 @@ _LAB_2763a:
 	move.w	#1,-(sp)
 	pea	_FUN_270fa
 	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
-	jsr	_ALV_703ba(a4)                     ; far call -> _FUN_30918
+	jsr	_ALV_703ba(a4)                     ; far call -> _PlayTitleIntro
 	clr.w	-(sp)
 	jsr	_ALV_70852(a4)                     ; far call -> _FUN_4e1bc
 	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
@@ -306,7 +306,7 @@ _LAB_2769c:
 	clr.w	-(sp)
 	move.l	_DAT_734da(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _FUN_39a7a
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
 	clr.l	_DAT_7791e(a4)
 	move.b	#$1b,_DAT_77922(a4)

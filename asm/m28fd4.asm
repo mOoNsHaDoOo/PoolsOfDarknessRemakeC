@@ -12,19 +12,19 @@
 	xdef	_LAB_292b2
 	xdef	_LAB_292b5
 	xdef	_LAB_292c0
-	xref	_FUN_28fd4
-	xref	_FUN_2906e
+	xref	_PrintArmorClass
+	xref	_PrintHitPoints
 	xref	_FUN_29122
 
 	section	text,code
 
-; _FUN_28fd4 [$28fd4-$29068] is implemented in C (src/)
+; _PrintArmorClass [$28fd4-$29068] is implemented in C (src/)
 _LAB_29068:
 	dc.b	$20,$00
 _LAB_2906a:
 	dc.b	$2d,$25,$73,$00
 
-; _FUN_2906e [$2906e-$2911e] is implemented in C (src/)
+; _PrintHitPoints [$2906e-$2911e] is implemented in C (src/)
 _LAB_2911e:
 	dc.b	$2f,$25,$64,$00
 

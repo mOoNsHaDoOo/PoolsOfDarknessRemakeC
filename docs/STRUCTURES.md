@@ -63,9 +63,16 @@ An item owned by a character ($46 bytes, pool DATA $76AE0; list through next).
 | `$00` | `char[42]` | `name` | name of the item (up to 41 characters + NUL) |
 | `$2A` | `Item *` | `next` | next item of the same owner |
 | `$2E` | `UBYTE` | `type` | item type; $27/$28 scrolls, 'I' container of spell items |
-| `$38` | `UWORD` | `w_038` | word (3 uses) |
-| `$3C` | `UWORD` | `w_03c` | word (3 uses) |
-| `$3E` | `UBYTE[4]` | `spell_slot` | [1..3]: spell id \| $80 = to be scribed |
+| `$30` | `UBYTE[3]` | `name_word` | words of the name (indexes into the item name words), as in DKK |
+| `$33` | `BYTE` | `bonus` | magic bonus (+n) of the item |
+| `$34` | `BYTE` | `save_bonus` | saving throw bonus, added to Player.save_bonus when readied |
+| `$35` | `UBYTE` | `readied` | non zero: item readied (passive effects active) |
+| `$36` | `UBYTE` | `ident_flags` | bits 0..2: unidentified name words |
+| `$37` | `UBYTE` | `cursed` | cursed item |
+| `$38` | `UWORD` | `weight` | unit weight (1 for a gem) |
+| `$3A` | `UBYTE` | `quantity` | identical pieces grouped |
+| `$3C` | `UWORD` | `value` | value (a gem kept as an item: twice its value in gold) |
+| `$3E` | `UBYTE[4]` | `spell_slot` | [1..3]: spells of a scroll (spell id \| $80 = to be scribed); on a magic item [1] charges, [2] spell, [3] effect type (bit 7 passive) |
 | `$42` | `Item *` | `contents` | next item inside a container |
 
 ## `CombatTurn` ($1A byte)
@@ -74,8 +81,12 @@ Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30); sam
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
+| `$00` | `UBYTE` | `spell` | spell being prepared (set by BeginCasting) |
 | `$04` | `WORD` | `initiative` | initiative of the round; <= 0: turn over |
+| `$0B` | `UBYTE` | `facing` | facing of the combatant (direction 0..7) |
 | `$0C` | `Player *` | `target` | target of the turn |
+| `$10` | `UBYTE` | `rounds_below_zero` | rounds spent dying (reset by BandageDying) |
+| `$15` | `UBYTE` | `not_party` | non zero: combatant beyond the party members (DKK) |
 
 ## `Player` ($194 byte)
 
@@ -108,20 +119,42 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$7E` | `UBYTE` | `rest_flag` | 0, 4 or 6: what resting will do |
 | `$7F` | `UBYTE` | `thac0_base` | encoded base THAC0 (60 - THAC0), copied into thac0 |
 | `$81` | `UBYTE` | `hp_max` | maximum hit points (healing stops here) |
+| `$82` | `UBYTE` | `combat_size` | shape/size on the combat map (bits 0-2, > 1 large) |
+| `$83` | `UBYTE[5]` | `saving_throw` | saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88) |
 | `$88` | `UBYTE` | `movement_base` | base movement, copied into movement |
+| `$89` | `UBYTE` | `highest_level` | highest level (hit dice) |
+| `$8A` | `UBYTE` | `dual_class_level` | level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) |
 | `$93` | `UBYTE` | `control` | control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK |
+| `$96` | `UBYTE[7]` | `level_max` | highest level reached per class (before a level drain; raised with level) |
 | `$9D` | `UBYTE[7]` | `level` | level per class (CL_*); sheet: Level |
 | `$A4` | `UBYTE[7]` | `level_former` | levels of the former class of a dual-class human |
+| `$AB` | `UBYTE[2]` | `attacks_base` | base attacks per 2 rounds, attacks 1 and 2 (copied into attacks) |
 | `$AD` | `UBYTE[2]` | `damage_dice_base` | base number of damage dice, attacks 1 and 2 |
 | `$AF` | `UBYTE[2]` | `damage_sides_base` | base sides of the damage die, attacks 1 and 2 |
 | `$B1` | `BYTE[2]` | `damage_bonus_base` | base damage bonus, attacks 1 and 2 |
 | `$B3` | `UBYTE` | `armor_class_base` | encoded base armour class, copied into armor_class |
-| `$CC` | `UBYTE[141]` | `spellbook` | spell id \| $80 = selected to memorize |
+| `$B5` | `UBYTE` | `id` | identifier (set when the record is created), as CoK +$11C |
+| `$B6` | `UBYTE` | `hp_max_prev` | maximum hit points before a level drain |
+| `$B7` | `UBYTE` | `weapon_mask` | usable weapons: sum of the class masks (DATA $71E7A) |
+| `$B8` | `UBYTE` | `hp_base` | maximum hit points without the constitution bonus |
+| `$BB` | `UBYTE` | `icon_head` | icon head part (0..$0D) |
+| `$BC` | `UBYTE` | `icon_body` | icon body figure (> 31: special icons) |
+| `$BD` | `UBYTE` | `icon_slot` | slot of the combat icons (0..7) |
+| `$BE` | `UBYTE` | `icon_size` | icon size (1 small, 2 large) |
+| `$BF` | `UBYTE[6]` | `icon_colour` | icon colours |
+| `$C5` | `UBYTE` | `creature_flags` | creature type flags (bits used by effects and spells) |
+| `$C6` | `UBYTE` | `creature_flags2` | more creature flags (bit 3, bit 1) |
+| `$C7` | `UBYTE` | `item_count` | number of items owned (max 16) |
+| `$C8` | `UBYTE` | `hands_used` | hands used by the readied items (item type table +1) |
+| `$C9` | `BYTE` | `save_bonus` | saving throw bonus: sum of Item.save_bonus of the readied items |
+| `$CC` | `UBYTE[141]` | `memorized` | memorized spells: spell id \| $80 = selected, still to be memorized |
+| `$159` | `UBYTE[16]` | `known_spells` | spells known: bit (n-1) % 8 of byte (n-1) / 8 for spell n (DATA $721A8 bit table) |
 | `$169` | `UBYTE[27]` | `spells_per_level` | spells that can be memorized: [class * 9 + level - 1] |
 | `$184` | `UBYTE` | `active` | non zero: active/standing (rests, memorizes spells); as CoK +$198 |
 | `$185` | `UBYTE` | `auto_control` | automatic control in combat (1 = AI); as CoK +$19A |
 | `$186` | `UBYTE` | `thac0` | encoded current THAC0 (60 - THAC0; sheet: THAC0) |
 | `$187` | `UBYTE` | `armor_class` | encoded current armour class (sheet: Armor Class) |
+| `$189` | `UBYTE[2]` | `attacks` | attacks per 2 rounds this round, attacks 1 and 2 |
 | `$18B` | `UBYTE[2]` | `damage_dice` | number of damage dice, attacks 1 and 2 (sheet: Damage %dd%s) |
 | `$18D` | `UBYTE[2]` | `damage_sides` | sides of the damage die, attacks 1 and 2 |
 | `$18F` | `BYTE[2]` | `damage_bonus` | damage bonus (signed), attacks 1 and 2 |

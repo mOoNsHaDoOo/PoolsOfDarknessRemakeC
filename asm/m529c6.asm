@@ -38,7 +38,7 @@ _FUN_529c6:
 _LAB_529f0:
 	move.w	d3,-(sp)
 	pea	_LAB_52aa2(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _FUN_4e5b8
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#6,sp
 _LAB_529fc:
 	move.w	d3,-(sp)
@@ -57,13 +57,13 @@ _LAB_52a18:
 	move.w	#$10,-(sp)
 	pea	-16(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	-8(a5),d7
 	add.l	d2,-12(a5)
 	move.w	#$10,-(sp)
 	move.l	a2,-(sp)
 	pea	-16(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	16(a2),a2
 	moveq	#0,d4
 	lea	20(sp),sp
@@ -74,7 +74,7 @@ _LAB_52a48:
 	move.w	#4,-(sp)
 	pea	-20(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	d3,d0
 	addq.w	#1,d0
 	cmp.w	d4,d0
@@ -89,7 +89,7 @@ _LAB_52a70:
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
 	pea	-20(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	10(sp),sp
 _LAB_52a86:
 	lea	4(a2),a2

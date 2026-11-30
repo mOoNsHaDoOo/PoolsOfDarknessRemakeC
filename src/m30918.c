@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 
 /*
- * FUN_30918   [$30918, original module m30918]
+ * PlayTitleIntro   [$30918, original module m30918]
  * called from: FUN_273d8
  */
-void FUN_30918(void)
+void PlayTitleIntro(void)
 
 {
   WORD p2;

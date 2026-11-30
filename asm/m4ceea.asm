@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4d068
-	xdef	_FUN_4d0de
+	xdef	_ExperienceForLevel
+	xdef	_TrainCharacter
 	xref	_FUN_4c210
 	xref	_FUN_4ceea
 	xref	_FUN_4cf3a
 	xref	_DualClassLevel
 	xref	_FUN_4cfd6
-	xref	_FUN_4cff8
-	xref	_FUN_4d01e
+	xref	_FormerClassActive
+	xref	_ClassLevel
 	xref	_ALV_70048
 	xref	_ALV_70132
 	xref	_ALV_701ec
@@ -48,16 +48,16 @@
 
 ; _FUN_4cfd6 [$4cfd6-$4cff8] is implemented in C (src/)
 
-; _FUN_4cff8 [$4cff8-$4d01e] is implemented in C (src/)
+; _FormerClassActive [$4cff8-$4d01e] is implemented in C (src/)
 
-; _FUN_4d01e [$4d01e-$4d068] is implemented in C (src/)
+; _ClassLevel [$4d01e-$4d068] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4d068   [$4d068]
-; called from: $707f4, _FUN_25e8c, _FUN_2b4d8, _FUN_42f9e, _FUN_4d0de
+; _ExperienceForLevel   [$4d068]
+; called from: $707f4, _DrainLevels, _FUN_2b4d8, _FUN_42f9e, _TrainCharacter
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_4d068:
+_ExperienceForLevel:
 	movem.l	d2-d4,-(sp)
 	move.b	21(sp),d3
 	move.b	23(sp),d4
@@ -103,11 +103,11 @@ _LAB_4d0d6:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4d0de   [$4d0de]
-; called from: $707fa, _FUN_1e7b2, _FUN_27c40
+; _TrainCharacter   [$4d0de]
+; called from: $707fa, _FUN_1e7b2, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4d0de:
+_TrainCharacter:
 	link.w	a5,#$ffec
 	movem.l	d2-d7,-(sp)
 	movea.l	_CurrentPlayer(a4),a0
@@ -326,7 +326,7 @@ _LAB_4d2fa:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	movea.l	_CurrentPlayer(a4),a0
 	cmp.l	68(a0),d0
 	addq.w	#8,sp
@@ -347,7 +347,7 @@ _LAB_4d328:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	move.l	d0,d4
 	clr.b	-16(a5)
 	addq.w	#8,sp
@@ -371,7 +371,7 @@ _LAB_4d354:
 	addq.w	#1,d1
 	move.w	d1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	cmp.l	d4,d0
 	addq.w	#8,sp
 	ble.w	_LAB_4d3c2
@@ -387,7 +387,7 @@ _LAB_4d354:
 	addq.w	#1,d1
 	move.w	d1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	move.l	d0,d4
 	addq.w	#8,sp
 _LAB_4d3c2:
@@ -435,7 +435,7 @@ _LAB_4d400:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	cmp.l	-14(a5),d0
 	addq.w	#8,sp
 	ble.w	_LAB_4d458
@@ -447,7 +447,7 @@ _LAB_4d400:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	move.l	d0,-14(a5)
 	move.b	d2,-15(a5)
 	addq.w	#8,sp
@@ -470,7 +470,7 @@ _LAB_4d45a:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	move.l	d0,d4
 	tst.l	d4
 	addq.w	#8,sp
@@ -516,7 +516,7 @@ _LAB_4d4bc:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	cmp.l	-14(a5),d0
 	addq.w	#8,sp
 	ble.w	_LAB_4d524
@@ -528,7 +528,7 @@ _LAB_4d4bc:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	move.l	d0,-14(a5)
 	move.b	d2,-15(a5)
 	addq.w	#8,sp
@@ -556,7 +556,7 @@ _LAB_4d526:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4d068(pc)
+	jsr	_ExperienceForLevel(pc)
 	move.l	d0,d4
 	tst.l	d4
 	addq.w	#8,sp
@@ -602,7 +602,7 @@ _LAB_4d5cc:
 	move.w	#$26,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _FUN_2d546
+	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.b	#4,-3(a5)
 	clr.w	-(sp)
 	moveq	#0,d0
@@ -610,7 +610,7 @@ _LAB_4d5cc:
 	move.w	d0,-(sp)
 	move.w	#4,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _FUN_29cde
+	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
 	pea	_LAB_4d959(pc)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -620,7 +620,7 @@ _LAB_4d5cc:
 	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _FUN_3d10a
+	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
 	addq.w	#4,sp
 	addq.w	#4,d0
 	move.w	d0,-(sp)
@@ -711,14 +711,14 @@ _LAB_4d71e:
 	ble.w	_LAB_4d63c
 	move.w	#1,-(sp)
 	pea	_LAB_4d98b(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _FUN_38292
+	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_4d73c
 	bra.w	_LAB_4d100
 _LAB_4d73c:
 	pea	_LAB_4d9a2(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _FUN_29b9e
+	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_4d746:
 	clr.b	-2(a5)
@@ -774,7 +774,7 @@ _LAB_4d7d8:
 	pea	-8(a5)
 	move.w	#4,-(sp)
 	move.w	#4,-(sp)
-	jsr	_ALV_70408(a4)                     ; far call -> _FUN_33b64
+	jsr	_ALV_70408(a4)                     ; far call -> _ChooseSpell
 	move.b	d0,-5(a5)
 	lea	12(sp),sp
 	tst.b	-5(a5)
@@ -815,7 +815,7 @@ _LAB_4d800:
 	move.b	d1,0(a0,d0.w)
 _LAB_4d85c:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4cff8
+	jsr	_FormerClassActive
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_4d8de
@@ -825,7 +825,7 @@ _LAB_4d85c:
 	pea	-20(a5)
 	move.w	#$69,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_4d8a4
@@ -843,7 +843,7 @@ _LAB_4d8a4:
 	pea	-20(a5)
 	move.w	#8,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FUN_2a6c6
+	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_4d8de

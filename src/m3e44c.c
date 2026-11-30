@@ -54,39 +54,39 @@ void FUN_3e4d4(void)
   Item *pIVar3;
 
   
-  (*(Item * *)((UBYTE *)frame_ + 12)) = (Item *)0x0;
+  (*(Player * *)((UBYTE *)frame_ + 12)) = (Player *)0x0;
   (*(Item * *)((UBYTE *)frame_ + 6)) = DAT_76c4c;
   (*(UWORD *)((UBYTE *)frame_ + 4)) = 0;
   FUN_4df80();
   DAT_757b0 = 1;
   do {
-    FUN_3e44c(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(Item * *)((UBYTE *)frame_ + 12)),(LONG)&(*(Item * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
+    FUN_3e44c(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(Item * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
     if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
       bVar1 = false;
-      FUN_3f3a0((*(Item * *)((UBYTE *)frame_ + 12))->name,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      FUN_3f3a0((*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       pIVar3 = DAT_76c4c;
       if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
         if (DAT_75b12 == '\n') {
-          if ((*(Item * *)((UBYTE *)frame_ + 12))->type == 0x49) {
+          if (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x22) == 0x49) {
             sVar2 = FUN_4da58();
-            FUN_4da50(sVar2 - ((*(Item * *)((UBYTE *)frame_ + 12))->unk_03a + 1));
+            FUN_4da50(sVar2 - (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x2e) + 1));
           }
           else {
             sVar2 = FUN_4da58();
             FUN_4da50(sVar2 + -1);
           }
         }
-        if (pIVar3 == (*(Item * *)((UBYTE *)frame_ + 12))) {
-          DAT_76c4c = (*(Item * *)((UBYTE *)frame_ + 12))->next;
+        if ((Player *)pIVar3 == (*(Player * *)((UBYTE *)frame_ + 12))) {
+          DAT_76c4c = *(Item **)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x1e);
         }
         else {
-          for (; pIVar3->next != (*(Item * *)((UBYTE *)frame_ + 12)); pIVar3 = pIVar3->next) {
+          for (; (Player *)pIVar3->next != (*(Player * *)((UBYTE *)frame_ + 12)); pIVar3 = pIVar3->next) {
           }
-          pIVar3->next = (*(Item * *)((UBYTE *)frame_ + 12))->next;
+          pIVar3->next = *(Item **)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x1e);
         }
-        (*(Item * *)((UBYTE *)frame_ + 12))->next = (Item *)0x0;
-        if ((*(Item * *)((UBYTE *)frame_ + 12)) != (Item *)0x0) {
-          FUN_48a04((UBYTE *)&(*(Item * *)((UBYTE *)frame_ + 12)));
+        *(Item **)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x1e) = (Item *)0x0;
+        if ((*(Player * *)((UBYTE *)frame_ + 12)) != (Player *)0x0) {
+          FUN_48a04((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)));
         }
         if (DAT_76c4c == (Item *)0x0) {
           bVar1 = true;

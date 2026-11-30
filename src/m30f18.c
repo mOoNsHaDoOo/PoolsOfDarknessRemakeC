@@ -25,7 +25,7 @@ void FUN_30f1c(void)
   UBYTE *p5;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_2d546(0x14,9,0x26,0xf);
+  ClearTextArea(0x14,9,0x26,0xf);
   p2_00 = 9;
   for (cVar2 = '\0'; cVar2 < 3; cVar2++) {
     if (*(WORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar2 * 2 + 0x40) != 0) {
@@ -37,7 +37,7 @@ void FUN_30f1c(void)
       p5 = auStack_2d;
       p4 = 0;
       p3 = 10;
-      sVar1 = FUN_3d10a((LONG)auStack_2d);
+      sVar1 = StrLength((LONG)auStack_2d);
       PrintAt(0x26 - sVar1,p2_00,p3,p4,(LONG)p5);
       p2_00 = (UWORD)(UBYTE)(cVar3 + 1);
     }

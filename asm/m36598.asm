@@ -57,7 +57,7 @@ _FUN_36598:
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	pea	-626(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	moveq	#0,d0
 	move.w	-2(a5),d0
 	neg.l	d0
@@ -71,7 +71,7 @@ _FUN_36598:
 	move.w	#$194,-(sp)
 	move.l	a3,-(sp)
 	pea	-628(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _FUN_553a0
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	clr.l	8(a3)
 	clr.l	4(a3)
 	clr.l	(a3)
@@ -80,7 +80,7 @@ _FUN_36598:
 	move.w	#$34,-(sp)
 	lea	12(a3),a0
 	move.l	a0,-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	lea	58(sp),sp
 	move.w	82(a3),-(sp)
 	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
@@ -183,7 +183,7 @@ _LAB_3675c:
 	beq.w	_LAB_3680c
 	tst.b	11(a5)
 	beq.w	_LAB_36772
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
+	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
 	move.l	d0,8(a3)
 	bra.w	_LAB_36788
 _LAB_36772:
@@ -221,7 +221,7 @@ _LAB_3678c:
 	bls.w	_LAB_36804
 	tst.b	11(a5)
 	beq.w	_LAB_367ea
-	jsr	_ALV_706ea(a4)                     ; far call -> _FUN_489e4
+	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
 	move.l	d0,42(a2)
 	bra.w	_LAB_36800
 _LAB_367ea:

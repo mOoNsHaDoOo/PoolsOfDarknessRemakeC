@@ -80,10 +80,10 @@ void FUN_47084(WORD p1,WORD p2)
   
   bVar1 = (UBYTE)p1 < 200;
   if (bVar1) {
-    FUN_55c14((LONG)auStack_12,(LONG)LAB_47148 /* "8x8D%d" */,1);
+    FormatTo((LONG)auStack_12,(LONG)LAB_47148 /* "8x8D%d" */,1);
   }
   else {
-    FUN_55c14((LONG)auStack_12,(LONG)LAB_47140 /* "8x8DA%d" */,0);
+    FormatTo((LONG)auStack_12,(LONG)LAB_47140 /* "8x8DA%d" */,0);
   }
   *(UWORD *)(&DAT_731b2 + (ULONG)(UBYTE)p2 * 2) = p1 & 0xff;
   *(UWORD *)(&DAT_75022 + (ULONG)(UBYTE)p2 * 2) = (UWORD)bVar1;

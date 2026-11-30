@@ -53,7 +53,7 @@ _FUN_137fa:
 	clr.w	-(sp)
 	move.w	#$124,-(sp)
 	pea	_DAT_75cfc(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _FUN_553be
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	addq.w	#8,sp
 _LAB_13812:
 	tst.l	d7
@@ -91,7 +91,7 @@ _LAB_1385a:
 	bne.w	_LAB_1387a
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _FUN_22f4e
+	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	cmpi.w	#1,d0
 	addq.w	#4,sp
 	bne.w	_LAB_1387a

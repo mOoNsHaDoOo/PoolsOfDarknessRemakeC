@@ -33,11 +33,11 @@ void FUN_18a0c(Player *p1)
   LONG local_8;
   
   bVar2 = false;
-  bVar1 = p1->unk_189;
-  p1->unk_189 = p1->unk_0ab;
+  bVar1 = p1->attacks[0];
+  p1->attacks[0] = p1->attacks_base[0];
   cVar3 = FUN_2b0b0(p1);
   if ((cVar3 == '\0') || (cVar3 = FUN_2b132(p1,(UBYTE *)&local_8), cVar3 == '\0')) {
-    DAT_76acd = p1->unk_189;
+    DAT_76acd = p1->attacks[0];
   }
   else {
     bVar2 = true;
@@ -59,10 +59,10 @@ void FUN_18a0c(Player *p1)
     }
   }
   if ((p1->turn->unk_00a == 0) || (bVar4 < bVar1)) {
-    p1->unk_189 = bVar4;
+    p1->attacks[0] = bVar4;
   }
   else {
-    p1->unk_189 = bVar1;
+    p1->attacks[0] = bVar1;
   }
   return;
 }
@@ -104,10 +104,10 @@ BYTE FUN_18b30(Player *p1,Player *p2,WORD p3)
 }
 
 /*
- * FUN_18be8   [$18be8, original module m18a0c]
+ * TurnUndead   [$18be8, original module m18a0c]
  * called from: FUN_13b8e, FUN_16828
  */
-void FUN_18be8(Player *p1)
+void TurnUndead(Player *p1)
 
 {
     LONG frame_[7];   /* original stack frame: local_9=-$9, local_8=-$8 */
@@ -123,19 +123,19 @@ void FUN_18be8(Player *p1)
   UBYTE *pbVar10;
 
   
-  FUN_29bce(p1,"turns undead...",10,0);
-  FUN_381ee();
+  PlayerMessage(p1,"turns undead...",10,0);
+  ClearStatusLine();
   FUN_2d4f0();
   bVar1 = false;
   pbVar10 = &p1->turn->unk_013;
   *pbVar10 = *pbVar10 + 1;
   (*(BYTE *)((UBYTE *)frame_ + 3)) = '\r';
   cVar9 = 6;
-  uVar2 = FUN_22f4e(1,0x14);
-  cVar4 = FUN_4d01e(p1,0);
-  bVar5 = FUN_4d01e(p1,3);
+  uVar2 = RollDice(1,0x14);
+  cVar4 = ClassLevel(p1,0);
+  bVar5 = ClassLevel(p1,3);
   if ((WORD)cVar4 < (WORD)(bVar5 - 2)) {
-    cVar4 = FUN_4d01e(p1,3);
+    cVar4 = ClassLevel(p1,3);
     cVar4 = cVar4 + -2;
   }
   if (8 < cVar4) {
@@ -158,11 +158,11 @@ void FUN_18be8(Player *p1)
     cVar6 = (&DAT_70d96)[(LONG)(WORD)cVar4 + (LONG)((BYTE)(*(Player * *)((UBYTE *)frame_ + 4))->unk_05a + -1) * 0xb];
     if (cVar7 == -1) {
       if (cVar6 < '\0') {
-        sVar3 = FUN_22f4e(1,6);
+        sVar3 = RollDice(1,6);
         cVar7 = (BYTE)sVar3 + 6;
       }
       else {
-        sVar3 = FUN_22f4e(1,0xc);
+        sVar3 = RollDice(1,0xc);
         cVar7 = (BYTE)sVar3;
       }
     }
@@ -176,7 +176,7 @@ void FUN_18be8(Player *p1)
       DAT_75e26 = 1;
       FUN_29122((*(Player * *)((UBYTE *)frame_ + 4)));
       if (cVar6 < 1) {
-        FUN_29bce((*(Player * *)((UBYTE *)frame_ + 4)),"Is destroyed",10,0);
+        PlayerMessage((*(Player * *)((UBYTE *)frame_ + 4)),"Is destroyed",10,0);
         FUN_497c4((*(Player * *)((UBYTE *)frame_ + 4)));
         (*(Player * *)((UBYTE *)frame_ + 4))->status = 8;
         (*(Player * *)((UBYTE *)frame_ + 4))->active = 0;
@@ -196,7 +196,7 @@ void FUN_18be8(Player *p1)
     }
   }
   if (!bVar1) {
-    FUN_29b9e((LONG)LAB_18e1d /* "Nothing Happens..." */);
+    ShowStatus((LONG)LAB_18e1d /* "Nothing Happens..." */);
   }
   FUN_2a872();
   DAT_76ad5 = FUN_2aa5e(p1);

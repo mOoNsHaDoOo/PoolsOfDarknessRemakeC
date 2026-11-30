@@ -82,7 +82,7 @@ void FUN_55bde(WORD p1)
 
 /*
  * FUN_55c06   [$55c06, original module m55b50]
- * called from: FUN_55c14
+ * called from: FormatTo
  */
 void FUN_55c06(WORD p1)
 
@@ -109,8 +109,8 @@ void FUN_55c38(LONG p1,...)
   UBYTE auStack_104 [320];   /* Ghidra: 256 */
   
   p1_01 = auStack_104;
-  FUN_55c14((LONG)p1_01,(LONG)LAB_55c70 /* "%r" */,p1,&uStack00000008);
-  sVar1 = strlen((Player *)auStack_104);
+  FormatTo((LONG)p1_01,(LONG)LAB_55c70 /* "%r" */,p1,&uStack00000008);
+  sVar1 = strlen(auStack_104);
   p2 = auStack_104;
   p1_00 = Output();
   Write(p1_00,(LONG)p2,CONCAT22(sVar1,(WORD)((ULONG)p1_01 >> 0x10)));
@@ -480,7 +480,7 @@ WORD FUN_55fe2(WORD p1,WORD p2)
 
 /*
  * FUN_55ffe   [$55ffe, original module m55b50]
- * called from: FUN_30918, FUN_345ec, FUN_34f52, FUN_350ca, FUN_39b60, FUN_4ac54, FUN_5024e, FUN_50632 ...
+ * called from: FUN_345ec, FUN_34f52, FUN_350ca, FUN_39b60, FUN_4ac54, FUN_5024e, FUN_50632, FUN_50d58 ...
  */
 WORD FUN_55ffe(WORD p1,WORD p2)
 
@@ -492,10 +492,10 @@ WORD FUN_55ffe(WORD p1,WORD p2)
 }
 
 /*
- * FUN_5601a   [$5601a, original module m55b50]
- * called from: FUN_1c892, FUN_1cbb6, FUN_28fd4, FUN_29e70, FUN_345ec, FUN_37608, FUN_4c7b6, FUN_4ea98 ...
+ * Abs   [$5601a, original module m55b50]
+ * called from: FUN_1c892, FUN_1cbb6, FUN_29e70, FUN_345ec, FUN_37608, FUN_4c7b6, FUN_4ea98, PrintArmorClass ...
  */
-WORD FUN_5601a(WORD p1)
+WORD Abs(WORD p1)
 
 {
   if (p1 < 0) {
@@ -643,7 +643,7 @@ void FUN_56768(UBYTE *p1,LONG p2,WORD p3)
   WORD sVar1;
   BYTE *pcVar2;
   
-  sVar1 = strlen((Player *)p1);
+  sVar1 = strlen(p1);
   for (pcVar2 = p1 + sVar1; ((p1 < pcVar2 && (*pcVar2 != '.')) && (*pcVar2 != '/'));
       pcVar2 = pcVar2 + -1) {
   }
@@ -667,7 +667,7 @@ void FUN_567bc(UBYTE *p1,LONG p2)
   WORD sVar1;
   BYTE *p2_00;
   
-  sVar1 = strlen((Player *)p1);
+  sVar1 = strlen(p1);
   for (p2_00 = p1 + sVar1; ((p1 < p2_00 && (*p2_00 != '/')) && (*p2_00 != ':')); p2_00--)
   {
   }
@@ -688,7 +688,7 @@ void FUN_56806(UBYTE *p1,LONG p2)
   WORD sVar1;
   BYTE *pcVar2;
   
-  sVar1 = strlen((Player *)p1);
+  sVar1 = strlen(p1);
   for (pcVar2 = p1 + sVar1;
       (((p1 < pcVar2 && (*pcVar2 != '/')) && (*pcVar2 != ':')) && (*pcVar2 != '.'));
       pcVar2 = pcVar2 + -1) {
@@ -725,7 +725,7 @@ void FUN_56886(LONG p1,UBYTE *p2)
   BYTE *pcVar2;
   
   strcpy((LONG)p2,p1);
-  sVar1 = strlen((Player *)p2);
+  sVar1 = strlen(p2);
   for (pcVar2 = p2 + sVar1; ((p2 < pcVar2 && (*pcVar2 != '/')) && (*pcVar2 != ':'));
       pcVar2 = pcVar2 + -1) {
   }
@@ -748,7 +748,7 @@ void FUN_568da(UBYTE *p1,LONG p2)
   WORD sVar1;
   
   if (*p1 != '\0') {
-    sVar1 = strlen((Player *)p1);
+    sVar1 = strlen(p1);
     if ((p1[(LONG)sVar1 + -1] != '/') && (p1[(LONG)sVar1 + -1] != ':')) {
       FUN_5a8d6((LONG)p1,(LONG)LAB_56924 /* "/" */);
     }
@@ -787,7 +787,7 @@ WORD FUN_569ba(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_56a0e   [$56a0e, original module m55b50]
- * called from: FUN_2121e, FUN_280e0, FUN_2d49e, FUN_2f522, FUN_304a8, FUN_39666, FUN_39a7a, FUN_3abbe ...
+ * called from: ChooseMenu, FUN_2121e, FUN_280e0, FUN_2d49e, FUN_2f522, FUN_304a8, FUN_39666, FUN_3abbe ...
  */
 WORD FUN_56a0e(UBYTE *p1,UBYTE *p2)
 

@@ -24,15 +24,15 @@ BYTE FUN_12e80(Player *p1,UBYTE *p2)
     bVar2 = 0;
     if (p1->active != 0) {
       while ((bVar2 < 0x8d && (bVar1 == 0))) {
-        if ((p1->spellbook[(WORD)(UWORD)bVar2] & 0x80) != 0) {
+        if ((p1->memorized[(WORD)(UWORD)bVar2] & 0x80) != 0) {
           if (*p2 == '\0') {
-            p1->spellbook[bVar2] = p1->spellbook[bVar2] + 0x80;
+            p1->memorized[bVar2] = p1->memorized[bVar2] + 0x80;
             FUN_12bca(0);
-            FUN_44742(p1,(LONG)LAB_12f48 /* "has memorized" */,(UWORD)p1->spellbook[(WORD)(UWORD)bVar2]);
+            CastSpellMessage(p1,(LONG)LAB_12f48 /* "has memorized" */,(UWORD)p1->memorized[(WORD)(UWORD)bVar2]);
             *p2 = 1;
           }
           else {
-            bVar1 = SpellTable[(WORD)(p1->spellbook[(WORD)(UWORD)bVar2] & 0x7f)].spell_level;
+            bVar1 = SpellTable[(WORD)(p1->memorized[(WORD)(UWORD)bVar2] & 0x7f)].spell_level;
           }
         }
         bVar2++;
