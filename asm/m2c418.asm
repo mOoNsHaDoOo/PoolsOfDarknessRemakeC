@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2c5e8
+	xdef	_UpdateScreen
 	xdef	_PrintAt
 	xdef	_FUN_2cd42
 	xdef	_FUN_2cdbc
@@ -16,17 +16,17 @@
 	xref	_FUN_2c4c6
 	xref	_FUN_2c4f8
 	xref	_FUN_2c522
-	xref	_FUN_2c53c
-	xref	_FUN_2c564
-	xref	_FUN_2c57e
+	xref	_DrawOnFrontScreen
+	xref	_SetDrawMode
+	xref	_SetCurrentPicture
 	xref	_FUN_2c6f0
 	xref	_FUN_2c76c
 	xref	_FUN_2c7e4
 	xref	_FUN_2c804
 	xref	_FUN_2c8d6
 	xref	_FUN_2c900
-	xref	_FUN_2c956
-	xref	_FUN_2ca12
+	xref	_SaveScreenArea
+	xref	_RestoreScreenArea
 	xref	_FUN_2cad0
 	xref	_FUN_2cad2
 	xref	_FUN_2cad4
@@ -73,18 +73,18 @@
 
 ; _FUN_2c522 [$2c522-$2c53c] is implemented in C (src/)
 
-; _FUN_2c53c [$2c53c-$2c564] is implemented in C (src/)
+; _DrawOnFrontScreen [$2c53c-$2c564] is implemented in C (src/)
 
-; _FUN_2c564 [$2c564-$2c57e] is implemented in C (src/)
+; _SetDrawMode [$2c564-$2c57e] is implemented in C (src/)
 
-; _FUN_2c57e [$2c57e-$2c5e8] is implemented in C (src/)
+; _SetCurrentPicture [$2c57e-$2c5e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2c5e8   [$2c5e8]
-; called from: $70332, _AnimateMissile, _CenterOnCombatant, _CenterView, _CombatantFalls, _Draw3DView, _DrawOverheadMap, _FUN_1c7f4 ...
+; _UpdateScreen   [$2c5e8]
+; called from: $70332, _AnimateMissile, _CenterOnCombatant, _CenterView, _CheckSaveDisk, _CombatantFalls, _Draw3DView, _DrawOverheadMap ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2c5e8:
+_UpdateScreen:
 	link.w	a5,#$ffa0
 	movem.l	d2-d3,-(sp)
 	tst.b	_DAT_721b2(a4)
@@ -105,7 +105,7 @@ _LAB_2c5fe:
 	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70960(a4)                     ; far call -> _FUN_51b80
+	jsr	_ALV_70960(a4)                     ; far call -> _GlibEntryAddr
 	addq.w	#6,sp
 	addq.l	#8,d0
 	move.l	d0,-(sp)
@@ -162,7 +162,7 @@ _LAB_2c69c:
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70918(a4)                     ; far call -> _FUN_50890
+	jsr	_ALV_70918(a4)                     ; far call -> _LoadResourcePalette
 	addq.w	#8,sp
 _LAB_2c6ae:
 	bra.w	_LAB_2c6b4
@@ -187,7 +187,7 @@ _LAB_2c6dc:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70918(a4)                     ; far call -> _FUN_50890
+	jsr	_ALV_70918(a4)                     ; far call -> _LoadResourcePalette
 	addq.w	#6,sp
 _LAB_2c6e8:
 	clr.b	_DAT_721b3(a4)
@@ -205,9 +205,9 @@ _LAB_2c6e8:
 
 ; _FUN_2c900 [$2c900-$2c956] is implemented in C (src/)
 
-; _FUN_2c956 [$2c956-$2ca12] is implemented in C (src/)
+; _SaveScreenArea [$2c956-$2ca12] is implemented in C (src/)
 
-; _FUN_2ca12 [$2ca12-$2cad0] is implemented in C (src/)
+; _RestoreScreenArea [$2ca12-$2cad0] is implemented in C (src/)
 
 ; _FUN_2cad0 [$2cad0-$2cad2] is implemented in C (src/)
 
@@ -223,7 +223,7 @@ _LAB_2c6e8:
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _ChooseSaveSlot, _ChooseSpell ...
+; called from: $7036e, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _CheckSaveDisk, _ChooseSaveSlot ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:
@@ -238,7 +238,7 @@ _PrintAt:
 	pea	_LAB_2cd3c(pc)
 	pea	-55(a5)
 	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	tst.b	d3
 	lea	16(sp),sp
 	bne.w	_LAB_2cb56

@@ -7,7 +7,7 @@
 	xdef	_FUN_20560
 	xdef	_LAB_20710
 	xref	_LoadMonster
-	xref	_FUN_20608
+	xref	_LoadSprite
 	xref	_ALV_7078c
 	xref	_GameVars
 
@@ -104,7 +104,7 @@ _LAB_205fe:
 	movem.l	(sp)+,d2-d7
 	rts
 
-; _FUN_20608 [$20608-$2070a] is implemented in C (src/)
+; _LoadSprite [$20608-$2070a] is implemented in C (src/)
 _LAB_2070a:
 	dc.b	'SPRIT',0
 _LAB_20710:

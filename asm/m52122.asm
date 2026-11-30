@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_52122
+	xref	_LoadDecodeTable
 
 	section	text,code
 
-; _FUN_52122 [$52122-$5213a] is implemented in C (src/)
+; _LoadDecodeTable [$52122-$5213a] is implemented in C (src/)
 _LAB_5213a:
 	dc.b	'table.dec',0
 

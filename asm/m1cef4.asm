@@ -330,7 +330,7 @@ _FUN_1d248:
 	movem.l	d2-d5,-(sp)
 	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
 	clr.l	-(sp)
-	jsr	_ALV_7032a(a4)                     ; far call -> _FUN_2c57e
+	jsr	_ALV_7032a(a4)                     ; far call -> _SetCurrentPicture
 	move.w	#$17,-(sp)
 	move.w	#1,-(sp)
 	move.w	#$1fb0,-(sp)

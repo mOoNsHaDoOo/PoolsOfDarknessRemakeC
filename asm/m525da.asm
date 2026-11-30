@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_5277e
-	xref	_FUN_515ea
+	xref	_ResourceShift
 	xref	_FUN_525da
 	xref	_FUN_52658
 	xref	_FUN_526c6
@@ -82,7 +82,7 @@ _LAB_527c8:
 	movea.l	d0,a0
 	pea	16(a0)
 	move.w	d5,-(sp)
-	jsr	_FUN_515ea
+	jsr	_ResourceShift
 	move.w	d5,-(sp)
 	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d0,a2
@@ -124,7 +124,7 @@ _LAB_5286e:
 	move.l	d4,-(sp)
 	move.l	d6,-(sp)
 	move.w	d5,-(sp)
-	jsr	_FUN_515ea
+	jsr	_ResourceShift
 	lea	10(sp),sp
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5

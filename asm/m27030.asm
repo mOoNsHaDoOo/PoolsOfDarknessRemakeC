@@ -20,7 +20,7 @@
 	xref	_FUN_27032
 	xref	_FUN_27034
 	xref	_FUN_2716e
-	xref	_FUN_27180
+	xref	_CheckSaveDisk
 	xref	_ALV_70330
 	xref	_ALV_7036c
 	xref	_ALV_704c2
@@ -78,7 +78,7 @@ _LAB_270c2:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	22(sp),sp
 _LAB_270ee:
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	movem.l	(sp)+,d2
 	unlk	a5
 	rts
@@ -139,7 +139,7 @@ _FUN_2713c:
 
 ; _FUN_2716e [$2716e-$27180] is implemented in C (src/)
 
-; _FUN_27180 [$27180-$272ec] is implemented in C (src/)
+; _CheckSaveDisk [$27180-$272ec] is implemented in C (src/)
 _LAB_272ec:
 	dc.b	'write.me',0
 _LAB_272f5:

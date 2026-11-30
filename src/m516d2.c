@@ -9,13 +9,13 @@ extern volatile WORD DAT_752ac;
 extern volatile WORD DAT_752ae;
 extern volatile WORD DAT_752ba;
 extern volatile UBYTE DAT_752bc;
-extern volatile UBYTE DAT_77df0;
 extern __far BYTE LAB_51914[];
 extern __far BYTE LAB_5192e[];
+extern volatile UBYTE ResourceIndex;
 
 /*
  * FUN_516d2   [$516d2, original module m516d2]
- * called from: FUN_514fc, FUN_515ea, FUN_516e8
+ * called from: FUN_514fc, FUN_516e8, ResourceShift
  */
 void FUN_516d2(Player *p1,Player *p2,LONG p3)
 
@@ -44,7 +44,7 @@ BYTE FUN_51834(WORD p1)
   if (sVar1 == 0) {
     iVar2 = DAT_752ba;
     while (iVar2 = iVar2 + -1, -1 < iVar2) {
-      sVar1 = FUN_56968(&DAT_77df0,0x30,(WORD)(BYTE)(&DAT_752bc)[iVar2]);
+      sVar1 = FUN_56968(&ResourceIndex,0x30,(WORD)(BYTE)(&DAT_752bc)[iVar2]);
       if (0x2f < sVar1) {
         FUN_516e8((WORD)(BYTE)(&DAT_752bc)[iVar2]);
         return 1;
@@ -54,7 +54,7 @@ BYTE FUN_51834(WORD p1)
   else {
     iVar2 = DAT_752ba;
     while (iVar2 = iVar2 + -1, -1 < iVar2) {
-      sVar1 = FUN_56968(&DAT_77df0,0x30,iVar2);
+      sVar1 = FUN_56968(&ResourceIndex,0x30,iVar2);
       if (0x2f < sVar1) {
         FUN_516e8(iVar2);
         return 1;
@@ -65,16 +65,16 @@ BYTE FUN_51834(WORD p1)
 }
 
 /*
- * FUN_518d4   [$518d4, original module m516d2]
+ * CheckResourceId   [$518d4, original module m516d2]
  * called from: ResourceAddr
  */
-void FUN_518d4(WORD p1)
+void CheckResourceId(WORD p1)
 
 {
   if ((p1 < 0) || (0x2f < p1)) {
     ShowError((LONG)LAB_51914 /* "Invalid group number (%d)" */,p1);
   }
-  if (((WORD)(BYTE)(&DAT_77df0)[p1] & 0x80U) != 0) {
+  if (((WORD)(BYTE)(&ResourceIndex)[p1] & 0x80U) != 0) {
     ShowError((LONG)LAB_5192e /* "Refrencing a non-loaded group (%d)" */,p1);
   }
   return;

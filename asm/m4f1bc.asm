@@ -35,7 +35,7 @@ _FUN_4f1bc:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
+	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
 	lea	_FUN_4f3b6,a0
 	move.l	a0,_DAT_77de4(a4)
 	lea	30(sp),sp

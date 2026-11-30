@@ -26,13 +26,13 @@ void FUN_36cc8(LONG p1)
   DAT_779e0 = 0x5a;
   strcpy((LONG)auStack_53,DAT_74e2c);
   FUN_568da(auStack_53,p1);
-  FUN_4fa6e(0,auStack_53,0,FUN_36b78);
+  LoadFromDisk(0,auStack_53,0,FUN_36b78);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
       FUN_355c2(1);
     }
     else {
-      FUN_46cea(&LAB_36d5c /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);
+      LoadCombatSprites(&LAB_36d5c /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);
     }
   }
   CurrentPlayer = PartyList;

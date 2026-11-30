@@ -88,7 +88,7 @@ _FUN_55bee:
 
 ;----------------------------------------------------------------------
 ; _FormatTo   [$55c14]
-; called from: $70a46, _AskForDisk, _ChooseSaveSlot, _CombatMove, _DamagePlayer, _DebugPrintf, _FUN_21160, _FUN_26eea ...
+; called from: $70a46, _AskForDisk, _ChooseSaveSlot, _CombatMove, _DamagePlayer, _DebugPrintf, _FUN_21160, _FUN_27090 ...
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) addr
 ;----------------------------------------------------------------------
 _FormatTo:

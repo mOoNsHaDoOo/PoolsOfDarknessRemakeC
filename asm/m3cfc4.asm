@@ -50,7 +50,7 @@ _FUN_3cfc4:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70348(a4)                     ; far call -> _FUN_2c956
+	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
 	move.w	#$1d,-(sp)
 	clr.w	-(sp)
 	movea.l	_GameVars(a4),a0

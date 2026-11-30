@@ -51,7 +51,7 @@ void EclApproach(void)
 {
   if (GameVars->unk_037 != 0) {
     GameVars->unk_037--;
-    FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
+    LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
   }
   EclPC++;
   return;
@@ -193,7 +193,7 @@ void EclLoadFiles(void)
     GameVars->unk_003 = 0;
   }
   if ((bVar2 != 0xff) && (bVar2 != DAT_75f2c)) {
-    FUN_2bff6((UBYTE *)&DAT_77a4a);
+    FreePicture((UBYTE *)&DAT_77a4a);
     DAT_76951 = 0;
     LoadWallSet((UWORD)bVar2,0);
   }

@@ -170,9 +170,9 @@ void FUN_2f7ec(void)
   LONG lVar2;
   
   FUN_27034(5);
-  FUN_2c166(0x33);
+  SetPictureGroup(0x33);
   SelectDrawBuffer(0);
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   PlaySound(0x10);
   HidePointer();
   FUN_4e494(0);

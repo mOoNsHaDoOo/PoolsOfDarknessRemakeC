@@ -21,7 +21,7 @@
 	xref	_FUN_4e082
 	xref	_FUN_4e10a
 	xref	_FUN_4e120
-	xref	_FUN_4e1bc
+	xref	_LoadFrame
 	xref	_ALV_70594
 	xref	_ALV_70a20
 	xref	_ALV_70a26
@@ -223,7 +223,7 @@ _LAB_4df06:
 _LAB_4e1b8:
 	dc.b	$67,$65,$6e,$00
 
-; _FUN_4e1bc [$4e1bc-$4e214] is implemented in C (src/)
+; _LoadFrame [$4e1bc-$4e214] is implemented in C (src/)
 _LAB_4e214:
 	dc.b	'frame',0
 _LAB_4e21a:

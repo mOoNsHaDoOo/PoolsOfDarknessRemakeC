@@ -7,10 +7,10 @@
 	xdef	_FUN_2bff2
 	xdef	_LAB_2bff3
 	xdef	_LAB_2bff4
-	xdef	_FUN_2c16e
-	xref	_FUN_2bff6
+	xdef	_LoadPicture
+	xref	_FreePicture
 	xref	_FUN_2c020
-	xref	_FUN_2c166
+	xref	_SetPictureGroup
 	xref	_ALV_708e2
 	xref	_ALV_708fa
 	xref	_ALV_7092a
@@ -24,7 +24,7 @@
 	xref	_DAT_74d82
 	xref	_DAT_74d84
 	xref	_DAT_74d86
-	xref	_DAT_74d88
+	xref	_PictureSlots
 
 	section	text,code
 
@@ -38,18 +38,18 @@ _FUN_2bff2:
 _LAB_2bff3	equ	_FUN_2bff2+1
 _LAB_2bff4	equ	_FUN_2bff2+2
 
-; _FUN_2bff6 [$2bff6-$2c020] is implemented in C (src/)
+; _FreePicture [$2bff6-$2c020] is implemented in C (src/)
 
 ; _FUN_2c020 [$2c020-$2c166] is implemented in C (src/)
 
-; _FUN_2c166 [$2c166-$2c16e] is implemented in C (src/)
+; _SetPictureGroup [$2c166-$2c16e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2c16e   [$2c16e]
-; called from: $702f0, _DrawSkyGround, _FUN_2d8a0, _FUN_3084e, _FUN_3d8a4, _FUN_3dad4, _FUN_46bec, _FUN_46cea ...
+; _LoadPicture   [$2c16e]
+; called from: $702f0, _DrawSkyGround, _FUN_2d8a0, _FUN_3084e, _FUN_3d8a4, _FUN_3dad4, _FUN_46bec, _FUN_47084 ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_2c16e:
+_LoadPicture:
 	link.w	a5,#$ffa6
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -58,7 +58,7 @@ _FUN_2c16e:
 	tst.l	(a3)
 	beq.w	_LAB_2c18e
 	move.l	a3,-(sp)
-	jsr	_FUN_2bff6
+	jsr	_FreePicture
 	addq.w	#4,sp
 _LAB_2c18e:
 	moveq	#0,d2
@@ -74,7 +74,7 @@ _LAB_2c194:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_74d88(a4),a0
+	lea	_PictureSlots(a4),a0
 	tst.w	0(a0,d0.l)
 	bge.w	_LAB_2c192
 _LAB_2c1b0:
@@ -84,7 +84,7 @@ _LAB_2c1b0:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_74d88(a4),a0
+	lea	_PictureSlots(a4),a0
 	add.l	a0,d0
 	move.l	d0,(a3)
 	move.w	d2,d0
@@ -170,7 +170,7 @@ _LAB_2c2a6:
 	move.b	_DAT_721b0(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
+	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
 	lea	12(sp),sp
 _LAB_2c2c0:
 	bra.w	_LAB_2c2d8

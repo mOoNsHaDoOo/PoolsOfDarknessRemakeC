@@ -42,15 +42,15 @@ L_38ad0:
   FUN_38b72(sVar1);
   if (DAT_72365 != '\0') {
     BeginGadgets();
-    FUN_2c53c(1);
-    FUN_2c564(1);
+    DrawOnFrontScreen(1);
+    SetDrawMode(1);
     ClearStatusLine();
   }
   FUN_386a4(sVar1,p2,p3,(WORD)(BYTE)*p4,(WORD)DAT_72365);
   if (DAT_72365 != '\0') {
     DrawGadgets(1);
-    FUN_2c564(0);
-    FUN_2c5e8();
+    SetDrawMode(0);
+    UpdateScreen();
   }
   DAT_74f2c = DAT_72365;
   DAT_72365 = 0;

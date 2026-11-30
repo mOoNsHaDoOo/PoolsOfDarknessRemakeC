@@ -24,7 +24,9 @@ for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
 AGAINST = re.compile(r'^(".*"|&?[a-z]{1,2}Stack_\w+|0x[0-9a-f]*[1-9a-f][0-9a-f]*|[1-9]\d*|&DAT_\w+|&LAB_\w+|&s_\w+)$')
 # generic memory/string/file functions: any pointer goes there
 GENERIC = {'MoveMem', 'SetMem', 'ClearMem', 'strcpy', 'strlen', 'StrLength', 'FormatTo',
-           'FormatText', 'FileRead', 'PrintAt', 'PrintTextBox', 'PoolAlloc', 'PoolFree'}
+           'FormatText', 'FileRead', 'PrintAt', 'PrintTextBox', 'PoolAlloc', 'PoolFree',
+           'HuffmanDecode', 'UnpackLZ', 'UnpackLZBlock', 'UnpackBits', 'GlibEntryAddr', 'GlibEntrySize',
+           'ImageHeader', 'GlibUnpackEntry', 'ResourceShift', 'ReverseBytes'}
 for nm in GENERIC:
     if nm in fnaddr:
         VARIADIC.add(fnaddr[nm])

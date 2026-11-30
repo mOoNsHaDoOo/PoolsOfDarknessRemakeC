@@ -6,7 +6,7 @@
 
 	xdef	_FreeBlockMemory
 	xdef	_FUN_50d58
-	xref	_FUN_512a4
+	xref	_ResetResources
 	xref	_FUN_51834
 	xref	_FUN_567bc
 	xref	_ALV_7088e
@@ -23,8 +23,8 @@
 	xref	_DAT_752bc
 	xref	_DAT_752bd
 	xref	_DAT_752ec
-	xref	_DAT_77df0
-	xref	_DAT_77e20
+	xref	_ResourceIndex
+	xref	_ResourceTable
 
 	section	text,code
 
@@ -35,18 +35,18 @@
 ;----------------------------------------------------------------------
 _FreeBlockMemory:
 	clr.l	-(sp)
-	jsr	_FUN_512a4
+	jsr	_ResetResources
 	move.l	_DAT_752b6(a4),d0
-	sub.l	_DAT_77e20(a4),d0
+	sub.l	_ResourceTable(a4),d0
 	move.l	d0,-(sp)
-	move.l	_DAT_77e20(a4),-(sp)
+	move.l	_ResourceTable(a4),-(sp)
 	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
 	lea	12(sp),sp
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_50d58   [$50d58]
-; called from: $7092c, _FUN_26eea, _FUN_2c16e, _FUN_2c2f0, _FUN_513ea, _FUN_51a2a, _FUN_5271e
+; called from: $7092c, _FUN_2c2f0, _FUN_513ea, _FUN_51a2a, _FUN_5271e, _LoadDataFile, _LoadPicture
 ; stack parameters: 4(sp) long, 8(sp) word
 ;----------------------------------------------------------------------
 _FUN_50d58:
@@ -68,12 +68,12 @@ _LAB_50d80:
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#6,sp
 _LAB_50d8c:
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	btst	#7,d0
 	bne.w	_LAB_50dc0
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	muls.w	#$e,d0
@@ -98,7 +98,7 @@ _LAB_50dc4:
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_50e18
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	d3,0(a0,d2.w)
 	move.w	d3,-(sp)
 	move.w	_DAT_752ba(a4),-(sp)
@@ -141,7 +141,7 @@ _LAB_50e44:
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	_DAT_752bb(a4),0(a0,d2.w)
 	move.w	_DAT_752ba(a4),-(sp)
 	pea	_DAT_752bd(a4)
@@ -153,11 +153,11 @@ _LAB_50e44:
 	subq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.w	_DAT_752ba(a4),d1
 	ext.l	d1
 	asl.l	#2,d1
-	lea	_DAT_77e20(a4),a1
+	lea	_ResourceTable(a4),a1
 	move.l	0(a0,d0.l),0(a1,d1.l)
 	move.w	_DAT_752ba(a4),-(sp)
 	move.w	_DAT_752b0(a4),-(sp)

@@ -6,11 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile WORD DAT_752ba;
-extern volatile ULONG DAT_77e20;
+extern volatile ULONG ResourceTable;
 
 /*
  * FUN_50f04   [$50f04, original module m50f04]
- * called from: FUN_26eea, FUN_5271e
+ * called from: FUN_5271e, LoadDataFile
  */
 LONG FUN_50f04(LONG p1,WORD p2)
 
@@ -19,11 +19,11 @@ LONG FUN_50f04(LONG p1,WORD p2)
   LONG lVar2;
   BYTE cVar3;
   
-  lVar1 = (&DAT_77e20)[DAT_752ba];
-  lVar2 = (&DAT_77e20)[DAT_752ba + -1];
+  lVar1 = (&ResourceTable)[DAT_752ba];
+  lVar2 = (&ResourceTable)[DAT_752ba + -1];
   cVar3 = FUN_511f0((LONG)p2);
   if (cVar3 != '\0') {
-    MoveMem((UBYTE *)p1,(UBYTE *)((&DAT_77e20)[DAT_752ba + -1] + (lVar1 - lVar2)),
+    MoveMem((UBYTE *)p1,(UBYTE *)((&ResourceTable)[DAT_752ba + -1] + (lVar1 - lVar2)),
             p2 + 1);
   }
   return (ULONG)(cVar3 != '\0');

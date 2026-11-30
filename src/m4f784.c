@@ -12,7 +12,7 @@ extern __far BYTE LAB_4f846[];
 
 /*
  * FUN_4f784   [$4f784, original module m4f784]
- * called from: FUN_4f84c
+ * called from: TryLoadFile
  */
 LONG FUN_4f784(WORD p1)
 
@@ -28,7 +28,7 @@ LONG FUN_4f784(WORD p1)
 
 /*
  * FUN_4f7b0   [$4f7b0, original module m4f784]
- * called from: FUN_4f84c, FUN_4fbaa
+ * called from: FUN_4fbaa, TryLoadFile
  */
 void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
 

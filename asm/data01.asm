@@ -55,8 +55,8 @@
 	xref	_FUN_23c32
 	xref	_AgeClouds
 	xref	_FUN_26e2a
-	xref	_FUN_26e66
-	xref	_FUN_26eea
+	xref	_SetLoadGroup
+	xref	_LoadDataFile
 	xref	_FUN_27032
 	xref	_FUN_27034
 	xref	_FUN_273d8
@@ -122,9 +122,9 @@ _ALV_70174:
 _ALV_7017a:
 	jmp	_FUN_26e2a
 _ALV_70180:
-	jmp	_FUN_26e66
+	jmp	_SetLoadGroup
 _ALV_70186:
-	jmp	_FUN_26eea
+	jmp	_LoadDataFile
 _ALV_7018c:
 	jmp	_FUN_27032
 _ALV_70192:

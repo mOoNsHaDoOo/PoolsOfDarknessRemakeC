@@ -35,7 +35,7 @@ void FUN_4e220(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_4e29c   [$4e29c, original module m4e220]
- * called from: FUN_307cc, FUN_38cec, FUN_4e2f2, FUN_4e304, FUN_4fa6e, FUN_57542, FUN_575e0, FUN_57648 ...
+ * called from: FUN_307cc, FUN_38cec, FUN_4e2f2, FUN_4e304, FUN_57542, FUN_575e0, FUN_57648, LoadFromDisk ...
  */
 BYTE FUN_4e29c(void)
 
@@ -52,7 +52,7 @@ BYTE FUN_4e29c(void)
 
 /*
  * FUN_4e2be   [$4e2be, original module m4e220]
- * called from: FUN_307cc, FUN_489d2, FUN_4e2f2, FUN_4e340, FUN_4ed8a, FUN_4fa6e, ShowError
+ * called from: FUN_307cc, FUN_489d2, FUN_4e2f2, FUN_4e340, FUN_4ed8a, LoadFromDisk, ShowError
  */
 void FUN_4e2be(void)
 
@@ -74,7 +74,7 @@ void FUN_4e2be(void)
 
 /*
  * FUN_4e2f2   [$4e2f2, original module m4e220]
- * called from: FUN_2d49e, FUN_4ed36, FUN_4f84c
+ * called from: FUN_2d49e, FUN_4ed36, TryLoadFile
  */
 void FUN_4e2f2(void)
 
@@ -114,7 +114,7 @@ void FUN_4e304(WORD p1)
 
 /*
  * FUN_4e376   [$4e376, original module m4e220]
- * called from: FUN_4e6aa, FUN_4ea98, FUN_4ed36, FUN_4ed8a, FUN_4f84c, FUN_4fa6e
+ * called from: FUN_4e6aa, FUN_4ea98, FUN_4ed36, FUN_4ed8a, LoadFromDisk, TryLoadFile
  */
 void FUN_4e376(void)
 
@@ -303,7 +303,7 @@ void PrintAtColour(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
 /*
  * ShowError   [$4e5b8, original module m4e220]
- * called from: AddUiGadget, FUN_26eea, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4e67c, FUN_4f100, FUN_4f354 ...
+ * called from: AddUiGadget, CheckResourceId, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4e67c, FUN_4f100, FUN_4f354 ...
  */
 void ShowError(LONG p1,...)
 

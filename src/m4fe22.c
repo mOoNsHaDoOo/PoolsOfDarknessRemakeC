@@ -20,27 +20,27 @@ extern volatile WORD DAT_752aa;
 extern __far BYTE LAB_5091e[];
 
 /*
- * FUN_4fe22   [$4fe22, original module m4fe22]
- * called from: FUN_51fa4, FUN_521e6, FUN_52290
+ * TextHuffmanTable   [$4fe22, original module m4fe22]
+ * called from: BuildTextHuffman, GlibReadText, GlibUnpackEntry
  */
-LONG FUN_4fe22(void)
+LONG TextHuffmanTable(void)
 
 {
   return DAT_73894;
 }
 
 /*
- * FUN_4fe28   [$4fe28, original module m4fe22]
- * called from: DrawPicture, FUN_4fed6, FUN_50632, FUN_5070c, FUN_50890, FUN_5093a, FUN_50a30, FUN_50b16
+ * ImageHeader   [$4fe28, original module m4fe22]
+ * called from: DrawPicture, FUN_4fed6, FUN_50632, FUN_5070c, FUN_5093a, FUN_50a30, FUN_50b16, LoadResourcePalette
  */
-LONG FUN_4fe28(Player *p1,WORD p2,LONG p3)
+LONG ImageHeader(UBYTE *p1,WORD p2,LONG p3)
 
 {
   if (-1 < p2) {
-    p1 = (Player *)FUN_51b80(p1,p2);
+    p1 = (UBYTE *)GlibEntryAddr(p1,p2);
   }
-  MoveMem((UBYTE *)p1,(UBYTE *)p3,8);
-  return (LONG)&p1->items;
+  MoveMem(p1,(UBYTE *)p3,8);
+  return (LONG)(p1 + 8);
 }
 
 /*
@@ -103,7 +103,7 @@ void FUN_4fed6(WORD p1,UBYTE *p2)
   p3_00 = ((WORD *)((UBYTE *)frame_ + 0));
   p2_00 = -1;
   lVar1 = ResourceAddr(p1);
-  p3 = (UBYTE *)FUN_4fe28((Player *)(p2 + lVar1),p2_00,(LONG)p3_00);
+  p3 = (UBYTE *)ImageHeader(p2 + lVar1,p2_00,(LONG)p3_00);
   if (p3 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) == 1) {
       FUN_4feb0((WORD)((ULONG)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])) >> 0x10),
@@ -118,11 +118,11 @@ void FUN_4fed6(WORD p1,UBYTE *p2)
 }
 
 /*
- * FUN_4ff78   [$4ff78, original module m4fe22]
+ * DrawImageBits   [$4ff78, original module m4fe22]
  * called from: FUN_5024e
  */
-void FUN_4ff78(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9
-              )
+void DrawImageBits(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,
+                  WORD p9)
 
 {
   UWORD uVar1;
@@ -207,7 +207,7 @@ void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
   
   p1_00 = p3;
   VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  p1_01 = (Player *)FUN_4fe28((Player *)p1_00,p4,(LONG)&(*(WORD *)((UBYTE *)frame_ + 8)));
+  p1_01 = (Player *)ImageHeader(p1_00,p4,(LONG)&(*(WORD *)((UBYTE *)frame_ + 8)));
   if (p1_01 != (Player *)0x0) {
     p1 = p1 - (*(WORD *)((UBYTE *)frame_ + 10));
     p2 = p2 - (*(WORD *)((UBYTE *)frame_ + 12));
@@ -279,7 +279,7 @@ void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG 
   UBYTE *puVar2;
   LONG lVar3;
   LONG lVar4;
-  Player *p1_02;
+  UBYTE *p1_02;
   LONG lVar5;
   UWORD uVar6;
   WORD sVar7;
@@ -292,8 +292,8 @@ void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG 
   puVar1 = p5;
   p3_00 = &(*(WORD *)((UBYTE *)frame_ + 0));
   sVar7 = p4;
-  p1_02 = (Player *)ResourceAddr(p3);
-  lVar5 = FUN_4fe28(p1_02,sVar7,(LONG)p3_00);
+  p1_02 = (UBYTE *)ResourceAddr(p3);
+  lVar5 = ImageHeader(p1_02,sVar7,(LONG)p3_00);
   if (lVar5 != 0) {
     VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
     p2 = p2 - (*(WORD *)((UBYTE *)frame_ + 4));
@@ -327,7 +327,6 @@ void FUN_5070c(WORD p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_9=-$9, local_7=-$7, local_6=-$6, local_5=-$5 */
-  Player *p1_00;
   UBYTE *puVar1;
   UWORD uVar2;
   WORD sVar3;
@@ -340,8 +339,8 @@ void FUN_5070c(WORD p1,WORD p2)
 
   
   p3 = &(*(UWORD *)((UBYTE *)frame_ + 0));
-  p1_00 = (Player *)ResourceAddr(p1);
-  puVar1 = (UBYTE *)FUN_4fe28(p1_00,p2,(LONG)p3);
+  puVar1 = (UBYTE *)ResourceAddr(p1);
+  puVar1 = (UBYTE *)ImageHeader(puVar1,p2,(LONG)p3);
   if (puVar1 != (UBYTE *)0x0) {
     iVar6 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * (*(UWORD *)((UBYTE *)frame_ + 0));
     uVar2 = PixelByteShift();
@@ -411,26 +410,25 @@ void FUN_5070c(WORD p1,WORD p2)
 }
 
 /*
- * FUN_50890   [$50890, original module m4fe22]
- * called from: FUN_2c5e8, FUN_2d8a0
+ * LoadResourcePalette   [$50890, original module m4fe22]
+ * called from: FUN_2d8a0, UpdateScreen
  */
-void FUN_50890(WORD p1,WORD p2,WORD p3,WORD p4)
+void LoadResourcePalette(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
     LONG frame_[199];   /* original stack frame: auStack_30c=-$30c, auStack_c=-$c, local_5=-$5 */
-  Player *p1_00;
-  UBYTE *p1_01;
+  UBYTE *puVar1;
   WORD p2_00;
   UBYTE *p3_00;
 
   
   p3_00 = ((UBYTE *)((UBYTE *)frame_ + 768));
   p2_00 = p2;
-  p1_00 = (Player *)ResourceAddr(p1);
-  p1_01 = (UBYTE *)FUN_4fe28(p1_00,p2_00,(LONG)p3_00);
-  if (p1_01 != (UBYTE *)0x0) {
+  puVar1 = (UBYTE *)ResourceAddr(p1);
+  puVar1 = (UBYTE *)ImageHeader(puVar1,p2_00,(LONG)p3_00);
+  if (puVar1 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 775)) & 0xf) == 8) {
-      MoveMem(p1_01,((UBYTE *)((UBYTE *)frame_ + 0)),0x300);
+      MoveMem(puVar1,((UBYTE *)((UBYTE *)frame_ + 0)),0x300);
       if ((BYTE)p3 == '\0') {
         SetPalette((LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
       }

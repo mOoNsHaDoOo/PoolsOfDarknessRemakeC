@@ -10,7 +10,7 @@ extern __far BYTE LAB_3dab4[];
 
 /*
  * FUN_3da52   [$3da52, original module m3da24_1]
- * called from: FUN_20608
+ * called from: LoadSprite
  */
 void FUN_3da52(WORD p1)
 
@@ -21,9 +21,9 @@ void FUN_3da52(WORD p1)
   }
   if (DAT_77436 != (UBYTE *)0x0) {
     FUN_2c4f8(3,3,p1 & 0xff,DAT_77436);
-    FUN_2c57e(DAT_77436);
+    SetCurrentPicture(DAT_77436);
     FUN_3d7d0(300);
-    FUN_2c5e8();
+    UpdateScreen();
   }
   return;
 }

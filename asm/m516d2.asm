@@ -9,14 +9,14 @@
 	xdef	_LAB_5192e
 	xref	_FUN_516d2
 	xref	_FUN_51834
-	xref	_FUN_518d4
+	xref	_CheckResourceId
 	xref	_ALV_70a20
 	xref	_ALV_70be8
 	xref	_DAT_752ba
 	xref	_DAT_752bc
 	xref	_DAT_752ec
-	xref	_DAT_77df0
-	xref	_DAT_77e20
+	xref	_ResourceIndex
+	xref	_ResourceTable
 
 	section	text,code
 
@@ -24,7 +24,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_516e8   [$516e8]
-; called from: _FUN_512a4, _FUN_51834
+; called from: _FUN_51834, _ResetResources
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_516e8:
@@ -32,21 +32,21 @@ _FUN_516e8:
 	move.w	16(sp),d3
 	moveq	#0,d2
 _LAB_516f2:
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	cmp.w	d3,d0
 	bne.w	_LAB_5170c
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	#$ff,0(a0,d2.w)
 	bra.w	_LAB_51722
 _LAB_5170c:
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	cmp.w	d3,d0
 	ble.w	_LAB_51722
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	adda.w	d2,a0
 	subq.b	#1,(a0)
 _LAB_51722:
@@ -93,12 +93,12 @@ _LAB_51788:
 	addq.w	#2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.w	d2,d1
 	addq.w	#1,d1
 	ext.l	d1
 	asl.l	#2,d1
-	lea	_DAT_77e20(a4),a1
+	lea	_ResourceTable(a4),a1
 	move.l	0(a0,d0.l),d0
 	sub.l	0(a1,d1.l),d0
 	move.l	d0,d4
@@ -106,26 +106,26 @@ _LAB_51788:
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	move.w	d2,d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_FUN_516d2
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	movea.l	d4,a1
 	adda.l	0(a0,d0.l),a1
 	move.w	d2,d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.l	a1,0(a0,d0.l)
 	move.w	d2,d0
 	addq.w	#1,d0
@@ -153,7 +153,7 @@ _LAB_51816:
 
 ; _FUN_51834 [$51834-$518d4] is implemented in C (src/)
 
-; _FUN_518d4 [$518d4-$51914] is implemented in C (src/)
+; _CheckResourceId [$518d4-$51914] is implemented in C (src/)
 _LAB_51914:
 	dc.b	'Invalid group number (%d)',0
 _LAB_5192e:

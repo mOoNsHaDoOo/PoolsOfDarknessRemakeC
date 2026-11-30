@@ -60,7 +60,7 @@ void FUN_4724e(void)
   
   iVar1 = 0;
   do {
-    FUN_2bff6(&DAT_77a5c + (LONG)iVar1 * 4);
+    FreePicture(&DAT_77a5c + (LONG)iVar1 * 4);
     iVar1++;
   } while (iVar1 < 4);
   return;

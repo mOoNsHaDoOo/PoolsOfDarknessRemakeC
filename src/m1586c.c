@@ -191,7 +191,7 @@ void StartCombat(void)
   cVar1 = CombatantY(PartyList);
   *(WORD *)(Combatants + 4) = cVar1 + -3;
   CenterViewOnCursor();
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   for (local_8 = PartyList; local_8 != (Player *)0x0; local_8 = local_8->next) {
     local_8->turn->turned_undead = 0;
     TriggerEvent(8,(UBYTE *)&local_8);

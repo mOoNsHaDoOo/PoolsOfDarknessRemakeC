@@ -10,10 +10,10 @@ extern volatile LONG DAT_752b6;
 extern volatile WORD DAT_752ba;
 extern volatile UBYTE DAT_752bc;
 extern volatile UBYTE DAT_752bd;
-extern volatile UBYTE DAT_77df0;
-extern volatile ULONG DAT_77e20;
 extern __far BYTE LAB_5169e[];
 extern __far BYTE LAB_516ba[];
+extern volatile UBYTE ResourceIndex;
+extern volatile ULONG ResourceTable;
 
 /*
  * FUN_511f0   [$511f0, original module m511f0]
@@ -30,10 +30,10 @@ BYTE FUN_511f0(LONG p1)
     cVar2 = '\0';
   }
   else {
-    (&DAT_77e20)[DAT_752ba] = (&DAT_77e20)[DAT_752ba] + p1;
-    lVar1 = FUN_5144c(-1);
+    (&ResourceTable)[DAT_752ba] = (&ResourceTable)[DAT_752ba] + p1;
+    lVar1 = ResourceSize(-1);
     if (lVar1 < DAT_752b2) {
-      DAT_752b2 = FUN_5144c(-1);
+      DAT_752b2 = ResourceSize(-1);
     }
     cVar2 = 1;
   }
@@ -52,8 +52,8 @@ void FUN_5124e(void)
   DAT_752ba = DAT_752ba + -1;
   iVar1 = 0;
   do {
-    if ((BYTE)(&DAT_77df0)[iVar1] == DAT_752ba) {
-      (&DAT_77df0)[iVar1] = 0xff;
+    if ((BYTE)(&ResourceIndex)[iVar1] == DAT_752ba) {
+      (&ResourceIndex)[iVar1] = 0xff;
     }
     iVar1++;
   } while (iVar1 < 0x30);
@@ -62,13 +62,13 @@ void FUN_5124e(void)
 }
 
 /*
- * FUN_51294   [$51294, original module m511f0]
- * called from: FUN_26eea, FUN_2bff6, FUN_2c020, FUN_4892e, FUN_4e1bc
+ * FreeResource   [$51294, original module m511f0]
+ * called from: FUN_2c020, FUN_4892e, FreePicture, LoadDataFile, LoadFrame
  */
-WORD FUN_51294(WORD p1)
+WORD FreeResource(WORD p1)
 
 {
-  (&DAT_77df0)[p1] = 0xff;
+  (&ResourceIndex)[p1] = 0xff;
   return p1;
 }
 
@@ -107,14 +107,14 @@ BYTE FUN_51328(WORD p1,LONG p2)
     }
     p2 = lVar2 - lVar1;
   }
-  lVar1 = (&DAT_77e20)[DAT_752ba];
-  lVar2 = (&DAT_77e20)[DAT_752ba + -1];
+  lVar1 = (&ResourceTable)[DAT_752ba];
+  lVar2 = (&ResourceTable)[DAT_752ba + -1];
   cVar5 = FUN_511f0(p2 + (WORD)(UWORD)((p2 & 1U) != 0));
   if (cVar5 == '\0') {
     bVar6 = false;
   }
   else {
-    uVar4 = FileReadLong(p1,(&DAT_77e20)[DAT_752ba + -1] + (lVar1 - lVar2),p2);
+    uVar4 = FileReadLong(p1,(&ResourceTable)[DAT_752ba + -1] + (lVar1 - lVar2),p2);
     bVar6 = uVar4 == p2;
   }
   return bVar6;
@@ -130,27 +130,27 @@ void FUN_513ea(WORD p1,UBYTE *p2,WORD p3)
   
   cVar1 = FUN_50d58((LONG)p2,p3);
   if (cVar1 == '\0') {
-    FUN_4fa6e((WORD)(BYTE)p1,p2,0,FUN_51318);
+    LoadFromDisk((WORD)(BYTE)p1,p2,0,FUN_51318);
   }
   return;
 }
 
 /*
  * ResourceAddr   [$51420, original module m511f0]
- * called from: DrawResourcePicture, FUN_26eea, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c57e, FUN_2c5e8, FUN_2c6f0 ...
+ * called from: DrawResourcePicture, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c6f0, FUN_2c76c, FUN_2c7e4, FUN_2c804 ...
  */
 LONG ResourceAddr(WORD p1)
 
 {
-  FUN_518d4(p1);
-  return (&DAT_77e20)[(WORD)(BYTE)(&DAT_77df0)[p1]];
+  CheckResourceId(p1);
+  return (&ResourceTable)[(WORD)(BYTE)(&ResourceIndex)[p1]];
 }
 
 /*
- * FUN_5144c   [$5144c, original module m511f0]
- * called from: FUN_26eea, FUN_2c57e, FUN_50f72, FUN_511f0, FUN_514fc, FUN_515ea, FUN_519c2
+ * ResourceSize   [$5144c, original module m511f0]
+ * called from: FUN_50f72, FUN_511f0, FUN_514fc, FUN_519c2, LoadDataFile, ResourceShift, SetCurrentPicture
  */
-LONG FUN_5144c(WORD p1)
+LONG ResourceSize(WORD p1)
 
 {
   WORD sVar2;
@@ -158,19 +158,19 @@ LONG FUN_5144c(WORD p1)
   WORD p3;
   
   if (p1 < 0) {
-    lVar1 = DAT_752b6 - DAT_77e20;
+    lVar1 = DAT_752b6 - ResourceTable;
     if (p1 != -2) {
       for (p3 = 0; p3 < DAT_752ba; p3++) {
-        sVar2 = FUN_56968(&DAT_77df0,0x30,p3);
+        sVar2 = FUN_56968(&ResourceIndex,0x30,p3);
         if (sVar2 < 0x30) {
-          lVar1 = lVar1 - ((&DAT_77e20)[p3 + 1] - (&DAT_77e20)[p3]);
+          lVar1 = lVar1 - ((&ResourceTable)[p3 + 1] - (&ResourceTable)[p3]);
         }
       }
     }
   }
-  else if ((p1 < 0x30) && (((WORD)(BYTE)(&DAT_77df0)[p1] & 0x80U) == 0)) {
-    lVar1 = (&DAT_77e20)[(BYTE)(&DAT_77df0)[p1] + 1] -
-            (&DAT_77e20)[(WORD)(BYTE)(&DAT_77df0)[p1]];
+  else if ((p1 < 0x30) && (((WORD)(BYTE)(&ResourceIndex)[p1] & 0x80U) == 0)) {
+    lVar1 = (&ResourceTable)[(BYTE)(&ResourceIndex)[p1] + 1] -
+            (&ResourceTable)[(WORD)(BYTE)(&ResourceIndex)[p1]];
   }
   else {
     lVar1 = 0;
@@ -179,24 +179,23 @@ LONG FUN_5144c(WORD p1)
 }
 
 /*
- * FUN_515ea   [$515ea, original module m511f0]
- * called from: FUN_52290, FUN_5277e, FUN_528be, FUN_529c6
+ * ResourceShift   [$515ea, original module m511f0]
+ * called from: FUN_5277e, FUN_528be, FUN_529c6, GlibUnpackEntry
  */
-void FUN_515ea(WORD p1,Player *p2,LONG p3)
+void ResourceShift(WORD p1,LONG p2,LONG p3)
 
 {
   LONG lVar1;
   BYTE cVar3;
   LONG lVar2;
-  Player *pPVar4;
   
-  lVar1 = FUN_5144c(p1);
-  if (((LONG)p2 < 0) || (lVar1 < (LONG)p2)) {
+  lVar1 = ResourceSize(p1);
+  if ((p2 < 0) || (lVar1 < p2)) {
     ShowError((LONG)LAB_5169e /* "FCInsDel: Invalid offset %l" */,(LONG)p2);
   }
   else {
     if (p3 < 0) {
-      if (lVar1 < (LONG)p2 - p3) {
+      if (lVar1 < p2 - p3) {
         ShowError((LONG)LAB_516ba /* "FCInsDel: bad length %l" */,(LONG)p3);
         return;
       }
@@ -209,14 +208,13 @@ void FUN_515ea(WORD p1,Player *p2,LONG p3)
     }
     if (p3 < 0) {
       lVar2 = ResourceAddr(p1);
-      pPVar4 = (Player *)((LONG)p2->readied + lVar2 + -0xc);
-      FUN_516d2((Player *)((LONG)pPVar4 - p3),pPVar4,p3 + (lVar1 - (LONG)p2));
+      FUN_516d2((Player *)((lVar2 + p2) - p3),(Player *)(lVar2 + p2),p3 + (lVar1 - p2));
     }
     FUN_514fc(p1,p3);
     if (0 < p3) {
       lVar2 = ResourceAddr(p1);
-      pPVar4 = (Player *)((LONG)p2->readied + lVar2 + -0xc);
-      FUN_516d2(pPVar4,(Player *)((LONG)pPVar4->readied + p3 + -0xc),lVar1 - (LONG)p2);
+      FUN_516d2((Player *)(lVar2 + p2),
+                (Player *)((LONG)((Player *)(lVar2 + p2))->readied + p3 + -0xc),lVar1 - p2);
     }
   }
   return;

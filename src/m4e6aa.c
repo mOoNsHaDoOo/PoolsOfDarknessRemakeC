@@ -241,7 +241,7 @@ BYTE FUN_4f008(void)
 
 /*
  * FUN_4f05e   [$4f05e, original module m4e6aa]
- * called from: FUN_3d7d0, FUN_4e2f2, FUN_4e304, FUN_4e340, FUN_4e376, FUN_4fa6e, PlaySound
+ * called from: FUN_3d7d0, FUN_4e2f2, FUN_4e304, FUN_4e340, FUN_4e376, LoadFromDisk, PlaySound
  */
 void FUN_4f05e(void)
 

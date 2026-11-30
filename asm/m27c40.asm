@@ -86,7 +86,7 @@ _LoadGameMenu:
 	addq.w	#2,sp
 _LAB_27c72:
 	move.w	#1,-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _FUN_2c564
+	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
 	cmpi.w	#$b,d2
 	addq.w	#2,sp
 	bgt.w	_LAB_27c88
@@ -94,7 +94,7 @@ _LAB_27c72:
 	bra.w	_LAB_27c92
 _LAB_27c88:
 	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)                     ; far call -> _FUN_2c53c
+	jsr	_ALV_7031e(a4)                     ; far call -> _DrawOnFrontScreen
 	addq.w	#2,sp
 _LAB_27c92:
 	tst.l	_CurrentPlayer(a4)

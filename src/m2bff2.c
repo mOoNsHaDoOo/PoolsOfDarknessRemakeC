@@ -13,15 +13,15 @@ extern volatile WORD DAT_74d84;
 extern volatile WORD DAT_74d86;
 
 /*
- * FUN_2bff6   [$2bff6, original module m2bff2]
- * called from: DrawSkyGround, EclLoadFiles, FUN_1349a, FUN_2c16e, FUN_2c384, FUN_2d8a0, FUN_3084e, FUN_3da24 ...
+ * FreePicture   [$2bff6, original module m2bff2]
+ * called from: DrawSkyGround, EclLoadFiles, FUN_1349a, FUN_2c384, FUN_2d8a0, FUN_3084e, FUN_3da24, FUN_3db74 ...
  */
-void FUN_2bff6(UBYTE *p1)
+void FreePicture(UBYTE *p1)
 
 {
   if (*(LONG *)p1 != 0) {
     if (-1 < **(WORD **)p1) {
-      FUN_51294(**(WORD **)p1);
+      FreeResource(**(WORD **)p1);
     }
     **(UWORD **)p1 = 0xffff;
     *(ULONG *)p1 = 0;
@@ -31,7 +31,7 @@ void FUN_2bff6(UBYTE *p1)
 
 /*
  * FUN_2c020   [$2c020, original module m2bff2]
- * called from: FUN_2c16e, FUN_2c2f0
+ * called from: FUN_2c2f0, LoadPicture
  */
 LONG FUN_2c020(WORD p1)
 
@@ -58,8 +58,8 @@ LONG FUN_2c020(WORD p1)
       FUN_5277e(DAT_74d84,0,0);
       cVar3 = FUN_52abe(p1,lVar1,DAT_74d84,0,0x54494c45);
       if (cVar3 == '\0') {
-        FUN_51294(DAT_74d84);
-        FUN_512a4(DAT_74d7e);
+        FreeResource(DAT_74d84);
+        ResetResources(DAT_74d7e);
         return 0;
       }
       if (DAT_74d7c == 2) {
@@ -68,8 +68,8 @@ LONG FUN_2c020(WORD p1)
         if (((lVar1 < 0) || (sVar2 = FUN_51db6(p1,DAT_74d86 + 0x80), sVar2 < 1)) ||
            ((lVar1 = FUN_51e4e(p1,sVar2), lVar1 < 0 ||
             (cVar3 = FUN_52abe(p1,lVar1,DAT_74d84,1,0x54494c45), cVar3 == '\0')))) {
-          FUN_51294(DAT_74d84);
-          FUN_512a4(DAT_74d7e);
+          FreeResource(DAT_74d84);
+          ResetResources(DAT_74d7e);
           return 0;
         }
       }
@@ -80,10 +80,10 @@ LONG FUN_2c020(WORD p1)
 }
 
 /*
- * FUN_2c166   [$2c166, original module m2bff2]
- * called from: DrawSkyGround, FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_46cea ...
+ * SetPictureGroup   [$2c166, original module m2bff2]
+ * called from: DrawSkyGround, FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_47084 ...
  */
-void FUN_2c166(WORD p1)
+void SetPictureGroup(WORD p1)
 
 {
   DAT_721b0 = (UBYTE)p1;

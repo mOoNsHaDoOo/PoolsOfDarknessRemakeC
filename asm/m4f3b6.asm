@@ -254,7 +254,7 @@ _LAB_4f5e6:
 
 ;----------------------------------------------------------------------
 ; _AskForDisk   [$4f5ee]
-; called from: _FUN_4f84c, _FUN_4fa6e
+; called from: _LoadFromDisk, _TryLoadFile
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
 _AskForDisk:

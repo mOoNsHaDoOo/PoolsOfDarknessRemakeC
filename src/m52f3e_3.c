@@ -12,7 +12,7 @@ extern UBYTE Palette;
 
 /*
  * SetPaletteSwap   [$53e98, original module m52f3e_3]
- * called from: FUN_2c5e8, FUN_2c76c, FUN_50890
+ * called from: FUN_2c76c, LoadResourcePalette, UpdateScreen
  */
 void SetPaletteSwap(LONG p1)
 

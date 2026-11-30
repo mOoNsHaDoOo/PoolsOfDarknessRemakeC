@@ -6,11 +6,11 @@
 
 	xdef	_LAB_51c06
 	xdef	_LAB_51c24
-	xref	_FUN_51b80
+	xref	_GlibEntryAddr
 
 	section	text,code
 
-; _FUN_51b80 [$51b80-$51c06] is implemented in C (src/)
+; _GlibEntryAddr [$51b80-$51c06] is implemented in C (src/)
 _LAB_51c06:
 	dc.b	'LBIBase: Invalid Library File',0
 _LAB_51c24:

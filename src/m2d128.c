@@ -29,7 +29,7 @@ void ShowMessageLine(LONG p1,WORD p2,WORD p3,...)
   
   ClearStatusLine();
   PrintAt(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a /* "%r" */,p1,&uStack0000000c);
-  FUN_2c5e8();
+  UpdateScreen();
   WaitGameSpeed();
   ClearStatusLine();
   return;

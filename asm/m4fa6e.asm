@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_4fb88
-	xref	_FUN_4fa6e
+	xref	_LoadFromDisk
 
 	section	text,code
 
-; _FUN_4fa6e [$4fa6e-$4fb88] is implemented in C (src/)
+; _LoadFromDisk [$4fa6e-$4fb88] is implemented in C (src/)
 _LAB_4fb88:
 	dc.b	$4f,$6e,$20,$27,$25,$73,$27,$00
 

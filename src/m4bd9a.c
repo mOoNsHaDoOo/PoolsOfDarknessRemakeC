@@ -19,8 +19,8 @@ void LoadAreaMap(WORD p1)
 {
   WORD local_6;
   
-  FUN_26e66(0x33);
-  FUN_26eea(&LAB_4bdf0 /* "GEO1" */,0,0,p1 & 0xff,(UBYTE *)&local_6,DAT_77d7c);
+  SetLoadGroup(0x33);
+  LoadDataFile(&LAB_4bdf0 /* "GEO1" */,0,0,p1 & 0xff,(UBYTE *)&local_6,DAT_77d7c);
   if (local_6 != 0x400) {
     ShowError((LONG)LAB_4bdf5 /* "Unable to load geo in Load3DMap." */);
     FUN_4892e();

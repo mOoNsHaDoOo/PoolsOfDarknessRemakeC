@@ -12,15 +12,15 @@ extern __far BYTE LAB_525a8[];
 extern __far BYTE LAB_525c3[];
 
 /*
- * FUN_5227a   [$5227a, original module m5227a]
- * called from: FUN_52290
+ * UnpackLZBlock   [$5227a, original module m5227a]
+ * called from: GlibUnpackEntry
  */
-LONG FUN_5227a(Player *p1,LONG p2,WORD p3)
+LONG UnpackLZBlock(LONG p1,LONG p2,WORD p3)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_558a0(p1,p2);
+  lVar1 = UnpackLZ(p1,p2);
   return lVar1;
 }
 
@@ -48,7 +48,7 @@ LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
     ShowError((LONG)LAB_525a8 /* "_LBConvert: Bad Lib Header" */);
   }
   if ((*(BYTE *)((UBYTE *)frame_ + 14)) != '\0') {
-    FUN_52290(p1,p2,p3,(*(Item * *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
+    GlibUnpackEntry(p1,p2,(LONG)p3,(LONG)(*(Item * *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
     p3 = (*(Item * *)((UBYTE *)frame_ + 8));
     (*(BYTE *)((UBYTE *)frame_ + 14)) = '\0';
     lVar2 = ResourceAddr(p1);

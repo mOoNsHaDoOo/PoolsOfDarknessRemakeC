@@ -64,23 +64,23 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
     cVar1 = (&DAT_77981)[(WORD)(UWORD)bVar3] * 3;
     for (bVar3 = 0; bVar3 <= bVar5; bVar3++) {
       for (uVar4 = 0; (UBYTE)uVar4 < 4; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-        FUN_2c564(2);
+        SetDrawMode(2);
         sVar8 = 0xc;
         sVar6 = 0xc;
         sVar7 = FUN_29e3e((WORD)cVar2);
         sVar9 = FUN_29e32((WORD)cVar1);
-        FUN_2c956(sVar9,sVar7,sVar6,sVar8);
+        SaveScreenArea(sVar9,sVar7,sVar6,sVar8);
         FUN_29e4a((WORD)cVar2,(WORD)cVar1,uVar4 + 0x95,5,DAT_77942);
         FUN_3d7d0(0x46);
         sVar8 = 0xc;
         sVar6 = 0xc;
         sVar7 = FUN_29e3e((WORD)cVar2);
         sVar9 = FUN_29e32((WORD)cVar1);
-        FUN_2ca12(sVar9,sVar7,sVar6,sVar8);
-        FUN_2c564(0);
+        RestoreScreenArea(sVar9,sVar7,sVar6,sVar8);
+        SetDrawMode(0);
       }
     }
-    FUN_2c5e8();
+    UpdateScreen();
     if (bVar5 == 0) {
       WaitShort();
     }

@@ -26,13 +26,13 @@ void FUN_3dad4(WORD p1)
   
   FUN_27034(3);
   if (DAT_76951 != (BYTE)p1) {
-    FUN_2c166(0x32);
+    SetPictureGroup(0x32);
     p5 = &DAT_77a4a;
     p4 = 0;
     p3 = 0;
     p2 = p1 & 0xff;
     p1_00 = (UBYTE *)FormatText((LONG)LAB_3db30 /* "bigpic%d" */,(UWORD)DAT_77a73);
-    FUN_2c16e(p1_00,p2,p3,p4,(UBYTE *)p5);
+    LoadPicture(p1_00,p2,p3,p4,(UBYTE *)p5);
     DAT_76951 = (BYTE)p1;
     DAT_74ff0 = (BYTE)p1;
   }

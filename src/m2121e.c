@@ -85,7 +85,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
   FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
   MenuInitEntries(0);
   ListMenu(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
-           (Player *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
+           p7->name,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
   return;
 }
 

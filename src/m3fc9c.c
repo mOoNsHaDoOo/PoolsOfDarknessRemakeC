@@ -32,7 +32,7 @@ void FUN_3fcc0(void)
   if (DAT_74ff7 != '\0') {
     StopMusicTask();
   }
-  FUN_4fa6e(0x31,"sounds.glb",0,FUN_3fc9c);
+  LoadFromDisk(0x31,"sounds.glb",0,FUN_3fc9c);
   DAT_74ff4 = 1;
   return;
 }

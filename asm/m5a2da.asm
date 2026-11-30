@@ -84,7 +84,7 @@ _ConsoleWrite:
 
 ;----------------------------------------------------------------------
 ; _VirtualToPixel   [$5a362]
-; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _DrawPicture, _FUN_2c956 ...
+; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _DrawPicture, _FUN_2d128 ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) ptr
 ;----------------------------------------------------------------------
 _VirtualToPixel:

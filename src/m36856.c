@@ -26,7 +26,7 @@ void FUN_36856(WORD p1)
     local_8->control = local_8->control | 0x80;
     local_8->id = (UBYTE)p1;
     uVar1 = CONCAT22(p1,(UWORD)local_8->icon_slot) & 0xffffff;
-    FUN_46cea(&LAB_368d6 /* "CPIC" */,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
+    LoadCombatSprites(&LAB_368d6 /* "CPIC" */,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
   }
   return;
 }

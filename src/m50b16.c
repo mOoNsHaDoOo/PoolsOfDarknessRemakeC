@@ -13,11 +13,10 @@ extern __far BYTE LAB_50c04[];
 void FUN_50b16(WORD p1,WORD p2)
 
 {
-  Player *p1_00;
-  UBYTE *p1_01;
-  BYTE cVar2;
-  WORD sVar1;
-  WORD iVar3;
+  UBYTE *puVar1;
+  BYTE cVar3;
+  WORD sVar2;
+  WORD iVar4;
   UBYTE *p3;
   UBYTE auStack_34c [832];   /* Ghidra: 768 */
   UBYTE auStack_4c [128];   /* Ghidra: 64 */
@@ -28,34 +27,34 @@ void FUN_50b16(WORD p1,WORD p2)
   UBYTE local_5;
   
   p3 = &uStack_c;
-  sVar1 = p2;
-  p1_00 = (Player *)ResourceAddr(p1);
-  p1_01 = (UBYTE *)FUN_4fe28(p1_00,sVar1,(LONG)p3);
-  if (p1_01 != (UBYTE *)0x0) {
+  sVar2 = p2;
+  puVar1 = (UBYTE *)ResourceAddr(p1);
+  puVar1 = (UBYTE *)ImageHeader(puVar1,sVar2,(LONG)p3);
+  if (puVar1 != (UBYTE *)0x0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
-        cVar2 = FUN_53f30();
-        if (cVar2 == '\0') {
-          sVar1 = PixelByteShift();
-          if (sVar1 == 0) {
-            iVar3 = 0x100;
+        cVar3 = FUN_53f30();
+        if (cVar3 == '\0') {
+          sVar2 = PixelByteShift();
+          if (sVar2 == 0) {
+            iVar4 = 0x100;
           }
           else {
-            iVar3 = 0x10;
+            iVar4 = 0x10;
           }
         }
         else {
-          iVar3 = 0x100;
+          iVar4 = 0x100;
         }
       }
       else {
-        iVar3 = local_8;
+        iVar4 = local_8;
       }
       if ((local_b & 2) == 0) {
         local_6 = 0;
       }
-      MoveMem(p1_01,auStack_34c,iVar3 * 3);
-      MoveMem(p1_01 + iVar3 * 3,auStack_4c,(UWORD)local_6 << 2);
+      MoveMem(puVar1,auStack_34c,iVar4 * 3);
+      MoveMem(puVar1 + iVar4 * 3,auStack_4c,(UWORD)local_6 << 2);
       FUN_53f10();
     }
     else {

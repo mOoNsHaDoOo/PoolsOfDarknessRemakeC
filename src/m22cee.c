@@ -209,7 +209,7 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
       p1->hp = 0;
     }
     DrawCombatCellAt(0,0,(UWORD)bVar1);
-    FUN_2c5e8();
+    UpdateScreen();
     (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] = 0;
     RebuildOccupancy();
     cVar2 = ResetCombatTurn(p1);

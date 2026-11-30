@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_528be
-	xref	_FUN_515ea
+	xref	_ResourceShift
 	xref	_ALV_7088e
 	xref	_ALV_70948
 	xref	_ALV_7095a
@@ -42,7 +42,7 @@ _LAB_528e8:
 _LAB_528f4:
 	move.w	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70966(a4)                     ; far call -> _FUN_51c3a
+	jsr	_ALV_70966(a4)                     ; far call -> _GlibEntrySize
 	move.l	d0,d4
 	move.w	#$10,-(sp)
 	pea	-16(a5)
@@ -94,13 +94,13 @@ _LAB_52976:
 	movea.l	d0,a0
 	pea	16(a0)
 	move.w	d5,-(sp)
-	jsr	_FUN_515ea
+	jsr	_ResourceShift
 	move.l	d4,d0
 	neg.l	d0
 	move.l	d0,-(sp)
 	move.l	d6,-(sp)
 	move.w	d5,-(sp)
-	jsr	_FUN_515ea
+	jsr	_ResourceShift
 	lea	20(sp),sp
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5

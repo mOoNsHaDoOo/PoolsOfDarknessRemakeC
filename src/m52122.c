@@ -7,11 +7,11 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 
 /*
- * FUN_52122   [$52122, original module m52122]
+ * LoadDecodeTable   [$52122, original module m52122]
  */
-void FUN_52122(void)
+void LoadDecodeTable(void)
 
 {
-  FUN_4fa6e(0x41,"table.dec",0,FUN_520b6);
+  LoadFromDisk(0x41,"table.dec",0,ReadDecodeTable);
   return;
 }

@@ -26,27 +26,26 @@ void FUN_34a28(WORD p1)
 }
 
 /*
- * FUN_51fa4   [$51fa4, original module misc]
+ * GlibReadText   [$51fa4, original module misc]
  */
-void FUN_51fa4(WORD p1,WORD p2,UBYTE *p3)
+void GlibReadText(WORD p1,WORD p2,UBYTE *p3)
 
 {
-  Player *p1_00;
-  LONG lVar1;
-  UBYTE *p1_01;
+  UBYTE *puVar1;
+  LONG lVar2;
   UBYTE *p4;
   UWORD p3_00;
   
-  p1_00 = (Player *)ResourceAddr(p1);
-  lVar1 = FUN_51c3a(p1_00,p2);
-  p3_00 = (UWORD)lVar1;
-  p1_01 = (UBYTE *)FUN_51b80(p1_00,p2);
-  MoveMem(p1_01,p3,p3_00);
+  puVar1 = (UBYTE *)ResourceAddr(p1);
+  lVar2 = GlibEntrySize(puVar1,p2);
+  p3_00 = (UWORD)lVar2;
+  puVar1 = (UBYTE *)GlibEntryAddr(puVar1,p2);
+  MoveMem(puVar1,p3,p3_00);
   if (((WORD)(BYTE)*p3 & 0x80U) != 0) {
     p3_00 = (UWORD)(UBYTE)p3[1] | ((WORD)(BYTE)*p3 & 0x7fU) << 8;
-    FUN_521e6();
-    p4 = (UBYTE *)FUN_4fe22();
-    FUN_552e2((Player *)(p1_01 + 2),p3,p3_00,p4);
+    BuildTextHuffman();
+    p4 = (UBYTE *)TextHuffmanTable();
+    HuffmanDecode(puVar1 + 2,p3,p3_00,p4);
   }
   p3[(WORD)p3_00] = 0;
   return;

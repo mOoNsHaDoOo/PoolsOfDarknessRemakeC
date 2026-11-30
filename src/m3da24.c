@@ -18,7 +18,7 @@ extern __far BYTE LAB_3da50[];
 void FUN_3da24(void)
 
 {
-  FUN_2bff6((UBYTE *)&DAT_77436);
+  FreePicture((UBYTE *)&DAT_77436);
   ClearMem((LONG)&DAT_77434,6);
   strcpy((LONG)&DAT_75b16,(LONG)LAB_3da50);
   DAT_75b40 = 0xff;

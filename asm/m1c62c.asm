@@ -60,7 +60,7 @@ _FUN_1c892:
 	move.w	10(a5),d3
 	move.w	12(a5),d4
 	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)                     ; far call -> _FUN_2c53c
+	jsr	_ALV_7031e(a4)                     ; far call -> _DrawOnFrontScreen
 	pea	-4(a5)
 	pea	-2(a5)
 	move.w	d4,-(sp)
@@ -161,7 +161,7 @@ _LAB_1c9d8:
 	move.w	d3,_DAT_749a8(a4)
 	move.w	d4,_DAT_749a6(a4)
 	move.w	d2,_DAT_749a2(a4)
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	movem.l	(sp)+,d2-d4
 	unlk	a5
 	rts

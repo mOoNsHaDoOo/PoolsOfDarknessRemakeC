@@ -427,7 +427,7 @@ _LAB_3d7dc:
 	movem.l	(sp)+,d2-d4
 	rts
 _LAB_3d7e2:
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	moveq	#0,d0
 	move.w	d4,d0
 	move.l	d0,d2

@@ -65,8 +65,8 @@
 	xref	_FUN_4f008
 	xref	_FUN_4f036
 	xref	_FUN_4f05e
-	xref	_FUN_4f84c
-	xref	_FUN_4fa6e
+	xref	_TryLoadFile
+	xref	_LoadFromDisk
 	xref	_FUN_4fb90
 	xref	_FUN_4fbaa
 	xref	_FUN_4fcec
@@ -75,20 +75,20 @@
 	xref	_DrawResourcePicture
 	xref	_FUN_50632
 	xref	_FUN_5070c
-	xref	_FUN_50890
+	xref	_LoadResourcePalette
 	xref	_FUN_5093a
 	xref	_FUN_50a30
 	xref	_FUN_50d58
 	xref	_FUN_50f04
 	xref	_FUN_5124e
-	xref	_FUN_51294
-	xref	_FUN_512a4
+	xref	_FreeResource
+	xref	_ResetResources
 	xref	_ResourceAddr
-	xref	_FUN_5144c
+	xref	_ResourceSize
 	xref	_FUN_519c2
 	xref	_FUN_51ad4
-	xref	_FUN_51b80
-	xref	_FUN_51c3a
+	xref	_GlibEntryAddr
+	xref	_GlibEntrySize
 	xref	_FUN_51d52
 	xref	_FUN_51db6
 	xref	_FUN_51e4e
@@ -146,9 +146,9 @@ _ALV_708d0:
 _ALV_708d6:
 	jmp	_FUN_4f05e
 _ALV_708dc:
-	jmp	_FUN_4f84c
+	jmp	_TryLoadFile
 _ALV_708e2:
-	jmp	_FUN_4fa6e
+	jmp	_LoadFromDisk
 _ALV_708e8:
 	jmp	_FUN_4fb90
 _ALV_708ee:
@@ -166,7 +166,7 @@ _ALV_7090c:
 _ALV_70912:
 	jmp	_FUN_5070c
 _ALV_70918:
-	jmp	_FUN_50890
+	jmp	_LoadResourcePalette
 _ALV_7091e:
 	jmp	_FUN_5093a
 _ALV_70924:
@@ -178,21 +178,21 @@ _ALV_70930:
 _ALV_70936:
 	jmp	_FUN_5124e
 _ALV_7093c:
-	jmp	_FUN_51294
+	jmp	_FreeResource
 _ALV_70942:
-	jmp	_FUN_512a4
+	jmp	_ResetResources
 _ALV_70948:
 	jmp	_ResourceAddr
 _ALV_7094e:
-	jmp	_FUN_5144c
+	jmp	_ResourceSize
 _ALV_70954:
 	jmp	_FUN_519c2
 _ALV_7095a:
 	jmp	_FUN_51ad4
 _ALV_70960:
-	jmp	_FUN_51b80
+	jmp	_GlibEntryAddr
 _ALV_70966:
-	jmp	_FUN_51c3a
+	jmp	_GlibEntrySize
 _ALV_7096c:
 	jmp	_FUN_51d52
 _ALV_70972:

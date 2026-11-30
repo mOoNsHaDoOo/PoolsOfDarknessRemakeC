@@ -132,7 +132,7 @@ _LAB_284ca:
 	move.w	#3,-(sp)
 	move.l	a3,-(sp)
 	move.w	#$53,-(sp)
-	jsr	_ALV_708dc(a4)                     ; far call -> _FUN_4f84c
+	jsr	_ALV_708dc(a4)                     ; far call -> _TryLoadFile
 	movea.l	-4(a5),a0
 	cmpa.l	-12(a5),a0
 	lea	18(sp),sp

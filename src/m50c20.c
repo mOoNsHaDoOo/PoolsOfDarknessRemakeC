@@ -12,9 +12,9 @@ extern volatile LONG DAT_752b2;
 extern volatile LONG DAT_752b6;
 extern volatile UWORD DAT_752ba;
 extern volatile UBYTE DAT_752ec;
-extern volatile UBYTE DAT_77df0;
-extern volatile LONG DAT_77e20;
 extern __far BYTE LAB_50d20[];
+extern volatile UBYTE ResourceIndex;
+extern volatile LONG ResourceTable;
 
 /*
  * FUN_50c20   [$50c20, original module m50c20]
@@ -53,7 +53,7 @@ void InitBlockMemory(WORD p1,WORD p2)
   LONG lVar2;
   
   DAT_752ba = 0;
-  SetMem(&DAT_77df0,0x30,-1);
+  SetMem(&ResourceIndex,0x30,-1);
   SetMem(&DAT_752ec,0x2a0,0);
   lVar2 = (LONG)p2 << 10;
   lVar1 = AvailMem(0x20002);
@@ -65,7 +65,7 @@ void InitBlockMemory(WORD p1,WORD p2)
     lVar1 = AllocMem(lVar2,2);
   }
   DAT_752b6 = lVar1 + lVar2;
-  DAT_77e20 = lVar1;
+  ResourceTable = lVar1;
   if ((lVar1 == 0) || (lVar2 < (LONG)p1 * 0x400)) {
     ShowError((LONG)LAB_50d20 /* "Insufficient FAR Memory!" */);
   }

@@ -6,7 +6,7 @@
 
 	xdef	_FUN_50f72
 	xref	_FUN_50f04
-	xref	_FUN_5144c
+	xref	_ResourceSize
 	xref	_ALV_70888
 	xref	_ALV_7088e
 	xref	_ALV_709ae
@@ -18,8 +18,8 @@
 	xref	_DAT_752ba
 	xref	_DAT_752bc
 	xref	_DAT_752ec
-	xref	_DAT_77df0
-	xref	_DAT_77e20
+	xref	_ResourceIndex
+	xref	_ResourceTable
 
 	section	text,code
 
@@ -47,12 +47,12 @@ _LAB_50f8a:
 	blt.w	_LAB_50f8a
 	moveq	#0,d2
 _LAB_50f9c:
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	btst	#7,d0
 	bne.w	_LAB_51016
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	muls.w	#$e,d0
@@ -60,10 +60,10 @@ _LAB_50f9c:
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -77,13 +77,13 @@ _LAB_50f9c:
 	move.w	d0,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	addq.w	#1,d3
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	lea	-48(a5),a0
 	move.b	#1,0(a0,d0.w)
 	move.w	d2,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	add.l	d0,d4
 	lea	24(sp),sp
 _LAB_51016:
@@ -105,11 +105,11 @@ _LAB_51024:
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.w	d2,d1
 	ext.l	d1
 	asl.l	#2,d1
-	lea	_DAT_77e20(a4),a1
+	lea	_ResourceTable(a4),a1
 	move.l	0(a0,d0.l),d0
 	sub.l	0(a1,d1.l),d0
 	move.l	d0,-(sp)
@@ -136,7 +136,7 @@ _LAB_51088:
 	ext.w	d0
 	andi.w	#$ff,d0
 	move.w	d0,-(sp)
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	andi.w	#$ff,d0
@@ -156,7 +156,7 @@ _LAB_51088:
 	move.w	_DAT_752ac(a4),-(sp)
 	move.w	_DAT_752ae(a4),-(sp)
 	move.w	#$fffe,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	addq.w	#2,sp
 	sub.l	_DAT_752b2(a4),d0
 	move.l	d0,-(sp)
@@ -168,7 +168,7 @@ _LAB_51088:
 	move.w	#$1f9c,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	move.l	_DAT_752b6(a4),d0
-	sub.l	_DAT_77e20(a4),d0
+	sub.l	_ResourceTable(a4),d0
 	move.l	d0,-(sp)
 	move.l	d4,-(sp)
 	move.l	8(a5),-(sp)

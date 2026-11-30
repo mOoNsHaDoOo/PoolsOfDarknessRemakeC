@@ -223,10 +223,10 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
     else if (p1 == 0x3a) {
       if (((UWORD)GameVars->unk_03a != p2) && ((UWORD)p2 < 5)) {
         if (p2 == 4) {
-          FUN_4e1bc(0);
+          LoadFrame(0);
         }
         else {
-          FUN_4e1bc(p2);
+          LoadFrame(p2);
         }
         GameVars->unk_03a = bVar3;
         RedrawScreen();

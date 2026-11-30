@@ -366,7 +366,7 @@ _LAB_2d4c6:
 	add.w	d1,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_708a6(a4)                     ; far call -> _FUN_4ebe4
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	move.l	a2,-(sp)
 	jsr	_ALV_708b8(a4)                     ; far call -> _FUN_4ed1c
 	jsr	_ALV_70870(a4)                     ; far call -> _FUN_4e2f2

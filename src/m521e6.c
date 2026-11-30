@@ -9,10 +9,10 @@ extern __far UBYTE LAB_52220;
 extern __far UBYTE LAB_52223;
 
 /*
- * FUN_521e6   [$521e6, original module m521e6]
- * called from: FUN_51fa4, FUN_52290
+ * BuildTextHuffman   [$521e6, original module m521e6]
+ * called from: GlibReadText, GlibUnpackEntry
  */
-void FUN_521e6(void)
+void BuildTextHuffman(void)
 
 {
   UBYTE *p1;
@@ -39,7 +39,7 @@ void FUN_521e6(void)
   uVar3 = 4;
   puVar2 = &LAB_52220;
   uVar1 = 3;
-  p1 = (UBYTE *)FUN_4fe22();
+  p1 = (UBYTE *)TextHuffmanTable();
   FUN_52144(p1,uVar1,puVar2,uVar3,puVar4,uVar5,pcVar6,uVar7,pcVar8,uVar9,pcVar10,uVar11);
   return;
 }

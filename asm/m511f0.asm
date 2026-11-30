@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_512a4
+	xdef	_ResetResources
 	xdef	_FUN_514fc
 	xdef	_LAB_5169e
 	xdef	_LAB_516ba
 	xref	_FUN_51194
 	xref	_FUN_511f0
 	xref	_FUN_5124e
-	xref	_FUN_51294
+	xref	_FreeResource
 	xref	_FUN_51318
 	xref	_FUN_51328
 	xref	_FUN_513ea
 	xref	_ResourceAddr
-	xref	_FUN_5144c
-	xref	_FUN_515ea
+	xref	_ResourceSize
+	xref	_ResourceShift
 	xref	_FUN_516d2
 	xref	_FUN_516e8
 	xref	_FUN_567bc
@@ -26,8 +26,8 @@
 	xref	_DAT_752b2
 	xref	_DAT_752ba
 	xref	_DAT_752ec
-	xref	_DAT_77df0
-	xref	_DAT_77e20
+	xref	_ResourceIndex
+	xref	_ResourceTable
 
 	section	text,code
 
@@ -35,14 +35,14 @@
 
 ; _FUN_5124e [$5124e-$51294] is implemented in C (src/)
 
-; _FUN_51294 [$51294-$512a4] is implemented in C (src/)
+; _FreeResource [$51294-$512a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_512a4   [$512a4]
+; _ResetResources   [$512a4]
 ; called from: $70944, _FUN_2c020, _FreeBlockMemory
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_512a4:
+_ResetResources:
 	link.w	a5,#$ffb0
 	movem.l	d2/a2,-(sp)
 	movea.l	8(a5),a2
@@ -51,7 +51,7 @@ _FUN_512a4:
 	clr.w	_DAT_752ba(a4)
 	move.w	#$ffff,-(sp)
 	move.w	#$30,-(sp)
-	pea	_DAT_77df0(a4)
+	pea	_ResourceIndex(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	addq.w	#8,sp
 	bra.w	_LAB_51310
@@ -97,11 +97,11 @@ _LAB_51310:
 
 ; _ResourceAddr [$51420-$5144c] is implemented in C (src/)
 
-; _FUN_5144c [$5144c-$514fc] is implemented in C (src/)
+; _ResourceSize [$5144c-$514fc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_514fc   [$514fc]
-; called from: _FUN_515ea
+; called from: _ResourceShift
 ; stack parameters: 4(sp) word, 6(sp) long
 ;----------------------------------------------------------------------
 _FUN_514fc:
@@ -109,14 +109,14 @@ _FUN_514fc:
 	move.w	12(sp),d2
 	move.l	14(sp),d3
 	move.w	d2,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	move.l	d3,d1
 	neg.l	d1
 	cmp.l	d1,d0
 	addq.w	#2,sp
 	bge.w	_LAB_51524
 	move.w	d2,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	move.l	d0,d3
 	neg.l	d3
 	addq.w	#2,sp
@@ -135,7 +135,7 @@ _LAB_5153c:
 	movem.l	(sp)+,d2-d3
 	rts
 _LAB_51542:
-	lea	_DAT_77df0(a4),a0
+	lea	_ResourceIndex(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	move.w	d0,d2
@@ -145,25 +145,25 @@ _LAB_51542:
 	move.w	_DAT_752ba(a4),d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.w	d2,d1
 	ext.l	d1
 	asl.l	#2,d1
-	lea	_DAT_77e20(a4),a1
+	lea	_ResourceTable(a4),a1
 	move.l	0(a0,d0.l),d0
 	sub.l	0(a1,d1.l),d0
 	move.l	d0,-(sp)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	movea.l	d3,a1
 	adda.l	0(a0,d0.l),a1
 	move.l	a1,-(sp)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_FUN_516d2
 	lea	12(sp),sp
@@ -173,31 +173,31 @@ _LAB_5159e:
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	movea.l	d3,a1
 	adda.l	0(a0,d0.l),a1
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.l	a1,0(a0,d0.l)
 	addq.w	#1,d2
 	bra.w	_LAB_5159e
 _LAB_515c6:
 	move.w	#$ffff,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	cmp.l	_DAT_752b2(a4),d0
 	addq.w	#2,sp
 	bge.w	_LAB_515e4
 	move.w	#$ffff,-(sp)
-	jsr	_FUN_5144c
+	jsr	_ResourceSize
 	move.l	d0,_DAT_752b2(a4)
 	addq.w	#2,sp
 _LAB_515e4:
 	moveq	#1,d0
 	bra.w	_LAB_5153c
 
-; _FUN_515ea [$515ea-$5169e] is implemented in C (src/)
+; _ResourceShift [$515ea-$5169e] is implemented in C (src/)
 _LAB_5169e:
 	dc.b	'FCInsDel: Invalid offset %l',0
 _LAB_516ba:

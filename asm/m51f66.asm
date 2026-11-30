@@ -6,9 +6,9 @@
 
 	xdef	_LAB_51fa0
 	xdef	_LAB_520b2
-	xdef	_FUN_520b6
+	xdef	_ReadDecodeTable
 	xref	_FUN_51f66
-	xref	_FUN_51fa4
+	xref	_GlibReadText
 	xref	_FUN_52024
 	xref	_FUN_52066
 	xref	_FileSize
@@ -23,7 +23,7 @@
 _LAB_51fa0:
 	dc.b	$42,$54,$58,$00
 
-; _FUN_51fa4 [$51fa4-$52024] is implemented in C (src/)
+; _GlibReadText [$51fa4-$52024] is implemented in C (src/)
 
 ; _FUN_52024 [$52024-$52066] is implemented in C (src/)
 
@@ -32,11 +32,11 @@ _LAB_520b2:
 	dc.b	$47,$4c,$42,$00
 
 ;----------------------------------------------------------------------
-; _FUN_520b6 (unreferenced)   [$520b6]
-; called from: _FUN_52122
+; _ReadDecodeTable (unreferenced)   [$520b6]
+; called from: _LoadDecodeTable
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_520b6:
+_ReadDecodeTable:
 	movem.l	d2-d3,-(sp)
 	move.w	12(sp),d3
 	tst.l	_DAT_7558c(a4)

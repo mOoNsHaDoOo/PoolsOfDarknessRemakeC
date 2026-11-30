@@ -31,7 +31,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_56b36   [$56b36]
-; called from: _FUN_4f84c, _FUN_4fbaa, _ScanDirFirst
+; called from: _FUN_4fbaa, _ScanDirFirst, _TryLoadFile
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_56b36:

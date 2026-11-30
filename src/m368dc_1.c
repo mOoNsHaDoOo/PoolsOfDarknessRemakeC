@@ -25,13 +25,13 @@ void FUN_36a78(LONG p1)
 {
   DAT_77ae8 = GameVars->unk_03a;
   DAT_779e0 = DAT_77ae9;
-  FUN_4fa6e(0x53,(UBYTE *)p1,0,FUN_368dc);
+  LoadFromDisk(0x53,(UBYTE *)p1,0,FUN_368dc);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
       FUN_355c2(1);
     }
     else {
-      FUN_46cea(&LAB_36b72 /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);
+      LoadCombatSprites(&LAB_36b72 /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);
     }
   }
   CurrentPlayer = PartyList;
@@ -44,10 +44,10 @@ void FUN_36a78(LONG p1)
   }
   if (DAT_77ae8 != GameVars->unk_03a) {
     if (GameVars->unk_03a == 4) {
-      FUN_4e1bc(0);
+      LoadFrame(0);
     }
     else {
-      FUN_4e1bc((UWORD)GameVars->unk_03a);
+      LoadFrame((UWORD)GameVars->unk_03a);
     }
   }
   return;

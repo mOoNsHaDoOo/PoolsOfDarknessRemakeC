@@ -22,7 +22,7 @@ BYTE FUN_519c2(WORD p1,LONG p2,WORD p3)
   
   cVar2 = FUN_51328(p1,p2);
   if (cVar2 != '\0') {
-    p3_00 = (Item *)FUN_5144c(p3);
+    p3_00 = (Item *)ResourceSize(p3);
     lVar1 = FUN_523f0(p3,0,p3_00);
     if (-1 < lVar1) {
       return 1;
@@ -68,7 +68,7 @@ void FUN_51a2a(WORD p1,LONG p2,WORD p3)
   cVar1 = FUN_50d58((LONG)auStack_63,p3);
   if (cVar1 == '\0') {
     DAT_75598 = p3;
-    FUN_4fa6e((WORD)(BYTE)p1,auStack_63,0,FUN_51a06);
+    LoadFromDisk((WORD)(BYTE)p1,auStack_63,0,FUN_51a06);
   }
   p3_00 = 0x10;
   p2_00 = local_14;

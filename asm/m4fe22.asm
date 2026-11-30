@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5011a
+	xdef	_DrawRLEImage
 	xdef	_FUN_5024e
 	xdef	_LAB_5091e
-	xref	_FUN_4fe22
-	xref	_FUN_4fe28
+	xref	_TextHuffmanTable
+	xref	_ImageHeader
 	xref	_FUN_4fe64
 	xref	_FUN_4fe9e
 	xref	_FUN_4feb0
 	xref	_FUN_4fed6
-	xref	_FUN_4ff78
+	xref	_DrawImageBits
 	xref	_FUN_500c2
 	xref	_DrawPicture
 	xref	_DrawResourcePicture
@@ -21,9 +21,9 @@
 	xref	_FUN_5062a
 	xref	_FUN_50632
 	xref	_FUN_5070c
-	xref	_FUN_50890
+	xref	_LoadResourcePalette
 	xref	_FUN_5417a
-	xref	_FUN_55226
+	xref	_ChunkyToPlanar4
 	xref	_ALV_709d8
 	xref	_ALV_709de
 	xref	_ALV_709e4
@@ -39,9 +39,9 @@
 
 	section	text,code
 
-; _FUN_4fe22 [$4fe22-$4fe28] is implemented in C (src/)
+; _TextHuffmanTable [$4fe22-$4fe28] is implemented in C (src/)
 
-; _FUN_4fe28 [$4fe28-$4fe64] is implemented in C (src/)
+; _ImageHeader [$4fe28-$4fe64] is implemented in C (src/)
 
 ; _FUN_4fe64 [$4fe64-$4fe9e] is implemented in C (src/)
 
@@ -51,16 +51,16 @@
 
 ; _FUN_4fed6 [$4fed6-$4ff78] is implemented in C (src/)
 
-; _FUN_4ff78 [$4ff78-$500c2] is implemented in C (src/)
+; _DrawImageBits [$4ff78-$500c2] is implemented in C (src/)
 
 ; _FUN_500c2 [$500c2-$5011a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5011a   [$5011a]
+; _DrawRLEImage   [$5011a]
 ; called from: _FUN_5024e
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_5011a:
+_DrawRLEImage:
 	link.w	a5,#$fdf8
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	8(a5),d7
@@ -111,7 +111,7 @@ _LAB_50178:
 	move.w	#$28,-(sp)
 	pea	-520(a5)
 	pea	-200(a5)
-	jsr	_FUN_55226
+	jsr	_ChunkyToPlanar4
 	moveq	#0,d2
 	lea	26(sp),sp
 	bra.w	_LAB_501dc
@@ -411,7 +411,7 @@ _LAB_5046c:
 	move.w	d2,-(sp)
 	move.w	d6,-(sp)
 	move.w	d5,-(sp)
-	jsr	_FUN_5011a(pc)
+	jsr	_DrawRLEImage(pc)
 	lea	20(sp),sp
 	bra.w	_LAB_50290
 _LAB_50496:
@@ -456,7 +456,7 @@ _LAB_504e2:
 	move.w	d6,-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_4ff78
+	jsr	_DrawImageBits
 	lea	20(sp),sp
 	bra.w	_LAB_50290
 
@@ -472,7 +472,7 @@ _LAB_504e2:
 
 ; _FUN_5070c [$5070c-$50890] is implemented in C (src/)
 
-; _FUN_50890 [$50890-$5091e] is implemented in C (src/)
+; _LoadResourcePalette [$50890-$5091e] is implemented in C (src/)
 _LAB_5091e:
 	dc.b	'Invalid TPalette call %d %d',0
 

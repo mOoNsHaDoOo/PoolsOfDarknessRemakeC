@@ -175,7 +175,7 @@ void FUN_20054(Player *p1)
 
 /*
  * RedrawView   [$20192, original module m1fdf2]
- * called from: FUN_20608, FUN_20ae0, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4, RedrawScreen, UpdateAfterMove
+ * called from: FUN_20ae0, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4, LoadSprite, RedrawScreen, UpdateAfterMove
  */
 void RedrawView(void)
 
@@ -285,7 +285,7 @@ void FUN_204da(WORD p1)
   UBYTE auStack_6 [66];   /* Ghidra: 2 */
   
   DAT_772d1 = 0;
-  FUN_26e66(0x33);
-  FUN_26eea(&LAB_20514 /* "ECL1" */,0,0,p1 & 0xff,auStack_6,(UBYTE *)(EclCode + 0x8000));
+  SetLoadGroup(0x33);
+  LoadDataFile(&LAB_20514 /* "ECL1" */,0,0,p1 & 0xff,auStack_6,(UBYTE *)(EclCode + 0x8000));
   return;
 }

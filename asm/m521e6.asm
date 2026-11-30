@@ -6,11 +6,11 @@
 
 	xdef	_LAB_52220
 	xdef	_LAB_52223
-	xref	_FUN_521e6
+	xref	_BuildTextHuffman
 
 	section	text,code
 
-; _FUN_521e6 [$521e6-$52220] is implemented in C (src/)
+; _BuildTextHuffman [$521e6-$52220] is implemented in C (src/)
 _LAB_52220:
 	dc.b	$20,$65,$00
 _LAB_52223:

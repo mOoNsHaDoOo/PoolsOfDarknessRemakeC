@@ -182,13 +182,13 @@ void FUN_46bea(void)
 void FUN_46bec(UBYTE *p1,WORD p2,WORD p3)
 
 {
-  FUN_2c166(0x32);
+  SetPictureGroup(0x32);
   if ((BYTE)p3 == '\0') {
-    FUN_2c16e(p1,p2 & 0xff,0,0,(UBYTE *)&DAT_75cf4);
+    LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&DAT_75cf4);
   }
   else {
     DAT_731a0 = p3 & 0xff;
-    FUN_2c16e(p1,p2 & 0xff,0,0,(UBYTE *)&DAT_75cf4);
+    LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&DAT_75cf4);
   }
   FUN_2cad0();
   FUN_489ce();

@@ -9,10 +9,10 @@ extern volatile UWORD DAT_7388a;
 extern __far BYTE LAB_4fb88[];
 
 /*
- * FUN_4fa6e   [$4fa6e, original module m4fa6a]
- * called from: FUN_26eea, FUN_27180, FUN_2c16e, FUN_2c2f0, FUN_2d8a0, FUN_2dd8c, FUN_352d8, FUN_35b86 ...
+ * LoadFromDisk   [$4fa6e, original module m4fa6a]
+ * called from: CheckSaveDisk, FUN_2c2f0, FUN_2d8a0, FUN_2dd8c, FUN_352d8, FUN_35b86, FUN_35bb6, FUN_36a78 ...
  */
-void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
+void LoadFromDisk(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
 
 {
   BYTE cVar2;
@@ -20,7 +20,7 @@ void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
   WORD iVar3;
   
   do {
-    cVar2 = FUN_4f84c((WORD)(BYTE)p1,(LONG)p2,p3,p4);
+    cVar2 = TryLoadFile((WORD)(BYTE)p1,(LONG)p2,p3,p4);
     if (cVar2 != '\0') {
       return;
     }

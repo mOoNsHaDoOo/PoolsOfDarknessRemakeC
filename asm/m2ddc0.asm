@@ -326,7 +326,7 @@ _LAB_2e26e:
 	move.b	-1(a5),d0
 	move.w	d0,-(sp)
 	pea	_LAB_2e41a(pc)
-	jsr	_ALV_706a2(a4)                     ; far call -> _FUN_46cea
+	jsr	_ALV_706a2(a4)                     ; far call -> _LoadCombatSprites
 	movea.l	-10(a5),a0
 	move.b	_DAT_772ba(a4),189(a0)
 	lea	10(sp),sp

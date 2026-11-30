@@ -33,7 +33,7 @@ _ReadMonsterRecord:
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	12(a5),a3
 	move.w	#$32,-(sp)
-	jsr	_ALV_70180(a4)                     ; far call -> _FUN_26e66
+	jsr	_ALV_70180(a4)                     ; far call -> _SetLoadGroup
 	pea	-628(a5)
 	pea	-2(a5)
 	moveq	#0,d0
@@ -41,7 +41,7 @@ _ReadMonsterRecord:
 	move.w	d0,-(sp)
 	clr.l	-(sp)
 	pea	_LAB_3684e(pc)
-	jsr	_ALV_70186(a4)                     ; far call -> _FUN_26eea
+	jsr	_ALV_70186(a4)                     ; far call -> _LoadDataFile
 	moveq	#0,d0
 	move.b	-628(a5),d0
 	asl.w	#8,d0

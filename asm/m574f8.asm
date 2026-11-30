@@ -84,7 +84,7 @@ _LAB_575f2:
 	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70960(a4)                     ; far call -> _FUN_51b80
+	jsr	_ALV_70960(a4)                     ; far call -> _GlibEntryAddr
 	movea.l	d0,a3
 	addq.w	#6,sp
 	bra.w	_LAB_5762e

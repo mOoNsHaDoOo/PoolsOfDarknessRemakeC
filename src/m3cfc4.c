@@ -18,13 +18,14 @@ extern __far BYTE LAB_3d3dd[];
 void FUN_3d030(void)
 
 {
-  FUN_2ca12((GameVars->overland_y + 1) * 4 + 8000,(GameVars->overland_x + 1) * 4 + 8000,4,4);
+  RestoreScreenArea((GameVars->overland_y + 1) * 4 + 8000,(GameVars->overland_x + 1) * 4 + 8000,4,4)
+  ;
   return;
 }
 
 /*
  * FUN_3d068   [$3d068, original module m3cfc4]
- * called from: FUN_46cea
+ * called from: LoadCombatSprites
  */
 BYTE FUN_3d068(WORD p1)
 
@@ -48,7 +49,7 @@ void IntToText(WORD p1,LONG p2)
 
 /*
  * FUN_3d0d0   [$3d0d0, original module m3cfc4]
- * called from: FUN_2d636, FUN_38b80, FUN_3b63e, FUN_46cea
+ * called from: FUN_2d636, FUN_38b80, FUN_3b63e, LoadCombatSprites
  */
 LONG FUN_3d0d0(LONG p1,WORD p2,WORD p3)
 

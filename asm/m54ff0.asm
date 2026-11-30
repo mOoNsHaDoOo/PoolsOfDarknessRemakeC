@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xdef	_SetClipRect
-	xdef	_FUN_55226
-	xdef	_FUN_552e2
+	xdef	_ChunkyToPlanar4
+	xdef	_HuffmanDecode
 	xdef	_UnpackBits
 	xdef	_SetMem
-	xdef	_FUN_55402
+	xdef	_MergePlanes4
 	xdef	_FUN_55406
-	xdef	_FUN_554a8
+	xdef	_MergePlanes5
 	xdef	_ScrollPlanes
 	xdef	_FUN_55608
 	xdef	_FUN_55618
@@ -36,7 +36,7 @@
 	xref	_SwapWord
 	xref	_SwapLong
 	xref	_ReverseBytes
-	xref	_FUN_558a0
+	xref	_UnpackLZ
 	xref	_FreeFileSlot
 	xref	_FileOpenOld
 	xref	_FileDelete
@@ -118,11 +118,11 @@ _LAB_5510e:
 ; _ReverseBits [$55200-$55226] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_55226   [$55226]
-; called from: _FUN_5011a
+; _ChunkyToPlanar4   [$55226]
+; called from: _DrawRLEImage
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word, 14(sp) word
 ;----------------------------------------------------------------------
-_FUN_55226:
+_ChunkyToPlanar4:
 	movea.l	4(sp),a0
 	movea.l	8(sp),a1
 	moveq	#0,d0
@@ -213,11 +213,11 @@ _LAB_5524e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_552e2   [$552e2]
-; called from: _FUN_51fa4, _FUN_52290
+; _HuffmanDecode   [$552e2]
+; called from: _GlibReadText, _GlibUnpackEntry
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word, 14(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_552e2:
+_HuffmanDecode:
 	link.w	a6,#0
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	8(a6),a0
@@ -274,7 +274,7 @@ _LAB_55356:
 
 ;----------------------------------------------------------------------
 ; _UnpackBits   [$5535e]
-; called from: $70a1c, _FUN_5011a, _FUN_52290, _ReadMonsterRecord
+; called from: $70a1c, _DrawRLEImage, _GlibUnpackEntry, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
 _UnpackBits:
@@ -349,11 +349,11 @@ _LAB_553fc:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_55402   [$55402]
+; _MergePlanes4   [$55402]
 ; called from: _FUN_53214
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) long, 28(sp) long, 32(sp) long
 ;----------------------------------------------------------------------
-_FUN_55402:
+_MergePlanes4:
 	link.w	a6,#0
 
 ;----------------------------------------------------------------------
@@ -425,11 +425,11 @@ _LAB_554a0:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_554a8   [$554a8]
+; _MergePlanes5   [$554a8]
 ; called from: _FUN_53214
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) ptr, 28(sp) long, 32(sp) long, 36(sp) long, 40(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_554a8:
+_MergePlanes5:
 	link.w	a6,#0
 	movem.l	d2-d7/a2-a6,-(sp)
 	movea.l	8(a6),a3
@@ -822,7 +822,7 @@ _LAB_55898:
 	unlk	a6
 	rts
 
-; _FUN_558a0 [$558a0-$55958] is implemented in C (src/)
+; _UnpackLZ [$558a0-$55958] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _DrawPacked4Planes   [$55958]

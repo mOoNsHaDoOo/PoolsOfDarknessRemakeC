@@ -15,7 +15,7 @@ extern volatile ULONG DAT_77a4a;
 void FUN_3db74(void)
 
 {
-  FUN_2bff6((UBYTE *)&DAT_77a4a);
+  FreePicture((UBYTE *)&DAT_77a4a);
   DAT_76951 = 0xff;
   return;
 }

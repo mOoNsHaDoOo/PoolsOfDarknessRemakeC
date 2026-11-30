@@ -8,7 +8,7 @@
 extern volatile UBYTE DAT_747a0;
 extern volatile BYTE DAT_74ff6;
 extern volatile BYTE DAT_74ff7;
-extern Player * volatile DAT_74ff8;
+extern UBYTE * volatile DAT_74ff8;
 
 /*
  * PlaySound   [$3faf0, original module m3faf0]
@@ -52,7 +52,7 @@ void PlaySound(WORD p1)
     else if (((((((p1 == 3) || (p1 == 4)) || (p1 == 5)) || ((p1 == 6 || (p1 == 7)))) ||
               ((p1 == 8 || ((p1 == 9 || (p1 == 10)))))) || (p1 == 0xb)) ||
             ((p1 == 0xc || (p1 == 0xd)))) {
-      p2 = (Player *)FUN_51b80(DAT_74ff8,p1 + -3);
+      p2 = (Player *)GlibEntryAddr(DAT_74ff8,p1 + -3);
       FUN_57648(1,p2);
     }
     else if ((((p1 == 0xe) || (p1 == 0xf)) || (p1 == 0x10)) ||

@@ -19,7 +19,7 @@ BYTE FUN_351ea(UBYTE *p1,UBYTE *p2)
   
   MenuInitEntries(1);
   while( true ) {
-    cVar1 = FUN_4f84c(0x53,(LONG)p1,4,p2);
+    cVar1 = TryLoadFile(0x53,(LONG)p1,4,p2);
     if (cVar1 != '\0') {
       return cVar1;
     }

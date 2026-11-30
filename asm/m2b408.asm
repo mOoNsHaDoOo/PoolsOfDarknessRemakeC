@@ -274,7 +274,7 @@ _LAB_2b8b0:
 _LAB_2b8b4:
 	tst.w	-10(a5)
 	bge.w	_LAB_2b7f8
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	addq.b	#1,d2
 _LAB_2b8c2:
 	cmp.b	-7(a5),d2

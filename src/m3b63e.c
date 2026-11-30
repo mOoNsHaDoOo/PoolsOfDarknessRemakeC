@@ -28,7 +28,7 @@ WORD FUN_3b63e(LONG p1,UBYTE *p2,WORD p3)
   uVar1 = strlen(p2);
   FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 17)),(LONG)LAB_3b7f4 /* "%l" */,(LONG)p1);
   ((UBYTE *)((UBYTE *)frame_ + 10))[0] = 0;
-  FUN_2c5e8();
+  UpdateScreen();
   bVar4 = (UBYTE)uVar1;
   do {
     bVar3 = FUN_48946();

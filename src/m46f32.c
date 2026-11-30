@@ -55,7 +55,7 @@ void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void FUN_47076(void)
 
 {
-  FUN_2bff6((UBYTE *)&DAT_75cf4);
+  FreePicture((UBYTE *)&DAT_75cf4);
   return;
 }
 
@@ -88,14 +88,14 @@ void FUN_47084(WORD p1,WORD p2)
   *(UWORD *)(&DAT_731b2 + (ULONG)(UBYTE)p2 * 2) = p1 & 0xff;
   *(UWORD *)(&DAT_75022 + (ULONG)(UBYTE)p2 * 2) = (UWORD)bVar1;
   if (bVar1 == 0) {
-    FUN_2c166(0x31);
+    SetPictureGroup(0x31);
   }
   else {
-    FUN_2c166(0x32);
+    SetPictureGroup(0x32);
   }
-  FUN_2c16e(auStack_12,p1 & 0xff,1,7,&DAT_77a5c + (ULONG)(UBYTE)p2 * 4);
+  LoadPicture(auStack_12,p1 & 0xff,1,7,&DAT_77a5c + (ULONG)(UBYTE)p2 * 4);
   if (!bVar1) {
-    FUN_2c166(0x32);
+    SetPictureGroup(0x32);
   }
   FUN_489ce();
   return;

@@ -70,7 +70,7 @@ void FUN_27034(WORD p1)
 
 /*
  * FUN_2716e   [$2716e, original module m27030]
- * called from: FUN_27180
+ * called from: CheckSaveDisk
  */
 LONG FUN_2716e(WORD p1,LONG p2)
 
@@ -80,10 +80,10 @@ LONG FUN_2716e(WORD p1,LONG p2)
 }
 
 /*
- * FUN_27180   [$27180, original module m27030]
+ * CheckSaveDisk   [$27180, original module m27030]
  * called from: FUN_273d8
  */
-void FUN_27180(void)
+void CheckSaveDisk(void)
 
 {
     LONG frame_[14];   /* original stack frame: auStack_28=-$28, local_20=-$20 */
@@ -93,7 +93,7 @@ void FUN_27180(void)
   BYTE cVar3;
 
   
-  FUN_4fa6e(0x53,"write.me",0,FUN_2716e);
+  LoadFromDisk(0x53,"write.me",0,FUN_2716e);
   bVar1 = true;
   p1 = Lock((LONG)&DAT_749d0,-2);
   if (p1 != 0) {
@@ -104,7 +104,7 @@ void FUN_27180(void)
     UnLock(p1);
   }
   if (bVar1) {
-    FUN_2c564(1);
+    SetDrawMode(1);
     FUN_4df80();
     PrintAt(6,4,0xf,0,(LONG)LAB_272f5 /* "WARNING: You are playing" */);
     PrintAt(6,6,0xf,0,(LONG)LAB_2730e /* "on a write protected disk;" */);
@@ -114,8 +114,8 @@ void FUN_27180(void)
     PrintAt(6,0xe,0xf,0,(LONG)LAB_27372 /* "play off write protected" */);
     PrintAt(6,0x10,0xf,0,(LONG)LAB_2738b /* "disks you will be unable" */);
     PrintAt(6,0x12,0xf,0,(LONG)LAB_273a4 /* "to save your game." */);
-    FUN_2c564(0);
-    FUN_2c5e8();
+    SetDrawMode(0);
+    UpdateScreen();
     cVar3 = ChooseMenu((LONG)LAB_273b7 /* "Do you wish to continue? " */,"Yes No",10,10);
     if (cVar3 == 'N') {
       FUN_4892e();

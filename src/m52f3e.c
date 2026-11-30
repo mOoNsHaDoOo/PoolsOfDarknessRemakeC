@@ -72,7 +72,7 @@ void FUN_52f98(void)
 
 /*
  * SwapScreens   [$52f9c, original module m52f3e]
- * called from: FUN_2c5e8, FUN_2c76c, FUN_52f98, FUN_5320a, SetPaletteSwap
+ * called from: FUN_2c76c, FUN_52f98, FUN_5320a, SetPaletteSwap, UpdateScreen
  */
 void SwapScreens(void)
 
@@ -92,7 +92,7 @@ void SwapScreens(void)
 
 /*
  * ShowFrontScreen   [$52fe0, original module m52f3e]
- * called from: AskForDisk, FUN_3516c, FUN_4f84c, FUN_56aee, FUN_56afe
+ * called from: AskForDisk, FUN_3516c, FUN_56aee, FUN_56afe, TryLoadFile
  */
 void ShowFrontScreen(void)
 
@@ -105,7 +105,7 @@ void ShowFrontScreen(void)
 
 /*
  * CopyHiddenScreen   [$53000, original module m52f3e]
- * called from: FUN_2c53c, FUN_5320a
+ * called from: DrawOnFrontScreen, FUN_5320a
  */
 void CopyHiddenScreen(void)
 
@@ -167,27 +167,27 @@ void FUN_53214(void)
     iVar1 = 1 - DAT_755b0;
   }
   if (Colours32 == '\0') {
-    FUN_55402((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
-              (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
-              (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
-              (&DAT_77f12)[(LONG)(1 - iVar1) * 5],(&DAT_77f16)[(LONG)(1 - iVar1) * 5],
-              (&DAT_77f1a)[(LONG)(1 - iVar1) * 5]);
+    MergePlanes4((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
+                 (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
+                 (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
+                 (&DAT_77f12)[(LONG)(1 - iVar1) * 5],(&DAT_77f16)[(LONG)(1 - iVar1) * 5],
+                 (&DAT_77f1a)[(LONG)(1 - iVar1) * 5]);
   }
   else {
-    FUN_554a8((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
-              (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
-              (UBYTE *)(&DAT_77f1e)[(LONG)iVar1 * 5],
-              (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
-              (&DAT_77f12)[(LONG)(1 - iVar1) * 5],(&DAT_77f16)[(LONG)(1 - iVar1) * 5],
-              (&DAT_77f1a)[(LONG)(1 - iVar1) * 5],
-              (UBYTE *)(&DAT_77f1e)[(LONG)(1 - iVar1) * 5]);
+    MergePlanes5((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
+                 (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
+                 (UBYTE *)(&DAT_77f1e)[(LONG)iVar1 * 5],
+                 (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
+                 (&DAT_77f12)[(LONG)(1 - iVar1) * 5],(&DAT_77f16)[(LONG)(1 - iVar1) * 5],
+                 (&DAT_77f1a)[(LONG)(1 - iVar1) * 5],
+                 (UBYTE *)(&DAT_77f1e)[(LONG)(1 - iVar1) * 5]);
   }
   return;
 }
 
 /*
  * SelectDrawBuffer   [$53362, original module m52f3e]
- * called from: AskForDisk, FUN_2c53c, FUN_2c5e8, FUN_2f7ec, FUN_4e6aa, FUN_4ed1c, FUN_4ed36, FUN_4ed8a ...
+ * called from: AskForDisk, DrawOnFrontScreen, FUN_2f7ec, FUN_4e6aa, FUN_4ed1c, FUN_4ed36, FUN_4ed8a, FUN_50f72 ...
  */
 void SelectDrawBuffer(WORD p1)
 
@@ -245,7 +245,7 @@ void LoadPaletteFile(WORD p1,LONG p2)
   strcpy((LONG)auStack_53,p2);
   DAT_73a0c = 0;
   FUN_56768(auStack_53,(LONG)LAB_5341a /* "FON" */,1);
-  FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,ReadPaletteFile);
+  LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,ReadPaletteFile);
   return;
 }
 
@@ -543,7 +543,7 @@ void ConvertPalette(UBYTE *p1)
 
 /*
  * SetPalette   [$53e88, original module m52f3e]
- * called from: FUN_2c5e8, FUN_4eece, FUN_50890
+ * called from: FUN_4eece, LoadResourcePalette, UpdateScreen
  */
 void SetPalette(LONG p1)
 
@@ -585,7 +585,7 @@ WORD ScreenWidth(void)
 
 /*
  * PixelByteShift   [$53f1e, original module m52f3e]
- * called from: FUN_2c956, FUN_2ca12, FUN_4eece, FUN_4ff78, FUN_5024e, FUN_50632, FUN_5070c, FUN_50a0e ...
+ * called from: DrawImageBits, FUN_4eece, FUN_5024e, FUN_50632, FUN_5070c, FUN_50a0e, FUN_50b16, RestoreScreenArea ...
  */
 WORD PixelByteShift(void)
 
@@ -595,7 +595,7 @@ WORD PixelByteShift(void)
 
 /*
  * PlaneCount   [$53f22, original module m52f3e]
- * called from: FUN_2c956, FUN_2ca12, FUN_4eece, FUN_5011a, FUN_5070c, FUN_50a30
+ * called from: DrawRLEImage, FUN_4eece, FUN_5070c, FUN_50a30, RestoreScreenArea, SaveScreenArea
  */
 WORD PlaneCount(void)
 
@@ -623,7 +623,7 @@ BYTE FUN_53f30(void)
 
 /*
  * SelectPlane   [$53f34, original module m52f3e]
- * called from: BlitScreenBox, FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e
+ * called from: BlitScreenBox, DrawImageBits, DrawRLEImage, FUN_500c2, FUN_5024e, RestoreScreenArea, SaveScreenArea
  */
 void SelectPlane(WORD p1)
 
@@ -639,7 +639,7 @@ void SelectPlane(WORD p1)
 
 /*
  * SetDrawPos   [$53f88, original module m52f3e]
- * called from: BlitScreenBox, FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e, PlotPixel
+ * called from: BlitScreenBox, DrawImageBits, DrawRLEImage, FUN_500c2, FUN_5024e, PlotPixel, RestoreScreenArea, SaveScreenArea
  */
 void SetDrawPos(WORD p1,WORD p2)
 
@@ -651,7 +651,7 @@ void SetDrawPos(WORD p1,WORD p2)
 
 /*
  * GetScreenBlock   [$53fcc, original module m52f3e]
- * called from: FUN_2c956
+ * called from: SaveScreenArea
  */
 void GetScreenBlock(LONG p1,WORD p2,WORD p3)
 

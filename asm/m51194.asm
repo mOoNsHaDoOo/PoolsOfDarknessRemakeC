@@ -10,13 +10,13 @@
 	xref	_ALV_7088e
 	xref	_DAT_752b6
 	xref	_DAT_752ba
-	xref	_DAT_77e20
+	xref	_ResourceTable
 
 	section	text,code
 
 ;----------------------------------------------------------------------
 ; _FUN_51194   [$51194]
-; called from: _FUN_511f0, _FUN_514fc, _FUN_515ea
+; called from: _FUN_511f0, _FUN_514fc, _ResourceShift
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_51194:
@@ -26,7 +26,7 @@ _LAB_5119c:
 	move.w	_DAT_752ba(a4),d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_77e20(a4),a0
+	lea	_ResourceTable(a4),a0
 	move.l	_DAT_752b6(a4),d1
 	sub.l	0(a0,d0.l),d1
 	cmp.l	d2,d1

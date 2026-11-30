@@ -58,8 +58,8 @@
 	xdef	_ClipTop
 	xdef	_ClipRight
 	xdef	_ClipLeft
-	xdef	_DAT_77df0
-	xdef	_DAT_77e20
+	xdef	_ResourceIndex
+	xdef	_ResourceTable
 	xdef	_DAT_77ee4
 	xdef	_DAT_77ee6
 	xdef	_DAT_77ef6
@@ -230,9 +230,9 @@ _ClipRight:
 	ds.b	2
 _ClipLeft:
 	ds.b	2
-_DAT_77df0:
+_ResourceIndex:
 	ds.b	48
-_DAT_77e20:
+_ResourceTable:
 	ds.b	196
 _DAT_77ee4:
 	ds.b	2

@@ -16,8 +16,8 @@ extern volatile UBYTE DAT_779f7;
 void LoadBackdrop(WORD p1)
 
 {
-  FUN_2c166(0x32);
-  FUN_2c16e("back1",p1 & 0xff,0,(UWORD)DAT_7792c,(UBYTE *)&DAT_779ec);
+  SetPictureGroup(0x32);
+  LoadPicture("back1",p1 & 0xff,0,(UWORD)DAT_7792c,(UBYTE *)&DAT_779ec);
   FUN_2cad0();
   DAT_779f7 = 1;
   return;

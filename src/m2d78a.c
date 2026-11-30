@@ -127,7 +127,7 @@ void FUN_2d8a0(void)
   PrintAtColour(0x1fa0,8000,0xb,(LONG)LAB_2dbca /* "Loading...Please Wait" */);
   p4 = 0x31;
   FUN_4fd9c(0x31,(LONG)LAB_2dbe0 /* "always" */,0);
-  FUN_50890(0,0,0,p4);
+  LoadResourcePalette(0,0,0,p4);
   FUN_3fcc0();
   FUN_2c8d6();
   FUN_38160();
@@ -212,14 +212,14 @@ void FUN_2d8a0(void)
   DAT_7695a = 0;
   DAT_779c6 = 0;
   DAT_75b81 = 0;
-  FUN_2c166(0x31);
-  FUN_2c16e("COMSPR",-1,1,0,(UBYTE *)&DAT_77ad4);
+  SetPictureGroup(0x31);
+  LoadPicture("COMSPR",-1,1,0,(UBYTE *)&DAT_77ad4);
   for (uVar1 = 0xf; (UBYTE)uVar1 < 0x25; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
     FUN_2c804(DAT_77ad4,uVar1 - 0xf,1,DAT_77942,uVar1);
     FUN_2c804(DAT_77ad4,uVar1 + 0x71,1,DAT_77942,uVar1 + 0x25);
   }
-  FUN_2bff6((UBYTE *)&DAT_77ad4);
-  FUN_4fa6e(0x31,"ITEMS.DAT",0,FUN_2d7c8);
+  FreePicture((UBYTE *)&DAT_77ad4);
+  LoadFromDisk(0x31,"ITEMS.DAT",0,FUN_2d7c8);
   DAT_779f6 = 0;
   DAT_779f7 = 0;
   FUN_44d32();

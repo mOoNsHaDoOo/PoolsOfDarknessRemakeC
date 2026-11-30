@@ -34,29 +34,30 @@ void FUN_57542(WORD p1,WORD p2,WORD p3)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, auStack_6=-$6 */
-  BYTE cVar2;
-  Player *pPVar1;
+  BYTE cVar1;
+  UBYTE *p1_00;
+  Player *p1_01;
 
   
-  cVar2 = FUN_572a6();
-  if (cVar2 != '\0') {
+  cVar1 = FUN_572a6();
+  if (cVar1 != '\0') {
     if (DAT_73f45 == '\0') {
-      pPVar1 = (Player *)ResourceAddr(p1);
+      p1_01 = (Player *)ResourceAddr(p1);
     }
     else {
-      pPVar1 = (Player *)ResourceAddr((WORD)DAT_75720);
-      pPVar1 = (Player *)FUN_51b80(pPVar1,p1);
+      p1_00 = (UBYTE *)ResourceAddr((WORD)DAT_75720);
+      p1_01 = (Player *)GlibEntryAddr(p1_00,p1);
     }
-    MoveMem((UBYTE *)pPVar1,((UBYTE *)((UBYTE *)frame_ + 2)),2);
+    MoveMem((UBYTE *)p1_01,((UBYTE *)((UBYTE *)frame_ + 2)),2);
     (*(WORD *)((UBYTE *)frame_ + 0)) = p2;
-    MoveMem((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(UBYTE *)pPVar1,2);
+    MoveMem((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(UBYTE *)p1_01,2);
     do {
       if (p3 < 1) break;
-      FUN_57678(pPVar1);
-      cVar2 = FUN_4e29c();
+      FUN_57678(p1_01);
+      cVar1 = FUN_4e29c();
       p3 = p3 + -1;
-    } while (cVar2 == '\0');
-    MoveMem(((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)pPVar1,2);
+    } while (cVar1 == '\0');
+    MoveMem(((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)p1_01,2);
   }
   return;
 }

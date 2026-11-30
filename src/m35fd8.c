@@ -217,7 +217,7 @@ void FUN_3643e(Player *p1,LONG p2)
   cVar2 = FUN_3516c();
   if (cVar2 != '\0') {
     while ((cVar3 == '\0' &&
-           (cVar3 = FUN_4f84c(0x73,(LONG)local_2d,0,(UBYTE *)0x0), cVar3 != '\0'))) {
+           (cVar3 = TryLoadFile(0x73,(LONG)local_2d,0,(UBYTE *)0x0), cVar3 != '\0'))) {
       FUN_4df80();
       lVar1 = FormatText((LONG)LAB_3657d /* "Update %s?" */,(LONG)p1->name);
       strcpy((LONG)auStack_56,lVar1);

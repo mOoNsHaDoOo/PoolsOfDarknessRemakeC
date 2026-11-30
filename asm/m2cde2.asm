@@ -33,7 +33,7 @@ _PrintTextBox:
 	move.b	41(sp),d6
 	move.b	43(sp),d5
 	movea.l	46(sp),a2
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	tst.b	d5
 	bne.w	_LAB_2ce0c
 	cmpi.b	#$17,35(sp)

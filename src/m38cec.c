@@ -177,7 +177,7 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 /*
  * ChooseMenu   [$39a7a, original module m38cec]
- * called from: AddCharacterMenu, AppraiseGems, AskYesNo, CharacterViewMenu, ChooseSaveSlot, CombatSpeedMenu, DifficultyMenu, FUN_1a252 ...
+ * called from: AddCharacterMenu, AppraiseGems, AskYesNo, CharacterViewMenu, CheckSaveDisk, ChooseSaveSlot, CombatSpeedMenu, DifficultyMenu ...
  */
 BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 

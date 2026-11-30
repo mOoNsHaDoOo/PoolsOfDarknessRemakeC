@@ -197,10 +197,10 @@ void FUN_26e2a(UBYTE *p1)
 }
 
 /*
- * FUN_26e66   [$26e66, original module m26880]
+ * SetLoadGroup   [$26e66, original module m26880]
  * called from: FUN_204da, LoadAreaMap, LoadWallSet, ReadMonsterRecord
  */
-void FUN_26e66(WORD p1)
+void SetLoadGroup(WORD p1)
 
 {
   DAT_70e7d = (UBYTE)p1;
@@ -209,7 +209,7 @@ void FUN_26e66(WORD p1)
 
 /*
  * FUN_26e6e   [$26e6e, original module m26880]
- * called from: FUN_26eea
+ * called from: LoadDataFile
  */
 LONG FUN_26e6e(WORD p1)
 

@@ -77,12 +77,12 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
       strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
       DAT_74e28 = (*(UBYTE * *)((UBYTE *)frame_ + 84));
       if (DAT_77934 == 1) {
-        FUN_4fa6e(0x53,p2_00,0,FUN_35270);
+        LoadFromDisk(0x53,p2_00,0,FUN_35270);
       }
       else if (DAT_77934 == 2) {
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
         FUN_568da(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
-        FUN_4fa6e(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,FUN_352b6);
+        LoadFromDisk(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,FUN_352b6);
       }
       p2_00 = (UBYTE *)FUN_4fcec(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
     } while (p2_00 != (UBYTE *)0x0);

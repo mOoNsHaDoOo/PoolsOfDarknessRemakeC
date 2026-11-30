@@ -26,7 +26,7 @@ BYTE FUN_1f6ca(void)
   DAT_7499e = 10;
   DAT_749b4 = 0xf;
   FUN_1f640();
-  FUN_2c5e8();
+  UpdateScreen();
   DAT_749be = 6;
   DAT_749bc = 1;
   DAT_749ba = 1;

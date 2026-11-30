@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4f84c
+	xdef	_TryLoadFile
 	xref	_FUN_4e376
 	xref	_AskForDisk
 	xref	_FUN_4f784
 	xref	_FUN_4f7b0
-	xref	_FUN_4fa6e
+	xref	_LoadFromDisk
 	xref	_FileOpenOld
 	xref	_FileDelete
 	xref	_FUN_55c74
@@ -26,11 +26,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_4f84c   [$4f84c]
-; called from: $708de, _FUN_283de, _FUN_351ea, _FUN_35790, _FUN_3643e, _FUN_3fc3e, _FUN_4fa6e
+; _TryLoadFile   [$4f84c]
+; called from: $708de, _FUN_283de, _FUN_351ea, _FUN_35790, _FUN_3643e, _FUN_3fc3e, _LoadFromDisk
 ; stack parameters: 4(sp) byte, 6(sp) long, 10(sp) word, 12(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_4f84c:
+_TryLoadFile:
 	link.w	a5,#$ffb0
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	9(a5),d2
@@ -179,7 +179,7 @@ _LAB_4f996:
 	clr.w	-(sp)
 	pea	_LAB_4fa60(pc)
 	move.w	#$53,-(sp)
-	jsr	_FUN_4fa6e
+	jsr	_LoadFromDisk
 	lea	12(sp),sp
 _LAB_4f9b0:
 	jsr	_ALV_709a2(a4)                     ; far call -> _ShowFrontScreen

@@ -310,29 +310,28 @@ void FUN_29a4c(Player *p1,WORD p2)
  * FUN_29a92   [$29a92, original module m292ca]
  * called from: AttackTarget, DropItemToVault, EclDestroyItems, FUN_21616, FUN_2446a, FUN_3237a, FUN_3264e, FUN_32d7a ...
  */
-void FUN_29a92(Player *p1,Player *p2)
+void FUN_29a92(Player *p1,UBYTE *p2)
 
 {
-  Player *local_8;
+  Item *local_8;
   
-  if (*(BYTE *)((LONG)p2->readied + 0x22) == 'I') {
-    while (*(LONG *)((LONG)&p2->turn + 2) != 0) {
-      local_8 = *(Player **)((LONG)&p2->turn + 2);
-      *(ULONG *)((LONG)&p2->turn + 2) = *(ULONG *)((LONG)&local_8->turn + 2);
+  if (p2[0x2e] == 'I') {
+    while (*(LONG *)(p2 + 0x42) != 0) {
+      local_8 = *(Item **)(p2 + 0x42);
+      *(Item **)(p2 + 0x42) = local_8->contents;
       FUN_48a04((UBYTE *)&local_8);
     }
   }
-  local_8 = (Player *)p1->items;
-  if (local_8 == p2) {
-    p1->items = *(Item **)((LONG)p2->readied + 0x1e);
+  local_8 = p1->items;
+  if (local_8 == (Item *)p2) {
+    p1->items = *(Item **)(p2 + 0x2a);
   }
   else {
-    for (; (local_8 != (Player *)0x0 && (*(Player **)((LONG)local_8->readied + 0x1e) != p2));
-        local_8 = *(Player **)((LONG)local_8->readied + 0x1e)) {
+    for (; (local_8 != (Item *)0x0 && (local_8->next != (Item *)p2)); local_8 = local_8->next) {
     }
   }
-  *(Item **)((LONG)local_8->readied + 0x1e) = *(Item **)((LONG)p2->readied + 0x1e);
-  *(ULONG *)((LONG)p2->readied + 0x1e) = 0;
+  local_8->next = *(Item **)(p2 + 0x2a);
+  *(ULONG *)(p2 + 0x2a) = 0;
   FUN_48a04((UBYTE *)&p2);
   return;
 }

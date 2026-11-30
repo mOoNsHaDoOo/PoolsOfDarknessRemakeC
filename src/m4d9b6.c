@@ -247,12 +247,12 @@ void FUN_4df08(WORD p1)
 
 /*
  * FUN_4df80   [$4df80, original module m4d9b6]
- * called from: AppraiseGems, ChooseSpell, EclDamage, FUN_10ef6, FUN_1d248, FUN_1f640, FUN_27180, FUN_273d8 ...
+ * called from: AppraiseGems, CheckSaveDisk, ChooseSpell, EclDamage, FUN_10ef6, FUN_1d248, FUN_1f640, FUN_273d8 ...
  */
 void FUN_4df80(void)
 
 {
-  FUN_2c53c(0);
+  DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0x16);
   DrawResourcePicture(8000,8000,1,1);
   DrawResourcePicture(8000,8000,1,2);
@@ -274,7 +274,7 @@ void FUN_4dff4(void)
   FUN_4df08(0x10);
   FUN_4df08(0x14);
   DrawResourcePicture(8000,8000,1,0xb);
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   return;
 }
 
@@ -313,7 +313,7 @@ void FUN_4e06c(void)
 {
   FUN_4df80();
   FUN_4df08(0x10);
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   return;
 }
 
@@ -324,7 +324,7 @@ void FUN_4e06c(void)
 void FUN_4e082(void)
 
 {
-  FUN_2c53c(0);
+  DrawOnFrontScreen(0);
   ClearTextArea(0x17,1,0x26,0x15);
   DrawResourcePicture(8000,8000,1,1);
   DrawResourcePicture(8000,8000,1,2);
@@ -344,7 +344,7 @@ void FUN_4e10a(void)
 {
   FUN_4df80();
   FUN_4df08(2);
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   return;
 }
 
@@ -355,32 +355,32 @@ void FUN_4e10a(void)
 void FUN_4e120(void)
 
 {
-  FUN_2c166(0x33);
-  FUN_2c16e(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&DAT_7502e);
-  FUN_2c53c(0);
+  SetPictureGroup(0x33);
+  LoadPicture(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&DAT_7502e);
+  DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0xd);
   DrawResourcePicture(8000,8000,1,1);
   DrawResourcePicture(8000,8000,1,2);
   DrawResourcePicture(8000,8000,1,3);
   FUN_2c4c6(0,0,DAT_7502e);
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   FUN_38a7c();
-  FUN_2bff6((UBYTE *)&DAT_7502e);
+  FreePicture((UBYTE *)&DAT_7502e);
   return;
 }
 
 /*
- * FUN_4e1bc   [$4e1bc, original module m4d9b6]
+ * LoadFrame   [$4e1bc, original module m4d9b6]
  * called from: FUN_20ae0, FUN_273d8, FUN_36a78
  */
-void FUN_4e1bc(WORD p1)
+void LoadFrame(WORD p1)
 
 {
   if (p1 != DAT_7385a) {
     FUN_2c2f0(0x33,"frame",p1 + 1,0x13);
-    FUN_51294(1);
+    FreeResource(1);
     FUN_2c2f0(0x33,"frame",p1 + 1,1);
-    FUN_51294(0x13);
+    FreeResource(0x13);
     DAT_7385a = p1;
   }
   return;

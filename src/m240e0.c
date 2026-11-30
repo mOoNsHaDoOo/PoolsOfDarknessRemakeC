@@ -17,19 +17,6 @@ extern volatile BYTE DAT_77902;
 extern __far BYTE LAB_243f6[];
 
 /*
- * FUN_240e0   [$240e0, original module m240e0]
- * called from: FUN_26a40
- */
-void FUN_240e0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
-
-{
-  if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 1) != 0)) {
-    DAT_76952 = DAT_76952 + -7;
-  }
-  return;
-}
-
-/*
  * FUN_240fc   [$240fc, original module m240e0]
  * called from: FUN_26a40
  */

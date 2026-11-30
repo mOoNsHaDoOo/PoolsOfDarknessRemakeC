@@ -110,9 +110,9 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
   WORD local_a;
   
   FUN_27034(0);
-  FUN_2c57e((UBYTE *)0x0);
+  SetCurrentPicture((UBYTE *)0x0);
   if (DAT_77432 == '\0') {
-    FUN_2c53c(1);
+    DrawOnFrontScreen(1);
     SetClipRect(0x1f4c,0x1f4c,0x1f78,0x1f78);
     DAT_76950 = 0;
     DrawSkyGround();
@@ -300,7 +300,7 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
       local_11 = local_11 + -1;
     } while (local_11 != -1);
     ResetClipRect();
-    FUN_2c5e8();
+    UpdateScreen();
     if (DAT_779f7 != '\0') {
       if (DAT_779f6 == '\0') {
         FUN_2cad6();

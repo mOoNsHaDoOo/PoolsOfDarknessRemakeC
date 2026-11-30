@@ -106,7 +106,7 @@ _LAB_13526:
 	cmpi.b	#$99,d2
 	bcs.w	_LAB_13518
 	pea	_DAT_75cf4(a4)
-	jsr	_ALV_702e2(a4)                     ; far call -> _FUN_2bff6
+	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
 	lea	_ALV_7068a(a4),a0
 	move.l	a0,_DAT_75cf8(a4)
 	addq.w	#4,sp

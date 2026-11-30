@@ -62,6 +62,6 @@ WORD FUN_52066(WORD p1,LONG p2,WORD p3,LONG p4)
   DAT_75594 = p4;
   strcpy((LONG)auStack_53,p2);
   FUN_56768(auStack_53,(LONG)LAB_520b2 /* "GLB" */,0);
-  FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,FUN_52024);
+  LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,FUN_52024);
   return DAT_75590;
 }

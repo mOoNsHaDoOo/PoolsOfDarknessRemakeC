@@ -119,7 +119,7 @@ void DebugPrintf(LONG p1,...)
 
 /*
  * FUN_55c74   [$55c74, original module m55b50]
- * called from: FUN_4f84c, FUN_55cb8, FUN_55d04
+ * called from: FUN_55cb8, FUN_55d04, TryLoadFile
  */
 BYTE FUN_55c74(WORD p1)
 
@@ -137,7 +137,7 @@ BYTE FUN_55c74(WORD p1)
 
 /*
  * FUN_55c96   [$55c96, original module m55b50]
- * called from: FUN_3854a, FUN_4f84c, FUN_4fa6e, FUN_4fbaa, FUN_55cb8, FUN_55d28
+ * called from: FUN_3854a, FUN_4fbaa, FUN_55cb8, FUN_55d28, LoadFromDisk, TryLoadFile
  */
 BYTE FUN_55c96(WORD p1)
 
@@ -176,7 +176,7 @@ L_55cda:
 
 /*
  * FUN_55ce2   [$55ce2, original module m55b50]
- * called from: FUN_26eea, FUN_2c16e, FUN_3d146, FUN_3d1d2, FUN_4f84c, FUN_4fa6e, FUN_4fbaa, FUN_55f26 ...
+ * called from: FUN_3d146, FUN_3d1d2, FUN_4fbaa, FUN_55f26, GetKey, LoadDataFile, LoadFromDisk, LoadPicture ...
  */
 BYTE FUN_55ce2(WORD p1)
 
@@ -194,7 +194,7 @@ BYTE FUN_55ce2(WORD p1)
 
 /*
  * FUN_55d04   [$55d04, original module m55b50]
- * called from: FUN_385d0, FUN_3d068, FUN_4f84c, FUN_55d4c, FUN_56b36
+ * called from: FUN_385d0, FUN_3d068, FUN_55d4c, FUN_56b36, TryLoadFile
  */
 BYTE FUN_55d04(WORD p1)
 
@@ -273,7 +273,7 @@ void PutChar(WORD p1)
 
 /*
  * FileOpenNew   [$55d94, original module m55b50]
- * called from: FUN_4f84c
+ * called from: TryLoadFile
  */
 WORD FileOpenNew(LONG p1)
 
@@ -360,7 +360,7 @@ LONG FileSeek(WORD p1,LONG p2,WORD p3)
 
 /*
  * FileSize   [$55e9c, original module m55b50]
- * called from: FUN_51a06, FUN_520b6
+ * called from: FUN_51a06, ReadDecodeTable
  */
 LONG FileSize(WORD p1)
 
@@ -554,7 +554,7 @@ WORD FUN_5606c(UBYTE *p1,UBYTE *p2)
 
 /*
  * FileClose   [$560ea, original module m55b50]
- * called from: FUN_4f84c
+ * called from: TryLoadFile
  */
 LONG FileClose(WORD p1)
 
@@ -659,7 +659,7 @@ void FUN_56768(UBYTE *p1,LONG p2,WORD p3)
 
 /*
  * FUN_567bc   [$567bc, original module m55b50]
- * called from: FUN_50d58, FUN_512a4, FUN_5685a
+ * called from: FUN_50d58, FUN_5685a, ResetResources
  */
 void FUN_567bc(UBYTE *p1,LONG p2)
 

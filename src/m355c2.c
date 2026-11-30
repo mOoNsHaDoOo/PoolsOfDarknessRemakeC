@@ -31,12 +31,12 @@ void FUN_355c2(WORD p1)
   uVar4 = (ULONG)CONCAT12(CurrentPlayer->icon_body,(UWORD)CurrentPlayer->icon_slot);
   puVar1 = (UBYTE *)
            FormatText((LONG)LAB_35780 /* "CBODY%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->icon_size]);
-  FUN_46cea(puVar1,(WORD)(uVar4 >> 0x10),(WORD)uVar4);
+  LoadCombatSprites(puVar1,(WORD)(uVar4 >> 0x10),(WORD)uVar4);
   p3 = CurrentPlayer->icon_slot + 0x4a;
   uVar2 = (UWORD)CurrentPlayer->icon_head;
   puVar1 = (UBYTE *)
            FormatText((LONG)LAB_35788 /* "CHEAD%c" */,(UWORD)(UBYTE)(&DAT_7234b)[(WORD)(UWORD)CurrentPlayer->icon_size]);
-  FUN_46cea(puVar1,uVar2,p3);
+  LoadCombatSprites(puVar1,uVar2,p3);
   if ((BYTE)p1 != '\0') {
     uVar2 = 0;
     while (bVar3 = (UBYTE)uVar2, bVar3 < 0x20) {

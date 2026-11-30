@@ -19,6 +19,6 @@ void FUN_35790(Player *p1)
   strcpy((LONG)auStack_55,(LONG)p1->name);
   FUN_26e2a(auStack_55);
   FUN_56768(auStack_55,(LONG)LAB_357da /* "pc" */,1);
-  FUN_4f84c(0x53,(LONG)auStack_55,3,(UBYTE *)0x0);
+  TryLoadFile(0x53,(LONG)auStack_55,3,(UBYTE *)0x0);
   return;
 }

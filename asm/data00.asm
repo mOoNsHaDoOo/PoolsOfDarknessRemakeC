@@ -66,7 +66,7 @@
 	xref	_FUN_204da
 	xref	_LoadMonster
 	xref	_FUN_20560
-	xref	_FUN_20608
+	xref	_LoadSprite
 	xref	_FUN_20714
 	xref	_FUN_20ae0
 	xref	_EclReadVar
@@ -152,7 +152,7 @@ _ALV_7007e:
 _ALV_70084:
 	jmp	_FUN_20560
 _ALV_7008a:
-	jmp	_FUN_20608
+	jmp	_LoadSprite
 _ALV_70090:
 	jmp	_FUN_20714
 _ALV_70096:

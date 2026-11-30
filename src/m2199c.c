@@ -88,7 +88,7 @@ void FUN_21a2a(void)
   (*(Player * *)((UBYTE *)frame_ + 14))->control = (*(Player * *)((UBYTE *)frame_ + 14))->control | 0x32;
   pPVar15 = PartyList;
   (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)GameVars->unk_03a * 2];
-  FUN_46cea(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)DAT_772ba);
+  LoadCombatSprites(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)DAT_772ba);
   (*(Player * *)((UBYTE *)frame_ + 14))->icon_slot = DAT_772ba;
   for (; pPVar15->next != (Player *)0x0; pPVar15 = pPVar15->next) {
   }

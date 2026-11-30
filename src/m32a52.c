@@ -136,7 +136,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
           pcVar1 = (BYTE *)((LONG)p1->readied + 0x33);
           *pcVar1 = *pcVar1 + -1;
           if (*(BYTE *)((LONG)p1->readied + 0x33) == '\0') {
-            FUN_29a92(CurrentPlayer,p1);
+            FUN_29a92(CurrentPlayer,(UBYTE *)p1);
           }
         }
         else {

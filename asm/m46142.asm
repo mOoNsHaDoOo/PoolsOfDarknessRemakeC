@@ -6,7 +6,7 @@
 
 	xdef	_CastSpell
 	xdef	_FUN_46614
-	xdef	_FUN_46cea
+	xdef	_LoadCombatSprites
 	xref	_FUN_46516
 	xref	_FUN_46552
 	xref	_FUN_46588
@@ -857,11 +857,11 @@ _LAB_46a36:
 ; _FUN_46c60 [$46c60-$46cea] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_46cea   [$46cea]
+; _LoadCombatSprites   [$46cea]
 ; called from: $706a4, _EclLoadMonster, _FUN_21a2a, _FUN_355c2, _FUN_36856, _FUN_36a78, _FUN_36cc8
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_46cea:
+_LoadCombatSprites:
 	link.w	a5,#$ffac
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	8(a5),a2
@@ -939,7 +939,7 @@ _LAB_46daa:
 	moveq	#$33,d0
 _LAB_46dac:
 	move.w	d0,-(sp)
-	jsr	_ALV_702e8(a4)                     ; far call -> _FUN_2c166
+	jsr	_ALV_702e8(a4)                     ; far call -> _SetPictureGroup
 	move.l	a2,-(sp)
 	pea	-83(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -968,7 +968,7 @@ _LAB_46df2:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	pea	-83(a5)
-	jsr	_ALV_702ee(a4)                     ; far call -> _FUN_2c16e
+	jsr	_ALV_702ee(a4)                     ; far call -> _LoadPicture
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
@@ -1003,7 +1003,7 @@ _LAB_46e52:
 	move.w	#1,-(sp)
 	move.w	#$ffff,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_702ee(a4)                     ; far call -> _FUN_2c16e
+	jsr	_ALV_702ee(a4)                     ; far call -> _LoadPicture
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
@@ -1048,7 +1048,7 @@ _LAB_46eba:
 	lea	14(sp),sp
 _LAB_46ee2:
 	pea	-4(a5)
-	jsr	_ALV_702e2(a4)                     ; far call -> _FUN_2bff6
+	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
 	pea	_LAB_46f2d(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e

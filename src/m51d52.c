@@ -19,7 +19,7 @@ WORD FUN_51d52(Player *p1,WORD p2)
   UBYTE *puVar1;
 
   
-  puVar1 = (UBYTE *)FUN_51b80(p1,0);
+  puVar1 = (UBYTE *)GlibEntryAddr((UBYTE *)p1,0);
   MoveMem(puVar1,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),2);
   puVar1 += 2;
   do {

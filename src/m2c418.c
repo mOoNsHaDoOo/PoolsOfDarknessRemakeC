@@ -12,8 +12,8 @@ extern volatile LONG DAT_721b4;
 extern volatile UBYTE DAT_74a48;
 extern volatile UBYTE DAT_74d18;
 extern UBYTE * volatile DAT_74d78;
-extern volatile UWORD DAT_74d88;
 extern volatile BYTE DAT_74de8;
+extern volatile UWORD PictureSlots;
 
 /*
  * FUN_2c418   [$2c418, original module m2c418]
@@ -37,7 +37,7 @@ BYTE FUN_2c418(UBYTE *p1)
 void FUN_2c42e(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
-  FUN_2c53c(1);
+  DrawOnFrontScreen(1);
   DrawResourcePicture(p2 * 4 + 0x1f44,p1 * 4 + 0x1f44,*(WORD *)p5,p3);
   return;
 }
@@ -51,7 +51,7 @@ void FUN_2c462(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 {
   ULONG uVar1;
   
-  FUN_2c53c(1);
+  DrawOnFrontScreen(1);
   uVar1 = CONCAT22(*(UWORD *)p5,p3) & 0xffff00ff;
   DrawResourcePicture(p2,p1,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
   return;
@@ -119,10 +119,10 @@ void FUN_2c522(UBYTE *p1,WORD p2)
 }
 
 /*
- * FUN_2c53c   [$2c53c, original module m2c418]
+ * DrawOnFrontScreen   [$2c53c, original module m2c418]
  * called from: CenterView, Draw3DView, DrawOverheadMap, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_2c42e ...
  */
-void FUN_2c53c(WORD p1)
+void DrawOnFrontScreen(WORD p1)
 
 {
   if ((DAT_721b1 == '\0') && (DAT_721b2 != 2)) {
@@ -136,28 +136,28 @@ void FUN_2c53c(WORD p1)
 }
 
 /*
- * FUN_2c564   [$2c564, original module m2c418]
- * called from: AnimateMissile, FUN_27180, FUN_278cc, FUN_38a84, ListMenu, LoadGameMenu, ShowCombatHit
+ * SetDrawMode   [$2c564, original module m2c418]
+ * called from: AnimateMissile, CheckSaveDisk, FUN_278cc, FUN_38a84, ListMenu, LoadGameMenu, ShowCombatHit
  */
-void FUN_2c564(WORD p1)
+void SetDrawMode(WORD p1)
 
 {
   if ((BYTE)p1 == 2) {
-    FUN_2c5e8();
+    UpdateScreen();
   }
   DAT_721b2 = (BYTE)p1;
   return;
 }
 
 /*
- * FUN_2c57e   [$2c57e, original module m2c418]
+ * SetCurrentPicture   [$2c57e, original module m2c418]
  * called from: Draw3DView, FUN_1d248, FUN_273d8, FUN_2f7ec, FUN_3d83a, FUN_3da52, FUN_3db3a, FUN_48b02 ...
  */
-void FUN_2c57e(UBYTE *p1)
+void SetCurrentPicture(UBYTE *p1)
 
 {
   LONG lVar1;
-  Player *p1_00;
+  UBYTE *p1_00;
   WORD p2;
   UBYTE *p2_00;
   WORD p3;
@@ -166,7 +166,7 @@ void FUN_2c57e(UBYTE *p1)
     lVar1 = -1;
   }
   else {
-    lVar1 = FUN_5144c(*(WORD *)p1);
+    lVar1 = ResourceSize(*(WORD *)p1);
   }
   if ((DAT_74d78 != p1) || (lVar1 != DAT_721b4)) {
     DAT_721b3 = 1;
@@ -176,8 +176,8 @@ void FUN_2c57e(UBYTE *p1)
       p3 = 0x60;
       p2_00 = &DAT_74d18;
       p2 = 0;
-      p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
-      lVar1 = FUN_51b80(p1_00,p2);
+      p1_00 = (UBYTE *)ResourceAddr(*(WORD *)p1);
+      lVar1 = GlibEntryAddr(p1_00,p2);
       MoveMem((UBYTE *)(lVar1 + 8),p2_00,p3);
     }
   }
@@ -191,7 +191,7 @@ void FUN_2c57e(UBYTE *p1)
 void FUN_2c6f0(UBYTE *p1)
 
 {
-  Player *p1_00;
+  UBYTE *p1_00;
   LONG lVar1;
   WORD p2;
   UBYTE *p2_00;
@@ -205,8 +205,8 @@ void FUN_2c6f0(UBYTE *p1)
     p3 = 0x60;
     p2_00 = auStack_64;
     p2 = *(WORD *)(p1 + 2);
-    p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
-    lVar1 = FUN_51b80(p1_00,p2);
+    p1_00 = (UBYTE *)ResourceAddr(*(WORD *)p1);
+    lVar1 = GlibEntryAddr(p1_00,p2);
     MoveMem((UBYTE *)(lVar1 + 8),p2_00,p3);
   }
   FUN_4eece(&DAT_74d18,auStack_64,0x48);
@@ -222,7 +222,7 @@ void FUN_2c6f0(UBYTE *p1)
 void FUN_2c76c(WORD p1,UBYTE *p2)
 
 {
-  Player *p1_00;
+  UBYTE *p1_00;
   LONG lVar1;
   WORD p2_00;
   UBYTE *p2_01;
@@ -233,8 +233,8 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
     p3 = 0x60;
     p2_01 = auStack_64;
     p2_00 = *(WORD *)(p2 + 2);
-    p1_00 = (Player *)ResourceAddr(*(WORD *)p2);
-    lVar1 = FUN_51b80(p1_00,p2_00);
+    p1_00 = (UBYTE *)ResourceAddr(*(WORD *)p2);
+    lVar1 = GlibEntryAddr(p1_00,p2_00);
     MoveMem((UBYTE *)(lVar1 + 8),p2_01,p3);
     SetPaletteSwap((LONG)auStack_64);
     MoveMem(auStack_64,&DAT_74d18,0x60);
@@ -264,17 +264,17 @@ void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_2c804   [$2c804, original module m2c418]
- * called from: DrawCombatIcon, FUN_29d7e, FUN_2d8a0, FUN_46c60, FUN_46cea
+ * called from: DrawCombatIcon, FUN_29d7e, FUN_2d8a0, FUN_46c60, LoadCombatSprites
  */
 void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
 
 {
-  Player *pPVar1;
+  Player *p1_00;
   UWORD uVar4;
+  UBYTE *puVar1;
   LONG lVar2;
   UWORD uVar5;
   LONG lVar3;
-  UBYTE *p1_00;
   UWORD uVar6;
   UWORD uVar7;
   WORD p3_00;
@@ -288,29 +288,29 @@ void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
   }
   else {
     uVar4 = p2 & 0xff;
-    pPVar1 = (Player *)ResourceAddr(*(WORD *)p1);
-    uVar4 = FUN_51d52(pPVar1,uVar4);
+    p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
+    uVar4 = FUN_51d52(p1_00,uVar4);
   }
   uVar5 = uVar4;
-  pPVar1 = (Player *)ResourceAddr(*(WORD *)p1);
-  lVar2 = FUN_51c3a(pPVar1,uVar5);
+  puVar1 = (UBYTE *)ResourceAddr(*(WORD *)p1);
+  lVar2 = GlibEntrySize(puVar1,uVar5);
   p3_00 = (WORD)lVar2;
   if (0x93 < (UBYTE)p5) {
     uVar5 = p5 & 0xff;
-    pPVar1 = (Player *)ResourceAddr(*(WORD *)p4);
-    lVar3 = FUN_51c3a(pPVar1,uVar5);
+    puVar1 = (UBYTE *)ResourceAddr(*(WORD *)p4);
+    lVar3 = GlibEntrySize(puVar1,uVar5);
     if (lVar2 <= lVar3) goto L_2c89c;
   }
   FUN_529c6(*(WORD *)p4,p5 & 0xff,lVar2);
 L_2c89c:
   uVar5 = p5 & 0xff;
-  pPVar1 = (Player *)ResourceAddr(*(WORD *)p4);
-  lVar2 = FUN_51b80(pPVar1,uVar5);
+  puVar1 = (UBYTE *)ResourceAddr(*(WORD *)p4);
+  lVar2 = GlibEntryAddr(puVar1,uVar5);
   uVar6 = (UWORD)((ULONG)lVar2 >> 0x10);
   uVar7 = (UWORD)lVar2;
-  pPVar1 = (Player *)ResourceAddr(*(WORD *)p1);
-  p1_00 = (UBYTE *)FUN_51b80(pPVar1,uVar4);
-  MoveMem(p1_00,(UBYTE *)CONCAT22(uVar6,uVar7),p3_00);
+  puVar1 = (UBYTE *)ResourceAddr(*(WORD *)p1);
+  puVar1 = (UBYTE *)GlibEntryAddr(puVar1,uVar4);
+  MoveMem(puVar1,(UBYTE *)CONCAT22(uVar6,uVar7),p3_00);
   return;
 }
 
@@ -325,7 +325,7 @@ void FUN_2c8d6(void)
   
   iVar1 = 0;
   do {
-    (&DAT_74d88)[(LONG)iVar1 * 3] = 0xffff;
+    (&PictureSlots)[(LONG)iVar1 * 3] = 0xffff;
     iVar1++;
   } while (iVar1 < 0x10);
   return;
@@ -344,10 +344,10 @@ void FUN_2c900(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_2c956   [$2c956, original module m2c418]
+ * SaveScreenArea   [$2c956, original module m2c418]
  * called from: AnimateMissile, FUN_3cfc4, ShowCombatHit
  */
-void FUN_2c956(WORD p1,WORD p2,WORD p3,WORD p4)
+void SaveScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -378,10 +378,10 @@ void FUN_2c956(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_2ca12   [$2ca12, original module m2c418]
+ * RestoreScreenArea   [$2ca12, original module m2c418]
  * called from: AnimateMissile, FUN_3d030, ShowCombatHit
  */
-void FUN_2ca12(WORD p1,WORD p2,WORD p3,WORD p4)
+void RestoreScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -413,7 +413,7 @@ void FUN_2ca12(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_2cad0   [$2cad0, original module m2c418]
- * called from: DrawSkyGround, FUN_46bec, FUN_46cea, LoadBackdrop, LoadWallSet
+ * called from: DrawSkyGround, FUN_46bec, LoadBackdrop, LoadCombatSprites, LoadWallSet
  */
 void FUN_2cad0(void)
 

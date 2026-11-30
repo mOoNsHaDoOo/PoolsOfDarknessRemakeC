@@ -8,7 +8,7 @@
 	xref	_FUN_27090
 	xref	_FUN_270fa
 	xref	_FUN_2713c
-	xref	_FUN_27180
+	xref	_CheckSaveDisk
 	xref	_FUN_2d7f2
 	xref	_FUN_2d8a0
 	xref	_FUN_2dbf8
@@ -108,10 +108,10 @@ _FUN_273d8:
 	jsr	_ALV_703ba(a4)                     ; far call -> _PlayTitleIntro
 _LAB_2744e:
 	clr.w	-(sp)
-	jsr	_ALV_70852(a4)                     ; far call -> _FUN_4e1bc
+	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
 	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
 	clr.l	-(sp)
-	jsr	_ALV_7032a(a4)                     ; far call -> _FUN_2c57e
+	jsr	_ALV_7032a(a4)                     ; far call -> _SetCurrentPicture
 	move.w	#$33,-(sp)
 	pea	_LAB_27715(pc)
 	move.w	#1,-(sp)
@@ -143,7 +143,7 @@ _LAB_274c8:
 	beq.w	_LAB_276f2
 	tst.b	d2
 	bne.w	_LAB_274d8
-	jsr	_FUN_27180
+	jsr	_CheckSaveDisk
 _LAB_274d8:
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_274ea
@@ -281,7 +281,7 @@ _LAB_2763a:
 	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
 	jsr	_ALV_703ba(a4)                     ; far call -> _PlayTitleIntro
 	clr.w	-(sp)
-	jsr	_ALV_70852(a4)                     ; far call -> _FUN_4e1bc
+	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
 	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
 	move.w	#$33,-(sp)
 	pea	_LAB_2771d(pc)
@@ -292,7 +292,7 @@ _LAB_2763a:
 	bra.w	_LAB_2769c
 _LAB_27694:
 	clr.w	-(sp)
-	jsr	_ALV_70852(a4)                     ; far call -> _FUN_4e1bc
+	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
 	addq.w	#2,sp
 _LAB_2769c:
 	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce

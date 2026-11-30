@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_26a40
-	xdef	_FUN_26eea
+	xdef	_LoadDataFile
 	xref	_FUN_24020
 	xref	_FUN_2403c
 	xref	_FUN_2404c
@@ -116,7 +116,7 @@
 	xref	_FUN_269f2
 	xref	_FUN_26e02
 	xref	_FUN_26e2a
-	xref	_FUN_26e66
+	xref	_SetLoadGroup
 	xref	_FUN_26e6e
 	xref	_ALV_70042
 	xref	_ALV_7088e
@@ -532,16 +532,16 @@ _FUN_26a40:
 
 ; _FUN_26e2a [$26e2a-$26e66] is implemented in C (src/)
 
-; _FUN_26e66 [$26e66-$26e6e] is implemented in C (src/)
+; _SetLoadGroup [$26e66-$26e6e] is implemented in C (src/)
 
 ; _FUN_26e6e [$26e6e-$26eea] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_26eea   [$26eea]
+; _LoadDataFile   [$26eea]
 ; called from: $70188, _FUN_204da, _LoadAreaMap, _LoadWallSet, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte, 14(sp) ptr, 18(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_26eea:
+_LoadDataFile:
 	link.w	a5,#$ff62
 	movem.l	d2-d4/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -591,7 +591,7 @@ _FUN_26eea:
 	lea	36(sp),sp
 	beq.w	_LAB_26fac
 	move.w	#$13,-(sp)
-	jsr	_ALV_7094e(a4)                     ; far call -> _FUN_5144c
+	jsr	_ALV_7094e(a4)                     ; far call -> _ResourceSize
 	move.w	d0,_DAT_749ca(a4)
 	move.w	_DAT_749ca(a4),-(sp)
 	move.l	a3,-(sp)
@@ -616,14 +616,14 @@ _LAB_26fac:
 	move.b	_DAT_70e7d(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _FUN_4fa6e
+	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
 	move.w	_DAT_749ca(a4),-(sp)
 	move.l	a3,-(sp)
 	jsr	_ALV_70930(a4)                     ; far call -> _FUN_50f04
 	lea	18(sp),sp
 _LAB_26fe8:
 	move.w	#$13,-(sp)
-	jsr	_ALV_7093c(a4)                     ; far call -> _FUN_51294
+	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
 	movea.l	18(a5),a0
 	move.w	_DAT_749ca(a4),(a0)
 	addq.w	#2,sp

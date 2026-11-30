@@ -70,12 +70,12 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4892e   [$4892e]
-; called from: $706d4, _CampMenu, _EclProgram, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_3da52, _LoadAreaMap ...
+; called from: $706d4, _CampMenu, _CheckSaveDisk, _EclProgram, _FUN_1aa22, _FUN_273d8, _FUN_3da52, _LoadAreaMap ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4892e:
 	clr.w	-(sp)
-	jsr	_ALV_7093c(a4)                     ; far call -> _FUN_51294
+	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
 	jsr	_ALV_70648(a4)                     ; far call -> _FUN_3fcf4
 	jsr	_ALV_7085e(a4)                     ; far call -> _FUN_4e276
 	clr.w	-(sp)

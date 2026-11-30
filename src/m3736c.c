@@ -73,7 +73,7 @@ void FUN_37446(void)
   FUN_4d9b6();
   if (DAT_779e0 != 'Z') {
     FormatTo((LONG)auStack_2d,(LONG)LAB_37484 /* "Vault%c.DAT" */,(WORD)DAT_779e0);
-    FUN_4fa6e(0x53,auStack_2d,0,FUN_4db74);
+    LoadFromDisk(0x53,auStack_2d,0,FUN_4db74);
   }
   return;
 }

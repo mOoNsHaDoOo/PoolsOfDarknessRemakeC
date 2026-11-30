@@ -5,10 +5,10 @@
 	include	"pod.i"
 
 	xdef	_FUN_2c384
-	xref	_FUN_2bff6
+	xref	_FreePicture
 	xref	_ALV_7097e
 	xref	_ALV_70984
-	xref	_DAT_74d88
+	xref	_PictureSlots
 
 	section	text,code
 
@@ -24,7 +24,7 @@ _FUN_2c384:
 	tst.l	(a2)
 	beq.w	_LAB_2c39c
 	move.l	a2,-(sp)
-	jsr	_FUN_2bff6
+	jsr	_FreePicture
 	addq.w	#4,sp
 _LAB_2c39c:
 	moveq	#0,d2
@@ -40,7 +40,7 @@ _LAB_2c3a2:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_74d88(a4),a0
+	lea	_PictureSlots(a4),a0
 	tst.w	0(a0,d0.l)
 	bge.w	_LAB_2c3a0
 _LAB_2c3be:
@@ -50,7 +50,7 @@ _LAB_2c3be:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_74d88(a4),a0
+	lea	_PictureSlots(a4),a0
 	add.l	a0,d0
 	move.l	d0,(a2)
 	addq.w	#2,d2

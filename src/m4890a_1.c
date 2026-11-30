@@ -82,7 +82,7 @@ void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
   BYTE cVar4;
   ULONG uVar5;
   
-  FUN_2c53c(1);
+  DrawOnFrontScreen(1);
   cVar3 = (&DirDX)[(WORD)(p4 & 0xff)] + (BYTE)p1;
   cVar4 = (&DirDY)[(WORD)(p4 & 0xff)] + (BYTE)p2;
   cVar2 = ScrollViewTo((WORD)cVar3,(WORD)cVar4,p3 & 0xff);
@@ -119,7 +119,7 @@ void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
     }
   }
   RedrawGroundAt((WORD)cVar3,(WORD)cVar4);
-  FUN_2c5e8();
+  UpdateScreen();
   return;
 }
 

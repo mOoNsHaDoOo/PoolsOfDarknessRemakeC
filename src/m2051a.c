@@ -32,10 +32,10 @@ void LoadMonster(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 }
 
 /*
- * FUN_20608   [$20608, original module m2051a]
+ * LoadSprite   [$20608, original module m2051a]
  * called from: EclApproach, EclSetupMonster
  */
-void FUN_20608(WORD p1,WORD p2,WORD p3,UBYTE *p4)
+void LoadSprite(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
   if ((p4[1] == '\0') && ((BYTE)p1 != -1)) {

@@ -57,7 +57,7 @@ LONG DrawPosAddr(void)
 
 /*
  * DrawPackedImage   [$5404a, original module m52f3e_1]
- * called from: FUN_4ff78
+ * called from: DrawImageBits
  */
 void DrawPackedImage(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
 

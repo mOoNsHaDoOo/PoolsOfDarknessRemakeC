@@ -84,7 +84,7 @@
 	xref	_CastSpell
 	xref	_FUN_46bec
 	xref	_FUN_46c60
-	xref	_FUN_46cea
+	xref	_LoadCombatSprites
 	xref	_DrawCombatIcon
 	xref	_FUN_47076
 	xref	_FUN_4724e
@@ -190,7 +190,7 @@ _ALV_70696:
 _ALV_7069c:
 	jmp	_FUN_46c60
 _ALV_706a2:
-	jmp	_FUN_46cea
+	jmp	_LoadCombatSprites
 _ALV_706a8:
 	jmp	_DrawCombatIcon
 _ALV_706ae:

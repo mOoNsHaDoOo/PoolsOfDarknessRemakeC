@@ -15,7 +15,7 @@ extern __far BYTE LAB_2c37f[];
 
 /*
  * FUN_2c2f0   [$2c2f0, original module m2c2f0]
- * called from: FUN_4e1bc
+ * called from: LoadFrame
  */
 void FUN_2c2f0(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -33,7 +33,7 @@ void FUN_2c2f0(WORD p1,UBYTE *p2,WORD p3,WORD p4)
     DAT_74d84 = p4;
     DAT_74d82 = (BYTE)p1 + -0x30;
     DAT_74d7c = 0;
-    FUN_4fa6e((WORD)(BYTE)p1,auStack_a2,0,FUN_2c020);
+    LoadFromDisk((WORD)(BYTE)p1,auStack_a2,0,FUN_2c020);
   }
   return;
 }

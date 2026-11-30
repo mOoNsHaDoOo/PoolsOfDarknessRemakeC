@@ -36,7 +36,7 @@ void FUN_50a30(Player *p1,WORD p2,LONG p3)
   WORD p2_00;
 
   
-  p1_00 = (UBYTE *)FUN_4fe28(p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
+  p1_00 = (UBYTE *)ImageHeader((UBYTE *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
   if (p1_00 != (UBYTE *)0x0) {
     FUN_50a0e(p3,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
     p2_00 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 262)) * ((WORD *)((UBYTE *)frame_ + 256))[0];

@@ -20,8 +20,8 @@ extern volatile LONG DAT_77d78;
 void FreeBackdrop(void)
 
 {
-  FUN_2bff6((UBYTE *)&DAT_779ec);
-  FUN_2bff6((UBYTE *)&DAT_779f0);
+  FreePicture((UBYTE *)&DAT_779ec);
+  FreePicture((UBYTE *)&DAT_779f0);
   DAT_779f4 = 0;
   return;
 }
@@ -36,9 +36,9 @@ void LoadWallSet(WORD p1,WORD p2)
   UWORD uVar1;
   UWORD local_6;
   
-  FUN_26e66(0x32);
-  FUN_26eea("WALLDEF1",0,0,p1 & 0xff,(UBYTE *)&local_6,
-            (UBYTE *)(DAT_77d78 + (LONG)(WORD)(p2 & 0xff) * 0x30c));
+  SetLoadGroup(0x32);
+  LoadDataFile("WALLDEF1",0,0,p1 & 0xff,(UBYTE *)&local_6,
+               (UBYTE *)(DAT_77d78 + (LONG)(WORD)(p2 & 0xff) * 0x30c));
   uVar1 = 0;
   do {
     uVar1 += 0x30c;

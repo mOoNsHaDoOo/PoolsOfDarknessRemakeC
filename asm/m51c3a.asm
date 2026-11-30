@@ -6,11 +6,11 @@
 
 	xdef	_LAB_51cc2
 	xdef	_LAB_51ce0
-	xref	_FUN_51c3a
+	xref	_GlibEntrySize
 
 	section	text,code
 
-; _FUN_51c3a [$51c3a-$51cc2] is implemented in C (src/)
+; _GlibEntrySize [$51c3a-$51cc2] is implemented in C (src/)
 _LAB_51cc2:
 	dc.b	'LBISize: Invalid Library File',0
 _LAB_51ce0:

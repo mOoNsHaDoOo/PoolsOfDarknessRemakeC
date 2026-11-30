@@ -130,7 +130,7 @@ void FUN_4fd9a(void)
 
 /*
  * FUN_4fd9c   [$4fd9c, original module m4fb90]
- * called from: FUN_2c16e, FUN_2d8a0
+ * called from: FUN_2d8a0, LoadPicture
  */
 void FUN_4fd9c(WORD p1,LONG p2,WORD p3)
 

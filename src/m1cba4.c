@@ -37,12 +37,12 @@ void FUN_1cbaa(void)
 void FUN_1cd14(void)
 
 {
-  FUN_2c53c(0);
+  DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0x16);
   FUN_4e082();
-  FUN_2c5e8();
+  UpdateScreen();
   for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2++) {
-    FUN_2c53c(1);
+    DrawOnFrontScreen(1);
     if (DAT_757a2 == '\0') {
       DrawCombatIcon(0,0,0,0,0x1f);
     }
@@ -51,7 +51,7 @@ void FUN_1cd14(void)
     }
     FUN_355c2(1);
     DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
-    FUN_2c5e8();
+    UpdateScreen();
     CurrentPlayer->icon_body++;
     if (0x1f < CurrentPlayer->icon_body) {
       CurrentPlayer->icon_body = 0;

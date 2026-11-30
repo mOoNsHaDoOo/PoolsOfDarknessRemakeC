@@ -133,10 +133,10 @@ void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
   else {
     p4_00 = 0xf;
   }
-  FUN_2c16e(((UBYTE *)((UBYTE *)frame_ + 4)),p2 & 0xff,3,p4_00,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  LoadPicture(((UBYTE *)((UBYTE *)frame_ + 4)),p2 & 0xff,3,p4_00,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
   FUN_2c4f8(0,0,1,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
   FUN_2c76c((WORD)(BYTE)p3,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
-  FUN_2bff6((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  FreePicture((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
   return;
 }
 
@@ -150,7 +150,7 @@ void FUN_308c6(void)
   BYTE cVar1;
   WORD p2;
   
-  FUN_2c166(0x31);
+  SetPictureGroup(0x31);
   p2 = 2;
   do {
     FUN_3084e((LONG)LAB_30912 /* "title" */,p2,1,1);

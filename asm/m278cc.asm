@@ -199,8 +199,8 @@ _LAB_27b32:
 	move.w	#1,-(sp)
 	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
 	clr.w	-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _FUN_2c564
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	clr.l	-(sp)
 	jsr	_ALV_70b58(a4)                     ; far call -> _RunGadgets
 	move.w	d0,d3

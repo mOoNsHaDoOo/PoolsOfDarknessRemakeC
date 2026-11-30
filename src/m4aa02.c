@@ -96,7 +96,7 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
   BYTE cVar6;
   BYTE cVar7;
   
-  FUN_2c53c(1);
+  DrawOnFrontScreen(1);
   sVar2 = FUN_55fe2(5,(WORD)(BYTE)((BYTE)p1 + -5));
   sVar2 = FUN_55ffe(0,(WORD)(BYTE)sVar2);
   sVar3 = FUN_55fe2(5,(WORD)(BYTE)((BYTE)p2 + -5));
@@ -127,7 +127,7 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
   }
   FUN_47150((BYTE)((BYTE)p1 - (BYTE)sVar2) + 2,(BYTE)((BYTE)p2 - (BYTE)sVar3) + 2,
             (WORD)((ULONG)(LONG)(WORD)(p3 & 0xff) / 2) + 0x110,1,0);
-  FUN_2c5e8();
+  UpdateScreen();
   return;
 }
 
@@ -187,9 +187,9 @@ void DrawSkyGround(void)
       DAT_779f4 = 4;
     }
     if (cVar1 != DAT_779f4) {
-      FUN_2bff6((UBYTE *)&DAT_779f0);
-      FUN_2c166(0x32);
-      FUN_2c16e("skygrnd1",(WORD)DAT_779f4,0,7,(UBYTE *)&DAT_779f0);
+      FreePicture((UBYTE *)&DAT_779f0);
+      SetPictureGroup(0x32);
+      LoadPicture("skygrnd1",(WORD)DAT_779f4,0,7,(UBYTE *)&DAT_779f0);
       FUN_2cad0();
       DAT_779f6 = 1;
     }

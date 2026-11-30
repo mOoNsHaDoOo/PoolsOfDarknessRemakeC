@@ -142,7 +142,7 @@ void FUN_1c7f4(WORD p1,WORD p2)
   DrawCombatIcon((p1 & 0xffU) + 3,(p2 & 0xffU) - 1000,0,0,0x1f);
   DrawCombatIcon(p1 & 0xff,(p2 & 0xffU) - 1000,0,0,0xf);
   DrawCombatIcon((p1 & 0xffU) + 3,(p2 & 0xffU) - 1000,0,1,0xf);
-  FUN_2c5e8();
+  UpdateScreen();
   return;
 }
 
@@ -176,14 +176,14 @@ void FUN_1c9f0(void)
 {
   WORD iVar1;
   
-  FUN_2c53c(0);
+  DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0x16);
   FUN_4e082();
-  FUN_2c5e8();
-  FUN_2c53c(1);
+  UpdateScreen();
+  DrawOnFrontScreen(1);
   iVar1 = 0;
   do {
-    FUN_2c53c(1);
+    DrawOnFrontScreen(1);
     if (iVar1 == 0) {
       DrawCombatIcon(0,0,0,0,0x1f);
     }
@@ -192,7 +192,7 @@ void FUN_1c9f0(void)
     }
     FUN_355c2(1);
     DrawCombatIcon(iVar1 % 7,iVar1 / 7,0,0,0xf);
-    FUN_2c5e8();
+    UpdateScreen();
     CurrentPlayer->icon_head++;
     if (0xd < CurrentPlayer->icon_head) {
       CurrentPlayer->icon_head = 0;
@@ -200,7 +200,7 @@ void FUN_1c9f0(void)
     iVar1++;
   } while (iVar1 < 0xe);
   FUN_46c60(0xf);
-  FUN_2c5e8();
+  UpdateScreen();
   return;
 }
 

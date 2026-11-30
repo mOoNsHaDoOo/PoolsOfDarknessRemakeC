@@ -136,6 +136,6 @@ void EclSetupMonster(void)
   if (GameVars->unk_038 < GameVars->unk_037) {
     GameVars->unk_037 = GameVars->unk_038;
   }
-  FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
+  LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
   return;
 }

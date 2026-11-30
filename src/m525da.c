@@ -46,7 +46,7 @@ WORD FUN_525da(WORD p1,UBYTE *p2,WORD p3)
 
 /*
  * FUN_52658   [$52658, original module m525da]
- * called from: FUN_52290
+ * called from: GlibUnpackEntry
  */
 void FUN_52658(UBYTE *p1)
 
@@ -68,7 +68,7 @@ void FUN_52658(UBYTE *p1)
 
 /*
  * FUN_526c6   [$526c6, original module m525da]
- * called from: FUN_52290
+ * called from: GlibUnpackEntry
  */
 LONG FUN_526c6(Player *p1,LONG p2,WORD p3,UBYTE *p4)
 

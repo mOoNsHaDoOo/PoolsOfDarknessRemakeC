@@ -66,7 +66,7 @@ BYTE FUN_3d4ec(void)
 {
   BYTE cVar1;
   
-  FUN_2c5e8();
+  UpdateScreen();
   cVar1 = KeyPressed();
   return cVar1;
 }
@@ -120,28 +120,28 @@ void FUN_3d56a(WORD p1)
 
 /*
  * FUN_3d83a   [$3d83a, original module m3d4be]
- * called from: EclCall, FUN_20608, FUN_2e46a, FUN_38cec, RedrawScreen
+ * called from: EclCall, FUN_2e46a, FUN_38cec, LoadSprite, RedrawScreen
  */
 void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (DAT_77436 != (UBYTE *)0x0) {
     if ((BYTE)p3 != '\0') {
-      FUN_2c53c(1);
+      DrawOnFrontScreen(1);
       if ((BYTE)p4 != '\0') {
         FUN_2c4f8(p1,p2,1,DAT_77436);
       }
       FUN_2c4f8(p1,p2,(p4 & 0xffU) + 1,DAT_77436);
     }
-    FUN_2c57e(DAT_77436);
-    FUN_2c5e8();
+    SetCurrentPicture(DAT_77436);
+    UpdateScreen();
   }
   return;
 }
 
 /*
  * FUN_3d8a4   [$3d8a4, original module m3d4be]
- * called from: FUN_20608, FUN_2e46a, RedrawScreen
+ * called from: FUN_2e46a, LoadSprite, RedrawScreen
  */
 void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
 
@@ -170,13 +170,13 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     strcpy((LONG)&DAT_75b16,(LONG)p1);
     DAT_75b40 = (BYTE)p2;
     IntToText((UWORD)DAT_77a73,(LONG)auStack_6);
-    FUN_2c166(0x32);
+    SetPictureGroup(0x32);
     p5 = p4 + 2;
     p4_00 = 0;
     sVar1 = 0;
     p2_00 = p2 & 0xff;
     p1_00 = (UBYTE *)FormatText((LONG)LAB_3da12 /* "%s%s" */,p1,auStack_6);
-    FUN_2c16e(p1_00,p2_00,sVar1,p4_00,p5);
+    LoadPicture(p1_00,p2_00,sVar1,p4_00,p5);
     cVar2 = FUN_2c418(*(UBYTE **)(p4 + 2));
     *p4 = cVar2;
     sVar1 = FUN_56a0e(p1,&LAB_3da17 /* "PIC" */);

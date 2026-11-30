@@ -19,7 +19,7 @@ void FUN_35b86(LONG p1,Player *p2)
   
   strcpy((LONG)auStack_2d,p1);
   DAT_74e24 = p2;
-  FUN_4fa6e(0x53,auStack_2d,0,FUN_357de);
+  LoadFromDisk(0x53,auStack_2d,0,FUN_357de);
   return;
 }
 
@@ -35,6 +35,6 @@ void FUN_35bb6(LONG p1,Player *p2)
   DAT_74e24 = p2;
   strcpy((LONG)auStack_53,DAT_74e2c);
   FUN_568da(auStack_53,p1);
-  FUN_4fa6e(0,auStack_53,0,FUN_35bf0);
+  LoadFromDisk(0,auStack_53,0,FUN_35bf0);
   return;
 }

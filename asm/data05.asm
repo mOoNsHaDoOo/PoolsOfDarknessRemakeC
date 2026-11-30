@@ -103,7 +103,7 @@
 	xref	_FUN_4e082
 	xref	_FUN_4e10a
 	xref	_FUN_4e120
-	xref	_FUN_4e1bc
+	xref	_LoadFrame
 	xref	_FUN_4e220
 	xref	_FUN_4e276
 	xref	_FUN_4e29c
@@ -221,7 +221,7 @@ _ALV_70846:
 _ALV_7084c:
 	jmp	_FUN_4e120
 _ALV_70852:
-	jmp	_FUN_4e1bc
+	jmp	_LoadFrame
 _ALV_70858:
 	jmp	_FUN_4e220
 _ALV_7085e:

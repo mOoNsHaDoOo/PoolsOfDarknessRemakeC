@@ -368,13 +368,13 @@ void FUN_38300(void)
 
 {
   FUN_489ce();
-  FUN_2c53c(1);
+  DrawOnFrontScreen(1);
   ClearStatusLine();
   PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
   FUN_38a7c();
   BeginGadgets();
   AddUiGadget(1);
   DrawGadgets(1);
-  FUN_2c5e8();
+  UpdateScreen();
   return;
 }

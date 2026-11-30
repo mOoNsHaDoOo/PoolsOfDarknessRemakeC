@@ -32,7 +32,7 @@ void FUN_3db3a(void)
   }
   FUN_4e05c();
   FUN_2c4f8(1,1,1,DAT_77a4a);
-  FUN_2c57e(DAT_77a4a);
+  SetCurrentPicture(DAT_77a4a);
   return;
 }
 

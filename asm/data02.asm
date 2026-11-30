@@ -50,9 +50,9 @@
 	xref	_FUN_2b982
 	xref	_FUN_2b99a
 	xref	_FUN_2ba3c
-	xref	_FUN_2bff6
-	xref	_FUN_2c166
-	xref	_FUN_2c16e
+	xref	_FreePicture
+	xref	_SetPictureGroup
+	xref	_LoadPicture
 	xref	_FUN_2c2f0
 	xref	_FUN_2c418
 	xref	_FUN_2c42e
@@ -60,15 +60,15 @@
 	xref	_FUN_2c4a8
 	xref	_FUN_2c4c6
 	xref	_FUN_2c4f8
-	xref	_FUN_2c53c
-	xref	_FUN_2c564
-	xref	_FUN_2c57e
-	xref	_FUN_2c5e8
+	xref	_DrawOnFrontScreen
+	xref	_SetDrawMode
+	xref	_SetCurrentPicture
+	xref	_UpdateScreen
 	xref	_FUN_2c7e4
 	xref	_FUN_2c804
 	xref	_FUN_2c900
-	xref	_FUN_2c956
-	xref	_FUN_2ca12
+	xref	_SaveScreenArea
+	xref	_RestoreScreenArea
 	xref	_FUN_2cad0
 	xref	_FUN_2cad4
 	xref	_FUN_2cad6
@@ -116,11 +116,11 @@ _ALV_702d6:
 _ALV_702dc:
 	jmp	_FUN_2ba3c
 _ALV_702e2:
-	jmp	_FUN_2bff6
+	jmp	_FreePicture
 _ALV_702e8:
-	jmp	_FUN_2c166
+	jmp	_SetPictureGroup
 _ALV_702ee:
-	jmp	_FUN_2c16e
+	jmp	_LoadPicture
 _ALV_702f4:
 	jmp	_FUN_2c2f0
 _ALV_702fa:
@@ -136,13 +136,13 @@ _ALV_70312:
 _ALV_70318:
 	jmp	_FUN_2c4f8
 _ALV_7031e:
-	jmp	_FUN_2c53c
+	jmp	_DrawOnFrontScreen
 _ALV_70324:
-	jmp	_FUN_2c564
+	jmp	_SetDrawMode
 _ALV_7032a:
-	jmp	_FUN_2c57e
+	jmp	_SetCurrentPicture
 _ALV_70330:
-	jmp	_FUN_2c5e8
+	jmp	_UpdateScreen
 _ALV_70336:
 	jmp	_FUN_2c7e4
 _ALV_7033c:
@@ -150,9 +150,9 @@ _ALV_7033c:
 _ALV_70342:
 	jmp	_FUN_2c900
 _ALV_70348:
-	jmp	_FUN_2c956
+	jmp	_SaveScreenArea
 _ALV_7034e:
-	jmp	_FUN_2ca12
+	jmp	_RestoreScreenArea
 _ALV_70354:
 	jmp	_FUN_2cad0
 _ALV_7035a:

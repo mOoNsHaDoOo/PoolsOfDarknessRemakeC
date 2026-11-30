@@ -864,7 +864,7 @@ _LAB_2a0d4:
 	bne.w	_LAB_2a1c0
 _LAB_2a130:
 	move.w	#2,-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _FUN_2c564
+	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
@@ -875,7 +875,7 @@ _LAB_2a130:
 	jsr	_FUN_29e32
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_70348(a4)                     ; far call -> _FUN_2c956
+	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
 	move.l	_DAT_77942(a4),-(sp)
 	move.w	#5,-(sp)
 	moveq	#0,d0
@@ -900,7 +900,7 @@ _LAB_2a130:
 	jsr	_FUN_29e32
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_7034e(a4)                     ; far call -> _FUN_2ca12
+	jsr	_ALV_7034e(a4)                     ; far call -> _RestoreScreenArea
 	addq.b	#1,-174(a5)
 	move.b	-174(a5),d0
 	cmp.b	17(a5),d0
@@ -909,7 +909,7 @@ _LAB_2a130:
 	clr.b	-174(a5)
 _LAB_2a1b8:
 	clr.w	-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _FUN_2c564
+	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
 	addq.w	#2,sp
 _LAB_2a1c0:
 	addq.b	#1,d6
@@ -1178,7 +1178,7 @@ _LAB_2a458:
 	jsr	_FUN_29e32
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_70348(a4)                     ; far call -> _FUN_2c956
+	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
 	move.l	_DAT_77942(a4),-(sp)
 	move.w	#5,-(sp)
 	moveq	#0,d0
@@ -1191,7 +1191,7 @@ _LAB_2a458:
 	tst.b	19(a5)
 	lea	20(sp),sp
 	bls.w	_LAB_2a500
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	moveq	#0,d0
 	move.b	19(a5),d0
 	add.w	d0,d0
@@ -1207,12 +1207,12 @@ _LAB_2a458:
 	jsr	_FUN_29e32
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_7034e(a4)                     ; far call -> _FUN_2ca12
+	jsr	_ALV_7034e(a4)                     ; far call -> _RestoreScreenArea
 	lea	10(sp),sp
 _LAB_2a500:
 	tst.b	-175(a5)
 	beq.w	_LAB_2a0a2
-	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	bra.w	_LAB_29f80
 
 ; _ShowCombatHit [$2a510-$2a6c6] is implemented in C (src/)

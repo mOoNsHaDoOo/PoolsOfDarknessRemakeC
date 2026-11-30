@@ -50,7 +50,7 @@ void LoadPalette(WORD p1)
 
 /*
  * PutScreenBlock   [$54008, original module m52f3e_2]
- * called from: BlitScreenBox, FUN_2ca12, FUN_4ff78, FUN_5011a
+ * called from: BlitScreenBox, DrawImageBits, DrawRLEImage, RestoreScreenArea
  */
 void PutScreenBlock(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
@@ -78,7 +78,7 @@ void PutScreenBlock(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * PutMaskedBlock   [$54116, original module m52f3e_2]
- * called from: FUN_4ff78
+ * called from: DrawImageBits
  */
 void PutMaskedBlock(UBYTE *p1,LONG p2,WORD p3,WORD p4,WORD p5)
 

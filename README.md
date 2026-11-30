@@ -70,7 +70,7 @@ Stato dei nomi: `Player` ha 383 byte su 404 con un nome, `Item` 68 su 70,
 `SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
 oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). Circa 450 funzioni del gioco hanno un
+`Gadget` (elementi dell'interfaccia). Circa 490 funzioni del gioco hanno un
 nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
@@ -85,7 +85,9 @@ tempio e i tesori (`CampMenu`, `MemorizeMenu`, `ScribeMenu`, `ShopMenu`,
 `FindInArea`, la mappa di combattimento, gli effetti e gli attacchi speciali
 dei mostri), la mappa e la vista
 3D (`Draw3DView`, `MoveForward`, `WallType`, `SquareFlags`, `LoadWallSet`,
-`DrawOverheadMap`, ...) e il sistema (display, timer, file, tastiera,
+`DrawOverheadMap`, ...) il caricamento delle risorse e la decompressione
+(archivi GLIB, Huffman per i testi, LZ, PackBits, chunky→planar: vedi
+`docs/RESOURCES.md`) e il sistema (display, timer, file, tastiera,
 console, audio). Gli effetti (benedizione, veleno,
 cecità, ...) sono costanti `EF_*` ricavate dalla tabella dei nomi degli
 effetti del gioco stesso (DATA $71FA8): `FindEffect(p1, EF_POISONED, ...)`.
@@ -149,7 +151,7 @@ make verify
 ```
 
 Dettagli in `docs/BUILD.md`, `docs/CROSSCHECK.md`, `docs/DIFFTEST.md`,
-`docs/STRUCTURES.md`.
+`docs/STRUCTURES.md`, `docs/RESOURCES.md`.
 
 ## Test in emulatore
 

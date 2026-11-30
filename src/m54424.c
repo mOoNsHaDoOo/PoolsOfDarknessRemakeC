@@ -61,7 +61,7 @@ LONG FUN_544da(void)
 
 /*
  * BlitCopy   [$5454a, original module m54424]
- * called from: BlitScreenBox, FUN_4ff78
+ * called from: BlitScreenBox, DrawImageBits
  */
 void BlitCopy(LONG p1,WORD p2,WORD p3,WORD p4)
 
@@ -89,7 +89,7 @@ void BlitCopy(LONG p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * BlitMasked   [$545ae, original module m54424]
- * called from: FUN_4ff78
+ * called from: DrawImageBits
  */
 void BlitMasked(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5)
 

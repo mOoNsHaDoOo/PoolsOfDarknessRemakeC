@@ -232,7 +232,7 @@ void UpdateViewPositions(void)
 void FUN_48b02(void)
 
 {
-  FUN_2c57e(DAT_75cf4);
+  SetCurrentPicture(DAT_75cf4);
   return;
 }
 
@@ -412,7 +412,7 @@ void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
                      (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],p2 & 0xff,(WORD)(BYTE)p3,
                      (UWORD)p1->icon_slot);
       ResetClipRect();
-      FUN_2c5e8();
+      UpdateScreen();
     }
   }
   return;
@@ -554,7 +554,7 @@ void CombatantFalls(Player *p1)
                            0x18);
           }
         }
-        FUN_2c5e8();
+        UpdateScreen();
         FUN_3d7d0(10);
       }
       ResetClipRect();

@@ -48,7 +48,7 @@
 	xdef	_DAT_74d82
 	xdef	_DAT_74d84
 	xdef	_DAT_74d86
-	xdef	_DAT_74d88
+	xdef	_PictureSlots
 	xdef	_DAT_74de8
 	xdef	_DAT_74dea
 	xdef	_DAT_74deb
@@ -214,7 +214,7 @@ _DAT_74d84:
 	ds.b	2
 _DAT_74d86:
 	ds.b	2
-_DAT_74d88:
+_PictureSlots:
 	ds.b	96
 _DAT_74de8:
 	ds.b	2
