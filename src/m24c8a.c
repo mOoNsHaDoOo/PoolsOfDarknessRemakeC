@@ -72,7 +72,7 @@ void FUN_24d2a(Player *p1,UBYTE *p2)
   cVar2 = FUN_23fd0(p1,0x2b,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar2 != '\0') {
     if (p1->ability[AB_STR].current < 4) {
-      AddEffect(p1,0x1f,0,0xff,0);
+      AddEffect(p1,EF_HELPLESS,0,0xff,0);
     }
     else {
       PlayerMessage(p1,"is weakened",10,1);

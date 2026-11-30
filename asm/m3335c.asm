@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3335c
+	xdef	_TradeMoney
 	xref	_ShowCharacterSheet
 	xref	_FUN_30f1c
 	xref	_ALV_701f2
@@ -34,11 +34,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3335c   [$3335c]
-; called from: _FUN_3149e
+; _TradeMoney   [$3335c]
+; called from: _CharacterViewMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3335c:
+_TradeMoney:
 	link.w	a5,#$ff8c
 	movem.l	d2-d7,-(sp)
 _LAB_33364:

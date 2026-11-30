@@ -41,9 +41,9 @@
 	xref	_DirectionBetween
 	xref	_DirectionToward
 	xref	_DrawCombatCell
-	xref	_FUN_4a206
-	xref	_FUN_4a238
-	xref	_FUN_4a29c
+	xref	_TempleRefuse
+	xref	_TempleCureBlindness
+	xref	_TempleCureDisease
 	xref	_ALV_70648
 	xref	_ALV_706a8
 	xref	_ALV_706cc
@@ -70,7 +70,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4892e   [$4892e]
-; called from: $706d4, _EclProgram, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_3da52, _LoadAreaMap ...
+; called from: $706d4, _CampMenu, _EclProgram, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_3da52, _LoadAreaMap ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4892e:
@@ -508,10 +508,10 @@ _LAB_490ac:
 
 ; _DrawCombatCell [$4a078-$4a206] is implemented in C (src/)
 
-; _FUN_4a206 [$4a206-$4a238] is implemented in C (src/)
+; _TempleRefuse [$4a206-$4a238] is implemented in C (src/)
 
-; _FUN_4a238 [$4a238-$4a29c] is implemented in C (src/)
+; _TempleCureBlindness [$4a238-$4a29c] is implemented in C (src/)
 
-; _FUN_4a29c [$4a29c-$4a35a] is implemented in C (src/)
+; _TempleCureDisease [$4a29c-$4a35a] is implemented in C (src/)
 
 	end

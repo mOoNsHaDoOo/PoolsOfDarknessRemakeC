@@ -62,15 +62,15 @@ BYTE FUN_29312(Player *p1)
     }
   }
   FUN_289d6(p1);
-  cVar1 = FindEffect(p1,0x27,auStack_8);
+  cVar1 = FindEffect(p1,EF_HASTENED,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = p1->movement * 2;
   }
-  cVar1 = FindEffect(p1,0x2a,auStack_8);
+  cVar1 = FindEffect(p1,EF_SLOWED,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)p1->movement / 2);
   }
-  cVar1 = FindEffect(p1,0x4a,auStack_8);
+  cVar1 = FindEffect(p1,EF_WEARING_MAGICAL_BOOTS,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = p1->movement * 2;
   }
@@ -89,7 +89,7 @@ BYTE FUN_29312(Player *p1)
 
 /*
  * ByteToText   [$296cc, original module m292ca]
- * called from: DealDamage, FUN_115b0, FUN_14722, FUN_1e7b2, FUN_30548, FUN_312d2, FUN_3ef4a, FUN_45490 ...
+ * called from: CombatSpeedMenu, DealDamage, FUN_1e7b2, FUN_30548, FUN_312d2, FUN_3ef4a, FUN_45490, GameSpeedMenu ...
  */
 LONG ByteToText(WORD p1)
 
@@ -100,7 +100,7 @@ LONG ByteToText(WORD p1)
 
 /*
  * WordToText   [$296e6, original module m292ca]
- * called from: EclPrint, FUN_30f1c, FUN_3335c, FUN_3362c, FUN_4a74e, ShowCombatStats
+ * called from: ChooseCoinType, EclPrint, FUN_30f1c, ShowCombatStats, TempleHealMenu, TradeMoney
  */
 LONG WordToText(WORD p1)
 
@@ -363,7 +363,7 @@ void FUN_29b3c(Player *p1,Player *p2)
 
 /*
  * ShowStatus   [$29b9e, original module m292ca]
- * called from: AgeClouds, AppraiseGems, AskAreYouSure, AskLoseScrollSpells, BeginCasting, CastSpell, CombatGuard, CombatMove ...
+ * called from: AddCharacterMenu, AgeClouds, AppraiseGems, AskAreYouSure, AskLoseScrollSpells, BeginCasting, CastSpell, CombatGuard ...
  */
 void ShowStatus(LONG p1)
 
@@ -377,7 +377,7 @@ void ShowStatus(LONG p1)
 
 /*
  * PlayerMessage   [$29bce, original module m292ca]
- * called from: ApplySpellEffect, BandageDying, BeginCasting, BerserkEffect, BreathLightning, BreathPoison, CampCastMenu, CastSpellMessage ...
+ * called from: ApplySpellEffect, BandageDying, BeginCasting, BerserkEffect, BreathLightning, BreathPoison, CampCastMenu, CampFix ...
  */
 void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -409,7 +409,7 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_29ca6   [$29ca6, original module m292ca]
- * called from: ApplySpellEffect, AskStopResting, CastSpell, CastSpellMessage, ConfusionEffect, DamagePlayer, DealDamage, FUN_113f4 ...
+ * called from: ApplySpellEffect, AskStopResting, CampMenu, CastSpell, CastSpellMessage, ConfusionEffect, DamagePlayer, DealDamage ...
  */
 void FUN_29ca6(void)
 
@@ -484,7 +484,7 @@ void FUN_29e4a(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5)
 
 /*
  * FindEffect   [$2a6c6, original module m292ca]
- * called from: AiStepDirection, ApplySpellEffect, CombatAttacks, CureEffect, EclFindSpecial, EclReadVar, EffectEventCheck, FUN_11862 ...
+ * called from: AiStepDirection, ApplySpellEffect, CampFix, CombatAttacks, CureEffect, EclFindSpecial, EclReadVar, EffectEventCheck ...
  */
 BYTE FindEffect(Player *p1,WORD p2,UBYTE *p3)
 

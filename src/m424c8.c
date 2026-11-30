@@ -31,10 +31,10 @@ void FUN_424c8(void)
 }
 
 /*
- * FUN_424fe   [$424fe, original module m424c8]
+ * SpellRaiseDead   [$424fe, original module m424c8]
  * called from: FUN_44d32
  */
-void FUN_424fe(void)
+void SpellRaiseDead(void)
 
 {
   Player *p1;
@@ -43,7 +43,7 @@ void FUN_424fe(void)
   if ((((DAT_757f2->status == 6) || (DAT_757f2->status == 1)) &&
       (DAT_757f2->ability[AB_CON].base != 0)) && (DAT_757f2->race != 0)) {
     DAT_75b10 = 1;
-    RemoveEffect(DAT_757f2,0x37,(Player *)0x0);
+    RemoveEffect(DAT_757f2,EF_POISONED,(Player *)0x0);
     DAT_75b10 = 0;
     p1->status = 0;
     p1->active = 1;

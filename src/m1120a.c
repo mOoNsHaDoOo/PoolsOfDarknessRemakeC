@@ -21,10 +21,10 @@ extern volatile UBYTE MenuEntries;
 extern Player * volatile PartyList;
 
 /*
- * FUN_1120c   [$1120c, original module m1120a]
- * called from: FUN_12566
+ * CampMagicMenu   [$1120c, original module m1120a]
+ * called from: CampMenu
  */
-void FUN_1120c(UBYTE *p1)
+void CampMagicMenu(UBYTE *p1)
 
 {
   UBYTE bVar1;
@@ -55,7 +55,7 @@ void FUN_1120c(UBYTE *p1)
           CampCastMenu();
           break;
         case 2:
-          FUN_108f4();
+          MemorizeMenu();
           break;
         case 4:
           FUN_10b10();
@@ -79,7 +79,7 @@ void FUN_1120c(UBYTE *p1)
 
 /*
  * FUN_11328   [$11328, original module m1120a]
- * called from: FUN_113f4
+ * called from: PartyOrderMenu
  */
 void FUN_11328(void)
 
@@ -124,7 +124,7 @@ void FUN_11328(void)
 
 /*
  * FUN_11398   [$11398, original module m1120a]
- * called from: FUN_113f4, FUN_387da
+ * called from: FUN_387da, PartyOrderMenu
  */
 void FUN_11398(void)
 
@@ -158,7 +158,7 @@ void FUN_11398(void)
 
 /*
  * FUN_1153c   [$1153c, original module m1120a]
- * called from: FUN_11722
+ * called from: AltMenu
  */
 void FUN_1153c(void)
 
@@ -185,10 +185,10 @@ void FUN_1153c(void)
 }
 
 /*
- * FUN_115b0   [$115b0, original module m1120a]
- * called from: FUN_11722
+ * GameSpeedMenu   [$115b0, original module m1120a]
+ * called from: AltMenu
  */
-void FUN_115b0(void)
+void GameSpeedMenu(void)
 
 {
   LONG lVar1;

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_MoveOverland
-	xdef	_FUN_3ca36
+	xdef	_ExploreMenu
 	xref	_FUN_39734
 	xref	_FUN_39834
 	xref	_FUN_3c81c
@@ -124,11 +124,11 @@ _LAB_3ca0e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3ca36   [$3ca36]
+; _ExploreMenu   [$3ca36]
 ; called from: $7055a, _FUN_301e4
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3ca36:
+_ExploreMenu:
 	link.w	a5,#$fffc
 	movem.l	d2-d7,-(sp)
 	movea.l	_GameVars(a4),a0
@@ -226,7 +226,7 @@ _LAB_3cb3a:
 	bra.w	_LAB_3cbe4
 _LAB_3cb3e:
 	pea	-3(a5)
-	jsr	_ALV_703d8(a4)                     ; far call -> _FUN_3149e
+	jsr	_ALV_703d8(a4)                     ; far call -> _CharacterViewMenu
 	addq.w	#4,sp
 	bra.w	_LAB_3cbe4
 _LAB_3cb4c:

@@ -50,7 +50,7 @@ void FUN_4202a(void)
   p4 = (UWORD)local_5;
   p5 = 1;
   sVar1 = RollDice(1,4);
-  AddEffect(DAT_757f2,0x71,sVar1 * 10 + 0x28,p4,p5);
+  AddEffect(DAT_757f2,EF_GIANT_STRENGTH,sVar1 * 10 + 0x28,p4,p5);
   FUN_233ac(DAT_757f2,0);
   return;
 }

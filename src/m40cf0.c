@@ -25,7 +25,7 @@ void FUN_40cf0(void)
     DAT_757f2 = (Player *)0x0;
   }
   else {
-    cVar1 = FindEffect(DAT_757f2,0x37,auStack_8);
+    cVar1 = FindEffect(DAT_757f2,EF_POISONED,auStack_8);
     if (cVar1 != '\0') {
       if (p1->hp == 0) {
         p1->hp = 1;
@@ -33,7 +33,7 @@ void FUN_40cf0(void)
       p1->status = 0;
       p1->active = 1;
       FUN_45e88((UWORD)DAT_758e2,0xff,1,0,0,(LONG)LAB_40d74 /* "is affected" */);
-      AddEffect(p1,0xf,10,0xff,1);
+      AddEffect(p1,EF_SLOW_POISON,10,0xff,1);
     }
   }
   return;

@@ -103,7 +103,7 @@ void FUN_3ead2(void)
       if (DAT_75e23 == '\0') {
         FUN_3e296(DAT_77a0c);
         if ((DAT_779d3 != '\0') || (DAT_77b23 != '\0')) {
-          FUN_3e76e();
+          TreasureMenu();
         }
       }
       FUN_4d9b6();

@@ -6,7 +6,7 @@
 
 	xdef	_LoadGameMenu
 	xref	_FUN_278cc
-	xref	_FUN_28112
+	xref	_AddCharacterMenu
 	xref	_FUN_283de
 	xref	_AskAreYouSure
 	xref	_FUN_2dbf8
@@ -273,14 +273,14 @@ _LAB_27e8c:
 	tst.b	_DAT_7328b(a4)
 	beq.w	_LAB_27e9c
 	pea	-1(a5)
-	jsr	_ALV_703d8(a4)                     ; far call -> _FUN_3149e
+	jsr	_ALV_703d8(a4)                     ; far call -> _CharacterViewMenu
 	addq.w	#4,sp
 _LAB_27e9c:
 	bra.w	_LAB_280a2
 _LAB_27ea0:
 	tst.b	_DAT_7328c(a4)
 	beq.w	_LAB_27eae
-	jsr	_FUN_28112
+	jsr	_AddCharacterMenu
 	clr.b	_DAT_75b42(a4)
 _LAB_27eae:
 	bra.w	_LAB_280a2

@@ -8,11 +8,11 @@
 	xdef	_LAB_3c0be
 	xdef	_LAB_3c0c4
 	xdef	_LAB_3c0cb
-	xref	_FUN_3be9a
+	xref	_TakeMoney
 
 	section	text,code
 
-; _FUN_3be9a [$3be9a-$3c0ba] is implemented in C (src/)
+; _TakeMoney [$3be9a-$3c0ba] is implemented in C (src/)
 _LAB_3c0ba:
 	dc.b	$25,$6c,$64,$00
 _LAB_3c0be:

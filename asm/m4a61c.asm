@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4a6e8
-	xdef	_FUN_4a74e
-	xref	_FUN_4a206
-	xref	_FUN_4a238
-	xref	_FUN_4a29c
-	xref	_FUN_4a374
-	xref	_FUN_4a4b2
-	xref	_FUN_4a54c
-	xref	_FUN_4a61c
-	xref	_FUN_4a696
+	xdef	_TempleRestoration
+	xdef	_TempleHealMenu
+	xref	_TempleRefuse
+	xref	_TempleCureBlindness
+	xref	_TempleCureDisease
+	xref	_TempleCureWounds
+	xref	_TempleRaiseDead
+	xref	_TempleNeutralizePoison
+	xref	_TempleRemoveCurse
+	xref	_TempleStoneToFlesh
 	xref	_ALV_701c2
 	xref	_ALV_701f2
 	xref	_ALV_70288
@@ -42,16 +42,16 @@
 
 	section	text,code
 
-; _FUN_4a61c [$4a61c-$4a696] is implemented in C (src/)
+; _TempleRemoveCurse [$4a61c-$4a696] is implemented in C (src/)
 
-; _FUN_4a696 [$4a696-$4a6e8] is implemented in C (src/)
+; _TempleStoneToFlesh [$4a696-$4a6e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4a6e8   [$4a6e8]
-; called from: _FUN_4a74e
+; _TempleRestoration   [$4a6e8]
+; called from: _TempleHealMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4a6e8:
+_TempleRestoration:
 	movem.l	d2-d4,-(sp)
 	moveq	#0,d4
 	moveq	#1,d3
@@ -78,7 +78,7 @@ _LAB_4a71a:
 	tst.b	d4
 	bne.w	_LAB_4a730
 	move.l	_DAT_73472(a4),-(sp)
-	jsr	_FUN_4a206
+	jsr	_TempleRefuse
 	move.b	d0,d3
 	addq.w	#4,sp
 _LAB_4a730:
@@ -93,11 +93,11 @@ _LAB_4a748:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4a74e   [$4a74e]
-; called from: _FUN_4ab7c
+; _TempleHealMenu   [$4a74e]
+; called from: _TempleMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4a74e:
+_TempleHealMenu:
 	link.w	a5,#$ffd2
 	movem.l	d2-d6,-(sp)
 	lea	-22(a5),a0
@@ -253,45 +253,45 @@ _LAB_4a934:
 	move.w	-34(a5),d0
 	bra.w	_LAB_4a9b2
 _LAB_4a93a:
-	jsr	_FUN_4a238
+	jsr	_TempleCureBlindness
 	bra.w	_LAB_4a9c2
 _LAB_4a942:
-	jsr	_FUN_4a29c
+	jsr	_TempleCureDisease
 	bra.w	_LAB_4a9c2
 _LAB_4a948:
 	move.w	#1,-(sp)
-	jsr	_FUN_4a374
+	jsr	_TempleCureWounds
 	addq.w	#2,sp
 	bra.w	_LAB_4a9c2
 _LAB_4a954:
 	move.w	#2,-(sp)
-	jsr	_FUN_4a374
+	jsr	_TempleCureWounds
 	addq.w	#2,sp
 	bra.w	_LAB_4a9c2
 _LAB_4a960:
 	move.w	#3,-(sp)
-	jsr	_FUN_4a374
+	jsr	_TempleCureWounds
 	addq.w	#2,sp
 	bra.w	_LAB_4a9c2
 _LAB_4a96c:
 	move.w	#4,-(sp)
-	jsr	_FUN_4a374
+	jsr	_TempleCureWounds
 	addq.w	#2,sp
 	bra.w	_LAB_4a9c2
 _LAB_4a978:
-	jsr	_FUN_4a54c
+	jsr	_TempleNeutralizePoison
 	bra.w	_LAB_4a9c2
 _LAB_4a97e:
-	jsr	_FUN_4a4b2
+	jsr	_TempleRaiseDead
 	bra.w	_LAB_4a9c2
 _LAB_4a984:
-	jsr	_FUN_4a61c
+	jsr	_TempleRemoveCurse
 	bra.w	_LAB_4a9c2
 _LAB_4a98a:
-	jsr	_FUN_4a696
+	jsr	_TempleStoneToFlesh
 	bra.w	_LAB_4a9c2
 _LAB_4a990:
-	jsr	_FUN_4a6e8(pc)
+	jsr	_TempleRestoration(pc)
 	bra.w	_LAB_4a9c2
 _LAB_4a996:
 	moveq	#1,d2

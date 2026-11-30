@@ -48,7 +48,7 @@
 	xref	_FUN_10010
 	xref	_CampCastMenu
 	xref	_FUN_11398
-	xref	_FUN_12566
+	xref	_CampMenu
 	xref	_FUN_129f6
 	xref	_TwoDigits
 	xref	_CombatMainLoop
@@ -116,7 +116,7 @@ _ALV_70012:
 _ALV_70018:
 	jmp	_FUN_11398
 _ALV_7001e:
-	jmp	_FUN_12566
+	jmp	_CampMenu
 _ALV_70024:
 	jmp	_FUN_129f6
 _ALV_7002a:

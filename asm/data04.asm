@@ -62,10 +62,10 @@
 	xref	_FUN_3dad4
 	xref	_FUN_3db3a
 	xref	_FUN_3db74
-	xref	_FUN_3e5d0
+	xref	_TakeMenu
 	xref	_FUN_3ead2
 	xref	_FUN_3ef4a
-	xref	_FUN_3f7ea
+	xref	_ShopMenu
 	xref	_FUN_3faf0
 	xref	_FUN_3fc3e
 	xref	_FUN_3fcc0
@@ -146,13 +146,13 @@ _ALV_70612:
 _ALV_70618:
 	jmp	_FUN_3db74
 _ALV_7061e:
-	jmp	_FUN_3e5d0
+	jmp	_TakeMenu
 _ALV_70624:
 	jmp	_FUN_3ead2
 _ALV_7062a:
 	jmp	_FUN_3ef4a
 _ALV_70630:
-	jmp	_FUN_3f7ea
+	jmp	_ShopMenu
 _ALV_70636:
 	jmp	_FUN_3faf0
 _ALV_7063c:

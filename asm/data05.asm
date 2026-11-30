@@ -66,7 +66,7 @@
 	xref	_SetCombatantFrame
 	xref	_FUN_49d3a
 	xref	_DirectionToward
-	xref	_FUN_4ab7c
+	xref	_TempleMenu
 	xref	_AllocViewMemory
 	xref	_SetSkyGround
 	xref	_CanMove
@@ -94,7 +94,7 @@
 	xref	_FUN_4da58
 	xref	_FUN_4da5e
 	xref	_FUN_4db74
-	xref	_FUN_4dd14
+	xref	_VaultMenu
 	xref	_FUN_4df80
 	xref	_FUN_4dff4
 	xref	_FUN_4e02e
@@ -147,7 +147,7 @@ _ALV_70768:
 _ALV_7076e:
 	jmp	_DirectionToward
 _ALV_70774:
-	jmp	_FUN_4ab7c
+	jmp	_TempleMenu
 _ALV_7077a:
 	jmp	_AllocViewMemory
 _ALV_70780:
@@ -203,7 +203,7 @@ _ALV_70810:
 _ALV_70816:
 	jmp	_FUN_4db74
 _ALV_7081c:
-	jmp	_FUN_4dd14
+	jmp	_VaultMenu
 _ALV_70822:
 	jmp	_FUN_4df80
 _ALV_70828:

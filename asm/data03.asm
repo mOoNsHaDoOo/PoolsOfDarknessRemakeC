@@ -97,7 +97,7 @@
 	xref	_FUN_3bcbe
 	xref	_FUN_3bdf0
 	xref	_FUN_3c0d2
-	xref	_FUN_3ca36
+	xref	_ExploreMenu
 	xref	_DoMoveForward
 	xref	_FUN_3cfc4
 	xref	_FUN_3d068
@@ -208,7 +208,7 @@ _ALV_7054c:
 _ALV_70552:
 	jmp	_FUN_3c0d2
 _ALV_70558:
-	jmp	_FUN_3ca36
+	jmp	_ExploreMenu
 _ALV_7055e:
 	jmp	_DoMoveForward
 _ALV_70564:

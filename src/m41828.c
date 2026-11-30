@@ -9,10 +9,10 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
 
 /*
- * FUN_41828   [$41828, original module m41828]
+ * SpellPrayer   [$41828, original module m41828]
  * called from: FUN_44b98
  */
-void FUN_41828(void)
+void SpellPrayer(void)
 
 {
   UBYTE bVar1;

@@ -150,7 +150,7 @@ _LAB_307b0:
 	move.b	d3,d0
 	cmp.w	d6,d0
 	bls.w	_LAB_306de
-	jsr	_ALV_70630(a4)                     ; far call -> _FUN_3f7ea
+	jsr	_ALV_70630(a4)                     ; far call -> _ShopMenu
 	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
 	movem.l	(sp)+,d2-d6/a2
 	unlk	a5

@@ -240,7 +240,7 @@ _LAB_302d0:
 	moveq	#1,d3
 _LAB_302da:
 	move.b	d3,_DAT_757b0(a4)
-	jsr	_ALV_70558(a4)                     ; far call -> _FUN_3ca36
+	jsr	_ALV_70558(a4)                     ; far call -> _ExploreMenu
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d3
 	move.l	_CurrentPlayer(a4),_DAT_74e14(a4)
@@ -287,7 +287,7 @@ _LAB_3036a:
 	tst.b	_DAT_77a00(a4)
 	bne.w	_LAB_3038a
 	move.b	d3,_DAT_757b0(a4)
-	jsr	_ALV_70558(a4)                     ; far call -> _FUN_3ca36
+	jsr	_ALV_70558(a4)                     ; far call -> _ExploreMenu
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d3
 	move.l	_CurrentPlayer(a4),_DAT_74e14(a4)

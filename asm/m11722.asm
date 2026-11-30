@@ -7,8 +7,8 @@
 	xdef	_LAB_117f2
 	xdef	_FUN_11ae4
 	xdef	_FUN_11b8a
-	xdef	_FUN_11f2e
-	xref	_FUN_11722
+	xdef	_CampFix
+	xref	_AltMenu
 	xref	_FUN_117f4
 	xref	_FUN_11862
 	xref	_FUN_11950
@@ -31,7 +31,7 @@
 
 	section	text,code
 
-; _FUN_11722 [$11722-$117f2] is implemented in C (src/)
+; _AltMenu [$11722-$117f2] is implemented in C (src/)
 _LAB_117f2:
 	dc.b	$00,$00
 
@@ -155,11 +155,11 @@ _LAB_11bac:
 ; _FUN_11ed2 [$11ed2-$11f2e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_11f2e   [$11f2e]
+; _CampFix   [$11f2e]
 ; called from: _FUN_12372
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) long, 16(sp) ptr, 20(sp) ptr, 24(sp) ptr, 28(sp) ptr, 32(sp) long
 ;----------------------------------------------------------------------
-_FUN_11f2e:
+_CampFix:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	16(a5),d5

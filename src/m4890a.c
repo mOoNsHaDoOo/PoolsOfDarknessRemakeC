@@ -14,7 +14,6 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71c3a;
 extern volatile UBYTE DAT_71d56;
 extern volatile UBYTE DAT_71d57;
-extern volatile UBYTE DAT_71da2;
 extern volatile UBYTE DAT_71dc7;
 extern UBYTE * volatile DAT_73446;
 extern UBYTE * volatile DAT_73452;
@@ -37,6 +36,7 @@ extern volatile ULONG DAT_77942;
 extern volatile UBYTE DAT_77981;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
+extern volatile UBYTE DiseaseEffects;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_4a35a[];
 extern __far BYTE LAB_4a36a[];
@@ -227,7 +227,7 @@ void UpdateViewPositions(void)
 
 /*
  * FUN_48b02   [$48b02, original module m4890a]
- * called from: CenterViewOnCursor, FUN_3149e
+ * called from: CenterViewOnCursor, CharacterViewMenu
  */
 void FUN_48b02(void)
 
@@ -848,10 +848,10 @@ BYTE DirectionToward(Player *p1,Player *p2)
 }
 
 /*
- * FUN_4a206   [$4a206, original module m4890a]
- * called from: FUN_4a238, FUN_4a4b2, FUN_4a54c, FUN_4a61c, FUN_4a696, FUN_4a6e8
+ * TempleRefuse   [$4a206, original module m4890a]
+ * called from: TempleCureBlindness, TempleNeutralizePoison, TempleRaiseDead, TempleRemoveCurse, TempleRestoration, TempleStoneToFlesh
  */
-BYTE FUN_4a206(LONG p1)
+BYTE TempleRefuse(LONG p1)
 
 {
   BYTE cVar1;
@@ -863,10 +863,10 @@ BYTE FUN_4a206(LONG p1)
 }
 
 /*
- * FUN_4a238   [$4a238, original module m4890a]
- * called from: FUN_4a74e
+ * TempleCureBlindness   [$4a238, original module m4890a]
+ * called from: TempleHealMenu
  */
-void FUN_4a238(void)
+void TempleCureBlindness(void)
 
 {
   BYTE cVar1;
@@ -875,22 +875,22 @@ void FUN_4a238(void)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar2 = 1;
-  cVar1 = FindEffect(CurrentPlayer,0x21,auStack_8);
+  cVar1 = FindEffect(CurrentPlayer,EF_BLIND,auStack_8);
   if (cVar1 == '\0') {
-    cVar2 = FUN_4a206((LONG)DAT_73452);
+    cVar2 = TempleRefuse((LONG)DAT_73452);
   }
   if (cVar2 == 1) {
-    RemoveEffect(CurrentPlayer,0x21,(Player *)0x0);
+    RemoveEffect(CurrentPlayer,EF_BLIND,(Player *)0x0);
   }
   PlayerMessage(CurrentPlayer,auStack_31,10,1);
   return;
 }
 
 /*
- * FUN_4a29c   [$4a29c, original module m4890a]
- * called from: FUN_4a74e
+ * TempleCureDisease   [$4a29c, original module m4890a]
+ * called from: TempleHealMenu
  */
-void FUN_4a29c(void)
+void TempleCureDisease(void)
 
 {
   UBYTE bVar1;
@@ -903,7 +903,7 @@ void FUN_4a29c(void)
   bVar1 = false;
   uVar3 = 1;
   while (bVar4 = (UBYTE)uVar3, bVar4 < 5) {
-    cVar2 = FindEffect(CurrentPlayer,(UWORD)(UBYTE)(&DAT_71da2)[(WORD)uVar3],auStack_8);
+    cVar2 = FindEffect(CurrentPlayer,(UWORD)(UBYTE)(&DiseaseEffects)[(WORD)uVar3],auStack_8);
     if (cVar2 != '\0') {
       bVar1 = true;
       bVar4 = 4;
@@ -913,7 +913,7 @@ void FUN_4a29c(void)
   if (bVar1) {
     DAT_75b10 = 1;
     for (uVar3 = 1; (UBYTE)uVar3 < 5; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-      RemoveEffect(CurrentPlayer,(UWORD)(UBYTE)(&DAT_71da2)[(WORD)uVar3],(Player *)0x0);
+      RemoveEffect(CurrentPlayer,(UWORD)(UBYTE)(&DiseaseEffects)[(WORD)uVar3],(Player *)0x0);
     }
     FUN_233ac(CurrentPlayer,0);
     DAT_75b10 = 0;

@@ -19,12 +19,12 @@ void FUN_243fc(Player *p1,WORD p2,WORD p3,WORD p4)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if ((BYTE)p4 == '\0') {
-    cVar1 = FindEffect(p1,0x37,auStack_8);
+    cVar1 = FindEffect(p1,EF_POISONED,auStack_8);
     if (cVar1 != '\0') {
       KnockOut(p1,6,(LONG)LAB_24458 /* "dies from poison" */);
     }
     DAT_75b10 = 1;
-    RemoveEffect(p1,0xf,(Player *)0x0);
+    RemoveEffect(p1,EF_SLOW_POISON,(Player *)0x0);
     DAT_75b10 = 0;
   }
   return;

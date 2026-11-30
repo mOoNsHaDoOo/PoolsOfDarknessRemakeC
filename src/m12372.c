@@ -28,7 +28,7 @@ extern volatile UBYTE RestTimeField;
 
 /*
  * FUN_12372   [$12372, original module m12372]
- * called from: FUN_12566
+ * called from: CampMenu
  */
 void FUN_12372(UBYTE *p1)
 
@@ -61,7 +61,7 @@ void FUN_12372(UBYTE *p1)
       DAT_75b11 = 0;
       if (*p1 == '\0') {
         FUN_11ae4((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)));
-        FUN_11f2e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
+        CampFix((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
                   (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),
                   (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
         FUN_11ed2((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
@@ -79,7 +79,7 @@ void FUN_12372(UBYTE *p1)
         *p1 = cVar2;
         DAT_75b11 = 0;
         if (*p1 == '\0') {
-          FUN_11f2e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
+          CampFix((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
                     (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),
                     (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
           FUN_28e32(CurrentPlayer);
@@ -93,10 +93,10 @@ void FUN_12372(UBYTE *p1)
 }
 
 /*
- * FUN_12566   [$12566, original module m12372]
+ * CampMenu   [$12566, original module m12372]
  * called from: FUN_2f792
  */
-void FUN_12566(UBYTE *p1)
+void CampMenu(UBYTE *p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, uStack_5=-$5 */
@@ -154,16 +154,16 @@ void FUN_12566(UBYTE *p1)
                     /* WARNING: Switch is manually overridden */
       switch((UWORD)bVar2 + (UWORD)bVar2) {
       case 0:
-        FUN_3149e(&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+        CharacterViewMenu(&(*(UBYTE *)((UBYTE *)frame_ + 3)));
         break;
       case 2:
-        FUN_1120c(p1);
+        CampMagicMenu(p1);
         break;
       case 4:
         ComputeRestTime(p1);
         break;
       case 6:
-        FUN_11722();
+        AltMenu();
         break;
       case 8:
         FUN_12372(p1);

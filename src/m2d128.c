@@ -20,7 +20,7 @@ extern __far BYTE LAB_2d49a[];
 
 /*
  * FUN_2d460   [$2d460, original module m2d128]
- * called from: FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_3ca36, FUN_4ca76, TrainCharacter
+ * called from: ExploreMenu, FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_4ca76, TrainCharacter
  */
 void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
 
@@ -69,7 +69,7 @@ void FUN_2d53c(void)
 
 /*
  * ClearTextArea   [$2d546, original module m2d128]
- * called from: AskLoseScrollSpells, AskStopResting, CampCastMenu, CastSpellMessage, DropItemToVault, EclSurprise, EclVerticalMenu, EclWho ...
+ * called from: AddCharacterMenu, AskLoseScrollSpells, AskStopResting, CampCastMenu, CampMenu, CastSpellMessage, CheckOldAge, DropItemToVault ...
  */
 void ClearTextArea(WORD p1,WORD p2,WORD p3,WORD p4)
 

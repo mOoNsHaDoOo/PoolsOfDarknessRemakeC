@@ -19,10 +19,10 @@ extern volatile UBYTE MenuEntries;
 extern Player * volatile SheetPlayer;
 
 /*
- * FUN_3149e   [$3149e, original module m3149a]
- * called from: FUN_12566, FUN_3ca36, FUN_3e76e, FUN_3f7ea, FUN_4ab7c, FUN_4dd14, LoadGameMenu, PlayerCombatTurn
+ * CharacterViewMenu   [$3149e, original module m3149a]
+ * called from: CampMenu, ExploreMenu, LoadGameMenu, PlayerCombatTurn, ShopMenu, TempleMenu, TreasureMenu, VaultMenu
  */
-void FUN_3149e(UBYTE *p1)
+void CharacterViewMenu(UBYTE *p1)
 
 {
     LONG frame_[7];   /* original stack frame: local_9=-$9, local_8=-$8, local_5=-$5 */
@@ -97,17 +97,17 @@ void FUN_3149e(UBYTE *p1)
         ChooseSpell(0,0,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 7)));
         break;
       case 4:
-        FUN_3335c();
+        TradeMoney();
         break;
       default:
-        FUN_3362c(1);
+        ChooseCoinType(1);
         FUN_30f1c();
         break;
       case 10:
         FUN_33d78(CurrentPlayer);
         break;
       case 0xc:
-        FUN_33e7a(CurrentPlayer);
+        PaladinCureDisease(CurrentPlayer);
       }
     }
     if ((*p1 == '\0') && (bVar3 < 3)) {

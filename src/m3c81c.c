@@ -28,7 +28,7 @@ void FUN_3c81c(void)
 
 /*
  * MoveForward   [$3c81e, original module m3c81c]
- * called from: FUN_3ca36
+ * called from: ExploreMenu
  */
 void MoveForward(void)
 

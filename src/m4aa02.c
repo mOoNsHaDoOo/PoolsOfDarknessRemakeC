@@ -30,10 +30,10 @@ extern volatile GameVars * GameVars;
 extern volatile UBYTE SquareFlagsHere;
 
 /*
- * FUN_4ab7c   [$4ab7c, original module m4aa02]
+ * TempleMenu   [$4ab7c, original module m4aa02]
  * called from: EclCombat
  */
-void FUN_4ab7c(void)
+void TempleMenu(void)
 
 {
   UBYTE bVar1;
@@ -63,10 +63,10 @@ void FUN_4ab7c(void)
                     /* WARNING: Switch is manually overridden */
       switch((UWORD)bVar2 + (UWORD)bVar2) {
       case 0:
-        FUN_4a74e();
+        TempleHealMenu();
         break;
       case 2:
-        FUN_3149e(&DAT_757c6);
+        CharacterViewMenu(&DAT_757c6);
         break;
       case 4:
         FUN_4aa02();

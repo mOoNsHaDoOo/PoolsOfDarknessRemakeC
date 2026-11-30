@@ -23,9 +23,9 @@ void FUN_40964(void)
   if ((DAT_757f2 != (Player *)0x0) && (DAT_76c52 != '\0')) {
     cVar1 = SavingThrow(DAT_757f2,4,0);
     if (cVar1 == '\0') {
-      cVar1 = FindEffect(p1,0xc,auStack_8);
+      cVar1 = FindEffect(p1,EF_ENLARGED,auStack_8);
       if (cVar1 != '\0') {
-        RemoveEffect(p1,0xc,(Player *)0x0);
+        RemoveEffect(p1,EF_ENLARGED,(Player *)0x0);
         FUN_233ac(p1,0);
         PlayerMessage(p1,"has been reduced",10,1);
       }

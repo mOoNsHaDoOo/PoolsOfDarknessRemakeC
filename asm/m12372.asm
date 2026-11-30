@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xref	_FUN_12372
-	xref	_FUN_12566
+	xref	_CampMenu
 
 	section	text,code
 
 ; _FUN_12372 [$12372-$12566] is implemented in C (src/)
 
-; _FUN_12566 [$12566-$12774] is implemented in C (src/)
+; _CampMenu [$12566-$12774] is implemented in C (src/)
 _LAB_12774:
 	dc.b	'Game not saved. Load anyway? ',0
 

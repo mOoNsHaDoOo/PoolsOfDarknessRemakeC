@@ -30,7 +30,7 @@ extern UBYTE MenuEntries;
 
 /*
  * FUN_4d9b6   [$4d9b6, original module m4d9b6]
- * called from: FUN_2b982, FUN_37446, FUN_3ead2, FUN_4da5e, FUN_4db74, FUN_4dd14
+ * called from: FUN_2b982, FUN_37446, FUN_3ead2, FUN_4da5e, FUN_4db74, VaultMenu
  */
 void FUN_4d9b6(void)
 
@@ -137,10 +137,10 @@ LONG FUN_4da5e(WORD p1)
 }
 
 /*
- * FUN_4dd14   [$4dd14, original module m4d9b6]
+ * VaultMenu   [$4dd14, original module m4d9b6]
  * called from: EclCombat
  */
-void FUN_4dd14(void)
+void VaultMenu(void)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
@@ -190,16 +190,16 @@ void FUN_4dd14(void)
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar2 + (UWORD)bVar2) {
         case 0:
-          FUN_3149e(&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+          CharacterViewMenu(&(*(UBYTE *)((UBYTE *)frame_ + 2)));
           break;
         case 2:
-          FUN_3e5d0(&DAT_779d3,&DAT_779d2);
+          TakeMenu(&DAT_779d3,&DAT_779d2);
           break;
         case 4:
           FUN_3b8a4();
           break;
         case 6:
-          FUN_3362c(0);
+          ChooseCoinType(0);
           ClearTextArea(1,0x11,0x26,0x16);
           break;
         case 8:
@@ -294,7 +294,7 @@ void FUN_4e02e(void)
 
 /*
  * FUN_4e05c   [$4e05c, original module m4d9b6]
- * called from: FUN_273d8, FUN_3db3a, FUN_4a74e, LoadGameMenu
+ * called from: FUN_273d8, FUN_3db3a, LoadGameMenu, TempleHealMenu
  */
 void FUN_4e05c(void)
 
@@ -306,7 +306,7 @@ void FUN_4e05c(void)
 
 /*
  * FUN_4e06c   [$4e06c, original module m4d9b6]
- * called from: FUN_108f4
+ * called from: MemorizeMenu
  */
 void FUN_4e06c(void)
 

@@ -68,8 +68,8 @@ switchD_00040894_caseD_0:
     DAT_77b7a = 0x16;
   }
   cVar2 = FUN_23226(p1,(UWORD)DAT_77b7a,(UWORD)DAT_77b7b,&(*(UBYTE *)((UBYTE *)frame_ + 7)));
-  if (((cVar2 == '\0') || (cVar2 = FindEffect(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) ||
-     (cVar2 = FindEffect(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) {
+  if (((cVar2 == '\0') || (cVar2 = FindEffect(p1,EF_WITHIN_GLOBE_OF_INVULNERABILITY,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) ||
+     (cVar2 = FindEffect(p1,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) {
     PlayerMessage(p1,"is unaffected",10,1);
     return;
   }
@@ -77,7 +77,7 @@ switchD_00040894_caseD_0:
   p5 = 1;
   p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
   p3 = FUN_45db4((UWORD)DAT_758e2);
-  AddEffect(p1,0xc,p3,p4,p5);
+  AddEffect(p1,EF_ENLARGED,p3,p4,p5);
   FUN_233ac(p1,0);
   return;
 }

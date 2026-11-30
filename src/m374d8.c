@@ -178,7 +178,7 @@ BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
 /*
  * MenuAddEntry   [$37ed4, original module m374d8]
- * called from: AppraiseGems, BuildCombatMenu, DropItemToVault, FUN_1120c, FUN_115b0, FUN_12566, FUN_14722, FUN_1a252 ...
+ * called from: AppraiseGems, BuildCombatMenu, CampMagicMenu, CampMenu, CharacterViewMenu, CombatSpeedMenu, DropItemToVault, ExploreMenu ...
  */
 LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
@@ -196,7 +196,7 @@ LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
 /*
  * MenuInitEntries   [$37f0a, original module m374d8]
- * called from: AskYesNo, CombatMove, FUN_10ef6, FUN_1153c, FUN_11722, FUN_12cda, FUN_2121e, FUN_21312 ...
+ * called from: AddCharacterMenu, AltMenu, AskYesNo, ChooseCoinType, CombatMove, FUN_10ef6, FUN_1153c, FUN_2121e ...
  */
 void MenuInitEntries(WORD p1)
 
@@ -247,7 +247,7 @@ void FUN_38184(Player *p1)
 
 /*
  * FUN_38192   [$38192, original module m374d8]
- * called from: FUN_387da, FUN_3e76e
+ * called from: FUN_387da, TreasureMenu
  */
 void FUN_38192(WORD p1)
 
@@ -258,7 +258,7 @@ void FUN_38192(WORD p1)
 
 /*
  * FUN_381a2   [$381a2, original module m374d8]
- * called from: FUN_28112, FUN_283de
+ * called from: AddCharacterMenu, FUN_283de
  */
 LONG FUN_381a2(WORD p1,UBYTE *p2)
 
@@ -291,7 +291,7 @@ WORD FUN_381d0(UBYTE *p1)
 
 /*
  * ClearStatusLine   [$381ee, original module m374d8]
- * called from: AppraiseGems, AskStopResting, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, FUN_12566, FUN_27090, FUN_2d460 ...
+ * called from: AppraiseGems, AskStopResting, CampMenu, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, ExploreMenu, FUN_27090 ...
  */
 void ClearStatusLine(void)
 
@@ -335,7 +335,7 @@ void FUN_38276(void)
 
 /*
  * AskYesNo   [$38292, original module m374d8]
- * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CastSpell, CombatMove, DropItemToVault, EclPartySurprise, FUN_12566 ...
+ * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CampMenu, CastSpell, CombatMove, DropItemToVault, EclPartySurprise ...
  */
 BYTE AskYesNo(UBYTE *p1)
 

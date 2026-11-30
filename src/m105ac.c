@@ -14,7 +14,7 @@ extern __far BYTE LAB_107a1[];
 
 /*
  * FUN_105ac   [$105ac, original module m105ac]
- * called from: FUN_108f4
+ * called from: MemorizeMenu
  */
 BYTE FUN_105ac(void)
 

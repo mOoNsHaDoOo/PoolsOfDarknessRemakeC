@@ -11,7 +11,7 @@ extern __far BYTE LAB_3558d[];
 
 /*
  * FUN_35516   [$35516, original module m35516]
- * called from: FUN_28112, FUN_283de
+ * called from: AddCharacterMenu, FUN_283de
  */
 void FUN_35516(UBYTE *p1,UBYTE *p2,WORD p3)
 

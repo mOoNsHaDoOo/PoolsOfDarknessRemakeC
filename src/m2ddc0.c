@@ -33,7 +33,7 @@ extern volatile BYTE PartyY;
 
 /*
  * FUN_2ddc0   [$2ddc0, original module m2ddc0]
- * called from: FUN_12566, FUN_273d8, FUN_301e4, LoadGameMenu
+ * called from: CampMenu, FUN_273d8, FUN_301e4, LoadGameMenu
  */
 void FUN_2ddc0(WORD p1)
 

@@ -10,7 +10,7 @@ extern void * volatile DAT_73252;
 
 /*
  * FUN_30f1c   [$30f1c, original module m30f18]
- * called from: FUN_1e7b2, FUN_3149e, FUN_3335c, FUN_3362c, ShowCharacterSheet
+ * called from: CharacterViewMenu, ChooseCoinType, FUN_1e7b2, ShowCharacterSheet, TradeMoney
  */
 void FUN_30f1c(void)
 

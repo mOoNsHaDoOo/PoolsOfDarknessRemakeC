@@ -170,7 +170,7 @@ _LAB_1291c:
 
 ;----------------------------------------------------------------------
 ; _FUN_129f6   [$129f6]
-; called from: $70026, _AskStopResting, _EclClock, _FUN_14190, _FUN_3ca36, _MoveOverland, _WalkForward
+; called from: $70026, _AskStopResting, _EclClock, _ExploreMenu, _FUN_14190, _MoveOverland, _WalkForward
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_129f6:
@@ -244,7 +244,7 @@ _LAB_12a76:
 
 ;----------------------------------------------------------------------
 ; _FUN_12a96   [$12a96]
-; called from: _AskStopResting, _FUN_12cda
+; called from: _AskStopResting, _RestTimeMenu
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_12a96:
@@ -356,7 +356,7 @@ _LAB_12bc6:
 
 ;----------------------------------------------------------------------
 ; _FUN_12bca   [$12bca]
-; called from: _AskStopResting, _FUN_12cda, _FUN_12dec, _FUN_12e80, _FUN_12f56
+; called from: _AskStopResting, _FUN_12dec, _FUN_12e80, _FUN_12f56, _RestTimeMenu
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_12bca:

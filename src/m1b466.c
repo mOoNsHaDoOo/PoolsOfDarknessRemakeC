@@ -53,7 +53,7 @@ BYTE FUN_1b680(Player *p1,WORD p2,WORD p3)
   bVar4 = false;
   uVar2 = p2 & 0xff;
   if (uVar2 == 1) {
-    cVar3 = FindEffect(p1,1,auStack_8);
+    cVar3 = FindEffect(p1,EF_BLESSED,auStack_8);
     if ((cVar3 == '\0') && (cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0')) {
       bVar4 = true;
     }
@@ -68,12 +68,12 @@ BYTE FUN_1b680(Player *p1,WORD p2,WORD p3)
   }
   if (uVar2 == 0xf) {
 L_1b76a:
-    cVar3 = FindEffect(p1,0x11,auStack_8);
+    cVar3 = FindEffect(p1,EF_SHIELDED,auStack_8);
     bVar4 = cVar3 == '\0';
     goto L_1b9b4;
   }
   if (uVar2 == 0x15) {
-    if ((p1->highest_level < 5) && (cVar3 = FindEffect(p1,0x35,auStack_8), cVar3 == '\0')) {
+    if ((p1->highest_level < 5) && (cVar3 = FindEffect(p1,EF_ASLEEP,auStack_8), cVar3 == '\0')) {
       bVar4 = true;
     }
     goto L_1b9b4;
@@ -81,31 +81,31 @@ L_1b76a:
   if (uVar2 == 0x17) {
 L_1b7b2:
     if ((((BYTE)p1->race < 6) && ((p1->creature_flags2 & 2) != 0)) &&
-       (cVar3 = FindEffect(p1,0x34,auStack_8), cVar3 == '\0')) {
+       (cVar3 = FindEffect(p1,EF_HELD,auStack_8), cVar3 == '\0')) {
       bVar4 = true;
     }
     goto L_1b9b4;
   }
   if (uVar2 == 0x24) goto L_1b70e;
   if (uVar2 == 0x25) {
-    cVar3 = FindEffect(p1,0x21,auStack_8);
+    cVar3 = FindEffect(p1,EF_BLIND,auStack_8);
     bVar4 = cVar3 != '\0';
     goto L_1b9b4;
   }
   if (uVar2 == 0x2a) {
-    cVar3 = FindEffect(CurrentPlayer,0x31,auStack_8);
+    cVar3 = FindEffect(CurrentPlayer,EF_AFFECTED_BY_PRAYER,auStack_8);
     bVar4 = cVar3 == '\0';
     goto L_1b9b4;
   }
   if (uVar2 == 0x2b) {
-    cVar3 = FindEffect(p1,0x24,auStack_8);
+    cVar3 = FindEffect(p1,EF_ACCURSED,auStack_8);
     bVar4 = cVar3 != '\0';
     goto L_1b9b4;
   }
   if (uVar2 == 0x2f) goto L_1b822;
   if (uVar2 == 0x31) goto L_1b7b2;
   if (uVar2 == 0x33) {
-    cVar3 = FindEffect(p1,6,auStack_8);
+    cVar3 = FindEffect(p1,EF_IMMUNE_TO_ELECTRICITY,auStack_8);
     bVar4 = cVar3 == '\0';
     goto L_1b9b4;
   }
@@ -127,7 +127,7 @@ L_1b85a:
           goto L_1b9b4;
         }
         if (uVar2 == 0x54) {
-          cVar3 = FindEffect(p1,0x5c,auStack_8);
+          cVar3 = FindEffect(p1,EF_IMMUNE_TO_FEAR,auStack_8);
           bVar4 = cVar3 == '\0';
           goto L_1b9b4;
         }
@@ -170,7 +170,7 @@ L_1b85a:
             }
           }
 L_1b822:
-          cVar3 = FindEffect(p1,0x5d,auStack_8);
+          cVar3 = FindEffect(p1,EF_IMMUNE_TO_FIRE,auStack_8);
           bVar4 = cVar3 == '\0';
           goto L_1b9b4;
         }
@@ -185,10 +185,10 @@ L_1b70e:
 L_1b9b4:
   bVar1 = SpellTable[(UBYTE)p2].spell_level;
   if (bVar4) {
-    if ((bVar1 < 5) && (cVar3 = FindEffect(p1,0x39,auStack_8), cVar3 != '\0')) {
+    if ((bVar1 < 5) && (cVar3 = FindEffect(p1,EF_WITHIN_GLOBE_OF_INVULNERABILITY,auStack_8), cVar3 != '\0')) {
       bVar4 = false;
     }
-    if ((bVar1 < 4) && (cVar3 = FindEffect(p1,0x3f,auStack_8), cVar3 != '\0')) {
+    if ((bVar1 < 4) && (cVar3 = FindEffect(p1,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY,auStack_8), cVar3 != '\0')) {
       bVar4 = false;
     }
     if (100 < p1->unk_0ca) {

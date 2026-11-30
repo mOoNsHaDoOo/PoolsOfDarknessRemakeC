@@ -13,7 +13,7 @@ extern Player * volatile PartyList;
 
 /*
  * AddToParty   [$3736c, original module m3736c]
- * called from: FUN_28112, FUN_36856, FUN_368dc, FUN_36b78
+ * called from: AddCharacterMenu, FUN_36856, FUN_368dc, FUN_36b78
  */
 void AddToParty(Player *p1)
 
@@ -51,7 +51,7 @@ void AddToParty(Player *p1)
 
 /*
  * FUN_37432   [$37432, original module m3736c]
- * called from: FUN_28112, FUN_283de
+ * called from: AddCharacterMenu, FUN_283de
  */
 void FUN_37432(WORD p1,WORD p2,WORD p3)
 
@@ -63,7 +63,7 @@ void FUN_37432(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_37446   [$37446, original module m3736c]
- * called from: FUN_37260, FUN_4dd14
+ * called from: FUN_37260, VaultMenu
  */
 void FUN_37446(void)
 

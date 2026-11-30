@@ -141,17 +141,17 @@
 0x374fc   # difftest: case 16: events differ at #0: A=None B=('timeout',)
 0x385d0   # difftest: case 11: fault/events differ: A=[('call', 'FUN_587c6', (b'\x
 0x3b94e   # difftest: case 0: fault/events differ: A=[('call', 'FUN_3b920', ())] B
-0x3cfc4   # difftest: case 2: events differ at #0: A=('call', 'FUN_2c956', (b'\x1f
 0x3c992   # difftest: case 21: fault/events differ: A=[('call', 'FUN_3cfc4', ()), 
+0x3cfc4   # difftest: case 2: events differ at #0: A=('call', 'FUN_2c956', (b'\x1f
 0x3d3fc   # difftest: case 0: events differ at #0: A=('call', 'FUN_4e5b8', (('PTR'
 0x3d524   # difftest: case 0: d0 A=62d568 B=70ebd0 (ret size 4)
 0x3d7d0   # difftest: case 10: events differ at #4: A=('call', 'FUN_4f05e', ()) B=
 0x3dd32   # difftest: case 0: memory differs at $3bab36 A=ffe07ed900050000 B=00000
-0x3dea2   # difftest: case 18: memory differs at $70048 A=7ed2000000004ef9 B=7a780
 0x3e296   # difftest: case 0: events differ at #4: A=('call', 'FUN_2cb00', (b'\x00
+0x3dea2   # difftest: case 18: memory differs at $70048 A=7ed2000000004ef9 B=7a780
 0x3f1c6   # difftest: case 7: fault/events differ: A=[('call', 'FUN_3d578', (('PTR
-0x3f49a   # difftest: case 0: events differ at #7: A=('call', 'FUN_2cb00', (b'\x00
 0x3f560   # difftest: case 0: events differ at #42: A=('call', 'FUN_3f3a0', (b'qq\
+0x3f49a   # difftest: case 0: events differ at #7: A=('call', 'FUN_2cb00', (b'\x00
 0x3f7ea   # difftest: case 2: events differ at #21: A=('call', 'FUN_3c0d2', (b'STK
 0x405da   # difftest: case 0: events differ at #0: A=('call', 'FUN_3d578', (('PTR'
 0x405b0   # difftest: case 19: fault/events differ: A=[('call', 'FUN_3d578', (('PT
@@ -179,9 +179,9 @@
 0x4f07e   # difftest: case 1: d0 A=13d B=0 (ret size 2)
 0x4f1bc   # difftest: case 0: memory differs at $77de5 A=63f3b60000000000 B=74ee6c
 0x5011a   # difftest: case 0: events differ at #133: A=('call', 'FUN_54008', (b'\x
-0x50d3a   # difftest: case 19: events differ at #1: A=('lib', 'exec', 210, (1, 458
 0x50d58   # difftest: case 17: memory differs at $76bfe A=9799000000020003 B=04000
 0x50f72   # difftest: case 0: events differ at #142: A=('call', 'FUN_4e58c', (b'\x
+0x50d3a   # difftest: case 19: events differ at #1: A=('lib', 'exec', 210, (1, 458
 0x51194   # difftest: case 1: events differ at #0: A=('call', 'FUN_51834', (b'\x00
 0x512a4   # difftest: case 21: events differ at #14543: A=('call', 'FUN_56a0e', (b
 0x514fc   # difftest: case 11: events differ at #3: A=('timeout',) B=('call', 'FUN
@@ -195,7 +195,7 @@
 0x55568   # difftest: case 2: events differ at #0: A=None B=('timeout',)
 0x553be   # difftest: case 8: events differ at #0: A=None B=('timeout',)
 0x557aa   # difftest: case 1: fault/events differ: A=[('call', 'FUN_55a9a', (b'\x0
-0x561e2   # difftest: case 6: fault/events differ: A=[('fault', 16777136)] B=[('ti
+0x561e2   # difftest: case 6: fault/events differ: A=[('fault', 16777092)] B=[('ti
 0x56968   # difftest: case 0: memory differs at $1effab A=af000a0000 B=ae000a0000
 0x56990   # difftest: case 0: memory differs at $1effaa A=e0fb00070005 B=e10200070
 0x569e6   # difftest: case 1: memory differs at $1effaa A=8e50007f0005 B=8d58007f0
@@ -203,8 +203,8 @@
 0x57678   # difftest: case 0: events differ at #2: A=('call', 'FUN_57486', (b'\x00
 0x586be   # difftest: case 2: fault/events differ: A=[('call', 'FUN_10008', (b'\xe
 0x584a0   # difftest: case 15: fault/events differ: A=[('call', 'FUN_10000', ())] 
-0x58d6a   # difftest: case 12: fault/events differ: A=[('call', 'FUN_10008', (b'\x
 0x58e2e   # difftest: case 0: d0 A=1002 B=10d4 (ret size 2)
+0x58d6a   # difftest: case 12: fault/events differ: A=[('call', 'FUN_10008', (b'\x
 0x590c4   # difftest: case 4: fault/events differ: A=[('call', 'FUN_505e6', (b'\x0
 0x59a72   # difftest: case 0: events differ at #4: A=('lib', 'exec', 444, (('PTR',
 0x59b62   # difftest: case 6: events differ at #2: A=('lib', 'exec', 336, (0,)) B=

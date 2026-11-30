@@ -6,7 +6,7 @@
 
 	xref	_ComputeRestTime
 	xref	_FUN_10832
-	xref	_FUN_108f4
+	xref	_MemorizeMenu
 
 	section	text,code
 
@@ -14,7 +14,7 @@
 
 ; _FUN_10832 [$10832-$108f4] is implemented in C (src/)
 
-; _FUN_108f4 [$108f4-$10ada] is implemented in C (src/)
+; _MemorizeMenu [$108f4-$10ada] is implemented in C (src/)
 _LAB_10ada:
 	dc.b	'cannot memorize any spells',0
 _LAB_10af5:

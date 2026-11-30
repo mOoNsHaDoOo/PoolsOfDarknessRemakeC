@@ -29,7 +29,7 @@ _LAB_28e2e:
 
 ;----------------------------------------------------------------------
 ; _FUN_28e32   [$28e32]
-; called from: $701c4, _AskAreYouSure, _EclAddExperience, _EclAddNpc, _EclClearBox, _EclDump, _EclLoadFiles, _FUN_113f4 ...
+; called from: $701c4, _AskAreYouSure, _EclAddExperience, _EclAddNpc, _EclClearBox, _EclDump, _EclLoadFiles, _ExploreMenu ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_28e32:

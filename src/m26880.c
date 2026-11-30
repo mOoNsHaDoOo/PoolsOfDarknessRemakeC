@@ -45,12 +45,12 @@ void FUN_268a6(Player *p1,UBYTE *p2)
       DAT_76ad0 = 0;
       p2[4] = (BYTE)(uVar1 / 0xc);
       if (p2[4] == '\0') {
-        RemoveEffect(p1,0x77,(Player *)0x0);
+        RemoveEffect(p1,EF_RESIST_FIRE_DRUID,(Player *)0x0);
       }
     }
     else {
       DAT_76ad0 = DAT_76ad0 + (UWORD)(UBYTE)p2[4] * -0xc;
-      RemoveEffect(p1,0x77,(Player *)0x0);
+      RemoveEffect(p1,EF_RESIST_FIRE_DRUID,(Player *)0x0);
     }
   }
   return;

@@ -18,11 +18,11 @@ BYTE FUN_412e0(void)
   BYTE cVar1;
   
   DAT_75b10 = 1;
-  CureEffect(DAT_757f2,0x22);
+  CureEffect(DAT_757f2,EF_DISEASED);
   cVar1 = CureEffect(DAT_757f2,0x2b);
   if (cVar1 != '\0') {
     RemoveEffect(DAT_757f2,0x2c,(Player *)0x0);
-    RemoveEffect(DAT_757f2,0x1f,(Player *)0x0);
+    RemoveEffect(DAT_757f2,EF_HELPLESS,(Player *)0x0);
     FUN_233ac(DAT_757f2,0);
   }
   DAT_75b10 = 0;
@@ -46,11 +46,11 @@ void FUN_4134a(void)
   if (cVar2 != '\0') {
     PlayerMessage(p1,"is cured",10,0);
   }
-  cVar2 = CureEffect(p1,0x21);
+  cVar2 = CureEffect(p1,EF_BLIND);
   if (cVar2 != '\0') {
     PlayerMessage(p1,"is no longer blind",10,0);
   }
-  cVar2 = CureEffect(p1,0x44);
+  cVar2 = CureEffect(p1,EF_MENTALLY_ENFEEBLED);
   if (cVar2 != '\0') {
     PlayerMessage(p1,"regains intellect",10,0);
     FUN_233ac(p1,1);

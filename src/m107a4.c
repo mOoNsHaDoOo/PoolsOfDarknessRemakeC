@@ -13,7 +13,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_10832   [$10832, original module m107a4]
- * called from: FUN_108f4
+ * called from: MemorizeMenu
  */
 void FUN_10832(void)
 
@@ -38,10 +38,10 @@ void FUN_10832(void)
 }
 
 /*
- * FUN_108f4   [$108f4, original module m107a4]
- * called from: FUN_1120c
+ * MemorizeMenu   [$108f4, original module m107a4]
+ * called from: CampMagicMenu
  */
-void FUN_108f4(void)
+void MemorizeMenu(void)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6, local_5=-$5 */

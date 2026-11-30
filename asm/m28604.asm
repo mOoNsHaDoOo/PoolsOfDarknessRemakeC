@@ -18,7 +18,7 @@
 
 ;----------------------------------------------------------------------
 ; _AskAreYouSure   [$28604]
-; called from: $701ac, _FUN_11722, _LoadGameMenu
+; called from: $701ac, _AltMenu, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _AskAreYouSure:

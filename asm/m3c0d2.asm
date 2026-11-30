@@ -43,7 +43,7 @@
 
 ;----------------------------------------------------------------------
 ; _AppraiseGems   [$3c114]
-; called from: _FUN_3f7ea
+; called from: _ShopMenu
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _AppraiseGems:

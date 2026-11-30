@@ -39,7 +39,7 @@ void FUN_42648(void)
         p5 = 0;
         p4 = 0;
         p3 = FUN_45db4(0x4e);
-        ApplySpellEffect(p1,0x1b,p3,p4,p5,p6,p7,p8);
+        ApplySpellEffect(p1,EF_BEFUDDLED,p3,p4,p5,p6,p7,p8);
       }
     }
   }

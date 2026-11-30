@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_28112
+	xdef	_AddCharacterMenu
 	xref	_FUN_280e0
 	xref	_ALV_7021c
 	xref	_ALV_703a2
@@ -36,11 +36,11 @@
 ; _FUN_280e0 [$280e0-$28112] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_28112   [$28112]
+; _AddCharacterMenu   [$28112]
 ; called from: _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_28112:
+_AddCharacterMenu:
 	link.w	a5,#$ffec
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.w	#$16,-(sp)

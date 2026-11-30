@@ -97,10 +97,10 @@ void EclCombat(void)
   if (DAT_779cc == '\0') {
     if (GameVars->unk_031 == 1) {
       GameVars->unk_031 = 0;
-      FUN_4dd14();
+      VaultMenu();
     }
     else if (GameVars->unk_014 == 1) {
-      FUN_4ab7c();
+      TempleMenu();
       GameVars->unk_014 = 0;
       bVar3 = GameVars->unk_022 != 0;
     }

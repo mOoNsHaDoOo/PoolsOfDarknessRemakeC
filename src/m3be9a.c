@@ -22,10 +22,10 @@ extern __far BYTE LAB_3c0c4[];
 extern __far BYTE LAB_3c0cb[];
 
 /*
- * FUN_3be9a   [$3be9a, original module m3be9a]
- * called from: FUN_3e5d0, FUN_3f7ea
+ * TakeMoney   [$3be9a, original module m3be9a]
+ * called from: ShopMenu, TakeMenu
  */
-void FUN_3be9a(void)
+void TakeMoney(void)
 
 {
     LONG frame_[22];   /* original stack frame: local_45=-$45, auStack_44=-$44, local_12=-$12, local_10=-$10, local_c=-$c, local_8=-$8 */

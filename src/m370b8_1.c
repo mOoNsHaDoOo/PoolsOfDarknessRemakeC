@@ -18,7 +18,7 @@ extern __far BYTE LAB_37367[];
 
 /*
  * FUN_37260   [$37260, original module m370b8_1]
- * called from: FUN_12566, LoadGameMenu
+ * called from: CampMenu, LoadGameMenu
  */
 void FUN_37260(void)
 

@@ -6,11 +6,11 @@
 
 	xdef	_LAB_33f7a
 	xdef	_LAB_33fb0
-	xref	_FUN_33e7a
+	xref	_PaladinCureDisease
 
 	section	text,code
 
-; _FUN_33e7a [$33e7a-$33f7a] is implemented in C (src/)
+; _PaladinCureDisease [$33e7a-$33f7a] is implemented in C (src/)
 _LAB_33f7a:
 	dc.b	'Cure whom? ',0
 _LAB_33f86:

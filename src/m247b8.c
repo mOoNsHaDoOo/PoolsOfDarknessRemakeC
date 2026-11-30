@@ -25,7 +25,7 @@ void FUN_247b8(Player *p1,WORD p2,WORD p3,WORD p4)
     }
     else {
       KnockOut(ActionTarget,8,(LONG)LAB_24854 /* "is dispelled" */);
-      RemoveEffect(p1,4,(Player *)0x0);
+      RemoveEffect(p1,EF_DISPELLING_EVIL,(Player *)0x0);
       RemoveEffect(p1,0x20,(Player *)0x0);
     }
   }

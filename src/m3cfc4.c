@@ -188,7 +188,7 @@ void FUN_3d2ae(UBYTE *p1,WORD p2,WORD p3)
 
 /*
  * PoolAlloc   [$3d302, original module m3cfc4]
- * called from: AddEffect, AttackTarget, DropItemToVault, EclLoadMonster, EclProtection, EclTreasure, FUN_10eb0, FUN_10ef6 ...
+ * called from: AddCharacterMenu, AddEffect, AttackTarget, ChooseCoinType, DropItemToVault, EclLoadMonster, EclProtection, EclTreasure ...
  */
 void PoolAlloc(UBYTE *p1,WORD p2,UBYTE *p3)
 

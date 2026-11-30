@@ -266,3 +266,72 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 | `CL_RANGER` | 4 | ranger |
 | `CL_MAGE` | 5 | magic-user |
 | `CL_THIEF` | 6 | thief |
+| `EF_BLESSED` | 1 | effect $01: "Blessed" (EffectNames, DATA $71FA8) |
+| `EF_CURSED` | 2 | effect $02: "Cursed" (EffectNames, DATA $71FA8) |
+| `EF_HARRASSED_BY_SNAKES` | 3 | effect $03: "Harrassed by Snakes" (EffectNames, DATA $71FA8) |
+| `EF_DISPELLING_EVIL` | 4 | effect $04: "Dispelling Evil" (EffectNames, DATA $71FA8) |
+| `EF_DETECTING_MAGIC` | 5 | effect $05: "Detecting Magic" (EffectNames, DATA $71FA8) |
+| `EF_IMMUNE_TO_ELECTRICITY` | 6 | effect $06: "Immune to Electricity" (EffectNames, DATA $71FA8) |
+| `EF_PROTECTED_FROM_EVIL` | 8 | effect $08: "Protected from Evil" (EffectNames, DATA $71FA8) |
+| `EF_PROTECTED_FROM_GOOD` | 9 | effect $09: "Protected from Good" (EffectNames, DATA $71FA8) |
+| `EF_RESISTANT_TO_COLD` | 10 | effect $0A: "Resistant to Cold" (EffectNames, DATA $71FA8) |
+| `EF_CHARMED` | 11 | effect $0B: "Charmed" (EffectNames, DATA $71FA8) |
+| `EF_ENLARGED` | 12 | effect $0C: "Enlarged" (EffectNames, DATA $71FA8) |
+| `EF_BARKSKIN` | 13 | effect $0D: "Barkskin" (EffectNames, DATA $71FA8) |
+| `EF_FRIENDLY` | 14 | effect $0E: "Friendly" (EffectNames, DATA $71FA8) |
+| `EF_SLOW_POISON` | 15 | effect $0F: "Slow Poison" (EffectNames, DATA $71FA8) |
+| `EF_READING_MAGIC` | 16 | effect $10: "Reading Magic" (EffectNames, DATA $71FA8) |
+| `EF_SHIELDED` | 17 | effect $11: "Shielded" (EffectNames, DATA $71FA8) |
+| `EF_ABLE_TO_FIND_TRAPS` | 19 | effect $13: "Able to Find Traps" (EffectNames, DATA $71FA8) |
+| `EF_FIRE_RESISTANT_SPELL` | 20 | effect $14: "Fire Resistant (spell)" (EffectNames, DATA $71FA8) |
+| `EF_SILENCED` | 21 | effect $15: "Silenced" (EffectNames, DATA $71FA8) |
+| `EF_CARRIES_SPIRITUAL_HAMMER` | 23 | effect $17: "Carries Spiritual Hammer" (EffectNames, DATA $71FA8) |
+| `EF_SEES_INVISIBLE` | 24 | effect $18: "Sees Invisible" (EffectNames, DATA $71FA8) |
+| `EF_INVISIBLE_SPELL` | 25 | effect $19: "Invisible (spell)" (EffectNames, DATA $71FA8) |
+| `EF_BEFUDDLED` | 27 | effect $1B: "Befuddled" (EffectNames, DATA $71FA8) |
+| `EF_DUPLICATED` | 28 | effect $1C: "Duplicated" (EffectNames, DATA $71FA8) |
+| `EF_WEAKENED` | 29 | effect $1D: "Weakened" (EffectNames, DATA $71FA8) |
+| `EF_NAUSEATED` | 30 | effect $1E: "Nauseated" (EffectNames, DATA $71FA8) |
+| `EF_HELPLESS` | 31 | effect $1F: "Helpless" (EffectNames, DATA $71FA8) |
+| `EF_BLIND` | 33 | effect $21: "Blind" (EffectNames, DATA $71FA8) |
+| `EF_DISEASED` | 34 | effect $22: "Diseased" (EffectNames, DATA $71FA8) |
+| `EF_CONFUSED` | 35 | effect $23: "Confused" (EffectNames, DATA $71FA8) |
+| `EF_ACCURSED` | 36 | effect $24: "Accursed" (EffectNames, DATA $71FA8) |
+| `EF_BLINKING` | 37 | effect $25: "Blinking" (EffectNames, DATA $71FA8) |
+| `EF_STRENGTHENED` | 38 | effect $26: "Strengthened" (EffectNames, DATA $71FA8) |
+| `EF_HASTENED` | 39 | effect $27: "Hastened" (EffectNames, DATA $71FA8) |
+| `EF_PROTECTED_FROM_NORMAL_MISSILES` | 41 | effect $29: "Protected from Normal Missiles" (EffectNames, DATA $71FA8) |
+| `EF_SLOWED` | 42 | effect $2A: "Slowed" (EffectNames, DATA $71FA8) |
+| `EF_PROTECTED_FROM_EVIL_10FT` | 45 | effect $2D: "Protected from Evil, 10' Radius" (EffectNames, DATA $71FA8) |
+| `EF_PROTECTED_FROM_GOOD_10FT` | 46 | effect $2E: "Protected from Good, 10' Radius" (EffectNames, DATA $71FA8) |
+| `EF_AFFECTED_BY_PRAYER` | 49 | effect $31: "Affected by Prayer" (EffectNames, DATA $71FA8) |
+| `EF_FIRE_SHIELD_HOT_FLAMES` | 50 | effect $32: "Fire Shield, Hot flames" (EffectNames, DATA $71FA8) |
+| `EF_HELD` | 52 | effect $34: "Held" (EffectNames, DATA $71FA8) |
+| `EF_ASLEEP` | 53 | effect $35: "Asleep" (EffectNames, DATA $71FA8) |
+| `EF_FIRE_SHIELD_COLD_FLAMES` | 54 | effect $36: "Fire Shield, Cold flames" (EffectNames, DATA $71FA8) |
+| `EF_POISONED` | 55 | effect $37: "POISONED" (EffectNames, DATA $71FA8) |
+| `EF_INVISIBLE_RING` | 56 | effect $38: "Invisible (ring)" (EffectNames, DATA $71FA8) |
+| `EF_WITHIN_GLOBE_OF_INVULNERABILITY` | 57 | effect $39: "Within Globe of Invulnerability" (EffectNames, DATA $71FA8) |
+| `EF_FIRE_RESISTANT_RING` | 61 | effect $3D: "Fire Resistant (ring)" (EffectNames, DATA $71FA8) |
+| `EF_IN_MINOR_GLOBE_OF_INVULNERABILITY` | 63 | effect $3F: "In Minor Globe of Invulnerability" (EffectNames, DATA $71FA8) |
+| `EF_MENTALLY_ENFEEBLED` | 68 | effect $44: "Mentally Enfeebled" (EffectNames, DATA $71FA8) |
+| `EF_INVISIBLE_TO_ANIMALS` | 69 | effect $45: "Invisible to Animals" (EffectNames, DATA $71FA8) |
+| `EF_MAGICALLY_HIGHLIGHTED` | 71 | effect $47: "Magically Highlighted" (EffectNames, DATA $71FA8) |
+| `EF_IMMUNE_TO_DRAGON_BREATH` | 73 | effect $49: "Immune to Dragon Breath" (EffectNames, DATA $71FA8) |
+| `EF_WEARING_MAGICAL_BOOTS` | 74 | effect $4A: "Wearing Magical Boots" (EffectNames, DATA $71FA8) |
+| `EF_IMMUNE_TO_DISEASE` | 76 | effect $4C: "Immune to Disease" (EffectNames, DATA $71FA8) |
+| `EF_CONFUSED_4D` | 77 | effect $4D: "Confused" (EffectNames, DATA $71FA8) |
+| `EF_CARRYING_MAGICAL_STONE` | 78 | effect $4E: "Carrying Magical Stone" (EffectNames, DATA $71FA8) |
+| `EF_WEARING_MAGICAL_CLOAK` | 89 | effect $59: "Wearing Magical Cloak" (EffectNames, DATA $71FA8) |
+| `EF_IMMUNE_TO_FEAR` | 92 | effect $5C: "Immune to Fear" (EffectNames, DATA $71FA8) |
+| `EF_IMMUNE_TO_FIRE` | 93 | effect $5D: "Immune to Fire" (EffectNames, DATA $71FA8) |
+| `EF_IMMUNE_TO_COLD` | 98 | effect $62: "Immune To Cold" (EffectNames, DATA $71FA8) |
+| `EF_STUNNED` | 106 | effect $6A: "STUNNED" (EffectNames, DATA $71FA8) |
+| `EF_BERSERK` | 107 | effect $6B: "Berserk" (EffectNames, DATA $71FA8) |
+| `EF_FRIGHTENED` | 111 | effect $6F: "FRIGHTENED" (EffectNames, DATA $71FA8) |
+| `EF_GIANT_STRENGTH` | 113 | effect $71: "Giant Strength" (EffectNames, DATA $71FA8) |
+| `EF_VORPAL_WEAPON` | 115 | effect $73: "vorpal weapon" (EffectNames, DATA $71FA8) |
+| `EF_RESIST_FIRE_DRUID` | 119 | effect $77: "Resist Fire (Druid)" (EffectNames, DATA $71FA8) |
+| `EF_FIRE_TOUCH` | 121 | effect $79: "Fire Touch" (EffectNames, DATA $71FA8) |
+| `EF_IRON_SKIN` | 122 | effect $7A: "Iron Skin" (EffectNames, DATA $71FA8) |
+| `EF_SHIELDED_BY_MIND_BLANK` | 123 | effect $7B: "Shielded by Mind Blank" (EffectNames, DATA $71FA8) |

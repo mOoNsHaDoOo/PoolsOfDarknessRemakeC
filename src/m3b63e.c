@@ -10,7 +10,7 @@ extern __far BYTE LAB_3b7f7[];
 
 /*
  * FUN_3b63e   [$3b63e, original module m3b63e]
- * called from: FUN_3335c, FUN_3362c, FUN_3be9a
+ * called from: ChooseCoinType, TakeMoney, TradeMoney
  */
 WORD FUN_3b63e(LONG p1,UBYTE *p2,WORD p3)
 

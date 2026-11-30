@@ -32,7 +32,7 @@ LONG FUN_3818c(void)
 
 /*
  * FUN_3819a   [$3819a, original module m374d8_1]
- * called from: FUN_38cec, FUN_38e8e, FUN_3e76e
+ * called from: FUN_38cec, FUN_38e8e, TreasureMenu
  */
 BYTE FUN_3819a(void)
 

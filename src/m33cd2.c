@@ -13,7 +13,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_33cd2   [$33cd2, original module m33cd2]
- * called from: FUN_3149e
+ * called from: CharacterViewMenu
  */
 BYTE FUN_33cd2(Player *p1)
 
@@ -32,7 +32,7 @@ BYTE FUN_33cd2(Player *p1)
 
 /*
  * FUN_33d30   [$33d30, original module m33cd2]
- * called from: FUN_3149e
+ * called from: CharacterViewMenu
  */
 BYTE FUN_33d30(Player *p1)
 
@@ -49,7 +49,7 @@ BYTE FUN_33d30(Player *p1)
 
 /*
  * FUN_33d78   [$33d78, original module m33cd2]
- * called from: FUN_3149e
+ * called from: CharacterViewMenu
  */
 void FUN_33d78(Player *p1)
 

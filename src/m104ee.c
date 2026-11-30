@@ -10,7 +10,7 @@ extern volatile UBYTE DAT_757b0;
 
 /*
  * CampCastMenu   [$104ee, original module m104ee]
- * called from: FUN_1120c, FUN_3ca36
+ * called from: CampMagicMenu, ExploreMenu
  */
 void CampCastMenu(void)
 

@@ -93,7 +93,7 @@ void CombatAttacks(Player *p1,WORD p2)
                               0x40) + 0x12) == '\0')) &&
          (cVar6 = FindEffect((Player *)
                              (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)],
-                             0x1b,((UBYTE *)((UBYTE *)frame_ + 4))), cVar6 == '\0')) {
+                             EF_BEFUDDLED,((UBYTE *)((UBYTE *)frame_ + 4))), cVar6 == '\0')) {
         ((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7] = *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3);
         uVar7 = (UWORD)(UBYTE)((BYTE)uVar7 + 1);
       }

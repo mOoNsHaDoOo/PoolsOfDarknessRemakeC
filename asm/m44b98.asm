@@ -41,7 +41,7 @@
 	xref	_FUN_414c6
 	xref	_FUN_414f0
 	xref	_FUN_415ce
-	xref	_FUN_41828
+	xref	_SpellPrayer
 	xref	_RemoveCurse
 	xref	_FUN_4194a
 	xref	_FUN_4197a
@@ -66,7 +66,7 @@
 	xref	_FUN_42446
 	xref	_FUN_42478
 	xref	_FUN_424c8
-	xref	_FUN_424fe
+	xref	_SpellRaiseDead
 	xref	_FUN_42584
 	xref	_FUN_42648
 	xref	_FUN_426d8
@@ -362,7 +362,7 @@ _FUN_44b98:
 	move.l	a0,_DAT_75984(a4)
 	lea	_FUN_415ce,a0
 	move.l	a0,_DAT_75988(a4)
-	lea	_FUN_41828,a0
+	lea	_SpellPrayer,a0
 	move.l	a0,_DAT_7598c(a4)
 	lea	_RemoveCurse,a0
 	move.l	a0,_DAT_75990(a4)
@@ -455,7 +455,7 @@ _FUN_44d32:
 	move.l	a0,_DAT_75a08(a4)
 	lea	_FUN_424c8,a0
 	move.l	a0,_DAT_75a0c(a4)
-	lea	_FUN_424fe,a0
+	lea	_SpellRaiseDead,a0
 	move.l	a0,_DAT_75a10(a4)
 	lea	_FUN_42584,a0
 	move.l	a0,_DAT_75a14(a4)

@@ -21,7 +21,7 @@ extern volatile UBYTE MenuEntries;
 
 /*
  * FUN_39666   [$39666, original module m38cec_1]
- * called from: FUN_1120c, FUN_113f4, FUN_11722, FUN_12566, FUN_3e5d0, FUN_3e76e, FUN_3f7ea, FUN_4ab7c ...
+ * called from: AltMenu, CampMagicMenu, CampMenu, PartyOrderMenu, ShopMenu, TakeMenu, TempleMenu, TreasureMenu ...
  */
 BYTE FUN_39666(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -57,7 +57,7 @@ BYTE FUN_39666(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_39734   [$39734, original module m38cec_1]
- * called from: FUN_3ca36
+ * called from: ExploreMenu
  */
 BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
 
@@ -81,7 +81,7 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
 
 /*
  * FUN_39b60   [$39b60, original module m38cec_1]
- * called from: DropItemToVault, FUN_10ef6, FUN_21312, FUN_28112, FUN_283de, FUN_3335c, FUN_3362c, FUN_3be9a ...
+ * called from: AddCharacterMenu, ChooseCoinType, DropItemToVault, FUN_10ef6, FUN_21312, FUN_283de, FUN_450f2, FUN_4ca76 ...
  */
 BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
               UBYTE *p10,UBYTE *p11,UBYTE *p12)

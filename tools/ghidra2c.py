@@ -20,7 +20,7 @@ usage: ghidra2c.py  (paths are fixed relative to the repository)
 """
 import sys, os, re, json, glob, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tidy_c import tidy, string_comments
+from tidy_c import tidy, string_comments, effect_constants
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GH = os.path.join(ROOT, 'build/ghidra_full')
@@ -28,6 +28,9 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
 STRUCTS = tuple(x['name'] for x in json.load(open(os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/structs.json')))['structs'])
+EFNAMES = {v: d for d, v, doc in json.load(open(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/structs.json'))).get('defines', [])
+    if d.startswith('EF_')}
 REJECT = [r'\._\d+_\d+_\b', r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
           r'Could not recover', r'indirect jump', r'undefined8', r'longlong', r'\bfloat\b',
           r'\bdouble\b', r'\bin_stack', r'Bad instruction', r'__return_storage_ptr__',
@@ -515,6 +518,7 @@ def main():
             c = re.sub(r'\b%s\b(?! *;   /\* Ghidra)' % v, v + '.v', c)
         c = tidy(c)
         c = string_comments(c, p.b)
+        c = effect_constants(c, EFNAMES)
         ex = externs_of(c, a)
         m = mod_of.get(a, 'misc')
         # functions of one file must agree on the type of every global:

@@ -33,7 +33,7 @@ void CenterViewOnCursor(void)
 
 /*
  * FUN_2af22   [$2af22, original module m2aef2]
- * called from: EclWho, FUN_3237a, FUN_3335c, FUN_33d78, FUN_33e7a, FUN_46052
+ * called from: EclWho, FUN_3237a, FUN_33d78, FUN_46052, PaladinCureDisease, TradeMoney
  */
 void FUN_2af22(LONG p1,WORD p2,WORD p3,UBYTE *p4)
 

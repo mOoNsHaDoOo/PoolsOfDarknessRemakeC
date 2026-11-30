@@ -30,7 +30,7 @@
 
 ;----------------------------------------------------------------------
 ; _ShowCharacterSheet   [$309c4]
-; called from: $703c2, _FUN_1eb3e, _FUN_3149e, _FUN_3335c, _FUN_33d78, _FUN_33e7a, _FUN_3b170
+; called from: $703c2, _CharacterViewMenu, _FUN_1eb3e, _FUN_33d78, _FUN_3b170, _PaladinCureDisease, _TradeMoney
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ShowCharacterSheet:

@@ -11,7 +11,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_3bdf0   [$3bdf0]
-; called from: $7054e, _FUN_3335c, _FUN_3362c, _FUN_3be9a
+; called from: $7054e, _ChooseCoinType, _TakeMoney, _TradeMoney
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_3bdf0:

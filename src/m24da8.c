@@ -25,7 +25,7 @@ void FUN_24da8(Player *p1,UBYTE *p2)
   cVar1 = FUN_23fd0(p1,0x2c,(UWORD)(UBYTE)p2[4],10);
   if (cVar1 != '\0') {
     if (p1->hp < 2) {
-      AddEffect(p1,0x1f,0,0xff,0);
+      AddEffect(p1,EF_HELPLESS,0,0xff,0);
     }
     else {
       DAT_76ad2 = 0;
@@ -101,10 +101,10 @@ void FUN_24f36(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    AddEffect(p1,0x19,1,0xc,0);
+    AddEffect(p1,EF_INVISIBLE_SPELL,1,0xc,0);
   }
   else if (GameMode == 5) {
-    RemoveEffect(p1,0x19,(Player *)0x0);
+    RemoveEffect(p1,EF_INVISIBLE_SPELL,(Player *)0x0);
   }
   return;
 }

@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_41828
+	xref	_SpellPrayer
 
 	section	text,code
 
-; _FUN_41828 [$41828-$4186a] is implemented in C (src/)
+; _SpellPrayer [$41828-$4186a] is implemented in C (src/)
 _LAB_4186a:
 	dc.b	'is praying',0
 	dc.b	$00

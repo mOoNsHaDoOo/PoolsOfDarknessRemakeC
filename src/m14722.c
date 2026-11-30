@@ -14,10 +14,10 @@ extern __far UBYTE LAB_14845;
 extern volatile UBYTE MenuEntries;
 
 /*
- * FUN_14722   [$14722, original module m14722]
+ * CombatSpeedMenu   [$14722, original module m14722]
  * called from: PlayerCombatTurn
  */
-void FUN_14722(void)
+void CombatSpeedMenu(void)
 
 {
     LONG frame_[16];   /* original stack frame: local_2e=-$2e, auStack_2d=-$2d */

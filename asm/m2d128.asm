@@ -338,7 +338,7 @@ _LAB_2d49a:
 
 ;----------------------------------------------------------------------
 ; _FUN_2d49e   [$2d49e]
-; called from: $7038c, _EclDamage, _FUN_13546, _FUN_2d730, _FUN_3ead2, _ShowDamage
+; called from: $7038c, _CheckOldAge, _EclDamage, _FUN_2d730, _FUN_3ead2, _ShowDamage
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2d49e:

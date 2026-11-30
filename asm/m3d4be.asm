@@ -58,7 +58,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_3d524   [$3d524]
-; called from: $705cc, _FUN_1b3b4, _FUN_273d8, _FUN_27724, _FUN_3b170, _FUN_3ca36
+; called from: $705cc, _ExploreMenu, _FUN_1b3b4, _FUN_273d8, _FUN_27724, _FUN_3b170
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d524:
@@ -95,7 +95,7 @@ _LAB_3d568:
 
 ;----------------------------------------------------------------------
 ; _FormatText   [$3d578]
-; called from: $705d2, _AppraiseGems, _AskAreYouSure, _CastSpellMessage, _ChooseSpell, _DamagePlayer, _DealDamage, _DropItemToVault ...
+; called from: $705d2, _AddCharacterMenu, _AppraiseGems, _AskAreYouSure, _CastSpellMessage, _CheckOldAge, _ChooseCoinType, _ChooseSpell ...
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FormatText:

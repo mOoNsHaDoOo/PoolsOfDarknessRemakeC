@@ -11,10 +11,10 @@ extern UBYTE * volatile DAT_7346e;
 extern Player * volatile DAT_757f2;
 
 /*
- * FUN_4a61c   [$4a61c, original module m4a61c]
- * called from: FUN_4a74e
+ * TempleRemoveCurse   [$4a61c, original module m4a61c]
+ * called from: TempleHealMenu
  */
-void FUN_4a61c(void)
+void TempleRemoveCurse(void)
 
 {
   UBYTE bVar1;
@@ -28,8 +28,8 @@ void FUN_4a61c(void)
       bVar1 = true;
     }
   }
-  if (((!bVar1) && (cVar2 = FindEffect(CurrentPlayer,0x24,auStack_8), cVar2 == '\0')) &&
-     (cVar2 = FUN_4a206((LONG)DAT_7346a), cVar2 == 1)) {
+  if (((!bVar1) && (cVar2 = FindEffect(CurrentPlayer,EF_ACCURSED,auStack_8), cVar2 == '\0')) &&
+     (cVar2 = TempleRefuse((LONG)DAT_7346a), cVar2 == 1)) {
     DAT_757f2 = CurrentPlayer;
     RemoveCurse();
   }
@@ -37,17 +37,17 @@ void FUN_4a61c(void)
 }
 
 /*
- * FUN_4a696   [$4a696, original module m4a61c]
- * called from: FUN_4a74e
+ * TempleStoneToFlesh   [$4a696, original module m4a61c]
+ * called from: TempleHealMenu
  */
-void FUN_4a696(void)
+void TempleStoneToFlesh(void)
 
 {
   BYTE cVar1;
   
   cVar1 = 1;
   if (CurrentPlayer->status != 7) {
-    cVar1 = FUN_4a206((LONG)DAT_7346e);
+    cVar1 = TempleRefuse((LONG)DAT_7346e);
   }
   if ((cVar1 == 1) && (CurrentPlayer->status == 7)) {
     CurrentPlayer->status = 0;

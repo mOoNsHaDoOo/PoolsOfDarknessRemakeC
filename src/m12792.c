@@ -69,7 +69,7 @@ void FUN_12920(UBYTE *p1)
 
 /*
  * FUN_129c0   [$129c0, original module m12792]
- * called from: FUN_12a96, FUN_12cda
+ * called from: FUN_12a96, RestTimeMenu
  */
 void FUN_129c0(void)
 

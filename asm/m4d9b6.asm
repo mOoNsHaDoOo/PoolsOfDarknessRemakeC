@@ -11,7 +11,7 @@
 	xref	_FUN_4da50
 	xref	_FUN_4da58
 	xref	_FUN_4da5e
-	xref	_FUN_4dd14
+	xref	_VaultMenu
 	xref	_FUN_4df08
 	xref	_FUN_4df80
 	xref	_FUN_4dff4
@@ -199,7 +199,7 @@ _LAB_4dd0e:
 	ext.w	d0
 	bra.w	_LAB_4db9e
 
-; _FUN_4dd14 [$4dd14-$4df06] is implemented in C (src/)
+; _VaultMenu [$4dd14-$4df06] is implemented in C (src/)
 _LAB_4df06:
 	dc.b	$00,$00
 

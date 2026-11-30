@@ -6,12 +6,12 @@
 
 	xdef	_LAB_316e4
 	xdef	_LAB_3187c
-	xref	_FUN_3149e
+	xref	_CharacterViewMenu
 	xref	_AskLoseScrollSpells
 
 	section	text,code
 
-; _FUN_3149e [$3149e-$316e4] is implemented in C (src/)
+; _CharacterViewMenu [$3149e-$316e4] is implemented in C (src/)
 _LAB_316e4:
 	dc.b	$00,$00
 

@@ -9,6 +9,8 @@ Applied by tools/ghidra2c.py to every converted function:
 * character constants Ghidra prints for small numbers ('\\x03', '\\a')
   become numbers; only values 0..0x7F, whose value does not depend on
   char being signed; '\\0', '\\t', '\\n', '\\r' and printable characters stay;
+* effect numbers in the calls of the effect functions become EF_
+  constants (effect_constants, with the table from tools/structs.json);
 * string constants of the original (LAB_/DAT_ addresses) get their text
   as a comment (string_comments, called with the memory image);
 * `x = x + n;` / `x = x - n;` statements become `x += n;` / `x -= n;`, and
@@ -115,6 +117,35 @@ def string_comments(c, mem):
             t = None
         return m.group(0) if t is None else '%s /* "%s" */' % (m.group(0), t)
     return re.sub(r'(?<![\w"])(?:\(LONG\))?&?((?:LAB|DAT)_0*([0-9a-f]{5}))\b(?!\s*[\[=;]|\s*/\*)', rep, c)
+
+
+EFFECT_CALLS = ('AddEffect', 'FindEffect', 'RemoveEffect', 'CureEffect', 'ApplySpellEffect',
+                'EffectEventCheck')
+
+
+def effect_constants(c, efnames):
+    """second argument of the effect functions: the effect number becomes its
+    EF_ constant (names from the game's own table of effect names)"""
+    out, i = [], 0
+    rx = re.compile(r'\b(%s)\(' % '|'.join(EFFECT_CALLS))
+    while True:
+        m = rx.search(c, i)
+        if not m:
+            out.append(c[i:])
+            return ''.join(out)
+        j, depth = m.end(), 0
+        while j < len(c) and not (depth == 0 and c[j] in ',)'):
+            depth += {'(': 1, ')': -1}.get(c[j], 0)
+            j += 1
+        out.append(c[i:j])
+        i = j
+        if j < len(c) and c[j] == ',':
+            a = re.match(r',(\s*)(?:\(\w+\))?(0x[0-9a-fA-F]+|\d+)(?=\s*[,)])', c[j:])
+            if a:
+                v = int(a.group(2), 0)
+                if v in efnames:
+                    out.append(',%s%s' % (a.group(1), efnames[v]))
+                    i = j + a.end()
 
 
 def tidy(c):

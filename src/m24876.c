@@ -65,14 +65,14 @@ void ConfusionEffect(Player *p1,LONG p2,WORD p3)
       case 0x10:
       case 0x12:
       case 0x14:
-        RemoveEffect(p1,0x23,(Player *)0x0);
+        RemoveEffect(p1,EF_CONFUSED,(Player *)0x0);
         p1->turn->forced_flee = 1;
         p1->auto_control = 1;
         if ((p1->control & 0x80) == 0) {
           p1->control = 0xb3;
         }
         p1->turn->target = (Player *)0x0;
-        ApplySpellEffect(p1,0x6f,10,0,1,1,0,"runs away");
+        ApplySpellEffect(p1,EF_FRIGHTENED,10,0,1,1,0,"runs away");
         break;
       default:
         ShowCombatHit(p1,1,"is confused");
@@ -99,7 +99,7 @@ void ConfusionEffect(Player *p1,LONG p2,WORD p3)
       case 0x9c:
       case 0x9e:
       case 0xa0:
-        ApplySpellEffect(p1,0x4d,1,(WORD)(BYTE)p1->combat_side,1,1,0,"goes berserk");
+        ApplySpellEffect(p1,EF_CONFUSED_4D,1,(WORD)(BYTE)p1->combat_side,1,1,0,"goes berserk");
         CallEffectHandler(0x4d,p1,(Player *)0x0,0);
         break;
       case 0xa2:
@@ -109,7 +109,7 @@ void ConfusionEffect(Player *p1,LONG p2,WORD p3)
     }
     cVar2 = SavingThrow(p1,4,-2);
     if (cVar2 != '\0') {
-      RemoveEffect(p1,0x23,(Player *)0x0);
+      RemoveEffect(p1,EF_CONFUSED,(Player *)0x0);
     }
   }
   return;

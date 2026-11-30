@@ -44,6 +44,6 @@ void FUN_23f46(Player *p1,WORD p2,WORD p3)
   
   ActionTarget = p1->turn->target;
   cVar1 = SavingThrow(ActionTarget,0,(WORD)(BYTE)p3);
-  ApplySpellEffect(ActionTarget,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
+  ApplySpellEffect(ActionTarget,EF_HELD,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
   return;
 }

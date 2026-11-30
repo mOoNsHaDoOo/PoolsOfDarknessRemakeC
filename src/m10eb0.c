@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern void * volatile DAT_71fa8;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_73542;
 extern UBYTE * volatile DAT_757c2;
+extern void * volatile EffectNames;
 extern __far BYTE LAB_111f2[];
 extern __far BYTE LAB_111f6[];
 extern __far BYTE LAB_1120a[];
@@ -31,7 +31,7 @@ void FUN_10eb0(WORD p1,LONG p2,UBYTE *p3)
 
 /*
  * FUN_10ef6   [$10ef6, original module m10eb0]
- * called from: FUN_1120c
+ * called from: CampMagicMenu
  */
 void FUN_10ef6(void)
 
@@ -81,7 +81,7 @@ void FUN_10ef6(void)
             ((bVar1 == 0x5d || (bVar1 == 0x62)))) ||
            ((bVar1 == 0x73 || (((bVar1 == 0x77 || (bVar1 == 0x79)) || (bVar1 == 0x7a)))))) ||
           ((bVar1 == 0x7b || (bVar1 == 0x7e)))))) {
-        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&DAT_71fa8)[pEVar4->type]);
+        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)(&EffectNames)[pEVar4->type]);
       }
       else {
         bVar2 = false;

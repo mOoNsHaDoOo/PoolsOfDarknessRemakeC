@@ -6,7 +6,7 @@
 
 	xdef	_LAB_424fc
 	xref	_FUN_424c8
-	xref	_FUN_424fe
+	xref	_SpellRaiseDead
 
 	section	text,code
 
@@ -14,7 +14,7 @@
 _LAB_424fc:
 	dc.b	$00,$00
 
-; _FUN_424fe [$424fe-$4257a] is implemented in C (src/)
+; _SpellRaiseDead [$424fe-$4257a] is implemented in C (src/)
 _LAB_4257a:
 	dc.b	'is raised',0
 

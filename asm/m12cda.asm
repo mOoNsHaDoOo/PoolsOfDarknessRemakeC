@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_LAB_12e66
-	xref	_FUN_12cda
+	xref	_RestTimeMenu
 	xref	_FUN_12dec
 
 	section	text,code
 
-; _FUN_12cda [$12cda-$12dec] is implemented in C (src/)
+; _RestTimeMenu [$12cda-$12dec] is implemented in C (src/)
 
 ; _FUN_12dec [$12dec-$12e66] is implemented in C (src/)
 _LAB_12e66:

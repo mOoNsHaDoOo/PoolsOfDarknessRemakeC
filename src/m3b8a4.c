@@ -13,7 +13,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_3b8a4   [$3b8a4, original module m3b8a4]
- * called from: FUN_3e76e, FUN_3f7ea, FUN_4dd14
+ * called from: ShopMenu, TreasureMenu, VaultMenu
  */
 void FUN_3b8a4(void)
 
@@ -57,7 +57,7 @@ BYTE FUN_3b920(void)
 
 /*
  * FUN_3bcbe   [$3bcbe, original module m3b8a4]
- * called from: FUN_3362c
+ * called from: ChooseCoinType
  */
 void FUN_3bcbe(Player *p1,LONG p2,WORD p3)
 
@@ -73,7 +73,7 @@ void FUN_3bcbe(Player *p1,LONG p2,WORD p3)
 
 /*
  * FUN_3bd34   [$3bd34, original module m3b8a4]
- * called from: FUN_3be9a
+ * called from: TakeMoney
  */
 void FUN_3bd34(Player *p1,LONG p2,WORD p3)
 

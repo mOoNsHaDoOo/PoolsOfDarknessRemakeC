@@ -17,10 +17,10 @@ extern __far BYTE LAB_3e74b[];
 extern __far BYTE LAB_3e75c[];
 
 /*
- * FUN_3e44c   [$3e44c, original module m3e44c]
+ * TakeItemsMenu   [$3e44c, original module m3e44c]
  * called from: FUN_3e4d4
  */
-void FUN_3e44c(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
+void TakeItemsMenu(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
 
 {
   Item *p7;
@@ -42,7 +42,7 @@ void FUN_3e44c(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
 
 /*
  * FUN_3e4d4   [$3e4d4, original module m3e44c]
- * called from: FUN_3e5d0
+ * called from: TakeMenu
  */
 void FUN_3e4d4(void)
 
@@ -59,7 +59,7 @@ void FUN_3e4d4(void)
   FUN_4df80();
   DAT_757b0 = 1;
   do {
-    FUN_3e44c(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(Item * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
+    TakeItemsMenu(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(Item * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
     if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
       bVar1 = false;
       FUN_3f3a0((*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
@@ -101,10 +101,10 @@ void FUN_3e4d4(void)
 }
 
 /*
- * FUN_3e5d0   [$3e5d0, original module m3e44c]
- * called from: FUN_3e76e, FUN_4dd14
+ * TakeMenu   [$3e5d0, original module m3e44c]
+ * called from: TreasureMenu, VaultMenu
  */
-void FUN_3e5d0(UBYTE *p1,UBYTE *p2)
+void TakeMenu(UBYTE *p1,UBYTE *p2)
 
 {
   UBYTE bVar1;
@@ -117,7 +117,7 @@ void FUN_3e5d0(UBYTE *p1,UBYTE *p2)
     FUN_3e4d4();
   }
   else if (*p2 == '\0') {
-    FUN_3be9a();
+    TakeMoney();
     FUN_2ac02();
   }
   else {
@@ -142,7 +142,7 @@ void FUN_3e5d0(UBYTE *p1,UBYTE *p2)
       }
       if (DAT_757c6 == '\0') {
         if (bVar2 == 0) {
-          FUN_3be9a();
+          TakeMoney();
           FUN_2ac02();
         }
         else if (bVar2 == 1) {

@@ -10,10 +10,10 @@ extern volatile UBYTE DAT_75b10;
 extern __far BYTE LAB_4a60a[];
 
 /*
- * FUN_4a374   [$4a374, original module m4a374]
- * called from: FUN_4a74e
+ * TempleCureWounds   [$4a374, original module m4a374]
+ * called from: TempleHealMenu
  */
-void FUN_4a374(WORD p1)
+void TempleCureWounds(WORD p1)
 
 {
   WORD sVar1;
@@ -44,8 +44,8 @@ void FUN_4a374(WORD p1)
         bVar3 = (CurrentPlayer->hp_max - CurrentPlayer->hp) - (BYTE)uVar2;
       }
       FUN_23b9e(CurrentPlayer,(UWORD)bVar3,0);
-      RemoveEffect(CurrentPlayer,0x21,(Player *)0x0);
-      RemoveEffect(CurrentPlayer,0x44,(Player *)0x0);
+      RemoveEffect(CurrentPlayer,EF_BLIND,(Player *)0x0);
+      RemoveEffect(CurrentPlayer,EF_MENTALLY_ENFEEBLED,(Player *)0x0);
       FUN_233ac(CurrentPlayer,1);
       FUN_233ac(CurrentPlayer,2);
     }
@@ -54,10 +54,10 @@ void FUN_4a374(WORD p1)
 }
 
 /*
- * FUN_4a54c   [$4a54c, original module m4a374]
- * called from: FUN_4a74e
+ * TempleNeutralizePoison   [$4a54c, original module m4a374]
+ * called from: TempleHealMenu
  */
-void FUN_4a54c(void)
+void TempleNeutralizePoison(void)
 
 {
   BYTE cVar1;
@@ -65,19 +65,19 @@ void FUN_4a54c(void)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar2 = 1;
-  cVar1 = FindEffect(CurrentPlayer,0x37,auStack_8);
+  cVar1 = FindEffect(CurrentPlayer,EF_POISONED,auStack_8);
   if (cVar1 == '\0') {
-    cVar2 = FUN_4a206((LONG)LAB_4a60a /* "is not poisoned." */);
+    cVar2 = TempleRefuse((LONG)LAB_4a60a /* "is not poisoned." */);
   }
   if (((cVar2 == 1) && (cVar1 != '\0')) &&
-     (cVar1 = FindEffect(CurrentPlayer,0x37,auStack_8), cVar1 != '\0')) {
+     (cVar1 = FindEffect(CurrentPlayer,EF_POISONED,auStack_8), cVar1 != '\0')) {
     if (CurrentPlayer->hp == 0) {
       CurrentPlayer->hp = 1;
     }
     DAT_75b10 = 1;
-    RemoveEffect(CurrentPlayer,0x37,(Player *)0x0);
+    RemoveEffect(CurrentPlayer,EF_POISONED,(Player *)0x0);
     RemoveEffect(CurrentPlayer,0x16,(Player *)0x0);
-    RemoveEffect(CurrentPlayer,0xf,(Player *)0x0);
+    RemoveEffect(CurrentPlayer,EF_SLOW_POISON,(Player *)0x0);
     DAT_75b10 = 0;
     CurrentPlayer->active = 1;
     CurrentPlayer->status = 0;

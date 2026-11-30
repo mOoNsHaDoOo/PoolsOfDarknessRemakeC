@@ -9,7 +9,7 @@ extern __far BYTE LAB_3b898[];
 
 /*
  * FUN_3b7fc   [$3b7fc, original module m3b7fc]
- * called from: FUN_3335c
+ * called from: TradeMoney
  */
 void FUN_3b7fc(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
 

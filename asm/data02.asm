@@ -91,12 +91,12 @@
 	xref	_FUN_30f1c
 	xref	_ShowCombatStats
 	xref	_FUN_312d2
-	xref	_FUN_3149e
+	xref	_CharacterViewMenu
 	xref	_DropItemToVault
 	xref	_FUN_3212a
 	xref	_FUN_32616
 	xref	_FUN_3264e
-	xref	_FUN_3362c
+	xref	_ChooseCoinType
 	xref	_FUN_339c6
 	xref	_FUN_33ad4
 	xref	_ChooseSpell
@@ -198,7 +198,7 @@ _ALV_703cc:
 _ALV_703d2:
 	jmp	_FUN_312d2
 _ALV_703d8:
-	jmp	_FUN_3149e
+	jmp	_CharacterViewMenu
 _ALV_703de:
 	jmp	_DropItemToVault
 _ALV_703e4:
@@ -208,7 +208,7 @@ _ALV_703ea:
 _ALV_703f0:
 	jmp	_FUN_3264e
 _ALV_703f6:
-	jmp	_FUN_3362c
+	jmp	_ChooseCoinType
 _ALV_703fc:
 	jmp	_FUN_339c6
 _ALV_70402:

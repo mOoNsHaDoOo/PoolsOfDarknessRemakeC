@@ -11,10 +11,10 @@ extern __far BYTE LAB_33fb0[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_33e7a   [$33e7a, original module m33e7a]
- * called from: FUN_3149e
+ * PaladinCureDisease   [$33e7a, original module m33e7a]
+ * called from: CharacterViewMenu
  */
-void FUN_33e7a(Player *p1)
+void PaladinCureDisease(Player *p1)
 
 {
     LONG frame_[7];   /* original stack frame: auStack_c=-$c, local_8=-$8 */

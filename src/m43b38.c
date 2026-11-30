@@ -40,7 +40,7 @@ void FUN_43b38(void)
     bVar3 = FUN_2aad2(0x79,1);
     uVar4 = (UWORD)bVar3;
     sVar1 = FUN_45db4(0x79);
-    ApplySpellEffect(local_8,0x1b,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00
+    ApplySpellEffect(local_8,EF_BEFUDDLED,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00
                     );
     p8 = "begins to dance wildly";
     p7 = 0;

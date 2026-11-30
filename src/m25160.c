@@ -109,9 +109,9 @@ void FUN_2529a(UBYTE *p1,WORD p2)
     cVar1 = SavingThrow(ActionTarget,0,(WORD)(BYTE)p2);
     p8 = (UBYTE *)
          FormatText((LONG)LAB_25334 /* "is %s" */,(LONG)DAT_72084);
-    ApplySpellEffect(ActionTarget,0x37,0,0xff,0,1,(WORD)cVar1,p8);
+    ApplySpellEffect(ActionTarget,EF_POISONED,0,0xff,0,1,(WORD)cVar1,p8);
     WaitShort();
-    cVar1 = FindEffect(ActionTarget,0x37,auStack_8);
+    cVar1 = FindEffect(ActionTarget,EF_POISONED,auStack_8);
     if (cVar1 != '\0') {
       KnockOut(ActionTarget,6,(LONG)LAB_2533a /* "is killed" */);
     }

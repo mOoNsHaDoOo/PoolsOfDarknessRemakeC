@@ -56,7 +56,7 @@
 
 ;----------------------------------------------------------------------
 ; _DropItemToVault   [$3190a]
-; called from: $703e0, _FUN_3149e, _FUN_4dd14, _PlayerCombatTurn
+; called from: $703e0, _CharacterViewMenu, _PlayerCombatTurn, _VaultMenu
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _DropItemToVault:

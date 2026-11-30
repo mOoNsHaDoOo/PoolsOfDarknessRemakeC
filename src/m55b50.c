@@ -530,7 +530,7 @@ WORD FUN_56050(WORD p1,WORD p2)
 
 /*
  * FUN_5606c   [$5606c, original module m55b50]
- * called from: FUN_1b3b4, FUN_21386, FUN_273d8, FUN_27724, FUN_38a84, FUN_3ca36
+ * called from: ExploreMenu, FUN_1b3b4, FUN_21386, FUN_273d8, FUN_27724, FUN_38a84
  */
 WORD FUN_5606c(UBYTE *p1,UBYTE *p2)
 

@@ -150,14 +150,14 @@ void PlayerCombatTurn(Player *p1)
             (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);
             break;
           case 0x12:
-            FUN_3149e(&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            CharacterViewMenu(&(*(BYTE *)((UBYTE *)frame_ + 10)));
             FUN_18a0c(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
               CenterViewOnCursor();
             }
             break;
           case 0x14:
-            FUN_14722();
+            CombatSpeedMenu();
             break;
           case 0x16:
             (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);

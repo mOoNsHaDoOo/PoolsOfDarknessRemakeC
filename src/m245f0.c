@@ -24,7 +24,7 @@ void FUN_245f0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if ((BYTE)p5 == '\0') {
-    cVar1 = FindEffect(CurrentPlayer,0x18,auStack_8);
+    cVar1 = FindEffect(CurrentPlayer,EF_SEES_INVISIBLE,auStack_8);
     if (cVar1 == '\0') {
       DAT_76952 = DAT_76952 + -4;
     }
@@ -66,7 +66,7 @@ void FUN_24654(Player *p1,UBYTE *p2,WORD p3)
       PlayerMessage(p1,"lost an image",10,1);
       cVar2 = ((UBYTE)p2[4] >> 5) - 1;
       if (cVar2 == '\0') {
-        RemoveEffect(p1,0x1c,(Player *)0x0);
+        RemoveEffect(p1,EF_DUPLICATED,(Player *)0x0);
       }
       else {
         p2[4] = p2[4] & 0x1f | cVar2 * ' ';

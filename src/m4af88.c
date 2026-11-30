@@ -90,7 +90,7 @@ BYTE InsideArea(WORD p1,WORD p2)
 
 /*
  * Draw3DView   [$4b374, original module m4af88]
- * called from: FUN_3ca36, RedrawView
+ * called from: ExploreMenu, RedrawView
  */
 void Draw3DView(WORD p1,WORD p2,WORD p3)
 

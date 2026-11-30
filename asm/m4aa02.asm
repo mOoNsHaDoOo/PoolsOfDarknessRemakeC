@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_4aa02
-	xref	_FUN_4ab7c
+	xref	_TempleMenu
 	xref	_DrawOverheadMap
 	xref	_AllocViewMemory
 	xref	_SetSkyGround
@@ -13,7 +13,7 @@
 	xref	_ALV_700fc
 	xref	_ALV_70156
 	xref	_ALV_7024c
-	xref	_DAT_71da2
+	xref	_DiseaseEffects
 	xref	_PartyList
 	xref	_DAT_757f2
 	xref	_DAT_758e2
@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4aa02   [$4aa02]
-; called from: _FUN_4ab7c
+; called from: _TempleMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4aa02:
@@ -50,7 +50,7 @@ _LAB_4aa34:
 	clr.l	-(sp)
 	moveq	#0,d0
 	move.b	d4,d0
-	lea	_DAT_71da2(a4),a0
+	lea	_DiseaseEffects(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
@@ -165,7 +165,7 @@ _LAB_4ab74:
 	unlk	a5
 	rts
 
-; _FUN_4ab7c [$4ab7c-$4ac54] is implemented in C (src/)
+; _TempleMenu [$4ab7c-$4ac54] is implemented in C (src/)
 
 ; _DrawOverheadMap [$4ac54-$4adca] is implemented in C (src/)
 

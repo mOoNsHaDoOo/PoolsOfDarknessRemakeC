@@ -10,7 +10,7 @@ extern volatile UBYTE DAT_77703;
 
 /*
  * RemoveCurse   [$41876, original module m41876]
- * called from: FUN_11f2e, FUN_44b98, FUN_44d32, FUN_4a61c
+ * called from: CampFix, FUN_44b98, FUN_44d32, TempleRemoveCurse
  */
 void RemoveCurse(void)
 

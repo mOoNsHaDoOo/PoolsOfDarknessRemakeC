@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3f1c6
+	xdef	_ShopBuyMenu
 	xdef	_FUN_3f3a0
 	xref	_ALV_701b6
 	xref	_ALV_701e6
@@ -31,11 +31,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3f1c6   [$3f1c6]
-; called from: _FUN_3f560
+; _ShopBuyMenu   [$3f1c6]
+; called from: _ShopBuyItem
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) long, 16(sp) long
 ;----------------------------------------------------------------------
-_FUN_3f1c6:
+_ShopBuyMenu:
 	link.w	a5,#$ffd0
 	movem.l	d2-d5/a2-a3,-(sp)
 	move.l	16(a5),d5
@@ -226,7 +226,7 @@ _LAB_3f39d:
 
 ;----------------------------------------------------------------------
 ; _FUN_3f3a0   [$3f3a0]
-; called from: _FUN_3e4d4, _FUN_3f560
+; called from: _FUN_3e4d4, _ShopBuyItem
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_3f3a0:

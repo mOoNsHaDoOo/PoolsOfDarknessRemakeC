@@ -63,7 +63,7 @@ void FUN_42220(void)
     DAT_757f2 = (Player *)0x0;
   }
   else {
-    cVar1 = FindEffect(DAT_757f2,0x37,auStack_8);
+    cVar1 = FindEffect(DAT_757f2,EF_POISONED,auStack_8);
     if (cVar1 == '\0') {
       PlayerMessage(p1,"is unaffected",10,1);
     }
@@ -72,9 +72,9 @@ void FUN_42220(void)
         p1->hp = 1;
       }
       DAT_75b10 = 1;
-      RemoveEffect(p1,0x37,(Player *)0x0);
+      RemoveEffect(p1,EF_POISONED,(Player *)0x0);
       RemoveEffect(p1,0x16,(Player *)0x0);
-      RemoveEffect(p1,0xf,(Player *)0x0);
+      RemoveEffect(p1,EF_SLOW_POISON,(Player *)0x0);
       DAT_75b10 = 0;
       PlayerMessage(p1,"is unpoisoned",10,1);
       p1->active = 1;

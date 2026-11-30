@@ -11,7 +11,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_33ad4   [$33ad4, original module m339c6]
- * called from: FUN_1120c, FUN_113f4, FUN_1153c, FUN_11722, FUN_12566, FUN_2121e, FUN_27724, FUN_33fc6 ...
+ * called from: AltMenu, CampMagicMenu, CampMenu, ExploreMenu, FUN_1153c, FUN_2121e, FUN_27724, FUN_33fc6 ...
  */
 void FUN_33ad4(WORD p1)
 

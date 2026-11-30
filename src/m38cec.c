@@ -149,7 +149,7 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
 
 /*
  * FUN_39834   [$39834, original module m38cec]
- * called from: FUN_3ca36
+ * called from: ExploreMenu
  */
 BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
@@ -177,7 +177,7 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 /*
  * ChooseMenu   [$39a7a, original module m38cec]
- * called from: AppraiseGems, AskYesNo, FUN_1153c, FUN_115b0, FUN_12cda, FUN_14722, FUN_1a252, FUN_2121e ...
+ * called from: AddCharacterMenu, AppraiseGems, AskYesNo, CharacterViewMenu, CombatSpeedMenu, FUN_1153c, FUN_1a252, FUN_2121e ...
  */
 BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 

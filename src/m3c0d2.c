@@ -10,7 +10,7 @@ extern Item * volatile DAT_76c4c;
 
 /*
  * FUN_3c0d2   [$3c0d2, original module m3c0d2]
- * called from: FUN_3e296, FUN_3e5d0, FUN_3e76e, FUN_3f7ea, FUN_4dd14
+ * called from: FUN_3e296, ShopMenu, TakeMenu, TreasureMenu, VaultMenu
  */
 void FUN_3c0d2(UBYTE *p1,UBYTE *p2)
 

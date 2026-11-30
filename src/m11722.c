@@ -23,10 +23,10 @@ extern volatile UWORD RestMinutes;
 extern volatile UWORD RestTensOfMinutes;
 
 /*
- * FUN_11722   [$11722, original module m11722]
- * called from: FUN_12566
+ * AltMenu   [$11722, original module m11722]
+ * called from: CampMenu
  */
-void FUN_11722(void)
+void AltMenu(void)
 
 {
   UBYTE uVar1;
@@ -44,7 +44,7 @@ void FUN_11722(void)
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar2 + (UWORD)bVar2) {
         case 0:
-          FUN_113f4();
+          PartyOrderMenu();
           DAT_757b0 = uVar1;
           break;
         case 2:
@@ -54,7 +54,7 @@ void FUN_11722(void)
           }
           break;
         case 4:
-          FUN_115b0();
+          GameSpeedMenu();
           DAT_757b0 = uVar1;
           break;
         case 6:
@@ -83,7 +83,7 @@ void FUN_11722(void)
 
 /*
  * FUN_117f4   [$117f4, original module m11722]
- * called from: FUN_11862, FUN_11f2e
+ * called from: CampFix, FUN_11862
  */
 BYTE FUN_117f4(Player *p1)
 
@@ -123,17 +123,17 @@ void FUN_11862(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p7)
     if (p1_00->status == 7) {
       *(WORD *)p6 = *(WORD *)p6 + 1;
     }
-    cVar1 = FindEffect(p1_00,0x24,auStack_8);
+    cVar1 = FindEffect(p1_00,EF_ACCURSED,auStack_8);
     if (cVar1 != '\0') {
       *(WORD *)p2 = *(WORD *)p2 + 1;
     }
-    cVar1 = FindEffect(p1_00,0x37,auStack_8);
+    cVar1 = FindEffect(p1_00,EF_POISONED,auStack_8);
     if (cVar1 != '\0') {
       *(WORD *)p5 = *(WORD *)p5 + 1;
     }
-    cVar1 = FindEffect(p1_00,0x44,auStack_8);
+    cVar1 = FindEffect(p1_00,EF_MENTALLY_ENFEEBLED,auStack_8);
     if (cVar1 == '\0') {
-      cVar1 = FindEffect(p1_00,0x21,auStack_8);
+      cVar1 = FindEffect(p1_00,EF_BLIND,auStack_8);
       if (cVar1 != '\0') {
         *(WORD *)p3 = *(WORD *)p3 + 1;
       }

@@ -16,7 +16,7 @@ void FUN_4146e(void)
 {
   BYTE cVar1;
   
-  cVar1 = CureEffect(DAT_757f2,0x21);
+  cVar1 = CureEffect(DAT_757f2,EF_BLIND);
   if (cVar1 != '\0') {
     ShowCombatHit(DAT_757f2,1,"can see");
   }

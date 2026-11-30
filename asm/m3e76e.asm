@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3e76e
+	xdef	_TreasureMenu
 	xdef	_LAB_3ec48
 	xdef	_LAB_3ec55
 	xdef	_LAB_3ec59
@@ -92,7 +92,7 @@
 	xref	_FUN_38192
 	xref	_FUN_3819a
 	xref	_FUN_3b94e
-	xref	_FUN_3e5d0
+	xref	_TakeMenu
 	xref	_FUN_3ea3a
 	xref	_FUN_3ead2
 	xref	_ALV_701bc
@@ -124,11 +124,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3e76e   [$3e76e]
+; _TreasureMenu   [$3e76e]
 ; called from: _FUN_3ead2
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3e76e:
+_TreasureMenu:
 	link.w	a5,#$fffe
 	movem.l	d2-d7,-(sp)
 	moveq	#0,d6
@@ -297,13 +297,13 @@ _LAB_3e912:
 	bra.w	_LAB_3ea08
 _LAB_3e924:
 	pea	-2(a5)
-	jsr	_ALV_703d8(a4)                     ; far call -> _FUN_3149e
+	jsr	_ALV_703d8(a4)                     ; far call -> _CharacterViewMenu
 	addq.w	#4,sp
 	bra.w	_LAB_3ea18
 _LAB_3e932:
 	pea	_DAT_77b23(a4)
 	pea	_DAT_779d3(a4)
-	jsr	_FUN_3e5d0
+	jsr	_TakeMenu
 	addq.w	#8,sp
 	bra.w	_LAB_3ea18
 _LAB_3e944:

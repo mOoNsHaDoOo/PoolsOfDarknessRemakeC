@@ -77,7 +77,7 @@ void FUN_31fb6(Player *p1,WORD p2)
       break;
     case 0x12:
       if ((BYTE)p2 == '\0') {
-        RemoveEffect(CurrentPlayer,0x17,(Player *)0x0);
+        RemoveEffect(CurrentPlayer,EF_CARRIES_SPIRITUAL_HAMMER,(Player *)0x0);
       }
     }
   }

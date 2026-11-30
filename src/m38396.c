@@ -50,7 +50,7 @@ void FUN_383a4(WORD p1)
 
 /*
  * FUN_383c8   [$383c8, original module m38396]
- * called from: EclVerticalMenu, FUN_4a74e
+ * called from: EclVerticalMenu, TempleHealMenu
  */
 void FUN_383c8(WORD p1,UBYTE *p2)
 
@@ -79,7 +79,7 @@ void FUN_383c8(WORD p1,UBYTE *p2)
 
 /*
  * FUN_38438   [$38438, original module m38396]
- * called from: EclVerticalMenu, FUN_10ef6, FUN_3335c, FUN_3362c, FUN_37432, FUN_3be9a, FUN_450f2, FUN_4a74e ...
+ * called from: ChooseCoinType, EclVerticalMenu, FUN_10ef6, FUN_37432, FUN_450f2, FUN_4ca76, TakeMoney, TempleHealMenu ...
  */
 void FUN_38438(UBYTE *p1)
 

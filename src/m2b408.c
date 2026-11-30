@@ -163,7 +163,7 @@ BYTE FUN_2b4d8(Player *p1)
 
 /*
  * FUN_2b982   [$2b982, original module m2b408]
- * called from: EclClearMonsters, EclProtection, FUN_273d8, FUN_3ead2, FUN_4dd14
+ * called from: EclClearMonsters, EclProtection, FUN_273d8, FUN_3ead2, VaultMenu
  */
 void FUN_2b982(void)
 

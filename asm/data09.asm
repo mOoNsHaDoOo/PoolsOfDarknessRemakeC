@@ -73,7 +73,7 @@
 	xdef	_DAT_71d56
 	xdef	_DAT_71d57
 	xdef	_DAT_71d9e
-	xdef	_DAT_71da2
+	xdef	_DiseaseEffects
 	xdef	_DAT_71da6
 	xdef	_DAT_71db6
 	xdef	_DAT_71dc7
@@ -91,7 +91,7 @@
 	xdef	_DAT_71f3c
 	xdef	_DAT_71f6c
 	xdef	_DAT_71fa3
-	xdef	_DAT_71fa8
+	xdef	_EffectNames
 	xdef	_DAT_71fac
 	xdef	_DAT_71fb0
 	xdef	_DAT_71fd4
@@ -528,7 +528,7 @@ _DAT_71d57:
 	dc.b	$01,$01,$01,$02,$00,$02,$01
 _DAT_71d9e:
 	dc.b	$1f,$33,$34,$35
-_DAT_71da2:
+_DiseaseEffects:
 	dc.b	$1f,$22,$2b,$2c
 _DAT_71da6:
 	dc.b	$03,$0b,$15,$17,$1b,$23,$1f
@@ -594,7 +594,7 @@ _DAT_71f6c:
 	dc.b	$0a,$0a,$0f,$14,$0a,$0c,$0c
 _DAT_71fa3:
 	dc.b	$f0,$f1,$f2,$f2,$f5
-_DAT_71fa8:
+_EffectNames:
 	dc.l	_LAB_2bb82
 _DAT_71fac:
 	dc.l	_LAB_2bb83

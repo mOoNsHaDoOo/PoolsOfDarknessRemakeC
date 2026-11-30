@@ -73,7 +73,7 @@ void FUN_42478(void)
   p5 = 0;
   p4 = 0;
   p3 = FUN_45db4(0x49);
-  ApplySpellEffect(CurrentPlayer,4,p3,p4,p5,p6,p7,p8);
+  ApplySpellEffect(CurrentPlayer,EF_DISPELLING_EVIL,p3,p4,p5,p6,p7,p8);
   FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_424bb /* "is affected" */);
   return;
 }

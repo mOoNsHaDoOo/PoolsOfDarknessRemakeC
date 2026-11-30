@@ -109,7 +109,7 @@ void FUN_24072(Player *p1,UBYTE *p2)
     p2[4] = p2[4] - bVar1;
   }
   else {
-    RemoveEffect(p1,3,(Player *)0x0);
+    RemoveEffect(p1,EF_HARRASSED_BY_SNAKES,(Player *)0x0);
   }
   ShowCombatHit(p1,1,"is fighting with snakes");
   FUN_29ca6();

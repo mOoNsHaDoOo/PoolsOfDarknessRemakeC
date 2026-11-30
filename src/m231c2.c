@@ -94,7 +94,7 @@ void FUN_23270(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
 
 /*
  * FUN_233ac   [$233ac, original module m231c2]
- * called from: FUN_11f2e, FUN_31fb6, FUN_35bf0, FUN_407fa, FUN_40964, FUN_409e6, FUN_411ce, FUN_412e0 ...
+ * called from: CampFix, FUN_31fb6, FUN_35bf0, FUN_407fa, FUN_40964, FUN_409e6, FUN_411ce, FUN_412e0 ...
  */
 void FUN_233ac(Player *p1,WORD p2)
 
@@ -129,7 +129,7 @@ void FUN_233ac(Player *p1,WORD p2)
                     /* WARNING: Switch is manually overridden */
     switch((WORD)(BYTE)p2) {
     case 0:
-      cVar2 = FindEffect(p1,0x26,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,EF_STRENGTHENED,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         if ((((*(UBYTE *)((UBYTE *)frame_ + 11)) < 0x13) && ((*(UBYTE *)((UBYTE *)frame_ + 9)) < 100)) && ((*(UBYTE *)((UBYTE *)frame_ + 10)) = (*(UBYTE *)((UBYTE *)frame_ + 11)) + (*(UBYTE *)((UBYTE *)frame_ + 10)), 0x12 < (*(UBYTE *)((UBYTE *)frame_ + 10))))
@@ -148,12 +148,12 @@ void FUN_233ac(Player *p1,WORD p2)
         }
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
-      cVar2 = FindEffect(p1,0x71,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,EF_GIANT_STRENGTH,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
-      cVar2 = FindEffect(p1,0xc,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,EF_ENLARGED,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
@@ -162,7 +162,7 @@ void FUN_233ac(Player *p1,WORD p2)
       p1->exc_strength = (*(UBYTE *)((UBYTE *)frame_ + 9));
       break;
     default:
-      cVar2 = FindEffect(p1,0x44,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,EF_MENTALLY_ENFEEBLED,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         (*(UBYTE *)((UBYTE *)frame_ + 11)) = 3;
       }
@@ -211,7 +211,7 @@ void FUN_233ac(Player *p1,WORD p2)
       }
       break;
     case 5:
-      cVar2 = FindEffect(p1,0xe,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
+      cVar2 = FindEffect(p1,EF_FRIENDLY,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         (*(UBYTE *)((UBYTE *)frame_ + 11)) = (*(UBYTE * *)((UBYTE *)frame_ + 4))[4] + (*(UBYTE *)((UBYTE *)frame_ + 11));
       }

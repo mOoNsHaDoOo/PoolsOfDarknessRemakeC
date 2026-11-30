@@ -102,7 +102,7 @@ void FUN_21cda(WORD p1,WORD p2)
 
 /*
  * KnockOut   [$21e06, original module m21c48]
- * called from: DrainLevels, FUN_13546, FUN_22822, FUN_243fc, FUN_247b8, FUN_2529a, FUN_2535a, FUN_25990 ...
+ * called from: CheckOldAge, DrainLevels, FUN_22822, FUN_243fc, FUN_247b8, FUN_2529a, FUN_2535a, FUN_25990 ...
  */
 void KnockOut(Player *p1,WORD p2,LONG p3)
 
@@ -131,7 +131,7 @@ void KnockOut(Player *p1,WORD p2,LONG p3)
 
 /*
  * RemoveEffect   [$21e98, original module m21c48]
- * called from: ApplySpellEffect, ConfusionEffect, CureEffect, FUN_11f2e, FUN_127fa, FUN_230be, FUN_230fc, FUN_233ac ...
+ * called from: ApplySpellEffect, CampFix, ConfusionEffect, CureEffect, FUN_127fa, FUN_230be, FUN_230fc, FUN_233ac ...
  */
 void RemoveEffect(Player *p1,WORD p2,Player *p3)
 
@@ -274,17 +274,17 @@ void TriggerEvent(WORD p1,UBYTE *p2)
     case 0:
       break;
     case 2:
-      EffectEventCheck(p2,0x19);
-      EffectEventCheck(p2,0x45);
-      EffectEventCheck(p2,0x25);
+      EffectEventCheck(p2,EF_INVISIBLE_SPELL);
+      EffectEventCheck(p2,EF_INVISIBLE_TO_ANIMALS);
+      EffectEventCheck(p2,EF_BLINKING);
       break;
     case 4:
       EffectEventCheck(p2,0x56);
       EffectEventCheck(p2,0x65);
       EffectEventCheck(p2,0x66);
-      EffectEventCheck(p2,0x79);
+      EffectEventCheck(p2,EF_FIRE_TOUCH);
       EffectEventCheck(p2,0x41);
-      EffectEventCheck(p2,0x73);
+      EffectEventCheck(p2,EF_VORPAL_WEAPON);
       EffectEventCheck(p2,0x20);
       EffectEventCheck(p2,0x58);
       break;
@@ -293,22 +293,22 @@ void TriggerEvent(WORD p1,UBYTE *p2)
       EffectEventCheck(p2,0x56);
       EffectEventCheck(p2,0x65);
       EffectEventCheck(p2,0x66);
-      EffectEventCheck(p2,0x79);
+      EffectEventCheck(p2,EF_FIRE_TOUCH);
       EffectEventCheck(p2,0x41);
       EffectEventCheck(p2,0x20);
       EffectEventCheck(p2,0x68);
       EffectEventCheck(p2,0x6c);
       break;
     case 8:
-      EffectEventCheck(p2,0x1d);
+      EffectEventCheck(p2,EF_WEAKENED);
       EffectEventCheck(p2,0x69);
       EffectEventCheck(p2,0x78);
       EffectEventCheck(p2,0x4b);
       EffectEventCheck(p2,0x74);
       break;
     case 10:
-      EffectEventCheck(p2,0x1c);
-      EffectEventCheck(p2,0x29);
+      EffectEventCheck(p2,EF_DUPLICATED);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_NORMAL_MISSILES);
       EffectEventCheck(p2,0x3c);
       EffectEventCheck(p2,0x42);
       EffectEventCheck(p2,0x43);
@@ -321,89 +321,89 @@ void TriggerEvent(WORD p1,UBYTE *p2)
       break;
     case 0xc:
       FUN_21f76(*(UBYTE **)p2);
-      EffectEventCheck(p2,10);
-      EffectEventCheck(p2,0x11);
-      EffectEventCheck(p2,0x14);
-      EffectEventCheck(p2,0x1c);
-      EffectEventCheck(p2,6);
+      EffectEventCheck(p2,EF_RESISTANT_TO_COLD);
+      EffectEventCheck(p2,EF_SHIELDED);
+      EffectEventCheck(p2,EF_FIRE_RESISTANT_SPELL);
+      EffectEventCheck(p2,EF_DUPLICATED);
+      EffectEventCheck(p2,EF_IMMUNE_TO_ELECTRICITY);
       EffectEventCheck(p2,0x28);
-      EffectEventCheck(p2,0x32);
-      EffectEventCheck(p2,0x36);
-      EffectEventCheck(p2,0x3d);
-      EffectEventCheck(p2,0x49);
+      EffectEventCheck(p2,EF_FIRE_SHIELD_HOT_FLAMES);
+      EffectEventCheck(p2,EF_FIRE_SHIELD_COLD_FLAMES);
+      EffectEventCheck(p2,EF_FIRE_RESISTANT_RING);
+      EffectEventCheck(p2,EF_IMMUNE_TO_DRAGON_BREATH);
       EffectEventCheck(p2,0x4f);
-      EffectEventCheck(p2,0x5d);
-      EffectEventCheck(p2,0x62);
-      EffectEventCheck(p2,0x3f);
-      EffectEventCheck(p2,0x39);
-      EffectEventCheck(p2,0x77);
+      EffectEventCheck(p2,EF_IMMUNE_TO_FIRE);
+      EffectEventCheck(p2,EF_IMMUNE_TO_COLD);
+      EffectEventCheck(p2,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY);
+      EffectEventCheck(p2,EF_WITHIN_GLOBE_OF_INVULNERABILITY);
+      EffectEventCheck(p2,EF_RESIST_FIRE_DRUID);
       FUN_23efa(*(UBYTE **)p2);
       break;
     case 0xe:
-      EffectEventCheck(p2,3);
-      EffectEventCheck(p2,0x1b);
-      EffectEventCheck(p2,0x1f);
-      EffectEventCheck(p2,0x34);
-      EffectEventCheck(p2,0x35);
-      EffectEventCheck(p2,0x6a);
+      EffectEventCheck(p2,EF_HARRASSED_BY_SNAKES);
+      EffectEventCheck(p2,EF_BEFUDDLED);
+      EffectEventCheck(p2,EF_HELPLESS);
+      EffectEventCheck(p2,EF_HELD);
+      EffectEventCheck(p2,EF_ASLEEP);
+      EffectEventCheck(p2,EF_STUNNED);
       EffectEventCheck(p2,0x33);
       break;
     case 0x10:
-      EffectEventCheck(p2,0x38);
-      EffectEventCheck(p2,0x59);
+      EffectEventCheck(p2,EF_INVISIBLE_RING);
+      EffectEventCheck(p2,EF_WEARING_MAGICAL_CLOAK);
       EffectEventCheck(p2,100);
       break;
     case 0x12:
       FUN_21f76(*(UBYTE **)p2);
       EffectEventCheck(p2,0x12);
-      EffectEventCheck(p2,0x1c);
+      EffectEventCheck(p2,EF_DUPLICATED);
       EffectEventCheck(p2,0x28);
-      EffectEventCheck(p2,0x39);
-      EffectEventCheck(p2,0x3f);
-      EffectEventCheck(p2,0x4c);
+      EffectEventCheck(p2,EF_WITHIN_GLOBE_OF_INVULNERABILITY);
+      EffectEventCheck(p2,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY);
+      EffectEventCheck(p2,EF_IMMUNE_TO_DISEASE);
       EffectEventCheck(p2,0x4f);
-      EffectEventCheck(p2,0x5c);
+      EffectEventCheck(p2,EF_IMMUNE_TO_FEAR);
       EffectEventCheck(p2,0x5f);
-      EffectEventCheck(p2,0x7b);
+      EffectEventCheck(p2,EF_SHIELDED_BY_MIND_BLANK);
       break;
     case 0x14:
-      EffectEventCheck(p2,1);
-      EffectEventCheck(p2,2);
+      EffectEventCheck(p2,EF_BLESSED);
+      EffectEventCheck(p2,EF_CURSED);
       EffectEventCheck(p2,0x1a);
-      EffectEventCheck(p2,0x21);
-      EffectEventCheck(p2,0x24);
-      EffectEventCheck(p2,0x31);
+      EffectEventCheck(p2,EF_BLIND);
+      EffectEventCheck(p2,EF_ACCURSED);
+      EffectEventCheck(p2,EF_AFFECTED_BY_PRAYER);
       EffectEventCheck(p2,0x78);
       break;
     case 0x16:
-      EffectEventCheck(p2,4);
-      EffectEventCheck(p2,8);
-      EffectEventCheck(p2,9);
-      EffectEventCheck(p2,0xd);
-      EffectEventCheck(p2,0x11);
-      EffectEventCheck(p2,0x1e);
-      EffectEventCheck(p2,0x21);
-      EffectEventCheck(p2,0x2d);
-      EffectEventCheck(p2,0x2e);
+      EffectEventCheck(p2,EF_DISPELLING_EVIL);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_EVIL);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_GOOD);
+      EffectEventCheck(p2,EF_BARKSKIN);
+      EffectEventCheck(p2,EF_SHIELDED);
+      EffectEventCheck(p2,EF_NAUSEATED);
+      EffectEventCheck(p2,EF_BLIND);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_EVIL_10FT);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_GOOD_10FT);
       EffectEventCheck(p2,0x76);
-      EffectEventCheck(p2,0x47);
-      EffectEventCheck(p2,0x7a);
+      EffectEventCheck(p2,EF_MAGICALLY_HIGHLIGHTED);
+      EffectEventCheck(p2,EF_IRON_SKIN);
       break;
     case 0x18:
-      EffectEventCheck(p2,8);
-      EffectEventCheck(p2,9);
-      EffectEventCheck(p2,10);
-      EffectEventCheck(p2,0xd);
-      EffectEventCheck(p2,0x11);
-      EffectEventCheck(p2,0x14);
-      EffectEventCheck(p2,0x21);
-      EffectEventCheck(p2,0x24);
-      EffectEventCheck(p2,0x2d);
-      EffectEventCheck(p2,0x2e);
-      EffectEventCheck(p2,0x31);
-      EffectEventCheck(p2,0x32);
-      EffectEventCheck(p2,0x36);
-      EffectEventCheck(p2,0x3d);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_EVIL);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_GOOD);
+      EffectEventCheck(p2,EF_RESISTANT_TO_COLD);
+      EffectEventCheck(p2,EF_BARKSKIN);
+      EffectEventCheck(p2,EF_SHIELDED);
+      EffectEventCheck(p2,EF_FIRE_RESISTANT_SPELL);
+      EffectEventCheck(p2,EF_BLIND);
+      EffectEventCheck(p2,EF_ACCURSED);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_EVIL_10FT);
+      EffectEventCheck(p2,EF_PROTECTED_FROM_GOOD_10FT);
+      EffectEventCheck(p2,EF_AFFECTED_BY_PRAYER);
+      EffectEventCheck(p2,EF_FIRE_SHIELD_HOT_FLAMES);
+      EffectEventCheck(p2,EF_FIRE_SHIELD_COLD_FLAMES);
+      EffectEventCheck(p2,EF_FIRE_RESISTANT_RING);
       EffectEventCheck(p2,0x5e);
       EffectEventCheck(p2,0x61);
       EffectEventCheck(p2,0x7e);
@@ -423,40 +423,40 @@ void TriggerEvent(WORD p1,UBYTE *p2)
       EffectEventCheck(p2,0x72);
       break;
     case 0x1e:
-      EffectEventCheck(p2,0xb);
-      EffectEventCheck(p2,0x15);
-      EffectEventCheck(p2,0x1e);
-      EffectEventCheck(p2,0x44);
+      EffectEventCheck(p2,EF_CHARMED);
+      EffectEventCheck(p2,EF_SILENCED);
+      EffectEventCheck(p2,EF_NAUSEATED);
+      EffectEventCheck(p2,EF_MENTALLY_ENFEEBLED);
       EffectEventCheck(p2,0x52);
       break;
     case 0x20:
-      EffectEventCheck(p2,0x19);
-      EffectEventCheck(p2,0x45);
-      EffectEventCheck(p2,0x25);
+      EffectEventCheck(p2,EF_INVISIBLE_SPELL);
+      EffectEventCheck(p2,EF_INVISIBLE_TO_ANIMALS);
+      EffectEventCheck(p2,EF_BLINKING);
       EffectEventCheck(p2,0x2f);
       EffectEventCheck(p2,0x30);
-      EffectEventCheck(p2,0x59);
+      EffectEventCheck(p2,EF_WEARING_MAGICAL_CLOAK);
       break;
     case 0x22:
-      EffectEventCheck(p2,1);
-      EffectEventCheck(p2,0xb);
+      EffectEventCheck(p2,EF_BLESSED);
+      EffectEventCheck(p2,EF_CHARMED);
       break;
     case 0x24:
-      EffectEventCheck(p2,0x4a);
-      EffectEventCheck(p2,0x27);
-      EffectEventCheck(p2,0x2a);
+      EffectEventCheck(p2,EF_WEARING_MAGICAL_BOOTS);
+      EffectEventCheck(p2,EF_HASTENED);
+      EffectEventCheck(p2,EF_SLOWED);
       EffectEventCheck(p2,99);
       break;
     case 0x26:
-      EffectEventCheck(p2,0xb);
-      EffectEventCheck(p2,0x17);
+      EffectEventCheck(p2,EF_CHARMED);
+      EffectEventCheck(p2,EF_CARRIES_SPIRITUAL_HAMMER);
       break;
     case 0x28:
-      EffectEventCheck(p2,0x32);
-      EffectEventCheck(p2,0x36);
+      EffectEventCheck(p2,EF_FIRE_SHIELD_HOT_FLAMES);
+      EffectEventCheck(p2,EF_FIRE_SHIELD_COLD_FLAMES);
       break;
     case 0x2a:
-      EffectEventCheck(p2,0x23);
+      EffectEventCheck(p2,EF_CONFUSED);
       break;
     case 0x2c:
       break;

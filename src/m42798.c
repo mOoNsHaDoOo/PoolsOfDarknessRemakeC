@@ -41,7 +41,7 @@ void FUN_42798(void)
       p5 = 0;
       p4 = 0;
       sVar1 = FUN_45db4(0x52);
-      ApplySpellEffect(p1,0x23,sVar1,p4,p5,p6,p7,p8);
+      ApplySpellEffect(p1,EF_CONFUSED,sVar1,p4,p5,p6,p7,p8);
     }
   }
   DAT_76c53 = 0;

@@ -30,7 +30,7 @@ extern volatile UBYTE PartyY;
 
 /*
  * FUN_2ac02   [$2ac02, original module m2aad2]
- * called from: CampCastMenu, EclCombat, EclProgram, FUN_108f4, FUN_10b10, FUN_10ef6, FUN_11722, FUN_12566 ...
+ * called from: AltMenu, CampCastMenu, CampMenu, CharacterViewMenu, EclCombat, EclProgram, FUN_10b10, FUN_10ef6 ...
  */
 void FUN_2ac02(void)
 
@@ -83,7 +83,7 @@ void FUN_2ac02(void)
 
 /*
  * ShowPositionLine   [$2ad2e, original module m2aad2]
- * called from: ComputeRestTime, DoMoveForward, EclClearBox, EclLoadFiles, FUN_12372, FUN_12566, FUN_273d8, FUN_2ac02 ...
+ * called from: CampMenu, ComputeRestTime, DoMoveForward, EclClearBox, EclLoadFiles, ExploreMenu, FUN_12372, FUN_273d8 ...
  */
 void ShowPositionLine(void)
 

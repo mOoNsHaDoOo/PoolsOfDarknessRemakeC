@@ -89,7 +89,7 @@
 
 ;----------------------------------------------------------------------
 ; _CastSpell   [$46142]
-; called from: $70692, _BeginCasting, _CampCastMenu, _FUN_3e76e, _FleeInPanic, _MonsterRayAttack, _PlayerCombatTurn, _UseItemInCombat
+; called from: $70692, _BeginCasting, _CampCastMenu, _FleeInPanic, _MonsterRayAttack, _PlayerCombatTurn, _TreasureMenu, _UseItemInCombat
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
 _CastSpell:

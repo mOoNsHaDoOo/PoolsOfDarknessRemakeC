@@ -6,11 +6,11 @@
 
 	xdef	_LAB_1483a
 	xdef	_LAB_14845
-	xref	_FUN_14722
+	xref	_CombatSpeedMenu
 
 	section	text,code
 
-; _FUN_14722 [$14722-$1483a] is implemented in C (src/)
+; _CombatSpeedMenu [$14722-$1483a] is implemented in C (src/)
 _LAB_1483a:
 	dc.b	'%s%s%s%s',0
 _LAB_14843:

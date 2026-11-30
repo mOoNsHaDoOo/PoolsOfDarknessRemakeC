@@ -124,7 +124,7 @@ _LAB_3d0cc:
 
 ;----------------------------------------------------------------------
 ; _StrLength   [$3d10a]
-; called from: $7058a, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_20e64, _FUN_21160, _FUN_2d636 ...
+; called from: $7058a, _AskLoseScrollSpells, _CastSpellMessage, _ChooseCoinType, _ChooseSpell, _DropItemToVault, _FUN_20e64, _FUN_21160 ...
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _StrLength:

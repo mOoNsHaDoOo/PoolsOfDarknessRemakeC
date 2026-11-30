@@ -176,7 +176,7 @@ _LAB_4b1d4:
 
 ;----------------------------------------------------------------------
 ; _WallType   [$4b1de]
-; called from: $7078e, _CanMove, _Draw3DView, _DrawOverheadMap, _FUN_20560, _FUN_3ca36, _OutsideArea, _StepPosition ...
+; called from: $7078e, _CanMove, _Draw3DView, _DrawOverheadMap, _ExploreMenu, _FUN_20560, _OutsideArea, _StepPosition ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
 _WallType:

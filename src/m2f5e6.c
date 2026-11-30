@@ -145,7 +145,7 @@ void FUN_2f792(void)
   
   local_5 = '\0';
   RunEcl(DAT_772ca);
-  FUN_12566(&local_5);
+  CampMenu(&local_5);
   if (local_5 != '\0') {
     FUN_2ac02();
     RunEcl(DAT_772cc);

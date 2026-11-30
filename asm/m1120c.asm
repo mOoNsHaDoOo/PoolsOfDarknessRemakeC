@@ -5,15 +5,15 @@
 	include	"pod.i"
 
 	xdef	_LAB_11326
-	xdef	_FUN_113f4
+	xdef	_PartyOrderMenu
 	xdef	_LAB_1171c
 	xref	_FUN_10008
 	xref	_FUN_10010
-	xref	_FUN_1120c
+	xref	_CampMagicMenu
 	xref	_FUN_11328
 	xref	_FUN_11398
 	xref	_FUN_1153c
-	xref	_FUN_115b0
+	xref	_GameSpeedMenu
 	xref	_ALV_701bc
 	xref	_ALV_701c2
 	xref	_ALV_70222
@@ -33,7 +33,7 @@
 
 	section	text,code
 
-; _FUN_1120c [$1120c-$11326] is implemented in C (src/)
+; _CampMagicMenu [$1120c-$11326] is implemented in C (src/)
 _LAB_11326:
 	dc.b	$00,$00
 
@@ -42,11 +42,11 @@ _LAB_11326:
 ; _FUN_11398 [$11398-$113f4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_113f4   [$113f4]
-; called from: _FUN_11722
+; _PartyOrderMenu   [$113f4]
+; called from: _AltMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_113f4:
+_PartyOrderMenu:
 	movem.l	d2-d3,-(sp)
 	clr.w	-(sp)
 	jsr	_FUN_10008
@@ -175,7 +175,7 @@ _LAB_1152a:
 
 ; _FUN_1153c [$1153c-$115b0] is implemented in C (src/)
 
-; _FUN_115b0 [$115b0-$1171c] is implemented in C (src/)
+; _GameSpeedMenu [$115b0-$1171c] is implemented in C (src/)
 _LAB_1171c:
 	dc.b	'%s%s',0
 	dc.b	$00

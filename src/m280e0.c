@@ -9,7 +9,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_280e0   [$280e0, original module m280e0]
- * called from: FUN_28112, FUN_283de
+ * called from: AddCharacterMenu, FUN_283de
  */
 BYTE FUN_280e0(Player *p1)
 

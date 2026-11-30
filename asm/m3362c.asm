@@ -11,11 +11,11 @@
 	xdef	_LAB_3396e
 	xdef	_LAB_3398c
 	xdef	_LAB_339aa
-	xref	_FUN_3362c
+	xref	_ChooseCoinType
 
 	section	text,code
 
-; _FUN_3362c [$3362c-$33946] is implemented in C (src/)
+; _ChooseCoinType [$3362c-$33946] is implemented in C (src/)
 _LAB_33946:
 	dc.b	$00
 _LAB_33947:

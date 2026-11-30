@@ -9,7 +9,7 @@
 	xref	_FUN_129f6
 	xref	_FUN_12a96
 	xref	_FUN_12bca
-	xref	_FUN_12cda
+	xref	_RestTimeMenu
 	xref	_FUN_12dec
 	xref	_FUN_12e80
 	xref	_FUN_12f56
@@ -150,7 +150,7 @@ _LAB_13316:
 	move.b	#1,_DAT_75b8a(a4)
 	tst.b	d3
 	beq.w	_LAB_13332
-	jsr	_FUN_12cda
+	jsr	_RestTimeMenu
 	tst.b	d0
 	bne.w	_LAB_1332c
 	moveq	#1,d0

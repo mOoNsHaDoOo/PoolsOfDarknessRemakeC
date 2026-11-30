@@ -15,7 +15,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_10b10   [$10b10, original module m10b10]
- * called from: FUN_1120c
+ * called from: CampMagicMenu
  */
 void FUN_10b10(void)
 

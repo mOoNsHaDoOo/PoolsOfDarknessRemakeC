@@ -19,7 +19,7 @@ void FUN_43200(void)
   p1 = DAT_757f2;
   if (((DAT_757f2->status == 6) && (DAT_757f2->ability[AB_CON].base != 0)) &&
      ('\0' < (BYTE)DAT_757f2->race)) {
-    RemoveEffect(DAT_757f2,0x37,(Player *)0x0);
+    RemoveEffect(DAT_757f2,EF_POISONED,(Player *)0x0);
     p1->status = 0;
     p1->active = 1;
     p1->hp = p1->hp_max;

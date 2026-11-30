@@ -21,10 +21,10 @@ extern __far BYTE LAB_3398c[];
 extern __far BYTE LAB_339aa[];
 
 /*
- * FUN_3362c   [$3362c, original module m3362c]
- * called from: FUN_3149e, FUN_4dd14
+ * ChooseCoinType   [$3362c, original module m3362c]
+ * called from: CharacterViewMenu, VaultMenu
  */
-void FUN_3362c(WORD p1)
+void ChooseCoinType(WORD p1)
 
 {
     LONG frame_[30];   /* original stack frame: local_67=-$67, local_66=-$66, local_62=-$62, auStack_39=-$39, auStack_28=-$28, local_17=-$17, local_16=-$16, local_12=-$12, local_e=-$e, local_a=-$a, local_8=-$8, local_5=-$5 */

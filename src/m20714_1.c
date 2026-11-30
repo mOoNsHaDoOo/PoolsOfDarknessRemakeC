@@ -39,7 +39,7 @@ WORD EclReadVar(WORD p1,WORD p2)
   if (cVar3 == '\0') {
     if (p1 == 0x10) {
       p1_00 = PartyList;
-      while ((p1_00 != (Player *)0x0 && (cVar4 = FindEffect(p1_00,5,auStack_8), cVar4 == '\0'))) {
+      while ((p1_00 != (Player *)0x0 && (cVar4 = FindEffect(p1_00,EF_DETECTING_MAGIC,auStack_8), cVar4 == '\0'))) {
         p1_00 = p1_00->next;
       }
       uVar2 = (UWORD)(p1_00 != (Player *)0x0);

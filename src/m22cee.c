@@ -231,9 +231,9 @@ void FUN_230be(Player *p1)
   Player *local_8;
   
   while( true ) {
-    cVar1 = FindEffect(p1,0x19,(UBYTE *)&local_8);
+    cVar1 = FindEffect(p1,EF_INVISIBLE_SPELL,(UBYTE *)&local_8);
     if (cVar1 == '\0') break;
-    RemoveEffect(p1,0x19,local_8);
+    RemoveEffect(p1,EF_INVISIBLE_SPELL,local_8);
   }
   return;
 }
@@ -252,7 +252,7 @@ void FUN_230fc(Player *p1)
   for (uVar2 = 1; (UBYTE)uVar2 < 0x10; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
     RemoveEffect(p1,(UWORD)*(UBYTE *)((LONG)(WORD)uVar2 + (LONG)&DAT_70e5b),(Player *)0x0);
   }
-  cVar1 = FindEffect(p1,0x4d,auStack_8);
+  cVar1 = FindEffect(p1,EF_CONFUSED_4D,auStack_8);
   if ((cVar1 != '\0') && (p1->control == 0xb3)) {
     p1->combat_side = 0;
   }

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_1349a
-	xdef	_FUN_13546
+	xdef	_CheckOldAge
 	xref	_FUN_13498
 	xref	_ALV_700f6
 	xref	_ALV_70144
@@ -115,11 +115,11 @@ _LAB_13526:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_13546   [$13546]
+; _CheckOldAge   [$13546]
 ; called from: _CombatMainLoop
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_13546:
+_CheckOldAge:
 	link.w	a5,#$ffd0
 	movem.l	d2-d6/a2-a3,-(sp)
 	movea.l	_PartyList(a4),a3

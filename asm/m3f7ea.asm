@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3f7ea
+	xdef	_ShopMenu
 	xdef	_LAB_3fade
 	xref	_FUN_3b94e
-	xref	_FUN_3be9a
+	xref	_TakeMoney
 	xref	_AppraiseGems
-	xref	_FUN_3f560
+	xref	_ShopBuyItem
 	xref	_FUN_3fa40
 	xref	_FUN_3fa6c
 	xref	_ALV_701b6
@@ -44,11 +44,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3f7ea   [$3f7ea]
+; _ShopMenu   [$3f7ea]
 ; called from: $70632, _EclProtection
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3f7ea:
+_ShopMenu:
 	link.w	a5,#$fffa
 	movem.l	d2-d5/a2,-(sp)
 	move.b	_GameMode(a4),_DAT_7743c(a4)
@@ -159,15 +159,15 @@ _LAB_3f90c:
 	move.b	d2,d0
 	bra.w	_LAB_3f9e8
 _LAB_3f914:
-	jsr	_FUN_3f560
+	jsr	_ShopBuyItem
 	bra.w	_LAB_3f9f8
 _LAB_3f91c:
 	pea	-1(a5)
-	jsr	_ALV_703d8(a4)                     ; far call -> _FUN_3149e
+	jsr	_ALV_703d8(a4)                     ; far call -> _CharacterViewMenu
 	addq.w	#4,sp
 	bra.w	_LAB_3f9f8
 _LAB_3f92a:
-	jsr	_FUN_3be9a
+	jsr	_TakeMoney
 	bra.w	_LAB_3f9f8
 _LAB_3f932:
 	jsr	_ALV_70540(a4)                     ; far call -> _FUN_3b8a4

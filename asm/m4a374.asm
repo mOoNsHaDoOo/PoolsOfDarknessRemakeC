@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4a4b2
+	xdef	_TempleRaiseDead
 	xdef	_LAB_4a60a
-	xref	_FUN_4a206
-	xref	_FUN_4a374
-	xref	_FUN_4a54c
+	xref	_TempleRefuse
+	xref	_TempleCureWounds
+	xref	_TempleNeutralizePoison
 	xref	_DAT_7345a
 	xref	_DAT_7345e
 	xref	_DAT_73462
@@ -19,14 +19,14 @@
 
 	section	text,code
 
-; _FUN_4a374 [$4a374-$4a4b2] is implemented in C (src/)
+; _TempleCureWounds [$4a374-$4a4b2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4a4b2   [$4a4b2]
-; called from: _FUN_4a74e
+; _TempleRaiseDead   [$4a4b2]
+; called from: _TempleHealMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4a4b2:
+_TempleRaiseDead:
 	movem.l	d2-d5/a2,-(sp)
 	movea.l	_CurrentPlayer(a4),a2
 	moveq	#0,d4
@@ -59,7 +59,7 @@ _LAB_4a4f4:
 	tst.b	d3
 	beq.w	_LAB_4a506
 	move.l	_DAT_7345a(a4),-(sp)
-	jsr	_FUN_4a206
+	jsr	_TempleRefuse
 	move.b	d0,d2
 	addq.w	#4,sp
 	bra.w	_LAB_4a524
@@ -67,13 +67,13 @@ _LAB_4a506:
 	tst.b	d5
 	beq.w	_LAB_4a518
 	move.l	_DAT_7345e(a4),-(sp)
-	jsr	_FUN_4a206
+	jsr	_TempleRefuse
 	move.b	d0,d2
 	addq.w	#4,sp
 	bra.w	_LAB_4a524
 _LAB_4a518:
 	move.l	_DAT_73462(a4),-(sp)
-	jsr	_FUN_4a206
+	jsr	_TempleRefuse
 	move.b	d0,d2
 	addq.w	#4,sp
 _LAB_4a524:
@@ -93,7 +93,7 @@ _LAB_4a546:
 	movem.l	(sp)+,d2-d5/a2
 	rts
 
-; _FUN_4a54c [$4a54c-$4a60a] is implemented in C (src/)
+; _TempleNeutralizePoison [$4a54c-$4a60a] is implemented in C (src/)
 _LAB_4a60a:
 	dc.b	'is not poisoned.',0
 	dc.b	$00

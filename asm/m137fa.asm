@@ -8,7 +8,7 @@
 	xdef	_CombatMainLoop
 	xdef	_LAB_13f5a
 	xref	_FUN_1349a
-	xref	_FUN_13546
+	xref	_CheckOldAge
 	xref	_CombatantTurn
 	xref	_PlayerCombatTurn
 	xref	_FUN_14190
@@ -275,7 +275,7 @@ _LAB_13a44:
 _LAB_13a48:
 	tst.b	_DAT_75b81(a4)
 	beq.w	_LAB_13a52
-	jsr	_FUN_13546
+	jsr	_CheckOldAge
 _LAB_13a52:
 	jsr	_FUN_1349a
 	move.b	#1,_DAT_75e24(a4)

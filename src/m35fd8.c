@@ -124,7 +124,7 @@ void FUN_35fd8(UBYTE *p1,Player *p2)
 
 /*
  * FUN_362b6   [$362b6, original module m35fd8]
- * called from: FUN_28112
+ * called from: AddCharacterMenu
  */
 void FUN_362b6(UBYTE *p1,Player *p2)
 

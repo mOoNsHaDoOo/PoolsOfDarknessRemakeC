@@ -17,10 +17,10 @@ extern volatile WORD RestMinutes;
 extern volatile UBYTE RestTimeField;
 
 /*
- * FUN_12cda   [$12cda, original module m12cda]
+ * RestTimeMenu   [$12cda, original module m12cda]
  * called from: AskStopResting
  */
-BYTE FUN_12cda(void)
+BYTE RestTimeMenu(void)
 
 {
   UBYTE bVar1;

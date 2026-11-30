@@ -131,7 +131,7 @@ void FUN_289d6(Player *p1)
 
 /*
  * PrintItemName   [$28a28, original module m28748]
- * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32d7a, FUN_330f4, FUN_3e44c, FUN_3f1c6 ...
+ * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32d7a, FUN_330f4, ShopBuyMenu, ShopMenu ...
  */
 void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
@@ -160,7 +160,7 @@ void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
   bVar1 = false;
   p1_01 = PartyList;
   while ((p1_01 != (Player *)0x0 && (!bVar1))) {
-    cVar3 = FindEffect(p1_01,5,auStack_8);
+    cVar3 = FindEffect(p1_01,EF_DETECTING_MAGIC,auStack_8);
     if (cVar3 != '\0') {
       bVar1 = true;
     }

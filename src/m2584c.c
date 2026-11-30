@@ -40,7 +40,7 @@ void FUN_2585a(Player *p1)
       FUN_23fae(0);
     }
     else {
-      AddEffect(p1,0x2a,3,0xff,0);
+      AddEffect(p1,EF_SLOWED,3,0xff,0);
       uVar2 = 0xa0001;
       p2 = (UBYTE *)FormatText((LONG)LAB_25919 /* "is %s" */,DAT_72050);
       PlayerMessage(p1,p2,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);

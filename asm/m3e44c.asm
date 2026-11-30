@@ -7,17 +7,17 @@
 	xdef	_LAB_3e734
 	xdef	_LAB_3e74b
 	xdef	_LAB_3e75c
-	xref	_FUN_3e44c
+	xref	_TakeItemsMenu
 	xref	_FUN_3e4d4
-	xref	_FUN_3e5d0
+	xref	_TakeMenu
 
 	section	text,code
 
-; _FUN_3e44c [$3e44c-$3e4d4] is implemented in C (src/)
+; _TakeItemsMenu [$3e44c-$3e4d4] is implemented in C (src/)
 
 ; _FUN_3e4d4 [$3e4d4-$3e5d0] is implemented in C (src/)
 
-; _FUN_3e5d0 [$3e5d0-$3e734] is implemented in C (src/)
+; _TakeMenu [$3e5d0-$3e734] is implemented in C (src/)
 _LAB_3e734:
 	dc.b	'Take:',0
 _LAB_3e73a:

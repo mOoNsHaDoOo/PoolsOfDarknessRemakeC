@@ -30,7 +30,7 @@ void FUN_45728(WORD p1,WORD p2)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if (((BYTE)p2 == '\0') || (ItemTypes[DAT_77a3e->type].slot != 0xc)) {
-    cVar1 = FindEffect(CurrentPlayer,0x10,auStack_8);
+    cVar1 = FindEffect(CurrentPlayer,EF_READING_MAGIC,auStack_8);
     if ((cVar1 != '\0') ||
        ((cVar1 = ClassLevel(CurrentPlayer,0), cVar1 != '\0' &&
         (ItemTypes[DAT_77a3e->type].slot == 0xc)))) {
@@ -114,7 +114,7 @@ void FUN_45896(WORD p1,WORD p2)
 
 /*
  * FUN_45944   [$45944, original module m45728]
- * called from: ChooseSpell, FUN_108f4, FUN_10b10
+ * called from: ChooseSpell, FUN_10b10, MemorizeMenu
  */
 BYTE FUN_45944(WORD p1)
 

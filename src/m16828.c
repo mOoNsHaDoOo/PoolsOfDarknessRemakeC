@@ -131,14 +131,14 @@ BYTE AiStepDirection(Player *p1,WORD p2,WORD p3,UBYTE *p4)
         }
       }
       else if ((*(BYTE *)((UBYTE *)frame_ + 1)) == 0x1c) {
-        cVar1 = FindEffect(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 4)));
+        cVar1 = FindEffect(p1,EF_WITHIN_GLOBE_OF_INVULNERABILITY,((UBYTE *)((UBYTE *)frame_ + 4)));
         if (((cVar1 == '\0') && ((p1->creature_flags2 & 0x10) == 0)) && (p1->turn->forced_flee == 0)
            ) {
           bVar2 = p1->turn->movement_left + 1;
         }
       }
-      else if (((*(BYTE *)((UBYTE *)frame_ + 1)) == 0x1d) && (cVar1 = FindEffect(p1,0x1e,((UBYTE *)((UBYTE *)frame_ + 4))), cVar1 == '\0')) {
-        FindEffect(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 4)));
+      else if (((*(BYTE *)((UBYTE *)frame_ + 1)) == 0x1d) && (cVar1 = FindEffect(p1,EF_NAUSEATED,((UBYTE *)((UBYTE *)frame_ + 4))), cVar1 == '\0')) {
+        FindEffect(p1,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY,((UBYTE *)((UBYTE *)frame_ + 4)));
       }
       if (bVar2 <= p1->turn->movement_left) {
         cVar3 = 1;
