@@ -16,7 +16,7 @@
 	xdef	_DAT_75b08
 	xdef	_DAT_75b10
 	xdef	_DAT_75b11
-	xdef	_DAT_75b12
+	xdef	_GameMode
 	xdef	_DAT_75b14
 	xdef	_DAT_75b16
 	xdef	_DAT_75b2b
@@ -51,11 +51,11 @@
 	xdef	_Combatants
 	xdef	_DAT_75f1e
 	xdef	_DAT_75f1f
-	xdef	_DAT_75f20
-	xdef	_DAT_75f21
-	xdef	_DAT_75f22
-	xdef	_DAT_75f23
-	xdef	_DAT_75f24
+	xdef	_PartyX
+	xdef	_PartyY
+	xdef	_PartyFacing
+	xdef	_WallAhead
+	xdef	_SquareFlagsHere
 	xdef	_DAT_75f26
 	xdef	_DAT_75f27
 	xdef	_DAT_75f28
@@ -150,7 +150,7 @@ _DAT_75b10:
 	ds.b	1
 _DAT_75b11:
 	ds.b	1
-_DAT_75b12:
+_GameMode:
 	ds.b	2
 _DAT_75b14:
 	ds.b	2
@@ -220,15 +220,15 @@ _DAT_75f1e:
 	ds.b	1
 _DAT_75f1f:
 	ds.b	1
-_DAT_75f20:
+_PartyX:
 	ds.b	1
-_DAT_75f21:
+_PartyY:
 	ds.b	1
-_DAT_75f22:
+_PartyFacing:
 	ds.b	1
-_DAT_75f23:
+_WallAhead:
 	ds.b	1
-_DAT_75f24:
+_SquareFlagsHere:
 	ds.b	2
 _DAT_75f26:
 	ds.b	1

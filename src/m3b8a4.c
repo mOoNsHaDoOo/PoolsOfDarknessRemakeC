@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_75b12;
 extern volatile ULONG DAT_76c40;
 extern volatile UBYTE DAT_77a3c;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_3bde4[];
 extern Player * volatile PartyList;
 
@@ -65,7 +65,7 @@ void FUN_3bcbe(Player *p1,LONG p2,WORD p3)
   *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) =
        *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) - (WORD)p2;
   FUN_3b564(p1,(WORD)p2);
-  if (((DAT_75b12 == 6) || (DAT_75b12 == 1)) || (DAT_75b12 == '\n')) {
+  if (((GameMode == 6) || (GameMode == 1)) || (GameMode == '\n')) {
     (&DAT_76c40)[(WORD)(BYTE)p3] = p2 + (&DAT_76c40)[(WORD)(BYTE)p3];
   }
   return;

@@ -9,7 +9,7 @@
 	xref	_FUN_4f008
 	xref	_FUN_4f0a6
 	xref	_FUN_4f278
-	xref	_FUN_5338a
+	xref	_DrawingHidden
 	xref	_ALV_708b8
 	xref	_ALV_709a2
 	xref	_ALV_709ae
@@ -247,7 +247,7 @@ _LAB_4f5ba:
 	addq.w	#6,sp
 	bra.w	_LAB_4f5e6
 _LAB_4f5e2:
-	jsr	_ALV_70b04(a4)                     ; far call -> _FUN_5726e
+	jsr	_ALV_70b04(a4)                     ; far call -> _SoundStopAll
 _LAB_4f5e6:
 	addq.b	#1,_DAT_73880(a4)
 	bra.w	_LAB_4f3c8
@@ -288,7 +288,7 @@ _LAB_4f634:
 	move.b	_DAT_75096(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	addq.w	#2,sp
 	bra.w	_LAB_4f6d6
 _LAB_4f646:
@@ -354,10 +354,10 @@ _LAB_4f6c6:
 _LAB_4f6d6:
 	tst.b	d3
 	beq.w	_LAB_4f71c
-	jsr	_FUN_5338a
+	jsr	_DrawingHidden
 	move.b	d0,_DAT_75096(a4)
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	tst.l	_DAT_7509e(a4)
 	addq.w	#2,sp
 	beq.w	_LAB_4f70c

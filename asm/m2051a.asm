@@ -9,7 +9,7 @@
 	xref	_LoadMonster
 	xref	_FUN_20608
 	xref	_ALV_7078c
-	xref	_DAT_757ac
+	xref	_GameVars
 
 	section	text,code
 
@@ -28,11 +28,11 @@ _FUN_20560:
 	moveq	#0,d2
 	moveq	#0,d5
 	moveq	#0,d6
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	34(a0)
 	bne.w	_LAB_2058e
 	moveq	#2,d6
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	#2,56(a0)
 	bra.w	_LAB_205fe
 _LAB_2058e:
@@ -49,7 +49,7 @@ _LAB_2058e:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7078c(a4)                     ; far call -> _FUN_4b1de
+	jsr	_ALV_7078c(a4)                     ; far call -> _WallType
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_205fa

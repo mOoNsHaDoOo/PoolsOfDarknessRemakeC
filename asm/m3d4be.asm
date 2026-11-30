@@ -415,7 +415,7 @@ _LAB_3d7c6:
 
 ;----------------------------------------------------------------------
 ; _FUN_3d7d0   [$3d7d0]
-; called from: $705f0, _EclDamage, _EclDelay, _FUN_13b8e, _FUN_1930c, _FUN_29e70, _FUN_2a510, _FUN_3c8c0 ...
+; called from: $705f0, _EclDamage, _EclDelay, _FUN_13b8e, _FUN_1930c, _FUN_29e70, _FUN_2a510, _FUN_3da52 ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d7d0:

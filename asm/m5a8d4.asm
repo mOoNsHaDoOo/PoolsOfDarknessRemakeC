@@ -139,7 +139,7 @@ _FUN_5a8d4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a8d6   [$5a8d6]
-; called from: $70bd2, _EclReadStringOperand, _FUN_103be, _FUN_1e7b2, _FUN_2ad2e, _FUN_3084e, _FUN_386a4, _FUN_46cea ...
+; called from: $70bd2, _EclReadStringOperand, _FUN_103be, _FUN_1e7b2, _FUN_3084e, _FUN_386a4, _FUN_46cea, _FUN_4f7b0 ...
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d6:
@@ -357,7 +357,7 @@ _LAB_5ab5e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab88   [$5ab88]
-; called from: $70bf6, _FUN_273d8, _FUN_4892e, _FUN_4f206, _FUN_4fa6e, _FUN_5871c, _FUN_5a4d6, _FUN_5ab88 ...
+; called from: $70bf6, _FUN_273d8, _FUN_4892e, _FUN_4f206, _FUN_4fa6e, _FUN_5a4d6, _FUN_5ab88, _InitGadgets ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5ab88:

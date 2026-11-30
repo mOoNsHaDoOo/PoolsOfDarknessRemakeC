@@ -1001,6 +1001,181 @@
      "current movement (sheet: Movement)"
     ]
    ]
+  },
+  {
+   "name": "GameVars",
+   "size": 1026,
+   "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based).",
+   "fields": [
+    [
+     6,
+     "UBYTE",
+     1,
+     "minutes",
+     "clock: minutes, units"
+    ],
+    [
+     7,
+     "UBYTE",
+     1,
+     "minutes_tens",
+     "clock: minutes, tens"
+    ],
+    [
+     8,
+     "UBYTE",
+     1,
+     "hours",
+     "clock: hours"
+    ],
+    [
+     18,
+     "UBYTE",
+     1,
+     "game_speed",
+     "game speed (message delays: WaitGameSpeed)"
+    ],
+    [
+     23,
+     "UBYTE",
+     1,
+     "overland_prev_x",
+     "overland map: previous column"
+    ],
+    [
+     24,
+     "UBYTE",
+     1,
+     "overland_prev_y",
+     "overland map: previous row"
+    ],
+    [
+     25,
+     "UBYTE",
+     1,
+     "flags",
+     "bit 0: search mode (status line)"
+    ],
+    [
+     26,
+     "UBYTE",
+     1,
+     "hide_coords",
+     "non zero: the status line does not show x,y"
+    ],
+    [
+     32,
+     "UBYTE",
+     1,
+     "party_count",
+     "members in the party (max 8)"
+    ],
+    [
+     33,
+     "UBYTE",
+     1,
+     "left_area",
+     "set when a step leaves the 16x16 area"
+    ],
+    [
+     37,
+     "UBYTE",
+     1,
+     "overland_x",
+     "overland map: column (0..37)"
+    ],
+    [
+     38,
+     "UBYTE",
+     1,
+     "overland_y",
+     "overland map: row"
+    ],
+    [
+     198,
+     "UBYTE",
+     1,
+     "area_map",
+     "id of the loaded area map (LoadAreaMap)"
+    ]
+   ]
+  },
+  {
+   "name": "Gadget",
+   "size": 32,
+   "doc": "User interface gadget (GadgetTable, $20 bytes each): the handler of its class receives the messages (1 draw, 2 click, ...).",
+   "fields": [
+    [
+     0,
+     "ULONG",
+     1,
+     "handler",
+     "message handler (function)"
+    ],
+    [
+     4,
+     "ULONG",
+     1,
+     "callback",
+     "callback of the owner (function)"
+    ],
+    [
+     8,
+     "ULONG",
+     1,
+     "value",
+     "pointer to the value it edits"
+    ],
+    [
+     16,
+     "WORD",
+     1,
+     "x",
+     "left (virtual coordinates)"
+    ],
+    [
+     18,
+     "WORD",
+     1,
+     "y",
+     "top"
+    ],
+    [
+     22,
+     "WORD",
+     1,
+     "width",
+     "width"
+    ],
+    [
+     24,
+     "WORD",
+     1,
+     "height",
+     "height"
+    ],
+    [
+     26,
+     "UWORD",
+     1,
+     "image",
+     "image / text attribute"
+    ],
+    [
+     28,
+     "UBYTE",
+     1,
+     "flags",
+     "$80 to be redrawn, $40 vertical, bits 0..3 state"
+    ],
+    [
+     31,
+     "UBYTE",
+     1,
+     "colour",
+     "colour (0: $F0 default)"
+    ]
+   ]
   }
  ],
  "globals": {
@@ -1015,7 +1190,9 @@
   "0x77d90": "Item *",
   "0x77a3e": "Item *",
   "0x76c4c": "Item *",
-  "0x76968": "ItemType *"
+  "0x76968": "ItemType *",
+  "0x757ac": "GameVars *",
+  "0x77f8a": "Gadget *"
  },
  "defines": [
   [

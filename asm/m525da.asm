@@ -37,7 +37,7 @@ _FUN_5277e:
 	move.w	10(a5),d2
 	move.l	12(a5),d4
 	move.w	d5,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d0,a2
 	tst.w	d2
 	addq.w	#2,sp
@@ -84,7 +84,7 @@ _LAB_527c8:
 	move.w	d5,-(sp)
 	jsr	_FUN_515ea
 	move.w	d5,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d0,a2
 	adda.l	#$10,a2
 	moveq	#0,d3

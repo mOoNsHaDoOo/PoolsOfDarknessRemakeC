@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
 extern volatile UWORD DAT_772d2;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_368d6;
 
 /*
@@ -19,10 +19,10 @@ void FUN_36856(WORD p1)
   ULONG uVar1;
   Player *local_8;
   
-  if (*(UBYTE *)(DAT_757ac + 0x20) < 8) {
+  if (GameVars->party_count < 8) {
     PoolAlloc((UBYTE *)&local_8,0x194,(UBYTE *)&DAT_772d2);
     ReadMonsterRecord(p1 & 0xff,1,local_8);
-    FUN_3736c(local_8);
+    AddToParty(local_8);
     local_8->control = local_8->control | 0x80;
     local_8->id = (UBYTE)p1;
     uVar1 = CONCAT22(p1,(UWORD)local_8->icon_slot) & 0xffffff;

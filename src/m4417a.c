@@ -7,11 +7,11 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CombatantPos;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71c2c;
-extern volatile UBYTE DAT_71c35;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_7629e;
 extern volatile UBYTE DAT_762a1;
+extern volatile UBYTE DirDX;
+extern volatile UBYTE DirDY;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_4434e[];
 extern Player * volatile PartyList;
 
@@ -37,7 +37,7 @@ void FUN_4417a(void)
   cVar6 = '\0';
   (*(BYTE *)((UBYTE *)frame_ + 5)) = '\0';
   pPVar7 = PartyList;
-  if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
+  if (GameVars->unk_022 == 0) {
     (*(BYTE *)((UBYTE *)frame_ + 2)) = 'E';
   }
   else {
@@ -66,8 +66,8 @@ void FUN_4417a(void)
       (*(BYTE *)((UBYTE *)frame_ + 6)) = CombatantY(p1);
       cVar5 = '\0';
       do {
-        cVar1 = (&DAT_71c2c)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 7));
-        cVar2 = (&DAT_71c35)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 6));
+        cVar1 = (&DirDX)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 7));
+        cVar2 = (&DirDY)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 6));
         if (((cVar1 < '2') && (-1 < cVar1)) && ((cVar2 < 0x19 && (-1 < cVar2)))) {
           FUN_48eda((WORD)cVar1,(WORD)cVar2,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 4)));
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(BYTE *)((UBYTE *)frame_ + 4)) == (*(BYTE *)((UBYTE *)frame_ + 2)))) {

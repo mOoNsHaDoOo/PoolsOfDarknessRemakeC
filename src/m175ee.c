@@ -5,7 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
 extern volatile UWORD DAT_769b0;
 extern volatile UBYTE DAT_769b2;
 extern volatile UBYTE DAT_76acc;
@@ -13,6 +12,7 @@ extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
+extern volatile GameVars * GameVars;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -149,7 +149,7 @@ void FUN_17d36(Player *p1)
     if (p1->turn->initiative < 1) {
       p1->turn->initiative = 1;
     }
-    if (((WORD)(BYTE)p1->combat_side + 1U & (WORD)*(BYTE *)(DAT_757ac + 0x2e)) != 0) {
+    if (((WORD)(BYTE)p1->combat_side + 1U & (WORD)(BYTE)GameVars->unk_02e) != 0) {
       psVar5 = &p1->turn->initiative;
       *psVar5 = *psVar5 + -6;
     }

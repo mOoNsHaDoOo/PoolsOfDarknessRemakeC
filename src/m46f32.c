@@ -70,7 +70,7 @@ void FUN_47082(void)
 
 /*
  * FUN_47084   [$47084, original module m46f32]
- * called from: FUN_47150, FUN_4b374, FUN_4bcf6
+ * called from: Draw3DView, FUN_47150, LoadWallSet
  */
 void FUN_47084(WORD p1,WORD p2)
 

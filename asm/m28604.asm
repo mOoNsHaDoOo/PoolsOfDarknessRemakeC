@@ -74,7 +74,7 @@ _LAB_2869a:
 	jsr	_ALV_7042c(a4)                     ; far call -> _FUN_35790
 	move.w	#1,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	addq.w	#8,sp
 	bra.w	_LAB_286ce
 _LAB_286b0:

@@ -14,7 +14,7 @@ extern volatile UBYTE DAT_77a73;
 
 /*
  * FUN_47150   [$47150, original module m47150]
- * called from: FUN_4ac54, FUN_4af88
+ * called from: DrawMapSymbol, DrawOverheadMap
  */
 void FUN_47150(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 

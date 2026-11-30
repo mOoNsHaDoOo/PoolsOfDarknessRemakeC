@@ -6,10 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
 extern volatile UBYTE DAT_757f0;
-extern volatile UBYTE DAT_75b12;
 extern volatile UBYTE DAT_75b16;
 extern volatile UBYTE DAT_75b2b;
 extern volatile UBYTE DAT_75b40;
@@ -21,9 +19,6 @@ extern volatile UBYTE DAT_75b8a;
 extern volatile UWORD DAT_75b8c;
 extern volatile UBYTE DAT_75e24;
 extern volatile UBYTE DAT_75e25;
-extern volatile UBYTE DAT_75f20;
-extern volatile UBYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern UBYTE DAT_75f2c;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
@@ -51,10 +46,15 @@ extern volatile UBYTE DAT_77a09;
 extern volatile UBYTE DAT_77a26;
 extern volatile UBYTE DAT_77a27;
 extern volatile UWORD DAT_77a48;
-extern volatile ULONG EclCode;
+extern volatile LONG EclCode;
 extern volatile UWORD EclPC;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2ddb6[];
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile UBYTE PartyX;
+extern volatile UBYTE PartyY;
 
 /*
  * FUN_2dbf8   [$2dbf8, original module m2dbf8]
@@ -63,17 +63,17 @@ extern Player * volatile PartyList;
 void FUN_2dbf8(void)
 
 {
-  SetMem((UBYTE *)(DAT_757ac + 1),0x400,0);
-  *(UBYTE *)(DAT_757ac + 0x27) = 3;
-  *(UBYTE *)(DAT_757ac + 0x22) = 1;
-  *(UBYTE *)(DAT_757ac + 0x16) = 0;
+  SetMem(&GameVars->unk_001,0x400,0);
+  GameVars->unk_027 = 3;
+  GameVars->unk_022 = 1;
+  GameVars->unk_016 = 0;
   DAT_779e0 = 0x5a;
-  *(UBYTE *)(DAT_757ac + 0x39) = 0xb;
+  GameVars->unk_039 = 0xb;
   SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);
-  SetMem(&DAT_75f20,6,0);
-  DAT_75f20 = 7;
-  DAT_75f21 = 0xd;
-  DAT_75f22 = 2;
+  SetMem(&PartyX,6,0);
+  PartyX = 7;
+  PartyY = 0xd;
+  PartyFacing = 2;
   DAT_779c1 = 1;
   ClearMem((LONG)&DAT_75f2c,4);
   DAT_75e24 = 1;
@@ -83,9 +83,9 @@ void FUN_2dbf8(void)
   CurrentPlayer = (Player *)0x0;
   DAT_77938 = 0;
   EclPC = 0x8000;
-  *(UBYTE *)(DAT_757ac + 0x12) = 4;
+  GameVars->game_speed = 4;
   DAT_77432 = 0;
-  *(UBYTE *)(DAT_757ac + 0x20) = 0;
+  GameVars->party_count = 0;
   DAT_77a48 = 1;
   DAT_75b8a = 0;
   DAT_77a09 = 0;
@@ -107,7 +107,7 @@ void FUN_2dbf8(void)
   DAT_76951 = 0xff;
   ClearStatusLine();
   DAT_757b0 = 1;
-  DAT_75b12 = 4;
+  GameMode = 4;
   DAT_7743c = 0;
   DAT_77703 = 0;
   DAT_77a01 = 0;

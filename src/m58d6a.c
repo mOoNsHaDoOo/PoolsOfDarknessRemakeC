@@ -25,7 +25,7 @@ extern volatile WORD DAT_7579a;
 extern volatile WORD DAT_7579c;
 extern volatile WORD DAT_7579e;
 extern volatile WORD DAT_757a0;
-extern volatile LONG DAT_77f8a;
+extern Gadget * volatile GadgetTable;
 
 /*
  * FUN_58dbc   [$58dbc, original module m58d6a]
@@ -37,7 +37,7 @@ LONG FUN_58dbc(WORD p1,WORD p2)
   
   if ((((p2 == 0x10) || (p2 == 0x11)) || (p2 == 0x12)) ||
      (((p2 == 0x13 || (p2 == 0x14)) || ((p2 == 0x15 || (p2 == 0x16)))))) {
-    if (((WORD)*(BYTE *)(DAT_77f8a + 0x1c + (LONG)p1 * 0x20) & 1 << (p2 - 0x10U & 0x3f)) == 0) {
+    if (((WORD)(BYTE)GadgetTable[p1].flags & 1 << (p2 - 0x10U & 0x3f)) == 0) {
       lVar1 = 0;
     }
     else {
@@ -45,8 +45,7 @@ LONG FUN_58dbc(WORD p1,WORD p2)
     }
   }
   else if (p2 == 0x24) {
-    lVar1 = CONCAT22((WORD)((ULONG)((LONG)p1 * 0x20) >> 0x10),
-                     *(UWORD *)(DAT_77f8a + 0x18 + (LONG)p1 * 0x20));
+    lVar1 = CONCAT22((WORD)((ULONG)((LONG)p1 * 0x20) >> 0x10),GadgetTable[p1].height);
   }
   else {
     lVar1 = 0;
@@ -58,7 +57,7 @@ LONG FUN_58dbc(WORD p1,WORD p2)
  * FUN_58ef2   [$58ef2, original module m58d6a]
  * called from: FUN_59060, FUN_592cc, FUN_5951a
  */
-void FUN_58ef2(UBYTE *p1,WORD p2,WORD p3)
+void FUN_58ef2(Gadget *p1,WORD p2,WORD p3)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, auStack_a=-$a, local_8=-$8, local_6=-$6 */
@@ -69,20 +68,20 @@ void FUN_58ef2(UBYTE *p1,WORD p2,WORD p3)
   
   if (p3 != p2) {
     if (-1 < p2) {
-      if ((p1[0x1c] & 0x40) == 0) {
+      if ((p1->flags & 0x40) == 0) {
         (*(WORD *)((UBYTE *)frame_ + 6)) = p2;
         FUN_5a3dc(p2,8000,0x1f44,0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)));
-        FUN_5507a(p2,8000,(*(WORD *)((UBYTE *)frame_ + 6)),0x1fe0);
-        uVar2 = CONCAT22(*(WORD *)(p1 + 0x1a) >> 10,*(UWORD *)(p1 + 0x1a)) & 0xffff03ff;
-        FUN_505e6(*(WORD *)(p1 + 0x10),*(WORD *)(p1 + 0x12),(WORD)(uVar2 >> 0x10),(WORD)uVar2);
-        FUN_55110();
+        SetClipRect(p2,8000,(*(WORD *)((UBYTE *)frame_ + 6)),0x1fe0);
+        uVar2 = CONCAT22((WORD)p1->image >> 10,p1->image) & 0xffff03ff;
+        DrawResourcePicture(p1->x,p1->y,(WORD)(uVar2 >> 0x10),(WORD)uVar2);
+        ResetClipRect();
       }
       else {
-        (*(WORD *)((UBYTE *)frame_ + 6)) = *(WORD *)(p1 + 0x10);
+        (*(WORD *)((UBYTE *)frame_ + 6)) = p1->x;
         (*(UWORD *)((UBYTE *)frame_ + 4)) = p2;
-        sVar1 = FUN_53f18();
+        sVar1 = ScreenWidth();
         if (sVar1 < 0x280) {
-          sVar1 = FUN_53f18();
+          sVar1 = ScreenWidth();
           if (sVar1 < 0x1e0) {
             (*(UWORD *)((UBYTE *)frame_ + 4)) = (*(UWORD *)((UBYTE *)frame_ + 4)) & 0xfffe;
           }
@@ -93,21 +92,21 @@ void FUN_58ef2(UBYTE *p1,WORD p2,WORD p3)
         else {
           (*(UWORD *)((UBYTE *)frame_ + 4)) = (*(UWORD *)((UBYTE *)frame_ + 4)) & 0xfffc;
         }
-        FUN_5a362(0,*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x12),((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
+        VirtualToPixel(0,p1->width + p1->y,((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
         if ((*(WORD *)((UBYTE *)frame_ + 0)) <= (WORD)(*(UWORD *)((UBYTE *)frame_ + 4))) {
           FUN_5a3dc((*(WORD *)((UBYTE *)frame_ + 6)),(*(UWORD *)((UBYTE *)frame_ + 4)),0,7999,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)));
         }
         FUN_27722();
       }
     }
-    if ((p1[0x1c] & 0x40) == 0) {
-      if (*(WORD *)(p1 + 0x1a) == 0) {
+    if ((p1->flags & 0x40) == 0) {
+      if (p1->image == 0) {
         p3_00 = 0;
       }
       else {
-        p3_00 = *(WORD *)(p1 + 0x1a) >> 10;
+        p3_00 = (WORD)p1->image >> 10;
       }
-      FUN_505e6(p3,*(WORD *)(p1 + 0x12),p3_00,0x13);
+      DrawResourcePicture(p3,p1->y,p3_00,0x13);
     }
     else {
       FUN_27722();
@@ -120,21 +119,21 @@ void FUN_58ef2(UBYTE *p1,WORD p2,WORD p3)
  * FUN_59060   [$59060, original module m58d6a]
  * called from: FUN_590c4, FUN_5951a
  */
-void FUN_59060(UBYTE *p1,WORD p2)
+void FUN_59060(Gadget *p1,WORD p2)
 
 {
   WORD p3;
   WORD p2_00;
   WORD p2_01;
   
-  p2_01 = **(WORD **)(p1 + 8);
-  if (*(WORD *)(p1 + 0x18) <= p2_01) {
-    p2_01 = *(WORD *)(p1 + 0x18) + -1;
-    **(WORD **)(p1 + 8) = p2_01;
+  p2_01 = *(WORD *)p1->value;
+  if (p1->height <= p2_01) {
+    p2_01 = p1->height + -1;
+    *(WORD *)p1->value = p2_01;
   }
   if (p2_01 < 0) {
     p2_01 = 0;
-    **(UWORD **)(p1 + 8) = 0;
+    *(UWORD *)p1->value = 0;
   }
   if (p2_01 != p2) {
     p3 = FUN_58e2e(p1,p2_01);
@@ -153,7 +152,7 @@ void FUN_59060(UBYTE *p1,WORD p2)
  * FUN_592cc   [$592cc, original module m58d6a]
  * called from: FUN_5951a
  */
-BYTE FUN_592cc(UBYTE *p1,WORD p2)
+BYTE FUN_592cc(Gadget *p1,WORD p2)
 
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, local_16=-$16, local_14=-$14, local_12=-$12, auStack_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -165,24 +164,21 @@ BYTE FUN_592cc(UBYTE *p1,WORD p2)
   WORD sVar4;
 
   
-  if ((p1[0x1c] & 0x40) == 0) {
-    FUN_5a362(*(WORD *)(p1 + 0x10) + -0x14,*(WORD *)(p1 + 0x12) + -6,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 18)),
-              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 16)));
-    FUN_5a362(*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x10) + 0x14,*(WORD *)(p1 + 0x12) + 10,
-              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 12)));
-    FUN_5a362(*(WORD *)(p1 + 0x10),0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),((UBYTE *)((UBYTE *)frame_ + 8)));
-    FUN_5a362(*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x10),0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)),((UBYTE *)((UBYTE *)frame_ + 8)));
+  if ((p1->flags & 0x40) == 0) {
+    VirtualToPixel(p1->x + -0x14,p1->y + -6,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 18)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 16)));
+    VirtualToPixel(p1->width + p1->x + 0x14,p1->y + 10,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 12)));
+    VirtualToPixel(p1->x,0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),((UBYTE *)((UBYTE *)frame_ + 8)));
+    VirtualToPixel(p1->width + p1->x,0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)),((UBYTE *)((UBYTE *)frame_ + 8)));
   }
   else {
-    FUN_5a362(*(WORD *)(p1 + 0x10) + -8,*(WORD *)(p1 + 0x12) + -0x14,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 18)),
-              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 16)));
-    FUN_5a362(*(WORD *)(p1 + 0x10) + 0xe,*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x12) + 0x14,
-              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 12)));
-    FUN_5a362(0,*(WORD *)(p1 + 0x12),((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)));
-    FUN_5a362(0,*(WORD *)(p1 + 0x16) + *(WORD *)(p1 + 0x12),((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)));
-    FUN_5a362(*(WORD *)(p1 + 0x10),0,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 10)));
+    VirtualToPixel(p1->x + -8,p1->y + -0x14,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 18)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 16)));
+    VirtualToPixel(p1->x + 0xe,p1->width + p1->y + 0x14,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 12)))
+    ;
+    VirtualToPixel(0,p1->y,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)));
+    VirtualToPixel(0,p1->width + p1->y,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)));
+    VirtualToPixel(p1->x,0,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 10)));
   }
-  sVar2 = FUN_58e2e(p1,**(WORD **)(p1 + 8));
+  sVar2 = FUN_58e2e(p1,*(WORD *)p1->value);
   sVar4 = sVar2;
   do {
     cVar5 = FUN_56ed0((LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
@@ -191,7 +187,7 @@ BYTE FUN_592cc(UBYTE *p1,WORD p2)
       (*(WORD *)((UBYTE *)frame_ + 10)) = sVar2;
     }
     else {
-      if ((p1[0x1c] & 0x40) == 0) {
+      if ((p1->flags & 0x40) == 0) {
         iVar3 = (*(WORD *)((UBYTE *)frame_ + 2));
       }
       else {
@@ -211,11 +207,11 @@ BYTE FUN_592cc(UBYTE *p1,WORD p2)
   else {
     FUN_5a91a();
     lVar1 = FUN_5aac2();
-    **(UWORD **)(p1 + 8) = (WORD)lVar1;
-    if (*(LONG *)(p1 + 4) != 0) {
-      (**(CODE **)(p1 + 4))((WORD)((LONG)p1 - DAT_77f8a >> 5),0);
+    *(WORD *)p1->value = (WORD)lVar1;
+    if (p1->callback != 0) {
+      (*(CODE *)p1->callback)((WORD)((LONG)p1 - (LONG)GadgetTable >> 5),0);
     }
-    sVar4 = FUN_58e2e(p1,**(WORD **)(p1 + 8));
+    sVar4 = FUN_58e2e(p1,*(WORD *)p1->value);
     if (sVar4 != (*(WORD *)((UBYTE *)frame_ + 10))) {
       FUN_58ef2(p1,(*(WORD *)((UBYTE *)frame_ + 10)),sVar4);
     }
@@ -225,10 +221,10 @@ BYTE FUN_592cc(UBYTE *p1,WORD p2)
 }
 
 /*
- * FUN_5995a   [$5995a, original module m58d6a]
- * called from: FUN_59a14
+ * MouseButtonEvent   [$5995a, original module m58d6a]
+ * called from: InputHandler
  */
-void FUN_5995a(WORD p1,WORD p2,WORD p3)
+void MouseButtonEvent(WORD p1,WORD p2,WORD p3)
 
 {
   if (p1 == 0x68) {
@@ -272,7 +268,7 @@ void FUN_5995a(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_59a70   [$59a70, original module m58d6a]
- * called from: FUN_574ba, FUN_59c72, FUN_59d18, FUN_59d74, KeyPressed
+ * called from: FUN_574ba, FUN_59d18, GetMouseClick, GetMousePos, KeyPressed
  */
 void FUN_59a70(void)
 

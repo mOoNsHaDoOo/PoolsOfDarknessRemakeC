@@ -538,7 +538,7 @@ _FUN_26a40:
 
 ;----------------------------------------------------------------------
 ; _FUN_26eea   [$26eea]
-; called from: $70188, _FUN_204da, _FUN_4bcf6, _FUN_4bd9a, _ReadMonsterRecord
+; called from: $70188, _FUN_204da, _LoadAreaMap, _LoadWallSet, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte, 14(sp) ptr, 18(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_26eea:
@@ -596,7 +596,7 @@ _FUN_26eea:
 	move.w	_DAT_749ca(a4),-(sp)
 	move.l	a3,-(sp)
 	move.w	#$13,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem

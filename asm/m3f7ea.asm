@@ -34,7 +34,7 @@
 	xref	_CurrentPlayer
 	xref	_DAT_757b0
 	xref	_DAT_757c6
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_76c40
 	xref	_DAT_76c4c
 	xref	_DAT_7743c
@@ -51,8 +51,8 @@
 _FUN_3f7ea:
 	link.w	a5,#$fffa
 	movem.l	d2-d5/a2,-(sp)
-	move.b	_DAT_75b12(a4),_DAT_7743c(a4)
-	move.b	#1,_DAT_75b12(a4)
+	move.b	_GameMode(a4),_DAT_7743c(a4)
+	move.b	#1,_GameMode(a4)
 	clr.b	_DAT_779bf(a4)
 	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
 	move.b	#1,_DAT_779bf(a4)
@@ -273,7 +273,7 @@ _LAB_3fa2a	equ	_LAB_3fa28+2
 _LAB_3fa2c:
 	tst.b	d4
 	beq.w	_LAB_3f84e
-	move.b	_DAT_7743c(a4),_DAT_75b12(a4)
+	move.b	_DAT_7743c(a4),_GameMode(a4)
 	movem.l	(sp)+,d2-d5/a2
 	unlk	a5
 	rts

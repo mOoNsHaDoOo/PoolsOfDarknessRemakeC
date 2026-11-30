@@ -8,10 +8,10 @@
 extern volatile LONG DAT_734aa;
 extern UBYTE * volatile DAT_73532;
 extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_75b42;
 extern volatile UBYTE DAT_77934;
 extern volatile BYTE DAT_779e0;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_37346[];
 extern __far BYTE LAB_3735b[];
 extern __far BYTE LAB_37367[];
@@ -31,7 +31,7 @@ void FUN_37260(void)
   do {
     MenuInitEntries(7);
     bVar2 = ChooseMenu(DAT_734aa,DAT_73532,0,
-                       (WORD)(DAT_75b12 == 2));
+                       (WORD)(GameMode == 2));
     if (bVar2 < 10) break;
   } while ((DAT_757c6 == '\0') || (bVar2 != 0x1b));
   if (bVar2 < 10) {

@@ -137,7 +137,7 @@ _LAB_38616:
 	move.w	d4,-(sp)
 	move.w	d3,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	tst.b	_DAT_72364(a4)
 	lea	28(sp),sp
 	beq.w	_LAB_3868c
@@ -213,7 +213,7 @@ _LAB_3882e:
 _LAB_38842:
 	move.w	#$14,-(sp)
 	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	move.b	#1,_DAT_72362(a4)
 	addq.w	#4,sp
 _LAB_38856:
@@ -298,7 +298,7 @@ _LAB_388fe:
 _LAB_38912:
 	move.w	#$14,-(sp)
 	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	move.b	#1,_DAT_72362(a4)
 	addq.w	#4,sp
 _LAB_38926:
@@ -362,7 +362,7 @@ _LAB_38996:
 	move.w	d0,-(sp)
 	move.w	#$2a,-(sp)
 	move.w	_DAT_74f8e(a4),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#6,sp
 _LAB_389bc:
 	bra.w	_LAB_38a70
@@ -383,7 +383,7 @@ _LAB_389c0:
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
 	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	18(sp),sp
 	bra.w	_LAB_38a70
 _LAB_389fa:
@@ -407,7 +407,7 @@ _LAB_38a0a:
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
 	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	20(sp),sp
 	bra.w	_LAB_38a70
 _LAB_38a40:
@@ -425,7 +425,7 @@ _LAB_38a40:
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
 	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	18(sp),sp
 _LAB_38a70:
 	move.w	_DAT_779de(a4),_DAT_74f2a(a4)

@@ -73,7 +73,7 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
   FUN_38b72(p1_00);
   FUN_3896e(DAT_77930,DAT_77932);
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
   return cVar1;
@@ -135,21 +135,21 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p
       (*(WORD *)((UBYTE *)frame_ + 88)) = (*(WORD *)((UBYTE *)frame_ + 88)) + -1;
     }
     FUN_38a7c();
-    FUN_587b0();
+    BeginGadgets();
     FUN_2c53c(1);
     FUN_2c564(1);
     ClearStatusLine();
     FUN_386a4(p1_00,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,0,1);
-    FUN_589be(1);
+    DrawGadgets(1);
     FUN_2c564(0);
     FUN_2c5e8();
     p1_01 = &(*(WORD *)((UBYTE *)frame_ + 82));
     FUN_34d44((UBYTE *)p1_01,(WORD)(BYTE)*p10);
     *p10 = 0;
-    FUN_58cf0(1,0x21,0x40,(WORD)((ULONG)p1_01 >> 0x10));
+    GadgetMessage(1,0x21,0x40,(WORD)((ULONG)p1_01 >> 0x10));
     sVar1 = FUN_38cec(0);
     if (DAT_72360 == '\0') {
-      FUN_58cd6();
+      EndGadgets();
       if (sVar1 == 0) {
         cVar2 = 0x1b;
         DAT_757c6 = 1;

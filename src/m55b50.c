@@ -16,7 +16,7 @@ extern __far BYTE LAB_56ae8[];
 
 /*
  * FUN_55b54   [$55b54, original module m55b50]
- * called from: FUN_2ba66, FUN_2ba90, FUN_2bac4, FUN_2baee, FUN_2bb18, FUN_2bb42, FUN_2d7f2, FUN_4adca ...
+ * called from: AllocViewMemory, FUN_2ba66, FUN_2ba90, FUN_2bac4, FUN_2baee, FUN_2bb18, FUN_2bb42, FUN_2d7f2 ...
  */
 LONG FUN_55b54(WORD p1)
 
@@ -467,7 +467,7 @@ void FUN_55f74(UBYTE *p1,WORD p2)
 
 /*
  * FUN_55fe2   [$55fe2, original module m55b50]
- * called from: FUN_2d128, FUN_345ec, FUN_34f52, FUN_350ca, FUN_35fd8, FUN_39b60, FUN_4ac54, FUN_50632 ...
+ * called from: DrawOverheadMap, FUN_2d128, FUN_345ec, FUN_34f52, FUN_350ca, FUN_35fd8, FUN_39b60, FUN_50632 ...
  */
 WORD FUN_55fe2(WORD p1,WORD p2)
 
@@ -480,7 +480,7 @@ WORD FUN_55fe2(WORD p1,WORD p2)
 
 /*
  * FUN_55ffe   [$55ffe, original module m55b50]
- * called from: FUN_345ec, FUN_34f52, FUN_350ca, FUN_39b60, FUN_4ac54, FUN_5024e, FUN_50632, FUN_50d58 ...
+ * called from: DrawOverheadMap, FUN_345ec, FUN_34f52, FUN_350ca, FUN_39b60, FUN_5024e, FUN_50632, FUN_50d58 ...
  */
 WORD FUN_55ffe(WORD p1,WORD p2)
 

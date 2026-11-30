@@ -35,8 +35,8 @@
 	xref	_ALV_70906
 	xref	_ALV_709d2
 	xref	_ALV_70bb8
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
+	xref	_DirDX
+	xref	_DirDY
 	xref	_DAT_74f30
 	xref	_CombatantPos
 	xref	_CombatantCount
@@ -207,12 +207,12 @@ _LAB_3793a:
 _LAB_37942:
 	moveq	#0,d0
 	move.b	d7,d0
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	29(sp),d4
 	add.b	0(a0,d0.w),d4
 	moveq	#0,d0
 	move.b	d7,d0
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	31(sp),d5
 	add.b	0(a0,d0.w),d5
 	move.b	29(sp),d0
@@ -900,7 +900,7 @@ _LAB_37f9a:
 	move.w	#1,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	clr.w	-4(a5)
 	addq.w	#8,sp
 	bra.w	_LAB_37fe0
@@ -914,7 +914,7 @@ _LAB_37fba:
 	add.w	18(a2),d0
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	addq.w	#8,sp
 	addq.w	#1,-4(a5)
 _LAB_37fe0:
@@ -931,7 +931,7 @@ _LAB_37fe0:
 	add.w	18(a2),d0
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	tst.w	d2
 	addq.w	#8,sp
 	beq.w	_LAB_38014
@@ -942,7 +942,7 @@ _LAB_38014:
 	pea	-2(a5)
 	move.w	-4(a5),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	btst	#0,28(a2)
 	lea	12(sp),sp
 	beq.w	_LAB_3803e
@@ -969,7 +969,7 @@ _LAB_3805a:
 _LAB_3805c:
 	tst.w	d2
 	beq.w	_LAB_3806c
-	jsr	_ALV_709d2(a4)                     ; far call -> _FUN_53f12
+	jsr	_ALV_709d2(a4)                     ; far call -> _ScreenHeight
 	cmpi.w	#$12c,d0
 	blt.w	_LAB_3806c
 	moveq	#2,d2
@@ -980,7 +980,7 @@ _LAB_3806c:
 	move.w	-2(a5),d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	move.b	28(a2),d0
 	andi.b	#$41,d0
 	lea	10(sp),sp
@@ -1003,7 +1003,7 @@ _LAB_380a8:
 	move.w	-2(a5),d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	12(sp),sp
 _LAB_380c2:
 	moveq	#0,d0
@@ -1025,7 +1025,7 @@ _LAB_380de:
 	move.w	16(a2),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-8(a5)
 	pea	-6(a5)
 	move.w	24(a2),d0
@@ -1036,7 +1036,7 @@ _LAB_380de:
 	move.w	16(a2),d0
 	addq.w	#5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	move.w	-2(a5),d0
 	cmp.w	d5,d0
 	lea	24(sp),sp

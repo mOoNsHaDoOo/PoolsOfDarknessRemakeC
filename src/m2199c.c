@@ -8,12 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70e49;
 extern volatile UBYTE DAT_70e53;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
-extern volatile BYTE DAT_75f23;
-extern volatile BYTE DAT_75f24;
 extern volatile UWORD DAT_76ae0;
 extern volatile UBYTE DAT_76ea2;
 extern volatile BYTE DAT_772b6;
@@ -26,29 +20,35 @@ extern volatile BYTE DAT_7743b;
 extern volatile BYTE DAT_775a0;
 extern volatile UBYTE DAT_775a1;
 extern volatile UWORD DAT_775a2;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_21c42;
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
+extern volatile BYTE SquareFlagsHere;
+extern volatile BYTE WallAhead;
 
 /*
- * FUN_2199c   [$2199c, original module m2199c]
+ * UpdateAfterMove   [$2199c, original module m2199c]
  * called from: EclCall, EclSurprise
  */
-void FUN_2199c(void)
+void UpdateAfterMove(void)
 
 {
-  DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
+  SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
   if ((((DAT_772b6 != '\0') || (DAT_7743a != '\0')) || (DAT_772b7 != '\0')) ||
      ((DAT_7743b != '\0' || (DAT_775a0 != '\0')))) {
     SetMem(&DAT_772b8,2,0);
     DAT_76ea2 = 1;
-    FUN_20192();
-    FUN_2ad2e();
+    RedrawView();
+    ShowPositionLine();
     DAT_775a0 = '\0';
     DAT_772b7 = '\0';
     DAT_7743b = '\0';
     DAT_772b6 = '\0';
     DAT_7743a = '\0';
-    DAT_75f23 = FUN_4b1de((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
+    WallAhead = WallType((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
   }
   return;
 }
@@ -80,14 +80,14 @@ void FUN_21a2a(void)
   
   (*(Player * *)((UBYTE *)frame_ + 10)) = CurrentPlayer;
   (*(Player * *)((UBYTE *)frame_ + 18)) = (Player *)0x0;
-  LoadMonster((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2],
-              (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 2)));
+  LoadMonster((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)GameVars->unk_03a * 2],(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),
+              (UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 2)));
   puVar6 = (*(ULONG * *)((UBYTE *)frame_ + 6));
   puVar5 = (*(ULONG * *)((UBYTE *)frame_ + 2));
   (*(Player * *)((UBYTE *)frame_ + 14))->status = 9;
   (*(Player * *)((UBYTE *)frame_ + 14))->control = (*(Player * *)((UBYTE *)frame_ + 14))->control | 0x32;
   pPVar15 = PartyList;
-  (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2];
+  (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)GameVars->unk_03a * 2];
   FUN_46cea(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)DAT_772ba);
   (*(Player * *)((UBYTE *)frame_ + 14))->icon_slot = DAT_772ba;
   for (; pPVar15->next != (Player *)0x0; pPVar15 = pPVar15->next) {

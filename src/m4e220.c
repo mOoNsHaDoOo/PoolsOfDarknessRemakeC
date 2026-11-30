@@ -20,13 +20,13 @@ extern __far BYTE LAB_4e672[];
 void FUN_4e220(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
-  FUN_52f3e();
+  ResumeDisplay();
   FUN_4ef9e();
-  FUN_59b56();
+  StartInput();
   OpenTimer();
   OpenConsole();
   FUN_4e436();
-  FUN_4e4c6(0xf);
+  SetTextColour(0xf);
   InitBlockMemory(p3,p4);
   FUN_51952();
   FUN_4fd7e();
@@ -124,13 +124,13 @@ void FUN_4e376(void)
   
   lVar1 = FUN_54424();
   FUN_4f036(0);
-  FUN_572d0(2,0x12d,0x7f);
+  SoundTone(2,0x12d,0x7f);
   while( true ) {
     lVar2 = FUN_54424();
     if (lVar1 + 5 <= lVar2) break;
     FUN_4f05e();
   }
-  FUN_572d0(2,0,0);
+  SoundTone(2,0,0);
   while( true ) {
     lVar2 = FUN_54424();
     if (lVar1 + 6 <= lVar2) break;
@@ -213,8 +213,8 @@ void FUN_4e494(WORD p1)
   WORD p4;
   WORD p3;
   
-  p4 = FUN_53f18();
-  p3 = FUN_53f12();
+  p4 = ScreenWidth();
+  p3 = ScreenHeight();
   FillRect(0,0,p3,p4,p1);
   return;
 }
@@ -231,10 +231,10 @@ void FUN_4e4b2(WORD p1,WORD p2)
 }
 
 /*
- * FUN_4e4c6   [$4e4c6, original module m4e220]
- * called from: FUN_4e220, FUN_4e52e, FUN_4e58c, ShowError
+ * SetTextColour   [$4e4c6, original module m4e220]
+ * called from: FUN_4e220, FUN_4e52e, PrintAtColour, ShowError
  */
-void FUN_4e4c6(WORD p1)
+void SetTextColour(WORD p1)
 
 {
   DAT_75034 = p1;
@@ -243,67 +243,67 @@ void FUN_4e4c6(WORD p1)
 }
 
 /*
- * FUN_4e4e0   [$4e4e0, original module m4e220]
- * called from: FUN_4e58c, ShowError
+ * SetTextPos   [$4e4e0, original module m4e220]
+ * called from: PrintAtColour, ShowError
  */
-void FUN_4e4e0(WORD p1,WORD p2)
+void SetTextPos(WORD p1,WORD p2)
 
 {
-  FUN_5a362(p1,p2,(UBYTE *)&DAT_75038,(UBYTE *)&DAT_75036);
+  VirtualToPixel(p1,p2,(UBYTE *)&DAT_75038,(UBYTE *)&DAT_75036);
   return;
 }
 
 /*
  * FUN_4e4fa   [$4e4fa, original module m4e220]
- * called from: FUN_4e562
+ * called from: PrintFormatted
  */
 void FUN_4e4fa(WORD p1,WORD p2)
 
 {
-  FUN_5a362(p2,p1,(UBYTE *)&DAT_75038,(UBYTE *)&p1);
+  VirtualToPixel(p2,p1,(UBYTE *)&DAT_75038,(UBYTE *)&p1);
   return;
 }
 
 /*
  * FUN_4e514   [$4e514, original module m4e220]
- * called from: FUN_4e562
+ * called from: PrintFormatted
  */
 void FUN_4e514(WORD p1,WORD p2)
 
 {
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&DAT_75036);
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&DAT_75036);
   return;
 }
 
 /*
  * FUN_4e52e   [$4e52e, original module m4e220]
- * called from: FUN_4e562
+ * called from: PrintFormatted
  */
 void FUN_4e52e(WORD p1,WORD p2)
 
 {
-  FUN_4e4c6(p2);
+  SetTextColour(p2);
   return;
 }
 
 /*
- * FUN_4e58c   [$4e58c, original module m4e220]
- * called from: FUN_1d248, FUN_1f640, FUN_2cd42, FUN_2d8a0, FUN_37f40, FUN_4e6aa, FUN_4ec0c, FUN_50f72 ...
+ * PrintAtColour   [$4e58c, original module m4e220]
+ * called from: DrawGadgetFrame, FUN_1d248, FUN_1f640, FUN_2cd42, FUN_2d8a0, FUN_37f40, FUN_4e6aa, FUN_4ec0c ...
  */
-void FUN_4e58c(WORD p1,WORD p2,WORD p3,LONG p4,...)
+void PrintAtColour(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
 {
   UWORD uStack0000000e;
   
-  FUN_4e4c6(p3);
-  FUN_4e4e0(p1,p2);
-  FUN_4e562((LONG)LAB_4e5b4 /* "%r" */,p4,&uStack0000000e);
+  SetTextColour(p3);
+  SetTextPos(p1,p2);
+  PrintFormatted((LONG)LAB_4e5b4 /* "%r" */,p4,&uStack0000000e);
   return;
 }
 
 /*
  * ShowError   [$4e5b8, original module m4e220]
- * called from: FUN_26eea, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4bd9a, FUN_4e67c, FUN_4f100, FUN_4f354 ...
+ * called from: AddUiGadget, FUN_26eea, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4e67c, FUN_4f100, FUN_4f354 ...
  */
 void ShowError(LONG p1,...)
 
@@ -313,12 +313,12 @@ void ShowError(LONG p1,...)
   WORD sVar1;
   UWORD uStack00000008;
   
-  cVar2 = FUN_5338a();
-  FUN_53362(1);
+  cVar2 = DrawingHidden();
+  SelectDrawBuffer(1);
   FillRect(0x1fa0,8000,0x1fa4,0x1fe0,0xf);
-  FUN_4e4c6(0xf0);
-  FUN_4e4e0(0x1fa0,8000);
-  FUN_4e562((LONG)LAB_4e672 /* "Error: %r" */,p1,&uStack00000008);
+  SetTextColour(0xf0);
+  SetTextPos(0x1fa0,8000);
+  PrintFormatted((LONG)LAB_4e672 /* "Error: %r" */,p1,&uStack00000008);
   FUN_574ba();
   FUN_4e2be();
   do {
@@ -330,8 +330,8 @@ void ShowError(LONG p1,...)
     FUN_5ab88(1);
   }
   FUN_4e2be();
-  FUN_4e4c6(0xf);
+  SetTextColour(0xf);
   FillRect(0x1fa0,8000,0x1fa4,0x1fe0,0);
-  FUN_53362((WORD)cVar2);
+  SelectDrawBuffer((WORD)cVar2);
   return;
 }

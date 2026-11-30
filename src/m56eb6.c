@@ -12,20 +12,20 @@ extern volatile LONG DAT_77f86;
 
 /*
  * FUN_56eb6   [$56eb6, original module m56eb6]
- * called from: FUN_4e2be, FUN_58a8a
+ * called from: FUN_4e2be, WaitGadgetEvent
  */
 WORD FUN_56eb6(WORD p1,LONG p2,LONG p3)
 
 {
   WORD sVar1;
   
-  sVar1 = FUN_59c72((WORD)(BYTE)p1,(UBYTE *)p2,(UBYTE *)p3);
+  sVar1 = GetMouseClick((WORD)(BYTE)p1,(UBYTE *)p2,(UBYTE *)p3);
   return sVar1;
 }
 
 /*
  * FUN_56ed0   [$56ed0, original module m56eb6]
- * called from: FUN_578c2, FUN_584a0, FUN_590c4, FUN_592cc
+ * called from: FUN_590c4, FUN_592cc, GadgetDefaultHandler, GadgetHandler5
  */
 BYTE FUN_56ed0(LONG p1,LONG p2)
 
@@ -43,7 +43,7 @@ BYTE FUN_56ed0(LONG p1,LONG p2)
 void FUN_56ee2(LONG p1,LONG p2)
 
 {
-  FUN_59d74((UBYTE *)p1,(UBYTE *)p2);
+  GetMousePos((UBYTE *)p1,(UBYTE *)p2);
   return;
 }
 
@@ -62,7 +62,7 @@ BYTE FUN_56ef2(void)
 
 /*
  * FUN_56efa   [$56efa, original module m56eb6]
- * called from: FUN_4e29c, FUN_4e2be, FUN_58a8a
+ * called from: FUN_4e29c, FUN_4e2be, WaitGadgetEvent
  */
 BYTE FUN_56efa(void)
 
@@ -75,7 +75,7 @@ BYTE FUN_56efa(void)
 
 /*
  * FUN_56f02   [$56f02, original module m56eb6]
- * called from: FUN_4e2be, FUN_58a8a
+ * called from: FUN_4e2be, WaitGadgetEvent
  */
 WORD FUN_56f02(void)
 
@@ -136,7 +136,7 @@ void FUN_56f10(void)
 
 /*
  * OpenAudio   [$5703e, original module m56eb6]
- * called from: FUN_3fa40, FUN_5709c
+ * called from: FUN_3fa40, InitSound
  */
 void OpenAudio(void)
 

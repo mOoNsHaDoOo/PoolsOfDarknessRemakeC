@@ -15,7 +15,7 @@
 	xref	_ALV_704c2
 	xref	_ALV_70588
 	xref	_ALV_705ee
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_75e24
 	xref	_DAT_76ad4
 	xref	_DAT_7759f
@@ -191,7 +191,7 @@ _LAB_2cf46:
 	tst.b	_DAT_75e24(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_2cf9e
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	18(a0),d0
 	ext.l	d0
@@ -263,7 +263,7 @@ _LAB_2d006:
 	tst.b	_DAT_75e24(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_2d05e
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	18(a0),d0
 	ext.l	d0
@@ -303,7 +303,7 @@ _LAB_2d068:
 	tst.b	_DAT_75e24(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_2d0c0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	18(a0),d0
 	ext.l	d0

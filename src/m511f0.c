@@ -136,10 +136,10 @@ void FUN_513ea(WORD p1,UBYTE *p2,WORD p3)
 }
 
 /*
- * FUN_51420   [$51420, original module m511f0]
- * called from: FUN_26eea, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c ...
+ * ResourceAddr   [$51420, original module m511f0]
+ * called from: DrawResourcePicture, FUN_26eea, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c57e, FUN_2c5e8, FUN_2c6f0 ...
  */
-LONG FUN_51420(WORD p1)
+LONG ResourceAddr(WORD p1)
 
 {
   FUN_518d4(p1);
@@ -208,13 +208,13 @@ void FUN_515ea(WORD p1,Player *p2,LONG p3)
       }
     }
     if (p3 < 0) {
-      lVar2 = FUN_51420(p1);
+      lVar2 = ResourceAddr(p1);
       pPVar4 = (Player *)((LONG)p2->readied + lVar2 + -0xc);
       FUN_516d2((Player *)((LONG)pPVar4 - p3),pPVar4,p3 + (lVar1 - (LONG)p2));
     }
     FUN_514fc(p1,p3);
     if (0 < p3) {
-      lVar2 = FUN_51420(p1);
+      lVar2 = ResourceAddr(p1);
       pPVar4 = (Player *)((LONG)p2->readied + lVar2 + -0xc);
       FUN_516d2(pPVar4,(Player *)((LONG)pPVar4->readied + p3 + -0xc),lVar1 - (LONG)p2);
     }

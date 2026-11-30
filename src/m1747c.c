@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_76961;
 extern volatile UBYTE DAT_76962;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_175e2[];
 
 /*
@@ -32,7 +32,7 @@ BYTE FUN_1747c(Player *p1)
          || (DAT_76961 == 0)) {
         DAT_76961 = DAT_76962;
         FUN_22176(0x11,(UBYTE *)&p1);
-        if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)*(UBYTE *)(DAT_757ac + 0x1b))) ||
+        if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)GameVars->unk_01b)) ||
            ((DAT_76961 == 0 || (p1->combat_side == 0)))) {
           bVar1 = FUN_1a1a4(p1);
           bVar2 = FUN_29312(p1);

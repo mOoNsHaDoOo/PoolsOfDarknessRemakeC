@@ -74,7 +74,7 @@ _FUN_4e6aa:
 	link.w	a5,#$fff2
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	12(a5),a2
-	jsr	_ALV_70b82(a4)                     ; far call -> _FUN_59bca
+	jsr	_ALV_70b82(a4)                     ; far call -> _HidePointer
 	tst.b	(a2)
 	beq.w	_LAB_4e6d2
 	move.l	a2,-(sp)
@@ -91,7 +91,7 @@ _LAB_4e6d4:
 	movea.l	a2,a3
 	moveq	#0,d2
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	move.w	_DAT_7385c(a4),d0
 	ext.l	d0
 	add.l	d0,d0
@@ -177,7 +177,7 @@ _LAB_4e730:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	24(sp),sp
 _LAB_4e7f6:
 	move.w	_DAT_7385c(a4),d0
@@ -214,7 +214,7 @@ _LAB_4e828:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	moveq	#-1,d2
 	lea	14(sp),sp
 	bra.w	_LAB_4e862
@@ -257,7 +257,7 @@ _LAB_4e8b8:
 	pea	-10(a5)
 	pea	-8(a5)
 	move.w	#7,-(sp)
-	jsr	_ALV_70b8e(a4)                     ; far call -> _FUN_59c72
+	jsr	_ALV_70b8e(a4)                     ; far call -> _GetMouseClick
 	tst.w	d0
 	lea	10(sp),sp
 	beq.w	_LAB_4e8d4
@@ -270,7 +270,7 @@ _LAB_4e8d4:
 	move.w	d0,d6
 	bra.w	_LAB_4ea10
 _LAB_4e8e8:
-	jsr	_ALV_70b88(a4)                     ; far call -> _FUN_59c0e
+	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
 	clr.b	-13(a5)
 	moveq	#0,d7
 	bra.w	_LAB_4ea3e
@@ -285,7 +285,7 @@ _LAB_4e8f6:
 _LAB_4e906:
 	tst.w	d2
 	beq.w	_LAB_4e918
-	jsr	_ALV_70b88(a4)                     ; far call -> _FUN_59c0e
+	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
 	moveq	#0,d7
 	move.b	#1,-13(a5)
 	bra.w	_LAB_4e91c
@@ -315,7 +315,7 @@ _LAB_4e920:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	clr.b	(a3)
 	moveq	#0,d2
 	moveq	#0,d5
@@ -338,7 +338,7 @@ _LAB_4e968:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	subq.w	#1,d2
 	subq.l	#1,a3
 	clr.b	(a3)
@@ -377,7 +377,7 @@ _LAB_4e9c2:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	moveq	#0,d2
 	moveq	#0,d5
 	lea	12(sp),sp
@@ -415,7 +415,7 @@ _LAB_4ea3e:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	14(sp),sp
 _LAB_4ea6e:
 	tst.b	d7
@@ -536,7 +536,7 @@ _FUN_4ec0c:
 	add.l	d0,d0
 	lea	_DAT_73860(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	52(sp),sp
 	unlk	a5
 	rts
@@ -561,7 +561,7 @@ _FUN_4ed0c:
 ;----------------------------------------------------------------------
 _FUN_4ed1c:
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	pea	10(sp)
 	move.l	10(sp),-(sp)
 	jsr	_FUN_4ec0c(pc)
@@ -574,7 +574,7 @@ _FUN_4ed1c:
 ;----------------------------------------------------------------------
 _FUN_4ed36:
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	pea	10(sp)
 	move.l	10(sp),-(sp)
 	jsr	_FUN_4ec0c(pc)
@@ -611,7 +611,7 @@ _FUN_4ed8a:
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	8(a5),a2
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	move.l	a2,d0
 	addq.w	#2,sp
 	beq.w	_LAB_4edb0
@@ -652,7 +652,7 @@ _LAB_4edf8:
 	pea	-4(a5)
 	pea	-2(a5)
 	move.w	#7,-(sp)
-	jsr	_ALV_70b8e(a4)                     ; far call -> _FUN_59c72
+	jsr	_ALV_70b8e(a4)                     ; far call -> _GetMouseClick
 	move.b	d0,d4
 	pea	-4(a5)
 	pea	-2(a5)
@@ -737,15 +737,15 @@ _LAB_4eec2:
 _FUN_4eece:
 	link.w	a5,#$fcfc
 	movem.l	d2-d7/a2-a3,-(sp)
-	jsr	_ALV_709de(a4)                     ; far call -> _FUN_53f22
+	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
 	cmpi.w	#1,d0
 	ble.w	_LAB_4eeea
-	jsr	_ALV_709de(a4)                     ; far call -> _FUN_53f22
+	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
 	moveq	#1,d4
 	asl.w	d0,d4
 	bra.w	_LAB_4eefa
 _LAB_4eeea:
-	jsr	_ALV_709d8(a4)                     ; far call -> _FUN_53f1e
+	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
 	moveq	#3,d1
 	sub.w	d0,d1
 	moveq	#1,d0
@@ -803,7 +803,7 @@ _LAB_4ef5a:
 	cmp.w	d4,d6
 	blt.w	_LAB_4ef24
 	pea	-768(a5)
-	jsr	_ALV_709c6(a4)                     ; far call -> _FUN_53e88
+	jsr	_ALV_709c6(a4)                     ; far call -> _SetPalette
 	addq.w	#4,sp
 _LAB_4ef68:
 	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424

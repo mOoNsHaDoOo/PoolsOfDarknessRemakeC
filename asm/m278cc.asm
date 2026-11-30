@@ -34,7 +34,7 @@
 _FUN_278cc:
 	movem.l	d2-d3,-(sp)
 	jsr	_ALV_704f8(a4)                     ; far call -> _FUN_38a7c
-	jsr	_ALV_70b46(a4)                     ; far call -> _FUN_587b0
+	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
 	move.w	#$14,-(sp)
@@ -76,7 +76,7 @@ _FUN_278cc:
 	move.w	#$1f94,-(sp)
 	move.w	#$1f7b,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	90(sp),sp
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
@@ -119,7 +119,7 @@ _FUN_278cc:
 	move.w	#$1f44,-(sp)
 	move.w	#$1f97,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	90(sp),sp
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
@@ -162,13 +162,13 @@ _FUN_278cc:
 	move.w	#$1f94,-(sp)
 	move.w	#$1f89,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	90(sp),sp
 	clr.w	-(sp)
 	move.w	#$14,-(sp)
 	pea	_FUN_27724
 	move.w	#7,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _FUN_587c6
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	move.w	#$1f50,_DAT_77930(a4)
 	move.w	#$1f44,_DAT_77932(a4)
 	move.w	#9,-(sp)
@@ -184,25 +184,25 @@ _LAB_27b0e:
 	beq.w	_LAB_27b26
 	move.w	#$18,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#4,sp
 	bra.w	_LAB_27b32
 _LAB_27b26:
 	move.w	#$10,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#4,sp
 _LAB_27b32:
 	addq.w	#1,d2
 	cmpi.w	#$c,d2
 	blt.w	_LAB_27b0e
 	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)                     ; far call -> _FUN_589be
+	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
 	clr.w	-(sp)
 	jsr	_ALV_70324(a4)                     ; far call -> _FUN_2c564
 	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
 	clr.l	-(sp)
-	jsr	_ALV_70b58(a4)                     ; far call -> _FUN_58a1a
+	jsr	_ALV_70b58(a4)                     ; far call -> _RunGadgets
 	move.w	d0,d3
 	jsr	_ALV_704a4(a4)                     ; far call -> _FUN_38174
 	tst.b	d0
@@ -214,7 +214,7 @@ _LAB_27b32:
 	addq.w	#2,sp
 _LAB_27b68:
 	move.w	d3,_DAT_74a20(a4)
-	jsr	_ALV_70b64(a4)                     ; far call -> _FUN_58cd6
+	jsr	_ALV_70b64(a4)                     ; far call -> _EndGadgets
 	move.w	d3,d0
 	movem.l	(sp)+,d2-d3
 	rts

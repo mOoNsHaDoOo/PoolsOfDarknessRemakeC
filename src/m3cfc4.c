@@ -6,20 +6,19 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_74f9e;
-extern volatile LONG DAT_757ac;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_3d0cc[];
 extern __far BYTE LAB_3d3be[];
 extern __far BYTE LAB_3d3dd[];
 
 /*
  * FUN_3d030   [$3d030, original module m3cfc4]
- * called from: FUN_3c992
+ * called from: MoveOverland
  */
 void FUN_3d030(void)
 
 {
-  FUN_2ca12((*(UBYTE *)(DAT_757ac + 0x26) + 1) * 4 + 8000,
-            (*(UBYTE *)(DAT_757ac + 0x25) + 1) * 4 + 8000,4,4);
+  FUN_2ca12((GameVars->overland_y + 1) * 4 + 8000,(GameVars->overland_x + 1) * 4 + 8000,4,4);
   return;
 }
 

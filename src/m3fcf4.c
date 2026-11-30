@@ -23,7 +23,7 @@ void FUN_3fcf4(void)
     StartMusicTask();
   }
   DAT_74ff7 = 0;
-  FUN_5726e();
+  SoundStopAll();
   return;
 }
 

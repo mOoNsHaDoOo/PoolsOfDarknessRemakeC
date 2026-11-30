@@ -9,8 +9,8 @@ extern void * volatile DAT_73f46;
 extern volatile UBYTE DAT_7572a;
 extern volatile UBYTE DAT_7572b;
 extern volatile UWORD DAT_7572c;
-extern volatile ULONG DAT_7572e;
-extern volatile ULONG DAT_77f8a;
+extern Gadget * volatile DAT_7572e;
+extern Gadget * volatile GadgetTable;
 
 /*
  * FUN_58776   [$58776, original module m58776]
@@ -23,10 +23,10 @@ void FUN_58776(void)
 }
 
 /*
- * FUN_58778   [$58778, original module m58776]
+ * SetGadgetClass   [$58778, original module m58776]
  * called from: FUN_38160
  */
-LONG FUN_58778(WORD p1,UBYTE *p2)
+LONG SetGadgetClass(WORD p1,UBYTE *p2)
 
 {
   UBYTE *puVar1;
@@ -39,13 +39,13 @@ LONG FUN_58778(WORD p1,UBYTE *p2)
 }
 
 /*
- * FUN_587b0   [$587b0, original module m58776]
+ * BeginGadgets   [$587b0, original module m58776]
  * called from: FUN_1cada, FUN_1ce06, FUN_1d5a8, FUN_1e6c4, FUN_1f6ca, FUN_278cc, FUN_38300, FUN_38a84 ...
  */
-void FUN_587b0(void)
+void BeginGadgets(void)
 
 {
-  DAT_77f8a = DAT_7572e;
+  GadgetTable = DAT_7572e;
   DAT_7572c = 0;
   DAT_7572b = 1;
   DAT_7572a = 0;

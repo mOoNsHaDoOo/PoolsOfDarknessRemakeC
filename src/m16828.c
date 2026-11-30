@@ -7,9 +7,9 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_70d42;
 extern volatile UBYTE DAT_71c3a;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75e27;
 extern volatile BYTE DAT_75e28;
+extern volatile GameVars * GameVars;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -63,7 +63,7 @@ BYTE FUN_168b6(Player *p1)
   BYTE local_9 [69];   /* Ghidra: 5 */
   
   if (p1->turn->fleeing == 0) {
-    if (((*(BYTE *)(DAT_757ac + 2) == '\0') && (p1->turn->can_cast != 0)) &&
+    if (((GameVars->unk_002 == 0) && (p1->turn->can_cast != 0)) &&
        ((0x7e < p1->control || (DAT_75e28 != '\0')))) {
       local_9[0] = '\0';
       bVar2 = FUN_17cc8(p1);

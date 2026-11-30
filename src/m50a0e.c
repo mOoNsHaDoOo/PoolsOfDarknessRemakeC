@@ -16,7 +16,7 @@ void FUN_50a0e(LONG p1,LONG p2)
 {
   WORD sVar1;
   
-  sVar1 = FUN_53f1e();
+  sVar1 = PixelByteShift();
   if (sVar1 == 3) {
     MoveMem((UBYTE *)p1,(UBYTE *)p2,0x20);
   }
@@ -46,7 +46,7 @@ void FUN_50a30(Player *p1,WORD p2,LONG p3)
     else if ((((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) != 0) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) != 5)) {
       ShowError((LONG)LAB_50af8 /* "Invalid type (%x) to ClrTran" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 263)));
     }
-    sVar1 = FUN_53f22();
+    sVar1 = PlaneCount();
     if ((sVar1 == 5) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf0) == 0xe0)) {
       FUN_55722(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
     }

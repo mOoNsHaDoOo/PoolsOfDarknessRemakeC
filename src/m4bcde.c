@@ -14,10 +14,10 @@ extern volatile UBYTE DAT_779f4;
 extern volatile LONG DAT_77d78;
 
 /*
- * FUN_4bcde   [$4bcde, original module m4bcde]
+ * FreeBackdrop   [$4bcde, original module m4bcde]
  * called from: FUN_27034
  */
-void FUN_4bcde(void)
+void FreeBackdrop(void)
 
 {
   FUN_2bff6((UBYTE *)&DAT_779ec);
@@ -27,10 +27,10 @@ void FUN_4bcde(void)
 }
 
 /*
- * FUN_4bcf6   [$4bcf6, original module m4bcde]
+ * LoadWallSet   [$4bcf6, original module m4bcde]
  * called from: EclLoadFiles, FUN_36a78
  */
-void FUN_4bcf6(WORD p1,WORD p2)
+void LoadWallSet(WORD p1,WORD p2)
 
 {
   UWORD uVar1;
@@ -45,7 +45,7 @@ void FUN_4bcf6(WORD p1,WORD p2)
   } while (uVar1 < local_6);
   FUN_47084(p1 & 0xff,p2 & 0xff);
   DAT_77433 = 1;
-  FUN_4bc96(p1 & 0xff);
+  LoadBackdrop(p1 & 0xff);
   FUN_2cad0();
   DAT_75f2c = p1 & 0xff;
   DAT_75f2e = p2 & 0xff;

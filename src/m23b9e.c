@@ -5,11 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
-extern volatile UBYTE DAT_71c2c;
-extern volatile UBYTE DAT_71c35;
+extern volatile LONG Combatants;
 extern volatile UBYTE DAT_71dc7;
-extern volatile BYTE DAT_75b12;
 extern volatile LONG DAT_75b8e;
 extern volatile UWORD DAT_75b92;
 extern volatile UBYTE DAT_75e25;
@@ -17,6 +14,9 @@ extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
 extern volatile UBYTE DAT_768fe;
+extern volatile UBYTE DirDX;
+extern volatile UBYTE DirDY;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_23ede[];
 
 /*
@@ -39,7 +39,7 @@ BYTE FUN_23b9e(Player *p1,WORD p2,WORD p3)
       if (p1->status == 5) {
         p1->status = 4;
       }
-      if ((p1->status == 4) && (DAT_75b12 != 5)) {
+      if ((p1->status == 4) && (GameMode != 5)) {
         p1->status = 0;
         p1->active = 1;
       }
@@ -74,7 +74,7 @@ BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
     p1->active = 1;
     p1->hp = (UBYTE)p2;
     uVar1 = DAT_75e25;
-    if (DAT_75b12 == 5) {
+    if (GameMode == 5) {
       DAT_75e25 = 1;
       FUN_49ca4(p1,3,0);
     }
@@ -101,9 +101,9 @@ void FUN_23cbe(void)
       if (*(BYTE *)(lVar2 + 0x12 + (LONG)(WORD)uVar1) != '\0') {
         *(UBYTE *)
          (Combatants + 9 +
-         (LONG)((WORD)(BYTE)(&DAT_71c2c)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
+         (LONG)((WORD)(BYTE)(&DirDX)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
                (WORD)*(BYTE *)(lVar2 + 0x1c)) +
-         (LONG)((WORD)(BYTE)(&DAT_71c35)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
+         (LONG)((WORD)(BYTE)(&DirDY)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
                (WORD)*(BYTE *)(lVar2 + 0x1d)) * 0x32) = *(UBYTE *)(lVar2 + 0x20);
       }
     }
@@ -147,9 +147,9 @@ void FUN_23d4a(WORD p1)
     else {
       for (uVar5 = 1; (UBYTE)uVar5 < 10; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
         if (*(BYTE *)(p1_00 + 0x12 + (LONG)(WORD)uVar5) != '\0') {
-          cVar2 = (&DAT_71c2c)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar5]] +
+          cVar2 = (&DirDX)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar5]] +
                   *(BYTE *)(p1_00 + 0x1c);
-          cVar3 = (&DAT_71c35)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar5]] +
+          cVar3 = (&DirDY)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar5]] +
                   *(BYTE *)(p1_00 + 0x1d);
           bVar4 = false;
           for (uVar6 = 1; (UBYTE)uVar6 <= DAT_768fe; uVar6 = (UWORD)(UBYTE)((UBYTE)uVar6 + 1)) {

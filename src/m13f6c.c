@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
+extern volatile LONG Combatants;
 extern UBYTE * volatile DAT_73546;
-extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_75e27;
 extern volatile BYTE DAT_75e29;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1418e[];
 
 /*
@@ -40,7 +40,7 @@ void FUN_13f6c(Player *p1,UBYTE *p2)
       bVar3 = true;
     }
   }
-  if (((bVar3) && (p1->turn->can_cast != 0)) && (*(BYTE *)(DAT_757ac + 2) == '\0')) {
+  if (((bVar3) && (p1->turn->can_cast != 0)) && (GameVars->unk_002 == 0)) {
     MenuAddEntry(3,&local_5);
   }
   cVar4 = ClassLevel(p1,0);

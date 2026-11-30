@@ -23,18 +23,18 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_DAT_70d6c
-	xref	_DAT_71c2c
+	xref	_DirDX
 	xref	_DAT_71c2e
 	xref	_DAT_71c30
 	xref	_DAT_71c32
-	xref	_DAT_71c35
+	xref	_DirDY
 	xref	_DAT_71c37
 	xref	_DAT_71c39
 	xref	_DAT_71c3b
 	xref	_SpellTable
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_Combatants
 	xref	_DAT_76d46
 	xref	_DAT_76d48
@@ -103,10 +103,10 @@ _LAB_1b526:
 	move.w	_DAT_76d48(a4),-(sp)
 	move.w	_DAT_76d46(a4),-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
-	move.b	_DAT_71c2c(a4),d0
+	move.b	_DirDX(a4),d0
 	ext.w	d0
 	add.w	d0,_DAT_76d46(a4)
-	move.b	_DAT_71c35(a4),d0
+	move.b	_DirDY(a4),d0
 	ext.w	d0
 	add.w	d0,_DAT_76d48(a4)
 	addq.w	#8,sp
@@ -298,7 +298,7 @@ _LAB_1bb4a:
 	cmpi.b	#$73,d3
 	bne.w	_LAB_1bb7a
 _LAB_1bb6e:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	34(a0)
 	bne.w	_LAB_1bb7a
 	subq.w	#1,d5

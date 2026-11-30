@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
 extern UBYTE * volatile DAT_77d7c;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_4bdf0;
 extern __far BYTE LAB_4bdf5[];
 
 /*
- * FUN_4bd9a   [$4bd9a, original module m4bd9a]
+ * LoadAreaMap   [$4bd9a, original module m4bd9a]
  * called from: EclLoadFiles, FUN_36a78
  */
-void FUN_4bd9a(WORD p1)
+void LoadAreaMap(WORD p1)
 
 {
   WORD local_6;
@@ -25,6 +25,6 @@ void FUN_4bd9a(WORD p1)
     ShowError((LONG)LAB_4bdf5 /* "Unable to load geo in Load3DMap." */);
     FUN_4892e();
   }
-  *(UBYTE *)(DAT_757ac + 0xc6) = (UBYTE)p1;
+  GameVars->area_map = (UBYTE)p1;
   return;
 }

@@ -747,7 +747,7 @@ _LAB_349ae:
 	move.w	14(a2),d0
 	addq.w	#2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#6,sp
 	bra.w	_LAB_34a0e
 _LAB_34a0a:
@@ -810,7 +810,7 @@ _FUN_34a82:
 	beq.w	_LAB_34af6
 	move.w	#$14,-(sp)
 	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#4,sp
 _LAB_34af6:
 	bra.w	_LAB_34b4c

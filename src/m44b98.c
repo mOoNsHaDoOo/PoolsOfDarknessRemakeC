@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_75b12;
+extern volatile BYTE GameMode;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -46,7 +46,7 @@ BYTE FUN_44fde(Player *p1,WORD p2,WORD p3)
         cVar2 = ClassLevel(p1,5);
         cVar1 = '\0';
         if ((cVar2 != '\0') &&
-           (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (DAT_75b12 != 5)))) {
+           (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (GameMode != 5)))) {
           cVar1 = 1;
         }
         bVar3 = ClassLevel(p1,4);

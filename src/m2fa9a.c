@@ -8,13 +8,13 @@
 extern Player * volatile CurrentPlayer;
 extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
-extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b40;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile BYTE DAT_77a00;
 extern volatile UWORD EclPC;
+extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
 
 /*
@@ -39,8 +39,8 @@ void EclProgram(void)
   uVar2 = EclPC;
   if (cVar3 == '\0') {
     LoadGameMenu(0);
-    if ((((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x22) == '\0')) &&
-        (*(BYTE *)(DAT_757ac + 0x24) == 1)) && (DAT_77a00 == '\0')) {
+    if ((((DAT_75b40 != '\t') && (GameVars->unk_022 == 0)) && (GameVars->unk_024 == 1)) &&
+       (DAT_77a00 == '\0')) {
       FUN_2ac02();
       FUN_3cfc4();
     }
@@ -53,25 +53,11 @@ void EclProgram(void)
   }
   else {
     EclPC = uVar2;
-    if ((cVar3 == '\t') && (FUN_2f792(), EclPC = uVar2, *(BYTE *)(DAT_757ac + 0x24) == 1)) {
+    if ((cVar3 == '\t') && (FUN_2f792(), EclPC = uVar2, GameVars->unk_024 == 1)) {
       EclExit();
     }
   }
   DAT_7695a = uVar1;
-  return;
-}
-
-/*
- * EclDump   [$2fb4a, original module m2fa9a]
- * called from: EclDispatch
- */
-void EclDump(void)
-
-{
-  EclPC++;
-  FUN_2b408(0,1);
-  DAT_74e14 = CurrentPlayer;
-  FUN_28e32(CurrentPlayer);
   return;
 }
 

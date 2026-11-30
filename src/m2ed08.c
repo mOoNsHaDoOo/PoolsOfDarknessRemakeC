@@ -8,12 +8,7 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71fa3;
 extern UBYTE * volatile DAT_731ba;
-extern volatile LONG DAT_757ac;
-extern volatile UBYTE DAT_75b12;
 extern volatile BYTE DAT_75b43;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_76ad4;
 extern volatile BYTE DAT_76eab;
@@ -37,9 +32,14 @@ extern volatile UBYTE DAT_77936;
 extern volatile BYTE DAT_779cc;
 extern volatile UBYTE DAT_77ae1;
 extern volatile UBYTE DAT_77ae2;
-extern volatile UBYTE EclOpcode;
-extern volatile UWORD EclPC;
+extern volatile BYTE EclOpcode;
+extern volatile WORD EclPC;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
 
 /*
  * EclClearMonsters   [$2ed08, original module m2ed08]
@@ -95,14 +95,14 @@ void EclCombat(void)
   bVar3 = true;
   DAT_77433 = 1;
   if (DAT_779cc == '\0') {
-    if (*(BYTE *)(DAT_757ac + 0x31) == 1) {
-      *(UBYTE *)(DAT_757ac + 0x31) = 0;
+    if (GameVars->unk_031 == 1) {
+      GameVars->unk_031 = 0;
       FUN_4dd14();
     }
-    else if (*(BYTE *)(DAT_757ac + 0x14) == 1) {
+    else if (GameVars->unk_014 == 1) {
       FUN_4ab7c();
-      *(UBYTE *)(DAT_757ac + 0x14) = 0;
-      bVar3 = *(BYTE *)(DAT_757ac + 0x22) != '\0';
+      GameVars->unk_014 = 0;
+      bVar3 = GameVars->unk_022 != 0;
     }
     else {
       FUN_3ead2();
@@ -111,27 +111,27 @@ void EclCombat(void)
   else {
     FUN_3da24();
     FUN_21a2a();
-    bVar2 = FUN_20560((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
-    if (bVar2 < *(UBYTE *)(DAT_757ac + 0x37)) {
-      *(UBYTE *)(DAT_757ac + 0x37) = bVar2;
+    bVar2 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
+    if (bVar2 < GameVars->unk_037) {
+      GameVars->unk_037 = bVar2;
     }
     FUN_138e2();
     FUN_3ead2();
-    if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
-      FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)*(UBYTE *)(DAT_757ac + 0x3a)]);
+    if (GameVars->unk_022 == 0) {
+      FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
     }
   }
-  if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
-    DAT_75b12 = 3;
+  if (GameVars->unk_022 == 0) {
+    GameMode = 3;
   }
   else {
-    DAT_75b12 = 4;
+    GameMode = 4;
   }
-  *(UBYTE *)(DAT_757ac + 0x19) = *(UBYTE *)(DAT_757ac + 0x19) & 1;
+  GameVars->flags = GameVars->flags & 1;
   SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
-  if ((((bVar3) && (FUN_2ac02(), *(BYTE *)(DAT_757ac + 0x22) == '\0')) && (DAT_75b43 == '\0'))
-     && (*(BYTE *)(DAT_757ac + 0x24) == 1)) {
+  if ((((bVar3) && (FUN_2ac02(), GameVars->unk_022 == 0)) && (DAT_75b43 == '\0')) &&
+     (GameVars->unk_024 == 1)) {
     FUN_3cfc4();
   }
   DAT_7695a = uVar1;
@@ -161,7 +161,7 @@ void EclOnGoto(void)
     if (bVar2 == bVar4) {
       if (EclOpcode == '%') {
         EclPC = FUN_20714((UWORD)(UBYTE)(&DAT_76eec)[(WORD)(UWORD)bVar4],
-                          (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
+                                 (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
       }
       else {
         FUN_2147e(bVar4 + 1);
@@ -284,12 +284,12 @@ void EclDamage(void)
   bVar10 = bVar3 & 0x10;
   bVar12 = (bVar3 & 0x40) == 0;
   if (bVar12) {
-    sVar2 = RollDice(1,(UWORD)*(UBYTE *)(DAT_757ac + 0x20));
+    sVar2 = RollDice(1,(UWORD)GameVars->party_count);
     local_9 = (UBYTE)sVar2;
   }
   if ((bVar3 & 0x80) == 0) {
     for (bVar10 = 1; pPVar11 = PartyList, bVar10 <= bVar3; bVar10++) {
-      sVar2 = RollDice(1,(UWORD)*(UBYTE *)(DAT_757ac + 0x20));
+      sVar2 = RollDice(1,(UWORD)GameVars->party_count);
       for (bVar9 = 1; bVar9 < (UBYTE)sVar2; bVar9++) {
         pPVar11 = pPVar11->next;
       }

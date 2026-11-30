@@ -16,7 +16,7 @@ void FUN_5729a(WORD p1)
 {
   DAT_7570e = (BYTE)p1;
   if ((BYTE)p1 == '\0') {
-    FUN_5726e();
+    SoundStopAll();
   }
   return;
 }

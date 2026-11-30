@@ -15,7 +15,7 @@ extern __far BYTE LAB_2b3f2[];
 
 /*
  * FreePlayer   [$2b2ea, original module m2b2ea]
- * called from: FUN_2b408
+ * called from: RemoveCurrentMember
  */
 void FreePlayer(LONG p1)
 

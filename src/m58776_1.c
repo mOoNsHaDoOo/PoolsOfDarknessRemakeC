@@ -8,29 +8,32 @@
 extern void * volatile DAT_73f46;
 extern volatile WORD DAT_7572c;
 extern volatile WORD DAT_75732;
-extern volatile LONG DAT_77f8a;
+extern Gadget * volatile GadgetTable;
 extern __far BYTE LAB_589a0[];
 
 /*
- * FUN_587c6   [$587c6, original module m58776_1]
+ * AddUiGadget   [$587c6, original module m58776_1]
  * called from: FUN_1cada, FUN_1ce06, FUN_1d5a8, FUN_1e6c4, FUN_1f6ca, FUN_278cc, FUN_34d44, FUN_38300 ...
  */
-void FUN_587c6(WORD p1)
+void AddUiGadget(WORD p1)
 
 {
-  UWORD *puVar2;
-  UWORD *puVar1;
-  UWORD *puVar3;
+  ULONG uVar1;
+  ULONG uVar2;
+  UWORD uVar3;
+  ULONG *puVar5;
   ULONG *puVar4;
-  ULONG *p1_00;
+  ULONG *puVar6;
+  Gadget *pGVar7;
+  Gadget *p1_00;
   
-  puVar1 = (UWORD *)&p1;
-  puVar4 = (ULONG *)(DAT_77f8a + (LONG)DAT_7572c * 0x20 + -0x20);
+  puVar5 = (ULONG *)&p1;
+  pGVar7 = GadgetTable + (LONG)DAT_7572c + -1;
   do {
-    puVar2 = puVar1 + 1;
-    p1 = *puVar1;
-    puVar3 = puVar2;
-    p1_00 = puVar4;
+    puVar4 = (ULONG *)((LONG)puVar5 + 2);
+    p1 = *(WORD *)puVar5;
+    puVar6 = puVar4;
+    p1_00 = pGVar7;
     if ((UWORD)p1 < 0x2b) {
                     /* WARNING: Switch is manually overridden */
       switch(p1) {
@@ -49,33 +52,37 @@ void FUN_587c6(WORD p1)
           return;
         }
         DAT_7572c++;
-        p1_00 = puVar4 + 8;
+        p1_00 = pGVar7 + 1;
         SetMem((UBYTE *)p1_00,0x20,0);
         if (p1 == 8) {
-          *p1_00 = *(ULONG *)puVar2;
-          puVar3 = puVar1 + 3;
+          p1_00->handler = *puVar4;
+          puVar6 = (ULONG *)((LONG)puVar5 + 6);
         }
         else {
-          *p1_00 = (&DAT_73f46)[p1 + -1];
+          p1_00->handler = (ULONG)(&DAT_73f46)[p1 + -1];
           if (p1 == 2) {
-            puVar3 = puVar1 + 2;
-            *(UWORD *)((LONG)puVar4 + 0x36) = *puVar2;
+            puVar6 = puVar5 + 1;
+            pGVar7[1].width = *(UWORD *)puVar4;
           }
           else if (p1 == 7) {
-            puVar4[9] = *(ULONG *)puVar2;
-            puVar3 = puVar1 + 3;
+            pGVar7[1].callback = *puVar4;
+            puVar6 = (ULONG *)((LONG)puVar5 + 6);
           }
           else {
-            *(UWORD *)(puVar4 + 0xc) = *puVar2;
-            *(UWORD *)((LONG)puVar4 + 0x32) = puVar1[2];
+            pGVar7[1].x = *(UWORD *)puVar4;
+            pGVar7[1].y = *(UWORD *)(puVar5 + 1);
             if (p1 == 5) {
-              *(UWORD *)((LONG)puVar4 + 0x36) = puVar1[3];
-              puVar3 = puVar1 + 5;
-              *(UWORD *)(puVar4 + 0xe) = puVar1[4];
+              pGVar7[1].width = *(UWORD *)((LONG)puVar5 + 6);
+              puVar6 = (ULONG *)((LONG)puVar5 + 10);
+              pGVar7[1].height = *(UWORD *)(puVar5 + 2);
             }
             else {
-              puVar4[0xb] = *(ULONG *)(puVar1 + 3);
-              puVar3 = puVar1 + 5;
+              uVar1 = *(ULONG *)((LONG)puVar5 + 6);
+              pGVar7[1].unk_00c = (BYTE)((ULONG)uVar1 >> 0x18);
+              pGVar7[1].unk_00d = (BYTE)((ULONG)uVar1 >> 0x10);
+              pGVar7[1].unk_00e = (BYTE)((ULONG)uVar1 >> 8);
+              pGVar7[1].unk_00f = (BYTE)uVar1;
+              puVar6 = (ULONG *)((LONG)puVar5 + 10);
             }
           }
         }
@@ -87,7 +94,7 @@ void FUN_587c6(WORD p1)
       case 0x14:
       case 0x15:
       case 0x16:
-        *(UBYTE *)(puVar4 + 7) = *(UBYTE *)(puVar4 + 7) | (UBYTE)(1 << (p1 - 0x10U & 0x3f));
+        pGVar7->flags = pGVar7->flags | (UBYTE)(1 << (p1 - 0x10U & 0x3f));
         break;
       case 0x18:
       case 0x19:
@@ -96,55 +103,61 @@ void FUN_587c6(WORD p1)
       case 0x1c:
       case 0x1d:
       case 0x1e:
-        *(UBYTE *)(puVar4 + 7) = *(UBYTE *)(puVar4 + 7) & ~(UBYTE)(1 << (p1 - 0x10U & 0x3f));
+        pGVar7->flags = pGVar7->flags & ~(UBYTE)(1 << (p1 - 0x10U & 0x3f));
         break;
       case 0x20:
-        *(BYTE *)((LONG)puVar4 + 0x1d) = (BYTE)*puVar2;
-        puVar3 = puVar1 + 2;
+        pGVar7->unk_01d = (UBYTE)*(UWORD *)puVar4;
+        puVar6 = puVar5 + 1;
         break;
       case 0x21:
-        *(BYTE *)((LONG)puVar4 + 0x1e) = (BYTE)*puVar2;
-        puVar3 = puVar1 + 2;
+        pGVar7->unk_01e = (UBYTE)*(UWORD *)puVar4;
+        puVar6 = puVar5 + 1;
         break;
       case 0x22:
-        puVar4[1] = *(ULONG *)puVar2;
-        puVar3 = puVar1 + 3;
+        pGVar7->callback = *puVar4;
+        puVar6 = (ULONG *)((LONG)puVar5 + 6);
         break;
       case 0x23:
-        puVar4[2] = *(ULONG *)puVar2;
-        puVar3 = puVar1 + 3;
+        pGVar7->value = *puVar4;
+        puVar6 = (ULONG *)((LONG)puVar5 + 6);
         break;
       case 0x24:
-        *(UWORD *)(puVar4 + 6) = *puVar2;
-        puVar3 = puVar1 + 2;
+        pGVar7->height = *(UWORD *)puVar4;
+        puVar6 = puVar5 + 1;
         break;
       case 0x25:
-        *(UWORD *)((LONG)puVar4 + 0x1a) = *puVar2;
-        puVar3 = puVar1 + 2;
+        pGVar7->image = *(UWORD *)puVar4;
+        puVar6 = puVar5 + 1;
         break;
       case 0x26:
-        *(BYTE *)((LONG)puVar4 + 0x1f) = (BYTE)*puVar2;
-        puVar3 = puVar1 + 2;
+        pGVar7->colour = (UBYTE)*(UWORD *)puVar4;
+        puVar6 = puVar5 + 1;
         break;
       case 0x27:
-        puVar4[3] = *(ULONG *)puVar2;
-        puVar3 = puVar1 + 3;
+        uVar2 = *puVar4;
+        pGVar7->unk_00c = (BYTE)(uVar2 >> 0x18);
+        pGVar7->unk_00d = (BYTE)(uVar2 >> 0x10);
+        pGVar7->unk_00e = (BYTE)(uVar2 >> 8);
+        pGVar7->unk_00f = (BYTE)uVar2;
+        puVar6 = (ULONG *)((LONG)puVar5 + 6);
         break;
       case 0x28:
-        *(UWORD *)(puVar4 + 4) = *puVar2;
-        *(UWORD *)((LONG)puVar4 + 0x12) = puVar1[2];
-        puVar3 = puVar1 + 3;
+        pGVar7->x = *(UWORD *)puVar4;
+        pGVar7->y = *(UWORD *)(puVar5 + 1);
+        puVar6 = (ULONG *)((LONG)puVar5 + 6);
         break;
       case 0x29:
-        *(UWORD *)(puVar4 + 5) = *puVar2;
-        puVar3 = puVar1 + 2;
+        uVar3 = *(UWORD *)puVar4;
+        pGVar7->unk_014 = (BYTE)(uVar3 >> 8);
+        pGVar7->unk_015 = (BYTE)uVar3;
+        puVar6 = puVar5 + 1;
         break;
       case 0x2a:
-        *(UWORD *)((LONG)puVar4 + 0x16) = *puVar2;
-        puVar3 = puVar1 + 2;
+        pGVar7->width = *(UWORD *)puVar4;
+        puVar6 = puVar5 + 1;
       }
     }
-    puVar1 = puVar3;
-    puVar4 = p1_00;
+    puVar5 = puVar6;
+    pGVar7 = p1_00;
   } while( true );
 }

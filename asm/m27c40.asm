@@ -53,8 +53,8 @@
 	xref	_DAT_74a24
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
-	xref	_DAT_75b12
+	xref	_GameVars
+	xref	_GameMode
 	xref	_DAT_75b40
 	xref	_DAT_75b42
 	xref	_DAT_75b43
@@ -76,8 +76,8 @@ _LoadGameMenu:
 	movem.l	d2-d5/a2,-(sp)
 	move.b	9(a5),d5
 	move.w	#$a,_DAT_74a24(a4)
-	move.b	_DAT_75b12(a4),_DAT_7743c(a4)
-	clr.b	_DAT_75b12(a4)
+	move.b	_GameMode(a4),_DAT_7743c(a4)
+	clr.b	_GameMode(a4)
 	move.b	#1,_DAT_7792e(a4)
 	moveq	#1,d2
 	clr.w	_DAT_74a22(a4)
@@ -103,7 +103,7 @@ _LAB_27c92:
 	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
 	move.b	#1,_DAT_73287(a4)
 	move.b	#1,_DAT_73288(a4)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	48(a0)
 	addq.w	#4,sp
 	bhi.w	_LAB_27cc0
@@ -298,7 +298,7 @@ _LAB_27eb2:
 	jsr	_ALV_70438(a4)                     ; far call -> _FUN_3643e
 	move.w	#1,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	lea	12(sp),sp
 	bra.w	_LAB_27ef0
 _LAB_27ee8:
@@ -338,7 +338,7 @@ _LAB_27f38:
 	beq.w	_LAB_27f4c
 	move.w	#1,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	addq.w	#4,sp
 	bra.w	_LAB_27f38
 _LAB_27f4c:
@@ -346,8 +346,8 @@ _LAB_27f4c:
 	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f64
 	jsr	_FUN_2dbf8
-	move.b	_DAT_75b12(a4),_DAT_7743c(a4)
-	clr.b	_DAT_75b12(a4)
+	move.b	_GameMode(a4),_DAT_7743c(a4)
+	clr.b	_GameMode(a4)
 _LAB_27f64:
 	bra.w	_LAB_27f7e
 _LAB_27f66:
@@ -377,18 +377,18 @@ _LAB_27f96:
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_28034
 _LAB_27fac:
-	move.b	_DAT_7743c(a4),_DAT_75b12(a4)
-	tst.b	_DAT_75b12(a4)
+	move.b	_DAT_7743c(a4),_GameMode(a4)
+	tst.b	_GameMode(a4)
 	bne.w	_LAB_27fbe
-	move.b	#4,_DAT_75b12(a4)
+	move.b	#4,_GameMode(a4)
 _LAB_27fbe:
 	tst.b	_DAT_772d0(a4)
 	bne.w	_LAB_27ff6
 	cmpi.b	#9,_DAT_75b40(a4)
 	beq.w	_LAB_27ff6
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	bne.w	_LAB_27fe6
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	bne.w	_LAB_27fe6
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
@@ -401,7 +401,7 @@ _LAB_27fea:
 	addq.w	#4,sp
 	bra.w	_LAB_28020
 _LAB_27ff6:
-	move.b	_DAT_75b12(a4),d0
+	move.b	_GameMode(a4),d0
 	ext.w	d0
 	bra.w	_LAB_28014
 _LAB_27ffe:
@@ -422,7 +422,7 @@ _LAB_28014:
 	beq.w	_LAB_27ffe
 _LAB_28020:
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	clr.b	48(a0)
 	clr.b	_DAT_75b42(a4)
 	bra.w	_LAB_27f76

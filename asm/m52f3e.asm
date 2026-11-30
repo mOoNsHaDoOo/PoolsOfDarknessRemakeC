@@ -5,50 +5,50 @@
 	include	"pod.i"
 
 	xdef	_LAB_5341a
-	xdef	_FUN_53470
+	xdef	_PlotPixel
 	xdef	_FUN_54178
 	xdef	_FUN_5417a
-	xref	_FUN_52f3e
+	xref	_ResumeDisplay
 	xref	_CloseDisplay
-	xref	_FUN_52f8e
+	xref	_SuspendDisplay
 	xref	_FUN_52f98
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
-	xref	_FUN_53000
+	xref	_CopyHiddenScreen
 	xref	_FUN_5320a
 	xref	_FUN_53214
-	xref	_FUN_53362
-	xref	_FUN_5338a
-	xref	_FUN_53392
-	xref	_FUN_533d8
+	xref	_SelectDrawBuffer
+	xref	_DrawingHidden
+	xref	_ReadPaletteFile
+	xref	_LoadPaletteFile
 	xref	_FUN_5341e
 	xref	_FillRect
 	xref	_SetPen
 	xref	_DrawRect
-	xref	_FUN_537f8
-	xref	_FUN_53804
+	xref	_SetWriteMaskAll
+	xref	_ScrollScreenRows
 	xref	_ScrollArea
-	xref	_FUN_53b3a
-	xref	_FUN_53d88
-	xref	_FUN_53dee
-	xref	_FUN_53e28
-	xref	_FUN_53e88
-	xref	_FUN_53e98
+	xref	_BlitScreenBox
+	xref	_LoadPalette
+	xref	_SetPaletteColour
+	xref	_ConvertPalette
+	xref	_SetPalette
+	xref	_SetPaletteSwap
 	xref	_FUN_53f10
-	xref	_FUN_53f12
-	xref	_FUN_53f18
-	xref	_FUN_53f1e
-	xref	_FUN_53f22
+	xref	_ScreenHeight
+	xref	_ScreenWidth
+	xref	_PixelByteShift
+	xref	_PlaneCount
 	xref	_FUN_53f30
-	xref	_FUN_53f34
-	xref	_FUN_53f88
-	xref	_FUN_53fc2
-	xref	_FUN_53fcc
-	xref	_FUN_54008
-	xref	_FUN_5404a
-	xref	_FUN_54116
+	xref	_SelectPlane
+	xref	_SetDrawPos
+	xref	_DrawPosAddr
+	xref	_GetScreenBlock
+	xref	_PutScreenBlock
+	xref	_DrawPackedImage
+	xref	_PutMaskedBlock
 	xref	_OpenTimer
-	xref	_DAT_738e2
+	xref	_Colours32
 	xref	_DAT_73a0c
 	xref	_DAT_73a0d
 	xref	_DAT_73e10
@@ -67,11 +67,11 @@
 
 	section	text,code
 
-; _FUN_52f3e [$52f3e-$52f4e] is implemented in C (src/)
+; _ResumeDisplay [$52f3e-$52f4e] is implemented in C (src/)
 
 ; _CloseDisplay [$52f4e-$52f8e] is implemented in C (src/)
 
-; _FUN_52f8e [$52f8e-$52f98] is implemented in C (src/)
+; _SuspendDisplay [$52f8e-$52f98] is implemented in C (src/)
 
 ; _FUN_52f98 [$52f98-$52f9c] is implemented in C (src/)
 
@@ -79,30 +79,30 @@
 
 ; _ShowFrontScreen [$52fe0-$53000] is implemented in C (src/)
 
-; _FUN_53000 [$53000-$5320a] is implemented in C (src/)
+; _CopyHiddenScreen [$53000-$5320a] is implemented in C (src/)
 
 ; _FUN_5320a [$5320a-$53214] is implemented in C (src/)
 
 ; _FUN_53214 [$53214-$53362] is implemented in C (src/)
 
-; _FUN_53362 [$53362-$5338a] is implemented in C (src/)
+; _SelectDrawBuffer [$53362-$5338a] is implemented in C (src/)
 
-; _FUN_5338a [$5338a-$53392] is implemented in C (src/)
+; _DrawingHidden [$5338a-$53392] is implemented in C (src/)
 
-; _FUN_53392 [$53392-$533d8] is implemented in C (src/)
+; _ReadPaletteFile [$53392-$533d8] is implemented in C (src/)
 
-; _FUN_533d8 [$533d8-$5341a] is implemented in C (src/)
+; _LoadPaletteFile [$533d8-$5341a] is implemented in C (src/)
 _LAB_5341a:
 	dc.b	$46,$4f,$4e,$00
 
 ; _FUN_5341e [$5341e-$53470] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_53470   [$53470]
+; _PlotPixel   [$53470]
 ; called from: _FUN_4e538
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_53470:
+_PlotPixel:
 	link.w	a5,#$fffe
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	13(a5),d7
@@ -142,14 +142,14 @@ _LAB_534be:
 	adda.l	a0,a2
 	move.w	10(a5),-(sp)
 	move.w	8(a5),-(sp)
-	jsr	_FUN_53f88
+	jsr	_SetDrawPos
 	move.w	8(a5),d0
 	muls.w	#$28,d0
 	move.w	10(a5),d1
 	asr.w	#3,d1
 	move.w	d0,d2
 	add.w	d1,d2
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	addq.w	#4,sp
 	beq.w	_LAB_5351e
 	move.b	_DAT_755b0(a4),d0
@@ -280,49 +280,49 @@ _LAB_5364a:
 
 ; _DrawRect [$537ce-$537f8] is implemented in C (src/)
 
-; _FUN_537f8 [$537f8-$53804] is implemented in C (src/)
+; _SetWriteMaskAll [$537f8-$53804] is implemented in C (src/)
 
-; _FUN_53804 [$53804-$539f4] is implemented in C (src/)
+; _ScrollScreenRows [$53804-$539f4] is implemented in C (src/)
 
 ; _ScrollArea [$539f4-$53b3a] is implemented in C (src/)
 
-; _FUN_53b3a [$53b3a-$53d88] is implemented in C (src/)
+; _BlitScreenBox [$53b3a-$53d88] is implemented in C (src/)
 
-; _FUN_53d88 [$53d88-$53dee] is implemented in C (src/)
+; _LoadPalette [$53d88-$53dee] is implemented in C (src/)
 
-; _FUN_53dee [$53dee-$53e28] is implemented in C (src/)
+; _SetPaletteColour [$53dee-$53e28] is implemented in C (src/)
 
-; _FUN_53e28 [$53e28-$53e88] is implemented in C (src/)
+; _ConvertPalette [$53e28-$53e88] is implemented in C (src/)
 
-; _FUN_53e88 [$53e88-$53e98] is implemented in C (src/)
+; _SetPalette [$53e88-$53e98] is implemented in C (src/)
 
-; _FUN_53e98 [$53e98-$53f10] is implemented in C (src/)
+; _SetPaletteSwap [$53e98-$53f10] is implemented in C (src/)
 
 ; _FUN_53f10 [$53f10-$53f12] is implemented in C (src/)
 
-; _FUN_53f12 [$53f12-$53f18] is implemented in C (src/)
+; _ScreenHeight [$53f12-$53f18] is implemented in C (src/)
 
-; _FUN_53f18 [$53f18-$53f1e] is implemented in C (src/)
+; _ScreenWidth [$53f18-$53f1e] is implemented in C (src/)
 
-; _FUN_53f1e [$53f1e-$53f22] is implemented in C (src/)
+; _PixelByteShift [$53f1e-$53f22] is implemented in C (src/)
 
-; _FUN_53f22 [$53f22-$53f30] is implemented in C (src/)
+; _PlaneCount [$53f22-$53f30] is implemented in C (src/)
 
 ; _FUN_53f30 [$53f30-$53f34] is implemented in C (src/)
 
-; _FUN_53f34 [$53f34-$53f88] is implemented in C (src/)
+; _SelectPlane [$53f34-$53f88] is implemented in C (src/)
 
-; _FUN_53f88 [$53f88-$53fc2] is implemented in C (src/)
+; _SetDrawPos [$53f88-$53fc2] is implemented in C (src/)
 
-; _FUN_53fc2 [$53fc2-$53fcc] is implemented in C (src/)
+; _DrawPosAddr [$53fc2-$53fcc] is implemented in C (src/)
 
-; _FUN_53fcc [$53fcc-$54008] is implemented in C (src/)
+; _GetScreenBlock [$53fcc-$54008] is implemented in C (src/)
 
-; _FUN_54008 [$54008-$5404a] is implemented in C (src/)
+; _PutScreenBlock [$54008-$5404a] is implemented in C (src/)
 
-; _FUN_5404a [$5404a-$54116] is implemented in C (src/)
+; _DrawPackedImage [$5404a-$54116] is implemented in C (src/)
 
-; _FUN_54116 [$54116-$54178] is implemented in C (src/)
+; _PutMaskedBlock [$54116-$54178] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_54178   [$54178]

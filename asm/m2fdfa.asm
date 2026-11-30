@@ -48,13 +48,13 @@
 	xref	_DAT_757a2
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757b0
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_75b43
 	xref	_DAT_75e23
-	xref	_DAT_75f20
-	xref	_DAT_75f21
+	xref	_PartyX
+	xref	_PartyY
 	xref	_DAT_7695a
 	xref	_DAT_76ad4
 	xref	_DAT_76ea2
@@ -163,11 +163,11 @@ _LAB_301e8:
 	move.l	_CurrentPlayer(a4),_DAT_74e14(a4)
 	move.b	#1,_DAT_76ea2(a4)
 	clr.b	_DAT_74e18(a4)
-	move.b	#4,_DAT_75b12(a4)
+	move.b	#4,_GameMode(a4)
 	clr.b	_DAT_74e19(a4)
 	clr.w	-(sp)
 	jsr	_FUN_2ddc0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	22(a0)
 	addq.w	#2,sp
 	bne.w	_LAB_30238
@@ -183,13 +183,13 @@ _LAB_30226:
 _LAB_30236:
 	bra.w	_LAB_30242
 _LAB_30238:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	22(a0),_DAT_77a0a(a4)
 _LAB_30242:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	34(a0)
 	bne.w	_LAB_30252
-	move.b	#3,_DAT_75b12(a4)
+	move.b	#3,_GameMode(a4)
 _LAB_30252:
 	moveq	#0,d0
 	move.b	_DAT_77a0a(a4),d0
@@ -209,7 +209,7 @@ _LAB_30276:
 	movea.l	(a2),a2
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	addq.w	#4,sp
 	bra.w	_LAB_30276
 _LAB_30290:
@@ -218,13 +218,13 @@ _LAB_30290:
 _LAB_30296:
 	tst.b	_DAT_74e19(a4)
 	bne.w	_LAB_302a8
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a0a(a4),22(a0)
 	bra.w	_LAB_302ac
 _LAB_302a8:
 	jsr	_FUN_30118
 _LAB_302ac:
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	beq.w	_LAB_302d0
 	tst.b	_DAT_772d0(a4)
 	beq.w	_LAB_302d0
@@ -233,7 +233,7 @@ _LAB_302ac:
 	jsr	_ALV_70288(a4)                     ; far call -> _FUN_2ac02
 _LAB_302c6:
 	move.b	#1,_DAT_76ea2(a4)
-	jsr	_ALV_70060(a4)                     ; far call -> _FUN_20192
+	jsr	_ALV_70060(a4)                     ; far call -> _RedrawView
 _LAB_302d0:
 	clr.b	_DAT_772d0(a4)
 	clr.b	_DAT_7695a(a4)
@@ -246,10 +246,10 @@ _LAB_302da:
 	move.l	_CurrentPlayer(a4),_DAT_74e14(a4)
 	tst.b	_DAT_74e19(a4)
 	bne.w	_LAB_302fe
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a0a(a4),22(a0)
 _LAB_302fe:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,25(a0)
 	bhi.w	_LAB_30310
 	cmpi.b	#4,d2
@@ -264,14 +264,14 @@ _LAB_30310:
 	jsr	_FUN_2f792
 	bra.w	_LAB_3036a
 _LAB_30328:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	25(a0),d0
 	andi.b	#1,d0
 	move.b	d0,_DAT_77a09(a4)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	#1,25(a0)
 	move.b	#1,_DAT_76ea2(a4)
-	jsr	_ALV_70060(a4)                     ; far call -> _FUN_20192
+	jsr	_ALV_70060(a4)                     ; far call -> _RedrawView
 	move.w	_DAT_772c8(a4),-(sp)
 	jsr	_RunEcl(pc)
 	tst.b	_DAT_74e19(a4)
@@ -279,7 +279,7 @@ _LAB_30328:
 	beq.w	_LAB_30360
 	jsr	_FUN_30118
 _LAB_30360:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a09(a4),25(a0)
 _LAB_3036a:
 	tst.b	_DAT_75b43(a4)
@@ -311,12 +311,12 @@ _LAB_303b0:
 	bne.w	_LAB_303f0
 	tst.b	_DAT_77a00(a4)
 	bne.w	_LAB_303f0
-	movea.l	_DAT_757ac(a4),a0
-	move.b	_DAT_75f20(a4),23(a0)
-	movea.l	_DAT_757ac(a4),a0
-	move.b	_DAT_75f21(a4),24(a0)
-	jsr	_ALV_7055e(a4)                     ; far call -> _FUN_3cf34
-	jsr	_ALV_70060(a4)                     ; far call -> _FUN_20192
+	movea.l	_GameVars(a4),a0
+	move.b	_PartyX(a4),23(a0)
+	movea.l	_GameVars(a4),a0
+	move.b	_PartyY(a4),24(a0)
+	jsr	_ALV_7055e(a4)                     ; far call -> _DoMoveForward
+	jsr	_ALV_70060(a4)                     ; far call -> _RedrawView
 	clr.b	_DAT_772b6(a4)
 	move.w	_DAT_772c8(a4),-(sp)
 	jsr	_RunEcl(pc)
@@ -341,7 +341,7 @@ _LAB_3040e:
 	movea.l	(a2),a2
 	move.w	#1,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	addq.w	#4,sp
 	bra.w	_LAB_3040e
 _LAB_30426:

@@ -42,11 +42,11 @@
 	xref	_DAT_7347a
 	xref	_DAT_73512
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_MenuEntries
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_76ae0
 	xref	_DAT_76c4c
 	xref	_DAT_779c8
@@ -92,16 +92,16 @@ _LAB_31930:
 	tst.b	388(a3)
 	lea	14(sp),sp
 	beq.w	_LAB_319c0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	2(a0)
 	bne.w	_LAB_319c0
-	cmpi.b	#2,_DAT_75b12(a4)
+	cmpi.b	#2,_GameMode(a4)
 	beq.w	_LAB_319b2
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	beq.w	_LAB_319b2
-	cmpi.b	#4,_DAT_75b12(a4)
+	cmpi.b	#4,_GameMode(a4)
 	beq.w	_LAB_319b2
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_319c0
 	movea.l	64(a3),a0
 	tst.b	2(a0)
@@ -119,14 +119,14 @@ _LAB_319c0:
 	cmpi.b	#1,94(a3)
 	bne.w	_LAB_319ec
 _LAB_319d6:
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	beq.w	_LAB_319ec
 	pea	-1(a5)
 	move.w	#2,-(sp)
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_319ec:
-	cmpi.b	#$a,_DAT_75b12(a4)
+	cmpi.b	#$a,_GameMode(a4)
 	bne.w	_LAB_31a04
 	pea	-1(a5)
 	move.w	#3,-(sp)
@@ -157,9 +157,9 @@ _LAB_31a28:
 	cmpi.b	#1,94(a3)
 	bne.w	_LAB_31a6e
 _LAB_31a4c:
-	cmpi.b	#1,_DAT_75b12(a4)
+	cmpi.b	#1,_GameMode(a4)
 	bne.w	_LAB_31a6e
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,20(a0)
 	beq.w	_LAB_31a6e
 	pea	-1(a5)
@@ -167,9 +167,9 @@ _LAB_31a4c:
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_31a6e:
-	cmpi.b	#1,_DAT_75b12(a4)
+	cmpi.b	#1,_GameMode(a4)
 	bne.w	_LAB_31a90
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,20(a0)
 	beq.w	_LAB_31a90
 	pea	-1(a5)
@@ -287,7 +287,7 @@ _LAB_31bce:
 	move.l	d6,-(sp)
 	move.l	a2,-(sp)
 	jsr	_FUN_32a52
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_31be4
 	movea.l	d6,a0
@@ -334,7 +334,7 @@ _LAB_31c34:
 	add.w	d5,d0
 	cmpi.w	#$c8,d0
 	ble.w	_LAB_31c4a
-	cmpi.b	#$a,_DAT_75b12(a4)
+	cmpi.b	#$a,_GameMode(a4)
 	beq.w	_LAB_31db2
 _LAB_31c4a:
 	move.l	_DAT_76c4c(a4),_DAT_779c8(a4)
@@ -355,7 +355,7 @@ _LAB_31c6c:
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
 	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
-	cmpi.b	#$a,_DAT_75b12(a4)
+	cmpi.b	#$a,_GameMode(a4)
 	lea	16(sp),sp
 	bne.w	_LAB_31d48
 	move.l	a2,-(sp)
@@ -450,7 +450,7 @@ _LAB_31d9a:
 	addq.w	#8,sp
 	bra.w	_LAB_31e10
 _LAB_31db2:
-	cmpi.b	#$a,_DAT_75b12(a4)
+	cmpi.b	#$a,_GameMode(a4)
 	bne.w	_LAB_31e10
 	cmpi.b	#$49,46(a2)
 	bne.w	_LAB_31dea

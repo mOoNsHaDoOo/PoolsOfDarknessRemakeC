@@ -41,10 +41,10 @@ void FUN_57542(WORD p1,WORD p2,WORD p3)
   cVar2 = FUN_572a6();
   if (cVar2 != '\0') {
     if (DAT_73f45 == '\0') {
-      pPVar1 = (Player *)FUN_51420(p1);
+      pPVar1 = (Player *)ResourceAddr(p1);
     }
     else {
-      pPVar1 = (Player *)FUN_51420((WORD)DAT_75720);
+      pPVar1 = (Player *)ResourceAddr((WORD)DAT_75720);
       pPVar1 = (Player *)FUN_51b80(pPVar1,p1);
     }
     MoveMem((UBYTE *)pPVar1,((UBYTE *)((UBYTE *)frame_ + 2)),2);

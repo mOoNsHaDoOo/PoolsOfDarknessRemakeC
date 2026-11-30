@@ -7,11 +7,11 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_75b12;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
 extern Player * volatile DAT_77918;
+extern volatile BYTE GameMode;
 
 /*
  * FUN_26128   [$26128, original module m26128]
@@ -20,7 +20,7 @@ extern Player * volatile DAT_77918;
 void FUN_26128(UBYTE *p1)
 
 {
-  if (DAT_75b12 == 5) {
+  if (GameMode == 5) {
     DrainLevels(*(Player **)(*(LONG *)(p1 + 0x40) + 0xc),1);
   }
   return;
@@ -33,7 +33,7 @@ void FUN_26128(UBYTE *p1)
 void FUN_26148(UBYTE *p1)
 
 {
-  if (DAT_75b12 == 5) {
+  if (GameMode == 5) {
     DrainLevels(*(Player **)(*(LONG *)(p1 + 0x40) + 0xc),2);
   }
   return;
@@ -63,7 +63,7 @@ void FUN_26174(UBYTE *p1)
   WORD p2;
   WORD p3;
   
-  if ((DAT_75b12 == 5) &&
+  if ((GameMode == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DAT_76ad2 = 9;
     cVar1 = SavingThrow(p1_00,4,0);
@@ -164,7 +164,7 @@ void FUN_262f6(UBYTE *p1)
   WORD p2;
   WORD p3;
   
-  if ((DAT_75b12 == 5) &&
+  if ((GameMode == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DAT_76ad2 = 9;
     cVar1 = SavingThrow(p1_00,4,0);

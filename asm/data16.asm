@@ -111,7 +111,7 @@
 	xdef	_DAT_757a2
 	xdef	_PartyList
 	xdef	_CurrentPlayer
-	xdef	_DAT_757ac
+	xdef	_GameVars
 	xdef	_DAT_757b0
 	xdef	_DAT_757b1
 	xdef	_RestTimeField
@@ -343,7 +343,7 @@ _PartyList:
 	ds.b	4
 _CurrentPlayer:
 	ds.b	4
-_DAT_757ac:
+_GameVars:
 	ds.b	4
 _DAT_757b0:
 	ds.b	1

@@ -13,13 +13,13 @@
 	xref	_ALV_70282
 	xref	_ALV_70714
 	xref	_ALV_7072c
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
+	xref	_DirDX
+	xref	_DirDY
 	xref	_DAT_71dc7
 	xref	_DAT_757a2
 	xref	_DAT_757ee
 	xref	_DAT_758e2
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_75b8e
 	xref	_DAT_76c50
 	xref	_DAT_76c51
@@ -132,19 +132,19 @@ _LAB_416c8:
 _LAB_416ca:
 	cmp.b	_DAT_76c52(a4),d2
 	bls.w	_LAB_415f6
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_41814
 	clr.b	_DAT_757a2(a4)
 	bra.w	_LAB_41800
 _LAB_416e4:
 	move.b	_DAT_757a2(a4),d0
 	ext.w	d0
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	_DAT_76c50(a4),d6
 	add.b	0(a0,d0.w),d6
 	move.b	_DAT_757a2(a4),d0
 	ext.w	d0
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	_DAT_76c51(a4),d7
 	add.b	0(a0,d0.w),d7
 	pea	-2(a5)
@@ -183,7 +183,7 @@ _LAB_4175a:
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	(sp)+,d1
@@ -200,7 +200,7 @@ _LAB_4175a:
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	(sp)+,d1

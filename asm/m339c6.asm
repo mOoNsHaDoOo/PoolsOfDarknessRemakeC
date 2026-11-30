@@ -18,7 +18,7 @@
 	xref	_ALV_70822
 	xref	_ALV_70846
 	xref	_CurrentPlayer
-	xref	_DAT_75b12
+	xref	_GameMode
 
 	section	text,code
 
@@ -201,7 +201,7 @@ _LAB_33bd4:
 	cmpi.b	#1,d3
 	bne.w	_LAB_33c0c
 _LAB_33bf4:
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	beq.w	_LAB_33c08
 	cmpi.b	#2,d3
 	beq.w	_LAB_33c06

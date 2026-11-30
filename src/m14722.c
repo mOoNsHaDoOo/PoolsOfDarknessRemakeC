@@ -7,8 +7,8 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_734ba;
 extern UBYTE * volatile DAT_7353a;
-extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_757c6;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1483a[];
 extern __far UBYTE LAB_14845;
 extern volatile UBYTE MenuEntries;
@@ -30,15 +30,15 @@ void FUN_14722(void)
   bVar3 = 0xff;
   while (bVar3 != 2) {
     puVar4 = &LAB_14845;
-    lVar1 = ByteToText((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
+    lVar1 = ByteToText((UWORD)GameVars->game_speed);
     lVar1 = FormatText((LONG)LAB_1483a /* "%s%s%s%s" */,(LONG)DAT_734ba,1,0x4843,(LONG)lVar1,puVar4);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),lVar1);
     SetMem(&MenuEntries,0x28,0xff);
     (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
-    if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
+    if (GameVars->game_speed != 0) {
       MenuAddEntry(0,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
     }
-    if (*(UBYTE *)(DAT_757ac + 0x12) < 9) {
+    if (GameVars->game_speed < 9) {
       MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
     }
     MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
@@ -56,10 +56,10 @@ void FUN_14722(void)
       }
     }
     if (bVar3 == 0) {
-      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + -1;
+      GameVars->game_speed--;
     }
     else if (bVar3 == 1) {
-      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + 1;
+      GameVars->game_speed++;
     }
   }
   return;

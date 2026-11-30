@@ -10,13 +10,8 @@ extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_7347a;
 extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e19;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern UBYTE DAT_75b2b;
 extern volatile UBYTE DAT_75b41;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile BYTE DAT_75f24;
 extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2e;
@@ -30,10 +25,15 @@ extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_7743c;
 extern volatile UBYTE DAT_77a0a;
 extern volatile UBYTE EclOpcode;
-extern volatile UWORD EclPC;
+extern volatile WORD EclPC;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_301e2[];
 extern __far UBYTE LAB_3046e;
 extern Player * volatile PartyList;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
+extern volatile BYTE SquareFlagsHere;
 
 /*
  * EclDispatch   [$2fdfa, original module m2fdfa]
@@ -232,16 +232,16 @@ void FUN_30118(void)
     strcpy((LONG)&DAT_75b2b,(LONG)LAB_301e2);
     DAT_75b41 = 0xff;
     DAT_74e19 = '\0';
-    DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
-    *(UBYTE *)(DAT_757ac + 0x21) = 0;
+    SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
+    GameVars->left_area = 0;
     DAT_74e14 = CurrentPlayer;
     RunEcl(DAT_772ce);
     if (DAT_74e19 == '\0') {
-      *(UBYTE *)(DAT_757ac + 0x16) = DAT_77a0a;
+      GameVars->unk_016 = DAT_77a0a;
     }
     if (DAT_74e19 == '\0') {
-      if (((DAT_7743c != 4) || (DAT_75b12 == 4)) || (DAT_75b12 == 4)) {
-        FUN_20192();
+      if (((DAT_7743c != 4) || (GameMode == 4)) || (GameMode == 4)) {
+        RedrawView();
       }
       DAT_74e19 = '\0';
       RunEcl(DAT_772c6);
@@ -251,7 +251,7 @@ void FUN_30118(void)
       }
     }
   } while (DAT_74e19 != '\0');
-  DAT_7743c = DAT_75b12;
+  DAT_7743c = GameMode;
   return;
 }
 

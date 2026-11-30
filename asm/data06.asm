@@ -23,6 +23,7 @@
 	xdef	_ALV_708ee
 	xdef	_ALV_708f4
 	xdef	_ALV_708fa
+	xdef	_ALV_70900
 	xdef	_ALV_70906
 	xdef	_ALV_7090c
 	xdef	_ALV_70912
@@ -50,7 +51,7 @@
 	xref	_FUN_4e340
 	xref	_RandomBelow
 	xref	_FUN_4e494
-	xref	_FUN_4e58c
+	xref	_PrintAtColour
 	xref	_ShowError
 	xref	_FUN_4e6aa
 	xref	_FUN_4ea98
@@ -71,7 +72,7 @@
 	xref	_FUN_4fcec
 	xref	_FUN_4fd9c
 	xref	_FUN_4fddc
-	xref	_FUN_505e6
+	xref	_DrawResourcePicture
 	xref	_FUN_50632
 	xref	_FUN_5070c
 	xref	_FUN_50890
@@ -82,7 +83,7 @@
 	xref	_FUN_5124e
 	xref	_FUN_51294
 	xref	_FUN_512a4
-	xref	_FUN_51420
+	xref	_ResourceAddr
 	xref	_FUN_5144c
 	xref	_FUN_519c2
 	xref	_FUN_51ad4
@@ -95,17 +96,17 @@
 	xref	_FUN_5277e
 	xref	_FUN_529c6
 	xref	_FUN_52abe
-	xref	_FUN_52d34
+	xref	_SetColourMode
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
-	xref	_FUN_53000
-	xref	_FUN_53362
-	xref	_FUN_533d8
+	xref	_CopyHiddenScreen
+	xref	_SelectDrawBuffer
+	xref	_LoadPaletteFile
 	xref	_FillRect
 	xref	_ScrollArea
-	xref	_FUN_53e88
-	xref	_FUN_53e98
-	xref	_FUN_53f12
+	xref	_SetPalette
+	xref	_SetPaletteSwap
+	xref	_ScreenHeight
 
 	section	__MERGED,data
 _ALV_70870:
@@ -117,7 +118,7 @@ _ALV_7087c:
 _ALV_70882:
 	jmp	_FUN_4e494
 _ALV_70888:
-	jmp	_FUN_4e58c
+	jmp	_PrintAtColour
 _ALV_7088e:
 	jmp	_ShowError
 _ALV_70894:
@@ -159,7 +160,7 @@ _ALV_708fa:
 _ALV_70900:
 	jmp	_FUN_4fddc
 _ALV_70906:
-	jmp	_FUN_505e6
+	jmp	_DrawResourcePicture
 _ALV_7090c:
 	jmp	_FUN_50632
 _ALV_70912:
@@ -181,7 +182,7 @@ _ALV_7093c:
 _ALV_70942:
 	jmp	_FUN_512a4
 _ALV_70948:
-	jmp	_FUN_51420
+	jmp	_ResourceAddr
 _ALV_7094e:
 	jmp	_FUN_5144c
 _ALV_70954:
@@ -207,26 +208,26 @@ _ALV_7098a:
 _ALV_70990:
 	jmp	_FUN_52abe
 _ALV_70996:
-	jmp	_FUN_52d34
+	jmp	_SetColourMode
 _ALV_7099c:
 	jmp	_SwapScreens
 _ALV_709a2:
 	jmp	_ShowFrontScreen
 _ALV_709a8:
-	jmp	_FUN_53000
+	jmp	_CopyHiddenScreen
 _ALV_709ae:
-	jmp	_FUN_53362
+	jmp	_SelectDrawBuffer
 _ALV_709b4:
-	jmp	_FUN_533d8
+	jmp	_LoadPaletteFile
 _ALV_709ba:
 	jmp	_FillRect
 _ALV_709c0:
 	jmp	_ScrollArea
 _ALV_709c6:
-	jmp	_FUN_53e88
+	jmp	_SetPalette
 _ALV_709cc:
-	jmp	_FUN_53e98
+	jmp	_SetPaletteSwap
 _ALV_709d2:
-	jmp	_FUN_53f12
+	jmp	_ScreenHeight
 
 	end

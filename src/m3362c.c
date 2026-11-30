@@ -11,7 +11,7 @@ extern UBYTE * volatile DAT_732d2;
 extern volatile LONG DAT_734e6;
 extern UBYTE * volatile DAT_757c2;
 extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_33946[];
 extern __far BYTE LAB_33947[];
 extern __far BYTE LAB_3394b[];
@@ -100,7 +100,7 @@ void FUN_3362c(WORD p1)
     else {
       ((UBYTE *)((UBYTE *)frame_ + 6))[0] = 0;
       cVar5 = FUN_3bdf0((*(Player * *)((UBYTE *)frame_ + 86)),((UBYTE *)((UBYTE *)frame_ + 6)));
-      if (DAT_75b12 == '\n') {
+      if (GameMode == '\n') {
         sVar3 = StrLength((LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
         if (sVar3 < 8) {
           if (cVar5 == 1) {

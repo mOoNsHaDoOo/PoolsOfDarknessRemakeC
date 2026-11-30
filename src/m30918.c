@@ -21,11 +21,11 @@ void PlayTitleIntro(void)
   WORD p4;
   
   FUN_27034(5);
-  FUN_53362(0);
+  SelectDrawBuffer(0);
   FUN_2c57e((UBYTE *)0x0);
   FUN_3faf0(0xe);
   FUN_2c166(0x31);
-  FUN_59bca();
+  HidePointer();
   p2_00 = 0;
   do {
     p4 = 1;
@@ -40,7 +40,7 @@ void PlayTitleIntro(void)
     FUN_3084e((LONG)p1,p2,p3,p4);
     cVar1 = FUN_307cc(10);
     if (cVar1 == 0x1b) {
-      FUN_59c0e();
+      ShowPointer();
       return;
     }
     if (cVar1 != ' ') {

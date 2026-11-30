@@ -28,7 +28,7 @@
 	xref	_DAT_74e2c
 	xref	_DAT_757c6
 	xref	_MenuEntries
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_772d0
 	xref	_DAT_77934
 	xref	_DAT_77ae9
@@ -286,7 +286,7 @@ _LAB_3702c:
 _LAB_37034:
 	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	clr.b	_DAT_75b12(a4)
+	clr.b	_GameMode(a4)
 	bra.w	_LAB_36dba
 _LAB_37044:
 	dc.b	$70,$74,$79,$00

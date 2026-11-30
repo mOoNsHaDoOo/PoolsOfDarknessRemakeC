@@ -6,13 +6,13 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG Combatants;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_76952;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
 extern Player * volatile DAT_77918;
 extern volatile BYTE DAT_7791c;
+extern volatile BYTE GameMode;
 
 /*
  * FUN_25684   [$25684, original module m25684]
@@ -110,7 +110,7 @@ void FUN_25756(Player *p1,WORD p2,WORD p3,WORD p4)
       else {
         p1->control = 0xb2;
       }
-      if (DAT_75b12 == 5) {
+      if (GameMode == 5) {
         p1->turn->target = (Player *)0x0;
         bVar1 = CombatantSize(p1);
         p5 = (UWORD)bVar1;

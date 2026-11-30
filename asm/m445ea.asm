@@ -20,7 +20,7 @@
 	xref	_ALV_705d0
 	xref	_ALV_70a20
 	xref	_DAT_7250a
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_76ae0
 
 	section	text,code
@@ -161,7 +161,7 @@ _CastSpellMessage:
 	movem.l	d2/a2,-(sp)
 	movea.l	12(sp),a2
 	move.b	21(sp),d2
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_4479c
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)

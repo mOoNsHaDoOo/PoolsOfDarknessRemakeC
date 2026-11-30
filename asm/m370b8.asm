@@ -14,9 +14,9 @@
 	xref	_ALV_70a74
 	xref	_DAT_74e24
 	xref	_PartyList
-	xref	_DAT_757ac
-	xref	_DAT_75b12
-	xref	_DAT_75f20
+	xref	_GameVars
+	xref	_GameMode
+	xref	_PartyX
 	xref	_DAT_75f2c
 	xref	_DAT_75f2e
 	xref	_DAT_76e96
@@ -34,7 +34,7 @@ _FUN_370b8:
 	movem.l	d2-d4/a2,-(sp)
 	move.w	8(a5),d2
 	move.w	#$400,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	addq.l	#1,a0
 	move.l	a0,-(sp)
 	move.w	d2,-(sp)
@@ -49,7 +49,7 @@ _LAB_370e2:
 _LAB_370e4:
 	move.b	d0,d3
 	move.w	#6,-(sp)
-	pea	_DAT_75f20(a4)
+	pea	_PartyX(a4)
 	move.w	d2,-(sp)
 	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#6,d0
@@ -81,7 +81,7 @@ _LAB_37126:
 	or.w	d1,d0
 	move.b	d0,d3
 	move.w	#1,-(sp)
-	pea	_DAT_75b12(a4)
+	pea	_GameMode(a4)
 	move.w	d2,-(sp)
 	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#1,d0

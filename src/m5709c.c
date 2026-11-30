@@ -22,7 +22,7 @@ extern UBYTE * volatile DAT_77f86;
 void CloseAudio(void)
 
 {
-  FUN_5726e();
+  SoundStopAll();
   CloseDevice(DAT_77f86);
   return;
 }
@@ -105,13 +105,13 @@ void FUN_57410(WORD p1,WORD p2,WORD p3)
       p2_01 = p2_01 >> (uVar1 & 0x3f);
     }
   }
-  FUN_572d0(p1,p2_01,p3);
+  SoundTone(p1,p2_01,p3);
   return;
 }
 
 /*
  * FUN_574ba   [$574ba, original module m5709c]
- * called from: FUN_3fa6c, FUN_58a8a, ShowError
+ * called from: FUN_3fa6c, ShowError, WaitGadgetEvent
  */
 void FUN_574ba(void)
 
@@ -119,14 +119,14 @@ void FUN_574ba(void)
   LONG lVar1;
   LONG lVar2;
   
-  FUN_5726e();
-  FUN_572d0(0,0x2f8,0x7f);
+  SoundStopAll();
+  SoundTone(0,0x2f8,0x7f);
   lVar1 = FUN_54424();
   while( true ) {
     lVar2 = FUN_54424();
     if (lVar1 + 8 <= lVar2) break;
     FUN_59a70();
   }
-  FUN_5726e();
+  SoundStopAll();
   return;
 }

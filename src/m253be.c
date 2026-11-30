@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_75b12;
 extern volatile WORD DAT_76ad0;
+extern volatile BYTE GameMode;
 extern ItemType * volatile ItemTypes;
 
 /*
@@ -55,7 +55,7 @@ void FUN_25442(Player *p1,WORD p2,WORD p3,WORD p4)
     p1->ability[AB_INT].current = 3;
     p1->ability[AB_WIS].current = 3;
     PlayerMessage(p1,"loses intellect",10,1);
-    if ((DAT_75b12 == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
+    if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       FUN_29a4c(p1,(UWORD)p1->turn->spell);
       p1->turn->spell = 0;

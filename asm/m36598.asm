@@ -67,7 +67,7 @@ _ReadMonsterRecord:
 	move.w	d3,-(sp)
 	pea	-628(a5)
 	move.l	-632(a5),-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _FUN_5535e
+	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
 	move.w	#$194,-(sp)
 	move.l	a3,-(sp)
 	pea	-628(a5)
@@ -83,7 +83,7 @@ _ReadMonsterRecord:
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	lea	58(sp),sp
 	move.w	82(a3),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	move.w	d0,82(a3)
 	moveq	#0,d7
 	addq.w	#2,sp
@@ -94,7 +94,7 @@ _LAB_36656:
 	ext.l	d0
 	add.l	d0,d0
 	move.w	76(a3,d0.l),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	move.b	d7,d1
 	ext.w	d1
 	ext.l	d1
@@ -106,16 +106,16 @@ _LAB_36676:
 	cmpi.b	#2,d7
 	ble.w	_LAB_36656
 	move.l	68(a3),-(sp)
-	jsr	_ALV_70a32(a4)                     ; far call -> _FUN_55642
+	jsr	_ALV_70a32(a4)                     ; far call -> _SwapLong
 	move.l	d0,68(a3)
 	move.l	72(a3),-(sp)
-	jsr	_ALV_70a32(a4)                     ; far call -> _FUN_55642
+	jsr	_ALV_70a32(a4)                     ; far call -> _SwapLong
 	move.l	d0,72(a3)
 	move.w	84(a3),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	move.w	d0,84(a3)
 	move.w	86(a3),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	move.w	d0,86(a3)
 	move.w	#$194,d3
 	move.b	#1,_DAT_772d1(a4)
@@ -158,7 +158,7 @@ _LAB_36700:
 	clr.l	6(a0)
 	movea.l	d2,a0
 	move.w	2(a0),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	movea.l	d2,a0
 	move.w	d0,2(a0)
 	addq.w	#6,d3
@@ -210,10 +210,10 @@ _LAB_3678c:
 	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
 	clr.l	66(a2)
 	move.w	56(a2),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	move.w	d0,56(a2)
 	move.w	60(a2),-(sp)
-	jsr	_ALV_70a2c(a4)                     ; far call -> _FUN_5563a
+	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
 	move.w	d0,60(a2)
 	addi.w	#$14,d3
 	cmpi.w	#1,d5

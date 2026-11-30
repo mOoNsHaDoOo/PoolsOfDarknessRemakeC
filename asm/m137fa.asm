@@ -26,8 +26,8 @@
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
 	xref	_PartyList
-	xref	_DAT_757ac
-	xref	_DAT_75b12
+	xref	_GameVars
+	xref	_GameMode
 	xref	_DAT_75b81
 	xref	_DAT_75cf2
 	xref	_DAT_75cf3
@@ -157,7 +157,7 @@ _FUN_138e2:
 	movem.l	d2-d4,-(sp)
 	moveq	#0,d3
 	moveq	#0,d4
-	move.b	#5,_DAT_75b12(a4)
+	move.b	#5,_GameMode(a4)
 	lea	_FUN_1980a,a0
 	move.l	a0,_DAT_75cf8(a4)
 	jsr	_ALV_7003c(a4)                     ; far call -> _FUN_1bffc
@@ -196,7 +196,7 @@ _LAB_13950:
 	addq.w	#4,sp
 	bra.w	_LAB_13950
 _LAB_1396a:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	clr.b	46(a0)
 	jsr	_FUN_137fa(pc)
 	move.l	_DAT_75d00(a4),-6(a5)

@@ -6,11 +6,11 @@
 
 	xdef	_LAB_4bdf0
 	xdef	_LAB_4bdf5
-	xref	_FUN_4bd9a
+	xref	_LoadAreaMap
 
 	section	text,code
 
-; _FUN_4bd9a [$4bd9a-$4bdf0] is implemented in C (src/)
+; _LoadAreaMap [$4bd9a-$4bdf0] is implemented in C (src/)
 _LAB_4bdf0:
 	dc.b	'GEO1',0
 _LAB_4bdf5:

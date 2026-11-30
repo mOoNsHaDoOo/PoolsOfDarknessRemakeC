@@ -50,27 +50,27 @@
 	xdef	_DAT_70ce6
 	xdef	_DAT_70d21
 	xdef	_DAT_70d42
-	xref	_FUN_58778
-	xref	_FUN_587b0
-	xref	_FUN_587c6
-	xref	_FUN_589be
-	xref	_FUN_58a1a
-	xref	_FUN_58a8a
-	xref	_FUN_58cd6
-	xref	_FUN_58cf0
+	xref	_SetGadgetClass
+	xref	_BeginGadgets
+	xref	_AddUiGadget
+	xref	_DrawGadgets
+	xref	_RunGadgets
+	xref	_WaitGadgetEvent
+	xref	_EndGadgets
+	xref	_GadgetMessage
 	xref	_FUN_5951a
-	xref	_FUN_59b56
+	xref	_StartInput
 	xref	_CloseInput
-	xref	_FUN_59bca
-	xref	_FUN_59c0e
-	xref	_FUN_59c72
+	xref	_HidePointer
+	xref	_ShowPointer
+	xref	_GetMouseClick
 	xref	_FUN_59d18
-	xref	_FUN_59db6
+	xref	_SetPointerImage
 	xref	_KeyPressed
 	xref	_GetKey
 	xref	_OpenConsole
 	xref	_FUN_5a2de
-	xref	_FUN_5a362
+	xref	_VirtualToPixel
 	xref	_FUN_5a3a4
 	xref	_FUN_5a3dc
 	xref	_FUN_5a45c
@@ -112,37 +112,37 @@
 
 	section	__MERGED,data
 _ALV_70b40:
-	jmp	_FUN_58778
+	jmp	_SetGadgetClass
 _ALV_70b46:
-	jmp	_FUN_587b0
+	jmp	_BeginGadgets
 _ALV_70b4c:
-	jmp	_FUN_587c6
+	jmp	_AddUiGadget
 _ALV_70b52:
-	jmp	_FUN_589be
+	jmp	_DrawGadgets
 _ALV_70b58:
-	jmp	_FUN_58a1a
+	jmp	_RunGadgets
 _ALV_70b5e:
-	jmp	_FUN_58a8a
+	jmp	_WaitGadgetEvent
 _ALV_70b64:
-	jmp	_FUN_58cd6
+	jmp	_EndGadgets
 _ALV_70b6a:
-	jmp	_FUN_58cf0
+	jmp	_GadgetMessage
 _ALV_70b70:
 	jmp	_FUN_5951a
 _ALV_70b76:
-	jmp	_FUN_59b56
+	jmp	_StartInput
 _ALV_70b7c:
 	jmp	_CloseInput
 _ALV_70b82:
-	jmp	_FUN_59bca
+	jmp	_HidePointer
 _ALV_70b88:
-	jmp	_FUN_59c0e
+	jmp	_ShowPointer
 _ALV_70b8e:
-	jmp	_FUN_59c72
+	jmp	_GetMouseClick
 _ALV_70b94:
 	jmp	_FUN_59d18
 _ALV_70b9a:
-	jmp	_FUN_59db6
+	jmp	_SetPointerImage
 _ALV_70ba0:
 	jmp	_KeyPressed
 _ALV_70ba6:
@@ -152,7 +152,7 @@ _ALV_70bac:
 _ALV_70bb2:
 	jmp	_FUN_5a2de
 _ALV_70bb8:
-	jmp	_FUN_5a362
+	jmp	_VirtualToPixel
 _ALV_70bbe:
 	jmp	_FUN_5a3a4
 _ALV_70bc4:

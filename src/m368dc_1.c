@@ -7,12 +7,12 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71fa3;
-extern volatile LONG DAT_757ac;
 extern volatile WORD DAT_75f2c;
 extern volatile WORD DAT_75f2e;
 extern volatile UBYTE DAT_779e0;
-extern volatile BYTE DAT_77ae8;
+extern volatile UBYTE DAT_77ae8;
 extern volatile UBYTE DAT_77ae9;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_36b72;
 extern Player * volatile PartyList;
 
@@ -23,7 +23,7 @@ extern Player * volatile PartyList;
 void FUN_36a78(LONG p1)
 
 {
-  DAT_77ae8 = *(BYTE *)(DAT_757ac + 0x3a);
+  DAT_77ae8 = GameVars->unk_03a;
   DAT_779e0 = DAT_77ae9;
   FUN_4fa6e(0x53,(UBYTE *)p1,0,FUN_368dc);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
@@ -35,19 +35,19 @@ void FUN_36a78(LONG p1)
     }
   }
   CurrentPlayer = PartyList;
-  if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
-    FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)*(UBYTE *)(DAT_757ac + 0x3a)]);
+  if (GameVars->unk_022 == 0) {
+    FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
   }
   else if (0 < DAT_75f2c) {
-    FUN_4bd9a((UWORD)*(UBYTE *)(DAT_757ac + 0x13));
-    FUN_4bcf6(DAT_75f2c,DAT_75f2e);
+    LoadAreaMap((UWORD)GameVars->unk_013);
+    LoadWallSet(DAT_75f2c,DAT_75f2e);
   }
-  if (DAT_77ae8 != *(BYTE *)(DAT_757ac + 0x3a)) {
-    if (*(BYTE *)(DAT_757ac + 0x3a) == 4) {
+  if (DAT_77ae8 != GameVars->unk_03a) {
+    if (GameVars->unk_03a == 4) {
       FUN_4e1bc(0);
     }
     else {
-      FUN_4e1bc((UWORD)*(UBYTE *)(DAT_757ac + 0x3a));
+      FUN_4e1bc((UWORD)GameVars->unk_03a);
     }
   }
   return;

@@ -24,26 +24,26 @@
 	xref	_ALV_70348
 	xref	_ALV_70906
 	xref	_ALV_70bee
-	xref	_DAT_757ac
+	xref	_GameVars
 
 	section	text,code
 
 ;----------------------------------------------------------------------
 ; _FUN_3cfc4   [$3cfc4]
-; called from: $70566, _EclCombat, _EclProgram, _FUN_2e46a, _FUN_2f792, _FUN_3c992
+; called from: $70566, _EclCombat, _EclProgram, _FUN_2e46a, _FUN_2f792, _MoveOverland
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3cfc4:
 	move.w	#4,-(sp)
 	move.w	#4,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	37(a0),d0
 	addq.w	#1,d0
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	38(a0),d0
 	addq.w	#1,d0
@@ -53,21 +53,21 @@ _FUN_3cfc4:
 	jsr	_ALV_70348(a4)                     ; far call -> _FUN_2c956
 	move.w	#$1d,-(sp)
 	clr.w	-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	37(a0),d0
 	addq.w	#1,d0
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	38(a0),d0
 	addq.w	#1,d0
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	lea	16(sp),sp
 	rts
 

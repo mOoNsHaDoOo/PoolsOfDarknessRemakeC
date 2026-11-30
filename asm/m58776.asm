@@ -6,19 +6,19 @@
 
 	xdef	_LAB_589a0
 	xref	_FUN_58776
-	xref	_FUN_58778
-	xref	_FUN_587b0
-	xref	_FUN_587c6
+	xref	_SetGadgetClass
+	xref	_BeginGadgets
+	xref	_AddUiGadget
 
 	section	text,code
 
 ; _FUN_58776 [$58776-$58778] is implemented in C (src/)
 
-; _FUN_58778 [$58778-$587b0] is implemented in C (src/)
+; _SetGadgetClass [$58778-$587b0] is implemented in C (src/)
 
-; _FUN_587b0 [$587b0-$587c6] is implemented in C (src/)
+; _BeginGadgets [$587b0-$587c6] is implemented in C (src/)
 
-; _FUN_587c6 [$587c6-$589a0] is implemented in C (src/)
+; _AddUiGadget [$587c6-$589a0] is implemented in C (src/)
 _LAB_589a0:
 	dc.b	'To many dialog items (%d/%d)',0
 	dc.b	$00

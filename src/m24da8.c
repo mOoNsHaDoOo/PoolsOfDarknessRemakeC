@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern volatile BYTE GameMode;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -30,7 +30,7 @@ void FUN_24da8(Player *p1,UBYTE *p2)
     else {
       DAT_76ad2 = 0;
       DamagePlayer(p1,1,0,0);
-      if (DAT_75b12 != 5) {
+      if (GameMode != 5) {
         FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
       }
     }
@@ -103,7 +103,7 @@ void FUN_24f36(Player *p1,WORD p2,WORD p3,WORD p4)
   if ((BYTE)p4 == '\0') {
     AddEffect(p1,0x19,1,0xc,0);
   }
-  else if (DAT_75b12 == 5) {
+  else if (GameMode == 5) {
     RemoveEffect(p1,0x19,(Player *)0x0);
   }
   return;

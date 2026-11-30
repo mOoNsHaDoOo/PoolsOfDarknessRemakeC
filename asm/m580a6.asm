@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_LAB_580a6
-	xdef	_FUN_581e4
-	xdef	_FUN_584a0
-	xdef	_FUN_58642
-	xdef	_FUN_586be
+	xdef	_GadgetHandler3
+	xdef	_GadgetHandler5
+	xdef	_GadgetHandler6
+	xdef	_GadgetHandler7
 	xdef	_LAB_58756
 	xref	_FUN_56ed0
-	xref	_FUN_577aa
-	xref	_FUN_578c2
-	xref	_FUN_580aa
-	xref	_FUN_5836e
-	xref	_FUN_5871c
+	xref	_DrawGadgetFrame
+	xref	_GadgetDefaultHandler
+	xref	_GadgetHandler2
+	xref	_GadgetHandler4
+	xref	_InitGadgets
 	xref	_ALV_70888
 	xref	_ALV_7090c
 	xref	_ALV_70bb8
@@ -23,20 +23,20 @@
 	xref	_ALV_70bc4
 	xref	_ALV_70bee
 	xref	_DAT_73f4a
-	xref	_DAT_77f8a
+	xref	_GadgetTable
 
 	section	text,code
 _LAB_580a6:
 	dc.b	$25,$63,$00,$00
 
-; _FUN_580aa [$580aa-$581e4] is implemented in C (src/)
+; _GadgetHandler2 [$580aa-$581e4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_581e4   [$581e4]
-; called from: $73f4e, _FUN_580aa, _FUN_5836e
+; _GadgetHandler3   [$581e4]
+; called from: $73f4e, _GadgetHandler2, _GadgetHandler4
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_581e4:
+_GadgetHandler3:
 	link.w	a5,#$fff8
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -48,7 +48,7 @@ _FUN_581e4:
 _LAB_58202:
 	move.w	#$10,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_577aa
+	jsr	_DrawGadgetFrame
 	addq.w	#6,sp
 	bra.w	_LAB_58368
 _LAB_58212:
@@ -95,7 +95,7 @@ _LAB_58280:
 	pea	-2(a5)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	cmp.w	-2(a5),d3
 	lea	12(sp),sp
 	blt.w	_LAB_582a4
@@ -152,12 +152,12 @@ _LAB_5830e:
 	move.w	d2,-(sp)
 	move.w	#4,-(sp)
 	move.l	a3,-(sp)
-	jsr	_FUN_580aa
+	jsr	_GadgetHandler2
 	tst.l	4(a2)
 	lea	10(sp),sp
 	beq.w	_LAB_58340
 	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
+	sub.l	_GadgetTable(a4),d0
 	asr.l	#5,d0
 	move.w	d0,-(sp)
 	movea.l	4(a2),a0
@@ -170,7 +170,7 @@ _LAB_58342:
 	move.w	d3,-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2
+	jsr	_GadgetDefaultHandler
 	lea	10(sp),sp
 	bra.w	_LAB_5821e
 _LAB_58356:
@@ -185,14 +185,14 @@ _LAB_58368:
 	moveq	#0,d0
 	bra.w	_LAB_5821e
 
-; _FUN_5836e [$5836e-$584a0] is implemented in C (src/)
+; _GadgetHandler4 [$5836e-$584a0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_584a0   [$584a0]
-; called from: $73f56, _FUN_584a0
+; _GadgetHandler5   [$584a0]
+; called from: $73f56, _GadgetHandler5
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_584a0:
+_GadgetHandler5:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -284,7 +284,7 @@ _LAB_58582:
 	move.w	-2(a5),-(sp)
 	move.w	#2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_584a0(pc)
+	jsr	_GadgetHandler5(pc)
 	tst.w	d0
 	lea	10(sp),sp
 	beq.w	_LAB_585a0
@@ -335,7 +335,7 @@ _LAB_585f8:
 	move.w	d7,-(sp)
 	move.w	d6,-(sp)
 	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
+	sub.l	_GadgetTable(a4),d0
 	asr.l	#5,d0
 	move.w	d0,-(sp)
 	movea.l	4(a2),a0
@@ -348,7 +348,7 @@ _LAB_58616:
 	move.w	d6,-(sp)
 	move.w	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2
+	jsr	_GadgetDefaultHandler
 	lea	10(sp),sp
 	bra.w	_LAB_584ca
 _LAB_5862a:
@@ -364,11 +364,11 @@ _LAB_5863c:
 	bra.w	_LAB_584ca
 
 ;----------------------------------------------------------------------
-; _FUN_58642   [$58642]
+; _GadgetHandler6   [$58642]
 ; called from: $73f5a
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_58642:
+_GadgetHandler6:
 	movem.l	d2/a2,-(sp)
 	movea.l	12(sp),a2
 	move.w	16(sp),d2
@@ -400,7 +400,7 @@ _LAB_5868a:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	12(sp),sp
 	bra.w	_LAB_586ba
 _LAB_5869e:
@@ -408,7 +408,7 @@ _LAB_5869e:
 	move.w	20(sp),-(sp)
 	move.w	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2
+	jsr	_GadgetDefaultHandler
 	lea	10(sp),sp
 	bra.w	_LAB_5866a
 _LAB_586b4:
@@ -420,11 +420,11 @@ _LAB_586ba:
 	bra.w	_LAB_5866a
 
 ;----------------------------------------------------------------------
-; _FUN_586be   [$586be]
+; _GadgetHandler7   [$586be]
 ; called from: $73f5e
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_586be:
+_GadgetHandler7:
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	16(sp),a2
 	move.w	20(sp),d2
@@ -438,7 +438,7 @@ _FUN_586be:
 	bne.w	_LAB_586fe
 	move.w	d3,-(sp)
 	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
+	sub.l	_GadgetTable(a4),d0
 	asr.l	#5,d0
 	move.w	d0,-(sp)
 	movea.l	4(a2),a0
@@ -457,11 +457,11 @@ _LAB_58708:
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2
+	jsr	_GadgetDefaultHandler
 	lea	10(sp),sp
 	bra.w	_LAB_586f8
 
-; _FUN_5871c [$5871c-$58756] is implemented in C (src/)
+; _InitGadgets [$5871c-$58756] is implemented in C (src/)
 _LAB_58756:
 	dc.b	'Insufficient memory in DLInit'
 	dc.b	$0a,$00,$00

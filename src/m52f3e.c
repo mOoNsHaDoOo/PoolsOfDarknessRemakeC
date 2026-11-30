@@ -5,9 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD ClipBottom;
+extern volatile WORD ClipLeft;
+extern volatile WORD ClipRight;
+extern volatile WORD ClipTop;
+extern volatile BYTE Colours32;
 extern volatile BYTE DAT_738d8;
-extern volatile BYTE DAT_738e2;
-extern volatile UWORD DAT_7398c;
 extern volatile UBYTE DAT_73a0c;
 extern UBYTE DAT_73a0d;
 extern UBYTE DAT_73d0d;
@@ -19,10 +22,6 @@ extern volatile BYTE DAT_755b2;
 extern volatile ULONG DAT_755e8;
 extern volatile ULONG DAT_755ec;
 extern UBYTE * volatile DAT_755f0;
-extern volatile WORD DAT_77de8;
-extern volatile WORD DAT_77dea;
-extern volatile WORD DAT_77dec;
-extern volatile WORD DAT_77dee;
 extern volatile ULONG DAT_77f06;
 extern volatile ULONG DAT_77f0e;
 extern volatile ULONG DAT_77f12;
@@ -32,26 +31,27 @@ extern volatile ULONG DAT_77f1e;
 extern volatile WORD DAT_77f3a;
 extern volatile LONG DAT_77f42;
 extern __far BYTE LAB_5341a[];
+extern volatile UWORD Palette;
 
 /*
- * FUN_52f3e   [$52f3e, original module m52f3e]
+ * ResumeDisplay   [$52f3e, original module m52f3e]
  * called from: FUN_4e220
  */
-void FUN_52f3e(void)
+void ResumeDisplay(void)
 
 {
   if (DAT_738d8 != '\0') {
     OpenDisplay();
   }
-  FUN_55110();
+  ResetClipRect();
   return;
 }
 
 /*
- * FUN_52f8e   [$52f8e, original module m52f3e]
+ * SuspendDisplay   [$52f8e, original module m52f3e]
  * called from: FUN_4e276
  */
-void FUN_52f8e(void)
+void SuspendDisplay(void)
 
 {
   if (DAT_738d8 == '\0') {
@@ -72,7 +72,7 @@ void FUN_52f98(void)
 
 /*
  * SwapScreens   [$52f9c, original module m52f3e]
- * called from: FUN_2c5e8, FUN_2c76c, FUN_52f98, FUN_5320a, FUN_53e98
+ * called from: FUN_2c5e8, FUN_2c76c, FUN_52f98, FUN_5320a, SetPaletteSwap
  */
 void SwapScreens(void)
 
@@ -104,10 +104,10 @@ void ShowFrontScreen(void)
 }
 
 /*
- * FUN_53000   [$53000, original module m52f3e]
+ * CopyHiddenScreen   [$53000, original module m52f3e]
  * called from: FUN_2c53c, FUN_5320a
  */
-void FUN_53000(void)
+void CopyHiddenScreen(void)
 
 {
   if (DAT_755b2 == '\0') {
@@ -119,7 +119,7 @@ void FUN_53000(void)
             (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],8000);
     MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],
             (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    if (DAT_738e2 != '\0') {
+    if (Colours32 != '\0') {
       MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],
               (UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],8000);
     }
@@ -133,7 +133,7 @@ void FUN_53000(void)
             (UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],8000);
     MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],
             (UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],8000);
-    if (DAT_738e2 != '\0') {
+    if (Colours32 != '\0') {
       MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],
               (UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],8000);
     }
@@ -148,7 +148,7 @@ void FUN_5320a(void)
 
 {
   SwapScreens();
-  FUN_53000();
+  CopyHiddenScreen();
   return;
 }
 
@@ -166,7 +166,7 @@ void FUN_53214(void)
   else {
     iVar1 = 1 - DAT_755b0;
   }
-  if (DAT_738e2 == '\0') {
+  if (Colours32 == '\0') {
     FUN_55402((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
               (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
               (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
@@ -186,10 +186,10 @@ void FUN_53214(void)
 }
 
 /*
- * FUN_53362   [$53362, original module m52f3e]
+ * SelectDrawBuffer   [$53362, original module m52f3e]
  * called from: AskForDisk, FUN_2c53c, FUN_2c5e8, FUN_2f7ec, FUN_4e6aa, FUN_4ed1c, FUN_4ed36, FUN_4ed8a ...
  */
-void FUN_53362(WORD p1)
+void SelectDrawBuffer(WORD p1)
 
 {
   if (((BYTE)p1 != '\0') != (UBYTE)DAT_755b2) {
@@ -200,20 +200,20 @@ void FUN_53362(WORD p1)
 }
 
 /*
- * FUN_5338a   [$5338a, original module m52f3e]
+ * DrawingHidden   [$5338a, original module m52f3e]
  * called from: AskForDisk, ShowError
  */
-BYTE FUN_5338a(void)
+BYTE DrawingHidden(void)
 
 {
   return DAT_755b2;
 }
 
 /*
- * FUN_53392   [$53392, original module m52f3e]
- * called from: FUN_533d8
+ * ReadPaletteFile   [$53392, original module m52f3e]
+ * called from: LoadPaletteFile
  */
-LONG FUN_53392(WORD p1)
+LONG ReadPaletteFile(WORD p1)
 
 {
   WORD sVar2;
@@ -234,10 +234,10 @@ LONG FUN_53392(WORD p1)
 }
 
 /*
- * FUN_533d8   [$533d8, original module m52f3e]
+ * LoadPaletteFile   [$533d8, original module m52f3e]
  * called from: FUN_2d8a0
  */
-void FUN_533d8(WORD p1,LONG p2)
+void LoadPaletteFile(WORD p1,LONG p2)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
@@ -245,13 +245,13 @@ void FUN_533d8(WORD p1,LONG p2)
   strcpy((LONG)auStack_53,p2);
   DAT_73a0c = 0;
   FUN_56768(auStack_53,(LONG)LAB_5341a /* "FON" */,1);
-  FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,FUN_53392);
+  FUN_4fa6e((WORD)(BYTE)p1,auStack_53,0,ReadPaletteFile);
   return;
 }
 
 /*
  * FUN_5341e   [$5341e, original module m52f3e]
- * called from: FUN_53470
+ * called from: PlotPixel
  */
 void FUN_5341e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -295,19 +295,19 @@ void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   UBYTE *p1_00;
   
   sVar2 = p5;
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  FUN_5a362(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
-  if (p1 < DAT_77dea) {
-    p1 = DAT_77dea;
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  VirtualToPixel(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
+  if (p1 < ClipTop) {
+    p1 = ClipTop;
   }
-  if (p2 < DAT_77dee) {
-    p2 = DAT_77dee;
+  if (p2 < ClipLeft) {
+    p2 = ClipLeft;
   }
-  if (DAT_77de8 < p3) {
-    p3 = DAT_77de8;
+  if (ClipBottom < p3) {
+    p3 = ClipBottom;
   }
-  if (DAT_77dec < p4) {
-    p4 = DAT_77dec;
+  if (ClipRight < p4) {
+    p4 = ClipRight;
   }
   if ((p1 < p3) && (p2 < p4)) {
     lVar1 = (&DAT_77f06)[(WORD)DAT_755b0];
@@ -355,10 +355,10 @@ void DrawRect(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_53804   [$53804, original module m52f3e]
+ * ScrollScreenRows   [$53804, original module m52f3e]
  * called from: ScrollArea
  */
-void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
+void ScrollScreenRows(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD iVar1;
@@ -366,12 +366,12 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
   
   if (p3 < 1) {
     iVar1 = p3 + p2;
-    FUN_55568((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p2 * 0x28,
-              (p1 - iVar1) + 1,-0x28);
-    if (DAT_738e2 != '\0') {
+    ScrollPlanes((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
+                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
+                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
+                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p2 * 0x28,
+                 (p1 - iVar1) + 1,-0x28);
+    if (Colours32 != '\0') {
       MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
               (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)((p1 - p3) * 0x28))
               ,(p1 - iVar1) * 0x28 + 0x28);
@@ -379,12 +379,12 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
   }
   else {
     iVar1 = p3 + p1;
-    FUN_55568((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p1 * 0x28,
-              (p2 - iVar1) + 1,0x28);
-    if (DAT_738e2 != '\0') {
+    ScrollPlanes((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
+                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
+                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
+                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p1 * 0x28,
+                 (p2 - iVar1) + 1,0x28);
+    if (Colours32 != '\0') {
       MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(iVar1 * 0x28)),
               (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
               (p2 - iVar1) * 0x28 + 0x28);
@@ -392,11 +392,11 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
   }
   if (-1 < p4) {
     if (p3 < 1) {
-      sVar2 = FUN_53f18();
+      sVar2 = ScreenWidth();
       FillRect(p1,0,p1 - p3,sVar2,p4);
     }
     else {
-      sVar2 = FUN_53f18();
+      sVar2 = ScreenWidth();
       FillRect(p2 - p3,0,p2,sVar2,p4);
     }
   }
@@ -415,20 +415,20 @@ void ScrollArea(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   WORD sVar2;
   
   p4_00 = p7;
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  FUN_5a362(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  VirtualToPixel(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
   FUN_5a3dc(p1,p2,p5,p6,(UBYTE *)&p5,(UBYTE *)&p6);
   p5 -= p1;
   p6 -= p2;
   p1 = FUN_55ffe(0,p1);
   p2 = FUN_55ffe(0,p2);
-  sVar2 = FUN_53f12();
+  sVar2 = ScreenHeight();
   p3 = FUN_55fe2(p3,sVar2);
-  sVar2 = FUN_53f18();
+  sVar2 = ScreenWidth();
   p4 = FUN_55fe2(p4,sVar2);
   if ((p1 < p3) && (p2 < p4)) {
-    if ((p6 == 0) && ((p2 == 0 && (sVar2 = FUN_53f18(), sVar2 == p4)))) {
-      FUN_53804(p1,p3,p5,p4_00);
+    if ((p6 == 0) && ((p2 == 0 && (sVar2 = ScreenWidth(), sVar2 == p4)))) {
+      ScrollScreenRows(p1,p3,p5,p4_00);
     }
     else {
       lVar1 = (&DAT_77f06)[(WORD)DAT_755b0];
@@ -441,51 +441,51 @@ void ScrollArea(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 }
 
 /*
- * FUN_53b3a   [$53b3a, original module m52f3e]
+ * BlitScreenBox   [$53b3a, original module m52f3e]
  */
-void FUN_53b3a(WORD p1,WORD p2,WORD p3,WORD p4)
+void BlitScreenBox(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD p2_00;
   UWORD p3_00;
   
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  FUN_5a362(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  VirtualToPixel(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
   p2_00 = p3 - p1;
   p3_00 = (p4 + 7 >> 3) - (p2 >> 3);
   if ((0 < p2_00) && (0 < (WORD)p3_00)) {
-    FUN_53f88(p1,p2);
+    SetDrawPos(p1,p2);
     if (((p3_00 & 1) == 0) && ((p2 & 8U) == 0)) {
-      FUN_53f34(0);
-      FUN_5454a((&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
-      FUN_53f34(1);
-      FUN_5454a((&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
-      FUN_53f34(2);
-      FUN_5454a((&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
-      FUN_53f34(3);
-      FUN_5454a((&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
-      if (DAT_738e2 != '\0') {
-        FUN_53f34(4);
-        FUN_5454a((&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      SelectPlane(0);
+      BlitCopy((&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      SelectPlane(1);
+      BlitCopy((&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      SelectPlane(2);
+      BlitCopy((&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      SelectPlane(3);
+      BlitCopy((&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      if (Colours32 != '\0') {
+        SelectPlane(4);
+        BlitCopy((&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
       }
     }
     else {
-      FUN_53f34(0);
-      FUN_54008((UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00)
-      ;
-      FUN_53f34(1);
-      FUN_54008((UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00)
-      ;
-      FUN_53f34(2);
-      FUN_54008((UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00)
-      ;
-      FUN_53f34(3);
-      FUN_54008((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00)
-      ;
-      if (DAT_738e2 != '\0') {
-        FUN_53f34(4);
-        FUN_54008((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
-                  0x28 - p3_00);
+      SelectPlane(0);
+      PutScreenBlock((UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+                     0x28 - p3_00);
+      SelectPlane(1);
+      PutScreenBlock((UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+                     0x28 - p3_00);
+      SelectPlane(2);
+      PutScreenBlock((UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+                     0x28 - p3_00);
+      SelectPlane(3);
+      PutScreenBlock((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+                     0x28 - p3_00);
+      if (Colours32 != '\0') {
+        SelectPlane(4);
+        PutScreenBlock((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+                       0x28 - p3_00);
       }
     }
   }
@@ -493,24 +493,24 @@ void FUN_53b3a(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_53dee   [$53dee, original module m52f3e]
+ * SetPaletteColour   [$53dee, original module m52f3e]
  */
-void FUN_53dee(WORD p1,WORD p2)
+void SetPaletteColour(WORD p1,WORD p2)
 
 {
   WORD sVar1;
   
   sVar1 = FUN_55fe2(p1,0x1f);
-  (&DAT_7398c)[sVar1] = p2;
-  FUN_53d88((UWORD)(0xf < p1));
+  (&Palette)[sVar1] = p2;
+  LoadPalette((UWORD)(0xf < p1));
   return;
 }
 
 /*
- * FUN_53e28   [$53e28, original module m52f3e]
- * called from: FUN_53e88, FUN_53e98
+ * ConvertPalette   [$53e28, original module m52f3e]
+ * called from: SetPalette, SetPaletteSwap
  */
-void FUN_53e28(UBYTE *p1)
+void ConvertPalette(UBYTE *p1)
 
 {
   UBYTE bVar1;
@@ -521,7 +521,7 @@ void FUN_53e28(UBYTE *p1)
   
   iVar3 = 0;
   while( true ) {
-    if (DAT_738e2 == '\0') {
+    if (Colours32 == '\0') {
       iVar2 = 0x10;
     }
     else {
@@ -532,7 +532,7 @@ void FUN_53e28(UBYTE *p1)
     bVar1 = *p1;
     pbVar5 = p1 + 2;
     p1 += 3;
-    (&DAT_7398c)[iVar3] =
+    (&Palette)[iVar3] =
          (WORD)((ULONG)(LONG)(WORD)(*pbVar5 + 8) / 0x11) +
          (WORD)((ULONG)(LONG)(WORD)(*pbVar4 + 8) / 0x11) * 0x10 +
          (WORD)((ULONG)(LONG)(WORD)(bVar1 + 8) / 0x11) * 0x100;
@@ -542,14 +542,14 @@ void FUN_53e28(UBYTE *p1)
 }
 
 /*
- * FUN_53e88   [$53e88, original module m52f3e]
+ * SetPalette   [$53e88, original module m52f3e]
  * called from: FUN_2c5e8, FUN_4eece, FUN_50890
  */
-void FUN_53e88(LONG p1)
+void SetPalette(LONG p1)
 
 {
-  FUN_53e28((UBYTE *)p1);
-  FUN_53d88(0);
+  ConvertPalette((UBYTE *)p1);
+  LoadPalette(0);
   return;
 }
 
@@ -564,45 +564,45 @@ void FUN_53f10(void)
 }
 
 /*
- * FUN_53f12   [$53f12, original module m52f3e]
- * called from: FUN_37f40, FUN_4e494, FUN_5507a, FUN_55110, FUN_57bc6, ScrollArea
+ * ScreenHeight   [$53f12, original module m52f3e]
+ * called from: FUN_37f40, FUN_4e494, GadgetHandler1, ResetClipRect, ScrollArea, SetClipRect
  */
-WORD FUN_53f12(void)
+WORD ScreenHeight(void)
 
 {
   return 200;
 }
 
 /*
- * FUN_53f18   [$53f18, original module m52f3e]
- * called from: FUN_4e494, FUN_5070c, FUN_53804, FUN_5507a, FUN_55110, FUN_58ef2, ScrollArea
+ * ScreenWidth   [$53f18, original module m52f3e]
+ * called from: FUN_4e494, FUN_5070c, FUN_58ef2, ResetClipRect, ScrollArea, ScrollScreenRows, SetClipRect
  */
-WORD FUN_53f18(void)
+WORD ScreenWidth(void)
 
 {
   return 0x140;
 }
 
 /*
- * FUN_53f1e   [$53f1e, original module m52f3e]
+ * PixelByteShift   [$53f1e, original module m52f3e]
  * called from: FUN_2c956, FUN_2ca12, FUN_4eece, FUN_4ff78, FUN_5024e, FUN_50632, FUN_5070c, FUN_50a0e ...
  */
-WORD FUN_53f1e(void)
+WORD PixelByteShift(void)
 
 {
   return 3;
 }
 
 /*
- * FUN_53f22   [$53f22, original module m52f3e]
+ * PlaneCount   [$53f22, original module m52f3e]
  * called from: FUN_2c956, FUN_2ca12, FUN_4eece, FUN_5011a, FUN_5070c, FUN_50a30
  */
-WORD FUN_53f22(void)
+WORD PlaneCount(void)
 
 {
   WORD sVar1;
   
-  if (DAT_738e2 == '\0') {
+  if (Colours32 == '\0') {
     sVar1 = 4;
   }
   else {
@@ -622,10 +622,10 @@ BYTE FUN_53f30(void)
 }
 
 /*
- * FUN_53f34   [$53f34, original module m52f3e]
- * called from: FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e, FUN_53b3a
+ * SelectPlane   [$53f34, original module m52f3e]
+ * called from: BlitScreenBox, FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e
  */
-void FUN_53f34(WORD p1)
+void SelectPlane(WORD p1)
 
 {
   LONG lVar1;
@@ -638,10 +638,10 @@ void FUN_53f34(WORD p1)
 }
 
 /*
- * FUN_53f88   [$53f88, original module m52f3e]
- * called from: FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e, FUN_53470, FUN_53b3a
+ * SetDrawPos   [$53f88, original module m52f3e]
+ * called from: BlitScreenBox, FUN_2c956, FUN_2ca12, FUN_4ff78, FUN_500c2, FUN_5011a, FUN_5024e, PlotPixel
  */
-void FUN_53f88(WORD p1,WORD p2)
+void SetDrawPos(WORD p1,WORD p2)
 
 {
   DAT_77f42 = (&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae] +
@@ -650,17 +650,17 @@ void FUN_53f88(WORD p1,WORD p2)
 }
 
 /*
- * FUN_53fcc   [$53fcc, original module m52f3e]
+ * GetScreenBlock   [$53fcc, original module m52f3e]
  * called from: FUN_2c956
  */
-void FUN_53fcc(LONG p1,WORD p2,WORD p3)
+void GetScreenBlock(LONG p1,WORD p2,WORD p3)
 
 {
   UWORD *puVar1;
   WORD iVar2;
   UWORD *puVar3;
   
-  puVar1 = (UWORD *)FUN_53fc2();
+  puVar1 = (UWORD *)DrawPosAddr();
   while (0 < p2) {
     puVar3 = puVar1;
     iVar2 = p3 >> 1;

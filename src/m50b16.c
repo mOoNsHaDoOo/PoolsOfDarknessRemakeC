@@ -29,14 +29,14 @@ void FUN_50b16(WORD p1,WORD p2)
   
   p3 = &uStack_c;
   sVar1 = p2;
-  p1_00 = (Player *)FUN_51420(p1);
+  p1_00 = (Player *)ResourceAddr(p1);
   p1_01 = (UBYTE *)FUN_4fe28(p1_00,sVar1,(LONG)p3);
   if (p1_01 != (UBYTE *)0x0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
         cVar2 = FUN_53f30();
         if (cVar2 == '\0') {
-          sVar1 = FUN_53f1e();
+          sVar1 = PixelByteShift();
           if (sVar1 == 0) {
             iVar3 = 0x100;
           }

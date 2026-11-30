@@ -26,10 +26,10 @@ extern volatile UWORD DAT_7579a;
 extern volatile UWORD DAT_7579c;
 
 /*
- * FUN_59c72   [$59c72, original module m59b56_1]
+ * GetMouseClick   [$59c72, original module m59b56_1]
  * called from: FUN_38cec, FUN_4e6aa, FUN_4ed8a, FUN_56eb6
  */
-WORD FUN_59c72(WORD p1,UBYTE *p2,UBYTE *p3)
+WORD GetMouseClick(WORD p1,UBYTE *p2,UBYTE *p3)
 
 {
   WORD sVar1;
@@ -37,7 +37,7 @@ WORD FUN_59c72(WORD p1,UBYTE *p2,UBYTE *p3)
   FUN_59a70();
   if (((p1 & 1U) == 0) || (DAT_75784 != '\0')) {
     if (((p1 & 2U) == 0) || (DAT_75783 != '\0')) {
-      FUN_59d74(p2,p3);
+      GetMousePos(p2,p3);
       sVar1 = 0;
     }
     else {

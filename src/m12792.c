@@ -8,10 +8,10 @@
 extern volatile UWORD DAT_71dd2;
 extern volatile WORD DAT_71dda;
 extern volatile WORD DAT_71dde;
-extern volatile LONG DAT_757ac;
 extern volatile UWORD DAT_757ba;
 extern volatile WORD DAT_757bc;
 extern volatile UBYTE DAT_75b81;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_12bc2[];
 extern __far BYTE LAB_12bc6[];
 extern Player * volatile PartyList;
@@ -23,18 +23,18 @@ extern volatile UBYTE RestTimeField;
 void FUN_12792(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 {
-  BYTE cVar1;
+  UBYTE bVar1;
   
-  *(UBYTE *)(DAT_757ac + 5) = (UBYTE)p1;
-  *(UBYTE *)(DAT_757ac + 6) = (UBYTE)p2;
-  *(UBYTE *)(DAT_757ac + 7) = (UBYTE)p3;
-  *(UBYTE *)(DAT_757ac + 8) = (UBYTE)p4;
-  *(UBYTE *)(DAT_757ac + 9) = (UBYTE)p5;
-  *(UBYTE *)(DAT_757ac + 10) = (UBYTE)p6;
-  cVar1 = FUN_3d508(p7);
-  *(BYTE *)(DAT_757ac + 0xb) = cVar1;
-  cVar1 = FUN_3d4f8(p7);
-  *(BYTE *)(DAT_757ac + 0xc) = cVar1;
+  GameVars->unk_005 = (UBYTE)p1;
+  GameVars->minutes = (UBYTE)p2;
+  GameVars->minutes_tens = (UBYTE)p3;
+  GameVars->hours = (UBYTE)p4;
+  GameVars->unk_009 = (UBYTE)p5;
+  GameVars->unk_00a = (UBYTE)p6;
+  bVar1 = FUN_3d508(p7);
+  GameVars->unk_00b = bVar1;
+  bVar1 = FUN_3d4f8(p7);
+  GameVars->unk_00c = bVar1;
   return;
 }
 
@@ -86,10 +86,10 @@ void FUN_129c0(void)
 }
 
 /*
- * FUN_12b80   [$12b80, original module m12792]
- * called from: FUN_12bca, FUN_2ad2e
+ * TwoDigits   [$12b80, original module m12792]
+ * called from: FUN_12bca, ShowPositionLine
  */
-void FUN_12b80(WORD p1,UBYTE *p2)
+void TwoDigits(WORD p1,UBYTE *p2)
 
 {
   if ((UBYTE)p1 < 10) {

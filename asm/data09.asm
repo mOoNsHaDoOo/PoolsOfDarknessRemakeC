@@ -55,15 +55,15 @@
 	xdef	_DAT_7189e
 	xdef	_DAT_71ba0
 	xdef	_DAT_71bcb
-	xdef	_DAT_71bfa
+	xdef	_DirectionNames
 	xdef	_DAT_71c12
 	xdef	_DAT_71c1c
 	xdef	_DAT_71c24
-	xdef	_DAT_71c2c
+	xdef	_DirDX
 	xdef	_DAT_71c2e
 	xdef	_DAT_71c30
 	xdef	_DAT_71c32
-	xdef	_DAT_71c35
+	xdef	_DirDY
 	xdef	_DAT_71c37
 	xdef	_DAT_71c39
 	xdef	_DAT_71c3a
@@ -470,7 +470,7 @@ _DAT_71bcb:
 	dc.b	$7e,$00,$87,$00,$6c,$00,$53,$00,$50,$00,$00,$00,$d3,$00,$e2,$00
 	dc.b	$7e,$00,$5d,$00,$00,$00,$00,$00,$78,$00,$87,$00,$6c,$00,$5f,$00
 	dc.b	$fa,$00,$fa,$00,$d3,$00,$e2,$00,$7c,$00,$56,$00,$00,$00,$00
-_DAT_71bfa:
+_DirectionNames:
 	dc.b	$4e,$00,$00,$4e,$45,$00,$45,$00,$00,$53,$45,$00,$53,$00,$00,$53
 	dc.b	$57,$00,$57,$00,$00,$4e,$57,$00
 _DAT_71c12:
@@ -479,7 +479,7 @@ _DAT_71c1c:
 	dc.b	$00,$00,$00,$00,$00,$00,$01,$00
 _DAT_71c24:
 	dc.b	$00,$ff,$00,$ff,$00,$ff,$01,$13
-_DAT_71c2c:
+_DirDX:
 	dc.b	$00,$01
 _DAT_71c2e:
 	dc.b	$01,$01
@@ -487,7 +487,7 @@ _DAT_71c30:
 	dc.b	$00,$ff
 _DAT_71c32:
 	dc.b	$ff,$ff,$00
-_DAT_71c35:
+_DirDY:
 	dc.b	$ff,$ff
 _DAT_71c37:
 	dc.b	$00,$01

@@ -27,10 +27,10 @@ extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_4be16   [$4be16, original module m4be16]
- * called from: FUN_4be54, FUN_4ca76
+ * LimitSpellsByInt   [$4be16, original module m4be16]
+ * called from: ComputeSpellSlots, FUN_4ca76
  */
-void FUN_4be16(Player *p1)
+void LimitSpellsByInt(Player *p1)
 
 {
   if (p1->ability[AB_INT].current < 0xc) {
@@ -49,10 +49,10 @@ void FUN_4be16(Player *p1)
 }
 
 /*
- * FUN_4be54   [$4be54, original module m4be16]
+ * ComputeSpellSlots   [$4be54, original module m4be16]
  * called from: FUN_3a02c, FUN_4c210
  */
-void FUN_4be54(Player *p1)
+void ComputeSpellSlots(Player *p1)
 
 {
   UBYTE bVar2;
@@ -136,7 +136,7 @@ void FUN_4be54(Player *p1)
                [(LONG)(WORD)(uVar4 - 1) +
                 (LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71329 * 0x105] +
                p1->spells_per_level[(LONG)(WORD)(uVar4 - 1) + 0x12];
-          FUN_4be16(p1);
+          LimitSpellsByInt(p1);
         }
       }
     }
@@ -151,7 +151,7 @@ void FUN_4be54(Player *p1)
 
 /*
  * FUN_4c210   [$4c210, original module m4be16]
- * called from: DrainLevels, FUN_362b6, FUN_3736c, FUN_42f9e, FUN_4ca76, TrainCharacter
+ * called from: AddToParty, DrainLevels, FUN_362b6, FUN_42f9e, FUN_4ca76, TrainCharacter
  */
 void FUN_4c210(Player *p1)
 
@@ -199,7 +199,7 @@ void FUN_4c210(Player *p1)
       }
     }
   }
-  FUN_4be54(p1);
+  ComputeSpellSlots(p1);
   ComputeSavingThrows(p1);
   if (p1->level[6] != 0) {
     FUN_4c7b6(p1);
@@ -263,7 +263,7 @@ void FUN_4c210(Player *p1)
 
 /*
  * FUN_4c462   [$4c462, original module m4be16]
- * called from: FUN_1e7b2, FUN_4be54, FUN_4ca76
+ * called from: ComputeSpellSlots, FUN_1e7b2, FUN_4ca76
  */
 void FUN_4c462(Player *p1)
 

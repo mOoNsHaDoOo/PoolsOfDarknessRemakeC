@@ -41,7 +41,7 @@ LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
   WORD p3_00;
 
   
-  lVar2 = FUN_51420(p1);
+  lVar2 = ResourceAddr(p1);
   puVar6 = (UBYTE *)(lVar2 + p2);
   MoveMem(puVar6,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),0x10);
   if ((*(LONG *)((UBYTE *)frame_ + 4)) != 0x474c4942) {
@@ -51,7 +51,7 @@ LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
     FUN_52290(p1,p2,p3,(*(Item * *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
     p3 = (*(Item * *)((UBYTE *)frame_ + 8));
     (*(BYTE *)((UBYTE *)frame_ + 14)) = '\0';
-    lVar2 = FUN_51420(p1);
+    lVar2 = ResourceAddr(p1);
     puVar6 = (UBYTE *)(lVar2 + p2);
   }
   if (((ULONG)(*(Item * *)((UBYTE *)frame_ + 8)) & 1) != 0) {
@@ -79,14 +79,14 @@ LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
           (*(LONG *)((UBYTE *)frame_ + 0)) = lVar3 + lVar4;
         }
         iVar5++;
-        lVar4 = FUN_51420(p1);
+        lVar4 = ResourceAddr(p1);
         puVar6 = (UBYTE *)(lVar4 + p2 + (LONG)iVar5 * 4 + 0x10);
         MoveMem((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),puVar6,4);
       }
       (*(Item * *)((UBYTE *)frame_ + 8)) = (Item *)((*(Item * *)((UBYTE *)frame_ + 8))->name + lVar2);
     }
     p3_00 = 0x10;
-    lVar2 = FUN_51420(p1);
+    lVar2 = ResourceAddr(p1);
     MoveMem((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),(UBYTE *)(lVar2 + p2),p3_00);
   }
   else {

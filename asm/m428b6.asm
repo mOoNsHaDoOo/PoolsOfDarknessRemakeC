@@ -15,7 +15,7 @@
 	xref	_ALV_7073e
 	xref	_CurrentPlayer
 	xref	_DAT_757ee
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c52
@@ -32,7 +32,7 @@ _FUN_428b6:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2-a3,-(sp)
 	move.b	#1,_DAT_76c53(a4)
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	beq.w	_LAB_428d4
 _LAB_428cc:
 	movem.l	(sp)+,d2-d3/a2-a3

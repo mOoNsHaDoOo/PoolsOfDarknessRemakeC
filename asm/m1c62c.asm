@@ -155,7 +155,7 @@ _LAB_1c99a:
 	beq.w	_LAB_1c9d8
 	move.w	#$14,-(sp)
 	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#4,sp
 _LAB_1c9d8:
 	move.w	d3,_DAT_749a8(a4)

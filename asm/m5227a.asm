@@ -40,7 +40,7 @@ _FUN_52290:
 	move.l	18(a5),d5
 	sub.l	14(a5),d5
 	move.w	d6,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d7,a3
 	adda.l	d0,a3
 	adda.l	#$10,a3
@@ -56,7 +56,7 @@ _FUN_52290:
 	move.w	d6,-(sp)
 	jsr	_FUN_515ea
 	move.w	d6,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d7,a3
 	adda.l	d0,a3
 	adda.l	#$10,a3
@@ -91,7 +91,7 @@ _LAB_5233a:
 	move.w	d2,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _FUN_5535e
+	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
 	movea.l	d0,a2
 	lea	10(sp),sp
 	bra.w	_LAB_523c0

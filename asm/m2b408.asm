@@ -60,7 +60,7 @@
 	xdef	_LAB_2bdd5
 	xref	_FUN_29d7e
 	xref	_FUN_29e4a
-	xref	_FUN_2b408
+	xref	_RemoveCurrentMember
 	xref	_FUN_2b4d8
 	xref	_FUN_2b982
 	xref	_FUN_2b99a
@@ -85,7 +85,7 @@
 
 	section	text,code
 
-; _FUN_2b408 [$2b408-$2b4d8] is implemented in C (src/)
+; _RemoveCurrentMember [$2b408-$2b4d8] is implemented in C (src/)
 
 ; _FUN_2b4d8 [$2b4d8-$2b6c6] is implemented in C (src/)
 

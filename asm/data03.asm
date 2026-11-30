@@ -54,7 +54,7 @@
 	xref	_FUN_36856
 	xref	_FUN_36d62
 	xref	_FUN_37260
-	xref	_FUN_3736c
+	xref	_AddToParty
 	xref	_FUN_37432
 	xref	_FUN_37446
 	xref	_FUN_37490
@@ -98,7 +98,7 @@
 	xref	_FUN_3bdf0
 	xref	_FUN_3c0d2
 	xref	_FUN_3ca36
-	xref	_FUN_3cf34
+	xref	_DoMoveForward
 	xref	_FUN_3cfc4
 	xref	_FUN_3d068
 	xref	_FUN_3d07a
@@ -122,7 +122,7 @@ _ALV_7044a:
 _ALV_70450:
 	jmp	_FUN_37260
 _ALV_70456:
-	jmp	_FUN_3736c
+	jmp	_AddToParty
 _ALV_7045c:
 	jmp	_FUN_37432
 _ALV_70462:
@@ -210,7 +210,7 @@ _ALV_70552:
 _ALV_70558:
 	jmp	_FUN_3ca36
 _ALV_7055e:
-	jmp	_FUN_3cf34
+	jmp	_DoMoveForward
 _ALV_70564:
 	jmp	_FUN_3cfc4
 _ALV_7056a:

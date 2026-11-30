@@ -37,16 +37,16 @@ BYTE FUN_1f6ca(void)
   DAT_76e8c->sex = 0;
   DAT_76e8c->char_class = 2;
   FUN_38a7c();
-  FUN_587b0();
-  FUN_587c6(2);
-  FUN_587c6(2);
-  FUN_587c6(2);
-  FUN_587c6(3);
-  FUN_587c6(3);
-  FUN_587c6(2);
-  FUN_587c6(1);
-  FUN_589be(1);
-  FUN_58a1a((UBYTE *)0x0);
-  FUN_58cd6();
+  BeginGadgets();
+  AddUiGadget(2);
+  AddUiGadget(2);
+  AddUiGadget(2);
+  AddUiGadget(3);
+  AddUiGadget(3);
+  AddUiGadget(2);
+  AddUiGadget(1);
+  DrawGadgets(1);
+  RunGadgets((UBYTE *)0x0);
+  EndGadgets();
   return DAT_76e82 == '\0';
 }

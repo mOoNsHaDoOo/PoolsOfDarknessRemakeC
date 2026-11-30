@@ -11,11 +11,11 @@ extern volatile LONG DAT_749c6;
 extern volatile WORD DAT_749ca;
 extern volatile WORD DAT_749cc;
 extern volatile WORD DAT_749ce;
-extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_77703;
 extern volatile UBYTE DAT_77902;
+extern volatile BYTE GameMode;
 
 /*
  * FUN_26880   [$26880, original module m26880]
@@ -69,7 +69,7 @@ void FUN_26932(UBYTE *p1)
   WORD p2;
   WORD p3;
   
-  if ((DAT_75b12 == 5) &&
+  if ((GameMode == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DAT_76ad2 = 9;
     cVar1 = SavingThrow(p1_00,4,0);
@@ -198,7 +198,7 @@ void FUN_26e2a(UBYTE *p1)
 
 /*
  * FUN_26e66   [$26e66, original module m26880]
- * called from: FUN_204da, FUN_4bcf6, FUN_4bd9a, ReadMonsterRecord
+ * called from: FUN_204da, LoadAreaMap, LoadWallSet, ReadMonsterRecord
  */
 void FUN_26e66(WORD p1)
 

@@ -100,14 +100,14 @@
 	xref	_FUN_2aa90
 	xref	_FUN_2aad2
 	xref	_FUN_2ac02
-	xref	_FUN_2ad2e
+	xref	_ShowPositionLine
 	xref	_FUN_2aef2
 	xref	_FUN_2af22
 	xref	_FUN_2b0b0
 	xref	_FUN_2b0e6
 	xref	_FUN_2b132
 	xref	_BandageDying
-	xref	_FUN_2b408
+	xref	_RemoveCurrentMember
 	xref	_FUN_2b4d8
 	xref	_FUN_2b6c6
 	xref	_FUN_2b8f0
@@ -212,7 +212,7 @@ _ALV_70282:
 _ALV_70288:
 	jmp	_FUN_2ac02
 _ALV_7028e:
-	jmp	_FUN_2ad2e
+	jmp	_ShowPositionLine
 _ALV_70294:
 	jmp	_FUN_2aef2
 _ALV_7029a:
@@ -226,7 +226,7 @@ _ALV_702ac:
 _ALV_702b2:
 	jmp	_BandageDying
 _ALV_702b8:
-	jmp	_FUN_2b408
+	jmp	_RemoveCurrentMember
 _ALV_702be:
 	jmp	_FUN_2b4d8
 _ALV_702c4:

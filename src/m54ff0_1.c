@@ -5,28 +5,28 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_77de8;
-extern volatile WORD DAT_77dea;
-extern volatile WORD DAT_77dec;
-extern volatile WORD DAT_77dee;
+extern volatile WORD ClipBottom;
+extern volatile WORD ClipLeft;
+extern volatile WORD ClipRight;
+extern volatile WORD ClipTop;
 
 /*
- * FUN_5512e   [$5512e, original module m54ff0_1]
+ * IntersectClipRect   [$5512e, original module m54ff0_1]
  */
-void FUN_5512e(WORD p1,WORD p2,WORD p3,WORD p4)
+void IntersectClipRect(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  FUN_5a362(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
-  DAT_77dea = FUN_55ffe(DAT_77dea,p1);
-  DAT_77dee = FUN_55ffe(DAT_77dee,p2);
-  DAT_77de8 = FUN_55fe2(DAT_77de8,p3);
-  DAT_77dec = FUN_55fe2(DAT_77dec,p4);
-  if ((DAT_77de8 <= DAT_77dea) || (DAT_77dec <= DAT_77dee)) {
-    DAT_77dec = 0;
-    DAT_77de8 = 0;
-    DAT_77dee = 0;
-    DAT_77dea = 0;
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  VirtualToPixel(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
+  ClipTop = FUN_55ffe(ClipTop,p1);
+  ClipLeft = FUN_55ffe(ClipLeft,p2);
+  ClipBottom = FUN_55fe2(ClipBottom,p3);
+  ClipRight = FUN_55fe2(ClipRight,p4);
+  if ((ClipBottom <= ClipTop) || (ClipRight <= ClipLeft)) {
+    ClipRight = 0;
+    ClipBottom = 0;
+    ClipLeft = 0;
+    ClipTop = 0;
   }
   return;
 }

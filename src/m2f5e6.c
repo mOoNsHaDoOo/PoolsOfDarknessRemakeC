@@ -6,7 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75b42;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_76eac;
@@ -22,6 +21,7 @@ extern volatile WORD DAT_772cc;
 extern volatile UBYTE DAT_77ab7;
 extern volatile UBYTE DAT_77ab8;
 extern volatile UBYTE DAT_77ab9;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2fa58[];
 extern __far BYTE LAB_2fa5e[];
 extern __far BYTE LAB_2fa64[];
@@ -118,10 +118,10 @@ void EclCall(void)
   EclReadOperands(1);
   sVar1 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (sVar1 == 1) {
-    FUN_2199c();
+    UpdateAfterMove();
   }
   else if (sVar1 == 2) {
-    FUN_21502();
+    StepPosition();
   }
   else if (sVar1 == 3) {
     FUN_3d83a(3,3,1,(UWORD)DAT_77ab9);
@@ -151,8 +151,8 @@ void FUN_2f792(void)
     RunEcl(DAT_772cc);
   }
   DAT_76ea2 = 1;
-  FUN_20192();
-  if ((*(BYTE *)(DAT_757ac + 0x22) == '\0') || (*(BYTE *)(DAT_757ac + 0x24) == 1)) {
+  RedrawView();
+  if ((GameVars->unk_022 == 0) || (GameVars->unk_024 == 1)) {
     FUN_3cfc4();
   }
   DAT_75b42 = 0;
@@ -171,10 +171,10 @@ void FUN_2f7ec(void)
   
   FUN_27034(5);
   FUN_2c166(0x33);
-  FUN_53362(0);
+  SelectDrawBuffer(0);
   FUN_2c57e((UBYTE *)0x0);
   FUN_3faf0(0x10);
-  FUN_59bca();
+  HidePointer();
   FUN_4e494(0);
   FUN_3084e((LONG)LAB_2fa58 /* "final" */,1,1,1);
   FUN_4e494(0);
@@ -242,7 +242,7 @@ void FUN_2f7ec(void)
   do {
     lVar2 = FUN_54424();
   } while (lVar2 < lVar1 + 0x90);
-  FUN_59c0e();
+  ShowPointer();
   FUN_2ac02();
   return;
 }

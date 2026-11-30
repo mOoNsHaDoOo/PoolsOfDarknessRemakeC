@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD EclPC;
+extern volatile WORD EclPC;
 extern __far BYTE LAB_308c4[];
 extern __far BYTE LAB_30912[];
 
@@ -17,7 +17,7 @@ void EclSurprise(void)
 
 {
   ClearTextArea(1,0x11,0x26,0x16);
-  FUN_2199c();
+  UpdateAfterMove();
   EclExit();
   return;
 }
@@ -156,11 +156,11 @@ void FUN_308c6(void)
     FUN_3084e((LONG)LAB_30912 /* "title" */,p2,1,1);
     cVar1 = FUN_307cc(10);
     if (cVar1 == 0x1b) {
-      FUN_59c0e();
+      ShowPointer();
       return;
     }
     p2++;
   } while (p2 < 6);
-  FUN_59c0e();
+  ShowPointer();
   return;
 }

@@ -44,23 +44,24 @@
 	xdef	_ALV_70b16
 	xdef	_ALV_70b22
 	xdef	_ALV_70b28
+	xdef	_ALV_70b34
 	xdef	_ALV_70b3a
-	xref	_FUN_53f1e
-	xref	_FUN_53f22
-	xref	_FUN_53f34
-	xref	_FUN_53f88
-	xref	_FUN_53fcc
-	xref	_FUN_54008
+	xref	_PixelByteShift
+	xref	_PlaneCount
+	xref	_SelectPlane
+	xref	_SetDrawPos
+	xref	_GetScreenBlock
+	xref	_PutScreenBlock
 	xref	_FUN_54424
 	xref	_StartMusicTask
 	xref	_StopMusicTask
-	xref	_FUN_5507a
-	xref	_FUN_55110
-	xref	_FUN_5535e
+	xref	_SetClipRect
+	xref	_ResetClipRect
+	xref	_UnpackBits
 	xref	_MoveMem
 	xref	_SetMem
-	xref	_FUN_5563a
-	xref	_FUN_55642
+	xref	_SwapWord
+	xref	_SwapLong
 	xref	_FUN_55b54
 	xref	_AllocBlock
 	xref	_FormatTo
@@ -91,34 +92,34 @@
 	xref	_FUN_56f02
 	xref	_FUN_56f08
 	xref	_OpenAudio
-	xref	_FUN_5709c
+	xref	_InitSound
 	xref	_CloseAudio
 	xref	_FUN_571da
 	xref	_FUN_5726c
-	xref	_FUN_5726e
+	xref	_SoundStopAll
 	xref	_FUN_5729a
 	xref	_FUN_572a6
 	xref	_FUN_572ae
-	xref	_FUN_572d0
+	xref	_SoundTone
 	xref	_FUN_57410
 	xref	_FUN_574ba
 	xref	_FUN_57648
-	xref	_FUN_5871c
+	xref	_InitGadgets
 	xref	_FUN_58776
 
 	section	__MERGED,data
 _ALV_709d8:
-	jmp	_FUN_53f1e
+	jmp	_PixelByteShift
 _ALV_709de:
-	jmp	_FUN_53f22
+	jmp	_PlaneCount
 _ALV_709e4:
-	jmp	_FUN_53f34
+	jmp	_SelectPlane
 _ALV_709ea:
-	jmp	_FUN_53f88
+	jmp	_SetDrawPos
 _ALV_709f0:
-	jmp	_FUN_53fcc
+	jmp	_GetScreenBlock
 _ALV_709f6:
-	jmp	_FUN_54008
+	jmp	_PutScreenBlock
 _ALV_709fc:
 	jmp	_FUN_54424
 _ALV_70a02:
@@ -126,19 +127,19 @@ _ALV_70a02:
 _ALV_70a08:
 	jmp	_StopMusicTask
 _ALV_70a0e:
-	jmp	_FUN_5507a
+	jmp	_SetClipRect
 _ALV_70a14:
-	jmp	_FUN_55110
+	jmp	_ResetClipRect
 _ALV_70a1a:
-	jmp	_FUN_5535e
+	jmp	_UnpackBits
 _ALV_70a20:
 	jmp	_MoveMem
 _ALV_70a26:
 	jmp	_SetMem
 _ALV_70a2c:
-	jmp	_FUN_5563a
+	jmp	_SwapWord
 _ALV_70a32:
-	jmp	_FUN_55642
+	jmp	_SwapLong
 _ALV_70a38:
 	jmp	_FUN_55b54
 _ALV_70a3e:
@@ -200,7 +201,7 @@ _ALV_70ae0:
 _ALV_70ae6:
 	jmp	_OpenAudio
 _ALV_70aec:
-	jmp	_FUN_5709c
+	jmp	_InitSound
 _ALV_70af2:
 	jmp	_CloseAudio
 _ALV_70af8:
@@ -208,7 +209,7 @@ _ALV_70af8:
 _ALV_70afe:
 	jmp	_FUN_5726c
 _ALV_70b04:
-	jmp	_FUN_5726e
+	jmp	_SoundStopAll
 _ALV_70b0a:
 	jmp	_FUN_5729a
 _ALV_70b10:
@@ -216,7 +217,7 @@ _ALV_70b10:
 _ALV_70b16:
 	jmp	_FUN_572ae
 _ALV_70b1c:
-	jmp	_FUN_572d0
+	jmp	_SoundTone
 _ALV_70b22:
 	jmp	_FUN_57410
 _ALV_70b28:
@@ -224,7 +225,7 @@ _ALV_70b28:
 _ALV_70b2e:
 	jmp	_FUN_57648
 _ALV_70b34:
-	jmp	_FUN_5871c
+	jmp	_InitGadgets
 _ALV_70b3a:
 	jmp	_FUN_58776
 

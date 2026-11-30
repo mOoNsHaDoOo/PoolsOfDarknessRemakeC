@@ -10,8 +10,8 @@ extern volatile LONG DAT_734ce;
 extern UBYTE * volatile DAT_7357e;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
 extern Item * volatile DAT_76c4c;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_3e734[];
 extern __far BYTE LAB_3e74b[];
 extern __far BYTE LAB_3e75c[];
@@ -65,7 +65,7 @@ void FUN_3e4d4(void)
       FUN_3f3a0((*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       pIVar3 = DAT_76c4c;
       if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
-        if (DAT_75b12 == '\n') {
+        if (GameMode == '\n') {
           if (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x22) == 0x49) {
             sVar2 = FUN_4da58();
             FUN_4da50(sVar2 - (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x2e) + 1));

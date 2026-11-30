@@ -21,9 +21,9 @@ extern volatile WORD DAT_77f78;
 extern volatile WORD DAT_77f80;
 
 /*
- * FUN_54626   [$54626, original module m54424_1]
+ * BlitMaskedShifted   [$54626, original module m54424_1]
  */
-void FUN_54626(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
+void BlitMaskedShifted(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 {
   WORD iVar1;
@@ -34,7 +34,7 @@ void FUN_54626(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   DAT_77f5a = DAT_77f5c + 0xfca;
   DAT_77f6a = p2;
   DAT_77f66 = p1;
-  DAT_77f62 = FUN_53fc2();
+  DAT_77f62 = DrawPosAddr();
   DAT_77f74 = p5 + -2;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
@@ -47,6 +47,6 @@ void FUN_54626(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   DAT_77f6e = DAT_77f62;
   DAT_77f76 = DAT_77f74;
   DAT_77f78 = DAT_77f72;
-  FUN_544e8(0);
+  BlitStart(0);
   return;
 }

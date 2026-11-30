@@ -66,7 +66,7 @@ BYTE FUN_51834(WORD p1)
 
 /*
  * FUN_518d4   [$518d4, original module m516d2]
- * called from: FUN_51420
+ * called from: ResourceAddr
  */
 void FUN_518d4(WORD p1)
 

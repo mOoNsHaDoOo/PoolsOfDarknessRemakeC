@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile ULONG DAT_77942;
 extern volatile UBYTE DAT_77981;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 
 /*
  * FUN_2a510   [$2a510, original module m292ca_1]
@@ -28,7 +28,7 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
   WORD sVar8;
   WORD sVar9;
   
-  if (DAT_75b12 == 5) {
+  if (GameMode == 5) {
     if ((BYTE)p2 == '\0') {
       sVar7 = 0x19;
     }
@@ -56,7 +56,7 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
       bVar5 = 0;
     }
     else {
-      bVar5 = *(UBYTE *)(DAT_757ac + 0x12);
+      bVar5 = GameVars->game_speed;
     }
     bVar3 = CombatantIndex(p1);
     cVar2 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar3 + 3) * 3;

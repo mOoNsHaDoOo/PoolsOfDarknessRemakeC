@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_75b12;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_35254[];
 
 /*
@@ -23,7 +23,7 @@ BYTE FUN_351ea(UBYTE *p1,UBYTE *p2)
     if (cVar1 != '\0') {
       return cVar1;
     }
-    cVar1 = ChooseMenu((LONG)LAB_35254 /* "Save error:" */,"Try again Exit",0,(WORD)(DAT_75b12 == 2));
+    cVar1 = ChooseMenu((LONG)LAB_35254 /* "Save error:" */,"Try again Exit",0,(WORD)(GameMode == 2));
     if (cVar1 == 1) break;
     MenuInitEntries(1);
   }

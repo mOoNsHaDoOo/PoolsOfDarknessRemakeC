@@ -7,8 +7,6 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e19;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
@@ -36,8 +34,10 @@ extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
 extern volatile ULONG DAT_77a4a;
 extern volatile UBYTE EclOpcode;
-extern volatile UWORD EclPC;
+extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_2e53c;
 extern __far UBYTE LAB_2e5a8;
 extern __far BYTE LAB_2e61d[];
@@ -49,10 +49,9 @@ extern __far BYTE LAB_2e61d[];
 void EclApproach(void)
 
 {
-  if (*(BYTE *)(DAT_757ac + 0x37) != '\0') {
-    *(BYTE *)(DAT_757ac + 0x37) = *(BYTE *)(DAT_757ac + 0x37) + -1;
-    FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)*(UBYTE *)(DAT_757ac + 0x37),
-              &DAT_772b8);
+  if (GameVars->unk_037 != 0) {
+    GameVars->unk_037--;
+    FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
   }
   EclPC++;
   return;
@@ -67,12 +66,12 @@ void FUN_2e46a(WORD p1)
 {
   FUN_54424();
   if ((UBYTE)p1 == 0xff) {
-    if (((DAT_7743c != 4) || (DAT_75b12 == 4)) &&
+    if (((DAT_7743c != 4) || (GameMode == 4)) &&
        ((DAT_772b6 != '\0' || (DAT_7743a != '\0')))) {
       DAT_76950 = 0;
       DAT_77433 = 1;
       DAT_76ea2 = 1;
-      FUN_20192();
+      RedrawView();
       DAT_772b6 = '\0';
       DAT_7743a = '\0';
     }
@@ -92,7 +91,7 @@ void FUN_2e46a(WORD p1)
       FUN_3dad4(p1 & 0xff);
       FUN_3db3a();
       DAT_77433 = 1;
-      if (DAT_75b12 == 3) {
+      if (GameMode == 3) {
         FUN_3cfc4();
       }
       else {
@@ -165,7 +164,7 @@ void EclNewEcl(void)
 
 {
   EclReadOperands(1);
-  *(UBYTE *)(DAT_757ac + 0x16) = DAT_77a0a;
+  GameVars->unk_016 = DAT_77a0a;
   DAT_77a0a = EclEvalOperand(1);
   FUN_204da((UWORD)DAT_77a0a);
   FUN_203ba();
@@ -188,48 +187,22 @@ void EclLoadFiles(void)
   EclReadOperands(2);
   bVar1 = EclEvalOperand(1);
   bVar2 = EclEvalOperand(2);
-  if ((bVar1 < 0x7f) && (*(BYTE *)(DAT_757ac + 0x22) != '\0')) {
-    *(UBYTE *)(DAT_757ac + 0x13) = bVar1;
-    FUN_4bd9a((UWORD)bVar1);
-    *(UBYTE *)(DAT_757ac + 3) = 0;
+  if ((bVar1 < 0x7f) && (GameVars->unk_022 != 0)) {
+    GameVars->unk_013 = bVar1;
+    LoadAreaMap((UWORD)bVar1);
+    GameVars->unk_003 = 0;
   }
   if ((bVar2 != 0xff) && (bVar2 != DAT_75f2c)) {
     FUN_2bff6((UBYTE *)&DAT_77a4a);
     DAT_76951 = 0;
-    FUN_4bcf6((UWORD)bVar2,0);
+    LoadWallSet((UWORD)bVar2,0);
   }
-  if (((DAT_7743c == 3) && (DAT_75b12 != 3)) && (DAT_779c0 != '\0')) {
+  if (((DAT_7743c == 3) && (GameMode != 3)) && (DAT_779c0 != '\0')) {
     FUN_4e02e();
     FUN_28e32(CurrentPlayer);
-    FUN_2ad2e();
+    ShowPositionLine();
     DAT_779c0 = '\0';
   }
-  return;
-}
-
-/*
- * EclAndOr   [$2e900, original module m2e420]
- * called from: EclDispatch
- */
-void EclAndOr(void)
-
-{
-  UBYTE bVar1;
-  UBYTE bVar2;
-  WORD p1;
-  
-  EclReadOperands(3);
-  bVar1 = EclEvalOperand(1);
-  bVar2 = EclEvalOperand(2);
-  p1 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
-  if (EclOpcode == '/') {
-    bVar2 = bVar2 & bVar1;
-  }
-  else {
-    bVar2 = bVar2 | bVar1;
-  }
-  FUN_21420(0,(UWORD)bVar2);
-  FUN_20ae0(p1,(UWORD)bVar2,(UWORD)DAT_76ead);
   return;
 }
 

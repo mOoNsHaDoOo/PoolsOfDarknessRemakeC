@@ -9,10 +9,6 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e12;
 extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern volatile BYTE DAT_768fc;
 extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_76eac;
@@ -28,8 +24,12 @@ extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77a08;
 extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
-extern volatile UWORD EclPC;
+extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
+extern volatile GameVars * GameVars;
+extern volatile UBYTE PartyFacing;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
 
 /*
  * FUN_2ddc0   [$2ddc0, original module m2ddc0]
@@ -123,20 +123,19 @@ void EclRandom(void)
 void EclSetupMonster(void)
 
 {
-  BYTE cVar1;
+  UBYTE bVar1;
   
   EclReadOperands(4);
   DAT_77a1d = EclEvalOperand(1);
-  cVar1 = EclEvalOperand(2);
-  *(BYTE *)(DAT_757ac + 0x38) = cVar1;
+  bVar1 = EclEvalOperand(2);
+  GameVars->unk_038 = bVar1;
   DAT_77a1c = EclEvalOperand(3);
   DAT_768fc = EclEvalOperand(4);
-  cVar1 = FUN_20560((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
-  *(BYTE *)(DAT_757ac + 0x37) = cVar1;
-  if (*(UBYTE *)(DAT_757ac + 0x38) < *(UBYTE *)(DAT_757ac + 0x37)) {
-    *(UBYTE *)(DAT_757ac + 0x37) = *(UBYTE *)(DAT_757ac + 0x38);
+  bVar1 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
+  GameVars->unk_037 = bVar1;
+  if (GameVars->unk_038 < GameVars->unk_037) {
+    GameVars->unk_037 = GameVars->unk_038;
   }
-  FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)*(UBYTE *)(DAT_757ac + 0x37),&DAT_772b8
-           );
+  FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
   return;
 }

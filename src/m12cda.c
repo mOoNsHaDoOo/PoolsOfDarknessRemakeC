@@ -13,7 +13,7 @@ extern volatile BYTE DAT_757c6;
 extern volatile UWORD DAT_75b14;
 extern __far BYTE LAB_12e66[];
 extern Player * volatile PartyList;
-extern volatile UWORD RestMinutes;
+extern volatile WORD RestMinutes;
 extern volatile UBYTE RestTimeField;
 
 /*

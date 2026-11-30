@@ -15,9 +15,9 @@ WORD FUN_1e6c4(void)
 
 {
   FUN_38a7c();
-  FUN_587b0();
-  FUN_587c6(1);
-  DAT_76e88 = FUN_58a1a((UBYTE *)0x0);
-  FUN_58cd6();
+  BeginGadgets();
+  AddUiGadget(1);
+  DAT_76e88 = RunGadgets((UBYTE *)0x0);
+  EndGadgets();
   return DAT_76e88;
 }

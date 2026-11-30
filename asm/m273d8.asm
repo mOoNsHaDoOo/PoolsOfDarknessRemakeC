@@ -50,8 +50,8 @@
 	xref	_DAT_734da
 	xref	_DAT_757a2
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
-	xref	_DAT_75b12
+	xref	_GameVars
+	xref	_GameMode
 	xref	_DAT_75e23
 	xref	_DAT_76e52
 	xref	_DAT_7791d
@@ -77,7 +77,7 @@ _FUN_273d8:
 	movea.l	18(sp),a2
 	jsr	_FUN_2d7f2
 	move.w	#1,-(sp)
-	jsr	_ALV_70996(a4)                     ; far call -> _FUN_52d34
+	jsr	_ALV_70996(a4)                     ; far call -> _SetColourMode
 	move.w	#$190,-(sp)
 	move.w	#$96,-(sp)
 	move.l	a2,-(sp)
@@ -122,7 +122,7 @@ _LAB_2744e:
 	move.b	#1,_DAT_77922(a4)
 	move.w	#2,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
-	jsr	_ALV_70b88(a4)                     ; far call -> _FUN_59c0e
+	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
 	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
 	jsr	_FUN_2713c
 	clr.w	-(sp)
@@ -147,7 +147,7 @@ _LAB_274c8:
 _LAB_274d8:
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_274ea
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	#5,18(a0)
 	bra.w	_LAB_274f0
 _LAB_274ea:
@@ -192,9 +192,9 @@ _LAB_2755e:
 	cmpi.b	#4,_DAT_757a2(a4)
 	blt.w	_LAB_27546
 _LAB_27566:
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	bne.w	_LAB_27580
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	bne.w	_LAB_27580
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
@@ -203,7 +203,7 @@ _LAB_27580:
 	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	addq.w	#4,sp
 _LAB_27592:
 	moveq	#0,d0
@@ -218,7 +218,7 @@ _LAB_27592:
 	moveq	#0,d0
 	move.b	_DAT_7792c(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70780(a4)                     ; far call -> _FUN_4ade6
+	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
 	jsr	_ALV_703b4(a4)                     ; far call -> _FUN_301e4
 	jsr	_FUN_2ddc8
 	tst.b	d0
@@ -231,10 +231,10 @@ _LAB_275c4:
 	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
 	move.w	#1,-(sp)
 	jsr	_ALV_701a4(a4)                     ; far call -> _LoadGameMenu
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	addq.w	#6,sp
 	bne.w	_LAB_275f6
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	bne.w	_LAB_275f6
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
@@ -243,7 +243,7 @@ _LAB_275f6:
 	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _FUN_28e32
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	addq.w	#4,sp
 _LAB_27608:
 	moveq	#0,d0
@@ -258,7 +258,7 @@ _LAB_27608:
 	moveq	#0,d0
 	move.b	_DAT_7792c(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70780(a4)                     ; far call -> _FUN_4ade6
+	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
 	jsr	_ALV_703b4(a4)                     ; far call -> _FUN_301e4
 	addq.w	#8,sp
 	jsr	_FUN_2ddc8

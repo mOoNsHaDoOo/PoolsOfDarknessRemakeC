@@ -8,7 +8,7 @@
 	xdef	_LAB_36d5c
 	xref	_FUN_35bf0
 	xref	_FUN_36cc8
-	xref	_FUN_3736c
+	xref	_AddToParty
 	xref	_ALV_701e6
 	xref	_ALV_702b8
 	xref	_ALV_70594
@@ -124,7 +124,7 @@ _LAB_36c72:
 	move.l	-6(a5),-(sp)
 	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	move.l	-6(a5),-(sp)
-	jsr	_FUN_3736c
+	jsr	_AddToParty
 	addq.w	#8,sp
 _LAB_36c84:
 	addq.w	#1,d3
@@ -142,7 +142,7 @@ _LAB_36c96:
 	move.l	_PartyList(a4),_CurrentPlayer(a4)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	addq.w	#4,sp
 	bra.w	_LAB_36c96
 _LAB_36cae:

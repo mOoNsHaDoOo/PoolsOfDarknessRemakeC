@@ -7,14 +7,14 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71c2c;
-extern volatile UBYTE DAT_71c35;
 extern volatile UBYTE DAT_758e2;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
 extern volatile WORD DAT_76d46;
 extern volatile WORD DAT_76d48;
+extern volatile UBYTE DirDX;
+extern volatile UBYTE DirDY;
 extern __far BYTE LAB_1c469[];
 extern __far BYTE LAB_1c495[];
 extern __far BYTE LAB_1c4b1[];
@@ -29,8 +29,8 @@ void FUN_1b466(WORD p1)
 
 {
   FUN_49334(DAT_76d46,DAT_76d48,3,p1);
-  DAT_76d46 = (BYTE)(&DAT_71c2c)[p1] + DAT_76d46;
-  DAT_76d48 = (BYTE)(&DAT_71c35)[p1] + DAT_76d48;
+  DAT_76d46 = (BYTE)(&DirDX)[p1] + DAT_76d46;
+  DAT_76d48 = (BYTE)(&DirDY)[p1] + DAT_76d48;
   return;
 }
 
@@ -238,8 +238,8 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
     cVar2 = '\0';
     if (DAT_76d44 != 0) {
       while ((bVar3 <= bVar4 && (cVar2 < 1))) {
-        cVar2 = FUN_1b680((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],p2 & 0xff
-                          ,(WORD)(BYTE)bVar1);
+        cVar2 = FUN_1b680((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
+                          p2 & 0xff,(WORD)(BYTE)bVar1);
         bVar3++;
       }
     }

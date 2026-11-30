@@ -28,12 +28,12 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
   LONG local_8;
   
   sVar4 = p4;
-  pPVar1 = (Player *)FUN_51420(p3);
+  pPVar1 = (Player *)ResourceAddr(p3);
   lVar2 = FUN_51c3a(pPVar1,sVar4);
   FUN_529c6(p3,p4,p2 - lVar2);
   sVar4 = p4;
   lVar2 = p2;
-  pPVar1 = (Player *)FUN_51420(p3);
+  pPVar1 = (Player *)ResourceAddr(p3);
   lVar3 = FUN_51b80(pPVar1,sVar4);
   lVar2 = FileReadLong(p1,lVar3,lVar2);
   if (lVar2 == p2) {
@@ -42,21 +42,21 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
     if (iVar6 < DAT_77ee4) {
       sVar4 = p4;
       lVar2 = p2;
-      pPVar1 = (Player *)FUN_51420(p3);
+      pPVar1 = (Player *)ResourceAddr(p3);
       lVar3 = FUN_51b80(pPVar1,sVar4);
       uVar7 = (UWORD)((ULONG)lVar3 >> 0x10);
       uVar8 = (UWORD)lVar3;
-      lVar3 = FUN_51420(p3);
+      lVar3 = ResourceAddr(p3);
       lVar2 = (*(CODE *)(&DAT_77ef6)[iVar6])(p3,CONCAT22(uVar7,uVar8) - lVar3,lVar2);
       if (lVar2 < 0) {
         return '\0';
       }
       if (lVar2 != p2) {
-        lVar3 = FUN_51420(p3);
+        lVar3 = ResourceAddr(p3);
         p1_00 = (UBYTE *)(lVar3 + (LONG)(p4 + 1) * 4 + 0x10);
         while( true ) {
           p4++;
-          pPVar1 = (Player *)FUN_51420(p3);
+          pPVar1 = (Player *)ResourceAddr(p3);
           sVar4 = FUN_51ad4(pPVar1);
           if (sVar4 < p4) break;
           MoveMem(p1_00,(UBYTE *)&local_8,4);

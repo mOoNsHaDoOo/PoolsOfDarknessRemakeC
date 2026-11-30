@@ -217,11 +217,11 @@ void FUN_1cada(void)
   DAT_749a8 = 0;
   DAT_749a6 = 0;
   FUN_38a7c();
-  FUN_587b0();
-  FUN_587c6(5);
-  FUN_589be(1);
-  FUN_58a1a((UBYTE *)0x0);
-  FUN_58cd6();
+  BeginGadgets();
+  AddUiGadget(5);
+  DrawGadgets(1);
+  RunGadgets((UBYTE *)0x0);
+  EndGadgets();
   DAT_749b2 = 0;
   return;
 }

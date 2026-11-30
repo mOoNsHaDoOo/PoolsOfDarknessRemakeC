@@ -6,19 +6,19 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile LONG DAT_757ac;
-extern volatile UBYTE DAT_75b12;
-extern volatile UBYTE DAT_75f20;
-extern volatile UBYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76f6e;
 extern volatile BYTE DAT_77432;
 extern volatile UBYTE DAT_7743b;
 extern volatile UBYTE DAT_7743c;
-extern volatile ULONG EclCode;
+extern volatile LONG EclCode;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_21156[];
 extern __far BYTE LAB_2115b[];
+extern volatile UBYTE PartyFacing;
+extern volatile UBYTE PartyX;
+extern volatile UBYTE PartyY;
 
 /*
  * FUN_20714   [$20714, original module m20714]
@@ -155,7 +155,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
 {
   UBYTE bVar1;
   BYTE cVar2;
-  UBYTE uVar3;
+  UBYTE bVar3;
   BYTE cVar4;
   
   if ((UBYTE)p3 < 2) {
@@ -165,7 +165,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
     cVar4 = 2;
   }
   cVar2 = FUN_20748(p1);
-  uVar3 = (UBYTE)p2;
+  bVar3 = (UBYTE)p2;
   if (cVar2 == '\0') {
     if (p1 == 0x11) {
       do {
@@ -174,16 +174,16 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
                     /* WARNING: Switch is manually overridden */
           switch(p2) {
           case 0:
-            DAT_75f22 = 0;
+            PartyFacing = 0;
             break;
           case 1:
-            DAT_75f22 = 2;
+            PartyFacing = 2;
             break;
           case 2:
-            DAT_75f22 = 4;
+            PartyFacing = 4;
             break;
           case 3:
-            DAT_75f22 = 6;
+            PartyFacing = 6;
           }
         }
         else {
@@ -196,48 +196,48 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
     else if (p1 == 0x1a) {
       if ((DAT_77432 != '\0') && (p2 != 0)) {
         DAT_77432 = '\0';
-        FUN_20192();
+        RedrawView();
       }
     }
     else if (p1 == 0x22) {
-      if ((UWORD)*(UBYTE *)(DAT_757ac + 0x22) != p2) {
+      if ((UWORD)GameVars->unk_022 != p2) {
         DAT_77432 = '\0';
-        DAT_7743c = DAT_75b12;
+        DAT_7743c = GameMode;
         if (p2 == 0) {
-          DAT_75b12 = 3;
+          GameMode = 3;
           DAT_75f2c = 0;
         }
         else {
-          DAT_75b12 = 4;
+          GameMode = 4;
         }
       }
     }
     else if (p1 == 0x34) {
       DAT_7743b = 1;
-      DAT_75f20 = uVar3;
+      PartyX = bVar3;
     }
     else if (p1 == 0x35) {
       DAT_7743b = 1;
-      DAT_75f21 = uVar3;
+      PartyY = bVar3;
     }
     else if (p1 == 0x3a) {
-      if (((UWORD)*(UBYTE *)(DAT_757ac + 0x3a) != p2) && ((UWORD)p2 < 5)) {
+      if (((UWORD)GameVars->unk_03a != p2) && ((UWORD)p2 < 5)) {
         if (p2 == 4) {
           FUN_4e1bc(0);
         }
         else {
           FUN_4e1bc(p2);
         }
-        *(UBYTE *)(DAT_757ac + 0x3a) = uVar3;
+        GameVars->unk_03a = bVar3;
         FUN_2ac02();
       }
     }
     if (cVar4 == 1) {
-      *(BYTE *)(DAT_757ac + (ULONG)(UWORD)p1) = (BYTE)p2;
+      (&GameVars->unk_000)[(UWORD)p1] = (UBYTE)p2;
     }
     else {
-      *(BYTE *)(DAT_757ac + (ULONG)(UWORD)p1) = (BYTE)p2;
-      *(BYTE *)(DAT_757ac + (ULONG)(p1 + 1)) = (BYTE)((UWORD)p2 >> 8);
+      (&GameVars->unk_000)[(UWORD)p1] = (UBYTE)p2;
+      (&GameVars->unk_000)[p1 + 1] = (UBYTE)((UWORD)p2 >> 8);
     }
   }
   else if (cVar2 == 1) {
@@ -245,10 +245,10 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
   }
   else if (cVar2 == 2) {
     if (cVar4 == 1) {
-      *(UBYTE *)(EclCode + (ULONG)(UWORD)p1) = uVar3;
+      *(UBYTE *)(EclCode + (ULONG)(UWORD)p1) = bVar3;
     }
     else {
-      *(UBYTE *)(EclCode + (ULONG)(UWORD)p1) = uVar3;
+      *(UBYTE *)(EclCode + (ULONG)(UWORD)p1) = bVar3;
       *(BYTE *)(EclCode + (ULONG)(p1 + 1)) = (BYTE)((UWORD)p2 >> 8);
     }
   }
@@ -268,8 +268,8 @@ void FUN_20e64(WORD p1,UBYTE *p2)
   cVar2 = FUN_20748(p1);
   uVar1 = StrLength((LONG)p2);
   if (cVar2 == '\0') {
-    FUN_3d4ca((Player *)p2,(Player *)(DAT_757ac + (ULONG)(UWORD)p1),uVar1 & 0xff);
-    *(UBYTE *)(DAT_757ac + (ULONG)(p1 + (uVar1 & 0xff))) = 0;
+    FUN_3d4ca((Player *)p2,(Player *)(&GameVars->unk_000 + (UWORD)p1),uVar1 & 0xff);
+    (&GameVars->unk_000)[p1 + (uVar1 & 0xff)] = 0;
   }
   else if ((cVar2 == 1) && (p1 == 0x401)) {
     strcpy((LONG)CurrentPlayer->name,(LONG)p2);
@@ -292,10 +292,10 @@ void FUN_2101c(WORD p1,WORD p2)
   (&DAT_76f6e)[(LONG)(WORD)(p1 & 0xff) * 0x28] = 0;
   uVar3 = 0;
   if (cVar2 == '\0') {
-    while (*(BYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)) != '\0') {
+    while ((&GameVars->unk_000)[p2 + uVar3] != 0) {
       lVar1 = FormatText((LONG)LAB_21156 /* "%s%c" */,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
                                       0x10),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
-                         (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(p2 + uVar3)));
+                         (UWORD)(&GameVars->unk_000)[p2 + uVar3]);
       strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }

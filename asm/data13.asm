@@ -43,7 +43,7 @@
 	xdef	_DAT_738d8
 	xdef	_GfxBase
 	xdef	_IntuitionBase
-	xdef	_DAT_738e2
+	xdef	_Colours32
 	xdef	_DAT_738ec
 	xdef	_DAT_738f4
 	xdef	_DAT_7390c
@@ -52,7 +52,7 @@
 	xdef	_DAT_73944
 	xdef	_DAT_7395c
 	xdef	_DAT_7397a
-	xdef	_DAT_7398c
+	xdef	_Palette
 	xdef	_DAT_739cc
 	xdef	_DAT_73a0c
 	xdef	_DAT_73a0d
@@ -115,13 +115,13 @@
 	xref	_LAB_52d1c
 	xref	_LAB_52d28
 	xref	_LAB_52d2e
-	xref	_FUN_57bc6
-	xref	_FUN_580aa
-	xref	_FUN_581e4
-	xref	_FUN_5836e
-	xref	_FUN_584a0
-	xref	_FUN_58642
-	xref	_FUN_586be
+	xref	_GadgetHandler1
+	xref	_GadgetHandler2
+	xref	_GadgetHandler3
+	xref	_GadgetHandler4
+	xref	_GadgetHandler5
+	xref	_GadgetHandler6
+	xref	_GadgetHandler7
 
 	section	__MERGED,data
 _DAT_73814:
@@ -206,7 +206,7 @@ _GfxBase:
 	dc.b	$00,$00,$00,$00
 _IntuitionBase:
 	dc.b	$00,$00,$00,$00
-_DAT_738e2:
+_Colours32:
 	dc.b	$00,$00
 _DAT_738e4:
 	dc.l	_LAB_52d1c
@@ -237,7 +237,7 @@ _DAT_7395c:
 _DAT_7397a:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$0f
-_DAT_7398c:
+_Palette:
 	dc.b	$00,$00,$0f,$ff,$0a,$00,$0f,$55,$0f,$f5,$05,$f5,$05,$5f,$00,$0a
 	dc.b	$05,$55,$0a,$aa,$0f,$5f,$0a,$80,$00,$a0,$00,$aa,$0a,$0a,$05,$ff
 	dc.b	$00,$00,$0c,$cc,$07,$00,$0c,$33,$0c,$c3,$03,$c3,$03,$3c,$00,$07
@@ -410,14 +410,14 @@ _DAT_73f44:
 _DAT_73f45:
 	dc.b	$00
 _DAT_73f46:
-	dc.l	_FUN_57bc6
+	dc.l	_GadgetHandler1
 _DAT_73f4a:
-	dc.l	_FUN_580aa
-	dc.l	_FUN_581e4
-	dc.l	_FUN_5836e
-	dc.l	_FUN_584a0
-	dc.l	_FUN_58642
-	dc.l	_FUN_586be
+	dc.l	_GadgetHandler2
+	dc.l	_GadgetHandler3
+	dc.l	_GadgetHandler4
+	dc.l	_GadgetHandler5
+	dc.l	_GadgetHandler6
+	dc.l	_GadgetHandler7
 _DAT_73f62:
 	dc.b	$00,$00
 _DAT_73f64:

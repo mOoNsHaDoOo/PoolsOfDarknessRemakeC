@@ -46,7 +46,7 @@ _LAB_2bff4	equ	_FUN_2bff2+2
 
 ;----------------------------------------------------------------------
 ; _FUN_2c16e   [$2c16e]
-; called from: $702f0, _FUN_2d8a0, _FUN_3084e, _FUN_3d8a4, _FUN_3dad4, _FUN_46bec, _FUN_46cea, _FUN_47084 ...
+; called from: $702f0, _DrawSkyGround, _FUN_2d8a0, _FUN_3084e, _FUN_3d8a4, _FUN_3dad4, _FUN_46bec, _FUN_46cea ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2c16e:

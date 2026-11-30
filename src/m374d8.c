@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
+extern volatile LONG Combatants;
 extern volatile UBYTE DAT_71c12;
 extern volatile UBYTE DAT_71c3b;
 extern volatile UBYTE DAT_71c3c;
@@ -15,8 +15,8 @@ extern UBYTE * volatile DAT_734de;
 extern volatile LONG DAT_74f30;
 extern Player * volatile DAT_74f8a;
 extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_772b6;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_38374[];
 extern volatile UBYTE MenuEntries;
 
@@ -160,8 +160,9 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
   FUN_37608((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
   while (((*(BYTE *)(Combatants + 8) != '\0' ||
           ((WORD)(UWORD)(UBYTE)(&DAT_71c3c)
-                            [(ULONG)*(UBYTE *)(Combatants + 9 + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32)
-                             * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
+                            [(ULONG)*(UBYTE *)(Combatants + 9 +
+                                             (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32) * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))
+          ) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
     FUN_3766e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
     cVar2 = FUN_3766e((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
     if (cVar2 == '\0') {
@@ -219,7 +220,7 @@ void MenuInitEntries(WORD p1)
 void FUN_38160(void)
 
 {
-  DAT_74f30 = FUN_58778(1,FUN_37f40);
+  DAT_74f30 = SetGadgetClass(1,FUN_37f40);
   return;
 }
 
@@ -295,14 +296,14 @@ WORD FUN_381d0(UBYTE *p1)
 void ClearStatusLine(void)
 
 {
-  FUN_5507a(0x1f9d,8000,0x1fa4,0x1fe0);
-  if (DAT_75b12 == 5) {
-    FUN_505e6(8000,8000,1,6);
+  SetClipRect(0x1f9d,8000,0x1fa4,0x1fe0);
+  if (GameMode == 5) {
+    DrawResourcePicture(8000,8000,1,6);
   }
   else {
-    FUN_505e6(8000,8000,1,4);
+    DrawResourcePicture(8000,8000,1,4);
   }
-  FUN_55110();
+  ResetClipRect();
   FUN_38a7c();
   return;
 }
@@ -314,9 +315,9 @@ void ClearStatusLine(void)
 void FUN_38244(void)
 
 {
-  FUN_5507a(0x1f98,8000,0x1f9d,0x1fe0);
-  FUN_505e6(8000,8000,1,6);
-  FUN_55110();
+  SetClipRect(0x1f98,8000,0x1f9d,0x1fe0);
+  DrawResourcePicture(8000,8000,1,6);
+  ResetClipRect();
   return;
 }
 
@@ -327,7 +328,7 @@ void FUN_38244(void)
 void FUN_38276(void)
 
 {
-  FUN_505e6(8000,8000,1,6);
+  DrawResourcePicture(8000,8000,1,6);
   FUN_38a7c();
   return;
 }
@@ -371,9 +372,9 @@ void FUN_38300(void)
   ClearStatusLine();
   PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
   FUN_38a7c();
-  FUN_587b0();
-  FUN_587c6(1);
-  FUN_589be(1);
+  BeginGadgets();
+  AddUiGadget(1);
+  DrawGadgets(1);
   FUN_2c5e8();
   return;
 }

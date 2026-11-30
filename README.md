@@ -24,14 +24,14 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1168 in C o librerie SAS/C** (1108 generate, verificate dal test differenziale; 3 scritte a
+* **1167 in C o librerie SAS/C** (1107 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 452 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 453 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
 
@@ -68,12 +68,18 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
 
 Stato dei nomi: `Player` ha 382 byte su 404 con un nome, `Item` 68 su 70,
 `SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
-oggetto) 14 su 16 (layout uguali a quelli di DKK). Circa 180 funzioni del
-gioco hanno un nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
+oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
+di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
+`Gadget` (elementi dell'interfaccia). Circa 310 funzioni del gioco hanno un
+nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
 `TrainCharacter`, `CastSpell`, ...), l'interfaccia (`PrintAt`, `ChooseMenu`,
-`AskYesNo`, ...) e il sistema (display, timer, file, tastiera, console, audio). I nomi stanno in
+`AskYesNo`, ...), la grafica (blitter, bitplane, palette, clipping, immagini
+compresse, gadget dell'interfaccia, puntatore del mouse), la mappa e la vista
+3D (`Draw3DView`, `MoveForward`, `WallType`, `SquareFlags`, `LoadWallSet`,
+`DrawOverheadMap`, ...) e il sistema (display, timer, file, tastiera,
+console, audio). I nomi stanno in
 `tools/names.json` e valgono ovunque (C, assembler, test); quelli dati dopo
 il passaggio di Ghidra vengono tradotti da `ghidra2c.py`, anche nei sorgenti
 scritti a mano. Un nome uguale a una funzione dell'NDK 1.3 viene rifiutato

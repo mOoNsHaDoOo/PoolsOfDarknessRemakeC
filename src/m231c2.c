@@ -6,11 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_71e91;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_75e26;
 extern volatile UWORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76ad4;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_23a16[];
 extern __far BYTE LAB_23a34[];
 extern __far BYTE LAB_23a4d[];
@@ -271,7 +271,7 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
     FUN_29122(p1);
     FUN_2a510(p1,0,auStack_55);
     FUN_2a704(p1,DAT_76ad0);
-    if ((DAT_75b12 == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
+    if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       FUN_29a4c(p1,(UWORD)p1->turn->spell);
       ResetCombatTurn(p1);
@@ -288,7 +288,7 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
         }
       }
       PlayerMessage(p1,auStack_55,DAT_76ad4 + 1,0);
-      if (DAT_75b12 == 5) {
+      if (GameMode == 5) {
         FUN_230fc(p1);
         FUN_22176(0xd,(UBYTE *)&p1);
         if ((p1->active == 0) && (p1->status != 10)) {

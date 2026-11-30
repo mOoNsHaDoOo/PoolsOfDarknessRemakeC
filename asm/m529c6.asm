@@ -25,7 +25,7 @@ _FUN_529c6:
 	movea.w	8(a5),a3
 	move.w	10(a5),d3
 	move.w	a3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d0,a2
 	tst.w	d3
 	addq.w	#2,sp

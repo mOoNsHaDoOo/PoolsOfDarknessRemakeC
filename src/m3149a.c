@@ -9,10 +9,10 @@ extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7350e;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76ad4;
 extern volatile BYTE DAT_7759f;
 extern Player * volatile DAT_77a6e;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_316e4[];
 extern __far BYTE LAB_3187c[];
 extern volatile UBYTE MenuEntries;
@@ -60,11 +60,11 @@ void FUN_3149e(UBYTE *p1)
       MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if ((((SheetPlayer->control < 0x80) || (SheetPlayer->active == 0)) || (SheetPlayer->status == 1)
-        ) && ((bVar1 && (DAT_75b12 != 5)))) {
+        ) && ((bVar1 && (GameMode != 5)))) {
       MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if (bVar1) {
-      if (DAT_75b12 == '\n') {
+      if (GameMode == '\n') {
         MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
       }
       else {
@@ -72,11 +72,11 @@ void FUN_3149e(UBYTE *p1)
       }
     }
     cVar2 = FUN_33cd2(CurrentPlayer);
-    if ((cVar2 != '\0') && (DAT_75b12 != '\n')) {
+    if ((cVar2 != '\0') && (GameMode != '\n')) {
       MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     cVar2 = FUN_33d30(CurrentPlayer);
-    if ((cVar2 != '\0') && (DAT_75b12 != '\n')) {
+    if ((cVar2 != '\0') && (GameMode != '\n')) {
       MenuAddEntry(6,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     MenuAddEntry(7,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
@@ -114,7 +114,7 @@ void FUN_3149e(UBYTE *p1)
       ShowCharacterSheet();
     }
   }
-  if (DAT_75b12 == 5) {
+  if (GameMode == 5) {
     FUN_48b02();
   }
   FUN_2ac02();

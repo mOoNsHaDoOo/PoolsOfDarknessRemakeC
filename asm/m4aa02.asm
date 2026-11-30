@@ -6,10 +6,10 @@
 
 	xdef	_FUN_4aa02
 	xref	_FUN_4ab7c
-	xref	_FUN_4ac54
-	xref	_FUN_4adca
-	xref	_FUN_4ade6
-	xref	_FUN_4ae00
+	xref	_DrawOverheadMap
+	xref	_AllocViewMemory
+	xref	_SetSkyGround
+	xref	_DrawSkyGround
 	xref	_ALV_700fc
 	xref	_ALV_70156
 	xref	_ALV_7024c
@@ -167,13 +167,13 @@ _LAB_4ab74:
 
 ; _FUN_4ab7c [$4ab7c-$4ac54] is implemented in C (src/)
 
-; _FUN_4ac54 [$4ac54-$4adca] is implemented in C (src/)
+; _DrawOverheadMap [$4ac54-$4adca] is implemented in C (src/)
 
-; _FUN_4adca [$4adca-$4ade6] is implemented in C (src/)
+; _AllocViewMemory [$4adca-$4ade6] is implemented in C (src/)
 
-; _FUN_4ade6 [$4ade6-$4ae00] is implemented in C (src/)
+; _SetSkyGround [$4ade6-$4ae00] is implemented in C (src/)
 
-; _FUN_4ae00 [$4ae00-$4af7e] is implemented in C (src/)
+; _DrawSkyGround [$4ae00-$4af7e] is implemented in C (src/)
 _LAB_4af7e:
 	dc.b	'skygrnd1',0
 	dc.b	$00

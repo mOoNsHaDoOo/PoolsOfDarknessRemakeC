@@ -15,8 +15,8 @@
 	xref	_FUN_4fed6
 	xref	_FUN_4ff78
 	xref	_FUN_500c2
-	xref	_FUN_5050c
-	xref	_FUN_505e6
+	xref	_DrawPicture
+	xref	_DrawResourcePicture
 	xref	_FUN_50608
 	xref	_FUN_5062a
 	xref	_FUN_50632
@@ -32,10 +32,10 @@
 	xref	_ALV_70a1a
 	xref	_ALV_70a86
 	xref	_DAT_752aa
-	xref	_DAT_77de8
-	xref	_DAT_77dea
-	xref	_DAT_77dec
-	xref	_DAT_77dee
+	xref	_ClipBottom
+	xref	_ClipTop
+	xref	_ClipRight
+	xref	_ClipLeft
 
 	section	text,code
 
@@ -70,7 +70,7 @@ _FUN_5011a:
 	movea.l	24(a5),a2
 	move.w	14(a5),d4
 	muls.w	d3,d4
-	jsr	_ALV_709de(a4)                     ; far call -> _FUN_53f22
+	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
 	cmp.w	d3,d0
 	beq.w	_LAB_5014c
 	cmpi.w	#4,d3
@@ -87,7 +87,7 @@ _LAB_50158:
 	move.w	d4,-(sp)
 	pea	-200(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _FUN_5535e
+	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
 	movea.l	d0,a2
 	lea	10(sp),sp
 	bra.w	_LAB_50158
@@ -100,13 +100,13 @@ _LAB_50178:
 	move.w	d4,-(sp)
 	pea	-200(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _FUN_5535e
+	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
 	movea.l	d0,a2
 	move.w	a3,-(sp)
 	move.w	d7,d0
 	addq.w	#1,d7
 	move.w	d0,-(sp)
-	jsr	_ALV_709ea(a4)                     ; far call -> _FUN_53f88
+	jsr	_ALV_709ea(a4)                     ; far call -> _SetDrawPos
 	move.w	d4,-(sp)
 	move.w	#$28,-(sp)
 	pea	-520(a5)
@@ -117,7 +117,7 @@ _LAB_50178:
 	bra.w	_LAB_501dc
 _LAB_501b2:
 	move.w	d2,-(sp)
-	jsr	_ALV_709e4(a4)                     ; far call -> _FUN_53f34
+	jsr	_ALV_709e4(a4)                     ; far call -> _SelectPlane
 	clr.w	-(sp)
 	move.w	d5,-(sp)
 	move.w	#1,-(sp)
@@ -128,7 +128,7 @@ _LAB_501b2:
 	lea	-520(a5),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_709f6(a4)                     ; far call -> _FUN_54008
+	jsr	_ALV_709f6(a4)                     ; far call -> _PutScreenBlock
 	lea	12(sp),sp
 	addq.w	#1,d2
 _LAB_501dc:
@@ -143,13 +143,13 @@ _LAB_501e4:
 	move.w	d4,-(sp)
 	pea	-200(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _FUN_5535e
+	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
 	movea.l	d0,a2
 	move.w	a3,-(sp)
 	move.w	d7,d0
 	addq.w	#1,d7
 	move.w	d0,-(sp)
-	jsr	_ALV_709ea(a4)                     ; far call -> _FUN_53f88
+	jsr	_ALV_709ea(a4)                     ; far call -> _SetDrawPos
 	cmpi.w	#4,d3
 	lea	14(sp),sp
 	bge.w	_LAB_50210
@@ -159,7 +159,7 @@ _LAB_50210:
 	bra.w	_LAB_50240
 _LAB_50214:
 	move.w	d2,-(sp)
-	jsr	_ALV_709e4(a4)                     ; far call -> _FUN_53f34
+	jsr	_ALV_709e4(a4)                     ; far call -> _SelectPlane
 	clr.w	-(sp)
 	move.w	d5,-(sp)
 	move.w	#1,-(sp)
@@ -171,7 +171,7 @@ _LAB_50214:
 	lea	-200(a5),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_709f6(a4)                     ; far call -> _FUN_54008
+	jsr	_ALV_709f6(a4)                     ; far call -> _PutScreenBlock
 	lea	12(sp),sp
 	addq.w	#1,d2
 _LAB_50240:
@@ -185,7 +185,7 @@ _LAB_50246:
 
 ;----------------------------------------------------------------------
 ; _FUN_5024e   [$5024e]
-; called from: _FUN_5024e, _FUN_5050c
+; called from: _DrawPicture, _FUN_5024e
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) byte
 ;----------------------------------------------------------------------
 _FUN_5024e:
@@ -196,19 +196,19 @@ _FUN_5024e:
 	move.w	14(a5),d4
 	move.w	16(a5),d5
 	move.w	18(a5),d6
-	cmp.w	_DAT_77de8(a4),d5
+	cmp.w	_ClipBottom(a4),d5
 	bge.w	_LAB_50290
 	move.w	d5,d0
 	add.w	d2,d0
-	cmp.w	_DAT_77dea(a4),d0
+	cmp.w	_ClipTop(a4),d0
 	ble.w	_LAB_50290
-	cmp.w	_DAT_77dec(a4),d6
+	cmp.w	_ClipRight(a4),d6
 	bge.w	_LAB_50290
-	jsr	_ALV_709d8(a4)                     ; far call -> _FUN_53f1e
+	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
 	move.w	d4,d1
 	asl.w	d0,d1
 	add.w	d6,d1
-	cmp.w	_DAT_77dee(a4),d1
+	cmp.w	_ClipLeft(a4),d1
 	bgt.w	_LAB_50298
 _LAB_50290:
 	movem.l	(sp)+,d2-d7/a2-a3
@@ -298,9 +298,9 @@ _LAB_50362:
 	move.w	d2,d0
 	muls.w	d4,d0
 	move.w	d0,-10(a5)
-	cmp.w	_DAT_77dea(a4),d5
+	cmp.w	_ClipTop(a4),d5
 	bge.w	_LAB_50378
-	move.w	_DAT_77dea(a4),d3
+	move.w	_ClipTop(a4),d3
 	sub.w	d5,d3
 	bra.w	_LAB_5037a
 _LAB_50378:
@@ -308,23 +308,23 @@ _LAB_50378:
 _LAB_5037a:
 	move.w	d5,d0
 	add.w	d2,d0
-	cmp.w	_DAT_77de8(a4),d0
+	cmp.w	_ClipBottom(a4),d0
 	ble.w	_LAB_5039a
-	move.w	_DAT_77de8(a4),d0
+	move.w	_ClipBottom(a4),d0
 	sub.w	d5,d0
 	move.w	d2,d1
 	sub.w	d0,d1
 	move.w	d1,-2(a5)
-	move.w	_DAT_77de8(a4),d2
+	move.w	_ClipBottom(a4),d2
 	sub.w	d5,d2
 	bra.w	_LAB_5039e
 _LAB_5039a:
 	clr.w	-2(a5)
 _LAB_5039e:
-	cmp.w	_DAT_77dee(a4),d6
+	cmp.w	_ClipLeft(a4),d6
 	bge.w	_LAB_503b4
-	jsr	_ALV_709d8(a4)                     ; far call -> _FUN_53f1e
-	move.w	_DAT_77dee(a4),d1
+	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
+	move.w	_ClipLeft(a4),d1
 	sub.w	d6,d1
 	move.w	d1,d7
 	asr.w	d0,d7
@@ -332,19 +332,19 @@ _LAB_5039e:
 _LAB_503b4:
 	moveq	#0,d7
 _LAB_503b6:
-	jsr	_ALV_709d8(a4)                     ; far call -> _FUN_53f1e
+	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
 	move.w	d4,d1
 	asl.w	d0,d1
 	add.w	d6,d1
-	cmp.w	_DAT_77dec(a4),d1
+	cmp.w	_ClipRight(a4),d1
 	ble.w	_LAB_503e4
-	jsr	_ALV_709d8(a4)                     ; far call -> _FUN_53f1e
+	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
 	move.w	d4,d1
 	asl.w	d0,d1
 	add.w	d6,d1
-	sub.w	_DAT_77dec(a4),d1
+	sub.w	_ClipRight(a4),d1
 	move.w	d1,-(sp)
-	jsr	_ALV_709d8(a4)                     ; far call -> _FUN_53f1e
+	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
 	move.w	(sp)+,d1
 	asr.w	d0,d1
 	move.w	d1,-4(a5)
@@ -353,7 +353,7 @@ _LAB_503e4:
 	clr.w	-4(a5)
 _LAB_503e8:
 	add.w	d3,d5
-	move.w	_DAT_77dee(a4),-(sp)
+	move.w	_ClipLeft(a4),-(sp)
 	move.w	d6,-(sp)
 	jsr	_ALV_70a86(a4)                     ; far call -> _FUN_55ffe
 	move.w	d0,d6
@@ -375,10 +375,10 @@ _LAB_503e8:
 	bra.w	_LAB_5045e
 _LAB_50426:
 	move.w	-6(a5),-(sp)
-	jsr	_ALV_709e4(a4)                     ; far call -> _FUN_53f34
+	jsr	_ALV_709e4(a4)                     ; far call -> _SelectPlane
 	move.w	d6,-(sp)
 	move.w	d5,-(sp)
-	jsr	_ALV_709ea(a4)                     ; far call -> _FUN_53f88
+	jsr	_ALV_709ea(a4)                     ; far call -> _SetDrawPos
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
 	move.w	d4,d0
@@ -460,9 +460,9 @@ _LAB_504e2:
 	lea	20(sp),sp
 	bra.w	_LAB_50290
 
-; _FUN_5050c [$5050c-$505e6] is implemented in C (src/)
+; _DrawPicture [$5050c-$505e6] is implemented in C (src/)
 
-; _FUN_505e6 [$505e6-$50608] is implemented in C (src/)
+; _DrawResourcePicture [$505e6-$50608] is implemented in C (src/)
 
 ; _FUN_50608 [$50608-$5062a] is implemented in C (src/)
 

@@ -8,7 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
@@ -16,6 +15,7 @@ extern volatile UBYTE DAT_76c54;
 extern volatile UBYTE DAT_76d44;
 extern volatile UWORD DAT_775a2;
 extern volatile BYTE DAT_77702;
+extern volatile BYTE GameMode;
 extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
 
@@ -122,7 +122,7 @@ void FUN_21e06(Player *p1,WORD p2,LONG p3)
     }
     WaitShort();
     FUN_29ca6();
-    if (DAT_75b12 != 5) {
+    if (GameMode != 5) {
       FUN_28e32(CurrentPlayer);
     }
   }
@@ -222,7 +222,7 @@ void FUN_21fee(UBYTE *p1,WORD p2)
       while ((p1_00 != (Player *)0x0 && (!bVar1))) {
         cVar2 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
         if (cVar2 != '\0') {
-          if (DAT_75b12 == 5) {
+          if (GameMode == 5) {
             if ((BYTE)p2 == '1') {
               p3 = 6;
             }

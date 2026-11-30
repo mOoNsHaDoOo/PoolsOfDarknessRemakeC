@@ -5,35 +5,35 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_738e2;
-extern UBYTE DAT_7398c;
+extern volatile BYTE Colours32;
 extern volatile BYTE DAT_755b1;
 extern volatile ULONG DAT_77f06;
+extern UBYTE Palette;
 
 /*
- * FUN_53e98   [$53e98, original module m52f3e_3]
+ * SetPaletteSwap   [$53e98, original module m52f3e_3]
  * called from: FUN_2c5e8, FUN_2c76c, FUN_50890
  */
-void FUN_53e98(LONG p1)
+void SetPaletteSwap(LONG p1)
 
 {
   LONG lVar1;
   
-  FUN_53e28((UBYTE *)p1);
-  if (DAT_738e2 == '\0') {
+  ConvertPalette((UBYTE *)p1);
+  if (Colours32 == '\0') {
     lVar1 = 0x10;
   }
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&DAT_7398c,lVar1);
+  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&Palette,lVar1);
   SwapScreens();
-  if (DAT_738e2 == '\0') {
+  if (Colours32 == '\0') {
     lVar1 = 0x10;
   }
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&DAT_7398c,lVar1);
+  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&Palette,lVar1);
   return;
 }

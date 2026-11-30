@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
+extern volatile GameVars * GameVars;
 
 /*
  * FUN_42648   [$42648, original module m42648]
@@ -28,7 +28,7 @@ void FUN_42648(void)
   BYTE *p8;
   
   DAT_76c53 = 1;
-  if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
+  if (GameVars->unk_022 == 0) {
     for (uVar2 = 1; (UBYTE)uVar2 <= DAT_76c52; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if (*(LONG *)(&DAT_757ee + uVar2 * 4) != 0) {
         p1 = *(Player **)(&DAT_757ee + uVar2 * 4);

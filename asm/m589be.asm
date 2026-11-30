@@ -4,24 +4,24 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_589be
-	xdef	_FUN_58a1a
-	xref	_FUN_58a8a
-	xref	_FUN_58d6a
+	xdef	_DrawGadgets
+	xdef	_RunGadgets
+	xref	_WaitGadgetEvent
+	xref	_GadgetBroadcast
 	xref	_ALV_7088e
 	xref	_DAT_7572a
 	xref	_DAT_7572b
 	xref	_DAT_7572c
-	xref	_DAT_77f8a
+	xref	_GadgetTable
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_589be   [$589be]
+; _DrawGadgets   [$589be]
 ; called from: $70b54, _FUN_1cada, _FUN_1ce06, _FUN_1cf8c, _FUN_1d5a8, _FUN_1f6ca, _FUN_278cc, _FUN_38300 ...
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_589be:
+_DrawGadgets:
 	movem.l	d2/a2,-(sp)
 	tst.b	_DAT_7572a(a4)
 	bne.w	_LAB_589e0
@@ -30,12 +30,12 @@ _FUN_589be:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_58d6a
+	jsr	_GadgetBroadcast
 	move.b	#1,_DAT_7572a(a4)
 	addq.w	#6,sp
 _LAB_589e0:
 	moveq	#0,d2
-	movea.l	_DAT_77f8a(a4),a2
+	movea.l	_GadgetTable(a4),a2
 	bra.w	_LAB_58a0e
 _LAB_589e8:
 	tst.b	13(sp)
@@ -60,11 +60,11 @@ _LAB_58a0e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_58a1a   [$58a1a]
+; _RunGadgets   [$58a1a]
 ; called from: $70b5a, _FUN_1cada, _FUN_1ce06, _FUN_1d5a8, _FUN_1e6c4, _FUN_1f6ca, _FUN_278cc, _FUN_38396
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_58a1a:
+_RunGadgets:
 	movem.l	d2/a2,-(sp)
 	movea.l	12(sp),a2
 	tst.b	_DAT_7572b(a4)
@@ -81,11 +81,11 @@ _LAB_58a34:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_58d6a
+	jsr	_GadgetBroadcast
 	move.b	#1,_DAT_7572a(a4)
 	addq.w	#6,sp
 _LAB_58a52:
-	jsr	_FUN_58a8a
+	jsr	_WaitGadgetEvent
 	move.w	d0,d2
 	blt.w	_LAB_58a60
 	move.w	d2,d0

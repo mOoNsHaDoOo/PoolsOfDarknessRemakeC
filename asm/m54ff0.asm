@@ -4,49 +4,49 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5507a
+	xdef	_SetClipRect
 	xdef	_FUN_55226
 	xdef	_FUN_552e2
-	xdef	_FUN_5535e
+	xdef	_UnpackBits
 	xdef	_SetMem
 	xdef	_FUN_55402
 	xdef	_FUN_55406
 	xdef	_FUN_554a8
-	xdef	_FUN_55568
+	xdef	_ScrollPlanes
 	xdef	_FUN_55608
 	xdef	_FUN_55618
 	xdef	_FUN_556aa
 	xdef	_FUN_55722
 	xdef	_FUN_557aa
-	xdef	_FUN_55958
-	xdef	_FUN_559dc
+	xdef	_DrawPacked4Planes
+	xdef	_DrawPacked5Planes
 	xdef	_LAB_55b48
 	xdef	_LAB_55b4b
-	xref	_FUN_53f12
-	xref	_FUN_53f18
+	xref	_ScreenHeight
+	xref	_ScreenWidth
 	xref	_FUN_54ff0
 	xref	_FUN_55018
 	xref	_FUN_55064
-	xref	_FUN_55110
-	xref	_FUN_5512e
-	xref	_FUN_551cc
-	xref	_FUN_551e6
-	xref	_FUN_55200
+	xref	_ResetClipRect
+	xref	_IntersectClipRect
+	xref	_SaveClipRect
+	xref	_RestoreClipRect
+	xref	_ReverseBits
 	xref	_MoveMem
-	xref	_FUN_5563a
-	xref	_FUN_55642
-	xref	_FUN_5564e
+	xref	_SwapWord
+	xref	_SwapLong
+	xref	_ReverseBytes
 	xref	_FUN_558a0
 	xref	_FreeFileSlot
 	xref	_FileOpenOld
 	xref	_FileDelete
 	xref	_FUN_55aea
-	xref	_FUN_59a14
-	xref	_FUN_5a362
-	xref	_DAT_77de8
-	xref	_DAT_77dea
-	xref	_DAT_77dec
-	xref	_DAT_77dee
+	xref	_InputHandler
+	xref	_VirtualToPixel
+	xref	_ClipBottom
+	xref	_ClipTop
+	xref	_ClipRight
+	xref	_ClipLeft
 
 	section	text,code
 
@@ -57,65 +57,65 @@
 ; _FUN_55064 [$55064-$5507a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5507a   [$5507a]
-; called from: $70a10, _ClearStatusLine, _FUN_38244, _FUN_49d22, _FUN_4b374, _FUN_58ef2
+; _SetClipRect   [$5507a]
+; called from: $70a10, _ClearStatusLine, _Draw3DView, _FUN_38244, _FUN_49d22, _FUN_58ef2
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
-_FUN_5507a:
-	pea	_DAT_77dee(a4)
-	pea	_DAT_77dea(a4)
+_SetClipRect:
+	pea	_ClipLeft(a4)
+	pea	_ClipTop(a4)
 	move.w	14(sp),-(sp)
 	move.w	14(sp),-(sp)
-	jsr	_FUN_5a362
-	pea	_DAT_77dec(a4)
-	pea	_DAT_77de8(a4)
+	jsr	_VirtualToPixel
+	pea	_ClipRight(a4)
+	pea	_ClipBottom(a4)
 	move.w	30(sp),-(sp)
 	move.w	30(sp),-(sp)
-	jsr	_FUN_5a362
-	tst.w	_DAT_77dea(a4)
+	jsr	_VirtualToPixel
+	tst.w	_ClipTop(a4)
 	lea	24(sp),sp
 	bge.w	_LAB_550b4
-	clr.w	_DAT_77dea(a4)
+	clr.w	_ClipTop(a4)
 _LAB_550b4:
-	tst.w	_DAT_77dee(a4)
+	tst.w	_ClipLeft(a4)
 	bge.w	_LAB_550be
-	clr.w	_DAT_77dee(a4)
+	clr.w	_ClipLeft(a4)
 _LAB_550be:
-	jsr	_FUN_53f12
-	cmp.w	_DAT_77de8(a4),d0
+	jsr	_ScreenHeight
+	cmp.w	_ClipBottom(a4),d0
 	bge.w	_LAB_550d4
-	jsr	_FUN_53f12
-	move.w	d0,_DAT_77de8(a4)
+	jsr	_ScreenHeight
+	move.w	d0,_ClipBottom(a4)
 _LAB_550d4:
-	jsr	_FUN_53f18
-	cmp.w	_DAT_77dec(a4),d0
+	jsr	_ScreenWidth
+	cmp.w	_ClipRight(a4),d0
 	bge.w	_LAB_550ea
-	jsr	_FUN_53f18
-	move.w	d0,_DAT_77dec(a4)
+	jsr	_ScreenWidth
+	move.w	d0,_ClipRight(a4)
 _LAB_550ea:
-	move.w	_DAT_77dea(a4),d0
-	cmp.w	_DAT_77de8(a4),d0
+	move.w	_ClipTop(a4),d0
+	cmp.w	_ClipBottom(a4),d0
 	bge.w	_LAB_550fe
-	move.w	_DAT_77dee(a4),d0
-	cmp.w	_DAT_77dec(a4),d0
+	move.w	_ClipLeft(a4),d0
+	cmp.w	_ClipRight(a4),d0
 	blt.w	_LAB_5510e
 _LAB_550fe:
-	clr.w	_DAT_77dec(a4)
-	clr.w	_DAT_77de8(a4)
-	clr.w	_DAT_77dee(a4)
-	clr.w	_DAT_77dea(a4)
+	clr.w	_ClipRight(a4)
+	clr.w	_ClipBottom(a4)
+	clr.w	_ClipLeft(a4)
+	clr.w	_ClipTop(a4)
 _LAB_5510e:
 	rts
 
-; _FUN_55110 [$55110-$5512e] is implemented in C (src/)
+; _ResetClipRect [$55110-$5512e] is implemented in C (src/)
 
-; _FUN_5512e [$5512e-$551cc] is implemented in C (src/)
+; _IntersectClipRect [$5512e-$551cc] is implemented in C (src/)
 
-; _FUN_551cc [$551cc-$551e6] is implemented in C (src/)
+; _SaveClipRect [$551cc-$551e6] is implemented in C (src/)
 
-; _FUN_551e6 [$551e6-$55200] is implemented in C (src/)
+; _RestoreClipRect [$551e6-$55200] is implemented in C (src/)
 
-; _FUN_55200 [$55200-$55226] is implemented in C (src/)
+; _ReverseBits [$55200-$55226] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_55226   [$55226]
@@ -273,11 +273,11 @@ _LAB_55356:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5535e   [$5535e]
+; _UnpackBits   [$5535e]
 ; called from: $70a1c, _FUN_5011a, _FUN_52290, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_5535e:
+_UnpackBits:
 	link.w	a6,#0
 	movem.l	d2-d3,-(sp)
 	movea.l	8(a6),a0
@@ -313,7 +313,7 @@ _LAB_55390:
 
 ;----------------------------------------------------------------------
 ; _SetMem   [$553be]
-; called from: $70a28, _AppraiseGems, _AskStopResting, _ClearMem, _ComputeRestTime, _DropItemToVault, _EclCombat, _EclExit ...
+; called from: $70a28, _AddToParty, _AddUiGadget, _AppraiseGems, _AskStopResting, _BuildCombatMap, _ClearMem, _ComputeRestTime ...
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetMem:
@@ -504,11 +504,11 @@ _LAB_55560:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_55568   [$55568]
-; called from: _FUN_53804
+; _ScrollPlanes   [$55568]
+; called from: _ScrollScreenRows
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) ptr, 16(sp) ptr, 20(sp) word, 22(sp) word, 24(sp) word, 26(sp) word
 ;----------------------------------------------------------------------
-_FUN_55568:
+_ScrollPlanes:
 	link.w	a6,#0
 	movem.l	d2-d7/a2-a4,-(sp)
 	movea.l	8(a6),a0
@@ -554,7 +554,7 @@ _LAB_55598:
 ;----------------------------------------------------------------------
 _FUN_55608:
 	movem.l	a0-a1,-(sp)
-	jsr	_FUN_59a14
+	jsr	_InputHandler
 	addq.l	#8,sp
 	rts
 	dc.b	$4e,$56,$00,$00
@@ -575,11 +575,11 @@ _FUN_55618:
 	unlk	a6
 	rts
 
-; _FUN_5563a [$5563a-$55642] is implemented in C (src/)
+; _SwapWord [$5563a-$55642] is implemented in C (src/)
 
-; _FUN_55642 [$55642-$5564e] is implemented in C (src/)
+; _SwapLong [$55642-$5564e] is implemented in C (src/)
 
-; _FUN_5564e [$5564e-$556aa] is implemented in C (src/)
+; _ReverseBytes [$5564e-$556aa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_556aa   [$556aa]
@@ -825,11 +825,11 @@ _LAB_55898:
 ; _FUN_558a0 [$558a0-$55958] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_55958   [$55958]
-; called from: _FUN_5404a
+; _DrawPacked4Planes   [$55958]
+; called from: _DrawPackedImage
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) word, 22(sp) word
 ;----------------------------------------------------------------------
-_FUN_55958:
+_DrawPacked4Planes:
 	link.w	a6,#0
 	movem.l	d2-d7/a2-a5,-(sp)
 	movea.l	8(a6),a0
@@ -886,11 +886,11 @@ _LAB_5599a:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_559dc   [$559dc]
-; called from: _FUN_5404a
+; _DrawPacked5Planes   [$559dc]
+; called from: _DrawPackedImage
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) word, 22(sp) word
 ;----------------------------------------------------------------------
-_FUN_559dc:
+_DrawPacked5Planes:
 	link.w	a6,#0
 	movem.l	d2-d7/a2-a6,-(sp)
 	movea.l	8(a6),a0

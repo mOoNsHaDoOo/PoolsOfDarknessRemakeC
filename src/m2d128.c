@@ -7,7 +7,6 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_721b8;
 extern UBYTE * volatile DAT_731ba;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_77acc;
 extern volatile UBYTE DAT_77acd;
 extern volatile UBYTE DAT_77ace;
@@ -16,6 +15,7 @@ extern volatile UBYTE DAT_77ad0;
 extern volatile UBYTE DAT_77ad1;
 extern volatile UBYTE DAT_77ad2;
 extern volatile UBYTE DAT_77ad3;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2d49a[];
 
 /*
@@ -42,7 +42,7 @@ void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
 void WaitShort(void)
 
 {
-  FUN_3d7d0((UWORD)*(UBYTE *)(DAT_757ac + 0x12) * 100);
+  FUN_3d7d0((UWORD)GameVars->game_speed * 100);
   return;
 }
 
@@ -53,7 +53,7 @@ void WaitShort(void)
 void WaitGameSpeed(void)
 
 {
-  FUN_3d7d0(*(WORD *)(&DAT_721b8 + (ULONG)*(UBYTE *)(DAT_757ac + 0x12) * 2));
+  FUN_3d7d0(*(WORD *)(&DAT_721b8 + (ULONG)GameVars->game_speed * 2));
   return;
 }
 

@@ -8,7 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71da6;
 extern volatile UBYTE DAT_74ff0;
-extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b43;
 extern volatile BYTE DAT_75e23;
 extern volatile BYTE DAT_76951;
@@ -18,11 +17,12 @@ extern volatile ULONG DAT_77a0c;
 extern volatile BYTE DAT_77a10;
 extern UBYTE * volatile DAT_77a4a;
 extern volatile BYTE DAT_77b22;
+extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
 
 /*
  * FUN_3db3a   [$3db3a, original module m3db3a]
- * called from: FUN_20192, FUN_2e46a
+ * called from: FUN_2e46a, RedrawView
  */
 void FUN_3db3a(void)
 
@@ -129,7 +129,7 @@ void FUN_3dfea(void)
     }
     pPVar5 = pPVar5->next;
   }
-  if ((*(BYTE *)(DAT_757ac + 0x1d) != '\0') && (bVar3)) {
+  if ((GameVars->unk_01d != 0) && (bVar3)) {
     DAT_75b43 = '\0';
   }
   DAT_77a0b = '\0';
@@ -167,7 +167,7 @@ void FUN_3dfea(void)
           }
           else if (bVar2 == 4) {
             if (pPVar5->hp == 0) {
-              if (*(BYTE *)(DAT_757ac + 0x1d) != '\0') {
+              if (GameVars->unk_01d != 0) {
                 pPVar5->status = 0;
                 pPVar5->active = 1;
                 pPVar5->hp = 1;
@@ -179,7 +179,7 @@ void FUN_3dfea(void)
             }
           }
           else if (bVar2 == 5) {
-            if (*(BYTE *)(DAT_757ac + 0x1d) == '\0') {
+            if (GameVars->unk_01d == 0) {
               pPVar5->status = 4;
             }
             else {
@@ -198,7 +198,7 @@ void FUN_3dfea(void)
         else {
           pPVar1 = pPVar5->next;
           CurrentPlayer = pPVar5;
-          FUN_2b408(0,1);
+          RemoveCurrentMember(0,1);
           pPVar5 = pPVar1;
         }
       }
@@ -211,11 +211,11 @@ void FUN_3dfea(void)
         }
         else {
           CurrentPlayer = pPVar5;
-          FUN_2b408(0,1);
+          RemoveCurrentMember(0,1);
         }
         pPVar5 = pPVar5->next;
       }
-      *(UBYTE *)(DAT_757ac + 0x20) = 0;
+      GameVars->party_count = 0;
     }
   }
   else {

@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_71c2c;
-extern volatile UBYTE DAT_71c35;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_75e29;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
-extern volatile BYTE DAT_75f23;
-extern volatile BYTE DAT_75f24;
 extern volatile UBYTE DAT_76ea2;
+extern volatile UBYTE DirDX;
+extern volatile UBYTE DirDY;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
+extern volatile UBYTE PartyFacing;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
+extern volatile BYTE SquareFlagsHere;
+extern volatile BYTE WallAhead;
 
 /*
  * FUN_3c81c   [$3c81c, original module m3c81c]
@@ -27,10 +27,10 @@ void FUN_3c81c(void)
 }
 
 /*
- * FUN_3c81e   [$3c81e, original module m3c81c]
+ * MoveForward   [$3c81e, original module m3c81c]
  * called from: FUN_3ca36
  */
-void FUN_3c81e(void)
+void MoveForward(void)
 
 {
   WORD iVar1;
@@ -38,60 +38,60 @@ void FUN_3c81e(void)
   UWORD p3;
   BYTE cVar3;
   
-  iVar1 = (WORD)DAT_75f20;
-  iVar2 = (WORD)DAT_75f21;
-  p3 = (UWORD)DAT_75f22;
-  *(UBYTE *)(DAT_757ac + 0x21) = 0;
-  cVar3 = FUN_4b094(iVar1,iVar2,p3);
+  iVar1 = (WORD)PartyX;
+  iVar2 = (WORD)PartyY;
+  p3 = (UWORD)PartyFacing;
+  GameVars->left_area = 0;
+  cVar3 = CanMove(iVar1,iVar2,p3);
   if (cVar3 != '\0') {
-    iVar1 = (BYTE)(&DAT_71c2c)[(WORD)p3] + iVar1;
-    iVar2 = (BYTE)(&DAT_71c35)[(WORD)p3] + iVar2;
+    iVar1 = (BYTE)(&DirDX)[(WORD)p3] + iVar1;
+    iVar2 = (BYTE)(&DirDY)[(WORD)p3] + iVar2;
     if (0xf < iVar1) {
-      DAT_75f20 = 0xf;
-      *(UBYTE *)(DAT_757ac + 0x21) = 1;
+      PartyX = 0xf;
+      GameVars->left_area = 1;
     }
     if (iVar1 < 0) {
-      DAT_75f20 = '\0';
-      *(UBYTE *)(DAT_757ac + 0x21) = 1;
+      PartyX = '\0';
+      GameVars->left_area = 1;
     }
     if (0xf < iVar2) {
-      DAT_75f21 = 0xf;
-      *(UBYTE *)(DAT_757ac + 0x21) = 1;
+      PartyY = 0xf;
+      GameVars->left_area = 1;
     }
     if (iVar2 < 0) {
-      DAT_75f21 = '\0';
-      *(UBYTE *)(DAT_757ac + 0x21) = 1;
+      PartyY = '\0';
+      GameVars->left_area = 1;
     }
   }
   return;
 }
 
 /*
- * FUN_3c8c0   [$3c8c0, original module m3c81c]
- * called from: FUN_3cf34
+ * WalkForward   [$3c8c0, original module m3c81c]
+ * called from: DoMoveForward
  */
-void FUN_3c8c0(void)
+void WalkForward(void)
 
 {
   FUN_3faf0(0xb);
   FUN_3d7d0(0x32);
-  DAT_75f20 = (&DAT_71c2c)[(WORD)(UWORD)DAT_75f22] + DAT_75f20;
-  DAT_75f21 = (&DAT_71c35)[(WORD)(UWORD)DAT_75f22] + DAT_75f21;
-  if (DAT_75f20 < '\0') {
-    DAT_75f20 = 0xf;
+  PartyX = (&DirDX)[(WORD)(UWORD)PartyFacing] + PartyX;
+  PartyY = (&DirDY)[(WORD)(UWORD)PartyFacing] + PartyY;
+  if (PartyX < '\0') {
+    PartyX = 0xf;
   }
-  if (0xf < DAT_75f20) {
-    DAT_75f20 = '\0';
+  if (0xf < PartyX) {
+    PartyX = '\0';
   }
-  if (DAT_75f21 < '\0') {
-    DAT_75f21 = 0xf;
+  if (PartyY < '\0') {
+    PartyY = 0xf;
   }
-  if (0xf < DAT_75f21) {
-    DAT_75f21 = '\0';
+  if (0xf < PartyY) {
+    PartyY = '\0';
   }
-  DAT_75f23 = FUN_4b1de((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
-  DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
-  if ((*(UBYTE *)(DAT_757ac + 0x19) & 1) == 0) {
+  WallAhead = WallType((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
+  SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
+  if ((GameVars->flags & 1) == 0) {
     FUN_129f6(1,1);
   }
   else {
@@ -101,37 +101,37 @@ void FUN_3c8c0(void)
 }
 
 /*
- * FUN_3cf34   [$3cf34, original module m3c81c]
+ * DoMoveForward   [$3cf34, original module m3c81c]
  * called from: FUN_301e4
  */
-void FUN_3cf34(void)
+void DoMoveForward(void)
 
 {
   BYTE cVar1;
   
   DAT_75e29 = 0;
-  if (DAT_75b12 == 3) {
-    if (*(BYTE *)(DAT_757ac + 3) != -1) {
-      FUN_3c992();
-      FUN_2ad2e();
+  if (GameMode == 3) {
+    if (GameVars->unk_003 != 0xff) {
+      MoveOverland();
+      ShowPositionLine();
     }
   }
-  else if (DAT_75b12 == 4) {
-    if (*(BYTE *)(DAT_757ac + 3) == -1) {
-      *(UBYTE *)(DAT_757ac + 3) = 0;
+  else if (GameMode == 4) {
+    if (GameVars->unk_003 == 0xff) {
+      GameVars->unk_003 = 0;
     }
     else {
       DAT_76ea2 = 1;
-      cVar1 = FUN_4b094((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
+      cVar1 = CanMove((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
       if (cVar1 == 1) {
         DAT_75e29 = 1;
-        FUN_3c8c0();
+        WalkForward();
       }
-      FUN_2ad2e();
+      ShowPositionLine();
     }
   }
   else {
-    *(UBYTE *)(DAT_757ac + 3) = 0;
+    GameVars->unk_003 = 0;
   }
   FUN_3da24();
   return;

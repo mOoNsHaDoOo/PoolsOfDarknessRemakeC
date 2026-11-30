@@ -10,11 +10,11 @@
 	xdef	_FUN_15128
 	xref	_FUN_14848
 	xref	_FUN_14880
-	xref	_FUN_1490e
+	xref	_OutsideArea
 	xref	_FUN_14994
 	xref	_FUN_14a1a
 	xref	_FUN_14ad6
-	xref	_FUN_14f30
+	xref	_BuildCombatMap
 	xref	_FUN_15058
 	xref	_FUN_152ce
 	xref	_FUN_15468
@@ -23,7 +23,7 @@
 	xref	_FUN_157c4
 	xref	_ALV_70126
 	xref	_DAT_70d21
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_Combatants
 	xref	_DAT_75f26
 	xref	_DAT_75f27
@@ -36,7 +36,7 @@
 
 ; _FUN_14880 [$14880-$1490e] is implemented in C (src/)
 
-; _FUN_1490e [$1490e-$14994] is implemented in C (src/)
+; _OutsideArea [$1490e-$14994] is implemented in C (src/)
 
 ; _FUN_14994 [$14994-$14a1a] is implemented in C (src/)
 
@@ -46,7 +46,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_14b62   [$14b62]
-; called from: _FUN_14f30
+; called from: _BuildCombatMap
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_14b62:
@@ -323,7 +323,7 @@ _LAB_14cf8:
 
 ;----------------------------------------------------------------------
 ; _FUN_14d4e   [$14d4e]
-; called from: _FUN_14f30
+; called from: _BuildCombatMap
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_14d4e:
@@ -568,7 +568,7 @@ _LAB_14ed6:
 	unlk	a5
 	rts
 
-; _FUN_14f30 [$14f30-$1502c] is implemented in C (src/)
+; _BuildCombatMap [$14f30-$1502c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1502c   [$1502c]
@@ -603,7 +603,7 @@ _LAB_1503a:
 _FUN_15128:
 	link.w	a5,#$fffe
 	movem.l	d2-d3,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	51(a0)
 	bne.w	_LAB_15142
 _LAB_1513a:

@@ -15,7 +15,7 @@
 	xdef	_LAB_2aed6
 	xdef	_LAB_2aee4
 	xref	_FUN_2ac02
-	xref	_FUN_2ad2e
+	xref	_ShowPositionLine
 	xref	_ALV_707ec
 	xref	_SpellTable
 	xref	_CurrentPlayer
@@ -158,7 +158,7 @@ _LAB_2ad26:
 _LAB_2ad2a:
 	dc.b	$50,$49,$43,$00
 
-; _FUN_2ad2e [$2ad2e-$2aebc] is implemented in C (src/)
+; _ShowPositionLine [$2ad2e-$2aebc] is implemented in C (src/)
 _LAB_2aebc:
 	dc.b	'%d,%d ',0
 _LAB_2aec3:

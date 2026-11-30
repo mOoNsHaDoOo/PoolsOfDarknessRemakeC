@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
+extern volatile LONG Combatants;
 extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
 extern volatile UBYTE DAT_768fe;
 extern volatile BYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_436f2[];
 
 /*
@@ -38,7 +38,7 @@ void FUN_4358a(void)
     p1->active = 1;
     p1->hp = 1;
     PlayerMessage(p1,"is no longer a statue",10,0);
-    if (DAT_75b12 == 5) {
+    if (GameMode == 5) {
       uVar4 = 1;
       while (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar4 * 10) != p1) {
         uVar4 = (UWORD)(UBYTE)((BYTE)uVar4 + 1);

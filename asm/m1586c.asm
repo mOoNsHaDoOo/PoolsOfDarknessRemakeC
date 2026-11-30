@@ -26,18 +26,18 @@
 	xref	_DAT_70cd1
 	xref	_DAT_70cd5
 	xref	_DAT_70cdd
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
+	xref	_DirDX
+	xref	_DirDY
 	xref	_DAT_71c3a
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_75cf2
 	xref	_DAT_75cf3
 	xref	_Combatants
-	xref	_DAT_75f20
-	xref	_DAT_75f21
-	xref	_DAT_75f22
+	xref	_PartyX
+	xref	_PartyY
+	xref	_PartyFacing
 	xref	_DAT_76090
 	xref	_DAT_76092
 	xref	_CombatantPos
@@ -257,7 +257,7 @@ _LAB_15b3c:
 	lea	_DAT_70cd1(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),-8(a5)
 	moveq	#0,d0
 	move.b	d5,d0
@@ -268,7 +268,7 @@ _LAB_15b3c:
 	lea	_DAT_70cd1(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),-9(a5)
 	move.b	-8(a5),d0
 	ext.w	d0
@@ -334,7 +334,7 @@ _LAB_15c06:
 	lea	_DAT_70cd1(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),-8(a5)
 	moveq	#0,d0
 	move.b	d5,d0
@@ -345,7 +345,7 @@ _LAB_15c06:
 	lea	_DAT_70cd1(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),-9(a5)
 	move.b	-8(a5),d0
 	ext.w	d0
@@ -378,7 +378,7 @@ _LAB_15c88:
 	lea	_DAT_70cd1(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),-8(a5)
 	moveq	#0,d0
 	move.b	d5,d0
@@ -389,7 +389,7 @@ _LAB_15c88:
 	lea	_DAT_70cd1(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),-9(a5)
 	move.b	-8(a5),d0
 	ext.w	d0
@@ -485,12 +485,12 @@ _LAB_15da0:
 	ext.w	d0
 	lea	_DAT_7640a(a4),a0
 	move.b	0(a0,d0.w),d7
-	add.b	_DAT_75f20(a4),d7
+	add.b	_PartyX(a4),d7
 	move.b	_DAT_76090(a4),d0
 	ext.w	d0
 	lea	_DAT_7640c(a4),a0
 	move.b	0(a0,d0.w),d0
-	add.b	_DAT_75f21(a4),d0
+	add.b	_PartyY(a4),d0
 	move.b	d0,-10(a5)
 	clr.b	-5(a5)
 	move.b	#1,-7(a5)
@@ -508,7 +508,7 @@ _LAB_15e00:
 	add.l	d1,d0
 	lea	_DAT_70cb1(a4),a0
 	move.b	0(a0,d0.l),d4
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	beq.w	_LAB_15e4c
 	moveq	#0,d0
 	move.b	d4,d0
@@ -561,12 +561,12 @@ _LAB_15e96:
 	ext.w	d0
 	lea	_DAT_7640a(a4),a0
 	move.b	0(a0,d0.w),d7
-	add.b	_DAT_75f20(a4),d7
+	add.b	_PartyX(a4),d7
 	move.b	_DAT_76090(a4),d0
 	ext.w	d0
 	lea	_DAT_7640c(a4),a0
 	move.b	0(a0,d0.w),d0
-	add.b	_DAT_75f21(a4),d0
+	add.b	_PartyY(a4),d0
 	move.b	d0,-10(a5)
 	move.b	_DAT_76090(a4),d0
 	ext.w	d0
@@ -580,7 +580,7 @@ _LAB_15e96:
 	add.l	d1,d0
 	lea	_DAT_70cb1(a4),a0
 	move.b	0(a0,d0.l),d4
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	beq.w	_LAB_15f1a
 	moveq	#0,d0
 	move.b	d4,d0
@@ -601,7 +601,7 @@ _LAB_15f1a:
 	lea	_DAT_7640a(a4),a0
 	moveq	#0,d1
 	move.b	d4,d1
-	lea	_DAT_71c2c(a4),a1
+	lea	_DirDX(a4),a1
 	move.b	0(a0,d0.w),d0
 	add.b	0(a1,d1.w),d0
 	move.b	d0,-12(a5)
@@ -610,7 +610,7 @@ _LAB_15f1a:
 	lea	_DAT_7640c(a4),a0
 	moveq	#0,d1
 	move.b	d4,d1
-	lea	_DAT_71c35(a4),a1
+	lea	_DirDY(a4),a1
 	move.b	0(a0,d0.w),d0
 	add.b	0(a1,d1.w),d0
 	move.b	d0,-13(a5)
@@ -674,7 +674,7 @@ _LAB_15fca:
 ;----------------------------------------------------------------------
 _FUN_16196:
 	movem.l	d2-d6/a2-a3,-(sp)
-	move.b	_DAT_75f22(a4),_DAT_76412(a4)
+	move.b	_PartyFacing(a4),_DAT_76412(a4)
 	move.b	#$ff,_DAT_76413(a4)
 	clr.b	_DAT_76417(a4)
 	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
@@ -785,7 +785,7 @@ _LAB_16274:
 	beq.w	_LAB_16318
 	tst.b	95(a2)
 	bne.w	_LAB_162e6
-	move.b	_DAT_76412(a4),_DAT_75f22(a4)
+	move.b	_DAT_76412(a4),_PartyFacing(a4)
 	bra.w	_LAB_16314
 _LAB_162e6:
 	moveq	#0,d0
@@ -803,11 +803,11 @@ _LAB_162e6:
 	beq.w	_LAB_162e6
 	move.b	_DAT_76417(a4),d0
 	add.b	d0,d0
-	move.b	d0,_DAT_75f22(a4)
+	move.b	d0,_PartyFacing(a4)
 _LAB_16314:
 	jsr	_FUN_15fd8
 _LAB_16318:
-	move.b	_DAT_75f22(a4),d2
+	move.b	_PartyFacing(a4),d2
 	cmpi.b	#1,95(a2)
 	bne.w	_LAB_16334
 	moveq	#0,d0
@@ -960,7 +960,7 @@ _LAB_1649e:
 	move.l	a2,_CurrentPlayer(a4)
 	clr.w	-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _FUN_2b408
+	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	movea.l	a3,a2
 	addq.w	#4,sp
 	bra.w	_LAB_164f2
@@ -973,7 +973,7 @@ _LAB_164f2:
 	bra.w	_LAB_16274
 _LAB_164f8:
 	clr.l	(a3)
-	move.b	_DAT_76412(a4),_DAT_75f22(a4)
+	move.b	_DAT_76412(a4),_PartyFacing(a4)
 	movem.l	(sp)+,d2-d6/a2-a3
 	rts
 

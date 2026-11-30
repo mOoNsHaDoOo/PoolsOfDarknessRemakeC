@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_76ad2;
+extern volatile BYTE GameMode;
 
 /*
  * FUN_2428c   [$2428c, original module m240e0_1]
@@ -22,7 +22,7 @@ void FUN_2428c(Player *p1,UBYTE *p2)
   if ((cVar1 != '\0') && (1 < p1->hp)) {
     DAT_76ad2 = 0;
     DamagePlayer(p1,1,0,0);
-    if (DAT_75b12 != 5) {
+    if (GameMode != 5) {
       FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
     }
   }

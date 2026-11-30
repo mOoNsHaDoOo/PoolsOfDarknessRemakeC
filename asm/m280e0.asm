@@ -26,7 +26,7 @@
 	xref	_DAT_7351a
 	xref	_DAT_73522
 	xref	_PartyList
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757c6
 	xref	_DAT_772d2
 	xref	_DAT_77934
@@ -173,10 +173,10 @@ _LAB_28246:
 	tst.l	_PartyList(a4)
 	lea	36(sp),sp
 	bne.w	_LAB_282c8
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	clr.b	32(a0)
 	move.l	-16(a5),-(sp)
-	jsr	_ALV_70456(a4)                     ; far call -> _FUN_3736c
+	jsr	_ALV_70456(a4)                     ; far call -> _AddToParty
 	move.w	#1,-(sp)
 	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
 	addq.w	#6,sp
@@ -216,7 +216,7 @@ _LAB_28312:
 	move.b	147(a0),d0
 	andi.b	#$80,d0
 	beq.w	_LAB_28360
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#8,32(a0)
 	bcc.w	_LAB_28360
 _LAB_2832c:
@@ -227,7 +227,7 @@ _LAB_2832c:
 	bcc.w	_LAB_28360
 _LAB_2833c:
 	move.l	-16(a5),-(sp)
-	jsr	_ALV_70456(a4)                     ; far call -> _FUN_3736c
+	jsr	_ALV_70456(a4)                     ; far call -> _AddToParty
 	move.w	#1,-(sp)
 	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
 	movea.l	-16(a5),a0
@@ -258,7 +258,7 @@ _LAB_2838e:
 	beq.w	_LAB_283a8
 	cmpi.b	#5,d2
 	bhi.w	_LAB_283a8
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#7,32(a0)
 	bls.w	_LAB_281b2
 _LAB_283a8:

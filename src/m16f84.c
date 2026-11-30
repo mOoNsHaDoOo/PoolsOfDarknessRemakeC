@@ -114,7 +114,8 @@ BYTE FUN_16f84(Player *p1)
         }
         else {
           uVar2 = RollDice(1,(UWORD)bVar4);
-          p2 = (Player *)(&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)(uVar2 & 0xff) + 3)];
+          p2 = (Player *)
+               (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)(uVar2 & 0xff) + 3)];
           cVar3 = FUN_2b0b0(p1);
           if (((cVar3 == '\0') || (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')) ||
              (cVar3 = FUN_2a8a8(p1,1,0), cVar3 == '\0')) {

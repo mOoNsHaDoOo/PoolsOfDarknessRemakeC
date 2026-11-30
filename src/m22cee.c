@@ -6,7 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE DAT_70e5b;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_762a1;
 extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_775a2;
@@ -15,6 +14,7 @@ extern volatile UBYTE DAT_77901;
 extern volatile UBYTE DAT_77902;
 extern volatile BYTE DAT_77903;
 extern volatile UBYTE DAT_77904;
+extern volatile GameVars * GameVars;
 
 /*
  * FUN_22cee   [$22cee, original module m22cee]
@@ -60,7 +60,7 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
   UBYTE bVar1;
   UBYTE bVar2;
   WORD sVar3;
-  BYTE cVar4;
+  UBYTE bVar4;
   BYTE cVar5;
   
   bVar2 = false;
@@ -76,30 +76,30 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
     FUN_22176(10,(UBYTE *)&p1);
     FUN_22176(0x10,(UBYTE *)&p2);
     if (p1->combat_side == 0) {
-      cVar4 = *(BYTE *)(DAT_757ac + 0x2f);
-      bVar1 = *(UBYTE *)(DAT_757ac + 0x27);
+      bVar4 = GameVars->unk_02f;
+      bVar1 = GameVars->unk_027;
       if (bVar1 < 6) {
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar1 + (UWORD)bVar1) {
         case 2:
-          cVar4 += 2;
+          bVar4 += 2;
           break;
         case 4:
-          cVar4++;
+          bVar4++;
           break;
         case 8:
-          cVar4 = cVar4 + -1;
+          bVar4--;
           break;
         case 10:
-          cVar4 = cVar4 + -2;
+          bVar4 -= 2;
         }
       }
     }
     else {
-      cVar4 = *(BYTE *)(DAT_757ac + 1);
+      bVar4 = GameVars->unk_001;
     }
     if ((-1 < DAT_76952) &&
-       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)cVar4 + (UWORD)p1->thac0 + (WORD)DAT_76952))) {
+       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)(BYTE)bVar4 + (UWORD)p1->thac0 + (WORD)DAT_76952))) {
       bVar2 = true;
       cVar5 = 1;
     }

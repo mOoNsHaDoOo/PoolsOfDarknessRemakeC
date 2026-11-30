@@ -53,7 +53,7 @@
 	xref	_DAT_721b3
 	xref	_DAT_74d18
 	xref	_DAT_74d78
-	xref	_DAT_75b12
+	xref	_GameMode
 
 	section	text,code
 
@@ -81,7 +81,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_2c5e8   [$2c5e8]
-; called from: $70332, _FUN_1c7f4, _FUN_1c892, _FUN_1c9f0, _FUN_1cbb6, _FUN_1cd14, _FUN_1f6ca, _FUN_23026 ...
+; called from: $70332, _Draw3DView, _DrawOverheadMap, _FUN_1c7f4, _FUN_1c892, _FUN_1c9f0, _FUN_1cbb6, _FUN_1cd14 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_2c5e8:
@@ -102,7 +102,7 @@ _LAB_2c5fe:
 	pea	-96(a5)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70960(a4)                     ; far call -> _FUN_51b80
@@ -154,7 +154,7 @@ _LAB_2c67c:
 	beq.w	_LAB_2c69c
 	clr.w	-(sp)
 	pea	-96(a5)
-	jsr	_ALV_709cc(a4)                     ; far call -> _FUN_53e98
+	jsr	_ALV_709cc(a4)                     ; far call -> _SetPaletteSwap
 	addq.w	#6,sp
 	bra.w	_LAB_2c6ae
 _LAB_2c69c:
@@ -170,7 +170,7 @@ _LAB_2c6b0:
 	jsr	_ALV_7099c(a4)                     ; far call -> _SwapScreens
 _LAB_2c6b4:
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	clr.b	_DAT_721b1(a4)
 	addq.w	#2,sp
 	bra.w	_LAB_2c6e8
@@ -180,7 +180,7 @@ _LAB_2c6c4:
 	tst.l	_DAT_74d78(a4)
 	beq.w	_LAB_2c6dc
 	pea	-96(a5)
-	jsr	_ALV_709c6(a4)                     ; far call -> _FUN_53e88
+	jsr	_ALV_709c6(a4)                     ; far call -> _SetPalette
 	addq.w	#4,sp
 	bra.w	_LAB_2c6e8
 _LAB_2c6dc:
@@ -264,14 +264,14 @@ _LAB_2cb56:
 	pea	-2(a5)
 	move.w	#$1f40,-(sp)
 	move.w	#$1f9e,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	addq.w	#1,-2(a5)
 	addq.b	#1,d2
 	pea	-6(a5)
 	pea	-4(a5)
 	clr.w	-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-8(a5)
 	pea	-12(a5)
 	moveq	#0,d0
@@ -280,7 +280,7 @@ _LAB_2cb56:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	move.w	#$1fa2,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	addq.w	#1,-12(a5)
 	pea	-55(a5)
 	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
@@ -294,7 +294,7 @@ _LAB_2cb56:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	lea	52(sp),sp
 	clr.w	-(sp)
 	move.w	-10(a5),d0
@@ -355,7 +355,7 @@ _LAB_2cb56:
 	lea	50(sp),sp
 	bra.w	_LAB_2cd06
 _LAB_2cc82:
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_2ccf8
 	cmpi.b	#$17,d5
 	bne.w	_LAB_2ccf8
@@ -369,7 +369,7 @@ _LAB_2cc82:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-55(a5)
 	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
 	move.w	d0,-6(a5)
@@ -416,7 +416,7 @@ _LAB_2cd06:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	14(sp),sp
 	movem.l	(sp)+,d2-d5
 	unlk	a5
@@ -473,7 +473,7 @@ _LAB_2cd7c:
 	add.w	d5,d0
 	move.w	d0,-(sp)
 	move.w	d4,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	12(sp),sp
 	addq.w	#1,d2
 _LAB_2cdac:

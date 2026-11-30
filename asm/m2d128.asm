@@ -75,7 +75,7 @@ _LAB_2d148:
 	pea	-2(a5)
 	move.w	#$1f40,-(sp)
 	move.w	#$1f9e,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	addq.w	#1,-2(a5)
 	clr.w	-16(a5)
 	addq.w	#1,-16(a5)
@@ -83,7 +83,7 @@ _LAB_2d148:
 	pea	-4(a5)
 	clr.w	-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-8(a5)
 	pea	-12(a5)
 	move.w	-16(a5),d0
@@ -91,7 +91,7 @@ _LAB_2d148:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	move.w	#$1fa2,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	addq.w	#1,-12(a5)
 	move.w	#$26,-6(a5)
 	pea	-10(a5)
@@ -102,7 +102,7 @@ _LAB_2d148:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	lea	52(sp),sp
 	clr.w	-(sp)
 	move.w	-10(a5),d0
@@ -219,7 +219,7 @@ _LAB_2d300:
 	pea	-2(a5)
 	move.w	#$1f40,-(sp)
 	move.w	#$1f9e,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	addq.w	#1,-2(a5)
 	clr.w	-16(a5)
 	addq.w	#1,-16(a5)
@@ -227,7 +227,7 @@ _LAB_2d300:
 	pea	-4(a5)
 	clr.w	-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-8(a5)
 	pea	-12(a5)
 	move.w	-16(a5),d0
@@ -235,7 +235,7 @@ _LAB_2d300:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	move.w	#$1fa2,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	addq.w	#1,-12(a5)
 	move.w	#$26,-6(a5)
 	pea	-10(a5)
@@ -246,7 +246,7 @@ _LAB_2d300:
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	clr.w	-(sp)
 	move.w	-10(a5),d0
 	addq.w	#1,d0

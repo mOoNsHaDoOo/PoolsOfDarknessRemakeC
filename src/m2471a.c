@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_75b12;
 extern volatile WORD DAT_76ad0;
+extern volatile BYTE GameMode;
 
 /*
  * FUN_2471a   [$2471a, original module m2471a]
@@ -29,7 +29,7 @@ void FUN_2471a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void FUN_24730(Player *p1)
 
 {
-  if ((p1->turn != (CombatTurn *)0x0) && (DAT_75b12 == 5)) {
+  if ((p1->turn != (CombatTurn *)0x0) && (GameMode == 5)) {
     if (p1->turn->can_use_items != 0) {
       PlayerMessage(p1,"is coughing",10,1);
     }

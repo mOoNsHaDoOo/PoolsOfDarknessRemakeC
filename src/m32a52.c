@@ -6,10 +6,10 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76ad4;
 extern volatile BYTE DAT_779be;
 extern Item * volatile DAT_77a3e;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_32d6d[];
 extern volatile SpellInfo SpellTable[128];
 
@@ -51,12 +51,12 @@ void FUN_32a52(Player *p1,UBYTE *p2)
     *p2 = 0;
   }
   else {
-    if ((DAT_75b12 == 5) && (CurrentPlayer->auto_control == 0)) {
+    if ((GameMode == 5) && (CurrentPlayer->auto_control == 0)) {
       FUN_2aef2();
     }
     if (DAT_779be != '\0') {
       PlayerMessage(CurrentPlayer,"uses an item",10,0);
-      if (DAT_75b12 == 5) {
+      if (GameMode == 5) {
         PrintAt(0,0x17,10,0,(LONG)LAB_32d6d /* "Item:" */);
         PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)p1,5,0x17,0
                       ,1);
@@ -123,7 +123,7 @@ void FUN_32a52(Player *p1,UBYTE *p2)
       }
     }
     DAT_779be = '\0';
-    if ((DAT_75b12 == 5) && (SpellTable[bVar4].combat_usable != 0)) {
+    if ((GameMode == 5) && (SpellTable[bVar4].combat_usable != 0)) {
       cVar3 = ResetCombatTurn(CurrentPlayer);
       *p2 = cVar3;
     }

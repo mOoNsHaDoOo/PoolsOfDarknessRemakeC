@@ -14,7 +14,7 @@ extern volatile WORD DAT_74d86;
 
 /*
  * FUN_2bff6   [$2bff6, original module m2bff2]
- * called from: EclLoadFiles, FUN_1349a, FUN_2c16e, FUN_2c384, FUN_2d8a0, FUN_3084e, FUN_3da24, FUN_3db74 ...
+ * called from: DrawSkyGround, EclLoadFiles, FUN_1349a, FUN_2c16e, FUN_2c384, FUN_2d8a0, FUN_3084e, FUN_3da24 ...
  */
 void FUN_2bff6(UBYTE *p1)
 
@@ -81,7 +81,7 @@ LONG FUN_2c020(WORD p1)
 
 /*
  * FUN_2c166   [$2c166, original module m2bff2]
- * called from: FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_46cea, FUN_47084 ...
+ * called from: DrawSkyGround, FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_46cea ...
  */
 void FUN_2c166(WORD p1)
 

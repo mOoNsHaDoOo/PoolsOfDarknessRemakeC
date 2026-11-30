@@ -6,22 +6,22 @@
 
 	xdef	_FUN_54424
 	xdef	_FUN_54492
-	xdef	_FUN_544e8
-	xdef	_FUN_54740
-	xdef	_FUN_547e6
-	xdef	_FUN_54890
+	xdef	_BlitStart
+	xdef	_MaskPlaneWords
+	xdef	_BlitPatternRows
+	xdef	_BlitTestOverlap
 	xdef	_InitMusicTimer
 	xref	_FUN_4f06a
-	xref	_FUN_53fc2
+	xref	_DrawPosAddr
 	xref	_CloseTimer
 	xref	_FUN_544d4
 	xref	_FUN_544da
-	xref	_FUN_5454a
-	xref	_FUN_545ae
-	xref	_FUN_54626
-	xref	_FUN_546b2
-	xref	_FUN_549a8
-	xref	_FUN_54a9a
+	xref	_BlitCopy
+	xref	_BlitMasked
+	xref	_BlitMaskedShifted
+	xref	_FillPlaneWords
+	xref	_BlitShifted
+	xref	_BlitMaskedPlanes
 	xref	_FUN_5a44a
 	xref	_CreatePort
 	xref	_DeletePort
@@ -120,11 +120,11 @@ _FUN_54492:
 ; _FUN_544da [$544da-$544e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_544e8   [$544e8]
-; called from: _FUN_5454a, _FUN_545ae, _FUN_54626, _FUN_546b2, _FUN_54740, _FUN_547e6, _FUN_54890, _FUN_549a8 ...
+; _BlitStart   [$544e8]
+; called from: _BlitCopy, _BlitMasked, _BlitMaskedPlanes, _BlitMaskedShifted, _BlitPatternRows, _BlitShifted, _BlitTestOverlap, _FillPlaneWords ...
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_544e8:
+_BlitStart:
 	movem.l	d2/a2-a3,-(sp)
 	jsr	_OwnBlitter
 	lea	_DAT_77f5a(a4),a0
@@ -158,19 +158,19 @@ _LAB_54544:
 	movem.l	(sp)+,d2/a2-a3
 	rts
 
-; _FUN_5454a [$5454a-$545ae] is implemented in C (src/)
+; _BlitCopy [$5454a-$545ae] is implemented in C (src/)
 
-; _FUN_545ae [$545ae-$54626] is implemented in C (src/)
+; _BlitMasked [$545ae-$54626] is implemented in C (src/)
 
-; _FUN_54626 [$54626-$546b2] is implemented in C (src/)
+; _BlitMaskedShifted [$54626-$546b2] is implemented in C (src/)
 
-; _FUN_546b2 [$546b2-$54740] is implemented in C (src/)
+; _FillPlaneWords [$546b2-$54740] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_54740   [$54740]
+; _MaskPlaneWords   [$54740]
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
-_FUN_54740:
+_MaskPlaneWords:
 	movem.l	d2-d5/a2,-(sp)
 	move.w	24(sp),d3
 	move.w	26(sp),d4
@@ -179,7 +179,7 @@ _FUN_54740:
 	cmpi.w	#1,d5
 	bgt.w	_LAB_54788
 	asr.w	#1,d2
-	jsr	_FUN_53fc2
+	jsr	_DrawPosAddr
 	movea.l	d0,a2
 	bra.w	_LAB_54770
 _LAB_54766:
@@ -206,7 +206,7 @@ _LAB_54788:
 	clr.w	_DAT_77f5c(a4)
 	move.w	#$ffff,_DAT_77f60(a4)
 	move.w	#$ffff,_DAT_77f5e(a4)
-	jsr	_FUN_53fc2
+	jsr	_DrawPosAddr
 	move.l	d0,_DAT_77f6e(a4)
 	move.l	d0,_DAT_77f62(a4)
 	tst.b	_DAT_77f3c(a4)
@@ -228,17 +228,17 @@ _LAB_547b8:
 	add.w	d1,d0
 	move.w	d0,_DAT_77f80(a4)
 	clr.w	-(sp)
-	jsr	_FUN_544e8(pc)
+	jsr	_BlitStart(pc)
 	addq.w	#2,sp
 _LAB_547e0:
 	movem.l	(sp)+,d2-d5/a2
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_547e6   [$547e6]
+; _BlitPatternRows   [$547e6]
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_547e6:
+_BlitPatternRows:
 	movem.l	d2-d5/a2,-(sp)
 	move.w	24(sp),d4
 	move.w	26(sp),d5
@@ -248,7 +248,7 @@ _FUN_547e6:
 	clr.w	_DAT_77f5c(a4)
 	move.w	#$ffff,_DAT_77f60(a4)
 	move.w	#$ffff,_DAT_77f5e(a4)
-	jsr	_FUN_53fc2
+	jsr	_DrawPosAddr
 	move.l	d0,_DAT_77f6e(a4)
 	tst.b	_DAT_77f3c(a4)
 	beq.w	_LAB_54824
@@ -270,7 +270,7 @@ _LAB_54826:
 	move.w	d0,_DAT_77f80(a4)
 	move.w	d0,d3
 	move.w	#1,-(sp)
-	jsr	_FUN_544e8(pc)
+	jsr	_BlitStart(pc)
 	addq.w	#2,sp
 _LAB_54854:
 	subq.w	#1,d4
@@ -293,11 +293,11 @@ _LAB_54884:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_54890   [$54890]
-; called from: _FUN_54890
+; _BlitTestOverlap   [$54890]
+; called from: _BlitTestOverlap
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) word, 18(sp) word
 ;----------------------------------------------------------------------
-_FUN_54890:
+_BlitTestOverlap:
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	36(sp),a2
 	move.w	40(sp),d7
@@ -316,7 +316,7 @@ _FUN_54890:
 	addi.w	#$aa0,d0
 	move.w	d0,_DAT_77f5a(a4)
 	move.l	a2,_DAT_77f6a(a4)
-	jsr	_FUN_53fc2
+	jsr	_DrawPosAddr
 	move.l	d0,_DAT_77f62(a4)
 	move.w	a3,_DAT_77f76(a4)
 	tst.b	_DAT_77f3c(a4)
@@ -345,7 +345,7 @@ _LAB_548ee:
 	moveq	#0,d3
 _LAB_5491e:
 	move.w	#1,-(sp)
-	jsr	_FUN_544e8(pc)
+	jsr	_BlitStart(pc)
 	addq.w	#2,sp
 _LAB_54928:
 	jsr	_WaitBlit
@@ -385,7 +385,7 @@ _LAB_54946:
 	add.l	a2,d0
 	addi.l	#$fffffffe,d0
 	move.l	d0,-(sp)
-	jsr	_FUN_54890(pc)
+	jsr	_BlitTestOverlap(pc)
 	move.b	d0,d5
 	move.w	d2,d0
 	subq.w	#2,d0
@@ -399,9 +399,9 @@ _LAB_5499e:
 	movem.l	(sp)+,d2-d7/a2-a3
 	rts
 
-; _FUN_549a8 [$549a8-$54a9a] is implemented in C (src/)
+; _BlitShifted [$549a8-$54a9a] is implemented in C (src/)
 
-; _FUN_54a9a [$54a9a-$54bae] is implemented in C (src/)
+; _BlitMaskedPlanes [$54a9a-$54bae] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _InitMusicTimer   [$54bae]

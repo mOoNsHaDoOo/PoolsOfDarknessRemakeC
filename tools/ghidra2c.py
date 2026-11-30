@@ -114,15 +114,24 @@ def fix_undefined_ext(c, body, a):
     In C the result depends on the declared type (UBYTE/UWORD here), so
     make the extension explicit: (WORD)(BYTE)x  /  (UWORD)(UBYTE)x."""
     und = {}
+    gnames = {}
     gf = os.path.join(GH, 'c', '%05x.g' % a)
     if os.path.exists(gf):
         for l in open(gf):
             ga, t, n, gname = l.rstrip('\n').split('|')
             if t in ('undefined1', 'undefined', 'undefined2'):
                 und[int(ga, 16)] = 1 if t != 'undefined2' else 2
+                gnames[int(ga, 16)] = gname
+    if not hasattr(fix_undefined_ext, 'names'):
+        fix_undefined_ext.names = load_names()
     names = []
     for ad, sz in und.items():
-        for nm in set(re.findall(r'\b(?:DAT|LAB)_%05x\b' % ad, c)):
+        # the object can be called DAT_/LAB_xxxxx or have a name (names.json)
+        cand = set(re.findall(r'\b(?:DAT|LAB)_%05x\b' % ad, c))
+        for nm in (gnames.get(ad), fix_undefined_ext.names.get(ad)):
+            if nm and not nm.startswith(('DAT_', 'LAB_', 'PTR_')) and re.search(r'\b%s\b' % re.escape(nm), c):
+                cand.add(nm)
+        for nm in cand:
             names.append((nm, sz))
     # locals declared undefined1/undefined2
     for m in re.finditer(r'^\s+(UBYTE|UWORD) (\w+);', c, re.M):
@@ -446,7 +455,8 @@ def main():
             ga, t, n, gname = l.rstrip('\n').split('|')
             ga = int(ga, 16)
             nm = addr_name(ga, names, p)
-            if nm.startswith('FUN_') or ga in p.alv or nm in ('SysBase', 'DOSBase', 'GfxBase', 'IntuitionBase'):
+            # functions (also once named in tools/names.json) are declared by pod_protos.h
+            if nm.startswith('FUN_') or ga in p.funcs or ga in p.alv or nm in ('SysBase', 'DOSBase', 'GfxBase', 'IntuitionBase'):
                 continue
             if ga >= 0x200000 or not (p.in_code(ga) or p.in_data(ga)):
                 continue
@@ -469,6 +479,8 @@ def main():
                 res[nm] = 'extern %s;' % d
         for ga in addrconst.get(a, ()):
             nm = addr_name(ga, names, p)
+            if ga in p.funcs:
+                continue
             if nm not in res:
                 clabels.add(ga)
                 res[nm] = ('extern __far BYTE %s[];' if p.in_code(ga) else 'extern UBYTE %s;') % nm

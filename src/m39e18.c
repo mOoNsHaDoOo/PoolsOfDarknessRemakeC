@@ -142,7 +142,7 @@ void FUN_3a02c(void)
   BYTE cVar1;
   BYTE cVar2;
   
-  FUN_4be54(CurrentPlayer);
+  ComputeSpellSlots(CurrentPlayer);
   if (CurrentPlayer->level[5] != 0) {
     FUN_3b484();
     FUN_1fdf2(CurrentPlayer);

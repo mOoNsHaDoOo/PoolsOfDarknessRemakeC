@@ -7,15 +7,15 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern Player * volatile DAT_74e24;
-extern volatile LONG DAT_757ac;
-extern UBYTE DAT_75b12;
-extern UBYTE DAT_75f20;
 extern UBYTE DAT_75f2c;
 extern UBYTE DAT_75f2e;
 extern volatile UWORD DAT_772d2;
 extern UBYTE DAT_7743c;
 extern volatile UBYTE DAT_77a72;
+extern UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
+extern UBYTE PartyX;
 
 /*
  * FUN_368dc   [$368dc, original module m368dc]
@@ -37,17 +37,17 @@ WORD FUN_368dc(WORD p1)
   WORD iVar10;
 
   
-  sVar2 = FileRead(p1,DAT_757ac + 1,0x400);
-  sVar3 = FileRead(p1,(LONG)&DAT_75f20,6);
+  sVar2 = FileRead(p1,(LONG)&GameVars->unk_001,0x400);
+  sVar3 = FileRead(p1,(LONG)&PartyX,6);
   sVar4 = FileRead(p1,(LONG)&DAT_7743c,1);
-  sVar5 = FileRead(p1,(LONG)&DAT_75b12,1);
+  sVar5 = FileRead(p1,(LONG)&GameMode,1);
   sVar6 = FileRead(p1,(LONG)&DAT_75f2c,2);
   sVar7 = FileRead(p1,(LONG)&DAT_75f2e,2);
   sVar8 = FileRead(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 6)),2);
   bVar1 = (((((sVar2 != 0x400 || sVar3 != 6) || sVar4 != 1) || sVar5 != 1) || sVar6 != 2) ||
           sVar7 != 2) || sVar8 != 2;
   DAT_77a72 = 1;
-  *(UBYTE *)(DAT_757ac + 0x20) = 0;
+  GameVars->party_count = 0;
   iVar10 = 0;
   while ((iVar10 < (*(WORD *)((UBYTE *)frame_ + 6)) && (!bVar1))) {
     PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
@@ -59,7 +59,7 @@ WORD FUN_368dc(WORD p1)
     }
     else {
       RecalcStats((*(Player * *)((UBYTE *)frame_ + 2)));
-      FUN_3736c((*(Player * *)((UBYTE *)frame_ + 2)));
+      AddToParty((*(Player * *)((UBYTE *)frame_ + 2)));
     }
     iVar10++;
   }

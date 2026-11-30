@@ -33,7 +33,7 @@
 	xref	_DAT_7343a
 	xref	_DAT_7347a
 	xref	_PartyList
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_76954
 	xref	_DAT_76c40
 	xref	_DAT_76c44
@@ -106,7 +106,7 @@ _LAB_3dda8:
 	moveq	#0,d0
 	move.w	84(a3),d0
 	add.l	d0,d4
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,30(a0)
 	beq.w	_LAB_3de0a
 	move.l	a2,d0
@@ -169,13 +169,13 @@ _LAB_3de5e:
 	move.l	42(a0),d2
 	bra.w	_LAB_3de3c
 _LAB_3de66:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a10(a4),d0
 	cmp.b	32(a0),d0
 	bcs.w	_LAB_3de7a
 	addi.b	#$ff,_DAT_77a10(a4)
 _LAB_3de7a:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	32(a0),d0
 	moveq	#0,d1
@@ -198,7 +198,7 @@ _LAB_3de7a:
 _FUN_3dea2:
 	movem.l	d2-d3/a2,-(sp)
 	move.l	16(sp),d2
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	31(a0)
 	beq.w	_LAB_3deba
 _LAB_3deb4:
@@ -378,7 +378,7 @@ _LAB_3e2f4:
 _LAB_3e304:
 	tst.b	_DAT_77a0b(a4)
 	bne.w	_LAB_3e332
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	29(a0)
 	beq.w	_LAB_3e332
 	move.l	_DAT_7341e(a4),-(sp)
@@ -411,7 +411,7 @@ _LAB_3e34c:
 	move.l	d0,-(sp)
 	pea	-92(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	31(a0)
 	lea	20(sp),sp
 	bne.w	_LAB_3e3b4

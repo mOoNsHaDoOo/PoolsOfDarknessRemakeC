@@ -7,7 +7,7 @@
 	xdef	_FUN_4e276
 	xdef	_FUN_4e340
 	xdef	_RandomBelow
-	xdef	_FUN_4e562
+	xdef	_PrintFormatted
 	xdef	_LAB_4e5b4
 	xdef	_LAB_4e672
 	xref	_FUN_4e220
@@ -21,19 +21,19 @@
 	xref	_FUN_4e440
 	xref	_FUN_4e494
 	xref	_FUN_4e4b2
-	xref	_FUN_4e4c6
-	xref	_FUN_4e4e0
+	xref	_SetTextColour
+	xref	_SetTextPos
 	xref	_FUN_4e4fa
 	xref	_FUN_4e514
 	xref	_FUN_4e52e
 	xref	_FUN_4e538
-	xref	_FUN_4e58c
+	xref	_PrintAtColour
 	xref	_ShowError
 	xref	_FUN_4efd4
 	xref	_FUN_4fd9a
 	xref	_FreeBlockMemory
 	xref	_FUN_51966
-	xref	_FUN_52f8e
+	xref	_SuspendDisplay
 	xref	_CloseTimer
 	xref	_ALV_708ca
 	xref	_ALV_708d6
@@ -63,7 +63,7 @@ _FUN_4e276:
 	jsr	_CloseTimer
 	jsr	_ALV_70b7c(a4)                     ; far call -> _CloseInput
 	jsr	_FUN_4efd4
-	jsr	_FUN_52f8e
+	jsr	_SuspendDisplay
 	rts
 
 ; _FUN_4e29c [$4e29c-$4e2be] is implemented in C (src/)
@@ -112,7 +112,7 @@ _LAB_4e36c:
 
 ;----------------------------------------------------------------------
 ; _RandomBelow   [$4e442]
-; called from: $7087e, _FUN_2b6c6, _FUN_3d7d0, _FUN_4eb62, _FUN_51834, _FUN_5709c, _Random
+; called from: $7087e, _FUN_2b6c6, _FUN_3d7d0, _FUN_4eb62, _FUN_51834, _InitSound, _Random
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _RandomBelow:
@@ -148,9 +148,9 @@ _LAB_4e458:
 
 ; _FUN_4e4b2 [$4e4b2-$4e4c6] is implemented in C (src/)
 
-; _FUN_4e4c6 [$4e4c6-$4e4e0] is implemented in C (src/)
+; _SetTextColour [$4e4c6-$4e4e0] is implemented in C (src/)
 
-; _FUN_4e4e0 [$4e4e0-$4e4fa] is implemented in C (src/)
+; _SetTextPos [$4e4e0-$4e4fa] is implemented in C (src/)
 
 ; _FUN_4e4fa [$4e4fa-$4e514] is implemented in C (src/)
 
@@ -161,11 +161,11 @@ _LAB_4e458:
 ; _FUN_4e538 [$4e538-$4e562] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4e562   [$4e562]
-; called from: _FUN_4e58c, _ShowError
+; _PrintFormatted   [$4e562]
+; called from: _PrintAtColour, _ShowError
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_4e562:
+_PrintFormatted:
 	pea	_FUN_4e52e
 	pea	_FUN_4e514
 	pea	_FUN_4e4fa
@@ -179,7 +179,7 @@ _FUN_4e562:
 _LAB_4e588:
 	dc.b	$76,$6b,$61,$00
 
-; _FUN_4e58c [$4e58c-$4e5b4] is implemented in C (src/)
+; _PrintAtColour [$4e58c-$4e5b4] is implemented in C (src/)
 _LAB_4e5b4:
 	dc.b	$25,$72,$00,$00
 

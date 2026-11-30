@@ -54,10 +54,10 @@
 	xdef	_DAT_77de0
 	xdef	_DAT_77de2
 	xdef	_DAT_77de4
-	xdef	_DAT_77de8
-	xdef	_DAT_77dea
-	xdef	_DAT_77dec
-	xdef	_DAT_77dee
+	xdef	_ClipBottom
+	xdef	_ClipTop
+	xdef	_ClipRight
+	xdef	_ClipLeft
 	xdef	_DAT_77df0
 	xdef	_DAT_77e20
 	xdef	_DAT_77ee4
@@ -97,7 +97,7 @@
 	xdef	_DAT_77f80
 	xdef	_DOSBase
 	xdef	_DAT_77f86
-	xdef	_DAT_77f8a
+	xdef	_GadgetTable
 	xdef	_DAT_77f8e
 	xdef	_DAT_77f90
 	xdef	_SysBase
@@ -222,13 +222,13 @@ _DAT_77de2:
 	ds.b	2
 _DAT_77de4:
 	ds.b	4
-_DAT_77de8:
+_ClipBottom:
 	ds.b	2
-_DAT_77dea:
+_ClipTop:
 	ds.b	2
-_DAT_77dec:
+_ClipRight:
 	ds.b	2
-_DAT_77dee:
+_ClipLeft:
 	ds.b	2
 _DAT_77df0:
 	ds.b	48
@@ -308,7 +308,7 @@ _DOSBase:
 	ds.b	4
 _DAT_77f86:
 	ds.b	4
-_DAT_77f8a:
+_GadgetTable:
 	ds.b	4
 _DAT_77f8e:
 	ds.b	2

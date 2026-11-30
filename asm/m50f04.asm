@@ -34,7 +34,7 @@ _FUN_50f72:
 	link.w	a5,#$ffd0
 	movem.l	d2-d4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
+	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	moveq	#0,d3
 	moveq	#0,d4
 	moveq	#0,d2
@@ -75,7 +75,7 @@ _LAB_50f9c:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	addq.w	#1,d3
 	lea	_DAT_77df0(a4),a0
 	move.b	0(a0,d2.w),d0
@@ -121,7 +121,7 @@ _LAB_51024:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	addq.w	#1,d3
 	lea	20(sp),sp
 _LAB_5107e:
@@ -148,7 +148,7 @@ _LAB_51088:
 	asl.w	#2,d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	14(sp),sp
 	addq.w	#1,d2
 	cmpi.w	#$30,d2
@@ -166,7 +166,7 @@ _LAB_51088:
 	move.w	#$f,-(sp)
 	move.w	#$1f40,-(sp)
 	move.w	#$1f9c,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	move.l	_DAT_752b6(a4),d0
 	sub.l	_DAT_77e20(a4),d0
 	move.l	d0,-(sp)

@@ -5,23 +5,23 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_738e2;
-extern UBYTE DAT_7398c;
+extern volatile BYTE Colours32;
 extern volatile LONG DAT_77f06;
 extern volatile LONG DAT_77f0a;
 extern volatile WORD DAT_77f3a;
 extern UBYTE * volatile DAT_77f42;
+extern UBYTE Palette;
 
 /*
- * FUN_53d88   [$53d88, original module m52f3e_2]
- * called from: FUN_53dee, FUN_53e88
+ * LoadPalette   [$53d88, original module m52f3e_2]
+ * called from: SetPalette, SetPaletteColour
  */
-void FUN_53d88(WORD p1)
+void LoadPalette(WORD p1)
 
 {
   LONG lVar1;
   
-  if (DAT_738e2 == '\0') {
+  if (Colours32 == '\0') {
     if ((BYTE)p1 == '\0') {
       lVar1 = 0x10;
     }
@@ -32,8 +32,8 @@ void FUN_53d88(WORD p1)
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4(DAT_77f06 + 0x2c,(LONG)&DAT_7398c,lVar1);
-  if (DAT_738e2 == '\0') {
+  LoadRGB4(DAT_77f06 + 0x2c,(LONG)&Palette,lVar1);
+  if (Colours32 == '\0') {
     if ((BYTE)p1 == '\0') {
       lVar1 = 0x10;
     }
@@ -44,15 +44,15 @@ void FUN_53d88(WORD p1)
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4(DAT_77f0a + 0x2c,(LONG)&DAT_7398c,lVar1);
+  LoadRGB4(DAT_77f0a + 0x2c,(LONG)&Palette,lVar1);
   return;
 }
 
 /*
- * FUN_54008   [$54008, original module m52f3e_2]
- * called from: FUN_2ca12, FUN_4ff78, FUN_5011a, FUN_53b3a
+ * PutScreenBlock   [$54008, original module m52f3e_2]
+ * called from: BlitScreenBox, FUN_2ca12, FUN_4ff78, FUN_5011a
  */
-void FUN_54008(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void PutScreenBlock(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD iVar1;
@@ -77,10 +77,10 @@ void FUN_54008(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_54116   [$54116, original module m52f3e_2]
+ * PutMaskedBlock   [$54116, original module m52f3e_2]
  * called from: FUN_4ff78
  */
-void FUN_54116(UBYTE *p1,LONG p2,WORD p3,WORD p4,WORD p5)
+void PutMaskedBlock(UBYTE *p1,LONG p2,WORD p3,WORD p4,WORD p5)
 
 {
   WORD iVar1;

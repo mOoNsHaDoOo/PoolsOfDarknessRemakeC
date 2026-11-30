@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
-extern volatile UBYTE DAT_75f23;
-extern volatile UBYTE DAT_75f24;
-extern volatile ULONG EclCode;
+extern volatile LONG EclCode;
+extern volatile GameVars * GameVars;
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
+extern volatile UBYTE SquareFlagsHere;
+extern volatile UBYTE WallAhead;
 
 /*
  * EclReadVar   [$20cbc, original module m20714_1]
@@ -45,35 +45,34 @@ WORD EclReadVar(WORD p1,WORD p2)
       uVar2 = (UWORD)(p1_00 != (Player *)0x0);
     }
     else if (p1 == 0x11) {
-      if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
-        bVar1 = DAT_75f22;
+      if (GameVars->unk_022 == 0) {
+        bVar1 = PartyFacing;
       }
       else {
-        bVar1 = DAT_75f22 >> 1;
+        bVar1 = PartyFacing >> 1;
       }
       uVar2 = (UWORD)bVar1;
     }
     else if (p1 == 0x23) {
-      uVar2 = (UWORD)DAT_75f22;
+      uVar2 = (UWORD)PartyFacing;
     }
     else if (p1 == 0x2d) {
-      uVar2 = (UWORD)DAT_75f24;
+      uVar2 = (UWORD)SquareFlagsHere;
     }
     else if (p1 == 0x32) {
-      uVar2 = (UWORD)DAT_75f23;
+      uVar2 = (UWORD)WallAhead;
     }
     else if (p1 == 0x34) {
-      uVar2 = (UWORD)DAT_75f20;
+      uVar2 = (UWORD)PartyX;
     }
     else if (p1 == 0x35) {
-      uVar2 = (UWORD)DAT_75f21;
+      uVar2 = (UWORD)PartyY;
     }
     else if (cVar4 == 1) {
-      uVar2 = (UWORD)*(UBYTE *)(DAT_757ac + (ULONG)(UWORD)p1);
+      uVar2 = (UWORD)(&GameVars->unk_000)[(UWORD)p1];
     }
     else {
-      uVar2 = CONCAT11(*(UBYTE *)(DAT_757ac + (ULONG)(p1 + 1)),
-                       *(UBYTE *)(DAT_757ac + (ULONG)(UWORD)p1));
+      uVar2 = CONCAT11((&GameVars->unk_000)[p1 + 1],(&GameVars->unk_000)[(UWORD)p1]);
     }
   }
   else if (cVar3 == 1) {

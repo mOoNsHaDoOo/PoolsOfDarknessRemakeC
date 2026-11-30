@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3c992
+	xdef	_MoveOverland
 	xdef	_FUN_3ca36
 	xref	_FUN_39734
 	xref	_FUN_39834
 	xref	_FUN_3c81c
-	xref	_FUN_3c81e
-	xref	_FUN_3c8c0
-	xref	_FUN_3cf34
+	xref	_MoveForward
+	xref	_WalkForward
+	xref	_DoMoveForward
 	xref	_FUN_3d030
 	xref	_ALV_70012
 	xref	_ALV_70024
@@ -30,21 +30,21 @@
 	xref	_ALV_70798
 	xref	_ALV_70a26
 	xref	_ALV_70a92
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
+	xref	_DirDX
+	xref	_DirDY
 	xref	_DAT_733ea
 	xref	_DAT_7347a
 	xref	_DAT_7353e
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_MenuEntries
-	xref	_DAT_75b12
-	xref	_DAT_75f20
-	xref	_DAT_75f21
-	xref	_DAT_75f22
-	xref	_DAT_75f23
+	xref	_GameMode
+	xref	_PartyX
+	xref	_PartyY
+	xref	_PartyFacing
+	xref	_WallAhead
 	xref	_DAT_7695a
 	xref	_DAT_76e52
 	xref	_EclPC
@@ -57,40 +57,40 @@
 
 ; _FUN_3c81c [$3c81c-$3c81e] is implemented in C (src/)
 
-; _FUN_3c81e [$3c81e-$3c8c0] is implemented in C (src/)
+; _MoveForward [$3c81e-$3c8c0] is implemented in C (src/)
 
-; _FUN_3c8c0 [$3c8c0-$3c992] is implemented in C (src/)
+; _WalkForward [$3c8c0-$3c992] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3c992   [$3c992]
-; called from: _FUN_3cf34
+; _MoveOverland   [$3c992]
+; called from: _DoMoveForward
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3c992:
+_MoveOverland:
 	movem.l	d2-d3,-(sp)
 	jsr	_FUN_3d030
-	movea.l	_DAT_757ac(a4),a0
-	movea.l	_DAT_757ac(a4),a1
+	movea.l	_GameVars(a4),a0
+	movea.l	_GameVars(a4),a1
 	move.b	37(a0),23(a1)
-	movea.l	_DAT_757ac(a4),a0
-	movea.l	_DAT_757ac(a4),a1
+	movea.l	_GameVars(a4),a0
+	movea.l	_GameVars(a4),a1
 	move.b	38(a0),24(a1)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	37(a0),d0
 	moveq	#0,d1
-	move.b	_DAT_75f22(a4),d1
-	lea	_DAT_71c2c(a4),a0
+	move.b	_PartyFacing(a4),d1
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	add.w	d1,d0
 	move.b	d0,d2
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	38(a0),d0
 	moveq	#0,d1
-	move.b	_DAT_75f22(a4),d1
-	lea	_DAT_71c35(a4),a0
+	move.b	_PartyFacing(a4),d1
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	add.w	d1,d0
@@ -111,9 +111,9 @@ _LAB_3ca06:
 	ble.w	_LAB_3ca0e
 	moveq	#$e,d3
 _LAB_3ca0e:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	d2,37(a0)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	d3,38(a0)
 	jsr	_ALV_70564(a4)                     ; far call -> _FUN_3cfc4
 	move.w	#3,-(sp)
@@ -131,10 +131,10 @@ _LAB_3ca0e:
 _FUN_3ca36:
 	link.w	a5,#$fffc
 	movem.l	d2-d7,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	clr.b	3(a0)
 	move.b	_DAT_757b0(a4),d4
-	move.b	_DAT_75b12(a4),d0
+	move.b	_GameMode(a4),d0
 	ext.w	d0
 	bra.w	_LAB_3cef4
 _LAB_3ca54:
@@ -175,7 +175,7 @@ _LAB_3cab0:
 	move.b	#1,_DAT_7695a(a4)
 	bra.w	_LAB_3cbe4
 _LAB_3cabe:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	26(a0)
 	beq.w	_LAB_3cae2
 	pea	_DAT_76e52(a4)
@@ -198,15 +198,15 @@ _LAB_3caee:
 	move.b	d0,_DAT_77432(a4)
 	move.b	#1,_DAT_779f7(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70798(a4)                     ; far call -> _FUN_4b374
+	jsr	_ALV_70798(a4)                     ; far call -> _Draw3DView
 	addq.w	#6,sp
 	bra.w	_LAB_3cb28
 _LAB_3cb18:
@@ -233,20 +233,20 @@ _LAB_3cb4c:
 	moveq	#1,d3
 	bra.w	_LAB_3cbe4
 _LAB_3cb52:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	25(a0),d0
 	bchg	#0,d0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	d0,25(a0)
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	bra.w	_LAB_3cbe4
 _LAB_3cb6c:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	25(a0),d0
 	bset	#1,d0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	d0,25(a0)
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70024(a4)                     ; far call -> _FUN_129f6
@@ -265,7 +265,7 @@ _LAB_3cb9c:
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)                     ; far call -> _FUN_28cbc
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	lea	14(sp),sp
 	bra.w	_LAB_3cbe4
 _JTAB_3cbc6:
@@ -291,107 +291,107 @@ _LAB_3cbe8:
 	move.b	d2,d0
 	bra.w	_LAB_3cd3c
 _LAB_3cbf0:
-	jsr	_FUN_3c81e
+	jsr	_MoveForward
 	moveq	#1,d3
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	move.b	#$ff,d2
 	bra.w	_LAB_3cd5e
 _LAB_3cc02:
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	addq.w	#4,d0
 	ext.l	d0
 	divs.w	#8,d0
 	swap	d0
-	move.b	d0,_DAT_75f22(a4)
+	move.b	d0,_PartyFacing(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7078c(a4)                     ; far call -> _FUN_4b1de
-	move.b	d0,_DAT_75f23(a4)
+	jsr	_ALV_7078c(a4)                     ; far call -> _WallType
+	move.b	d0,_WallAhead(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70798(a4)                     ; far call -> _FUN_4b374
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_70798(a4)                     ; far call -> _Draw3DView
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	move.b	#$ff,d2
 	lea	12(sp),sp
 	bra.w	_LAB_3cd5e
 _LAB_3cc62:
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	addq.w	#6,d0
 	ext.l	d0
 	divs.w	#8,d0
 	swap	d0
-	move.b	d0,_DAT_75f22(a4)
+	move.b	d0,_PartyFacing(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7078c(a4)                     ; far call -> _FUN_4b1de
-	move.b	d0,_DAT_75f23(a4)
+	jsr	_ALV_7078c(a4)                     ; far call -> _WallType
+	move.b	d0,_WallAhead(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70798(a4)                     ; far call -> _FUN_4b374
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_70798(a4)                     ; far call -> _Draw3DView
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	move.b	#$ff,d2
 	lea	12(sp),sp
 	bra.w	_LAB_3cd5e
 _LAB_3ccc2:
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	addq.w	#2,d0
 	ext.l	d0
 	divs.w	#8,d0
 	swap	d0
-	move.b	d0,_DAT_75f22(a4)
+	move.b	d0,_PartyFacing(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7078c(a4)                     ; far call -> _FUN_4b1de
-	move.b	d0,_DAT_75f23(a4)
+	jsr	_ALV_7078c(a4)                     ; far call -> _WallType
+	move.b	d0,_WallAhead(a4)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f21(a4),d0
+	move.b	_PartyY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_75f20(a4),d0
+	move.b	_PartyX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70798(a4)                     ; far call -> _FUN_4b374
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_70798(a4)                     ; far call -> _Draw3DView
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	move.b	#$ff,d2
 	lea	12(sp),sp
 	bra.w	_LAB_3cd5e
@@ -425,7 +425,7 @@ _LAB_3cd5e:
 	bra.w	_LAB_3cf00
 _LAB_3cd68:
 	move.b	#1,_DAT_7695a(a4)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	36(a0)
 	beq.w	_LAB_3cef2
 	moveq	#0,d3
@@ -442,9 +442,9 @@ _LAB_3cd7c:
 	move.w	#4,-(sp)
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	move.b	d4,_DAT_757b0(a4)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	37(a0),d7
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	38(a0),d6
 	moveq	#0,d0
 	move.b	d7,d0
@@ -489,9 +489,9 @@ _LAB_3ce08:
 	move.w	#4,-(sp)
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	move.b	d4,_DAT_757b0(a4)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	37(a0),d7
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	38(a0),d6
 	moveq	#0,d0
 	move.b	d7,d0
@@ -520,28 +520,28 @@ _LAB_3ce74:
 	move.b	d2,d0
 	bra.w	_LAB_3cec0
 _LAB_3ce7c:
-	clr.b	_DAT_75f22(a4)
+	clr.b	_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ce82:
-	move.b	#1,_DAT_75f22(a4)
+	move.b	#1,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ce8a:
-	move.b	#2,_DAT_75f22(a4)
+	move.b	#2,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ce92:
-	move.b	#3,_DAT_75f22(a4)
+	move.b	#3,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ce9a:
-	move.b	#4,_DAT_75f22(a4)
+	move.b	#4,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3cea2:
-	move.b	#5,_DAT_75f22(a4)
+	move.b	#5,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ceaa:
-	move.b	#6,_DAT_75f22(a4)
+	move.b	#6,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ceb2:
-	move.b	#7,_DAT_75f22(a4)
+	move.b	#7,_PartyFacing(a4)
 	bra.w	_LAB_3cee8
 _LAB_3ceba:
 	clr.b	_DAT_7695a(a4)
@@ -566,7 +566,7 @@ _LAB_3cec0:
 	subq.w	#1,d0
 	beq.w	_LAB_3ce7c
 _LAB_3cee8:
-	jsr	_ALV_7028e(a4)                     ; far call -> _FUN_2ad2e
+	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 _LAB_3ceec:
 	tst.b	d3
 	beq.w	_LAB_3cd7c
@@ -595,7 +595,7 @@ _LAB_3cf22:
 	unlk	a5
 	rts
 
-; _FUN_3cf34 [$3cf34-$3cfc0] is implemented in C (src/)
+; _DoMoveForward [$3cf34-$3cfc0] is implemented in C (src/)
 	dc.b	'NuNu'
 
 	end

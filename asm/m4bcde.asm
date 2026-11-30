@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xref	_FUN_4bcde
-	xref	_FUN_4bcf6
+	xref	_FreeBackdrop
+	xref	_LoadWallSet
 
 	section	text,code
 
-; _FUN_4bcde [$4bcde-$4bcf6] is implemented in C (src/)
+; _FreeBackdrop [$4bcde-$4bcf6] is implemented in C (src/)
 
-; _FUN_4bcf6 [$4bcf6-$4bd90] is implemented in C (src/)
+; _LoadWallSet [$4bcf6-$4bd90] is implemented in C (src/)
 _LAB_4bd90:
 	dc.b	'WALLDEF1',0
 	dc.b	$00

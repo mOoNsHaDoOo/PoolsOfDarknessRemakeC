@@ -9,9 +9,9 @@ extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7200c;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_437fc[];
 
 /*
@@ -34,7 +34,7 @@ void FUN_43768(void)
       return;
     }
     if (*(UBYTE *)(*(LONG *)(&DAT_757ee + uVar2 * 4) + 0x5f) == CurrentPlayer->combat_side) {
-      if (DAT_75b12 == 5) {
+      if (GameMode == 5) {
         cVar1 = FUN_2a8a8(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_437b8;
       }

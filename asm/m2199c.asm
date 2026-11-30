@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_LAB_21c42
-	xref	_FUN_2199c
+	xref	_UpdateAfterMove
 	xref	_FUN_21a2a
 
 	section	text,code
 
-; _FUN_2199c [$2199c-$21a2a] is implemented in C (src/)
+; _UpdateAfterMove [$2199c-$21a2a] is implemented in C (src/)
 
 ; _FUN_21a2a [$21a2a-$21c42] is implemented in C (src/)
 _LAB_21c42:

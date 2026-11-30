@@ -7,13 +7,13 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70d96;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75e26;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
 extern volatile BYTE DAT_76ad5;
 extern volatile BYTE DAT_76ad6;
 extern Player * volatile DAT_76ad8;
+extern volatile GameVars * GameVars;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_18e06[];
 extern __far BYTE LAB_18e1d[];
@@ -146,11 +146,11 @@ void TurnUndead(Player *p1)
       cVar4 = '\n';
     }
   }
-  if ((WORD)cVar4 < (WORD)(UWORD)*(UBYTE *)(DAT_757ac + 0xf)) {
+  if ((WORD)cVar4 < (WORD)(UWORD)GameVars->unk_00f) {
     cVar4 = '\0';
   }
   else {
-    cVar4 = cVar4 - *(BYTE *)(DAT_757ac + 0xf);
+    cVar4 -= GameVars->unk_00f;
   }
   cVar7 = -1;
   while ((cVar6 = FUN_18e30(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar6 != '\0' &&

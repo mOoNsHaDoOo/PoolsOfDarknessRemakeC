@@ -11,14 +11,14 @@ extern volatile WORD DAT_75038;
 
 /*
  * FUN_4e538   [$4e538, original module m4e220_1]
- * called from: FUN_4e562
+ * called from: PrintFormatted
  */
 void FUN_4e538(WORD p1)
 
 {
   WORD sVar1;
   
-  sVar1 = FUN_53470(DAT_75038,DAT_75036,(WORD)(BYTE)p1,DAT_75034);
+  sVar1 = PlotPixel(DAT_75038,DAT_75036,(WORD)(BYTE)p1,DAT_75034);
   DAT_75036 = sVar1 + DAT_75036;
   return;
 }

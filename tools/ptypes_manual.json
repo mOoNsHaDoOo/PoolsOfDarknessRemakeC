@@ -1,4 +1,63 @@
 {
  "_comment": "Parameter types set by hand (function -> {parameter index: type}); they win over tools/infer_types.py. Evidence in the comment of each entry.",
- "0x28a28": {"2": "Item*", "_why": "prints the item name (strcpy on +$00, flag at +$29); callers pass Player.readied[n]"}
+ "0x28a28": {
+  "2": "Item*",
+  "_why": "prints the item name (strcpy on +$00, flag at +$29); callers pass Player.readied[n]"
+ },
+ "0x578c2": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x577aa": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x57bc6": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x580aa": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x581e4": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x5836e": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x584a0": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x58642": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x586be": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x58e2e": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x58ef2": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x59060": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x590c4": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ },
+ "0x592cc": {
+  "0": "Gadget*",
+  "_why": "gadget class handler / helper: called with a GadgetTable entry ($20 bytes, flags at +$1C)"
+ }
 }

@@ -11,11 +11,9 @@ extern UBYTE * volatile DAT_733e6;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7359a;
 extern volatile BYTE DAT_757a2;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_75b11;
-extern volatile UBYTE DAT_75b12;
 extern volatile UWORD DAT_75b14;
 extern UBYTE DAT_75b16;
 extern UBYTE DAT_75b2b;
@@ -23,6 +21,8 @@ extern volatile UBYTE DAT_75b40;
 extern volatile UBYTE DAT_75b41;
 extern volatile BYTE DAT_75b42;
 extern volatile UBYTE DAT_75b43;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern volatile UBYTE MenuEntries;
 extern volatile UBYTE RestTimeField;
 
@@ -38,7 +38,7 @@ void FUN_12372(UBYTE *p1)
   BYTE cVar2;
 
   
-  if (*(BYTE *)(DAT_757ac + 2) == '\0') {
+  if (GameVars->unk_002 == 0) {
     (*(UWORD *)((UBYTE *)frame_ + 30)) = 0;
     (*(UWORD *)((UBYTE *)frame_ + 26)) = 0;
     (*(UWORD *)((UBYTE *)frame_ + 22)) = 0;
@@ -66,7 +66,7 @@ void FUN_12372(UBYTE *p1)
                   (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
         FUN_11ed2((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
         FUN_28e32(CurrentPlayer);
-        FUN_2ad2e();
+        ShowPositionLine();
         MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
         FUN_11862(((UBYTE *)((UBYTE *)frame_ + 28)),(LONG)((UBYTE *)((UBYTE *)frame_ + 24)),(LONG)((UBYTE *)((UBYTE *)frame_ + 20)),(LONG)((UBYTE *)((UBYTE *)frame_ + 16)),(LONG)((UBYTE *)((UBYTE *)frame_ + 12)),
@@ -83,7 +83,7 @@ void FUN_12372(UBYTE *p1)
                     (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),
                     (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
           FUN_28e32(CurrentPlayer);
-          FUN_2ad2e();
+          ShowPositionLine();
           MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         }
       }
@@ -106,8 +106,8 @@ void FUN_12566(UBYTE *p1)
   UBYTE uVar4;
 
   
-  uVar1 = DAT_75b12;
-  DAT_75b12 = 2;
+  uVar1 = GameMode;
+  GameMode = 2;
   DAT_75b14 = 0;
   SetMem(&RestTimeField,0xe,0);
   strcpy((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
@@ -123,8 +123,8 @@ void FUN_12566(UBYTE *p1)
     while( true ) {
       if ((*p1 != '\0') || (bVar2 == 7)) {
         FUN_10232();
-        DAT_75b12 = uVar1;
-        FUN_2ad2e();
+        GameMode = uVar1;
+        ShowPositionLine();
         FUN_29ca6();
         ClearStatusLine();
         return;
@@ -132,8 +132,8 @@ void FUN_12566(UBYTE *p1)
       SetMem(&MenuEntries,0x28,0xff);
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
       for (DAT_757a2 = '\0'; DAT_757a2 < 8; DAT_757a2++) {
-        if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) ||
-            (*(UBYTE *)(DAT_757ac + 0x2c) < 100)) || (*(BYTE *)(DAT_757ac + 0x2b) != 1)) {
+        if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) || (GameVars->unk_02c < 100)) ||
+           (GameVars->unk_02b != 1)) {
           MenuAddEntry((WORD)DAT_757a2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
         }
       }

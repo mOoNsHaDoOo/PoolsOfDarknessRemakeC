@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5709c
-	xdef	_FUN_5726e
-	xdef	_FUN_572d0
+	xdef	_InitSound
+	xdef	_SoundStopAll
+	xdef	_SoundTone
 	xdef	_FUN_57486
 	xref	_OpenAudio
 	xref	_CloseAudio
@@ -37,11 +37,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_5709c   [$5709c]
+; _InitSound   [$5709c]
 ; called from: $70aee, _FUN_4ef9e
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5709c:
+_InitSound:
 	movem.l	d2,-(sp)
 	jsr	_FUN_574f8
 	pea	($10003).l
@@ -132,11 +132,11 @@ _LAB_57168:
 ; _FUN_5726c [$5726c-$5726e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5726e   [$5726e]
+; _SoundStopAll   [$5726e]
 ; called from: $70b06, _CloseAudio, _FUN_3fa6c, _FUN_3faf0, _FUN_3fcf4, _FUN_4efdc, _FUN_4f036, _FUN_4f3b6 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5726e:
+_SoundStopAll:
 	movem.l	d2,-(sp)
 	moveq	#0,d2
 _LAB_57274:
@@ -159,11 +159,11 @@ _LAB_57274:
 ; _FUN_572ae [$572ae-$572d0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_572d0   [$572d0]
+; _SoundTone   [$572d0]
 ; called from: $70b1e, _FUN_4e376, _FUN_57410, _FUN_574ba
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_572d0:
+_SoundTone:
 	movem.l	d2-d4,-(sp)
 	move.w	16(sp),d2
 	move.w	18(sp),d3

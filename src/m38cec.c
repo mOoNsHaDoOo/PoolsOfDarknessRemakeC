@@ -16,9 +16,9 @@ extern volatile BYTE DAT_74e38;
 extern volatile BYTE DAT_74e39;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_77930;
 extern volatile WORD DAT_77932;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_39df4[];
 
 /*
@@ -46,12 +46,12 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
     cVar1 = FUN_1c7ec();
     if (cVar1 != '\0') {
-      FUN_587c6(0x11);
+      AddUiGadget(0x11);
     }
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   FUN_3909a(10);
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
@@ -80,13 +80,13 @@ BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   if (DAT_74f2c != '\0') {
-    FUN_587c6(7);
+    AddUiGadget(7);
   }
   FUN_3909a(4);
   cVar2 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
@@ -111,10 +111,10 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
   return cVar1;
@@ -134,7 +134,7 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
   FUN_3909a(7);
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
-  if (DAT_75b12 == '\0') {
+  if (GameMode == '\0') {
     DAT_77932 = 0x1f44;
   }
   else {
@@ -163,13 +163,13 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   if (DAT_74f2c != '\0') {
-    FUN_587c6(5);
+    AddUiGadget(5);
   }
   cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
   return cVar1;
@@ -243,14 +243,14 @@ void FUN_39d90(WORD p1)
 
 {
   if (((BYTE)p1 == 6) && (DAT_72368 != 6)) {
-    FUN_59bca();
+    HidePointer();
     ClearStatusLine();
     PrintAt(0,0x18,10,6,(LONG)LAB_39df4 /* "Edit Name: Press return when done." */);
     FUN_3b3b8(0,6);
   }
   else if ((DAT_72368 == 6) && ((BYTE)p1 != 6)) {
     FUN_489ce();
-    FUN_59c0e();
+    ShowPointer();
   }
   DAT_72368 = (BYTE)p1;
   return;

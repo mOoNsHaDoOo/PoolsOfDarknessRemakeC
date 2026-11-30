@@ -13,7 +13,6 @@ extern volatile ULONG DAT_7502e;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_75b12;
 extern volatile UWORD DAT_76ae0;
 extern UBYTE DAT_76c40;
 extern Item * volatile DAT_76c4c;
@@ -24,6 +23,7 @@ extern volatile UBYTE DAT_779d2;
 extern volatile UBYTE DAT_779d3;
 extern volatile UBYTE DAT_779e0;
 extern volatile UBYTE DAT_77a3c;
+extern volatile UBYTE GameMode;
 extern __far BYTE LAB_4df06[];
 extern __far UBYTE LAB_4e1b8;
 extern UBYTE MenuEntries;
@@ -149,7 +149,7 @@ void FUN_4dd14(void)
   UBYTE uVar3;
 
   
-  DAT_75b12 = 10;
+  GameMode = 10;
   DAT_779bf = 1;
   FUN_2ac02();
   DAT_779bf = 1;
@@ -231,16 +231,16 @@ void FUN_4df08(WORD p1)
 
 {
   if (p1 == 2) {
-    FUN_505e6(8000,8000,1,7);
+    DrawResourcePicture(8000,8000,1,7);
   }
   else if (p1 == 8) {
-    FUN_505e6(8000,8000,1,8);
+    DrawResourcePicture(8000,8000,1,8);
   }
   else if (p1 == 0x10) {
-    FUN_505e6(8000,8000,1,9);
+    DrawResourcePicture(8000,8000,1,9);
   }
   else if (p1 == 0x14) {
-    FUN_505e6(8000,8000,1,10);
+    DrawResourcePicture(8000,8000,1,10);
   }
   return;
 }
@@ -254,10 +254,10 @@ void FUN_4df80(void)
 {
   FUN_2c53c(0);
   ClearTextArea(1,1,0x26,0x16);
-  FUN_505e6(8000,8000,1,1);
-  FUN_505e6(8000,8000,1,2);
-  FUN_505e6(8000,8000,1,3);
-  FUN_505e6(8000,8000,1,4);
+  DrawResourcePicture(8000,8000,1,1);
+  DrawResourcePicture(8000,8000,1,2);
+  DrawResourcePicture(8000,8000,1,3);
+  DrawResourcePicture(8000,8000,1,4);
   FUN_38a7c();
   return;
 }
@@ -273,7 +273,7 @@ void FUN_4dff4(void)
   FUN_4df08(8);
   FUN_4df08(0x10);
   FUN_4df08(0x14);
-  FUN_505e6(8000,8000,1,0xb);
+  DrawResourcePicture(8000,8000,1,0xb);
   FUN_2c57e((UBYTE *)0x0);
   return;
 }
@@ -287,7 +287,7 @@ void FUN_4e02e(void)
 {
   FUN_4df80();
   FUN_4df08(0x10);
-  FUN_505e6(8000,8000,1,0xc);
+  DrawResourcePicture(8000,8000,1,0xc);
   FUN_28748(1);
   return;
 }
@@ -326,11 +326,11 @@ void FUN_4e082(void)
 {
   FUN_2c53c(0);
   ClearTextArea(0x17,1,0x26,0x15);
-  FUN_505e6(8000,8000,1,1);
-  FUN_505e6(8000,8000,1,2);
-  FUN_505e6(8000,8000,1,3);
-  FUN_505e6(8000,8000,1,5);
-  FUN_505e6(8000,8000,1,6);
+  DrawResourcePicture(8000,8000,1,1);
+  DrawResourcePicture(8000,8000,1,2);
+  DrawResourcePicture(8000,8000,1,3);
+  DrawResourcePicture(8000,8000,1,5);
+  DrawResourcePicture(8000,8000,1,6);
   FUN_38a7c();
   return;
 }
@@ -359,9 +359,9 @@ void FUN_4e120(void)
   FUN_2c16e(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&DAT_7502e);
   FUN_2c53c(0);
   ClearTextArea(1,1,0x26,0xd);
-  FUN_505e6(8000,8000,1,1);
-  FUN_505e6(8000,8000,1,2);
-  FUN_505e6(8000,8000,1,3);
+  DrawResourcePicture(8000,8000,1,1);
+  DrawResourcePicture(8000,8000,1,2);
+  DrawResourcePicture(8000,8000,1,3);
   FUN_2c4c6(0,0,DAT_7502e);
   FUN_2c57e((UBYTE *)0x0);
   FUN_38a7c();

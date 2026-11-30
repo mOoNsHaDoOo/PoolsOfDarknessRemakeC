@@ -10,10 +10,10 @@ extern volatile ULONG DAT_779ec;
 extern volatile UBYTE DAT_779f7;
 
 /*
- * FUN_4bc96   [$4bc96, original module m4af88_1]
- * called from: FUN_4ae00, FUN_4bcf6
+ * LoadBackdrop   [$4bc96, original module m4af88_1]
+ * called from: DrawSkyGround, LoadWallSet
  */
-void FUN_4bc96(WORD p1)
+void LoadBackdrop(WORD p1)
 
 {
   FUN_2c166(0x32);

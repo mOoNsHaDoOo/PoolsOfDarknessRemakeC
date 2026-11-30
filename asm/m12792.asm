@@ -13,20 +13,20 @@
 	xref	_FUN_12792
 	xref	_FUN_12920
 	xref	_FUN_129c0
-	xref	_FUN_12b80
+	xref	_TwoDigits
 	xref	_ALV_700fc
 	xref	_ALV_7036c
 	xref	_ALV_706cc
 	xref	_ALV_70a26
 	xref	_DAT_71dd2
 	xref	_PartyList
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_RestTimeField
 	xref	_RestMinutes
 	xref	_RestTensOfMinutes
 	xref	_RestHours
 	xref	_DAT_757ba
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_75b44
 
 	section	text,code
@@ -40,7 +40,7 @@
 ;----------------------------------------------------------------------
 _FUN_127fa:
 	movem.l	d2-d6/a2-a3,-(sp)
-	cmpi.b	#2,_DAT_75b12(a4)
+	cmpi.b	#2,_GameMode(a4)
 	beq.w	_LAB_1281a
 	move.w	#1,-(sp)
 	move.w	#$3d,-(sp)
@@ -57,7 +57,7 @@ _LAB_1281c:
 	lea	_DAT_75b44(a4),a0
 	tst.b	0(a0,d0.w)
 	bne.w	_LAB_12836
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmp.b	32(a0),d2
 	bls.w	_LAB_1281c
 _LAB_12836:
@@ -170,7 +170,7 @@ _LAB_1291c:
 
 ;----------------------------------------------------------------------
 ; _FUN_129f6   [$129f6]
-; called from: $70026, _AskStopResting, _EclClock, _FUN_14190, _FUN_3c8c0, _FUN_3c992, _FUN_3ca36
+; called from: $70026, _AskStopResting, _EclClock, _FUN_14190, _FUN_3ca36, _MoveOverland, _WalkForward
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_129f6:
@@ -183,7 +183,7 @@ _FUN_129f6:
 _LAB_12a0a:
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d1
 	move.b	5(a0,d0.w),d1
 	move.b	d2,d0
@@ -224,7 +224,7 @@ _LAB_12a5a:
 	lea	-14(a5),a0
 	move.b	d2,d1
 	ext.w	d1
-	movea.l	_DAT_757ac(a4),a1
+	movea.l	_GameVars(a4),a1
 	move.b	1(a0,d0.l),5(a1,d1.w)
 	addq.b	#1,d2
 _LAB_12a76:
@@ -348,7 +348,7 @@ _LAB_12b62:
 	jsr	_FUN_129c0
 	bra.w	_LAB_12aba
 
-; _FUN_12b80 [$12b80-$12bc2] is implemented in C (src/)
+; _TwoDigits [$12b80-$12bc2] is implemented in C (src/)
 _LAB_12bc2:
 	dc.b	$30,$25,$64,$00
 _LAB_12bc6:
@@ -399,7 +399,7 @@ _LAB_12c24:
 	add.l	d0,d0
 	lea	_RestTimeField(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	jsr	_FUN_12b80
+	jsr	_TwoDigits
 	pea	-55(a5)
 	clr.w	-(sp)
 	move.b	d2,d0
@@ -437,7 +437,7 @@ _LAB_12c84:
 	mulu.w	#$a,d0
 	add.w	_RestMinutes(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_12b80
+	jsr	_TwoDigits
 	pea	-55(a5)
 	clr.w	-(sp)
 	move.w	-10(a5),-(sp)

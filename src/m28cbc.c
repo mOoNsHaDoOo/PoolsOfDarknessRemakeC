@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_77936;
 extern Player * volatile DAT_77938;
 extern volatile UBYTE DAT_7793c;
 extern volatile UBYTE DAT_7793d;
 extern volatile UBYTE DAT_7793e;
 extern volatile BYTE DAT_7793f;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_28e2e[];
 extern Player * volatile PartyList;
 
@@ -28,12 +28,11 @@ void FUN_28cbc(Player *p1,WORD p2)
   UBYTE bVar2;
   Player *p1_00;
   
-  if (((DAT_75b12 != 3) || (*(BYTE *)(DAT_757ac + 0x24) != 1)) &&
-     (DAT_77936 == '\0')) {
+  if (((GameMode != 3) || (GameVars->unk_024 != 1)) && (DAT_77936 == '\0')) {
     if (DAT_77938 == (Player *)0x0) {
       DAT_77938 = p1;
     }
-    if (DAT_75b12 == '\0') {
+    if (GameMode == '\0') {
       bVar2 = 1;
     }
     else {

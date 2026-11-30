@@ -49,8 +49,8 @@
 	xref	_ALV_70bd0
 	xref	_ALV_70be8
 	xref	_ALV_70bee
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
+	xref	_DirDX
+	xref	_DirDY
 	xref	_DAT_7250a
 	xref	_SpellTable
 	xref	_DAT_73180
@@ -68,11 +68,11 @@
 	xref	_DAT_74ffc
 	xref	_DAT_757a2
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757ee
 	xref	_DAT_758e2
 	xref	_DAT_758e4
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_75cf8
 	xref	_DAT_75e25
 	xref	_Combatants
@@ -98,7 +98,7 @@ _CastSpell:
 	movea.l	42(sp),a3
 	movea.l	_CurrentPlayer(a4),a2
 	moveq	#1,d6
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	beq.w	_LAB_4621a
 	moveq	#0,d0
 	move.b	d2,d0
@@ -189,7 +189,7 @@ _LAB_4623a:
 	addq.w	#8,sp
 	beq.w	_LAB_464b4
 	moveq	#0,d6
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_46474
 	cmpi.b	#$7c,d2
 	beq.w	_LAB_46474
@@ -332,7 +332,7 @@ _LAB_463b0:
 	addq.w	#6,sp
 	bra.w	_LAB_46432
 _LAB_463c4:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	34(a0)
 	beq.w	_LAB_463d4
 	cmpi.b	#$85,d2
@@ -422,7 +422,7 @@ _LAB_46494:
 	clr.b	_DAT_76c53(a4)
 	bra.w	_LAB_464fc
 _LAB_464b4:
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	beq.w	_LAB_464c0
 	moveq	#0,d6
 	bra.w	_LAB_464fc
@@ -455,7 +455,7 @@ _LAB_464fc:
 	bra.w	_LAB_4623a
 _LAB_46500:
 	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_46510
 	jsr	_ALV_704c8(a4)                     ; far call -> _FUN_38244
 _LAB_46510:
@@ -574,7 +574,7 @@ _LAB_4670a:
 	lea	-80(a5),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),d1
 	add.b	d1,13(a5)
 	moveq	#0,d0
@@ -582,7 +582,7 @@ _LAB_4670a:
 	lea	-80(a5),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),d1
 	add.b	d1,15(a5)
 	cmp.b	-30(a5),d2

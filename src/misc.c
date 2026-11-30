@@ -37,7 +37,7 @@ void FUN_51fa4(WORD p1,WORD p2,UBYTE *p3)
   UBYTE *p4;
   UWORD p3_00;
   
-  p1_00 = (Player *)FUN_51420(p1);
+  p1_00 = (Player *)ResourceAddr(p1);
   lVar1 = FUN_51c3a(p1_00,p2);
   p3_00 = (UWORD)lVar1;
   p1_01 = (UBYTE *)FUN_51b80(p1_00,p2);

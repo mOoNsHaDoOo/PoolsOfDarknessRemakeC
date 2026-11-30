@@ -10,13 +10,13 @@ extern volatile UBYTE DAT_71d9e;
 extern UBYTE DAT_74a26;
 extern UBYTE DAT_74a30;
 extern UBYTE DAT_74a3c;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75b8a;
 extern volatile UBYTE DAT_75cf2;
 extern volatile UWORD DAT_76ae0;
 extern volatile UBYTE DAT_7791c;
 extern UBYTE * volatile DAT_77942;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_29718[];
 extern __far BYTE LAB_29bca[];
 extern __far BYTE LAB_2a830[];
@@ -76,11 +76,11 @@ BYTE FUN_29312(Player *p1)
   }
   DAT_7791c = p1->movement;
   if (p1->combat_side == 0) {
-    if ((WORD)((WORD)*(BYTE *)(DAT_757ac + 0x1c) + (UWORD)DAT_7791c) < 1) {
+    if ((WORD)((WORD)(BYTE)GameVars->unk_01c + (UWORD)DAT_7791c) < 1) {
       DAT_7791c = 1;
     }
     else {
-      DAT_7791c = *(BYTE *)(DAT_757ac + 0x1c) + DAT_7791c;
+      DAT_7791c = GameVars->unk_01c + DAT_7791c;
     }
   }
   DAT_7791c = DAT_7791c * 2;
@@ -385,7 +385,7 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 {
   WORD p2_00;
   
-  if (DAT_75b12 == 5) {
+  if (GameMode == 5) {
     ClearTextArea(0x17,p3 & 0xff,0x26,0x15);
     PrintPlayerName(p1,0x17,p3 & 0xff,0);
     PrintTextBox(0x17,(p3 & 0xffU) + 1,0x26,0x15,10,0,1,p2);
@@ -415,7 +415,7 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 void FUN_29ca6(void)
 
 {
-  if (DAT_75b12 == 5) {
+  if (GameMode == 5) {
     ClearTextArea(0x17,10,0x26,0x15);
   }
   else {
@@ -531,7 +531,7 @@ void FUN_2a704(Player *p1,WORD p2)
     }
     else {
       p1->status = 5;
-      if (DAT_75b12 == 5) {
+      if (GameMode == 5) {
         p1->turn->rounds_below_zero = (UBYTE)uVar2;
       }
     }
@@ -545,7 +545,7 @@ void FUN_2a704(Player *p1,WORD p2)
   else {
     p1->active = 0;
     p1->hp = 0;
-    if (DAT_75b12 == 5) {
+    if (GameMode == 5) {
       (&DAT_75cf2)[(WORD)(BYTE)p1->combat_side] = (&DAT_75cf2)[(WORD)(BYTE)p1->combat_side] + -1
       ;
       p1->turn->initiative = 0;
@@ -570,7 +570,7 @@ void FUN_2a7be(Player *p1)
     strcpy((LONG)auStack_2d,(LONG)LAB_2a840 /* "is partially healed" */);
   }
   PlayerMessage(p1,auStack_2d,10,1);
-  if (DAT_75b12 != 5) {
+  if (GameMode != 5) {
     FUN_28cbc(p1,(WORD)(p1 == CurrentPlayer));
   }
   return;

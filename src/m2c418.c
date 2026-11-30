@@ -25,20 +25,20 @@ BYTE FUN_2c418(UBYTE *p1)
   Player *p1_00;
   WORD sVar1;
   
-  p1_00 = (Player *)FUN_51420(*(WORD *)p1);
+  p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
   sVar1 = FUN_51ad4(p1_00);
   return (BYTE)sVar1;
 }
 
 /*
  * FUN_2c42e   [$2c42e, original module m2c418]
- * called from: FUN_29e4a, FUN_47150, FUN_4ae00
+ * called from: DrawSkyGround, FUN_29e4a, FUN_47150
  */
 void FUN_2c42e(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
   FUN_2c53c(1);
-  FUN_505e6(p2 * 4 + 0x1f44,p1 * 4 + 0x1f44,*(WORD *)p5,p3);
+  DrawResourcePicture(p2 * 4 + 0x1f44,p1 * 4 + 0x1f44,*(WORD *)p5,p3);
   return;
 }
 
@@ -53,7 +53,7 @@ void FUN_2c462(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
   
   FUN_2c53c(1);
   uVar1 = CONCAT22(*(UWORD *)p5,p3) & 0xffff00ff;
-  FUN_505e6(p2,p1,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
+  DrawResourcePicture(p2,p1,(WORD)(uVar1 >> 0x10),(WORD)uVar1);
   return;
 }
 
@@ -63,7 +63,7 @@ void FUN_2c462(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 void FUN_2c48a(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
-  FUN_505e6(p2,p1,*(WORD *)p5,p3 & 0xff);
+  DrawResourcePicture(p2,p1,*(WORD *)p5,p3 & 0xff);
   return;
 }
 
@@ -78,7 +78,7 @@ void FUN_2c4a8(UBYTE *p1,WORD p2)
   Player *p1_00;
   
   p2_00 = p2 & 0xff;
-  p1_00 = (Player *)FUN_51420(*(WORD *)p1);
+  p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
   FUN_5093a(p1_00,p2_00);
   return;
 }
@@ -90,7 +90,7 @@ void FUN_2c4a8(UBYTE *p1,WORD p2)
 void FUN_2c4c6(WORD p1,WORD p2,UBYTE *p3)
 
 {
-  FUN_505e6(p2 * 4 + 8000,p1 * 4 + 8000,*(WORD *)p3,*(WORD *)(p3 + 2));
+  DrawResourcePicture(p2 * 4 + 8000,p1 * 4 + 8000,*(WORD *)p3,*(WORD *)(p3 + 2));
   return;
 }
 
@@ -101,7 +101,7 @@ void FUN_2c4c6(WORD p1,WORD p2,UBYTE *p3)
 void FUN_2c4f8(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
-  FUN_505e6(p2 * 4 + 8000,p1 * 4 + 8000,*(WORD *)p4,p3);
+  DrawResourcePicture(p2 * 4 + 8000,p1 * 4 + 8000,*(WORD *)p4,p3);
   return;
 }
 
@@ -113,23 +113,23 @@ void FUN_2c522(UBYTE *p1,WORD p2)
 {
   Player *p1_00;
   
-  p1_00 = (Player *)FUN_51420(*(WORD *)p1);
+  p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
   FUN_51d52(p1_00,p2);
   return;
 }
 
 /*
  * FUN_2c53c   [$2c53c, original module m2c418]
- * called from: FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_2c42e, FUN_2c462, FUN_38300, FUN_38a84 ...
+ * called from: Draw3DView, DrawOverheadMap, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_2c42e, FUN_2c462 ...
  */
 void FUN_2c53c(WORD p1)
 
 {
   if ((DAT_721b1 == '\0') && (DAT_721b2 != 2)) {
     if ((BYTE)p1 != '\0') {
-      FUN_53000();
+      CopyHiddenScreen();
     }
-    FUN_53362(0);
+    SelectDrawBuffer(0);
     DAT_721b1 = 1;
   }
   return;
@@ -151,7 +151,7 @@ void FUN_2c564(WORD p1)
 
 /*
  * FUN_2c57e   [$2c57e, original module m2c418]
- * called from: FUN_16506, FUN_1d248, FUN_273d8, FUN_2f7ec, FUN_3d83a, FUN_3da52, FUN_3db3a, FUN_48b02 ...
+ * called from: Draw3DView, FUN_16506, FUN_1d248, FUN_273d8, FUN_2f7ec, FUN_3d83a, FUN_3da52, FUN_3db3a ...
  */
 void FUN_2c57e(UBYTE *p1)
 
@@ -176,7 +176,7 @@ void FUN_2c57e(UBYTE *p1)
       p3 = 0x60;
       p2_00 = &DAT_74d18;
       p2 = 0;
-      p1_00 = (Player *)FUN_51420(*(WORD *)p1);
+      p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
       lVar1 = FUN_51b80(p1_00,p2);
       MoveMem((UBYTE *)(lVar1 + 8),p2_00,p3);
     }
@@ -205,7 +205,7 @@ void FUN_2c6f0(UBYTE *p1)
     p3 = 0x60;
     p2_00 = auStack_64;
     p2 = *(WORD *)(p1 + 2);
-    p1_00 = (Player *)FUN_51420(*(WORD *)p1);
+    p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
     lVar1 = FUN_51b80(p1_00,p2);
     MoveMem((UBYTE *)(lVar1 + 8),p2_00,p3);
   }
@@ -233,10 +233,10 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
     p3 = 0x60;
     p2_01 = auStack_64;
     p2_00 = *(WORD *)(p2 + 2);
-    p1_00 = (Player *)FUN_51420(*(WORD *)p2);
+    p1_00 = (Player *)ResourceAddr(*(WORD *)p2);
     lVar1 = FUN_51b80(p1_00,p2_00);
     MoveMem((UBYTE *)(lVar1 + 8),p2_01,p3);
-    FUN_53e98((LONG)auStack_64);
+    SetPaletteSwap((LONG)auStack_64);
     MoveMem(auStack_64,&DAT_74d18,0x60);
     DAT_721b3 = 1;
   }
@@ -257,7 +257,7 @@ void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
 {
   Player *p1_00;
   
-  p1_00 = (Player *)FUN_51420(*(WORD *)p3);
+  p1_00 = (Player *)ResourceAddr(*(WORD *)p3);
   FUN_50a30(p1_00,p2,p1);
   return;
 }
@@ -288,27 +288,27 @@ void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
   }
   else {
     uVar4 = p2 & 0xff;
-    pPVar1 = (Player *)FUN_51420(*(WORD *)p1);
+    pPVar1 = (Player *)ResourceAddr(*(WORD *)p1);
     uVar4 = FUN_51d52(pPVar1,uVar4);
   }
   uVar5 = uVar4;
-  pPVar1 = (Player *)FUN_51420(*(WORD *)p1);
+  pPVar1 = (Player *)ResourceAddr(*(WORD *)p1);
   lVar2 = FUN_51c3a(pPVar1,uVar5);
   p3_00 = (WORD)lVar2;
   if (0x93 < (UBYTE)p5) {
     uVar5 = p5 & 0xff;
-    pPVar1 = (Player *)FUN_51420(*(WORD *)p4);
+    pPVar1 = (Player *)ResourceAddr(*(WORD *)p4);
     lVar3 = FUN_51c3a(pPVar1,uVar5);
     if (lVar2 <= lVar3) goto L_2c89c;
   }
   FUN_529c6(*(WORD *)p4,p5 & 0xff,lVar2);
 L_2c89c:
   uVar5 = p5 & 0xff;
-  pPVar1 = (Player *)FUN_51420(*(WORD *)p4);
+  pPVar1 = (Player *)ResourceAddr(*(WORD *)p4);
   lVar2 = FUN_51b80(pPVar1,uVar5);
   uVar6 = (UWORD)((ULONG)lVar2 >> 0x10);
   uVar7 = (UWORD)lVar2;
-  pPVar1 = (Player *)FUN_51420(*(WORD *)p1);
+  pPVar1 = (Player *)ResourceAddr(*(WORD *)p1);
   p1_00 = (UBYTE *)FUN_51b80(pPVar1,uVar4);
   MoveMem(p1_00,(UBYTE *)CONCAT22(uVar6,uVar7),p3_00);
   return;
@@ -333,7 +333,7 @@ void FUN_2c8d6(void)
 
 /*
  * FUN_2c900   [$2c900, original module m2c418]
- * called from: FUN_4ae00
+ * called from: DrawSkyGround
  */
 void FUN_2c900(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -354,24 +354,24 @@ void FUN_2c956(WORD p1,WORD p2,WORD p3,WORD p4)
   WORD p1_00;
   WORD local_6;
   
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  sVar1 = FUN_53f1e();
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  sVar1 = PixelByteShift();
   if (sVar1 == 3) {
     p2 = p2 & 0xfff0;
   }
-  FUN_5a362(p3 + 8000,p4 + 8000,(UBYTE *)&local_6,(UBYTE *)&p4);
-  sVar1 = FUN_53f1e();
+  VirtualToPixel(p3 + 8000,p4 + 8000,(UBYTE *)&local_6,(UBYTE *)&p4);
+  sVar1 = PixelByteShift();
   p4 = (p4 >> 3) << (3U - sVar1 & 0x3f);
   if ((p4 & 1U) != 0) {
     p4++;
   }
-  FUN_53f88(p1,p2);
+  SetDrawPos(p1,p2);
   p1_00 = 0;
   while( true ) {
-    sVar1 = FUN_53f22();
+    sVar1 = PlaneCount();
     if (sVar1 <= p1_00) break;
-    FUN_53f34(p1_00);
-    FUN_53fcc((LONG)(&DAT_74a48 + (LONG)p1_00 * 0x90),local_6,p4);
+    SelectPlane(p1_00);
+    GetScreenBlock((LONG)(&DAT_74a48 + (LONG)p1_00 * 0x90),local_6,p4);
     p1_00++;
   }
   return;
@@ -388,24 +388,24 @@ void FUN_2ca12(WORD p1,WORD p2,WORD p3,WORD p4)
   WORD p1_00;
   WORD local_6;
   
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
-  sVar1 = FUN_53f1e();
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  sVar1 = PixelByteShift();
   if (sVar1 == 3) {
     p2 = p2 & 0xfff0;
   }
-  FUN_5a362(p3 + 8000,p4 + 8000,(UBYTE *)&local_6,(UBYTE *)&p4);
-  sVar1 = FUN_53f1e();
+  VirtualToPixel(p3 + 8000,p4 + 8000,(UBYTE *)&local_6,(UBYTE *)&p4);
+  sVar1 = PixelByteShift();
   p4 = (p4 >> 3) << (3U - sVar1 & 0x3f);
   if ((p4 & 1U) != 0) {
     p4++;
   }
-  FUN_53f88(p1,p2);
+  SetDrawPos(p1,p2);
   p1_00 = 0;
   while( true ) {
-    sVar1 = FUN_53f22();
+    sVar1 = PlaneCount();
     if (sVar1 <= p1_00) break;
-    FUN_53f34(p1_00);
-    FUN_54008(&DAT_74a48 + (LONG)p1_00 * 0x90,local_6,p4,0);
+    SelectPlane(p1_00);
+    PutScreenBlock(&DAT_74a48 + (LONG)p1_00 * 0x90,local_6,p4,0);
     p1_00++;
   }
   return;
@@ -413,7 +413,7 @@ void FUN_2ca12(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_2cad0   [$2cad0, original module m2c418]
- * called from: FUN_46bec, FUN_46cea, FUN_4ae00, FUN_4bc96, FUN_4bcf6
+ * called from: DrawSkyGround, FUN_46bec, FUN_46cea, LoadBackdrop, LoadWallSet
  */
 void FUN_2cad0(void)
 
@@ -432,7 +432,7 @@ void FUN_2cad2(void)
 
 /*
  * FUN_2cad4   [$2cad4, original module m2c418]
- * called from: FUN_4b374
+ * called from: Draw3DView
  */
 void FUN_2cad4(void)
 
@@ -442,7 +442,7 @@ void FUN_2cad4(void)
 
 /*
  * FUN_2cad6   [$2cad6, original module m2c418]
- * called from: FUN_4b374
+ * called from: Draw3DView
  */
 void FUN_2cad6(void)
 

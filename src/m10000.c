@@ -7,7 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_757a2;
-extern volatile LONG DAT_757ac;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_10484[];
 extern __far BYTE LAB_104a4[];
 extern __far BYTE LAB_104bb[];
@@ -161,7 +161,7 @@ BYTE FUN_103be(WORD p1)
   BYTE local_2d [105];   /* Ghidra: 41 */
   
   local_2d[0] = '\0';
-  if (((BYTE)p1 == 1) && (*(BYTE *)(DAT_757ac + 2) != '\0')) {
+  if (((BYTE)p1 == 1) && (GameVars->unk_002 != 0)) {
     strcpy((LONG)local_2d,(LONG)LAB_10484 /* "cannot cast spells in this area" */);
   }
   else if ((CurrentPlayer->status == 1) || (CurrentPlayer->active == 0)) {

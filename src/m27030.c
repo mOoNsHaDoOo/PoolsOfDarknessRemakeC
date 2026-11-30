@@ -38,7 +38,7 @@ void FUN_27032(void)
 
 /*
  * FUN_27034   [$27034, original module m27030]
- * called from: EclLoadMonster, FUN_16506, FUN_2f7ec, FUN_3d8a4, FUN_3dad4, FUN_4b374, LoadGameMenu, PlayTitleIntro
+ * called from: Draw3DView, EclLoadMonster, FUN_16506, FUN_2f7ec, FUN_3d8a4, FUN_3dad4, LoadGameMenu, PlayTitleIntro
  */
 void FUN_27034(WORD p1)
 
@@ -49,7 +49,7 @@ void FUN_27034(WORD p1)
     case 0:
       FUN_3da24();
       FUN_4724e();
-      FUN_4bcde();
+      FreeBackdrop();
       break;
     case 2:
       FUN_3da24();

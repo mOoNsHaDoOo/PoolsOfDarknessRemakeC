@@ -16,13 +16,8 @@ extern volatile UBYTE DAT_721ad;
 extern volatile UBYTE DAT_721ae;
 extern volatile UBYTE DAT_721af;
 extern volatile BYTE DAT_757a2;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75b43;
 extern volatile UBYTE DAT_75e29;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern volatile LONG DAT_76e96;
 extern volatile BYTE DAT_76ea2;
 extern volatile UBYTE DAT_76eec;
@@ -40,12 +35,17 @@ extern volatile WORD DAT_772cc;
 extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
-extern volatile ULONG EclCode;
+extern volatile LONG EclCode;
 extern volatile UBYTE EclOperandHi;
 extern volatile UBYTE EclOperandLo;
 extern volatile UBYTE EclOperandType;
 extern volatile UWORD EclPC;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_20514;
+extern volatile UBYTE PartyFacing;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -174,22 +174,21 @@ void FUN_20054(Player *p1)
 }
 
 /*
- * FUN_20192   [$20192, original module m1fdf2]
- * called from: FUN_20608, FUN_20ae0, FUN_2199c, FUN_2ac02, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4
+ * RedrawView   [$20192, original module m1fdf2]
+ * called from: FUN_20608, FUN_20ae0, FUN_2ac02, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4, UpdateAfterMove
  */
-void FUN_20192(void)
+void RedrawView(void)
 
 {
   if (DAT_75b43 == '\0') {
-    if (((*(BYTE *)(DAT_757ac + 0x22) == 1) && (*(BYTE *)(DAT_757ac + 0x24) == '\0')) ||
-       (DAT_76ea2 == '\0')) {
-      if (DAT_75b12 != 4) {
+    if (((GameVars->unk_022 == 1) && (GameVars->unk_024 == 0)) || (DAT_76ea2 == '\0')) {
+      if (GameMode != 4) {
         return;
       }
-      FUN_4b374((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
+      Draw3DView((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
     }
     else {
-      FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)*(UBYTE *)(DAT_757ac + 0x3a)]);
+      FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
       FUN_3db3a();
     }
     DAT_76ea2 = '\0';
@@ -256,8 +255,8 @@ void FUN_203ba(void)
   DAT_75e29 = 0;
   DAT_772bc = 0;
   SetMem(&DAT_772c0,4,0);
-  *(UBYTE *)(DAT_757ac + 0x2b) = 0;
-  *(UBYTE *)(DAT_757ac + 0x2c) = 0;
+  GameVars->unk_02b = 0;
+  GameVars->unk_02c = 0;
   EclReadOperands(1);
   DAT_772c6 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
@@ -270,7 +269,7 @@ void FUN_203ba(void)
   DAT_772ce = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (DAT_772d0 == '\0') {
     for (DAT_757a2 = '\0'; DAT_757a2 < '2'; DAT_757a2++) {
-      *(UBYTE *)(DAT_757ac + 0x97 + (LONG)(WORD)DAT_757a2) = 0;
+      (&GameVars->unk_097)[(WORD)DAT_757a2] = 0;
     }
   }
   return;

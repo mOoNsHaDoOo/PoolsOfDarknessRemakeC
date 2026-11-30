@@ -22,10 +22,10 @@ extern volatile WORD DAT_77f78;
 extern volatile WORD DAT_77f80;
 
 /*
- * FUN_549a8   [$549a8, original module m54424_2]
- * called from: FUN_549a8
+ * BlitShifted   [$549a8, original module m54424_2]
+ * called from: BlitShifted
  */
-void FUN_549a8(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
+void BlitShifted(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 {
   WORD iVar1;
@@ -37,7 +37,7 @@ void FUN_549a8(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   DAT_77f5c = p7 * 0x1000;
   DAT_77f5a = DAT_77f5c + 0xbfa;
   DAT_77f6a = p1;
-  DAT_77f62 = FUN_53fc2();
+  DAT_77f62 = DrawPosAddr();
   DAT_77f76 = p4;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
@@ -55,20 +55,21 @@ void FUN_549a8(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   }
   DAT_77f6e = DAT_77f62;
   DAT_77f72 = DAT_77f78;
-  FUN_544e8(0);
+  BlitStart(0);
   if (p7_00 != 0) {
     DAT_77f42 = (p3 + -2) + DAT_77f42;
-    FUN_549a8(p1 + (LONG)(p3 >> 1) * 2 + -2,p2,2,p3 + p4 + -2,p6,-1,p7_00);
+    BlitShifted(p1 + (LONG)(p3 >> 1) * 2 + -2,p2,2,p3 + p4 + -2,p6,-1,p7_00);
     DAT_77f42 = DAT_77f42 - (p3 + -2);
   }
   return;
 }
 
 /*
- * FUN_54a9a   [$54a9a, original module m54424_2]
- * called from: FUN_54a9a
+ * BlitMaskedPlanes   [$54a9a, original module m54424_2]
+ * called from: BlitMaskedPlanes
  */
-void FUN_54a9a(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8)
+void BlitMaskedPlanes(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,
+                     WORD p8)
 
 {
   WORD iVar1;
@@ -81,7 +82,7 @@ void FUN_54a9a(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
   DAT_77f5a = DAT_77f5c + 0xfca;
   DAT_77f6a = p2;
   DAT_77f66 = p1;
-  DAT_77f62 = FUN_53fc2();
+  DAT_77f62 = DrawPosAddr();
   DAT_77f76 = p5;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
@@ -101,10 +102,11 @@ void FUN_54a9a(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
   DAT_77f6e = DAT_77f62;
   DAT_77f72 = DAT_77f78;
   DAT_77f74 = DAT_77f76;
-  FUN_544e8(0);
+  BlitStart(0);
   if (p8_00 != 0) {
     DAT_77f42 = (p4 + -2) + DAT_77f42;
-    FUN_54a9a(p1 + (LONG)iVar1 * 2 + -2,p2 + (LONG)iVar1 * 2 + -2,p3,2,p4 + p5 + -2,p7,-1,p8_00);
+    BlitMaskedPlanes(p1 + (LONG)iVar1 * 2 + -2,p2 + (LONG)iVar1 * 2 + -2,p3,2,p4 + p5 + -2,p7,-1,
+                     p8_00);
     DAT_77f42 = DAT_77f42 - (p4 + -2);
   }
   return;

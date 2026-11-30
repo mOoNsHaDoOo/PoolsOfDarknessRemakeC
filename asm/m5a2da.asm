@@ -7,7 +7,7 @@
 	xdef	_CloseConsole
 	xdef	_FUN_5a2de
 	xdef	_ConsoleWrite
-	xdef	_FUN_5a362
+	xdef	_VirtualToPixel
 	xdef	_FUN_5a3a4
 	xdef	_FUN_5a3dc
 	xdef	_FUN_5a44a
@@ -83,11 +83,11 @@ _ConsoleWrite:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a362   [$5a362]
-; called from: $5508c, $550a2, $55140, $55156, $70bba, _FUN_2c956, _FUN_2ca12, _FUN_2d128 ...
+; _VirtualToPixel   [$5a362]
+; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _DrawPicture, _FUN_2c956 ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_5a362:
+_VirtualToPixel:
 	movem.l	d2-d3/a2-a3,-(sp)
 	move.w	20(sp),d2
 	move.w	22(sp),d3
@@ -126,7 +126,7 @@ _FUN_5a3a4:
 	pea	8(sp)
 	move.w	14(sp),-(sp)
 	move.w	14(sp),-(sp)
-	bsr.w	_FUN_5a362
+	bsr.w	_VirtualToPixel
 	move.w	20(sp),d0
 	sub.w	16(sp),d0
 	asr.w	#1,d0
@@ -142,7 +142,7 @@ _FUN_5a3a4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a3dc   [$5a3dc]
-; called from: $70bc6, _FUN_4e6aa, _FUN_4ec0c, _FUN_577aa, _FUN_57bc6, _FUN_581e4, _FUN_58e2e, _FUN_58ef2 ...
+; called from: $70bc6, _DrawGadgetFrame, _FUN_4e6aa, _FUN_4ec0c, _FUN_58e2e, _FUN_58ef2, _FUN_590c4, _FUN_5951a ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a3dc:
@@ -155,7 +155,7 @@ _FUN_5a3dc:
 	pea	24(sp)
 	move.w	30(sp),-(sp)
 	move.w	30(sp),-(sp)
-	jsr	_FUN_5a362(pc)
+	jsr	_VirtualToPixel(pc)
 	cmpi.w	#$1770,d2
 	lea	12(sp),sp
 	ble.w	_LAB_5a41e

@@ -29,7 +29,7 @@
 	xref	_ALV_706a2
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_75e27
 	xref	_DAT_76ae0
 	xref	_DAT_76eab
@@ -143,7 +143,7 @@ _LAB_2df2a:
 	swap	d0
 	divu.w	-6(a5),d0
 	swap	d0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	d0,41(a0)
 	bra.w	_LAB_2df7c
 _LAB_2df52:
@@ -258,16 +258,16 @@ _EclLoadMonster:
 	cmpi.b	#1,95(a0)
 	lea	16(sp),sp
 	bne.w	_LAB_2e246
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	39(a0)
 	bls.w	_LAB_2e246
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#6,39(a0)
 	bcc.w	_LAB_2e246
 	movea.l	-10(a5),a0
 	moveq	#0,d0
 	move.b	401(a0),d0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d1
 	move.b	39(a0),d1
 	addq.w	#1,d1
@@ -279,7 +279,7 @@ _EclLoadMonster:
 	movea.l	-10(a5),a0
 	moveq	#0,d0
 	move.b	129(a0),d0
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d1
 	move.b	39(a0),d1
 	addq.w	#1,d1

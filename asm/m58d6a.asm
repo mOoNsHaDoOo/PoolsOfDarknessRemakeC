@@ -4,23 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_58d6a
+	xdef	_GadgetBroadcast
 	xdef	_FUN_58e2e
 	xdef	_FUN_590c4
 	xdef	_FUN_5951a
-	xdef	_FUN_59a14
+	xdef	_InputHandler
 	xdef	_OpenInput
 	xref	_FUN_55608
 	xref	_FUN_56ed0
-	xref	_FUN_578c2
+	xref	_GadgetDefaultHandler
 	xref	_FUN_58dbc
 	xref	_FUN_58ef2
 	xref	_FUN_59060
 	xref	_FUN_592cc
-	xref	_FUN_5995a
+	xref	_MouseButtonEvent
 	xref	_FUN_59a70
-	xref	_FUN_59bca
-	xref	_FUN_59db6
+	xref	_HidePointer
+	xref	_SetPointerImage
 	xref	_FUN_5a4ce
 	xref	_CreatePort
 	xref	_CreateStdIO
@@ -52,17 +52,17 @@
 	xref	_DAT_75783
 	xref	_DAT_75784
 	xref	_DAT_75785
-	xref	_DAT_77f8a
+	xref	_GadgetTable
 	xref	_DAT_77f8e
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_58d6a   [$58d6a]
-; called from: _FUN_589be, _FUN_58a1a, _FUN_58cd6
+; _GadgetBroadcast   [$58d6a]
+; called from: _DrawGadgets, _EndGadgets, _RunGadgets
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_58d6a:
+_GadgetBroadcast:
 	movem.l	d2-d6,-(sp)
 	move.w	24(sp),d2
 	move.w	26(sp),d3
@@ -80,12 +80,12 @@ _LAB_58d88:
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#5,d0
-	add.l	_DAT_77f8a(a4),d0
+	add.l	_GadgetTable(a4),d0
 	move.l	d0,-(sp)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#5,d0
-	movea.l	_DAT_77f8a(a4),a0
+	movea.l	_GadgetTable(a4),a0
 	movea.l	0(a0,d0.l),a0
 	jsr	(a0)
 	addq.w	#1,d2
@@ -110,7 +110,7 @@ _FUN_58e2e:
 	pea	-2(a5)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	btst	#6,28(a2)
 	lea	12(sp),sp
 	beq.w	_LAB_58e86
@@ -192,7 +192,7 @@ _FUN_590c4:
 	clr.w	-(sp)
 	move.w	d7,-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	pea	-14(a5)
 	pea	-12(a5)
 	pea	-10(a5)
@@ -211,14 +211,14 @@ _LAB_59118:
 	pea	-8(a5)
 	move.w	d6,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-14(a5)
 	pea	-12(a5)
 	move.w	d7,-(sp)
 	move.w	16(a2),d0
 	addq.w	#6,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	lea	24(sp),sp
 	bra.w	_LAB_5917a
 _LAB_5914e:
@@ -226,14 +226,14 @@ _LAB_5914e:
 	pea	-8(a5)
 	move.w	18(a2),-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-14(a5)
 	pea	-12(a5)
 	move.w	18(a2),d0
 	addq.w	#6,d0
 	move.w	d0,-(sp)
 	move.w	d7,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	lea	24(sp),sp
 _LAB_5917a:
 	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
@@ -276,7 +276,7 @@ _LAB_591d0:
 	clr.w	-(sp)
 	move.w	d7,-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	addq.w	#8,sp
 _LAB_591e0:
 	tst.b	d2
@@ -293,7 +293,7 @@ _LAB_591e0:
 	beq.w	_LAB_5921a
 	move.w	d5,-(sp)
 	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
+	sub.l	_GadgetTable(a4),d0
 	asr.l	#5,d0
 	move.w	d0,-(sp)
 	movea.l	4(a2),a0
@@ -358,7 +358,7 @@ _LAB_59296:
 	clr.w	-(sp)
 	move.w	d7,-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	addq.w	#8,sp
 _LAB_592c0:
 	move.b	d2,d0
@@ -421,7 +421,7 @@ _LAB_5956c:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	tst.b	d3
 	addq.w	#8,sp
 	beq.w	_LAB_595d6
@@ -431,7 +431,7 @@ _LAB_5956c:
 	subq.w	#6,d0
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	move.w	#$15,-(sp)
 	clr.w	-(sp)
 	move.w	18(a2),d0
@@ -439,7 +439,7 @@ _LAB_5956c:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	lea	16(sp),sp
 	bra.w	_LAB_5960a
 _LAB_595d6:
@@ -449,7 +449,7 @@ _LAB_595d6:
 	move.w	16(a2),d0
 	subq.w	#5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	move.w	#$e,-(sp)
 	clr.w	-(sp)
 	move.w	18(a2),-(sp)
@@ -457,7 +457,7 @@ _LAB_595d6:
 	add.w	22(a2),d0
 	addq.w	#5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	lea	16(sp),sp
 _LAB_5960a:
 	move.w	#$ffff,-(sp)
@@ -724,7 +724,7 @@ _LAB_59904:
 	move.w	14(a5),-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2
+	jsr	_GadgetDefaultHandler
 	lea	10(sp),sp
 	bra.w	_LAB_59666
 _LAB_5991a:
@@ -751,14 +751,14 @@ _LAB_59954:
 	moveq	#0,d0
 	bra.w	_LAB_59666
 
-; _FUN_5995a [$5995a-$59a14] is implemented in C (src/)
+; _MouseButtonEvent [$5995a-$59a14] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_59a14   [$59a14]
+; _InputHandler   [$59a14]
 ; called from: _FUN_55608
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_59a14:
+_InputHandler:
 	movem.l	a2-a3,-(sp)
 	movea.l	12(sp),a3
 	move.l	a4,-(sp)
@@ -771,7 +771,7 @@ _LAB_59a28:
 	move.w	10(a2),-(sp)
 	move.w	12(a2),-(sp)
 	move.w	6(a2),-(sp)
-	jsr	_FUN_5995a
+	jsr	_MouseButtonEvent
 	addq.w	#6,sp
 	bra.w	_LAB_59a60
 _LAB_59a44:
@@ -798,7 +798,7 @@ _LAB_59a62:
 
 ;----------------------------------------------------------------------
 ; _OpenInput   [$59a72]
-; called from: _FUN_59b56
+; called from: _StartInput
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _OpenInput:
@@ -836,10 +836,10 @@ _OpenInput:
 	jsr	_AllocMem
 	move.l	d0,_DAT_75776(a4)
 	clr.l	-(sp)
-	jsr	_FUN_59db6
+	jsr	_SetPointerImage
 	lea	52(sp),sp
 	move.w	#1,_DAT_77f8e(a4)
-	jsr	_FUN_59bca
+	jsr	_HidePointer
 	move.b	#1,_DAT_7577f(a4)
 	move.b	#1,_DAT_75780(a4)
 	move.b	#1,_DAT_75782(a4)

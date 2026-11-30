@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_738e2;
+extern volatile UBYTE Colours32;
 
 /*
- * FUN_52d34   [$52d34, original module m52d34]
+ * SetColourMode   [$52d34, original module m52d34]
  * called from: FUN_273d8
  */
-void FUN_52d34(WORD p1)
+void SetColourMode(WORD p1)
 
 {
   if ((p1 & 1U) != 0) {
-    DAT_738e2 = 1;
+    Colours32 = 1;
   }
   return;
 }

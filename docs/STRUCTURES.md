@@ -16,6 +16,7 @@ Definizioni C: `include/pod_structs.h`.
 | `$74E24` | `DAT_00074e24` | `Player *` |
 | `$757A4` | `PartyList` | `Player *` |
 | `$757A8` | `CurrentPlayer` | `Player *` |
+| `$757AC` | `GameVars` | `GameVars *` |
 | `$757F2` | `DAT_000757f2` | `Player *` |
 | `$76968` | `ItemTypes` | `ItemType *` |
 | `$76C4C` | `DAT_00076c4c` | `Item *` |
@@ -24,6 +25,7 @@ Definizioni C: `include/pod_structs.h`.
 | `$77AE4` | `SheetPlayer` | `Player *` |
 | `$77D86` | `DAT_00077d86` | `Item *` |
 | `$77D90` | `DAT_00077d90` | `Item *` |
+| `$77F8A` | `GadgetTable` | `Gadget *` |
 
 ## `AbilityScore` ($2 byte)
 
@@ -209,6 +211,43 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$18F` | `BYTE[2]` | `damage_bonus` | damage bonus (signed), attacks 1 and 2 |
 | `$191` | `UBYTE` | `hp` | current hit points |
 | `$192` | `UBYTE` | `movement` | current movement (sheet: Movement) |
+
+## `GameVars` ($402 byte)
+
+Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based).
+
+| Offset | Tipo | Campo | Significato |
+|---|---|---|---|
+| `$06` | `UBYTE` | `minutes` | clock: minutes, units |
+| `$07` | `UBYTE` | `minutes_tens` | clock: minutes, tens |
+| `$08` | `UBYTE` | `hours` | clock: hours |
+| `$12` | `UBYTE` | `game_speed` | game speed (message delays: WaitGameSpeed) |
+| `$17` | `UBYTE` | `overland_prev_x` | overland map: previous column |
+| `$18` | `UBYTE` | `overland_prev_y` | overland map: previous row |
+| `$19` | `UBYTE` | `flags` | bit 0: search mode (status line) |
+| `$1A` | `UBYTE` | `hide_coords` | non zero: the status line does not show x,y |
+| `$20` | `UBYTE` | `party_count` | members in the party (max 8) |
+| `$21` | `UBYTE` | `left_area` | set when a step leaves the 16x16 area |
+| `$25` | `UBYTE` | `overland_x` | overland map: column (0..37) |
+| `$26` | `UBYTE` | `overland_y` | overland map: row |
+| `$C6` | `UBYTE` | `area_map` | id of the loaded area map (LoadAreaMap) |
+
+## `Gadget` ($20 byte)
+
+User interface gadget (GadgetTable, $20 bytes each): the handler of its class receives the messages (1 draw, 2 click, ...).
+
+| Offset | Tipo | Campo | Significato |
+|---|---|---|---|
+| `$00` | `ULONG` | `handler` | message handler (function) |
+| `$04` | `ULONG` | `callback` | callback of the owner (function) |
+| `$08` | `ULONG` | `value` | pointer to the value it edits |
+| `$10` | `WORD` | `x` | left (virtual coordinates) |
+| `$12` | `WORD` | `y` | top |
+| `$16` | `WORD` | `width` | width |
+| `$18` | `WORD` | `height` | height |
+| `$1A` | `UWORD` | `image` | image / text attribute |
+| `$1C` | `UBYTE` | `flags` | $80 to be redrawn, $40 vertical, bits 0..3 state |
+| `$1F` | `UBYTE` | `colour` | colour (0: $F0 default) |
 
 ## Costanti
 

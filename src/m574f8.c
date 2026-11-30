@@ -13,12 +13,12 @@ extern volatile UBYTE DAT_7572a;
 extern volatile UBYTE DAT_7572b;
 extern volatile LONG DAT_7572e;
 extern volatile WORD DAT_75732;
-extern volatile LONG DAT_77f8a;
+extern Gadget * volatile GadgetTable;
 extern __far BYTE LAB_58756[];
 
 /*
  * FUN_574f8   [$574f8, original module m574f8]
- * called from: FUN_5709c
+ * called from: InitSound
  */
 void FUN_574f8(void)
 
@@ -63,7 +63,7 @@ void FUN_57648(WORD p1,Player *p2)
 
 /*
  * FUN_57710   [$57710, original module m574f8]
- * called from: FUN_578c2
+ * called from: GadgetDefaultHandler
  */
 BYTE FUN_57710(WORD p1,WORD p2)
 
@@ -106,10 +106,10 @@ BYTE FUN_57710(WORD p1,WORD p2)
 }
 
 /*
- * FUN_580aa   [$580aa, original module m574f8]
- * called from: FUN_580aa, FUN_581e4
+ * GadgetHandler2   [$580aa, original module m574f8]
+ * called from: GadgetHandler2, GadgetHandler3
  */
-void FUN_580aa(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void GadgetHandler2(Gadget *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD p3_00;
@@ -119,102 +119,102 @@ void FUN_580aa(UBYTE *p1,WORD p2,WORD p3,WORD p4)
                     /* WARNING: Switch is manually overridden */
   switch(p2) {
   case 0:
-    if (*(LONG *)(p1 + 8) == 0) {
+    if (p1->value == 0) {
       p3_00 = 1;
     }
     else {
-      p3_00 = **(WORD **)(p1 + 8);
+      p3_00 = *(WORD *)p1->value;
     }
-    FUN_580aa(p1,4,p3_00,0);
+    GadgetHandler2(p1,4,p3_00,0);
     break;
   case 4:
-    if (p3 != *(WORD *)(p1 + 0x18)) {
-      if (*(WORD *)(p1 + 0x18) != 0) {
-        FUN_581e4(p1 + (LONG)*(WORD *)(p1 + 0x18) * 0x20,0x1a,0,0);
+    if (p3 != p1->height) {
+      if (p1->height != 0) {
+        GadgetHandler3(p1 + p1->height,0x1a,0,0);
       }
-      *(WORD *)(p1 + 0x18) = p3;
-      if (*(LONG *)(p1 + 8) != 0) {
-        **(WORD **)(p1 + 8) = p3;
+      p1->height = p3;
+      if (p1->value != 0) {
+        *(WORD *)p1->value = p3;
       }
     }
     if (p3 != 0) {
-      FUN_581e4(p1 + (LONG)p3 * 0x20,0x12,0,0);
+      GadgetHandler3(p1 + p3,0x12,0,0);
     }
-    if (*(LONG *)(p1 + 4) != 0) {
-      (**(CODE **)(p1 + 4))((WORD)((LONG)p1 - DAT_77f8a >> 5),p3);
+    if (p1->callback != 0) {
+      (*(CODE *)p1->callback)((WORD)((LONG)p1 - (LONG)GadgetTable >> 5),p3);
     }
     break;
   case 0x10:
-    for (iVar1 = 1; iVar1 <= *(WORD *)(p1 + 0x16); iVar1++) {
-      FUN_581e4(p1 + (LONG)iVar1 * 0x20,p2,0,0);
+    for (iVar1 = 1; iVar1 <= p1->width; iVar1++) {
+      GadgetHandler3(p1 + iVar1,p2,0,0);
     }
   default:
 switchD_000581dc_caseD_1:
-    FUN_578c2(p1,p2,(UBYTE *)CONCAT22(p3,p4));
+    GadgetDefaultHandler(p1,p2,(UBYTE *)CONCAT22(p3,p4));
   }
   return;
 }
 
 /*
- * FUN_5836e   [$5836e, original module m574f8]
- * called from: FUN_5836e
+ * GadgetHandler4   [$5836e, original module m574f8]
+ * called from: GadgetHandler4
  */
-void FUN_5836e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void GadgetHandler4(Gadget *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD p2_00;
   
   if (p2 == 0) {
-    if (*(LONG *)(p1 + 8) != 0) {
-      if (**(WORD **)(p1 + 8) == 0) {
+    if (p1->value != 0) {
+      if (*(WORD *)p1->value == 0) {
         p2_00 = 0x1a;
       }
       else {
         p2_00 = 0x12;
       }
-      FUN_5836e(p1,p2_00,0,0);
+      GadgetHandler4(p1,p2_00,0,0);
     }
   }
   else if (p2 == 1) {
-    FUN_577aa(p1,0x15);
+    DrawGadgetFrame(p1,0x15);
   }
   else if (p2 == 2) {
-    FUN_581e4(p1,2,p3,p4);
+    GadgetHandler3(p1,2,p3,p4);
   }
   else if (p2 == 4) {
-    p1[0x1c] = p1[0x1c] ^ 4;
-    p1[0x1c] = p1[0x1c] & 0x7f;
-    if (*(LONG *)(p1 + 8) != 0) {
-      **(UWORD **)(p1 + 8) = (UWORD)((p1[0x1c] & 4) != 0);
+    p1->flags = p1->flags ^ 4;
+    p1->flags = p1->flags & 0x7f;
+    if (p1->value != 0) {
+      *(UWORD *)p1->value = (UWORD)((p1->flags & 4) != 0);
     }
-    if (*(LONG *)(p1 + 4) != 0) {
-      (**(CODE **)(p1 + 4))((WORD)((LONG)p1 - DAT_77f8a >> 5));
+    if (p1->callback != 0) {
+      (*(CODE *)p1->callback)((WORD)((LONG)p1 - (LONG)GadgetTable >> 5));
     }
   }
   else if (p2 == 0x12) {
-    p1[0x1c] = p1[0x1c] | 4;
-    p1[0x1c] = p1[0x1c] & 0x7f;
-    if (*(LONG *)(p1 + 8) != 0) {
-      **(UWORD **)(p1 + 8) = 1;
+    p1->flags = p1->flags | 4;
+    p1->flags = p1->flags & 0x7f;
+    if (p1->value != 0) {
+      *(UWORD *)p1->value = 1;
     }
   }
   else if (p2 == 0x1a) {
-    p1[0x1c] = p1[0x1c] & 0x7b;
-    if (*(LONG *)(p1 + 8) != 0) {
-      **(UWORD **)(p1 + 8) = 0;
+    p1->flags = p1->flags & 0x7b;
+    if (p1->value != 0) {
+      *(UWORD *)p1->value = 0;
     }
   }
   else {
-    FUN_578c2(p1,p2,(UBYTE *)CONCAT22(p3,p4));
+    GadgetDefaultHandler(p1,p2,(UBYTE *)CONCAT22(p3,p4));
   }
   return;
 }
 
 /*
- * FUN_5871c   [$5871c, original module m574f8]
+ * InitGadgets   [$5871c, original module m574f8]
  * called from: FUN_2d7f2
  */
-void FUN_5871c(WORD p1)
+void InitGadgets(WORD p1)
 
 {
   DAT_75732 = p1;

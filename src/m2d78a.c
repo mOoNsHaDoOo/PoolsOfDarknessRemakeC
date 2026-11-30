@@ -5,13 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
 extern volatile UBYTE DAT_757f0;
 extern volatile UBYTE DAT_75b11;
-extern volatile UBYTE DAT_75b12;
 extern volatile UBYTE DAT_75b16;
 extern volatile UBYTE DAT_75b2b;
 extern volatile UBYTE DAT_75b40;
@@ -25,9 +22,6 @@ extern volatile ULONG DAT_75cf4;
 extern volatile UBYTE DAT_75e23;
 extern volatile UBYTE DAT_75e24;
 extern volatile UBYTE DAT_75e25;
-extern volatile UBYTE DAT_75f20;
-extern volatile UBYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern UBYTE DAT_75f2c;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
@@ -35,8 +29,6 @@ extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
 extern Item * volatile DAT_76c4c;
-extern volatile LONG DAT_76e68;
-extern volatile LONG DAT_76e96;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
@@ -74,14 +66,19 @@ extern UBYTE DAT_77a9a;
 extern volatile ULONG DAT_77ad4;
 extern volatile ULONG DAT_77ad8;
 extern volatile ULONG DAT_77adc;
-extern volatile ULONG EclCode;
+extern volatile LONG EclCode;
 extern volatile UWORD EclPC;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_2d7c4[];
 extern __far BYTE LAB_2dbc6[];
 extern __far BYTE LAB_2dbca[];
 extern __far BYTE LAB_2dbe0[];
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile UBYTE PartyX;
+extern volatile UBYTE PartyY;
 
 /*
  * PadLeft   [$2d78a, original module m2d78a]
@@ -116,37 +113,6 @@ WORD FUN_2d7c8(WORD p1)
 }
 
 /*
- * FUN_2d7f2   [$2d7f2, original module m2d78a]
- * called from: FUN_273d8
- */
-void FUN_2d7f2(void)
-
-{
-  LONG lVar1;
-  
-  FUN_4fddc(0x410);
-  FUN_5871c(0x28);
-  lVar1 = FUN_55b54(0x400);
-  DAT_757ac = lVar1 + -1;
-  lVar1 = FUN_55b54(0x1e00);
-  EclCode = lVar1 + -0x8000;
-  ItemTypes = (ItemType *)FUN_55b54(0x810);
-  DAT_76e68 = FUN_55b54(0xab2);
-  Combatants = FUN_55b54(0x4ec);
-  DAT_76e96 = FUN_55b54(0x13ec);
-  FUN_2ba66(0x3a);
-  FUN_2ba90(0x1c0);
-  FUN_2bb42(0x32);
-  FUN_2bac4(400);
-  FUN_2baba();
-  FUN_2baee(0x14);
-  FUN_2bb18(0x3b);
-  FUN_4adca();
-  FUN_3fc3e();
-  return;
-}
-
-/*
  * FUN_2d8a0   [$2d8a0, original module m2d78a]
  * called from: FUN_273d8
  */
@@ -156,9 +122,9 @@ void FUN_2d8a0(void)
   UWORD uVar1;
   WORD p4;
   
-  FUN_533d8(0x31,(LONG)LAB_2dbc6 /* "pod" */);
+  LoadPaletteFile(0x31,(LONG)LAB_2dbc6 /* "pod" */);
   FUN_34060();
-  FUN_4e58c(0x1fa0,8000,0xb,(LONG)LAB_2dbca /* "Loading...Please Wait" */);
+  PrintAtColour(0x1fa0,8000,0xb,(LONG)LAB_2dbca /* "Loading...Please Wait" */);
   p4 = 0x31;
   FUN_4fd9c(0x31,(LONG)LAB_2dbe0 /* "always" */,0);
   FUN_50890(0,0,0,p4);
@@ -171,12 +137,12 @@ void FUN_2d8a0(void)
   DAT_779fa = 0;
   ClearMem((LONG)&DAT_77a5c,4);
   SetMem((UBYTE *)&DAT_75cf4,4,0);
-  SetMem((UBYTE *)(DAT_757ac + 1),0x400,0);
-  *(UBYTE *)(DAT_757ac + 0x27) = 3;
-  *(UBYTE *)(DAT_757ac + 0x22) = 1;
-  *(UBYTE *)(DAT_757ac + 0x16) = 0;
+  SetMem(&GameVars->unk_001,0x400,0);
+  GameVars->unk_027 = 3;
+  GameVars->unk_022 = 1;
+  GameVars->unk_016 = 0;
   DAT_779e0 = 0x5a;
-  *(UBYTE *)(DAT_757ac + 0x39) = 0xb;
+  GameVars->unk_039 = 0xb;
   SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);
   ClearMem((LONG)&DAT_779ec,8);
   DAT_779f5 = 0;
@@ -191,10 +157,10 @@ void FUN_2d8a0(void)
   SetMem(&DAT_77434,6,0);
   DAT_77a4a = 0;
   DAT_76c4c = (Item *)0x0;
-  SetMem(&DAT_75f20,6,0);
-  DAT_75f20 = 7;
-  DAT_75f21 = 0xd;
-  DAT_75f22 = 0;
+  SetMem(&PartyX,6,0);
+  PartyX = 7;
+  PartyY = 0xd;
+  PartyFacing = 0;
   ClearMem((LONG)&DAT_75f2c,4);
   DAT_77a72 = 1;
   DAT_75e24 = 1;
@@ -205,10 +171,10 @@ void FUN_2d8a0(void)
   DAT_77a6e = 0;
   DAT_77938 = 0;
   EclPC = 0x8000;
-  *(UBYTE *)(DAT_757ac + 0x12) = 4;
+  GameVars->game_speed = 4;
   DAT_75e23 = 0;
   DAT_77432 = 0;
-  *(UBYTE *)(DAT_757ac + 0x20) = 0;
+  GameVars->party_count = 0;
   DAT_77a48 = 1;
   DAT_75b8a = 0;
   DAT_77a09 = 0;
@@ -230,7 +196,7 @@ void FUN_2d8a0(void)
   DAT_75e25 = 1;
   DAT_76951 = 0xff;
   DAT_757b0 = 1;
-  DAT_75b12 = 4;
+  GameMode = 4;
   DAT_7743c = 0;
   DAT_77703 = 0;
   DAT_75b11 = 0;

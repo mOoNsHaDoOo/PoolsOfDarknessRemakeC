@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_OpenDisplay
-	xref	_FUN_52d34
-	xref	_FUN_53362
+	xref	_SetColourMode
+	xref	_SelectDrawBuffer
 	xref	_ALV_70882
 	xref	_ALV_70c24
 	xref	_ALV_70c2a
@@ -18,7 +18,7 @@
 	xref	_DAT_738d8
 	xref	_GfxBase
 	xref	_IntuitionBase
-	xref	_DAT_738e2
+	xref	_Colours32
 	xref	_DAT_738ec
 	xref	_DAT_738f4
 	xref	_DAT_7390c
@@ -27,7 +27,7 @@
 	xref	_DAT_73944
 	xref	_DAT_7395c
 	xref	_DAT_7397a
-	xref	_DAT_7398c
+	xref	_Palette
 	xref	_DAT_739cc
 	xref	_DAT_755b0
 	xref	_DAT_755b1
@@ -51,11 +51,11 @@
 
 	section	text,code
 
-; _FUN_52d34 [$52d34-$52d44] is implemented in C (src/)
+; _SetColourMode [$52d34-$52d44] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _OpenDisplay   [$52d44]
-; called from: _FUN_52f3e
+; called from: _ResumeDisplay
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _OpenDisplay:
@@ -67,7 +67,7 @@ _OpenDisplay:
 	pea	_LAB_52f2b(pc)
 	jsr	_ALV_70c24(a4)                     ; far call -> _OpenLibrary
 	move.l	d0,_IntuitionBase(a4)
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	lea	16(sp),sp
 	beq.w	_LAB_52d76
 	move.w	#5,_DAT_738f4(a4)
@@ -84,7 +84,7 @@ _LAB_52d76:
 	move.l	200(a0),_DAT_77f16(a4)
 	movea.l	_DAT_77f06(a4),a0
 	move.l	204(a0),_DAT_77f1a(a4)
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	addq.w	#4,sp
 	beq.w	_LAB_52dbc
 	movea.l	_DAT_77f06(a4),a0
@@ -93,7 +93,7 @@ _LAB_52dbc:
 	clr.l	-(sp)
 	move.l	_DAT_77f06(a4),-(sp)
 	jsr	_ALV_70c72(a4)                     ; far call -> _ShowTitle
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	beq.w	_LAB_52dd0
 	moveq	#$20,d0
 	bra.w	_LAB_52dd2
@@ -119,7 +119,7 @@ _LAB_52dd2:
 	clr.b	_DAT_755b0(a4)
 	clr.w	-(sp)
 	jsr	_ALV_70882(a4)                     ; far call -> _FUN_4e494
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	beq.w	_LAB_52e2c
 	moveq	#$20,d0
 	bra.w	_LAB_52e2e
@@ -127,7 +127,7 @@ _LAB_52e2c:
 	moveq	#$10,d0
 _LAB_52e2e:
 	move.l	d0,-(sp)
-	pea	_DAT_7398c(a4)
+	pea	_Palette(a4)
 	movea.l	_DAT_77f06(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
@@ -143,7 +143,7 @@ _LAB_52e2e:
 	move.l	200(a0),_DAT_77f2a(a4)
 	movea.l	_DAT_77f0a(a4),a0
 	move.l	204(a0),_DAT_77f2e(a4)
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	lea	46(sp),sp
 	beq.w	_LAB_52e8c
 	movea.l	_DAT_77f0a(a4),a0
@@ -152,7 +152,7 @@ _LAB_52e8c:
 	clr.l	-(sp)
 	move.l	_DAT_77f0a(a4),-(sp)
 	jsr	_ALV_70c72(a4)                     ; far call -> _ShowTitle
-	tst.b	_DAT_738e2(a4)
+	tst.b	_Colours32(a4)
 	beq.w	_LAB_52ea0
 	moveq	#$20,d0
 	bra.w	_LAB_52ea2
@@ -172,12 +172,12 @@ _LAB_52ea2:
 	move.l	_DAT_77f3e(a4),-(sp)
 	jsr	_ALV_70c4e(a4)                     ; far call -> _ClearMenuStrip
 	clr.w	-(sp)
-	jsr	_FUN_53362
+	jsr	_SelectDrawBuffer
 	clr.w	-(sp)
 	jsr	_ALV_70882(a4)                     ; far call -> _FUN_4e494
 	move.w	#1,-(sp)
-	jsr	_FUN_53362
-	tst.b	_DAT_738e2(a4)
+	jsr	_SelectDrawBuffer
+	tst.b	_Colours32(a4)
 	beq.w	_LAB_52ef0
 	moveq	#$20,d0
 	bra.w	_LAB_52ef2
@@ -185,7 +185,7 @@ _LAB_52ef0:
 	moveq	#$10,d0
 _LAB_52ef2:
 	move.l	d0,-(sp)
-	pea	_DAT_7398c(a4)
+	pea	_Palette(a4)
 	movea.l	_DAT_77f0a(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)

@@ -4,28 +4,28 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4b094
-	xdef	_FUN_4b1de
-	xdef	_FUN_4b2f8
-	xref	_FUN_4af88
-	xref	_FUN_4b064
-	xref	_FUN_4b374
-	xref	_FUN_4bc96
+	xdef	_CanMove
+	xdef	_WallType
+	xdef	_SquareFlags
+	xref	_DrawMapSymbol
+	xref	_InsideArea
+	xref	_Draw3DView
+	xref	_LoadBackdrop
 	xref	_DAT_77a0a
 	xref	_DAT_77d7c
 
 	section	text,code
 
-; _FUN_4af88 [$4af88-$4b064] is implemented in C (src/)
+; _DrawMapSymbol [$4af88-$4b064] is implemented in C (src/)
 
-; _FUN_4b064 [$4b064-$4b094] is implemented in C (src/)
+; _InsideArea [$4b064-$4b094] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4b094   [$4b094]
-; called from: $70788, _FUN_1490e, _FUN_3c81e, _FUN_3cf34
+; _CanMove   [$4b094]
+; called from: $70788, _DoMoveForward, _MoveForward, _OutsideArea
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_4b094:
+_CanMove:
 	movem.l	d2-d6,-(sp)
 	move.b	25(sp),d2
 	move.b	27(sp),d3
@@ -36,7 +36,7 @@ _FUN_4b094:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4b064
+	jsr	_InsideArea
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4b0d2
@@ -80,7 +80,7 @@ _LAB_4b0f2:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4b1de(pc)
+	jsr	_WallType(pc)
 	tst.b	d0
 	addq.w	#6,sp
 	bls.w	_LAB_4b1d4
@@ -175,11 +175,11 @@ _LAB_4b1d4:
 	bra.w	_LAB_4b0cc
 
 ;----------------------------------------------------------------------
-; _FUN_4b1de   [$4b1de]
-; called from: $7078e, _FUN_1490e, _FUN_20560, _FUN_21502, _FUN_2199c, _FUN_3c8c0, _FUN_3ca36, _FUN_4ac54 ...
+; _WallType   [$4b1de]
+; called from: $7078e, _CanMove, _Draw3DView, _DrawOverheadMap, _FUN_20560, _FUN_3ca36, _OutsideArea, _StepPosition ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_4b1de:
+_WallType:
 	movem.l	d2-d4,-(sp)
 	move.b	17(sp),d2
 	move.b	19(sp),d3
@@ -189,7 +189,7 @@ _FUN_4b1de:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4b064
+	jsr	_InsideArea
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4b21a
@@ -308,11 +308,11 @@ _LAB_4b2f0:
 	bra.w	_LAB_4b214
 
 ;----------------------------------------------------------------------
-; _FUN_4b2f8   [$4b2f8]
-; called from: $70794, _FUN_21502, _FUN_2199c, _FUN_30118, _FUN_3c8c0
+; _SquareFlags   [$4b2f8]
+; called from: $70794, _FUN_30118, _StepPosition, _UpdateAfterMove, _WalkForward
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_4b2f8:
+_SquareFlags:
 	movem.l	d2-d4,-(sp)
 	move.b	17(sp),d2
 	move.b	19(sp),d3
@@ -322,7 +322,7 @@ _FUN_4b2f8:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4b064
+	jsr	_InsideArea
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4b334
@@ -370,9 +370,9 @@ _LAB_4b352:
 	move.b	d4,d0
 	bra.w	_LAB_4b32e
 
-; _FUN_4b374 [$4b374-$4bc96] is implemented in C (src/)
+; _Draw3DView [$4b374-$4bc96] is implemented in C (src/)
 
-; _FUN_4bc96 [$4bc96-$4bcd8] is implemented in C (src/)
+; _LoadBackdrop [$4bc96-$4bcd8] is implemented in C (src/)
 _LAB_4bcd8:
 	dc.b	'back1',0
 

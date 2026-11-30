@@ -7,8 +7,6 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
-extern volatile LONG DAT_757ac;
-extern volatile UBYTE DAT_75b12;
 extern volatile BYTE DAT_75b43;
 extern volatile BYTE DAT_75e23;
 extern volatile UBYTE DAT_75e24;
@@ -23,6 +21,8 @@ extern volatile LONG DAT_77a0c;
 extern volatile UBYTE DAT_77b21;
 extern volatile BYTE DAT_77b22;
 extern volatile BYTE DAT_77b23;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
 
 /*
@@ -35,17 +35,17 @@ void FUN_3ea3a(void)
   Player *pPVar1;
   Player *pPVar2;
   
-  *(UBYTE *)(DAT_757ac + 0x15) = 0;
+  GameVars->unk_015 = 0;
   pPVar2 = PartyList;
   while (pPVar2 != (Player *)0x0) {
     if ((pPVar2->turn->not_party == 1) || (pPVar2->combat_side == 1)) {
       DAT_77b21 = 1;
       if (pPVar2->active == 0) {
-        *(BYTE *)(DAT_757ac + 0x15) = *(BYTE *)(DAT_757ac + 0x15) + 1;
+        GameVars->unk_015++;
       }
       pPVar1 = pPVar2->next;
       CurrentPlayer = pPVar2;
-      FUN_2b408((WORD)(pPVar2->turn->not_party == 1),1);
+      RemoveCurrentMember((WORD)(pPVar2->turn->not_party == 1),1);
       pPVar2 = pPVar1;
     }
     else {
@@ -72,13 +72,13 @@ void FUN_3ead2(void)
   Player *p1;
   Item *local_8;
   
-  *(UBYTE *)(DAT_757ac + 0x2e) = 0;
+  GameVars->unk_02e = 0;
   ClearMem((LONG)&DAT_772c0,4);
   DAT_77b21 = 0;
   if (DAT_75e23 == '\0') {
     FUN_3dfea();
   }
-  DAT_75b12 = 6;
+  GameMode = 6;
   FUN_3ea3a();
   if (DAT_75e23 == '\0') {
     DAT_772c1 = 1;
@@ -116,12 +116,12 @@ void FUN_3ead2(void)
       FUN_2d49e(10,0,DAT_731ba);
     }
     DAT_75e24 = 1;
-    *(UBYTE *)(DAT_757ac + 1) = 0;
-    *(UBYTE *)(DAT_757ac + 0x2f) = 0;
-    *(UBYTE *)(DAT_757ac + 0x1c) = 0;
-    *(UBYTE *)(DAT_757ac + 0x1e) = 0;
-    *(UBYTE *)(DAT_757ac + 0x1d) = 0;
-    *(UBYTE *)(DAT_757ac + 0x1f) = 0;
+    GameVars->unk_001 = 0;
+    GameVars->unk_02f = 0;
+    GameVars->unk_01c = 0;
+    GameVars->unk_01e = 0;
+    GameVars->unk_01d = 0;
+    GameVars->unk_01f = 0;
     FUN_2b982();
   }
   return;

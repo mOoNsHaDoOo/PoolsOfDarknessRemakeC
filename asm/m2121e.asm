@@ -17,7 +17,7 @@
 	xref	_FUN_21312
 	xref	_FUN_21386
 	xref	_FUN_21420
-	xref	_FUN_21502
+	xref	_StepPosition
 	xref	_FUN_2181e
 	xref	_ShowDamage
 	xref	_ALV_70126
@@ -92,7 +92,7 @@ _LAB_214ca:
 	movem.l	(sp)+,d2/a2
 	rts
 
-; _FUN_21502 [$21502-$215bc] is implemented in C (src/)
+; _StepPosition [$21502-$215bc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_215bc   [$215bc]

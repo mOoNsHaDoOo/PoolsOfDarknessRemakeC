@@ -7,12 +7,14 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_733e2;
+extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_734ba;
 extern UBYTE * volatile DAT_7353a;
 extern UBYTE * volatile DAT_7359e;
-extern volatile LONG DAT_757ac;
+extern UBYTE * volatile DAT_735a6;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_11326[];
 extern __far BYTE LAB_1171c[];
 extern volatile UBYTE MenuEntries;
@@ -37,8 +39,7 @@ void FUN_1120c(UBYTE *p1)
     local_5 = 0;
     p1_00 = 0;
     while (bVar1 = (UBYTE)p1_00, bVar1 < 6) {
-      if (((bVar1 != 4) || (*(UBYTE *)(DAT_757ac + 0x2c) < 100)) ||
-         (*(BYTE *)(DAT_757ac + 0x2b) != 1)) {
+      if (((bVar1 != 4) || (GameVars->unk_02c < 100)) || (GameVars->unk_02b != 1)) {
         MenuAddEntry(p1_00,&local_5);
       }
       p1_00 = (UWORD)(UBYTE)(bVar1 + 1);
@@ -156,6 +157,34 @@ void FUN_11398(void)
 }
 
 /*
+ * FUN_1153c   [$1153c, original module m1120a]
+ * called from: FUN_11722
+ */
+void FUN_1153c(void)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  
+  bVar2 = GameVars->unk_027;
+  DAT_757b0 = bVar2;
+  MenuInitEntries(4);
+  bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_735a6,0,1);
+  if (DAT_757c6 == '\0') {
+    if (bVar1 < 5) {
+      bVar2 = bVar1 + 1;
+    }
+  }
+  else {
+    FUN_28cbc(CurrentPlayer,0);
+    FUN_33ad4((UWORD)bVar1);
+    FUN_28cbc(CurrentPlayer,1);
+  }
+  GameVars->unk_027 = bVar2;
+  return;
+}
+
+/*
  * FUN_115b0   [$115b0, original module m1120a]
  * called from: FUN_11722
  */
@@ -169,17 +198,17 @@ void FUN_115b0(void)
   
   uVar3 = 1;
   do {
-    lVar1 = ByteToText((UWORD)*(UBYTE *)(DAT_757ac + 0x12));
+    lVar1 = ByteToText((UWORD)GameVars->game_speed);
     lVar1 = FormatText((LONG)LAB_1171c /* "%s%s" */,(WORD)((ULONG)DAT_733e2 >> 0x10)
                        ,(WORD)DAT_733e2,
                        (LONG)lVar1);
     PrintAt(1,0x12,10,0,lVar1);
     SetMem(&MenuEntries,0x28,0xff);
     local_5 = 0;
-    if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
+    if (GameVars->game_speed != 0) {
       MenuAddEntry(0,&local_5);
     }
-    if (*(UBYTE *)(DAT_757ac + 0x12) < 9) {
+    if (GameVars->game_speed < 9) {
       MenuAddEntry(1,&local_5);
     }
     MenuAddEntry(2,&local_5);
@@ -188,24 +217,24 @@ void FUN_115b0(void)
     uVar3 = DAT_757b0;
     if (DAT_757c6 == '\0') {
       if (cVar2 == '\0') {
-        if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
-          *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + -1;
+        if (GameVars->game_speed != 0) {
+          GameVars->game_speed--;
         }
       }
-      else if ((cVar2 == 1) && (*(UBYTE *)(DAT_757ac + 0x12) < 9)) {
-        *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + 1;
+      else if ((cVar2 == 1) && (GameVars->game_speed < 9)) {
+        GameVars->game_speed++;
       }
     }
     else if (cVar2 == 0x1b) {
       cVar2 = 2;
     }
     else if (cVar2 == -0x7c) {
-      if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
-        *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + -1;
+      if (GameVars->game_speed != 0) {
+        GameVars->game_speed--;
       }
     }
-    else if ((cVar2 == -0x78) && (*(UBYTE *)(DAT_757ac + 0x12) < 9)) {
-      *(BYTE *)(DAT_757ac + 0x12) = *(BYTE *)(DAT_757ac + 0x12) + 1;
+    else if ((cVar2 == -0x78) && (GameVars->game_speed < 9)) {
+      GameVars->game_speed++;
     }
   } while (cVar2 != 2);
   FUN_29ca6();

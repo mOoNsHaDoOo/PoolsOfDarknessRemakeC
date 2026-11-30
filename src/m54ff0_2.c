@@ -5,37 +5,37 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UWORD ClipBottom;
+extern volatile UWORD ClipLeft;
+extern volatile UWORD ClipRight;
+extern volatile UWORD ClipTop;
 extern volatile UWORD DAT_755b4;
 extern volatile UWORD DAT_755b6;
 extern volatile UWORD DAT_755b8;
 extern volatile UWORD DAT_755ba;
-extern volatile UWORD DAT_77de8;
-extern volatile UWORD DAT_77dea;
-extern volatile UWORD DAT_77dec;
-extern volatile UWORD DAT_77dee;
 
 /*
- * FUN_551cc   [$551cc, original module m54ff0_2]
+ * SaveClipRect   [$551cc, original module m54ff0_2]
  */
-void FUN_551cc(void)
+void SaveClipRect(void)
 
 {
-  DAT_755b8 = DAT_77dea;
-  DAT_755ba = DAT_77dee;
-  DAT_755b4 = DAT_77de8;
-  DAT_755b6 = DAT_77dec;
+  DAT_755b8 = ClipTop;
+  DAT_755ba = ClipLeft;
+  DAT_755b4 = ClipBottom;
+  DAT_755b6 = ClipRight;
   return;
 }
 
 /*
- * FUN_551e6   [$551e6, original module m54ff0_2]
+ * RestoreClipRect   [$551e6, original module m54ff0_2]
  */
-void FUN_551e6(void)
+void RestoreClipRect(void)
 
 {
-  DAT_77dea = DAT_755b8;
-  DAT_77dee = DAT_755ba;
-  DAT_77de8 = DAT_755b4;
-  DAT_77dec = DAT_755b6;
+  ClipTop = DAT_755b8;
+  ClipLeft = DAT_755ba;
+  ClipBottom = DAT_755b4;
+  ClipRight = DAT_755b6;
   return;
 }

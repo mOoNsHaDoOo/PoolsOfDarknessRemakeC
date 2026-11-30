@@ -177,7 +177,7 @@ void FUN_4ef9e(void)
 {
   WORD iVar1;
   
-  FUN_5709c();
+  InitSound();
   iVar1 = 0;
   do {
     *(ULONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) = 0;
@@ -216,7 +216,7 @@ void FUN_4efdc(void)
     *(ULONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) = 0;
     iVar1++;
   } while (iVar1 < 5);
-  FUN_5726e();
+  SoundStopAll();
   return;
 }
 

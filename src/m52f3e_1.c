@@ -19,7 +19,7 @@ extern volatile ULONG DAT_77f42;
 
 /*
  * CloseDisplay   [$52f4e, original module m52f3e_1]
- * called from: FUN_52f8e
+ * called from: SuspendDisplay
  */
 void CloseDisplay(void)
 
@@ -36,9 +36,9 @@ void CloseDisplay(void)
 }
 
 /*
- * FUN_537f8   [$537f8, original module m52f3e_1]
+ * SetWriteMaskAll   [$537f8, original module m52f3e_1]
  */
-void FUN_537f8(void)
+void SetWriteMaskAll(void)
 
 {
   *(UBYTE *)(DAT_7559a + 0x18) = 0xff;
@@ -46,33 +46,33 @@ void FUN_537f8(void)
 }
 
 /*
- * FUN_53fc2   [$53fc2, original module m52f3e_1]
- * called from: FUN_53fcc, FUN_5454a, FUN_545ae, FUN_54626, FUN_546b2, FUN_54740, FUN_547e6, FUN_54890 ...
+ * DrawPosAddr   [$53fc2, original module m52f3e_1]
+ * called from: BlitCopy, BlitMasked, BlitMaskedPlanes, BlitMaskedShifted, BlitPatternRows, BlitShifted, BlitTestOverlap, FillPlaneWords ...
  */
-LONG FUN_53fc2(void)
+LONG DrawPosAddr(void)
 
 {
   return DAT_77f42 & 0xfffffffe;
 }
 
 /*
- * FUN_5404a   [$5404a, original module m52f3e_1]
+ * DrawPackedImage   [$5404a, original module m52f3e_1]
  * called from: FUN_4ff78
  */
-void FUN_5404a(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
+void DrawPackedImage(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 {
   if (p6 == 4) {
-    FUN_55958(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
-              (WORD)DAT_77f42 -
-              (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,p5,
-              DAT_77f3a * 2 - p4);
+    DrawPacked4Planes(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
+                      (WORD)DAT_77f42 -
+                      (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,
+                      p5,DAT_77f3a * 2 - p4);
   }
   else {
-    FUN_559dc(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
-              (WORD)DAT_77f42 -
-              (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,p5,
-              DAT_77f3a * 2 - p4);
+    DrawPacked5Planes(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
+                      (WORD)DAT_77f42 -
+                      (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,
+                      p5,DAT_77f3a * 2 - p4);
   }
   return;
 }

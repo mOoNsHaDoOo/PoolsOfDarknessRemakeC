@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_FUN_4ca76
-	xref	_FUN_4be16
-	xref	_FUN_4be54
+	xref	_LimitSpellsByInt
+	xref	_ComputeSpellSlots
 	xref	_FUN_4c210
 	xref	_FUN_4c462
 	xref	_ComputeSavingThrows
@@ -60,9 +60,9 @@
 
 	section	text,code
 
-; _FUN_4be16 [$4be16-$4be54] is implemented in C (src/)
+; _LimitSpellsByInt [$4be16-$4be54] is implemented in C (src/)
 
-; _FUN_4be54 [$4be54-$4c210] is implemented in C (src/)
+; _ComputeSpellSlots [$4be54-$4c210] is implemented in C (src/)
 
 ; _FUN_4c210 [$4c210-$4c462] is implemented in C (src/)
 
@@ -367,7 +367,7 @@ _LAB_4cda6:
 	move.l	a2,-(sp)
 	jsr	_FUN_4c462
 	move.l	a2,-(sp)
-	jsr	_FUN_4be16
+	jsr	_LimitSpellsByInt
 	move.l	a2,-(sp)
 	jsr	_ComputeSavingThrows
 	move.l	a2,-(sp)

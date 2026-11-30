@@ -18,7 +18,7 @@ void FUN_4f036(WORD p1)
   
   DAT_77de2 = (BYTE)p1;
   if ((BYTE)p1 == '\0') {
-    FUN_5726e();
+    SoundStopAll();
   }
   else {
     cVar1 = FUN_4f008();

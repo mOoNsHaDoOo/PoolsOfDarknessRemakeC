@@ -24,7 +24,7 @@
 	xref	_DAT_7355e
 	xref	_DAT_74ff2
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757b0
 	xref	_DAT_76c4c
 
@@ -51,7 +51,7 @@ _LAB_3f1d6:
 	bne.w	_LAB_3f1f6
 	move.w	#1,60(a2)
 _LAB_3f1f6:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	40(a0),d0
 	bra.w	_LAB_3f242

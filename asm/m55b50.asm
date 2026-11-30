@@ -72,7 +72,7 @@ _LAB_55b50:
 
 ;----------------------------------------------------------------------
 ; _FUN_55bee   [$55bee]
-; called from: _FUN_4f206, _FUN_55aea, _FUN_56d46, _FUN_5871c
+; called from: _FUN_4f206, _FUN_55aea, _FUN_56d46, _InitGadgets
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FUN_55bee:
@@ -88,7 +88,7 @@ _FUN_55bee:
 
 ;----------------------------------------------------------------------
 ; _FormatTo   [$55c14]
-; called from: $70a46, _AskForDisk, _DamagePlayer, _DebugPrintf, _FUN_12b80, _FUN_142c4, _FUN_21160, _FUN_26eea ...
+; called from: $70a46, _AskForDisk, _DamagePlayer, _DebugPrintf, _FUN_142c4, _FUN_21160, _FUN_26eea, _FUN_27090 ...
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) addr
 ;----------------------------------------------------------------------
 _FormatTo:
@@ -266,7 +266,7 @@ _LAB_56254:
 
 ;----------------------------------------------------------------------
 ; _FUN_56262   [$56262]
-; called from: $70aa6, _FUN_4e562, _FUN_55bee, _FUN_56262, _FormatText, _FormatTo
+; called from: $70aa6, _FUN_55bee, _FUN_56262, _FormatText, _FormatTo, _PrintFormatted
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) ptr, 16(sp) long, 20(sp) long
 ;----------------------------------------------------------------------
 _FUN_56262:

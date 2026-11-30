@@ -20,7 +20,7 @@
 	xref	_ALV_7073e
 	xref	_DAT_71c3a
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_Combatants
 	xref	_DAT_76c50
 	xref	_DAT_76c51
@@ -186,7 +186,7 @@ _LAB_41d70:
 	lea	_DAT_71c3a(a4),a0
 	cmpi.b	#1,0(a0,d0.l)
 	bls.w	_LAB_41dfc
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,34(a0)
 	bne.w	_LAB_41dfc
 	move.w	-44(a5),d7
@@ -247,7 +247,7 @@ _LAB_41e1e:
 	lea	_DAT_71c3a(a4),a0
 	cmpi.b	#1,0(a0,d0.l)
 	bls.w	_LAB_41c7e
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,34(a0)
 	bne.w	_LAB_41c7e
 _LAB_41e4a:

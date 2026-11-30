@@ -60,10 +60,10 @@ LONG FUN_544da(void)
 }
 
 /*
- * FUN_5454a   [$5454a, original module m54424]
- * called from: FUN_4ff78, FUN_53b3a
+ * BlitCopy   [$5454a, original module m54424]
+ * called from: BlitScreenBox, FUN_4ff78
  */
-void FUN_5454a(LONG p1,WORD p2,WORD p3,WORD p4)
+void BlitCopy(LONG p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD iVar1;
@@ -73,7 +73,7 @@ void FUN_5454a(LONG p1,WORD p2,WORD p3,WORD p4)
   DAT_77f60 = 0xffff;
   DAT_77f5e = 0xffff;
   DAT_77f6a = p1;
-  DAT_77f6e = FUN_53fc2();
+  DAT_77f6e = DrawPosAddr();
   DAT_77f76 = p4;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
@@ -83,15 +83,15 @@ void FUN_5454a(LONG p1,WORD p2,WORD p3,WORD p4)
   }
   DAT_77f78 = iVar1 - p3;
   DAT_77f80 = (p3 >> 1) + p2 * 0x40;
-  FUN_544e8(0);
+  BlitStart(0);
   return;
 }
 
 /*
- * FUN_545ae   [$545ae, original module m54424]
+ * BlitMasked   [$545ae, original module m54424]
  * called from: FUN_4ff78
  */
-void FUN_545ae(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5)
+void BlitMasked(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5)
 
 {
   WORD iVar1;
@@ -102,7 +102,7 @@ void FUN_545ae(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5)
   DAT_77f5e = 0xffff;
   DAT_77f6a = p2;
   DAT_77f66 = p1;
-  DAT_77f62 = FUN_53fc2();
+  DAT_77f62 = DrawPosAddr();
   DAT_77f74 = p5;
   DAT_77f76 = p5;
   if (DAT_77f3c == '\0') {
@@ -115,21 +115,21 @@ void FUN_545ae(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5)
   DAT_77f80 = (p4 >> 1) + p3 * 0x40;
   DAT_77f6e = DAT_77f62;
   DAT_77f78 = DAT_77f72;
-  FUN_544e8(0);
+  BlitStart(0);
   return;
 }
 
 /*
- * FUN_546b2   [$546b2, original module m54424]
+ * FillPlaneWords   [$546b2, original module m54424]
  */
-void FUN_546b2(WORD p1,WORD p2,WORD p3)
+void FillPlaneWords(WORD p1,WORD p2,WORD p3)
 
 {
   WORD *psVar1;
   WORD iVar2;
   
   if (p1 < 2) {
-    psVar1 = (WORD *)FUN_53fc2();
+    psVar1 = (WORD *)DrawPosAddr();
     iVar2 = p2 >> 1;
     while (0 < iVar2) {
       *psVar1 = p3;
@@ -149,7 +149,7 @@ void FUN_546b2(WORD p1,WORD p2,WORD p3)
     DAT_77f5c = 0;
     DAT_77f60 = 0xffff;
     DAT_77f5e = 0xffff;
-    DAT_77f6e = FUN_53fc2();
+    DAT_77f6e = DrawPosAddr();
     if (DAT_77f3c == '\0') {
       iVar2 = 0x50;
     }
@@ -159,7 +159,7 @@ void FUN_546b2(WORD p1,WORD p2,WORD p3)
     DAT_77f78 = iVar2 - p2;
     DAT_77f7e = p3;
     DAT_77f80 = (p2 >> 1) + p1 * 0x40;
-    FUN_544e8(0);
+    BlitStart(0);
   }
   return;
 }

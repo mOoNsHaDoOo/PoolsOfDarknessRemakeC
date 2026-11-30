@@ -5,21 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
+extern volatile LONG Combatants;
 extern volatile UBYTE DAT_70cd1;
 extern volatile UBYTE DAT_70ce5;
 extern volatile UBYTE DAT_70ce6;
-extern volatile UBYTE DAT_71c2c;
-extern volatile UBYTE DAT_71c35;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_758e2;
-extern volatile UBYTE DAT_75b12;
 extern volatile ULONG DAT_75b8e;
 extern volatile UBYTE DAT_75e21;
 extern volatile UBYTE DAT_75e22;
 extern volatile UBYTE DAT_75e24;
 extern volatile UBYTE DAT_75e28;
-extern volatile UBYTE DAT_75f22;
 extern volatile UWORD DAT_75f30;
 extern volatile UBYTE DAT_76092;
 extern volatile BYTE DAT_7640a;
@@ -41,7 +36,12 @@ extern volatile ULONG DAT_76954;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
+extern volatile UBYTE DirDX;
+extern volatile UBYTE DirDY;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_16618[];
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 
 /*
@@ -61,17 +61,17 @@ void FUN_1586c(void)
     bVar2++;
     PoolAlloc((UBYTE *)&p1->turn,0x1a,(UBYTE *)&DAT_75f30);
     SetMem(&p1->turn->spell,0x1a,0);
-    if (*(UBYTE *)(DAT_757ac + 0x20) < bVar2) {
+    if (GameVars->party_count < bVar2) {
       p1->turn->not_party = 1;
     }
-    p1->turn->facing = (&DAT_70cd1)[(WORD)((ULONG)(LONG)(WORD)(UWORD)DAT_75f22 / 2)];
+    p1->turn->facing = (&DAT_70cd1)[(WORD)((ULONG)(LONG)(WORD)(UWORD)PartyFacing / 2)];
     if (p1->combat_side == 1) {
       p1->turn->facing = (UBYTE)((ULONG)(LONG)(WORD)(p1->turn->facing + 4) % 8);
     }
     bVar1 = p1->control & 0x7f;
     if (((p1->combat_side == 0) && (p1->turn->not_party == 1)) && ((bVar1 == 0 || (0x66 < bVar1))))
     {
-      p1->control = *(BYTE *)(DAT_757ac + 0x20) + 0x80;
+      p1->control = GameVars->party_count + 0x80;
     }
     p1->turn->unk_018 = 1;
   }
@@ -103,28 +103,28 @@ BYTE FUN_15944(WORD p1,WORD p2)
 void FUN_15fd8(void)
 
 {
-  UBYTE bVar1;
-  BYTE cVar2;
+  BYTE cVar1;
+  UBYTE bVar2;
   
-  if ((*(BYTE *)(DAT_757ac + 0x37) == '\0') && (DAT_75f22 != DAT_76412)) {
-    cVar2 = 1;
+  if ((GameVars->unk_037 == 0) && (PartyFacing != DAT_76412)) {
+    bVar2 = 1;
   }
   else {
-    cVar2 = *(BYTE *)(DAT_757ac + 0x37);
+    bVar2 = GameVars->unk_037;
   }
-  if (DAT_75f22 != DAT_76413) {
-    DAT_76413 = DAT_75f22;
-    DAT_7640e = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)DAT_75f22 / 2);
-    DAT_7640b = DAT_7640a + (&DAT_71c2c)[(WORD)(UWORD)DAT_75f22] * cVar2;
-    DAT_7640d = DAT_7640c + (&DAT_71c35)[(WORD)(UWORD)DAT_75f22] * cVar2;
-    DAT_7640f = (UBYTE)((ULONG)(LONG)(WORD)((ULONG)(LONG)(WORD)(DAT_75f22 + 4) % 8) / 2);
-    for (cVar2 = '\0'; cVar2 < 2; cVar2++) {
-      for (bVar1 = 0; bVar1 < 4; bVar1++) {
-        if (bVar1 == 1) {
+  if (PartyFacing != DAT_76413) {
+    DAT_76413 = PartyFacing;
+    DAT_7640e = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)PartyFacing / 2);
+    DAT_7640b = DAT_7640a + (&DirDX)[(WORD)(UWORD)PartyFacing] * bVar2;
+    DAT_7640d = DAT_7640c + (&DirDY)[(WORD)(UWORD)PartyFacing] * bVar2;
+    DAT_7640f = (UBYTE)((ULONG)(LONG)(WORD)((ULONG)(LONG)(WORD)(PartyFacing + 4) % 8) / 2);
+    for (cVar1 = '\0'; cVar1 < 2; cVar1++) {
+      for (bVar2 = 0; bVar2 < 4; bVar2++) {
+        if (bVar2 == 1) {
           DAT_76414 = 4;
         }
         else {
-          DAT_76414 = (&DAT_7640e)[(WORD)cVar2];
+          DAT_76414 = (&DAT_7640e)[(WORD)cVar1];
         }
         for (DAT_76415 = '\0'; DAT_76415 < 6; DAT_76415++) {
           for (DAT_76416 = '\0'; DAT_76416 < 11; DAT_76416++) {
@@ -137,13 +137,13 @@ void FUN_15fd8(void)
               (&DAT_76092)
               [(LONG)(WORD)DAT_76416 +
                (LONG)(WORD)DAT_76415 * 0xb +
-               (LONG)(WORD)(UWORD)bVar1 * 0x42 + (LONG)(WORD)cVar2 * 0x108] = 0;
+               (LONG)(WORD)(UWORD)bVar2 * 0x42 + (LONG)(WORD)cVar1 * 0x108] = 0;
             }
             else {
               (&DAT_76092)
               [(LONG)(WORD)DAT_76416 +
                (LONG)(WORD)DAT_76415 * 0xb +
-               (LONG)(WORD)(UWORD)bVar1 * 0x42 + (LONG)(WORD)cVar2 * 0x108] = 1;
+               (LONG)(WORD)(UWORD)bVar2 * 0x42 + (LONG)(WORD)cVar1 * 0x108] = 1;
             }
           }
         }
@@ -167,9 +167,9 @@ void FUN_16506(void)
   DAT_75e24 = 0;
   FUN_27034(4);
   DAT_76951 = 0xff;
-  DAT_75b12 = 4;
+  GameMode = 4;
   ClearStatusLine();
-  DAT_75b12 = 5;
+  GameMode = 5;
   PrintAt(0,0x18,10,0,(LONG)LAB_16618 /* "A battle begins..." */);
   DAT_75e28 = 0;
   DAT_75e21 = 0;
@@ -179,7 +179,7 @@ void FUN_16506(void)
   DAT_75b8e = 0;
   DAT_76954 = 0;
   ClearMem(0x76900,0x50);
-  *(UBYTE *)(DAT_757ac + 0x36) = 0;
+  GameVars->unk_036 = 0;
   FUN_157c4();
   FUN_489d2();
   FUN_1586c();
@@ -199,7 +199,7 @@ void FUN_16506(void)
   FUN_1a13a();
   DAT_76958 = 0;
   DAT_76959 = 0;
-  DAT_75b12 = 5;
+  GameMode = 5;
   DAT_7695a = 0;
   DAT_758e2 = 0;
   return;

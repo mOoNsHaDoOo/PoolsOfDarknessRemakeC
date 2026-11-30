@@ -6,9 +6,9 @@
 
 	xdef	_FUN_575e0
 	xdef	_FUN_57678
-	xdef	_FUN_577aa
-	xdef	_FUN_578c2
-	xdef	_FUN_57bc6
+	xdef	_DrawGadgetFrame
+	xdef	_GadgetDefaultHandler
+	xdef	_GadgetHandler1
 	xref	_FUN_56ed0
 	xref	_FUN_57486
 	xref	_FUN_574f8
@@ -43,7 +43,7 @@
 	xref	_DAT_75720
 	xref	_DAT_75722
 	xref	_DAT_75726
-	xref	_DAT_77f8a
+	xref	_GadgetTable
 
 	section	text,code
 
@@ -81,7 +81,7 @@ _LAB_575f2:
 	move.b	_DAT_75720(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70960(a4)                     ; far call -> _FUN_51b80
@@ -90,7 +90,7 @@ _LAB_575f2:
 	bra.w	_LAB_5762e
 _LAB_57624:
 	move.w	d3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d0,a3
 	addq.w	#2,sp
 _LAB_5762e:
@@ -167,11 +167,11 @@ _LAB_576b4:
 ; _FUN_57710 [$57710-$577aa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_577aa   [$577aa]
-; called from: _FUN_581e4, _FUN_5836e
+; _DrawGadgetFrame   [$577aa]
+; called from: _GadgetHandler3, _GadgetHandler4
 ; stack parameters: 4(sp) ptr, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_577aa:
+_DrawGadgetFrame:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	8(a5),a2
@@ -228,7 +228,7 @@ _LAB_5782a:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	addq.w	#8,sp
 _LAB_5783a:
 	tst.l	12(a2)
@@ -277,17 +277,17 @@ _LAB_5788e:
 	move.w	d2,-(sp)
 	move.w	-4(a5),-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	26(sp),sp
 _LAB_578be:
 	bra.w	_LAB_577cc
 
 ;----------------------------------------------------------------------
-; _FUN_578c2   [$578c2]
-; called from: _FUN_57bc6, _FUN_580aa, _FUN_581e4, _FUN_5836e, _FUN_584a0, _FUN_58642, _FUN_586be, _FUN_5951a
+; _GadgetDefaultHandler   [$578c2]
+; called from: _FUN_5951a, _GadgetHandler1, _GadgetHandler2, _GadgetHandler3, _GadgetHandler4, _GadgetHandler5, _GadgetHandler6, _GadgetHandler7
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_578c2:
+_GadgetDefaultHandler:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	12(a5),d6
@@ -414,7 +414,7 @@ _LAB_579da:
 	tst.l	4(a2)
 	beq.w	_LAB_579f2
 	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
+	sub.l	_GadgetTable(a4),d0
 	asr.l	#5,d0
 	move.w	d0,-(sp)
 	movea.l	4(a2),a0
@@ -611,11 +611,11 @@ _LAB_57bc0:
 	bra.w	_LAB_57990
 
 ;----------------------------------------------------------------------
-; _FUN_57bc6   [$57bc6]
+; _GadgetHandler1   [$57bc6]
 ; called from: $73f46
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_57bc6:
+_GadgetHandler1:
 	link.w	a5,#$fff8
 	movem.l	d2-d5/a2,-(sp)
 	movea.l	8(a5),a2
@@ -670,7 +670,7 @@ _LAB_57c42:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	addq.w	#8,sp
 	bra.w	_LAB_57d0a
 _LAB_57c56:
@@ -694,7 +694,7 @@ _LAB_57c82:
 	move.w	-8(a5),-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	clr.w	-4(a5)
 	addq.w	#8,sp
 	bra.w	_LAB_57cd4
@@ -712,7 +712,7 @@ _LAB_57ca2:
 	add.w	18(a2),d0
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	addq.w	#8,sp
 	addq.w	#1,-4(a5)
 _LAB_57cd4:
@@ -730,7 +730,7 @@ _LAB_57cd4:
 	add.w	18(a2),d0
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	tst.w	d2
 	addq.w	#8,sp
 	beq.w	_LAB_57d0a
@@ -814,7 +814,7 @@ _LAB_57dee:
 	pea	-2(a5)
 	move.w	-4(a5),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	btst	#0,28(a2)
 	lea	12(sp),sp
 	beq.w	_LAB_57e56
@@ -856,7 +856,7 @@ _LAB_57e68:
 _LAB_57e6e:
 	tst.w	d2
 	beq.w	_LAB_57e7e
-	jsr	_ALV_709d2(a4)                     ; far call -> _FUN_53f12
+	jsr	_ALV_709d2(a4)                     ; far call -> _ScreenHeight
 	cmpi.w	#$12c,d0
 	blt.w	_LAB_57e7e
 	moveq	#2,d2
@@ -867,7 +867,7 @@ _LAB_57e7e:
 	move.w	-2(a5),d0
 	add.w	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	btst	#5,28(a2)
 	lea	10(sp),sp
 	beq.w	_LAB_57edc
@@ -887,7 +887,7 @@ _LAB_57e7e:
 	move.w	-2(a5),d0
 	add.w	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	12(sp),sp
 _LAB_57edc:
 	bra.w	_LAB_580a0
@@ -935,7 +935,7 @@ _LAB_57f42:
 	pea	-2(a5)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-8(a5)
 	pea	-6(a5)
 	move.l	12(a2),-(sp)
@@ -959,7 +959,7 @@ _LAB_57f8e:
 	move.w	16(a2),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	pea	-8(a5)
 	pea	-6(a5)
 	move.w	24(a2),d0
@@ -970,7 +970,7 @@ _LAB_57f8e:
 	move.w	16(a2),d0
 	addq.w	#5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _FUN_5a362
+	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
 	lea	24(sp),sp
 _LAB_57fd0:
 	move.w	-2(a5),d0
@@ -999,7 +999,7 @@ _LAB_58006:
 	move.w	d3,-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2(pc)
+	jsr	_GadgetDefaultHandler(pc)
 	move.w	d0,-2(a5)
 	lea	10(sp),sp
 	bne.w	_LAB_58020
@@ -1019,7 +1019,7 @@ _LAB_58028:
 	tst.l	4(a2)
 	beq.w	_LAB_5805e
 	move.l	a2,d0
-	sub.l	_DAT_77f8a(a4),d0
+	sub.l	_GadgetTable(a4),d0
 	asr.l	#5,d0
 	move.w	d0,-(sp)
 	movea.l	4(a2),a0
@@ -1037,7 +1037,7 @@ _LAB_5806c:
 	move.w	d3,-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_578c2(pc)
+	jsr	_GadgetDefaultHandler(pc)
 	lea	10(sp),sp
 	bra.w	_LAB_57bfc
 _JTAB_58080:

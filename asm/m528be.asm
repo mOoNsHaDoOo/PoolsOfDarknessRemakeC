@@ -24,7 +24,7 @@ _FUN_528be:
 	move.w	8(a5),d5
 	move.w	10(a5),d2
 	move.w	d5,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _FUN_51420
+	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
 	movea.l	d0,a2
 	tst.w	d2
 	addq.w	#2,sp

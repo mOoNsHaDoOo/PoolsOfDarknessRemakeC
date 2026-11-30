@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_CloseInput
-	xdef	_FUN_59db6
+	xdef	_SetPointerImage
 	xdef	_KeyPressed
 	xdef	_GetKey
 	xdef	_FUN_5a10c
@@ -13,14 +13,14 @@
 	xref	_MoveMem
 	xref	_FUN_55ce2
 	xref	_FUN_59a70
-	xref	_FUN_59b56
-	xref	_FUN_59bca
+	xref	_StartInput
+	xref	_HidePointer
 	xref	_FUN_59c0a
-	xref	_FUN_59c0e
+	xref	_ShowPointer
 	xref	_FUN_59c64
-	xref	_FUN_59c72
+	xref	_GetMouseClick
 	xref	_FUN_59d18
-	xref	_FUN_59d74
+	xref	_GetMousePos
 	xref	_FUN_59d8a
 	xref	_FUN_59da0
 	xref	_ConsoleQueueRead
@@ -61,7 +61,7 @@
 
 	section	text,code
 
-; _FUN_59b56 [$59b56-$59b62] is implemented in C (src/)
+; _StartInput [$59b56-$59b62] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CloseInput   [$59b62]
@@ -93,30 +93,30 @@ _CloseInput:
 	lea	32(sp),sp
 	rts
 
-; _FUN_59bca [$59bca-$59c0a] is implemented in C (src/)
+; _HidePointer [$59bca-$59c0a] is implemented in C (src/)
 
 ; _FUN_59c0a [$59c0a-$59c0e] is implemented in C (src/)
 
-; _FUN_59c0e [$59c0e-$59c64] is implemented in C (src/)
+; _ShowPointer [$59c0e-$59c64] is implemented in C (src/)
 
 ; _FUN_59c64 [$59c64-$59c72] is implemented in C (src/)
 
-; _FUN_59c72 [$59c72-$59d18] is implemented in C (src/)
+; _GetMouseClick [$59c72-$59d18] is implemented in C (src/)
 
 ; _FUN_59d18 [$59d18-$59d74] is implemented in C (src/)
 
-; _FUN_59d74 [$59d74-$59d8a] is implemented in C (src/)
+; _GetMousePos [$59d74-$59d8a] is implemented in C (src/)
 
 ; _FUN_59d8a [$59d8a-$59da0] is implemented in C (src/)
 
 ; _FUN_59da0 [$59da0-$59db6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_59db6   [$59db6]
-; called from: $70b9c, _FUN_5070c, _FUN_58a8a, _FUN_58c28, _OpenInput
+; _SetPointerImage   [$59db6]
+; called from: $70b9c, _FUN_5070c, _FUN_58c28, _OpenInput, _WaitGadgetEvent
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_59db6:
+_SetPointerImage:
 	link.w	a5,#$ffc0
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a3

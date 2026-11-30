@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_75b12;
+extern volatile BYTE GameMode;
 extern __far BYTE LAB_33e4a[];
 extern __far BYTE LAB_33e56[];
 extern __far BYTE LAB_33e69[];
@@ -23,7 +23,7 @@ BYTE FUN_33cd2(Player *p1)
   
   if ((((p1->char_class == 3) ||
        ((p1->level_former[3] != 0 && (cVar1 = FormerClassActive(p1), cVar1 != '\0')))) &&
-      (DAT_75b12 != 5)) &&
+      (GameMode != 5)) &&
      ((p1->status == 0 && (cVar1 = FindEffect(p1,0x8c,auStack_8), cVar1 == '\0')))) {
     return 1;
   }
@@ -41,7 +41,7 @@ BYTE FUN_33d30(Player *p1)
   
   if ((((p1->char_class == 3) ||
        ((p1->level_former[3] != 0 && (cVar1 = FormerClassActive(p1), cVar1 != '\0')))) &&
-      (DAT_75b12 != 5)) && ((p1->status == 0 && (p1->unk_080 != 0)))) {
+      (GameMode != 5)) && ((p1->status == 0 && (p1->unk_080 != 0)))) {
     return 1;
   }
   return '\0';

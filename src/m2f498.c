@@ -15,7 +15,7 @@ extern volatile UBYTE DAT_779c0;
 extern volatile UBYTE DAT_77a02;
 extern volatile BYTE DAT_77a07;
 extern volatile UBYTE DAT_77a08;
-extern volatile UWORD EclPC;
+extern volatile WORD EclPC;
 extern __far BYTE LAB_2f5cd[];
 
 /*
@@ -62,8 +62,8 @@ void EclClearBox(void)
   DAT_77936 = 0;
   FUN_4e02e();
   FUN_28e32(CurrentPlayer);
-  FUN_2ad2e();
-  FUN_2ad2e();
+  ShowPositionLine();
+  ShowPositionLine();
   DAT_779c0 = 0;
   DAT_77a08 = 1;
   return;

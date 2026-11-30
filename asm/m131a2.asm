@@ -24,7 +24,7 @@
 	xref	_ALV_705b2
 	xref	_ALV_70a26
 	xref	_PartyList
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_RestMinutes
 	xref	_RestTensOfMinutes
 	xref	_RestHours
@@ -218,12 +218,12 @@ _LAB_133aa:
 	jsr	_FUN_131a2(pc)
 	pea	-1(a5)
 	jsr	_FUN_13234
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	43(a0)
 	lea	10(sp),sp
 	bls.w	_LAB_1343a
 	addq.w	#1,_DAT_75b8c(a4)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	43(a0),d0
 	cmp.w	_DAT_75b8c(a4),d0
@@ -232,7 +232,7 @@ _LAB_133aa:
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	moveq	#0,d1
 	move.b	44(a0),d1
 	cmp.w	d1,d0

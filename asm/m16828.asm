@@ -27,7 +27,7 @@
 	xref	_ALV_7076e
 	xref	_DAT_70d42
 	xref	_DAT_75e25
-	xref	_DAT_75f22
+	xref	_PartyFacing
 	xref	_DAT_76961
 	xref	_DAT_76962
 	xref	_DAT_76963
@@ -160,7 +160,7 @@ _LAB_16cca:
 	movea.l	64(a2),a0
 	move.b	d0,23(a0)
 	moveq	#0,d0
-	move.b	_DAT_75f22(a4),d0
+	move.b	_PartyFacing(a4),d0
 	addq.w	#2,d0
 	ext.l	d0
 	divs.w	#4,d0
@@ -168,7 +168,7 @@ _LAB_16cca:
 	ext.l	d0
 	divs.w	#2,d0
 	moveq	#0,d1
-	move.b	_DAT_75f22(a4),d1
+	move.b	_PartyFacing(a4),d1
 	sub.w	d0,d1
 	addq.w	#1,d1
 	move.b	d1,d4

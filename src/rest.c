@@ -92,7 +92,7 @@ void ComputeRestTime(UBYTE *result)
 
     *result = (UBYTE)AskStopResting(1);
     SetMem(&RestTimeField, 0xe, 0);
-    FUN_2ad2e();
+    ShowPositionLine();
 }
 
 /*

@@ -9,14 +9,7 @@ extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_734e2;
-extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75b12;
-extern volatile BYTE DAT_75f20;
-extern volatile BYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
-extern volatile BYTE DAT_75f23;
-extern volatile BYTE DAT_75f24;
 extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
@@ -26,9 +19,16 @@ extern volatile UBYTE DAT_772c4;
 extern volatile UBYTE DAT_772c5;
 extern volatile UBYTE DAT_7743b;
 extern volatile UBYTE DAT_7759f;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_21962[];
 extern __far BYTE LAB_21971[];
+extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile BYTE PartyX;
+extern volatile BYTE PartyY;
+extern volatile BYTE SquareFlagsHere;
+extern volatile BYTE WallAhead;
 
 /*
  * FUN_2121e   [$2121e, original module m2121e]
@@ -49,7 +49,7 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
     do {
       bVar2 = ChooseMenu((LONG)p1,p2,1,(WORD)(BYTE)p4);
       if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
-        if ((DAT_75b12 != 3) && (*(BYTE *)(DAT_757ac + 0x22) == 1)) {
+        if ((GameMode != 3) && (GameVars->unk_022 == 1)) {
           FUN_28cbc(CurrentPlayer,0);
           FUN_33ad4((UWORD)bVar2);
           FUN_28cbc(CurrentPlayer,1);
@@ -157,50 +157,50 @@ void FUN_21420(WORD p1,WORD p2)
 }
 
 /*
- * FUN_21502   [$21502, original module m2121e]
+ * StepPosition   [$21502, original module m2121e]
  * called from: EclCall
  */
-void FUN_21502(void)
+void StepPosition(void)
 
 {
-  if (DAT_75f22 < 7) {
+  if (PartyFacing < 7) {
                     /* WARNING: Switch is manually overridden */
-    switch((UWORD)DAT_75f22 + (UWORD)DAT_75f22) {
+    switch((UWORD)PartyFacing + (UWORD)PartyFacing) {
     case 0:
-      if (DAT_75f21 < 1) {
-        DAT_75f21 = 0xf;
+      if (PartyY < 1) {
+        PartyY = 0xf;
       }
       else {
-        DAT_75f21 = DAT_75f21 + -1;
+        PartyY = PartyY + -1;
       }
       break;
     case 4:
-      if (DAT_75f20 < 0xf) {
-        DAT_75f20++;
+      if (PartyX < 0xf) {
+        PartyX++;
       }
       else {
-        DAT_75f20 = '\0';
+        PartyX = '\0';
       }
       break;
     case 8:
-      if (DAT_75f21 < 0xf) {
-        DAT_75f21++;
+      if (PartyY < 0xf) {
+        PartyY++;
       }
       else {
-        DAT_75f21 = '\0';
+        PartyY = '\0';
       }
       break;
     case 0xc:
-      if (DAT_75f20 < 1) {
-        DAT_75f20 = 0xf;
+      if (PartyX < 1) {
+        PartyX = 0xf;
       }
       else {
-        DAT_75f20 = DAT_75f20 + -1;
+        PartyX = PartyX + -1;
       }
     }
   }
-  DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
-  DAT_75f23 = FUN_4b1de((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
+  SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
+  WallAhead = WallType((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
   DAT_7743b = 1;
   return;
 }

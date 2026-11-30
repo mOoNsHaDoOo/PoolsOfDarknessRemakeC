@@ -15,7 +15,7 @@
 	xref	_FUN_51318
 	xref	_FUN_51328
 	xref	_FUN_513ea
-	xref	_FUN_51420
+	xref	_ResourceAddr
 	xref	_FUN_5144c
 	xref	_FUN_515ea
 	xref	_FUN_516d2
@@ -95,7 +95,7 @@ _LAB_51310:
 
 ; _FUN_513ea [$513ea-$51420] is implemented in C (src/)
 
-; _FUN_51420 [$51420-$5144c] is implemented in C (src/)
+; _ResourceAddr [$51420-$5144c] is implemented in C (src/)
 
 ; _FUN_5144c [$5144c-$514fc] is implemented in C (src/)
 

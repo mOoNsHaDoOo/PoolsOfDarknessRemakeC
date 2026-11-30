@@ -111,8 +111,12 @@ def main():
     H += ['', '#endif', '']
     open(os.path.join(ROOT, 'include/pod_structs.h'), 'w').write('\n'.join(H))
     names = json.load(open(os.path.join(ROOT, 'tools/names.json')))
+    # data labels only for the globals with an explicit type: a named
+    # address without a type stays 'undefined' for the decompiler, which
+    # then stops inferring its type from the code (signed/unsigned
+    # comparisons are lost).  ghidra2c gives the DAT_ names their names.
     for a, nm in names.items():
-        if 0x70000 <= int(a, 16) < 0x80000:
+        if 0x70000 <= int(a, 16) < 0x80000 and a in spec.get('globals', {}):
             G.append('LABEL %s %s' % (a, nm))
     for a, t in spec.get('globals', {}).items():
         G.append('GTYPE %s %s' % (a, t.replace(' ', '')))

@@ -5,13 +5,31 @@
 	include	"pod.i"
 
 	xdef	_LAB_2d7c4
+	xdef	_FUN_2d7f2
 	xdef	_LAB_2dbc6
 	xdef	_LAB_2dbca
 	xdef	_LAB_2dbe0
+	xref	_FUN_2ba66
+	xref	_FUN_2ba90
+	xref	_FUN_2baba
+	xref	_FUN_2bac4
+	xref	_FUN_2baee
+	xref	_FUN_2bb18
+	xref	_FUN_2bb42
 	xref	_PadLeft
 	xref	_FUN_2d7c8
-	xref	_FUN_2d7f2
 	xref	_FUN_2d8a0
+	xref	_ALV_7063c
+	xref	_ALV_7077a
+	xref	_ALV_70900
+	xref	_ALV_70a38
+	xref	_ALV_70b34
+	xref	_GameVars
+	xref	_Combatants
+	xref	_ItemTypes
+	xref	_DAT_76e68
+	xref	_DAT_76e96
+	xref	_EclCode
 
 	section	text,code
 
@@ -21,7 +39,54 @@ _LAB_2d7c4:
 
 ; _FUN_2d7c8 [$2d7c8-$2d7f2] is implemented in C (src/)
 
-; _FUN_2d7f2 [$2d7f2-$2d8a0] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_2d7f2   [$2d7f2]
+; called from: _FUN_273d8
+; stack parameters: none
+;----------------------------------------------------------------------
+_FUN_2d7f2:
+	pea	($410).w
+	jsr	_ALV_70900(a4)                     ; far call -> _FUN_4fddc
+	move.w	#$28,-(sp)
+	jsr	_ALV_70b34(a4)                     ; far call -> _InitGadgets
+	move.w	#$400,-(sp)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	move.l	d0,_GameVars(a4)
+	addi.l	#$ffffffff,_GameVars(a4)
+	move.w	#$1e00,-(sp)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	move.l	d0,_EclCode(a4)
+	addi.l	#$ffff8000,_EclCode(a4)
+	move.w	#$810,-(sp)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	move.l	d0,_ItemTypes(a4)
+	move.w	#$ab2,-(sp)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	move.l	d0,_DAT_76e68(a4)
+	move.w	#$4ec,-(sp)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	move.l	d0,_Combatants(a4)
+	move.w	#$13ec,-(sp)
+	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	move.l	d0,_DAT_76e96(a4)
+	move.w	#$3a,-(sp)
+	jsr	_FUN_2ba66
+	move.w	#$1c0,-(sp)
+	jsr	_FUN_2ba90
+	move.w	#$32,-(sp)
+	jsr	_FUN_2bb42
+	move.w	#$190,-(sp)
+	jsr	_FUN_2bac4
+	move.w	#$c8,-(sp)
+	jsr	_FUN_2baba
+	move.w	#$14,-(sp)
+	jsr	_FUN_2baee
+	move.w	#$3b,-(sp)
+	jsr	_FUN_2bb18
+	jsr	_ALV_7077a(a4)                     ; far call -> _AllocViewMemory
+	jsr	_ALV_7063c(a4)                     ; far call -> _FUN_3fc3e
+	lea	32(sp),sp
+	rts
 
 ; _FUN_2d8a0 [$2d8a0-$2dbc6] is implemented in C (src/)
 _LAB_2dbc6:

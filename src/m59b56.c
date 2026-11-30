@@ -31,10 +31,10 @@ extern volatile LONG DAT_77f3e;
 extern volatile WORD DAT_77f8e;
 
 /*
- * FUN_59b56   [$59b56, original module m59b56]
+ * StartInput   [$59b56, original module m59b56]
  * called from: FUN_4e220
  */
-void FUN_59b56(void)
+void StartInput(void)
 
 {
   if (DAT_73f62 == '\0') {
@@ -44,10 +44,10 @@ void FUN_59b56(void)
 }
 
 /*
- * FUN_59bca   [$59bca, original module m59b56]
+ * HidePointer   [$59bca, original module m59b56]
  * called from: FUN_2f7ec, FUN_39d90, FUN_4e6aa, FUN_59c0a, OpenInput, PlayTitleIntro
  */
-void FUN_59bca(void)
+void HidePointer(void)
 
 {
   DAT_77f8e = DAT_77f8e + -1;
@@ -64,15 +64,15 @@ void FUN_59bca(void)
 void FUN_59c0a(void)
 
 {
-  FUN_59bca();
+  HidePointer();
   return;
 }
 
 /*
- * FUN_59c0e   [$59c0e, original module m59b56]
+ * ShowPointer   [$59c0e, original module m59b56]
  * called from: FUN_273d8, FUN_2f7ec, FUN_308c6, FUN_39d90, FUN_4e6aa, PlayTitleIntro
  */
-void FUN_59c0e(void)
+void ShowPointer(void)
 
 {
   DAT_77f8e++;
@@ -111,7 +111,7 @@ BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
     cVar1 = 1;
   }
   else if ((DAT_75785 == '\0') || (DAT_7577f != '\0')) {
-    FUN_59d74(p1,p2);
+    GetMousePos(p1,p2);
     cVar1 = '\0';
   }
   else {
@@ -124,10 +124,10 @@ BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
 }
 
 /*
- * FUN_59d74   [$59d74, original module m59b56]
- * called from: FUN_56ee2, FUN_59c72, FUN_59d18
+ * GetMousePos   [$59d74, original module m59b56]
+ * called from: FUN_56ee2, FUN_59d18, GetMouseClick
  */
-void FUN_59d74(UBYTE *p1,UBYTE *p2)
+void GetMousePos(UBYTE *p1,UBYTE *p2)
 
 {
   FUN_59a70();

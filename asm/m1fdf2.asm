@@ -8,7 +8,7 @@
 	xdef	_LAB_20514
 	xref	_FUN_1fdf2
 	xref	_FUN_20054
-	xref	_FUN_20192
+	xref	_RedrawView
 	xref	_FUN_20206
 	xref	_EclEvalOperand
 	xref	_FUN_203ba
@@ -29,7 +29,7 @@
 
 ; _FUN_20054 [$20054-$20192] is implemented in C (src/)
 
-; _FUN_20192 [$20192-$20206] is implemented in C (src/)
+; _RedrawView [$20192-$20206] is implemented in C (src/)
 
 ; _FUN_20206 [$20206-$20208] is implemented in C (src/)
 

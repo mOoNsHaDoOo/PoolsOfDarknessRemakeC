@@ -136,18 +136,18 @@ _LAB_1d002:
 	move.w	#2,-(sp)
 	move.w	#4,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#6,sp
 	bra.w	_LAB_1d05e
 _LAB_1d04e:
 	move.w	#1,-(sp)
 	move.w	#4,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#6,sp
 _LAB_1d05e:
 	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)                     ; far call -> _FUN_589be
+	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
 	addq.w	#2,sp
 	movem.l	(sp)+,d2-d5/a2-a3
 	rts
@@ -335,7 +335,7 @@ _FUN_1d248:
 	move.w	#1,-(sp)
 	move.w	#$1fb0,-(sp)
 	move.w	#$1f4c,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _FUN_505e6
+	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
 	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
@@ -504,33 +504,33 @@ _LAB_1d456:
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1f50,-(sp)
 	move.w	#$1f69,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d57a(pc)
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1f48,-(sp)
 	move.w	#$1f74,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d582(pc)
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1f6c,-(sp)
 	move.w	#$1f74,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d588(pc)
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1f82,-(sp)
 	move.w	#$1f82,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	52(sp),sp
 	pea	_LAB_1d590(pc)
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1fa4,-(sp)
 	move.w	#$1f70,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d59f(pc)
 	move.w	_DAT_7499e(a4),-(sp)
 	move.w	#$1fa4,-(sp)
 	move.w	#$1f78,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _FUN_4e58c
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	moveq	#0,d4
 	lea	20(sp),sp
 _LAB_1d4ee:

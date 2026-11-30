@@ -13,8 +13,8 @@
 	xref	_ALV_7036c
 	xref	_ALV_703a2
 	xref	_PartyList
-	xref	_DAT_757ac
-	xref	_DAT_75b12
+	xref	_GameVars
+	xref	_GameMode
 	xref	_DAT_77936
 	xref	_DAT_7793c
 	xref	_DAT_7793d
@@ -35,9 +35,9 @@ _LAB_28e2e:
 _FUN_28e32:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	28(sp),a3
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	bne.w	_LAB_28e4e
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	beq.w	_LAB_28e54
 _LAB_28e4e:
@@ -47,7 +47,7 @@ _LAB_28e54:
 	movem.l	(sp)+,d2-d5/a2-a3
 	rts
 _LAB_28e5a:
-	tst.b	_DAT_75b12(a4)
+	tst.b	_GameMode(a4)
 	bne.w	_LAB_28e64
 	moveq	#1,d5
 	bra.w	_LAB_28e66

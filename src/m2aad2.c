@@ -6,18 +6,15 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71bfa;
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_75b40;
-extern volatile UBYTE DAT_75f20;
-extern volatile UBYTE DAT_75f21;
-extern volatile UBYTE DAT_75f22;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_77433;
 extern volatile UBYTE DAT_77434;
 extern volatile BYTE DAT_779bf;
 extern volatile UBYTE DAT_779c0;
+extern volatile UBYTE DirectionNames;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_2ad26;
 extern __far UBYTE LAB_2ad2a;
 extern __far BYTE LAB_2aebc[];
@@ -27,6 +24,9 @@ extern __far BYTE LAB_2aecc[];
 extern __far BYTE LAB_2aece[];
 extern __far BYTE LAB_2aed6[];
 extern __far BYTE LAB_2aee4[];
+extern volatile UBYTE PartyFacing;
+extern volatile UBYTE PartyX;
+extern volatile UBYTE PartyY;
 
 /*
  * FUN_2ac02   [$2ac02, original module m2aad2]
@@ -36,9 +36,9 @@ void FUN_2ac02(void)
 
 {
   DAT_76ea2 = 1;
-  if ((UWORD)(WORD)DAT_75b12 < 0xb) {
+  if ((UWORD)(WORD)GameMode < 0xb) {
                     /* WARNING: Switch is manually overridden */
-    switch((WORD)DAT_75b12) {
+    switch((WORD)GameMode) {
     case 0:
       FUN_4df80();
       break;
@@ -48,26 +48,26 @@ void FUN_2ac02(void)
       }
       FUN_3d83a(3,3,1,0);
       FUN_28e32(CurrentPlayer);
-      FUN_2ad2e();
+      ShowPositionLine();
       break;
     case 2:
       FUN_4e02e();
       FUN_3d8a4(&LAB_2ad26 /* "PIC" */,0x80,0,&DAT_77434);
       FUN_3d83a(3,3,1,0);
       FUN_28e32(CurrentPlayer);
-      FUN_2ad2e();
+      ShowPositionLine();
       DAT_77433 = 1;
       break;
     case 3:
-      if ((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x24) == 1)) {
-        FUN_20192();
+      if ((DAT_75b40 != '\t') && (GameVars->unk_024 == 1)) {
+        RedrawView();
       }
       break;
     case 4:
       FUN_4e02e();
-      FUN_20192();
+      RedrawView();
       FUN_28e32(CurrentPlayer);
-      FUN_2ad2e();
+      ShowPositionLine();
       DAT_779c0 = 0;
       break;
     case 6:
@@ -82,10 +82,10 @@ void FUN_2ac02(void)
 }
 
 /*
- * FUN_2ad2e   [$2ad2e, original module m2aad2]
- * called from: ComputeRestTime, EclClearBox, EclLoadFiles, FUN_12372, FUN_12566, FUN_2199c, FUN_273d8, FUN_2ac02 ...
+ * ShowPositionLine   [$2ad2e, original module m2aad2]
+ * called from: ComputeRestTime, DoMoveForward, EclClearBox, EclLoadFiles, FUN_12372, FUN_12566, FUN_273d8, FUN_2ac02 ...
  */
-void FUN_2ad2e(void)
+void ShowPositionLine(void)
 
 {
     LONG frame_[17];   /* original stack frame: local_33=-$33, auStack_a=-$a, auStack_7=-$7 */
@@ -94,28 +94,28 @@ void FUN_2ad2e(void)
   LONG lVar3;
 
   
-  bVar2 = DAT_75f21;
-  bVar1 = DAT_75f20;
-  if (DAT_75b12 != 3) {
+  bVar2 = PartyY;
+  bVar1 = PartyX;
+  if (GameMode != 3) {
     ((UBYTE *)((UBYTE *)frame_ + 1))[0] = 0;
-    FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 6) + (UWORD)*(UBYTE *)(DAT_757ac + 7) * 10,((UBYTE *)((UBYTE *)frame_ + 42)));
-    FUN_12b80((UWORD)*(UBYTE *)(DAT_757ac + 8),((UBYTE *)((UBYTE *)frame_ + 45)));
-    if (*(BYTE *)(DAT_757ac + 0x1a) == '\0') {
+    TwoDigits((UWORD)GameVars->minutes + (UWORD)GameVars->minutes_tens * 10,((UBYTE *)((UBYTE *)frame_ + 42)));
+    TwoDigits((UWORD)GameVars->hours,((UBYTE *)((UBYTE *)frame_ + 45)));
+    if (GameVars->hide_coords == 0) {
       FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aebc /* "%d,%d " */,(UWORD)bVar1,(UWORD)bVar2);
     }
     lVar3 = FormatText((LONG)LAB_2aec3 /* "%s%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)),
-                       (WORD)((ULONG)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3) >> 0x10),
-                       (WORD)(&DAT_71bfa + (LONG)(WORD)(UWORD)DAT_75f22 * 3),&LAB_2aeca /* " " */);
+                       (WORD)((ULONG)(&DirectionNames + (LONG)(WORD)(UWORD)PartyFacing * 3) >> 0x10),
+                       (WORD)(&DirectionNames + (LONG)(WORD)(UWORD)PartyFacing * 3),&LAB_2aeca /* " " */);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc /* " " */);
     lVar3 = FormatText((LONG)LAB_2aece /* "%s%s:%s" */,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     ClearTextArea(0x11,0xf,0x26,0xf);
-    if (DAT_75b12 == 2) {
+    if (GameMode == 2) {
       lVar3 = FormatText((LONG)LAB_2aed6 /* "%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");
       PrintAt(0x11,0xf,10,0,lVar3);
     }
-    else if ((*(UBYTE *)(DAT_757ac + 0x19) & 1) == 0) {
+    else if ((GameVars->flags & 1) == 0) {
       PrintAt(0x11,0xf,10,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
     }
     else {

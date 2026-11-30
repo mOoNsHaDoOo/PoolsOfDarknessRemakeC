@@ -41,14 +41,14 @@ L_38ad0:
   sVar1 = FUN_3854a(&DAT_74eda,p2);
   FUN_38b72(sVar1);
   if (DAT_72365 != '\0') {
-    FUN_587b0();
+    BeginGadgets();
     FUN_2c53c(1);
     FUN_2c564(1);
     ClearStatusLine();
   }
   FUN_386a4(sVar1,p2,p3,(WORD)(BYTE)*p4,(WORD)DAT_72365);
   if (DAT_72365 != '\0') {
-    FUN_589be(1);
+    DrawGadgets(1);
     FUN_2c564(0);
     FUN_2c5e8();
   }

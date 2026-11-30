@@ -20,7 +20,7 @@
 	xref	_ALV_70ba6
 	xref	_DAT_73289
 	xref	_CurrentPlayer
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_76e8b
 	xref	_DAT_7792d
 	xref	_DAT_7792e
@@ -109,14 +109,14 @@ _LAB_277cc:
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#4,sp
 _LAB_277d6:
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	48(a0)
 	bne.w	_LAB_277e4
 	clr.b	_DAT_73289(a4)
 _LAB_277e4:
 	move.w	#$14,-(sp)
 	move.w	10(sp),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	moveq	#1,d0
 	addq.w	#4,sp
 	bra.w	_LAB_27760
@@ -179,7 +179,7 @@ _LAB_27884:
 	ext.w	d1
 	eor.w	d1,d0
 	beq.w	_LAB_2789c
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	tst.b	48(a0)
 	bls.w	_LAB_2789c
 	moveq	#1,d0

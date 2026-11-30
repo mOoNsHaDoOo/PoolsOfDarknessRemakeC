@@ -5,8 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_757ac;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_772b6;
 extern volatile UWORD DAT_772d2;
@@ -14,6 +12,8 @@ extern volatile BYTE DAT_77432;
 extern volatile UBYTE DAT_77433;
 extern volatile UBYTE DAT_77434;
 extern volatile UBYTE DAT_7743a;
+extern volatile BYTE GameMode;
+extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_20710;
 
 /*
@@ -44,9 +44,9 @@ void FUN_20608(WORD p1,WORD p2,WORD p3,UBYTE *p4)
         DAT_77432 = '\0';
         DAT_76ea2 = 1;
         DAT_77433 = 1;
-        FUN_20192();
+        RedrawView();
       }
-      if (*(BYTE *)(DAT_757ac + 0x22) != '\0') {
+      if (GameVars->unk_022 != 0) {
         FUN_3d8a4("SPRIT",p1 & 0xff,1,&DAT_77434);
         *p4 = 1;
         DAT_7743a = 1;
@@ -54,14 +54,14 @@ void FUN_20608(WORD p1,WORD p2,WORD p3,UBYTE *p4)
     }
     else {
       DAT_76ea2 = 1;
-      FUN_20192();
+      RedrawView();
     }
-    if (DAT_75b12 == 4) {
+    if (GameMode == 4) {
       FUN_3da52((UWORD)(UBYTE)((BYTE)p3 + 1));
     }
   }
   if ((((p4[1] == '\0') && ((BYTE)p2 != -1)) && (((BYTE)p3 == '\0' || ((BYTE)p1 == -1)))) &&
-     (DAT_75b12 == 4)) {
+     (GameMode == 4)) {
     DAT_772b6 = 1;
     FUN_3d8a4(&LAB_20710 /* "PIC" */,p2 & 0xff,0,&DAT_77434);
     p4[1] = 1;

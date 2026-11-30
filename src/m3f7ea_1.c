@@ -30,7 +30,7 @@ void FUN_3fa6c(WORD p1)
   }
   if (DAT_74ff7 != '\0') {
     DAT_74ff5 = FUN_572a6();
-    FUN_5726e();
+    SoundStopAll();
     FUN_5729a(0);
     CloseAudio();
     cVar1 = FUN_5c894((LONG)p1);

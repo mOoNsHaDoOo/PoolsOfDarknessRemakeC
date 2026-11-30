@@ -41,7 +41,7 @@ void FUN_5093a(Player *p1,WORD p2)
     while (iVar1 = iVar3 + -1, 0 < iVar3) {
       iVar2 = ((WORD *)((UBYTE *)frame_ + 0))[0];
       while (iVar3 = iVar1, 0 < iVar2) {
-        FUN_5564e(p1_00,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)));
+        ReverseBytes(p1_00,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)));
         p1_00 = p1_00 + (WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6));
         iVar2 = iVar2 + -1;
       }

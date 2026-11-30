@@ -31,7 +31,7 @@ void FUN_38396(void)
 
 {
   FUN_38300();
-  FUN_58a1a((UBYTE *)0x0);
+  RunGadgets((UBYTE *)0x0);
   return;
 }
 
@@ -255,7 +255,7 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
     }
     iVar1 = iVar1 * 4 + 0x1f44;
   }
-  if (((BYTE)p5 != '\0') && (FUN_587c6(7), **(BYTE **)p2 != '\0')) {
+  if (((BYTE)p5 != '\0') && (AddUiGadget(7), **(BYTE **)p2 != '\0')) {
     FUN_385d0(iVar1,p1,p2);
   }
   return;

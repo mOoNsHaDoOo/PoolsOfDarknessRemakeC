@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_75b12;
 extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_76c53;
 extern volatile LONG DAT_77918;
+extern volatile BYTE GameMode;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -57,7 +57,7 @@ void FUN_24654(Player *p1,UBYTE *p2,WORD p3)
   WORD sVar1;
   BYTE cVar2;
   
-  if (((BYTE)p3 == '\0') && (DAT_75b12 == 5)) {
+  if (((BYTE)p3 == '\0') && (GameMode == 5)) {
     sVar1 = RollDice(1,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)p2[4] / 0x20) + 1);
     if ((1 < sVar1) &&
        ((DAT_76c53 == '\0' ||

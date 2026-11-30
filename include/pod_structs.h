@@ -17,6 +17,8 @@ typedef struct ItemType ItemType;
 typedef struct Item Item;
 typedef struct CombatTurn CombatTurn;
 typedef struct Player Player;
+typedef struct GameVars GameVars;
+typedef struct Gadget Gadget;
 
 /* Ability score: base (permanent) and current value, as in the Krynn games (CoK/DKK). ($2 bytes) */
 struct AbilityScore {
@@ -197,6 +199,170 @@ struct Player {
     UBYTE hp;                         /* +$191: current hit points */
     UBYTE movement;                   /* +$192: current movement (sheet: Movement) */
     UBYTE unk_193;                      /* +$193..+$193: not known yet */
+};
+
+/* Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ($402 bytes) */
+struct GameVars {
+    UBYTE unk_000, unk_001, unk_002, unk_003, unk_004, unk_005; /* +$00..+$05: not known yet */
+    UBYTE minutes;                    /* +$06: clock: minutes, units */
+    UBYTE minutes_tens;               /* +$07: clock: minutes, tens */
+    UBYTE hours;                      /* +$08: clock: hours */
+    UBYTE unk_009, unk_00a, unk_00b, unk_00c, unk_00d, unk_00e, unk_00f, unk_010; /* +$09..+$10: not known yet */
+    UBYTE unk_011;                      /* +$11..+$11: not known yet */
+    UBYTE game_speed;                 /* +$12: game speed (message delays: WaitGameSpeed) */
+    UBYTE unk_013, unk_014, unk_015, unk_016; /* +$13..+$16: not known yet */
+    UBYTE overland_prev_x;            /* +$17: overland map: previous column */
+    UBYTE overland_prev_y;            /* +$18: overland map: previous row */
+    UBYTE flags;                      /* +$19: bit 0: search mode (status line) */
+    UBYTE hide_coords;                /* +$1A: non zero: the status line does not show x,y */
+    UBYTE unk_01b, unk_01c, unk_01d, unk_01e, unk_01f; /* +$1B..+$1F: not known yet */
+    UBYTE party_count;                /* +$20: members in the party (max 8) */
+    UBYTE left_area;                  /* +$21: set when a step leaves the 16x16 area */
+    UBYTE unk_022, unk_023, unk_024;      /* +$22..+$24: not known yet */
+    UBYTE overland_x;                 /* +$25: overland map: column (0..37) */
+    UBYTE overland_y;                 /* +$26: overland map: row */
+    UBYTE unk_027, unk_028, unk_029, unk_02a, unk_02b, unk_02c, unk_02d, unk_02e; /* +$27..+$2E: not known yet */
+    UBYTE unk_02f, unk_030, unk_031, unk_032, unk_033, unk_034, unk_035, unk_036; /* +$2F..+$36: not known yet */
+    UBYTE unk_037, unk_038, unk_039, unk_03a, unk_03b, unk_03c, unk_03d, unk_03e; /* +$37..+$3E: not known yet */
+    UBYTE unk_03f, unk_040, unk_041, unk_042, unk_043, unk_044, unk_045, unk_046; /* +$3F..+$46: not known yet */
+    UBYTE unk_047, unk_048, unk_049, unk_04a, unk_04b, unk_04c, unk_04d, unk_04e; /* +$47..+$4E: not known yet */
+    UBYTE unk_04f, unk_050, unk_051, unk_052, unk_053, unk_054, unk_055, unk_056; /* +$4F..+$56: not known yet */
+    UBYTE unk_057, unk_058, unk_059, unk_05a, unk_05b, unk_05c, unk_05d, unk_05e; /* +$57..+$5E: not known yet */
+    UBYTE unk_05f, unk_060, unk_061, unk_062, unk_063, unk_064, unk_065, unk_066; /* +$5F..+$66: not known yet */
+    UBYTE unk_067, unk_068, unk_069, unk_06a, unk_06b, unk_06c, unk_06d, unk_06e; /* +$67..+$6E: not known yet */
+    UBYTE unk_06f, unk_070, unk_071, unk_072, unk_073, unk_074, unk_075, unk_076; /* +$6F..+$76: not known yet */
+    UBYTE unk_077, unk_078, unk_079, unk_07a, unk_07b, unk_07c, unk_07d, unk_07e; /* +$77..+$7E: not known yet */
+    UBYTE unk_07f, unk_080, unk_081, unk_082, unk_083, unk_084, unk_085, unk_086; /* +$7F..+$86: not known yet */
+    UBYTE unk_087, unk_088, unk_089, unk_08a, unk_08b, unk_08c, unk_08d, unk_08e; /* +$87..+$8E: not known yet */
+    UBYTE unk_08f, unk_090, unk_091, unk_092, unk_093, unk_094, unk_095, unk_096; /* +$8F..+$96: not known yet */
+    UBYTE unk_097, unk_098, unk_099, unk_09a, unk_09b, unk_09c, unk_09d, unk_09e; /* +$97..+$9E: not known yet */
+    UBYTE unk_09f, unk_0a0, unk_0a1, unk_0a2, unk_0a3, unk_0a4, unk_0a5, unk_0a6; /* +$9F..+$A6: not known yet */
+    UBYTE unk_0a7, unk_0a8, unk_0a9, unk_0aa, unk_0ab, unk_0ac, unk_0ad, unk_0ae; /* +$A7..+$AE: not known yet */
+    UBYTE unk_0af, unk_0b0, unk_0b1, unk_0b2, unk_0b3, unk_0b4, unk_0b5, unk_0b6; /* +$AF..+$B6: not known yet */
+    UBYTE unk_0b7, unk_0b8, unk_0b9, unk_0ba, unk_0bb, unk_0bc, unk_0bd, unk_0be; /* +$B7..+$BE: not known yet */
+    UBYTE unk_0bf, unk_0c0, unk_0c1, unk_0c2, unk_0c3, unk_0c4, unk_0c5; /* +$BF..+$C5: not known yet */
+    UBYTE area_map;                   /* +$C6: id of the loaded area map (LoadAreaMap) */
+    UBYTE unk_0c7, unk_0c8, unk_0c9, unk_0ca, unk_0cb, unk_0cc, unk_0cd, unk_0ce; /* +$C7..+$CE: not known yet */
+    UBYTE unk_0cf, unk_0d0, unk_0d1, unk_0d2, unk_0d3, unk_0d4, unk_0d5, unk_0d6; /* +$CF..+$D6: not known yet */
+    UBYTE unk_0d7, unk_0d8, unk_0d9, unk_0da, unk_0db, unk_0dc, unk_0dd, unk_0de; /* +$D7..+$DE: not known yet */
+    UBYTE unk_0df, unk_0e0, unk_0e1, unk_0e2, unk_0e3, unk_0e4, unk_0e5, unk_0e6; /* +$DF..+$E6: not known yet */
+    UBYTE unk_0e7, unk_0e8, unk_0e9, unk_0ea, unk_0eb, unk_0ec, unk_0ed, unk_0ee; /* +$E7..+$EE: not known yet */
+    UBYTE unk_0ef, unk_0f0, unk_0f1, unk_0f2, unk_0f3, unk_0f4, unk_0f5, unk_0f6; /* +$EF..+$F6: not known yet */
+    UBYTE unk_0f7, unk_0f8, unk_0f9, unk_0fa, unk_0fb, unk_0fc, unk_0fd, unk_0fe; /* +$F7..+$FE: not known yet */
+    UBYTE unk_0ff, unk_100, unk_101, unk_102, unk_103, unk_104, unk_105, unk_106; /* +$FF..+$106: not known yet */
+    UBYTE unk_107, unk_108, unk_109, unk_10a, unk_10b, unk_10c, unk_10d, unk_10e; /* +$107..+$10E: not known yet */
+    UBYTE unk_10f, unk_110, unk_111, unk_112, unk_113, unk_114, unk_115, unk_116; /* +$10F..+$116: not known yet */
+    UBYTE unk_117, unk_118, unk_119, unk_11a, unk_11b, unk_11c, unk_11d, unk_11e; /* +$117..+$11E: not known yet */
+    UBYTE unk_11f, unk_120, unk_121, unk_122, unk_123, unk_124, unk_125, unk_126; /* +$11F..+$126: not known yet */
+    UBYTE unk_127, unk_128, unk_129, unk_12a, unk_12b, unk_12c, unk_12d, unk_12e; /* +$127..+$12E: not known yet */
+    UBYTE unk_12f, unk_130, unk_131, unk_132, unk_133, unk_134, unk_135, unk_136; /* +$12F..+$136: not known yet */
+    UBYTE unk_137, unk_138, unk_139, unk_13a, unk_13b, unk_13c, unk_13d, unk_13e; /* +$137..+$13E: not known yet */
+    UBYTE unk_13f, unk_140, unk_141, unk_142, unk_143, unk_144, unk_145, unk_146; /* +$13F..+$146: not known yet */
+    UBYTE unk_147, unk_148, unk_149, unk_14a, unk_14b, unk_14c, unk_14d, unk_14e; /* +$147..+$14E: not known yet */
+    UBYTE unk_14f, unk_150, unk_151, unk_152, unk_153, unk_154, unk_155, unk_156; /* +$14F..+$156: not known yet */
+    UBYTE unk_157, unk_158, unk_159, unk_15a, unk_15b, unk_15c, unk_15d, unk_15e; /* +$157..+$15E: not known yet */
+    UBYTE unk_15f, unk_160, unk_161, unk_162, unk_163, unk_164, unk_165, unk_166; /* +$15F..+$166: not known yet */
+    UBYTE unk_167, unk_168, unk_169, unk_16a, unk_16b, unk_16c, unk_16d, unk_16e; /* +$167..+$16E: not known yet */
+    UBYTE unk_16f, unk_170, unk_171, unk_172, unk_173, unk_174, unk_175, unk_176; /* +$16F..+$176: not known yet */
+    UBYTE unk_177, unk_178, unk_179, unk_17a, unk_17b, unk_17c, unk_17d, unk_17e; /* +$177..+$17E: not known yet */
+    UBYTE unk_17f, unk_180, unk_181, unk_182, unk_183, unk_184, unk_185, unk_186; /* +$17F..+$186: not known yet */
+    UBYTE unk_187, unk_188, unk_189, unk_18a, unk_18b, unk_18c, unk_18d, unk_18e; /* +$187..+$18E: not known yet */
+    UBYTE unk_18f, unk_190, unk_191, unk_192, unk_193, unk_194, unk_195, unk_196; /* +$18F..+$196: not known yet */
+    UBYTE unk_197, unk_198, unk_199, unk_19a, unk_19b, unk_19c, unk_19d, unk_19e; /* +$197..+$19E: not known yet */
+    UBYTE unk_19f, unk_1a0, unk_1a1, unk_1a2, unk_1a3, unk_1a4, unk_1a5, unk_1a6; /* +$19F..+$1A6: not known yet */
+    UBYTE unk_1a7, unk_1a8, unk_1a9, unk_1aa, unk_1ab, unk_1ac, unk_1ad, unk_1ae; /* +$1A7..+$1AE: not known yet */
+    UBYTE unk_1af, unk_1b0, unk_1b1, unk_1b2, unk_1b3, unk_1b4, unk_1b5, unk_1b6; /* +$1AF..+$1B6: not known yet */
+    UBYTE unk_1b7, unk_1b8, unk_1b9, unk_1ba, unk_1bb, unk_1bc, unk_1bd, unk_1be; /* +$1B7..+$1BE: not known yet */
+    UBYTE unk_1bf, unk_1c0, unk_1c1, unk_1c2, unk_1c3, unk_1c4, unk_1c5, unk_1c6; /* +$1BF..+$1C6: not known yet */
+    UBYTE unk_1c7, unk_1c8, unk_1c9, unk_1ca, unk_1cb, unk_1cc, unk_1cd, unk_1ce; /* +$1C7..+$1CE: not known yet */
+    UBYTE unk_1cf, unk_1d0, unk_1d1, unk_1d2, unk_1d3, unk_1d4, unk_1d5, unk_1d6; /* +$1CF..+$1D6: not known yet */
+    UBYTE unk_1d7, unk_1d8, unk_1d9, unk_1da, unk_1db, unk_1dc, unk_1dd, unk_1de; /* +$1D7..+$1DE: not known yet */
+    UBYTE unk_1df, unk_1e0, unk_1e1, unk_1e2, unk_1e3, unk_1e4, unk_1e5, unk_1e6; /* +$1DF..+$1E6: not known yet */
+    UBYTE unk_1e7, unk_1e8, unk_1e9, unk_1ea, unk_1eb, unk_1ec, unk_1ed, unk_1ee; /* +$1E7..+$1EE: not known yet */
+    UBYTE unk_1ef, unk_1f0, unk_1f1, unk_1f2, unk_1f3, unk_1f4, unk_1f5, unk_1f6; /* +$1EF..+$1F6: not known yet */
+    UBYTE unk_1f7, unk_1f8, unk_1f9, unk_1fa, unk_1fb, unk_1fc, unk_1fd, unk_1fe; /* +$1F7..+$1FE: not known yet */
+    UBYTE unk_1ff, unk_200, unk_201, unk_202, unk_203, unk_204, unk_205, unk_206; /* +$1FF..+$206: not known yet */
+    UBYTE unk_207, unk_208, unk_209, unk_20a, unk_20b, unk_20c, unk_20d, unk_20e; /* +$207..+$20E: not known yet */
+    UBYTE unk_20f, unk_210, unk_211, unk_212, unk_213, unk_214, unk_215, unk_216; /* +$20F..+$216: not known yet */
+    UBYTE unk_217, unk_218, unk_219, unk_21a, unk_21b, unk_21c, unk_21d, unk_21e; /* +$217..+$21E: not known yet */
+    UBYTE unk_21f, unk_220, unk_221, unk_222, unk_223, unk_224, unk_225, unk_226; /* +$21F..+$226: not known yet */
+    UBYTE unk_227, unk_228, unk_229, unk_22a, unk_22b, unk_22c, unk_22d, unk_22e; /* +$227..+$22E: not known yet */
+    UBYTE unk_22f, unk_230, unk_231, unk_232, unk_233, unk_234, unk_235, unk_236; /* +$22F..+$236: not known yet */
+    UBYTE unk_237, unk_238, unk_239, unk_23a, unk_23b, unk_23c, unk_23d, unk_23e; /* +$237..+$23E: not known yet */
+    UBYTE unk_23f, unk_240, unk_241, unk_242, unk_243, unk_244, unk_245, unk_246; /* +$23F..+$246: not known yet */
+    UBYTE unk_247, unk_248, unk_249, unk_24a, unk_24b, unk_24c, unk_24d, unk_24e; /* +$247..+$24E: not known yet */
+    UBYTE unk_24f, unk_250, unk_251, unk_252, unk_253, unk_254, unk_255, unk_256; /* +$24F..+$256: not known yet */
+    UBYTE unk_257, unk_258, unk_259, unk_25a, unk_25b, unk_25c, unk_25d, unk_25e; /* +$257..+$25E: not known yet */
+    UBYTE unk_25f, unk_260, unk_261, unk_262, unk_263, unk_264, unk_265, unk_266; /* +$25F..+$266: not known yet */
+    UBYTE unk_267, unk_268, unk_269, unk_26a, unk_26b, unk_26c, unk_26d, unk_26e; /* +$267..+$26E: not known yet */
+    UBYTE unk_26f, unk_270, unk_271, unk_272, unk_273, unk_274, unk_275, unk_276; /* +$26F..+$276: not known yet */
+    UBYTE unk_277, unk_278, unk_279, unk_27a, unk_27b, unk_27c, unk_27d, unk_27e; /* +$277..+$27E: not known yet */
+    UBYTE unk_27f, unk_280, unk_281, unk_282, unk_283, unk_284, unk_285, unk_286; /* +$27F..+$286: not known yet */
+    UBYTE unk_287, unk_288, unk_289, unk_28a, unk_28b, unk_28c, unk_28d, unk_28e; /* +$287..+$28E: not known yet */
+    UBYTE unk_28f, unk_290, unk_291, unk_292, unk_293, unk_294, unk_295, unk_296; /* +$28F..+$296: not known yet */
+    UBYTE unk_297, unk_298, unk_299, unk_29a, unk_29b, unk_29c, unk_29d, unk_29e; /* +$297..+$29E: not known yet */
+    UBYTE unk_29f, unk_2a0, unk_2a1, unk_2a2, unk_2a3, unk_2a4, unk_2a5, unk_2a6; /* +$29F..+$2A6: not known yet */
+    UBYTE unk_2a7, unk_2a8, unk_2a9, unk_2aa, unk_2ab, unk_2ac, unk_2ad, unk_2ae; /* +$2A7..+$2AE: not known yet */
+    UBYTE unk_2af, unk_2b0, unk_2b1, unk_2b2, unk_2b3, unk_2b4, unk_2b5, unk_2b6; /* +$2AF..+$2B6: not known yet */
+    UBYTE unk_2b7, unk_2b8, unk_2b9, unk_2ba, unk_2bb, unk_2bc, unk_2bd, unk_2be; /* +$2B7..+$2BE: not known yet */
+    UBYTE unk_2bf, unk_2c0, unk_2c1, unk_2c2, unk_2c3, unk_2c4, unk_2c5, unk_2c6; /* +$2BF..+$2C6: not known yet */
+    UBYTE unk_2c7, unk_2c8, unk_2c9, unk_2ca, unk_2cb, unk_2cc, unk_2cd, unk_2ce; /* +$2C7..+$2CE: not known yet */
+    UBYTE unk_2cf, unk_2d0, unk_2d1, unk_2d2, unk_2d3, unk_2d4, unk_2d5, unk_2d6; /* +$2CF..+$2D6: not known yet */
+    UBYTE unk_2d7, unk_2d8, unk_2d9, unk_2da, unk_2db, unk_2dc, unk_2dd, unk_2de; /* +$2D7..+$2DE: not known yet */
+    UBYTE unk_2df, unk_2e0, unk_2e1, unk_2e2, unk_2e3, unk_2e4, unk_2e5, unk_2e6; /* +$2DF..+$2E6: not known yet */
+    UBYTE unk_2e7, unk_2e8, unk_2e9, unk_2ea, unk_2eb, unk_2ec, unk_2ed, unk_2ee; /* +$2E7..+$2EE: not known yet */
+    UBYTE unk_2ef, unk_2f0, unk_2f1, unk_2f2, unk_2f3, unk_2f4, unk_2f5, unk_2f6; /* +$2EF..+$2F6: not known yet */
+    UBYTE unk_2f7, unk_2f8, unk_2f9, unk_2fa, unk_2fb, unk_2fc, unk_2fd, unk_2fe; /* +$2F7..+$2FE: not known yet */
+    UBYTE unk_2ff, unk_300, unk_301, unk_302, unk_303, unk_304, unk_305, unk_306; /* +$2FF..+$306: not known yet */
+    UBYTE unk_307, unk_308, unk_309, unk_30a, unk_30b, unk_30c, unk_30d, unk_30e; /* +$307..+$30E: not known yet */
+    UBYTE unk_30f, unk_310, unk_311, unk_312, unk_313, unk_314, unk_315, unk_316; /* +$30F..+$316: not known yet */
+    UBYTE unk_317, unk_318, unk_319, unk_31a, unk_31b, unk_31c, unk_31d, unk_31e; /* +$317..+$31E: not known yet */
+    UBYTE unk_31f, unk_320, unk_321, unk_322, unk_323, unk_324, unk_325, unk_326; /* +$31F..+$326: not known yet */
+    UBYTE unk_327, unk_328, unk_329, unk_32a, unk_32b, unk_32c, unk_32d, unk_32e; /* +$327..+$32E: not known yet */
+    UBYTE unk_32f, unk_330, unk_331, unk_332, unk_333, unk_334, unk_335, unk_336; /* +$32F..+$336: not known yet */
+    UBYTE unk_337, unk_338, unk_339, unk_33a, unk_33b, unk_33c, unk_33d, unk_33e; /* +$337..+$33E: not known yet */
+    UBYTE unk_33f, unk_340, unk_341, unk_342, unk_343, unk_344, unk_345, unk_346; /* +$33F..+$346: not known yet */
+    UBYTE unk_347, unk_348, unk_349, unk_34a, unk_34b, unk_34c, unk_34d, unk_34e; /* +$347..+$34E: not known yet */
+    UBYTE unk_34f, unk_350, unk_351, unk_352, unk_353, unk_354, unk_355, unk_356; /* +$34F..+$356: not known yet */
+    UBYTE unk_357, unk_358, unk_359, unk_35a, unk_35b, unk_35c, unk_35d, unk_35e; /* +$357..+$35E: not known yet */
+    UBYTE unk_35f, unk_360, unk_361, unk_362, unk_363, unk_364, unk_365, unk_366; /* +$35F..+$366: not known yet */
+    UBYTE unk_367, unk_368, unk_369, unk_36a, unk_36b, unk_36c, unk_36d, unk_36e; /* +$367..+$36E: not known yet */
+    UBYTE unk_36f, unk_370, unk_371, unk_372, unk_373, unk_374, unk_375, unk_376; /* +$36F..+$376: not known yet */
+    UBYTE unk_377, unk_378, unk_379, unk_37a, unk_37b, unk_37c, unk_37d, unk_37e; /* +$377..+$37E: not known yet */
+    UBYTE unk_37f, unk_380, unk_381, unk_382, unk_383, unk_384, unk_385, unk_386; /* +$37F..+$386: not known yet */
+    UBYTE unk_387, unk_388, unk_389, unk_38a, unk_38b, unk_38c, unk_38d, unk_38e; /* +$387..+$38E: not known yet */
+    UBYTE unk_38f, unk_390, unk_391, unk_392, unk_393, unk_394, unk_395, unk_396; /* +$38F..+$396: not known yet */
+    UBYTE unk_397, unk_398, unk_399, unk_39a, unk_39b, unk_39c, unk_39d, unk_39e; /* +$397..+$39E: not known yet */
+    UBYTE unk_39f, unk_3a0, unk_3a1, unk_3a2, unk_3a3, unk_3a4, unk_3a5, unk_3a6; /* +$39F..+$3A6: not known yet */
+    UBYTE unk_3a7, unk_3a8, unk_3a9, unk_3aa, unk_3ab, unk_3ac, unk_3ad, unk_3ae; /* +$3A7..+$3AE: not known yet */
+    UBYTE unk_3af, unk_3b0, unk_3b1, unk_3b2, unk_3b3, unk_3b4, unk_3b5, unk_3b6; /* +$3AF..+$3B6: not known yet */
+    UBYTE unk_3b7, unk_3b8, unk_3b9, unk_3ba, unk_3bb, unk_3bc, unk_3bd, unk_3be; /* +$3B7..+$3BE: not known yet */
+    UBYTE unk_3bf, unk_3c0, unk_3c1, unk_3c2, unk_3c3, unk_3c4, unk_3c5, unk_3c6; /* +$3BF..+$3C6: not known yet */
+    UBYTE unk_3c7, unk_3c8, unk_3c9, unk_3ca, unk_3cb, unk_3cc, unk_3cd, unk_3ce; /* +$3C7..+$3CE: not known yet */
+    UBYTE unk_3cf, unk_3d0, unk_3d1, unk_3d2, unk_3d3, unk_3d4, unk_3d5, unk_3d6; /* +$3CF..+$3D6: not known yet */
+    UBYTE unk_3d7, unk_3d8, unk_3d9, unk_3da, unk_3db, unk_3dc, unk_3dd, unk_3de; /* +$3D7..+$3DE: not known yet */
+    UBYTE unk_3df, unk_3e0, unk_3e1, unk_3e2, unk_3e3, unk_3e4, unk_3e5, unk_3e6; /* +$3DF..+$3E6: not known yet */
+    UBYTE unk_3e7, unk_3e8, unk_3e9, unk_3ea, unk_3eb, unk_3ec, unk_3ed, unk_3ee; /* +$3E7..+$3EE: not known yet */
+    UBYTE unk_3ef, unk_3f0, unk_3f1, unk_3f2, unk_3f3, unk_3f4, unk_3f5, unk_3f6; /* +$3EF..+$3F6: not known yet */
+    UBYTE unk_3f7, unk_3f8, unk_3f9, unk_3fa, unk_3fb, unk_3fc, unk_3fd, unk_3fe; /* +$3F7..+$3FE: not known yet */
+    UBYTE unk_3ff, unk_400, unk_401;      /* +$3FF..+$401: not known yet */
+};
+
+/* User interface gadget (GadgetTable, $20 bytes each): the handler of its class receives the messages (1 draw, 2 click, ...). ($20 bytes) */
+struct Gadget {
+    ULONG handler;                    /* +$00: message handler (function) */
+    ULONG callback;                   /* +$04: callback of the owner (function) */
+    ULONG value;                      /* +$08: pointer to the value it edits */
+    UBYTE unk_00c, unk_00d, unk_00e, unk_00f; /* +$0C..+$0F: not known yet */
+    WORD x;                           /* +$10: left (virtual coordinates) */
+    WORD y;                           /* +$12: top */
+    UBYTE unk_014, unk_015;              /* +$14..+$15: not known yet */
+    WORD width;                       /* +$16: width */
+    WORD height;                      /* +$18: height */
+    UWORD image;                      /* +$1A: image / text attribute */
+    UBYTE flags;                      /* +$1C: $80 to be redrawn, $40 vertical, bits 0..3 state */
+    UBYTE unk_01d, unk_01e;              /* +$1D..+$1E: not known yet */
+    UBYTE colour;                     /* +$1F: colour (0: $F0 default) */
 };
 
 #define AB_STR           0   /* Player.ability[]: strength */

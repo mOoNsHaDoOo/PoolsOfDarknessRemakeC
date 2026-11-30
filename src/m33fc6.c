@@ -271,21 +271,21 @@ void FUN_34d44(UBYTE *p1,WORD p2)
   p1_00 = *(WORD *)(p1 + 10);
   p2_00 = *(WORD *)(p1 + 0xc);
   FUN_345aa(p1);
-  FUN_587c6(5);
+  AddUiGadget(5);
   if (*(WORD *)(p1 + 8) == 1) {
-    FUN_587c6(1);
+    AddUiGadget(1);
   }
   else if (*(WORD *)(p1 + 8) == 2) {
     if (iVar1 < 7) {
-      FUN_587c6(8);
+      AddUiGadget(8);
     }
     else if ((iVar1 < 7) || (0xc < iVar1)) {
       if (0xc < iVar1) {
-        FUN_587c6(8);
+        AddUiGadget(8);
       }
     }
     else {
-      FUN_587c6(8);
+      AddUiGadget(8);
     }
   }
   FUN_345ec(p1_00,p2_00,(WORD)(BYTE)p2,p1);

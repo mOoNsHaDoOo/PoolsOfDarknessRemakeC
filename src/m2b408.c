@@ -8,7 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71ba0;
 extern volatile LONG DAT_73796;
-extern volatile LONG DAT_757ac;
 extern volatile WORD DAT_75b92;
 extern volatile UWORD DAT_75b94;
 extern volatile LONG DAT_75b96;
@@ -32,13 +31,14 @@ extern volatile WORD DAT_775a2;
 extern volatile UWORD DAT_775a4;
 extern volatile LONG DAT_775a6;
 extern volatile UBYTE DAT_779cc;
+extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
 
 /*
- * FUN_2b408   [$2b408, original module m2b408]
+ * RemoveCurrentMember   [$2b408, original module m2b408]
  * called from: AskAreYouSure, EclDump, FUN_16196, FUN_301e4, FUN_36b78, FUN_3dfea, FUN_3ea3a, LoadGameMenu
  */
-void FUN_2b408(WORD p1,WORD p2)
+void RemoveCurrentMember(WORD p1,WORD p2)
 
 {
   Player *pPVar1;
@@ -54,7 +54,7 @@ void FUN_2b408(WORD p1,WORD p2)
       FreePlayer((LONG)&CurrentPlayer);
       CurrentPlayer = pPVar1;
       if ((BYTE)p1 == '\0') {
-        *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + -1;
+        GameVars->party_count--;
       }
     }
     else {
@@ -69,7 +69,7 @@ void FUN_2b408(WORD p1,WORD p2)
         FreePlayer((LONG)&CurrentPlayer);
         CurrentPlayer = pPVar1;
         if ((BYTE)p1 == '\0') {
-          *(BYTE *)(DAT_757ac + 0x20) = *(BYTE *)(DAT_757ac + 0x20) + -1;
+          GameVars->party_count--;
         }
       }
     }

@@ -70,7 +70,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4892e   [$4892e]
-; called from: $706d4, _EclProgram, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_3da52, _FUN_4bd9a ...
+; called from: $706d4, _EclProgram, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_3da52, _LoadAreaMap ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4892e:
@@ -187,7 +187,7 @@ _FUN_48cbc:
 	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
 	lea	10(sp),sp
 _LAB_48d9e:
-	jsr	_ALV_70a14(a4)                     ; far call -> _FUN_55110
+	jsr	_ALV_70a14(a4)                     ; far call -> _ResetClipRect
 	movem.l	(sp)+,d2-d5
 	unlk	a5
 	rts

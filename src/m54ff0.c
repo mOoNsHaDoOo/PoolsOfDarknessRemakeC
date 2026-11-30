@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD ClipBottom;
+extern volatile UWORD ClipLeft;
+extern volatile WORD ClipRight;
+extern volatile UWORD ClipTop;
 extern volatile BYTE DAT_73e12;
 extern volatile UBYTE DAT_73e1c;
 extern volatile UBYTE DAT_73e25;
 extern volatile UBYTE DAT_755bc;
 extern volatile BYTE DAT_755bd;
 extern volatile BYTE DAT_755be;
-extern volatile WORD DAT_77de8;
-extern volatile UWORD DAT_77dea;
-extern volatile WORD DAT_77dec;
-extern volatile UWORD DAT_77dee;
 extern volatile ULONG FileHandles;
 extern __far BYTE LAB_55b48[];
 extern __far BYTE LAB_55b4b[];
@@ -83,23 +83,23 @@ WORD FUN_55064(void)
 }
 
 /*
- * FUN_55110   [$55110, original module m54ff0]
- * called from: ClearStatusLine, FUN_38244, FUN_48b0e, FUN_48cbc, FUN_49334, FUN_49488, FUN_497c4, FUN_4b374 ...
+ * ResetClipRect   [$55110, original module m54ff0]
+ * called from: ClearStatusLine, Draw3DView, FUN_38244, FUN_48b0e, FUN_48cbc, FUN_49334, FUN_49488, FUN_497c4 ...
  */
-void FUN_55110(void)
+void ResetClipRect(void)
 
 {
-  DAT_77dee = 0;
-  DAT_77dea = 0;
-  DAT_77de8 = FUN_53f12();
-  DAT_77dec = FUN_53f18();
+  ClipLeft = 0;
+  ClipTop = 0;
+  ClipBottom = ScreenHeight();
+  ClipRight = ScreenWidth();
   return;
 }
 
 /*
- * FUN_55200   [$55200, original module m54ff0]
+ * ReverseBits   [$55200, original module m54ff0]
  */
-WORD FUN_55200(LONG p1)
+WORD ReverseBits(LONG p1)
 
 {
   WORD iVar1;
@@ -119,7 +119,7 @@ WORD FUN_55200(LONG p1)
 
 /*
  * MoveMem   [$553a0, original module m54ff0]
- * called from: FUN_12372, FUN_1cf8c, FUN_1d9a4, FUN_26eea, FUN_2c57e, FUN_2c5e8, FUN_2c6f0, FUN_2c76c ...
+ * called from: CopyHiddenScreen, DrawPicture, FUN_12372, FUN_1cf8c, FUN_1d9a4, FUN_26eea, FUN_2c57e, FUN_2c5e8 ...
  */
 void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 
@@ -129,20 +129,20 @@ void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 }
 
 /*
- * FUN_5563a   [$5563a, original module m54ff0]
+ * SwapWord   [$5563a, original module m54ff0]
  * called from: ReadMonsterRecord
  */
-WORD FUN_5563a(WORD p1)
+WORD SwapWord(WORD p1)
 
 {
   return p1 << 8 | (UWORD)p1 >> 8;
 }
 
 /*
- * FUN_55642   [$55642, original module m54ff0]
+ * SwapLong   [$55642, original module m54ff0]
  * called from: ReadMonsterRecord
  */
-LONG FUN_55642(LONG p1)
+LONG SwapLong(LONG p1)
 
 {
   UWORD uVar1;
@@ -152,10 +152,10 @@ LONG FUN_55642(LONG p1)
 }
 
 /*
- * FUN_5564e   [$5564e, original module m54ff0]
+ * ReverseBytes   [$5564e, original module m54ff0]
  * called from: FUN_5093a
  */
-void FUN_5564e(UBYTE *p1,WORD p2)
+void ReverseBytes(UBYTE *p1,WORD p2)
 
 {
   UBYTE bVar1;

@@ -8,8 +8,8 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71329;
 extern UBYTE DAT_71480;
-extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_77703;
+extern volatile BYTE GameMode;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_322fc[];
 extern __far BYTE LAB_32309[];
@@ -154,7 +154,7 @@ void FUN_3212a(Player *p1)
         ShowStatus(p1_00);
         break;
       case 3:
-        if ((DAT_75b12 != 5) || (CurrentPlayer->auto_control == 0)) {
+        if ((GameMode != 5) || (CurrentPlayer->auto_control == 0)) {
           ShowStatus((LONG)LAB_32326 /* "Your hands are full!" */);
         }
         break;

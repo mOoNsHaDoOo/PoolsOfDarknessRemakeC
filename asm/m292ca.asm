@@ -53,9 +53,9 @@
 	xref	_ALV_7072c
 	xref	_ALV_70a26
 	xref	_ALV_70a8c
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
-	xref	_DAT_75b12
+	xref	_DirDX
+	xref	_DirDY
+	xref	_GameMode
 	xref	_Combatants
 	xref	_ItemTypes
 	xref	_DAT_77940
@@ -546,7 +546,7 @@ _PrintPlayerName:
 _LAB_29cf8:
 	cmpi.b	#1,95(a2)
 	bne.w	_LAB_29d0c
-	cmpi.b	#5,_DAT_75b12(a4)
+	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_29d0c
 	moveq	#9,d2
 	bra.w	_LAB_29d18
@@ -833,7 +833,7 @@ _LAB_2a0d4:
 	lea	-148(a5),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	movea.w	d1,a2
@@ -842,7 +842,7 @@ _LAB_2a0d4:
 	lea	-148(a5),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	movea.w	d1,a3
@@ -1037,7 +1037,7 @@ _LAB_2a316:
 	lea	-148(a5),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	neg.w	d1
@@ -1047,7 +1047,7 @@ _LAB_2a316:
 	lea	-148(a5),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	neg.w	d1

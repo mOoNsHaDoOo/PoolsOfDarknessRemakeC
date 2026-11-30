@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG Combatants;
+extern volatile LONG Combatants;
 extern UBYTE * volatile DAT_733ee;
 extern UBYTE * volatile DAT_733f2;
 extern UBYTE * volatile DAT_734be;
 extern UBYTE * volatile DAT_7354e;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_75e26;
 extern volatile BYTE DAT_76962;
 extern volatile UBYTE DAT_76d45;
+extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1a404[];
 extern volatile UBYTE MenuEntries;
 extern Player * volatile PartyList;
@@ -137,7 +137,7 @@ BYTE FUN_1a1f4(Player *p1,Player *p2)
     else {
       cVar3 = 1;
       DAT_76d45 = 1;
-      *(UBYTE *)(DAT_757ac + 0x36) = 1;
+      GameVars->unk_036 = 1;
       FUN_2a872();
     }
   }

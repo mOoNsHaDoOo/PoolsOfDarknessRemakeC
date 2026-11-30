@@ -22,6 +22,7 @@
 	xdef	_ALV_70762
 	xdef	_ALV_70768
 	xdef	_ALV_7076e
+	xdef	_ALV_7077a
 	xdef	_ALV_70780
 	xdef	_ALV_7078c
 	xdef	_ALV_70798
@@ -66,16 +67,16 @@
 	xref	_FUN_49d3a
 	xref	_FUN_4a02a
 	xref	_FUN_4ab7c
-	xref	_FUN_4adca
-	xref	_FUN_4ade6
-	xref	_FUN_4b094
-	xref	_FUN_4b1de
-	xref	_FUN_4b2f8
-	xref	_FUN_4b374
-	xref	_FUN_4bcde
-	xref	_FUN_4bcf6
-	xref	_FUN_4bd9a
-	xref	_FUN_4be54
+	xref	_AllocViewMemory
+	xref	_SetSkyGround
+	xref	_CanMove
+	xref	_WallType
+	xref	_SquareFlags
+	xref	_Draw3DView
+	xref	_FreeBackdrop
+	xref	_LoadWallSet
+	xref	_LoadAreaMap
+	xref	_ComputeSpellSlots
 	xref	_FUN_4c210
 	xref	_FUN_4c462
 	xref	_ComputeSavingThrows
@@ -148,25 +149,25 @@ _ALV_7076e:
 _ALV_70774:
 	jmp	_FUN_4ab7c
 _ALV_7077a:
-	jmp	_FUN_4adca
+	jmp	_AllocViewMemory
 _ALV_70780:
-	jmp	_FUN_4ade6
+	jmp	_SetSkyGround
 _ALV_70786:
-	jmp	_FUN_4b094
+	jmp	_CanMove
 _ALV_7078c:
-	jmp	_FUN_4b1de
+	jmp	_WallType
 _ALV_70792:
-	jmp	_FUN_4b2f8
+	jmp	_SquareFlags
 _ALV_70798:
-	jmp	_FUN_4b374
+	jmp	_Draw3DView
 _ALV_7079e:
-	jmp	_FUN_4bcde
+	jmp	_FreeBackdrop
 _ALV_707a4:
-	jmp	_FUN_4bcf6
+	jmp	_LoadWallSet
 _ALV_707aa:
-	jmp	_FUN_4bd9a
+	jmp	_LoadAreaMap
 _ALV_707b0:
-	jmp	_FUN_4be54
+	jmp	_ComputeSpellSlots
 _ALV_707b6:
 	jmp	_FUN_4c210
 _ALV_707bc:

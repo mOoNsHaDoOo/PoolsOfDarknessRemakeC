@@ -43,7 +43,7 @@
 	xref	_DAT_757a2
 	xref	_DAT_757c6
 	xref	_MenuEntries
-	xref	_DAT_75b12
+	xref	_GameMode
 	xref	_DAT_75b40
 	xref	_DAT_76951
 	xref	_DAT_77435
@@ -68,7 +68,7 @@ _FUN_38cec:
 	pea	-24(a5)
 	pea	-22(a5)
 	move.w	#7,-(sp)
-	jsr	_ALV_70b8e(a4)                     ; far call -> _FUN_59c72
+	jsr	_ALV_70b8e(a4)                     ; far call -> _GetMouseClick
 	clr.b	_DAT_72360(a4)
 	tst.b	_DAT_77aba(a4)
 	lea	10(sp),sp
@@ -113,7 +113,7 @@ _LAB_38d66:
 _LAB_38d88:
 	jsr	_ALV_70864(a4)                     ; far call -> _FUN_4e29c
 	move.b	d0,d7
-	jsr	_ALV_70b5e(a4)                     ; far call -> _FUN_58a8a
+	jsr	_ALV_70b5e(a4)                     ; far call -> _WaitGadgetEvent
 	move.w	d0,d5
 	tst.b	d7
 	bne.w	_LAB_38e74
@@ -126,7 +126,7 @@ _LAB_38d88:
 	cmpi.w	#$c,_DAT_7235e(a4)
 	bne.w	_LAB_38e74
 _LAB_38dbc:
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	bne.w	_LAB_38de4
 	cmpi.b	#$79,_DAT_76951(a4)
 	bne.w	_LAB_38de4
@@ -174,7 +174,7 @@ _LAB_38e32:
 	move.b	#1,_DAT_72360(a4)
 	bra.w	_LAB_38e7a
 _LAB_38e4c:
-	cmpi.b	#3,_DAT_75b12(a4)
+	cmpi.b	#3,_GameMode(a4)
 	bne.w	_LAB_38e74
 	cmpi.b	#$79,_DAT_76951(a4)
 	bne.w	_LAB_38e74
@@ -429,7 +429,7 @@ _FUN_391e8:
 	move.b	#1,_DAT_72363(a4)
 	move.w	#$14,-(sp)
 	move.w	6(sp),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	moveq	#1,d0
 	addq.w	#4,sp
 _LAB_39206:
@@ -462,7 +462,7 @@ _LAB_39208:
 _FUN_39b4e:
 	move.w	#4,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _FUN_58cf0
+	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	moveq	#1,d0
 	addq.w	#4,sp
 	rts

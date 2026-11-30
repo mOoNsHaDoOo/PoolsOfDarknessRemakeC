@@ -20,8 +20,8 @@
 	xref	_ALV_70714
 	xref	_ALV_7072c
 	xref	_ALV_70768
-	xref	_DAT_71c2c
-	xref	_DAT_71c35
+	xref	_DirDX
+	xref	_DirDY
 	xref	_DAT_71c3a
 	xref	_DAT_71dc7
 	xref	_CurrentPlayer
@@ -117,7 +117,7 @@ _LAB_4100c:
 	ext.w	d0
 	moveq	#0,d1
 	move.b	d7,d1
-	lea	_DAT_71c2c(a4),a0
+	lea	_DirDX(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	move.w	d0,d3
@@ -127,7 +127,7 @@ _LAB_4100c:
 	ext.w	d0
 	moveq	#0,d1
 	move.b	d7,d1
-	lea	_DAT_71c35(a4),a0
+	lea	_DirDY(a4),a0
 	move.b	0(a0,d1.w),d1
 	ext.w	d1
 	move.w	d0,d4

@@ -41,7 +41,7 @@
 	xref	_ALV_705d0
 	xref	_ALV_706cc
 	xref	_ALV_70be8
-	xref	_DAT_757ac
+	xref	_GameVars
 	xref	_DAT_757b0
 	xref	_DAT_75e24
 	xref	_DAT_76ad4
@@ -109,7 +109,7 @@ _LAB_2e61d	equ	_FUN_2e61c+1
 ;----------------------------------------------------------------------
 _EclPrint:
 	movem.l	d2,-(sp)
-	movea.l	_DAT_757ac(a4),a0
+	movea.l	_GameVars(a4),a0
 	move.b	57(a0),d2
 	tst.b	d2
 	beq.w	_LAB_2e634

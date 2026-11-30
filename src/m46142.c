@@ -197,7 +197,7 @@ void FUN_46bec(UBYTE *p1,WORD p2,WORD p3)
 
 /*
  * FUN_46c60   [$46c60, original module m46142]
- * called from: FUN_1349a, FUN_1c9f0, FUN_1cd14, FUN_2b408
+ * called from: FUN_1349a, FUN_1c9f0, FUN_1cd14, RemoveCurrentMember
  */
 void FUN_46c60(WORD p1)
 

@@ -8,10 +8,7 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7358e;
-extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_75b12;
-extern volatile UBYTE DAT_75f24;
 extern volatile WORD DAT_75f2c;
 extern UBYTE DAT_76c40;
 extern volatile UBYTE DAT_77929;
@@ -28,6 +25,9 @@ extern volatile UBYTE DAT_779f7;
 extern volatile UBYTE DAT_77a3c;
 extern volatile LONG DAT_77d78;
 extern volatile LONG DAT_77d7c;
+extern volatile UBYTE GameMode;
+extern volatile GameVars * GameVars;
+extern volatile UBYTE SquareFlagsHere;
 
 /*
  * FUN_4ab7c   [$4ab7c, original module m4aa02]
@@ -39,7 +39,7 @@ void FUN_4ab7c(void)
   UBYTE bVar1;
   UBYTE bVar2;
   
-  DAT_75b12 = 1;
+  GameMode = 1;
   DAT_779bf = 0;
   FUN_2ac02();
   DAT_779bf = 1;
@@ -81,10 +81,10 @@ void FUN_4ab7c(void)
 }
 
 /*
- * FUN_4ac54   [$4ac54, original module m4aa02]
- * called from: FUN_4b374
+ * DrawOverheadMap   [$4ac54, original module m4aa02]
+ * called from: Draw3DView
  */
-void FUN_4ac54(WORD p1,WORD p2,WORD p3)
+void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -106,19 +106,19 @@ void FUN_4ac54(WORD p1,WORD p2,WORD p3)
     for (cVar6 = '\0'; cVar6 < 11; cVar6++) {
       cVar5 = (BYTE)sVar2 + cVar6;
       p3_00 = 0x100;
-      cVar4 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,0);
+      cVar4 = WallType((WORD)cVar5,(WORD)cVar1,0);
       if (cVar4 != '\0') {
         p3_00 = 0x101;
       }
-      cVar4 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,2);
+      cVar4 = WallType((WORD)cVar5,(WORD)cVar1,2);
       if (cVar4 != '\0') {
         p3_00 += 2;
       }
-      cVar4 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,4);
+      cVar4 = WallType((WORD)cVar5,(WORD)cVar1,4);
       if (cVar4 != '\0') {
         p3_00 += 4;
       }
-      cVar5 = FUN_4b1de((WORD)cVar5,(WORD)cVar1,6);
+      cVar5 = WallType((WORD)cVar5,(WORD)cVar1,6);
       if (cVar5 != '\0') {
         p3_00 += 8;
       }
@@ -132,10 +132,10 @@ void FUN_4ac54(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_4adca   [$4adca, original module m4aa02]
+ * AllocViewMemory   [$4adca, original module m4aa02]
  * called from: FUN_2d7f2
  */
-void FUN_4adca(void)
+void AllocViewMemory(void)
 
 {
   DAT_77d78 = FUN_55b54(0x924);
@@ -144,10 +144,10 @@ void FUN_4adca(void)
 }
 
 /*
- * FUN_4ade6   [$4ade6, original module m4aa02]
+ * SetSkyGround   [$4ade6, original module m4aa02]
  * called from: FUN_273d8
  */
-void FUN_4ade6(WORD p1,WORD p2,WORD p3,WORD p4)
+void SetSkyGround(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   DAT_7792c = (UBYTE)p1;
@@ -158,10 +158,10 @@ void FUN_4ade6(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_4ae00   [$4ae00, original module m4aa02]
- * called from: FUN_4b374
+ * DrawSkyGround   [$4ae00, original module m4aa02]
+ * called from: Draw3DView
  */
-void FUN_4ae00(void)
+void DrawSkyGround(void)
 
 {
   BYTE cVar1;
@@ -170,12 +170,12 @@ void FUN_4ae00(void)
   FUN_2c900(2,0x3c,0xb,2,(UWORD)DAT_7792a);
   FUN_2c900(2,0x3e,0xb,0x2a,(UWORD)DAT_77929);
   cVar1 = DAT_779f4;
-  if ((DAT_75f24 & 0x80) == 0) {
+  if ((SquareFlagsHere & 0x80) == 0) {
     DAT_779f5 = DAT_779f4;
     DAT_779f4 = 1;
-    if ((*(BYTE *)(DAT_757ac + 0x3a) == '\0') || (*(BYTE *)(DAT_757ac + 0x3a) == 4)) {
-      if (*(UBYTE *)(DAT_757ac + 8) < 0xe) {
-        if (*(BYTE *)(DAT_757ac + 0x3b) != '\0') {
+    if ((GameVars->unk_03a == 0) || (GameVars->unk_03a == 4)) {
+      if (GameVars->hours < 0xe) {
+        if (GameVars->unk_03b != 0) {
           DAT_779f4 = 3;
         }
       }
@@ -201,7 +201,7 @@ void FUN_4ae00(void)
   }
   else {
     if (DAT_779ec == (UBYTE *)0x0) {
-      FUN_4bc96(DAT_75f2c);
+      LoadBackdrop(DAT_75f2c);
     }
     FUN_2c42e(2,2,1,0,DAT_779ec);
     if (DAT_779f6 == '\0') {

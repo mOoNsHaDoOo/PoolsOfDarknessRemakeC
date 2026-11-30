@@ -5,8 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_71c2c;
-extern volatile UBYTE DAT_71c35;
 extern volatile UBYTE DAT_73814;
 extern volatile UBYTE DAT_7381e;
 extern volatile UBYTE DAT_73828;
@@ -36,12 +34,14 @@ extern volatile BYTE DAT_779f6;
 extern volatile BYTE DAT_779f7;
 extern volatile LONG DAT_77a68;
 extern volatile LONG DAT_77d78;
+extern volatile UBYTE DirDX;
+extern volatile UBYTE DirDY;
 
 /*
- * FUN_4af88   [$4af88, original module m4af88]
- * called from: FUN_4b374
+ * DrawMapSymbol   [$4af88, original module m4af88]
+ * called from: Draw3DView
  */
-void FUN_4af88(WORD p1,WORD p2,WORD p3,WORD p4)
+void DrawMapSymbol(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -71,10 +71,10 @@ void FUN_4af88(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_4b064   [$4b064, original module m4af88]
- * called from: FUN_4b094, FUN_4b1de, FUN_4b2f8, FUN_4b374
+ * InsideArea   [$4b064, original module m4af88]
+ * called from: CanMove, Draw3DView, SquareFlags, WallType
  */
-BYTE FUN_4b064(WORD p1,WORD p2)
+BYTE InsideArea(WORD p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -89,10 +89,10 @@ BYTE FUN_4b064(WORD p1,WORD p2)
 }
 
 /*
- * FUN_4b374   [$4b374, original module m4af88]
- * called from: FUN_20192, FUN_3ca36
+ * Draw3DView   [$4b374, original module m4af88]
+ * called from: FUN_3ca36, RedrawView
  */
-void FUN_4b374(WORD p1,WORD p2,WORD p3)
+void Draw3DView(WORD p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -113,86 +113,86 @@ void FUN_4b374(WORD p1,WORD p2,WORD p3)
   FUN_2c57e((UBYTE *)0x0);
   if (DAT_77432 == '\0') {
     FUN_2c53c(1);
-    FUN_5507a(0x1f4c,0x1f4c,0x1f78,0x1f78);
+    SetClipRect(0x1f4c,0x1f4c,0x1f78,0x1f78);
     DAT_76950 = 0;
-    FUN_4ae00();
+    DrawSkyGround();
     bVar1 = (UBYTE)((ULONG)(LONG)(WORD)((p3 & 0xffU) + 6) % 8);
     bVar2 = (UBYTE)((ULONG)(LONG)(WORD)((p3 & 0xffU) + 4) % 8);
     bVar3 = (UBYTE)((ULONG)(LONG)(WORD)((p3 & 0xffU) + 2) % 8);
     local_11 = 2;
-    local_a = (BYTE)(&DAT_71c2c)[(WORD)(p3 & 0xff)] * 2 + (WORD)(BYTE)p1;
-    local_c = (BYTE)(&DAT_71c35)[(WORD)(p3 & 0xff)] * 2 + (WORD)(BYTE)p2;
+    local_a = (BYTE)(&DirDX)[(WORD)(p3 & 0xff)] * 2 + (WORD)(BYTE)p1;
+    local_c = (BYTE)(&DirDY)[(WORD)(p3 & 0xff)] * 2 + (WORD)(BYTE)p2;
     do {
       if (local_11 == '\0') {
-        iVar6 = local_a + (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1];
-        iVar7 = local_c + (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1];
+        iVar6 = local_a + (BYTE)(&DirDX)[(WORD)(UWORD)bVar1];
+        iVar7 = local_c + (BYTE)(&DirDY)[(WORD)(UWORD)bVar1];
         iVar9 = -7;
         for (bVar8 = 0; bVar8 < 2; bVar8++) {
-          bVar4 = FUN_4b1de(iVar6,iVar7,p3 & 0xff);
+          bVar4 = WallType(iVar6,iVar7,p3 & 0xff);
           if (bVar4 != 0) {
-            FUN_4af88(iVar9 + DAT_7383e,DAT_73852,(UWORD)bVar4,6);
+            DrawMapSymbol(iVar9 + DAT_7383e,DAT_73852,(UWORD)bVar4,6);
           }
-          bVar4 = FUN_4b1de(iVar6,iVar7,(UWORD)bVar1);
+          bVar4 = WallType(iVar6,iVar7,(UWORD)bVar1);
           if ((bVar8 != 0) && (bVar4 != 0)) {
-            FUN_4af88(iVar9 + DAT_73840,DAT_73854,(UWORD)bVar4,7);
+            DrawMapSymbol(iVar9 + DAT_73840,DAT_73854,(UWORD)bVar4,7);
           }
           iVar9 += 7;
-          iVar6 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3] + iVar6;
-          iVar7 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3] + iVar7;
+          iVar6 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar3] + iVar6;
+          iVar7 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar3] + iVar7;
         }
-        iVar6 = local_a + (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3];
-        iVar7 = local_c + (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3];
+        iVar6 = local_a + (BYTE)(&DirDX)[(WORD)(UWORD)bVar3];
+        iVar7 = local_c + (BYTE)(&DirDY)[(WORD)(UWORD)bVar3];
         iVar9 = 7;
         for (bVar8 = 0; bVar8 < 2; bVar8++) {
-          bVar4 = FUN_4b1de(iVar6,iVar7,p3 & 0xff);
+          bVar4 = WallType(iVar6,iVar7,p3 & 0xff);
           if ((bVar8 == 0) && (bVar4 != 0)) {
-            FUN_4af88(iVar9 + DAT_7383e,DAT_73852,(UWORD)bVar4,6);
+            DrawMapSymbol(iVar9 + DAT_7383e,DAT_73852,(UWORD)bVar4,6);
           }
-          bVar4 = FUN_4b1de(iVar6,iVar7,(UWORD)bVar3);
+          bVar4 = WallType(iVar6,iVar7,(UWORD)bVar3);
           if ((bVar8 != 0) && (bVar4 != 0)) {
-            FUN_4af88(iVar9 + DAT_73842,DAT_73856,(UWORD)bVar4,8);
+            DrawMapSymbol(iVar9 + DAT_73842,DAT_73856,(UWORD)bVar4,8);
           }
           iVar9 = iVar9 + -7;
-          iVar6 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1] + iVar6;
-          iVar7 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1] + iVar7;
+          iVar6 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar1] + iVar6;
+          iVar7 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar1] + iVar7;
         }
       }
       else if (local_11 == 1) {
-        iVar6 = (WORD)(BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1] +
-                local_a + (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1];
-        iVar7 = (WORD)(BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1] +
-                local_c + (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1];
+        iVar6 = (WORD)(BYTE)(&DirDX)[(WORD)(UWORD)bVar1] +
+                local_a + (BYTE)(&DirDX)[(WORD)(UWORD)bVar1];
+        iVar7 = (WORD)(BYTE)(&DirDY)[(WORD)(UWORD)bVar1] +
+                local_c + (BYTE)(&DirDY)[(WORD)(UWORD)bVar1];
         iVar9 = -6;
         for (bVar8 = 0; bVar8 < 3; bVar8++) {
-          bVar4 = FUN_4b1de(iVar6,iVar7,p3 & 0xff);
+          bVar4 = WallType(iVar6,iVar7,p3 & 0xff);
           if (bVar4 != 0) {
-            FUN_4af88(iVar9 + DAT_73838,DAT_7384c,(UWORD)bVar4,3);
+            DrawMapSymbol(iVar9 + DAT_73838,DAT_7384c,(UWORD)bVar4,3);
           }
-          bVar4 = FUN_4b1de(iVar6,iVar7,(UWORD)bVar1);
+          bVar4 = WallType(iVar6,iVar7,(UWORD)bVar1);
           if ((bVar8 != 0) && (bVar4 != 0)) {
-            FUN_4af88(iVar9 + DAT_7383a,DAT_7384e,(UWORD)bVar4,4);
+            DrawMapSymbol(iVar9 + DAT_7383a,DAT_7384e,(UWORD)bVar4,4);
           }
           iVar9 += 3;
-          iVar6 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3] + iVar6;
-          iVar7 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3] + iVar7;
+          iVar6 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar3] + iVar6;
+          iVar7 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar3] + iVar7;
         }
-        iVar6 = (WORD)(BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3] +
-                local_a + (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3];
-        iVar7 = (WORD)(BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3] +
-                local_c + (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3];
+        iVar6 = (WORD)(BYTE)(&DirDX)[(WORD)(UWORD)bVar3] +
+                local_a + (BYTE)(&DirDX)[(WORD)(UWORD)bVar3];
+        iVar7 = (WORD)(BYTE)(&DirDY)[(WORD)(UWORD)bVar3] +
+                local_c + (BYTE)(&DirDY)[(WORD)(UWORD)bVar3];
         iVar9 = 6;
         for (bVar8 = 0; bVar8 < 3; bVar8++) {
-          bVar4 = FUN_4b1de(iVar6,iVar7,p3 & 0xff);
+          bVar4 = WallType(iVar6,iVar7,p3 & 0xff);
           if ((bVar8 < 2) && (bVar4 != 0)) {
-            FUN_4af88(iVar9 + DAT_73838,DAT_7384c,(UWORD)bVar4,3);
+            DrawMapSymbol(iVar9 + DAT_73838,DAT_7384c,(UWORD)bVar4,3);
           }
-          bVar4 = FUN_4b1de(iVar6,iVar7,(UWORD)bVar3);
+          bVar4 = WallType(iVar6,iVar7,(UWORD)bVar3);
           if ((bVar8 != 0) && (bVar4 != 0)) {
-            FUN_4af88(iVar9 + DAT_7383c,DAT_73850,(UWORD)bVar4,5);
+            DrawMapSymbol(iVar9 + DAT_7383c,DAT_73850,(UWORD)bVar4,5);
           }
           iVar9 = iVar9 + -3;
-          iVar6 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1] + iVar6;
-          iVar7 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1] + iVar7;
+          iVar6 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar1] + iVar6;
+          iVar7 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar1] + iVar7;
         }
       }
       else if (local_11 == 2) {
@@ -201,105 +201,105 @@ void FUN_4b374(WORD p1,WORD p2,WORD p3)
         iVar6 = local_a;
         iVar7 = local_c;
         for (bVar8 = 0; bVar8 < 4; bVar8++) {
-          bVar4 = FUN_4b1de(iVar6,iVar7,p3 & 0xff);
-          cVar5 = FUN_4b064(iVar6,iVar7);
-          if ((cVar5 == '\0') && (cVar5 = FUN_4b1de(iVar6,iVar7,(UWORD)bVar3), cVar5 == '\0')) {
+          bVar4 = WallType(iVar6,iVar7,p3 & 0xff);
+          cVar5 = InsideArea(iVar6,iVar7);
+          if ((cVar5 == '\0') && (cVar5 = WallType(iVar6,iVar7,(UWORD)bVar3), cVar5 == '\0')) {
             local_12 = 0;
           }
           if (bVar4 == 0) {
             if ((local_12 != 0) &&
-               (cVar5 = FUN_4b1de(iVar6 - (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1],
-                                  iVar7 - (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1],(UWORD)bVar1),
+               (cVar5 = WallType(iVar6 - (BYTE)(&DirDX)[(WORD)(UWORD)bVar1],
+                                 iVar7 - (BYTE)(&DirDY)[(WORD)(UWORD)bVar1],(UWORD)bVar1),
                cVar5 != '\0')) {
-              FUN_4af88(iVar9 + DAT_73844 + 1,DAT_73858,(UWORD)local_12,9);
+              DrawMapSymbol(iVar9 + DAT_73844 + 1,DAT_73858,(UWORD)local_12,9);
             }
             local_12 = 0;
           }
           else {
             if (local_12 != 0) {
-              FUN_4af88(iVar9 + DAT_73844 + 1,DAT_73858,(UWORD)local_12,9);
+              DrawMapSymbol(iVar9 + DAT_73844 + 1,DAT_73858,(UWORD)local_12,9);
             }
             local_12 = bVar4;
             if (bVar8 < 3) {
-              FUN_4af88(iVar9 + DAT_73832,DAT_73846,(UWORD)bVar4,0);
+              DrawMapSymbol(iVar9 + DAT_73832,DAT_73846,(UWORD)bVar4,0);
             }
           }
           iVar9 = iVar9 + -2;
-          iVar6 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1] + iVar6;
-          iVar7 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1] + iVar7;
+          iVar6 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar1] + iVar6;
+          iVar7 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar1] + iVar7;
         }
         iVar6 = 0;
         local_12 = 0;
         iVar7 = local_a;
         iVar9 = local_c;
         for (bVar8 = 0; bVar8 < 4; bVar8++) {
-          bVar4 = FUN_4b1de(iVar7,iVar9,p3 & 0xff);
-          cVar5 = FUN_4b064(iVar7,iVar9);
-          if ((cVar5 == '\0') && (cVar5 = FUN_4b1de(iVar7,iVar9,(UWORD)bVar1), cVar5 == '\0')) {
+          bVar4 = WallType(iVar7,iVar9,p3 & 0xff);
+          cVar5 = InsideArea(iVar7,iVar9);
+          if ((cVar5 == '\0') && (cVar5 = WallType(iVar7,iVar9,(UWORD)bVar1), cVar5 == '\0')) {
             local_12 = 0;
           }
           if (bVar4 == 0) {
             if ((local_12 != 0) &&
-               (cVar5 = FUN_4b1de(iVar7 - (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3],
-                                  iVar9 - (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3],(UWORD)bVar3),
+               (cVar5 = WallType(iVar7 - (BYTE)(&DirDX)[(WORD)(UWORD)bVar3],
+                                 iVar9 - (BYTE)(&DirDY)[(WORD)(UWORD)bVar3],(UWORD)bVar3),
                cVar5 != '\0')) {
-              FUN_4af88(iVar6 + DAT_73844 + -1,DAT_73858,(UWORD)local_12,9);
+              DrawMapSymbol(iVar6 + DAT_73844 + -1,DAT_73858,(UWORD)local_12,9);
             }
             local_12 = 0;
           }
           else {
             if (local_12 != 0) {
-              FUN_4af88(iVar6 + DAT_73844 + -1,DAT_73858,(UWORD)local_12,9);
+              DrawMapSymbol(iVar6 + DAT_73844 + -1,DAT_73858,(UWORD)local_12,9);
             }
             local_12 = bVar4;
             if ((bVar8 != 0) && (bVar8 < 3)) {
-              FUN_4af88(iVar6 + DAT_73832,DAT_73846,(UWORD)bVar4,0);
+              DrawMapSymbol(iVar6 + DAT_73832,DAT_73846,(UWORD)bVar4,0);
             }
           }
           iVar6 += 2;
-          iVar7 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3] + iVar7;
-          iVar9 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3] + iVar9;
+          iVar7 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar3] + iVar7;
+          iVar9 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar3] + iVar9;
         }
         iVar9 = 0;
         iVar6 = local_a;
         iVar7 = local_c;
         for (bVar8 = 0; bVar8 < 3; bVar8++) {
-          bVar4 = FUN_4b1de(iVar6,iVar7,(UWORD)bVar1);
+          bVar4 = WallType(iVar6,iVar7,(UWORD)bVar1);
           if (bVar4 != 0) {
             if (bVar8 == 0) {
-              FUN_4af88(iVar9 + DAT_73834,DAT_73848,(UWORD)bVar4,1);
+              DrawMapSymbol(iVar9 + DAT_73834,DAT_73848,(UWORD)bVar4,1);
             }
             else {
-              FUN_4af88(iVar9 + DAT_73834 + -1,DAT_73848,(UWORD)bVar4,1);
+              DrawMapSymbol(iVar9 + DAT_73834 + -1,DAT_73848,(UWORD)bVar4,1);
             }
           }
           iVar9 = iVar9 + -2;
-          iVar6 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar1] + iVar6;
-          iVar7 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar1] + iVar7;
+          iVar6 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar1] + iVar6;
+          iVar7 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar1] + iVar7;
         }
         iVar6 = 0;
         iVar7 = local_a;
         iVar9 = local_c;
         for (bVar8 = 0; bVar8 < 3; bVar8++) {
-          bVar4 = FUN_4b1de(iVar7,iVar9,(UWORD)bVar3);
+          bVar4 = WallType(iVar7,iVar9,(UWORD)bVar3);
           if (bVar4 != 0) {
             if (bVar8 == 0) {
-              FUN_4af88(iVar6 + DAT_73836,DAT_7384a,(UWORD)bVar4,2);
+              DrawMapSymbol(iVar6 + DAT_73836,DAT_7384a,(UWORD)bVar4,2);
             }
             else {
-              FUN_4af88(iVar6 + DAT_73836 + 1,DAT_7384a,(UWORD)bVar4,2);
+              DrawMapSymbol(iVar6 + DAT_73836 + 1,DAT_7384a,(UWORD)bVar4,2);
             }
           }
           iVar6 += 2;
-          iVar7 = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar3] + iVar7;
-          iVar9 = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar3] + iVar9;
+          iVar7 = (BYTE)(&DirDX)[(WORD)(UWORD)bVar3] + iVar7;
+          iVar9 = (BYTE)(&DirDY)[(WORD)(UWORD)bVar3] + iVar9;
         }
       }
-      local_a = (BYTE)(&DAT_71c2c)[(WORD)(UWORD)bVar2] + local_a;
-      local_c = (BYTE)(&DAT_71c35)[(WORD)(UWORD)bVar2] + local_c;
+      local_a = (BYTE)(&DirDX)[(WORD)(UWORD)bVar2] + local_a;
+      local_c = (BYTE)(&DirDY)[(WORD)(UWORD)bVar2] + local_c;
       local_11 = local_11 + -1;
     } while (local_11 != -1);
-    FUN_55110();
+    ResetClipRect();
     FUN_2c5e8();
     if (DAT_779f7 != '\0') {
       if (DAT_779f6 == '\0') {
@@ -317,7 +317,7 @@ void FUN_4b374(WORD p1,WORD p2,WORD p3)
     if (DAT_77a68 == 0) {
       FUN_47084(0xca,3);
     }
-    FUN_4ac54((WORD)(BYTE)p1,(WORD)(BYTE)p2,p3 & 0xff);
+    DrawOverheadMap((WORD)(BYTE)p1,(WORD)(BYTE)p2,p3 & 0xff);
   }
   return;
 }

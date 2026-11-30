@@ -50,7 +50,7 @@
 	xref	_FUN_11398
 	xref	_FUN_12566
 	xref	_FUN_129f6
-	xref	_FUN_12b80
+	xref	_TwoDigits
 	xref	_FUN_138e2
 	xref	_FUN_1b4a4
 	xref	_FUN_1bffc
@@ -59,7 +59,7 @@
 	xref	_FUN_1d9a4
 	xref	_FUN_1fc9a
 	xref	_FUN_1fdf2
-	xref	_FUN_20192
+	xref	_RedrawView
 	xref	_EclReadOperands
 	xref	_EclEvalOperand
 	xref	_FUN_203ba
@@ -76,12 +76,12 @@
 	xref	_FUN_21386
 	xref	_FUN_21420
 	xref	_FUN_2147e
-	xref	_FUN_21502
+	xref	_StepPosition
 	xref	_FUN_215bc
 	xref	_FUN_21616
 	xref	_FUN_216a0
 	xref	_ShowDamage
-	xref	_FUN_2199c
+	xref	_UpdateAfterMove
 	xref	_FUN_21a2a
 	xref	_FUN_21c48
 	xref	_FUN_21e06
@@ -120,7 +120,7 @@ _ALV_7001e:
 _ALV_70024:
 	jmp	_FUN_129f6
 _ALV_7002a:
-	jmp	_FUN_12b80
+	jmp	_TwoDigits
 _ALV_70030:
 	jmp	_FUN_138e2
 _ALV_70036:
@@ -138,7 +138,7 @@ _ALV_70054:
 _ALV_7005a:
 	jmp	_FUN_1fdf2
 _ALV_70060:
-	jmp	_FUN_20192
+	jmp	_RedrawView
 _ALV_70066:
 	jmp	_EclReadOperands
 _ALV_7006c:
@@ -172,7 +172,7 @@ _ALV_700ba:
 _ALV_700c0:
 	jmp	_FUN_2147e
 _ALV_700c6:
-	jmp	_FUN_21502
+	jmp	_StepPosition
 _ALV_700cc:
 	jmp	_FUN_215bc
 _ALV_700d2:
@@ -182,7 +182,7 @@ _ALV_700d8:
 _ALV_700de:
 	jmp	_ShowDamage
 _ALV_700e4:
-	jmp	_FUN_2199c
+	jmp	_UpdateAfterMove
 _ALV_700ea:
 	jmp	_FUN_21a2a
 _ALV_700f0:

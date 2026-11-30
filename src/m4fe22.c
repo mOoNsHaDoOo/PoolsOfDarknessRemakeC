@@ -5,6 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD ClipBottom;
+extern volatile WORD ClipLeft;
+extern volatile WORD ClipRight;
+extern volatile WORD ClipTop;
 extern volatile LONG DAT_73894;
 extern volatile UBYTE DAT_750a2;
 extern volatile UBYTE DAT_750a3;
@@ -13,10 +17,6 @@ extern volatile UBYTE DAT_750a5;
 extern volatile UBYTE DAT_750a6;
 extern volatile UBYTE DAT_751a6;
 extern volatile WORD DAT_752aa;
-extern volatile WORD DAT_77de8;
-extern volatile WORD DAT_77dea;
-extern volatile WORD DAT_77dec;
-extern volatile WORD DAT_77dee;
 extern __far BYTE LAB_5091e[];
 
 /*
@@ -31,7 +31,7 @@ LONG FUN_4fe22(void)
 
 /*
  * FUN_4fe28   [$4fe28, original module m4fe22]
- * called from: FUN_4fed6, FUN_5050c, FUN_50632, FUN_5070c, FUN_50890, FUN_5093a, FUN_50a30, FUN_50b16
+ * called from: DrawPicture, FUN_4fed6, FUN_50632, FUN_5070c, FUN_50890, FUN_5093a, FUN_50a30, FUN_50b16
  */
 LONG FUN_4fe28(Player *p1,WORD p2,LONG p3)
 
@@ -102,7 +102,7 @@ void FUN_4fed6(WORD p1,UBYTE *p2)
   
   p3_00 = ((WORD *)((UBYTE *)frame_ + 0));
   p2_00 = -1;
-  lVar1 = FUN_51420(p1);
+  lVar1 = ResourceAddr(p1);
   p3 = (UBYTE *)FUN_4fe28((Player *)(p2 + lVar1),p2_00,(LONG)p3_00);
   if (p3 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) == 1) {
@@ -130,44 +130,44 @@ void FUN_4ff78(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8
   UBYTE *puVar3;
   
   if ((p9 & 0xffU) == 0) {
-    FUN_53f88(p2,p3);
+    SetDrawPos(p2,p3);
     if ((((p6 & 1U) == 0) && ((p8 & 1U) == 0)) &&
-       (uVar1 = FUN_53f1e(), (p3 >> (uVar1 & 0x3f) & 1U) == 0)) {
+       (uVar1 = PixelByteShift(), (p3 >> (uVar1 & 0x3f) & 1U) == 0)) {
       for (iVar2 = 0; iVar2 < p7; iVar2++) {
-        FUN_53f34(iVar2);
-        FUN_5454a((LONG)p1,p5,p6,p8);
+        SelectPlane(iVar2);
+        BlitCopy((LONG)p1,p5,p6,p8);
         p1 += p4;
       }
     }
     else {
       for (iVar2 = 0; iVar2 < p7; iVar2++) {
-        FUN_53f34(iVar2);
-        FUN_54008(p1,p5,p6,p8);
+        SelectPlane(iVar2);
+        PutScreenBlock(p1,p5,p6,p8);
         p1 += p4;
       }
     }
   }
   else if ((p9 & 0xffU) == 1) {
-    FUN_53f88(p2,p3);
+    SetDrawPos(p2,p3);
     if ((((p6 & 1U) == 0) && ((p8 & 1U) == 0)) &&
-       (uVar1 = FUN_53f1e(), (p3 >> (uVar1 & 0x3f) & 1U) == 0)) {
+       (uVar1 = PixelByteShift(), (p3 >> (uVar1 & 0x3f) & 1U) == 0)) {
       puVar3 = p1;
       for (iVar2 = 0; iVar2 < p7; iVar2++) {
         puVar3 += p4;
-        FUN_53f34(iVar2);
-        FUN_545ae((LONG)puVar3,(LONG)p1,p5,p6,p8);
+        SelectPlane(iVar2);
+        BlitMasked((LONG)puVar3,(LONG)p1,p5,p6,p8);
       }
     }
     else if (p7 < 4) {
       puVar3 = p1;
       for (iVar2 = 0; iVar2 < p7; iVar2++) {
         puVar3 += p4;
-        FUN_53f34(iVar2);
-        FUN_54116(puVar3,(LONG)p1,p5,p6,p8);
+        SelectPlane(iVar2);
+        PutMaskedBlock(puVar3,(LONG)p1,p5,p6,p8);
       }
     }
     else {
-      FUN_5404a(p1,p4,p5,p6,p8,p7);
+      DrawPackedImage(p1,p4,p5,p6,p8,p7);
     }
   }
   return;
@@ -183,19 +183,19 @@ void FUN_500c2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,W
 {
   WORD p1_00;
   
-  FUN_53f88(p1,p2);
+  SetDrawPos(p1,p2);
   for (p1_00 = 0; p1_00 < p5; p1_00++) {
-    FUN_53f34(p1_00);
+    SelectPlane(p1_00);
     FUN_54178();
   }
   return;
 }
 
 /*
- * FUN_5050c   [$5050c, original module m4fe22]
- * called from: FUN_5050c, FUN_505e6, FUN_50608
+ * DrawPicture   [$5050c, original module m4fe22]
+ * called from: DrawPicture, DrawResourcePicture, FUN_50608
  */
-void FUN_5050c(WORD p1,WORD p2,UBYTE *p3,WORD p4)
+void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 {
     LONG frame_[9];   /* original stack frame: local_12=-$12, local_11=-$11, local_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6, local_5=-$5 */
@@ -206,7 +206,7 @@ void FUN_5050c(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
   
   p1_00 = p3;
-  FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
   p1_01 = (Player *)FUN_4fe28((Player *)p1_00,p4,(LONG)&(*(WORD *)((UBYTE *)frame_ + 8)));
   if (p1_01 != (Player *)0x0) {
     p1 = p1 - (*(WORD *)((UBYTE *)frame_ + 10));
@@ -216,7 +216,7 @@ void FUN_5050c(WORD p1,WORD p2,UBYTE *p3,WORD p4)
       for (iVar2 = 0; iVar2 < (WORD)uVar1; iVar2++) {
         MoveMem((UBYTE *)p1_01,&(*(UBYTE *)((UBYTE *)frame_ + 2)),6);
         p1_01 = (Player *)((LONG)&p1_01->effects + 2);
-        FUN_5050c((*(WORD *)((UBYTE *)frame_ + 4)) + p1,(*(WORD *)((UBYTE *)frame_ + 6)) + p2,p1_00,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 2)));
+        DrawPicture((*(WORD *)((UBYTE *)frame_ + 4)) + p1,(*(WORD *)((UBYTE *)frame_ + 6)) + p2,p1_00,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 2)));
         uVar1 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 3));
       }
     }
@@ -228,16 +228,16 @@ void FUN_5050c(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 }
 
 /*
- * FUN_505e6   [$505e6, original module m4fe22]
- * called from: ClearStatusLine, FUN_1d248, FUN_2c42e, FUN_2c462, FUN_2c48a, FUN_2c4c6, FUN_2c4f8, FUN_37f40 ...
+ * DrawResourcePicture   [$505e6, original module m4fe22]
+ * called from: ClearStatusLine, DrawGadgetFrame, FUN_1d248, FUN_2c42e, FUN_2c462, FUN_2c48a, FUN_2c4c6, FUN_2c4f8 ...
  */
-void FUN_505e6(WORD p1,WORD p2,WORD p3,WORD p4)
+void DrawResourcePicture(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE *p3_00;
   
-  p3_00 = (UBYTE *)FUN_51420(p3);
-  FUN_5050c(p1,p2,p3_00,p4);
+  p3_00 = (UBYTE *)ResourceAddr(p3);
+  DrawPicture(p1,p2,p3_00,p4);
   return;
 }
 
@@ -249,8 +249,8 @@ void FUN_50608(WORD p1,WORD p2,WORD p3,WORD p4)
 {
   UBYTE *p3_00;
   
-  p3_00 = (UBYTE *)FUN_51420(p3);
-  FUN_5050c(p1,p2,p3_00,p4);
+  p3_00 = (UBYTE *)ResourceAddr(p3);
+  DrawPicture(p1,p2,p3_00,p4);
   return;
 }
 
@@ -267,7 +267,7 @@ void FUN_5062a(WORD p1)
 
 /*
  * FUN_50632   [$50632, original module m4fe22]
- * called from: FUN_57bc6, FUN_581e4, FUN_590c4
+ * called from: FUN_590c4, GadgetHandler1, GadgetHandler3
  */
 void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG p8)
 
@@ -292,22 +292,22 @@ void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG 
   puVar1 = p5;
   p3_00 = &(*(WORD *)((UBYTE *)frame_ + 0));
   sVar7 = p4;
-  p1_02 = (Player *)FUN_51420(p3);
+  p1_02 = (Player *)ResourceAddr(p3);
   lVar5 = FUN_4fe28(p1_02,sVar7,(LONG)p3_00);
   if (lVar5 != 0) {
-    FUN_5a362(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
+    VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
     p2 = p2 - (*(WORD *)((UBYTE *)frame_ + 4));
     p1 = p1 - (*(WORD *)((UBYTE *)frame_ + 2));
     p1_00 = (*(WORD *)((UBYTE *)frame_ + 0)) + p1;
-    uVar6 = FUN_53f1e();
+    uVar6 = PixelByteShift();
     p1_01 = p2 + ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) << (uVar6 & 0x3f));
-    sVar7 = FUN_55ffe(p1,DAT_77dea);
+    sVar7 = FUN_55ffe(p1,ClipTop);
     *(WORD *)puVar1 = sVar7;
-    sVar7 = FUN_55ffe(p2,DAT_77dee);
+    sVar7 = FUN_55ffe(p2,ClipLeft);
     *(WORD *)puVar2 = sVar7;
-    sVar7 = FUN_55fe2(p1_00,DAT_77de8);
+    sVar7 = FUN_55fe2(p1_00,ClipBottom);
     *(WORD *)lVar3 = sVar7;
-    sVar7 = FUN_55fe2(p1_01,DAT_77dec);
+    sVar7 = FUN_55fe2(p1_01,ClipRight);
     *(WORD *)lVar4 = sVar7;
     if ((*(WORD *)lVar3 <= *(WORD *)puVar1) || (*(WORD *)lVar4 <= *(WORD *)puVar2)) {
       *(UWORD *)lVar4 = 0;
@@ -321,7 +321,7 @@ void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG 
 
 /*
  * FUN_5070c   [$5070c, original module m4fe22]
- * called from: FUN_4ed36, FUN_4ed8a, FUN_58a8a, FUN_58c28
+ * called from: FUN_4ed36, FUN_4ed8a, FUN_58c28, WaitGadgetEvent
  */
 void FUN_5070c(WORD p1,WORD p2)
 
@@ -340,16 +340,16 @@ void FUN_5070c(WORD p1,WORD p2)
 
   
   p3 = &(*(UWORD *)((UBYTE *)frame_ + 0));
-  p1_00 = (Player *)FUN_51420(p1);
+  p1_00 = (Player *)ResourceAddr(p1);
   puVar1 = (UBYTE *)FUN_4fe28(p1_00,p2,(LONG)p3);
   if (puVar1 != (UBYTE *)0x0) {
     iVar6 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * (*(UWORD *)((UBYTE *)frame_ + 0));
-    uVar2 = FUN_53f1e();
+    uVar2 = PixelByteShift();
     (*(UBYTE *)((UBYTE *)frame_ + 6)) = (*(UBYTE *)((UBYTE *)frame_ + 6)) << (uVar2 & 0x3f);
-    sVar3 = FUN_53f22();
+    sVar3 = PlaneCount();
     p2_00 = iVar6;
     if (0x100 < sVar3 * iVar6) {
-      sVar3 = FUN_53f22();
+      sVar3 = PlaneCount();
       if (sVar3 < 2) {
         sVar3 = 0x18;
       }
@@ -357,7 +357,7 @@ void FUN_5070c(WORD p1,WORD p2)
         sVar3 = 0x10;
       }
       (*(UWORD *)((UBYTE *)frame_ + 0)) = FUN_55fe2((*(UWORD *)((UBYTE *)frame_ + 0)),sVar3);
-      sVar3 = FUN_53f18();
+      sVar3 = ScreenWidth();
       if (sVar3 < 0x191) {
         sVar3 = 0x10;
       }
@@ -366,7 +366,7 @@ void FUN_5070c(WORD p1,WORD p2)
       }
       sVar3 = FUN_55fe2((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)),sVar3);
       (*(UBYTE *)((UBYTE *)frame_ + 6)) = (UBYTE)sVar3;
-      sVar3 = FUN_53f22();
+      sVar3 = PlaneCount();
       p2_00 = (WORD)(0x100 / (LONG)sVar3);
     }
     SetMem(&DAT_750a2,0x204,0);
@@ -379,7 +379,7 @@ void FUN_5070c(WORD p1,WORD p2)
       iVar4 = 1;
     }
     else {
-      iVar4 = FUN_53f22();
+      iVar4 = PlaneCount();
     }
     MoveMem(puVar1,&DAT_750a6,iVar4 * p2_00);
     cVar5 = FUN_53f30();
@@ -387,13 +387,13 @@ void FUN_5070c(WORD p1,WORD p2)
       iVar4 = 1;
     }
     else {
-      iVar4 = FUN_53f22();
+      iVar4 = PlaneCount();
     }
     puVar1 = puVar1 + (LONG)iVar4 * (LONG)iVar6;
     iVar4 = 0;
     while( true ) {
       p2_01 = 4;
-      sVar3 = FUN_53f22();
+      sVar3 = PlaneCount();
       sVar3 = FUN_55fe2(sVar3,p2_01);
       if (sVar3 <= iVar4) break;
       if (((iVar4 == 0) || (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xe0) == 0)) || (0xcf < ((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf0))) {
@@ -405,7 +405,7 @@ void FUN_5070c(WORD p1,WORD p2)
       puVar1 += iVar6;
       iVar4++;
     }
-    FUN_59db6(&DAT_750a2);
+    SetPointerImage(&DAT_750a2);
   }
   return;
 }
@@ -426,16 +426,16 @@ void FUN_50890(WORD p1,WORD p2,WORD p3,WORD p4)
   
   p3_00 = ((UBYTE *)((UBYTE *)frame_ + 768));
   p2_00 = p2;
-  p1_00 = (Player *)FUN_51420(p1);
+  p1_00 = (Player *)ResourceAddr(p1);
   p1_01 = (UBYTE *)FUN_4fe28(p1_00,p2_00,(LONG)p3_00);
   if (p1_01 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 775)) & 0xf) == 8) {
       MoveMem(p1_01,((UBYTE *)((UBYTE *)frame_ + 0)),0x300);
       if ((BYTE)p3 == '\0') {
-        FUN_53e88((LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
+        SetPalette((LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
       }
       else {
-        FUN_53e98((LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
+        SetPaletteSwap((LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
       }
     }
     else {
