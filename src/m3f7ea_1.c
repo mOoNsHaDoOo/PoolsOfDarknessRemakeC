@@ -32,7 +32,7 @@ void FUN_3fa6c(WORD p1)
     DAT_74ff5 = FUN_572a6();
     FUN_5726e();
     FUN_5729a(0);
-    FUN_571ca();
+    CloseAudio();
     cVar1 = FUN_5c894((LONG)p1);
     if (cVar1 == '\0') {
       ShowError((LONG)LAB_3fade /* "Song not found %d" */,p1);

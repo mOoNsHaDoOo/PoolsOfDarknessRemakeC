@@ -37,7 +37,7 @@ _FUN_357de:
 	move.w	#$194,-(sp)
 	move.l	_DAT_74e24(a4),-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#$194,d0
 	addq.w	#8,sp
 	beq.w	_LAB_35804
@@ -93,7 +93,7 @@ _LAB_35880:
 	lea	46(a2),a0
 	move.l	a0,-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#$14,d0
 	lea	16(sp),sp
 	beq.w	_LAB_358aa
@@ -133,7 +133,7 @@ _LAB_358f8:
 	move.w	#$14,-(sp)
 	pea	-26(a5)
 	move.w	d6,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#$14,d0
 	addq.w	#8,sp
 	beq.w	_LAB_35916
@@ -195,7 +195,7 @@ _LAB_3597e:
 	lea	46(a3),a0
 	move.l	a0,-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#$14,d0
 	lea	26(sp),sp
 	beq.w	_LAB_359c2
@@ -310,7 +310,7 @@ _LAB_35ada:
 	move.w	#$a,-(sp)
 	move.l	d3,-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#$a,d0
 	addq.w	#8,sp
 	beq.w	_LAB_35af2

@@ -71,7 +71,7 @@ _LAB_28454:
 _LAB_28460:
 	move.b	#1,-57(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	pea	-12(a5)
 	pea	-56(a5)
 	pea	-57(a5)

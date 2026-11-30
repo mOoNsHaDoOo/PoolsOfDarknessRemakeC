@@ -46,25 +46,25 @@ WORD FUN_51db6(WORD p1,WORD p2)
   WORD sVar2;
 
   
-  p2_00 = FUN_55e2e(p1,0,1);
+  p2_00 = FileSeek(p1,0,1);
   lVar1 = FUN_51e4e(p1,0);
-  if ((lVar1 < 1) || (sVar2 = ReadFile(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),2), sVar2 != 2)) {
+  if ((lVar1 < 1) || (sVar2 = FileRead(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),2), sVar2 != 2)) {
     (*(WORD *)((UBYTE *)frame_ + 6)) = -1;
   }
   else {
     do {
       if ((*(WORD *)((UBYTE *)frame_ + 2)) < 1) {
         (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + -1;
-        FUN_55e2e(p1,p2_00,0);
+        FileSeek(p1,p2_00,0);
         return 0;
       }
       (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + -1;
-      sVar2 = ReadFile(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 4)),4);
+      sVar2 = FileRead(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 4)),4);
       if (sVar2 != 4) {
         return -1;
       }
     } while ((*(WORD *)((UBYTE *)frame_ + 4)) != p2);
-    FUN_55e2e(p1,p2_00,0);
+    FileSeek(p1,p2_00,0);
   }
   return (*(WORD *)((UBYTE *)frame_ + 6));
 }
@@ -83,8 +83,8 @@ LONG FUN_51e4e(WORD p1,WORD p2)
   LONG lVar2;
 
   
-  lVar1 = FUN_55e2e(p1,0,1);
-  sVar3 = ReadFile(p1,(LONG)((LONG *)((UBYTE *)frame_ + 8)),0x10);
+  lVar1 = FileSeek(p1,0,1);
+  sVar3 = FileRead(p1,(LONG)((LONG *)((UBYTE *)frame_ + 8)),0x10);
   if (sVar3 == 0x10) {
     if ((((LONG *)((UBYTE *)frame_ + 8))[0] == 0x474c4942) && ((*(BYTE *)((UBYTE *)frame_ + 18)) == '\0')) {
       if ((p2 < 0) || ((*(WORD *)((UBYTE *)frame_ + 16)) <= p2)) {
@@ -93,9 +93,9 @@ LONG FUN_51e4e(WORD p1,WORD p2)
       }
       else {
         p2_00 = lVar1 + (LONG)p2 * 4 + 0x10;
-        lVar2 = FUN_55e2e(p1,p2_00,0);
-        if ((lVar2 == p2_00) && (sVar3 = ReadFile(p1,(LONG)&(*(LONG *)((UBYTE *)frame_ + 0)),8), sVar3 == 8)) {
-          lVar1 = FUN_55e2e(p1,(*(LONG *)((UBYTE *)frame_ + 0)) + lVar1,0);
+        lVar2 = FileSeek(p1,p2_00,0);
+        if ((lVar2 == p2_00) && (sVar3 = FileRead(p1,(LONG)&(*(LONG *)((UBYTE *)frame_ + 0)),8), sVar3 == 8)) {
+          lVar1 = FileSeek(p1,(*(LONG *)((UBYTE *)frame_ + 0)) + lVar1,0);
           if (lVar1 < 0) {
             return -1;
           }

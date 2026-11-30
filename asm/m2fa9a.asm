@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2fc4a
-	xref	_FUN_2fa9a
-	xref	_FUN_2fb4a
-	xref	_FUN_2fb6a
-	xref	_FUN_2fbc2
+	xdef	_EclAddExperience
+	xref	_EclProgram
+	xref	_EclDump
+	xref	_EclFindSpecial
+	xref	_EclDestroyItems
 	xref	_ALV_70066
 	xref	_ALV_7006c
 	xref	_ALV_701c2
@@ -24,25 +24,25 @@
 
 	section	text,code
 
-; _FUN_2fa9a [$2fa9a-$2fb4a] is implemented in C (src/)
+; _EclProgram [$2fa9a-$2fb4a] is implemented in C (src/)
 
-; _FUN_2fb4a [$2fb4a-$2fb6a] is implemented in C (src/)
+; _EclDump [$2fb4a-$2fb6a] is implemented in C (src/)
 
-; _FUN_2fb6a [$2fb6a-$2fbc2] is implemented in C (src/)
+; _EclFindSpecial [$2fb6a-$2fbc2] is implemented in C (src/)
 
-; _FUN_2fbc2 [$2fbc2-$2fc4a] is implemented in C (src/)
+; _EclDestroyItems [$2fbc2-$2fc4a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2fc4a   [$2fc4a]
-; called from: _FUN_2fdfa
+; _EclAddExperience   [$2fc4a]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2fc4a:
+_EclAddExperience:
 	movem.l	d2-d7/a2,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	moveq	#0,d1
 	move.w	d0,d1
 	move.l	d1,d7
@@ -55,7 +55,7 @@ _FUN_2fc4a:
 	lsl.l	#2,d0
 	move.l	d0,d5
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d6
 	move.b	#$11,_DAT_76ad4(a4)
 	move.b	#1,_DAT_7759f(a4)
@@ -71,7 +71,7 @@ _FUN_2fc4a:
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	movea.l	_PartyList(a4),a2
 	lea	18(sp),sp
 _LAB_2fcc0:
@@ -133,7 +133,7 @@ _LAB_2fd1e:
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	moveq	#0,d3
 	moveq	#0,d2
 	lea	18(sp),sp

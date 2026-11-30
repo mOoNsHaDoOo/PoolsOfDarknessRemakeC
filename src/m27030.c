@@ -38,7 +38,7 @@ void FUN_27032(void)
 
 /*
  * FUN_27034   [$27034, original module m27030]
- * called from: FUN_16506, FUN_2e156, FUN_2f7ec, FUN_3d8a4, FUN_3dad4, FUN_4b374, LoadGameMenu, PlayTitleIntro
+ * called from: EclLoadMonster, FUN_16506, FUN_2f7ec, FUN_3d8a4, FUN_3dad4, FUN_4b374, LoadGameMenu, PlayTitleIntro
  */
 void FUN_27034(WORD p1)
 

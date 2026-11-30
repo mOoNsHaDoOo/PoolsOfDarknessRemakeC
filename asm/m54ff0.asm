@@ -37,9 +37,9 @@
 	xref	_FUN_55642
 	xref	_FUN_5564e
 	xref	_FUN_558a0
-	xref	_FUN_55a6c
-	xref	_FUN_55a9a
-	xref	_FUN_55ad4
+	xref	_FreeFileSlot
+	xref	_FileOpenOld
+	xref	_FileDelete
 	xref	_FUN_55aea
 	xref	_FUN_59a14
 	xref	_FUN_5a362
@@ -274,7 +274,7 @@ _LAB_55356:
 
 ;----------------------------------------------------------------------
 ; _FUN_5535e   [$5535e]
-; called from: $70a1c, _FUN_36598, _FUN_5011a, _FUN_52290
+; called from: $70a1c, _FUN_5011a, _FUN_52290, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
 _FUN_5535e:
@@ -313,7 +313,7 @@ _LAB_55390:
 
 ;----------------------------------------------------------------------
 ; _SetMem   [$553be]
-; called from: $70a28, _AskStopResting, _ClearMem, _ComputeRestTime, _DropItemToVault, _FUN_1120c, _FUN_113f4, _FUN_115b0 ...
+; called from: $70a28, _AppraiseGems, _AskStopResting, _ClearMem, _ComputeRestTime, _DropItemToVault, _EclCombat, _EclExit ...
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetMem:
@@ -549,7 +549,7 @@ _LAB_55598:
 
 ;----------------------------------------------------------------------
 ; _FUN_55608   [$55608]
-; called from: $59aaa, _FUN_59a72
+; called from: $59aaa, _OpenInput
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_55608:
@@ -952,11 +952,11 @@ _LAB_55a20:
 	unlk	a6
 	rts
 
-; _FUN_55a6c [$55a6c-$55a9a] is implemented in C (src/)
+; _FreeFileSlot [$55a6c-$55a9a] is implemented in C (src/)
 
-; _FUN_55a9a [$55a9a-$55ad4] is implemented in C (src/)
+; _FileOpenOld [$55a9a-$55ad4] is implemented in C (src/)
 
-; _FUN_55ad4 [$55ad4-$55aea] is implemented in C (src/)
+; _FileDelete [$55ad4-$55aea] is implemented in C (src/)
 
 ; _FUN_55aea [$55aea-$55b48] is implemented in C (src/)
 _LAB_55b48:

@@ -22,8 +22,8 @@ BYTE FUN_1747c(Player *p1)
   BYTE cVar3;
   
   cVar3 = '\0';
-  p1->turn->unk_016 = 0;
-  if (p1->turn->unk_012 == 0) {
+  p1->turn->fleeing = 0;
+  if (p1->turn->forced_flee == 0) {
     if ((p1->control & 0x80) != 0) {
       DAT_76961 = p1->control * 2;
       FUN_22176(0x11,(UBYTE *)&p1);
@@ -39,18 +39,18 @@ BYTE FUN_1747c(Player *p1)
           if ((UWORD)((ULONG)(LONG)(WORD)(UWORD)bVar2 / 2) < (UWORD)bVar1) {
             if (5 < p1->ability[AB_INT].current) {
               FUN_23026(p1,4,(LONG)LAB_175e2 /* "Surrenders" */);
-              cVar3 = FUN_2aa5e(p1);
+              cVar3 = ResetCombatTurn(p1);
             }
           }
           else {
-            p1->turn->unk_016 = 1;
+            p1->turn->fleeing = 1;
           }
         }
       }
     }
   }
   else {
-    p1->turn->unk_016 = 1;
+    p1->turn->fleeing = 1;
     PlayerMessage(p1,"is forced to flee",10,1);
   }
   return cVar3;

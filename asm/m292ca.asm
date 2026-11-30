@@ -56,8 +56,8 @@
 	xref	_DAT_71c2c
 	xref	_DAT_71c35
 	xref	_DAT_75b12
-	xref	_DAT_75e2a
-	xref	_DAT_76968
+	xref	_Combatants
+	xref	_ItemTypes
 	xref	_DAT_77940
 	xref	_DAT_77942
 
@@ -69,7 +69,7 @@
 
 ;----------------------------------------------------------------------
 ; _RecalcStats   [$29400]
-; called from: $701e8, _DropItemToVault, _FUN_13a64, _FUN_1586c, _FUN_17710, _FUN_18eae, _FUN_1930c, _FUN_20054 ...
+; called from: $701e8, _AppraiseGems, _DropItemToVault, _EclAddNpc, _EclDestroyItems, _FUN_13a64, _FUN_1586c, _FUN_17710 ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _RecalcStats:
@@ -116,7 +116,7 @@ _LAB_2945c:
 	moveq	#0,d0
 	move.b	46(a3),d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	0(a0,d0.l),d4
 	moveq	#0,d0
 	move.b	d4,d0
@@ -174,7 +174,7 @@ _LAB_294ee:
 	moveq	#0,d0
 	move.b	46(a3),d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	200(a2),d1
 	add.b	1(a0,d0.l),d1
 	move.b	d1,200(a2)
@@ -531,7 +531,7 @@ _LAB_29bca:
 
 ;----------------------------------------------------------------------
 ; _PrintPlayerName   [$29cde]
-; called from: $70230, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_17fdc, _FUN_28cbc, _FUN_28e32 ...
+; called from: $70230, _AppraiseGems, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_17fdc, _FUN_28cbc ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _PrintPlayerName:
@@ -728,11 +728,11 @@ _LAB_29f88:
 	move.w	14(a5),d0
 	sub.w	10(a5),d0
 	move.w	d0,-184(a5)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	10(a5),d0
 	sub.w	4(a0),d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	8(a5),d0
 	sub.w	2(a0),d0
 	move.w	d0,-(sp)
@@ -740,11 +740,11 @@ _LAB_29f88:
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_29ff6
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	14(a5),d0
 	sub.w	4(a0),d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	12(a5),d0
 	sub.w	2(a0),d0
 	move.w	d0,-(sp)
@@ -777,11 +777,11 @@ _LAB_29ff6:
 	bra.w	_LAB_2a062
 _LAB_2a042:
 	clr.b	-175(a5)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	2(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-178(a5)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	4(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-180(a5)
@@ -789,11 +789,11 @@ _LAB_2a062:
 	bra.w	_LAB_2a086
 _LAB_2a064:
 	move.b	#1,-175(a5)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	2(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-178(a5)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	4(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-180(a5)
@@ -809,7 +809,7 @@ _LAB_2a086:
 	addq.w	#8,sp
 _LAB_2a0a2:
 	move.w	8(a5),d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	2(a0),d0
 	ext.l	d0
 	move.l	d0,d1
@@ -818,7 +818,7 @@ _LAB_2a0a2:
 	move.w	d0,d2
 	add.w	d4,d2
 	move.w	10(a5),d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	4(a0),d0
 	ext.l	d0
 	move.l	d0,d1
@@ -1013,7 +1013,7 @@ _LAB_2a2b6:
 	move.w	-178(a5),-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
 	move.w	12(a5),d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	2(a0),d0
 	ext.l	d0
 	move.l	d0,d1
@@ -1021,7 +1021,7 @@ _LAB_2a2b6:
 	add.l	d1,d0
 	move.w	d0,d2
 	move.w	14(a5),d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	4(a0),d0
 	ext.l	d0
 	move.l	d0,d1
@@ -1056,7 +1056,7 @@ _LAB_2a316:
 	add.w	a3,d3
 	cmpi.w	#$12,d2
 	ble.w	_LAB_2a368
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	2(a0),a0
 	addq.w	#6,a0
 	move.w	a0,8(a5)
@@ -1064,12 +1064,12 @@ _LAB_2a316:
 _LAB_2a368:
 	tst.w	d2
 	bge.w	_LAB_2a376
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	2(a0),8(a5)
 _LAB_2a376:
 	cmpi.w	#$12,d3
 	ble.w	_LAB_2a38c
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	4(a0),a0
 	addq.w	#6,a0
 	move.w	a0,10(a5)
@@ -1077,7 +1077,7 @@ _LAB_2a376:
 _LAB_2a38c:
 	tst.w	d3
 	bge.w	_LAB_2a39a
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	4(a0),10(a5)
 _LAB_2a39a:
 	tst.w	d2
@@ -1133,11 +1133,11 @@ _LAB_2a40c:
 	bra.w	_LAB_2a500
 _LAB_2a416:
 	move.b	#1,-175(a5)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	14(a5),d0
 	sub.w	4(a0),d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	12(a5),d0
 	sub.w	2(a0),d0
 	move.w	d0,-(sp)
@@ -1153,7 +1153,7 @@ _LAB_2a416:
 	addq.w	#8,sp
 _LAB_2a458:
 	move.w	12(a5),d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	2(a0),d0
 	ext.l	d0
 	move.l	d0,d1
@@ -1161,7 +1161,7 @@ _LAB_2a458:
 	add.l	d1,d0
 	move.w	d0,d2
 	move.w	14(a5),d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	4(a0),d0
 	ext.l	d0
 	move.l	d0,d1

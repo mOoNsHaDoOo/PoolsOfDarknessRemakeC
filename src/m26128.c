@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_75b12;
-extern volatile ULONG DAT_75e2a;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
@@ -102,7 +102,7 @@ void FUN_261cc(Player *p1,WORD p2,WORD p3,WORD p4)
 void FUN_26224(Player *p1)
 
 {
-  FUN_2aa5e(p1);
+  ResetCombatTurn(p1);
   return;
 }
 
@@ -130,15 +130,15 @@ void FUN_26230(Player *p1,UBYTE *p2,WORD p3)
         p1->control = 0xb2;
       }
       p1->turn->target = (Player *)0x0;
-      bVar1 = FUN_495e4(p1);
+      bVar1 = CombatantSize(p1);
       p5 = (UWORD)bVar1;
       p4 = 0xff;
       p3_00 = 0xff;
-      cVar2 = FUN_495b8(p1);
+      cVar2 = CombatantY(p1);
       p2_00 = (WORD)cVar2;
-      cVar2 = FUN_4958c(p1);
+      cVar2 = CombatantX(p1);
       FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4,p5);
-      p1->turn->target = (Player *)(&DAT_75e2a)[DAT_76c58];
+      p1->turn->target = (Player *)(&Combatants)[DAT_76c58];
       p1->combat_side = p1->turn->target->combat_side ^ 1;
     }
     else {

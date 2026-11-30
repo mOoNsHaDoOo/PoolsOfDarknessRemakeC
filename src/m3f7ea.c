@@ -19,7 +19,7 @@ void FUN_3fa40(void)
   if ((DAT_74ff7 != '\0') && (DAT_74ff6 != '\0')) {
     FUN_5c84e();
     FUN_5be28();
-    FUN_5703e();
+    OpenAudio();
     FUN_5729a((WORD)DAT_74ff5);
     DAT_74ff6 = '\0';
   }

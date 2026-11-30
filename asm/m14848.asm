@@ -24,7 +24,7 @@
 	xref	_ALV_70126
 	xref	_DAT_70d21
 	xref	_DAT_757ac
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_75f26
 	xref	_DAT_75f27
 	xref	_DAT_75f28
@@ -643,7 +643,7 @@ _LAB_15178:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	#$34,9(a0,d0.l)
 	cmpi.b	#$31,d2
 	bge.w	_LAB_15296
@@ -682,7 +682,7 @@ _LAB_151d6:
 	addq.w	#1,d0
 	ext.l	d0
 	add.l	d0,d1
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	(sp)+,d0
 	move.b	d0,9(a0,d1.l)
 	move.b	d2,d0
@@ -698,7 +698,7 @@ _LAB_151d6:
 	addq.w	#2,d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	#$37,9(a0,d0.l)
 _LAB_15232:
 	move.b	d2,d0
@@ -714,7 +714,7 @@ _LAB_15232:
 	addq.w	#3,d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	#$37,9(a0,d0.l)
 _LAB_1525a:
 	move.b	d2,d0
@@ -736,7 +736,7 @@ _LAB_1525a:
 	addq.w	#4,d0
 	ext.l	d0
 	add.l	d0,d1
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	(sp)+,d0
 	move.b	d0,9(a0,d1.l)
 _LAB_15296:
@@ -753,7 +753,7 @@ _LAB_15296:
 	addq.w	#5,d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	#$34,9(a0,d0.l)
 _LAB_152be:
 	addq.b	#1,d2

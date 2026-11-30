@@ -48,7 +48,7 @@
 	xref	_CurrentPlayer
 	xref	_DAT_757c2
 	xref	_DAT_757c6
-	xref	_DAT_76968
+	xref	_ItemTypes
 	xref	_DAT_77d80
 	xref	_DAT_77d82
 	xref	_DAT_77d86
@@ -210,7 +210,7 @@ _LAB_4cc08:
 	move.b	#1,_DAT_77d8d(a4)
 _LAB_4cc1e:
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	pea	_DAT_77d86(a4)
 	pea	_DAT_77d8a(a4)
 	pea	_DAT_77d8d(a4)
@@ -381,7 +381,7 @@ _LAB_4ce10:
 	moveq	#0,d0
 	move.b	46(a0),d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	13(a0,d0.l),d0
 	and.b	183(a2),d0
 	bne.w	_LAB_4ce4e

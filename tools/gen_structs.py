@@ -117,10 +117,14 @@ def main():
     for a, t in spec.get('globals', {}).items():
         G.append('GTYPE %s %s' % (a, t.replace(' ', '')))
     pt = os.path.join(ROOT, 'build/ptypes.json')
-    if os.path.exists(pt):
-        for f, ps in json.load(open(pt)).items():
-            for i, t in ps.items():
-                G.append('PTYPE %s %s %s' % (f, i, t.replace(' ', '')))
+    ptypes = json.load(open(pt)) if os.path.exists(pt) else {}
+    # types set by hand win over the inferred ones
+    for f, ps in json.load(open(os.path.join(ROOT, 'tools/ptypes_manual.json'))).items():
+        if not f.startswith('_'):
+            ptypes.setdefault(f, {}).update({i: t for i, t in ps.items() if not i.startswith('_')})
+    for f, ps in ptypes.items():
+        for i, t in ps.items():
+            G.append('PTYPE %s %s %s' % (f, i, t.replace(' ', '')))
     open(os.path.join(ROOT, 'build/ghidra_types.txt'), 'w').write('\n'.join(G) + '\n')
     write_doc(spec, names)
     print('structs', len(structs), 'ghidra lines', len(G))

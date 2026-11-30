@@ -38,7 +38,7 @@ _FUN_27724:
 	movem.l	d2,-(sp)
 	move.w	10(sp),d2
 _LAB_2772c:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _FUN_59efc
+	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_27754
 	cmpi.w	#$13,d2
@@ -51,7 +51,7 @@ _LAB_27740:
 	jsr	_ALV_70654(a4)                     ; far call -> _FUN_3fd28
 	bra.w	_LAB_27752
 _LAB_2774c:
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
+	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.w	d0,d2
 _LAB_27752:
 	bra.w	_LAB_2772c

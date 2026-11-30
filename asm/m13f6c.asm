@@ -24,7 +24,7 @@
 	xref	_DAT_75e21
 	xref	_DAT_75e22
 	xref	_DAT_75e23
-	xref	_DAT_75e2a
+	xref	_Combatants
 
 	section	text,code
 
@@ -93,11 +93,11 @@ _LAB_1423c:
 	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	4(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-(sp)
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	movea.w	2(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-(sp)

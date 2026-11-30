@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xdef	_FUN_54dd4
-	xdef	_FUN_54ea6
-	xref	_FUN_54d6c
+	xdef	_OpenGamePort
+	xref	_StopMusicTask
 	xref	_FUN_54da4
 	xref	_FUN_54e34
 	xref	_FUN_54ff0
-	xref	_FUN_59efc
-	xref	_FUN_59f68
+	xref	_KeyPressed
+	xref	_GetKey
 	xref	_CreatePort
 	xref	_DeletePort
 	xref	_CreateStdIO
@@ -31,7 +31,7 @@
 
 	section	text,code
 
-; _FUN_54d6c [$54d6c-$54da4] is implemented in C (src/)
+; _StopMusicTask [$54d6c-$54da4] is implemented in C (src/)
 
 ; _FUN_54da4 [$54da4-$54dd4] is implemented in C (src/)
 
@@ -77,10 +77,10 @@ _LAB_54e32:
 ; _FUN_54e34 [$54e34-$54ea6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_54ea6   [$54ea6]
+; _OpenGamePort   [$54ea6]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_54ea6:
+_OpenGamePort:
 	link.w	a5,#$fff6
 	movem.l	a2,-(sp)
 	tst.b	_DAT_73e12(a4)
@@ -156,7 +156,7 @@ _LAB_54f36:
 	move.b	#1,_DAT_73e12(a4)
 	addq.w	#8,sp
 _LAB_54fb8:
-	jsr	_FUN_59efc
+	jsr	_KeyPressed
 	tst.b	d0
 	bne.w	_LAB_54fd0
 	jsr	_FUN_54ff0
@@ -167,7 +167,7 @@ _LAB_54fb8:
 _LAB_54fce:
 	bra.w	_LAB_54fb8
 _LAB_54fd0:
-	jsr	_FUN_59f68
+	jsr	_GetKey
 	jsr	_FUN_54e34
 	moveq	#0,d0
 	bra.w	_LAB_54ed6

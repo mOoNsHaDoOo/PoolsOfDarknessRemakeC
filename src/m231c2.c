@@ -271,10 +271,10 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
     FUN_29122(p1);
     FUN_2a510(p1,0,auStack_55);
     FUN_2a704(p1,DAT_76ad0);
-    if ((DAT_75b12 == 5) && (p1->turn->unk_001 = 0, p1->turn->spell != 0)) {
+    if ((DAT_75b12 == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       FUN_29a4c(p1,(UWORD)p1->turn->spell);
-      FUN_2aa5e(p1);
+      ResetCombatTurn(p1);
     }
     if (p1->active == 0) {
       strcpy((LONG)auStack_55,(LONG)LAB_23a92 /* "Goes Down" */);
@@ -295,11 +295,11 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
           FUN_497c4(p1);
         }
         else {
-          FUN_2d508();
+          WaitGameSpeed();
         }
       }
       else {
-        FUN_2d508();
+        WaitGameSpeed();
       }
     }
     FUN_29ca6();

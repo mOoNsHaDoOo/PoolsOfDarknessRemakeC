@@ -30,7 +30,7 @@ extern __far BYTE LAB_2aee4[];
 
 /*
  * FUN_2ac02   [$2ac02, original module m2aad2]
- * called from: CampCastMenu, FUN_108f4, FUN_10b10, FUN_10ef6, FUN_11722, FUN_12566, FUN_20ae0, FUN_2edae ...
+ * called from: CampCastMenu, EclCombat, EclProgram, FUN_108f4, FUN_10b10, FUN_10ef6, FUN_11722, FUN_12566 ...
  */
 void FUN_2ac02(void)
 
@@ -83,7 +83,7 @@ void FUN_2ac02(void)
 
 /*
  * FUN_2ad2e   [$2ad2e, original module m2aad2]
- * called from: ComputeRestTime, FUN_12372, FUN_12566, FUN_2199c, FUN_273d8, FUN_2ac02, FUN_2e856, FUN_2f4f8 ...
+ * called from: ComputeRestTime, EclClearBox, EclLoadFiles, FUN_12372, FUN_12566, FUN_2199c, FUN_273d8, FUN_2ac02 ...
  */
 void FUN_2ad2e(void)
 

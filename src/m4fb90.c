@@ -86,7 +86,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
       sVar2 = strlen(&uStack_53);
       auStack_52[(LONG)sVar2 + -5] = 0;
     }
-    sVar2 = FUN_56bd4(&uStack_53);
+    sVar2 = ScanDirFirst(&uStack_53);
     if (-1 < sVar2) break;
     if ((BYTE)p1 == '\0') {
       return '\0';
@@ -150,7 +150,7 @@ void FUN_4fd9c(WORD p1,LONG p2,WORD p3)
 void FUN_4fddc(LONG p1)
 
 {
-  DAT_73894 = FUN_55b60(p1);
+  DAT_73894 = AllocBlock(p1);
   if (DAT_73894 == 0) {
     ShowError((LONG)LAB_4fe0a /* "Out of memory in DBInit" */);
   }

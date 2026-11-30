@@ -181,7 +181,7 @@ _LAB_3f320:
 	movea.l	_DAT_76c4c(a4),a3
 	clr.b	_DAT_757b0(a4)
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	move.l	d5,-(sp)
 	move.l	20(a5),-(sp)
 	pea	_DAT_74ff2(a4)
@@ -211,7 +211,7 @@ _LAB_3f374:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	clr.l	-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	movea.l	42(a2),a2
 	lea	16(sp),sp
 	bra.w	_LAB_3f374

@@ -5,20 +5,20 @@
 	include	"pod.i"
 
 	xdef	_LAB_2f5cd
-	xref	_FUN_2f498
-	xref	_FUN_2f4d2
-	xref	_FUN_2f4f8
-	xref	_FUN_2f522
+	xref	_EclClock
+	xref	_EclPrintReturn
+	xref	_EclClearBox
+	xref	_EclWho
 
 	section	text,code
 
-; _FUN_2f498 [$2f498-$2f4d2] is implemented in C (src/)
+; _EclClock [$2f498-$2f4d2] is implemented in C (src/)
 
-; _FUN_2f4d2 [$2f4d2-$2f4f8] is implemented in C (src/)
+; _EclPrintReturn [$2f4d2-$2f4f8] is implemented in C (src/)
 
-; _FUN_2f4f8 [$2f4f8-$2f522] is implemented in C (src/)
+; _EclClearBox [$2f4f8-$2f522] is implemented in C (src/)
 
-; _FUN_2f522 [$2f522-$2f5a8] is implemented in C (src/)
+; _EclWho [$2f522-$2f5a8] is implemented in C (src/)
 _LAB_2f5a8:
 	dc.b	'who will attempt to disarm the trap?',0
 _LAB_2f5cd:

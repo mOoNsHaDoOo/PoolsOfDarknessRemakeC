@@ -41,7 +41,7 @@ void FUN_52f3e(void)
 
 {
   if (DAT_738d8 != '\0') {
-    FUN_52d44();
+    OpenDisplay();
   }
   FUN_55110();
   return;
@@ -55,7 +55,7 @@ void FUN_52f8e(void)
 
 {
   if (DAT_738d8 == '\0') {
-    FUN_52f4e();
+    CloseDisplay();
   }
   return;
 }
@@ -66,15 +66,15 @@ void FUN_52f8e(void)
 void FUN_52f98(void)
 
 {
-  FUN_52f9c();
+  SwapScreens();
   return;
 }
 
 /*
- * FUN_52f9c   [$52f9c, original module m52f3e]
+ * SwapScreens   [$52f9c, original module m52f3e]
  * called from: FUN_2c5e8, FUN_2c76c, FUN_52f98, FUN_5320a, FUN_53e98
  */
-void FUN_52f9c(void)
+void SwapScreens(void)
 
 {
   LONG lVar1;
@@ -91,10 +91,10 @@ void FUN_52f9c(void)
 }
 
 /*
- * FUN_52fe0   [$52fe0, original module m52f3e]
+ * ShowFrontScreen   [$52fe0, original module m52f3e]
  * called from: AskForDisk, FUN_3516c, FUN_4f84c, FUN_56aee, FUN_56afe
  */
-void FUN_52fe0(void)
+void ShowFrontScreen(void)
 
 {
   if (DAT_738d8 == '\0') {
@@ -147,7 +147,7 @@ void FUN_53000(void)
 void FUN_5320a(void)
 
 {
-  FUN_52f9c();
+  SwapScreens();
   FUN_53000();
   return;
 }
@@ -219,9 +219,9 @@ LONG FUN_53392(WORD p1)
   WORD sVar2;
   LONG lVar1;
   
-  sVar2 = ReadFile(p1,(LONG)&DAT_73a0d,0x300);
+  sVar2 = FileRead(p1,(LONG)&DAT_73a0d,0x300);
   if (sVar2 == 0x300) {
-    sVar2 = ReadFile(p1,(LONG)&DAT_73d0d,0x100);
+    sVar2 = FileRead(p1,(LONG)&DAT_73d0d,0x100);
     if (sVar2 == 0x100) {
       DAT_73a0c = 1;
     }
@@ -327,9 +327,9 @@ void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_53760   [$53760, original module m52f3e]
+ * SetPen   [$53760, original module m52f3e]
  */
-void FUN_53760(WORD p1)
+void SetPen(WORD p1)
 
 {
   DAT_7559a = (UBYTE *)((&DAT_77f06)[(WORD)DAT_755b0] + 0x54);
@@ -345,9 +345,9 @@ void FUN_53760(WORD p1)
 }
 
 /*
- * FUN_537ce   [$537ce, original module m52f3e]
+ * DrawRect   [$537ce, original module m52f3e]
  */
-void FUN_537ce(WORD p1,WORD p2,WORD p3,WORD p4)
+void DrawRect(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   RectFill(DAT_7559a,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
@@ -356,7 +356,7 @@ void FUN_537ce(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_53804   [$53804, original module m52f3e]
- * called from: FUN_539f4
+ * called from: ScrollArea
  */
 void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -404,10 +404,10 @@ void FUN_53804(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_539f4   [$539f4, original module m52f3e]
+ * ScrollArea   [$539f4, original module m52f3e]
  * called from: FUN_345ec
  */
-void FUN_539f4(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
+void ScrollArea(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 {
   LONG lVar1;
@@ -565,7 +565,7 @@ void FUN_53f10(void)
 
 /*
  * FUN_53f12   [$53f12, original module m52f3e]
- * called from: FUN_37f40, FUN_4e494, FUN_539f4, FUN_5507a, FUN_55110, FUN_57bc6
+ * called from: FUN_37f40, FUN_4e494, FUN_5507a, FUN_55110, FUN_57bc6, ScrollArea
  */
 WORD FUN_53f12(void)
 
@@ -575,7 +575,7 @@ WORD FUN_53f12(void)
 
 /*
  * FUN_53f18   [$53f18, original module m52f3e]
- * called from: FUN_4e494, FUN_5070c, FUN_53804, FUN_539f4, FUN_5507a, FUN_55110, FUN_58ef2
+ * called from: FUN_4e494, FUN_5070c, FUN_53804, FUN_5507a, FUN_55110, FUN_58ef2, ScrollArea
  */
 WORD FUN_53f18(void)
 
@@ -677,10 +677,10 @@ void FUN_53fcc(LONG p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_5439a   [$5439a, original module m52f3e]
+ * OpenTimer   [$5439a, original module m52f3e]
  * called from: FUN_4e220
  */
-void FUN_5439a(void)
+void OpenTimer(void)
 
 {
   LONG lVar1;
@@ -695,6 +695,6 @@ void FUN_5439a(void)
   DoIO(DAT_755f0);
   DAT_755ec = *(ULONG *)(DAT_755f0 + 0x20);
   DAT_755e8 = *(ULONG *)(DAT_755f0 + 0x24);
-  FUN_54cd2();
+  StartMusicTask();
   return;
 }

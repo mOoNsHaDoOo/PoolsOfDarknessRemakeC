@@ -580,7 +580,7 @@ _FUN_450f2:
 	moveq	#$16,d4
 	moveq	#0,d6
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.b	-89(a5)
 	move.b	#1,_DAT_757b0(a4)
 	moveq	#0,d0

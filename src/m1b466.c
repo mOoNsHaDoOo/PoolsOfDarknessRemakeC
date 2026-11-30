@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71c2c;
 extern volatile UBYTE DAT_71c35;
 extern volatile UBYTE DAT_758e2;
-extern volatile ULONG DAT_75e2a;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
@@ -155,11 +155,11 @@ L_1b85a:
             }
             if (uVar2 != 0x85) {
               if (uVar2 != 0x86) {
-                if (SpellTable[(UBYTE)p2].unk_00a == 0) {
+                if (SpellTable[(UBYTE)p2].effect == 0) {
                   bVar4 = true;
                 }
                 else {
-                  cVar3 = FindEffect(p1,(UWORD)SpellTable[(UBYTE)p2].unk_00a,auStack_8);
+                  cVar3 = FindEffect(p1,(UWORD)SpellTable[(UBYTE)p2].effect,auStack_8);
                   if (cVar3 == '\0') {
                     bVar4 = true;
                   }
@@ -214,32 +214,32 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
   UWORD p5;
   WORD p4;
   
-  if (SpellTable[(UBYTE)p2].unk_00e == 0) {
+  if (SpellTable[(UBYTE)p2].ai_needs_target == 0) {
     bVar1 = p1->combat_side;
   }
   else {
     bVar1 = FUN_2a854(p1);
   }
-  if (SpellTable[(UBYTE)p2].unk_006 == 0) {
+  if (SpellTable[(UBYTE)p2].targeting == 0) {
     cVar2 = FUN_1b680(p1,p2 & 0xff,(WORD)(BYTE)bVar1);
   }
   else {
     bVar3 = FUN_45cf0(p2 & 0xff);
-    bVar4 = FUN_495e4(p1);
+    bVar4 = CombatantSize(p1);
     p5 = (UWORD)bVar4;
     p4 = 0xff;
     p3 = (UWORD)bVar3;
-    cVar2 = FUN_495b8(p1);
+    cVar2 = CombatantY(p1);
     p2_00 = (WORD)cVar2;
-    cVar2 = FUN_4958c(p1);
+    cVar2 = CombatantX(p1);
     FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
     bVar4 = DAT_76d44;
     bVar3 = 1;
     cVar2 = '\0';
     if (DAT_76d44 != 0) {
       while ((bVar3 <= bVar4 && (cVar2 < 1))) {
-        cVar2 = FUN_1b680((Player *)(&DAT_75e2a)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
-                          p2 & 0xff,(WORD)(BYTE)bVar1);
+        cVar2 = FUN_1b680((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],p2 & 0xff
+                          ,(WORD)(BYTE)bVar1);
         bVar3++;
       }
     }
@@ -336,13 +336,13 @@ void FUN_1c09e(WORD p1,Player *p2,Player *p3)
   
   FUN_29dd6(p1 & 0xff);
   uVar2 = 0x1001e;
-  cVar1 = FUN_495b8(p2);
+  cVar1 = CombatantY(p2);
   p4 = (WORD)cVar1;
-  cVar1 = FUN_4958c(p2);
+  cVar1 = CombatantX(p2);
   p3_00 = (WORD)cVar1;
-  cVar1 = FUN_495b8(p3);
+  cVar1 = CombatantY(p3);
   p2_00 = (WORD)cVar1;
-  cVar1 = FUN_4958c(p3);
+  cVar1 = CombatantX(p3);
   FUN_29e70((WORD)cVar1,p2_00,p3_00,p4,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
   return;
 }
@@ -364,13 +364,13 @@ void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
   *p4 = 1;
   cVar1 = FUN_1b224(p3,0xff,0,(WORD)(BYTE)p1,0);
   if (cVar1 != '\0') {
-    (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_4958c(p3->turn->target);
-    (*(BYTE *)((UBYTE *)frame_ + 2)) = FUN_495b8(p3->turn->target);
+    (*(BYTE *)((UBYTE *)frame_ + 3)) = CombatantX(p3->turn->target);
+    (*(BYTE *)((UBYTE *)frame_ + 2)) = CombatantY(p3->turn->target);
     p4_00 = &(*(BYTE *)((UBYTE *)frame_ + 2));
     p3_00 = &(*(BYTE *)((UBYTE *)frame_ + 3));
-    cVar1 = FUN_495b8(p3);
+    cVar1 = CombatantY(p3);
     p2_00 = (WORD)cVar1;
-    cVar1 = FUN_4958c(p3);
+    cVar1 = CombatantX(p3);
     cVar1 = FUN_37798((WORD)cVar1,p2_00,p3_00,(LONG)p4_00,(UBYTE *)p2);
     if (cVar1 != '\0') {
       *p4 = 0;

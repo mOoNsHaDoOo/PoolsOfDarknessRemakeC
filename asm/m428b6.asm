@@ -49,12 +49,12 @@ _LAB_428d4:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)

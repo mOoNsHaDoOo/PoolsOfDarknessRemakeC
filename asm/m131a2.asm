@@ -249,7 +249,7 @@ _LAB_133aa:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#1,d2
 	moveq	#1,d6
-	jsr	_ALV_70396(a4)                     ; far call -> _FUN_2d508
+	jsr	_ALV_70396(a4)                     ; far call -> _WaitGameSpeed
 	lea	14(sp),sp
 _LAB_1343a:
 	bra.w	_LAB_13334

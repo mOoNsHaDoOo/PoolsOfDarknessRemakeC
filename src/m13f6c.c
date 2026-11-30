@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern UBYTE * volatile DAT_73546;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_75e27;
 extern volatile BYTE DAT_75e29;
-extern volatile LONG DAT_75e2a;
 extern __far BYTE LAB_1418e[];
 
 /*
@@ -30,9 +30,9 @@ void FUN_13f6c(Player *p1,UBYTE *p2)
   UBYTE local_5;
   
   local_5 = 0;
-  FUN_37ed4(1,&local_5);
+  MenuAddEntry(1,&local_5);
   if (p1->item_count != 0) {
-    FUN_37ed4(2,&local_5);
+    MenuAddEntry(2,&local_5);
   }
   bVar3 = false;
   for (uVar7 = 0; (UBYTE)uVar7 < 0x8d; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
@@ -40,8 +40,8 @@ void FUN_13f6c(Player *p1,UBYTE *p2)
       bVar3 = true;
     }
   }
-  if (((bVar3) && (p1->turn->unk_001 != 0)) && (*(BYTE *)(DAT_757ac + 2) == '\0')) {
-    FUN_37ed4(3,&local_5);
+  if (((bVar3) && (p1->turn->can_cast != 0)) && (*(BYTE *)(DAT_757ac + 2) == '\0')) {
+    MenuAddEntry(3,&local_5);
   }
   cVar4 = ClassLevel(p1,0);
   if (cVar4 == '\0') {
@@ -50,8 +50,8 @@ void FUN_13f6c(Player *p1,UBYTE *p2)
   }
   else {
 L_1400e:
-    if (p1->turn->unk_013 < DAT_75e27) {
-      FUN_37ed4(4,&local_5);
+    if (p1->turn->turned_undead < DAT_75e27) {
+      MenuAddEntry(4,&local_5);
     }
   }
   cVar4 = FUN_2b0b0(p1);
@@ -59,24 +59,24 @@ L_1400e:
     cVar4 = FUN_2b0e6(p1);
     if (cVar4 == '\0') goto L_14050;
   }
-  FUN_37ed4(5,&local_5);
+  MenuAddEntry(5,&local_5);
 L_14050:
-  FUN_37ed4(6,&local_5);
-  FUN_37ed4(7,&local_5);
+  MenuAddEntry(6,&local_5);
+  MenuAddEntry(7,&local_5);
   cVar4 = BandageDying(0);
   if (cVar4 != '\0') {
-    FUN_37ed4(8,&local_5);
+    MenuAddEntry(8,&local_5);
   }
   for (uVar7 = 9; (UBYTE)uVar7 < 0xc; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
-    FUN_37ed4(uVar7,&local_5);
+    MenuAddEntry(uVar7,&local_5);
   }
   DAT_75e29 = '\0';
   do {
-    cVar4 = FUN_495b8(p1);
-    iVar1 = *(WORD *)(DAT_75e2a + 4);
-    cVar6 = FUN_4958c(p1);
-    iVar2 = *(WORD *)(DAT_75e2a + 2);
-    if (p1->turn->unk_008 == 0) {
+    cVar4 = CombatantY(p1);
+    iVar1 = *(WORD *)(Combatants + 4);
+    cVar6 = CombatantX(p1);
+    iVar2 = *(WORD *)(Combatants + 2);
+    if (p1->turn->movement_left == 0) {
       FUN_3909a(0xb);
     }
     else {

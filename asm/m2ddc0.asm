@@ -4,18 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2de78
-	xdef	_FUN_2deca
-	xdef	_FUN_2dff8
-	xdef	_FUN_2e156
+	xdef	_EclCompare
+	xdef	_EclArithmetic
+	xdef	_EclSave
+	xdef	_EclLoadMonster
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
-	xref	_FUN_2ddd0
-	xref	_FUN_2de40
-	xref	_FUN_2de64
-	xref	_FUN_2df98
-	xref	_FUN_2e054
-	xref	_FUN_2e0a8
+	xref	_EclExit
+	xref	_EclGoto
+	xref	_EclGosub
+	xref	_EclRandom
+	xref	_EclLoadCharacter
+	xref	_EclSetupMonster
 	xref	_ALV_70066
 	xref	_ALV_7006c
 	xref	_ALV_7007e
@@ -43,7 +43,7 @@
 	xref	_DAT_76fbe
 	xref	_DAT_772ba
 	xref	_DAT_772d2
-	xref	_DAT_7759e
+	xref	_EclOpcode
 	xref	_DAT_775a1
 	xref	_DAT_775a2
 	xref	_DAT_779cc
@@ -54,21 +54,21 @@
 
 ; _FUN_2ddc8 [$2ddc8-$2ddd0] is implemented in C (src/)
 
-; _FUN_2ddd0 [$2ddd0-$2de40] is implemented in C (src/)
+; _EclExit [$2ddd0-$2de40] is implemented in C (src/)
 
-; _FUN_2de40 [$2de40-$2de64] is implemented in C (src/)
+; _EclGoto [$2de40-$2de64] is implemented in C (src/)
 
-; _FUN_2de64 [$2de64-$2de78] is implemented in C (src/)
+; _EclGosub [$2de64-$2de78] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2de78   [$2de78]
-; called from: _FUN_2fdfa
+; _EclCompare   [$2de78]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2de78:
+_EclCompare:
 	movem.l	d2-d3,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	cmpi.b	#$80,_DAT_76eab(a4)
 	addq.w	#2,sp
 	bcc.w	_LAB_2de96
@@ -82,10 +82,10 @@ _LAB_2de96:
 	bra.w	_LAB_2dec4
 _LAB_2dea6:
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.w	d0,d2
 	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.w	d0,d3
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
@@ -96,20 +96,20 @@ _LAB_2dec4:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_2deca   [$2deca]
-; called from: _FUN_2fdfa
+; _EclArithmetic   [$2deca]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2deca:
+_EclArithmetic:
 	link.w	a5,#$fff8
 	movem.l	d2,-(sp)
 	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.w	d0,-8(a5)
 	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.w	d0,-6(a5)
 	moveq	#0,d0
 	move.b	_DAT_76f2f(a4),d0
@@ -120,7 +120,7 @@ _FUN_2deca:
 	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
 	move.w	d0,-4(a5)
 	moveq	#0,d0
-	move.b	_DAT_7759e(a4),d0
+	move.b	_EclOpcode(a4),d0
 	lea	10(sp),sp
 	bra.w	_LAB_2df6a
 _LAB_2df16:
@@ -179,17 +179,17 @@ _LAB_2df7c:
 	unlk	a5
 	rts
 
-; _FUN_2df98 [$2df98-$2dff8] is implemented in C (src/)
+; _EclRandom [$2df98-$2dff8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2dff8   [$2dff8]
-; called from: _FUN_2fdfa
+; _EclSave   [$2dff8]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2dff8:
+_EclSave:
 	movem.l	d2-d3,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	moveq	#0,d0
 	move.b	_DAT_76f2e(a4),d0
 	move.w	d0,-(sp)
@@ -202,7 +202,7 @@ _FUN_2dff8:
 	addq.w	#6,sp
 	bcc.w	_LAB_2e042
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.w	d0,d3
 	moveq	#0,d0
 	move.b	_DAT_76eac(a4),d0
@@ -221,16 +221,16 @@ _LAB_2e04e:
 	movem.l	(sp)+,d2-d3
 	rts
 
-; _FUN_2e054 [$2e054-$2e0a8] is implemented in C (src/)
+; _EclLoadCharacter [$2e054-$2e0a8] is implemented in C (src/)
 
-; _FUN_2e0a8 [$2e0a8-$2e156] is implemented in C (src/)
+; _EclSetupMonster [$2e0a8-$2e156] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2e156   [$2e156]
-; called from: _FUN_2fdfa
+; _EclLoadMonster   [$2e156]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2e156:
+_EclLoadMonster:
 	link.w	a5,#$ffea
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	#4,-(sp)
@@ -238,14 +238,14 @@ _FUN_2e156:
 	move.l	_CurrentPlayer(a4),-14(a5)
 	moveq	#1,d3
 	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	cmpi.b	#$30,_DAT_775a1(a4)
 	addq.w	#4,sp
 	bcc.w	_LAB_2e412
 	suba.l	a2,a2
 	clr.l	-6(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d7
 	pea	-22(a5)
 	pea	-18(a5)
@@ -253,7 +253,7 @@ _FUN_2e156:
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7007e(a4)                     ; far call -> _FUN_2051a
+	jsr	_ALV_7007e(a4)                     ; far call -> _LoadMonster
 	movea.l	-10(a5),a0
 	cmpi.b	#1,95(a0)
 	lea	16(sp),sp
@@ -308,7 +308,7 @@ _LAB_2e254:
 	move.l	-18(a5),d5
 	move.l	-22(a5),d6
 	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d4
 	tst.b	d4
 	addq.w	#2,sp
@@ -316,7 +316,7 @@ _LAB_2e254:
 	moveq	#1,d4
 _LAB_2e26e:
 	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,-1(a5)
 	movea.l	_PartyList(a4),a2
 	moveq	#0,d0

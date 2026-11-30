@@ -5,34 +5,34 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_76ea4;
+extern volatile UWORD EclPC;
 extern __far BYTE LAB_308c4[];
 extern __far BYTE LAB_30912[];
 
 /*
- * FUN_3060a   [$3060a, original module m3060a]
- * called from: FUN_2fdfa
+ * EclSurprise   [$3060a, original module m3060a]
+ * called from: EclDispatch
  */
-void FUN_3060a(void)
+void EclSurprise(void)
 
 {
   ClearTextArea(1,0x11,0x26,0x16);
   FUN_2199c();
-  FUN_2ddd0();
+  EclExit();
   return;
 }
 
 /*
- * FUN_3062a   [$3062a, original module m3060a]
- * called from: FUN_2fdfa
+ * EclParlay   [$3062a, original module m3060a]
+ * called from: EclDispatch
  */
-void FUN_3062a(void)
+void EclParlay(void)
 
 {
   UBYTE bVar1;
   
-  FUN_20208(1);
-  bVar1 = FUN_20324(1);
+  EclReadOperands(1);
+  bVar1 = EclEvalOperand(1);
   if ((bVar1 & 0x80) == 0) {
     if ((bVar1 < 0xf) && (1 < bVar1)) {
       FUN_3faf0(bVar1 + 1);
@@ -45,13 +45,13 @@ void FUN_3062a(void)
 }
 
 /*
- * FUN_30680   [$30680, original module m3060a]
- * called from: FUN_2fdfa
+ * EclEncounterMenu   [$30680, original module m3060a]
+ * called from: EclDispatch
  */
-void FUN_30680(void)
+void EclEncounterMenu(void)
 
 {
-  DAT_76ea4++;
+  EclPC++;
   return;
 }
 
@@ -88,7 +88,7 @@ code_r0x000307fa:
   lVar2 = FUN_2d524();
   if (lVar1 <= lVar2) {
 L_30804:
-    cVar4 = FUN_59efc();
+    cVar4 = KeyPressed();
     if (cVar4 == '\0') {
 L_30832:
       lVar2 = FUN_2d524();
@@ -101,7 +101,7 @@ L_30832:
       FUN_4e2be();
       return cVar4;
     }
-    sVar3 = FUN_59f68();
+    sVar3 = GetKey();
     if (sVar3 == 0x13) {
       FUN_3fd10();
     }

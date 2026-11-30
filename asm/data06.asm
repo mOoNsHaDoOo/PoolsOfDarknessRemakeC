@@ -96,13 +96,13 @@
 	xref	_FUN_529c6
 	xref	_FUN_52abe
 	xref	_FUN_52d34
-	xref	_FUN_52f9c
-	xref	_FUN_52fe0
+	xref	_SwapScreens
+	xref	_ShowFrontScreen
 	xref	_FUN_53000
 	xref	_FUN_53362
 	xref	_FUN_533d8
 	xref	_FillRect
-	xref	_FUN_539f4
+	xref	_ScrollArea
 	xref	_FUN_53e88
 	xref	_FUN_53e98
 	xref	_FUN_53f12
@@ -209,9 +209,9 @@ _ALV_70990:
 _ALV_70996:
 	jmp	_FUN_52d34
 _ALV_7099c:
-	jmp	_FUN_52f9c
+	jmp	_SwapScreens
 _ALV_709a2:
-	jmp	_FUN_52fe0
+	jmp	_ShowFrontScreen
 _ALV_709a8:
 	jmp	_FUN_53000
 _ALV_709ae:
@@ -221,7 +221,7 @@ _ALV_709b4:
 _ALV_709ba:
 	jmp	_FillRect
 _ALV_709c0:
-	jmp	_FUN_539f4
+	jmp	_ScrollArea
 _ALV_709c6:
 	jmp	_FUN_53e88
 _ALV_709cc:

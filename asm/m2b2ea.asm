@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_2b3f2
-	xref	_FUN_2b2ea
+	xref	_FreePlayer
 
 	section	text,code
 
-; _FUN_2b2ea [$2b2ea-$2b3f2] is implemented in C (src/)
+; _FreePlayer [$2b2ea-$2b3f2] is implemented in C (src/)
 _LAB_2b3f2:
 	dc.b	'disposing a nil char',0
 	dc.b	$00

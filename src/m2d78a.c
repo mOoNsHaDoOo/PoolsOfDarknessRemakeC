@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
@@ -24,7 +25,6 @@ extern volatile ULONG DAT_75cf4;
 extern volatile UBYTE DAT_75e23;
 extern volatile UBYTE DAT_75e24;
 extern volatile UBYTE DAT_75e25;
-extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_75f20;
 extern volatile UBYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
@@ -34,12 +34,9 @@ extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
-extern volatile LONG DAT_76968;
 extern Item * volatile DAT_76c4c;
 extern volatile LONG DAT_76e68;
 extern volatile LONG DAT_76e96;
-extern volatile UWORD DAT_76ea4;
-extern volatile LONG DAT_76ea6;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
@@ -77,6 +74,9 @@ extern UBYTE DAT_77a9a;
 extern volatile ULONG DAT_77ad4;
 extern volatile ULONG DAT_77ad8;
 extern volatile ULONG DAT_77adc;
+extern volatile ULONG EclCode;
+extern volatile UWORD EclPC;
+extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_2d7c4[];
 extern __far BYTE LAB_2dbc6[];
 extern __far BYTE LAB_2dbca[];
@@ -111,7 +111,7 @@ WORD FUN_2d7c8(WORD p1)
 {
   WORD sVar1;
   
-  sVar1 = ReadFile(p1,DAT_76968,0x800);
+  sVar1 = FileRead(p1,(LONG)ItemTypes,0x800);
   return (WORD)(sVar1 == 0x800);
 }
 
@@ -129,10 +129,10 @@ void FUN_2d7f2(void)
   lVar1 = FUN_55b54(0x400);
   DAT_757ac = lVar1 + -1;
   lVar1 = FUN_55b54(0x1e00);
-  DAT_76ea6 = lVar1 + -0x8000;
-  DAT_76968 = FUN_55b54(0x810);
+  EclCode = lVar1 + -0x8000;
+  ItemTypes = (ItemType *)FUN_55b54(0x810);
   DAT_76e68 = FUN_55b54(0xab2);
-  DAT_75e2a = FUN_55b54(0x4ec);
+  Combatants = FUN_55b54(0x4ec);
   DAT_76e96 = FUN_55b54(0x13ec);
   FUN_2ba66(0x3a);
   FUN_2ba90(0x1c0);
@@ -177,7 +177,7 @@ void FUN_2d8a0(void)
   *(UBYTE *)(DAT_757ac + 0x16) = 0;
   DAT_779e0 = 0x5a;
   *(UBYTE *)(DAT_757ac + 0x39) = 0xb;
-  SetMem((UBYTE *)(DAT_76ea6 + 0x8000),0x1e00,0);
+  SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);
   ClearMem((LONG)&DAT_779ec,8);
   DAT_779f5 = 0;
   DAT_779f4 = 0;
@@ -204,7 +204,7 @@ void FUN_2d8a0(void)
   CurrentPlayer = (Player *)0x0;
   DAT_77a6e = 0;
   DAT_77938 = 0;
-  DAT_76ea4 = 0x8000;
+  EclPC = 0x8000;
   *(UBYTE *)(DAT_757ac + 0x12) = 4;
   DAT_75e23 = 0;
   DAT_77432 = 0;

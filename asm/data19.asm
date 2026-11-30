@@ -69,20 +69,20 @@
 	xdef	_DAT_76e95
 	xdef	_DAT_76e96
 	xdef	_DAT_76ea2
-	xdef	_DAT_76ea4
-	xdef	_DAT_76ea6
-	xdef	_DAT_76eaa
+	xdef	_EclPC
+	xdef	_EclCode
+	xdef	_EclOperandType
 	xdef	_DAT_76eab
 	xdef	_DAT_76eac
 	xdef	_DAT_76ead
-	xdef	_DAT_76eeb
+	xdef	_EclOperandLo
 	xdef	_DAT_76eec
 	xdef	_DAT_76eed
 	xdef	_DAT_76eee
 	xdef	_DAT_76eef
 	xdef	_DAT_76ef0
 	xdef	_DAT_76ef1
-	xdef	_DAT_76f2c
+	xdef	_EclOperandHi
 	xdef	_DAT_76f2d
 	xdef	_DAT_76f2e
 	xdef	_DAT_76f2f
@@ -260,11 +260,11 @@ _DAT_76e96:
 	ds.b	12
 _DAT_76ea2:
 	ds.b	2
-_DAT_76ea4:
+_EclPC:
 	ds.b	2
-_DAT_76ea6:
+_EclCode:
 	ds.b	4
-_DAT_76eaa:
+_EclOperandType:
 	ds.b	1
 _DAT_76eab:
 	ds.b	1
@@ -272,7 +272,7 @@ _DAT_76eac:
 	ds.b	1
 _DAT_76ead:
 	ds.b	62
-_DAT_76eeb:
+_EclOperandLo:
 	ds.b	1
 _DAT_76eec:
 	ds.b	1
@@ -286,7 +286,7 @@ _DAT_76ef0:
 	ds.b	1
 _DAT_76ef1:
 	ds.b	59
-_DAT_76f2c:
+_EclOperandHi:
 	ds.b	1
 _DAT_76f2d:
 	ds.b	1

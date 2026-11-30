@@ -14,10 +14,10 @@ extern UBYTE * volatile DAT_755e0;
 extern UBYTE * volatile DAT_755e4;
 
 /*
- * FUN_54d6c   [$54d6c, original module m54d6c]
- * called from: FUN_3fcc0, FUN_54462
+ * StopMusicTask   [$54d6c, original module m54d6c]
+ * called from: CloseTimer, FUN_3fcc0
  */
-void FUN_54d6c(void)
+void StopMusicTask(void)
 
 {
   DAT_755db = 0;
@@ -31,7 +31,7 @@ void FUN_54d6c(void)
 
 /*
  * FUN_54da4   [$54da4, original module m54d6c]
- * called from: FUN_54dd4, FUN_54ea6
+ * called from: FUN_54dd4, OpenGamePort
  */
 void FUN_54da4(void)
 
@@ -45,7 +45,7 @@ void FUN_54da4(void)
 
 /*
  * FUN_54e34   [$54e34, original module m54d6c]
- * called from: FUN_54ea6
+ * called from: OpenGamePort
  */
 void FUN_54e34(void)
 

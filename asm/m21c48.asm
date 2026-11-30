@@ -136,12 +136,12 @@ _LAB_22876:
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -224,7 +224,7 @@ _LAB_228c2:
 	move.l	8(a5),-(sp)
 	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	lea	22(sp),sp
 _LAB_229be:
 	move.l	a2,_CurrentPlayer(a4)
@@ -284,7 +284,7 @@ _LAB_22a60:
 	pea	_LAB_22c9b(pc)
 	move.l	8(a5),-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
@@ -310,7 +310,7 @@ _LAB_22aa2:
 	pea	_LAB_22cb1(pc)
 	move.l	8(a5),-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
@@ -337,7 +337,7 @@ _LAB_22af8:
 	pea	_LAB_22cc7(pc)
 	move.l	8(a5),-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	clr.w	-(sp)
 	move.w	#$ff,-(sp)
 	clr.w	-(sp)
@@ -410,7 +410,7 @@ _LAB_22bde:
 	pea	_LAB_22cdd(pc)
 	move.l	8(a5),-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#8,-(sp)

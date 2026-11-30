@@ -80,10 +80,10 @@ override_jmp_00043924_case_0:
     bVar2 = 0;
   }
   p8 = (UBYTE *)FormatText((LONG)LAB_43976 /* "is %s" */,DAT_72150);
-  lVar4 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].unk_008 << 0x10;
+  lVar4 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].save_kind << 0x10;
   sVar1 = 0;
   bVar3 = FUN_2aad2(0x75,1);
-  ApplySpellEffect(p1,(UWORD)SpellTable[0x75].unk_00a,(UWORD)bVar2,(UWORD)bVar3,sVar1,
+  ApplySpellEffect(p1,(UWORD)SpellTable[0x75].effect,(UWORD)bVar2,(UWORD)bVar3,sVar1,
                    (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4,p8);
   return;
 }

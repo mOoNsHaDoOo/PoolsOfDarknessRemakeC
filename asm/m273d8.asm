@@ -121,7 +121,7 @@ _LAB_2744e:
 	move.l	#$1b58,_DAT_7791e(a4)
 	move.b	#1,_DAT_77922(a4)
 	move.w	#2,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	jsr	_ALV_70b88(a4)                     ; far call -> _FUN_59c0e
 	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
 	jsr	_FUN_2713c
@@ -301,7 +301,7 @@ _LAB_2769c:
 	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
 	jsr	_FUN_2713c
 	move.w	#2,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_734da(a4),-(sp)

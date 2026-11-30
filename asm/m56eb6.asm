@@ -12,7 +12,7 @@
 	xref	_FUN_56f02
 	xref	_FUN_56f08
 	xref	_FUN_56f10
-	xref	_FUN_5703e
+	xref	_OpenAudio
 
 	section	text,code
 
@@ -32,7 +32,7 @@
 
 ; _FUN_56f10 [$56f10-$5703e] is implemented in C (src/)
 
-; _FUN_5703e [$5703e-$5708e] is implemented in C (src/)
+; _OpenAudio [$5703e-$5708e] is implemented in C (src/)
 _LAB_5708e:
 	dc.b	'audio.device',0
 	dc.b	$00

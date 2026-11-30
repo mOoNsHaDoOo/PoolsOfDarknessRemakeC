@@ -21,7 +21,7 @@ LONG FUN_4f784(WORD p1)
   UBYTE auStack_204 [576];   /* Ghidra: 512 */
   
   do {
-    sVar1 = ReadFile(p1,(LONG)auStack_204,0x200);
+    sVar1 = FileRead(p1,(LONG)auStack_204,0x200);
   } while (0 < sVar1);
   return 1;
 }

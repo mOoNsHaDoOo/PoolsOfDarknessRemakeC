@@ -13,9 +13,9 @@ extern UBYTE * volatile DAT_7359e;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
 extern __far BYTE LAB_11326[];
 extern __far BYTE LAB_1171c[];
+extern volatile UBYTE MenuEntries;
 extern Player * volatile PartyList;
 
 /*
@@ -33,13 +33,13 @@ void FUN_1120c(UBYTE *p1)
   bVar1 = 0xff;
   uVar2 = 1;
   while (((*p1 == '\0' && (bVar1 != 5)) && ((DAT_757c6 == '\0' || (bVar1 != 0x1b))))) {
-    SetMem(&DAT_757c8,0x28,0xff);
+    SetMem(&MenuEntries,0x28,0xff);
     local_5 = 0;
     p1_00 = 0;
     while (bVar1 = (UBYTE)p1_00, bVar1 < 6) {
       if (((bVar1 != 4) || (*(UBYTE *)(DAT_757ac + 0x2c) < 100)) ||
          (*(BYTE *)(DAT_757ac + 0x2b) != 1)) {
-        FUN_37ed4(p1_00,&local_5);
+        MenuAddEntry(p1_00,&local_5);
       }
       p1_00 = (UWORD)(UBYTE)(bVar1 + 1);
     }
@@ -174,15 +174,15 @@ void FUN_115b0(void)
                        ,(WORD)DAT_733e2,
                        (LONG)lVar1);
     PrintAt(1,0x12,10,0,lVar1);
-    SetMem(&DAT_757c8,0x28,0xff);
+    SetMem(&MenuEntries,0x28,0xff);
     local_5 = 0;
     if (*(BYTE *)(DAT_757ac + 0x12) != '\0') {
-      FUN_37ed4(0,&local_5);
+      MenuAddEntry(0,&local_5);
     }
     if (*(UBYTE *)(DAT_757ac + 0x12) < 9) {
-      FUN_37ed4(1,&local_5);
+      MenuAddEntry(1,&local_5);
     }
-    FUN_37ed4(2,&local_5);
+    MenuAddEntry(2,&local_5);
     DAT_757b0 = uVar3;
     cVar2 = ChooseMenu((LONG)DAT_734ba,DAT_7353a,1,1);
     uVar3 = DAT_757b0;

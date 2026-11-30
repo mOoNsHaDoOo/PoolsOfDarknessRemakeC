@@ -15,19 +15,19 @@
 	xdef	_LAB_2fa88
 	xdef	_LAB_2fa8e
 	xdef	_LAB_2fa94
-	xref	_FUN_2f5e6
-	xref	_FUN_2f642
-	xref	_FUN_2f718
+	xref	_EclAddNpc
+	xref	_EclSpell
+	xref	_EclCall
 	xref	_FUN_2f792
 	xref	_FUN_2f7ec
 
 	section	text,code
 
-; _FUN_2f5e6 [$2f5e6-$2f642] is implemented in C (src/)
+; _EclAddNpc [$2f5e6-$2f642] is implemented in C (src/)
 
-; _FUN_2f642 [$2f642-$2f718] is implemented in C (src/)
+; _EclSpell [$2f642-$2f718] is implemented in C (src/)
 
-; _FUN_2f718 [$2f718-$2f792] is implemented in C (src/)
+; _EclCall [$2f718-$2f792] is implemented in C (src/)
 
 ; _FUN_2f792 [$2f792-$2f7ec] is implemented in C (src/)
 

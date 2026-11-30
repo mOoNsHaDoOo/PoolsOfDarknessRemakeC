@@ -64,7 +64,7 @@
 	xref	_LoadGameMenu
 	xref	_AskAreYouSure
 	xref	_FUN_28748
-	xref	_FUN_28a28
+	xref	_PrintItemName
 	xref	_FUN_28cbc
 	xref	_FUN_28e32
 	xref	_PrintArmorClass
@@ -96,7 +96,7 @@
 	xref	_FUN_2a872
 	xref	_FUN_2a8a8
 	xref	_FUN_2a994
-	xref	_FUN_2aa5e
+	xref	_ResetCombatTurn
 	xref	_FUN_2aa90
 	xref	_FUN_2aad2
 	xref	_FUN_2ac02
@@ -140,7 +140,7 @@ _ALV_701aa:
 _ALV_701b0:
 	jmp	_FUN_28748
 _ALV_701b6:
-	jmp	_FUN_28a28
+	jmp	_PrintItemName
 _ALV_701bc:
 	jmp	_FUN_28cbc
 _ALV_701c2:
@@ -204,7 +204,7 @@ _ALV_7026a:
 _ALV_70270:
 	jmp	_FUN_2a994
 _ALV_70276:
-	jmp	_FUN_2aa5e
+	jmp	_ResetCombatTurn
 _ALV_7027c:
 	jmp	_FUN_2aa90
 _ALV_70282:

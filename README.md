@@ -24,14 +24,14 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1170 in C o librerie SAS/C** (1110 generate, verificate dal test differenziale; 3 scritte a
+* **1168 in C o librerie SAS/C** (1108 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 450 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 452 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
 
@@ -66,12 +66,14 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
    usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
    dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "Armor Class" */)`).
 
-Stato dei nomi: `Player` ha 376 byte su 404 con un nome (razza, classe,
-livelli, tiri salvezza, attacchi, danni, CA, PF, icone, incantesimi memorizzati
-e conosciuti, ...), `Item` 68 su 70; circa 70 funzioni del gioco hanno un nome
-(`PrintAt`, `FormatText`, `RollDice`, `SavingThrow`, `ApplySpellEffect`,
-`DamagePlayer`, `DrainLevels`, `TrainCharacter`, `ChooseSpell`, `CastSpell`,
-`FindEffect`, `RemoveEffect`, `ShowCharacterSheet`, ...). I nomi stanno in
+Stato dei nomi: `Player` ha 382 byte su 404 con un nome, `Item` 68 su 70,
+`SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
+oggetto) 14 su 16 (layout uguali a quelli di DKK). Circa 180 funzioni del
+gioco hanno un nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
+i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
+(`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
+`TrainCharacter`, `CastSpell`, ...), l'interfaccia (`PrintAt`, `ChooseMenu`,
+`AskYesNo`, ...) e il sistema (display, timer, file, tastiera, console, audio). I nomi stanno in
 `tools/names.json` e valgono ovunque (C, assembler, test); quelli dati dopo
 il passaggio di Ghidra vengono tradotti da `ghidra2c.py`, anche nei sorgenti
 scritti a mano. Un nome uguale a una funzione dell'NDK 1.3 viene rifiutato

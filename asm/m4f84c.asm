@@ -10,11 +10,11 @@
 	xref	_FUN_4f784
 	xref	_FUN_4f7b0
 	xref	_FUN_4fa6e
-	xref	_FUN_55a9a
-	xref	_FUN_55ad4
+	xref	_FileOpenOld
+	xref	_FileDelete
 	xref	_FUN_55c74
-	xref	_FUN_55d94
-	xref	_FUN_560ea
+	xref	_FileOpenNew
+	xref	_FileClose
 	xref	_FUN_56b36
 	xref	_ALV_70870
 	xref	_ALV_709a2
@@ -129,7 +129,7 @@ _LAB_4f920:
 _LAB_4f922:
 	move.w	d0,-(sp)
 	pea	-79(a5)
-	jsr	_FUN_55d94
+	jsr	_FileOpenNew
 	move.w	d0,d4
 	addq.w	#6,sp
 	blt.w	_LAB_4f9f6
@@ -137,10 +137,10 @@ _LAB_4f934:
 	cmpi.w	#1,d5
 	bne.w	_LAB_4f952
 	move.w	d4,-(sp)
-	jsr	_FUN_560ea
+	jsr	_FileClose
 	move.w	#$200,-(sp)
 	pea	-79(a5)
-	jsr	_FUN_55a9a
+	jsr	_FileOpenOld
 	move.w	d0,d4
 	addq.w	#8,sp
 	bra.w	_LAB_4f968
@@ -149,7 +149,7 @@ _LAB_4f952:
 	bne.w	_LAB_4f968
 	move.w	#$200,-(sp)
 	pea	-79(a5)
-	jsr	_FUN_55a9a
+	jsr	_FileOpenOld
 	move.w	d0,d4
 	addq.w	#6,sp
 _LAB_4f968:
@@ -165,12 +165,12 @@ _LAB_4f968:
 	beq.w	_LAB_4f9be
 _LAB_4f97e:
 	move.w	d4,-(sp)
-	jsr	_FUN_560ea
+	jsr	_FileClose
 	cmpi.w	#3,d5
 	addq.w	#2,sp
 	bne.w	_LAB_4f996
 	pea	-79(a5)
-	jsr	_FUN_55ad4
+	jsr	_FileDelete
 	addq.w	#4,sp
 _LAB_4f996:
 	tst.w	d5
@@ -182,7 +182,7 @@ _LAB_4f996:
 	jsr	_FUN_4fa6e
 	lea	12(sp),sp
 _LAB_4f9b0:
-	jsr	_ALV_709a2(a4)                     ; far call -> _FUN_52fe0
+	jsr	_ALV_709a2(a4)                     ; far call -> _ShowFrontScreen
 	moveq	#1,d0
 _LAB_4f9b6:
 	movem.l	(sp)+,d2-d7/a2-a3
@@ -192,7 +192,7 @@ _LAB_4f9be:
 	tst.w	d4
 	blt.w	_LAB_4f9ca
 	move.w	d4,-(sp)
-	jsr	_FUN_560ea
+	jsr	_FileClose
 	addq.w	#2,sp
 _LAB_4f9ca:
 	clr.l	-(sp)

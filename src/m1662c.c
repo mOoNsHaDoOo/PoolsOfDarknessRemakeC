@@ -26,9 +26,9 @@ void FleeInPanic(Player *p1)
   ClearStatusLine();
   FUN_29ca6();
   if (p1->active == 0) {
-    local_5 = FUN_2aa5e(p1);
+    local_5 = ResetCombatTurn(p1);
   }
-  bVar2 = p1->turn->unk_017;
+  bVar2 = p1->turn->step_deviation;
   if (((bVar2 == 0) || (4 < bVar2)) || (sVar1 = RollDice(1,4), sVar1 == 1)) {
     sVar1 = RollDice(1,8);
     if ((BYTE)sVar1 == 8) {
@@ -40,11 +40,11 @@ void FleeInPanic(Player *p1)
       bVar2 = (UBYTE)sVar1;
     }
   }
-  p1->turn->unk_017 = bVar2;
+  p1->turn->step_deviation = bVar2;
   if (local_5 == '\0') {
     local_5 = FUN_1747c(p1);
   }
-  if ((p1->turn->unk_016 != 0) && (p1->turn->unk_012 == 0)) {
+  if ((p1->turn->fleeing != 0) && (p1->turn->forced_flee == 0)) {
     PlayerMessage(p1,"flees in panic",10,1);
   }
   if (local_5 == '\0') {
@@ -69,16 +69,16 @@ void FleeInPanic(Player *p1)
           }
         }
         else {
-          DAT_75e29 = FUN_2aa5e(p1);
+          DAT_75e29 = ResetCombatTurn(p1);
         }
       }
       else {
         CastSpell((UWORD)p1->turn->spell,1,1,&local_5);
-        FUN_2aa5e(p1);
+        ResetCombatTurn(p1);
       }
     }
     else {
-      FUN_2aa5e(p1);
+      ResetCombatTurn(p1);
     }
   }
   return;

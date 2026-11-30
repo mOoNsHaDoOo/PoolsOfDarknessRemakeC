@@ -29,7 +29,7 @@
 	xref	_DAT_758e2
 	xref	_DAT_75b8e
 	xref	_DAT_75b92
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 
@@ -216,7 +216,7 @@ _LAB_410fa:
 	muls.w	#$32,d0
 	movea.w	d3,a1
 	add.l	a1,d0
-	movea.l	_DAT_75e2a(a4),a1
+	movea.l	_Combatants(a4),a1
 	move.b	32(a0),9(a1,d0.l)
 _LAB_4113a:
 	bra.w	_LAB_41148
@@ -265,7 +265,7 @@ _LAB_41182:
 	move.w	0(a0,d0.l),d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_7010e(a4)                     ; far call -> _FUN_22822
 	addq.w	#8,sp

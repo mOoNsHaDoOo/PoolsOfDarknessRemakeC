@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_75b12;
-extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
@@ -43,7 +43,7 @@ void FUN_4358a(void)
       while (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar4 * 10) != p1) {
         uVar4 = (UWORD)(UBYTE)((BYTE)uVar4 + 1);
       }
-      *(UBYTE *)(DAT_75e2a + 9 +
+      *(UBYTE *)(Combatants + 9 +
                (LONG)*(WORD *)(&DAT_768fa + (LONG)(WORD)uVar4 * 10) +
                (LONG)*(WORD *)(&DAT_768fc + (LONG)(WORD)uVar4 * 10) * 0x32) =
            (&DAT_768fe)[(LONG)(WORD)uVar4 * 10];
@@ -56,9 +56,9 @@ void FUN_4358a(void)
       }
       DAT_768fe--;
       p4 = 1;
-      cVar3 = FUN_495b8(p1);
+      cVar3 = CombatantY(p1);
       p3 = (WORD)cVar3;
-      cVar3 = FUN_4958c(p1);
+      cVar3 = CombatantX(p1);
       cVar3 = FUN_49ace(p1,(WORD)cVar3,p3,p4);
       if (cVar3 != '\0') {
         FUN_49334((WORD)DAT_76c50,(WORD)DAT_76c51,0,8);

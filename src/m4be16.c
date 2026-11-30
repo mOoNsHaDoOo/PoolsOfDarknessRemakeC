@@ -23,7 +23,7 @@ extern volatile UBYTE DAT_71f3c;
 extern volatile UBYTE DAT_71f6c;
 extern volatile UBYTE DAT_721a8;
 extern volatile BYTE DAT_757a2;
-extern volatile LONG DAT_76968;
+extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -214,8 +214,7 @@ void FUN_4c210(Player *p1)
   }
   for (cVar3 = '\0'; cVar3 < '\r'; cVar3++) {
     if ((((p1->readied[(WORD)cVar3] != (Item *)0x0) &&
-         ((p1->weapon_mask &
-          *(UBYTE *)(DAT_76968 + 0xd + (ULONG)p1->readied[(WORD)cVar3]->type * 0x10)) == 0)) &&
+         ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar3]->type].class_mask) == 0)) &&
         (p1->readied[(WORD)cVar3]->cursed == 0)) && (p1->readied[(WORD)cVar3]->readied != 0)) {
       CurrentPlayer = p1;
       FUN_3212a((Player *)p1->readied[(WORD)cVar3]);

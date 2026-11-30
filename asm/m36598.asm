@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_36598
+	xdef	_ReadMonsterRecord
 	xref	_ALV_70180
 	xref	_ALV_70186
 	xref	_ALV_70594
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_36598   [$36598]
-; called from: $70440, _FUN_2051a, _FUN_36856
+; _ReadMonsterRecord   [$36598]
+; called from: $70440, _FUN_36856, _LoadMonster
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_36598:
+_ReadMonsterRecord:
 	link.w	a5,#$fd88
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	12(a5),a3

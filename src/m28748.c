@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_735ae;
-extern volatile LONG DAT_76968;
 extern volatile UBYTE DAT_77935;
+extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_28c96[];
 extern __far BYTE LAB_28c9c[];
 extern __far BYTE LAB_28ca2[];
@@ -38,7 +38,7 @@ void FUN_28748(WORD p1)
 void FUN_2888c(Player *p1,UBYTE *p2)
 
 {
-  if (*(BYTE *)(DAT_76968 + (ULONG)(UBYTE)p2[0x2e] * 0x10) == 2) {
+  if (ItemTypes[(UBYTE)p2[0x2e]].slot == 2) {
     if (*(UWORD *)(p2 + 0x38) < 400) {
       if (*(UWORD *)(p2 + 0x38) < 0x97) {
         p1->movement = p1->movement_base;
@@ -65,22 +65,21 @@ void FUN_288f6(Player *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 {
   UBYTE bVar1;
-  BYTE cVar2;
+  UBYTE bVar2;
   
-  bVar1 = *(UBYTE *)(DAT_76968 + 6 + (ULONG)(UBYTE)p2[0x2e] * 0x10);
-  if ((bVar1 & 0x80) != 0) {
-    bVar1 = bVar1 & 0x7f;
-    cVar2 = *(BYTE *)(DAT_76968 + (ULONG)(UBYTE)p2[0x2e] * 0x10);
-    if (cVar2 == 1) {
-      p3[1] = p2[0x33] + bVar1;
+  if ((ItemTypes[(UBYTE)p2[0x2e]].armor_class & 0x80) != 0) {
+    bVar2 = ItemTypes[(UBYTE)p2[0x2e]].armor_class & 0x7f;
+    bVar1 = ItemTypes[(UBYTE)p2[0x2e]].slot;
+    if (bVar1 == 1) {
+      p3[1] = p2[0x33] + bVar2;
     }
-    else if (bVar1 == 0) {
-      if (cVar2 == '\t') {
+    else if (bVar2 == 0) {
+      if (bVar1 == 9) {
         if ((BYTE)p3[3] < (BYTE)p2[0x33]) {
           p3[3] = p2[0x33];
         }
       }
-      else if (cVar2 == 7) {
+      else if (bVar1 == 7) {
         p3[4] = p2[0x33];
       }
       else {
@@ -88,8 +87,8 @@ void FUN_288f6(Player *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
       }
       p1->save_bonus = p2[0x34] + p1->save_bonus;
     }
-    else if ((((WORD)(BYTE)p3[5] < (WORD)((WORD)(BYTE)p2[0x33] + (UWORD)bVar1)) &&
-             (p3[5] = p2[0x33] + bVar1, '\0' < (BYTE)p2[0x33])) && (cVar2 == 2)) {
+    else if ((((WORD)(BYTE)p3[5] < (WORD)((WORD)(BYTE)p2[0x33] + (UWORD)bVar2)) &&
+             (p3[5] = p2[0x33] + bVar2, '\0' < (BYTE)p2[0x33])) && (bVar1 == 2)) {
       *p4 = 1;
     }
   }
@@ -131,10 +130,10 @@ void FUN_289d6(Player *p1)
 }
 
 /*
- * FUN_28a28   [$28a28, original module m28748]
+ * PrintItemName   [$28a28, original module m28748]
  * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32a52, FUN_32d7a, FUN_330f4, FUN_3e44c ...
  */
-void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
+void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 {
   UBYTE bVar1;
@@ -148,10 +147,10 @@ void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
   UBYTE auStack_31 [105];   /* Ghidra: 41 */
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  *(UBYTE *)&p3->next = 0;
+  p3->name[0] = '\0';
   uVar6 = (UWORD)((ULONG)p3 >> 0x10);
   if ((BYTE)p6 != '\0') {
-    if (*(BYTE *)((LONG)p3->readied + 0x29) == '\0') {
+    if (p3->readied == 0) {
       strcpy((LONG)p3,(LONG)LAB_28c9c /* " No\t " */);
     }
     else {
@@ -167,14 +166,11 @@ void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
     }
     p1_01 = p1_01->next;
   }
-  if ((bVar1) &&
-     ((('\0' < *(BYTE *)((LONG)p3->readied + 0x27) || ('\0' < *(BYTE *)(p3->readied + 10))) ||
-      (*(BYTE *)((LONG)p3->readied + 0x2b) != '\0')))) {
+  if ((bVar1) && (((0 < p3->bonus || (0 < p3->save_bonus)) || (p3->cursed != 0)))) {
     FUN_5a8d6((LONG)p3,(LONG)LAB_28ca2 /* "* " */);
   }
-  if ((*(BYTE *)((LONG)p3->readied + 0x2e) != '\0') && (*(BYTE *)((LONG)p3->readied + 0x22) != 'I'))
-  {
-    lVar2 = ByteToText((UWORD)*(UBYTE *)((LONG)p3->readied + 0x2e));
+  if ((p3->quantity != 0) && (p3->type != 0x49)) {
+    lVar2 = ByteToText((UWORD)p3->quantity);
     FUN_5a8d6((LONG)p3,lVar2);
     FUN_5a8d6((LONG)p3,(LONG)LAB_28ca5 /* " " */);
   }
@@ -182,8 +178,8 @@ void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
   uVar5 = 1;
   while( true ) {
     if (3 < (UBYTE)uVar5) break;
-    if ((*(BYTE *)((LONG)p3->readied + (LONG)(WORD)uVar5 + 0x23) != '\0') &&
-       (((WORD)(UWORD)*(UBYTE *)((LONG)p3->readied + 0x2a) >> (3 - uVar5 & 0x3f) & 1U) == 0)) {
+    if ((p3->name_word[(LONG)(WORD)uVar5 + -1] != 0) &&
+       (((WORD)(UWORD)p3->ident_flags >> (3 - uVar5 & 0x3f) & 1U) == 0)) {
       p1_00 = (UWORD)(UBYTE)((UBYTE)p1_00 + (BYTE)(1 << (uVar5 - 1 & 0x3f)));
     }
     uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1);
@@ -199,8 +195,8 @@ void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
       return;
     }
     if (((WORD)p1_00 >> (uVar5 - 1 & 0x3f) & 1U) != 0) {
-      if ((*(BYTE *)((LONG)p3->readied + 0x22) == 'I') && (cVar3 == 2)) {
-        lVar2 = FormatText((LONG)LAB_28ca7 /* "%d" */,(UWORD)*(UBYTE *)((LONG)p3->readied + 0x2e));
+      if ((p3->type == 0x49) && (cVar3 == 2)) {
+        lVar2 = FormatText((LONG)LAB_28ca7 /* "%d" */,(UWORD)p3->quantity);
         strcpy((LONG)auStack_31,lVar2);
         lVar2 = FormatText((LONG)LAB_28caa /* "%s%s" */,uVar6,(WORD)p3,(LONG)auStack_31);
         strcpy((LONG)p3,lVar2);
@@ -209,31 +205,24 @@ void FUN_28a28(WORD p1,WORD p2,Player *p3,WORD p4,WORD p5,WORD p6,WORD p7)
         lVar2 = FormatText((LONG)LAB_28caf /* "%s%s" */,uVar6,(WORD)p3,
                            (WORD)((ULONG)*(ULONG *)
                                          (&DAT_735ae +
-                                         (ULONG)*(UBYTE *)((LONG)p3->readied +
-                                                         (LONG)(WORD)uVar5 + 0x23) * 4) >> 0x10),
+                                         (ULONG)p3->name_word[(LONG)(WORD)uVar5 + -1] * 4) >> 0x10),
                            (WORD)*(ULONG *)
-                                 (&DAT_735ae +
-                                 (ULONG)*(UBYTE *)((LONG)p3->readied + (LONG)(WORD)uVar5 + 0x23) * 4))
-        ;
+                                 (&DAT_735ae + (ULONG)p3->name_word[(LONG)(WORD)uVar5 + -1] * 4));
         strcpy((LONG)p3,lVar2);
       }
-      if ((*(UBYTE *)((LONG)p3->readied + 0x2e) < 2) || (bVar1)) {
+      if ((p3->quantity < 2) || (bVar1)) {
         FUN_5a8d6((LONG)p3,(LONG)LAB_28cb4 /* " " */);
       }
       else {
         if (((1 << (uVar5 - 1 & 0x3f) != p1_00) && ((cVar3 != 1 || ((UBYTE)p1_00 < 5)))) &&
-           ((cVar3 != 1 || (*(BYTE *)((LONG)p3->readied + 0x22) != 'I')))) {
+           ((cVar3 != 1 || (p3->type != 0x49)))) {
           if (cVar3 == 2) {
             cVar4 = FUN_3d4be(p1_00);
             if (cVar4 == '\0') goto L_28c40;
           }
           if (((cVar3 != 3) ||
-              ((((*(BYTE *)((LONG)p3->readied + 0x22) != '7' &&
-                 (*(BYTE *)((LONG)p3->readied + 0x22) != 0x1e)) &&
-                (*(BYTE *)((LONG)p3->readied + 0x22) != 5)) &&
-               ((*(BYTE *)((LONG)p3->readied + 0x22) != 7 &&
-                (*(BYTE *)((LONG)p3->readied + 0x22) != 12)))))) ||
-             (*(BYTE *)((LONG)p3->readied + 0x26) == ']')) {
+              ((((p3->type != 0x37 && (p3->type != 0x1e)) && (p3->type != 5)) &&
+               ((p3->type != 7 && (p3->type != 0xc)))))) || (p3->name_word[2] == 0x5d)) {
             FUN_5a8d6((LONG)p3,(LONG)LAB_28cb9 /* " " */);
             goto L_28c5c;
           }

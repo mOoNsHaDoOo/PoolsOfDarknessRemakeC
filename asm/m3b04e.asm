@@ -129,7 +129,7 @@ _LAB_3b26a:
 	clr.w	-(sp)
 	jsr	_FUN_39e18
 	move.w	#5,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	pea	_LAB_3b397(pc)

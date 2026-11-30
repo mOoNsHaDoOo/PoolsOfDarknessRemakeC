@@ -27,7 +27,7 @@ void FUN_53e98(LONG p1)
     lVar1 = 0x20;
   }
   LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&DAT_7398c,lVar1);
-  FUN_52f9c();
+  SwapScreens();
   if (DAT_738e2 == '\0') {
     lVar1 = 0x10;
   }

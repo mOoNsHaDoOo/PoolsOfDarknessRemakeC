@@ -20,7 +20,7 @@ void FUN_3b7fc(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
   uVar1 = FUN_3b548(*(Player **)p2);
   if ((LONG)(ULONG)uVar1 < (LONG)(p3 + (ULONG)*(UWORD *)(*(LONG *)p2 + 0x56))) {
     ShowStatus((LONG)LAB_3b898 /* "Overloaded" */);
-    FUN_2d4f0();
+    WaitShort();
     FUN_489ce();
   }
   else {

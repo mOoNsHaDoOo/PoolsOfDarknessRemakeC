@@ -8,8 +8,8 @@
 	xdef	_FUN_5726e
 	xdef	_FUN_572d0
 	xdef	_FUN_57486
-	xref	_FUN_5703e
-	xref	_FUN_571ca
+	xref	_OpenAudio
+	xref	_CloseAudio
 	xref	_FUN_571da
 	xref	_FUN_5726c
 	xref	_FUN_5729a
@@ -53,7 +53,7 @@ _FUN_5709c:
 	jsr	_CreatePort
 	movea.l	_DAT_77f86(a4),a0
 	move.l	d0,14(a0)
-	jsr	_FUN_5703e
+	jsr	_OpenAudio
 	pea	($10003).l
 	pea	($12).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
@@ -125,7 +125,7 @@ _LAB_57168:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_571ca [$571ca-$571da] is implemented in C (src/)
+; _CloseAudio [$571ca-$571da] is implemented in C (src/)
 
 ; _FUN_571da [$571da-$5726c] is implemented in C (src/)
 
@@ -133,7 +133,7 @@ _LAB_57168:
 
 ;----------------------------------------------------------------------
 ; _FUN_5726e   [$5726e]
-; called from: $70b06, _FUN_3fa6c, _FUN_3faf0, _FUN_3fcf4, _FUN_4efdc, _FUN_4f036, _FUN_4f3b6, _FUN_571ca ...
+; called from: $70b06, _CloseAudio, _FUN_3fa6c, _FUN_3faf0, _FUN_3fcf4, _FUN_4efdc, _FUN_4f036, _FUN_4f3b6 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5726e:

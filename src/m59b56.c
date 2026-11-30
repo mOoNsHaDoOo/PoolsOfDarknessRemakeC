@@ -38,14 +38,14 @@ void FUN_59b56(void)
 
 {
   if (DAT_73f62 == '\0') {
-    FUN_59a72();
+    OpenInput();
   }
   return;
 }
 
 /*
  * FUN_59bca   [$59bca, original module m59b56]
- * called from: FUN_2f7ec, FUN_39d90, FUN_4e6aa, FUN_59a72, FUN_59c0a, PlayTitleIntro
+ * called from: FUN_2f7ec, FUN_39d90, FUN_4e6aa, FUN_59c0a, OpenInput, PlayTitleIntro
  */
 void FUN_59bca(void)
 
@@ -154,10 +154,10 @@ WORD FUN_59d8a(void)
 }
 
 /*
- * FUN_59ebe   [$59ebe, original module m59b56]
- * called from: FUN_59efc, FUN_5a114
+ * ConsoleQueueRead   [$59ebe, original module m59b56]
+ * called from: KeyPressed, OpenConsole
  */
-void FUN_59ebe(UBYTE *p1)
+void ConsoleQueueRead(UBYTE *p1)
 
 {
   *(UWORD *)(p1 + 0x1c) = 2;

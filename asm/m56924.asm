@@ -9,7 +9,7 @@
 	xdef	_FUN_56990
 	xdef	_FUN_569e6
 	xdef	_LAB_56ae8
-	xref	_FUN_56926
+	xref	_MakeDir
 	xref	_FUN_56946
 	xref	_FUN_569ba
 	xref	_FUN_56a0e
@@ -20,7 +20,7 @@
 _LAB_56924:
 	dc.b	$2f,$00
 
-; _FUN_56926 [$56926-$56946] is implemented in C (src/)
+; _MakeDir [$56926-$56946] is implemented in C (src/)
 
 ; _FUN_56946 [$56946-$56968] is implemented in C (src/)
 

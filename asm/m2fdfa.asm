@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_30060
+	xdef	_RunEcl
 	xdef	_LAB_301e2
 	xdef	_FUN_301e4
 	xdef	_LAB_3046e
@@ -12,11 +12,11 @@
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
 	xref	_FUN_2f792
-	xref	_FUN_2fdfa
+	xref	_EclDispatch
 	xref	_FUN_30118
-	xref	_FUN_30436
-	xref	_FUN_30470
-	xref	_FUN_304a8
+	xref	_EclPartyStrength
+	xref	_EclPartySurprise
+	xref	_EclLoadPieces
 	xref	_ALV_70060
 	xref	_ALV_70066
 	xref	_ALV_7006c
@@ -44,7 +44,7 @@
 	xref	_DAT_74e14
 	xref	_DAT_74e18
 	xref	_DAT_74e19
-	xref	_DAT_74e1a
+	xref	_EclStop
 	xref	_DAT_757a2
 	xref	_PartyList
 	xref	_CurrentPlayer
@@ -58,41 +58,41 @@
 	xref	_DAT_7695a
 	xref	_DAT_76ad4
 	xref	_DAT_76ea2
-	xref	_DAT_76ea4
-	xref	_DAT_76ea6
+	xref	_EclPC
+	xref	_EclCode
 	xref	_DAT_772b6
 	xref	_DAT_772c6
 	xref	_DAT_772c8
 	xref	_DAT_772ce
 	xref	_DAT_772d0
-	xref	_DAT_7759e
+	xref	_EclOpcode
 	xref	_DAT_7759f
 	xref	_DAT_779c0
 	xref	_DAT_77a00
 	xref	_DAT_77a09
 	xref	_DAT_77a0a
-	xref	_DAT_77a1f
+	xref	_EclPrevOpcode
 
 	section	text,code
 
-; _FUN_2fdfa [$2fdfa-$30060] is implemented in C (src/)
+; _EclDispatch [$2fdfa-$30060] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_30060   [$30060]
+; _RunEcl   [$30060]
 ; called from: _FUN_2f792, _FUN_30118, _FUN_301e4
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_30060:
+_RunEcl:
 	movem.l	d2-d3,-(sp)
 	move.b	#1,_DAT_757a2(a4)
-	move.w	12(sp),_DAT_76ea4(a4)
-	clr.b	_DAT_74e1a(a4)
+	move.w	12(sp),_EclPC(a4)
+	clr.b	_EclStop(a4)
 	clr.w	-(sp)
 	jsr	_ALV_706c0(a4)                     ; far call -> _FUN_4890c
 	moveq	#0,d3
 	addq.w	#2,sp
 _LAB_3007e:
-	tst.b	_DAT_74e1a(a4)
+	tst.b	_EclStop(a4)
 	bne.w	_LAB_3010e
 	tst.b	_DAT_75b43(a4)
 	bne.w	_LAB_3010e
@@ -104,12 +104,12 @@ _LAB_3007e:
 	tst.b	_DAT_77a00(a4)
 	beq.w	_LAB_3010e
 _LAB_300a2:
-	move.b	_DAT_7759e(a4),_DAT_77a1f(a4)
+	move.b	_EclOpcode(a4),_EclPrevOpcode(a4)
 	moveq	#0,d0
-	move.w	_DAT_76ea4(a4),d0
-	movea.l	_DAT_76ea6(a4),a0
-	move.b	0(a0,d0.l),_DAT_7759e(a4)
-	jsr	_FUN_2fdfa
+	move.w	_EclPC(a4),d0
+	movea.l	_EclCode(a4),a0
+	move.b	0(a0,d0.l),_EclOpcode(a4)
+	jsr	_EclDispatch
 	tst.b	_DAT_75e23(a4)
 	bne.w	_LAB_300cc
 	addq.w	#1,d3
@@ -117,10 +117,10 @@ _LAB_300a2:
 	andi.w	#7,d0
 	bne.w	_LAB_3010a
 _LAB_300cc:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _FUN_59efc
+	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_3010a
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
+	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.b	d0,d2
 	cmpi.b	#$13,d2
 	bne.w	_LAB_300e4
@@ -143,7 +143,7 @@ _LAB_30100:
 _LAB_3010a:
 	bra.w	_LAB_3007e
 _LAB_3010e:
-	clr.b	_DAT_74e1a(a4)
+	clr.b	_EclStop(a4)
 	movem.l	(sp)+,d2-d3
 	rts
 
@@ -197,7 +197,7 @@ _LAB_30252:
 	jsr	_ALV_70078(a4)                     ; far call -> _FUN_204da
 	jsr	_ALV_70072(a4)                     ; far call -> _FUN_203ba
 	move.w	_DAT_772ce(a4),-(sp)
-	jsr	_FUN_30060(pc)
+	jsr	_RunEcl(pc)
 	tst.b	_DAT_75e23(a4)
 	addq.w	#4,sp
 	beq.w	_LAB_30296
@@ -273,7 +273,7 @@ _LAB_30328:
 	move.b	#1,_DAT_76ea2(a4)
 	jsr	_ALV_70060(a4)                     ; far call -> _FUN_20192
 	move.w	_DAT_772c8(a4),-(sp)
-	jsr	_FUN_30060(pc)
+	jsr	_RunEcl(pc)
 	tst.b	_DAT_74e19(a4)
 	addq.w	#2,sp
 	beq.w	_LAB_30360
@@ -299,7 +299,7 @@ _LAB_3038e:
 	tst.b	_DAT_77a00(a4)
 	bne.w	_LAB_303a4
 	move.w	_DAT_772c6(a4),-(sp)
-	jsr	_FUN_30060(pc)
+	jsr	_RunEcl(pc)
 	addq.w	#2,sp
 _LAB_303a4:
 	tst.b	_DAT_74e19(a4)
@@ -319,7 +319,7 @@ _LAB_303b0:
 	jsr	_ALV_70060(a4)                     ; far call -> _FUN_20192
 	clr.b	_DAT_772b6(a4)
 	move.w	_DAT_772c8(a4),-(sp)
-	jsr	_FUN_30060(pc)
+	jsr	_RunEcl(pc)
 	tst.b	_DAT_74e19(a4)
 	addq.w	#2,sp
 	beq.w	_LAB_303f0
@@ -352,26 +352,26 @@ _LAB_30426:
 _LAB_30432:
 	bra.w	_LAB_30290
 
-; _FUN_30436 [$30436-$3046e] is implemented in C (src/)
+; _EclPartyStrength [$30436-$3046e] is implemented in C (src/)
 _LAB_3046e:
 	dc.b	$00,$00
 
-; _FUN_30470 [$30470-$304a8] is implemented in C (src/)
+; _EclPartySurprise [$30470-$304a8] is implemented in C (src/)
 
-; _FUN_304a8 [$304a8-$30548] is implemented in C (src/)
+; _EclLoadPieces [$304a8-$30548] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_30548   [$30548]
-; called from: _FUN_2fdfa
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_30548:
 	link.w	a5,#$ffd6
 	movem.l	d2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.w	d0,d2
 	move.b	#$11,_DAT_76ad4(a4)
 	move.b	#1,_DAT_7759f(a4)

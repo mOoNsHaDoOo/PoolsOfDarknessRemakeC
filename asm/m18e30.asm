@@ -48,9 +48,9 @@
 	xref	_DAT_75e22
 	xref	_DAT_75e25
 	xref	_DAT_75e26
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_76954
-	xref	_DAT_76968
+	xref	_ItemTypes
 	xref	_DAT_76ad0
 	xref	_DAT_76adb
 	xref	_DAT_76adc
@@ -166,7 +166,7 @@ _LAB_18fbe:
 	move.b	46(a1),d0
 	asl.l	#4,d0
 	movea.l	d0,a1
-	adda.l	_DAT_76968(a4),a1
+	adda.l	_ItemTypes(a4),a1
 	move.l	(a1)+,(a0)+
 	move.l	(a1)+,(a0)+
 	move.l	(a1)+,(a0)+
@@ -409,7 +409,7 @@ _LAB_19284:
 	tst.b	(a2)
 	beq.w	_LAB_19294
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	move.b	d0,(a2)
 	addq.w	#4,sp
 _LAB_19294:
@@ -624,7 +624,7 @@ _LAB_1953a:
 	tst.b	(a0)
 	beq.w	_LAB_1954c
 	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	movea.l	d5,a0
 	move.b	d0,(a0)
 	addq.w	#4,sp
@@ -681,10 +681,10 @@ _FUN_1980a:
 	clr.b	_DAT_76c52(a4)
 	clr.b	_DAT_76c53(a4)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,_DAT_76c50(a4)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,_DAT_76c51(a4)
 	moveq	#0,d0
 	move.b	d5,d0
@@ -759,10 +759,10 @@ _LAB_198ee:
 	lea	_DAT_757ee(a4),a0
 	move.l	-12(a5),0(a0,d0.l)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,_DAT_76c50(a4)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,_DAT_76c51(a4)
 	addq.b	#1,_DAT_76c52(a4)
 	cmpi.b	#$4f,d5
@@ -857,12 +857,12 @@ _LAB_199d0:
 	addq.w	#4,sp
 _LAB_199da:
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -919,7 +919,7 @@ _LAB_19a70:
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
@@ -987,7 +987,7 @@ _LAB_19b2e:
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
@@ -1071,10 +1071,10 @@ _LAB_19bee:
 	subq.w	#1,d0
 	move.b	d0,-1(a5)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,_DAT_76c50(a4)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,_DAT_76c51(a4)
 	addq.w	#8,sp
 	bra.w	_LAB_19c5e
@@ -1101,12 +1101,12 @@ _LAB_19c52:
 	move.b	d0,-1(a5)
 _LAB_19c5e:
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	-12(a5),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -1129,14 +1129,14 @@ _LAB_19c96:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,_DAT_76c50(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,_DAT_76c51(a4)
 	addq.w	#8,sp
 _LAB_19cc4:

@@ -12,17 +12,17 @@ extern volatile UBYTE DAT_75f20;
 extern volatile UBYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
 extern volatile UWORD DAT_75f2c;
-extern volatile LONG DAT_76ea6;
 extern volatile UBYTE DAT_76f6e;
 extern volatile BYTE DAT_77432;
 extern volatile UBYTE DAT_7743b;
 extern volatile UBYTE DAT_7743c;
+extern volatile ULONG EclCode;
 extern __far BYTE LAB_21156[];
 extern __far BYTE LAB_2115b[];
 
 /*
  * FUN_20714   [$20714, original module m20714]
- * called from: FUN_20208, FUN_20324, FUN_203ba, FUN_2147e, FUN_2de40, FUN_2deca, FUN_2df98, FUN_2dff8 ...
+ * called from: EclAndOr, EclArithmetic, EclCall, EclCheckParty, EclEvalOperand, EclGetTable, EclGoto, EclHorizontalMenu ...
  */
 WORD FUN_20714(WORD p1,WORD p2)
 
@@ -32,7 +32,7 @@ WORD FUN_20714(WORD p1,WORD p2)
 
 /*
  * FUN_20748   [$20748, original module m20714]
- * called from: FUN_20ae0, FUN_20cbc, FUN_20e64, FUN_2101c
+ * called from: EclReadVar, FUN_20ae0, FUN_20e64, FUN_2101c
  */
 BYTE FUN_20748(WORD p1)
 
@@ -60,7 +60,7 @@ BYTE FUN_20748(WORD p1)
 
 /*
  * FUN_207c6   [$207c6, original module m20714]
- * called from: FUN_20cbc
+ * called from: EclReadVar
  */
 WORD FUN_207c6(WORD p1)
 
@@ -148,7 +148,7 @@ WORD FUN_207c6(WORD p1)
 
 /*
  * FUN_20ae0   [$20ae0, original module m20714]
- * called from: FUN_2deca, FUN_2df98, FUN_2dff8, FUN_2e55c, FUN_2e900, FUN_2e990, FUN_2ea04, FUN_2ea6a ...
+ * called from: EclAndOr, EclArithmetic, EclGetTable, EclHorizontalMenu, EclInputNumber, EclLoadPieces, EclRandom, EclSave ...
  */
 void FUN_20ae0(WORD p1,WORD p2,WORD p3)
 
@@ -245,11 +245,11 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
   }
   else if (cVar2 == 2) {
     if (cVar4 == 1) {
-      *(UBYTE *)(DAT_76ea6 + (ULONG)(UWORD)p1) = uVar3;
+      *(UBYTE *)(EclCode + (ULONG)(UWORD)p1) = uVar3;
     }
     else {
-      *(UBYTE *)(DAT_76ea6 + (ULONG)(UWORD)p1) = uVar3;
-      *(BYTE *)(DAT_76ea6 + (ULONG)(p1 + 1)) = (BYTE)((UWORD)p2 >> 8);
+      *(UBYTE *)(EclCode + (ULONG)(UWORD)p1) = uVar3;
+      *(BYTE *)(EclCode + (ULONG)(p1 + 1)) = (BYTE)((UWORD)p2 >> 8);
     }
   }
   return;
@@ -257,7 +257,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_20e64   [$20e64, original module m20714]
- * called from: FUN_2dff8, FUN_2e5aa
+ * called from: EclInputString, EclSave
  */
 void FUN_20e64(WORD p1,UBYTE *p2)
 
@@ -279,7 +279,7 @@ void FUN_20e64(WORD p1,UBYTE *p2)
 
 /*
  * FUN_2101c   [$2101c, original module m20714]
- * called from: FUN_20208
+ * called from: EclReadOperands
  */
 void FUN_2101c(WORD p1,WORD p2)
 
@@ -306,10 +306,10 @@ void FUN_2101c(WORD p1,WORD p2)
     }
   }
   else if (cVar2 == 2) {
-    while (*(BYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)) != '\0') {
+    while (*(BYTE *)(EclCode + (ULONG)(p2 + uVar3)) != '\0') {
       lVar1 = FormatText((LONG)LAB_2115b /* "%s%c" */,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
                                       0x10),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
-                         (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(p2 + uVar3)));
+                         (UWORD)*(UBYTE *)(EclCode + (ULONG)(p2 + uVar3)));
       strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }

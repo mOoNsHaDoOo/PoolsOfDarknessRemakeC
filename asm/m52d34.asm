@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_52d44
+	xdef	_OpenDisplay
 	xref	_FUN_52d34
 	xref	_FUN_53362
 	xref	_ALV_70882
@@ -54,11 +54,11 @@
 ; _FUN_52d34 [$52d34-$52d44] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_52d44   [$52d44]
+; _OpenDisplay   [$52d44]
 ; called from: _FUN_52f3e
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_52d44:
+_OpenDisplay:
 	clr.l	-(sp)
 	pea	_LAB_52f1a(pc)
 	jsr	_ALV_70c24(a4)                     ; far call -> _OpenLibrary

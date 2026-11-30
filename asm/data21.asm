@@ -95,7 +95,7 @@
 	xdef	_DAT_77a10
 	xdef	_DAT_77a1c
 	xdef	_DAT_77a1d
-	xdef	_DAT_77a1f
+	xdef	_EclPrevOpcode
 	xdef	_DAT_77a26
 	xdef	_DAT_77a27
 	xdef	_DAT_77a3c
@@ -313,7 +313,7 @@ _DAT_77a1c:
 	ds.b	1
 _DAT_77a1d:
 	ds.b	2
-_DAT_77a1f:
+_EclPrevOpcode:
 	ds.b	7
 _DAT_77a26:
 	ds.b	1

@@ -10,8 +10,8 @@
 	xdef	_FUN_216a0
 	xdef	_LAB_21962
 	xdef	_LAB_21971
-	xref	_FUN_20208
-	xref	_FUN_20324
+	xref	_EclReadOperands
+	xref	_EclEvalOperand
 	xref	_FUN_20714
 	xref	_FUN_2121e
 	xref	_FUN_21312
@@ -26,13 +26,13 @@
 	xref	_ALV_70594
 	xref	_ALV_70bd6
 	xref	_ALV_70bdc
-	xref	_DAT_76ea4
-	xref	_DAT_76ea6
-	xref	_DAT_76eeb
-	xref	_DAT_76f2c
+	xref	_EclPC
+	xref	_EclCode
+	xref	_EclOperandLo
+	xref	_EclOperandHi
 	xref	_DAT_772bc
 	xref	_DAT_7743e
-	xref	_DAT_7759e
+	xref	_EclOpcode
 
 	section	text,code
 
@@ -46,7 +46,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_2147e   [$2147e]
-; called from: $700c2, _FUN_2de64, _FUN_2eef8
+; called from: $700c2, _EclGosub, _EclOnGoto
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2147e:
@@ -73,21 +73,21 @@ _LAB_214aa:
 	lea	10(sp),sp
 _LAB_214ca:
 	movea.l	_DAT_772bc(a4),a0
-	move.w	_DAT_76ea4(a4),(a0)
+	move.w	_EclPC(a4),(a0)
 	moveq	#0,d0
 	move.b	d2,d0
-	lea	_DAT_76f2c(a4),a0
+	lea	_EclOperandHi(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
 	moveq	#0,d0
 	move.b	d2,d0
-	lea	_DAT_76eeb(a4),a0
+	lea	_EclOperandLo(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
 	jsr	_FUN_20714
-	move.w	d0,_DAT_76ea4(a4)
+	move.w	d0,_EclPC(a4)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2/a2
 	rts
@@ -96,7 +96,7 @@ _LAB_214ca:
 
 ;----------------------------------------------------------------------
 ; _FUN_215bc   [$215bc]
-; called from: $700ce, _FUN_2f0d6
+; called from: $700ce, _EclRob
 ; stack parameters: 4(sp) word, 6(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_215bc:
@@ -132,7 +132,7 @@ _FUN_215bc:
 
 ;----------------------------------------------------------------------
 ; _FUN_21616   [$21616]
-; called from: $700d4, _FUN_2f0d6
+; called from: $700d4, _EclRob
 ; stack parameters: 4(sp) byte, 6(sp) long
 ;----------------------------------------------------------------------
 _FUN_21616:
@@ -197,82 +197,82 @@ _LAB_2169a:
 
 ;----------------------------------------------------------------------
 ; _FUN_216a0   [$216a0]
-; called from: $700da, _FUN_2e7e6
+; called from: $700da, _EclIf
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_216a0:
 	moveq	#0,d0
-	move.w	_DAT_76ea4(a4),d0
-	movea.l	_DAT_76ea6(a4),a0
-	move.b	0(a0,d0.l),_DAT_7759e(a4)
+	move.w	_EclPC(a4),d0
+	movea.l	_EclCode(a4),a0
+	move.b	0(a0,d0.l),_EclOpcode(a4)
 	moveq	#0,d0
-	move.b	_DAT_7759e(a4),d0
+	move.b	_EclOpcode(a4),d0
 	bra.w	_LAB_21806
 _LAB_216ba:
 	move.w	#1,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#2,sp
 	bra.w	_LAB_2181c
 _LAB_216c8:
 	move.w	#2,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#2,sp
 	bra.w	_LAB_2181c
 _LAB_216d6:
 	move.w	#3,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#2,sp
 	bra.w	_LAB_2181c
 _LAB_216e4:
 	move.w	#4,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#2,sp
 	bra.w	_LAB_2181c
 _LAB_216f2:
 	move.w	#5,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#2,sp
 	bra.w	_LAB_2181c
 _LAB_21700:
 	move.w	#6,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#2,sp
 	bra.w	_LAB_2181c
 _LAB_2170e:
 	move.w	#2,-(sp)
-	jsr	_FUN_20208
-	addi.w	#$ffff,_DAT_76ea4(a4)
+	jsr	_EclReadOperands
+	addi.w	#$ffff,_EclPC(a4)
 	move.w	#2,-(sp)
-	jsr	_FUN_20324
+	jsr	_EclEvalOperand
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#4,sp
 	bra.w	_LAB_2181c
 _LAB_21732:
 	move.w	#3,-(sp)
-	jsr	_FUN_20208
-	addi.w	#$ffff,_DAT_76ea4(a4)
+	jsr	_EclReadOperands
+	addi.w	#$ffff,_EclPC(a4)
 	move.w	#3,-(sp)
-	jsr	_FUN_20324
+	jsr	_EclEvalOperand
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#4,sp
 	bra.w	_LAB_2181c
 _LAB_21756:
 	move.w	#4,-(sp)
-	jsr	_FUN_20208
-	addi.w	#$ffff,_DAT_76ea4(a4)
+	jsr	_EclReadOperands
+	addi.w	#$ffff,_EclPC(a4)
 	move.w	#4,-(sp)
-	jsr	_FUN_20324
+	jsr	_EclEvalOperand
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_FUN_20208
+	jsr	_EclReadOperands
 	addq.w	#4,sp
 	bra.w	_LAB_2181c
 _LAB_2177a:
-	addq.w	#1,_DAT_76ea4(a4)
+	addq.w	#1,_EclPC(a4)
 	bra.w	_LAB_2181c
 _JTAB_21782:
 	dc.w	_LAB_2177a-_LAB_2181a

@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_59b62
+	xdef	_CloseInput
 	xdef	_FUN_59db6
-	xdef	_FUN_59efc
-	xdef	_FUN_59f68
+	xdef	_KeyPressed
+	xdef	_GetKey
 	xdef	_FUN_5a10c
-	xdef	_FUN_5a114
+	xdef	_OpenConsole
 	xref	_MoveMem
 	xref	_FUN_55ce2
 	xref	_FUN_59a70
@@ -23,8 +23,8 @@
 	xref	_FUN_59d74
 	xref	_FUN_59d8a
 	xref	_FUN_59da0
-	xref	_FUN_59ebe
-	xref	_FUN_5a336
+	xref	_ConsoleQueueRead
+	xref	_ConsoleWrite
 	xref	_CreatePort
 	xref	_DeletePort
 	xref	_CreateStdIO
@@ -64,11 +64,11 @@
 ; _FUN_59b56 [$59b56-$59b62] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_59b62   [$59b62]
+; _CloseInput   [$59b62]
 ; called from: $70b7e, _FUN_4e276
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_59b62:
+_CloseInput:
 	movea.l	_DAT_75764(a4),a0
 	move.w	#$a,28(a0)
 	lea	_DAT_7574e(a4),a0
@@ -113,7 +113,7 @@ _FUN_59b62:
 
 ;----------------------------------------------------------------------
 ; _FUN_59db6   [$59db6]
-; called from: $70b9c, _FUN_5070c, _FUN_58a8a, _FUN_58c28, _FUN_59a72
+; called from: $70b9c, _FUN_5070c, _FUN_58a8a, _FUN_58c28, _OpenInput
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_59db6:
@@ -217,14 +217,14 @@ _LAB_59e4e:
 _LAB_59ebc:
 	bra.w	_LAB_59e46
 
-; _FUN_59ebe [$59ebe-$59efc] is implemented in C (src/)
+; _ConsoleQueueRead [$59ebe-$59efc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_59efc   [$59efc]
-; called from: $54fba, $70ba2, _FUN_138e2, _FUN_27724, _FUN_30060, _FUN_307cc, _FUN_34b54, _FUN_3846a ...
+; _KeyPressed   [$59efc]
+; called from: $54fba, $70ba2, _FUN_138e2, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_59efc:
+_KeyPressed:
 	jsr	_FUN_59a70
 	tst.b	_DAT_75742(a4)
 	beq.w	_LAB_59f0a
@@ -241,7 +241,7 @@ _LAB_59f0a:
 	move.b	_DAT_75744(a4),_DAT_75743(a4)
 	move.b	#1,_DAT_75742(a4)
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_59ebe
+	jsr	_ConsoleQueueRead
 	moveq	#1,d0
 	addq.w	#4,sp
 	bra.w	_LAB_59f08
@@ -255,7 +255,7 @@ _LAB_59f36:
 	move.b	_DAT_75745(a4),_DAT_75743(a4)
 	move.b	#1,_DAT_75742(a4)
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_59ebe
+	jsr	_ConsoleQueueRead
 	moveq	#1,d0
 	addq.w	#4,sp
 	bra.w	_LAB_59f08
@@ -264,14 +264,14 @@ _LAB_59f64:
 	bra.w	_LAB_59f08
 
 ;----------------------------------------------------------------------
-; _FUN_59f68   [$59f68]
-; called from: $54fd2, $70ba8, _FUN_138e2, _FUN_27724, _FUN_30060, _FUN_307cc, _FUN_34b54, _FUN_3846a ...
+; _GetKey   [$59f68]
+; called from: $54fd2, $70ba8, _FUN_138e2, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_59f68:
+_GetKey:
 	movem.l	d2,-(sp)
 _LAB_59f6c:
-	bsr.w	_FUN_59efc
+	bsr.w	_KeyPressed
 	tst.b	d0
 	bne.w	_LAB_59f80
 	pea	(-$1).w
@@ -287,16 +287,16 @@ _LAB_59f80:
 	move.w	d2,d0
 	bra.w	_LAB_5a0f2
 _LAB_59f96:
-	bsr.w	_FUN_59f68
+	bsr.w	_GetKey
 	move.w	d0,d2
 	bra.w	_LAB_59ff4
 _LAB_59f9c:
 	addi.w	#$e0,d2
 _LAB_59fa0:
-	jsr	_FUN_59efc(pc)
+	jsr	_KeyPressed(pc)
 	tst.b	d0
 	beq.w	_LAB_59fb2
-	bsr.w	_FUN_59f68
+	bsr.w	_GetKey
 	cmpi.w	#$7e,d0
 	beq.w	_LAB_59fb2
 	bra.w	_LAB_59fa0
@@ -317,7 +317,7 @@ _LAB_59fcc:
 	move.w	#$106,d0
 	bra.w	_LAB_59fba
 _LAB_59fd2:
-	bsr.w	_FUN_59f68
+	bsr.w	_GetKey
 	move.w	d0,d2
 	bra.w	_LAB_59fe4
 _LAB_59fd8:
@@ -461,11 +461,11 @@ _FUN_5a10c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a114   [$5a114]
+; _OpenConsole   [$5a114]
 ; called from: $70bae, _FUN_4e220
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a114:
+_OpenConsole:
 	link.w	a5,#$ffe0
 	movem.l	d2/a2-a3,-(sp)
 	clr.l	-(sp)
@@ -487,7 +487,7 @@ _FUN_5a114:
 	move.w	#4,-(sp)
 	pea	_LAB_5a2c5(pc)
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_5a336
+	jsr	_ConsoleWrite
 	movea.l	_DAT_7574a(a4),a0
 	move.w	#9,28(a0)
 	lea	-32(a5),a0
@@ -531,7 +531,7 @@ _LAB_5a1c4:
 	move.l	_DAT_7574a(a4),-(sp)
 	jsr	_DoIO
 	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_FUN_59ebe
+	jsr	_ConsoleQueueRead
 	clr.l	-(sp)
 	clr.l	-(sp)
 	jsr	_CreatePort
@@ -551,7 +551,7 @@ _LAB_5a1c4:
 	move.w	#4,-(sp)
 	pea	_LAB_5a2d9(pc)
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_5a336
+	jsr	_ConsoleWrite
 	movea.l	_DAT_75746(a4),a0
 	move.w	#$a,28(a0)
 	lea	-32(a5),a0
@@ -562,13 +562,13 @@ _LAB_5a1c4:
 	move.l	_DAT_75746(a4),-(sp)
 	jsr	_DoIO
 	move.l	_DAT_75746(a4),-(sp)
-	jsr	_FUN_59ebe
+	jsr	_ConsoleQueueRead
 	lea	54(sp),sp
 _LAB_5a2a0:
-	jsr	_FUN_59efc(pc)
+	jsr	_KeyPressed(pc)
 	tst.b	d0
 	beq.w	_LAB_5a2ae
-	jsr	_FUN_59f68(pc)
+	jsr	_GetKey(pc)
 	bra.w	_LAB_5a2a0
 _LAB_5a2ae:
 	movem.l	(sp)+,d2/a2-a3

@@ -18,17 +18,17 @@ extern UBYTE * volatile DAT_77f3e;
 extern volatile ULONG DAT_77f42;
 
 /*
- * FUN_52f4e   [$52f4e, original module m52f3e_1]
+ * CloseDisplay   [$52f4e, original module m52f3e_1]
  * called from: FUN_52f8e
  */
-void FUN_52f4e(void)
+void CloseDisplay(void)
 
 {
   CloseWindow(DAT_77f36);
   CloseWindow(DAT_77f3e);
   CloseScreen(DAT_77f06);
   CloseScreen(DAT_77f0a);
-  FUN_55bb0();
+  FreeAllBlocks();
   CloseLibrary(GfxBase);
   CloseLibrary(IntuitionBase);
   DAT_738d8 = 1;

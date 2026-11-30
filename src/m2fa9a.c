@@ -11,17 +11,17 @@ extern volatile BYTE DAT_74e18;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b40;
 extern volatile UBYTE DAT_7695a;
-extern volatile UWORD DAT_76ea4;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile BYTE DAT_77a00;
+extern volatile UWORD EclPC;
 extern Player * volatile PartyList;
 
 /*
- * FUN_2fa9a   [$2fa9a, original module m2fa9a]
- * called from: FUN_2fdfa
+ * EclProgram   [$2fa9a, original module m2fa9a]
+ * called from: EclDispatch
  */
-void FUN_2fa9a(void)
+void EclProgram(void)
 
 {
   UBYTE uVar1;
@@ -34,9 +34,9 @@ void FUN_2fa9a(void)
     CurrentPlayer = DAT_74e14;
     DAT_74e18 = '\0';
   }
-  FUN_20208(1);
-  cVar3 = FUN_20324(1);
-  uVar2 = DAT_76ea4;
+  EclReadOperands(1);
+  cVar3 = EclEvalOperand(1);
+  uVar2 = EclPC;
   if (cVar3 == '\0') {
     LoadGameMenu(0);
     if ((((DAT_75b40 != '\t') && (*(BYTE *)(DAT_757ac + 0x22) == '\0')) &&
@@ -52,10 +52,9 @@ void FUN_2fa9a(void)
     FUN_4892e();
   }
   else {
-    DAT_76ea4 = uVar2;
-    if ((cVar3 == '\t') &&
-       (FUN_2f792(), DAT_76ea4 = uVar2, *(BYTE *)(DAT_757ac + 0x24) == 1)) {
-      FUN_2ddd0();
+    EclPC = uVar2;
+    if ((cVar3 == '\t') && (FUN_2f792(), EclPC = uVar2, *(BYTE *)(DAT_757ac + 0x24) == 1)) {
+      EclExit();
     }
   }
   DAT_7695a = uVar1;
@@ -63,10 +62,24 @@ void FUN_2fa9a(void)
 }
 
 /*
- * FUN_2fb6a   [$2fb6a, original module m2fa9a]
- * called from: FUN_2fdfa
+ * EclDump   [$2fb4a, original module m2fa9a]
+ * called from: EclDispatch
  */
-void FUN_2fb6a(void)
+void EclDump(void)
+
+{
+  EclPC++;
+  FUN_2b408(0,1);
+  DAT_74e14 = CurrentPlayer;
+  FUN_28e32(CurrentPlayer);
+  return;
+}
+
+/*
+ * EclFindSpecial   [$2fb6a, original module m2fa9a]
+ * called from: EclDispatch
+ */
+void EclFindSpecial(void)
 
 {
   UBYTE bVar1;
@@ -74,8 +87,8 @@ void FUN_2fb6a(void)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   SetMem(&DAT_772c0,6,0);
-  FUN_20208(1);
-  bVar1 = FUN_20324(1);
+  EclReadOperands(1);
+  bVar1 = EclEvalOperand(1);
   cVar2 = FindEffect(CurrentPlayer,(UWORD)bVar1,auStack_8);
   if (cVar2 == '\0') {
     DAT_772c1 = 1;
@@ -87,10 +100,10 @@ void FUN_2fb6a(void)
 }
 
 /*
- * FUN_2fbc2   [$2fbc2, original module m2fa9a]
- * called from: FUN_2fdfa
+ * EclDestroyItems   [$2fbc2, original module m2fa9a]
+ * called from: EclDispatch
  */
-void FUN_2fbc2(void)
+void EclDestroyItems(void)
 
 {
   Player *pPVar1;
@@ -100,8 +113,8 @@ void FUN_2fbc2(void)
   Player *p1;
   Player *p1_00;
   
-  FUN_20208(1);
-  bVar4 = FUN_20324(1);
+  EclReadOperands(1);
+  bVar4 = EclEvalOperand(1);
   pPVar3 = CurrentPlayer;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
     bVar2 = false;

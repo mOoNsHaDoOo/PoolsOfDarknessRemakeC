@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern UBYTE DAT_72fd6;
 extern UBYTE DAT_72fde;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_75e25;
-extern volatile ULONG DAT_75e2a;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
@@ -77,8 +77,8 @@ void FUN_43dc4(void)
   p1 = CurrentPlayer;
   DAT_76c53 = 1;
   DAT_76ad2 = 9;
-  (*(BYTE *)((UBYTE *)frame_ + 5)) = FUN_4958c(CurrentPlayer);
-  (*(BYTE *)((UBYTE *)frame_ + 4)) = FUN_495b8(p1);
+  (*(BYTE *)((UBYTE *)frame_ + 5)) = CombatantX(CurrentPlayer);
+  (*(BYTE *)((UBYTE *)frame_ + 4)) = CombatantY(p1);
   (*(BYTE *)((UBYTE *)frame_ + 7)) = DAT_76c50;
   (*(BYTE *)((UBYTE *)frame_ + 6)) = DAT_76c51;
   p2 = 1;
@@ -115,7 +115,7 @@ void FUN_43dc4(void)
     for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       DAT_76c52++;
       *(ULONG *)(&DAT_757ee + (ULONG)DAT_76c52 * 4) =
-           (&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar4 * 4]];
+           (&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]];
     }
     uVar4 = 1;
     while (bVar6 = (UBYTE)uVar4, bVar6 <= DAT_76c52) {

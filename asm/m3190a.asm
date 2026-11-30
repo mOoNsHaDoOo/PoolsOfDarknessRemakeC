@@ -45,7 +45,7 @@
 	xref	_DAT_757ac
 	xref	_DAT_757b0
 	xref	_DAT_757c6
-	xref	_DAT_757c8
+	xref	_MenuEntries
 	xref	_DAT_75b12
 	xref	_DAT_76ae0
 	xref	_DAT_76c4c
@@ -83,12 +83,12 @@ _LAB_31930:
 	beq.w	_LAB_31f18
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	-1(a5)
 	pea	-1(a5)
 	clr.w	-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	tst.b	388(a3)
 	lea	14(sp),sp
 	beq.w	_LAB_319c0
@@ -109,7 +109,7 @@ _LAB_31930:
 _LAB_319b2:
 	pea	-1(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_319c0:
 	cmpi.b	#$80,147(a3)
@@ -123,32 +123,32 @@ _LAB_319d6:
 	beq.w	_LAB_319ec
 	pea	-1(a5)
 	move.w	#2,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_319ec:
 	cmpi.b	#$a,_DAT_75b12(a4)
 	bne.w	_LAB_31a04
 	pea	-1(a5)
 	move.w	#3,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 	bra.w	_LAB_31a12
 _LAB_31a04:
 	pea	-1(a5)
 	move.w	#4,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_31a12:
 	cmpi.b	#$10,199(a3)
 	bcc.w	_LAB_31a28
 	pea	-1(a5)
 	move.w	#5,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_31a28:
 	pea	-1(a5)
 	move.w	#6,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	cmpi.b	#$80,147(a3)
 	addq.w	#6,sp
 	bcs.w	_LAB_31a4c
@@ -164,7 +164,7 @@ _LAB_31a4c:
 	beq.w	_LAB_31a6e
 	pea	-1(a5)
 	move.w	#7,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_31a6e:
 	cmpi.b	#1,_DAT_75b12(a4)
@@ -174,12 +174,12 @@ _LAB_31a6e:
 	beq.w	_LAB_31a90
 	pea	-1(a5)
 	move.w	#8,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_31a90:
 	pea	-1(a5)
 	move.w	#9,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	move.l	8(a3),d2
 	addq.w	#6,sp
 _LAB_31aa2:
@@ -191,7 +191,7 @@ _LAB_31aa2:
 	clr.w	-(sp)
 	move.l	d2,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	movea.l	d2,a0
 	move.l	42(a0),d2
 	lea	16(sp),sp
@@ -354,7 +354,7 @@ _LAB_31c6c:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	cmpi.b	#$a,_DAT_75b12(a4)
 	lea	16(sp),sp
 	bne.w	_LAB_31d48
@@ -375,7 +375,7 @@ _LAB_31c6c:
 	add.w	d5,d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70804(a4)                     ; far call -> _FUN_4da50
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	tst.l	_DAT_76c4c(a4)
 	lea	20(sp),sp
 	bne.w	_LAB_31cec
@@ -494,7 +494,7 @@ _LAB_31e1a:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	move.l	_DAT_732f2(a4),-(sp)
 	move.l	a2,-(sp)
 	move.l	_DAT_732ee(a4),-(sp)

@@ -27,7 +27,7 @@ void FUN_50a0e(LONG p1,LONG p2)
  * FUN_50a30   [$50a30, original module m50a0e]
  * called from: FUN_2c7e4
  */
-void FUN_50a30(LONG p1,WORD p2,LONG p3)
+void FUN_50a30(Player *p1,WORD p2,LONG p3)
 
 {
     LONG frame_[71];   /* original stack frame: auStack_10c=-$10c, local_c=-$c, local_6=-$6, local_5=-$5 */
@@ -36,7 +36,7 @@ void FUN_50a30(LONG p1,WORD p2,LONG p3)
   WORD p2_00;
 
   
-  p1_00 = (UBYTE *)FUN_4fe28((Player *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
+  p1_00 = (UBYTE *)FUN_4fe28(p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
   if (p1_00 != (UBYTE *)0x0) {
     FUN_50a0e(p3,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
     p2_00 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 262)) * ((WORD *)((UBYTE *)frame_ + 256))[0];

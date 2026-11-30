@@ -110,7 +110,7 @@ void FUN_2529a(UBYTE *p1,WORD p2)
     p8 = (UBYTE *)
          FormatText((LONG)LAB_25334 /* "is %s" */,(LONG)DAT_72084);
     ApplySpellEffect(DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
-    FUN_2d4f0();
+    WaitShort();
     cVar1 = FindEffect(DAT_77918,0x37,auStack_8);
     if (cVar1 != '\0') {
       FUN_21e06(DAT_77918,6,(LONG)LAB_2533a /* "is killed" */);

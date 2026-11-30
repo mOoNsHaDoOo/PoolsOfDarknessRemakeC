@@ -60,16 +60,16 @@
 	xref	_FUN_1fc9a
 	xref	_FUN_1fdf2
 	xref	_FUN_20192
-	xref	_FUN_20208
-	xref	_FUN_20324
+	xref	_EclReadOperands
+	xref	_EclEvalOperand
 	xref	_FUN_203ba
 	xref	_FUN_204da
-	xref	_FUN_2051a
+	xref	_LoadMonster
 	xref	_FUN_20560
 	xref	_FUN_20608
 	xref	_FUN_20714
 	xref	_FUN_20ae0
-	xref	_FUN_20cbc
+	xref	_EclReadVar
 	xref	_FUN_20e64
 	xref	_FUN_2121e
 	xref	_FUN_21312
@@ -140,15 +140,15 @@ _ALV_7005a:
 _ALV_70060:
 	jmp	_FUN_20192
 _ALV_70066:
-	jmp	_FUN_20208
+	jmp	_EclReadOperands
 _ALV_7006c:
-	jmp	_FUN_20324
+	jmp	_EclEvalOperand
 _ALV_70072:
 	jmp	_FUN_203ba
 _ALV_70078:
 	jmp	_FUN_204da
 _ALV_7007e:
-	jmp	_FUN_2051a
+	jmp	_LoadMonster
 _ALV_70084:
 	jmp	_FUN_20560
 _ALV_7008a:
@@ -158,7 +158,7 @@ _ALV_70090:
 _ALV_70096:
 	jmp	_FUN_20ae0
 _ALV_7009c:
-	jmp	_FUN_20cbc
+	jmp	_EclReadVar
 _ALV_700a2:
 	jmp	_FUN_20e64
 _ALV_700a8:

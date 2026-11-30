@@ -13,7 +13,7 @@
 	xref	_FUN_1b3b4
 	xref	_ALV_70126
 	xref	_ALV_7026a
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_7696b
 
 	section	text,code
@@ -75,7 +75,7 @@ _LAB_1b288:
 	beq.w	_LAB_1b2ae
 	tst.b	17(a5)
 	bne.w	_LAB_1b2ae
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	#1,8(a0)
 _LAB_1b2ae:
 	move.b	d7,d0
@@ -121,11 +121,11 @@ _LAB_1b2de:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d1.l),a2
 	tst.b	15(a5)
 	beq.w	_LAB_1b32e
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	tst.b	8(a0)
 	bne.w	_LAB_1b344
 _LAB_1b32e:
@@ -184,7 +184,7 @@ _LAB_1b390:
 _LAB_1b396:
 	bra.w	_LAB_1b288
 _LAB_1b39a:
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	clr.b	8(a0)
 	move.b	d3,-1(a5)
 	move.b	-1(a5),d0

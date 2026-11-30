@@ -12,7 +12,7 @@ extern __far BYTE LAB_4bdf5[];
 
 /*
  * FUN_4bd9a   [$4bd9a, original module m4bd9a]
- * called from: FUN_2e856, FUN_36a78
+ * called from: EclLoadFiles, FUN_36a78
  */
 void FUN_4bd9a(WORD p1)
 

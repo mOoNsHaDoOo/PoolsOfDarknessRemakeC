@@ -22,10 +22,10 @@ BYTE FUN_2ddc8(void)
 }
 
 /*
- * FUN_2e054   [$2e054, original module m2ddc0_1]
- * called from: FUN_2fdfa
+ * EclLoadCharacter   [$2e054, original module m2ddc0_1]
+ * called from: EclDispatch
  */
-void FUN_2e054(void)
+void EclLoadCharacter(void)
 
 {
   UBYTE bVar1;
@@ -33,9 +33,9 @@ void FUN_2e054(void)
   Player *pPVar3;
   
   DAT_74e18 = 1;
-  FUN_20208(1);
+  EclReadOperands(1);
   bVar2 = 0;
-  bVar1 = FUN_20324(1);
+  bVar1 = EclEvalOperand(1);
   pPVar3 = PartyList;
   if ((bVar1 & 0x7f) != 0) {
     for (; (bVar2 < (bVar1 & 0x7f) && (pPVar3 != (Player *)0x0)); pPVar3 = pPVar3->next) {

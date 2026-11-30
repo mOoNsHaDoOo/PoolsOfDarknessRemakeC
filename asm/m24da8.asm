@@ -130,22 +130,22 @@ _LAB_24fec:
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -172,22 +172,22 @@ _LAB_24fec:
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)

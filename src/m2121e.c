@@ -32,7 +32,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_2121e   [$2121e, original module m2121e]
- * called from: FUN_2ebc0, FUN_30436, FUN_30548
+ * called from: EclHorizontalMenu, EclPartyStrength, FUN_30548
  */
 BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -45,7 +45,7 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
   sVar1 = FUN_56a0e(DAT_731be,p2);
   FUN_21160(p2,((UBYTE *)((UBYTE *)frame_ + 3)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
   if (sVar1 == 0) {
-    FUN_37f0a((*(UBYTE *)((UBYTE *)frame_ + 2)) - 1);
+    MenuInitEntries((*(UBYTE *)((UBYTE *)frame_ + 2)) - 1);
     do {
       bVar2 = ChooseMenu((LONG)p1,p2,1,(WORD)(BYTE)p4);
       if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
@@ -71,7 +71,7 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FUN_21312   [$21312, original module m2121e]
- * called from: FUN_2ea6a
+ * called from: EclVerticalMenu
  */
 void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,LONG p9,
               LONG p10,LONG p11)
@@ -83,7 +83,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
   
   strcpy((LONG)auStack_60,p2);
   FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
-  FUN_37f0a(0);
+  MenuInitEntries(0);
   FUN_39b60(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
             (Player *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
   return;
@@ -91,7 +91,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
 
 /*
  * FUN_21386   [$21386, original module m2121e]
- * called from: FUN_2de78
+ * called from: EclCompare
  */
 void FUN_21386(UBYTE *p1,UBYTE *p2)
 
@@ -129,7 +129,7 @@ void FUN_21386(UBYTE *p1,UBYTE *p2)
 
 /*
  * FUN_21420   [$21420, original module m2121e]
- * called from: FUN_2de78, FUN_2e900
+ * called from: EclAndOr, EclCompare
  */
 void FUN_21420(WORD p1,WORD p2)
 
@@ -158,7 +158,7 @@ void FUN_21420(WORD p1,WORD p2)
 
 /*
  * FUN_21502   [$21502, original module m2121e]
- * called from: FUN_2f718
+ * called from: EclCall
  */
 void FUN_21502(void)
 
@@ -232,7 +232,7 @@ void FUN_2181e(UBYTE *p1,LONG p2)
 
 /*
  * ShowDamage   [$2186a, original module m2121e]
- * called from: FUN_2f1d0
+ * called from: EclDamage
  */
 void ShowDamage(WORD p1,Player *p2)
 

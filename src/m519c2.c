@@ -44,7 +44,7 @@ WORD FUN_51a06(WORD p1)
   WORD p3;
   
   p3 = DAT_75598;
-  p2 = FUN_55e9c(p1);
+  p2 = FileSize(p1);
   cVar1 = FUN_519c2(p1,p2,p3);
   return (WORD)cVar1;
 }

@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile ULONG DAT_75e2a;
-extern volatile ULONG DAT_76968;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76c51;
+extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -30,7 +30,7 @@ BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
   bVar2 = FUN_2a8a8(p1,0xff,0);
   cVar5 = '\0';
   for (uVar3 = 1; (UBYTE)uVar3 <= bVar2; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-    lVar1 = (&DAT_75e2a)[*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar3 + 3)];
+    lVar1 = (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar3 + 3)];
     if ((((*(BYTE *)(*(LONG *)(lVar1 + 0x40) + 0x12) == '\0') && ('\0' < *(BYTE *)(lVar1 + 0x5a)))
         && (cVar4 < *(BYTE *)(lVar1 + 0x5a))) && (*(BYTE *)(lVar1 + 0x5a) <= *(BYTE *)p3)) {
       cVar4 = *(BYTE *)(lVar1 + 0x5a);
@@ -54,7 +54,7 @@ void FUN_1929c(Player *p1,Player *p2)
   UWORD uVar3;
   UBYTE *pbVar4;
   
-  pbVar4 = &p2->turn->unk_011;
+  pbVar4 = &p2->turn->attacks_received;
   *pbVar4 = *pbVar4 + 1;
   bVar2 = FUN_4a02a(p2,p1);
   lVar1 = (LONG)(WORD)(((UWORD)bVar2 - (UWORD)p2->turn->facing) + 8) % 8;
@@ -63,7 +63,35 @@ void FUN_1929c(Player *p1,Player *p2)
   if (4 < bVar2) {
     uVar3 = (UWORD)(UBYTE)(8 - bVar2);
   }
-  p2->turn->unk_014 = (UBYTE)((ULONG)(LONG)(WORD)(uVar3 + p2->turn->unk_014) % 8);
+  p2->turn->off_facing_sum = (UBYTE)((ULONG)(LONG)(WORD)(uVar3 + p2->turn->off_facing_sum) % 8);
+  return;
+}
+
+/*
+ * FUN_19596   [$19596, original module m18e30]
+ * called from: FUN_18eae
+ */
+void FUN_19596(Player *p1,Player *p2,UBYTE *p3)
+
+{
+  BYTE cVar1;
+  BYTE cVar2;
+  
+  cVar1 = FUN_2a994(p1,p2);
+  cVar2 = FUN_2b0b0(p1);
+  if (cVar2 == '\0') {
+    cVar2 = cVar1;
+  }
+  else {
+    cVar2 = (BYTE)((LONG)(WORD)(ItemTypes[p1->readied[0]->type].range - 1) / 3);
+  }
+  if (cVar2 < cVar1) {
+    cVar1 -= cVar2;
+    *p3 = *p3 + 2;
+  }
+  if (cVar2 < cVar1) {
+    *p3 = *p3 + 3;
+  }
   return;
 }
 
@@ -84,7 +112,7 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
   
   cVar3 = '\0';
   *(UBYTE *)p5 = 1;
-  bVar4 = SpellTable[*(UBYTE *)p4].unk_00e == 0;
+  bVar4 = SpellTable[*(UBYTE *)p4].ai_needs_target == 0;
   p5_00 = (WORD)bVar4;
   p4_00 = 1;
   p3_00 = 0;
@@ -103,9 +131,9 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
     *(UBYTE *)p5 = '\0' < cVar2;
     if (*(BYTE *)p5 != '\0') {
       *(Player **)p1 = CurrentPlayer->turn->target;
-      cVar2 = FUN_4958c(*(Player **)p1);
+      cVar2 = CombatantX(*(Player **)p1);
       *(WORD *)(p1 + 4) = (WORD)cVar2;
-      cVar2 = FUN_495b8(*(Player **)p1);
+      cVar2 = CombatantY(*(Player **)p1);
       *(WORD *)(p1 + 6) = (WORD)cVar2;
       cVar3 = 1;
     }
@@ -146,7 +174,7 @@ BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
   else if ((BYTE)p3 == '\0') {
     (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
-  else if (SpellTable[(UBYTE)p1].unk_006 == 8) {
+  else if (SpellTable[(UBYTE)p1].targeting == 8) {
     (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
   else {

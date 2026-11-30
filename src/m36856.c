@@ -11,7 +11,7 @@ extern __far UBYTE LAB_368d6;
 
 /*
  * FUN_36856   [$36856, original module m36856]
- * called from: FUN_2f5e6
+ * called from: EclAddNpc
  */
 void FUN_36856(WORD p1)
 
@@ -21,7 +21,7 @@ void FUN_36856(WORD p1)
   
   if (*(UBYTE *)(DAT_757ac + 0x20) < 8) {
     PoolAlloc((UBYTE *)&local_8,0x194,(UBYTE *)&DAT_772d2);
-    FUN_36598(p1 & 0xff,1,local_8);
+    ReadMonsterRecord(p1 & 0xff,1,local_8);
     FUN_3736c(local_8);
     local_8->control = local_8->control | 0x80;
     local_8->id = (UBYTE)p1;

@@ -33,14 +33,14 @@ LONG FUN_24c8a(Player *p1)
  * FUN_24ccc   [$24ccc, original module m24c8a]
  * called from: FUN_26a40
  */
-void FUN_24ccc(LONG p1,WORD p2,WORD p3,WORD p4)
+void FUN_24ccc(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   LONG lVar1;
   
   if ((((BYTE)p4 == '\0') && (lVar1 = FUN_24c8a(CurrentPlayer), lVar1 != 0)) &&
      (lVar1 = FUN_24c8a(CurrentPlayer), *(BYTE *)(lVar1 + 0x33) == '\0')) {
-    FUN_24c12((Player *)p1,100);
+    FUN_24c12(p1,100);
   }
   return;
 }

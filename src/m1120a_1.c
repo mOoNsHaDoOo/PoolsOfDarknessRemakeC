@@ -24,7 +24,7 @@ void FUN_1153c(void)
   
   cVar2 = *(BYTE *)(DAT_757ac + 0x27);
   DAT_757b0 = cVar2;
-  FUN_37f0a(4);
+  MenuInitEntries(4);
   bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_735a6,0,1);
   if (DAT_757c6 == '\0') {
     if (bVar1 < 5) {

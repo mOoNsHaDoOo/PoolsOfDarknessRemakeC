@@ -17,6 +17,7 @@ Definizioni C: `include/pod_structs.h`.
 | `$757A4` | `PartyList` | `Player *` |
 | `$757A8` | `CurrentPlayer` | `Player *` |
 | `$757F2` | `DAT_000757f2` | `Player *` |
+| `$76968` | `ItemTypes` | `ItemType *` |
 | `$76C4C` | `DAT_00076c4c` | `Item *` |
 | `$76E8C` | `DAT_00076e8c` | `Player *` |
 | `$77A3E` | `DAT_00077a3e` | `Item *` |
@@ -35,12 +36,26 @@ Ability score: base (permanent) and current value, as in the Krynn games (CoK/DK
 
 ## `SpellInfo` ($10 byte)
 
-Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id.
+Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id, same layout as the DKK SpellInfo.
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
 | `$00` | `UBYTE` | `spell_class` | class of the spell (0 cleric, 1 druid, 2 magic-user, ...) |
 | `$01` | `UBYTE` | `spell_level` | level 1..9; memorizing costs 15 minutes per level |
+| `$02` | `UBYTE` | `range_base` | range: base ($FF: touch, attack roll needed) |
+| `$03` | `UBYTE` | `range_per_level` | range: added per caster level |
+| `$04` | `UBYTE` | `duration_base` | duration: base |
+| `$05` | `UBYTE` | `duration_per_level` | duration: added per caster level |
+| `$06` | `UBYTE` | `targeting` | targets: low nibble kind, high nibble size |
+| `$07` | `UBYTE` | `target_choice` | choice of the target outside combat (0 combat only) |
+| `$08` | `UBYTE` | `save_kind` | kind of saving throw and damage (0 no saving throw) |
+| `$09` | `UBYTE` | `save_type` | saving throw (index of Player.saving_throw) |
+| `$0A` | `UBYTE` | `effect` | effect added to the targets (0 none; ApplySpellEffect) |
+| `$0B` | `UBYTE` | `combat_usable` | can be cast in combat (0 camp only) |
+| `$0C` | `UBYTE` | `casting_time` | casting time (segments, /3 = delay) |
+| `$0D` | `UBYTE` | `ai_level` | AI casts it only from this level |
+| `$0E` | `UBYTE` | `ai_needs_target` | 0: no target needed by the AI |
+| `$0F` | `UBYTE` | `area` | area size around the target (0 single target) |
 
 ## `Effect` ($A byte)
 
@@ -53,6 +68,27 @@ Effect/ability on a character ($0A bytes, pool DATA $775A2; list from Player.eff
 | `$04` | `UBYTE` | `param` | parameter/level of the effect |
 | `$05` | `UBYTE` | `call_on_remove` | flag: on removal it first calls the handler |
 | `$06` | `Effect *` | `next` | next effect |
+
+## `ItemType` ($10 byte)
+
+Item type (ItemTypes, 128 x 16 bytes read from a file into the block pointed by DATA $76968): the DKK ItemType with byte damage fields.
+
+| Offset | Tipo | Campo | Significato |
+|---|---|---|---|
+| `$00` | `UBYTE` | `slot` | kind / readied slot |
+| `$01` | `UBYTE` | `hands` | hands needed (summed into Player.hands_used) |
+| `$02` | `UBYTE` | `large_dice_count` | damage dice against large targets: number |
+| `$03` | `UBYTE` | `large_dice_sides` | damage dice against large targets: sides |
+| `$04` | `BYTE` | `large_damage_bonus` | damage bonus against large targets |
+| `$05` | `UBYTE` | `rate` | attacks per round |
+| `$06` | `UBYTE` | `armor_class` | armour class given by the item |
+| `$07` | `UBYTE` | `damage_kind` | damage kind |
+| `$09` | `UBYTE` | `dice_count` | damage dice: number (into Player.damage_dice) |
+| `$0A` | `UBYTE` | `dice_sides` | damage dice: sides |
+| `$0B` | `BYTE` | `damage_bonus` | damage bonus |
+| `$0C` | `UBYTE` | `range` | range (< 2 melee) |
+| `$0D` | `UBYTE` | `class_mask` | classes that can use it (tested against Player.weapon_mask) |
+| `$0E` | `UBYTE` | `weapon_flags` | weapon flags (1, 2, 4, 8 missile, $10, $80) |
 
 ## `Item` ($46 byte)
 
@@ -77,16 +113,29 @@ An item owned by a character ($46 bytes, pool DATA $76AE0; list through next).
 
 ## `CombatTurn` ($1A byte)
 
-Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30); same role as the DKK CombatTurn.
+Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): same layout as the DKK CombatTurn up to +$17.
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
 | `$00` | `UBYTE` | `spell` | spell being prepared (set by BeginCasting) |
+| `$01` | `UBYTE` | `can_cast` | can cast spells (cleared when attacking) |
+| `$02` | `UBYTE` | `can_use_items` | can use items |
 | `$04` | `WORD` | `initiative` | initiative of the round; <= 0: turn over |
+| `$06` | `UBYTE` | `attack_index` | current attack (1..2, index into Player.attacks) |
+| `$07` | `UBYTE` | `sweep_attacks` | sweep attacks available |
+| `$08` | `UBYTE` | `movement_left` | movement points left in the turn (shown / 2) |
+| `$09` | `UBYTE` | `guarding` | on guard (attacks whoever comes close) |
+| `$0A` | `UBYTE` | `has_attacked` | has already attacked in the round |
 | `$0B` | `UBYTE` | `facing` | facing of the combatant (direction 0..7) |
 | `$0C` | `Player *` | `target` | target of the turn |
 | `$10` | `UBYTE` | `rounds_below_zero` | rounds spent dying (reset by BandageDying) |
+| `$11` | `UBYTE` | `attacks_received` | attacks received in the round |
+| `$12` | `UBYTE` | `forced_flee` | forced to flee (fear, confusion) |
+| `$13` | `UBYTE` | `turned_undead` | Turn Undead already used in the combat |
+| `$14` | `UBYTE` | `off_facing_sum` | sum (mod 8) of the off-facing eighths of the attacks |
 | `$15` | `UBYTE` | `not_party` | non zero: combatant beyond the party members (DKK) |
+| `$16` | `UBYTE` | `fleeing` | fleeing (morale) |
+| `$17` | `UBYTE` | `step_deviation` | step deviation sequence (1..6) |
 
 ## `Player` ($194 byte)
 
@@ -101,9 +150,9 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$40` | `CombatTurn *` | `turn` | combat turn block |
 | `$44` | `ULONG` | `experience` | experience points (sheet: Experience) |
 | `$48` | `ULONG` | `experience_max` | experience before a level drain (restored into experience) |
-| `$4C` | `UWORD` | `w_04c` | word (16 uses) |
-| `$4E` | `UWORD` | `w_04e` | word (8 uses) |
-| `$50` | `UWORD` | `w_050` | word (8 uses) |
+| `$4C` | `UWORD` | `platinum` | platinum coins |
+| `$4E` | `UWORD` | `gems` | gems (appraised by AppraiseGems) |
+| `$50` | `UWORD` | `jewelry` | jewelry |
 | `$52` | `UWORD` | `age` | age in years (sheet: "%d years") |
 | `$56` | `UWORD` | `encumbrance` | encumbrance (sheet: Encumbrance) |
 | `$58` | `UBYTE` | `race` | race: Elf, Half-Elf, Dwarf, Gnome, Halfling, Human, Monster (DATA $7320A) |

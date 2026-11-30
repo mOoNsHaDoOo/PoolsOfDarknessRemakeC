@@ -70,7 +70,7 @@ _LAB_32dde:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	tst.w	d2
 	lea	16(sp),sp
 	bls.w	_LAB_32e84

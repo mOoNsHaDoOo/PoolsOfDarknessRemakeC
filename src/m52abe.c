@@ -35,7 +35,7 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
   lVar2 = p2;
   pPVar1 = (Player *)FUN_51420(p3);
   lVar3 = FUN_51b80(pPVar1,sVar4);
-  lVar2 = FUN_560c8(p1,lVar3,lVar2);
+  lVar2 = FileReadLong(p1,lVar3,lVar2);
   if (lVar2 == p2) {
     for (iVar6 = 0; ((&DAT_77ee6)[iVar6] != p5 && (iVar6 < DAT_77ee4)); iVar6++) {
     }

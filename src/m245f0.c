@@ -60,8 +60,8 @@ void FUN_24654(Player *p1,UBYTE *p2,WORD p3)
   if (((BYTE)p3 == '\0') && (DAT_75b12 == 5)) {
     sVar1 = RollDice(1,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)p2[4] / 0x20) + 1);
     if ((1 < sVar1) &&
-       ((DAT_76c53 == '\0' || ((DAT_758e2 != 0 && (SpellTable[DAT_758e2].unk_00e == 0))))))
-    {
+       ((DAT_76c53 == '\0' ||
+        ((DAT_758e2 != 0 && (SpellTable[DAT_758e2].ai_needs_target == 0)))))) {
       FUN_23fae(0);
       PlayerMessage(p1,"lost an image",10,1);
       cVar2 = ((UBYTE)p2[4] >> 5) - 1;

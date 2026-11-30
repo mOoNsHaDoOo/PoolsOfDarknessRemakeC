@@ -24,7 +24,7 @@
 
 ;----------------------------------------------------------------------
 ; _PrintTextBox   [$2cde2]
-; called from: $70374, _AskLoseScrollSpells, _DropItemToVault, _FUN_13546, _FUN_17fdc, _FUN_26678, _FUN_29122, _FUN_2e620 ...
+; called from: $70374, _AskLoseScrollSpells, _DropItemToVault, _EclAddExperience, _EclDamage, _EclHorizontalMenu, _EclPrint, _EclVerticalMenu ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte, 16(sp) byte, 18(sp) ptr
 ;----------------------------------------------------------------------
 _PrintTextBox:

@@ -53,9 +53,9 @@ void FUN_51fa4(WORD p1,WORD p2,UBYTE *p3)
 }
 
 /*
- * FUN_56926   [$56926, original module misc]
+ * MakeDir   [$56926, original module misc]
  */
-void FUN_56926(LONG p1)
+void MakeDir(LONG p1)
 
 {
   LONG p1_00;

@@ -170,7 +170,7 @@ _LAB_1291c:
 
 ;----------------------------------------------------------------------
 ; _FUN_129f6   [$129f6]
-; called from: $70026, _AskStopResting, _FUN_14190, _FUN_2f498, _FUN_3c8c0, _FUN_3c992, _FUN_3ca36
+; called from: $70026, _AskStopResting, _EclClock, _FUN_14190, _FUN_3c8c0, _FUN_3c992, _FUN_3ca36
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_129f6:

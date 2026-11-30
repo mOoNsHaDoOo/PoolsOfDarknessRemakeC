@@ -8,7 +8,7 @@
 	xdef	_LAB_3fade
 	xref	_FUN_3b94e
 	xref	_FUN_3be9a
-	xref	_FUN_3c114
+	xref	_AppraiseGems
 	xref	_FUN_3f560
 	xref	_FUN_3fa40
 	xref	_FUN_3fa6c
@@ -45,7 +45,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_3f7ea   [$3f7ea]
-; called from: $70632, _FUN_30686
+; called from: $70632, _EclProtection
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3f7ea:
@@ -74,7 +74,7 @@ _LAB_3f82e:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	clr.l	-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	movea.l	42(a2),a2
 	lea	16(sp),sp
 	bra.w	_LAB_3f82e
@@ -88,7 +88,7 @@ _LAB_3f84e:
 	addq.w	#8,sp
 	beq.w	_LAB_3f86e
 	move.w	#6,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	addq.w	#2,sp
 	bra.w	_LAB_3f89a
 _LAB_3f86e:
@@ -104,7 +104,7 @@ _LAB_3f876:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_3f892:
 	addq.b	#1,d3
@@ -177,7 +177,7 @@ _LAB_3f93a:
 	bra.w	_LAB_3f9f8
 _LAB_3f942:
 	pea	-5(a5)
-	jsr	_FUN_3c114
+	jsr	_AppraiseGems
 	addq.w	#4,sp
 	bra.w	_LAB_3f9f8
 _LAB_3f950:

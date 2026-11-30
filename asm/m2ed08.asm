@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2ef8a
-	xref	_FUN_2ed08
-	xref	_FUN_2ed12
-	xref	_FUN_2edae
-	xref	_FUN_2eef8
-	xref	_FUN_2f0d6
-	xref	_FUN_2f156
-	xref	_FUN_2f1c0
-	xref	_FUN_2f1d0
+	xdef	_EclTreasure
+	xref	_EclClearMonsters
+	xref	_EclCheckParty
+	xref	_EclCombat
+	xref	_EclOnGoto
+	xref	_EclRob
+	xref	_EclFindItem
+	xref	_EclDelay
+	xref	_EclDamage
 	xref	_ALV_70066
 	xref	_ALV_7006c
 	xref	_ALV_700f0
@@ -24,51 +24,51 @@
 	xref	_DAT_76c48
 	xref	_DAT_76c4c
 	xref	_DAT_76e96
-	xref	_DAT_76ea4
+	xref	_EclPC
 
 	section	text,code
 
-; _FUN_2ed08 [$2ed08-$2ed12] is implemented in C (src/)
+; _EclClearMonsters [$2ed08-$2ed12] is implemented in C (src/)
 
-; _FUN_2ed12 [$2ed12-$2edae] is implemented in C (src/)
+; _EclCheckParty [$2ed12-$2edae] is implemented in C (src/)
 
-; _FUN_2edae [$2edae-$2eef8] is implemented in C (src/)
+; _EclCombat [$2edae-$2eef8] is implemented in C (src/)
 
-; _FUN_2eef8 [$2eef8-$2ef8a] is implemented in C (src/)
+; _EclOnGoto [$2eef8-$2ef8a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2ef8a   [$2ef8a]
-; called from: _FUN_2fdfa
+; _EclTreasure   [$2ef8a]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2ef8a:
+_EclTreasure:
 	link.w	a5,#$ffa6
 	movem.l	d2-d4/a2,-(sp)
 	move.w	#4,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	moveq	#0,d1
 	move.w	d0,d1
 	add.l	d1,_DAT_76c40(a4)
 	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	moveq	#0,d1
 	move.w	d0,d1
 	add.l	d1,_DAT_76c44(a4)
 	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	moveq	#0,d1
 	move.w	d0,d1
 	add.l	d1,_DAT_76c48(a4)
 	move.w	#4,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d4
-	addi.w	#$ffff,_DAT_76ea4(a4)
+	addi.w	#$ffff,_EclPC(a4)
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	moveq	#1,d3
 	lea	12(sp),sp
 	bra.w	_LAB_2f0c8
@@ -76,7 +76,7 @@ _LAB_2efee:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d2
 	cmpi.b	#$ff,d2
 	addq.w	#2,sp
@@ -152,13 +152,13 @@ _LAB_2f0c8:
 	unlk	a5
 	rts
 
-; _FUN_2f0d6 [$2f0d6-$2f156] is implemented in C (src/)
+; _EclRob [$2f0d6-$2f156] is implemented in C (src/)
 
-; _FUN_2f156 [$2f156-$2f1c0] is implemented in C (src/)
+; _EclFindItem [$2f156-$2f1c0] is implemented in C (src/)
 
-; _FUN_2f1c0 [$2f1c0-$2f1d0] is implemented in C (src/)
+; _EclDelay [$2f1c0-$2f1d0] is implemented in C (src/)
 
-; _FUN_2f1d0 [$2f1d0-$2f47c] is implemented in C (src/)
+; _EclDamage [$2f1d0-$2f47c] is implemented in C (src/)
 _LAB_2f47c:
 	dc.b	'The entire party is killed!',0
 

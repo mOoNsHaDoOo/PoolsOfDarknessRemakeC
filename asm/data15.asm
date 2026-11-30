@@ -56,7 +56,7 @@
 	xdef	_DAT_74e14
 	xdef	_DAT_74e18
 	xdef	_DAT_74e19
-	xdef	_DAT_74e1a
+	xdef	_EclStop
 	xdef	_DAT_74e1c
 	xdef	_DAT_74e20
 	xdef	_DAT_74e24
@@ -230,7 +230,7 @@ _DAT_74e18:
 	ds.b	1
 _DAT_74e19:
 	ds.b	1
-_DAT_74e1a:
+_EclStop:
 	ds.b	2
 _DAT_74e1c:
 	ds.b	4

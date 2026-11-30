@@ -1,0 +1,4 @@
+{
+ "_comment": "Parameter types set by hand (function -> {parameter index: type}); they win over tools/infer_types.py. Evidence in the comment of each entry.",
+ "0x28a28": {"2": "Item*", "_why": "prints the item name (strcpy on +$00, flag at +$29); callers pass Player.readied[n]"}
+}

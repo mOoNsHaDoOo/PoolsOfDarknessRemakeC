@@ -11,7 +11,7 @@ extern __far BYTE LAB_509f2[];
  * FUN_5093a   [$5093a, original module m5093a]
  * called from: FUN_2c4a8
  */
-void FUN_5093a(LONG p1,WORD p2)
+void FUN_5093a(Player *p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_6=-$6, local_5=-$5 */
@@ -21,7 +21,7 @@ void FUN_5093a(LONG p1,WORD p2)
   WORD iVar3;
 
   
-  p1_00 = (UBYTE *)FUN_4fe28((Player *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 0)));
+  p1_00 = (UBYTE *)FUN_4fe28(p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 0)));
   if (p1_00 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf0) == 0) {
       iVar3 = 4;

@@ -9,14 +9,14 @@
 	xref	_FUN_2a854
 	xref	_FUN_2a872
 	xref	_FUN_2a8a8
-	xref	_FUN_2aa5e
+	xref	_ResetCombatTurn
 	xref	_FUN_2aa90
 	xref	_ALV_7048c
 	xref	_ALV_705a6
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_ALV_70744
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_76c50
 	xref	_DAT_76d44
 
@@ -42,10 +42,10 @@ _FUN_2a994:
 	pea	-1020(a5)
 	pea	_DAT_76c50(a4)
 	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	#1,8(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_70744(a4)                     ; far call -> _FUN_495e4
+	jsr	_ALV_70744(a4)                     ; far call -> _CombatantSize
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -53,17 +53,17 @@ _FUN_2a994:
 	move.w	#$ff,-(sp)
 	move.w	#$ff,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	clr.b	8(a0)
 	moveq	#1,d2
 	lea	20(sp),sp
@@ -75,7 +75,7 @@ _LAB_2a9fe:
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	move.l	0(a0,d1.l),d1
 	cmp.l	a3,d1
 	beq.w	_LAB_2aa26
@@ -104,7 +104,7 @@ _LAB_2aa26:
 	unlk	a5
 	rts
 
-; _FUN_2aa5e [$2aa5e-$2aa90] is implemented in C (src/)
+; _ResetCombatTurn [$2aa5e-$2aa90] is implemented in C (src/)
 
 ; _FUN_2aa90 [$2aa90-$2aac8] is implemented in C (src/)
 _LAB_2aac8:

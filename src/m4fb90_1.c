@@ -24,7 +24,7 @@ LONG FUN_4fcec(UBYTE *p1)
   do {
     while( true ) {
       do {
-        p1_00 = (BYTE *)FUN_56c70();
+        p1_00 = (BYTE *)ScanDirNext();
         if (p1_00 == (BYTE *)0x0) {
           return 0;
         }

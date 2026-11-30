@@ -37,12 +37,12 @@ void FUN_23efa(UBYTE *p1)
  * FUN_23f46   [$23f46, original module m23efa]
  * called from: FUN_259e8
  */
-void FUN_23f46(UBYTE *p1,WORD p2,WORD p3)
+void FUN_23f46(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
   
-  DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
+  DAT_77918 = p1->turn->target;
   cVar1 = SavingThrow(DAT_77918,0,(WORD)(BYTE)p3);
   ApplySpellEffect(DAT_77918,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
   return;

@@ -27,7 +27,7 @@
 	xref	_CurrentPlayer
 	xref	_DAT_757b0
 	xref	_DAT_757c6
-	xref	_DAT_757c8
+	xref	_MenuEntries
 	xref	_DAT_757ca
 	xref	_DAT_757f0
 
@@ -63,16 +63,16 @@ _LAB_11406:
 _LAB_1141c:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	jsr	_FUN_10010
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_1143e
-	move.b	#1,_DAT_757c8(a4)
+	move.b	#1,_MenuEntries(a4)
 	bra.w	_LAB_11442
 _LAB_1143e:
-	clr.b	_DAT_757c8(a4)
+	clr.b	_MenuEntries(a4)
 _LAB_11442:
 	move.b	#2,_DAT_757ca(a4)
 	move.b	d3,_DAT_757b0(a4)

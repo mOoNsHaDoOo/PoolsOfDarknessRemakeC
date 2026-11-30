@@ -26,13 +26,13 @@ extern volatile WORD DAT_77f7e;
 extern volatile WORD DAT_77f80;
 
 /*
- * FUN_54462   [$54462, original module m54424]
+ * CloseTimer   [$54462, original module m54424]
  * called from: FUN_4e276
  */
-void FUN_54462(void)
+void CloseTimer(void)
 
 {
-  FUN_54d6c();
+  StopMusicTask();
   CloseDevice(DAT_755f0);
   DeletePort(*(UBYTE **)(DAT_755f0 + 0xe));
   FreeMem(DAT_755f0,0x28);

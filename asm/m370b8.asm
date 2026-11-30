@@ -38,7 +38,7 @@ _FUN_370b8:
 	addq.l	#1,a0
 	move.l	a0,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#$400,d0
 	addq.w	#8,sp
 	beq.w	_LAB_370e2
@@ -51,7 +51,7 @@ _LAB_370e4:
 	move.w	#6,-(sp)
 	pea	_DAT_75f20(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#6,d0
 	addq.w	#8,sp
 	beq.w	_LAB_37100
@@ -67,7 +67,7 @@ _LAB_37102:
 	move.w	#1,-(sp)
 	pea	_DAT_7743c(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#1,d0
 	addq.w	#8,sp
 	beq.w	_LAB_37124
@@ -83,7 +83,7 @@ _LAB_37126:
 	move.w	#1,-(sp)
 	pea	_DAT_75b12(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#1,d0
 	addq.w	#8,sp
 	beq.w	_LAB_37148
@@ -99,7 +99,7 @@ _LAB_3714a:
 	move.w	#2,-(sp)
 	pea	_DAT_75f2c(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#2,d0
 	addq.w	#8,sp
 	beq.w	_LAB_3716c
@@ -115,7 +115,7 @@ _LAB_3716e:
 	move.w	#2,-(sp)
 	pea	_DAT_75f2e(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#2,d0
 	addq.w	#8,sp
 	beq.w	_LAB_37190
@@ -142,7 +142,7 @@ _LAB_371b6:
 	move.w	#2,-(sp)
 	pea	-2(a5)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	cmpi.w	#2,d0
 	addq.w	#8,sp
 	beq.w	_LAB_371d0
@@ -182,7 +182,7 @@ _LAB_3720c:
 	move.w	#1,-(sp)
 	clr.l	-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a74(a4)                     ; far call -> _FUN_55e2e
+	jsr	_ALV_70a74(a4)                     ; far call -> _FileSeek
 	move.l	d0,d4
 	cmpi.l	#$2a4c,d4
 	addq.w	#8,sp
@@ -192,7 +192,7 @@ _LAB_3720c:
 	move.w	d0,-(sp)
 	move.l	_DAT_76e96(a4),-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70a6e(a4)                     ; far call -> _FUN_55de2
+	jsr	_ALV_70a6e(a4)                     ; far call -> _FileWrite
 	ext.l	d0
 	move.l	#$2a4c,d1
 	sub.l	d4,d1

@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_734e6;
 extern volatile BYTE DAT_757c6;
 extern volatile BYTE DAT_757f0;
 extern volatile BYTE DAT_75b12;
-extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_779c1;
 extern Player * volatile DAT_779c2;
@@ -27,13 +27,13 @@ void FUN_2aef2(void)
 {
   FUN_4e082();
   FUN_48b02();
-  FUN_49334(*(WORD *)(DAT_75e2a + 2) + 3,*(WORD *)(DAT_75e2a + 4) + 3,0xff,8);
+  FUN_49334(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
   return;
 }
 
 /*
  * FUN_2af22   [$2af22, original module m2aef2]
- * called from: FUN_2f522, FUN_3237a, FUN_3335c, FUN_33d78, FUN_33e7a, FUN_46052
+ * called from: EclWho, FUN_3237a, FUN_3335c, FUN_33d78, FUN_33e7a, FUN_46052
  */
 void FUN_2af22(LONG p1,WORD p2,WORD p3,UBYTE *p4)
 
@@ -65,10 +65,10 @@ void FUN_2af22(LONG p1,WORD p2,WORD p3,UBYTE *p4)
     DAT_779c1 = uVar1;
     FUN_38184(*(Player **)p4);
     if ((BYTE)p2 == '\0') {
-      FUN_37f0a(0);
+      MenuInitEntries(0);
     }
     else {
-      FUN_37f0a(1);
+      MenuInitEntries(1);
     }
     p2_00 = FormatText((LONG)LAB_2b0a8 /* "%s%s" */,(LONG)p1,2,0xb0ad);
     strcpy((LONG)auStack_2e,p2_00);

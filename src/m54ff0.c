@@ -8,7 +8,6 @@
 extern volatile BYTE DAT_73e12;
 extern volatile UBYTE DAT_73e1c;
 extern volatile UBYTE DAT_73e25;
-extern volatile ULONG DAT_73e2e;
 extern volatile UBYTE DAT_755bc;
 extern volatile BYTE DAT_755bd;
 extern volatile BYTE DAT_755be;
@@ -16,13 +15,14 @@ extern volatile WORD DAT_77de8;
 extern volatile UWORD DAT_77dea;
 extern volatile WORD DAT_77dec;
 extern volatile UWORD DAT_77dee;
+extern volatile ULONG FileHandles;
 extern __far BYTE LAB_55b48[];
 extern __far BYTE LAB_55b4b[];
 extern __far BYTE LAB_55b50[];
 
 /*
  * FUN_54ff0   [$54ff0, original module m54ff0]
- * called from: FUN_54ea6, FUN_55018, FUN_56f08
+ * called from: FUN_55018, FUN_56f08, OpenGamePort
  */
 BYTE FUN_54ff0(void)
 
@@ -130,7 +130,7 @@ void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 
 /*
  * FUN_5563a   [$5563a, original module m54ff0]
- * called from: FUN_36598
+ * called from: ReadMonsterRecord
  */
 WORD FUN_5563a(WORD p1)
 
@@ -140,7 +140,7 @@ WORD FUN_5563a(WORD p1)
 
 /*
  * FUN_55642   [$55642, original module m54ff0]
- * called from: FUN_36598
+ * called from: ReadMonsterRecord
  */
 LONG FUN_55642(LONG p1)
 
@@ -294,17 +294,17 @@ LONG FUN_558a0(Player *p1,LONG p2)
 }
 
 /*
- * FUN_55a6c   [$55a6c, original module m54ff0]
- * called from: FUN_55a9a, FUN_55d94
+ * FreeFileSlot   [$55a6c, original module m54ff0]
+ * called from: FileOpenNew, FileOpenOld
  */
-WORD FUN_55a6c(void)
+WORD FreeFileSlot(void)
 
 {
   WORD iVar1;
   
   iVar1 = 0;
   do {
-    if ((&DAT_73e2e)[iVar1] == -1) {
+    if ((&FileHandles)[iVar1] == -1) {
       return iVar1;
     }
     iVar1++;
@@ -313,16 +313,16 @@ WORD FUN_55a6c(void)
 }
 
 /*
- * FUN_55a9a   [$55a9a, original module m54ff0]
+ * FileOpenOld   [$55a9a, original module m54ff0]
  * called from: FUN_4f84c
  */
-WORD FUN_55a9a(LONG p1)
+WORD FileOpenOld(LONG p1)
 
 {
   WORD sVar2;
   LONG lVar1;
   
-  sVar2 = FUN_55a6c();
+  sVar2 = FreeFileSlot();
   if (sVar2 < 0) {
     sVar2 = -1;
   }
@@ -332,17 +332,17 @@ WORD FUN_55a9a(LONG p1)
       sVar2 = -1;
     }
     else {
-      (&DAT_73e2e)[sVar2] = lVar1;
+      (&FileHandles)[sVar2] = lVar1;
     }
   }
   return sVar2;
 }
 
 /*
- * FUN_55ad4   [$55ad4, original module m54ff0]
+ * FileDelete   [$55ad4, original module m54ff0]
  * called from: FUN_4f84c
  */
-LONG FUN_55ad4(LONG p1)
+LONG FileDelete(LONG p1)
 
 {
   LONG lVar1;
@@ -368,7 +368,7 @@ LONG FUN_55aea(LONG p1,...)
   
   FUN_55bee((LONG)LAB_55b48 /* "%r" */,p1,&uStack00000008);
   do {
-    sVar1 = FUN_59f68();
+    sVar1 = GetKey();
     if (sVar1 == 8) break;
     if (sVar1 == 0x20) {
 L_55b04:

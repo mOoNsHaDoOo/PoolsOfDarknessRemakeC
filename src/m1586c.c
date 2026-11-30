@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_70cd1;
 extern volatile UBYTE DAT_70ce5;
 extern volatile UBYTE DAT_70ce6;
@@ -18,7 +19,6 @@ extern volatile UBYTE DAT_75e21;
 extern volatile UBYTE DAT_75e22;
 extern volatile UBYTE DAT_75e24;
 extern volatile UBYTE DAT_75e28;
-extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_75f22;
 extern volatile UWORD DAT_75f30;
 extern volatile UBYTE DAT_76092;
@@ -186,14 +186,14 @@ void FUN_16506(void)
   FUN_489d2();
   FUN_16196();
   FUN_489d2();
-  cVar1 = FUN_4958c(PartyList);
-  *(WORD *)(DAT_75e2a + 2) = cVar1 + -3;
-  cVar1 = FUN_495b8(PartyList);
-  *(WORD *)(DAT_75e2a + 4) = cVar1 + -3;
+  cVar1 = CombatantX(PartyList);
+  *(WORD *)(Combatants + 2) = cVar1 + -3;
+  cVar1 = CombatantY(PartyList);
+  *(WORD *)(Combatants + 4) = cVar1 + -3;
   FUN_2aef2();
   FUN_2c57e((UBYTE *)0x0);
   for (local_8 = PartyList; local_8 != (Player *)0x0; local_8 = local_8->next) {
-    local_8->turn->unk_013 = 0;
+    local_8->turn->turned_undead = 0;
     FUN_22176(8,(UBYTE *)&local_8);
   }
   FUN_1a13a();

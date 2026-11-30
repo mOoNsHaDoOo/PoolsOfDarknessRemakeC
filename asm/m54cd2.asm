@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_54cd2
+	xref	_StartMusicTask
 
 	section	text,code
 
-; _FUN_54cd2 [$54cd2-$54d60] is implemented in C (src/)
+; _StartMusicTask [$54cd2-$54d60] is implemented in C (src/)
 _LAB_54d60:
 	dc.b	'Music.task',0
 	dc.b	$00

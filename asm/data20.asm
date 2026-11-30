@@ -8,7 +8,7 @@
 	xdef	_DAT_7743e
 	xdef	_DAT_77440
 	xdef	_DAT_77442
-	xdef	_DAT_7759e
+	xdef	_EclOpcode
 	xdef	_DAT_7759f
 	xdef	_DAT_775a0
 	xdef	_DAT_775a1
@@ -134,7 +134,7 @@ _DAT_77440:
 	ds.b	2
 _DAT_77442:
 	ds.b	348
-_DAT_7759e:
+_EclOpcode:
 	ds.b	1
 _DAT_7759f:
 	ds.b	1

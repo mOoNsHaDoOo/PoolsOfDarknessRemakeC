@@ -16,12 +16,12 @@ extern volatile WORD DAT_74f88;
 extern volatile WORD DAT_74f8e;
 extern UBYTE * volatile DAT_757c2;
 extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
 extern volatile UBYTE DAT_757c9;
 extern __far BYTE LAB_38790[];
 extern __far BYTE LAB_38792[];
 extern __far BYTE LAB_38ce6[];
 extern __far BYTE LAB_38ce7[];
+extern volatile UBYTE MenuEntries;
 
 /*
  * FUN_38396   [$38396, original module m38396]
@@ -50,7 +50,7 @@ void FUN_383a4(WORD p1)
 
 /*
  * FUN_383c8   [$383c8, original module m38396]
- * called from: FUN_2ea6a, FUN_4a74e
+ * called from: EclVerticalMenu, FUN_4a74e
  */
 void FUN_383c8(WORD p1,UBYTE *p2)
 
@@ -79,7 +79,7 @@ void FUN_383c8(WORD p1,UBYTE *p2)
 
 /*
  * FUN_38438   [$38438, original module m38396]
- * called from: FUN_10ef6, FUN_2ea6a, FUN_3335c, FUN_3362c, FUN_37432, FUN_3be9a, FUN_450f2, FUN_4a74e ...
+ * called from: EclVerticalMenu, FUN_10ef6, FUN_3335c, FUN_3362c, FUN_37432, FUN_3be9a, FUN_450f2, FUN_4a74e ...
  */
 void FUN_38438(UBYTE *p1)
 
@@ -107,7 +107,7 @@ LONG FUN_3846a(WORD p1,WORD p2)
   BYTE cVar2;
   LONG lVar1;
   
-  while (cVar2 = FUN_59efc(), cVar2 != '\0') {
+  while (cVar2 = KeyPressed(), cVar2 != '\0') {
     if (p2 == 0x13) {
       FUN_3fd10();
     }
@@ -115,7 +115,7 @@ LONG FUN_3846a(WORD p1,WORD p2)
       FUN_3fd28();
     }
     else {
-      p2 = FUN_59f68();
+      p2 = GetKey();
     }
   }
   if ((((p2 < 0x101) || (0x108 < p2)) && (p2 != 0x1b)) &&
@@ -145,7 +145,7 @@ LONG FUN_384e2(WORD p1,WORD p2)
   BYTE cVar2;
   LONG lVar1;
   
-  while (cVar2 = FUN_59efc(), cVar2 != '\0') {
+  while (cVar2 = KeyPressed(), cVar2 != '\0') {
     if (p2 == 0x13) {
       FUN_3fd10();
     }
@@ -153,7 +153,7 @@ LONG FUN_384e2(WORD p1,WORD p2)
       FUN_3fd28();
     }
     else {
-      p2 = FUN_59f68();
+      p2 = GetKey();
     }
   }
   if ((p2 == 0x1b) || (p2 == 0x60)) {
@@ -344,7 +344,7 @@ void FUN_38b80(UBYTE *p1)
          (('/' < (BYTE)p1[(WORD)(UWORD)bVar4] && ((BYTE)p1[(WORD)(UWORD)bVar4] < ':')))) break;
       bVar4++;
     }
-    if (cVar7 == (&DAT_757c8)[uVar6 * 2]) {
+    if (cVar7 == (&MenuEntries)[uVar6 * 2]) {
       (&DAT_757c9)[uVar6 * 2] = p1[(WORD)(UWORD)bVar4];
       bVar5 = bVar4;
       do {

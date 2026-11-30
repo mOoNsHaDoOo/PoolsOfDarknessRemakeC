@@ -222,7 +222,7 @@ _LAB_4a85c:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	56(sp),sp
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	pea	-30(a5)
 	pea	-34(a5)
 	pea	-31(a5)

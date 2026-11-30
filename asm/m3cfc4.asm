@@ -30,7 +30,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_3cfc4   [$3cfc4]
-; called from: $70566, _FUN_2e46a, _FUN_2edae, _FUN_2f792, _FUN_2fa9a, _FUN_3c992
+; called from: $70566, _EclCombat, _EclProgram, _FUN_2e46a, _FUN_2f792, _FUN_3c992
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3cfc4:

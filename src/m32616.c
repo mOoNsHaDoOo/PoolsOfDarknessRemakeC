@@ -175,7 +175,8 @@ void FUN_3264e(Player *p1)
           *(UBYTE *)((LONG)pPVar4->readied + 0x2e) =
                *(BYTE *)((LONG)pPVar4->readied + 0x2e) - (-1 - bVar5);
           bVar5 = *(UBYTE *)((LONG)pPVar4->readied + 0x2e);
-          FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,pPVar4,0,0,0,0);
+          PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)pPVar4,0,
+                        0,0,0);
           p1 = pPVar4;
         }
       }

@@ -37,13 +37,13 @@ WORD FUN_368dc(WORD p1)
   WORD iVar10;
 
   
-  sVar2 = ReadFile(p1,DAT_757ac + 1,0x400);
-  sVar3 = ReadFile(p1,(LONG)&DAT_75f20,6);
-  sVar4 = ReadFile(p1,(LONG)&DAT_7743c,1);
-  sVar5 = ReadFile(p1,(LONG)&DAT_75b12,1);
-  sVar6 = ReadFile(p1,(LONG)&DAT_75f2c,2);
-  sVar7 = ReadFile(p1,(LONG)&DAT_75f2e,2);
-  sVar8 = ReadFile(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 6)),2);
+  sVar2 = FileRead(p1,DAT_757ac + 1,0x400);
+  sVar3 = FileRead(p1,(LONG)&DAT_75f20,6);
+  sVar4 = FileRead(p1,(LONG)&DAT_7743c,1);
+  sVar5 = FileRead(p1,(LONG)&DAT_75b12,1);
+  sVar6 = FileRead(p1,(LONG)&DAT_75f2c,2);
+  sVar7 = FileRead(p1,(LONG)&DAT_75f2e,2);
+  sVar8 = FileRead(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 6)),2);
   bVar1 = (((((sVar2 != 0x400 || sVar3 != 6) || sVar4 != 1) || sVar5 != 1) || sVar6 != 2) ||
           sVar7 != 2) || sVar8 != 2;
   DAT_77a72 = 1;

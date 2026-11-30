@@ -24,12 +24,18 @@ for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
 AGAINST = re.compile(r'^(".*"|&?[a-z]{1,2}Stack_\w+|0x[0-9a-f]*[1-9a-f][0-9a-f]*|[1-9]\d*|&DAT_\w+|&LAB_\w+|&s_\w+)$')
 # generic memory/string/file functions: any pointer goes there
 GENERIC = {'MoveMem', 'SetMem', 'ClearMem', 'strcpy', 'strlen', 'StrLength', 'FormatTo',
-           'FormatText', 'ReadFile', 'PrintAt', 'PrintTextBox', 'PoolAlloc', 'PoolFree'}
+           'FormatText', 'FileRead', 'PrintAt', 'PrintTextBox', 'PoolAlloc', 'PoolFree'}
 for nm in GENERIC:
     if nm in fnaddr:
         VARIADIC.add(fnaddr[nm])
 votes = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
 tyrx = re.compile(r'\b(%s)\s*\*\s*(\w+)\s*[;,)]' % '|'.join(SN))
+# pointer-to-struct fields: (struct, field) -> 'Type*'
+FIELDS = {}
+for st in spec['structs']:
+    for off, t, cnt, fname, doc in st['fields']:
+        if t.endswith('*') and t.rstrip(' *') in SN:
+            FIELDS[(st['name'], fname)] = t.replace(' ', '')
 glob_types = {}
 for a, t in spec.get('globals', {}).items():
     if t.endswith('*'):
@@ -64,6 +70,13 @@ for f in glob.glob(os.path.join(ROOT, 'build/ghidra_full/c/[1-5]*.c')):
             depth += {'(': 1, ')': -1}.get(t[j], 0); j += 1
         for i, arg in enumerate(split_args(t[m.end():j - 1])):
             a = re.sub(r'^\((?:undefined\d?|long|ulong|int|uint|char|byte)\s*\**\)\s*', '', arg).strip()
+            # a struct field of a known type, behind any cast: x->readied[0] is an Item *
+            fm = re.match(r'^(?:\(\w+ \*\))?(\w+)->(\w+)(?:\[[^\]]*\])?$', a)
+            if fm and fm.group(1) in typed:
+                ft = FIELDS.get((typed[fm.group(1)].rstrip('*'), fm.group(2)))
+                if ft:
+                    votes[callee][i][ft] += 1
+                    continue
             if a in typed:
                 votes[callee][i][typed[a]] += 1
             elif AGAINST.match(a):

@@ -32,7 +32,7 @@ BYTE FUN_12cda(void)
   cVar2 = 2;
   do {
     FUN_12bca((WORD)cVar2);
-    FUN_37f0a(6);
+    MenuInitEntries(6);
     bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_7350a,1,0);
     if (DAT_757c6 == '\0') goto L_12d54;
     if (bVar1 - 0x82 < 7) {
@@ -124,7 +124,7 @@ void FUN_12dec(WORD p1)
     if (bVar1) {
       FUN_28e32(CurrentPlayer);
     }
-    FUN_2d508();
+    WaitGameSpeed();
     FUN_29ca6();
     DAT_75b14 = 0;
   }

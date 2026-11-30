@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5a2da
+	xdef	_CloseConsole
 	xdef	_FUN_5a2de
-	xdef	_FUN_5a336
+	xdef	_ConsoleWrite
 	xdef	_FUN_5a362
 	xdef	_FUN_5a3a4
 	xdef	_FUN_5a3dc
@@ -31,10 +31,10 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_5a2da (unreferenced)   [$5a2da]
+; _CloseConsole (unreferenced)   [$5a2da]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a2da:
+_CloseConsole:
 	move.w	-(a0),d0
 	moveq	#0,d0
 
@@ -65,11 +65,11 @@ _FUN_5a2de:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a336   [$5a336]
-; called from: _FUN_5a114
+; _ConsoleWrite   [$5a336]
+; called from: _OpenConsole
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_5a336:
+_ConsoleWrite:
 	movem.l	a2,-(sp)
 	movea.l	8(sp),a2
 	move.w	#3,28(a2)
@@ -142,7 +142,7 @@ _FUN_5a3a4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a3dc   [$5a3dc]
-; called from: $70bc6, _FUN_4e6aa, _FUN_4ec0c, _FUN_539f4, _FUN_577aa, _FUN_57bc6, _FUN_581e4, _FUN_58e2e ...
+; called from: $70bc6, _FUN_4e6aa, _FUN_4ec0c, _FUN_577aa, _FUN_57bc6, _FUN_581e4, _FUN_58e2e, _FUN_58ef2 ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a3dc:
@@ -188,7 +188,7 @@ _LAB_5a444:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a44a   [$5a44a]
-; called from: $54bb0, _FUN_54bae
+; called from: $54bb0, _InitMusicTimer
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a44a:

@@ -20,7 +20,7 @@ void FUN_3fcf4(void)
   FUN_3fa40();
   if (DAT_74ff7 != '\0') {
     FUN_5bc58();
-    FUN_54cd2();
+    StartMusicTask();
   }
   DAT_74ff7 = 0;
   FUN_5726e();
@@ -29,7 +29,7 @@ void FUN_3fcf4(void)
 
 /*
  * FUN_3fd10   [$3fd10, original module m3fcf4]
- * called from: FUN_138e2, FUN_27724, FUN_30060, FUN_307cc, FUN_34b54, FUN_3846a, FUN_384e2, FUN_3faf0 ...
+ * called from: FUN_138e2, FUN_27724, FUN_307cc, FUN_34b54, FUN_3846a, FUN_384e2, FUN_3faf0, FUN_48946 ...
  */
 void FUN_3fd10(void)
 
@@ -43,7 +43,7 @@ void FUN_3fd10(void)
 
 /*
  * FUN_3fd28   [$3fd28, original module m3fcf4]
- * called from: FUN_138e2, FUN_27724, FUN_30060, FUN_307cc, FUN_3846a, FUN_384e2, FUN_48946
+ * called from: FUN_138e2, FUN_27724, FUN_307cc, FUN_3846a, FUN_384e2, FUN_48946, RunEcl
  */
 void FUN_3fd28(void)
 

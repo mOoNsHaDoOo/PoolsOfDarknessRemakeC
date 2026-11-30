@@ -19,11 +19,11 @@
 	xref	_FUN_2888c
 	xref	_FUN_288f6
 	xref	_FUN_289d6
-	xref	_FUN_28a28
+	xref	_PrintItemName
 	xref	_FUN_297a2
 	xref	_FUN_29894
 	xref	_FUN_29914
-	xref	_DAT_76968
+	xref	_ItemTypes
 
 	section	text,code
 
@@ -45,7 +45,7 @@ _FUN_28750:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	btst	#1,14(a0,d0.l)
 	beq.w	_LAB_28794
 	move.l	a2,-(sp)
@@ -60,12 +60,12 @@ _LAB_28794:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	11(a0,d0.l),399(a2)
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	btst	#2,14(a0,d0.l)
 	beq.w	_LAB_287da
 	move.l	a2,-(sp)
@@ -85,7 +85,7 @@ _LAB_287da:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	14(a0,d0.l),d0
 	andi.b	#$80,d0
 	beq.w	_LAB_28800
@@ -97,7 +97,7 @@ _LAB_28800:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	moveq	#0,d1
 	move.b	14(a0,d0.l),d1
 	andi.w	#1,d1
@@ -133,12 +133,12 @@ _LAB_28856:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	9(a0,d0.l),395(a2)
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#4,d0
-	movea.l	_DAT_76968(a4),a0
+	movea.l	_ItemTypes(a4),a0
 	move.b	10(a0,d0.l),397(a2)
 _LAB_28886:
 	movem.l	(sp)+,d2-d3/a2-a3
@@ -150,7 +150,7 @@ _LAB_28886:
 
 ; _FUN_289d6 [$289d6-$28a28] is implemented in C (src/)
 
-; _FUN_28a28 [$28a28-$28c96] is implemented in C (src/)
+; _PrintItemName [$28a28-$28c96] is implemented in C (src/)
 _LAB_28c96:
 	dc.b	' Yes'
 	dc.b	$09,$00

@@ -31,7 +31,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_2199c   [$2199c, original module m2199c]
- * called from: FUN_2f718, FUN_3060a
+ * called from: EclCall, EclSurprise
  */
 void FUN_2199c(void)
 
@@ -55,7 +55,7 @@ void FUN_2199c(void)
 
 /*
  * FUN_21a2a   [$21a2a, original module m2199c]
- * called from: FUN_2edae
+ * called from: EclCombat
  */
 void FUN_21a2a(void)
 
@@ -80,8 +80,8 @@ void FUN_21a2a(void)
   
   (*(Player * *)((UBYTE *)frame_ + 10)) = CurrentPlayer;
   (*(Player * *)((UBYTE *)frame_ + 18)) = (Player *)0x0;
-  FUN_2051a((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2],
-            (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 2)));
+  LoadMonster((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)*(UBYTE *)(DAT_757ac + 0x3a) * 2],
+              (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 2)));
   puVar6 = (*(ULONG * *)((UBYTE *)frame_ + 6));
   puVar5 = (*(ULONG * *)((UBYTE *)frame_ + 2));
   (*(Player * *)((UBYTE *)frame_ + 14))->status = 9;

@@ -79,7 +79,7 @@ void FUN_3362c(WORD p1)
     (*(Player * *)((UBYTE *)frame_ + 82)) = (*(Player * *)((UBYTE *)frame_ + 90));
     (*(UWORD *)((UBYTE *)frame_ + 94)) = 0;
     (*(UBYTE *)((UBYTE *)frame_ + 81)) = 1;
-    FUN_37f0a(1);
+    MenuInitEntries(1);
     if ((BYTE)p1 == '\0') {
       sVar3 = 1;
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0x11;

@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2b408
 	xdef	_FUN_2b6c6
 	xdef	_FUN_2b8f0
 	xdef	_LAB_2bb82
@@ -61,7 +60,7 @@
 	xdef	_LAB_2bdd5
 	xref	_FUN_29d7e
 	xref	_FUN_29e4a
-	xref	_FUN_2b2ea
+	xref	_FUN_2b408
 	xref	_FUN_2b4d8
 	xref	_FUN_2b982
 	xref	_FUN_2b99a
@@ -77,105 +76,16 @@
 	xref	_ALV_70330
 	xref	_ALV_705ac
 	xref	_ALV_70636
-	xref	_ALV_7069c
 	xref	_ALV_7072c
 	xref	_ALV_7087c
 	xref	_DAT_70e80
-	xref	_PartyList
-	xref	_CurrentPlayer
-	xref	_DAT_757ac
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_77942
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FUN_2b408   [$2b408]
-; called from: $702ba, _AskAreYouSure, _FUN_16196, _FUN_2fb4a, _FUN_301e4, _FUN_36b78, _FUN_3dfea, _FUN_3ea3a ...
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_FUN_2b408:
-	movem.l	d2-d3/a2,-(sp)
-	move.b	17(sp),d2
-	move.b	19(sp),d3
-	tst.l	_PartyList(a4)
-	bne.w	_LAB_2b420
-_LAB_2b41a:
-	movem.l	(sp)+,d2-d3/a2
-	rts
-_LAB_2b420:
-	movea.l	_PartyList(a4),a2
-	cmpa.l	_CurrentPlayer(a4),a2
-	beq.w	_LAB_2b480
-_LAB_2b42a:
-	movea.l	(a2),a0
-	cmpa.l	_CurrentPlayer(a4),a0
-	beq.w	_LAB_2b43a
-	tst.l	(a2)
-	beq.w	_LAB_2b43a
-	movea.l	(a2),a2
-	bra.w	_LAB_2b42a
-_LAB_2b43a:
-	tst.l	(a2)
-	beq.w	_LAB_2b47e
-	tst.b	d3
-	beq.w	_LAB_2b454
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	189(a0),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7069c(a4)                     ; far call -> _FUN_46c60
-	addq.w	#2,sp
-_LAB_2b454:
-	movea.l	_CurrentPlayer(a4),a0
-	move.l	(a0),(a2)
-	pea	_CurrentPlayer(a4)
-	jsr	_FUN_2b2ea
-	move.l	a2,_CurrentPlayer(a4)
-	tst.b	d2
-	addq.w	#4,sp
-	bne.w	_LAB_2b47e
-	movea.l	_DAT_757ac(a4),a0
-	adda.l	#$20,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-_LAB_2b47e:
-	bra.w	_LAB_2b4c8
-_LAB_2b480:
-	tst.b	d3
-	beq.w	_LAB_2b496
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	189(a0),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7069c(a4)                     ; far call -> _FUN_46c60
-	addq.w	#2,sp
-_LAB_2b496:
-	movea.l	_CurrentPlayer(a4),a0
-	move.l	(a0),_PartyList(a4)
-	movea.l	_CurrentPlayer(a4),a0
-	movea.l	(a0),a2
-	pea	_CurrentPlayer(a4)
-	jsr	_FUN_2b2ea
-	move.l	a2,_CurrentPlayer(a4)
-	tst.b	d2
-	addq.w	#4,sp
-	bne.w	_LAB_2b4c8
-	movea.l	_DAT_757ac(a4),a0
-	adda.l	#$20,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-_LAB_2b4c8:
-	tst.l	_CurrentPlayer(a4)
-	bne.w	_LAB_2b4d4
-	move.l	_PartyList(a4),_CurrentPlayer(a4)
-_LAB_2b4d4:
-	bra.w	_LAB_2b41a
+; _FUN_2b408 [$2b408-$2b4d8] is implemented in C (src/)
 
 ; _FUN_2b4d8 [$2b4d8-$2b6c6] is implemented in C (src/)
 

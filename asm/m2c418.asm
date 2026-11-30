@@ -167,7 +167,7 @@ _LAB_2c69c:
 _LAB_2c6ae:
 	bra.w	_LAB_2c6b4
 _LAB_2c6b0:
-	jsr	_ALV_7099c(a4)                     ; far call -> _FUN_52f9c
+	jsr	_ALV_7099c(a4)                     ; far call -> _SwapScreens
 _LAB_2c6b4:
 	move.w	#1,-(sp)
 	jsr	_ALV_709ae(a4)                     ; far call -> _FUN_53362
@@ -223,7 +223,7 @@ _LAB_2c6e8:
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _AskStopResting, _CastSpell, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_105ac, _FUN_115b0 ...
+; called from: $7036e, _AppraiseGems, _AskStopResting, _CastSpell, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_105ac ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:

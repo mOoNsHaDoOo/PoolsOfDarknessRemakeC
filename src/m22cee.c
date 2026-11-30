@@ -18,7 +18,7 @@ extern volatile UBYTE DAT_77904;
 
 /*
  * FUN_22cee   [$22cee, original module m22cee]
- * called from: FUN_2f1d0
+ * called from: EclDamage
  */
 BYTE FUN_22cee(Player *p1,WORD p2)
 
@@ -115,7 +115,7 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * SavingThrow   [$22e88, original module m22cee]
- * called from: FUN_1c188, FUN_22822, FUN_23f46, FUN_247b8, FUN_248f4, FUN_24fa8, FUN_2529a, FUN_2535a ...
+ * called from: EclDamage, FUN_1c188, FUN_22822, FUN_23f46, FUN_247b8, FUN_248f4, FUN_24fa8, FUN_2529a ...
  */
 BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 
@@ -212,7 +212,7 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
     FUN_2c5e8();
     (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] = 0;
     FUN_48daa();
-    cVar2 = FUN_2aa5e(p1);
+    cVar2 = ResetCombatTurn(p1);
     if (cVar2 != '\0') {
       FUN_230fc(p1);
     }

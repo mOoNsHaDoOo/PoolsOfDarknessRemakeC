@@ -17,7 +17,6 @@ extern volatile UBYTE DAT_75b41;
 extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile BYTE DAT_75f24;
-extern volatile WORD DAT_76ea4;
 extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2e;
@@ -29,192 +28,193 @@ extern volatile WORD DAT_772c6;
 extern volatile WORD DAT_772c8;
 extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_7743c;
-extern volatile UBYTE DAT_7759e;
 extern volatile UBYTE DAT_77a0a;
+extern volatile UBYTE EclOpcode;
+extern volatile UWORD EclPC;
 extern __far BYTE LAB_301e2[];
 extern __far UBYTE LAB_3046e;
 extern Player * volatile PartyList;
 
 /*
- * FUN_2fdfa   [$2fdfa, original module m2fdfa]
- * called from: FUN_30060
+ * EclDispatch   [$2fdfa, original module m2fdfa]
+ * called from: RunEcl
  */
-void FUN_2fdfa(void)
+void EclDispatch(void)
 
 {
-  if (DAT_7759e < 0x42) {
+  if (EclOpcode < 0x42) {
                     /* WARNING: Switch is manually overridden */
-    switch((UWORD)DAT_7759e + (UWORD)DAT_7759e) {
+    switch((UWORD)EclOpcode + (UWORD)EclOpcode) {
     case 0:
-      FUN_2ddd0();
+      EclExit();
       break;
     case 2:
-      FUN_2de40();
+      EclGoto();
       break;
     case 4:
-      FUN_2de64();
+      EclGosub();
       break;
     case 6:
-      FUN_2de78();
+      EclCompare();
       break;
     case 8:
     case 10:
     case 0xc:
     case 0xe:
-      FUN_2deca();
+      EclArithmetic();
       break;
     case 0x10:
-      FUN_2df98();
+      EclRandom();
       break;
     case 0x12:
-      FUN_2dff8();
+      EclSave();
       break;
     case 0x14:
-      FUN_2e054();
+      EclLoadCharacter();
       break;
     case 0x16:
-      FUN_2e156();
+      EclLoadMonster();
       break;
     case 0x18:
-      FUN_2e0a8();
+      EclSetupMonster();
       break;
     case 0x1a:
-      FUN_2e420();
+      EclApproach();
       break;
     case 0x1c:
-      FUN_2e540();
+      EclPicture();
       break;
     case 0x1e:
-      FUN_2e55c();
+      EclInputNumber();
       break;
     case 0x20:
-      FUN_2e5aa();
+      EclInputString();
       break;
     case 0x22:
     case 0x24:
-      FUN_2e620();
+      EclPrint();
       break;
     case 0x26:
-      FUN_2e6de();
+      EclReturn();
       break;
     case 0x28:
-      FUN_2e720();
+      EclCompareAnd();
       break;
     case 0x2a:
-      FUN_2ea6a();
+      EclVerticalMenu();
       break;
     default:
-      FUN_2e7e6();
+      EclIf();
       break;
     case 0x38:
-      FUN_2ed08();
+      EclClearMonsters();
       break;
     case 0x3a:
-      FUN_30436();
+      EclPartyStrength();
       break;
     case 0x3c:
-      FUN_2ed12();
+      EclCheckParty();
       break;
     case 0x3e:
       FUN_30548();
       break;
     case 0x40:
-      FUN_2e800();
+      EclNewEcl();
       break;
     case 0x42:
-      FUN_2e856();
+      EclLoadFiles();
       break;
     case 0x44:
-      FUN_30470();
+      EclPartySurprise();
       break;
     case 0x46:
-      FUN_3060a();
+      EclSurprise();
       break;
     case 0x48:
-      FUN_2edae();
+      EclCombat();
       break;
     case 0x4a:
     case 0x4c:
-      FUN_2eef8();
+      EclOnGoto();
       break;
     case 0x4e:
-      FUN_2ef8a();
+      EclTreasure();
       break;
     case 0x50:
-      FUN_2f0d6();
+      EclRob();
       break;
     case 0x52:
-      FUN_30680();
+      EclEncounterMenu();
       break;
     case 0x54:
-      FUN_2e990();
+      EclGetTable();
       break;
     case 0x56:
-      FUN_2ebc0(0);
+      EclHorizontalMenu(0);
       break;
     case 0x58:
-      FUN_3062a();
+      EclParlay();
       break;
     case 0x5a:
-      FUN_2f718();
+      EclCall();
       break;
     case 0x5c:
-      FUN_2f1d0();
+      EclDamage();
       break;
     case 0x5e:
     case 0x60:
-      FUN_2e900();
+      EclAndOr();
       break;
     case 0x62:
-      FUN_2ebc0(1);
+      EclHorizontalMenu(1);
       break;
     case 100:
-      FUN_2f156();
+      EclFindItem();
       break;
     case 0x66:
-      FUN_2f4d2();
+      EclPrintReturn();
       break;
     case 0x68:
-      FUN_2f498();
+      EclClock();
       break;
     case 0x6a:
-      FUN_2ea04();
+      EclSaveTable();
       break;
     case 0x6c:
-      FUN_2f5e6();
+      EclAddNpc();
       break;
     case 0x6e:
-      FUN_304a8();
+      EclLoadPieces();
       break;
     case 0x70:
-      FUN_2fa9a();
+      EclProgram();
       break;
     case 0x72:
-      FUN_2f522();
+      EclWho();
       break;
     case 0x74:
-      FUN_2f1c0();
+      EclDelay();
       break;
     case 0x76:
-      FUN_2f642();
+      EclSpell();
       break;
     case 0x78:
-      FUN_30686();
+      EclProtection();
       break;
     case 0x7a:
-      FUN_2f4f8();
+      EclClearBox();
       break;
     case 0x7c:
-      FUN_2fb4a();
+      EclDump();
       break;
     case 0x7e:
-      FUN_2fb6a();
+      EclFindSpecial();
       break;
     case 0x80:
-      FUN_2fbc2();
+      EclDestroyItems();
       break;
     case 0x82:
-      FUN_2fc4a();
+      EclAddExperience();
     }
   }
   return;
@@ -235,7 +235,7 @@ void FUN_30118(void)
     DAT_75f24 = FUN_4b2f8((WORD)DAT_75f20,(WORD)DAT_75f21);
     *(UBYTE *)(DAT_757ac + 0x21) = 0;
     DAT_74e14 = CurrentPlayer;
-    FUN_30060(DAT_772ce);
+    RunEcl(DAT_772ce);
     if (DAT_74e19 == '\0') {
       *(UBYTE *)(DAT_757ac + 0x16) = DAT_77a0a;
     }
@@ -244,8 +244,8 @@ void FUN_30118(void)
         FUN_20192();
       }
       DAT_74e19 = '\0';
-      FUN_30060(DAT_772c6);
-      if ((DAT_74e19 == '\0') && (FUN_30060(DAT_772c8), DAT_74e19 == '\0')) {
+      RunEcl(DAT_772c6);
+      if ((DAT_74e19 == '\0') && (RunEcl(DAT_772c8), DAT_74e19 == '\0')) {
         CurrentPlayer = DAT_74e14;
         FUN_28e32(DAT_74e14);
       }
@@ -256,15 +256,15 @@ void FUN_30118(void)
 }
 
 /*
- * FUN_30436   [$30436, original module m2fdfa]
- * called from: FUN_2fdfa
+ * EclPartyStrength   [$30436, original module m2fdfa]
+ * called from: EclDispatch
  */
-void FUN_30436(void)
+void EclPartyStrength(void)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  DAT_76ea4++;
+  EclPC++;
   strcpy((LONG)auStack_2d,(LONG)DAT_731be);
   FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
   ClearStatusLine();
@@ -272,15 +272,15 @@ void FUN_30436(void)
 }
 
 /*
- * FUN_30470   [$30470, original module m2fdfa]
- * called from: FUN_2fdfa
+ * EclPartySurprise   [$30470, original module m2fdfa]
+ * called from: EclDispatch
  */
-void FUN_30470(void)
+void EclPartySurprise(void)
 
 {
   BYTE cVar1;
   
-  DAT_76ea4++;
+  EclPC++;
   ClearMem((LONG)&DAT_772c0,4);
   cVar1 = AskYesNo(DAT_7347a);
   if (cVar1 == '\0') {
@@ -294,10 +294,10 @@ void FUN_30470(void)
 }
 
 /*
- * FUN_304a8   [$304a8, original module m2fdfa]
- * called from: FUN_2fdfa
+ * EclLoadPieces   [$304a8, original module m2fdfa]
+ * called from: EclDispatch
  */
-void FUN_304a8(void)
+void EclLoadPieces(void)
 
 {
   UBYTE bVar1;
@@ -307,7 +307,7 @@ void FUN_304a8(void)
   Player *pPVar4;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_20208(2);
+  EclReadOperands(2);
   strcpy((LONG)auStack_2d,(LONG)&DAT_76f96);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   bVar1 = false;

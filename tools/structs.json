@@ -25,7 +25,7 @@
   {
    "name": "SpellInfo",
    "size": 16,
-   "doc": "Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id.",
+   "doc": "Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id, same layout as the DKK SpellInfo.",
    "fields": [
     [
      0,
@@ -40,6 +40,104 @@
      1,
      "spell_level",
      "level 1..9; memorizing costs 15 minutes per level"
+    ],
+    [
+     2,
+     "UBYTE",
+     1,
+     "range_base",
+     "range: base ($FF: touch, attack roll needed)"
+    ],
+    [
+     3,
+     "UBYTE",
+     1,
+     "range_per_level",
+     "range: added per caster level"
+    ],
+    [
+     4,
+     "UBYTE",
+     1,
+     "duration_base",
+     "duration: base"
+    ],
+    [
+     5,
+     "UBYTE",
+     1,
+     "duration_per_level",
+     "duration: added per caster level"
+    ],
+    [
+     6,
+     "UBYTE",
+     1,
+     "targeting",
+     "targets: low nibble kind, high nibble size"
+    ],
+    [
+     7,
+     "UBYTE",
+     1,
+     "target_choice",
+     "choice of the target outside combat (0 combat only)"
+    ],
+    [
+     8,
+     "UBYTE",
+     1,
+     "save_kind",
+     "kind of saving throw and damage (0 no saving throw)"
+    ],
+    [
+     9,
+     "UBYTE",
+     1,
+     "save_type",
+     "saving throw (index of Player.saving_throw)"
+    ],
+    [
+     10,
+     "UBYTE",
+     1,
+     "effect",
+     "effect added to the targets (0 none; ApplySpellEffect)"
+    ],
+    [
+     11,
+     "UBYTE",
+     1,
+     "combat_usable",
+     "can be cast in combat (0 camp only)"
+    ],
+    [
+     12,
+     "UBYTE",
+     1,
+     "casting_time",
+     "casting time (segments, /3 = delay)"
+    ],
+    [
+     13,
+     "UBYTE",
+     1,
+     "ai_level",
+     "AI casts it only from this level"
+    ],
+    [
+     14,
+     "UBYTE",
+     1,
+     "ai_needs_target",
+     "0: no target needed by the AI"
+    ],
+    [
+     15,
+     "UBYTE",
+     1,
+     "area",
+     "area size around the target (0 single target)"
     ]
    ]
   },
@@ -82,6 +180,111 @@
      1,
      "next",
      "next effect"
+    ]
+   ]
+  },
+  {
+   "name": "ItemType",
+   "size": 16,
+   "doc": "Item type (ItemTypes, 128 x 16 bytes read from a file into the block pointed by DATA $76968): the DKK ItemType with byte damage fields.",
+   "fields": [
+    [
+     0,
+     "UBYTE",
+     1,
+     "slot",
+     "kind / readied slot"
+    ],
+    [
+     1,
+     "UBYTE",
+     1,
+     "hands",
+     "hands needed (summed into Player.hands_used)"
+    ],
+    [
+     2,
+     "UBYTE",
+     1,
+     "large_dice_count",
+     "damage dice against large targets: number"
+    ],
+    [
+     3,
+     "UBYTE",
+     1,
+     "large_dice_sides",
+     "damage dice against large targets: sides"
+    ],
+    [
+     4,
+     "BYTE",
+     1,
+     "large_damage_bonus",
+     "damage bonus against large targets"
+    ],
+    [
+     5,
+     "UBYTE",
+     1,
+     "rate",
+     "attacks per round"
+    ],
+    [
+     6,
+     "UBYTE",
+     1,
+     "armor_class",
+     "armour class given by the item"
+    ],
+    [
+     7,
+     "UBYTE",
+     1,
+     "damage_kind",
+     "damage kind"
+    ],
+    [
+     9,
+     "UBYTE",
+     1,
+     "dice_count",
+     "damage dice: number (into Player.damage_dice)"
+    ],
+    [
+     10,
+     "UBYTE",
+     1,
+     "dice_sides",
+     "damage dice: sides"
+    ],
+    [
+     11,
+     "BYTE",
+     1,
+     "damage_bonus",
+     "damage bonus"
+    ],
+    [
+     12,
+     "UBYTE",
+     1,
+     "range",
+     "range (< 2 melee)"
+    ],
+    [
+     13,
+     "UBYTE",
+     1,
+     "class_mask",
+     "classes that can use it (tested against Player.weapon_mask)"
+    ],
+    [
+     14,
+     "UBYTE",
+     1,
+     "weapon_flags",
+     "weapon flags (1, 2, 4, 8 missile, $10, $80)"
     ]
    ]
   },
@@ -193,7 +396,7 @@
   {
    "name": "CombatTurn",
    "size": 26,
-   "doc": "Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30); same role as the DKK CombatTurn.",
+   "doc": "Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): same layout as the DKK CombatTurn up to +$17.",
    "fields": [
     [
      0,
@@ -203,11 +406,60 @@
      "spell being prepared (set by BeginCasting)"
     ],
     [
+     1,
+     "UBYTE",
+     1,
+     "can_cast",
+     "can cast spells (cleared when attacking)"
+    ],
+    [
+     2,
+     "UBYTE",
+     1,
+     "can_use_items",
+     "can use items"
+    ],
+    [
      4,
      "WORD",
      1,
      "initiative",
      "initiative of the round; <= 0: turn over"
+    ],
+    [
+     6,
+     "UBYTE",
+     1,
+     "attack_index",
+     "current attack (1..2, index into Player.attacks)"
+    ],
+    [
+     7,
+     "UBYTE",
+     1,
+     "sweep_attacks",
+     "sweep attacks available"
+    ],
+    [
+     8,
+     "UBYTE",
+     1,
+     "movement_left",
+     "movement points left in the turn (shown / 2)"
+    ],
+    [
+     9,
+     "UBYTE",
+     1,
+     "guarding",
+     "on guard (attacks whoever comes close)"
+    ],
+    [
+     10,
+     "UBYTE",
+     1,
+     "has_attacked",
+     "has already attacked in the round"
     ],
     [
      11,
@@ -231,11 +483,53 @@
      "rounds spent dying (reset by BandageDying)"
     ],
     [
+     17,
+     "UBYTE",
+     1,
+     "attacks_received",
+     "attacks received in the round"
+    ],
+    [
+     18,
+     "UBYTE",
+     1,
+     "forced_flee",
+     "forced to flee (fear, confusion)"
+    ],
+    [
+     19,
+     "UBYTE",
+     1,
+     "turned_undead",
+     "Turn Undead already used in the combat"
+    ],
+    [
+     20,
+     "UBYTE",
+     1,
+     "off_facing_sum",
+     "sum (mod 8) of the off-facing eighths of the attacks"
+    ],
+    [
      21,
      "UBYTE",
      1,
      "not_party",
      "non zero: combatant beyond the party members (DKK)"
+    ],
+    [
+     22,
+     "UBYTE",
+     1,
+     "fleeing",
+     "fleeing (morale)"
+    ],
+    [
+     23,
+     "UBYTE",
+     1,
+     "step_deviation",
+     "step deviation sequence (1..6)"
     ]
    ]
   },
@@ -297,22 +591,22 @@
      76,
      "UWORD",
      1,
-     "w_04c",
-     "word (16 uses)"
+     "platinum",
+     "platinum coins"
     ],
     [
      78,
      "UWORD",
      1,
-     "w_04e",
-     "word (8 uses)"
+     "gems",
+     "gems (appraised by AppraiseGems)"
     ],
     [
      80,
      "UWORD",
      1,
-     "w_050",
-     "word (8 uses)"
+     "jewelry",
+     "jewelry"
     ],
     [
      82,
@@ -720,7 +1014,8 @@
   "0x77d86": "Item *",
   "0x77d90": "Item *",
   "0x77a3e": "Item *",
-  "0x76c4c": "Item *"
+  "0x76c4c": "Item *",
+  "0x76968": "ItemType *"
  },
  "defines": [
   [

@@ -101,7 +101,7 @@ void FUN_10ef6(void)
   (*(UBYTE *)((UBYTE *)frame_ + 43)) = 1;
   (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
   FUN_4df80();
-  FUN_37f0a(1);
+  MenuInitEntries(1);
   FUN_39b60((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(Player * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
             (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
   FUN_38438((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 48)));

@@ -26,11 +26,11 @@ BYTE FUN_16828(Player *p1)
 
   
   cVar3 = '\0';
-  if (p1->turn->unk_016 != 0) {
+  if (p1->turn->fleeing != 0) {
     return '\0';
   }
   (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0xd;
-  if ((p1->turn->unk_013 < DAT_75e27) &&
+  if ((p1->turn->turned_undead < DAT_75e27) &&
      (((cVar1 = ClassLevel(p1,0), cVar1 != '\0' || (bVar2 = ClassLevel(p1,3), 2 < bVar2)) &&
       (cVar1 = FUN_18e30(p1,((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 3))), cVar1 != '\0')))) {
     cVar3 = 1;
@@ -62,8 +62,8 @@ BYTE FUN_168b6(Player *p1)
   WORD sVar1;
   BYTE local_9 [69];   /* Ghidra: 5 */
   
-  if (p1->turn->unk_016 == 0) {
-    if (((*(BYTE *)(DAT_757ac + 2) == '\0') && (p1->turn->unk_001 != 0)) &&
+  if (p1->turn->fleeing == 0) {
+    if (((*(BYTE *)(DAT_757ac + 2) == '\0') && (p1->turn->can_cast != 0)) &&
        ((0x7e < p1->control || (DAT_75e28 != '\0')))) {
       local_9[0] = '\0';
       bVar2 = FUN_17cc8(p1);
@@ -75,7 +75,7 @@ BYTE FUN_168b6(Player *p1)
       cVar4 = ClassLevel(p1,1);
       if (((bVar2 != 0) &&
           (sVar1 = RollDice(1,100), (WORD)(UWORD)(UBYTE)((cVar4 + cVar3) * 4) < sVar1)) &&
-         (sVar1 = RollDice(1,5), sVar1 <= (WORD)(UWORD)SpellTable[bVar2].unk_00d)) {
+         (sVar1 = RollDice(1,5), sVar1 <= (WORD)(UWORD)SpellTable[bVar2].ai_level)) {
         BeginCasting((UWORD)bVar2,1,(LONG)local_9);
       }
     }
@@ -107,7 +107,7 @@ BYTE FUN_169ca(Player *p1,WORD p2,WORD p3,UBYTE *p4)
   cVar3 = '\0';
   p2_00 = (WORD)((ULONG)(LONG)(WORD)((UWORD)(UBYTE)(&DAT_70d42)
                                                  [(ULONG)(UBYTE)p2 +
-                                                  (LONG)(WORD)(UWORD)p1->turn->unk_017 * 6] +
+                                                  (LONG)(WORD)(UWORD)p1->turn->step_deviation * 6] +
                                     (p3 & 0xffU)) % 8);
   FUN_4964e(p1,p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 1)));
   if ((*(UBYTE *)((UBYTE *)frame_ + 2)) == 0) {
@@ -124,22 +124,23 @@ BYTE FUN_169ca(Player *p1,WORD p2,WORD p3,UBYTE *p4)
     else {
       bVar2 = (&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 2)) * 4] * 3;
     }
-    if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && (bVar2 < p1->turn->unk_008)) {
+    if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && (bVar2 < p1->turn->movement_left)) {
       if ((*(BYTE *)((UBYTE *)frame_ + 1)) == 0x1b) {
-        if (p1->turn->unk_012 == 0) {
-          bVar2 = p1->turn->unk_008 + 1;
+        if (p1->turn->forced_flee == 0) {
+          bVar2 = p1->turn->movement_left + 1;
         }
       }
       else if ((*(BYTE *)((UBYTE *)frame_ + 1)) == 0x1c) {
         cVar1 = FindEffect(p1,0x39,((UBYTE *)((UBYTE *)frame_ + 4)));
-        if (((cVar1 == '\0') && ((p1->creature_flags2 & 0x10) == 0)) && (p1->turn->unk_012 == 0)) {
-          bVar2 = p1->turn->unk_008 + 1;
+        if (((cVar1 == '\0') && ((p1->creature_flags2 & 0x10) == 0)) && (p1->turn->forced_flee == 0)
+           ) {
+          bVar2 = p1->turn->movement_left + 1;
         }
       }
       else if (((*(BYTE *)((UBYTE *)frame_ + 1)) == 0x1d) && (cVar1 = FindEffect(p1,0x1e,((UBYTE *)((UBYTE *)frame_ + 4))), cVar1 == '\0')) {
         FindEffect(p1,0x3f,((UBYTE *)((UBYTE *)frame_ + 4)));
       }
-      if (bVar2 <= p1->turn->unk_008) {
+      if (bVar2 <= p1->turn->movement_left) {
         cVar3 = 1;
       }
     }

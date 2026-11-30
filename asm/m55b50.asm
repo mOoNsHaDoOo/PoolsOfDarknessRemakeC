@@ -8,16 +8,16 @@
 	xdef	_FUN_55bee
 	xdef	_FormatTo
 	xdef	_LAB_55c70
-	xdef	_ReadFile
-	xdef	_FUN_560c8
+	xdef	_FileRead
+	xdef	_FileReadLong
 	xdef	_FUN_561e2
 	xdef	_FUN_56262
 	xref	_FUN_55b54
-	xref	_FUN_55b60
-	xref	_FUN_55bb0
+	xref	_AllocBlock
+	xref	_FreeAllBlocks
 	xref	_FUN_55bde
 	xref	_FUN_55c06
-	xref	_FUN_55c38
+	xref	_DebugPrintf
 	xref	_FUN_55c74
 	xref	_FUN_55c96
 	xref	_FUN_55cb8
@@ -26,13 +26,13 @@
 	xref	_FUN_55d28
 	xref	_FUN_55d4c
 	xref	_FUN_55d6e
-	xref	_FUN_55d7c
-	xref	_FUN_55d94
+	xref	_PutChar
+	xref	_FileOpenNew
 	xref	_FUN_55dd0
-	xref	_FUN_55de2
-	xref	_FUN_55e06
-	xref	_FUN_55e2e
-	xref	_FUN_55e9c
+	xref	_FileWrite
+	xref	_FileSeekRecord
+	xref	_FileSeek
+	xref	_FileSize
 	xref	_FUN_55ee0
 	xref	_FUN_55f26
 	xref	_FUN_55f74
@@ -42,7 +42,7 @@
 	xref	_FUN_56034
 	xref	_FUN_56050
 	xref	_FUN_5606c
-	xref	_FUN_560ea
+	xref	_FileClose
 	xref	_FUN_56120
 	xref	_FUN_56140
 	xref	_FUN_56168
@@ -55,7 +55,7 @@
 	xref	_Read
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
-	xref	_DAT_73e2e
+	xref	_FileHandles
 	xref	_DAT_75706
 
 	section	text,code
@@ -64,9 +64,9 @@ _LAB_55b50:
 
 ; _FUN_55b54 [$55b54-$55b60] is implemented in C (src/)
 
-; _FUN_55b60 [$55b60-$55bb0] is implemented in C (src/)
+; _AllocBlock [$55b60-$55bb0] is implemented in C (src/)
 
-; _FUN_55bb0 [$55bb0-$55bde] is implemented in C (src/)
+; _FreeAllBlocks [$55bb0-$55bde] is implemented in C (src/)
 
 ; _FUN_55bde [$55bde-$55bee] is implemented in C (src/)
 
@@ -88,7 +88,7 @@ _FUN_55bee:
 
 ;----------------------------------------------------------------------
 ; _FormatTo   [$55c14]
-; called from: $70a46, _AskForDisk, _DamagePlayer, _FUN_12b80, _FUN_142c4, _FUN_21160, _FUN_26eea, _FUN_27090 ...
+; called from: $70a46, _AskForDisk, _DamagePlayer, _DebugPrintf, _FUN_12b80, _FUN_142c4, _FUN_21160, _FUN_26eea ...
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) addr
 ;----------------------------------------------------------------------
 _FormatTo:
@@ -103,7 +103,7 @@ _FormatTo:
 	lea	16(sp),sp
 	rts
 
-; _FUN_55c38 [$55c38-$55c70] is implemented in C (src/)
+; _DebugPrintf [$55c38-$55c70] is implemented in C (src/)
 _LAB_55c70:
 	dc.b	$25,$72,$00,$00
 
@@ -123,19 +123,19 @@ _LAB_55c70:
 
 ; _FUN_55d6e [$55d6e-$55d7c] is implemented in C (src/)
 
-; _FUN_55d7c [$55d7c-$55d94] is implemented in C (src/)
+; _PutChar [$55d7c-$55d94] is implemented in C (src/)
 
-; _FUN_55d94 [$55d94-$55dd0] is implemented in C (src/)
+; _FileOpenNew [$55d94-$55dd0] is implemented in C (src/)
 
 ; _FUN_55dd0 [$55dd0-$55de2] is implemented in C (src/)
 
-; _FUN_55de2 [$55de2-$55e06] is implemented in C (src/)
+; _FileWrite [$55de2-$55e06] is implemented in C (src/)
 
-; _FUN_55e06 [$55e06-$55e2e] is implemented in C (src/)
+; _FileSeekRecord [$55e06-$55e2e] is implemented in C (src/)
 
-; _FUN_55e2e [$55e2e-$55e9c] is implemented in C (src/)
+; _FileSeek [$55e2e-$55e9c] is implemented in C (src/)
 
-; _FUN_55e9c [$55e9c-$55ee0] is implemented in C (src/)
+; _FileSize [$55e9c-$55ee0] is implemented in C (src/)
 
 ; _FUN_55ee0 [$55ee0-$55f26] is implemented in C (src/)
 
@@ -156,41 +156,41 @@ _LAB_55c70:
 ; _FUN_5606c [$5606c-$560a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _ReadFile   [$560a4]
+; _FileRead   [$560a4]
 ; called from: $70a9a, _FUN_26e6e, _FUN_2d7c8, _FUN_2dd50, _FUN_35270, _FUN_352b6, _FUN_357de, _FUN_35bf0 ...
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
 ;----------------------------------------------------------------------
-_ReadFile:
+_FileRead:
 	movea.w	10(sp),a0
 	move.l	a0,-(sp)
 	move.l	10(sp),-(sp)
 	move.w	12(sp),d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
+	lea	_FileHandles(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_Read
 	lea	12(sp),sp
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_560c8   [$560c8]
+; _FileReadLong   [$560c8]
 ; called from: $70aa0, _FUN_3fc9c, _FUN_51328, _FUN_52abe
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long
 ;----------------------------------------------------------------------
-_FUN_560c8:
+_FileReadLong:
 	move.l	10(sp),-(sp)
 	move.l	10(sp),-(sp)
 	move.w	12(sp),d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_73e2e(a4),a0
+	lea	_FileHandles(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_Read
 	lea	12(sp),sp
 	rts
 
-; _FUN_560ea [$560ea-$56120] is implemented in C (src/)
+; _FileClose [$560ea-$56120] is implemented in C (src/)
 
 ; _FUN_56120 [$56120-$56140] is implemented in C (src/)
 

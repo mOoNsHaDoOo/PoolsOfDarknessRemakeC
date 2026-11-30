@@ -149,7 +149,7 @@ _LAB_138dc:
 
 ;----------------------------------------------------------------------
 ; _FUN_138e2   [$138e2]
-; called from: $70032, _FUN_2edae
+; called from: $70032, _EclCombat
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_138e2:
@@ -237,12 +237,12 @@ _LAB_139e0:
 	move.b	#1,-1(a5)
 	moveq	#1,d4
 _LAB_139ec:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _FUN_59efc
+	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_13a22
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_13a22
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
+	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.b	d0,d2
 	cmpi.b	#$13,d2
 	bne.w	_LAB_13a0a

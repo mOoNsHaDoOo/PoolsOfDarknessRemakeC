@@ -35,7 +35,7 @@ void FUN_11722(void)
   bVar2 = 0xff;
   DAT_757b0 = 1;
   while (bVar2 != 5) {
-    FUN_37f0a(5);
+    MenuInitEntries(5);
     bVar2 = FUN_39666((LONG)LAB_117f2,DAT_735a2,1,1);
     uVar1 = DAT_757b0;
     if (DAT_757c6 == '\0') {

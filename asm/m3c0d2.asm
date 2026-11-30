@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3c114
+	xdef	_AppraiseGems
 	xref	_FUN_3b4f8
 	xref	_FUN_3b598
 	xref	_FUN_3c0d2
@@ -34,7 +34,7 @@
 	xref	_DAT_73506
 	xref	_CurrentPlayer
 	xref	_DAT_757c6
-	xref	_DAT_757c8
+	xref	_MenuEntries
 	xref	_DAT_757ca
 
 	section	text,code
@@ -42,11 +42,11 @@
 ; _FUN_3c0d2 [$3c0d2-$3c114] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3c114   [$3c114]
+; _AppraiseGems   [$3c114]
 ; called from: _FUN_3f7ea
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_3c114:
+_AppraiseGems:
 	link.w	a5,#$ffa8
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	8(a5),d7
@@ -126,7 +126,7 @@ _LAB_3c166:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	-87(a5)
 	movea.l	_CurrentPlayer(a4),a0
@@ -135,7 +135,7 @@ _LAB_3c166:
 	beq.w	_LAB_3c24e
 	pea	-87(a5)
 	clr.w	-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_3c24e:
 	movea.l	_CurrentPlayer(a4),a0
@@ -143,12 +143,12 @@ _LAB_3c24e:
 	beq.w	_LAB_3c266
 	pea	-87(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_3c266:
 	pea	-87(a5)
 	move.w	#2,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_73502(a4),-(sp)
@@ -330,9 +330,9 @@ _LAB_3c3da:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	clr.b	_DAT_757c8(a4)
+	clr.b	_MenuEntries(a4)
 	pea	-86(a5)
 	pea	($1).w
 	move.l	_CurrentPlayer(a4),-(sp)
@@ -598,9 +598,9 @@ _LAB_3c696:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	clr.b	_DAT_757c8(a4)
+	clr.b	_MenuEntries(a4)
 	pea	-86(a5)
 	pea	($1).w
 	move.l	_CurrentPlayer(a4),-(sp)

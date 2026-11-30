@@ -27,7 +27,7 @@
 	xref	_DAT_73532
 	xref	_DAT_74e2c
 	xref	_DAT_757c6
-	xref	_DAT_757c8
+	xref	_MenuEntries
 	xref	_DAT_75b12
 	xref	_DAT_772d0
 	xref	_DAT_77934
@@ -49,7 +49,7 @@ _FUN_36d62:
 	move.w	#1,-(sp)
 	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	#2,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_7351a(a4),-(sp)
@@ -116,7 +116,7 @@ _LAB_36de0:
 	lea	14(sp),sp
 	bne.w	_LAB_36e7e
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	clr.w	-(sp)
 	pea	_LAB_3708a(pc)
@@ -177,7 +177,7 @@ _LAB_36ee2:
 _LAB_36ee4:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d4
 	moveq	#0,d3
@@ -193,7 +193,7 @@ _LAB_36f02:
 	moveq	#0,d0
 	move.b	d4,d0
 	add.l	d0,d0
-	lea	_DAT_757c8(a4),a0
+	lea	_MenuEntries(a4),a0
 	move.b	d3,0(a0,d0.l)
 	addq.b	#1,d4
 _LAB_36f22:
@@ -202,7 +202,7 @@ _LAB_36f22:
 _LAB_36f28:
 	cmpi.b	#$4a,_DAT_77ae9(a4)
 	ble.w	_LAB_36f02
-	cmpi.b	#$ff,_DAT_757c8(a4)
+	cmpi.b	#$ff,_MenuEntries(a4)
 	bne.w	_LAB_36f3c
 	bra.w	_LAB_36dba
 _LAB_36f3c:

@@ -34,7 +34,7 @@ void FUN_259e8(Player *p1,WORD p2,WORD p3,WORD p4)
   UBYTE bVar1;
   
   if (((BYTE)p4 == '\0') && (bVar1 = FUN_2a994(p1,p1->turn->target), bVar1 < 2)) {
-    FUN_23f46((UBYTE *)p1,100,0);
+    FUN_23f46(p1,100,0);
   }
   return;
 }

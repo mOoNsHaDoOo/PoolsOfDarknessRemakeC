@@ -31,7 +31,7 @@ extern volatile LONG DAT_77d7c;
 
 /*
  * FUN_4ab7c   [$4ab7c, original module m4aa02]
- * called from: FUN_2edae
+ * called from: EclCombat
  */
 void FUN_4ab7c(void)
 
@@ -48,7 +48,7 @@ void FUN_4ab7c(void)
   DAT_77a3c = 0;
   bVar1 = false;
   do {
-    FUN_37f0a(3);
+    MenuInitEntries(3);
     bVar2 = FUN_39666((LONG)DAT_7347a,DAT_7358e,1,0);
     if (DAT_757c6 != '\0') {
       if (bVar2 == 0x1b) {

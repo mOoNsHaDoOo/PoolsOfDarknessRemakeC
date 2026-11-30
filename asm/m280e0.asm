@@ -49,7 +49,7 @@ _FUN_28112:
 	move.w	#1,-(sp)
 	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	move.w	#2,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_7351a(a4),-(sp)
@@ -122,7 +122,7 @@ _LAB_281e6:
 _LAB_281f2:
 	move.b	#1,-19(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	pea	-12(a5)
 	pea	-18(a5)
 	pea	-19(a5)

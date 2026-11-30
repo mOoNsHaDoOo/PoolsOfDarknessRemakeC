@@ -9,8 +9,8 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71329;
 extern UBYTE DAT_71480;
 extern volatile BYTE DAT_75b12;
-extern volatile LONG DAT_76968;
 extern volatile UBYTE DAT_77703;
+extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_322fc[];
 extern __far BYTE LAB_32309[];
 extern __far BYTE LAB_32315[];
@@ -86,7 +86,7 @@ void FUN_31fb6(Player *p1,WORD p2)
 
 /*
  * FUN_3212a   [$3212a, original module m31fb6]
- * called from: DropItemToVault, FUN_17710, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_4c210, FUN_4ca76
+ * called from: DropItemToVault, EclDestroyItems, FUN_17710, FUN_21616, FUN_2446a, FUN_4c210, FUN_4ca76
  */
 void FUN_3212a(Player *p1)
 
@@ -101,11 +101,11 @@ void FUN_3212a(Player *p1)
   bVar1 = *(UBYTE *)((LONG)&p1->turn + 1) & 0x80;
   if (*(BYTE *)((LONG)p1->readied + 0x29) == '\0') {
     uVar3 = 0;
-    if (2 < (UWORD)*(UBYTE *)(DAT_76968 + 1 + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10) +
+    if (2 < (UWORD)ItemTypes[*(UBYTE *)((LONG)p1->readied + 0x22)].hands +
             (UWORD)CurrentPlayer->hands_used) {
       uVar3 = 3;
     }
-    bVar4 = *(UBYTE *)(DAT_76968 + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10);
+    bVar4 = ItemTypes[*(UBYTE *)((LONG)p1->readied + 0x22)].slot;
     if (bVar4 < 10) {
                     /* WARNING: Switch is manually overridden */
       switch((UWORD)bVar4 + (UWORD)bVar4) {
@@ -131,8 +131,8 @@ void FUN_3212a(Player *p1)
       uVar3 = 2;
       bVar4 = 0xc;
     }
-    if ((CurrentPlayer->weapon_mask &
-        *(UBYTE *)(DAT_76968 + 0xd + (ULONG)*(UBYTE *)((LONG)p1->readied + 0x22) * 0x10)) == 0) {
+    if ((CurrentPlayer->weapon_mask & ItemTypes[*(UBYTE *)((LONG)p1->readied + 0x22)].class_mask) ==
+        0) {
       uVar3 = 1;
     }
     if (uVar3 < 7) {
@@ -148,8 +148,8 @@ void FUN_3212a(Player *p1)
         ShowStatus((LONG)LAB_32309 /* "Wrong Class" */);
         break;
       case 2:
-        FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
-                  (Player *)CurrentPlayer->readied[(WORD)(BYTE)bVar4],0,0,0,0);
+        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
+                      CurrentPlayer->readied[(WORD)(BYTE)bVar4],0,0,0,0);
         p1_00 = FormatText((LONG)LAB_32315 /* "already using %s" */,pPVar2->readied[(WORD)(BYTE)bVar4]);
         ShowStatus(p1_00);
         break;

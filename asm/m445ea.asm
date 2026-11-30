@@ -217,7 +217,7 @@ _LAB_4479c:
 	move.w	#$14,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	jsr	_ALV_70396(a4)                     ; far call -> _FUN_2d508
+	jsr	_ALV_70396(a4)                     ; far call -> _WaitGameSpeed
 	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
 	lea	42(sp),sp
 _LAB_4480e:

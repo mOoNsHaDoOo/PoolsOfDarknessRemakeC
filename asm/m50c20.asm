@@ -7,7 +7,7 @@
 	xdef	_LAB_50d20
 	xref	_FUN_50c20
 	xref	_FUN_50c3c
-	xref	_FUN_50c58
+	xref	_InitBlockMemory
 
 	section	text,code
 
@@ -15,7 +15,7 @@
 
 ; _FUN_50c3c [$50c3c-$50c58] is implemented in C (src/)
 
-; _FUN_50c58 [$50c58-$50d20] is implemented in C (src/)
+; _InitBlockMemory [$50c58-$50d20] is implemented in C (src/)
 _LAB_50d20:
 	dc.b	'Insufficient FAR Memory!',0
 	dc.b	$00

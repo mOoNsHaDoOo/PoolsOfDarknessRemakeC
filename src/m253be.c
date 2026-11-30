@@ -7,8 +7,8 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_75b12;
-extern volatile LONG DAT_76968;
 extern volatile WORD DAT_76ad0;
+extern ItemType * volatile ItemTypes;
 
 /*
  * FUN_253be   [$253be, original module m253be]
@@ -20,7 +20,7 @@ void FUN_253be(void)
   LONG lVar1;
   
   lVar1 = FUN_24c8a(CurrentPlayer);
-  if ((lVar1 != 0) && (*(UBYTE *)(DAT_76968 + 7 + (ULONG)*(UBYTE *)(lVar1 + 0x2e) * 0x10) < 2)) {
+  if ((lVar1 != 0) && (ItemTypes[*(UBYTE *)(lVar1 + 0x2e)].damage_kind < 2)) {
     DAT_76ad0 = DAT_76ad0 / 2;
   }
   return;
@@ -36,8 +36,7 @@ void FUN_25402(void)
   LONG lVar1;
   
   lVar1 = FUN_24c8a(CurrentPlayer);
-  if ((lVar1 != 0) &&
-     ((*(UBYTE *)(DAT_76968 + 7 + (ULONG)*(UBYTE *)(lVar1 + 0x2e) * 0x10) & 0x80) != 0)) {
+  if ((lVar1 != 0) && ((ItemTypes[*(UBYTE *)(lVar1 + 0x2e)].damage_kind & 0x80) != 0)) {
     DAT_76ad0 = DAT_76ad0 / 2;
   }
   return;
@@ -56,7 +55,7 @@ void FUN_25442(Player *p1,WORD p2,WORD p3,WORD p4)
     p1->ability[AB_INT].current = 3;
     p1->ability[AB_WIS].current = 3;
     PlayerMessage(p1,"loses intellect",10,1);
-    if ((DAT_75b12 == 5) && (p1->turn->unk_001 = 0, p1->turn->spell != 0)) {
+    if ((DAT_75b12 == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       FUN_29a4c(p1,(UWORD)p1->turn->spell);
       p1->turn->spell = 0;

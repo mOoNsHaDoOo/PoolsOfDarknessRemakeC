@@ -5,18 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_749a6;
 extern volatile UWORD DAT_749a8;
 extern volatile UBYTE DAT_749b2;
 extern volatile UBYTE DAT_749c0;
-extern volatile ULONG DAT_75e2a;
-extern volatile ULONG DAT_76968;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
 extern volatile UBYTE DAT_76e77;
 extern volatile UWORD DAT_76e78;
 extern volatile UWORD DAT_76e7a;
+extern ItemType * volatile ItemTypes;
 
 /*
  * FUN_1c62c   [$1c62c, original module m1c62c]
@@ -35,20 +35,20 @@ BYTE FUN_1c62c(Player *p1,WORD p2)
   WORD p4;
   UBYTE uVar6;
   
-  cVar2 = FUN_495e4(p1);
+  cVar2 = CombatantSize(p1);
   uVar6 = 0;
   p4 = 0xff;
   p3 = p2 & 0xff;
-  cVar3 = FUN_495b8(p1);
+  cVar3 = CombatantY(p1);
   p2_00 = (WORD)cVar3;
-  cVar3 = FUN_4958c(p1);
+  cVar3 = CombatantX(p1);
   FUN_37bd4((WORD)cVar3,p2_00,p3,p4,CONCAT11(uVar6,cVar2));
   bVar1 = DAT_76d44;
   bVar5 = 0;
   if (DAT_76d44 != 0) {
     for (uVar4 = 1; (UBYTE)uVar4 <= bVar1; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       cVar2 = FUN_2a854(p1);
-      if (cVar2 == *(BYTE *)((&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f)) {
+      if (cVar2 == *(BYTE *)((&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f)) {
         bVar5++;
         FUN_3d4ca((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
                   ,4);
@@ -58,7 +58,7 @@ BYTE FUN_1c62c(Player *p1,WORD p2)
   }
   bVar5 = DAT_76d44;
   for (uVar4 = 1; (UBYTE)uVar4 <= bVar5; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-    *(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar4 + 3) = (&DAT_76c50)[uVar4 * 4];
+    *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar4 + 3) = (&DAT_76c50)[uVar4 * 4];
   }
   return bVar5;
 }

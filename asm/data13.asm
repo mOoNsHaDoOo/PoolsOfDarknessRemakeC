@@ -62,7 +62,7 @@
 	xdef	_DAT_73e13
 	xdef	_DAT_73e1c
 	xdef	_DAT_73e25
-	xdef	_DAT_73e2e
+	xdef	_FileHandles
 	xdef	_DAT_73e4e
 	xdef	_DAT_73e52
 	xdef	_DAT_73e56
@@ -370,7 +370,7 @@ _DAT_73e1c:
 	dc.b	$00,$fe,$00,$02,$02,$02,$00,$fe,$fe
 _DAT_73e25:
 	dc.b	$00,$02,$02,$02,$00,$fe,$fe,$fe,$00
-_DAT_73e2e:
+_FileHandles:
 	dc.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 	dc.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 _DAT_73e4e:

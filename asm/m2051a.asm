@@ -6,18 +6,18 @@
 
 	xdef	_FUN_20560
 	xdef	_LAB_20710
-	xref	_FUN_2051a
+	xref	_LoadMonster
 	xref	_FUN_20608
 	xref	_ALV_7078c
 	xref	_DAT_757ac
 
 	section	text,code
 
-; _FUN_2051a [$2051a-$20560] is implemented in C (src/)
+; _LoadMonster [$2051a-$20560] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_20560   [$20560]
-; called from: $70086, _FUN_2e0a8, _FUN_2edae
+; called from: $70086, _EclCombat, _EclSetupMonster
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
 _FUN_20560:

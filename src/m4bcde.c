@@ -28,7 +28,7 @@ void FUN_4bcde(void)
 
 /*
  * FUN_4bcf6   [$4bcf6, original module m4bcde]
- * called from: FUN_2e856, FUN_36a78
+ * called from: EclLoadFiles, FUN_36a78
  */
 void FUN_4bcf6(WORD p1,WORD p2)
 

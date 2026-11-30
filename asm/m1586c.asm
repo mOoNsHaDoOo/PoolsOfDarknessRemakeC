@@ -34,13 +34,13 @@
 	xref	_DAT_75b12
 	xref	_DAT_75cf2
 	xref	_DAT_75cf3
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_75f20
 	xref	_DAT_75f21
 	xref	_DAT_75f22
 	xref	_DAT_76090
 	xref	_DAT_76092
-	xref	_DAT_7629c
+	xref	_CombatantPos
 	xref	_DAT_7640a
 	xref	_DAT_7640c
 	xref	_DAT_7640e
@@ -55,7 +55,7 @@
 	xref	_DAT_7641a
 	xref	_DAT_768f6
 	xref	_DAT_768fc
-	xref	_DAT_768fd
+	xref	_CombatantCount
 	xref	_DAT_768fe
 
 	section	text,code
@@ -138,7 +138,7 @@ _LAB_159da:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.w	(sp)+,d1
 	move.w	d1,0(a0,d0.l)
 	move.b	d5,d0
@@ -159,7 +159,7 @@ _LAB_159da:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.w	(sp)+,d1
 	move.w	d1,2(a0,d0.l)
 	pea	-3(a5)
@@ -169,7 +169,7 @@ _LAB_159da:
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_70750(a4)                     ; far call -> _FUN_4964e
 	tst.b	-1(a5)
@@ -690,7 +690,7 @@ _LAB_161ba:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	clr.b	5(a0,d0.l)
 	addq.b	#1,_DAT_76418(a4)
 _LAB_161d6:
@@ -746,7 +746,7 @@ _LAB_16240:
 	move.b	d0,_DAT_76411(a4)
 	jsr	_FUN_15fd8
 	move.b	#1,_DAT_76418(a4)
-	move.b	#1,_DAT_768fd(a4)
+	move.b	#1,_CombatantCount(a4)
 	movea.l	_PartyList(a4),a3
 	movea.l	_PartyList(a4),a2
 _LAB_16274:
@@ -756,7 +756,7 @@ _LAB_16274:
 	moveq	#0,d0
 	move.b	_DAT_76418(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	move.l	a2,0(a0,d0.l)
 	move.b	95(a2),_DAT_76090(a4)
 	moveq	#0,d0
@@ -766,7 +766,7 @@ _LAB_16274:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	_DAT_76418(a4),4(a0,d0.l)
 	move.b	130(a2),d0
 	andi.b	#7,d0
@@ -778,7 +778,7 @@ _LAB_16274:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	(sp)+,d1
 	move.b	d1,5(a0,d0.l)
 	tst.b	_DAT_768fc(a4)
@@ -843,7 +843,7 @@ _LAB_16334:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	clr.b	5(a0,d0.l)
 	movea.l	64(a2),a0
 	tst.b	21(a0)
@@ -857,7 +857,7 @@ _LAB_16334:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	1(a0,d0.l),_DAT_76416(a4)
 	moveq	#0,d0
 	move.b	_DAT_76418(a4),d0
@@ -866,7 +866,7 @@ _LAB_16334:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	3(a0,d0.l),_DAT_76415(a4)
 	addq.b	#1,_DAT_768fe(a4)
 	move.b	_DAT_76415(a4),d0
@@ -897,7 +897,7 @@ _LAB_16408:
 	ext.w	d0
 	ext.l	d0
 	add.l	d0,d1
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.b	(sp)+,d0
 	move.b	d0,9(a0,d1.l)
 	moveq	#0,d0
@@ -930,12 +930,12 @@ _LAB_1646a:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	clr.b	5(a0,d0.l)
 _LAB_1648e:
 	jsr	_ALV_7070e(a4)                     ; far call -> _FUN_48daa
 	addq.b	#1,_DAT_76418(a4)
-	addq.b	#1,_DAT_768fd(a4)
+	addq.b	#1,_CombatantCount(a4)
 	addq.b	#1,d5
 	bra.w	_LAB_164f2
 _LAB_1649e:
@@ -946,7 +946,7 @@ _LAB_1649e:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	clr.b	5(a0,d0.l)
 	movea.l	64(a2),a0
 	cmpi.b	#1,21(a0)
@@ -955,7 +955,7 @@ _LAB_1649e:
 	moveq	#0,d0
 	move.b	_DAT_76418(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	clr.l	0(a0,d0.l)
 	move.l	a2,_CurrentPlayer(a4)
 	clr.w	-(sp)
@@ -967,7 +967,7 @@ _LAB_1649e:
 _LAB_164e8:
 	movea.l	a2,a3
 	addq.b	#1,_DAT_76418(a4)
-	addq.b	#1,_DAT_768fd(a4)
+	addq.b	#1,_CombatantCount(a4)
 _LAB_164f2:
 	movea.l	(a2),a2
 	bra.w	_LAB_16274

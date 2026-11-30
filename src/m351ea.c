@@ -17,7 +17,7 @@ BYTE FUN_351ea(UBYTE *p1,UBYTE *p2)
 {
   BYTE cVar1;
   
-  FUN_37f0a(1);
+  MenuInitEntries(1);
   while( true ) {
     cVar1 = FUN_4f84c(0x53,(LONG)p1,4,p2);
     if (cVar1 != '\0') {
@@ -25,7 +25,7 @@ BYTE FUN_351ea(UBYTE *p1,UBYTE *p2)
     }
     cVar1 = ChooseMenu((LONG)LAB_35254 /* "Save error:" */,"Try again Exit",0,(WORD)(DAT_75b12 == 2));
     if (cVar1 == 1) break;
-    FUN_37f0a(1);
+    MenuInitEntries(1);
   }
   return 1;
 }

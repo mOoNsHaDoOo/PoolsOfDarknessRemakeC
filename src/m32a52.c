@@ -58,12 +58,14 @@ void FUN_32a52(Player *p1,UBYTE *p2)
       PlayerMessage(CurrentPlayer,"uses an item",10,0);
       if (DAT_75b12 == 5) {
         PrintAt(0,0x17,10,0,(LONG)LAB_32d6d /* "Item:" */);
-        FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,p1,5,0x17,0,1);
+        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)p1,5,0x17,0
+                      ,1);
       }
       else {
-        FUN_28a28((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,p1,1,0x16,0,1);
+        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)p1,1,0x16,0
+                      ,1);
       }
-      FUN_2d4f0();
+      WaitShort();
       FUN_29ca6();
     }
     DAT_779be = 1;
@@ -121,8 +123,8 @@ void FUN_32a52(Player *p1,UBYTE *p2)
       }
     }
     DAT_779be = '\0';
-    if ((DAT_75b12 == 5) && (SpellTable[bVar4].unk_00b != 0)) {
-      cVar3 = FUN_2aa5e(CurrentPlayer);
+    if ((DAT_75b12 == 5) && (SpellTable[bVar4].combat_usable != 0)) {
+      cVar3 = ResetCombatTurn(CurrentPlayer);
       *p2 = cVar3;
     }
   }

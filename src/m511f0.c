@@ -100,9 +100,9 @@ BYTE FUN_51328(WORD p1,LONG p2)
   UBYTE bVar6;
   
   if (p2 < 0) {
-    lVar1 = FUN_55e2e(p1,0,1);
-    if (((lVar1 < 0) || (lVar2 = FUN_55e2e(p1,0,2), lVar2 < 0)) ||
-       (lVar3 = FUN_55e2e(p1,lVar1,0), lVar3 < 0)) {
+    lVar1 = FileSeek(p1,0,1);
+    if (((lVar1 < 0) || (lVar2 = FileSeek(p1,0,2), lVar2 < 0)) ||
+       (lVar3 = FileSeek(p1,lVar1,0), lVar3 < 0)) {
       return '\0';
     }
     p2 = lVar2 - lVar1;
@@ -114,7 +114,7 @@ BYTE FUN_51328(WORD p1,LONG p2)
     bVar6 = false;
   }
   else {
-    uVar4 = FUN_560c8(p1,(&DAT_77e20)[DAT_752ba + -1] + (lVar1 - lVar2),p2);
+    uVar4 = FileReadLong(p1,(&DAT_77e20)[DAT_752ba + -1] + (lVar1 - lVar2),p2);
     bVar6 = uVar4 == p2;
   }
   return bVar6;

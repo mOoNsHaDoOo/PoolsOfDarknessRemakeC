@@ -262,7 +262,7 @@ _AskForDisk:
 	movem.l	d2-d3,-(sp)
 	move.b	9(a5),d3
 	move.b	11(a5),d2
-	jsr	_ALV_709a2(a4)                     ; far call -> _FUN_52fe0
+	jsr	_ALV_709a2(a4)                     ; far call -> _ShowFrontScreen
 	move.b	d3,d0
 	ext.w	d0
 	bra.w	_LAB_4f6c6

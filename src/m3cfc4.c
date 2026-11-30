@@ -38,7 +38,7 @@ BYTE FUN_3d068(WORD p1)
 
 /*
  * IntToText   [$3d0b6, original module m3cfc4]
- * called from: ByteToText, FUN_3c114, FUN_3d8a4, ShowCombatStats, ShowDamage, WordToText
+ * called from: AppraiseGems, ByteToText, FUN_3d8a4, ShowCombatStats, ShowDamage, WordToText
  */
 void IntToText(WORD p1,LONG p2)
 
@@ -189,7 +189,7 @@ void FUN_3d2ae(UBYTE *p1,WORD p2,WORD p3)
 
 /*
  * PoolAlloc   [$3d302, original module m3cfc4]
- * called from: AddEffect, DropItemToVault, FUN_10eb0, FUN_10ef6, FUN_1586c, FUN_1930c, FUN_2051a, FUN_2147e ...
+ * called from: AddEffect, DropItemToVault, EclLoadMonster, EclProtection, EclTreasure, FUN_10eb0, FUN_10ef6, FUN_1586c ...
  */
 void PoolAlloc(UBYTE *p1,WORD p2,UBYTE *p3)
 

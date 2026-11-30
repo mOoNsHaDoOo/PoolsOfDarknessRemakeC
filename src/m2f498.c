@@ -8,7 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_7695a;
 extern volatile BYTE DAT_76ad4;
-extern volatile WORD DAT_76ea4;
 extern UBYTE DAT_76f96;
 extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
@@ -16,33 +15,34 @@ extern volatile UBYTE DAT_779c0;
 extern volatile UBYTE DAT_77a02;
 extern volatile BYTE DAT_77a07;
 extern volatile UBYTE DAT_77a08;
+extern volatile UWORD EclPC;
 extern __far BYTE LAB_2f5cd[];
 
 /*
- * FUN_2f498   [$2f498, original module m2f498]
- * called from: FUN_2fdfa
+ * EclClock   [$2f498, original module m2f498]
+ * called from: EclDispatch
  */
-void FUN_2f498(void)
+void EclClock(void)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   
-  FUN_20208(2);
-  bVar1 = FUN_20324(1);
-  cVar2 = FUN_20324(2);
+  EclReadOperands(2);
+  bVar1 = EclEvalOperand(1);
+  cVar2 = EclEvalOperand(2);
   FUN_129f6((UWORD)bVar1,(WORD)cVar2);
   return;
 }
 
 /*
- * FUN_2f4d2   [$2f4d2, original module m2f498]
- * called from: FUN_2fdfa
+ * EclPrintReturn   [$2f4d2, original module m2f498]
+ * called from: EclDispatch
  */
-void FUN_2f4d2(void)
+void EclPrintReturn(void)
 
 {
-  DAT_76ea4++;
+  EclPC++;
   if (DAT_77a07 != '\0') {
     DAT_77a07 = '\0';
   }
@@ -52,13 +52,13 @@ void FUN_2f4d2(void)
 }
 
 /*
- * FUN_2f4f8   [$2f4f8, original module m2f498]
- * called from: FUN_2fdfa
+ * EclClearBox   [$2f4f8, original module m2f498]
+ * called from: EclDispatch
  */
-void FUN_2f4f8(void)
+void EclClearBox(void)
 
 {
-  DAT_76ea4++;
+  EclPC++;
   DAT_77936 = 0;
   FUN_4e02e();
   FUN_28e32(CurrentPlayer);
@@ -70,10 +70,10 @@ void FUN_2f4f8(void)
 }
 
 /*
- * FUN_2f522   [$2f522, original module m2f498]
- * called from: FUN_2fdfa
+ * EclWho   [$2f522, original module m2f498]
+ * called from: EclDispatch
  */
-void FUN_2f522(void)
+void EclWho(void)
 
 {
   UBYTE uVar1;
@@ -83,7 +83,7 @@ void FUN_2f522(void)
   uVar1 = DAT_7695a;
   DAT_7695a = 0;
   DAT_77a02 = 0;
-  FUN_20208(1);
+  EclReadOperands(1);
   ClearTextArea(1,0x11,0x26,0x16);
   strcpy((LONG)auStack_55,(LONG)&DAT_76f96);
   sVar2 = FUN_56a0e(auStack_55,"who will attempt to disarm the trap?");

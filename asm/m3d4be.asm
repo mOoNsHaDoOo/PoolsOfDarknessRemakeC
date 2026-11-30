@@ -95,7 +95,7 @@ _LAB_3d568:
 
 ;----------------------------------------------------------------------
 ; _FormatText   [$3d578]
-; called from: $705d2, _AskAreYouSure, _CastSpellMessage, _ChooseSpell, _DamagePlayer, _DropItemToVault, _FUN_10ef6, _FUN_115b0 ...
+; called from: $705d2, _AppraiseGems, _AskAreYouSure, _CastSpellMessage, _ChooseSpell, _DamagePlayer, _DropItemToVault, _EclAddExperience ...
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FormatText:
@@ -415,7 +415,7 @@ _LAB_3d7c6:
 
 ;----------------------------------------------------------------------
 ; _FUN_3d7d0   [$3d7d0]
-; called from: $705f0, _FUN_13b8e, _FUN_1930c, _FUN_29e70, _FUN_2a510, _FUN_2d4f0, _FUN_2d508, _FUN_2f1c0 ...
+; called from: $705f0, _EclDamage, _EclDelay, _FUN_13b8e, _FUN_1930c, _FUN_29e70, _FUN_2a510, _FUN_3c8c0 ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d7d0:

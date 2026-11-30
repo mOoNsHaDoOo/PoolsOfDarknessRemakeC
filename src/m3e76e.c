@@ -62,7 +62,7 @@ void FUN_3ea3a(void)
 
 /*
  * FUN_3ead2   [$3ead2, original module m3e76e]
- * called from: FUN_2edae
+ * called from: EclCombat
  */
 void FUN_3ead2(void)
 

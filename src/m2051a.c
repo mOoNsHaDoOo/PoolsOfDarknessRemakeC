@@ -17,15 +17,15 @@ extern volatile UBYTE DAT_7743a;
 extern __far UBYTE LAB_20710;
 
 /*
- * FUN_2051a   [$2051a, original module m2051a]
- * called from: FUN_21a2a, FUN_2e156
+ * LoadMonster   [$2051a, original module m2051a]
+ * called from: EclLoadMonster, FUN_21a2a
  */
-void FUN_2051a(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
+void LoadMonster(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 {
   *(ULONG *)p2 = 0;
   PoolAlloc(p2,0x194,(UBYTE *)&DAT_772d2);
-  FUN_36598(p1 & 0xff,0,*(Player **)p2);
+  ReadMonsterRecord(p1 & 0xff,0,*(Player **)p2);
   *(ULONG *)p3 = *(ULONG *)(*(LONG *)p2 + 8);
   *(ULONG *)p4 = *(ULONG *)(*(LONG *)p2 + 4);
   return;
@@ -33,7 +33,7 @@ void FUN_2051a(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 /*
  * FUN_20608   [$20608, original module m2051a]
- * called from: FUN_2e0a8, FUN_2e420
+ * called from: EclApproach, EclSetupMonster
  */
 void FUN_20608(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 

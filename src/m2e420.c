@@ -7,14 +7,12 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e19;
-extern volatile UBYTE DAT_74e1a;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75b12;
 extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76ea2;
-extern volatile WORD DAT_76ea4;
 extern volatile UBYTE DAT_76eac;
 extern volatile UBYTE DAT_76ead;
 extern volatile UBYTE DAT_76eec;
@@ -31,22 +29,24 @@ extern volatile UBYTE DAT_77433;
 extern volatile UBYTE DAT_77434;
 extern volatile BYTE DAT_7743a;
 extern volatile BYTE DAT_7743c;
-extern volatile UBYTE DAT_7759e;
 extern volatile UBYTE DAT_77936;
 extern volatile BYTE DAT_779c0;
 extern volatile UBYTE DAT_77a0a;
 extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
 extern volatile ULONG DAT_77a4a;
+extern volatile UBYTE EclOpcode;
+extern volatile UWORD EclPC;
+extern volatile UBYTE EclStop;
 extern __far UBYTE LAB_2e53c;
 extern __far UBYTE LAB_2e5a8;
 extern __far BYTE LAB_2e61d[];
 
 /*
- * FUN_2e420   [$2e420, original module m2e420]
- * called from: FUN_2fdfa
+ * EclApproach   [$2e420, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e420(void)
+void EclApproach(void)
 
 {
   if (*(BYTE *)(DAT_757ac + 0x37) != '\0') {
@@ -54,13 +54,13 @@ void FUN_2e420(void)
     FUN_20608((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)*(UBYTE *)(DAT_757ac + 0x37),
               &DAT_772b8);
   }
-  DAT_76ea4++;
+  EclPC++;
   return;
 }
 
 /*
  * FUN_2e46a   [$2e46a, original module m2e420]
- * called from: FUN_2e540
+ * called from: EclPicture
  */
 void FUN_2e46a(WORD p1)
 
@@ -105,16 +105,16 @@ void FUN_2e46a(WORD p1)
 }
 
 /*
- * FUN_2e55c   [$2e55c, original module m2e420]
- * called from: FUN_2fdfa
+ * EclInputNumber   [$2e55c, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e55c(void)
+void EclInputNumber(void)
 
 {
   WORD p1;
   WORD p2;
   
-  FUN_20208(2);
+  EclReadOperands(2);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p2 = FUN_2d2e0(&LAB_2e5a8,10,0);
   FUN_20ae0(p1,p2,(UWORD)DAT_76eac);
@@ -122,17 +122,17 @@ void FUN_2e55c(void)
 }
 
 /*
- * FUN_2e5aa   [$2e5aa, original module m2e420]
- * called from: FUN_2fdfa
+ * EclInputString   [$2e5aa, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e5aa(void)
+void EclInputString(void)
 
 {
   WORD p1;
   LONG p2;
   BYTE local_55 [145];   /* Ghidra: 81 */
   
-  FUN_20208(2);
+  EclReadOperands(2);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p2 = FUN_2d128((LONG)FUN_2e61c,10,0,0x28);
   strcpy((LONG)local_55,p2);
@@ -144,50 +144,50 @@ void FUN_2e5aa(void)
 }
 
 /*
- * FUN_2e7e6   [$2e7e6, original module m2e420]
- * called from: FUN_2fdfa
+ * EclIf   [$2e7e6, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e7e6(void)
+void EclIf(void)
 
 {
-  DAT_76ea4++;
-  if ((&DAT_772aa)[(WORD)(UWORD)DAT_7759e] == '\0') {
+  EclPC++;
+  if ((&DAT_772aa)[(WORD)(UWORD)EclOpcode] == '\0') {
     FUN_216a0();
   }
   return;
 }
 
 /*
- * FUN_2e800   [$2e800, original module m2e420]
- * called from: FUN_2fdfa
+ * EclNewEcl   [$2e800, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e800(void)
+void EclNewEcl(void)
 
 {
-  FUN_20208(1);
+  EclReadOperands(1);
   *(UBYTE *)(DAT_757ac + 0x16) = DAT_77a0a;
-  DAT_77a0a = FUN_20324(1);
+  DAT_77a0a = EclEvalOperand(1);
   FUN_204da((UWORD)DAT_77a0a);
   FUN_203ba();
-  DAT_74e1a = 1;
+  EclStop = 1;
   DAT_74e19 = 1;
   SetMem(&DAT_772b8,2,0);
   return;
 }
 
 /*
- * FUN_2e856   [$2e856, original module m2e420]
- * called from: FUN_2fdfa
+ * EclLoadFiles   [$2e856, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e856(void)
+void EclLoadFiles(void)
 
 {
   UBYTE bVar1;
   UBYTE bVar2;
   
-  FUN_20208(2);
-  bVar1 = FUN_20324(1);
-  bVar2 = FUN_20324(2);
+  EclReadOperands(2);
+  bVar1 = EclEvalOperand(1);
+  bVar2 = EclEvalOperand(2);
   if ((bVar1 < 0x7f) && (*(BYTE *)(DAT_757ac + 0x22) != '\0')) {
     *(UBYTE *)(DAT_757ac + 0x13) = bVar1;
     FUN_4bd9a((UWORD)bVar1);
@@ -208,21 +208,47 @@ void FUN_2e856(void)
 }
 
 /*
- * FUN_2e990   [$2e990, original module m2e420]
- * called from: FUN_2fdfa
+ * EclAndOr   [$2e900, original module m2e420]
+ * called from: EclDispatch
  */
-void FUN_2e990(void)
+void EclAndOr(void)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  WORD p1;
+  
+  EclReadOperands(3);
+  bVar1 = EclEvalOperand(1);
+  bVar2 = EclEvalOperand(2);
+  p1 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
+  if (EclOpcode == '/') {
+    bVar2 = bVar2 & bVar1;
+  }
+  else {
+    bVar2 = bVar2 | bVar1;
+  }
+  FUN_21420(0,(UWORD)bVar2);
+  FUN_20ae0(p1,(UWORD)bVar2,(UWORD)DAT_76ead);
+  return;
+}
+
+/*
+ * EclGetTable   [$2e990, original module m2e420]
+ * called from: EclDispatch
+ */
+void EclGetTable(void)
 
 {
   WORD sVar1;
   UBYTE bVar2;
   WORD p1;
   
-  FUN_20208(3);
+  EclReadOperands(3);
   sVar1 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
-  bVar2 = FUN_20324(2);
+  bVar2 = EclEvalOperand(2);
   p1 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
-  sVar1 = FUN_20cbc(sVar1 + (UWORD)bVar2,(UWORD)DAT_76ead);
+  sVar1 = EclReadVar(sVar1 + (UWORD)bVar2,(UWORD)DAT_76ead);
   FUN_20ae0(p1,sVar1,(UWORD)DAT_76ead);
   return;
 }

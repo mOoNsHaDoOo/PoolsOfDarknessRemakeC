@@ -48,7 +48,7 @@ LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
     ShowError((LONG)LAB_525a8 /* "_LBConvert: Bad Lib Header" */);
   }
   if ((*(BYTE *)((UBYTE *)frame_ + 14)) != '\0') {
-    FUN_52290(p1,p2,(LONG)p3,(*(Item * *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
+    FUN_52290(p1,p2,p3,(*(Item * *)((UBYTE *)frame_ + 8)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 14)));
     p3 = (*(Item * *)((UBYTE *)frame_ + 8));
     (*(BYTE *)((UBYTE *)frame_ + 14)) = '\0';
     lVar2 = FUN_51420(p1);

@@ -42,7 +42,7 @@
 	xref	_DAT_74f88
 	xref	_DAT_757a2
 	xref	_DAT_757c6
-	xref	_DAT_757c8
+	xref	_MenuEntries
 	xref	_DAT_75b12
 	xref	_DAT_75b40
 	xref	_DAT_76951
@@ -383,7 +383,7 @@ _LAB_39042:
 	moveq	#0,d0
 	move.b	d4,d0
 	add.l	d0,d0
-	lea	_DAT_757c8(a4),a0
+	lea	_MenuEntries(a4),a0
 	move.b	1(a0,d0.l),d0
 	cmp.b	d6,d0
 	beq.w	_LAB_3905e
@@ -395,7 +395,7 @@ _LAB_3905e:
 	moveq	#0,d0
 	move.b	d4,d0
 	add.l	d0,d0
-	lea	_DAT_757c8(a4),a0
+	lea	_MenuEntries(a4),a0
 	move.b	0(a0,d0.l),d2
 	bra.w	_LAB_39078
 _LAB_39074:

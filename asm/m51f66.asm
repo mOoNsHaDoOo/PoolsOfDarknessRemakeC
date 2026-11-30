@@ -11,7 +11,7 @@
 	xref	_FUN_51fa4
 	xref	_FUN_52024
 	xref	_FUN_52066
-	xref	_FUN_55e9c
+	xref	_FileSize
 	xref	_ALV_7088e
 	xref	_ALV_70a38
 	xref	_ALV_70a98
@@ -42,7 +42,7 @@ _FUN_520b6:
 	tst.l	_DAT_7558c(a4)
 	bne.w	_LAB_520ec
 	move.w	d3,-(sp)
-	jsr	_FUN_55e9c
+	jsr	_FileSize
 	move.w	d0,d2
 	move.w	d2,-(sp)
 	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
@@ -60,7 +60,7 @@ _LAB_520ec:
 	move.w	d2,-(sp)
 	move.l	_DAT_7558c(a4),-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmp.w	d2,d0
 	addq.w	#8,sp
 	bne.w	_LAB_52102

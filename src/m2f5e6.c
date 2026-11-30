@@ -36,18 +36,18 @@ extern __far BYTE LAB_2fa94[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_2f5e6   [$2f5e6, original module m2f5e6]
- * called from: FUN_2fdfa
+ * EclAddNpc   [$2f5e6, original module m2f5e6]
+ * called from: EclDispatch
  */
-void FUN_2f5e6(void)
+void EclAddNpc(void)
 
 {
   UBYTE bVar1;
   
-  FUN_20208(2);
-  bVar1 = FUN_20324(1);
+  EclReadOperands(2);
+  bVar1 = EclEvalOperand(1);
   FUN_36856((UWORD)bVar1);
-  bVar1 = FUN_20324(2);
+  bVar1 = EclEvalOperand(2);
   CurrentPlayer->control = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) | 0x80;
   RecalcStats(CurrentPlayer);
   FUN_28e32(CurrentPlayer);
@@ -55,10 +55,10 @@ void FUN_2f5e6(void)
 }
 
 /*
- * FUN_2f642   [$2f642, original module m2f5e6]
- * called from: FUN_2fdfa
+ * EclSpell   [$2f642, original module m2f5e6]
+ * called from: EclDispatch
  */
-void FUN_2f642(void)
+void EclSpell(void)
 
 {
   UBYTE bVar1;
@@ -71,8 +71,8 @@ void FUN_2f642(void)
   Player *pPVar5;
   
   bVar2 = false;
-  FUN_20208(3);
-  bVar3 = FUN_20324(1);
+  EclReadOperands(3);
+  bVar3 = EclEvalOperand(1);
   p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p1_00 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   p2 = 1;
@@ -107,15 +107,15 @@ void FUN_2f642(void)
 }
 
 /*
- * FUN_2f718   [$2f718, original module m2f5e6]
- * called from: FUN_2fdfa
+ * EclCall   [$2f718, original module m2f5e6]
+ * called from: EclDispatch
  */
-void FUN_2f718(void)
+void EclCall(void)
 
 {
   WORD sVar1;
   
-  FUN_20208(1);
+  EclReadOperands(1);
   sVar1 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (sVar1 == 1) {
     FUN_2199c();
@@ -129,14 +129,14 @@ void FUN_2f718(void)
     if (DAT_77ab8 < DAT_77ab9) {
       DAT_77ab9 = DAT_77ab7;
     }
-    FUN_2d4f0();
+    WaitShort();
   }
   return;
 }
 
 /*
  * FUN_2f792   [$2f792, original module m2f5e6]
- * called from: FUN_2fa9a, FUN_301e4
+ * called from: EclProgram, FUN_301e4
  */
 void FUN_2f792(void)
 
@@ -144,11 +144,11 @@ void FUN_2f792(void)
   BYTE local_5;
   
   local_5 = '\0';
-  FUN_30060(DAT_772ca);
+  RunEcl(DAT_772ca);
   FUN_12566(&local_5);
   if (local_5 != '\0') {
     FUN_2ac02();
-    FUN_30060(DAT_772cc);
+    RunEcl(DAT_772cc);
   }
   DAT_76ea2 = 1;
   FUN_20192();
@@ -161,7 +161,7 @@ void FUN_2f792(void)
 
 /*
  * FUN_2f7ec   [$2f7ec, original module m2f5e6]
- * called from: FUN_2fa9a
+ * called from: EclProgram
  */
 void FUN_2f7ec(void)
 

@@ -63,7 +63,7 @@ void FUN_2400e(WORD p1)
 void FUN_24020(Player *p1)
 
 {
-  FUN_2aa5e(p1);
+  ResetCombatTurn(p1);
   return;
 }
 
@@ -113,6 +113,6 @@ void FUN_24072(Player *p1,UBYTE *p2)
   }
   FUN_2a510(p1,1,"is fighting with snakes");
   FUN_29ca6();
-  FUN_2aa5e(p1);
+  ResetCombatTurn(p1);
   return;
 }

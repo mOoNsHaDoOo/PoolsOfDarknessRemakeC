@@ -198,7 +198,7 @@ void FUN_26e2a(UBYTE *p1)
 
 /*
  * FUN_26e66   [$26e66, original module m26880]
- * called from: FUN_204da, FUN_36598, FUN_4bcf6, FUN_4bd9a
+ * called from: FUN_204da, FUN_4bcf6, FUN_4bd9a, ReadMonsterRecord
  */
 void FUN_26e66(WORD p1)
 
@@ -232,7 +232,7 @@ LONG FUN_26e6e(WORD p1)
     else {
       lVar1 = FUN_51e4e(p1,sVar2);
       if (-1 < lVar1) {
-        sVar2 = ReadFile(p1,DAT_749c6,(WORD)lVar1);
+        sVar2 = FileRead(p1,DAT_749c6,(WORD)lVar1);
         if (sVar2 == lVar1) {
           DAT_749ca = (WORD)lVar1;
           return 1;

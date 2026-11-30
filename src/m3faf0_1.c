@@ -43,7 +43,7 @@ void FUN_3fc3e(void)
   LONG lVar1;
   BYTE cVar2;
   
-  DAT_74ff8 = FUN_55b60(0xec00);
+  DAT_74ff8 = AllocBlock(0xec00);
   DAT_74ff7 = 0;
   lVar1 = FUN_5bb32();
   if (lVar1 == 0) {

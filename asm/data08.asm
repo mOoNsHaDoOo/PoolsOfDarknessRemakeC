@@ -60,15 +60,15 @@
 	xref	_FUN_58cf0
 	xref	_FUN_5951a
 	xref	_FUN_59b56
-	xref	_FUN_59b62
+	xref	_CloseInput
 	xref	_FUN_59bca
 	xref	_FUN_59c0e
 	xref	_FUN_59c72
 	xref	_FUN_59d18
 	xref	_FUN_59db6
-	xref	_FUN_59efc
-	xref	_FUN_59f68
-	xref	_FUN_5a114
+	xref	_KeyPressed
+	xref	_GetKey
+	xref	_OpenConsole
 	xref	_FUN_5a2de
 	xref	_FUN_5a362
 	xref	_FUN_5a3a4
@@ -132,7 +132,7 @@ _ALV_70b70:
 _ALV_70b76:
 	jmp	_FUN_59b56
 _ALV_70b7c:
-	jmp	_FUN_59b62
+	jmp	_CloseInput
 _ALV_70b82:
 	jmp	_FUN_59bca
 _ALV_70b88:
@@ -144,11 +144,11 @@ _ALV_70b94:
 _ALV_70b9a:
 	jmp	_FUN_59db6
 _ALV_70ba0:
-	jmp	_FUN_59efc
+	jmp	_KeyPressed
 _ALV_70ba6:
-	jmp	_FUN_59f68
+	jmp	_GetKey
 _ALV_70bac:
-	jmp	_FUN_5a114
+	jmp	_OpenConsole
 _ALV_70bb2:
 	jmp	_FUN_5a2de
 _ALV_70bb8:

@@ -9,13 +9,13 @@ extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7350e;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
 extern volatile UBYTE DAT_76ad4;
 extern volatile BYTE DAT_7759f;
 extern Player * volatile DAT_77a6e;
 extern __far BYTE LAB_316e4[];
 extern __far BYTE LAB_3187c[];
+extern volatile UBYTE MenuEntries;
 extern Player * volatile SheetPlayer;
 
 /*
@@ -37,7 +37,7 @@ void FUN_3149e(UBYTE *p1)
   bVar3 = 0xff;
   DAT_77a6e = CurrentPlayer;
   ShowCharacterSheet();
-  SetMem(&DAT_757c8,0x28,0xff);
+  SetMem(&MenuEntries,0x28,0xff);
   uVar5 = 1;
   while ((bVar3 != 7 && (*p1 == '\0'))) {
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
@@ -54,32 +54,32 @@ void FUN_3149e(UBYTE *p1)
       }
     }
     if (SheetPlayer->items != (Item *)0x0) {
-      FUN_37ed4(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if ((*(BYTE *)((UBYTE *)frame_ + 7)) != '\0') {
-      FUN_37ed4(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if ((((SheetPlayer->control < 0x80) || (SheetPlayer->active == 0)) || (SheetPlayer->status == 1)
         ) && ((bVar1 && (DAT_75b12 != 5)))) {
-      FUN_37ed4(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if (bVar1) {
       if (DAT_75b12 == '\n') {
-        FUN_37ed4(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+        MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
       }
       else {
-        FUN_37ed4(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+        MenuAddEntry(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
       }
     }
     cVar2 = FUN_33cd2(CurrentPlayer);
     if ((cVar2 != '\0') && (DAT_75b12 != '\n')) {
-      FUN_37ed4(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     cVar2 = FUN_33d30(CurrentPlayer);
     if ((cVar2 != '\0') && (DAT_75b12 != '\n')) {
-      FUN_37ed4(6,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(6,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    FUN_37ed4(7,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+    MenuAddEntry(7,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     DAT_757b0 = uVar5;
     bVar3 = ChooseMenu((LONG)LAB_316e4,DAT_7350e,0,0);
     uVar5 = DAT_757b0;

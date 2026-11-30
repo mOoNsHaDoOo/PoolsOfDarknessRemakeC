@@ -50,7 +50,7 @@
 	xdef	_ALV_70594
 	xdef	_ALV_7059a
 	xref	_FUN_3643e
-	xref	_FUN_36598
+	xref	_ReadMonsterRecord
 	xref	_FUN_36856
 	xref	_FUN_36d62
 	xref	_FUN_37260
@@ -64,8 +64,8 @@
 	xref	_FUN_37798
 	xref	_FUN_378f4
 	xref	_FUN_37bd4
-	xref	_FUN_37ed4
-	xref	_FUN_37f0a
+	xref	_MenuAddEntry
+	xref	_MenuInitEntries
 	xref	_FUN_38160
 	xref	_FUN_38174
 	xref	_FUN_3817c
@@ -114,7 +114,7 @@
 _ALV_70438:
 	jmp	_FUN_3643e
 _ALV_7043e:
-	jmp	_FUN_36598
+	jmp	_ReadMonsterRecord
 _ALV_70444:
 	jmp	_FUN_36856
 _ALV_7044a:
@@ -142,9 +142,9 @@ _ALV_70486:
 _ALV_7048c:
 	jmp	_FUN_37bd4
 _ALV_70492:
-	jmp	_FUN_37ed4
+	jmp	_MenuAddEntry
 _ALV_70498:
-	jmp	_FUN_37f0a
+	jmp	_MenuInitEntries
 _ALV_7049e:
 	jmp	_FUN_38160
 _ALV_704a4:

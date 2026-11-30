@@ -29,7 +29,7 @@ void FUN_37260(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   do {
-    FUN_37f0a(7);
+    MenuInitEntries(7);
     bVar2 = ChooseMenu(DAT_734aa,DAT_73532,0,
                        (WORD)(DAT_75b12 == 2));
     if (bVar2 < 10) break;

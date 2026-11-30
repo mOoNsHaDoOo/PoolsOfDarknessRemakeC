@@ -30,8 +30,6 @@ extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
 extern UBYTE * volatile DAT_76e96;
-extern volatile UWORD DAT_76ea4;
-extern volatile LONG DAT_76ea6;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
@@ -53,6 +51,8 @@ extern volatile UBYTE DAT_77a09;
 extern volatile UBYTE DAT_77a26;
 extern volatile UBYTE DAT_77a27;
 extern volatile UWORD DAT_77a48;
+extern volatile ULONG EclCode;
+extern volatile UWORD EclPC;
 extern __far BYTE LAB_2ddb6[];
 extern Player * volatile PartyList;
 
@@ -69,7 +69,7 @@ void FUN_2dbf8(void)
   *(UBYTE *)(DAT_757ac + 0x16) = 0;
   DAT_779e0 = 0x5a;
   *(UBYTE *)(DAT_757ac + 0x39) = 0xb;
-  SetMem((UBYTE *)(DAT_76ea6 + 0x8000),0x1e00,0);
+  SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);
   SetMem(&DAT_75f20,6,0);
   DAT_75f20 = 7;
   DAT_75f21 = 0xd;
@@ -82,7 +82,7 @@ void FUN_2dbf8(void)
   PartyList = (Player *)0x0;
   CurrentPlayer = (Player *)0x0;
   DAT_77938 = 0;
-  DAT_76ea4 = 0x8000;
+  EclPC = 0x8000;
   *(UBYTE *)(DAT_757ac + 0x12) = 4;
   DAT_77432 = 0;
   *(UBYTE *)(DAT_757ac + 0x20) = 0;
@@ -132,7 +132,7 @@ WORD FUN_2dd50(WORD p1)
   WORD sVar1;
   
   SetMem(DAT_76e96,0x13ec,0xff);
-  sVar1 = ReadFile(p1,(LONG)(DAT_76e96 + 0x14),0x13d8);
+  sVar1 = FileRead(p1,(LONG)(DAT_76e96 + 0x14),0x13d8);
   return (WORD)(sVar1 == 0x13d8);
 }
 

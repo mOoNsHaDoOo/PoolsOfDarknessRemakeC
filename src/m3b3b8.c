@@ -63,7 +63,7 @@ void FUN_3b484(void)
 
 /*
  * FUN_3b4f8   [$3b4f8, original module m3b3b8]
- * called from: FUN_32d7a, FUN_3b598, FUN_3b94e, FUN_3bd34, FUN_3c114
+ * called from: AppraiseGems, FUN_32d7a, FUN_3b598, FUN_3b94e, FUN_3bd34
  */
 BYTE FUN_3b4f8(Player *p1,LONG p2,UBYTE *p3)
 
@@ -125,7 +125,7 @@ void FUN_3b57e(Player *p1,WORD p2)
 
 /*
  * FUN_3b598   [$3b598, original module m3b3b8]
- * called from: FUN_3c114
+ * called from: AppraiseGems
  */
 void FUN_3b598(WORD p1)
 
@@ -135,12 +135,12 @@ void FUN_3b598(WORD p1)
   
   cVar1 = FUN_3b4f8(CurrentPlayer,(ULONG)(UWORD)p1,(UBYTE *)&local_8);
   if (cVar1 == '\0') {
-    CurrentPlayer->w_04c = p1 + CurrentPlayer->w_04c;
+    CurrentPlayer->platinum = p1 + CurrentPlayer->platinum;
     FUN_3b57e(CurrentPlayer,p1);
   }
   else {
     ShowStatus((LONG)LAB_3b616 /* "Overloaded. Money will be put in Pool." */);
-    CurrentPlayer->w_04c = (WORD)local_8 + CurrentPlayer->w_04c;
+    CurrentPlayer->platinum = (WORD)local_8 + CurrentPlayer->platinum;
     FUN_3b57e(CurrentPlayer,(WORD)local_8);
     DAT_76c40 = ((ULONG)(UWORD)p1 - local_8) + DAT_76c40;
   }

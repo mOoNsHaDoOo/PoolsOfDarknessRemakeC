@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_758e2;
-extern volatile ULONG DAT_75e2a;
 extern volatile UBYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
 extern volatile UBYTE DAT_76c52;
@@ -43,8 +43,7 @@ void FUN_419a4(void)
   if (*(BYTE *)(DAT_757ac + 0x22) == '\0') {
     FUN_37bd4((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
     for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-      *(ULONG *)(&DAT_757ee + uVar3 * 4) = (&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar3 * 4]]
-      ;
+      *(ULONG *)(&DAT_757ee + uVar3 * 4) = (&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]];
     }
     DAT_76c52 = DAT_76d44;
   }

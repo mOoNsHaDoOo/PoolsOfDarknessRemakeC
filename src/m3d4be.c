@@ -25,7 +25,7 @@ extern __far UBYTE LAB_3da1f;
 
 /*
  * FUN_3d4be   [$3d4be, original module m3d4be]
- * called from: FUN_142c4, FUN_15ad0, FUN_169ca, FUN_183e0, FUN_18afe, FUN_28a28, FUN_2b99a
+ * called from: FUN_142c4, FUN_15ad0, FUN_169ca, FUN_183e0, FUN_18afe, FUN_2b99a, PrintItemName
  */
 BYTE FUN_3d4be(WORD p1)
 
@@ -35,7 +35,7 @@ BYTE FUN_3d4be(WORD p1)
 
 /*
  * FUN_3d4ca   [$3d4ca, original module m3d4be]
- * called from: FUN_1930c, FUN_1c62c, FUN_20054, FUN_20e64, FUN_21fee, FUN_29b3c, FUN_2a8a8, FUN_2a994 ...
+ * called from: EclProtection, EclTreasure, FUN_1930c, FUN_1c62c, FUN_20054, FUN_20e64, FUN_21fee, FUN_29b3c ...
  */
 void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 
@@ -46,7 +46,7 @@ void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 
 /*
  * Random   [$3d4e0, original module m3d4be]
- * called from: FUN_1dc30, FUN_2b6c6, FUN_2ba3c, FUN_2df98, FUN_3c114, FUN_3ef4a, RollDice
+ * called from: AppraiseGems, EclRandom, FUN_1dc30, FUN_2b6c6, FUN_2ba3c, FUN_3ef4a, RollDice
  */
 WORD Random(WORD p1)
 
@@ -67,7 +67,7 @@ BYTE FUN_3d4ec(void)
   BYTE cVar1;
   
   FUN_2c5e8();
-  cVar1 = FUN_59efc();
+  cVar1 = KeyPressed();
   return cVar1;
 }
 
@@ -120,7 +120,7 @@ void FUN_3d56a(WORD p1)
 
 /*
  * FUN_3d83a   [$3d83a, original module m3d4be]
- * called from: FUN_20608, FUN_2ac02, FUN_2e46a, FUN_2f718, FUN_38cec
+ * called from: EclCall, FUN_20608, FUN_2ac02, FUN_2e46a, FUN_38cec
  */
 void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
 

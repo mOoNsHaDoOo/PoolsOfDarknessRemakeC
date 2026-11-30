@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_75cf2;
 extern volatile UBYTE DAT_75cf3;
-extern volatile ULONG DAT_75e2a;
-extern volatile ULONG DAT_76968;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
+extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_2aac8[];
 extern Player * volatile PartyList;
 
@@ -61,13 +61,13 @@ BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
   UBYTE bVar5;
   WORD p4;
   
-  bVar1 = FUN_495e4(p1);
+  bVar1 = CombatantSize(p1);
   p5 = (UWORD)bVar1;
   p4 = 0xff;
   p3_00 = p2 & 0xff;
-  cVar2 = FUN_495b8(p1);
+  cVar2 = CombatantY(p1);
   p2_00 = (WORD)cVar2;
-  cVar2 = FUN_4958c(p1);
+  cVar2 = CombatantX(p1);
   FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4,p5);
   bVar1 = DAT_76d44;
   if ((BYTE)p3 == '\0') {
@@ -80,7 +80,7 @@ BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
   if (bVar1 != 0) {
     bVar5 = 0;
     for (uVar4 = 1; (UBYTE)uVar4 <= bVar1; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-      if (*(UBYTE *)((&DAT_75e2a)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f) == bVar3) {
+      if (*(UBYTE *)((&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f) == bVar3) {
         bVar5++;
         FUN_3d4ca((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
                   ,4);
@@ -89,22 +89,22 @@ BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
     DAT_76d44 = bVar5;
   }
   for (uVar4 = 1; (UBYTE)uVar4 <= bVar5; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-    *(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)uVar4 + 3) = (&DAT_76c50)[uVar4 * 4];
+    *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar4 + 3) = (&DAT_76c50)[uVar4 * 4];
   }
   return bVar5;
 }
 
 /*
- * FUN_2aa5e   [$2aa5e, original module m2a854]
+ * ResetCombatTurn   [$2aa5e, original module m2a854]
  * called from: BeginCasting, DamagePlayer, FUN_13b8e, FUN_142c4, FUN_16b92, FUN_16f84, FUN_17372, FUN_1747c ...
  */
-BYTE FUN_2aa5e(Player *p1)
+BYTE ResetCombatTurn(Player *p1)
 
 {
   p1->turn->initiative = 0;
   p1->turn->spell = 0;
-  p1->turn->unk_009 = 0;
-  p1->turn->unk_008 = 0;
+  p1->turn->guarding = 0;
+  p1->turn->movement_left = 0;
   return 1;
 }
 
@@ -117,9 +117,9 @@ BYTE FUN_2aa90(Player *p1)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_2aa5e(p1);
-  if (p1->turn->unk_012 == 0) {
-    p1->turn->unk_009 = 1;
+  cVar1 = ResetCombatTurn(p1);
+  if (p1->turn->forced_flee == 0) {
+    p1->turn->guarding = 1;
     ShowStatus((LONG)LAB_2aac8 /* "Guarding" */);
   }
   return cVar1;

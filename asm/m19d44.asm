@@ -98,7 +98,7 @@ _LAB_19dd4:
 	move.w	d0,-(sp)
 	jsr	_ALV_70690(a4)                     ; far call -> _CastSpell
 	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	movea.l	d4,a0
 	move.b	d0,(a0)
 	lea	14(sp),sp

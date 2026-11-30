@@ -117,7 +117,7 @@
 	xref	_CurrentPlayer
 	xref	_DAT_757b0
 	xref	_DAT_757c6
-	xref	_DAT_757c8
+	xref	_MenuEntries
 	xref	_DAT_779d3
 	xref	_DAT_77b23
 
@@ -137,7 +137,7 @@ _FUN_3e76e:
 _LAB_3e77e:
 	move.w	#$ff,-(sp)
 	move.w	#$28,-(sp)
-	pea	_DAT_757c8(a4)
+	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	pea	_DAT_77b23(a4)
 	pea	_DAT_779d3(a4)
@@ -205,7 +205,7 @@ _LAB_3e830:
 _LAB_3e83c:
 	pea	-1(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_3e84a:
 	bra.w	_LAB_3e896
@@ -214,7 +214,7 @@ _LAB_3e84c:
 	beq.w	_LAB_3e860
 	pea	-1(a5)
 	move.w	#3,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_3e860:
 	bra.w	_LAB_3e896
@@ -223,7 +223,7 @@ _LAB_3e862:
 	beq.w	_LAB_3e874
 	pea	-1(a5)
 	move.w	#4,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 _LAB_3e874:
 	bra.w	_LAB_3e896
@@ -232,7 +232,7 @@ _LAB_3e876:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _FUN_37ed4
+	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	addq.w	#6,sp
 	bra.w	_LAB_3e896
 _LAB_3e888:

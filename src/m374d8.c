@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_71c12;
 extern volatile UBYTE DAT_71c3b;
 extern volatile UBYTE DAT_71c3c;
@@ -14,11 +15,10 @@ extern UBYTE * volatile DAT_734de;
 extern volatile LONG DAT_74f30;
 extern Player * volatile DAT_74f8a;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
 extern volatile BYTE DAT_75b12;
-extern volatile LONG DAT_75e2a;
 extern volatile BYTE DAT_772b6;
 extern __far BYTE LAB_38374[];
+extern volatile UBYTE MenuEntries;
 
 /*
  * FUN_374d8   [$374d8, original module m374d8]
@@ -146,7 +146,7 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
   FUN_37608((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
   (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
   (*(UWORD *)((UBYTE *)frame_ + 2)) = (UWORD)(UBYTE)(&DAT_71c3b)
-                         [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
+                         [(ULONG)*(UBYTE *)(Combatants + 9 +
                                           (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
   if ((*(WORD *)((UBYTE *)frame_ + 36)) < (*(WORD *)((UBYTE *)frame_ + 34))) {
     (*(WORD *)((UBYTE *)frame_ + 4)) = (*(WORD *)((UBYTE *)frame_ + 34));
@@ -155,14 +155,13 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
     (*(WORD *)((UBYTE *)frame_ + 4)) = (*(WORD *)((UBYTE *)frame_ + 36));
   }
   (*(UWORD *)((UBYTE *)frame_ + 6)) = (UWORD)(UBYTE)(&DAT_71c3b)
-                         [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
+                         [(ULONG)*(UBYTE *)(Combatants + 9 +
                                           (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
   FUN_37608((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
-  while (((*(BYTE *)(DAT_75e2a + 8) != '\0' ||
+  while (((*(BYTE *)(Combatants + 8) != '\0' ||
           ((WORD)(UWORD)(UBYTE)(&DAT_71c3c)
-                            [(ULONG)*(UBYTE *)(DAT_75e2a + 9 +
-                                             (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32) * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))
-          ) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
+                            [(ULONG)*(UBYTE *)(Combatants + 9 + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32)
+                             * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
     FUN_3766e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
     cVar2 = FUN_3766e((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
     if (cVar2 == '\0') {
@@ -177,37 +176,37 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 }
 
 /*
- * FUN_37ed4   [$37ed4, original module m374d8]
- * called from: DropItemToVault, FUN_1120c, FUN_115b0, FUN_12566, FUN_13f6c, FUN_14722, FUN_1a252, FUN_1a518 ...
+ * MenuAddEntry   [$37ed4, original module m374d8]
+ * called from: AppraiseGems, DropItemToVault, FUN_1120c, FUN_115b0, FUN_12566, FUN_13f6c, FUN_14722, FUN_1a252 ...
  */
-LONG FUN_37ed4(WORD p1,UBYTE *p2)
+LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
 {
   UBYTE bVar1;
   
   if (*p2 == '\0') {
-    SetMem(&DAT_757c8,0x28,0xff);
+    SetMem(&MenuEntries,0x28,0xff);
   }
   bVar1 = *p2;
-  (&DAT_757c8)[(ULONG)bVar1 * 2] = (UBYTE)p1;
+  (&MenuEntries)[(ULONG)bVar1 * 2] = (UBYTE)p1;
   *p2 = *p2 + 1;
   return (ULONG)bVar1 * 2;
 }
 
 /*
- * FUN_37f0a   [$37f0a, original module m374d8]
+ * MenuInitEntries   [$37f0a, original module m374d8]
  * called from: AskYesNo, FUN_10ef6, FUN_1153c, FUN_11722, FUN_12cda, FUN_142c4, FUN_1a518, FUN_2121e ...
  */
-void FUN_37f0a(WORD p1)
+void MenuInitEntries(WORD p1)
 
 {
   ULONG uVar1;
   UBYTE bVar2;
   
-  SetMem(&DAT_757c8,0x28,0xff);
+  SetMem(&MenuEntries,0x28,0xff);
   uVar1 = 0;
   while (bVar2 = (UBYTE)uVar1, bVar2 <= (UBYTE)p1) {
-    (&DAT_757c8)[uVar1 * 2] = bVar2;
+    (&MenuEntries)[uVar1 * 2] = bVar2;
     uVar1 = (ULONG)(UBYTE)(bVar2 + 1);
   }
   return;
@@ -291,7 +290,7 @@ WORD FUN_381d0(UBYTE *p1)
 
 /*
  * ClearStatusLine   [$381ee, original module m374d8]
- * called from: AskStopResting, FUN_12566, FUN_13b8e, FUN_16506, FUN_27090, FUN_2d460, FUN_2dbf8, FUN_2ebc0 ...
+ * called from: AppraiseGems, AskStopResting, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, FUN_12566, FUN_13b8e, FUN_16506 ...
  */
 void ClearStatusLine(void)
 
@@ -335,14 +334,14 @@ void FUN_38276(void)
 
 /*
  * AskYesNo   [$38292, original module m374d8]
- * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CastSpell, DropItemToVault, FUN_12566, FUN_14190, FUN_142c4 ...
+ * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CastSpell, DropItemToVault, EclPartySurprise, FUN_12566, FUN_14190 ...
  */
 BYTE AskYesNo(UBYTE *p1)
 
 {
   UBYTE bVar1;
   
-  FUN_37f0a(1);
+  MenuInitEntries(1);
   do {
     bVar1 = ChooseMenu((LONG)p1,DAT_734de,1,(WORD)DAT_772b6);
     if (DAT_757c6 != '\0') {

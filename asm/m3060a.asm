@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_30686
+	xdef	_EclProtection
 	xdef	_LAB_308c4
 	xdef	_LAB_30912
-	xref	_FUN_3060a
-	xref	_FUN_3062a
-	xref	_FUN_30680
+	xref	_EclSurprise
+	xref	_EclParlay
+	xref	_EclEncounterMenu
 	xref	_FUN_307ca
 	xref	_FUN_307cc
 	xref	_FUN_3084e
@@ -30,25 +30,25 @@
 
 	section	text,code
 
-; _FUN_3060a [$3060a-$3062a] is implemented in C (src/)
+; _EclSurprise [$3060a-$3062a] is implemented in C (src/)
 
-; _FUN_3062a [$3062a-$30680] is implemented in C (src/)
+; _EclParlay [$3062a-$30680] is implemented in C (src/)
 
-; _FUN_30680 [$30680-$30686] is implemented in C (src/)
+; _EclEncounterMenu [$30680-$30686] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_30686   [$30686]
-; called from: _FUN_2fdfa
+; _EclProtection   [$30686]
+; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_30686:
+_EclProtection:
 	link.w	a5,#$ffa6
 	movem.l	d2-d6/a2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _FUN_20208
+	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
 	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
 	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _FUN_20324
+	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d2
 	cmpi.b	#$b,d2
 	addq.w	#4,sp

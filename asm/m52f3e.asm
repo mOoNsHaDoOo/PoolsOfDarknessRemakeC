@@ -9,11 +9,11 @@
 	xdef	_FUN_54178
 	xdef	_FUN_5417a
 	xref	_FUN_52f3e
-	xref	_FUN_52f4e
+	xref	_CloseDisplay
 	xref	_FUN_52f8e
 	xref	_FUN_52f98
-	xref	_FUN_52f9c
-	xref	_FUN_52fe0
+	xref	_SwapScreens
+	xref	_ShowFrontScreen
 	xref	_FUN_53000
 	xref	_FUN_5320a
 	xref	_FUN_53214
@@ -23,11 +23,11 @@
 	xref	_FUN_533d8
 	xref	_FUN_5341e
 	xref	_FillRect
-	xref	_FUN_53760
-	xref	_FUN_537ce
+	xref	_SetPen
+	xref	_DrawRect
 	xref	_FUN_537f8
 	xref	_FUN_53804
-	xref	_FUN_539f4
+	xref	_ScrollArea
 	xref	_FUN_53b3a
 	xref	_FUN_53d88
 	xref	_FUN_53dee
@@ -47,7 +47,7 @@
 	xref	_FUN_54008
 	xref	_FUN_5404a
 	xref	_FUN_54116
-	xref	_FUN_5439a
+	xref	_OpenTimer
 	xref	_DAT_738e2
 	xref	_DAT_73a0c
 	xref	_DAT_73a0d
@@ -69,15 +69,15 @@
 
 ; _FUN_52f3e [$52f3e-$52f4e] is implemented in C (src/)
 
-; _FUN_52f4e [$52f4e-$52f8e] is implemented in C (src/)
+; _CloseDisplay [$52f4e-$52f8e] is implemented in C (src/)
 
 ; _FUN_52f8e [$52f8e-$52f98] is implemented in C (src/)
 
 ; _FUN_52f98 [$52f98-$52f9c] is implemented in C (src/)
 
-; _FUN_52f9c [$52f9c-$52fe0] is implemented in C (src/)
+; _SwapScreens [$52f9c-$52fe0] is implemented in C (src/)
 
-; _FUN_52fe0 [$52fe0-$53000] is implemented in C (src/)
+; _ShowFrontScreen [$52fe0-$53000] is implemented in C (src/)
 
 ; _FUN_53000 [$53000-$5320a] is implemented in C (src/)
 
@@ -276,15 +276,15 @@ _LAB_5364a:
 
 ; _FillRect [$53650-$53760] is implemented in C (src/)
 
-; _FUN_53760 [$53760-$537ce] is implemented in C (src/)
+; _SetPen [$53760-$537ce] is implemented in C (src/)
 
-; _FUN_537ce [$537ce-$537f8] is implemented in C (src/)
+; _DrawRect [$537ce-$537f8] is implemented in C (src/)
 
 ; _FUN_537f8 [$537f8-$53804] is implemented in C (src/)
 
 ; _FUN_53804 [$53804-$539f4] is implemented in C (src/)
 
-; _FUN_539f4 [$539f4-$53b3a] is implemented in C (src/)
+; _ScrollArea [$539f4-$53b3a] is implemented in C (src/)
 
 ; _FUN_53b3a [$53b3a-$53d88] is implemented in C (src/)
 
@@ -626,6 +626,6 @@ _LAB_54394:
 	movem.l	(sp)+,d2-d7/a2-a3
 	rts
 
-; _FUN_5439a [$5439a-$54416] is implemented in C (src/)
+; _OpenTimer [$5439a-$54416] is implemented in C (src/)
 
 	end

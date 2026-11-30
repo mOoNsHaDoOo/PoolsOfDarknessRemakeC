@@ -16,7 +16,6 @@ extern volatile BYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_76ad4;
-extern volatile WORD DAT_76ea4;
 extern volatile BYTE DAT_76eab;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76eee;
@@ -33,41 +32,42 @@ extern volatile UBYTE DAT_772b8;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_77433;
-extern volatile BYTE DAT_7759e;
 extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
 extern volatile BYTE DAT_779cc;
 extern volatile UBYTE DAT_77ae1;
 extern volatile UBYTE DAT_77ae2;
+extern volatile UBYTE EclOpcode;
+extern volatile UWORD EclPC;
 extern Player * volatile PartyList;
 
 /*
- * FUN_2ed08   [$2ed08, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclClearMonsters   [$2ed08, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2ed08(void)
+void EclClearMonsters(void)
 
 {
-  DAT_76ea4++;
+  EclPC++;
   FUN_2b982();
   return;
 }
 
 /*
- * FUN_2ed12   [$2ed12, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclCheckParty   [$2ed12, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2ed12(void)
+void EclCheckParty(void)
 
 {
-  FUN_20208(6);
+  EclReadOperands(6);
   if (DAT_76eab == 1) {
     FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   }
   else {
-    FUN_20324(1);
+    EclEvalOperand(1);
   }
-  FUN_20324(2);
+  EclEvalOperand(2);
   FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   FUN_20714((UWORD)DAT_76eef,(UWORD)DAT_76f30);
   FUN_20714((UWORD)DAT_76ef0,(UWORD)DAT_76f31);
@@ -78,10 +78,10 @@ void FUN_2ed12(void)
 }
 
 /*
- * FUN_2edae   [$2edae, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclCombat   [$2edae, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2edae(void)
+void EclCombat(void)
 
 {
   UBYTE uVar1;
@@ -91,7 +91,7 @@ void FUN_2edae(void)
   uVar1 = DAT_7695a;
   DAT_77936 = 0;
   DAT_7695a = 0;
-  DAT_76ea4++;
+  EclPC++;
   bVar3 = true;
   DAT_77433 = 1;
   if (DAT_779cc == '\0') {
@@ -139,10 +139,10 @@ void FUN_2edae(void)
 }
 
 /*
- * FUN_2eef8   [$2eef8, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclOnGoto   [$2eef8, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2eef8(void)
+void EclOnGoto(void)
 
 {
   UBYTE bVar1;
@@ -151,17 +151,17 @@ void FUN_2eef8(void)
   UBYTE bVar4;
   
   bVar1 = false;
-  FUN_20208(2);
-  bVar2 = FUN_20324(1);
-  bVar3 = FUN_20324(2);
-  DAT_76ea4 = DAT_76ea4 + -1;
-  FUN_20208((UWORD)bVar3);
+  EclReadOperands(2);
+  bVar2 = EclEvalOperand(1);
+  bVar3 = EclEvalOperand(2);
+  EclPC = EclPC + -1;
+  EclReadOperands((UWORD)bVar3);
   bVar4 = 0;
   while ((bVar4 < bVar3 && (!bVar1))) {
     if (bVar2 == bVar4) {
-      if (DAT_7759e == '%') {
-        DAT_76ea4 = FUN_20714((UWORD)(UBYTE)(&DAT_76eec)[(WORD)(UWORD)bVar4],
-                                 (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
+      if (EclOpcode == '%') {
+        EclPC = FUN_20714((UWORD)(UBYTE)(&DAT_76eec)[(WORD)(UWORD)bVar4],
+                          (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
       }
       else {
         FUN_2147e(bVar4 + 1);
@@ -176,10 +176,10 @@ void FUN_2eef8(void)
 }
 
 /*
- * FUN_2f0d6   [$2f0d6, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclRob   [$2f0d6, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2f0d6(void)
+void EclRob(void)
 
 {
   BYTE cVar1;
@@ -187,10 +187,10 @@ void FUN_2f0d6(void)
   UBYTE bVar3;
   Player *p2;
   
-  FUN_20208(3);
-  cVar1 = FUN_20324(1);
-  bVar2 = FUN_20324(2);
-  bVar3 = FUN_20324(3);
+  EclReadOperands(3);
+  cVar1 = EclEvalOperand(1);
+  bVar2 = EclEvalOperand(2);
+  bVar3 = EclEvalOperand(3);
   if (cVar1 == '\0') {
     FUN_215bc(100 - (UWORD)bVar2,CurrentPlayer);
     FUN_21616((UWORD)bVar3,CurrentPlayer);
@@ -205,10 +205,10 @@ void FUN_2f0d6(void)
 }
 
 /*
- * FUN_2f156   [$2f156, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclFindItem   [$2f156, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2f156(void)
+void EclFindItem(void)
 
 {
   UBYTE bVar1;
@@ -216,9 +216,9 @@ void FUN_2f156(void)
   Item *pIVar3;
   Player *pPVar4;
   
-  FUN_20208(1);
+  EclReadOperands(1);
   bVar1 = false;
-  bVar2 = FUN_20324(1);
+  bVar2 = EclEvalOperand(1);
   SetMem(&DAT_772c0,6,0);
   DAT_772c1 = 1;
   pPVar4 = PartyList;
@@ -238,22 +238,22 @@ void FUN_2f156(void)
 }
 
 /*
- * FUN_2f1c0   [$2f1c0, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclDelay   [$2f1c0, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2f1c0(void)
+void EclDelay(void)
 
 {
-  DAT_76ea4++;
+  EclPC++;
   FUN_3d7d0(600);
   return;
 }
 
 /*
- * FUN_2f1d0   [$2f1d0, original module m2ed08]
- * called from: FUN_2fdfa
+ * EclDamage   [$2f1d0, original module m2ed08]
+ * called from: EclDispatch
  */
-void FUN_2f1d0(void)
+void EclDamage(void)
 
 {
   Player *pPVar1;
@@ -273,12 +273,12 @@ void FUN_2f1d0(void)
   
   pPVar1 = CurrentPlayer;
   pPVar11 = PartyList;
-  FUN_20208(5);
-  bVar3 = FUN_20324(1);
-  bVar4 = FUN_20324(2);
-  bVar5 = FUN_20324(3);
-  bVar6 = FUN_20324(4);
-  bVar7 = FUN_20324(5);
+  EclReadOperands(5);
+  bVar3 = EclEvalOperand(1);
+  bVar4 = EclEvalOperand(2);
+  bVar5 = EclEvalOperand(3);
+  bVar6 = EclEvalOperand(4);
+  bVar7 = EclEvalOperand(5);
   sVar2 = RollDice((UWORD)bVar4,(UWORD)bVar5);
   p1 = (UWORD)bVar6 + sVar2;
   bVar10 = bVar3 & 0x10;

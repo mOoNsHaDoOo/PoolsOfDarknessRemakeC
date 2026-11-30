@@ -16,10 +16,10 @@ extern UBYTE * volatile DAT_7571c;
 extern UBYTE * volatile DAT_77f86;
 
 /*
- * FUN_571ca   [$571ca, original module m5709c]
+ * CloseAudio   [$571ca, original module m5709c]
  * called from: FUN_3fa6c, FUN_571da
  */
-void FUN_571ca(void)
+void CloseAudio(void)
 
 {
   FUN_5726e();
@@ -44,7 +44,7 @@ void FUN_571da(void)
     }
     iVar1++;
   } while (iVar1 < 4);
-  FUN_571ca();
+  CloseAudio();
   FreeMem(DAT_7571c,0x12);
   FreeMem(DAT_75718,0x36);
   FreeMem(DAT_75714,0x6c);

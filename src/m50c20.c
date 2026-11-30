@@ -18,7 +18,7 @@ extern __far BYTE LAB_50d20[];
 
 /*
  * FUN_50c20   [$50c20, original module m50c20]
- * called from: FUN_50c58
+ * called from: InitBlockMemory
  */
 LONG FUN_50c20(LONG p1,LONG p2)
 
@@ -31,7 +31,7 @@ LONG FUN_50c20(LONG p1,LONG p2)
 
 /*
  * FUN_50c3c   [$50c3c, original module m50c20]
- * called from: FUN_50c58
+ * called from: InitBlockMemory
  */
 LONG FUN_50c3c(LONG p1,LONG p2)
 
@@ -43,10 +43,10 @@ LONG FUN_50c3c(LONG p1,LONG p2)
 }
 
 /*
- * FUN_50c58   [$50c58, original module m50c20]
+ * InitBlockMemory   [$50c58, original module m50c20]
  * called from: FUN_4e220
  */
-void FUN_50c58(WORD p1,WORD p2)
+void InitBlockMemory(WORD p1,WORD p2)
 
 {
   LONG lVar1;

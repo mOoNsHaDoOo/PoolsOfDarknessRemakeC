@@ -33,7 +33,7 @@ WORD FUN_33fc6(void)
   uVar1 = DAT_779c1;
   DAT_779c1 = 1;
   do {
-    FUN_37f0a(1);
+    MenuInitEntries(1);
     bVar2 = ChooseMenu(DAT_73492,DAT_734e6,1,0);
     if (DAT_757c6 != '\0') {
       if (bVar2 == 0x1b) {
@@ -405,8 +405,8 @@ BYTE FUN_3516c(void)
       } while (lVar1 != 0);
       return 1;
     }
-    FUN_37f0a(1);
-    FUN_52fe0();
+    MenuInitEntries(1);
+    ShowFrontScreen();
     cVar2 = ChooseMenu((LONG)LAB_351cc /* "Please insert disk 3." */,"Ok Exit",0,0);
   } while (cVar2 != 1);
   return '\0';

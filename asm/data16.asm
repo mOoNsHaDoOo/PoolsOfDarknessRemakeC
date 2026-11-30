@@ -123,7 +123,7 @@
 	xdef	_DAT_757c0
 	xdef	_DAT_757c2
 	xdef	_DAT_757c6
-	xdef	_DAT_757c8
+	xdef	_MenuEntries
 	xdef	_DAT_757c9
 	xdef	_DAT_757ca
 	xdef	_DAT_757ee
@@ -367,7 +367,7 @@ _DAT_757c2:
 	ds.b	4
 _DAT_757c6:
 	ds.b	2
-_DAT_757c8:
+_MenuEntries:
 	ds.b	1
 _DAT_757c9:
 	ds.b	1

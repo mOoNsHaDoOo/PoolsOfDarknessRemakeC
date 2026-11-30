@@ -245,7 +245,7 @@ _LAB_25ea4:
 	pea	_LAB_260ee(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	move.b	#1,-1(a5)
 	lea	12(sp),sp
 	bra.w	_LAB_26080

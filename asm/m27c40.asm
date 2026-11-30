@@ -68,7 +68,7 @@
 
 ;----------------------------------------------------------------------
 ; _LoadGameMenu   [$27c40]
-; called from: $701a6, _FUN_273d8, _FUN_2fa9a
+; called from: $701a6, _EclProgram, _FUN_273d8
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _LoadGameMenu:

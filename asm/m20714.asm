@@ -6,20 +6,20 @@
 
 	xdef	_FUN_20726
 	xdef	_FUN_20794
-	xdef	_FUN_20ee0
+	xdef	_EclReadStringOperand
 	xdef	_LAB_21156
 	xdef	_LAB_2115b
 	xref	_FUN_20714
 	xref	_FUN_20748
 	xref	_FUN_207c6
 	xref	_FUN_20ae0
-	xref	_FUN_20cbc
+	xref	_EclReadVar
 	xref	_FUN_20e64
 	xref	_FUN_2101c
 	xref	_ALV_70bd0
 	xref	_PartyList
-	xref	_DAT_76ea4
-	xref	_DAT_76ea6
+	xref	_EclPC
+	xref	_EclCode
 	xref	_DAT_76f6e
 
 	section	text,code
@@ -28,7 +28,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_20726   [$20726]
-; called from: _FUN_20ee0
+; called from: _EclReadStringOperand
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_20726:
@@ -84,16 +84,16 @@ _LAB_207ba:
 
 ; _FUN_20ae0 [$20ae0-$20cbc] is implemented in C (src/)
 
-; _FUN_20cbc [$20cbc-$20e64] is implemented in C (src/)
+; _EclReadVar [$20cbc-$20e64] is implemented in C (src/)
 
 ; _FUN_20e64 [$20e64-$20ee0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_20ee0   [$20ee0]
-; called from: _FUN_20208
+; _EclReadStringOperand   [$20ee0]
+; called from: _EclReadOperands
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_20ee0:
+_EclReadStringOperand:
 	link.w	a5,#$fffe
 	movem.l	d2-d7,-(sp)
 	move.b	11(a5),d7
@@ -111,11 +111,11 @@ _LAB_20f06:
 	bcc.w	_LAB_20fda
 	cmpi.b	#4,d4
 	bcc.w	_LAB_20f2a
-	addq.w	#1,_DAT_76ea4(a4)
+	addq.w	#1,_EclPC(a4)
 	move.b	d3,d5
 	moveq	#0,d0
-	move.w	_DAT_76ea4(a4),d0
-	movea.l	_DAT_76ea6(a4),a0
+	move.w	_EclPC(a4),d0
+	movea.l	_EclCode(a4),a0
 	move.b	0(a0,d0.l),d3
 	addq.b	#1,d6
 _LAB_20f2a:

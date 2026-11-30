@@ -9,10 +9,10 @@ extern volatile LONG DAT_73e52;
 extern volatile LONG DAT_755f4;
 
 /*
- * FUN_56c70   [$56c70, original module m56aee_1]
+ * ScanDirNext   [$56c70, original module m56aee_1]
  * called from: FUN_4fcec
  */
-LONG FUN_56c70(void)
+LONG ScanDirNext(void)
 
 {
   LONG lVar1;

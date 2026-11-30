@@ -35,7 +35,7 @@
 	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_DAT_757ac
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_76d46
 	xref	_DAT_76d48
 	xref	_DAT_76d4a
@@ -56,10 +56,10 @@ _FUN_1b4a4:
 	movea.w	32(sp),a2
 	move.w	34(sp),d4
 	move.w	36(sp),d7
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	_DAT_76d48(a4),d2
 	sub.w	4(a0),d2
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	move.w	_DAT_76d46(a4),d5
 	sub.w	2(a0),d5
 	cmpa.w	#5,a2
@@ -328,11 +328,11 @@ _LAB_1bbac:
 	movea.l	_CurrentPlayer(a4),a2
 _LAB_1bbbe:
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	ext.w	d0
 	move.w	d0,-10(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	ext.w	d0
 	move.w	d0,-12(a5)
 	cmpi.b	#$22,d3
@@ -383,10 +383,10 @@ _LAB_1bc70:
 	move.l	a2,d0
 	beq.w	_LAB_1be24
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,-2(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,-3(a5)
 	tst.b	388(a2)
 	addq.w	#8,sp
@@ -551,11 +551,11 @@ _LAB_1be1e:
 	bra.w	_LAB_1bc70
 _LAB_1be24:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	ext.w	d0
 	move.w	d0,-18(a5)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	ext.w	d0
 	move.w	d0,-20(a5)
 	clr.w	-28(a5)

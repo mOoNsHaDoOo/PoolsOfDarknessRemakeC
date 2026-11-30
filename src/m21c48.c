@@ -21,7 +21,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_21c48   [$21c48, original module m21c48]
- * called from: FUN_2ef8a, FUN_30686
+ * called from: EclProtection, EclTreasure
  */
 void FUN_21c48(UBYTE *p1)
 
@@ -120,7 +120,7 @@ void FUN_21e06(Player *p1,WORD p2,LONG p3)
     if (p1->active == 0) {
       FUN_497c4(p1);
     }
-    FUN_2d4f0();
+    WaitShort();
     FUN_29ca6();
     if (DAT_75b12 != 5) {
       FUN_28e32(CurrentPlayer);
@@ -229,12 +229,12 @@ void FUN_21fee(UBYTE *p1,WORD p2)
             else {
               p3 = 1;
             }
-            bVar3 = FUN_495e4(p1_00);
+            bVar3 = CombatantSize(p1_00);
             p5 = (UWORD)bVar3;
             p4 = 0xff;
-            cVar2 = FUN_495b8(p1_00);
+            cVar2 = CombatantY(p1_00);
             p2_00 = (WORD)cVar2;
-            cVar2 = FUN_4958c(p1_00);
+            cVar2 = CombatantX(p1_00);
             FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
             for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
               cVar2 = CombatantIndex(*(Player **)p1);

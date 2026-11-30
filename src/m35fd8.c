@@ -44,7 +44,7 @@ void FUN_35fd8(UBYTE *p1,Player *p2)
   FUN_3d4ca((Player *)(p1 + 0x8d),(Player *)&p2->unk_08b,8);
   p2->effects = *(Effect **)(p1 + 0x96);
   p2->control = p1[0x9a];
-  FUN_3d4ca((Player *)(p1 + 0xa6),(Player *)&p2->w_04c,6);
+  FUN_3d4ca((Player *)(p1 + 0xa6),(Player *)&p2->platinum,6);
   FUN_3d4ca((Player *)(p1 + 0xac),(Player *)p2->level,8);
   p2->sex = p1[0xba];
   p2->alignment = p1[0xbb];
@@ -162,12 +162,12 @@ BYTE FUN_36310(WORD p1)
   }
   pIVar4 = DAT_74e24->items;
   DAT_74e24->items = (Item *)(LONG)iVar3;
-  sVar1 = FUN_55de2(p1,(LONG)DAT_74e24,0x194);
+  sVar1 = FileWrite(p1,(LONG)DAT_74e24,0x194);
   bVar5 = sVar1 != 0x194;
   DAT_74e24->items = pIVar4;
   pIVar4 = DAT_74e24->items;
   while ((pIVar4 != (Item *)0x0 && (!bVar5))) {
-    sVar1 = FUN_55de2(p1,(LONG)&pIVar4->type,0x14);
+    sVar1 = FileWrite(p1,(LONG)&pIVar4->type,0x14);
     bVar5 = sVar1 != 0x14;
     if ((!bVar5) && (pIVar4->type == 0x49)) {
       pIVar2 = pIVar4;
@@ -175,7 +175,7 @@ BYTE FUN_36310(WORD p1)
           DAT_757a2 = DAT_757a2 + 1) {
         if (!bVar5) {
           pIVar2 = pIVar2->contents;
-          sVar1 = FUN_55de2(p1,(LONG)&pIVar2->type,0x14);
+          sVar1 = FileWrite(p1,(LONG)&pIVar2->type,0x14);
           bVar5 = sVar1 != 0x14;
         }
       }
@@ -184,7 +184,7 @@ BYTE FUN_36310(WORD p1)
   }
   p2 = DAT_74e24->effects;
   while ((p2 != (Effect *)0x0 && (!bVar5))) {
-    sVar1 = FUN_55de2(p1,(LONG)p2,10);
+    sVar1 = FileWrite(p1,(LONG)p2,10);
     p2 = p2->next;
     bVar5 = sVar1 != 10;
   }

@@ -10,10 +10,10 @@
 	xdef	_FUN_54740
 	xdef	_FUN_547e6
 	xdef	_FUN_54890
-	xdef	_FUN_54bae
+	xdef	_InitMusicTimer
 	xref	_FUN_4f06a
 	xref	_FUN_53fc2
-	xref	_FUN_54462
+	xref	_CloseTimer
 	xref	_FUN_544d4
 	xref	_FUN_544da
 	xref	_FUN_5454a
@@ -85,7 +85,7 @@ _FUN_54424:
 	move.l	d1,d0
 	rts
 
-; _FUN_54462 [$54462-$54492] is implemented in C (src/)
+; _CloseTimer [$54462-$54492] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_54492   [$54492]
@@ -404,11 +404,11 @@ _LAB_5499e:
 ; _FUN_54a9a [$54a9a-$54bae] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_54bae   [$54bae]
-; called from: _FUN_54cd2
+; _InitMusicTimer   [$54bae]
+; called from: _StartMusicTask
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_54bae:
+_InitMusicTimer:
 	jsr	_FUN_5a44a
 	pea	($10003).l
 	pea	($28).w

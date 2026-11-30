@@ -40,9 +40,9 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
     if (cVar2 == '\0') {
       sVar9 = 8;
       sVar7 = 3;
-      cVar2 = FUN_495b8(p1);
+      cVar2 = CombatantY(p1);
       p2_00 = (WORD)cVar2;
-      cVar2 = FUN_4958c(p1);
+      cVar2 = CombatantX(p1);
       FUN_49334((WORD)cVar2,p2_00,sVar7,sVar9);
     }
     if ((BYTE)p2 == '\0') {
@@ -82,7 +82,7 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
     }
     FUN_2c5e8();
     if (bVar5 == 0) {
-      FUN_2d4f0();
+      WaitShort();
     }
   }
   else {

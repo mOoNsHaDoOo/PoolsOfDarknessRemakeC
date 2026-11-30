@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_71c2c;
 extern volatile UBYTE DAT_71c35;
 extern volatile UBYTE DAT_71dc7;
@@ -12,7 +13,6 @@ extern volatile BYTE DAT_75b12;
 extern volatile LONG DAT_75b8e;
 extern volatile UWORD DAT_75b92;
 extern volatile UBYTE DAT_75e25;
-extern volatile LONG DAT_75e2a;
 extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
@@ -62,9 +62,9 @@ BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
   WORD p4;
   
   p4 = 1;
-  cVar2 = FUN_495b8(p1);
+  cVar2 = CombatantY(p1);
   p3_00 = (WORD)cVar2;
-  cVar2 = FUN_4958c(p1);
+  cVar2 = CombatantX(p1);
   cVar2 = FUN_49ace(p1,(WORD)cVar2,p3_00,p4);
   if (cVar2 == '\0') {
     cVar2 = '\0';
@@ -100,7 +100,7 @@ void FUN_23cbe(void)
     for (uVar1 = 1; (UBYTE)uVar1 < 10; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
       if (*(BYTE *)(lVar2 + 0x12 + (LONG)(WORD)uVar1) != '\0') {
         *(UBYTE *)
-         (DAT_75e2a + 9 +
+         (Combatants + 9 +
          (LONG)((WORD)(BYTE)(&DAT_71c2c)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
                (WORD)*(BYTE *)(lVar2 + 0x1c)) +
          (LONG)((WORD)(BYTE)(&DAT_71c35)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
@@ -160,10 +160,10 @@ void FUN_23d4a(WORD p1)
             }
           }
           if (bVar4) {
-            *(UBYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) = 0x1f;
+            *(UBYTE *)(Combatants + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) = 0x1f;
           }
           else {
-            *(UBYTE *)(DAT_75e2a + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) =
+            *(UBYTE *)(Combatants + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) =
                  *(UBYTE *)(p1_00 + 8 + (LONG)(WORD)uVar5);
           }
         }

@@ -27,9 +27,9 @@ void FUN_42838(void)
   FUN_48f3e(0,0,(UWORD)bVar1);
   FUN_49ace(p1,(WORD)DAT_76c50,(WORD)DAT_76c51,0);
   uVar3 = 8;
-  cVar2 = FUN_495b8(p1);
+  cVar2 = CombatantY(p1);
   p2 = (WORD)cVar2;
-  cVar2 = FUN_4958c(p1);
+  cVar2 = CombatantX(p1);
   FUN_49334((WORD)cVar2,p2,(WORD)((ULONG)uVar3 >> 0x10),(WORD)uVar3);
   PlayerMessage(p1,"teleports",10,1);
   return;

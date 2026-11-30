@@ -538,7 +538,7 @@ _FUN_26a40:
 
 ;----------------------------------------------------------------------
 ; _FUN_26eea   [$26eea]
-; called from: $70188, _FUN_204da, _FUN_36598, _FUN_4bcf6, _FUN_4bd9a
+; called from: $70188, _FUN_204da, _FUN_4bcf6, _FUN_4bd9a, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte, 14(sp) ptr, 18(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_26eea:

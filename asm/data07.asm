@@ -52,8 +52,8 @@
 	xref	_FUN_53fcc
 	xref	_FUN_54008
 	xref	_FUN_54424
-	xref	_FUN_54cd2
-	xref	_FUN_54d6c
+	xref	_StartMusicTask
+	xref	_StopMusicTask
 	xref	_FUN_5507a
 	xref	_FUN_55110
 	xref	_FUN_5535e
@@ -62,7 +62,7 @@
 	xref	_FUN_5563a
 	xref	_FUN_55642
 	xref	_FUN_55b54
-	xref	_FUN_55b60
+	xref	_AllocBlock
 	xref	_FormatTo
 	xref	_FUN_55c96
 	xref	_FUN_55ce2
@@ -70,15 +70,15 @@
 	xref	_FUN_55d28
 	xref	_FUN_55d4c
 	xref	_FUN_55dd0
-	xref	_FUN_55de2
-	xref	_FUN_55e2e
+	xref	_FileWrite
+	xref	_FileSeek
 	xref	_FUN_55ee0
 	xref	_FUN_55fe2
 	xref	_FUN_55ffe
 	xref	_Abs
 	xref	_FUN_5606c
-	xref	_ReadFile
-	xref	_FUN_560c8
+	xref	_FileRead
+	xref	_FileReadLong
 	xref	_FUN_56262
 	xref	_FUN_56768
 	xref	_FUN_568da
@@ -90,9 +90,9 @@
 	xref	_FUN_56efa
 	xref	_FUN_56f02
 	xref	_FUN_56f08
-	xref	_FUN_5703e
+	xref	_OpenAudio
 	xref	_FUN_5709c
-	xref	_FUN_571ca
+	xref	_CloseAudio
 	xref	_FUN_571da
 	xref	_FUN_5726c
 	xref	_FUN_5726e
@@ -122,9 +122,9 @@ _ALV_709f6:
 _ALV_709fc:
 	jmp	_FUN_54424
 _ALV_70a02:
-	jmp	_FUN_54cd2
+	jmp	_StartMusicTask
 _ALV_70a08:
-	jmp	_FUN_54d6c
+	jmp	_StopMusicTask
 _ALV_70a0e:
 	jmp	_FUN_5507a
 _ALV_70a14:
@@ -142,7 +142,7 @@ _ALV_70a32:
 _ALV_70a38:
 	jmp	_FUN_55b54
 _ALV_70a3e:
-	jmp	_FUN_55b60
+	jmp	_AllocBlock
 _ALV_70a44:
 	jmp	_FormatTo
 _ALV_70a4a:
@@ -158,9 +158,9 @@ _ALV_70a62:
 _ALV_70a68:
 	jmp	_FUN_55dd0
 _ALV_70a6e:
-	jmp	_FUN_55de2
+	jmp	_FileWrite
 _ALV_70a74:
-	jmp	_FUN_55e2e
+	jmp	_FileSeek
 _ALV_70a7a:
 	jmp	_FUN_55ee0
 _ALV_70a80:
@@ -172,9 +172,9 @@ _ALV_70a8c:
 _ALV_70a92:
 	jmp	_FUN_5606c
 _ALV_70a98:
-	jmp	_ReadFile
+	jmp	_FileRead
 _ALV_70a9e:
-	jmp	_FUN_560c8
+	jmp	_FileReadLong
 _ALV_70aa4:
 	jmp	_FUN_56262
 _ALV_70aaa:
@@ -198,11 +198,11 @@ _ALV_70ada:
 _ALV_70ae0:
 	jmp	_FUN_56f08
 _ALV_70ae6:
-	jmp	_FUN_5703e
+	jmp	_OpenAudio
 _ALV_70aec:
 	jmp	_FUN_5709c
 _ALV_70af2:
-	jmp	_FUN_571ca
+	jmp	_CloseAudio
 _ALV_70af8:
 	jmp	_FUN_571da
 _ALV_70afe:

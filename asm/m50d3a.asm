@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_50d3a
+	xdef	_FreeBlockMemory
 	xdef	_FUN_50d58
 	xref	_FUN_512a4
 	xref	_FUN_51834
@@ -29,11 +29,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_50d3a   [$50d3a]
+; _FreeBlockMemory   [$50d3a]
 ; called from: _FUN_4e276
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_50d3a:
+_FreeBlockMemory:
 	clr.l	-(sp)
 	jsr	_FUN_512a4
 	move.l	_DAT_752b6(a4),d0

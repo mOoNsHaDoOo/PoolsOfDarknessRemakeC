@@ -13,7 +13,7 @@ extern __far BYTE LAB_3db30[];
 
 /*
  * FUN_3dad4   [$3dad4, original module m3dad4]
- * called from: FUN_20192, FUN_2e46a, FUN_2edae, FUN_36a78, FUN_3db3a
+ * called from: EclCombat, FUN_20192, FUN_2e46a, FUN_36a78, FUN_3db3a
  */
 void FUN_3dad4(WORD p1)
 

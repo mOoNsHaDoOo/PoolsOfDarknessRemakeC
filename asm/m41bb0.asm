@@ -21,7 +21,7 @@
 	xref	_DAT_71c3a
 	xref	_CurrentPlayer
 	xref	_DAT_757ac
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c53
@@ -40,11 +40,11 @@ _FUN_41bb0:
 	move.w	#$14,-(sp)
 	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	ext.w	d0
 	move.w	d0,-8(a5)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	ext.w	d0
 	move.w	d0,-10(a5)
 	move.b	_DAT_76c50(a4),d0
@@ -281,7 +281,7 @@ _FUN_41e5a:
 	moveq	#0,d0
 	move.b	-1(a5),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d0.l),a2
 	clr.w	-(sp)
 	move.w	#4,-(sp)

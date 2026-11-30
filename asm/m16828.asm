@@ -226,7 +226,7 @@ _LAB_16d68:
 	movea.l	64(a2),a0
 	clr.b	22(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	move.b	d0,d2
 	addq.w	#4,sp
 	bra.w	_LAB_16e64
@@ -349,7 +349,7 @@ _LAB_16e8a:
 	lea	16(sp),sp
 	bne.w	_LAB_16ec6
 	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	move.b	d0,d2
 	addq.w	#4,sp
 	bra.w	_LAB_16f0c
@@ -374,7 +374,7 @@ _LAB_16ee4:
 	beq.w	_LAB_16f00
 _LAB_16ef6:
 	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	move.b	d0,d2
 	addq.w	#4,sp
 _LAB_16f00:

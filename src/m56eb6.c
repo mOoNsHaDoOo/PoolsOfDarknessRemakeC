@@ -69,7 +69,7 @@ BYTE FUN_56efa(void)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_59efc();
+  cVar1 = KeyPressed();
   return cVar1;
 }
 
@@ -82,7 +82,7 @@ WORD FUN_56f02(void)
 {
   WORD sVar1;
   
-  sVar1 = FUN_59f68();
+  sVar1 = GetKey();
   return sVar1;
 }
 
@@ -101,7 +101,7 @@ BYTE FUN_56f08(void)
 
 /*
  * FUN_56f10   [$56f10, original module m56eb6]
- * called from: FUN_5703e
+ * called from: OpenAudio
  */
 void FUN_56f10(void)
 
@@ -135,10 +135,10 @@ void FUN_56f10(void)
 }
 
 /*
- * FUN_5703e   [$5703e, original module m56eb6]
+ * OpenAudio   [$5703e, original module m56eb6]
  * called from: FUN_3fa40, FUN_5709c
  */
-void FUN_5703e(void)
+void OpenAudio(void)
 
 {
   *(UBYTE *)(DAT_77f86 + 9) = 0x7f;

@@ -11,10 +11,10 @@ extern volatile LONG DAT_755e0;
 extern volatile LONG DAT_755e4;
 
 /*
- * FUN_54cd2   [$54cd2, original module m54cd2]
- * called from: FUN_3fcf4, FUN_5439a
+ * StartMusicTask   [$54cd2, original module m54cd2]
+ * called from: FUN_3fcf4, OpenTimer
  */
-void FUN_54cd2(void)
+void StartMusicTask(void)
 
 {
   LONG lVar1;
@@ -30,6 +30,6 @@ void FUN_54cd2(void)
   *(BYTE **)(DAT_755e4 + 10) = "Music.task";
   DAT_755da = 1;
   DAT_755db = 1;
-  AddTask(DAT_755e4,(LONG)FUN_54bae,0);
+  AddTask(DAT_755e4,(LONG)InitMusicTimer,0);
   return;
 }

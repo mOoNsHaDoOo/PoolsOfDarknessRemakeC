@@ -32,7 +32,7 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
     DAT_74e2c = "/Secret Drawer/SAVE";
     cVar2 = FUN_4fbaa(0,(LONG)LAB_354d2 /* "/Secret Drawer/SAVE" */,p1,1,0);
     if (cVar2 == '\0') {
-      FUN_37f0a(1);
+      MenuInitEntries(1);
       cVar2 = ChooseMenu((LONG)LAB_354e6 /* "Place Secret save disk in DF0:" */,"Ok Exit",0,0);
       if (cVar2 == 1) {
         return;

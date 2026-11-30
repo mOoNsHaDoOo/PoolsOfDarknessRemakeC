@@ -23,11 +23,11 @@ void FUN_4e220(WORD p1,UBYTE *p2,WORD p3,WORD p4)
   FUN_52f3e();
   FUN_4ef9e();
   FUN_59b56();
-  FUN_5439a();
-  FUN_5a114();
+  OpenTimer();
+  OpenConsole();
   FUN_4e436();
   FUN_4e4c6(0xf);
-  FUN_50c58(p3,p4);
+  InitBlockMemory(p3,p4);
   FUN_51952();
   FUN_4fd7e();
   return;
@@ -205,7 +205,7 @@ void FUN_4e440(void)
 
 /*
  * FUN_4e494   [$4e494, original module m4e220]
- * called from: FUN_2d53c, FUN_2f7ec, FUN_52d44, PlayTitleIntro
+ * called from: FUN_2d53c, FUN_2f7ec, OpenDisplay, PlayTitleIntro
  */
 void FUN_4e494(WORD p1)
 
@@ -324,8 +324,8 @@ void ShowError(LONG p1,...)
   do {
     cVar3 = FUN_4e29c();
   } while (cVar3 == '\0');
-  cVar3 = FUN_59efc();
-  if ((cVar3 != '\0') && (sVar1 = FUN_59f68(), sVar1 == 0x71)) {
+  cVar3 = KeyPressed();
+  if ((cVar3 != '\0') && (sVar1 = GetKey(), sVar1 == 0x71)) {
     FUN_4e276();
     FUN_5ab88(1);
   }

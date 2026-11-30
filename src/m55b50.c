@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG DAT_73e2e;
 extern ULONG * volatile DAT_73e4e;
 extern volatile UWORD DAT_75700;
 extern volatile LONG DAT_75702;
 extern UBYTE * volatile DAT_75706;
+extern volatile ULONG FileHandles;
 extern __far BYTE LAB_55c70[];
 extern __far BYTE LAB_56924[];
 extern __far BYTE LAB_56ae8[];
@@ -23,15 +23,15 @@ LONG FUN_55b54(WORD p1)
 {
   LONG lVar1;
   
-  lVar1 = FUN_55b60((LONG)p1);
+  lVar1 = AllocBlock((LONG)p1);
   return lVar1;
 }
 
 /*
- * FUN_55b60   [$55b60, original module m55b50]
+ * AllocBlock   [$55b60, original module m55b50]
  * called from: FUN_3fc3e, FUN_4fddc, FUN_55b54
  */
-LONG FUN_55b60(LONG p1)
+LONG AllocBlock(LONG p1)
 
 {
   LONG lVar1;
@@ -53,10 +53,10 @@ LONG FUN_55b60(LONG p1)
 }
 
 /*
- * FUN_55bb0   [$55bb0, original module m55b50]
- * called from: FUN_52f4e
+ * FreeAllBlocks   [$55bb0, original module m55b50]
+ * called from: CloseDisplay
  */
-void FUN_55bb0(void)
+void FreeAllBlocks(void)
 
 {
   ULONG *puVar1;
@@ -96,9 +96,9 @@ void FUN_55c06(WORD p1)
 }
 
 /*
- * FUN_55c38   [$55c38, original module m55b50]
+ * DebugPrintf   [$55c38, original module m55b50]
  */
-void FUN_55c38(LONG p1,...)
+void DebugPrintf(LONG p1,...)
 
 {
   WORD sVar1;
@@ -249,15 +249,15 @@ void FUN_55d4c(UBYTE *p1)
 void FUN_55d6e(WORD p1)
 
 {
-  FUN_55d7c((WORD)(BYTE)p1);
+  PutChar((WORD)(BYTE)p1);
   return;
 }
 
 /*
- * FUN_55d7c   [$55d7c, original module m55b50]
+ * PutChar   [$55d7c, original module m55b50]
  * called from: FUN_55d6e
  */
-void FUN_55d7c(WORD p1)
+void PutChar(WORD p1)
 
 {
   LONG p1_00;
@@ -272,16 +272,16 @@ void FUN_55d7c(WORD p1)
 }
 
 /*
- * FUN_55d94   [$55d94, original module m55b50]
+ * FileOpenNew   [$55d94, original module m55b50]
  * called from: FUN_4f84c
  */
-WORD FUN_55d94(LONG p1)
+WORD FileOpenNew(LONG p1)
 
 {
   WORD sVar2;
   LONG lVar1;
   
-  sVar2 = FUN_55a6c();
+  sVar2 = FreeFileSlot();
   if (sVar2 < 0) {
     sVar2 = -1;
   }
@@ -291,7 +291,7 @@ WORD FUN_55d94(LONG p1)
       sVar2 = -1;
     }
     else {
-      (&DAT_73e2e)[sVar2] = lVar1;
+      (&FileHandles)[sVar2] = lVar1;
     }
   }
   return sVar2;
@@ -304,37 +304,37 @@ WORD FUN_55d94(LONG p1)
 LONG FUN_55dd0(WORD p1)
 
 {
-  return (&DAT_73e2e)[p1];
+  return (&FileHandles)[p1];
 }
 
 /*
- * FUN_55de2   [$55de2, original module m55b50]
+ * FileWrite   [$55de2, original module m55b50]
  * called from: FUN_36310, FUN_370b8, FUN_4da5e
  */
-WORD FUN_55de2(WORD p1,LONG p2,WORD p3)
+WORD FileWrite(WORD p1,LONG p2,WORD p3)
 
 {
   LONG lVar1;
   
-  lVar1 = Write((&DAT_73e2e)[p1],p2,(LONG)p3);
+  lVar1 = Write((&FileHandles)[p1],p2,(LONG)p3);
   return (WORD)lVar1;
 }
 
 /*
- * FUN_55e06   [$55e06, original module m55b50]
+ * FileSeekRecord   [$55e06, original module m55b50]
  */
-void FUN_55e06(WORD p1,WORD p2)
+void FileSeekRecord(WORD p1,WORD p2)
 
 {
-  Seek((&DAT_73e2e)[p1],(LONG)p2 << 7,-1);
+  Seek((&FileHandles)[p1],(LONG)p2 << 7,-1);
   return;
 }
 
 /*
- * FUN_55e2e   [$55e2e, original module m55b50]
+ * FileSeek   [$55e2e, original module m55b50]
  * called from: FUN_2c020, FUN_35270, FUN_36b78, FUN_370b8, FUN_51328, FUN_51db6, FUN_51e4e
  */
-LONG FUN_55e2e(WORD p1,LONG p2,WORD p3)
+LONG FileSeek(WORD p1,LONG p2,WORD p3)
 
 {
   LONG lVar1;
@@ -348,27 +348,27 @@ LONG FUN_55e2e(WORD p1,LONG p2,WORD p3)
   else if (p3 == 2) {
     p3 = 1;
   }
-  lVar1 = Seek((&DAT_73e2e)[p1],p2,(LONG)p3);
+  lVar1 = Seek((&FileHandles)[p1],p2,(LONG)p3);
   if (lVar1 < 0) {
     lVar1 = -1;
   }
   else {
-    lVar1 = Seek((&DAT_73e2e)[p1],0,0);
+    lVar1 = Seek((&FileHandles)[p1],0,0);
   }
   return lVar1;
 }
 
 /*
- * FUN_55e9c   [$55e9c, original module m55b50]
+ * FileSize   [$55e9c, original module m55b50]
  * called from: FUN_51a06, FUN_520b6
  */
-LONG FUN_55e9c(WORD p1)
+LONG FileSize(WORD p1)
 
 {
   LONG lVar1;
   
-  lVar1 = Seek((&DAT_73e2e)[p1],0,1);
-  lVar1 = Seek((&DAT_73e2e)[p1],lVar1,-1);
+  lVar1 = Seek((&FileHandles)[p1],0,1);
+  lVar1 = Seek((&FileHandles)[p1],lVar1,-1);
   return lVar1;
 }
 
@@ -442,7 +442,7 @@ void FUN_55f74(UBYTE *p1,WORD p2)
   pcVar4 = p1;
   while( true ) {
     while( true ) {
-      sVar1 = FUN_59f68();
+      sVar1 = GetKey();
       cVar2 = (BYTE)sVar1;
       if (cVar2 != 8) break;
       if (p1 < pcVar4) {
@@ -553,14 +553,14 @@ WORD FUN_5606c(UBYTE *p1,UBYTE *p2)
 }
 
 /*
- * FUN_560ea   [$560ea, original module m55b50]
+ * FileClose   [$560ea, original module m55b50]
  * called from: FUN_4f84c
  */
-LONG FUN_560ea(WORD p1)
+LONG FileClose(WORD p1)
 
 {
-  Close((&DAT_73e2e)[p1]);
-  (&DAT_73e2e)[p1] = 0xffffffff;
+  Close((&FileHandles)[p1]);
+  (&FileHandles)[p1] = 0xffffffff;
   return 0;
 }
 
@@ -787,7 +787,7 @@ WORD FUN_569ba(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_56a0e   [$56a0e, original module m55b50]
- * called from: ChooseMenu, FUN_2121e, FUN_280e0, FUN_2d49e, FUN_2f522, FUN_304a8, FUN_39666, FUN_3abbe ...
+ * called from: ChooseMenu, EclLoadPieces, EclWho, FUN_2121e, FUN_280e0, FUN_2d49e, FUN_39666, FUN_3abbe ...
  */
 WORD FUN_56a0e(UBYTE *p1,UBYTE *p2)
 

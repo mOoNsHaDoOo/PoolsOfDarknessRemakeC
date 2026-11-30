@@ -13,6 +13,7 @@
 typedef struct AbilityScore AbilityScore;
 typedef struct SpellInfo SpellInfo;
 typedef struct Effect Effect;
+typedef struct ItemType ItemType;
 typedef struct Item Item;
 typedef struct CombatTurn CombatTurn;
 typedef struct Player Player;
@@ -23,12 +24,24 @@ struct AbilityScore {
     UBYTE current;                    /* +$01: current value */
 };
 
-/* Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id. ($10 bytes) */
+/* Spell descriptor (SpellTable, DATA $72726): 16 bytes per spell id, same layout as the DKK SpellInfo. ($10 bytes) */
 struct SpellInfo {
     UBYTE spell_class;                /* +$00: class of the spell (0 cleric, 1 druid, 2 magic-user, ...) */
     UBYTE spell_level;                /* +$01: level 1..9; memorizing costs 15 minutes per level */
-    UBYTE unk_002, unk_003, unk_004, unk_005, unk_006, unk_007, unk_008, unk_009; /* +$02..+$09: not known yet */
-    UBYTE unk_00a, unk_00b, unk_00c, unk_00d, unk_00e, unk_00f; /* +$0A..+$0F: not known yet */
+    UBYTE range_base;                 /* +$02: range: base ($FF: touch, attack roll needed) */
+    UBYTE range_per_level;            /* +$03: range: added per caster level */
+    UBYTE duration_base;              /* +$04: duration: base */
+    UBYTE duration_per_level;         /* +$05: duration: added per caster level */
+    UBYTE targeting;                  /* +$06: targets: low nibble kind, high nibble size */
+    UBYTE target_choice;              /* +$07: choice of the target outside combat (0 combat only) */
+    UBYTE save_kind;                  /* +$08: kind of saving throw and damage (0 no saving throw) */
+    UBYTE save_type;                  /* +$09: saving throw (index of Player.saving_throw) */
+    UBYTE effect;                     /* +$0A: effect added to the targets (0 none; ApplySpellEffect) */
+    UBYTE combat_usable;              /* +$0B: can be cast in combat (0 camp only) */
+    UBYTE casting_time;               /* +$0C: casting time (segments, /3 = delay) */
+    UBYTE ai_level;                   /* +$0D: AI casts it only from this level */
+    UBYTE ai_needs_target;            /* +$0E: 0: no target needed by the AI */
+    UBYTE area;                       /* +$0F: area size around the target (0 single target) */
 };
 
 /* Effect/ability on a character ($0A bytes, pool DATA $775A2; list from Player.effects through next), as in DKK. ($A bytes) */
@@ -39,6 +52,26 @@ struct Effect {
     UBYTE param;                      /* +$04: parameter/level of the effect */
     UBYTE call_on_remove;             /* +$05: flag: on removal it first calls the handler */
     Effect * next;                    /* +$06: next effect */
+};
+
+/* Item type (ItemTypes, 128 x 16 bytes read from a file into the block pointed by DATA $76968): the DKK ItemType with byte damage fields. ($10 bytes) */
+struct ItemType {
+    UBYTE slot;                       /* +$00: kind / readied slot */
+    UBYTE hands;                      /* +$01: hands needed (summed into Player.hands_used) */
+    UBYTE large_dice_count;           /* +$02: damage dice against large targets: number */
+    UBYTE large_dice_sides;           /* +$03: damage dice against large targets: sides */
+    BYTE large_damage_bonus;          /* +$04: damage bonus against large targets */
+    UBYTE rate;                       /* +$05: attacks per round */
+    UBYTE armor_class;                /* +$06: armour class given by the item */
+    UBYTE damage_kind;                /* +$07: damage kind */
+    UBYTE unk_008;                      /* +$08..+$08: not known yet */
+    UBYTE dice_count;                 /* +$09: damage dice: number (into Player.damage_dice) */
+    UBYTE dice_sides;                 /* +$0A: damage dice: sides */
+    BYTE damage_bonus;                /* +$0B: damage bonus */
+    UBYTE range;                      /* +$0C: range (< 2 melee) */
+    UBYTE class_mask;                 /* +$0D: classes that can use it (tested against Player.weapon_mask) */
+    UBYTE weapon_flags;               /* +$0E: weapon flags (1, 2, 4, 8 missile, $10, $80) */
+    UBYTE unk_00f;                      /* +$0F..+$0F: not known yet */
 };
 
 /* An item owned by a character ($46 bytes, pool DATA $76AE0; list through next). ($46 bytes) */
@@ -61,18 +94,29 @@ struct Item {
     Item * contents;                  /* +$42: next item inside a container */
 };
 
-/* Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30); same role as the DKK CombatTurn. ($1A bytes) */
+/* Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): same layout as the DKK CombatTurn up to +$17. ($1A bytes) */
 struct CombatTurn {
     UBYTE spell;                      /* +$00: spell being prepared (set by BeginCasting) */
-    UBYTE unk_001, unk_002, unk_003;      /* +$01..+$03: not known yet */
+    UBYTE can_cast;                   /* +$01: can cast spells (cleared when attacking) */
+    UBYTE can_use_items;              /* +$02: can use items */
+    UBYTE unk_003;                      /* +$03..+$03: not known yet */
     WORD initiative;                  /* +$04: initiative of the round; <= 0: turn over */
-    UBYTE unk_006, unk_007, unk_008, unk_009, unk_00a; /* +$06..+$0A: not known yet */
+    UBYTE attack_index;               /* +$06: current attack (1..2, index into Player.attacks) */
+    UBYTE sweep_attacks;              /* +$07: sweep attacks available */
+    UBYTE movement_left;              /* +$08: movement points left in the turn (shown / 2) */
+    UBYTE guarding;                   /* +$09: on guard (attacks whoever comes close) */
+    UBYTE has_attacked;               /* +$0A: has already attacked in the round */
     UBYTE facing;                     /* +$0B: facing of the combatant (direction 0..7) */
     Player * target;                  /* +$0C: target of the turn */
     UBYTE rounds_below_zero;          /* +$10: rounds spent dying (reset by BandageDying) */
-    UBYTE unk_011, unk_012, unk_013, unk_014; /* +$11..+$14: not known yet */
+    UBYTE attacks_received;           /* +$11: attacks received in the round */
+    UBYTE forced_flee;                /* +$12: forced to flee (fear, confusion) */
+    UBYTE turned_undead;              /* +$13: Turn Undead already used in the combat */
+    UBYTE off_facing_sum;             /* +$14: sum (mod 8) of the off-facing eighths of the attacks */
     UBYTE not_party;                  /* +$15: non zero: combatant beyond the party members (DKK) */
-    UBYTE unk_016, unk_017, unk_018, unk_019; /* +$16..+$19: not known yet */
+    UBYTE fleeing;                    /* +$16: fleeing (morale) */
+    UBYTE step_deviation;             /* +$17: step deviation sequence (1..6) */
+    UBYTE unk_018, unk_019;              /* +$18..+$19: not known yet */
 };
 
 /* Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100 longs + 1 word). The party is a list from PartyList; CurrentPlayer is the selected member. Name at $60 and abilities at $70 as in the .PC save files (HOPE.pc). ($194 bytes) */
@@ -84,9 +128,9 @@ struct Player {
     CombatTurn * turn;                /* +$40: combat turn block */
     ULONG experience;                 /* +$44: experience points (sheet: Experience) */
     ULONG experience_max;             /* +$48: experience before a level drain (restored into experience) */
-    UWORD w_04c;                      /* +$4C: word (16 uses) */
-    UWORD w_04e;                      /* +$4E: word (8 uses) */
-    UWORD w_050;                      /* +$50: word (8 uses) */
+    UWORD platinum;                   /* +$4C: platinum coins */
+    UWORD gems;                       /* +$4E: gems (appraised by AppraiseGems) */
+    UWORD jewelry;                    /* +$50: jewelry */
     UWORD age;                        /* +$52: age in years (sheet: "%d years") */
     UBYTE unk_054, unk_055;              /* +$54..+$55: not known yet */
     UWORD encumbrance;                /* +$56: encumbrance (sheet: Encumbrance) */

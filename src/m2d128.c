@@ -30,16 +30,16 @@ void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
   ClearStatusLine();
   PrintAt(0,0x18,p2 & 0xff,p3 & 0xff,(LONG)LAB_2d49a /* "%r" */,p1,&uStack0000000c);
   FUN_2c5e8();
-  FUN_2d508();
+  WaitGameSpeed();
   ClearStatusLine();
   return;
 }
 
 /*
- * FUN_2d4f0   [$2d4f0, original module m2d128]
- * called from: DrainLevels, DropItemToVault, FUN_17fdc, FUN_21e06, FUN_22822, FUN_2529a, FUN_2a510, FUN_2f718 ...
+ * WaitShort   [$2d4f0, original module m2d128]
+ * called from: DrainLevels, DropItemToVault, EclAddExperience, EclCall, FUN_17fdc, FUN_21e06, FUN_22822, FUN_2529a ...
  */
-void FUN_2d4f0(void)
+void WaitShort(void)
 
 {
   FUN_3d7d0((UWORD)*(UBYTE *)(DAT_757ac + 0x12) * 100);
@@ -47,10 +47,10 @@ void FUN_2d4f0(void)
 }
 
 /*
- * FUN_2d508   [$2d508, original module m2d128]
+ * WaitGameSpeed   [$2d508, original module m2d128]
  * called from: AskStopResting, CastSpellMessage, DamagePlayer, FUN_12dec, FUN_2d460, PlayerMessage, ShowStatus
  */
-void FUN_2d508(void)
+void WaitGameSpeed(void)
 
 {
   FUN_3d7d0(*(WORD *)(&DAT_721b8 + (ULONG)*(UBYTE *)(DAT_757ac + 0x12) * 2));
@@ -69,7 +69,7 @@ void FUN_2d53c(void)
 
 /*
  * ClearTextArea   [$2d546, original module m2d128]
- * called from: AskLoseScrollSpells, AskStopResting, CampCastMenu, CastSpellMessage, DropItemToVault, FUN_105ac, FUN_12566, FUN_13546 ...
+ * called from: AskLoseScrollSpells, AskStopResting, CampCastMenu, CastSpellMessage, DropItemToVault, EclSurprise, EclVerticalMenu, EclWho ...
  */
 void ClearTextArea(WORD p1,WORD p2,WORD p3,WORD p4)
 

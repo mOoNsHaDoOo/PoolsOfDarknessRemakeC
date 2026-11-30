@@ -30,9 +30,9 @@ void FUN_13a64(Player *p1)
   BYTE cVar1;
   WORD p2;
   
-  p1->turn->unk_011 = 0;
-  p1->turn->unk_014 = 0;
-  p1->turn->unk_009 = 0;
+  p1->turn->attacks_received = 0;
+  p1->turn->off_facing_sum = 0;
+  p1->turn->guarding = 0;
   FUN_22176(7,(UBYTE *)&p1);
   if (p1->turn->initiative < 1) {
     return;
@@ -63,9 +63,9 @@ void FUN_13a64(Player *p1)
       FleeInPanic(p1);
     }
   }
-  cVar1 = FUN_495b8(p1);
+  cVar1 = CombatantY(p1);
   p2 = (WORD)cVar1;
-  cVar1 = FUN_4958c(p1);
+  cVar1 = CombatantX(p1);
   FUN_48cbc((WORD)cVar1,p2);
   return;
 }
@@ -85,7 +85,7 @@ void FUN_13b8e(Player *p1)
 
   
   if (p1->active == 0) {
-    FUN_2aa5e(p1);
+    ResetCombatTurn(p1);
   }
   else if (p1->turn->spell == 0) {
     (*(BYTE *)((UBYTE *)frame_ + 10)) = '\0';
@@ -116,9 +116,9 @@ void FUN_13b8e(Player *p1)
           case 8:
             cVar2 = ClassLevel(p1,0);
             if (((cVar2 != '\0') || (bVar1 = ClassLevel(p1,3), 2 < bVar1)) &&
-               (p1->turn->unk_013 < DAT_75e27)) {
+               (p1->turn->turned_undead < DAT_75e27)) {
               TurnUndead(p1);
-              (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
+              (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);
             }
             break;
           case 10:
@@ -147,7 +147,7 @@ void FUN_13b8e(Player *p1)
             break;
           case 0x10:
             (*(BYTE *)((UBYTE *)frame_ + 10)) = BandageDying(1);
-            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);
             break;
           case 0x12:
             FUN_3149e(&(*(BYTE *)((UBYTE *)frame_ + 10)));
@@ -160,7 +160,7 @@ void FUN_13b8e(Player *p1)
             FUN_14722();
             break;
           case 0x16:
-            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa5e(p1);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);
           }
         }
       }
@@ -220,7 +220,7 @@ L_13e66:
     bVar1 = p1->turn->spell;
     p1->turn->spell = 0;
     CastSpell((UWORD)bVar1,0,1,&(*(BYTE *)((UBYTE *)frame_ + 10)));
-    FUN_2aa5e(p1);
+    ResetCombatTurn(p1);
   }
   return;
 }

@@ -25,15 +25,14 @@ void FUN_3e44c(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
 {
   Item *p7;
   BYTE cVar1;
-  Player *p3_00;
+  Item *p3_00;
   UBYTE local_5;
   
   local_5 = 1;
-  for (p3_00 = (Player *)DAT_76c4c; p7 = DAT_76c4c, p3_00 != (Player *)0x0;
-      p3_00 = *(Player **)((LONG)p3_00->readied + 0x1e)) {
-    FUN_28a28(0,0,p3_00,0,0,0,0);
+  for (p3_00 = DAT_76c4c; p7 = DAT_76c4c, p3_00 != (Item *)0x0; p3_00 = p3_00->next) {
+    PrintItemName(0,0,p3_00,0,0,0,0);
   }
-  FUN_37f0a(1);
+  MenuInitEntries(1);
   cVar1 = FUN_39b60(DAT_734ce,(LONG)DAT_7357e,1,1,0x26,0x16,(Player *)p7,1,0,
                     &local_5,(UBYTE *)p4,(UBYTE *)p3);
   *p1 = cVar1;
@@ -125,12 +124,12 @@ void FUN_3e5d0(UBYTE *p1,UBYTE *p2)
     do {
       if ((*p1 == '\0') || (*p2 == '\0')) {
         if (*p1 == '\0') {
-          FUN_37f0a(1);
+          MenuInitEntries(1);
           cVar3 = FUN_39666((LONG)LAB_3e75c /* "Take:" */,"Items Exit",1,1);
           bVar2 = cVar3 + 1;
         }
         else {
-          FUN_37f0a(1);
+          MenuInitEntries(1);
           bVar2 = FUN_39666((LONG)LAB_3e74b /* "Take:" */,"Money Exit",1,1);
           if (bVar2 == 1) {
             bVar2 = 2;
@@ -138,7 +137,7 @@ void FUN_3e5d0(UBYTE *p1,UBYTE *p2)
         }
       }
       else {
-        FUN_37f0a(2);
+        MenuInitEntries(2);
         bVar2 = FUN_39666((LONG)LAB_3e734 /* "Take:" */,"Money Items Exit",1,1);
       }
       if (DAT_757c6 == '\0') {

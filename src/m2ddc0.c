@@ -9,14 +9,12 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e12;
 extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
-extern volatile UBYTE DAT_74e1a;
 extern volatile LONG DAT_757ac;
 extern volatile BYTE DAT_75f20;
 extern volatile BYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
 extern volatile BYTE DAT_768fc;
 extern volatile UBYTE DAT_76ad4;
-extern volatile WORD DAT_76ea4;
 extern volatile UBYTE DAT_76eac;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76eed;
@@ -30,6 +28,8 @@ extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77a08;
 extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
+extern volatile UWORD EclPC;
+extern volatile UBYTE EclStop;
 
 /*
  * FUN_2ddc0   [$2ddc0, original module m2ddc0]
@@ -43,10 +43,10 @@ void FUN_2ddc0(WORD p1)
 }
 
 /*
- * FUN_2ddd0   [$2ddd0, original module m2ddc0]
- * called from: FUN_2e6de, FUN_2fa9a, FUN_2fdfa, FUN_3060a
+ * EclExit   [$2ddd0, original module m2ddc0]
+ * called from: EclDispatch, EclProgram, EclReturn, EclSurprise
  */
-void FUN_2ddd0(void)
+void EclExit(void)
 
 {
   LONG lVar1;
@@ -57,8 +57,8 @@ void FUN_2ddd0(void)
   }
   SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
-  DAT_74e1a = 1;
-  DAT_76ea4++;
+  EclStop = 1;
+  EclPC++;
   while (DAT_772bc != 0) {
     lVar1 = *(LONG *)(DAT_772bc + 2);
     PoolFree(DAT_772bc,6,(UBYTE *)&DAT_7743e);
@@ -71,42 +71,42 @@ void FUN_2ddd0(void)
 }
 
 /*
- * FUN_2de40   [$2de40, original module m2ddc0]
- * called from: FUN_2fdfa
+ * EclGoto   [$2de40, original module m2ddc0]
+ * called from: EclDispatch
  */
-void FUN_2de40(void)
+void EclGoto(void)
 
 {
-  FUN_20208(1);
-  DAT_76ea4 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclReadOperands(1);
+  EclPC = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   return;
 }
 
 /*
- * FUN_2de64   [$2de64, original module m2ddc0]
- * called from: FUN_2fdfa
+ * EclGosub   [$2de64, original module m2ddc0]
+ * called from: EclDispatch
  */
-void FUN_2de64(void)
+void EclGosub(void)
 
 {
-  FUN_20208(1);
+  EclReadOperands(1);
   FUN_2147e(1);
   return;
 }
 
 /*
- * FUN_2df98   [$2df98, original module m2ddc0]
- * called from: FUN_2fdfa
+ * EclRandom   [$2df98, original module m2ddc0]
+ * called from: EclDispatch
  */
-void FUN_2df98(void)
+void EclRandom(void)
 
 {
   UBYTE bVar2;
   WORD p1;
   UWORD uVar1;
   
-  FUN_20208(2);
-  bVar2 = FUN_20324(1);
+  EclReadOperands(2);
+  bVar2 = EclEvalOperand(1);
   if (bVar2 != 0xff) {
     bVar2++;
   }
@@ -117,20 +117,20 @@ void FUN_2df98(void)
 }
 
 /*
- * FUN_2e0a8   [$2e0a8, original module m2ddc0]
- * called from: FUN_2fdfa
+ * EclSetupMonster   [$2e0a8, original module m2ddc0]
+ * called from: EclDispatch
  */
-void FUN_2e0a8(void)
+void EclSetupMonster(void)
 
 {
   BYTE cVar1;
   
-  FUN_20208(4);
-  DAT_77a1d = FUN_20324(1);
-  cVar1 = FUN_20324(2);
+  EclReadOperands(4);
+  DAT_77a1d = EclEvalOperand(1);
+  cVar1 = EclEvalOperand(2);
   *(BYTE *)(DAT_757ac + 0x38) = cVar1;
-  DAT_77a1c = FUN_20324(3);
-  DAT_768fc = FUN_20324(4);
+  DAT_77a1c = EclEvalOperand(3);
+  DAT_768fc = EclEvalOperand(4);
   cVar1 = FUN_20560((WORD)DAT_75f20,(WORD)DAT_75f21,(UWORD)DAT_75f22);
   *(BYTE *)(DAT_757ac + 0x37) = cVar1;
   if (*(UBYTE *)(DAT_757ac + 0x38) < *(UBYTE *)(DAT_757ac + 0x37)) {

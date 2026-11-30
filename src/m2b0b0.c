@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_76968;
 extern volatile UWORD DAT_76ae0;
+extern ItemType * volatile ItemTypes;
 
 /*
  * FUN_2b0b0   [$2b0b0, original module m2b0b0]
@@ -17,8 +17,7 @@ BYTE FUN_2b0b0(Player *p1)
 {
   BYTE cVar1;
   
-  if ((p1->readied[0] == (Item *)0x0) ||
-     (*(UBYTE *)(DAT_76968 + 0xc + (ULONG)p1->readied[0]->type * 0x10) < 2)) {
+  if ((p1->readied[0] == (Item *)0x0) || (ItemTypes[p1->readied[0]->type].range < 2)) {
     cVar1 = '\0';
   }
   else {
@@ -37,49 +36,13 @@ BYTE FUN_2b0e6(Player *p1)
   BYTE cVar1;
   
   cVar1 = FUN_2b0b0(p1);
-  if ((cVar1 == '\0') ||
-     ((*(UBYTE *)(DAT_76968 + 0xe + (ULONG)p1->readied[0]->type * 0x10) & 0x14) != 0x14)) {
+  if ((cVar1 == '\0') || ((ItemTypes[p1->readied[0]->type].weapon_flags & 0x14) != 0x14)) {
     cVar1 = '\0';
   }
   else {
     cVar1 = 1;
   }
   return cVar1;
-}
-
-/*
- * FUN_2b132   [$2b132, original module m2b0b0]
- * called from: FUN_16f84, FUN_18a0c, FUN_1a252, FUN_1a40a, FUN_1a518, FUN_24c8a
- */
-BYTE FUN_2b132(Player *p1,UBYTE *p2)
-
-{
-  Item *pIVar1;
-  UBYTE bVar2;
-  BYTE cVar3;
-  
-  cVar3 = '\0';
-  pIVar1 = p1->readied[0];
-  *(ULONG *)p2 = 0;
-  bVar2 = 0;
-  if (pIVar1 != (Item *)0x0) {
-    bVar2 = *(UBYTE *)(DAT_76968 + 0xe + (ULONG)pIVar1->type * 0x10);
-    if ((bVar2 & 0x10) != 0) {
-      *(Item **)p2 = pIVar1;
-    }
-    if ((bVar2 & 8) != 0) {
-      if ((bVar2 & 1) != 0) {
-        *(Item **)p2 = p1->readied[0xb];
-      }
-      if ((bVar2 & 0x80) != 0) {
-        *(Item **)p2 = p1->readied[0xc];
-      }
-    }
-  }
-  if ((*(LONG *)p2 != 0) || (bVar2 == 10)) {
-    cVar3 = 1;
-  }
-  return cVar3;
 }
 
 /*

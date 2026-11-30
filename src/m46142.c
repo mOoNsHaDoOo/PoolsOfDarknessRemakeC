@@ -123,13 +123,13 @@ void FUN_46a3e(WORD p1,LONG p2)
         FUN_29dd6(0x13);
         p6 = 0x1e;
         sVar9 = 4;
-        cVar4 = FUN_495b8(p1_00);
+        cVar4 = CombatantY(p1_00);
         iVar1 = (WORD)cVar4;
-        cVar4 = FUN_4958c(p1_00);
+        cVar4 = CombatantX(p1_00);
         iVar2 = (WORD)cVar4;
-        cVar4 = FUN_495b8(CurrentPlayer);
+        cVar4 = CombatantY(CurrentPlayer);
         iVar3 = (WORD)cVar4;
-        cVar4 = FUN_4958c(CurrentPlayer);
+        cVar4 = CombatantX(CurrentPlayer);
         FUN_29e70((WORD)cVar4,iVar3,iVar2,iVar1,sVar9,p6);
       }
       if (((DAT_758e2 == 0x4f) || (DAT_758e2 == 0x51)) && (bVar7 == DAT_76c52)) {
@@ -137,8 +137,8 @@ void FUN_46a3e(WORD p1,LONG p2)
         bVar8 = 1;
       }
       else {
-        cVar4 = SavingThrow(p1_00,(WORD)(BYTE)SpellTable[DAT_758e2].unk_009,(WORD)(BYTE)p1);
-        bVar8 = SpellTable[DAT_758e2].unk_008;
+        cVar4 = SavingThrow(p1_00,(WORD)(BYTE)SpellTable[DAT_758e2].save_type,(WORD)(BYTE)p1);
+        bVar8 = SpellTable[DAT_758e2].save_kind;
       }
       if ((p1_00->race == 6) && ((DAT_758e2 == 0x17 || (DAT_758e2 == 0x31)))) {
         cVar4 = 1;
@@ -160,7 +160,7 @@ void FUN_46a3e(WORD p1,LONG p2)
       p4 = (UWORD)bVar6;
       p8 = (UBYTE *)p2;
       sVar9 = FUN_45db4((UWORD)DAT_758e2);
-      ApplySpellEffect(p1_00,(UWORD)SpellTable[DAT_758e2].unk_00a,sVar9,p4,iVar3,iVar2,iVar1,p8);
+      ApplySpellEffect(p1_00,(UWORD)SpellTable[DAT_758e2].effect,sVar9,p4,iVar3,iVar2,iVar1,p8);
     }
   }
   return;

@@ -14,7 +14,6 @@ extern volatile BYTE DAT_757a2;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
 extern volatile UBYTE DAT_75b11;
 extern volatile UBYTE DAT_75b12;
 extern volatile UWORD DAT_75b14;
@@ -24,6 +23,7 @@ extern volatile UBYTE DAT_75b40;
 extern volatile UBYTE DAT_75b41;
 extern volatile BYTE DAT_75b42;
 extern volatile UBYTE DAT_75b43;
+extern volatile UBYTE MenuEntries;
 extern volatile UBYTE RestTimeField;
 
 /*
@@ -129,12 +129,12 @@ void FUN_12566(UBYTE *p1)
         ClearStatusLine();
         return;
       }
-      SetMem(&DAT_757c8,0x28,0xff);
+      SetMem(&MenuEntries,0x28,0xff);
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
       for (DAT_757a2 = '\0'; DAT_757a2 < 8; DAT_757a2++) {
         if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) ||
             (*(UBYTE *)(DAT_757ac + 0x2c) < 100)) || (*(BYTE *)(DAT_757ac + 0x2b) != 1)) {
-          FUN_37ed4((WORD)DAT_757a2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+          MenuAddEntry((WORD)DAT_757a2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
         }
       }
       DAT_757b0 = uVar4;

@@ -15,8 +15,8 @@
 	xref	_FUN_56aee
 	xref	_FUN_56afe
 	xref	_FUN_56b2e
-	xref	_FUN_56bd4
-	xref	_FUN_56c70
+	xref	_ScanDirFirst
+	xref	_ScanDirNext
 	xref	_FUN_56ca6
 	xref	_FUN_56d46
 	xref	_DOSBase
@@ -31,7 +31,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_56b36   [$56b36]
-; called from: _FUN_4f84c, _FUN_4fbaa, _FUN_56bd4
+; called from: _FUN_4f84c, _FUN_4fbaa, _ScanDirFirst
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_56b36:
@@ -108,9 +108,9 @@ _LAB_56bcc:
 	moveq	#-1,d0
 	bra.w	_LAB_56bb2
 
-; _FUN_56bd4 [$56bd4-$56c70] is implemented in C (src/)
+; _ScanDirFirst [$56bd4-$56c70] is implemented in C (src/)
 
-; _FUN_56c70 [$56c70-$56ca6] is implemented in C (src/)
+; _ScanDirNext [$56c70-$56ca6] is implemented in C (src/)
 
 ; _FUN_56ca6 [$56ca6-$56cba] is implemented in C (src/)
 

@@ -89,7 +89,7 @@ BYTE FUN_29312(Player *p1)
 
 /*
  * ByteToText   [$296cc, original module m292ca]
- * called from: FUN_115b0, FUN_14722, FUN_16b92, FUN_17fdc, FUN_1e7b2, FUN_28a28, FUN_30548, FUN_312d2 ...
+ * called from: FUN_115b0, FUN_14722, FUN_16b92, FUN_17fdc, FUN_1e7b2, FUN_30548, FUN_312d2, FUN_3ef4a ...
  */
 LONG ByteToText(WORD p1)
 
@@ -100,7 +100,7 @@ LONG ByteToText(WORD p1)
 
 /*
  * WordToText   [$296e6, original module m292ca]
- * called from: FUN_2e620, FUN_30f1c, FUN_3335c, FUN_3362c, FUN_4a74e, ShowCombatStats
+ * called from: EclPrint, FUN_30f1c, FUN_3335c, FUN_3362c, FUN_4a74e, ShowCombatStats
  */
 LONG WordToText(WORD p1)
 
@@ -308,7 +308,7 @@ void FUN_29a4c(Player *p1,WORD p2)
 
 /*
  * FUN_29a92   [$29a92, original module m292ca]
- * called from: DropItemToVault, FUN_1930c, FUN_21616, FUN_2446a, FUN_2fbc2, FUN_3237a, FUN_3264e, FUN_32a52 ...
+ * called from: DropItemToVault, EclDestroyItems, FUN_1930c, FUN_21616, FUN_2446a, FUN_3237a, FUN_3264e, FUN_32a52 ...
  */
 void FUN_29a92(Player *p1,Player *p2)
 
@@ -364,14 +364,14 @@ void FUN_29b3c(Player *p1,Player *p2)
 
 /*
  * ShowStatus   [$29b9e, original module m292ca]
- * called from: AskAreYouSure, AskLoseScrollSpells, BeginCasting, CastSpell, DropItemToVault, FUN_10b10, FUN_13b8e, FUN_14190 ...
+ * called from: AppraiseGems, AskAreYouSure, AskLoseScrollSpells, BeginCasting, CastSpell, DropItemToVault, FUN_10b10, FUN_13b8e ...
  */
 void ShowStatus(LONG p1)
 
 {
   ClearStatusLine();
   PrintAt(0,0x18,10,6,(LONG)LAB_29bca /* "%s" */,p1);
-  FUN_2d508();
+  WaitGameSpeed();
   ClearStatusLine();
   return;
 }
@@ -402,7 +402,7 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
     PrintTextBox(1,p2_00 + 2,0x26,0x16,10,0,1,p2);
   }
   if ((BYTE)p4 != '\0') {
-    FUN_2d508();
+    WaitGameSpeed();
     FUN_29ca6();
   }
   return;
@@ -485,7 +485,7 @@ void FUN_29e4a(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5)
 
 /*
  * FindEffect   [$2a6c6, original module m292ca]
- * called from: ApplySpellEffect, CureEffect, FUN_11862, FUN_11f2e, FUN_1349a, FUN_169ca, FUN_17710, FUN_185cc ...
+ * called from: ApplySpellEffect, CureEffect, EclFindSpecial, EclReadVar, FUN_11862, FUN_11f2e, FUN_1349a, FUN_169ca ...
  */
 BYTE FindEffect(Player *p1,WORD p2,UBYTE *p3)
 

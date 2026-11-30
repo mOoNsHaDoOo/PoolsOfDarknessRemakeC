@@ -11,7 +11,7 @@
 	xref	_ALV_70222
 	xref	_ALV_70270
 	xref	_ALV_7074a
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_7696b
 	xref	_DAT_7696c
 	xref	_DAT_76ad5
@@ -56,7 +56,7 @@ _LAB_1c520:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d1.l),a3
 	cmpa.l	d4,a3
 	bne.w	_LAB_1c53e
@@ -86,7 +86,7 @@ _LAB_1c566:
 	moveq	#0,d0
 	move.b	_DAT_7696c(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d0.l),a3
 	cmpa.l	d4,a3
 	lea	12(sp),sp
@@ -111,7 +111,7 @@ _LAB_1c5ae:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d1.l),a0
 	tst.b	137(a0)
 	bne.w	_LAB_1c612
@@ -121,7 +121,7 @@ _LAB_1c5ae:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d1.l),a3
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)

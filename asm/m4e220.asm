@@ -31,10 +31,10 @@
 	xref	_ShowError
 	xref	_FUN_4efd4
 	xref	_FUN_4fd9a
-	xref	_FUN_50d3a
+	xref	_FreeBlockMemory
 	xref	_FUN_51966
 	xref	_FUN_52f8e
-	xref	_FUN_54462
+	xref	_CloseTimer
 	xref	_ALV_708ca
 	xref	_ALV_708d6
 	xref	_ALV_709fc
@@ -57,11 +57,11 @@
 _FUN_4e276:
 	jsr	_FUN_4fd9a
 	jsr	_FUN_51966
-	jsr	_FUN_50d3a
+	jsr	_FreeBlockMemory
 	jsr	_ALV_70bb2(a4)                     ; far call -> _FUN_5a2de
 	jsr	_FUN_4e440
-	jsr	_FUN_54462
-	jsr	_ALV_70b7c(a4)                     ; far call -> _FUN_59b62
+	jsr	_CloseTimer
+	jsr	_ALV_70b7c(a4)                     ; far call -> _CloseInput
 	jsr	_FUN_4efd4
 	jsr	_FUN_52f8e
 	rts

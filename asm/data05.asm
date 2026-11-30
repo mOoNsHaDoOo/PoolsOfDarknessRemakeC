@@ -55,9 +55,9 @@
 	xref	_FUN_490e4
 	xref	_FUN_49334
 	xref	_FUN_49488
-	xref	_FUN_4958c
-	xref	_FUN_495b8
-	xref	_FUN_495e4
+	xref	_CombatantX
+	xref	_CombatantY
+	xref	_CombatantSize
 	xref	_CombatantIndex
 	xref	_FUN_4964e
 	xref	_FUN_497c4
@@ -126,11 +126,11 @@ _ALV_7072c:
 _ALV_70732:
 	jmp	_FUN_49488
 _ALV_70738:
-	jmp	_FUN_4958c
+	jmp	_CombatantX
 _ALV_7073e:
-	jmp	_FUN_495b8
+	jmp	_CombatantY
 _ALV_70744:
-	jmp	_FUN_495e4
+	jmp	_CombatantSize
 _ALV_7074a:
 	jmp	_CombatantIndex
 _ALV_70750:

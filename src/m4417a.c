@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CombatantPos;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71c2c;
 extern volatile UBYTE DAT_71c35;
 extern volatile LONG DAT_757ac;
-extern volatile UBYTE DAT_7629c;
 extern volatile UBYTE DAT_7629e;
 extern volatile UBYTE DAT_762a1;
 extern __far BYTE LAB_4434e[];
@@ -62,8 +62,8 @@ void FUN_4417a(void)
     }
     else {
       pPVar7->combat_side = CurrentPlayer->combat_side;
-      (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_4958c(p1);
-      (*(BYTE *)((UBYTE *)frame_ + 6)) = FUN_495b8(p1);
+      (*(BYTE *)((UBYTE *)frame_ + 7)) = CombatantX(p1);
+      (*(BYTE *)((UBYTE *)frame_ + 6)) = CombatantY(p1);
       cVar5 = '\0';
       do {
         cVar1 = (&DAT_71c2c)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 7));
@@ -73,7 +73,7 @@ void FUN_4417a(void)
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(BYTE *)((UBYTE *)frame_ + 4)) == (*(BYTE *)((UBYTE *)frame_ + 2)))) {
             bVar4 = CombatantIndex(pPVar7);
             (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->combat_size & 7;
-            *(WORD *)(&DAT_7629c + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar1;
+            *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar1;
             *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
             cVar5 = FUN_23c32(pPVar7,(UWORD)pPVar7->hp_max,(LONG)LAB_4434e /* "gates in" */);
             if (cVar5 != '\0') {

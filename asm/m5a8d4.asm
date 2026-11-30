@@ -139,7 +139,7 @@ _FUN_5a8d4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a8d6   [$5a8d6]
-; called from: $70bd2, _FUN_103be, _FUN_1e7b2, _FUN_20ee0, _FUN_28a28, _FUN_2ad2e, _FUN_3084e, _FUN_386a4 ...
+; called from: $70bd2, _EclReadStringOperand, _FUN_103be, _FUN_1e7b2, _FUN_2ad2e, _FUN_3084e, _FUN_386a4, _FUN_46cea ...
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d6:
@@ -230,7 +230,7 @@ _FUN_5a93e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
-; called from: $70bde, _DrainLevels, _FUN_215bc, _FUN_2d524, _FUN_2fc4a, _FUN_3b94e, _FUN_3d7d0, _FUN_3dd32 ...
+; called from: $70bde, _DrainLevels, _EclAddExperience, _FUN_215bc, _FUN_2d524, _FUN_3b94e, _FUN_3d7d0, _FUN_3dd32 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:
@@ -294,7 +294,7 @@ _FUN_5ab04:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab10   [$5ab10]
-; called from: $54456, $544c8, $54c6e, _FUN_54424, _FUN_54492, _FUN_54bae
+; called from: $54456, $544c8, $54c6e, _FUN_54424, _FUN_54492, _InitMusicTimer
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ab10:

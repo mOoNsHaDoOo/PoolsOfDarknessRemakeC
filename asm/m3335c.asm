@@ -168,7 +168,7 @@ _LAB_334d6:
 	clr.w	-22(a5)
 	move.b	#1,-115(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	pea	-14(a5)
 	pea	-22(a5)
 	pea	-115(a5)

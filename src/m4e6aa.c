@@ -263,8 +263,8 @@ LONG FUN_4f100(WORD p1)
   ULONG uVar1;
   WORD sVar2;
   
-  ReadFile(p1,(LONG)&DAT_75088,10);
-  ReadFile(p1,(LONG)&DAT_7503e,(DAT_75090 + 1) * 2);
+  FileRead(p1,(LONG)&DAT_75088,10);
+  FileRead(p1,(LONG)&DAT_7503e,(DAT_75090 + 1) * 2);
   if ((DAT_75092 == 0) &&
      (DAT_75092 = FUN_55b54(*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2)),
      DAT_75092 == 0)) {
@@ -272,7 +272,7 @@ LONG FUN_4f100(WORD p1)
     uVar1 = 0;
   }
   else {
-    sVar2 = ReadFile(p1,DAT_75092,*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
+    sVar2 = FileRead(p1,DAT_75092,*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
     uVar1 = (ULONG)(UWORD)(WORD)(sVar2 == *(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
   }
   return uVar1;

@@ -4,23 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_20208
+	xdef	_EclReadOperands
 	xdef	_LAB_20514
 	xref	_FUN_1fdf2
 	xref	_FUN_20054
 	xref	_FUN_20192
 	xref	_FUN_20206
-	xref	_FUN_20324
+	xref	_EclEvalOperand
 	xref	_FUN_203ba
 	xref	_FUN_204da
 	xref	_FUN_20714
-	xref	_FUN_20ee0
+	xref	_EclReadStringOperand
 	xref	_FUN_2101c
-	xref	_DAT_76ea4
-	xref	_DAT_76ea6
-	xref	_DAT_76eaa
-	xref	_DAT_76eeb
-	xref	_DAT_76f2c
+	xref	_EclPC
+	xref	_EclCode
+	xref	_EclOperandType
+	xref	_EclOperandLo
+	xref	_EclOperandHi
 	xref	_DAT_76f6e
 
 	section	text,code
@@ -34,46 +34,46 @@
 ; _FUN_20206 [$20206-$20208] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_20208   [$20208]
-; called from: $70068, _FUN_203ba, _FUN_216a0, _FUN_2de40, _FUN_2de64, _FUN_2de78, _FUN_2deca, _FUN_2df98 ...
+; _EclReadOperands   [$20208]
+; called from: $70068, _EclAddExperience, _EclAddNpc, _EclAndOr, _EclArithmetic, _EclCall, _EclCheckParty, _EclClock ...
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_20208:
+_EclReadOperands:
 	movem.l	d2-d5,-(sp)
 	moveq	#0,d3
 	moveq	#1,d2
 	bra.w	_LAB_2030e
 _LAB_20214:
-	move.w	_DAT_76ea4(a4),d0
+	move.w	_EclPC(a4),d0
 	addq.w	#1,d0
 	moveq	#0,d1
 	move.w	d0,d1
-	movea.l	_DAT_76ea6(a4),a0
-	lea	_DAT_76eaa(a4),a1
+	movea.l	_EclCode(a4),a0
+	lea	_EclOperandType(a4),a1
 	move.b	0(a0,d1.l),0(a1,d2.w)
-	move.w	_DAT_76ea4(a4),d0
+	move.w	_EclPC(a4),d0
 	addq.w	#2,d0
 	moveq	#0,d1
 	move.w	d0,d1
-	movea.l	_DAT_76ea6(a4),a0
-	lea	_DAT_76eeb(a4),a1
+	movea.l	_EclCode(a4),a0
+	lea	_EclOperandLo(a4),a1
 	move.b	0(a0,d1.l),0(a1,d2.w)
-	addq.w	#2,_DAT_76ea4(a4)
-	lea	_DAT_76eaa(a4),a0
+	addq.w	#2,_EclPC(a4)
+	lea	_EclOperandType(a4),a0
 	moveq	#0,d0
 	move.b	0(a0,d2.w),d0
 	bra.w	_LAB_202ee
 _LAB_20256:
-	addq.w	#1,_DAT_76ea4(a4)
+	addq.w	#1,_EclPC(a4)
 	moveq	#0,d0
-	move.w	_DAT_76ea4(a4),d0
-	movea.l	_DAT_76ea6(a4),a0
-	lea	_DAT_76f2c(a4),a1
+	move.w	_EclPC(a4),d0
+	movea.l	_EclCode(a4),a0
+	lea	_EclOperandHi(a4),a1
 	move.b	0(a0,d0.l),0(a1,d2.w)
 	bra.w	_LAB_2030c
 _LAB_20272:
 	addq.b	#1,d3
-	lea	_DAT_76eeb(a4),a0
+	lea	_EclOperandLo(a4),a0
 	moveq	#0,d0
 	move.b	0(a0,d2.w),d0
 	move.w	d0,d4
@@ -83,7 +83,7 @@ _LAB_20272:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.w	d4,-(sp)
-	jsr	_FUN_20ee0
+	jsr	_EclReadStringOperand
 	addq.w	#4,sp
 	bra.w	_LAB_202a4
 _LAB_20294:
@@ -96,17 +96,17 @@ _LAB_202a4:
 	bra.w	_LAB_2030c
 _LAB_202a6:
 	addq.b	#1,d3
-	addq.w	#1,_DAT_76ea4(a4)
+	addq.w	#1,_EclPC(a4)
 	moveq	#0,d0
-	move.w	_DAT_76ea4(a4),d0
-	movea.l	_DAT_76ea6(a4),a0
-	lea	_DAT_76f2c(a4),a1
+	move.w	_EclPC(a4),d0
+	movea.l	_EclCode(a4),a0
+	lea	_EclOperandHi(a4),a1
 	move.b	0(a0,d0.l),0(a1,d2.w)
-	lea	_DAT_76f2c(a4),a0
+	lea	_EclOperandHi(a4),a0
 	moveq	#0,d0
 	move.b	0(a0,d2.w),d0
 	move.w	d0,-(sp)
-	lea	_DAT_76eeb(a4),a0
+	lea	_EclOperandLo(a4),a0
 	moveq	#0,d0
 	move.b	0(a0,d2.w),d0
 	move.w	d0,-(sp)
@@ -137,11 +137,11 @@ _LAB_2030e:
 	move.b	21(sp),d0
 	cmp.w	d2,d0
 	bge.w	_LAB_20214
-	addq.w	#1,_DAT_76ea4(a4)
+	addq.w	#1,_EclPC(a4)
 	movem.l	(sp)+,d2-d5
 	rts
 
-; _FUN_20324 [$20324-$203ba] is implemented in C (src/)
+; _EclEvalOperand [$20324-$203ba] is implemented in C (src/)
 
 ; _FUN_203ba [$203ba-$204da] is implemented in C (src/)
 

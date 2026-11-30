@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG Combatants;
 extern volatile BYTE DAT_75e28;
-extern volatile ULONG DAT_75e2a;
 extern volatile UBYTE DAT_76963;
 extern volatile UBYTE DAT_76964;
 extern volatile BYTE DAT_76965;
 extern volatile UBYTE DAT_76966;
-extern volatile ULONG DAT_76968;
+extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_17468[];
 extern __far BYTE LAB_17471[];
 extern Player * volatile PartyList;
@@ -51,8 +51,8 @@ BYTE FUN_16f84(Player *p1)
     bVar6 = false;
   }
   while (((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0' && (bVar6))) {
-    if (p1->turn->unk_016 != 0) {
-      while (((p1->turn->unk_008 != 0 && (0 < p1->turn->initiative)) &&
+    if (p1->turn->fleeing != 0) {
+      while (((p1->turn->movement_left != 0 && (0 < p1->turn->initiative)) &&
              (p1->turn->initiative < 0x14))) {
         FUN_16b92(p1);
       }
@@ -73,7 +73,7 @@ BYTE FUN_16f84(Player *p1)
       DAT_76965 = '\0';
       bVar4 = 1;
       if (p1->readied[0] != (Item *)0x0) {
-        bVar4 = *(UBYTE *)(DAT_76968 + 0xc + (ULONG)p1->readied[0]->type * 0x10);
+        bVar4 = ItemTypes[p1->readied[0]->type].range;
       }
       if ((bVar4 == 0) || (bVar4 == 0xff)) {
         bVar4 = 1;
@@ -83,16 +83,16 @@ BYTE FUN_16f84(Player *p1)
         p2 = (Player *)0x0;
       }
       if ((p2 != (Player *)0x0) && (cVar3 = FUN_18b30(p1,p2,0), cVar3 != '\0')) {
-        (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_4958c(p2);
-        (*(BYTE *)((UBYTE *)frame_ + 2)) = FUN_495b8(p2);
+        (*(BYTE *)((UBYTE *)frame_ + 3)) = CombatantX(p2);
+        (*(BYTE *)((UBYTE *)frame_ + 2)) = CombatantY(p2);
         (*(UWORD *)((UBYTE *)frame_ + 8)) = (UWORD)bVar4;
-        *(UBYTE *)(DAT_75e2a + 8) = 0;
+        *(UBYTE *)(Combatants + 8) = 0;
         p5 = &(*(UWORD *)((UBYTE *)frame_ + 8));
         p4 = &(*(BYTE *)((UBYTE *)frame_ + 2));
         p3 = &(*(BYTE *)((UBYTE *)frame_ + 3));
-        cVar3 = FUN_495b8(p1);
+        cVar3 = CombatantY(p1);
         iVar1 = (WORD)cVar3;
-        cVar3 = FUN_4958c(p1);
+        cVar3 = CombatantX(p1);
         cVar3 = FUN_37798((WORD)cVar3,iVar1,p3,(LONG)p4,(UBYTE *)p5);
         if ((cVar3 != '\0') && ((*(UWORD *)((UBYTE *)frame_ + 8)) >> 1 <= (UWORD)bVar4)) {
           DAT_76965 = 1;
@@ -114,8 +114,7 @@ BYTE FUN_16f84(Player *p1)
         }
         else {
           uVar2 = RollDice(1,(UWORD)bVar4);
-          p2 = (Player *)
-               (&DAT_75e2a)[*(UBYTE *)((LONG)&DAT_76968 + (LONG)(WORD)(uVar2 & 0xff) + 3)];
+          p2 = (Player *)(&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)(uVar2 & 0xff) + 3)];
           cVar3 = FUN_2b0b0(p1);
           if (((cVar3 == '\0') || (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')) ||
              (cVar3 = FUN_2a8a8(p1,1,0), cVar3 == '\0')) {
@@ -134,9 +133,9 @@ BYTE FUN_16f84(Player *p1)
         bVar4 = FUN_4a02a(p1,p2);
         uVar2 = (UWORD)bVar4;
         p3_00 = 2;
-        cVar3 = FUN_495b8(p1);
+        cVar3 = CombatantY(p1);
         iVar1 = (WORD)cVar3;
-        cVar3 = FUN_4958c(p1);
+        cVar3 = CombatantX(p1);
         FUN_49334((WORD)cVar3,iVar1,p3_00,uVar2);
       }
       if (DAT_76965 != '\0') {
@@ -163,7 +162,7 @@ BYTE FUN_16f84(Player *p1)
           }
         }
         else {
-          (*(BYTE *)((UBYTE *)frame_ + 11)) = FUN_2aa5e(p1);
+          (*(BYTE *)((UBYTE *)frame_ + 11)) = ResetCombatTurn(p1);
         }
       }
     }
@@ -186,7 +185,7 @@ BYTE FUN_17372(Player *p1)
     cVar1 = FUN_2aa90(p1);
     return cVar1;
   }
-  cVar1 = FUN_2aa5e(p1);
+  cVar1 = ResetCombatTurn(p1);
   return cVar1;
 }
 

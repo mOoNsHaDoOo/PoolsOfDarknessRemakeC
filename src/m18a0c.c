@@ -9,12 +9,12 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70d96;
 extern volatile LONG DAT_757ac;
 extern volatile UBYTE DAT_75e26;
-extern volatile LONG DAT_76968;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
 extern volatile BYTE DAT_76ad5;
 extern volatile BYTE DAT_76ad6;
 extern Player * volatile DAT_76ad8;
+extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_18e06[];
 extern __far BYTE LAB_18e1d[];
 
@@ -41,7 +41,7 @@ void FUN_18a0c(Player *p1)
   }
   else {
     bVar2 = true;
-    DAT_76acd = *(UBYTE *)(DAT_76968 + 5 + (ULONG)p1->readied[0]->type * 0x10);
+    DAT_76acd = ItemTypes[p1->readied[0]->type].rate;
     if (DAT_76acd < 2) {
       DAT_76acd = 2;
     }
@@ -58,7 +58,7 @@ void FUN_18a0c(Player *p1)
       bVar4 = bVar5;
     }
   }
-  if ((p1->turn->unk_00a == 0) || (bVar4 < bVar1)) {
+  if ((p1->turn->has_attacked == 0) || (bVar4 < bVar1)) {
     p1->attacks[0] = bVar4;
   }
   else {
@@ -125,9 +125,9 @@ void TurnUndead(Player *p1)
   
   PlayerMessage(p1,"turns undead...",10,0);
   ClearStatusLine();
-  FUN_2d4f0();
+  WaitShort();
   bVar1 = false;
-  pbVar10 = &p1->turn->unk_013;
+  pbVar10 = &p1->turn->turned_undead;
   *pbVar10 = *pbVar10 + 1;
   (*(BYTE *)((UBYTE *)frame_ + 3)) = '\r';
   cVar9 = 6;
@@ -199,7 +199,7 @@ void TurnUndead(Player *p1)
     ShowStatus((LONG)LAB_18e1d /* "Nothing Happens..." */);
   }
   FUN_2a872();
-  DAT_76ad5 = FUN_2aa5e(p1);
+  DAT_76ad5 = ResetCombatTurn(p1);
   FUN_29ca6();
   return;
 }

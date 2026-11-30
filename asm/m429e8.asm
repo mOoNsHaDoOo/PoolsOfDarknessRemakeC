@@ -39,7 +39,7 @@ _LAB_429ee:
 	bra.w	_LAB_42a2a
 _LAB_42a0c:
 	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _FUN_37f0a
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_734fe(a4),-(sp)

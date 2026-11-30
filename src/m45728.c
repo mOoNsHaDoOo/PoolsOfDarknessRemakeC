@@ -9,13 +9,13 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_721a8;
 extern volatile BYTE DAT_72fe6[];
 extern UBYTE * volatile DAT_757c2;
-extern volatile LONG DAT_76968;
 extern volatile BYTE DAT_779be;
 extern Item * volatile DAT_77a3e;
 extern volatile LONG DAT_77b7c;
 extern volatile UBYTE DAT_77b80;
 extern volatile ULONG DAT_77c14;
 extern volatile UBYTE DAT_77d77;
+extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -29,11 +29,11 @@ void FUN_45728(WORD p1,WORD p2)
   UWORD uVar2;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  if (((BYTE)p2 == '\0') || (*(BYTE *)(DAT_76968 + (ULONG)DAT_77a3e->type * 0x10) != 12)) {
+  if (((BYTE)p2 == '\0') || (ItemTypes[DAT_77a3e->type].slot != 0xc)) {
     cVar1 = FindEffect(CurrentPlayer,0x10,auStack_8);
     if ((cVar1 != '\0') ||
        ((cVar1 = ClassLevel(CurrentPlayer,0), cVar1 != '\0' &&
-        (*(BYTE *)(DAT_76968 + (ULONG)DAT_77a3e->type * 0x10) == 12)))) {
+        (ItemTypes[DAT_77a3e->type].slot == 0xc)))) {
       DAT_77a3e->ident_flags = DAT_77a3e->ident_flags & 0xf8;
     }
     if ((DAT_77a3e->ident_flags & 7) == 0) {
@@ -243,15 +243,15 @@ BYTE FUN_45cf0(WORD p1)
   
   if (DAT_779be == '\0') {
     cVar1 = FUN_2aad2(p1 & 0xff,0);
-    bVar2 = SpellTable[(UBYTE)p1].unk_002 + cVar1 * SpellTable[(UBYTE)p1].unk_003;
+    bVar2 = SpellTable[(UBYTE)p1].range_base + cVar1 * SpellTable[(UBYTE)p1].range_per_level;
   }
   else {
-    bVar2 = SpellTable[(UBYTE)p1].unk_002 + SpellTable[(UBYTE)p1].unk_003 * 6;
+    bVar2 = SpellTable[(UBYTE)p1].range_base + SpellTable[(UBYTE)p1].range_per_level * 6;
   }
   if ((UBYTE)p1 == 0x7d) {
     bVar2 = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar2 / 4);
   }
-  if ((bVar2 == 0) && (SpellTable[(UBYTE)p1].unk_006 != 0)) {
+  if ((bVar2 == 0) && (SpellTable[(UBYTE)p1].targeting != 0)) {
     bVar2 = 1;
   }
   if (bVar2 == 0xff) {
@@ -291,8 +291,8 @@ WORD FUN_45db4(WORD p1)
       }
       if (uVar3 != 0x82) {
         bVar4 = FUN_2aad2(p1 & 0xff,0);
-        return (UWORD)SpellTable[(UBYTE)p1].unk_004 + (UWORD)bVar4 * (UWORD)SpellTable[(UBYTE)p1].unk_005
-        ;
+        return (UWORD)SpellTable[(UBYTE)p1].duration_base +
+               (UWORD)bVar4 * (UWORD)SpellTable[(UBYTE)p1].duration_per_level;
       }
     }
     iVar1 = RollDice(5,4);

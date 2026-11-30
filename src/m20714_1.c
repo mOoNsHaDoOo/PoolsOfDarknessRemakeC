@@ -11,14 +11,14 @@ extern volatile BYTE DAT_75f21;
 extern volatile UBYTE DAT_75f22;
 extern volatile UBYTE DAT_75f23;
 extern volatile UBYTE DAT_75f24;
-extern volatile LONG DAT_76ea6;
+extern volatile ULONG EclCode;
 extern Player * volatile PartyList;
 
 /*
- * FUN_20cbc   [$20cbc, original module m20714_1]
- * called from: FUN_20324, FUN_2e990
+ * EclReadVar   [$20cbc, original module m20714_1]
+ * called from: EclEvalOperand, EclGetTable
  */
-WORD FUN_20cbc(WORD p1,WORD p2)
+WORD EclReadVar(WORD p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -81,11 +81,11 @@ WORD FUN_20cbc(WORD p1,WORD p2)
   }
   else if (cVar3 == 2) {
     if (cVar4 == 1) {
-      uVar2 = (UWORD)*(UBYTE *)(DAT_76ea6 + (ULONG)(UWORD)p1);
+      uVar2 = (UWORD)*(UBYTE *)(EclCode + (ULONG)(UWORD)p1);
     }
     else {
-      uVar2 = CONCAT11(*(UBYTE *)(DAT_76ea6 + (ULONG)(p1 + 1)),
-                       *(UBYTE *)(DAT_76ea6 + (ULONG)(UWORD)p1));
+      uVar2 = CONCAT11(*(UBYTE *)(EclCode + (ULONG)(p1 + 1)),
+                       *(UBYTE *)(EclCode + (ULONG)(UWORD)p1));
     }
   }
   return uVar2;

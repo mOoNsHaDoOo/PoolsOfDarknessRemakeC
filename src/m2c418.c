@@ -75,10 +75,10 @@ void FUN_2c4a8(UBYTE *p1,WORD p2)
 
 {
   UWORD p2_00;
-  LONG p1_00;
+  Player *p1_00;
   
   p2_00 = p2 & 0xff;
-  p1_00 = FUN_51420(*(WORD *)p1);
+  p1_00 = (Player *)FUN_51420(*(WORD *)p1);
   FUN_5093a(p1_00,p2_00);
   return;
 }
@@ -242,7 +242,7 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
   }
   else {
     FUN_2c6f0((UBYTE *)0x0);
-    FUN_52f9c();
+    SwapScreens();
     FUN_2c6f0(p2);
   }
   return;
@@ -255,9 +255,9 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
 void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
 
 {
-  LONG p1_00;
+  Player *p1_00;
   
-  p1_00 = FUN_51420(*(WORD *)p3);
+  p1_00 = (Player *)FUN_51420(*(WORD *)p3);
   FUN_50a30(p1_00,p2,p1);
   return;
 }

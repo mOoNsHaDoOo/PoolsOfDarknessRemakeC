@@ -272,7 +272,7 @@ void FUN_5995a(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_59a70   [$59a70, original module m58d6a]
- * called from: FUN_574ba, FUN_59c72, FUN_59d18, FUN_59d74, FUN_59efc
+ * called from: FUN_574ba, FUN_59c72, FUN_59d18, FUN_59d74, KeyPressed
  */
 void FUN_59a70(void)
 

@@ -9,7 +9,7 @@
 	xdef	_FUN_590c4
 	xdef	_FUN_5951a
 	xdef	_FUN_59a14
-	xdef	_FUN_59a72
+	xdef	_OpenInput
 	xref	_FUN_55608
 	xref	_FUN_56ed0
 	xref	_FUN_578c2
@@ -797,11 +797,11 @@ _LAB_59a62:
 ; _FUN_59a70 [$59a70-$59a72] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_59a72   [$59a72]
+; _OpenInput   [$59a72]
 ; called from: _FUN_59b56
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_59a72:
+_OpenInput:
 	movem.l	a2,-(sp)
 	clr.b	_DAT_7577e(a4)
 	clr.l	-(sp)

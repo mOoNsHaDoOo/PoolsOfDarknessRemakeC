@@ -66,7 +66,7 @@ void FUN_248f4(Player *p1,LONG p2,WORD p3)
       case 0x12:
       case 0x14:
         RemoveEffect(p1,0x23,(Player *)0x0);
-        p1->turn->unk_012 = 1;
+        p1->turn->forced_flee = 1;
         p1->auto_control = 1;
         if ((p1->control & 0x80) == 0) {
           p1->control = 0xb3;

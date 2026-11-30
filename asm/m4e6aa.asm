@@ -263,10 +263,10 @@ _LAB_4e8b8:
 	beq.w	_LAB_4e8d4
 	jsr	_FUN_4e376
 _LAB_4e8d4:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _FUN_59efc
+	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_4ea6e
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
+	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.w	d0,d6
 	bra.w	_LAB_4ea10
 _LAB_4e8e8:
@@ -623,10 +623,10 @@ _LAB_4edb0:
 	jsr	_FUN_4e376
 	jsr	_ALV_7086a(a4)                     ; far call -> _FUN_4e2be
 _LAB_4edb8:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _FUN_59efc
+	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_4edf8
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
+	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.w	d0,d2
 	move.w	d2,-(sp)
 	jsr	_ALV_70a5c(a4)                     ; far call -> _FUN_55d28
@@ -845,7 +845,7 @@ _LAB_4ef8e:
 
 ;----------------------------------------------------------------------
 ; _FUN_4f06a   [$4f06a]
-; called from: $54c7a, _FUN_4f05e, _FUN_54bae
+; called from: $54c7a, _FUN_4f05e, _InitMusicTimer
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_4f06a:

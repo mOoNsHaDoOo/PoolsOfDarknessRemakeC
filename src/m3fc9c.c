@@ -18,7 +18,7 @@ WORD FUN_3fc9c(WORD p1)
 {
   LONG lVar1;
   
-  lVar1 = FUN_560c8(p1,DAT_74ff8,0xec00);
+  lVar1 = FileReadLong(p1,DAT_74ff8,0xec00);
   return (WORD)(0 < lVar1);
 }
 
@@ -30,7 +30,7 @@ void FUN_3fcc0(void)
 
 {
   if (DAT_74ff7 != '\0') {
-    FUN_54d6c();
+    StopMusicTask();
   }
   FUN_4fa6e(0x31,"sounds.glb",0,FUN_3fc9c);
   DAT_74ff4 = 1;

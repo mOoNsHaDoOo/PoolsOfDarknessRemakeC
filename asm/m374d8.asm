@@ -14,8 +14,8 @@
 	xref	_FUN_37608
 	xref	_FUN_3766e
 	xref	_FUN_37798
-	xref	_FUN_37ed4
-	xref	_FUN_37f0a
+	xref	_MenuAddEntry
+	xref	_MenuInitEntries
 	xref	_FUN_38160
 	xref	_FUN_38174
 	xref	_FUN_3817c
@@ -38,8 +38,8 @@
 	xref	_DAT_71c2c
 	xref	_DAT_71c35
 	xref	_DAT_74f30
-	xref	_DAT_7629c
-	xref	_DAT_768fd
+	xref	_CombatantPos
+	xref	_CombatantCount
 	xref	_DAT_76c50
 	xref	_DAT_76d44
 
@@ -621,7 +621,7 @@ _LAB_37c4c:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	tst.b	5(a0,d0.l)
 	bls.w	_LAB_37ebe
 	clr.b	-1(a5)
@@ -641,7 +641,7 @@ _LAB_37c74:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	moveq	#0,d1
 	move.b	5(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -656,7 +656,7 @@ _LAB_37c74:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	-4(a5),d1
 	ext.w	d1
 	move.w	0(a0,d0.l),d0
@@ -672,7 +672,7 @@ _LAB_37c74:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	-5(a5),d1
 	ext.w	d1
 	move.w	2(a0,d0.l),d0
@@ -846,16 +846,16 @@ _LAB_37eae:
 _LAB_37ebe:
 	addq.b	#1,d5
 _LAB_37ec0:
-	cmp.b	_DAT_768fd(a4),d5
+	cmp.b	_CombatantCount(a4),d5
 	bls.w	_LAB_37c4c
 	jsr	_FUN_374fc(pc)
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5
 	rts
 
-; _FUN_37ed4 [$37ed4-$37f0a] is implemented in C (src/)
+; _MenuAddEntry [$37ed4-$37f0a] is implemented in C (src/)
 
-; _FUN_37f0a [$37f0a-$37f40] is implemented in C (src/)
+; _MenuInitEntries [$37f0a-$37f40] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_37f40   [$37f40]

@@ -28,9 +28,9 @@
 	xref	_FUN_491c0
 	xref	_FUN_49334
 	xref	_FUN_49488
-	xref	_FUN_4958c
-	xref	_FUN_495b8
-	xref	_FUN_495e4
+	xref	_CombatantX
+	xref	_CombatantY
+	xref	_CombatantSize
 	xref	_CombatantIndex
 	xref	_FUN_4964e
 	xref	_FUN_497c4
@@ -51,10 +51,10 @@
 	xref	_ALV_7093c
 	xref	_ALV_70a14
 	xref	_ALV_70bf4
-	xref	_DAT_75e2a
-	xref	_DAT_7629c
+	xref	_Combatants
+	xref	_CombatantPos
 	xref	_DAT_7641a
-	xref	_DAT_768fd
+	xref	_CombatantCount
 	xref	_DAT_77945
 	xref	_DAT_77981
 
@@ -70,7 +70,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_4892e   [$4892e]
-; called from: $706d4, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_2fa9a, _FUN_3da52, _FUN_4bd9a ...
+; called from: $706d4, _EclProgram, _FUN_12566, _FUN_1aa22, _FUN_27180, _FUN_273d8, _FUN_3da52, _FUN_4bd9a ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_4892e:
@@ -115,12 +115,12 @@ _FUN_48cbc:
 	move.b	11(a5),d5
 	move.b	d4,d0
 	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	2(a0),d0
 	move.b	d0,d2
 	move.b	d5,d0
 	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	sub.w	4(a0),d0
 	move.b	d0,d3
 	jsr	_FUN_49d22
@@ -148,7 +148,7 @@ _FUN_48cbc:
 	moveq	#0,d0
 	move.b	-1(a5),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_FUN_490e4
 	tst.b	d0
@@ -157,7 +157,7 @@ _FUN_48cbc:
 	moveq	#0,d0
 	move.b	-1(a5),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d0.l),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
@@ -166,7 +166,7 @@ _FUN_48cbc:
 	moveq	#0,d0
 	move.b	-1(a5),d0
 	asl.l	#2,d0
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	movea.l	0(a0,d0.l),a0
 	movea.l	64(a0),a0
 	moveq	#0,d0
@@ -214,7 +214,7 @@ _LAB_48dc6:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	tst.b	5(a0,d0.l)
 	bls.w	_LAB_48ec8
 	moveq	#0,d3
@@ -232,7 +232,7 @@ _LAB_48de6:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	moveq	#0,d1
 	move.b	5(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -247,7 +247,7 @@ _LAB_48de6:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.w	2(a0,d0.l),d0
 	move.b	-2(a5),d1
 	ext.w	d1
@@ -261,7 +261,7 @@ _LAB_48de6:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	-1(a5),d1
 	ext.w	d1
 	move.w	0(a0,d0.l),d0
@@ -283,8 +283,8 @@ _LAB_48e6c:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	movea.l	_DAT_75e2a(a4),a1
+	lea	_CombatantPos(a4),a0
+	movea.l	_Combatants(a4),a1
 	move.w	0(a0,d0.l),d0
 	sub.w	2(a1),d0
 	moveq	#0,d1
@@ -298,8 +298,8 @@ _LAB_48e6c:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
-	movea.l	_DAT_75e2a(a4),a1
+	lea	_CombatantPos(a4),a0
+	movea.l	_Combatants(a4),a1
 	move.w	2(a0,d0.l),d0
 	sub.w	4(a1),d0
 	moveq	#0,d1
@@ -309,7 +309,7 @@ _LAB_48e6c:
 _LAB_48ec8:
 	addq.b	#1,d2
 _LAB_48eca:
-	cmp.b	_DAT_768fd(a4),d2
+	cmp.b	_CombatantCount(a4),d2
 	bls.w	_LAB_48dc6
 	movem.l	(sp)+,d2-d3
 	unlk	a5
@@ -331,12 +331,12 @@ _FUN_48f3e:
 	bne.w	_LAB_48f8c
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	add.w	2(a0),d0
 	move.b	d0,d4
 	move.b	d3,d0
 	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	add.w	4(a0),d0
 	move.b	d0,d5
 	pea	-3(a5)
@@ -362,12 +362,12 @@ _LAB_48f8c:
 	move.b	0(a0,d0.w),d3
 	move.b	d2,d0
 	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	add.w	2(a0),d0
 	move.b	d0,d4
 	move.b	d3,d0
 	ext.w	d0
-	movea.l	_DAT_75e2a(a4),a0
+	movea.l	_Combatants(a4),a0
 	add.w	4(a0),d0
 	move.b	d0,d5
 	moveq	#0,d0
@@ -377,7 +377,7 @@ _LAB_48f8c:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	lea	_DAT_7629c(a4),a0
+	lea	_CombatantPos(a4),a0
 	move.b	5(a0,d0.l),d7
 	moveq	#0,d6
 	bra.w	_LAB_49070
@@ -482,11 +482,11 @@ _LAB_490ac:
 
 ; _FUN_49488 [$49488-$4958c] is implemented in C (src/)
 
-; _FUN_4958c [$4958c-$495b8] is implemented in C (src/)
+; _CombatantX [$4958c-$495b8] is implemented in C (src/)
 
-; _FUN_495b8 [$495b8-$495e4] is implemented in C (src/)
+; _CombatantY [$495b8-$495e4] is implemented in C (src/)
 
-; _FUN_495e4 [$495e4-$49610] is implemented in C (src/)
+; _CombatantSize [$495e4-$49610] is implemented in C (src/)
 
 ; _CombatantIndex [$49610-$4964e] is implemented in C (src/)
 

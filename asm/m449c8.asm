@@ -46,10 +46,10 @@ _LAB_449e8:
 	bls.w	_LAB_44abc
 	move.w	#$24,_DAT_76ad2(a4)
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,d2
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,d3
 	pea	_DAT_75e29(a4)
 	move.w	#1,-(sp)
@@ -109,7 +109,7 @@ _LAB_449e8:
 	subq.w	#1,d0
 	move.b	d0,(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _FUN_2aa5e
+	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	addq.w	#4,sp
 _LAB_44abc:
 	movem.l	(sp)+,d2-d4/a2-a3

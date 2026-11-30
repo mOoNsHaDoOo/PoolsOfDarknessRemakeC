@@ -48,7 +48,7 @@
 	xdef	_DAT_75e27
 	xdef	_DAT_75e28
 	xdef	_DAT_75e29
-	xdef	_DAT_75e2a
+	xdef	_Combatants
 	xdef	_DAT_75f1e
 	xdef	_DAT_75f1f
 	xdef	_DAT_75f20
@@ -68,7 +68,7 @@
 	xdef	_DAT_75f34
 	xdef	_DAT_76090
 	xdef	_DAT_76092
-	xdef	_DAT_7629c
+	xdef	_CombatantPos
 	xdef	_DAT_7629d
 	xdef	_DAT_7629e
 	xdef	_DAT_7629f
@@ -93,7 +93,7 @@
 	xdef	_DAT_768f6
 	xdef	_DAT_768fa
 	xdef	_DAT_768fc
-	xdef	_DAT_768fd
+	xdef	_CombatantCount
 	xdef	_DAT_768fe
 	xdef	_DAT_76950
 	xdef	_DAT_76951
@@ -108,7 +108,7 @@
 	xdef	_DAT_76964
 	xdef	_DAT_76965
 	xdef	_DAT_76966
-	xdef	_DAT_76968
+	xdef	_ItemTypes
 	xdef	_DAT_7696b
 	xdef	_DAT_7696c
 	xdef	_DAT_769a8
@@ -214,7 +214,7 @@ _DAT_75e28:
 	ds.b	1
 _DAT_75e29:
 	ds.b	1
-_DAT_75e2a:
+_Combatants:
 	ds.b	244
 _DAT_75f1e:
 	ds.b	1
@@ -254,7 +254,7 @@ _DAT_76090:
 	ds.b	2
 _DAT_76092:
 	ds.b	522
-_DAT_7629c:
+_CombatantPos:
 	ds.b	1
 _DAT_7629d:
 	ds.b	1
@@ -304,7 +304,7 @@ _DAT_768fa:
 	ds.b	2
 _DAT_768fc:
 	ds.b	1
-_DAT_768fd:
+_CombatantCount:
 	ds.b	1
 _DAT_768fe:
 	ds.b	2
@@ -336,7 +336,7 @@ _DAT_76965:
 	ds.b	1
 _DAT_76966:
 	ds.b	2
-_DAT_76968:
+_ItemTypes:
 	ds.b	3
 _DAT_7696b:
 	ds.b	1

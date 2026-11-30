@@ -39,7 +39,7 @@ WORD FUN_52024(WORD p1)
   lVar1 = FUN_51e4e(p1,DAT_75592);
   DAT_75590 = (WORD)lVar1;
   if (0 < DAT_75590) {
-    sVar2 = ReadFile(p1,DAT_75594,DAT_75590);
+    sVar2 = FileRead(p1,DAT_75594,DAT_75590);
     if (sVar2 == DAT_75590) {
       cVar3 = 1;
       goto L_5205e;

@@ -75,7 +75,7 @@
 	xref	_DAT_75b12
 	xref	_DAT_75cf8
 	xref	_DAT_75e25
-	xref	_DAT_75e2a
+	xref	_Combatants
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c52
@@ -212,10 +212,10 @@ _LAB_46296:
 	addq.w	#2,sp
 _LAB_462a0:
 	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _FUN_4958c
+	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,d4
 	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _FUN_495b8
+	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,d5
 	moveq	#0,d3
 	addq.w	#8,sp
@@ -818,7 +818,7 @@ _LAB_469de:
 	moveq	#0,d1
 	move.b	-1(a0,d0.w),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	move.l	0(a0,d1.l),d1
 	cmp.l	_CurrentPlayer(a4),d1
 	beq.w	_LAB_46a26
@@ -829,7 +829,7 @@ _LAB_469de:
 	moveq	#0,d1
 	move.b	-1(a0,d0.w),d1
 	asl.l	#2,d1
-	lea	_DAT_75e2a(a4),a0
+	lea	_Combatants(a4),a0
 	moveq	#0,d0
 	move.b	d6,d0
 	asl.l	#2,d0
@@ -858,7 +858,7 @@ _LAB_46a36:
 
 ;----------------------------------------------------------------------
 ; _FUN_46cea   [$46cea]
-; called from: $706a4, _FUN_21a2a, _FUN_2e156, _FUN_355c2, _FUN_36856, _FUN_36a78, _FUN_36cc8
+; called from: $706a4, _EclLoadMonster, _FUN_21a2a, _FUN_355c2, _FUN_36856, _FUN_36a78, _FUN_36cc8
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_46cea:

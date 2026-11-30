@@ -502,7 +502,7 @@ _LAB_34758:
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_709c0(a4)                     ; far call -> _FUN_539f4
+	jsr	_ALV_709c0(a4)                     ; far call -> _ScrollArea
 	move.w	-8(a5),d0
 	cmp.w	d6,d0
 	lea	14(sp),sp
@@ -590,7 +590,7 @@ _LAB_34848:
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_709c0(a4)                     ; far call -> _FUN_539f4
+	jsr	_ALV_709c0(a4)                     ; far call -> _ScrollArea
 	move.w	-8(a5),d0
 	cmp.w	d6,d0
 	lea	14(sp),sp
@@ -859,10 +859,10 @@ _FUN_34b54:
 	move.w	4(a2),d3
 	subq.w	#1,d3
 _LAB_34b66:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _FUN_59efc
+	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_34b84
-	jsr	_ALV_70ba6(a4)                     ; far call -> _FUN_59f68
+	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.w	d0,d2
 	cmpi.w	#$13,d2
 	bne.w	_LAB_34b80

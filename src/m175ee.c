@@ -6,11 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG DAT_757ac;
-extern volatile LONG DAT_76968;
-extern volatile BYTE DAT_769a8;
-extern volatile BYTE DAT_769a9;
-extern volatile UBYTE DAT_769aa;
-extern volatile UBYTE DAT_769ab;
 extern volatile UWORD DAT_769b0;
 extern volatile UBYTE DAT_769b2;
 extern volatile UBYTE DAT_76acc;
@@ -19,73 +14,6 @@ extern volatile UBYTE DAT_76ace;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile SpellInfo SpellTable[128];
-
-/*
- * FUN_175ee   [$175ee, original module m175ee]
- * called from: FUN_17710
- */
-BYTE FUN_175ee(Player *p1,Player *p2)
-
-{
-  ULONG uVar1;
-  ULONG uVar2;
-  ULONG uVar3;
-  UBYTE bVar4;
-  UWORD uVar5;
-  BYTE cVar6;
-  ULONG *puVar7;
-  UBYTE local_13;
-  BYTE local_f;
-  UBYTE local_d;
-  BYTE local_b;
-  BYTE local_a;
-  BYTE local_9;
-  
-  puVar7 = (ULONG *)(DAT_76968 + (ULONG)*(UBYTE *)((LONG)p2->readied + 0x22) * 0x10);
-  uVar1 = puVar7[1];
-  uVar2 = puVar7[2];
-  uVar3 = puVar7[3];
-  local_a = (BYTE)((ULONG)uVar2 >> 8);
-  local_b = (BYTE)((ULONG)uVar2 >> 0x10);
-  bVar4 = local_a * local_b;
-  if ('\0' < *(BYTE *)((LONG)p2->readied + 0x27)) {
-    bVar4 = *(BYTE *)((LONG)p2->readied + 0x27) * 8 + bVar4;
-  }
-  local_9 = (BYTE)uVar2;
-  if ('\0' < local_9) {
-    bVar4 = local_9 * 2 + bVar4;
-  }
-  if ((uVar3 & 0x800) != 0) {
-    local_f = (BYTE)(uVar1 >> 0x10);
-    bVar4 = (local_f * 2 + bVar4) - 2;
-  }
-  local_13 = (UBYTE)((ULONG)*puVar7 >> 0x10);
-  if (local_13 < 2) {
-    bVar4 += 3;
-  }
-  uVar5 = (UWORD)bVar4;
-  if (2 < (UWORD)p1->hands_used + (UWORD)local_13) {
-    uVar5 = 0;
-  }
-  if (*(BYTE *)((LONG)p2->readied + 0x2b) != '\0') {
-    uVar5 = 0;
-  }
-  cVar6 = (BYTE)uVar5;
-  local_d = (UBYTE)uVar1;
-  if (((local_d < 2) && (DAT_769a8 != '\0')) || (((uVar1 & 0x80) != 0 && (DAT_769a9 != '\0')))
-     ) {
-    cVar6 = (BYTE)((ULONG)(LONG)(WORD)uVar5 / 2);
-  }
-  if (((uVar3 & 0x800) == 0) && ((uVar3 & 0x1000) == 0)) {
-    if ((WORD)*(BYTE *)((LONG)p2->readied + 0x27) < (WORD)(UWORD)DAT_769ab) {
-      cVar6 = '\0';
-    }
-  }
-  else if ((WORD)*(BYTE *)((LONG)p2->readied + 0x27) < (WORD)(UWORD)DAT_769aa) {
-    cVar6 = '\0';
-  }
-  return cVar6;
-}
 
 /*
  * FUN_17c04   [$17c04, original module m175ee]
@@ -107,7 +35,7 @@ void FUN_17c04(UBYTE *p1,Player *p2)
       return;
     }
     bVar4 = p2->memorized[(WORD)uVar6];
-    if (((bVar4 != 0) && (bVar4 < 0x80)) && (SpellTable[bVar4].unk_00b != 0)) {
+    if (((bVar4 != 0) && (bVar4 < 0x80)) && (SpellTable[bVar4].combat_usable != 0)) {
       bVar2 = false;
       uVar3 = 0;
       do {
@@ -117,7 +45,7 @@ void FUN_17c04(UBYTE *p1,Player *p2)
         }
         else {
           bVar5 = bVar4;
-          if (SpellTable[bVar4].unk_00d < SpellTable[*(WORD *)(p1 + uVar3 * 2)].unk_00d) {
+          if (SpellTable[bVar4].ai_level < SpellTable[*(WORD *)(p1 + uVar3 * 2)].ai_level) {
             uVar3 = (ULONG)(UBYTE)((BYTE)uVar3 + 1);
           }
           else {
@@ -189,22 +117,22 @@ void FUN_17d36(Player *p1)
   
   p1->turn->spell = 0;
   FUN_4964e(p1,8,&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
-  p1->turn->unk_001 = 0;
+  p1->turn->can_cast = 0;
   for (uVar4 = 0; (UBYTE)uVar4 < 0x8d; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
     if ((p1->memorized[(WORD)uVar4] != 0) && (p1->memorized[(WORD)uVar4] < 0x80)) {
-      p1->turn->unk_001 = 1;
+      p1->turn->can_cast = 1;
     }
   }
-  if ((p1->turn->unk_001 == 0) || ((*(BYTE *)((UBYTE *)frame_ + 2)) != '\0')) {
+  if ((p1->turn->can_cast == 0) || ((*(BYTE *)((UBYTE *)frame_ + 2)) != '\0')) {
     bVar2 = 0;
   }
   else {
     bVar2 = 1;
   }
-  p1->turn->unk_001 = bVar2;
-  p1->turn->unk_002 = (*(BYTE *)((UBYTE *)frame_ + 2)) == '\0';
-  p1->turn->unk_00a = 0;
-  p1->turn->unk_006 = 2;
+  p1->turn->can_cast = bVar2;
+  p1->turn->can_use_items = (*(BYTE *)((UBYTE *)frame_ + 2)) == '\0';
+  p1->turn->has_attacked = 0;
+  p1->turn->attack_index = 2;
   FUN_18a0c(p1);
   DAT_76acd = p1->attacks_base[1];
   DAT_76ace = 0;
@@ -230,7 +158,7 @@ void FUN_17d36(Player *p1)
     }
   }
   bVar2 = FUN_29312(p1);
-  p1->turn->unk_008 = bVar2;
+  p1->turn->movement_left = bVar2;
   return;
 }
 

@@ -443,7 +443,7 @@ _LAB_30e50:
 	movea.l	_SheetPlayer(a4),a0
 	move.l	12(a0),-(sp)
 	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	lea	16(sp),sp
 _LAB_30e8c:
 	movea.l	_SheetPlayer(a4),a0
@@ -456,7 +456,7 @@ _LAB_30e8c:
 	movea.l	_SheetPlayer(a4),a0
 	move.l	20(a0),-(sp)
 	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	lea	16(sp),sp
 _LAB_30eb8:
 	movem.l	(sp)+,d2-d5

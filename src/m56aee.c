@@ -21,7 +21,7 @@ void FUN_56aee(void)
 
 {
   Close(DAT_75702);
-  FUN_52fe0();
+  ShowFrontScreen();
   return;
 }
 
@@ -39,7 +39,7 @@ void FUN_56afe(WORD p1)
   }
   else {
     DAT_75700 = 0;
-    FUN_52fe0();
+    ShowFrontScreen();
   }
   return;
 }
@@ -54,10 +54,10 @@ WORD FUN_56b2e(void)
 }
 
 /*
- * FUN_56bd4   [$56bd4, original module m56aee]
+ * ScanDirFirst   [$56bd4, original module m56aee]
  * called from: FUN_4fbaa
  */
-WORD FUN_56bd4(UBYTE *p1)
+WORD ScanDirFirst(UBYTE *p1)
 
 {
     LONG frame_[25];   /* original stack frame: auStack_53=-$53, local_50=-$50 */

@@ -13,11 +13,11 @@ extern volatile ULONG DAT_74e30;
 extern Player * volatile DAT_74e34;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_757c8;
 extern volatile UBYTE DAT_757c9;
 extern volatile BYTE DAT_77922;
 extern volatile WORD DAT_77930;
 extern volatile WORD DAT_77932;
+extern volatile UBYTE MenuEntries;
 
 /*
  * FUN_39666   [$39666, original module m38cec_1]
@@ -165,7 +165,7 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p
         bVar3++;
       }
       if (bVar3 < 0x14) {
-        cVar2 = (&DAT_757c8)[(ULONG)bVar3 * 2];
+        cVar2 = (&MenuEntries)[(ULONG)bVar3 * 2];
       }
       else if (cVar2 == 0x1b) {
         cVar2 = 0x1b;

@@ -14,10 +14,10 @@ extern volatile LONG DAT_779c8;
 extern __far BYTE LAB_2b3f2[];
 
 /*
- * FUN_2b2ea   [$2b2ea, original module m2b2ea]
+ * FreePlayer   [$2b2ea, original module m2b2ea]
  * called from: FUN_2b408
  */
-void FUN_2b2ea(LONG p1)
+void FreePlayer(LONG p1)
 
 {
   LONG lVar1;

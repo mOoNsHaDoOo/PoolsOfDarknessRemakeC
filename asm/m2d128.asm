@@ -12,8 +12,8 @@
 	xdef	_FUN_2d746
 	xref	_PrintAt
 	xref	_FUN_2d460
-	xref	_FUN_2d4f0
-	xref	_FUN_2d508
+	xref	_WaitShort
+	xref	_WaitGameSpeed
 	xref	_FUN_2d53c
 	xref	_ClearTextArea
 	xref	_FUN_2d58a
@@ -46,7 +46,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_2d128   [$2d128]
-; called from: $70380, _FUN_1e640, _FUN_2e5aa, _FUN_3643e, _FUN_3ef4a
+; called from: $70380, _EclInputString, _FUN_1e640, _FUN_3643e, _FUN_3ef4a
 ; stack parameters: 4(sp) long, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2d128:
@@ -198,7 +198,7 @@ _LAB_2d2c4:
 
 ;----------------------------------------------------------------------
 ; _FUN_2d2e0   [$2d2e0]
-; called from: _FUN_2e55c
+; called from: _EclInputNumber
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2d2e0:
@@ -338,7 +338,7 @@ _LAB_2d49a:
 
 ;----------------------------------------------------------------------
 ; _FUN_2d49e   [$2d49e]
-; called from: $7038c, _FUN_13546, _FUN_2d730, _FUN_2f1d0, _FUN_3ead2, _ShowDamage
+; called from: $7038c, _EclDamage, _FUN_13546, _FUN_2d730, _FUN_3ead2, _ShowDamage
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2d49e:
@@ -375,9 +375,9 @@ _LAB_2d4ea:
 	movem.l	(sp)+,d2/a2
 	rts
 
-; _FUN_2d4f0 [$2d4f0-$2d508] is implemented in C (src/)
+; _WaitShort [$2d4f0-$2d508] is implemented in C (src/)
 
-; _FUN_2d508 [$2d508-$2d524] is implemented in C (src/)
+; _WaitGameSpeed [$2d508-$2d524] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2d524   [$2d524]

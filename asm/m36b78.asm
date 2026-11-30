@@ -36,7 +36,7 @@ _FUN_36b78:
 	clr.w	-(sp)
 	pea	($1415).w
 	move.w	d4,-(sp)
-	jsr	_ALV_70a74(a4)                     ; far call -> _FUN_55e2e
+	jsr	_ALV_70a74(a4)                     ; far call -> _FileSeek
 	cmpi.l	#$1415,d0
 	addq.w	#8,sp
 	beq.w	_LAB_36b9e
@@ -49,7 +49,7 @@ _LAB_36ba0:
 	move.w	#2,-(sp)
 	pea	-2(a5)
 	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _ReadFile
+	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#2,d0
 	addq.w	#8,sp
 	beq.w	_LAB_36bbc

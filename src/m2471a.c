@@ -30,11 +30,11 @@ void FUN_24730(Player *p1)
 
 {
   if ((p1->turn != (CombatTurn *)0x0) && (DAT_75b12 == 5)) {
-    if (p1->turn->unk_002 != 0) {
+    if (p1->turn->can_use_items != 0) {
       PlayerMessage(p1,"is coughing",10,1);
     }
-    p1->turn->unk_002 = 0;
-    p1->turn->unk_001 = 0;
+    p1->turn->can_use_items = 0;
+    p1->turn->can_cast = 0;
     RecalcStats(p1);
     p1->armor_class -= 2;
     p1->unk_188 -= 2;

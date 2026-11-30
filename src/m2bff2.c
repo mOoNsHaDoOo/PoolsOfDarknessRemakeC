@@ -14,7 +14,7 @@ extern volatile WORD DAT_74d86;
 
 /*
  * FUN_2bff6   [$2bff6, original module m2bff2]
- * called from: FUN_1349a, FUN_2c16e, FUN_2c384, FUN_2d8a0, FUN_2e856, FUN_3084e, FUN_3da24, FUN_3db74 ...
+ * called from: EclLoadFiles, FUN_1349a, FUN_2c16e, FUN_2c384, FUN_2d8a0, FUN_3084e, FUN_3da24, FUN_3db74 ...
  */
 void FUN_2bff6(UBYTE *p1)
 
@@ -64,7 +64,7 @@ LONG FUN_2c020(WORD p1)
       }
       if (DAT_74d7c == 2) {
         FUN_5277e(DAT_74d84,1,0);
-        lVar1 = FUN_55e2e(p1,0,0);
+        lVar1 = FileSeek(p1,0,0);
         if (((lVar1 < 0) || (sVar2 = FUN_51db6(p1,DAT_74d86 + 0x80), sVar2 < 1)) ||
            ((lVar1 = FUN_51e4e(p1,sVar2), lVar1 < 0 ||
             (cVar3 = FUN_52abe(p1,lVar1,DAT_74d84,1,0x54494c45), cVar3 == '\0')))) {

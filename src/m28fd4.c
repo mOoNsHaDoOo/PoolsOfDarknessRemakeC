@@ -98,7 +98,7 @@ void FUN_29122(Player *p1)
     PrintArmorClass(p1,0x1a,5);
     DAT_76ad4 = 5;
     if (p1->readied[0] != (Item *)0x0) {
-      FUN_28a28((WORD)((ULONG)p1 >> 0x10),(WORD)p1,(Player *)p1->readied[0],0,0,0,0);
+      PrintItemName((WORD)((ULONG)p1 >> 0x10),(WORD)p1,p1->readied[0],0,0,0,0);
       PrintTextBox(0x17,7,0x26,9,10,0,1,p1->readied[0]->name);
     }
     bVar1 = DAT_76ad4 + 1;

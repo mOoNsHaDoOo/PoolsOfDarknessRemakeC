@@ -13,7 +13,6 @@ extern volatile ULONG DAT_7502e;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern UBYTE DAT_757c8;
 extern volatile UBYTE DAT_75b12;
 extern volatile UWORD DAT_76ae0;
 extern UBYTE DAT_76c40;
@@ -27,6 +26,7 @@ extern volatile UBYTE DAT_779e0;
 extern volatile UBYTE DAT_77a3c;
 extern __far BYTE LAB_4df06[];
 extern __far UBYTE LAB_4e1b8;
+extern UBYTE MenuEntries;
 
 /*
  * FUN_4d9b6   [$4d9b6, original module m4d9b6]
@@ -96,7 +96,7 @@ LONG FUN_4da5e(WORD p1)
   Item *pIVar4;
 
   
-  sVar1 = FUN_55de2(p1,(LONG)&DAT_76c40,0xc);
+  sVar1 = FileWrite(p1,(LONG)&DAT_76c40,0xc);
   if (sVar1 == 0xc) {
     (*(WORD *)((UBYTE *)frame_ + 2)) = 0;
     for (pIVar3 = DAT_76c4c; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
@@ -104,10 +104,10 @@ LONG FUN_4da5e(WORD p1)
     }
     (*(UWORD *)((UBYTE *)frame_ + 0)) = 0xffff;
     iVar2 = 0;
-    sVar1 = FUN_55de2(p1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)),4);
+    sVar1 = FileWrite(p1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)),4);
     if (sVar1 == 4) {
       for (pIVar3 = DAT_76c4c; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
-        sVar1 = FUN_55de2(p1,(LONG)&pIVar3->type,0x14);
+        sVar1 = FileWrite(p1,(LONG)&pIVar3->type,0x14);
         if (sVar1 != 0x14) {
           return 0;
         }
@@ -117,7 +117,7 @@ LONG FUN_4da5e(WORD p1)
           for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar3->quantity;
               DAT_757a2 = DAT_757a2 + 1) {
             pIVar4 = pIVar4->contents;
-            sVar1 = FUN_55de2(p1,(LONG)&pIVar4->type,0x14);
+            sVar1 = FileWrite(p1,(LONG)&pIVar4->type,0x14);
             if (sVar1 != 0x14) {
               return 0;
             }
@@ -126,7 +126,7 @@ LONG FUN_4da5e(WORD p1)
         }
       }
       if ((iVar2 < 200) &&
-         (sVar1 = FUN_55de2(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
+         (sVar1 = FileWrite(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
         return 0;
       }
       FUN_4d9b6();
@@ -138,7 +138,7 @@ LONG FUN_4da5e(WORD p1)
 
 /*
  * FUN_4dd14   [$4dd14, original module m4d9b6]
- * called from: FUN_2edae
+ * called from: EclCombat
  */
 void FUN_4dd14(void)
 
@@ -160,22 +160,22 @@ void FUN_4dd14(void)
   bVar1 = false;
   uVar3 = 1;
   do {
-    ClearMem((LONG)&DAT_757c8,0x28);
+    ClearMem((LONG)&MenuEntries,0x28);
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
-    FUN_37ed4(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+    MenuAddEntry(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     FUN_3c0d2(&DAT_779d3,&DAT_779d2);
     if ((DAT_779d3 != '\0') || (DAT_779d2 != '\0')) {
-      FUN_37ed4(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    FUN_37ed4(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
-    if (((CurrentPlayer->w_04c != 0) || (CurrentPlayer->w_04e != 0)) || (CurrentPlayer->w_050 != 0))
-    {
-      FUN_37ed4(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+    MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+    if (((CurrentPlayer->platinum != 0) || (CurrentPlayer->gems != 0)) ||
+       (CurrentPlayer->jewelry != 0)) {
+      MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if (CurrentPlayer->items != (Item *)0x0) {
-      FUN_37ed4(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+      MenuAddEntry(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    FUN_37ed4(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
+    MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     DAT_757b0 = uVar3;
     FUN_3909a(2);
     bVar2 = FUN_39666((LONG)LAB_4df06,DAT_73592,1,0);
@@ -247,7 +247,7 @@ void FUN_4df08(WORD p1)
 
 /*
  * FUN_4df80   [$4df80, original module m4d9b6]
- * called from: ChooseSpell, FUN_10ef6, FUN_1d248, FUN_1f640, FUN_27180, FUN_273d8, FUN_2ac02, FUN_2f1d0 ...
+ * called from: AppraiseGems, ChooseSpell, EclDamage, FUN_10ef6, FUN_1d248, FUN_1f640, FUN_27180, FUN_273d8 ...
  */
 void FUN_4df80(void)
 
@@ -280,7 +280,7 @@ void FUN_4dff4(void)
 
 /*
  * FUN_4e02e   [$4e02e, original module m4d9b6]
- * called from: FUN_273d8, FUN_2ac02, FUN_2e856, FUN_2f4f8, LoadGameMenu
+ * called from: EclClearBox, EclLoadFiles, FUN_273d8, FUN_2ac02, LoadGameMenu
  */
 void FUN_4e02e(void)
 

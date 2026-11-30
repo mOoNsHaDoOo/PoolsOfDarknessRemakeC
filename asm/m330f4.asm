@@ -49,7 +49,7 @@ _LAB_33130:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	move.l	a2,-(sp)
 	pea	_LAB_332c8(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
@@ -96,7 +96,7 @@ _LAB_331ae:
 _LAB_331ce:
 	pea	_LAB_33304(pc)
 	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	addq.w	#4,sp
 _LAB_331dc:
 	tst.b	d2
@@ -129,7 +129,7 @@ _LAB_3321e:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
 	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _FUN_28a28
+	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
 	move.l	a2,-(sp)
 	pea	_LAB_3333d(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
@@ -149,7 +149,7 @@ _LAB_3321e:
 _LAB_33274:
 	tst.b	d2
 	beq.w	_LAB_3327c
-	jsr	_ALV_70390(a4)                     ; far call -> _FUN_2d4f0
+	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 _LAB_3327c:
 	move.w	#$16,-(sp)
 	move.w	#$26,-(sp)

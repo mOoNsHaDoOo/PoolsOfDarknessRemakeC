@@ -79,8 +79,8 @@
 	xref	_FUN_2d128
 	xref	_FUN_2d460
 	xref	_FUN_2d49e
-	xref	_FUN_2d4f0
-	xref	_FUN_2d508
+	xref	_WaitShort
+	xref	_WaitGameSpeed
 	xref	_FUN_2d524
 	xref	_ClearTextArea
 	xref	_PadLeft
@@ -174,9 +174,9 @@ _ALV_70384:
 _ALV_7038a:
 	jmp	_FUN_2d49e
 _ALV_70390:
-	jmp	_FUN_2d4f0
+	jmp	_WaitShort
 _ALV_70396:
-	jmp	_FUN_2d508
+	jmp	_WaitGameSpeed
 _ALV_7039c:
 	jmp	_FUN_2d524
 _ALV_703a2:

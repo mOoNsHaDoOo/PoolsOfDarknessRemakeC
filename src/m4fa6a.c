@@ -31,12 +31,12 @@ void FUN_4fa6e(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
       FUN_4f05e();
     }
     sVar1 = 0;
-    cVar2 = FUN_59efc();
+    cVar2 = KeyPressed();
     if (cVar2 == '\0') {
       FUN_4e2be();
     }
     else {
-      sVar1 = FUN_59f68();
+      sVar1 = GetKey();
     }
     AskForDisk(0,0,0);
     if (sVar1 == 0x51) {
