@@ -6,17 +6,17 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile ActionTarget;
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_72084;
-extern volatile UBYTE DAT_758e2;
-extern volatile UWORD DAT_76ad0;
+extern volatile UWORD DamageAmount;
 extern __far BYTE LAB_25334[];
 extern __far BYTE LAB_2533a[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_25160   [$25160, original module m25160]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_25160(void)
 
@@ -25,47 +25,47 @@ void FUN_25160(void)
 }
 
 /*
- * FUN_25162   [$25162, original module m25160]
- * called from: FUN_251be, FUN_26168, FUN_269d2
+ * EffectNeedsMagicWeapon   [$25162, original module m25160]
+ * called from: EffectNeedsPlus1Weapon, EffectNeedsPlus2Weapon, EffectNeedsPlus3Weapon
  */
-void FUN_25162(WORD p1)
+void EffectNeedsMagicWeapon(WORD p1)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_24c8a(CurrentPlayer);
+  lVar1 = CurrentWeaponItem(CurrentPlayer);
   if (lVar1 == 0) {
     if (CurrentPlayer->race == 6) {
       if (CurrentPlayer->highest_level < (UBYTE)((BYTE)p1 * 2 + 3U)) {
-        DAT_76ad0 = 0;
+        DamageAmount = 0;
       }
     }
     else {
-      DAT_76ad0 = 0;
+      DamageAmount = 0;
     }
   }
   else if ((WORD)*(BYTE *)(lVar1 + 0x33) < (WORD)(p1 & 0xffU)) {
-    DAT_76ad0 = 0;
+    DamageAmount = 0;
   }
   return;
 }
 
 /*
- * FUN_251be   [$251be, original module m25160]
- * called from: FUN_26a40
+ * EffectNeedsPlus3Weapon   [$251be, original module m25160]
+ * called from: InstallEffectHandlers
  */
-void FUN_251be(void)
+void EffectNeedsPlus3Weapon(void)
 
 {
-  FUN_25162(3);
+  EffectNeedsMagicWeapon(3);
   return;
 }
 
 /*
- * FUN_25222   [$25222, original module m25160]
- * called from: FUN_26a40
+ * EffectRegeneration   [$25222, original module m25160]
+ * called from: InstallEffectHandlers
  */
-void FUN_25222(Player *p1,UBYTE *p2)
+void EffectRegeneration(Player *p1,UBYTE *p2)
 
 {
   BYTE cVar1;
@@ -74,30 +74,30 @@ void FUN_25222(Player *p1,UBYTE *p2)
   if (cVar1 != '\0') {
     cVar1 = HealPlayer(p1,1,1);
     if (cVar1 != '\0') {
-      FUN_2a7be(p1);
+      ReportHealing(p1);
     }
   }
   return;
 }
 
 /*
- * FUN_2526e   [$2526e, original module m25160]
- * called from: FUN_26a40
+ * EffectMinorGlobe   [$2526e, original module m25160]
+ * called from: InstallEffectHandlers
  */
-void FUN_2526e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectMinorGlobe(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) && (SpellTable[DAT_758e2].spell_level < 4)) {
+  if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 4)) {
     FUN_23fae(0);
   }
   return;
 }
 
 /*
- * FUN_2529a   [$2529a, original module m25160]
- * called from: FUN_25344, FUN_259d0
+ * PoisonOnHit   [$2529a, original module m25160]
+ * called from: EffectPoisonAttack, EffectPoisonAttackMinus2
  */
-void FUN_2529a(UBYTE *p1,WORD p2)
+void PoisonOnHit(UBYTE *p1,WORD p2)
 
 {
   BYTE cVar1;

@@ -91,10 +91,10 @@
 	xdef	_LAB_3eecc
 	xref	_FUN_38192
 	xref	_FUN_3819a
-	xref	_FUN_3b94e
+	xref	_SharePooledMoney
 	xref	_TakeMenu
-	xref	_FUN_3ea3a
-	xref	_FUN_3ead2
+	xref	_RemoveCombatMonsters
+	xref	_EndCombat
 	xref	_ALV_701bc
 	xref	_ALV_70288
 	xref	_ALV_70372
@@ -125,7 +125,7 @@
 
 ;----------------------------------------------------------------------
 ; _TreasureMenu   [$3e76e]
-; called from: _FUN_3ead2
+; called from: _EndCombat
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _TreasureMenu:
@@ -141,7 +141,7 @@ _LAB_3e77e:
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	pea	_DAT_77b23(a4)
 	pea	_DAT_779d3(a4)
-	jsr	_ALV_70552(a4)                     ; far call -> _FUN_3c0d2
+	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	moveq	#0,d2
 	moveq	#0,d3
 	tst.b	_DAT_77b23(a4)
@@ -250,7 +250,7 @@ _LAB_3e898:
 	bls.w	_LAB_3e82a
 	move.b	d7,_DAT_757b0(a4)
 	move.w	#$c,-(sp)
-	jsr	_ALV_704fe(a4)                     ; far call -> _FUN_3909a
+	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_73586(a4),-(sp)
@@ -274,7 +274,7 @@ _LAB_3e8d8:
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
@@ -307,10 +307,10 @@ _LAB_3e932:
 	addq.w	#8,sp
 	bra.w	_LAB_3ea18
 _LAB_3e944:
-	jsr	_ALV_70540(a4)                     ; far call -> _FUN_3b8a4
+	jsr	_ALV_70540(a4)                     ; far call -> _PoolPartyMoney
 	bra.w	_LAB_3ea18
 _LAB_3e94c:
-	jsr	_FUN_3b94e
+	jsr	_SharePooledMoney
 	bra.w	_LAB_3ea18
 _LAB_3e954:
 	pea	-2(a5)
@@ -325,7 +325,7 @@ _LAB_3e954:
 _LAB_3e96e:
 	pea	_DAT_77b23(a4)
 	pea	_DAT_779d3(a4)
-	jsr	_ALV_70552(a4)                     ; far call -> _FUN_3c0d2
+	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	tst.b	_DAT_779d3(a4)
 	addq.w	#8,sp
 	bne.w	_LAB_3e988
@@ -402,9 +402,9 @@ _LAB_3ea22:
 	unlk	a5
 	rts
 
-; _FUN_3ea3a [$3ea3a-$3ead2] is implemented in C (src/)
+; _RemoveCombatMonsters [$3ea3a-$3ead2] is implemented in C (src/)
 
-; _FUN_3ead2 [$3ead2-$3ec10] is implemented in C (src/)
+; _EndCombat [$3ead2-$3ec10] is implemented in C (src/)
 _LAB_3ec10:
 	dc.b	'The monsters rejoice, for the party has been destroyed!',0
 _LAB_3ec48:

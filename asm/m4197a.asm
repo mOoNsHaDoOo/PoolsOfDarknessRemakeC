@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_41998
-	xref	_FUN_4197a
+	xref	_SpellBlink
 
 	section	text,code
 
-; _FUN_4197a [$4197a-$41998] is implemented in C (src/)
+; _SpellBlink [$4197a-$41998] is implemented in C (src/)
 _LAB_41998:
 	dc.b	'is blinking',0
 

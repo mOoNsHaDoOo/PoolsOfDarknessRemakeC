@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far UBYTE LAB_40afc;
 
 /*
- * FUN_40ab4   [$40ab4, original module m40ab4]
+ * SpellShockingGrasp   [$40ab4, original module m40ab4]
  * called from: FUN_44b98
  */
-void FUN_40ab4(void)
+void SpellShockingGrasp(void)
 
 {
   WORD sVar1;
@@ -22,8 +22,8 @@ void FUN_40ab4(void)
   
   p6 = &LAB_40afc;
   p5 = 0xc;
-  sVar1 = FUN_22f82(1,8);
-  bVar2 = FUN_2aad2((UWORD)DAT_758e2,0);
-  FUN_45e88((UWORD)DAT_758e2,0,0,(UWORD)bVar2 + sVar1,p5,(LONG)p6);
+  sVar1 = RollDamageDice(1,8);
+  bVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,(UWORD)bVar2 + sVar1,p5,(LONG)p6);
   return;
 }

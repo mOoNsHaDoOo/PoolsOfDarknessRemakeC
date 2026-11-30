@@ -12,12 +12,12 @@ extern volatile BYTE DAT_74ff7;
 
 /*
  * FUN_3fcf4   [$3fcf4, original module m3fcf4]
- * called from: FUN_273d8, FUN_4892e
+ * called from: GameMain, QuitGame
  */
 void FUN_3fcf4(void)
 
 {
-  FUN_3fa40();
+  ResumeMusic();
   if (DAT_74ff7 != '\0') {
     FUN_5bc58();
     StartMusicTask();
@@ -29,28 +29,28 @@ void FUN_3fcf4(void)
 
 /*
  * FUN_3fd10   [$3fd10, original module m3fcf4]
- * called from: CombatMainLoop, FUN_27724, FUN_307cc, FUN_34b54, FUN_3846a, FUN_384e2, FUN_48946, PlaySound ...
+ * called from: CombatMainLoop, FUN_27724, FUN_3846a, FUN_384e2, FUN_48946, ListBoxKeys, PlaySound, RunEcl ...
  */
 void FUN_3fd10(void)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_572a6();
-  FUN_5729a((UWORD)(cVar1 == '\0'));
+  cVar1 = SoundEnabled();
+  SetSoundEnabled((UWORD)(cVar1 == '\0'));
   return;
 }
 
 /*
  * FUN_3fd28   [$3fd28, original module m3fcf4]
- * called from: CombatMainLoop, FUN_27724, FUN_307cc, FUN_3846a, FUN_384e2, FUN_48946, RunEcl
+ * called from: CombatMainLoop, FUN_27724, FUN_3846a, FUN_384e2, FUN_48946, RunEcl, WaitKeyTimeout
  */
 void FUN_3fd28(void)
 
 {
   DAT_74ff4 = DAT_74ff4 == '\0';
   if (DAT_74ff7 == '\0') {
-    FUN_4f036((WORD)DAT_74ff4);
+    SetMusicEnabled((WORD)DAT_74ff4);
   }
   else {
     if ((UBYTE)DAT_74ff4) {

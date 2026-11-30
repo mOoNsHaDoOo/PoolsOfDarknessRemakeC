@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_127fa
-	xdef	_FUN_129f6
-	xdef	_FUN_12a96
+	xdef	_ExpireEffects
+	xdef	_AdvanceTime
+	xdef	_DecrementRestTime
 	xdef	_LAB_12bc2
 	xdef	_LAB_12bc6
-	xdef	_FUN_12bca
-	xref	_FUN_12792
-	xref	_FUN_12920
-	xref	_FUN_129c0
+	xdef	_PrintRestTime
+	xref	_SetGameTime
+	xref	_CarryTimeUnits
+	xref	_NormalizeRestTime
 	xref	_TwoDigits
 	xref	_ALV_700fc
 	xref	_ALV_7036c
@@ -31,14 +31,14 @@
 
 	section	text,code
 
-; _FUN_12792 [$12792-$127fa] is implemented in C (src/)
+; _SetGameTime [$12792-$127fa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_127fa   [$127fa]
-; called from: _FUN_129f6
+; _ExpireEffects   [$127fa]
+; called from: _AdvanceTime
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_127fa:
+_ExpireEffects:
 	movem.l	d2-d6/a2-a3,-(sp)
 	cmpi.b	#2,_GameMode(a4)
 	beq.w	_LAB_1281a
@@ -164,16 +164,16 @@ _LAB_12918:
 _LAB_1291c:
 	bra.w	_LAB_12844
 
-; _FUN_12920 [$12920-$129c0] is implemented in C (src/)
+; _CarryTimeUnits [$12920-$129c0] is implemented in C (src/)
 
-; _FUN_129c0 [$129c0-$129f6] is implemented in C (src/)
+; _NormalizeRestTime [$129c0-$129f6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_129f6   [$129f6]
-; called from: $70026, _AskStopResting, _EclClock, _ExploreMenu, _FUN_14190, _MoveOverland, _WalkForward
+; _AdvanceTime   [$129f6]
+; called from: $70026, _AskStopResting, _EclClock, _EndCombatRound, _ExploreMenu, _MoveOverland, _WalkForward
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_129f6:
+_AdvanceTime:
 	link.w	a5,#$fff2
 	movem.l	d2-d5,-(sp)
 	move.b	9(a5),d4
@@ -208,7 +208,7 @@ _LAB_12a34:
 	adda.l	a1,a0
 	addq.w	#1,(a0)
 	pea	-14(a5)
-	jsr	_FUN_12920
+	jsr	_CarryTimeUnits
 	addq.w	#4,sp
 	addq.b	#1,d3
 _LAB_12a52:
@@ -236,18 +236,18 @@ _LAB_12a76:
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_127fa(pc)
+	jsr	_ExpireEffects(pc)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d5
 	unlk	a5
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_12a96   [$12a96]
+; _DecrementRestTime   [$12a96]
 ; called from: _AskStopResting, _RestTimeMenu
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_12a96:
+_DecrementRestTime:
 	movem.l	d2-d5,-(sp)
 	move.b	21(sp),d5
 	move.b	23(sp),d4
@@ -345,7 +345,7 @@ _LAB_12b62:
 	moveq	#0,d0
 	move.b	d5,d0
 	sub.w	d0,(a0)
-	jsr	_FUN_129c0
+	jsr	_NormalizeRestTime
 	bra.w	_LAB_12aba
 
 ; _TwoDigits [$12b80-$12bc2] is implemented in C (src/)
@@ -355,11 +355,11 @@ _LAB_12bc6:
 	dc.b	$25,$64,$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_12bca   [$12bca]
-; called from: _AskStopResting, _FUN_12dec, _FUN_12e80, _FUN_12f56, _RestTimeMenu
+; _PrintRestTime   [$12bca]
+; called from: _AskStopResting, _MemorizeNextSpell, _RestNaturalHealing, _RestTimeMenu, _ScribeNextScroll
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_12bca:
+_PrintRestTime:
 	link.w	a5,#$ffc8
 	movem.l	d2-d3,-(sp)
 	moveq	#0,d2

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_43534
-	xref	_FUN_43482
+	xref	_SpellDisintegrate
 
 	section	text,code
 
-; _FUN_43482 [$43482-$43534] is implemented in C (src/)
+; _SpellDisintegrate [$43482-$43534] is implemented in C (src/)
 _LAB_43534:
 	dc.b	'disintegrates',0
 _LAB_43542:

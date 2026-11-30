@@ -116,7 +116,7 @@ void EclDispatch(void)
       EclCheckParty();
       break;
     case 0x3e:
-      FUN_30548();
+      EclJournalEntry();
       break;
     case 0x40:
       EclNewEcl();
@@ -222,13 +222,13 @@ void EclDispatch(void)
 
 /*
  * FUN_30118   [$30118, original module m2fdfa]
- * called from: FUN_30118, FUN_301e4
+ * called from: AdventureLoop, FUN_30118
  */
 void FUN_30118(void)
 
 {
   do {
-    FUN_3da24();
+    UnloadPicFile();
     strcpy((LONG)&DAT_75b2b,(LONG)LAB_301e2);
     DAT_75b41 = 0xff;
     DAT_74e19 = '\0';
@@ -266,7 +266,7 @@ void EclPartyStrength(void)
   
   EclPC++;
   strcpy((LONG)auStack_2d,(LONG)DAT_731be);
-  FUN_2121e(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
+  EclHorizontalChoice(&LAB_3046e,auStack_2d,1,(WORD)DAT_772b6);
   ClearStatusLine();
   return;
 }
@@ -309,12 +309,12 @@ void EclLoadPieces(void)
   
   EclReadOperands(2);
   strcpy((LONG)auStack_2d,(LONG)&DAT_76f96);
-  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   bVar1 = false;
   bVar3 = 0;
   pPVar4 = PartyList;
   while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
-    sVar2 = FUN_56a0e(pPVar4->name,auStack_2d);
+    sVar2 = StringsEqualNoCase(pPVar4->name,auStack_2d);
     if ((sVar2 == 0) || ((pPVar4->control & 0x80) == 0)) {
       pPVar4 = pPVar4->next;
       bVar3++;
@@ -331,6 +331,6 @@ void EclLoadPieces(void)
   else {
     bVar3 = 0xff;
   }
-  FUN_20ae0(p1,(UWORD)bVar3,(UWORD)DAT_76eab);
+  EclWriteVar(p1,(UWORD)bVar3,(UWORD)DAT_76eab);
   return;
 }

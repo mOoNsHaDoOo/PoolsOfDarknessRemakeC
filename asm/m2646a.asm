@@ -14,17 +14,17 @@
 	xref	_ALV_7025e
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 	xref	_DAT_75cf8
 	xref	_DAT_75e29
-	xref	_DAT_76ad2
+	xref	_DamageType
 	xref	_ActionTarget
 
 	section	text,code
 
 ;----------------------------------------------------------------------
 ; _ParalyzingGaze   [$2646a]
-; called from: _FUN_26a40
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _ParalyzingGaze:
@@ -45,7 +45,7 @@ _LAB_26484:
 	jsr	(a0)
 	move.l	a2,-(sp)
 	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
-	movea.l	_DAT_757f2(a4),a0
+	movea.l	_FirstSpellTarget(a4),a0
 	cmp.b	95(a0),d0
 	lea	12(sp),sp
 	beq.w	_LAB_264ae
@@ -53,8 +53,8 @@ _LAB_26484:
 _LAB_264ae:
 	tst.b	_DAT_75e29(a4)
 	beq.w	_LAB_26600
-	move.w	#$10,_DAT_76ad2(a4)
-	move.l	_DAT_757f2(a4),_ActionTarget(a4)
+	move.w	#$10,_DamageType(a4)
+	move.l	_FirstSpellTarget(a4),_ActionTarget(a4)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_26604(pc)

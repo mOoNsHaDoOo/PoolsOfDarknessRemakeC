@@ -10,26 +10,26 @@ extern __far BYTE LAB_3558a[];
 extern __far BYTE LAB_3558d[];
 
 /*
- * FUN_35516   [$35516, original module m35516]
- * called from: AddCharacterMenu, FUN_283de
+ * ListCharacterFiles   [$35516, original module m35516]
+ * called from: AddCharacterMenu, DeleteCharacterMenu
  */
-void FUN_35516(UBYTE *p1,UBYTE *p2,WORD p3)
+void ListCharacterFiles(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
   BYTE cVar1;
   BYTE *p1_00;
   
-  cVar1 = FUN_3516c();
+  cVar1 = RequestSaveDisk();
   if (cVar1 == '\0') {
     *(ULONG *)p2 = 0;
     *(ULONG *)p1 = 0;
   }
   else {
     if (DAT_77934 == 1) {
-      FUN_352d8((LONG)LAB_3558a /* "pc" */,p1,p2);
+      ScanCharacterFiles((LONG)LAB_3558a /* "pc" */,p1,p2);
     }
     else if (DAT_77934 == 2) {
-      FUN_352d8((LONG)LAB_3558d /* "who" */,p1,p2);
+      ScanCharacterFiles((LONG)LAB_3558d /* "who" */,p1,p2);
     }
     if (*(LONG *)p1 == 0) {
       if ((BYTE)p3 == '\0') {

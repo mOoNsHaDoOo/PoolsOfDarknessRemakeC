@@ -6,14 +6,14 @@
 
 	xdef	_LAB_420e4
 	xdef	_LAB_420f2
-	xref	_FUN_420ae
-	xref	_FUN_420c6
+	xref	_JavelinOfLightning
+	xref	_WandOfParalyzation
 
 	section	text,code
 
-; _FUN_420ae [$420ae-$420c6] is implemented in C (src/)
+; _JavelinOfLightning [$420ae-$420c6] is implemented in C (src/)
 
-; _FUN_420c6 [$420c6-$420e4] is implemented in C (src/)
+; _WandOfParalyzation [$420c6-$420e4] is implemented in C (src/)
 _LAB_420e4:
 	dc.b	'is paralyzed',0
 	dc.b	$00

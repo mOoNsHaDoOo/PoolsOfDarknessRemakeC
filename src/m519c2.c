@@ -10,33 +10,33 @@ extern __far BYTE LAB_51aba[];
 extern __far BYTE LAB_51abe[];
 
 /*
- * FUN_519c2   [$519c2, original module m519c2]
- * called from: FUN_2c020, FUN_51a06
+ * ReadGlibIntoGroup   [$519c2, original module m519c2]
+ * called from: FUN_2c020, ReadGlibCallback
  */
-BYTE FUN_519c2(WORD p1,LONG p2,WORD p3)
+BYTE ReadGlibIntoGroup(WORD p1,LONG p2,WORD p3)
 
 {
   BYTE cVar2;
   Item *p3_00;
   LONG lVar1;
   
-  cVar2 = FUN_51328(p1,p2);
+  cVar2 = ReadFileIntoGroup(p1,p2);
   if (cVar2 != '\0') {
     p3_00 = (Item *)ResourceSize(p3);
-    lVar1 = FUN_523f0(p3,0,p3_00);
+    lVar1 = GlibConvert(p3,0,p3_00);
     if (-1 < lVar1) {
       return 1;
     }
   }
-  FUN_5124e();
+  DropLastGroup();
   return '\0';
 }
 
 /*
- * FUN_51a06   [$51a06, original module m519c2]
- * called from: FUN_51a2a
+ * ReadGlibCallback   [$51a06, original module m519c2]
+ * called from: LoadGlibFile
  */
-WORD FUN_51a06(WORD p1)
+WORD ReadGlibCallback(WORD p1)
 
 {
   LONG p2;
@@ -45,15 +45,15 @@ WORD FUN_51a06(WORD p1)
   
   p3 = DAT_75598;
   p2 = FileSize(p1);
-  cVar1 = FUN_519c2(p1,p2,p3);
+  cVar1 = ReadGlibIntoGroup(p1,p2,p3);
   return (WORD)cVar1;
 }
 
 /*
- * FUN_51a2a   [$51a2a, original module m519c2]
- * called from: FUN_4fd9c, FUN_51f66
+ * LoadGlibFile   [$51a2a, original module m519c2]
+ * called from: LoadTextLibrary, LoadTileLibrary
  */
-void FUN_51a2a(WORD p1,LONG p2,WORD p3)
+void LoadGlibFile(WORD p1,LONG p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -64,11 +64,11 @@ void FUN_51a2a(WORD p1,LONG p2,WORD p3)
   LONG local_14 [68];   /* Ghidra: 4 */
   
   strcpy((LONG)auStack_63,p2);
-  FUN_56768(auStack_63,(LONG)LAB_51aba /* "GLB" */,0);
-  cVar1 = FUN_50d58((LONG)auStack_63,p3);
+  SetFileExtension(auStack_63,(LONG)LAB_51aba /* "GLB" */,0);
+  cVar1 = SetupResourceGroup((LONG)auStack_63,p3);
   if (cVar1 == '\0') {
     DAT_75598 = p3;
-    LoadFromDisk((WORD)(BYTE)p1,auStack_63,0,FUN_51a06);
+    LoadFromDisk((WORD)(BYTE)p1,auStack_63,0,ReadGlibCallback);
   }
   p3_00 = 0x10;
   p2_00 = local_14;

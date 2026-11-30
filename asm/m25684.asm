@@ -5,26 +5,26 @@
 	include	"pod.i"
 
 	xdef	_LAB_256b2
-	xref	_FUN_25684
-	xref	_FUN_256b4
+	xref	_EffectMagicallyHighlighted
+	xref	_EffectImmuneDragonBreath
 	xref	_FUN_256d2
 	xref	_FUN_256e4
-	xref	_FUN_25742
+	xref	_EffectImmuneDisease
 	xref	_BerserkEffect
 
 	section	text,code
 
-; _FUN_25684 [$25684-$256b2] is implemented in C (src/)
+; _EffectMagicallyHighlighted [$25684-$256b2] is implemented in C (src/)
 _LAB_256b2:
 	dc.b	$4e,$75
 
-; _FUN_256b4 [$256b4-$256d2] is implemented in C (src/)
+; _EffectImmuneDragonBreath [$256b4-$256d2] is implemented in C (src/)
 
 ; _FUN_256d2 [$256d2-$256e4] is implemented in C (src/)
 
 ; _FUN_256e4 [$256e4-$25742] is implemented in C (src/)
 
-; _FUN_25742 [$25742-$25756] is implemented in C (src/)
+; _EffectImmuneDisease [$25742-$25756] is implemented in C (src/)
 
 ; _BerserkEffect [$25756-$2583e] is implemented in C (src/)
 _LAB_2583e:

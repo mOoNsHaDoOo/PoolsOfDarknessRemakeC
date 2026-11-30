@@ -4,27 +4,27 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_41f36
+	xdef	_SpellHarm
 	xref	_ALV_70126
 	xref	_ALV_7015c
 	xref	_ALV_70162
 	xref	_ALV_70222
 	xref	_ALV_705d0
 	xref	_DAT_72030
-	xref	_DAT_757f2
-	xref	_DAT_76ad2
+	xref	_FirstSpellTarget
+	xref	_DamageType
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_41f36   [$41f36]
+; _SpellHarm   [$41f36]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_41f36:
+_SpellHarm:
 	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
-	move.w	#8,_DAT_76ad2(a4)
+	movea.l	_FirstSpellTarget(a4),a2
+	move.w	#8,_DamageType(a4)
 	pea	_LAB_41fb2(pc)
 	clr.w	-(sp)
 	clr.w	-(sp)

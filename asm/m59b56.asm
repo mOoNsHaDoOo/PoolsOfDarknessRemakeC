@@ -11,7 +11,7 @@
 	xdef	_FUN_5a10c
 	xdef	_OpenConsole
 	xref	_MoveMem
-	xref	_FUN_55ce2
+	xref	_IsDigitChar
 	xref	_FUN_59a70
 	xref	_StartInput
 	xref	_HidePointer
@@ -65,7 +65,7 @@
 
 ;----------------------------------------------------------------------
 ; _CloseInput   [$59b62]
-; called from: $70b7e, _FUN_4e276
+; called from: $70b7e, _ShutdownSystem
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _CloseInput:
@@ -113,7 +113,7 @@ _CloseInput:
 
 ;----------------------------------------------------------------------
 ; _SetPointerImage   [$59db6]
-; called from: $70b9c, _FUN_5070c, _FUN_58c28, _OpenInput, _WaitGadgetEvent
+; called from: $70b9c, _OpenInput, _SetPointerFromImage, _UpdateGadgetPointer, _WaitGadgetEvent
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _SetPointerImage:
@@ -221,7 +221,7 @@ _LAB_59ebc:
 
 ;----------------------------------------------------------------------
 ; _KeyPressed   [$59efc]
-; called from: $54fba, $70ba2, _CombatMainLoop, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
+; called from: $54fba, $70ba2, _CombatMainLoop, _FUN_27724, _FUN_3846a, _FUN_384e2, _FUN_48946, _FUN_56efa ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _KeyPressed:
@@ -265,7 +265,7 @@ _LAB_59f64:
 
 ;----------------------------------------------------------------------
 ; _GetKey   [$59f68]
-; called from: $54fd2, $70ba8, _CombatMainLoop, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
+; called from: $54fd2, $70ba8, _CombatMainLoop, _ConsoleAskYesNo, _ConsoleReadLine, _FUN_27724, _FUN_3846a, _FUN_384e2 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetKey:
@@ -382,7 +382,7 @@ _LAB_5a052:
 	move.w	d2,d0
 	andi.w	#$7f,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_55ce2
+	jsr	_IsDigitChar
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_5a0f0
@@ -462,7 +462,7 @@ _FUN_5a10c:
 
 ;----------------------------------------------------------------------
 ; _OpenConsole   [$5a114]
-; called from: $70bae, _FUN_4e220
+; called from: $70bae, _InitSystem
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _OpenConsole:

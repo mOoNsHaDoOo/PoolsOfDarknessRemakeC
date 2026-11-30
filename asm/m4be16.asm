@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4ca76
+	xdef	_DualClassMenu
 	xref	_LimitSpellsByInt
 	xref	_ComputeSpellSlots
-	xref	_FUN_4c210
-	xref	_FUN_4c462
+	xref	_UpdateClassAbilities
+	xref	_ComputeClericSpells
 	xref	_ComputeSavingThrows
-	xref	_FUN_4c7b6
-	xref	_FUN_4c92e
+	xref	_ComputeThiefSkills
+	xref	_CanDualClassTo
 	xref	_LAB_4ce6a
 	xref	_LAB_4ce8b
 	xref	_LAB_4ce90
@@ -22,10 +22,10 @@
 	xref	_LAB_4cec9
 	xref	_LAB_4ced5
 	xref	_LAB_4cedd
-	xref	_FUN_4ceea
-	xref	_FUN_4cf3a
+	xref	_HumanFormerClass
+	xref	_HumanCurrentClass
 	xref	_DualClassLevel
-	xref	_FUN_4cfd6
+	xref	_IsHuman
 	xref	_ALV_701e6
 	xref	_ALV_70384
 	xref	_ALV_703e4
@@ -64,22 +64,22 @@
 
 ; _ComputeSpellSlots [$4be54-$4c210] is implemented in C (src/)
 
-; _FUN_4c210 [$4c210-$4c462] is implemented in C (src/)
+; _UpdateClassAbilities [$4c210-$4c462] is implemented in C (src/)
 
-; _FUN_4c462 [$4c462-$4c584] is implemented in C (src/)
+; _ComputeClericSpells [$4c462-$4c584] is implemented in C (src/)
 
 ; _ComputeSavingThrows [$4c584-$4c7b6] is implemented in C (src/)
 
-; _FUN_4c7b6 [$4c7b6-$4c92e] is implemented in C (src/)
+; _ComputeThiefSkills [$4c7b6-$4c92e] is implemented in C (src/)
 
-; _FUN_4c92e [$4c92e-$4ca76] is implemented in C (src/)
+; _CanDualClassTo [$4c92e-$4ca76] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4ca76   [$4ca76]
+; _DualClassMenu   [$4ca76]
 ; called from: $707d0, _LoadGameMenu
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_4ca76:
+_DualClassMenu:
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	16(sp),a2
 	moveq	#$11,d3
@@ -97,12 +97,12 @@ _LAB_4ca9c:
 	rts
 _LAB_4caa2:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4cfd6
+	jsr	_IsHuman
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_4cac0
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4ceea
+	jsr	_HumanFormerClass
 	cmpi.b	#$11,d0
 	addq.w	#4,sp
 	beq.w	_LAB_4cae0
@@ -154,7 +154,7 @@ _LAB_4cb3c:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4c92e
+	jsr	_CanDualClassTo
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_4cbbe
@@ -199,7 +199,7 @@ _LAB_4cbc2:
 	pea	_LAB_4ceb1
 	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
 	pea	_DAT_77d82(a4)
-	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
+	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	moveq	#$11,d0
 	lea	20(sp),sp
 	bra.w	_LAB_4ca9c
@@ -254,7 +254,7 @@ _LAB_4cc92:
 	asl.l	#2,d0
 	lea	_DAT_731c2(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	tst.w	d0
 	addq.w	#8,sp
 	bne.w	_LAB_4ccba
@@ -262,13 +262,13 @@ _LAB_4cc92:
 	bra.w	_LAB_4cc92
 _LAB_4ccba:
 	pea	_DAT_77d82(a4)
-	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
+	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	move.l	a2,-(sp)
 	jsr	_DualClassLevel
 	addq.w	#8,sp
 	move.b	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_4cf3a
+	jsr	_HumanCurrentClass
 	ext.w	d0
 	movea.l	a2,a0
 	adda.w	#$a4,a0
@@ -278,7 +278,7 @@ _LAB_4ccba:
 	move.b	137(a2),138(a2)
 	move.b	#1,137(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_4cf3a
+	jsr	_HumanCurrentClass
 	ext.w	d0
 	movea.l	a2,a0
 	adda.w	#$9d,a0
@@ -363,15 +363,15 @@ _LAB_4cda6:
 	move.l	a0,-(sp)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	move.l	a2,-(sp)
-	jsr	_FUN_4c210
+	jsr	_UpdateClassAbilities
 	move.l	a2,-(sp)
-	jsr	_FUN_4c462
+	jsr	_ComputeClericSpells
 	move.l	a2,-(sp)
 	jsr	_LimitSpellsByInt
 	move.l	a2,-(sp)
 	jsr	_ComputeSavingThrows
 	move.l	a2,-(sp)
-	jsr	_FUN_4c7b6
+	jsr	_ComputeThiefSkills
 	move.l	8(a2),_DAT_77d90(a4)
 	lea	48(sp),sp
 _LAB_4ce10:
@@ -392,7 +392,7 @@ _LAB_4ce10:
 	tst.b	53(a0)
 	beq.w	_LAB_4ce4e
 	move.l	_DAT_77d90(a4),-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	addq.w	#4,sp
 _LAB_4ce4e:
 	movea.l	_DAT_77d90(a4),a0

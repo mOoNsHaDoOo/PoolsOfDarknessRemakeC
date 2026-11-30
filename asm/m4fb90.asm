@@ -10,11 +10,11 @@
 	xdef	_LAB_4fe0a
 	xref	_FUN_4fb90
 	xref	_FUN_4fbaa
-	xref	_FUN_4fcec
-	xref	_FUN_4fd7e
+	xref	_ScanDirNextFiltered
+	xref	_InitTileLibrary
 	xref	_FUN_4fd9a
-	xref	_FUN_4fd9c
-	xref	_FUN_4fddc
+	xref	_LoadTileLibrary
+	xref	_AllocDBBuffer
 
 	section	text,code
 
@@ -26,17 +26,17 @@ _LAB_4fce4:
 _LAB_4fce8:
 	dc.b	$44,$46,$31,$00
 
-; _FUN_4fcec [$4fcec-$4fd7e] is implemented in C (src/)
+; _ScanDirNextFiltered [$4fcec-$4fd7e] is implemented in C (src/)
 
-; _FUN_4fd7e [$4fd7e-$4fd9a] is implemented in C (src/)
+; _InitTileLibrary [$4fd7e-$4fd9a] is implemented in C (src/)
 
 ; _FUN_4fd9a [$4fd9a-$4fd9c] is implemented in C (src/)
 
-; _FUN_4fd9c [$4fd9c-$4fdd8] is implemented in C (src/)
+; _LoadTileLibrary [$4fd9c-$4fdd8] is implemented in C (src/)
 _LAB_4fdd8:
 	dc.b	$54,$4c,$42,$00
 
-; _FUN_4fddc [$4fddc-$4fe0a] is implemented in C (src/)
+; _AllocDBBuffer [$4fddc-$4fe0a] is implemented in C (src/)
 _LAB_4fe0a:
 	dc.b	'Out of memory in DBInit',0
 

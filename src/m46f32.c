@@ -16,7 +16,7 @@ extern __far BYTE LAB_47148[];
 
 /*
  * DrawCombatIcon   [$46f32, original module m46f32]
- * called from: CenterOnCombatant, CenterView, CombatantFalls, FUN_1c7f4, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14 ...
+ * called from: BodyGridClick, CenterOnCombatant, CenterView, CombatantFalls, DrawBodyChoices, DrawHeadChoices, DrawIconPreview, HeadGridClick ...
  */
 void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -36,11 +36,11 @@ void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
     }
   }
   else {
-    FUN_2c804(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,0,DAT_77942,0x94);
+    CopyGlibEntry(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,0,DAT_77942,0x94);
     FUN_2c4a8(DAT_77942,0x94);
     FUN_2c462(p1_00,p2_00,0x94,1,DAT_77942);
     if ((&DAT_74ffc)[(WORD)(p5 & 0xff)] != '\0') {
-      FUN_2c804(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,0,DAT_77942,0x94);
+      CopyGlibEntry(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,0,DAT_77942,0x94);
       FUN_2c4a8(DAT_77942,0x94);
       FUN_2c462(p1_00,p2_00,0x94,1,DAT_77942);
     }
@@ -50,7 +50,7 @@ void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_47076   [$47076, original module m46f32]
- * called from: FUN_1349a
+ * called from: EndCombatCleanup
  */
 void FUN_47076(void)
 
@@ -69,10 +69,10 @@ void FUN_47082(void)
 }
 
 /*
- * FUN_47084   [$47084, original module m46f32]
- * called from: Draw3DView, FUN_47150, LoadWallSet
+ * LoadMapIconSet   [$47084, original module m46f32]
+ * called from: Draw3DView, DrawMapIcon, LoadWallSet
  */
-void FUN_47084(WORD p1,WORD p2)
+void LoadMapIconSet(WORD p1,WORD p2)
 
 {
   UBYTE bVar1;

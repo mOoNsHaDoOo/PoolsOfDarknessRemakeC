@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_77ee4;
-extern volatile ULONG DAT_77ee6;
-extern volatile ULONG DAT_77ef6;
+extern volatile ULONG LibConverters;
+extern volatile WORD LibSignatureCount;
+extern volatile ULONG LibSignatures;
 
 /*
- * FUN_52abe   [$52abe, original module m52abe]
+ * GlibReadItem   [$52abe, original module m52abe]
  * called from: FUN_2c020
  */
-BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
+BYTE GlibReadItem(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
 
 {
   UBYTE *puVar1;
@@ -30,16 +30,16 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
   sVar4 = p4;
   puVar1 = (UBYTE *)ResourceAddr(p3);
   lVar2 = GlibEntrySize(puVar1,sVar4);
-  FUN_529c6(p3,p4,p2 - lVar2);
+  GlibResizeItem(p3,p4,p2 - lVar2);
   sVar4 = p4;
   lVar2 = p2;
   puVar1 = (UBYTE *)ResourceAddr(p3);
   lVar3 = GlibEntryAddr(puVar1,sVar4);
   lVar2 = FileReadLong(p1,lVar3,lVar2);
   if (lVar2 == p2) {
-    for (iVar6 = 0; ((&DAT_77ee6)[iVar6] != p5 && (iVar6 < DAT_77ee4)); iVar6++) {
+    for (iVar6 = 0; ((&LibSignatures)[iVar6] != p5 && (iVar6 < LibSignatureCount)); iVar6++) {
     }
-    if (iVar6 < DAT_77ee4) {
+    if (iVar6 < LibSignatureCount) {
       sVar4 = p4;
       lVar2 = p2;
       puVar1 = (UBYTE *)ResourceAddr(p3);
@@ -47,7 +47,7 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
       uVar7 = (UWORD)((ULONG)lVar3 >> 0x10);
       uVar8 = (UWORD)lVar3;
       lVar3 = ResourceAddr(p3);
-      lVar2 = (*(CODE *)(&DAT_77ef6)[iVar6])(p3,CONCAT22(uVar7,uVar8) - lVar3,lVar2);
+      lVar2 = (*(CODE *)(&LibConverters)[iVar6])(p3,CONCAT22(uVar7,uVar8) - lVar3,lVar2);
       if (lVar2 < 0) {
         return '\0';
       }
@@ -57,7 +57,7 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
         while( true ) {
           p4++;
           p1_00 = (Player *)ResourceAddr(p3);
-          sVar4 = FUN_51ad4(p1_00);
+          sVar4 = GlibCount(p1_00);
           if (sVar4 < p4) break;
           MoveMem(puVar1,(UBYTE *)&local_8,4);
           local_8 = (lVar2 - p2) + local_8;
@@ -75,10 +75,10 @@ BYTE FUN_52abe(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
 }
 
 /*
- * FUN_52bf8   [$52bf8, original module m52abe]
- * called from: FUN_526c6, FUN_52bf8, FUN_52c4e
+ * LzwOutputCode   [$52bf8, original module m52abe]
+ * called from: LzwDecode, LzwOutputCode, LzwUnpack
  */
-BYTE FUN_52bf8(UBYTE *p1,WORD p2,UBYTE *p3)
+BYTE LzwOutputCode(UBYTE *p1,WORD p2,UBYTE *p3)
 
 {
   UBYTE *puVar1;
@@ -92,7 +92,7 @@ BYTE FUN_52bf8(UBYTE *p1,WORD p2,UBYTE *p3)
     *pcVar2 = cVar3;
   }
   else {
-    cVar3 = FUN_52bf8(p1,*(WORD *)(p3 + (LONG)p2 * 2 + 0x802),p3);
+    cVar3 = LzwOutputCode(p1,*(WORD *)(p3 + (LONG)p2 * 2 + 0x802),p3);
     puVar1 = *(UBYTE **)p1;
     *(LONG *)p1 = *(LONG *)p1 + 1;
     *puVar1 = p3[(LONG)p2 + 0x402];

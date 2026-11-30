@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_42630
-	xref	_FUN_42584
+	xref	_SpellSlayLiving
 
 	section	text,code
 
-; _FUN_42584 [$42584-$42630] is implemented in C (src/)
+; _SpellSlayLiving [$42584-$42630] is implemented in C (src/)
 _LAB_42630:
 	dc.b	'is slain',0
 _LAB_42639:

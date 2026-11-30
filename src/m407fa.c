@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern volatile UBYTE DAT_77b7a;
 extern volatile UBYTE DAT_77b7b;
+extern Player * volatile FirstSpellTarget;
 
 /*
- * FUN_407fa   [$407fa, original module m407fa]
+ * SpellEnlarge   [$407fa, original module m407fa]
  * called from: FUN_44b98
  */
-void FUN_407fa(void)
+void SpellEnlarge(void)
 
 {
     LONG frame_[7];   /* original stack frame: auStack_a=-$a, local_5=-$5 */
@@ -26,10 +26,10 @@ void FUN_407fa(void)
   WORD p5;
 
   
-  p1 = DAT_757f2;
+  p1 = FirstSpellTarget;
   DAT_77b7a = 0x12;
   DAT_77b7b = 0;
-  bVar1 = FUN_2aad2((UWORD)DAT_758e2,0);
+  bVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
   if (bVar1 < 10) {
                     /* WARNING: Switch is manually overridden */
     switch(bVar1) {
@@ -67,7 +67,7 @@ void FUN_407fa(void)
 switchD_00040894_caseD_0:
     DAT_77b7a = 0x16;
   }
-  cVar2 = FUN_23226(p1,(UWORD)DAT_77b7a,(UWORD)DAT_77b7b,&(*(UBYTE *)((UBYTE *)frame_ + 7)));
+  cVar2 = StrengthRaises(p1,(UWORD)DAT_77b7a,(UWORD)DAT_77b7b,&(*(UBYTE *)((UBYTE *)frame_ + 7)));
   if (((cVar2 == '\0') || (cVar2 = FindEffect(p1,EF_WITHIN_GLOBE_OF_INVULNERABILITY,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) ||
      (cVar2 = FindEffect(p1,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY,((UBYTE *)((UBYTE *)frame_ + 2))), cVar2 != '\0')) {
     PlayerMessage(p1,"is unaffected",10,1);
@@ -76,8 +76,8 @@ switchD_00040894_caseD_0:
   PlayerMessage(p1,"is stronger",10,1);
   p5 = 1;
   p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
-  p3 = FUN_45db4((UWORD)DAT_758e2);
+  p3 = SpellDuration((UWORD)CastingSpell);
   AddEffect(p1,EF_ENLARGED,p3,p4,p5);
-  FUN_233ac(p1,0);
+  RecomputeStat(p1,0);
   return;
 }

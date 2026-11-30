@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
 
 /*
  * SpellPrayer   [$41828, original module m41828]
@@ -25,8 +25,8 @@ void SpellPrayer(void)
   p5 = 0;
   p4 = 0;
   p3 = 0;
-  bVar1 = FUN_2aad2((UWORD)DAT_758e2,1);
-  FUN_45e88((UWORD)DAT_758e2,(BYTE)CurrentPlayer->combat_side * 0x80 + (UWORD)bVar1,p3,p4,p5,
+  bVar1 = SpellCasterLevel((UWORD)CastingSpell,1);
+  ApplySpellToTargets((UWORD)CastingSpell,(BYTE)CurrentPlayer->combat_side * 0x80 + (UWORD)bVar1,p3,p4,p5,
             (LONG)p6);
   return;
 }

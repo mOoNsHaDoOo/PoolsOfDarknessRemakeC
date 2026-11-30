@@ -17,10 +17,10 @@ extern Gadget * volatile GadgetTable;
 extern __far BYTE LAB_58756[];
 
 /*
- * FUN_574f8   [$574f8, original module m574f8]
+ * AllocSampleBuffer   [$574f8, original module m574f8]
  * called from: InitSound
  */
-void FUN_574f8(void)
+void AllocSampleBuffer(void)
 
 {
   DAT_75722 = AllocMem(0x3000,3);
@@ -28,9 +28,9 @@ void FUN_574f8(void)
 }
 
 /*
- * FUN_57534   [$57534, original module m574f8]
+ * SetSampleLibrary   [$57534, original module m574f8]
  */
-void FUN_57534(WORD p1)
+void SetSampleLibrary(WORD p1)
 
 {
   DAT_75720 = (UBYTE)p1;
@@ -39,22 +39,22 @@ void FUN_57534(WORD p1)
 }
 
 /*
- * FUN_57648   [$57648, original module m574f8]
+ * PlaySampleTimes   [$57648, original module m574f8]
  * called from: PlaySound
  */
-void FUN_57648(WORD p1,Player *p2)
+void PlaySampleTimes(WORD p1,Player *p2)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_572a6();
+  cVar1 = SoundEnabled();
   if (cVar1 != '\0') {
     do {
       if (p1 < 1) {
         return;
       }
-      FUN_57678(p2);
-      cVar1 = FUN_4e29c();
+      PlaySample(p2);
+      cVar1 = InputPending();
       p1 = p1 + -1;
     } while (cVar1 == '\0');
   }
@@ -62,10 +62,10 @@ void FUN_57648(WORD p1,Player *p2)
 }
 
 /*
- * FUN_57710   [$57710, original module m574f8]
+ * HotkeyMatches   [$57710, original module m574f8]
  * called from: GadgetDefaultHandler
  */
-BYTE FUN_57710(WORD p1,WORD p2)
+BYTE HotkeyMatches(WORD p1,WORD p2)
 
 {
   WORD sVar1;
@@ -98,8 +98,8 @@ BYTE FUN_57710(WORD p1,WORD p2)
     }
   }
   else {
-    sVar1 = FUN_55d28(p1);
-    sVar2 = FUN_55d28(p2);
+    sVar1 = ToLowerCase(p1);
+    sVar2 = ToLowerCase(p2);
     bVar3 = sVar1 == sVar2;
   }
   return bVar3;
@@ -212,7 +212,7 @@ void GadgetHandler4(Gadget *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * InitGadgets   [$5871c, original module m574f8]
- * called from: FUN_2d7f2
+ * called from: AllocGameMemory
  */
 void InitGadgets(WORD p1)
 
@@ -220,7 +220,7 @@ void InitGadgets(WORD p1)
   DAT_75732 = p1;
   DAT_7572e = FUN_55b54(p1 << 5);
   if (DAT_7572e == 0) {
-    FUN_55bee((LONG)LAB_58756 /* "Insufficient memory in DLInit\n" */);
+    ConsolePrintf((LONG)LAB_58756 /* "Insufficient memory in DLInit\n" */);
     FUN_5ab88(1);
   }
   DAT_7572a = 0;

@@ -14,27 +14,27 @@
 	xdef	_LAB_23a92
 	xdef	_LAB_23a9c
 	xdef	_LAB_23aac
-	xref	_FUN_231c2
-	xref	_FUN_231e6
-	xref	_FUN_23226
+	xref	_StrengthEffectValue
+	xref	_DecodeStrengthValue
+	xref	_StrengthRaises
 	xref	_FUN_23270
-	xref	_FUN_233ac
+	xref	_RecomputeStat
 	xref	_DamagePlayer
 	xref	_DAT_71e91
 
 	section	text,code
 
-; _FUN_231c2 [$231c2-$231e6] is implemented in C (src/)
+; _StrengthEffectValue [$231c2-$231e6] is implemented in C (src/)
 
-; _FUN_231e6 [$231e6-$23226] is implemented in C (src/)
+; _DecodeStrengthValue [$231e6-$23226] is implemented in C (src/)
 
-; _FUN_23226 [$23226-$23270] is implemented in C (src/)
+; _StrengthRaises [$23226-$23270] is implemented in C (src/)
 
 ; _FUN_23270 [$23270-$232a8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_232a8   [$232a8]
-; called from: _FUN_233ac
+; called from: _RecomputeStat
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_232a8:
@@ -160,7 +160,7 @@ _LAB_233a6:
 	movem.l	(sp)+,d2-d3/a2-a3
 	rts
 
-; _FUN_233ac [$233ac-$2376e] is implemented in C (src/)
+; _RecomputeStat [$233ac-$2376e] is implemented in C (src/)
 
 ; _DamagePlayer [$2376e-$23a16] is implemented in C (src/)
 _LAB_23a16:

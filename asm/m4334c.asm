@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4334c
+	xdef	_SpellDeathSpell
 	xref	_ALV_700f6
 	xref	_ALV_70108
 	xref	_ALV_70126
-	xref	_DAT_757ee
-	xref	_DAT_76ad0
-	xref	_DAT_76ad2
-	xref	_DAT_76c52
+	xref	_SpellTargets
+	xref	_DamageAmount
+	xref	_DamageType
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 	xref	_DAT_77b7a
 	xref	_DAT_77b7b
@@ -19,15 +19,15 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_4334c   [$4334c]
+; _SpellDeathSpell   [$4334c]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4334c:
+_SpellDeathSpell:
 	link.w	a5,#$fffc
 	movem.l	d2,-(sp)
 	move.b	#1,_DAT_76c53(a4)
-	move.w	#$40,_DAT_76ad2(a4)
+	move.w	#$40,_DamageType(a4)
 	move.w	#$14,-(sp)
 	move.w	#4,-(sp)
 	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
@@ -40,7 +40,7 @@ _LAB_4337a:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-4(a5)
 	movea.l	-4(a5),a0
 	moveq	#0,d0
@@ -93,7 +93,7 @@ _LAB_43400:
 	jmp	_LAB_43402(pc,d0.w)
 _LAB_43402	equ	_LAB_43400+2
 _LAB_43404:
-	move.w	#$64,_DAT_76ad0(a4)
+	move.w	#$64,_DamageAmount(a4)
 	pea	-4(a5)
 	move.w	#9,-(sp)
 	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
@@ -106,7 +106,7 @@ _LAB_43404:
 	move.b	_DAT_77b7a(a4),d0
 	cmp.b	_DAT_77b7b(a4),d0
 	bcs.w	_LAB_43456
-	tst.w	_DAT_76ad0(a4)
+	tst.w	_DamageAmount(a4)
 	beq.w	_LAB_43456
 	move.b	_DAT_77b7b(a4),d0
 	sub.b	d0,_DAT_77b7a(a4)
@@ -120,12 +120,12 @@ _LAB_43456:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	clr.l	0(a0,d0.l)
 _LAB_43464:
 	addq.b	#1,d2
 _LAB_43466:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_4337a
 	movem.l	(sp)+,d2
 	unlk	a5

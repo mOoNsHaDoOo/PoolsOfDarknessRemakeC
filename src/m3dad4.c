@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG BigPicture;
 extern volatile BYTE DAT_74ff0;
 extern volatile BYTE DAT_76951;
-extern volatile ULONG DAT_77a4a;
 extern volatile UBYTE DAT_77a73;
 extern __far BYTE LAB_3db30[];
 
 /*
- * FUN_3dad4   [$3dad4, original module m3dad4]
- * called from: EclCombat, FUN_2e46a, FUN_36a78, FUN_3db3a, RedrawView
+ * LoadBigPic   [$3dad4, original module m3dad4]
+ * called from: EclCombat, LoadSavedGame, RedrawView, ShowBigPic, ShowEventPicture
  */
-void FUN_3dad4(WORD p1)
+void LoadBigPic(WORD p1)
 
 {
   UWORD p2;
@@ -24,10 +24,10 @@ void FUN_3dad4(WORD p1)
   WORD p4;
   ULONG *p5;
   
-  FUN_27034(3);
+  SwitchDisplayMode(3);
   if (DAT_76951 != (BYTE)p1) {
     SetPictureGroup(0x32);
-    p5 = &DAT_77a4a;
+    p5 = &BigPicture;
     p4 = 0;
     p3 = 0;
     p2 = p1 & 0xff;

@@ -9,10 +9,10 @@ extern volatile UWORD DAT_76ae0;
 extern ItemType * volatile ItemTypes;
 
 /*
- * FUN_2b0b0   [$2b0b0, original module m2b0b0]
- * called from: BuildCombatMenu, CombatAttacks, FUN_146a4, FUN_17372, FUN_18a0c, FUN_19596, FUN_1a252, FUN_1a40a ...
+ * HasRangedWeapon   [$2b0b0, original module m2b0b0]
+ * called from: AimMenu, AimSelectTarget, AttackByMoving, BuildCombatMenu, CombatAttacks, ComputeAttacksThisRound, FUN_17372, FUN_2b0e6 ...
  */
-BYTE FUN_2b0b0(Player *p1)
+BYTE HasRangedWeapon(Player *p1)
 
 {
   BYTE cVar1;
@@ -28,14 +28,14 @@ BYTE FUN_2b0b0(Player *p1)
 
 /*
  * FUN_2b0e6   [$2b0e6, original module m2b0b0]
- * called from: AttackTarget, BuildCombatMenu, CombatAttacks, FUN_146a4, FUN_1a252, FUN_1a40a, MonsterTurn, TargetMenu
+ * called from: AimMenu, AimSelectTarget, AttackByMoving, AttackTarget, BuildCombatMenu, CombatAttacks, MonsterTurn, TargetMenu
  */
 BYTE FUN_2b0e6(Player *p1)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_2b0b0(p1);
+  cVar1 = HasRangedWeapon(p1);
   if ((cVar1 == '\0') || ((ItemTypes[p1->readied[0]->type].weapon_flags & 0x14) != 0x14)) {
     cVar1 = '\0';
   }
@@ -46,10 +46,10 @@ BYTE FUN_2b0e6(Player *p1)
 }
 
 /*
- * FUN_2b132   [$2b132, original module m2b0b0]
- * called from: FUN_18a0c, FUN_1a252, FUN_1a40a, FUN_24c8a, MonsterTurn, TargetMenu
+ * GetAmmunition   [$2b132, original module m2b0b0]
+ * called from: AimMenu, AimSelectTarget, ComputeAttacksThisRound, CurrentWeaponItem, MonsterTurn, TargetMenu
  */
-BYTE FUN_2b132(Player *p1,UBYTE *p2)
+BYTE GetAmmunition(Player *p1,UBYTE *p2)
 
 {
   Item *pIVar1;
@@ -81,9 +81,9 @@ BYTE FUN_2b132(Player *p1,UBYTE *p2)
 }
 
 /*
- * FUN_2b1aa   [$2b1aa, original module m2b0b0]
+ * MakeItem   [$2b1aa, original module m2b0b0]
  */
-LONG FUN_2b1aa(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9,
+LONG MakeItem(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9,
               WORD p10,WORD p11,WORD p12,WORD p13,WORD p14,WORD p15)
 
 {

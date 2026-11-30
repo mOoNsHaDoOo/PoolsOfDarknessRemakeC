@@ -6,51 +6,51 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile WORD DAT_76ad0;
+extern volatile WORD DamageAmount;
 extern __far BYTE LAB_259c6[];
 
 /*
- * FUN_25920   [$25920, original module m25920]
- * called from: FUN_26a40
+ * EffectHalveDamageBelowPlus3   [$25920, original module m25920]
+ * called from: InstallEffectHandlers
  */
-void FUN_25920(void)
+void EffectHalveDamageBelowPlus3(void)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_24c8a(CurrentPlayer);
+  lVar1 = CurrentWeaponItem(CurrentPlayer);
   if ((lVar1 != 0) && (*(BYTE *)(lVar1 + 0x33) < 3)) {
-    DAT_76ad0 = DAT_76ad0 / 2;
+    DamageAmount = DamageAmount / 2;
   }
   return;
 }
 
 /*
- * FUN_25958   [$25958, original module m25920]
- * called from: FUN_26a40
+ * EffectHalveDamageBelowPlus4   [$25958, original module m25920]
+ * called from: InstallEffectHandlers
  */
-void FUN_25958(void)
+void EffectHalveDamageBelowPlus4(void)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_24c8a(CurrentPlayer);
+  lVar1 = CurrentWeaponItem(CurrentPlayer);
   if ((lVar1 != 0) && (*(BYTE *)(lVar1 + 0x33) < 4)) {
-    DAT_76ad0 = DAT_76ad0 / 2;
+    DamageAmount = DamageAmount / 2;
   }
   return;
 }
 
 /*
  * FUN_25990   [$25990, original module m25920]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_25990(Player *p1)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_24c8a(CurrentPlayer);
+  lVar1 = CurrentWeaponItem(CurrentPlayer);
   if ((lVar1 != 0) && (*(BYTE *)(lVar1 + 0x2e) == 'J')) {
     KnockOut(p1,6,(LONG)LAB_259c6 /* "is slain" */);
   }

@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_131a2
+	xdef	_RestStudyTick
 	xdef	_AskStopResting
-	xref	_FUN_129f6
-	xref	_FUN_12a96
-	xref	_FUN_12bca
+	xref	_AdvanceTime
+	xref	_DecrementRestTime
+	xref	_PrintRestTime
 	xref	_RestTimeMenu
-	xref	_FUN_12dec
-	xref	_FUN_12e80
-	xref	_FUN_12f56
+	xref	_RestNaturalHealing
+	xref	_MemorizeNextSpell
+	xref	_ScribeNextScroll
 	xref	_FUN_13234
 	xref	_ALV_70126
 	xref	_ALV_70228
@@ -37,11 +37,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_131a2   [$131a2]
+; _RestStudyTick   [$131a2]
 ; called from: _AskStopResting
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_131a2:
+_RestStudyTick:
 	link.w	a5,#$fffe
 	movem.l	d2-d3/a2,-(sp)
 	moveq	#1,d2
@@ -74,14 +74,14 @@ _LAB_131d6:
 	clr.b	-1(a5)
 	pea	-1(a5)
 	move.l	a2,-(sp)
-	jsr	_FUN_12f56
+	jsr	_ScribeNextScroll
 	move.b	d0,d3
 	tst.b	d3
 	addq.w	#8,sp
 	bne.w	_LAB_1320e
 	pea	-1(a5)
 	move.l	a2,-(sp)
-	jsr	_FUN_12e80
+	jsr	_MemorizeNextSpell
 	move.b	d0,d3
 	addq.w	#8,sp
 _LAB_1320e:
@@ -108,7 +108,7 @@ _LAB_1322c:
 
 ;----------------------------------------------------------------------
 ; _AskStopResting   [$132b2]
-; called from: _ComputeRestTime, _FUN_12372
+; called from: _CampFixParty, _ComputeRestTime
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _AskStopResting:
@@ -144,7 +144,7 @@ _LAB_132dc:
 	move.w	#1,-(sp)
 	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
 	clr.w	-(sp)
-	jsr	_FUN_12bca
+	jsr	_PrintRestTime
 	lea	10(sp),sp
 _LAB_13316:
 	move.b	#1,_DAT_75b8a(a4)
@@ -176,11 +176,11 @@ _LAB_13334:
 _LAB_13354:
 	tst.b	d3
 	beq.w	_LAB_13380
-	jsr	_ALV_705b2(a4)                     ; far call -> _FUN_3d4ec
+	jsr	_ALV_705b2(a4)                     ; far call -> _PollKey
 	tst.b	d0
 	beq.w	_LAB_13380
 	clr.w	-(sp)
-	jsr	_FUN_12bca
+	jsr	_PrintRestTime
 	move.w	#1,-(sp)
 	pea	_LAB_13464(pc)
 	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
@@ -196,7 +196,7 @@ _LAB_13380:
 	bne.w	_LAB_1343a
 	move.w	#1,-(sp)
 	move.w	#5,-(sp)
-	jsr	_FUN_12a96
+	jsr	_DecrementRestTime
 	addq.b	#1,d4
 	tst.b	d3
 	addq.w	#4,sp
@@ -204,18 +204,18 @@ _LAB_13380:
 	cmpi.b	#5,d4
 	bcs.w	_LAB_133aa
 	clr.w	-(sp)
-	jsr	_FUN_12bca
+	jsr	_PrintRestTime
 	moveq	#0,d4
 	addq.w	#2,sp
 _LAB_133aa:
 	move.w	#1,-(sp)
 	move.w	#5,-(sp)
-	jsr	_FUN_129f6
+	jsr	_AdvanceTime
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_12dec
-	jsr	_FUN_131a2(pc)
+	jsr	_RestNaturalHealing
+	jsr	_RestStudyTick(pc)
 	pea	-1(a5)
 	jsr	_FUN_13234
 	movea.l	_GameVars(a4),a0
@@ -238,9 +238,9 @@ _LAB_133aa:
 	cmp.w	d1,d0
 	addq.w	#4,sp
 	bgt.w	_LAB_1343a
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
+	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
 	clr.w	-(sp)
-	jsr	_FUN_12bca
+	jsr	_PrintRestTime
 	pea	_LAB_13472(pc)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)

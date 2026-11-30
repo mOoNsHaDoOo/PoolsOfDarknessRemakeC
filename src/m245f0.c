@@ -6,18 +6,18 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG ActionTarget;
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_76c53;
 extern volatile BYTE GameMode;
+extern volatile BYTE HitRollValue;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_245f0   [$245f0, original module m245f0]
- * called from: FUN_26a40
+ * InvisibleEffect   [$245f0, original module m245f0]
+ * called from: InstallEffectHandlers
  */
-void FUN_245f0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void InvisibleEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   BYTE cVar1;
@@ -26,7 +26,7 @@ void FUN_245f0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   if ((BYTE)p5 == '\0') {
     cVar1 = FindEffect(CurrentPlayer,EF_SEES_INVISIBLE,auStack_8);
     if (cVar1 == '\0') {
-      DAT_76952 = DAT_76952 + -4;
+      HitRollValue = HitRollValue + -4;
     }
   }
   return;
@@ -34,7 +34,7 @@ void FUN_245f0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_2461a   [$2461a, original module m245f0]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_2461a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
@@ -42,16 +42,16 @@ void FUN_2461a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
      (ActionTarget = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
      (*(UBYTE *)(ActionTarget + 0xc5) & 0x80) != 0)) {
-    DAT_76952++;
+    HitRollValue++;
   }
   return;
 }
 
 /*
- * FUN_24654   [$24654, original module m245f0]
- * called from: FUN_26a40
+ * MirrorImageEffect   [$24654, original module m245f0]
+ * called from: InstallEffectHandlers
  */
-void FUN_24654(Player *p1,UBYTE *p2,WORD p3)
+void MirrorImageEffect(Player *p1,UBYTE *p2,WORD p3)
 
 {
   WORD sVar1;
@@ -61,7 +61,7 @@ void FUN_24654(Player *p1,UBYTE *p2,WORD p3)
     sVar1 = RollDice(1,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)p2[4] / 0x20) + 1);
     if ((1 < sVar1) &&
        ((DAT_76c53 == '\0' ||
-        ((DAT_758e2 != 0 && (SpellTable[DAT_758e2].ai_needs_target == 0)))))) {
+        ((CastingSpell != 0 && (SpellTable[CastingSpell].ai_needs_target == 0)))))) {
       FUN_23fae(0);
       PlayerMessage(p1,"lost an image",10,1);
       cVar2 = ((UBYTE)p2[4] >> 5) - 1;

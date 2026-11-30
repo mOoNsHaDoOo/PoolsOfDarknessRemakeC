@@ -5,19 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_76c52;
+extern volatile UBYTE CastingSpell;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_42f06[];
+extern volatile BYTE SpellTargetCount;
 
 /*
- * FUN_42ee8   [$42ee8, original module m42ee8]
+ * PotionOfInvisibility   [$42ee8, original module m42ee8]
  * called from: FUN_44d32
  */
-void FUN_42ee8(void)
+void PotionOfInvisibility(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42f06);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42f06);
   return;
 }
 
@@ -32,12 +32,12 @@ void FUN_42f08(void)
   BYTE cVar1;
   WORD p3;
   
-  if (DAT_76c52 != '\0') {
+  if (SpellTargetCount != '\0') {
     p3 = 0;
     p2 = RollDice(1,8);
-    cVar1 = HealPlayer(DAT_757f2,p2,p3);
+    cVar1 = HealPlayer(FirstSpellTarget,p2,p3);
     if (cVar1 != '\0') {
-      FUN_2a7be(DAT_757f2);
+      ReportHealing(FirstSpellTarget);
     }
   }
   return;

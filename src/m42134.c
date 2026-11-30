@@ -8,10 +8,10 @@
 extern Player * volatile CurrentPlayer;
 
 /*
- * FUN_42134   [$42134, original module m42134]
+ * ElixirOfYouth   [$42134, original module m42134]
  * called from: FUN_44d32
  */
-void FUN_42134(void)
+void ElixirOfYouth(void)
 
 {
   Player *p1;

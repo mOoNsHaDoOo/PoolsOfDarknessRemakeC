@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_330f4
+	xdef	_IdentifyItem
 	xref	_ALV_701b6
 	xref	_ALV_7021c
 	xref	_ALV_70372
@@ -13,17 +13,17 @@
 	xref	_ALV_704d4
 	xref	_ALV_705d0
 	xref	_CurrentPlayer
-	xref	_DAT_76c40
+	xref	_PooledMoney
 	xref	_SheetPlayer
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_330f4   [$330f4]
+; _IdentifyItem   [$330f4]
 ; called from: _DropItemToVault
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_330f4:
+_IdentifyItem:
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	20(sp),a2
 	cmpi.b	#$49,46(a2)
@@ -69,7 +69,7 @@ _LAB_33130:
 	tst.b	d0
 	lea	40(sp),sp
 	beq.w	_LAB_331dc
-	move.l	_DAT_76c40(a4),d4
+	move.l	_PooledMoney(a4),d4
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.w	76(a0),d0
@@ -91,7 +91,7 @@ _LAB_331ae:
 	clr.w	76(a0)
 	moveq	#$14,d0
 	sub.l	d3,d0
-	sub.l	d0,_DAT_76c40(a4)
+	sub.l	d0,_PooledMoney(a4)
 	bra.w	_LAB_331dc
 _LAB_331ce:
 	pea	_LAB_33304(pc)

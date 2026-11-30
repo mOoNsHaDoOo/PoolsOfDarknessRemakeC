@@ -15,9 +15,9 @@ extern __far UBYTE LAB_56ea4;
 extern __far BYTE LAB_56ea6[];
 
 /*
- * FUN_56aee   [$56aee, original module m56aee]
+ * ClosePrinter   [$56aee, original module m56aee]
  */
-void FUN_56aee(void)
+void ClosePrinter(void)
 
 {
   Close(DAT_75702);
@@ -26,9 +26,9 @@ void FUN_56aee(void)
 }
 
 /*
- * FUN_56afe   [$56afe, original module m56aee]
+ * PrinterPutChar   [$56afe, original module m56aee]
  */
-void FUN_56afe(WORD p1)
+void PrinterPutChar(WORD p1)
 
 {
   LONG lVar1;
@@ -45,9 +45,9 @@ void FUN_56afe(WORD p1)
 }
 
 /*
- * FUN_56b2e   [$56b2e, original module m56aee]
+ * PrinterOk   [$56b2e, original module m56aee]
  */
-WORD FUN_56b2e(void)
+WORD PrinterOk(void)
 
 {
   return (WORD)(BYTE)DAT_75700;
@@ -68,7 +68,7 @@ WORD ScanDirFirst(UBYTE *p1)
   strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)p1);
   if ((*(BYTE *)((UBYTE *)frame_ + 4)) == ':') {
     (*(BYTE *)((UBYTE *)frame_ + 4)) = '\0';
-    sVar2 = FUN_56b36((LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
+    sVar2 = IsVolumeMounted((LONG)((UBYTE *)((UBYTE *)frame_ + 1)));
     if (sVar2 < 1) {
       return -1;
     }
@@ -91,9 +91,9 @@ WORD ScanDirFirst(UBYTE *p1)
 }
 
 /*
- * FUN_56d46   [$56d46, original module m56aee]
+ * GetCurrentDirPath   [$56d46, original module m56aee]
  */
-void FUN_56d46(UBYTE *p1)
+void GetCurrentDirPath(UBYTE *p1)
 
 {
   LONG lVar1;
@@ -107,7 +107,7 @@ void FUN_56d46(UBYTE *p1)
   *p1 = 0;
   lVar1 = FindTask((UBYTE *)0x0);
   if (*(LONG *)(lVar1 + 0x98) == 0) {
-    puVar2 = (UBYTE *)FUN_56cba((LONG)LAB_56ea0 /* "SYS" */,1);
+    puVar2 = (UBYTE *)VolumeDeviceName((LONG)LAB_56ea0 /* "SYS" */,1);
     sVar4 = strlen(puVar2);
     MoveMem(puVar2,p1,sVar4);
     MoveMem(&LAB_56ea4 /* ":" */,p1 + sVar4,2);
@@ -117,20 +117,20 @@ void FUN_56d46(UBYTE *p1)
     while (p1_00 != 0) {
       lVar3 = Examine(p1_00,(LONG)DAT_755f4);
       if (lVar3 == 0) {
-        FUN_55bee((LONG)LAB_56ea6 /* "Examine failed" */);
+        ConsolePrintf((LONG)LAB_56ea6 /* "Examine failed" */);
       }
       sVar4 = ParentDir(p1_00);
       if ((LONG)sVar4 == 0) {
-        puVar2 = (UBYTE *)FUN_56cba((LONG)(DAT_755f4 + 8),2);
+        puVar2 = (UBYTE *)VolumeDeviceName((LONG)(DAT_755f4 + 8),2);
         sVar5 = strlen(puVar2);
-        sVar5 = FUN_55fe2(0x4f,sVar5 + 1);
+        sVar5 = MinWord(0x4f,sVar5 + 1);
         MoveMem(p1,p1 + sVar5,0x4f - sVar5);
         MoveMem(puVar2,p1,sVar5);
         p1[(LONG)sVar5 + -1] = 0x3a;
       }
       else {
         sVar5 = strlen(DAT_755f4 + 8);
-        sVar5 = FUN_55fe2(0x4f,sVar5 + 1);
+        sVar5 = MinWord(0x4f,sVar5 + 1);
         MoveMem(p1,p1 + sVar5,0x4f - sVar5);
         MoveMem(DAT_755f4 + 8,p1,sVar5);
         if (p1_00 != *(LONG *)(lVar1 + 0x98)) {

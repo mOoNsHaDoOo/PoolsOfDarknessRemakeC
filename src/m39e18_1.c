@@ -19,7 +19,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_39e20   [$39e20, original module m39e18_1]
- * called from: FUN_3b170
+ * called from: ModifyCharacter
  */
 BYTE FUN_39e20(void)
 
@@ -28,10 +28,10 @@ BYTE FUN_39e20(void)
 }
 
 /*
- * FUN_3abbe   [$3abbe, original module m39e18_1]
- * called from: FUN_3b170
+ * EditCharacterName   [$3abbe, original module m39e18_1]
+ * called from: ModifyCharacter
  */
-void FUN_3abbe(void)
+void EditCharacterName(void)
 
 {
   UBYTE bVar1;
@@ -46,14 +46,14 @@ void FUN_3abbe(void)
   DAT_77b1f = 0;
   DAT_77b20 = 1;
   do {
-    uVar2 = FUN_54424();
+    uVar2 = GetTicks();
     if ((uVar2 & 0x1f) == 0) {
       FillRect(0x1f44,(UWORD)DAT_74f91 * 4 + 0x1f44,0x1f48,(UWORD)DAT_74f91 * 4 + 0x1f48,0x10f);
       do {
-        uVar2 = FUN_54424();
+        uVar2 = GetTicks();
       } while ((uVar2 & 0x1f) == 0);
     }
-    cVar4 = FUN_3d4ec();
+    cVar4 = PollKey();
   } while (cVar4 == '\0');
   bVar5 = FUN_48946();
   uVar6 = (UWORD)bVar5;
@@ -77,7 +77,7 @@ void FUN_3abbe(void)
   if (uVar6 == 0x60) {
     uVar6 = 0x1b;
   }
-  FUN_3b3b8(1,(UWORD)DAT_72368);
+  DrawModifyField(1,(UWORD)DAT_72368);
   uVar7 = uVar6;
   if ((0x1f < (WORD)uVar6) && ((WORD)uVar6 < 0x7b)) {
     uVar7 = 0xffff;
@@ -146,7 +146,7 @@ void FUN_3abbe(void)
         if ((uVar7 == 0x87) || (uVar7 == 0x88)) {
           bVar1 = false;
           for (pPVar8 = PartyList; pPVar8 != (Player *)0x0; pPVar8 = pPVar8->next) {
-            sVar3 = FUN_56a0e(pPVar8->name,CurrentPlayer->name);
+            sVar3 = StringsEqualNoCase(pPVar8->name,CurrentPlayer->name);
             if ((sVar3 != 0) && (pPVar8 != CurrentPlayer)) {
               bVar1 = true;
             }
@@ -155,8 +155,8 @@ void FUN_3abbe(void)
             ShowMessageLine((LONG)LAB_3b037 /* "Already a %s in party!" */,4,0,CurrentPlayer->name);
             return;
           }
-          FUN_3b3b8(0,(UWORD)DAT_72368);
-          FUN_39d90(5);
+          DrawModifyField(0,(UWORD)DAT_72368);
+          SelectModifyField(5);
           return;
         }
         if (uVar7 != 0x8a) {
@@ -193,7 +193,7 @@ void FUN_3abbe(void)
     }
     bVar1 = false;
     for (pPVar8 = PartyList; pPVar8 != (Player *)0x0; pPVar8 = pPVar8->next) {
-      sVar3 = FUN_56a0e(pPVar8->name,CurrentPlayer->name);
+      sVar3 = StringsEqualNoCase(pPVar8->name,CurrentPlayer->name);
       if ((sVar3 != 0) && (pPVar8 != CurrentPlayer)) {
         bVar1 = true;
       }
@@ -202,8 +202,8 @@ void FUN_3abbe(void)
       ShowMessageLine((LONG)LAB_3b020 /* "Already a %s in party!" */,4,0,CurrentPlayer->name);
     }
     else {
-      FUN_3b3b8(0,(UWORD)DAT_72368);
-      FUN_39d90(7);
+      DrawModifyField(0,(UWORD)DAT_72368);
+      SelectModifyField(7);
     }
   }
   return;

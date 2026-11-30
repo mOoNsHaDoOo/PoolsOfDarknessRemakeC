@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_43c02
+	xref	_SpellPowerWordBlind
 
 	section	text,code
 
-; _FUN_43c02 [$43c02-$43cde] is implemented in C (src/)
+; _SpellPowerWordBlind [$43c02-$43cde] is implemented in C (src/)
 _LAB_43cde:
 	dc.b	'is blinded',0
 	dc.b	$00

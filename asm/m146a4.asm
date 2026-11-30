@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_1470c
-	xref	_FUN_146a4
+	xref	_AttackByMoving
 
 	section	text,code
 
-; _FUN_146a4 [$146a4-$1470c] is implemented in C (src/)
+; _AttackByMoving [$146a4-$1470c] is implemented in C (src/)
 _LAB_1470c:
 	dc.b	'Not with that weapon',0
 	dc.b	$00

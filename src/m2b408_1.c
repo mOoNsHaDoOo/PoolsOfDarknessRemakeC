@@ -10,7 +10,7 @@ extern volatile UWORD DAT_76ae0;
 
 /*
  * FUN_2baba   [$2baba, original module m2b408_1]
- * called from: FUN_2d7f2
+ * called from: AllocGameMemory
  */
 void FUN_2baba(void)
 

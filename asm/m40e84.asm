@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_40ea2
-	xref	_FUN_40e84
+	xref	_SpellKnock
 
 	section	text,code
 
-; _FUN_40e84 [$40e84-$40ea2] is implemented in C (src/)
+; _SpellKnock [$40e84-$40ea2] is implemented in C (src/)
 _LAB_40ea2:
 	dc.b	'Knock-Knock',0
 

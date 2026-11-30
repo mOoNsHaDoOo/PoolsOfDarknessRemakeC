@@ -334,7 +334,7 @@ _FUN_54178:
 
 ;----------------------------------------------------------------------
 ; _FUN_5417a   [$5417a]
-; called from: _FUN_5024e
+; called from: _DrawImageClipped
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) long, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5417a:

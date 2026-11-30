@@ -7,18 +7,18 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile ActionTarget;
 extern volatile ULONG Combatants;
-extern volatile BYTE DAT_76952;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
 extern volatile BYTE DAT_7791c;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
+extern volatile BYTE HitRollValue;
 
 /*
- * FUN_25684   [$25684, original module m25684]
- * called from: FUN_26a40
+ * EffectMagicallyHighlighted   [$25684, original module m25684]
+ * called from: InstallEffectHandlers
  */
-void FUN_25684(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void EffectMagicallyHighlighted(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
@@ -29,13 +29,13 @@ void FUN_25684(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_256b4   [$256b4, original module m25684]
- * called from: FUN_26a40
+ * EffectImmuneDragonBreath   [$256b4, original module m25684]
+ * called from: InstallEffectHandlers
  */
-void FUN_256b4(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectImmuneDragonBreath(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if (((BYTE)p5 == '\0') && ((DAT_76ad2 & 0x20) != 0)) {
+  if (((BYTE)p5 == '\0') && ((DamageType & 0x20) != 0)) {
     FUN_23fae(0);
   }
   return;
@@ -43,7 +43,7 @@ void FUN_256b4(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_256d2   [$256d2, original module m25684]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_256d2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -56,7 +56,7 @@ void FUN_256d2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_256e4   [$256e4, original module m25684]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_256e4(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -66,19 +66,19 @@ void FUN_256e4(Player *p1,WORD p2,WORD p3,WORD p4)
   
   if (((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) &&
      (ActionTarget = p1->turn->target, (ActionTarget->creature_flags2 & 1) != 0)) {
-    sVar1 = FUN_22f82(6,6);
-    cVar2 = FUN_29914(p1);
-    DAT_76ad0 = cVar2 + sVar1;
-    DAT_76952++;
+    sVar1 = RollDamageDice(6,6);
+    cVar2 = StrengthDamageBonus(p1);
+    DamageAmount = cVar2 + sVar1;
+    HitRollValue++;
   }
   return;
 }
 
 /*
- * FUN_25742   [$25742, original module m25684]
- * called from: FUN_26a40
+ * EffectImmuneDisease   [$25742, original module m25684]
+ * called from: InstallEffectHandlers
  */
-void FUN_25742(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectImmuneDisease(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -89,7 +89,7 @@ void FUN_25742(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * BerserkEffect   [$25756, original module m25684]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void BerserkEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 

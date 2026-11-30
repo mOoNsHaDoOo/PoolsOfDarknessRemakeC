@@ -12,8 +12,8 @@ extern UBYTE * volatile DAT_734be;
 extern UBYTE * volatile DAT_7354e;
 extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_75e26;
-extern volatile BYTE DAT_76962;
 extern volatile UBYTE DAT_76d45;
+extern volatile BYTE EnemyStrength;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1a404[];
 extern volatile UBYTE MenuEntries;
@@ -87,10 +87,10 @@ L_1a0f0:
 }
 
 /*
- * FUN_1a13a   [$1a13a, original module m19f24]
- * called from: FUN_14190, StartCombat
+ * ComputeEnemyStrength   [$1a13a, original module m19f24]
+ * called from: EndCombatRound, StartCombat
  */
-void FUN_1a13a(void)
+void ComputeEnemyStrength(void)
 
 {
   UWORD uVar1;
@@ -108,16 +108,16 @@ void FUN_1a13a(void)
     }
   }
   if (uVar1 != 0) {
-    DAT_76962 = (BYTE)(((ULONG)uVar2 * 0x140000 >> 0x10) / (ULONG)uVar1) * 5;
+    EnemyStrength = (BYTE)(((ULONG)uVar2 * 0x140000 >> 0x10) / (ULONG)uVar1) * 5;
   }
   return;
 }
 
 /*
- * FUN_1a1f4   [$1a1f4, original module m19f24]
- * called from: FUN_146a4, FUN_1a40a
+ * ConfirmAttack   [$1a1f4, original module m19f24]
+ * called from: AimSelectTarget, AttackByMoving
  */
-BYTE FUN_1a1f4(Player *p1,Player *p2)
+BYTE ConfirmAttack(Player *p1,Player *p2)
 
 {
   UBYTE uVar1;
@@ -146,10 +146,10 @@ BYTE FUN_1a1f4(Player *p1,Player *p2)
 }
 
 /*
- * FUN_1a252   [$1a252, original module m19f24]
+ * AimMenu   [$1a252, original module m19f24]
  * called from: AimCursor
  */
-BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9)
+BYTE AimMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9)
 
 {
     LONG frame_[7];   /* original stack frame: local_b=-$b, local_a=-$a, auStack_8=-$8 */
@@ -192,12 +192,12 @@ BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WOR
           }
         }
         else if (p1 != p2) {
-          cVar3 = FUN_2b0b0(p1);
+          cVar3 = HasRangedWeapon(p1);
           if (cVar3 == '\0') {
             MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
           }
           else {
-            cVar3 = FUN_2b132(p1,((UBYTE *)((UBYTE *)frame_ + 4)));
+            cVar3 = GetAmmunition(p1,((UBYTE *)((UBYTE *)frame_ + 4)));
             if ((cVar3 != '\0') &&
                ((cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0' ||
                 (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')))) {
@@ -215,7 +215,7 @@ BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WOR
   if (p2 != (Player *)0x0) {
     SetCombatantFrame(p2,3,1);
     DAT_75e26 = 1;
-    FUN_29122(p2);
+    ShowCombatantPanel(p2);
   }
   cVar3 = ChooseMenu((LONG)DAT_734be,DAT_7354e,1,0);
   return cVar3;

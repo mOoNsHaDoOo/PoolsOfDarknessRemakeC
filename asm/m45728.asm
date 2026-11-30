@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_45e88
-	xdef	_FUN_46052
-	xref	_FUN_45728
+	xdef	_ApplySpellToTargets
+	xdef	_ChooseSpellTargets
+	xref	_AddItemSpells
 	xref	_FUN_45842
-	xref	_FUN_45896
-	xref	_FUN_45944
-	xref	_FUN_45cf0
-	xref	_FUN_45db4
+	xref	_CollectItemSpells
+	xref	_BuildSpellList
+	xref	_SpellRange
+	xref	_SpellDuration
 	xref	_ALV_70108
 	xref	_ALV_7011a
 	xref	_ALV_70120
@@ -24,45 +24,45 @@
 	xref	_SpellTable
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757ee
-	xref	_DAT_757f2
-	xref	_DAT_758e2
-	xref	_DAT_76ad2
-	xref	_DAT_76c52
+	xref	_SpellTargets
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
+	xref	_DamageType
+	xref	_SpellTargetCount
 	xref	_DAT_77a6e
 
 	section	text,code
 
-; _FUN_45728 [$45728-$45842] is implemented in C (src/)
+; _AddItemSpells [$45728-$45842] is implemented in C (src/)
 
 ; _FUN_45842 [$45842-$45896] is implemented in C (src/)
 
-; _FUN_45896 [$45896-$45944] is implemented in C (src/)
+; _CollectItemSpells [$45896-$45944] is implemented in C (src/)
 
-; _FUN_45944 [$45944-$45cf0] is implemented in C (src/)
+; _BuildSpellList [$45944-$45cf0] is implemented in C (src/)
 
-; _FUN_45cf0 [$45cf0-$45db4] is implemented in C (src/)
+; _SpellRange [$45cf0-$45db4] is implemented in C (src/)
 
-; _FUN_45db4 [$45db4-$45e88] is implemented in C (src/)
+; _SpellDuration [$45db4-$45e88] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_45e88   [$45e88]
-; called from: _FUN_40524, _FUN_4063a, _FUN_4066a, _FUN_40694, _FUN_406c0, _FUN_406f0, _FUN_40726, _FUN_409e6 ...
+; _ApplySpellToTargets   [$45e88]
+; called from: _ApplySpellToSide, _CounterEffectOnSide, _FUN_42f7e, _PotionOfInvisibility, _PotionOfSpeed, _ScrollOfProtection, _SpellBarkskin, _SpellBestowCurse ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) word, 14(sp) long
 ;----------------------------------------------------------------------
-_FUN_45e88:
+_ApplySpellToTargets:
 	movem.l	d2-d7,-(sp)
 	move.b	29(sp),d3
 	move.b	31(sp),d7
 	move.b	35(sp),d5
 	tst.b	d5
 	bne.w	_LAB_45ea2
-	clr.w	_DAT_76ad2(a4)
+	clr.w	_DamageType(a4)
 	bra.w	_LAB_45ea8
 _LAB_45ea2:
-	move.w	36(sp),_DAT_76ad2(a4)
+	move.w	36(sp),_DamageType(a4)
 _LAB_45ea8:
-	tst.b	_DAT_76c52(a4)
+	tst.b	_SpellTargetCount(a4)
 	bne.w	_LAB_45eb4
 _LAB_45eae:
 	movem.l	(sp)+,d2-d7
@@ -74,7 +74,7 @@ _LAB_45eb4:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	move.b	d0,d6
 	addq.w	#4,sp
 	bra.w	_LAB_45ece
@@ -87,7 +87,7 @@ _LAB_45ed4:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	tst.l	0(a0,d0.l)
 	beq.w	_LAB_46040
 	moveq	#0,d0
@@ -110,14 +110,14 @@ _LAB_45efa:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	move.b	d0,d4
 	addq.w	#8,sp
 _LAB_45f24:
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	asl.l	#4,d0
 	lea	_SpellTable(a4),a0
 	cmpi.b	#$ff,2(a0,d0.l)
@@ -125,13 +125,13 @@ _LAB_45f24:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	#$b,-(sp)
@@ -139,7 +139,7 @@ _LAB_45f24:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	moveq	#0,d0
 	move.b	391(a0),d0
@@ -147,10 +147,10 @@ _LAB_45f24:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7011a(a4)                     ; far call -> _FUN_22d80
+	jsr	_ALV_7011a(a4)                     ; far call -> _AttackRoll
 	tst.b	d0
 	lea	20(sp),sp
 	bne.w	_LAB_45f98
@@ -175,7 +175,7 @@ _LAB_45f98:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_7015c(a4)                     ; far call -> _DamagePlayer
 	lea	10(sp),sp
@@ -206,7 +206,7 @@ _LAB_45fd0:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	moveq	#0,d0
@@ -219,28 +219,28 @@ _LAB_45fd0:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	lea	20(sp),sp
 _LAB_46040:
 	addq.b	#1,d2
 _LAB_46042:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_45ed4
-	clr.w	_DAT_76ad2(a4)
+	clr.w	_DamageType(a4)
 	bra.w	_LAB_45eae
 
 ;----------------------------------------------------------------------
-; _FUN_46052   [$46052]
-; called from: $7068c, _FUN_1349a, _FUN_44d32
+; _ChooseSpellTargets   [$46052]
+; called from: $7068c, _EndCombatCleanup, _FUN_44d32
 ; stack parameters: 4(sp) byte, 6(sp) word (unused), 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_46052:
+_ChooseSpellTargets:
 	movem.l	a2,-(sp)
 	movea.l	12(sp),a2
-	move.l	_CurrentPlayer(a4),_DAT_757f2(a4)
-	move.b	#1,_DAT_76c52(a4)
+	move.l	_CurrentPlayer(a4),_FirstSpellTarget(a4)
+	move.b	#1,_SpellTargetCount(a4)
 	move.b	#1,(a2)
 	moveq	#0,d0
 	move.b	9(sp),d0
@@ -255,48 +255,48 @@ _LAB_46084:
 	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	tst.l	_DAT_77a6e(a4)
 	beq.w	_LAB_46094
-	move.l	_DAT_77a6e(a4),_DAT_757f2(a4)
+	move.l	_DAT_77a6e(a4),_FirstSpellTarget(a4)
 _LAB_46094:
-	pea	_DAT_757f2(a4)
+	pea	_FirstSpellTarget(a4)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	pea	_LAB_4612e(pc)
 	jsr	_ALV_7029a(a4)                     ; far call -> _ChooseCharacter
-	move.l	_DAT_757f2(a4),_DAT_77a6e(a4)
-	tst.l	_DAT_757f2(a4)
+	move.l	_FirstSpellTarget(a4),_DAT_77a6e(a4)
+	tst.l	_FirstSpellTarget(a4)
 	lea	12(sp),sp
 	bne.w	_LAB_460be
-	clr.b	_DAT_76c52(a4)
+	clr.b	_SpellTargetCount(a4)
 	clr.b	(a2)
 _LAB_460be:
 	bra.w	_LAB_46128
 _LAB_460c0:
 	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
+	move.b	_SpellTargetCount(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	_PartyList(a4),0(a0,d0.l)
 _LAB_460d2:
 	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
+	move.b	_SpellTargetCount(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	tst.l	(a0)
 	beq.w	_LAB_46110
 	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
+	move.b	_SpellTargetCount(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
+	move.b	_SpellTargetCount(a4),d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a1
+	lea	_SpellTargets(a4),a1
 	move.l	(a0),0(a1,d0.l)
-	addq.b	#1,_DAT_76c52(a4)
+	addq.b	#1,_SpellTargetCount(a4)
 	bra.w	_LAB_460d2
 _LAB_46110:
 	bra.w	_LAB_46128

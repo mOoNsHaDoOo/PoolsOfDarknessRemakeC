@@ -6,11 +6,11 @@
 
 	xdef	_LAB_1318a
 	xdef	_LAB_13196
-	xref	_FUN_12f56
+	xref	_ScribeNextScroll
 
 	section	text,code
 
-; _FUN_12f56 [$12f56-$1318a] is implemented in C (src/)
+; _ScribeNextScroll [$12f56-$1318a] is implemented in C (src/)
 _LAB_1318a:
 	dc.b	'has scribed',0
 _LAB_13196:

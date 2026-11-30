@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1349a
+	xdef	_EndCombatCleanup
 	xdef	_CheckOldAge
 	xref	_FUN_13498
 	xref	_ALV_700f6
@@ -46,11 +46,11 @@
 ; _FUN_13498 [$13498-$1349a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1349a   [$1349a]
+; _EndCombatCleanup   [$1349a]
 ; called from: _CombatMainLoop
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1349a:
+_EndCombatCleanup:
 	link.w	a5,#$fffc
 	movem.l	d2/a2-a3,-(sp)
 _LAB_134a2:
@@ -87,7 +87,7 @@ _LAB_134fe:
 	clr.b	94(a2)
 _LAB_13502:
 	move.l	a2,-(sp)
-	jsr	_ALV_70144(a4)                     ; far call -> _FUN_230fc
+	jsr	_ALV_70144(a4)                     ; far call -> _DropEffects
 	movea.l	(a2),a2
 	addq.w	#4,sp
 	bra.w	_LAB_134ce

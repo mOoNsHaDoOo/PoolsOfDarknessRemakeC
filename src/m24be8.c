@@ -5,44 +5,44 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
-extern volatile UBYTE DAT_76952;
-extern volatile UWORD DAT_76ad0;
 extern volatile BYTE DAT_76adc;
+extern volatile UWORD DamageAmount;
+extern volatile UBYTE HitRollValue;
 extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_24be8   [$24be8, original module m24be8]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_24be8(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) && (SpellTable[DAT_758e2].spell_level < 8)) {
+  if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 8)) {
     FUN_23fae(0);
   }
   return;
 }
 
 /*
- * FUN_24c12   [$24c12, original module m24be8]
- * called from: FUN_24ccc
+ * AvoidMissile   [$24c12, original module m24be8]
+ * called from: ProtNormalMissilesEffect
  */
-void FUN_24c12(Player *p1,WORD p2)
+void AvoidMissile(Player *p1,WORD p2)
 
 {
   UBYTE bVar2;
   WORD sVar1;
   
   if (CurrentPlayer->readied[0] != (Item *)0x0) {
-    bVar2 = FUN_2a994(CurrentPlayer,p1);
+    bVar2 = CombatantDistance(CurrentPlayer,p1);
     if (1 < bVar2) {
       sVar1 = RollDice(1,100);
       if (sVar1 <= (WORD)(p2 & 0xffU)) {
         PlayerMessage(p1,"Avoids it",10,1);
-        DAT_76ad0 = 0;
-        DAT_76952 = 0xff;
+        DamageAmount = 0;
+        HitRollValue = 0xff;
         DAT_76adc = DAT_76adc + -1;
       }
     }

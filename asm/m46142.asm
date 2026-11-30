@@ -5,10 +5,10 @@
 	include	"pod.i"
 
 	xdef	_CastSpell
-	xdef	_FUN_46614
+	xdef	_FindConeTargets
 	xdef	_LoadCombatSprites
 	xref	_FUN_46516
-	xref	_FUN_46552
+	xref	_ClampToCombatMap
 	xref	_FUN_46588
 	xref	_AffectSpellTargets
 	xref	_FUN_46bea
@@ -51,7 +51,7 @@
 	xref	_ALV_70bee
 	xref	_DirDX
 	xref	_DirDY
-	xref	_DAT_7250a
+	xref	_SpellNames
 	xref	_SpellTable
 	xref	_DAT_73180
 	xref	_DAT_73188
@@ -69,16 +69,16 @@
 	xref	_DAT_757a2
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_757ee
-	xref	_DAT_758e2
-	xref	_DAT_758e4
+	xref	_SpellTargets
+	xref	_CastingSpell
+	xref	_SpellHandlers
 	xref	_GameMode
 	xref	_DAT_75cf8
 	xref	_DAT_75e25
 	xref	_Combatants
 	xref	_DAT_76c50
 	xref	_DAT_76c51
-	xref	_DAT_76c52
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 	xref	_DAT_76d44
 	xref	_DAT_77942
@@ -111,7 +111,7 @@ _CastSpell:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_7250a(a4),a0
+	lea	_SpellNames(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -134,7 +134,7 @@ _CastSpell:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
+	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
 	addq.w	#6,sp
 _LAB_461ce:
 	bra.w	_LAB_46214
@@ -235,7 +235,7 @@ _LAB_462b4:
 	move.b	d4,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70486(a4)                     ; far call -> _FUN_378f4
+	jsr	_ALV_70486(a4)                     ; far call -> _InFrontArc
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_462e6
@@ -321,14 +321,14 @@ _LAB_4639a:
 	move.w	#$c,-(sp)
 	move.w	#$1b,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_702c4(a4)                     ; far call -> _FUN_2b6c6
+	jsr	_ALV_702c4(a4)                     ; far call -> _AnimateSpellBurst
 	addq.w	#6,sp
 	bra.w	_LAB_46432
 _LAB_463b0:
 	move.w	#$c,-(sp)
 	move.w	#$1c,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_702c4(a4)                     ; far call -> _FUN_2b6c6
+	jsr	_ALV_702c4(a4)                     ; far call -> _AnimateSpellBurst
 	addq.w	#6,sp
 	bra.w	_LAB_46432
 _LAB_463c4:
@@ -341,14 +341,14 @@ _LAB_463d4:
 	move.w	#$c,-(sp)
 	move.w	#$19,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_702c4(a4)                     ; far call -> _FUN_2b6c6
+	jsr	_ALV_702c4(a4)                     ; far call -> _AnimateSpellBurst
 	addq.w	#6,sp
 	bra.w	_LAB_463fa
 _LAB_463e8:
 	move.w	#$c,-(sp)
 	move.w	#$19,-(sp)
 	move.w	#3,-(sp)
-	jsr	_ALV_702c4(a4)                     ; far call -> _FUN_2b6c6
+	jsr	_ALV_702c4(a4)                     ; far call -> _AnimateSpellBurst
 	addq.w	#6,sp
 _LAB_463fa:
 	bra.w	_LAB_46432
@@ -356,7 +356,7 @@ _LAB_463fc:
 	move.w	#$c,-(sp)
 	move.w	#$1a,-(sp)
 	move.w	#2,-(sp)
-	jsr	_ALV_702c4(a4)                     ; far call -> _FUN_2b6c6
+	jsr	_ALV_702c4(a4)                     ; far call -> _AnimateSpellBurst
 	addq.w	#6,sp
 	bra.w	_LAB_46432
 _LAB_46410:
@@ -398,7 +398,7 @@ _LAB_46432:
 	lea	20(sp),sp
 _LAB_46474:
 	move.l	a2,-(sp)
-	jsr	_ALV_7013e(a4)                     ; far call -> _FUN_230be
+	jsr	_ALV_7013e(a4)                     ; far call -> _RemoveInvisibility
 	tst.b	_DAT_779be(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_46494
@@ -408,17 +408,17 @@ _LAB_46474:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
+	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
 	addq.w	#6,sp
 _LAB_46494:
-	move.b	d2,_DAT_758e2(a4)
+	move.b	d2,_CastingSpell(a4)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_758e4(a4),a0
+	lea	_SpellHandlers(a4),a0
 	movea.l	0(a0,d0.l),a0
 	jsr	(a0)
-	clr.b	_DAT_758e2(a4)
+	clr.b	_CastingSpell(a4)
 	clr.b	_DAT_76c53(a4)
 	bra.w	_LAB_464fc
 _LAB_464b4:
@@ -447,14 +447,14 @@ _LAB_464d8:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
+	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
 	addq.w	#6,sp
 _LAB_464fa:
 	moveq	#0,d6
 _LAB_464fc:
 	bra.w	_LAB_4623a
 _LAB_46500:
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
+	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
 	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_46510
 	jsr	_ALV_704c8(a4)                     ; far call -> _FUN_38244
@@ -464,16 +464,16 @@ _LAB_46510:
 
 ; _FUN_46516 [$46516-$46552] is implemented in C (src/)
 
-; _FUN_46552 [$46552-$46588] is implemented in C (src/)
+; _ClampToCombatMap [$46552-$46588] is implemented in C (src/)
 
 ; _FUN_46588 [$46588-$46614] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_46614   [$46614]
-; called from: _BreathPoison, _FUN_42c7c, _FUN_43dc4, _FUN_44370, _SpellFear
+; _FindConeTargets   [$46614]
+; called from: _BreathPoison, _BreathWeapon, _SpellConeOfCold, _SpellFear, _SpellMeteorSwarm
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
-_FUN_46614:
+_FindConeTargets:
 	link.w	a5,#$ff8e
 	movem.l	d2-d7,-(sp)
 	moveq	#0,d2
@@ -494,7 +494,7 @@ _FUN_46614:
 	lea	12(sp),sp
 _LAB_4664a:
 	pea	-28(a5)
-	jsr	_ALV_7047a(a4)                     ; far call -> _FUN_3766e
+	jsr	_ALV_7047a(a4)                     ; far call -> _LineStep
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4665c
@@ -600,7 +600,7 @@ _LAB_46752:
 _LAB_46756:
 	pea	15(a5)
 	pea	13(a5)
-	jsr	_FUN_46552
+	jsr	_ClampToCombatMap
 	moveq	#0,d0
 	move.b	19(a5),d0
 	move.w	d0,-114(a5)
@@ -635,7 +635,7 @@ _LAB_46756:
 	lea	42(sp),sp
 _LAB_467c6:
 	pea	-28(a5)
-	jsr	_ALV_7047a(a4)                     ; far call -> _FUN_3766e
+	jsr	_ALV_7047a(a4)                     ; far call -> _LineStep
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_467d8
@@ -711,7 +711,7 @@ _LAB_46856:
 	move.b	d1,-2(a5)
 	pea	-2(a5)
 	pea	-1(a5)
-	jsr	_FUN_46552
+	jsr	_ClampToCombatMap
 	moveq	#0,d0
 	move.b	d7,d0
 	lea	_DAT_73190(a4),a0
@@ -726,7 +726,7 @@ _LAB_46856:
 	move.b	d1,-4(a5)
 	pea	-4(a5)
 	pea	-3(a5)
-	jsr	_FUN_46552
+	jsr	_ClampToCombatMap
 	pea	-28(a5)
 	move.b	-4(a5),d0
 	ext.w	d0
@@ -808,7 +808,7 @@ _LAB_469c0:
 _LAB_469d0:
 	moveq	#1,d3
 	moveq	#1,d6
-	clr.b	_DAT_76c52(a4)
+	clr.b	_SpellTargetCount(a4)
 	tst.b	-110(a5)
 	beq.w	_LAB_46a36
 _LAB_469de:
@@ -822,7 +822,7 @@ _LAB_469de:
 	move.l	0(a0,d1.l),d1
 	cmp.l	_CurrentPlayer(a4),d1
 	beq.w	_LAB_46a26
-	addq.b	#1,_DAT_76c52(a4)
+	addq.b	#1,_SpellTargetCount(a4)
 	moveq	#0,d0
 	move.b	d3,d0
 	lea	-110(a5),a0
@@ -833,7 +833,7 @@ _LAB_469de:
 	moveq	#0,d0
 	move.b	d6,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a1
+	lea	_SpellTargets(a4),a1
 	move.l	0(a0,d1.l),0(a1,d0.l)
 	addq.b	#1,d6
 _LAB_46a26:
@@ -858,7 +858,7 @@ _LAB_46a36:
 
 ;----------------------------------------------------------------------
 ; _LoadCombatSprites   [$46cea]
-; called from: $706a4, _EclLoadMonster, _FUN_21a2a, _FUN_355c2, _FUN_36856, _FUN_36a78, _FUN_36cc8
+; called from: $706a4, _AddNpcToParty, _EclLoadMonster, _FUN_21a2a, _LoadCharacterIcon, _LoadImportParty, _LoadSavedGame
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _LoadCombatSprites:
@@ -907,7 +907,7 @@ _LAB_46d56:
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70582(a4)                     ; far call -> _FUN_3d0d0
+	jsr	_ALV_70582(a4)                     ; far call -> _SubString
 	movea.l	d0,a2
 	addq.w	#8,sp
 	bra.w	_LAB_46d7e
@@ -920,7 +920,7 @@ _LAB_46d7e:
 	clr.l	-4(a5)
 	pea	_LAB_46f1a(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	addq.w	#8,sp
 	tst.w	d0
 	beq.w	_LAB_46d96
@@ -929,7 +929,7 @@ _LAB_46d7e:
 _LAB_46d96:
 	pea	_LAB_46f1f(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	addq.w	#8,sp
 	tst.w	d0
 	beq.w	_LAB_46daa
@@ -948,7 +948,7 @@ _LAB_46dac:
 	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
 	pea	_LAB_46f28(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	tst.w	d0
 	lea	26(sp),sp
 	beq.w	_LAB_46e52
@@ -976,7 +976,7 @@ _LAB_46df2:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _FUN_2c804
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	moveq	#0,d0
 	move.b	d2,d0
 	addi.w	#$25,d0
@@ -994,7 +994,7 @@ _LAB_46e3e:
 _LAB_46e40:
 	move.w	d0,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _FUN_2c804
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	lea	42(sp),sp
 	bra.w	_LAB_46ee2
 _LAB_46e52:
@@ -1013,7 +1013,7 @@ _LAB_46e52:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _FUN_2c804
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	cmpi.b	#$43,(a2)
 	lea	28(sp),sp
 	bne.w	_LAB_46eba
@@ -1029,7 +1029,7 @@ _LAB_46e52:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _FUN_2c804
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	lea	14(sp),sp
 	bra.w	_LAB_46ee2
 _LAB_46eba:
@@ -1044,14 +1044,14 @@ _LAB_46eba:
 	addi.w	#$80,d0
 	move.w	d0,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _FUN_2c804
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	lea	14(sp),sp
 _LAB_46ee2:
 	pea	-4(a5)
 	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
 	pea	_LAB_46f2d(pc)
 	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	tst.w	d0
 	lea	12(sp),sp
 	beq.w	_LAB_46f0e

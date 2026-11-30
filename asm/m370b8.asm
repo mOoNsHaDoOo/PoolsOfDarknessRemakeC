@@ -7,12 +7,12 @@
 	xdef	_LAB_37346
 	xdef	_LAB_3735b
 	xdef	_LAB_37367
-	xref	_FUN_370b8
+	xref	_WriteSaveGame
 	xref	_ChooseSaveSlot
 
 	section	text,code
 
-; _FUN_370b8 [$370b8-$37260] is implemented in C (src/)
+; _WriteSaveGame [$370b8-$37260] is implemented in C (src/)
 
 ; _ChooseSaveSlot [$37260-$37346] is implemented in C (src/)
 _LAB_37346:

@@ -21,7 +21,7 @@ extern __far BYTE LAB_23ede[];
 
 /*
  * HealPlayer   [$23b9e, original module m23b9e]
- * called from: FUN_11ed2, FUN_12dec, FUN_25222, FUN_40606, FUN_4134a, FUN_41ff4, FUN_420f8, FUN_42410 ...
+ * called from: DistributeHealing, EffectRegeneration, FUN_42f08, LayOnHands, PotionOfExtraHealing, PotionOfHealing, RestNaturalHealing, SpellCureCriticalWounds ...
  */
 BYTE HealPlayer(Player *p1,WORD p2,WORD p3)
 
@@ -50,10 +50,10 @@ BYTE HealPlayer(Player *p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_23c32   [$23c32, original module m23b9e]
+ * ReviveCombatant   [$23c32, original module m23b9e]
  * called from: SpellSummon
  */
-BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
+BYTE ReviveCombatant(Player *p1,WORD p2,LONG p3)
 
 {
   UBYTE uVar1;
@@ -87,10 +87,10 @@ BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
 }
 
 /*
- * FUN_23cbe   [$23cbe, original module m23b9e]
+ * PaintCloudCells   [$23cbe, original module m23b9e]
  * called from: AgeClouds
  */
-void FUN_23cbe(void)
+void PaintCloudCells(void)
 
 {
   UWORD uVar1;
@@ -113,7 +113,7 @@ void FUN_23cbe(void)
 
 /*
  * AgeClouds   [$23d4a, original module m23b9e]
- * called from: FUN_14190, FUN_415ce
+ * called from: EndCombatRound, SpellDispelMagic
  */
 void AgeClouds(WORD p1)
 
@@ -182,7 +182,7 @@ void AgeClouds(WORD p1)
     p1_00 = lVar1;
   }
   if (bVar4) {
-    FUN_23cbe();
+    PaintCloudCells();
     ShowStatus((LONG)LAB_23ede /* "The air clears a little..." */);
   }
   return;

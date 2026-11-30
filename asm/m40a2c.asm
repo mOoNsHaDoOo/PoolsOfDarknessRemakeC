@@ -6,16 +6,16 @@
 
 	xdef	_LAB_40a88
 	xdef	_LAB_40aa8
-	xref	_FUN_40a2c
-	xref	_FUN_40a8a
+	xref	_SpellMagicMissile
+	xref	_SpellShield
 
 	section	text,code
 
-; _FUN_40a2c [$40a2c-$40a88] is implemented in C (src/)
+; _SpellMagicMissile [$40a2c-$40a88] is implemented in C (src/)
 _LAB_40a88:
 	dc.b	$00,$00
 
-; _FUN_40a8a [$40a8a-$40aa8] is implemented in C (src/)
+; _SpellShield [$40a8a-$40aa8] is implemented in C (src/)
 _LAB_40aa8:
 	dc.b	'is shielded',0
 

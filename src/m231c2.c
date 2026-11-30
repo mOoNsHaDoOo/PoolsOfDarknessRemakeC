@@ -7,9 +7,9 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_71e91;
 extern volatile UBYTE DAT_75e26;
-extern volatile UWORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76ad4;
+extern volatile UWORD DamageAmount;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_23a16[];
 extern __far BYTE LAB_23a34[];
@@ -22,10 +22,10 @@ extern __far BYTE LAB_23a9c[];
 extern __far BYTE LAB_23aac[];
 
 /*
- * FUN_231c2   [$231c2, original module m231c2]
- * called from: FUN_23226
+ * StrengthEffectValue   [$231c2, original module m231c2]
+ * called from: StrengthRaises
  */
-BYTE FUN_231c2(WORD p1,WORD p2)
+BYTE StrengthEffectValue(WORD p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -38,10 +38,10 @@ BYTE FUN_231c2(WORD p1,WORD p2)
 }
 
 /*
- * FUN_231e6   [$231e6, original module m231c2]
- * called from: FUN_233ac
+ * DecodeStrengthValue   [$231e6, original module m231c2]
+ * called from: RecomputeStat
  */
-void FUN_231e6(UBYTE *p1,UBYTE *p2,UBYTE *p3)
+void DecodeStrengthValue(UBYTE *p1,UBYTE *p2,UBYTE *p3)
 
 {
   *p3 = 0;
@@ -57,10 +57,10 @@ void FUN_231e6(UBYTE *p1,UBYTE *p2,UBYTE *p3)
 }
 
 /*
- * FUN_23226   [$23226, original module m231c2]
- * called from: FUN_407fa, FUN_411ce, FUN_4202a
+ * StrengthRaises   [$23226, original module m231c2]
+ * called from: PotionOfFrost, SpellEnlarge, SpellStrength
  */
-BYTE FUN_23226(Player *p1,WORD p2,WORD p3,UBYTE *p4)
+BYTE StrengthRaises(Player *p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
   BYTE cVar1;
@@ -69,7 +69,7 @@ BYTE FUN_23226(Player *p1,WORD p2,WORD p3,UBYTE *p4)
   if ((p1->ability[AB_STR].base < (UBYTE)p2) || (((UBYTE)p2 == 0x12 && (p1->exc_strength_base < (UBYTE)p3)))
      ) {
     cVar2 = 1;
-    cVar1 = FUN_231c2(p2 & 0xff,p3 & 0xff);
+    cVar1 = StrengthEffectValue(p2 & 0xff,p3 & 0xff);
     *p4 = cVar1;
   }
   else {
@@ -80,7 +80,7 @@ BYTE FUN_23226(Player *p1,WORD p2,WORD p3,UBYTE *p4)
 
 /*
  * FUN_23270   [$23270, original module m231c2]
- * called from: FUN_233ac
+ * called from: RecomputeStat
  */
 void FUN_23270(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
 
@@ -93,10 +93,10 @@ void FUN_23270(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
 }
 
 /*
- * FUN_233ac   [$233ac, original module m231c2]
- * called from: CampFix, FUN_31fb6, FUN_35bf0, FUN_407fa, FUN_40964, FUN_409e6, FUN_411ce, FUN_412e0 ...
+ * RecomputeStat   [$233ac, original module m231c2]
+ * called from: ApplyItemSpecial, CampFix, FUN_412e0, FullyRestoreParty, PotionOfFrost, ReadImportCharacter, RemoveCurse, RemoveEffect ...
  */
-void FUN_233ac(Player *p1,WORD p2)
+void RecomputeStat(Player *p1,WORD p2)
 
 {
     LONG frame_[8];   /* original stack frame: local_d=-$d, local_c=-$c, local_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
@@ -131,7 +131,7 @@ void FUN_233ac(Player *p1,WORD p2)
     case 0:
       cVar2 = FindEffect(p1,EF_STRENGTHENED,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
-        FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
+        DecodeStrengthValue((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         if ((((*(UBYTE *)((UBYTE *)frame_ + 11)) < 0x13) && ((*(UBYTE *)((UBYTE *)frame_ + 9)) < 100)) && ((*(UBYTE *)((UBYTE *)frame_ + 10)) = (*(UBYTE *)((UBYTE *)frame_ + 11)) + (*(UBYTE *)((UBYTE *)frame_ + 10)), 0x12 < (*(UBYTE *)((UBYTE *)frame_ + 10))))
         {
           if ((((p1->level[2] == 0) && (p1->level[3] == 0)) && (p1->level[4] == 0)) &&
@@ -150,12 +150,12 @@ void FUN_233ac(Player *p1,WORD p2)
       }
       cVar2 = FindEffect(p1,EF_GIANT_STRENGTH,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
-        FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
+        DecodeStrengthValue((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
       cVar2 = FindEffect(p1,EF_ENLARGED,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
-        FUN_231e6((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
+        DecodeStrengthValue((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
         FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
       p1->ability[AB_STR].current = (*(UBYTE *)((UBYTE *)frame_ + 11));
@@ -223,7 +223,7 @@ void FUN_233ac(Player *p1,WORD p2)
 
 /*
  * DamagePlayer   [$2376e, original module m231c2]
- * called from: BreathPoison, FUN_22822, FUN_2428c, FUN_24da8, FUN_26174, FUN_262f6, FUN_263b2, FUN_26932 ...
+ * called from: ApplySpellToTargets, BoltHitCell, BreathPoison, BreathWeapon, EffectFireTouch, EffectZapAttackers, FUN_22822, FUN_26174 ...
  */
 void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -232,25 +232,25 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
   LONG lVar2;
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
-  DAT_76ad0 = p2 & 0xff;
+  DamageAmount = p2 & 0xff;
   TriggerEvent(6,(UBYTE *)&p1);
   if ((BYTE)p4 == '\0') {
     TriggerEvent(0x14,(UBYTE *)&p1);
   }
   else if ((BYTE)p3 == 1) {
-    DAT_76ad0 = 0;
+    DamageAmount = 0;
   }
   else if ((BYTE)p3 == 2) {
-    DAT_76ad0 = (WORD)DAT_76ad0 / 2;
+    DamageAmount = (WORD)DamageAmount / 2;
   }
-  if ((0 < (WORD)DAT_76ad0) && (p1->active != 0)) {
-    if (DAT_76ad0 == 1) {
+  if ((0 < (WORD)DamageAmount) && (p1->active != 0)) {
+    if (DamageAmount == 1) {
       strcpy((LONG)auStack_55,(LONG)LAB_23a34 /* "takes 1 point of damage " */);
     }
     else {
-      FormatTo((LONG)auStack_55,(LONG)LAB_23a16 /* "takes %d%s" */,DAT_76ad0," points of damage ");
+      FormatTo((LONG)auStack_55,(LONG)LAB_23a16 /* "takes %d%s" */,DamageAmount," points of damage ");
     }
-    uVar1 = DAT_76ad2 & 0xfff7;
+    uVar1 = DamageType & 0xfff7;
     if (uVar1 == 1) {
       lVar2 = FormatText((LONG)LAB_23a4d /* "%sfrom Fire" */,auStack_55);
       strcpy((LONG)auStack_55,lVar2);
@@ -263,17 +263,17 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
       lVar2 = FormatText((LONG)LAB_23a65 /* "%sfrom Electricity" */,auStack_55);
       strcpy((LONG)auStack_55,lVar2);
     }
-    else if ((DAT_76ad2 & 8) == DAT_76ad2) {
+    else if ((DamageType & 8) == DamageType) {
       lVar2 = FormatText((LONG)LAB_23a78 /* "%sfrom Magic" */,auStack_55);
       strcpy((LONG)auStack_55,lVar2);
     }
     DAT_75e26 = 1;
-    FUN_29122(p1);
+    ShowCombatantPanel(p1);
     ShowCombatHit(p1,0,auStack_55);
-    UpdateDyingStatus(p1,DAT_76ad0);
+    UpdateDyingStatus(p1,DamageAmount);
     if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
-      FUN_29a4c(p1,(UWORD)p1->turn->spell);
+      MarkSpellCast(p1,(UWORD)p1->turn->spell);
       ResetCombatTurn(p1);
     }
     if (p1->active == 0) {
@@ -289,7 +289,7 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
       }
       PlayerMessage(p1,auStack_55,DAT_76ad4 + 1,0);
       if (GameMode == 5) {
-        FUN_230fc(p1);
+        DropEffects(p1);
         TriggerEvent(0xd,(UBYTE *)&p1);
         if ((p1->active == 0) && (p1->status != 10)) {
           CombatantFalls(p1);
@@ -302,7 +302,7 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
         WaitGameSpeed();
       }
     }
-    FUN_29ca6();
+    ClearMessageArea();
   }
   return;
 }

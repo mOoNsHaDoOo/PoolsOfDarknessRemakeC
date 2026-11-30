@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_42798
+	xref	_SpellConfusion
 
 	section	text,code
 
-; _FUN_42798 [$42798-$4282c] is implemented in C (src/)
+; _SpellConfusion [$42798-$4282c] is implemented in C (src/)
 _LAB_4282c:
 	dc.b	'is confused',0
 

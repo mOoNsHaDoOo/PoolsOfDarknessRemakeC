@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_19f24
-	xdef	_FUN_1a1a4
+	xdef	_IsBackstab
+	xdef	_SideMaxMovement
 	xdef	_LAB_1a404
 	xref	_ShowMissileAttack
-	xref	_FUN_1a13a
-	xref	_FUN_1a1f4
-	xref	_FUN_1a252
+	xref	_ComputeEnemyStrength
+	xref	_ConfirmAttack
+	xref	_AimMenu
 	xref	_ALV_701e0
 	xref	_ALV_7025e
 	xref	_ALV_70270
@@ -21,11 +21,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_19f24   [$19f24]
-; called from: _FUN_17f1c, _ResolveAttack
+; _IsBackstab   [$19f24]
+; called from: _AttackDamage, _ResolveAttack
 ; stack parameters: 4(sp) long, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_19f24:
+_IsBackstab:
 	movem.l	d2-d5/a2-a3,-(sp)
 	move.l	28(sp),d3
 	movea.l	32(sp),a2
@@ -68,7 +68,7 @@ _LAB_19f80:
 	bls.w	_LAB_19fc8
 	move.l	a2,-(sp)
 	move.l	d3,-(sp)
-	jsr	_ALV_70270(a4)                     ; far call -> _FUN_2a994
+	jsr	_ALV_70270(a4)                     ; far call -> _CombatantDistance
 	cmpi.b	#2,d0
 	addq.w	#8,sp
 	bcc.w	_LAB_19fc8
@@ -96,14 +96,14 @@ _LAB_19fca:
 
 ; _ShowMissileAttack [$19fd4-$1a13a] is implemented in C (src/)
 
-; _FUN_1a13a [$1a13a-$1a1a4] is implemented in C (src/)
+; _ComputeEnemyStrength [$1a13a-$1a1a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1a1a4   [$1a1a4]
-; called from: _FUN_1895c, _ForceFlee
+; _SideMaxMovement   [$1a1a4]
+; called from: _CombatFlee, _ForceFlee
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_1a1a4:
+_SideMaxMovement:
 	movem.l	d2-d4/a2-a3,-(sp)
 	movea.l	24(sp),a3
 	moveq	#0,d3
@@ -119,7 +119,7 @@ _LAB_1a1b2:
 	tst.b	388(a2)
 	beq.w	_LAB_1a1e4
 	move.l	a2,-(sp)
-	jsr	_ALV_701e0(a4)                     ; far call -> _FUN_29312
+	jsr	_ALV_701e0(a4)                     ; far call -> _ComputeMovement
 	moveq	#0,d1
 	move.b	d0,d1
 	ext.l	d1
@@ -139,9 +139,9 @@ _LAB_1a1e8:
 	movem.l	(sp)+,d2-d4/a2-a3
 	rts
 
-; _FUN_1a1f4 [$1a1f4-$1a252] is implemented in C (src/)
+; _ConfirmAttack [$1a1f4-$1a252] is implemented in C (src/)
 
-; _FUN_1a252 [$1a252-$1a404] is implemented in C (src/)
+; _AimMenu [$1a252-$1a404] is implemented in C (src/)
 _LAB_1a404:
 	dc.b	'%s%d ',0
 

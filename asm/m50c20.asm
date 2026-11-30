@@ -5,15 +5,15 @@
 	include	"pod.i"
 
 	xdef	_LAB_50d20
-	xref	_FUN_50c20
-	xref	_FUN_50c3c
+	xref	_MinLong
+	xref	_MaxLong
 	xref	_InitBlockMemory
 
 	section	text,code
 
-; _FUN_50c20 [$50c20-$50c3c] is implemented in C (src/)
+; _MinLong [$50c20-$50c3c] is implemented in C (src/)
 
-; _FUN_50c3c [$50c3c-$50c58] is implemented in C (src/)
+; _MaxLong [$50c3c-$50c58] is implemented in C (src/)
 
 ; _InitBlockMemory [$50c58-$50d20] is implemented in C (src/)
 _LAB_50d20:

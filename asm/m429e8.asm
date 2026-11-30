@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_429e8
-	xref	_FUN_45db4
+	xdef	_SpellFireShield
+	xref	_SpellDuration
 	xref	_ALV_70126
 	xref	_ALV_70162
 	xref	_ALV_70498
@@ -19,11 +19,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_429e8   [$429e8]
+; _SpellFireShield   [$429e8]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_429e8:
+_SpellFireShield:
 	movem.l	d2-d3,-(sp)
 	moveq	#0,d2
 _LAB_429ee:
@@ -58,7 +58,7 @@ _LAB_42a32:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$55,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$32,-(sp)
@@ -70,7 +70,7 @@ _LAB_42a32:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$55,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$70,-(sp)
@@ -86,7 +86,7 @@ _LAB_42a82:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$55,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$36,-(sp)
@@ -98,7 +98,7 @@ _LAB_42a82:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$55,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$70,-(sp)

@@ -9,21 +9,21 @@ extern Player * volatile ActionTarget;
 extern __far BYTE LAB_253aa[];
 
 /*
- * FUN_25344   [$25344, original module m25344]
- * called from: FUN_26a40
+ * EffectPoisonAttack   [$25344, original module m25344]
+ * called from: InstallEffectHandlers
  */
-void FUN_25344(LONG p1,WORD p2,WORD p3,WORD p4)
+void EffectPoisonAttack(LONG p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    FUN_2529a((UBYTE *)p1,0);
+    PoisonOnHit((UBYTE *)p1,0);
   }
   return;
 }
 
 /*
  * FUN_2535a   [$2535a, original module m25344]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_2535a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 

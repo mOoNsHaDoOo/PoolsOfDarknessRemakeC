@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_WaitGadgetEvent
-	xdef	_FUN_58c28
+	xdef	_UpdateGadgetPointer
 	xdef	_EndGadgets
 	xdef	_LAB_58d4e
 	xref	_FUN_56ee2
@@ -29,7 +29,7 @@
 
 ;----------------------------------------------------------------------
 ; _WaitGadgetEvent   [$58a8a]
-; called from: $70b60, _FUN_38cec, _RunGadgets
+; called from: $70b60, _RunGadgets, _WaitMenuEvent
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _WaitGadgetEvent:
@@ -100,7 +100,7 @@ _LAB_58b32:
 _LAB_58b40:
 	bra.w	_LAB_58b46
 _LAB_58b42:
-	jsr	_ALV_70b28(a4)                     ; far call -> _FUN_574ba
+	jsr	_ALV_70b28(a4)                     ; far call -> _ErrorBuzz
 _LAB_58b46:
 	cmp.w	_DAT_7572c(a4),d2
 	bge.w	_LAB_58b6a
@@ -141,7 +141,7 @@ _LAB_58b8c:
 	move.w	_DAT_7385e(a4),d0
 _LAB_58b90:
 	move.w	d0,-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
+	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 	bra.w	_LAB_58ba2
 _LAB_58b9a:
@@ -199,16 +199,16 @@ _LAB_58bd8:
 _LAB_58c1c:
 	bra.w	_LAB_58c22
 _LAB_58c1e:
-	jsr	_ALV_70b28(a4)                     ; far call -> _FUN_574ba
+	jsr	_ALV_70b28(a4)                     ; far call -> _ErrorBuzz
 _LAB_58c22:
 	moveq	#-1,d0
 	bra.w	_LAB_58b2a
 
 ;----------------------------------------------------------------------
-; _FUN_58c28   [$58c28]
+; _UpdateGadgetPointer   [$58c28]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_58c28:
+_UpdateGadgetPointer:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2,-(sp)
 	pea	-4(a5)
@@ -274,7 +274,7 @@ _LAB_58cb6:
 	move.w	_DAT_7385e(a4),d0
 _LAB_58cba:
 	move.w	d0,-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
+	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 	bra.w	_LAB_58ccc
 _LAB_58cc4:
@@ -289,7 +289,7 @@ _LAB_58ccc:
 
 ;----------------------------------------------------------------------
 ; _EndGadgets   [$58cd6]
-; called from: $70b66, _FUN_1cada, _FUN_1ce06, _FUN_1d5a8, _FUN_1e6c4, _FUN_1f6ca, _FUN_278cc, _ListMenu
+; called from: $70b66, _ChooseIconBody, _ChooseIconHead, _FUN_1e6c4, _FUN_278cc, _IconEditorMain, _ListMenu, _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _EndGadgets:

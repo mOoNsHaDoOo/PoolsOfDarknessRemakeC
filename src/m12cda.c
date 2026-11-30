@@ -31,7 +31,7 @@ BYTE RestTimeMenu(void)
   cVar3 = '\0';
   cVar2 = 2;
   do {
-    FUN_12bca((WORD)cVar2);
+    PrintRestTime((WORD)cVar2);
     MenuInitEntries(6);
     bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_7350a,1,0);
     if (DAT_757c6 == '\0') goto L_12d54;
@@ -79,16 +79,16 @@ L_12d54:
           *(WORD *)(&RestTimeField + (LONG)(WORD)cVar2 * 2) =
                *(WORD *)(&RestTimeField + (LONG)(WORD)cVar2 * 2) + 1;
         }
-        FUN_129c0();
+        NormalizeRestTime();
         break;
       case 10:
         if (cVar2 == 2) {
-          FUN_12a96(5,1);
+          DecrementRestTime(5,1);
         }
         else {
-          FUN_12a96(1,(WORD)cVar2);
+          DecrementRestTime(1,(WORD)cVar2);
         }
-        FUN_129c0();
+        NormalizeRestTime();
       }
     }
     if ((bVar1 == 6) || (bVar1 == 0)) {
@@ -98,10 +98,10 @@ L_12d54:
 }
 
 /*
- * FUN_12dec   [$12dec, original module m12cda]
+ * RestNaturalHealing   [$12dec, original module m12cda]
  * called from: AskStopResting
  */
-void FUN_12dec(WORD p1)
+void RestNaturalHealing(WORD p1)
 
 {
   UBYTE bVar1;
@@ -118,14 +118,14 @@ void FUN_12dec(WORD p1)
       }
     }
     if ((BYTE)p1 != '\0') {
-      FUN_12bca(0);
+      PrintRestTime(0);
     }
     PrintAt(1,0x13,10,0,(LONG)LAB_12e66 /* "The Whole Party Is Healed" */);
     if (bVar1) {
       ShowPartyList(CurrentPlayer);
     }
     WaitGameSpeed();
-    FUN_29ca6();
+    ClearMessageArea();
     DAT_75b14 = 0;
   }
   return;

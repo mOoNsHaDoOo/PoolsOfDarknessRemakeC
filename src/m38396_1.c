@@ -5,29 +5,29 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_7235e;
 extern volatile BYTE DAT_72365;
 extern volatile UBYTE DAT_74e3a;
 extern volatile UBYTE DAT_74e8a;
 extern volatile UBYTE DAT_74eda;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_74f34;
+extern volatile WORD MenuMode;
 
 /*
- * FUN_38a84   [$38a84, original module m38396_1]
+ * PrepareMenuBar   [$38a84, original module m38396_1]
  * called from: ChooseMenu, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39734, FUN_39834, ListMenu ...
  */
-WORD FUN_38a84(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
+WORD PrepareMenuBar(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 {
   WORD sVar1;
   
-  FUN_38b80((UBYTE *)p1);
-  sVar1 = FUN_5606c(&DAT_74e8a,&DAT_74f34);
+  BuildMenuHotkeys((UBYTE *)p1);
+  sVar1 = CompareStrings(&DAT_74e8a,&DAT_74f34);
   if (sVar1 == 0) {
-    sVar1 = FUN_5606c(&DAT_74e3a,p3);
+    sVar1 = CompareStrings(&DAT_74e3a,p3);
     if (sVar1 == 0) {
-      if (DAT_7235e == 8) {
+      if (MenuMode == 8) {
         DAT_72365 = '\0';
       }
       goto L_38ad0;
@@ -38,7 +38,7 @@ L_38ad0:
   strcpy((LONG)&DAT_74eda,(LONG)&DAT_74f34);
   strcpy((LONG)&DAT_74e8a,(LONG)&DAT_74f34);
   strcpy((LONG)&DAT_74e3a,(LONG)p3);
-  sVar1 = FUN_3854a(&DAT_74eda,p2);
+  sVar1 = SplitMenuWords(&DAT_74eda,p2);
   FUN_38b72(sVar1);
   if (DAT_72365 != '\0') {
     BeginGadgets();

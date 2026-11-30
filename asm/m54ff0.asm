@@ -15,18 +15,18 @@
 	xdef	_ScrollPlanes
 	xdef	_FUN_55608
 	xdef	_FUN_55618
-	xdef	_FUN_556aa
-	xdef	_FUN_55722
-	xdef	_FUN_557aa
+	xdef	_TranslatePlanes4
+	xdef	_TranslatePlanes5
+	xdef	_MoveMemLong
 	xdef	_DrawPacked4Planes
 	xdef	_DrawPacked5Planes
 	xdef	_LAB_55b48
 	xdef	_LAB_55b4b
 	xref	_ScreenHeight
 	xref	_ScreenWidth
-	xref	_FUN_54ff0
-	xref	_FUN_55018
-	xref	_FUN_55064
+	xref	_JoystickButton
+	xref	_JoystickDelta
+	xref	_JoystickDirection
 	xref	_ResetClipRect
 	xref	_IntersectClipRect
 	xref	_SaveClipRect
@@ -40,7 +40,7 @@
 	xref	_FreeFileSlot
 	xref	_FileOpenOld
 	xref	_FileDelete
-	xref	_FUN_55aea
+	xref	_ConsoleAskYesNo
 	xref	_InputHandler
 	xref	_VirtualToPixel
 	xref	_ClipBottom
@@ -50,15 +50,15 @@
 
 	section	text,code
 
-; _FUN_54ff0 [$54ff0-$55018] is implemented in C (src/)
+; _JoystickButton [$54ff0-$55018] is implemented in C (src/)
 
-; _FUN_55018 [$55018-$55064] is implemented in C (src/)
+; _JoystickDelta [$55018-$55064] is implemented in C (src/)
 
-; _FUN_55064 [$55064-$5507a] is implemented in C (src/)
+; _JoystickDirection [$55064-$5507a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SetClipRect   [$5507a]
-; called from: $70a10, _ClearStatusLine, _ClipCombatView, _Draw3DView, _FUN_38244, _FUN_58ef2
+; called from: $70a10, _ClearStatusLine, _ClipCombatView, _Draw3DView, _FUN_38244, _SliderDrawKnob
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetClipRect:
@@ -313,7 +313,7 @@ _LAB_55390:
 
 ;----------------------------------------------------------------------
 ; _SetMem   [$553be]
-; called from: $70a28, _AddToParty, _AddUiGadget, _AimCursor, _AnimateMissile, _AppraiseGems, _AskStopResting, _BuildCombatMap ...
+; called from: $70a28, _AddToParty, _AddUiGadget, _AimCursor, _AimMenu, _AimSelectTarget, _AnimateMissile, _AppraiseGems ...
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetMem:
@@ -582,11 +582,11 @@ _FUN_55618:
 ; _ReverseBytes [$5564e-$556aa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_556aa   [$556aa]
-; called from: _FUN_50a30
+; _TranslatePlanes4   [$556aa]
+; called from: _TranslateImageColours
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_556aa:
+_TranslatePlanes4:
 	link.w	a6,#0
 	movem.l	d2-d6/a2-a4,-(sp)
 	movea.l	8(a6),a0
@@ -641,11 +641,11 @@ _LAB_5571a:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_55722   [$55722]
-; called from: _FUN_50a30
+; _TranslatePlanes5   [$55722]
+; called from: _TranslateImageColours
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_55722:
+_TranslatePlanes5:
 	link.w	a6,#0
 	movem.l	d2-d7/a2-a5,-(sp)
 	movea.l	8(a6),a0
@@ -708,11 +708,11 @@ _LAB_557a2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_557aa   [$557aa]
+; _MoveMemLong   [$557aa]
 ; called from: _FUN_516d2, _MoveMem
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
-_FUN_557aa:
+_MoveMemLong:
 	link.w	a6,#0
 	movem.l	d2-d7/a2-a3,-(sp)
 	movem.l	8(a6),d0-d2
@@ -958,7 +958,7 @@ _LAB_55a20:
 
 ; _FileDelete [$55ad4-$55aea] is implemented in C (src/)
 
-; _FUN_55aea [$55aea-$55b48] is implemented in C (src/)
+; _ConsoleAskYesNo [$55aea-$55b48] is implemented in C (src/)
 _LAB_55b48:
 	dc.b	$25,$72,$00
 _LAB_55b4b:

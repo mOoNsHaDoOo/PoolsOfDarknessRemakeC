@@ -5,9 +5,9 @@
 	include	"pod.i"
 
 	xdef	_LAB_1418e
-	xdef	_FUN_14190
+	xdef	_EndCombatRound
 	xref	_BuildCombatMenu
-	xref	_FUN_1a13a
+	xref	_ComputeEnemyStrength
 	xref	_ALV_70024
 	xref	_ALV_70108
 	xref	_ALV_7010e
@@ -33,21 +33,21 @@ _LAB_1418e:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_14190   [$14190]
+; _EndCombatRound   [$14190]
 ; called from: _CombatMainLoop
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_14190:
+_EndCombatRound:
 	link.w	a5,#$fffc
 	movem.l	d2/a2,-(sp)
 	movea.l	8(a5),a2
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70024(a4)                     ; far call -> _FUN_129f6
+	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
 	clr.w	-(sp)
 	jsr	_ALV_70174(a4)                     ; far call -> _AgeClouds
 	addq.b	#1,_DAT_75e21(a4)
-	jsr	_FUN_1a13a
+	jsr	_ComputeEnemyStrength
 	move.l	_PartyList(a4),-4(a5)
 	moveq	#1,d2
 	addq.w	#6,sp

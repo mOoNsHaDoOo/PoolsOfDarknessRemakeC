@@ -14,10 +14,10 @@ extern __far UBYTE LAB_36d5c;
 extern Player * volatile PartyList;
 
 /*
- * FUN_36cc8   [$36cc8, original module m36b78]
- * called from: FUN_36d62
+ * LoadImportParty   [$36cc8, original module m36b78]
+ * called from: LoadGameFromWhere
  */
-void FUN_36cc8(LONG p1)
+void LoadImportParty(LONG p1)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
@@ -25,11 +25,11 @@ void FUN_36cc8(LONG p1)
   DAT_77ae8 = GameVars->unk_03a;
   DAT_779e0 = 0x5a;
   strcpy((LONG)auStack_53,DAT_74e2c);
-  FUN_568da(auStack_53,p1);
-  LoadFromDisk(0,auStack_53,0,FUN_36b78);
+  AppendPathPart(auStack_53,p1);
+  LoadFromDisk(0,auStack_53,0,ReadImportParty);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
-      FUN_355c2(1);
+      LoadCharacterIcon(1);
     }
     else {
       LoadCombatSprites(&LAB_36d5c /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);

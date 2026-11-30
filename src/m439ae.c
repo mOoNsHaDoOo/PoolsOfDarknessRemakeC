@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_439cc[];
 
 /*
- * FUN_439ae   [$439ae, original module m439ae]
+ * SpellIronSkin   [$439ae, original module m439ae]
  * called from: FUN_44d32
  */
-void FUN_439ae(void)
+void SpellIronSkin(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_439cc /* "is protected" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_439cc /* "is protected" */);
   return;
 }

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_509f2
-	xref	_FUN_5093a
+	xref	_MirrorImage
 
 	section	text,code
 
-; _FUN_5093a [$5093a-$509f2] is implemented in C (src/)
+; _MirrorImage [$5093a-$509f2] is implemented in C (src/)
 _LAB_509f2:
 	dc.b	'Invalid type (%x) to Mirror',0
 

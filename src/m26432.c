@@ -10,10 +10,10 @@ extern UBYTE * volatile DAT_73282;
 extern __far BYTE LAB_26464[];
 
 /*
- * FUN_26432   [$26432, original module m26432]
- * called from: FUN_26a40
+ * EffectGiantStrength   [$26432, original module m26432]
+ * called from: InstallEffectHandlers
  */
-void FUN_26432(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectGiantStrength(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE *p2_00;

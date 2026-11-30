@@ -18,10 +18,10 @@ extern Player * volatile PartyList;
 extern UBYTE PartyX;
 
 /*
- * FUN_368dc   [$368dc, original module m368dc]
- * called from: FUN_36a78
+ * ReadSaveGame   [$368dc, original module m368dc]
+ * called from: LoadSavedGame
  */
-WORD FUN_368dc(WORD p1)
+WORD ReadSaveGame(WORD p1)
 
 {
     LONG frame_[7];   /* original stack frame: local_a=-$a, local_6=-$6 */
@@ -52,7 +52,7 @@ WORD FUN_368dc(WORD p1)
   while ((iVar10 < (*(WORD *)((UBYTE *)frame_ + 6)) && (!bVar1))) {
     PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
     DAT_74e24 = (*(Player * *)((UBYTE *)frame_ + 2));
-    cVar9 = FUN_357de(p1);
+    cVar9 = ReadCharacterFile(p1);
     bVar1 = (UBYTE)(bVar1 | cVar9 == '\0');
     if (bVar1) {
       PoolFree((LONG)(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);

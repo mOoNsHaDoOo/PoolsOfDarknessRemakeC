@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_LAB_2ddb6
-	xref	_FUN_2dbf8
+	xref	_ResetGameState
 	xref	_FUN_2dd50
-	xref	_FUN_2dd8c
+	xref	_LoadItemData
 
 	section	text,code
 
-; _FUN_2dbf8 [$2dbf8-$2dd50] is implemented in C (src/)
+; _ResetGameState [$2dbf8-$2dd50] is implemented in C (src/)
 
 ; _FUN_2dd50 [$2dd50-$2dd8c] is implemented in C (src/)
 
-; _FUN_2dd8c [$2dd8c-$2ddb6] is implemented in C (src/)
+; _LoadItemData [$2dd8c-$2ddb6] is implemented in C (src/)
 _LAB_2ddb6:
 	dc.b	'item.dat',0
 	dc.b	$00

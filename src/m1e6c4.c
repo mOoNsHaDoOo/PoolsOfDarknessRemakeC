@@ -9,7 +9,7 @@ extern volatile WORD DAT_76e88;
 
 /*
  * FUN_1e6c4   [$1e6c4, original module m1e6c4]
- * called from: FUN_1eb3e
+ * called from: RollStartingAge
  */
 WORD FUN_1e6c4(void)
 

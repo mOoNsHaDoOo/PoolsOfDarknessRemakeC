@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_21218
-	xref	_FUN_21160
+	xref	_ParseMenuHotkeys
 
 	section	text,code
 
-; _FUN_21160 [$21160-$21218] is implemented in C (src/)
+; _ParseMenuHotkeys [$21160-$21218] is implemented in C (src/)
 _LAB_21218:
 	dc.b	'%s%c',0
 	dc.b	$00

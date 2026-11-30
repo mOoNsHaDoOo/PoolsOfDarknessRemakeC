@@ -6,11 +6,11 @@
 
 	xdef	_LAB_2c378
 	xdef	_LAB_2c37f
-	xref	_FUN_2c2f0
+	xref	_LoadFrameLibrary
 
 	section	text,code
 
-; _FUN_2c2f0 [$2c2f0-$2c378] is implemented in C (src/)
+; _LoadFrameLibrary [$2c2f0-$2c378] is implemented in C (src/)
 _LAB_2c378:
 	dc.b	'%s.tlb',0
 _LAB_2c37f:

@@ -8,10 +8,10 @@
 extern __far BYTE LAB_426e6[];
 
 /*
- * FUN_426d8   [$426d8, original module m426d8]
+ * SpellFaerieFire   [$426d8, original module m426d8]
  * called from: FUN_44d32
  */
-void FUN_426d8(void)
+void SpellFaerieFire(void)
 
 {
   AffectSpellTargets(0,(LONG)LAB_426e6 /* "is highlighted" */);

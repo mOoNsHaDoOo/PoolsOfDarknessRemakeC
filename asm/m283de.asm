@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_283de
-	xref	_FUN_280e0
+	xdef	_DeleteCharacterMenu
+	xref	_IsNameInParty
 	xref	_ALV_703a2
 	xref	_ALV_70420
 	xref	_ALV_7045c
@@ -26,11 +26,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_283de   [$283de]
+; _DeleteCharacterMenu   [$283de]
 ; called from: _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_283de:
+_DeleteCharacterMenu:
 	link.w	a5,#$ffc6
 	movem.l	d2/a2-a3,-(sp)
 	move.w	#$16,-(sp)
@@ -42,7 +42,7 @@ _FUN_283de:
 	move.w	#1,-(sp)
 	pea	-8(a5)
 	pea	-4(a5)
-	jsr	_ALV_70420(a4)                     ; far call -> _FUN_35516
+	jsr	_ALV_70420(a4)                     ; far call -> _ListCharacterFiles
 	tst.l	-4(a5)
 	lea	18(sp),sp
 	beq.w	_LAB_285d4
@@ -52,7 +52,7 @@ _LAB_28426:
 	tst.l	-12(a5)
 	beq.w	_LAB_28460
 	move.l	-12(a5),-(sp)
-	jsr	_FUN_280e0
+	jsr	_IsNameInParty
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_28454
@@ -126,7 +126,7 @@ _LAB_284ca:
 	beq.w	_LAB_285b8
 	move.l	-8(a5),-(sp)
 	move.w	-56(a5),-(sp)
-	jsr	_ALV_704bc(a4)                     ; far call -> _FUN_381a2
+	jsr	_ALV_704bc(a4)                     ; far call -> _MenuEntryAt
 	movea.l	d0,a3
 	clr.l	-(sp)
 	move.w	#3,-(sp)

@@ -8,7 +8,7 @@
 	xdef	_LAB_3fc94
 	xref	_PlaySound
 	xref	_FUN_3fc0e
-	xref	_FUN_3fc3e
+	xref	_LoadMusicData
 
 	section	text,code
 
@@ -16,7 +16,7 @@
 
 ; _FUN_3fc0e [$3fc0e-$3fc3e] is implemented in C (src/)
 
-; _FUN_3fc3e [$3fc3e-$3fc90] is implemented in C (src/)
+; _LoadMusicData [$3fc3e-$3fc90] is implemented in C (src/)
 _LAB_3fc90:
 	dc.b	$50,$6f,$64,$00
 _LAB_3fc94:

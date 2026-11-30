@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_40964
+	xref	_SpellReduce
 
 	section	text,code
 
-; _FUN_40964 [$40964-$409d4] is implemented in C (src/)
+; _SpellReduce [$40964-$409d4] is implemented in C (src/)
 _LAB_409d4:
 	dc.b	'has been reduced',0
 	dc.b	$00

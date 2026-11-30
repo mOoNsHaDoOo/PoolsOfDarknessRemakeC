@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_439da
-	xref	_FUN_45db4
+	xdef	_SpellMassCharm
+	xref	_SpellDuration
 	xref	_ALV_70102
 	xref	_ALV_70120
 	xref	_ALV_70162
@@ -13,19 +13,19 @@
 	xref	_ALV_7024c
 	xref	_ALV_70282
 	xref	_CurrentPlayer
-	xref	_DAT_757ee
-	xref	_DAT_758e2
-	xref	_DAT_76c52
+	xref	_SpellTargets
+	xref	_CastingSpell
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_439da   [$439da]
+; _SpellMassCharm   [$439da]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_439da:
+_SpellMassCharm:
 	link.w	a5,#$fffc
 	movem.l	d2-d6/a2,-(sp)
 	move.b	#1,_DAT_76c53(a4)
@@ -34,21 +34,21 @@ _FUN_439da:
 	moveq	#1,d2
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	add.b	d0,d0
 	move.b	d0,d6
 	addq.w	#4,sp
 _LAB_43a02:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bhi.w	_LAB_43b16
 	tst.b	d5
 	bne.w	_LAB_43b16
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a2
 	move.l	a2,d0
 	beq.w	_LAB_43b10
@@ -102,9 +102,9 @@ _LAB_43a84:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -115,9 +115,9 @@ _LAB_43a84:
 	add.w	d0,d1
 	move.w	d1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$b,-(sp)

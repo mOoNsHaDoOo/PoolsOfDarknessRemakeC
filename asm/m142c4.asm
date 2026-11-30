@@ -5,10 +5,10 @@
 	include	"pod.i"
 
 	xdef	_CombatMove
-	xref	_FUN_146a4
+	xref	_AttackByMoving
 	xref	_CombatStep
 	xref	_CombatAttacks
-	xref	_FUN_1895c
+	xref	_CombatFlee
 	xref	_ALV_7010e
 	xref	_ALV_701da
 	xref	_ALV_7021c
@@ -94,7 +94,7 @@ _LAB_14300:
 	sub.w	2(a0),d0
 	move.w	d0,-46(a5)
 	move.w	#4,-(sp)
-	jsr	_ALV_704fe(a4)                     ; far call -> _FUN_3909a
+	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
 	move.w	#1,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	move.w	-46(a5),-(sp)
@@ -278,7 +278,7 @@ _LAB_144f0:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70750(a4)                     ; far call -> _FUN_4964e
+	jsr	_ALV_70750(a4)                     ; far call -> _ProbeCombatStep
 	tst.b	-2(a5)
 	lea	28(sp),sp
 	bls.w	_LAB_1454a
@@ -289,7 +289,7 @@ _LAB_144f0:
 	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_146a4
+	jsr	_AttackByMoving
 	lea	12(sp),sp
 	bra.w	_LAB_1465a
 _LAB_1454a:
@@ -302,7 +302,7 @@ _LAB_1454a:
 	addq.w	#6,sp
 	beq.w	_LAB_1456c
 	move.l	a2,-(sp)
-	jsr	_FUN_1895c
+	jsr	_CombatFlee
 	move.b	d0,(a3)
 	addq.w	#4,sp
 	bra.w	_LAB_14572
@@ -315,7 +315,7 @@ _LAB_14576:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705a0(a4)                     ; far call -> _FUN_3d4be
+	jsr	_ALV_705a0(a4)                     ; far call -> _IsOdd
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_145a8
@@ -394,7 +394,7 @@ _LAB_14632:
 	move.l	a2,-(sp)
 	jsr	_ALV_7010e(a4)                     ; far call -> _FUN_22822
 	move.l	a2,-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _FUN_292ca
+	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
 	tst.b	d0
 	lea	12(sp),sp
 	bne.w	_LAB_14650

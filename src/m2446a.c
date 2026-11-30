@@ -9,10 +9,10 @@ extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_76ae0;
 
 /*
- * FUN_2446a   [$2446a, original module m2446a]
- * called from: FUN_26a40
+ * SpiritualHammerEffect   [$2446a, original module m2446a]
+ * called from: InstallEffectHandlers
  */
-void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
+void SpiritualHammerEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -31,7 +31,7 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
     }
   }
   if (((BYTE)p4 != '\0') && (local_8 != (Player *)0x0)) {
-    FUN_29a92(p1,(UBYTE *)local_8);
+    DestroyItem(p1,(UBYTE *)local_8);
   }
   if ((((BYTE)p4 == '\0') && (!bVar1)) && (p1->item_count < 0x10)) {
     PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
@@ -42,7 +42,7 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
     *(UBYTE *)((LONG)local_8->readied + 0x27) = 1;
     *(UBYTE *)&local_8->turn = 0x17;
     *(UBYTE *)((LONG)&local_8->turn + 1) = 0x80;
-    FUN_29b3c(p1,local_8);
+    GiveItemCopy(p1,local_8);
     PoolFree((LONG)local_8,0x46,(UBYTE *)&DAT_76ae0);
     pPVar2 = CurrentPlayer;
     local_8 = (Player *)p1->items;
@@ -58,7 +58,7 @@ void FUN_2446a(Player *p1,WORD p2,WORD p3,WORD p4)
     }
     CurrentPlayer = p1;
     if ((local_8 != (Player *)0x0) && (p1->readied[0] == (Item *)0x0)) {
-      FUN_3212a((UBYTE *)local_8);
+      ToggleReadyItem((UBYTE *)local_8);
       *(UBYTE *)((LONG)local_8->readied + 0x29) = 1;
     }
     CurrentPlayer = pPVar2;

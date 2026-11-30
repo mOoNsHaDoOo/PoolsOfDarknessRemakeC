@@ -5,23 +5,23 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_77de2;
+extern volatile BYTE MusicEnabled;
 
 /*
- * FUN_4f036   [$4f036, original module m4e6aa_1]
- * called from: FUN_3fd28, FUN_4e376
+ * SetMusicEnabled   [$4f036, original module m4e6aa_1]
+ * called from: Beep, FUN_3fd28
  */
-void FUN_4f036(WORD p1)
+void SetMusicEnabled(WORD p1)
 
 {
   BYTE cVar1;
   
-  DAT_77de2 = (BYTE)p1;
+  MusicEnabled = (BYTE)p1;
   if ((BYTE)p1 == '\0') {
     SoundStopAll();
   }
   else {
-    cVar1 = FUN_4f008();
+    cVar1 = MusicVoicesActive();
     if (1 < cVar1) {
       FUN_5726c();
     }

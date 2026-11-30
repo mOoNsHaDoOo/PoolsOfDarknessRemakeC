@@ -9,32 +9,32 @@ extern Player * volatile DAT_74e24;
 extern volatile LONG DAT_74e2c;
 
 /*
- * FUN_35b86   [$35b86, original module m35b86]
- * called from: FUN_362b6
+ * LoadPcCharacter   [$35b86, original module m35b86]
+ * called from: LoadCharacter
  */
-void FUN_35b86(LONG p1,Player *p2)
+void LoadPcCharacter(LONG p1,Player *p2)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   strcpy((LONG)auStack_2d,p1);
   DAT_74e24 = p2;
-  LoadFromDisk(0x53,auStack_2d,0,FUN_357de);
+  LoadFromDisk(0x53,auStack_2d,0,ReadCharacterFile);
   return;
 }
 
 /*
- * FUN_35bb6   [$35bb6, original module m35b86]
- * called from: FUN_362b6
+ * LoadImportCharacter   [$35bb6, original module m35b86]
+ * called from: LoadCharacter
  */
-void FUN_35bb6(LONG p1,Player *p2)
+void LoadImportCharacter(LONG p1,Player *p2)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   DAT_74e24 = p2;
   strcpy((LONG)auStack_53,DAT_74e2c);
-  FUN_568da(auStack_53,p1);
-  LoadFromDisk(0,auStack_53,0,FUN_35bf0);
+  AppendPathPart(auStack_53,p1);
+  LoadFromDisk(0,auStack_53,0,ReadImportCharacter);
   return;
 }

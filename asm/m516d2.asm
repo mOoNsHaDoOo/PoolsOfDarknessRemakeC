@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_516e8
+	xdef	_DeleteResourceGroup
 	xdef	_LAB_51914
 	xdef	_LAB_5192e
 	xref	_FUN_516d2
-	xref	_FUN_51834
+	xref	_PurgeResourceGroup
 	xref	_CheckResourceId
 	xref	_ALV_70a20
 	xref	_ALV_70be8
-	xref	_DAT_752ba
+	xref	_ResourceGroupCount
 	xref	_DAT_752bc
 	xref	_DAT_752ec
 	xref	_ResourceIndex
@@ -23,11 +23,11 @@
 ; _FUN_516d2 [$516d2-$516e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_516e8   [$516e8]
-; called from: _FUN_51834, _ResetResources
+; _DeleteResourceGroup   [$516e8]
+; called from: _PurgeResourceGroup, _ResetResources
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_516e8:
+_DeleteResourceGroup:
 	movem.l	d2-d4,-(sp)
 	move.w	16(sp),d3
 	moveq	#0,d2
@@ -50,14 +50,14 @@ _LAB_5170c:
 	adda.w	d2,a0
 	subq.b	#1,(a0)
 _LAB_51722:
-	cmp.w	_DAT_752ba(a4),d2
+	cmp.w	_ResourceGroupCount(a4),d2
 	bge.w	_LAB_51774
 	lea	_DAT_752bc(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	cmp.w	d3,d0
 	bne.w	_LAB_5175e
-	move.w	_DAT_752ba(a4),d0
+	move.w	_ResourceGroupCount(a4),d0
 	sub.w	d2,d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
@@ -85,7 +85,7 @@ _LAB_51774:
 	addq.w	#1,d2
 	cmpi.w	#$30,d2
 	blt.w	_LAB_516f2
-	subq.w	#1,_DAT_752ba(a4)
+	subq.w	#1,_ResourceGroupCount(a4)
 	move.w	d3,d2
 	bra.w	_LAB_51816
 _LAB_51788:
@@ -142,16 +142,16 @@ _LAB_51788:
 	lea	20(sp),sp
 	addq.w	#1,d2
 _LAB_51816:
-	cmp.w	_DAT_752ba(a4),d2
+	cmp.w	_ResourceGroupCount(a4),d2
 	blt.w	_LAB_51788
-	move.w	_DAT_752ba(a4),d0
+	move.w	_ResourceGroupCount(a4),d0
 	muls.w	#$e,d0
 	lea	_DAT_752ec(a4),a0
 	clr.b	0(a0,d0.l)
 	movem.l	(sp)+,d2-d4
 	rts
 
-; _FUN_51834 [$51834-$518d4] is implemented in C (src/)
+; _PurgeResourceGroup [$51834-$518d4] is implemented in C (src/)
 
 ; _CheckResourceId [$518d4-$51914] is implemented in C (src/)
 _LAB_51914:

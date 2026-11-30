@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_1d5a8
+	xref	_IconEditorMain
 
 	section	text,code
 
-; _FUN_1d5a8 [$1d5a8-$1d942] is implemented in C (src/)
+; _IconEditorMain [$1d5a8-$1d942] is implemented in C (src/)
 _LAB_1d942:
 	dc.b	'Short ',0
 _LAB_1d949:

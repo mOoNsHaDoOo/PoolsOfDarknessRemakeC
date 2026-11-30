@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_3b898
-	xref	_FUN_3b7fc
+	xref	_GiveMoney
 
 	section	text,code
 
-; _FUN_3b7fc [$3b7fc-$3b898] is implemented in C (src/)
+; _GiveMoney [$3b7fc-$3b898] is implemented in C (src/)
 _LAB_3b898:
 	dc.b	'Overloaded',0
 	dc.b	$00

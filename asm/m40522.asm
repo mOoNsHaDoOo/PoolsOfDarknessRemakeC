@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_405b0
+	xdef	_SpellBless
 	xref	_FUN_40522
-	xref	_FUN_40524
+	xref	_ApplySpellToSide
 	xref	_ALV_705d0
 	xref	_DAT_71fac
 	xref	_CurrentPlayer
@@ -15,14 +15,14 @@
 
 ; _FUN_40522 [$40522-$40524] is implemented in C (src/)
 
-; _FUN_40524 [$40524-$405b0] is implemented in C (src/)
+; _ApplySpellToSide [$40524-$405b0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_405b0   [$405b0]
+; _SpellBless   [$405b0]
 ; called from: _FUN_44b98
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_405b0:
+_SpellBless:
 	move.l	_DAT_71fac(a4),-(sp)
 	pea	_LAB_405d4(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
@@ -32,7 +32,7 @@ _FUN_405b0:
 	move.b	95(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_40524
+	jsr	_ApplySpellToSide
 	addq.w	#6,sp
 	rts
 _LAB_405d4:

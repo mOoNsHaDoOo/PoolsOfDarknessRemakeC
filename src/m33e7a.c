@@ -31,7 +31,7 @@ void PaladinCureDisease(Player *p1)
   else {
     PlayerMessage((*(Player * *)((UBYTE *)frame_ + 4)),"is not diseased",0,0);
     cVar1 = AskYesNo("cure anyway: ");
-    FUN_29ca6();
+    ClearMessageArea();
     if (cVar1 == 1) {
       DAT_75b10 = 0;
       if (p1->cure_disease_uses != 0) {

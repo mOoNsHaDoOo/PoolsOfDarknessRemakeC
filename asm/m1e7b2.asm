@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1e7b2
-	xdef	_FUN_1eb3e
-	xdef	_FUN_1f160
-	xdef	_FUN_1f294
+	xdef	_RollAbilityScores
+	xdef	_RollStartingAge
+	xdef	_UpdateAlignmentGadgets
+	xdef	_UpdateClassGadgets
 	xdef	_FUN_1f38c
 	xdef	_FUN_1f3c4
-	xdef	_FUN_1f640
+	xdef	_DrawCreationLabels
 	xref	_FUN_1c7e4
-	xref	_FUN_1dc30
+	xref	_ApplyAbilityLimits
 	xref	_FUN_1e6c4
-	xref	_FUN_1ef0e
+	xref	_InitNewCharacterClass
 	xref	_FUN_1efec
 	xref	_FUN_1eff4
-	xref	_FUN_1f016
+	xref	_FixAlignmentForClass
 	xref	_FUN_1f23a
 	xref	_FUN_1f3ac
 	xref	_FUN_1f3b2
@@ -57,7 +57,7 @@
 	xref	_DAT_76e88
 	xref	_DAT_76e8a
 	xref	_DAT_76e8b
-	xref	_DAT_76e8c
+	xref	_NewCharacter
 	xref	_DAT_76e90
 	xref	_DAT_76e92
 	xref	_DAT_76e93
@@ -67,11 +67,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_1e7b2   [$1e7b2]
-; called from: _FUN_1eb3e
+; _RollAbilityScores   [$1e7b2]
+; called from: _RollStartingAge
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_1e7b2:
+_RollAbilityScores:
 	link.w	a5,#$ffd4
 	movem.l	d2-d7/a2,-(sp)
 	movea.l	8(a5),a2
@@ -204,7 +204,7 @@ _LAB_1e8a8:
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_1dc30
+	jsr	_ApplyAbilityLimits
 	move.b	d3,d0
 	ext.w	d0
 	ext.l	d0
@@ -223,7 +223,7 @@ _LAB_1e8de:
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_703d2(a4)                     ; far call -> _FUN_312d2
+	jsr	_ALV_703d2(a4)                     ; far call -> _PrintAbilityScore
 	addq.w	#4,sp
 	addq.b	#1,d3
 _LAB_1e8ee:
@@ -256,7 +256,7 @@ _LAB_1e92e:
 _LAB_1e948:
 	move.b	#2,361(a2)
 	move.l	a2,-(sp)
-	jsr	_ALV_707bc(a4)                     ; far call -> _FUN_4c462
+	jsr	_ALV_707bc(a4)                     ; far call -> _ComputeClericSpells
 	move.b	#1,_DAT_757a2(a4)
 	addq.w	#4,sp
 	bra.w	_LAB_1e9d0
@@ -325,7 +325,7 @@ _LAB_1e9e4:
 	move.w	d0,-(sp)
 	move.w	#$ff,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7041a(a4)                     ; far call -> _FUN_3430c
+	jsr	_ALV_7041a(a4)                     ; far call -> _AdjustLevelHitPoints
 	movea.l	_GameVars(a4),a0
 	move.b	48(a0),-1(a5)
 	movea.l	_GameVars(a4),a0
@@ -426,11 +426,11 @@ _LAB_1eb3c:
 	dc.b	$20,$00
 
 ;----------------------------------------------------------------------
-; _FUN_1eb3e   [$1eb3e]
-; called from: _FUN_1fc9a
+; _RollStartingAge   [$1eb3e]
+; called from: _CreateCharacter
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_1eb3e:
+_RollStartingAge:
 	movem.l	d2/a2,-(sp)
 	movea.l	12(sp),a2
 	cmpi.b	#6,89(a2)
@@ -710,7 +710,7 @@ _LAB_1ee78:
 	move.l	a2,_CurrentPlayer(a4)
 	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	move.l	a2,-(sp)
-	jsr	_FUN_1e7b2(pc)
+	jsr	_RollAbilityScores(pc)
 	addq.w	#4,sp
 _LAB_1ee88:
 	jsr	_FUN_1e6c4
@@ -718,7 +718,7 @@ _LAB_1ee88:
 	bne.w	_LAB_1eeac
 	move.w	#1,-(sp)
 	jsr	_FUN_1c7e4
-	jsr	_ALV_70528(a4)                     ; far call -> _FUN_3b170
+	jsr	_ALV_70528(a4)                     ; far call -> _ModifyCharacter
 	clr.w	-(sp)
 	jsr	_FUN_1c7e4
 	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
@@ -727,7 +727,7 @@ _LAB_1eeac:
 	cmpi.w	#1,_DAT_76e88(a4)
 	bne.w	_LAB_1eec0
 	move.l	a2,-(sp)
-	jsr	_FUN_1e7b2(pc)
+	jsr	_RollAbilityScores(pc)
 	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
 	addq.w	#4,sp
 _LAB_1eec0:
@@ -764,24 +764,24 @@ _LAB_1eefe:
 	moveq	#1,d0
 	bra.w	_LAB_1eed8
 
-; _FUN_1ef0e [$1ef0e-$1efec] is implemented in C (src/)
+; _InitNewCharacterClass [$1ef0e-$1efec] is implemented in C (src/)
 
 ; _FUN_1efec [$1efec-$1eff4] is implemented in C (src/)
 
 ; _FUN_1eff4 [$1eff4-$1f016] is implemented in C (src/)
 
-; _FUN_1f016 [$1f016-$1f160] is implemented in C (src/)
+; _FixAlignmentForClass [$1f016-$1f160] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1f160   [$1f160]
+; _UpdateAlignmentGadgets   [$1f160]
 ; called from: _FUN_1f38c, _FUN_1f3c4
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1f160:
+_UpdateAlignmentGadgets:
 	movem.l	d2-d4,-(sp)
 	moveq	#0,d0
 	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
 	add.w	d1,d0
@@ -806,11 +806,11 @@ _LAB_1f190:
 	move.b	d2,d1
 	add.w	d1,d0
 	addi.w	#$fffc,d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	d0,93(a0)
 	moveq	#0,d0
 	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
 	add.w	d1,d0
@@ -820,7 +820,7 @@ _LAB_1f190:
 	ext.l	d1
 	add.l	d1,d0
 	lea	_DAT_7123e(a4),a0
-	movea.l	_DAT_76e8c(a4),a1
+	movea.l	_NewCharacter(a4),a1
 	move.b	1(a0,d0.l),d0
 	cmp.b	93(a1),d0
 	bne.w	_LAB_1f1e6
@@ -866,17 +866,17 @@ _LAB_1f22c:
 ; _FUN_1f23a [$1f23a-$1f294] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1f294   [$1f294]
-; called from: _FUN_1f6ca
+; _UpdateClassGadgets   [$1f294]
+; called from: _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1f294:
+_UpdateClassGadgets:
 	movem.l	d2-d6,-(sp)
 	move.w	_DAT_749be(a4),d0
 	addi.w	#$ffff,d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	d0,88(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	88(a0),d0
 	ext.w	d0
 	muls.w	#$e,d0
@@ -891,7 +891,7 @@ _LAB_1f2cc:
 	clr.b	_DAT_757a2(a4)
 	bra.w	_LAB_1f30a
 _LAB_1f2d2:
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	88(a0),d0
 	ext.w	d0
 	muls.w	#$e,d0
@@ -972,12 +972,12 @@ _LAB_1f382:
 
 ;----------------------------------------------------------------------
 ; _FUN_1f38c   [$1f38c]
-; called from: _FUN_1f6ca
+; called from: _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1f38c:
-	jsr	_FUN_1f160(pc)
-	jsr	_FUN_1f016
+	jsr	_UpdateAlignmentGadgets(pc)
+	jsr	_FixAlignmentForClass
 	move.w	_DAT_749ba(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$20,-(sp)
@@ -992,13 +992,13 @@ _FUN_1f38c:
 
 ;----------------------------------------------------------------------
 ; _FUN_1f3c4   [$1f3c4]
-; called from: _FUN_1f6ca
+; called from: _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1f3c4:
 	move.w	_DAT_749b6(a4),d0
 	addi.w	#$ffff,d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	d0,89(a0)
 	move.w	_DAT_749b6(a4),d0
 	addi.w	#$ffff,d0
@@ -1068,7 +1068,7 @@ _LAB_1f490	equ	_LAB_1f48e+2
 _LAB_1f492:
 	moveq	#0,d0
 	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
 	add.w	d1,d0
@@ -1093,11 +1093,11 @@ _LAB_1f4c6:
 	move.b	_DAT_76e93(a4),d1
 	add.w	d1,d0
 	addi.w	#$fffc,d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	d0,93(a0)
 	moveq	#0,d0
 	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
 	add.w	d1,d0
@@ -1107,7 +1107,7 @@ _LAB_1f4c6:
 	ext.l	d1
 	add.l	d1,d0
 	lea	_DAT_7123e(a4),a0
-	movea.l	_DAT_76e8c(a4),a1
+	movea.l	_NewCharacter(a4),a1
 	move.b	1(a0,d0.l),d0
 	cmp.b	93(a1),d0
 	bne.w	_LAB_1f522
@@ -1134,7 +1134,7 @@ _LAB_1f550:
 	addi.b	#$ff,_DAT_76e93(a4)
 	tst.b	_DAT_76e92(a4)
 	beq.w	_LAB_1f564
-	jsr	_FUN_1f016
+	jsr	_FixAlignmentForClass
 	bra.w	_LAB_1f616
 _LAB_1f564:
 	clr.b	_DAT_76e94(a4)
@@ -1152,11 +1152,11 @@ _LAB_1f576:
 	add.l	d1,d0
 	add.w	_DAT_749ba(a4),d0
 	addi.w	#$fffc,d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	d0,93(a0)
 	moveq	#0,d0
 	move.b	_DAT_70e26(a4),d0
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
 	add.w	d1,d0
@@ -1166,7 +1166,7 @@ _LAB_1f576:
 	ext.l	d1
 	add.l	d1,d0
 	lea	_DAT_7123e(a4),a0
-	movea.l	_DAT_76e8c(a4),a1
+	movea.l	_NewCharacter(a4),a1
 	move.b	1(a0,d0.l),d0
 	cmp.b	93(a1),d0
 	bne.w	_LAB_1f5cc
@@ -1200,7 +1200,7 @@ _LAB_1f5fa:
 _LAB_1f612:
 	jsr	_FUN_1f23a
 _LAB_1f616:
-	jsr	_FUN_1f160(pc)
+	jsr	_UpdateAlignmentGadgets(pc)
 	move.w	_DAT_749bc(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$1c,-(sp)
@@ -1213,12 +1213,12 @@ _LAB_1f616:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_1f640   [$1f640]
-; called from: _FUN_1f6ca
+; _DrawCreationLabels   [$1f640]
+; called from: _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1f640:
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+_DrawCreationLabels:
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	pea	_LAB_1f69a(pc)
 	move.w	_DAT_749b4(a4),-(sp)
 	move.w	#$1f46,-(sp)

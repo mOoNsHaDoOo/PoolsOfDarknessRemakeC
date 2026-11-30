@@ -5,39 +5,39 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_76c52;
+extern volatile UBYTE CastingSpell;
+extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_40668;
 extern __far BYTE LAB_40688[];
+extern volatile BYTE SpellTargetCount;
 
 /*
- * FUN_40606   [$40606, original module m40606]
+ * SpellCureLightWounds   [$40606, original module m40606]
  * called from: FUN_44b98
  */
-void FUN_40606(void)
+void SpellCureLightWounds(void)
 
 {
   WORD p2;
   BYTE cVar1;
   WORD p3;
   
-  if (DAT_76c52 != '\0') {
+  if (SpellTargetCount != '\0') {
     p3 = 0;
     p2 = RollDice(1,8);
-    cVar1 = HealPlayer(DAT_757f2,p2,p3);
+    cVar1 = HealPlayer(FirstSpellTarget,p2,p3);
     if (cVar1 != '\0') {
-      FUN_2a7be(DAT_757f2);
+      ReportHealing(FirstSpellTarget);
     }
   }
   return;
 }
 
 /*
- * FUN_4063a   [$4063a, original module m40606]
+ * SpellCauseLightWounds   [$4063a, original module m40606]
  * called from: FUN_44b98
  */
-void FUN_4063a(void)
+void SpellCauseLightWounds(void)
 
 {
   WORD p4;
@@ -46,18 +46,18 @@ void FUN_4063a(void)
   
   p6 = &LAB_40668;
   p5 = 8;
-  p4 = FUN_22f82(1,8);
-  FUN_45e88((UWORD)DAT_758e2,0,0,p4,p5,(LONG)p6);
+  p4 = RollDamageDice(1,8);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,p4,p5,(LONG)p6);
   return;
 }
 
 /*
- * FUN_4066a   [$4066a, original module m40606]
+ * SpellDetection   [$4066a, original module m40606]
  * called from: FUN_44b98, FUN_44d32
  */
-void FUN_4066a(void)
+void SpellDetection(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40688 /* "is affected" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40688 /* "is affected" */);
   return;
 }

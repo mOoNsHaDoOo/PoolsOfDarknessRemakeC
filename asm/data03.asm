@@ -49,76 +49,76 @@
 	xdef	_ALV_70588
 	xdef	_ALV_70594
 	xdef	_ALV_7059a
-	xref	_FUN_3643e
+	xref	_SaveCharacter
 	xref	_ReadMonsterRecord
-	xref	_FUN_36856
-	xref	_FUN_36d62
+	xref	_AddNpcToParty
+	xref	_LoadGameFromWhere
 	xref	_ChooseSaveSlot
 	xref	_AddToParty
 	xref	_FUN_37432
-	xref	_FUN_37446
-	xref	_FUN_37490
-	xref	_FUN_374da
-	xref	_FUN_37608
-	xref	_FUN_3766e
+	xref	_LoadVaultFile
+	xref	_SaveVaultFile
+	xref	_SignOf
+	xref	_LineInit
+	xref	_LineStep
 	xref	_LineOfSight
-	xref	_FUN_378f4
+	xref	_InFrontArc
 	xref	_FindInArea
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
 	xref	_FUN_38160
 	xref	_FUN_38174
 	xref	_FUN_3817c
-	xref	_FUN_38184
-	xref	_FUN_3818c
-	xref	_FUN_381a2
+	xref	_SetChosenPlayer
+	xref	_GetChosenPlayer
+	xref	_MenuEntryAt
 	xref	_ClearStatusLine
 	xref	_FUN_38244
 	xref	_FUN_38276
 	xref	_AskYesNo
 	xref	_FUN_38396
 	xref	_FUN_383a4
-	xref	_FUN_383c8
-	xref	_FUN_38438
+	xref	_MenuAlloc
+	xref	_MenuFree
 	xref	_FUN_3896e
 	xref	_FUN_38a7c
-	xref	_FUN_3909a
+	xref	_SetMenuMode
 	xref	_FUN_3920c
 	xref	_FUN_394a8
 	xref	_FUN_395e0
 	xref	_WaitContinue
 	xref	_ChooseMenu
 	xref	_ListMenu
-	xref	_FUN_3b170
-	xref	_FUN_3b4f8
-	xref	_FUN_3b63e
-	xref	_FUN_3b7fc
-	xref	_FUN_3b8a4
-	xref	_FUN_3bcbe
-	xref	_FUN_3bdf0
-	xref	_FUN_3c0d2
+	xref	_ModifyCharacter
+	xref	_WouldBeOverloaded
+	xref	_InputAmount
+	xref	_GiveMoney
+	xref	_PoolPartyMoney
+	xref	_DropMoney
+	xref	_ParseCoinType
+	xref	_TreasureAvailable
 	xref	_ExploreMenu
 	xref	_DoMoveForward
-	xref	_FUN_3cfc4
+	xref	_DrawOverlandParty
 	xref	_FUN_3d068
 	xref	_AbsByte
 	xref	_FUN_3d098
 	xref	_IntToText
-	xref	_FUN_3d0d0
+	xref	_SubString
 	xref	_StrLength
-	xref	_FUN_3d2ae
+	xref	_DeleteChars
 	xref	_PoolAlloc
 	xref	_PoolFree
 
 	section	__MERGED,data
 _ALV_70438:
-	jmp	_FUN_3643e
+	jmp	_SaveCharacter
 _ALV_7043e:
 	jmp	_ReadMonsterRecord
 _ALV_70444:
-	jmp	_FUN_36856
+	jmp	_AddNpcToParty
 _ALV_7044a:
-	jmp	_FUN_36d62
+	jmp	_LoadGameFromWhere
 _ALV_70450:
 	jmp	_ChooseSaveSlot
 _ALV_70456:
@@ -126,19 +126,19 @@ _ALV_70456:
 _ALV_7045c:
 	jmp	_FUN_37432
 _ALV_70462:
-	jmp	_FUN_37446
+	jmp	_LoadVaultFile
 _ALV_70468:
-	jmp	_FUN_37490
+	jmp	_SaveVaultFile
 _ALV_7046e:
-	jmp	_FUN_374da
+	jmp	_SignOf
 _ALV_70474:
-	jmp	_FUN_37608
+	jmp	_LineInit
 _ALV_7047a:
-	jmp	_FUN_3766e
+	jmp	_LineStep
 _ALV_70480:
 	jmp	_LineOfSight
 _ALV_70486:
-	jmp	_FUN_378f4
+	jmp	_InFrontArc
 _ALV_7048c:
 	jmp	_FindInArea
 _ALV_70492:
@@ -152,11 +152,11 @@ _ALV_704a4:
 _ALV_704aa:
 	jmp	_FUN_3817c
 _ALV_704b0:
-	jmp	_FUN_38184
+	jmp	_SetChosenPlayer
 _ALV_704b6:
-	jmp	_FUN_3818c
+	jmp	_GetChosenPlayer
 _ALV_704bc:
-	jmp	_FUN_381a2
+	jmp	_MenuEntryAt
 _ALV_704c2:
 	jmp	_ClearStatusLine
 _ALV_704c8:
@@ -170,15 +170,15 @@ _ALV_704da:
 _ALV_704e0:
 	jmp	_FUN_383a4
 _ALV_704e6:
-	jmp	_FUN_383c8
+	jmp	_MenuAlloc
 _ALV_704ec:
-	jmp	_FUN_38438
+	jmp	_MenuFree
 _ALV_704f2:
 	jmp	_FUN_3896e
 _ALV_704f8:
 	jmp	_FUN_38a7c
 _ALV_704fe:
-	jmp	_FUN_3909a
+	jmp	_SetMenuMode
 _ALV_70504:
 	jmp	_FUN_3920c
 _ALV_7050a:
@@ -192,27 +192,27 @@ _ALV_7051c:
 _ALV_70522:
 	jmp	_ListMenu
 _ALV_70528:
-	jmp	_FUN_3b170
+	jmp	_ModifyCharacter
 _ALV_7052e:
-	jmp	_FUN_3b4f8
+	jmp	_WouldBeOverloaded
 _ALV_70534:
-	jmp	_FUN_3b63e
+	jmp	_InputAmount
 _ALV_7053a:
-	jmp	_FUN_3b7fc
+	jmp	_GiveMoney
 _ALV_70540:
-	jmp	_FUN_3b8a4
+	jmp	_PoolPartyMoney
 _ALV_70546:
-	jmp	_FUN_3bcbe
+	jmp	_DropMoney
 _ALV_7054c:
-	jmp	_FUN_3bdf0
+	jmp	_ParseCoinType
 _ALV_70552:
-	jmp	_FUN_3c0d2
+	jmp	_TreasureAvailable
 _ALV_70558:
 	jmp	_ExploreMenu
 _ALV_7055e:
 	jmp	_DoMoveForward
 _ALV_70564:
-	jmp	_FUN_3cfc4
+	jmp	_DrawOverlandParty
 _ALV_7056a:
 	jmp	_FUN_3d068
 _ALV_70570:
@@ -222,11 +222,11 @@ _ALV_70576:
 _ALV_7057c:
 	jmp	_IntToText
 _ALV_70582:
-	jmp	_FUN_3d0d0
+	jmp	_SubString
 _ALV_70588:
 	jmp	_StrLength
 _ALV_7058e:
-	jmp	_FUN_3d2ae
+	jmp	_DeleteChars
 _ALV_70594:
 	jmp	_PoolAlloc
 _ALV_7059a:

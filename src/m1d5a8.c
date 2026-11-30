@@ -16,10 +16,10 @@ extern volatile UWORD DAT_76e84;
 extern volatile UWORD DAT_76e86;
 
 /*
- * FUN_1d5a8   [$1d5a8, original module m1d5a8]
- * called from: FUN_1d9a4
+ * IconEditorMain   [$1d5a8, original module m1d5a8]
+ * called from: EditCombatIcon
  */
-BYTE FUN_1d5a8(void)
+BYTE IconEditorMain(void)
 
 {
   DAT_749b0 = 1;
@@ -35,9 +35,9 @@ BYTE FUN_1d5a8(void)
   }
   DAT_74994 = '\0';
   DAT_7499e = 10;
-  FUN_1d248();
+  DrawIconEditor();
   FUN_1cef8();
-  FUN_1c7f4(1,2);
+  DrawIconPreview(1,2);
   FUN_38a7c();
   BeginGadgets();
   AddUiGadget(2);

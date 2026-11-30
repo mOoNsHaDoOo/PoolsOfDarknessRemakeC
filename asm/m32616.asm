@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3264e
+	xdef	_JoinItems
 	xref	_FUN_32616
 	xref	_ALV_701b6
 	xref	_ALV_70210
@@ -20,11 +20,11 @@
 ; _FUN_32616 [$32616-$3264e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3264e   [$3264e]
-; called from: $703f2, _DropItemToVault, _FUN_3f3a0
+; _JoinItems   [$3264e]
+; called from: $703f2, _AddItemToPlayer, _DropItemToVault
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3264e:
+_JoinItems:
 	movem.l	d2-d6/a2-a3,-(sp)
 	movea.l	32(sp),a3
 	cmpi.b	#$27,46(a3)
@@ -228,7 +228,7 @@ _LAB_3288e:
 	clr.l	66(a2)
 	move.l	a2,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	addq.w	#8,sp
 _LAB_328ae:
 	movea.l	d4,a2
@@ -294,7 +294,7 @@ _LAB_328d8:
 	add.b	58(a2),d3
 	move.l	a2,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	addq.w	#8,sp
 	bra.w	_LAB_329be
 _LAB_32986:

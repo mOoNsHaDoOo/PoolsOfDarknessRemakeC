@@ -7,7 +7,6 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE DAT_70e5b;
 extern volatile UBYTE DAT_762a1;
-extern volatile BYTE DAT_76952;
 extern volatile UWORD DAT_775a2;
 extern volatile BYTE DAT_77900;
 extern volatile UBYTE DAT_77901;
@@ -15,12 +14,13 @@ extern volatile UBYTE DAT_77902;
 extern volatile BYTE DAT_77903;
 extern volatile UBYTE DAT_77904;
 extern volatile GameVars * GameVars;
+extern volatile BYTE HitRollValue;
 
 /*
- * FUN_22cee   [$22cee, original module m22cee]
+ * EclAttackHits   [$22cee, original module m22cee]
  * called from: EclDamage
  */
-BYTE FUN_22cee(Player *p1,WORD p2)
+BYTE EclAttackHits(Player *p1,WORD p2)
 
 {
   WORD iVar1;
@@ -29,15 +29,15 @@ BYTE FUN_22cee(Player *p1,WORD p2)
   
   bVar2 = false;
   sVar3 = RollDice(1,0x14);
-  DAT_76952 = (BYTE)sVar3;
-  if (1 < DAT_76952) {
-    DAT_77900 = 0x10 < DAT_76952;
-    if (DAT_76952 == 0x14) {
-      DAT_76952 = 'd';
+  HitRollValue = (BYTE)sVar3;
+  if (1 < HitRollValue) {
+    DAT_77900 = 0x10 < HitRollValue;
+    if (HitRollValue == 0x14) {
+      HitRollValue = 'd';
     }
     TriggerEvent(0x10,(UBYTE *)&p1);
-    if (-1 < DAT_76952) {
-      iVar1 = (p2 & 0xffU) + (WORD)DAT_76952;
+    if (-1 < HitRollValue) {
+      iVar1 = (p2 & 0xffU) + (WORD)HitRollValue;
       bVar2 = (WORD)(UWORD)p1->armor_class < iVar1;
       if ((DAT_77900 == '\0') || (iVar1 <= (WORD)(UWORD)p1->armor_class)) {
         DAT_77900 = '\0';
@@ -51,10 +51,10 @@ BYTE FUN_22cee(Player *p1,WORD p2)
 }
 
 /*
- * FUN_22d80   [$22d80, original module m22cee]
- * called from: FUN_43b38, FUN_45e88, ResolveAttack
+ * AttackRoll   [$22d80, original module m22cee]
+ * called from: ApplySpellToTargets, ResolveAttack, SpellIrresistibleDance
  */
-BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
+BYTE AttackRoll(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -65,13 +65,13 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
   
   bVar2 = false;
   cVar5 = '\0';
-  FUN_230be(p1);
+  RemoveInvisibility(p1);
   sVar3 = RollDice(1,0x14);
-  DAT_76952 = (BYTE)sVar3;
-  if (1 < DAT_76952) {
-    DAT_77900 = 0x10 < DAT_76952;
-    if (DAT_76952 == 0x14) {
-      DAT_76952 = 'd';
+  HitRollValue = (BYTE)sVar3;
+  if (1 < HitRollValue) {
+    DAT_77900 = 0x10 < HitRollValue;
+    if (HitRollValue == 0x14) {
+      HitRollValue = 'd';
     }
     TriggerEvent(10,(UBYTE *)&p1);
     TriggerEvent(0x10,(UBYTE *)&p2);
@@ -98,8 +98,8 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
     else {
       bVar4 = GameVars->unk_001;
     }
-    if ((-1 < DAT_76952) &&
-       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)(BYTE)bVar4 + (UWORD)p1->thac0 + (WORD)DAT_76952))) {
+    if ((-1 < HitRollValue) &&
+       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)(BYTE)bVar4 + (UWORD)p1->thac0 + (WORD)HitRollValue))) {
       bVar2 = true;
       cVar5 = 1;
     }
@@ -115,7 +115,7 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * SavingThrow   [$22e88, original module m22cee]
- * called from: AffectSpellTargets, BreathPoison, ConfusionEffect, EclDamage, FUN_22822, FUN_23f46, FUN_247b8, FUN_2529a ...
+ * called from: AffectSpellTargets, ApplySpellToTargets, BoltHitCell, BreathPoison, BreathWeapon, ConfusionEffect, DispelEvilEffect, EclDamage ...
  */
 BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 
@@ -149,10 +149,10 @@ BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_22f82   [$22f82, original module m22cee]
- * called from: FUN_17f1c, FUN_22822, FUN_256e4, FUN_26174, FUN_262f6, FUN_26932, FUN_4063a, FUN_40a2c ...
+ * RollDamageDice   [$22f82, original module m22cee]
+ * called from: AttackDamage, BreathWeapon, EffectFireTouch, FUN_22822, FUN_256e4, FUN_26174, FUN_262f6, MonsterRayAttack ...
  */
-WORD FUN_22f82(WORD p1,WORD p2)
+WORD RollDamageDice(WORD p1,WORD p2)
 
 {
   UWORD uVar1;
@@ -164,7 +164,7 @@ WORD FUN_22f82(WORD p1,WORD p2)
 
 /*
  * AddEffect   [$22fac, original module m22cee]
- * called from: ApplySpellEffect, FUN_1da82, FUN_1e524, FUN_22822, FUN_233ac, FUN_23fd0, FUN_24d2a, FUN_24da8 ...
+ * called from: ApplyRaceTraits, ApplySpellEffect, EffectFireHeals, FUN_22822, FUN_23fd0, FUN_269f2, HitPointDrainEffect, InvisibilityRingEffect ...
  */
 void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -190,10 +190,10 @@ void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_23026   [$23026, original module m22cee]
- * called from: FUN_1895c, ForceFlee, TurnUndead
+ * LeaveCombat   [$23026, original module m22cee]
+ * called from: CombatFlee, ForceFlee, TurnUndead
  */
-void FUN_23026(Player *p1,WORD p2,LONG p3)
+void LeaveCombat(Player *p1,WORD p2,LONG p3)
 
 {
   UBYTE bVar1;
@@ -214,17 +214,17 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
     RebuildOccupancy();
     cVar2 = ResetCombatTurn(p1);
     if (cVar2 != '\0') {
-      FUN_230fc(p1);
+      DropEffects(p1);
     }
   }
   return;
 }
 
 /*
- * FUN_230be   [$230be, original module m22cee]
- * called from: CastSpell, FUN_22d80, ResolveAttack
+ * RemoveInvisibility   [$230be, original module m22cee]
+ * called from: AttackRoll, CastSpell, ResolveAttack
  */
-void FUN_230be(Player *p1)
+void RemoveInvisibility(Player *p1)
 
 {
   BYTE cVar1;
@@ -239,10 +239,10 @@ void FUN_230be(Player *p1)
 }
 
 /*
- * FUN_230fc   [$230fc, original module m22cee]
- * called from: DamagePlayer, DealDamage, FUN_1349a, FUN_23026, KnockOut
+ * DropEffects   [$230fc, original module m22cee]
+ * called from: DamagePlayer, DealDamage, EndCombatCleanup, KnockOut, LeaveCombat
  */
-void FUN_230fc(Player *p1)
+void DropEffects(Player *p1)
 
 {
   BYTE cVar1;
@@ -261,7 +261,7 @@ void FUN_230fc(Player *p1)
 
 /*
  * CureEffect   [$2315a, original module m22cee]
- * called from: FUN_412e0, FUN_4134a, FUN_4146e, FUN_41aaa, FUN_41fba, RemoveCurse
+ * called from: CounterEffectOnSide, FUN_412e0, PotionOfSpeed, RemoveCurse, SpellCureBlindness, SpellHeal
  */
 BYTE CureEffect(Player *p1,WORD p2)
 

@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3cfc4
+	xdef	_DrawOverlandParty
 	xdef	_AbsByte
 	xdef	_FUN_3d098
 	xdef	_LAB_3d0cc
 	xdef	_StrLength
 	xdef	_LAB_3d3be
 	xdef	_LAB_3d3dd
-	xref	_FUN_3d030
+	xref	_EraseOverlandParty
 	xref	_FUN_3d068
 	xref	_IntToText
-	xref	_FUN_3d0d0
+	xref	_SubString
 	xref	_FUN_3d116
 	xref	_FUN_3d146
 	xref	_FUN_3d1d2
-	xref	_FUN_3d262
-	xref	_FUN_3d2ae
+	xref	_InsertString
+	xref	_DeleteChars
 	xref	_PoolAlloc
 	xref	_ALV_70348
 	xref	_ALV_70906
@@ -29,11 +29,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3cfc4   [$3cfc4]
-; called from: $70566, _EclCombat, _EclProgram, _FUN_2e46a, _FUN_2f792, _MoveOverland
+; _DrawOverlandParty   [$3cfc4]
+; called from: $70566, _EclCampMenu, _EclCombat, _EclProgram, _MoveOverland, _ShowEventPicture
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3cfc4:
+_DrawOverlandParty:
 	move.w	#4,-(sp)
 	move.w	#4,-(sp)
 	movea.l	_GameVars(a4),a0
@@ -71,7 +71,7 @@ _FUN_3cfc4:
 	lea	16(sp),sp
 	rts
 
-; _FUN_3d030 [$3d030-$3d068] is implemented in C (src/)
+; _EraseOverlandParty [$3d030-$3d068] is implemented in C (src/)
 
 ; _FUN_3d068 [$3d068-$3d07a] is implemented in C (src/)
 
@@ -98,7 +98,7 @@ _LAB_3d08e:
 
 ;----------------------------------------------------------------------
 ; _FUN_3d098   [$3d098]
-; called from: $70578, _FUN_11d14
+; called from: $70578, _ComputeCureTime
 ; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d098:
@@ -120,11 +120,11 @@ _LAB_3d0ae:
 _LAB_3d0cc:
 	dc.b	$25,$64,$00,$00
 
-; _FUN_3d0d0 [$3d0d0-$3d10a] is implemented in C (src/)
+; _SubString [$3d0d0-$3d10a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _StrLength   [$3d10a]
-; called from: $7058a, _AskLoseScrollSpells, _CastSpellMessage, _ChooseCoinType, _ChooseSpell, _DropItemToVault, _FUN_20e64, _FUN_21160 ...
+; called from: $7058a, _AskLoseScrollSpells, _BuildMenuHotkeys, _CastSpellMessage, _ChooseCoinType, _ChooseSpell, _DecodeJournalWord, _DropItemToVault ...
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _StrLength:
@@ -139,9 +139,9 @@ _StrLength:
 
 ; _FUN_3d1d2 [$3d1d2-$3d262] is implemented in C (src/)
 
-; _FUN_3d262 [$3d262-$3d2ae] is implemented in C (src/)
+; _InsertString [$3d262-$3d2ae] is implemented in C (src/)
 
-; _FUN_3d2ae [$3d2ae-$3d302] is implemented in C (src/)
+; _DeleteChars [$3d2ae-$3d302] is implemented in C (src/)
 
 ; _PoolAlloc [$3d302-$3d3be] is implemented in C (src/)
 _LAB_3d3be:

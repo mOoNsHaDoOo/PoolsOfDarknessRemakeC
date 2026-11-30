@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_42134
+	xref	_ElixirOfYouth
 
 	section	text,code
 
-; _FUN_42134 [$42134-$42198] is implemented in C (src/)
+; _ElixirOfYouth [$42134-$42198] is implemented in C (src/)
 _LAB_42198:
 	dc.b	'is now 18 years old',0
 _LAB_421ac:

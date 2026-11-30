@@ -12,7 +12,7 @@ extern __far BYTE LAB_58d4e[];
 
 /*
  * GadgetMessage   [$58cf0, original module m58a8a]
- * called from: FUN_1c892, FUN_1cbb6, FUN_1cf8c, FUN_1f160, FUN_1f294, FUN_1f38c, FUN_1f3c4, FUN_27724 ...
+ * called from: BodyGridClick, FUN_1cf8c, FUN_1f38c, FUN_1f3c4, FUN_27724, FUN_278cc, FUN_387da, FUN_388ac ...
  */
 void GadgetMessage(WORD p1,WORD p2,WORD p3,WORD p4)
 

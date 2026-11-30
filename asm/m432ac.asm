@@ -4,23 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_432ac
-	xref	_FUN_45db4
+	xdef	_SpellProtectionFromFire
+	xref	_SpellDuration
 	xref	_ALV_70162
 	xref	_ALV_70282
 	xref	_ALV_707ec
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_432ac   [$432ac]
+; _SpellProtectionFromFire   [$432ac]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_432ac:
+_SpellProtectionFromFire:
 	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
+	movea.l	_FirstSpellTarget(a4),a2
 	move.l	a2,d0
 	beq.w	_LAB_4332c
 	move.w	#4,-(sp)
@@ -35,7 +35,7 @@ _FUN_432ac:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$6d,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -59,7 +59,7 @@ _LAB_432f6:
 	move.b	d0,d1
 	move.w	d1,-(sp)
 	move.w	#$6d,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$14,-(sp)

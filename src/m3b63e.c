@@ -9,10 +9,10 @@ extern __far BYTE LAB_3b7f4[];
 extern __far BYTE LAB_3b7f7[];
 
 /*
- * FUN_3b63e   [$3b63e, original module m3b63e]
+ * InputAmount   [$3b63e, original module m3b63e]
  * called from: ChooseCoinType, TakeMoney, TradeMoney
  */
-WORD FUN_3b63e(LONG p1,UBYTE *p2,WORD p3)
+WORD InputAmount(LONG p1,UBYTE *p2,WORD p3)
 
 {
     LONG frame_[11];   /* original stack frame: local_1c=-$1c, sStack_1a=-$1a, auStack_18=-$18, local_16=-$16, local_12=-$12, auStack_b=-$b */
@@ -36,7 +36,7 @@ WORD FUN_3b63e(LONG p1,UBYTE *p2,WORD p3)
       sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 10)));
       if (0 < sVar2) {
         sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 10)));
-        p2_00 = FUN_3d0d0((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),1,sVar2 + -1);
+        p2_00 = SubString((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),1,sVar2 + -1);
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),p2_00);
         bVar4--;
         FUN_2d0e4((UWORD)bVar4,0x18,0,1);

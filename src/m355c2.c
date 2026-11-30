@@ -15,10 +15,10 @@ extern __far BYTE LAB_35780[];
 extern __far BYTE LAB_35788[];
 
 /*
- * FUN_355c2   [$355c2, original module m355c2]
- * called from: AddCharacterMenu, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_1cef8, FUN_1cf34, FUN_1d06e ...
+ * LoadCharacterIcon   [$355c2, original module m355c2]
+ * called from: AddCharacterMenu, BodyGridClick, DrawBodyChoices, DrawHeadChoices, EditCombatIcon, FUN_1cef8, HeadGridClick, LoadImportParty ...
  */
-void FUN_355c2(WORD p1)
+void LoadCharacterIcon(WORD p1)
 
 {
   UBYTE *puVar1;

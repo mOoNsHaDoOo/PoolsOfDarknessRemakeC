@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_575e0
-	xdef	_FUN_57678
+	xdef	_PlaySampleRepeat
+	xdef	_PlaySample
 	xdef	_DrawGadgetFrame
 	xdef	_GadgetDefaultHandler
 	xdef	_GadgetHandler1
 	xref	_FUN_56ed0
-	xref	_FUN_57486
-	xref	_FUN_574f8
-	xref	_FUN_5750c
-	xref	_FUN_57534
-	xref	_FUN_57542
-	xref	_FUN_57648
-	xref	_FUN_57710
+	xref	_StartAudioIO
+	xref	_AllocSampleBuffer
+	xref	_FreeSampleBuffer
+	xref	_SetSampleLibrary
+	xref	_PlaySampleAtRate
+	xref	_PlaySampleTimes
+	xref	_HotkeyMatches
 	xref	_LAB_580a6
 	xref	_WaitIO
 	xref	_ALV_70864
@@ -47,21 +47,21 @@
 
 	section	text,code
 
-; _FUN_574f8 [$574f8-$5750c] is implemented in C (src/)
+; _AllocSampleBuffer [$574f8-$5750c] is implemented in C (src/)
 
-; _FUN_5750c [$5750c-$57534] is implemented in C (src/)
+; _FreeSampleBuffer [$5750c-$57534] is implemented in C (src/)
 
-; _FUN_57534 [$57534-$57542] is implemented in C (src/)
+; _SetSampleLibrary [$57534-$57542] is implemented in C (src/)
 
-; _FUN_57542 [$57542-$575e0] is implemented in C (src/)
+; _PlaySampleAtRate [$57542-$575e0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_575e0 (unreferenced)   [$575e0]
+; _PlaySampleRepeat (unreferenced)   [$575e0]
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_575e0:
+_PlaySampleRepeat:
 	movem.l	d2-d3/a2-a3,-(sp)
-	jsr	_ALV_70b10(a4)                     ; far call -> _FUN_572a6
+	jsr	_ALV_70b10(a4)                     ; far call -> _SoundEnabled
 	tst.b	d0
 	bne.w	_LAB_575f2
 _LAB_575ec:
@@ -99,8 +99,8 @@ _LAB_57632:
 	subq.w	#1,d2
 	blt.w	_LAB_57646
 	move.l	a3,-(sp)
-	bsr.w	_FUN_57678
-	jsr	_ALV_70864(a4)                     ; far call -> _FUN_4e29c
+	bsr.w	_PlaySample
+	jsr	_ALV_70864(a4)                     ; far call -> _InputPending
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_57646
@@ -108,14 +108,14 @@ _LAB_57632:
 _LAB_57646:
 	bra.w	_LAB_575ec
 
-; _FUN_57648 [$57648-$57678] is implemented in C (src/)
+; _PlaySampleTimes [$57648-$57678] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_57678   [$57678]
-; called from: _FUN_57542, _FUN_575e0, _FUN_57648
+; _PlaySample   [$57678]
+; called from: _PlaySampleAtRate, _PlaySampleRepeat, _PlaySampleTimes
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_57678:
+_PlaySample:
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	16(sp),a2
 	moveq	#0,d0
@@ -138,7 +138,7 @@ _FUN_57678:
 _LAB_576b4:
 	move.w	d3,-(sp)
 	move.w	#$3000,-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _FUN_55fe2
+	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	_DAT_75722(a4),-(sp)
@@ -151,20 +151,20 @@ _LAB_576b4:
 	move.l	d3,-(sp)
 	move.l	_DAT_75722(a4),-(sp)
 	move.l	_DAT_73f24(a4),-(sp)
-	jsr	_FUN_57486
+	jsr	_StartAudioIO
 	move.w	#1,-(sp)
 	move.w	#$2d,-(sp)
 	move.w	d2,-(sp)
 	move.l	d3,-(sp)
 	move.l	_DAT_75722(a4),-(sp)
 	move.l	_DAT_73f2c(a4),-(sp)
-	jsr	_FUN_57486
+	jsr	_StartAudioIO
 	move.b	#1,_DAT_73f44(a4)
 	lea	46(sp),sp
 	movem.l	(sp)+,d2-d3/a2
 	rts
 
-; _FUN_57710 [$57710-$577aa] is implemented in C (src/)
+; _HotkeyMatches [$57710-$577aa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _DrawGadgetFrame   [$577aa]
@@ -284,7 +284,7 @@ _LAB_578be:
 
 ;----------------------------------------------------------------------
 ; _GadgetDefaultHandler   [$578c2]
-; called from: _FUN_5951a, _GadgetHandler1, _GadgetHandler2, _GadgetHandler3, _GadgetHandler4, _GadgetHandler5, _GadgetHandler6, _GadgetHandler7
+; called from: _GadgetHandler1, _GadgetHandler2, _GadgetHandler3, _GadgetHandler4, _GadgetHandler5, _GadgetHandler6, _GadgetHandler7, _SliderHandler
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr
 ;----------------------------------------------------------------------
 _GadgetDefaultHandler:
@@ -391,7 +391,7 @@ _LAB_579a6:
 	move.b	29(a2),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_57710
+	jsr	_HotkeyMatches
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_579d2
@@ -399,7 +399,7 @@ _LAB_579a6:
 	move.b	30(a2),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_57710
+	jsr	_HotkeyMatches
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_579d6
@@ -771,7 +771,7 @@ _LAB_57d60:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_7090c(a4)                     ; far call -> _FUN_50632
+	jsr	_ALV_7090c(a4)                     ; far call -> _ImageScreenRect
 	pea	-4(a5)
 	pea	-2(a5)
 	move.w	-4(a5),-(sp)
@@ -925,7 +925,7 @@ _LAB_57f2c:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_7090c(a4)                     ; far call -> _FUN_50632
+	jsr	_ALV_7090c(a4)                     ; far call -> _ImageScreenRect
 	lea	24(sp),sp
 	bra.w	_LAB_57fd0
 _LAB_57f42:
@@ -992,7 +992,7 @@ _LAB_57ff2:
 _LAB_57ff6:
 	btst	#2,28(a2)
 	beq.w	_LAB_58006
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	move.l	d0,_DAT_75726(a4)
 _LAB_58006:
 	move.w	d4,-(sp)
@@ -1010,10 +1010,10 @@ _LAB_58020:
 _LAB_58028:
 	tst.l	_DAT_75726(a4)
 	beq.w	_LAB_5805e
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	cmp.l	_DAT_75726(a4),d0
 	blt.w	_LAB_5805e
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	addi.l	#$c,d0
 	move.l	d0,_DAT_75726(a4)
 	tst.l	4(a2)

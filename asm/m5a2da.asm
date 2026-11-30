@@ -40,7 +40,7 @@ _CloseConsole:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a2de   [$5a2de]
-; called from: $70bb4, _FUN_4e276
+; called from: $70bb4, _ShutdownSystem
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a2de:
@@ -84,7 +84,7 @@ _ConsoleWrite:
 
 ;----------------------------------------------------------------------
 ; _VirtualToPixel   [$5a362]
-; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _DrawPicture, _FUN_2d128 ...
+; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _DrawPicture, _FUN_37f40 ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) ptr
 ;----------------------------------------------------------------------
 _VirtualToPixel:
@@ -118,7 +118,7 @@ _LAB_5a39e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a3a4   [$5a3a4]
-; called from: $70bc0, _FUN_1c892, _FUN_1cbb6, _FUN_1d06e, _FUN_34a82, _FUN_38796, _FUN_387da, _FUN_388ac ...
+; called from: $70bc0, _BodyGridClick, _FUN_38796, _FUN_387da, _FUN_388ac, _GadgetHandler1, _GadgetHandler5, _HeadGridClick ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a3a4:
@@ -142,7 +142,7 @@ _FUN_5a3a4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a3dc   [$5a3dc]
-; called from: $70bc6, _DrawGadgetFrame, _FUN_4e6aa, _FUN_4ec0c, _FUN_58e2e, _FUN_58ef2, _FUN_590c4, _FUN_5951a ...
+; called from: $70bc6, _DrawGadgetFrame, _GadgetHandler1, _GadgetHandler3, _InputString, _PrintMessageV, _ScrollArea, _SliderArrowRepeat ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a3dc:
@@ -208,7 +208,7 @@ _FUN_5a456:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a45c   [$5a45c]
-; called from: $10002, $70bcc, _FUN_10000
+; called from: $10002, $70bcc, _StartupCode
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a45c:

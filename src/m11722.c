@@ -58,7 +58,7 @@ void AltMenu(void)
           DAT_757b0 = uVar1;
           break;
         case 6:
-          FUN_1d9a4();
+          EditCombatIcon();
           RedrawScreen();
           DAT_757b0 = uVar1;
           break;
@@ -74,7 +74,7 @@ void AltMenu(void)
     }
     else {
       PrintPartyRow(CurrentPlayer,0);
-      FUN_33ad4((UWORD)bVar2);
+      CyclePartyMember((UWORD)bVar2);
       PrintPartyRow(CurrentPlayer,1);
     }
   }
@@ -82,10 +82,10 @@ void AltMenu(void)
 }
 
 /*
- * FUN_117f4   [$117f4, original module m11722]
- * called from: CampFix, FUN_11862
+ * CountDrainedLevels   [$117f4, original module m11722]
+ * called from: CampFix, CountPartyAilments
  */
-BYTE FUN_117f4(Player *p1)
+BYTE CountDrainedLevels(Player *p1)
 
 {
   BYTE cVar1;
@@ -101,10 +101,10 @@ BYTE FUN_117f4(Player *p1)
 }
 
 /*
- * FUN_11862   [$11862, original module m11722]
- * called from: FUN_12372
+ * CountPartyAilments   [$11862, original module m11722]
+ * called from: CampFixParty
  */
-void FUN_11862(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p7)
+void CountPartyAilments(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p7)
 
 {
   BYTE cVar1;
@@ -119,7 +119,7 @@ void FUN_11862(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p7)
   *(UWORD *)p5 = 0;
   *(UWORD *)p6 = 0;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-    FUN_117f4(p1_00);
+    CountDrainedLevels(p1_00);
     if (p1_00->status == 7) {
       *(WORD *)p6 = *(WORD *)p6 + 1;
     }
@@ -147,7 +147,7 @@ void FUN_11862(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p7)
 
 /*
  * FUN_11950   [$11950, original module m11722]
- * called from: FUN_11970, FUN_11bb6, FUN_11d14
+ * called from: ComputeCureTime, ComputeHealTime, CountHealingSpells
  */
 BYTE FUN_11950(Player *p1)
 
@@ -156,10 +156,10 @@ BYTE FUN_11950(Player *p1)
 }
 
 /*
- * FUN_11970   [$11970, original module m11722]
- * called from: FUN_12372
+ * CountHealingSpells   [$11970, original module m11722]
+ * called from: CampFixParty
  */
-void FUN_11970(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG p7,UBYTE *p8)
+void CountHealingSpells(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG p7,UBYTE *p8)
 
 {
   BYTE cVar1;
@@ -211,10 +211,10 @@ void FUN_11970(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG p7,UBYTE
 }
 
 /*
- * FUN_11bb6   [$11bb6, original module m11722]
- * called from: FUN_12372
+ * ComputeHealTime   [$11bb6, original module m11722]
+ * called from: CampFixParty
  */
-void FUN_11bb6(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
+void ComputeHealTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 
 {
   UBYTE bVar1;
@@ -260,9 +260,9 @@ void FUN_11bb6(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
       uVar4 = (ULONG)uVar2;
     }
   }
-  uVar2 = FUN_11b8a();
+  uVar2 = PartyHitPointsLost();
   if (uVar2 < *(UWORD *)p5) {
-    uVar2 = FUN_11b8a();
+    uVar2 = PartyHitPointsLost();
     uVar4 = uVar4 / (*(UWORD *)p5 / uVar2);
   }
   RestHours = (WORD)(uVar4 / 0x3c);
@@ -272,10 +272,10 @@ void FUN_11bb6(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 }
 
 /*
- * FUN_11ed2   [$11ed2, original module m11722]
- * called from: FUN_12372
+ * DistributeHealing   [$11ed2, original module m11722]
+ * called from: CampFixParty
  */
-void FUN_11ed2(UBYTE *p1)
+void DistributeHealing(UBYTE *p1)
 
 {
   BYTE cVar1;

@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_41998[];
 
 /*
- * FUN_4197a   [$4197a, original module m4197a]
+ * SpellBlink   [$4197a, original module m4197a]
  * called from: FUN_44d32
  */
-void FUN_4197a(void)
+void SpellBlink(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41998 /* "is blinking" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_41998 /* "is blinking" */);
   return;
 }

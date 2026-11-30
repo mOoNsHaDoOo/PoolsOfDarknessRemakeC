@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_LAB_424fc
-	xref	_FUN_424c8
+	xref	_SpellFlameStrike
 	xref	_SpellRaiseDead
 
 	section	text,code
 
-; _FUN_424c8 [$424c8-$424fc] is implemented in C (src/)
+; _SpellFlameStrike [$424c8-$424fc] is implemented in C (src/)
 _LAB_424fc:
 	dc.b	$00,$00
 

@@ -7,17 +7,17 @@
 	xdef	_InitSound
 	xdef	_SoundStopAll
 	xdef	_SoundTone
-	xdef	_FUN_57486
+	xdef	_StartAudioIO
 	xref	_OpenAudio
 	xref	_CloseAudio
-	xref	_FUN_571da
+	xref	_CloseSound
 	xref	_FUN_5726c
-	xref	_FUN_5729a
-	xref	_FUN_572a6
-	xref	_FUN_572ae
-	xref	_FUN_57410
-	xref	_FUN_574ba
-	xref	_FUN_574f8
+	xref	_SetSoundEnabled
+	xref	_SoundEnabled
+	xref	_SetVoiceInstrument
+	xref	_SoundNote
+	xref	_ErrorBuzz
+	xref	_AllocSampleBuffer
 	xref	_FUN_5a93e
 	xref	_CreatePort
 	xref	_ALV_7087c
@@ -27,7 +27,7 @@
 	xref	_DAT_73e82
 	xref	_DAT_73eb8
 	xref	_DAT_7570a
-	xref	_DAT_7570e
+	xref	_SoundOn
 	xref	_DAT_75710
 	xref	_DAT_75714
 	xref	_DAT_75718
@@ -38,12 +38,12 @@
 
 ;----------------------------------------------------------------------
 ; _InitSound   [$5709c]
-; called from: $70aee, _FUN_4ef9e
+; called from: $70aee, _InitMusic
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _InitSound:
 	movem.l	d2,-(sp)
-	jsr	_FUN_574f8
+	jsr	_AllocSampleBuffer
 	pea	($10003).l
 	pea	($44).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
@@ -121,19 +121,19 @@ _LAB_57168:
 	addq.w	#1,d2
 	cmpi.w	#4,d2
 	blt.w	_LAB_57168
-	move.b	#1,_DAT_7570e(a4)
+	move.b	#1,_SoundOn(a4)
 	movem.l	(sp)+,d2
 	rts
 
 ; _CloseAudio [$571ca-$571da] is implemented in C (src/)
 
-; _FUN_571da [$571da-$5726c] is implemented in C (src/)
+; _CloseSound [$571da-$5726c] is implemented in C (src/)
 
 ; _FUN_5726c [$5726c-$5726e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SoundStopAll   [$5726e]
-; called from: $70b06, _CloseAudio, _FUN_3fa6c, _FUN_3fcf4, _FUN_4efdc, _FUN_4f036, _FUN_4f3b6, _FUN_5729a ...
+; called from: $70b06, _CloseAudio, _ErrorBuzz, _FUN_3fa6c, _FUN_3fcf4, _MusicTick, _PlaySound, _SetMusicEnabled ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SoundStopAll:
@@ -152,15 +152,15 @@ _LAB_57274:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_5729a [$5729a-$572a6] is implemented in C (src/)
+; _SetSoundEnabled [$5729a-$572a6] is implemented in C (src/)
 
-; _FUN_572a6 [$572a6-$572ae] is implemented in C (src/)
+; _SoundEnabled [$572a6-$572ae] is implemented in C (src/)
 
-; _FUN_572ae [$572ae-$572d0] is implemented in C (src/)
+; _SetVoiceInstrument [$572ae-$572d0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SoundTone   [$572d0]
-; called from: $70b1e, _FUN_4e376, _FUN_57410, _FUN_574ba
+; called from: $70b1e, _Beep, _ErrorBuzz, _SoundNote
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
 _SoundTone:
@@ -168,7 +168,7 @@ _SoundTone:
 	move.w	16(sp),d2
 	move.w	18(sp),d3
 	move.w	20(sp),d4
-	tst.b	_DAT_7570e(a4)
+	tst.b	_SoundOn(a4)
 	beq.w	_LAB_5740a
 	tst.w	d2
 	blt.w	_LAB_5740a
@@ -271,14 +271,14 @@ _LAB_5740a:
 	movem.l	(sp)+,d2-d4
 	rts
 
-; _FUN_57410 [$57410-$57486] is implemented in C (src/)
+; _SoundNote [$57410-$57486] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_57486   [$57486]
-; called from: _FUN_57678
+; _StartAudioIO   [$57486]
+; called from: _PlaySample
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) word, 18(sp) word, 20(sp) word
 ;----------------------------------------------------------------------
-_FUN_57486:
+_StartAudioIO:
 	movem.l	a2,-(sp)
 	movea.l	8(sp),a2
 	move.l	12(sp),34(a2)
@@ -292,7 +292,7 @@ _FUN_57486:
 	movem.l	(sp)+,a2
 	rts
 
-; _FUN_574ba [$574ba-$574f4] is implemented in C (src/)
+; _ErrorBuzz [$574ba-$574f4] is implemented in C (src/)
 	dc.b	'NuNu'
 
 	end

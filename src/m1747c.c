@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_76961;
-extern volatile UBYTE DAT_76962;
+extern volatile UBYTE EnemyStrength;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_175e2[];
 
@@ -30,15 +30,15 @@ BYTE ForceFlee(Player *p1)
       if (((WORD)(UWORD)DAT_76961 <
            100 - (WORD)((ULONG)(LONG)(WORD)((UWORD)p1->hp * 100) / (ULONG)(LONG)(WORD)(UWORD)p1->hp_max))
          || (DAT_76961 == 0)) {
-        DAT_76961 = DAT_76962;
+        DAT_76961 = EnemyStrength;
         TriggerEvent(0x11,(UBYTE *)&p1);
         if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)GameVars->unk_01b)) ||
            ((DAT_76961 == 0 || (p1->combat_side == 0)))) {
-          bVar1 = FUN_1a1a4(p1);
-          bVar2 = FUN_29312(p1);
+          bVar1 = SideMaxMovement(p1);
+          bVar2 = ComputeMovement(p1);
           if ((UWORD)((ULONG)(LONG)(WORD)(UWORD)bVar2 / 2) < (UWORD)bVar1) {
             if (5 < p1->ability[AB_INT].current) {
-              FUN_23026(p1,4,(LONG)LAB_175e2 /* "Surrenders" */);
+              LeaveCombat(p1,4,(LONG)LAB_175e2 /* "Surrenders" */);
               cVar3 = ResetCombatTurn(p1);
             }
           }

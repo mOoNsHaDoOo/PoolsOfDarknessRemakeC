@@ -139,7 +139,7 @@ _FUN_5a8d4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a8d6   [$5a8d6]
-; called from: $70bd2, _EclReadStringOperand, _FUN_103be, _FUN_1e7b2, _FUN_3084e, _FUN_386a4, _FUN_4f7b0, _FUN_568da ...
+; called from: $70bd2, _AppendPathPart, _BuildDiskPath, _CanUseMagicHere, _EclReadStringOperand, _FUN_386a4, _LoadCombatSprites, _PrintArmorClass ...
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d6:
@@ -182,7 +182,7 @@ _LAB_5a90c:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a91a   [$5a91a]
-; called from: $70bd8, _ExperienceForLevel, _FUN_215bc, _FUN_3dd32, _FUN_58e2e, _FUN_592cc, _RandomBelow
+; called from: $70bd8, _CollectMonsterLoot, _ExperienceForLevel, _RandomBelow, _RobMoney, _SliderDragKnob, _SliderKnobPos
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a91a:
@@ -205,7 +205,7 @@ _FUN_5a91a:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a93e   [$5a93e]
-; called from: _FUN_57486
+; called from: _StartAudioIO
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a93e:
@@ -230,7 +230,7 @@ _FUN_5a93e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
-; called from: $70bde, _DrainLevels, _EclAddExperience, _FUN_215bc, _FUN_2d524, _FUN_3b94e, _FUN_3d7d0, _FUN_3dd32 ...
+; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _FUN_2d524, _FUN_4f07e, _FormatLongDigits ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:
@@ -260,7 +260,7 @@ _LAB_5aae2:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aaea   [$5aaea]
-; called from: $70be4, _FUN_3b94e, _FUN_3d7d0, _FUN_561e2
+; called from: $70be4, _FormatLongDigits, _SharePooledMoney, _WaitMillis
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aaea:
@@ -294,7 +294,7 @@ _FUN_5ab04:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab10   [$5ab10]
-; called from: $54456, $544c8, $54c6e, _FUN_54424, _FUN_54492, _InitMusicTimer
+; called from: $54456, $544c8, $54c6e, _GetMusicTicks, _GetTicks, _InitMusicTimer
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5ab10:
@@ -357,7 +357,7 @@ _LAB_5ab5e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5ab88   [$5ab88]
-; called from: $70bf6, _FUN_273d8, _FUN_4892e, _FUN_4f206, _FUN_5a4d6, _FUN_5ab88, _InitGadgets, _LoadFromDisk ...
+; called from: $70bf6, _AllocMusicBuffer, _FUN_5a4d6, _FUN_5ab88, _GameMain, _InitGadgets, _LoadFromDisk, _QuitGame ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5ab88:

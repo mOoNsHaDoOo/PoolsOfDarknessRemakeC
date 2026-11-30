@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_32d7a
+	xdef	_SellItem
 	xref	_ALV_701b6
 	xref	_ALV_70210
 	xref	_ALV_7021c
@@ -15,17 +15,17 @@
 	xref	_ALV_705d0
 	xref	_ALV_70be8
 	xref	_CurrentPlayer
-	xref	_DAT_76c40
+	xref	_PooledMoney
 	xref	_SheetPlayer
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_32d7a   [$32d7a]
+; _SellItem   [$32d7a]
 ; called from: _DropItemToVault
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_32d7a:
+_SellItem:
 	link.w	a5,#$ffd2
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	8(a5),a2
@@ -183,14 +183,14 @@ _LAB_32f3e:
 _LAB_32f48:
 	move.l	a2,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	move.w	d2,d3
 	pea	-4(a5)
 	moveq	#0,d0
 	move.w	d3,d0
 	move.l	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7052e(a4)                     ; far call -> _FUN_3b4f8
+	jsr	_ALV_7052e(a4)                     ; far call -> _WouldBeOverloaded
 	tst.b	d0
 	lea	20(sp),sp
 	beq.w	_LAB_32fa0
@@ -208,7 +208,7 @@ _LAB_32f48:
 	move.w	d0,d2
 	moveq	#0,d0
 	move.w	d2,d0
-	add.l	d0,_DAT_76c40(a4)
+	add.l	d0,_PooledMoney(a4)
 	addq.w	#4,sp
 	bra.w	_LAB_32fac
 _LAB_32fa0:

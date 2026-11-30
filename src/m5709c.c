@@ -8,16 +8,16 @@
 extern volatile UBYTE DAT_73e56;
 extern volatile ULONG DAT_73f24;
 extern volatile UBYTE DAT_7570a;
-extern volatile UBYTE DAT_7570e;
 extern UBYTE * volatile DAT_75710;
 extern UBYTE * volatile DAT_75714;
 extern UBYTE * volatile DAT_75718;
 extern UBYTE * volatile DAT_7571c;
 extern UBYTE * volatile DAT_77f86;
+extern volatile UBYTE SoundOn;
 
 /*
  * CloseAudio   [$571ca, original module m5709c]
- * called from: FUN_3fa6c, FUN_571da
+ * called from: CloseSound, FUN_3fa6c
  */
 void CloseAudio(void)
 
@@ -28,15 +28,15 @@ void CloseAudio(void)
 }
 
 /*
- * FUN_571da   [$571da, original module m5709c]
- * called from: FUN_4efd4
+ * CloseSound   [$571da, original module m5709c]
+ * called from: CloseMusic
  */
-void FUN_571da(void)
+void CloseSound(void)
 
 {
   WORD iVar1;
   
-  FUN_5750c();
+  FreeSampleBuffer();
   iVar1 = 0;
   do {
     if ((&DAT_73f24)[(LONG)iVar1 * 2] != 0) {
@@ -51,13 +51,13 @@ void FUN_571da(void)
   FreeMem(DAT_75710,0x200);
   DeletePort(*(UBYTE **)(DAT_77f86 + 0xe));
   FreeMem(DAT_77f86,0x44);
-  DAT_7570e = 0;
+  SoundOn = 0;
   return;
 }
 
 /*
  * FUN_5726c   [$5726c, original module m5709c]
- * called from: FUN_4f036, FUN_4f278
+ * called from: SetMusicEnabled, StartSongVoices
  */
 void FUN_5726c(void)
 
@@ -66,10 +66,10 @@ void FUN_5726c(void)
 }
 
 /*
- * FUN_572ae   [$572ae, original module m5709c]
- * called from: FUN_4f3b6
+ * SetVoiceInstrument   [$572ae, original module m5709c]
+ * called from: MusicTick
  */
-void FUN_572ae(WORD p1,WORD p2)
+void SetVoiceInstrument(WORD p1,WORD p2)
 
 {
   if ((-1 < p1) && (p1 < 4)) {
@@ -79,10 +79,10 @@ void FUN_572ae(WORD p1,WORD p2)
 }
 
 /*
- * FUN_57410   [$57410, original module m5709c]
- * called from: FUN_4f3b6
+ * SoundNote   [$57410, original module m5709c]
+ * called from: MusicTick
  */
-void FUN_57410(WORD p1,WORD p2,WORD p3)
+void SoundNote(WORD p1,WORD p2,WORD p3)
 
 {
   WORD p2_00;
@@ -97,11 +97,11 @@ void FUN_57410(WORD p1,WORD p2,WORD p3)
     p2_01 = *(UWORD *)(&DAT_73e56 + (LONG)(p2 % 0xc) * 2);
     p2_00 = p2 / 0xc + -5;
     if (p2_00 < 0) {
-      uVar1 = FUN_55fe2(2,-p2_00);
+      uVar1 = MinWord(2,-p2_00);
       p2_01 = p2_01 << (uVar1 & 0x3f);
     }
     else if (p2_00 != 0) {
-      uVar1 = FUN_55fe2(2,p2_00);
+      uVar1 = MinWord(2,p2_00);
       p2_01 = p2_01 >> (uVar1 & 0x3f);
     }
   }
@@ -110,10 +110,10 @@ void FUN_57410(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_574ba   [$574ba, original module m5709c]
+ * ErrorBuzz   [$574ba, original module m5709c]
  * called from: FUN_3fa6c, ShowError, WaitGadgetEvent
  */
-void FUN_574ba(void)
+void ErrorBuzz(void)
 
 {
   LONG lVar1;
@@ -121,9 +121,9 @@ void FUN_574ba(void)
   
   SoundStopAll();
   SoundTone(0,0x2f8,0x7f);
-  lVar1 = FUN_54424();
+  lVar1 = GetTicks();
   while( true ) {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
     if (lVar1 + 8 <= lVar2) break;
     FUN_59a70();
   }

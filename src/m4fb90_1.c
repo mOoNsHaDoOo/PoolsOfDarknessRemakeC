@@ -10,10 +10,10 @@ extern volatile BYTE DAT_7509c;
 extern volatile BYTE DAT_7509d;
 
 /*
- * FUN_4fcec   [$4fcec, original module m4fb90_1]
- * called from: FUN_3516c, FUN_352d8, FUN_36d62
+ * ScanDirNextFiltered   [$4fcec, original module m4fb90_1]
+ * called from: LoadGameFromWhere, RequestSaveDisk, ScanCharacterFiles
  */
-LONG FUN_4fcec(UBYTE *p1)
+LONG ScanDirNextFiltered(UBYTE *p1)
 
 {
   BYTE *p1_00;
@@ -28,7 +28,7 @@ LONG FUN_4fcec(UBYTE *p1)
         if (p1_00 == (BYTE *)0x0) {
           return 0;
         }
-        uVar1 = FUN_56ca6();
+        uVar1 = DirEntryIsDir();
         uVar1 = uVar1 & 0x10;
       } while (((uVar1 != 0) && (DAT_7509d == '\0')) || ((uVar1 == 0 && (DAT_7509c == '\0'))))
       ;
@@ -37,8 +37,8 @@ LONG FUN_4fcec(UBYTE *p1)
       goto L_4fd64;
     }
     if (DAT_75098 == (UBYTE *)0x0) break;
-    FUN_56806(p1_00,(LONG)auStack_53);
-    sVar2 = FUN_56a0e(DAT_75098,auStack_53);
+    ExtensionOf(p1_00,(LONG)auStack_53);
+    sVar2 = StringsEqualNoCase(DAT_75098,auStack_53);
   } while (sVar2 == 0);
 L_4fd64:
   if (uVar1 == 0) {

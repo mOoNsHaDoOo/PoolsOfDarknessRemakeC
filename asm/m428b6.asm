@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_SpellFear
-	xref	_FUN_45db4
-	xref	_FUN_46614
+	xref	_SpellDuration
+	xref	_FindConeTargets
 	xref	_ALV_70120
 	xref	_ALV_70162
 	xref	_ALV_70222
@@ -14,11 +14,11 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_CurrentPlayer
-	xref	_DAT_757ee
+	xref	_SpellTargets
 	xref	_GameMode
 	xref	_DAT_76c50
 	xref	_DAT_76c51
-	xref	_DAT_76c52
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 
 	section	text,code
@@ -58,7 +58,7 @@ _LAB_428d4:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46614
+	jsr	_FindConeTargets
 	moveq	#1,d2
 	lea	12(sp),sp
 	bra.w	_LAB_429ba
@@ -66,7 +66,7 @@ _LAB_42916:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a2
 	clr.w	-(sp)
 	move.w	#4,-(sp)
@@ -84,7 +84,7 @@ _LAB_42916:
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	move.w	#$54,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$6f,-(sp)
@@ -119,7 +119,7 @@ _LAB_429a2:
 _LAB_429b8:
 	addq.b	#1,d2
 _LAB_429ba:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_42916
 	clr.b	_DAT_76c53(a4)
 	bra.w	_LAB_428cc

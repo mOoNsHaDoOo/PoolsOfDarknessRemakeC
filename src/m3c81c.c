@@ -74,7 +74,7 @@ void WalkForward(void)
 
 {
   PlaySound(0xb);
-  FUN_3d7d0(0x32);
+  WaitMillis(0x32);
   PartyX = (&DirDX)[(WORD)(UWORD)PartyFacing] + PartyX;
   PartyY = (&DirDY)[(WORD)(UWORD)PartyFacing] + PartyY;
   if (PartyX < '\0') {
@@ -92,17 +92,17 @@ void WalkForward(void)
   WallAhead = WallType((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
   SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
   if ((GameVars->flags & 1) == 0) {
-    FUN_129f6(1,1);
+    AdvanceTime(1,1);
   }
   else {
-    FUN_129f6(1,2);
+    AdvanceTime(1,2);
   }
   return;
 }
 
 /*
  * DoMoveForward   [$3cf34, original module m3c81c]
- * called from: FUN_301e4
+ * called from: AdventureLoop
  */
 void DoMoveForward(void)
 
@@ -133,6 +133,6 @@ void DoMoveForward(void)
   else {
     GameVars->unk_003 = 0;
   }
-  FUN_3da24();
+  UnloadPicFile();
   return;
 }

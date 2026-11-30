@@ -5,22 +5,22 @@
 	include	"pod.i"
 
 	xdef	_DrawRLEImage
-	xdef	_FUN_5024e
+	xdef	_DrawImageClipped
 	xdef	_LAB_5091e
 	xref	_TextHuffmanTable
 	xref	_ImageHeader
 	xref	_FUN_4fe64
 	xref	_FUN_4fe9e
 	xref	_FUN_4feb0
-	xref	_FUN_4fed6
+	xref	_InvertImageMask
 	xref	_DrawImageBits
 	xref	_FUN_500c2
 	xref	_DrawPicture
 	xref	_DrawResourcePicture
 	xref	_FUN_50608
 	xref	_FUN_5062a
-	xref	_FUN_50632
-	xref	_FUN_5070c
+	xref	_ImageScreenRect
+	xref	_SetPointerFromImage
 	xref	_LoadResourcePalette
 	xref	_FUN_5417a
 	xref	_ChunkyToPlanar4
@@ -49,7 +49,7 @@
 
 ; _FUN_4feb0 [$4feb0-$4fed6] is implemented in C (src/)
 
-; _FUN_4fed6 [$4fed6-$4ff78] is implemented in C (src/)
+; _InvertImageMask [$4fed6-$4ff78] is implemented in C (src/)
 
 ; _DrawImageBits [$4ff78-$500c2] is implemented in C (src/)
 
@@ -57,7 +57,7 @@
 
 ;----------------------------------------------------------------------
 ; _DrawRLEImage   [$5011a]
-; called from: _FUN_5024e
+; called from: _DrawImageClipped
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) ptr
 ;----------------------------------------------------------------------
 _DrawRLEImage:
@@ -184,11 +184,11 @@ _LAB_50246:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5024e   [$5024e]
-; called from: _DrawPicture, _FUN_5024e
+; _DrawImageClipped   [$5024e]
+; called from: _DrawImageClipped, _DrawPicture
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) byte
 ;----------------------------------------------------------------------
-_FUN_5024e:
+_DrawImageClipped:
 	link.w	a5,#$fff4
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -276,7 +276,7 @@ _LAB_50318:
 	sub.w	d3,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_5024e(pc)
+	jsr	_DrawImageClipped(pc)
 	lea	14(sp),sp
 _LAB_5033a:
 	move.w	-6(a5),-(sp)
@@ -291,7 +291,7 @@ _LAB_5033a:
 	move.w	-10(a5),d0
 	add.l	a2,d0
 	move.l	d0,-(sp)
-	jsr	_FUN_5024e(pc)
+	jsr	_DrawImageClipped(pc)
 	lea	14(sp),sp
 	bra.w	_LAB_50290
 _LAB_50362:
@@ -355,7 +355,7 @@ _LAB_503e8:
 	add.w	d3,d5
 	move.w	_ClipLeft(a4),-(sp)
 	move.w	d6,-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _FUN_55ffe
+	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
 	move.w	d0,d6
 	sub.w	d3,d2
 	cmpi.b	#3,21(a5)
@@ -468,9 +468,9 @@ _LAB_504e2:
 
 ; _FUN_5062a [$5062a-$50632] is implemented in C (src/)
 
-; _FUN_50632 [$50632-$5070c] is implemented in C (src/)
+; _ImageScreenRect [$50632-$5070c] is implemented in C (src/)
 
-; _FUN_5070c [$5070c-$50890] is implemented in C (src/)
+; _SetPointerFromImage [$5070c-$50890] is implemented in C (src/)
 
 ; _LoadResourcePalette [$50890-$5091e] is implemented in C (src/)
 _LAB_5091e:

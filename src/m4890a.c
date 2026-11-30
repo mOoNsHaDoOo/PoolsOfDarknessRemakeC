@@ -43,7 +43,7 @@ extern __far BYTE LAB_4a36a[];
 
 /*
  * FUN_4890a   [$4890a, original module m4890a]
- * called from: FUN_2d8a0
+ * called from: InitGame
  */
 void FUN_4890a(void)
 
@@ -64,7 +64,7 @@ void FUN_4890c(WORD p1)
 
 /*
  * ClearMem   [$4891c, original module m4890a]
- * called from: CombatAttacks, CombatSpellTargets, EclCompareAnd, EclPartySurprise, FUN_12a96, FUN_17cc8, FUN_1980a, FUN_20054 ...
+ * called from: AiChooseSpell, BuildSpellList, CombatAttacks, CombatSpellTargets, ConvertImportCharacter, DecrementRestTime, DualClassMenu, EclCompareAnd ...
  */
 void ClearMem(LONG p1,WORD p2)
 
@@ -75,7 +75,7 @@ void ClearMem(LONG p1,WORD p2)
 
 /*
  * FUN_48946   [$48946, original module m4890a]
- * called from: FUN_173c0, FUN_3abbe, FUN_3b63e, FUN_489d2
+ * called from: CheckCombatHotkeys, EditCharacterName, FlushKeyboard, InputAmount
  */
 BYTE FUN_48946(void)
 
@@ -123,20 +123,20 @@ BYTE FUN_48946(void)
 
 /*
  * FUN_489ce   [$489ce, original module m4890a]
- * called from: FUN_173c0, FUN_1eb3e, FUN_273d8, FUN_2d730, FUN_307cc, FUN_355c2, FUN_362b6, FUN_36d62 ...
+ * called from: CheckCombatHotkeys, FUN_46bec, GameMain, GiveMoney, LoadCharacter, LoadCharacterIcon, LoadCombatSprites, LoadGameFromWhere ...
  */
 void FUN_489ce(void)
 
 {
-  FUN_489d2();
+  FlushKeyboard();
   return;
 }
 
 /*
- * FUN_489d2   [$489d2, original module m4890a]
+ * FlushKeyboard   [$489d2, original module m4890a]
  * called from: FUN_489ce, PlaceCombatants, StartCombat
  */
-void FUN_489d2(void)
+void FlushKeyboard(void)
 
 {
   BYTE cVar1;
@@ -145,13 +145,13 @@ void FUN_489d2(void)
   if (cVar1 != '\0') {
     FUN_48946();
   }
-  FUN_4e2be();
+  FlushInput();
   return;
 }
 
 /*
  * NewItem   [$489e4, original module m4890a]
- * called from: AppraiseGems, FUN_20054, FUN_3f3a0, ReadMonsterRecord
+ * called from: AddItemToPlayer, AppraiseGems, GiveStartingEquipment, ReadMonsterRecord
  */
 LONG NewItem(void)
 
@@ -163,10 +163,10 @@ LONG NewItem(void)
 }
 
 /*
- * FUN_48a04   [$48a04, original module m4890a]
- * called from: FUN_29a92, FUN_36b78, FUN_3db88, FUN_3e296, FUN_3e4d4, FUN_3ead2
+ * FreeItem   [$48a04, original module m4890a]
+ * called from: DestroyItem, EndCombat, PickUpItems, ReadImportParty, ShowCombatResults, StackTreasureItem
  */
-void FUN_48a04(UBYTE *p1)
+void FreeItem(UBYTE *p1)
 
 {
   PoolFree(*(LONG *)p1,0x46,(UBYTE *)&DAT_76ae0);
@@ -175,7 +175,7 @@ void FUN_48a04(UBYTE *p1)
 
 /*
  * FUN_48a24   [$48a24, original module m4890a]
- * called from: FUN_2d8a0
+ * called from: InitGame
  */
 void FUN_48a24(void)
 
@@ -187,7 +187,7 @@ void FUN_48a24(void)
 
 /*
  * ShapeCell   [$48a38, original module m4890a]
- * called from: CombatantFalls, CombatantVisible, DrawCombatCellAt, FUN_4964e, FindInArea, RebuildOccupancy, RedrawGroundAt
+ * called from: CombatantFalls, CombatantVisible, DrawCombatCellAt, FindInArea, ProbeCombatStep, RebuildOccupancy, RedrawGroundAt
  */
 BYTE ShapeCell(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
 
@@ -238,7 +238,7 @@ void FUN_48b02(void)
 
 /*
  * CombatMapCell   [$48eda, original module m4890a]
- * called from: DrawCombatCellAt, FUN_40f32, FUN_415ce, FUN_41bb0, FUN_41e5a, FUN_46588, FUN_46614, FUN_4964e ...
+ * called from: BoltHitCell, DrawCombatCellAt, FUN_46588, FindConeTargets, LightningBoltPath, ProbeCombatStep, RedrawCombatCell, RedrawGroundAt ...
  */
 void CombatMapCell(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
 
@@ -274,7 +274,7 @@ BYTE InView(WORD p1,WORD p2)
 
 /*
  * CombatantVisible   [$490e4, original module m4890a]
- * called from: AttackTarget, CastSpell, CenterOnCombatant, CenterView, CombatantFalls, CombatantTurn, FUN_22822, FUN_43dc4 ...
+ * called from: AttackTarget, CastSpell, CenterOnCombatant, CenterView, CombatantFalls, CombatantTurn, FUN_22822, MonsterMove ...
  */
 BYTE CombatantVisible(Player *p1,WORD p2)
 
@@ -377,7 +377,7 @@ BYTE ScrollViewTo(WORD p1,WORD p2,WORD p3)
 
 /*
  * CenterOnCombatant   [$49488, original module m4890a]
- * called from: AttackTarget, BreathLightning, BreathPoison, CastSpell, CombatMove, FUN_43dc4, FUN_44370, GazeAttack ...
+ * called from: AttackTarget, BreathLightning, BreathPoison, BreathWeapon, CastSpell, CombatMove, GazeAttack, MonsterMove ...
  */
 void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -420,7 +420,7 @@ void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * CombatantX   [$4958c, original module m4890a]
- * called from: AffectSpellTargets, AimCursor, AnimateRay, BerserkEffect, BreathLightning, BreathPoison, BuildCombatMenu, CastSpell ...
+ * called from: AffectSpellTargets, AiSelectSpellTarget, AiSpellTargetScore, AimCursor, AimMenu, AimSelectTarget, AnimateRay, BerserkEffect ...
  */
 BYTE CombatantX(Player *p1)
 
@@ -433,7 +433,7 @@ BYTE CombatantX(Player *p1)
 
 /*
  * CombatantY   [$495b8, original module m4890a]
- * called from: AffectSpellTargets, AimCursor, AnimateRay, BerserkEffect, BreathLightning, BreathPoison, BuildCombatMenu, CastSpell ...
+ * called from: AffectSpellTargets, AiSelectSpellTarget, AiSpellTargetScore, AimCursor, AimMenu, AimSelectTarget, AnimateRay, BerserkEffect ...
  */
 BYTE CombatantY(Player *p1)
 
@@ -446,7 +446,7 @@ BYTE CombatantY(Player *p1)
 
 /*
  * CombatantSize   [$495e4, original module m4890a]
- * called from: BerserkEffect, CharmEffect, CombatantsNear, EffectEventCheck, FUN_1ac50, FUN_1ba16, FUN_1c62c, FUN_2a994
+ * called from: AiSpellTargetScore, BerserkEffect, BuildAimTargetList, CharmEffect, CombatantDistance, CombatantsNear, EffectEventCheck, FindSweepTargets
  */
 BYTE CombatantSize(Player *p1)
 
@@ -458,10 +458,10 @@ BYTE CombatantSize(Player *p1)
 }
 
 /*
- * FUN_4964e   [$4964e, original module m4890a]
+ * ProbeCombatStep   [$4964e, original module m4890a]
  * called from: AiStepDirection, CombatMove, FUN_15970, FUN_22822, PlaceCombatant, PrepareCombatTurn
  */
-void FUN_4964e(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
+void ProbeCombatStep(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 
 {
     LONG frame_[7];   /* original stack frame: local_9=-$9, local_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
@@ -555,7 +555,7 @@ void CombatantFalls(Player *p1)
           }
         }
         UpdateScreen();
-        FUN_3d7d0(10);
+        WaitMillis(10);
       }
       ResetClipRect();
       if ((p1->turn->not_party == 0) && (p1->status != 8)) {
@@ -595,7 +595,7 @@ void CombatantFalls(Player *p1)
 
 /*
  * PlaceCombatant   [$49ace, original module m4890a]
- * called from: CombatMove, FUN_23c32, SpellStoneToFlesh, SpellTeleport
+ * called from: CombatMove, ReviveCombatant, SpellStoneToFlesh, SpellTeleport
  */
 BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -613,7 +613,7 @@ BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
     (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6] = p1->combat_size & 0x7f;
     *(UWORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar2 * 6) = p2 & 0xff;
     *(UWORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar2 * 6) = p3 & 0xff;
-    FUN_4964e(p1,8,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 2)),&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+    ProbeCombatStep(p1,8,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 2)),&(*(UBYTE *)((UBYTE *)frame_ + 1)));
     if ((((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(UBYTE *)((UBYTE *)frame_ + 2)) != 0)) && ((&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 2)) * 4] != -1)) {
       cVar4 = 1;
       if (((BYTE)p4 != '\0') && (p1->turn->not_party == 0)) {
@@ -651,7 +651,7 @@ BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * SetCombatantFrame   [$49ca4, original module m4890a]
- * called from: BeginCasting, CombatantTurn, FUN_1a252, FUN_23026, FUN_23c32, PlayerCombatTurn, TurnUndead
+ * called from: AimMenu, BeginCasting, CombatantTurn, LeaveCombat, PlayerCombatTurn, ReviveCombatant, TurnUndead
  */
 void SetCombatantFrame(Player *p1,WORD p2,WORD p3)
 
@@ -691,7 +691,7 @@ void ClipCombatView(void)
 
 /*
  * FUN_49d3a   [$49d3a, original module m4890a]
- * called from: CombatantFalls, DrawCombatCell, FUN_40f32, PlaceCombatants
+ * called from: CombatantFalls, DrawCombatCell, PlaceCombatants, SpellCreateCloud
  */
 BYTE FUN_49d3a(WORD p1,WORD p2)
 
@@ -826,7 +826,7 @@ BYTE DirectionBetween(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * DirectionToward   [$4a02a, original module m4890a]
- * called from: AttackTarget, BreathLightning, BreathPoison, FUN_19f24, FUN_44370, GazeAttack, MonsterMove, MonsterTurn ...
+ * called from: AttackTarget, BreathLightning, BreathPoison, BreathWeapon, GazeAttack, IsBackstab, MonsterMove, MonsterTurn ...
  */
 BYTE DirectionToward(Player *p1,Player *p2)
 
@@ -858,7 +858,7 @@ BYTE TempleRefuse(LONG p1)
   
   PlayerMessage(CurrentPlayer,(UBYTE *)p1,0,0);
   cVar1 = AskYesNo(DAT_73446);
-  FUN_29ca6();
+  ClearMessageArea();
   return cVar1;
 }
 
@@ -915,7 +915,7 @@ void TempleCureDisease(void)
     for (uVar3 = 1; (UBYTE)uVar3 < 5; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
       RemoveEffect(CurrentPlayer,(UWORD)(UBYTE)(&DiseaseEffects)[(WORD)uVar3],(Player *)0x0);
     }
-    FUN_233ac(CurrentPlayer,0);
+    RecomputeStat(CurrentPlayer,0);
     DAT_75b10 = 0;
     strcpy((LONG)auStack_31,(LONG)LAB_4a36a /* "is cured" */);
   }

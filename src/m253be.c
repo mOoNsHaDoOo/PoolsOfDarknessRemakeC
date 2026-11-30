@@ -6,45 +6,45 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile WORD DAT_76ad0;
+extern volatile WORD DamageAmount;
 extern volatile BYTE GameMode;
 extern ItemType * volatile ItemTypes;
 
 /*
  * FUN_253be   [$253be, original module m253be]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_253be(void)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_24c8a(CurrentPlayer);
+  lVar1 = CurrentWeaponItem(CurrentPlayer);
   if ((lVar1 != 0) && (ItemTypes[*(UBYTE *)(lVar1 + 0x2e)].damage_kind < 2)) {
-    DAT_76ad0 = DAT_76ad0 / 2;
+    DamageAmount = DamageAmount / 2;
   }
   return;
 }
 
 /*
  * FUN_25402   [$25402, original module m253be]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_25402(void)
 
 {
   LONG lVar1;
   
-  lVar1 = FUN_24c8a(CurrentPlayer);
+  lVar1 = CurrentWeaponItem(CurrentPlayer);
   if ((lVar1 != 0) && ((ItemTypes[*(UBYTE *)(lVar1 + 0x2e)].damage_kind & 0x80) != 0)) {
-    DAT_76ad0 = DAT_76ad0 / 2;
+    DamageAmount = DamageAmount / 2;
   }
   return;
 }
 
 /*
  * IntellectDrain   [$25442, original module m253be]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void IntellectDrain(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -57,7 +57,7 @@ void IntellectDrain(Player *p1,WORD p2,WORD p3,WORD p4)
     PlayerMessage(p1,"loses intellect",10,1);
     if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
-      FUN_29a4c(p1,(UWORD)p1->turn->spell);
+      MarkSpellCast(p1,(UWORD)p1->turn->spell);
       p1->turn->spell = 0;
     }
     for (uVar1 = 0; (UBYTE)uVar1 < 0x8d; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {

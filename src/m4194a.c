@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_41968[];
 
 /*
- * FUN_4194a   [$4194a, original module m4194a]
+ * SpellBestowCurse   [$4194a, original module m4194a]
  * called from: FUN_44b98
  */
-void FUN_4194a(void)
+void SpellBestowCurse(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41968 /* "has been cursed!" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_41968 /* "has been cursed!" */);
   return;
 }

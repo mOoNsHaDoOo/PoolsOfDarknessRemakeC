@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_7570e;
+extern volatile BYTE SoundOn;
 
 /*
- * FUN_5729a   [$5729a, original module m5709c_1]
- * called from: FUN_3fa40, FUN_3fa6c, FUN_3fd10
+ * SetSoundEnabled   [$5729a, original module m5709c_1]
+ * called from: FUN_3fa6c, FUN_3fd10, ResumeMusic
  */
-void FUN_5729a(WORD p1)
+void SetSoundEnabled(WORD p1)
 
 {
-  DAT_7570e = (BYTE)p1;
+  SoundOn = (BYTE)p1;
   if ((BYTE)p1 == '\0') {
     SoundStopAll();
   }
@@ -22,11 +22,11 @@ void FUN_5729a(WORD p1)
 }
 
 /*
- * FUN_572a6   [$572a6, original module m5709c_1]
- * called from: FUN_3fa6c, FUN_3fd10, FUN_57542, FUN_575e0, FUN_57648, PlaySound
+ * SoundEnabled   [$572a6, original module m5709c_1]
+ * called from: FUN_3fa6c, FUN_3fd10, PlaySampleAtRate, PlaySampleRepeat, PlaySampleTimes, PlaySound
  */
-BYTE FUN_572a6(void)
+BYTE SoundEnabled(void)
 
 {
-  return DAT_7570e;
+  return SoundOn;
 }

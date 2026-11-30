@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern volatile ULONG CloudList;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_70cd1;
 extern volatile UBYTE DAT_70ce5;
 extern volatile UBYTE DAT_70ce6;
-extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_75e21;
 extern volatile UBYTE DAT_75e22;
 extern volatile UBYTE DAT_75e24;
@@ -31,7 +31,6 @@ extern volatile BYTE DAT_76416;
 extern volatile UBYTE DAT_768fe;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
-extern volatile UBYTE DAT_76952;
 extern volatile ULONG DAT_76954;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
@@ -40,6 +39,7 @@ extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile UBYTE HitRollValue;
 extern __far BYTE LAB_16618[];
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
@@ -165,7 +165,7 @@ void StartCombat(void)
   
   DAT_76950 = 0;
   DAT_75e24 = 0;
-  FUN_27034(4);
+  SwitchDisplayMode(4);
   DAT_76951 = 0xff;
   GameMode = 4;
   ClearStatusLine();
@@ -174,18 +174,18 @@ void StartCombat(void)
   DAT_75e28 = 0;
   DAT_75e21 = 0;
   DAT_75e22 = 0xf;
-  DAT_76952 = 0;
+  HitRollValue = 0;
   DAT_768fe = 0;
   CloudList = 0;
   DAT_76954 = 0;
   ClearMem(0x76900,0x50);
   GameVars->unk_036 = 0;
   LoadCombatBackdrop();
-  FUN_489d2();
+  FlushKeyboard();
   InitCombatants();
-  FUN_489d2();
+  FlushKeyboard();
   PlaceCombatants();
-  FUN_489d2();
+  FlushKeyboard();
   cVar1 = CombatantX(PartyList);
   *(WORD *)(Combatants + 2) = cVar1 + -3;
   cVar1 = CombatantY(PartyList);
@@ -196,11 +196,11 @@ void StartCombat(void)
     local_8->turn->turned_undead = 0;
     TriggerEvent(8,(UBYTE *)&local_8);
   }
-  FUN_1a13a();
+  ComputeEnemyStrength();
   DAT_76958 = 0;
   DAT_76959 = 0;
   GameMode = 5;
   DAT_7695a = 0;
-  DAT_758e2 = 0;
+  CastingSpell = 0;
   return;
 }

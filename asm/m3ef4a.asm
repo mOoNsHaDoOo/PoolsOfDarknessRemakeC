@@ -11,11 +11,11 @@
 	xdef	_LAB_3f1a1
 	xdef	_LAB_3f1aa
 	xdef	_LAB_3f1be
-	xref	_FUN_3ef4a
+	xref	_JournalWordCheck
 
 	section	text,code
 
-; _FUN_3ef4a [$3ef4a-$3f16e] is implemented in C (src/)
+; _JournalWordCheck [$3ef4a-$3f16e] is implemented in C (src/)
 _LAB_3f16e:
 	dc.b	$00
 _LAB_3f16f:

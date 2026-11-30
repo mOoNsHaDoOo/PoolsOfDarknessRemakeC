@@ -4,37 +4,37 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_56b36
-	xdef	_FUN_56cba
+	xdef	_IsVolumeMounted
+	xdef	_VolumeDeviceName
 	xdef	_LAB_56ea0
 	xdef	_LAB_56ea4
 	xdef	_LAB_56ea6
-	xref	_FUN_55d04
-	xref	_FUN_55ee0
-	xref	_FUN_56a0e
-	xref	_FUN_56aee
-	xref	_FUN_56afe
-	xref	_FUN_56b2e
+	xref	_ToUpperCase
+	xref	_IsPrefixNoCase
+	xref	_StringsEqualNoCase
+	xref	_ClosePrinter
+	xref	_PrinterPutChar
+	xref	_PrinterOk
 	xref	_ScanDirFirst
 	xref	_ScanDirNext
-	xref	_FUN_56ca6
-	xref	_FUN_56d46
+	xref	_DirEntryIsDir
+	xref	_GetCurrentDirPath
 	xref	_DOSBase
 
 	section	text,code
 
-; _FUN_56aee [$56aee-$56afe] is implemented in C (src/)
+; _ClosePrinter [$56aee-$56afe] is implemented in C (src/)
 
-; _FUN_56afe [$56afe-$56b2e] is implemented in C (src/)
+; _PrinterPutChar [$56afe-$56b2e] is implemented in C (src/)
 
-; _FUN_56b2e [$56b2e-$56b36] is implemented in C (src/)
+; _PrinterOk [$56b2e-$56b36] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_56b36   [$56b36]
+; _IsVolumeMounted   [$56b36]
 ; called from: _FUN_4fbaa, _ScanDirFirst, _TryLoadFile
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_56b36:
+_IsVolumeMounted:
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	36(sp),d7
 	movea.l	d7,a3
@@ -43,7 +43,7 @@ _LAB_56b42:
 	move.b	(a3),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_55d04
+	jsr	_ToUpperCase
 	move.b	d0,(a3)
 	addq.w	#2,sp
 	addq.l	#1,a3
@@ -72,7 +72,7 @@ _LAB_56b76:
 	bne.w	_LAB_56bc6
 	move.l	a3,-(sp)
 	move.l	d7,-(sp)
-	jsr	_FUN_55ee0
+	jsr	_IsPrefixNoCase
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_56bc6
@@ -112,14 +112,14 @@ _LAB_56bcc:
 
 ; _ScanDirNext [$56c70-$56ca6] is implemented in C (src/)
 
-; _FUN_56ca6 [$56ca6-$56cba] is implemented in C (src/)
+; _DirEntryIsDir [$56ca6-$56cba] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_56cba   [$56cba]
-; called from: _FUN_56d46
+; _VolumeDeviceName   [$56cba]
+; called from: _GetCurrentDirPath
 ; stack parameters: 4(sp) long, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_56cba:
+_VolumeDeviceName:
 	movem.l	d2-d6/a2-a3,-(sp)
 	movea.l	_DOSBase(a4),a0
 	move.l	34(a0),d4
@@ -144,7 +144,7 @@ _LAB_56cde:
 	bne.w	_LAB_56d38
 	move.l	a3,-(sp)
 	move.l	36(sp),-(sp)
-	jsr	_FUN_56a0e
+	jsr	_StringsEqualNoCase
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_56d38
@@ -183,7 +183,7 @@ _LAB_56d3e:
 	moveq	#0,d0
 	bra.w	_LAB_56d28
 
-; _FUN_56d46 [$56d46-$56ea0] is implemented in C (src/)
+; _GetCurrentDirPath [$56d46-$56ea0] is implemented in C (src/)
 _LAB_56ea0:
 	dc.b	$53,$59,$53,$00
 _LAB_56ea4:

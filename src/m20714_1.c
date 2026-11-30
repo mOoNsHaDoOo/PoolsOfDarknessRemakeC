@@ -34,7 +34,7 @@ WORD EclReadVar(WORD p1,WORD p2)
   else {
     cVar4 = 2;
   }
-  cVar3 = FUN_20748(p1);
+  cVar3 = EclVarRegion(p1);
   uVar2 = 0;
   if (cVar3 == '\0') {
     if (p1 == 0x10) {
@@ -76,7 +76,7 @@ WORD EclReadVar(WORD p1,WORD p2)
     }
   }
   else if (cVar3 == 1) {
-    uVar2 = FUN_207c6(p1);
+    uVar2 = EclReadCharVar(p1);
   }
   else if (cVar3 == 2) {
     if (cVar4 == 1) {

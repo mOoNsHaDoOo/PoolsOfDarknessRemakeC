@@ -5,31 +5,31 @@
 	include	"pod.i"
 
 	xdef	_LAB_42360
-	xdef	_FUN_42362
-	xref	_FUN_422e8
-	xref	_FUN_45e88
+	xdef	_SpellSticksToSnakes
+	xref	_SpellPoison
+	xref	_ApplySpellToTargets
 	xref	_ALV_70102
 	xref	_ALV_701da
 	xref	_ALV_70222
 	xref	_ALV_7024c
 	xref	_ALV_70282
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 
 	section	text,code
 
-; _FUN_422e8 [$422e8-$42360] is implemented in C (src/)
+; _SpellPoison [$422e8-$42360] is implemented in C (src/)
 _LAB_42360:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_42362   [$42362]
+; _SpellSticksToSnakes   [$42362]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_42362:
+_SpellSticksToSnakes:
 	link.w	a5,#$fffc
-	movea.l	_DAT_757f2(a4),a0
+	movea.l	_FirstSpellTarget(a4),a0
 	cmpi.b	#6,137(a0)
 	bcc.w	_LAB_423d2
 	pea	_LAB_423fc(pc)
@@ -38,42 +38,42 @@ _FUN_42362:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
 	move.w	d1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45e88
+	jsr	_ApplySpellToTargets
 	pea	-4(a5)
 	move.w	#3,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	24(sp),sp
 	beq.w	_LAB_423d0
 	clr.w	-(sp)
 	move.l	-4(a5),-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	move.w	#3,-(sp)
 	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
 	lea	12(sp),sp
 _LAB_423d0:
 	bra.w	_LAB_423f8
 _LAB_423d2:
-	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _FUN_292ca
+	move.l	_FirstSpellTarget(a4),-(sp)
+	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_423f8
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_423fd(pc)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	lea	12(sp),sp
 _LAB_423f8:

@@ -4,37 +4,37 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_240e0
-	xdef	_FUN_241ae
+	xdef	_DispellingEvilEffect
+	xdef	_ResistColdEffect
 	xdef	_LAB_24270
-	xdef	_FUN_2435c
+	xdef	_ResistFireEffect
 	xdef	_LAB_243f6
-	xref	_FUN_240fc
+	xref	_ImmuneElectricityEffect
 	xref	_FUN_2410e
-	xref	_FUN_24148
-	xref	_FUN_2417c
-	xref	_FUN_241d0
-	xref	_FUN_24272
+	xref	_ProtFromEvilEffect
+	xref	_ProtFromGoodEffect
+	xref	_CharmedEffect
+	xref	_BarkskinEffect
 	xref	_FUN_2428a
-	xref	_FUN_2428c
+	xref	_SlowPoisonEffect
 	xref	_FUN_242fa
-	xref	_FUN_242fc
-	xref	_FUN_2432e
-	xref	_FUN_2437e
+	xref	_ShieldEffect
+	xref	_ResistCharmEffect
+	xref	_SilencedEffect
 	xref	_CurrentPlayer
-	xref	_DAT_76952
-	xref	_DAT_76ad0
+	xref	_HitRollValue
+	xref	_DamageAmount
 	xref	_DAT_76ad3
 	xref	_DAT_77902
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_240e0   [$240e0]
-; called from: _FUN_26a40
+; _DispellingEvilEffect   [$240e0]
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_240e0:
+_DispellingEvilEffect:
 	tst.b	13(sp)
 	bne.w	_LAB_240fa
 	movea.l	_CurrentPlayer(a4),a0
@@ -42,71 +42,71 @@ _FUN_240e0:
 	move.b	197(a0),d0
 	andi.w	#1,d0
 	beq.w	_LAB_240fa
-	subq.b	#7,_DAT_76952(a4)
+	subq.b	#7,_HitRollValue(a4)
 _LAB_240fa:
 	rts
 
-; _FUN_240fc [$240fc-$2410e] is implemented in C (src/)
+; _ImmuneElectricityEffect [$240fc-$2410e] is implemented in C (src/)
 
 ; _FUN_2410e [$2410e-$24148] is implemented in C (src/)
 
-; _FUN_24148 [$24148-$2417c] is implemented in C (src/)
+; _ProtFromEvilEffect [$24148-$2417c] is implemented in C (src/)
 
-; _FUN_2417c [$2417c-$241ae] is implemented in C (src/)
+; _ProtFromGoodEffect [$2417c-$241ae] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_241ae   [$241ae]
-; called from: _FUN_26a40
+; _ResistColdEffect   [$241ae]
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_241ae:
+_ResistColdEffect:
 	tst.b	13(sp)
 	bne.w	_LAB_241ce
 	btst	#1,_DAT_76ad3(a4)
 	beq.w	_LAB_241ce
-	move.w	_DAT_76ad0(a4),d0
+	move.w	_DamageAmount(a4),d0
 	ext.l	d0
 	divs.w	#2,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	addq.b	#3,_DAT_77902(a4)
 _LAB_241ce:
 	rts
 
-; _FUN_241d0 [$241d0-$24270] is implemented in C (src/)
+; _CharmedEffect [$241d0-$24270] is implemented in C (src/)
 _LAB_24270:
 	dc.b	$4e,$75
 
-; _FUN_24272 [$24272-$2428a] is implemented in C (src/)
+; _BarkskinEffect [$24272-$2428a] is implemented in C (src/)
 
 ; _FUN_2428a [$2428a-$2428c] is implemented in C (src/)
 
-; _FUN_2428c [$2428c-$242fa] is implemented in C (src/)
+; _SlowPoisonEffect [$2428c-$242fa] is implemented in C (src/)
 
 ; _FUN_242fa [$242fa-$242fc] is implemented in C (src/)
 
-; _FUN_242fc [$242fc-$2432e] is implemented in C (src/)
+; _ShieldEffect [$242fc-$2432e] is implemented in C (src/)
 
-; _FUN_2432e [$2432e-$2435c] is implemented in C (src/)
+; _ResistCharmEffect [$2432e-$2435c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2435c   [$2435c]
-; called from: _FUN_26a40
+; _ResistFireEffect   [$2435c]
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2435c:
+_ResistFireEffect:
 	tst.b	13(sp)
 	bne.w	_LAB_2437c
 	btst	#0,_DAT_76ad3(a4)
 	beq.w	_LAB_2437c
-	move.w	_DAT_76ad0(a4),d0
+	move.w	_DamageAmount(a4),d0
 	ext.l	d0
 	divs.w	#2,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	addq.b	#3,_DAT_77902(a4)
 _LAB_2437c:
 	rts
 
-; _FUN_2437e [$2437e-$243f6] is implemented in C (src/)
+; _SilencedEffect [$2437e-$243f6] is implemented in C (src/)
 _LAB_243f6:
 	dc.b	'is %s',0
 

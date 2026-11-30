@@ -36,7 +36,7 @@ extern UBYTE DAT_77af6;
 
 /*
  * FUN_39e18   [$39e18, original module m39e18]
- * called from: FUN_38e8e, FUN_3b170
+ * called from: ModifyCharacter, WaitMenuChoice
  */
 void FUN_39e18(WORD p1)
 
@@ -47,7 +47,7 @@ void FUN_39e18(WORD p1)
 
 /*
  * FUN_39e28   [$39e28, original module m39e18]
- * called from: FUN_3a856, FUN_3b04e
+ * called from: ModifyConstitution, ModifyHitPoints
  */
 BYTE FUN_39e28(Player *p1)
 
@@ -70,7 +70,7 @@ BYTE FUN_39e28(Player *p1)
         if ((cVar3 == 4) || (cVar3 == 1)) {
           iVar4++;
         }
-        cVar2 = FUN_34528(p1,(WORD)cVar3);
+        cVar2 = ConHpAdjustment(p1,(WORD)cVar3);
         iVar6 = (WORD)cVar2 * (UWORD)p1->level[(WORD)cVar3] + iVar6;
       }
       else {
@@ -97,7 +97,7 @@ BYTE FUN_39e28(Player *p1)
             iVar4 = iVar4 + (uVar1 & 0xff) * 2 + 10;
           }
         }
-        cVar2 = FUN_34528(p1,(WORD)cVar3);
+        cVar2 = ConHpAdjustment(p1,(WORD)cVar3);
         iVar6 = (WORD)cVar2 * ((UBYTE)(&DAT_71e91)[(WORD)cVar3] - 1) + iVar6;
       }
     }
@@ -112,10 +112,10 @@ BYTE FUN_39e28(Player *p1)
 }
 
 /*
- * FUN_39fb4   [$39fb4, original module m39e18]
- * called from: FUN_3a1b8, FUN_3a3f2, FUN_3a55a, FUN_3a6ec, FUN_3a856, FUN_3aa40, FUN_3b04e
+ * UndoModifyCharacter   [$39fb4, original module m39e18]
+ * called from: ModifyCharisma, ModifyConstitution, ModifyDexterity, ModifyHitPoints, ModifyIntelligence, ModifyStrength, ModifyWisdom
  */
-void FUN_39fb4(void)
+void UndoModifyCharacter(void)
 
 {
   BYTE cVar1;
@@ -134,7 +134,7 @@ void FUN_39fb4(void)
 
 /*
  * FUN_3a02c   [$3a02c, original module m39e18]
- * called from: FUN_3a1b8, FUN_3a3f2, FUN_3a55a, FUN_3a6ec, FUN_3a856, FUN_3aa40, FUN_3b04e
+ * called from: ModifyCharisma, ModifyConstitution, ModifyDexterity, ModifyHitPoints, ModifyIntelligence, ModifyStrength, ModifyWisdom
  */
 void FUN_3a02c(void)
 
@@ -144,8 +144,8 @@ void FUN_3a02c(void)
   
   ComputeSpellSlots(CurrentPlayer);
   if (CurrentPlayer->level[5] != 0) {
-    FUN_3b484();
-    FUN_1fdf2(CurrentPlayer);
+    ForgetMageSpells();
+    GrantStartingSpells(CurrentPlayer);
   }
   DAT_77af5 = 0;
   DAT_757a2 = '\0';
@@ -153,16 +153,16 @@ void FUN_3a02c(void)
     if (CurrentPlayer->level[(WORD)cVar2] != 0) {
       if (CurrentPlayer->level[(WORD)cVar2] < (UBYTE)(&DAT_71e91)[(WORD)cVar2]) {
         if (cVar2 == 4) {
-          cVar1 = FUN_2b8f0(CurrentPlayer,4);
+          cVar1 = ConHitPointBonus(CurrentPlayer,4);
           DAT_77af5 = DAT_77af5 + cVar1 * (CurrentPlayer->level[4] + 1);
         }
         else {
-          cVar1 = FUN_2b8f0(CurrentPlayer,(WORD)cVar2);
+          cVar1 = ConHitPointBonus(CurrentPlayer,(WORD)cVar2);
           DAT_77af5 = DAT_77af5 + cVar1 * CurrentPlayer->level[(WORD)cVar2];
         }
       }
       else {
-        cVar1 = FUN_2b8f0(CurrentPlayer,(WORD)cVar2);
+        cVar1 = ConHitPointBonus(CurrentPlayer,(WORD)cVar2);
         DAT_77af5 = DAT_77af5 + cVar1 * ((&DAT_71e91)[(WORD)cVar2] + -1);
       }
       DAT_757a2++;
@@ -179,10 +179,10 @@ void FUN_3a02c(void)
 }
 
 /*
- * FUN_3a1b8   [$3a1b8, original module m39e18]
- * called from: FUN_3b170
+ * ModifyStrength   [$3a1b8, original module m39e18]
+ * called from: ModifyCharacter
  */
-void FUN_3a1b8(WORD p1)
+void ModifyStrength(WORD p1)
 
 {
   UWORD uVar1;
@@ -191,12 +191,12 @@ void FUN_3a1b8(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3a1c2:
-    FUN_39d90(1);
+    SelectModifyField(1);
     goto L_3a3e6;
   }
   if (uVar1 == 1) {
 L_3a1d0:
-    FUN_39d90(7);
+    SelectModifyField(7);
     goto L_3a3e6;
   }
   if (uVar1 == 2) {
@@ -227,7 +227,7 @@ L_3a1de:
         goto L_3a3e6;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3a3e6;
       }
       if (uVar1 == 0x82) goto L_3a1de;
@@ -261,15 +261,15 @@ L_3a1de:
     }
   }
 L_3a3e6:
-  FUN_3b3b8(0,0);
+  DrawModifyField(0,0);
   return;
 }
 
 /*
- * FUN_3a3f2   [$3a3f2, original module m39e18]
- * called from: FUN_3b170
+ * ModifyIntelligence   [$3a3f2, original module m39e18]
+ * called from: ModifyCharacter
  */
-void FUN_3a3f2(WORD p1)
+void ModifyIntelligence(WORD p1)
 
 {
   UWORD uVar1;
@@ -278,12 +278,12 @@ void FUN_3a3f2(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3a3fc:
-    FUN_39d90(2);
+    SelectModifyField(2);
     goto L_3a54c;
   }
   if (uVar1 == 1) {
 L_3a40a:
-    FUN_39d90(0);
+    SelectModifyField(0);
     goto L_3a54c;
   }
   if (uVar1 == 2) {
@@ -303,7 +303,7 @@ L_3a416:
         goto L_3a54c;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3a54c;
       }
       if (uVar1 == 0x82) goto L_3a416;
@@ -327,15 +327,15 @@ L_3a416:
     }
   }
 L_3a54c:
-  FUN_3b3b8(0,1);
+  DrawModifyField(0,1);
   return;
 }
 
 /*
- * FUN_3a55a   [$3a55a, original module m39e18]
- * called from: FUN_3b170
+ * ModifyWisdom   [$3a55a, original module m39e18]
+ * called from: ModifyCharacter
  */
-void FUN_3a55a(WORD p1)
+void ModifyWisdom(WORD p1)
 
 {
   UWORD uVar1;
@@ -344,12 +344,12 @@ void FUN_3a55a(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3a564:
-    FUN_39d90(3);
+    SelectModifyField(3);
     goto L_3a6de;
   }
   if (uVar1 == 1) {
 L_3a572:
-    FUN_39d90(1);
+    SelectModifyField(1);
     goto L_3a6de;
   }
   if (uVar1 == 2) {
@@ -372,7 +372,7 @@ L_3a580:
         goto L_3a6de;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3a6de;
       }
       if (uVar1 == 0x82) goto L_3a580;
@@ -399,15 +399,15 @@ L_3a580:
     }
   }
 L_3a6de:
-  FUN_3b3b8(0,2);
+  DrawModifyField(0,2);
   return;
 }
 
 /*
- * FUN_3a6ec   [$3a6ec, original module m39e18]
- * called from: FUN_3b170
+ * ModifyDexterity   [$3a6ec, original module m39e18]
+ * called from: ModifyCharacter
  */
-void FUN_3a6ec(WORD p1)
+void ModifyDexterity(WORD p1)
 
 {
   UWORD uVar1;
@@ -416,12 +416,12 @@ void FUN_3a6ec(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3a6f6:
-    FUN_39d90(4);
+    SelectModifyField(4);
     goto L_3a848;
   }
   if (uVar1 == 1) {
 L_3a704:
-    FUN_39d90(2);
+    SelectModifyField(2);
     goto L_3a848;
   }
   if (uVar1 == 2) {
@@ -441,7 +441,7 @@ L_3a712:
         goto L_3a848;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3a848;
       }
       if (uVar1 == 0x82) goto L_3a712;
@@ -465,15 +465,15 @@ L_3a712:
     }
   }
 L_3a848:
-  FUN_3b3b8(0,3);
+  DrawModifyField(0,3);
   return;
 }
 
 /*
- * FUN_3a856   [$3a856, original module m39e18]
- * called from: FUN_3b170
+ * ModifyConstitution   [$3a856, original module m39e18]
+ * called from: ModifyCharacter
  */
-void FUN_3a856(WORD p1)
+void ModifyConstitution(WORD p1)
 
 {
   UBYTE bVar2;
@@ -483,12 +483,12 @@ void FUN_3a856(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3a860:
-    FUN_39d90(5);
+    SelectModifyField(5);
     goto L_3aa32;
   }
   if (uVar1 == 1) {
 L_3a86e:
-    FUN_39d90(3);
+    SelectModifyField(3);
     goto L_3aa32;
   }
   if (uVar1 == 2) {
@@ -506,7 +506,7 @@ L_3a87c:
       CurrentPlayer->hp_max = bVar2;
     }
     CurrentPlayer->hp = CurrentPlayer->hp_max;
-    FUN_3b3b8(0,4);
+    DrawModifyField(0,4);
   }
   else {
     if (uVar1 != 3) {
@@ -515,7 +515,7 @@ L_3a87c:
         goto L_3aa32;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3aa32;
       }
       if (uVar1 == 0x82) goto L_3a87c;
@@ -537,24 +537,24 @@ L_3a87c:
       CurrentPlayer->ability[AB_CON].current =
            (&DAT_711dc)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6];
     }
-    bVar2 = FUN_34096(CurrentPlayer);
+    bVar2 = MaxPossibleHitPoints(CurrentPlayer);
     if (bVar2 < CurrentPlayer->hp_max) {
-      bVar2 = FUN_34096(CurrentPlayer);
+      bVar2 = MaxPossibleHitPoints(CurrentPlayer);
       CurrentPlayer->hp_max = bVar2;
     }
     CurrentPlayer->hp = CurrentPlayer->hp_max;
-    FUN_3b3b8(0,7);
+    DrawModifyField(0,7);
   }
 L_3aa32:
-  FUN_3b3b8(0,4);
+  DrawModifyField(0,4);
   return;
 }
 
 /*
- * FUN_3aa40   [$3aa40, original module m39e18]
- * called from: FUN_3b170
+ * ModifyCharisma   [$3aa40, original module m39e18]
+ * called from: ModifyCharacter
  */
-void FUN_3aa40(WORD p1)
+void ModifyCharisma(WORD p1)
 
 {
   BYTE cVar2;
@@ -566,16 +566,16 @@ void FUN_3aa40(WORD p1)
 L_3aa4a:
     cVar2 = FUN_1c7ec();
     if (cVar2 == '\0') {
-      FUN_39d90(6);
+      SelectModifyField(6);
     }
     else {
-      FUN_39d90(7);
+      SelectModifyField(7);
     }
     goto L_3abb0;
   }
   if (uVar1 == 1) {
 L_3aa6c:
-    FUN_39d90(4);
+    SelectModifyField(4);
     goto L_3abb0;
   }
   if (uVar1 == 2) {
@@ -595,7 +595,7 @@ L_3aa7a:
         goto L_3abb0;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3abb0;
       }
       if (uVar1 == 0x82) goto L_3aa7a;
@@ -619,6 +619,6 @@ L_3aa7a:
     }
   }
 L_3abb0:
-  FUN_3b3b8(0,5);
+  DrawModifyField(0,5);
   return;
 }

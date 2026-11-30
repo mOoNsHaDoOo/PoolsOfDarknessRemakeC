@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_528be
+	xdef	_GlibDeleteItem
 	xref	_ResourceShift
 	xref	_ALV_7088e
 	xref	_ALV_70948
@@ -15,10 +15,10 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_528be (unreferenced)   [$528be]
+; _GlibDeleteItem (unreferenced)   [$528be]
 ; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_528be:
+_GlibDeleteItem:
 	link.w	a5,#$ffec
 	movem.l	d2-d7/a2,-(sp)
 	move.w	8(a5),d5
@@ -30,7 +30,7 @@ _FUN_528be:
 	addq.w	#2,sp
 	blt.w	_LAB_528e8
 	move.l	a2,-(sp)
-	jsr	_ALV_7095a(a4)                     ; far call -> _FUN_51ad4
+	jsr	_ALV_7095a(a4)                     ; far call -> _GlibCount
 	cmp.w	d2,d0
 	addq.w	#4,sp
 	bgt.w	_LAB_528f4

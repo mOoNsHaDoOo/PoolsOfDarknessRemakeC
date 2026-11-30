@@ -7,10 +7,10 @@
 	xdef	_LAB_51fa0
 	xdef	_LAB_520b2
 	xdef	_ReadDecodeTable
-	xref	_FUN_51f66
+	xref	_LoadTextLibrary
 	xref	_GlibReadText
-	xref	_FUN_52024
-	xref	_FUN_52066
+	xref	_ReadGlibItemCallback
+	xref	_LoadGlibItem
 	xref	_FileSize
 	xref	_ALV_7088e
 	xref	_ALV_70a38
@@ -19,15 +19,15 @@
 
 	section	text,code
 
-; _FUN_51f66 [$51f66-$51fa0] is implemented in C (src/)
+; _LoadTextLibrary [$51f66-$51fa0] is implemented in C (src/)
 _LAB_51fa0:
 	dc.b	$42,$54,$58,$00
 
 ; _GlibReadText [$51fa4-$52024] is implemented in C (src/)
 
-; _FUN_52024 [$52024-$52066] is implemented in C (src/)
+; _ReadGlibItemCallback [$52024-$52066] is implemented in C (src/)
 
-; _FUN_52066 [$52066-$520b2] is implemented in C (src/)
+; _LoadGlibItem [$52066-$520b2] is implemented in C (src/)
 _LAB_520b2:
 	dc.b	$47,$4c,$42,$00
 

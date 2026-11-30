@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 
 /*
- * FUN_4ceea   [$4ceea, original module m4ceea]
- * called from: FUN_27724, FUN_4ca76
+ * HumanFormerClass   [$4ceea, original module m4ceea]
+ * called from: DualClassMenu, FUN_27724
  */
-BYTE FUN_4ceea(Player *p1)
+BYTE HumanFormerClass(Player *p1)
 
 {
   BYTE cVar1;
@@ -33,10 +33,10 @@ BYTE FUN_4ceea(Player *p1)
 }
 
 /*
- * FUN_4cf3a   [$4cf3a, original module m4ceea]
- * called from: FUN_4c92e, FUN_4ca76
+ * HumanCurrentClass   [$4cf3a, original module m4ceea]
+ * called from: CanDualClassTo, DualClassMenu
  */
-BYTE FUN_4cf3a(Player *p1)
+BYTE HumanCurrentClass(Player *p1)
 
 {
   BYTE cVar1;
@@ -60,7 +60,7 @@ BYTE FUN_4cf3a(Player *p1)
 
 /*
  * DualClassLevel   [$4cf8a, original module m4ceea]
- * called from: FUN_1d248, FUN_1e7b2, FUN_4ca76, FormerClassActive, ShowCharacterSheet
+ * called from: DrawIconEditor, DualClassMenu, FormerClassActive, RollAbilityScores, ShowCharacterSheet
  */
 BYTE DualClassLevel(Player *p1)
 
@@ -82,10 +82,10 @@ BYTE DualClassLevel(Player *p1)
 }
 
 /*
- * FUN_4cfd6   [$4cfd6, original module m4ceea]
- * called from: FUN_27724, FUN_4ca76
+ * IsHuman   [$4cfd6, original module m4ceea]
+ * called from: DualClassMenu, FUN_27724
  */
-BYTE FUN_4cfd6(Player *p1)
+BYTE IsHuman(Player *p1)
 
 {
   return p1->race == 5;
@@ -93,7 +93,7 @@ BYTE FUN_4cfd6(Player *p1)
 
 /*
  * FormerClassActive   [$4cff8, original module m4ceea]
- * called from: CanCureDisease, CanLayOnHands, ClassLevel, FUN_4c210, TrainCharacter
+ * called from: CanCureDisease, CanLayOnHands, ClassLevel, TrainCharacter, UpdateClassAbilities
  */
 BYTE FormerClassActive(Player *p1)
 
@@ -106,7 +106,7 @@ BYTE FormerClassActive(Player *p1)
 
 /*
  * ClassLevel   [$4d01e, original module m4ceea]
- * called from: AiTryCast, AiTryTurnUndead, BuildCombatMenu, ComputeSavingThrows, ComputeSpellSlots, FUN_17f1c, FUN_19f24, FUN_1bf74 ...
+ * called from: AddItemSpells, AiTryCast, AiTryTurnUndead, ApplyItemSpecial, AttackDamage, BuildCombatMenu, CanUseSpellClass, ComputeClericSpells ...
  */
 BYTE ClassLevel(Player *p1,WORD p2)
 

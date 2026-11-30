@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_51b62
-	xref	_FUN_51b2a
+	xref	_GlibType
 
 	section	text,code
 
-; _FUN_51b2a [$51b2a-$51b62] is implemented in C (src/)
+; _GlibType [$51b2a-$51b62] is implemented in C (src/)
 _LAB_51b62:
 	dc.b	'LBType: Invalid Library File',0
 	dc.b	$00

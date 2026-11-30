@@ -4,32 +4,32 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_374fc
-	xdef	_FUN_378f4
+	xdef	_SortAreaResults
+	xdef	_InFrontArc
 	xdef	_FindInArea
 	xdef	_FUN_37f40
 	xdef	_FUN_3815c
 	xref	_FUN_374d8
-	xref	_FUN_374da
-	xref	_FUN_37608
-	xref	_FUN_3766e
+	xref	_SignOf
+	xref	_LineInit
+	xref	_LineStep
 	xref	_LineOfSight
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
 	xref	_FUN_38160
 	xref	_FUN_38174
 	xref	_FUN_3817c
-	xref	_FUN_38184
-	xref	_FUN_3818c
+	xref	_SetChosenPlayer
+	xref	_GetChosenPlayer
 	xref	_FUN_38192
 	xref	_FUN_3819a
-	xref	_FUN_381a2
-	xref	_FUN_381d0
+	xref	_MenuEntryAt
+	xref	_MenuLength
 	xref	_ClearStatusLine
 	xref	_FUN_38244
 	xref	_FUN_38276
 	xref	_AskYesNo
-	xref	_FUN_38300
+	xref	_ShowPressReturn
 	xref	_ALV_706fc
 	xref	_ALV_70888
 	xref	_ALV_70906
@@ -47,14 +47,14 @@
 
 ; _FUN_374d8 [$374d8-$374da] is implemented in C (src/)
 
-; _FUN_374da [$374da-$374fc] is implemented in C (src/)
+; _SignOf [$374da-$374fc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_374fc   [$374fc]
+; _SortAreaResults   [$374fc]
 ; called from: _FindInArea
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_374fc:
+_SortAreaResults:
 	link.w	a5,#$fffc
 	movem.l	d2-d5,-(sp)
 	cmpi.b	#1,_DAT_76d44(a4)
@@ -165,18 +165,18 @@ _LAB_37600:
 	unlk	a5
 	rts
 
-; _FUN_37608 [$37608-$3766e] is implemented in C (src/)
+; _LineInit [$37608-$3766e] is implemented in C (src/)
 
-; _FUN_3766e [$3766e-$37798] is implemented in C (src/)
+; _LineStep [$3766e-$37798] is implemented in C (src/)
 
 ; _LineOfSight [$37798-$378f4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_378f4   [$378f4]
-; called from: $70488, _CastSpell, _CombatAttacks, _FUN_43dc4, _FindInArea
+; _InFrontArc   [$378f4]
+; called from: $70488, _CastSpell, _CombatAttacks, _FindInArea, _SpellMeteorSwarm
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_378f4:
+_InFrontArc:
 	movem.l	d2-d7,-(sp)
 	move.b	33(sp),d2
 	move.b	35(sp),d3
@@ -566,7 +566,7 @@ _LAB_37bca:
 
 ;----------------------------------------------------------------------
 ; _FindInArea   [$37bd4]
-; called from: $7048e, _BerserkEffect, _CharmEffect, _CombatantsNear, _EffectEventCheck, _FUN_1980a, _FUN_1ac50, _FUN_1ba16 ...
+; called from: $7048e, _AiSpellTargetScore, _BerserkEffect, _BuildAimTargetList, _CharmEffect, _CombatantDistance, _CombatantsNear, _EffectEventCheck ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) word, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _FindInArea:
@@ -735,7 +735,7 @@ _LAB_37d32:
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_378f4(pc)
+	jsr	_InFrontArc(pc)
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_37e06
@@ -831,7 +831,7 @@ _LAB_37e58:
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_378f4(pc)
+	jsr	_InFrontArc(pc)
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_37eae
@@ -848,7 +848,7 @@ _LAB_37ebe:
 _LAB_37ec0:
 	cmp.b	_CombatantCount(a4),d5
 	bls.w	_LAB_37c4c
-	jsr	_FUN_374fc(pc)
+	jsr	_SortAreaResults(pc)
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5
 	rts
@@ -1078,17 +1078,17 @@ _FUN_3815c:
 
 ; _FUN_3817c [$3817c-$38184] is implemented in C (src/)
 
-; _FUN_38184 [$38184-$3818c] is implemented in C (src/)
+; _SetChosenPlayer [$38184-$3818c] is implemented in C (src/)
 
-; _FUN_3818c [$3818c-$38192] is implemented in C (src/)
+; _GetChosenPlayer [$3818c-$38192] is implemented in C (src/)
 
 ; _FUN_38192 [$38192-$3819a] is implemented in C (src/)
 
 ; _FUN_3819a [$3819a-$381a2] is implemented in C (src/)
 
-; _FUN_381a2 [$381a2-$381d0] is implemented in C (src/)
+; _MenuEntryAt [$381a2-$381d0] is implemented in C (src/)
 
-; _FUN_381d0 [$381d0-$381ee] is implemented in C (src/)
+; _MenuLength [$381d0-$381ee] is implemented in C (src/)
 
 ; _ClearStatusLine [$381ee-$38244] is implemented in C (src/)
 
@@ -1098,6 +1098,6 @@ _FUN_3815c:
 
 ; _AskYesNo [$38292-$38300] is implemented in C (src/)
 
-; _FUN_38300 [$38300-$38374] is implemented in C (src/)
+; _ShowPressReturn [$38300-$38374] is implemented in C (src/)
 
 	end

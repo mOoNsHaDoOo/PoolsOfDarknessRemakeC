@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_406de
-	xref	_FUN_406c0
+	xref	_SpellResistCold
 
 	section	text,code
 
-; _FUN_406c0 [$406c0-$406de] is implemented in C (src/)
+; _SpellResistCold [$406c0-$406de] is implemented in C (src/)
 _LAB_406de:
 	dc.b	'is cold-resistant',0
 

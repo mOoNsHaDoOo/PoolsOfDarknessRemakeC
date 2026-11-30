@@ -4,26 +4,26 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51194
-	xref	_FUN_50f72
-	xref	_FUN_51834
+	xdef	_EnsureFarMemory
+	xref	_DumpResourceGroups
+	xref	_PurgeResourceGroup
 	xref	_ALV_7088e
 	xref	_DAT_752b6
-	xref	_DAT_752ba
+	xref	_ResourceGroupCount
 	xref	_ResourceTable
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_51194   [$51194]
-; called from: _FUN_511f0, _FUN_514fc, _ResourceShift
+; _EnsureFarMemory   [$51194]
+; called from: _GrowLastGroup, _ResizeResourceGroup, _ResourceShift
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_51194:
+_EnsureFarMemory:
 	movem.l	d2,-(sp)
 	move.l	8(sp),d2
 _LAB_5119c:
-	move.w	_DAT_752ba(a4),d0
+	move.w	_ResourceGroupCount(a4),d0
 	ext.l	d0
 	asl.l	#2,d0
 	lea	_ResourceTable(a4),a0
@@ -37,14 +37,14 @@ _LAB_511b6:
 	rts
 _LAB_511bc:
 	clr.w	-(sp)
-	jsr	_FUN_51834
+	jsr	_PurgeResourceGroup
 	tst.b	d0
 	addq.w	#2,sp
 	bne.w	_LAB_5119c
 	pea	_LAB_511dc(pc)
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	move.l	d2,-(sp)
-	jsr	_FUN_50f72
+	jsr	_DumpResourceGroups
 	moveq	#0,d0
 	addq.w	#8,sp
 	bra.w	_LAB_511b6

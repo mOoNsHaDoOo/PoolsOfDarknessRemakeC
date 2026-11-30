@@ -8,7 +8,7 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7346a;
 extern UBYTE * volatile DAT_7346e;
-extern Player * volatile DAT_757f2;
+extern Player * volatile FirstSpellTarget;
 
 /*
  * TempleRemoveCurse   [$4a61c, original module m4a61c]
@@ -30,7 +30,7 @@ void TempleRemoveCurse(void)
   }
   if (((!bVar1) && (cVar2 = FindEffect(CurrentPlayer,EF_ACCURSED,auStack_8), cVar2 == '\0')) &&
      (cVar2 = TempleRefuse((LONG)DAT_7346a), cVar2 == 1)) {
-    DAT_757f2 = CurrentPlayer;
+    FirstSpellTarget = CurrentPlayer;
     RemoveCurse();
   }
   return;

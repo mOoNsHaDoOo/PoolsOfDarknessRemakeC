@@ -4,21 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_34096
-	xdef	_FUN_345aa
-	xdef	_FUN_345ec
-	xdef	_FUN_34a82
-	xdef	_FUN_34b54
+	xdef	_MaxPossibleHitPoints
+	xdef	_ListBoxCount
+	xdef	_ListBoxScrollTo
+	xdef	_ListBoxClick
+	xdef	_ListBoxKeys
 	xref	_FUN_33fc6
 	xref	_FUN_34060
 	xref	_FUN_3406a
-	xref	_FUN_3430c
-	xref	_FUN_34528
+	xref	_AdjustLevelHitPoints
+	xref	_ConHpAdjustment
 	xref	_FUN_34a28
-	xref	_FUN_34c80
-	xref	_FUN_34d44
-	xref	_FUN_34f52
-	xref	_FUN_350ca
+	xref	_ListBoxScrollBar
+	xref	_ListBoxInit
+	xref	_ListBoxSelect
+	xref	_ListBoxMove
 	xref	_ALV_702ca
 	xref	_ALV_7036c
 	xref	_ALV_703a2
@@ -45,11 +45,11 @@
 ; _FUN_3406a [$3406a-$34096] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_34096   [$34096]
-; called from: _FUN_3430c, _FUN_3a856, _FUN_3b04e
+; _MaxPossibleHitPoints   [$34096]
+; called from: _AdjustLevelHitPoints, _ModifyConstitution, _ModifyHitPoints
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_34096:
+_MaxPossibleHitPoints:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2,-(sp)
 	movea.l	8(a5),a2
@@ -83,7 +83,7 @@ _LAB_340e4:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_702ca(a4)                     ; far call -> _FUN_2b8f0
+	jsr	_ALV_702ca(a4)                     ; far call -> _ConHitPointBonus
 	move.b	d0,-3(a5)
 	move.b	d2,d0
 	ext.w	d0
@@ -325,16 +325,16 @@ _LAB_342fa:
 	unlk	a5
 	rts
 
-; _FUN_3430c [$3430c-$34528] is implemented in C (src/)
+; _AdjustLevelHitPoints [$3430c-$34528] is implemented in C (src/)
 
-; _FUN_34528 [$34528-$345aa] is implemented in C (src/)
+; _ConHpAdjustment [$34528-$345aa] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_345aa   [$345aa]
-; called from: _FUN_345ec, _FUN_34b54, _FUN_34d44, _FUN_34f52, _FUN_350ca
+; _ListBoxCount   [$345aa]
+; called from: _ListBoxInit, _ListBoxKeys, _ListBoxMove, _ListBoxScrollTo, _ListBoxSelect
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_345aa:
+_ListBoxCount:
 	link.w	a5,#$fffe
 	movem.l	d2/a2-a3,-(sp)
 	movea.l	8(a5),a3
@@ -363,42 +363,42 @@ _LAB_345e2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_345ec   [$345ec]
-; called from: _FUN_34a28, _FUN_34c80, _FUN_34d44, _FUN_34f52
+; _ListBoxScrollTo   [$345ec]
+; called from: _FUN_34a28, _ListBoxInit, _ListBoxScrollBar, _ListBoxSelect
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_345ec:
+_ListBoxScrollTo:
 	link.w	a5,#$ffe8
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	8(a5),d4
 	move.w	10(a5),d6
 	movea.l	14(a5),a2
 	move.l	a2,-(sp)
-	bsr.w	_FUN_345aa
+	bsr.w	_ListBoxCount
 	move.w	d0,-2(a5)
 	move.w	4(a2),d7
 	move.w	d4,-(sp)
 	move.w	d7,-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _FUN_55ffe
+	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
 	addq.w	#4,sp
 	sub.w	d7,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _FUN_55fe2
+	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _FUN_55ffe
+	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
 	move.w	d0,d4
 	move.w	d6,-(sp)
 	move.w	-2(a5),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _FUN_55fe2
+	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _FUN_55ffe
+	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
 	move.w	d0,d6
 	move.w	10(a2),-6(a5)
 	move.w	12(a2),-8(a5)
@@ -771,11 +771,11 @@ _LAB_34a25:
 ; _FUN_34a28 [$34a28-$34a82] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_34a82   [$34a82]
-; called from: _FUN_34d44
+; _ListBoxClick   [$34a82]
+; called from: _ListBoxInit
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_34a82:
+_ListBoxClick:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	_DAT_74e20(a4),a2
@@ -797,7 +797,7 @@ _FUN_34a82:
 	move.l	a2,-(sp)
 	move.w	#1,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_34f52
+	jsr	_ListBoxSelect
 	move.w	d0,d3
 	cmpi.w	#1,d3
 	lea	24(sp),sp
@@ -839,7 +839,7 @@ _LAB_34af8:
 	move.l	a2,-(sp)
 	clr.w	-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_34f52
+	jsr	_ListBoxSelect
 	lea	24(sp),sp
 	bra.w	_LAB_34af8
 _LAB_34b4c:
@@ -848,11 +848,11 @@ _LAB_34b4c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_34b54   [$34b54]
-; called from: _FUN_34d44
+; _ListBoxKeys   [$34b54]
+; called from: _ListBoxInit
 ; stack parameters: 4(sp) word (unused), 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_34b54:
+_ListBoxKeys:
 	movem.l	d2-d5/a2,-(sp)
 	move.w	26(sp),d4
 	movea.l	_DAT_74e20(a4),a2
@@ -885,7 +885,7 @@ _LAB_34b96:
 	move.w	10(a2),d5
 	move.l	a2,-(sp)
 	move.w	#$ffff,-(sp)
-	jsr	_FUN_350ca
+	jsr	_ListBoxMove
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_34bc2
@@ -893,18 +893,18 @@ _LAB_34b96:
 	bne.w	_LAB_34bc2
 	move.l	a2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_345aa(pc)
+	jsr	_ListBoxCount(pc)
 	addq.w	#4,sp
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_350ca
+	jsr	_ListBoxMove
 	addq.w	#6,sp
 _LAB_34bc2:
 	bra.w	_LAB_34c7a
 _LAB_34bc6:
 	move.l	a2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_350ca
+	jsr	_ListBoxMove
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_34be6
@@ -912,7 +912,7 @@ _LAB_34bc6:
 	move.w	12(a2),d0
 	neg.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_350ca
+	jsr	_ListBoxMove
 	addq.w	#6,sp
 _LAB_34be6:
 	bra.w	_LAB_34c7a
@@ -931,7 +931,7 @@ _LAB_34c04:
 	move.w	d3,d0
 	neg.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_350ca
+	jsr	_ListBoxMove
 	addq.w	#6,sp
 	bra.w	_LAB_34c7a
 _LAB_34c14:
@@ -952,7 +952,7 @@ _LAB_34c2c:
 _LAB_34c3c:
 	move.l	a2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_350ca
+	jsr	_ListBoxMove
 	addq.w	#6,sp
 	bra.w	_LAB_34c7a
 _LAB_34c48:
@@ -978,10 +978,10 @@ _LAB_34c7a:
 	moveq	#1,d0
 	bra.w	_LAB_34b90
 
-; _FUN_34c80 [$34c80-$34d44] is implemented in C (src/)
+; _ListBoxScrollBar [$34c80-$34d44] is implemented in C (src/)
 
-; _FUN_34d44 [$34d44-$34f52] is implemented in C (src/)
+; _ListBoxInit [$34d44-$34f52] is implemented in C (src/)
 
-; _FUN_34f52 [$34f52-$350c4] is implemented in C (src/)
+; _ListBoxSelect [$34f52-$350c4] is implemented in C (src/)
 
 	end

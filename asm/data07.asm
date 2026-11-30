@@ -51,7 +51,7 @@
 	xref	_SetDrawPos
 	xref	_GetScreenBlock
 	xref	_PutScreenBlock
-	xref	_FUN_54424
+	xref	_GetTicks
 	xref	_StartMusicTask
 	xref	_StopMusicTask
 	xref	_SetClipRect
@@ -64,27 +64,27 @@
 	xref	_FUN_55b54
 	xref	_AllocBlock
 	xref	_FormatTo
-	xref	_FUN_55c96
-	xref	_FUN_55ce2
-	xref	_FUN_55d04
-	xref	_FUN_55d28
-	xref	_FUN_55d4c
+	xref	_IsUpperCase
+	xref	_IsDigitChar
+	xref	_ToUpperCase
+	xref	_ToLowerCase
+	xref	_UpperCaseString
 	xref	_FUN_55dd0
 	xref	_FileWrite
 	xref	_FileSeek
-	xref	_FUN_55ee0
-	xref	_FUN_55fe2
-	xref	_FUN_55ffe
+	xref	_IsPrefixNoCase
+	xref	_MinWord
+	xref	_MaxWord
 	xref	_Abs
-	xref	_FUN_5606c
+	xref	_CompareStrings
 	xref	_FileRead
 	xref	_FileReadLong
-	xref	_FUN_56262
-	xref	_FUN_56768
-	xref	_FUN_568da
-	xref	_FUN_56946
-	xref	_FUN_56968
-	xref	_FUN_56a0e
+	xref	_FormatCore
+	xref	_SetFileExtension
+	xref	_AppendPathPart
+	xref	_FindCharPtr
+	xref	_FindByteIndex
+	xref	_StringsEqualNoCase
 	xref	_FUN_56eb6
 	xref	_FUN_56ef2
 	xref	_FUN_56efa
@@ -93,16 +93,16 @@
 	xref	_OpenAudio
 	xref	_InitSound
 	xref	_CloseAudio
-	xref	_FUN_571da
+	xref	_CloseSound
 	xref	_FUN_5726c
 	xref	_SoundStopAll
-	xref	_FUN_5729a
-	xref	_FUN_572a6
-	xref	_FUN_572ae
+	xref	_SetSoundEnabled
+	xref	_SoundEnabled
+	xref	_SetVoiceInstrument
 	xref	_SoundTone
-	xref	_FUN_57410
-	xref	_FUN_574ba
-	xref	_FUN_57648
+	xref	_SoundNote
+	xref	_ErrorBuzz
+	xref	_PlaySampleTimes
 	xref	_InitGadgets
 	xref	_FUN_58776
 
@@ -120,7 +120,7 @@ _ALV_709f0:
 _ALV_709f6:
 	jmp	_PutScreenBlock
 _ALV_709fc:
-	jmp	_FUN_54424
+	jmp	_GetTicks
 _ALV_70a02:
 	jmp	_StartMusicTask
 _ALV_70a08:
@@ -146,15 +146,15 @@ _ALV_70a3e:
 _ALV_70a44:
 	jmp	_FormatTo
 _ALV_70a4a:
-	jmp	_FUN_55c96
+	jmp	_IsUpperCase
 _ALV_70a50:
-	jmp	_FUN_55ce2
+	jmp	_IsDigitChar
 _ALV_70a56:
-	jmp	_FUN_55d04
+	jmp	_ToUpperCase
 _ALV_70a5c:
-	jmp	_FUN_55d28
+	jmp	_ToLowerCase
 _ALV_70a62:
-	jmp	_FUN_55d4c
+	jmp	_UpperCaseString
 _ALV_70a68:
 	jmp	_FUN_55dd0
 _ALV_70a6e:
@@ -162,31 +162,31 @@ _ALV_70a6e:
 _ALV_70a74:
 	jmp	_FileSeek
 _ALV_70a7a:
-	jmp	_FUN_55ee0
+	jmp	_IsPrefixNoCase
 _ALV_70a80:
-	jmp	_FUN_55fe2
+	jmp	_MinWord
 _ALV_70a86:
-	jmp	_FUN_55ffe
+	jmp	_MaxWord
 _ALV_70a8c:
 	jmp	_Abs
 _ALV_70a92:
-	jmp	_FUN_5606c
+	jmp	_CompareStrings
 _ALV_70a98:
 	jmp	_FileRead
 _ALV_70a9e:
 	jmp	_FileReadLong
 _ALV_70aa4:
-	jmp	_FUN_56262
+	jmp	_FormatCore
 _ALV_70aaa:
-	jmp	_FUN_56768
+	jmp	_SetFileExtension
 _ALV_70ab0:
-	jmp	_FUN_568da
+	jmp	_AppendPathPart
 _ALV_70ab6:
-	jmp	_FUN_56946
+	jmp	_FindCharPtr
 _ALV_70abc:
-	jmp	_FUN_56968
+	jmp	_FindByteIndex
 _ALV_70ac2:
-	jmp	_FUN_56a0e
+	jmp	_StringsEqualNoCase
 _ALV_70ac8:
 	jmp	_FUN_56eb6
 _ALV_70ace:
@@ -204,25 +204,25 @@ _ALV_70aec:
 _ALV_70af2:
 	jmp	_CloseAudio
 _ALV_70af8:
-	jmp	_FUN_571da
+	jmp	_CloseSound
 _ALV_70afe:
 	jmp	_FUN_5726c
 _ALV_70b04:
 	jmp	_SoundStopAll
 _ALV_70b0a:
-	jmp	_FUN_5729a
+	jmp	_SetSoundEnabled
 _ALV_70b10:
-	jmp	_FUN_572a6
+	jmp	_SoundEnabled
 _ALV_70b16:
-	jmp	_FUN_572ae
+	jmp	_SetVoiceInstrument
 _ALV_70b1c:
 	jmp	_SoundTone
 _ALV_70b22:
-	jmp	_FUN_57410
+	jmp	_SoundNote
 _ALV_70b28:
-	jmp	_FUN_574ba
+	jmp	_ErrorBuzz
 _ALV_70b2e:
-	jmp	_FUN_57648
+	jmp	_PlaySampleTimes
 _ALV_70b34:
 	jmp	_InitGadgets
 _ALV_70b3a:

@@ -9,17 +9,17 @@ extern volatile BYTE DAT_779e0;
 extern __far BYTE LAB_374cc[];
 
 /*
- * FUN_37490   [$37490, original module m37490]
+ * SaveVaultFile   [$37490, original module m37490]
  * called from: ChooseSaveSlot, VaultMenu
  */
-void FUN_37490(void)
+void SaveVaultFile(void)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   if (DAT_779e0 != 'Z') {
     FormatTo((LONG)auStack_2d,(LONG)LAB_374cc /* "Vault%c.DAT" */,(WORD)DAT_779e0);
-    LoadFromDisk(0x53,auStack_2d,1,FUN_4da5e);
+    LoadFromDisk(0x53,auStack_2d,1,WriteVault);
   }
   return;
 }

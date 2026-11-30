@@ -11,7 +11,7 @@ extern volatile UBYTE DAT_76e7c;
 
 /*
  * FUN_1cba8   [$1cba8, original module m1cba4]
- * called from: FUN_1ce06
+ * called from: ChooseIconBody
  */
 void FUN_1cba8(void)
 
@@ -21,7 +21,7 @@ void FUN_1cba8(void)
 
 /*
  * FUN_1cbaa   [$1cbaa, original module m1cba4]
- * called from: FUN_1ce06
+ * called from: ChooseIconBody
  */
 void FUN_1cbaa(void)
 
@@ -31,15 +31,15 @@ void FUN_1cbaa(void)
 }
 
 /*
- * FUN_1cd14   [$1cd14, original module m1cba4]
- * called from: FUN_1ce06
+ * DrawBodyChoices   [$1cd14, original module m1cba4]
+ * called from: ChooseIconBody
  */
-void FUN_1cd14(void)
+void DrawBodyChoices(void)
 
 {
   DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0x16);
-  FUN_4e082();
+  DrawCombatFrame();
   UpdateScreen();
   for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2++) {
     DrawOnFrontScreen(1);
@@ -49,7 +49,7 @@ void FUN_1cd14(void)
     else {
       DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0x1e);
     }
-    FUN_355c2(1);
+    LoadCharacterIcon(1);
     DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
     UpdateScreen();
     CurrentPlayer->icon_body++;

@@ -14,7 +14,7 @@ extern Gadget * volatile GadgetTable;
 
 /*
  * FUN_58776   [$58776, original module m58776]
- * called from: FUN_273d8
+ * called from: GameMain
  */
 void FUN_58776(void)
 
@@ -40,7 +40,7 @@ LONG SetGadgetClass(WORD p1,UBYTE *p2)
 
 /*
  * BeginGadgets   [$587b0, original module m58776]
- * called from: FUN_1cada, FUN_1ce06, FUN_1d5a8, FUN_1e6c4, FUN_1f6ca, FUN_278cc, FUN_38300, FUN_38a84 ...
+ * called from: ChooseIconBody, ChooseIconHead, FUN_1e6c4, FUN_278cc, IconEditorMain, ListMenu, PickRaceClassScreen, PrepareMenuBar ...
  */
 void BeginGadgets(void)
 

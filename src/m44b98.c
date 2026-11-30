@@ -9,10 +9,10 @@ extern volatile BYTE GameMode;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_44fde   [$44fde, original module m44b98]
- * called from: FUN_45728, FUN_45944
+ * CanUseSpellClass   [$44fde, original module m44b98]
+ * called from: AddItemSpells, BuildSpellList
  */
-BYTE FUN_44fde(Player *p1,WORD p2,WORD p3)
+BYTE CanUseSpellClass(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;

@@ -5,29 +5,29 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
-extern volatile UWORD DAT_76ad2;
+extern volatile UBYTE CastingSpell;
+extern volatile UWORD DamageType;
 extern __far BYTE LAB_420e4[];
 
 /*
- * FUN_420ae   [$420ae, original module m420ae]
+ * JavelinOfLightning   [$420ae, original module m420ae]
  * called from: FUN_44d32
  */
-void FUN_420ae(void)
+void JavelinOfLightning(void)
 
 {
-  DAT_76ad2 = 0xc;
-  FUN_41bb0(3,0x14,0);
+  DamageType = 0xc;
+  LightningBoltPath(3,0x14,0);
   return;
 }
 
 /*
- * FUN_420c6   [$420c6, original module m420ae]
+ * WandOfParalyzation   [$420c6, original module m420ae]
  * called from: FUN_44d32
  */
-void FUN_420c6(void)
+void WandOfParalyzation(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_420e4 /* "is paralyzed" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_420e4 /* "is paralyzed" */);
   return;
 }

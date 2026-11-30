@@ -6,11 +6,11 @@
 
 	xdef	_LAB_3240a
 	xdef	_LAB_3241b
-	xref	_FUN_3237a
+	xref	_TradeItem
 
 	section	text,code
 
-; _FUN_3237a [$3237a-$3240a] is implemented in C (src/)
+; _TradeItem [$3237a-$3240a] is implemented in C (src/)
 _LAB_3240a:
 	dc.b	'Trade with whom?',0
 _LAB_3241b:

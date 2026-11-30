@@ -4,21 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2147e
-	xdef	_FUN_215bc
-	xdef	_FUN_21616
-	xdef	_FUN_216a0
+	xdef	_EclPushReturn
+	xdef	_RobMoney
+	xdef	_RobItems
+	xdef	_EclSkipCommand
 	xdef	_LAB_21962
 	xdef	_LAB_21971
 	xref	_EclReadOperands
 	xref	_EclEvalOperand
-	xref	_FUN_20714
-	xref	_FUN_2121e
-	xref	_FUN_21312
-	xref	_FUN_21386
-	xref	_FUN_21420
+	xref	_MakeWord
+	xref	_EclHorizontalChoice
+	xref	_EclListMenu
+	xref	_SetStringCompareFlags
+	xref	_SetCompareFlags
 	xref	_StepPosition
-	xref	_FUN_2181e
+	xref	_PartySpeedRange
 	xref	_ShowDamage
 	xref	_ALV_70126
 	xref	_ALV_70210
@@ -36,20 +36,20 @@
 
 	section	text,code
 
-; _FUN_2121e [$2121e-$21312] is implemented in C (src/)
+; _EclHorizontalChoice [$2121e-$21312] is implemented in C (src/)
 
-; _FUN_21312 [$21312-$21386] is implemented in C (src/)
+; _EclListMenu [$21312-$21386] is implemented in C (src/)
 
-; _FUN_21386 [$21386-$21420] is implemented in C (src/)
+; _SetStringCompareFlags [$21386-$21420] is implemented in C (src/)
 
-; _FUN_21420 [$21420-$2147e] is implemented in C (src/)
+; _SetCompareFlags [$21420-$2147e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2147e   [$2147e]
+; _EclPushReturn   [$2147e]
 ; called from: $700c2, _EclGosub, _EclOnGoto
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2147e:
+_EclPushReturn:
 	movem.l	d2/a2,-(sp)
 	move.b	13(sp),d2
 	tst.l	_DAT_772bc(a4)
@@ -86,7 +86,7 @@ _LAB_214ca:
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
-	jsr	_FUN_20714
+	jsr	_MakeWord
 	move.w	d0,_EclPC(a4)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2/a2
@@ -95,11 +95,11 @@ _LAB_214ca:
 ; _StepPosition [$21502-$215bc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_215bc   [$215bc]
+; _RobMoney   [$215bc]
 ; called from: $700ce, _EclRob
 ; stack parameters: 4(sp) word, 6(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_215bc:
+_RobMoney:
 	movem.l	d2/a2,-(sp)
 	move.w	12(sp),d2
 	movea.l	14(sp),a2
@@ -131,11 +131,11 @@ _FUN_215bc:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_21616   [$21616]
+; _RobItems   [$21616]
 ; called from: $700d4, _EclRob
 ; stack parameters: 4(sp) byte, 6(sp) long
 ;----------------------------------------------------------------------
-_FUN_21616:
+_RobItems:
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.b	25(sp),d2
 	move.l	26(sp),d4
@@ -181,12 +181,12 @@ _LAB_21666:
 	tst.b	53(a2)
 	beq.w	_LAB_2168c
 	move.l	a2,-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	addq.w	#4,sp
 _LAB_2168c:
 	move.l	a2,-(sp)
 	move.l	d4,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	addq.w	#8,sp
 _LAB_21696:
 	movea.l	a3,a2
@@ -196,11 +196,11 @@ _LAB_2169a:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_216a0   [$216a0]
+; _EclSkipCommand   [$216a0]
 ; called from: $700da, _EclIf
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_216a0:
+_EclSkipCommand:
 	moveq	#0,d0
 	move.w	_EclPC(a4),d0
 	movea.l	_EclCode(a4),a0
@@ -353,7 +353,7 @@ _LAB_2181a	equ	_LAB_21818+2
 _LAB_2181c:
 	rts
 
-; _FUN_2181e [$2181e-$2186a] is implemented in C (src/)
+; _PartySpeedRange [$2181e-$2186a] is implemented in C (src/)
 
 ; _ShowDamage [$2186a-$21962] is implemented in C (src/)
 _LAB_21962:

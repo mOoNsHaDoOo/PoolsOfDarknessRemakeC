@@ -7,7 +7,7 @@
 	xdef	_LAB_37484
 	xref	_AddToParty
 	xref	_FUN_37432
-	xref	_FUN_37446
+	xref	_LoadVaultFile
 
 	section	text,code
 
@@ -15,7 +15,7 @@
 
 ; _FUN_37432 [$37432-$37446] is implemented in C (src/)
 
-; _FUN_37446 [$37446-$37484] is implemented in C (src/)
+; _LoadVaultFile [$37446-$37484] is implemented in C (src/)
 _LAB_37484:
 	dc.b	'Vault%c.DAT',0
 

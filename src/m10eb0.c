@@ -15,10 +15,10 @@ extern __far BYTE LAB_1120a[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_10eb0   [$10eb0, original module m10eb0]
- * called from: FUN_10ef6
+ * AddTextListLine   [$10eb0, original module m10eb0]
+ * called from: ShowPartySpellEffects
  */
-void FUN_10eb0(WORD p1,LONG p2,UBYTE *p3)
+void AddTextListLine(WORD p1,LONG p2,UBYTE *p3)
 
 {
   PoolAlloc((UBYTE *)(*(LONG *)p3 + 0x2a),0x2e,DAT_757c2);
@@ -30,10 +30,10 @@ void FUN_10eb0(WORD p1,LONG p2,UBYTE *p3)
 }
 
 /*
- * FUN_10ef6   [$10ef6, original module m10eb0]
+ * ShowPartySpellEffects   [$10ef6, original module m10eb0]
  * called from: CampMagicMenu
  */
-void FUN_10ef6(void)
+void ShowPartySpellEffects(void)
 
 {
     LONG frame_[18];   /* original stack frame: local_38=-$38, auStack_36=-$36, local_d=-$d, local_c=-$c, local_8=-$8 */
@@ -55,7 +55,7 @@ void FUN_10ef6(void)
   for (; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
     cVar3 = '\0';
     if (pPVar5 != PartyList) {
-      FUN_10eb0(1,(LONG)pPVar5->name,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+      AddTextListLine(1,(LONG)pPVar5->name,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
     }
     for (pEVar4 = pPVar5->effects; pEVar4 != (Effect *)0x0; pEVar4 = pEVar4->next) {
       bVar2 = true;
@@ -90,21 +90,21 @@ void FUN_10ef6(void)
         cVar3++;
         p3 = &(*(UBYTE * *)((UBYTE *)frame_ + 44));
         p2 = FormatText((LONG)LAB_111f2 /* " %s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
-        FUN_10eb0(0,p2,(UBYTE *)p3);
+        AddTextListLine(0,p2,(UBYTE *)p3);
       }
     }
     if (cVar3 == '\0') {
-      FUN_10eb0(0,(LONG)LAB_111f6 /* " <No Spell Effects>" */,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+      AddTextListLine(0,(LONG)LAB_111f6 /* " <No Spell Effects>" */,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
     }
-    FUN_10eb0(0,(LONG)LAB_1120a /* " " */,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+    AddTextListLine(0,(LONG)LAB_1120a /* " " */,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
   }
   (*(UBYTE *)((UBYTE *)frame_ + 43)) = 1;
   (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
-  FUN_4df80();
+  DrawPlainFrame();
   MenuInitEntries(1);
   ListMenu((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(UBYTE * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
            (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
-  FUN_38438((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)));
+  MenuFree((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)));
   RedrawScreen();
   return;
 }

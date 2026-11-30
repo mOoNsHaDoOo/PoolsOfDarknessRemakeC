@@ -41,80 +41,80 @@
 	xdef	_ALV_706ea
 	xdef	_ALV_706f0
 	xdef	_ALV_706fc
-	xref	_FUN_3d4be
+	xref	_IsOdd
 	xref	_FUN_3d4ca
 	xref	_Random
-	xref	_FUN_3d4ec
-	xref	_FUN_3d4f8
-	xref	_FUN_3d508
+	xref	_PollKey
+	xref	_HighByte
+	xref	_LowByte
 	xref	_FUN_3d516
 	xref	_FUN_3d524
 	xref	_FormatText
-	xref	_FUN_3d5a4
-	xref	_FUN_3d650
-	xref	_FUN_3d6fc
-	xref	_FUN_3d766
-	xref	_FUN_3d7d0
-	xref	_FUN_3d83a
-	xref	_FUN_3d8a4
-	xref	_FUN_3da24
-	xref	_FUN_3da52
-	xref	_FUN_3dad4
-	xref	_FUN_3db3a
-	xref	_FUN_3db74
+	xref	_StringGreater
+	xref	_StringLess
+	xref	_StringStartsWith
+	xref	_StringIsPrefix
+	xref	_WaitMillis
+	xref	_DrawPicFrame
+	xref	_LoadPicFile
+	xref	_UnloadPicFile
+	xref	_Show3DSprite
+	xref	_LoadBigPic
+	xref	_ShowBigPic
+	xref	_FreeBigPic
 	xref	_TakeMenu
-	xref	_FUN_3ead2
-	xref	_FUN_3ef4a
+	xref	_EndCombat
+	xref	_JournalWordCheck
 	xref	_ShopMenu
 	xref	_PlaySound
-	xref	_FUN_3fc3e
-	xref	_FUN_3fcc0
+	xref	_LoadMusicData
+	xref	_LoadSounds
 	xref	_FUN_3fcf4
 	xref	_FUN_3fd10
 	xref	_FUN_3fd28
 	xref	_RemoveCurse
 	xref	_ItemHoldsSpells
-	xref	_FUN_4461e
+	xref	_RemoveItemSpell
 	xref	_CastSpellMessage
 	xref	_FUN_44d32
-	xref	_FUN_450f2
-	xref	_FUN_45944
-	xref	_FUN_45cf0
-	xref	_FUN_46052
+	xref	_SpellListMenu
+	xref	_BuildSpellList
+	xref	_SpellRange
+	xref	_ChooseSpellTargets
 	xref	_CastSpell
 	xref	_FUN_46bec
 	xref	_FUN_46c60
 	xref	_LoadCombatSprites
 	xref	_DrawCombatIcon
 	xref	_FUN_47076
-	xref	_FUN_4724e
+	xref	_FreeMapIconSets
 	xref	_FUN_4890a
 	xref	_FUN_4890c
 	xref	_FUN_48914
 	xref	_ClearMem
-	xref	_FUN_4892e
+	xref	_QuitGame
 	xref	_FUN_48946
 	xref	_FUN_489ce
-	xref	_FUN_489d2
+	xref	_FlushKeyboard
 	xref	_NewItem
-	xref	_FUN_48a04
+	xref	_FreeItem
 	xref	_FUN_48a24
 	xref	_ShapeCell
 	xref	_FUN_48b02
 
 	section	__MERGED,data
 _ALV_705a0:
-	jmp	_FUN_3d4be
+	jmp	_IsOdd
 _ALV_705a6:
 	jmp	_FUN_3d4ca
 _ALV_705ac:
 	jmp	_Random
 _ALV_705b2:
-	jmp	_FUN_3d4ec
+	jmp	_PollKey
 _ALV_705b8:
-	jmp	_FUN_3d4f8
+	jmp	_HighByte
 _ALV_705be:
-	jmp	_FUN_3d508
+	jmp	_LowByte
 _ALV_705c4:
 	jmp	_FUN_3d516
 _ALV_705ca:
@@ -122,43 +122,43 @@ _ALV_705ca:
 _ALV_705d0:
 	jmp	_FormatText
 _ALV_705d6:
-	jmp	_FUN_3d5a4
+	jmp	_StringGreater
 _ALV_705dc:
-	jmp	_FUN_3d650
+	jmp	_StringLess
 _ALV_705e2:
-	jmp	_FUN_3d6fc
+	jmp	_StringStartsWith
 _ALV_705e8:
-	jmp	_FUN_3d766
+	jmp	_StringIsPrefix
 _ALV_705ee:
-	jmp	_FUN_3d7d0
+	jmp	_WaitMillis
 _ALV_705f4:
-	jmp	_FUN_3d83a
+	jmp	_DrawPicFrame
 _ALV_705fa:
-	jmp	_FUN_3d8a4
+	jmp	_LoadPicFile
 _ALV_70600:
-	jmp	_FUN_3da24
+	jmp	_UnloadPicFile
 _ALV_70606:
-	jmp	_FUN_3da52
+	jmp	_Show3DSprite
 _ALV_7060c:
-	jmp	_FUN_3dad4
+	jmp	_LoadBigPic
 _ALV_70612:
-	jmp	_FUN_3db3a
+	jmp	_ShowBigPic
 _ALV_70618:
-	jmp	_FUN_3db74
+	jmp	_FreeBigPic
 _ALV_7061e:
 	jmp	_TakeMenu
 _ALV_70624:
-	jmp	_FUN_3ead2
+	jmp	_EndCombat
 _ALV_7062a:
-	jmp	_FUN_3ef4a
+	jmp	_JournalWordCheck
 _ALV_70630:
 	jmp	_ShopMenu
 _ALV_70636:
 	jmp	_PlaySound
 _ALV_7063c:
-	jmp	_FUN_3fc3e
+	jmp	_LoadMusicData
 _ALV_70642:
-	jmp	_FUN_3fcc0
+	jmp	_LoadSounds
 _ALV_70648:
 	jmp	_FUN_3fcf4
 _ALV_7064e:
@@ -170,19 +170,19 @@ _ALV_7065a:
 _ALV_70660:
 	jmp	_ItemHoldsSpells
 _ALV_70666:
-	jmp	_FUN_4461e
+	jmp	_RemoveItemSpell
 _ALV_7066c:
 	jmp	_CastSpellMessage
 _ALV_70672:
 	jmp	_FUN_44d32
 _ALV_70678:
-	jmp	_FUN_450f2
+	jmp	_SpellListMenu
 _ALV_7067e:
-	jmp	_FUN_45944
+	jmp	_BuildSpellList
 _ALV_70684:
-	jmp	_FUN_45cf0
+	jmp	_SpellRange
 _ALV_7068a:
-	jmp	_FUN_46052
+	jmp	_ChooseSpellTargets
 _ALV_70690:
 	jmp	_CastSpell
 _ALV_70696:
@@ -196,7 +196,7 @@ _ALV_706a8:
 _ALV_706ae:
 	jmp	_FUN_47076
 _ALV_706b4:
-	jmp	_FUN_4724e
+	jmp	_FreeMapIconSets
 _ALV_706ba:
 	jmp	_FUN_4890a
 _ALV_706c0:
@@ -206,17 +206,17 @@ _ALV_706c6:
 _ALV_706cc:
 	jmp	_ClearMem
 _ALV_706d2:
-	jmp	_FUN_4892e
+	jmp	_QuitGame
 _ALV_706d8:
 	jmp	_FUN_48946
 _ALV_706de:
 	jmp	_FUN_489ce
 _ALV_706e4:
-	jmp	_FUN_489d2
+	jmp	_FlushKeyboard
 _ALV_706ea:
 	jmp	_NewItem
 _ALV_706f0:
-	jmp	_FUN_48a04
+	jmp	_FreeItem
 _ALV_706f6:
 	jmp	_FUN_48a24
 _ALV_706fc:

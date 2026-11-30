@@ -18,10 +18,10 @@ void IntersectClipRect(WORD p1,WORD p2,WORD p3,WORD p4)
 {
   VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
   VirtualToPixel(p3,p4,(UBYTE *)&p3,(UBYTE *)&p4);
-  ClipTop = FUN_55ffe(ClipTop,p1);
-  ClipLeft = FUN_55ffe(ClipLeft,p2);
-  ClipBottom = FUN_55fe2(ClipBottom,p3);
-  ClipRight = FUN_55fe2(ClipRight,p4);
+  ClipTop = MaxWord(ClipTop,p1);
+  ClipLeft = MaxWord(ClipLeft,p2);
+  ClipBottom = MinWord(ClipBottom,p3);
+  ClipRight = MinWord(ClipRight,p4);
   if ((ClipBottom <= ClipTop) || (ClipRight <= ClipLeft)) {
     ClipRight = 0;
     ClipBottom = 0;

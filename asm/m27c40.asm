@@ -7,9 +7,9 @@
 	xdef	_LoadGameMenu
 	xref	_FUN_278cc
 	xref	_AddCharacterMenu
-	xref	_FUN_283de
+	xref	_DeleteCharacterMenu
 	xref	_AskAreYouSure
-	xref	_FUN_2dbf8
+	xref	_ResetGameState
 	xref	_ALV_70054
 	xref	_ALV_700fc
 	xref	_ALV_70132
@@ -68,7 +68,7 @@
 
 ;----------------------------------------------------------------------
 ; _LoadGameMenu   [$27c40]
-; called from: $701a6, _EclProgram, _FUN_273d8
+; called from: $701a6, _EclProgram, _GameMain
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _LoadGameMenu:
@@ -82,7 +82,7 @@ _LoadGameMenu:
 	moveq	#1,d2
 	clr.w	_DAT_74a22(a4)
 	move.w	#6,-(sp)
-	jsr	_ALV_70192(a4)                     ; far call -> _FUN_27034
+	jsr	_ALV_70192(a4)                     ; far call -> _SwitchDisplayMode
 	addq.w	#2,sp
 _LAB_27c72:
 	move.w	#1,-(sp)
@@ -90,7 +90,7 @@ _LAB_27c72:
 	cmpi.w	#$b,d2
 	addq.w	#2,sp
 	bgt.w	_LAB_27c88
-	jsr	_ALV_7084c(a4)                     ; far call -> _FUN_4e120
+	jsr	_ALV_7084c(a4)                     ; far call -> _ShowGenFrame
 	bra.w	_LAB_27c92
 _LAB_27c88:
 	move.w	#1,-(sp)
@@ -159,7 +159,7 @@ _LAB_27d48:
 	beq.w	_LAB_27d5e
 	cmpi.w	#$b,d2
 	bgt.w	_LAB_27d5e
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 _LAB_27d5e:
 	cmpi.w	#1,d2
 	bne.w	_LAB_27d6e
@@ -172,22 +172,22 @@ _LAB_27d6e:
 _LAB_27d74:
 	tst.b	_DAT_73286(a4)
 	beq.w	_LAB_27d7e
-	jsr	_ALV_70054(a4)                     ; far call -> _FUN_1fc9a
+	jsr	_ALV_70054(a4)                     ; far call -> _CreateCharacter
 _LAB_27d7e:
 	bra.w	_LAB_280a2
 _LAB_27d82:
 	tst.b	_DAT_73287(a4)
 	beq.w	_LAB_27d8c
-	jsr	_FUN_283de
+	jsr	_DeleteCharacterMenu
 _LAB_27d8c:
 	bra.w	_LAB_280a2
 _LAB_27d90:
 	tst.b	_DAT_73288(a4)
 	beq.w	_LAB_27da8
-	jsr	_ALV_70528(a4)                     ; far call -> _FUN_3b170
+	jsr	_ALV_70528(a4)                     ; far call -> _ModifyCharacter
 	clr.b	_DAT_75b42(a4)
 	move.w	#$85,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	addq.w	#2,sp
 _LAB_27da8:
 	bra.w	_LAB_280a2
@@ -197,7 +197,7 @@ _LAB_27dac:
 	jsr	_ALV_707f8(a4)                     ; far call -> _TrainCharacter
 	clr.b	_DAT_75b42(a4)
 	move.w	#$85,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	addq.w	#2,sp
 _LAB_27dc4:
 	bra.w	_LAB_280a2
@@ -205,7 +205,7 @@ _LAB_27dc8:
 	tst.b	_DAT_7328a(a4)
 	beq.w	_LAB_27e88
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ce(a4)                     ; far call -> _FUN_4ca76
+	jsr	_ALV_707ce(a4)                     ; far call -> _DualClassMenu
 	move.b	d0,d4
 	cmpi.b	#$11,d4
 	addq.w	#4,sp
@@ -265,7 +265,7 @@ _LAB_27e72:
 _LAB_27e7a:
 	clr.b	_DAT_75b42(a4)
 	move.w	#$85,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	addq.w	#2,sp
 _LAB_27e88:
 	bra.w	_LAB_280a2
@@ -295,21 +295,21 @@ _LAB_27eb2:
 	bne.w	_LAB_27ee8
 	pea	_LAB_280c0(pc)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70438(a4)                     ; far call -> _FUN_3643e
+	jsr	_ALV_70438(a4)                     ; far call -> _SaveCharacter
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
 	lea	12(sp),sp
 	bra.w	_LAB_27ef0
 _LAB_27ee8:
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	jsr	_AskAreYouSure
 _LAB_27ef0:
 	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f06
 	tst.b	d5
 	beq.w	_LAB_27f00
-	jsr	_FUN_2dbf8
+	jsr	_ResetGameState
 	bra.w	_LAB_27f06
 _LAB_27f00:
 	move.b	#1,_DAT_75b43(a4)
@@ -342,10 +342,10 @@ _LAB_27f38:
 	addq.w	#4,sp
 	bra.w	_LAB_27f38
 _LAB_27f4c:
-	jsr	_ALV_7044a(a4)                     ; far call -> _FUN_36d62
+	jsr	_ALV_7044a(a4)                     ; far call -> _LoadGameFromWhere
 	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f64
-	jsr	_FUN_2dbf8
+	jsr	_ResetGameState
 	move.b	_GameMode(a4),_DAT_7743c(a4)
 	clr.b	_GameMode(a4)
 _LAB_27f64:
@@ -394,7 +394,7 @@ _LAB_27fbe:
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
 	bra.w	_LAB_27fea
 _LAB_27fe6:
-	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
+	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
 _LAB_27fea:
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
@@ -405,7 +405,7 @@ _LAB_27ff6:
 	ext.w	d0
 	bra.w	_LAB_28014
 _LAB_27ffe:
-	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
+	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
@@ -450,11 +450,11 @@ _LAB_28036:
 	jsr	_ALV_70450(a4)                     ; far call -> _ChooseSaveSlot
 	bra.w	_LAB_28072
 _LAB_2806e:
-	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
+	jsr	_ALV_706d2(a4)                     ; far call -> _QuitGame
 _LAB_28072:
 	bra.w	_LAB_28078
 _LAB_28074:
-	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
+	jsr	_ALV_706d2(a4)                     ; far call -> _QuitGame
 _LAB_28078:
 	bra.w	_LAB_280a2
 _JTAB_2807a:
@@ -490,7 +490,7 @@ _LAB_280ac:
 	bne.w	_LAB_280bc
 	cmpi.w	#$b,d2
 	bgt.w	_LAB_280bc
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 _LAB_280bc:
 	bra.w	_LAB_27c72
 _LAB_280c0:

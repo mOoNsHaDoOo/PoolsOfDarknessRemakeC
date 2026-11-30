@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4aa02
+	xdef	_FullyRestoreParty
 	xref	_TempleMenu
 	xref	_DrawOverheadMap
 	xref	_AllocViewMemory
@@ -15,8 +15,8 @@
 	xref	_ALV_7024c
 	xref	_DiseaseEffects
 	xref	_PartyList
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_DAT_75a7c
 	xref	_DAT_75a88
 	xref	_DAT_75b10
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_4aa02   [$4aa02]
+; _FullyRestoreParty   [$4aa02]
 ; called from: _TempleMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4aa02:
+_FullyRestoreParty:
 	link.w	a5,#$fffc
 	movem.l	d2-d5/a2,-(sp)
 	movea.l	_PartyList(a4),a2
@@ -94,8 +94,8 @@ _LAB_4aab6:
 	bne.w	_LAB_4aad4
 	tst.b	88(a2)
 	beq.w	_LAB_4aad4
-	move.l	a2,_DAT_757f2(a4)
-	move.b	#$69,_DAT_758e2(a4)
+	move.l	a2,_FirstSpellTarget(a4)
+	move.b	#$69,_CastingSpell(a4)
 	movea.l	_DAT_75a88(a4),a0
 	jsr	(a0)
 _LAB_4aad4:
@@ -127,8 +127,8 @@ _LAB_4ab0e:
 	ble.w	_LAB_4aaec
 	tst.b	d3
 	beq.w	_LAB_4ab28
-	move.l	a2,_DAT_757f2(a4)
-	move.b	#$66,_DAT_758e2(a4)
+	move.l	a2,_FirstSpellTarget(a4)
+	move.b	#$66,_CastingSpell(a4)
 	movea.l	_DAT_75a7c(a4),a0
 	jsr	(a0)
 _LAB_4ab28:
@@ -141,7 +141,7 @@ _LAB_4ab30:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
+	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
 	addq.w	#6,sp
 	addq.b	#1,d5
 _LAB_4ab40:

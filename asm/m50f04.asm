@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_50f72
-	xref	_FUN_50f04
+	xdef	_DumpResourceGroups
+	xref	_AppendToLastGroup
 	xref	_ResourceSize
 	xref	_ALV_70888
 	xref	_ALV_7088e
@@ -15,7 +15,7 @@
 	xref	_DAT_752b0
 	xref	_DAT_752b2
 	xref	_DAT_752b6
-	xref	_DAT_752ba
+	xref	_ResourceGroupCount
 	xref	_DAT_752bc
 	xref	_DAT_752ec
 	xref	_ResourceIndex
@@ -23,14 +23,14 @@
 
 	section	text,code
 
-; _FUN_50f04 [$50f04-$50f72] is implemented in C (src/)
+; _AppendToLastGroup [$50f04-$50f72] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_50f72   [$50f72]
-; called from: _FUN_51194
+; _DumpResourceGroups   [$50f72]
+; called from: _EnsureFarMemory
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_50f72:
+_DumpResourceGroups:
 	link.w	a5,#$ffd0
 	movem.l	d2-d4,-(sp)
 	move.w	#1,-(sp)
@@ -127,7 +127,7 @@ _LAB_51024:
 _LAB_5107e:
 	addq.w	#1,d2
 _LAB_51080:
-	cmp.w	_DAT_752ba(a4),d2
+	cmp.w	_ResourceGroupCount(a4),d2
 	blt.w	_LAB_51024
 	moveq	#0,d2
 _LAB_51088:
@@ -172,7 +172,7 @@ _LAB_51088:
 	move.l	d0,-(sp)
 	move.l	d4,-(sp)
 	move.l	8(a5),-(sp)
-	move.w	_DAT_752ba(a4),-(sp)
+	move.w	_ResourceGroupCount(a4),-(sp)
 	pea	_LAB_51182(pc)
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	lea	40(sp),sp

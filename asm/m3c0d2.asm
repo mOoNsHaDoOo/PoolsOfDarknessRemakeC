@@ -5,9 +5,9 @@
 	include	"pod.i"
 
 	xdef	_AppraiseGems
-	xref	_FUN_3b4f8
-	xref	_FUN_3b598
-	xref	_FUN_3c0d2
+	xref	_WouldBeOverloaded
+	xref	_AddPlatinum
+	xref	_TreasureAvailable
 	xref	_ALV_70126
 	xref	_ALV_701e6
 	xref	_ALV_7021c
@@ -39,7 +39,7 @@
 
 	section	text,code
 
-; _FUN_3c0d2 [$3c0d2-$3c114] is implemented in C (src/)
+; _TreasureAvailable [$3c0d2-$3c114] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AppraiseGems   [$3c114]
@@ -99,7 +99,7 @@ _LAB_3c166:
 	move.l	d0,-(sp)
 	pea	-82(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
@@ -336,7 +336,7 @@ _LAB_3c3da:
 	pea	-86(a5)
 	pea	($1).w
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_3b4f8
+	jsr	_WouldBeOverloaded
 	tst.b	d0
 	lea	46(sp),sp
 	bne.w	_LAB_3c454
@@ -398,7 +398,7 @@ _LAB_3c4ec:
 	bra.w	_LAB_3c4f6
 _LAB_3c4ee:
 	move.w	d2,-(sp)
-	jsr	_FUN_3b598
+	jsr	_AddPlatinum
 	addq.w	#2,sp
 _LAB_3c4f6:
 	bra.w	_LAB_3c7c2
@@ -604,7 +604,7 @@ _LAB_3c696:
 	pea	-86(a5)
 	pea	($1).w
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_3b4f8
+	jsr	_WouldBeOverloaded
 	tst.b	d0
 	lea	46(sp),sp
 	bne.w	_LAB_3c710
@@ -665,7 +665,7 @@ _LAB_3c7a2:
 	bra.w	_LAB_3c7ac
 _LAB_3c7a4:
 	move.w	d2,-(sp)
-	jsr	_FUN_3b598
+	jsr	_AddPlatinum
 	addq.w	#2,sp
 _LAB_3c7ac:
 	bra.w	_LAB_3c7c2

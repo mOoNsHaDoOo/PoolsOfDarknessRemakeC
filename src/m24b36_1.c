@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_76952;
 extern volatile UBYTE DAT_76ad6;
+extern volatile UBYTE HitRollValue;
 
 /*
- * FUN_24b4e   [$24b4e, original module m24b36_1]
- * called from: FUN_26a40
+ * BlinkEffect   [$24b4e, original module m24b36_1]
+ * called from: InstallEffectHandlers
  */
-void FUN_24b4e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void BlinkEffect(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
      (*(WORD *)(*(LONG *)(p1 + 0x40) + 4) == 0)) {
     DAT_76ad6 = 1;
-    DAT_76952 = 0xff;
+    HitRollValue = 0xff;
   }
   return;
 }

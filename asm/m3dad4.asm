@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_3db30
-	xref	_FUN_3dad4
+	xref	_LoadBigPic
 
 	section	text,code
 
-; _FUN_3dad4 [$3dad4-$3db30] is implemented in C (src/)
+; _LoadBigPic [$3dad4-$3db30] is implemented in C (src/)
 _LAB_3db30:
 	dc.b	'bigpic%d',0
 	dc.b	$00

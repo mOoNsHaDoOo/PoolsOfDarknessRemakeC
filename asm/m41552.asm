@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_415ce
-	xref	_FUN_41552
+	xdef	_SpellDispelMagic
+	xref	_DispelRoll
 	xref	_ALV_700fc
 	xref	_ALV_70126
 	xref	_ALV_70174
@@ -17,35 +17,35 @@
 	xref	_DirDY
 	xref	_DAT_71dc7
 	xref	_DAT_757a2
-	xref	_DAT_757ee
-	xref	_DAT_758e2
+	xref	_SpellTargets
+	xref	_CastingSpell
 	xref	_GameMode
 	xref	_CloudList
 	xref	_DAT_76c50
 	xref	_DAT_76c51
-	xref	_DAT_76c52
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 	xref	_DAT_77b7a
 	xref	_DAT_77b7b
 
 	section	text,code
 
-; _FUN_41552 [$41552-$415ce] is implemented in C (src/)
+; _DispelRoll [$41552-$415ce] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_415ce   [$415ce]
+; _SpellDispelMagic   [$415ce]
 ; called from: _FUN_44b98, _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_415ce:
+_SpellDispelMagic:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	#1,_DAT_76c53(a4)
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	move.b	d0,-1(a5)
 	moveq	#1,d2
 	addq.w	#4,sp
@@ -55,7 +55,7 @@ _LAB_415f6:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),d3
 	movea.l	d3,a0
 	movea.l	4(a0),a2
@@ -130,7 +130,7 @@ _LAB_416b2:
 _LAB_416c8:
 	addq.b	#1,d2
 _LAB_416ca:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_415f6
 	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_41814
@@ -213,7 +213,7 @@ _LAB_4175a:
 	moveq	#0,d0
 	move.b	31(a3),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_41552
+	jsr	_DispelRoll
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_417ce

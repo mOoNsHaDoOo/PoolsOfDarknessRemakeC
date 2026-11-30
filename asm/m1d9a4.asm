@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1d9a4
-	xdef	_FUN_1da82
+	xdef	_EditCombatIcon
+	xdef	_SetStartingLevels
 	xdef	_LAB_1e6b4
-	xref	_FUN_1cada
-	xref	_FUN_1ce06
-	xref	_FUN_1d5a8
-	xref	_FUN_1dc30
-	xref	_FUN_1e524
-	xref	_FUN_1e640
+	xref	_ChooseIconHead
+	xref	_ChooseIconBody
+	xref	_IconEditorMain
+	xref	_ApplyAbilityLimits
+	xref	_ApplyRaceTraits
+	xref	_AskCharacterName
 	xref	_ALV_70132
 	xref	_ALV_70426
 	xref	_ALV_70a20
@@ -28,14 +28,14 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_1d9a4   [$1d9a4]
-; called from: $70050, _AltMenu, _FUN_1fc9a
+; _EditCombatIcon   [$1d9a4]
+; called from: $70050, _AltMenu, _CreateCharacter
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1d9a4:
+_EditCombatIcon:
 	link.w	a5,#$fcd8
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	189(a0),d0
@@ -65,14 +65,14 @@ _LAB_1da08:
 	move.b	_DAT_749b2(a4),d0
 	bra.w	_LAB_1da32
 _LAB_1da16:
-	jsr	_FUN_1d5a8
+	jsr	_IconEditorMain
 	move.b	d0,_DAT_74994(a4)
 	bra.w	_LAB_1da40
 _LAB_1da20:
-	jsr	_FUN_1cada
+	jsr	_ChooseIconHead
 	bra.w	_LAB_1da40
 _LAB_1da26:
-	jsr	_FUN_1ce06
+	jsr	_ChooseIconBody
 	bra.w	_LAB_1da40
 _LAB_1da2c:
 	clr.b	_DAT_749b2(a4)
@@ -99,7 +99,7 @@ _LAB_1da5c:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	_DAT_749a1(a4),189(a0)
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	tst.b	_DAT_76e82(a4)
 	addq.w	#2,sp
 	bne.w	_LAB_1da7a
@@ -113,11 +113,11 @@ _LAB_1da7c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_1da82   [$1da82]
-; called from: _FUN_1ef0e
+; _SetStartingLevels   [$1da82]
+; called from: _InitNewCharacterClass
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_1da82:
+_SetStartingLevels:
 	movem.l	a2,-(sp)
 	movea.l	8(sp),a2
 	move.b	89(a2),d0
@@ -242,11 +242,11 @@ _LAB_1dc2a:
 	movem.l	(sp)+,a2
 	rts
 
-; _FUN_1dc30 [$1dc30-$1e524] is implemented in C (src/)
+; _ApplyAbilityLimits [$1dc30-$1e524] is implemented in C (src/)
 
-; _FUN_1e524 [$1e524-$1e640] is implemented in C (src/)
+; _ApplyRaceTraits [$1e524-$1e640] is implemented in C (src/)
 
-; _FUN_1e640 [$1e640-$1e6b4] is implemented in C (src/)
+; _AskCharacterName [$1e640-$1e6b4] is implemented in C (src/)
 _LAB_1e6b4:
 	dc.b	'Character name:',0
 

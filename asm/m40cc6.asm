@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_40ce4
-	xref	_FUN_40cc6
+	xref	_SpellSilence
 
 	section	text,code
 
-; _FUN_40cc6 [$40cc6-$40ce4] is implemented in C (src/)
+; _SpellSilence [$40cc6-$40ce4] is implemented in C (src/)
 _LAB_40ce4:
 	dc.b	'is silenced',0
 

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_24854
-	xref	_FUN_247b8
+	xref	_DispelEvilEffect
 
 	section	text,code
 
-; _FUN_247b8 [$247b8-$24854] is implemented in C (src/)
+; _DispelEvilEffect [$247b8-$24854] is implemented in C (src/)
 _LAB_24854:
 	dc.b	'is dispelled',0
 _LAB_24861:

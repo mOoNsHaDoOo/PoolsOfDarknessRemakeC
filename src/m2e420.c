@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG BigPicture;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e19;
 extern volatile UWORD DAT_75f2c;
@@ -32,7 +33,6 @@ extern volatile BYTE DAT_779c0;
 extern volatile UBYTE DAT_77a0a;
 extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
-extern volatile ULONG DAT_77a4a;
 extern volatile UBYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
@@ -58,13 +58,13 @@ void EclApproach(void)
 }
 
 /*
- * FUN_2e46a   [$2e46a, original module m2e420]
+ * ShowEventPicture   [$2e46a, original module m2e420]
  * called from: EclPicture
  */
-void FUN_2e46a(WORD p1)
+void ShowEventPicture(WORD p1)
 
 {
-  FUN_54424();
+  GetTicks();
   if ((UBYTE)p1 == 0xff) {
     if (((DAT_7743c != 4) || (GameMode == 4)) &&
        ((DAT_772b6 != '\0' || (DAT_7743a != '\0')))) {
@@ -83,16 +83,16 @@ void FUN_2e46a(WORD p1)
     DAT_772b9 = 1;
     DAT_772b6 = 1;
     if ((UBYTE)p1 < 0xf0) {
-      FUN_3d8a4(&LAB_2e53c /* "PIC" */,p1 & 0xff,0,&DAT_77434);
-      FUN_3d83a(3,3,1,0);
+      LoadPicFile(&LAB_2e53c /* "PIC" */,p1 & 0xff,0,&DAT_77434);
+      DrawPicFrame(3,3,1,0);
       DAT_77433 = 1;
     }
     else {
-      FUN_3dad4(p1 & 0xff);
-      FUN_3db3a();
+      LoadBigPic(p1 & 0xff);
+      ShowBigPic();
       DAT_77433 = 1;
       if (GameMode == 3) {
-        FUN_3cfc4();
+        DrawOverlandParty();
       }
       else {
         DAT_77936 = 1;
@@ -114,9 +114,9 @@ void EclInputNumber(void)
   WORD p2;
   
   EclReadOperands(2);
-  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
-  p2 = FUN_2d2e0(&LAB_2e5a8,10,0);
-  FUN_20ae0(p1,p2,(UWORD)DAT_76eac);
+  p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  p2 = InputNumberField(&LAB_2e5a8,10,0);
+  EclWriteVar(p1,p2,(UWORD)DAT_76eac);
   return;
 }
 
@@ -132,13 +132,13 @@ void EclInputString(void)
   BYTE local_55 [145];   /* Ghidra: 81 */
   
   EclReadOperands(2);
-  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
-  p2 = FUN_2d128((LONG)FUN_2e61c,10,0,0x28);
+  p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  p2 = InputTextLine((LONG)FUN_2e61c,10,0,0x28);
   strcpy((LONG)local_55,p2);
   if (local_55[0] == '\0') {
     strcpy((LONG)local_55,(LONG)LAB_2e61d /* " " */);
   }
-  FUN_20e64(p1,local_55);
+  EclWriteStringVar(p1,local_55);
   return;
 }
 
@@ -151,7 +151,7 @@ void EclIf(void)
 {
   EclPC++;
   if ((&DAT_772aa)[(WORD)(UWORD)EclOpcode] == '\0') {
-    FUN_216a0();
+    EclSkipCommand();
   }
   return;
 }
@@ -166,7 +166,7 @@ void EclNewEcl(void)
   EclReadOperands(1);
   GameVars->unk_016 = DAT_77a0a;
   DAT_77a0a = EclEvalOperand(1);
-  FUN_204da((UWORD)DAT_77a0a);
+  LoadEclProgram((UWORD)DAT_77a0a);
   FUN_203ba();
   EclStop = 1;
   DAT_74e19 = 1;
@@ -193,12 +193,12 @@ void EclLoadFiles(void)
     GameVars->unk_003 = 0;
   }
   if ((bVar2 != 0xff) && (bVar2 != DAT_75f2c)) {
-    FreePicture((UBYTE *)&DAT_77a4a);
+    FreePicture((UBYTE *)&BigPicture);
     DAT_76951 = 0;
     LoadWallSet((UWORD)bVar2,0);
   }
   if (((DAT_7743c == 3) && (GameMode != 3)) && (DAT_779c0 != '\0')) {
-    FUN_4e02e();
+    DrawExploreFrame();
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();
     DAT_779c0 = '\0';
@@ -218,10 +218,10 @@ void EclGetTable(void)
   WORD p1;
   
   EclReadOperands(3);
-  sVar1 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  sVar1 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   bVar2 = EclEvalOperand(2);
-  p1 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
+  p1 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   sVar1 = EclReadVar(sVar1 + (UWORD)bVar2,(UWORD)DAT_76ead);
-  FUN_20ae0(p1,sVar1,(UWORD)DAT_76ead);
+  EclWriteVar(p1,sVar1,(UWORD)DAT_76ead);
   return;
 }

@@ -6,17 +6,17 @@
 
 	xdef	_LAB_51aba
 	xdef	_LAB_51abe
-	xref	_FUN_519c2
-	xref	_FUN_51a06
-	xref	_FUN_51a2a
+	xref	_ReadGlibIntoGroup
+	xref	_ReadGlibCallback
+	xref	_LoadGlibFile
 
 	section	text,code
 
-; _FUN_519c2 [$519c2-$51a06] is implemented in C (src/)
+; _ReadGlibIntoGroup [$519c2-$51a06] is implemented in C (src/)
 
-; _FUN_51a06 [$51a06-$51a2a] is implemented in C (src/)
+; _ReadGlibCallback [$51a06-$51a2a] is implemented in C (src/)
 
-; _FUN_51a2a [$51a2a-$51aba] is implemented in C (src/)
+; _LoadGlibFile [$51a2a-$51aba] is implemented in C (src/)
 _LAB_51aba:
 	dc.b	$47,$4c,$42,$00
 _LAB_51abe:

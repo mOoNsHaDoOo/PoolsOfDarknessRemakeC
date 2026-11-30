@@ -26,10 +26,10 @@ extern volatile UBYTE DAT_711d8;
 extern __far BYTE LAB_1e6b4[];
 
 /*
- * FUN_1dc30   [$1dc30, original module m1d9a4]
- * called from: FUN_1e7b2
+ * ApplyAbilityLimits   [$1dc30, original module m1d9a4]
+ * called from: RollAbilityScores
  */
-void FUN_1dc30(WORD p1,Player *p2)
+void ApplyAbilityLimits(WORD p1,Player *p2)
 
 {
   WORD sVar1;
@@ -214,10 +214,10 @@ void FUN_1dc30(WORD p1,Player *p2)
 }
 
 /*
- * FUN_1e524   [$1e524, original module m1d9a4]
- * called from: FUN_1ef0e
+ * ApplyRaceTraits   [$1e524, original module m1d9a4]
+ * called from: InitNewCharacterClass
  */
-void FUN_1e524(Player *p1)
+void ApplyRaceTraits(Player *p1)
 
 {
   if ((UWORD)(WORD)(BYTE)p1->race < 5) {
@@ -255,10 +255,10 @@ void FUN_1e524(Player *p1)
 }
 
 /*
- * FUN_1e640   [$1e640, original module m1d9a4]
- * called from: FUN_1fc9a
+ * AskCharacterName   [$1e640, original module m1d9a4]
+ * called from: CreateCharacter
  */
-BYTE FUN_1e640(Player *p1)
+BYTE AskCharacterName(Player *p1)
 
 {
   LONG p2;
@@ -267,10 +267,10 @@ BYTE FUN_1e640(Player *p1)
   
 L_1e64c:
   do {
-    p2 = FUN_2d128((LONG)LAB_1e6b4 /* "Character name:" */,10,0,0xf);
+    p2 = InputTextLine((LONG)LAB_1e6b4 /* "Character name:" */,10,0,0xf);
     strcpy((LONG)p1->name,p2);
     strcpy((LONG)local_14,(LONG)p1->name);
-    FUN_26e2a(local_14);
+    MakeFileName(local_14);
     if (local_14[0] == '\0') {
       cVar1 = FUN_2cad8();
       if (cVar1 != '\0') goto L_1e64c;

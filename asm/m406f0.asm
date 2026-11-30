@@ -5,32 +5,32 @@
 	include	"pod.i"
 
 	xdef	_LAB_40724
-	xdef	_FUN_40726
-	xref	_FUN_406f0
-	xref	_FUN_45e88
+	xdef	_SpellCharmPerson
+	xref	_SpellBurningHands
+	xref	_ApplySpellToTargets
 	xref	_ALV_70102
 	xref	_ALV_70222
 	xref	_ALV_7024c
 	xref	_ALV_70282
 	xref	_CurrentPlayer
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 
 	section	text,code
 
-; _FUN_406f0 [$406f0-$40724] is implemented in C (src/)
+; _SpellBurningHands [$406f0-$40724] is implemented in C (src/)
 _LAB_40724:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_40726   [$40726]
+; _SpellCharmPerson   [$40726]
 ; called from: _FUN_44b98
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_40726:
+_SpellCharmPerson:
 	link.w	a5,#$fffc
 	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
+	movea.l	_FirstSpellTarget(a4),a2
 	move.l	a2,d0
 	bne.w	_LAB_4073e
 _LAB_40736:
@@ -66,9 +66,9 @@ _LAB_40774:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -79,9 +79,9 @@ _LAB_40774:
 	add.w	d0,d1
 	move.w	d1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45e88
+	jsr	_ApplySpellToTargets
 	pea	-4(a5)
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)

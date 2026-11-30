@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_40f26[];
 
 /*
- * FUN_40f08   [$40f08, original module m40f08]
+ * SpellRayOfEnfeeblement   [$40f08, original module m40f08]
  * called from: FUN_44b98
  */
-void FUN_40f08(void)
+void SpellRayOfEnfeeblement(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40f26 /* "is weakened" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40f26 /* "is weakened" */);
   return;
 }

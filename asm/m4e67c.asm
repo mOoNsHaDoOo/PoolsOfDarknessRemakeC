@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_4e698
-	xref	_FUN_4e67c
+	xref	_AssertFailed
 
 	section	text,code
 
-; _FUN_4e67c [$4e67c-$4e698] is implemented in C (src/)
+; _AssertFailed [$4e67c-$4e698] is implemented in C (src/)
 _LAB_4e698:
 	dc.b	'!(%s) in %s ln %d',0
 

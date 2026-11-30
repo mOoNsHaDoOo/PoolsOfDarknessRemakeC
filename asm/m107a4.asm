@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xref	_ComputeRestTime
-	xref	_FUN_10832
+	xref	_SortMemorizedSpells
 	xref	_MemorizeMenu
 
 	section	text,code
 
 ; _ComputeRestTime [$107a4-$10832] is implemented in C (src/)
 
-; _FUN_10832 [$10832-$108f4] is implemented in C (src/)
+; _SortMemorizedSpells [$10832-$108f4] is implemented in C (src/)
 
 ; _MemorizeMenu [$108f4-$10ada] is implemented in C (src/)
 _LAB_10ada:

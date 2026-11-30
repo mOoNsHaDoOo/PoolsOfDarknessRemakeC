@@ -12,11 +12,11 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_ALV_7076e
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_DAT_7590c
 	xref	_DAT_75cf8
-	xref	_DAT_76ad2
+	xref	_DamageType
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c53
@@ -41,13 +41,13 @@ _GazeAttack:
 	addq.w	#8,sp
 	beq.w	_LAB_44b8a
 	move.b	#1,_DAT_76c53(a4)
-	move.w	#$10,_DAT_76ad2(a4)
+	move.w	#$10,_DamageType(a4)
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_44b92(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d2
@@ -79,7 +79,7 @@ _GazeAttack:
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
-	move.b	#$a,_DAT_758e2(a4)
+	move.b	#$a,_CastingSpell(a4)
 	movea.l	_DAT_7590c(a4),a0
 	jsr	(a0)
 	clr.b	_DAT_76c53(a4)

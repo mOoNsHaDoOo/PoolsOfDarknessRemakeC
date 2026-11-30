@@ -6,17 +6,17 @@
 
 	xdef	_LAB_23ede
 	xref	_HealPlayer
-	xref	_FUN_23c32
-	xref	_FUN_23cbe
+	xref	_ReviveCombatant
+	xref	_PaintCloudCells
 	xref	_AgeClouds
 
 	section	text,code
 
 ; _HealPlayer [$23b9e-$23c32] is implemented in C (src/)
 
-; _FUN_23c32 [$23c32-$23cbe] is implemented in C (src/)
+; _ReviveCombatant [$23c32-$23cbe] is implemented in C (src/)
 
-; _FUN_23cbe [$23cbe-$23d4a] is implemented in C (src/)
+; _PaintCloudCells [$23cbe-$23d4a] is implemented in C (src/)
 
 ; _AgeClouds [$23d4a-$23ede] is implemented in C (src/)
 _LAB_23ede:

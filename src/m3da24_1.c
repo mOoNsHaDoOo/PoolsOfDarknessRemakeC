@@ -9,20 +9,20 @@ extern UBYTE * volatile DAT_77436;
 extern __far BYTE LAB_3dab4[];
 
 /*
- * FUN_3da52   [$3da52, original module m3da24_1]
+ * Show3DSprite   [$3da52, original module m3da24_1]
  * called from: LoadSprite
  */
-void FUN_3da52(WORD p1)
+void Show3DSprite(WORD p1)
 
 {
   if (((UBYTE)p1 == 0) || (3 < (UBYTE)p1)) {
     ShowError((LONG)LAB_3dab4 /* "Illegal range in Show3DSprite." */);
-    FUN_4892e();
+    QuitGame();
   }
   if (DAT_77436 != (UBYTE *)0x0) {
     FUN_2c4f8(3,3,p1 & 0xff,DAT_77436);
     SetCurrentPicture(DAT_77436);
-    FUN_3d7d0(300);
+    WaitMillis(300);
     UpdateScreen();
   }
   return;

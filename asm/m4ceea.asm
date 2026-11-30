@@ -6,11 +6,11 @@
 
 	xdef	_ExperienceForLevel
 	xdef	_TrainCharacter
-	xref	_FUN_4c210
-	xref	_FUN_4ceea
-	xref	_FUN_4cf3a
+	xref	_UpdateClassAbilities
+	xref	_HumanFormerClass
+	xref	_HumanCurrentClass
 	xref	_DualClassLevel
-	xref	_FUN_4cfd6
+	xref	_IsHuman
 	xref	_FormerClassActive
 	xref	_ClassLevel
 	xref	_ALV_70048
@@ -40,13 +40,13 @@
 
 	section	text,code
 
-; _FUN_4ceea [$4ceea-$4cf3a] is implemented in C (src/)
+; _HumanFormerClass [$4ceea-$4cf3a] is implemented in C (src/)
 
-; _FUN_4cf3a [$4cf3a-$4cf8a] is implemented in C (src/)
+; _HumanCurrentClass [$4cf3a-$4cf8a] is implemented in C (src/)
 
 ; _DualClassLevel [$4cf8a-$4cfd6] is implemented in C (src/)
 
-; _FUN_4cfd6 [$4cfd6-$4cff8] is implemented in C (src/)
+; _IsHuman [$4cfd6-$4cff8] is implemented in C (src/)
 
 ; _FormerClassActive [$4cff8-$4d01e] is implemented in C (src/)
 
@@ -54,7 +54,7 @@
 
 ;----------------------------------------------------------------------
 ; _ExperienceForLevel   [$4d068]
-; called from: $707f4, _DrainLevels, _FUN_2b4d8, _FUN_42f9e, _TrainCharacter
+; called from: $707f4, _CanAdvanceLevel, _DrainLevels, _SpellRestoration, _TrainCharacter
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _ExperienceForLevel:
@@ -104,7 +104,7 @@ _LAB_4d0d6:
 
 ;----------------------------------------------------------------------
 ; _TrainCharacter   [$4d0de]
-; called from: $707fa, _FUN_1e7b2, _LoadGameMenu
+; called from: $707fa, _LoadGameMenu, _RollAbilityScores
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _TrainCharacter:
@@ -755,7 +755,7 @@ _LAB_4d79c:
 	cmpi.b	#6,d2
 	ble.w	_LAB_4d760
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_FUN_4c210
+	jsr	_UpdateClassAbilities
 	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
 	tst.b	d0
 	addq.w	#4,sp
@@ -868,11 +868,11 @@ _LAB_4d8de:
 	move.b	d6,d0
 	move.w	d0,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7041a(a4)                     ; far call -> _FUN_3430c
+	jsr	_ALV_7041a(a4)                     ; far call -> _AdjustLevelHitPoints
 	lea	10(sp),sp
 _LAB_4d90e:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _FUN_2b4d8
+	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	d0,203(a0)
 	addq.w	#4,sp

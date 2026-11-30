@@ -12,10 +12,10 @@ extern __far BYTE LAB_3d3be[];
 extern __far BYTE LAB_3d3dd[];
 
 /*
- * FUN_3d030   [$3d030, original module m3cfc4]
+ * EraseOverlandParty   [$3d030, original module m3cfc4]
  * called from: MoveOverland
  */
-void FUN_3d030(void)
+void EraseOverlandParty(void)
 
 {
   RestoreScreenArea((GameVars->overland_y + 1) * 4 + 8000,(GameVars->overland_x + 1) * 4 + 8000,4,4)
@@ -32,13 +32,13 @@ BYTE FUN_3d068(WORD p1)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_55d04((WORD)(BYTE)p1);
+  cVar1 = ToUpperCase((WORD)(BYTE)p1);
   return cVar1;
 }
 
 /*
  * IntToText   [$3d0b6, original module m3cfc4]
- * called from: AppraiseGems, ByteToText, FUN_3d8a4, ShowCombatStats, ShowDamage, WordToText
+ * called from: AppraiseGems, ByteToText, LoadPicFile, ShowCombatStats, ShowDamage, WordToText
  */
 void IntToText(WORD p1,LONG p2)
 
@@ -48,10 +48,10 @@ void IntToText(WORD p1,LONG p2)
 }
 
 /*
- * FUN_3d0d0   [$3d0d0, original module m3cfc4]
- * called from: FUN_2d636, FUN_38b80, FUN_3b63e, LoadCombatSprites
+ * SubString   [$3d0d0, original module m3cfc4]
+ * called from: BuildMenuHotkeys, InputAmount, LoadCombatSprites, PrintWrapped
  */
-LONG FUN_3d0d0(LONG p1,WORD p2,WORD p3)
+LONG SubString(LONG p1,WORD p2,WORD p3)
 
 {
   MoveMem((UBYTE *)(p1 + p2 + -1),&DAT_74f9e,p3);
@@ -73,7 +73,7 @@ WORD FUN_3d116(LONG p1,UBYTE *p2)
     if (*p2 == '\0') {
       return 0;
     }
-    cVar1 = FUN_55ee0((UBYTE *)p1,p2);
+    cVar1 = IsPrefixNoCase((UBYTE *)p1,p2);
     if (cVar1 != '\0') break;
     p2++;
     iVar2++;
@@ -83,7 +83,7 @@ WORD FUN_3d116(LONG p1,UBYTE *p2)
 
 /*
  * FUN_3d146   [$3d146, original module m3cfc4]
- * called from: FUN_3b63e
+ * called from: InputAmount
  */
 void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
 
@@ -97,14 +97,14 @@ void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
   
   *(ULONG *)p2 = 0;
   iVar6 = 0;
-  pcVar1 = (BYTE *)FUN_56946(p1,0);
+  pcVar1 = (BYTE *)FindCharPtr(p1,0);
   while( true ) {
     pcVar1 = pcVar1 + -1;
     if (pcVar1 < p1) {
       *(UWORD *)p3 = 0;
       return;
     }
-    cVar3 = FUN_55ce2((WORD)*pcVar1);
+    cVar3 = IsDigitChar((WORD)*pcVar1);
     if (cVar3 == '\0') break;
     uVar5 = (WORD)*pcVar1 - 0x30;
     for (iVar4 = iVar6; iVar4 != 0; iVar4--) {
@@ -120,7 +120,7 @@ void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
 
 /*
  * FUN_3d1d2   [$3d1d2, original module m3cfc4]
- * called from: FUN_3b63e
+ * called from: InputAmount
  */
 void FUN_3d1d2(UBYTE *p1,LONG p2,LONG p3)
 
@@ -134,14 +134,14 @@ void FUN_3d1d2(UBYTE *p1,LONG p2,LONG p3)
   
   *(ULONG *)p2 = 0;
   iVar6 = 0;
-  pcVar1 = (BYTE *)FUN_56946(p1,0);
+  pcVar1 = (BYTE *)FindCharPtr(p1,0);
   while( true ) {
     pcVar1 = pcVar1 + -1;
     if (pcVar1 < p1) {
       *(UWORD *)p3 = 0;
       return;
     }
-    cVar4 = FUN_55ce2((WORD)*pcVar1);
+    cVar4 = IsDigitChar((WORD)*pcVar1);
     if (cVar4 == '\0') break;
     lVar2 = (LONG)(*pcVar1 + -0x30);
     for (iVar5 = iVar6; iVar5 != 0; iVar5--) {
@@ -156,9 +156,9 @@ void FUN_3d1d2(UBYTE *p1,LONG p2,LONG p3)
 }
 
 /*
- * FUN_3d262   [$3d262, original module m3cfc4]
+ * InsertString   [$3d262, original module m3cfc4]
  */
-void FUN_3d262(UBYTE *p1,LONG p2,WORD p3)
+void InsertString(UBYTE *p1,LONG p2,WORD p3)
 
 {
   WORD p3_00;
@@ -174,10 +174,10 @@ void FUN_3d262(UBYTE *p1,LONG p2,WORD p3)
 }
 
 /*
- * FUN_3d2ae   [$3d2ae, original module m3cfc4]
- * called from: FUN_21160, FUN_38b80
+ * DeleteChars   [$3d2ae, original module m3cfc4]
+ * called from: BuildMenuHotkeys, ParseMenuHotkeys
  */
-void FUN_3d2ae(UBYTE *p1,WORD p2,WORD p3)
+void DeleteChars(UBYTE *p1,WORD p2,WORD p3)
 
 {
   WORD sVar1;
@@ -189,7 +189,7 @@ void FUN_3d2ae(UBYTE *p1,WORD p2,WORD p3)
 
 /*
  * PoolAlloc   [$3d302, original module m3cfc4]
- * called from: AddCharacterMenu, AddEffect, AttackTarget, ChooseCoinType, DropItemToVault, EclLoadMonster, EclProtection, EclTreasure ...
+ * called from: AddCharacterMenu, AddEffect, AddNpcToParty, AddSpellMenuEntry, AddTextListLine, AttackTarget, BuildSpellList, ChooseCoinType ...
  */
 void PoolAlloc(UBYTE *p1,WORD p2,UBYTE *p3)
 

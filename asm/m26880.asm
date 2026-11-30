@@ -4,118 +4,118 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_26a40
+	xdef	_InstallEffectHandlers
 	xdef	_LoadDataFile
-	xref	_FUN_24020
-	xref	_FUN_2403c
-	xref	_FUN_2404c
-	xref	_FUN_24072
-	xref	_FUN_240e0
-	xref	_FUN_240fc
+	xref	_EndTurnEffect
+	xref	_BlessEffect
+	xref	_CurseEffect
+	xref	_SnakesEffect
+	xref	_DispellingEvilEffect
+	xref	_ImmuneElectricityEffect
 	xref	_FUN_2410e
-	xref	_FUN_24148
-	xref	_FUN_2417c
-	xref	_FUN_241ae
-	xref	_FUN_241d0
+	xref	_ProtFromEvilEffect
+	xref	_ProtFromGoodEffect
+	xref	_ResistColdEffect
+	xref	_CharmedEffect
 	xref	_LAB_24270
-	xref	_FUN_24272
+	xref	_BarkskinEffect
 	xref	_FUN_2428a
-	xref	_FUN_2428c
+	xref	_SlowPoisonEffect
 	xref	_FUN_242fa
-	xref	_FUN_242fc
-	xref	_FUN_2432e
-	xref	_FUN_2435c
-	xref	_FUN_2437e
-	xref	_FUN_243fc
-	xref	_FUN_2446a
-	xref	_FUN_245f0
+	xref	_ShieldEffect
+	xref	_ResistCharmEffect
+	xref	_ResistFireEffect
+	xref	_SilencedEffect
+	xref	_PoisonedEffect
+	xref	_SpiritualHammerEffect
+	xref	_InvisibleEffect
 	xref	_FUN_2461a
-	xref	_FUN_24654
-	xref	_FUN_2471a
+	xref	_MirrorImageEffect
+	xref	_WeakenedEffect
 	xref	_CloudCoughing
-	xref	_FUN_247b8
-	xref	_FUN_24876
-	xref	_FUN_248b2
+	xref	_DispelEvilEffect
+	xref	_BlindnessEffect
+	xref	_DiseaseEffect
 	xref	_ConfusionEffect
-	xref	_FUN_24b36
-	xref	_FUN_24b4e
-	xref	_FUN_24b80
+	xref	_AccursedEffect
+	xref	_BlinkEffect
+	xref	_HasteEffect
 	xref	_FUN_24be8
-	xref	_FUN_24ccc
-	xref	_FUN_24d00
-	xref	_FUN_24d2a
-	xref	_FUN_24da8
+	xref	_ProtNormalMissilesEffect
+	xref	_SlowEffect
+	xref	_StrengthDrainEffect
+	xref	_HitPointDrainEffect
 	xref	_FUN_24e2e
 	xref	_FUN_24e4c
-	xref	_FUN_24e6a
-	xref	_FUN_24ec4
-	xref	_FUN_24f04
+	xref	_PrayerEffect
+	xref	_FireShieldHotEffect
+	xref	_FireShieldColdEffect
 	xref	_FUN_24f34
-	xref	_FUN_24f36
-	xref	_FUN_24f7c
+	xref	_InvisibilityRingEffect
+	xref	_EffectGlobeOfInvulnerability
 	xref	_PetrifyingGaze
 	xref	_FUN_25160
-	xref	_FUN_251be
+	xref	_EffectNeedsPlus3Weapon
 	xref	_FUN_251c8
-	xref	_FUN_25222
-	xref	_FUN_2526e
-	xref	_FUN_25344
+	xref	_EffectRegeneration
+	xref	_EffectMinorGlobe
+	xref	_EffectPoisonAttack
 	xref	_FUN_2535a
 	xref	_FUN_253be
 	xref	_FUN_25402
 	xref	_IntellectDrain
-	xref	_FUN_25514
+	xref	_EffectInvisibleToAnimals
 	xref	_FeeblemindGaze
-	xref	_FUN_25684
+	xref	_EffectMagicallyHighlighted
 	xref	_LAB_256b2
-	xref	_FUN_256b4
+	xref	_EffectImmuneDragonBreath
 	xref	_FUN_256d2
 	xref	_FUN_256e4
-	xref	_FUN_25742
+	xref	_EffectImmuneDisease
 	xref	_BerserkEffect
-	xref	_FUN_2584c
-	xref	_FUN_2585a
-	xref	_FUN_25920
-	xref	_FUN_25958
+	xref	_EffectMagicalStone
+	xref	_EffectFireHeals
+	xref	_EffectHalveDamageBelowPlus3
+	xref	_EffectHalveDamageBelowPlus4
 	xref	_FUN_25990
-	xref	_FUN_259d0
+	xref	_EffectPoisonAttackMinus2
 	xref	_FUN_259e8
-	xref	_FUN_25a22
-	xref	_FUN_25a6c
-	xref	_FUN_25a80
-	xref	_FUN_25a8c
-	xref	_FUN_25b0c
-	xref	_FUN_25b3c
-	xref	_FUN_25bb6
+	xref	_EffectDisplacement
+	xref	_EffectImmuneFear
+	xref	_EffectImmuneFire
+	xref	_EffectConSaveBonus
+	xref	_EffectResistCharmSleep90
+	xref	_EffectConSaveBonusMagic
+	xref	_EffectImmuneCold
 	xref	_FUN_25bd2
-	xref	_FUN_25c02
-	xref	_FUN_26128
-	xref	_FUN_26148
-	xref	_FUN_26168
+	xref	_EffectTerrifyAura
+	xref	_EffectDrainOneLevel
+	xref	_EffectDrainTwoLevels
+	xref	_EffectNeedsPlus1Weapon
 	xref	_FUN_26174
-	xref	_FUN_261cc
-	xref	_FUN_26224
+	xref	_EffectRangerGiantDamage
+	xref	_EffectStunned
 	xref	_CharmEffect
 	xref	_FUN_262f6
-	xref	_FUN_2634e
-	xref	_FUN_2637e
-	xref	_FUN_263b2
-	xref	_FUN_26432
+	xref	_EffectPaladinCureUses
+	xref	_EffectFrightenedEnd
+	xref	_EffectZapAttackers
+	xref	_EffectGiantStrength
 	xref	_ParalyzingGaze
-	xref	_FUN_26624
+	xref	_EffectVorpalWeapon
 	xref	_FUN_26678
 	xref	_FUN_26880
-	xref	_FUN_268a6
+	xref	_EffectResistFireDruid
 	xref	_FUN_2691a
-	xref	_FUN_26932
-	xref	_FUN_2698a
-	xref	_FUN_269a4
-	xref	_FUN_269d2
+	xref	_EffectFireTouch
+	xref	_EffectIronSkin
+	xref	_EffectMindBlank
+	xref	_EffectNeedsPlus2Weapon
 	xref	_FUN_269de
 	xref	_FUN_269f0
 	xref	_FUN_269f2
-	xref	_FUN_26e02
-	xref	_FUN_26e2a
+	xref	_StripChar
+	xref	_MakeFileName
 	xref	_SetLoadGroup
 	xref	_FUN_26e6e
 	xref	_ALV_70042
@@ -262,17 +262,17 @@
 
 ; _FUN_26880 [$26880-$268a6] is implemented in C (src/)
 
-; _FUN_268a6 [$268a6-$2691a] is implemented in C (src/)
+; _EffectResistFireDruid [$268a6-$2691a] is implemented in C (src/)
 
 ; _FUN_2691a [$2691a-$26932] is implemented in C (src/)
 
-; _FUN_26932 [$26932-$2698a] is implemented in C (src/)
+; _EffectFireTouch [$26932-$2698a] is implemented in C (src/)
 
-; _FUN_2698a [$2698a-$269a4] is implemented in C (src/)
+; _EffectIronSkin [$2698a-$269a4] is implemented in C (src/)
 
-; _FUN_269a4 [$269a4-$269d2] is implemented in C (src/)
+; _EffectMindBlank [$269a4-$269d2] is implemented in C (src/)
 
-; _FUN_269d2 [$269d2-$269de] is implemented in C (src/)
+; _EffectNeedsPlus2Weapon [$269d2-$269de] is implemented in C (src/)
 
 ; _FUN_269de [$269de-$269f0] is implemented in C (src/)
 
@@ -281,138 +281,138 @@
 ; _FUN_269f2 [$269f2-$26a40] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_26a40   [$26a40]
-; called from: _FUN_2d8a0
+; _InstallEffectHandlers   [$26a40]
+; called from: _InitGame
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_26a40:
-	lea	_FUN_2403c,a0
+_InstallEffectHandlers:
+	lea	_BlessEffect,a0
 	move.l	a0,_DAT_77704(a4)
-	lea	_FUN_2404c,a0
+	lea	_CurseEffect,a0
 	move.l	a0,_DAT_77708(a4)
-	lea	_FUN_24072,a0
+	lea	_SnakesEffect,a0
 	move.l	a0,_DAT_7770c(a4)
-	lea	_FUN_240e0,a0
+	lea	_DispellingEvilEffect,a0
 	move.l	a0,_DAT_77710(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_77714(a4)
-	lea	_FUN_240fc,a0
+	lea	_ImmuneElectricityEffect,a0
 	move.l	a0,_DAT_77718(a4)
 	lea	_FUN_2410e,a0
 	move.l	a0,_DAT_7771c(a4)
-	lea	_FUN_24148,a0
+	lea	_ProtFromEvilEffect,a0
 	move.l	a0,_DAT_77720(a4)
-	lea	_FUN_2417c,a0
+	lea	_ProtFromGoodEffect,a0
 	move.l	a0,_DAT_77724(a4)
-	lea	_FUN_241ae,a0
+	lea	_ResistColdEffect,a0
 	move.l	a0,_DAT_77728(a4)
-	lea	_FUN_241d0,a0
+	lea	_CharmedEffect,a0
 	move.l	a0,_DAT_7772c(a4)
 	lea	_LAB_24270,a0
 	move.l	a0,_DAT_77730(a4)
-	lea	_FUN_24272,a0
+	lea	_BarkskinEffect,a0
 	move.l	a0,_DAT_77734(a4)
 	lea	_FUN_2428a,a0
 	move.l	a0,_DAT_77738(a4)
-	lea	_FUN_2428c,a0
+	lea	_SlowPoisonEffect,a0
 	move.l	a0,_DAT_7773c(a4)
 	lea	_FUN_242fa,a0
 	move.l	a0,_DAT_77740(a4)
-	lea	_FUN_242fc,a0
+	lea	_ShieldEffect,a0
 	move.l	a0,_DAT_77744(a4)
-	lea	_FUN_2432e,a0
+	lea	_ResistCharmEffect,a0
 	move.l	a0,_DAT_77748(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_7774c(a4)
-	lea	_FUN_2435c,a0
+	lea	_ResistFireEffect,a0
 	move.l	a0,_DAT_77750(a4)
-	lea	_FUN_2437e,a0
+	lea	_SilencedEffect,a0
 	move.l	a0,_DAT_77754(a4)
-	lea	_FUN_243fc,a0
+	lea	_PoisonedEffect,a0
 	move.l	a0,_DAT_77758(a4)
-	lea	_FUN_2446a,a0
+	lea	_SpiritualHammerEffect,a0
 	move.l	a0,_DAT_7775c(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_77760(a4)
-	lea	_FUN_245f0,a0
+	lea	_InvisibleEffect,a0
 	move.l	a0,_DAT_77764(a4)
 	lea	_FUN_2461a,a0
 	move.l	a0,_DAT_77768(a4)
-	lea	_FUN_24020,a0
+	lea	_EndTurnEffect,a0
 	move.l	a0,_DAT_7776c(a4)
-	lea	_FUN_24654,a0
+	lea	_MirrorImageEffect,a0
 	move.l	a0,_DAT_77770(a4)
-	lea	_FUN_2471a,a0
+	lea	_WeakenedEffect,a0
 	move.l	a0,_DAT_77774(a4)
 	lea	_CloudCoughing,a0
 	move.l	a0,_DAT_77778(a4)
-	lea	_FUN_24020,a0
+	lea	_EndTurnEffect,a0
 	move.l	a0,_DAT_7777c(a4)
-	lea	_FUN_247b8,a0
+	lea	_DispelEvilEffect,a0
 	move.l	a0,_DAT_77780(a4)
-	lea	_FUN_24876,a0
+	lea	_BlindnessEffect,a0
 	move.l	a0,_DAT_77784(a4)
-	lea	_FUN_248b2,a0
+	lea	_DiseaseEffect,a0
 	move.l	a0,_DAT_77788(a4)
 	lea	_ConfusionEffect,a0
 	move.l	a0,_DAT_7778c(a4)
-	lea	_FUN_24b36,a0
+	lea	_AccursedEffect,a0
 	move.l	a0,_DAT_77790(a4)
-	lea	_FUN_24b4e,a0
+	lea	_BlinkEffect,a0
 	move.l	a0,_DAT_77794(a4)
 	lea	_LAB_24270,a0
 	move.l	a0,_DAT_77798(a4)
-	lea	_FUN_24b80,a0
+	lea	_HasteEffect,a0
 	move.l	a0,_DAT_7779c(a4)
 	lea	_FUN_24be8,a0
 	move.l	a0,_DAT_777a0(a4)
-	lea	_FUN_24ccc,a0
+	lea	_ProtNormalMissilesEffect,a0
 	move.l	a0,_DAT_777a4(a4)
-	lea	_FUN_24d00,a0
+	lea	_SlowEffect,a0
 	move.l	a0,_DAT_777a8(a4)
-	lea	_FUN_24d2a,a0
+	lea	_StrengthDrainEffect,a0
 	move.l	a0,_DAT_777ac(a4)
-	lea	_FUN_24da8,a0
+	lea	_HitPointDrainEffect,a0
 	move.l	a0,_DAT_777b0(a4)
-	lea	_FUN_24148,a0
+	lea	_ProtFromEvilEffect,a0
 	move.l	a0,_DAT_777b4(a4)
-	lea	_FUN_2417c,a0
+	lea	_ProtFromGoodEffect,a0
 	move.l	a0,_DAT_777b8(a4)
 	lea	_FUN_24e2e,a0
 	move.l	a0,_DAT_777bc(a4)
 	lea	_FUN_24e4c,a0
 	move.l	a0,_DAT_777c0(a4)
-	lea	_FUN_24e6a,a0
+	lea	_PrayerEffect,a0
 	move.l	a0,_DAT_777c4(a4)
-	lea	_FUN_24ec4,a0
+	lea	_FireShieldHotEffect,a0
 	move.l	a0,_DAT_777c8(a4)
-	lea	_FUN_24020,a0
+	lea	_EndTurnEffect,a0
 	move.l	a0,_DAT_777cc(a4)
-	lea	_FUN_24020,a0
+	lea	_EndTurnEffect,a0
 	move.l	a0,_DAT_777d0(a4)
-	lea	_FUN_24020,a0
+	lea	_EndTurnEffect,a0
 	move.l	a0,_DAT_777d4(a4)
-	lea	_FUN_24f04,a0
+	lea	_FireShieldColdEffect,a0
 	move.l	a0,_DAT_777d8(a4)
 	lea	_FUN_24f34,a0
 	move.l	a0,_DAT_777dc(a4)
-	lea	_FUN_24f36,a0
+	lea	_InvisibilityRingEffect,a0
 	move.l	a0,_DAT_777e0(a4)
-	lea	_FUN_24f7c,a0
+	lea	_EffectGlobeOfInvulnerability,a0
 	move.l	a0,_DAT_777e4(a4)
 	lea	_PetrifyingGaze,a0
 	move.l	a0,_DAT_777e8(a4)
 	lea	_FUN_25160,a0
 	move.l	a0,_DAT_777ec(a4)
-	lea	_FUN_251be,a0
+	lea	_EffectNeedsPlus3Weapon,a0
 	move.l	a0,_DAT_777f0(a4)
 	lea	_FUN_251c8,a0
 	move.l	a0,_DAT_777f4(a4)
-	lea	_FUN_25222,a0
+	lea	_EffectRegeneration,a0
 	move.l	a0,_DAT_777f8(a4)
-	lea	_FUN_2526e,a0
+	lea	_EffectMinorGlobe,a0
 	move.l	a0,_DAT_777fc(a4)
-	lea	_FUN_25344,a0
+	lea	_EffectPoisonAttack,a0
 	move.l	a0,_DAT_77800(a4)
 	lea	_FUN_2535a,a0
 	move.l	a0,_DAT_77804(a4)
@@ -422,69 +422,69 @@ _FUN_26a40:
 	move.l	a0,_DAT_7780c(a4)
 	lea	_IntellectDrain,a0
 	move.l	a0,_DAT_77810(a4)
-	lea	_FUN_25514,a0
+	lea	_EffectInvisibleToAnimals,a0
 	move.l	a0,_DAT_77814(a4)
 	lea	_FeeblemindGaze,a0
 	move.l	a0,_DAT_77818(a4)
-	lea	_FUN_25684,a0
+	lea	_EffectMagicallyHighlighted,a0
 	move.l	a0,_DAT_7781c(a4)
 	lea	_LAB_256b2,a0
 	move.l	a0,_DAT_77820(a4)
-	lea	_FUN_256b4,a0
+	lea	_EffectImmuneDragonBreath,a0
 	move.l	a0,_DAT_77824(a4)
 	lea	_FUN_256d2,a0
 	move.l	a0,_DAT_77828(a4)
 	lea	_FUN_256e4,a0
 	move.l	a0,_DAT_7782c(a4)
-	lea	_FUN_25742,a0
+	lea	_EffectImmuneDisease,a0
 	move.l	a0,_DAT_77830(a4)
 	lea	_BerserkEffect,a0
 	move.l	a0,_DAT_77834(a4)
-	lea	_FUN_2584c,a0
+	lea	_EffectMagicalStone,a0
 	move.l	a0,_DAT_77838(a4)
-	lea	_FUN_2585a,a0
+	lea	_EffectFireHeals,a0
 	move.l	a0,_DAT_7783c(a4)
-	lea	_FUN_25920,a0
+	lea	_EffectHalveDamageBelowPlus3,a0
 	move.l	a0,_DAT_77840(a4)
-	lea	_FUN_25958,a0
+	lea	_EffectHalveDamageBelowPlus4,a0
 	move.l	a0,_DAT_77844(a4)
 	lea	_FUN_25990,a0
 	move.l	a0,_DAT_77848(a4)
-	lea	_FUN_259d0,a0
+	lea	_EffectPoisonAttackMinus2,a0
 	move.l	a0,_DAT_77858(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_7785c(a4)
 	lea	_FUN_259e8,a0
 	move.l	a0,_DAT_77860(a4)
-	lea	_FUN_25a22,a0
+	lea	_EffectDisplacement,a0
 	move.l	a0,_DAT_77864(a4)
-	lea	_FUN_25a6c,a0
+	lea	_EffectImmuneFear,a0
 	move.l	a0,_DAT_77870(a4)
-	lea	_FUN_25a80,a0
+	lea	_EffectImmuneFire,a0
 	move.l	a0,_DAT_77874(a4)
-	lea	_FUN_25a8c,a0
+	lea	_EffectConSaveBonus,a0
 	move.l	a0,_DAT_77878(a4)
-	lea	_FUN_25b0c,a0
+	lea	_EffectResistCharmSleep90,a0
 	move.l	a0,_DAT_7787c(a4)
-	lea	_FUN_25b3c,a0
+	lea	_EffectConSaveBonusMagic,a0
 	move.l	a0,_DAT_77884(a4)
-	lea	_FUN_25bb6,a0
+	lea	_EffectImmuneCold,a0
 	move.l	a0,_DAT_77888(a4)
 	lea	_FUN_25bd2,a0
 	move.l	a0,_DAT_7788c(a4)
-	lea	_FUN_25c02,a0
+	lea	_EffectTerrifyAura,a0
 	move.l	a0,_DAT_77890(a4)
-	lea	_FUN_26128,a0
+	lea	_EffectDrainOneLevel,a0
 	move.l	a0,_DAT_77894(a4)
-	lea	_FUN_26148,a0
+	lea	_EffectDrainTwoLevels,a0
 	move.l	a0,_DAT_77898(a4)
-	lea	_FUN_26168,a0
+	lea	_EffectNeedsPlus1Weapon,a0
 	move.l	a0,_DAT_7789c(a4)
 	lea	_FUN_26174,a0
 	move.l	a0,_DAT_778a0(a4)
-	lea	_FUN_261cc,a0
+	lea	_EffectRangerGiantDamage,a0
 	move.l	a0,_DAT_778a4(a4)
-	lea	_FUN_26224,a0
+	lea	_EffectStunned,a0
 	move.l	a0,_DAT_778a8(a4)
 	lea	_CharmEffect,a0
 	move.l	a0,_DAT_778ac(a4)
@@ -492,17 +492,17 @@ _FUN_26a40:
 	move.l	a0,_DAT_778b0(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_778b4(a4)
-	lea	_FUN_2634e,a0
+	lea	_EffectPaladinCureUses,a0
 	move.l	a0,_DAT_778b8(a4)
-	lea	_FUN_2637e,a0
+	lea	_EffectFrightenedEnd,a0
 	move.l	a0,_DAT_778bc(a4)
-	lea	_FUN_263b2,a0
+	lea	_EffectZapAttackers,a0
 	move.l	a0,_DAT_778c0(a4)
-	lea	_FUN_26432,a0
+	lea	_EffectGiantStrength,a0
 	move.l	a0,_DAT_778c4(a4)
 	lea	_ParalyzingGaze,a0
 	move.l	a0,_DAT_778c8(a4)
-	lea	_FUN_26624,a0
+	lea	_EffectVorpalWeapon,a0
 	move.l	a0,_DAT_778cc(a4)
 	lea	_FUN_26678,a0
 	move.l	a0,_DAT_778d0(a4)
@@ -510,17 +510,17 @@ _FUN_26a40:
 	move.l	a0,_DAT_778d4(a4)
 	lea	_FUN_26880,a0
 	move.l	a0,_DAT_778d8(a4)
-	lea	_FUN_268a6,a0
+	lea	_EffectResistFireDruid,a0
 	move.l	a0,_DAT_778dc(a4)
 	lea	_FUN_2691a,a0
 	move.l	a0,_DAT_778e0(a4)
-	lea	_FUN_26932,a0
+	lea	_EffectFireTouch,a0
 	move.l	a0,_DAT_778e4(a4)
-	lea	_FUN_2698a,a0
+	lea	_EffectIronSkin,a0
 	move.l	a0,_DAT_778e8(a4)
-	lea	_FUN_269a4,a0
+	lea	_EffectMindBlank,a0
 	move.l	a0,_DAT_778ec(a4)
-	lea	_FUN_269d2,a0
+	lea	_EffectNeedsPlus2Weapon,a0
 	move.l	a0,_DAT_778f4(a4)
 	lea	_FUN_269de,a0
 	move.l	a0,_DAT_778f8(a4)
@@ -528,9 +528,9 @@ _FUN_26a40:
 	move.l	a0,_DAT_778fc(a4)
 	rts
 
-; _FUN_26e02 [$26e02-$26e2a] is implemented in C (src/)
+; _StripChar [$26e02-$26e2a] is implemented in C (src/)
 
-; _FUN_26e2a [$26e2a-$26e66] is implemented in C (src/)
+; _MakeFileName [$26e2a-$26e66] is implemented in C (src/)
 
 ; _SetLoadGroup [$26e66-$26e6e] is implemented in C (src/)
 
@@ -538,7 +538,7 @@ _FUN_26a40:
 
 ;----------------------------------------------------------------------
 ; _LoadDataFile   [$26eea]
-; called from: $70188, _FUN_204da, _LoadAreaMap, _LoadWallSet, _ReadMonsterRecord
+; called from: $70188, _LoadAreaMap, _LoadEclProgram, _LoadWallSet, _ReadMonsterRecord
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte, 14(sp) ptr, 18(sp) ptr
 ;----------------------------------------------------------------------
 _LoadDataFile:
@@ -554,7 +554,7 @@ _LoadDataFile:
 	move.b	0(a2,d2.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)                     ; far call -> _FUN_55ce2
+	jsr	_ALV_70a50(a4)                     ; far call -> _IsDigitChar
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_26ffc
@@ -586,7 +586,7 @@ _LoadDataFile:
 	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	move.w	#$13,-(sp)
 	pea	-158(a5)
-	jsr	_ALV_7092a(a4)                     ; far call -> _FUN_50d58
+	jsr	_ALV_7092a(a4)                     ; far call -> _SetupResourceGroup
 	tst.b	d0
 	lea	36(sp),sp
 	beq.w	_LAB_26fac
@@ -619,7 +619,7 @@ _LAB_26fac:
 	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
 	move.w	_DAT_749ca(a4),-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_70930(a4)                     ; far call -> _FUN_50f04
+	jsr	_ALV_70930(a4)                     ; far call -> _AppendToLastGroup
 	lea	18(sp),sp
 _LAB_26fe8:
 	move.w	#$13,-(sp)

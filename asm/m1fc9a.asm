@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1fc9a
-	xref	_FUN_1c70e
-	xref	_FUN_1d9a4
-	xref	_FUN_1e640
-	xref	_FUN_1eb3e
-	xref	_FUN_1f6ca
-	xref	_FUN_1fdf2
-	xref	_FUN_20054
+	xdef	_CreateCharacter
+	xref	_DefaultCombatIcon
+	xref	_EditCombatIcon
+	xref	_AskCharacterName
+	xref	_RollStartingAge
+	xref	_PickRaceClassScreen
+	xref	_GrantStartingSpells
+	xref	_GiveStartingEquipment
 	xref	_ALV_70438
 	xref	_ALV_704d4
 	xref	_ALV_705d0
@@ -20,23 +20,23 @@
 	xref	_DAT_71ea6
 	xref	_DAT_7499e
 	xref	_CurrentPlayer
-	xref	_DAT_76e8c
+	xref	_NewCharacter
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_1fc9a   [$1fc9a]
+; _CreateCharacter   [$1fc9a]
 ; called from: $70056, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1fc9a:
+_CreateCharacter:
 	link.w	a5,#$fe42
 	movem.l	d2/a2,-(sp)
 	lea	-404(a5),a0
-	move.l	a0,_DAT_76e8c(a4)
+	move.l	a0,_NewCharacter(a4)
 	clr.w	-(sp)
 	move.w	#$194,-(sp)
-	move.l	_DAT_76e8c(a4),-(sp)
+	move.l	_NewCharacter(a4),-(sp)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d2
 	addq.w	#8,sp
@@ -59,49 +59,49 @@ _LAB_1fcbe:
 	addi.w	#$80,d0
 	moveq	#0,d1
 	move.b	d2,d1
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	adda.w	#$bf,a0
 	move.b	d0,0(a0,d1.w)
 	addq.b	#1,d2
 _LAB_1fcf8:
 	cmpi.b	#6,d2
 	bcs.w	_LAB_1fcbe
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#$32,179(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#$28,127(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	clr.b	94(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#1,388(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#1,130(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#$d,189(a0)
 	move.w	#$a,_DAT_7499e(a4)
 	movea.l	_CurrentPlayer(a4),a2
-	jsr	_FUN_1f6ca
+	jsr	_PickRaceClassScreen
 	tst.b	d0
 	beq.w	_LAB_1fddc
-	move.l	_DAT_76e8c(a4),-(sp)
-	jsr	_FUN_1eb3e
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_1fddc
-	move.l	_DAT_76e8c(a4),-(sp)
-	jsr	_FUN_1e640
+	move.l	_NewCharacter(a4),-(sp)
+	jsr	_RollStartingAge
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_1fddc
-	jsr	_FUN_1c70e
-	jsr	_FUN_1d9a4
+	move.l	_NewCharacter(a4),-(sp)
+	jsr	_AskCharacterName
+	tst.b	d0
+	addq.w	#4,sp
+	beq.w	_LAB_1fddc
+	jsr	_DefaultCombatIcon
+	jsr	_EditCombatIcon
 	tst.b	d0
 	beq.w	_LAB_1fddc
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#2,197(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	move.b	#2,198(a0)
-	movea.l	_DAT_76e8c(a4),a0
+	movea.l	_NewCharacter(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_LAB_1fde8(pc)
@@ -116,13 +116,13 @@ _LAB_1fcf8:
 	tst.b	d0
 	lea	14(sp),sp
 	beq.w	_LAB_1fddc
-	move.l	_DAT_76e8c(a4),-(sp)
-	jsr	_FUN_1fdf2
-	move.l	_DAT_76e8c(a4),-(sp)
-	jsr	_FUN_20054
+	move.l	_NewCharacter(a4),-(sp)
+	jsr	_GrantStartingSpells
+	move.l	_NewCharacter(a4),-(sp)
+	jsr	_GiveStartingEquipment
 	pea	_LAB_1fdf1(pc)
-	move.l	_DAT_76e8c(a4),-(sp)
-	jsr	_ALV_70438(a4)                     ; far call -> _FUN_3643e
+	move.l	_NewCharacter(a4),-(sp)
+	jsr	_ALV_70438(a4)                     ; far call -> _SaveCharacter
 	lea	16(sp),sp
 _LAB_1fddc:
 	move.l	a2,_CurrentPlayer(a4)

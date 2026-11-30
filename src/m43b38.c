@@ -7,13 +7,13 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7347a;
-extern Player * volatile DAT_757f2;
+extern Player * volatile FirstSpellTarget;
 
 /*
- * FUN_43b38   [$43b38, original module m43b38]
+ * SpellIrresistibleDance   [$43b38, original module m43b38]
  * called from: FUN_44d32
  */
-void FUN_43b38(void)
+void SpellIrresistibleDance(void)
 
 {
   BYTE cVar2;
@@ -28,27 +28,27 @@ void FUN_43b38(void)
   UBYTE *p8_00;
   Player *local_8;
   
-  local_8 = DAT_757f2;
-  RecalcStats(DAT_757f2);
+  local_8 = FirstSpellTarget;
+  RecalcStats(FirstSpellTarget);
   TriggerEvent(0xb,(UBYTE *)&local_8);
-  cVar2 = FUN_22d80(CurrentPlayer,(WORD)((ULONG)local_8 >> 0x10),(WORD)local_8,
+  cVar2 = AttackRoll(CurrentPlayer,(WORD)((ULONG)local_8 >> 0x10),(WORD)local_8,
                     (UWORD)local_8->armor_class);
   if (cVar2 != '\0') {
     uVar6 = 0;
     sVar5 = 0;
     p8_00 = DAT_7347a;
-    bVar3 = FUN_2aad2(0x79,1);
+    bVar3 = SpellCasterLevel(0x79,1);
     uVar4 = (UWORD)bVar3;
-    sVar1 = FUN_45db4(0x79);
+    sVar1 = SpellDuration(0x79);
     ApplySpellEffect(local_8,EF_BEFUDDLED,sVar1,uVar4,sVar5,(WORD)((ULONG)uVar6 >> 0x10),(WORD)uVar6,p8_00
                     );
     p8 = "begins to dance wildly";
     p7 = 0;
     p6 = 0;
     sVar5 = 0;
-    bVar3 = FUN_2aad2(0x79,1);
+    bVar3 = SpellCasterLevel(0x79,1);
     uVar4 = (UWORD)bVar3;
-    sVar1 = FUN_45db4(0x79);
+    sVar1 = SpellDuration(0x79);
     ApplySpellEffect(local_8,0x76,sVar1,uVar4,sVar5,p6,p7,p8);
   }
   return;

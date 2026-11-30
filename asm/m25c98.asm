@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_25c98
+	xdef	_TrimMemorizedSpells
 	xdef	_DrainLevels
 	xref	_ALV_700f6
 	xref	_ALV_70222
@@ -22,11 +22,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_25c98   [$25c98]
+; _TrimMemorizedSpells   [$25c98]
 ; called from: _DrainLevels
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_25c98:
+_TrimMemorizedSpells:
 	link.w	a5,#$ffca
 	movem.l	d2-d5/a2,-(sp)
 	movea.l	8(a5),a2
@@ -226,7 +226,7 @@ _LAB_25e7c:
 
 ;----------------------------------------------------------------------
 ; _DrainLevels   [$25e8c]
-; called from: _FUN_26128, _FUN_26148
+; called from: _EffectDrainOneLevel, _EffectDrainTwoLevels
 ; stack parameters: 4(sp) ptr, 8(sp) byte
 ;----------------------------------------------------------------------
 _DrainLevels:
@@ -430,13 +430,13 @@ _LAB_26036:
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7041a(a4)                     ; far call -> _FUN_3430c
+	jsr	_ALV_7041a(a4)                     ; far call -> _AdjustLevelHitPoints
 	lea	10(sp),sp
 _LAB_2606e:
 	move.l	a2,-(sp)
-	jsr	_ALV_707b6(a4)                     ; far call -> _FUN_4c210
+	jsr	_ALV_707b6(a4)                     ; far call -> _UpdateClassAbilities
 	move.l	a2,-(sp)
-	jsr	_FUN_25c98(pc)
+	jsr	_TrimMemorizedSpells(pc)
 	addq.w	#8,sp
 	addq.b	#1,-1(a5)
 _LAB_26080:

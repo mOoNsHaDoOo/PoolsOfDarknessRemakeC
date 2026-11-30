@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_FUN_1cba4
-	xdef	_FUN_1cbb6
-	xdef	_FUN_1ce06
+	xdef	_BodyGridClick
+	xdef	_ChooseIconBody
 	xref	_FUN_1cba8
 	xref	_FUN_1cbaa
-	xref	_FUN_1cd14
+	xref	_DrawBodyChoices
 	xref	_ALV_7031e
 	xref	_ALV_70330
 	xref	_ALV_70414
@@ -49,11 +49,11 @@ _FUN_1cba4:
 ; _FUN_1cbaa [$1cbaa-$1cbb6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1cbb6   [$1cbb6]
-; called from: _FUN_1ce06
+; _BodyGridClick   [$1cbb6]
+; called from: _ChooseIconBody
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_1cbb6:
+_BodyGridClick:
 	link.w	a5,#$fffc
 	movem.l	d2-d4,-(sp)
 	move.w	10(a5),d3
@@ -96,7 +96,7 @@ _FUN_1cbb6:
 	move.w	d0,-(sp)
 	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -125,7 +125,7 @@ _FUN_1cbb6:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	d0,188(a0)
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -165,15 +165,15 @@ _LAB_1ccfc:
 	unlk	a5
 	rts
 
-; _FUN_1cd14 [$1cd14-$1ce06] is implemented in C (src/)
+; _DrawBodyChoices [$1cd14-$1ce06] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1ce06   [$1ce06]
-; called from: _FUN_1d9a4
+; _ChooseIconBody   [$1ce06]
+; called from: _EditCombatIcon
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1ce06:
-	jsr	_FUN_1cd14
+_ChooseIconBody:
+	jsr	_DrawBodyChoices
 	clr.w	_DAT_76e7e(a4)
 	clr.w	_DAT_76e80(a4)
 	clr.w	_DAT_749a8(a4)
@@ -209,14 +209,14 @@ _FUN_1ce06:
 	move.w	#$1f44,-(sp)
 	move.w	#$1f9e,-(sp)
 	move.w	#1,-(sp)
-	pea	_FUN_1cbb6(pc)
+	pea	_BodyGridClick(pc)
 	move.w	#$22,-(sp)
 	move.w	#$30,-(sp)
 	move.w	#$c,-(sp)
 	move.w	#$1f44,-(sp)
 	move.w	#$1f74,-(sp)
 	move.w	#5,-(sp)
-	pea	_FUN_1cbb6(pc)
+	pea	_BodyGridClick(pc)
 	move.w	#$22,-(sp)
 	move.w	#$54,-(sp)
 	move.w	#$30,-(sp)

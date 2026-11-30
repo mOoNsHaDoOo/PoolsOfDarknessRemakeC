@@ -52,14 +52,14 @@
 	xdef	_ALV_702c4
 	xdef	_ALV_702ca
 	xref	_HealPlayer
-	xref	_FUN_23c32
+	xref	_ReviveCombatant
 	xref	_AgeClouds
-	xref	_FUN_26e2a
+	xref	_MakeFileName
 	xref	_SetLoadGroup
 	xref	_LoadDataFile
 	xref	_FUN_27032
-	xref	_FUN_27034
-	xref	_FUN_273d8
+	xref	_SwitchDisplayMode
+	xref	_GameMain
 	xref	_FUN_27722
 	xref	_LoadGameMenu
 	xref	_AskAreYouSure
@@ -69,21 +69,21 @@
 	xref	_ShowPartyList
 	xref	_PrintArmorClass
 	xref	_PrintHitPoints
-	xref	_FUN_29122
-	xref	_FUN_292ca
-	xref	_FUN_29312
+	xref	_ShowCombatantPanel
+	xref	_IsHelpless
+	xref	_ComputeMovement
 	xref	_RecalcStats
 	xref	_ByteToText
 	xref	_WordToText
 	xref	_LongToText
-	xref	_FUN_297a2
-	xref	_FUN_29988
-	xref	_FUN_29a4c
-	xref	_FUN_29a92
-	xref	_FUN_29b3c
+	xref	_DexterityMissileBonus
+	xref	_StrengthWeightAllowance
+	xref	_MarkSpellCast
+	xref	_DestroyItem
+	xref	_GiveItemCopy
 	xref	_ShowStatus
 	xref	_PlayerMessage
-	xref	_FUN_29ca6
+	xref	_ClearMessageArea
 	xref	_PrintPlayerName
 	xref	_FUN_29d7e
 	xref	_LoadMissileFrames
@@ -91,36 +91,36 @@
 	xref	_ShowCombatHit
 	xref	_FindEffect
 	xref	_UpdateDyingStatus
-	xref	_FUN_2a7be
+	xref	_ReportHealing
 	xref	_IsPartySide
 	xref	_CountCombatSides
 	xref	_CombatantsNear
-	xref	_FUN_2a994
+	xref	_CombatantDistance
 	xref	_ResetCombatTurn
 	xref	_CombatGuard
-	xref	_FUN_2aad2
+	xref	_SpellCasterLevel
 	xref	_RedrawScreen
 	xref	_ShowPositionLine
 	xref	_CenterViewOnCursor
 	xref	_ChooseCharacter
-	xref	_FUN_2b0b0
+	xref	_HasRangedWeapon
 	xref	_FUN_2b0e6
-	xref	_FUN_2b132
+	xref	_GetAmmunition
 	xref	_BandageDying
 	xref	_RemoveCurrentMember
-	xref	_FUN_2b4d8
-	xref	_FUN_2b6c6
-	xref	_FUN_2b8f0
+	xref	_CanAdvanceLevel
+	xref	_AnimateSpellBurst
+	xref	_ConHitPointBonus
 
 	section	__MERGED,data
 _ALV_70168:
 	jmp	_HealPlayer
 _ALV_7016e:
-	jmp	_FUN_23c32
+	jmp	_ReviveCombatant
 _ALV_70174:
 	jmp	_AgeClouds
 _ALV_7017a:
-	jmp	_FUN_26e2a
+	jmp	_MakeFileName
 _ALV_70180:
 	jmp	_SetLoadGroup
 _ALV_70186:
@@ -128,9 +128,9 @@ _ALV_70186:
 _ALV_7018c:
 	jmp	_FUN_27032
 _ALV_70192:
-	jmp	_FUN_27034
+	jmp	_SwitchDisplayMode
 _ALV_70198:
-	jmp	_FUN_273d8
+	jmp	_GameMain
 _ALV_7019e:
 	jmp	_FUN_27722
 _ALV_701a4:
@@ -150,11 +150,11 @@ _ALV_701c8:
 _ALV_701ce:
 	jmp	_PrintHitPoints
 _ALV_701d4:
-	jmp	_FUN_29122
+	jmp	_ShowCombatantPanel
 _ALV_701da:
-	jmp	_FUN_292ca
+	jmp	_IsHelpless
 _ALV_701e0:
-	jmp	_FUN_29312
+	jmp	_ComputeMovement
 _ALV_701e6:
 	jmp	_RecalcStats
 _ALV_701ec:
@@ -164,21 +164,21 @@ _ALV_701f2:
 _ALV_701f8:
 	jmp	_LongToText
 _ALV_701fe:
-	jmp	_FUN_297a2
+	jmp	_DexterityMissileBonus
 _ALV_70204:
-	jmp	_FUN_29988
+	jmp	_StrengthWeightAllowance
 _ALV_7020a:
-	jmp	_FUN_29a4c
+	jmp	_MarkSpellCast
 _ALV_70210:
-	jmp	_FUN_29a92
+	jmp	_DestroyItem
 _ALV_70216:
-	jmp	_FUN_29b3c
+	jmp	_GiveItemCopy
 _ALV_7021c:
 	jmp	_ShowStatus
 _ALV_70222:
 	jmp	_PlayerMessage
 _ALV_70228:
-	jmp	_FUN_29ca6
+	jmp	_ClearMessageArea
 _ALV_7022e:
 	jmp	_PrintPlayerName
 _ALV_70234:
@@ -194,7 +194,7 @@ _ALV_7024c:
 _ALV_70252:
 	jmp	_UpdateDyingStatus
 _ALV_70258:
-	jmp	_FUN_2a7be
+	jmp	_ReportHealing
 _ALV_7025e:
 	jmp	_IsPartySide
 _ALV_70264:
@@ -202,13 +202,13 @@ _ALV_70264:
 _ALV_7026a:
 	jmp	_CombatantsNear
 _ALV_70270:
-	jmp	_FUN_2a994
+	jmp	_CombatantDistance
 _ALV_70276:
 	jmp	_ResetCombatTurn
 _ALV_7027c:
 	jmp	_CombatGuard
 _ALV_70282:
-	jmp	_FUN_2aad2
+	jmp	_SpellCasterLevel
 _ALV_70288:
 	jmp	_RedrawScreen
 _ALV_7028e:
@@ -218,20 +218,20 @@ _ALV_70294:
 _ALV_7029a:
 	jmp	_ChooseCharacter
 _ALV_702a0:
-	jmp	_FUN_2b0b0
+	jmp	_HasRangedWeapon
 _ALV_702a6:
 	jmp	_FUN_2b0e6
 _ALV_702ac:
-	jmp	_FUN_2b132
+	jmp	_GetAmmunition
 _ALV_702b2:
 	jmp	_BandageDying
 _ALV_702b8:
 	jmp	_RemoveCurrentMember
 _ALV_702be:
-	jmp	_FUN_2b4d8
+	jmp	_CanAdvanceLevel
 _ALV_702c4:
-	jmp	_FUN_2b6c6
+	jmp	_AnimateSpellBurst
 _ALV_702ca:
-	jmp	_FUN_2b8f0
+	jmp	_ConHitPointBonus
 
 	end

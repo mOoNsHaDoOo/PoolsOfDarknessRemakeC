@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_LAB_117f2
-	xdef	_FUN_11ae4
-	xdef	_FUN_11b8a
+	xdef	_RollCampHealing
+	xdef	_PartyHitPointsLost
 	xdef	_CampFix
 	xref	_AltMenu
-	xref	_FUN_117f4
-	xref	_FUN_11862
+	xref	_CountDrainedLevels
+	xref	_CountPartyAilments
 	xref	_FUN_11950
-	xref	_FUN_11970
-	xref	_FUN_11bb6
-	xref	_FUN_11d14
-	xref	_FUN_11ed2
+	xref	_CountHealingSpells
+	xref	_ComputeHealTime
+	xref	_ComputeCureTime
+	xref	_DistributeHealing
 	xref	_ALV_700fc
 	xref	_ALV_70126
 	xref	_ALV_70156
@@ -24,8 +24,8 @@
 	xref	_ALV_7065a
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_DAT_75a7c
 	xref	_DAT_75b10
 
@@ -35,20 +35,20 @@
 _LAB_117f2:
 	dc.b	$00,$00
 
-; _FUN_117f4 [$117f4-$11862] is implemented in C (src/)
+; _CountDrainedLevels [$117f4-$11862] is implemented in C (src/)
 
-; _FUN_11862 [$11862-$11950] is implemented in C (src/)
+; _CountPartyAilments [$11862-$11950] is implemented in C (src/)
 
 ; _FUN_11950 [$11950-$11970] is implemented in C (src/)
 
-; _FUN_11970 [$11970-$11ae4] is implemented in C (src/)
+; _CountHealingSpells [$11970-$11ae4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_11ae4   [$11ae4]
-; called from: _FUN_12372
+; _RollCampHealing   [$11ae4]
+; called from: _CampFixParty
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) ptr, 16(sp) ptr, 20(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_11ae4:
+_RollCampHealing:
 	movem.l	d2-d3,-(sp)
 	moveq	#0,d3
 	moveq	#1,d2
@@ -123,11 +123,11 @@ _LAB_11b72:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_11b8a   [$11b8a]
-; called from: _FUN_11bb6, _FUN_12372
+; _PartyHitPointsLost   [$11b8a]
+; called from: _CampFixParty, _ComputeHealTime
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_11b8a:
+_PartyHitPointsLost:
 	movem.l	d2-d3/a2,-(sp)
 	moveq	#0,d2
 	movea.l	_PartyList(a4),a2
@@ -148,15 +148,15 @@ _LAB_11bac:
 	movem.l	(sp)+,d2-d3/a2
 	rts
 
-; _FUN_11bb6 [$11bb6-$11d14] is implemented in C (src/)
+; _ComputeHealTime [$11bb6-$11d14] is implemented in C (src/)
 
-; _FUN_11d14 [$11d14-$11ed2] is implemented in C (src/)
+; _ComputeCureTime [$11d14-$11ed2] is implemented in C (src/)
 
-; _FUN_11ed2 [$11ed2-$11f2e] is implemented in C (src/)
+; _DistributeHealing [$11ed2-$11f2e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CampFix   [$11f2e]
-; called from: _FUN_12372
+; called from: _CampFixParty
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) long, 16(sp) ptr, 20(sp) ptr, 24(sp) ptr, 28(sp) ptr, 32(sp) long
 ;----------------------------------------------------------------------
 _CampFix:
@@ -172,14 +172,14 @@ _LAB_11f46:
 	moveq	#0,d6
 _LAB_11f4e:
 	move.l	a2,-(sp)
-	jsr	_FUN_117f4
+	jsr	_CountDrainedLevels
 	tst.b	d0
 	addq.w	#4,sp
 	bls.w	_LAB_11f74
 	tst.w	(a3)
 	bls.w	_LAB_11f74
-	move.l	a2,_DAT_757f2(a4)
-	move.b	#$66,_DAT_758e2(a4)
+	move.l	a2,_FirstSpellTarget(a4)
+	move.b	#$66,_CastingSpell(a4)
 	movea.l	_DAT_75a7c(a4),a0
 	jsr	(a0)
 	lea	-2(a3),a3
@@ -222,10 +222,10 @@ _LAB_11fc4:
 	addi.w	#$ffff,(a0)
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
+	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
 	move.w	#2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
+	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
 	lea	24(sp),sp
 _LAB_11ff8:
 	movea.l	24(a5),a0
@@ -448,7 +448,7 @@ _LAB_1224e:
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_12292
-	move.l	a2,_DAT_757f2(a4)
+	move.l	a2,_FirstSpellTarget(a4)
 	jsr	_ALV_7065a(a4)                     ; far call -> _RemoveCurse
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)

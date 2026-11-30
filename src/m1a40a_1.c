@@ -130,7 +130,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
     }
     else {
       DAT_75e26 = 1;
-      FUN_29122(p1_00);
+      ShowCombatantPanel(p1_00);
     }
     if (((p3 & 0xffU) < (*(UWORD *)((UBYTE *)frame_ + 10))) || ((&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 13)) * 4] == -1)) {
       *p7 = 0;
@@ -150,9 +150,9 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
           *p7 = 0;
         }
         else {
-          cVar3 = FUN_2b0b0(p1);
+          cVar3 = HasRangedWeapon(p1);
           if ((cVar3 != '\0') &&
-             ((cVar3 = FUN_2b132(p1,((UBYTE *)((UBYTE *)frame_ + 2))), cVar3 == '\0' ||
+             ((cVar3 = GetAmmunition(p1,((UBYTE *)((UBYTE *)frame_ + 2))), cVar3 == '\0' ||
               ((cVar3 = CombatantsNear(p1,1,0), cVar3 != '\0' &&
                (cVar3 = FUN_2b0e6(p1), cVar3 == '\0')))))) {
             *p7 = 0;
@@ -169,7 +169,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
     else {
       MenuInitEntries(2);
     }
-    FUN_3909a(5);
+    SetMenuMode(5);
     DAT_76d4a = '\0';
     DAT_76d4b = '\0';
     if (DAT_76d4c == 0) {

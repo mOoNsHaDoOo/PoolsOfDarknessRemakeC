@@ -6,14 +6,14 @@
 
 	xdef	_FUN_1cef4
 	xdef	_FUN_1cf8c
-	xdef	_FUN_1d06e
-	xdef	_FUN_1d150
-	xdef	_FUN_1d1b6
-	xdef	_FUN_1d248
-	xref	_FUN_1c7f4
+	xdef	_PickIconColour
+	xdef	_StepIconHead
+	xdef	_StepIconBody
+	xdef	_DrawIconEditor
+	xref	_DrawIconPreview
 	xref	_FUN_1cef8
 	xref	_FUN_1cf04
-	xref	_FUN_1cf34
+	xref	_SetIconSize
 	xref	_FUN_1cf76
 	xref	_FUN_1cf7e
 	xref	_FUN_1d21c
@@ -65,7 +65,7 @@ _FUN_1cef4:
 
 ; _FUN_1cf04 [$1cf04-$1cf34] is implemented in C (src/)
 
-; _FUN_1cf34 [$1cf34-$1cf76] is implemented in C (src/)
+; _SetIconSize [$1cf34-$1cf76] is implemented in C (src/)
 
 ; _FUN_1cf76 [$1cf76-$1cf7e] is implemented in C (src/)
 
@@ -73,7 +73,7 @@ _FUN_1cef4:
 
 ;----------------------------------------------------------------------
 ; _FUN_1cf8c   [$1cf8c]
-; called from: _FUN_1d5a8
+; called from: _IconEditorMain
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1cf8c:
@@ -128,7 +128,7 @@ _LAB_1d002:
 	jsr	_FUN_1cef8
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_1c7f4
+	jsr	_DrawIconPreview
 	movea.l	_CurrentPlayer(a4),a0
 	cmpi.b	#2,190(a0)
 	addq.w	#4,sp
@@ -153,11 +153,11 @@ _LAB_1d05e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_1d06e   [$1d06e]
-; called from: _FUN_1d5a8
+; _PickIconColour   [$1d06e]
+; called from: _IconEditorMain
 ; stack parameters: 4(sp) word (unused), 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_1d06e:
+_PickIconColour:
 	link.w	a5,#$fffc
 	movem.l	d2-d4,-(sp)
 	pea	-4(a5)
@@ -184,7 +184,7 @@ _FUN_1d06e:
 	move.w	d2,-(sp)
 	move.w	#$f,-(sp)
 	pea	_DAT_7234e(a4)
-	jsr	_ALV_70abc(a4)                     ; far call -> _FUN_56968
+	jsr	_ALV_70abc(a4)                     ; far call -> _FindByteIndex
 	move.w	d0,d2
 	tst.w	_DAT_749b0(a4)
 	lea	24(sp),sp
@@ -221,21 +221,21 @@ _LAB_1d102:
 	move.b	d1,0(a0,d0.l)
 _LAB_1d132:
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_1c7f4
+	jsr	_DrawIconPreview
 	addq.w	#6,sp
 	movem.l	(sp)+,d2-d4
 	unlk	a5
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_1d150   [$1d150]
-; called from: _FUN_1d5a8
+; _StepIconHead   [$1d150]
+; called from: _IconEditorMain
 ; stack parameters: 4(sp) word (unused), 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_1d150:
+_StepIconHead:
 	movem.l	d2,-(sp)
 	move.w	10(sp),d2
 	cmpi.w	#2,d2
@@ -265,20 +265,20 @@ _LAB_1d190:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	_DAT_76e85(a4),187(a0)
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_1c7f4
+	jsr	_DrawIconPreview
 	addq.w	#6,sp
 	movem.l	(sp)+,d2
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_1d1b6   [$1d1b6]
-; called from: _FUN_1d5a8
+; _StepIconBody   [$1d1b6]
+; called from: _IconEditorMain
 ; stack parameters: 4(sp) word (unused), 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_1d1b6:
+_StepIconBody:
 	movem.l	d2,-(sp)
 	move.w	10(sp),d2
 	cmpi.w	#2,d2
@@ -308,10 +308,10 @@ _LAB_1d1f6:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	_DAT_76e87(a4),188(a0)
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_1c7f4
+	jsr	_DrawIconPreview
 	addq.w	#6,sp
 	movem.l	(sp)+,d2
 	rts
@@ -321,14 +321,14 @@ _LAB_1d1f6:
 ; _FUN_1d232 [$1d232-$1d248] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1d248   [$1d248]
-; called from: _FUN_1d5a8
+; _DrawIconEditor   [$1d248]
+; called from: _IconEditorMain
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1d248:
+_DrawIconEditor:
 	link.w	a5,#$ffae
 	movem.l	d2-d5,-(sp)
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	clr.l	-(sp)
 	jsr	_ALV_7032a(a4)                     ; far call -> _SetCurrentPicture
 	move.w	#$17,-(sp)

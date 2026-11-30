@@ -6,19 +6,19 @@
 
 	xdef	_LAB_40668
 	xdef	_LAB_40688
-	xref	_FUN_40606
-	xref	_FUN_4063a
-	xref	_FUN_4066a
+	xref	_SpellCureLightWounds
+	xref	_SpellCauseLightWounds
+	xref	_SpellDetection
 
 	section	text,code
 
-; _FUN_40606 [$40606-$4063a] is implemented in C (src/)
+; _SpellCureLightWounds [$40606-$4063a] is implemented in C (src/)
 
-; _FUN_4063a [$4063a-$40668] is implemented in C (src/)
+; _SpellCauseLightWounds [$4063a-$40668] is implemented in C (src/)
 _LAB_40668:
 	dc.b	$00,$00
 
-; _FUN_4066a [$4066a-$40688] is implemented in C (src/)
+; _SpellDetection [$4066a-$40688] is implemented in C (src/)
 _LAB_40688:
 	dc.b	'is affected',0
 

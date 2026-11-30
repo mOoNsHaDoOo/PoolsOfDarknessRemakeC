@@ -203,7 +203,7 @@ _LAB_33550:
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	-111(a5)
 	move.l	-14(a5),-(sp)
-	jsr	_ALV_7054c(a4)                     ; far call -> _FUN_3bdf0
+	jsr	_ALV_7054c(a4)                     ; far call -> _ParseCoinType
 	move.b	d0,d4
 	move.l	_DAT_732da(a4),-(sp)
 	pea	-111(a5)
@@ -224,7 +224,7 @@ _LAB_33550:
 	moveq	#0,d1
 	move.w	76(a0,d0.l),d1
 	move.l	d1,-(sp)
-	jsr	_ALV_70534(a4)                     ; far call -> _FUN_3b63e
+	jsr	_ALV_70534(a4)                     ; far call -> _InputAmount
 	move.w	d0,-114(a5)
 	move.b	d4,d0
 	ext.w	d0
@@ -234,7 +234,7 @@ _LAB_33550:
 	move.l	d0,-(sp)
 	pea	-4(a5)
 	pea	_CurrentPlayer(a4)
-	jsr	_ALV_7053a(a4)                     ; far call -> _FUN_3b7fc
+	jsr	_ALV_7053a(a4)                     ; far call -> _GiveMoney
 	moveq	#1,d3
 	moveq	#1,d7
 	moveq	#0,d2
@@ -259,7 +259,7 @@ _LAB_335f4:
 	tst.l	-18(a5)
 	beq.w	_LAB_33604
 	pea	-18(a5)
-	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
+	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	addq.w	#4,sp
 _LAB_33604:
 	tst.b	d3

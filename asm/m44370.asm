@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_44370
-	xref	_FUN_46614
+	xdef	_BreathWeapon
+	xref	_FindConeTargets
 	xref	_ALV_70120
 	xref	_ALV_7012c
 	xref	_ALV_7015c
@@ -21,25 +21,25 @@
 	xref	_ALV_7073e
 	xref	_ALV_7076e
 	xref	_ALV_70be8
-	xref	_DAT_757ee
-	xref	_DAT_757f2
+	xref	_SpellTargets
+	xref	_FirstSpellTarget
 	xref	_DAT_75cf8
 	xref	_DAT_75e21
 	xref	_DAT_75e29
-	xref	_DAT_76ad2
+	xref	_DamageType
 	xref	_DAT_76c50
 	xref	_DAT_76c51
-	xref	_DAT_76c52
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_44370   [$44370]
+; _BreathWeapon   [$44370]
 ; called from: _FUN_44b98
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_44370:
+_BreathWeapon:
 	link.w	a5,#$ffe8
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -61,7 +61,7 @@ _LAB_4439a:
 	move.b	(a3),d0
 	bra.w	_LAB_44418
 _LAB_443b0:
-	move.w	#$21,_DAT_76ad2(a4)
+	move.w	#$21,_DamageType(a4)
 	moveq	#3,d3
 	moveq	#9,d4
 	pea	_LAB_445ce(pc)
@@ -72,14 +72,14 @@ _LAB_443b0:
 	bne.w	_LAB_443e2
 	move.w	#$a,-(sp)
 	move.w	#$18,-(sp)
-	jsr	_ALV_7012c(a4)                     ; far call -> _FUN_22f82
+	jsr	_ALV_7012c(a4)                     ; far call -> _RollDamageDice
 	move.w	d0,d6
 	addi.w	#$c,d6
 	addq.w	#4,sp
 _LAB_443e2:
 	bra.w	_LAB_4442c
 _LAB_443e4:
-	move.w	#$22,_DAT_76ad2(a4)
+	move.w	#$22,_DamageType(a4)
 	moveq	#3,d3
 	moveq	#7,d4
 	pea	_LAB_445d3(pc)
@@ -88,7 +88,7 @@ _LAB_443e4:
 	addq.w	#8,sp
 	bra.w	_LAB_4442c
 _LAB_443fe:
-	move.w	#$20,_DAT_76ad2(a4)
+	move.w	#$20,_DamageType(a4)
 	moveq	#1,d3
 	moveq	#6,d4
 	pea	_LAB_445d8(pc)
@@ -138,7 +138,7 @@ _LAB_4442c:
 	move.b	d7,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46614
+	jsr	_FindConeTargets
 	moveq	#1,d2
 	lea	12(sp),sp
 	bra.w	_LAB_444b4
@@ -148,7 +148,7 @@ _LAB_44492:
 	moveq	#0,d1
 	move.b	d2,d1
 	asl.l	#2,d1
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d1.l),a0
 	cmp.b	95(a0),d0
 	addq.w	#4,sp
@@ -157,9 +157,9 @@ _LAB_44492:
 _LAB_444b2:
 	addq.b	#1,d2
 _LAB_444b4:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_44492
-	tst.b	_DAT_76c52(a4)
+	tst.b	_SpellTargetCount(a4)
 	bls.w	_LAB_445c2
 	tst.b	_DAT_75e29(a4)
 	beq.w	_LAB_445c2
@@ -172,12 +172,12 @@ _LAB_444b4:
 	move.l	d0,-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,-24(a5)
 	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
+	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
@@ -189,12 +189,12 @@ _LAB_444b4:
 	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$1e,-(sp)
 	move.w	#1,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
@@ -217,13 +217,13 @@ _LAB_44560:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	tst.l	0(a0,d0.l)
 	beq.w	_LAB_445a6
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),d5
 	clr.w	-(sp)
 	move.w	#3,-(sp)
@@ -241,7 +241,7 @@ _LAB_44560:
 _LAB_445a6:
 	addq.b	#1,d2
 _LAB_445a8:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_44560
 	lea	4(a3),a0
 	moveq	#0,d0

@@ -12,23 +12,23 @@
 	xdef	_FUN_3896e
 	xdef	_LAB_38ce6
 	xdef	_LAB_38ce7
-	xref	_FUN_38184
-	xref	_FUN_3818c
+	xref	_SetChosenPlayer
+	xref	_GetChosenPlayer
 	xref	_FUN_38192
 	xref	_FUN_38396
 	xref	_FUN_383a4
-	xref	_FUN_383c8
-	xref	_FUN_38438
+	xref	_MenuAlloc
+	xref	_MenuFree
 	xref	_FUN_3846a
 	xref	_FUN_384e2
-	xref	_FUN_3854a
+	xref	_SplitMenuWords
 	xref	_FUN_386a4
 	xref	_FUN_38796
 	xref	_FUN_38a7c
-	xref	_FUN_38a84
+	xref	_PrepareMenuBar
 	xref	_FUN_38b72
 	xref	_FUN_38b7a
-	xref	_FUN_38b80
+	xref	_BuildMenuHotkeys
 	xref	_ALV_7000c
 	xref	_ALV_70018
 	xref	_ALV_701c2
@@ -39,7 +39,7 @@
 	xref	_ALV_70b6a
 	xref	_ALV_70bbe
 	xref	_ALV_70bee
-	xref	_DAT_7235e
+	xref	_MenuMode
 	xref	_DAT_72362
 	xref	_DAT_72364
 	xref	_DAT_74f2a
@@ -58,15 +58,15 @@
 
 ; _FUN_383a4 [$383a4-$383c8] is implemented in C (src/)
 
-; _FUN_383c8 [$383c8-$38438] is implemented in C (src/)
+; _MenuAlloc [$383c8-$38438] is implemented in C (src/)
 
-; _FUN_38438 [$38438-$3846a] is implemented in C (src/)
+; _MenuFree [$38438-$3846a] is implemented in C (src/)
 
 ; _FUN_3846a [$3846a-$384e2] is implemented in C (src/)
 
 ; _FUN_384e2 [$384e2-$3854a] is implemented in C (src/)
 
-; _FUN_3854a [$3854a-$385d0] is implemented in C (src/)
+; _SplitMenuWords [$3854a-$385d0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_385d0   [$385d0]
@@ -113,7 +113,7 @@ _LAB_38616:
 	move.b	(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a5c(a4)                     ; far call -> _FUN_55d28
+	jsr	_ALV_70a5c(a4)                     ; far call -> _ToLowerCase
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$21,-(sp)
@@ -124,7 +124,7 @@ _LAB_38616:
 	move.b	(a0),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a56(a4)                     ; far call -> _FUN_55d04
+	jsr	_ALV_70a56(a4)                     ; far call -> _ToUpperCase
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$20,-(sp)
@@ -206,9 +206,9 @@ _LAB_3882c:
 _LAB_3882e:
 	cmp.w	d4,d2
 	bne.w	_LAB_38856
-	cmpi.w	#$d,_DAT_7235e(a4)
+	cmpi.w	#$d,_MenuMode(a4)
 	beq.w	_LAB_38842
-	cmpi.w	#9,_DAT_7235e(a4)
+	cmpi.w	#9,_MenuMode(a4)
 	bne.w	_LAB_38856
 _LAB_38842:
 	move.w	#$14,-(sp)
@@ -223,11 +223,11 @@ _LAB_38856:
 	tst.b	d0
 	bne.w	_LAB_3886e
 	move.w	#$85,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	addq.w	#2,sp
 	bra.w	_LAB_38872
 _LAB_3886e:
-	jsr	_ALV_70018(a4)                     ; far call -> _FUN_11398
+	jsr	_ALV_70018(a4)                     ; far call -> _MoveMemberDown
 _LAB_38872:
 	move.w	d2,d0
 	addq.w	#1,d0
@@ -239,7 +239,7 @@ _LAB_38872:
 _LAB_38882:
 	tst.b	_DAT_72362(a4)
 	bne.w	_LAB_388a4
-	cmpi.w	#$c,_DAT_7235e(a4)
+	cmpi.w	#$c,_MenuMode(a4)
 	bne.w	_LAB_3889a
 	move.w	#1,-(sp)
 	jsr	_FUN_38192
@@ -278,7 +278,7 @@ _FUN_388ac:
 _LAB_388e6:
 	cmpi.b	#1,d3
 	beq.w	_LAB_388fe
-	jsr	_FUN_3818c
+	jsr	_GetChosenPlayer
 	cmp.l	a2,d0
 	bne.w	_LAB_388f8
 	moveq	#1,d3
@@ -291,9 +291,9 @@ _LAB_388fc:
 _LAB_388fe:
 	cmp.w	d4,d2
 	bne.w	_LAB_38926
-	cmpi.w	#$d,_DAT_7235e(a4)
+	cmpi.w	#$d,_MenuMode(a4)
 	beq.w	_LAB_38912
-	cmpi.w	#7,_DAT_7235e(a4)
+	cmpi.w	#7,_MenuMode(a4)
 	bne.w	_LAB_38926
 _LAB_38912:
 	move.w	#$14,-(sp)
@@ -304,16 +304,16 @@ _LAB_38912:
 _LAB_38926:
 	cmp.w	d4,d2
 	beq.w	_LAB_3895a
-	jsr	_FUN_3818c
+	jsr	_GetChosenPlayer
 	movea.l	d0,a0
 	move.l	(a0),-(sp)
-	jsr	_FUN_38184
-	jsr	_FUN_3818c
+	jsr	_SetChosenPlayer
+	jsr	_GetChosenPlayer
 	tst.l	d0
 	addq.w	#4,sp
 	bne.w	_LAB_3894a
 	move.l	_PartyList(a4),-(sp)
-	jsr	_FUN_38184
+	jsr	_SetChosenPlayer
 	addq.w	#4,sp
 _LAB_3894a:
 	move.w	d2,d0
@@ -324,7 +324,7 @@ _LAB_3894a:
 	swap	d2
 	bra.w	_LAB_38926
 _LAB_3895a:
-	jsr	_FUN_3818c
+	jsr	_GetChosenPlayer
 	move.l	d0,-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#4,sp
@@ -367,7 +367,7 @@ _LAB_38996:
 _LAB_389bc:
 	bra.w	_LAB_38a70
 _LAB_389c0:
-	cmpi.w	#7,_DAT_7235e(a4)
+	cmpi.w	#7,_MenuMode(a4)
 	bne.w	_LAB_389fa
 	clr.w	-(sp)
 	pea	_FUN_388ac(pc)
@@ -387,9 +387,9 @@ _LAB_389c0:
 	lea	18(sp),sp
 	bra.w	_LAB_38a70
 _LAB_389fa:
-	cmpi.w	#9,_DAT_7235e(a4)
+	cmpi.w	#9,_MenuMode(a4)
 	beq.w	_LAB_38a0a
-	cmpi.w	#$c,_DAT_7235e(a4)
+	cmpi.w	#$c,_MenuMode(a4)
 	bne.w	_LAB_38a40
 _LAB_38a0a:
 	clr.w	-(sp)
@@ -434,13 +434,13 @@ _LAB_38a70:
 
 ; _FUN_38a7c [$38a7c-$38a84] is implemented in C (src/)
 
-; _FUN_38a84 [$38a84-$38b72] is implemented in C (src/)
+; _PrepareMenuBar [$38a84-$38b72] is implemented in C (src/)
 
 ; _FUN_38b72 [$38b72-$38b7a] is implemented in C (src/)
 
 ; _FUN_38b7a [$38b7a-$38b80] is implemented in C (src/)
 
-; _FUN_38b80 [$38b80-$38ce6] is implemented in C (src/)
+; _BuildMenuHotkeys [$38b80-$38ce6] is implemented in C (src/)
 _LAB_38ce6:
 	dc.b	$00
 _LAB_38ce7:

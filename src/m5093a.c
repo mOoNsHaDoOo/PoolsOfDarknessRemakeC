@@ -8,10 +8,10 @@
 extern __far BYTE LAB_509f2[];
 
 /*
- * FUN_5093a   [$5093a, original module m5093a]
+ * MirrorImage   [$5093a, original module m5093a]
  * called from: FUN_2c4a8
  */
-void FUN_5093a(Player *p1,WORD p2)
+void MirrorImage(Player *p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_6=-$6, local_5=-$5 */

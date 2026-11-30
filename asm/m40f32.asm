@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40f32
-	xdef	_FUN_411ce
+	xdef	_SpellCreateCloud
+	xdef	_SpellStrength
 	xref	_FUN_412e0
-	xref	_FUN_4134a
-	xref	_FUN_45db4
+	xref	_SpellHeal
+	xref	_SpellDuration
 	xref	_ALV_7010e
 	xref	_ALV_70126
 	xref	_ALV_70132
@@ -25,8 +25,8 @@
 	xref	_DAT_71c3a
 	xref	_DAT_71dc7
 	xref	_CurrentPlayer
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_CloudList
 	xref	_DAT_75b92
 	xref	_Combatants
@@ -36,11 +36,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_40f32   [$40f32]
+; _SpellCreateCloud   [$40f32]
 ; called from: _FUN_44b98, _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_40f32:
+_SpellCreateCloud:
 	link.w	a5,#$ffe8
 	movem.l	d2-d7,-(sp)
 	move.w	#$12,-(sp)
@@ -61,16 +61,16 @@ _FUN_40f32:
 	move.l	_CurrentPlayer(a4),(a0)
 	move.w	#1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	movea.l	-4(a5),a0
 	move.b	d0,31(a0)
 	movea.l	-4(a5),a0
 	movea.l	-4(a5),a1
 	move.b	31(a0),30(a1)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	lea	26(sp),sp
 	bra.w	_LAB_40ff4
 _LAB_40fb0:
@@ -279,15 +279,15 @@ _LAB_411c2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_411ce   [$411ce]
+; _SpellStrength   [$411ce]
 ; called from: _FUN_44b98
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_411ce:
+_SpellStrength:
 	link.w	a5,#$fffe
 	movem.l	d2-d4/a2,-(sp)
 	moveq	#0,d3
-	movea.l	_DAT_757f2(a4),a2
+	movea.l	_FirstSpellTarget(a4),a2
 	tst.b	162(a2)
 	bls.w	_LAB_411f2
 	move.w	#4,-(sp)
@@ -360,7 +360,7 @@ _LAB_4127e:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70150(a4)                     ; far call -> _FUN_23226
+	jsr	_ALV_70150(a4)                     ; far call -> _StrengthRaises
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_412d8
@@ -372,9 +372,9 @@ _LAB_4127e:
 	move.b	-1(a5),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$26,-(sp)
@@ -382,7 +382,7 @@ _LAB_4127e:
 	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
+	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
 	lea	18(sp),sp
 _LAB_412d8:
 	movem.l	(sp)+,d2-d4/a2
@@ -391,7 +391,7 @@ _LAB_412d8:
 
 ; _FUN_412e0 [$412e0-$4134a] is implemented in C (src/)
 
-; _FUN_4134a [$4134a-$41436] is implemented in C (src/)
+; _SpellHeal [$4134a-$41436] is implemented in C (src/)
 _LAB_41436:
 	dc.b	'is cured',0
 _LAB_4143f:

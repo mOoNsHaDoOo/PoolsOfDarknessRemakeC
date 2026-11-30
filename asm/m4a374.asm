@@ -13,8 +13,8 @@
 	xref	_DAT_7345e
 	xref	_DAT_73462
 	xref	_CurrentPlayer
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_DAT_75a10
 
 	section	text,code
@@ -85,8 +85,8 @@ _LAB_4a524:
 	bne.w	_LAB_4a546
 	tst.b	d5
 	bne.w	_LAB_4a546
-	move.l	a2,_DAT_757f2(a4)
-	move.b	#$4b,_DAT_758e2(a4)
+	move.l	a2,_FirstSpellTarget(a4)
+	move.b	#$4b,_CastingSpell(a4)
 	movea.l	_DAT_75a10(a4),a0
 	jsr	(a0)
 _LAB_4a546:

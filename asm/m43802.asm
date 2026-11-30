@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_43976
-	xref	_FUN_43802
+	xref	_SpellPowerWordStun
 
 	section	text,code
 
-; _FUN_43802 [$43802-$43976] is implemented in C (src/)
+; _SpellPowerWordStun [$43802-$43976] is implemented in C (src/)
 _LAB_43976:
 	dc.b	'is %s',0
 

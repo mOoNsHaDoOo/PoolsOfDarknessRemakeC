@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_LAB_24be2
-	xref	_FUN_24b36
-	xref	_FUN_24b4e
-	xref	_FUN_24b80
+	xref	_AccursedEffect
+	xref	_BlinkEffect
+	xref	_HasteEffect
 
 	section	text,code
 
-; _FUN_24b36 [$24b36-$24b4e] is implemented in C (src/)
+; _AccursedEffect [$24b36-$24b4e] is implemented in C (src/)
 
-; _FUN_24b4e [$24b4e-$24b80] is implemented in C (src/)
+; _BlinkEffect [$24b4e-$24b80] is implemented in C (src/)
 
-; _FUN_24b80 [$24b80-$24be2] is implemented in C (src/)
+; _HasteEffect [$24b80-$24be2] is implemented in C (src/)
 _LAB_24be2:
 	dc.b	'ages',0
 	dc.b	$00

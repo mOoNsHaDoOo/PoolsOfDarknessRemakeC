@@ -171,7 +171,7 @@ _LAB_159da:
 	asl.l	#2,d0
 	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_70750(a4)                     ; far call -> _FUN_4964e
+	jsr	_ALV_70750(a4)                     ; far call -> _ProbeCombatStep
 	tst.b	-1(a5)
 	lea	18(sp),sp
 	bne.w	_LAB_15aca
@@ -473,7 +473,7 @@ _LAB_15da0:
 	move.b	_DAT_7640e(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705a0(a4)                     ; far call -> _FUN_3d4be
+	jsr	_ALV_705a0(a4)                     ; far call -> _IsOdd
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_15e66
@@ -752,7 +752,7 @@ _LAB_16240:
 _LAB_16274:
 	move.l	a2,d0
 	beq.w	_LAB_164f8
-	jsr	_ALV_706e4(a4)                     ; far call -> _FUN_489d2
+	jsr	_ALV_706e4(a4)                     ; far call -> _FlushKeyboard
 	moveq	#0,d0
 	move.b	_DAT_76418(a4),d0
 	asl.l	#2,d0

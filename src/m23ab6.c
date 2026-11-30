@@ -9,7 +9,7 @@ extern volatile UBYTE DAT_77702;
 
 /*
  * ApplySpellEffect   [$23ab6, original module m23ab6]
- * called from: AffectSpellTargets, ConfusionEffect, FUN_22822, FUN_23f46, FUN_2529a, FUN_25c02, FUN_41f36, FUN_42478 ...
+ * called from: AffectSpellTargets, ApplySpellToTargets, ConfusionEffect, EffectTerrifyAura, FUN_22822, FeeblemindGaze, ParalyzingGaze, ParalyzingPoison ...
  */
 void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,UBYTE *p8
                      )
@@ -37,7 +37,7 @@ void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7
     AddEffect(p1,sVar1 & 0xff,p3,(WORD)(uVar3 >> 0x10),(WORD)uVar3);
     if ((p3_00 != (UBYTE *)0x0) && (*p3_00 != '\0')) {
       ShowCombatHit(p1,1,p3_00);
-      FUN_29ca6();
+      ClearMessageArea();
     }
   }
   return;

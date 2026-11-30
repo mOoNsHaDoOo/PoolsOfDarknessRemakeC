@@ -4,25 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_40c3a
+	xdef	_SpellHold
 	xref	_AffectSpellTargets
-	xref	_DAT_758e2
-	xref	_DAT_76c52
+	xref	_CastingSpell
+	xref	_SpellTargetCount
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_40c3a   [$40c3a]
+; _SpellHold   [$40c3a]
 ; called from: _FUN_44b98, _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_40c3a:
+_SpellHold:
 	movem.l	d2,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_76c52(a4),d0
+	move.b	_SpellTargetCount(a4),d0
 	bra.w	_LAB_40c68
 _LAB_40c46:
-	cmpi.b	#$17,_DAT_758e2(a4)
+	cmpi.b	#$17,_CastingSpell(a4)
 	bne.w	_LAB_40c52
 	moveq	#-2,d2
 	bra.w	_LAB_40c54

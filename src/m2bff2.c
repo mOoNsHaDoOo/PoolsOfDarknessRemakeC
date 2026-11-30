@@ -14,7 +14,7 @@ extern volatile WORD DAT_74d86;
 
 /*
  * FreePicture   [$2bff6, original module m2bff2]
- * called from: DrawSkyGround, EclLoadFiles, FUN_1349a, FUN_2c384, FUN_2d8a0, FUN_3084e, FUN_3da24, FUN_3db74 ...
+ * called from: DrawSkyGround, EclLoadFiles, EndCombatCleanup, FUN_2c384, FUN_47076, FreeBackdrop, FreeBigPic, FreeMapIconSets ...
  */
 void FreePicture(UBYTE *p1)
 
@@ -31,7 +31,7 @@ void FreePicture(UBYTE *p1)
 
 /*
  * FUN_2c020   [$2c020, original module m2bff2]
- * called from: FUN_2c2f0, LoadPicture
+ * called from: LoadFrameLibrary, LoadPicture
  */
 LONG FUN_2c020(WORD p1)
 
@@ -42,32 +42,32 @@ LONG FUN_2c020(WORD p1)
   
   sVar2 = FUN_51db6(p1,DAT_74d86);
   if (((sVar2 < 1) && (sVar2 = FUN_51db6(p1,DAT_74d86 + DAT_74d82 * 100), sVar2 < 1)) ||
-     (lVar1 = FUN_51e4e(p1,sVar2), lVar1 < 0)) {
+     (lVar1 = GlibFileSeekItem(p1,sVar2), lVar1 < 0)) {
     lVar1 = 0;
   }
   else {
     if (DAT_74d7c == '\0') {
-      cVar3 = FUN_519c2(p1,lVar1,DAT_74d84);
+      cVar3 = ReadGlibIntoGroup(p1,lVar1,DAT_74d84);
       if (cVar3 == '\0') {
         return 0;
       }
     }
     else {
-      FUN_5124e();
-      FUN_5271e((LONG)DAT_74d7e,DAT_74d84,0x54494c45);
-      FUN_5277e(DAT_74d84,0,0);
-      cVar3 = FUN_52abe(p1,lVar1,DAT_74d84,0,0x54494c45);
+      DropLastGroup();
+      CreateEmptyGlib((LONG)DAT_74d7e,DAT_74d84,0x54494c45);
+      GlibInsertItem(DAT_74d84,0,0);
+      cVar3 = GlibReadItem(p1,lVar1,DAT_74d84,0,0x54494c45);
       if (cVar3 == '\0') {
         FreeResource(DAT_74d84);
         ResetResources(DAT_74d7e);
         return 0;
       }
       if (DAT_74d7c == 2) {
-        FUN_5277e(DAT_74d84,1,0);
+        GlibInsertItem(DAT_74d84,1,0);
         lVar1 = FileSeek(p1,0,0);
         if (((lVar1 < 0) || (sVar2 = FUN_51db6(p1,DAT_74d86 + 0x80), sVar2 < 1)) ||
-           ((lVar1 = FUN_51e4e(p1,sVar2), lVar1 < 0 ||
-            (cVar3 = FUN_52abe(p1,lVar1,DAT_74d84,1,0x54494c45), cVar3 == '\0')))) {
+           ((lVar1 = GlibFileSeekItem(p1,sVar2), lVar1 < 0 ||
+            (cVar3 = GlibReadItem(p1,lVar1,DAT_74d84,1,0x54494c45), cVar3 == '\0')))) {
           FreeResource(DAT_74d84);
           ResetResources(DAT_74d7e);
           return 0;
@@ -81,7 +81,7 @@ LONG FUN_2c020(WORD p1)
 
 /*
  * SetPictureGroup   [$2c166, original module m2bff2]
- * called from: DrawSkyGround, FUN_2d8a0, FUN_2f7ec, FUN_308c6, FUN_3d8a4, FUN_3dad4, FUN_46bec, FUN_47084 ...
+ * called from: DrawSkyGround, FUN_46bec, InitGame, LoadBackdrop, LoadBigPic, LoadCombatSprites, LoadMapIconSet, LoadPicFile ...
  */
 void SetPictureGroup(WORD p1)
 

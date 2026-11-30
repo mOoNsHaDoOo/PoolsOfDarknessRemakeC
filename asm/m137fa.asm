@@ -7,11 +7,11 @@
 	xdef	_BuildTurnOrder
 	xdef	_CombatMainLoop
 	xdef	_LAB_13f5a
-	xref	_FUN_1349a
+	xref	_EndCombatCleanup
 	xref	_CheckOldAge
 	xref	_CombatantTurn
 	xref	_PlayerCombatTurn
-	xref	_FUN_14190
+	xref	_EndCombatRound
 	xref	_StartCombat
 	xref	_PrepareCombatTurn
 	xref	_FUN_1980a
@@ -262,7 +262,7 @@ _LAB_13a22:
 	bra.w	_LAB_13982
 _LAB_13a26:
 	pea	-1(a5)
-	jsr	_FUN_14190
+	jsr	_EndCombatRound
 	tst.b	d3
 	addq.w	#4,sp
 	beq.w	_LAB_13a44
@@ -277,7 +277,7 @@ _LAB_13a48:
 	beq.w	_LAB_13a52
 	jsr	_CheckOldAge
 _LAB_13a52:
-	jsr	_FUN_1349a
+	jsr	_EndCombatCleanup
 	move.b	#1,_DAT_75e24(a4)
 	movem.l	(sp)+,d2-d4
 	unlk	a5

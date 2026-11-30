@@ -116,16 +116,16 @@ BYTE MonsterTurn(Player *p1)
           uVar2 = RollDice(1,(UWORD)bVar4);
           p2 = (Player *)
                (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)(uVar2 & 0xff) + 3)];
-          cVar3 = FUN_2b0b0(p1);
+          cVar3 = HasRangedWeapon(p1);
           if (((cVar3 == '\0') || (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')) ||
              (cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0')) {
-            cVar3 = FUN_2a994(p1,p2);
+            cVar3 = CombatantDistance(p1,p2);
             if ((cVar3 == 1) || (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
               DAT_76965 = 1;
             }
           }
           else {
-            FUN_17710(p1,p1->turn->target);
+            AiReadyBestWeapon(p1,p1->turn->target);
             (*(BYTE *)((UBYTE *)frame_ + 11)) = 1;
           }
         }
@@ -144,11 +144,11 @@ BYTE MonsterTurn(Player *p1)
         if (cVar3 == '\0') {
           RecordAttack(p1,p2);
           (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
-          cVar3 = FUN_2b0b0(p1);
+          cVar3 = HasRangedWeapon(p1);
           if (cVar3 != '\0') {
-            DAT_76965 = FUN_2b132(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
+            DAT_76965 = GetAmmunition(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
             cVar3 = FUN_2b0e6(p1);
-            if ((cVar3 != '\0') && (cVar3 = FUN_2a994(p1,p2), cVar3 == 1)) {
+            if ((cVar3 != '\0') && (cVar3 = CombatantDistance(p1,p2), cVar3 == 1)) {
               (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
             }
           }
@@ -180,9 +180,9 @@ BYTE FUN_17372(Player *p1)
 {
   BYTE cVar1;
   
-  FUN_29ca6();
-  cVar1 = FUN_292ca(p1);
-  if (((cVar1 == '\0') && (cVar1 = FUN_2b0b0(p1), cVar1 == '\0')) && (p1->turn->initiative != 0)) {
+  ClearMessageArea();
+  cVar1 = IsHelpless(p1);
+  if (((cVar1 == '\0') && (cVar1 = HasRangedWeapon(p1), cVar1 == '\0')) && (p1->turn->initiative != 0)) {
     cVar1 = CombatGuard(p1);
     return cVar1;
   }
@@ -191,10 +191,10 @@ BYTE FUN_17372(Player *p1)
 }
 
 /*
- * FUN_173c0   [$173c0, original module m16f84]
+ * CheckCombatHotkeys   [$173c0, original module m16f84]
  * called from: FleeInPanic, MonsterMove
  */
-BYTE FUN_173c0(Player *p1)
+BYTE CheckCombatHotkeys(Player *p1)
 
 {
   BYTE cVar1;
@@ -202,7 +202,7 @@ BYTE FUN_173c0(Player *p1)
   UBYTE bVar3;
   
   bVar3 = false;
-  cVar1 = FUN_3d4ec();
+  cVar1 = PollKey();
   if (cVar1 != '\0') {
     cVar1 = FUN_48946();
     if (cVar1 == '\r') {
@@ -215,7 +215,7 @@ BYTE FUN_173c0(Player *p1)
       }
     }
     else if (cVar1 == 0x18) {
-      FUN_1b3b4();
+      GodsIntervene();
     }
     else if (cVar1 == ' ') {
       for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {

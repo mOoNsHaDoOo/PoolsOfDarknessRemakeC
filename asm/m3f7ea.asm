@@ -6,11 +6,11 @@
 
 	xdef	_ShopMenu
 	xdef	_LAB_3fade
-	xref	_FUN_3b94e
+	xref	_SharePooledMoney
 	xref	_TakeMoney
 	xref	_AppraiseGems
 	xref	_ShopBuyItem
-	xref	_FUN_3fa40
+	xref	_ResumeMusic
 	xref	_FUN_3fa6c
 	xref	_ALV_701b6
 	xref	_ALV_701bc
@@ -35,8 +35,8 @@
 	xref	_DAT_757b0
 	xref	_DAT_757c6
 	xref	_GameMode
-	xref	_DAT_76c40
-	xref	_DAT_76c4c
+	xref	_PooledMoney
+	xref	_TreasureItems
 	xref	_DAT_7743c
 	xref	_DAT_779bf
 	xref	_DAT_77a3c
@@ -59,11 +59,11 @@ _ShopMenu:
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	move.w	#$c,-(sp)
-	pea	_DAT_76c40(a4)
+	pea	_PooledMoney(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	clr.b	_DAT_77a3c(a4)
 	moveq	#0,d4
-	movea.l	_DAT_76c4c(a4),a2
+	movea.l	_TreasureItems(a4),a2
 	lea	10(sp),sp
 _LAB_3f82e:
 	move.l	a2,d0
@@ -83,7 +83,7 @@ _LAB_3f84c:
 _LAB_3f84e:
 	pea	-3(a5)
 	pea	-2(a5)
-	jsr	_ALV_70552(a4)                     ; far call -> _FUN_3c0d2
+	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	tst.b	-2(a5)
 	addq.w	#8,sp
 	beq.w	_LAB_3f86e
@@ -133,7 +133,7 @@ _LAB_3f8c6:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
@@ -170,10 +170,10 @@ _LAB_3f92a:
 	jsr	_TakeMoney
 	bra.w	_LAB_3f9f8
 _LAB_3f932:
-	jsr	_ALV_70540(a4)                     ; far call -> _FUN_3b8a4
+	jsr	_ALV_70540(a4)                     ; far call -> _PoolPartyMoney
 	bra.w	_LAB_3f9f8
 _LAB_3f93a:
-	jsr	_FUN_3b94e
+	jsr	_SharePooledMoney
 	bra.w	_LAB_3f9f8
 _LAB_3f942:
 	pea	-5(a5)
@@ -183,7 +183,7 @@ _LAB_3f942:
 _LAB_3f950:
 	pea	-3(a5)
 	pea	-2(a5)
-	jsr	_ALV_70552(a4)                     ; far call -> _FUN_3c0d2
+	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	tst.b	-2(a5)
 	addq.w	#8,sp
 	beq.w	_LAB_3f9d6
@@ -278,7 +278,7 @@ _LAB_3fa2c:
 	unlk	a5
 	rts
 
-; _FUN_3fa40 [$3fa40-$3fa6c] is implemented in C (src/)
+; _ResumeMusic [$3fa40-$3fa6c] is implemented in C (src/)
 
 ; _FUN_3fa6c [$3fa6c-$3fade] is implemented in C (src/)
 _LAB_3fade:

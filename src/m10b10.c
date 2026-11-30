@@ -35,11 +35,11 @@ void ScribeMenu(void)
   UBYTE bVar11;
 
   
-  cVar4 = FUN_103be(3);
+  cVar4 = CanUseMagicHere(3);
   if (cVar4 != '\0') {
     bVar11 = false;
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
-    (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_45944(6);
+    (*(BYTE *)((UBYTE *)frame_ + 3)) = BuildSpellList(6);
     if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
       bVar3 = false;
     }

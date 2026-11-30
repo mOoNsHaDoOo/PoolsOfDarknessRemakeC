@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4e276
-	xdef	_FUN_4e340
+	xdef	_ShutdownSystem
+	xdef	_WaitTicks
 	xdef	_RandomBelow
 	xdef	_PrintFormatted
 	xdef	_LAB_4e5b4
 	xdef	_LAB_4e672
-	xref	_FUN_4e220
-	xref	_FUN_4e29c
-	xref	_FUN_4e2be
-	xref	_FUN_4e2f2
-	xref	_FUN_4e304
-	xref	_FUN_4e376
-	xref	_FUN_4e3da
+	xref	_InitSystem
+	xref	_InputPending
+	xref	_FlushInput
+	xref	_WaitForInput
+	xref	_WaitInputOrTicks
+	xref	_Beep
+	xref	_DirectionFromDelta
 	xref	_FUN_4e436
 	xref	_FUN_4e440
-	xref	_FUN_4e494
+	xref	_FillScreenColour
 	xref	_FUN_4e4b2
 	xref	_SetTextColour
 	xref	_SetTextPos
@@ -29,7 +29,7 @@
 	xref	_FUN_4e538
 	xref	_PrintAtColour
 	xref	_ShowError
-	xref	_FUN_4efd4
+	xref	_CloseMusic
 	xref	_FUN_4fd9a
 	xref	_FreeBlockMemory
 	xref	_FUN_51966
@@ -47,14 +47,14 @@
 
 	section	text,code
 
-; _FUN_4e220 [$4e220-$4e276] is implemented in C (src/)
+; _InitSystem [$4e220-$4e276] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4e276   [$4e276]
-; called from: $70860, _FUN_273d8, _FUN_4892e, _LoadFromDisk, _ShowError
+; _ShutdownSystem   [$4e276]
+; called from: $70860, _GameMain, _LoadFromDisk, _QuitGame, _ShowError
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4e276:
+_ShutdownSystem:
 	jsr	_FUN_4fd9a
 	jsr	_FUN_51966
 	jsr	_FreeBlockMemory
@@ -62,49 +62,49 @@ _FUN_4e276:
 	jsr	_FUN_4e440
 	jsr	_CloseTimer
 	jsr	_ALV_70b7c(a4)                     ; far call -> _CloseInput
-	jsr	_FUN_4efd4
+	jsr	_CloseMusic
 	jsr	_SuspendDisplay
 	rts
 
-; _FUN_4e29c [$4e29c-$4e2be] is implemented in C (src/)
+; _InputPending [$4e29c-$4e2be] is implemented in C (src/)
 
-; _FUN_4e2be [$4e2be-$4e2f2] is implemented in C (src/)
+; _FlushInput [$4e2be-$4e2f2] is implemented in C (src/)
 
-; _FUN_4e2f2 [$4e2f2-$4e304] is implemented in C (src/)
+; _WaitForInput [$4e2f2-$4e304] is implemented in C (src/)
 
-; _FUN_4e304 [$4e304-$4e340] is implemented in C (src/)
+; _WaitInputOrTicks [$4e304-$4e340] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4e340   [$4e340]
+; _WaitTicks   [$4e340]
 ; called from: $70878, _FUN_3fa6c
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_4e340:
+_WaitTicks:
 	movem.l	d2,-(sp)
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	move.w	8(sp),d1
 	muls.w	#7,d1
 	ext.l	d1
 	move.l	d0,d2
 	add.l	d1,d2
 _LAB_4e356:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	cmp.l	d2,d0
 	bge.w	_LAB_4e36c
-	jsr	_ALV_708ca(a4)                     ; far call -> _FUN_4f008
+	jsr	_ALV_708ca(a4)                     ; far call -> _MusicVoicesActive
 	tst.b	d0
 	beq.w	_LAB_4e36a
-	jsr	_ALV_708d6(a4)                     ; far call -> _FUN_4f05e
+	jsr	_ALV_708d6(a4)                     ; far call -> _UpdateMusic
 _LAB_4e36a:
 	bra.w	_LAB_4e356
 _LAB_4e36c:
-	jsr	_FUN_4e2be
+	jsr	_FlushInput
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_4e376 [$4e376-$4e3da] is implemented in C (src/)
+; _Beep [$4e376-$4e3da] is implemented in C (src/)
 
-; _FUN_4e3da [$4e3da-$4e436] is implemented in C (src/)
+; _DirectionFromDelta [$4e3da-$4e436] is implemented in C (src/)
 
 ; _FUN_4e436 [$4e436-$4e440] is implemented in C (src/)
 
@@ -112,7 +112,7 @@ _LAB_4e36c:
 
 ;----------------------------------------------------------------------
 ; _RandomBelow   [$4e442]
-; called from: $7087e, _FUN_2b6c6, _FUN_3d7d0, _FUN_4eb62, _FUN_51834, _InitSound, _Random
+; called from: $7087e, _AltRandomBelow, _AnimateSpellBurst, _InitSound, _PurgeResourceGroup, _Random, _WaitMillis
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _RandomBelow:
@@ -144,7 +144,7 @@ _LAB_4e458:
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	bra.w	_LAB_4e452
 
-; _FUN_4e494 [$4e494-$4e4b2] is implemented in C (src/)
+; _FillScreenColour [$4e494-$4e4b2] is implemented in C (src/)
 
 ; _FUN_4e4b2 [$4e4b2-$4e4c6] is implemented in C (src/)
 
@@ -173,7 +173,7 @@ _PrintFormatted:
 	pea	_FUN_4e538
 	pea	28(sp)
 	move.l	28(sp),-(sp)
-	jsr	_ALV_70aa4(a4)                     ; far call -> _FUN_56262
+	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore
 	lea	28(sp),sp
 	rts
 _LAB_4e588:

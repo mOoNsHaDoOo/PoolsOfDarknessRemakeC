@@ -4,23 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4db74
+	xdef	_ReadVault
 	xdef	_LAB_4df06
 	xdef	_LAB_4e1b8
-	xref	_FUN_4d9b6
+	xref	_FreeVaultItems
 	xref	_FUN_4da50
 	xref	_FUN_4da58
-	xref	_FUN_4da5e
+	xref	_WriteVault
 	xref	_VaultMenu
-	xref	_FUN_4df08
-	xref	_FUN_4df80
-	xref	_FUN_4dff4
-	xref	_FUN_4e02e
+	xref	_DrawFrameDivider
+	xref	_DrawPlainFrame
+	xref	_DrawCharacterFrame
+	xref	_DrawExploreFrame
 	xref	_FUN_4e05c
-	xref	_FUN_4e06c
-	xref	_FUN_4e082
+	xref	_DrawMemorizeFrame
+	xref	_DrawCombatFrame
 	xref	_FUN_4e10a
-	xref	_FUN_4e120
+	xref	_ShowGenFrame
 	xref	_LoadFrame
 	xref	_ALV_70594
 	xref	_ALV_70a20
@@ -28,33 +28,33 @@
 	xref	_ALV_70a98
 	xref	_DAT_757a2
 	xref	_DAT_76ae0
-	xref	_DAT_76c40
-	xref	_DAT_76c4c
+	xref	_PooledMoney
+	xref	_TreasureItems
 	xref	_DAT_779d2
 
 	section	text,code
 
-; _FUN_4d9b6 [$4d9b6-$4da50] is implemented in C (src/)
+; _FreeVaultItems [$4d9b6-$4da50] is implemented in C (src/)
 
 ; _FUN_4da50 [$4da50-$4da58] is implemented in C (src/)
 
 ; _FUN_4da58 [$4da58-$4da5e] is implemented in C (src/)
 
-; _FUN_4da5e [$4da5e-$4db74] is implemented in C (src/)
+; _WriteVault [$4da5e-$4db74] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4db74   [$4db74]
-; called from: $70818, _FUN_37446
+; _ReadVault   [$4db74]
+; called from: $70818, _LoadVaultFile
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_4db74:
+_ReadVault:
 	link.w	a5,#$ffb6
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.w	8(a5),d4
-	jsr	_FUN_4d9b6
+	jsr	_FreeVaultItems
 	moveq	#0,d3
 	move.w	#$c,-(sp)
-	pea	_DAT_76c40(a4)
+	pea	_PooledMoney(a4)
 	move.w	d4,-(sp)
 	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmpi.w	#$c,d0
@@ -95,7 +95,7 @@ _LAB_4dbca:
 _LAB_4dbf2:
 	tst.b	d2
 	bne.w	_LAB_4dce0
-	tst.l	_DAT_76c4c(a4)
+	tst.l	_TreasureItems(a4)
 	beq.w	_LAB_4dc1a
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
@@ -108,9 +108,9 @@ _LAB_4dbf2:
 _LAB_4dc1a:
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
-	pea	_DAT_76c4c(a4)
+	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_76c4c(a4),a2
+	movea.l	_TreasureItems(a4),a2
 	lea	10(sp),sp
 _LAB_4dc32:
 	move.w	#$46,-(sp)
@@ -182,7 +182,7 @@ _LAB_4dce6:
 _LAB_4dcf2:
 	tst.b	d2
 	beq.w	_LAB_4dcfc
-	jsr	_FUN_4d9b6
+	jsr	_FreeVaultItems
 	bra.w	_LAB_4dd04
 _LAB_4dcfc:
 	move.w	d3,-(sp)
@@ -203,23 +203,23 @@ _LAB_4dd0e:
 _LAB_4df06:
 	dc.b	$00,$00
 
-; _FUN_4df08 [$4df08-$4df80] is implemented in C (src/)
+; _DrawFrameDivider [$4df08-$4df80] is implemented in C (src/)
 
-; _FUN_4df80 [$4df80-$4dff4] is implemented in C (src/)
+; _DrawPlainFrame [$4df80-$4dff4] is implemented in C (src/)
 
-; _FUN_4dff4 [$4dff4-$4e02e] is implemented in C (src/)
+; _DrawCharacterFrame [$4dff4-$4e02e] is implemented in C (src/)
 
-; _FUN_4e02e [$4e02e-$4e05c] is implemented in C (src/)
+; _DrawExploreFrame [$4e02e-$4e05c] is implemented in C (src/)
 
 ; _FUN_4e05c [$4e05c-$4e06c] is implemented in C (src/)
 
-; _FUN_4e06c [$4e06c-$4e082] is implemented in C (src/)
+; _DrawMemorizeFrame [$4e06c-$4e082] is implemented in C (src/)
 
-; _FUN_4e082 [$4e082-$4e10a] is implemented in C (src/)
+; _DrawCombatFrame [$4e082-$4e10a] is implemented in C (src/)
 
 ; _FUN_4e10a [$4e10a-$4e120] is implemented in C (src/)
 
-; _FUN_4e120 [$4e120-$4e1b8] is implemented in C (src/)
+; _ShowGenFrame [$4e120-$4e1b8] is implemented in C (src/)
 _LAB_4e1b8:
 	dc.b	$67,$65,$6e,$00
 

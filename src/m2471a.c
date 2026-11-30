@@ -6,25 +6,25 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile WORD DAT_76ad0;
+extern volatile WORD DamageAmount;
 extern volatile BYTE GameMode;
 
 /*
- * FUN_2471a   [$2471a, original module m2471a]
- * called from: FUN_26a40
+ * WeakenedEffect   [$2471a, original module m2471a]
+ * called from: InstallEffectHandlers
  */
-void FUN_2471a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void WeakenedEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_76ad0 = DAT_76ad0 - DAT_76ad0 / 4;
+    DamageAmount = DamageAmount - DamageAmount / 4;
   }
   return;
 }
 
 /*
  * CloudCoughing   [$24730, original module m2471a]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void CloudCoughing(Player *p1)
 
@@ -39,7 +39,7 @@ void CloudCoughing(Player *p1)
     p1->armor_class -= 2;
     p1->unk_188 -= 2;
     if (p1 == CurrentPlayer) {
-      FUN_29122(p1);
+      ShowCombatantPanel(p1);
     }
   }
   return;

@@ -7,14 +7,14 @@
 	xdef	_LAB_111f2
 	xdef	_LAB_111f6
 	xdef	_LAB_1120a
-	xref	_FUN_10eb0
-	xref	_FUN_10ef6
+	xref	_AddTextListLine
+	xref	_ShowPartySpellEffects
 
 	section	text,code
 
-; _FUN_10eb0 [$10eb0-$10ef6] is implemented in C (src/)
+; _AddTextListLine [$10eb0-$10ef6] is implemented in C (src/)
 
-; _FUN_10ef6 [$10ef6-$111f2] is implemented in C (src/)
+; _ShowPartySpellEffects [$10ef6-$111f2] is implemented in C (src/)
 _LAB_111f2:
 	dc.b	$20,$25,$73,$00
 _LAB_111f6:

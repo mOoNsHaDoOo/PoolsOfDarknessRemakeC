@@ -5,29 +5,29 @@
 	include	"pod.i"
 
 	xdef	_LAB_3b616
-	xref	_FUN_3b3b8
-	xref	_FUN_3b484
-	xref	_FUN_3b4f8
-	xref	_FUN_3b548
-	xref	_FUN_3b564
-	xref	_FUN_3b57e
-	xref	_FUN_3b598
+	xref	_DrawModifyField
+	xref	_ForgetMageSpells
+	xref	_WouldBeOverloaded
+	xref	_MaxEncumbrance
+	xref	_SubtractEncumbrance
+	xref	_AddEncumbrance
+	xref	_AddPlatinum
 
 	section	text,code
 
-; _FUN_3b3b8 [$3b3b8-$3b484] is implemented in C (src/)
+; _DrawModifyField [$3b3b8-$3b484] is implemented in C (src/)
 
-; _FUN_3b484 [$3b484-$3b4f8] is implemented in C (src/)
+; _ForgetMageSpells [$3b484-$3b4f8] is implemented in C (src/)
 
-; _FUN_3b4f8 [$3b4f8-$3b548] is implemented in C (src/)
+; _WouldBeOverloaded [$3b4f8-$3b548] is implemented in C (src/)
 
-; _FUN_3b548 [$3b548-$3b564] is implemented in C (src/)
+; _MaxEncumbrance [$3b548-$3b564] is implemented in C (src/)
 
-; _FUN_3b564 [$3b564-$3b57e] is implemented in C (src/)
+; _SubtractEncumbrance [$3b564-$3b57e] is implemented in C (src/)
 
-; _FUN_3b57e [$3b57e-$3b598] is implemented in C (src/)
+; _AddEncumbrance [$3b57e-$3b598] is implemented in C (src/)
 
-; _FUN_3b598 [$3b598-$3b616] is implemented in C (src/)
+; _AddPlatinum [$3b598-$3b616] is implemented in C (src/)
 _LAB_3b616:
 	dc.b	'Overloaded. Money will be put in Pool.',0
 	dc.b	$00

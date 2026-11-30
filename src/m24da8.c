@@ -5,19 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_76952;
-extern volatile UWORD DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
+extern volatile BYTE HitRollValue;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_24da8   [$24da8, original module m24da8]
- * called from: FUN_26a40
+ * HitPointDrainEffect   [$24da8, original module m24da8]
+ * called from: InstallEffectHandlers
  */
-void FUN_24da8(Player *p1,UBYTE *p2)
+void HitPointDrainEffect(Player *p1,UBYTE *p2)
 
 {
   BYTE cVar1;
@@ -28,7 +28,7 @@ void FUN_24da8(Player *p1,UBYTE *p2)
       AddEffect(p1,EF_HELPLESS,0,0xff,0);
     }
     else {
-      DAT_76ad2 = 0;
+      DamageType = 0;
       DamagePlayer(p1,1,0,0);
       if (GameMode != 5) {
         PrintPartyRow(p1,(WORD)(p1 == CurrentPlayer));
@@ -40,35 +40,35 @@ void FUN_24da8(Player *p1,UBYTE *p2)
 
 /*
  * FUN_24e2e   [$24e2e, original module m24da8]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_24e2e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 4) != 0)) {
-    DAT_76952 = DAT_76952 + -4;
+    HitRollValue = HitRollValue + -4;
   }
   return;
 }
 
 /*
  * FUN_24e4c   [$24e4c, original module m24da8]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_24e4c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 0x20) != 0)) {
-    DAT_76952 = DAT_76952 + -4;
+    HitRollValue = HitRollValue + -4;
   }
   return;
 }
 
 /*
- * FUN_24e6a   [$24e6a, original module m24da8]
- * called from: FUN_26a40
+ * PrayerEffect   [$24e6a, original module m24da8]
+ * called from: InstallEffectHandlers
  */
-void FUN_24e6a(UBYTE *p1,UBYTE *p2,WORD p3)
+void PrayerEffect(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
   if ((BYTE)p3 == '\0') {
@@ -76,7 +76,7 @@ void FUN_24e6a(UBYTE *p1,UBYTE *p2,WORD p3)
       FUN_2402c((WORD)((ULONG)p1 >> 0x10),(WORD)p1,(WORD)((ULONG)p2 >> 0x10),(WORD)p2,0);
     }
     else {
-      DAT_76952 = DAT_76952 + -1;
+      HitRollValue = HitRollValue + -1;
       DAT_77902 = DAT_77902 + -1;
     }
   }
@@ -85,7 +85,7 @@ void FUN_24e6a(UBYTE *p1,UBYTE *p2,WORD p3)
 
 /*
  * FUN_24f34   [$24f34, original module m24da8]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_24f34(void)
 
@@ -94,10 +94,10 @@ void FUN_24f34(void)
 }
 
 /*
- * FUN_24f36   [$24f36, original module m24da8]
- * called from: FUN_26a40
+ * InvisibilityRingEffect   [$24f36, original module m24da8]
+ * called from: InstallEffectHandlers
  */
-void FUN_24f36(Player *p1,WORD p2,WORD p3,WORD p4)
+void InvisibilityRingEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
@@ -110,13 +110,13 @@ void FUN_24f36(Player *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_24f7c   [$24f7c, original module m24da8]
- * called from: FUN_26a40
+ * EffectGlobeOfInvulnerability   [$24f7c, original module m24da8]
+ * called from: InstallEffectHandlers
  */
-void FUN_24f7c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectGlobeOfInvulnerability(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if ((((BYTE)p5 == '\0') && (DAT_758e2 != 0)) && (SpellTable[DAT_758e2].spell_level < 5)) {
+  if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 5)) {
     FUN_23fae(0);
   }
   return;

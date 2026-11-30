@@ -13,10 +13,10 @@ extern volatile BYTE DAT_75720;
 extern UBYTE * volatile DAT_75722;
 
 /*
- * FUN_5750c   [$5750c, original module m574f8_1]
- * called from: FUN_571da
+ * FreeSampleBuffer   [$5750c, original module m574f8_1]
+ * called from: CloseSound
  */
-void FUN_5750c(void)
+void FreeSampleBuffer(void)
 
 {
   if (DAT_73f44 != '\0') {
@@ -28,9 +28,9 @@ void FUN_5750c(void)
 }
 
 /*
- * FUN_57542   [$57542, original module m574f8_1]
+ * PlaySampleAtRate   [$57542, original module m574f8_1]
  */
-void FUN_57542(WORD p1,WORD p2,WORD p3)
+void PlaySampleAtRate(WORD p1,WORD p2,WORD p3)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, auStack_6=-$6 */
@@ -39,7 +39,7 @@ void FUN_57542(WORD p1,WORD p2,WORD p3)
   Player *p1_01;
 
   
-  cVar1 = FUN_572a6();
+  cVar1 = SoundEnabled();
   if (cVar1 != '\0') {
     if (DAT_73f45 == '\0') {
       p1_01 = (Player *)ResourceAddr(p1);
@@ -53,8 +53,8 @@ void FUN_57542(WORD p1,WORD p2,WORD p3)
     MoveMem((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(UBYTE *)p1_01,2);
     do {
       if (p3 < 1) break;
-      FUN_57678(p1_01);
-      cVar1 = FUN_4e29c();
+      PlaySample(p1_01);
+      cVar1 = InputPending();
       p3 = p3 + -1;
     } while (cVar1 == '\0');
     MoveMem(((UBYTE *)((UBYTE *)frame_ + 2)),(UBYTE *)p1_01,2);

@@ -6,9 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile ActionTarget;
-extern volatile UWORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_77702;
+extern volatile UWORD DamageAmount;
+extern volatile UWORD DamageType;
 
 /*
  * FUN_23efa   [$23efa, original module m23efa]
@@ -20,24 +20,24 @@ void FUN_23efa(UBYTE *p1)
   UBYTE bVar1;
   
   bVar1 = false;
-  if (((DAT_76ad2 & 0x80) != 0) && ((p1[0xc6] & 0x10) != 0)) {
+  if (((DamageType & 0x80) != 0) && ((p1[0xc6] & 0x10) != 0)) {
     bVar1 = true;
   }
-  if (((DAT_76ad2 & 0x40) != 0) && ((p1[0xc6] & 8) != 0)) {
+  if (((DamageType & 0x40) != 0) && ((p1[0xc6] & 8) != 0)) {
     bVar1 = true;
   }
   if (bVar1) {
-    DAT_76ad0 = 0;
+    DamageAmount = 0;
     DAT_77702 = 0;
   }
   return;
 }
 
 /*
- * FUN_23f46   [$23f46, original module m23efa]
+ * ParalyzingPoison   [$23f46, original module m23efa]
  * called from: FUN_259e8
  */
-void FUN_23f46(Player *p1,WORD p2,WORD p3)
+void ParalyzingPoison(Player *p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;

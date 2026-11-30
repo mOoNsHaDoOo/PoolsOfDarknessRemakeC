@@ -5,30 +5,30 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_40e56[];
 extern __far BYTE LAB_40e76[];
 
 /*
- * FUN_40e26   [$40e26, original module m40e26]
+ * SpellSpiritualHammer   [$40e26, original module m40e26]
  * called from: FUN_44b98
  */
-void FUN_40e26(void)
+void SpellSpiritualHammer(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,1,0,0,(LONG)LAB_40e56);
-  CallEffectHandler(0x17,DAT_757f2,(Player *)0x0,0);
+  ApplySpellToTargets((UWORD)CastingSpell,0,1,0,0,(LONG)LAB_40e56);
+  CallEffectHandler(0x17,FirstSpellTarget,(Player *)0x0,0);
   return;
 }
 
 /*
- * FUN_40e58   [$40e58, original module m40e26]
+ * SpellInvisibility   [$40e58, original module m40e26]
  * called from: FUN_44b98, FUN_44d32
  */
-void FUN_40e58(void)
+void SpellInvisibility(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40e76 /* "is invisible" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40e76 /* "is invisible" */);
   return;
 }

@@ -21,20 +21,20 @@ extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
 
 /*
- * FUN_20714   [$20714, original module m20714]
+ * MakeWord   [$20714, original module m20714]
  * called from: EclAndOr, EclArithmetic, EclCall, EclCheckParty, EclEvalOperand, EclGetTable, EclGoto, EclHorizontalMenu ...
  */
-WORD FUN_20714(WORD p1,WORD p2)
+WORD MakeWord(WORD p1,WORD p2)
 
 {
   return CONCAT11((UBYTE)p2,(UBYTE)p1);
 }
 
 /*
- * FUN_20748   [$20748, original module m20714]
- * called from: EclReadVar, FUN_20ae0, FUN_20e64, FUN_2101c
+ * EclVarRegion   [$20748, original module m20714]
+ * called from: EclReadStringVar, EclReadVar, EclWriteStringVar, EclWriteVar
  */
-BYTE FUN_20748(WORD p1)
+BYTE EclVarRegion(WORD p1)
 
 {
   BYTE cVar1;
@@ -59,10 +59,10 @@ BYTE FUN_20748(WORD p1)
 }
 
 /*
- * FUN_207c6   [$207c6, original module m20714]
+ * EclReadCharVar   [$207c6, original module m20714]
  * called from: EclReadVar
  */
-WORD FUN_207c6(WORD p1)
+WORD EclReadCharVar(WORD p1)
 
 {
   UWORD uVar1;
@@ -147,10 +147,10 @@ WORD FUN_207c6(WORD p1)
 }
 
 /*
- * FUN_20ae0   [$20ae0, original module m20714]
+ * EclWriteVar   [$20ae0, original module m20714]
  * called from: EclAndOr, EclArithmetic, EclGetTable, EclHorizontalMenu, EclInputNumber, EclLoadPieces, EclRandom, EclSave ...
  */
-void FUN_20ae0(WORD p1,WORD p2,WORD p3)
+void EclWriteVar(WORD p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -164,7 +164,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
   else {
     cVar4 = 2;
   }
-  cVar2 = FUN_20748(p1);
+  cVar2 = EclVarRegion(p1);
   bVar3 = (UBYTE)p2;
   if (cVar2 == '\0') {
     if (p1 == 0x11) {
@@ -241,7 +241,7 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
     }
   }
   else if (cVar2 == 1) {
-    FUN_21cda(p1,p2);
+    EclWriteCharVar(p1,p2);
   }
   else if (cVar2 == 2) {
     if (cVar4 == 1) {
@@ -256,16 +256,16 @@ void FUN_20ae0(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_20e64   [$20e64, original module m20714]
+ * EclWriteStringVar   [$20e64, original module m20714]
  * called from: EclInputString, EclSave
  */
-void FUN_20e64(WORD p1,UBYTE *p2)
+void EclWriteStringVar(WORD p1,UBYTE *p2)
 
 {
   BYTE cVar2;
   UWORD uVar1;
   
-  cVar2 = FUN_20748(p1);
+  cVar2 = EclVarRegion(p1);
   uVar1 = StrLength((LONG)p2);
   if (cVar2 == '\0') {
     FUN_3d4ca((Player *)p2,(Player *)(&GameVars->unk_000 + (UWORD)p1),uVar1 & 0xff);
@@ -278,17 +278,17 @@ void FUN_20e64(WORD p1,UBYTE *p2)
 }
 
 /*
- * FUN_2101c   [$2101c, original module m20714]
+ * EclReadStringVar   [$2101c, original module m20714]
  * called from: EclReadOperands
  */
-void FUN_2101c(WORD p1,WORD p2)
+void EclReadStringVar(WORD p1,WORD p2)
 
 {
   BYTE cVar2;
   LONG lVar1;
   UWORD uVar3;
   
-  cVar2 = FUN_20748(p2);
+  cVar2 = EclVarRegion(p2);
   (&DAT_76f6e)[(LONG)(WORD)(p1 & 0xff) * 0x28] = 0;
   uVar3 = 0;
   if (cVar2 == '\0') {

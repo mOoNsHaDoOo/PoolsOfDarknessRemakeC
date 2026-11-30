@@ -6,12 +6,12 @@
 
 	xdef	_LAB_42f06
 	xdef	_LAB_42f3c
-	xref	_FUN_42ee8
+	xref	_PotionOfInvisibility
 	xref	_FUN_42f08
 
 	section	text,code
 
-; _FUN_42ee8 [$42ee8-$42f06] is implemented in C (src/)
+; _PotionOfInvisibility [$42ee8-$42f06] is implemented in C (src/)
 _LAB_42f06:
 	dc.b	$00,$00
 

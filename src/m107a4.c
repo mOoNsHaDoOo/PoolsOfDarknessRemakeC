@@ -12,10 +12,10 @@ extern volatile UBYTE DAT_757c0;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_10832   [$10832, original module m107a4]
+ * SortMemorizedSpells   [$10832, original module m107a4]
  * called from: MemorizeMenu
  */
-void FUN_10832(void)
+void SortMemorizedSpells(void)
 
 {
   UBYTE bVar1;
@@ -51,7 +51,7 @@ void MemorizeMenu(void)
   UBYTE bVar4;
 
   
-  cVar1 = FUN_103be(2);
+  cVar1 = CanUseMagicHere(2);
   if (cVar1 == '\0') {
     if (CurrentPlayer->active != 0) {
       PlayerMessage(CurrentPlayer,"cannot memorize any spells",10,1);
@@ -61,7 +61,7 @@ void MemorizeMenu(void)
     bVar4 = false;
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
     DAT_757b0 = 1;
-    (*(BYTE *)((UBYTE *)frame_ + 3)) = FUN_45944(5);
+    (*(BYTE *)((UBYTE *)frame_ + 3)) = BuildSpellList(5);
     if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
       ChooseSpell(5,5,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 1;
@@ -70,13 +70,13 @@ void MemorizeMenu(void)
       cVar1 = ChooseSpell(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       bVar4 = cVar1 != '\0';
       if (!bVar4) {
-        FUN_10158(CurrentPlayer);
+        CancelPendingMemorize(CurrentPlayer);
       }
     }
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
-    FUN_4e06c();
+    DrawMemorizeFrame();
     while (!bVar4) {
-      cVar1 = FUN_105ac();
+      cVar1 = ShowSpellsLeftTable();
       bVar4 = cVar1 == '\0';
       if (bVar4) {
         PlayerMessage(CurrentPlayer,"cannot memorize any spells",10,1);
@@ -87,7 +87,7 @@ void MemorizeMenu(void)
           bVar4 = true;
         }
         else {
-          cVar1 = FUN_10250((UWORD)SpellTable[bVar2].spell_level,
+          cVar1 = SpellsLeftToMemorize((UWORD)SpellTable[bVar2].spell_level,
                             (WORD)(BYTE)SpellTable[bVar2].spell_class,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
           if ((cVar1 != '\0') || ((SpellTable[bVar2].spell_class == 2 && (DAT_757b1 != '\0')))) {
             DAT_757c0 = 0;
@@ -95,7 +95,7 @@ void MemorizeMenu(void)
                 uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1)) {
             }
             CurrentPlayer->memorized[(WORD)uVar3] = bVar2 + 0x80;
-            FUN_10832();
+            SortMemorizedSpells();
           }
         }
       }
@@ -104,7 +104,7 @@ void MemorizeMenu(void)
       (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
       cVar1 = ChooseSpell(5,8,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       if (((*(BYTE *)((UBYTE *)frame_ + 3)) != '\0') && (cVar1 == '\0')) {
-        FUN_10158(CurrentPlayer);
+        CancelPendingMemorize(CurrentPlayer);
       }
     }
     RedrawScreen();

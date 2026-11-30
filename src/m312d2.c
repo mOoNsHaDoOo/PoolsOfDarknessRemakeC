@@ -13,10 +13,10 @@ extern __far BYTE LAB_3149a[];
 extern __far BYTE LAB_3149c[];
 
 /*
- * FUN_312d2   [$312d2, original module m312d2]
- * called from: FUN_1e7b2, FUN_3b3b8, ShowCharacterSheet
+ * PrintAbilityScore   [$312d2, original module m312d2]
+ * called from: DrawModifyField, RollAbilityScores, ShowCharacterSheet
  */
-void FUN_312d2(WORD p1,WORD p2)
+void PrintAbilityScore(WORD p1,WORD p2)
 
 {
   LONG lVar1;

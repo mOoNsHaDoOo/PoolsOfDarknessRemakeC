@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_42c6e[];
 
 /*
- * FUN_42c50   [$42c50, original module m42c50]
+ * SpellBarkskin   [$42c50, original module m42c50]
  * called from: FUN_44d32
  */
-void FUN_42c50(void)
+void SpellBarkskin(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42c6e /* "is toughened" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42c6e /* "is toughened" */);
   return;
 }

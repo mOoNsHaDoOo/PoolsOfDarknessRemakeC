@@ -5,40 +5,40 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD CurrentSong;
 extern volatile UBYTE DAT_7503e;
 extern volatile LONG DAT_75092;
-extern volatile ULONG DAT_77d9a;
 extern volatile ULONG DAT_77d9e;
 extern volatile UWORD DAT_77da2;
 extern volatile UWORD DAT_77da4;
 extern volatile UBYTE DAT_77da6;
 extern volatile UBYTE DAT_77da7;
-extern volatile WORD DAT_77de0;
+extern volatile ULONG MusicVoices;
 
 /*
- * FUN_4f248   [$4f248, original module m4f248]
+ * PlayMusic   [$4f248, original module m4f248]
  */
-void FUN_4f248(WORD p1)
+void PlayMusic(WORD p1)
 
 {
   BYTE cVar1;
   
-  if (p1 != DAT_77de0) {
-    FUN_4efdc();
+  if (p1 != CurrentSong) {
+    StopMusic();
   }
-  cVar1 = FUN_4f008();
+  cVar1 = MusicVoicesActive();
   if ((cVar1 == '\0') && (-1 < p1)) {
-    FUN_4f354(p1);
+    StartSong(p1);
   }
-  DAT_77de0 = p1;
+  CurrentSong = p1;
   return;
 }
 
 /*
- * FUN_4f278   [$4f278, original module m4f248]
- * called from: FUN_4f354, FUN_4f3b6
+ * StartSongVoices   [$4f278, original module m4f248]
+ * called from: MusicTick, StartSong
  */
-void FUN_4f278(WORD p1,LONG p2)
+void StartSongVoices(WORD p1,LONG p2)
 
 {
   WORD sVar1;
@@ -53,7 +53,7 @@ void FUN_4f278(WORD p1,LONG p2)
     FUN_5726c();
   }
   while (p2 == 0) {
-    p2 = FUN_54492();
+    p2 = GetMusicTicks();
   }
   for (iVar2 = 0; iVar2 < (WORD)(UWORD)*(UBYTE *)((LONG)psVar3 + 3); iVar2++) {
     (&DAT_77da6)[(LONG)iVar2 * 0xe] = *(UBYTE *)(psVar3 + 1);
@@ -62,7 +62,7 @@ void FUN_4f278(WORD p1,LONG p2)
     *(ULONG *)((LONG)&DAT_77d9e + (LONG)iVar2 * 0xe) =
          lVar4 + 0xe + (ULONG)(UWORD)psVar3[(LONG)iVar2 + 2];
     (&DAT_77da4)[(LONG)iVar2 * 7] = 0;
-    *(LONG *)((LONG)&DAT_77d9a + (LONG)iVar2 * 0xe) = p2;
+    *(LONG *)((LONG)&MusicVoices + (LONG)iVar2 * 0xe) = p2;
   }
   return;
 }

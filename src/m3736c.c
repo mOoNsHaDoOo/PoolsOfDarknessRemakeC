@@ -13,7 +13,7 @@ extern Player * volatile PartyList;
 
 /*
  * AddToParty   [$3736c, original module m3736c]
- * called from: AddCharacterMenu, FUN_36856, FUN_368dc, FUN_36b78
+ * called from: AddCharacterMenu, AddNpcToParty, ReadImportParty, ReadSaveGame
  */
 void AddToParty(Player *p1)
 
@@ -44,36 +44,36 @@ void AddToParty(Player *p1)
   }
   GameVars->party_count++;
   if ((p1->control & 0x80) != 0) {
-    FUN_4c210(p1);
+    UpdateClassAbilities(p1);
   }
   return;
 }
 
 /*
  * FUN_37432   [$37432, original module m3736c]
- * called from: AddCharacterMenu, FUN_283de
+ * called from: AddCharacterMenu, DeleteCharacterMenu
  */
 void FUN_37432(WORD p1,WORD p2,WORD p3)
 
 {
-  FUN_38438((UBYTE *)&p1);
-  FUN_38438((UBYTE *)&p3);
+  MenuFree((UBYTE *)&p1);
+  MenuFree((UBYTE *)&p3);
   return;
 }
 
 /*
- * FUN_37446   [$37446, original module m3736c]
+ * LoadVaultFile   [$37446, original module m3736c]
  * called from: ChooseSaveSlot, VaultMenu
  */
-void FUN_37446(void)
+void LoadVaultFile(void)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  FUN_4d9b6();
+  FreeVaultItems();
   if (DAT_779e0 != 'Z') {
     FormatTo((LONG)auStack_2d,(LONG)LAB_37484 /* "Vault%c.DAT" */,(WORD)DAT_779e0);
-    LoadFromDisk(0x53,auStack_2d,0,FUN_4db74);
+    LoadFromDisk(0x53,auStack_2d,0,ReadVault);
   }
   return;
 }

@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 
 /*
- * FUN_525da   [$525da, original module m525da]
- * called from: FUN_52c4e
+ * LzwPruneTable   [$525da, original module m525da]
+ * called from: LzwDecode
  */
-WORD FUN_525da(WORD p1,UBYTE *p2,WORD p3)
+WORD LzwPruneTable(WORD p1,UBYTE *p2,WORD p3)
 
 {
   WORD iVar1;
@@ -45,10 +45,10 @@ WORD FUN_525da(WORD p1,UBYTE *p2,WORD p3)
 }
 
 /*
- * FUN_52658   [$52658, original module m525da]
+ * LzwInitTable   [$52658, original module m525da]
  * called from: GlibUnpackEntry
  */
-void FUN_52658(UBYTE *p1)
+void LzwInitTable(UBYTE *p1)
 
 {
   WORD iVar1;
@@ -67,10 +67,10 @@ void FUN_52658(UBYTE *p1)
 }
 
 /*
- * FUN_526c6   [$526c6, original module m525da]
+ * LzwUnpack   [$526c6, original module m525da]
  * called from: GlibUnpackEntry
  */
-LONG FUN_526c6(Player *p1,LONG p2,WORD p3,UBYTE *p4)
+LONG LzwUnpack(Player *p1,LONG p2,WORD p3,UBYTE *p4)
 
 {
   UWORD p1_00;
@@ -82,24 +82,24 @@ LONG FUN_526c6(Player *p1,LONG p2,WORD p3,UBYTE *p4)
   lVar1 = p2 + p3;
   p1_00 = *(UWORD *)&p1->next;
   p2_00 = p1_00 >> 6;
-  FUN_52bf8((UBYTE *)&p2,p2_00,p4);
-  lVar1 = FUN_52c4e(p1_00,p2_00,(UBYTE *)((LONG)&p1->next + 2),*(WORD *)(p6 + 0x1002),lVar1,p6,
+  LzwOutputCode((UBYTE *)&p2,p2_00,p4);
+  lVar1 = LzwDecode(p1_00,p2_00,(UBYTE *)((LONG)&p1->next + 2),*(WORD *)(p6 + 0x1002),lVar1,p6,
                     (UBYTE *)&p2);
   return lVar1;
 }
 
 /*
- * FUN_5271e   [$5271e, original module m525da]
+ * CreateEmptyGlib   [$5271e, original module m525da]
  * called from: FUN_2c020, FUN_2c384
  */
-void FUN_5271e(LONG p1,WORD p2,LONG p3)
+void CreateEmptyGlib(LONG p1,WORD p2,LONG p3)
 
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, local_14=-$14, local_10=-$10, local_c=-$c, local_a=-$a, local_9=-$9, local_8=-$8 */
   BYTE cVar1;
 
   
-  cVar1 = FUN_50d58(p1,p2);
+  cVar1 = SetupResourceGroup(p1,p2);
   if (cVar1 == '\0') {
     (*(ULONG *)((UBYTE *)frame_ + 4)) = 0x474c4942;
     (*(ULONG *)((UBYTE *)frame_ + 0)) = 0x14;
@@ -108,8 +108,8 @@ void FUN_5271e(LONG p1,WORD p2,LONG p3)
     (*(UBYTE *)((UBYTE *)frame_ + 14)) = 0;
     (*(UBYTE *)((UBYTE *)frame_ + 15)) = 0;
     (*(LONG *)((UBYTE *)frame_ + 16)) = p3;
-    FUN_50f04((LONG)&(*(ULONG *)((UBYTE *)frame_ + 4)),0x10);
-    FUN_50f04((LONG)&(*(ULONG *)((UBYTE *)frame_ + 0)),4);
+    AppendToLastGroup((LONG)&(*(ULONG *)((UBYTE *)frame_ + 4)),0x10);
+    AppendToLastGroup((LONG)&(*(ULONG *)((UBYTE *)frame_ + 0)),4);
   }
   return;
 }

@@ -58,7 +58,7 @@
 	xref	_WaitGadgetEvent
 	xref	_EndGadgets
 	xref	_GadgetMessage
-	xref	_FUN_5951a
+	xref	_SliderHandler
 	xref	_StartInput
 	xref	_CloseInput
 	xref	_HidePointer
@@ -128,7 +128,7 @@ _ALV_70b64:
 _ALV_70b6a:
 	jmp	_GadgetMessage
 _ALV_70b70:
-	jmp	_FUN_5951a
+	jmp	_SliderHandler
 _ALV_70b76:
 	jmp	_StartInput
 _ALV_70b7c:

@@ -46,7 +46,7 @@ _LAB_2bff4	equ	_FUN_2bff2+2
 
 ;----------------------------------------------------------------------
 ; _LoadPicture   [$2c16e]
-; called from: $702f0, _DrawSkyGround, _FUN_2d8a0, _FUN_3084e, _FUN_3d8a4, _FUN_3dad4, _FUN_46bec, _FUN_47084 ...
+; called from: $702f0, _DrawSkyGround, _FUN_46bec, _InitGame, _LoadBackdrop, _LoadBigPic, _LoadCombatSprites, _LoadMapIconSet ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) ptr
 ;----------------------------------------------------------------------
 _LoadPicture:
@@ -102,7 +102,7 @@ _LAB_2c1b0:
 	move.b	0(a2,d3.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)                     ; far call -> _FUN_55ce2
+	jsr	_ALV_70a50(a4)                     ; far call -> _IsDigitChar
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_2c2c2
@@ -137,7 +137,7 @@ _LAB_2c1b0:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	pea	-89(a5)
-	jsr	_ALV_7092a(a4)                     ; far call -> _FUN_50d58
+	jsr	_ALV_7092a(a4)                     ; far call -> _SetupResourceGroup
 	tst.b	d0
 	lea	50(sp),sp
 	bne.w	_LAB_2c2c0
@@ -182,7 +182,7 @@ _LAB_2c2c2:
 	move.b	_DAT_721b0(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708fa(a4)                     ; far call -> _FUN_4fd9c
+	jsr	_ALV_708fa(a4)                     ; far call -> _LoadTileLibrary
 	addq.w	#8,sp
 _LAB_2c2d8:
 	movem.l	(sp)+,d2-d5/a2-a3

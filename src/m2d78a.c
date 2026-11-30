@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG BigPicture;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_757b0;
 extern volatile UBYTE DAT_757f0;
@@ -28,7 +29,6 @@ extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
-extern Item * volatile DAT_76c4c;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
@@ -57,7 +57,6 @@ extern volatile UBYTE DAT_77a09;
 extern volatile UBYTE DAT_77a26;
 extern volatile UBYTE DAT_77a27;
 extern volatile UWORD DAT_77a48;
-extern volatile ULONG DAT_77a4a;
 extern UBYTE DAT_77a5c;
 extern volatile ULONG DAT_77a6e;
 extern volatile UBYTE DAT_77a72;
@@ -79,10 +78,11 @@ extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
+extern Item * volatile TreasureItems;
 
 /*
  * PadLeft   [$2d78a, original module m2d78a]
- * called from: FUN_3f49a, ShowCombatStats
+ * called from: ShowCombatStats, ShowFunds
  */
 void PadLeft(UBYTE *p1,WORD p2)
 
@@ -100,10 +100,10 @@ void PadLeft(UBYTE *p1,WORD p2)
 }
 
 /*
- * FUN_2d7c8   [$2d7c8, original module m2d78a]
- * called from: FUN_2d8a0
+ * ReadItemTypes   [$2d7c8, original module m2d78a]
+ * called from: InitGame
  */
-WORD FUN_2d7c8(WORD p1)
+WORD ReadItemTypes(WORD p1)
 
 {
   WORD sVar1;
@@ -113,10 +113,10 @@ WORD FUN_2d7c8(WORD p1)
 }
 
 /*
- * FUN_2d8a0   [$2d8a0, original module m2d78a]
- * called from: FUN_273d8
+ * InitGame   [$2d8a0, original module m2d78a]
+ * called from: GameMain
  */
-void FUN_2d8a0(void)
+void InitGame(void)
 
 {
   UWORD uVar1;
@@ -126,10 +126,10 @@ void FUN_2d8a0(void)
   FUN_34060();
   PrintAtColour(0x1fa0,8000,0xb,(LONG)LAB_2dbca /* "Loading...Please Wait" */);
   p4 = 0x31;
-  FUN_4fd9c(0x31,(LONG)LAB_2dbe0 /* "always" */,0);
+  LoadTileLibrary(0x31,(LONG)LAB_2dbe0 /* "always" */,0);
   LoadResourcePalette(0,0,0,p4);
-  FUN_3fcc0();
-  FUN_2c8d6();
+  LoadSounds();
+  ClearPictureSlots();
   FUN_38160();
   FUN_4890a();
   FUN_2bb72();
@@ -152,11 +152,11 @@ void FUN_2d8a0(void)
   ClearMem((LONG)&DAT_77a9a,0x20);
   for (uVar1 = 1; (UBYTE)uVar1 < 3; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
     *(UBYTE *)(&DAT_77a48 + (LONG)(WORD)uVar1 * 3) = 0xff;
-    *(ULONG *)((LONG)&DAT_77a4a + (LONG)(WORD)uVar1 * 6) = 0;
+    *(ULONG *)((LONG)&BigPicture + (LONG)(WORD)uVar1 * 6) = 0;
   }
   SetMem(&DAT_77434,6,0);
-  DAT_77a4a = 0;
-  DAT_76c4c = (Item *)0x0;
+  BigPicture = 0;
+  TreasureItems = (Item *)0x0;
   SetMem(&PartyX,6,0);
   PartyX = 7;
   PartyY = 0xd;
@@ -215,17 +215,17 @@ void FUN_2d8a0(void)
   SetPictureGroup(0x31);
   LoadPicture("COMSPR",-1,1,0,(UBYTE *)&DAT_77ad4);
   for (uVar1 = 0xf; (UBYTE)uVar1 < 0x25; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
-    FUN_2c804(DAT_77ad4,uVar1 - 0xf,1,DAT_77942,uVar1);
-    FUN_2c804(DAT_77ad4,uVar1 + 0x71,1,DAT_77942,uVar1 + 0x25);
+    CopyGlibEntry(DAT_77ad4,uVar1 - 0xf,1,DAT_77942,uVar1);
+    CopyGlibEntry(DAT_77ad4,uVar1 + 0x71,1,DAT_77942,uVar1 + 0x25);
   }
   FreePicture((UBYTE *)&DAT_77ad4);
-  LoadFromDisk(0x31,"ITEMS.DAT",0,FUN_2d7c8);
+  LoadFromDisk(0x31,"ITEMS.DAT",0,ReadItemTypes);
   DAT_779f6 = 0;
   DAT_779f7 = 0;
   FUN_44d32();
-  FUN_26a40();
+  InstallEffectHandlers();
   FUN_2cae0();
   FUN_10008(0);
-  FUN_2dd8c();
+  LoadItemData();
   return;
 }

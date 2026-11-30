@@ -77,7 +77,7 @@ _EclCompare:
 _LAB_2de96:
 	pea	_DAT_76fbe(a4)
 	pea	_DAT_76f96(a4)
-	jsr	_ALV_700b4(a4)                     ; far call -> _FUN_21386
+	jsr	_ALV_700b4(a4)                     ; far call -> _SetStringCompareFlags
 	addq.w	#8,sp
 	bra.w	_LAB_2dec4
 _LAB_2dea6:
@@ -89,7 +89,7 @@ _LAB_2dea6:
 	move.w	d0,d3
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_700ba(a4)                     ; far call -> _FUN_21420
+	jsr	_ALV_700ba(a4)                     ; far call -> _SetCompareFlags
 	addq.w	#8,sp
 _LAB_2dec4:
 	movem.l	(sp)+,d2-d3
@@ -117,7 +117,7 @@ _EclArithmetic:
 	moveq	#0,d0
 	move.b	_DAT_76eee(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
+	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
 	move.w	d0,-4(a5)
 	moveq	#0,d0
 	move.b	_EclOpcode(a4),d0
@@ -173,7 +173,7 @@ _LAB_2df7c:
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
 	move.w	-4(a5),-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
+	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
 	addq.w	#6,sp
 	movem.l	(sp)+,d2
 	unlk	a5
@@ -196,7 +196,7 @@ _EclSave:
 	moveq	#0,d0
 	move.b	_DAT_76eed(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
+	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
 	move.w	d0,d2
 	cmpi.b	#$80,_DAT_76eab(a4)
 	addq.w	#6,sp
@@ -209,13 +209,13 @@ _EclSave:
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
+	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
 	addq.w	#8,sp
 	bra.w	_LAB_2e04e
 _LAB_2e042:
 	pea	_DAT_76f96(a4)
 	move.w	d2,-(sp)
-	jsr	_ALV_700a2(a4)                     ; far call -> _FUN_20e64
+	jsr	_ALV_700a2(a4)                     ; far call -> _EclWriteStringVar
 	addq.w	#6,sp
 _LAB_2e04e:
 	movem.l	(sp)+,d2-d3
@@ -234,7 +234,7 @@ _EclLoadMonster:
 	link.w	a5,#$ffea
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	#4,-(sp)
-	jsr	_ALV_70192(a4)                     ; far call -> _FUN_27034
+	jsr	_ALV_70192(a4)                     ; far call -> _SwitchDisplayMode
 	move.l	_CurrentPlayer(a4),-14(a5)
 	moveq	#1,d3
 	move.w	#3,-(sp)

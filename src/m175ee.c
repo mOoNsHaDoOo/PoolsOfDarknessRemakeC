@@ -10,16 +10,16 @@ extern volatile UBYTE DAT_769b2;
 extern volatile UBYTE DAT_76acc;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
 extern volatile GameVars * GameVars;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_17c04   [$17c04, original module m175ee]
- * called from: FUN_17cc8
+ * AiSortCombatSpells   [$17c04, original module m175ee]
+ * called from: AiChooseSpell
  */
-void FUN_17c04(UBYTE *p1,Player *p2)
+void AiSortCombatSpells(UBYTE *p1,Player *p2)
 
 {
   UBYTE bVar1;
@@ -67,24 +67,24 @@ void FUN_17c04(UBYTE *p1,Player *p2)
 }
 
 /*
- * FUN_17cc8   [$17cc8, original module m175ee]
+ * AiChooseSpell   [$17cc8, original module m175ee]
  * called from: AiTryCast
  */
-BYTE FUN_17cc8(Player *p1)
+BYTE AiChooseSpell(Player *p1)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   
   ClearMem((LONG)&DAT_769b2,0x11a);
-  FUN_17c04(&DAT_769b2,p1);
+  AiSortCombatSpells(&DAT_769b2,p1);
   bVar1 = false;
   DAT_76acc = 0;
   DAT_769b0 = 0;
   do {
-    FUN_17ba6();
+    AiNextSpellCandidate();
     if (DAT_76acc != 0) {
-      cVar2 = FUN_1ba16(p1,(UWORD)DAT_76acc);
+      cVar2 = AiSpellTargetScore(p1,(UWORD)DAT_76acc);
       bVar1 = '\0' < cVar2;
     }
   } while ((!bVar1) && (DAT_76acc != 0));
@@ -116,7 +116,7 @@ void PrepareCombatTurn(Player *p1)
 
   
   p1->turn->spell = 0;
-  FUN_4964e(p1,8,&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+  ProbeCombatStep(p1,8,&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
   p1->turn->can_cast = 0;
   for (uVar4 = 0; (UBYTE)uVar4 < 0x8d; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
     if ((p1->memorized[(WORD)uVar4] != 0) && (p1->memorized[(WORD)uVar4] < 0x80)) {
@@ -133,18 +133,18 @@ void PrepareCombatTurn(Player *p1)
   p1->turn->can_use_items = (*(BYTE *)((UBYTE *)frame_ + 2)) == '\0';
   p1->turn->has_attacked = 0;
   p1->turn->attack_index = 2;
-  FUN_18a0c(p1);
+  ComputeAttacksThisRound(p1);
   DAT_76acd = p1->attacks_base[1];
   DAT_76ace = 0;
   TriggerEvent(0x12,(UBYTE *)&p1);
-  bVar2 = FUN_18afe((UWORD)DAT_76acd);
+  bVar2 = HalfRound((UWORD)DAT_76acd);
   p1->attacks[1] = bVar2;
   if (p1->active == 0) {
     p1->turn->initiative = 0;
   }
   else {
     sVar1 = RollDice(1,6);
-    cVar3 = FUN_297a2(p1);
+    cVar3 = DexterityMissileBonus(p1);
     p1->turn->initiative = cVar3 + sVar1;
     if (p1->turn->initiative < 1) {
       p1->turn->initiative = 1;
@@ -157,16 +157,16 @@ void PrepareCombatTurn(Player *p1)
       p1->turn->initiative = 0;
     }
   }
-  bVar2 = FUN_29312(p1);
+  bVar2 = ComputeMovement(p1);
   p1->turn->movement_left = bVar2;
   return;
 }
 
 /*
- * FUN_17f1c   [$17f1c, original module m175ee]
+ * AttackDamage   [$17f1c, original module m175ee]
  * called from: ResolveAttack
  */
-void FUN_17f1c(Player *p1,Player *p2,WORD p3)
+void AttackDamage(Player *p1,Player *p2,WORD p3)
 
 {
   WORD sVar1;
@@ -175,23 +175,23 @@ void FUN_17f1c(Player *p1,Player *p2,WORD p3)
   UBYTE bVar4;
   
   sVar1 = p3;
-  sVar2 = FUN_22f82((UWORD)p1->attacks[(LONG)(WORD)(p3 & 0xff) + 1],
+  sVar2 = RollDamageDice((UWORD)p1->attacks[(LONG)(WORD)(p3 & 0xff) + 1],
                     (UWORD)p1->damage_dice[(LONG)(WORD)(p3 & 0xff) + 1]);
-  DAT_76ad0 = (BYTE)p1->damage_sides[(LONG)(WORD)(sVar1 & 0xff) + 1] + sVar2;
-  if (DAT_76ad0 < 0) {
-    DAT_76ad0 = 0;
+  DamageAmount = (BYTE)p1->damage_sides[(LONG)(WORD)(sVar1 & 0xff) + 1] + sVar2;
+  if (DamageAmount < 0) {
+    DamageAmount = 0;
   }
   TriggerEvent(4,(UBYTE *)&p1);
   TriggerEvent(5,(UBYTE *)&p2);
-  cVar3 = FUN_19f24(p1,p2);
+  cVar3 = IsBackstab(p1,p2);
   if (cVar3 != '\0') {
     bVar4 = ClassLevel(p1,6);
     bVar4 = (BYTE)((LONG)(WORD)(bVar4 - 1) / 4) + 2;
     if (5 < bVar4) {
       bVar4 = 5;
     }
-    DAT_76ad0 = (UWORD)bVar4 * DAT_76ad0;
+    DamageAmount = (UWORD)bVar4 * DamageAmount;
   }
-  DAT_76ad2 = 0;
+  DamageType = 0;
   return;
 }

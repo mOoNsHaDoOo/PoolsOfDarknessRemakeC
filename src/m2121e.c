@@ -31,10 +31,10 @@ extern volatile BYTE SquareFlagsHere;
 extern volatile BYTE WallAhead;
 
 /*
- * FUN_2121e   [$2121e, original module m2121e]
- * called from: EclHorizontalMenu, EclPartyStrength, FUN_30548
+ * EclHorizontalChoice   [$2121e, original module m2121e]
+ * called from: EclHorizontalMenu, EclJournalEntry, EclPartyStrength
  */
-BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
+BYTE EclHorizontalChoice(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
     LONG frame_[16];   /* original stack frame: local_2e=-$2e, auStack_2d=-$2d */
@@ -42,8 +42,8 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
   UBYTE bVar2;
 
   
-  sVar1 = FUN_56a0e(DAT_731be,p2);
-  FUN_21160(p2,((UBYTE *)((UBYTE *)frame_ + 3)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+  sVar1 = StringsEqualNoCase(DAT_731be,p2);
+  ParseMenuHotkeys(p2,((UBYTE *)((UBYTE *)frame_ + 3)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 2)));
   if (sVar1 == 0) {
     MenuInitEntries((*(UBYTE *)((UBYTE *)frame_ + 2)) - 1);
     do {
@@ -51,7 +51,7 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
       if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
         if ((GameMode != 3) && (GameVars->unk_022 == 1)) {
           PrintPartyRow(CurrentPlayer,0);
-          FUN_33ad4((UWORD)bVar2);
+          CyclePartyMember((UWORD)bVar2);
           PrintPartyRow(CurrentPlayer,1);
         }
         bVar2 = 0xff;
@@ -70,10 +70,10 @@ BYTE FUN_2121e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_21312   [$21312, original module m2121e]
+ * EclListMenu   [$21312, original module m2121e]
  * called from: EclVerticalMenu
  */
-void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,LONG p9,
+void EclListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,LONG p9,
               LONG p10,LONG p11)
 
 {
@@ -82,7 +82,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   strcpy((LONG)auStack_60,p2);
-  FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
+  ParseMenuHotkeys(auStack_60,auStack_2d,(LONG)&uStack_61);
   MenuInitEntries(0);
   ListMenu(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
            p7->name,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
@@ -90,37 +90,37 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
 }
 
 /*
- * FUN_21386   [$21386, original module m2121e]
+ * SetStringCompareFlags   [$21386, original module m2121e]
  * called from: EclCompare
  */
-void FUN_21386(UBYTE *p1,UBYTE *p2)
+void SetStringCompareFlags(UBYTE *p1,UBYTE *p2)
 
 {
   WORD sVar1;
   BYTE cVar2;
   
   SetMem(&DAT_772c0,6,0);
-  sVar1 = FUN_5606c(p1,p2);
+  sVar1 = CompareStrings(p1,p2);
   if (sVar1 == 0) {
     DAT_772c0 = 1;
   }
-  sVar1 = FUN_5606c(p1,p2);
+  sVar1 = CompareStrings(p1,p2);
   if (sVar1 != 0) {
     DAT_772c1 = 1;
   }
-  cVar2 = FUN_3d650(p1,p2);
+  cVar2 = StringLess(p1,p2);
   if (cVar2 != '\0') {
     DAT_772c2 = 1;
   }
-  cVar2 = FUN_3d5a4(p1,p2);
+  cVar2 = StringGreater(p1,p2);
   if (cVar2 != '\0') {
     DAT_772c3 = 1;
   }
-  cVar2 = FUN_3d766(p1,p2);
+  cVar2 = StringIsPrefix(p1,p2);
   if (cVar2 != '\0') {
     DAT_772c4 = 1;
   }
-  cVar2 = FUN_3d6fc(p1,p2);
+  cVar2 = StringStartsWith(p1,p2);
   if (cVar2 != '\0') {
     DAT_772c5 = 1;
   }
@@ -128,10 +128,10 @@ void FUN_21386(UBYTE *p1,UBYTE *p2)
 }
 
 /*
- * FUN_21420   [$21420, original module m2121e]
+ * SetCompareFlags   [$21420, original module m2121e]
  * called from: EclAndOr, EclCompare
  */
-void FUN_21420(WORD p1,WORD p2)
+void SetCompareFlags(WORD p1,WORD p2)
 
 {
   SetMem(&DAT_772c0,6,0);
@@ -206,9 +206,9 @@ void StepPosition(void)
 }
 
 /*
- * FUN_2181e   [$2181e, original module m2121e]
+ * PartySpeedRange   [$2181e, original module m2121e]
  */
-void FUN_2181e(UBYTE *p1,LONG p2)
+void PartySpeedRange(UBYTE *p1,LONG p2)
 
 {
   UBYTE bVar1;
@@ -218,7 +218,7 @@ void FUN_2181e(UBYTE *p1,LONG p2)
   *p1 = PartyList->movement;
   *(UBYTE *)p2 = p1_00->movement;
   for (; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-    bVar1 = FUN_29312(p1_00);
+    bVar1 = ComputeMovement(p1_00);
     bVar1 = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2);
     if ((UBYTE)*p1 < bVar1) {
       *p1 = bVar1;

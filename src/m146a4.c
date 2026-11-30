@@ -8,20 +8,20 @@
 extern __far BYTE LAB_1470c[];
 
 /*
- * FUN_146a4   [$146a4, original module m146a4]
+ * AttackByMoving   [$146a4, original module m146a4]
  * called from: CombatMove
  */
-void FUN_146a4(Player *p1,Player *p2,LONG p3)
+void AttackByMoving(Player *p1,Player *p2,LONG p3)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_2b0b0(p1);
+  cVar1 = HasRangedWeapon(p1);
   if ((cVar1 != '\0') && (cVar1 = FUN_2b0e6(p1), cVar1 == '\0')) {
     ShowStatus((LONG)LAB_1470c /* "Not with that weapon" */);
     return;
   }
-  cVar1 = FUN_1a1f4(p1,p2);
+  cVar1 = ConfirmAttack(p1,p2);
   if (cVar1 != '\0') {
     p1->turn->target = p2;
     RecordAttack(p1,p2);

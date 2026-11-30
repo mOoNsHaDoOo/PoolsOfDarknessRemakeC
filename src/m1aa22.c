@@ -23,10 +23,10 @@ extern volatile BYTE DAT_76e48;
 extern Player * volatile DAT_76e4a;
 
 /*
- * FUN_1aa22   [$1aa22, original module m1aa22]
- * called from: AimCursor, FUN_1ac50
+ * AimCycleTarget   [$1aa22, original module m1aa22]
+ * called from: AimCursor, BuildAimTargetList
  */
-LONG FUN_1aa22(WORD p1,Player *p2)
+LONG AimCycleTarget(WORD p1,Player *p2)
 
 {
   UBYTE bVar1;
@@ -38,7 +38,7 @@ LONG FUN_1aa22(WORD p1,Player *p2)
     DAT_76ad8 = p2;
   }
   if (DAT_76e44 == 0) {
-    FUN_4892e();
+    QuitGame();
   }
   DAT_76e45 = (&DAT_7629d)
                  [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
@@ -91,10 +91,10 @@ LONG FUN_1aa22(WORD p1,Player *p2)
 }
 
 /*
- * FUN_1ac50   [$1ac50, original module m1aa22]
+ * BuildAimTargetList   [$1ac50, original module m1aa22]
  * called from: AimCursor
  */
-void FUN_1ac50(Player *p1)
+void BuildAimTargetList(Player *p1)
 
 {
   Player *p2;
@@ -128,7 +128,7 @@ void FUN_1ac50(Player *p1)
       }
     }
   }
-  DAT_76e4a = (Player *)FUN_1aa22(0,p1);
+  DAT_76e4a = (Player *)AimCycleTarget(0,p1);
   if (DAT_76e4a != p1) {
     DAT_757b0 = 4;
   }

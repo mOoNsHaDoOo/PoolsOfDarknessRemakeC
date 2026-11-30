@@ -18,9 +18,9 @@ extern Player * volatile PartyList;
 extern volatile UBYTE RestTimeField;
 
 /*
- * FUN_12792   [$12792, original module m12792]
+ * SetGameTime   [$12792, original module m12792]
  */
-void FUN_12792(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
+void SetGameTime(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 {
   UBYTE bVar1;
@@ -31,18 +31,18 @@ void FUN_12792(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   GameVars->hours = (UBYTE)p4;
   GameVars->unk_009 = (UBYTE)p5;
   GameVars->unk_00a = (UBYTE)p6;
-  bVar1 = FUN_3d508(p7);
+  bVar1 = LowByte(p7);
   GameVars->unk_00b = bVar1;
-  bVar1 = FUN_3d4f8(p7);
+  bVar1 = HighByte(p7);
   GameVars->unk_00c = bVar1;
   return;
 }
 
 /*
- * FUN_12920   [$12920, original module m12792]
- * called from: FUN_129c0, FUN_129f6
+ * CarryTimeUnits   [$12920, original module m12792]
+ * called from: AdvanceTime, NormalizeRestTime
  */
-void FUN_12920(UBYTE *p1)
+void CarryTimeUnits(UBYTE *p1)
 
 {
   BYTE cVar1;
@@ -68,13 +68,13 @@ void FUN_12920(UBYTE *p1)
 }
 
 /*
- * FUN_129c0   [$129c0, original module m12792]
- * called from: FUN_12a96, RestTimeMenu
+ * NormalizeRestTime   [$129c0, original module m12792]
+ * called from: DecrementRestTime, RestTimeMenu
  */
-void FUN_129c0(void)
+void NormalizeRestTime(void)
 
 {
-  FUN_12920(&RestTimeField);
+  CarryTimeUnits(&RestTimeField);
   if (DAT_757bc != 0) {
     DAT_757ba = DAT_71dda * DAT_757bc + DAT_757ba;
     DAT_757bc = 0;
@@ -87,7 +87,7 @@ void FUN_129c0(void)
 
 /*
  * TwoDigits   [$12b80, original module m12792]
- * called from: FUN_12bca, ShowPositionLine
+ * called from: PrintRestTime, ShowPositionLine
  */
 void TwoDigits(WORD p1,UBYTE *p2)
 

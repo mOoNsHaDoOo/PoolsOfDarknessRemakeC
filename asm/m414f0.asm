@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_4154c
-	xref	_FUN_414f0
+	xref	_SpellCauseDisease
 
 	section	text,code
 
-; _FUN_414f0 [$414f0-$4154c] is implemented in C (src/)
+; _SpellCauseDisease [$414f0-$4154c] is implemented in C (src/)
 _LAB_4154c:
 	dc.b	'is %s',0
 

@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
 extern volatile WORD DAT_76d46;
 extern volatile WORD DAT_76d48;
+extern volatile UWORD DamageType;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern __far BYTE LAB_1c469[];
@@ -22,10 +22,10 @@ extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_1b466   [$1b466, original module m1b466]
- * called from: FUN_1b4a4
+ * StepAimCursor   [$1b466, original module m1b466]
+ * called from: MoveAimCursorTo
  */
-void FUN_1b466(WORD p1)
+void StepAimCursor(WORD p1)
 
 {
   CenterView(DAT_76d46,DAT_76d48,3,p1);
@@ -35,10 +35,10 @@ void FUN_1b466(WORD p1)
 }
 
 /*
- * FUN_1b680   [$1b680, original module m1b466]
- * called from: CombatSpellTargets, FUN_1960e, FUN_1ba16
+ * AiSpellWorth   [$1b680, original module m1b466]
+ * called from: AiSelectSpellTarget, AiSpellTargetScore, CombatSpellTargets
  */
-BYTE FUN_1b680(Player *p1,WORD p2,WORD p3)
+BYTE AiSpellWorth(Player *p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -199,10 +199,10 @@ L_1b9b4:
 }
 
 /*
- * FUN_1ba16   [$1ba16, original module m1b466]
- * called from: FUN_17cc8
+ * AiSpellTargetScore   [$1ba16, original module m1b466]
+ * called from: AiChooseSpell
  */
-BYTE FUN_1ba16(Player *p1,WORD p2)
+BYTE AiSpellTargetScore(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -221,10 +221,10 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
     bVar1 = IsPartySide(p1);
   }
   if (SpellTable[(UBYTE)p2].targeting == 0) {
-    cVar2 = FUN_1b680(p1,p2 & 0xff,(WORD)(BYTE)bVar1);
+    cVar2 = AiSpellWorth(p1,p2 & 0xff,(WORD)(BYTE)bVar1);
   }
   else {
-    bVar3 = FUN_45cf0(p2 & 0xff);
+    bVar3 = SpellRange(p2 & 0xff);
     bVar4 = CombatantSize(p1);
     p5 = (UWORD)bVar4;
     p4 = 0xff;
@@ -238,7 +238,7 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
     cVar2 = '\0';
     if (DAT_76d44 != 0) {
       while ((bVar3 <= bVar4 && (cVar2 < 1))) {
-        cVar2 = FUN_1b680((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
+        cVar2 = AiSpellWorth((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
                           p2 & 0xff,(WORD)(BYTE)bVar1);
         bVar3++;
       }
@@ -381,7 +381,7 @@ void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
 
 /*
  * MonsterRayAttack   [$1c188, original module m1b466]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void MonsterRayAttack(Player *p1)
 
@@ -414,9 +414,9 @@ void MonsterRayAttack(Player *p1)
   p1->turn->target = (Player *)0x0;
   FUN_1c0fc(1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
   do {
-    DAT_76ad2 = 8;
+    DamageType = 8;
     p2 = p1->turn->target;
-    bVar9 = FUN_2a994(p1,p2);
+    bVar9 = CombatantDistance(p1,p2);
     (*(UWORD *)((UBYTE *)frame_ + 2)) = (UWORD)bVar9;
     cVar10 = cVar10 + -1;
     if (p2 != (Player *)0x0) {
@@ -427,19 +427,19 @@ void MonsterRayAttack(Player *p1)
               if (bVar5) {
                 if (bVar6) {
                   if (!bVar7) {
-                    DAT_758e2 = 0x15;
+                    CastingSpell = 0x15;
                     CastSpell(0x15,1,1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
                     bVar7 = true;
                   }
                 }
                 else {
-                  DAT_758e2 = 0x37;
+                  CastingSpell = 0x37;
                   CastSpell(0x37,1,1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
                   bVar6 = true;
                 }
               }
               else {
-                DAT_758e2 = 0x54;
+                CastingSpell = 0x54;
                 CastSpell(0x54,1,1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
                 bVar5 = true;
               }
@@ -448,15 +448,15 @@ void MonsterRayAttack(Player *p1)
               bVar4 = true;
               PlayerMessage(p1,"Causes Serious Wounds",10,1);
               AnimateRay(0x13,p2,p1);
-              DAT_758e2 = 0x42;
+              CastingSpell = 0x42;
               uVar12 = 0;
-              sVar8 = FUN_22f82(2,8);
+              sVar8 = RollDamageDice(2,8);
               DamagePlayer(p2,sVar8 + 1,(WORD)((ULONG)uVar12 >> 0x10),(WORD)uVar12);
               FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
             }
           }
           else {
-            DAT_76ad2 = 0x48;
+            DamageType = 0x48;
             bVar3 = true;
             PlayerMessage(p1,"fires a death ray",10,1);
             AnimateRay(0x13,p2,p1);

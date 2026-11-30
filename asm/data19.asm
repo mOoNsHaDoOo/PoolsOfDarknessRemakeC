@@ -16,13 +16,13 @@
 	xdef	_DAT_76ae0
 	xdef	_DAT_76ae2
 	xdef	_DAT_76ae4
-	xdef	_DAT_76c40
+	xdef	_PooledMoney
 	xdef	_DAT_76c44
 	xdef	_DAT_76c48
-	xdef	_DAT_76c4c
+	xdef	_TreasureItems
 	xdef	_DAT_76c50
 	xdef	_DAT_76c51
-	xdef	_DAT_76c52
+	xdef	_SpellTargetCount
 	xdef	_DAT_76c53
 	xdef	_DAT_76c54
 	xdef	_DAT_76c58
@@ -60,7 +60,7 @@
 	xdef	_DAT_76e88
 	xdef	_DAT_76e8a
 	xdef	_DAT_76e8b
-	xdef	_DAT_76e8c
+	xdef	_NewCharacter
 	xdef	_DAT_76e90
 	xdef	_DAT_76e91
 	xdef	_DAT_76e92
@@ -148,19 +148,19 @@ _DAT_76ae2:
 	ds.b	2
 _DAT_76ae4:
 	ds.b	348
-_DAT_76c40:
+_PooledMoney:
 	ds.b	4
 _DAT_76c44:
 	ds.b	4
 _DAT_76c48:
 	ds.b	4
-_DAT_76c4c:
+_TreasureItems:
 	ds.b	4
 _DAT_76c50:
 	ds.b	1
 _DAT_76c51:
 	ds.b	1
-_DAT_76c52:
+_SpellTargetCount:
 	ds.b	1
 _DAT_76c53:
 	ds.b	1
@@ -242,7 +242,7 @@ _DAT_76e8a:
 	ds.b	1
 _DAT_76e8b:
 	ds.b	1
-_DAT_76e8c:
+_NewCharacter:
 	ds.b	4
 _DAT_76e90:
 	ds.b	1

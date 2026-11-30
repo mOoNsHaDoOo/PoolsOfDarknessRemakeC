@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7200c;
-extern volatile UBYTE DAT_757ee;
-extern volatile UBYTE DAT_758e2;
-extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_437fc[];
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_43768   [$43768, original module m43768]
+ * SpellMassInvisibility   [$43768, original module m43768]
  * called from: FUN_44d32
  */
-void FUN_43768(void)
+void SpellMassInvisibility(void)
 
 {
   BYTE cVar1;
@@ -28,20 +28,20 @@ void FUN_43768(void)
   DAT_76c53 = 1;
   uVar2 = 1;
   do {
-    if (DAT_76c52 < (UBYTE)uVar2) {
+    if (SpellTargetCount < (UBYTE)uVar2) {
       p6 = FormatText((LONG)LAB_437fc /* "is %s" */,DAT_7200c);
-      FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p6);
+      ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,p6);
       return;
     }
-    if (*(UBYTE *)(*(LONG *)(&DAT_757ee + uVar2 * 4) + 0x5f) == CurrentPlayer->combat_side) {
+    if (*(UBYTE *)(*(LONG *)(&SpellTargets + uVar2 * 4) + 0x5f) == CurrentPlayer->combat_side) {
       if (GameMode == 5) {
-        cVar1 = CombatantsNear(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
+        cVar1 = CombatantsNear(*(Player **)(&SpellTargets + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_437b8;
       }
     }
     else {
 L_437b8:
-      *(ULONG *)(&DAT_757ee + uVar2 * 4) = 0;
+      *(ULONG *)(&SpellTargets + uVar2 * 4) = 0;
     }
     uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1);
   } while( true );

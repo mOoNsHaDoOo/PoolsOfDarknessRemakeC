@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_4399a[];
 
 /*
- * FUN_4397c   [$4397c, original module m4397c]
+ * SpellFireTouch   [$4397c, original module m4397c]
  * called from: FUN_44d32
  */
-void FUN_4397c(void)
+void SpellFireTouch(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_4399a /* "is covered in flame" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_4399a /* "is covered in flame" */);
   return;
 }

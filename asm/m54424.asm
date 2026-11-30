@@ -4,18 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_54424
-	xdef	_FUN_54492
+	xdef	_GetTicks
+	xdef	_GetMusicTicks
 	xdef	_BlitStart
 	xdef	_MaskPlaneWords
 	xdef	_BlitPatternRows
 	xdef	_BlitTestOverlap
 	xdef	_InitMusicTimer
-	xref	_FUN_4f06a
+	xref	_CallMusicHook
 	xref	_DrawPosAddr
 	xref	_CloseTimer
 	xref	_FUN_544d4
-	xref	_FUN_544da
+	xref	_TimerSeed
 	xref	_BlitCopy
 	xref	_BlitMasked
 	xref	_BlitMaskedShifted
@@ -60,11 +60,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_54424   [$54424]
-; called from: $709fe, _FUN_2d524, _FUN_2e46a, _FUN_2f7ec, _FUN_34060, _FUN_3406a, _FUN_3abbe, _FUN_3d7d0 ...
+; _GetTicks   [$54424]
+; called from: $709fe, _Beep, _EditCharacterName, _ErrorBuzz, _FUN_2d524, _FUN_34060, _FUN_3406a, _FadePalette ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_54424:
+_GetTicks:
 	move.l	_DAT_755f0(a4),-(sp)
 	jsr	_DoIO
 	movea.l	_DAT_755f0(a4),a0
@@ -88,11 +88,11 @@ _FUN_54424:
 ; _CloseTimer [$54462-$54492] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_54492   [$54492]
-; called from: _FUN_4f05e, _FUN_4f278
+; _GetMusicTicks   [$54492]
+; called from: _StartSongVoices, _UpdateMusic
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_54492:
+_GetMusicTicks:
 	move.l	_DAT_755f0(a4),-(sp)
 	jsr	_DoIO
 	movea.l	_DAT_755f0(a4),a0
@@ -117,7 +117,7 @@ _FUN_54492:
 
 ; _FUN_544d4 [$544d4-$544da] is implemented in C (src/)
 
-; _FUN_544da [$544da-$544e8] is implemented in C (src/)
+; _TimerSeed [$544da-$544e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _BlitStart   [$544e8]
@@ -461,7 +461,7 @@ _LAB_54c02:
 	move.l	(sp)+,d1
 	add.l	d0,d1
 	move.l	d1,-(sp)
-	jsr	_FUN_4f06a
+	jsr	_CallMusicHook
 	lea	12(sp),sp
 	bra.w	_LAB_54c02
 _LAB_54c86:

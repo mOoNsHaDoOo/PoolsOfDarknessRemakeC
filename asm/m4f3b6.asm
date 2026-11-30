@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4f3b6
+	xdef	_MusicTick
 	xdef	_AskForDisk
-	xref	_FUN_4f008
-	xref	_FUN_4f0a6
-	xref	_FUN_4f278
+	xref	_MusicVoicesActive
+	xref	_NoteDuration
+	xref	_StartSongVoices
 	xref	_DrawingHidden
 	xref	_ALV_708b8
 	xref	_ALV_709a2
@@ -21,18 +21,18 @@
 	xref	_DAT_73888
 	xref	_DAT_75096
 	xref	_DAT_7509e
-	xref	_DAT_77d9a
-	xref	_DAT_77de0
-	xref	_DAT_77de2
+	xref	_MusicVoices
+	xref	_CurrentSong
+	xref	_MusicEnabled
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_4f3b6 (unreferenced)   [$4f3b6]
-; called from: _FUN_4f1bc
+; _MusicTick (unreferenced)   [$4f3b6]
+; called from: _LoadSongLibrary
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_4f3b6:
+_MusicTick:
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.l	24(sp),d4
 	subq.b	#1,_DAT_73880(a4)
@@ -44,7 +44,7 @@ _LAB_4f3c8:
 _LAB_4f3ce:
 	moveq	#0,d3
 	moveq	#0,d2
-	lea	_DAT_77d9a(a4),a0
+	lea	_MusicVoices(a4),a0
 	movea.l	a0,a2
 	bra.w	_LAB_4f5ba
 _LAB_4f3dc:
@@ -55,14 +55,14 @@ _LAB_4f3dc:
 	bgt.w	_LAB_4f5b2
 	tst.b	13(a2)
 	bne.w	_LAB_4f414
-	tst.b	_DAT_77de2(a4)
+	tst.b	_MusicEnabled(a4)
 	beq.w	_LAB_4f408
 	move.w	#$ffff,-(sp)
 	clr.w	-(sp)
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _FUN_57410
+	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
 	addq.w	#6,sp
 _LAB_4f408:
 	move.b	#3,13(a2)
@@ -83,7 +83,7 @@ _LAB_4f428:
 	move.b	(a3),d0
 	bra.w	_LAB_4f478
 _LAB_4f434:
-	tst.b	_DAT_77de2(a4)
+	tst.b	_MusicEnabled(a4)
 	beq.w	_LAB_4f454
 	cmpi.b	#3,13(a2)
 	bge.w	_LAB_4f454
@@ -92,7 +92,7 @@ _LAB_4f434:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _FUN_57410
+	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
 	addq.w	#6,sp
 _LAB_4f454:
 	move.b	#3,13(a2)
@@ -102,7 +102,7 @@ _LAB_4f454:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b16(a4)                     ; far call -> _FUN_572ae
+	jsr	_ALV_70b16(a4)                     ; far call -> _SetVoiceInstrument
 	addq.w	#4,sp
 	bra.w	_LAB_4f482
 _LAB_4f470:
@@ -123,7 +123,7 @@ _LAB_4f48a:
 	moveq	#0,d0
 	move.b	1(a3),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4f0a6
+	jsr	_NoteDuration
 	swap	d0
 	clr.w	d0
 	swap	d0
@@ -134,7 +134,7 @@ _LAB_4f48a:
 	moveq	#0,d0
 	move.b	1(a3),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4f0a6
+	jsr	_NoteDuration
 	swap	d0
 	clr.w	d0
 	swap	d0
@@ -153,7 +153,7 @@ _LAB_4f48a:
 _LAB_4f4e4:
 	cmpi.b	#$80,(a3)
 	bne.w	_LAB_4f512
-	tst.b	_DAT_77de2(a4)
+	tst.b	_MusicEnabled(a4)
 	beq.w	_LAB_4f50a
 	cmpi.b	#3,13(a2)
 	bge.w	_LAB_4f50a
@@ -162,7 +162,7 @@ _LAB_4f4e4:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _FUN_57410
+	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
 	addq.w	#6,sp
 _LAB_4f50a:
 	move.b	#3,13(a2)
@@ -170,7 +170,7 @@ _LAB_4f50a:
 _LAB_4f512:
 	cmpi.b	#2,13(a2)
 	beq.w	_LAB_4f554
-	tst.b	_DAT_77de2(a4)
+	tst.b	_MusicEnabled(a4)
 	beq.w	_LAB_4f554
 	cmpi.b	#3,13(a2)
 	bge.w	_LAB_4f53a
@@ -179,7 +179,7 @@ _LAB_4f512:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _FUN_57410
+	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
 	addq.w	#6,sp
 _LAB_4f53a:
 	moveq	#0,d0
@@ -191,7 +191,7 @@ _LAB_4f53a:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _FUN_57410
+	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
 	addq.w	#6,sp
 _LAB_4f554:
 	btst	#6,1(a3)
@@ -214,7 +214,7 @@ _LAB_4f582:
 	bra.w	_LAB_4f5b2
 _LAB_4f588:
 	clr.l	(a2)
-	tst.b	_DAT_77de2(a4)
+	tst.b	_MusicEnabled(a4)
 	beq.w	_LAB_4f5aa
 	cmpi.b	#3,13(a2)
 	bge.w	_LAB_4f5aa
@@ -223,7 +223,7 @@ _LAB_4f588:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _FUN_57410
+	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
 	addq.w	#6,sp
 _LAB_4f5aa:
 	move.b	#3,13(a2)
@@ -236,14 +236,14 @@ _LAB_4f5ba:
 	blt.w	_LAB_4f3dc
 	tst.b	d3
 	beq.w	_LAB_4f5e6
-	jsr	_FUN_4f008
+	jsr	_MusicVoicesActive
 	tst.b	d0
 	bne.w	_LAB_4f5e6
-	tst.w	_DAT_77de0(a4)
+	tst.w	_CurrentSong(a4)
 	blt.w	_LAB_4f5e2
 	move.l	d4,-(sp)
-	move.w	_DAT_77de0(a4),-(sp)
-	jsr	_FUN_4f278
+	move.w	_CurrentSong(a4),-(sp)
+	jsr	_StartSongVoices
 	addq.w	#6,sp
 	bra.w	_LAB_4f5e6
 _LAB_4f5e2:

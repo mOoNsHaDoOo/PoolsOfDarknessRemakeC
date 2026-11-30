@@ -61,7 +61,7 @@ void CampMagicMenu(UBYTE *p1)
           ScribeMenu();
           break;
         case 6:
-          FUN_10ef6();
+          ShowPartySpellEffects();
           break;
         case 8:
           ComputeRestTime(p1);
@@ -70,7 +70,7 @@ void CampMagicMenu(UBYTE *p1)
     }
     else {
       PrintPartyRow(CurrentPlayer,0);
-      FUN_33ad4((UWORD)bVar1);
+      CyclePartyMember((UWORD)bVar1);
       PrintPartyRow(CurrentPlayer,1);
     }
   }
@@ -78,10 +78,10 @@ void CampMagicMenu(UBYTE *p1)
 }
 
 /*
- * FUN_11328   [$11328, original module m1120a]
+ * MoveMemberUp   [$11328, original module m1120a]
  * called from: PartyOrderMenu
  */
-void FUN_11328(void)
+void MoveMemberUp(void)
 
 {
   Player *pPVar1;
@@ -123,10 +123,10 @@ void FUN_11328(void)
 }
 
 /*
- * FUN_11398   [$11398, original module m1120a]
+ * MoveMemberDown   [$11398, original module m1120a]
  * called from: FUN_387da, PartyOrderMenu
  */
-void FUN_11398(void)
+void MoveMemberDown(void)
 
 {
   Player *pPVar1;
@@ -177,7 +177,7 @@ void DifficultyMenu(void)
   }
   else {
     PrintPartyRow(CurrentPlayer,0);
-    FUN_33ad4((UWORD)bVar1);
+    CyclePartyMember((UWORD)bVar1);
     PrintPartyRow(CurrentPlayer,1);
   }
   GameVars->unk_027 = bVar2;
@@ -237,6 +237,6 @@ void GameSpeedMenu(void)
       GameVars->game_speed++;
     }
   } while (cVar2 != 2);
-  FUN_29ca6();
+  ClearMessageArea();
   return;
 }

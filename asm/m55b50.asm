@@ -5,26 +5,26 @@
 	include	"pod.i"
 
 	xdef	_LAB_55b50
-	xdef	_FUN_55bee
+	xdef	_ConsolePrintf
 	xdef	_FormatTo
 	xdef	_LAB_55c70
 	xdef	_FileRead
 	xdef	_FileReadLong
-	xdef	_FUN_561e2
-	xdef	_FUN_56262
+	xdef	_FormatLongDigits
+	xdef	_FormatCore
 	xref	_FUN_55b54
 	xref	_AllocBlock
 	xref	_FreeAllBlocks
 	xref	_FUN_55bde
 	xref	_FUN_55c06
 	xref	_DebugPrintf
-	xref	_FUN_55c74
-	xref	_FUN_55c96
-	xref	_FUN_55cb8
-	xref	_FUN_55ce2
-	xref	_FUN_55d04
-	xref	_FUN_55d28
-	xref	_FUN_55d4c
+	xref	_IsLowerCase
+	xref	_IsUpperCase
+	xref	_IsLetter
+	xref	_IsDigitChar
+	xref	_ToUpperCase
+	xref	_ToLowerCase
+	xref	_UpperCaseString
 	xref	_FUN_55d6e
 	xref	_PutChar
 	xref	_FileOpenNew
@@ -33,25 +33,25 @@
 	xref	_FileSeekRecord
 	xref	_FileSeek
 	xref	_FileSize
-	xref	_FUN_55ee0
-	xref	_FUN_55f26
-	xref	_FUN_55f74
-	xref	_FUN_55fe2
-	xref	_FUN_55ffe
+	xref	_IsPrefixNoCase
+	xref	_ParseInt
+	xref	_ConsoleReadLine
+	xref	_MinWord
+	xref	_MaxWord
 	xref	_Abs
-	xref	_FUN_56034
-	xref	_FUN_56050
-	xref	_FUN_5606c
+	xref	_MinUWord
+	xref	_MaxUWord
+	xref	_CompareStrings
 	xref	_FileClose
 	xref	_FUN_56120
-	xref	_FUN_56140
-	xref	_FUN_56168
-	xref	_FUN_56768
-	xref	_FUN_567bc
-	xref	_FUN_56806
-	xref	_FUN_5685a
-	xref	_FUN_56886
-	xref	_FUN_568da
+	xref	_CharPosition
+	xref	_FormatDigits
+	xref	_SetFileExtension
+	xref	_FilePartOf
+	xref	_ExtensionOf
+	xref	_BaseNameOf
+	xref	_DirPartOf
+	xref	_AppendPathPart
 	xref	_Read
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
@@ -71,16 +71,16 @@ _LAB_55b50:
 ; _FUN_55bde [$55bde-$55bee] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_55bee   [$55bee]
-; called from: _FUN_4f206, _FUN_55aea, _FUN_56d46, _InitGadgets
+; _ConsolePrintf   [$55bee]
+; called from: _AllocMusicBuffer, _ConsoleAskYesNo, _GetCurrentDirPath, _InitGadgets
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_55bee:
+_ConsolePrintf:
 	clr.l	-(sp)
 	pea	_FUN_55bde
 	pea	16(sp)
 	move.l	16(sp),-(sp)
-	jsr	_FUN_56262(pc)
+	jsr	_FormatCore(pc)
 	lea	16(sp),sp
 	rts
 
@@ -88,7 +88,7 @@ _FUN_55bee:
 
 ;----------------------------------------------------------------------
 ; _FormatTo   [$55c14]
-; called from: $70a46, _AskForDisk, _ChooseSaveSlot, _CombatMove, _DamagePlayer, _DebugPrintf, _FUN_21160, _FUN_27090 ...
+; called from: $70a46, _AskForDisk, _ChooseSaveSlot, _CombatMove, _DamagePlayer, _DebugPrintf, _InputAmount, _InputNumber ...
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) addr
 ;----------------------------------------------------------------------
 _FormatTo:
@@ -97,7 +97,7 @@ _FormatTo:
 	pea	_FUN_55c06
 	pea	20(sp)
 	move.l	20(sp),-(sp)
-	jsr	_FUN_56262(pc)
+	jsr	_FormatCore(pc)
 	movea.l	_DAT_75706(a4),a0
 	clr.b	(a0)
 	lea	16(sp),sp
@@ -107,19 +107,19 @@ _FormatTo:
 _LAB_55c70:
 	dc.b	$25,$72,$00,$00
 
-; _FUN_55c74 [$55c74-$55c96] is implemented in C (src/)
+; _IsLowerCase [$55c74-$55c96] is implemented in C (src/)
 
-; _FUN_55c96 [$55c96-$55cb8] is implemented in C (src/)
+; _IsUpperCase [$55c96-$55cb8] is implemented in C (src/)
 
-; _FUN_55cb8 [$55cb8-$55ce2] is implemented in C (src/)
+; _IsLetter [$55cb8-$55ce2] is implemented in C (src/)
 
-; _FUN_55ce2 [$55ce2-$55d04] is implemented in C (src/)
+; _IsDigitChar [$55ce2-$55d04] is implemented in C (src/)
 
-; _FUN_55d04 [$55d04-$55d28] is implemented in C (src/)
+; _ToUpperCase [$55d04-$55d28] is implemented in C (src/)
 
-; _FUN_55d28 [$55d28-$55d4c] is implemented in C (src/)
+; _ToLowerCase [$55d28-$55d4c] is implemented in C (src/)
 
-; _FUN_55d4c [$55d4c-$55d6e] is implemented in C (src/)
+; _UpperCaseString [$55d4c-$55d6e] is implemented in C (src/)
 
 ; _FUN_55d6e [$55d6e-$55d7c] is implemented in C (src/)
 
@@ -137,27 +137,27 @@ _LAB_55c70:
 
 ; _FileSize [$55e9c-$55ee0] is implemented in C (src/)
 
-; _FUN_55ee0 [$55ee0-$55f26] is implemented in C (src/)
+; _IsPrefixNoCase [$55ee0-$55f26] is implemented in C (src/)
 
-; _FUN_55f26 [$55f26-$55f74] is implemented in C (src/)
+; _ParseInt [$55f26-$55f74] is implemented in C (src/)
 
-; _FUN_55f74 [$55f74-$55fe2] is implemented in C (src/)
+; _ConsoleReadLine [$55f74-$55fe2] is implemented in C (src/)
 
-; _FUN_55fe2 [$55fe2-$55ffe] is implemented in C (src/)
+; _MinWord [$55fe2-$55ffe] is implemented in C (src/)
 
-; _FUN_55ffe [$55ffe-$5601a] is implemented in C (src/)
+; _MaxWord [$55ffe-$5601a] is implemented in C (src/)
 
 ; _Abs [$5601a-$56034] is implemented in C (src/)
 
-; _FUN_56034 [$56034-$56050] is implemented in C (src/)
+; _MinUWord [$56034-$56050] is implemented in C (src/)
 
-; _FUN_56050 [$56050-$5606c] is implemented in C (src/)
+; _MaxUWord [$56050-$5606c] is implemented in C (src/)
 
-; _FUN_5606c [$5606c-$560a4] is implemented in C (src/)
+; _CompareStrings [$5606c-$560a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FileRead   [$560a4]
-; called from: $70a9a, _FUN_26e6e, _FUN_2d7c8, _FUN_2dd50, _FUN_35270, _FUN_352b6, _FUN_357de, _FUN_35bf0 ...
+; called from: $70a9a, _FUN_26e6e, _FUN_2dd50, _FUN_35270, _FUN_352b6, _FUN_51db6, _GlibFileSeekItem, _ReadCharacterFile ...
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
 ;----------------------------------------------------------------------
 _FileRead:
@@ -175,7 +175,7 @@ _FileRead:
 
 ;----------------------------------------------------------------------
 ; _FileReadLong   [$560c8]
-; called from: $70aa0, _FUN_3fc9c, _FUN_51328, _FUN_52abe
+; called from: $70aa0, _GlibReadItem, _ReadFileIntoGroup, _ReadSoundsFile
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long
 ;----------------------------------------------------------------------
 _FileReadLong:
@@ -194,16 +194,16 @@ _FileReadLong:
 
 ; _FUN_56120 [$56120-$56140] is implemented in C (src/)
 
-; _FUN_56140 [$56140-$56168] is implemented in C (src/)
+; _CharPosition [$56140-$56168] is implemented in C (src/)
 
-; _FUN_56168 [$56168-$561e2] is implemented in C (src/)
+; _FormatDigits [$56168-$561e2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_561e2   [$561e2]
-; called from: _FUN_561e2, _FUN_56262
+; _FormatLongDigits   [$561e2]
+; called from: _FormatCore, _FormatLongDigits
 ; stack parameters: 4(sp) long, 8(sp) word, 10(sp) byte, 12(sp) word, 14(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_561e2:
+_FormatLongDigits:
 	movem.l	d2-d5/a2,-(sp)
 	move.l	24(sp),d5
 	move.w	28(sp),d3
@@ -227,7 +227,7 @@ _FUN_561e2:
 	move.w	d2,d1
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	move.l	d0,-(sp)
-	bsr.w	_FUN_561e2
+	bsr.w	_FormatLongDigits
 	lea	14(sp),sp
 	bra.w	_LAB_5623c
 _LAB_56226:
@@ -265,11 +265,11 @@ _LAB_56254:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_56262   [$56262]
-; called from: $70aa6, _FUN_55bee, _FUN_56262, _FormatText, _FormatTo, _PrintFormatted
+; _FormatCore   [$56262]
+; called from: $70aa6, _ConsolePrintf, _FormatCore, _FormatText, _FormatTo, _PrintFormatted
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) ptr, 16(sp) long, 20(sp) long
 ;----------------------------------------------------------------------
-_FUN_56262:
+_FormatCore:
 	link.w	a5,#$ffee
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	16(a5),a2
@@ -334,7 +334,7 @@ _LAB_562f6:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	20(a5),-(sp)
-	jsr	_FUN_56140
+	jsr	_CharPosition
 	move.w	d0,d6
 	addq.w	#6,sp
 	beq.w	_LAB_56336
@@ -371,7 +371,7 @@ _LAB_5634e:
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_56168
+	jsr	_FormatDigits
 	addq.l	#2,-8(a5)
 	lea	12(sp),sp
 	bra.w	_LAB_56750
@@ -451,7 +451,7 @@ _LAB_563f8:
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_56168
+	jsr	_FormatDigits
 	addq.l	#2,-8(a5)
 	lea	12(sp),sp
 	bra.w	_LAB_56750
@@ -463,7 +463,7 @@ _LAB_56418:
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_56168
+	jsr	_FormatDigits
 	addq.l	#2,-8(a5)
 	lea	12(sp),sp
 	bra.w	_LAB_56750
@@ -526,7 +526,7 @@ _LAB_5649e:
 	movea.l	-18(a5),a0
 	addq.l	#4,-18(a5)
 	move.l	(a0),-(sp)
-	jsr	_FUN_561e2(pc)
+	jsr	_FormatLongDigits(pc)
 	move.l	-18(a5),-8(a5)
 	lea	14(sp),sp
 	bra.w	_LAB_56750
@@ -541,7 +541,7 @@ _LAB_564cc:
 	addq.l	#4,-8(a5)
 	move.l	(a0),-(sp)
 	move.l	a3,-(sp)
-	jsr	_FUN_56262(pc)
+	jsr	_FormatCore(pc)
 	lea	20(sp),sp
 	bra.w	_LAB_56750
 _LAB_564f8:
@@ -798,16 +798,16 @@ _LAB_56760:
 	unlk	a5
 	rts
 
-; _FUN_56768 [$56768-$567bc] is implemented in C (src/)
+; _SetFileExtension [$56768-$567bc] is implemented in C (src/)
 
-; _FUN_567bc [$567bc-$56806] is implemented in C (src/)
+; _FilePartOf [$567bc-$56806] is implemented in C (src/)
 
-; _FUN_56806 [$56806-$5685a] is implemented in C (src/)
+; _ExtensionOf [$56806-$5685a] is implemented in C (src/)
 
-; _FUN_5685a [$5685a-$56886] is implemented in C (src/)
+; _BaseNameOf [$5685a-$56886] is implemented in C (src/)
 
-; _FUN_56886 [$56886-$568da] is implemented in C (src/)
+; _DirPartOf [$56886-$568da] is implemented in C (src/)
 
-; _FUN_568da [$568da-$56924] is implemented in C (src/)
+; _AppendPathPart [$568da-$56924] is implemented in C (src/)
 
 	end

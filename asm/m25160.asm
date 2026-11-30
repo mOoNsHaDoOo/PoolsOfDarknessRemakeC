@@ -9,12 +9,12 @@
 	xdef	_LAB_2533a
 	xref	_FUN_23fae
 	xref	_FUN_25160
-	xref	_FUN_25162
-	xref	_FUN_251be
-	xref	_FUN_25222
-	xref	_FUN_2526e
-	xref	_FUN_2529a
-	xref	_DAT_76ad0
+	xref	_EffectNeedsMagicWeapon
+	xref	_EffectNeedsPlus3Weapon
+	xref	_EffectRegeneration
+	xref	_EffectMinorGlobe
+	xref	_PoisonOnHit
+	xref	_DamageAmount
 	xref	_DAT_76ad3
 	xref	_DAT_77902
 	xref	_DAT_77904
@@ -23,13 +23,13 @@
 
 ; _FUN_25160 [$25160-$25162] is implemented in C (src/)
 
-; _FUN_25162 [$25162-$251be] is implemented in C (src/)
+; _EffectNeedsMagicWeapon [$25162-$251be] is implemented in C (src/)
 
-; _FUN_251be [$251be-$251c8] is implemented in C (src/)
+; _EffectNeedsPlus3Weapon [$251be-$251c8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_251c8   [$251c8]
-; called from: _FUN_26a40
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_251c8:
@@ -42,19 +42,19 @@ _LAB_251d2:
 _LAB_251d8:
 	btst	#0,_DAT_76ad3(a4)
 	beq.w	_LAB_25220
-	tst.w	_DAT_76ad0(a4)
+	tst.w	_DamageAmount(a4)
 	ble.w	_LAB_25220
 	moveq	#1,d2
 	bra.w	_LAB_25206
 _LAB_251ea:
-	subq.w	#2,_DAT_76ad0(a4)
+	subq.w	#2,_DamageAmount(a4)
 	moveq	#0,d0
 	move.b	_DAT_77904(a4),d0
-	cmp.w	_DAT_76ad0(a4),d0
+	cmp.w	_DamageAmount(a4),d0
 	ble.w	_LAB_25204
 	moveq	#0,d0
 	move.b	_DAT_77904(a4),d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 _LAB_25204:
 	addq.b	#1,d2
 _LAB_25206:
@@ -69,11 +69,11 @@ _LAB_25206:
 _LAB_25220:
 	bra.w	_LAB_251d2
 
-; _FUN_25222 [$25222-$2526e] is implemented in C (src/)
+; _EffectRegeneration [$25222-$2526e] is implemented in C (src/)
 
-; _FUN_2526e [$2526e-$2529a] is implemented in C (src/)
+; _EffectMinorGlobe [$2526e-$2529a] is implemented in C (src/)
 
-; _FUN_2529a [$2529a-$25334] is implemented in C (src/)
+; _PoisonOnHit [$2529a-$25334] is implemented in C (src/)
 _LAB_25334:
 	dc.b	'is %s',0
 _LAB_2533a:

@@ -10,17 +10,17 @@ extern volatile UWORD DAT_752ae;
 extern volatile UWORD DAT_752b0;
 extern volatile LONG DAT_752b2;
 extern volatile LONG DAT_752b6;
-extern volatile UWORD DAT_752ba;
 extern volatile UBYTE DAT_752ec;
 extern __far BYTE LAB_50d20[];
+extern volatile UWORD ResourceGroupCount;
 extern volatile UBYTE ResourceIndex;
 extern volatile LONG ResourceTable;
 
 /*
- * FUN_50c20   [$50c20, original module m50c20]
+ * MinLong   [$50c20, original module m50c20]
  * called from: InitBlockMemory
  */
-LONG FUN_50c20(LONG p1,LONG p2)
+LONG MinLong(LONG p1,LONG p2)
 
 {
   if (p2 < p1) {
@@ -30,10 +30,10 @@ LONG FUN_50c20(LONG p1,LONG p2)
 }
 
 /*
- * FUN_50c3c   [$50c3c, original module m50c20]
+ * MaxLong   [$50c3c, original module m50c20]
  * called from: InitBlockMemory
  */
-LONG FUN_50c3c(LONG p1,LONG p2)
+LONG MaxLong(LONG p1,LONG p2)
 
 {
   if (p1 < p2) {
@@ -44,7 +44,7 @@ LONG FUN_50c3c(LONG p1,LONG p2)
 
 /*
  * InitBlockMemory   [$50c58, original module m50c20]
- * called from: FUN_4e220
+ * called from: InitSystem
  */
 void InitBlockMemory(WORD p1,WORD p2)
 
@@ -52,13 +52,13 @@ void InitBlockMemory(WORD p1,WORD p2)
   LONG lVar1;
   LONG lVar2;
   
-  DAT_752ba = 0;
+  ResourceGroupCount = 0;
   SetMem(&ResourceIndex,0x30,-1);
   SetMem(&DAT_752ec,0x2a0,0);
   lVar2 = (LONG)p2 << 10;
   lVar1 = AvailMem(0x20002);
-  lVar1 = FUN_50c3c((LONG)p1 << 10,lVar1 + -0xa000);
-  lVar2 = FUN_50c20(lVar1,lVar2);
+  lVar1 = MaxLong((LONG)p1 << 10,lVar1 + -0xa000);
+  lVar2 = MinLong(lVar1,lVar2);
   lVar1 = AllocMem(lVar2,2);
   if (lVar1 == 0) {
     lVar2 = (LONG)p1 << 10;

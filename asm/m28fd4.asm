@@ -14,7 +14,7 @@
 	xdef	_LAB_292c0
 	xref	_PrintArmorClass
 	xref	_PrintHitPoints
-	xref	_FUN_29122
+	xref	_ShowCombatantPanel
 
 	section	text,code
 
@@ -28,7 +28,7 @@ _LAB_2906a:
 _LAB_2911e:
 	dc.b	$2f,$25,$64,$00
 
-; _FUN_29122 [$29122-$292a6] is implemented in C (src/)
+; _ShowCombatantPanel [$29122-$292a6] is implemented in C (src/)
 _LAB_292a6:
 	dc.b	$20,$00
 _LAB_292a8:

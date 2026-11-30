@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xref	_FUN_3fc9c
-	xref	_FUN_3fcc0
+	xref	_ReadSoundsFile
+	xref	_LoadSounds
 
 	section	text,code
 
-; _FUN_3fc9c [$3fc9c-$3fcc0] is implemented in C (src/)
+; _ReadSoundsFile [$3fc9c-$3fcc0] is implemented in C (src/)
 
-; _FUN_3fcc0 [$3fcc0-$3fce8] is implemented in C (src/)
+; _LoadSounds [$3fcc0-$3fce8] is implemented in C (src/)
 _LAB_3fce8:
 	dc.b	'sounds.glb',0
 	dc.b	$00

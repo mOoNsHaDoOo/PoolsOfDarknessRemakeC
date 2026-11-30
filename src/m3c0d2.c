@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG DAT_76c40;
-extern Item * volatile DAT_76c4c;
+extern volatile ULONG PooledMoney;
+extern Item * volatile TreasureItems;
 
 /*
- * FUN_3c0d2   [$3c0d2, original module m3c0d2]
- * called from: FUN_3e296, ShopMenu, TakeMenu, TreasureMenu, VaultMenu
+ * TreasureAvailable   [$3c0d2, original module m3c0d2]
+ * called from: ShopMenu, ShowCombatResults, TakeMenu, TreasureMenu, VaultMenu
  */
-void FUN_3c0d2(UBYTE *p1,UBYTE *p2)
+void TreasureAvailable(UBYTE *p1,UBYTE *p2)
 
 {
   BYTE cVar1;
@@ -20,11 +20,11 @@ void FUN_3c0d2(UBYTE *p1,UBYTE *p2)
   *p1 = 0;
   *p2 = 0;
   for (cVar1 = '\0'; cVar1 < 3; cVar1++) {
-    if ((&DAT_76c40)[(WORD)cVar1] != 0) {
+    if ((&PooledMoney)[(WORD)cVar1] != 0) {
       *p1 = 1;
     }
   }
-  if (DAT_76c4c != (Item *)0x0) {
+  if (TreasureItems != (Item *)0x0) {
     *p2 = 1;
   }
   return;

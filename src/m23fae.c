@@ -6,22 +6,22 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_75b10;
-extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_76961;
-extern volatile UWORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile BYTE DAT_77702;
 extern volatile BYTE DAT_77902;
+extern volatile UWORD DamageAmount;
+extern volatile UWORD DamageType;
+extern volatile BYTE HitRollValue;
 
 /*
  * FUN_23fae   [$23fae, original module m23fae]
- * called from: FUN_2400e, FUN_2432e, FUN_24654, FUN_24be8, FUN_24f7c, FUN_251c8, FUN_2526e, FUN_256b4 ...
+ * called from: EffectFireHeals, EffectGlobeOfInvulnerability, EffectImmuneCold, EffectImmuneDisease, EffectImmuneDragonBreath, EffectImmuneFear, EffectMindBlank, EffectMinorGlobe ...
  */
 void FUN_23fae(WORD p1)
 
 {
   if (((BYTE)p1 == '\0') || (DAT_77702 == (BYTE)p1)) {
-    DAT_76ad0 = 0;
+    DamageAmount = 0;
     DAT_77702 = '\0';
   }
   return;
@@ -29,7 +29,7 @@ void FUN_23fae(WORD p1)
 
 /*
  * FUN_23fd0   [$23fd0, original module m23fae]
- * called from: FUN_2428c, FUN_24d2a, FUN_24da8, FUN_25222
+ * called from: EffectRegeneration, HitPointDrainEffect, SlowPoisonEffect, StrengthDrainEffect
  */
 BYTE FUN_23fd0(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -45,22 +45,22 @@ BYTE FUN_23fd0(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_2400e   [$2400e, original module m23fae]
- * called from: FUN_240fc, FUN_25a80
+ * called from: EffectImmuneFire, ImmuneElectricityEffect
  */
 void FUN_2400e(WORD p1)
 
 {
-  if ((p1 & DAT_76ad2) != 0) {
+  if ((p1 & DamageType) != 0) {
     FUN_23fae(0);
   }
   return;
 }
 
 /*
- * FUN_24020   [$24020, original module m23fae]
- * called from: ConfusionEffect, FUN_26a40
+ * EndTurnEffect   [$24020, original module m23fae]
+ * called from: ConfusionEffect, InstallEffectHandlers
  */
-void FUN_24020(Player *p1)
+void EndTurnEffect(Player *p1)
 
 {
   ResetCombatTurn(p1);
@@ -69,37 +69,37 @@ void FUN_24020(Player *p1)
 
 /*
  * FUN_2402c   [$2402c, original module m23fae]
- * called from: FUN_24e6a
+ * called from: PrayerEffect
  */
 void FUN_2402c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
     DAT_77902++;
-    DAT_76952++;
+    HitRollValue++;
   }
   return;
 }
 
 /*
- * FUN_2403c   [$2403c, original module m23fae]
- * called from: FUN_26a40
+ * BlessEffect   [$2403c, original module m23fae]
+ * called from: InstallEffectHandlers
  */
-void FUN_2403c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void BlessEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
     DAT_76961 += 5;
-    DAT_76952++;
+    HitRollValue++;
   }
   return;
 }
 
 /*
- * FUN_24072   [$24072, original module m23fae]
- * called from: FUN_26a40
+ * SnakesEffect   [$24072, original module m23fae]
+ * called from: InstallEffectHandlers
  */
-void FUN_24072(Player *p1,UBYTE *p2)
+void SnakesEffect(Player *p1,UBYTE *p2)
 
 {
   UBYTE bVar1;
@@ -112,7 +112,7 @@ void FUN_24072(Player *p1,UBYTE *p2)
     RemoveEffect(p1,EF_HARRASSED_BY_SNAKES,(Player *)0x0);
   }
   ShowCombatHit(p1,1,"is fighting with snakes");
-  FUN_29ca6();
+  ClearMessageArea();
   ResetCombatTurn(p1);
   return;
 }

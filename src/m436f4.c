@@ -5,26 +5,26 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_43754[];
 
 /*
- * FUN_436f4   [$436f4, original module m436f4]
+ * SpellFleshToStone   [$436f4, original module m436f4]
  * called from: FUN_44d32
  */
-void FUN_436f4(void)
+void SpellFleshToStone(void)
 
 {
   BYTE cVar1;
   Player *local_8;
   
-  DAT_76ad2 = 0x40;
-  local_8 = DAT_757f2;
-  DAT_76ad0 = 0xff;
+  DamageType = 0x40;
+  local_8 = FirstSpellTarget;
+  DamageAmount = 0xff;
   TriggerEvent(9,(UBYTE *)&local_8);
-  if (DAT_76ad0 != 0) {
+  if (DamageAmount != 0) {
     cVar1 = SavingThrow(local_8,4,0);
     if (cVar1 == '\0') {
       KnockOut(local_8,7,(LONG)LAB_43754 /* "is turned to stone" */);

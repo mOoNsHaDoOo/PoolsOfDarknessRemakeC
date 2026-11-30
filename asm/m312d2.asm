@@ -9,11 +9,11 @@
 	xdef	_LAB_31495
 	xdef	_LAB_3149a
 	xdef	_LAB_3149c
-	xref	_FUN_312d2
+	xref	_PrintAbilityScore
 
 	section	text,code
 
-; _FUN_312d2 [$312d2-$3148e] is implemented in C (src/)
+; _PrintAbilityScore [$312d2-$3148e] is implemented in C (src/)
 _LAB_3148e:
 	dc.b	$30,$25,$73,$00
 _LAB_31492:

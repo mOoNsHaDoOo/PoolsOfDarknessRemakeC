@@ -4,32 +4,32 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_420f8
+	xdef	_PotionOfHealing
 	xref	_ALV_70126
 	xref	_ALV_70168
 	xref	_ALV_70246
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_420f8 (unreferenced)   [$420f8]
+; _PotionOfHealing (unreferenced)   [$420f8]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_420f8:
+_PotionOfHealing:
 	move.w	#2,-(sp)
 	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
 	addq.w	#4,sp
 	addq.w	#2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_70168(a4)                     ; far call -> _HealPlayer
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_42128
 	pea	_LAB_4212a(pc)
 	move.w	#1,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_70246(a4)                     ; far call -> _ShowCombatHit
 	lea	10(sp),sp
 _LAB_42128:

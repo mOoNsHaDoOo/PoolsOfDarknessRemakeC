@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2a994
+	xdef	_CombatantDistance
 	xdef	_LAB_2aac8
 	xref	_IsPartySide
 	xref	_CountCombatSides
@@ -29,11 +29,11 @@
 ; _CombatantsNear [$2a8a8-$2a994] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2a994   [$2a994]
-; called from: $70272, _CombatSweep, _FUN_19596, _FUN_19f24, _FUN_1a40a, _FUN_24c12, _FUN_259e8, _FUN_261cc ...
+; _CombatantDistance   [$2a994]
+; called from: $70272, _AimSelectTarget, _AvoidMissile, _CombatSweep, _EffectRangerGiantDamage, _EffectZapAttackers, _FUN_259e8, _FeeblemindGaze ...
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_2a994:
+_CombatantDistance:
 	link.w	a5,#$fc04
 	movem.l	d2-d3/a2-a3,-(sp)
 	movea.l	8(a5),a2

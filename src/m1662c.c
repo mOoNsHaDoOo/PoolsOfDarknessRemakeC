@@ -22,9 +22,9 @@ void FleeInPanic(Player *p1)
   if (p1->turn->target == (Player *)0x0) {
     AiPickTarget(p1,0xff,1,0,0);
   }
-  local_5 = FUN_173c0(p1);
+  local_5 = CheckCombatHotkeys(p1);
   ClearStatusLine();
-  FUN_29ca6();
+  ClearMessageArea();
   if (p1->active == 0) {
     local_5 = ResetCombatTurn(p1);
   }
@@ -55,8 +55,8 @@ void FleeInPanic(Player *p1)
         if (cVar3 == '\0') {
           cVar3 = AiTryCast(p1);
           if (cVar3 == '\0') {
-            FUN_17710(p1,p1->turn->target);
-            local_5 = FUN_173c0(p1);
+            AiReadyBestWeapon(p1,p1->turn->target);
+            local_5 = CheckCombatHotkeys(p1);
             while (local_5 == '\0') {
               cVar3 = AiPickTarget(p1,0xff,1,0,0);
               if (((cVar3 == '\0') || (p1->turn->initiative < 1)) || (p1->active == 0)) {

@@ -8,7 +8,7 @@
 
 /*
  * PlayTitleIntro   [$30918, original module m30918]
- * called from: FUN_273d8
+ * called from: GameMain
  */
 void PlayTitleIntro(void)
 
@@ -20,7 +20,7 @@ void PlayTitleIntro(void)
   WORD p3;
   WORD p4;
   
-  FUN_27034(5);
+  SwitchDisplayMode(5);
   SelectDrawBuffer(0);
   SetCurrentPicture((UBYTE *)0x0);
   PlaySound(0xe);
@@ -30,26 +30,26 @@ void PlayTitleIntro(void)
   do {
     p4 = 1;
     p3 = 1;
-    p2 = FUN_55ffe(1,p2_00);
+    p2 = MaxWord(1,p2_00);
     if (p2_00 == 0) {
       p1 = "title";
     }
     else {
       p1 = "intro";
     }
-    FUN_3084e((LONG)p1,p2,p3,p4);
-    cVar1 = FUN_307cc(10);
+    ShowFullPicture((LONG)p1,p2,p3,p4);
+    cVar1 = WaitKeyTimeout(10);
     if (cVar1 == 0x1b) {
       ShowPointer();
       return;
     }
     if (cVar1 != ' ') {
-      FUN_308c6();
+      ShowTitlePictures();
       return;
     }
-    FUN_4e494(0);
+    FillScreenColour(0);
     p2_00++;
   } while (p2_00 < 10);
-  FUN_308c6();
+  ShowTitlePictures();
   return;
 }

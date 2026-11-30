@@ -6,19 +6,19 @@
 
 	xdef	_LAB_41aa8
 	xdef	_LAB_41ba6
-	xref	_FUN_419a4
-	xref	_FUN_41aaa
-	xref	_FUN_41b8a
+	xref	_SpellFireball
+	xref	_CounterEffectOnSide
+	xref	_SpellHaste
 
 	section	text,code
 
-; _FUN_419a4 [$419a4-$41aa8] is implemented in C (src/)
+; _SpellFireball [$419a4-$41aa8] is implemented in C (src/)
 _LAB_41aa8:
 	dc.b	$00,$00
 
-; _FUN_41aaa [$41aaa-$41b8a] is implemented in C (src/)
+; _CounterEffectOnSide [$41aaa-$41b8a] is implemented in C (src/)
 
-; _FUN_41b8a [$41b8a-$41ba6] is implemented in C (src/)
+; _SpellHaste [$41b8a-$41ba6] is implemented in C (src/)
 _LAB_41ba6:
 	dc.b	'is Hasted',0
 

@@ -8,7 +8,7 @@
 
 /*
  * FUN_27722   [$27722, original module m27722]
- * called from: FUN_58ef2
+ * called from: SliderDrawKnob
  */
 void FUN_27722(void)
 

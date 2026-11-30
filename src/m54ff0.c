@@ -21,10 +21,10 @@ extern __far BYTE LAB_55b4b[];
 extern __far BYTE LAB_55b50[];
 
 /*
- * FUN_54ff0   [$54ff0, original module m54ff0]
- * called from: FUN_55018, FUN_56f08, OpenGamePort
+ * JoystickButton   [$54ff0, original module m54ff0]
+ * called from: FUN_56f08, JoystickDelta, OpenGamePort
  */
-BYTE FUN_54ff0(void)
+BYTE JoystickButton(void)
 
 {
   UBYTE bVar1;
@@ -33,7 +33,7 @@ BYTE FUN_54ff0(void)
     bVar1 = false;
   }
   else {
-    FUN_54dd4();
+    GamePortPoll();
     DAT_755bc = 0;
     bVar1 = DAT_755bd != '\0';
   }
@@ -41,9 +41,9 @@ BYTE FUN_54ff0(void)
 }
 
 /*
- * FUN_55018   [$55018, original module m54ff0]
+ * JoystickDelta   [$55018, original module m54ff0]
  */
-WORD FUN_55018(UBYTE *p1,UBYTE *p2)
+WORD JoystickDelta(UBYTE *p1,UBYTE *p2)
 
 {
   BYTE cVar2;
@@ -55,19 +55,19 @@ WORD FUN_55018(UBYTE *p1,UBYTE *p2)
     iVar1 = 0;
   }
   else {
-    FUN_54dd4();
+    GamePortPoll();
     *(WORD *)p1 = (WORD)(BYTE)(&DAT_73e1c)[(WORD)DAT_755be];
     *(WORD *)p2 = (WORD)(BYTE)(&DAT_73e25)[(WORD)DAT_755be];
-    cVar2 = FUN_54ff0();
+    cVar2 = JoystickButton();
     iVar1 = (WORD)cVar2;
   }
   return iVar1;
 }
 
 /*
- * FUN_55064   [$55064, original module m54ff0]
+ * JoystickDirection   [$55064, original module m54ff0]
  */
-WORD FUN_55064(void)
+WORD JoystickDirection(void)
 
 {
   WORD iVar1;
@@ -76,7 +76,7 @@ WORD FUN_55064(void)
     iVar1 = 0;
   }
   else {
-    FUN_54dd4();
+    GamePortPoll();
     iVar1 = (WORD)DAT_755be;
   }
   return iVar1;
@@ -84,7 +84,7 @@ WORD FUN_55064(void)
 
 /*
  * ResetClipRect   [$55110, original module m54ff0]
- * called from: CenterOnCombatant, CenterView, ClearStatusLine, CombatantFalls, Draw3DView, FUN_38244, FUN_58ef2, RedrawCombatCell ...
+ * called from: CenterOnCombatant, CenterView, ClearStatusLine, CombatantFalls, Draw3DView, FUN_38244, RedrawCombatCell, RedrawGroundAt ...
  */
 void ResetClipRect(void)
 
@@ -119,12 +119,12 @@ WORD ReverseBits(LONG p1)
 
 /*
  * MoveMem   [$553a0, original module m54ff0]
- * called from: CopyHiddenScreen, DrawPicture, FUN_12372, FUN_1cf8c, FUN_1d9a4, FUN_2c6f0, FUN_2c76c, FUN_2c804 ...
+ * called from: AppendToLastGroup, CampFixParty, CopyGlibEntry, CopyHiddenScreen, DeleteChars, DeleteResourceGroup, DrawPicture, DropLastGroup ...
  */
 void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
-  FUN_557aa((Player *)p1,(Player *)p2,(ULONG)(UWORD)p3);
+  MoveMemLong((Player *)p1,(Player *)p2,(ULONG)(UWORD)p3);
   return;
 }
 
@@ -153,7 +153,7 @@ LONG SwapLong(LONG p1)
 
 /*
  * ReverseBytes   [$5564e, original module m54ff0]
- * called from: FUN_5093a
+ * called from: MirrorImage
  */
 void ReverseBytes(UBYTE *p1,WORD p2)
 
@@ -354,21 +354,21 @@ LONG FileDelete(LONG p1)
 }
 
 /*
- * FUN_55aea   [$55aea, original module m54ff0]
+ * ConsoleAskYesNo   [$55aea, original module m54ff0]
  */
-LONG FUN_55aea(LONG p1,...)
+LONG ConsoleAskYesNo(LONG p1,...)
 
 {
   WORD sVar1;
   UWORD uStack00000008;
   
-  FUN_55bee((LONG)LAB_55b48 /* "%r" */,p1,&uStack00000008);
+  ConsolePrintf((LONG)LAB_55b48 /* "%r" */,p1,&uStack00000008);
   do {
     sVar1 = GetKey();
     if (sVar1 == 8) break;
     if (sVar1 == 0x20) {
 L_55b04:
-      FUN_55bee((LONG)LAB_55b4b /* "Yes\n" */);
+      ConsolePrintf((LONG)LAB_55b4b /* "Yes\n" */);
       return 1;
     }
     if (sVar1 == 0x4e) break;
@@ -376,6 +376,6 @@ L_55b04:
     if (sVar1 == 0x6e) break;
     if (sVar1 == 0x79) goto L_55b04;
   } while (sVar1 != 0x7f);
-  FUN_55bee((LONG)LAB_55b50 /* "No\n" */);
+  ConsolePrintf((LONG)LAB_55b50 /* "No\n" */);
   return 0;
 }

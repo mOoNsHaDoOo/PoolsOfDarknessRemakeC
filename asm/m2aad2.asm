@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2aad2
+	xdef	_SpellCasterLevel
 	xdef	_LAB_2ad26
 	xdef	_LAB_2ad2a
 	xdef	_LAB_2aebc
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_2aad2   [$2aad2]
-; called from: $70284, _AffectSpellTargets, _FUN_1980a, _FUN_21f76, _FUN_406f0, _FUN_40726, _FUN_407fa, _FUN_40a2c ...
+; _SpellCasterLevel   [$2aad2]
+; called from: $70284, _AffectSpellTargets, _ApplySpellToTargets, _CounterEffectOnSide, _FUN_1980a, _FUN_21f76, _SpellBurningHands, _SpellCharmPerson ...
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2aad2:
+_SpellCasterLevel:
 	movem.l	d2-d5,-(sp)
 	move.b	21(sp),d5
 	clr.w	-(sp)

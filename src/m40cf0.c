@@ -5,34 +5,34 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_40d74[];
 
 /*
- * FUN_40cf0   [$40cf0, original module m40cf0]
+ * SpellSlowPoison   [$40cf0, original module m40cf0]
  * called from: FUN_44b98
  */
-void FUN_40cf0(void)
+void SpellSlowPoison(void)
 
 {
   Player *p1;
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  p1 = DAT_757f2;
-  if (DAT_757f2->status == 1) {
-    DAT_757f2 = (Player *)0x0;
+  p1 = FirstSpellTarget;
+  if (FirstSpellTarget->status == 1) {
+    FirstSpellTarget = (Player *)0x0;
   }
   else {
-    cVar1 = FindEffect(DAT_757f2,EF_POISONED,auStack_8);
+    cVar1 = FindEffect(FirstSpellTarget,EF_POISONED,auStack_8);
     if (cVar1 != '\0') {
       if (p1->hp == 0) {
         p1->hp = 1;
       }
       p1->status = 0;
       p1->active = 1;
-      FUN_45e88((UWORD)DAT_758e2,0xff,1,0,0,(LONG)LAB_40d74 /* "is affected" */);
+      ApplySpellToTargets((UWORD)CastingSpell,0xff,1,0,0,(LONG)LAB_40d74 /* "is affected" */);
       AddEffect(p1,EF_SLOW_POISON,10,0xff,1);
     }
   }

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_BreathPoison
-	xref	_FUN_46614
+	xref	_FindConeTargets
 	xref	_ALV_70120
 	xref	_ALV_7015c
 	xref	_ALV_701d4
@@ -17,14 +17,14 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_ALV_7076e
-	xref	_DAT_757ee
-	xref	_DAT_757f2
+	xref	_SpellTargets
+	xref	_FirstSpellTarget
 	xref	_DAT_75cf8
 	xref	_DAT_75e21
-	xref	_DAT_76ad2
+	xref	_DamageType
 	xref	_DAT_76c50
 	xref	_DAT_76c51
-	xref	_DAT_76c52
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 
 	section	text,code
@@ -76,22 +76,22 @@ _LAB_44850:
 	move.b	d4,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46614
-	tst.b	_DAT_76c52(a4)
+	jsr	_FindConeTargets
+	tst.b	_SpellTargetCount(a4)
 	lea	12(sp),sp
 	bls.w	_LAB_449ac
-	move.w	#$20,_DAT_76ad2(a4)
+	move.w	#$20,_DamageType(a4)
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_449b8(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d7
 	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
+	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
@@ -103,12 +103,12 @@ _LAB_44850:
 	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$1e,-(sp)
 	move.w	#1,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
@@ -131,13 +131,13 @@ _LAB_44948:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	tst.l	0(a0,d0.l)
 	beq.w	_LAB_44990
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a3
 	clr.w	-(sp)
 	move.w	#3,-(sp)
@@ -157,7 +157,7 @@ _LAB_44948:
 _LAB_44990:
 	addq.b	#1,d2
 _LAB_44992:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_44948
 	movea.l	d3,a0
 	addq.l	#4,a0

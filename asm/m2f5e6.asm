@@ -18,8 +18,8 @@
 	xref	_EclAddNpc
 	xref	_EclSpell
 	xref	_EclCall
-	xref	_FUN_2f792
-	xref	_FUN_2f7ec
+	xref	_EclCampMenu
+	xref	_PlayFinale
 
 	section	text,code
 
@@ -29,9 +29,9 @@
 
 ; _EclCall [$2f718-$2f792] is implemented in C (src/)
 
-; _FUN_2f792 [$2f792-$2f7ec] is implemented in C (src/)
+; _EclCampMenu [$2f792-$2f7ec] is implemented in C (src/)
 
-; _FUN_2f7ec [$2f7ec-$2fa58] is implemented in C (src/)
+; _PlayFinale [$2f7ec-$2fa58] is implemented in C (src/)
 _LAB_2fa58:
 	dc.b	'final',0
 _LAB_2fa5e:

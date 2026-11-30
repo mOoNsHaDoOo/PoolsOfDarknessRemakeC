@@ -5,18 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_77902;
+extern volatile BYTE HitRollValue;
 
 /*
- * FUN_24876   [$24876, original module m24876]
- * called from: FUN_26a40
+ * BlindnessEffect   [$24876, original module m24876]
+ * called from: InstallEffectHandlers
  */
-void FUN_24876(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void BlindnessEffect(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    DAT_76952 = DAT_76952 + -4;
+    HitRollValue = HitRollValue + -4;
     p1[0x187] = p1[0x187] + -4;
     p1[0x188] = p1[0x188] + -4;
     DAT_77902 = DAT_77902 + -4;
@@ -25,10 +25,10 @@ void FUN_24876(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_248b2   [$248b2, original module m24876]
- * called from: FUN_26a40
+ * DiseaseEffect   [$248b2, original module m24876]
+ * called from: InstallEffectHandlers
  */
-void FUN_248b2(Player *p1,Player *p2,WORD p3)
+void DiseaseEffect(Player *p1,Player *p2,WORD p3)
 
 {
   if ((BYTE)p3 == '\0') {
@@ -40,7 +40,7 @@ void FUN_248b2(Player *p1,Player *p2,WORD p3)
 
 /*
  * ConfusionEffect   [$248f4, original module m24876]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void ConfusionEffect(Player *p1,LONG p2,WORD p3)
 
@@ -76,8 +76,8 @@ void ConfusionEffect(Player *p1,LONG p2,WORD p3)
         break;
       default:
         ShowCombatHit(p1,1,"is confused");
-        FUN_29ca6();
-        FUN_24020(p1);
+        ClearMessageArea();
+        EndTurnEffect(p1);
         break;
       case 0x7a:
       case 0x7c:
@@ -104,7 +104,7 @@ void ConfusionEffect(Player *p1,LONG p2,WORD p3)
         break;
       case 0xa2:
         ShowCombatHit(p1,1,"is enraged");
-        FUN_29ca6();
+        ClearMessageArea();
       }
     }
     cVar2 = SavingThrow(p1,4,-2);

@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern volatile UBYTE DAT_76c53;
 extern __far UBYTE LAB_42c22;
 extern __far BYTE LAB_42c42[];
 
 /*
- * FUN_42bee   [$42bee, original module m42bee]
+ * SpellIceStorm   [$42bee, original module m42bee]
  * called from: FUN_44d32
  */
-void FUN_42bee(void)
+void SpellIceStorm(void)
 
 {
   WORD p4;
@@ -24,18 +24,18 @@ void FUN_42bee(void)
   DAT_76c53 = 1;
   p6 = &LAB_42c22;
   p5 = 8;
-  p4 = FUN_22f82(3,10);
-  FUN_45e88((UWORD)DAT_758e2,0,0,p4,p5,(LONG)p6);
+  p4 = RollDamageDice(3,10);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,p4,p5,(LONG)p6);
   return;
 }
 
 /*
- * FUN_42c24   [$42c24, original module m42bee]
+ * SpellMinorGlobe   [$42c24, original module m42bee]
  * called from: FUN_44d32
  */
-void FUN_42c24(void)
+void SpellMinorGlobe(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42c42 /* "is protected" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42c42 /* "is protected" */);
   return;
 }

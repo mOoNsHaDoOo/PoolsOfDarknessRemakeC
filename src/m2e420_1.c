@@ -24,14 +24,14 @@ void EclAndOr(void)
   EclReadOperands(3);
   bVar1 = EclEvalOperand(1);
   bVar2 = EclEvalOperand(2);
-  p1 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
+  p1 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   if (EclOpcode == '/') {
     bVar2 = bVar2 & bVar1;
   }
   else {
     bVar2 = bVar2 | bVar1;
   }
-  FUN_21420(0,(UWORD)bVar2);
-  FUN_20ae0(p1,(UWORD)bVar2,(UWORD)DAT_76ead);
+  SetCompareFlags(0,(UWORD)bVar2);
+  EclWriteVar(p1,(UWORD)bVar2,(UWORD)DAT_76ead);
   return;
 }

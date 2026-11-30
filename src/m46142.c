@@ -5,19 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_731a0;
 extern volatile UBYTE DAT_74ffc;
-extern volatile UBYTE DAT_757ee;
-extern volatile UBYTE DAT_758e2;
 extern volatile ULONG DAT_75cf4;
-extern volatile UBYTE DAT_76c52;
 extern UBYTE * volatile DAT_77942;
 extern volatile SpellInfo SpellTable[128];
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
  * FUN_46516   [$46516, original module m46142]
- * called from: FUN_46614
+ * called from: FindConeTargets
  */
 void FUN_46516(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
@@ -26,15 +26,15 @@ void FUN_46516(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
   *(WORD *)(p5 + 2) = (WORD)(BYTE)p2;
   *(WORD *)(p5 + 4) = (WORD)(BYTE)p3;
   *(WORD *)(p5 + 6) = (WORD)(BYTE)p4;
-  FUN_37608(p5);
+  LineInit(p5);
   return;
 }
 
 /*
- * FUN_46552   [$46552, original module m46142]
- * called from: FUN_46614
+ * ClampToCombatMap   [$46552, original module m46142]
+ * called from: FindConeTargets
  */
-void FUN_46552(UBYTE *p1,UBYTE *p2)
+void ClampToCombatMap(UBYTE *p1,UBYTE *p2)
 
 {
   if ((BYTE)*p1 < '2') {
@@ -58,7 +58,7 @@ void FUN_46552(UBYTE *p1,UBYTE *p2)
 
 /*
  * FUN_46588   [$46588, original module m46142]
- * called from: FUN_46614
+ * called from: FindConeTargets
  */
 void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
 
@@ -68,7 +68,7 @@ void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
   UWORD uVar3;
   
   do {
-    cVar2 = FUN_3766e((UBYTE *)p4);
+    cVar2 = LineStep((UBYTE *)p4);
     *(UBYTE *)p5 = cVar2 == '\0';
     if (*(BYTE *)p5 == '\0') {
       CombatMapCell(*(WORD *)(p4 + 0xe),*(WORD *)(p4 + 0x10),p3,(UBYTE *)p2);
@@ -95,7 +95,7 @@ void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
 
 /*
  * AffectSpellTargets   [$46a3e, original module m46142]
- * called from: FUN_40c3a, FUN_426d8, FUN_42722, FUN_43264
+ * called from: SpellCharmMonsters, SpellFaerieFire, SpellHold, SpellHoldAnimal
  */
 void AffectSpellTargets(WORD p1,LONG p2)
 
@@ -115,10 +115,10 @@ void AffectSpellTargets(WORD p1,LONG p2)
   UBYTE *p8;
   
   cVar5 = '\0';
-  for (bVar7 = DAT_76c52; bVar7 != 0; bVar7 = bVar7 - 1) {
-    if (*(LONG *)(&DAT_757ee + (ULONG)bVar7 * 4) != 0) {
-      p1_00 = *(Player **)(&DAT_757ee + (ULONG)bVar7 * 4);
-      if (bVar7 < DAT_76c52) {
+  for (bVar7 = SpellTargetCount; bVar7 != 0; bVar7 = bVar7 - 1) {
+    if (*(LONG *)(&SpellTargets + (ULONG)bVar7 * 4) != 0) {
+      p1_00 = *(Player **)(&SpellTargets + (ULONG)bVar7 * 4);
+      if (bVar7 < SpellTargetCount) {
         PlaySound(3);
         LoadMissileFrames(0x13);
         p6 = 0x1e;
@@ -132,35 +132,35 @@ void AffectSpellTargets(WORD p1,LONG p2)
         cVar4 = CombatantX(CurrentPlayer);
         AnimateMissile((WORD)cVar4,iVar3,iVar2,iVar1,sVar9,p6);
       }
-      if (((DAT_758e2 == 0x4f) || (DAT_758e2 == 0x51)) && (bVar7 == DAT_76c52)) {
+      if (((CastingSpell == 0x4f) || (CastingSpell == 0x51)) && (bVar7 == SpellTargetCount)) {
         cVar4 = 1;
         bVar8 = 1;
       }
       else {
-        cVar4 = SavingThrow(p1_00,(WORD)(BYTE)SpellTable[DAT_758e2].save_type,(WORD)(BYTE)p1);
-        bVar8 = SpellTable[DAT_758e2].save_kind;
+        cVar4 = SavingThrow(p1_00,(WORD)(BYTE)SpellTable[CastingSpell].save_type,(WORD)(BYTE)p1);
+        bVar8 = SpellTable[CastingSpell].save_kind;
       }
-      if ((p1_00->race == 6) && ((DAT_758e2 == 0x17 || (DAT_758e2 == 0x31)))) {
+      if ((p1_00->race == 6) && ((CastingSpell == 0x17 || (CastingSpell == 0x31)))) {
         cVar4 = 1;
       }
-      if (((p1_00->creature_flags & 0x40) == 0) && (DAT_758e2 == 0x6c)) {
+      if (((p1_00->creature_flags & 0x40) == 0) && (CastingSpell == 0x6c)) {
         cVar4 = 1;
       }
-      if (DAT_758e2 == 0x51) {
-        cVar5 = FUN_2aad2(0x51,1);
+      if (CastingSpell == 0x51) {
+        cVar5 = SpellCasterLevel(0x51,1);
         bVar6 = CurrentPlayer->combat_side * -0x80 + cVar5;
         cVar5 = 1;
       }
       else {
-        bVar6 = FUN_2aad2((UWORD)DAT_758e2,1);
+        bVar6 = SpellCasterLevel((UWORD)CastingSpell,1);
       }
       iVar1 = (WORD)cVar4;
       iVar2 = (WORD)(BYTE)bVar8;
       iVar3 = (WORD)cVar5;
       p4 = (UWORD)bVar6;
       p8 = (UBYTE *)p2;
-      sVar9 = FUN_45db4((UWORD)DAT_758e2);
-      ApplySpellEffect(p1_00,(UWORD)SpellTable[DAT_758e2].effect,sVar9,p4,iVar3,iVar2,iVar1,p8);
+      sVar9 = SpellDuration((UWORD)CastingSpell);
+      ApplySpellEffect(p1_00,(UWORD)SpellTable[CastingSpell].effect,sVar9,p4,iVar3,iVar2,iVar1,p8);
     }
   }
   return;
@@ -197,17 +197,17 @@ void FUN_46bec(UBYTE *p1,WORD p2,WORD p3)
 
 /*
  * FUN_46c60   [$46c60, original module m46142]
- * called from: FUN_1349a, FUN_1c9f0, FUN_1cd14, RemoveCurrentMember
+ * called from: DrawBodyChoices, DrawHeadChoices, EndCombatCleanup, RemoveCurrentMember
  */
 void FUN_46c60(WORD p1)
 
 {
-  FUN_2c804((UBYTE *)0x0,0,0,DAT_77942,p1 & 0xff);
+  CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,p1 & 0xff);
   if ((UBYTE)p1 < 0x25) {
-    FUN_2c804((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x25);
+    CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x25);
     if ((&DAT_74ffc)[(WORD)(p1 & 0xff)] != '\0') {
-      FUN_2c804((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x4a);
-      FUN_2c804((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x6f);
+      CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x4a);
+      CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x6f);
     }
   }
   return;

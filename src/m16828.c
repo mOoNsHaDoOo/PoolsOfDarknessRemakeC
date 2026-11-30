@@ -32,7 +32,7 @@ BYTE AiTryTurnUndead(Player *p1)
   (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0xd;
   if ((p1->turn->turned_undead < DAT_75e27) &&
      (((cVar1 = ClassLevel(p1,0), cVar1 != '\0' || (bVar2 = ClassLevel(p1,3), 2 < bVar2)) &&
-      (cVar1 = FUN_18e30(p1,((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 3))), cVar1 != '\0')))) {
+      (cVar1 = FindUndead(p1,((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 3))), cVar1 != '\0')))) {
     cVar3 = 1;
     TurnUndead(p1);
   }
@@ -66,7 +66,7 @@ BYTE AiTryCast(Player *p1)
     if (((GameVars->unk_002 == 0) && (p1->turn->can_cast != 0)) &&
        ((0x7e < p1->control || (DAT_75e28 != '\0')))) {
       local_9[0] = '\0';
-      bVar2 = FUN_17cc8(p1);
+      bVar2 = AiChooseSpell(p1);
       cVar3 = ClassLevel(p1,2);
       cVar4 = ClassLevel(p1,3);
       cVar4 += cVar3;
@@ -109,7 +109,7 @@ BYTE AiStepDirection(Player *p1,WORD p2,WORD p3,UBYTE *p4)
                                                  [(ULONG)(UBYTE)p2 +
                                                   (LONG)(WORD)(UWORD)p1->turn->step_deviation * 6] +
                                     (p3 & 0xffU)) % 8);
-  FUN_4964e(p1,p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 1)));
+  ProbeCombatStep(p1,p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 1)));
   if ((*(UBYTE *)((UBYTE *)frame_ + 2)) == 0) {
     *p4 = 1;
   }
@@ -117,7 +117,7 @@ BYTE AiStepDirection(Player *p1,WORD p2,WORD p3,UBYTE *p4)
     if ((&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 2)) * 4] == -1) {
       return '\0';
     }
-    cVar1 = FUN_3d4be(p2_00);
+    cVar1 = IsOdd(p2_00);
     if (cVar1 == '\0') {
       bVar2 = (&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 2)) * 4] * 2;
     }

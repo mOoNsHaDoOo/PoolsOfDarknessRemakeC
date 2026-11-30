@@ -101,7 +101,7 @@
 	xdef	_DAT_77a3c
 	xdef	_DAT_77a3e
 	xdef	_DAT_77a48
-	xdef	_DAT_77a4a
+	xdef	_BigPicture
 	xdef	_DAT_77a5a
 	xdef	_DAT_77a5c
 	xdef	_DAT_77a68
@@ -325,7 +325,7 @@ _DAT_77a3e:
 	ds.b	10
 _DAT_77a48:
 	ds.b	2
-_DAT_77a4a:
+_BigPicture:
 	ds.b	16
 _DAT_77a5a:
 	ds.b	2

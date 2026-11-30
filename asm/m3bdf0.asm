@@ -4,17 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3bdf0
+	xdef	_ParseCoinType
 	xref	_ALV_70be8
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3bdf0   [$3bdf0]
+; _ParseCoinType   [$3bdf0]
 ; called from: $7054e, _ChooseCoinType, _TakeMoney, _TradeMoney
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3bdf0:
+_ParseCoinType:
 	movem.l	d2-d3/a2-a3,-(sp)
 	movea.l	20(sp),a2
 	movea.l	24(sp),a3

@@ -8,11 +8,11 @@
 	xdef	_LAB_45719
 	xdef	_LAB_4571b
 	xdef	_LAB_45720
-	xref	_FUN_45490
+	xref	_InsertSpellEntry
 
 	section	text,code
 
-; _FUN_45490 [$45490-$45716] is implemented in C (src/)
+; _InsertSpellEntry [$45490-$45716] is implemented in C (src/)
 _LAB_45716:
 	dc.b	$20,$2a,$00
 _LAB_45719:

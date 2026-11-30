@@ -5,7 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_7250a;
 extern UBYTE * volatile DAT_757c2;
 extern volatile LONG DAT_77b7c;
 extern volatile UBYTE DAT_77b80;
@@ -14,13 +13,14 @@ extern __far BYTE LAB_45716[];
 extern __far BYTE LAB_45719[];
 extern __far BYTE LAB_4571b[];
 extern __far BYTE LAB_45720[];
+extern volatile UBYTE SpellNames;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_45490   [$45490, original module m45490]
- * called from: FUN_45944
+ * InsertSpellEntry   [$45490, original module m45490]
+ * called from: BuildSpellList
  */
-void FUN_45490(WORD p1)
+void InsertSpellEntry(WORD p1)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_8=-$8 */
@@ -95,8 +95,8 @@ void FUN_45490(WORD p1)
     strcpy((*(LONG *)((UBYTE *)frame_ + 4)),(LONG)LAB_45716 /* " *" */);
   }
   lVar4 = FormatText((LONG)LAB_4571b /* "%s%s" */,(LONG)(*(LONG *)((UBYTE *)frame_ + 4)),
-                     (WORD)((ULONG)*(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4) >>
-                          0x10),(WORD)*(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
+                     (WORD)((ULONG)*(ULONG *)(&SpellNames + (LONG)(WORD)(p1 & 0x7f) * 4) >>
+                          0x10),(WORD)*(ULONG *)(&SpellNames + (LONG)(WORD)(p1 & 0x7f) * 4));
   strcpy((*(LONG *)((UBYTE *)frame_ + 4)),lVar4);
   *(UBYTE *)((*(LONG *)((UBYTE *)frame_ + 4)) + 0x29) = 0;
   if (1 < (UBYTE)(&DAT_77ce0)[(WORD)uVar5]) {

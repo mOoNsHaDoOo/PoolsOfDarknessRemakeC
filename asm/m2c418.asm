@@ -22,8 +22,8 @@
 	xref	_FUN_2c6f0
 	xref	_FUN_2c76c
 	xref	_FUN_2c7e4
-	xref	_FUN_2c804
-	xref	_FUN_2c8d6
+	xref	_CopyGlibEntry
+	xref	_ClearPictureSlots
 	xref	_FUN_2c900
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
@@ -33,7 +33,7 @@
 	xref	_FUN_2cad6
 	xref	_FUN_2cad8
 	xref	_FUN_2cae0
-	xref	_FUN_2cdc0
+	xref	_IsPunctuation
 	xref	_ALV_70330
 	xref	_ALV_70888
 	xref	_ALV_70918
@@ -81,7 +81,7 @@
 
 ;----------------------------------------------------------------------
 ; _UpdateScreen   [$2c5e8]
-; called from: $70332, _AnimateMissile, _CenterOnCombatant, _CenterView, _CheckSaveDisk, _CombatantFalls, _Draw3DView, _DrawOverheadMap ...
+; called from: $70332, _AnimateMissile, _AnimateSpellBurst, _BodyGridClick, _CenterOnCombatant, _CenterView, _CheckSaveDisk, _CombatantFalls ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _UpdateScreen:
@@ -199,9 +199,9 @@ _LAB_2c6e8:
 
 ; _FUN_2c7e4 [$2c7e4-$2c804] is implemented in C (src/)
 
-; _FUN_2c804 [$2c804-$2c8d6] is implemented in C (src/)
+; _CopyGlibEntry [$2c804-$2c8d6] is implemented in C (src/)
 
-; _FUN_2c8d6 [$2c8d6-$2c900] is implemented in C (src/)
+; _ClearPictureSlots [$2c8d6-$2c900] is implemented in C (src/)
 
 ; _FUN_2c900 [$2c900-$2c956] is implemented in C (src/)
 
@@ -223,7 +223,7 @@ _LAB_2c6e8:
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _CheckSaveDisk, _ChooseSaveSlot ...
+; called from: $7036e, _AimMenu, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _CheckSaveDisk ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:
@@ -492,7 +492,7 @@ _LAB_2cdac:
 _FUN_2cdbc:
 	move.l	-(a3),0(a2)
 
-; _FUN_2cdc0 [$2cdc0-$2cdda] is implemented in C (src/)
+; _IsPunctuation [$2cdc0-$2cdda] is implemented in C (src/)
 _LAB_2cdda:
 	dc.b	'-.,?!:;',0
 

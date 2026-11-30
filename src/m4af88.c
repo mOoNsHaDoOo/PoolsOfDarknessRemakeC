@@ -60,7 +60,7 @@ void DrawMapSymbol(WORD p1,WORD p2,WORD p3,WORD p4)
          ((iVar4 < 0xb &&
           (*(BYTE *)(DAT_77d78 + (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c) != '\0'))))
       {
-        FUN_47150(iVar4 + 2,iVar3 + 2,
+        DrawMapIcon(iVar4 + 2,iVar3 + 2,
                   (UWORD)*(UBYTE *)(DAT_77d78 + (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c
                                  ),1,1);
       }
@@ -109,7 +109,7 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
   WORD local_c;
   WORD local_a;
   
-  FUN_27034(0);
+  SwitchDisplayMode(0);
   SetCurrentPicture((UBYTE *)0x0);
   if (DAT_77432 == '\0') {
     DrawOnFrontScreen(1);
@@ -315,7 +315,7 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
   }
   else {
     if (DAT_77a68 == 0) {
-      FUN_47084(0xca,3);
+      LoadMapIconSet(0xca,3);
     }
     DrawOverheadMap((WORD)(BYTE)p1,(WORD)(BYTE)p2,p3 & 0xff);
   }

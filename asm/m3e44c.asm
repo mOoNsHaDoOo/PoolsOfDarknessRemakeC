@@ -8,14 +8,14 @@
 	xdef	_LAB_3e74b
 	xdef	_LAB_3e75c
 	xref	_TakeItemsMenu
-	xref	_FUN_3e4d4
+	xref	_PickUpItems
 	xref	_TakeMenu
 
 	section	text,code
 
 ; _TakeItemsMenu [$3e44c-$3e4d4] is implemented in C (src/)
 
-; _FUN_3e4d4 [$3e4d4-$3e5d0] is implemented in C (src/)
+; _PickUpItems [$3e4d4-$3e5d0] is implemented in C (src/)
 
 ; _TakeMenu [$3e5d0-$3e734] is implemented in C (src/)
 _LAB_3e734:

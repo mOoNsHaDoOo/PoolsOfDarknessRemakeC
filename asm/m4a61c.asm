@@ -28,7 +28,7 @@
 	xref	_ALV_70834
 	xref	_ALV_70a44
 	xref	_ALV_70be8
-	xref	_DAT_7250a
+	xref	_SpellNames
 	xref	_DAT_73472
 	xref	_DAT_73476
 	xref	_DAT_7347a
@@ -36,8 +36,8 @@
 	xref	_DAT_737fe
 	xref	_CurrentPlayer
 	xref	_DAT_757c6
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_DAT_75a7c
 
 	section	text,code
@@ -84,8 +84,8 @@ _LAB_4a71a:
 _LAB_4a730:
 	cmpi.b	#1,d3
 	bne.w	_LAB_4a748
-	move.l	_CurrentPlayer(a4),_DAT_757f2(a4)
-	move.b	#$66,_DAT_758e2(a4)
+	move.l	_CurrentPlayer(a4),_FirstSpellTarget(a4)
+	move.b	#$66,_CastingSpell(a4)
 	movea.l	_DAT_75a7c(a4),a0
 	jsr	(a0)
 _LAB_4a748:
@@ -112,7 +112,7 @@ _LAB_4a760:
 	clr.l	-30(a5)
 	pea	-26(a5)
 	move.w	#$b,-(sp)
-	jsr	_ALV_704e6(a4)                     ; far call -> _FUN_383c8
+	jsr	_ALV_704e6(a4)                     ; far call -> _MenuAlloc
 	move.l	-26(a5),-30(a5)
 	moveq	#1,d5
 	addq.w	#6,sp
@@ -128,7 +128,7 @@ _LAB_4a788:
 	move.w	0(a0,d0.l),d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_7250a(a4),a0
+	lea	_SpellNames(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	move.l	-26(a5),-(sp)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -331,7 +331,7 @@ _LAB_4a9d2:
 	tst.b	d2
 	beq.w	_LAB_4a7e4
 	pea	-26(a5)
-	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
+	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList

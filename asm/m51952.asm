@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_LAB_519a6
-	xref	_FUN_51952
+	xref	_InitLibrarySignatures
 	xref	_FUN_51966
-	xref	_FUN_51968
+	xref	_RegisterLibSignature
 
 	section	text,code
 
-; _FUN_51952 [$51952-$51966] is implemented in C (src/)
+; _InitLibrarySignatures [$51952-$51966] is implemented in C (src/)
 
 ; _FUN_51966 [$51966-$51968] is implemented in C (src/)
 
-; _FUN_51968 [$51968-$519a6] is implemented in C (src/)
+; _RegisterLibSignature [$51968-$519a6] is implemented in C (src/)
 _LAB_519a6:
 	dc.b	'Too many library signatures',0
 

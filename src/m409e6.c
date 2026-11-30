@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
 
 /*
- * FUN_409e6   [$409e6, original module m409e6]
+ * SpellFriends   [$409e6, original module m409e6]
  * called from: FUN_44b98
  */
-void FUN_409e6(void)
+void SpellFriends(void)
 
 {
   WORD p2;
@@ -26,7 +26,7 @@ void FUN_409e6(void)
   p4 = 0;
   p3 = 1;
   p2 = RollDice(2,4);
-  FUN_45e88((UWORD)DAT_758e2,p2,p3,p4,p5,(LONG)p6);
-  FUN_233ac(CurrentPlayer,5);
+  ApplySpellToTargets((UWORD)CastingSpell,p2,p3,p4,p5,(LONG)p6);
+  RecomputeStat(CurrentPlayer,5);
   return;
 }

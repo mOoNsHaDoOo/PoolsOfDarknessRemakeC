@@ -5,7 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_7235e;
 extern volatile UBYTE DAT_72362;
 extern volatile BYTE DAT_72363;
 extern volatile BYTE DAT_72368;
@@ -20,21 +19,22 @@ extern volatile UWORD DAT_77930;
 extern volatile WORD DAT_77932;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_39df4[];
+extern volatile WORD MenuMode;
 
 /*
- * FUN_3909a   [$3909a, original module m38cec]
+ * SetMenuMode   [$3909a, original module m38cec]
  * called from: BuildCombatMenu, CombatMove, FUN_278cc, FUN_383a4, FUN_390a2, FUN_3920c, FUN_395e0, FUN_39734 ...
  */
-void FUN_3909a(WORD p1)
+void SetMenuMode(WORD p1)
 
 {
-  DAT_7235e = p1;
+  MenuMode = p1;
   return;
 }
 
 /*
  * FUN_390a2   [$390a2, original module m38cec]
- * called from: FUN_3b170
+ * called from: ModifyCharacter
  */
 BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
 
@@ -43,7 +43,7 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
   BYTE cVar1;
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
-  p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
@@ -53,8 +53,8 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
     }
     AddUiGadget(5);
   }
-  FUN_3909a(10);
-  cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
+  SetMenuMode(10);
+  cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
 
@@ -77,7 +77,7 @@ BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
     DAT_74e39 = cVar2;
     DAT_74e38 = cVar1;
   }
-  p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
@@ -88,8 +88,8 @@ BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   if (DAT_74f2c != '\0') {
     AddUiGadget(7);
   }
-  FUN_3909a(4);
-  cVar2 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
+  SetMenuMode(4);
+  cVar2 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   if (DAT_72363 != '\0') {
     DAT_72363 = '\0';
     cVar2 = ' ';
@@ -108,7 +108,7 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
   BYTE cVar1;
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
-  p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
@@ -116,7 +116,7 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }
-  cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
+  cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
 
@@ -131,8 +131,8 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
   BYTE cVar1;
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
-  FUN_3909a(7);
-  p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  SetMenuMode(7);
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (GameMode == '\0') {
     DAT_77932 = 0x1f44;
@@ -143,7 +143,7 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
   DAT_77930 = 0x1f50;
   FUN_3896e(0x1f50,DAT_77932);
   DAT_72362 = 0;
-  cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
+  cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
 
@@ -159,8 +159,8 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   FUN_38a7c();
-  FUN_3909a(4);
-  p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  SetMenuMode(4);
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
@@ -171,13 +171,13 @@ BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }
-  cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
+  cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
 
 /*
  * ChooseMenu   [$39a7a, original module m38cec]
- * called from: AddCharacterMenu, AppraiseGems, AskYesNo, CharacterViewMenu, CheckSaveDisk, ChooseSaveSlot, CombatSpeedMenu, DifficultyMenu ...
+ * called from: AddCharacterMenu, AimMenu, AppraiseGems, AskYesNo, CharacterViewMenu, CheckSaveDisk, ChooseSaveSlot, CombatSpeedMenu ...
  */
 BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -187,10 +187,10 @@ BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   cVar2 = (BYTE)p4;
-  sVar1 = FUN_56a0e(p2,DAT_731ba);
+  sVar1 = StringsEqualNoCase(p2,DAT_731ba);
   if (sVar1 == 0) {
-    FUN_38a84((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-    cVar2 = FUN_38e8e((WORD)cVar2,auStack_54);
+    PrepareMenuBar((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+    cVar2 = WaitMenuChoice((WORD)cVar2,auStack_54);
   }
   else {
     FUN_383a4((WORD)cVar2);
@@ -236,17 +236,17 @@ LONG FUN_39ae4(WORD p1,UBYTE *p2)
 }
 
 /*
- * FUN_39d90   [$39d90, original module m38cec]
- * called from: FUN_3a1b8, FUN_3a3f2, FUN_3a55a, FUN_3a6ec, FUN_3a856, FUN_3aa40, FUN_3abbe, FUN_3b04e ...
+ * SelectModifyField   [$39d90, original module m38cec]
+ * called from: EditCharacterName, ModifyCharacter, ModifyCharisma, ModifyConstitution, ModifyDexterity, ModifyHitPoints, ModifyIntelligence, ModifyStrength ...
  */
-void FUN_39d90(WORD p1)
+void SelectModifyField(WORD p1)
 
 {
   if (((BYTE)p1 == 6) && (DAT_72368 != 6)) {
     HidePointer();
     ClearStatusLine();
     PrintAt(0,0x18,10,6,(LONG)LAB_39df4 /* "Edit Name: Press return when done." */);
-    FUN_3b3b8(0,6);
+    DrawModifyField(0,6);
   }
   else if ((DAT_72368 == 6) && ((BYTE)p1 != 6)) {
     FUN_489ce();

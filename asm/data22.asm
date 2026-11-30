@@ -45,24 +45,24 @@
 	xdef	_DAT_77d90
 	xdef	_DAT_77d94
 	xdef	_DAT_77d98
-	xdef	_DAT_77d9a
+	xdef	_MusicVoices
 	xdef	_DAT_77d9e
 	xdef	_DAT_77da2
 	xdef	_DAT_77da4
 	xdef	_DAT_77da6
 	xdef	_DAT_77da7
-	xdef	_DAT_77de0
-	xdef	_DAT_77de2
-	xdef	_DAT_77de4
+	xdef	_CurrentSong
+	xdef	_MusicEnabled
+	xdef	_MusicTickHook
 	xdef	_ClipBottom
 	xdef	_ClipTop
 	xdef	_ClipRight
 	xdef	_ClipLeft
 	xdef	_ResourceIndex
 	xdef	_ResourceTable
-	xdef	_DAT_77ee4
-	xdef	_DAT_77ee6
-	xdef	_DAT_77ef6
+	xdef	_LibSignatureCount
+	xdef	_LibSignatures
+	xdef	_LibConverters
 	xdef	_DAT_77f06
 	xdef	_DAT_77f0a
 	xdef	_DAT_77f0e
@@ -204,7 +204,7 @@ _DAT_77d94:
 	ds.b	4
 _DAT_77d98:
 	ds.b	2
-_DAT_77d9a:
+_MusicVoices:
 	ds.b	4
 _DAT_77d9e:
 	ds.b	4
@@ -216,11 +216,11 @@ _DAT_77da6:
 	ds.b	1
 _DAT_77da7:
 	ds.b	57
-_DAT_77de0:
+_CurrentSong:
 	ds.b	2
-_DAT_77de2:
+_MusicEnabled:
 	ds.b	2
-_DAT_77de4:
+_MusicTickHook:
 	ds.b	4
 _ClipBottom:
 	ds.b	2
@@ -234,11 +234,11 @@ _ResourceIndex:
 	ds.b	48
 _ResourceTable:
 	ds.b	196
-_DAT_77ee4:
+_LibSignatureCount:
 	ds.b	2
-_DAT_77ee6:
+_LibSignatures:
 	ds.b	16
-_DAT_77ef6:
+_LibConverters:
 	ds.b	16
 _DAT_77f06:
 	ds.b	4

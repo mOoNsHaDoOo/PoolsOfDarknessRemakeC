@@ -10,10 +10,10 @@ extern volatile BYTE DAT_74ff7;
 extern volatile LONG DAT_74ff8;
 
 /*
- * FUN_3fc9c   [$3fc9c, original module m3fc9c]
- * called from: FUN_3fcc0
+ * ReadSoundsFile   [$3fc9c, original module m3fc9c]
+ * called from: LoadSounds
  */
-WORD FUN_3fc9c(WORD p1)
+WORD ReadSoundsFile(WORD p1)
 
 {
   LONG lVar1;
@@ -23,16 +23,16 @@ WORD FUN_3fc9c(WORD p1)
 }
 
 /*
- * FUN_3fcc0   [$3fcc0, original module m3fc9c]
- * called from: FUN_2d8a0
+ * LoadSounds   [$3fcc0, original module m3fc9c]
+ * called from: InitGame
  */
-void FUN_3fcc0(void)
+void LoadSounds(void)
 
 {
   if (DAT_74ff7 != '\0') {
     StopMusicTask();
   }
-  LoadFromDisk(0x31,"sounds.glb",0,FUN_3fc9c);
+  LoadFromDisk(0x31,"sounds.glb",0,ReadSoundsFile);
   DAT_74ff4 = 1;
   return;
 }

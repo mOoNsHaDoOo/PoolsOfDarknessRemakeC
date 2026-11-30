@@ -6,11 +6,11 @@
 
 	xdef	_LAB_3558a
 	xdef	_LAB_3558d
-	xref	_FUN_35516
+	xref	_ListCharacterFiles
 
 	section	text,code
 
-; _FUN_35516 [$35516-$3558a] is implemented in C (src/)
+; _ListCharacterFiles [$35516-$3558a] is implemented in C (src/)
 _LAB_3558a:
 	dc.b	$70,$63,$00
 _LAB_3558d:

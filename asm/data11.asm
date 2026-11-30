@@ -12,7 +12,7 @@
 	xdef	_DAT_7234b
 	xdef	_DAT_7234e
 	xdef	_DAT_72356
-	xdef	_DAT_7235e
+	xdef	_MenuMode
 	xdef	_DAT_72360
 	xdef	_DAT_72361
 	xdef	_DAT_72362
@@ -25,7 +25,7 @@
 	xdef	_DAT_7236e
 	xdef	_DAT_7236f
 	xdef	_DAT_72372
-	xdef	_DAT_7250a
+	xdef	_SpellNames
 	xdef	_SpellTable
 	xref	_LAB_3ec48
 	xref	_LAB_3ec55
@@ -290,7 +290,7 @@ _DAT_7234e:
 	dc.b	$00,$11,$05,$1f,$19,$0d,$13,$06
 _DAT_72356:
 	dc.b	$04,$12,$0b,$0a,$1c,$1b,$09,$0f
-_DAT_7235e:
+_MenuMode:
 	dc.b	$00,$02
 _DAT_72360:
 	dc.b	$00
@@ -417,7 +417,7 @@ _DAT_72372:
 	dc.b	$0a,$03,$08,$ff
 	dc.l	_LAB_3eebc
 	dc.l	_LAB_3eec3
-_DAT_7250a:
+_SpellNames:
 	dc.l	_LAB_3eecc
 	dc.l	_LAB_3fd66
 	dc.l	_LAB_3fd6c

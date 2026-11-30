@@ -6,8 +6,8 @@
 
 	xdef	_ShopBuyItem
 	xref	_ShopBuyMenu
-	xref	_FUN_3f3a0
-	xref	_FUN_3f49a
+	xref	_AddItemToPlayer
+	xref	_ShowFunds
 	xref	_ALV_7021c
 	xref	_ALV_705d0
 	xref	_ALV_70822
@@ -16,8 +16,8 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_DAT_757c6
-	xref	_DAT_76c40
-	xref	_DAT_76c4c
+	xref	_PooledMoney
+	xref	_TreasureItems
 
 	section	text,code
 
@@ -30,12 +30,12 @@ _ShopBuyItem:
 	link.w	a5,#$fff4
 	movem.l	d2-d5,-(sp)
 	clr.l	-4(a5)
-	move.l	_DAT_76c4c(a4),-10(a5)
+	move.l	_TreasureItems(a4),-10(a5)
 	clr.w	-12(a5)
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	move.b	#1,_DAT_74ff2(a4)
 _LAB_3f580:
-	jsr	_FUN_3f49a
+	jsr	_ShowFunds
 	pea	-12(a5)
 	pea	-10(a5)
 	pea	-4(a5)
@@ -142,12 +142,12 @@ _LAB_3f684:
 _LAB_3f68a:
 	movea.l	_CurrentPlayer(a4),a0
 	move.w	76(a0),d3
-	move.l	_DAT_76c40(a4),d5
+	move.l	_PooledMoney(a4),d5
 	cmp.w	d3,d2
 	bhi.w	_LAB_3f712
 	pea	-6(a5)
 	move.l	-4(a5),-(sp)
-	jsr	_FUN_3f3a0
+	jsr	_AddItemToPlayer
 	tst.b	-6(a5)
 	addq.w	#8,sp
 	bne.w	_LAB_3f70e
@@ -191,7 +191,7 @@ _LAB_3f712:
 	bgt.w	_LAB_3f79e
 	pea	-6(a5)
 	move.l	-4(a5),-(sp)
-	jsr	_FUN_3f3a0
+	jsr	_AddItemToPlayer
 	tst.b	-6(a5)
 	addq.w	#8,sp
 	bne.w	_LAB_3f79c
@@ -201,7 +201,7 @@ _LAB_3f712:
 	sub.w	d3,d0
 	moveq	#0,d1
 	move.w	d0,d1
-	sub.l	d1,_DAT_76c40(a4)
+	sub.l	d1,_PooledMoney(a4)
 	movea.l	-4(a5),a0
 	tst.b	58(a0)
 	bls.w	_LAB_3f778

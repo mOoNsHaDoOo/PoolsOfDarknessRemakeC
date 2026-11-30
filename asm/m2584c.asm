@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xdef	_LAB_25919
-	xref	_FUN_2584c
-	xref	_FUN_2585a
+	xref	_EffectMagicalStone
+	xref	_EffectFireHeals
 
 	section	text,code
 
-; _FUN_2584c [$2584c-$2585a] is implemented in C (src/)
+; _EffectMagicalStone [$2584c-$2585a] is implemented in C (src/)
 
-; _FUN_2585a [$2585a-$2590e] is implemented in C (src/)
+; _EffectFireHeals [$2585a-$2590e] is implemented in C (src/)
 _LAB_2590e:
 	dc.b	'Is Healed.',0
 _LAB_25919:

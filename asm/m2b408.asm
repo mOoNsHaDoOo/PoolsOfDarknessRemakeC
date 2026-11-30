@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2b6c6
-	xdef	_FUN_2b8f0
+	xdef	_AnimateSpellBurst
+	xdef	_ConHitPointBonus
 	xdef	_LAB_2bb82
 	xdef	_LAB_2bb83
 	xdef	_LAB_2bb8b
@@ -61,16 +61,16 @@
 	xref	_FUN_29d7e
 	xref	_FUN_29e4a
 	xref	_RemoveCurrentMember
-	xref	_FUN_2b4d8
+	xref	_CanAdvanceLevel
 	xref	_FUN_2b982
 	xref	_FUN_2b99a
-	xref	_FUN_2ba3c
-	xref	_FUN_2ba66
-	xref	_FUN_2ba90
+	xref	_PercentChance
+	xref	_InitPlayerPool
+	xref	_InitItemPool
 	xref	_FUN_2baba
-	xref	_FUN_2bac4
+	xref	_InitEffectPool
 	xref	_FUN_2baee
-	xref	_FUN_2bb18
+	xref	_InitCombatTurnPool
 	xref	_FUN_2bb42
 	xref	_FUN_2bb72
 	xref	_ALV_70330
@@ -87,14 +87,14 @@
 
 ; _RemoveCurrentMember [$2b408-$2b4d8] is implemented in C (src/)
 
-; _FUN_2b4d8 [$2b4d8-$2b6c6] is implemented in C (src/)
+; _CanAdvanceLevel [$2b4d8-$2b6c6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2b6c6   [$2b6c6]
-; called from: $702c6, _CastSpell, _FUN_43dc4
+; _AnimateSpellBurst   [$2b6c6]
+; called from: $702c6, _CastSpell, _SpellMeteorSwarm
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2b6c6:
+_AnimateSpellBurst:
 	link.w	a5,#$fff4
 	movem.l	d2-d7,-(sp)
 	move.w	#8,-(sp)
@@ -294,11 +294,11 @@ _LAB_2b8c2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_2b8f0   [$2b8f0]
-; called from: $702cc, _FUN_34096, _FUN_3a02c, _FUN_42f9e
+; _ConHitPointBonus   [$2b8f0]
+; called from: $702cc, _FUN_3a02c, _MaxPossibleHitPoints, _SpellRestoration
 ; stack parameters: 4(sp) ptr, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2b8f0:
+_ConHitPointBonus:
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	20(sp),a2
 	move.b	25(sp),d3
@@ -377,19 +377,19 @@ _LAB_2b976:
 
 ; _FUN_2b99a [$2b99a-$2ba3c] is implemented in C (src/)
 
-; _FUN_2ba3c [$2ba3c-$2ba66] is implemented in C (src/)
+; _PercentChance [$2ba3c-$2ba66] is implemented in C (src/)
 
-; _FUN_2ba66 [$2ba66-$2ba90] is implemented in C (src/)
+; _InitPlayerPool [$2ba66-$2ba90] is implemented in C (src/)
 
-; _FUN_2ba90 [$2ba90-$2baba] is implemented in C (src/)
+; _InitItemPool [$2ba90-$2baba] is implemented in C (src/)
 
 ; _FUN_2baba [$2baba-$2bac4] is implemented in C (src/)
 
-; _FUN_2bac4 [$2bac4-$2baee] is implemented in C (src/)
+; _InitEffectPool [$2bac4-$2baee] is implemented in C (src/)
 
 ; _FUN_2baee [$2baee-$2bb18] is implemented in C (src/)
 
-; _FUN_2bb18 [$2bb18-$2bb42] is implemented in C (src/)
+; _InitCombatTurnPool [$2bb18-$2bb42] is implemented in C (src/)
 
 ; _FUN_2bb42 [$2bb42-$2bb72] is implemented in C (src/)
 

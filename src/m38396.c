@@ -30,29 +30,29 @@ extern volatile UBYTE MenuEntries;
 void FUN_38396(void)
 
 {
-  FUN_38300();
+  ShowPressReturn();
   RunGadgets((UBYTE *)0x0);
   return;
 }
 
 /*
  * FUN_383a4   [$383a4, original module m38396]
- * called from: ChooseMenu, FUN_2121e
+ * called from: ChooseMenu, EclHorizontalChoice
  */
 void FUN_383a4(WORD p1)
 
 {
-  FUN_38300();
-  FUN_3909a(2);
-  FUN_38e8e((WORD)(BYTE)p1,(UBYTE *)0x0);
+  ShowPressReturn();
+  SetMenuMode(2);
+  WaitMenuChoice((WORD)(BYTE)p1,(UBYTE *)0x0);
   return;
 }
 
 /*
- * FUN_383c8   [$383c8, original module m38396]
+ * MenuAlloc   [$383c8, original module m38396]
  * called from: EclVerticalMenu, TempleHealMenu
  */
-void FUN_383c8(WORD p1,UBYTE *p2)
+void MenuAlloc(WORD p1,UBYTE *p2)
 
 {
   WORD iVar1;
@@ -78,10 +78,10 @@ void FUN_383c8(WORD p1,UBYTE *p2)
 }
 
 /*
- * FUN_38438   [$38438, original module m38396]
- * called from: ChooseCoinType, EclVerticalMenu, FUN_10ef6, FUN_37432, FUN_450f2, FUN_4ca76, TakeMoney, TempleHealMenu ...
+ * MenuFree   [$38438, original module m38396]
+ * called from: ChooseCoinType, DualClassMenu, EclVerticalMenu, FUN_37432, ShowPartySpellEffects, SpellListMenu, TakeMoney, TempleHealMenu ...
  */
-void FUN_38438(UBYTE *p1)
+void MenuFree(UBYTE *p1)
 
 {
   LONG lVar1;
@@ -175,10 +175,10 @@ LONG FUN_384e2(WORD p1,WORD p2)
 }
 
 /*
- * FUN_3854a   [$3854a, original module m38396]
- * called from: FUN_38a84
+ * SplitMenuWords   [$3854a, original module m38396]
+ * called from: PrepareMenuBar
  */
-WORD FUN_3854a(UBYTE *p1,UBYTE *p2)
+WORD SplitMenuWords(UBYTE *p1,UBYTE *p2)
 
 {
   UBYTE bVar1;
@@ -205,7 +205,7 @@ WORD FUN_3854a(UBYTE *p1,UBYTE *p2)
         if (*p1 == '@') {
           bVar1 = true;
         }
-      } while (((*p1 != '\0') && (cVar3 = FUN_55c96((WORD)(BYTE)*p1), cVar3 == '\0')) &&
+      } while (((*p1 != '\0') && (cVar3 = IsUpperCase((WORD)(BYTE)*p1), cVar3 == '\0')) &&
               (((BYTE)*p1 < '0' || ('9' < (BYTE)*p1))));
       if (bVar1) {
         DAT_74f85 = (UBYTE)iVar4;
@@ -225,7 +225,7 @@ WORD FUN_3854a(UBYTE *p1,UBYTE *p2)
 
 /*
  * FUN_386a4   [$386a4, original module m38396]
- * called from: FUN_38a84, ListMenu
+ * called from: ListMenu, PrepareMenuBar
  */
 void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
 
@@ -279,7 +279,7 @@ void FUN_38796(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_38a7c   [$38a7c, original module m38396]
- * called from: ClearStatusLine, FUN_1cada, FUN_1ce06, FUN_1d5a8, FUN_1e6c4, FUN_1f6ca, FUN_278cc, FUN_38276 ...
+ * called from: ChooseIconBody, ChooseIconHead, ClearStatusLine, DrawCombatFrame, DrawPlainFrame, FUN_1e6c4, FUN_278cc, FUN_38276 ...
  */
 void FUN_38a7c(void)
 
@@ -290,7 +290,7 @@ void FUN_38a7c(void)
 
 /*
  * FUN_38b72   [$38b72, original module m38396]
- * called from: FUN_38a84, FUN_38e8e, FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39734, FUN_39834 ...
+ * called from: FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39734, FUN_39834, PrepareMenuBar, WaitContinue ...
  */
 void FUN_38b72(WORD p1)
 
@@ -301,7 +301,7 @@ void FUN_38b72(WORD p1)
 
 /*
  * FUN_38b7a   [$38b7a, original module m38396]
- * called from: FUN_38e8e
+ * called from: WaitMenuChoice
  */
 WORD FUN_38b7a(void)
 
@@ -310,10 +310,10 @@ WORD FUN_38b7a(void)
 }
 
 /*
- * FUN_38b80   [$38b80, original module m38396]
- * called from: FUN_38a84
+ * BuildMenuHotkeys   [$38b80, original module m38396]
+ * called from: PrepareMenuBar
  */
-void FUN_38b80(UBYTE *p1)
+void BuildMenuHotkeys(UBYTE *p1)
 
 {
   WORD sVar2;
@@ -336,7 +336,7 @@ void FUN_38b80(UBYTE *p1)
         uVar3 = StrLength((LONG)&DAT_74f34);
         if ((*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == ' ') ||
            (*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == '@')) {
-          FUN_3d2ae(&DAT_74f34,uVar3 & 0xff,1);
+          DeleteChars(&DAT_74f34,uVar3 & 0xff,1);
         }
         return;
       }
@@ -352,7 +352,7 @@ void FUN_38b80(UBYTE *p1)
         if ((('@' < (BYTE)p1[(WORD)(UWORD)bVar5]) && ((BYTE)p1[(WORD)(UWORD)bVar5] < '[')) &&
            (((BYTE)p1[(WORD)(UWORD)bVar5] < '0' || ('9' < (BYTE)p1[(WORD)(UWORD)bVar5])))) break;
       } while (bVar5 < (UBYTE)sVar2);
-      lVar1 = FUN_3d0d0((LONG)p1,bVar4 + 1,(UWORD)bVar5 - (UWORD)bVar4);
+      lVar1 = SubString((LONG)p1,bVar4 + 1,(UWORD)bVar5 - (UWORD)bVar4);
       strcpy((LONG)auStack_55,lVar1);
       lVar1 = FormatText((LONG)LAB_38ce7 /* "%s%s" */,&DAT_74f34,auStack_55);
       strcpy((LONG)&DAT_74f34,lVar1);

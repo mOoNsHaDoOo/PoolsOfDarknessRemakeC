@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_28750
+	xdef	_ApplyWeaponStats
 	xdef	_LAB_28c96
 	xdef	_LAB_28c9c
 	xdef	_LAB_28ca2
@@ -16,13 +16,13 @@
 	xdef	_LAB_28cb6
 	xdef	_LAB_28cb9
 	xref	_FUN_28748
-	xref	_FUN_2888c
-	xref	_FUN_288f6
-	xref	_FUN_289d6
+	xref	_ApplyArmorMovement
+	xref	_ApplyItemProtection
+	xref	_ApplyEncumbranceMovement
 	xref	_PrintItemName
-	xref	_FUN_297a2
-	xref	_FUN_29894
-	xref	_FUN_29914
+	xref	_DexterityMissileBonus
+	xref	_StrengthHitBonus
+	xref	_StrengthDamageBonus
 	xref	_ItemTypes
 
 	section	text,code
@@ -30,11 +30,11 @@
 ; _FUN_28748 [$28748-$28750] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_28750   [$28750]
+; _ApplyWeaponStats   [$28750]
 ; called from: _RecalcStats
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_28750:
+_ApplyWeaponStats:
 	movem.l	d2-d3/a2-a3,-(sp)
 	movea.l	20(sp),a2
 	movea.l	12(a2),a3
@@ -49,7 +49,7 @@ _FUN_28750:
 	btst	#1,14(a0,d0.l)
 	beq.w	_LAB_28794
 	move.l	a2,-(sp)
-	jsr	_FUN_297a2
+	jsr	_DexterityMissileBonus
 	ext.w	d0
 	moveq	#0,d1
 	move.b	390(a2),d1
@@ -69,14 +69,14 @@ _LAB_28794:
 	btst	#2,14(a0,d0.l)
 	beq.w	_LAB_287da
 	move.l	a2,-(sp)
-	jsr	_FUN_29894
+	jsr	_StrengthHitBonus
 	ext.w	d0
 	moveq	#0,d1
 	move.b	390(a2),d1
 	add.w	d1,d0
 	move.b	d0,390(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_29914
+	jsr	_StrengthDamageBonus
 	add.b	399(a2),d0
 	move.b	d0,399(a2)
 	addq.w	#8,sp
@@ -144,11 +144,11 @@ _LAB_28886:
 	movem.l	(sp)+,d2-d3/a2-a3
 	rts
 
-; _FUN_2888c [$2888c-$288f6] is implemented in C (src/)
+; _ApplyArmorMovement [$2888c-$288f6] is implemented in C (src/)
 
-; _FUN_288f6 [$288f6-$289d6] is implemented in C (src/)
+; _ApplyItemProtection [$288f6-$289d6] is implemented in C (src/)
 
-; _FUN_289d6 [$289d6-$28a28] is implemented in C (src/)
+; _ApplyEncumbranceMovement [$289d6-$28a28] is implemented in C (src/)
 
 ; _PrintItemName [$28a28-$28c96] is implemented in C (src/)
 _LAB_28c96:

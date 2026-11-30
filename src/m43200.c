@@ -5,21 +5,21 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
+extern Player * volatile FirstSpellTarget;
 
 /*
- * FUN_43200   [$43200, original module m43200]
+ * SpellResurrection   [$43200, original module m43200]
  * called from: FUN_44d32
  */
-void FUN_43200(void)
+void SpellResurrection(void)
 
 {
   Player *p1;
   
-  p1 = DAT_757f2;
-  if (((DAT_757f2->status == 6) && (DAT_757f2->ability[AB_CON].base != 0)) &&
-     ('\0' < (BYTE)DAT_757f2->race)) {
-    RemoveEffect(DAT_757f2,EF_POISONED,(Player *)0x0);
+  p1 = FirstSpellTarget;
+  if (((FirstSpellTarget->status == 6) && (FirstSpellTarget->ability[AB_CON].base != 0)) &&
+     ('\0' < (BYTE)FirstSpellTarget->race)) {
+    RemoveEffect(FirstSpellTarget,EF_POISONED,(Player *)0x0);
     p1->status = 0;
     p1->active = 1;
     p1->hp = p1->hp_max;

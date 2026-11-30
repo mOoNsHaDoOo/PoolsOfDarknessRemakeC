@@ -10,10 +10,10 @@ extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_7791c;
 
 /*
- * FUN_24c8a   [$24c8a, original module m24c8a]
- * called from: FUN_24ccc, FUN_25162, FUN_253be, FUN_25402, FUN_25920, FUN_25958, FUN_25990
+ * CurrentWeaponItem   [$24c8a, original module m24c8a]
+ * called from: EffectHalveDamageBelowPlus3, EffectHalveDamageBelowPlus4, EffectNeedsMagicWeapon, FUN_253be, FUN_25402, FUN_25990, ProtNormalMissilesEffect
  */
-LONG FUN_24c8a(Player *p1)
+LONG CurrentWeaponItem(Player *p1)
 
 {
   BYTE cVar1;
@@ -21,7 +21,7 @@ LONG FUN_24c8a(Player *p1)
   
   local_8 = (Item *)0x0;
   if (p1->readied[0] != (Item *)0x0) {
-    cVar1 = FUN_2b132(p1,(UBYTE *)&local_8);
+    cVar1 = GetAmmunition(p1,(UBYTE *)&local_8);
     if ((cVar1 == '\0') || (local_8 == (Item *)0x0)) {
       local_8 = p1->readied[0];
     }
@@ -30,26 +30,26 @@ LONG FUN_24c8a(Player *p1)
 }
 
 /*
- * FUN_24ccc   [$24ccc, original module m24c8a]
- * called from: FUN_26a40
+ * ProtNormalMissilesEffect   [$24ccc, original module m24c8a]
+ * called from: InstallEffectHandlers
  */
-void FUN_24ccc(Player *p1,WORD p2,WORD p3,WORD p4)
+void ProtNormalMissilesEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   LONG lVar1;
   
-  if ((((BYTE)p4 == '\0') && (lVar1 = FUN_24c8a(CurrentPlayer), lVar1 != 0)) &&
-     (lVar1 = FUN_24c8a(CurrentPlayer), *(BYTE *)(lVar1 + 0x33) == '\0')) {
-    FUN_24c12(p1,100);
+  if ((((BYTE)p4 == '\0') && (lVar1 = CurrentWeaponItem(CurrentPlayer), lVar1 != 0)) &&
+     (lVar1 = CurrentWeaponItem(CurrentPlayer), *(BYTE *)(lVar1 + 0x33) == '\0')) {
+    AvoidMissile(p1,100);
   }
   return;
 }
 
 /*
- * FUN_24d00   [$24d00, original module m24c8a]
- * called from: FUN_26a40
+ * SlowEffect   [$24d00, original module m24c8a]
+ * called from: InstallEffectHandlers
  */
-void FUN_24d00(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void SlowEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -60,10 +60,10 @@ void FUN_24d00(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_24d2a   [$24d2a, original module m24c8a]
- * called from: FUN_26a40
+ * StrengthDrainEffect   [$24d2a, original module m24c8a]
+ * called from: InstallEffectHandlers
  */
-void FUN_24d2a(Player *p1,UBYTE *p2)
+void StrengthDrainEffect(Player *p1,UBYTE *p2)
 
 {
   UBYTE *pbVar1;

@@ -5,26 +5,26 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_43534[];
 
 /*
- * FUN_43482   [$43482, original module m43482]
+ * SpellDisintegrate   [$43482, original module m43482]
  * called from: FUN_44d32
  */
-void FUN_43482(void)
+void SpellDisintegrate(void)
 
 {
   BYTE cVar1;
   Player *local_8;
   
-  DAT_76ad2 = 0x48;
-  local_8 = DAT_757f2;
-  DAT_76ad0 = 0xff;
+  DamageType = 0x48;
+  local_8 = FirstSpellTarget;
+  DamageAmount = 0xff;
   TriggerEvent(9,(UBYTE *)&local_8);
-  if (DAT_76ad0 == 0) {
+  if (DamageAmount == 0) {
     PlayerMessage(local_8,"is unaffected",10,1);
   }
   else {
@@ -32,7 +32,7 @@ void FUN_43482(void)
     if (cVar1 == '\0') {
       KnockOut(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
       while (local_8->items != (Item *)0x0) {
-        FUN_29a92(local_8,local_8->items->name);
+        DestroyItem(local_8,local_8->items->name);
       }
     }
     else {

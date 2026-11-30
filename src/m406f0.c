@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far UBYTE LAB_40724;
 
 /*
- * FUN_406f0   [$406f0, original module m406f0]
+ * SpellBurningHands   [$406f0, original module m406f0]
  * called from: FUN_44b98
  */
-void FUN_406f0(void)
+void SpellBurningHands(void)
 
 {
   UBYTE bVar1;
@@ -21,7 +21,7 @@ void FUN_406f0(void)
   
   p6 = &LAB_40724;
   p5 = 9;
-  bVar1 = FUN_2aad2((UWORD)DAT_758e2,0);
-  FUN_45e88((UWORD)DAT_758e2,0,0,(UWORD)bVar1,p5,(LONG)p6);
+  bVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,(UWORD)bVar1,p5,(LONG)p6);
   return;
 }

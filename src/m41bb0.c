@@ -5,33 +5,33 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
-extern volatile UWORD DAT_76ad2;
+extern volatile UWORD DamageType;
 
 /*
- * FUN_41ecc   [$41ecc, original module m41bb0]
+ * SpellLightningBolt   [$41ecc, original module m41bb0]
  * called from: FUN_44d32
  */
-void FUN_41ecc(void)
+void SpellLightningBolt(void)
 
 {
   UBYTE bVar1;
   WORD sVar2;
   
-  DAT_76ad2 = 0xc;
+  DamageType = 0xc;
   sVar2 = 6;
-  bVar1 = FUN_2aad2((UWORD)DAT_758e2,0);
-  sVar2 = FUN_22f82((UWORD)bVar1,sVar2);
-  FUN_41bb0(7,sVar2,1);
+  bVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  sVar2 = RollDamageDice((UWORD)bVar1,sVar2);
+  LightningBoltPath(7,sVar2,1);
   return;
 }
 
 /*
- * FUN_41f0e   [$41f0e, original module m41bb0]
+ * SpellSlow   [$41f0e, original module m41bb0]
  * called from: FUN_44d32
  */
-void FUN_41f0e(void)
+void SpellSlow(void)
 
 {
   BYTE cVar1;
@@ -39,6 +39,6 @@ void FUN_41f0e(void)
   
   p3 = "is Slowed";
   cVar1 = IsPartySide(CurrentPlayer);
-  FUN_41aaa(0x27,(WORD)cVar1,(LONG)p3);
+  CounterEffectOnSide(0x27,(WORD)cVar1,(LONG)p3);
   return;
 }

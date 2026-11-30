@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_ShopBuyMenu
-	xdef	_FUN_3f3a0
+	xdef	_AddItemToPlayer
 	xref	_ALV_701b6
 	xref	_ALV_701e6
 	xref	_ALV_7021c
@@ -26,7 +26,7 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_DAT_757b0
-	xref	_DAT_76c4c
+	xref	_TreasureItems
 
 	section	text,code
 
@@ -39,7 +39,7 @@ _ShopBuyMenu:
 	link.w	a5,#$ffd0
 	movem.l	d2-d5/a2-a3,-(sp)
 	move.l	16(a5),d5
-	movea.l	_DAT_76c4c(a4),a2
+	movea.l	_TreasureItems(a4),a2
 _LAB_3f1d6:
 	move.l	a2,d0
 	beq.w	_LAB_3f320
@@ -178,7 +178,7 @@ _LAB_3f308:
 	addq.w	#8,sp
 	bra.w	_LAB_3f1d6
 _LAB_3f320:
-	movea.l	_DAT_76c4c(a4),a3
+	movea.l	_TreasureItems(a4),a3
 	clr.b	_DAT_757b0(a4)
 	move.w	#1,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
@@ -200,7 +200,7 @@ _LAB_3f320:
 	movea.l	d5,a0
 	movea.l	12(a5),a1
 	move.l	(a0),(a1)
-	movea.l	_DAT_76c4c(a4),a2
+	movea.l	_TreasureItems(a4),a2
 	lea	38(sp),sp
 _LAB_3f374:
 	move.l	a2,d0
@@ -225,11 +225,11 @@ _LAB_3f39d:
 	dc.b	$25,$64,$00
 
 ;----------------------------------------------------------------------
-; _FUN_3f3a0   [$3f3a0]
-; called from: _FUN_3e4d4, _ShopBuyItem
+; _AddItemToPlayer   [$3f3a0]
+; called from: _PickUpItems, _ShopBuyItem
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_3f3a0:
+_AddItemToPlayer:
 	movem.l	d2-d3/a2-a3,-(sp)
 	movea.l	20(sp),a3
 	move.l	24(sp),d3
@@ -251,7 +251,7 @@ _LAB_3f3da:
 	move.l	a3,-(sp)
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_703fc(a4)                     ; far call -> _FUN_339c6
+	jsr	_ALV_703fc(a4)                     ; far call -> _CannotCarry
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_3f402
@@ -303,7 +303,7 @@ _LAB_3f45e:
 	tst.b	58(a3)
 	bls.w	_LAB_3f46c
 	move.l	d2,-(sp)
-	jsr	_ALV_703f0(a4)                     ; far call -> _FUN_3264e
+	jsr	_ALV_703f0(a4)                     ; far call -> _JoinItems
 	addq.w	#4,sp
 _LAB_3f46c:
 	move.l	_CurrentPlayer(a4),-(sp)

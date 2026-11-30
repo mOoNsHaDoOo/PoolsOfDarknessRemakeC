@@ -8,16 +8,16 @@
 extern Player * volatile ActionTarget;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 
 /*
- * FUN_26128   [$26128, original module m26128]
- * called from: FUN_26a40
+ * EffectDrainOneLevel   [$26128, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_26128(UBYTE *p1)
+void EffectDrainOneLevel(UBYTE *p1)
 
 {
   if (GameMode == 5) {
@@ -27,10 +27,10 @@ void FUN_26128(UBYTE *p1)
 }
 
 /*
- * FUN_26148   [$26148, original module m26128]
- * called from: FUN_26a40
+ * EffectDrainTwoLevels   [$26148, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_26148(UBYTE *p1)
+void EffectDrainTwoLevels(UBYTE *p1)
 
 {
   if (GameMode == 5) {
@@ -40,19 +40,19 @@ void FUN_26148(UBYTE *p1)
 }
 
 /*
- * FUN_26168   [$26168, original module m26128]
- * called from: FUN_26a40
+ * EffectNeedsPlus1Weapon   [$26168, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_26168(void)
+void EffectNeedsPlus1Weapon(void)
 
 {
-  FUN_25162(1);
+  EffectNeedsMagicWeapon(1);
   return;
 }
 
 /*
  * FUN_26174   [$26174, original module m26128]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_26174(UBYTE *p1)
 
@@ -65,41 +65,41 @@ void FUN_26174(UBYTE *p1)
   
   if ((GameMode == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
-    DAT_76ad2 = 9;
+    DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;
     p3 = 2;
-    p2 = FUN_22f82(4,6);
+    p2 = RollDamageDice(4,6);
     DamagePlayer(p1_00,p2,p3,p4);
   }
   return;
 }
 
 /*
- * FUN_261cc   [$261cc, original module m26128]
- * called from: FUN_26a40
+ * EffectRangerGiantDamage   [$261cc, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_261cc(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectRangerGiantDamage(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
   
   if ((BYTE)p4 == '\0') {
     ActionTarget = p1->turn->target;
-    bVar1 = FUN_2a994(p1,ActionTarget);
+    bVar1 = CombatantDistance(p1,ActionTarget);
     if ((bVar1 < 2) && ((ActionTarget->creature_flags & 8) != 0)) {
       bVar1 = ClassLevel(p1,4);
-      DAT_76ad0 = (UWORD)bVar1 + DAT_76ad0;
+      DamageAmount = (UWORD)bVar1 + DamageAmount;
     }
   }
   return;
 }
 
 /*
- * FUN_26224   [$26224, original module m26128]
- * called from: FUN_26a40
+ * EffectStunned   [$26224, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_26224(Player *p1)
+void EffectStunned(Player *p1)
 
 {
   ResetCombatTurn(p1);
@@ -108,7 +108,7 @@ void FUN_26224(Player *p1)
 
 /*
  * CharmEffect   [$26230, original module m26128]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void CharmEffect(Player *p1,UBYTE *p2,WORD p3)
 
@@ -153,7 +153,7 @@ void CharmEffect(Player *p1,UBYTE *p2,WORD p3)
 
 /*
  * FUN_262f6   [$262f6, original module m26128]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_262f6(UBYTE *p1)
 
@@ -166,21 +166,21 @@ void FUN_262f6(UBYTE *p1)
   
   if ((GameMode == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
-    DAT_76ad2 = 9;
+    DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;
     p3 = 2;
-    p2 = FUN_22f82(2,6);
+    p2 = RollDamageDice(2,6);
     DamagePlayer(p1_00,p2,p3,p4);
   }
   return;
 }
 
 /*
- * FUN_2634e   [$2634e, original module m26128]
- * called from: FUN_26a40
+ * EffectPaladinCureUses   [$2634e, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_2634e(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectPaladinCureUses(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -193,10 +193,10 @@ void FUN_2634e(Player *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_2637e   [$2637e, original module m26128]
- * called from: FUN_26a40
+ * EffectFrightenedEnd   [$2637e, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_2637e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void EffectFrightenedEnd(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 != '\0')) {
@@ -210,10 +210,10 @@ void FUN_2637e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_263b2   [$263b2, original module m26128]
- * called from: FUN_26a40
+ * EffectZapAttackers   [$263b2, original module m26128]
+ * called from: InstallEffectHandlers
  */
-void FUN_263b2(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectZapAttackers(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD iVar1;
@@ -221,14 +221,14 @@ void FUN_263b2(Player *p1,WORD p2,WORD p3,WORD p4)
   UBYTE bVar3;
   
   if ((((BYTE)p4 == '\0') &&
-      (bVar3 = FUN_2a994(CurrentPlayer,p1), uVar2 = DAT_76ad2, iVar1 = DAT_76ad0,
-      DAT_76ad0 = iVar1, DAT_76ad2 = uVar2, bVar3 < 2)) &&
-     (DAT_76ad0 = DAT_76ad0 * 2, 0 < DAT_76ad0)) {
-    DAT_76ad2 = 8;
+      (bVar3 = CombatantDistance(CurrentPlayer,p1), uVar2 = DamageType, iVar1 = DamageAmount,
+      DamageAmount = iVar1, DamageType = uVar2, bVar3 < 2)) &&
+     (DamageAmount = DamageAmount * 2, 0 < DamageAmount)) {
+    DamageType = 8;
     PlayerMessage(CurrentPlayer,"gets zapped",10,1);
-    DamagePlayer(CurrentPlayer,DAT_76ad0,0,0);
-    DAT_76ad0 = iVar1;
-    DAT_76ad2 = uVar2;
+    DamagePlayer(CurrentPlayer,DamageAmount,0,0);
+    DamageAmount = iVar1;
+    DamageType = uVar2;
   }
   return;
 }

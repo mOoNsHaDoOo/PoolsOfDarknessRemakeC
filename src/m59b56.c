@@ -32,7 +32,7 @@ extern volatile WORD DAT_77f8e;
 
 /*
  * StartInput   [$59b56, original module m59b56]
- * called from: FUN_4e220
+ * called from: InitSystem
  */
 void StartInput(void)
 
@@ -45,7 +45,7 @@ void StartInput(void)
 
 /*
  * HidePointer   [$59bca, original module m59b56]
- * called from: FUN_2f7ec, FUN_39d90, FUN_4e6aa, FUN_59c0a, OpenInput, PlayTitleIntro
+ * called from: FUN_59c0a, InputString, OpenInput, PlayFinale, PlayTitleIntro, SelectModifyField
  */
 void HidePointer(void)
 
@@ -70,7 +70,7 @@ void FUN_59c0a(void)
 
 /*
  * ShowPointer   [$59c0e, original module m59b56]
- * called from: FUN_273d8, FUN_2f7ec, FUN_308c6, FUN_39d90, FUN_4e6aa, PlayTitleIntro
+ * called from: GameMain, InputString, PlayFinale, PlayTitleIntro, SelectModifyField, ShowTitlePictures
  */
 void ShowPointer(void)
 
@@ -96,7 +96,7 @@ void FUN_59c64(void)
 
 /*
  * FUN_59d18   [$59d18, original module m59b56]
- * called from: FUN_34a82, FUN_56ed0
+ * called from: FUN_56ed0, ListBoxClick
  */
 BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
 

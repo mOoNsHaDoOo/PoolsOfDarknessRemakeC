@@ -5,28 +5,28 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile BYTE DAT_76c52;
+extern Player * volatile FirstSpellTarget;
+extern volatile BYTE SpellTargetCount;
 
 /*
- * FUN_40964   [$40964, original module m40964]
+ * SpellReduce   [$40964, original module m40964]
  * called from: FUN_44b98
  */
-void FUN_40964(void)
+void SpellReduce(void)
 
 {
   Player *p1;
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  p1 = DAT_757f2;
-  if ((DAT_757f2 != (Player *)0x0) && (DAT_76c52 != '\0')) {
-    cVar1 = SavingThrow(DAT_757f2,4,0);
+  p1 = FirstSpellTarget;
+  if ((FirstSpellTarget != (Player *)0x0) && (SpellTargetCount != '\0')) {
+    cVar1 = SavingThrow(FirstSpellTarget,4,0);
     if (cVar1 == '\0') {
       cVar1 = FindEffect(p1,EF_ENLARGED,auStack_8);
       if (cVar1 != '\0') {
         RemoveEffect(p1,EF_ENLARGED,(Player *)0x0);
-        FUN_233ac(p1,0);
+        RecomputeStat(p1,0);
         PlayerMessage(p1,"has been reduced",10,1);
       }
     }

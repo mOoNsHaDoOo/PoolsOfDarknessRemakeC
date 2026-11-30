@@ -5,25 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_76c52;
 extern __far BYTE LAB_432a4[];
+extern volatile BYTE SpellTargetCount;
 
 /*
- * FUN_43264   [$43264, original module m43264]
+ * SpellHoldAnimal   [$43264, original module m43264]
  * called from: FUN_44d32
  */
-void FUN_43264(void)
+void SpellHoldAnimal(void)
 
 {
   BYTE cVar1;
   
-  if (DAT_76c52 == 1) {
+  if (SpellTargetCount == 1) {
     cVar1 = -4;
   }
-  else if (DAT_76c52 == 2) {
+  else if (SpellTargetCount == 2) {
     cVar1 = -2;
   }
-  else if (DAT_76c52 == 3) {
+  else if (SpellTargetCount == 3) {
     cVar1 = -1;
   }
   else {

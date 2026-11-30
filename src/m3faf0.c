@@ -12,7 +12,7 @@ extern UBYTE * volatile DAT_74ff8;
 
 /*
  * PlaySound   [$3faf0, original module m3faf0]
- * called from: AffectSpellTargets, BreathLightning, CastSpell, CombatStep, CombatantFalls, EclParlay, FUN_273d8, FUN_2b6c6 ...
+ * called from: AffectSpellTargets, AnimateSpellBurst, BreathLightning, CastSpell, CombatStep, CombatantFalls, EclParlay, GameMain ...
  */
 void PlaySound(WORD p1)
 
@@ -22,30 +22,30 @@ void PlaySound(WORD p1)
   
   if (((UWORD)p1 < 0x16) || (p1 == 0xff)) {
     if (p1 != 2) {
-      FUN_3fa40();
+      ResumeMusic();
     }
     if (p1 == 0) {
-      cVar1 = FUN_572a6();
+      cVar1 = SoundEnabled();
       if (cVar1 != '\0') {
         FUN_3fd10();
       }
     }
     else if (p1 == 1) {
-      cVar1 = FUN_572a6();
+      cVar1 = SoundEnabled();
       if (cVar1 == '\0') {
         FUN_3fd10();
       }
     }
     else if (p1 == 2) {
       if ((DAT_74ff7 == '\0') || (DAT_74ff6 == '\0')) {
-        while (cVar1 = FUN_4f008(), cVar1 != '\0') {
-          FUN_4f05e();
+        while (cVar1 = MusicVoicesActive(), cVar1 != '\0') {
+          UpdateMusic();
         }
       }
       else {
         do {
         } while ((DAT_747a0 & 1) != 0);
-        FUN_3fa40();
+        ResumeMusic();
       }
       SoundStopAll();
     }
@@ -53,14 +53,14 @@ void PlaySound(WORD p1)
               ((p1 == 8 || ((p1 == 9 || (p1 == 10)))))) || (p1 == 0xb)) ||
             ((p1 == 0xc || (p1 == 0xd)))) {
       p2 = (Player *)GlibEntryAddr(DAT_74ff8,p1 + -3);
-      FUN_57648(1,p2);
+      PlaySampleTimes(1,p2);
     }
     else if ((((p1 == 0xe) || (p1 == 0xf)) || (p1 == 0x10)) ||
             (((p1 == 0x11 || (p1 == 0x12)) || ((p1 == 0x13 || ((p1 == 0x14 || (p1 == 0x15)))))))) {
       FUN_3fa6c(p1 + -0xe);
     }
     else if (p1 == 0xff) {
-      FUN_4efdc();
+      StopMusic();
     }
   }
   return;

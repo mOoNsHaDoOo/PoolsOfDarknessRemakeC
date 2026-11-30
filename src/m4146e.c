@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
+extern Player * volatile FirstSpellTarget;
 
 /*
- * FUN_4146e   [$4146e, original module m4146e]
+ * SpellCureBlindness   [$4146e, original module m4146e]
  * called from: FUN_44b98
  */
-void FUN_4146e(void)
+void SpellCureBlindness(void)
 
 {
   BYTE cVar1;
   
-  cVar1 = CureEffect(DAT_757f2,EF_BLIND);
+  cVar1 = CureEffect(FirstSpellTarget,EF_BLIND);
   if (cVar1 != '\0') {
-    ShowCombatHit(DAT_757f2,1,"can see");
+    ShowCombatHit(FirstSpellTarget,1,"can see");
   }
   return;
 }

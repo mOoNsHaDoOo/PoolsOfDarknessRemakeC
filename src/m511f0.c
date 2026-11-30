@@ -7,30 +7,30 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG DAT_752b2;
 extern volatile LONG DAT_752b6;
-extern volatile WORD DAT_752ba;
 extern volatile UBYTE DAT_752bc;
 extern volatile UBYTE DAT_752bd;
 extern __far BYTE LAB_5169e[];
 extern __far BYTE LAB_516ba[];
+extern volatile WORD ResourceGroupCount;
 extern volatile UBYTE ResourceIndex;
 extern volatile ULONG ResourceTable;
 
 /*
- * FUN_511f0   [$511f0, original module m511f0]
- * called from: FUN_50f04, FUN_51328
+ * GrowLastGroup   [$511f0, original module m511f0]
+ * called from: AppendToLastGroup, ReadFileIntoGroup
  */
-BYTE FUN_511f0(LONG p1)
+BYTE GrowLastGroup(LONG p1)
 
 {
   BYTE cVar2;
   LONG lVar1;
   
-  cVar2 = FUN_51194(p1);
+  cVar2 = EnsureFarMemory(p1);
   if (cVar2 == '\0') {
     cVar2 = '\0';
   }
   else {
-    (&ResourceTable)[DAT_752ba] = (&ResourceTable)[DAT_752ba] + p1;
+    (&ResourceTable)[ResourceGroupCount] = (&ResourceTable)[ResourceGroupCount] + p1;
     lVar1 = ResourceSize(-1);
     if (lVar1 < DAT_752b2) {
       DAT_752b2 = ResourceSize(-1);
@@ -41,29 +41,29 @@ BYTE FUN_511f0(LONG p1)
 }
 
 /*
- * FUN_5124e   [$5124e, original module m511f0]
- * called from: FUN_2c020, FUN_519c2
+ * DropLastGroup   [$5124e, original module m511f0]
+ * called from: FUN_2c020, ReadGlibIntoGroup
  */
-void FUN_5124e(void)
+void DropLastGroup(void)
 
 {
   WORD iVar1;
   
-  DAT_752ba = DAT_752ba + -1;
+  ResourceGroupCount = ResourceGroupCount + -1;
   iVar1 = 0;
   do {
-    if ((BYTE)(&ResourceIndex)[iVar1] == DAT_752ba) {
+    if ((BYTE)(&ResourceIndex)[iVar1] == ResourceGroupCount) {
       (&ResourceIndex)[iVar1] = 0xff;
     }
     iVar1++;
   } while (iVar1 < 0x30);
-  MoveMem(&DAT_752bd,&DAT_752bc,DAT_752ba);
+  MoveMem(&DAT_752bd,&DAT_752bc,ResourceGroupCount);
   return;
 }
 
 /*
  * FreeResource   [$51294, original module m511f0]
- * called from: FUN_2c020, FUN_4892e, FreePicture, LoadDataFile, LoadFrame
+ * called from: FUN_2c020, FreePicture, LoadDataFile, LoadFrame, QuitGame
  */
 WORD FreeResource(WORD p1)
 
@@ -73,23 +73,23 @@ WORD FreeResource(WORD p1)
 }
 
 /*
- * FUN_51318   [$51318, original module m511f0]
- * called from: FUN_513ea
+ * ReadRestIntoGroup   [$51318, original module m511f0]
+ * called from: LoadResourceFile
  */
-WORD FUN_51318(WORD p1)
+WORD ReadRestIntoGroup(WORD p1)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_51328(p1,-1);
+  cVar1 = ReadFileIntoGroup(p1,-1);
   return (WORD)cVar1;
 }
 
 /*
- * FUN_51328   [$51328, original module m511f0]
- * called from: FUN_51318, FUN_519c2
+ * ReadFileIntoGroup   [$51328, original module m511f0]
+ * called from: ReadGlibIntoGroup, ReadRestIntoGroup
  */
-BYTE FUN_51328(WORD p1,LONG p2)
+BYTE ReadFileIntoGroup(WORD p1,LONG p2)
 
 {
   LONG lVar1;
@@ -107,37 +107,37 @@ BYTE FUN_51328(WORD p1,LONG p2)
     }
     p2 = lVar2 - lVar1;
   }
-  lVar1 = (&ResourceTable)[DAT_752ba];
-  lVar2 = (&ResourceTable)[DAT_752ba + -1];
-  cVar5 = FUN_511f0(p2 + (WORD)(UWORD)((p2 & 1U) != 0));
+  lVar1 = (&ResourceTable)[ResourceGroupCount];
+  lVar2 = (&ResourceTable)[ResourceGroupCount + -1];
+  cVar5 = GrowLastGroup(p2 + (WORD)(UWORD)((p2 & 1U) != 0));
   if (cVar5 == '\0') {
     bVar6 = false;
   }
   else {
-    uVar4 = FileReadLong(p1,(&ResourceTable)[DAT_752ba + -1] + (lVar1 - lVar2),p2);
+    uVar4 = FileReadLong(p1,(&ResourceTable)[ResourceGroupCount + -1] + (lVar1 - lVar2),p2);
     bVar6 = uVar4 == p2;
   }
   return bVar6;
 }
 
 /*
- * FUN_513ea   [$513ea, original module m511f0]
+ * LoadResourceFile   [$513ea, original module m511f0]
  */
-void FUN_513ea(WORD p1,UBYTE *p2,WORD p3)
+void LoadResourceFile(WORD p1,UBYTE *p2,WORD p3)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_50d58((LONG)p2,p3);
+  cVar1 = SetupResourceGroup((LONG)p2,p3);
   if (cVar1 == '\0') {
-    LoadFromDisk((WORD)(BYTE)p1,p2,0,FUN_51318);
+    LoadFromDisk((WORD)(BYTE)p1,p2,0,ReadRestIntoGroup);
   }
   return;
 }
 
 /*
  * ResourceAddr   [$51420, original module m511f0]
- * called from: DrawResourcePicture, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c6f0, FUN_2c76c, FUN_2c7e4, FUN_2c804 ...
+ * called from: CopyGlibEntry, DrawResourcePicture, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c6f0, FUN_2c76c, FUN_2c7e4 ...
  */
 LONG ResourceAddr(WORD p1)
 
@@ -148,7 +148,7 @@ LONG ResourceAddr(WORD p1)
 
 /*
  * ResourceSize   [$5144c, original module m511f0]
- * called from: FUN_50f72, FUN_511f0, FUN_514fc, FUN_519c2, LoadDataFile, ResourceShift, SetCurrentPicture
+ * called from: DumpResourceGroups, GrowLastGroup, LoadDataFile, ReadGlibIntoGroup, ResizeResourceGroup, ResourceShift, SetCurrentPicture
  */
 LONG ResourceSize(WORD p1)
 
@@ -160,8 +160,8 @@ LONG ResourceSize(WORD p1)
   if (p1 < 0) {
     lVar1 = DAT_752b6 - ResourceTable;
     if (p1 != -2) {
-      for (p3 = 0; p3 < DAT_752ba; p3++) {
-        sVar2 = FUN_56968(&ResourceIndex,0x30,p3);
+      for (p3 = 0; p3 < ResourceGroupCount; p3++) {
+        sVar2 = FindByteIndex(&ResourceIndex,0x30,p3);
         if (sVar2 < 0x30) {
           lVar1 = lVar1 - ((&ResourceTable)[p3 + 1] - (&ResourceTable)[p3]);
         }
@@ -180,7 +180,7 @@ LONG ResourceSize(WORD p1)
 
 /*
  * ResourceShift   [$515ea, original module m511f0]
- * called from: FUN_5277e, FUN_528be, FUN_529c6, GlibUnpackEntry
+ * called from: GlibDeleteItem, GlibInsertItem, GlibResizeItem, GlibUnpackEntry
  */
 void ResourceShift(WORD p1,LONG p2,LONG p3)
 
@@ -201,7 +201,7 @@ void ResourceShift(WORD p1,LONG p2,LONG p3)
       }
     }
     else {
-      cVar3 = FUN_51194(p3);
+      cVar3 = EnsureFarMemory(p3);
       if (cVar3 == '\0') {
         return;
       }
@@ -210,7 +210,7 @@ void ResourceShift(WORD p1,LONG p2,LONG p3)
       lVar2 = ResourceAddr(p1);
       FUN_516d2((Player *)((lVar2 + p2) - p3),(Player *)(lVar2 + p2),p3 + (lVar1 - p2));
     }
-    FUN_514fc(p1,p3);
+    ResizeResourceGroup(p1,p3);
     if (0 < p3) {
       lVar2 = ResourceAddr(p1);
       FUN_516d2((Player *)(lVar2 + p2),

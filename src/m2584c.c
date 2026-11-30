@@ -6,16 +6,16 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_72050;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
 extern __far BYTE LAB_25919[];
 
 /*
- * FUN_2584c   [$2584c, original module m2584c]
- * called from: FUN_26a40
+ * EffectMagicalStone   [$2584c, original module m2584c]
+ * called from: InstallEffectHandlers
  */
-void FUN_2584c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectMagicalStone(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -25,18 +25,18 @@ void FUN_2584c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_2585a   [$2585a, original module m2584c]
- * called from: FUN_26a40
+ * EffectFireHeals   [$2585a, original module m2584c]
+ * called from: InstallEffectHandlers
  */
-void FUN_2585a(Player *p1)
+void EffectFireHeals(Player *p1)
 
 {
   UWORD uVar1;
   UBYTE *p2;
   ULONG uVar2;
   
-  if (((DAT_76ad2 & 1) == 0) || ((DAT_76ad2 & 8) == 0)) {
-    if ((DAT_76ad2 & 4) == 0) {
+  if (((DamageType & 1) == 0) || ((DamageType & 8) == 0)) {
+    if ((DamageType & 4) == 0) {
       FUN_23fae(0);
     }
     else {
@@ -49,7 +49,7 @@ void FUN_2585a(Player *p1)
   }
   else {
     PlayerMessage(p1,"Is Healed.",10,1);
-    uVar1 = DAT_76ad0 + (UWORD)p1->hp;
+    uVar1 = DamageAmount + (UWORD)p1->hp;
     if (p1->hp_max < uVar1) {
       p1->hp = p1->hp_max;
     }

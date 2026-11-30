@@ -16,7 +16,7 @@ extern volatile UBYTE DirDY;
 
 /*
  * FUN_48914   [$48914, original module m4890a_1]
- * called from: FUN_273d8, RunEcl
+ * called from: GameMain, RunEcl
  */
 BYTE FUN_48914(void)
 
@@ -70,7 +70,7 @@ void RedrawGroundAt(WORD p1,WORD p2)
 
 /*
  * CenterView   [$49334, original module m4890a_1]
- * called from: AimCursor, AnimateMissile, CenterOnCombatant, CenterViewOnCursor, CombatMove, CombatStep, CombatantFalls, FUN_14190 ...
+ * called from: AimCursor, AimSelectTarget, AnimateMissile, AnimateSpellBurst, CenterOnCombatant, CenterViewOnCursor, CombatMove, CombatStep ...
  */
 void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
 

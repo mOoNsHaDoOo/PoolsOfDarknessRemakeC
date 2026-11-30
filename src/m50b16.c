@@ -8,9 +8,9 @@
 extern __far BYTE LAB_50c04[];
 
 /*
- * FUN_50b16   [$50b16, original module m50b16]
+ * LoadImagePalette   [$50b16, original module m50b16]
  */
-void FUN_50b16(WORD p1,WORD p2)
+void LoadImagePalette(WORD p1,WORD p2)
 
 {
   UBYTE *puVar1;

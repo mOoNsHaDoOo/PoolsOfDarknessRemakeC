@@ -7,7 +7,7 @@
 	xdef	_ShowCharacterSheet
 	xref	_ShowMoney
 	xref	_ShowCombatStats
-	xref	_FUN_312d2
+	xref	_PrintAbilityScore
 	xref	_ALV_701b6
 	xref	_ALV_701ec
 	xref	_ALV_701f8
@@ -30,14 +30,14 @@
 
 ;----------------------------------------------------------------------
 ; _ShowCharacterSheet   [$309c4]
-; called from: $703c2, _CharacterViewMenu, _FUN_1eb3e, _FUN_3b170, _LayOnHands, _PaladinCureDisease, _TradeMoney
+; called from: $703c2, _CharacterViewMenu, _LayOnHands, _ModifyCharacter, _PaladinCureDisease, _RollStartingAge, _TradeMoney
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ShowCharacterSheet:
 	link.w	a5,#$ffae
 	movem.l	d2-d5,-(sp)
 	move.l	_CurrentPlayer(a4),_SheetPlayer(a4)
-	jsr	_ALV_70828(a4)                     ; far call -> _FUN_4dff4
+	jsr	_ALV_70828(a4)                     ; far call -> _DrawCharacterFrame
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
@@ -425,7 +425,7 @@ _LAB_30e22:
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_312d2
+	jsr	_PrintAbilityScore
 	lea	16(sp),sp
 	addq.b	#1,d3
 _LAB_30e50:

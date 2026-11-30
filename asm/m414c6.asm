@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_414c6
+	xref	_SpellCureDisease
 
 	section	text,code
 
-; _FUN_414c6 [$414c6-$414e6] is implemented in C (src/)
+; _SpellCureDisease [$414c6-$414e6] is implemented in C (src/)
 _LAB_414e6:
 	dc.b	'is cured',0
 	dc.b	$00

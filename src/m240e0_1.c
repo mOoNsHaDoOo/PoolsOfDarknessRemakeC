@@ -6,21 +6,21 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UWORD DAT_76ad2;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 
 /*
- * FUN_2428c   [$2428c, original module m240e0_1]
- * called from: FUN_26a40
+ * SlowPoisonEffect   [$2428c, original module m240e0_1]
+ * called from: InstallEffectHandlers
  */
-void FUN_2428c(Player *p1,UBYTE *p2)
+void SlowPoisonEffect(Player *p1,UBYTE *p2)
 
 {
   BYTE cVar1;
   
   cVar1 = FUN_23fd0(p1,0x1a,(UWORD)(UBYTE)p2[4],10);
   if ((cVar1 != '\0') && (1 < p1->hp)) {
-    DAT_76ad2 = 0;
+    DamageType = 0;
     DamagePlayer(p1,1,0,0);
     if (GameMode != 5) {
       PrintPartyRow(p1,(WORD)(p1 == CurrentPlayer));

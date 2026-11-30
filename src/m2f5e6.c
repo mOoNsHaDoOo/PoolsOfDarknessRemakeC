@@ -46,7 +46,7 @@ void EclAddNpc(void)
   
   EclReadOperands(2);
   bVar1 = EclEvalOperand(1);
-  FUN_36856((UWORD)bVar1);
+  AddNpcToParty((UWORD)bVar1);
   bVar1 = EclEvalOperand(2);
   CurrentPlayer->control = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) | 0x80;
   RecalcStats(CurrentPlayer);
@@ -73,8 +73,8 @@ void EclSpell(void)
   bVar2 = false;
   EclReadOperands(3);
   bVar3 = EclEvalOperand(1);
-  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
-  p1_00 = FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
+  p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  p1_00 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   p2 = 1;
   bVar4 = 0;
   pPVar5 = PartyList;
@@ -101,8 +101,8 @@ void EclSpell(void)
   if (!bVar2) {
     p2 = 0xff;
   }
-  FUN_20ae0(p1,p2,(UWORD)DAT_76eac);
-  FUN_20ae0(p1_00,(UWORD)bVar4,(UWORD)DAT_76ead);
+  EclWriteVar(p1,p2,(UWORD)DAT_76eac);
+  EclWriteVar(p1_00,(UWORD)bVar4,(UWORD)DAT_76ead);
   return;
 }
 
@@ -116,7 +116,7 @@ void EclCall(void)
   WORD sVar1;
   
   EclReadOperands(1);
-  sVar1 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  sVar1 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (sVar1 == 1) {
     UpdateAfterMove();
   }
@@ -124,7 +124,7 @@ void EclCall(void)
     StepPosition();
   }
   else if (sVar1 == 3) {
-    FUN_3d83a(3,3,1,(UWORD)DAT_77ab9);
+    DrawPicFrame(3,3,1,(UWORD)DAT_77ab9);
     DAT_77ab9++;
     if (DAT_77ab8 < DAT_77ab9) {
       DAT_77ab9 = DAT_77ab7;
@@ -135,10 +135,10 @@ void EclCall(void)
 }
 
 /*
- * FUN_2f792   [$2f792, original module m2f5e6]
- * called from: EclProgram, FUN_301e4
+ * EclCampMenu   [$2f792, original module m2f5e6]
+ * called from: AdventureLoop, EclProgram
  */
-void FUN_2f792(void)
+void EclCampMenu(void)
 
 {
   BYTE local_5;
@@ -153,94 +153,94 @@ void FUN_2f792(void)
   DAT_76ea2 = 1;
   RedrawView();
   if ((GameVars->unk_022 == 0) || (GameVars->unk_024 == 1)) {
-    FUN_3cfc4();
+    DrawOverlandParty();
   }
   DAT_75b42 = 0;
   return;
 }
 
 /*
- * FUN_2f7ec   [$2f7ec, original module m2f5e6]
+ * PlayFinale   [$2f7ec, original module m2f5e6]
  * called from: EclProgram
  */
-void FUN_2f7ec(void)
+void PlayFinale(void)
 
 {
   LONG lVar1;
   LONG lVar2;
   
-  FUN_27034(5);
+  SwitchDisplayMode(5);
   SetPictureGroup(0x33);
   SelectDrawBuffer(0);
   SetCurrentPicture((UBYTE *)0x0);
   PlaySound(0x10);
   HidePointer();
-  FUN_4e494(0);
-  FUN_3084e((LONG)LAB_2fa58 /* "final" */,1,1,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
+  FillScreenColour(0);
+  ShowFullPicture((LONG)LAB_2fa58 /* "final" */,1,1,1);
+  FillScreenColour(0);
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x90);
-  lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa5e /* "final" */,2,0,1);
-  FUN_4e494(0);
+  lVar1 = GetTicks();
+  ShowFullPicture((LONG)LAB_2fa5e /* "final" */,2,0,1);
+  FillScreenColour(0);
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x48);
-  lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa64 /* "final" */,3,0,1);
-  FUN_4e494(0);
+  lVar1 = GetTicks();
+  ShowFullPicture((LONG)LAB_2fa64 /* "final" */,3,0,1);
+  FillScreenColour(0);
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x48);
-  lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa6a /* "final" */,4,0,1);
-  FUN_4e494(0);
+  lVar1 = GetTicks();
+  ShowFullPicture((LONG)LAB_2fa6a /* "final" */,4,0,1);
+  FillScreenColour(0);
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x48);
-  FUN_3084e((LONG)LAB_2fa70 /* "final" */,5,0,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
+  ShowFullPicture((LONG)LAB_2fa70 /* "final" */,5,0,1);
+  FillScreenColour(0);
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x90);
-  FUN_3084e((LONG)LAB_2fa76 /* "final" */,6,1,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
+  ShowFullPicture((LONG)LAB_2fa76 /* "final" */,6,1,1);
+  FillScreenColour(0);
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x90);
-  lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa7c /* "final" */,7,0,1);
-  FUN_4e494(0);
+  lVar1 = GetTicks();
+  ShowFullPicture((LONG)LAB_2fa7c /* "final" */,7,0,1);
+  FillScreenColour(0);
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x48);
-  FUN_3084e((LONG)LAB_2fa82 /* "final" */,8,0,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
+  ShowFullPicture((LONG)LAB_2fa82 /* "final" */,8,0,1);
+  FillScreenColour(0);
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x90);
-  FUN_3084e((LONG)LAB_2fa88 /* "final" */,9,1,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
+  ShowFullPicture((LONG)LAB_2fa88 /* "final" */,9,1,1);
+  FillScreenColour(0);
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x90);
-  lVar1 = FUN_54424();
-  FUN_3084e((LONG)LAB_2fa8e /* "final" */,10,0,1);
-  FUN_4e494(0);
+  lVar1 = GetTicks();
+  ShowFullPicture((LONG)LAB_2fa8e /* "final" */,10,0,1);
+  FillScreenColour(0);
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x48);
-  FUN_3084e((LONG)LAB_2fa94 /* "final" */,0xb,0,1);
-  FUN_4e494(0);
-  lVar1 = FUN_54424();
+  ShowFullPicture((LONG)LAB_2fa94 /* "final" */,0xb,0,1);
+  FillScreenColour(0);
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 < lVar1 + 0x90);
   ShowPointer();
   RedrawScreen();

@@ -82,7 +82,7 @@ _LAB_27788:
 	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70a92(a4)                     ; far call -> _FUN_5606c
+	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_277aa
@@ -131,12 +131,12 @@ _LAB_277f8:
 	bne.w	_LAB_278a8
 _LAB_27812:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707e0(a4)                     ; far call -> _FUN_4cfd6
+	jsr	_ALV_707e0(a4)                     ; far call -> _IsHuman
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_27834
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707d4(a4)                     ; far call -> _FUN_4ceea
+	jsr	_ALV_707d4(a4)                     ; far call -> _HumanFormerClass
 	cmpi.b	#$11,d0
 	addq.w	#4,sp
 	bne.w	_LAB_27834
@@ -157,16 +157,16 @@ _LAB_2784c:
 	move.w	#$85,d2
 _LAB_27850:
 	move.w	d2,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707e0(a4)                     ; far call -> _FUN_4cfd6
+	jsr	_ALV_707e0(a4)                     ; far call -> _IsHuman
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_27882
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707d4(a4)                     ; far call -> _FUN_4ceea
+	jsr	_ALV_707d4(a4)                     ; far call -> _HumanFormerClass
 	cmpi.b	#$11,d0
 	addq.w	#4,sp
 	bne.w	_LAB_27882

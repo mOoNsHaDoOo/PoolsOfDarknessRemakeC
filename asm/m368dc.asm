@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xdef	_LAB_36b72
-	xref	_FUN_368dc
-	xref	_FUN_36a78
+	xref	_ReadSaveGame
+	xref	_LoadSavedGame
 
 	section	text,code
 
-; _FUN_368dc [$368dc-$36a78] is implemented in C (src/)
+; _ReadSaveGame [$368dc-$36a78] is implemented in C (src/)
 
-; _FUN_36a78 [$36a78-$36b72] is implemented in C (src/)
+; _LoadSavedGame [$36a78-$36b72] is implemented in C (src/)
 _LAB_36b72:
 	dc.b	'CPIC',0
 	dc.b	$00

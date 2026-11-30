@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xref	_FUN_24876
-	xref	_FUN_248b2
+	xref	_BlindnessEffect
+	xref	_DiseaseEffect
 	xref	_ConfusionEffect
 
 	section	text,code
 
-; _FUN_24876 [$24876-$248b2] is implemented in C (src/)
+; _BlindnessEffect [$24876-$248b2] is implemented in C (src/)
 
-; _FUN_248b2 [$248b2-$248f4] is implemented in C (src/)
+; _DiseaseEffect [$248b2-$248f4] is implemented in C (src/)
 
 ; _ConfusionEffect [$248f4-$24b08] is implemented in C (src/)
 _LAB_24b08:

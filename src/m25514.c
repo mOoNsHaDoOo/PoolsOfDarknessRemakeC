@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_76952;
+extern volatile BYTE HitRollValue;
 
 /*
- * FUN_25514   [$25514, original module m25514]
- * called from: FUN_26a40
+ * EffectInvisibleToAnimals   [$25514, original module m25514]
+ * called from: InstallEffectHandlers
  */
-void FUN_25514(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectInvisibleToAnimals(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;
@@ -20,7 +20,7 @@ void FUN_25514(Player *p1,WORD p2,WORD p3,WORD p4)
   if (((BYTE)p4 == '\0') && ((p1->creature_flags & 0x45) != 0)) {
     cVar1 = FindEffect(p1,EF_SEES_INVISIBLE,auStack_8);
     if (cVar1 == '\0') {
-      DAT_76952 = DAT_76952 + -4;
+      HitRollValue = HitRollValue + -4;
     }
   }
   return;

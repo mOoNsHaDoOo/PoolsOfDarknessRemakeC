@@ -28,7 +28,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * LimitSpellsByInt   [$4be16, original module m4be16]
- * called from: ComputeSpellSlots, FUN_4ca76
+ * called from: ComputeSpellSlots, DualClassMenu
  */
 void LimitSpellsByInt(Player *p1)
 
@@ -50,7 +50,7 @@ void LimitSpellsByInt(Player *p1)
 
 /*
  * ComputeSpellSlots   [$4be54, original module m4be16]
- * called from: FUN_3a02c, FUN_4c210
+ * called from: FUN_3a02c, UpdateClassAbilities
  */
 void ComputeSpellSlots(Player *p1)
 
@@ -72,7 +72,7 @@ void ComputeSpellSlots(Player *p1)
                     /* WARNING: Switch is manually overridden */
       switch((WORD)cVar5) {
       case 0:
-        FUN_4c462(p1);
+        ComputeClericSpells(p1);
         for (uVar3 = 1; (UBYTE)uVar3 < 0x7f; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
           if ((SpellTable[uVar3].spell_class == 0) &&
              (p1->known_spells[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 0xf] != 0)) {
@@ -150,10 +150,10 @@ void ComputeSpellSlots(Player *p1)
 }
 
 /*
- * FUN_4c210   [$4c210, original module m4be16]
- * called from: AddToParty, DrainLevels, FUN_362b6, FUN_42f9e, FUN_4ca76, TrainCharacter
+ * UpdateClassAbilities   [$4c210, original module m4be16]
+ * called from: AddToParty, DrainLevels, DualClassMenu, LoadCharacter, SpellRestoration, TrainCharacter
  */
-void FUN_4c210(Player *p1)
+void UpdateClassAbilities(Player *p1)
 
 {
   Player *pPVar1;
@@ -202,7 +202,7 @@ void FUN_4c210(Player *p1)
   ComputeSpellSlots(p1);
   ComputeSavingThrows(p1);
   if (p1->level[6] != 0) {
-    FUN_4c7b6(p1);
+    ComputeThiefSkills(p1);
   }
   p1->weapon_mask = 0;
   for (cVar3 = '\0'; pPVar1 = CurrentPlayer, cVar3 < 7; cVar3++) {
@@ -217,7 +217,7 @@ void FUN_4c210(Player *p1)
          ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar3]->type].class_mask) == 0)) &&
         (p1->readied[(WORD)cVar3]->cursed == 0)) && (p1->readied[(WORD)cVar3]->readied != 0)) {
       CurrentPlayer = p1;
-      FUN_3212a(p1->readied[(WORD)cVar3]->name);
+      ToggleReadyItem(p1->readied[(WORD)cVar3]->name);
     }
   }
   CurrentPlayer = pPVar1;
@@ -252,7 +252,7 @@ void FUN_4c210(Player *p1)
           break;
         case 4:
           if (bVar2 != 0) {
-            FUN_4c7b6(p1);
+            ComputeThiefSkills(p1);
           }
         }
       }
@@ -262,10 +262,10 @@ void FUN_4c210(Player *p1)
 }
 
 /*
- * FUN_4c462   [$4c462, original module m4be16]
- * called from: ComputeSpellSlots, FUN_1e7b2, FUN_4ca76
+ * ComputeClericSpells   [$4c462, original module m4be16]
+ * called from: ComputeSpellSlots, DualClassMenu, RollAbilityScores
  */
-void FUN_4c462(Player *p1)
+void ComputeClericSpells(Player *p1)
 
 {
   UBYTE bVar1;
@@ -317,7 +317,7 @@ void FUN_4c462(Player *p1)
 
 /*
  * ComputeSavingThrows   [$4c584, original module m4be16]
- * called from: FUN_1ef0e, FUN_4c210, FUN_4ca76
+ * called from: DualClassMenu, InitNewCharacterClass, UpdateClassAbilities
  */
 void ComputeSavingThrows(Player *p1)
 
@@ -403,10 +403,10 @@ void ComputeSavingThrows(Player *p1)
 }
 
 /*
- * FUN_4c7b6   [$4c7b6, original module m4be16]
- * called from: FUN_1ef0e, FUN_4c210, FUN_4ca76
+ * ComputeThiefSkills   [$4c7b6, original module m4be16]
+ * called from: DualClassMenu, InitNewCharacterClass, UpdateClassAbilities
  */
-void FUN_4c7b6(Player *p1)
+void ComputeThiefSkills(Player *p1)
 
 {
   UBYTE bVar2;
@@ -442,10 +442,10 @@ void FUN_4c7b6(Player *p1)
 }
 
 /*
- * FUN_4c92e   [$4c92e, original module m4be16]
- * called from: FUN_4ca76
+ * CanDualClassTo   [$4c92e, original module m4be16]
+ * called from: DualClassMenu
  */
-BYTE FUN_4c92e(WORD p1,Player *p2)
+BYTE CanDualClassTo(WORD p1,Player *p2)
 
 {
   UBYTE bVar1;
@@ -455,11 +455,11 @@ BYTE FUN_4c92e(WORD p1,Player *p2)
   BYTE cVar5;
   UBYTE bVar6;
   
-  cVar2 = FUN_4cf3a(p2);
+  cVar2 = HumanCurrentClass(p2);
   cVar5 = (&DAT_710a1)[(LONG)(DAT_757a2 + -1) + (LONG)(WORD)(BYTE)p2->race * 0xe];
   cVar4 = '\0';
   while ((cVar4 < 6 &&
-         ((cVar3 = FUN_4cf3a(p2), (UBYTE)(&DAT_711d8)[(LONG)(WORD)cVar4 + (LONG)(WORD)cVar3 * 6] < 9
+         ((cVar3 = HumanCurrentClass(p2), (UBYTE)(&DAT_711d8)[(LONG)(WORD)cVar4 + (LONG)(WORD)cVar3 * 6] < 9
           || (0xe < p2->ability[(WORD)cVar4].base))))) {
     cVar4++;
   }

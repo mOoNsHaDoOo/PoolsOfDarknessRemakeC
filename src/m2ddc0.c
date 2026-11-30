@@ -33,7 +33,7 @@ extern volatile BYTE PartyY;
 
 /*
  * FUN_2ddc0   [$2ddc0, original module m2ddc0]
- * called from: CampMenu, FUN_273d8, FUN_301e4, LoadGameMenu
+ * called from: AdventureLoop, CampMenu, GameMain, LoadGameMenu
  */
 void FUN_2ddc0(WORD p1)
 
@@ -78,7 +78,7 @@ void EclGoto(void)
 
 {
   EclReadOperands(1);
-  EclPC = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclPC = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   return;
 }
 
@@ -90,7 +90,7 @@ void EclGosub(void)
 
 {
   EclReadOperands(1);
-  FUN_2147e(1);
+  EclPushReturn(1);
   return;
 }
 
@@ -110,9 +110,9 @@ void EclRandom(void)
   if (bVar2 != 0xff) {
     bVar2++;
   }
-  p1 = FUN_20714((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   uVar1 = Random((UWORD)bVar2);
-  FUN_20ae0(p1,uVar1 & 0xff,(UWORD)DAT_76eac);
+  EclWriteVar(p1,uVar1 & 0xff,(UWORD)DAT_76eac);
   return;
 }
 

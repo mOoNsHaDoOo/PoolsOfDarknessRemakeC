@@ -7,11 +7,11 @@
 	xref	_FUN_23fae
 	xref	_FUN_23fd0
 	xref	_FUN_2400e
-	xref	_FUN_24020
+	xref	_EndTurnEffect
 	xref	_FUN_2402c
-	xref	_FUN_2403c
-	xref	_FUN_2404c
-	xref	_FUN_24072
+	xref	_BlessEffect
+	xref	_CurseEffect
+	xref	_SnakesEffect
 
 	section	text,code
 
@@ -21,15 +21,15 @@
 
 ; _FUN_2400e [$2400e-$24020] is implemented in C (src/)
 
-; _FUN_24020 [$24020-$2402c] is implemented in C (src/)
+; _EndTurnEffect [$24020-$2402c] is implemented in C (src/)
 
 ; _FUN_2402c [$2402c-$2403c] is implemented in C (src/)
 
-; _FUN_2403c [$2403c-$2404c] is implemented in C (src/)
+; _BlessEffect [$2403c-$2404c] is implemented in C (src/)
 
-; _FUN_2404c [$2404c-$24072] is implemented in C (src/)
+; _CurseEffect [$2404c-$24072] is implemented in C (src/)
 
-; _FUN_24072 [$24072-$240c8] is implemented in C (src/)
+; _SnakesEffect [$24072-$240c8] is implemented in C (src/)
 _LAB_240c8:
 	dc.b	'is fighting with snakes',0
 

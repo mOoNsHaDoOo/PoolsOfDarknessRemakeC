@@ -5,16 +5,16 @@
 	include	"pod.i"
 
 	xdef	_LAB_56924
-	xdef	_FUN_56968
-	xdef	_FUN_56990
-	xdef	_FUN_569e6
+	xdef	_FindByteIndex
+	xdef	_FindByteBackward
+	xdef	_FindWordIndex
 	xdef	_LAB_56ae8
 	xref	_MakeDir
-	xref	_FUN_56946
-	xref	_FUN_569ba
-	xref	_FUN_56a0e
-	xref	_FUN_56a60
-	xref	_FUN_56ace
+	xref	_FindCharPtr
+	xref	_FindEitherByte
+	xref	_StringsEqualNoCase
+	xref	_StringAfterNoCase
+	xref	_OpenPrinter
 
 	section	text,code
 _LAB_56924:
@@ -22,14 +22,14 @@ _LAB_56924:
 
 ; _MakeDir [$56926-$56946] is implemented in C (src/)
 
-; _FUN_56946 [$56946-$56968] is implemented in C (src/)
+; _FindCharPtr [$56946-$56968] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_56968   [$56968]
-; called from: $70abe, _FUN_1d06e, _FUN_50d58, _FUN_51834, _ResourceSize
+; _FindByteIndex   [$56968]
+; called from: $70abe, _PickIconColour, _PurgeResourceGroup, _ResourceSize, _SetupResourceGroup
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_56968:
+_FindByteIndex:
 	movem.l	d2,-(sp)
 	moveq	#0,d2
 	bra.w	_LAB_56972
@@ -49,10 +49,10 @@ _LAB_56988:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_56990   [$56990]
+; _FindByteBackward   [$56990]
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_56990:
+_FindByteBackward:
 	movem.l	d2,-(sp)
 	moveq	#0,d2
 	bra.w	_LAB_5699a
@@ -72,13 +72,13 @@ _LAB_569b0:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_569ba [$569ba-$569e6] is implemented in C (src/)
+; _FindEitherByte [$569ba-$569e6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_569e6   [$569e6]
+; _FindWordIndex   [$569e6]
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
-_FUN_569e6:
+_FindWordIndex:
 	movem.l	d2,-(sp)
 	moveq	#0,d2
 	bra.w	_LAB_569f0
@@ -97,11 +97,11 @@ _LAB_56a06:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_56a0e [$56a0e-$56a60] is implemented in C (src/)
+; _StringsEqualNoCase [$56a0e-$56a60] is implemented in C (src/)
 
-; _FUN_56a60 [$56a60-$56ace] is implemented in C (src/)
+; _StringAfterNoCase [$56a60-$56ace] is implemented in C (src/)
 
-; _FUN_56ace [$56ace-$56ae8] is implemented in C (src/)
+; _OpenPrinter [$56ace-$56ae8] is implemented in C (src/)
 _LAB_56ae8:
 	dc.b	'PAR:',0
 	dc.b	$00

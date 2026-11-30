@@ -8,9 +8,9 @@
 extern __far BYTE LAB_51b62[];
 
 /*
- * FUN_51b2a   [$51b2a, original module m51b2a]
+ * GlibType   [$51b2a, original module m51b2a]
  */
-LONG FUN_51b2a(LONG p1)
+LONG GlibType(LONG p1)
 
 {
     LONG frame_[9];   /* original stack frame: local_14=-$14, local_8=-$8 */

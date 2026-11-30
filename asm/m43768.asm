@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_437fc
-	xref	_FUN_43768
+	xref	_SpellMassInvisibility
 
 	section	text,code
 
-; _FUN_43768 [$43768-$437fc] is implemented in C (src/)
+; _SpellMassInvisibility [$43768-$437fc] is implemented in C (src/)
 _LAB_437fc:
 	dc.b	'is %s',0
 

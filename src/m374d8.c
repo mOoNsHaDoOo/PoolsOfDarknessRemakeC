@@ -30,10 +30,10 @@ void FUN_374d8(void)
 }
 
 /*
- * FUN_374da   [$374da, original module m374d8]
- * called from: AnimateMissile, FUN_37608
+ * SignOf   [$374da, original module m374d8]
+ * called from: AnimateMissile, LineInit
  */
-WORD FUN_374da(WORD p1)
+WORD SignOf(WORD p1)
 
 {
   WORD sVar1;
@@ -51,10 +51,10 @@ WORD FUN_374da(WORD p1)
 }
 
 /*
- * FUN_37608   [$37608, original module m374d8]
- * called from: AnimateMissile, FUN_41bb0, FUN_46516, LineOfSight
+ * LineInit   [$37608, original module m374d8]
+ * called from: AnimateMissile, FUN_46516, LightningBoltPath, LineOfSight
  */
-void FUN_37608(UBYTE *p1)
+void LineInit(UBYTE *p1)
 
 {
   WORD sVar1;
@@ -65,9 +65,9 @@ void FUN_37608(UBYTE *p1)
   *(WORD *)(p1 + 10) = sVar1;
   sVar1 = Abs(*(WORD *)(p1 + 6) - *(WORD *)(p1 + 2));
   *(WORD *)(p1 + 0xc) = sVar1;
-  sVar1 = FUN_374da(*(WORD *)(p1 + 4) - *(WORD *)p1);
+  sVar1 = SignOf(*(WORD *)(p1 + 4) - *(WORD *)p1);
   *(WORD *)(p1 + 0x12) = sVar1;
-  sVar1 = FUN_374da(*(WORD *)(p1 + 6) - *(WORD *)(p1 + 2));
+  sVar1 = SignOf(*(WORD *)(p1 + 6) - *(WORD *)(p1 + 2));
   *(WORD *)(p1 + 0x14) = sVar1;
   *(UWORD *)(p1 + 8) = 0;
   p1[0x16] = 0;
@@ -75,10 +75,10 @@ void FUN_37608(UBYTE *p1)
 }
 
 /*
- * FUN_3766e   [$3766e, original module m374d8]
- * called from: AnimateMissile, FUN_41bb0, FUN_46588, FUN_46614, LineOfSight
+ * LineStep   [$3766e, original module m374d8]
+ * called from: AnimateMissile, FUN_46588, FindConeTargets, LightningBoltPath, LineOfSight
  */
-BYTE FUN_3766e(UBYTE *p1)
+BYTE LineStep(UBYTE *p1)
 
 {
   BYTE cVar1;
@@ -128,7 +128,7 @@ BYTE FUN_3766e(UBYTE *p1)
 
 /*
  * LineOfSight   [$37798, original module m374d8]
- * called from: CombatSpellTargets, FUN_1a252, FUN_1c0fc, FUN_43cea, FUN_46614, FindInArea, MonsterTurn, TargetMenu
+ * called from: AimMenu, CombatSpellTargets, FUN_1c0fc, FUN_43cea, FindConeTargets, FindInArea, MonsterTurn, TargetMenu
  */
 BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
@@ -143,7 +143,7 @@ BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
   (*(WORD *)((UBYTE *)frame_ + 26)) = (WORD)(BYTE)p2;
   (*(WORD *)((UBYTE *)frame_ + 28)) = (WORD)(BYTE)*p3;
   (*(WORD *)((UBYTE *)frame_ + 30)) = (WORD)*(BYTE *)p4;
-  FUN_37608((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
+  LineInit((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
   (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
   (*(UWORD *)((UBYTE *)frame_ + 2)) = (UWORD)(UBYTE)(&DAT_71c3b)
                          [(ULONG)*(UBYTE *)(Combatants + 9 +
@@ -157,14 +157,14 @@ BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
   (*(UWORD *)((UBYTE *)frame_ + 6)) = (UWORD)(UBYTE)(&DAT_71c3b)
                          [(ULONG)*(UBYTE *)(Combatants + 9 +
                                           (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32) * 4];
-  FUN_37608((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
+  LineInit((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
   while (((*(BYTE *)(Combatants + 8) != '\0' ||
           ((WORD)(UWORD)(UBYTE)(&DAT_71c3c)
                             [(ULONG)*(UBYTE *)(Combatants + 9 +
                                              (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 38)) + (LONG)(WORD)(*(UWORD *)((UBYTE *)frame_ + 40)) * 0x32) * 4] <= (*(WORD *)((UBYTE *)frame_ + 16)))
           ) && ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46)) <= iVar1 * 2 + 1U))) {
-    FUN_3766e((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
-    cVar2 = FUN_3766e((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
+    LineStep((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)));
+    cVar2 = LineStep((UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 24)));
     if (cVar2 == '\0') {
       *(UWORD *)p5 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 46));
       return 1;
@@ -178,7 +178,7 @@ BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
 /*
  * MenuAddEntry   [$37ed4, original module m374d8]
- * called from: AppraiseGems, BuildCombatMenu, CampMagicMenu, CampMenu, CharacterViewMenu, CombatSpeedMenu, DropItemToVault, ExploreMenu ...
+ * called from: AimMenu, AppraiseGems, BuildCombatMenu, CampMagicMenu, CampMenu, CharacterViewMenu, CombatSpeedMenu, DropItemToVault ...
  */
 LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
@@ -196,7 +196,7 @@ LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
 /*
  * MenuInitEntries   [$37f0a, original module m374d8]
- * called from: AddCharacterMenu, AltMenu, AskYesNo, ChooseCharacter, ChooseCoinType, ChooseSaveSlot, CombatMove, DifficultyMenu ...
+ * called from: AddCharacterMenu, AltMenu, AskYesNo, ChooseCharacter, ChooseCoinType, ChooseSaveSlot, CombatMove, DeleteCharacterMenu ...
  */
 void MenuInitEntries(WORD p1)
 
@@ -215,7 +215,7 @@ void MenuInitEntries(WORD p1)
 
 /*
  * FUN_38160   [$38160, original module m374d8]
- * called from: FUN_2d8a0
+ * called from: InitGame
  */
 void FUN_38160(void)
 
@@ -235,10 +235,10 @@ BYTE FUN_38174(void)
 }
 
 /*
- * FUN_38184   [$38184, original module m374d8]
+ * SetChosenPlayer   [$38184, original module m374d8]
  * called from: ChooseCharacter, FUN_388ac
  */
-void FUN_38184(Player *p1)
+void SetChosenPlayer(Player *p1)
 
 {
   DAT_74f8a = p1;
@@ -257,10 +257,10 @@ void FUN_38192(WORD p1)
 }
 
 /*
- * FUN_381a2   [$381a2, original module m374d8]
- * called from: AddCharacterMenu, FUN_283de
+ * MenuEntryAt   [$381a2, original module m374d8]
+ * called from: AddCharacterMenu, DeleteCharacterMenu
  */
-LONG FUN_381a2(WORD p1,UBYTE *p2)
+LONG MenuEntryAt(WORD p1,UBYTE *p2)
 
 {
   WORD iVar1;
@@ -275,9 +275,9 @@ LONG FUN_381a2(WORD p1,UBYTE *p2)
 }
 
 /*
- * FUN_381d0   [$381d0, original module m374d8]
+ * MenuLength   [$381d0, original module m374d8]
  */
-WORD FUN_381d0(UBYTE *p1)
+WORD MenuLength(UBYTE *p1)
 
 {
   WORD iVar1;
@@ -291,7 +291,7 @@ WORD FUN_381d0(UBYTE *p1)
 
 /*
  * ClearStatusLine   [$381ee, original module m374d8]
- * called from: AppraiseGems, AskStopResting, CampMenu, ChooseSaveSlot, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, ExploreMenu ...
+ * called from: AppraiseGems, AskStopResting, CampMenu, ChooseSaveSlot, DualClassMenu, EclHorizontalMenu, EclJournalEntry, EclPartyStrength ...
  */
 void ClearStatusLine(void)
 
@@ -335,7 +335,7 @@ void FUN_38276(void)
 
 /*
  * AskYesNo   [$38292, original module m374d8]
- * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CampMenu, CastSpell, CombatMove, DropItemToVault, EclPartySurprise ...
+ * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CampMenu, CastSpell, CombatMove, ConfirmAttack, CreateCharacter ...
  */
 BYTE AskYesNo(UBYTE *p1)
 
@@ -361,10 +361,10 @@ BYTE AskYesNo(UBYTE *p1)
 }
 
 /*
- * FUN_38300   [$38300, original module m374d8]
+ * ShowPressReturn   [$38300, original module m374d8]
  * called from: FUN_38396, FUN_383a4, WaitContinue
  */
-void FUN_38300(void)
+void ShowPressReturn(void)
 
 {
   FUN_489ce();

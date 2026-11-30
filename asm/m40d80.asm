@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_40e20
-	xref	_FUN_40d80
+	xref	_SpellSnakeCharm
 
 	section	text,code
 
-; _FUN_40d80 [$40d80-$40e20] is implemented in C (src/)
+; _SpellSnakeCharm [$40d80-$40e20] is implemented in C (src/)
 _LAB_40e20:
 	dc.b	'is %s',0
 

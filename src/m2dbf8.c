@@ -57,10 +57,10 @@ extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
 
 /*
- * FUN_2dbf8   [$2dbf8, original module m2dbf8]
- * called from: FUN_273d8, LoadGameMenu
+ * ResetGameState   [$2dbf8, original module m2dbf8]
+ * called from: GameMain, LoadGameMenu
  */
-void FUN_2dbf8(void)
+void ResetGameState(void)
 
 {
   SetMem(&GameVars->unk_001,0x400,0);
@@ -124,7 +124,7 @@ void FUN_2dbf8(void)
 
 /*
  * FUN_2dd50   [$2dd50, original module m2dbf8]
- * called from: FUN_2dd8c
+ * called from: LoadItemData
  */
 WORD FUN_2dd50(WORD p1)
 
@@ -137,10 +137,10 @@ WORD FUN_2dd50(WORD p1)
 }
 
 /*
- * FUN_2dd8c   [$2dd8c, original module m2dbf8]
- * called from: FUN_2d8a0
+ * LoadItemData   [$2dd8c, original module m2dbf8]
+ * called from: InitGame
  */
-void FUN_2dd8c(void)
+void LoadItemData(void)
 
 {
   UBYTE auStack_19 [85];   /* Ghidra: 21 */

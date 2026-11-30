@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_273d8
-	xref	_FUN_27090
+	xdef	_GameMain
+	xref	_ShowDiskRequest
 	xref	_FUN_270fa
-	xref	_FUN_2713c
+	xref	_PrintTitleCredits
 	xref	_CheckSaveDisk
-	xref	_FUN_2d7f2
-	xref	_FUN_2d8a0
-	xref	_FUN_2dbf8
+	xref	_AllocGameMemory
+	xref	_InitGame
+	xref	_ResetGameState
 	xref	_FUN_2ddc8
 	xref	_ALV_701a4
 	xref	_ALV_701c2
@@ -67,22 +67,22 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_273d8   [$273d8]
+; _GameMain   [$273d8]
 ; called from: $7019a, _FUN_5a4d6
 ; stack parameters: 4(sp) word, 6(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_273d8:
+_GameMain:
 	movem.l	d2-d3/a2,-(sp)
 	move.w	16(sp),d3
 	movea.l	18(sp),a2
-	jsr	_FUN_2d7f2
+	jsr	_AllocGameMemory
 	move.w	#1,-(sp)
 	jsr	_ALV_70996(a4)                     ; far call -> _SetColourMode
 	move.w	#$190,-(sp)
 	move.w	#$96,-(sp)
 	move.l	a2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_70858(a4)                     ; far call -> _FUN_4e220
+	jsr	_ALV_70858(a4)                     ; far call -> _InitSystem
 	move.l	a2,-(sp)
 	move.w	d3,-(sp)
 	jsr	_ALV_705c4(a4)                     ; far call -> _FUN_3d516
@@ -91,17 +91,17 @@ _FUN_273d8:
 	move.w	#1,-(sp)
 	pea	_FUN_270fa
 	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
-	jsr	_FUN_2d8a0
+	jsr	_InitGame
 	clr.b	_DAT_7791d(a4)
 	clr.w	-(sp)
 	move.w	#$1fa0,-(sp)
-	jsr	_ALV_708a0(a4)                     ; far call -> _FUN_4eb9c
+	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
 	pea	_LAB_27710(pc)
 	move.w	#2,-(sp)
 	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70a92(a4)                     ; far call -> _FUN_5606c
+	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
 	tst.w	d0
 	lea	42(sp),sp
 	beq.w	_LAB_2744e
@@ -109,13 +109,13 @@ _FUN_273d8:
 _LAB_2744e:
 	clr.w	-(sp)
 	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
-	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
+	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
 	clr.l	-(sp)
 	jsr	_ALV_7032a(a4)                     ; far call -> _SetCurrentPicture
 	move.w	#$33,-(sp)
 	pea	_LAB_27715(pc)
 	move.w	#1,-(sp)
-	pea	_FUN_27090
+	pea	_ShowDiskRequest
 	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
 	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
 	move.l	#$1b58,_DAT_7791e(a4)
@@ -123,8 +123,8 @@ _LAB_2744e:
 	move.w	#2,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
-	jsr	_FUN_2713c
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
+	jsr	_PrintTitleCredits
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_734da(a4),-(sp)
@@ -166,16 +166,16 @@ _LAB_274f0:
 	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70a92(a4)                     ; far call -> _FUN_5606c
+	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
 	tst.w	d0
 	lea	12(sp),sp
 	beq.w	_LAB_27566
 	tst.b	_DAT_75e23(a4)
 	bne.w	_LAB_27566
-	jsr	_ALV_7062a(a4)                     ; far call -> _FUN_3ef4a
+	jsr	_ALV_7062a(a4)                     ; far call -> _JournalWordCheck
 	tst.b	d0
 	bne.w	_LAB_2753e
-	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
+	jsr	_ALV_706d2(a4)                     ; far call -> _QuitGame
 _LAB_2753e:
 	move.b	#1,_DAT_757a2(a4)
 	bra.w	_LAB_2755e
@@ -185,7 +185,7 @@ _LAB_27546:
 	lea	_DAT_77924(a4),a0
 	tst.b	0(a0,d0.w)
 	bne.w	_LAB_2755a
-	jsr	_ALV_706d2(a4)                     ; far call -> _FUN_4892e
+	jsr	_ALV_706d2(a4)                     ; far call -> _QuitGame
 _LAB_2755a:
 	addq.b	#1,_DAT_757a2(a4)
 _LAB_2755e:
@@ -200,7 +200,7 @@ _LAB_27566:
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
 	bra.w	_LAB_27592
 _LAB_27580:
-	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
+	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
@@ -219,7 +219,7 @@ _LAB_27592:
 	move.b	_DAT_7792c(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
-	jsr	_ALV_703b4(a4)                     ; far call -> _FUN_301e4
+	jsr	_ALV_703b4(a4)                     ; far call -> _AdventureLoop
 	jsr	_FUN_2ddc8
 	tst.b	d0
 	addq.w	#8,sp
@@ -240,7 +240,7 @@ _LAB_275c4:
 	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
 	bra.w	_LAB_27608
 _LAB_275f6:
-	jsr	_ALV_7082e(a4)                     ; far call -> _FUN_4e02e
+	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
@@ -259,13 +259,13 @@ _LAB_27608:
 	move.b	_DAT_7792c(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
-	jsr	_ALV_703b4(a4)                     ; far call -> _FUN_301e4
+	jsr	_ALV_703b4(a4)                     ; far call -> _AdventureLoop
 	addq.w	#8,sp
 	jsr	_FUN_2ddc8
 	tst.b	d0
 	bne.w	_LAB_275c4
 _LAB_2763a:
-	jsr	_FUN_2dbf8
+	jsr	_ResetGameState
 	tst.b	_DAT_75e23(a4)
 	beq.w	_LAB_276ee
 	jsr	_ALV_706c6(a4)                     ; far call -> _FUN_48914
@@ -273,7 +273,7 @@ _LAB_2763a:
 	bne.w	_LAB_27694
 	clr.w	-(sp)
 	move.w	#$1fa0,-(sp)
-	jsr	_ALV_708a0(a4)                     ; far call -> _FUN_4eb9c
+	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
 	move.w	#$33,-(sp)
 	pea	_LAB_27719(pc)
 	move.w	#1,-(sp)
@@ -282,11 +282,11 @@ _LAB_2763a:
 	jsr	_ALV_703ba(a4)                     ; far call -> _PlayTitleIntro
 	clr.w	-(sp)
 	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
-	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
+	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
 	move.w	#$33,-(sp)
 	pea	_LAB_2771d(pc)
 	move.w	#1,-(sp)
-	pea	_FUN_27090
+	pea	_ShowDiskRequest
 	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
 	lea	30(sp),sp
 	bra.w	_LAB_2769c
@@ -298,8 +298,8 @@ _LAB_2769c:
 	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
 	move.l	#$3e8,_DAT_7791e(a4)
 	move.b	#1,_DAT_77922(a4)
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
-	jsr	_FUN_2713c
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
+	jsr	_PrintTitleCredits
 	move.w	#2,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
@@ -324,7 +324,7 @@ _LAB_276ee:
 _LAB_276f2:
 	jsr	_ALV_70b3a(a4)                     ; far call -> _FUN_58776
 	jsr	_ALV_70648(a4)                     ; far call -> _FUN_3fcf4
-	jsr	_ALV_7085e(a4)                     ; far call -> _FUN_4e276
+	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)
 	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
 	addq.w	#2,sp

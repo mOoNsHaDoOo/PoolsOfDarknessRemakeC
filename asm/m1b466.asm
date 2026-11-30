@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1b4a4
+	xdef	_MoveAimCursorTo
 	xdef	_CombatSpellTargets
-	xref	_FUN_1b466
-	xref	_FUN_1b680
-	xref	_FUN_1ba16
+	xref	_StepAimCursor
+	xref	_AiSpellWorth
+	xref	_AiSpellTargetScore
 	xref	_FUN_1bf74
 	xref	_SetCombatControl
 	xref	_AnimateRay
@@ -44,14 +44,14 @@
 
 	section	text,code
 
-; _FUN_1b466 [$1b466-$1b4a4] is implemented in C (src/)
+; _StepAimCursor [$1b466-$1b4a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1b4a4   [$1b4a4]
-; called from: $70038, _FUN_38e8e
+; _MoveAimCursorTo   [$1b4a4]
+; called from: $70038, _WaitMenuChoice
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_1b4a4:
+_MoveAimCursorTo:
 	movem.l	d2-d7/a2,-(sp)
 	movea.w	32(sp),a2
 	move.w	34(sp),d4
@@ -213,7 +213,7 @@ _LAB_1b614:
 	moveq	#0,d3
 _LAB_1b61c:
 	move.w	d3,-(sp)
-	jsr	_FUN_1b466
+	jsr	_StepAimCursor
 	addq.w	#2,sp
 	bra.w	_LAB_1b5c6
 _LAB_1b626:
@@ -255,13 +255,13 @@ _LAB_1b67a:
 	movem.l	(sp)+,d2-d7/a2
 	rts
 
-; _FUN_1b680 [$1b680-$1ba16] is implemented in C (src/)
+; _AiSpellWorth [$1b680-$1ba16] is implemented in C (src/)
 
-; _FUN_1ba16 [$1ba16-$1bb10] is implemented in C (src/)
+; _AiSpellTargetScore [$1ba16-$1bb10] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CombatSpellTargets   [$1bb10]
-; called from: _FUN_19700
+; called from: _SelectSpellTarget
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
 _CombatSpellTargets:
@@ -307,7 +307,7 @@ _LAB_1bb7a:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70684(a4)                     ; far call -> _FUN_45cf0
+	jsr	_ALV_70684(a4)                     ; far call -> _SpellRange
 	moveq	#0,d1
 	move.b	d0,d1
 	add.w	d5,d1
@@ -410,7 +410,7 @@ _LAB_1bc70:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_1b680
+	jsr	_AiSpellWorth
 	ext.w	d0
 	move.w	d0,-26(a5)
 	cmpi.b	#$22,d3
@@ -587,7 +587,7 @@ _LAB_1be5a:
 	tst.w	-26(a5)
 	ble.w	_LAB_1bf24
 	move.w	#$19,-(sp)
-	jsr	_ALV_702dc(a4)                     ; far call -> _FUN_2ba3c
+	jsr	_ALV_702dc(a4)                     ; far call -> _PercentChance
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_1bf24
@@ -597,7 +597,7 @@ _LAB_1bea6:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70684(a4)                     ; far call -> _FUN_45cf0
+	jsr	_ALV_70684(a4)                     ; far call -> _SpellRange
 	moveq	#0,d1
 	move.b	d0,d1
 	move.w	d1,-30(a5)

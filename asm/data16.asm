@@ -7,7 +7,7 @@
 	xdef	_DAT_752b0
 	xdef	_DAT_752b2
 	xdef	_DAT_752b6
-	xdef	_DAT_752ba
+	xdef	_ResourceGroupCount
 	xdef	_DAT_752bb
 	xdef	_DAT_752bc
 	xdef	_DAT_752bd
@@ -56,7 +56,7 @@
 	xdef	_DAT_75702
 	xdef	_DAT_75706
 	xdef	_DAT_7570a
-	xdef	_DAT_7570e
+	xdef	_SoundOn
 	xdef	_DAT_75710
 	xdef	_DAT_75714
 	xdef	_DAT_75718
@@ -126,7 +126,7 @@
 	xdef	_MenuEntries
 	xdef	_DAT_757c9
 	xdef	_DAT_757ca
-	xdef	_DAT_757ee
+	xdef	_SpellTargets
 
 	section	__MERGED,bss
 _DAT_752b0:
@@ -135,7 +135,7 @@ _DAT_752b2:
 	ds.b	4
 _DAT_752b6:
 	ds.b	4
-_DAT_752ba:
+_ResourceGroupCount:
 	ds.b	1
 _DAT_752bb:
 	ds.b	1
@@ -233,7 +233,7 @@ _DAT_75706:
 	ds.b	4
 _DAT_7570a:
 	ds.b	4
-_DAT_7570e:
+_SoundOn:
 	ds.b	2
 _DAT_75710:
 	ds.b	4
@@ -373,7 +373,7 @@ _DAT_757c9:
 	ds.b	1
 _DAT_757ca:
 	ds.b	36
-_DAT_757ee:
+_SpellTargets:
 	ds.b	2
 
 	end

@@ -99,7 +99,7 @@ void ChooseCoinType(WORD p1)
     }
     else {
       ((UBYTE *)((UBYTE *)frame_ + 6))[0] = 0;
-      cVar5 = FUN_3bdf0((*(Player * *)((UBYTE *)frame_ + 86)),((UBYTE *)((UBYTE *)frame_ + 6)));
+      cVar5 = ParseCoinType((*(Player * *)((UBYTE *)frame_ + 86)),((UBYTE *)((UBYTE *)frame_ + 6)));
       if (GameMode == '\n') {
         sVar3 = StrLength((LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
         if (sVar3 < 8) {
@@ -121,9 +121,9 @@ void ChooseCoinType(WORD p1)
         lVar2 = FormatText((LONG)LAB_339aa /* "How much %swill you drop? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 6)),lVar2);
       }
-      uVar4 = FUN_3b63e((ULONG)*(UWORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40)
+      uVar4 = InputAmount((ULONG)*(UWORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40)
                         ,((UBYTE *)((UBYTE *)frame_ + 6)),10);
-      FUN_3bcbe(CurrentPlayer,(ULONG)uVar4,(WORD)cVar5);
+      DropMoney(CurrentPlayer,(ULONG)uVar4,(WORD)cVar5);
       bVar1 = true;
       for (cVar5 = '\0'; cVar5 < 3; cVar5++) {
         if (*(WORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40) != 0) {
@@ -132,7 +132,7 @@ void ChooseCoinType(WORD p1)
       }
     }
     if ((*(Player * *)((UBYTE *)frame_ + 82)) != (Player *)0x0) {
-      FUN_38438((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 82)));
+      MenuFree((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 82)));
     }
   } while (!bVar1);
   return;

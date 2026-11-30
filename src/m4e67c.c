@@ -8,9 +8,9 @@
 extern __far BYTE LAB_4e698[];
 
 /*
- * FUN_4e67c   [$4e67c, original module m4e67c]
+ * AssertFailed   [$4e67c, original module m4e67c]
  */
-LONG FUN_4e67c(LONG p1,LONG p2,WORD p3)
+LONG AssertFailed(LONG p1,LONG p2,WORD p3)
 
 {
   ShowError((LONG)LAB_4e698 /* "!(%s) in %s ln %d" */,p1,p2,p3);

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42c7c
-	xdef	_FUN_42d32
+	xdef	_SpellConeOfCold
+	xdef	_SpellFeeblemind
 	xdef	_LAB_42e0e
-	xdef	_FUN_42e10
-	xref	_FUN_42df0
-	xref	_FUN_45e88
-	xref	_FUN_46614
+	xdef	_SpellCharmPersonOrMammal
+	xref	_ScrollOfProtection
+	xref	_ApplySpellToTargets
+	xref	_FindConeTargets
 	xref	_ALV_70102
 	xref	_ALV_7012c
 	xref	_ALV_70222
@@ -21,8 +21,8 @@
 	xref	_ALV_7073e
 	xref	_DAT_71fd4
 	xref	_CurrentPlayer
-	xref	_DAT_757f2
-	xref	_DAT_758e2
+	xref	_FirstSpellTarget
+	xref	_CastingSpell
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c53
@@ -30,25 +30,25 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_42c7c   [$42c7c]
+; _SpellConeOfCold   [$42c7c]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_42c7c:
+_SpellConeOfCold:
 	movem.l	d2-d3/a2,-(sp)
 	move.b	#1,_DAT_76c53(a4)
 	movea.l	_CurrentPlayer(a4),a2
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	move.b	d0,d3
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	moveq	#0,d1
 	move.b	d0,d1
 	addq.w	#1,d1
@@ -80,14 +80,14 @@ _LAB_42cc0:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46614
+	jsr	_FindConeTargets
 	pea	_LAB_42d30(pc)
 	move.w	#$a,-(sp)
 	move.w	#4,-(sp)
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7012c(a4)                     ; far call -> _FUN_22f82
+	jsr	_ALV_7012c(a4)                     ; far call -> _RollDamageDice
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d3,d1
@@ -96,9 +96,9 @@ _LAB_42cc0:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45e88
+	jsr	_ApplySpellToTargets
 	lea	26(sp),sp
 	movem.l	(sp)+,d2-d3/a2
 	rts
@@ -106,14 +106,14 @@ _LAB_42d30:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_42d32   [$42d32]
+; _SpellFeeblemind   [$42d32]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_42d32:
+_SpellFeeblemind:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
+	movea.l	_FirstSpellTarget(a4),a2
 	move.b	135(a2),d3
 	move.b	89(a2),d0
 	ext.w	d0
@@ -146,9 +146,9 @@ _LAB_42d72:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45e88
+	jsr	_ApplySpellToTargets
 	pea	-4(a5)
 	move.w	#$44,-(sp)
 	move.l	a2,-(sp)
@@ -191,19 +191,19 @@ _LAB_42de2:
 _LAB_42dee:
 	dc.b	$00,$00
 
-; _FUN_42df0 [$42df0-$42e0e] is implemented in C (src/)
+; _ScrollOfProtection [$42df0-$42e0e] is implemented in C (src/)
 _LAB_42e0e:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_42e10   [$42e10]
+; _SpellCharmPersonOrMammal   [$42e10]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_42e10:
+_SpellCharmPersonOrMammal:
 	link.w	a5,#$fffc
 	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
+	movea.l	_FirstSpellTarget(a4),a2
 	move.l	a2,d0
 	bne.w	_LAB_42e28
 _LAB_42e20:
@@ -228,9 +228,9 @@ _LAB_42e3c:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	addq.w	#4,sp
 	moveq	#0,d1
 	move.b	d0,d1
@@ -241,9 +241,9 @@ _LAB_42e3c:
 	add.w	d0,d1
 	move.w	d1,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45e88
+	jsr	_ApplySpellToTargets
 	pea	-4(a5)
 	move.w	#$b,-(sp)
 	move.l	a2,-(sp)

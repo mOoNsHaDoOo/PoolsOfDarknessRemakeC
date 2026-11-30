@@ -6,21 +6,21 @@
 
 	xdef	_LAB_421ec
 	xdef	_LAB_4221e
-	xref	_FUN_421bc
-	xref	_FUN_421ee
-	xref	_FUN_42220
+	xref	_WandOfMagicMissiles
+	xref	_SpellCauseSeriousWounds
+	xref	_SpellNeutralizePoison
 
 	section	text,code
 
-; _FUN_421bc [$421bc-$421ec] is implemented in C (src/)
+; _WandOfMagicMissiles [$421bc-$421ec] is implemented in C (src/)
 _LAB_421ec:
 	dc.b	$00,$00
 
-; _FUN_421ee [$421ee-$4221e] is implemented in C (src/)
+; _SpellCauseSeriousWounds [$421ee-$4221e] is implemented in C (src/)
 _LAB_4221e:
 	dc.b	$00,$00
 
-; _FUN_42220 [$42220-$422cc] is implemented in C (src/)
+; _SpellNeutralizePoison [$42220-$422cc] is implemented in C (src/)
 _LAB_422cc:
 	dc.b	'is unpoisoned',0
 _LAB_422da:

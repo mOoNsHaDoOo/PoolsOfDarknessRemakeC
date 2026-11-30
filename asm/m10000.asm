@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_10000
+	xdef	_StartupCode
 	xdef	_FUN_10008
 	xdef	_FUN_10010
 	xdef	_LAB_10484
@@ -14,29 +14,29 @@
 	xdef	_LAB_104db
 	xref	_FUN_10006
 	xref	_PlayerMemorizeMinutes
-	xref	_FUN_10158
+	xref	_CancelPendingMemorize
 	xref	_FUN_10198
 	xref	_FUN_10232
-	xref	_FUN_10250
-	xref	_FUN_103be
+	xref	_SpellsLeftToMemorize
+	xref	_CanUseMagicHere
 	xref	_FUN_5a45c
 	xref	_DAT_74990
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_10000   [$10000]
+; _StartupCode   [$10000]
 ; called from: $70002
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_10000:
+_StartupCode:
 	jmp	_FUN_5a45c
 
 ; _FUN_10006 [$10006-$10008] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_10008   [$10008]
-; called from: $70008, _FUN_2d8a0, _PartyOrderMenu
+; called from: $70008, _InitGame, _PartyOrderMenu
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_10008:
@@ -55,15 +55,15 @@ _FUN_10010:
 
 ; _PlayerMemorizeMinutes [$10018-$10158] is implemented in C (src/)
 
-; _FUN_10158 [$10158-$10198] is implemented in C (src/)
+; _CancelPendingMemorize [$10158-$10198] is implemented in C (src/)
 
 ; _FUN_10198 [$10198-$10232] is implemented in C (src/)
 
 ; _FUN_10232 [$10232-$10250] is implemented in C (src/)
 
-; _FUN_10250 [$10250-$103be] is implemented in C (src/)
+; _SpellsLeftToMemorize [$10250-$103be] is implemented in C (src/)
 
-; _FUN_103be [$103be-$10484] is implemented in C (src/)
+; _CanUseMagicHere [$103be-$10484] is implemented in C (src/)
 _LAB_10484:
 	dc.b	'cannot cast spells in this area',0
 _LAB_104a4:

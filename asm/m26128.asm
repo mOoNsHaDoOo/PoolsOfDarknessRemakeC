@@ -4,41 +4,41 @@
 
 	include	"pod.i"
 
-	xref	_FUN_26128
-	xref	_FUN_26148
-	xref	_FUN_26168
+	xref	_EffectDrainOneLevel
+	xref	_EffectDrainTwoLevels
+	xref	_EffectNeedsPlus1Weapon
 	xref	_FUN_26174
-	xref	_FUN_261cc
-	xref	_FUN_26224
+	xref	_EffectRangerGiantDamage
+	xref	_EffectStunned
 	xref	_CharmEffect
 	xref	_FUN_262f6
-	xref	_FUN_2634e
-	xref	_FUN_2637e
-	xref	_FUN_263b2
+	xref	_EffectPaladinCureUses
+	xref	_EffectFrightenedEnd
+	xref	_EffectZapAttackers
 
 	section	text,code
 
-; _FUN_26128 [$26128-$26148] is implemented in C (src/)
+; _EffectDrainOneLevel [$26128-$26148] is implemented in C (src/)
 
-; _FUN_26148 [$26148-$26168] is implemented in C (src/)
+; _EffectDrainTwoLevels [$26148-$26168] is implemented in C (src/)
 
-; _FUN_26168 [$26168-$26174] is implemented in C (src/)
+; _EffectNeedsPlus1Weapon [$26168-$26174] is implemented in C (src/)
 
 ; _FUN_26174 [$26174-$261cc] is implemented in C (src/)
 
-; _FUN_261cc [$261cc-$26224] is implemented in C (src/)
+; _EffectRangerGiantDamage [$261cc-$26224] is implemented in C (src/)
 
-; _FUN_26224 [$26224-$26230] is implemented in C (src/)
+; _EffectStunned [$26224-$26230] is implemented in C (src/)
 
 ; _CharmEffect [$26230-$262f6] is implemented in C (src/)
 
 ; _FUN_262f6 [$262f6-$2634e] is implemented in C (src/)
 
-; _FUN_2634e [$2634e-$2637e] is implemented in C (src/)
+; _EffectPaladinCureUses [$2634e-$2637e] is implemented in C (src/)
 
-; _FUN_2637e [$2637e-$263b2] is implemented in C (src/)
+; _EffectFrightenedEnd [$2637e-$263b2] is implemented in C (src/)
 
-; _FUN_263b2 [$263b2-$26426] is implemented in C (src/)
+; _EffectZapAttackers [$263b2-$26426] is implemented in C (src/)
 _LAB_26426:
 	dc.b	'gets zapped',0
 

@@ -9,10 +9,10 @@ extern __far BYTE LAB_51f36[];
 extern __far BYTE LAB_51f50[];
 
 /*
- * FUN_51d52   [$51d52, original module m51d52]
- * called from: FUN_2c522, FUN_2c804
+ * GlibFindId   [$51d52, original module m51d52]
+ * called from: CopyGlibEntry, FUN_2c522
  */
-WORD FUN_51d52(Player *p1,WORD p2)
+WORD GlibFindId(Player *p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -47,7 +47,7 @@ WORD FUN_51db6(WORD p1,WORD p2)
 
   
   p2_00 = FileSeek(p1,0,1);
-  lVar1 = FUN_51e4e(p1,0);
+  lVar1 = GlibFileSeekItem(p1,0);
   if ((lVar1 < 1) || (sVar2 = FileRead(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),2), sVar2 != 2)) {
     (*(WORD *)((UBYTE *)frame_ + 6)) = -1;
   }
@@ -70,10 +70,10 @@ WORD FUN_51db6(WORD p1,WORD p2)
 }
 
 /*
- * FUN_51e4e   [$51e4e, original module m51d52]
- * called from: FUN_26e6e, FUN_2c020, FUN_51db6, FUN_52024
+ * GlibFileSeekItem   [$51e4e, original module m51d52]
+ * called from: FUN_26e6e, FUN_2c020, FUN_51db6, ReadGlibItemCallback
  */
-LONG FUN_51e4e(WORD p1,WORD p2)
+LONG GlibFileSeekItem(WORD p1,WORD p2)
 
 {
     LONG frame_[11];   /* original stack frame: local_1c=-$1c, local_18=-$18, local_14=-$14, local_c=-$c, local_a=-$a */

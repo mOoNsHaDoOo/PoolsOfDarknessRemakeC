@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_BreathLightning
-	xref	_FUN_41bb0
+	xref	_LightningBoltPath
 	xref	_ALV_701d4
 	xref	_ALV_70222
 	xref	_ALV_7023a
@@ -16,11 +16,11 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_ALV_7076e
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 	xref	_DAT_75cf8
 	xref	_DAT_75e21
 	xref	_DAT_75e29
-	xref	_DAT_76ad2
+	xref	_DamageType
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 
@@ -44,7 +44,7 @@ _LAB_449e2:
 _LAB_449e8:
 	tst.b	4(a3)
 	bls.w	_LAB_44abc
-	move.w	#$24,_DAT_76ad2(a4)
+	move.w	#$24,_DamageType(a4)
 	move.l	a2,-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,d2
@@ -64,12 +64,12 @@ _LAB_449e8:
 	pea	_LAB_44ac2(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.l	_DAT_757f2(a4),-(sp)
+	move.l	_FirstSpellTarget(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d4
 	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
+	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
@@ -101,7 +101,7 @@ _LAB_449e8:
 	move.b	129(a2),d0
 	move.w	d0,-(sp)
 	move.w	#9,-(sp)
-	jsr	_FUN_41bb0
+	jsr	_LightningBoltPath
 	lea	56(sp),sp
 	lea	4(a3),a0
 	moveq	#0,d0

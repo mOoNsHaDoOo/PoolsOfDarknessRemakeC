@@ -7,19 +7,19 @@
 	xdef	_LAB_42476
 	xdef	_LAB_424ba
 	xdef	_LAB_424bb
-	xref	_FUN_42410
-	xref	_FUN_42446
-	xref	_FUN_42478
+	xref	_SpellCureCriticalWounds
+	xref	_SpellCauseCriticalWounds
+	xref	_SpellDispelEvil
 
 	section	text,code
 
-; _FUN_42410 [$42410-$42446] is implemented in C (src/)
+; _SpellCureCriticalWounds [$42410-$42446] is implemented in C (src/)
 
-; _FUN_42446 [$42446-$42476] is implemented in C (src/)
+; _SpellCauseCriticalWounds [$42446-$42476] is implemented in C (src/)
 _LAB_42476:
 	dc.b	$00,$00
 
-; _FUN_42478 [$42478-$424ba] is implemented in C (src/)
+; _SpellDispelEvil [$42478-$424ba] is implemented in C (src/)
 _LAB_424ba:
 	dc.b	$00
 _LAB_424bb:

@@ -9,7 +9,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_32616   [$32616, original module m32616]
- * called from: FUN_3264e, FUN_357de, FUN_35bf0, FUN_3f3a0
+ * called from: AddItemToPlayer, JoinItems, ReadCharacterFile, ReadImportCharacter
  */
 WORD FUN_32616(void)
 

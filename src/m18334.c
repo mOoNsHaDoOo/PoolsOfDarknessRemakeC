@@ -37,7 +37,7 @@ void GuardAttacks(Player *p1)
     if ((p1->active != 0) &&
        (p1_00 = (Player *)(&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar3 + 3)],
        p1_00->turn->guarding != 0)) {
-      cVar2 = FUN_292ca(p1_00);
+      cVar2 = IsHelpless(p1_00);
       if (cVar2 == '\0') {
         uVar4 = 0x20008;
         cVar2 = CombatantY(p1);
@@ -86,7 +86,7 @@ void CombatAttacks(Player *p1,WORD p2)
     uVar8 = 1;
     while( true ) {
       if (bVar4 < (UBYTE)uVar8) break;
-      cVar6 = FUN_292ca((Player *)
+      cVar6 = IsHelpless((Player *)
                         (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)]);
       if (((cVar6 == '\0') &&
           (*(BYTE *)(*(LONG *)((&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)] +
@@ -132,7 +132,7 @@ void CombatAttacks(Player *p1,WORD p2)
         p1_00 = (Player *)(&Combatants)[((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7]];
         cVar6 = CanAttack(p1_00,p1,0);
         if ((cVar6 != '\0') &&
-           ((cVar6 = FUN_2b0b0(p1_00), cVar6 == '\0' || (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0'))))
+           ((cVar6 = HasRangedWeapon(p1_00), cVar6 == '\0' || (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0'))))
         {
           for ((*(UBYTE *)((UBYTE *)frame_ + 0)) = p1_00->turn->facing + 6; (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 0)) <= p1_00->turn->facing + 10;
               (*(UBYTE *)((UBYTE *)frame_ + 0)) = (*(UBYTE *)((UBYTE *)frame_ + 0)) + 1) {
@@ -146,7 +146,7 @@ void CombatAttacks(Player *p1,WORD p2)
                 cVar6 = CombatantY(p1_00);
                 p2_00 = (WORD)cVar6;
                 cVar6 = CombatantX(p1_00);
-                cVar6 = FUN_378f4((WORD)cVar6,p2_00,p3,p4,p5);
+                cVar6 = InFrontArc((WORD)cVar6,p2_00,p3,p4,p5);
                 if (cVar6 == '\0') goto L_18932;
               }
               uVar8 = 1;
@@ -168,7 +168,7 @@ void CombatAttacks(Player *p1,WORD p2)
               p1_00->turn->target = pPVar1;
               if (p1->active != 0) {
                 DAT_75e26 = 1;
-                FUN_29122(p1);
+                ShowCombatantPanel(p1);
               }
             }
 L_18932:
@@ -181,10 +181,10 @@ L_18932:
 }
 
 /*
- * FUN_1895c   [$1895c, original module m18334]
+ * CombatFlee   [$1895c, original module m18334]
  * called from: CombatMove, MonsterMove
  */
-BYTE FUN_1895c(Player *p1)
+BYTE CombatFlee(Player *p1)
 
 {
   UBYTE bVar1;
@@ -199,9 +199,9 @@ BYTE FUN_1895c(Player *p1)
     bVar1 = true;
   }
   else {
-    bVar4 = FUN_29312(p1);
+    bVar4 = ComputeMovement(p1);
     bVar4 = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar4 / 2);
-    bVar5 = FUN_1a1a4(p1);
+    bVar5 = SideMaxMovement(p1);
     if (bVar5 < bVar4) {
       bVar1 = true;
     }
@@ -213,7 +213,7 @@ BYTE FUN_1895c(Player *p1)
     }
   }
   if (bVar1) {
-    FUN_23026(p1,3,(LONG)LAB_189f0 /* "Got Away" */);
+    LeaveCombat(p1,3,(LONG)LAB_189f0 /* "Got Away" */);
   }
   else {
     ShowStatus((LONG)LAB_189f9 /* "Escape is blocked" */);

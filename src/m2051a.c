@@ -47,7 +47,7 @@ void LoadSprite(WORD p1,WORD p2,WORD p3,UBYTE *p4)
         RedrawView();
       }
       if (GameVars->unk_022 != 0) {
-        FUN_3d8a4("SPRIT",p1 & 0xff,1,&DAT_77434);
+        LoadPicFile("SPRIT",p1 & 0xff,1,&DAT_77434);
         *p4 = 1;
         DAT_7743a = 1;
       }
@@ -57,17 +57,17 @@ void LoadSprite(WORD p1,WORD p2,WORD p3,UBYTE *p4)
       RedrawView();
     }
     if (GameMode == 4) {
-      FUN_3da52((UWORD)(UBYTE)((BYTE)p3 + 1));
+      Show3DSprite((UWORD)(UBYTE)((BYTE)p3 + 1));
     }
   }
   if ((((p4[1] == '\0') && ((BYTE)p2 != -1)) && (((BYTE)p3 == '\0' || ((BYTE)p1 == -1)))) &&
      (GameMode == 4)) {
     DAT_772b6 = 1;
-    FUN_3d8a4(&LAB_20710 /* "PIC" */,p2 & 0xff,0,&DAT_77434);
+    LoadPicFile(&LAB_20710 /* "PIC" */,p2 & 0xff,0,&DAT_77434);
     p4[1] = 1;
-    FUN_3d83a(3,3,1,0);
+    DrawPicFrame(3,3,1,0);
     DAT_77433 = 1;
-    FUN_3d83a(3,3,1,0);
+    DrawPicFrame(3,3,1,0);
   }
   return;
 }

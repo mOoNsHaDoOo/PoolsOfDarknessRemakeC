@@ -12,7 +12,7 @@ extern volatile GameVars * GameVars;
 
 /*
  * ShowCombatHit   [$2a510, original module m292ca_1]
- * called from: ApplySpellEffect, ConfusionEffect, DamagePlayer, FUN_23c32, FUN_24072, FUN_4146e, FUN_415ce, FUN_420f8 ...
+ * called from: ApplySpellEffect, ConfusionEffect, DamagePlayer, PotionOfExtraHealing, PotionOfHealing, RemoveCurse, ReviveCombatant, SnakesEffect ...
  */
 void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
 
@@ -71,7 +71,7 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
         sVar9 = FUN_29e32((WORD)cVar1);
         SaveScreenArea(sVar9,sVar7,sVar6,sVar8);
         FUN_29e4a((WORD)cVar2,(WORD)cVar1,uVar4 + 0x95,5,DAT_77942);
-        FUN_3d7d0(0x46);
+        WaitMillis(0x46);
         sVar8 = 0xc;
         sVar6 = 0xc;
         sVar7 = FUN_29e3e((WORD)cVar2);

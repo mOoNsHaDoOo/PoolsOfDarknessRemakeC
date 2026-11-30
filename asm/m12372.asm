@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xref	_FUN_12372
+	xref	_CampFixParty
 	xref	_CampMenu
 
 	section	text,code
 
-; _FUN_12372 [$12372-$12566] is implemented in C (src/)
+; _CampFixParty [$12372-$12566] is implemented in C (src/)
 
 ; _CampMenu [$12566-$12774] is implemented in C (src/)
 _LAB_12774:

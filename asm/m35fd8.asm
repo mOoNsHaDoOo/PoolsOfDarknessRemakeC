@@ -7,20 +7,20 @@
 	xdef	_LAB_3657a
 	xdef	_LAB_3657d
 	xdef	_LAB_36588
-	xref	_FUN_35fd8
-	xref	_FUN_362b6
-	xref	_FUN_36310
-	xref	_FUN_3643e
+	xref	_ConvertImportCharacter
+	xref	_LoadCharacter
+	xref	_WriteCharacterFile
+	xref	_SaveCharacter
 
 	section	text,code
 
-; _FUN_35fd8 [$35fd8-$362b6] is implemented in C (src/)
+; _ConvertImportCharacter [$35fd8-$362b6] is implemented in C (src/)
 
-; _FUN_362b6 [$362b6-$36310] is implemented in C (src/)
+; _LoadCharacter [$362b6-$36310] is implemented in C (src/)
 
-; _FUN_36310 [$36310-$3643e] is implemented in C (src/)
+; _WriteCharacterFile [$36310-$3643e] is implemented in C (src/)
 
-; _FUN_3643e [$3643e-$3657a] is implemented in C (src/)
+; _SaveCharacter [$3643e-$3657a] is implemented in C (src/)
 _LAB_3657a:
 	dc.b	$70,$63,$00
 _LAB_3657d:

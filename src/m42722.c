@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_757ee;
-extern volatile UBYTE DAT_76c52;
 extern __far BYTE LAB_4278c[];
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_42722   [$42722, original module m42722]
+ * SpellCharmMonsters   [$42722, original module m42722]
  * called from: FUN_44d32
  */
-void FUN_42722(void)
+void SpellCharmMonsters(void)
 
 {
   BYTE cVar1;
@@ -21,10 +21,10 @@ void FUN_42722(void)
   Player *local_8;
   
   AffectSpellTargets(0,(LONG)LAB_4278c /* "is charmed" */);
-  for (uVar2 = 1; (UBYTE)uVar2 <= DAT_76c52; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
-    cVar1 = FindEffect(*(Player **)(&DAT_757ee + uVar2 * 4),EF_CHARMED,(UBYTE *)&local_8);
+  for (uVar2 = 1; (UBYTE)uVar2 <= SpellTargetCount; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
+    cVar1 = FindEffect(*(Player **)(&SpellTargets + uVar2 * 4),EF_CHARMED,(UBYTE *)&local_8);
     if (cVar1 != '\0') {
-      CallEffectHandler(0xb,*(Player **)(&DAT_757ee + uVar2 * 4),local_8,0);
+      CallEffectHandler(0xb,*(Player **)(&SpellTargets + uVar2 * 4),local_8,0);
     }
   }
   return;

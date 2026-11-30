@@ -13,10 +13,10 @@ extern volatile UBYTE DAT_77a5c;
 extern volatile UBYTE DAT_77a73;
 
 /*
- * FUN_47150   [$47150, original module m47150]
+ * DrawMapIcon   [$47150, original module m47150]
  * called from: DrawMapSymbol, DrawOverheadMap
  */
-void FUN_47150(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void DrawMapIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   UBYTE uVar1;
@@ -33,7 +33,7 @@ void FUN_47150(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
         return;
       }
       DAT_77a73 = (&DAT_75023)[uVar2 * 2];
-      FUN_47084(*(WORD *)(&DAT_731b2 + uVar2 * 2),(WORD)uVar2);
+      LoadMapIconSet(*(WORD *)(&DAT_731b2 + uVar2 * 2),(WORD)uVar2);
     }
     DAT_77a73 = uVar1;
     if ((BYTE)p4 == '\0') {
@@ -50,10 +50,10 @@ void FUN_47150(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_4724e   [$4724e, original module m47150]
- * called from: FUN_27034
+ * FreeMapIconSets   [$4724e, original module m47150]
+ * called from: SwitchDisplayMode
  */
-void FUN_4724e(void)
+void FreeMapIconSets(void)
 
 {
   WORD iVar1;

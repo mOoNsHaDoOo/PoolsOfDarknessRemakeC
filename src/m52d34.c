@@ -9,7 +9,7 @@ extern volatile UBYTE Colours32;
 
 /*
  * SetColourMode   [$52d34, original module m52d34]
- * called from: FUN_273d8
+ * called from: GameMain
  */
 void SetColourMode(WORD p1)
 

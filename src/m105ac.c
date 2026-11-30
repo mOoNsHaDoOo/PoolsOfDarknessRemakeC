@@ -13,10 +13,10 @@ extern __far BYTE LAB_10794[];
 extern __far BYTE LAB_107a1[];
 
 /*
- * FUN_105ac   [$105ac, original module m105ac]
+ * ShowSpellsLeftTable   [$105ac, original module m105ac]
  * called from: MemorizeMenu
  */
-BYTE FUN_105ac(void)
+BYTE ShowSpellsLeftTable(void)
 
 {
   UBYTE bVar1;
@@ -34,7 +34,7 @@ BYTE FUN_105ac(void)
   for (cVar3 = '\0'; cVar3 < 3; cVar3++) {
     local_4e[(WORD)cVar3] = '\0';
     for (uVar4 = 1; (UBYTE)uVar4 < 10; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-      cVar2 = FUN_10250(uVar4,(WORD)cVar3,&uStack_4f);
+      cVar2 = SpellsLeftToMemorize(uVar4,(WORD)cVar3,&uStack_4f);
       local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar4 - 1) * 3 + 3] = cVar2;
       if (CurrentPlayer->spells_per_level[(LONG)(WORD)(uVar4 - 1) + (LONG)(WORD)cVar3 * 9] == 0) {
         local_4e[(LONG)(WORD)cVar3 + (LONG)(WORD)(uVar4 - 1) * 3 + 3] = -1;

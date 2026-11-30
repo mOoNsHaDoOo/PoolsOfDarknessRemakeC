@@ -28,10 +28,10 @@ extern __far BYTE LAB_3f1aa[];
 extern __far BYTE LAB_3f1be[];
 
 /*
- * FUN_3ef4a   [$3ef4a, original module m3ef4a]
- * called from: FUN_273d8
+ * JournalWordCheck   [$3ef4a, original module m3ef4a]
+ * called from: GameMain
  */
-BYTE FUN_3ef4a(void)
+BYTE JournalWordCheck(void)
 
 {
   WORD sVar2;
@@ -42,7 +42,7 @@ BYTE FUN_3ef4a(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   ClearMem((LONG)&DAT_77924,5);
-  FUN_4df80();
+  DrawPlainFrame();
   DAT_77b24 = '\0';
   do {
     DAT_77b24++;
@@ -54,7 +54,7 @@ BYTE FUN_3ef4a(void)
       sVar2 = Random(3);
       DAT_77b4f = (UBYTE)sVar2;
     } while ((&DAT_7236f)[(ULONG)DAT_77b4f + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14] == -1);
-    FUN_3eece((LONG)&DAT_77b25,*(UBYTE **)
+    DecodeJournalWord((LONG)&DAT_77b25,*(UBYTE **)
                        (&DAT_72372 +
                        (ULONG)DAT_77b4f * 4 + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14));
     PrintAt(3,2,0xb,0,(LONG)LAB_3f16f /* " journal, page " */);
@@ -71,15 +71,15 @@ BYTE FUN_3ef4a(void)
     PrintAt(0x13,4,7,0,lVar1);
     PrintAt(3,6,0xb,0,(LONG)LAB_3f1aa /* " type anything.    " */);
     ClearTextArea(4,8,0x26,8);
-    FUN_3eece((LONG)auStack_2d,(&DAT_7236a)[(LONG)(WORD)(UWORD)DAT_77b4e * 5]);
+    DecodeJournalWord((LONG)auStack_2d,(&DAT_7236a)[(LONG)(WORD)(UWORD)DAT_77b4e * 5]);
     PrintAt(4,8,7,0,(LONG)auStack_2d);
-    lVar1 = FUN_2d128((LONG)LAB_3f1be /* "Enter " */,9,0,0x14);
+    lVar1 = InputTextLine((LONG)LAB_3f1be /* "Enter " */,9,0,0x14);
     strcpy((LONG)&DAT_77b50,lVar1);
     DAT_77926 = 1;
-  } while ((DAT_77b24 != 3) && (sVar2 = FUN_56a0e(&DAT_77b25,&DAT_77b25), sVar2 == 0))
+  } while ((DAT_77b24 != 3) && (sVar2 = StringsEqualNoCase(&DAT_77b25,&DAT_77b25), sVar2 == 0))
   ;
   DAT_77927 = 1;
-  sVar2 = FUN_56a0e(&DAT_77b25,&DAT_77b25);
+  sVar2 = StringsEqualNoCase(&DAT_77b25,&DAT_77b25);
   DAT_77928 = 1;
   return sVar2 != 0;
 }

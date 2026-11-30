@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_529c6
+	xdef	_GlibResizeItem
 	xref	_ResourceShift
 	xref	_ALV_7088e
 	xref	_ALV_70948
@@ -15,11 +15,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_529c6   [$529c6]
-; called from: $7098c, _FUN_2c804, _FUN_52abe
+; _GlibResizeItem   [$529c6]
+; called from: $7098c, _CopyGlibEntry, _GlibReadItem
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_529c6:
+_GlibResizeItem:
 	link.w	a5,#$ffec
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.w	8(a5),a3
@@ -31,7 +31,7 @@ _FUN_529c6:
 	addq.w	#2,sp
 	blt.w	_LAB_529f0
 	move.l	a2,-(sp)
-	jsr	_ALV_7095a(a4)                     ; far call -> _FUN_51ad4
+	jsr	_ALV_7095a(a4)                     ; far call -> _GlibCount
 	cmp.w	d3,d0
 	addq.w	#4,sp
 	bgt.w	_LAB_529fc

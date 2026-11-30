@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_405da
-	xref	_FUN_40524
+	xdef	_SpellCurse
+	xref	_ApplySpellToSide
 	xref	_ALV_7025e
 	xref	_ALV_705d0
 	xref	_DAT_71fb0
@@ -14,11 +14,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_405da   [$405da]
+; _SpellCurse   [$405da]
 ; called from: _FUN_44b98
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_405da:
+_SpellCurse:
 	move.l	_DAT_71fb0(a4),-(sp)
 	pea	_LAB_40600(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
@@ -29,7 +29,7 @@ _FUN_405da:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_40524
+	jsr	_ApplySpellToSide
 	addq.w	#6,sp
 	rts
 _LAB_40600:

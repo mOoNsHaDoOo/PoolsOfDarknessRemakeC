@@ -13,10 +13,10 @@ extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_18e30   [$18e30, original module m18e30]
+ * FindUndead   [$18e30, original module m18e30]
  * called from: AiTryTurnUndead, TurnUndead
  */
-BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
+BYTE FindUndead(Player *p1,UBYTE *p2,LONG p3)
 
 {
   LONG lVar1;
@@ -44,7 +44,7 @@ BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
 
 /*
  * RecordAttack   [$1929c, original module m18e30]
- * called from: CombatSweep, FUN_146a4, FUN_1a40a, GuardAttacks, MonsterTurn
+ * called from: AimSelectTarget, AttackByMoving, CombatSweep, GuardAttacks, MonsterTurn
  */
 void RecordAttack(Player *p1,Player *p2)
 
@@ -68,17 +68,17 @@ void RecordAttack(Player *p1,Player *p2)
 }
 
 /*
- * FUN_19596   [$19596, original module m18e30]
+ * RangePenalty   [$19596, original module m18e30]
  * called from: ResolveAttack
  */
-void FUN_19596(Player *p1,Player *p2,UBYTE *p3)
+void RangePenalty(Player *p1,Player *p2,UBYTE *p3)
 
 {
   BYTE cVar1;
   BYTE cVar2;
   
-  cVar1 = FUN_2a994(p1,p2);
-  cVar2 = FUN_2b0b0(p1);
+  cVar1 = CombatantDistance(p1,p2);
+  cVar2 = HasRangedWeapon(p1);
   if (cVar2 == '\0') {
     cVar2 = cVar1;
   }
@@ -96,10 +96,10 @@ void FUN_19596(Player *p1,Player *p2,UBYTE *p3)
 }
 
 /*
- * FUN_1960e   [$1960e, original module m18e30]
- * called from: FUN_19700
+ * AiSelectSpellTarget   [$1960e, original module m18e30]
+ * called from: SelectSpellTarget
  */
-BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
+BYTE AiSelectSpellTarget(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
 
 {
   WORD p5_00;
@@ -116,7 +116,7 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
   p5_00 = (WORD)bVar4;
   p4_00 = 1;
   p3_00 = 0;
-  bVar1 = FUN_45cf0((UWORD)*(UBYTE *)p4);
+  bVar1 = SpellRange((UWORD)*(UBYTE *)p4);
   cVar2 = AiPickTarget(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5_00);
   if (cVar2 != '\0') {
     *(Player **)p3 = CurrentPlayer->turn->target;
@@ -127,7 +127,7 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
       cVar2 = IsPartySide(CurrentPlayer);
       *p2 = cVar2;
     }
-    cVar2 = FUN_1b680(*(Player **)p3,(UWORD)*(UBYTE *)p4,(WORD)(BYTE)*p2);
+    cVar2 = AiSpellWorth(*(Player **)p3,(UWORD)*(UBYTE *)p4,(WORD)(BYTE)*p2);
     *(UBYTE *)p5 = '\0' < cVar2;
     if (*(BYTE *)p5 != '\0') {
       *(Player **)p1 = CurrentPlayer->turn->target;
@@ -142,10 +142,10 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
 }
 
 /*
- * FUN_19700   [$19700, original module m18e30]
+ * SelectSpellTarget   [$19700, original module m18e30]
  * called from: FUN_1980a
  */
-BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
+BYTE SelectSpellTarget(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
     LONG frame_[7];   /* original stack frame: uStack_b=-$b, auStack_a=-$a, uStack_6=-$6, local_5=-$5 */
@@ -167,15 +167,15 @@ BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
     p4_00 = (WORD)(BYTE)p3;
     p3_00 = 0;
     p7 = p4;
-    bVar1 = FUN_45cf0(p1 & 0xff);
+    bVar1 = SpellRange(p1 & 0xff);
     AimCursor(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5,(LONG)p6,p7);
     CurrentPlayer->turn->target = *(Player **)p1_00;
   }
   else if ((BYTE)p3 == '\0') {
-    (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
+    (*(BYTE *)((UBYTE *)frame_ + 7)) = AiSelectSpellTarget(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
   else if (SpellTable[(UBYTE)p1].targeting == 8) {
-    (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
+    (*(BYTE *)((UBYTE *)frame_ + 7)) = AiSelectSpellTarget(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
   else {
     (*(BYTE *)((UBYTE *)frame_ + 7)) = CombatSpellTargets(p1 & 0xff,p4);

@@ -7,8 +7,8 @@
 	xdef	_LAB_350c4
 	xdef	_LAB_350c7
 	xdef	_LAB_351cc
-	xref	_FUN_350ca
-	xref	_FUN_3516c
+	xref	_ListBoxMove
+	xref	_RequestSaveDisk
 
 	section	text,code
 _LAB_350c4:
@@ -16,9 +16,9 @@ _LAB_350c4:
 _LAB_350c7:
 	dc.b	$25,$73,$00
 
-; _FUN_350ca [$350ca-$3516c] is implemented in C (src/)
+; _ListBoxMove [$350ca-$3516c] is implemented in C (src/)
 
-; _FUN_3516c [$3516c-$351cc] is implemented in C (src/)
+; _RequestSaveDisk [$3516c-$351cc] is implemented in C (src/)
 _LAB_351cc:
 	dc.b	'Please insert disk 3.',0
 _LAB_351e2:

@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2d128
-	xdef	_FUN_2d2e0
+	xdef	_InputTextLine
+	xdef	_InputNumberField
 	xdef	_LAB_2d49a
 	xdef	_FUN_2d49e
 	xdef	_FUN_2d524
-	xdef	_FUN_2d746
+	xdef	_ShowLoadingMessage
 	xref	_PrintAt
 	xref	_ShowMessageLine
 	xref	_WaitShort
@@ -17,10 +17,10 @@
 	xref	_FUN_2d53c
 	xref	_ClearTextArea
 	xref	_FUN_2d58a
-	xref	_FUN_2d5d4
-	xref	_FUN_2d614
-	xref	_FUN_2d636
-	xref	_FUN_2d730
+	xref	_ClearTextWindow
+	xref	_SetTextWindow
+	xref	_PrintWrapped
+	xref	_PressButtonToContinue
 	xref	_ALV_70330
 	xref	_ALV_704da
 	xref	_ALV_70870
@@ -45,11 +45,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_2d128   [$2d128]
-; called from: $70380, _EclInputString, _FUN_1e640, _FUN_3643e, _FUN_3ef4a
+; _InputTextLine   [$2d128]
+; called from: $70380, _AskCharacterName, _EclInputString, _JournalWordCheck, _SaveCharacter
 ; stack parameters: 4(sp) long, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2d128:
+_InputTextLine:
 	link.w	a5,#$fff0
 	movem.l	d2-d4,-(sp)
 	move.b	13(a5),d3
@@ -67,7 +67,7 @@ _LAB_2d148:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.w	#$23,-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _FUN_55fe2
+	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
 	move.b	d0,d4
 	clr.b	_DAT_74deb(a4)
 	clr.b	_DAT_74dea(a4)
@@ -162,7 +162,7 @@ _LAB_2d148:
 	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.w	#1,-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_708a0(a4)                     ; far call -> _FUN_4eb9c
+	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
 	lea	54(sp),sp
 	moveq	#0,d0
 	move.b	d2,d0
@@ -171,13 +171,13 @@ _LAB_2d148:
 	move.b	d3,d1
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _FUN_4ebe4
+	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	pea	_DAT_74dea(a4)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70894(a4)                     ; far call -> _FUN_4e6aa
+	jsr	_ALV_70894(a4)                     ; far call -> _InputString
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_2d2c0
@@ -186,9 +186,9 @@ _LAB_2d148:
 _LAB_2d2c0:
 	clr.b	_DAT_74de8(a4)
 _LAB_2d2c4:
-	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
+	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
 	pea	_DAT_74dea(a4)
-	jsr	_ALV_70a62(a4)                     ; far call -> _FUN_55d4c
+	jsr	_ALV_70a62(a4)                     ; far call -> _UpperCaseString
 	lea	_DAT_74dea(a4),a0
 	move.l	a0,d0
 	addq.w	#4,sp
@@ -197,11 +197,11 @@ _LAB_2d2c4:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_2d2e0   [$2d2e0]
+; _InputNumberField   [$2d2e0]
 ; called from: _EclInputNumber
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2d2e0:
+_InputNumberField:
 	link.w	a5,#$fff0
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	8(a5),a2
@@ -306,7 +306,7 @@ _LAB_2d300:
 	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.w	#1,-(sp)
 	move.w	-2(a5),-(sp)
-	jsr	_ALV_708a0(a4)                     ; far call -> _FUN_4eb9c
+	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.w	#4,d0
@@ -314,19 +314,19 @@ _LAB_2d300:
 	move.b	d4,d1
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _FUN_4ebe4
+	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
 	lea	46(sp),sp
 _LAB_2d43e:
 	move.l	a2,-(sp)
 	move.w	#$7fff,-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7089a(a4)                     ; far call -> _FUN_4ea98
+	jsr	_ALV_7089a(a4)                     ; far call -> _InputNumber
 	move.w	d0,d3
 	addq.w	#8,sp
 	bge.w	_LAB_2d452
 	bra.w	_LAB_2d43e
 _LAB_2d452:
-	jsr	_ALV_708b2(a4)                     ; far call -> _FUN_4ec00
+	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
 	move.w	d3,d0
 	movem.l	(sp)+,d2-d4/a2
 	unlk	a5
@@ -338,7 +338,7 @@ _LAB_2d49a:
 
 ;----------------------------------------------------------------------
 ; _FUN_2d49e   [$2d49e]
-; called from: $7038c, _CheckOldAge, _EclDamage, _FUN_2d730, _FUN_3ead2, _ShowDamage
+; called from: $7038c, _CheckOldAge, _EclDamage, _EndCombat, _PressButtonToContinue, _ShowDamage
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2d49e:
@@ -347,7 +347,7 @@ _FUN_2d49e:
 	movea.l	16(sp),a2
 	move.l	_DAT_731ba(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_2d4c0
@@ -365,11 +365,11 @@ _LAB_2d4c6:
 	move.b	13(sp),d1
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _FUN_4ebe4
+	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
 	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	move.l	a2,-(sp)
 	jsr	_ALV_708b8(a4)                     ; far call -> _FUN_4ed1c
-	jsr	_ALV_70870(a4)                     ; far call -> _FUN_4e2f2
+	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
 	addq.w	#6,sp
 _LAB_2d4ea:
 	movem.l	(sp)+,d2/a2
@@ -381,11 +381,11 @@ _LAB_2d4ea:
 
 ;----------------------------------------------------------------------
 ; _FUN_2d524   [$2d524]
-; called from: $7039e, _FUN_307cc, _FUN_38cec
+; called from: $7039e, _WaitKeyTimeout, _WaitMenuEvent
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_2d524:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	move.l	d0,d1
 	lsl.l	#1,d0
 	add.l	d1,d0
@@ -402,19 +402,19 @@ _FUN_2d524:
 
 ; _FUN_2d58a [$2d58a-$2d5d4] is implemented in C (src/)
 
-; _FUN_2d5d4 [$2d5d4-$2d614] is implemented in C (src/)
+; _ClearTextWindow [$2d5d4-$2d614] is implemented in C (src/)
 
-; _FUN_2d614 [$2d614-$2d636] is implemented in C (src/)
+; _SetTextWindow [$2d614-$2d636] is implemented in C (src/)
 
-; _FUN_2d636 [$2d636-$2d730] is implemented in C (src/)
+; _PrintWrapped [$2d636-$2d730] is implemented in C (src/)
 
-; _FUN_2d730 [$2d730-$2d746] is implemented in C (src/)
+; _PressButtonToContinue [$2d730-$2d746] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2d746 (unreferenced)   [$2d746]
+; _ShowLoadingMessage (unreferenced)   [$2d746]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2d746:
+_ShowLoadingMessage:
 	move.w	#$18,-(sp)
 	move.w	#$27,-(sp)
 	move.w	#$18,-(sp)

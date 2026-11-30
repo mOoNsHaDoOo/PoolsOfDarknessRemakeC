@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_42e0e[];
 
 /*
- * FUN_42df0   [$42df0, original module m42c7c]
+ * ScrollOfProtection   [$42df0, original module m42c7c]
  * called from: FUN_44d32
  */
-void FUN_42df0(void)
+void ScrollOfProtection(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42e0e);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42e0e);
   return;
 }

@@ -29,7 +29,7 @@ _LAB_28e2e:
 
 ;----------------------------------------------------------------------
 ; _ShowPartyList   [$28e32]
-; called from: $701c4, _AskAreYouSure, _ChooseCharacter, _EclAddExperience, _EclAddNpc, _EclClearBox, _EclDump, _EclLoadFiles ...
+; called from: $701c4, _AdventureLoop, _AskAreYouSure, _CampFixParty, _ChooseCharacter, _EclAddExperience, _EclAddNpc, _EclClearBox ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _ShowPartyList:

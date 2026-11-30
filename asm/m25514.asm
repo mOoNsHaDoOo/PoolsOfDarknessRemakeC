@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FeeblemindGaze
-	xref	_FUN_25514
+	xref	_EffectInvisibleToAnimals
 	xref	_ALV_70120
 	xref	_ALV_70126
 	xref	_ALV_70162
@@ -16,18 +16,18 @@
 	xref	_ALV_70270
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 	xref	_DAT_75cf8
-	xref	_DAT_76ad2
+	xref	_DamageType
 	xref	_ActionTarget
 
 	section	text,code
 
-; _FUN_25514 [$25514-$25554] is implemented in C (src/)
+; _EffectInvisibleToAnimals [$25514-$25554] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FeeblemindGaze   [$25554]
-; called from: _FUN_26a40
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _FeeblemindGaze:
@@ -46,17 +46,17 @@ _LAB_2556e:
 	move.w	#$44,-(sp)
 	movea.l	_DAT_75cf8(a4),a0
 	jsr	(a0)
-	move.l	_DAT_757f2(a4),_ActionTarget(a4)
+	move.l	_FirstSpellTarget(a4),_ActionTarget(a4)
 	tst.b	-5(a5)
 	addq.w	#8,sp
 	beq.w	_LAB_25668
 	move.l	_ActionTarget(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70270(a4)                     ; far call -> _FUN_2a994
+	jsr	_ALV_70270(a4)                     ; far call -> _CombatantDistance
 	cmpi.b	#2,d0
 	addq.w	#8,sp
 	bcc.w	_LAB_25668
-	move.w	#$10,_DAT_76ad2(a4)
+	move.w	#$10,_DamageType(a4)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_2566c(pc)

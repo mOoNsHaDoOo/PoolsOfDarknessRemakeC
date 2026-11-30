@@ -62,16 +62,16 @@ void EclCheckParty(void)
 {
   EclReadOperands(6);
   if (DAT_76eab == 1) {
-    FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+    MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   }
   else {
     EclEvalOperand(1);
   }
   EclEvalOperand(2);
-  FUN_20714((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
-  FUN_20714((UWORD)DAT_76eef,(UWORD)DAT_76f30);
-  FUN_20714((UWORD)DAT_76ef0,(UWORD)DAT_76f31);
-  FUN_20714((UWORD)DAT_76ef1,(UWORD)DAT_76f32);
+  MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
+  MakeWord((UWORD)DAT_76eef,(UWORD)DAT_76f30);
+  MakeWord((UWORD)DAT_76ef0,(UWORD)DAT_76f31);
+  MakeWord((UWORD)DAT_76ef1,(UWORD)DAT_76f32);
   DAT_77ae1 = 0xff;
   DAT_77ae2 = 0;
   return;
@@ -105,20 +105,20 @@ void EclCombat(void)
       bVar3 = GameVars->unk_022 != 0;
     }
     else {
-      FUN_3ead2();
+      EndCombat();
     }
   }
   else {
-    FUN_3da24();
+    UnloadPicFile();
     FUN_21a2a();
     bVar2 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
     if (bVar2 < GameVars->unk_037) {
       GameVars->unk_037 = bVar2;
     }
     CombatMainLoop();
-    FUN_3ead2();
+    EndCombat();
     if (GameVars->unk_022 == 0) {
-      FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
+      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
     }
   }
   if (GameVars->unk_022 == 0) {
@@ -132,7 +132,7 @@ void EclCombat(void)
   DAT_772b6 = 0;
   if ((((bVar3) && (RedrawScreen(), GameVars->unk_022 == 0)) && (DAT_75b43 == '\0')) &&
      (GameVars->unk_024 == 1)) {
-    FUN_3cfc4();
+    DrawOverlandParty();
   }
   DAT_7695a = uVar1;
   return;
@@ -160,11 +160,11 @@ void EclOnGoto(void)
   while ((bVar4 < bVar3 && (!bVar1))) {
     if (bVar2 == bVar4) {
       if (EclOpcode == '%') {
-        EclPC = FUN_20714((UWORD)(UBYTE)(&DAT_76eec)[(WORD)(UWORD)bVar4],
+        EclPC = MakeWord((UWORD)(UBYTE)(&DAT_76eec)[(WORD)(UWORD)bVar4],
                                  (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
       }
       else {
-        FUN_2147e(bVar4 + 1);
+        EclPushReturn(bVar4 + 1);
       }
       bVar1 = true;
     }
@@ -192,13 +192,13 @@ void EclRob(void)
   bVar2 = EclEvalOperand(2);
   bVar3 = EclEvalOperand(3);
   if (cVar1 == '\0') {
-    FUN_215bc(100 - (UWORD)bVar2,CurrentPlayer);
-    FUN_21616((UWORD)bVar3,CurrentPlayer);
+    RobMoney(100 - (UWORD)bVar2,CurrentPlayer);
+    RobItems((UWORD)bVar3,CurrentPlayer);
   }
   else {
     for (p2 = PartyList; p2 != (Player *)0x0; p2 = p2->next) {
-      FUN_215bc(100 - (UWORD)bVar2,p2);
-      FUN_21616((UWORD)bVar3,p2);
+      RobMoney(100 - (UWORD)bVar2,p2);
+      RobItems((UWORD)bVar3,p2);
     }
   }
   return;
@@ -245,7 +245,7 @@ void EclDelay(void)
 
 {
   EclPC++;
-  FUN_3d7d0(600);
+  WaitMillis(600);
   return;
 }
 
@@ -293,7 +293,7 @@ void EclDamage(void)
       for (bVar9 = 1; bVar9 < (UBYTE)sVar2; bVar9++) {
         pPVar11 = pPVar11->next;
       }
-      cVar8 = FUN_22cee(pPVar11,(UWORD)bVar7);
+      cVar8 = EclAttackHits(pPVar11,(UWORD)bVar7);
       if (cVar8 != '\0') {
         ShowDamage(p1,pPVar11);
       }
@@ -350,11 +350,11 @@ void EclDamage(void)
     }
   }
   if (DAT_75b43 != '\0') {
-    FUN_4df80();
+    DrawPlainFrame();
     DAT_7759f = 2;
     DAT_76ad4 = 2;
     PrintTextBox(1,1,0x26,0x16,10,0,1,"The entire party is killed!");
-    FUN_3d7d0(3000);
+    WaitMillis(3000);
   }
   CurrentPlayer = pPVar1;
   FUN_2d49e(0xf,0,DAT_731ba);

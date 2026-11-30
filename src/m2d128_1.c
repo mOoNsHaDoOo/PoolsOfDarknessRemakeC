@@ -15,10 +15,10 @@ extern volatile UBYTE DAT_77ad2;
 extern volatile UBYTE DAT_77ad3;
 
 /*
- * FUN_2d636   [$2d636, original module m2d128_1]
- * called from: FUN_2d636
+ * PrintWrapped   [$2d636, original module m2d128_1]
+ * called from: PrintWrapped
  */
-void FUN_2d636(WORD p1,UBYTE *p2)
+void PrintWrapped(WORD p1,UBYTE *p2)
 
 {
   WORD sVar2;
@@ -34,21 +34,21 @@ void FUN_2d636(WORD p1,UBYTE *p2)
     if ((WORD)uVar3 < 0) {
       uVar3 = DAT_77ace - 1;
     }
-    puVar1 = (UBYTE *)FUN_3d0d0((LONG)p2,0,uVar3 - 1);
-    FUN_2d636(p1 & 0xff,puVar1);
+    puVar1 = (UBYTE *)SubString((LONG)p2,0,uVar3 - 1);
+    PrintWrapped(p1 & 0xff,puVar1);
     sVar2 = StrLength((LONG)p2);
-    puVar1 = (UBYTE *)FUN_3d0d0((LONG)p2,uVar3 + 1,sVar2 - uVar3);
-    FUN_2d636(p1 & 0xff,puVar1);
+    puVar1 = (UBYTE *)SubString((LONG)p2,uVar3 + 1,sVar2 - uVar3);
+    PrintWrapped(p1 & 0xff,puVar1);
   }
   else {
     if ((DAT_77acf < DAT_77ad2) && (DAT_77ad1 == '\0')) {
-      FUN_2d5d4();
+      ClearTextWindow();
     }
     else if (DAT_77acd < DAT_77ad2) {
       if (DAT_77ad1 != '\0') {
-        FUN_2d730();
+        PressButtonToContinue();
       }
-      FUN_2d5d4();
+      ClearTextWindow();
     }
     PrintAt((UWORD)DAT_77ad3,(UWORD)DAT_77ad2,p1 & 0xff,(UWORD)DAT_77acc,(LONG)p2);
     DAT_77ad1 = 1;

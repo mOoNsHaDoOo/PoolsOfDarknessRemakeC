@@ -149,7 +149,7 @@ _LAB_5a5e0:
 _LAB_5a624:
 	move.l	_DAT_77fa6(a4),-(sp)
 	move.w	_DAT_77faa(a4),-(sp)
-	jsr	_ALV_70198(a4)                     ; far call -> _FUN_273d8
+	jsr	_ALV_70198(a4)                     ; far call -> _GameMain
 	addq.w	#6,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88

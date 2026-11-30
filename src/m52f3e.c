@@ -35,7 +35,7 @@ extern volatile UWORD Palette;
 
 /*
  * ResumeDisplay   [$52f3e, original module m52f3e]
- * called from: FUN_4e220
+ * called from: InitSystem
  */
 void ResumeDisplay(void)
 
@@ -49,7 +49,7 @@ void ResumeDisplay(void)
 
 /*
  * SuspendDisplay   [$52f8e, original module m52f3e]
- * called from: FUN_4e276
+ * called from: ShutdownSystem
  */
 void SuspendDisplay(void)
 
@@ -83,16 +83,16 @@ void SwapScreens(void)
   DAT_755b1 = 1 - DAT_755b1;
   DAT_755b0 = 1 - DAT_755b0;
   ScreenToFront((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
-  lVar1 = FUN_54424();
+  lVar1 = GetTicks();
   do {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
   } while (lVar2 == lVar1);
   return;
 }
 
 /*
  * ShowFrontScreen   [$52fe0, original module m52f3e]
- * called from: AskForDisk, FUN_3516c, FUN_56aee, FUN_56afe, TryLoadFile
+ * called from: AskForDisk, ClosePrinter, PrinterPutChar, RequestSaveDisk, TryLoadFile
  */
 void ShowFrontScreen(void)
 
@@ -187,7 +187,7 @@ void FUN_53214(void)
 
 /*
  * SelectDrawBuffer   [$53362, original module m52f3e]
- * called from: AskForDisk, DrawOnFrontScreen, FUN_2f7ec, FUN_4e6aa, FUN_4ed1c, FUN_4ed36, FUN_4ed8a, FUN_50f72 ...
+ * called from: AskForDisk, DrawOnFrontScreen, DumpResourceGroups, FUN_4ed1c, InputString, MessageAskYesNo, OpenDisplay, PlayFinale ...
  */
 void SelectDrawBuffer(WORD p1)
 
@@ -235,7 +235,7 @@ LONG ReadPaletteFile(WORD p1)
 
 /*
  * LoadPaletteFile   [$533d8, original module m52f3e]
- * called from: FUN_2d8a0
+ * called from: InitGame
  */
 void LoadPaletteFile(WORD p1,LONG p2)
 
@@ -244,7 +244,7 @@ void LoadPaletteFile(WORD p1,LONG p2)
   
   strcpy((LONG)auStack_53,p2);
   DAT_73a0c = 0;
-  FUN_56768(auStack_53,(LONG)LAB_5341a /* "FON" */,1);
+  SetFileExtension(auStack_53,(LONG)LAB_5341a /* "FON" */,1);
   LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,ReadPaletteFile);
   return;
 }
@@ -285,7 +285,7 @@ void FUN_5341e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FillRect   [$53650, original module m52f3e]
- * called from: ClearTextArea, FUN_1d248, FUN_2c900, FUN_2d128, FUN_2d2e0, FUN_2d58a, FUN_3abbe, FUN_4e494 ...
+ * called from: ClearTextArea, DrawIconEditor, EditCharacterName, FUN_2c900, FUN_2d58a, FillScreenColour, InputNumberField, InputString ...
  */
 void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -405,7 +405,7 @@ void ScrollScreenRows(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * ScrollArea   [$539f4, original module m52f3e]
- * called from: FUN_345ec
+ * called from: ListBoxScrollTo
  */
 void ScrollArea(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
@@ -420,12 +420,12 @@ void ScrollArea(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   FUN_5a3dc(p1,p2,p5,p6,(UBYTE *)&p5,(UBYTE *)&p6);
   p5 -= p1;
   p6 -= p2;
-  p1 = FUN_55ffe(0,p1);
-  p2 = FUN_55ffe(0,p2);
+  p1 = MaxWord(0,p1);
+  p2 = MaxWord(0,p2);
   sVar2 = ScreenHeight();
-  p3 = FUN_55fe2(p3,sVar2);
+  p3 = MinWord(p3,sVar2);
   sVar2 = ScreenWidth();
-  p4 = FUN_55fe2(p4,sVar2);
+  p4 = MinWord(p4,sVar2);
   if ((p1 < p3) && (p2 < p4)) {
     if ((p6 == 0) && ((p2 == 0 && (sVar2 = ScreenWidth(), sVar2 == p4)))) {
       ScrollScreenRows(p1,p3,p5,p4_00);
@@ -500,7 +500,7 @@ void SetPaletteColour(WORD p1,WORD p2)
 {
   WORD sVar1;
   
-  sVar1 = FUN_55fe2(p1,0x1f);
+  sVar1 = MinWord(p1,0x1f);
   (&Palette)[sVar1] = p2;
   LoadPalette((UWORD)(0xf < p1));
   return;
@@ -543,7 +543,7 @@ void ConvertPalette(UBYTE *p1)
 
 /*
  * SetPalette   [$53e88, original module m52f3e]
- * called from: FUN_4eece, LoadResourcePalette, UpdateScreen
+ * called from: FadePalette, LoadResourcePalette, UpdateScreen
  */
 void SetPalette(LONG p1)
 
@@ -555,7 +555,7 @@ void SetPalette(LONG p1)
 
 /*
  * FUN_53f10   [$53f10, original module m52f3e]
- * called from: FUN_50b16
+ * called from: LoadImagePalette
  */
 void FUN_53f10(void)
 
@@ -565,7 +565,7 @@ void FUN_53f10(void)
 
 /*
  * ScreenHeight   [$53f12, original module m52f3e]
- * called from: FUN_37f40, FUN_4e494, GadgetHandler1, ResetClipRect, ScrollArea, SetClipRect
+ * called from: FUN_37f40, FillScreenColour, GadgetHandler1, ResetClipRect, ScrollArea, SetClipRect
  */
 WORD ScreenHeight(void)
 
@@ -575,7 +575,7 @@ WORD ScreenHeight(void)
 
 /*
  * ScreenWidth   [$53f18, original module m52f3e]
- * called from: FUN_4e494, FUN_5070c, FUN_58ef2, ResetClipRect, ScrollArea, ScrollScreenRows, SetClipRect
+ * called from: FillScreenColour, ResetClipRect, ScrollArea, ScrollScreenRows, SetClipRect, SetPointerFromImage, SliderDrawKnob
  */
 WORD ScreenWidth(void)
 
@@ -585,7 +585,7 @@ WORD ScreenWidth(void)
 
 /*
  * PixelByteShift   [$53f1e, original module m52f3e]
- * called from: DrawImageBits, FUN_4eece, FUN_5024e, FUN_50632, FUN_5070c, FUN_50a0e, FUN_50b16, RestoreScreenArea ...
+ * called from: DrawImageBits, DrawImageClipped, FUN_50a0e, FadePalette, ImageScreenRect, LoadImagePalette, RestoreScreenArea, SaveScreenArea ...
  */
 WORD PixelByteShift(void)
 
@@ -595,7 +595,7 @@ WORD PixelByteShift(void)
 
 /*
  * PlaneCount   [$53f22, original module m52f3e]
- * called from: DrawRLEImage, FUN_4eece, FUN_5070c, FUN_50a30, RestoreScreenArea, SaveScreenArea
+ * called from: DrawRLEImage, FadePalette, RestoreScreenArea, SaveScreenArea, SetPointerFromImage, TranslateImageColours
  */
 WORD PlaneCount(void)
 
@@ -613,7 +613,7 @@ WORD PlaneCount(void)
 
 /*
  * FUN_53f30   [$53f30, original module m52f3e]
- * called from: FUN_5070c, FUN_50b16
+ * called from: LoadImagePalette, SetPointerFromImage
  */
 BYTE FUN_53f30(void)
 
@@ -623,7 +623,7 @@ BYTE FUN_53f30(void)
 
 /*
  * SelectPlane   [$53f34, original module m52f3e]
- * called from: BlitScreenBox, DrawImageBits, DrawRLEImage, FUN_500c2, FUN_5024e, RestoreScreenArea, SaveScreenArea
+ * called from: BlitScreenBox, DrawImageBits, DrawImageClipped, DrawRLEImage, FUN_500c2, RestoreScreenArea, SaveScreenArea
  */
 void SelectPlane(WORD p1)
 
@@ -639,7 +639,7 @@ void SelectPlane(WORD p1)
 
 /*
  * SetDrawPos   [$53f88, original module m52f3e]
- * called from: BlitScreenBox, DrawImageBits, DrawRLEImage, FUN_500c2, FUN_5024e, PlotPixel, RestoreScreenArea, SaveScreenArea
+ * called from: BlitScreenBox, DrawImageBits, DrawImageClipped, DrawRLEImage, FUN_500c2, PlotPixel, RestoreScreenArea, SaveScreenArea
  */
 void SetDrawPos(WORD p1,WORD p2)
 
@@ -678,7 +678,7 @@ void GetScreenBlock(LONG p1,WORD p2,WORD p3)
 
 /*
  * OpenTimer   [$5439a, original module m52f3e]
- * called from: FUN_4e220
+ * called from: InitSystem
  */
 void OpenTimer(void)
 

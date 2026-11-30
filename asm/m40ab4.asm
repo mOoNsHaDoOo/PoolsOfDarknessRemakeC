@@ -5,30 +5,30 @@
 	include	"pod.i"
 
 	xdef	_LAB_40afc
-	xdef	_FUN_40afe
-	xref	_FUN_40ab4
-	xref	_FUN_45e88
+	xdef	_SpellSleep
+	xref	_SpellShockingGrasp
+	xref	_ApplySpellToTargets
 	xref	_ALV_70126
 	xref	_ALV_7024c
-	xref	_DAT_757ee
-	xref	_DAT_758e2
-	xref	_DAT_76c52
+	xref	_SpellTargets
+	xref	_CastingSpell
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 	xref	_DAT_77b7a
 	xref	_DAT_77b7b
 
 	section	text,code
 
-; _FUN_40ab4 [$40ab4-$40afc] is implemented in C (src/)
+; _SpellShockingGrasp [$40ab4-$40afc] is implemented in C (src/)
 _LAB_40afc:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_40afe   [$40afe]
+; _SpellSleep   [$40afe]
 ; called from: _FUN_44b98
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_40afe:
+_SpellSleep:
 	link.w	a5,#$fffc
 	movem.l	d2,-(sp)
 	move.b	#1,_DAT_76c53(a4)
@@ -43,7 +43,7 @@ _LAB_40b24:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	moveq	#0,d0
 	move.b	137(a0),d0
@@ -64,7 +64,7 @@ _LAB_40b5a:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	cmpi.b	#6,88(a0)
 	bne.w	_LAB_40b78
@@ -96,7 +96,7 @@ _LAB_40ba4:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	cmpi.b	#1,94(a0)
 	beq.w	_LAB_40bf0
@@ -105,7 +105,7 @@ _LAB_40ba4:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
@@ -121,12 +121,12 @@ _LAB_40bf0:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	clr.l	0(a0,d0.l)
 _LAB_40bfe:
 	addq.b	#1,d2
 _LAB_40c00:
-	cmp.b	_DAT_76c52(a4),d2
+	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_40b24
 	pea	_LAB_40c2c(pc)
 	clr.w	-(sp)
@@ -134,9 +134,9 @@ _LAB_40c00:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	moveq	#0,d0
-	move.b	_DAT_758e2(a4),d0
+	move.b	_CastingSpell(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_45e88
+	jsr	_ApplySpellToTargets
 	lea	14(sp),sp
 	movem.l	(sp)+,d2
 	unlk	a5

@@ -10,7 +10,6 @@ extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7358e;
 extern volatile UBYTE DAT_757c6;
 extern volatile WORD DAT_75f2c;
-extern UBYTE DAT_76c40;
 extern volatile UBYTE DAT_77929;
 extern volatile UBYTE DAT_7792a;
 extern volatile UBYTE DAT_7792b;
@@ -27,6 +26,7 @@ extern volatile LONG DAT_77d78;
 extern volatile LONG DAT_77d7c;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern UBYTE PooledMoney;
 extern volatile UBYTE SquareFlagsHere;
 
 /*
@@ -44,7 +44,7 @@ void TempleMenu(void)
   RedrawScreen();
   DAT_779bf = 1;
   ShowPartyList(CurrentPlayer);
-  ClearMem((LONG)&DAT_76c40,0xc);
+  ClearMem((LONG)&PooledMoney,0xc);
   DAT_77a3c = 0;
   bVar1 = false;
   do {
@@ -55,7 +55,7 @@ void TempleMenu(void)
         bVar2 = 3;
       }
       else if ((bVar2 == 0x84) || (bVar2 == 0x88)) {
-        FUN_33ad4((UWORD)bVar2);
+        CyclePartyMember((UWORD)bVar2);
         bVar2 = 0xff;
       }
     }
@@ -69,7 +69,7 @@ void TempleMenu(void)
         CharacterViewMenu(&DAT_757c6);
         break;
       case 4:
-        FUN_4aa02();
+        FullyRestoreParty();
         break;
       case 6:
         bVar1 = true;
@@ -97,10 +97,10 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
   BYTE cVar7;
   
   DrawOnFrontScreen(1);
-  sVar2 = FUN_55fe2(5,(WORD)(BYTE)((BYTE)p1 + -5));
-  sVar2 = FUN_55ffe(0,(WORD)(BYTE)sVar2);
-  sVar3 = FUN_55fe2(5,(WORD)(BYTE)((BYTE)p2 + -5));
-  sVar3 = FUN_55ffe(0,(WORD)(BYTE)sVar3);
+  sVar2 = MinWord(5,(WORD)(BYTE)((BYTE)p1 + -5));
+  sVar2 = MaxWord(0,(WORD)(BYTE)sVar2);
+  sVar3 = MinWord(5,(WORD)(BYTE)((BYTE)p2 + -5));
+  sVar3 = MaxWord(0,(WORD)(BYTE)sVar3);
   for (cVar7 = '\0'; cVar7 < 11; cVar7++) {
     cVar1 = (BYTE)sVar3 + cVar7;
     for (cVar6 = '\0'; cVar6 < 11; cVar6++) {
@@ -122,10 +122,10 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
       if (cVar5 != '\0') {
         p3_00 += 8;
       }
-      FUN_47150(cVar6 + 2,cVar7 + 2,p3_00,1,0);
+      DrawMapIcon(cVar6 + 2,cVar7 + 2,p3_00,1,0);
     }
   }
-  FUN_47150((BYTE)((BYTE)p1 - (BYTE)sVar2) + 2,(BYTE)((BYTE)p2 - (BYTE)sVar3) + 2,
+  DrawMapIcon((BYTE)((BYTE)p1 - (BYTE)sVar2) + 2,(BYTE)((BYTE)p2 - (BYTE)sVar3) + 2,
             (WORD)((ULONG)(LONG)(WORD)(p3 & 0xff) / 2) + 0x110,1,0);
   UpdateScreen();
   return;
@@ -133,7 +133,7 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
 
 /*
  * AllocViewMemory   [$4adca, original module m4aa02]
- * called from: FUN_2d7f2
+ * called from: AllocGameMemory
  */
 void AllocViewMemory(void)
 
@@ -145,7 +145,7 @@ void AllocViewMemory(void)
 
 /*
  * SetSkyGround   [$4ade6, original module m4aa02]
- * called from: FUN_273d8
+ * called from: GameMain
  */
 void SetSkyGround(WORD p1,WORD p2,WORD p3,WORD p4)
 

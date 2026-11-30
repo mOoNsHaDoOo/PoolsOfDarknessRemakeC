@@ -6,21 +6,21 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_75b42;
-extern volatile WORD DAT_76ad0;
-extern volatile UBYTE DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern volatile WORD DamageAmount;
+extern volatile UBYTE DamageType;
 
 /*
- * FUN_24f04   [$24f04, original module m24da8_1]
- * called from: FUN_26a40
+ * FireShieldColdEffect   [$24f04, original module m24da8_1]
+ * called from: InstallEffectHandlers
  */
-void FUN_24f04(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void FireShieldColdEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    if (((UBYTE)DAT_76ad2 & 1) == 0) {
-      if ((((UBYTE)DAT_76ad2 & 2) != 0) && (DAT_75b42 == '\0')) {
-        DAT_76ad0 = DAT_76ad0 * 2;
+    if (((UBYTE)DamageType & 1) == 0) {
+      if ((((UBYTE)DamageType & 2) != 0) && (DAT_75b42 == '\0')) {
+        DamageAmount = DamageAmount * 2;
       }
     }
     else {

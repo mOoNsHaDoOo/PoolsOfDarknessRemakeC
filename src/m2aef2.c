@@ -25,7 +25,7 @@ extern Player * volatile PartyList;
 void CenterViewOnCursor(void)
 
 {
-  FUN_4e082();
+  DrawCombatFrame();
   FUN_48b02();
   CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
   return;
@@ -33,7 +33,7 @@ void CenterViewOnCursor(void)
 
 /*
  * ChooseCharacter   [$2af22, original module m2aef2]
- * called from: EclWho, FUN_3237a, FUN_46052, LayOnHands, PaladinCureDisease, TradeMoney
+ * called from: ChooseSpellTargets, EclWho, LayOnHands, PaladinCureDisease, TradeItem, TradeMoney
  */
 void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
 
@@ -47,7 +47,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
   UBYTE auStack_2e [105];   /* Ghidra: 41 */
   UBYTE local_5;
   
-  FUN_38184(*(Player **)p4);
+  SetChosenPlayer(*(Player **)p4);
   uVar1 = DAT_779c1;
   DAT_757f0 = (BYTE)p3;
   DAT_779c2 = CurrentPlayer;
@@ -63,7 +63,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
       cVar4 = '\0';
     }
     DAT_779c1 = uVar1;
-    FUN_38184(*(Player **)p4);
+    SetChosenPlayer(*(Player **)p4);
     if ((BYTE)p2 == '\0') {
       MenuInitEntries(0);
     }
@@ -73,7 +73,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
     p2_00 = FormatText((LONG)LAB_2b0a8 /* "%s%s" */,(LONG)p1,2,0xb0ad);
     strcpy((LONG)auStack_2e,p2_00);
     bVar3 = FUN_395e0((LONG)auStack_2e,DAT_734e6,1,(WORD)cVar4);
-    pPVar2 = (Player *)FUN_3818c();
+    pPVar2 = (Player *)GetChosenPlayer();
     pPVar5 = pPVar2;
     if (DAT_757c6 == '\0') {
       if (((BYTE)p2 != '\0') && (bVar3 == 1)) {
@@ -114,7 +114,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
       }
     }
     *(Player **)p4 = pPVar5;
-    FUN_38184(*(Player **)p4);
+    SetChosenPlayer(*(Player **)p4);
   }
   DAT_7695a = local_5;
   DAT_757f0 = 0;

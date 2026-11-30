@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3b170
+	xdef	_ModifyCharacter
 	xref	_FUN_390a2
-	xref	_FUN_39d90
+	xref	_SelectModifyField
 	xref	_FUN_39e18
 	xref	_FUN_39e20
-	xref	_FUN_3a1b8
-	xref	_FUN_3a3f2
-	xref	_FUN_3a55a
-	xref	_FUN_3a6ec
-	xref	_FUN_3a856
-	xref	_FUN_3aa40
-	xref	_FUN_3abbe
-	xref	_FUN_3b04e
-	xref	_FUN_3b3b8
+	xref	_ModifyStrength
+	xref	_ModifyIntelligence
+	xref	_ModifyWisdom
+	xref	_ModifyDexterity
+	xref	_ModifyConstitution
+	xref	_ModifyCharisma
+	xref	_EditCharacterName
+	xref	_ModifyHitPoints
+	xref	_DrawModifyField
 	xref	_ALV_70048
 	xref	_ALV_70384
 	xref	_ALV_703c0
@@ -38,14 +38,14 @@
 
 	section	text,code
 
-; _FUN_3b04e [$3b04e-$3b170] is implemented in C (src/)
+; _ModifyHitPoints [$3b04e-$3b170] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3b170   [$3b170]
-; called from: $7052a, _FUN_1eb3e, _LoadGameMenu
+; _ModifyCharacter   [$3b170]
+; called from: $7052a, _LoadGameMenu, _RollStartingAge
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3b170:
+_ModifyCharacter:
 	movem.l	d2-d3,-(sp)
 	movea.l	_CurrentPlayer(a4),a0
 	cmpi.l	#$16e361,68(a0)
@@ -107,16 +107,16 @@ _LAB_3b1fc:
 	bne.w	_LAB_3b244
 	move.w	#6,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_3b3b8
+	jsr	_DrawModifyField
 	addq.w	#4,sp
 _LAB_3b244:
 	clr.w	-(sp)
-	jsr	_FUN_39d90
+	jsr	_SelectModifyField
 	moveq	#0,d0
 	move.b	_DAT_72368(a4),d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_3b3b8
+	jsr	_DrawModifyField
 	clr.b	_DAT_74f92(a4)
 	move.b	#1,_DAT_77b20(a4)
 	clr.b	_DAT_74f92(a4)
@@ -144,11 +144,11 @@ _LAB_3b26a:
 	move.b	_DAT_72368(a4),d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_3b3b8
+	jsr	_DrawModifyField
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_39d90
+	jsr	_SelectModifyField
 	addq.w	#6,sp
 _LAB_3b2c2:
 	jsr	_FUN_39e20
@@ -161,52 +161,52 @@ _LAB_3b2d4:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3a1b8
+	jsr	_ModifyStrength
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _LAB_3b2e2:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3a3f2
+	jsr	_ModifyIntelligence
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _LAB_3b2f0:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3a55a
+	jsr	_ModifyWisdom
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _LAB_3b2fe:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3a6ec
+	jsr	_ModifyDexterity
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _LAB_3b30c:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3a856
+	jsr	_ModifyConstitution
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _LAB_3b31a:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3aa40
+	jsr	_ModifyCharisma
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _LAB_3b328:
-	jsr	_FUN_3abbe
+	jsr	_EditCharacterName
 	bra.w	_LAB_3b35c
 _LAB_3b32e:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_3b04e
+	jsr	_ModifyHitPoints
 	addq.w	#2,sp
 	bra.w	_LAB_3b35c
 _JTAB_3b33c:
@@ -238,7 +238,7 @@ _LAB_3b366:
 	move.b	_DAT_72368(a4),d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_3b3b8
+	jsr	_DrawModifyField
 	addq.w	#4,sp
 	bra.w	_LAB_3b26a
 _LAB_3b37e:

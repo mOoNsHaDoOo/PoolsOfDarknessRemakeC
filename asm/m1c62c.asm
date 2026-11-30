@@ -4,17 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1c892
-	xref	_FUN_1c62c
+	xdef	_HeadGridClick
+	xref	_FindSweepTargets
 	xref	_FUN_1c70c
-	xref	_FUN_1c70e
+	xref	_DefaultCombatIcon
 	xref	_FUN_1c7e4
 	xref	_FUN_1c7ec
-	xref	_FUN_1c7f4
+	xref	_DrawIconPreview
 	xref	_FUN_1c884
 	xref	_FUN_1c886
-	xref	_FUN_1c9f0
-	xref	_FUN_1cada
+	xref	_DrawHeadChoices
+	xref	_ChooseIconHead
 	xref	_ALV_7031e
 	xref	_ALV_70330
 	xref	_ALV_70414
@@ -33,28 +33,28 @@
 
 	section	text,code
 
-; _FUN_1c62c [$1c62c-$1c70c] is implemented in C (src/)
+; _FindSweepTargets [$1c62c-$1c70c] is implemented in C (src/)
 
 ; _FUN_1c70c [$1c70c-$1c70e] is implemented in C (src/)
 
-; _FUN_1c70e [$1c70e-$1c7e4] is implemented in C (src/)
+; _DefaultCombatIcon [$1c70e-$1c7e4] is implemented in C (src/)
 
 ; _FUN_1c7e4 [$1c7e4-$1c7ec] is implemented in C (src/)
 
 ; _FUN_1c7ec [$1c7ec-$1c7f4] is implemented in C (src/)
 
-; _FUN_1c7f4 [$1c7f4-$1c884] is implemented in C (src/)
+; _DrawIconPreview [$1c7f4-$1c884] is implemented in C (src/)
 
 ; _FUN_1c884 [$1c884-$1c886] is implemented in C (src/)
 
 ; _FUN_1c886 [$1c886-$1c892] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1c892   [$1c892]
-; called from: _FUN_1cada
+; _HeadGridClick   [$1c892]
+; called from: _ChooseIconHead
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_1c892:
+_HeadGridClick:
 	link.w	a5,#$fffc
 	movem.l	d2-d4,-(sp)
 	move.w	10(a5),d3
@@ -97,7 +97,7 @@ _FUN_1c892:
 	move.w	d0,-(sp)
 	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -126,7 +126,7 @@ _FUN_1c892:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	d0,187(a0)
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -166,9 +166,9 @@ _LAB_1c9d8:
 	unlk	a5
 	rts
 
-; _FUN_1c9f0 [$1c9f0-$1cada] is implemented in C (src/)
+; _DrawHeadChoices [$1c9f0-$1cada] is implemented in C (src/)
 
-; _FUN_1cada [$1cada-$1cb9e] is implemented in C (src/)
+; _ChooseIconHead [$1cada-$1cb9e] is implemented in C (src/)
 _LAB_1cb9e:
 	dc.b	'Done',0
 _LAB_1cba3:

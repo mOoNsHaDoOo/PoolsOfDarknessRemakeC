@@ -5,36 +5,36 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile BYTE DAT_76c52;
+extern Player * volatile FirstSpellTarget;
+extern volatile BYTE SpellTargetCount;
 
 /*
- * FUN_41ff4   [$41ff4, original module m41ff4]
+ * SpellCureSeriousWounds   [$41ff4, original module m41ff4]
  * called from: FUN_44d32
  */
-void FUN_41ff4(void)
+void SpellCureSeriousWounds(void)
 
 {
   WORD sVar1;
   BYTE cVar2;
   WORD p3;
   
-  if (DAT_76c52 != '\0') {
+  if (SpellTargetCount != '\0') {
     p3 = 0;
     sVar1 = RollDice(2,8);
-    cVar2 = HealPlayer(DAT_757f2,sVar1 + 1,p3);
+    cVar2 = HealPlayer(FirstSpellTarget,sVar1 + 1,p3);
     if (cVar2 != '\0') {
-      FUN_2a7be(DAT_757f2);
+      ReportHealing(FirstSpellTarget);
     }
   }
   return;
 }
 
 /*
- * FUN_4202a   [$4202a, original module m41ff4]
+ * PotionOfFrost   [$4202a, original module m41ff4]
  * called from: FUN_44d32
  */
-void FUN_4202a(void)
+void PotionOfFrost(void)
 
 {
   BYTE cVar2;
@@ -43,14 +43,14 @@ void FUN_4202a(void)
   WORD p5;
   UBYTE local_5;
   
-  cVar2 = FUN_23226(DAT_757f2,0x15,0,&local_5);
+  cVar2 = StrengthRaises(FirstSpellTarget,0x15,0,&local_5);
   if (cVar2 != '\0') {
-    PlayerMessage(DAT_757f2,"is stronger",10,1);
+    PlayerMessage(FirstSpellTarget,"is stronger",10,1);
   }
   p4 = (UWORD)local_5;
   p5 = 1;
   sVar1 = RollDice(1,4);
-  AddEffect(DAT_757f2,EF_GIANT_STRENGTH,sVar1 * 10 + 0x28,p4,p5);
-  FUN_233ac(DAT_757f2,0);
+  AddEffect(FirstSpellTarget,EF_GIANT_STRENGTH,sVar1 * 10 + 0x28,p4,p5);
+  RecomputeStat(FirstSpellTarget,0);
   return;
 }

@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71fd4;
-extern volatile UBYTE DAT_757ee;
-extern volatile UBYTE DAT_758e2;
-extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_77b7a;
 extern __far BYTE LAB_40e20[];
 extern Player * volatile PartyList;
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_40d80   [$40d80, original module m40d80]
+ * SpellSnakeCharm   [$40d80, original module m40d80]
  * called from: FUN_44b98
  */
-void FUN_40d80(void)
+void SpellSnakeCharm(void)
 
 {
   BYTE cVar1;
@@ -27,18 +27,18 @@ void FUN_40d80(void)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   DAT_77b7a = CurrentPlayer->hp;
-  DAT_76c52 = 0;
+  SpellTargetCount = 0;
   for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
     if (((p1->creature_flags & 0x10) != 0) && (p1->active != 0)) {
       cVar1 = FindEffect(p1,0x33,auStack_8);
       if ((cVar1 == '\0') && (p1->hp <= DAT_77b7a)) {
         DAT_77b7a -= p1->hp;
-        DAT_76c52++;
-        *(Player **)(&DAT_757ee + (ULONG)DAT_76c52 * 4) = p1;
+        SpellTargetCount++;
+        *(Player **)(&SpellTargets + (ULONG)SpellTargetCount * 4) = p1;
       }
     }
   }
   p6 = FormatText((LONG)LAB_40e20 /* "is %s" */,DAT_71fd4);
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p6);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,p6);
   return;
 }

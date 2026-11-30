@@ -22,7 +22,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_28748   [$28748, original module m28748]
- * called from: FUN_4e02e
+ * called from: DrawExploreFrame
  */
 void FUN_28748(WORD p1)
 
@@ -32,10 +32,10 @@ void FUN_28748(WORD p1)
 }
 
 /*
- * FUN_2888c   [$2888c, original module m28748]
- * called from: FUN_29312, RecalcStats
+ * ApplyArmorMovement   [$2888c, original module m28748]
+ * called from: ComputeMovement, RecalcStats
  */
-void FUN_2888c(Player *p1,UBYTE *p2)
+void ApplyArmorMovement(Player *p1,UBYTE *p2)
 
 {
   if (ItemTypes[(UBYTE)p2[0x2e]].slot == 2) {
@@ -58,10 +58,10 @@ void FUN_2888c(Player *p1,UBYTE *p2)
 }
 
 /*
- * FUN_288f6   [$288f6, original module m28748]
+ * ApplyItemProtection   [$288f6, original module m28748]
  * called from: RecalcStats
  */
-void FUN_288f6(Player *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
+void ApplyItemProtection(Player *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 {
   UBYTE bVar1;
@@ -96,17 +96,17 @@ void FUN_288f6(Player *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 }
 
 /*
- * FUN_289d6   [$289d6, original module m28748]
- * called from: FUN_29312
+ * ApplyEncumbranceMovement   [$289d6, original module m28748]
+ * called from: ComputeMovement
  */
-void FUN_289d6(Player *p1)
+void ApplyEncumbranceMovement(Player *p1)
 
 {
   WORD sVar1;
   WORD iVar2;
   UBYTE bVar3;
   
-  sVar1 = FUN_29988(p1);
+  sVar1 = StrengthWeightAllowance(p1);
   iVar2 = p1->encumbrance - sVar1;
   if (iVar2 < 0) {
     iVar2 = 0;
@@ -131,7 +131,7 @@ void FUN_289d6(Player *p1)
 
 /*
  * PrintItemName   [$28a28, original module m28748]
- * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32d7a, FUN_330f4, ShopBuyMenu, ShopMenu ...
+ * called from: DropItemToVault, IdentifyItem, JoinItems, SellItem, ShopBuyMenu, ShopMenu, ShowCharacterSheet, ShowCombatantPanel ...
  */
 void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
@@ -217,7 +217,7 @@ void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
         if (((1 << (uVar5 - 1 & 0x3f) != p1_00) && ((cVar3 != 1 || ((UBYTE)p1_00 < 5)))) &&
            ((cVar3 != 1 || (p3->type != 0x49)))) {
           if (cVar3 == 2) {
-            cVar4 = FUN_3d4be(p1_00);
+            cVar4 = IsOdd(p1_00);
             if (cVar4 == '\0') goto L_28c40;
           }
           if (((cVar3 != 3) ||

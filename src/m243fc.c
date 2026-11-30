@@ -9,10 +9,10 @@ extern volatile UBYTE DAT_75b10;
 extern __far BYTE LAB_24458[];
 
 /*
- * FUN_243fc   [$243fc, original module m243fc]
- * called from: FUN_26a40
+ * PoisonedEffect   [$243fc, original module m243fc]
+ * called from: InstallEffectHandlers
  */
-void FUN_243fc(Player *p1,WORD p2,WORD p3,WORD p4)
+void PoisonedEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;

@@ -11,10 +11,10 @@ extern __far BYTE LAB_4f841[];
 extern __far BYTE LAB_4f846[];
 
 /*
- * FUN_4f784   [$4f784, original module m4f784]
+ * ReadFileToEnd   [$4f784, original module m4f784]
  * called from: TryLoadFile
  */
-LONG FUN_4f784(WORD p1)
+LONG ReadFileToEnd(WORD p1)
 
 {
   WORD sVar1;
@@ -27,10 +27,10 @@ LONG FUN_4f784(WORD p1)
 }
 
 /*
- * FUN_4f7b0   [$4f7b0, original module m4f784]
+ * BuildDiskPath   [$4f7b0, original module m4f784]
  * called from: FUN_4fbaa, TryLoadFile
  */
-void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
+void BuildDiskPath(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
   WORD sVar1;
@@ -54,7 +54,7 @@ void FUN_4f7b0(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
         p1[(LONG)sVar1 + -1] = (BYTE)p2;
       }
     }
-    FUN_568da(p1,(LONG)p4);
+    AppendPathPart(p1,(LONG)p4);
   }
   return;
 }

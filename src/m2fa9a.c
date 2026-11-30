@@ -42,18 +42,18 @@ void EclProgram(void)
     if ((((DAT_75b40 != '\t') && (GameVars->unk_022 == 0)) && (GameVars->unk_024 == 1)) &&
        (DAT_77a00 == '\0')) {
       RedrawScreen();
-      FUN_3cfc4();
+      DrawOverlandParty();
     }
   }
   else if (cVar3 == 1) {
-    FUN_2f7ec();
+    PlayFinale();
   }
   else if (cVar3 == 2) {
-    FUN_4892e();
+    QuitGame();
   }
   else {
     EclPC = uVar2;
-    if ((cVar3 == '\t') && (FUN_2f792(), EclPC = uVar2, GameVars->unk_024 == 1)) {
+    if ((cVar3 == '\t') && (EclCampMenu(), EclPC = uVar2, GameVars->unk_024 == 1)) {
       EclExit();
     }
   }
@@ -110,9 +110,9 @@ void EclDestroyItems(void)
       if (((bVar4 & 0x7f) == p1->type) && (((bVar4 & 0x80) == 0 || (p1->bonus != 0)))) {
         CurrentPlayer = p1_00;
         if (p1->readied != 0) {
-          FUN_3212a(p1->name);
+          ToggleReadyItem(p1->name);
         }
-        FUN_29a92(p1_00,p1->name);
+        DestroyItem(p1_00,p1->name);
         bVar2 = true;
       }
       p1 = pIVar1;

@@ -5,34 +5,34 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile BigPicture;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71da6;
 extern volatile UBYTE DAT_74ff0;
 extern volatile BYTE DAT_75b43;
 extern volatile BYTE DAT_75e23;
 extern volatile BYTE DAT_76951;
-extern Item * volatile DAT_76c4c;
 extern volatile BYTE DAT_77a0b;
 extern volatile ULONG DAT_77a0c;
 extern volatile BYTE DAT_77a10;
-extern UBYTE * volatile DAT_77a4a;
 extern volatile BYTE DAT_77b22;
 extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
+extern Item * volatile TreasureItems;
 
 /*
- * FUN_3db3a   [$3db3a, original module m3db3a]
- * called from: FUN_2e46a, RedrawView
+ * ShowBigPic   [$3db3a, original module m3db3a]
+ * called from: RedrawView, ShowEventPicture
  */
-void FUN_3db3a(void)
+void ShowBigPic(void)
 
 {
   if (DAT_76951 == -1) {
-    FUN_3dad4((UWORD)DAT_74ff0);
+    LoadBigPic((UWORD)DAT_74ff0);
   }
   FUN_4e05c();
-  FUN_2c4f8(1,1,1,DAT_77a4a);
-  SetCurrentPicture(DAT_77a4a);
+  FUN_2c4f8(1,1,1,BigPicture);
+  SetCurrentPicture(BigPicture);
   return;
 }
 
@@ -46,10 +46,10 @@ void FUN_3db86(void)
 }
 
 /*
- * FUN_3db88   [$3db88, original module m3db3a]
- * called from: FUN_3dd32
+ * StackTreasureItem   [$3db88, original module m3db3a]
+ * called from: CollectMonsterLoot
  */
-void FUN_3db88(Item *p1)
+void StackTreasureItem(Item *p1)
 
 {
   Item *pIVar1;
@@ -58,7 +58,7 @@ void FUN_3db88(Item *p1)
   Item *local_8;
   
   bVar2 = p1->quantity;
-  local_8 = DAT_76c4c;
+  local_8 = TreasureItems;
   while (local_8 != (Item *)0x0) {
     pIVar1 = local_8->next;
     if ((((((local_8 != p1) && (local_8->quantity != 0)) &&
@@ -73,16 +73,16 @@ void FUN_3db88(Item *p1)
           (local_8->spell_slot[3] == local_8->spell_slot[3])))))))) {
       if ((UWORD)local_8->quantity + (UWORD)bVar2 < 0x100) {
         bVar2 = local_8->quantity + bVar2;
-        pIVar3 = DAT_76c4c;
-        if (local_8 == DAT_76c4c) {
-          DAT_76c4c = local_8->next;
+        pIVar3 = TreasureItems;
+        if (local_8 == TreasureItems) {
+          TreasureItems = local_8->next;
         }
         else {
           for (; (pIVar3 != (Item *)0x0 && (pIVar3->next != local_8)); pIVar3 = pIVar3->next) {
           }
         }
         pIVar3->next = local_8->next;
-        FUN_48a04((UBYTE *)&local_8);
+        FreeItem((UBYTE *)&local_8);
       }
       else {
         p1->quantity = 0xff;
@@ -98,10 +98,10 @@ void FUN_3db88(Item *p1)
 }
 
 /*
- * FUN_3dfea   [$3dfea, original module m3db3a]
- * called from: FUN_3ead2
+ * CheckCombatOutcome   [$3dfea, original module m3db3a]
+ * called from: EndCombat
  */
-void FUN_3dfea(void)
+void CheckCombatOutcome(void)
 
 {
   Player *pPVar1;
@@ -153,8 +153,8 @@ void FUN_3dfea(void)
       pPVar5 = pPVar5->next;
     }
     if (DAT_77a0b != '\0') {
-      FUN_3dd32((UBYTE *)&DAT_77a0c);
-      FUN_3dea2(DAT_77a0c);
+      CollectMonsterLoot((UBYTE *)&DAT_77a0c);
+      AwardExperience(DAT_77a0c);
     }
     pPVar5 = PartyList;
     if (DAT_75b43 == '\0') {
@@ -222,8 +222,8 @@ void FUN_3dfea(void)
     for (; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
       if (((pPVar5->active != 0) && (pPVar5->status == 0)) && (pPVar5->combat_side != 1)) {
         DAT_77a0b = 1;
-        FUN_3dd32((UBYTE *)&DAT_77a0c);
-        FUN_3dea2(DAT_77a0c);
+        CollectMonsterLoot((UBYTE *)&DAT_77a0c);
+        AwardExperience(DAT_77a0c);
       }
     }
     for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {

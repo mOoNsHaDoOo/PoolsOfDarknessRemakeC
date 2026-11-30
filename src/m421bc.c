@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern volatile UBYTE DAT_75b10;
+extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_421ec;
 extern __far UBYTE LAB_4221e;
 
 /*
- * FUN_421bc   [$421bc, original module m421bc]
+ * WandOfMagicMissiles   [$421bc, original module m421bc]
  * called from: FUN_44d32
  */
-void FUN_421bc(void)
+void WandOfMagicMissiles(void)
 
 {
   WORD sVar1;
@@ -24,16 +24,16 @@ void FUN_421bc(void)
   
   p6 = &LAB_421ec;
   p5 = 8;
-  sVar1 = FUN_22f82(2,4);
-  FUN_45e88((UWORD)DAT_758e2,0,0,sVar1 + 2,p5,(LONG)p6);
+  sVar1 = RollDamageDice(2,4);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,sVar1 + 2,p5,(LONG)p6);
   return;
 }
 
 /*
- * FUN_421ee   [$421ee, original module m421bc]
+ * SpellCauseSeriousWounds   [$421ee, original module m421bc]
  * called from: FUN_44d32
  */
-void FUN_421ee(void)
+void SpellCauseSeriousWounds(void)
 
 {
   WORD sVar1;
@@ -42,28 +42,28 @@ void FUN_421ee(void)
   
   p6 = &LAB_4221e;
   p5 = 8;
-  sVar1 = FUN_22f82(2,8);
-  FUN_45e88((UWORD)DAT_758e2,0,0,sVar1 + 1,p5,(LONG)p6);
+  sVar1 = RollDamageDice(2,8);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,sVar1 + 1,p5,(LONG)p6);
   return;
 }
 
 /*
- * FUN_42220   [$42220, original module m421bc]
+ * SpellNeutralizePoison   [$42220, original module m421bc]
  * called from: FUN_44d32
  */
-void FUN_42220(void)
+void SpellNeutralizePoison(void)
 
 {
   Player *p1;
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  p1 = DAT_757f2;
-  if (DAT_757f2->status == 1) {
-    DAT_757f2 = (Player *)0x0;
+  p1 = FirstSpellTarget;
+  if (FirstSpellTarget->status == 1) {
+    FirstSpellTarget = (Player *)0x0;
   }
   else {
-    cVar1 = FindEffect(DAT_757f2,EF_POISONED,auStack_8);
+    cVar1 = FindEffect(FirstSpellTarget,EF_POISONED,auStack_8);
     if (cVar1 == '\0') {
       PlayerMessage(p1,"is unaffected",10,1);
     }

@@ -6,52 +6,52 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_75e21;
-extern volatile BYTE DAT_76952;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c53;
+extern volatile UWORD DamageType;
+extern volatile BYTE HitRollValue;
 extern Player * volatile PartyList;
 
 /*
- * FUN_259d0   [$259d0, original module m259d0]
- * called from: FUN_26a40
+ * EffectPoisonAttackMinus2   [$259d0, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_259d0(LONG p1,WORD p2,WORD p3,WORD p4)
+void EffectPoisonAttackMinus2(LONG p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    FUN_2529a((UBYTE *)p1,-2);
+    PoisonOnHit((UBYTE *)p1,-2);
   }
   return;
 }
 
 /*
  * FUN_259e8   [$259e8, original module m259d0]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_259e8(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
   
-  if (((BYTE)p4 == '\0') && (bVar1 = FUN_2a994(p1,p1->turn->target), bVar1 < 2)) {
-    FUN_23f46(p1,100,0);
+  if (((BYTE)p4 == '\0') && (bVar1 = CombatantDistance(p1,p1->turn->target), bVar1 < 2)) {
+    ParalyzingPoison(p1,100,0);
   }
   return;
 }
 
 /*
- * FUN_25a22   [$25a22, original module m259d0]
- * called from: FUN_26a40
+ * EffectDisplacement   [$25a22, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_25a22(WORD p1,WORD p2,UBYTE *p3,WORD p4)
+void EffectDisplacement(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    if ((DAT_75e21 == '\0') && (DAT_76952 == '\0')) {
+    if ((DAT_75e21 == '\0') && (HitRollValue == '\0')) {
       p3[4] = p3[4] & 0xf;
     }
     else if ((p3[4] & 0x10) == 0) {
-      DAT_76952 = -1;
+      HitRollValue = -1;
       p3[4] = p3[4] | 0x10;
     }
   }
@@ -59,10 +59,10 @@ void FUN_25a22(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 }
 
 /*
- * FUN_25a6c   [$25a6c, original module m259d0]
- * called from: FUN_26a40
+ * EffectImmuneFear   [$25a6c, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_25a6c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectImmuneFear(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -72,10 +72,10 @@ void FUN_25a6c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_25a80   [$25a80, original module m259d0]
- * called from: FUN_26a40
+ * EffectImmuneFire   [$25a80, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_25a80(void)
+void EffectImmuneFire(void)
 
 {
   FUN_2400e(1);
@@ -83,10 +83,10 @@ void FUN_25a80(void)
 }
 
 /*
- * FUN_25b0c   [$25b0c, original module m259d0]
- * called from: FUN_26a40
+ * EffectResistCharmSleep90   [$25b0c, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_25b0c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectResistCharmSleep90(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   WORD sVar1;
@@ -99,13 +99,13 @@ void FUN_25b0c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_25bb6   [$25bb6, original module m259d0]
- * called from: FUN_26a40
+ * EffectImmuneCold   [$25bb6, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_25bb6(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectImmuneCold(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  if (((BYTE)p5 == '\0') && ((DAT_76ad2 & 2) != 0)) {
+  if (((BYTE)p5 == '\0') && ((DamageType & 2) != 0)) {
     FUN_23fae(0);
   }
   return;
@@ -113,7 +113,7 @@ void FUN_25bb6(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_25bd2   [$25bd2, original module m259d0]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_25bd2(UBYTE *p1)
 
@@ -131,10 +131,10 @@ void FUN_25bd2(UBYTE *p1)
 }
 
 /*
- * FUN_25c02   [$25c02, original module m259d0]
- * called from: FUN_26a40
+ * EffectTerrifyAura   [$25c02, original module m259d0]
+ * called from: InstallEffectHandlers
  */
-void FUN_25c02(UBYTE *p1)
+void EffectTerrifyAura(UBYTE *p1)
 
 {
   BYTE cVar1;

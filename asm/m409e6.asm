@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_409e6
+	xref	_SpellFriends
 
 	section	text,code
 
-; _FUN_409e6 [$409e6-$40a20] is implemented in C (src/)
+; _SpellFriends [$409e6-$40a20] is implemented in C (src/)
 _LAB_40a20:
 	dc.b	'is friendly',0
 

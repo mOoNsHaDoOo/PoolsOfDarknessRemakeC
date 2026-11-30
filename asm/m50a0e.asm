@@ -6,13 +6,13 @@
 
 	xdef	_LAB_50af8
 	xref	_FUN_50a0e
-	xref	_FUN_50a30
+	xref	_TranslateImageColours
 
 	section	text,code
 
 ; _FUN_50a0e [$50a0e-$50a30] is implemented in C (src/)
 
-; _FUN_50a30 [$50a30-$50af8] is implemented in C (src/)
+; _TranslateImageColours [$50a30-$50af8] is implemented in C (src/)
 _LAB_50af8:
 	dc.b	'Invalid type (%x) to ClrTran',0
 	dc.b	$00

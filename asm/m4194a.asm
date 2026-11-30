@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_41968
-	xref	_FUN_4194a
+	xref	_SpellBestowCurse
 
 	section	text,code
 
-; _FUN_4194a [$4194a-$41968] is implemented in C (src/)
+; _SpellBestowCurse [$4194a-$41968] is implemented in C (src/)
 _LAB_41968:
 	dc.b	'has been cursed!',0
 	dc.b	$00

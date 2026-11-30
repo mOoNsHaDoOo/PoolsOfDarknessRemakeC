@@ -36,7 +36,7 @@ extern Player * volatile PartyList;
 
 /*
  * RemoveCurrentMember   [$2b408, original module m2b408]
- * called from: AskAreYouSure, EclDump, FUN_301e4, FUN_36b78, FUN_3dfea, FUN_3ea3a, LoadGameMenu, PlaceCombatants
+ * called from: AdventureLoop, AskAreYouSure, CheckCombatOutcome, EclDump, LoadGameMenu, PlaceCombatants, ReadImportParty, RemoveCombatMonsters
  */
 void RemoveCurrentMember(WORD p1,WORD p2)
 
@@ -81,10 +81,10 @@ void RemoveCurrentMember(WORD p1,WORD p2)
 }
 
 /*
- * FUN_2b4d8   [$2b4d8, original module m2b408]
- * called from: EclAddExperience, FUN_35bf0, FUN_3dea2, FUN_42f9e, TrainCharacter
+ * CanAdvanceLevel   [$2b4d8, original module m2b408]
+ * called from: AwardExperience, EclAddExperience, ReadImportCharacter, SpellRestoration, TrainCharacter
  */
-BYTE FUN_2b4d8(Player *p1)
+BYTE CanAdvanceLevel(Player *p1)
 
 {
   UBYTE bVar1;
@@ -163,7 +163,7 @@ BYTE FUN_2b4d8(Player *p1)
 
 /*
  * FUN_2b982   [$2b982, original module m2b408]
- * called from: EclClearMonsters, EclProtection, FUN_273d8, FUN_3ead2, VaultMenu
+ * called from: EclClearMonsters, EclProtection, EndCombat, GameMain, VaultMenu
  */
 void FUN_2b982(void)
 
@@ -172,20 +172,20 @@ void FUN_2b982(void)
   DAT_775a1 = 0;
   DAT_779cc = 0;
   DAT_772ba = 8;
-  FUN_4d9b6();
+  FreeVaultItems();
   return;
 }
 
 /*
  * FUN_2b99a   [$2b99a, original module m2b408]
- * called from: CastSpell, FUN_43dc4, ShowMissileAttack
+ * called from: CastSpell, ShowMissileAttack, SpellMeteorSwarm
  */
 void FUN_2b99a(WORD p1,WORD p2)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_3d4be(p1 & 0xff);
+  cVar1 = IsOdd(p1 & 0xff);
   if (cVar1 == '\0') {
     FUN_29d7e((p2 & 0xffU) + (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) % 4),
               (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) / 4),0,0);
@@ -200,10 +200,10 @@ void FUN_2b99a(WORD p1,WORD p2)
 }
 
 /*
- * FUN_2ba3c   [$2ba3c, original module m2b408]
+ * PercentChance   [$2ba3c, original module m2b408]
  * called from: CombatSpellTargets
  */
-BYTE FUN_2ba3c(WORD p1)
+BYTE PercentChance(WORD p1)
 
 {
   UWORD uVar1;
@@ -213,10 +213,10 @@ BYTE FUN_2ba3c(WORD p1)
 }
 
 /*
- * FUN_2ba66   [$2ba66, original module m2b408]
- * called from: FUN_2d7f2
+ * InitPlayerPool   [$2ba66, original module m2b408]
+ * called from: AllocGameMemory
  */
-void FUN_2ba66(WORD p1)
+void InitPlayerPool(WORD p1)
 
 {
   DAT_772d2 = p1;
@@ -226,10 +226,10 @@ void FUN_2ba66(WORD p1)
 }
 
 /*
- * FUN_2ba90   [$2ba90, original module m2b408]
- * called from: FUN_2d7f2
+ * InitItemPool   [$2ba90, original module m2b408]
+ * called from: AllocGameMemory
  */
-void FUN_2ba90(WORD p1)
+void InitItemPool(WORD p1)
 
 {
   DAT_76ae0 = p1;
@@ -239,10 +239,10 @@ void FUN_2ba90(WORD p1)
 }
 
 /*
- * FUN_2bac4   [$2bac4, original module m2b408]
- * called from: FUN_2d7f2
+ * InitEffectPool   [$2bac4, original module m2b408]
+ * called from: AllocGameMemory
  */
-void FUN_2bac4(WORD p1)
+void InitEffectPool(WORD p1)
 
 {
   DAT_775a2 = p1;
@@ -253,7 +253,7 @@ void FUN_2bac4(WORD p1)
 
 /*
  * FUN_2baee   [$2baee, original module m2b408]
- * called from: FUN_2d7f2
+ * called from: AllocGameMemory
  */
 void FUN_2baee(WORD p1)
 
@@ -265,10 +265,10 @@ void FUN_2baee(WORD p1)
 }
 
 /*
- * FUN_2bb18   [$2bb18, original module m2b408]
- * called from: FUN_2d7f2
+ * InitCombatTurnPool   [$2bb18, original module m2b408]
+ * called from: AllocGameMemory
  */
-void FUN_2bb18(WORD p1)
+void InitCombatTurnPool(WORD p1)
 
 {
   DAT_75f30 = p1;
@@ -279,7 +279,7 @@ void FUN_2bb18(WORD p1)
 
 /*
  * FUN_2bb42   [$2bb42, original module m2b408]
- * called from: FUN_2d7f2
+ * called from: AllocGameMemory
  */
 void FUN_2bb42(WORD p1)
 
@@ -292,7 +292,7 @@ void FUN_2bb42(WORD p1)
 
 /*
  * FUN_2bb72   [$2bb72, original module m2b408]
- * called from: FUN_2d8a0
+ * called from: InitGame
  */
 void FUN_2bb72(void)
 

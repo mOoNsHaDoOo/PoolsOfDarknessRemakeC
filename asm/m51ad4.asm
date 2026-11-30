@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_51b0c
-	xref	_FUN_51ad4
+	xref	_GlibCount
 
 	section	text,code
 
-; _FUN_51ad4 [$51ad4-$51b0c] is implemented in C (src/)
+; _GlibCount [$51ad4-$51b0c] is implemented in C (src/)
 _LAB_51b0c:
 	dc.b	'LBCount: Invalid Library File',0
 

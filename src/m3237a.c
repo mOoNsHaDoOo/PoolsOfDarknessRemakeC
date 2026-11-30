@@ -11,10 +11,10 @@ extern __far BYTE LAB_3240a[];
 extern __far BYTE LAB_3241b[];
 
 /*
- * FUN_3237a   [$3237a, original module m3237a]
+ * TradeItem   [$3237a, original module m3237a]
  * called from: DropItemToVault
  */
-void FUN_3237a(Player *p1)
+void TradeItem(Player *p1)
 
 {
   BYTE cVar1;
@@ -25,13 +25,13 @@ void FUN_3237a(Player *p1)
   ChooseCharacter((LONG)LAB_3240a /* "Trade with whom?" */,1,1,(UBYTE *)&local_8);
   if (local_8 != (Player *)0x0) {
     DAT_77a6e = local_8;
-    cVar1 = FUN_339c6(local_8,0,p1);
+    cVar1 = CannotCarry(local_8,0,p1);
     if (cVar1 == '\0') {
-      FUN_29b3c(local_8,p1);
+      GiveItemCopy(local_8,p1);
       if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
         *(ULONG *)((LONG)&p1->turn + 2) = 0;
       }
-      FUN_29a92(CurrentPlayer,(UBYTE *)p1);
+      DestroyItem(CurrentPlayer,(UBYTE *)p1);
       RecalcStats(local_8);
     }
     else {

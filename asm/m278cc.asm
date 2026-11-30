@@ -172,7 +172,7 @@ _FUN_278cc:
 	move.w	#$1f50,_DAT_77930(a4)
 	move.w	#$1f44,_DAT_77932(a4)
 	move.w	#9,-(sp)
-	jsr	_ALV_704fe(a4)                     ; far call -> _FUN_3909a
+	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
 	move.w	_DAT_77932(a4),-(sp)
 	move.w	_DAT_77930(a4),-(sp)
 	jsr	_ALV_704f2(a4)                     ; far call -> _FUN_3896e

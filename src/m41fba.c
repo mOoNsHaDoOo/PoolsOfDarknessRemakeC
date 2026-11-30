@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_41fea[];
 
 /*
- * FUN_41fba   [$41fba, original module m41fba]
+ * PotionOfSpeed   [$41fba, original module m41fba]
  * called from: FUN_44d32
  */
-void FUN_41fba(void)
+void PotionOfSpeed(void)
 
 {
   BYTE cVar1;
   
-  cVar1 = CureEffect(DAT_757f2,EF_SLOWED);
+  cVar1 = CureEffect(FirstSpellTarget,EF_SLOWED);
   if (cVar1 == '\0') {
-    FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_41fea /* "is Speedy" */);
+    ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_41fea /* "is Speedy" */);
   }
   return;
 }

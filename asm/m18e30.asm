@@ -7,14 +7,14 @@
 	xdef	_ResolveAttack
 	xdef	_AttackTarget
 	xdef	_FUN_1980a
-	xref	_FUN_17f1c
+	xref	_AttackDamage
 	xref	_DealDamage
-	xref	_FUN_18e30
+	xref	_FindUndead
 	xref	_RecordAttack
-	xref	_FUN_19596
-	xref	_FUN_1960e
-	xref	_FUN_19700
-	xref	_FUN_19f24
+	xref	_RangePenalty
+	xref	_AiSelectSpellTarget
+	xref	_SelectSpellTarget
+	xref	_IsBackstab
 	xref	_ShowMissileAttack
 	xref	_ALV_70108
 	xref	_ALV_7011a
@@ -42,8 +42,8 @@
 	xref	_ALV_7076e
 	xref	_SpellTable
 	xref	_CurrentPlayer
-	xref	_DAT_757ee
-	xref	_DAT_757f2
+	xref	_SpellTargets
+	xref	_FirstSpellTarget
 	xref	_DAT_75e21
 	xref	_DAT_75e22
 	xref	_DAT_75e25
@@ -51,23 +51,23 @@
 	xref	_Combatants
 	xref	_DAT_76954
 	xref	_ItemTypes
-	xref	_DAT_76ad0
+	xref	_DamageAmount
 	xref	_DAT_76adb
 	xref	_DAT_76adc
 	xref	_DAT_76add
 	xref	_DAT_76ade
 	xref	_DAT_76adf
 	xref	_DAT_76ae0
-	xref	_DAT_76c4c
+	xref	_TreasureItems
 	xref	_DAT_76c50
 	xref	_DAT_76c51
-	xref	_DAT_76c52
+	xref	_SpellTargetCount
 	xref	_DAT_76c53
 	xref	_DAT_76d44
 
 	section	text,code
 
-; _FUN_18e30 [$18e30-$18eae] is implemented in C (src/)
+; _FindUndead [$18e30-$18eae] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ResolveAttack   [$18eae]
@@ -86,12 +86,12 @@ _ResolveAttack:
 	clr.b	_DAT_76adf(a4)
 	moveq	#0,d5
 	moveq	#0,d3
-	clr.w	_DAT_76ad0(a4)
+	clr.w	_DamageAmount(a4)
 	movea.l	8(a5),a0
 	movea.l	64(a0),a0
 	move.b	#1,10(a0)
 	move.l	12(a5),-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _FUN_292ca
+	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_18f94
@@ -136,7 +136,7 @@ _LAB_18f30:
 	move.l	8(a5),-(sp)
 	jsr	_DealDamage
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7013e(a4)                     ; far call -> _FUN_230be
+	jsr	_ALV_7013e(a4)                     ; far call -> _RemoveInvisibility
 	movea.l	8(a5),a0
 	clr.b	393(a0)
 	movea.l	8(a5),a0
@@ -195,7 +195,7 @@ _LAB_19016:
 	clr.b	-18(a5)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_19f24
+	jsr	_IsBackstab
 	tst.b	d0
 	lea	18(sp),sp
 	beq.w	_LAB_19054
@@ -237,7 +237,7 @@ _LAB_190b0:
 	pea	-17(a5)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_19596
+	jsr	_RangePenalty
 	moveq	#0,d4
 	tst.b	d7
 	lea	12(sp),sp
@@ -246,7 +246,7 @@ _LAB_190b0:
 _LAB_190cc:
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_19f24
+	jsr	_IsBackstab
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_190e0
@@ -291,12 +291,12 @@ _LAB_190f2:
 	move.w	d0,-(sp)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7011a(a4)                     ; far call -> _FUN_22d80
+	jsr	_ALV_7011a(a4)                     ; far call -> _AttackRoll
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_1916e
 	move.l	12(a5),-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _FUN_292ca
+	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_19212
@@ -315,14 +315,14 @@ _LAB_1916e:
 	move.w	d0,-(sp)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_17f1c
+	jsr	_AttackDamage
 	movea.l	12(a5),a0
 	tst.b	388(a0)
 	lea	12(sp),sp
 	beq.w	_LAB_191c8
 	move.w	#1,-(sp)
-	move.w	_DAT_76ad0(a4),-(sp)
-	move.w	_DAT_76ad0(a4),-(sp)
+	move.w	_DamageAmount(a4),-(sp)
+	move.w	_DamageAmount(a4),-(sp)
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
@@ -334,7 +334,7 @@ _LAB_191c8:
 	movea.l	12(a5),a0
 	tst.b	388(a0)
 	beq.w	_LAB_191ea
-	tst.w	_DAT_76ad0(a4)
+	tst.w	_DamageAmount(a4)
 	ble.w	_LAB_191ea
 	pea	8(a5)
 	moveq	#0,d0
@@ -421,7 +421,7 @@ _LAB_19294:
 
 ;----------------------------------------------------------------------
 ; _AttackTarget   [$1930c]
-; called from: _CombatAttacks, _CombatSweep, _FUN_146a4, _FUN_1a40a, _GuardAttacks, _MonsterTurn
+; called from: _AimSelectTarget, _AttackByMoving, _CombatAttacks, _CombatSweep, _GuardAttacks, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) byte, 14(sp) long, 18(sp) long
 ;----------------------------------------------------------------------
 _AttackTarget:
@@ -500,7 +500,7 @@ _LAB_193ce:
 	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d4
 	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
+	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
@@ -511,7 +511,7 @@ _LAB_193ce:
 	movea.l	64(a2),a0
 	move.l	d2,12(a0)
 	move.w	#$64,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
 	tst.l	d3
 	lea	24(sp),sp
 	beq.w	_LAB_19416
@@ -581,11 +581,11 @@ _LAB_1948c:
 	move.l	-4(a5),-(sp)
 	move.l	d3,-(sp)
 	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
-	movea.l	_DAT_76c4c(a4),a3
+	movea.l	_TreasureItems(a4),a3
 	move.l	a3,d0
 	lea	20(sp),sp
 	bne.w	_LAB_194e8
-	move.l	-4(a5),_DAT_76c4c(a4)
+	move.l	-4(a5),_TreasureItems(a4)
 	movea.l	-4(a5),a0
 	clr.l	42(a0)
 	bra.w	_LAB_1950a
@@ -605,14 +605,14 @@ _LAB_1950a:
 	clr.b	53(a0)
 	move.l	d3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	move.l	-4(a5),_DAT_76954(a4)
 	addq.w	#8,sp
 	bra.w	_LAB_1952e
 _LAB_19524:
 	move.l	d3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	addq.w	#8,sp
 _LAB_1952e:
 	move.l	a2,-(sp)
@@ -657,11 +657,11 @@ _LAB_1958e:
 	unlk	a5
 	rts
 
-; _FUN_19596 [$19596-$1960e] is implemented in C (src/)
+; _RangePenalty [$19596-$1960e] is implemented in C (src/)
 
-; _FUN_1960e [$1960e-$19700] is implemented in C (src/)
+; _AiSelectSpellTarget [$1960e-$19700] is implemented in C (src/)
 
-; _FUN_19700 [$19700-$1980a] is implemented in C (src/)
+; _SelectSpellTarget [$19700-$1980a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1980a   [$1980a]
@@ -675,10 +675,10 @@ _FUN_1980a:
 	move.b	11(a5),d7
 	movea.l	12(a5),a2
 	move.w	#4,-(sp)
-	pea	_DAT_757ee(a4)
+	pea	_SpellTargets(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.b	#1,(a2)
-	clr.b	_DAT_76c52(a4)
+	clr.b	_SpellTargetCount(a4)
 	clr.b	_DAT_76c53(a4)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
@@ -698,8 +698,8 @@ _FUN_1980a:
 	andi.w	#$f,d0
 	bra.w	_LAB_19ce6
 _LAB_1986e:
-	move.l	_CurrentPlayer(a4),_DAT_757f2(a4)
-	move.b	#1,_DAT_76c52(a4)
+	move.l	_CurrentPlayer(a4),_FirstSpellTarget(a4)
+	move.b	#1,_SpellTargetCount(a4)
 	bra.w	_LAB_19cf8
 _LAB_1987e:
 	moveq	#0,d3
@@ -708,7 +708,7 @@ _LAB_1987e:
 	bne.w	_LAB_1989a
 	clr.w	-(sp)
 	move.w	#$4f,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _FUN_2aad2
+	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
 	move.b	d0,-2(a5)
 	addq.w	#4,sp
 	bra.w	_LAB_198ac
@@ -729,7 +729,7 @@ _LAB_198b0:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_19700
+	jsr	_SelectSpellTarget
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_199fe
@@ -740,7 +740,7 @@ _LAB_198d6:
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),d0
 	cmp.l	-12(a5),d0
 	bne.w	_LAB_198ec
@@ -756,7 +756,7 @@ _LAB_198ee:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	-12(a5),0(a0,d0.l)
 	move.l	-12(a5),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
@@ -764,14 +764,14 @@ _LAB_198ee:
 	move.l	-12(a5),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,_DAT_76c51(a4)
-	addq.b	#1,_DAT_76c52(a4)
+	addq.b	#1,_SpellTargetCount(a4)
 	cmpi.b	#$4f,d5
 	addq.w	#8,sp
 	beq.w	_LAB_1996e
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	moveq	#0,d0
 	move.b	137(a0),d0
@@ -807,7 +807,7 @@ _LAB_1996e:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	movea.l	0(a0,d0.l),a0
 	moveq	#0,d0
 	move.b	130(a0),d0
@@ -887,7 +887,7 @@ _LAB_19a16:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_19700
+	jsr	_SelectSpellTarget
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_19aac
@@ -923,13 +923,13 @@ _LAB_19a70:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a1
+	lea	_SpellTargets(a4),a1
 	move.l	0(a0,d1.l),0(a1,d0.l)
 	addq.b	#1,d2
 _LAB_19a98:
 	cmp.b	_DAT_76d44(a4),d2
 	bls.w	_LAB_19a70
-	move.b	_DAT_76d44(a4),_DAT_76c52(a4)
+	move.b	_DAT_76d44(a4),_SpellTargetCount(a4)
 	move.b	#1,_DAT_76c53(a4)
 	bra.w	_LAB_19aae
 _LAB_19aac:
@@ -945,7 +945,7 @@ _LAB_19ab2:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_19700
+	jsr	_SelectSpellTarget
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_19b6a
@@ -955,8 +955,8 @@ _LAB_19ab2:
 	beq.w	_LAB_19af6
 	movea.l	_CurrentPlayer(a4),a0
 	movea.l	64(a0),a0
-	move.l	12(a0),_DAT_757f2(a4)
-	move.b	#1,_DAT_76c52(a4)
+	move.l	12(a0),_FirstSpellTarget(a4)
+	move.b	#1,_SpellTargetCount(a4)
 	bra.w	_LAB_19b68
 _LAB_19af6:
 	move.w	#1,-(sp)
@@ -991,13 +991,13 @@ _LAB_19b2e:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a1
+	lea	_SpellTargets(a4),a1
 	move.l	0(a0,d1.l),0(a1,d0.l)
 	addq.b	#1,d2
 _LAB_19b56:
 	cmp.b	_DAT_76d44(a4),d2
 	bls.w	_LAB_19b2e
-	move.b	_DAT_76d44(a4),_DAT_76c52(a4)
+	move.b	_DAT_76d44(a4),_SpellTargetCount(a4)
 	move.b	#1,_DAT_76c53(a4)
 _LAB_19b68:
 	bra.w	_LAB_19b6c
@@ -1027,7 +1027,7 @@ _LAB_19b8c:
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_19700
+	jsr	_SelectSpellTarget
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_19c82
@@ -1038,7 +1038,7 @@ _LAB_19bba:
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),d0
 	cmp.l	-12(a5),d0
 	bne.w	_LAB_19bd0
@@ -1064,7 +1064,7 @@ _LAB_19bee:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	-12(a5),0(a0,d0.l)
 	moveq	#0,d0
 	move.b	-1(a5),d0
@@ -1118,7 +1118,7 @@ _LAB_19c82:
 _LAB_19c86:
 	bra.w	_LAB_19b8c
 _LAB_19c8a:
-	move.b	d2,_DAT_76c52(a4)
+	move.b	d2,_SpellTargetCount(a4)
 	tst.b	d2
 	bne.w	_LAB_19c96
 	clr.b	(a2)
@@ -1127,14 +1127,14 @@ _LAB_19c96:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	move.b	d0,_DAT_76c50(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_757ee(a4),a0
+	lea	_SpellTargets(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	move.b	d0,_DAT_76c51(a4)

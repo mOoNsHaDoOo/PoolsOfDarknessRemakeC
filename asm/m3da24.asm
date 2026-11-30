@@ -6,16 +6,16 @@
 
 	xdef	_LAB_3da50
 	xdef	_LAB_3dab4
-	xref	_FUN_3da24
-	xref	_FUN_3da52
+	xref	_UnloadPicFile
+	xref	_Show3DSprite
 
 	section	text,code
 
-; _FUN_3da24 [$3da24-$3da50] is implemented in C (src/)
+; _UnloadPicFile [$3da24-$3da50] is implemented in C (src/)
 _LAB_3da50:
 	dc.b	$00,$00
 
-; _FUN_3da52 [$3da52-$3dab4] is implemented in C (src/)
+; _Show3DSprite [$3da52-$3dab4] is implemented in C (src/)
 _LAB_3dab4:
 	dc.b	'Illegal range in Show3DSprite.',0
 	dc.b	$00

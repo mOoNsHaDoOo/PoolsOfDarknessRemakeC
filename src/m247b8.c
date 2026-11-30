@@ -9,10 +9,10 @@ extern Player * volatile ActionTarget;
 extern __far BYTE LAB_24854[];
 
 /*
- * FUN_247b8   [$247b8, original module m247b8]
- * called from: FUN_26a40
+ * DispelEvilEffect   [$247b8, original module m247b8]
+ * called from: InstallEffectHandlers
  */
-void FUN_247b8(Player *p1,WORD p2,WORD p3,WORD p4)
+void DispelEvilEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;

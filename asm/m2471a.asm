@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xref	_FUN_2471a
+	xref	_WeakenedEffect
 	xref	_CloudCoughing
 
 	section	text,code
 
-; _FUN_2471a [$2471a-$24730] is implemented in C (src/)
+; _WeakenedEffect [$2471a-$24730] is implemented in C (src/)
 
 ; _CloudCoughing [$24730-$247ac] is implemented in C (src/)
 _LAB_247ac:

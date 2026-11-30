@@ -104,7 +104,7 @@ _LAB_2fce4:
 	add.l	d4,d0
 	move.l	d0,68(a2)
 	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _FUN_2b4d8
+	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
 	move.b	d0,203(a2)
 	addq.w	#4,sp
 _LAB_2fd0c:
@@ -160,7 +160,7 @@ _LAB_2fd7a:
 	add.l	d4,d0
 	move.l	d0,68(a2)
 	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _FUN_2b4d8
+	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
 	move.b	d0,203(a2)
 	addq.w	#4,sp
 _LAB_2fda2:

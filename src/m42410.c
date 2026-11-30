@@ -5,41 +5,41 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
-extern volatile BYTE DAT_76c52;
+extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_42476;
 extern __far UBYTE LAB_424ba;
 extern __far BYTE LAB_424bb[];
+extern volatile BYTE SpellTargetCount;
 
 /*
- * FUN_42410   [$42410, original module m42410]
+ * SpellCureCriticalWounds   [$42410, original module m42410]
  * called from: FUN_44d32
  */
-void FUN_42410(void)
+void SpellCureCriticalWounds(void)
 
 {
   WORD sVar1;
   BYTE cVar2;
   WORD p3;
   
-  if (DAT_76c52 != '\0') {
+  if (SpellTargetCount != '\0') {
     p3 = 0;
     sVar1 = RollDice(3,8);
-    cVar2 = HealPlayer(DAT_757f2,sVar1 + 3,p3);
+    cVar2 = HealPlayer(FirstSpellTarget,sVar1 + 3,p3);
     if (cVar2 != '\0') {
-      FUN_2a7be(DAT_757f2);
+      ReportHealing(FirstSpellTarget);
     }
   }
   return;
 }
 
 /*
- * FUN_42446   [$42446, original module m42410]
+ * SpellCauseCriticalWounds   [$42446, original module m42410]
  * called from: FUN_44d32
  */
-void FUN_42446(void)
+void SpellCauseCriticalWounds(void)
 
 {
   WORD sVar1;
@@ -48,16 +48,16 @@ void FUN_42446(void)
   
   p6 = &LAB_42476;
   p5 = 8;
-  sVar1 = FUN_22f82(3,8);
-  FUN_45e88((UWORD)DAT_758e2,0,0,sVar1 + 3,p5,(LONG)p6);
+  sVar1 = RollDamageDice(3,8);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,sVar1 + 3,p5,(LONG)p6);
   return;
 }
 
 /*
- * FUN_42478   [$42478, original module m42410]
+ * SpellDispelEvil   [$42478, original module m42410]
  * called from: FUN_44d32
  */
-void FUN_42478(void)
+void SpellDispelEvil(void)
 
 {
   WORD p3;
@@ -72,8 +72,8 @@ void FUN_42478(void)
   p6 = 0;
   p5 = 0;
   p4 = 0;
-  p3 = FUN_45db4(0x49);
+  p3 = SpellDuration(0x49);
   ApplySpellEffect(CurrentPlayer,EF_DISPELLING_EVIL,p3,p4,p5,p6,p7,p8);
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_424bb /* "is affected" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_424bb /* "is affected" */);
   return;
 }

@@ -9,17 +9,17 @@ extern UBYTE * volatile DAT_74e20;
 
 /*
  * FUN_34a28   [$34a28, original module misc]
- * called from: FUN_34d44
+ * called from: ListBoxInit
  */
 void FUN_34a28(WORD p1)
 
 {
   if (p1 - *(WORD *)(DAT_74e20 + 0xe) == 2) {
-    FUN_345ec(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
+    ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
               *(WORD *)(DAT_74e20 + 0xc),0,DAT_74e20);
   }
   else if (p1 - *(WORD *)(DAT_74e20 + 0xe) == 3) {
-    FUN_345ec(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
+    ListBoxScrollTo(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
               *(WORD *)(DAT_74e20 + 0xc),0,DAT_74e20);
   }
   return;

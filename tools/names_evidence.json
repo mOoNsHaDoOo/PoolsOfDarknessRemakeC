@@ -1,0 +1,2910 @@
+{
+ "0x10000": [
+  "StartupCode",
+  "program entry at $10000: clears BSS from $74990, SysBase=*4, Supervisor/Alert, opens 'dos.library'"
+ ],
+ "0x10158": [
+  "CancelPendingMemorize",
+  "from MemorizeMenu: clears memorized[] entries with bit $80 (not yet learned) and rest_flag"
+ ],
+ "0x10250": [
+  "SpellsLeftToMemorize",
+  "counts CurrentPlayer->memorized of level/class vs spells_per_level, with WIS/INT caps for high levels"
+ ],
+ "0x103be": [
+  "CanUseMagicHere",
+  "strings 'cannot cast spells in this area' / 'is in no condition to' + 'cast any spells'/'memorize spells'/'scribe any scrolls'"
+ ],
+ "0x105ac": [
+  "ShowSpellsLeftTable",
+  "prints 'Cleric :'/'Druid :'/'Magic-User :' rows with SpellsLeftToMemorize per level (MemorizeMenu)"
+ ],
+ "0x10832": [
+  "SortMemorizedSpells",
+  "bubble-sorts CurrentPlayer->memorized[0..140] by spell id, empties last"
+ ],
+ "0x10eb0": [
+  "AddTextListLine",
+  "PoolAlloc 0x2e-byte node, strcpy text, links into list used by ListMenu"
+ ],
+ "0x10ef6": [
+  "ShowPartySpellEffects",
+  "lists each member's effects by EffectNames, ' <No Spell Effects>', ListMenu (CampMagicMenu)"
+ ],
+ "0x11328": [
+  "MoveMemberUp",
+  "PartyOrderMenu: swaps CurrentPlayer with previous node in PartyList (wraps to end)"
+ ],
+ "0x11398": [
+  "MoveMemberDown",
+  "PartyOrderMenu: swaps CurrentPlayer with next node in PartyList (wraps to front)"
+ ],
+ "0x117f4": [
+  "CountDrainedLevels",
+  "sums level_max[i]-level[i] over 7 classes (CampFix restoration)"
+ ],
+ "0x11862": [
+  "CountPartyAilments",
+  "counts party members with status 7 and effects $24 diseased/$37 poisoned/$44/$21 blind for camp fix"
+ ],
+ "0x11970": [
+  "CountHealingSpells",
+  "sums per-member cure-spell slots (weights 9/17/27/50) for camp Fix"
+ ],
+ "0x11ae4": [
+  "RollCampHealing",
+  "rolls 1d8, 2d8+1, 3d8+3, 4d8+3 per cure spell count and adds to heal pool"
+ ],
+ "0x11b8a": [
+  "PartyHitPointsLost",
+  "returns sum of hp_max-hp over PartyList"
+ ],
+ "0x11bb6": [
+  "ComputeHealTime",
+  "computes camp heal time into RestHours/RestTensOfMinutes/RestMinutes from spell slots"
+ ],
+ "0x11d14": [
+  "ComputeCureTime",
+  "computes time to cure ailments into RestHours/RestTensOfMinutes/RestMinutes"
+ ],
+ "0x11ed2": [
+  "DistributeHealing",
+  "HealPlayer on each wounded member from a shared heal-point pool"
+ ],
+ "0x12372": [
+  "CampFixParty",
+  "CampMenu Fix: counts heal spells, computes time, AskStopResting, CampFix, DistributeHealing"
+ ],
+ "0x12792": [
+  "SetGameTime",
+  "stores 7 time fields into GameVars minutes/minutes_tens/hours...; DKK set_game_time"
+ ],
+ "0x127fa": [
+  "ExpireEffects",
+  "decrements Effect durations by elapsed time and RemoveEffect when expired"
+ ],
+ "0x12920": [
+  "CarryTimeUnits",
+  "normalises 7 time counters by limits table $71dd2, increments age of party on year rollover"
+ ],
+ "0x129c0": [
+  "NormalizeRestTime",
+  "CarryTimeUnits on RestTimeField and caps day count at 99 (RestTimeMenu)"
+ ],
+ "0x129f6": [
+  "AdvanceTime",
+  "adds p1 units of kind p2 to GameVars clock then ExpireEffects; DKK advance_time(amount,unit)"
+ ],
+ "0x12a96": [
+  "DecrementRestTime",
+  "subtracts p1 units of kind p2 from RestTimeField with borrow (AskStopResting/RestTimeMenu)"
+ ],
+ "0x12bca": [
+  "PrintRestTime",
+  "prints 'Rest Time:' and the rest counters with TwoDigits"
+ ],
+ "0x12dec": [
+  "RestNaturalHealing",
+  "every 0x120 ticks HealPlayer(1) on party, prints 'The Whole Party Is Healed'"
+ ],
+ "0x12e80": [
+  "MemorizeNextSpell",
+  "during rest learns first memorized slot with $80 bit, message 'has memorized'"
+ ],
+ "0x12f56": [
+  "ScribeNextScroll",
+  "during rest learns a spell from scroll item (known_spells |= bit), message 'has scribed'"
+ ],
+ "0x131a2": [
+  "RestStudyTick",
+  "per-member countdown, calls ScribeNextScroll/MemorizeNextSpell (AskStopResting)"
+ ],
+ "0x1349a": [
+  "EndCombatCleanup",
+  "frees CloudList nodes, resets charmed status, drops combat effects, FreePicture (CombatMainLoop)"
+ ],
+ "0x14190": [
+  "EndCombatRound",
+  "AdvanceTime 1, AgeClouds, TriggerEvent $13, dying count, 'Your Teammate is Dying', 'continue battle?'"
+ ],
+ "0x146a4": [
+  "AttackByMoving",
+  "CombatMove into enemy: 'Not with that weapon' check, ConfirmAttack, RecordAttack, AttackTarget"
+ ],
+ "0x14880": [
+  "SetCombatMapTile",
+  "writes tile into combat map (Combatants+9, 50x25 grid) at offset relative to party position"
+ ],
+ "0x1502c": [
+  "WildernessTerrainFlags",
+  "returns terrain flag byte from table $70d21 indexed by current terrain type"
+ ],
+ "0x15792": [
+  "GenerateWildernessMap",
+  "LoadCombatBackdrop: fills 50x25 combat map with $45 then adds terrain features"
+ ],
+ "0x173c0": [
+  "CheckCombatHotkeys",
+  "Return toggles 'Magic On'/'Magic Off', Ctrl-X GodsIntervene, Space takes back auto_control"
+ ],
+ "0x175ee": [
+  "AiRateWeapon",
+  "scores an item as weapon from ItemTypes dice/bonus/hands/flags for monster weapon choice"
+ ],
+ "0x17710": [
+  "AiReadyBestWeapon",
+  "AI: scans items with AiRateWeapon, unreadies/readies weapons, RecalcStats (MonsterTurn)"
+ ],
+ "0x17ba6": [
+  "AiNextSpellCandidate",
+  "steps through sorted AI spell list $769b2 skipping duplicates"
+ ],
+ "0x17c04": [
+  "AiSortCombatSpells",
+  "inserts memorized combat_usable spells into list sorted by SpellTable ai_level"
+ ],
+ "0x17cc8": [
+  "AiChooseSpell",
+  "AiTryCast: builds sorted spell list and picks first with positive target score"
+ ],
+ "0x17f1c": [
+  "AttackDamage",
+  "rolls weapon damage dice + bonus, TriggerEvent 4/5, backstab multiplier by thief level; DKK attack_damage"
+ ],
+ "0x1895c": [
+  "CombatFlee",
+  "compares movement vs fastest enemy: 'Got Away' / 'Escape is blocked'; DKK combat_flee"
+ ],
+ "0x18a0c": [
+  "ComputeAttacksThisRound",
+  "sets attacks[0] from attacks_base or missile rate, TriggerEvent $12, HalfRound"
+ ],
+ "0x18afe": [
+  "HalfRound",
+  "halves attack rate, rounding up on odd rounds; DKK half_round"
+ ],
+ "0x18e30": [
+  "FindUndead",
+  "finds nearby combatant with highest undead level <= max (TurnUndead); DKK find_undead"
+ ],
+ "0x19596": [
+  "RangePenalty",
+  "adds +2/+3 to target AC when beyond weapon range/3; DKK range_penalty"
+ ],
+ "0x1960e": [
+  "AiSelectSpellTarget",
+  "AiPickTarget for spell range, AiSpellWorth check, stores target x/y"
+ ],
+ "0x19700": [
+  "SelectSpellTarget",
+  "AimCursor for player or AI target/CombatSpellTargets for spell; DKK select_spell_target"
+ ],
+ "0x19f24": [
+  "IsBackstab",
+  "thief with dagger-class weapon attacking from behind (facing check); DKK is_backstab"
+ ],
+ "0x1a13a": [
+  "ComputeEnemyStrength",
+  "percent live/max HP of combat_side 1 in steps of 5 into $76962; DKK enemy_strength"
+ ],
+ "0x1a1a4": [
+  "SideMaxMovement",
+  "max movement/2 among active members of a combat side (CombatFlee/ForceFlee)"
+ ],
+ "0x1a1f4": [
+  "ConfirmAttack",
+  "'attack ally?' AskYesNo when target is on own side; DKK confirm_attack"
+ ],
+ "0x1a252": [
+  "AimMenu",
+  "prints 'Aim (range)' and 'Next Prev Manual Target Center Exit' menu (AimCursor)"
+ ],
+ "0x1a40a": [
+  "AimSelectTarget",
+  "stores chosen aim target pos, ConfirmAttack, RecordAttack, AttackTarget (AimCursor)"
+ ],
+ "0x1aa22": [
+  "AimCycleTarget",
+  "next/prev target in aim list with AnimateMissile cursor (AimCursor)"
+ ],
+ "0x1ac50": [
+  "BuildAimTargetList",
+  "FindInArea + CanAttack to build the aim target list (AimCursor)"
+ ],
+ "0x1b3b4": [
+  "GodsIntervene",
+  "cheat: 'The Gods intervene!' kills all combat_side 1 combatants"
+ ],
+ "0x1b466": [
+  "StepAimCursor",
+  "CenterView then moves aim cursor one step by DirDX/DirDY"
+ ],
+ "0x1b4a4": [
+  "MoveAimCursorTo",
+  "walks aim cursor toward target cell with StepAimCursor/CenterView"
+ ],
+ "0x1b680": [
+  "AiSpellWorth",
+  "per-spell check whether target benefits (FindEffect etc), returns score; DKK ai_spell_worth"
+ ],
+ "0x1ba16": [
+  "AiSpellTargetScore",
+  "AiSpellWorth on self or each combatant in spell area (FindInArea)"
+ ],
+ "0x1c62c": [
+  "FindSweepTargets",
+  "CombatSweep: FindInArea and keeps combatants whose side matches IsPartySide(attacker)"
+ ],
+ "0x1c70e": [
+  "DefaultCombatIcon",
+  "sets CurrentPlayer icon_head/icon_body from race, sex, icon_size and class levels"
+ ],
+ "0x1c7f4": [
+  "DrawIconPreview",
+  "draws the edited combat icon (ready/action frames) with DrawCombatIcon"
+ ],
+ "0x1c892": [
+  "HeadGridClick",
+  "icon editor gadget: clicked cell selects icon_head (mod 14)"
+ ],
+ "0x1c9f0": [
+  "DrawHeadChoices",
+  "draws all 14 icon heads in a grid for icon editor"
+ ],
+ "0x1cada": [
+  "ChooseIconHead",
+  "icon editor head picker: DrawHeadChoices + gadget loop"
+ ],
+ "0x1cbb6": [
+  "BodyGridClick",
+  "icon editor gadget: clicked cell selects icon_body (mod 32)"
+ ],
+ "0x1cd14": [
+  "DrawBodyChoices",
+  "draws all 32 icon bodies (weapons) in a grid for icon editor"
+ ],
+ "0x1ce06": [
+  "ChooseIconBody",
+  "icon editor body/weapon picker: DrawBodyChoices + gadget loop"
+ ],
+ "0x1cf34": [
+  "SetIconSize",
+  "icon editor gadget sets icon_size 1/2 and redraws preview ('Height:')"
+ ],
+ "0x1d06e": [
+  "PickIconColour",
+  "icon editor colour swatch click sets icon_colour nibble"
+ ],
+ "0x1d150": [
+  "StepIconHead",
+  "icon editor arrow gadget: icon_head +/- step clamped 0..13"
+ ],
+ "0x1d1b6": [
+  "StepIconBody",
+  "icon editor arrow gadget: icon_body +/- step clamped 0..31"
+ ],
+ "0x1d248": [
+  "DrawIconEditor",
+  "prints name '(NPC)', sex/race/'Age %d', class, 'Weapon:','Head:','Height:','Select Colors:' and swatches"
+ ],
+ "0x1d5a8": [
+  "IconEditorMain",
+  "sets up icon editor state, DrawIconEditor, adds gadgets and runs them"
+ ],
+ "0x1d9a4": [
+  "EditCombatIcon",
+  "AltMenu: backs up player, loops IconEditorMain/ChooseIconHead/ChooseIconBody; DKK edit_character_icon"
+ ],
+ "0x1da82": [
+  "SetStartingLevels",
+  "by char_class sets level[]=1 (multiclass), paladin cure_disease_uses, ranger effect, start experience"
+ ],
+ "0x1dc30": [
+  "ApplyAbilityLimits",
+  "adjusts ability by age brackets and clamps to race/sex/class limits, rolls exceptional strength"
+ ],
+ "0x1e524": [
+  "ApplyRaceTraits",
+  "by race sets icon_size and adds racial AddEffect (infravision/resistances)"
+ ],
+ "0x1e640": [
+  "AskCharacterName",
+  "prompts 'Character name:' into p1->name, rejects empty/digit names"
+ ],
+ "0x1e7b2": [
+  "RollAbilityScores",
+  "new character: best of 6x3d6 per ability with racial mods, ApplyAbilityLimits, TrainCharacter loop"
+ ],
+ "0x1eb3e": [
+  "RollStartingAge",
+  "sets age from race/class base + dice table $710f4"
+ ],
+ "0x1ef0e": [
+  "InitNewCharacterClass",
+  "ApplyRaceTraits, starting experience, SetStartingLevels, thac0/weapon_mask, ComputeSavingThrows"
+ ],
+ "0x1f016": [
+  "FixAlignmentForClass",
+  "picks an alignment allowed by class table $7123e when current one is not"
+ ],
+ "0x1f160": [
+  "UpdateAlignmentGadgets",
+  "enables/disables alignment gadgets allowed for class (GadgetMessage)"
+ ],
+ "0x1f294": [
+  "UpdateClassGadgets",
+  "sets race from gadget and enables/disables class gadgets allowed for race (table $710a0)"
+ ],
+ "0x1f640": [
+  "DrawCreationLabels",
+  "prints 'PICK RACE','PICK ALIGNMENT','PICK GENDER','PICK CLASS'"
+ ],
+ "0x1f6ca": [
+  "PickRaceClassScreen",
+  "character creation gadget screen for race/alignment/gender/class"
+ ],
+ "0x1fc9a": [
+  "CreateCharacter",
+  "LoadGameMenu: new Player, pick race/class, age, name, icon, 'Save %s?', starting spells/equipment, save"
+ ],
+ "0x1fdf2": [
+  "GrantStartingSpells",
+  "sets known_spells for new magic-user (levels 1-3) and class-specific spells"
+ ],
+ "0x20054": [
+  "GiveStartingEquipment",
+  "adds starting items by class group from table $71bcb, readies them, RecalcStats"
+ ],
+ "0x204da": [
+  "LoadEclProgram",
+  "SetLoadGroup $33, LoadDataFile ECL block into EclCode+$8000 (EclNewEcl)"
+ ],
+ "0x20714": [
+  "MakeWord",
+  "combines low/high operand bytes into a word; DKK make_word"
+ ],
+ "0x20726": [
+  "DecodeEclChar",
+  "EclReadStringOperand: maps control chars <$20 to +$40 letters"
+ ],
+ "0x20748": [
+  "EclVarRegion",
+  "classifies ECL var address: 0..$400 GameVars, $401..$800 character, $8000..$9dff code; DKK var_region"
+ ],
+ "0x20794": [
+  "PartyIndex",
+  "returns 0-based position of a Player in PartyList; DKK party_index"
+ ],
+ "0x207c6": [
+  "EclReadCharVar",
+  "EclReadVar: returns CurrentPlayer field for var $401..$5ff (abilities, race, class, levels, sex...)"
+ ],
+ "0x20ae0": [
+  "EclWriteVar",
+  "writes ECL variable with side effects (facing, redraw, mode); DKK ecl_write_var"
+ ],
+ "0x20e64": [
+  "EclWriteStringVar",
+  "copies string into GameVars area or CurrentPlayer->name ($401); DKK write_string_var"
+ ],
+ "0x2101c": [
+  "EclReadStringVar",
+  "builds string operand from GameVars, player name or ECL code; DKK read_string_var"
+ ],
+ "0x21160": [
+  "ParseMenuHotkeys",
+  "lower-cases menu text and collects '~'-marked hotkey characters"
+ ],
+ "0x2121e": [
+  "EclHorizontalChoice",
+  "ChooseMenu with hotkeys for ECL horizontal menu, 'Press button or enter to continue'"
+ ],
+ "0x21312": [
+  "EclListMenu",
+  "EclVerticalMenu: ParseMenuHotkeys + ListMenu with 'Select'; DKK ecl_list_menu"
+ ],
+ "0x21386": [
+  "SetStringCompareFlags",
+  "EclCompare: sets 6 compare flags at $772c0 from two strings"
+ ],
+ "0x21420": [
+  "SetCompareFlags",
+  "sets 6 compare flags (=,<>,<,>,<=,>=) at $772c0 from two words"
+ ],
+ "0x2147e": [
+  "EclPushReturn",
+  "EclGosub/EclOnGoto: pushes EclPC on return stack and jumps to operand address"
+ ],
+ "0x215bc": [
+  "RobMoney",
+  "EclRob: scales platinum/gems/jewelry of a member by percent"
+ ],
+ "0x21616": [
+  "RobItems",
+  "EclRob: each item lost with percent chance depending on weight"
+ ],
+ "0x216a0": [
+  "EclSkipCommand",
+  "EclIf: reads operands of next opcode to skip it; DKK ecl_skip_command"
+ ],
+ "0x2181e": [
+  "PartySpeedRange",
+  "max/min movement/2 over PartyList; DKK party_speed_range"
+ ],
+ "0x21c48": [
+  "MakeRandomScroll",
+  "EclTreasure/EclProtection: builds scroll item record with 3 random magic-user spells"
+ ],
+ "0x21cda": [
+  "EclWriteCharVar",
+  "writes CurrentPlayer field for ECL var $401..$5ff (age, movement, alignment, status, hp...)"
+ ],
+ "0x22cee": [
+  "EclAttackHits",
+  "d20 + bonus vs armor_class, TriggerEvent $10 (EclDamage); DKK ecl_attack_hits"
+ ],
+ "0x22d80": [
+  "AttackRoll",
+  "d20 + thac0 + difficulty mod vs target, natural 20, TriggerEvent 10/$10; DKK attack_roll"
+ ],
+ "0x22f82": [
+  "RollDamageDice",
+  "stores dice count and RollDice(count,sides); DKK roll_damage_dice"
+ ],
+ "0x23026": [
+  "LeaveCombat",
+  "sets combatant inactive with status/message, clears its cell, RebuildOccupancy (ForceFlee/TurnUndead)"
+ ],
+ "0x230be": [
+  "RemoveInvisibility",
+  "removes all effect $19 (EF_INVISIBLE_SPELL) when casting/attacking"
+ ],
+ "0x230fc": [
+  "DropEffects",
+  "removes the 15 combat-only effects of table $70e5c after combat/death; DKK drop_effects"
+ ],
+ "0x231c2": [
+  "StrengthEffectValue",
+  "encodes strength/exceptional strength into one value (18 -> ext+1, else str+100); DKK strength_effect_value"
+ ],
+ "0x231e6": [
+  "DecodeStrengthValue",
+  "inverse of StrengthEffectValue from effect data byte"
+ ],
+ "0x23226": [
+  "StrengthRaises",
+  "true if encoded strength value raises base strength; DKK strength_raises"
+ ],
+ "0x233ac": [
+  "RecomputeStat",
+  "recomputes one ability from base, items (girdles) and effects; DKK recompute_stat"
+ ],
+ "0x23c32": [
+  "ReviveCombatant",
+  "SpellSummon: PlaceCombatant, status 0, active, hp=p2, ShowCombatHit message"
+ ],
+ "0x23cbe": [
+  "PaintCloudCells",
+  "AgeClouds: writes each cloud's tile into combat map cells around its centre"
+ ],
+ "0x23f46": [
+  "ParalyzingPoison",
+  "SavingThrow vs poison then ApplySpellEffect $34 'paralyzed by poison'"
+ ],
+ "0x24020": [
+  "EndTurnEffect",
+  "effect handler for befuddled/helpless/held/asleep: ResetCombatTurn; DKK effect_end_turn"
+ ],
+ "0x2403c": [
+  "BlessEffect",
+  "handler effect 1 EF_BLESSED: +1 to hit, +5 morale"
+ ],
+ "0x2404c": [
+  "CurseEffect",
+  "handler effect 2 EF_CURSED: -1 to hit, -5 morale"
+ ],
+ "0x24072": [
+  "SnakesEffect",
+  "handler effect 3 EF_HARRASSED_BY_SNAKES: 'is fighting with snakes', ends turn"
+ ],
+ "0x240e0": [
+  "DispellingEvilEffect",
+  "handler effect 4 EF_DISPELLING_EVIL: -7 to hit for evil attacker"
+ ],
+ "0x240fc": [
+  "ImmuneElectricityEffect",
+  "handler effect 6 EF_IMMUNE_TO_ELECTRICITY: cancels damage type 4"
+ ],
+ "0x24148": [
+  "ProtFromEvilEffect",
+  "handler effects 8/45 EF_PROTECTED_FROM_EVIL: +2 save, -2 to hit vs evil alignments"
+ ],
+ "0x2417c": [
+  "ProtFromGoodEffect",
+  "handler effects 9/46 EF_PROTECTED_FROM_GOOD: +2 save, -2 to hit vs good alignments"
+ ],
+ "0x241ae": [
+  "ResistColdEffect",
+  "handler effect 10 EF_RESISTANT_TO_COLD: halves cold damage, +3 save"
+ ],
+ "0x241d0": [
+  "CharmedEffect",
+  "handler effect 11 EF_CHARMED: switches combat_side, control $b3"
+ ],
+ "0x24272": [
+  "BarkskinEffect",
+  "handler effect 13 EF_BARKSKIN: -1 to hit, +1 save"
+ ],
+ "0x2428c": [
+  "SlowPoisonEffect",
+  "handler effect 15 EF_SLOW_POISON: 1 hp damage per period"
+ ],
+ "0x242fc": [
+  "ShieldEffect",
+  "handler effect 17 EF_SHIELDED: AC min, blocks magic missile (spell $f)"
+ ],
+ "0x2432e": [
+  "ResistCharmEffect",
+  "handler effect $12: 30% to negate charm/sleep; DKK effect_resist_charm_30"
+ ],
+ "0x2435c": [
+  "ResistFireEffect",
+  "handler effect 20 EF_FIRE_RESISTANT_SPELL: halves fire damage, +3 save"
+ ],
+ "0x2437e": [
+  "SilencedEffect",
+  "handler effect 21 EF_SILENCED: 'is Silenced', cancels spell casting"
+ ],
+ "0x243fc": [
+  "PoisonedEffect",
+  "handler effect $16: 'dies from poison' unless slow poison"
+ ],
+ "0x2446a": [
+  "SpiritualHammerEffect",
+  "handler effect 23 EF_CARRIES_SPIRITUAL_HAMMER: creates/removes hammer item"
+ ],
+ "0x245f0": [
+  "InvisibleEffect",
+  "handler effect 25 EF_INVISIBLE_SPELL: -4 to hit unless attacker sees invisible"
+ ],
+ "0x24654": [
+  "MirrorImageEffect",
+  "handler effect 28 EF_DUPLICATED: 'lost an image'"
+ ],
+ "0x2471a": [
+  "WeakenedEffect",
+  "handler effect 29 EF_WEAKENED: damage reduced by a quarter"
+ ],
+ "0x247b8": [
+  "DispelEvilEffect",
+  "handler effect $20: 'resists dispel evil' / 'is dispelled'"
+ ],
+ "0x24876": [
+  "BlindnessEffect",
+  "handler effect 33 EF_BLIND: -4 to hit, AC and saves"
+ ],
+ "0x248b2": [
+  "DiseaseEffect",
+  "handler effect 34 EF_DISEASED: calls handlers $2b and $2c"
+ ],
+ "0x24b36": [
+  "AccursedEffect",
+  "handler effect 36 EF_ACCURSED: -4 to hit and saves"
+ ],
+ "0x24b4e": [
+  "BlinkEffect",
+  "handler effect 37 EF_BLINKING: attack misses when not yet acted"
+ ],
+ "0x24b80": [
+  "HasteEffect",
+  "handler effect 39 EF_HASTENED: ages 1 year once, doubles attacks/movement"
+ ],
+ "0x24c12": [
+  "AvoidMissile",
+  "percent chance target 'Avoids it' when attacked from range > 1"
+ ],
+ "0x24c8a": [
+  "CurrentWeaponItem",
+  "returns missile/ammo item if any, else readied weapon"
+ ],
+ "0x24ccc": [
+  "ProtNormalMissilesEffect",
+  "handler effect 41 EF_PROTECTED_FROM_NORMAL_MISSILES: non-magic missiles avoided"
+ ],
+ "0x24d00": [
+  "SlowEffect",
+  "handler effect 42 EF_SLOWED: halves attacks and movement"
+ ],
+ "0x24d2a": [
+  "StrengthDrainEffect",
+  "handler effect $2b: 'is weakened' strength -1, helpless at <4"
+ ],
+ "0x24da8": [
+  "HitPointDrainEffect",
+  "handler effect $2c: 1 hp damage per period, helpless at <2"
+ ],
+ "0x24e6a": [
+  "PrayerEffect",
+  "handler effect 49 EF_AFFECTED_BY_PRAYER: bonus for own side, -1 for other side"
+ ],
+ "0x24ec4": [
+  "FireShieldHotEffect",
+  "handler effect 50 EF_FIRE_SHIELD_HOT_FLAMES: +2 save vs cold, double fire damage"
+ ],
+ "0x24f04": [
+  "FireShieldColdEffect",
+  "handler effect 54 EF_FIRE_SHIELD_COLD_FLAMES: +2 save vs fire, double cold damage"
+ ],
+ "0x24f36": [
+  "InvisibilityRingEffect",
+  "handler effect 56 EF_INVISIBLE_RING: adds/removes effect $19 invisibility"
+ ],
+ "0x76962": [
+  "EnemyStrength",
+  "set by ComputeEnemyStrength: live/max HP percent; DKK g_enemy_strength"
+ ],
+ "0x76ad0": [
+  "DamageAmount",
+  "damage of current attack, set by AttackDamage, halved/doubled by effect handlers"
+ ],
+ "0x76952": [
+  "HitRollValue",
+  "d20 roll of AttackRoll/EclAttackHits, adjusted by effect handlers"
+ ],
+ "0x76ad2": [
+  "DamageType",
+  "bit flags of current damage type (1 fire,2 cold,4 electricity) tested by resist handlers"
+ ],
+ "0x76e8c": [
+  "NewCharacter",
+  "Player being built by CreateCharacter"
+ ],
+ "0x77700": [
+  "EffectHandlers",
+  "table of effect handler pointers indexed by effect type (CallEffectHandler)"
+ ],
+ "0x24f7c": [
+  "EffectGlobeOfInvulnerability",
+  "effect handler $39 (table set by 26a40; EF_WITHIN_GLOBE_OF_INVULNERABILITY): cancels spells with spell_level < 5"
+ ],
+ "0x25162": [
+  "EffectNeedsMagicWeapon",
+  "shared body of effect handlers: zeroes damage unless the attacker's weapon bonus (+$33) >= p1 (monsters by hit dice)"
+ ],
+ "0x251be": [
+  "EffectNeedsPlus3Weapon",
+  "effect handler $3C: calls EffectNeedsMagicWeapon(3)"
+ ],
+ "0x25222": [
+  "EffectRegeneration",
+  "effect handler $3E: re-adds effect $3E and HealPlayer(p,1,1) each round (DKK effect_regeneration)"
+ ],
+ "0x2526e": [
+  "EffectMinorGlobe",
+  "effect handler $3F (EF_IN_MINOR_GLOBE_OF_INVULNERABILITY): cancels spells with spell_level < 4"
+ ],
+ "0x2529a": [
+  "PoisonOnHit",
+  "sets ActionTarget, SavingThrow, ApplySpellEffect $37 'POISONED', KnockOut if still poisoned"
+ ],
+ "0x25344": [
+  "EffectPoisonAttack",
+  "effect handler $40: PoisonOnHit(save 0) (DKK effect_poison_attack)"
+ ],
+ "0x25514": [
+  "EffectInvisibleToAnimals",
+  "effect handler $45 (EF_INVISIBLE_TO_ANIMALS): -4 to hit for creatures with creature_flags&$45 lacking Sees Invisible ($18)"
+ ],
+ "0x25684": [
+  "EffectMagicallyHighlighted",
+  "effect handler $47 (EF_MAGICALLY_HIGHLIGHTED): armor_class (+$187/+$188) -2"
+ ],
+ "0x256b4": [
+  "EffectImmuneDragonBreath",
+  "effect handler $49 (EF_IMMUNE_TO_DRAGON_BREATH): cancels damage of type $20"
+ ],
+ "0x25742": [
+  "EffectImmuneDisease",
+  "effect handler $4C (EF_IMMUNE_TO_DISEASE): cancels effect $22 (Diseased)"
+ ],
+ "0x2584c": [
+  "EffectMagicalStone",
+  "effect handler $4E (EF_CARRYING_MAGICAL_STONE): +1 to the saving throw roll"
+ ],
+ "0x2585a": [
+  "EffectFireHeals",
+  "effect handler $4F: damage of type 1+8 heals ('Is Healed.'), type 4 adds Slowed ($2A)"
+ ],
+ "0x25920": [
+  "EffectHalveDamageBelowPlus3",
+  "effect handler $50: halves damage when the attacker's weapon bonus < 3"
+ ],
+ "0x25958": [
+  "EffectHalveDamageBelowPlus4",
+  "effect handler $51: halves damage when the attacker's weapon bonus < 4"
+ ],
+ "0x259d0": [
+  "EffectPoisonAttackMinus2",
+  "effect handler $56: PoisonOnHit with -2 save (DKK effect_poison_attack_minus_2)"
+ ],
+ "0x25a22": [
+  "EffectDisplacement",
+  "effect handler $59 (EF_WEARING_MAGICAL_CLOAK): first attack forced to miss via flag $10 (DKK effect_displacement)"
+ ],
+ "0x25a6c": [
+  "EffectImmuneFear",
+  "effect handler $5C (EF_IMMUNE_TO_FEAR): cancels effect $6F (FRIGHTENED)"
+ ],
+ "0x25a80": [
+  "EffectImmuneFire",
+  "effect handler $5D (EF_IMMUNE_TO_FIRE): cancels damage of type bit 1 (fire)"
+ ],
+ "0x25a8c": [
+  "EffectConSaveBonus",
+  "effect handler $5E: save bonus 1..5 from Constitution (ability +$79) vs save kinds 0/2/4 (DKK effect_con_save_bonus)"
+ ],
+ "0x25b0c": [
+  "EffectResistCharmSleep90",
+  "effect handler $5F: 90% (RollDice(1,100)<91) cancels Charmed $0B and Asleep $35 (DKK effect_resist_charm_90)"
+ ],
+ "0x25b3c": [
+  "EffectConSaveBonusMagic",
+  "effect handler $61: Constitution save bonus like EffectConSaveBonus, save kinds 2/4 only"
+ ],
+ "0x25bb6": [
+  "EffectImmuneCold",
+  "effect handler $62 (EF_IMMUNE_TO_COLD): cancels damage of type bit 2 (cold)"
+ ],
+ "0x25c02": [
+  "EffectTerrifyAura",
+  "effect handler $64: opponents failing SavingThrow get effect $78 'is terrified'"
+ ],
+ "0x25c98": [
+  "TrimMemorizedSpells",
+  "called by DrainLevels: clears memorized spells beyond spells_per_level[class*9+level-1]"
+ ],
+ "0x26128": [
+  "EffectDrainOneLevel",
+  "effect handler $65: in combat DrainLevels(target,1)"
+ ],
+ "0x26148": [
+  "EffectDrainTwoLevels",
+  "effect handler $66: in combat DrainLevels(target,2)"
+ ],
+ "0x26168": [
+  "EffectNeedsPlus1Weapon",
+  "effect handler $67: calls EffectNeedsMagicWeapon(1) (DKK effect_needs_magic_weapon)"
+ ],
+ "0x261cc": [
+  "EffectRangerGiantDamage",
+  "effect handler $69: adds ClassLevel(ranger=4) to damage vs adjacent target with creature_flags&8"
+ ],
+ "0x26224": [
+  "EffectStunned",
+  "effect handler $6A (EF_STUNNED): ResetCombatTurn (loses the turn)"
+ ],
+ "0x2634e": [
+  "EffectPaladinCureUses",
+  "effect handler $6E: sets cure_disease_uses = ClassLevel(paladin=3)/5+1"
+ ],
+ "0x2637e": [
+  "EffectFrightenedEnd",
+  "effect handler $6F (EF_FRIGHTENED) on removal: clears forced_flee and the $B3 charmed control"
+ ],
+ "0x263b2": [
+  "EffectZapAttackers",
+  "effect handler $70: adjacent attacker takes double damage, 'gets zapped' (DKK effect_zap_attackers)"
+ ],
+ "0x26432": [
+  "EffectGiantStrength",
+  "effect handler $71 (EF_GIANT_STRENGTH): message 'gains Giant Strength'"
+ ],
+ "0x26624": [
+  "EffectVorpalWeapon",
+  "effect handler $73 (EF_VORPAL_WEAPON): on a high roll KnockOut(target,6) unless creature_flags2&$20"
+ ],
+ "0x268a6": [
+  "EffectResistFireDruid",
+  "effect handler $77 (EF_RESIST_FIRE_DRUID): absorbs 12 fire damage per point, removes effect $77 when used up"
+ ],
+ "0x26932": [
+  "EffectFireTouch",
+  "effect handler $79 (EF_FIRE_TOUCH): combat hit adds 2d6 type-9 damage with saving throw"
+ ],
+ "0x2698a": [
+  "EffectIronSkin",
+  "effect handler $7A (EF_IRON_SKIN): armor_class (+$187/+$188) +4"
+ ],
+ "0x269a4": [
+  "EffectMindBlank",
+  "effect handler $7B (EF_SHIELDED_BY_MIND_BLANK): cancels charm $0B, confusion $23, held $34, enfeebled $44, frightened $6F"
+ ],
+ "0x269d2": [
+  "EffectNeedsPlus2Weapon",
+  "effect handler $7D: calls EffectNeedsMagicWeapon(2)"
+ ],
+ "0x26a40": [
+  "InstallEffectHandlers",
+  "fills the effect handler table DAT_77700 used by CallEffectHandler (DKK install_effect_handlers)"
+ ],
+ "0x26e02": [
+  "StripChar",
+  "removes every occurrence of character p2 from string p1 in place"
+ ],
+ "0x26e2a": [
+  "MakeFileName",
+  "strips 17 forbidden chars (DATA $70E6C) and truncates to 8 chars; used on player names for save files"
+ ],
+ "0x27034": [
+  "SwitchDisplayMode",
+  "frees the resources of the previous display mode (FreeBackdrop for mode 0) and stores the new mode DAT_70E7E"
+ ],
+ "0x27090": [
+  "ShowDiskRequest",
+  "maps disk letters A/B/C to 1/2/3 and prints the formatted request on the status line; installed as disk callback by GameMain"
+ ],
+ "0x2713c": [
+  "PrintTitleCredits",
+  "prints 'Pools Of Darkness' and 'SKID ROW March 9 1992' on the title menu"
+ ],
+ "0x273d8": [
+  "GameMain",
+  "main entry: init, PlayTitleIntro, 'Play Demo Quit' menu, LoadGameMenu, adventure loop"
+ ],
+ "0x280e0": [
+  "IsNameInParty",
+  "returns 1 if a party member has the given name (string compare on Player.name); from AddCharacterMenu"
+ ],
+ "0x283de": [
+  "DeleteCharacterMenu",
+  "lists character files, 'Are you sure? ', deletes via TryLoadFile mode 3; from LoadGameMenu"
+ ],
+ "0x28750": [
+  "ApplyWeaponStats",
+  "from RecalcStats: thac0, damage dice/sides/bonus from readied[0] weapon type, strength and dexterity"
+ ],
+ "0x2888c": [
+  "ApplyArmorMovement",
+  "from RecalcStats: movement 6/9/base from body armour (slot 2) weight, +3 for magic armour"
+ ],
+ "0x288f6": [
+  "ApplyItemProtection",
+  "from RecalcStats: AC bonuses of armour/shield/rings (ItemTypes.armor_class) and Item save bonus into save_bonus"
+ ],
+ "0x289d6": [
+  "ApplyEncumbranceMovement",
+  "limits movement by encumbrance minus StrengthWeightAllowance"
+ ],
+ "0x29122": [
+  "ShowCombatantPanel",
+  "combat side panel: name, 'Hitpoints', 'AC', weapon, '(Helpless)'/'(Casting)'"
+ ],
+ "0x292ca": [
+  "IsHelpless",
+  "FindEffect on the 4 effects at DATA $71D9E ($1F,$33,$34,$35); prints '(Helpless)' in ShowCombatantPanel"
+ ],
+ "0x29312": [
+  "ComputeMovement",
+  "movement from armour/encumbrance, doubled by Hastened $27/boots $4A, halved by Slowed $2A; returns movement*2"
+ ],
+ "0x2971c": [
+  "DexterityAcBonus",
+  "table on ability[DEX].current: -4..+6 armour class adjustment; from RecalcStats"
+ ],
+ "0x297a2": [
+  "DexterityMissileBonus",
+  "table on ability[DEX].current: missile to-hit; added to thac0 for weapon_flags&2"
+ ],
+ "0x29812": [
+  "StrengthIndex",
+  "maps STR and exc_strength 18/xx to a single index 0..30"
+ ],
+ "0x29894": [
+  "StrengthHitBonus",
+  "to-hit from StrengthIndex (-3..+6); added to thac0 by ApplyWeaponStats"
+ ],
+ "0x29914": [
+  "StrengthDamageBonus",
+  "damage bonus from StrengthIndex (-2..+14); added to damage_bonus"
+ ],
+ "0x29988": [
+  "StrengthWeightAllowance",
+  "weight allowance from StrengthIndex (-350..+..); subtracted from encumbrance"
+ ],
+ "0x29a4c": [
+  "MarkSpellCast",
+  "finds spell p2 in memorized[] and sets bit $80 (to be re-memorized); from CastSpell"
+ ],
+ "0x29a92": [
+  "DestroyItem",
+  "unlinks an item from the player's list and frees it (and bundle contents for type 'I')"
+ ],
+ "0x29b3c": [
+  "GiveItemCopy",
+  "PoolAlloc a $46-byte item, copies p2 into it and appends to p1->items"
+ ],
+ "0x29ca6": [
+  "ClearMessageArea",
+  "ClearTextArea of the combat (mode 5) or exploration message window"
+ ],
+ "0x2a7be": [
+  "ReportHealing",
+  "PlayerMessage 'is fully healed' / 'is partially healed'"
+ ],
+ "0x2a994": [
+  "CombatantDistance",
+  "FindInArea from p1 and returns the distance/2 found for p2"
+ ],
+ "0x2aad2": [
+  "SpellCasterLevel",
+  "caster level of CurrentPlayer for spell p1 from ClassLevel per spell_class, optional cap 31"
+ ],
+ "0x2b0b0": [
+  "HasRangedWeapon",
+  "readied[0] weapon with ItemTypes.range >= 2"
+ ],
+ "0x2b132": [
+  "GetAmmunition",
+  "returns the ammo item of the readied weapon (itself if thrown, readied[11]/[12] for bows/crossbows)"
+ ],
+ "0x2b1aa": [
+  "MakeItem",
+  "PoolAlloc + SetMem of a $46-byte Item and fills type/bonus/weight/... from the args"
+ ],
+ "0x2b4d8": [
+  "CanAdvanceLevel",
+  "per class: ExperienceForLevel(level+1) <= experience and race level limits; from TrainCharacter/EclAddExperience"
+ ],
+ "0x2b6c6": [
+  "AnimateSpellBurst",
+  "from CastSpell: CenterView, PlaySound, scatters random burst sprites around the centre"
+ ],
+ "0x2b8f0": [
+  "ConHitPointBonus",
+  "Constitution hit point adjustment (-2..+2, more for fighter classes at 17+)"
+ ],
+ "0x2ba3c": [
+  "PercentChance",
+  "Random(100) < p1"
+ ],
+ "0x2ba66": [
+  "InitPlayerPool",
+  "pool DATA $772D2 of p1 records of $194 bytes (Player)"
+ ],
+ "0x2ba90": [
+  "InitItemPool",
+  "pool DATA $76AE0 of p1 records of $46 bytes (Item)"
+ ],
+ "0x2bac4": [
+  "InitEffectPool",
+  "pool DATA $775A2 of p1 records of 10 bytes (Effect)"
+ ],
+ "0x2bb18": [
+  "InitCombatTurnPool",
+  "pool DATA $75F30 of p1 records of $1A bytes (CombatTurn)"
+ ],
+ "0x2c2f0": [
+  "LoadFrameLibrary",
+  "FormatTo '%s.tlb' and '%s%d', LoadFromDisk; from LoadFrame"
+ ],
+ "0x2c804": [
+  "CopyGlibEntry",
+  "copies glib entry p2 of resource p1 into entry p5 of resource p4 (GlibEntryAddr/GlibEntrySize/MoveMem)"
+ ],
+ "0x2c8d6": [
+  "ClearPictureSlots",
+  "sets the 16 PictureSlots (DATA $74D88) to -1"
+ ],
+ "0x2cdc0": [
+  "IsPunctuation",
+  "strchr in '-.,?!:;'; used for word breaks by PrintTextBox"
+ ],
+ "0x2d128": [
+  "InputTextLine",
+  "framed input field (VirtualToPixel/FillRect) returning the typed string; from EclInputString"
+ ],
+ "0x2d2e0": [
+  "InputNumberField",
+  "framed input field returning a number; from EclInputNumber"
+ ],
+ "0x2d5d4": [
+  "ClearTextWindow",
+  "resets the cursor of the text window DAT_77ACC..77AD3 and fills it"
+ ],
+ "0x2d614": [
+  "SetTextWindow",
+  "stores the text window bounds/colour and clears it"
+ ],
+ "0x2d636": [
+  "PrintWrapped",
+  "word-wraps a string into the text window, pausing with PressButtonToContinue when full"
+ ],
+ "0x2d730": [
+  "PressButtonToContinue",
+  "shows 'Press button or enter to continue' and waits"
+ ],
+ "0x2d746": [
+  "ShowLoadingMessage",
+  "prints 'Loading...Please Wait' on the bottom line"
+ ],
+ "0x2d7c8": [
+  "ReadItemTypes",
+  "LoadFromDisk callback: FileRead $800 bytes into ItemTypes ('ITEMS.DAT')"
+ ],
+ "0x2d7f2": [
+  "AllocGameMemory",
+  "allocates GameVars, ECL code, ItemTypes, pools (InitPlayerPool...), view memory"
+ ],
+ "0x2d8a0": [
+  "InitGame",
+  "resets globals, loads 'COMSPR' and 'ITEMS.DAT', InstallEffectHandlers"
+ ],
+ "0x2dbf8": [
+  "ResetGameState",
+  "clears GameVars/ECL memory, party list and position before a new game; from LoadGameMenu"
+ ],
+ "0x2dd8c": [
+  "LoadItemData",
+  "LoadFromDisk 'item.dat' into DAT_76E96"
+ ],
+ "0x2e46a": [
+  "ShowEventPicture",
+  "from EclPicture: $FF clears the picture and redraws the view, else loads/shows picture p1"
+ ],
+ "0x2f792": [
+  "EclCampMenu",
+  "from EclProgram: RunEcl before/after CampMenu, then RedrawView"
+ ],
+ "0x2f7ec": [
+  "PlayFinale",
+  "from EclProgram: shows the 'final' picture sequence with timed pauses"
+ ],
+ "0x301e4": [
+  "AdventureLoop",
+  "ExploreMenu, DoMoveForward, RunEcl of the area scripts until quit"
+ ],
+ "0x30548": [
+  "EclJournalEntry",
+  "from EclDispatch: 'This is recorded as journal entry %s.'"
+ ],
+ "0x307cc": [
+  "WaitKeyTimeout",
+  "waits for a key or p1*80 ticks; from PlayTitleIntro"
+ ],
+ "0x3084e": [
+  "ShowFullPicture",
+  "LoadPicture, draw at 0,0, fade palette in, FreePicture; from PlayTitleIntro"
+ ],
+ "0x308c6": [
+  "ShowTitlePictures",
+  "shows 'title' pictures 2..5, WaitKeyTimeout(10), Esc aborts"
+ ],
+ "0x312d2": [
+  "PrintAbilityScore",
+  "from ShowCharacterSheet: prints ability p1 value with 18/xx exceptional strength"
+ ],
+ "0x31fb6": [
+  "ApplyItemSpecial",
+  "readying/unreadying an item with flag $80: CallEffectHandler or special cases (extra MU level 5 spells, spiritual hammer)"
+ ],
+ "0x3212a": [
+  "ToggleReadyItem",
+  "ready/unready an item: 'Wrong Class', 'already using %s', hands check"
+ ],
+ "0x3237a": [
+  "TradeItem",
+  "'Trade with whom?' ChooseCharacter, 'Overloaded', GiveItemCopy + DestroyItem"
+ ],
+ "0x32426": [
+  "HalveItem",
+  "splits the quantity of an item (or bundle) in two new items"
+ ],
+ "0x3264e": [
+  "JoinItems",
+  "'There are no similar items to join with.', 'Too many Bundles!', merges stacks/bundles"
+ ],
+ "0x32d7a": [
+  "SellItem",
+  "price from value/quantity, AskYesNo, 'Sold!', adds platinum"
+ ],
+ "0x330f4": [
+  "IdentifyItem",
+  "'For 20 platinum pieces I...', 'Is It a Deal? ', 'It looks like some sort of %s'"
+ ],
+ "0x339c6": [
+  "CannotCarry",
+  "true if 16+ items or weight exceeds StrengthWeightAllowance+1500; used by TradeItem ('Overloaded')"
+ ],
+ "0x33ad4": [
+  "CyclePartyMember",
+  "cursor keys $84/$85/$87/$88 move CurrentPlayer to the next/previous party member"
+ ],
+ "0x34096": [
+  "MaxPossibleHitPoints",
+  "sums (hit die max + ConHitPointBonus) * level per class, dual class aware"
+ ],
+ "0x3430c": [
+  "AdjustLevelHitPoints",
+  "rolls hit dice per class (RollDice) and adds/removes hit points; from DrainLevels/TrainCharacter"
+ ],
+ "0x34528": [
+  "ConHpAdjustment",
+  "Constitution hit point adjustment from table DATA $7130A plus fighter extra at 17+"
+ ],
+ "0x345aa": [
+  "ListBoxCount",
+  "counts the entries of a list box through its get-entry callback (+$10)"
+ ],
+ "0x345ec": [
+  "ListBoxScrollTo",
+  "scrolls/redraws the list box to top entry p1 (ScrollArea, PrintAt)"
+ ],
+ "0x34a82": [
+  "ListBoxClick",
+  "mouse click in the list box: selects the entry, double click calls the accept callback"
+ ],
+ "0x34b54": [
+  "ListBoxKeys",
+  "list box key handler: page up/down ($101/$103), up/down cursor keys"
+ ],
+ "0x34c80": [
+  "ListBoxScrollBar",
+  "scroll bar messages (-2..2): page/line up/down"
+ ],
+ "0x34d44": [
+  "ListBoxInit",
+  "from ListMenu: stores the list box, adds its gadgets, draws and selects"
+ ],
+ "0x34f52": [
+  "ListBoxSelect",
+  "highlights entry p1 (scrolling if needed) and calls the change callback"
+ ],
+ "0x350ca": [
+  "ListBoxMove",
+  "moves the selection by p1 skipping disabled entries"
+ ],
+ "0x3516c": [
+  "RequestSaveDisk",
+  "'Please insert disk 3.' 'Ok Exit' until the save disk is found"
+ ],
+ "0x351ea": [
+  "RetryFileAccess",
+  "TryLoadFile on the save disk with 'Try again Exit' menu"
+ ],
+ "0x352d8": [
+  "ScanCharacterFiles",
+  "scans the save directory ('DF0:SAVE', '/Secret Drawer/SAVE') building name/file lists"
+ ],
+ "0x35516": [
+  "ListCharacterFiles",
+  "RequestSaveDisk + ScanCharacterFiles; 'No characters to load.'/'No characters to delete.'"
+ ],
+ "0x355c2": [
+  "LoadCharacterIcon",
+  "loads 'CBODY%c'/'CHEAD%c' combat sprites and recolours them with icon_colour"
+ ],
+ "0x35790": [
+  "DeleteCharacterFile",
+  "from AskAreYouSure: MakeFileName(name)+'pc' and TryLoadFile mode 3 (FileDelete)"
+ ],
+ "0x357de": [
+  "ReadCharacterFile",
+  "LoadFromDisk callback: reads a $194 Player then its items (20 bytes each) and effects"
+ ],
+ "0x35b86": [
+  "LoadPcCharacter",
+  "LoadFromDisk of a .pc file with ReadCharacterFile"
+ ],
+ "0x35bb6": [
+  "LoadImportCharacter",
+  "LoadFromDisk from the Secret save path with ReadImportCharacter"
+ ],
+ "0x35bf0": [
+  "ReadImportCharacter",
+  "reads a $154 foreign character record, ConvertImportCharacter, then its items"
+ ],
+ "0x35fd8": [
+  "ConvertImportCharacter",
+  "copies the fields of an imported character record into a Player"
+ ],
+ "0x362b6": [
+  "LoadCharacter",
+  "from AddCharacterMenu: LoadPcCharacter or LoadImportCharacter by source, RecalcStats"
+ ],
+ "0x36310": [
+  "WriteCharacterFile",
+  "FileWrite of the $194 Player, items (20 bytes) and effects (10 bytes)"
+ ],
+ "0x3643e": [
+  "SaveCharacter",
+  "'Update %s?', 'New file name:', writes with WriteCharacterFile"
+ ],
+ "0x36856": [
+  "AddNpcToParty",
+  "from EclAddNpc: ReadMonsterRecord, AddToParty, control |= $80"
+ ],
+ "0x368dc": [
+  "ReadSaveGame",
+  "LoadFromDisk callback: GameVars $400, position, mode, party members"
+ ],
+ "0x36a78": [
+  "LoadSavedGame",
+  "LoadFromDisk with ReadSaveGame then reloads icons, area map, walls and frame"
+ ],
+ "0x36b78": [
+  "ReadImportParty",
+  "reads the party of a Secret save game (FileSeek $1415)"
+ ],
+ "0x36cc8": [
+  "LoadImportParty",
+  "LoadFromDisk with ReadImportParty, reloads the icons"
+ ],
+ "0x36d62": [
+  "LoadGameFromWhere",
+  "'load from where' menu 'Pools Secret Exit', then loads the chosen save"
+ ],
+ "0x370b8": [
+  "WriteSaveGame",
+  "FileWrite GameVars, position, mode and party (WriteCharacterFile), padding to $2A4C"
+ ],
+ "0x37446": [
+  "LoadVaultFile",
+  "LoadFromDisk 'Vault%c.DAT'; from ChooseSaveSlot/VaultMenu"
+ ],
+ "0x37490": [
+  "SaveVaultFile",
+  "writes 'Vault%c.DAT'; from ChooseSaveSlot/VaultMenu"
+ ],
+ "0x374da": [
+  "SignOf",
+  "returns -1, 0 or 1"
+ ],
+ "0x374fc": [
+  "SortAreaResults",
+  "from FindInArea: sorts the found combatants (DATA $76C50) by distance"
+ ],
+ "0x37608": [
+  "LineInit",
+  "Bresenham line setup (deltas with Abs, steps with SignOf); from AnimateMissile/LineOfSight"
+ ],
+ "0x3766e": [
+  "LineStep",
+  "Bresenham line step, returns direction in +$17; from AnimateMissile/LineOfSight"
+ ],
+ "0x378f4": [
+  "InFrontArc",
+  "checks whether (p3,p4) is in the facing arc of (p1,p2) dir p5 on the 50x25 map"
+ ],
+ "0x71d9e": [
+  "HelplessEffects",
+  "4 effect types ($1F,$33,$34,$35) tested by IsHelpless"
+ ],
+ "0x38184": [
+  "SetChosenPlayer",
+  "stores player pointer DAT_74f8a; from ChooseCharacter"
+ ],
+ "0x3818c": [
+  "GetChosenPlayer",
+  "returns DAT_74f8a; from ChooseCharacter, EclWho"
+ ],
+ "0x381a2": [
+  "MenuEntryAt",
+  "walks menu list via next (+$2A) to nth entry (cf. DKK menu lists)"
+ ],
+ "0x381d0": [
+  "MenuLength",
+  "counts menu list entries via next (+$2A) (DKK menu_length)"
+ ],
+ "0x38300": [
+  "ShowPressReturn",
+  "prints 'Press Return to continue.' with gadget; from WaitContinue"
+ ],
+ "0x383c8": [
+  "MenuAlloc",
+  "PoolAlloc of n 0x2E-byte menu entries chained (DKK menu_alloc)"
+ ],
+ "0x38438": [
+  "MenuFree",
+  "PoolFree of every 0x2E-byte menu entry (DKK menu_free)"
+ ],
+ "0x3854a": [
+  "SplitMenuWords",
+  "splits menu string into words, '@' marks default entry"
+ ],
+ "0x38a84": [
+  "PrepareMenuBar",
+  "splits words, BeginGadgets/ClearStatusLine/DrawGadgets for the bottom menu; from ChooseMenu/ListMenu/WaitContinue"
+ ],
+ "0x38b80": [
+  "BuildMenuHotkeys",
+  "scans menu text for capital letters/digits to build hotkey string"
+ ],
+ "0x38cec": [
+  "WaitMenuEvent",
+  "GetMouseClick + WaitGadgetEvent loop with sprite animation; from ListMenu"
+ ],
+ "0x38e8e": [
+  "WaitMenuChoice",
+  "waits for menu gadget/key and maps clicks to keys; from ChooseMenu/WaitContinue"
+ ],
+ "0x3909a": [
+  "SetMenuMode",
+  "sets DAT_7235e menu context; from BuildCombatMenu, CombatMove, TargetMenu, TreasureMenu"
+ ],
+ "0x39d90": [
+  "SelectModifyField",
+  "switches current modify field (6 = name edit, hides pointer)"
+ ],
+ "0x39fb4": [
+  "UndoModifyCharacter",
+  "restores abilities, exc_strength, hp_max, name from backup DAT_77aee.. then RecalcStats"
+ ],
+ "0x3a1b8": [
+  "ModifyStrength",
+  "adjusts ability[0] and exc_strength within race/sex limits"
+ ],
+ "0x3a3f2": [
+  "ModifyIntelligence",
+  "adjusts ability[1] within race limits"
+ ],
+ "0x3a55a": [
+  "ModifyWisdom",
+  "adjusts ability[2]"
+ ],
+ "0x3a6ec": [
+  "ModifyDexterity",
+  "adjusts ability[3]"
+ ],
+ "0x3a856": [
+  "ModifyConstitution",
+  "adjusts ability[4]"
+ ],
+ "0x3aa40": [
+  "ModifyCharisma",
+  "adjusts ability[5]"
+ ],
+ "0x3abbe": [
+  "EditCharacterName",
+  "cursor blink, insert/backspace into CurrentPlayer->name (max 15)"
+ ],
+ "0x3b04e": [
+  "ModifyHitPoints",
+  "adjusts hp_max up to class maximum"
+ ],
+ "0x3b170": [
+  "ModifyCharacter",
+  "backs up abilities/hp/name, ShowCharacterSheet, edit loop; from LoadGameMenu"
+ ],
+ "0x3b3b8": [
+  "DrawModifyField",
+  "redraws a field (name, hit points, stat) highlighted for modify character"
+ ],
+ "0x3b484": [
+  "ForgetMageSpells",
+  "clears known_spells bits of every spell with spell_class 2 (magic-user)"
+ ],
+ "0x3b4f8": [
+  "WouldBeOverloaded",
+  "true if encumbrance + p2 exceeds MaxEncumbrance, returns room left"
+ ],
+ "0x3b548": [
+  "MaxEncumbrance",
+  "FUN_29988(p) + 1500, compared with encumbrance"
+ ],
+ "0x3b564": [
+  "SubtractEncumbrance",
+  "p1->encumbrance -= p2"
+ ],
+ "0x3b57e": [
+  "AddEncumbrance",
+  "p1->encumbrance += p2"
+ ],
+ "0x3b598": [
+  "AddPlatinum",
+  "adds platinum to CurrentPlayer, 'Overloaded. Money will be put in Pool.'; from AppraiseGems"
+ ],
+ "0x3b63e": [
+  "InputAmount",
+  "prompt + digit/backspace entry of a number; from ChooseCoinType, TakeMoney, TradeMoney"
+ ],
+ "0x3b7fc": [
+  "GiveMoney",
+  "moves coins between two players, 'Overloaded'; from TradeMoney"
+ ],
+ "0x3b8a4": [
+  "PoolPartyMoney",
+  "adds every party member's coins to pooled money and clears them; from ShopMenu/TreasureMenu/VaultMenu"
+ ],
+ "0x3b920": [
+  "CountPartyMembers",
+  "counts PartyList entries with control 0 or $B3"
+ ],
+ "0x3b94e": [
+  "SharePooledMoney",
+  "divides pooled money among party members; from ShopMenu/TreasureMenu"
+ ],
+ "0x3bcbe": [
+  "DropMoney",
+  "removes coins from player into the pool; from ChooseCoinType"
+ ],
+ "0x3bd34": [
+  "TakePooledMoney",
+  "moves coins from pool to player unless overloaded; from TakeMoney"
+ ],
+ "0x3bdf0": [
+  "ParseCoinType",
+  "maps 'Platinum'/'Gems'/'Jewelry' text to coin index"
+ ],
+ "0x3c0d2": [
+  "TreasureAvailable",
+  "reports whether pooled money and treasure items exist; from TakeMenu/TreasureMenu"
+ ],
+ "0x3cfc4": [
+  "DrawOverlandParty",
+  "saves area and draws party marker at GameVars overland_x/y; from MoveOverland"
+ ],
+ "0x3d030": [
+  "EraseOverlandParty",
+  "RestoreScreenArea at GameVars overland_x/y; from MoveOverland"
+ ],
+ "0x3d0d0": [
+  "SubString",
+  "copies p3 chars from position p2 into static buffer"
+ ],
+ "0x3d262": [
+  "InsertString",
+  "inserts p1 into p2 at position p3 (MoveMem)"
+ ],
+ "0x3d2ae": [
+  "DeleteChars",
+  "removes p3 chars at position p2 (MoveMem)"
+ ],
+ "0x3d4be": [
+  "IsOdd",
+  "returns p1 & 1"
+ ],
+ "0x3d4ec": [
+  "PollKey",
+  "UpdateScreen then KeyPressed; from AskStopResting"
+ ],
+ "0x3d4f8": [
+  "HighByte",
+  "returns p1 >> 8"
+ ],
+ "0x3d508": [
+  "LowByte",
+  "returns (char)p1"
+ ],
+ "0x3d5a4": [
+  "StringGreater",
+  "lexicographic compare returning p1 > p2"
+ ],
+ "0x3d650": [
+  "StringLess",
+  "lexicographic compare returning p1 < p2"
+ ],
+ "0x3d6fc": [
+  "StringStartsWith",
+  "true if p1 begins with p2"
+ ],
+ "0x3d766": [
+  "StringIsPrefix",
+  "true if p1 is a prefix of p2"
+ ],
+ "0x3d7d0": [
+  "WaitMillis",
+  "converts p1 to timer ticks and busy-waits; from AnimateMissile, AttackTarget, EclDamage"
+ ],
+ "0x3d83a": [
+  "DrawPicFrame",
+  "draws frame of loaded PIC (DAT_77436) and UpdateScreen; from EclCall, LoadSprite, RedrawScreen"
+ ],
+ "0x3d8a4": [
+  "LoadPicFile",
+  "loads 'PIC' picture set ('Loading...Please Wait'); from LoadSprite, RedrawScreen"
+ ],
+ "0x3da24": [
+  "UnloadPicFile",
+  "FreePicture of DAT_77436 and clears the loaded PIC name"
+ ],
+ "0x3da52": [
+  "Show3DSprite",
+  "error string 'Illegal range in Show3DSprite.'"
+ ],
+ "0x3dad4": [
+  "LoadBigPic",
+  "LoadPicture of 'bigpic%d'; from EclCombat, RedrawView"
+ ],
+ "0x3db3a": [
+  "ShowBigPic",
+  "draws loaded bigpic (DAT_77a4a); from RedrawView"
+ ],
+ "0x3db74": [
+  "FreeBigPic",
+  "FreePicture of bigpic DAT_77a4a"
+ ],
+ "0x3db88": [
+  "StackTreasureItem",
+  "merges identical items in treasure list (quantity sum < 256)"
+ ],
+ "0x3dd32": [
+  "CollectMonsterLoot",
+  "moves money and items of defeated enemies into treasure"
+ ],
+ "0x3dea2": [
+  "AwardExperience",
+  "gives experience to active members with prime requisite bonus by class"
+ ],
+ "0x3dfea": [
+  "CheckCombatOutcome",
+  "examines party/enemy status after combat (fled/won)"
+ ],
+ "0x3e296": [
+  "ShowCombatResults",
+  "'the party has fled', 'each character receives', 'experience points'"
+ ],
+ "0x3e4d4": [
+  "PickUpItems",
+  "TakeItemsMenu loop adding chosen treasure items to player; from TakeMenu"
+ ],
+ "0x3ea3a": [
+  "RemoveCombatMonsters",
+  "RemoveCurrentMember for non-party combatants, frees combat turns"
+ ],
+ "0x3ead2": [
+  "EndCombat",
+  "after-combat cleanup, results and TreasureMenu; from EclCombat"
+ ],
+ "0x3eece": [
+  "DecodeJournalWord",
+  "decodes an obfuscated copy-protection word"
+ ],
+ "0x3ef4a": [
+  "JournalWordCheck",
+  "copy protection: 'journal, page', 'what is word #'"
+ ],
+ "0x3f3a0": [
+  "AddItemToPlayer",
+  "copies item into CurrentPlayer->items, 'Too many Bundles!'/'OverLoaded'; from ShopBuyItem"
+ ],
+ "0x3f49a": [
+  "ShowFunds",
+  "'Personal funds:%s' and 'Pooled funds: %s'; from ShopBuyItem"
+ ],
+ "0x3fa40": [
+  "ResumeMusic",
+  "reopens audio and restarts music after a sample; from PlaySound"
+ ],
+ "0x3fc3e": [
+  "LoadMusicData",
+  "AllocBlock + TryLoadFile of 'pod.mx'"
+ ],
+ "0x3fc9c": [
+  "ReadSoundsFile",
+  "FileReadLong into sounds buffer, LoadFromDisk callback"
+ ],
+ "0x3fcc0": [
+  "LoadSounds",
+  "LoadFromDisk 'sounds.glb'"
+ ],
+ "0x40524": [
+  "ApplySpellToSide",
+  "drops targets whose combat_side differs from p1 then calls ApplySpellToTargets; used by Bless/Curse"
+ ],
+ "0x405b0": [
+  "SpellBless",
+  "handler for spell #1 'Bless' in SpellHandlers table (FUN_44d32/44b98 store at DAT_758e8); FormatText 'Blessed' (SpellNames DATA $7250a)"
+ ],
+ "0x405da": [
+  "SpellCurse",
+  "handler for spell #2 'Curse' in SpellHandlers table (FUN_44d32/44b98 store at DAT_758ec); FormatText 'Cursed' (SpellNames DATA $7250a)"
+ ],
+ "0x40606": [
+  "SpellCureLightWounds",
+  "handler for spell #3 'Cure Light Wounds' in SpellHandlers table (FUN_44d32/44b98 store at DAT_758f0); RollDice+HealPlayer (SpellNames DATA $7250a)"
+ ],
+ "0x4063a": [
+  "SpellCauseLightWounds",
+  "handler for spell #4 'Cause Light Wounds' in SpellHandlers table (FUN_44d32/44b98 store at DAT_758f4); 1d8 damage (SpellNames DATA $7250a)"
+ ],
+ "0x4066a": [
+  "SpellDetection",
+  "handler for spell #5 'Detect Magic' in SpellHandlers table (FUN_44d32/44b98 store at DAT_758f8); shared by Detect Magic, Read Magic, Find Traps, Detect Invisibility (SpellNames DATA $7250a)"
+ ],
+ "0x40694": [
+  "SpellProtection",
+  "handler for spell #6 'Protection From Evil' in SpellHandlers table (FUN_44d32/44b98 store at DAT_758fc); shared by Prot. from Evil/Good (10'), Normal Missiles, Mind Blank (SpellNames DATA $7250a)"
+ ],
+ "0x406c0": [
+  "SpellResistCold",
+  "handler for spell #8 'Resist Cold' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75904) (SpellNames DATA $7250a)"
+ ],
+ "0x406f0": [
+  "SpellBurningHands",
+  "handler for spell #9 'Burning Hands' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75908); damage = caster level (SpellNames DATA $7250a)"
+ ],
+ "0x40726": [
+  "SpellCharmPerson",
+  "handler for spell #10 'Charm Person' in SpellHandlers table (FUN_44d32/44b98 store at DAT_7590c); 'is unaffected' (SpellNames DATA $7250a)"
+ ],
+ "0x407fa": [
+  "SpellEnlarge",
+  "handler for spell #12 'Enlarge' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75914); 'is stronger' (SpellNames DATA $7250a)"
+ ],
+ "0x40964": [
+  "SpellReduce",
+  "handler for spell #13 'Reduce' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75918); 'has been reduced' (SpellNames DATA $7250a)"
+ ],
+ "0x409e6": [
+  "SpellFriends",
+  "handler for spell #14 'Friends' in SpellHandlers table (FUN_44d32/44b98 store at DAT_7591c); 'is friendly' (SpellNames DATA $7250a)"
+ ],
+ "0x40a2c": [
+  "SpellMagicMissile",
+  "handler for spell #15 'Magic Missile' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75920); (lvl+1)/2 d4 damage (SpellNames DATA $7250a)"
+ ],
+ "0x40a8a": [
+  "SpellShield",
+  "handler for spell #19 'Shield' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75930) (SpellNames DATA $7250a)"
+ ],
+ "0x40ab4": [
+  "SpellShockingGrasp",
+  "handler for spell #20 'Shocking Grasp' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75934); 1d8+level damage (SpellNames DATA $7250a)"
+ ],
+ "0x40afe": [
+  "SpellSleep",
+  "handler for spell #21 'Sleep' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75938) (SpellNames DATA $7250a)"
+ ],
+ "0x40c3a": [
+  "SpellHold",
+  "handler for spell #23 'Hold Person' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75940); shared by Hold Person (x2) and Hold Monsters (SpellNames DATA $7250a)"
+ ],
+ "0x40c96": [
+  "SpellResistFire",
+  "handler for spell #24 'Resist Fire' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75944) (SpellNames DATA $7250a)"
+ ],
+ "0x40cc6": [
+  "SpellSilence",
+  "handler for spell #25 'Silence, 15' Radius' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75948) (SpellNames DATA $7250a)"
+ ],
+ "0x40cf0": [
+  "SpellSlowPoison",
+  "handler for spell #26 'Slow Poison' in SpellHandlers table (FUN_44d32/44b98 store at DAT_7594c); checks effect $37 POISONED, adds effect $0F Slow Poison (SpellNames DATA $7250a)"
+ ],
+ "0x40d80": [
+  "SpellSnakeCharm",
+  "handler for spell #27 'Snake Charm' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75950); 'Charmed' (SpellNames DATA $7250a)"
+ ],
+ "0x40e26": [
+  "SpellSpiritualHammer",
+  "handler for spell #28 'Spiritual Hammer' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75954); effect $17 Carries Spiritual Hammer (SpellNames DATA $7250a)"
+ ],
+ "0x40e58": [
+  "SpellInvisibility",
+  "handler for spell #30 'Invisibility' in SpellHandlers table (FUN_44d32/44b98 store at DAT_7595c); also Invisibility 10' Radius (SpellNames DATA $7250a)"
+ ],
+ "0x40e84": [
+  "SpellKnock",
+  "handler for spell #31 'Knock' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75960) (SpellNames DATA $7250a)"
+ ],
+ "0x40eae": [
+  "SpellMirrorImage",
+  "handler for spell #32 'Mirror Image' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75964); 1d4 images (SpellNames DATA $7250a)"
+ ],
+ "0x40f08": [
+  "SpellRayOfEnfeeblement",
+  "handler for spell #33 'Ray of Enfeeblement' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75968) (SpellNames DATA $7250a)"
+ ],
+ "0x40f32": [
+  "SpellCreateCloud",
+  "handler for spell #34 'Stinking Cloud' in SpellHandlers table (FUN_44d32/44b98 store at DAT_7596c); shared by Stinking Cloud/Cloud Kill/Blade Barrier, allocates cloud record (SpellNames DATA $7250a)"
+ ],
+ "0x411ce": [
+  "SpellStrength",
+  "handler for spell #35 'Strength' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75970) (SpellNames DATA $7250a)"
+ ],
+ "0x4134a": [
+  "SpellHeal",
+  "handler for spell #36 'Heal' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75974); 'is cured', 'is no longer blind', 'regains intellect' (SpellNames DATA $7250a)"
+ ],
+ "0x4146e": [
+  "SpellCureBlindness",
+  "handler for spell #37 'Cure Blindness' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75978); 'can see' (SpellNames DATA $7250a)"
+ ],
+ "0x4149e": [
+  "SpellCauseBlindness",
+  "handler for spell #38 'Cause Blindness' in SpellHandlers table (FUN_44d32/44b98 store at DAT_7597c) (SpellNames DATA $7250a)"
+ ],
+ "0x414c6": [
+  "SpellCureDisease",
+  "handler for spell #39 'Cure Disease' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75980); 'is cured' (SpellNames DATA $7250a)"
+ ],
+ "0x414f0": [
+  "SpellCauseDisease",
+  "handler for spell #40 'Cause Disease' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75984) (SpellNames DATA $7250a)"
+ ],
+ "0x41552": [
+  "DispelRoll",
+  "50% +/- level difference chance vs RollDice(1,100); used by Dispel Magic module"
+ ],
+ "0x415ce": [
+  "SpellDispelMagic",
+  "handler for spell #41 'Dispel Magic' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75988); RemoveEffect, AgeClouds (SpellNames DATA $7250a)"
+ ],
+ "0x4194a": [
+  "SpellBestowCurse",
+  "handler for spell #44 'Bestow Curse' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75994) (SpellNames DATA $7250a)"
+ ],
+ "0x4197a": [
+  "SpellBlink",
+  "handler for spell #45 'Blink' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75998) (SpellNames DATA $7250a)"
+ ],
+ "0x419a4": [
+  "SpellFireball",
+  "handler for spell #47 'Fireball' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759a0); also Delayed Blast Fireball, Necklace of Missiles; FindInArea (SpellNames DATA $7250a)"
+ ],
+ "0x41aaa": [
+  "CounterEffectOnSide",
+  "for targets on side p2: CureEffect(p1) else apply spell; used by Haste (cures Slowed $2A) and Slow (cures Hastened $27)"
+ ],
+ "0x41b8a": [
+  "SpellHaste",
+  "handler for spell #48 'Haste' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759a4) (SpellNames DATA $7250a)"
+ ],
+ "0x41bb0": [
+  "LightningBoltPath",
+  "traces bolt from CurrentPlayer with CombatMapCell/AnimateMissile; called by BreathLightning, Lightning Bolt, Javelin of Lightning"
+ ],
+ "0x41e5a": [
+  "BoltHitCell",
+  "CombatMapCell -> combatant, SavingThrow + DamagePlayer for one cell of a bolt"
+ ],
+ "0x41ecc": [
+  "SpellLightningBolt",
+  "handler for spell #51 'Lightning Bolt' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759b0) (SpellNames DATA $7250a)"
+ ],
+ "0x41f0e": [
+  "SpellSlow",
+  "handler for spell #55 'Slow' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759c0); 'is Slowed' (SpellNames DATA $7250a)"
+ ],
+ "0x41f36": [
+  "SpellHarm",
+  "handler for spell #56 'Harm' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759c4) (SpellNames DATA $7250a)"
+ ],
+ "0x41fba": [
+  "PotionOfSpeed",
+  "handler for spell #127 'Potion Of Speed' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ae0); cures Slowed ($2A) else hastes (SpellNames DATA $7250a)"
+ ],
+ "0x41ff4": [
+  "SpellCureSeriousWounds",
+  "handler for spell #58 'Cure Serious Wounds' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759cc) (SpellNames DATA $7250a)"
+ ],
+ "0x4202a": [
+  "PotionOfFrost",
+  "handler for spell #128 'Potion Of Frost' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ae4); effect $71 Giant Strength (SpellNames DATA $7250a)"
+ ],
+ "0x420ae": [
+  "JavelinOfLightning",
+  "handler for spell #129 'Javelin Of Lightning' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ae8); bolt (SpellNames DATA $7250a)"
+ ],
+ "0x420c6": [
+  "WandOfParalyzation",
+  "handler for spell #130 'Wand Of Paralyzation' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75aec) (SpellNames DATA $7250a)"
+ ],
+ "0x420f8": [
+  "PotionOfHealing",
+  "handler for spell #131 'Potion Of Healing' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75af0); entry LAB_420f2; 'is Healed' (SpellNames DATA $7250a)"
+ ],
+ "0x42134": [
+  "ElixirOfYouth",
+  "handler for spell #132 'Elixir Of Youth' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75af4); 'is now 18 years old', 'becomes younger' (SpellNames DATA $7250a)"
+ ],
+ "0x421bc": [
+  "WandOfMagicMissiles",
+  "handler for spell #134 'Wand Of Magic Missiles' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75afc) (SpellNames DATA $7250a)"
+ ],
+ "0x421ee": [
+  "SpellCauseSeriousWounds",
+  "handler for spell #66 'Cause Serious Wounds' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759ec); 2d8+1 damage (SpellNames DATA $7250a)"
+ ],
+ "0x42220": [
+  "SpellNeutralizePoison",
+  "handler for spell #67 'Neutralize Poison' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759f0); 'is unpoisoned' (SpellNames DATA $7250a)"
+ ],
+ "0x422e8": [
+  "SpellPoison",
+  "handler for spell #68 'Poison' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759f4) (SpellNames DATA $7250a)"
+ ],
+ "0x42362": [
+  "SpellSticksToSnakes",
+  "handler for spell #70 'Sticks to Snakes' in SpellHandlers table (FUN_44d32/44b98 store at DAT_759fc); effect $03 Harrassed by Snakes (SpellNames DATA $7250a)"
+ ],
+ "0x42410": [
+  "SpellCureCriticalWounds",
+  "handler for spell #71 'Cure Critical Wounds' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a00) (SpellNames DATA $7250a)"
+ ],
+ "0x42446": [
+  "SpellCauseCriticalWounds",
+  "handler for spell #72 'Cause Critical Wounds' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a04); 3d8+3 damage (SpellNames DATA $7250a)"
+ ],
+ "0x42478": [
+  "SpellDispelEvil",
+  "handler for spell #73 'Dispel Evil' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a08); effect 4 Dispelling Evil (SpellNames DATA $7250a)"
+ ],
+ "0x424c8": [
+  "SpellFlameStrike",
+  "handler for spell #74 'Flame Strike' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a0c); 6d8 damage (SpellNames DATA $7250a)"
+ ],
+ "0x42584": [
+  "SpellSlayLiving",
+  "handler for spell #76 'Slay Living' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a14); KnockOut (SpellNames DATA $7250a)"
+ ],
+ "0x42648": [
+  "SpellEntangle",
+  "handler for spell #78 'Entangle' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a1c); 'is entangled' (SpellNames DATA $7250a)"
+ ],
+ "0x426d8": [
+  "SpellFaerieFire",
+  "handler for spell #79 'Faerie Fire' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a20) (SpellNames DATA $7250a)"
+ ],
+ "0x426f6": [
+  "SpellInvisibilityToAnimals",
+  "handler for spell #80 'Invisibility to Animals' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a24) (SpellNames DATA $7250a)"
+ ],
+ "0x42722": [
+  "SpellCharmMonsters",
+  "handler for spell #81 'Charm Monsters' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a28) (SpellNames DATA $7250a)"
+ ],
+ "0x42798": [
+  "SpellConfusion",
+  "handler for spell #82 'Confusion' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a2c); 'is confused' (SpellNames DATA $7250a)"
+ ],
+ "0x429e8": [
+  "SpellFireShield",
+  "handler for spell #85 'Fire Shield' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a38); asks hot/cold flames (SpellNames DATA $7250a)"
+ ],
+ "0x42b18": [
+  "SpellFumble",
+  "handler for spell #86 'Fumble' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a3c) (SpellNames DATA $7250a)"
+ ],
+ "0x42bee": [
+  "SpellIceStorm",
+  "handler for spell #87 'Ice Storm' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a40); 3d10 damage (SpellNames DATA $7250a)"
+ ],
+ "0x42c24": [
+  "SpellMinorGlobe",
+  "handler for spell #88 'Minor Globe Of Invulnerability' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a44) (SpellNames DATA $7250a)"
+ ],
+ "0x42c50": [
+  "SpellBarkskin",
+  "handler for spell #90 'Barkskin' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a4c) (SpellNames DATA $7250a)"
+ ],
+ "0x42c7c": [
+  "SpellConeOfCold",
+  "handler for spell #92 'Cone of Cold' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a54); cone targets (SpellNames DATA $7250a)"
+ ],
+ "0x42d32": [
+  "SpellFeeblemind",
+  "handler for spell #93 'Feeblemind' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a58) (SpellNames DATA $7250a)"
+ ],
+ "0x42df0": [
+  "ScrollOfProtection",
+  "handler for spell #135 'Scroll of Protection' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75b00) (SpellNames DATA $7250a)"
+ ],
+ "0x42e10": [
+  "SpellCharmPersonOrMammal",
+  "handler for spell #96 'Charm Person Or Mammal' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a64) (SpellNames DATA $7250a)"
+ ],
+ "0x42ee8": [
+  "PotionOfInvisibility",
+  "handler for spell #136 'Potion Of Invisibility' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75b04) (SpellNames DATA $7250a)"
+ ],
+ "0x42f42": [
+  "PotionOfExtraHealing",
+  "handler for spell #137 'Potion Of Extra Healing' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75b08); table entry is LAB_42f3c just before; 'is Healed' (SpellNames DATA $7250a)"
+ ],
+ "0x42f9e": [
+  "SpellRestoration",
+  "handler for spell #102 'Restoration' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a7c); ExperienceForLevel (SpellNames DATA $7250a)"
+ ],
+ "0x43156": [
+  "SpellEnergyDrain",
+  "handler for spell #103 'Energy Drain' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a80) (SpellNames DATA $7250a)"
+ ],
+ "0x43178": [
+  "SpellDestruction",
+  "handler for spell #104 'Destruction' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a84); KnockOut (SpellNames DATA $7250a)"
+ ],
+ "0x43200": [
+  "SpellResurrection",
+  "handler for spell #105 'Resurrection' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a88); 'is ressurected' (SpellNames DATA $7250a)"
+ ],
+ "0x43264": [
+  "SpellHoldAnimal",
+  "handler for spell #108 'Hold Animal' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a94) (SpellNames DATA $7250a)"
+ ],
+ "0x432ac": [
+  "SpellProtectionFromFire",
+  "handler for spell #109 'Prot. from Fire' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a98) (SpellNames DATA $7250a)"
+ ],
+ "0x4334c": [
+  "SpellDeathSpell",
+  "handler for spell #110 'Death Spell' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75a9c) (SpellNames DATA $7250a)"
+ ],
+ "0x43482": [
+  "SpellDisintegrate",
+  "handler for spell #111 'Disintegrate' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75aa0) (SpellNames DATA $7250a)"
+ ],
+ "0x4355e": [
+  "SpellGlobeOfInvulnerability",
+  "handler for spell #112 'Globe of Invulnerability' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75aa4) (SpellNames DATA $7250a)"
+ ],
+ "0x436f4": [
+  "SpellFleshToStone",
+  "handler for spell #114 'Flesh to Stone' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75aac) (SpellNames DATA $7250a)"
+ ],
+ "0x43768": [
+  "SpellMassInvisibility",
+  "handler for spell #116 'Mass Invisibility' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ab4); 'Invisible (spell)' (SpellNames DATA $7250a)"
+ ],
+ "0x43802": [
+  "SpellPowerWordStun",
+  "handler for spell #117 'Power Word Stun' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ab8) (SpellNames DATA $7250a)"
+ ],
+ "0x4397c": [
+  "SpellFireTouch",
+  "handler for spell #118 'Fire Touch' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75abc) (SpellNames DATA $7250a)"
+ ],
+ "0x439ae": [
+  "SpellIronSkin",
+  "handler for spell #119 'Iron Skin' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ac0) (SpellNames DATA $7250a)"
+ ],
+ "0x439da": [
+  "SpellMassCharm",
+  "handler for spell #120 'Mass Charm' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ac4) (SpellNames DATA $7250a)"
+ ],
+ "0x43b38": [
+  "SpellIrresistibleDance",
+  "handler for spell #121 'Otto's Irr. Dance' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ac8); 'begins to dance wildly' (SpellNames DATA $7250a)"
+ ],
+ "0x43c02": [
+  "SpellPowerWordBlind",
+  "handler for spell #123 'Power Word Blind' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ad0); 'is blinded' (SpellNames DATA $7250a)"
+ ],
+ "0x43dc4": [
+  "SpellMeteorSwarm",
+  "handler for spell #124 'Meteor Swarm' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ad4) (SpellNames DATA $7250a)"
+ ],
+ "0x4408e": [
+  "SpellPowerWordKill",
+  "handler for spell #125 'Power Word Kill' in SpellHandlers table (FUN_44d32/44b98 store at DAT_75ad8) (SpellNames DATA $7250a)"
+ ],
+ "0x44370": [
+  "BreathWeapon",
+  "EffectHandlers entries 83/84/85/96 (FUN_44b98); 'breathes %s' with 'Fire'/'cold'/'acid', cone targets via FUN_46614"
+ ],
+ "0x4461e": [
+  "RemoveItemSpell",
+  "clears spell p3 from an item's spell slots (bundle aware), frees emptied item; from UseItemInCombat"
+ ],
+ "0x44fde": [
+  "CanUseSpellClass",
+  "switch on SpellTable.spell_class vs ability/ClassLevel of player (cleric/druid/magic-user)"
+ ],
+ "0x450f2": [
+  "SpellListMenu",
+  "'Choose Spell' title + ListMenu; from ChooseSpell"
+ ],
+ "0x452ee": [
+  "AddSpellMenuEntry",
+  "appends spell to menu list with level header lines (SpellTable.spell_level)"
+ ],
+ "0x45490": [
+  "InsertSpellEntry",
+  "inserts spell into menu list sorted by SpellTable.spell_level"
+ ],
+ "0x45728": [
+  "AddItemSpells",
+  "adds an item's spell_slot[] spells to the spell list when castable (scrolls)"
+ ],
+ "0x45896": [
+  "CollectItemSpells",
+  "walks CurrentPlayer->items (and bundle contents) calling AddItemSpells for ItemHoldsSpells items"
+ ],
+ "0x45944": [
+  "BuildSpellList",
+  "fills spell menu from memorized/known spells/scrolls (cf. DKK build_spell_list); from ChooseSpell, MemorizeMenu, ScribeMenu"
+ ],
+ "0x45cf0": [
+  "SpellRange",
+  "SpellTable range_base + level*range_per_level; from CombatSpellTargets"
+ ],
+ "0x45db4": [
+  "SpellDuration",
+  "SpellTable duration_base + level*duration_per_level with special cases; from AffectSpellTargets/SpellFear"
+ ],
+ "0x45e88": [
+  "ApplySpellToTargets",
+  "loops SpellTargets[1..SpellTargetCount]: SavingThrow on SpellTable save_type, DamagePlayer, ApplySpellEffect(SpellTable.effect); called by almost every spell handler"
+ ],
+ "0x46052": [
+  "ChooseSpellTargets",
+  "by SpellTable.target_choice: self, ChooseCharacter, or whole PartyList into SpellTargets (non-combat casting)"
+ ],
+ "0x46552": [
+  "ClampToCombatMap",
+  "clamps x to 0..49 and y to 0..24 (combat map 50x25)"
+ ],
+ "0x46614": [
+  "FindConeTargets",
+  "area/cone target collection with LineOfSight/FindInArea; called by BreathPoison, SpellFear, Cone of Cold, Meteor Swarm, breath"
+ ],
+ "0x7235e": [
+  "MenuMode",
+  "menu context set by SetMenuMode"
+ ],
+ "0x7250a": [
+  "SpellNames",
+  "pointer table of spell names indexed by spell id ('Bless','Curse',...)"
+ ],
+ "0x757ee": [
+  "SpellTargets",
+  "1-based array of target Player pointers used by spell handlers"
+ ],
+ "0x757f2": [
+  "FirstSpellTarget",
+  "SpellTargets[1]"
+ ],
+ "0x758e2": [
+  "CastingSpell",
+  "spell id being cast, index into SpellHandlers/SpellTable"
+ ],
+ "0x758e4": [
+  "SpellHandlers",
+  "table of spell handler pointers indexed by spell id, called by CastSpell; filled by FUN_44b98/44d32"
+ ],
+ "0x76c40": [
+  "PooledMoney",
+  "3 longs of pooled coins (platinum/gems/jewelry), 'Pooled funds'"
+ ],
+ "0x76c4c": [
+  "TreasureItems",
+  "item list of treasure on the ground (TakeItemsMenu, StackTreasureItem)"
+ ],
+ "0x76c52": [
+  "SpellTargetCount",
+  "number of entries in SpellTargets"
+ ],
+ "0x77a4a": [
+  "BigPicture",
+  "picture handle of bigpic%d"
+ ],
+ "0x47084": [
+  "LoadMapIconSet",
+  "FormatTo '8x8D%d'/'8x8DA%d', LoadPicture into one of 4 slots at $77A5C; callers Draw3DView/LoadWallSet"
+ ],
+ "0x47150": [
+  "DrawMapIcon",
+  "picks the 8x8 icon set slot (loading it via LoadMapIconSet if missing) and draws it; called by DrawMapSymbol/DrawOverheadMap"
+ ],
+ "0x4724e": [
+  "FreeMapIconSets",
+  "FreePicture on the 4 icon set slots at $77A5C"
+ ],
+ "0x4892e": [
+  "QuitGame",
+  "FreeResource(0), system shutdown (FUN_4e276) then exit(0); called from CampMenu/CheckSaveDisk"
+ ],
+ "0x489d2": [
+  "FlushKeyboard",
+  "if KeyPressed reads pending key, then flushes keyboard/mouse input (FUN_4e2be)"
+ ],
+ "0x48a04": [
+  "FreeItem",
+  "PoolFree(*p,0x46 = Item size,item pool $76AE0)"
+ ],
+ "0x4964e": [
+  "ProbeCombatStep",
+  "for each shape cell of combatant moved in direction p2 (dx/dy tables $71C2C/$71C35) reports blocking combatant, terrain and door tiles; callers CombatMove/AiStepDirection"
+ ],
+ "0x4aa02": [
+  "FullyRestoreParty",
+  "for each PartyList member removes effects, cures status, restores drained levels and sets hp=hp_max; called from TempleMenu"
+ ],
+ "0x4c210": [
+  "UpdateClassAbilities",
+  "recomputes thac0_base, highest_level, attacks_base, weapon_mask, saving throws/spell slots from ClassLevel; callers TrainCharacter/DrainLevels/AddToParty"
+ ],
+ "0x4c462": [
+  "ComputeClericSpells",
+  "uses ClassLevel(p,0)=cleric table $7147C and wisdom (ability[2]) bonus spells per level"
+ ],
+ "0x4c7b6": [
+  "ComputeThiefSkills",
+  "uses ClassLevel(p,6)=thief, race table $71F3C and dexterity (ability[3]) adjustments"
+ ],
+ "0x4c92e": [
+  "CanDualClassTo",
+  "checks prime requisites >=15 in current class, >=17 in new class and allowed alignments; used by dual-class menu"
+ ],
+ "0x4ca76": [
+  "DualClassMenu",
+  "strings 'only conscious humans may change', 'Pick New Class', ' becomes a '; sets level_former/dual_class_level"
+ ],
+ "0x4ceea": [
+  "HumanFormerClass",
+  "for race 5 (Human) returns the class with a nonzero level_former, else $11"
+ ],
+ "0x4cf3a": [
+  "HumanCurrentClass",
+  "for race 5 (Human) returns the class with a nonzero level, else $11"
+ ],
+ "0x4cfd6": [
+  "IsHuman",
+  "returns race == 5 (Human)"
+ ],
+ "0x4d9b6": [
+  "FreeVaultItems",
+  "PoolFree on every vault item (and bundled contents of type $49), clears list $76C4C; called by VaultMenu"
+ ],
+ "0x4da5e": [
+  "WriteVault",
+  "FileWrite of the vault header and every vault item ($14 bytes each), padded to 200 entries"
+ ],
+ "0x4db74": [
+  "ReadVault",
+  "FileRead vault header and items, PoolAlloc each one into list $76C4C (inverse of SaveVault)"
+ ],
+ "0x4df08": [
+  "DrawFrameDivider",
+  "draws frame piece 7..10 of resource 8000 for rows 2/8/16/20"
+ ],
+ "0x4df80": [
+  "DrawPlainFrame",
+  "ClearTextArea + frame pieces 1..4 of resource 8000 (DKK draw_plain_frame)"
+ ],
+ "0x4dff4": [
+  "DrawCharacterFrame",
+  "plain frame plus dividers 8/16/20 and piece 11; called by ShowCharacterSheet"
+ ],
+ "0x4e02e": [
+  "DrawExploreFrame",
+  "plain frame plus divider 16 and piece 12; called by RedrawScreen/EclClearBox"
+ ],
+ "0x4e06c": [
+  "DrawMemorizeFrame",
+  "plain frame plus divider 16; called by MemorizeMenu"
+ ],
+ "0x4e082": [
+  "DrawCombatFrame",
+  "clears text area from column $17 and draws frame pieces 1,2,3,5,6; called by CenterViewOnCursor"
+ ],
+ "0x4e120": [
+  "ShowGenFrame",
+  "loads picture 'gen' (group $33), draws it inside the frame, frees it; called by LoadGameMenu"
+ ],
+ "0x4e220": [
+  "InitSystem",
+  "ResumeDisplay, InitMusic, StartInput, OpenTimer, OpenConsole, InitBlockMemory, library loaders"
+ ],
+ "0x4e276": [
+  "ShutdownSystem",
+  "FreeBlockMemory, CloseConsole, CloseTimer, CloseInput, CloseMusic, SuspendDisplay (inverse of InitSystem)"
+ ],
+ "0x4e29c": [
+  "InputPending",
+  "true if a key, mouse click or joystick button is pending"
+ ],
+ "0x4e2be": [
+  "FlushInput",
+  "drains KeyPressed/GetKey, mouse clicks and joystick button"
+ ],
+ "0x4e2f2": [
+  "WaitForInput",
+  "FlushInput, loops UpdateMusic until InputPending, FlushInput"
+ ],
+ "0x4e304": [
+  "WaitInputOrTicks",
+  "waits until InputPending or p1*7 timer ticks pass, updating music"
+ ],
+ "0x4e340": [
+  "WaitTicks",
+  "busy-waits p1*7 timer ticks while updating music, then FlushInput"
+ ],
+ "0x4e376": [
+  "Beep",
+  "SoundTone(2,$12D,$7F) for 5 ticks then silence; used on invalid key input"
+ ],
+ "0x4e3da": [
+  "DirectionFromDelta",
+  "returns direction 1..8 (or -1) from comparing two coordinate pairs"
+ ],
+ "0x4e494": [
+  "FillScreenColour",
+  "FillRect(0,0,ScreenHeight,ScreenWidth,colour)"
+ ],
+ "0x4e67c": [
+  "AssertFailed",
+  "ShowError('!(%s) in %s ln %d')"
+ ],
+ "0x4e6aa": [
+  "InputString",
+  "line editor: prints prompt, blinking cursor, backspace/return/escape handling, chars $20..$7E"
+ ],
+ "0x4ea98": [
+  "InputNumber",
+  "InputString then parse integer, repeat (Beep) until within [p1,p2]"
+ ],
+ "0x4eb44": [
+  "SetAltRandomSeed",
+  "sets seed $7503A used by AltRandomBelow"
+ ],
+ "0x4eb62": [
+  "AltRandomBelow",
+  "swaps RandomBelow seed $77D94 with $7503A around a RandomBelow call"
+ ],
+ "0x4eb9c": [
+  "PushMessageWindow",
+  "pushes x/y/colour entry on message line stack $7385C (max 4)"
+ ],
+ "0x4ebe4": [
+  "SetMessageColour",
+  "sets colour of current message line stack entry $73874"
+ ],
+ "0x4ec00": [
+  "PopMessageWindow",
+  "decrements message line stack index $7385C"
+ ],
+ "0x4ec0c": [
+  "PrintMessageV",
+  "clears current message line (FillRect) and prints FormatTo('%r') text right-aligned"
+ ],
+ "0x4ed0c": [
+  "PrintMessage",
+  "varargs wrapper of PrintMessageV"
+ ],
+ "0x4ed36": [
+  "PrintMessageWait",
+  "PrintMessageV, optional Beep, pointer hint, WaitForInput; called by message prompts"
+ ],
+ "0x4ed8a": [
+  "MessageAskYesNo",
+  "prints message then waits for y/n/Esc key or mouse click; returns 1 for 'y'"
+ ],
+ "0x4eece": [
+  "FadePalette",
+  "interpolates palette from p1 to p2 in p3 steps calling SetPalette each tick"
+ ],
+ "0x4ef9e": [
+  "InitMusic",
+  "InitSound and clears the 5 music voice records at $77D9A, song=-1, enabled=1"
+ ],
+ "0x4efd4": [
+  "CloseMusic",
+  "StopMusic then close audio (FUN_571da)"
+ ],
+ "0x4efdc": [
+  "StopMusic",
+  "song=-1, clears 5 music voices, SoundStopAll; called by PlaySound"
+ ],
+ "0x4f008": [
+  "MusicVoicesActive",
+  "counts active music voices at $77D9A"
+ ],
+ "0x4f036": [
+  "SetMusicEnabled",
+  "sets flag $77DE2; SoundStopAll when disabled"
+ ],
+ "0x4f05e": [
+  "UpdateMusic",
+  "reads music clock and calls music tick hook; called in wait loops"
+ ],
+ "0x4f06a": [
+  "CallMusicHook",
+  "calls function pointer $77DE4 (set to MusicTick by LoadMusic)"
+ ],
+ "0x4f0a6": [
+  "NoteDuration",
+  "computes note length from duration byte ($6900>>n, dotted bit 8, tuplet bits $30); used by MusicTick"
+ ],
+ "0x4f100": [
+  "ReadMusicFile",
+  "FileRead music header/offsets, allocates buffer; error 'Insufficient memory in MLoad'"
+ ],
+ "0x4f1bc": [
+  "LoadSongLibrary",
+  "adds extension '.slb', LoadFromDisk with ReadMusicFile, sets tick hook to MusicTick"
+ ],
+ "0x4f206": [
+  "AllocMusicBuffer",
+  "AllocBlock for music data; error 'Insufficient memory in MLoad'"
+ ],
+ "0x4f248": [
+  "PlayMusic",
+  "stops music if song differs and starts song p1 when no voice active"
+ ],
+ "0x4f278": [
+  "StartSongVoices",
+  "initialises the music voice records from the song header in $75092"
+ ],
+ "0x4f354": [
+  "StartSong",
+  "StopMusic then StartSongVoices; error 'Song out of range (%d/%d)'"
+ ],
+ "0x4f3b6": [
+  "MusicTick",
+  "music sequencer: walks voice event streams ($80 rest, $81 instrument, $84 volume, $FF end) and calls SoundNote"
+ ],
+ "0x4f784": [
+  "ReadFileToEnd",
+  "FileRead 512-byte blocks until end of file"
+ ],
+ "0x4f7b0": [
+  "BuildDiskPath",
+  "builds 'DF0:'/'SAVE'/'DISKA' style path prefix then appends file name; called by TryLoadFile"
+ ],
+ "0x4fcec": [
+  "ScanDirNextFiltered",
+  "ScanDirNext skipping entries by dir/file flags and extension filter $75098"
+ ],
+ "0x4fd7e": [
+  "InitTileLibrary",
+  "registers library signature 'TILE' ($54494C45) with converter FUN_4fe9e"
+ ],
+ "0x4fd9c": [
+  "LoadTileLibrary",
+  "adds extension '.TLB' and loads it as a library file; called by LoadPicture"
+ ],
+ "0x4fddc": [
+  "AllocDBBuffer",
+  "AllocBlock; error 'Out of memory in DBInit'"
+ ],
+ "0x4fed6": [
+  "InvertImageMask",
+  "XORs $FF over the mask plane of an image (type 1/10) from ImageHeader"
+ ],
+ "0x5024e": [
+  "DrawImageClipped",
+  "clips image to clip rect $77DE8.. and dispatches to DrawRLEImage/DrawImageBits by type; called by DrawPicture"
+ ],
+ "0x50632": [
+  "ImageScreenRect",
+  "computes clipped screen rectangle of a resource image (ImageHeader, VirtualToPixel)"
+ ],
+ "0x5070c": [
+  "SetPointerFromImage",
+  "copies image planes from a resource into a sprite buffer and calls SetPointerImage"
+ ],
+ "0x5093a": [
+  "MirrorImage",
+  "ReverseBytes on every row/plane; error 'Invalid type (%x) to Mirror'"
+ ],
+ "0x50a30": [
+  "TranslateImageColours",
+  "remaps image pixels through a 256-byte table; error 'Invalid type (%x) to ClrTran'"
+ ],
+ "0x50b16": [
+  "LoadImagePalette",
+  "copies palette from an image of type 8; error 'Invalid TPalette call %d %d'"
+ ],
+ "0x50c20": [
+  "MinLong",
+  "returns the smaller of two longs; used by InitBlockMemory"
+ ],
+ "0x50c3c": [
+  "MaxLong",
+  "returns the larger of two longs; used by InitBlockMemory"
+ ],
+ "0x50d58": [
+  "SetupResourceGroup",
+  "assigns a file group slot; errors 'Invalid group (%d)', 'FCSetup: too many file groups'"
+ ],
+ "0x50f04": [
+  "AppendToLastGroup",
+  "grows the last resource group (FUN_511f0) and copies data into it; used by LoadDataFile"
+ ],
+ "0x50f72": [
+  "DumpResourceGroups",
+  "debug listing 'Grp %2d/%2d Size %5l %s', '%d Need %l+%l/%l'"
+ ],
+ "0x51194": [
+  "EnsureFarMemory",
+  "purges groups until enough free space; error 'Out of FAR memory!'"
+ ],
+ "0x511f0": [
+  "GrowLastGroup",
+  "EnsureFarMemory then extends the last group end offset"
+ ],
+ "0x5124e": [
+  "DropLastGroup",
+  "removes the last resource group and unmaps its slot"
+ ],
+ "0x51318": [
+  "ReadRestIntoGroup",
+  "LoadFromDisk callback: ReadFileIntoGroup(file,-1)"
+ ],
+ "0x51328": [
+  "ReadFileIntoGroup",
+  "grows last group by file length (FileSeek end) and FileReadLong into it"
+ ],
+ "0x513ea": [
+  "LoadResourceFile",
+  "SetupResourceGroup then LoadFromDisk with ReadRestIntoGroup"
+ ],
+ "0x514fc": [
+  "ResizeResourceGroup",
+  "moves following groups by p2 bytes (MoveMemLong) and updates group offsets; called by ResourceShift"
+ ],
+ "0x516e8": [
+  "DeleteResourceGroup",
+  "unmaps a group, compacts data and names of following groups; called by ResetResources"
+ ],
+ "0x51834": [
+  "PurgeResourceGroup",
+  "picks an unreferenced group (random/LRU) and deletes it"
+ ],
+ "0x51952": [
+  "InitLibrarySignatures",
+  "registers signature 'GLIB' ($474C4942) with converter GlibConvert"
+ ],
+ "0x51968": [
+  "RegisterLibSignature",
+  "adds signature/converter pair; error 'Too many library signatures'"
+ ],
+ "0x519c2": [
+  "ReadGlibIntoGroup",
+  "ReadFileIntoGroup then GlibConvert, DropLastGroup on failure"
+ ],
+ "0x51a06": [
+  "ReadGlibCallback",
+  "LoadFromDisk callback: FileSize then ReadGlibIntoGroup"
+ ],
+ "0x51a2a": [
+  "LoadGlibFile",
+  "adds '.GLB', loads into a group and checks 'GLIB' header; error 'LBLoad: Bad Lib: '"
+ ],
+ "0x51ad4": [
+  "GlibCount",
+  "reads item count from GLIB header; error 'LBCount: Invalid Library File'"
+ ],
+ "0x51b2a": [
+  "GlibType",
+  "reads type from GLIB header; error 'LBType: Invalid Library File'"
+ ],
+ "0x51cf6": [
+  "GlibIndexType",
+  "reads index type byte of GLIB header; error 'LBIndxType: Invalid Library File'"
+ ],
+ "0x51d52": [
+  "GlibFindId",
+  "searches the id list in item 0 of a GLIB for p2 and returns its index"
+ ],
+ "0x51e4e": [
+  "GlibFileSeekItem",
+  "reads GLIB header from an open file and seeks to item p2, returning its size; errors 'Invalid Library File (%d)', 'Invalid item'"
+ ],
+ "0x51f66": [
+  "LoadTextLibrary",
+  "adds extension '.BTX' and calls LoadGlibFile"
+ ],
+ "0x52024": [
+  "ReadGlibItemCallback",
+  "LoadFromDisk callback: GlibFileSeekItem then FileRead into buffer"
+ ],
+ "0x52066": [
+  "LoadGlibItem",
+  "adds '.GLB' and reads a single item of a library file from disk into a buffer"
+ ],
+ "0x52144": [
+  "MakeHuffmanTable",
+  "builds 256-entry decode table from code-length strings; error 'MakeTable count %d/256'; called by BuildTextHuffman"
+ ],
+ "0x523f0": [
+  "GlibConvert",
+  "validates 'GLIB' header, unpacks and runs the registered converter per item; errors '_LBConvert: Bad Lib Header'"
+ ],
+ "0x525da": [
+  "LzwPruneTable",
+  "frees unused LZW dictionary codes ($100..$3FF) when the table is full"
+ ],
+ "0x52658": [
+  "LzwInitTable",
+  "initialises LZW dictionary: 256 literal codes, next code $100; called by GlibUnpackEntry"
+ ],
+ "0x526c6": [
+  "LzwUnpack",
+  "reads 10-bit codes and decodes them via LzwOutputCode/LzwDecode; called by GlibUnpackEntry"
+ ],
+ "0x5271e": [
+  "CreateEmptyGlib",
+  "sets up a group and writes an empty 'GLIB' header into it"
+ ],
+ "0x5277e": [
+  "GlibInsertItem",
+  "errors 'LBInsert invalid item (%d)', 'LBInsert invalid size (%l)'"
+ ],
+ "0x528be": [
+  "GlibDeleteItem",
+  "error 'LBDelete invalid item (%d)'"
+ ],
+ "0x529c6": [
+  "GlibResizeItem",
+  "error 'LBResize invalid item (%d)'"
+ ],
+ "0x52abe": [
+  "GlibReadItem",
+  "GlibResizeItem then FileReadLong into the item and runs the signature converter"
+ ],
+ "0x52bf8": [
+  "LzwOutputCode",
+  "recursively emits the byte string of an LZW code (prefix $802, suffix $402)"
+ ],
+ "0x52c4e": [
+  "LzwDecode",
+  "LZW decode loop with 10-bit codes and dictionary update"
+ ],
+ "0x54424": [
+  "GetTicks",
+  "timer.device DoIO, returns seconds*72 + fraction; used for delays"
+ ],
+ "0x54492": [
+  "GetMusicTicks",
+  "timer.device DoIO, returns seconds*200 + fraction; music clock"
+ ],
+ "0x544da": [
+  "TimerSeed",
+  "returns timer value used to seed the random generator ($77D94)"
+ ],
+ "0x54da4": [
+  "GamePortQueueRead",
+  "SendIO command 9 (GPD_READEVENT) on gameport request"
+ ],
+ "0x54dd4": [
+  "GamePortPoll",
+  "GetMsg from gameport reply port, decodes button $68/$E8 and direction, requeues read"
+ ],
+ "0x54e34": [
+  "CloseGamePort",
+  "AbortIO, set controller type, CloseDevice, DeletePort, DeleteStdIO (inverse of OpenGamePort)"
+ ],
+ "0x54ff0": [
+  "JoystickButton",
+  "GamePortPoll and returns fire button state"
+ ],
+ "0x55018": [
+  "JoystickDelta",
+  "GamePortPoll and returns dx/dy from direction tables"
+ ],
+ "0x55064": [
+  "JoystickDirection",
+  "GamePortPoll and returns direction index"
+ ],
+ "0x556aa": [
+  "TranslatePlanes4",
+  "remaps pixels of 4 bitplanes through a colour table; called by TranslateImageColours"
+ ],
+ "0x55722": [
+  "TranslatePlanes5",
+  "remaps pixels of 5 bitplanes through a colour table; called by TranslateImageColours"
+ ],
+ "0x557aa": [
+  "MoveMemLong",
+  "overlap-safe memory copy with 32-bit length (forward/backward)"
+ ],
+ "0x55aea": [
+  "ConsoleAskYesNo",
+  "prints prompt, waits for y/n/space/backspace keys"
+ ],
+ "0x55bee": [
+  "ConsolePrintf",
+  "formats with FormatCore writing through PutChar"
+ ],
+ "0x55c74": [
+  "IsLowerCase",
+  "true for 'a'..'z'"
+ ],
+ "0x55c96": [
+  "IsUpperCase",
+  "true for 'A'..'Z'"
+ ],
+ "0x55cb8": [
+  "IsLetter",
+  "IsLowerCase or IsUpperCase"
+ ],
+ "0x55ce2": [
+  "IsDigitChar",
+  "true for '0'..'9'"
+ ],
+ "0x55d04": [
+  "ToUpperCase",
+  "converts 'a'..'z' to upper case"
+ ],
+ "0x55d28": [
+  "ToLowerCase",
+  "converts 'A'..'Z' to lower case"
+ ],
+ "0x55d4c": [
+  "UpperCaseString",
+  "ToUpperCase on every char of a string"
+ ],
+ "0x55ee0": [
+  "IsPrefixNoCase",
+  "true if p1 is a case-insensitive prefix of p2"
+ ],
+ "0x55f26": [
+  "ParseInt",
+  "parses optional '-' and decimal digits"
+ ],
+ "0x55f74": [
+  "ConsoleReadLine",
+  "GetKey loop with backspace echo until return"
+ ],
+ "0x55fe2": [
+  "MinWord",
+  "returns the smaller of two signed words"
+ ],
+ "0x55ffe": [
+  "MaxWord",
+  "returns the larger of two signed words"
+ ],
+ "0x56034": [
+  "MinUWord",
+  "unsigned minimum"
+ ],
+ "0x56050": [
+  "MaxUWord",
+  "unsigned maximum"
+ ],
+ "0x5606c": [
+  "CompareStrings",
+  "returns -1/0/1 comparing two strings"
+ ],
+ "0x56140": [
+  "CharPosition",
+  "1-based index of char p2 in string, 0 if absent"
+ ],
+ "0x56168": [
+  "FormatDigits",
+  "recursive unsigned word to digits in base p4 with padding, output via callback"
+ ],
+ "0x561e2": [
+  "FormatLongDigits",
+  "recursive long to digits in base p4 with padding, output via callback"
+ ],
+ "0x56262": [
+  "FormatCore",
+  "printf engine used by FormatText/FormatTo/PrintFormatted"
+ ],
+ "0x56768": [
+  "SetFileExtension",
+  "replaces/adds '.ext' after the last '.' not past '/'"
+ ],
+ "0x567bc": [
+  "FilePartOf",
+  "copies the name after the last '/' or ':'"
+ ],
+ "0x56806": [
+  "ExtensionOf",
+  "copies the text after the last '.'"
+ ],
+ "0x5685a": [
+  "BaseNameOf",
+  "FilePartOf without the extension"
+ ],
+ "0x56886": [
+  "DirPartOf",
+  "copies the path up to the last '/' or ':'"
+ ],
+ "0x568da": [
+  "AppendPathPart",
+  "appends '/' if needed then a file name to a path"
+ ],
+ "0x56946": [
+  "FindCharPtr",
+  "returns pointer to first char p2 in a string (or its end)"
+ ],
+ "0x56968": [
+  "FindByteIndex",
+  "index of byte p3 in the first p2 bytes"
+ ],
+ "0x56990": [
+  "FindByteBackward",
+  "negative index of byte p3 searching backward"
+ ],
+ "0x569ba": [
+  "FindEitherByte",
+  "index of first byte equal to p3 or p4"
+ ],
+ "0x569e6": [
+  "FindWordIndex",
+  "index of word p3 in a word array of length p2"
+ ],
+ "0x56a0e": [
+  "StringsEqualNoCase",
+  "case-insensitive string equality (ToLowerCase)"
+ ],
+ "0x56a60": [
+  "StringAfterNoCase",
+  "case-insensitive compare, true if p1 sorts after p2"
+ ],
+ "0x56ace": [
+  "OpenPrinter",
+  "Open('PAR:', MODE_NEWFILE)"
+ ],
+ "0x56aee": [
+  "ClosePrinter",
+  "Close of the PAR: handle"
+ ],
+ "0x56afe": [
+  "PrinterPutChar",
+  "Write 1 byte to the PAR: handle, flags error"
+ ],
+ "0x56b2e": [
+  "PrinterOk",
+  "returns printer status flag $75700"
+ ],
+ "0x56b36": [
+  "IsVolumeMounted",
+  "walks the DOS device list (DOSBase->RootNode) for volume name and a matching device"
+ ],
+ "0x56ca6": [
+  "DirEntryIsDir",
+  "fib_DirEntryType >= 0 of current FileInfoBlock"
+ ],
+ "0x56cba": [
+  "VolumeDeviceName",
+  "finds DOS list entry by name/type and returns the name of its device"
+ ],
+ "0x56d46": [
+  "GetCurrentDirPath",
+  "builds full path of current dir with Examine/ParentDir; error 'Examine failed'"
+ ],
+ "0x56f10": [
+  "InitAudioRequests",
+  "AllocMem 4 audio IORequests ($44) copied from the master request; called by OpenAudio"
+ ],
+ "0x571da": [
+  "CloseSound",
+  "frees audio requests, CloseAudio, FreeMem buffers, DeletePort"
+ ],
+ "0x5729a": [
+  "SetSoundEnabled",
+  "sets $7570E, SoundStopAll when disabled"
+ ],
+ "0x572a6": [
+  "SoundEnabled",
+  "returns sound enabled flag $7570E; checked by PlaySound"
+ ],
+ "0x572ae": [
+  "SetVoiceInstrument",
+  "stores instrument for voice 0..3 at $7570A (music command $81)"
+ ],
+ "0x57410": [
+  "SoundNote",
+  "converts note number to period (table $73E56, octave shift) and calls SoundTone"
+ ],
+ "0x57486": [
+  "StartAudioIO",
+  "fills audio request data/length/period/volume/cycles and sends it"
+ ],
+ "0x574ba": [
+  "ErrorBuzz",
+  "SoundTone(0,$2F8,$7F) for 8 ticks; called by ShowError/WaitGadgetEvent"
+ ],
+ "0x574f8": [
+  "AllocSampleBuffer",
+  "AllocMem($3000, MEMF_CHIP|PUBLIC); called by InitSound"
+ ],
+ "0x5750c": [
+  "FreeSampleBuffer",
+  "WaitIO on audio requests then FreeMem($3000)"
+ ],
+ "0x57534": [
+  "SetSampleLibrary",
+  "selects the GLIB resource holding samples ($75720)"
+ ],
+ "0x57542": [
+  "PlaySampleAtRate",
+  "plays a sample with temporary period p2, p3 times, stops on input"
+ ],
+ "0x575e0": [
+  "PlaySampleRepeat",
+  "plays sample from sample library p*n times, stops on input"
+ ],
+ "0x57648": [
+  "PlaySampleTimes",
+  "PlaySample p1 times while sound enabled, stops on input; called by PlaySound"
+ ],
+ "0x57678": [
+  "PlaySample",
+  "copies sample into chip buffer and starts it on two audio channels"
+ ],
+ "0x57710": [
+  "HotkeyMatches",
+  "matches gadget hotkey against key (# = Esc, @ = Return, * = any, case-insensitive); called by GadgetDefaultHandler"
+ ],
+ "0x58c28": [
+  "UpdateGadgetPointer",
+  "finds gadget under mouse via handler message 2 and sets the pointer image"
+ ],
+ "0x58e2e": [
+  "SliderKnobPos",
+  "computes slider knob pixel position from value (flags $40 vertical)"
+ ],
+ "0x58ef2": [
+  "SliderDrawKnob",
+  "erases and redraws the slider knob image with clip rect"
+ ],
+ "0x59060": [
+  "SliderUpdate",
+  "clamps slider value to [0,height) and moves the knob"
+ ],
+ "0x590c4": [
+  "SliderArrowRepeat",
+  "auto-repeats slider arrow button press calling the callback every 7 ticks"
+ ],
+ "0x592cc": [
+  "SliderDragKnob",
+  "drags the slider knob with the mouse and updates value and callback"
+ ],
+ "0x5951a": [
+  "SliderHandler",
+  "gadget handler: draws slider and arrows (pictures $c/$e/$15/$17), hit test and click"
+ ],
+ "0x77de0": [
+  "CurrentSong",
+  "song number, -1 none; set by PlayMusic/StopMusic"
+ ],
+ "0x77de2": [
+  "MusicEnabled",
+  "set by SetMusicEnabled, tested by MusicTick"
+ ],
+ "0x77de4": [
+  "MusicTickHook",
+  "function pointer called by CallMusicHook, set to MusicTick by LoadMusic"
+ ],
+ "0x77d9a": [
+  "MusicVoices",
+  "5 music voice records of $E bytes used by MusicTick"
+ ],
+ "0x7570e": [
+  "SoundOn",
+  "sound enabled flag (SetSoundEnabled/SoundEnabled)"
+ ],
+ "0x752ba": [
+  "ResourceGroupCount",
+  "number of loaded file groups (FCSetup/DeleteResourceGroup)"
+ ],
+ "0x77ee4": [
+  "LibSignatureCount",
+  "count of registered library signatures (RegisterLibSignature)"
+ ],
+ "0x77ee6": [
+  "LibSignatures",
+  "registered library signatures ('GLIB','TILE')"
+ ],
+ "0x77ef6": [
+  "LibConverters",
+  "converter functions paired with LibSignatures"
+ ]
+}

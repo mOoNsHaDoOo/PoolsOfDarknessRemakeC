@@ -5,35 +5,35 @@
 	include	"pod.i"
 
 	xdef	_ResetResources
-	xdef	_FUN_514fc
+	xdef	_ResizeResourceGroup
 	xdef	_LAB_5169e
 	xdef	_LAB_516ba
-	xref	_FUN_51194
-	xref	_FUN_511f0
-	xref	_FUN_5124e
+	xref	_EnsureFarMemory
+	xref	_GrowLastGroup
+	xref	_DropLastGroup
 	xref	_FreeResource
-	xref	_FUN_51318
-	xref	_FUN_51328
-	xref	_FUN_513ea
+	xref	_ReadRestIntoGroup
+	xref	_ReadFileIntoGroup
+	xref	_LoadResourceFile
 	xref	_ResourceAddr
 	xref	_ResourceSize
 	xref	_ResourceShift
 	xref	_FUN_516d2
-	xref	_FUN_516e8
-	xref	_FUN_567bc
+	xref	_DeleteResourceGroup
+	xref	_FilePartOf
 	xref	_ALV_70a26
 	xref	_ALV_70ac2
 	xref	_DAT_752b2
-	xref	_DAT_752ba
+	xref	_ResourceGroupCount
 	xref	_DAT_752ec
 	xref	_ResourceIndex
 	xref	_ResourceTable
 
 	section	text,code
 
-; _FUN_511f0 [$511f0-$5124e] is implemented in C (src/)
+; _GrowLastGroup [$511f0-$5124e] is implemented in C (src/)
 
-; _FUN_5124e [$5124e-$51294] is implemented in C (src/)
+; _DropLastGroup [$5124e-$51294] is implemented in C (src/)
 
 ; _FreeResource [$51294-$512a4] is implemented in C (src/)
 
@@ -48,7 +48,7 @@ _ResetResources:
 	movea.l	8(a5),a2
 	move.l	a2,d0
 	bne.w	_LAB_512cc
-	clr.w	_DAT_752ba(a4)
+	clr.w	_ResourceGroupCount(a4)
 	move.w	#$ffff,-(sp)
 	move.w	#$30,-(sp)
 	pea	_ResourceIndex(a4)
@@ -58,7 +58,7 @@ _ResetResources:
 _LAB_512cc:
 	pea	-79(a5)
 	move.l	a2,-(sp)
-	jsr	_FUN_567bc
+	jsr	_FilePartOf
 	clr.b	-66(a5)
 	moveq	#0,d2
 	addq.w	#8,sp
@@ -70,41 +70,41 @@ _LAB_512e0:
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_51308
 	move.w	d2,d0
 	subq.w	#1,d2
 	move.w	d0,-(sp)
-	jsr	_FUN_516e8
+	jsr	_DeleteResourceGroup
 	addq.w	#2,sp
 _LAB_51308:
 	addq.w	#1,d2
 _LAB_5130a:
-	cmp.w	_DAT_752ba(a4),d2
+	cmp.w	_ResourceGroupCount(a4),d2
 	blt.w	_LAB_512e0
 _LAB_51310:
 	movem.l	(sp)+,d2/a2
 	unlk	a5
 	rts
 
-; _FUN_51318 [$51318-$51328] is implemented in C (src/)
+; _ReadRestIntoGroup [$51318-$51328] is implemented in C (src/)
 
-; _FUN_51328 [$51328-$513ea] is implemented in C (src/)
+; _ReadFileIntoGroup [$51328-$513ea] is implemented in C (src/)
 
-; _FUN_513ea [$513ea-$51420] is implemented in C (src/)
+; _LoadResourceFile [$513ea-$51420] is implemented in C (src/)
 
 ; _ResourceAddr [$51420-$5144c] is implemented in C (src/)
 
 ; _ResourceSize [$5144c-$514fc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_514fc   [$514fc]
+; _ResizeResourceGroup   [$514fc]
 ; called from: _ResourceShift
 ; stack parameters: 4(sp) word, 6(sp) long
 ;----------------------------------------------------------------------
-_FUN_514fc:
+_ResizeResourceGroup:
 	movem.l	d2-d3,-(sp)
 	move.w	12(sp),d2
 	move.l	14(sp),d3
@@ -126,7 +126,7 @@ _LAB_51524:
 	tst.l	d3
 	ble.w	_LAB_51542
 	move.l	d3,-(sp)
-	jsr	_FUN_51194
+	jsr	_EnsureFarMemory
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_51542
@@ -140,9 +140,9 @@ _LAB_51542:
 	ext.w	d0
 	move.w	d0,d2
 	addq.w	#1,d2
-	cmp.w	_DAT_752ba(a4),d2
+	cmp.w	_ResourceGroupCount(a4),d2
 	bge.w	_LAB_5159e
-	move.w	_DAT_752ba(a4),d0
+	move.w	_ResourceGroupCount(a4),d0
 	ext.l	d0
 	asl.l	#2,d0
 	lea	_ResourceTable(a4),a0
@@ -168,7 +168,7 @@ _LAB_51542:
 	jsr	_FUN_516d2
 	lea	12(sp),sp
 _LAB_5159e:
-	cmp.w	_DAT_752ba(a4),d2
+	cmp.w	_ResourceGroupCount(a4),d2
 	bgt.w	_LAB_515c6
 	move.w	d2,d0
 	ext.l	d0

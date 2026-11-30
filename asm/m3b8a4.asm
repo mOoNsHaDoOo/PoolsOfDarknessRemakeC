@@ -4,38 +4,38 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3b94e
+	xdef	_SharePooledMoney
 	xdef	_LAB_3bde4
-	xref	_FUN_3b4f8
-	xref	_FUN_3b548
-	xref	_FUN_3b57e
-	xref	_FUN_3b8a4
-	xref	_FUN_3b920
-	xref	_FUN_3bcbe
-	xref	_FUN_3bd34
+	xref	_WouldBeOverloaded
+	xref	_MaxEncumbrance
+	xref	_AddEncumbrance
+	xref	_PoolPartyMoney
+	xref	_CountPartyMembers
+	xref	_DropMoney
+	xref	_TakePooledMoney
 	xref	_ALV_70a26
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
 	xref	_PartyList
-	xref	_DAT_76c40
+	xref	_PooledMoney
 	xref	_DAT_77a3c
 
 	section	text,code
 
-; _FUN_3b8a4 [$3b8a4-$3b920] is implemented in C (src/)
+; _PoolPartyMoney [$3b8a4-$3b920] is implemented in C (src/)
 
-; _FUN_3b920 [$3b920-$3b94e] is implemented in C (src/)
+; _CountPartyMembers [$3b920-$3b94e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3b94e   [$3b94e]
+; _SharePooledMoney   [$3b94e]
 ; called from: _ShopMenu, _TreasureMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3b94e:
+_SharePooledMoney:
 	link.w	a5,#$fff0
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	_PartyList(a4),a2
-	jsr	_FUN_3b920
+	jsr	_CountPartyMembers
 	move.b	d0,d3
 	clr.w	-(sp)
 	move.w	#4,-(sp)
@@ -53,14 +53,14 @@ _LAB_3b984:
 	ext.w	d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
+	lea	_PooledMoney(a4),a0
 	tst.l	0(a0,d0.l)
 	ble.w	_LAB_3b9e8
 	move.b	d2,d0
 	ext.w	d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
+	lea	_PooledMoney(a4),a0
 	move.l	0(a0,d0.l),d0
 	moveq	#0,d1
 	move.b	d3,d1
@@ -75,7 +75,7 @@ _LAB_3b984:
 	ext.w	d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
+	lea	_PooledMoney(a4),a0
 	move.l	0(a0,d0.l),d0
 	moveq	#0,d1
 	move.b	d3,d1
@@ -123,7 +123,7 @@ _LAB_3ba28:
 	move.w	0(a0,d0.l),d1
 	move.l	d1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3b4f8
+	jsr	_WouldBeOverloaded
 	tst.b	d0
 	lea	12(sp),sp
 	bne.w	_LAB_3baf4
@@ -150,7 +150,7 @@ _LAB_3ba28:
 	lea	-10(a5),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3b57e
+	jsr	_AddEncumbrance
 	move.b	d2,d0
 	ext.w	d0
 	ext.l	d0
@@ -162,7 +162,7 @@ _LAB_3ba28:
 	pea	-4(a5)
 	pea	($1).w
 	move.l	a2,-(sp)
-	jsr	_FUN_3b4f8
+	jsr	_WouldBeOverloaded
 	tst.b	d0
 	lea	12(sp),sp
 	bne.w	_LAB_3baf2
@@ -179,7 +179,7 @@ _LAB_3ba28:
 	move.w	d0,76(a2,d1.l)
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3b57e
+	jsr	_AddEncumbrance
 	move.b	d2,d0
 	ext.w	d0
 	ext.l	d0
@@ -227,7 +227,7 @@ _LAB_3baf4:
 	move.w	d1,0(a0,d0.l)
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3b57e
+	jsr	_AddEncumbrance
 	addq.w	#6,sp
 _LAB_3bb56:
 	subq.b	#1,d2
@@ -253,7 +253,7 @@ _LAB_3bb82:
 	move.l	a2,d0
 	beq.w	_LAB_3bc64
 	move.l	a2,-(sp)
-	jsr	_FUN_3b548
+	jsr	_MaxEncumbrance
 	sub.w	86(a2),d0
 	moveq	#0,d1
 	move.w	d0,d1
@@ -284,7 +284,7 @@ _LAB_3bb82:
 	move.w	d1,76(a2,d0.l)
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3b57e
+	jsr	_AddEncumbrance
 	move.b	d2,d0
 	ext.w	d0
 	ext.l	d0
@@ -325,7 +325,7 @@ _LAB_3bc0e:
 	lea	-16(a5),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_3b57e
+	jsr	_AddEncumbrance
 	move.b	d2,d0
 	ext.w	d0
 	ext.l	d0
@@ -356,13 +356,13 @@ _LAB_3bc74:
 	ext.w	d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
+	lea	_PooledMoney(a4),a0
 	move.l	d1,0(a0,d0.l)
 	move.b	d2,d0
 	ext.w	d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_76c40(a4),a0
+	lea	_PooledMoney(a4),a0
 	tst.l	0(a0,d0.l)
 	beq.w	_LAB_3bcae
 	move.b	#1,_DAT_77a3c(a4)
@@ -375,9 +375,9 @@ _LAB_3bcb0:
 	unlk	a5
 	rts
 
-; _FUN_3bcbe [$3bcbe-$3bd34] is implemented in C (src/)
+; _DropMoney [$3bcbe-$3bd34] is implemented in C (src/)
 
-; _FUN_3bd34 [$3bd34-$3bde4] is implemented in C (src/)
+; _TakePooledMoney [$3bd34-$3bde4] is implemented in C (src/)
 _LAB_3bde4:
 	dc.b	'Overloaded',0
 	dc.b	$00

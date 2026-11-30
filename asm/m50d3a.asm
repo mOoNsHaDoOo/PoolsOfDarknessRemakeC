@@ -5,10 +5,10 @@
 	include	"pod.i"
 
 	xdef	_FreeBlockMemory
-	xdef	_FUN_50d58
+	xdef	_SetupResourceGroup
 	xref	_ResetResources
-	xref	_FUN_51834
-	xref	_FUN_567bc
+	xref	_PurgeResourceGroup
+	xref	_FilePartOf
 	xref	_ALV_7088e
 	xref	_ALV_70a20
 	xref	_ALV_70a86
@@ -18,7 +18,7 @@
 	xref	_ALV_70c1e
 	xref	_DAT_752b0
 	xref	_DAT_752b6
-	xref	_DAT_752ba
+	xref	_ResourceGroupCount
 	xref	_DAT_752bb
 	xref	_DAT_752bc
 	xref	_DAT_752bd
@@ -30,7 +30,7 @@
 
 ;----------------------------------------------------------------------
 ; _FreeBlockMemory   [$50d3a]
-; called from: _FUN_4e276
+; called from: _ShutdownSystem
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FreeBlockMemory:
@@ -45,17 +45,17 @@ _FreeBlockMemory:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_50d58   [$50d58]
-; called from: $7092c, _FUN_2c2f0, _FUN_513ea, _FUN_51a2a, _FUN_5271e, _LoadDataFile, _LoadPicture
+; _SetupResourceGroup   [$50d58]
+; called from: $7092c, _CreateEmptyGlib, _LoadDataFile, _LoadFrameLibrary, _LoadGlibFile, _LoadPicture, _LoadResourceFile
 ; stack parameters: 4(sp) long, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_50d58:
+_SetupResourceGroup:
 	link.w	a5,#$ffb0
 	movem.l	d2-d3,-(sp)
 	move.w	12(a5),d2
 	pea	-79(a5)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_567bc
+	jsr	_FilePartOf
 	clr.b	-66(a5)
 	tst.w	d2
 	addq.w	#8,sp
@@ -94,16 +94,16 @@ _LAB_50dc4:
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _FUN_56a0e
+	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_50e18
 	lea	_ResourceIndex(a4),a0
 	move.b	d3,0(a0,d2.w)
 	move.w	d3,-(sp)
-	move.w	_DAT_752ba(a4),-(sp)
+	move.w	_ResourceGroupCount(a4),-(sp)
 	pea	_DAT_752bc(a4)
-	jsr	_ALV_70abc(a4)                     ; far call -> _FUN_56968
+	jsr	_ALV_70abc(a4)                     ; far call -> _FindByteIndex
 	addq.w	#8,sp
 	move.w	d0,-(sp)
 	pea	_DAT_752bd(a4)
@@ -119,12 +119,12 @@ _LAB_50e10:
 _LAB_50e18:
 	addq.w	#1,d3
 _LAB_50e1a:
-	cmp.w	_DAT_752ba(a4),d3
+	cmp.w	_ResourceGroupCount(a4),d3
 	blt.w	_LAB_50dc4
-	cmpi.w	#$30,_DAT_752ba(a4)
+	cmpi.w	#$30,_ResourceGroupCount(a4)
 	blt.w	_LAB_50e44
 	move.w	#1,-(sp)
-	jsr	_FUN_51834
+	jsr	_PurgeResourceGroup
 	tst.b	d0
 	addq.w	#2,sp
 	bne.w	_LAB_50e44
@@ -135,7 +135,7 @@ _LAB_50e1a:
 	bra.w	_LAB_50e10
 _LAB_50e44:
 	pea	-79(a5)
-	move.w	_DAT_752ba(a4),d0
+	move.w	_ResourceGroupCount(a4),d0
 	muls.w	#$e,d0
 	lea	_DAT_752ec(a4),a0
 	add.l	a0,d0
@@ -143,25 +143,25 @@ _LAB_50e44:
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	lea	_ResourceIndex(a4),a0
 	move.b	_DAT_752bb(a4),0(a0,d2.w)
-	move.w	_DAT_752ba(a4),-(sp)
+	move.w	_ResourceGroupCount(a4),-(sp)
 	pea	_DAT_752bd(a4)
 	pea	_DAT_752bc(a4)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.b	_DAT_752bb(a4),_DAT_752bc(a4)
-	addq.w	#1,_DAT_752ba(a4)
-	move.w	_DAT_752ba(a4),d0
+	addq.w	#1,_ResourceGroupCount(a4)
+	move.w	_ResourceGroupCount(a4),d0
 	subq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
 	lea	_ResourceTable(a4),a0
-	move.w	_DAT_752ba(a4),d1
+	move.w	_ResourceGroupCount(a4),d1
 	ext.l	d1
 	asl.l	#2,d1
 	lea	_ResourceTable(a4),a1
 	move.l	0(a0,d0.l),0(a1,d1.l)
-	move.w	_DAT_752ba(a4),-(sp)
+	move.w	_ResourceGroupCount(a4),-(sp)
 	move.w	_DAT_752b0(a4),-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _FUN_55ffe
+	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
 	move.w	d0,_DAT_752b0(a4)
 	moveq	#0,d0
 	lea	22(sp),sp

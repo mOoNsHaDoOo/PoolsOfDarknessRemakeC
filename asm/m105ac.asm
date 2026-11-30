@@ -8,11 +8,11 @@
 	xdef	_LAB_10787
 	xdef	_LAB_10794
 	xdef	_LAB_107a1
-	xref	_FUN_105ac
+	xref	_ShowSpellsLeftTable
 
 	section	text,code
 
-; _FUN_105ac [$105ac-$1077a] is implemented in C (src/)
+; _ShowSpellsLeftTable [$105ac-$1077a] is implemented in C (src/)
 _LAB_1077a:
 	dc.b	'    Cleric :',0
 _LAB_10787:

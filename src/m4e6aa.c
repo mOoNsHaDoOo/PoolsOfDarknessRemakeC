@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UWORD CurrentSong;
 extern volatile WORD DAT_7385c;
 extern volatile WORD DAT_7385e;
 extern volatile UBYTE DAT_73860;
@@ -18,18 +19,17 @@ extern volatile UBYTE DAT_75090;
 extern volatile LONG DAT_75092;
 extern volatile ULONG DAT_77d94;
 extern volatile WORD DAT_77d98;
-extern volatile ULONG DAT_77d9a;
-extern volatile UWORD DAT_77de0;
-extern volatile UBYTE DAT_77de2;
-extern volatile ULONG DAT_77de4;
 extern __far BYTE LAB_4eb40[];
 extern __far BYTE LAB_4f19e[];
+extern volatile UBYTE MusicEnabled;
+extern volatile ULONG MusicTickHook;
+extern volatile ULONG MusicVoices;
 
 /*
- * FUN_4ea98   [$4ea98, original module m4e6aa]
- * called from: FUN_2d2e0
+ * InputNumber   [$4ea98, original module m4e6aa]
+ * called from: InputNumberField
  */
-WORD FUN_4ea98(WORD p1,WORD p2,UBYTE *p3,WORD p4)
+WORD InputNumber(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 {
     LONG frame_[27];   /* original stack frame: local_5c=-$5c, auStack_54=-$54 */
@@ -62,21 +62,21 @@ WORD FUN_4ea98(WORD p1,WORD p2,UBYTE *p3,WORD p4)
     else {
       p1_00 = ((UBYTE *)((UBYTE *)frame_ + 8));
     }
-    cVar2 = FUN_4e6aa((LONG)p1_00,((UBYTE *)((UBYTE *)frame_ + 0)),p3_00,p4);
+    cVar2 = InputString((LONG)p1_00,((UBYTE *)((UBYTE *)frame_ + 0)),p3_00,p4);
     if (cVar2 == '\0') break;
-    sVar1 = FUN_55f26(((UBYTE *)((UBYTE *)frame_ + 0)));
+    sVar1 = ParseInt(((UBYTE *)((UBYTE *)frame_ + 0)));
     if ((p1 <= sVar1) && (sVar1 <= p2)) {
       return sVar1;
     }
-    FUN_4e376();
+    Beep();
   }
   return p1 + -1;
 }
 
 /*
- * FUN_4eb44   [$4eb44, original module m4e6aa]
+ * SetAltRandomSeed   [$4eb44, original module m4e6aa]
  */
-void FUN_4eb44(WORD p1)
+void SetAltRandomSeed(WORD p1)
 
 {
   DAT_7503a = (ULONG)(p1 & 0x7fff) << 0xf | (ULONG)(p1 & 0x7fff);
@@ -84,9 +84,9 @@ void FUN_4eb44(WORD p1)
 }
 
 /*
- * FUN_4eb62   [$4eb62, original module m4e6aa]
+ * AltRandomBelow   [$4eb62, original module m4e6aa]
  */
-WORD FUN_4eb62(WORD p1)
+WORD AltRandomBelow(WORD p1)
 
 {
   ULONG uVar1;
@@ -112,10 +112,10 @@ void FUN_4eb8e(WORD p1,WORD p2)
 }
 
 /*
- * FUN_4eb9c   [$4eb9c, original module m4e6aa]
- * called from: FUN_273d8, FUN_2cae0, FUN_2d128, FUN_2d2e0
+ * PushMessageWindow   [$4eb9c, original module m4e6aa]
+ * called from: FUN_2cae0, GameMain, InputNumberField, InputTextLine
  */
-LONG FUN_4eb9c(WORD p1,WORD p2)
+LONG PushMessageWindow(WORD p1,WORD p2)
 
 {
   LONG lVar1;
@@ -131,10 +131,10 @@ LONG FUN_4eb9c(WORD p1,WORD p2)
 }
 
 /*
- * FUN_4ebe4   [$4ebe4, original module m4e6aa]
- * called from: FUN_270fa, FUN_2cae0, FUN_2d128, FUN_2d2e0, FUN_2d49e
+ * SetMessageColour   [$4ebe4, original module m4e6aa]
+ * called from: FUN_270fa, FUN_2cae0, FUN_2d49e, InputNumberField, InputTextLine
  */
-LONG FUN_4ebe4(WORD p1)
+LONG SetMessageColour(WORD p1)
 
 {
   LONG lVar1;
@@ -156,10 +156,10 @@ void FUN_4ebf8(WORD p1)
 }
 
 /*
- * FUN_4ec00   [$4ec00, original module m4e6aa]
- * called from: FUN_273d8, FUN_2d128, FUN_2d2e0
+ * PopMessageWindow   [$4ec00, original module m4e6aa]
+ * called from: GameMain, InputNumberField, InputTextLine
  */
-void FUN_4ec00(void)
+void PopMessageWindow(void)
 
 {
   if (0 < DAT_7385c) {
@@ -169,10 +169,10 @@ void FUN_4ec00(void)
 }
 
 /*
- * FUN_4ef9e   [$4ef9e, original module m4e6aa]
- * called from: FUN_4e220
+ * InitMusic   [$4ef9e, original module m4e6aa]
+ * called from: InitSystem
  */
-void FUN_4ef9e(void)
+void InitMusic(void)
 
 {
   WORD iVar1;
@@ -180,40 +180,40 @@ void FUN_4ef9e(void)
   InitSound();
   iVar1 = 0;
   do {
-    *(ULONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) = 0;
+    *(ULONG *)((LONG)&MusicVoices + (LONG)iVar1 * 0xe) = 0;
     iVar1++;
   } while (iVar1 < 5);
-  DAT_77de0 = 0xffff;
-  DAT_77de2 = 1;
-  DAT_77de4 = 0;
+  CurrentSong = 0xffff;
+  MusicEnabled = 1;
+  MusicTickHook = 0;
   return;
 }
 
 /*
- * FUN_4efd4   [$4efd4, original module m4e6aa]
- * called from: FUN_4e276
+ * CloseMusic   [$4efd4, original module m4e6aa]
+ * called from: ShutdownSystem
  */
-void FUN_4efd4(void)
+void CloseMusic(void)
 
 {
-  FUN_4efdc();
-  FUN_571da();
+  StopMusic();
+  CloseSound();
   return;
 }
 
 /*
- * FUN_4efdc   [$4efdc, original module m4e6aa]
- * called from: FUN_4efd4, FUN_4f248, FUN_4f354, PlaySound
+ * StopMusic   [$4efdc, original module m4e6aa]
+ * called from: CloseMusic, PlayMusic, PlaySound, StartSong
  */
-void FUN_4efdc(void)
+void StopMusic(void)
 
 {
   WORD iVar1;
   
-  DAT_77de0 = 0xffff;
+  CurrentSong = 0xffff;
   iVar1 = 0;
   do {
-    *(ULONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) = 0;
+    *(ULONG *)((LONG)&MusicVoices + (LONG)iVar1 * 0xe) = 0;
     iVar1++;
   } while (iVar1 < 5);
   SoundStopAll();
@@ -221,10 +221,10 @@ void FUN_4efdc(void)
 }
 
 /*
- * FUN_4f008   [$4f008, original module m4e6aa]
- * called from: FUN_4e304, FUN_4e340, FUN_4f036, FUN_4f248, FUN_4f3b6, PlaySound
+ * MusicVoicesActive   [$4f008, original module m4e6aa]
+ * called from: MusicTick, PlayMusic, PlaySound, SetMusicEnabled, WaitInputOrTicks, WaitTicks
  */
-BYTE FUN_4f008(void)
+BYTE MusicVoicesActive(void)
 
 {
   WORD iVar1;
@@ -232,7 +232,7 @@ BYTE FUN_4f008(void)
   
   cVar2 = '\0';
   for (iVar1 = 0; iVar1 < 5; iVar1++) {
-    if (*(LONG *)((LONG)&DAT_77d9a + (LONG)iVar1 * 0xe) != 0) {
+    if (*(LONG *)((LONG)&MusicVoices + (LONG)iVar1 * 0xe) != 0) {
       cVar2++;
     }
   }
@@ -240,24 +240,24 @@ BYTE FUN_4f008(void)
 }
 
 /*
- * FUN_4f05e   [$4f05e, original module m4e6aa]
- * called from: FUN_3d7d0, FUN_4e2f2, FUN_4e304, FUN_4e340, FUN_4e376, LoadFromDisk, PlaySound
+ * UpdateMusic   [$4f05e, original module m4e6aa]
+ * called from: Beep, LoadFromDisk, PlaySound, WaitForInput, WaitInputOrTicks, WaitMillis, WaitTicks
  */
-void FUN_4f05e(void)
+void UpdateMusic(void)
 
 {
   LONG p1;
   
-  p1 = FUN_54492();
-  FUN_4f06a(p1);
+  p1 = GetMusicTicks();
+  CallMusicHook(p1);
   return;
 }
 
 /*
- * FUN_4f100   [$4f100, original module m4e6aa]
- * called from: FUN_4f1bc
+ * ReadMusicFile   [$4f100, original module m4e6aa]
+ * called from: LoadSongLibrary
  */
-LONG FUN_4f100(WORD p1)
+LONG ReadMusicFile(WORD p1)
 
 {
   ULONG uVar1;

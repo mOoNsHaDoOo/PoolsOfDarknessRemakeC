@@ -46,8 +46,8 @@ void TempleCureWounds(WORD p1)
       HealPlayer(CurrentPlayer,(UWORD)bVar3,0);
       RemoveEffect(CurrentPlayer,EF_BLIND,(Player *)0x0);
       RemoveEffect(CurrentPlayer,EF_MENTALLY_ENFEEBLED,(Player *)0x0);
-      FUN_233ac(CurrentPlayer,1);
-      FUN_233ac(CurrentPlayer,2);
+      RecomputeStat(CurrentPlayer,1);
+      RecomputeStat(CurrentPlayer,2);
     }
   }
   return;

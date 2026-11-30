@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xref	_FUN_24be8
-	xref	_FUN_24c12
+	xref	_AvoidMissile
 
 	section	text,code
 
 ; _FUN_24be8 [$24be8-$24c12] is implemented in C (src/)
 
-; _FUN_24c12 [$24c12-$24c80] is implemented in C (src/)
+; _AvoidMissile [$24c12-$24c80] is implemented in C (src/)
 _LAB_24c80:
 	dc.b	'Avoids it',0
 

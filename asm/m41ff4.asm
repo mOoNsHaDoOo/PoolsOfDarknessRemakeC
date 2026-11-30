@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xref	_FUN_41ff4
-	xref	_FUN_4202a
+	xref	_SpellCureSeriousWounds
+	xref	_PotionOfFrost
 
 	section	text,code
 
-; _FUN_41ff4 [$41ff4-$4202a] is implemented in C (src/)
+; _SpellCureSeriousWounds [$41ff4-$4202a] is implemented in C (src/)
 
-; _FUN_4202a [$4202a-$420a2] is implemented in C (src/)
+; _PotionOfFrost [$4202a-$420a2] is implemented in C (src/)
 _LAB_420a2:
 	dc.b	'is stronger',0
 

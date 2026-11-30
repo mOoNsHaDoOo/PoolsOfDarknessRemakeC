@@ -76,7 +76,7 @@ _LAB_58226:
 	move.w	d0,-(sp)
 	move.w	18(a2),-(sp)
 	move.w	16(a2),-(sp)
-	jsr	_ALV_7090c(a4)                     ; far call -> _FUN_50632
+	jsr	_ALV_7090c(a4)                     ; far call -> _ImageScreenRect
 	move.w	-2(a5),d0
 	cmp.w	d3,d0
 	lea	24(sp),sp

@@ -6,12 +6,12 @@
 
 	xdef	_RunEcl
 	xdef	_LAB_301e2
-	xdef	_FUN_301e4
+	xdef	_AdventureLoop
 	xdef	_LAB_3046e
-	xdef	_FUN_30548
+	xdef	_EclJournalEntry
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
-	xref	_FUN_2f792
+	xref	_EclCampMenu
 	xref	_EclDispatch
 	xref	_FUN_30118
 	xref	_EclPartyStrength
@@ -79,7 +79,7 @@
 
 ;----------------------------------------------------------------------
 ; _RunEcl   [$30060]
-; called from: _FUN_2f792, _FUN_30118, _FUN_301e4
+; called from: _AdventureLoop, _EclCampMenu, _FUN_30118
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _RunEcl:
@@ -152,11 +152,11 @@ _LAB_301e2:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_301e4   [$301e4]
-; called from: $703b6, _FUN_273d8
+; _AdventureLoop   [$301e4]
+; called from: $703b6, _GameMain
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_301e4:
+_AdventureLoop:
 	movem.l	d2-d3/a2,-(sp)
 _LAB_301e8:
 	clr.b	_DAT_77a00(a4)
@@ -194,7 +194,7 @@ _LAB_30252:
 	moveq	#0,d0
 	move.b	_DAT_77a0a(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70078(a4)                     ; far call -> _FUN_204da
+	jsr	_ALV_70078(a4)                     ; far call -> _LoadEclProgram
 	jsr	_ALV_70072(a4)                     ; far call -> _FUN_203ba
 	move.w	_DAT_772ce(a4),-(sp)
 	jsr	_RunEcl(pc)
@@ -261,7 +261,7 @@ _LAB_30310:
 	bne.w	_LAB_3038e
 	cmpi.b	#4,d2
 	bne.w	_LAB_30328
-	jsr	_FUN_2f792
+	jsr	_EclCampMenu
 	bra.w	_LAB_3036a
 _LAB_30328:
 	movea.l	_GameVars(a4),a0
@@ -348,7 +348,7 @@ _LAB_30426:
 	jsr	_FUN_2ddc8
 	tst.b	d0
 	beq.w	_LAB_30432
-	jsr	_ALV_7044a(a4)                     ; far call -> _FUN_36d62
+	jsr	_ALV_7044a(a4)                     ; far call -> _LoadGameFromWhere
 _LAB_30432:
 	bra.w	_LAB_30290
 
@@ -361,11 +361,11 @@ _LAB_3046e:
 ; _EclLoadPieces [$304a8-$30548] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_30548   [$30548]
+; _EclJournalEntry   [$30548]
 ; called from: _EclDispatch
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_30548:
+_EclJournalEntry:
 	link.w	a5,#$ffd6
 	movem.l	d2,-(sp)
 	move.w	#1,-(sp)
@@ -403,7 +403,7 @@ _FUN_30548:
 	move.w	#1,-(sp)
 	pea	-41(a5)
 	pea	_LAB_30608(pc)
-	jsr	_ALV_700a8(a4)                     ; far call -> _FUN_2121e
+	jsr	_ALV_700a8(a4)                     ; far call -> _EclHorizontalChoice
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	lea	50(sp),sp
 	movem.l	(sp)+,d2

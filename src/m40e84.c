@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_40ea2[];
 
 /*
- * FUN_40e84   [$40e84, original module m40e84]
+ * SpellKnock   [$40e84, original module m40e84]
  * called from: FUN_44b98
  */
-void FUN_40e84(void)
+void SpellKnock(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40ea2 /* "Knock-Knock" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40ea2 /* "Knock-Knock" */);
   return;
 }

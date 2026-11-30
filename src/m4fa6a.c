@@ -10,7 +10,7 @@ extern __far BYTE LAB_4fb88[];
 
 /*
  * LoadFromDisk   [$4fa6e, original module m4fa6a]
- * called from: CheckSaveDisk, FUN_2c2f0, FUN_2d8a0, FUN_2dd8c, FUN_352d8, FUN_35b86, FUN_35bb6, FUN_36a78 ...
+ * called from: CheckSaveDisk, InitGame, LoadDataFile, LoadDecodeTable, LoadFrameLibrary, LoadGlibFile, LoadGlibItem, LoadImportCharacter ...
  */
 void LoadFromDisk(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
 
@@ -25,22 +25,22 @@ void LoadFromDisk(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
       return;
     }
     AskForDisk(1,(WORD)(BYTE)p1,(LONG)p2);
-    FUN_4e376();
-    FUN_4e2be();
-    while (cVar2 = FUN_4e29c(), cVar2 == '\0') {
-      FUN_4f05e();
+    Beep();
+    FlushInput();
+    while (cVar2 = InputPending(), cVar2 == '\0') {
+      UpdateMusic();
     }
     sVar1 = 0;
     cVar2 = KeyPressed();
     if (cVar2 == '\0') {
-      FUN_4e2be();
+      FlushInput();
     }
     else {
       sVar1 = GetKey();
     }
     AskForDisk(0,0,0);
     if (sVar1 == 0x51) {
-      FUN_4e276();
+      ShutdownSystem();
       FUN_5ab88(1);
     }
     else {
@@ -55,9 +55,9 @@ void LoadFromDisk(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
       iVar3 = 4;
     }
     else {
-      cVar2 = FUN_55c96((WORD)(BYTE)p1);
+      cVar2 = IsUpperCase((WORD)(BYTE)p1);
       if (cVar2 == '\0') {
-        cVar2 = FUN_55ce2((WORD)(BYTE)p1);
+        cVar2 = IsDigitChar((WORD)(BYTE)p1);
         if (cVar2 == '\0') {
           iVar3 = 0;
         }

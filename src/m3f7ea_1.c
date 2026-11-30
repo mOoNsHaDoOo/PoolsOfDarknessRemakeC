@@ -21,17 +21,17 @@ void FUN_3fa6c(WORD p1)
   
   if (DAT_74ff7 == '\0') {
     if (p1 != 0) {
-      FUN_574ba();
-      FUN_4e340(6);
-      FUN_574ba();
+      ErrorBuzz();
+      WaitTicks(6);
+      ErrorBuzz();
       return;
     }
     p1 = 0;
   }
   if (DAT_74ff7 != '\0') {
-    DAT_74ff5 = FUN_572a6();
+    DAT_74ff5 = SoundEnabled();
     SoundStopAll();
-    FUN_5729a(0);
+    SetSoundEnabled(0);
     CloseAudio();
     cVar1 = FUN_5c894((LONG)p1);
     if (cVar1 == '\0') {

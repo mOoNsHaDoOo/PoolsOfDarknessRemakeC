@@ -21,10 +21,10 @@ extern __far BYTE LAB_32365[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_31fb6   [$31fb6, original module m31fb6]
- * called from: FUN_3212a
+ * ApplyItemSpecial   [$31fb6, original module m31fb6]
+ * called from: ToggleReadyItem
  */
-void FUN_31fb6(Player *p1,WORD p2)
+void ApplyItemSpecial(Player *p1,WORD p2)
 
 {
   Player *pPVar1;
@@ -70,10 +70,10 @@ void FUN_31fb6(Player *p1,WORD p2)
       }
       break;
     case 6:
-      FUN_233ac(CurrentPlayer,0);
+      RecomputeStat(CurrentPlayer,0);
       break;
     case 10:
-      FUN_233ac(CurrentPlayer,0);
+      RecomputeStat(CurrentPlayer,0);
       break;
     case 0x12:
       if ((BYTE)p2 == '\0') {
@@ -85,10 +85,10 @@ void FUN_31fb6(Player *p1,WORD p2)
 }
 
 /*
- * FUN_3212a   [$3212a, original module m31fb6]
- * called from: DropItemToVault, EclDestroyItems, FUN_17710, FUN_21616, FUN_2446a, FUN_4c210, FUN_4ca76
+ * ToggleReadyItem   [$3212a, original module m31fb6]
+ * called from: AiReadyBestWeapon, DropItemToVault, DualClassMenu, EclDestroyItems, RobItems, SpiritualHammerEffect, UpdateClassAbilities
  */
-void FUN_3212a(UBYTE *p1)
+void ToggleReadyItem(UBYTE *p1)
 
 {
   Player *pPVar1;
@@ -134,7 +134,7 @@ void FUN_3212a(UBYTE *p1)
       case 0:
         p1[0x35] = 1;
         if ((p1[0x41] & 0x80) != 0) {
-          FUN_31fb6((Player *)p1,1);
+          ApplyItemSpecial((Player *)p1,1);
         }
         break;
       case 1:
@@ -165,7 +165,7 @@ void FUN_3212a(UBYTE *p1)
   else if (p1[0x37] == '\0') {
     p1[0x35] = 0;
     if ((p1[0x41] & 0x80) != 0) {
-      FUN_31fb6((Player *)p1,0);
+      ApplyItemSpecial((Player *)p1,0);
     }
   }
   else {

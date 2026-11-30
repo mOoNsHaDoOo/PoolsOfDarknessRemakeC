@@ -13,7 +13,7 @@ extern Player * volatile PartyList;
 
 /*
  * FUN_2ddc8   [$2ddc8, original module m2ddc0_1]
- * called from: FUN_273d8, FUN_301e4
+ * called from: AdventureLoop, GameMain
  */
 BYTE FUN_2ddc8(void)
 

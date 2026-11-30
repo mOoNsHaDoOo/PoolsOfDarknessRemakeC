@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern volatile UBYTE DAT_71e91;
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_42f9c[];
 extern __far BYTE LAB_431e4[];
 
@@ -20,15 +20,15 @@ extern __far BYTE LAB_431e4[];
 void FUN_42f7e(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42f9c);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42f9c);
   return;
 }
 
 /*
- * FUN_42f9e   [$42f9e, original module m42f7e]
+ * SpellRestoration   [$42f9e, original module m42f7e]
  * called from: FUN_44d32
  */
-void FUN_42f9e(void)
+void SpellRestoration(void)
 
 {
   Player *p1;
@@ -41,13 +41,13 @@ void FUN_42f9e(void)
   WORD p1_00;
   UBYTE local_6;
   
-  p1 = DAT_757f2;
+  p1 = FirstSpellTarget;
   bVar3 = 0;
   cVar5 = 0x11;
   uVar6 = 0x7fffffff;
   local_6 = 0;
   for (cVar4 = '\0'; cVar4 < 7; cVar4++) {
-    if (DAT_757f2->level_max[(WORD)cVar4] != 0) {
+    if (FirstSpellTarget->level_max[(WORD)cVar4] != 0) {
       local_6++;
     }
   }
@@ -65,7 +65,7 @@ void FUN_42f9e(void)
     if (p1->hp_max < p1->hp_max_prev) {
       cVar4 = (BYTE)((WORD)((UWORD)p1->hp_max_prev - (UWORD)p1->hp_max) / (WORD)(UWORD)bVar3);
       if (p1->level[(WORD)cVar5] + 1 < (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar5]) {
-        cVar2 = FUN_2b8f0(p1,(WORD)cVar5);
+        cVar2 = ConHitPointBonus(p1,(WORD)cVar5);
         cVar2 = (BYTE)((WORD)cVar2 / (WORD)(UWORD)local_6);
       }
       else {
@@ -76,7 +76,7 @@ void FUN_42f9e(void)
       p1->hp_max = cVar4 + p1->hp_max;
     }
     p1->level[(WORD)cVar5] = p1->level[(WORD)cVar5] + 1;
-    FUN_4c210(p1);
+    UpdateClassAbilities(p1);
     if ((bVar3 == 1) && ((LONG)p1->experience < (LONG)p1->experience_max)) {
       p1->experience = p1->experience_max;
     }
@@ -84,25 +84,25 @@ void FUN_42f9e(void)
       p1->experience = uVar6;
     }
   }
-  bVar3 = FUN_2b4d8(p1);
+  bVar3 = CanAdvanceLevel(p1);
   p1->unk_0cb = bVar3;
   return;
 }
 
 /*
- * FUN_43178   [$43178, original module m42f7e]
+ * SpellDestruction   [$43178, original module m42f7e]
  * called from: FUN_44d32
  */
-void FUN_43178(void)
+void SpellDestruction(void)
 
 {
   Player *local_8;
   
-  local_8 = DAT_757f2;
-  DAT_76ad2 = 0x48;
-  DAT_76ad0 = 0xff;
+  local_8 = FirstSpellTarget;
+  DamageType = 0x48;
+  DamageAmount = 0xff;
   TriggerEvent(9,(UBYTE *)&local_8);
-  if (((local_8->creature_flags2 & 8) == 0) && (DAT_76ad0 != 0)) {
+  if (((local_8->creature_flags2 & 8) == 0) && (DamageAmount != 0)) {
     KnockOut(local_8,8,(LONG)LAB_431e4 /* "is destroyed" */);
   }
   else {

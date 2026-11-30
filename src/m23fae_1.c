@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_76952;
 extern volatile UBYTE DAT_76961;
+extern volatile BYTE HitRollValue;
 
 /*
- * FUN_2404c   [$2404c, original module m23fae_1]
- * called from: FUN_26a40
+ * CurseEffect   [$2404c, original module m23fae_1]
+ * called from: InstallEffectHandlers
  */
-void FUN_2404c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void CurseEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -22,7 +22,7 @@ void FUN_2404c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
     else {
       DAT_76961 -= 5;
     }
-    DAT_76952 = DAT_76952 + -1;
+    HitRollValue = HitRollValue + -1;
   }
   return;
 }

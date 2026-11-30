@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern volatile LONG Combatants;
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
 extern volatile UBYTE DAT_768fe;
 extern volatile BYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
+extern Player * volatile FirstSpellTarget;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_436f2[];
 
@@ -32,9 +32,9 @@ void SpellStoneToFlesh(void)
   UWORD uVar4;
   WORD p4;
   
-  p1 = DAT_757f2;
-  if (DAT_757f2->status == 7) {
-    DAT_757f2->status = 0;
+  p1 = FirstSpellTarget;
+  if (FirstSpellTarget->status == 7) {
+    FirstSpellTarget->status = 0;
     p1->active = 1;
     p1->hp = 1;
     PlayerMessage(p1,"is no longer a statue",10,0);
@@ -65,6 +65,6 @@ void SpellStoneToFlesh(void)
       }
     }
   }
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_436f2);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_436f2);
   return;
 }

@@ -5,25 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_758e2;
-extern volatile UWORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76c54;
 extern volatile UBYTE DAT_76d44;
 extern volatile UWORD DAT_775a2;
 extern volatile BYTE DAT_77702;
+extern volatile UWORD DamageAmount;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_21c48   [$21c48, original module m21c48]
+ * MakeRandomScroll   [$21c48, original module m21c48]
  * called from: EclProtection, EclTreasure
  */
-void FUN_21c48(UBYTE *p1)
+void MakeRandomScroll(UBYTE *p1)
 
 {
   UBYTE bVar1;
@@ -53,10 +53,10 @@ void FUN_21c48(UBYTE *p1)
 }
 
 /*
- * FUN_21cda   [$21cda, original module m21c48]
- * called from: FUN_20ae0
+ * EclWriteCharVar   [$21cda, original module m21c48]
+ * called from: EclWriteVar
  */
-void FUN_21cda(WORD p1,WORD p2)
+void EclWriteCharVar(WORD p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -102,7 +102,7 @@ void FUN_21cda(WORD p1,WORD p2)
 
 /*
  * KnockOut   [$21e06, original module m21c48]
- * called from: CheckOldAge, DrainLevels, FUN_22822, FUN_243fc, FUN_247b8, FUN_2529a, FUN_2535a, FUN_25990 ...
+ * called from: CheckOldAge, DispelEvilEffect, DrainLevels, EffectVorpalWeapon, FUN_22822, FUN_2535a, FUN_25990, MonsterRayAttack ...
  */
 void KnockOut(Player *p1,WORD p2,LONG p3)
 
@@ -115,13 +115,13 @@ void KnockOut(Player *p1,WORD p2,LONG p3)
     p1->status = (UBYTE)p2;
     p1->active = 0;
     p1->hp = 0;
-    FUN_230fc(p1);
+    DropEffects(p1);
     TriggerEvent(0xd,(UBYTE *)&p1);
     if (p1->active == 0) {
       CombatantFalls(p1);
     }
     WaitShort();
-    FUN_29ca6();
+    ClearMessageArea();
     if (GameMode != 5) {
       ShowPartyList(CurrentPlayer);
     }
@@ -131,7 +131,7 @@ void KnockOut(Player *p1,WORD p2,LONG p3)
 
 /*
  * RemoveEffect   [$21e98, original module m21c48]
- * called from: ApplySpellEffect, CampFix, ConfusionEffect, CureEffect, FUN_127fa, FUN_230be, FUN_230fc, FUN_233ac ...
+ * called from: ApplyItemSpecial, ApplySpellEffect, CampFix, CheckCombatOutcome, ConfusionEffect, CureEffect, DispelEvilEffect, DropEffects ...
  */
 void RemoveEffect(Player *p1,WORD p2,Player *p3)
 
@@ -158,14 +158,14 @@ void RemoveEffect(Player *p1,WORD p2,Player *p3)
     }
     PoolFree((LONG)p3,10,(UBYTE *)&DAT_775a2);
     if ((BYTE)p2 == 0xe) {
-      FUN_233ac(p1,5);
+      RecomputeStat(p1,5);
     }
     if (((BYTE)p2 == 12) || ((BYTE)p2 == '&')) {
-      FUN_233ac(p1,0);
+      RecomputeStat(p1,0);
     }
     if ((BYTE)p2 == 'D') {
-      FUN_233ac(p1,1);
-      FUN_233ac(p1,2);
+      RecomputeStat(p1,1);
+      RecomputeStat(p1,2);
     }
   }
   return;
@@ -183,11 +183,11 @@ void FUN_21f76(UBYTE *p1)
   WORD sVar2;
   
   bVar1 = p1[0xca];
-  if ((bVar1 != 0) && ((DAT_77702 != '\0' || ((DAT_76ad2 & 8) != 0)))) {
-    bVar3 = FUN_2aad2((UWORD)DAT_758e2,0);
+  if ((bVar1 != 0) && ((DAT_77702 != '\0' || ((DamageType & 8) != 0)))) {
+    bVar3 = SpellCasterLevel((UWORD)CastingSpell,0);
     sVar2 = RollDice(1,100);
     if ((sVar2 <= (WORD)((UWORD)bVar1 + (0xb - (UWORD)bVar3) * 5)) &&
-       ((DAT_76ad0 = 0, DAT_77702 != '[' && (DAT_77702 != 'R')))) {
+       ((DamageAmount = 0, DAT_77702 != '[' && (DAT_77702 != 'R')))) {
       DAT_77702 = '\0';
     }
   }
@@ -263,7 +263,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
 
 /*
  * TriggerEvent   [$22176, original module m21c48]
- * called from: ApplySpellEffect, CanAttack, CombatMainLoop, CombatantTurn, DamagePlayer, FUN_14190, FUN_17f1c, FUN_18a0c ...
+ * called from: ApplySpellEffect, ApplySpellToTargets, AttackDamage, AttackRoll, CanAttack, CombatMainLoop, CombatantTurn, ComputeAttacksThisRound ...
  */
 void TriggerEvent(WORD p1,UBYTE *p2)
 

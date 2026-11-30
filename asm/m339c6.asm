@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_339c6
+	xdef	_CannotCarry
 	xdef	_ChooseSpell
-	xref	_FUN_33ad4
+	xref	_CyclePartyMember
 	xref	_ALV_701e6
 	xref	_ALV_70204
 	xref	_ALV_7022e
@@ -23,11 +23,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_339c6   [$339c6]
-; called from: $703fe, _FUN_3237a, _FUN_3f3a0
+; _CannotCarry   [$339c6]
+; called from: $703fe, _AddItemToPlayer, _TradeItem
 ; stack parameters: 4(sp) long, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_339c6:
+_CannotCarry:
 	movem.l	d2-d6/a2-a3,-(sp)
 	move.l	32(sp),d3
 	movea.l	38(sp),a3
@@ -109,7 +109,7 @@ _LAB_33a96:
 	mulu.w	d0,d5
 _LAB_33aae:
 	move.l	d3,-(sp)
-	jsr	_ALV_70204(a4)                     ; far call -> _FUN_29988
+	jsr	_ALV_70204(a4)                     ; far call -> _StrengthWeightAllowance
 	addi.w	#$5dc,d0
 	movea.l	d3,a0
 	movea.w	86(a0),a0
@@ -125,7 +125,7 @@ _LAB_33ac8:
 	movem.l	(sp)+,d2-d6/a2-a3
 	rts
 
-; _FUN_33ad4 [$33ad4-$33b64] is implemented in C (src/)
+; _CyclePartyMember [$33ad4-$33b64] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ChooseSpell   [$33b64]
@@ -189,7 +189,7 @@ _LAB_33bd4:
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7067e(a4)                     ; far call -> _FUN_45944
+	jsr	_ALV_7067e(a4)                     ; far call -> _BuildSpellList
 	movea.l	d5,a0
 	move.b	d0,(a0)
 	movea.l	d5,a0
@@ -209,7 +209,7 @@ _LAB_33bf4:
 _LAB_33c06:
 	bra.w	_LAB_33c0c
 _LAB_33c08:
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 _LAB_33c0c:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
@@ -236,7 +236,7 @@ _LAB_33c0c:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70678(a4)                     ; far call -> _FUN_450f2
+	jsr	_ALV_70678(a4)                     ; far call -> _SpellListMenu
 	move.b	d0,d2
 	lea	28(sp),sp
 	bra.w	_LAB_33c68

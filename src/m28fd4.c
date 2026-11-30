@@ -19,7 +19,7 @@ extern __far BYTE LAB_292c0[];
 
 /*
  * PrintArmorClass   [$28fd4, original module m28fd4]
- * called from: FUN_29122, PrintPartyRow, ShowCombatStats, ShowPartyList
+ * called from: PrintPartyRow, ShowCombatStats, ShowCombatantPanel, ShowPartyList
  */
 void PrintArmorClass(Player *p1,WORD p2,WORD p3)
 
@@ -46,7 +46,7 @@ void PrintArmorClass(Player *p1,WORD p2,WORD p3)
 
 /*
  * PrintHitPoints   [$2906e, original module m28fd4]
- * called from: FUN_29122, FUN_3b3b8, PrintPartyRow, ShowCombatStats, ShowPartyList
+ * called from: DrawModifyField, PrintPartyRow, ShowCombatStats, ShowCombatantPanel, ShowPartyList
  */
 void PrintHitPoints(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -79,10 +79,10 @@ void PrintHitPoints(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_29122   [$29122, original module m28fd4]
- * called from: AimCursor, AttackTarget, BeginCasting, BreathLightning, BreathPoison, CloudCoughing, CombatAttacks, CombatantTurn ...
+ * ShowCombatantPanel   [$29122, original module m28fd4]
+ * called from: AiReadyBestWeapon, AimCursor, AimMenu, AttackTarget, BeginCasting, BreathLightning, BreathPoison, BreathWeapon ...
  */
-void FUN_29122(Player *p1)
+void ShowCombatantPanel(Player *p1)
 
 {
   UBYTE bVar1;
@@ -106,7 +106,7 @@ void FUN_29122(Player *p1)
       PrintAt(0x17,bVar1 + 1,0xf,0,*(LONG *)(&DAT_7325e + (LONG)(WORD)(BYTE)p1->status * 4));
     }
     else {
-      cVar2 = FUN_292ca(p1);
+      cVar2 = IsHelpless(p1);
       if (cVar2 == '\0') {
         if (p1->turn->spell != 0) {
           PrintAt(0x17,bVar1 + 1,0xf,0,(LONG)LAB_292c0 /* "(Casting)" */);

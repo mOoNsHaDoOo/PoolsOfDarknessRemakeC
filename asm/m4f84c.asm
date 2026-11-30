@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_TryLoadFile
-	xref	_FUN_4e376
+	xref	_Beep
 	xref	_AskForDisk
-	xref	_FUN_4f784
-	xref	_FUN_4f7b0
+	xref	_ReadFileToEnd
+	xref	_BuildDiskPath
 	xref	_LoadFromDisk
 	xref	_FileOpenOld
 	xref	_FileDelete
-	xref	_FUN_55c74
+	xref	_IsLowerCase
 	xref	_FileOpenNew
 	xref	_FileClose
-	xref	_FUN_56b36
+	xref	_IsVolumeMounted
 	xref	_ALV_70870
 	xref	_ALV_709a2
 	xref	_ALV_70a4a
@@ -27,7 +27,7 @@
 
 ;----------------------------------------------------------------------
 ; _TryLoadFile   [$4f84c]
-; called from: $708de, _FUN_283de, _FUN_351ea, _FUN_35790, _FUN_3643e, _FUN_3fc3e, _LoadFromDisk
+; called from: $708de, _DeleteCharacterFile, _DeleteCharacterMenu, _LoadFromDisk, _LoadMusicData, _RetryFileAccess, _SaveCharacter
 ; stack parameters: 4(sp) byte, 6(sp) long, 10(sp) word, 12(sp) ptr
 ;----------------------------------------------------------------------
 _TryLoadFile:
@@ -47,7 +47,7 @@ _LAB_4f872:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_55c74
+	jsr	_IsLowerCase
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_4f894
@@ -55,7 +55,7 @@ _LAB_4f872:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a56(a4)                     ; far call -> _FUN_55d04
+	jsr	_ALV_70a56(a4)                     ; far call -> _ToUpperCase
 	move.b	d0,d2
 	addq.w	#2,sp
 	bra.w	_LAB_4f896
@@ -70,7 +70,7 @@ _LAB_4f8a0:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a4a(a4)                     ; far call -> _FUN_55c96
+	jsr	_ALV_70a4a(a4)                     ; far call -> _IsUpperCase
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_4f8bc
@@ -83,7 +83,7 @@ _LAB_4f8bc:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)                     ; far call -> _FUN_55ce2
+	jsr	_ALV_70a50(a4)                     ; far call -> _IsDigitChar
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_4f8d8
@@ -116,7 +116,7 @@ _LAB_4f8f6:
 	ext.w	d0
 	move.w	d0,-(sp)
 	pea	-79(a5)
-	jsr	_FUN_4f7b0
+	jsr	_BuildDiskPath
 	cmpi.w	#4,d5
 	lea	12(sp),sp
 	beq.w	_LAB_4f934
@@ -175,7 +175,7 @@ _LAB_4f97e:
 _LAB_4f996:
 	tst.w	d5
 	beq.w	_LAB_4f9b0
-	pea	_FUN_4f784
+	pea	_ReadFileToEnd
 	clr.w	-(sp)
 	pea	_LAB_4fa60(pc)
 	move.w	#$53,-(sp)
@@ -206,8 +206,8 @@ _LAB_4f9d6:
 	move.w	d0,-(sp)
 	move.w	#2,-(sp)
 	jsr	_AskForDisk
-	jsr	_FUN_4e376
-	jsr	_ALV_70870(a4)                     ; far call -> _FUN_4e2f2
+	jsr	_Beep
+	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
 	clr.l	-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
@@ -240,7 +240,7 @@ _LAB_4fa22:
 	cmpi.w	#2,0(a0,d0.l)
 	bne.w	_LAB_4fa54
 	pea	_LAB_4fa69(pc)
-	jsr	_FUN_56b36
+	jsr	_IsVolumeMounted
 	cmpi.w	#1,d0
 	addq.w	#4,sp
 	bge.w	_LAB_4fa54

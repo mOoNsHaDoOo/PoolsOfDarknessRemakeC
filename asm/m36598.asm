@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _ReadMonsterRecord   [$36598]
-; called from: $70440, _FUN_36856, _LoadMonster
+; called from: $70440, _AddNpcToParty, _LoadMonster
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
 _ReadMonsterRecord:

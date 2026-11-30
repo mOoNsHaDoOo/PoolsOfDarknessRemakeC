@@ -9,7 +9,7 @@
 	xref	_GuardAttacks
 	xref	_CombatStep
 	xref	_CombatAttacks
-	xref	_FUN_1895c
+	xref	_CombatFlee
 
 	section	text,code
 
@@ -19,7 +19,7 @@
 
 ; _CombatAttacks [$185cc-$1895c] is implemented in C (src/)
 
-; _FUN_1895c [$1895c-$189f0] is implemented in C (src/)
+; _CombatFlee [$1895c-$189f0] is implemented in C (src/)
 _LAB_189f0:
 	dc.b	'Got Away',0
 _LAB_189f9:

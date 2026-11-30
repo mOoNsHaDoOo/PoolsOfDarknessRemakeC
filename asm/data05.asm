@@ -60,7 +60,7 @@
 	xref	_CombatantY
 	xref	_CombatantSize
 	xref	_CombatantIndex
-	xref	_FUN_4964e
+	xref	_ProbeCombatStep
 	xref	_CombatantFalls
 	xref	_PlaceCombatant
 	xref	_SetCombatantFrame
@@ -77,37 +77,37 @@
 	xref	_LoadWallSet
 	xref	_LoadAreaMap
 	xref	_ComputeSpellSlots
-	xref	_FUN_4c210
-	xref	_FUN_4c462
+	xref	_UpdateClassAbilities
+	xref	_ComputeClericSpells
 	xref	_ComputeSavingThrows
-	xref	_FUN_4c7b6
-	xref	_FUN_4ca76
-	xref	_FUN_4ceea
+	xref	_ComputeThiefSkills
+	xref	_DualClassMenu
+	xref	_HumanFormerClass
 	xref	_DualClassLevel
-	xref	_FUN_4cfd6
+	xref	_IsHuman
 	xref	_FormerClassActive
 	xref	_ClassLevel
 	xref	_ExperienceForLevel
 	xref	_TrainCharacter
-	xref	_FUN_4d9b6
+	xref	_FreeVaultItems
 	xref	_FUN_4da50
 	xref	_FUN_4da58
-	xref	_FUN_4da5e
-	xref	_FUN_4db74
+	xref	_WriteVault
+	xref	_ReadVault
 	xref	_VaultMenu
-	xref	_FUN_4df80
-	xref	_FUN_4dff4
-	xref	_FUN_4e02e
+	xref	_DrawPlainFrame
+	xref	_DrawCharacterFrame
+	xref	_DrawExploreFrame
 	xref	_FUN_4e05c
-	xref	_FUN_4e06c
-	xref	_FUN_4e082
+	xref	_DrawMemorizeFrame
+	xref	_DrawCombatFrame
 	xref	_FUN_4e10a
-	xref	_FUN_4e120
+	xref	_ShowGenFrame
 	xref	_LoadFrame
-	xref	_FUN_4e220
-	xref	_FUN_4e276
-	xref	_FUN_4e29c
-	xref	_FUN_4e2be
+	xref	_InitSystem
+	xref	_ShutdownSystem
+	xref	_InputPending
+	xref	_FlushInput
 
 	section	__MERGED,data
 _ALV_70708:
@@ -135,7 +135,7 @@ _ALV_70744:
 _ALV_7074a:
 	jmp	_CombatantIndex
 _ALV_70750:
-	jmp	_FUN_4964e
+	jmp	_ProbeCombatStep
 _ALV_70756:
 	jmp	_CombatantFalls
 _ALV_7075c:
@@ -169,21 +169,21 @@ _ALV_707aa:
 _ALV_707b0:
 	jmp	_ComputeSpellSlots
 _ALV_707b6:
-	jmp	_FUN_4c210
+	jmp	_UpdateClassAbilities
 _ALV_707bc:
-	jmp	_FUN_4c462
+	jmp	_ComputeClericSpells
 _ALV_707c2:
 	jmp	_ComputeSavingThrows
 _ALV_707c8:
-	jmp	_FUN_4c7b6
+	jmp	_ComputeThiefSkills
 _ALV_707ce:
-	jmp	_FUN_4ca76
+	jmp	_DualClassMenu
 _ALV_707d4:
-	jmp	_FUN_4ceea
+	jmp	_HumanFormerClass
 _ALV_707da:
 	jmp	_DualClassLevel
 _ALV_707e0:
-	jmp	_FUN_4cfd6
+	jmp	_IsHuman
 _ALV_707e6:
 	jmp	_FormerClassActive
 _ALV_707ec:
@@ -193,42 +193,42 @@ _ALV_707f2:
 _ALV_707f8:
 	jmp	_TrainCharacter
 _ALV_707fe:
-	jmp	_FUN_4d9b6
+	jmp	_FreeVaultItems
 _ALV_70804:
 	jmp	_FUN_4da50
 _ALV_7080a:
 	jmp	_FUN_4da58
 _ALV_70810:
-	jmp	_FUN_4da5e
+	jmp	_WriteVault
 _ALV_70816:
-	jmp	_FUN_4db74
+	jmp	_ReadVault
 _ALV_7081c:
 	jmp	_VaultMenu
 _ALV_70822:
-	jmp	_FUN_4df80
+	jmp	_DrawPlainFrame
 _ALV_70828:
-	jmp	_FUN_4dff4
+	jmp	_DrawCharacterFrame
 _ALV_7082e:
-	jmp	_FUN_4e02e
+	jmp	_DrawExploreFrame
 _ALV_70834:
 	jmp	_FUN_4e05c
 _ALV_7083a:
-	jmp	_FUN_4e06c
+	jmp	_DrawMemorizeFrame
 _ALV_70840:
-	jmp	_FUN_4e082
+	jmp	_DrawCombatFrame
 _ALV_70846:
 	jmp	_FUN_4e10a
 _ALV_7084c:
-	jmp	_FUN_4e120
+	jmp	_ShowGenFrame
 _ALV_70852:
 	jmp	_LoadFrame
 _ALV_70858:
-	jmp	_FUN_4e220
+	jmp	_InitSystem
 _ALV_7085e:
-	jmp	_FUN_4e276
+	jmp	_ShutdownSystem
 _ALV_70864:
-	jmp	_FUN_4e29c
+	jmp	_InputPending
 _ALV_7086a:
-	jmp	_FUN_4e2be
+	jmp	_FlushInput
 
 	end

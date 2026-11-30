@@ -49,11 +49,11 @@
 	xdef	_ALV_70432
 	xref	_FUN_2b982
 	xref	_FUN_2b99a
-	xref	_FUN_2ba3c
+	xref	_PercentChance
 	xref	_FreePicture
 	xref	_SetPictureGroup
 	xref	_LoadPicture
-	xref	_FUN_2c2f0
+	xref	_LoadFrameLibrary
 	xref	_FUN_2c418
 	xref	_FUN_2c42e
 	xref	_FUN_2c462
@@ -65,7 +65,7 @@
 	xref	_SetCurrentPicture
 	xref	_UpdateScreen
 	xref	_FUN_2c7e4
-	xref	_FUN_2c804
+	xref	_CopyGlibEntry
 	xref	_FUN_2c900
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
@@ -76,7 +76,7 @@
 	xref	_PrintAt
 	xref	_PrintTextBox
 	xref	_FUN_2d0e4
-	xref	_FUN_2d128
+	xref	_InputTextLine
 	xref	_ShowMessageLine
 	xref	_FUN_2d49e
 	xref	_WaitShort
@@ -85,28 +85,28 @@
 	xref	_ClearTextArea
 	xref	_PadLeft
 	xref	_FUN_2ddc0
-	xref	_FUN_301e4
+	xref	_AdventureLoop
 	xref	_PlayTitleIntro
 	xref	_ShowCharacterSheet
 	xref	_ShowMoney
 	xref	_ShowCombatStats
-	xref	_FUN_312d2
+	xref	_PrintAbilityScore
 	xref	_CharacterViewMenu
 	xref	_DropItemToVault
-	xref	_FUN_3212a
+	xref	_ToggleReadyItem
 	xref	_FUN_32616
-	xref	_FUN_3264e
+	xref	_JoinItems
 	xref	_ChooseCoinType
-	xref	_FUN_339c6
-	xref	_FUN_33ad4
+	xref	_CannotCarry
+	xref	_CyclePartyMember
 	xref	_ChooseSpell
 	xref	_FUN_34060
 	xref	_FUN_3406a
-	xref	_FUN_3430c
-	xref	_FUN_35516
-	xref	_FUN_355c2
-	xref	_FUN_35790
-	xref	_FUN_362b6
+	xref	_AdjustLevelHitPoints
+	xref	_ListCharacterFiles
+	xref	_LoadCharacterIcon
+	xref	_DeleteCharacterFile
+	xref	_LoadCharacter
 
 	section	__MERGED,data
 _ALV_702d0:
@@ -114,7 +114,7 @@ _ALV_702d0:
 _ALV_702d6:
 	jmp	_FUN_2b99a
 _ALV_702dc:
-	jmp	_FUN_2ba3c
+	jmp	_PercentChance
 _ALV_702e2:
 	jmp	_FreePicture
 _ALV_702e8:
@@ -122,7 +122,7 @@ _ALV_702e8:
 _ALV_702ee:
 	jmp	_LoadPicture
 _ALV_702f4:
-	jmp	_FUN_2c2f0
+	jmp	_LoadFrameLibrary
 _ALV_702fa:
 	jmp	_FUN_2c418
 _ALV_70300:
@@ -146,7 +146,7 @@ _ALV_70330:
 _ALV_70336:
 	jmp	_FUN_2c7e4
 _ALV_7033c:
-	jmp	_FUN_2c804
+	jmp	_CopyGlibEntry
 _ALV_70342:
 	jmp	_FUN_2c900
 _ALV_70348:
@@ -168,7 +168,7 @@ _ALV_70372:
 _ALV_70378:
 	jmp	_FUN_2d0e4
 _ALV_7037e:
-	jmp	_FUN_2d128
+	jmp	_InputTextLine
 _ALV_70384:
 	jmp	_ShowMessageLine
 _ALV_7038a:
@@ -186,7 +186,7 @@ _ALV_703a8:
 _ALV_703ae:
 	jmp	_FUN_2ddc0
 _ALV_703b4:
-	jmp	_FUN_301e4
+	jmp	_AdventureLoop
 _ALV_703ba:
 	jmp	_PlayTitleIntro
 _ALV_703c0:
@@ -196,23 +196,23 @@ _ALV_703c6:
 _ALV_703cc:
 	jmp	_ShowCombatStats
 _ALV_703d2:
-	jmp	_FUN_312d2
+	jmp	_PrintAbilityScore
 _ALV_703d8:
 	jmp	_CharacterViewMenu
 _ALV_703de:
 	jmp	_DropItemToVault
 _ALV_703e4:
-	jmp	_FUN_3212a
+	jmp	_ToggleReadyItem
 _ALV_703ea:
 	jmp	_FUN_32616
 _ALV_703f0:
-	jmp	_FUN_3264e
+	jmp	_JoinItems
 _ALV_703f6:
 	jmp	_ChooseCoinType
 _ALV_703fc:
-	jmp	_FUN_339c6
+	jmp	_CannotCarry
 _ALV_70402:
-	jmp	_FUN_33ad4
+	jmp	_CyclePartyMember
 _ALV_70408:
 	jmp	_ChooseSpell
 _ALV_7040e:
@@ -220,14 +220,14 @@ _ALV_7040e:
 _ALV_70414:
 	jmp	_FUN_3406a
 _ALV_7041a:
-	jmp	_FUN_3430c
+	jmp	_AdjustLevelHitPoints
 _ALV_70420:
-	jmp	_FUN_35516
+	jmp	_ListCharacterFiles
 _ALV_70426:
-	jmp	_FUN_355c2
+	jmp	_LoadCharacterIcon
 _ALV_7042c:
-	jmp	_FUN_35790
+	jmp	_DeleteCharacterFile
 _ALV_70432:
-	jmp	_FUN_362b6
+	jmp	_LoadCharacter
 
 	end

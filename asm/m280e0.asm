@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_AddCharacterMenu
-	xref	_FUN_280e0
+	xref	_IsNameInParty
 	xref	_ALV_7021c
 	xref	_ALV_703a2
 	xref	_ALV_70420
@@ -33,7 +33,7 @@
 
 	section	text,code
 
-; _FUN_280e0 [$280e0-$28112] is implemented in C (src/)
+; _IsNameInParty [$280e0-$28112] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AddCharacterMenu   [$28112]
@@ -91,7 +91,7 @@ _LAB_2818e:
 	clr.w	-(sp)
 	pea	-8(a5)
 	pea	-4(a5)
-	jsr	_ALV_70420(a4)                     ; far call -> _FUN_35516
+	jsr	_ALV_70420(a4)                     ; far call -> _ListCharacterFiles
 	tst.l	-4(a5)
 	lea	10(sp),sp
 	beq.w	_LAB_283b6
@@ -103,7 +103,7 @@ _LAB_281b8:
 	tst.l	-12(a5)
 	beq.w	_LAB_281f2
 	move.l	-12(a5),-(sp)
-	jsr	_FUN_280e0
+	jsr	_IsNameInParty
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_281e6
@@ -155,13 +155,13 @@ _LAB_28246:
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.l	-8(a5),-(sp)
 	move.w	-18(a5),-(sp)
-	jsr	_ALV_704bc(a4)                     ; far call -> _FUN_381a2
+	jsr	_ALV_704bc(a4)                     ; far call -> _MenuEntryAt
 	movea.l	d0,a3
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	move.l	-16(a5),-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_70432(a4)                     ; far call -> _FUN_362b6
+	jsr	_ALV_70432(a4)                     ; far call -> _LoadCharacter
 	move.l	-12(a5),-(sp)
 	pea	_LAB_283bf(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
@@ -178,7 +178,7 @@ _LAB_28246:
 	move.l	-16(a5),-(sp)
 	jsr	_ALV_70456(a4)                     ; far call -> _AddToParty
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	addq.w	#6,sp
 	bra.w	_LAB_2838e
 _LAB_282c8:
@@ -229,7 +229,7 @@ _LAB_2833c:
 	move.l	-16(a5),-(sp)
 	jsr	_ALV_70456(a4)                     ; far call -> _AddToParty
 	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
+	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
 	movea.l	-16(a5),a0
 	move.b	147(a0),d0
 	andi.b	#$80,d0

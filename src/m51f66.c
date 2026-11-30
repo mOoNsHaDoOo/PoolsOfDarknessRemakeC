@@ -12,31 +12,31 @@ extern __far BYTE LAB_51fa0[];
 extern __far BYTE LAB_520b2[];
 
 /*
- * FUN_51f66   [$51f66, original module m51f66]
+ * LoadTextLibrary   [$51f66, original module m51f66]
  */
-void FUN_51f66(WORD p1,LONG p2,WORD p3)
+void LoadTextLibrary(WORD p1,LONG p2,WORD p3)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   strcpy((LONG)auStack_53,p2);
-  FUN_56768(auStack_53,(LONG)LAB_51fa0 /* "BTX" */,0);
-  FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
+  SetFileExtension(auStack_53,(LONG)LAB_51fa0 /* "BTX" */,0);
+  LoadGlibFile((WORD)(BYTE)p1,(LONG)auStack_53,p3);
   return;
 }
 
 /*
- * FUN_52024   [$52024, original module m51f66]
- * called from: FUN_52066
+ * ReadGlibItemCallback   [$52024, original module m51f66]
+ * called from: LoadGlibItem
  */
-WORD FUN_52024(WORD p1)
+WORD ReadGlibItemCallback(WORD p1)
 
 {
   LONG lVar1;
   WORD sVar2;
   BYTE cVar3;
   
-  lVar1 = FUN_51e4e(p1,DAT_75592);
+  lVar1 = GlibFileSeekItem(p1,DAT_75592);
   DAT_75590 = (WORD)lVar1;
   if (0 < DAT_75590) {
     sVar2 = FileRead(p1,DAT_75594,DAT_75590);
@@ -51,9 +51,9 @@ L_5205e:
 }
 
 /*
- * FUN_52066   [$52066, original module m51f66]
+ * LoadGlibItem   [$52066, original module m51f66]
  */
-WORD FUN_52066(WORD p1,LONG p2,WORD p3,LONG p4)
+WORD LoadGlibItem(WORD p1,LONG p2,WORD p3,LONG p4)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
@@ -61,7 +61,7 @@ WORD FUN_52066(WORD p1,LONG p2,WORD p3,LONG p4)
   DAT_75592 = p3;
   DAT_75594 = p4;
   strcpy((LONG)auStack_53,p2);
-  FUN_56768(auStack_53,(LONG)LAB_520b2 /* "GLB" */,0);
-  LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,FUN_52024);
+  SetFileExtension(auStack_53,(LONG)LAB_520b2 /* "GLB" */,0);
+  LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,ReadGlibItemCallback);
   return DAT_75590;
 }

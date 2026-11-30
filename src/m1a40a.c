@@ -8,10 +8,10 @@
 extern volatile LONG Combatants;
 
 /*
- * FUN_1a40a   [$1a40a, original module m1a40a]
+ * AimSelectTarget   [$1a40a, original module m1a40a]
  * called from: AimCursor
  */
-void FUN_1a40a(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
+void AimSelectTarget(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
 
 {
   BYTE cVar1;
@@ -19,7 +19,7 @@ void FUN_1a40a(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
   
   local_8 = (Player *)0x0;
   *(UBYTE *)p4 = 1;
-  if (((BYTE)p3 == 1) && (cVar1 = FUN_1a1f4(p1,p2), cVar1 == '\0')) {
+  if (((BYTE)p3 == 1) && (cVar1 = ConfirmAttack(p1,p2), cVar1 == '\0')) {
     *(UBYTE *)p4 = 0;
   }
   if (*(BYTE *)p4 == '\0') {
@@ -35,9 +35,9 @@ void FUN_1a40a(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
     CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,3,8);
     if ((BYTE)p3 == 1) {
       RecordAttack(p1,p2);
-      cVar1 = FUN_2b0b0(p1);
-      if ((((cVar1 != '\0') && (cVar1 = FUN_2b132(p1,(UBYTE *)&local_8), cVar1 != '\0')) &&
-          (cVar1 = FUN_2b0e6(p1), cVar1 != '\0')) && (cVar1 = FUN_2a994(p1,p2), cVar1 == 1)) {
+      cVar1 = HasRangedWeapon(p1);
+      if ((((cVar1 != '\0') && (cVar1 = GetAmmunition(p1,(UBYTE *)&local_8), cVar1 != '\0')) &&
+          (cVar1 = FUN_2b0e6(p1), cVar1 != '\0')) && (cVar1 = CombatantDistance(p1,p2), cVar1 == 1)) {
         local_8 = (Player *)0x0;
       }
       AttackTarget(p1,p2,0,local_8,p4);

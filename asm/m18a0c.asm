@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_18afe
+	xdef	_HalfRound
 	xdef	_LAB_18e06
 	xdef	_LAB_18e1d
-	xref	_FUN_18a0c
+	xref	_ComputeAttacksThisRound
 	xref	_CanAttack
 	xref	_TurnUndead
 	xref	_ALV_705a0
@@ -15,20 +15,20 @@
 
 	section	text,code
 
-; _FUN_18a0c [$18a0c-$18afe] is implemented in C (src/)
+; _ComputeAttacksThisRound [$18a0c-$18afe] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_18afe   [$18afe]
-; called from: _FUN_18a0c, _PrepareCombatTurn
+; _HalfRound   [$18afe]
+; called from: _ComputeAttacksThisRound, _PrepareCombatTurn
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_18afe:
+_HalfRound:
 	movem.l	d2-d3,-(sp)
 	move.b	13(sp),d2
 	moveq	#0,d0
 	move.b	_DAT_75e21(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705a0(a4)                     ; far call -> _FUN_3d4be
+	jsr	_ALV_705a0(a4)                     ; far call -> _IsOdd
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_18b1a

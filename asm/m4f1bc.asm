@@ -4,23 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4f1bc
+	xdef	_LoadSongLibrary
 	xdef	_LAB_4f22a
-	xref	_FUN_4f100
-	xref	_FUN_4f206
-	xref	_FUN_4f3b6
+	xref	_ReadMusicFile
+	xref	_AllocMusicBuffer
+	xref	_MusicTick
 	xref	_ALV_708e2
 	xref	_ALV_70aaa
 	xref	_ALV_70be8
-	xref	_DAT_77de4
+	xref	_MusicTickHook
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_4f1bc (unreferenced)   [$4f1bc]
+; _LoadSongLibrary (unreferenced)   [$4f1bc]
 ; stack parameters: 4(sp) byte, 6(sp) long
 ;----------------------------------------------------------------------
-_FUN_4f1bc:
+_LoadSongLibrary:
 	link.w	a5,#$ffb0
 	move.l	10(a5),-(sp)
 	pea	-79(a5)
@@ -28,23 +28,23 @@ _FUN_4f1bc:
 	move.w	#1,-(sp)
 	pea	_LAB_4f202(pc)
 	pea	-79(a5)
-	jsr	_ALV_70aaa(a4)                     ; far call -> _FUN_56768
-	pea	_FUN_4f100
+	jsr	_ALV_70aaa(a4)                     ; far call -> _SetFileExtension
+	pea	_ReadMusicFile
 	clr.w	-(sp)
 	pea	-79(a5)
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
-	lea	_FUN_4f3b6,a0
-	move.l	a0,_DAT_77de4(a4)
+	lea	_MusicTick,a0
+	move.l	a0,_MusicTickHook(a4)
 	lea	30(sp),sp
 	unlk	a5
 	rts
 _LAB_4f202:
 	dc.b	$73,$6c,$62,$00
 
-; _FUN_4f206 [$4f206-$4f22a] is implemented in C (src/)
+; _AllocMusicBuffer [$4f206-$4f22a] is implemented in C (src/)
 _LAB_4f22a:
 	dc.b	'Insufficient memory in MLoad'
 	dc.b	$0a,$00

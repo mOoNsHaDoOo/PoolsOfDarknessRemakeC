@@ -19,10 +19,10 @@ extern __far BYTE LAB_18e06[];
 extern __far BYTE LAB_18e1d[];
 
 /*
- * FUN_18a0c   [$18a0c, original module m18a0c]
- * called from: FUN_17710, PlayerCombatTurn, PrepareCombatTurn
+ * ComputeAttacksThisRound   [$18a0c, original module m18a0c]
+ * called from: AiReadyBestWeapon, PlayerCombatTurn, PrepareCombatTurn
  */
-void FUN_18a0c(Player *p1)
+void ComputeAttacksThisRound(Player *p1)
 
 {
   UBYTE bVar1;
@@ -35,8 +35,8 @@ void FUN_18a0c(Player *p1)
   bVar2 = false;
   bVar1 = p1->attacks[0];
   p1->attacks[0] = p1->attacks_base[0];
-  cVar3 = FUN_2b0b0(p1);
-  if ((cVar3 == '\0') || (cVar3 = FUN_2b132(p1,(UBYTE *)&local_8), cVar3 == '\0')) {
+  cVar3 = HasRangedWeapon(p1);
+  if ((cVar3 == '\0') || (cVar3 = GetAmmunition(p1,(UBYTE *)&local_8), cVar3 == '\0')) {
     DAT_76acd = p1->attacks[0];
   }
   else {
@@ -48,7 +48,7 @@ void FUN_18a0c(Player *p1)
   }
   DAT_76ace = 0;
   TriggerEvent(0x12,(UBYTE *)&p1);
-  bVar4 = FUN_18afe((UWORD)DAT_76acd);
+  bVar4 = HalfRound((UWORD)DAT_76acd);
   if ((bVar2) && (local_8 != 0)) {
     bVar5 = 1;
     if ((local_8 != 0) && (1 < *(UBYTE *)(local_8 + 0x3a))) {
@@ -69,7 +69,7 @@ void FUN_18a0c(Player *p1)
 
 /*
  * CanAttack   [$18b30, original module m18a0c]
- * called from: AiPickTarget, CombatAttacks, FUN_1ac50, MonsterTurn, TargetMenu
+ * called from: AiPickTarget, BuildAimTargetList, CombatAttacks, MonsterTurn, TargetMenu
  */
 BYTE CanAttack(Player *p1,Player *p2,WORD p3)
 
@@ -153,7 +153,7 @@ void TurnUndead(Player *p1)
     cVar4 -= GameVars->unk_00f;
   }
   cVar7 = -1;
-  while ((cVar6 = FUN_18e30(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar6 != '\0' &&
+  while ((cVar6 = FindUndead(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar6 != '\0' &&
          (cVar7 != '\0'))) {
     cVar6 = (&DAT_70d96)[(LONG)(WORD)cVar4 + (LONG)((BYTE)(*(Player * *)((UBYTE *)frame_ + 4))->unk_05a + -1) * 0xb];
     if (cVar7 == -1) {
@@ -174,7 +174,7 @@ void TurnUndead(Player *p1)
       bVar1 = true;
       SetCombatantFrame((*(Player * *)((UBYTE *)frame_ + 4)),3,0);
       DAT_75e26 = 1;
-      FUN_29122((*(Player * *)((UBYTE *)frame_ + 4)));
+      ShowCombatantPanel((*(Player * *)((UBYTE *)frame_ + 4)));
       if (cVar6 < 1) {
         PlayerMessage((*(Player * *)((UBYTE *)frame_ + 4)),"Is destroyed",10,0);
         CombatantFalls((*(Player * *)((UBYTE *)frame_ + 4)));
@@ -182,7 +182,7 @@ void TurnUndead(Player *p1)
         (*(Player * *)((UBYTE *)frame_ + 4))->active = 0;
       }
       else {
-        FUN_23026((*(Player * *)((UBYTE *)frame_ + 4)),3,(LONG)LAB_18e06 /* "is turned" */);
+        LeaveCombat((*(Player * *)((UBYTE *)frame_ + 4)),3,(LONG)LAB_18e06 /* "is turned" */);
       }
       if (cVar9 != '\0') {
         cVar9 = cVar9 + -1;
@@ -192,7 +192,7 @@ void TurnUndead(Player *p1)
         cVar8 = cVar7;
       }
       cVar7 = cVar8;
-      FUN_29ca6();
+      ClearMessageArea();
     }
   }
   if (!bVar1) {
@@ -200,6 +200,6 @@ void TurnUndead(Player *p1)
   }
   CountCombatSides();
   DAT_76ad5 = ResetCombatTurn(p1);
-  FUN_29ca6();
+  ClearMessageArea();
   return;
 }

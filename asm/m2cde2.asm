@@ -7,10 +7,10 @@
 	xdef	_PrintTextBox
 	xdef	_LAB_2d122
 	xref	_FUN_2cd42
-	xref	_FUN_2cdc0
+	xref	_IsPunctuation
 	xref	_FUN_2d0e4
 	xref	_ClearTextArea
-	xref	_FUN_2d730
+	xref	_PressButtonToContinue
 	xref	_ALV_70330
 	xref	_ALV_704c2
 	xref	_ALV_70588
@@ -107,7 +107,7 @@ _LAB_2ceaa:
 	move.b	0(a2,d2.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2cdc0
+	jsr	_IsPunctuation
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_2cec4
@@ -119,7 +119,7 @@ _LAB_2cec4:
 	move.b	0(a2,d2.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2cdc0
+	jsr	_IsPunctuation
 	tst.b	d0
 	addq.w	#2,sp
 	bne.w	_LAB_2cee6
@@ -138,7 +138,7 @@ _LAB_2ceee:
 	move.b	1(a2,d2.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2cdc0
+	jsr	_IsPunctuation
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_2cf0c
@@ -199,7 +199,7 @@ _LAB_2cf46:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
 	addq.w	#2,sp
 _LAB_2cf9e:
 	addq.w	#1,d3
@@ -224,7 +224,7 @@ _LAB_2cfbe:
 	move.b	d7,_DAT_7759f(a4)
 	move.b	35(sp),_DAT_76ad4(a4)
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	jsr	_FUN_2d730
+	jsr	_PressButtonToContinue
 	moveq	#0,d0
 	move.b	39(sp),d0
 	move.w	d0,-(sp)
@@ -271,7 +271,7 @@ _LAB_2d006:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
 	addq.w	#2,sp
 _LAB_2d05e:
 	addq.w	#1,d3
@@ -311,7 +311,7 @@ _LAB_2d068:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
 	addq.w	#2,sp
 _LAB_2d0c0:
 	addq.w	#1,d3

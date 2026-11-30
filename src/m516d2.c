@@ -7,28 +7,28 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile WORD DAT_752ac;
 extern volatile WORD DAT_752ae;
-extern volatile WORD DAT_752ba;
 extern volatile UBYTE DAT_752bc;
 extern __far BYTE LAB_51914[];
 extern __far BYTE LAB_5192e[];
+extern volatile WORD ResourceGroupCount;
 extern volatile UBYTE ResourceIndex;
 
 /*
  * FUN_516d2   [$516d2, original module m516d2]
- * called from: FUN_514fc, FUN_516e8, ResourceShift
+ * called from: DeleteResourceGroup, ResizeResourceGroup, ResourceShift
  */
 void FUN_516d2(Player *p1,Player *p2,LONG p3)
 
 {
-  FUN_557aa(p1,p2,p3);
+  MoveMemLong(p1,p2,p3);
   return;
 }
 
 /*
- * FUN_51834   [$51834, original module m516d2]
- * called from: FUN_50d58, FUN_51194
+ * PurgeResourceGroup   [$51834, original module m516d2]
+ * called from: EnsureFarMemory, SetupResourceGroup
  */
-BYTE FUN_51834(WORD p1)
+BYTE PurgeResourceGroup(WORD p1)
 
 {
   WORD sVar1;
@@ -42,21 +42,21 @@ BYTE FUN_51834(WORD p1)
   }
   sVar1 = RandomBelow(3);
   if (sVar1 == 0) {
-    iVar2 = DAT_752ba;
+    iVar2 = ResourceGroupCount;
     while (iVar2 = iVar2 + -1, -1 < iVar2) {
-      sVar1 = FUN_56968(&ResourceIndex,0x30,(WORD)(BYTE)(&DAT_752bc)[iVar2]);
+      sVar1 = FindByteIndex(&ResourceIndex,0x30,(WORD)(BYTE)(&DAT_752bc)[iVar2]);
       if (0x2f < sVar1) {
-        FUN_516e8((WORD)(BYTE)(&DAT_752bc)[iVar2]);
+        DeleteResourceGroup((WORD)(BYTE)(&DAT_752bc)[iVar2]);
         return 1;
       }
     }
   }
   else {
-    iVar2 = DAT_752ba;
+    iVar2 = ResourceGroupCount;
     while (iVar2 = iVar2 + -1, -1 < iVar2) {
-      sVar1 = FUN_56968(&ResourceIndex,0x30,iVar2);
+      sVar1 = FindByteIndex(&ResourceIndex,0x30,iVar2);
       if (0x2f < sVar1) {
-        FUN_516e8(iVar2);
+        DeleteResourceGroup(iVar2);
         return 1;
       }
     }

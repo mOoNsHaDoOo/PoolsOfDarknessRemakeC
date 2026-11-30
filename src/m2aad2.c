@@ -30,7 +30,7 @@ extern volatile UBYTE PartyY;
 
 /*
  * RedrawScreen   [$2ac02, original module m2aad2]
- * called from: AltMenu, CampCastMenu, CampMenu, CharacterViewMenu, EclCombat, EclProgram, FUN_10ef6, FUN_20ae0 ...
+ * called from: AdventureLoop, AltMenu, CampCastMenu, CampMenu, CharacterViewMenu, ChooseSpellTargets, EclCampMenu, EclCombat ...
  */
 void RedrawScreen(void)
 
@@ -40,20 +40,20 @@ void RedrawScreen(void)
                     /* WARNING: Switch is manually overridden */
     switch((WORD)GameMode) {
     case 0:
-      FUN_4df80();
+      DrawPlainFrame();
       break;
     case 1:
       if (DAT_779bf != '\0') {
-        FUN_4e02e();
+        DrawExploreFrame();
       }
-      FUN_3d83a(3,3,1,0);
+      DrawPicFrame(3,3,1,0);
       ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       break;
     case 2:
-      FUN_4e02e();
-      FUN_3d8a4(&LAB_2ad26 /* "PIC" */,0x80,0,&DAT_77434);
-      FUN_3d83a(3,3,1,0);
+      DrawExploreFrame();
+      LoadPicFile(&LAB_2ad26 /* "PIC" */,0x80,0,&DAT_77434);
+      DrawPicFrame(3,3,1,0);
       ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       DAT_77433 = 1;
@@ -64,16 +64,16 @@ void RedrawScreen(void)
       }
       break;
     case 4:
-      FUN_4e02e();
+      DrawExploreFrame();
       RedrawView();
       ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       DAT_779c0 = 0;
       break;
     case 6:
-      FUN_4e02e();
-      FUN_3d8a4(&LAB_2ad2a /* "PIC" */,0x81,0,&DAT_77434);
-      FUN_3d83a(3,3,1,0);
+      DrawExploreFrame();
+      LoadPicFile(&LAB_2ad2a /* "PIC" */,0x81,0,&DAT_77434);
+      DrawPicFrame(3,3,1,0);
       ShowPartyList(CurrentPlayer);
       DAT_77433 = 1;
     }
@@ -83,7 +83,7 @@ void RedrawScreen(void)
 
 /*
  * ShowPositionLine   [$2ad2e, original module m2aad2]
- * called from: CampMenu, ComputeRestTime, DoMoveForward, EclClearBox, EclLoadFiles, ExploreMenu, FUN_12372, FUN_273d8 ...
+ * called from: CampFixParty, CampMenu, ComputeRestTime, DoMoveForward, EclClearBox, EclLoadFiles, ExploreMenu, GameMain ...
  */
 void ShowPositionLine(void)
 

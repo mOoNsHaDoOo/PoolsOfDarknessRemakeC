@@ -8,10 +8,10 @@
 extern Player * volatile PartyList;
 
 /*
- * FUN_280e0   [$280e0, original module m280e0]
- * called from: AddCharacterMenu, FUN_283de
+ * IsNameInParty   [$280e0, original module m280e0]
+ * called from: AddCharacterMenu, DeleteCharacterMenu
  */
-BYTE FUN_280e0(Player *p1)
+BYTE IsNameInParty(Player *p1)
 
 {
   WORD sVar1;
@@ -22,7 +22,7 @@ BYTE FUN_280e0(Player *p1)
     if (pPVar2 == (Player *)0x0) {
       return '\0';
     }
-    sVar1 = FUN_56a0e(pPVar2->name,(UBYTE *)p1);
+    sVar1 = StringsEqualNoCase(pPVar2->name,(UBYTE *)p1);
     if (sVar1 != 0) break;
     pPVar2 = pPVar2->next;
   }

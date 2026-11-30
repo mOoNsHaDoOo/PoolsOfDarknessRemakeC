@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_407fa
+	xref	_SpellEnlarge
 
 	section	text,code
 
-; _FUN_407fa [$407fa-$4094a] is implemented in C (src/)
+; _SpellEnlarge [$407fa-$4094a] is implemented in C (src/)
 _LAB_4094a:
 	dc.b	'is stronger',0
 _LAB_40956:

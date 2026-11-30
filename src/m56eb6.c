@@ -12,7 +12,7 @@ extern volatile LONG DAT_77f86;
 
 /*
  * FUN_56eb6   [$56eb6, original module m56eb6]
- * called from: FUN_4e2be, WaitGadgetEvent
+ * called from: FlushInput, WaitGadgetEvent
  */
 WORD FUN_56eb6(WORD p1,LONG p2,LONG p3)
 
@@ -25,7 +25,7 @@ WORD FUN_56eb6(WORD p1,LONG p2,LONG p3)
 
 /*
  * FUN_56ed0   [$56ed0, original module m56eb6]
- * called from: FUN_590c4, FUN_592cc, GadgetDefaultHandler, GadgetHandler5
+ * called from: GadgetDefaultHandler, GadgetHandler5, SliderArrowRepeat, SliderDragKnob
  */
 BYTE FUN_56ed0(LONG p1,LONG p2)
 
@@ -38,7 +38,7 @@ BYTE FUN_56ed0(LONG p1,LONG p2)
 
 /*
  * FUN_56ee2   [$56ee2, original module m56eb6]
- * called from: FUN_58c28
+ * called from: UpdateGadgetPointer
  */
 void FUN_56ee2(LONG p1,LONG p2)
 
@@ -49,7 +49,7 @@ void FUN_56ee2(LONG p1,LONG p2)
 
 /*
  * FUN_56ef2   [$56ef2, original module m56eb6]
- * called from: FUN_4e29c
+ * called from: InputPending
  */
 BYTE FUN_56ef2(void)
 
@@ -62,7 +62,7 @@ BYTE FUN_56ef2(void)
 
 /*
  * FUN_56efa   [$56efa, original module m56eb6]
- * called from: FUN_4e29c, FUN_4e2be, WaitGadgetEvent
+ * called from: FlushInput, InputPending, WaitGadgetEvent
  */
 BYTE FUN_56efa(void)
 
@@ -75,7 +75,7 @@ BYTE FUN_56efa(void)
 
 /*
  * FUN_56f02   [$56f02, original module m56eb6]
- * called from: FUN_4e2be, WaitGadgetEvent
+ * called from: FlushInput, WaitGadgetEvent
  */
 WORD FUN_56f02(void)
 
@@ -88,22 +88,22 @@ WORD FUN_56f02(void)
 
 /*
  * FUN_56f08   [$56f08, original module m56eb6]
- * called from: FUN_4e29c, FUN_4e2be
+ * called from: FlushInput, InputPending
  */
 BYTE FUN_56f08(void)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_54ff0();
+  cVar1 = JoystickButton();
   return cVar1;
 }
 
 /*
- * FUN_56f10   [$56f10, original module m56eb6]
+ * InitAudioRequests   [$56f10, original module m56eb6]
  * called from: OpenAudio
  */
-void FUN_56f10(void)
+void InitAudioRequests(void)
 
 {
   LONG lVar1;
@@ -136,7 +136,7 @@ void FUN_56f10(void)
 
 /*
  * OpenAudio   [$5703e, original module m56eb6]
- * called from: FUN_3fa40, InitSound
+ * called from: InitSound, ResumeMusic
  */
 void OpenAudio(void)
 
@@ -147,6 +147,6 @@ void OpenAudio(void)
   *(UBYTE **)(DAT_77f86 + 0x22) = &DAT_73e6e;
   *(ULONG *)(DAT_77f86 + 0x26) = 1;
   OpenDevice("audio.device",0,DAT_77f86,0);
-  FUN_56f10();
+  InitAudioRequests();
   return;
 }

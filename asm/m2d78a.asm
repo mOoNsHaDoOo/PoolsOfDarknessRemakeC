@@ -5,20 +5,20 @@
 	include	"pod.i"
 
 	xdef	_LAB_2d7c4
-	xdef	_FUN_2d7f2
+	xdef	_AllocGameMemory
 	xdef	_LAB_2dbc6
 	xdef	_LAB_2dbca
 	xdef	_LAB_2dbe0
-	xref	_FUN_2ba66
-	xref	_FUN_2ba90
+	xref	_InitPlayerPool
+	xref	_InitItemPool
 	xref	_FUN_2baba
-	xref	_FUN_2bac4
+	xref	_InitEffectPool
 	xref	_FUN_2baee
-	xref	_FUN_2bb18
+	xref	_InitCombatTurnPool
 	xref	_FUN_2bb42
 	xref	_PadLeft
-	xref	_FUN_2d7c8
-	xref	_FUN_2d8a0
+	xref	_ReadItemTypes
+	xref	_InitGame
 	xref	_ALV_7063c
 	xref	_ALV_7077a
 	xref	_ALV_70900
@@ -37,16 +37,16 @@
 _LAB_2d7c4:
 	dc.b	$20,$25,$73,$00
 
-; _FUN_2d7c8 [$2d7c8-$2d7f2] is implemented in C (src/)
+; _ReadItemTypes [$2d7c8-$2d7f2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2d7f2   [$2d7f2]
-; called from: _FUN_273d8
+; _AllocGameMemory   [$2d7f2]
+; called from: _GameMain
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2d7f2:
+_AllocGameMemory:
 	pea	($410).w
-	jsr	_ALV_70900(a4)                     ; far call -> _FUN_4fddc
+	jsr	_ALV_70900(a4)                     ; far call -> _AllocDBBuffer
 	move.w	#$28,-(sp)
 	jsr	_ALV_70b34(a4)                     ; far call -> _InitGadgets
 	move.w	#$400,-(sp)
@@ -70,25 +70,25 @@ _FUN_2d7f2:
 	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
 	move.l	d0,_DAT_76e96(a4)
 	move.w	#$3a,-(sp)
-	jsr	_FUN_2ba66
+	jsr	_InitPlayerPool
 	move.w	#$1c0,-(sp)
-	jsr	_FUN_2ba90
+	jsr	_InitItemPool
 	move.w	#$32,-(sp)
 	jsr	_FUN_2bb42
 	move.w	#$190,-(sp)
-	jsr	_FUN_2bac4
+	jsr	_InitEffectPool
 	move.w	#$c8,-(sp)
 	jsr	_FUN_2baba
 	move.w	#$14,-(sp)
 	jsr	_FUN_2baee
 	move.w	#$3b,-(sp)
-	jsr	_FUN_2bb18
+	jsr	_InitCombatTurnPool
 	jsr	_ALV_7077a(a4)                     ; far call -> _AllocViewMemory
-	jsr	_ALV_7063c(a4)                     ; far call -> _FUN_3fc3e
+	jsr	_ALV_7063c(a4)                     ; far call -> _LoadMusicData
 	lea	32(sp),sp
 	rts
 
-; _FUN_2d8a0 [$2d8a0-$2dbc6] is implemented in C (src/)
+; _InitGame [$2d8a0-$2dbc6] is implemented in C (src/)
 _LAB_2dbc6:
 	dc.b	$70,$6f,$64,$00
 _LAB_2dbca:

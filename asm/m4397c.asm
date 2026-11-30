@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_4399a
-	xref	_FUN_4397c
+	xref	_SpellFireTouch
 
 	section	text,code
 
-; _FUN_4397c [$4397c-$4399a] is implemented in C (src/)
+; _SpellFireTouch [$4397c-$4399a] is implemented in C (src/)
 _LAB_4399a:
 	dc.b	'is covered in flame',0
 

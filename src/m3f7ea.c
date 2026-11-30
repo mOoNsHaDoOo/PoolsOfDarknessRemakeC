@@ -10,17 +10,17 @@ extern volatile BYTE DAT_74ff6;
 extern volatile BYTE DAT_74ff7;
 
 /*
- * FUN_3fa40   [$3fa40, original module m3f7ea]
+ * ResumeMusic   [$3fa40, original module m3f7ea]
  * called from: FUN_3fcf4, PlaySound
  */
-void FUN_3fa40(void)
+void ResumeMusic(void)
 
 {
   if ((DAT_74ff7 != '\0') && (DAT_74ff6 != '\0')) {
     FUN_5c84e();
     FUN_5be28();
     OpenAudio();
-    FUN_5729a((WORD)DAT_74ff5);
+    SetSoundEnabled((WORD)DAT_74ff5);
     DAT_74ff6 = '\0';
   }
   return;

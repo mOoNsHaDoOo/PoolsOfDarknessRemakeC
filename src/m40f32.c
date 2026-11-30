@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_75b10;
+extern Player * volatile FirstSpellTarget;
 
 /*
  * FUN_412e0   [$412e0, original module m40f32]
- * called from: FUN_4134a, FUN_414c6
+ * called from: SpellCureDisease, SpellHeal
  */
 BYTE FUN_412e0(void)
 
@@ -18,22 +18,22 @@ BYTE FUN_412e0(void)
   BYTE cVar1;
   
   DAT_75b10 = 1;
-  CureEffect(DAT_757f2,EF_DISEASED);
-  cVar1 = CureEffect(DAT_757f2,0x2b);
+  CureEffect(FirstSpellTarget,EF_DISEASED);
+  cVar1 = CureEffect(FirstSpellTarget,0x2b);
   if (cVar1 != '\0') {
-    RemoveEffect(DAT_757f2,0x2c,(Player *)0x0);
-    RemoveEffect(DAT_757f2,EF_HELPLESS,(Player *)0x0);
-    FUN_233ac(DAT_757f2,0);
+    RemoveEffect(FirstSpellTarget,0x2c,(Player *)0x0);
+    RemoveEffect(FirstSpellTarget,EF_HELPLESS,(Player *)0x0);
+    RecomputeStat(FirstSpellTarget,0);
   }
   DAT_75b10 = 0;
   return 1;
 }
 
 /*
- * FUN_4134a   [$4134a, original module m40f32]
+ * SpellHeal   [$4134a, original module m40f32]
  * called from: FUN_44b98
  */
-void FUN_4134a(void)
+void SpellHeal(void)
 
 {
   Player *p1;
@@ -41,7 +41,7 @@ void FUN_4134a(void)
   UWORD uVar1;
   UBYTE bVar3;
   
-  p1 = DAT_757f2;
+  p1 = FirstSpellTarget;
   cVar2 = FUN_412e0();
   if (cVar2 != '\0') {
     PlayerMessage(p1,"is cured",10,0);
@@ -53,8 +53,8 @@ void FUN_4134a(void)
   cVar2 = CureEffect(p1,EF_MENTALLY_ENFEEBLED);
   if (cVar2 != '\0') {
     PlayerMessage(p1,"regains intellect",10,0);
-    FUN_233ac(p1,1);
-    FUN_233ac(p1,2);
+    RecomputeStat(p1,1);
+    RecomputeStat(p1,2);
   }
   uVar1 = RollDice(1,4);
   if ((UWORD)p1->hp_max < (uVar1 & 0xff) + (UWORD)p1->hp) {

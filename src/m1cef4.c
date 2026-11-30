@@ -17,18 +17,18 @@ extern volatile UBYTE DAT_76e82;
 
 /*
  * FUN_1cef8   [$1cef8, original module m1cef4]
- * called from: FUN_1cf8c, FUN_1d5a8
+ * called from: FUN_1cf8c, IconEditorMain
  */
 void FUN_1cef8(void)
 
 {
-  FUN_355c2(1);
+  LoadCharacterIcon(1);
   return;
 }
 
 /*
  * FUN_1cf04   [$1cf04, original module m1cef4]
- * called from: FUN_1d5a8
+ * called from: IconEditorMain
  */
 void FUN_1cf04(void)
 
@@ -39,10 +39,10 @@ void FUN_1cf04(void)
 }
 
 /*
- * FUN_1cf34   [$1cf34, original module m1cef4]
- * called from: FUN_1d5a8
+ * SetIconSize   [$1cf34, original module m1cef4]
+ * called from: IconEditorMain
  */
-void FUN_1cf34(WORD p1,WORD p2)
+void SetIconSize(WORD p1,WORD p2)
 
 {
   if (p2 == 1) {
@@ -51,14 +51,14 @@ void FUN_1cf34(WORD p1,WORD p2)
   else if (p2 == 2) {
     CurrentPlayer->icon_size = 2;
   }
-  FUN_355c2(1);
-  FUN_1c7f4(1,2);
+  LoadCharacterIcon(1);
+  DrawIconPreview(1,2);
   return;
 }
 
 /*
  * FUN_1cf76   [$1cf76, original module m1cef4]
- * called from: FUN_1d5a8
+ * called from: IconEditorMain
  */
 void FUN_1cf76(void)
 
@@ -69,7 +69,7 @@ void FUN_1cf76(void)
 
 /*
  * FUN_1cf7e   [$1cf7e, original module m1cef4]
- * called from: FUN_1d5a8
+ * called from: IconEditorMain
  */
 void FUN_1cf7e(void)
 
@@ -81,7 +81,7 @@ void FUN_1cf7e(void)
 
 /*
  * FUN_1d21c   [$1d21c, original module m1cef4]
- * called from: FUN_1d5a8
+ * called from: IconEditorMain
  */
 void FUN_1d21c(void)
 
@@ -94,7 +94,7 @@ void FUN_1d21c(void)
 
 /*
  * FUN_1d232   [$1d232, original module m1cef4]
- * called from: FUN_1d5a8
+ * called from: IconEditorMain
  */
 void FUN_1d232(void)
 

@@ -4,17 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_51cf6
+	xdef	_GlibIndexType
 	xref	_ALV_7088e
 	xref	_ALV_70a20
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_51cf6 (unreferenced)   [$51cf6]
+; _GlibIndexType (unreferenced)   [$51cf6]
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_51cf6:
+_GlibIndexType:
 	link.w	a5,#$fff0
 	move.w	#$10,-(sp)
 	pea	-16(a5)

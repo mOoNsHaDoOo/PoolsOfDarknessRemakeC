@@ -6,13 +6,13 @@
 
 	xdef	_LAB_12e66
 	xref	_RestTimeMenu
-	xref	_FUN_12dec
+	xref	_RestNaturalHealing
 
 	section	text,code
 
 ; _RestTimeMenu [$12cda-$12dec] is implemented in C (src/)
 
-; _FUN_12dec [$12dec-$12e66] is implemented in C (src/)
+; _RestNaturalHealing [$12dec-$12e66] is implemented in C (src/)
 _LAB_12e66:
 	dc.b	'The Whole Party Is Healed',0
 

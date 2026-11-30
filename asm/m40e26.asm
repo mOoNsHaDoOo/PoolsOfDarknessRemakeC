@@ -6,16 +6,16 @@
 
 	xdef	_LAB_40e56
 	xdef	_LAB_40e76
-	xref	_FUN_40e26
-	xref	_FUN_40e58
+	xref	_SpellSpiritualHammer
+	xref	_SpellInvisibility
 
 	section	text,code
 
-; _FUN_40e26 [$40e26-$40e56] is implemented in C (src/)
+; _SpellSpiritualHammer [$40e26-$40e56] is implemented in C (src/)
 _LAB_40e56:
 	dc.b	$00,$00
 
-; _FUN_40e58 [$40e58-$40e76] is implemented in C (src/)
+; _SpellInvisibility [$40e58-$40e76] is implemented in C (src/)
 _LAB_40e76:
 	dc.b	'is invisible',0
 	dc.b	$00

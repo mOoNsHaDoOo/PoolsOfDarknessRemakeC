@@ -75,7 +75,7 @@ void SpellSummon(void)
             (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->combat_size & 7;
             *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar1;
             *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
-            cVar5 = FUN_23c32(pPVar7,(UWORD)pPVar7->hp_max,(LONG)LAB_4434e /* "gates in" */);
+            cVar5 = ReviveCombatant(pPVar7,(UWORD)pPVar7->hp_max,(LONG)LAB_4434e /* "gates in" */);
             if (cVar5 != '\0') {
               (*(BYTE *)((UBYTE *)frame_ + 5)) = (*(BYTE *)((UBYTE *)frame_ + 5)) + 1;
               pPVar7 = pPVar7->next;

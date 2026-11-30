@@ -21,10 +21,10 @@ void FUN_3817c(WORD p1)
 }
 
 /*
- * FUN_3818c   [$3818c, original module m374d8_1]
+ * GetChosenPlayer   [$3818c, original module m374d8_1]
  * called from: ChooseCharacter, EclWho, FUN_388ac
  */
-LONG FUN_3818c(void)
+LONG GetChosenPlayer(void)
 
 {
   return DAT_74f8a;
@@ -32,7 +32,7 @@ LONG FUN_3818c(void)
 
 /*
  * FUN_3819a   [$3819a, original module m374d8_1]
- * called from: FUN_38cec, FUN_38e8e, TreasureMenu
+ * called from: TreasureMenu, WaitMenuChoice, WaitMenuEvent
  */
 BYTE FUN_3819a(void)
 

@@ -11,15 +11,15 @@ extern volatile LONG DAT_749c6;
 extern volatile WORD DAT_749ca;
 extern volatile WORD DAT_749cc;
 extern volatile WORD DAT_749ce;
-extern volatile UWORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_77703;
 extern volatile UBYTE DAT_77902;
+extern volatile UWORD DamageAmount;
+extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 
 /*
  * FUN_26880   [$26880, original module m26880]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_26880(UBYTE *p1)
 
@@ -30,26 +30,26 @@ void FUN_26880(UBYTE *p1)
 }
 
 /*
- * FUN_268a6   [$268a6, original module m26880]
- * called from: FUN_26a40
+ * EffectResistFireDruid   [$268a6, original module m26880]
+ * called from: InstallEffectHandlers
  */
-void FUN_268a6(Player *p1,UBYTE *p2)
+void EffectResistFireDruid(Player *p1,UBYTE *p2)
 
 {
   UWORD uVar1;
   
-  if ((DAT_76ad2 & 1) != 0) {
+  if ((DamageType & 1) != 0) {
     uVar1 = (UWORD)(UBYTE)p2[4] * 0xc;
-    if (DAT_76ad0 < uVar1) {
-      uVar1 -= DAT_76ad0;
-      DAT_76ad0 = 0;
+    if (DamageAmount < uVar1) {
+      uVar1 -= DamageAmount;
+      DamageAmount = 0;
       p2[4] = (BYTE)(uVar1 / 0xc);
       if (p2[4] == '\0') {
         RemoveEffect(p1,EF_RESIST_FIRE_DRUID,(Player *)0x0);
       }
     }
     else {
-      DAT_76ad0 = DAT_76ad0 + (UWORD)(UBYTE)p2[4] * -0xc;
+      DamageAmount = DamageAmount + (UWORD)(UBYTE)p2[4] * -0xc;
       RemoveEffect(p1,EF_RESIST_FIRE_DRUID,(Player *)0x0);
     }
   }
@@ -57,10 +57,10 @@ void FUN_268a6(Player *p1,UBYTE *p2)
 }
 
 /*
- * FUN_26932   [$26932, original module m26880]
- * called from: FUN_26a40
+ * EffectFireTouch   [$26932, original module m26880]
+ * called from: InstallEffectHandlers
  */
-void FUN_26932(UBYTE *p1)
+void EffectFireTouch(UBYTE *p1)
 
 {
   Player *p1_00;
@@ -71,21 +71,21 @@ void FUN_26932(UBYTE *p1)
   
   if ((GameMode == 5) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
-    DAT_76ad2 = 9;
+    DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;
     p3 = 2;
-    p2 = FUN_22f82(2,6);
+    p2 = RollDamageDice(2,6);
     DamagePlayer(p1_00,p2,p3,p4);
   }
   return;
 }
 
 /*
- * FUN_2698a   [$2698a, original module m26880]
- * called from: FUN_26a40
+ * EffectIronSkin   [$2698a, original module m26880]
+ * called from: InstallEffectHandlers
  */
-void FUN_2698a(UBYTE *p1)
+void EffectIronSkin(UBYTE *p1)
 
 {
   p1[0x187] = p1[0x187] + 4;
@@ -94,10 +94,10 @@ void FUN_2698a(UBYTE *p1)
 }
 
 /*
- * FUN_269a4   [$269a4, original module m26880]
- * called from: FUN_26a40
+ * EffectMindBlank   [$269a4, original module m26880]
+ * called from: InstallEffectHandlers
  */
-void FUN_269a4(void)
+void EffectMindBlank(void)
 
 {
   FUN_23fae(0xb);
@@ -109,24 +109,24 @@ void FUN_269a4(void)
 }
 
 /*
- * FUN_269d2   [$269d2, original module m26880]
- * called from: FUN_26a40
+ * EffectNeedsPlus2Weapon   [$269d2, original module m26880]
+ * called from: InstallEffectHandlers
  */
-void FUN_269d2(void)
+void EffectNeedsPlus2Weapon(void)
 
 {
-  FUN_25162(2);
+  EffectNeedsMagicWeapon(2);
   return;
 }
 
 /*
  * FUN_269de   [$269de, original module m26880]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_269de(void)
 
 {
-  if ((DAT_76ad2 & 0x10) != 0) {
+  if ((DamageType & 0x10) != 0) {
     DAT_77902 = 0x14;
   }
   return;
@@ -134,7 +134,7 @@ void FUN_269de(void)
 
 /*
  * FUN_269f0   [$269f0, original module m26880]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_269f0(void)
 
@@ -144,7 +144,7 @@ void FUN_269f0(void)
 
 /*
  * FUN_269f2   [$269f2, original module m26880]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_269f2(Player *p1,UBYTE *p2,WORD p3)
 
@@ -160,10 +160,10 @@ void FUN_269f2(Player *p1,UBYTE *p2,WORD p3)
 }
 
 /*
- * FUN_26e02   [$26e02, original module m26880]
- * called from: FUN_26e2a
+ * StripChar   [$26e02, original module m26880]
+ * called from: MakeFileName
  */
-void FUN_26e02(UBYTE *p1,WORD p2)
+void StripChar(UBYTE *p1,WORD p2)
 
 {
   BYTE *pcVar1;
@@ -180,25 +180,25 @@ void FUN_26e02(UBYTE *p1,WORD p2)
 }
 
 /*
- * FUN_26e2a   [$26e2a, original module m26880]
- * called from: FUN_1e640, FUN_35790, FUN_3643e
+ * MakeFileName   [$26e2a, original module m26880]
+ * called from: AskCharacterName, DeleteCharacterFile, SaveCharacter
  */
-void FUN_26e2a(UBYTE *p1)
+void MakeFileName(UBYTE *p1)
 
 {
   UWORD uVar1;
   
   for (uVar1 = 0; (UBYTE)uVar1 < 0x11; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
-    FUN_26e02(p1,(WORD)(BYTE)(&DAT_70e6c)[(WORD)uVar1]);
+    StripChar(p1,(WORD)(BYTE)(&DAT_70e6c)[(WORD)uVar1]);
   }
   p1[8] = 0;
-  FUN_55d4c(p1);
+  UpperCaseString(p1);
   return;
 }
 
 /*
  * SetLoadGroup   [$26e66, original module m26880]
- * called from: FUN_204da, LoadAreaMap, LoadWallSet, ReadMonsterRecord
+ * called from: LoadAreaMap, LoadEclProgram, LoadWallSet, ReadMonsterRecord
  */
 void SetLoadGroup(WORD p1)
 
@@ -230,7 +230,7 @@ LONG FUN_26e6e(WORD p1)
       lVar1 = 1;
     }
     else {
-      lVar1 = FUN_51e4e(p1,sVar2);
+      lVar1 = GlibFileSeekItem(p1,sVar2);
       if (-1 < lVar1) {
         sVar2 = FileRead(p1,DAT_749c6,(WORD)lVar1);
         if (sVar2 == lVar1) {

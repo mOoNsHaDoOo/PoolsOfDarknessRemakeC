@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile WORD DAT_76ad0;
-extern volatile UWORD DAT_76ad2;
+extern volatile WORD DamageAmount;
+extern volatile UWORD DamageType;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_42630[];
 
 /*
- * FUN_42584   [$42584, original module m42584]
+ * SpellSlayLiving   [$42584, original module m42584]
  * called from: FUN_44d32
  */
-void FUN_42584(void)
+void SpellSlayLiving(void)
 
 {
   BYTE cVar2;
@@ -22,11 +22,11 @@ void FUN_42584(void)
   ULONG uVar3;
   Player *local_8;
   
-  local_8 = DAT_757f2;
-  DAT_76ad2 = 0x40;
-  DAT_76ad0 = 0x43;
+  local_8 = FirstSpellTarget;
+  DamageType = 0x40;
+  DamageAmount = 0x43;
   TriggerEvent(9,(UBYTE *)&local_8);
-  if (DAT_76ad0 == 0) {
+  if (DamageAmount == 0) {
     PlayerMessage(local_8,"is unaffected",10,1);
   }
   else {
@@ -35,9 +35,9 @@ void FUN_42584(void)
       KnockOut(local_8,6,(LONG)LAB_42630 /* "is slain" */);
     }
     else {
-      DAT_76ad2 = 8;
+      DamageType = 8;
       uVar3 = 0;
-      sVar1 = FUN_22f82(2,8);
+      sVar1 = RollDamageDice(2,8);
       DamagePlayer(local_8,sVar1 + 1,(WORD)((ULONG)uVar3 >> 0x10),(WORD)uVar3);
     }
   }

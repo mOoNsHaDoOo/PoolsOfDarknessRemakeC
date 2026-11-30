@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_77702;
 extern __far BYTE LAB_42360[];
 
 /*
- * FUN_422e8   [$422e8, original module m422e8]
+ * SpellPoison   [$422e8, original module m422e8]
  * called from: FUN_44d32
  */
-void FUN_422e8(void)
+void SpellPoison(void)
 
 {
   Player *local_8;
   
   if (CurrentPlayer->turn != (CombatTurn *)0x0) {
-    FUN_45e88((UWORD)DAT_758e2,0,0,0,8,(LONG)LAB_42360);
+    ApplySpellToTargets((UWORD)CastingSpell,0,0,0,8,(LONG)LAB_42360);
     local_8 = CurrentPlayer->turn->target;
     DAT_77702 = '@';
     TriggerEvent(9,(UBYTE *)&local_8);

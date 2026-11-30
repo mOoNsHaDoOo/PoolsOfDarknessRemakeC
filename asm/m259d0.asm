@@ -4,38 +4,38 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_25a8c
-	xdef	_FUN_25b3c
-	xref	_FUN_259d0
+	xdef	_EffectConSaveBonus
+	xdef	_EffectConSaveBonusMagic
+	xref	_EffectPoisonAttackMinus2
 	xref	_FUN_259e8
-	xref	_FUN_25a22
-	xref	_FUN_25a6c
-	xref	_FUN_25a80
-	xref	_FUN_25b0c
-	xref	_FUN_25bb6
+	xref	_EffectDisplacement
+	xref	_EffectImmuneFear
+	xref	_EffectImmuneFire
+	xref	_EffectResistCharmSleep90
+	xref	_EffectImmuneCold
 	xref	_FUN_25bd2
-	xref	_FUN_25c02
+	xref	_EffectTerrifyAura
 	xref	_DAT_77902
 	xref	_DAT_77903
 
 	section	text,code
 
-; _FUN_259d0 [$259d0-$259e8] is implemented in C (src/)
+; _EffectPoisonAttackMinus2 [$259d0-$259e8] is implemented in C (src/)
 
 ; _FUN_259e8 [$259e8-$25a22] is implemented in C (src/)
 
-; _FUN_25a22 [$25a22-$25a6c] is implemented in C (src/)
+; _EffectDisplacement [$25a22-$25a6c] is implemented in C (src/)
 
-; _FUN_25a6c [$25a6c-$25a80] is implemented in C (src/)
+; _EffectImmuneFear [$25a6c-$25a80] is implemented in C (src/)
 
-; _FUN_25a80 [$25a80-$25a8c] is implemented in C (src/)
+; _EffectImmuneFire [$25a80-$25a8c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_25a8c   [$25a8c]
-; called from: _FUN_26a40
+; _EffectConSaveBonus   [$25a8c]
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_25a8c:
+_EffectConSaveBonus:
 	movem.l	d2,-(sp)
 	tst.b	17(sp)
 	beq.w	_LAB_25a9c
@@ -101,14 +101,14 @@ _LAB_25b06:
 _LAB_25b0a:
 	bra.w	_LAB_25a96
 
-; _FUN_25b0c [$25b0c-$25b3c] is implemented in C (src/)
+; _EffectResistCharmSleep90 [$25b0c-$25b3c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_25b3c   [$25b3c]
-; called from: _FUN_26a40
+; _EffectConSaveBonusMagic   [$25b3c]
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_25b3c:
+_EffectConSaveBonusMagic:
 	movem.l	d2,-(sp)
 	tst.b	17(sp)
 	beq.w	_LAB_25b4c
@@ -172,11 +172,11 @@ _LAB_25bb0:
 _LAB_25bb4:
 	bra.w	_LAB_25b46
 
-; _FUN_25bb6 [$25bb6-$25bd2] is implemented in C (src/)
+; _EffectImmuneCold [$25bb6-$25bd2] is implemented in C (src/)
 
 ; _FUN_25bd2 [$25bd2-$25c02] is implemented in C (src/)
 
-; _FUN_25c02 [$25c02-$25c8a] is implemented in C (src/)
+; _EffectTerrifyAura [$25c02-$25c8a] is implemented in C (src/)
 _LAB_25c8a:
 	dc.b	'is terrified',0
 	dc.b	$00

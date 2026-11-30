@@ -10,10 +10,10 @@ extern volatile BYTE GameMode;
 extern __far BYTE LAB_2666c[];
 
 /*
- * FUN_26624   [$26624, original module m26624]
- * called from: FUN_26a40
+ * EffectVorpalWeapon   [$26624, original module m26624]
+ * called from: InstallEffectHandlers
  */
-void FUN_26624(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void EffectVorpalWeapon(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((((GameMode == 5) && ((BYTE)p4 == '\0')) && (DAT_77900 != '\0')) &&

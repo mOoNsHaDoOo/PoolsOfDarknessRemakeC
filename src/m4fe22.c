@@ -31,7 +31,7 @@ LONG TextHuffmanTable(void)
 
 /*
  * ImageHeader   [$4fe28, original module m4fe22]
- * called from: DrawPicture, FUN_4fed6, FUN_50632, FUN_5070c, FUN_5093a, FUN_50a30, FUN_50b16, LoadResourcePalette
+ * called from: DrawPicture, ImageScreenRect, InvertImageMask, LoadImagePalette, LoadResourcePalette, MirrorImage, SetPointerFromImage, TranslateImageColours
  */
 LONG ImageHeader(UBYTE *p1,WORD p2,LONG p3)
 
@@ -45,7 +45,7 @@ LONG ImageHeader(UBYTE *p1,WORD p2,LONG p3)
 
 /*
  * FUN_4fe64   [$4fe64, original module m4fe22]
- * called from: FUN_5024e
+ * called from: DrawImageClipped
  */
 LONG FUN_4fe64(Player *p1,UBYTE *p2,UBYTE *p3)
 
@@ -61,18 +61,18 @@ LONG FUN_4fe64(Player *p1,UBYTE *p2,UBYTE *p3)
 
 /*
  * FUN_4fe9e   [$4fe9e, original module m4fe22]
- * called from: FUN_4fd7e
+ * called from: InitTileLibrary
  */
 LONG FUN_4fe9e(WORD p1,LONG p2,LONG p3)
 
 {
-  FUN_4fed6(p1,(UBYTE *)p2);
+  InvertImageMask(p1,(UBYTE *)p2);
   return p3;
 }
 
 /*
  * FUN_4feb0   [$4feb0, original module m4fe22]
- * called from: FUN_4fed6
+ * called from: InvertImageMask
  */
 void FUN_4feb0(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
@@ -86,10 +86,10 @@ void FUN_4feb0(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 }
 
 /*
- * FUN_4fed6   [$4fed6, original module m4fe22]
+ * InvertImageMask   [$4fed6, original module m4fe22]
  * called from: FUN_4fe9e
  */
-void FUN_4fed6(WORD p1,UBYTE *p2)
+void InvertImageMask(WORD p1,UBYTE *p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_6=-$6, local_5=-$5 */
@@ -119,7 +119,7 @@ void FUN_4fed6(WORD p1,UBYTE *p2)
 
 /*
  * DrawImageBits   [$4ff78, original module m4fe22]
- * called from: FUN_5024e
+ * called from: DrawImageClipped
  */
 void DrawImageBits(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,
                   WORD p9)
@@ -175,7 +175,7 @@ void DrawImageBits(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WOR
 
 /*
  * FUN_500c2   [$500c2, original module m4fe22]
- * called from: FUN_5024e
+ * called from: DrawImageClipped
  */
 void FUN_500c2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9,
               Player *p10)
@@ -221,7 +221,7 @@ void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
       }
     }
     else {
-      FUN_5024e(p1_01,(*(WORD *)((UBYTE *)frame_ + 8)),(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 14)),p1,p2,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 15)));
+      DrawImageClipped(p1_01,(*(WORD *)((UBYTE *)frame_ + 8)),(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 14)),p1,p2,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 15)));
     }
   }
   return;
@@ -229,7 +229,7 @@ void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 /*
  * DrawResourcePicture   [$505e6, original module m4fe22]
- * called from: ClearStatusLine, DrawGadgetFrame, FUN_1d248, FUN_2c42e, FUN_2c462, FUN_2c48a, FUN_2c4c6, FUN_2c4f8 ...
+ * called from: ClearStatusLine, DrawCharacterFrame, DrawCombatFrame, DrawExploreFrame, DrawFrameDivider, DrawGadgetFrame, DrawIconEditor, DrawOverlandParty ...
  */
 void DrawResourcePicture(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -256,7 +256,7 @@ void FUN_50608(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_5062a   [$5062a, original module m4fe22]
- * called from: FUN_4fd7e
+ * called from: InitTileLibrary
  */
 void FUN_5062a(WORD p1)
 
@@ -266,10 +266,10 @@ void FUN_5062a(WORD p1)
 }
 
 /*
- * FUN_50632   [$50632, original module m4fe22]
- * called from: FUN_590c4, GadgetHandler1, GadgetHandler3
+ * ImageScreenRect   [$50632, original module m4fe22]
+ * called from: GadgetHandler1, GadgetHandler3, SliderArrowRepeat
  */
-void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG p8)
+void ImageScreenRect(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG p8)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -301,13 +301,13 @@ void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG 
     p1_00 = (*(WORD *)((UBYTE *)frame_ + 0)) + p1;
     uVar6 = PixelByteShift();
     p1_01 = p2 + ((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) << (uVar6 & 0x3f));
-    sVar7 = FUN_55ffe(p1,ClipTop);
+    sVar7 = MaxWord(p1,ClipTop);
     *(WORD *)puVar1 = sVar7;
-    sVar7 = FUN_55ffe(p2,ClipLeft);
+    sVar7 = MaxWord(p2,ClipLeft);
     *(WORD *)puVar2 = sVar7;
-    sVar7 = FUN_55fe2(p1_00,ClipBottom);
+    sVar7 = MinWord(p1_00,ClipBottom);
     *(WORD *)lVar3 = sVar7;
-    sVar7 = FUN_55fe2(p1_01,ClipRight);
+    sVar7 = MinWord(p1_01,ClipRight);
     *(WORD *)lVar4 = sVar7;
     if ((*(WORD *)lVar3 <= *(WORD *)puVar1) || (*(WORD *)lVar4 <= *(WORD *)puVar2)) {
       *(UWORD *)lVar4 = 0;
@@ -320,10 +320,10 @@ void FUN_50632(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG 
 }
 
 /*
- * FUN_5070c   [$5070c, original module m4fe22]
- * called from: FUN_4ed36, FUN_4ed8a, FUN_58c28, WaitGadgetEvent
+ * SetPointerFromImage   [$5070c, original module m4fe22]
+ * called from: MessageAskYesNo, PrintMessageWait, UpdateGadgetPointer, WaitGadgetEvent
  */
-void FUN_5070c(WORD p1,WORD p2)
+void SetPointerFromImage(WORD p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_9=-$9, local_7=-$7, local_6=-$6, local_5=-$5 */
@@ -355,7 +355,7 @@ void FUN_5070c(WORD p1,WORD p2)
       else {
         sVar3 = 0x10;
       }
-      (*(UWORD *)((UBYTE *)frame_ + 0)) = FUN_55fe2((*(UWORD *)((UBYTE *)frame_ + 0)),sVar3);
+      (*(UWORD *)((UBYTE *)frame_ + 0)) = MinWord((*(UWORD *)((UBYTE *)frame_ + 0)),sVar3);
       sVar3 = ScreenWidth();
       if (sVar3 < 0x191) {
         sVar3 = 0x10;
@@ -363,7 +363,7 @@ void FUN_5070c(WORD p1,WORD p2)
       else {
         sVar3 = 0x20;
       }
-      sVar3 = FUN_55fe2((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)),sVar3);
+      sVar3 = MinWord((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)),sVar3);
       (*(UBYTE *)((UBYTE *)frame_ + 6)) = (UBYTE)sVar3;
       sVar3 = PlaneCount();
       p2_00 = (WORD)(0x100 / (LONG)sVar3);
@@ -393,7 +393,7 @@ void FUN_5070c(WORD p1,WORD p2)
     while( true ) {
       p2_01 = 4;
       sVar3 = PlaneCount();
-      sVar3 = FUN_55fe2(sVar3,p2_01);
+      sVar3 = MinWord(sVar3,p2_01);
       if (sVar3 <= iVar4) break;
       if (((iVar4 == 0) || (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xe0) == 0)) || (0xcf < ((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf0))) {
         MoveMem(puVar1,&DAT_751a6 + (LONG)iVar4 * 0x40,p2_00);
@@ -411,7 +411,7 @@ void FUN_5070c(WORD p1,WORD p2)
 
 /*
  * LoadResourcePalette   [$50890, original module m4fe22]
- * called from: FUN_2d8a0, UpdateScreen
+ * called from: InitGame, UpdateScreen
  */
 void LoadResourcePalette(WORD p1,WORD p2,WORD p3,WORD p4)
 

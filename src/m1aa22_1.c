@@ -22,7 +22,7 @@ extern Player * volatile PartyList;
 
 /*
  * AimCursor   [$1ad2a, original module m1aa22_1]
- * called from: FUN_19700, PlayerCombatTurn
+ * called from: PlayerCombatTurn, SelectSpellTarget
  */
 void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
 
@@ -57,14 +57,14 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   iVar2 = (WORD)cVar3;
   cVar3 = CombatantX(p1);
   RedrawCombatCell((WORD)cVar3,iVar2);
-  FUN_1ac50(p1);
+  BuildAimTargetList(p1);
   cVar3 = CombatantX(DAT_76e4a);
   cVar4 = CombatantY(DAT_76e4a);
   (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
   DAT_76e4f = '\0';
   bVar1 = false;
   while (!bVar1) {
-    bVar5 = FUN_1a252(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+    bVar5 = AimMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)cVar3,(WORD)cVar4);
     DAT_76e50 = (UWORD)bVar5;
     if ((DAT_757c6 != '\0') && (DAT_76e50 == 0x1b)) {
@@ -77,13 +77,13 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         switch(DAT_76e50) {
         case 0:
           (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
-          DAT_76e4a = (Player *)FUN_1aa22(1,p1);
+          DAT_76e4a = (Player *)AimCycleTarget(1,p1);
           cVar3 = CombatantX(DAT_76e4a);
           cVar4 = CombatantY(DAT_76e4a);
           break;
         case 1:
           (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
-          DAT_76e4a = (Player *)FUN_1aa22(-1,p1);
+          DAT_76e4a = (Player *)AimCycleTarget(-1,p1);
           cVar3 = CombatantX(DAT_76e4a);
           cVar4 = CombatantY(DAT_76e4a);
           break;
@@ -101,7 +101,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') || ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
             if ((p1 != (Player *)0x0) && ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
               DAT_75e26 = 1;
-              FUN_29122(p1);
+              ShowCombatantPanel(p1);
             }
           }
           else {
@@ -116,7 +116,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             }
             *(UBYTE *)p6 = 1;
             if ((BYTE)p3 == 1) {
-              FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
+              AimSelectTarget(p1,DAT_76e4a,1,p6,(LONG)p7);
             }
             if (*(BYTE *)p6 == '\0') {
               *(UBYTE *)(Combatants + 6) = 0;
@@ -136,7 +136,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           }
           *(UBYTE *)p6 = 1;
           if ((BYTE)p3 == 1) {
-            FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
+            AimSelectTarget(p1,DAT_76e4a,1,p6,(LONG)p7);
           }
           if (*(BYTE *)p6 == '\0') {
             *(UBYTE *)(Combatants + 6) = 0;
@@ -185,7 +185,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         }
         *(UBYTE *)p6 = 1;
         if ((BYTE)p3 == 1) {
-          FUN_1a40a(p1,DAT_76e4a,1,p6,(LONG)p7);
+          AimSelectTarget(p1,DAT_76e4a,1,p6,(LONG)p7);
         }
         if (*(BYTE *)p6 == '\0') {
           *(UBYTE *)(Combatants + 6) = 0;
@@ -197,7 +197,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
     iVar2 = (WORD)cVar6;
     cVar6 = CombatantX(DAT_76e4a);
     RedrawCombatCell((WORD)cVar6,iVar2);
-    DAT_76e4a = (Player *)FUN_1aa22((WORD)DAT_76e4f,p1);
+    DAT_76e4a = (Player *)AimCycleTarget((WORD)DAT_76e4f,p1);
     if ((DAT_76e4a != (Player *)0x0) &&
        (((DAT_76e50 == 0 || (DAT_76e50 == 1)) || (DAT_76e50 == 3)))) {
       cVar3 = CombatantX(DAT_76e4a);
@@ -211,10 +211,10 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
 }
 
 /*
- * FUN_1b3b4   [$1b3b4, original module m1aa22_1]
- * called from: FUN_173c0, PlayerCombatTurn
+ * GodsIntervene   [$1b3b4, original module m1aa22_1]
+ * called from: CheckCombatHotkeys, PlayerCombatTurn
  */
-BYTE FUN_1b3b4(void)
+BYTE GodsIntervene(void)
 
 {
   UBYTE *p1;
@@ -226,7 +226,7 @@ BYTE FUN_1b3b4(void)
   
   p2 = &DAT_76e52;
   p1 = (UBYTE *)FUN_3d524(3);
-  sVar1 = FUN_5606c(p1,p2);
+  sVar1 = CompareStrings(p1,p2);
   if (sVar1 == 0) {
     ShowStatus((LONG)LAB_1b452 /* "The Gods intervene!" */);
     for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {

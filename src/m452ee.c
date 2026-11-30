@@ -5,7 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_7250a;
 extern volatile BYTE DAT_72fe6[];
 extern UBYTE * volatile DAT_757c2;
 extern volatile LONG DAT_77b7c;
@@ -13,13 +12,14 @@ extern volatile UBYTE DAT_77b80;
 extern __far BYTE LAB_45486[];
 extern __far BYTE LAB_45489[];
 extern __far BYTE LAB_4548b[];
+extern volatile UBYTE SpellNames;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_452ee   [$452ee, original module m452ee]
- * called from: FUN_45728
+ * AddSpellMenuEntry   [$452ee, original module m452ee]
+ * called from: AddItemSpells
  */
-void FUN_452ee(WORD p1)
+void AddSpellMenuEntry(WORD p1)
 
 {
   LONG p2;
@@ -61,7 +61,7 @@ void FUN_452ee(WORD p1)
     strcpy(local_8,(LONG)LAB_45486 /* " *" */);
   }
   p2 = FormatText((LONG)LAB_4548b /* "%s%s" */,(LONG)local_8,
-                  *(ULONG *)(&DAT_7250a + (LONG)(WORD)(p1 & 0x7f) * 4));
+                  *(ULONG *)(&SpellNames + (LONG)(WORD)(p1 & 0x7f) * 4));
   strcpy(local_8,p2);
   *(UBYTE *)(local_8 + 0x29) = 0;
   (&DAT_77b80)[uVar1] = (UBYTE)p1 & 0x7f;

@@ -9,7 +9,7 @@
 	xdef	_LAB_3550d
 	xref	_FUN_35270
 	xref	_FUN_352b6
-	xref	_FUN_352d8
+	xref	_ScanCharacterFiles
 
 	section	text,code
 
@@ -17,7 +17,7 @@
 
 ; _FUN_352b6 [$352b6-$352d8] is implemented in C (src/)
 
-; _FUN_352d8 [$352d8-$354d2] is implemented in C (src/)
+; _ScanCharacterFiles [$352d8-$354d2] is implemented in C (src/)
 _LAB_354d2:
 	dc.b	'/Secret Drawer/SAVE',0
 _LAB_354e6:

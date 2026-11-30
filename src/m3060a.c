@@ -65,10 +65,10 @@ void FUN_307ca(void)
 }
 
 /*
- * FUN_307cc   [$307cc, original module m3060a]
- * called from: FUN_308c6, PlayTitleIntro
+ * WaitKeyTimeout   [$307cc, original module m3060a]
+ * called from: PlayTitleIntro, ShowTitlePictures
  */
-BYTE FUN_307cc(WORD p1)
+BYTE WaitKeyTimeout(WORD p1)
 
 {
   LONG lVar1;
@@ -81,7 +81,7 @@ BYTE FUN_307cc(WORD p1)
   lVar1 = lVar1 + (ULONG)(UWORD)(p1 * 0x50);
   sVar3 = 0x20;
 L_307f2:
-  cVar4 = FUN_4e29c();
+  cVar4 = InputPending();
   if (cVar4 == '\0') goto code_r0x000307fa;
   goto L_30804;
 code_r0x000307fa:
@@ -98,7 +98,7 @@ L_30832:
       else {
         cVar4 = ' ';
       }
-      FUN_4e2be();
+      FlushInput();
       return cVar4;
     }
     sVar3 = GetKey();
@@ -114,10 +114,10 @@ L_30832:
 }
 
 /*
- * FUN_3084e   [$3084e, original module m3060a]
- * called from: FUN_2f7ec, FUN_308c6, PlayTitleIntro
+ * ShowFullPicture   [$3084e, original module m3060a]
+ * called from: PlayFinale, PlayTitleIntro, ShowTitlePictures
  */
-void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
+void ShowFullPicture(LONG p1,WORD p2,WORD p3,WORD p4)
 
 {
     LONG frame_[9];   /* original stack frame: local_14=-$14, auStack_10=-$10 */
@@ -141,10 +141,10 @@ void FUN_3084e(LONG p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_308c6   [$308c6, original module m3060a]
+ * ShowTitlePictures   [$308c6, original module m3060a]
  * called from: PlayTitleIntro
  */
-void FUN_308c6(void)
+void ShowTitlePictures(void)
 
 {
   BYTE cVar1;
@@ -153,8 +153,8 @@ void FUN_308c6(void)
   SetPictureGroup(0x31);
   p2 = 2;
   do {
-    FUN_3084e((LONG)LAB_30912 /* "title" */,p2,1,1);
-    cVar1 = FUN_307cc(10);
+    ShowFullPicture((LONG)LAB_30912 /* "title" */,p2,1,1);
+    cVar1 = WaitKeyTimeout(10);
     if (cVar1 == 0x1b) {
       ShowPointer();
       return;

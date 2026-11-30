@@ -26,10 +26,10 @@ void FUN_10006(void)
 }
 
 /*
- * FUN_10158   [$10158, original module m10000]
+ * CancelPendingMemorize   [$10158, original module m10000]
  * called from: MemorizeMenu
  */
-void FUN_10158(Player *p1)
+void CancelPendingMemorize(Player *p1)
 
 {
   UWORD uVar1;
@@ -98,10 +98,10 @@ void FUN_10232(void)
 }
 
 /*
- * FUN_10250   [$10250, original module m10000]
- * called from: FUN_105ac, MemorizeMenu
+ * SpellsLeftToMemorize   [$10250, original module m10000]
+ * called from: MemorizeMenu, ShowSpellsLeftTable
  */
-BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
+BYTE SpellsLeftToMemorize(WORD p1,WORD p2,UBYTE *p3)
 
 {
   BYTE cVar1;
@@ -150,10 +150,10 @@ BYTE FUN_10250(WORD p1,WORD p2,UBYTE *p3)
 }
 
 /*
- * FUN_103be   [$103be, original module m10000]
+ * CanUseMagicHere   [$103be, original module m10000]
  * called from: CampCastMenu, MemorizeMenu, ScribeMenu
  */
-BYTE FUN_103be(WORD p1)
+BYTE CanUseMagicHere(WORD p1)
 
 {
   UWORD uVar1;

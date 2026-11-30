@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_2446a
+	xref	_SpiritualHammerEffect
 
 	section	text,code
 
-; _FUN_2446a [$2446a-$245e2] is implemented in C (src/)
+; _SpiritualHammerEffect [$2446a-$245e2] is implemented in C (src/)
 _LAB_245e2:
 	dc.b	'Gains an item',0
 

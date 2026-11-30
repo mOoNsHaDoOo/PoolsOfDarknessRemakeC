@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_32426
+	xdef	_HalveItem
 	xref	_ALV_7021c
 	xref	_ALV_70594
 	xref	_ALV_705a6
@@ -15,11 +15,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_32426   [$32426]
+; _HalveItem   [$32426]
 ; called from: _DropItemToVault
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_32426:
+_HalveItem:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2-a3,-(sp)
 	movea.l	8(a5),a2

@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far UBYTE LAB_40a88;
 extern __far BYTE LAB_40aa8[];
 
 /*
- * FUN_40a2c   [$40a2c, original module m40a2c]
+ * SpellMagicMissile   [$40a2c, original module m40a2c]
  * called from: FUN_44b98
  */
-void FUN_40a2c(void)
+void SpellMagicMissile(void)
 
 {
   BYTE cVar2;
@@ -21,22 +21,22 @@ void FUN_40a2c(void)
   WORD p5;
   UBYTE *p6;
   
-  cVar2 = FUN_2aad2((UWORD)DAT_758e2,0);
+  cVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
   p6 = &LAB_40a88;
   p5 = 8;
-  sVar1 = FUN_22f82((WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)(cVar2 + 1U) / 2),4);
-  FUN_45e88((UWORD)DAT_758e2,0,0,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)(cVar2 + 1U) / 2) + sVar1,p5,
+  sVar1 = RollDamageDice((WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)(cVar2 + 1U) / 2),4);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)(cVar2 + 1U) / 2) + sVar1,p5,
             (LONG)p6);
   return;
 }
 
 /*
- * FUN_40a8a   [$40a8a, original module m40a2c]
+ * SpellShield   [$40a8a, original module m40a2c]
  * called from: FUN_44b98
  */
-void FUN_40a8a(void)
+void SpellShield(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40aa8 /* "is shielded" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40aa8 /* "is shielded" */);
   return;
 }

@@ -6,29 +6,29 @@
 
 	xdef	_RecalcStats
 	xdef	_LAB_29718
-	xdef	_FUN_29812
-	xdef	_FUN_29988
+	xdef	_StrengthIndex
+	xdef	_StrengthWeightAllowance
 	xdef	_LAB_29bca
 	xdef	_PrintPlayerName
 	xdef	_AnimateMissile
-	xref	_FUN_28750
-	xref	_FUN_2888c
-	xref	_FUN_288f6
-	xref	_FUN_292ca
-	xref	_FUN_29312
+	xref	_ApplyWeaponStats
+	xref	_ApplyArmorMovement
+	xref	_ApplyItemProtection
+	xref	_IsHelpless
+	xref	_ComputeMovement
 	xref	_ByteToText
 	xref	_WordToText
 	xref	_LongToText
-	xref	_FUN_2971c
-	xref	_FUN_297a2
-	xref	_FUN_29894
-	xref	_FUN_29914
-	xref	_FUN_29a4c
-	xref	_FUN_29a92
-	xref	_FUN_29b3c
+	xref	_DexterityAcBonus
+	xref	_DexterityMissileBonus
+	xref	_StrengthHitBonus
+	xref	_StrengthDamageBonus
+	xref	_MarkSpellCast
+	xref	_DestroyItem
+	xref	_GiveItemCopy
 	xref	_ShowStatus
 	xref	_PlayerMessage
-	xref	_FUN_29ca6
+	xref	_ClearMessageArea
 	xref	_FUN_29d7e
 	xref	_LoadMissileFrames
 	xref	_FUN_29e32
@@ -37,7 +37,7 @@
 	xref	_ShowCombatHit
 	xref	_FindEffect
 	xref	_UpdateDyingStatus
-	xref	_FUN_2a7be
+	xref	_ReportHealing
 	xref	_ALV_70324
 	xref	_ALV_70330
 	xref	_ALV_70348
@@ -63,13 +63,13 @@
 
 	section	text,code
 
-; _FUN_292ca [$292ca-$29312] is implemented in C (src/)
+; _IsHelpless [$292ca-$29312] is implemented in C (src/)
 
-; _FUN_29312 [$29312-$29400] is implemented in C (src/)
+; _ComputeMovement [$29312-$29400] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _RecalcStats   [$29400]
-; called from: $701e8, _AppraiseGems, _AttackTarget, _CloudCoughing, _CombatantTurn, _DropItemToVault, _EclAddNpc, _EclDestroyItems ...
+; called from: $701e8, _AddItemToPlayer, _AiReadyBestWeapon, _ApplySpellToTargets, _AppraiseGems, _AttackTarget, _CannotCarry, _CloudCoughing ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _RecalcStats:
@@ -239,26 +239,26 @@ _LAB_29582:
 	move.b	136(a2),402(a2)
 	move.b	127(a2),390(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_2971c
+	jsr	_DexterityAcBonus
 	move.b	d0,-7(a5)
 	tst.l	12(a2)
 	lea	10(sp),sp
 	bne.w	_LAB_295e6
 	move.l	a2,-(sp)
-	jsr	_FUN_29894
+	jsr	_StrengthHitBonus
 	ext.w	d0
 	moveq	#0,d1
 	move.b	390(a2),d1
 	add.w	d1,d0
 	move.b	d0,390(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_29914
+	jsr	_StrengthDamageBonus
 	add.b	399(a2),d0
 	move.b	d0,399(a2)
 	addq.w	#8,sp
 _LAB_295e6:
 	move.l	a2,-(sp)
-	jsr	_FUN_28750
+	jsr	_ApplyWeaponStats
 	movea.l	8(a2),a3
 	addq.w	#4,sp
 _LAB_295f2:
@@ -268,12 +268,12 @@ _LAB_295f2:
 	beq.w	_LAB_29618
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_2888c
+	jsr	_ApplyArmorMovement
 	pea	-1(a5)
 	pea	-7(a5)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_288f6
+	jsr	_ApplyItemProtection
 	lea	24(sp),sp
 _LAB_29618:
 	movea.l	42(a3),a3
@@ -296,7 +296,7 @@ _LAB_29646:
 	clr.b	-3(a5)
 _LAB_2964a:
 	move.l	a2,-(sp)
-	jsr	_FUN_29312
+	jsr	_ComputeMovement
 	moveq	#0,d1
 	move.b	d0,d1
 	ext.l	d1
@@ -353,16 +353,16 @@ _LAB_2969a:
 _LAB_29718:
 	dc.b	$25,$6c,$75,$00
 
-; _FUN_2971c [$2971c-$297a2] is implemented in C (src/)
+; _DexterityAcBonus [$2971c-$297a2] is implemented in C (src/)
 
-; _FUN_297a2 [$297a2-$29812] is implemented in C (src/)
+; _DexterityMissileBonus [$297a2-$29812] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_29812   [$29812]
-; called from: _FUN_29894, _FUN_29914, _FUN_29988
+; _StrengthIndex   [$29812]
+; called from: _StrengthDamageBonus, _StrengthHitBonus, _StrengthWeightAllowance
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_29812:
+_StrengthIndex:
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	20(sp),a2
 	move.b	113(a2),d4
@@ -423,19 +423,19 @@ _LAB_2988a:
 	movem.l	(sp)+,d2-d4/a2
 	rts
 
-; _FUN_29894 [$29894-$29914] is implemented in C (src/)
+; _StrengthHitBonus [$29894-$29914] is implemented in C (src/)
 
-; _FUN_29914 [$29914-$29988] is implemented in C (src/)
+; _StrengthDamageBonus [$29914-$29988] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_29988   [$29988]
-; called from: $70206, _FUN_289d6, _FUN_339c6, _FUN_3b548
+; _StrengthWeightAllowance   [$29988]
+; called from: $70206, _ApplyEncumbranceMovement, _CannotCarry, _MaxEncumbrance
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_29988:
+_StrengthWeightAllowance:
 	movem.l	d2-d3,-(sp)
 	move.l	12(sp),-(sp)
-	jsr	_FUN_29812(pc)
+	jsr	_StrengthIndex(pc)
 	move.b	d0,d2
 	tst.b	d2
 	addq.w	#4,sp
@@ -515,11 +515,11 @@ _LAB_29a44:
 	movem.l	(sp)+,d2-d3
 	rts
 
-; _FUN_29a4c [$29a4c-$29a92] is implemented in C (src/)
+; _MarkSpellCast [$29a4c-$29a92] is implemented in C (src/)
 
-; _FUN_29a92 [$29a92-$29b3c] is implemented in C (src/)
+; _DestroyItem [$29a92-$29b3c] is implemented in C (src/)
 
-; _FUN_29b3c [$29b3c-$29b9e] is implemented in C (src/)
+; _GiveItemCopy [$29b3c-$29b9e] is implemented in C (src/)
 
 ; _ShowStatus [$29b9e-$29bca] is implemented in C (src/)
 _LAB_29bca:
@@ -527,7 +527,7 @@ _LAB_29bca:
 
 ; _PlayerMessage [$29bce-$29ca6] is implemented in C (src/)
 
-; _FUN_29ca6 [$29ca6-$29cde] is implemented in C (src/)
+; _ClearMessageArea [$29ca6-$29cde] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PrintPlayerName   [$29cde]
@@ -613,7 +613,7 @@ _LAB_29d7b:
 
 ;----------------------------------------------------------------------
 ; _AnimateMissile   [$29e70]
-; called from: $70242, _AffectSpellTargets, _AnimateRay, _BreathLightning, _BreathPoison, _CastSpell, _FUN_1aa22, _FUN_41bb0 ...
+; called from: $70242, _AffectSpellTargets, _AimCycleTarget, _AnimateRay, _BreathLightning, _BreathPoison, _BreathWeapon, _CastSpell ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _AnimateMissile:
@@ -690,11 +690,11 @@ _LAB_29ee0:
 	add.l	d1,d0
 	move.w	d0,-166(a5)
 	pea	-172(a5)
-	jsr	_ALV_70474(a4)                     ; far call -> _FUN_37608
+	jsr	_ALV_70474(a4)                     ; far call -> _LineInit
 	lea	20(sp),sp
 _LAB_29f50:
 	pea	-172(a5)
-	jsr	_ALV_7047a(a4)                     ; far call -> _FUN_3766e
+	jsr	_ALV_7047a(a4)                     ; far call -> _LineStep
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_29f62
@@ -889,7 +889,7 @@ _LAB_2a130:
 	move.b	19(a5),d0
 	add.w	d0,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
@@ -936,10 +936,10 @@ _LAB_2a1d8:
 	addq.w	#2,sp
 	bne.w	_LAB_2a20c
 	move.w	d4,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,8(a5)
 	move.w	d4,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,-178(a5)
 	moveq	#0,d4
 	addq.w	#4,sp
@@ -950,10 +950,10 @@ _LAB_2a20c:
 	addq.w	#2,sp
 	bne.w	_LAB_2a232
 	move.w	d5,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,10(a5)
 	move.w	d5,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,-180(a5)
 	moveq	#0,d5
 	addq.w	#4,sp
@@ -1101,10 +1101,10 @@ _LAB_2a3b0:
 	addq.w	#2,sp
 	bne.w	_LAB_2a3de
 	move.w	d4,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,8(a5)
 	move.w	d4,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,-178(a5)
 	moveq	#0,d4
 	addq.w	#4,sp
@@ -1115,10 +1115,10 @@ _LAB_2a3de:
 	addq.w	#2,sp
 	bne.w	_LAB_2a404
 	move.w	d5,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,10(a5)
 	move.w	d5,-(sp)
-	jsr	_ALV_7046e(a4)                     ; far call -> _FUN_374da
+	jsr	_ALV_7046e(a4)                     ; far call -> _SignOf
 	add.w	d0,-180(a5)
 	moveq	#0,d5
 	addq.w	#4,sp
@@ -1196,7 +1196,7 @@ _LAB_2a458:
 	move.b	19(a5),d0
 	add.w	d0,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _FUN_3d7d0
+	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
@@ -1221,6 +1221,6 @@ _LAB_2a500:
 
 ; _UpdateDyingStatus [$2a704-$2a7be] is implemented in C (src/)
 
-; _FUN_2a7be [$2a7be-$2a830] is implemented in C (src/)
+; _ReportHealing [$2a7be-$2a830] is implemented in C (src/)
 
 	end

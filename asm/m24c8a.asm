@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xref	_FUN_24c8a
-	xref	_FUN_24ccc
-	xref	_FUN_24d00
-	xref	_FUN_24d2a
+	xref	_CurrentWeaponItem
+	xref	_ProtNormalMissilesEffect
+	xref	_SlowEffect
+	xref	_StrengthDrainEffect
 
 	section	text,code
 
-; _FUN_24c8a [$24c8a-$24ccc] is implemented in C (src/)
+; _CurrentWeaponItem [$24c8a-$24ccc] is implemented in C (src/)
 
-; _FUN_24ccc [$24ccc-$24d00] is implemented in C (src/)
+; _ProtNormalMissilesEffect [$24ccc-$24d00] is implemented in C (src/)
 
-; _FUN_24d00 [$24d00-$24d2a] is implemented in C (src/)
+; _SlowEffect [$24d00-$24d2a] is implemented in C (src/)
 
-; _FUN_24d2a [$24d2a-$24d9c] is implemented in C (src/)
+; _StrengthDrainEffect [$24d2a-$24d9c] is implemented in C (src/)
 _LAB_24d9c:
 	dc.b	'is weakened',0
 

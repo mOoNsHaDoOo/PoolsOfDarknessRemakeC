@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_374cc
-	xref	_FUN_37490
+	xref	_SaveVaultFile
 
 	section	text,code
 
-; _FUN_37490 [$37490-$374cc] is implemented in C (src/)
+; _SaveVaultFile [$37490-$374cc] is implemented in C (src/)
 _LAB_374cc:
 	dc.b	'Vault%c.DAT',0
 

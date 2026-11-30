@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_757ee;
-extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
 extern volatile GameVars * GameVars;
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_42648   [$42648, original module m42648]
+ * SpellEntangle   [$42648, original module m42648]
  * called from: FUN_44d32
  */
-void FUN_42648(void)
+void SpellEntangle(void)
 
 {
   Player *p1;
@@ -29,16 +29,16 @@ void FUN_42648(void)
   
   DAT_76c53 = 1;
   if (GameVars->unk_022 == 0) {
-    for (uVar2 = 1; (UBYTE)uVar2 <= DAT_76c52; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
-      if (*(LONG *)(&DAT_757ee + uVar2 * 4) != 0) {
-        p1 = *(Player **)(&DAT_757ee + uVar2 * 4);
+    for (uVar2 = 1; (UBYTE)uVar2 <= SpellTargetCount; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
+      if (*(LONG *)(&SpellTargets + uVar2 * 4) != 0) {
+        p1 = *(Player **)(&SpellTargets + uVar2 * 4);
         cVar1 = SavingThrow(p1,4,0);
         p8 = "is entangled";
         p7 = (WORD)cVar1;
         p6 = 1;
         p5 = 0;
         p4 = 0;
-        p3 = FUN_45db4(0x4e);
+        p3 = SpellDuration(0x4e);
         ApplySpellEffect(p1,EF_BEFUDDLED,p3,p4,p5,p6,p7,p8);
       }
     }

@@ -10,10 +10,10 @@
 	xref	_AiTryCast
 	xref	_AiStepDirection
 	xref	_FUN_17372
-	xref	_FUN_173c0
+	xref	_CheckCombatHotkeys
 	xref	_CombatStep
 	xref	_CombatAttacks
-	xref	_FUN_1895c
+	xref	_CombatFlee
 	xref	_AiPickTarget
 	xref	_ALV_7010e
 	xref	_ALV_70126
@@ -29,7 +29,7 @@
 	xref	_DAT_75e25
 	xref	_PartyFacing
 	xref	_DAT_76961
-	xref	_DAT_76962
+	xref	_EnemyStrength
 	xref	_DAT_76963
 	xref	_DAT_76964
 	xref	_DAT_76965
@@ -103,7 +103,7 @@ _LAB_16bf2:
 	lea	12(sp),sp
 _LAB_16c2c:
 	move.l	a2,-(sp)
-	jsr	_FUN_173c0
+	jsr	_CheckCombatHotkeys
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_16f42
@@ -129,7 +129,7 @@ _LAB_16c2c:
 	move.b	_DAT_76961(a4),d1
 	add.w	d1,d0
 	moveq	#0,d1
-	move.b	_DAT_76962(a4),d1
+	move.b	_EnemyStrength(a4),d1
 	cmp.w	d1,d0
 	addq.w	#4,sp
 	bge.w	_LAB_16c98
@@ -210,7 +210,7 @@ _LAB_16d20:
 	tst.b	-1(a5)
 	beq.w	_LAB_16d64
 	move.l	a2,-(sp)
-	jsr	_FUN_1895c
+	jsr	_CombatFlee
 	move.b	d0,d2
 	addq.w	#4,sp
 	bra.w	_LAB_16d66
@@ -368,7 +368,7 @@ _LAB_16ee4:
 	tst.b	388(a2)
 	beq.w	_LAB_16ef6
 	move.l	a2,-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _FUN_292ca
+	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_16f00

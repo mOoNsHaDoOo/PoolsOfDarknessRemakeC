@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_175ee
-	xdef	_FUN_17710
-	xdef	_FUN_17ba6
+	xdef	_AiRateWeapon
+	xdef	_AiReadyBestWeapon
+	xdef	_AiNextSpellCandidate
 	xdef	_DealDamage
-	xref	_FUN_17c04
-	xref	_FUN_17cc8
+	xref	_AiSortCombatSpells
+	xref	_AiChooseSpell
 	xref	_FUN_17d34
 	xref	_PrepareCombatTurn
-	xref	_FUN_17f1c
-	xref	_FUN_18a0c
+	xref	_AttackDamage
+	xref	_ComputeAttacksThisRound
 	xref	_ALV_70144
 	xref	_ALV_701d4
 	xref	_ALV_701e6
@@ -47,11 +47,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_175ee   [$175ee]
-; called from: _FUN_17710
+; _AiRateWeapon   [$175ee]
+; called from: _AiReadyBestWeapon
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_175ee:
+_AiRateWeapon:
 	link.w	a5,#$fff0
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	12(a5),a2
@@ -174,11 +174,11 @@ _LAB_17702:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_17710   [$17710]
+; _AiReadyBestWeapon   [$17710]
 ; called from: _FleeInPanic, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_17710:
+_AiReadyBestWeapon:
 	link.w	a5,#$ffee
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -320,7 +320,7 @@ _LAB_17886:
 	beq.w	_LAB_17914
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_175ee(pc)
+	jsr	_AiRateWeapon(pc)
 	move.b	d0,d2
 	moveq	#0,d0
 	move.b	d3,d0
@@ -499,7 +499,7 @@ _LAB_17a84:
 	tst.l	12(a2)
 	beq.w	_LAB_17a9a
 	move.l	12(a2),-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	addq.w	#4,sp
 _LAB_17a9a:
 	move.l	a2,-(sp)
@@ -522,7 +522,7 @@ _LAB_17ace:
 	move.l	a3,d0
 	beq.w	_LAB_17ada
 	move.l	a3,-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	addq.w	#4,sp
 _LAB_17ada:
 	move.b	#1,-16(a5)
@@ -530,7 +530,7 @@ _LAB_17ae0:
 	move.l	a2,-(sp)
 	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	move.l	a2,-(sp)
-	jsr	_FUN_18a0c
+	jsr	_ComputeAttacksThisRound
 	move.b	#1,-15(a5)
 	tst.l	16(a2)
 	addq.w	#8,sp
@@ -553,13 +553,13 @@ _LAB_17b12:
 	beq.w	_LAB_17b3a
 _LAB_17b2a:
 	move.l	a3,-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	move.b	#1,-16(a5)
 	addq.w	#4,sp
 	bra.w	_LAB_17b4a
 _LAB_17b3a:
 	move.l	16(a2),-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	move.b	#1,-16(a5)
 	addq.w	#4,sp
 _LAB_17b4a:
@@ -572,7 +572,7 @@ _LAB_17b4c:
 	tst.l	16(a2)
 	beq.w	_LAB_17b6a
 	move.l	16(a2),-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	addq.w	#4,sp
 _LAB_17b6a:
 	move.l	a2,-(sp)
@@ -581,7 +581,7 @@ _LAB_17b6a:
 	addq.w	#4,sp
 	beq.w	_LAB_17b82
 	move.l	-8(a5),-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _FUN_3212a
+	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
 	addq.w	#4,sp
 _LAB_17b82:
 	move.b	#1,-16(a5)
@@ -592,7 +592,7 @@ _LAB_17b88:
 	addq.w	#4,sp
 	beq.w	_LAB_17b9e
 	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
+	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
 	addq.w	#4,sp
 _LAB_17b9e:
 	movem.l	(sp)+,d2-d7/a2-a3
@@ -600,11 +600,11 @@ _LAB_17b9e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_17ba6   [$17ba6]
-; called from: _FUN_17cc8
+; _AiNextSpellCandidate   [$17ba6]
+; called from: _AiChooseSpell
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_17ba6:
+_AiNextSpellCandidate:
 	movem.l	d2,-(sp)
 	moveq	#0,d2
 _LAB_17bac:
@@ -642,15 +642,15 @@ _LAB_17bfa:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_17c04 [$17c04-$17cc8] is implemented in C (src/)
+; _AiSortCombatSpells [$17c04-$17cc8] is implemented in C (src/)
 
-; _FUN_17cc8 [$17cc8-$17d34] is implemented in C (src/)
+; _AiChooseSpell [$17cc8-$17d34] is implemented in C (src/)
 
 ; _FUN_17d34 [$17d34-$17d36] is implemented in C (src/)
 
 ; _PrepareCombatTurn [$17d36-$17f1c] is implemented in C (src/)
 
-; _FUN_17f1c [$17f1c-$17fdc] is implemented in C (src/)
+; _AttackDamage [$17f1c-$17fdc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _DealDamage   [$17fdc]
@@ -825,7 +825,7 @@ _LAB_18178:
 	move.b	(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
+	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
 	move.l	a2,-(sp)
 	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	lea	22(sp),sp
@@ -884,7 +884,7 @@ _LAB_1824e:
 	addq.b	#2,d2
 _LAB_18250:
 	move.l	a2,-(sp)
-	jsr	_ALV_70144(a4)                     ; far call -> _FUN_230fc
+	jsr	_ALV_70144(a4)                     ; far call -> _DropEffects
 	tst.b	388(a2)
 	addq.w	#4,sp
 	bne.w	_LAB_18270
@@ -897,7 +897,7 @@ _LAB_18250:
 _LAB_18270:
 	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 _LAB_18274:
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
+	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
 	movem.l	(sp)+,d2-d5/a2
 	unlk	a5
 	rts

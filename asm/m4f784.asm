@@ -7,14 +7,14 @@
 	xdef	_LAB_4f83c
 	xdef	_LAB_4f841
 	xdef	_LAB_4f846
-	xref	_FUN_4f784
-	xref	_FUN_4f7b0
+	xref	_ReadFileToEnd
+	xref	_BuildDiskPath
 
 	section	text,code
 
-; _FUN_4f784 [$4f784-$4f7b0] is implemented in C (src/)
+; _ReadFileToEnd [$4f784-$4f7b0] is implemented in C (src/)
 
-; _FUN_4f7b0 [$4f7b0-$4f83c] is implemented in C (src/)
+; _BuildDiskPath [$4f7b0-$4f83c] is implemented in C (src/)
 _LAB_4f83c:
 	dc.b	'DF0:',0
 _LAB_4f841:

@@ -5,17 +5,17 @@
 	include	"pod.i"
 
 	xdef	_LAB_4f39c
-	xref	_FUN_4f248
-	xref	_FUN_4f278
-	xref	_FUN_4f354
+	xref	_PlayMusic
+	xref	_StartSongVoices
+	xref	_StartSong
 
 	section	text,code
 
-; _FUN_4f248 [$4f248-$4f278] is implemented in C (src/)
+; _PlayMusic [$4f248-$4f278] is implemented in C (src/)
 
-; _FUN_4f278 [$4f278-$4f354] is implemented in C (src/)
+; _StartSongVoices [$4f278-$4f354] is implemented in C (src/)
 
-; _FUN_4f354 [$4f354-$4f39c] is implemented in C (src/)
+; _StartSong [$4f354-$4f39c] is implemented in C (src/)
 _LAB_4f39c:
 	dc.b	'Song out of range (%d/%d)',0
 

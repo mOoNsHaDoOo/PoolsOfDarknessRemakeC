@@ -28,7 +28,7 @@ void FUN_27030(void)
 
 /*
  * FUN_27032   [$27032, original module m27030]
- * called from: FUN_355c2
+ * called from: LoadCharacterIcon
  */
 void FUN_27032(void)
 
@@ -37,25 +37,25 @@ void FUN_27032(void)
 }
 
 /*
- * FUN_27034   [$27034, original module m27030]
- * called from: Draw3DView, EclLoadMonster, FUN_2f7ec, FUN_3d8a4, FUN_3dad4, LoadGameMenu, PlayTitleIntro, StartCombat
+ * SwitchDisplayMode   [$27034, original module m27030]
+ * called from: Draw3DView, EclLoadMonster, LoadBigPic, LoadGameMenu, LoadPicFile, PlayFinale, PlayTitleIntro, StartCombat
  */
-void FUN_27034(WORD p1)
+void SwitchDisplayMode(WORD p1)
 
 {
   if ((p1 != DAT_70e7e) && (DAT_70e7e < 7)) {
                     /* WARNING: Switch is manually overridden */
     switch(DAT_70e7e) {
     case 0:
-      FUN_3da24();
-      FUN_4724e();
+      UnloadPicFile();
+      FreeMapIconSets();
       FreeBackdrop();
       break;
     case 2:
-      FUN_3da24();
+      UnloadPicFile();
       break;
     case 3:
-      FUN_3db74();
+      FreeBigPic();
       break;
     case 4:
       break;
@@ -81,7 +81,7 @@ LONG FUN_2716e(WORD p1,LONG p2)
 
 /*
  * CheckSaveDisk   [$27180, original module m27030]
- * called from: FUN_273d8
+ * called from: GameMain
  */
 void CheckSaveDisk(void)
 
@@ -105,7 +105,7 @@ void CheckSaveDisk(void)
   }
   if (bVar1) {
     SetDrawMode(1);
-    FUN_4df80();
+    DrawPlainFrame();
     PrintAt(6,4,0xf,0,(LONG)LAB_272f5 /* "WARNING: You are playing" */);
     PrintAt(6,6,0xf,0,(LONG)LAB_2730e /* "on a write protected disk;" */);
     PrintAt(6,8,0xf,0,(LONG)LAB_27329 /* "Please duplicate the" */);
@@ -118,7 +118,7 @@ void CheckSaveDisk(void)
     UpdateScreen();
     cVar3 = ChooseMenu((LONG)LAB_273b7 /* "Do you wish to continue? " */,"Yes No",10,10);
     if (cVar3 == 'N') {
-      FUN_4892e();
+      QuitGame();
     }
   }
   return;

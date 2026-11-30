@@ -17,48 +17,48 @@ extern volatile UWORD DAT_749ba;
 extern volatile UWORD DAT_749bc;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_76e82;
-extern Player * volatile DAT_76e8c;
 extern volatile UBYTE DAT_76e90;
 extern volatile BYTE DAT_76e91;
+extern Player * volatile NewCharacter;
 
 /*
- * FUN_1ef0e   [$1ef0e, original module m1e7ae]
- * called from: FUN_1f6ca
+ * InitNewCharacterClass   [$1ef0e, original module m1e7ae]
+ * called from: PickRaceClassScreen
  */
-void FUN_1ef0e(void)
+void InitNewCharacterClass(void)
 
 {
   WORD iVar1;
   
-  FUN_1e524(DAT_76e8c);
-  DAT_76e8c->experience = 0x16e361;
-  DAT_76e8c->highest_level = 1;
-  FUN_1da82(DAT_76e8c);
-  if (DAT_76e8c->level[6] != 0) {
-    FUN_4c7b6(DAT_76e8c);
+  ApplyRaceTraits(NewCharacter);
+  NewCharacter->experience = 0x16e361;
+  NewCharacter->highest_level = 1;
+  SetStartingLevels(NewCharacter);
+  if (NewCharacter->level[6] != 0) {
+    ComputeThiefSkills(NewCharacter);
   }
-  DAT_76e8c->weapon_mask = 0;
-  DAT_76e8c->thac0_base = 0;
+  NewCharacter->weapon_mask = 0;
+  NewCharacter->thac0_base = 0;
   iVar1 = 0;
   do {
-    if (DAT_76e8c->level[iVar1] != 0) {
-      if (DAT_76e8c->thac0_base <
-          (UBYTE)(&DAT_71de0)[(ULONG)DAT_76e8c->level[iVar1] + (LONG)iVar1 * 0x16]) {
-        DAT_76e8c->thac0_base =
-             (&DAT_71de0)[(ULONG)DAT_76e8c->level[iVar1] + (LONG)iVar1 * 0x16];
+    if (NewCharacter->level[iVar1] != 0) {
+      if (NewCharacter->thac0_base <
+          (UBYTE)(&DAT_71de0)[(ULONG)NewCharacter->level[iVar1] + (LONG)iVar1 * 0x16]) {
+        NewCharacter->thac0_base =
+             (&DAT_71de0)[(ULONG)NewCharacter->level[iVar1] + (LONG)iVar1 * 0x16];
       }
-      DAT_76e8c->weapon_mask = (&DAT_71e7a)[iVar1] + DAT_76e8c->weapon_mask;
+      NewCharacter->weapon_mask = (&DAT_71e7a)[iVar1] + NewCharacter->weapon_mask;
     }
     iVar1++;
   } while (iVar1 < 7);
-  ComputeSavingThrows(DAT_76e8c);
-  CurrentPlayer = DAT_76e8c;
+  ComputeSavingThrows(NewCharacter);
+  CurrentPlayer = NewCharacter;
   return;
 }
 
 /*
  * FUN_1efec   [$1efec, original module m1e7ae]
- * called from: FUN_1f6ca
+ * called from: PickRaceClassScreen
  */
 void FUN_1efec(void)
 
@@ -74,29 +74,29 @@ void FUN_1efec(void)
 void FUN_1eff4(void)
 
 {
-  DAT_76e8c->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
+  NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
   return;
 }
 
 /*
- * FUN_1f016   [$1f016, original module m1e7ae]
+ * FixAlignmentForClass   [$1f016, original module m1e7ae]
  * called from: FUN_1f38c, FUN_1f3c4
  */
-void FUN_1f016(void)
+void FixAlignmentForClass(void)
 
 {
   UBYTE bVar1;
   
   DAT_76e90 = (&DAT_7123e)
-                 [(LONG)(WORD)((WORD)(BYTE)DAT_76e8c->char_class + (UWORD)DAT_70e26) * 0xc];
+                 [(LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc];
   DAT_76e91 = '\0';
   DAT_757a2 = '\0';
   while (((WORD)DAT_757a2 < (WORD)(UWORD)DAT_76e90 && (DAT_76e91 == '\0'))) {
-    DAT_76e8c->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
+    NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
     if ((&DAT_7123f)
         [(LONG)(WORD)DAT_757a2 +
-         (LONG)(WORD)((WORD)(BYTE)DAT_76e8c->char_class + (UWORD)DAT_70e26) * 0xc] ==
-        DAT_76e8c->alignment) {
+         (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
+        NewCharacter->alignment) {
       DAT_76e91 = 1;
     }
     DAT_757a2++;
@@ -105,13 +105,13 @@ void FUN_1f016(void)
     bVar1 = false;
     DAT_749ba = 1;
     while ((DAT_749ba < 4 && (!bVar1))) {
-      DAT_76e8c->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
+      NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
       DAT_757a2 = '\0';
       while (((WORD)DAT_757a2 < (WORD)(UWORD)DAT_76e90 && (!bVar1))) {
         if ((&DAT_7123f)
             [(LONG)(WORD)DAT_757a2 +
-             (LONG)(WORD)((WORD)(BYTE)DAT_76e8c->char_class + (UWORD)DAT_70e26) * 0xc] ==
-            DAT_76e8c->alignment) {
+             (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
+            NewCharacter->alignment) {
           bVar1 = true;
         }
         DAT_757a2++;
@@ -128,7 +128,7 @@ void FUN_1f016(void)
 
 /*
  * FUN_1f23a   [$1f23a, original module m1e7ae]
- * called from: FUN_1f016, FUN_1f3c4
+ * called from: FUN_1f3c4, FixAlignmentForClass
  */
 void FUN_1f23a(void)
 
@@ -150,7 +150,7 @@ void FUN_1f23a(void)
 
 /*
  * FUN_1f3ac   [$1f3ac, original module m1e7ae]
- * called from: FUN_1f6ca
+ * called from: PickRaceClassScreen
  */
 void FUN_1f3ac(void)
 
@@ -161,11 +161,11 @@ void FUN_1f3ac(void)
 
 /*
  * FUN_1f3b2   [$1f3b2, original module m1e7ae]
- * called from: FUN_1f6ca
+ * called from: PickRaceClassScreen
  */
 void FUN_1f3b2(void)
 
 {
-  DAT_76e8c->sex = (BYTE)DAT_749b8 - 1;
+  NewCharacter->sex = (BYTE)DAT_749b8 - 1;
   return;
 }

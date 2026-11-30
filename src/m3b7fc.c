@@ -8,16 +8,16 @@
 extern __far BYTE LAB_3b898[];
 
 /*
- * FUN_3b7fc   [$3b7fc, original module m3b7fc]
+ * GiveMoney   [$3b7fc, original module m3b7fc]
  * called from: TradeMoney
  */
-void FUN_3b7fc(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
+void GiveMoney(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
 
 {
   WORD p2_00;
   UWORD uVar1;
   
-  uVar1 = FUN_3b548(*(Player **)p2);
+  uVar1 = MaxEncumbrance(*(Player **)p2);
   if ((LONG)(ULONG)uVar1 < (LONG)(p3 + (ULONG)*(UWORD *)(*(LONG *)p2 + 0x56))) {
     ShowStatus((LONG)LAB_3b898 /* "Overloaded" */);
     WaitShort();
@@ -27,10 +27,10 @@ void FUN_3b7fc(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
     p2_00 = (WORD)p3;
     *(WORD *)(*(LONG *)p1 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2) =
          *(WORD *)(*(LONG *)p1 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2) - p2_00;
-    FUN_3b564(*(Player **)p1,p2_00);
+    SubtractEncumbrance(*(Player **)p1,p2_00);
     *(WORD *)(*(LONG *)p2 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2) =
          p2_00 + *(WORD *)(*(LONG *)p2 + 0x4c + (LONG)(WORD)(BYTE)p4 * 2);
-    FUN_3b57e(*(Player **)p2,p2_00);
+    AddEncumbrance(*(Player **)p2,p2_00);
   }
   return;
 }

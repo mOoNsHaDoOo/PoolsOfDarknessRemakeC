@@ -5,24 +5,24 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_757ee;
-extern volatile UBYTE DAT_758e2;
 extern volatile UBYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
-extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
 extern volatile UBYTE DAT_76d44;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_41aa8;
 extern __far BYTE LAB_41ba6[];
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_419a4   [$419a4, original module m419a4]
+ * SpellFireball   [$419a4, original module m419a4]
  * called from: FUN_44d32
  */
-void FUN_419a4(void)
+void SpellFireball(void)
 
 {
   WORD sVar1;
@@ -33,23 +33,23 @@ void FUN_419a4(void)
   UBYTE *p6;
   
   DAT_76c53 = 1;
-  if (DAT_758e2 == 0x85) {
+  if (CastingSpell == 0x85) {
     sVar1 = RollDice(1,3);
     bVar2 = (BYTE)sVar1 * 2 + 1;
   }
   else {
-    bVar2 = FUN_2aad2((UWORD)DAT_758e2,0);
+    bVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
   }
   if (GameVars->unk_022 == 0) {
     FindInArea((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
     for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-      *(ULONG *)(&DAT_757ee + uVar3 * 4) = (&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]]
+      *(ULONG *)(&SpellTargets + uVar3 * 4) = (&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]]
       ;
     }
-    DAT_76c52 = DAT_76d44;
+    SpellTargetCount = DAT_76d44;
   }
   CenterView((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,0,8);
-  if (DAT_758e2 == 0x73) {
+  if (CastingSpell == 0x73) {
     uVar4 = (UWORD)bVar2;
   }
   else {
@@ -57,16 +57,16 @@ void FUN_419a4(void)
   }
   p6 = &LAB_41aa8;
   p5 = 9;
-  sVar1 = FUN_22f82((UWORD)bVar2,6);
-  FUN_45e88((UWORD)DAT_758e2,0,0,uVar4 + sVar1,p5,(LONG)p6);
+  sVar1 = RollDamageDice((UWORD)bVar2,6);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,uVar4 + sVar1,p5,(LONG)p6);
   return;
 }
 
 /*
- * FUN_41aaa   [$41aaa, original module m419a4]
- * called from: FUN_41b8a, FUN_41f0e
+ * CounterEffectOnSide   [$41aaa, original module m419a4]
+ * called from: SpellHaste, SpellSlow
  */
-void FUN_41aaa(WORD p1,WORD p2,LONG p3)
+void CounterEffectOnSide(WORD p1,WORD p2,LONG p3)
 
 {
   BYTE cVar1;
@@ -74,35 +74,35 @@ void FUN_41aaa(WORD p1,WORD p2,LONG p3)
   ULONG uVar3;
   
   DAT_76c53 = 1;
-  cVar1 = FUN_2aad2((UWORD)DAT_758e2,0);
-  for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76c52; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-    if ((*(BYTE *)(*(LONG *)(&DAT_757ee + uVar3 * 4) + 0x5f) == (BYTE)p2) && (cVar1 != '\0')) {
+  cVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  for (uVar3 = 1; (UBYTE)uVar3 <= SpellTargetCount; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
+    if ((*(BYTE *)(*(LONG *)(&SpellTargets + uVar3 * 4) + 0x5f) == (BYTE)p2) && (cVar1 != '\0')) {
       cVar1 = cVar1 + -1;
-      cVar2 = CureEffect(*(Player **)(&DAT_757ee + uVar3 * 4),p1 & 0xff);
+      cVar2 = CureEffect(*(Player **)(&SpellTargets + uVar3 * 4),p1 & 0xff);
       if (cVar2 != '\0') {
-        *(ULONG *)(&DAT_757ee + uVar3 * 4) = 0;
+        *(ULONG *)(&SpellTargets + uVar3 * 4) = 0;
       }
     }
     else {
-      *(ULONG *)(&DAT_757ee + uVar3 * 4) = 0;
+      *(ULONG *)(&SpellTargets + uVar3 * 4) = 0;
     }
   }
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p3);
-  for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76c52; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-    if (*(LONG *)(&DAT_757ee + uVar3 * 4) != 0) {
-      TriggerEvent(0x12,&DAT_757ee + uVar3 * 4);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,p3);
+  for (uVar3 = 1; (UBYTE)uVar3 <= SpellTargetCount; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
+    if (*(LONG *)(&SpellTargets + uVar3 * 4) != 0) {
+      TriggerEvent(0x12,&SpellTargets + uVar3 * 4);
     }
   }
   return;
 }
 
 /*
- * FUN_41b8a   [$41b8a, original module m419a4]
+ * SpellHaste   [$41b8a, original module m419a4]
  * called from: FUN_44d32
  */
-void FUN_41b8a(void)
+void SpellHaste(void)
 
 {
-  FUN_41aaa(0x2a,(WORD)(BYTE)CurrentPlayer->combat_side,(LONG)LAB_41ba6 /* "is Hasted" */);
+  CounterEffectOnSide(0x2a,(WORD)(BYTE)CurrentPlayer->combat_side,(LONG)LAB_41ba6 /* "is Hasted" */);
   return;
 }

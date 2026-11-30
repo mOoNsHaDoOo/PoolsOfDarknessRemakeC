@@ -6,11 +6,11 @@
 
 	xdef	_FUN_3d524
 	xdef	_FormatText
-	xdef	_FUN_3d5a4
-	xdef	_FUN_3d650
-	xdef	_FUN_3d6fc
-	xdef	_FUN_3d766
-	xdef	_FUN_3d7d0
+	xdef	_StringGreater
+	xdef	_StringLess
+	xdef	_StringStartsWith
+	xdef	_StringIsPrefix
+	xdef	_WaitMillis
 	xdef	_LAB_3d9f8
 	xdef	_LAB_3d9fc
 	xdef	_LAB_3da12
@@ -18,16 +18,16 @@
 	xdef	_LAB_3da1b
 	xdef	_LAB_3da1f
 	xref	_StrLength
-	xref	_FUN_3d4be
+	xref	_IsOdd
 	xref	_FUN_3d4ca
 	xref	_Random
-	xref	_FUN_3d4ec
-	xref	_FUN_3d4f8
-	xref	_FUN_3d508
+	xref	_PollKey
+	xref	_HighByte
+	xref	_LowByte
 	xref	_FUN_3d516
 	xref	_FUN_3d56a
-	xref	_FUN_3d83a
-	xref	_FUN_3d8a4
+	xref	_DrawPicFrame
+	xref	_LoadPicFile
 	xref	_ALV_70330
 	xref	_ALV_7087c
 	xref	_ALV_708d6
@@ -42,23 +42,23 @@
 
 	section	text,code
 
-; _FUN_3d4be [$3d4be-$3d4ca] is implemented in C (src/)
+; _IsOdd [$3d4be-$3d4ca] is implemented in C (src/)
 
 ; _FUN_3d4ca [$3d4ca-$3d4e0] is implemented in C (src/)
 
 ; _Random [$3d4e0-$3d4ec] is implemented in C (src/)
 
-; _FUN_3d4ec [$3d4ec-$3d4f8] is implemented in C (src/)
+; _PollKey [$3d4ec-$3d4f8] is implemented in C (src/)
 
-; _FUN_3d4f8 [$3d4f8-$3d508] is implemented in C (src/)
+; _HighByte [$3d4f8-$3d508] is implemented in C (src/)
 
-; _FUN_3d508 [$3d508-$3d516] is implemented in C (src/)
+; _LowByte [$3d508-$3d516] is implemented in C (src/)
 
 ; _FUN_3d516 [$3d516-$3d524] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3d524   [$3d524]
-; called from: $705cc, _ExploreMenu, _FUN_1b3b4, _FUN_273d8, _FUN_27724, _FUN_3b170
+; called from: $705cc, _ExploreMenu, _FUN_27724, _GameMain, _GodsIntervene, _ModifyCharacter
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_3d524:
@@ -95,7 +95,7 @@ _LAB_3d568:
 
 ;----------------------------------------------------------------------
 ; _FormatText   [$3d578]
-; called from: $705d2, _AddCharacterMenu, _AppraiseGems, _AskAreYouSure, _CastSpellMessage, _CheckOldAge, _ChooseCharacter, _ChooseCoinType ...
+; called from: $705d2, _AddCharacterMenu, _AddSpellMenuEntry, _AimMenu, _AppraiseGems, _AskAreYouSure, _BreathWeapon, _BuildMenuHotkeys ...
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FormatText:
@@ -105,7 +105,7 @@ _FormatText:
 	pea	_FUN_3d56a
 	pea	16(sp)
 	move.l	16(sp),-(sp)
-	jsr	_ALV_70aa4(a4)                     ; far call -> _FUN_56262
+	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore
 	movea.l	_DAT_74f94(a4),a0
 	clr.b	(a0)
 	lea	_DAT_74f9e(a4),a0
@@ -114,11 +114,11 @@ _FormatText:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3d5a4   [$3d5a4]
-; called from: $705d8, _FUN_21386
+; _StringGreater   [$3d5a4]
+; called from: $705d8, _SetStringCompareFlags
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3d5a4:
+_StringGreater:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	28(sp),a2
 	movea.l	32(sp),a3
@@ -205,11 +205,11 @@ _LAB_3d646:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3d650   [$3d650]
-; called from: $705de, _FUN_21386
+; _StringLess   [$3d650]
+; called from: $705de, _SetStringCompareFlags
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3d650:
+_StringLess:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	28(sp),a3
 	movea.l	32(sp),a2
@@ -296,11 +296,11 @@ _LAB_3d6f2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3d6fc   [$3d6fc]
-; called from: $705e4, _FUN_21386
+; _StringStartsWith   [$3d6fc]
+; called from: $705e4, _SetStringCompareFlags
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3d6fc:
+_StringStartsWith:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	28(sp),a3
 	movea.l	32(sp),a2
@@ -355,11 +355,11 @@ _LAB_3d75c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3d766   [$3d766]
-; called from: $705ea, _FUN_21386
+; _StringIsPrefix   [$3d766]
+; called from: $705ea, _SetStringCompareFlags
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3d766:
+_StringIsPrefix:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	28(sp),a2
 	movea.l	32(sp),a3
@@ -414,11 +414,11 @@ _LAB_3d7c6:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3d7d0   [$3d7d0]
-; called from: $705f0, _AnimateMissile, _AttackTarget, _CombatantFalls, _EclDamage, _EclDelay, _FUN_3da52, _PlayerCombatTurn ...
+; _WaitMillis   [$3d7d0]
+; called from: $705f0, _AnimateMissile, _AttackTarget, _CombatantFalls, _EclDamage, _EclDelay, _PlayerCombatTurn, _PrintTextBox ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_3d7d0:
+_WaitMillis:
 	movem.l	d2-d4,-(sp)
 	move.w	16(sp),d4
 	tst.w	d4
@@ -452,20 +452,20 @@ _LAB_3d7e2:
 	bge.w	_LAB_3d824
 	addq.l	#1,d2
 _LAB_3d824:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	add.l	d0,d2
 _LAB_3d82a:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	cmp.l	d2,d0
 	bge.w	_LAB_3d838
-	jsr	_ALV_708d6(a4)                     ; far call -> _FUN_4f05e
+	jsr	_ALV_708d6(a4)                     ; far call -> _UpdateMusic
 	bra.w	_LAB_3d82a
 _LAB_3d838:
 	bra.w	_LAB_3d7dc
 
-; _FUN_3d83a [$3d83a-$3d8a4] is implemented in C (src/)
+; _DrawPicFrame [$3d83a-$3d8a4] is implemented in C (src/)
 
-; _FUN_3d8a4 [$3d8a4-$3d9f8] is implemented in C (src/)
+; _LoadPicFile [$3d8a4-$3d9f8] is implemented in C (src/)
 _LAB_3d9f8:
 	dc.b	$50,$49,$43,$00
 _LAB_3d9fc:

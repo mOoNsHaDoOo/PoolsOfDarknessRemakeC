@@ -12,7 +12,7 @@
 	xref	_MoveForward
 	xref	_WalkForward
 	xref	_DoMoveForward
-	xref	_FUN_3d030
+	xref	_EraseOverlandParty
 	xref	_ALV_70012
 	xref	_ALV_70024
 	xref	_ALV_701bc
@@ -68,7 +68,7 @@
 ;----------------------------------------------------------------------
 _MoveOverland:
 	movem.l	d2-d3,-(sp)
-	jsr	_FUN_3d030
+	jsr	_EraseOverlandParty
 	movea.l	_GameVars(a4),a0
 	movea.l	_GameVars(a4),a1
 	move.b	37(a0),23(a1)
@@ -115,17 +115,17 @@ _LAB_3ca0e:
 	move.b	d2,37(a0)
 	movea.l	_GameVars(a4),a0
 	move.b	d3,38(a0)
-	jsr	_ALV_70564(a4)                     ; far call -> _FUN_3cfc4
+	jsr	_ALV_70564(a4)                     ; far call -> _DrawOverlandParty
 	move.w	#3,-(sp)
 	move.w	#$c,-(sp)
-	jsr	_ALV_70024(a4)                     ; far call -> _FUN_129f6
+	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d3
 	rts
 
 ;----------------------------------------------------------------------
 ; _ExploreMenu   [$3ca36]
-; called from: $7055a, _FUN_301e4
+; called from: $7055a, _AdventureLoop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ExploreMenu:
@@ -183,7 +183,7 @@ _LAB_3cabe:
 	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
 	addq.w	#2,sp
 	move.l	d0,-(sp)
-	jsr	_ALV_70a92(a4)                     ; far call -> _FUN_5606c
+	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
 	tst.w	d0
 	addq.w	#8,sp
 	bne.w	_LAB_3cb18
@@ -249,7 +249,7 @@ _LAB_3cb6c:
 	jsr	_ALV_7028e(a4)                     ; far call -> _ShowPositionLine
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
-	jsr	_ALV_70024(a4)                     ; far call -> _FUN_129f6
+	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
 	move.w	_DAT_772c8(a4),_EclPC(a4)
 	moveq	#1,d3
 	addq.w	#4,sp
@@ -261,7 +261,7 @@ _LAB_3cb9c:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
@@ -402,7 +402,7 @@ _LAB_3cd26:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	addq.w	#6,sp

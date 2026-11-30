@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_36d62
-	xref	_FUN_3516c
-	xref	_FUN_36a78
-	xref	_FUN_36cc8
+	xdef	_LoadGameFromWhere
+	xref	_RequestSaveDisk
+	xref	_LoadSavedGame
+	xref	_LoadImportParty
 	xref	_ALV_7036c
 	xref	_ALV_703a2
 	xref	_ALV_70498
@@ -36,11 +36,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_36d62   [$36d62]
-; called from: $7044c, _FUN_301e4, _LoadGameMenu
+; _LoadGameFromWhere   [$36d62]
+; called from: $7044c, _AdventureLoop, _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_36d62:
+_LoadGameFromWhere:
 	link.w	a5,#$ffcc
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.w	#$16,-(sp)
@@ -100,7 +100,7 @@ _LAB_36de0:
 	move.w	#1,-(sp)
 	move.l	a3,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70aaa(a4)                     ; far call -> _FUN_56768
+	jsr	_ALV_70aaa(a4)                     ; far call -> _SetFileExtension
 	cmpi.b	#2,_DAT_77934(a4)
 	lea	30(sp),sp
 	bne.w	_LAB_36e80
@@ -139,7 +139,7 @@ _LAB_36e60:
 _LAB_36e7e:
 	bra.w	_LAB_36ea2
 _LAB_36e80:
-	jsr	_FUN_3516c
+	jsr	_RequestSaveDisk
 	tst.b	d0
 	bne.w	_LAB_36e8c
 	bra.w	_LAB_36dba
@@ -153,14 +153,14 @@ _LAB_36e8c:
 	lea	14(sp),sp
 _LAB_36ea2:
 	pea	-52(a5)
-	jsr	_ALV_708f4(a4)                     ; far call -> _FUN_4fcec
+	jsr	_ALV_708f4(a4)                     ; far call -> _ScanDirNextFiltered
 	movea.l	d0,a2
 	tst.l	d0
 	addq.w	#4,sp
 	beq.w	_LAB_36ee4
 	move.l	a2,-(sp)
 	pea	_LAB_3709b(pc)
-	jsr	_ALV_70a7a(a4)                     ; far call -> _FUN_55ee0
+	jsr	_ALV_70a7a(a4)                     ; far call -> _IsPrefixNoCase
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_36ee2
@@ -253,7 +253,7 @@ _LAB_36fca:
 _LAB_36fd6:
 	move.w	#$2e,-(sp)
 	pea	-41(a5)
-	jsr	_ALV_70ab6(a4)                     ; far call -> _FUN_56946
+	jsr	_ALV_70ab6(a4)                     ; far call -> _FindCharPtr
 	movea.l	d0,a0
 	move.b	_DAT_77ae9(a4),-1(a0)
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
@@ -270,12 +270,12 @@ _LAB_36fd6:
 	bra.w	_LAB_3702c
 _LAB_37014:
 	pea	-41(a5)
-	jsr	_FUN_36a78
+	jsr	_LoadSavedGame
 	addq.w	#4,sp
 	bra.w	_LAB_37034
 _LAB_37020:
 	pea	-41(a5)
-	jsr	_FUN_36cc8
+	jsr	_LoadImportParty
 	addq.w	#4,sp
 	bra.w	_LAB_37034
 _LAB_3702c:

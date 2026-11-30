@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xdef	_LAB_42f9c
-	xdef	_FUN_43156
+	xdef	_SpellEnergyDrain
 	xdef	_LAB_431e4
 	xref	_FUN_42f7e
-	xref	_FUN_42f9e
-	xref	_FUN_43178
+	xref	_SpellRestoration
+	xref	_SpellDestruction
 	xref	_CurrentPlayer
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 	xref	_DAT_77894
 
 	section	text,code
@@ -20,17 +20,17 @@
 _LAB_42f9c:
 	dc.b	$00,$00
 
-; _FUN_42f9e [$42f9e-$43156] is implemented in C (src/)
+; _SpellRestoration [$42f9e-$43156] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_43156   [$43156]
+; _SpellEnergyDrain   [$43156]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_43156:
+_SpellEnergyDrain:
 	movea.l	_CurrentPlayer(a4),a0
 	movea.l	64(a0),a0
-	move.l	_DAT_757f2(a4),12(a0)
+	move.l	_FirstSpellTarget(a4),12(a0)
 	clr.w	-(sp)
 	clr.l	-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
@@ -39,7 +39,7 @@ _FUN_43156:
 	lea	10(sp),sp
 	rts
 
-; _FUN_43178 [$43178-$431e4] is implemented in C (src/)
+; _SpellDestruction [$43178-$431e4] is implemented in C (src/)
 _LAB_431e4:
 	dc.b	'is destroyed',0
 _LAB_431f1:

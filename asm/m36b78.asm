@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_36b78
+	xdef	_ReadImportParty
 	xdef	_LAB_36d5c
-	xref	_FUN_35bf0
-	xref	_FUN_36cc8
+	xref	_ReadImportCharacter
+	xref	_LoadImportParty
 	xref	_AddToParty
 	xref	_ALV_701e6
 	xref	_ALV_702b8
@@ -25,11 +25,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_36b78   [$36b78]
-; called from: _FUN_36cc8
+; _ReadImportParty   [$36b78]
+; called from: _LoadImportParty
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_36b78:
+_ReadImportParty:
 	link.w	a5,#$fffa
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.w	8(a5),d4
@@ -71,7 +71,7 @@ _LAB_36bcc:
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
 	move.l	-6(a5),_DAT_74e24(a4)
 	move.w	d4,-(sp)
-	jsr	_FUN_35bf0
+	jsr	_ReadImportCharacter
 	tst.b	d0
 	lea	12(sp),sp
 	bne.w	_LAB_36bf4
@@ -97,7 +97,7 @@ _LAB_36c0a:
 	movea.l	-6(a5),a0
 	addq.l	#8,a0
 	move.l	a0,-(sp)
-	jsr	_ALV_706f0(a4)                     ; far call -> _FUN_48a04
+	jsr	_ALV_706f0(a4)                     ; far call -> _FreeItem
 	movea.l	-6(a5),a0
 	move.l	a2,8(a0)
 	addq.w	#4,sp
@@ -159,7 +159,7 @@ _LAB_36cbe:
 	unlk	a5
 	rts
 
-; _FUN_36cc8 [$36cc8-$36d5c] is implemented in C (src/)
+; _LoadImportParty [$36cc8-$36d5c] is implemented in C (src/)
 _LAB_36d5c:
 	dc.b	'CPIC',0
 	dc.b	$00

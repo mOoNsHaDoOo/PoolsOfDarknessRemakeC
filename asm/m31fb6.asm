@@ -11,14 +11,14 @@
 	xdef	_LAB_3233b
 	xdef	_LAB_3234f
 	xdef	_LAB_32365
-	xref	_FUN_31fb6
-	xref	_FUN_3212a
+	xref	_ApplyItemSpecial
+	xref	_ToggleReadyItem
 
 	section	text,code
 
-; _FUN_31fb6 [$31fb6-$3212a] is implemented in C (src/)
+; _ApplyItemSpecial [$31fb6-$3212a] is implemented in C (src/)
 
-; _FUN_3212a [$3212a-$322fc] is implemented in C (src/)
+; _ToggleReadyItem [$3212a-$322fc] is implemented in C (src/)
 _LAB_322fc:
 	dc.b	$49,$74,$27
 	dc.b	's Cursed!',0

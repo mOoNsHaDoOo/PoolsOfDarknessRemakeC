@@ -37,10 +37,10 @@ void CombatQuick(Player *p1)
 }
 
 /*
- * FUN_14880   [$14880, original module m14846]
+ * SetCombatMapTile   [$14880, original module m14846]
  * called from: FUN_14a1a, FUN_14ad6, FUN_14b62, FUN_14d4e
  */
-void FUN_14880(WORD p1,WORD p2,WORD p3)
+void SetCombatMapTile(WORD p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -118,19 +118,19 @@ void FUN_14a1a(void)
   
   for (uVar1 = 2; (UBYTE)uVar1 < 5; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
     for (p1 = 0; (UBYTE)p1 < 6; p1 = (UWORD)(UBYTE)((UBYTE)p1 + 1)) {
-      FUN_14880(p1,uVar1,0x16);
+      SetCombatMapTile(p1,uVar1,0x16);
     }
   }
   if (DAT_75f26 == 1) {
     for (uVar1 = 2; (UBYTE)uVar1 < 5; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
-      FUN_14880(uVar1 - 1,uVar1,4);
-      FUN_14880(uVar1,uVar1,3);
-      FUN_14880(uVar1 + 1,uVar1,0xd);
+      SetCombatMapTile(uVar1 - 1,uVar1,4);
+      SetCombatMapTile(uVar1,uVar1,3);
+      SetCombatMapTile(uVar1 + 1,uVar1,0xd);
     }
   }
   else if (DAT_75f26 == 3) {
-    FUN_14880(1,2,8);
-    FUN_14880(5,4,0);
+    SetCombatMapTile(1,2,8);
+    SetCombatMapTile(5,4,0);
   }
   return;
 }
@@ -143,16 +143,16 @@ void FUN_14ad6(void)
 
 {
   if (DAT_75f27 == 1) {
-    FUN_14880(3,0,5);
-    FUN_14880(4,0,5);
-    FUN_14880(3,1,10);
-    FUN_14880(4,1,10);
+    SetCombatMapTile(3,0,5);
+    SetCombatMapTile(4,0,5);
+    SetCombatMapTile(3,1,10);
+    SetCombatMapTile(4,1,10);
   }
   else {
-    FUN_14880(3,0,0x16);
-    FUN_14880(4,0,0x16);
-    FUN_14880(3,1,0x16);
-    FUN_14880(4,1,0x16);
+    SetCombatMapTile(3,0,0x16);
+    SetCombatMapTile(4,0,0x16);
+    SetCombatMapTile(3,1,0x16);
+    SetCombatMapTile(4,1,0x16);
   }
   return;
 }
@@ -214,7 +214,7 @@ void FUN_15058(WORD p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_152ce   [$152ce, original module m14846]
- * called from: FUN_15792
+ * called from: GenerateWildernessMap
  */
 void FUN_152ce(void)
 
@@ -225,22 +225,22 @@ void FUN_152ce(void)
   BYTE cVar4;
   BYTE cVar5;
   
-  bVar2 = FUN_1502c();
+  bVar2 = WildernessTerrainFlags();
   if ((bVar2 & 0x80) == 0) {
     cVar3 = 5;
-    bVar2 = FUN_1502c();
+    bVar2 = WildernessTerrainFlags();
     if ((DAT_70cb0 & bVar2) != 0) {
       cVar3 = 2;
     }
-    bVar2 = FUN_1502c();
+    bVar2 = WildernessTerrainFlags();
     if ((bVar2 & 4) != 0) {
       cVar3 = cVar3 + -3;
     }
-    bVar2 = FUN_1502c();
+    bVar2 = WildernessTerrainFlags();
     if ((bVar2 & 0x40) != 0) {
       cVar3 += 2;
     }
-    bVar2 = FUN_1502c();
+    bVar2 = WildernessTerrainFlags();
     if ((bVar2 & 8) != 0) {
       cVar3 += 5;
     }
@@ -278,7 +278,7 @@ void FUN_152ce(void)
 
 /*
  * FUN_15468   [$15468, original module m14846]
- * called from: FUN_15792
+ * called from: GenerateWildernessMap
  */
 void FUN_15468(void)
 
@@ -289,27 +289,27 @@ void FUN_15468(void)
   BYTE cVar4;
   
   iVar2 = 0x32;
-  bVar1 = FUN_1502c();
+  bVar1 = WildernessTerrainFlags();
   if ((bVar1 & 0x10) != 0) {
     iVar2 = 0x3c;
   }
-  bVar1 = FUN_1502c();
+  bVar1 = WildernessTerrainFlags();
   if ((bVar1 & 0x20) != 0) {
     iVar2 += 0x1e;
   }
-  bVar1 = FUN_1502c();
+  bVar1 = WildernessTerrainFlags();
   if ((bVar1 & 0x40) != 0) {
     iVar2 += 0x14;
   }
-  bVar1 = FUN_1502c();
+  bVar1 = WildernessTerrainFlags();
   if ((bVar1 & 4) != 0) {
     iVar2 = iVar2 + -10;
   }
-  bVar1 = FUN_1502c();
+  bVar1 = WildernessTerrainFlags();
   if ((DAT_70cb0 & bVar1) != 0) {
     iVar2 = iVar2 + -0x14;
   }
-  bVar1 = FUN_1502c();
+  bVar1 = WildernessTerrainFlags();
   if ((bVar1 & 0x80) != 0) {
     iVar2 = iVar2 + -0x32;
   }
@@ -385,10 +385,10 @@ void FUN_15624(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 }
 
 /*
- * FUN_15792   [$15792, original module m14846]
+ * GenerateWildernessMap   [$15792, original module m14846]
  * called from: LoadCombatBackdrop
  */
-void FUN_15792(void)
+void GenerateWildernessMap(void)
 
 {
   SetMem((UBYTE *)(Combatants + 9),0x4e2,0x45);
@@ -424,7 +424,7 @@ void LoadCombatBackdrop(void)
   *(UBYTE *)(Combatants + 7) = 1;
   *(UBYTE *)(Combatants + 8) = 0;
   if (GameVars->unk_022 == 0) {
-    FUN_15792();
+    GenerateWildernessMap();
   }
   else {
     BuildCombatMap();

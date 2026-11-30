@@ -7,7 +7,7 @@
 	xdef	_CombatSweep
 	xref	_RecordAttack
 	xref	_AttackTarget
-	xref	_FUN_1c62c
+	xref	_FindSweepTargets
 	xref	_ALV_70222
 	xref	_ALV_70270
 	xref	_ALV_7074a
@@ -37,13 +37,13 @@ _CombatSweep:
 	bne.w	_LAB_1c61a
 	move.l	d4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70270(a4)                     ; far call -> _FUN_2a994
+	jsr	_ALV_70270(a4)                     ; far call -> _CombatantDistance
 	cmpi.b	#1,d0
 	addq.w	#8,sp
 	bne.w	_LAB_1c61a
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_1c62c
+	jsr	_FindSweepTargets
 	move.b	d0,d6
 	moveq	#0,d3
 	moveq	#1,d2

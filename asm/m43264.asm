@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_432a4
-	xref	_FUN_43264
+	xref	_SpellHoldAnimal
 
 	section	text,code
 
-; _FUN_43264 [$43264-$432a4] is implemented in C (src/)
+; _SpellHoldAnimal [$43264-$432a4] is implemented in C (src/)
 _LAB_432a4:
 	dc.b	'is held',0
 

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_368d6
-	xref	_FUN_36856
+	xref	_AddNpcToParty
 
 	section	text,code
 
-; _FUN_36856 [$36856-$368d6] is implemented in C (src/)
+; _AddNpcToParty [$36856-$368d6] is implemented in C (src/)
 _LAB_368d6:
 	dc.b	'CPIC',0
 	dc.b	$00

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_42c6e
-	xref	_FUN_42c50
+	xref	_SpellBarkskin
 
 	section	text,code
 
-; _FUN_42c50 [$42c50-$42c6e] is implemented in C (src/)
+; _SpellBarkskin [$42c50-$42c6e] is implemented in C (src/)
 _LAB_42c6e:
 	dc.b	'is toughened',0
 	dc.b	$00

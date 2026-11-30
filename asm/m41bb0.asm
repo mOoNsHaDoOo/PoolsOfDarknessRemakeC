@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_41bb0
-	xdef	_FUN_41e5a
-	xref	_FUN_41ecc
-	xref	_FUN_41f0e
+	xdef	_LightningBoltPath
+	xdef	_BoltHitCell
+	xref	_SpellLightningBolt
+	xref	_SpellSlow
 	xref	_ALV_70120
 	xref	_ALV_7015c
 	xref	_ALV_7023a
@@ -29,11 +29,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_41bb0   [$41bb0]
-; called from: _BreathLightning, _FUN_41ecc, _FUN_420ae
+; _LightningBoltPath   [$41bb0]
+; called from: _BreathLightning, _JavelinOfLightning, _SpellLightningBolt
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_41bb0:
+_LightningBoltPath:
 	link.w	a5,#$ffc6
 	movem.l	d2-d7/a2,-(sp)
 	move.w	8(a5),d2
@@ -56,7 +56,7 @@ _FUN_41bb0:
 	move.w	10(a5),-(sp)
 	move.w	a2,-(sp)
 	move.w	d7,-(sp)
-	jsr	_FUN_41e5a(pc)
+	jsr	_BoltHitCell(pc)
 	pea	-2(a5)
 	pea	-1(a5)
 	move.w	a2,-(sp)
@@ -98,7 +98,7 @@ _LAB_41c20:
 	add.w	a2,d0
 	move.w	d0,-52(a5)
 	pea	-58(a5)
-	jsr	_ALV_70474(a4)                     ; far call -> _FUN_37608
+	jsr	_ALV_70474(a4)                     ; far call -> _LineInit
 	lea	10(sp),sp
 _LAB_41c7e:
 	move.b	-43(a5),-5(a5)
@@ -113,7 +113,7 @@ _LAB_41c9e:
 	move.w	-44(a5),d5
 	move.w	-42(a5),d6
 	pea	-58(a5)
-	jsr	_ALV_7047a(a4)                     ; far call -> _FUN_3766e
+	jsr	_ALV_7047a(a4)                     ; far call -> _LineStep
 	move.b	d0,d4
 	pea	-2(a5)
 	pea	-3(a5)
@@ -176,7 +176,7 @@ _LAB_41d2c:
 	move.w	10(a5),-(sp)
 	move.w	-42(a5),-(sp)
 	move.w	-44(a5),-(sp)
-	jsr	_FUN_41e5a(pc)
+	jsr	_BoltHitCell(pc)
 	addq.w	#6,sp
 _LAB_41d70:
 	move.b	-3(a5),-1(a5)
@@ -200,11 +200,11 @@ _LAB_41d70:
 	move.w	-8(a5),-30(a5)
 	move.w	-10(a5),-28(a5)
 	pea	-34(a5)
-	jsr	_ALV_70474(a4)                     ; far call -> _FUN_37608
+	jsr	_ALV_70474(a4)                     ; far call -> _LineInit
 	lea	10(sp),sp
 _LAB_41dd0:
 	pea	-34(a5)
-	jsr	_ALV_7047a(a4)                     ; far call -> _FUN_3766e
+	jsr	_ALV_7047a(a4)                     ; far call -> _LineStep
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_41de0
@@ -259,11 +259,11 @@ _LAB_41e4e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_41e5a   [$41e5a]
-; called from: _FUN_41bb0
+; _BoltHitCell   [$41e5a]
+; called from: _LightningBoltPath
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_41e5a:
+_BoltHitCell:
 	link.w	a5,#$fffe
 	movem.l	a2,-(sp)
 	pea	-2(a5)
@@ -302,9 +302,9 @@ _LAB_41ec4:
 	unlk	a5
 	rts
 
-; _FUN_41ecc [$41ecc-$41f0e] is implemented in C (src/)
+; _SpellLightningBolt [$41ecc-$41f0e] is implemented in C (src/)
 
-; _FUN_41f0e [$41f0e-$41f2c] is implemented in C (src/)
+; _SpellSlow [$41f0e-$41f2c] is implemented in C (src/)
 _LAB_41f2c:
 	dc.b	'is Slowed',0
 

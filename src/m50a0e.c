@@ -9,7 +9,7 @@ extern __far BYTE LAB_50af8[];
 
 /*
  * FUN_50a0e   [$50a0e, original module m50a0e]
- * called from: FUN_50a30
+ * called from: TranslateImageColours
  */
 void FUN_50a0e(LONG p1,LONG p2)
 
@@ -24,10 +24,10 @@ void FUN_50a0e(LONG p1,LONG p2)
 }
 
 /*
- * FUN_50a30   [$50a30, original module m50a0e]
+ * TranslateImageColours   [$50a30, original module m50a0e]
  * called from: FUN_2c7e4
  */
-void FUN_50a30(Player *p1,WORD p2,LONG p3)
+void TranslateImageColours(Player *p1,WORD p2,LONG p3)
 
 {
     LONG frame_[71];   /* original stack frame: auStack_10c=-$10c, local_c=-$c, local_6=-$6, local_5=-$5 */
@@ -48,10 +48,10 @@ void FUN_50a30(Player *p1,WORD p2,LONG p3)
     }
     sVar1 = PlaneCount();
     if ((sVar1 == 5) && (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf0) == 0xe0)) {
-      FUN_55722(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
+      TranslatePlanes5(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
     }
     else {
-      FUN_556aa(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
+      TranslatePlanes4(p1_00,p2_00,p2_00,((UBYTE *)((UBYTE *)frame_ + 0)));
     }
   }
   return;

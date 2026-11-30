@@ -9,18 +9,18 @@ extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern UBYTE DAT_72fd6;
 extern UBYTE DAT_72fde;
-extern volatile UBYTE DAT_757ee;
 extern volatile UBYTE DAT_75e25;
-extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
-extern volatile UBYTE DAT_76c52;
 extern volatile UBYTE DAT_76c53;
 extern volatile UBYTE DAT_76d44;
+extern volatile UWORD DamageType;
+extern volatile UBYTE SpellTargetCount;
+extern volatile UBYTE SpellTargets;
 
 /*
  * FUN_43cea   [$43cea, original module m43cea]
- * called from: FUN_43dc4
+ * called from: SpellMeteorSwarm
  */
 BYTE FUN_43cea(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4,LONG p5,LONG p6,UBYTE *p7,
               UBYTE *p8,LONG p9)
@@ -54,10 +54,10 @@ BYTE FUN_43cea(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4,LONG p5,LONG p6,UBYTE *p7,
 }
 
 /*
- * FUN_43dc4   [$43dc4, original module m43cea]
+ * SpellMeteorSwarm   [$43dc4, original module m43cea]
  * called from: FUN_44d32
  */
-void FUN_43dc4(void)
+void SpellMeteorSwarm(void)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_a=-$a, local_9=-$9, local_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
@@ -76,7 +76,7 @@ void FUN_43dc4(void)
   
   p1 = CurrentPlayer;
   DAT_76c53 = 1;
-  DAT_76ad2 = 9;
+  DamageType = 9;
   (*(BYTE *)((UBYTE *)frame_ + 5)) = CombatantX(CurrentPlayer);
   (*(BYTE *)((UBYTE *)frame_ + 4)) = CombatantY(p1);
   (*(BYTE *)((UBYTE *)frame_ + 7)) = DAT_76c50;
@@ -86,7 +86,7 @@ void FUN_43dc4(void)
     if (4 < (UBYTE)p2) {
       return;
     }
-    ClearMem((LONG)&DAT_757ee,4);
+    ClearMem((LONG)&SpellTargets,4);
     uVar5 = 1;
     do {
       cVar3 = FUN_43cea(uVar5,p2,&(*(BYTE *)((UBYTE *)frame_ + 4)),&(*(BYTE *)((UBYTE *)frame_ + 5)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 6)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 7)),&(*(BYTE *)((UBYTE *)frame_ + 3)),
@@ -97,7 +97,7 @@ void FUN_43dc4(void)
     } while (cVar3 == '\0');
     uVar5 = 0;
     while( true ) {
-      cVar3 = FUN_378f4((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,uVar5);
+      cVar3 = InFrontArc((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,uVar5);
       if (cVar3 != '\0') break;
       uVar5 = (UWORD)(UBYTE)((BYTE)uVar5 + 1);
     }
@@ -108,31 +108,31 @@ void FUN_43dc4(void)
     AnimateMissile((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0x1e);
     DAT_76c50 = (*(BYTE *)((UBYTE *)frame_ + 3));
     DAT_76c51 = (*(BYTE *)((UBYTE *)frame_ + 2));
-    FUN_2b6c6(1,0x19,0xc);
-    FUN_46614((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,(*(WORD *)((UBYTE *)frame_ + 0)));
-    bVar1 = DAT_76c52;
+    AnimateSpellBurst(1,0x19,0xc);
+    FindConeTargets((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,(*(WORD *)((UBYTE *)frame_ + 0)));
+    bVar1 = SpellTargetCount;
     FindInArea((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0xff,1);
     for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-      DAT_76c52++;
-      *(ULONG *)(&DAT_757ee + (ULONG)DAT_76c52 * 4) =
+      SpellTargetCount++;
+      *(ULONG *)(&SpellTargets + (ULONG)SpellTargetCount * 4) =
            (&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]];
     }
     uVar4 = 1;
-    while (bVar6 = (UBYTE)uVar4, bVar6 <= DAT_76c52) {
-      if ((*(LONG *)(&DAT_757ee + uVar4 * 4) != 0) &&
-         (*(BYTE *)(*(LONG *)(&DAT_757ee + uVar4 * 4) + 0x184) != '\0')) {
+    while (bVar6 = (UBYTE)uVar4, bVar6 <= SpellTargetCount) {
+      if ((*(LONG *)(&SpellTargets + uVar4 * 4) != 0) &&
+         (*(BYTE *)(*(LONG *)(&SpellTargets + uVar4 * 4) + 0x184) != '\0')) {
         if (bVar1 < bVar6) {
-          cVar3 = SavingThrow(*(Player **)(&DAT_757ee + uVar4 * 4),4,0);
+          cVar3 = SavingThrow(*(Player **)(&SpellTargets + uVar4 * 4),4,0);
           p4 = (WORD)cVar3;
           sVar7 = 2;
-          sVar2 = FUN_22f82(10,4);
-          DamagePlayer(*(Player **)(&DAT_757ee + uVar4 * 4),sVar2,sVar7,p4);
+          sVar2 = RollDamageDice(10,4);
+          DamagePlayer(*(Player **)(&SpellTargets + uVar4 * 4),sVar2,sVar7,p4);
         }
         else {
           p4_00 = 0;
           sVar7 = 0;
-          sVar2 = FUN_22f82(10,4);
-          DamagePlayer(*(Player **)(&DAT_757ee + uVar4 * 4),sVar2,sVar7,p4_00);
+          sVar2 = RollDamageDice(10,4);
+          DamagePlayer(*(Player **)(&SpellTargets + uVar4 * 4),sVar2,sVar7,p4_00);
         }
       }
       uVar4 = (ULONG)(UBYTE)(bVar6 + 1);

@@ -37,7 +37,7 @@ void CombatStep(Player *p1,WORD p2)
   cVar1 = (&DAT_7629f)[(LONG)(WORD)(UWORD)bVar4 * 6];
   cVar2 = (&DirDX)[(WORD)(p2 & 0xff)] + cVar6;
   cVar3 = (&DirDY)[(WORD)(p2 & 0xff)] + cVar1;
-  cVar5 = FUN_3d4be(p2 & 0xff);
+  cVar5 = IsOdd(p2 & 0xff);
   if (cVar5 == '\0') {
     bVar7 = (&DAT_71c3a)
             [(ULONG)*(UBYTE *)(Combatants + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) * 4] *
@@ -76,7 +76,7 @@ void CombatStep(Player *p1,WORD p2)
   p1->turn->off_facing_sum = 0;
   PlaySound(0xb);
   GuardAttacks(p1);
-  if ((p1->active == 0) || (cVar6 = FUN_292ca(p1), cVar6 != '\0')) {
+  if ((p1->active == 0) || (cVar6 = IsHelpless(p1), cVar6 != '\0')) {
     p1->turn->movement_left = 0;
     return;
   }

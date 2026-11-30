@@ -72,7 +72,7 @@
 	xdef	_DAT_71c3d
 	xdef	_DAT_71d56
 	xdef	_DAT_71d57
-	xdef	_DAT_71d9e
+	xdef	_HelplessEffects
 	xdef	_DiseaseEffects
 	xdef	_DAT_71da6
 	xdef	_DAT_71db6
@@ -526,7 +526,7 @@ _DAT_71d57:
 	dc.b	$ff,$ff,$ff,$00,$00,$01,$00,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$00
 	dc.b	$00,$01,$00,$00,$01,$01,$01,$ff,$ff,$ff,$ff,$00,$00,$01,$00,$00
 	dc.b	$01,$01,$01,$02,$00,$02,$01
-_DAT_71d9e:
+_HelplessEffects:
 	dc.b	$1f,$33,$34,$35
 _DiseaseEffects:
 	dc.b	$1f,$22,$2b,$2c

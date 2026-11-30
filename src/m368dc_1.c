@@ -17,18 +17,18 @@ extern __far UBYTE LAB_36b72;
 extern Player * volatile PartyList;
 
 /*
- * FUN_36a78   [$36a78, original module m368dc_1]
- * called from: FUN_36d62
+ * LoadSavedGame   [$36a78, original module m368dc_1]
+ * called from: LoadGameFromWhere
  */
-void FUN_36a78(LONG p1)
+void LoadSavedGame(LONG p1)
 
 {
   DAT_77ae8 = GameVars->unk_03a;
   DAT_779e0 = DAT_77ae9;
-  LoadFromDisk(0x53,(UBYTE *)p1,0,FUN_368dc);
+  LoadFromDisk(0x53,(UBYTE *)p1,0,ReadSaveGame);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
-      FUN_355c2(1);
+      LoadCharacterIcon(1);
     }
     else {
       LoadCombatSprites(&LAB_36b72 /* "CPIC" */,(UWORD)CurrentPlayer->id,(UWORD)CurrentPlayer->icon_slot);
@@ -36,7 +36,7 @@ void FUN_36a78(LONG p1)
   }
   CurrentPlayer = PartyList;
   if (GameVars->unk_022 == 0) {
-    FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
+    LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
   }
   else if (0 < DAT_75f2c) {
     LoadAreaMap((UWORD)GameVars->unk_013);

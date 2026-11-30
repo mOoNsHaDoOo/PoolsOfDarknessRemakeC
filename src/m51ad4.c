@@ -8,10 +8,10 @@
 extern __far BYTE LAB_51b0c[];
 
 /*
- * FUN_51ad4   [$51ad4, original module m51ad4]
- * called from: FUN_2c418, FUN_5277e, FUN_528be, FUN_529c6, FUN_52abe
+ * GlibCount   [$51ad4, original module m51ad4]
+ * called from: FUN_2c418, GlibDeleteItem, GlibInsertItem, GlibReadItem, GlibResizeItem
  */
-WORD FUN_51ad4(Player *p1)
+WORD GlibCount(Player *p1)
 
 {
     LONG frame_[9];   /* original stack frame: local_14=-$14, local_c=-$c */

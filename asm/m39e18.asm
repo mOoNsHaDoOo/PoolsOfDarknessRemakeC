@@ -7,15 +7,15 @@
 	xref	_FUN_39e18
 	xref	_FUN_39e20
 	xref	_FUN_39e28
-	xref	_FUN_39fb4
+	xref	_UndoModifyCharacter
 	xref	_FUN_3a02c
-	xref	_FUN_3a1b8
-	xref	_FUN_3a3f2
-	xref	_FUN_3a55a
-	xref	_FUN_3a6ec
-	xref	_FUN_3a856
-	xref	_FUN_3aa40
-	xref	_FUN_3abbe
+	xref	_ModifyStrength
+	xref	_ModifyIntelligence
+	xref	_ModifyWisdom
+	xref	_ModifyDexterity
+	xref	_ModifyConstitution
+	xref	_ModifyCharisma
+	xref	_EditCharacterName
 
 	section	text,code
 
@@ -25,22 +25,22 @@
 
 ; _FUN_39e28 [$39e28-$39fb4] is implemented in C (src/)
 
-; _FUN_39fb4 [$39fb4-$3a02c] is implemented in C (src/)
+; _UndoModifyCharacter [$39fb4-$3a02c] is implemented in C (src/)
 
 ; _FUN_3a02c [$3a02c-$3a1b8] is implemented in C (src/)
 
-; _FUN_3a1b8 [$3a1b8-$3a3f2] is implemented in C (src/)
+; _ModifyStrength [$3a1b8-$3a3f2] is implemented in C (src/)
 
-; _FUN_3a3f2 [$3a3f2-$3a55a] is implemented in C (src/)
+; _ModifyIntelligence [$3a3f2-$3a55a] is implemented in C (src/)
 
-; _FUN_3a55a [$3a55a-$3a6ec] is implemented in C (src/)
+; _ModifyWisdom [$3a55a-$3a6ec] is implemented in C (src/)
 
-; _FUN_3a6ec [$3a6ec-$3a856] is implemented in C (src/)
+; _ModifyDexterity [$3a6ec-$3a856] is implemented in C (src/)
 
-; _FUN_3a856 [$3a856-$3aa40] is implemented in C (src/)
+; _ModifyConstitution [$3a856-$3aa40] is implemented in C (src/)
 
-; _FUN_3aa40 [$3aa40-$3abbe] is implemented in C (src/)
+; _ModifyCharisma [$3aa40-$3abbe] is implemented in C (src/)
 
-; _FUN_3abbe [$3abbe-$3b020] is implemented in C (src/)
+; _EditCharacterName [$3abbe-$3b020] is implemented in C (src/)
 
 	end

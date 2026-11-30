@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CastingSpell;
 extern UBYTE * volatile DAT_72030;
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_4154c[];
 
 /*
- * FUN_414f0   [$414f0, original module m414f0]
+ * SpellCauseDisease   [$414f0, original module m414f0]
  * called from: FUN_44b98
  */
-void FUN_414f0(void)
+void SpellCauseDisease(void)
 
 {
   LONG p6;
@@ -23,10 +23,10 @@ void FUN_414f0(void)
   
   p6 = FormatText((LONG)LAB_4154c /* "is %s" */,(WORD)((ULONG)DAT_72030 >> 0x10),(WORD)DAT_72030
                  );
-  FUN_45e88((UWORD)DAT_758e2,0,1,0,0,p6);
-  cVar1 = FindEffect(DAT_757f2,EF_DISEASED,(UBYTE *)&local_8);
+  ApplySpellToTargets((UWORD)CastingSpell,0,1,0,0,p6);
+  cVar1 = FindEffect(FirstSpellTarget,EF_DISEASED,(UBYTE *)&local_8);
   if (cVar1 != '\0') {
-    CallEffectHandler(0x22,DAT_757f2,local_8,0);
+    CallEffectHandler(0x22,FirstSpellTarget,local_8,0);
   }
   return;
 }

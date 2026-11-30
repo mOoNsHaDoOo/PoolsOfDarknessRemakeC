@@ -27,10 +27,10 @@ extern volatile UBYTE MenuEntries;
 extern volatile UBYTE RestTimeField;
 
 /*
- * FUN_12372   [$12372, original module m12372]
+ * CampFixParty   [$12372, original module m12372]
  * called from: CampMenu
  */
-void FUN_12372(UBYTE *p1)
+void CampFixParty(UBYTE *p1)
 
 {
     LONG frame_[19];   /* original stack frame: auStack_3a=-$3a, auStack_38=-$38, local_36=-$36, auStack_34=-$34, local_32=-$32, auStack_30=-$30, local_2e=-$2e, auStack_2c=-$2c, local_2a=-$2a, auStack_28=-$28, local_26=-$26, auStack_24=-$24, local_22=-$22, auStack_20=-$20, local_1e=-$1e, local_1c=-$1c, auStack_1a=-$1a, auStack_c=-$c, auStack_a=-$a, auStack_8=-$8, local_6=-$6 */
@@ -49,29 +49,29 @@ void FUN_12372(UBYTE *p1)
     (*(UWORD *)((UBYTE *)frame_ + 6)) = 0;
     *p1 = 0;
     (*(UWORD *)((UBYTE *)frame_ + 54)) = 0;
-    sVar1 = FUN_11b8a();
+    sVar1 = PartyHitPointsLost();
     if (sVar1 != 0) {
-      FUN_11970((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),
+      CountHealingSpells((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),
                 (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)));
       MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
-      FUN_11bb6(((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
+      ComputeHealTime(((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
       DAT_75b11 = 1;
       cVar2 = AskStopResting(0);
       *p1 = cVar2;
       DAT_75b11 = 0;
       if (*p1 == '\0') {
-        FUN_11ae4((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)));
+        RollCampHealing((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)));
         CampFix((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14))
                 ,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)),
                 (LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)));
-        FUN_11ed2((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
+        DistributeHealing((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
         ShowPartyList(CurrentPlayer);
         ShowPositionLine();
         MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
-        FUN_11862(((UBYTE *)((UBYTE *)frame_ + 28)),(LONG)((UBYTE *)((UBYTE *)frame_ + 24)),(LONG)((UBYTE *)((UBYTE *)frame_ + 20)),(LONG)((UBYTE *)((UBYTE *)frame_ + 16)),(LONG)((UBYTE *)((UBYTE *)frame_ + 12)),
+        CountPartyAilments(((UBYTE *)((UBYTE *)frame_ + 28)),(LONG)((UBYTE *)((UBYTE *)frame_ + 24)),(LONG)((UBYTE *)((UBYTE *)frame_ + 20)),(LONG)((UBYTE *)((UBYTE *)frame_ + 16)),(LONG)((UBYTE *)((UBYTE *)frame_ + 12)),
                   (LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
-        FUN_11d14(((UBYTE *)((UBYTE *)frame_ + 24)),((UBYTE *)((UBYTE *)frame_ + 20)),((UBYTE *)((UBYTE *)frame_ + 12)),((UBYTE *)((UBYTE *)frame_ + 8)),((UBYTE *)((UBYTE *)frame_ + 16)),((UBYTE *)((UBYTE *)frame_ + 28)),((UBYTE *)((UBYTE *)frame_ + 4)),
+        ComputeCureTime(((UBYTE *)((UBYTE *)frame_ + 24)),((UBYTE *)((UBYTE *)frame_ + 20)),((UBYTE *)((UBYTE *)frame_ + 12)),((UBYTE *)((UBYTE *)frame_ + 8)),((UBYTE *)((UBYTE *)frame_ + 16)),((UBYTE *)((UBYTE *)frame_ + 28)),((UBYTE *)((UBYTE *)frame_ + 4)),
                   (LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
                   (LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)));
         DAT_75b11 = 1;
@@ -94,7 +94,7 @@ void FUN_12372(UBYTE *p1)
 
 /*
  * CampMenu   [$12566, original module m12372]
- * called from: FUN_2f792
+ * called from: EclCampMenu
  */
 void CampMenu(UBYTE *p1)
 
@@ -125,7 +125,7 @@ void CampMenu(UBYTE *p1)
         FUN_10232();
         GameMode = uVar1;
         ShowPositionLine();
-        FUN_29ca6();
+        ClearMessageArea();
         ClearStatusLine();
         return;
       }
@@ -147,7 +147,7 @@ void CampMenu(UBYTE *p1)
       }
       else {
         PrintPartyRow(CurrentPlayer,0);
-        FUN_33ad4((UWORD)bVar2);
+        CyclePartyMember((UWORD)bVar2);
         PrintPartyRow(CurrentPlayer,1);
       }
     }
@@ -167,7 +167,7 @@ void CampMenu(UBYTE *p1)
         AltMenu();
         break;
       case 8:
-        FUN_12372(p1);
+        CampFixParty(p1);
         break;
       case 10:
         if (((CurrentPlayer == (Player *)0x0) || (DAT_75b42 != '\0')) ||
@@ -181,7 +181,7 @@ void CampMenu(UBYTE *p1)
         ChooseSaveSlot();
         cVar3 = AskYesNo(DAT_73322);
         if (cVar3 != '\0') {
-          FUN_4892e();
+          QuitGame();
         }
       }
     }

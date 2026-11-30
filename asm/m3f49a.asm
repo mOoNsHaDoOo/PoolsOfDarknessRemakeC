@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3f49a
+	xdef	_ShowFunds
 	xref	_ALV_7036c
 	xref	_ALV_703a8
 	xref	_ALV_705d0
 	xref	_ALV_70be8
 	xref	_CurrentPlayer
-	xref	_DAT_76c40
+	xref	_PooledMoney
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_3f49a   [$3f49a]
+; _ShowFunds   [$3f49a]
 ; called from: _ShopBuyItem
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_3f49a:
+_ShowFunds:
 	link.w	a5,#$fff4
 	movea.l	_CurrentPlayer(a4),a0
 	move.w	76(a0),-(sp)
@@ -42,7 +42,7 @@ _FUN_3f49a:
 	move.w	#$14,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.l	_DAT_76c40(a4),-(sp)
+	move.l	_PooledMoney(a4),-(sp)
 	pea	_LAB_3f54b(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp

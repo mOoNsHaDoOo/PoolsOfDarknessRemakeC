@@ -6,10 +6,10 @@
 
 	xdef	_FUN_14b62
 	xdef	_FUN_14d4e
-	xdef	_FUN_1502c
+	xdef	_WildernessTerrainFlags
 	xdef	_FUN_15128
 	xref	_CombatQuick
-	xref	_FUN_14880
+	xref	_SetCombatMapTile
 	xref	_OutsideArea
 	xref	_FUN_14994
 	xref	_FUN_14a1a
@@ -19,7 +19,7 @@
 	xref	_FUN_152ce
 	xref	_FUN_15468
 	xref	_FUN_15624
-	xref	_FUN_15792
+	xref	_GenerateWildernessMap
 	xref	_LoadCombatBackdrop
 	xref	_ALV_70126
 	xref	_DAT_70d21
@@ -34,7 +34,7 @@
 
 ; _CombatQuick [$14848-$14880] is implemented in C (src/)
 
-; _FUN_14880 [$14880-$1490e] is implemented in C (src/)
+; _SetCombatMapTile [$14880-$1490e] is implemented in C (src/)
 
 ; _OutsideArea [$1490e-$14994] is implemented in C (src/)
 
@@ -298,25 +298,25 @@ _LAB_14cf8:
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#2,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	moveq	#0,d0
 	move.b	d5,d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	move.w	#2,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	lea	24(sp),sp
 	movem.l	(sp)+,d2-d7/a2-a3
 	rts
@@ -544,25 +544,25 @@ _LAB_14ed6:
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#5,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	move.w	#6,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	moveq	#0,d0
 	move.b	-1(a5),d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	move.w	#5,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	move.w	#6,-(sp)
-	jsr	_FUN_14880
+	jsr	_SetCombatMapTile
 	lea	24(sp),sp
 	movem.l	(sp)+,d2-d7/a2-a3
 	unlk	a5
@@ -571,11 +571,11 @@ _LAB_14ed6:
 ; _BuildCombatMap [$14f30-$1502c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1502c   [$1502c]
+; _WildernessTerrainFlags   [$1502c]
 ; called from: _FUN_152ce, _FUN_15468
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1502c:
+_WildernessTerrainFlags:
 	link.w	a5,#$ffe0
 	lea	-32(a5),a0
 	lea	_DAT_70d21(a4),a1
@@ -597,7 +597,7 @@ _LAB_1503a:
 
 ;----------------------------------------------------------------------
 ; _FUN_15128   [$15128]
-; called from: _FUN_15792
+; called from: _GenerateWildernessMap
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_15128:
@@ -770,7 +770,7 @@ _LAB_152c2:
 
 ; _FUN_15624 [$15624-$15792] is implemented in C (src/)
 
-; _FUN_15792 [$15792-$157c4] is implemented in C (src/)
+; _GenerateWildernessMap [$15792-$157c4] is implemented in C (src/)
 
 ; _LoadCombatBackdrop [$157c4-$1585a] is implemented in C (src/)
 

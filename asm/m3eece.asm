@@ -6,11 +6,11 @@
 
 	xdef	_LAB_3ef44
 	xdef	_LAB_3ef45
-	xref	_FUN_3eece
+	xref	_DecodeJournalWord
 
 	section	text,code
 
-; _FUN_3eece [$3eece-$3ef44] is implemented in C (src/)
+; _DecodeJournalWord [$3eece-$3ef44] is implemented in C (src/)
 _LAB_3ef44:
 	dc.b	$00
 _LAB_3ef45:

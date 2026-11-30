@@ -6,31 +6,31 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75b81;
-extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_76acd;
 extern volatile BYTE DAT_77902;
 extern volatile BYTE DAT_7791c;
+extern volatile BYTE HitRollValue;
 extern __far UBYTE LAB_24be2;
 
 /*
- * FUN_24b36   [$24b36, original module m24b36]
- * called from: FUN_26a40
+ * AccursedEffect   [$24b36, original module m24b36]
+ * called from: InstallEffectHandlers
  */
-void FUN_24b36(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void AccursedEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_76952 = DAT_76952 + -4;
+    HitRollValue = HitRollValue + -4;
     DAT_77902 = DAT_77902 + -4;
   }
   return;
 }
 
 /*
- * FUN_24b80   [$24b80, original module m24b36]
- * called from: FUN_26a40
+ * HasteEffect   [$24b80, original module m24b36]
+ * called from: InstallEffectHandlers
  */
-void FUN_24b80(Player *p1,UBYTE *p2,WORD p3)
+void HasteEffect(Player *p1,UBYTE *p2,WORD p3)
 
 {
   if ((BYTE)p3 == '\0') {

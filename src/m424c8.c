@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern volatile UBYTE DAT_75b10;
 extern volatile UBYTE DAT_76c53;
+extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_424fc;
 
 /*
- * FUN_424c8   [$424c8, original module m424c8]
+ * SpellFlameStrike   [$424c8, original module m424c8]
  * called from: FUN_44d32
  */
-void FUN_424c8(void)
+void SpellFlameStrike(void)
 
 {
   WORD p4;
@@ -25,8 +25,8 @@ void FUN_424c8(void)
   DAT_76c53 = 1;
   p6 = &LAB_424fc;
   p5 = 9;
-  p4 = FUN_22f82(6,8);
-  FUN_45e88((UWORD)DAT_758e2,0,0,p4,p5,(LONG)p6);
+  p4 = RollDamageDice(6,8);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,p4,p5,(LONG)p6);
   return;
 }
 
@@ -39,16 +39,16 @@ void SpellRaiseDead(void)
 {
   Player *p1;
   
-  p1 = DAT_757f2;
-  if ((((DAT_757f2->status == 6) || (DAT_757f2->status == 1)) &&
-      (DAT_757f2->ability[AB_CON].base != 0)) && (DAT_757f2->race != 0)) {
+  p1 = FirstSpellTarget;
+  if ((((FirstSpellTarget->status == 6) || (FirstSpellTarget->status == 1)) &&
+      (FirstSpellTarget->ability[AB_CON].base != 0)) && (FirstSpellTarget->race != 0)) {
     DAT_75b10 = 1;
-    RemoveEffect(DAT_757f2,EF_POISONED,(Player *)0x0);
+    RemoveEffect(FirstSpellTarget,EF_POISONED,(Player *)0x0);
     DAT_75b10 = 0;
     p1->status = 0;
     p1->active = 1;
     p1->ability[AB_CON].base = p1->ability[AB_CON].base - 1;
-    FUN_233ac(p1,4);
+    RecomputeStat(p1,4);
     p1->hp = 1;
     PlayerMessage(p1,"is raised",10,1);
   }

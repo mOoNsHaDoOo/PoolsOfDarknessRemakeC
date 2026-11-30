@@ -42,7 +42,7 @@ WORD FUN_33fc6(void)
       }
       else {
         PrintPartyRow(CurrentPlayer,0);
-        FUN_33ad4((UWORD)bVar2);
+        CyclePartyMember((UWORD)bVar2);
         PrintPartyRow(CurrentPlayer,1);
       }
     }
@@ -54,18 +54,18 @@ WORD FUN_33fc6(void)
 
 /*
  * FUN_34060   [$34060, original module m33fc6]
- * called from: FUN_1d21c, FUN_1d232, FUN_2d8a0
+ * called from: FUN_1d21c, FUN_1d232, InitGame
  */
 void FUN_34060(void)
 
 {
-  DAT_74e1c = FUN_54424();
+  DAT_74e1c = GetTicks();
   return;
 }
 
 /*
  * FUN_3406a   [$3406a, original module m33fc6]
- * called from: FUN_1c892, FUN_1cbb6
+ * called from: BodyGridClick, HeadGridClick
  */
 BYTE FUN_3406a(void)
 
@@ -73,17 +73,17 @@ BYTE FUN_3406a(void)
   LONG lVar1;
   LONG lVar2;
   
-  lVar2 = FUN_54424();
+  lVar2 = GetTicks();
   lVar1 = lVar2 - DAT_74e1c;
   DAT_74e1c = lVar2;
   return lVar1 < 0x30;
 }
 
 /*
- * FUN_3430c   [$3430c, original module m33fc6]
- * called from: DrainLevels, FUN_1e7b2, TrainCharacter
+ * AdjustLevelHitPoints   [$3430c, original module m33fc6]
+ * called from: DrainLevels, RollAbilityScores, TrainCharacter
  */
-void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
+void AdjustLevelHitPoints(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -114,7 +114,7 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
           bVar4 = (UBYTE)sVar2;
         }
         bVar5 = bVar4 + bVar5;
-        cVar3 = FUN_34528(p1,(WORD)cVar6);
+        cVar3 = ConHpAdjustment(p1,(WORD)cVar6);
         uVar7 = (UWORD)(UBYTE)((BYTE)uVar7 + cVar3 * bVar8);
       }
       else if ((UWORD)(WORD)cVar6 < 7) {
@@ -155,7 +155,7 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
         p1->hp_base = 0;
       }
       bVar5 = cVar6 + bVar5;
-      bVar4 = FUN_34096(p1);
+      bVar4 = MaxPossibleHitPoints(p1);
       if ((WORD)(UWORD)bVar4 < (WORD)((UWORD)p1->hp_max - (UWORD)bVar5)) {
         bVar5 = p1->hp_max - bVar4;
       }
@@ -187,10 +187,10 @@ void FUN_3430c(Player *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_34528   [$34528, original module m33fc6]
- * called from: FUN_3430c, FUN_39e28
+ * ConHpAdjustment   [$34528, original module m33fc6]
+ * called from: AdjustLevelHitPoints, FUN_39e28
  */
-BYTE FUN_34528(Player *p1,WORD p2)
+BYTE ConHpAdjustment(Player *p1,WORD p2)
 
 {
   UWORD uVar1;
@@ -222,44 +222,44 @@ BYTE FUN_34528(Player *p1,WORD p2)
 }
 
 /*
- * FUN_34c80   [$34c80, original module m33fc6]
- * called from: FUN_34d44
+ * ListBoxScrollBar   [$34c80, original module m33fc6]
+ * called from: ListBoxInit
  */
-void FUN_34c80(WORD p1,WORD p2)
+void ListBoxScrollBar(WORD p1,WORD p2)
 
 {
   if (p2 + 2U < 5) {
                     /* WARNING: Switch is manually overridden */
     switch(p2 + 2U) {
     case 0:
-      FUN_345ec(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
+      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
                 *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
       break;
     case 1:
-      FUN_345ec(*(WORD *)(DAT_74e20 + 10) + -1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) + -1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
       break;
     case 2:
       goto switchD_00034d3a_caseD_0;
     case 3:
-      FUN_345ec(*(WORD *)(DAT_74e20 + 10) + 1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) + 1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
       break;
     case 4:
-      FUN_345ec(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
+      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
                 *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
     }
   }
   else {
 switchD_00034d3a_caseD_0:
-    FUN_345ec(*(WORD *)(DAT_74e20 + 10),*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+    ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10),*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
   }
   return;
 }
 
 /*
- * FUN_34d44   [$34d44, original module m33fc6]
+ * ListBoxInit   [$34d44, original module m33fc6]
  * called from: ListMenu
  */
-void FUN_34d44(UBYTE *p1,WORD p2)
+void ListBoxInit(UBYTE *p1,WORD p2)
 
 {
   WORD iVar1;
@@ -270,7 +270,7 @@ void FUN_34d44(UBYTE *p1,WORD p2)
   iVar1 = *(WORD *)(p1 + 4);
   p1_00 = *(WORD *)(p1 + 10);
   p2_00 = *(WORD *)(p1 + 0xc);
-  FUN_345aa(p1);
+  ListBoxCount(p1);
   AddUiGadget(5);
   if (*(WORD *)(p1 + 8) == 1) {
     AddUiGadget(1);
@@ -288,16 +288,16 @@ void FUN_34d44(UBYTE *p1,WORD p2)
       AddUiGadget(8);
     }
   }
-  FUN_345ec(p1_00,p2_00,(WORD)(BYTE)p2,p1);
-  FUN_34f52(p2_00,(UWORD)((BYTE)p2 == '\0'),p1);
+  ListBoxScrollTo(p1_00,p2_00,(WORD)(BYTE)p2,p1);
+  ListBoxSelect(p2_00,(UWORD)((BYTE)p2 == '\0'),p1);
   return;
 }
 
 /*
- * FUN_34f52   [$34f52, original module m33fc6]
- * called from: FUN_34a82, FUN_34d44, FUN_350ca
+ * ListBoxSelect   [$34f52, original module m33fc6]
+ * called from: ListBoxClick, ListBoxInit, ListBoxMove
  */
-WORD FUN_34f52(WORD p1,WORD p2,UBYTE *p3)
+WORD ListBoxSelect(WORD p1,WORD p2,UBYTE *p3)
 
 {
     LONG frame_[7];   /* original stack frame: local_b=-$b, local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -315,11 +315,11 @@ WORD FUN_34f52(WORD p1,WORD p2,UBYTE *p3)
   iVar3 = *(WORD *)(p3 + 4);
   (*(WORD *)((UBYTE *)frame_ + 6)) = *(WORD *)p3 + 8000;
   (*(WORD *)((UBYTE *)frame_ + 4)) = *(WORD *)(p3 + 2) + 8000;
-  (*(WORD *)((UBYTE *)frame_ + 2)) = FUN_345aa(p3);
-  sVar6 = FUN_55fe2((*(WORD *)((UBYTE *)frame_ + 2)) + -1,p1);
-  sVar6 = FUN_55ffe(0,sVar6);
+  (*(WORD *)((UBYTE *)frame_ + 2)) = ListBoxCount(p3);
+  sVar6 = MinWord((*(WORD *)((UBYTE *)frame_ + 2)) + -1,p1);
+  sVar6 = MaxWord(0,sVar6);
   if (sVar6 < iVar2) {
-    uVar7 = FUN_345ec(sVar6,sVar6,0,p3);
+    uVar7 = ListBoxScrollTo(sVar6,sVar6,0,p3);
   }
   else if (sVar6 < iVar3 + iVar2) {
     uVar4 = (**(CODE **)(p3 + 0x10))(sVar6,&(*(BYTE *)((UBYTE *)frame_ + 1)));
@@ -339,7 +339,7 @@ WORD FUN_34f52(WORD p1,WORD p2,UBYTE *p3)
     *(WORD *)(p3 + 0xc) = sVar6;
   }
   else {
-    uVar7 = FUN_345ec((sVar6 - iVar3) + 1,sVar6,0,p3);
+    uVar7 = ListBoxScrollTo((sVar6 - iVar3) + 1,sVar6,0,p3);
   }
   if ((uVar7 == 0) && (*(LONG *)(p3 + 0x18) != 0)) {
     (**(CODE **)(p3 + 0x18))();
@@ -348,10 +348,10 @@ WORD FUN_34f52(WORD p1,WORD p2,UBYTE *p3)
 }
 
 /*
- * FUN_350ca   [$350ca, original module m33fc6]
- * called from: FUN_34b54
+ * ListBoxMove   [$350ca, original module m33fc6]
+ * called from: ListBoxKeys
  */
-BYTE FUN_350ca(WORD p1,UBYTE *p2)
+BYTE ListBoxMove(WORD p1,UBYTE *p2)
 
 {
   WORD iVar1;
@@ -360,11 +360,11 @@ BYTE FUN_350ca(WORD p1,UBYTE *p2)
   
   iVar1 = *(WORD *)(p2 + 0xc);
   iVar3 = p1 + *(WORD *)(p2 + 0xc);
-  sVar2 = FUN_345aa(p2);
-  sVar2 = FUN_55fe2(sVar2 + -1,iVar3);
-  sVar2 = FUN_55ffe(0,sVar2);
+  sVar2 = ListBoxCount(p2);
+  sVar2 = MinWord(sVar2 + -1,iVar3);
+  sVar2 = MaxWord(0,sVar2);
   iVar3 = sVar2 - *(WORD *)(p2 + 0xc);
-  sVar2 = FUN_34f52(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
+  sVar2 = ListBoxSelect(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
   if (sVar2 < 0) {
     if (iVar3 < 1) {
       iVar3 = iVar3 + -1;
@@ -372,7 +372,7 @@ BYTE FUN_350ca(WORD p1,UBYTE *p2)
     else {
       iVar3++;
     }
-    sVar2 = FUN_34f52(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
+    sVar2 = ListBoxSelect(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
     if (sVar2 < 0) {
       if (iVar3 < 1) {
         iVar3 += 2;
@@ -380,17 +380,17 @@ BYTE FUN_350ca(WORD p1,UBYTE *p2)
       else {
         iVar3 = iVar3 + -2;
       }
-      FUN_34f52(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
+      ListBoxSelect(iVar3 + *(WORD *)(p2 + 0xc),0,p2);
     }
   }
   return iVar1 == *(WORD *)(p2 + 0xc);
 }
 
 /*
- * FUN_3516c   [$3516c, original module m33fc6]
- * called from: ChooseSaveSlot, FUN_35516, FUN_3643e, FUN_36d62
+ * RequestSaveDisk   [$3516c, original module m33fc6]
+ * called from: ChooseSaveSlot, ListCharacterFiles, LoadGameFromWhere, SaveCharacter
  */
-BYTE FUN_3516c(void)
+BYTE RequestSaveDisk(void)
 
 {
   BYTE cVar2;
@@ -401,7 +401,7 @@ BYTE FUN_3516c(void)
     cVar2 = FUN_4fbaa(0x53,0,0,1,0);
     if (cVar2 != '\0') {
       do {
-        lVar1 = FUN_4fcec(&uStack_5);
+        lVar1 = ScanDirNextFiltered(&uStack_5);
       } while (lVar1 != 0);
       return 1;
     }

@@ -20,7 +20,7 @@ extern __far BYTE LAB_2d49a[];
 
 /*
  * ShowMessageLine   [$2d460, original module m2d128]
- * called from: ExploreMenu, FUN_357de, FUN_35bf0, FUN_3abbe, FUN_3b170, FUN_4ca76, TrainCharacter
+ * called from: DualClassMenu, EditCharacterName, ExploreMenu, ModifyCharacter, ReadCharacterFile, ReadImportCharacter, TrainCharacter
  */
 void ShowMessageLine(LONG p1,WORD p2,WORD p3,...)
 
@@ -37,23 +37,23 @@ void ShowMessageLine(LONG p1,WORD p2,WORD p3,...)
 
 /*
  * WaitShort   [$2d4f0, original module m2d128]
- * called from: CombatantFalls, DealDamage, DrainLevels, DropItemToVault, EclAddExperience, EclCall, FUN_22822, FUN_2529a ...
+ * called from: CombatantFalls, DealDamage, DrainLevels, DropItemToVault, EclAddExperience, EclCall, FUN_22822, GiveMoney ...
  */
 void WaitShort(void)
 
 {
-  FUN_3d7d0((UWORD)GameVars->game_speed * 100);
+  WaitMillis((UWORD)GameVars->game_speed * 100);
   return;
 }
 
 /*
  * WaitGameSpeed   [$2d508, original module m2d128]
- * called from: AskStopResting, CastSpellMessage, DamagePlayer, FUN_12dec, PlayerMessage, ShowMessageLine, ShowStatus
+ * called from: AskStopResting, CastSpellMessage, DamagePlayer, PlayerMessage, RestNaturalHealing, ShowMessageLine, ShowStatus
  */
 void WaitGameSpeed(void)
 
 {
-  FUN_3d7d0(*(WORD *)(&DAT_721b8 + (ULONG)GameVars->game_speed * 2));
+  WaitMillis(*(WORD *)(&DAT_721b8 + (ULONG)GameVars->game_speed * 2));
   return;
 }
 
@@ -63,13 +63,13 @@ void WaitGameSpeed(void)
 void FUN_2d53c(void)
 
 {
-  FUN_4e494(0);
+  FillScreenColour(0);
   return;
 }
 
 /*
  * ClearTextArea   [$2d546, original module m2d128]
- * called from: AddCharacterMenu, AskLoseScrollSpells, AskStopResting, CampCastMenu, CampMenu, CastSpellMessage, CheckOldAge, DropItemToVault ...
+ * called from: AddCharacterMenu, AskLoseScrollSpells, AskStopResting, CampCastMenu, CampMenu, CastSpellMessage, CheckOldAge, ClearMessageArea ...
  */
 void ClearTextArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -80,7 +80,7 @@ void ClearTextArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_2d58a   [$2d58a, original module m2d128]
- * called from: FUN_2d5d4
+ * called from: ClearTextWindow
  */
 void FUN_2d58a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -91,10 +91,10 @@ void FUN_2d58a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_2d5d4   [$2d5d4, original module m2d128]
- * called from: FUN_2d614, FUN_2d636
+ * ClearTextWindow   [$2d5d4, original module m2d128]
+ * called from: PrintWrapped, SetTextWindow
  */
-void FUN_2d5d4(void)
+void ClearTextWindow(void)
 
 {
   DAT_77ad3 = DAT_77ad0;
@@ -106,9 +106,9 @@ void FUN_2d5d4(void)
 }
 
 /*
- * FUN_2d614   [$2d614, original module m2d128]
+ * SetTextWindow   [$2d614, original module m2d128]
  */
-void FUN_2d614(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void SetTextWindow(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   DAT_77ad0 = (UBYTE)p1;
@@ -116,15 +116,15 @@ void FUN_2d614(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   DAT_77ace = (UBYTE)p3;
   DAT_77acd = (UBYTE)p4;
   DAT_77acc = (UBYTE)p5;
-  FUN_2d5d4();
+  ClearTextWindow();
   return;
 }
 
 /*
- * FUN_2d730   [$2d730, original module m2d128]
- * called from: FUN_2d636, PrintTextBox
+ * PressButtonToContinue   [$2d730, original module m2d128]
+ * called from: PrintTextBox, PrintWrapped
  */
-void FUN_2d730(void)
+void PressButtonToContinue(void)
 
 {
   FUN_489ce();

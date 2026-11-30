@@ -12,7 +12,7 @@ extern __far BYTE LAB_4bdf5[];
 
 /*
  * LoadAreaMap   [$4bd9a, original module m4bd9a]
- * called from: EclLoadFiles, FUN_36a78
+ * called from: EclLoadFiles, LoadSavedGame
  */
 void LoadAreaMap(WORD p1)
 
@@ -23,7 +23,7 @@ void LoadAreaMap(WORD p1)
   LoadDataFile(&LAB_4bdf0 /* "GEO1" */,0,0,p1 & 0xff,(UBYTE *)&local_6,DAT_77d7c);
   if (local_6 != 0x400) {
     ShowError((LONG)LAB_4bdf5 /* "Unable to load geo in Load3DMap." */);
-    FUN_4892e();
+    QuitGame();
   }
   GameVars->area_map = (UBYTE)p1;
   return;

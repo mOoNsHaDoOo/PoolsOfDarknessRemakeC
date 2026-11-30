@@ -6,25 +6,25 @@
 
 	xdef	_BandageDying
 	xref	_PlayerMessage
-	xref	_FUN_2b0b0
+	xref	_HasRangedWeapon
 	xref	_FUN_2b0e6
-	xref	_FUN_2b132
-	xref	_FUN_2b1aa
+	xref	_GetAmmunition
+	xref	_MakeItem
 	xref	_PartyList
 
 	section	text,code
 
-; _FUN_2b0b0 [$2b0b0-$2b0e6] is implemented in C (src/)
+; _HasRangedWeapon [$2b0b0-$2b0e6] is implemented in C (src/)
 
 ; _FUN_2b0e6 [$2b0e6-$2b132] is implemented in C (src/)
 
-; _FUN_2b132 [$2b132-$2b1aa] is implemented in C (src/)
+; _GetAmmunition [$2b132-$2b1aa] is implemented in C (src/)
 
-; _FUN_2b1aa [$2b1aa-$2b278] is implemented in C (src/)
+; _MakeItem [$2b1aa-$2b278] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _BandageDying   [$2b278]
-; called from: $702b4, _BuildCombatMenu, _FUN_14190, _MonsterTurn, _PlayerCombatTurn
+; called from: $702b4, _BuildCombatMenu, _EndCombatRound, _MonsterTurn, _PlayerCombatTurn
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _BandageDying:

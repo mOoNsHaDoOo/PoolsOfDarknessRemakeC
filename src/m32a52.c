@@ -66,7 +66,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
                       ,1);
       }
       WaitShort();
-      FUN_29ca6();
+      ClearMessageArea();
     }
     DAT_779be = 1;
     cVar3 = ItemHoldsSpells(p1);
@@ -107,7 +107,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
       CastSpell((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
     }
     else {
-      FUN_29ca6();
+      ClearMessageArea();
       cVar3 = ClassLevel(CurrentPlayer,5);
       if ((cVar3 == '\0') && (cVar3 = ClassLevel(CurrentPlayer,0), cVar3 == '\0')) {
         bVar5 = ClassLevel(CurrentPlayer,6);
@@ -136,7 +136,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
           pcVar1 = (BYTE *)((LONG)p1->readied + 0x33);
           *pcVar1 = *pcVar1 + -1;
           if (*(BYTE *)((LONG)p1->readied + 0x33) == '\0') {
-            FUN_29a92(CurrentPlayer,(UBYTE *)p1);
+            DestroyItem(CurrentPlayer,(UBYTE *)p1);
           }
         }
         else {
@@ -146,7 +146,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
       }
     }
     else {
-      FUN_4461e(CurrentPlayer,p1,(UWORD)bVar4);
+      RemoveItemSpell(CurrentPlayer,p1,(UWORD)bVar4);
     }
   }
   return;

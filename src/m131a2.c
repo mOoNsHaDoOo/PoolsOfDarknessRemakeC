@@ -28,9 +28,9 @@ void FUN_13234(UBYTE *p1)
       if (('\0' < (BYTE)p1_00->rest_flag) &&
          (p1_00->rest_flag = p1_00->rest_flag - 1, p1_00->rest_flag == 0)) {
         local_5 = 1;
-        cVar1 = FUN_12f56(p1_00,(LONG)&local_5);
+        cVar1 = ScribeNextScroll(p1_00,(LONG)&local_5);
         if (cVar1 == '\0') {
-          cVar1 = FUN_12e80(p1_00,&local_5);
+          cVar1 = MemorizeNextSpell(p1_00,&local_5);
         }
         (&DAT_75b81)[(WORD)uVar2] = cVar1 * 3;
       }

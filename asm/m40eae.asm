@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_40efa
-	xref	_FUN_40eae
+	xref	_SpellMirrorImage
 
 	section	text,code
 
-; _FUN_40eae [$40eae-$40efa] is implemented in C (src/)
+; _SpellMirrorImage [$40eae-$40efa] is implemented in C (src/)
 _LAB_40efa:
 	dc.b	'is duplicated',0
 

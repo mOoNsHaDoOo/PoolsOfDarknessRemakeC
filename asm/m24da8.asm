@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_24ec4
+	xdef	_FireShieldHotEffect
 	xdef	_PetrifyingGaze
-	xref	_FUN_24da8
+	xref	_HitPointDrainEffect
 	xref	_FUN_24e2e
 	xref	_FUN_24e4c
-	xref	_FUN_24e6a
-	xref	_FUN_24f04
+	xref	_PrayerEffect
+	xref	_FireShieldColdEffect
 	xref	_FUN_24f34
-	xref	_FUN_24f36
-	xref	_FUN_24f7c
+	xref	_InvisibilityRingEffect
+	xref	_EffectGlobeOfInvulnerability
 	xref	_ALV_700f6
 	xref	_ALV_70120
 	xref	_ALV_70222
@@ -23,10 +23,10 @@
 	xref	_ALV_7025e
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_DAT_757f2
+	xref	_FirstSpellTarget
 	xref	_DAT_75cf8
 	xref	_DAT_75e29
-	xref	_DAT_76ad0
+	xref	_DamageAmount
 	xref	_DAT_76ad3
 	xref	_DAT_77901
 	xref	_DAT_77902
@@ -34,20 +34,20 @@
 
 	section	text,code
 
-; _FUN_24da8 [$24da8-$24e2e] is implemented in C (src/)
+; _HitPointDrainEffect [$24da8-$24e2e] is implemented in C (src/)
 
 ; _FUN_24e2e [$24e2e-$24e4c] is implemented in C (src/)
 
 ; _FUN_24e4c [$24e4c-$24e6a] is implemented in C (src/)
 
-; _FUN_24e6a [$24e6a-$24ec4] is implemented in C (src/)
+; _PrayerEffect [$24e6a-$24ec4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_24ec4   [$24ec4]
-; called from: _FUN_26a40
+; _FireShieldHotEffect   [$24ec4]
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_24ec4:
+_FireShieldHotEffect:
 	tst.b	13(sp)
 	beq.w	_LAB_24ecc
 _LAB_24eca:
@@ -74,23 +74,23 @@ _LAB_24ef2:
 _LAB_24ef4:
 	and.w	d1,d0
 	beq.w	_LAB_24f02
-	move.w	_DAT_76ad0(a4),d0
+	move.w	_DamageAmount(a4),d0
 	add.w	d0,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 _LAB_24f02:
 	bra.w	_LAB_24eca
 
-; _FUN_24f04 [$24f04-$24f34] is implemented in C (src/)
+; _FireShieldColdEffect [$24f04-$24f34] is implemented in C (src/)
 
 ; _FUN_24f34 [$24f34-$24f36] is implemented in C (src/)
 
-; _FUN_24f36 [$24f36-$24f7c] is implemented in C (src/)
+; _InvisibilityRingEffect [$24f36-$24f7c] is implemented in C (src/)
 
-; _FUN_24f7c [$24f7c-$24fa8] is implemented in C (src/)
+; _EffectGlobeOfInvulnerability [$24f7c-$24fa8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PetrifyingGaze   [$24fa8]
-; called from: _FUN_26a40
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
 _PetrifyingGaze:
@@ -111,7 +111,7 @@ _LAB_24fc2:
 	jsr	(a0)
 	move.l	a2,-(sp)
 	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
-	movea.l	_DAT_757f2(a4),a0
+	movea.l	_FirstSpellTarget(a4),a0
 	cmp.b	95(a0),d0
 	lea	12(sp),sp
 	beq.w	_LAB_24fec
@@ -119,7 +119,7 @@ _LAB_24fc2:
 _LAB_24fec:
 	tst.b	_DAT_75e29(a4)
 	beq.w	_LAB_25132
-	move.l	_DAT_757f2(a4),_ActionTarget(a4)
+	move.l	_FirstSpellTarget(a4),_ActionTarget(a4)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_25136(pc)

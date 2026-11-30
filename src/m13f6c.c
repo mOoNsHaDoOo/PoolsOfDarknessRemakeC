@@ -54,7 +54,7 @@ L_1400e:
       MenuAddEntry(4,&local_5);
     }
   }
-  cVar4 = FUN_2b0b0(p1);
+  cVar4 = HasRangedWeapon(p1);
   if (cVar4 != '\0') {
     cVar4 = FUN_2b0e6(p1);
     if (cVar4 == '\0') goto L_14050;
@@ -77,10 +77,10 @@ L_14050:
     cVar6 = CombatantX(p1);
     iVar2 = *(WORD *)(Combatants + 2);
     if (p1->turn->movement_left == 0) {
-      FUN_3909a(0xb);
+      SetMenuMode(0xb);
     }
     else {
-      FUN_3909a(4);
+      SetMenuMode(4);
     }
     cVar4 = FUN_3920c((LONG)LAB_1418e,(LONG)DAT_73546,1,0,
                       cVar4 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);

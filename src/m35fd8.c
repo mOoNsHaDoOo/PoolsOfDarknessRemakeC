@@ -13,10 +13,10 @@ extern __far BYTE LAB_3657d[];
 extern __far BYTE LAB_36588[];
 
 /*
- * FUN_35fd8   [$35fd8, original module m35fd8]
- * called from: FUN_35bf0
+ * ConvertImportCharacter   [$35fd8, original module m35fd8]
+ * called from: ReadImportCharacter
  */
-void FUN_35fd8(UBYTE *p1,Player *p2)
+void ConvertImportCharacter(UBYTE *p1,Player *p2)
 
 {
   UWORD uVar1;
@@ -102,7 +102,7 @@ void FUN_35fd8(UBYTE *p1,Player *p2)
   do {
     if (p1_00 != 2) {
       p3 = 7;
-      sVar2 = FUN_55fe2(p1_00,2);
+      sVar2 = MinWord(p1_00,2);
       FUN_3d4ca((Player *)(p1 + (LONG)p1_00 * 7 + 0xce),
                 (Player *)(p2->spells_per_level + (LONG)sVar2 * 9),p3);
     }
@@ -123,30 +123,30 @@ void FUN_35fd8(UBYTE *p1,Player *p2)
 }
 
 /*
- * FUN_362b6   [$362b6, original module m35fd8]
+ * LoadCharacter   [$362b6, original module m35fd8]
  * called from: AddCharacterMenu
  */
-void FUN_362b6(UBYTE *p1,Player *p2)
+void LoadCharacter(UBYTE *p1,Player *p2)
 
 {
   SetMem((UBYTE *)p2,0x194,0);
   if (DAT_77934 == 1) {
-    FUN_35b86((LONG)p1,p2);
+    LoadPcCharacter((LONG)p1,p2);
   }
   else if (DAT_77934 == 2) {
-    FUN_35bb6((LONG)p1,p2);
+    LoadImportCharacter((LONG)p1,p2);
   }
   FUN_489ce();
   RecalcStats(p2);
-  FUN_4c210(p2);
+  UpdateClassAbilities(p2);
   return;
 }
 
 /*
- * FUN_36310   [$36310, original module m35fd8]
- * called from: FUN_3643e, FUN_370b8
+ * WriteCharacterFile   [$36310, original module m35fd8]
+ * called from: SaveCharacter, WriteSaveGame
  */
-BYTE FUN_36310(WORD p1)
+BYTE WriteCharacterFile(WORD p1)
 
 {
   WORD sVar1;
@@ -192,10 +192,10 @@ BYTE FUN_36310(WORD p1)
 }
 
 /*
- * FUN_3643e   [$3643e, original module m35fd8]
- * called from: FUN_1fc9a, LoadGameMenu
+ * SaveCharacter   [$3643e, original module m35fd8]
+ * called from: CreateCharacter, LoadGameMenu
  */
-void FUN_3643e(Player *p1,LONG p2)
+void SaveCharacter(Player *p1,LONG p2)
 
 {
   BYTE cVar2;
@@ -207,27 +207,27 @@ void FUN_3643e(Player *p1,LONG p2)
   cVar3 = *(BYTE *)p2 != '\0';
   if ((UBYTE)cVar3) {
     strcpy((LONG)local_2d,p2);
-    FUN_56768(local_2d,(LONG)LAB_3657a /* "pc" */,1);
+    SetFileExtension(local_2d,(LONG)LAB_3657a /* "pc" */,1);
   }
   else {
     strcpy((LONG)local_2d,(LONG)p1->name);
-    FUN_26e2a(local_2d);
-    FUN_56768(local_2d,(LONG)LAB_3657a /* "pc" */,1);
+    MakeFileName(local_2d);
+    SetFileExtension(local_2d,(LONG)LAB_3657a /* "pc" */,1);
   }
-  cVar2 = FUN_3516c();
+  cVar2 = RequestSaveDisk();
   if (cVar2 != '\0') {
     while ((cVar3 == '\0' &&
            (cVar3 = TryLoadFile(0x73,(LONG)local_2d,0,(UBYTE *)0x0), cVar3 != '\0'))) {
-      FUN_4df80();
+      DrawPlainFrame();
       lVar1 = FormatText((LONG)LAB_3657d /* "Update %s?" */,(LONG)p1->name);
       strcpy((LONG)auStack_56,lVar1);
       cVar3 = AskYesNo(auStack_56);
       if (cVar3 == '\0') {
         ClearStatusLine();
         do {
-          lVar1 = FUN_2d128((LONG)LAB_36588 /* "New file name:" */,10,0,0xf);
+          lVar1 = InputTextLine((LONG)LAB_36588 /* "New file name:" */,10,0,0xf);
           strcpy((LONG)local_2d,lVar1);
-          FUN_26e2a(local_2d);
+          MakeFileName(local_2d);
           if (local_2d[0] != '\0') break;
           cVar2 = FUN_2cad8();
         } while (cVar2 != '\0');
@@ -235,11 +235,11 @@ void FUN_3643e(Player *p1,LONG p2)
         if (cVar2 == '\0') {
           return;
         }
-        FUN_56768(local_2d,(LONG)LAB_3657a /* "pc" */,1);
+        SetFileExtension(local_2d,(LONG)LAB_3657a /* "pc" */,1);
       }
     }
     DAT_74e24 = p1;
-    FUN_351ea(local_2d,FUN_36310);
+    RetryFileAccess(local_2d,WriteCharacterFile);
   }
   return;
 }

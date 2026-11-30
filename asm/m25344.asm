@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_LAB_253aa
-	xref	_FUN_25344
+	xref	_EffectPoisonAttack
 	xref	_FUN_2535a
 
 	section	text,code
 
-; _FUN_25344 [$25344-$2535a] is implemented in C (src/)
+; _EffectPoisonAttack [$25344-$2535a] is implemented in C (src/)
 
 ; _FUN_2535a [$2535a-$253aa] is implemented in C (src/)
 _LAB_253aa:

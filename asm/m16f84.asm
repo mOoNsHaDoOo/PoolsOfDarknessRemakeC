@@ -8,7 +8,7 @@
 	xdef	_LAB_17471
 	xref	_MonsterTurn
 	xref	_FUN_17372
-	xref	_FUN_173c0
+	xref	_CheckCombatHotkeys
 
 	section	text,code
 
@@ -16,7 +16,7 @@
 
 ; _FUN_17372 [$17372-$173c0] is implemented in C (src/)
 
-; _FUN_173c0 [$173c0-$17468] is implemented in C (src/)
+; _CheckCombatHotkeys [$173c0-$17468] is implemented in C (src/)
 _LAB_17468:
 	dc.b	'Magic On',0
 _LAB_17471:

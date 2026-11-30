@@ -142,14 +142,14 @@
 	xdef	_LAB_47a8c
 	xdef	_LAB_47ab0
 	xdef	_LAB_47ac8
-	xref	_FUN_47150
-	xref	_FUN_4724e
+	xref	_DrawMapIcon
+	xref	_FreeMapIconSets
 
 	section	text,code
 
-; _FUN_47150 [$47150-$4724e] is implemented in C (src/)
+; _DrawMapIcon [$47150-$4724e] is implemented in C (src/)
 
-; _FUN_4724e [$4724e-$47276] is implemented in C (src/)
+; _FreeMapIconSets [$4724e-$47276] is implemented in C (src/)
 _LAB_47276:
 	dc.b	'Press button or enter to continue',0
 _LAB_47298:

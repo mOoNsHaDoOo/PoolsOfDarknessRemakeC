@@ -5,28 +5,28 @@
 	include	"pod.i"
 
 	xdef	_RollDice
-	xref	_FUN_22cee
-	xref	_FUN_22d80
+	xref	_EclAttackHits
+	xref	_AttackRoll
 	xref	_SavingThrow
-	xref	_FUN_22f82
+	xref	_RollDamageDice
 	xref	_AddEffect
-	xref	_FUN_23026
-	xref	_FUN_230be
-	xref	_FUN_230fc
+	xref	_LeaveCombat
+	xref	_RemoveInvisibility
+	xref	_DropEffects
 	xref	_CureEffect
 	xref	_ALV_705ac
 
 	section	text,code
 
-; _FUN_22cee [$22cee-$22d80] is implemented in C (src/)
+; _EclAttackHits [$22cee-$22d80] is implemented in C (src/)
 
-; _FUN_22d80 [$22d80-$22e88] is implemented in C (src/)
+; _AttackRoll [$22d80-$22e88] is implemented in C (src/)
 
 ; _SavingThrow [$22e88-$22f4e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _RollDice   [$22f4e]
-; called from: $70128, _AiPickTarget, _AiTryCast, _AppraiseGems, _AskStopResting, _BeginCasting, _BuildTurnOrder, _ConfusionEffect ...
+; called from: $70128, _AdjustLevelHitPoints, _AiPickTarget, _AiTryCast, _AppraiseGems, _AskStopResting, _AttackRoll, _AvoidMissile ...
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _RollDice:
@@ -55,15 +55,15 @@ _LAB_22f7a:
 	movem.l	(sp)+,d2-d4
 	rts
 
-; _FUN_22f82 [$22f82-$22fac] is implemented in C (src/)
+; _RollDamageDice [$22f82-$22fac] is implemented in C (src/)
 
 ; _AddEffect [$22fac-$23026] is implemented in C (src/)
 
-; _FUN_23026 [$23026-$230be] is implemented in C (src/)
+; _LeaveCombat [$23026-$230be] is implemented in C (src/)
 
-; _FUN_230be [$230be-$230fc] is implemented in C (src/)
+; _RemoveInvisibility [$230be-$230fc] is implemented in C (src/)
 
-; _FUN_230fc [$230fc-$2315a] is implemented in C (src/)
+; _DropEffects [$230fc-$2315a] is implemented in C (src/)
 
 ; _CureEffect [$2315a-$231b8] is implemented in C (src/)
 _LAB_231b8:

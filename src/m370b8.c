@@ -16,10 +16,10 @@ extern Player * volatile PartyList;
 extern UBYTE PartyX;
 
 /*
- * FUN_370b8   [$370b8, original module m370b8]
+ * WriteSaveGame   [$370b8, original module m370b8]
  * called from: ChooseSaveSlot
  */
-LONG FUN_370b8(WORD p1)
+LONG WriteSaveGame(WORD p1)
 
 {
   UBYTE bVar1;
@@ -52,7 +52,7 @@ LONG FUN_370b8(WORD p1)
   pPVar12 = PartyList;
   while ((pPVar12 != (Player *)0x0 && (local_6 < 8))) {
     DAT_74e24 = pPVar12;
-    cVar11 = FUN_36310(p1);
+    cVar11 = WriteCharacterFile(p1);
     bVar1 = (UBYTE)(bVar1 | cVar11 == '\0');
     pPVar12 = pPVar12->next;
   }

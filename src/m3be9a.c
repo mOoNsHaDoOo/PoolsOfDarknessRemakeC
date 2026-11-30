@@ -14,12 +14,12 @@ extern UBYTE * volatile DAT_732d2;
 extern volatile LONG DAT_734e6;
 extern UBYTE * volatile DAT_757c2;
 extern volatile BYTE DAT_757c6;
-extern volatile ULONG DAT_76c40;
 extern volatile UBYTE DAT_77a3c;
 extern __far BYTE LAB_3c0ba[];
 extern __far BYTE LAB_3c0be[];
 extern __far BYTE LAB_3c0c4[];
 extern __far BYTE LAB_3c0cb[];
+extern volatile ULONG PooledMoney;
 
 /*
  * TakeMoney   [$3be9a, original module m3be9a]
@@ -36,14 +36,14 @@ void TakeMoney(void)
   UWORD uVar5;
 
   
-  FUN_4df80();
+  DrawPlainFrame();
   (*(UWORD *)((UBYTE *)frame_ + 54)) = 0;
   do {
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 1;
     (*(Player * *)((UBYTE *)frame_ + 64)) = (Player *)0x0;
     (*(Player * *)((UBYTE *)frame_ + 60)) = (Player *)0x0;
     for (cVar4 = '\0'; cVar4 < 3; cVar4++) {
-      if (0 < (LONG)(&DAT_76c40)[(WORD)cVar4]) {
+      if (0 < (LONG)(&PooledMoney)[(WORD)cVar4]) {
         if ((*(Player * *)((UBYTE *)frame_ + 64)) == (Player *)0x0) {
           PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,DAT_757c2);
           *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1e) = 0;
@@ -53,8 +53,8 @@ void TakeMoney(void)
           PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,DAT_757c2);
           *(Player **)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1e) = (*(Player * *)((UBYTE *)frame_ + 60));
         }
-        FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_3c0ba /* "%ld" */,(WORD)((ULONG)(&DAT_76c40)[(WORD)cVar4] >> 0x10),
-                 (WORD)(&DAT_76c40)[(WORD)cVar4]);
+        FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_3c0ba /* "%ld" */,(WORD)((ULONG)(&PooledMoney)[(WORD)cVar4] >> 0x10),
+                 (WORD)(&PooledMoney)[(WORD)cVar4]);
         lVar2 = FormatText((LONG)LAB_3c0be /* "%s %s" */,(WORD)((ULONG)(&DAT_73252)[(WORD)cVar4] >> 0x10),
                            (WORD)(&DAT_73252)[(WORD)cVar4],
                            (LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
@@ -73,7 +73,7 @@ void TakeMoney(void)
       bVar1 = true;
     }
     else {
-      cVar4 = FUN_3bdf0((*(Player * *)((UBYTE *)frame_ + 60)),((UBYTE *)((UBYTE *)frame_ + 4)));
+      cVar4 = ParseCoinType((*(Player * *)((UBYTE *)frame_ + 60)),((UBYTE *)((UBYTE *)frame_ + 4)));
       uVar5 = (UWORD)((ULONG)DAT_732b6 >> 0x10);
       if (cVar4 == 1) {
         lVar2 = FormatText((LONG)LAB_3c0c4 /* "%s%s%s" */,(LONG)DAT_732b2,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),uVar5,(WORD)DAT_732b6);
@@ -83,13 +83,13 @@ void TakeMoney(void)
         lVar2 = FormatText((LONG)LAB_3c0cb /* "%s%s%s" */,(LONG)DAT_732ba,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),uVar5,(WORD)DAT_732b6);
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),lVar2);
       }
-      uVar3 = FUN_3b63e((&DAT_76c40)[(WORD)cVar4],((UBYTE *)((UBYTE *)frame_ + 4)),10);
-      FUN_3bd34(CurrentPlayer,(ULONG)uVar3,(WORD)cVar4);
-      FUN_38438((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 56)));
+      uVar3 = InputAmount((&PooledMoney)[(WORD)cVar4],((UBYTE *)((UBYTE *)frame_ + 4)),10);
+      TakePooledMoney(CurrentPlayer,(ULONG)uVar3,(WORD)cVar4);
+      MenuFree((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 56)));
       DAT_77a3c = 0;
       bVar1 = true;
       for (cVar4 = '\0'; cVar4 < 3; cVar4++) {
-        if (0 < (LONG)(&DAT_76c40)[(WORD)cVar4]) {
+        if (0 < (LONG)(&PooledMoney)[(WORD)cVar4]) {
           DAT_77a3c = 1;
           bVar1 = false;
         }

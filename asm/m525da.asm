@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5277e
+	xdef	_GlibInsertItem
 	xref	_ResourceShift
-	xref	_FUN_525da
-	xref	_FUN_52658
-	xref	_FUN_526c6
-	xref	_FUN_5271e
+	xref	_LzwPruneTable
+	xref	_LzwInitTable
+	xref	_LzwUnpack
+	xref	_CreateEmptyGlib
 	xref	_ALV_7088e
 	xref	_ALV_70948
 	xref	_ALV_7095a
@@ -17,20 +17,20 @@
 
 	section	text,code
 
-; _FUN_525da [$525da-$52658] is implemented in C (src/)
+; _LzwPruneTable [$525da-$52658] is implemented in C (src/)
 
-; _FUN_52658 [$52658-$526c6] is implemented in C (src/)
+; _LzwInitTable [$52658-$526c6] is implemented in C (src/)
 
-; _FUN_526c6 [$526c6-$5271e] is implemented in C (src/)
+; _LzwUnpack [$526c6-$5271e] is implemented in C (src/)
 
-; _FUN_5271e [$5271e-$5277e] is implemented in C (src/)
+; _CreateEmptyGlib [$5271e-$5277e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5277e   [$5277e]
+; _GlibInsertItem   [$5277e]
 ; called from: $70986, _FUN_2c020, _FUN_2c384
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_5277e:
+_GlibInsertItem:
 	link.w	a5,#$ffec
 	movem.l	d2-d7/a2,-(sp)
 	move.w	8(a5),d5
@@ -43,7 +43,7 @@ _FUN_5277e:
 	addq.w	#2,sp
 	blt.w	_LAB_527ac
 	move.l	a2,-(sp)
-	jsr	_ALV_7095a(a4)                     ; far call -> _FUN_51ad4
+	jsr	_ALV_7095a(a4)                     ; far call -> _GlibCount
 	cmp.w	d2,d0
 	addq.w	#4,sp
 	bge.w	_LAB_527b8

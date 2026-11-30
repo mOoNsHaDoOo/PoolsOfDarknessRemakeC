@@ -11,7 +11,7 @@
 	xref	_FUN_56efa
 	xref	_FUN_56f02
 	xref	_FUN_56f08
-	xref	_FUN_56f10
+	xref	_InitAudioRequests
 	xref	_OpenAudio
 
 	section	text,code
@@ -30,7 +30,7 @@
 
 ; _FUN_56f08 [$56f08-$56f10] is implemented in C (src/)
 
-; _FUN_56f10 [$56f10-$5703e] is implemented in C (src/)
+; _InitAudioRequests [$56f10-$5703e] is implemented in C (src/)
 
 ; _OpenAudio [$5703e-$5708e] is implemented in C (src/)
 _LAB_5708e:

@@ -36,22 +36,22 @@ void ChooseSaveSlot(void)
   } while ((DAT_757c6 == '\0') || (bVar2 != 0x1b));
   if (bVar2 < 10) {
     cVar1 = bVar2 + 0x41;
-    cVar3 = FUN_3516c();
+    cVar3 = RequestSaveDisk();
     if (cVar3 != '\0') {
       ClearStatusLine();
       PrintAt(0,0x18,10,0,(LONG)LAB_37346 /* "Saving...Please Wait" */);
       FormatTo((LONG)auStack_2d,(LONG)LAB_3735b /* "%s%c" */,3,0x7360,(WORD)cVar1);
-      FUN_56768(auStack_2d,(LONG)LAB_37367 /* "pty" */,1);
+      SetFileExtension(auStack_2d,(LONG)LAB_37367 /* "pty" */,1);
       DAT_77934 = 1;
-      cVar3 = FUN_351ea(auStack_2d,FUN_370b8);
+      cVar3 = RetryFileAccess(auStack_2d,WriteSaveGame);
       if (cVar3 == '\0') {
         ClearStatusLine();
       }
       else {
         if (DAT_779e0 != cVar1) {
-          FUN_37446();
+          LoadVaultFile();
           DAT_779e0 = cVar1;
-          FUN_37490();
+          SaveVaultFile();
         }
         DAT_75b42 = 1;
         ClearStatusLine();

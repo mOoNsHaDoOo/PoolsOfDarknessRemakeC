@@ -27,7 +27,7 @@ extern volatile WORD DAT_77f80;
 
 /*
  * CloseTimer   [$54462, original module m54424]
- * called from: FUN_4e276
+ * called from: ShutdownSystem
  */
 void CloseTimer(void)
 
@@ -50,10 +50,10 @@ WORD FUN_544d4(void)
 }
 
 /*
- * FUN_544da   [$544da, original module m54424]
+ * TimerSeed   [$544da, original module m54424]
  * called from: FUN_4e436
  */
-LONG FUN_544da(void)
+LONG TimerSeed(void)
 
 {
   return DAT_755e8 + DAT_755ec * 0x400;

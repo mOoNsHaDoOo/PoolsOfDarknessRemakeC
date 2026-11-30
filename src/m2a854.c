@@ -16,7 +16,7 @@ extern Player * volatile PartyList;
 
 /*
  * IsPartySide   [$2a854, original module m2a854]
- * called from: CombatSpellTargets, CombatantsNear, FUN_1960e, FUN_1a1a4, FUN_1a1f4, FUN_1ba16, FUN_1c62c, FUN_405da ...
+ * called from: AiSelectSpellTarget, AiSpellTargetScore, BreathWeapon, CombatSpellTargets, CombatantsNear, ConfirmAttack, FindSweepTargets, ParalyzingGaze ...
  */
 BYTE IsPartySide(Player *p1)
 
@@ -26,7 +26,7 @@ BYTE IsPartySide(Player *p1)
 
 /*
  * CountCombatSides   [$2a872, original module m2a854]
- * called from: CombatMainLoop, FUN_14190, FUN_1a1f4, FUN_23c32, FUN_241d0, PlaceCombatants, TurnUndead
+ * called from: CharmedEffect, CombatMainLoop, ConfirmAttack, EndCombatRound, PlaceCombatants, ReviveCombatant, TurnUndead
  */
 void CountCombatSides(void)
 
@@ -46,7 +46,7 @@ void CountCombatSides(void)
 
 /*
  * CombatantsNear   [$2a8a8, original module m2a854]
- * called from: AiPickTarget, CombatAttacks, FUN_17710, FUN_1895c, FUN_18e30, FUN_1a252, FUN_1b680, FUN_40524 ...
+ * called from: AiPickTarget, AiReadyBestWeapon, AiSpellWorth, AimMenu, ApplySpellToSide, CombatAttacks, CombatFlee, FindUndead ...
  */
 BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
 
@@ -96,7 +96,7 @@ BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
 
 /*
  * ResetCombatTurn   [$2aa5e, original module m2a854]
- * called from: AttackTarget, BeginCasting, BreathLightning, BreathPoison, CombatGuard, CombatMove, DamagePlayer, DealDamage ...
+ * called from: AttackTarget, BeginCasting, BreathLightning, BreathPoison, BreathWeapon, CombatFlee, CombatGuard, CombatMove ...
  */
 BYTE ResetCombatTurn(Player *p1)
 

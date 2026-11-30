@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_26678
-	xref	_FUN_29914
+	xref	_StrengthDamageBonus
 	xref	_ALV_70126
 	xref	_ALV_70372
 	xref	_ALV_705d0
@@ -17,14 +17,14 @@
 	xref	_DAT_735f6
 	xref	_DAT_735fe
 	xref	_DAT_73776
-	xref	_DAT_76ad0
+	xref	_DamageAmount
 	xref	_DAT_76ade
 
 	section	text,code
 
 ;----------------------------------------------------------------------
 ; _FUN_26678   [$26678]
-; called from: _FUN_26a40
+; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _FUN_26678:
@@ -34,7 +34,7 @@ _FUN_26678:
 	pea	-41(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.l	8(a5),-(sp)
-	jsr	_FUN_29914
+	jsr	_StrengthDamageBonus
 	move.b	d0,d2
 	moveq	#0,d0
 	move.b	_DAT_76ade(a4),d0
@@ -48,7 +48,7 @@ _LAB_266a4:
 	ext.w	d1
 	add.w	d1,d0
 	addq.w	#4,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735fe(a4),-(sp)
 	pea	_LAB_26861(pc)
@@ -67,7 +67,7 @@ _LAB_266e2:
 	ext.w	d1
 	add.w	d1,d0
 	addq.w	#4,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735ee(a4),-(sp)
 	pea	_LAB_26866(pc)
@@ -86,7 +86,7 @@ _LAB_26720:
 	ext.w	d1
 	add.w	d1,d0
 	addq.w	#4,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735f6(a4),-(sp)
 	pea	_LAB_2686b(pc)
@@ -105,7 +105,7 @@ _LAB_2675e:
 	ext.w	d1
 	add.w	d1,d0
 	addq.w	#4,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735e2(a4),-(sp)
 	pea	_LAB_26870(pc)
@@ -124,7 +124,7 @@ _LAB_2679c:
 	ext.w	d1
 	add.w	d1,d0
 	addq.w	#4,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735be(a4),-(sp)
 	pea	_LAB_26875(pc)
@@ -143,7 +143,7 @@ _LAB_267d8:
 	ext.w	d1
 	add.w	d1,d0
 	addq.w	#4,d0
-	move.w	d0,_DAT_76ad0(a4)
+	move.w	d0,_DamageAmount(a4)
 	move.l	_DAT_73776(a4),-(sp)
 	move.l	_DAT_735e6(a4),-(sp)
 	pea	_LAB_2687a(pc)

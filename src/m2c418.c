@@ -17,7 +17,7 @@ extern volatile UWORD PictureSlots;
 
 /*
  * FUN_2c418   [$2c418, original module m2c418]
- * called from: FUN_3d8a4
+ * called from: LoadPicFile
  */
 BYTE FUN_2c418(UBYTE *p1)
 
@@ -26,13 +26,13 @@ BYTE FUN_2c418(UBYTE *p1)
   WORD sVar1;
   
   p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
-  sVar1 = FUN_51ad4(p1_00);
+  sVar1 = GlibCount(p1_00);
   return (BYTE)sVar1;
 }
 
 /*
  * FUN_2c42e   [$2c42e, original module m2c418]
- * called from: DrawSkyGround, FUN_29e4a, FUN_47150
+ * called from: DrawMapIcon, DrawSkyGround, FUN_29e4a
  */
 void FUN_2c42e(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
@@ -79,13 +79,13 @@ void FUN_2c4a8(UBYTE *p1,WORD p2)
   
   p2_00 = p2 & 0xff;
   p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
-  FUN_5093a(p1_00,p2_00);
+  MirrorImage(p1_00,p2_00);
   return;
 }
 
 /*
  * FUN_2c4c6   [$2c4c6, original module m2c418]
- * called from: FUN_4e120
+ * called from: ShowGenFrame
  */
 void FUN_2c4c6(WORD p1,WORD p2,UBYTE *p3)
 
@@ -96,7 +96,7 @@ void FUN_2c4c6(WORD p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_2c4f8   [$2c4f8, original module m2c418]
- * called from: FUN_3084e, FUN_3d83a, FUN_3da52, FUN_3db3a, FUN_47150
+ * called from: DrawMapIcon, DrawPicFrame, Show3DSprite, ShowBigPic, ShowFullPicture
  */
 void FUN_2c4f8(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 
@@ -114,13 +114,13 @@ void FUN_2c522(UBYTE *p1,WORD p2)
   Player *p1_00;
   
   p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
-  FUN_51d52(p1_00,p2);
+  GlibFindId(p1_00,p2);
   return;
 }
 
 /*
  * DrawOnFrontScreen   [$2c53c, original module m2c418]
- * called from: CenterView, Draw3DView, DrawOverheadMap, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_2c42e ...
+ * called from: BodyGridClick, CenterView, Draw3DView, DrawBodyChoices, DrawCombatFrame, DrawHeadChoices, DrawOverheadMap, DrawPicFrame ...
  */
 void DrawOnFrontScreen(WORD p1)
 
@@ -137,7 +137,7 @@ void DrawOnFrontScreen(WORD p1)
 
 /*
  * SetDrawMode   [$2c564, original module m2c418]
- * called from: AnimateMissile, CheckSaveDisk, FUN_278cc, FUN_38a84, ListMenu, LoadGameMenu, ShowCombatHit
+ * called from: AnimateMissile, CheckSaveDisk, FUN_278cc, ListMenu, LoadGameMenu, PrepareMenuBar, ShowCombatHit
  */
 void SetDrawMode(WORD p1)
 
@@ -151,7 +151,7 @@ void SetDrawMode(WORD p1)
 
 /*
  * SetCurrentPicture   [$2c57e, original module m2c418]
- * called from: Draw3DView, FUN_1d248, FUN_273d8, FUN_2f7ec, FUN_3d83a, FUN_3da52, FUN_3db3a, FUN_48b02 ...
+ * called from: Draw3DView, DrawCharacterFrame, DrawIconEditor, DrawMemorizeFrame, DrawPicFrame, FUN_48b02, FUN_4e10a, GameMain ...
  */
 void SetCurrentPicture(UBYTE *p1)
 
@@ -209,7 +209,7 @@ void FUN_2c6f0(UBYTE *p1)
     lVar1 = GlibEntryAddr(p1_00,p2);
     MoveMem((UBYTE *)(lVar1 + 8),p2_00,p3);
   }
-  FUN_4eece(&DAT_74d18,auStack_64,0x48);
+  FadePalette(&DAT_74d18,auStack_64,0x48);
   MoveMem(auStack_64,&DAT_74d18,0x60);
   DAT_721b3 = 1;
   return;
@@ -217,7 +217,7 @@ void FUN_2c6f0(UBYTE *p1)
 
 /*
  * FUN_2c76c   [$2c76c, original module m2c418]
- * called from: FUN_3084e
+ * called from: ShowFullPicture
  */
 void FUN_2c76c(WORD p1,UBYTE *p2)
 
@@ -250,7 +250,7 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
 
 /*
  * FUN_2c7e4   [$2c7e4, original module m2c418]
- * called from: FUN_355c2
+ * called from: LoadCharacterIcon
  */
 void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
 
@@ -258,15 +258,15 @@ void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
   Player *p1_00;
   
   p1_00 = (Player *)ResourceAddr(*(WORD *)p3);
-  FUN_50a30(p1_00,p2,p1);
+  TranslateImageColours(p1_00,p2,p1);
   return;
 }
 
 /*
- * FUN_2c804   [$2c804, original module m2c418]
- * called from: DrawCombatIcon, FUN_29d7e, FUN_2d8a0, FUN_46c60, LoadCombatSprites
+ * CopyGlibEntry   [$2c804, original module m2c418]
+ * called from: DrawCombatIcon, FUN_29d7e, FUN_46c60, InitGame, LoadCombatSprites
  */
-void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
+void CopyGlibEntry(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
 
 {
   Player *p1_00;
@@ -280,7 +280,7 @@ void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
   WORD p3_00;
   
   if (p1 == (UBYTE *)0x0) {
-    FUN_529c6(*(WORD *)p4,p5 & 0xff,0);
+    GlibResizeItem(*(WORD *)p4,p5 & 0xff,0);
     return;
   }
   if ((BYTE)p3 == '\0') {
@@ -289,7 +289,7 @@ void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
   else {
     uVar4 = p2 & 0xff;
     p1_00 = (Player *)ResourceAddr(*(WORD *)p1);
-    uVar4 = FUN_51d52(p1_00,uVar4);
+    uVar4 = GlibFindId(p1_00,uVar4);
   }
   uVar5 = uVar4;
   puVar1 = (UBYTE *)ResourceAddr(*(WORD *)p1);
@@ -301,7 +301,7 @@ void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
     lVar3 = GlibEntrySize(puVar1,uVar5);
     if (lVar2 <= lVar3) goto L_2c89c;
   }
-  FUN_529c6(*(WORD *)p4,p5 & 0xff,lVar2);
+  GlibResizeItem(*(WORD *)p4,p5 & 0xff,lVar2);
 L_2c89c:
   uVar5 = p5 & 0xff;
   puVar1 = (UBYTE *)ResourceAddr(*(WORD *)p4);
@@ -315,10 +315,10 @@ L_2c89c:
 }
 
 /*
- * FUN_2c8d6   [$2c8d6, original module m2c418]
- * called from: FUN_2d8a0
+ * ClearPictureSlots   [$2c8d6, original module m2c418]
+ * called from: InitGame
  */
-void FUN_2c8d6(void)
+void ClearPictureSlots(void)
 
 {
   WORD iVar1;
@@ -345,7 +345,7 @@ void FUN_2c900(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * SaveScreenArea   [$2c956, original module m2c418]
- * called from: AnimateMissile, FUN_3cfc4, ShowCombatHit
+ * called from: AnimateMissile, DrawOverlandParty, ShowCombatHit
  */
 void SaveScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -379,7 +379,7 @@ void SaveScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * RestoreScreenArea   [$2ca12, original module m2c418]
- * called from: AnimateMissile, FUN_3d030, ShowCombatHit
+ * called from: AnimateMissile, EraseOverlandParty, ShowCombatHit
  */
 void RestoreScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -452,7 +452,7 @@ void FUN_2cad6(void)
 
 /*
  * FUN_2cad8   [$2cad8, original module m2c418]
- * called from: FUN_1e640, FUN_3643e
+ * called from: AskCharacterName, SaveCharacter
  */
 BYTE FUN_2cad8(void)
 
@@ -462,26 +462,26 @@ BYTE FUN_2cad8(void)
 
 /*
  * FUN_2cae0   [$2cae0, original module m2c418]
- * called from: FUN_2d8a0
+ * called from: InitGame
  */
 void FUN_2cae0(void)
 
 {
-  FUN_4eb9c(0x1f9e,1);
-  FUN_4ebe4(0x6a);
+  PushMessageWindow(0x1f9e,1);
+  SetMessageColour(0x6a);
   FUN_4ebf8(1);
   return;
 }
 
 /*
- * FUN_2cdc0   [$2cdc0, original module m2c418]
+ * IsPunctuation   [$2cdc0, original module m2c418]
  * called from: PrintTextBox
  */
-BYTE FUN_2cdc0(WORD p1)
+BYTE IsPunctuation(WORD p1)
 
 {
   BYTE *pcVar1;
   
-  pcVar1 = (BYTE *)FUN_56946("-.,?!:;",(WORD)(BYTE)p1);
+  pcVar1 = (BYTE *)FindCharPtr("-.,?!:;",(WORD)(BYTE)p1);
   return *pcVar1;
 }

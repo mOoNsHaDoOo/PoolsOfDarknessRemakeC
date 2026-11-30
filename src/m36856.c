@@ -10,10 +10,10 @@ extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_368d6;
 
 /*
- * FUN_36856   [$36856, original module m36856]
+ * AddNpcToParty   [$36856, original module m36856]
  * called from: EclAddNpc
  */
-void FUN_36856(WORD p1)
+void AddNpcToParty(WORD p1)
 
 {
   ULONG uVar1;

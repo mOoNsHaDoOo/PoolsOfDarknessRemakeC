@@ -11,9 +11,9 @@
 	xref	_ResourceShift
 	xref	_BuildTextHuffman
 	xref	_UnpackLZBlock
-	xref	_FUN_523f0
-	xref	_FUN_52658
-	xref	_FUN_526c6
+	xref	_GlibConvert
+	xref	_LzwInitTable
+	xref	_LzwUnpack
 	xref	_HuffmanDecode
 	xref	_ALV_70948
 	xref	_ALV_70a1a
@@ -26,7 +26,7 @@
 
 ;----------------------------------------------------------------------
 ; _GlibUnpackEntry   [$52290]
-; called from: _FUN_523f0
+; called from: _GlibConvert
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long, 14(sp) long, 18(sp) word
 ;----------------------------------------------------------------------
 _GlibUnpackEntry:
@@ -68,7 +68,7 @@ _GlibUnpackEntry:
 	bne.w	_LAB_52316
 	jsr	_TextHuffmanTable
 	move.l	d0,-(sp)
-	jsr	_FUN_52658
+	jsr	_LzwInitTable
 	addq.w	#4,sp
 	bra.w	_LAB_52320
 _LAB_52316:
@@ -110,7 +110,7 @@ _LAB_52362:
 	move.w	d2,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_526c6
+	jsr	_LzwUnpack
 	movea.l	d0,a2
 	lea	14(sp),sp
 	bra.w	_LAB_523c0
@@ -168,7 +168,7 @@ _LAB_523cc:
 	unlk	a5
 	rts
 
-; _FUN_523f0 [$523f0-$525a8] is implemented in C (src/)
+; _GlibConvert [$523f0-$525a8] is implemented in C (src/)
 _LAB_525a8:
 	dc.b	'_LBConvert: Bad Lib Header',0
 _LAB_525c3:

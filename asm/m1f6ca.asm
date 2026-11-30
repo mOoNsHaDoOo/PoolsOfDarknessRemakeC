@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_1f6ca
+	xref	_PickRaceClassScreen
 
 	section	text,code
 
-; _FUN_1f6ca [$1f6ca-$1fb66] is implemented in C (src/)
+; _PickRaceClassScreen [$1f6ca-$1fb66] is implemented in C (src/)
 _LAB_1fb66:
 	dc.b	$45,$4c,$46,$00
 _LAB_1fb6a:

@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_42648
+	xref	_SpellEntangle
 
 	section	text,code
 
-; _FUN_42648 [$42648-$426ca] is implemented in C (src/)
+; _SpellEntangle [$42648-$426ca] is implemented in C (src/)
 _LAB_426ca:
 	dc.b	'is entangled',0
 	dc.b	$00

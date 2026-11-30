@@ -10,10 +10,10 @@ extern __far BYTE LAB_12f48[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_12e80   [$12e80, original module m12e80]
- * called from: FUN_131a2, FUN_13234
+ * MemorizeNextSpell   [$12e80, original module m12e80]
+ * called from: FUN_13234, RestStudyTick
  */
-BYTE FUN_12e80(Player *p1,UBYTE *p2)
+BYTE MemorizeNextSpell(Player *p1,UBYTE *p2)
 
 {
   UBYTE bVar1;
@@ -27,7 +27,7 @@ BYTE FUN_12e80(Player *p1,UBYTE *p2)
         if ((p1->memorized[(WORD)(UWORD)bVar2] & 0x80) != 0) {
           if (*p2 == '\0') {
             p1->memorized[bVar2] = p1->memorized[bVar2] + 0x80;
-            FUN_12bca(0);
+            PrintRestTime(0);
             CastSpellMessage(p1,(LONG)LAB_12f48 /* "has memorized" */,(UWORD)p1->memorized[(WORD)(UWORD)bVar2]);
             *p2 = 1;
           }

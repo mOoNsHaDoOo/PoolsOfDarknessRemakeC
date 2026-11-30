@@ -12,7 +12,6 @@ extern volatile BYTE DAT_75e23;
 extern volatile UBYTE DAT_75e24;
 extern volatile UWORD DAT_75f30;
 extern volatile UBYTE DAT_76ad4;
-extern Item * volatile DAT_76c4c;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_7759f;
@@ -24,12 +23,13 @@ extern volatile BYTE DAT_77b23;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
+extern Item * volatile TreasureItems;
 
 /*
- * FUN_3ea3a   [$3ea3a, original module m3e76e]
- * called from: FUN_3ead2
+ * RemoveCombatMonsters   [$3ea3a, original module m3e76e]
+ * called from: EndCombat
  */
-void FUN_3ea3a(void)
+void RemoveCombatMonsters(void)
 
 {
   Player *pPVar1;
@@ -61,10 +61,10 @@ void FUN_3ea3a(void)
 }
 
 /*
- * FUN_3ead2   [$3ead2, original module m3e76e]
+ * EndCombat   [$3ead2, original module m3e76e]
  * called from: EclCombat
  */
-void FUN_3ead2(void)
+void EndCombat(void)
 
 {
   Item *pIVar1;
@@ -76,10 +76,10 @@ void FUN_3ead2(void)
   ClearMem((LONG)&DAT_772c0,4);
   DAT_77b21 = 0;
   if (DAT_75e23 == '\0') {
-    FUN_3dfea();
+    CheckCombatOutcome();
   }
   GameMode = 6;
-  FUN_3ea3a();
+  RemoveCombatMonsters();
   if (DAT_75e23 == '\0') {
     DAT_772c1 = 1;
     for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
@@ -91,25 +91,25 @@ void FUN_3ead2(void)
         DAT_772c1 = 0;
       }
       else {
-        pIVar2 = DAT_76c4c;
+        pIVar2 = TreasureItems;
         while (pIVar2 != (Item *)0x0) {
           pIVar1 = pIVar2->next;
           local_8 = pIVar2;
-          FUN_48a04((UBYTE *)&local_8);
+          FreeItem((UBYTE *)&local_8);
           pIVar2 = pIVar1;
         }
-        DAT_76c4c = (Item *)0x0;
+        TreasureItems = (Item *)0x0;
       }
       if (DAT_75e23 == '\0') {
-        FUN_3e296(DAT_77a0c);
+        ShowCombatResults(DAT_77a0c);
         if ((DAT_779d3 != '\0') || (DAT_77b23 != '\0')) {
           TreasureMenu();
         }
       }
-      FUN_4d9b6();
+      FreeVaultItems();
     }
     else {
-      FUN_4df80();
+      DrawPlainFrame();
       DAT_7759f = 2;
       DAT_76ad4 = 6;
       PrintTextBox(2,5,0x25,0x16,10,0,1,"The monsters rejoice, for the party has been destroyed!");

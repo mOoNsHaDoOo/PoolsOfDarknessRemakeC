@@ -6,16 +6,16 @@
 
 	xdef	_LAB_42c22
 	xdef	_LAB_42c42
-	xref	_FUN_42bee
-	xref	_FUN_42c24
+	xref	_SpellIceStorm
+	xref	_SpellMinorGlobe
 
 	section	text,code
 
-; _FUN_42bee [$42bee-$42c22] is implemented in C (src/)
+; _SpellIceStorm [$42bee-$42c22] is implemented in C (src/)
 _LAB_42c22:
 	dc.b	$00,$00
 
-; _FUN_42c24 [$42c24-$42c42] is implemented in C (src/)
+; _SpellMinorGlobe [$42c24-$42c42] is implemented in C (src/)
 _LAB_42c42:
 	dc.b	'is protected',0
 	dc.b	$00

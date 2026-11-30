@@ -19,10 +19,10 @@ extern volatile UWORD DAT_76e7a;
 extern ItemType * volatile ItemTypes;
 
 /*
- * FUN_1c62c   [$1c62c, original module m1c62c]
+ * FindSweepTargets   [$1c62c, original module m1c62c]
  * called from: CombatSweep
  */
-BYTE FUN_1c62c(Player *p1,WORD p2)
+BYTE FindSweepTargets(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -73,10 +73,10 @@ void FUN_1c70c(void)
 }
 
 /*
- * FUN_1c70e   [$1c70e, original module m1c62c]
- * called from: FUN_1fc9a
+ * DefaultCombatIcon   [$1c70e, original module m1c62c]
+ * called from: CreateCharacter
  */
-void FUN_1c70e(void)
+void DefaultCombatIcon(void)
 
 {
   if (CurrentPlayer->race == 4) {
@@ -122,7 +122,7 @@ void FUN_1c70e(void)
 
 /*
  * FUN_1c7e4   [$1c7e4, original module m1c62c]
- * called from: FUN_1eb3e
+ * called from: RollStartingAge
  */
 void FUN_1c7e4(WORD p1)
 
@@ -132,10 +132,10 @@ void FUN_1c7e4(WORD p1)
 }
 
 /*
- * FUN_1c7f4   [$1c7f4, original module m1c62c]
- * called from: FUN_1cf34, FUN_1cf8c, FUN_1d06e, FUN_1d150, FUN_1d1b6, FUN_1d5a8
+ * DrawIconPreview   [$1c7f4, original module m1c62c]
+ * called from: FUN_1cf8c, IconEditorMain, PickIconColour, SetIconSize, StepIconBody, StepIconHead
  */
-void FUN_1c7f4(WORD p1,WORD p2)
+void DrawIconPreview(WORD p1,WORD p2)
 
 {
   DrawCombatIcon(p1 & 0xff,(p2 & 0xffU) - 1000,0,0,0x1e);
@@ -148,7 +148,7 @@ void FUN_1c7f4(WORD p1,WORD p2)
 
 /*
  * FUN_1c884   [$1c884, original module m1c62c]
- * called from: FUN_1cada
+ * called from: ChooseIconHead
  */
 void FUN_1c884(void)
 
@@ -158,7 +158,7 @@ void FUN_1c884(void)
 
 /*
  * FUN_1c886   [$1c886, original module m1c62c]
- * called from: FUN_1cada
+ * called from: ChooseIconHead
  */
 void FUN_1c886(void)
 
@@ -168,17 +168,17 @@ void FUN_1c886(void)
 }
 
 /*
- * FUN_1c9f0   [$1c9f0, original module m1c62c]
- * called from: FUN_1cada
+ * DrawHeadChoices   [$1c9f0, original module m1c62c]
+ * called from: ChooseIconHead
  */
-void FUN_1c9f0(void)
+void DrawHeadChoices(void)
 
 {
   WORD iVar1;
   
   DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0x16);
-  FUN_4e082();
+  DrawCombatFrame();
   UpdateScreen();
   DrawOnFrontScreen(1);
   iVar1 = 0;
@@ -190,7 +190,7 @@ void FUN_1c9f0(void)
     else {
       DrawCombatIcon(iVar1 % 7,iVar1 / 7,0,0,0x1e);
     }
-    FUN_355c2(1);
+    LoadCharacterIcon(1);
     DrawCombatIcon(iVar1 % 7,iVar1 / 7,0,0,0xf);
     UpdateScreen();
     CurrentPlayer->icon_head++;
@@ -205,13 +205,13 @@ void FUN_1c9f0(void)
 }
 
 /*
- * FUN_1cada   [$1cada, original module m1c62c]
- * called from: FUN_1d9a4
+ * ChooseIconHead   [$1cada, original module m1c62c]
+ * called from: EditCombatIcon
  */
-void FUN_1cada(void)
+void ChooseIconHead(void)
 
 {
-  FUN_1c9f0();
+  DrawHeadChoices();
   DAT_76e78 = 0;
   DAT_76e7a = 0;
   DAT_749a8 = 0;

@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_27090
+	xdef	_ShowDiskRequest
 	xdef	_FUN_270fa
-	xdef	_FUN_2713c
+	xdef	_PrintTitleCredits
 	xdef	_LAB_272f5
 	xdef	_LAB_2730e
 	xdef	_LAB_27329
@@ -18,7 +18,7 @@
 	xdef	_LAB_273b7
 	xref	_FUN_27030
 	xref	_FUN_27032
-	xref	_FUN_27034
+	xref	_SwitchDisplayMode
 	xref	_FUN_2716e
 	xref	_CheckSaveDisk
 	xref	_ALV_70330
@@ -36,14 +36,14 @@
 
 ; _FUN_27032 [$27032-$27034] is implemented in C (src/)
 
-; _FUN_27034 [$27034-$27090] is implemented in C (src/)
+; _SwitchDisplayMode [$27034-$27090] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_27090   [$27090]
-; called from: _FUN_273d8
+; _ShowDiskRequest   [$27090]
+; called from: _GameMain
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_27090:
+_ShowDiskRequest:
 	link.w	a5,#$ffd8
 	movem.l	d2,-(sp)
 	move.b	11(a5),d2
@@ -85,7 +85,7 @@ _LAB_270ee:
 
 ;----------------------------------------------------------------------
 ; _FUN_270fa   [$270fa]
-; called from: _FUN_273d8
+; called from: _GameMain
 ; stack parameters: 4(sp) word (unused), 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_270fa:
@@ -106,7 +106,7 @@ _LAB_27116:
 	moveq	#$33,d2
 _LAB_2711e:
 	move.w	#$f,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _FUN_4ebe4
+	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -117,11 +117,11 @@ _LAB_2711e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_2713c   [$2713c]
-; called from: _FUN_273d8
+; _PrintTitleCredits   [$2713c]
+; called from: _GameMain
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2713c:
+_PrintTitleCredits:
 	move.l	_DAT_7347e(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)

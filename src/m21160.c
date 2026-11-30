@@ -8,10 +8,10 @@
 extern __far BYTE LAB_21218[];
 
 /*
- * FUN_21160   [$21160, original module m21160]
- * called from: FUN_2121e, FUN_21312
+ * ParseMenuHotkeys   [$21160, original module m21160]
+ * called from: EclHorizontalChoice, EclListMenu
  */
-void FUN_21160(UBYTE *p1,UBYTE *p2,LONG p3)
+void ParseMenuHotkeys(UBYTE *p1,UBYTE *p2,LONG p3)
 
 {
   WORD sVar1;
@@ -28,7 +28,7 @@ void FUN_21160(UBYTE *p1,UBYTE *p2,LONG p3)
       p1[(WORD)uVar2] = p1[(WORD)uVar2] + ' ';
     }
     if (p1[(WORD)uVar2] == '~') {
-      FUN_3d2ae(p1,uVar2 + 1,1);
+      DeleteChars(p1,uVar2 + 1,1);
       FormatTo((LONG)p2,(LONG)LAB_21218 /* "%s%c" */,(LONG)p2,(WORD)(BYTE)p1[(WORD)uVar2]);
       *(BYTE *)p3 = *(BYTE *)p3 + 1;
     }

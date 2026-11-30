@@ -11,9 +11,9 @@
 	xref	_EclParlay
 	xref	_EclEncounterMenu
 	xref	_FUN_307ca
-	xref	_FUN_307cc
-	xref	_FUN_3084e
-	xref	_FUN_308c6
+	xref	_WaitKeyTimeout
+	xref	_ShowFullPicture
+	xref	_ShowTitlePictures
 	xref	_ALV_70066
 	xref	_ALV_7006c
 	xref	_ALV_700f0
@@ -25,7 +25,7 @@
 	xref	_DAT_721e2
 	xref	_DAT_721f8
 	xref	_DAT_76ae0
-	xref	_DAT_76c4c
+	xref	_TreasureItems
 	xref	_DAT_76e96
 
 	section	text,code
@@ -85,7 +85,7 @@ _LAB_306de:
 	cmpi.b	#$ff,d4
 	bne.w	_LAB_30702
 	pea	-20(a5)
-	jsr	_ALV_700f0(a4)                     ; far call -> _FUN_21c48
+	jsr	_ALV_700f0(a4)                     ; far call -> _MakeRandomScroll
 	addq.w	#4,sp
 	bra.w	_LAB_3071e
 _LAB_30702:
@@ -111,14 +111,14 @@ _LAB_3071e:
 	clr.l	-24(a5)
 	clr.l	-48(a5)
 	clr.b	-49(a5)
-	tst.l	_DAT_76c4c(a4)
+	tst.l	_TreasureItems(a4)
 	lea	10(sp),sp
 	bne.w	_LAB_3077c
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
-	pea	_DAT_76c4c(a4)
+	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	lea	-90(a5),a1
 	moveq	#$10,d0
 	lea	10(sp),sp
@@ -128,12 +128,12 @@ _LAB_30772:
 	move.w	(a1)+,(a0)+
 	bra.w	_LAB_307ae
 _LAB_3077c:
-	movea.l	_DAT_76c4c(a4),a2
+	movea.l	_TreasureItems(a4),a2
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
-	pea	_DAT_76c4c(a4)
+	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	lea	-90(a5),a1
 	moveq	#$10,d0
 	lea	10(sp),sp
@@ -141,7 +141,7 @@ _LAB_3079e:
 	move.l	(a1)+,(a0)+
 	dbra	d0,_LAB_3079e
 	move.w	(a1)+,(a0)+
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	move.l	a2,42(a0)
 _LAB_307ae:
 	addq.b	#1,d3
@@ -158,13 +158,13 @@ _LAB_307b0:
 
 ; _FUN_307ca [$307ca-$307cc] is implemented in C (src/)
 
-; _FUN_307cc [$307cc-$3084e] is implemented in C (src/)
+; _WaitKeyTimeout [$307cc-$3084e] is implemented in C (src/)
 
-; _FUN_3084e [$3084e-$308c4] is implemented in C (src/)
+; _ShowFullPicture [$3084e-$308c4] is implemented in C (src/)
 _LAB_308c4:
 	dc.b	$31,$00
 
-; _FUN_308c6 [$308c6-$30912] is implemented in C (src/)
+; _ShowTitlePictures [$308c6-$30912] is implemented in C (src/)
 _LAB_30912:
 	dc.b	'title',0
 

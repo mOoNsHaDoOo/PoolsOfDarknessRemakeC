@@ -47,55 +47,55 @@
 	xdef	_ALV_709c6
 	xdef	_ALV_709cc
 	xdef	_ALV_709d2
-	xref	_FUN_4e2f2
-	xref	_FUN_4e340
+	xref	_WaitForInput
+	xref	_WaitTicks
 	xref	_RandomBelow
-	xref	_FUN_4e494
+	xref	_FillScreenColour
 	xref	_PrintAtColour
 	xref	_ShowError
-	xref	_FUN_4e6aa
-	xref	_FUN_4ea98
-	xref	_FUN_4eb9c
-	xref	_FUN_4ebe4
+	xref	_InputString
+	xref	_InputNumber
+	xref	_PushMessageWindow
+	xref	_SetMessageColour
 	xref	_FUN_4ebf8
-	xref	_FUN_4ec00
+	xref	_PopMessageWindow
 	xref	_FUN_4ed1c
-	xref	_FUN_4eece
-	xref	_FUN_4efdc
-	xref	_FUN_4f008
-	xref	_FUN_4f036
-	xref	_FUN_4f05e
+	xref	_FadePalette
+	xref	_StopMusic
+	xref	_MusicVoicesActive
+	xref	_SetMusicEnabled
+	xref	_UpdateMusic
 	xref	_TryLoadFile
 	xref	_LoadFromDisk
 	xref	_FUN_4fb90
 	xref	_FUN_4fbaa
-	xref	_FUN_4fcec
-	xref	_FUN_4fd9c
-	xref	_FUN_4fddc
+	xref	_ScanDirNextFiltered
+	xref	_LoadTileLibrary
+	xref	_AllocDBBuffer
 	xref	_DrawResourcePicture
-	xref	_FUN_50632
-	xref	_FUN_5070c
+	xref	_ImageScreenRect
+	xref	_SetPointerFromImage
 	xref	_LoadResourcePalette
-	xref	_FUN_5093a
-	xref	_FUN_50a30
-	xref	_FUN_50d58
-	xref	_FUN_50f04
-	xref	_FUN_5124e
+	xref	_MirrorImage
+	xref	_TranslateImageColours
+	xref	_SetupResourceGroup
+	xref	_AppendToLastGroup
+	xref	_DropLastGroup
 	xref	_FreeResource
 	xref	_ResetResources
 	xref	_ResourceAddr
 	xref	_ResourceSize
-	xref	_FUN_519c2
-	xref	_FUN_51ad4
+	xref	_ReadGlibIntoGroup
+	xref	_GlibCount
 	xref	_GlibEntryAddr
 	xref	_GlibEntrySize
-	xref	_FUN_51d52
+	xref	_GlibFindId
 	xref	_FUN_51db6
-	xref	_FUN_51e4e
-	xref	_FUN_5271e
-	xref	_FUN_5277e
-	xref	_FUN_529c6
-	xref	_FUN_52abe
+	xref	_GlibFileSeekItem
+	xref	_CreateEmptyGlib
+	xref	_GlibInsertItem
+	xref	_GlibResizeItem
+	xref	_GlibReadItem
 	xref	_SetColourMode
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
@@ -110,41 +110,41 @@
 
 	section	__MERGED,data
 _ALV_70870:
-	jmp	_FUN_4e2f2
+	jmp	_WaitForInput
 _ALV_70876:
-	jmp	_FUN_4e340
+	jmp	_WaitTicks
 _ALV_7087c:
 	jmp	_RandomBelow
 _ALV_70882:
-	jmp	_FUN_4e494
+	jmp	_FillScreenColour
 _ALV_70888:
 	jmp	_PrintAtColour
 _ALV_7088e:
 	jmp	_ShowError
 _ALV_70894:
-	jmp	_FUN_4e6aa
+	jmp	_InputString
 _ALV_7089a:
-	jmp	_FUN_4ea98
+	jmp	_InputNumber
 _ALV_708a0:
-	jmp	_FUN_4eb9c
+	jmp	_PushMessageWindow
 _ALV_708a6:
-	jmp	_FUN_4ebe4
+	jmp	_SetMessageColour
 _ALV_708ac:
 	jmp	_FUN_4ebf8
 _ALV_708b2:
-	jmp	_FUN_4ec00
+	jmp	_PopMessageWindow
 _ALV_708b8:
 	jmp	_FUN_4ed1c
 _ALV_708be:
-	jmp	_FUN_4eece
+	jmp	_FadePalette
 _ALV_708c4:
-	jmp	_FUN_4efdc
+	jmp	_StopMusic
 _ALV_708ca:
-	jmp	_FUN_4f008
+	jmp	_MusicVoicesActive
 _ALV_708d0:
-	jmp	_FUN_4f036
+	jmp	_SetMusicEnabled
 _ALV_708d6:
-	jmp	_FUN_4f05e
+	jmp	_UpdateMusic
 _ALV_708dc:
 	jmp	_TryLoadFile
 _ALV_708e2:
@@ -154,29 +154,29 @@ _ALV_708e8:
 _ALV_708ee:
 	jmp	_FUN_4fbaa
 _ALV_708f4:
-	jmp	_FUN_4fcec
+	jmp	_ScanDirNextFiltered
 _ALV_708fa:
-	jmp	_FUN_4fd9c
+	jmp	_LoadTileLibrary
 _ALV_70900:
-	jmp	_FUN_4fddc
+	jmp	_AllocDBBuffer
 _ALV_70906:
 	jmp	_DrawResourcePicture
 _ALV_7090c:
-	jmp	_FUN_50632
+	jmp	_ImageScreenRect
 _ALV_70912:
-	jmp	_FUN_5070c
+	jmp	_SetPointerFromImage
 _ALV_70918:
 	jmp	_LoadResourcePalette
 _ALV_7091e:
-	jmp	_FUN_5093a
+	jmp	_MirrorImage
 _ALV_70924:
-	jmp	_FUN_50a30
+	jmp	_TranslateImageColours
 _ALV_7092a:
-	jmp	_FUN_50d58
+	jmp	_SetupResourceGroup
 _ALV_70930:
-	jmp	_FUN_50f04
+	jmp	_AppendToLastGroup
 _ALV_70936:
-	jmp	_FUN_5124e
+	jmp	_DropLastGroup
 _ALV_7093c:
 	jmp	_FreeResource
 _ALV_70942:
@@ -186,27 +186,27 @@ _ALV_70948:
 _ALV_7094e:
 	jmp	_ResourceSize
 _ALV_70954:
-	jmp	_FUN_519c2
+	jmp	_ReadGlibIntoGroup
 _ALV_7095a:
-	jmp	_FUN_51ad4
+	jmp	_GlibCount
 _ALV_70960:
 	jmp	_GlibEntryAddr
 _ALV_70966:
 	jmp	_GlibEntrySize
 _ALV_7096c:
-	jmp	_FUN_51d52
+	jmp	_GlibFindId
 _ALV_70972:
 	jmp	_FUN_51db6
 _ALV_70978:
-	jmp	_FUN_51e4e
+	jmp	_GlibFileSeekItem
 _ALV_7097e:
-	jmp	_FUN_5271e
+	jmp	_CreateEmptyGlib
 _ALV_70984:
-	jmp	_FUN_5277e
+	jmp	_GlibInsertItem
 _ALV_7098a:
-	jmp	_FUN_529c6
+	jmp	_GlibResizeItem
 _ALV_70990:
-	jmp	_FUN_52abe
+	jmp	_GlibReadItem
 _ALV_70996:
 	jmp	_SetColourMode
 _ALV_7099c:

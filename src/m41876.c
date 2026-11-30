@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_77703;
+extern Player * volatile FirstSpellTarget;
 
 /*
  * RemoveCurse   [$41876, original module m41876]
@@ -19,30 +19,30 @@ void RemoveCurse(void)
   BYTE cVar2;
   Player *p3;
   
-  cVar2 = CureEffect(DAT_757f2,0x2b);
+  cVar2 = CureEffect(FirstSpellTarget,0x2b);
   if (cVar2 == '\0') {
     bVar1 = false;
-    p3 = (Player *)DAT_757f2->items;
+    p3 = (Player *)FirstSpellTarget->items;
     while ((p3 != (Player *)0x0 && (!bVar1))) {
       if (*(BYTE *)((LONG)p3->readied + 0x2b) != '\0') {
         bVar1 = true;
         *(UBYTE *)((LONG)p3->readied + 0x29) = 0;
         if (((ULONG)p3->turn & 0x800000) != 0) {
           DAT_77703 = 1;
-          CallEffectHandler(0x7f,DAT_757f2,p3,1);
+          CallEffectHandler(0x7f,FirstSpellTarget,p3,1);
           for (cVar2 = '\0'; cVar2 < 6; cVar2++) {
-            FUN_233ac(DAT_757f2,(WORD)cVar2);
+            RecomputeStat(FirstSpellTarget,(WORD)cVar2);
           }
         }
       }
       p3 = *(Player **)((LONG)p3->readied + 0x1e);
     }
     if (bVar1) {
-      ShowCombatHit(DAT_757f2,1,"has an item un-cursed");
+      ShowCombatHit(FirstSpellTarget,1,"has an item un-cursed");
     }
   }
   else {
-    ShowCombatHit(DAT_757f2,1,"is un-cursed");
+    ShowCombatHit(FirstSpellTarget,1,"is un-cursed");
   }
   return;
 }

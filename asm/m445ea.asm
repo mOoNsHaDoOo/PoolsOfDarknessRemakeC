@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4461e
+	xdef	_RemoveItemSpell
 	xdef	_CastSpellMessage
 	xref	_ItemHoldsSpells
 	xref	_ALV_70210
@@ -19,7 +19,7 @@
 	xref	_ALV_7059a
 	xref	_ALV_705d0
 	xref	_ALV_70a20
-	xref	_DAT_7250a
+	xref	_SpellNames
 	xref	_GameMode
 	xref	_DAT_76ae0
 
@@ -28,11 +28,11 @@
 ; _ItemHoldsSpells [$445ea-$4461e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4461e   [$4461e]
-; called from: $70668, _FUN_12f56, _UseItemInCombat
+; _RemoveItemSpell   [$4461e]
+; called from: $70668, _ScribeNextScroll, _UseItemInCombat
 ; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_4461e:
+_RemoveItemSpell:
 	movem.l	d2-d6/a2-a3,-(sp)
 	movea.l	36(sp),a2
 	move.b	41(sp),d6
@@ -147,14 +147,14 @@ _LAB_44716:
 	bcc.w	_LAB_4473e
 	move.l	a2,-(sp)
 	move.l	36(sp),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	addq.w	#8,sp
 _LAB_4473e:
 	bra.w	_LAB_44676
 
 ;----------------------------------------------------------------------
 ; _CastSpellMessage   [$44742]
-; called from: $7066e, _CastSpell, _FUN_12e80, _FUN_12f56
+; called from: $7066e, _CastSpell, _MemorizeNextSpell, _ScribeNextScroll
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) byte
 ;----------------------------------------------------------------------
 _CastSpellMessage:
@@ -172,7 +172,7 @@ _CastSpellMessage:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_7250a(a4),a0
+	lea	_SpellNames(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	pea	_LAB_44822(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
@@ -210,7 +210,7 @@ _LAB_4479c:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_7250a(a4),a0
+	lea	_SpellNames(a4),a0
 	move.l	0(a0,d0.l),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
@@ -218,7 +218,7 @@ _LAB_4479c:
 	move.w	#1,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	jsr	_ALV_70396(a4)                     ; far call -> _WaitGameSpeed
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
+	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
 	lea	42(sp),sp
 _LAB_4480e:
 	movem.l	(sp)+,d2/a2

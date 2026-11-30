@@ -5,27 +5,27 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UWORD CurrentSong;
 extern volatile UBYTE DAT_75090;
-extern volatile UWORD DAT_77de0;
 extern __far BYTE LAB_4f39c[];
 
 /*
- * FUN_4f354   [$4f354, original module m4f248_1]
- * called from: FUN_4f248
+ * StartSong   [$4f354, original module m4f248_1]
+ * called from: PlayMusic
  */
-void FUN_4f354(WORD p1)
+void StartSong(WORD p1)
 
 {
   UWORD uVar1;
   
-  uVar1 = DAT_77de0;
-  FUN_4efdc();
+  uVar1 = CurrentSong;
+  StopMusic();
   if ((p1 < (WORD)(UWORD)DAT_75090) && (-1 < p1)) {
-    FUN_4f278(p1,0);
+    StartSongVoices(p1,0);
   }
   else {
     ShowError((LONG)LAB_4f39c /* "Song out of range (%d/%d)" */,p1,(UWORD)DAT_75090);
   }
-  DAT_77de0 = uVar1;
+  CurrentSong = uVar1;
   return;
 }

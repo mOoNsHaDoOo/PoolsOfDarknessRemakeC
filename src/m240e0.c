@@ -6,21 +6,21 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG ActionTarget;
+extern volatile BYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71ffc;
-extern volatile BYTE DAT_758e2;
-extern volatile BYTE DAT_76952;
 extern volatile UBYTE DAT_76961;
-extern volatile UWORD DAT_76ad0;
-extern volatile UBYTE DAT_76ad2;
 extern volatile BYTE DAT_77902;
+extern volatile UWORD DamageAmount;
+extern volatile UBYTE DamageType;
+extern volatile BYTE HitRollValue;
 extern __far BYTE LAB_243f6[];
 
 /*
- * FUN_240fc   [$240fc, original module m240e0]
- * called from: FUN_26a40
+ * ImmuneElectricityEffect   [$240fc, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_240fc(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void ImmuneElectricityEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -31,7 +31,7 @@ void FUN_240fc(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_2410e   [$2410e, original module m240e0]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_2410e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
@@ -39,48 +39,48 @@ void FUN_2410e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
      (ActionTarget = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
      (*(UBYTE *)(ActionTarget + 0xc6) & 4) != 0)) {
-    DAT_76952++;
+    HitRollValue++;
   }
   return;
 }
 
 /*
- * FUN_24148   [$24148, original module m240e0]
- * called from: FUN_26a40
+ * ProtFromEvilEffect   [$24148, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_24148(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void ProtFromEvilEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') &&
      (((CurrentPlayer->alignment == 2 || (CurrentPlayer->alignment == 5)) ||
       (CurrentPlayer->alignment == 8)))) {
     DAT_77902 += 2;
-    DAT_76952 = DAT_76952 + -2;
+    HitRollValue = HitRollValue + -2;
   }
   return;
 }
 
 /*
- * FUN_2417c   [$2417c, original module m240e0]
- * called from: FUN_26a40
+ * ProtFromGoodEffect   [$2417c, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_2417c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void ProtFromGoodEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') &&
      (((CurrentPlayer->alignment == 0 || (CurrentPlayer->alignment == 3)) ||
       (CurrentPlayer->alignment == 6)))) {
     DAT_77902 += 2;
-    DAT_76952 = DAT_76952 + -2;
+    HitRollValue = HitRollValue + -2;
   }
   return;
 }
 
 /*
- * FUN_241d0   [$241d0, original module m240e0]
- * called from: FUN_26a40
+ * CharmedEffect   [$241d0, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_241d0(UBYTE *p1,UBYTE *p2,WORD p3)
+void CharmedEffect(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
   if (*(LONG *)(p1 + 0x40) != 0) {
@@ -109,24 +109,24 @@ void FUN_241d0(UBYTE *p1,UBYTE *p2,WORD p3)
 }
 
 /*
- * FUN_24272   [$24272, original module m240e0]
- * called from: FUN_26a40
+ * BarkskinEffect   [$24272, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_24272(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void BarkskinEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    if (((UBYTE)DAT_76ad2 & 8) == 0) {
+    if (((UBYTE)DamageType & 8) == 0) {
       DAT_77902++;
     }
-    DAT_76952 = DAT_76952 + -1;
+    HitRollValue = HitRollValue + -1;
   }
   return;
 }
 
 /*
  * FUN_2428a   [$2428a, original module m240e0]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_2428a(void)
 
@@ -136,7 +136,7 @@ void FUN_2428a(void)
 
 /*
  * FUN_242fa   [$242fa, original module m240e0]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_242fa(void)
 
@@ -145,10 +145,10 @@ void FUN_242fa(void)
 }
 
 /*
- * FUN_242fc   [$242fc, original module m240e0]
- * called from: FUN_26a40
+ * ShieldEffect   [$242fc, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_242fc(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void ShieldEffect(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
@@ -156,18 +156,18 @@ void FUN_242fc(UBYTE *p1,WORD p2,WORD p3,WORD p4)
       p1[0x187] = 0x39;
     }
     DAT_77902++;
-    if (DAT_758e2 == 0xf) {
-      DAT_76ad0 = 0;
+    if (CastingSpell == 0xf) {
+      DamageAmount = 0;
     }
   }
   return;
 }
 
 /*
- * FUN_2432e   [$2432e, original module m240e0]
- * called from: FUN_26a40
+ * ResistCharmEffect   [$2432e, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_2432e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void ResistCharmEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   WORD sVar1;
@@ -183,10 +183,10 @@ void FUN_2432e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_2437e   [$2437e, original module m240e0]
- * called from: FUN_26a40
+ * SilencedEffect   [$2437e, original module m240e0]
+ * called from: InstallEffectHandlers
  */
-void FUN_2437e(Player *p1,WORD p2,WORD p3,WORD p4)
+void SilencedEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE *p2_00;
@@ -202,7 +202,7 @@ void FUN_2437e(Player *p1,WORD p2,WORD p3,WORD p4)
       PlayerMessage(p1,p2_00,p3_00,p4_00);
     }
     if (p1->turn->spell != 0) {
-      FUN_29a4c(p1,(UWORD)p1->turn->spell);
+      MarkSpellCast(p1,(UWORD)p1->turn->spell);
     }
     p1->turn->spell = 0;
     p1->turn->can_use_items = 0;

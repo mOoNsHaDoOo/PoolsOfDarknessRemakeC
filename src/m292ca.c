@@ -6,7 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71d9e;
 extern UBYTE DAT_74a26;
 extern UBYTE DAT_74a30;
 extern UBYTE DAT_74a3c;
@@ -17,16 +16,17 @@ extern volatile UBYTE DAT_7791c;
 extern UBYTE * volatile DAT_77942;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile UBYTE HelplessEffects;
 extern __far BYTE LAB_29718[];
 extern __far BYTE LAB_29bca[];
 extern __far BYTE LAB_2a830[];
 extern __far BYTE LAB_2a840[];
 
 /*
- * FUN_292ca   [$292ca, original module m292ca]
- * called from: CombatAttacks, CombatMove, CombatStep, FUN_17372, FUN_29122, FUN_42362, GuardAttacks, MonsterMove ...
+ * IsHelpless   [$292ca, original module m292ca]
+ * called from: CombatAttacks, CombatMove, CombatStep, FUN_17372, GuardAttacks, MonsterMove, ResolveAttack, ShowCombatantPanel ...
  */
-BYTE FUN_292ca(Player *p1)
+BYTE IsHelpless(Player *p1)
 
 {
   BYTE cVar1;
@@ -36,7 +36,7 @@ BYTE FUN_292ca(Player *p1)
   
   cVar3 = '\0';
   for (uVar2 = 0; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-    cVar1 = FindEffect(p1,(UWORD)(UBYTE)(&DAT_71d9e)[(WORD)uVar2],auStack_8);
+    cVar1 = FindEffect(p1,(UWORD)(UBYTE)(&HelplessEffects)[(WORD)uVar2],auStack_8);
     if (cVar1 != '\0') {
       cVar3 = 1;
     }
@@ -45,10 +45,10 @@ BYTE FUN_292ca(Player *p1)
 }
 
 /*
- * FUN_29312   [$29312, original module m292ca]
- * called from: FUN_1895c, FUN_1a1a4, FUN_2181e, ForceFlee, PrepareCombatTurn, RecalcStats, ShowCombatStats
+ * ComputeMovement   [$29312, original module m292ca]
+ * called from: CombatFlee, ForceFlee, PartySpeedRange, PrepareCombatTurn, RecalcStats, ShowCombatStats, SideMaxMovement
  */
-BYTE FUN_29312(Player *p1)
+BYTE ComputeMovement(Player *p1)
 
 {
   BYTE cVar1;
@@ -58,10 +58,10 @@ BYTE FUN_29312(Player *p1)
   p1->movement = p1->movement_base;
   for (p2 = p1->items; p2 != (Item *)0x0; p2 = p2->next) {
     if (p2->readied != 0) {
-      FUN_2888c(p1,p2->name);
+      ApplyArmorMovement(p1,p2->name);
     }
   }
-  FUN_289d6(p1);
+  ApplyEncumbranceMovement(p1);
   cVar1 = FindEffect(p1,EF_HASTENED,auStack_8);
   if (cVar1 != '\0') {
     p1->movement = p1->movement * 2;
@@ -89,7 +89,7 @@ BYTE FUN_29312(Player *p1)
 
 /*
  * ByteToText   [$296cc, original module m292ca]
- * called from: CombatSpeedMenu, DealDamage, FUN_1e7b2, FUN_30548, FUN_312d2, FUN_3ef4a, FUN_45490, GameSpeedMenu ...
+ * called from: CombatSpeedMenu, DealDamage, EclJournalEntry, GameSpeedMenu, InsertSpellEntry, JournalWordCheck, MonsterMove, PrintAbilityScore ...
  */
 LONG ByteToText(WORD p1)
 
@@ -121,10 +121,10 @@ LONG LongToText(LONG p1)
 }
 
 /*
- * FUN_2971c   [$2971c, original module m292ca]
+ * DexterityAcBonus   [$2971c, original module m292ca]
  * called from: RecalcStats
  */
-BYTE FUN_2971c(Player *p1)
+BYTE DexterityAcBonus(Player *p1)
 
 {
   UBYTE bVar1;
@@ -166,10 +166,10 @@ BYTE FUN_2971c(Player *p1)
 }
 
 /*
- * FUN_297a2   [$297a2, original module m292ca]
- * called from: FUN_28750, PrepareCombatTurn
+ * DexterityMissileBonus   [$297a2, original module m292ca]
+ * called from: ApplyWeaponStats, PrepareCombatTurn
  */
-BYTE FUN_297a2(Player *p1)
+BYTE DexterityMissileBonus(Player *p1)
 
 {
   UBYTE bVar1;
@@ -206,17 +206,17 @@ BYTE FUN_297a2(Player *p1)
 }
 
 /*
- * FUN_29894   [$29894, original module m292ca]
- * called from: FUN_28750, RecalcStats
+ * StrengthHitBonus   [$29894, original module m292ca]
+ * called from: ApplyWeaponStats, RecalcStats
  */
-BYTE FUN_29894(Player *p1)
+BYTE StrengthHitBonus(Player *p1)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   
   cVar2 = '\0';
-  bVar1 = FUN_29812(p1);
+  bVar1 = StrengthIndex(p1);
   if (bVar1 != 0) {
     if (bVar1 < 4) {
       cVar2 = -3;
@@ -249,17 +249,17 @@ BYTE FUN_29894(Player *p1)
 }
 
 /*
- * FUN_29914   [$29914, original module m292ca]
- * called from: FUN_256e4, FUN_26678, FUN_28750, RecalcStats
+ * StrengthDamageBonus   [$29914, original module m292ca]
+ * called from: ApplyWeaponStats, FUN_256e4, FUN_26678, RecalcStats
  */
-BYTE FUN_29914(Player *p1)
+BYTE StrengthDamageBonus(Player *p1)
 
 {
   UBYTE bVar1;
   BYTE cVar2;
   
   cVar2 = '\0';
-  bVar1 = FUN_29812(p1);
+  bVar1 = StrengthIndex(p1);
   if (bVar1 != 0) {
     if (bVar1 < 3) {
       cVar2 = -2;
@@ -286,10 +286,10 @@ BYTE FUN_29914(Player *p1)
 }
 
 /*
- * FUN_29a4c   [$29a4c, original module m292ca]
- * called from: CastSpell, DamagePlayer, DealDamage, FUN_22822, FUN_2437e, IntellectDrain
+ * MarkSpellCast   [$29a4c, original module m292ca]
+ * called from: CastSpell, DamagePlayer, DealDamage, FUN_22822, IntellectDrain, SilencedEffect
  */
-void FUN_29a4c(Player *p1,WORD p2)
+void MarkSpellCast(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -307,10 +307,10 @@ void FUN_29a4c(Player *p1,WORD p2)
 }
 
 /*
- * FUN_29a92   [$29a92, original module m292ca]
- * called from: AttackTarget, DropItemToVault, EclDestroyItems, FUN_21616, FUN_2446a, FUN_3237a, FUN_3264e, FUN_32d7a ...
+ * DestroyItem   [$29a92, original module m292ca]
+ * called from: AttackTarget, DropItemToVault, EclDestroyItems, JoinItems, RemoveItemSpell, RobItems, SellItem, SpellDisintegrate ...
  */
-void FUN_29a92(Player *p1,UBYTE *p2)
+void DestroyItem(Player *p1,UBYTE *p2)
 
 {
   Item *local_8;
@@ -319,7 +319,7 @@ void FUN_29a92(Player *p1,UBYTE *p2)
     while (*(LONG *)(p2 + 0x42) != 0) {
       local_8 = *(Item **)(p2 + 0x42);
       *(Item **)(p2 + 0x42) = local_8->contents;
-      FUN_48a04((UBYTE *)&local_8);
+      FreeItem((UBYTE *)&local_8);
     }
   }
   local_8 = p1->items;
@@ -332,15 +332,15 @@ void FUN_29a92(Player *p1,UBYTE *p2)
   }
   local_8->next = *(Item **)(p2 + 0x2a);
   *(ULONG *)(p2 + 0x2a) = 0;
-  FUN_48a04((UBYTE *)&p2);
+  FreeItem((UBYTE *)&p2);
   return;
 }
 
 /*
- * FUN_29b3c   [$29b3c, original module m292ca]
- * called from: FUN_2446a, FUN_3237a
+ * GiveItemCopy   [$29b3c, original module m292ca]
+ * called from: SpiritualHammerEffect, TradeItem
  */
-void FUN_29b3c(Player *p1,Player *p2)
+void GiveItemCopy(Player *p1,Player *p2)
 
 {
   Item *pIVar1;
@@ -363,7 +363,7 @@ void FUN_29b3c(Player *p1,Player *p2)
 
 /*
  * ShowStatus   [$29b9e, original module m292ca]
- * called from: AddCharacterMenu, AgeClouds, AppraiseGems, AskAreYouSure, AskLoseScrollSpells, BeginCasting, CastSpell, CombatGuard ...
+ * called from: AddCharacterMenu, AddItemToPlayer, AddPlatinum, AgeClouds, AppraiseGems, AskAreYouSure, AskLoseScrollSpells, AttackByMoving ...
  */
 void ShowStatus(LONG p1)
 
@@ -377,7 +377,7 @@ void ShowStatus(LONG p1)
 
 /*
  * PlayerMessage   [$29bce, original module m292ca]
- * called from: ApplySpellEffect, BandageDying, BeginCasting, BerserkEffect, BreathLightning, BreathPoison, CampCastMenu, CampFix ...
+ * called from: ApplySpellEffect, AvoidMissile, BandageDying, BeginCasting, BerserkEffect, BreathLightning, BreathPoison, BreathWeapon ...
  */
 void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 
@@ -402,16 +402,16 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
   }
   if ((BYTE)p4 != '\0') {
     WaitGameSpeed();
-    FUN_29ca6();
+    ClearMessageArea();
   }
   return;
 }
 
 /*
- * FUN_29ca6   [$29ca6, original module m292ca]
+ * ClearMessageArea   [$29ca6, original module m292ca]
  * called from: ApplySpellEffect, AskStopResting, CampMenu, CastSpell, CastSpellMessage, ConfusionEffect, DamagePlayer, DealDamage ...
  */
-void FUN_29ca6(void)
+void ClearMessageArea(void)
 
 {
   if (GameMode == 5) {
@@ -425,12 +425,12 @@ void FUN_29ca6(void)
 
 /*
  * FUN_29d7e   [$29d7e, original module m292ca]
- * called from: AimCursor, FUN_2b6c6, FUN_2b99a, LoadMissileFrames, ShowMissileAttack
+ * called from: AimCursor, AnimateSpellBurst, FUN_2b99a, LoadMissileFrames, ShowMissileAttack
  */
 void FUN_29d7e(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  FUN_2c804(DAT_77942,(p1 & 0xffU) + (p2 & 0xffU) * 0x25,0,DAT_77942,(p3 & 0xffU) + 0x95);
+  CopyGlibEntry(DAT_77942,(p1 & 0xffU) + (p2 & 0xffU) * 0x25,0,DAT_77942,(p3 & 0xffU) + 0x95);
   if ((BYTE)p4 != '\0') {
     FUN_2c4a8(DAT_77942,(p3 & 0xffU) + 0x95);
   }
@@ -439,7 +439,7 @@ void FUN_29d7e(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * LoadMissileFrames   [$29dd6, original module m292ca]
- * called from: AffectSpellTargets, AnimateRay, BreathLightning, BreathPoison, CastSpell, FUN_41bb0, FUN_41e5a, FUN_43dc4 ...
+ * called from: AffectSpellTargets, AnimateRay, BoltHitCell, BreathLightning, BreathPoison, BreathWeapon, CastSpell, FeeblemindGaze ...
  */
 void LoadMissileFrames(WORD p1)
 
@@ -473,7 +473,7 @@ WORD FUN_29e3e(WORD p1)
 
 /*
  * FUN_29e4a   [$29e4a, original module m292ca]
- * called from: AnimateMissile, FUN_2b6c6, ShowCombatHit
+ * called from: AnimateMissile, AnimateSpellBurst, ShowCombatHit
  */
 void FUN_29e4a(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5)
 
@@ -484,7 +484,7 @@ void FUN_29e4a(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5)
 
 /*
  * FindEffect   [$2a6c6, original module m292ca]
- * called from: AiStepDirection, ApplySpellEffect, CampFix, CanLayOnHands, CombatAttacks, CureEffect, EclFindSpecial, EclReadVar ...
+ * called from: AddItemSpells, AiReadyBestWeapon, AiSpellWorth, AiStepDirection, ApplySpellEffect, CampFix, CanLayOnHands, CombatAttacks ...
  */
 BYTE FindEffect(Player *p1,WORD p2,UBYTE *p3)
 
@@ -554,10 +554,10 @@ void UpdateDyingStatus(Player *p1,WORD p2)
 }
 
 /*
- * FUN_2a7be   [$2a7be, original module m292ca]
- * called from: FUN_25222, FUN_40606, FUN_41ff4, FUN_42410, FUN_42f08
+ * ReportHealing   [$2a7be, original module m292ca]
+ * called from: EffectRegeneration, FUN_42f08, SpellCureCriticalWounds, SpellCureLightWounds, SpellCureSeriousWounds
  */
-void FUN_2a7be(Player *p1)
+void ReportHealing(Player *p1)
 
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */

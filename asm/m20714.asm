@@ -4,18 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_20726
-	xdef	_FUN_20794
+	xdef	_DecodeEclChar
+	xdef	_PartyIndex
 	xdef	_EclReadStringOperand
 	xdef	_LAB_21156
 	xdef	_LAB_2115b
-	xref	_FUN_20714
-	xref	_FUN_20748
-	xref	_FUN_207c6
-	xref	_FUN_20ae0
+	xref	_MakeWord
+	xref	_EclVarRegion
+	xref	_EclReadCharVar
+	xref	_EclWriteVar
 	xref	_EclReadVar
-	xref	_FUN_20e64
-	xref	_FUN_2101c
+	xref	_EclWriteStringVar
+	xref	_EclReadStringVar
 	xref	_ALV_70bd0
 	xref	_PartyList
 	xref	_EclPC
@@ -24,14 +24,14 @@
 
 	section	text,code
 
-; _FUN_20714 [$20714-$20726] is implemented in C (src/)
+; _MakeWord [$20714-$20726] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_20726   [$20726]
+; _DecodeEclChar   [$20726]
 ; called from: _EclReadStringOperand
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_20726:
+_DecodeEclChar:
 	movem.l	d2-d3,-(sp)
 	move.b	13(sp),d3
 	cmpi.b	#$1f,d3
@@ -47,13 +47,13 @@ _LAB_2073e:
 	movem.l	(sp)+,d2-d3
 	rts
 
-; _FUN_20748 [$20748-$20794] is implemented in C (src/)
+; _EclVarRegion [$20748-$20794] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_20794   [$20794]
+; _PartyIndex   [$20794]
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_20794:
+_PartyIndex:
 	movem.l	d2-d4/a2-a3,-(sp)
 	movea.l	24(sp),a3
 	movea.l	_PartyList(a4),a2
@@ -80,13 +80,13 @@ _LAB_207ba:
 	movem.l	(sp)+,d2-d4/a2-a3
 	rts
 
-; _FUN_207c6 [$207c6-$20ae0] is implemented in C (src/)
+; _EclReadCharVar [$207c6-$20ae0] is implemented in C (src/)
 
-; _FUN_20ae0 [$20ae0-$20cbc] is implemented in C (src/)
+; _EclWriteVar [$20ae0-$20cbc] is implemented in C (src/)
 
 ; _EclReadVar [$20cbc-$20e64] is implemented in C (src/)
 
-; _FUN_20e64 [$20e64-$20ee0] is implemented in C (src/)
+; _EclWriteStringVar [$20e64-$20ee0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _EclReadStringOperand   [$20ee0]
@@ -188,7 +188,7 @@ _LAB_20fa8:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_20726(pc)
+	jsr	_DecodeEclChar(pc)
 	move.b	d0,-2(a5)
 	pea	-2(a5)
 	moveq	#0,d0
@@ -211,7 +211,7 @@ _LAB_20fda:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_20726(pc)
+	jsr	_DecodeEclChar(pc)
 	move.b	d0,-2(a5)
 	pea	-2(a5)
 	moveq	#0,d0
@@ -227,7 +227,7 @@ _LAB_21014:
 	unlk	a5
 	rts
 
-; _FUN_2101c [$2101c-$21156] is implemented in C (src/)
+; _EclReadStringVar [$2101c-$21156] is implemented in C (src/)
 _LAB_21156:
 	dc.b	'%s%c',0
 _LAB_2115b:

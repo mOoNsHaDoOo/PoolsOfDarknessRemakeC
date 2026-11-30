@@ -13,7 +13,7 @@ extern __far BYTE LAB_3fc94[];
 
 /*
  * FUN_3fc0e   [$3fc0e, original module m3faf0_1]
- * called from: FUN_3fc3e
+ * called from: LoadMusicData
  */
 LONG FUN_3fc0e(WORD p1)
 
@@ -34,10 +34,10 @@ LONG FUN_3fc0e(WORD p1)
 }
 
 /*
- * FUN_3fc3e   [$3fc3e, original module m3faf0_1]
- * called from: FUN_2d7f2
+ * LoadMusicData   [$3fc3e, original module m3faf0_1]
+ * called from: AllocGameMemory
  */
-void FUN_3fc3e(void)
+void LoadMusicData(void)
 
 {
   LONG lVar1;

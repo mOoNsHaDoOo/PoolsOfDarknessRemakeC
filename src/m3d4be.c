@@ -24,10 +24,10 @@ extern __far UBYTE LAB_3da1b;
 extern __far UBYTE LAB_3da1f;
 
 /*
- * FUN_3d4be   [$3d4be, original module m3d4be]
- * called from: AiStepDirection, CombatMove, CombatStep, FUN_15ad0, FUN_18afe, FUN_2b99a, PrintItemName
+ * IsOdd   [$3d4be, original module m3d4be]
+ * called from: AiStepDirection, CombatMove, CombatStep, FUN_15ad0, FUN_2b99a, HalfRound, PrintItemName
  */
-BYTE FUN_3d4be(WORD p1)
+BYTE IsOdd(WORD p1)
 
 {
   return (UBYTE)p1 & 1;
@@ -35,7 +35,7 @@ BYTE FUN_3d4be(WORD p1)
 
 /*
  * FUN_3d4ca   [$3d4ca, original module m3d4be]
- * called from: AttackTarget, CombatantsNear, EclProtection, EclTreasure, EffectEventCheck, FUN_1c62c, FUN_20054, FUN_20e64 ...
+ * called from: AttackTarget, CombatantDistance, CombatantsNear, ConvertImportCharacter, EclProtection, EclTreasure, EclWriteStringVar, EffectEventCheck ...
  */
 void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 
@@ -46,7 +46,7 @@ void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 
 /*
  * Random   [$3d4e0, original module m3d4be]
- * called from: AppraiseGems, EclRandom, FUN_1dc30, FUN_2b6c6, FUN_2ba3c, FUN_3ef4a, RollDice
+ * called from: AnimateSpellBurst, ApplyAbilityLimits, AppraiseGems, EclRandom, JournalWordCheck, PercentChance, RollDice
  */
 WORD Random(WORD p1)
 
@@ -58,10 +58,10 @@ WORD Random(WORD p1)
 }
 
 /*
- * FUN_3d4ec   [$3d4ec, original module m3d4be]
- * called from: AskStopResting, FUN_173c0, FUN_3abbe
+ * PollKey   [$3d4ec, original module m3d4be]
+ * called from: AskStopResting, CheckCombatHotkeys, EditCharacterName
  */
-BYTE FUN_3d4ec(void)
+BYTE PollKey(void)
 
 {
   BYTE cVar1;
@@ -72,20 +72,20 @@ BYTE FUN_3d4ec(void)
 }
 
 /*
- * FUN_3d4f8   [$3d4f8, original module m3d4be]
- * called from: FUN_12792
+ * HighByte   [$3d4f8, original module m3d4be]
+ * called from: SetGameTime
  */
-BYTE FUN_3d4f8(WORD p1)
+BYTE HighByte(WORD p1)
 
 {
   return (BYTE)((UWORD)p1 >> 8);
 }
 
 /*
- * FUN_3d508   [$3d508, original module m3d4be]
- * called from: FUN_12792
+ * LowByte   [$3d508, original module m3d4be]
+ * called from: SetGameTime
  */
-BYTE FUN_3d508(WORD p1)
+BYTE LowByte(WORD p1)
 
 {
   return (BYTE)p1;
@@ -93,7 +93,7 @@ BYTE FUN_3d508(WORD p1)
 
 /*
  * FUN_3d516   [$3d516, original module m3d4be]
- * called from: FUN_273d8
+ * called from: GameMain
  */
 void FUN_3d516(WORD p1,LONG p2)
 
@@ -119,10 +119,10 @@ void FUN_3d56a(WORD p1)
 }
 
 /*
- * FUN_3d83a   [$3d83a, original module m3d4be]
- * called from: EclCall, FUN_2e46a, FUN_38cec, LoadSprite, RedrawScreen
+ * DrawPicFrame   [$3d83a, original module m3d4be]
+ * called from: EclCall, LoadSprite, RedrawScreen, ShowEventPicture, WaitMenuEvent
  */
-void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
+void DrawPicFrame(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (DAT_77436 != (UBYTE *)0x0) {
@@ -140,10 +140,10 @@ void FUN_3d83a(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_3d8a4   [$3d8a4, original module m3d4be]
- * called from: FUN_2e46a, LoadSprite, RedrawScreen
+ * LoadPicFile   [$3d8a4, original module m3d4be]
+ * called from: LoadSprite, RedrawScreen, ShowEventPicture
  */
-void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
+void LoadPicFile(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
   WORD sVar1;
@@ -154,19 +154,19 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
   UBYTE *p5;
   UBYTE auStack_6 [66];   /* Ghidra: 2 */
   
-  sVar1 = FUN_56a0e(p1,&LAB_3d9f8 /* "PIC" */);
+  sVar1 = StringsEqualNoCase(p1,&LAB_3d9f8 /* "PIC" */);
   if (sVar1 == 0) {
     sVar1 = 0;
   }
   else {
     sVar1 = 2;
   }
-  FUN_27034(sVar1);
-  sVar1 = FUN_56a0e(p1,&DAT_75b16);
+  SwitchDisplayMode(sVar1);
+  sVar1 = StringsEqualNoCase(p1,&DAT_75b16);
   if (((sVar1 == 0) || ((BYTE)p2 != DAT_75b40)) && ((BYTE)p2 != -1)) {
     ClearStatusLine();
     PrintAt(0,0x18,10,0,(LONG)LAB_3d9fc /* "Loading...Please Wait" */);
-    FUN_3da24();
+    UnloadPicFile();
     strcpy((LONG)&DAT_75b16,(LONG)p1);
     DAT_75b40 = (BYTE)p2;
     IntToText((UWORD)DAT_77a73,(LONG)auStack_6);
@@ -179,7 +179,7 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     LoadPicture(p1_00,p2_00,sVar1,p4_00,p5);
     cVar2 = FUN_2c418(*(UBYTE **)(p4 + 2));
     *p4 = cVar2;
-    sVar1 = FUN_56a0e(p1,&LAB_3da17 /* "PIC" */);
+    sVar1 = StringsEqualNoCase(p1,&LAB_3da17 /* "PIC" */);
     if (sVar1 == 0) {
       p4[1] = 0;
     }
@@ -188,9 +188,9 @@ void FUN_3d8a4(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
       p4[1] = 1;
     }
     DAT_77ab8 = *p4 + -1;
-    sVar1 = FUN_56a0e(p1,&LAB_3da1b /* "PIC" */);
+    sVar1 = StringsEqualNoCase(p1,&LAB_3da1b /* "PIC" */);
     if ((sVar1 == 0) || (((BYTE)p2 != ',' && ((BYTE)p2 != -0x77)))) {
-      sVar1 = FUN_56a0e(p1,&LAB_3da1f /* "PIC" */);
+      sVar1 = StringsEqualNoCase(p1,&LAB_3da1f /* "PIC" */);
       if ((sVar1 == 0) || ((BYTE)p2 != -0x71)) {
         DAT_77ab7 = 0;
       }

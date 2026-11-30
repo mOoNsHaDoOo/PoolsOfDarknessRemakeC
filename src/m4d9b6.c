@@ -14,8 +14,6 @@ extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
 extern volatile UWORD DAT_76ae0;
-extern UBYTE DAT_76c40;
-extern Item * volatile DAT_76c4c;
 extern volatile LONG DAT_76e96;
 extern volatile UBYTE DAT_779bf;
 extern Item * volatile DAT_779c8;
@@ -27,19 +25,21 @@ extern volatile UBYTE GameMode;
 extern __far BYTE LAB_4df06[];
 extern __far UBYTE LAB_4e1b8;
 extern UBYTE MenuEntries;
+extern UBYTE PooledMoney;
+extern Item * volatile TreasureItems;
 
 /*
- * FUN_4d9b6   [$4d9b6, original module m4d9b6]
- * called from: FUN_2b982, FUN_37446, FUN_3ead2, FUN_4da5e, FUN_4db74, VaultMenu
+ * FreeVaultItems   [$4d9b6, original module m4d9b6]
+ * called from: EndCombat, FUN_2b982, LoadVaultFile, ReadVault, VaultMenu, WriteVault
  */
-void FUN_4d9b6(void)
+void FreeVaultItems(void)
 
 {
   Item *pIVar1;
   Item *pIVar2;
   
-  ClearMem((LONG)&DAT_76c40,0xc);
-  DAT_779c8 = DAT_76c4c;
+  ClearMem((LONG)&PooledMoney,0xc);
+  DAT_779c8 = TreasureItems;
   while (DAT_779c8 != (Item *)0x0) {
     if (DAT_779c8->type == 0x49) {
       pIVar2 = DAT_779c8->contents;
@@ -57,13 +57,13 @@ void FUN_4d9b6(void)
     DAT_779c8 = DAT_779c8->next;
     PoolFree((LONG)pIVar2,0x46,(UBYTE *)&DAT_76ae0);
   }
-  DAT_76c4c = (Item *)0x0;
+  TreasureItems = (Item *)0x0;
   return;
 }
 
 /*
  * FUN_4da50   [$4da50, original module m4d9b6]
- * called from: DropItemToVault, FUN_3e4d4, FUN_4db74
+ * called from: DropItemToVault, PickUpItems, ReadVault
  */
 void FUN_4da50(WORD p1)
 
@@ -74,7 +74,7 @@ void FUN_4da50(WORD p1)
 
 /*
  * FUN_4da58   [$4da58, original module m4d9b6]
- * called from: DropItemToVault, FUN_3e4d4
+ * called from: DropItemToVault, PickUpItems
  */
 WORD FUN_4da58(void)
 
@@ -83,10 +83,10 @@ WORD FUN_4da58(void)
 }
 
 /*
- * FUN_4da5e   [$4da5e, original module m4d9b6]
- * called from: FUN_37490
+ * WriteVault   [$4da5e, original module m4d9b6]
+ * called from: SaveVaultFile
  */
-LONG FUN_4da5e(WORD p1)
+LONG WriteVault(WORD p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
@@ -96,17 +96,17 @@ LONG FUN_4da5e(WORD p1)
   Item *pIVar4;
 
   
-  sVar1 = FileWrite(p1,(LONG)&DAT_76c40,0xc);
+  sVar1 = FileWrite(p1,(LONG)&PooledMoney,0xc);
   if (sVar1 == 0xc) {
     (*(WORD *)((UBYTE *)frame_ + 2)) = 0;
-    for (pIVar3 = DAT_76c4c; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
+    for (pIVar3 = TreasureItems; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
       (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + 1;
     }
     (*(UWORD *)((UBYTE *)frame_ + 0)) = 0xffff;
     iVar2 = 0;
     sVar1 = FileWrite(p1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)),4);
     if (sVar1 == 4) {
-      for (pIVar3 = DAT_76c4c; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
+      for (pIVar3 = TreasureItems; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
         sVar1 = FileWrite(p1,(LONG)&pIVar3->type,0x14);
         if (sVar1 != 0x14) {
           return 0;
@@ -129,7 +129,7 @@ LONG FUN_4da5e(WORD p1)
          (sVar1 = FileWrite(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
         return 0;
       }
-      FUN_4d9b6();
+      FreeVaultItems();
       return 1;
     }
   }
@@ -154,8 +154,8 @@ void VaultMenu(void)
   RedrawScreen();
   DAT_779bf = 1;
   ShowPartyList(CurrentPlayer);
-  FUN_4d9b6();
-  FUN_37446();
+  FreeVaultItems();
+  LoadVaultFile();
   DAT_77a3c = 0;
   bVar1 = false;
   uVar3 = 1;
@@ -163,7 +163,7 @@ void VaultMenu(void)
     ClearMem((LONG)&MenuEntries,0x28);
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
     MenuAddEntry(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
-    FUN_3c0d2(&DAT_779d3,&DAT_779d2);
+    TreasureAvailable(&DAT_779d3,&DAT_779d2);
     if ((DAT_779d3 != '\0') || (DAT_779d2 != '\0')) {
       MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
@@ -177,7 +177,7 @@ void VaultMenu(void)
     }
     MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     DAT_757b0 = uVar3;
-    FUN_3909a(2);
+    SetMenuMode(2);
     bVar2 = WaitContinue((LONG)LAB_4df06,DAT_73592,1,0);
     uVar3 = DAT_757b0;
     if ((DAT_757c6 != '\0') && (bVar2 == 0x1b)) {
@@ -196,7 +196,7 @@ void VaultMenu(void)
           TakeMenu(&DAT_779d3,&DAT_779d2);
           break;
         case 4:
-          FUN_3b8a4();
+          PoolPartyMoney();
           break;
         case 6:
           ChooseCoinType(0);
@@ -213,21 +213,21 @@ void VaultMenu(void)
     }
     else if (((bVar2 == 0x84) || (bVar2 == 0x88)) || ((bVar2 == 0x87 || (bVar2 == 0x85)))) {
       PrintPartyRow(CurrentPlayer,0);
-      FUN_33ad4((UWORD)bVar2);
+      CyclePartyMember((UWORD)bVar2);
       PrintPartyRow(CurrentPlayer,1);
     }
   } while (!bVar1);
   DAT_779e0 = 0x54;
-  FUN_37490();
+  SaveVaultFile();
   FUN_2b982();
   return;
 }
 
 /*
- * FUN_4df08   [$4df08, original module m4d9b6]
- * called from: FUN_4dff4, FUN_4e02e, FUN_4e05c, FUN_4e06c, FUN_4e10a
+ * DrawFrameDivider   [$4df08, original module m4d9b6]
+ * called from: DrawCharacterFrame, DrawExploreFrame, DrawMemorizeFrame, FUN_4e05c, FUN_4e10a
  */
-void FUN_4df08(WORD p1)
+void DrawFrameDivider(WORD p1)
 
 {
   if (p1 == 2) {
@@ -246,10 +246,10 @@ void FUN_4df08(WORD p1)
 }
 
 /*
- * FUN_4df80   [$4df80, original module m4d9b6]
- * called from: AppraiseGems, CheckSaveDisk, ChooseSpell, EclDamage, FUN_10ef6, FUN_1d248, FUN_1f640, FUN_273d8 ...
+ * DrawPlainFrame   [$4df80, original module m4d9b6]
+ * called from: AppraiseGems, CheckSaveDisk, ChooseSpell, DrawCharacterFrame, DrawCreationLabels, DrawExploreFrame, DrawIconEditor, DrawMemorizeFrame ...
  */
-void FUN_4df80(void)
+void DrawPlainFrame(void)
 
 {
   DrawOnFrontScreen(0);
@@ -263,30 +263,30 @@ void FUN_4df80(void)
 }
 
 /*
- * FUN_4dff4   [$4dff4, original module m4d9b6]
+ * DrawCharacterFrame   [$4dff4, original module m4d9b6]
  * called from: ShowCharacterSheet
  */
-void FUN_4dff4(void)
+void DrawCharacterFrame(void)
 
 {
-  FUN_4df80();
-  FUN_4df08(8);
-  FUN_4df08(0x10);
-  FUN_4df08(0x14);
+  DrawPlainFrame();
+  DrawFrameDivider(8);
+  DrawFrameDivider(0x10);
+  DrawFrameDivider(0x14);
   DrawResourcePicture(8000,8000,1,0xb);
   SetCurrentPicture((UBYTE *)0x0);
   return;
 }
 
 /*
- * FUN_4e02e   [$4e02e, original module m4d9b6]
- * called from: EclClearBox, EclLoadFiles, FUN_273d8, LoadGameMenu, RedrawScreen
+ * DrawExploreFrame   [$4e02e, original module m4d9b6]
+ * called from: EclClearBox, EclLoadFiles, GameMain, LoadGameMenu, RedrawScreen
  */
-void FUN_4e02e(void)
+void DrawExploreFrame(void)
 
 {
-  FUN_4df80();
-  FUN_4df08(0x10);
+  DrawPlainFrame();
+  DrawFrameDivider(0x10);
   DrawResourcePicture(8000,8000,1,0xc);
   FUN_28748(1);
   return;
@@ -294,34 +294,34 @@ void FUN_4e02e(void)
 
 /*
  * FUN_4e05c   [$4e05c, original module m4d9b6]
- * called from: FUN_273d8, FUN_3db3a, LoadGameMenu, TempleHealMenu
+ * called from: GameMain, LoadGameMenu, ShowBigPic, TempleHealMenu
  */
 void FUN_4e05c(void)
 
 {
-  FUN_4df80();
-  FUN_4df08(0x10);
+  DrawPlainFrame();
+  DrawFrameDivider(0x10);
   return;
 }
 
 /*
- * FUN_4e06c   [$4e06c, original module m4d9b6]
+ * DrawMemorizeFrame   [$4e06c, original module m4d9b6]
  * called from: MemorizeMenu
  */
-void FUN_4e06c(void)
+void DrawMemorizeFrame(void)
 
 {
-  FUN_4df80();
-  FUN_4df08(0x10);
+  DrawPlainFrame();
+  DrawFrameDivider(0x10);
   SetCurrentPicture((UBYTE *)0x0);
   return;
 }
 
 /*
- * FUN_4e082   [$4e082, original module m4d9b6]
- * called from: CenterViewOnCursor, FUN_1c9f0, FUN_1cd14
+ * DrawCombatFrame   [$4e082, original module m4d9b6]
+ * called from: CenterViewOnCursor, DrawBodyChoices, DrawHeadChoices
  */
-void FUN_4e082(void)
+void DrawCombatFrame(void)
 
 {
   DrawOnFrontScreen(0);
@@ -342,17 +342,17 @@ void FUN_4e082(void)
 void FUN_4e10a(void)
 
 {
-  FUN_4df80();
-  FUN_4df08(2);
+  DrawPlainFrame();
+  DrawFrameDivider(2);
   SetCurrentPicture((UBYTE *)0x0);
   return;
 }
 
 /*
- * FUN_4e120   [$4e120, original module m4d9b6]
+ * ShowGenFrame   [$4e120, original module m4d9b6]
  * called from: LoadGameMenu
  */
-void FUN_4e120(void)
+void ShowGenFrame(void)
 
 {
   SetPictureGroup(0x33);
@@ -371,15 +371,15 @@ void FUN_4e120(void)
 
 /*
  * LoadFrame   [$4e1bc, original module m4d9b6]
- * called from: FUN_20ae0, FUN_273d8, FUN_36a78
+ * called from: EclWriteVar, GameMain, LoadSavedGame
  */
 void LoadFrame(WORD p1)
 
 {
   if (p1 != DAT_7385a) {
-    FUN_2c2f0(0x33,"frame",p1 + 1,0x13);
+    LoadFrameLibrary(0x33,"frame",p1 + 1,0x13);
     FreeResource(1);
-    FUN_2c2f0(0x33,"frame",p1 + 1,1);
+    LoadFrameLibrary(0x33,"frame",p1 + 1,1);
     FreeResource(0x13);
     DAT_7385a = p1;
   }

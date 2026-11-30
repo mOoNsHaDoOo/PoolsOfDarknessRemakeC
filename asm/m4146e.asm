@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_4146e
+	xref	_SpellCureBlindness
 
 	section	text,code
 
-; _FUN_4146e [$4146e-$41496] is implemented in C (src/)
+; _SpellCureBlindness [$4146e-$41496] is implemented in C (src/)
 _LAB_41496:
 	dc.b	'can see',0
 

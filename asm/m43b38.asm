@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_43b38
+	xref	_SpellIrresistibleDance
 
 	section	text,code
 
-; _FUN_43b38 [$43b38-$43bea] is implemented in C (src/)
+; _SpellIrresistibleDance [$43b38-$43bea] is implemented in C (src/)
 _LAB_43bea:
 	dc.b	'begins to dance wildly',0
 	dc.b	$00

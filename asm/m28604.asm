@@ -71,7 +71,7 @@ _LAB_2867c:
 	addq.w	#4,sp
 _LAB_2869a:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7042c(a4)                     ; far call -> _FUN_35790
+	jsr	_ALV_7042c(a4)                     ; far call -> _DeleteCharacterFile
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember

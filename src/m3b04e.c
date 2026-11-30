@@ -8,10 +8,10 @@
 extern Player * volatile CurrentPlayer;
 
 /*
- * FUN_3b04e   [$3b04e, original module m3b04e]
- * called from: FUN_3b170
+ * ModifyHitPoints   [$3b04e, original module m3b04e]
+ * called from: ModifyCharacter
  */
-void FUN_3b04e(WORD p1)
+void ModifyHitPoints(WORD p1)
 
 {
   BYTE cVar2;
@@ -21,26 +21,26 @@ void FUN_3b04e(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3b058:
-    FUN_39d90(0);
+    SelectModifyField(0);
     goto L_3b162;
   }
   if (uVar1 == 1) {
 L_3b064:
     cVar2 = FUN_1c7ec();
     if (cVar2 == '\0') {
-      FUN_39d90(6);
+      SelectModifyField(6);
     }
     else {
-      FUN_39d90(5);
+      SelectModifyField(5);
     }
     goto L_3b162;
   }
   if (uVar1 == 2) {
 L_3b086:
     CurrentPlayer->hp_max++;
-    bVar3 = FUN_34096(CurrentPlayer);
+    bVar3 = MaxPossibleHitPoints(CurrentPlayer);
     if (bVar3 < CurrentPlayer->hp_max) {
-      bVar3 = FUN_34096(CurrentPlayer);
+      bVar3 = MaxPossibleHitPoints(CurrentPlayer);
       CurrentPlayer->hp_max = bVar3;
     }
     CurrentPlayer->hp = CurrentPlayer->hp_max;
@@ -52,7 +52,7 @@ L_3b086:
         goto L_3b162;
       }
       if (uVar1 == 5) {
-        FUN_39fb4();
+        UndoModifyCharacter();
         goto L_3b162;
       }
       if (uVar1 == 0x82) goto L_3b086;
@@ -71,6 +71,6 @@ L_3b086:
     CurrentPlayer->hp = CurrentPlayer->hp_max;
   }
 L_3b162:
-  FUN_3b3b8(0,7);
+  DrawModifyField(0,7);
   return;
 }

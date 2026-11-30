@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_2666c
-	xref	_FUN_26624
+	xref	_EffectVorpalWeapon
 
 	section	text,code
 
-; _FUN_26624 [$26624-$2666c] is implemented in C (src/)
+; _EffectVorpalWeapon [$26624-$2666c] is implemented in C (src/)
 _LAB_2666c:
 	dc.b	'is beheaded',0
 

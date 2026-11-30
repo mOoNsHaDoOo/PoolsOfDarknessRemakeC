@@ -5,9 +5,9 @@
 	include	"pod.i"
 
 	xdef	_DAT_757f0
-	xdef	_DAT_757f2
-	xdef	_DAT_758e2
-	xdef	_DAT_758e4
+	xdef	_FirstSpellTarget
+	xdef	_CastingSpell
+	xdef	_SpellHandlers
 	xdef	_DAT_758e8
 	xdef	_DAT_758ec
 	xdef	_DAT_758f0
@@ -128,11 +128,11 @@
 	section	__MERGED,bss
 _DAT_757f0:
 	ds.b	2
-_DAT_757f2:
+_FirstSpellTarget:
 	ds.b	240
-_DAT_758e2:
+_CastingSpell:
 	ds.b	2
-_DAT_758e4:
+_SpellHandlers:
 	ds.b	4
 _DAT_758e8:
 	ds.b	4

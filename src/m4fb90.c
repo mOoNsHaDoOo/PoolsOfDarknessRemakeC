@@ -22,7 +22,7 @@ extern __far BYTE LAB_4fe0a[];
 
 /*
  * FUN_4fb90   [$4fb90, original module m4fb90]
- * called from: FUN_273d8, FUN_3fc3e
+ * called from: GameMain, LoadMusicData
  */
 void FUN_4fb90(LONG p1,WORD p2,LONG p3,WORD p4)
 
@@ -36,7 +36,7 @@ void FUN_4fb90(LONG p1,WORD p2,LONG p3,WORD p4)
 
 /*
  * FUN_4fbaa   [$4fbaa, original module m4fb90]
- * called from: FUN_3516c, FUN_352d8, FUN_36d62
+ * called from: LoadGameFromWhere, RequestSaveDisk, ScanCharacterFiles
  */
 BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
 
@@ -57,9 +57,9 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
     iVar4 = 4;
   }
   else {
-    cVar3 = FUN_55c96((WORD)(BYTE)p1);
+    cVar3 = IsUpperCase((WORD)(BYTE)p1);
     if (cVar3 == '\0') {
-      cVar3 = FUN_55ce2((WORD)(BYTE)p1);
+      cVar3 = IsDigitChar((WORD)(BYTE)p1);
       if (cVar3 == '\0') {
         iVar4 = 0;
       }
@@ -82,7 +82,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
       strcpy((LONG)&uStack_53,p2);
     }
     else {
-      FUN_4f7b0(&uStack_53,(WORD)(BYTE)p1,(&DAT_7388a)[iVar4],&LAB_4fce4 /* "*.*" */);
+      BuildDiskPath(&uStack_53,(WORD)(BYTE)p1,(&DAT_7388a)[iVar4],&LAB_4fce4 /* "*.*" */);
       sVar2 = strlen(&uStack_53);
       auStack_52[(LONG)sVar2 + -5] = 0;
     }
@@ -94,7 +94,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
     piVar6 = &DAT_7388a + iVar4;
     *piVar6 = *piVar6 + 1;
     if (*piVar6 < 3) {
-      if (((&DAT_7388a)[iVar4] == 2) && (sVar2 = FUN_56b36((LONG)LAB_4fce8 /* "DF1" */), sVar2 < 1)) {
+      if (((&DAT_7388a)[iVar4] == 2) && (sVar2 = IsVolumeMounted((LONG)LAB_4fce8 /* "DF1" */), sVar2 < 1)) {
         (&DAT_7388a)[iVar4] = 0;
         iVar1 = iVar5 + -2;
       }
@@ -107,20 +107,20 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_4fd7e   [$4fd7e, original module m4fb90]
- * called from: FUN_4e220
+ * InitTileLibrary   [$4fd7e, original module m4fb90]
+ * called from: InitSystem
  */
-void FUN_4fd7e(void)
+void InitTileLibrary(void)
 
 {
-  FUN_51968(0x54494c45,(LONG)FUN_4fe9e);
+  RegisterLibSignature(0x54494c45,(LONG)FUN_4fe9e);
   FUN_5062a(8);
   return;
 }
 
 /*
  * FUN_4fd9a   [$4fd9a, original module m4fb90]
- * called from: FUN_4e276
+ * called from: ShutdownSystem
  */
 void FUN_4fd9a(void)
 
@@ -129,25 +129,25 @@ void FUN_4fd9a(void)
 }
 
 /*
- * FUN_4fd9c   [$4fd9c, original module m4fb90]
- * called from: FUN_2d8a0, LoadPicture
+ * LoadTileLibrary   [$4fd9c, original module m4fb90]
+ * called from: InitGame, LoadPicture
  */
-void FUN_4fd9c(WORD p1,LONG p2,WORD p3)
+void LoadTileLibrary(WORD p1,LONG p2,WORD p3)
 
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   strcpy((LONG)auStack_53,p2);
-  FUN_56768(auStack_53,(LONG)LAB_4fdd8 /* "TLB" */,1);
-  FUN_51a2a((WORD)(BYTE)p1,(LONG)auStack_53,p3);
+  SetFileExtension(auStack_53,(LONG)LAB_4fdd8 /* "TLB" */,1);
+  LoadGlibFile((WORD)(BYTE)p1,(LONG)auStack_53,p3);
   return;
 }
 
 /*
- * FUN_4fddc   [$4fddc, original module m4fb90]
- * called from: FUN_2d7f2
+ * AllocDBBuffer   [$4fddc, original module m4fb90]
+ * called from: AllocGameMemory
  */
-void FUN_4fddc(LONG p1)
+void AllocDBBuffer(LONG p1)
 
 {
   DAT_73894 = AllocBlock(p1);

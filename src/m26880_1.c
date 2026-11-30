@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_76952;
-extern volatile WORD DAT_76ad0;
+extern volatile WORD DamageAmount;
+extern volatile BYTE HitRollValue;
 
 /*
  * FUN_2691a   [$2691a, original module m26880_1]
- * called from: FUN_26a40
+ * called from: InstallEffectHandlers
  */
 void FUN_2691a(void)
 
 {
-  if (DAT_76ad0 < 3) {
-    DAT_76ad0 = 0;
+  if (DamageAmount < 3) {
+    DamageAmount = 0;
   }
   else {
-    DAT_76ad0 = DAT_76ad0 + -2;
+    DamageAmount = DamageAmount + -2;
   }
-  DAT_76952 = DAT_76952 + -2;
+  HitRollValue = HitRollValue + -2;
   return;
 }

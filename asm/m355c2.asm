@@ -6,11 +6,11 @@
 
 	xdef	_LAB_35780
 	xdef	_LAB_35788
-	xref	_FUN_355c2
+	xref	_LoadCharacterIcon
 
 	section	text,code
 
-; _FUN_355c2 [$355c2-$35780] is implemented in C (src/)
+; _LoadCharacterIcon [$355c2-$35780] is implemented in C (src/)
 _LAB_35780:
 	dc.b	'CBODY%c',0
 _LAB_35788:

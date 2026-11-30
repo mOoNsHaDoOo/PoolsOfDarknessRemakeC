@@ -40,6 +40,6 @@ void BuildTextHuffman(void)
   puVar2 = &LAB_52220;
   uVar1 = 3;
   p1 = (UBYTE *)TextHuffmanTable();
-  FUN_52144(p1,uVar1,puVar2,uVar3,puVar4,uVar5,pcVar6,uVar7,pcVar8,uVar9,pcVar10,uVar11);
+  MakeHuffmanTable(p1,uVar1,puVar2,uVar3,puVar4,uVar5,pcVar6,uVar7,pcVar8,uVar9,pcVar10,uVar11);
   return;
 }

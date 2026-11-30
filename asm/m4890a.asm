@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4892e
+	xdef	_QuitGame
 	xdef	_RedrawCombatCell
 	xdef	_RebuildOccupancy
 	xdef	_DrawCombatCellAt
@@ -14,9 +14,9 @@
 	xref	_ClearMem
 	xref	_FUN_48946
 	xref	_FUN_489ce
-	xref	_FUN_489d2
+	xref	_FlushKeyboard
 	xref	_NewItem
-	xref	_FUN_48a04
+	xref	_FreeItem
 	xref	_FUN_48a24
 	xref	_ShapeCell
 	xref	_UpdateViewPositions
@@ -32,7 +32,7 @@
 	xref	_CombatantY
 	xref	_CombatantSize
 	xref	_CombatantIndex
-	xref	_FUN_4964e
+	xref	_ProbeCombatStep
 	xref	_CombatantFalls
 	xref	_PlaceCombatant
 	xref	_SetCombatantFrame
@@ -69,15 +69,15 @@
 ; _ClearMem [$4891c-$4892e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4892e   [$4892e]
-; called from: $706d4, _CampMenu, _CheckSaveDisk, _EclProgram, _FUN_1aa22, _FUN_273d8, _FUN_3da52, _LoadAreaMap ...
+; _QuitGame   [$4892e]
+; called from: $706d4, _AimCycleTarget, _CampMenu, _CheckSaveDisk, _EclProgram, _GameMain, _LoadAreaMap, _LoadGameMenu ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_4892e:
+_QuitGame:
 	clr.w	-(sp)
 	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
 	jsr	_ALV_70648(a4)                     ; far call -> _FUN_3fcf4
-	jsr	_ALV_7085e(a4)                     ; far call -> _FUN_4e276
+	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)
 	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
 	addq.w	#4,sp
@@ -87,11 +87,11 @@ _FUN_4892e:
 
 ; _FUN_489ce [$489ce-$489d2] is implemented in C (src/)
 
-; _FUN_489d2 [$489d2-$489e4] is implemented in C (src/)
+; _FlushKeyboard [$489d2-$489e4] is implemented in C (src/)
 
 ; _NewItem [$489e4-$48a04] is implemented in C (src/)
 
-; _FUN_48a04 [$48a04-$48a24] is implemented in C (src/)
+; _FreeItem [$48a04-$48a24] is implemented in C (src/)
 
 ; _FUN_48a24 [$48a24-$48a38] is implemented in C (src/)
 
@@ -194,7 +194,7 @@ _LAB_48d9e:
 
 ;----------------------------------------------------------------------
 ; _RebuildOccupancy   [$48daa]
-; called from: $70710, _CombatStep, _CombatantFalls, _FUN_23026, _PlaceCombatant, _PlaceCombatants
+; called from: $70710, _CombatStep, _CombatantFalls, _LeaveCombat, _PlaceCombatant, _PlaceCombatants
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _RebuildOccupancy:
@@ -319,7 +319,7 @@ _LAB_48eca:
 
 ;----------------------------------------------------------------------
 ; _DrawCombatCellAt   [$48f3e]
-; called from: $7071c, _CenterOnCombatant, _CombatMove, _CombatStep, _CombatantFalls, _FUN_23026, _RedrawCombatCell, _SpellTeleport
+; called from: $7071c, _CenterOnCombatant, _CombatMove, _CombatStep, _CombatantFalls, _LeaveCombat, _RedrawCombatCell, _SpellTeleport
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
 _DrawCombatCellAt:
@@ -490,7 +490,7 @@ _LAB_490ac:
 
 ; _CombatantIndex [$49610-$4964e] is implemented in C (src/)
 
-; _FUN_4964e [$4964e-$497c4] is implemented in C (src/)
+; _ProbeCombatStep [$4964e-$497c4] is implemented in C (src/)
 
 ; _CombatantFalls [$497c4-$49ace] is implemented in C (src/)
 

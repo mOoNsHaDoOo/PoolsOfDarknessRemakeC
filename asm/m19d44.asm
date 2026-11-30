@@ -72,7 +72,7 @@ _LAB_19da8:
 	move.l	a2,-(sp)
 	jsr	_ALV_70762(a4)                     ; far call -> _SetCombatantFrame
 	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
+	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
 	lea	12(sp),sp
 _LAB_19dd4:
 	tst.b	d3

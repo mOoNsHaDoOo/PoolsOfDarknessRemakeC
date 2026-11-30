@@ -31,7 +31,7 @@ void EclClock(void)
   EclReadOperands(2);
   bVar1 = EclEvalOperand(1);
   cVar2 = EclEvalOperand(2);
-  FUN_129f6((UWORD)bVar1,(WORD)cVar2);
+  AdvanceTime((UWORD)bVar1,(WORD)cVar2);
   return;
 }
 
@@ -60,7 +60,7 @@ void EclClearBox(void)
 {
   EclPC++;
   DAT_77936 = 0;
-  FUN_4e02e();
+  DrawExploreFrame();
   ShowPartyList(CurrentPlayer);
   ShowPositionLine();
   ShowPositionLine();
@@ -86,12 +86,12 @@ void EclWho(void)
   EclReadOperands(1);
   ClearTextArea(1,0x11,0x26,0x16);
   strcpy((LONG)auStack_55,(LONG)&DAT_76f96);
-  sVar2 = FUN_56a0e(auStack_55,"who will attempt to disarm the trap?");
+  sVar2 = StringsEqualNoCase(auStack_55,"who will attempt to disarm the trap?");
   if (sVar2 != 0) {
     strcpy((LONG)auStack_55,(LONG)LAB_2f5cd /* "Who will try to disarm?" */);
   }
   ChooseCharacter((LONG)auStack_55,0,0,(UBYTE *)&CurrentPlayer);
   DAT_7695a = uVar1;
-  CurrentPlayer = (Player *)FUN_3818c();
+  CurrentPlayer = (Player *)GetChosenPlayer();
   return;
 }

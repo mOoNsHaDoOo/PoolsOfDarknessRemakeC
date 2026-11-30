@@ -6,16 +6,16 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_72150;
-extern Player * volatile DAT_757f2;
 extern volatile UBYTE DAT_76c53;
+extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_43976[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_43802   [$43802, original module m43802]
+ * SpellPowerWordStun   [$43802, original module m43802]
  * called from: FUN_44d32
  */
-void FUN_43802(void)
+void SpellPowerWordStun(void)
 
 {
   Player *p1;
@@ -25,9 +25,9 @@ void FUN_43802(void)
   UBYTE bVar3;
   LONG lVar4;
   
-  p1 = DAT_757f2;
+  p1 = FirstSpellTarget;
   DAT_76c53 = 1;
-  bVar2 = DAT_757f2->hp;
+  bVar2 = FirstSpellTarget->hp;
   if (bVar2 < 0x5b) {
                     /* WARNING: Switch is manually overridden */
     switch((UWORD)bVar2 + (UWORD)bVar2) {
@@ -82,7 +82,7 @@ override_jmp_00043924_case_0:
   p8 = (UBYTE *)FormatText((LONG)LAB_43976 /* "is %s" */,DAT_72150);
   lVar4 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].save_kind << 0x10;
   sVar1 = 0;
-  bVar3 = FUN_2aad2(0x75,1);
+  bVar3 = SpellCasterLevel(0x75,1);
   ApplySpellEffect(p1,(UWORD)SpellTable[0x75].effect,(UWORD)bVar2,(UWORD)bVar3,sVar1,
                    (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4,p8);
   return;

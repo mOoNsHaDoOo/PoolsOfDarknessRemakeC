@@ -10,7 +10,7 @@ extern volatile LONG DAT_755f4;
 
 /*
  * ScanDirNext   [$56c70, original module m56aee_1]
- * called from: FUN_4fcec
+ * called from: ScanDirNextFiltered
  */
 LONG ScanDirNext(void)
 
@@ -35,10 +35,10 @@ LONG ScanDirNext(void)
 }
 
 /*
- * FUN_56ca6   [$56ca6, original module m56aee_1]
- * called from: FUN_4fcec
+ * DirEntryIsDir   [$56ca6, original module m56aee_1]
+ * called from: ScanDirNextFiltered
  */
-WORD FUN_56ca6(void)
+WORD DirEntryIsDir(void)
 
 {
   WORD sVar1;

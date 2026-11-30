@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_35254
-	xref	_FUN_351ea
+	xref	_RetryFileAccess
 
 	section	text,code
 
-; _FUN_351ea [$351ea-$35254] is implemented in C (src/)
+; _RetryFileAccess [$351ea-$35254] is implemented in C (src/)
 _LAB_35254:
 	dc.b	'Save error:',0
 _LAB_35260:

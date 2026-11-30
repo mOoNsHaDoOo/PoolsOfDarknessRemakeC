@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_26464
-	xref	_FUN_26432
+	xref	_EffectGiantStrength
 
 	section	text,code
 
-; _FUN_26432 [$26432-$26464] is implemented in C (src/)
+; _EffectGiantStrength [$26432-$26464] is implemented in C (src/)
 _LAB_26464:
 	dc.b	'%s%s',0
 	dc.b	$00

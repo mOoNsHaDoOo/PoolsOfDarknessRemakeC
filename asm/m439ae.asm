@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_439cc
-	xref	_FUN_439ae
+	xref	_SpellIronSkin
 
 	section	text,code
 
-; _FUN_439ae [$439ae-$439cc] is implemented in C (src/)
+; _SpellIronSkin [$439ae-$439cc] is implemented in C (src/)
 _LAB_439cc:
 	dc.b	'is protected',0
 	dc.b	$00

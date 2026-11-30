@@ -9,10 +9,10 @@ extern volatile UBYTE DAT_77b7a;
 extern volatile BYTE DAT_77b7b;
 
 /*
- * FUN_41552   [$41552, original module m41552]
- * called from: FUN_415ce
+ * DispelRoll   [$41552, original module m41552]
+ * called from: SpellDispelMagic
  */
-BYTE FUN_41552(WORD p1,UBYTE *p2)
+BYTE DispelRoll(WORD p1,UBYTE *p2)
 
 {
   WORD sVar1;

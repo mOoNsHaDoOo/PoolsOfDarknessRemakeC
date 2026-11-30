@@ -7,10 +7,10 @@
 	xdef	_AiPickTarget
 	xdef	_LAB_1b452
 	xref	_CanAttack
-	xref	_FUN_1aa22
-	xref	_FUN_1ac50
+	xref	_AimCycleTarget
+	xref	_BuildAimTargetList
 	xref	_AimCursor
-	xref	_FUN_1b3b4
+	xref	_GodsIntervene
 	xref	_ALV_70126
 	xref	_ALV_7026a
 	xref	_Combatants
@@ -18,15 +18,15 @@
 
 	section	text,code
 
-; _FUN_1aa22 [$1aa22-$1ac50] is implemented in C (src/)
+; _AimCycleTarget [$1aa22-$1ac50] is implemented in C (src/)
 
-; _FUN_1ac50 [$1ac50-$1ad2a] is implemented in C (src/)
+; _BuildAimTargetList [$1ac50-$1ad2a] is implemented in C (src/)
 
 ; _AimCursor [$1ad2a-$1b224] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AiPickTarget   [$1b224]
-; called from: _FUN_1960e, _FUN_1c0fc, _FleeInPanic, _MonsterMove, _MonsterTurn
+; called from: _AiSelectSpellTarget, _FUN_1c0fc, _FleeInPanic, _MonsterMove, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _AiPickTarget:
@@ -193,7 +193,7 @@ _LAB_1b39a:
 	unlk	a5
 	rts
 
-; _FUN_1b3b4 [$1b3b4-$1b452] is implemented in C (src/)
+; _GodsIntervene [$1b3b4-$1b452] is implemented in C (src/)
 _LAB_1b452:
 	dc.b	'The Gods intervene!',0
 

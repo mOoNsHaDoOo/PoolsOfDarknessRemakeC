@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_40ce4[];
 
 /*
- * FUN_40cc6   [$40cc6, original module m40cc6]
+ * SpellSilence   [$40cc6, original module m40cc6]
  * called from: FUN_44b98
  */
-void FUN_40cc6(void)
+void SpellSilence(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40ce4 /* "is silenced" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40ce4 /* "is silenced" */);
   return;
 }

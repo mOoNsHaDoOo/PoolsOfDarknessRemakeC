@@ -10,8 +10,8 @@
 	xref	_FUN_10008
 	xref	_FUN_10010
 	xref	_CampMagicMenu
-	xref	_FUN_11328
-	xref	_FUN_11398
+	xref	_MoveMemberUp
+	xref	_MoveMemberDown
 	xref	_DifficultyMenu
 	xref	_GameSpeedMenu
 	xref	_ALV_701bc
@@ -37,9 +37,9 @@
 _LAB_11326:
 	dc.b	$00,$00
 
-; _FUN_11328 [$11328-$11398] is implemented in C (src/)
+; _MoveMemberUp [$11328-$11398] is implemented in C (src/)
 
-; _FUN_11398 [$11398-$113f4] is implemented in C (src/)
+; _MoveMemberDown [$11398-$113f4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PartyOrderMenu   [$113f4]
@@ -95,7 +95,7 @@ _LAB_11442:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _FUN_33ad4
+	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
@@ -106,10 +106,10 @@ _LAB_1149e:
 	move.b	d2,d0
 	bra.w	_LAB_114ba
 _LAB_114a4:
-	jsr	_FUN_11328
+	jsr	_MoveMemberUp
 	bra.w	_LAB_114ce
 _LAB_114aa:
-	jsr	_FUN_11398
+	jsr	_MoveMemberDown
 	bra.w	_LAB_114ce
 _JTAB_114b0:
 	dc.w	_LAB_114aa-_LAB_114cc
@@ -162,7 +162,7 @@ _LAB_114fa:
 	lea	12(sp),sp
 	bra.w	_LAB_11526
 _LAB_11522:
-	jsr	_ALV_70228(a4)                     ; far call -> _FUN_29ca6
+	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
 _LAB_11526:
 	bra.w	_LAB_11406
 _LAB_1152a:

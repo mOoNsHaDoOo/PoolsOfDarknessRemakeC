@@ -7,22 +7,22 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_721a8;
-extern volatile LONG DAT_76c40;
 extern __far BYTE LAB_3b616[];
+extern volatile LONG PooledMoney;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_3b3b8   [$3b3b8, original module m3b3b8]
- * called from: FUN_39d90, FUN_3a1b8, FUN_3a3f2, FUN_3a55a, FUN_3a6ec, FUN_3a856, FUN_3aa40, FUN_3abbe ...
+ * DrawModifyField   [$3b3b8, original module m3b3b8]
+ * called from: EditCharacterName, ModifyCharacter, ModifyCharisma, ModifyConstitution, ModifyDexterity, ModifyHitPoints, ModifyIntelligence, ModifyStrength ...
  */
-void FUN_3b3b8(WORD p1,WORD p2)
+void DrawModifyField(WORD p1,WORD p2)
 
 {
   if ((p2 & 0xffU) < 8) {
                     /* WARNING: Switch is manually overridden */
     switch((p2 & 0xffU) + (p2 & 0xffU)) {
     default:
-      FUN_312d2((WORD)(BYTE)p2,(WORD)(BYTE)p1);
+      PrintAbilityScore((WORD)(BYTE)p2,(WORD)(BYTE)p1);
       break;
     case 0xc:
       if ((BYTE)p1 == '\0') {
@@ -41,10 +41,10 @@ void FUN_3b3b8(WORD p1,WORD p2)
 }
 
 /*
- * FUN_3b484   [$3b484, original module m3b3b8]
+ * ForgetMageSpells   [$3b484, original module m3b3b8]
  * called from: FUN_3a02c
  */
-void FUN_3b484(void)
+void ForgetMageSpells(void)
 
 {
   WORD iVar1;
@@ -62,16 +62,16 @@ void FUN_3b484(void)
 }
 
 /*
- * FUN_3b4f8   [$3b4f8, original module m3b3b8]
- * called from: AppraiseGems, FUN_32d7a, FUN_3b598, FUN_3b94e, FUN_3bd34
+ * WouldBeOverloaded   [$3b4f8, original module m3b3b8]
+ * called from: AddPlatinum, AppraiseGems, SellItem, SharePooledMoney, TakePooledMoney
  */
-BYTE FUN_3b4f8(Player *p1,LONG p2,UBYTE *p3)
+BYTE WouldBeOverloaded(Player *p1,LONG p2,UBYTE *p3)
 
 {
   UWORD uVar1;
   BYTE cVar2;
   
-  uVar1 = FUN_3b548(p1);
+  uVar1 = MaxEncumbrance(p1);
   if ((LONG)(ULONG)uVar1 < (LONG)(p2 + (ULONG)p1->encumbrance)) {
     cVar2 = 1;
     if (uVar1 < p1->encumbrance) {
@@ -89,23 +89,23 @@ BYTE FUN_3b4f8(Player *p1,LONG p2,UBYTE *p3)
 }
 
 /*
- * FUN_3b548   [$3b548, original module m3b3b8]
- * called from: FUN_3b4f8, FUN_3b7fc, FUN_3b94e
+ * MaxEncumbrance   [$3b548, original module m3b3b8]
+ * called from: GiveMoney, SharePooledMoney, WouldBeOverloaded
  */
-WORD FUN_3b548(Player *p1)
+WORD MaxEncumbrance(Player *p1)
 
 {
   WORD sVar1;
   
-  sVar1 = FUN_29988(p1);
+  sVar1 = StrengthWeightAllowance(p1);
   return sVar1 + 0x5dc;
 }
 
 /*
- * FUN_3b564   [$3b564, original module m3b3b8]
- * called from: FUN_3b7fc, FUN_3b8a4, FUN_3bcbe
+ * SubtractEncumbrance   [$3b564, original module m3b3b8]
+ * called from: DropMoney, GiveMoney, PoolPartyMoney
  */
-void FUN_3b564(Player *p1,WORD p2)
+void SubtractEncumbrance(Player *p1,WORD p2)
 
 {
   p1->encumbrance -= p2;
@@ -113,10 +113,10 @@ void FUN_3b564(Player *p1,WORD p2)
 }
 
 /*
- * FUN_3b57e   [$3b57e, original module m3b3b8]
- * called from: FUN_3b598, FUN_3b7fc, FUN_3b94e, FUN_3bd34
+ * AddEncumbrance   [$3b57e, original module m3b3b8]
+ * called from: AddPlatinum, GiveMoney, SharePooledMoney, TakePooledMoney
  */
-void FUN_3b57e(Player *p1,WORD p2)
+void AddEncumbrance(Player *p1,WORD p2)
 
 {
   p1->encumbrance = p2 + p1->encumbrance;
@@ -124,25 +124,25 @@ void FUN_3b57e(Player *p1,WORD p2)
 }
 
 /*
- * FUN_3b598   [$3b598, original module m3b3b8]
+ * AddPlatinum   [$3b598, original module m3b3b8]
  * called from: AppraiseGems
  */
-void FUN_3b598(WORD p1)
+void AddPlatinum(WORD p1)
 
 {
   BYTE cVar1;
   LONG local_8;
   
-  cVar1 = FUN_3b4f8(CurrentPlayer,(ULONG)(UWORD)p1,(UBYTE *)&local_8);
+  cVar1 = WouldBeOverloaded(CurrentPlayer,(ULONG)(UWORD)p1,(UBYTE *)&local_8);
   if (cVar1 == '\0') {
     CurrentPlayer->platinum = p1 + CurrentPlayer->platinum;
-    FUN_3b57e(CurrentPlayer,p1);
+    AddEncumbrance(CurrentPlayer,p1);
   }
   else {
     ShowStatus((LONG)LAB_3b616 /* "Overloaded. Money will be put in Pool." */);
     CurrentPlayer->platinum = (WORD)local_8 + CurrentPlayer->platinum;
-    FUN_3b57e(CurrentPlayer,(WORD)local_8);
-    DAT_76c40 = ((ULONG)(UWORD)p1 - local_8) + DAT_76c40;
+    AddEncumbrance(CurrentPlayer,(WORD)local_8);
+    PooledMoney = ((ULONG)(UWORD)p1 - local_8) + PooledMoney;
   }
   return;
 }

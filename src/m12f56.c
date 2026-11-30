@@ -13,10 +13,10 @@ extern __far BYTE LAB_13196[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_12f56   [$12f56, original module m12f56]
- * called from: FUN_131a2, FUN_13234
+ * ScribeNextScroll   [$12f56, original module m12f56]
+ * called from: FUN_13234, RestStudyTick
  */
-BYTE FUN_12f56(Player *p1,LONG p2)
+BYTE ScribeNextScroll(Player *p1,LONG p2)
 
 {
   UBYTE bVar1;
@@ -45,8 +45,8 @@ BYTE FUN_12f56(Player *p1,LONG p2)
                   p1->known_spells[(WORD)(bVar1 - 1) / 8] =
                        (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] |
                        p1->known_spells[(WORD)(bVar1 - 1) / 8];
-                  FUN_4461e(p1,p1_00,(UWORD)bVar1);
-                  FUN_12bca(0);
+                  RemoveItemSpell(p1,p1_00,(UWORD)bVar1);
+                  PrintRestTime(0);
                   CastSpellMessage(p1,(LONG)LAB_1318a /* "has scribed" */,(UWORD)bVar1);
                   *(UBYTE *)p2 = 1;
                 }
@@ -68,8 +68,8 @@ BYTE FUN_12f56(Player *p1,LONG p2)
                 bVar1 = *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32) & 0x7f;
                 p1->known_spells[(WORD)(bVar1 - 1) / 8] =
                      (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] | p1->known_spells[(WORD)(bVar1 - 1) / 8];
-                FUN_4461e(p1,p1_00,(UWORD)bVar1);
-                FUN_12bca(0);
+                RemoveItemSpell(p1,p1_00,(UWORD)bVar1);
+                PrintRestTime(0);
                 CastSpellMessage(p1,(LONG)LAB_13196 /* "has scribed" */,(UWORD)bVar1);
                 *(UBYTE *)p2 = 1;
               }

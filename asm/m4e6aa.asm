@@ -4,34 +4,34 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_4e6aa
+	xdef	_InputString
 	xdef	_LAB_4eb40
-	xdef	_FUN_4ec0c
-	xdef	_FUN_4ed0c
+	xdef	_PrintMessageV
+	xdef	_PrintMessage
 	xdef	_FUN_4ed1c
-	xdef	_FUN_4ed36
-	xdef	_FUN_4ed8a
-	xdef	_FUN_4eece
-	xdef	_FUN_4f06a
+	xdef	_PrintMessageWait
+	xdef	_MessageAskYesNo
+	xdef	_FadePalette
+	xdef	_CallMusicHook
 	xdef	_FUN_4f07e
-	xdef	_FUN_4f0a6
+	xdef	_NoteDuration
 	xdef	_LAB_4f19e
-	xref	_FUN_4e376
-	xref	_FUN_4ea98
-	xref	_FUN_4eb44
-	xref	_FUN_4eb62
+	xref	_Beep
+	xref	_InputNumber
+	xref	_SetAltRandomSeed
+	xref	_AltRandomBelow
 	xref	_FUN_4eb8e
-	xref	_FUN_4eb9c
-	xref	_FUN_4ebe4
+	xref	_PushMessageWindow
+	xref	_SetMessageColour
 	xref	_FUN_4ebf8
-	xref	_FUN_4ec00
-	xref	_FUN_4ef9e
-	xref	_FUN_4efd4
-	xref	_FUN_4efdc
-	xref	_FUN_4f008
-	xref	_FUN_4f036
-	xref	_FUN_4f05e
-	xref	_FUN_4f100
+	xref	_PopMessageWindow
+	xref	_InitMusic
+	xref	_CloseMusic
+	xref	_StopMusic
+	xref	_MusicVoicesActive
+	xref	_SetMusicEnabled
+	xref	_UpdateMusic
+	xref	_ReadMusicFile
 	xref	_FUN_544d4
 	xref	_ALV_7086a
 	xref	_ALV_70870
@@ -61,16 +61,16 @@
 	xref	_DAT_73874
 	xref	_DAT_7387e
 	xref	_DAT_77d98
-	xref	_DAT_77de4
+	xref	_MusicTickHook
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_4e6aa   [$4e6aa]
-; called from: $70896, _FUN_2d128, _FUN_4ea98
+; _InputString   [$4e6aa]
+; called from: $70896, _InputNumber, _InputTextLine
 ; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) word, 14(sp) word
 ;----------------------------------------------------------------------
-_FUN_4e6aa:
+_InputString:
 	link.w	a5,#$fff2
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	12(a5),a2
@@ -223,7 +223,7 @@ _LAB_4e860:
 _LAB_4e862:
 	moveq	#1,d7
 _LAB_4e864:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	move.l	d0,-4(a5)
 	andi.l	#$1f,d0
 	bne.w	_LAB_4e8b8
@@ -261,7 +261,7 @@ _LAB_4e8b8:
 	tst.w	d0
 	lea	10(sp),sp
 	beq.w	_LAB_4e8d4
-	jsr	_FUN_4e376
+	jsr	_Beep
 _LAB_4e8d4:
 	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
@@ -290,7 +290,7 @@ _LAB_4e906:
 	move.b	#1,-13(a5)
 	bra.w	_LAB_4e91c
 _LAB_4e918:
-	jsr	_FUN_4e376
+	jsr	_Beep
 _LAB_4e91c:
 	bra.w	_LAB_4ea3e
 _LAB_4e920:
@@ -353,7 +353,7 @@ _LAB_4e9aa:
 	cmp.w	16(a5),d2
 	blt.w	_LAB_4e9c2
 _LAB_4e9bc:
-	jsr	_FUN_4e376
+	jsr	_Beep
 	bra.w	_LAB_4ea0e
 _LAB_4e9c2:
 	tst.b	d5
@@ -438,30 +438,30 @@ _LAB_4ea8f:
 _LAB_4ea93:
 	dc.b	$25,$73,$20,$00,$00
 
-; _FUN_4ea98 [$4ea98-$4eb40] is implemented in C (src/)
+; _InputNumber [$4ea98-$4eb40] is implemented in C (src/)
 _LAB_4eb40:
 	dc.b	$25,$72,$00,$00
 
-; _FUN_4eb44 [$4eb44-$4eb62] is implemented in C (src/)
+; _SetAltRandomSeed [$4eb44-$4eb62] is implemented in C (src/)
 
-; _FUN_4eb62 [$4eb62-$4eb8e] is implemented in C (src/)
+; _AltRandomBelow [$4eb62-$4eb8e] is implemented in C (src/)
 
 ; _FUN_4eb8e [$4eb8e-$4eb9c] is implemented in C (src/)
 
-; _FUN_4eb9c [$4eb9c-$4ebe4] is implemented in C (src/)
+; _PushMessageWindow [$4eb9c-$4ebe4] is implemented in C (src/)
 
-; _FUN_4ebe4 [$4ebe4-$4ebf8] is implemented in C (src/)
+; _SetMessageColour [$4ebe4-$4ebf8] is implemented in C (src/)
 
 ; _FUN_4ebf8 [$4ebf8-$4ec00] is implemented in C (src/)
 
-; _FUN_4ec00 [$4ec00-$4ec0c] is implemented in C (src/)
+; _PopMessageWindow [$4ec00-$4ec0c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4ec0c   [$4ec0c]
-; called from: _FUN_4ed0c, _FUN_4ed1c, _FUN_4ed36, _FUN_4ed8a
+; _PrintMessageV   [$4ec0c]
+; called from: _FUN_4ed1c, _MessageAskYesNo, _PrintMessage, _PrintMessageWait
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_4ec0c:
+_PrintMessageV:
 	link.w	a5,#$ffac
 	pea	-4(a5)
 	pea	-2(a5)
@@ -544,13 +544,13 @@ _LAB_4ed08:
 	dc.b	$25,$72,$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_4ed0c (unreferenced)   [$4ed0c]
+; _PrintMessage (unreferenced)   [$4ed0c]
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_4ed0c:
+_PrintMessage:
 	pea	8(sp)
 	move.l	8(sp),-(sp)
-	jsr	_FUN_4ec0c(pc)
+	jsr	_PrintMessageV(pc)
 	addq.w	#8,sp
 	rts
 
@@ -564,24 +564,24 @@ _FUN_4ed1c:
 	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	pea	10(sp)
 	move.l	10(sp),-(sp)
-	jsr	_FUN_4ec0c(pc)
+	jsr	_PrintMessageV(pc)
 	lea	10(sp),sp
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4ed36 (unreferenced)   [$4ed36]
+; _PrintMessageWait (unreferenced)   [$4ed36]
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_4ed36:
+_PrintMessageWait:
 	move.w	#1,-(sp)
 	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	pea	10(sp)
 	move.l	10(sp),-(sp)
-	jsr	_FUN_4ec0c(pc)
+	jsr	_PrintMessageV(pc)
 	tst.b	_DAT_7387e(a4)
 	lea	10(sp),sp
 	beq.w	_LAB_4ed58
-	jsr	_FUN_4e376
+	jsr	_Beep
 _LAB_4ed58:
 	tst.w	_DAT_7385e(a4)
 	blt.w	_LAB_4ed70
@@ -589,24 +589,24 @@ _LAB_4ed58:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	_DAT_7385e(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
+	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4ed70:
-	jsr	_ALV_70870(a4)                     ; far call -> _FUN_4e2f2
+	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
 	tst.w	_DAT_7385e(a4)
 	blt.w	_LAB_4ed88
 	move.w	_DAT_77d98(a4),-(sp)
 	move.w	_DAT_7385e(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
+	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4ed88:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4ed8a (unreferenced)   [$4ed8a]
+; _MessageAskYesNo (unreferenced)   [$4ed8a]
 ; stack parameters: 4(sp) ptr, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_4ed8a:
+_MessageAskYesNo:
 	link.w	a5,#$fffc
 	movem.l	d2-d4/a2,-(sp)
 	movea.l	8(a5),a2
@@ -617,11 +617,11 @@ _FUN_4ed8a:
 	beq.w	_LAB_4edb0
 	pea	12(a5)
 	move.l	a2,-(sp)
-	jsr	_FUN_4ec0c(pc)
+	jsr	_PrintMessageV(pc)
 	addq.w	#8,sp
 _LAB_4edb0:
-	jsr	_FUN_4e376
-	jsr	_ALV_7086a(a4)                     ; far call -> _FUN_4e2be
+	jsr	_Beep
+	jsr	_ALV_7086a(a4)                     ; far call -> _FlushInput
 _LAB_4edb8:
 	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
@@ -629,7 +629,7 @@ _LAB_4edb8:
 	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.w	d0,d2
 	move.w	d2,-(sp)
-	jsr	_ALV_70a5c(a4)                     ; far call -> _FUN_55d28
+	jsr	_ALV_70a5c(a4)                     ; far call -> _ToLowerCase
 	move.w	d0,d2
 	cmpi.w	#$1b,d2
 	addq.w	#2,sp
@@ -647,7 +647,7 @@ _LAB_4ede8:
 	moveq	#1,d2
 	bra.w	_LAB_4eeae
 _LAB_4edf4:
-	jsr	_FUN_4e376
+	jsr	_Beep
 _LAB_4edf8:
 	pea	-4(a5)
 	pea	-2(a5)
@@ -711,7 +711,7 @@ _LAB_4ee9a:
 	add.w	_DAT_77d98(a4),d0
 	move.w	d0,-(sp)
 	move.w	_DAT_7385e(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
+	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4eeaa:
 	bra.w	_LAB_4edb8
@@ -720,7 +720,7 @@ _LAB_4eeae:
 	blt.w	_LAB_4eec2
 	move.w	_DAT_77d98(a4),-(sp)
 	move.w	_DAT_7385e(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _FUN_5070c
+	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4eec2:
 	move.w	d2,d0
@@ -730,11 +730,11 @@ _LAB_4eec2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4eece   [$4eece]
+; _FadePalette   [$4eece]
 ; called from: $708c0, _FUN_2c6f0
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_4eece:
+_FadePalette:
 	link.w	a5,#$fcfc
 	movem.l	d2-d7/a2-a3,-(sp)
 	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
@@ -759,7 +759,7 @@ _LAB_4eefa:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	move.w	d0,d4
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	move.w	d0,d3
 	moveq	#0,d2
 	bra.w	_LAB_4ef8e
@@ -806,14 +806,14 @@ _LAB_4ef5a:
 	jsr	_ALV_709c6(a4)                     ; far call -> _SetPalette
 	addq.w	#4,sp
 _LAB_4ef68:
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	movea.w	d3,a0
 	cmp.l	a0,d0
 	bgt.w	_LAB_4ef74
 	bra.w	_LAB_4ef68
 _LAB_4ef74:
 	addq.w	#1,d3
-	jsr	_ALV_709fc(a4)                     ; far call -> _FUN_54424
+	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	movea.w	d3,a0
 	cmp.l	a0,d0
 	ble.w	_LAB_4ef8c
@@ -831,28 +831,28 @@ _LAB_4ef8e:
 	unlk	a5
 	rts
 
-; _FUN_4ef9e [$4ef9e-$4efd4] is implemented in C (src/)
+; _InitMusic [$4ef9e-$4efd4] is implemented in C (src/)
 
-; _FUN_4efd4 [$4efd4-$4efdc] is implemented in C (src/)
+; _CloseMusic [$4efd4-$4efdc] is implemented in C (src/)
 
-; _FUN_4efdc [$4efdc-$4f008] is implemented in C (src/)
+; _StopMusic [$4efdc-$4f008] is implemented in C (src/)
 
-; _FUN_4f008 [$4f008-$4f036] is implemented in C (src/)
+; _MusicVoicesActive [$4f008-$4f036] is implemented in C (src/)
 
-; _FUN_4f036 [$4f036-$4f05e] is implemented in C (src/)
+; _SetMusicEnabled [$4f036-$4f05e] is implemented in C (src/)
 
-; _FUN_4f05e [$4f05e-$4f06a] is implemented in C (src/)
+; _UpdateMusic [$4f05e-$4f06a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_4f06a   [$4f06a]
-; called from: $54c7a, _FUN_4f05e, _InitMusicTimer
+; _CallMusicHook   [$4f06a]
+; called from: $54c7a, _InitMusicTimer, _UpdateMusic
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_4f06a:
-	tst.l	_DAT_77de4(a4)
+_CallMusicHook:
+	tst.l	_MusicTickHook(a4)
 	beq.w	_LAB_4f07c
 	move.l	4(sp),-(sp)
-	movea.l	_DAT_77de4(a4),a0
+	movea.l	_MusicTickHook(a4),a0
 	jsr	(a0)
 	addq.w	#4,sp
 _LAB_4f07c:
@@ -860,7 +860,7 @@ _LAB_4f07c:
 
 ;----------------------------------------------------------------------
 ; _FUN_4f07e (unreferenced)   [$4f07e]
-; called from: _FUN_4f278
+; called from: _StartSongVoices
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_4f07e:
@@ -883,11 +883,11 @@ _FUN_4f07e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4f0a6 (unreferenced)   [$4f0a6]
-; called from: _FUN_4f3b6
+; _NoteDuration (unreferenced)   [$4f0a6]
+; called from: _MusicTick
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_4f0a6:
+_NoteDuration:
 	movem.l	d2-d4,-(sp)
 	move.w	16(sp),d3
 	move.w	#$6900,d2
@@ -928,7 +928,7 @@ _LAB_4f0f8:
 	movem.l	(sp)+,d2-d4
 	rts
 
-; _FUN_4f100 [$4f100-$4f19e] is implemented in C (src/)
+; _ReadMusicFile [$4f100-$4f19e] is implemented in C (src/)
 _LAB_4f19e:
 	dc.b	'Insufficient memory in MLoad',0
 	dc.b	$00

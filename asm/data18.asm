@@ -97,13 +97,13 @@
 	xdef	_DAT_768fe
 	xdef	_DAT_76950
 	xdef	_DAT_76951
-	xdef	_DAT_76952
+	xdef	_HitRollValue
 	xdef	_DAT_76954
 	xdef	_DAT_76958
 	xdef	_DAT_76959
 	xdef	_DAT_7695a
 	xdef	_DAT_76961
-	xdef	_DAT_76962
+	xdef	_EnemyStrength
 	xdef	_DAT_76963
 	xdef	_DAT_76964
 	xdef	_DAT_76965
@@ -121,8 +121,8 @@
 	xdef	_DAT_76acc
 	xdef	_DAT_76acd
 	xdef	_DAT_76ace
-	xdef	_DAT_76ad0
-	xdef	_DAT_76ad2
+	xdef	_DamageAmount
+	xdef	_DamageType
 	xdef	_DAT_76ad3
 
 	section	__MERGED,bss
@@ -314,7 +314,7 @@ _DAT_76950:
 	ds.b	1
 _DAT_76951:
 	ds.b	1
-_DAT_76952:
+_HitRollValue:
 	ds.b	2
 _DAT_76954:
 	ds.b	4
@@ -326,7 +326,7 @@ _DAT_7695a:
 	ds.b	7
 _DAT_76961:
 	ds.b	1
-_DAT_76962:
+_EnemyStrength:
 	ds.b	1
 _DAT_76963:
 	ds.b	1
@@ -362,9 +362,9 @@ _DAT_76acd:
 	ds.b	1
 _DAT_76ace:
 	ds.b	2
-_DAT_76ad0:
+_DamageAmount:
 	ds.b	2
-_DAT_76ad2:
+_DamageType:
 	ds.b	1
 _DAT_76ad3:
 	ds.b	1

@@ -70,8 +70,8 @@ Stato dei nomi: `Player` ha 383 byte su 404 con un nome, `Item` 68 su 70,
 `SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
 oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). Circa 490 funzioni del gioco hanno un
-nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
+`Gadget` (elementi dell'interfaccia). 1181 delle 1494 funzioni del gioco hanno un
+nome (la motivazione dei nomi dati in blocco è in `tools/names_evidence.json`): l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
 `TrainCharacter`, `CastSpell`, ...), l'interfaccia (`PrintAt`, `ChooseMenu`,
@@ -83,7 +83,9 @@ tempio e i tesori (`CampMenu`, `MemorizeMenu`, `ScribeMenu`, `ShopMenu`,
 `BuildTurnOrder`, `PlayerCombatTurn`, `MonsterTurn`, `AiPickTarget`,
 `AttackTarget`, `ResolveAttack`, `RecordAttack`, `LineOfSight`,
 `FindInArea`, la mappa di combattimento, gli effetti e gli attacchi speciali
-dei mostri), la mappa e la vista
+dei mostri, gli handler degli effetti dalla tabella `EffectHandlers` e
+degli incantesimi dalla tabella `SpellHandlers`, uno per incantesimo:
+`SpellConfusion`, `SpellSlow`, ...), la mappa e la vista
 3D (`Draw3DView`, `MoveForward`, `WallType`, `SquareFlags`, `LoadWallSet`,
 `DrawOverheadMap`, ...) il caricamento delle risorse e la decompressione
 (archivi GLIB, Huffman per i testi, LZ, PackBits, chunky→planar: vedi

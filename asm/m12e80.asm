@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_12f48
-	xref	_FUN_12e80
+	xref	_MemorizeNextSpell
 
 	section	text,code
 
-; _FUN_12e80 [$12e80-$12f48] is implemented in C (src/)
+; _MemorizeNextSpell [$12e80-$12f48] is implemented in C (src/)
 _LAB_12f48:
 	dc.b	'has memorized',0
 

@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_77ee4;
-extern volatile ULONG DAT_77ee6;
-extern volatile ULONG DAT_77ef6;
 extern __far BYTE LAB_519a6[];
+extern volatile ULONG LibConverters;
+extern volatile WORD LibSignatureCount;
+extern volatile ULONG LibSignatures;
 
 /*
- * FUN_51968   [$51968, original module m51952_1]
- * called from: FUN_4fd7e, FUN_51952
+ * RegisterLibSignature   [$51968, original module m51952_1]
+ * called from: InitLibrarySignatures, InitTileLibrary
  */
-void FUN_51968(LONG p1,LONG p2)
+void RegisterLibSignature(LONG p1,LONG p2)
 
 {
-  if (DAT_77ee4 < 3) {
-    (&DAT_77ee6)[DAT_77ee4] = p1;
-    (&DAT_77ef6)[DAT_77ee4] = p2;
-    DAT_77ee4++;
+  if (LibSignatureCount < 3) {
+    (&LibSignatures)[LibSignatureCount] = p1;
+    (&LibConverters)[LibSignatureCount] = p2;
+    LibSignatureCount++;
   }
   else {
     ShowError((LONG)LAB_519a6 /* "Too many library signatures" */);

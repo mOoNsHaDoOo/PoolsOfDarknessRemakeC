@@ -10,15 +10,15 @@ extern volatile LONG DAT_734ce;
 extern UBYTE * volatile DAT_7357e;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern Item * volatile DAT_76c4c;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_3e734[];
 extern __far BYTE LAB_3e74b[];
 extern __far BYTE LAB_3e75c[];
+extern Item * volatile TreasureItems;
 
 /*
  * TakeItemsMenu   [$3e44c, original module m3e44c]
- * called from: FUN_3e4d4
+ * called from: PickUpItems
  */
 void TakeItemsMenu(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
 
@@ -29,7 +29,7 @@ void TakeItemsMenu(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
   UBYTE local_5;
   
   local_5 = 1;
-  for (p3_00 = DAT_76c4c; p7 = DAT_76c4c, p3_00 != (Item *)0x0; p3_00 = p3_00->next) {
+  for (p3_00 = TreasureItems; p7 = TreasureItems, p3_00 != (Item *)0x0; p3_00 = p3_00->next) {
     PrintItemName(0,0,p3_00,0,0,0,0);
   }
   MenuInitEntries(1);
@@ -41,10 +41,10 @@ void TakeItemsMenu(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
 }
 
 /*
- * FUN_3e4d4   [$3e4d4, original module m3e44c]
+ * PickUpItems   [$3e4d4, original module m3e44c]
  * called from: TakeMenu
  */
-void FUN_3e4d4(void)
+void PickUpItems(void)
 
 {
     LONG frame_[9];   /* original stack frame: local_11=-$11, local_10=-$10, local_e=-$e, local_9=-$9, local_8=-$8 */
@@ -54,16 +54,16 @@ void FUN_3e4d4(void)
 
   
   (*(Player * *)((UBYTE *)frame_ + 12)) = (Player *)0x0;
-  (*(Item * *)((UBYTE *)frame_ + 6)) = DAT_76c4c;
+  (*(Item * *)((UBYTE *)frame_ + 6)) = TreasureItems;
   (*(UWORD *)((UBYTE *)frame_ + 4)) = 0;
-  FUN_4df80();
+  DrawPlainFrame();
   DAT_757b0 = 1;
   do {
     TakeItemsMenu(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(Item * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
     if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
       bVar1 = false;
-      FUN_3f3a0((*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
-      pIVar3 = DAT_76c4c;
+      AddItemToPlayer((*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
+      pIVar3 = TreasureItems;
       if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
         if (GameMode == '\n') {
           if (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x22) == 0x49) {
@@ -76,7 +76,7 @@ void FUN_3e4d4(void)
           }
         }
         if ((Player *)pIVar3 == (*(Player * *)((UBYTE *)frame_ + 12))) {
-          DAT_76c4c = *(Item **)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x1e);
+          TreasureItems = *(Item **)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x1e);
         }
         else {
           for (; (Player *)pIVar3->next != (*(Player * *)((UBYTE *)frame_ + 12)); pIVar3 = pIVar3->next) {
@@ -85,9 +85,9 @@ void FUN_3e4d4(void)
         }
         *(Item **)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x1e) = (Item *)0x0;
         if ((*(Player * *)((UBYTE *)frame_ + 12)) != (Player *)0x0) {
-          FUN_48a04((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)));
+          FreeItem((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)));
         }
-        if (DAT_76c4c == (Item *)0x0) {
+        if (TreasureItems == (Item *)0x0) {
           bVar1 = true;
         }
       }
@@ -114,7 +114,7 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
   DAT_757b0 = 1;
   bVar1 = false;
   if (*p1 == '\0') {
-    FUN_3e4d4();
+    PickUpItems();
   }
   else if (*p2 == '\0') {
     TakeMoney();
@@ -146,14 +146,14 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
           RedrawScreen();
         }
         else if (bVar2 == 1) {
-          FUN_3e4d4();
+          PickUpItems();
         }
         else if (bVar2 == 2) {
           bVar1 = true;
         }
         else {
           PrintPartyRow(CurrentPlayer,0);
-          FUN_33ad4((UWORD)bVar2);
+          CyclePartyMember((UWORD)bVar2);
           PrintPartyRow(CurrentPlayer,1);
         }
       }
@@ -162,10 +162,10 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
       }
       else {
         PrintPartyRow(CurrentPlayer,0);
-        FUN_33ad4((UWORD)bVar2);
+        CyclePartyMember((UWORD)bVar2);
         PrintPartyRow(CurrentPlayer,1);
       }
-      FUN_3c0d2(p1,p2);
+      TreasureAvailable(p1,p2);
       if (*p2 == '\0') {
         bVar1 = true;
       }

@@ -54,10 +54,10 @@ LONG FUN_58dbc(WORD p1,WORD p2)
 }
 
 /*
- * FUN_58ef2   [$58ef2, original module m58d6a]
- * called from: FUN_59060, FUN_592cc, FUN_5951a
+ * SliderDrawKnob   [$58ef2, original module m58d6a]
+ * called from: SliderDragKnob, SliderHandler, SliderUpdate
  */
-void FUN_58ef2(Gadget *p1,WORD p2,WORD p3)
+void SliderDrawKnob(Gadget *p1,WORD p2,WORD p3)
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, auStack_a=-$a, local_8=-$8, local_6=-$6 */
@@ -116,10 +116,10 @@ void FUN_58ef2(Gadget *p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_59060   [$59060, original module m58d6a]
- * called from: FUN_590c4, FUN_5951a
+ * SliderUpdate   [$59060, original module m58d6a]
+ * called from: SliderArrowRepeat, SliderHandler
  */
-void FUN_59060(Gadget *p1,WORD p2)
+void SliderUpdate(Gadget *p1,WORD p2)
 
 {
   WORD p3;
@@ -136,23 +136,23 @@ void FUN_59060(Gadget *p1,WORD p2)
     *(UWORD *)p1->value = 0;
   }
   if (p2_01 != p2) {
-    p3 = FUN_58e2e(p1,p2_01);
+    p3 = SliderKnobPos(p1,p2_01);
     if (p2 < 0) {
       p2_00 = -1;
     }
     else {
-      p2_00 = FUN_58e2e(p1,p2);
+      p2_00 = SliderKnobPos(p1,p2);
     }
-    FUN_58ef2(p1,p2_00,p3);
+    SliderDrawKnob(p1,p2_00,p3);
   }
   return;
 }
 
 /*
- * FUN_592cc   [$592cc, original module m58d6a]
- * called from: FUN_5951a
+ * SliderDragKnob   [$592cc, original module m58d6a]
+ * called from: SliderHandler
  */
-BYTE FUN_592cc(Gadget *p1,WORD p2)
+BYTE SliderDragKnob(Gadget *p1,WORD p2)
 
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, local_16=-$16, local_14=-$14, local_12=-$12, auStack_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -178,7 +178,7 @@ BYTE FUN_592cc(Gadget *p1,WORD p2)
     VirtualToPixel(0,p1->width + p1->y,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 4)));
     VirtualToPixel(p1->x,0,((UBYTE *)((UBYTE *)frame_ + 8)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 10)));
   }
-  sVar2 = FUN_58e2e(p1,*(WORD *)p1->value);
+  sVar2 = SliderKnobPos(p1,*(WORD *)p1->value);
   sVar4 = sVar2;
   do {
     cVar5 = FUN_56ed0((LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
@@ -193,11 +193,11 @@ BYTE FUN_592cc(Gadget *p1,WORD p2)
       else {
         iVar3 = (*(WORD *)((UBYTE *)frame_ + 0));
       }
-      p2_00 = FUN_55fe2((*(WORD *)((UBYTE *)frame_ + 4)),p2 + iVar3);
-      (*(WORD *)((UBYTE *)frame_ + 10)) = FUN_55ffe((*(WORD *)((UBYTE *)frame_ + 6)),p2_00);
+      p2_00 = MinWord((*(WORD *)((UBYTE *)frame_ + 4)),p2 + iVar3);
+      (*(WORD *)((UBYTE *)frame_ + 10)) = MaxWord((*(WORD *)((UBYTE *)frame_ + 6)),p2_00);
     }
     if ((*(WORD *)((UBYTE *)frame_ + 10)) != sVar4) {
-      FUN_58ef2(p1,sVar4,(*(WORD *)((UBYTE *)frame_ + 10)));
+      SliderDrawKnob(p1,sVar4,(*(WORD *)((UBYTE *)frame_ + 10)));
       sVar4 = (*(WORD *)((UBYTE *)frame_ + 10));
     }
   } while (cVar5 == '\0');
@@ -211,9 +211,9 @@ BYTE FUN_592cc(Gadget *p1,WORD p2)
     if (p1->callback != 0) {
       (*(CODE *)p1->callback)((WORD)((LONG)p1 - (LONG)GadgetTable >> 5),0);
     }
-    sVar4 = FUN_58e2e(p1,*(WORD *)p1->value);
+    sVar4 = SliderKnobPos(p1,*(WORD *)p1->value);
     if (sVar4 != (*(WORD *)((UBYTE *)frame_ + 10))) {
-      FUN_58ef2(p1,(*(WORD *)((UBYTE *)frame_ + 10)),sVar4);
+      SliderDrawKnob(p1,(*(WORD *)((UBYTE *)frame_ + 10)),sVar4);
     }
     cVar5 = 1;
   }
@@ -268,7 +268,7 @@ void MouseButtonEvent(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_59a70   [$59a70, original module m58d6a]
- * called from: FUN_574ba, FUN_59d18, GetMouseClick, GetMousePos, KeyPressed
+ * called from: ErrorBuzz, FUN_59d18, GetMouseClick, GetMousePos, KeyPressed
  */
 void FUN_59a70(void)
 

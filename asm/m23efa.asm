@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xref	_FUN_23efa
-	xref	_FUN_23f46
+	xref	_ParalyzingPoison
 
 	section	text,code
 
 ; _FUN_23efa [$23efa-$23f46] is implemented in C (src/)
 
-; _FUN_23f46 [$23f46-$23f9a] is implemented in C (src/)
+; _ParalyzingPoison [$23f46-$23f9a] is implemented in C (src/)
 _LAB_23f9a:
 	dc.b	'paralyzed by poison',0
 

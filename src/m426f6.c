@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_42714[];
 
 /*
- * FUN_426f6   [$426f6, original module m426f6]
+ * SpellInvisibilityToAnimals   [$426f6, original module m426f6]
  * called from: FUN_44d32
  */
-void FUN_426f6(void)
+void SpellInvisibilityToAnimals(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_42714 /* "is invisible" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42714 /* "is invisible" */);
   return;
 }

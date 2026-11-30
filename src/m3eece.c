@@ -9,10 +9,10 @@ extern __far BYTE LAB_3ef44[];
 extern __far BYTE LAB_3ef45[];
 
 /*
- * FUN_3eece   [$3eece, original module m3eece]
- * called from: FUN_3ef4a
+ * DecodeJournalWord   [$3eece, original module m3eece]
+ * called from: JournalWordCheck
  */
-void FUN_3eece(LONG p1,UBYTE *p2)
+void DecodeJournalWord(LONG p1,UBYTE *p2)
 
 {
   UWORD uVar1;

@@ -4,17 +4,17 @@
 
 	include	"pod.i"
 
-	xref	_FUN_245f0
+	xref	_InvisibleEffect
 	xref	_FUN_2461a
-	xref	_FUN_24654
+	xref	_MirrorImageEffect
 
 	section	text,code
 
-; _FUN_245f0 [$245f0-$2461a] is implemented in C (src/)
+; _InvisibleEffect [$245f0-$2461a] is implemented in C (src/)
 
 ; _FUN_2461a [$2461a-$24654] is implemented in C (src/)
 
-; _FUN_24654 [$24654-$2470c] is implemented in C (src/)
+; _MirrorImageEffect [$24654-$2470c] is implemented in C (src/)
 _LAB_2470c:
 	dc.b	'lost an image',0
 

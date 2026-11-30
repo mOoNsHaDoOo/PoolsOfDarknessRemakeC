@@ -19,10 +19,10 @@
 	xref	_ALV_70594
 	xref	_ALV_705a6
 	xref	_DAT_76ae0
-	xref	_DAT_76c40
+	xref	_PooledMoney
 	xref	_DAT_76c44
 	xref	_DAT_76c48
-	xref	_DAT_76c4c
+	xref	_TreasureItems
 	xref	_DAT_76e96
 	xref	_EclPC
 
@@ -50,7 +50,7 @@ _EclTreasure:
 	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	moveq	#0,d1
 	move.w	d0,d1
-	add.l	d1,_DAT_76c40(a4)
+	add.l	d1,_PooledMoney(a4)
 	move.w	#2,-(sp)
 	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	moveq	#0,d1
@@ -91,7 +91,7 @@ _LAB_2f018:
 	cmpi.b	#$ff,d2
 	bne.w	_LAB_2f040
 	pea	-20(a5)
-	jsr	_ALV_700f0(a4)                     ; far call -> _FUN_21c48
+	jsr	_ALV_700f0(a4)                     ; far call -> _MakeRandomScroll
 	move.w	#$14,-(sp)
 	pea	-44(a5)
 	pea	-20(a5)
@@ -112,13 +112,13 @@ _LAB_2f040:
 _LAB_2f05e:
 	clr.l	-48(a5)
 	clr.b	-49(a5)
-	tst.l	_DAT_76c4c(a4)
+	tst.l	_TreasureItems(a4)
 	bne.w	_LAB_2f094
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
-	pea	_DAT_76c4c(a4)
+	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	lea	-90(a5),a1
 	moveq	#$10,d0
 	lea	10(sp),sp
@@ -128,12 +128,12 @@ _LAB_2f08a:
 	move.w	(a1)+,(a0)+
 	bra.w	_LAB_2f0c6
 _LAB_2f094:
-	movea.l	_DAT_76c4c(a4),a2
+	movea.l	_TreasureItems(a4),a2
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
-	pea	_DAT_76c4c(a4)
+	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	lea	-90(a5),a1
 	moveq	#$10,d0
 	lea	10(sp),sp
@@ -141,7 +141,7 @@ _LAB_2f0b6:
 	move.l	(a1)+,(a0)+
 	dbra	d0,_LAB_2f0b6
 	move.w	(a1)+,(a0)+
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	move.l	a2,42(a0)
 _LAB_2f0c6:
 	addq.b	#1,d3

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_426e6
-	xref	_FUN_426d8
+	xref	_SpellFaerieFire
 
 	section	text,code
 
-; _FUN_426d8 [$426d8-$426e6] is implemented in C (src/)
+; _SpellFaerieFire [$426d8-$426e6] is implemented in C (src/)
 _LAB_426e6:
 	dc.b	'is highlighted',0
 	dc.b	$00

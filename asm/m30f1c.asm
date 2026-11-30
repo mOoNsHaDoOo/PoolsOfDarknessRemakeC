@@ -27,7 +27,7 @@
 
 ;----------------------------------------------------------------------
 ; _ShowCombatStats   [$30fe0]
-; called from: $703ce, _FUN_1e7b2, _FUN_3b170, _ShowCharacterSheet
+; called from: $703ce, _ModifyCharacter, _RollAbilityScores, _ShowCharacterSheet
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ShowCombatStats:
@@ -145,7 +145,7 @@ _LAB_31088:
 	move.w	#$14,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	move.l	a2,-(sp)
-	jsr	_ALV_701e0(a4)                     ; far call -> _FUN_29312
+	jsr	_ALV_701e0(a4)                     ; far call -> _ComputeMovement
 	lea	52(sp),sp
 	moveq	#0,d0
 	move.b	402(a2),d0

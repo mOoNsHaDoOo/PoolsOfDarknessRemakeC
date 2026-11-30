@@ -15,7 +15,7 @@ extern volatile LONG DAT_77d78;
 
 /*
  * FreeBackdrop   [$4bcde, original module m4bcde]
- * called from: FUN_27034
+ * called from: SwitchDisplayMode
  */
 void FreeBackdrop(void)
 
@@ -28,7 +28,7 @@ void FreeBackdrop(void)
 
 /*
  * LoadWallSet   [$4bcf6, original module m4bcde]
- * called from: EclLoadFiles, FUN_36a78
+ * called from: EclLoadFiles, LoadSavedGame
  */
 void LoadWallSet(WORD p1,WORD p2)
 
@@ -43,7 +43,7 @@ void LoadWallSet(WORD p1,WORD p2)
   do {
     uVar1 += 0x30c;
   } while (uVar1 < local_6);
-  FUN_47084(p1 & 0xff,p2 & 0xff);
+  LoadMapIconSet(p1 & 0xff,p2 & 0xff);
   DAT_77433 = 1;
   LoadBackdrop(p1 & 0xff);
   FUN_2cad0();

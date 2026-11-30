@@ -4,17 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_52144
+	xdef	_MakeHuffmanTable
 	xref	_ALV_7088e
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_52144   [$52144]
+; _MakeHuffmanTable   [$52144]
 ; called from: _BuildTextHuffman
 ; stack parameters: 4(sp) ptr, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_52144:
+_MakeHuffmanTable:
 	movem.l	d2-d6/a2-a3,-(sp)
 	movea.l	32(sp),a2
 	moveq	#0,d4

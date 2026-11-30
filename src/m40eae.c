@@ -5,21 +5,21 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_40efa[];
 
 /*
- * FUN_40eae   [$40eae, original module m40eae]
+ * SpellMirrorImage   [$40eae, original module m40eae]
  * called from: FUN_44b98
  */
-void FUN_40eae(void)
+void SpellMirrorImage(void)
 
 {
   WORD sVar1;
   UBYTE bVar2;
   
   sVar1 = RollDice(1,4);
-  bVar2 = FUN_2aad2((UWORD)DAT_758e2,1);
-  FUN_45e88((UWORD)DAT_758e2,(UWORD)(UBYTE)(bVar2 | (UBYTE)(sVar1 << 5)),0,0,0,(LONG)LAB_40efa /* "is duplicated" */);
+  bVar2 = SpellCasterLevel((UWORD)CastingSpell,1);
+  ApplySpellToTargets((UWORD)CastingSpell,(UWORD)(UBYTE)(bVar2 | (UBYTE)(sVar1 << 5)),0,0,0,(LONG)LAB_40efa /* "is duplicated" */);
   return;
 }

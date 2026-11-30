@@ -17,7 +17,7 @@
 	xdef	_EclHorizontalMenu
 	xref	_EclExit
 	xref	_EclApproach
-	xref	_FUN_2e46a
+	xref	_ShowEventPicture
 	xref	_EclInputNumber
 	xref	_EclInputString
 	xref	_EclIf
@@ -67,7 +67,7 @@
 
 ; _EclApproach [$2e420-$2e46a] is implemented in C (src/)
 
-; _FUN_2e46a [$2e46a-$2e53c] is implemented in C (src/)
+; _ShowEventPicture [$2e46a-$2e53c] is implemented in C (src/)
 _LAB_2e53c:
 	dc.b	$50,$49,$43,$00
 
@@ -83,7 +83,7 @@ _EclPicture:
 	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	addq.w	#2,sp
 	move.w	d0,-(sp)
-	jsr	_FUN_2e46a
+	jsr	_ShowEventPicture
 	addq.w	#4,sp
 	rts
 
@@ -317,7 +317,7 @@ _EclSaveTable:
 	moveq	#0,d0
 	move.b	_DAT_76eed(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
+	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
 	move.w	d0,-6(a5)
 	move.w	#3,-(sp)
 	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
@@ -329,7 +329,7 @@ _EclSaveTable:
 	move.w	d0,-(sp)
 	move.w	-8(a5),-(sp)
 	move.w	d2,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
+	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
 	lea	16(sp),sp
 	movem.l	(sp)+,d2
 	unlk	a5
@@ -355,7 +355,7 @@ _EclVerticalMenu:
 	moveq	#0,d0
 	move.b	_DAT_76eec(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
+	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
 	move.w	d0,d5
 	pea	_DAT_76f96(a4)
 	pea	-81(a5)
@@ -372,7 +372,7 @@ _EclVerticalMenu:
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_704e6(a4)                     ; far call -> _FUN_383c8
+	jsr	_ALV_704e6(a4)                     ; far call -> _MenuAlloc
 	move.l	-86(a5),-90(a5)
 	move.b	#1,_DAT_7759f(a4)
 	move.b	#$11,_DAT_76ad4(a4)
@@ -422,15 +422,15 @@ _LAB_2eb48:
 	move.w	#1,-(sp)
 	pea	_LAB_2ebbf(pc)
 	pea	_LAB_2ebbe(pc)
-	jsr	_ALV_700ae(a4)                     ; far call -> _FUN_21312
+	jsr	_ALV_700ae(a4)                     ; far call -> _EclListMenu
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.w	-92(a5),-(sp)
 	move.w	d5,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
+	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
 	pea	-86(a5)
-	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
+	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	move.w	#$16,-(sp)
 	move.w	#$26,-(sp)
 	move.w	#$11,-(sp)
@@ -478,7 +478,7 @@ _LAB_2ebf2:
 	moveq	#0,d0
 	move.b	_DAT_76eec(a4),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _FUN_20714
+	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
 	move.w	d0,d5
 	move.b	_DAT_76eab(a4),d6
 	move.w	#2,-(sp)
@@ -535,7 +535,7 @@ _LAB_2ec76:
 	clr.w	-(sp)
 	pea	-81(a5)
 	pea	_LAB_2ed06(pc)
-	jsr	_ALV_700a8(a4)                     ; far call -> _FUN_2121e
+	jsr	_ALV_700a8(a4)                     ; far call -> _EclHorizontalChoice
 	move.b	d0,d4
 	moveq	#0,d0
 	move.b	d6,d0
@@ -544,7 +544,7 @@ _LAB_2ec76:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.w	d5,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _FUN_20ae0
+	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	lea	26(sp),sp
 	movem.l	(sp)+,d2-d6

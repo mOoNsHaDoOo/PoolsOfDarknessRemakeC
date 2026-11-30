@@ -6,8 +6,8 @@
 
 	xdef	_CallEffectHandler
 	xdef	_FUN_22822
-	xref	_FUN_21c48
-	xref	_FUN_21cda
+	xref	_MakeRandomScroll
+	xref	_EclWriteCharVar
 	xref	_KnockOut
 	xref	_RemoveEffect
 	xref	_FUN_21f76
@@ -15,7 +15,7 @@
 	xref	_TriggerEvent
 	xref	_SavingThrow
 	xref	_RollDice
-	xref	_FUN_22f82
+	xref	_RollDamageDice
 	xref	_AddEffect
 	xref	_DamagePlayer
 	xref	_ApplySpellEffect
@@ -30,20 +30,20 @@
 	xref	_ALV_7073e
 	xref	_ALV_70750
 	xref	_CurrentPlayer
-	xref	_DAT_758e2
+	xref	_CastingSpell
 	xref	_DAT_75e25
-	xref	_DAT_76ad0
-	xref	_DAT_76ad2
+	xref	_DamageAmount
+	xref	_DamageType
 	xref	_DAT_76c53
-	xref	_DAT_77700
+	xref	_EffectHandlers
 	xref	_DAT_77703
 	xref	_DAT_778fc
 
 	section	text,code
 
-; _FUN_21c48 [$21c48-$21cda] is implemented in C (src/)
+; _MakeRandomScroll [$21c48-$21cda] is implemented in C (src/)
 
-; _FUN_21cda [$21cda-$21e04] is implemented in C (src/)
+; _EclWriteCharVar [$21cda-$21e04] is implemented in C (src/)
 	dc.b	$4e,$75
 
 ; _KnockOut [$21e06-$21e98] is implemented in C (src/)
@@ -56,7 +56,7 @@
 
 ;----------------------------------------------------------------------
 ; _CallEffectHandler   [$22124]
-; called from: $70104, _ConfusionEffect, _EffectEventCheck, _FUN_22822, _FUN_248b2, _FUN_31fb6, _FUN_40726, _FUN_40e26 ...
+; called from: $70104, _ApplyItemSpecial, _ConfusionEffect, _DiseaseEffect, _EffectEventCheck, _FUN_22822, _RemoveCurse, _RemoveEffect ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr, 14(sp) byte
 ;----------------------------------------------------------------------
 _CallEffectHandler:
@@ -84,7 +84,7 @@ _LAB_22150:
 	moveq	#0,d0
 	move.b	27(sp),d0
 	asl.l	#2,d0
-	lea	_DAT_77700(a4),a0
+	lea	_EffectHandlers(a4),a0
 	movea.l	0(a0,d0.l),a0
 	jsr	(a0)
 	lea	10(sp),sp
@@ -96,7 +96,7 @@ _LAB_22170:
 
 ;----------------------------------------------------------------------
 ; _FUN_22822   [$22822]
-; called from: $70110, _CombatMove, _FUN_14190, _FUN_40f32, _MonsterMove
+; called from: $70110, _CombatMove, _EndCombatRound, _MonsterMove, _SpellCreateCloud
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_22822:
@@ -116,7 +116,7 @@ _LAB_2283c:
 	pea	-2(a5)
 	move.w	#8,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70750(a4)                     ; far call -> _FUN_4964e
+	jsr	_ALV_70750(a4)                     ; far call -> _ProbeCombatStep
 	tst.b	-11(a5)
 	lea	18(sp),sp
 	beq.w	_LAB_22c5a
@@ -152,7 +152,7 @@ _LAB_228b8:
 	move.b	-11(a5),d0
 	bra.w	_LAB_22c46
 _LAB_228c2:
-	move.b	#$22,_DAT_758e2(a4)
+	move.b	#$22,_CastingSpell(a4)
 	movea.l	8(a5),a0
 	tst.b	90(a0)
 	bne.w	_LAB_22a2a
@@ -222,7 +222,7 @@ _LAB_228c2:
 	move.b	(a0),d0
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _FUN_29a4c
+	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
 	move.l	8(a5),-(sp)
 	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	lea	22(sp),sp
@@ -265,7 +265,7 @@ _LAB_22a26:
 _LAB_22a2a:
 	bra.w	_LAB_22c5a
 _LAB_22a2e:
-	move.b	#$5b,_DAT_758e2(a4)
+	move.b	#$5b,_CastingSpell(a4)
 	movea.l	8(a5),a0
 	tst.b	388(a0)
 	beq.w	_LAB_22c38
@@ -352,12 +352,12 @@ _LAB_22af8:
 _LAB_22b48:
 	bra.w	_LAB_22b90
 _LAB_22b4a:
-	move.w	#$88,_DAT_76ad2(a4)
+	move.w	#$88,_DamageType(a4)
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_22f82
+	jsr	_RollDamageDice
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
@@ -383,13 +383,13 @@ _LAB_22b8e	equ	_LAB_22b8c+2
 _LAB_22b90:
 	bra.w	_LAB_22c5a
 _LAB_22b94:
-	move.b	#$65,_DAT_758e2(a4)
-	move.w	#8,_DAT_76ad2(a4)
-	move.w	#$ff,_DAT_76ad0(a4)
+	move.b	#$65,_CastingSpell(a4)
+	move.w	#8,_DamageType(a4)
+	move.w	#$ff,_DamageAmount(a4)
 	pea	8(a5)
 	move.w	#9,-(sp)
 	jsr	_TriggerEvent
-	tst.w	_DAT_76ad0(a4)
+	tst.w	_DamageAmount(a4)
 	addq.w	#6,sp
 	beq.w	_LAB_22c14
 	movea.l	8(a5),a0
@@ -415,7 +415,7 @@ _LAB_22bde:
 	clr.w	-(sp)
 	move.w	#8,-(sp)
 	move.w	#8,-(sp)
-	jsr	_FUN_22f82
+	jsr	_RollDamageDice
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)
@@ -428,7 +428,7 @@ _LAB_22c16:
 	clr.w	-(sp)
 	move.w	#6,-(sp)
 	move.w	#1,-(sp)
-	jsr	_FUN_22f82
+	jsr	_RollDamageDice
 	addq.w	#4,sp
 	move.w	d0,-(sp)
 	move.l	8(a5),-(sp)

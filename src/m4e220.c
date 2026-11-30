@@ -14,30 +14,30 @@ extern __far BYTE LAB_4e5b4[];
 extern __far BYTE LAB_4e672[];
 
 /*
- * FUN_4e220   [$4e220, original module m4e220]
- * called from: FUN_273d8
+ * InitSystem   [$4e220, original module m4e220]
+ * called from: GameMain
  */
-void FUN_4e220(WORD p1,UBYTE *p2,WORD p3,WORD p4)
+void InitSystem(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
   ResumeDisplay();
-  FUN_4ef9e();
+  InitMusic();
   StartInput();
   OpenTimer();
   OpenConsole();
   FUN_4e436();
   SetTextColour(0xf);
   InitBlockMemory(p3,p4);
-  FUN_51952();
-  FUN_4fd7e();
+  InitLibrarySignatures();
+  InitTileLibrary();
   return;
 }
 
 /*
- * FUN_4e29c   [$4e29c, original module m4e220]
- * called from: FUN_307cc, FUN_38cec, FUN_4e2f2, FUN_4e304, FUN_57542, FUN_575e0, FUN_57648, LoadFromDisk ...
+ * InputPending   [$4e29c, original module m4e220]
+ * called from: LoadFromDisk, PlaySampleAtRate, PlaySampleRepeat, PlaySampleTimes, ShowError, WaitForInput, WaitInputOrTicks, WaitKeyTimeout ...
  */
-BYTE FUN_4e29c(void)
+BYTE InputPending(void)
 
 {
   BYTE cVar1;
@@ -51,10 +51,10 @@ BYTE FUN_4e29c(void)
 }
 
 /*
- * FUN_4e2be   [$4e2be, original module m4e220]
- * called from: FUN_307cc, FUN_489d2, FUN_4e2f2, FUN_4e340, FUN_4ed8a, LoadFromDisk, ShowError
+ * FlushInput   [$4e2be, original module m4e220]
+ * called from: FlushKeyboard, LoadFromDisk, MessageAskYesNo, ShowError, WaitForInput, WaitKeyTimeout, WaitTicks
  */
-void FUN_4e2be(void)
+void FlushInput(void)
 
 {
     LONG frame_[6];   /* original stack frame: auStack_8=-$8, auStack_6=-$6 */
@@ -73,77 +73,77 @@ void FUN_4e2be(void)
 }
 
 /*
- * FUN_4e2f2   [$4e2f2, original module m4e220]
- * called from: FUN_2d49e, FUN_4ed36, TryLoadFile
+ * WaitForInput   [$4e2f2, original module m4e220]
+ * called from: FUN_2d49e, PrintMessageWait, TryLoadFile
  */
-void FUN_4e2f2(void)
+void WaitForInput(void)
 
 {
   BYTE cVar1;
   
-  FUN_4e2be();
+  FlushInput();
   while( true ) {
-    cVar1 = FUN_4e29c();
+    cVar1 = InputPending();
     if (cVar1 != '\0') break;
-    FUN_4f05e();
+    UpdateMusic();
   }
-  FUN_4e2be();
+  FlushInput();
   return;
 }
 
 /*
- * FUN_4e304   [$4e304, original module m4e220]
+ * WaitInputOrTicks   [$4e304, original module m4e220]
  */
-void FUN_4e304(WORD p1)
+void WaitInputOrTicks(WORD p1)
 
 {
   LONG lVar1;
   BYTE cVar3;
   LONG lVar2;
   
-  lVar1 = FUN_54424();
-  while ((cVar3 = FUN_4e29c(), cVar3 == '\0' &&
-         ((p1 * 7 == 0 || (lVar2 = FUN_54424(), lVar2 < lVar1 + p1 * 7))))) {
-    cVar3 = FUN_4f008();
+  lVar1 = GetTicks();
+  while ((cVar3 = InputPending(), cVar3 == '\0' &&
+         ((p1 * 7 == 0 || (lVar2 = GetTicks(), lVar2 < lVar1 + p1 * 7))))) {
+    cVar3 = MusicVoicesActive();
     if (cVar3 != '\0') {
-      FUN_4f05e();
+      UpdateMusic();
     }
   }
   return;
 }
 
 /*
- * FUN_4e376   [$4e376, original module m4e220]
- * called from: FUN_4e6aa, FUN_4ea98, FUN_4ed36, FUN_4ed8a, LoadFromDisk, TryLoadFile
+ * Beep   [$4e376, original module m4e220]
+ * called from: InputNumber, InputString, LoadFromDisk, MessageAskYesNo, PrintMessageWait, TryLoadFile
  */
-void FUN_4e376(void)
+void Beep(void)
 
 {
   LONG lVar1;
   LONG lVar2;
   
-  lVar1 = FUN_54424();
-  FUN_4f036(0);
+  lVar1 = GetTicks();
+  SetMusicEnabled(0);
   SoundTone(2,0x12d,0x7f);
   while( true ) {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
     if (lVar1 + 5 <= lVar2) break;
-    FUN_4f05e();
+    UpdateMusic();
   }
   SoundTone(2,0,0);
   while( true ) {
-    lVar2 = FUN_54424();
+    lVar2 = GetTicks();
     if (lVar1 + 6 <= lVar2) break;
-    FUN_4f05e();
+    UpdateMusic();
   }
-  FUN_4f036(1);
+  SetMusicEnabled(1);
   return;
 }
 
 /*
- * FUN_4e3da   [$4e3da, original module m4e220]
+ * DirectionFromDelta   [$4e3da, original module m4e220]
  */
-LONG FUN_4e3da(WORD p1,WORD p2,WORD p3,WORD p4)
+LONG DirectionFromDelta(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   LONG lVar1;
@@ -184,18 +184,18 @@ LONG FUN_4e3da(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_4e436   [$4e436, original module m4e220]
- * called from: FUN_4e220
+ * called from: InitSystem
  */
 void FUN_4e436(void)
 
 {
-  DAT_77d94 = FUN_544da();
+  DAT_77d94 = TimerSeed();
   return;
 }
 
 /*
  * FUN_4e440   [$4e440, original module m4e220]
- * called from: FUN_4e276
+ * called from: ShutdownSystem
  */
 void FUN_4e440(void)
 
@@ -204,10 +204,10 @@ void FUN_4e440(void)
 }
 
 /*
- * FUN_4e494   [$4e494, original module m4e220]
- * called from: FUN_2d53c, FUN_2f7ec, OpenDisplay, PlayTitleIntro
+ * FillScreenColour   [$4e494, original module m4e220]
+ * called from: FUN_2d53c, OpenDisplay, PlayFinale, PlayTitleIntro
  */
-void FUN_4e494(WORD p1)
+void FillScreenColour(WORD p1)
 
 {
   WORD p4;
@@ -232,7 +232,7 @@ void FUN_4e4b2(WORD p1,WORD p2)
 
 /*
  * SetTextColour   [$4e4c6, original module m4e220]
- * called from: FUN_4e220, FUN_4e52e, PrintAtColour, ShowError
+ * called from: FUN_4e52e, InitSystem, PrintAtColour, ShowError
  */
 void SetTextColour(WORD p1)
 
@@ -288,7 +288,7 @@ void FUN_4e52e(WORD p1,WORD p2)
 
 /*
  * PrintAtColour   [$4e58c, original module m4e220]
- * called from: DrawGadgetFrame, FUN_1d248, FUN_1f640, FUN_2cd42, FUN_2d8a0, FUN_37f40, FUN_4e6aa, FUN_4ec0c ...
+ * called from: DrawCreationLabels, DrawGadgetFrame, DrawIconEditor, DumpResourceGroups, FUN_2cd42, FUN_37f40, GadgetHandler1, GadgetHandler6 ...
  */
 void PrintAtColour(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
@@ -303,7 +303,7 @@ void PrintAtColour(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
 /*
  * ShowError   [$4e5b8, original module m4e220]
- * called from: AddUiGadget, CheckResourceId, FUN_27724, FUN_3da52, FUN_3fa6c, FUN_4e67c, FUN_4f100, FUN_4f354 ...
+ * called from: AddUiGadget, AllocDBBuffer, AssertFailed, CheckResourceId, DumpResourceGroups, EnsureFarMemory, FUN_27724, FUN_3fa6c ...
  */
 void ShowError(LONG p1,...)
 
@@ -319,17 +319,17 @@ void ShowError(LONG p1,...)
   SetTextColour(0xf0);
   SetTextPos(0x1fa0,8000);
   PrintFormatted((LONG)LAB_4e672 /* "Error: %r" */,p1,&uStack00000008);
-  FUN_574ba();
-  FUN_4e2be();
+  ErrorBuzz();
+  FlushInput();
   do {
-    cVar3 = FUN_4e29c();
+    cVar3 = InputPending();
   } while (cVar3 == '\0');
   cVar3 = KeyPressed();
   if ((cVar3 != '\0') && (sVar1 = GetKey(), sVar1 == 0x71)) {
-    FUN_4e276();
+    ShutdownSystem();
     FUN_5ab88(1);
   }
-  FUN_4e2be();
+  FlushInput();
   SetTextColour(0xf);
   FillRect(0x1fa0,8000,0x1fa4,0x1fe0,0);
   SelectDrawBuffer((WORD)cVar2);

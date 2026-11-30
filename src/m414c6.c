@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_757f2;
+extern Player * volatile FirstSpellTarget;
 
 /*
- * FUN_414c6   [$414c6, original module m414c6]
+ * SpellCureDisease   [$414c6, original module m414c6]
  * called from: FUN_44b98, FUN_44d32
  */
-void FUN_414c6(void)
+void SpellCureDisease(void)
 
 {
   BYTE cVar1;
   
   cVar1 = FUN_412e0();
   if (cVar1 != '\0') {
-    PlayerMessage(DAT_757f2,"is cured",10,0);
+    PlayerMessage(FirstSpellTarget,"is cured",10,0);
   }
   return;
 }

@@ -50,7 +50,7 @@ void CombatantTurn(Player *p1)
   SetCombatantFrame(p1,2,1);
   RecalcStats(p1);
   DAT_75e26 = 1;
-  FUN_29122(p1);
+  ShowCombatantPanel(p1);
   TriggerEvent(0xf,(UBYTE *)&p1);
   if (p1->turn->spell == 0) {
     TriggerEvent(0x15,(UBYTE *)&p1);
@@ -105,7 +105,7 @@ void PlayerCombatTurn(Player *p1)
           case 4:
             DAT_757b0 = 2;
             DropItemToVault((LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
-            FUN_18a0c(p1);
+            ComputeAttacksThisRound(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
               CenterViewOnCursor();
             }
@@ -128,7 +128,7 @@ void PlayerCombatTurn(Player *p1)
             CombatQuick(p1);
             ClearStatusLine();
             FUN_489ce();
-            FUN_3d7d0(200);
+            WaitMillis(200);
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
             FleeInPanic(p1);
             break;
@@ -151,7 +151,7 @@ void PlayerCombatTurn(Player *p1)
             break;
           case 0x12:
             CharacterViewMenu(&(*(BYTE *)((UBYTE *)frame_ + 10)));
-            FUN_18a0c(p1);
+            ComputeAttacksThisRound(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
               CenterViewOnCursor();
             }
@@ -172,7 +172,7 @@ L_13e66:
           CombatQuick(pPVar4);
         }
         ClearStatusLine();
-        FUN_3d7d0(200);
+        WaitMillis(200);
         (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
       }
       else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0xd) {
@@ -187,7 +187,7 @@ L_13e66:
       else {
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x11) goto L_13e66;
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x18) {
-          cVar2 = FUN_1b3b4();
+          cVar2 = GodsIntervene();
           if (cVar2 == '\0') {
             ShowStatus((LONG)LAB_13f5a /* "That doesn't work" */);
           }
@@ -212,7 +212,7 @@ L_13e66:
       if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
         SetCombatantFrame(p1,2,1);
         DAT_75e26 = 1;
-        FUN_29122(p1);
+        ShowCombatantPanel(p1);
       }
     }
   }

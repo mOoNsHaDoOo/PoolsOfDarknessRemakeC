@@ -9,7 +9,7 @@ extern volatile LONG DAT_74e28;
 
 /*
  * FUN_35270   [$35270, original module m35270]
- * called from: FUN_352d8
+ * called from: ScanCharacterFiles
  */
 LONG FUN_35270(WORD p1)
 
@@ -31,7 +31,7 @@ LONG FUN_35270(WORD p1)
 
 /*
  * FUN_352b6   [$352b6, original module m35270]
- * called from: FUN_352d8
+ * called from: ScanCharacterFiles
  */
 WORD FUN_352b6(WORD p1)
 

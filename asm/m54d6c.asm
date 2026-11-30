@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_54dd4
+	xdef	_GamePortPoll
 	xdef	_OpenGamePort
 	xref	_StopMusicTask
-	xref	_FUN_54da4
-	xref	_FUN_54e34
-	xref	_FUN_54ff0
+	xref	_GamePortQueueRead
+	xref	_CloseGamePort
+	xref	_JoystickButton
 	xref	_KeyPressed
 	xref	_GetKey
 	xref	_CreatePort
@@ -33,14 +33,14 @@
 
 ; _StopMusicTask [$54d6c-$54da4] is implemented in C (src/)
 
-; _FUN_54da4 [$54da4-$54dd4] is implemented in C (src/)
+; _GamePortQueueRead [$54da4-$54dd4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_54dd4   [$54dd4]
-; called from: _FUN_54dd4, _FUN_54ff0, _FUN_55018, _FUN_55064
+; _GamePortPoll   [$54dd4]
+; called from: _GamePortPoll, _JoystickButton, _JoystickDelta, _JoystickDirection
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_54dd4:
+_GamePortPoll:
 	movea.l	_DAT_755d6(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_GetMsg
@@ -69,12 +69,12 @@ _LAB_54e0a:
 	add.l	d1,d0
 	lea	_DAT_73e13(a4),a0
 	move.b	0(a0,d0.l),_DAT_755be(a4)
-	jsr	_FUN_54da4
-	bra.w	_FUN_54dd4
+	jsr	_GamePortQueueRead
+	bra.w	_GamePortPoll
 _LAB_54e32:
 	rts
 
-; _FUN_54e34 [$54e34-$54ea6] is implemented in C (src/)
+; _CloseGamePort [$54e34-$54ea6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _OpenGamePort   [$54ea6]
@@ -152,14 +152,14 @@ _LAB_54f36:
 	move.w	#1,-2(a5)
 	move.l	_DAT_755d6(a4),-(sp)
 	jsr	_DoIO
-	jsr	_FUN_54da4
+	jsr	_GamePortQueueRead
 	move.b	#1,_DAT_73e12(a4)
 	addq.w	#8,sp
 _LAB_54fb8:
 	jsr	_KeyPressed
 	tst.b	d0
 	bne.w	_LAB_54fd0
-	jsr	_FUN_54ff0
+	jsr	_JoystickButton
 	tst.b	d0
 	beq.w	_LAB_54fce
 	moveq	#1,d0
@@ -168,7 +168,7 @@ _LAB_54fce:
 	bra.w	_LAB_54fb8
 _LAB_54fd0:
 	jsr	_GetKey
-	jsr	_FUN_54e34
+	jsr	_CloseGamePort
 	moveq	#0,d0
 	bra.w	_LAB_54ed6
 _LAB_54fe0:

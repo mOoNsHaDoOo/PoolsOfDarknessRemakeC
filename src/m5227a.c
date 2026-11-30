@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_77ee4;
-extern volatile ULONG DAT_77ee6;
-extern volatile ULONG DAT_77ef6;
 extern __far BYTE LAB_525a8[];
 extern __far BYTE LAB_525c3[];
+extern volatile ULONG LibConverters;
+extern volatile WORD LibSignatureCount;
+extern volatile ULONG LibSignatures;
 
 /*
  * UnpackLZBlock   [$5227a, original module m5227a]
@@ -25,10 +25,10 @@ LONG UnpackLZBlock(LONG p1,LONG p2,WORD p3)
 }
 
 /*
- * FUN_523f0   [$523f0, original module m5227a]
- * called from: FUN_51952, FUN_519c2
+ * GlibConvert   [$523f0, original module m5227a]
+ * called from: InitLibrarySignatures, ReadGlibIntoGroup
  */
-LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
+LONG GlibConvert(WORD p1,LONG p2,Item *p3)
 
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, local_14=-$14, local_10=-$10, local_c=-$c, local_a=-$a, local_9=-$9, local_8=-$8 */
@@ -58,11 +58,11 @@ LONG FUN_523f0(WORD p1,LONG p2,Item *p3)
     (*(Item * *)((UBYTE *)frame_ + 8)) = (Item *)((*(Item * *)((UBYTE *)frame_ + 8))->name + 1);
   }
   if (((*(LONG *)((UBYTE *)frame_ + 4)) == 0x474c4942) && ((*(Item * *)((UBYTE *)frame_ + 8)) == p3)) {
-    for (iVar5 = 0; ((&DAT_77ee6)[iVar5] != (*(LONG *)((UBYTE *)frame_ + 16)) && (iVar5 < DAT_77ee4)); iVar5 = iVar5 + 1
+    for (iVar5 = 0; ((&LibSignatures)[iVar5] != (*(LONG *)((UBYTE *)frame_ + 16)) && (iVar5 < LibSignatureCount)); iVar5 = iVar5 + 1
         ) {
     }
-    if (iVar5 < DAT_77ee4) {
-      pcVar1 = (CODE *)(&DAT_77ef6)[iVar5];
+    if (iVar5 < LibSignatureCount) {
+      pcVar1 = (CODE *)(&LibConverters)[iVar5];
       puVar6 += 0x10;
       MoveMem(puVar6,(UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),4);
       lVar2 = 0;

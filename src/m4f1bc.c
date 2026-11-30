@@ -9,14 +9,14 @@ extern volatile LONG DAT_75092;
 extern __far BYTE LAB_4f22a[];
 
 /*
- * FUN_4f206   [$4f206, original module m4f1bc]
+ * AllocMusicBuffer   [$4f206, original module m4f1bc]
  */
-void FUN_4f206(WORD p1)
+void AllocMusicBuffer(WORD p1)
 
 {
   DAT_75092 = FUN_55b54(p1);
   if (DAT_75092 == 0) {
-    FUN_55bee((LONG)LAB_4f22a /* "Insufficient memory in MLoad\n" */);
+    ConsolePrintf((LONG)LAB_4f22a /* "Insufficient memory in MLoad\n" */);
     FUN_5ab88(1);
   }
   return;

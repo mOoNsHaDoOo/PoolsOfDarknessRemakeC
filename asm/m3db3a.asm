@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3dd32
-	xdef	_FUN_3dea2
-	xdef	_FUN_3e296
-	xref	_FUN_3db3a
-	xref	_FUN_3db74
+	xdef	_CollectMonsterLoot
+	xdef	_AwardExperience
+	xdef	_ShowCombatResults
+	xref	_ShowBigPic
+	xref	_FreeBigPic
 	xref	_FUN_3db86
-	xref	_FUN_3db88
-	xref	_FUN_3dfea
+	xref	_StackTreasureItem
+	xref	_CheckCombatOutcome
 	xref	_ALV_702be
 	xref	_ALV_7036c
 	xref	_ALV_7051c
@@ -35,10 +35,10 @@
 	xref	_PartyList
 	xref	_GameVars
 	xref	_DAT_76954
-	xref	_DAT_76c40
+	xref	_PooledMoney
 	xref	_DAT_76c44
 	xref	_DAT_76c48
-	xref	_DAT_76c4c
+	xref	_TreasureItems
 	xref	_DAT_779d3
 	xref	_DAT_77a0b
 	xref	_DAT_77a10
@@ -48,20 +48,20 @@
 
 	section	text,code
 
-; _FUN_3db3a [$3db3a-$3db74] is implemented in C (src/)
+; _ShowBigPic [$3db3a-$3db74] is implemented in C (src/)
 
-; _FUN_3db74 [$3db74-$3db86] is implemented in C (src/)
+; _FreeBigPic [$3db74-$3db86] is implemented in C (src/)
 
 ; _FUN_3db86 [$3db86-$3db88] is implemented in C (src/)
 
-; _FUN_3db88 [$3db88-$3dd32] is implemented in C (src/)
+; _StackTreasureItem [$3db88-$3dd32] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3dd32   [$3dd32]
-; called from: _FUN_3dfea
+; _CollectMonsterLoot   [$3dd32]
+; called from: _CheckCombatOutcome
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_3dd32:
+_CollectMonsterLoot:
 	movem.l	d2-d5/a2-a3,-(sp)
 	moveq	#0,d4
 	movea.l	_PartyList(a4),a3
@@ -90,7 +90,7 @@ _LAB_3dd86:
 	ext.l	d0
 	asl.l	#2,d0
 	movea.l	d0,a0
-	lea	_DAT_76c40(a4),a1
+	lea	_PooledMoney(a4),a1
 	adda.l	a1,a0
 	move.b	d3,d0
 	ext.w	d0
@@ -113,20 +113,20 @@ _LAB_3dda8:
 	beq.w	_LAB_3de0a
 	cmpi.b	#$69,46(a2)
 	beq.w	_LAB_3de0a
-	move.l	_DAT_76c4c(a4),d2
-	move.l	a2,_DAT_76c4c(a4)
+	move.l	_TreasureItems(a4),d2
+	move.l	a2,_TreasureItems(a4)
 _LAB_3ddd6:
 	addq.b	#1,d5
 	clr.b	53(a2)
 	tst.l	42(a2)
 	beq.w	_LAB_3de02
-	movea.l	_DAT_76c4c(a4),a0
+	movea.l	_TreasureItems(a4),a0
 	tst.b	58(a0)
 	bls.w	_LAB_3ddfc
 	tst.b	54(a2)
 	beq.w	_LAB_3ddfc
-	move.l	_DAT_76c4c(a4),-(sp)
-	jsr	_FUN_3db88
+	move.l	_TreasureItems(a4),-(sp)
+	jsr	_StackTreasureItem
 	addq.w	#4,sp
 _LAB_3ddfc:
 	movea.l	42(a2),a2
@@ -138,7 +138,7 @@ _LAB_3de0a:
 	movea.l	(a3),a3
 	bra.w	_LAB_3dd3e
 _LAB_3de10:
-	move.l	_DAT_76c40(a4),d0
+	move.l	_PooledMoney(a4),d0
 	add.l	d0,d0
 	add.l	d0,d4
 	move.l	_DAT_76c44(a4),d0
@@ -149,7 +149,7 @@ _LAB_3de10:
 	move.l	#$898,d1
 	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
 	add.l	d0,d4
-	move.l	_DAT_76c4c(a4),d2
+	move.l	_TreasureItems(a4),d2
 _LAB_3de3c:
 	tst.l	d2
 	beq.w	_LAB_3de66
@@ -191,11 +191,11 @@ _LAB_3de7a:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3dea2   [$3dea2]
-; called from: _FUN_3dfea
+; _AwardExperience   [$3dea2]
+; called from: _CheckCombatOutcome
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_3dea2:
+_AwardExperience:
 	movem.l	d2-d3/a2,-(sp)
 	move.l	16(sp),d2
 	movea.l	_GameVars(a4),a0
@@ -325,7 +325,7 @@ _LAB_3dfce:
 	lea	68(a2),a0
 	add.l	d3,(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _FUN_2b4d8
+	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
 	move.b	d0,203(a2)
 	addq.w	#4,sp
 _LAB_3dfe0:
@@ -334,18 +334,18 @@ _LAB_3dfe0:
 _LAB_3dfe6:
 	bra.w	_LAB_3deb4
 
-; _FUN_3dfea [$3dfea-$3e296] is implemented in C (src/)
+; _CheckCombatOutcome [$3dfea-$3e296] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3e296   [$3e296]
-; called from: _FUN_3ead2
+; _ShowCombatResults   [$3e296]
+; called from: _EndCombat
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_3e296:
+_ShowCombatResults:
 	link.w	a5,#$ffa0
 	movem.l	d2/a2,-(sp)
 	move.l	8(a5),d2
-	jsr	_ALV_70822(a4)                     ; far call -> _FUN_4df80
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	tst.b	_DAT_77b21(a4)
 	beq.w	_LAB_3e34c
 	tst.b	_DAT_77b22(a4)
@@ -357,7 +357,7 @@ _FUN_3e296:
 	move.w	#1,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	moveq	#0,d2
-	move.l	_DAT_76c4c(a4),-96(a5)
+	move.l	_TreasureItems(a4),-96(a5)
 	lea	12(sp),sp
 _LAB_3e2d6:
 	tst.l	-96(a5)
@@ -365,13 +365,13 @@ _LAB_3e2d6:
 	movea.l	-96(a5),a0
 	movea.l	42(a0),a2
 	pea	-96(a5)
-	jsr	_ALV_706f0(a4)                     ; far call -> _FUN_48a04
+	jsr	_ALV_706f0(a4)                     ; far call -> _FreeItem
 	move.l	a2,-96(a5)
 	addq.w	#4,sp
 	bra.w	_LAB_3e2d6
 _LAB_3e2f4:
 	move.w	#$c,-(sp)
-	pea	_DAT_76c40(a4)
+	pea	_PooledMoney(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	addq.w	#6,sp
 	bra.w	_LAB_3e34c
@@ -433,7 +433,7 @@ _LAB_3e3b4:
 	clr.b	_DAT_77b23(a4)
 	pea	_DAT_77b23(a4)
 	pea	_DAT_779d3(a4)
-	jsr	_ALV_70552(a4)                     ; far call -> _FUN_3c0d2
+	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	tst.b	_DAT_77b21(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_3e412

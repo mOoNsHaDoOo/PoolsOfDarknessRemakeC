@@ -14,10 +14,10 @@ extern __far BYTE LAB_2c378[];
 extern __far BYTE LAB_2c37f[];
 
 /*
- * FUN_2c2f0   [$2c2f0, original module m2c2f0]
+ * LoadFrameLibrary   [$2c2f0, original module m2c2f0]
  * called from: LoadFrame
  */
-void FUN_2c2f0(WORD p1,UBYTE *p2,WORD p3,WORD p4)
+void LoadFrameLibrary(WORD p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;
@@ -26,7 +26,7 @@ void FUN_2c2f0(WORD p1,UBYTE *p2,WORD p3,WORD p4)
   
   FormatTo((LONG)auStack_a2,(LONG)LAB_2c378 /* "%s.tlb" */,p2);
   FormatTo((LONG)auStack_53,(LONG)LAB_2c37f /* "%s%d" */,(LONG)p2,p3);
-  cVar1 = FUN_50d58((LONG)auStack_53,p4);
+  cVar1 = SetupResourceGroup((LONG)auStack_53,p4);
   if (cVar1 == '\0') {
     DAT_74d7e = auStack_53;
     DAT_74d86 = p3;

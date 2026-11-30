@@ -6,11 +6,11 @@
 
 	xdef	_LAB_3b7f4
 	xdef	_LAB_3b7f7
-	xref	_FUN_3b63e
+	xref	_InputAmount
 
 	section	text,code
 
-; _FUN_3b63e [$3b63e-$3b7f4] is implemented in C (src/)
+; _InputAmount [$3b63e-$3b7f4] is implemented in C (src/)
 _LAB_3b7f4:
 	dc.b	$25,$6c,$00
 _LAB_3b7f7:

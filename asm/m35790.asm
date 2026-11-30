@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_LAB_357da
-	xdef	_FUN_357de
-	xref	_FUN_35790
+	xdef	_ReadCharacterFile
+	xref	_DeleteCharacterFile
 	xref	_ALV_70384
 	xref	_ALV_703ea
 	xref	_ALV_70594
@@ -21,16 +21,16 @@
 
 	section	text,code
 
-; _FUN_35790 [$35790-$357da] is implemented in C (src/)
+; _DeleteCharacterFile [$35790-$357da] is implemented in C (src/)
 _LAB_357da:
 	dc.b	$70,$63,$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_357de   [$357de]
-; called from: _FUN_35b86, _FUN_368dc
+; _ReadCharacterFile   [$357de]
+; called from: _LoadPcCharacter, _ReadSaveGame
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_357de:
+_ReadCharacterFile:
 	link.w	a5,#$ffb6
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	8(a5),d6

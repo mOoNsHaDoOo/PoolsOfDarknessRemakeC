@@ -5,7 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_7235e;
 extern volatile BYTE DAT_72360;
 extern volatile WORD DAT_72366;
 extern UBYTE * volatile DAT_731ba;
@@ -18,6 +17,7 @@ extern volatile BYTE DAT_77922;
 extern volatile WORD DAT_77930;
 extern volatile WORD DAT_77932;
 extern volatile UBYTE MenuEntries;
+extern volatile WORD MenuMode;
 
 /*
  * WaitContinue   [$39666, original module m38cec_1]
@@ -33,22 +33,22 @@ BYTE WaitContinue(LONG p1,UBYTE *p2,WORD p3,WORD p4)
   cVar2 = (BYTE)p4;
   DAT_77930 = 0x1f50;
   DAT_77932 = 0x1f84;
-  sVar1 = FUN_56a0e(p2,DAT_731ba);
+  sVar1 = StringsEqualNoCase(p2,DAT_731ba);
   if (sVar1 == 0) {
-    if ((DAT_7235e != 0xc) && (DAT_7235e != 0xd)) {
-      FUN_3909a(2);
+    if ((MenuMode != 0xc) && (MenuMode != 0xd)) {
+      SetMenuMode(2);
     }
-    sVar1 = FUN_38a84((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+    sVar1 = PrepareMenuBar((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
     FUN_38b72(sVar1);
     FUN_3896e(DAT_77930,DAT_77932);
-    cVar2 = FUN_38e8e((WORD)cVar2,auStack_54);
+    cVar2 = WaitMenuChoice((WORD)cVar2,auStack_54);
   }
   else {
     FUN_38b72(1);
-    FUN_3909a(2);
-    FUN_38300();
+    SetMenuMode(2);
+    ShowPressReturn();
     FUN_3896e(DAT_77930,DAT_77932);
-    FUN_38e8e((WORD)cVar2,(UBYTE *)0x0);
+    WaitMenuChoice((WORD)cVar2,(UBYTE *)0x0);
     DAT_757c6 = 0;
     cVar2 = '\r';
   }
@@ -68,20 +68,20 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
   
   DAT_77930 = 0x1f50;
   DAT_77932 = 0x1f84;
-  FUN_3909a(1);
-  p1_00 = FUN_38a84(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  SetMenuMode(1);
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   FUN_38b72(p1_00);
   FUN_3896e(DAT_77930,DAT_77932);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }
-  cVar1 = FUN_38e8e((WORD)(BYTE)p4,auStack_54);
+  cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
 
 /*
  * ListMenu   [$39b60, original module m38cec_1]
- * called from: AddCharacterMenu, ChooseCoinType, DropItemToVault, FUN_10ef6, FUN_21312, FUN_283de, FUN_450f2, FUN_4ca76 ...
+ * called from: AddCharacterMenu, ChooseCoinType, DeleteCharacterMenu, DropItemToVault, DualClassMenu, EclListMenu, ShopBuyMenu, ShowPartySpellEffects ...
  */
 BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
              UBYTE *p10,UBYTE *p11,UBYTE *p12)
@@ -100,9 +100,9 @@ BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,
     cVar2 = 0x1b;
   }
   else {
-    p1_00 = FUN_38a84(p2,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
-    sVar1 = FUN_55fe2(*(WORD *)p11,DAT_72366);
-    (*(WORD *)((UBYTE *)frame_ + 92)) = FUN_55ffe(0,sVar1);
+    p1_00 = PrepareMenuBar(p2,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+    sVar1 = MinWord(*(WORD *)p11,DAT_72366);
+    (*(WORD *)((UBYTE *)frame_ + 92)) = MaxWord(0,sVar1);
     DAT_74e34 = p7;
     iVar4 = 0;
     for (; p7 != (UBYTE *)0x0; p7 = *(UBYTE **)(p7 + 0x2a)) {
@@ -144,10 +144,10 @@ BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,
     SetDrawMode(0);
     UpdateScreen();
     p1_01 = &(*(WORD *)((UBYTE *)frame_ + 82));
-    FUN_34d44((UBYTE *)p1_01,(WORD)(BYTE)*p10);
+    ListBoxInit((UBYTE *)p1_01,(WORD)(BYTE)*p10);
     *p10 = 0;
     GadgetMessage(1,0x21,0x40,(WORD)((ULONG)p1_01 >> 0x10));
-    sVar1 = FUN_38cec(0);
+    sVar1 = WaitMenuEvent(0);
     if (DAT_72360 == '\0') {
       EndGadgets();
       if (sVar1 == 0) {

@@ -9,7 +9,7 @@
 	xref	_DrawCombatIcon
 	xref	_FUN_47076
 	xref	_FUN_47082
-	xref	_FUN_47084
+	xref	_LoadMapIconSet
 
 	section	text,code
 
@@ -19,7 +19,7 @@
 
 ; _FUN_47082 [$47082-$47084] is implemented in C (src/)
 
-; _FUN_47084 [$47084-$47140] is implemented in C (src/)
+; _LoadMapIconSet [$47084-$47140] is implemented in C (src/)
 _LAB_47140:
 	dc.b	'8x8DA%d',0
 _LAB_47148:

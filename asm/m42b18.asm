@@ -4,27 +4,27 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_42b18
-	xref	_FUN_45db4
+	xdef	_SpellFumble
+	xref	_SpellDuration
 	xref	_ALV_70102
 	xref	_ALV_70120
 	xref	_ALV_70162
 	xref	_ALV_7024c
-	xref	_DAT_757f2
-	xref	_DAT_76ad2
+	xref	_FirstSpellTarget
+	xref	_DamageType
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_42b18   [$42b18]
+; _SpellFumble   [$42b18]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_42b18:
+_SpellFumble:
 	link.w	a5,#$fffc
 	movem.l	a2,-(sp)
-	movea.l	_DAT_757f2(a4),a2
-	move.w	#$40,_DAT_76ad2(a4)
+	movea.l	_FirstSpellTarget(a4),a2
+	move.w	#$40,_DamageType(a4)
 	clr.w	-(sp)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
@@ -38,7 +38,7 @@ _FUN_42b18:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$56,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$1b,-(sp)
@@ -66,7 +66,7 @@ _LAB_42b88:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	#$56,-(sp)
-	jsr	_FUN_45db4
+	jsr	_SpellDuration
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	#$2a,-(sp)

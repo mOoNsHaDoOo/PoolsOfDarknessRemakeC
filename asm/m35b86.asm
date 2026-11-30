@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_35bf0
-	xref	_FUN_35b86
-	xref	_FUN_35bb6
-	xref	_FUN_35fd8
+	xdef	_ReadImportCharacter
+	xref	_LoadPcCharacter
+	xref	_LoadImportCharacter
+	xref	_ConvertImportCharacter
 	xref	_ALV_70156
 	xref	_ALV_702be
 	xref	_ALV_70384
@@ -23,16 +23,16 @@
 
 	section	text,code
 
-; _FUN_35b86 [$35b86-$35bb6] is implemented in C (src/)
+; _LoadPcCharacter [$35b86-$35bb6] is implemented in C (src/)
 
-; _FUN_35bb6 [$35bb6-$35bf0] is implemented in C (src/)
+; _LoadImportCharacter [$35bb6-$35bf0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_35bf0   [$35bf0]
-; called from: _FUN_35bb6, _FUN_36b78
+; _ReadImportCharacter   [$35bf0]
+; called from: _LoadImportCharacter, _ReadImportParty
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_35bf0:
+_ReadImportCharacter:
 	link.w	a5,#$fe58
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	8(a5),d4
@@ -55,7 +55,7 @@ _LAB_35c22:
 	bne.w	_LAB_35f48
 	move.l	_DAT_74e24(a4),-(sp)
 	pea	-340(a5)
-	jsr	_FUN_35fd8
+	jsr	_ConvertImportCharacter
 	clr.b	-421(a5)
 	clr.b	-422(a5)
 	moveq	#0,d6
@@ -374,11 +374,11 @@ _LAB_35f8a:
 	beq.w	_LAB_35fa0
 	clr.w	-(sp)
 	move.l	_DAT_74e24(a4),-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _FUN_233ac
+	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
 	addq.w	#6,sp
 _LAB_35fa0:
 	move.l	_DAT_74e24(a4),-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _FUN_2b4d8
+	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
 	movea.l	_DAT_74e24(a4),a0
 	move.b	d0,203(a0)
 	addq.w	#4,sp

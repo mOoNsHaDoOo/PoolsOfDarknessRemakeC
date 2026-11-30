@@ -43,70 +43,70 @@
 	xdef	_ALV_70156
 	xdef	_ALV_7015c
 	xdef	_ALV_70162
-	xref	_FUN_10000
+	xref	_StartupCode
 	xref	_FUN_10008
 	xref	_FUN_10010
 	xref	_CampCastMenu
-	xref	_FUN_11398
+	xref	_MoveMemberDown
 	xref	_CampMenu
-	xref	_FUN_129f6
+	xref	_AdvanceTime
 	xref	_TwoDigits
 	xref	_CombatMainLoop
-	xref	_FUN_1b4a4
+	xref	_MoveAimCursorTo
 	xref	_SetCombatControl
 	xref	_MonsterRayAttack
 	xref	_FUN_1c7ec
-	xref	_FUN_1d9a4
-	xref	_FUN_1fc9a
-	xref	_FUN_1fdf2
+	xref	_EditCombatIcon
+	xref	_CreateCharacter
+	xref	_GrantStartingSpells
 	xref	_RedrawView
 	xref	_EclReadOperands
 	xref	_EclEvalOperand
 	xref	_FUN_203ba
-	xref	_FUN_204da
+	xref	_LoadEclProgram
 	xref	_LoadMonster
 	xref	_FUN_20560
 	xref	_LoadSprite
-	xref	_FUN_20714
-	xref	_FUN_20ae0
+	xref	_MakeWord
+	xref	_EclWriteVar
 	xref	_EclReadVar
-	xref	_FUN_20e64
-	xref	_FUN_2121e
-	xref	_FUN_21312
-	xref	_FUN_21386
-	xref	_FUN_21420
-	xref	_FUN_2147e
+	xref	_EclWriteStringVar
+	xref	_EclHorizontalChoice
+	xref	_EclListMenu
+	xref	_SetStringCompareFlags
+	xref	_SetCompareFlags
+	xref	_EclPushReturn
 	xref	_StepPosition
-	xref	_FUN_215bc
-	xref	_FUN_21616
-	xref	_FUN_216a0
+	xref	_RobMoney
+	xref	_RobItems
+	xref	_EclSkipCommand
 	xref	_ShowDamage
 	xref	_UpdateAfterMove
 	xref	_FUN_21a2a
-	xref	_FUN_21c48
+	xref	_MakeRandomScroll
 	xref	_KnockOut
 	xref	_RemoveEffect
 	xref	_CallEffectHandler
 	xref	_TriggerEvent
 	xref	_FUN_22822
-	xref	_FUN_22cee
-	xref	_FUN_22d80
+	xref	_EclAttackHits
+	xref	_AttackRoll
 	xref	_SavingThrow
 	xref	_RollDice
-	xref	_FUN_22f82
+	xref	_RollDamageDice
 	xref	_AddEffect
-	xref	_FUN_23026
-	xref	_FUN_230be
-	xref	_FUN_230fc
+	xref	_LeaveCombat
+	xref	_RemoveInvisibility
+	xref	_DropEffects
 	xref	_CureEffect
-	xref	_FUN_23226
-	xref	_FUN_233ac
+	xref	_StrengthRaises
+	xref	_RecomputeStat
 	xref	_DamagePlayer
 	xref	_ApplySpellEffect
 
 	section	__MERGED,data
 _ALV_70000:
-	jmp	_FUN_10000
+	jmp	_StartupCode
 _ALV_70006:
 	jmp	_FUN_10008
 _ALV_7000c:
@@ -114,17 +114,17 @@ _ALV_7000c:
 _ALV_70012:
 	jmp	_CampCastMenu
 _ALV_70018:
-	jmp	_FUN_11398
+	jmp	_MoveMemberDown
 _ALV_7001e:
 	jmp	_CampMenu
 _ALV_70024:
-	jmp	_FUN_129f6
+	jmp	_AdvanceTime
 _ALV_7002a:
 	jmp	_TwoDigits
 _ALV_70030:
 	jmp	_CombatMainLoop
 _ALV_70036:
-	jmp	_FUN_1b4a4
+	jmp	_MoveAimCursorTo
 _ALV_7003c:
 	jmp	_SetCombatControl
 _ALV_70042:
@@ -132,11 +132,11 @@ _ALV_70042:
 _ALV_70048:
 	jmp	_FUN_1c7ec
 _ALV_7004e:
-	jmp	_FUN_1d9a4
+	jmp	_EditCombatIcon
 _ALV_70054:
-	jmp	_FUN_1fc9a
+	jmp	_CreateCharacter
 _ALV_7005a:
-	jmp	_FUN_1fdf2
+	jmp	_GrantStartingSpells
 _ALV_70060:
 	jmp	_RedrawView
 _ALV_70066:
@@ -146,7 +146,7 @@ _ALV_7006c:
 _ALV_70072:
 	jmp	_FUN_203ba
 _ALV_70078:
-	jmp	_FUN_204da
+	jmp	_LoadEclProgram
 _ALV_7007e:
 	jmp	_LoadMonster
 _ALV_70084:
@@ -154,31 +154,31 @@ _ALV_70084:
 _ALV_7008a:
 	jmp	_LoadSprite
 _ALV_70090:
-	jmp	_FUN_20714
+	jmp	_MakeWord
 _ALV_70096:
-	jmp	_FUN_20ae0
+	jmp	_EclWriteVar
 _ALV_7009c:
 	jmp	_EclReadVar
 _ALV_700a2:
-	jmp	_FUN_20e64
+	jmp	_EclWriteStringVar
 _ALV_700a8:
-	jmp	_FUN_2121e
+	jmp	_EclHorizontalChoice
 _ALV_700ae:
-	jmp	_FUN_21312
+	jmp	_EclListMenu
 _ALV_700b4:
-	jmp	_FUN_21386
+	jmp	_SetStringCompareFlags
 _ALV_700ba:
-	jmp	_FUN_21420
+	jmp	_SetCompareFlags
 _ALV_700c0:
-	jmp	_FUN_2147e
+	jmp	_EclPushReturn
 _ALV_700c6:
 	jmp	_StepPosition
 _ALV_700cc:
-	jmp	_FUN_215bc
+	jmp	_RobMoney
 _ALV_700d2:
-	jmp	_FUN_21616
+	jmp	_RobItems
 _ALV_700d8:
-	jmp	_FUN_216a0
+	jmp	_EclSkipCommand
 _ALV_700de:
 	jmp	_ShowDamage
 _ALV_700e4:
@@ -186,7 +186,7 @@ _ALV_700e4:
 _ALV_700ea:
 	jmp	_FUN_21a2a
 _ALV_700f0:
-	jmp	_FUN_21c48
+	jmp	_MakeRandomScroll
 _ALV_700f6:
 	jmp	_KnockOut
 _ALV_700fc:
@@ -198,29 +198,29 @@ _ALV_70108:
 _ALV_7010e:
 	jmp	_FUN_22822
 _ALV_70114:
-	jmp	_FUN_22cee
+	jmp	_EclAttackHits
 _ALV_7011a:
-	jmp	_FUN_22d80
+	jmp	_AttackRoll
 _ALV_70120:
 	jmp	_SavingThrow
 _ALV_70126:
 	jmp	_RollDice
 _ALV_7012c:
-	jmp	_FUN_22f82
+	jmp	_RollDamageDice
 _ALV_70132:
 	jmp	_AddEffect
 _ALV_70138:
-	jmp	_FUN_23026
+	jmp	_LeaveCombat
 _ALV_7013e:
-	jmp	_FUN_230be
+	jmp	_RemoveInvisibility
 _ALV_70144:
-	jmp	_FUN_230fc
+	jmp	_DropEffects
 _ALV_7014a:
 	jmp	_CureEffect
 _ALV_70150:
-	jmp	_FUN_23226
+	jmp	_StrengthRaises
 _ALV_70156:
-	jmp	_FUN_233ac
+	jmp	_RecomputeStat
 _ALV_7015c:
 	jmp	_DamagePlayer
 _ALV_70162:

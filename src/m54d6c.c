@@ -15,7 +15,7 @@ extern UBYTE * volatile DAT_755e4;
 
 /*
  * StopMusicTask   [$54d6c, original module m54d6c]
- * called from: CloseTimer, FUN_3fcc0
+ * called from: CloseTimer, LoadSounds
  */
 void StopMusicTask(void)
 
@@ -30,10 +30,10 @@ void StopMusicTask(void)
 }
 
 /*
- * FUN_54da4   [$54da4, original module m54d6c]
- * called from: FUN_54dd4, OpenGamePort
+ * GamePortQueueRead   [$54da4, original module m54d6c]
+ * called from: GamePortPoll, OpenGamePort
  */
-void FUN_54da4(void)
+void GamePortQueueRead(void)
 
 {
   *(UWORD *)(DAT_755d6 + 0x1c) = 9;
@@ -44,10 +44,10 @@ void FUN_54da4(void)
 }
 
 /*
- * FUN_54e34   [$54e34, original module m54d6c]
+ * CloseGamePort   [$54e34, original module m54d6c]
  * called from: OpenGamePort
  */
-void FUN_54e34(void)
+void CloseGamePort(void)
 
 {
   UBYTE local_5;

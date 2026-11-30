@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG BigPicture;
 extern volatile UBYTE DAT_76951;
-extern volatile ULONG DAT_77a4a;
 
 /*
- * FUN_3db74   [$3db74, original module m3db3a_1]
- * called from: FUN_27034
+ * FreeBigPic   [$3db74, original module m3db3a_1]
+ * called from: SwitchDisplayMode
  */
-void FUN_3db74(void)
+void FreeBigPic(void)
 
 {
-  FreePicture((UBYTE *)&DAT_77a4a);
+  FreePicture((UBYTE *)&BigPicture);
   DAT_76951 = 0xff;
   return;
 }

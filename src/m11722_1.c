@@ -11,10 +11,10 @@ extern volatile UWORD RestMinutes;
 extern volatile UWORD RestTensOfMinutes;
 
 /*
- * FUN_11d14   [$11d14, original module m11722_1]
- * called from: FUN_12372
+ * ComputeCureTime   [$11d14, original module m11722_1]
+ * called from: CampFixParty
  */
-void FUN_11d14(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5,UBYTE *p6,
+void ComputeCureTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5,UBYTE *p6,
               UBYTE *p7,LONG p8,UBYTE *p9,LONG p10,LONG p11,LONG p12,UBYTE *p13,LONG p14
               ,UBYTE *p15)
 

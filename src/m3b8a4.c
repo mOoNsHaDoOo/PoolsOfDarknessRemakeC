@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG DAT_76c40;
 extern volatile UBYTE DAT_77a3c;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_3bde4[];
 extern Player * volatile PartyList;
+extern volatile ULONG PooledMoney;
 
 /*
- * FUN_3b8a4   [$3b8a4, original module m3b8a4]
+ * PoolPartyMoney   [$3b8a4, original module m3b8a4]
  * called from: ShopMenu, TreasureMenu, VaultMenu
  */
-void FUN_3b8a4(void)
+void PoolPartyMoney(void)
 
 {
   BYTE cVar1;
@@ -25,10 +25,10 @@ void FUN_3b8a4(void)
   for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
     if ((p1->control == 0) || (p1->control == 0xb3)) {
       for (cVar1 = '\0'; cVar1 < 3; cVar1++) {
-        (&DAT_76c40)[(WORD)cVar1] =
+        (&PooledMoney)[(WORD)cVar1] =
              (ULONG)*(UWORD *)((LONG)p1->readied + (LONG)(WORD)cVar1 * 2 + 0x40) +
-             (&DAT_76c40)[(WORD)cVar1];
-        FUN_3b564(p1,*(WORD *)((LONG)p1->readied + (LONG)(WORD)cVar1 * 2 + 0x40));
+             (&PooledMoney)[(WORD)cVar1];
+        SubtractEncumbrance(p1,*(WORD *)((LONG)p1->readied + (LONG)(WORD)cVar1 * 2 + 0x40));
       }
       SetMem((UBYTE *)&p1->platinum,6,0);
     }
@@ -37,10 +37,10 @@ void FUN_3b8a4(void)
 }
 
 /*
- * FUN_3b920   [$3b920, original module m3b8a4]
- * called from: FUN_3b94e
+ * CountPartyMembers   [$3b920, original module m3b8a4]
+ * called from: SharePooledMoney
  */
-BYTE FUN_3b920(void)
+BYTE CountPartyMembers(void)
 
 {
   BYTE cVar1;
@@ -56,40 +56,40 @@ BYTE FUN_3b920(void)
 }
 
 /*
- * FUN_3bcbe   [$3bcbe, original module m3b8a4]
+ * DropMoney   [$3bcbe, original module m3b8a4]
  * called from: ChooseCoinType
  */
-void FUN_3bcbe(Player *p1,LONG p2,WORD p3)
+void DropMoney(Player *p1,LONG p2,WORD p3)
 
 {
   *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) =
        *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) - (WORD)p2;
-  FUN_3b564(p1,(WORD)p2);
+  SubtractEncumbrance(p1,(WORD)p2);
   if (((GameMode == 6) || (GameMode == 1)) || (GameMode == '\n')) {
-    (&DAT_76c40)[(WORD)(BYTE)p3] = p2 + (&DAT_76c40)[(WORD)(BYTE)p3];
+    (&PooledMoney)[(WORD)(BYTE)p3] = p2 + (&PooledMoney)[(WORD)(BYTE)p3];
   }
   return;
 }
 
 /*
- * FUN_3bd34   [$3bd34, original module m3b8a4]
+ * TakePooledMoney   [$3bd34, original module m3b8a4]
  * called from: TakeMoney
  */
-void FUN_3bd34(Player *p1,LONG p2,WORD p3)
+void TakePooledMoney(Player *p1,LONG p2,WORD p3)
 
 {
   BYTE cVar1;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  cVar1 = FUN_3b4f8(p1,p2,auStack_8);
+  cVar1 = WouldBeOverloaded(p1,p2,auStack_8);
   if (cVar1 == '\0') {
-    if ((LONG)(&DAT_76c40)[(WORD)(BYTE)p3] < p2) {
-      p2 = (&DAT_76c40)[(WORD)(BYTE)p3];
+    if ((LONG)(&PooledMoney)[(WORD)(BYTE)p3] < p2) {
+      p2 = (&PooledMoney)[(WORD)(BYTE)p3];
     }
-    (&DAT_76c40)[(WORD)(BYTE)p3] = (&DAT_76c40)[(WORD)(BYTE)p3] - p2;
+    (&PooledMoney)[(WORD)(BYTE)p3] = (&PooledMoney)[(WORD)(BYTE)p3] - p2;
     *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) =
          (WORD)p2 + *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40);
-    FUN_3b57e(p1,(WORD)p2);
+    AddEncumbrance(p1,(WORD)p2);
   }
   else {
     ShowStatus((LONG)LAB_3bde4 /* "Overloaded" */);

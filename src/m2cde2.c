@@ -9,7 +9,7 @@ extern __far BYTE LAB_2d122[];
 
 /*
  * FUN_2d0e4   [$2d0e4, original module m2cde2]
- * called from: FUN_3b3b8, FUN_3b63e
+ * called from: DrawModifyField, InputAmount
  */
 void FUN_2d0e4(WORD p1,WORD p2,WORD p3,WORD p4)
 

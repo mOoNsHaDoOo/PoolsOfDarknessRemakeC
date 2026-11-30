@@ -7,11 +7,11 @@
 	xdef	_LAB_45486
 	xdef	_LAB_45489
 	xdef	_LAB_4548b
-	xref	_FUN_452ee
+	xref	_AddSpellMenuEntry
 
 	section	text,code
 
-; _FUN_452ee [$452ee-$45486] is implemented in C (src/)
+; _AddSpellMenuEntry [$452ee-$45486] is implemented in C (src/)
 _LAB_45486:
 	dc.b	$20,$2a,$00
 _LAB_45489:

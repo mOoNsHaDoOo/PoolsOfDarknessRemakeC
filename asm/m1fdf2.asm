@@ -6,16 +6,16 @@
 
 	xdef	_EclReadOperands
 	xdef	_LAB_20514
-	xref	_FUN_1fdf2
-	xref	_FUN_20054
+	xref	_GrantStartingSpells
+	xref	_GiveStartingEquipment
 	xref	_RedrawView
 	xref	_FUN_20206
 	xref	_EclEvalOperand
 	xref	_FUN_203ba
-	xref	_FUN_204da
-	xref	_FUN_20714
+	xref	_LoadEclProgram
+	xref	_MakeWord
 	xref	_EclReadStringOperand
-	xref	_FUN_2101c
+	xref	_EclReadStringVar
 	xref	_EclPC
 	xref	_EclCode
 	xref	_EclOperandType
@@ -25,9 +25,9 @@
 
 	section	text,code
 
-; _FUN_1fdf2 [$1fdf2-$20054] is implemented in C (src/)
+; _GrantStartingSpells [$1fdf2-$20054] is implemented in C (src/)
 
-; _FUN_20054 [$20054-$20192] is implemented in C (src/)
+; _GiveStartingEquipment [$20054-$20192] is implemented in C (src/)
 
 ; _RedrawView [$20192-$20206] is implemented in C (src/)
 
@@ -110,13 +110,13 @@ _LAB_202a6:
 	moveq	#0,d0
 	move.b	0(a0,d2.w),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_20714
+	jsr	_MakeWord
 	move.w	d0,d5
 	move.w	d5,-(sp)
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2101c
+	jsr	_EclReadStringVar
 	addq.w	#8,sp
 	bra.w	_LAB_2030c
 _LAB_202ee:
@@ -145,7 +145,7 @@ _LAB_2030e:
 
 ; _FUN_203ba [$203ba-$204da] is implemented in C (src/)
 
-; _FUN_204da [$204da-$20514] is implemented in C (src/)
+; _LoadEclProgram [$204da-$20514] is implemented in C (src/)
 _LAB_20514:
 	dc.b	'ECL1',0
 	dc.b	$00

@@ -49,10 +49,10 @@ extern volatile BYTE PartyY;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_1fdf2   [$1fdf2, original module m1fdf2]
- * called from: FUN_1fc9a, FUN_3a02c
+ * GrantStartingSpells   [$1fdf2, original module m1fdf2]
+ * called from: CreateCharacter, FUN_3a02c
  */
-void FUN_1fdf2(Player *p1)
+void GrantStartingSpells(Player *p1)
 
 {
   WORD iVar1;
@@ -108,10 +108,10 @@ void FUN_1fdf2(Player *p1)
 }
 
 /*
- * FUN_20054   [$20054, original module m1fdf2]
- * called from: FUN_1fc9a
+ * GiveStartingEquipment   [$20054, original module m1fdf2]
+ * called from: CreateCharacter
  */
-void FUN_20054(Player *p1)
+void GiveStartingEquipment(Player *p1)
 
 {
   Item *pIVar1;
@@ -175,7 +175,7 @@ void FUN_20054(Player *p1)
 
 /*
  * RedrawView   [$20192, original module m1fdf2]
- * called from: FUN_20ae0, FUN_2e46a, FUN_2f792, FUN_30118, FUN_301e4, LoadSprite, RedrawScreen, UpdateAfterMove
+ * called from: AdventureLoop, EclCampMenu, EclWriteVar, FUN_30118, LoadSprite, RedrawScreen, ShowEventPicture, UpdateAfterMove
  */
 void RedrawView(void)
 
@@ -188,8 +188,8 @@ void RedrawView(void)
       Draw3DView((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
     }
     else {
-      FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
-      FUN_3db3a();
+      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
+      ShowBigPic();
     }
     DAT_76ea2 = '\0';
   }
@@ -234,7 +234,7 @@ L_20362:
         return '\0';
       }
     }
-    sVar2 = FUN_20714((UWORD)bVar1,(UWORD)(UBYTE)(&EclOperandHi)[(WORD)(BYTE)p1]);
+    sVar2 = MakeWord((UWORD)bVar1,(UWORD)(UBYTE)(&EclOperandHi)[(WORD)(BYTE)p1]);
     cVar3 = (BYTE)sVar2;
   }
   return cVar3;
@@ -242,7 +242,7 @@ L_20362:
 
 /*
  * FUN_203ba   [$203ba, original module m1fdf2]
- * called from: EclNewEcl, FUN_301e4
+ * called from: AdventureLoop, EclNewEcl
  */
 void FUN_203ba(void)
 
@@ -258,15 +258,15 @@ void FUN_203ba(void)
   GameVars->unk_02b = 0;
   GameVars->unk_02c = 0;
   EclReadOperands(1);
-  DAT_772c6 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  DAT_772c6 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772c8 = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  DAT_772c8 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772ca = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  DAT_772ca = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772cc = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  DAT_772cc = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772ce = FUN_20714((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  DAT_772ce = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (DAT_772d0 == '\0') {
     for (DAT_757a2 = '\0'; DAT_757a2 < '2'; DAT_757a2++) {
       (&GameVars->unk_097)[(WORD)DAT_757a2] = 0;
@@ -276,10 +276,10 @@ void FUN_203ba(void)
 }
 
 /*
- * FUN_204da   [$204da, original module m1fdf2]
- * called from: EclNewEcl, FUN_301e4
+ * LoadEclProgram   [$204da, original module m1fdf2]
+ * called from: AdventureLoop, EclNewEcl
  */
-void FUN_204da(WORD p1)
+void LoadEclProgram(WORD p1)
 
 {
   UBYTE auStack_6 [66];   /* Ghidra: 2 */

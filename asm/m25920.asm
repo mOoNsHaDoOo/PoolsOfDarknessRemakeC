@@ -5,15 +5,15 @@
 	include	"pod.i"
 
 	xdef	_LAB_259c6
-	xref	_FUN_25920
-	xref	_FUN_25958
+	xref	_EffectHalveDamageBelowPlus3
+	xref	_EffectHalveDamageBelowPlus4
 	xref	_FUN_25990
 
 	section	text,code
 
-; _FUN_25920 [$25920-$25958] is implemented in C (src/)
+; _EffectHalveDamageBelowPlus3 [$25920-$25958] is implemented in C (src/)
 
-; _FUN_25958 [$25958-$25990] is implemented in C (src/)
+; _EffectHalveDamageBelowPlus4 [$25958-$25990] is implemented in C (src/)
 
 ; _FUN_25990 [$25990-$259c6] is implemented in C (src/)
 _LAB_259c6:

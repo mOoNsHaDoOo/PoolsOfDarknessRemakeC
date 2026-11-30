@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_43200
+	xref	_SpellResurrection
 
 	section	text,code
 
-; _FUN_43200 [$43200-$43254] is implemented in C (src/)
+; _SpellResurrection [$43200-$43254] is implemented in C (src/)
 _LAB_43254:
 	dc.b	'is ressurected',0
 	dc.b	$00

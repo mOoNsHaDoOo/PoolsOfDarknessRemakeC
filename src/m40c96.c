@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_758e2;
+extern volatile UBYTE CastingSpell;
 extern __far BYTE LAB_40cb4[];
 
 /*
- * FUN_40c96   [$40c96, original module m40c96]
+ * SpellResistFire   [$40c96, original module m40c96]
  * called from: FUN_44b98
  */
-void FUN_40c96(void)
+void SpellResistFire(void)
 
 {
-  FUN_45e88((UWORD)DAT_758e2,0,0,0,0,(LONG)LAB_40cb4 /* "is fire resistant" */);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_40cb4 /* "is fire resistant" */);
   return;
 }

@@ -6,114 +6,114 @@
 
 	xdef	_FUN_44b98
 	xdef	_FUN_44d32
-	xdef	_FUN_450f2
-	xref	_FUN_405b0
-	xref	_FUN_405da
-	xref	_FUN_40606
-	xref	_FUN_4063a
-	xref	_FUN_4066a
-	xref	_FUN_40694
-	xref	_FUN_406c0
-	xref	_FUN_406f0
-	xref	_FUN_40726
-	xref	_FUN_407fa
-	xref	_FUN_40964
-	xref	_FUN_409e6
-	xref	_FUN_40a2c
-	xref	_FUN_40a8a
-	xref	_FUN_40ab4
-	xref	_FUN_40afe
-	xref	_FUN_40c3a
-	xref	_FUN_40c96
-	xref	_FUN_40cc6
-	xref	_FUN_40cf0
-	xref	_FUN_40d80
-	xref	_FUN_40e26
-	xref	_FUN_40e58
-	xref	_FUN_40e84
-	xref	_FUN_40eae
-	xref	_FUN_40f08
-	xref	_FUN_40f32
-	xref	_FUN_411ce
-	xref	_FUN_4134a
-	xref	_FUN_4146e
-	xref	_FUN_4149e
-	xref	_FUN_414c6
-	xref	_FUN_414f0
-	xref	_FUN_415ce
+	xdef	_SpellListMenu
+	xref	_SpellBless
+	xref	_SpellCurse
+	xref	_SpellCureLightWounds
+	xref	_SpellCauseLightWounds
+	xref	_SpellDetection
+	xref	_SpellProtection
+	xref	_SpellResistCold
+	xref	_SpellBurningHands
+	xref	_SpellCharmPerson
+	xref	_SpellEnlarge
+	xref	_SpellReduce
+	xref	_SpellFriends
+	xref	_SpellMagicMissile
+	xref	_SpellShield
+	xref	_SpellShockingGrasp
+	xref	_SpellSleep
+	xref	_SpellHold
+	xref	_SpellResistFire
+	xref	_SpellSilence
+	xref	_SpellSlowPoison
+	xref	_SpellSnakeCharm
+	xref	_SpellSpiritualHammer
+	xref	_SpellInvisibility
+	xref	_SpellKnock
+	xref	_SpellMirrorImage
+	xref	_SpellRayOfEnfeeblement
+	xref	_SpellCreateCloud
+	xref	_SpellStrength
+	xref	_SpellHeal
+	xref	_SpellCureBlindness
+	xref	_SpellCauseBlindness
+	xref	_SpellCureDisease
+	xref	_SpellCauseDisease
+	xref	_SpellDispelMagic
 	xref	_SpellPrayer
 	xref	_RemoveCurse
-	xref	_FUN_4194a
-	xref	_FUN_4197a
-	xref	_FUN_419a4
-	xref	_FUN_41b8a
-	xref	_FUN_41ecc
-	xref	_FUN_41f0e
-	xref	_FUN_41f36
-	xref	_FUN_41fba
-	xref	_FUN_41ff4
-	xref	_FUN_4202a
-	xref	_FUN_420ae
-	xref	_FUN_420c6
+	xref	_SpellBestowCurse
+	xref	_SpellBlink
+	xref	_SpellFireball
+	xref	_SpellHaste
+	xref	_SpellLightningBolt
+	xref	_SpellSlow
+	xref	_SpellHarm
+	xref	_PotionOfSpeed
+	xref	_SpellCureSeriousWounds
+	xref	_PotionOfFrost
+	xref	_JavelinOfLightning
+	xref	_WandOfParalyzation
 	xref	_LAB_420f2
-	xref	_FUN_42134
-	xref	_FUN_421bc
-	xref	_FUN_421ee
-	xref	_FUN_42220
-	xref	_FUN_422e8
-	xref	_FUN_42362
-	xref	_FUN_42410
-	xref	_FUN_42446
-	xref	_FUN_42478
-	xref	_FUN_424c8
+	xref	_ElixirOfYouth
+	xref	_WandOfMagicMissiles
+	xref	_SpellCauseSeriousWounds
+	xref	_SpellNeutralizePoison
+	xref	_SpellPoison
+	xref	_SpellSticksToSnakes
+	xref	_SpellCureCriticalWounds
+	xref	_SpellCauseCriticalWounds
+	xref	_SpellDispelEvil
+	xref	_SpellFlameStrike
 	xref	_SpellRaiseDead
-	xref	_FUN_42584
-	xref	_FUN_42648
-	xref	_FUN_426d8
-	xref	_FUN_426f6
-	xref	_FUN_42722
-	xref	_FUN_42798
+	xref	_SpellSlayLiving
+	xref	_SpellEntangle
+	xref	_SpellFaerieFire
+	xref	_SpellInvisibilityToAnimals
+	xref	_SpellCharmMonsters
+	xref	_SpellConfusion
 	xref	_SpellTeleport
 	xref	_SpellFear
-	xref	_FUN_429e8
-	xref	_FUN_42b18
-	xref	_FUN_42bee
-	xref	_FUN_42c24
-	xref	_FUN_42c50
-	xref	_FUN_42c7c
-	xref	_FUN_42d32
-	xref	_FUN_42df0
-	xref	_FUN_42e10
-	xref	_FUN_42ee8
+	xref	_SpellFireShield
+	xref	_SpellFumble
+	xref	_SpellIceStorm
+	xref	_SpellMinorGlobe
+	xref	_SpellBarkskin
+	xref	_SpellConeOfCold
+	xref	_SpellFeeblemind
+	xref	_ScrollOfProtection
+	xref	_SpellCharmPersonOrMammal
+	xref	_PotionOfInvisibility
 	xref	_FUN_42f08
 	xref	_LAB_42f3c
 	xref	_FUN_42f7e
-	xref	_FUN_42f9e
-	xref	_FUN_43156
-	xref	_FUN_43178
-	xref	_FUN_43200
-	xref	_FUN_43264
-	xref	_FUN_432ac
-	xref	_FUN_4334c
-	xref	_FUN_43482
-	xref	_FUN_4355e
+	xref	_SpellRestoration
+	xref	_SpellEnergyDrain
+	xref	_SpellDestruction
+	xref	_SpellResurrection
+	xref	_SpellHoldAnimal
+	xref	_SpellProtectionFromFire
+	xref	_SpellDeathSpell
+	xref	_SpellDisintegrate
+	xref	_SpellGlobeOfInvulnerability
 	xref	_SpellStoneToFlesh
-	xref	_FUN_436f4
-	xref	_FUN_43768
-	xref	_FUN_43802
-	xref	_FUN_4397c
-	xref	_FUN_439ae
-	xref	_FUN_439da
-	xref	_FUN_43b38
-	xref	_FUN_43c02
-	xref	_FUN_43dc4
-	xref	_FUN_4408e
+	xref	_SpellFleshToStone
+	xref	_SpellMassInvisibility
+	xref	_SpellPowerWordStun
+	xref	_SpellFireTouch
+	xref	_SpellIronSkin
+	xref	_SpellMassCharm
+	xref	_SpellIrresistibleDance
+	xref	_SpellPowerWordBlind
+	xref	_SpellMeteorSwarm
+	xref	_SpellPowerWordKill
 	xref	_SpellSummon
-	xref	_FUN_44370
+	xref	_BreathWeapon
 	xref	_BreathPoison
 	xref	_BreathLightning
 	xref	_GazeAttack
-	xref	_FUN_44fde
+	xref	_CanUseSpellClass
 	xref	_ALV_70498
 	xref	_ALV_704ec
 	xref	_ALV_70522
@@ -280,105 +280,105 @@
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_44b98:
-	lea	_FUN_405b0,a0
+	lea	_SpellBless,a0
 	move.l	a0,_DAT_758e8(a4)
-	lea	_FUN_405da,a0
+	lea	_SpellCurse,a0
 	move.l	a0,_DAT_758ec(a4)
-	lea	_FUN_40606,a0
+	lea	_SpellCureLightWounds,a0
 	move.l	a0,_DAT_758f0(a4)
-	lea	_FUN_4063a,a0
+	lea	_SpellCauseLightWounds,a0
 	move.l	a0,_DAT_758f4(a4)
-	lea	_FUN_4066a,a0
+	lea	_SpellDetection,a0
 	move.l	a0,_DAT_758f8(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_758fc(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_75900(a4)
-	lea	_FUN_406c0,a0
+	lea	_SpellResistCold,a0
 	move.l	a0,_DAT_75904(a4)
-	lea	_FUN_406f0,a0
+	lea	_SpellBurningHands,a0
 	move.l	a0,_DAT_75908(a4)
-	lea	_FUN_40726,a0
+	lea	_SpellCharmPerson,a0
 	move.l	a0,_DAT_7590c(a4)
-	lea	_FUN_4066a,a0
+	lea	_SpellDetection,a0
 	move.l	a0,_DAT_75910(a4)
-	lea	_FUN_407fa,a0
+	lea	_SpellEnlarge,a0
 	move.l	a0,_DAT_75914(a4)
-	lea	_FUN_40964,a0
+	lea	_SpellReduce,a0
 	move.l	a0,_DAT_75918(a4)
-	lea	_FUN_409e6,a0
+	lea	_SpellFriends,a0
 	move.l	a0,_DAT_7591c(a4)
-	lea	_FUN_40a2c,a0
+	lea	_SpellMagicMissile,a0
 	move.l	a0,_DAT_75920(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_75924(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_75928(a4)
-	lea	_FUN_4066a,a0
+	lea	_SpellDetection,a0
 	move.l	a0,_DAT_7592c(a4)
-	lea	_FUN_40a8a,a0
+	lea	_SpellShield,a0
 	move.l	a0,_DAT_75930(a4)
-	lea	_FUN_40ab4,a0
+	lea	_SpellShockingGrasp,a0
 	move.l	a0,_DAT_75934(a4)
-	lea	_FUN_40afe,a0
+	lea	_SpellSleep,a0
 	move.l	a0,_DAT_75938(a4)
-	lea	_FUN_4066a,a0
+	lea	_SpellDetection,a0
 	move.l	a0,_DAT_7593c(a4)
-	lea	_FUN_40c3a,a0
+	lea	_SpellHold,a0
 	move.l	a0,_DAT_75940(a4)
-	lea	_FUN_40c96,a0
+	lea	_SpellResistFire,a0
 	move.l	a0,_DAT_75944(a4)
-	lea	_FUN_40cc6,a0
+	lea	_SpellSilence,a0
 	move.l	a0,_DAT_75948(a4)
-	lea	_FUN_40cf0,a0
+	lea	_SpellSlowPoison,a0
 	move.l	a0,_DAT_7594c(a4)
-	lea	_FUN_40d80,a0
+	lea	_SpellSnakeCharm,a0
 	move.l	a0,_DAT_75950(a4)
-	lea	_FUN_40e26,a0
+	lea	_SpellSpiritualHammer,a0
 	move.l	a0,_DAT_75954(a4)
-	lea	_FUN_4066a,a0
+	lea	_SpellDetection,a0
 	move.l	a0,_DAT_75958(a4)
-	lea	_FUN_40e58,a0
+	lea	_SpellInvisibility,a0
 	move.l	a0,_DAT_7595c(a4)
-	lea	_FUN_40e84,a0
+	lea	_SpellKnock,a0
 	move.l	a0,_DAT_75960(a4)
-	lea	_FUN_40eae,a0
+	lea	_SpellMirrorImage,a0
 	move.l	a0,_DAT_75964(a4)
-	lea	_FUN_40f08,a0
+	lea	_SpellRayOfEnfeeblement,a0
 	move.l	a0,_DAT_75968(a4)
-	lea	_FUN_40f32,a0
+	lea	_SpellCreateCloud,a0
 	move.l	a0,_DAT_7596c(a4)
-	lea	_FUN_411ce,a0
+	lea	_SpellStrength,a0
 	move.l	a0,_DAT_75970(a4)
-	lea	_FUN_4134a,a0
+	lea	_SpellHeal,a0
 	move.l	a0,_DAT_75974(a4)
-	lea	_FUN_4146e,a0
+	lea	_SpellCureBlindness,a0
 	move.l	a0,_DAT_75978(a4)
-	lea	_FUN_4149e,a0
+	lea	_SpellCauseBlindness,a0
 	move.l	a0,_DAT_7597c(a4)
-	lea	_FUN_414c6,a0
+	lea	_SpellCureDisease,a0
 	move.l	a0,_DAT_75980(a4)
-	lea	_FUN_414f0,a0
+	lea	_SpellCauseDisease,a0
 	move.l	a0,_DAT_75984(a4)
-	lea	_FUN_415ce,a0
+	lea	_SpellDispelMagic,a0
 	move.l	a0,_DAT_75988(a4)
 	lea	_SpellPrayer,a0
 	move.l	a0,_DAT_7598c(a4)
 	lea	_RemoveCurse,a0
 	move.l	a0,_DAT_75990(a4)
-	lea	_FUN_4194a,a0
+	lea	_SpellBestowCurse,a0
 	move.l	a0,_DAT_75994(a4)
 	lea	_BreathLightning,a0
 	move.l	a0,_DAT_7786c(a4)
-	lea	_FUN_44370,a0
+	lea	_BreathWeapon,a0
 	move.l	a0,_DAT_77850(a4)
-	lea	_FUN_44370,a0
+	lea	_BreathWeapon,a0
 	move.l	a0,_DAT_7784c(a4)
-	lea	_FUN_44370,a0
+	lea	_BreathWeapon,a0
 	move.l	a0,_DAT_77854(a4)
 	lea	_BreathPoison,a0
 	move.l	a0,_DAT_77868(a4)
-	lea	_FUN_44370,a0
+	lea	_BreathWeapon,a0
 	move.l	a0,_DAT_77880(a4)
 	lea	_GazeAttack,a0
 	move.l	a0,_DAT_778f0(a4)
@@ -386,7 +386,7 @@ _FUN_44b98:
 
 ;----------------------------------------------------------------------
 ; _FUN_44d32   [$44d32]
-; called from: $70674, _FUN_2d8a0
+; called from: $70674, _InitGame
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_44d32:
@@ -395,111 +395,111 @@ _FUN_44d32:
 	clr.b	_DAT_75b10(a4)
 	clr.b	_DAT_779be(a4)
 	move.b	#1,_DAT_77a5a(a4)
-	lea	_FUN_4197a,a0
+	lea	_SpellBlink,a0
 	move.l	a0,_DAT_75998(a4)
-	lea	_FUN_415ce,a0
+	lea	_SpellDispelMagic,a0
 	move.l	a0,_DAT_7599c(a4)
-	lea	_FUN_419a4,a0
+	lea	_SpellFireball,a0
 	move.l	a0,_DAT_759a0(a4)
-	lea	_FUN_41b8a,a0
+	lea	_SpellHaste,a0
 	move.l	a0,_DAT_759a4(a4)
-	lea	_FUN_40c3a,a0
+	lea	_SpellHold,a0
 	move.l	a0,_DAT_759a8(a4)
-	lea	_FUN_40e58,a0
+	lea	_SpellInvisibility,a0
 	move.l	a0,_DAT_759ac(a4)
-	lea	_FUN_41ecc,a0
+	lea	_SpellLightningBolt,a0
 	move.l	a0,_DAT_759b0(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_759b4(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_759b8(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_759bc(a4)
-	lea	_FUN_41f0e,a0
+	lea	_SpellSlow,a0
 	move.l	a0,_DAT_759c0(a4)
-	lea	_FUN_41f36,a0
+	lea	_SpellHarm,a0
 	move.l	a0,_DAT_759c4(a4)
-	lea	_FUN_41fba,a0
+	lea	_PotionOfSpeed,a0
 	move.l	a0,_DAT_75ae0(a4)
-	lea	_FUN_41ff4,a0
+	lea	_SpellCureSeriousWounds,a0
 	move.l	a0,_DAT_759cc(a4)
-	lea	_FUN_4202a,a0
+	lea	_PotionOfFrost,a0
 	move.l	a0,_DAT_75ae4(a4)
-	lea	_FUN_420ae,a0
+	lea	_JavelinOfLightning,a0
 	move.l	a0,_DAT_75ae8(a4)
-	lea	_FUN_420c6,a0
+	lea	_WandOfParalyzation,a0
 	move.l	a0,_DAT_75aec(a4)
 	lea	_LAB_420f2,a0
 	move.l	a0,_DAT_75af0(a4)
-	lea	_FUN_42134,a0
+	lea	_ElixirOfYouth,a0
 	move.l	a0,_DAT_75af4(a4)
-	lea	_FUN_419a4,a0
+	lea	_SpellFireball,a0
 	move.l	a0,_DAT_75af8(a4)
-	lea	_FUN_421bc,a0
+	lea	_WandOfMagicMissiles,a0
 	move.l	a0,_DAT_75afc(a4)
-	lea	_FUN_421ee,a0
+	lea	_SpellCauseSeriousWounds,a0
 	move.l	a0,_DAT_759ec(a4)
-	lea	_FUN_42220,a0
+	lea	_SpellNeutralizePoison,a0
 	move.l	a0,_DAT_759f0(a4)
-	lea	_FUN_422e8,a0
+	lea	_SpellPoison,a0
 	move.l	a0,_DAT_759f4(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_759f8(a4)
-	lea	_FUN_42362,a0
+	lea	_SpellSticksToSnakes,a0
 	move.l	a0,_DAT_759fc(a4)
-	lea	_FUN_42410,a0
+	lea	_SpellCureCriticalWounds,a0
 	move.l	a0,_DAT_75a00(a4)
-	lea	_FUN_42446,a0
+	lea	_SpellCauseCriticalWounds,a0
 	move.l	a0,_DAT_75a04(a4)
-	lea	_FUN_42478,a0
+	lea	_SpellDispelEvil,a0
 	move.l	a0,_DAT_75a08(a4)
-	lea	_FUN_424c8,a0
+	lea	_SpellFlameStrike,a0
 	move.l	a0,_DAT_75a0c(a4)
 	lea	_SpellRaiseDead,a0
 	move.l	a0,_DAT_75a10(a4)
-	lea	_FUN_42584,a0
+	lea	_SpellSlayLiving,a0
 	move.l	a0,_DAT_75a14(a4)
-	lea	_FUN_4066a,a0
+	lea	_SpellDetection,a0
 	move.l	a0,_DAT_75a18(a4)
-	lea	_FUN_42648,a0
+	lea	_SpellEntangle,a0
 	move.l	a0,_DAT_75a1c(a4)
-	lea	_FUN_426d8,a0
+	lea	_SpellFaerieFire,a0
 	move.l	a0,_DAT_75a20(a4)
-	lea	_FUN_426f6,a0
+	lea	_SpellInvisibilityToAnimals,a0
 	move.l	a0,_DAT_75a24(a4)
-	lea	_FUN_42722,a0
+	lea	_SpellCharmMonsters,a0
 	move.l	a0,_DAT_75a28(a4)
-	lea	_FUN_42798,a0
+	lea	_SpellConfusion,a0
 	move.l	a0,_DAT_75a2c(a4)
 	lea	_SpellTeleport,a0
 	move.l	a0,_DAT_75a30(a4)
 	lea	_SpellFear,a0
 	move.l	a0,_DAT_75a34(a4)
-	lea	_FUN_429e8,a0
+	lea	_SpellFireShield,a0
 	move.l	a0,_DAT_75a38(a4)
-	lea	_FUN_42b18,a0
+	lea	_SpellFumble,a0
 	move.l	a0,_DAT_75a3c(a4)
-	lea	_FUN_42bee,a0
+	lea	_SpellIceStorm,a0
 	move.l	a0,_DAT_75a40(a4)
-	lea	_FUN_42c24,a0
+	lea	_SpellMinorGlobe,a0
 	move.l	a0,_DAT_75a44(a4)
 	lea	_RemoveCurse,a0
 	move.l	a0,_DAT_75a48(a4)
-	lea	_FUN_42c50,a0
+	lea	_SpellBarkskin,a0
 	move.l	a0,_DAT_75a4c(a4)
-	lea	_FUN_40f32,a0
+	lea	_SpellCreateCloud,a0
 	move.l	a0,_DAT_75a50(a4)
-	lea	_FUN_42c7c,a0
+	lea	_SpellConeOfCold,a0
 	move.l	a0,_DAT_75a54(a4)
-	lea	_FUN_42d32,a0
+	lea	_SpellFeeblemind,a0
 	move.l	a0,_DAT_75a58(a4)
-	lea	_FUN_40c3a,a0
+	lea	_SpellHold,a0
 	move.l	a0,_DAT_75a5c(a4)
-	lea	_FUN_42df0,a0
+	lea	_ScrollOfProtection,a0
 	move.l	a0,_DAT_75b00(a4)
-	lea	_FUN_42e10,a0
+	lea	_SpellCharmPersonOrMammal,a0
 	move.l	a0,_DAT_75a64(a4)
-	lea	_FUN_42ee8,a0
+	lea	_PotionOfInvisibility,a0
 	move.l	a0,_DAT_75b04(a4)
 	lea	_FUN_42f08,a0
 	move.l	a0,_DAT_75a6c(a4)
@@ -507,69 +507,69 @@ _FUN_44d32:
 	move.l	a0,_DAT_75b08(a4)
 	lea	_FUN_42f7e,a0
 	move.l	a0,_DAT_75a74(a4)
-	lea	_FUN_40f32,a0
+	lea	_SpellCreateCloud,a0
 	move.l	a0,_DAT_75a78(a4)
-	lea	_FUN_42f9e,a0
+	lea	_SpellRestoration,a0
 	move.l	a0,_DAT_75a7c(a4)
-	lea	_FUN_43156,a0
+	lea	_SpellEnergyDrain,a0
 	move.l	a0,_DAT_75a80(a4)
-	lea	_FUN_43178,a0
+	lea	_SpellDestruction,a0
 	move.l	a0,_DAT_75a84(a4)
-	lea	_FUN_43200,a0
+	lea	_SpellResurrection,a0
 	move.l	a0,_DAT_75a88(a4)
-	lea	_FUN_414c6,a0
+	lea	_SpellCureDisease,a0
 	move.l	a0,_DAT_75a8c(a4)
-	lea	_FUN_42220,a0
+	lea	_SpellNeutralizePoison,a0
 	move.l	a0,_DAT_75a90(a4)
-	lea	_FUN_43264,a0
+	lea	_SpellHoldAnimal,a0
 	move.l	a0,_DAT_75a94(a4)
-	lea	_FUN_432ac,a0
+	lea	_SpellProtectionFromFire,a0
 	move.l	a0,_DAT_75a98(a4)
-	lea	_FUN_4334c,a0
+	lea	_SpellDeathSpell,a0
 	move.l	a0,_DAT_75a9c(a4)
-	lea	_FUN_43482,a0
+	lea	_SpellDisintegrate,a0
 	move.l	a0,_DAT_75aa0(a4)
-	lea	_FUN_4355e,a0
+	lea	_SpellGlobeOfInvulnerability,a0
 	move.l	a0,_DAT_75aa4(a4)
 	lea	_SpellStoneToFlesh,a0
 	move.l	a0,_DAT_75aa8(a4)
-	lea	_FUN_436f4,a0
+	lea	_SpellFleshToStone,a0
 	move.l	a0,_DAT_75aac(a4)
-	lea	_FUN_419a4,a0
+	lea	_SpellFireball,a0
 	move.l	a0,_DAT_75ab0(a4)
-	lea	_FUN_43768,a0
+	lea	_SpellMassInvisibility,a0
 	move.l	a0,_DAT_75ab4(a4)
-	lea	_FUN_43802,a0
+	lea	_SpellPowerWordStun,a0
 	move.l	a0,_DAT_75ab8(a4)
-	lea	_FUN_4397c,a0
+	lea	_SpellFireTouch,a0
 	move.l	a0,_DAT_75abc(a4)
-	lea	_FUN_439ae,a0
+	lea	_SpellIronSkin,a0
 	move.l	a0,_DAT_75ac0(a4)
-	lea	_FUN_439da,a0
+	lea	_SpellMassCharm,a0
 	move.l	a0,_DAT_75ac4(a4)
-	lea	_FUN_43b38,a0
+	lea	_SpellIrresistibleDance,a0
 	move.l	a0,_DAT_75ac8(a4)
-	lea	_FUN_40694,a0
+	lea	_SpellProtection,a0
 	move.l	a0,_DAT_75acc(a4)
-	lea	_FUN_43c02,a0
+	lea	_SpellPowerWordBlind,a0
 	move.l	a0,_DAT_75ad0(a4)
-	lea	_FUN_43dc4,a0
+	lea	_SpellMeteorSwarm,a0
 	move.l	a0,_DAT_75ad4(a4)
-	lea	_FUN_4408e,a0
+	lea	_SpellPowerWordKill,a0
 	move.l	a0,_DAT_75ad8(a4)
 	lea	_SpellSummon,a0
 	move.l	a0,_DAT_75adc(a4)
 	jsr	_FUN_44b98(pc)
 	rts
 
-; _FUN_44fde [$44fde-$450f2] is implemented in C (src/)
+; _CanUseSpellClass [$44fde-$450f2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_450f2   [$450f2]
+; _SpellListMenu   [$450f2]
 ; called from: $7067a, _ChooseSpell
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_450f2:
+_SpellListMenu:
 	link.w	a5,#$ffa6
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	9(a5),d5
@@ -748,7 +748,7 @@ _LAB_452ba:
 	move.l	0(a0,d0.l),_DAT_77a3e(a4)
 _LAB_452d0:
 	pea	_DAT_77b7c(a4)
-	jsr	_ALV_704ec(a4)                     ; far call -> _FUN_38438
+	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	moveq	#0,d0
 	move.b	-1(a5),d0
 	addq.w	#4,sp

@@ -14,10 +14,10 @@ extern __far BYTE LAB_354e6[];
 extern __far BYTE LAB_3550d[];
 
 /*
- * FUN_352d8   [$352d8, original module m35270_1]
- * called from: FUN_35516
+ * ScanCharacterFiles   [$352d8, original module m35270_1]
+ * called from: ListCharacterFiles
  */
-void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
+void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
 
 {
     LONG frame_[27];   /* original stack frame: auStack_5c=-$5c, uStack_d=-$d, local_c=-$c, local_8=-$8 */
@@ -44,7 +44,7 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
   else {
     FUN_4fbaa(0x53,0,p1,1,0);
   }
-  p2_00 = (UBYTE *)FUN_4fcec(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
+  p2_00 = (UBYTE *)ScanDirNextFiltered(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
   if (p2_00 != (UBYTE *)0x0) {
     bVar1 = true;
     do {
@@ -81,10 +81,10 @@ void FUN_352d8(LONG p1,UBYTE *p2,UBYTE *p3)
       }
       else if (DAT_77934 == 2) {
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
-        FUN_568da(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
+        AppendPathPart(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
         LoadFromDisk(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,FUN_352b6);
       }
-      p2_00 = (UBYTE *)FUN_4fcec(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
+      p2_00 = (UBYTE *)ScanDirNextFiltered(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
     } while (p2_00 != (UBYTE *)0x0);
   }
   return;

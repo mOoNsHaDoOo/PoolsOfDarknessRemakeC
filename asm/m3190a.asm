@@ -6,13 +6,13 @@
 
 	xdef	_DropItemToVault
 	xref	_AskLoseScrollSpells
-	xref	_FUN_3212a
-	xref	_FUN_3237a
-	xref	_FUN_32426
-	xref	_FUN_3264e
+	xref	_ToggleReadyItem
+	xref	_TradeItem
+	xref	_HalveItem
+	xref	_JoinItems
 	xref	_UseItemInCombat
-	xref	_FUN_32d7a
-	xref	_FUN_330f4
+	xref	_SellItem
+	xref	_IdentifyItem
 	xref	_ALV_701b6
 	xref	_ALV_701e6
 	xref	_ALV_70210
@@ -48,7 +48,7 @@
 	xref	_MenuEntries
 	xref	_GameMode
 	xref	_DAT_76ae0
-	xref	_DAT_76c4c
+	xref	_TreasureItems
 	xref	_DAT_779c8
 	xref	_DAT_77a5a
 
@@ -262,7 +262,7 @@ _LAB_31b84:
 	bra.w	_LAB_31f00
 _LAB_31b92:
 	move.l	a2,-(sp)
-	jsr	_FUN_3212a
+	jsr	_ToggleReadyItem
 	addq.w	#4,sp
 	bra.w	_LAB_31f10
 _LAB_31b9e:
@@ -306,7 +306,7 @@ _LAB_31bf0:
 	addq.w	#4,sp
 	beq.w	_LAB_31c06
 	move.l	a2,-(sp)
-	jsr	_FUN_3237a
+	jsr	_TradeItem
 	addq.w	#4,sp
 	bra.w	_LAB_31c0a
 _LAB_31c06:
@@ -337,7 +337,7 @@ _LAB_31c34:
 	cmpi.b	#$a,_GameMode(a4)
 	beq.w	_LAB_31db2
 _LAB_31c4a:
-	move.l	_DAT_76c4c(a4),_DAT_779c8(a4)
+	move.l	_TreasureItems(a4),_DAT_779c8(a4)
 _LAB_31c50:
 	tst.l	_DAT_779c8(a4)
 	beq.w	_LAB_31c6c
@@ -376,14 +376,14 @@ _LAB_31c6c:
 	move.w	d0,-(sp)
 	jsr	_ALV_70804(a4)                     ; far call -> _FUN_4da50
 	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	tst.l	_DAT_76c4c(a4)
+	tst.l	_TreasureItems(a4)
 	lea	20(sp),sp
 	bne.w	_LAB_31cec
 	pea	_DAT_76ae0(a4)
 	move.w	#$46,-(sp)
-	pea	_DAT_76c4c(a4)
+	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	move.l	_DAT_76c4c(a4),_DAT_779c8(a4)
+	move.l	_TreasureItems(a4),_DAT_779c8(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_31d12
 _LAB_31cec:
@@ -412,7 +412,7 @@ _LAB_31d1a:
 _LAB_31d36:
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	move.b	#1,-2(a5)
 	addq.w	#8,sp
 	bra.w	_LAB_31d9a
@@ -438,7 +438,7 @@ _LAB_31d48:
 	beq.w	_LAB_31d9a
 	move.l	a2,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	move.b	#1,-2(a5)
 	addq.w	#8,sp
 _LAB_31d9a:
@@ -518,7 +518,7 @@ _LAB_31e1a:
 	beq.w	_LAB_31e92
 	move.l	a2,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _FUN_29a92
+	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
 	move.b	#1,-2(a5)
 	addq.w	#8,sp
 _LAB_31e92:
@@ -535,12 +535,12 @@ _LAB_31eae:
 	bra.w	_LAB_31f10
 _LAB_31eb0:
 	move.l	a2,-(sp)
-	jsr	_FUN_32426
+	jsr	_HalveItem
 	addq.w	#4,sp
 	bra.w	_LAB_31f10
 _LAB_31eba:
 	move.l	a2,-(sp)
-	jsr	_FUN_3264e
+	jsr	_JoinItems
 	addq.w	#4,sp
 	bra.w	_LAB_31f10
 _LAB_31ec4:
@@ -550,7 +550,7 @@ _LAB_31ec4:
 	addq.w	#4,sp
 	beq.w	_LAB_31eda
 	move.l	a2,-(sp)
-	jsr	_FUN_32d7a
+	jsr	_SellItem
 	addq.w	#4,sp
 	bra.w	_LAB_31ede
 _LAB_31eda:
@@ -560,7 +560,7 @@ _LAB_31ede:
 _LAB_31ee0:
 	pea	-2(a5)
 	move.l	a2,-(sp)
-	jsr	_FUN_330f4
+	jsr	_IdentifyItem
 	addq.w	#8,sp
 	bra.w	_LAB_31f10
 _JTAB_31eee:

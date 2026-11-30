@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_38cec
-	xdef	_FUN_38e8e
+	xdef	_WaitMenuEvent
+	xdef	_WaitMenuChoice
 	xdef	_FUN_391e8
 	xdef	_FUN_39b4e
 	xdef	_LAB_39df4
 	xref	_FUN_3819a
 	xref	_FUN_38b72
 	xref	_FUN_38b7a
-	xref	_FUN_3909a
+	xref	_SetMenuMode
 	xref	_FUN_390a2
 	xref	_FUN_3920c
 	xref	_FUN_394a8
@@ -23,7 +23,7 @@
 	xref	_ChooseMenu
 	xref	_FUN_39ae4
 	xref	_ListMenu
-	xref	_FUN_39d90
+	xref	_SelectModifyField
 	xref	_FUN_39e18
 	xref	_ALV_70036
 	xref	_ALV_7039c
@@ -32,7 +32,7 @@
 	xref	_ALV_70b5e
 	xref	_ALV_70b6a
 	xref	_ALV_70b8e
-	xref	_DAT_7235e
+	xref	_MenuMode
 	xref	_DAT_72360
 	xref	_DAT_72362
 	xref	_DAT_72363
@@ -57,11 +57,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_38cec   [$38cec]
-; called from: _FUN_38e8e, _ListMenu
+; _WaitMenuEvent   [$38cec]
+; called from: _ListMenu, _WaitMenuChoice
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_38cec:
+_WaitMenuEvent:
 	link.w	a5,#$ffe8
 	movem.l	d2-d7,-(sp)
 	move.b	9(a5),d6
@@ -80,13 +80,13 @@ _LAB_38d1a:
 	bcc.w	_LAB_38d24
 	moveq	#0,d6
 _LAB_38d24:
-	cmpi.w	#2,_DAT_7235e(a4)
+	cmpi.w	#2,_MenuMode(a4)
 	beq.w	_LAB_38d44
-	cmpi.w	#7,_DAT_7235e(a4)
+	cmpi.w	#7,_MenuMode(a4)
 	beq.w	_LAB_38d44
-	cmpi.w	#$d,_DAT_7235e(a4)
+	cmpi.w	#$d,_MenuMode(a4)
 	beq.w	_LAB_38d44
-	cmpi.w	#$c,_DAT_7235e(a4)
+	cmpi.w	#$c,_MenuMode(a4)
 	bne.w	_LAB_38d88
 _LAB_38d44:
 	move.b	#1,_DAT_757a2(a4)
@@ -111,19 +111,19 @@ _LAB_38d66:
 	move.l	d2,d3
 	addi.l	#$32,d3
 _LAB_38d88:
-	jsr	_ALV_70864(a4)                     ; far call -> _FUN_4e29c
+	jsr	_ALV_70864(a4)                     ; far call -> _InputPending
 	move.b	d0,d7
 	jsr	_ALV_70b5e(a4)                     ; far call -> _WaitGadgetEvent
 	move.w	d0,d5
 	tst.b	d7
 	bne.w	_LAB_38e74
-	cmpi.w	#2,_DAT_7235e(a4)
+	cmpi.w	#2,_MenuMode(a4)
 	beq.w	_LAB_38dbc
-	cmpi.w	#7,_DAT_7235e(a4)
+	cmpi.w	#7,_MenuMode(a4)
 	beq.w	_LAB_38dbc
-	cmpi.w	#$d,_DAT_7235e(a4)
+	cmpi.w	#$d,_MenuMode(a4)
 	beq.w	_LAB_38dbc
-	cmpi.w	#$c,_DAT_7235e(a4)
+	cmpi.w	#$c,_MenuMode(a4)
 	bne.w	_LAB_38e74
 _LAB_38dbc:
 	cmpi.b	#3,_GameMode(a4)
@@ -150,7 +150,7 @@ _LAB_38de4:
 	move.w	d0,-(sp)
 	move.w	#3,-(sp)
 	move.w	#3,-(sp)
-	jsr	_ALV_705f4(a4)                     ; far call -> _FUN_3d83a
+	jsr	_ALV_705f4(a4)                     ; far call -> _DrawPicFrame
 	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
 	sub.l	d4,d0
 	cmpi.l	#$1e,d0
@@ -200,16 +200,16 @@ _LAB_38e84:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_38e8e   [$38e8e]
+; _WaitMenuChoice   [$38e8e]
 ; called from: _ChooseMenu, _FUN_383a4, _FUN_390a2, _FUN_3920c, _FUN_394a8, _FUN_395e0, _FUN_39734, _FUN_39834 ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_38e8e:
+_WaitMenuChoice:
 	movem.l	d2-d6,-(sp)
 	move.b	25(sp),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_38cec(pc)
+	jsr	_WaitMenuEvent(pc)
 	move.w	d0,d3
 	tst.b	_DAT_72360(a4)
 	addq.w	#2,sp
@@ -222,13 +222,13 @@ _LAB_38eae:
 _LAB_38eb4:
 	jsr	_FUN_38b7a
 	move.w	d0,d5
-	cmpi.w	#1,_DAT_7235e(a4)
+	cmpi.w	#1,_MenuMode(a4)
 	bne.w	_LAB_38ec4
 	addq.w	#1,d5
 _LAB_38ec4:
-	cmpi.w	#4,_DAT_7235e(a4)
+	cmpi.w	#4,_MenuMode(a4)
 	beq.w	_LAB_38ed4
-	cmpi.w	#1,_DAT_7235e(a4)
+	cmpi.w	#1,_MenuMode(a4)
 	bne.w	_LAB_38f42
 _LAB_38ed4:
 	cmp.w	d5,d3
@@ -286,7 +286,7 @@ _LAB_38f3c	equ	_LAB_38f3a+2
 _LAB_38f3e:
 	bra.w	_LAB_3908c
 _LAB_38f42:
-	cmpi.w	#4,_DAT_7235e(a4)
+	cmpi.w	#4,_MenuMode(a4)
 	bne.w	_LAB_38f60
 	move.w	d5,d0
 	addi.w	#9,d0
@@ -296,7 +296,7 @@ _LAB_38f42:
 	moveq	#$20,d2
 	bra.w	_LAB_3908c
 _LAB_38f60:
-	cmpi.w	#5,_DAT_7235e(a4)
+	cmpi.w	#5,_MenuMode(a4)
 	bne.w	_LAB_38f8c
 	cmp.w	d5,d3
 	ble.w	_LAB_38f8c
@@ -307,12 +307,12 @@ _LAB_38f60:
 	move.w	d3,d0
 	sub.w	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70036(a4)                     ; far call -> _FUN_1b4a4
+	jsr	_ALV_70036(a4)                     ; far call -> _MoveAimCursorTo
 	moveq	#$1b,d2
 	addq.w	#6,sp
 	bra.w	_LAB_3908c
 _LAB_38f8c:
-	cmpi.w	#$a,_DAT_7235e(a4)
+	cmpi.w	#$a,_MenuMode(a4)
 	bne.w	_LAB_38fc0
 	cmp.w	d5,d3
 	ble.w	_LAB_38fc0
@@ -330,21 +330,21 @@ _LAB_38f8c:
 	addq.w	#4,sp
 	bra.w	_LAB_3908c
 _LAB_38fc0:
-	cmpi.w	#7,_DAT_7235e(a4)
+	cmpi.w	#7,_MenuMode(a4)
 	bne.w	_LAB_38fd4
 	tst.b	_DAT_72362(a4)
 	beq.w	_LAB_38fd4
 	moveq	#$53,d2
 	bra.w	_LAB_3908c
 _LAB_38fd4:
-	cmpi.w	#$d,_DAT_7235e(a4)
+	cmpi.w	#$d,_MenuMode(a4)
 	bne.w	_LAB_38fe8
 	tst.b	_DAT_72362(a4)
 	beq.w	_LAB_38fe8
 	moveq	#$53,d2
 	bra.w	_LAB_3908c
 _LAB_38fe8:
-	cmpi.w	#$c,_DAT_7235e(a4)
+	cmpi.w	#$c,_MenuMode(a4)
 	bne.w	_LAB_38ffe
 	jsr	_FUN_3819a
 	tst.b	d0
@@ -409,12 +409,12 @@ _LAB_39080:
 	bls.w	_LAB_3908c
 	move.b	#1,_DAT_757c6(a4)
 _LAB_3908c:
-	move.w	#2,_DAT_7235e(a4)
+	move.w	#2,_MenuMode(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	bra.w	_LAB_38eae
 
-; _FUN_3909a [$3909a-$390a2] is implemented in C (src/)
+; _SetMenuMode [$3909a-$390a2] is implemented in C (src/)
 
 ; _FUN_390a2 [$390a2-$391e8] is implemented in C (src/)
 
@@ -469,7 +469,7 @@ _FUN_39b4e:
 
 ; _ListMenu [$39b60-$39d90] is implemented in C (src/)
 
-; _FUN_39d90 [$39d90-$39df4] is implemented in C (src/)
+; _SelectModifyField [$39d90-$39df4] is implemented in C (src/)
 _LAB_39df4:
 	dc.b	'Edit Name: Press return when done.',0
 	dc.b	$00

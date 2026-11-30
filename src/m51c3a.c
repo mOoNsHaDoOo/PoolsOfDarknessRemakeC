@@ -10,7 +10,7 @@ extern __far BYTE LAB_51ce0[];
 
 /*
  * GlibEntrySize   [$51c3a, original module m51c3a]
- * called from: FUN_2c804, FUN_528be, FUN_529c6, FUN_52abe, GlibReadText
+ * called from: CopyGlibEntry, GlibDeleteItem, GlibReadItem, GlibReadText, GlibResizeItem
  */
 LONG GlibEntrySize(UBYTE *p1,WORD p2)
 

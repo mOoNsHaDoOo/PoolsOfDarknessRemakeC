@@ -12,10 +12,10 @@ extern volatile ULONG DAT_77436;
 extern __far BYTE LAB_3da50[];
 
 /*
- * FUN_3da24   [$3da24, original module m3da24]
- * called from: DoMoveForward, EclCombat, FUN_27034, FUN_30118, FUN_3d8a4
+ * UnloadPicFile   [$3da24, original module m3da24]
+ * called from: DoMoveForward, EclCombat, FUN_30118, LoadPicFile, SwitchDisplayMode
  */
-void FUN_3da24(void)
+void UnloadPicFile(void)
 
 {
   FreePicture((UBYTE *)&DAT_77436);

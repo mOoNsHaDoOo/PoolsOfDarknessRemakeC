@@ -13,29 +13,29 @@ extern volatile UWORD DAT_749ba;
 extern volatile UWORD DAT_749bc;
 extern volatile UWORD DAT_749be;
 extern volatile BYTE DAT_76e82;
-extern Player * volatile DAT_76e8c;
+extern Player * volatile NewCharacter;
 
 /*
- * FUN_1f6ca   [$1f6ca, original module m1f6ca]
- * called from: FUN_1fc9a
+ * PickRaceClassScreen   [$1f6ca, original module m1f6ca]
+ * called from: CreateCharacter
  */
-BYTE FUN_1f6ca(void)
+BYTE PickRaceClassScreen(void)
 
 {
   DAT_76e82 = '\0';
   DAT_7499e = 10;
   DAT_749b4 = 0xf;
-  FUN_1f640();
+  DrawCreationLabels();
   UpdateScreen();
   DAT_749be = 6;
   DAT_749bc = 1;
   DAT_749ba = 1;
   DAT_749b8 = 1;
   DAT_749b6 = 3;
-  DAT_76e8c->race = 5;
-  DAT_76e8c->alignment = 0;
-  DAT_76e8c->sex = 0;
-  DAT_76e8c->char_class = 2;
+  NewCharacter->race = 5;
+  NewCharacter->alignment = 0;
+  NewCharacter->sex = 0;
+  NewCharacter->char_class = 2;
   FUN_38a7c();
   BeginGadgets();
   AddUiGadget(2);

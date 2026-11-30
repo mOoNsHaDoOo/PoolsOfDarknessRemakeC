@@ -118,7 +118,7 @@ _LAB_52dd2:
 	clr.b	_DAT_755b1(a4)
 	clr.b	_DAT_755b0(a4)
 	clr.w	-(sp)
-	jsr	_ALV_70882(a4)                     ; far call -> _FUN_4e494
+	jsr	_ALV_70882(a4)                     ; far call -> _FillScreenColour
 	tst.b	_Colours32(a4)
 	beq.w	_LAB_52e2c
 	moveq	#$20,d0
@@ -174,7 +174,7 @@ _LAB_52ea2:
 	clr.w	-(sp)
 	jsr	_SelectDrawBuffer
 	clr.w	-(sp)
-	jsr	_ALV_70882(a4)                     ; far call -> _FUN_4e494
+	jsr	_ALV_70882(a4)                     ; far call -> _FillScreenColour
 	move.w	#1,-(sp)
 	jsr	_SelectDrawBuffer
 	tst.b	_Colours32(a4)

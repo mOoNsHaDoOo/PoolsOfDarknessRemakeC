@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_50c04
-	xref	_FUN_50b16
+	xref	_LoadImagePalette
 
 	section	text,code
 
-; _FUN_50b16 [$50b16-$50c04] is implemented in C (src/)
+; _LoadImagePalette [$50b16-$50c04] is implemented in C (src/)
 _LAB_50c04:
 	dc.b	'Invalid TPalette call %d %d',0
 

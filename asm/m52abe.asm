@@ -4,26 +4,26 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_52c4e
+	xdef	_LzwDecode
 	xdef	_LAB_52d1c
 	xdef	_LAB_52d28
 	xdef	_LAB_52d2e
-	xref	_FUN_525da
-	xref	_FUN_52abe
-	xref	_FUN_52bf8
+	xref	_LzwPruneTable
+	xref	_GlibReadItem
+	xref	_LzwOutputCode
 
 	section	text,code
 
-; _FUN_52abe [$52abe-$52bf8] is implemented in C (src/)
+; _GlibReadItem [$52abe-$52bf8] is implemented in C (src/)
 
-; _FUN_52bf8 [$52bf8-$52c4e] is implemented in C (src/)
+; _LzwOutputCode [$52bf8-$52c4e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_52c4e   [$52c4e]
-; called from: _FUN_526c6
+; _LzwDecode   [$52c4e]
+; called from: _LzwUnpack
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) word, 14(sp) long, 18(sp) ptr, 22(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_52c4e:
+_LzwDecode:
 	link.w	a5,#$fffe
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.w	8(a5),d3
@@ -62,7 +62,7 @@ _LAB_52c9a:
 	move.l	a2,-(sp)
 	move.w	d6,-(sp)
 	move.l	26(a5),-(sp)
-	jsr	_FUN_52bf8
+	jsr	_LzwOutputCode
 	move.b	d0,-1(a5)
 	cmpi.w	#$400,d2
 	lea	10(sp),sp
@@ -70,7 +70,7 @@ _LAB_52c9a:
 	move.w	d2,-(sp)
 	move.l	a2,-(sp)
 	move.w	d5,-(sp)
-	jsr	_FUN_525da
+	jsr	_LzwPruneTable
 	move.w	d0,d2
 	addq.w	#8,sp
 _LAB_52ccc:
