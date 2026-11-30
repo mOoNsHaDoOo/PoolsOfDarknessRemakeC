@@ -280,25 +280,25 @@ BYTE CombatantVisible(Player *p1,WORD p2)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
   BYTE cVar3;
   UWORD p2_00;
 
   
   cVar3 = 1;
-  bVar1 = CombatantIndex(p1);
-  if ((&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] == '\0') {
+  uVar1 = CombatantIndex(p1);
+  if ((&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6] == '\0') {
     cVar3 = '\0';
   }
   else {
     for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
-      cVar2 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+      cVar2 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),
                         &(*(BYTE *)((UBYTE *)frame_ + 2)));
       if (cVar2 != '\0') {
         cVar3 = InView((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
-                       (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1]);
+                       (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(uVar1 & 0xff) + 3),
+                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(uVar1 & 0xff)]);
         if (cVar3 == '\0') {
           cVar3 = '\0';
           if ((BYTE)p2 != '\0') {
@@ -382,13 +382,13 @@ BYTE ScrollViewTo(WORD p1,WORD p2,WORD p3)
 void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
   WORD p2_00;
   WORD p3_00;
   WORD p4_00;
   
-  bVar1 = CombatantIndex(p1);
+  uVar1 = CombatantIndex(p1);
   cVar2 = CombatantVisible(p1,1);
   if ((cVar2 == '\0') && (DAT_75e25 != '\0')) {
     p4_00 = 8;
@@ -401,15 +401,15 @@ void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
   if (((((WORD)((ULONG)(LONG)(WORD)(UWORD)p1->turn->facing / 4) !=
          (WORD)((ULONG)(LONG)(WORD)(p2 & 0xff) / 4)) || ((BYTE)p3 != '\0')) || ((BYTE)p4 != '\0')) &&
      (DAT_75e25 != '\0')) {
-    DrawCombatCellAt(0,0,(UWORD)bVar1);
+    DrawCombatCellAt(0,0,uVar1 & 0xff);
   }
   p1->turn->facing = (UBYTE)p2;
   if ((BYTE)p4 == '\0') {
     cVar2 = CombatantVisible(p1,0);
     if ((cVar2 != '\0') && (DAT_75e25 != '\0')) {
       ClipCombatView();
-      DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                     (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],p2 & 0xff,(WORD)(BYTE)p3,
+      DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(uVar1 & 0xff) + 3),
+                     (WORD)(BYTE)(&DAT_77981)[(WORD)(uVar1 & 0xff)],p2 & 0xff,(WORD)(BYTE)p3,
                      (UWORD)p1->icon_slot);
       ResetClipRect();
       UpdateScreen();
@@ -425,10 +425,10 @@ void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 BYTE CombatantX(Player *p1)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   
-  bVar1 = CombatantIndex(p1);
-  return (&DAT_7629d)[(LONG)(WORD)(UWORD)bVar1 * 6];
+  uVar1 = CombatantIndex(p1);
+  return (&DAT_7629d)[(LONG)(WORD)(uVar1 & 0xff) * 6];
 }
 
 /*
@@ -438,10 +438,10 @@ BYTE CombatantX(Player *p1)
 BYTE CombatantY(Player *p1)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   
-  bVar1 = CombatantIndex(p1);
-  return (&DAT_7629f)[(LONG)(WORD)(UWORD)bVar1 * 6];
+  uVar1 = CombatantIndex(p1);
+  return (&DAT_7629f)[(LONG)(WORD)(uVar1 & 0xff) * 6];
 }
 
 /*
@@ -451,10 +451,10 @@ BYTE CombatantY(Player *p1)
 BYTE CombatantSize(Player *p1)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   
-  bVar1 = CombatantIndex(p1);
-  return (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6];
+  uVar1 = CombatantIndex(p1);
+  return (&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6];
 }
 
 /*
@@ -466,7 +466,7 @@ void ProbeCombatStep(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 {
     LONG frame_[7];   /* original stack frame: local_9=-$9, local_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
   BYTE cVar1;
-  UBYTE bVar2;
+  UWORD uVar2;
   BYTE cVar3;
   UWORD p2_00;
   UBYTE bVar4;
@@ -476,21 +476,21 @@ void ProbeCombatStep(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
   *p4 = 0x17;
   bVar4 = 1;
   *p5 = 0;
-  bVar2 = CombatantIndex(p1);
-  cVar1 = (&DAT_7629d)[(LONG)(WORD)(UWORD)bVar2 * 6];
-  (*(BYTE *)((UBYTE *)frame_ + 5)) = (&DAT_7629f)[(LONG)(WORD)(UWORD)bVar2 * 6];
+  uVar2 = CombatantIndex(p1);
+  cVar1 = (&DAT_7629d)[(LONG)(WORD)(uVar2 & 0xff) * 6];
+  (*(BYTE *)((UBYTE *)frame_ + 5)) = (&DAT_7629f)[(LONG)(WORD)(uVar2 & 0xff) * 6];
   for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
-    cVar3 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 4)),
+    cVar3 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(uVar2 & 0xff) * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 4)),
                       &(*(BYTE *)((UBYTE *)frame_ + 3)));
     if (cVar3 != '\0') {
       CombatMapCell((WORD)(BYTE)((&DirDX)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 4)) + cVar1),
-                    (WORD)(BYTE)((&DirDY)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 3)) + (*(BYTE *)((UBYTE *)frame_ + 5))),&(*(UBYTE *)((UBYTE *)frame_ + 7)),
+                    (WORD)(BYTE)((&DirDY)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 3)) + (*(BYTE *)((UBYTE *)frame_ + 5))),&(*(BYTE *)((UBYTE *)frame_ + 7)),
                     &(*(UBYTE *)((UBYTE *)frame_ + 6)));
-      if ((*(UBYTE *)((UBYTE *)frame_ + 7)) == bVar2) {
-        (*(UBYTE *)((UBYTE *)frame_ + 7)) = 0;
+      if ((*(BYTE *)((UBYTE *)frame_ + 7)) == (BYTE)uVar2) {
+        (*(BYTE *)((UBYTE *)frame_ + 7)) = '\0';
       }
-      if ((*(UBYTE *)((UBYTE *)frame_ + 7)) != 0) {
-        *p3 = (*(UBYTE *)((UBYTE *)frame_ + 7));
+      if ((*(BYTE *)((UBYTE *)frame_ + 7)) != '\0') {
+        *p3 = (*(BYTE *)((UBYTE *)frame_ + 7));
       }
       if (((((*(UBYTE *)((UBYTE *)frame_ + 6)) == 0x1b) || ((*(UBYTE *)((UBYTE *)frame_ + 6)) == 0x1c)) || ((*(UBYTE *)((UBYTE *)frame_ + 6)) == 0x1d)) || ((*(UBYTE *)((UBYTE *)frame_ + 6)) == 0x20)) {
         *p5 = (*(UBYTE *)((UBYTE *)frame_ + 6));
@@ -515,43 +515,44 @@ void CombatantFalls(Player *p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
   BYTE cVar3;
   BYTE cVar4;
+  UBYTE bVar5;
   UWORD p2;
-  UWORD uVar5;
+  UWORD uVar6;
 
   
   if (GameMode == 5) {
-    bVar1 = 1;
-    while ((bVar1 < 9 && (*(Player **)(&DAT_768f6 + (LONG)(WORD)(UWORD)bVar1 * 10) != p1))) {
-      bVar1++;
+    bVar5 = 1;
+    while ((bVar5 < 9 && (*(Player **)(&DAT_768f6 + (LONG)(WORD)(UWORD)bVar5 * 10) != p1))) {
+      bVar5++;
     }
-    if (8 < bVar1) {
-      bVar1 = CombatantIndex(p1);
+    if (8 < bVar5) {
+      uVar1 = CombatantIndex(p1);
       cVar2 = CombatantX(p1);
       cVar3 = CombatantY(p1);
       cVar4 = CombatantVisible(p1,1);
       if (cVar4 == '\0') {
         CenterView((WORD)cVar2,(WORD)cVar3,3,8);
       }
-      DrawCombatCellAt(0,0,(UWORD)bVar1);
+      DrawCombatCellAt(0,0,uVar1 & 0xff);
       PlaySound(6);
       ClipCombatView();
-      for (uVar5 = 0; (UBYTE)uVar5 < 9; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
+      for (uVar6 = 0; (UBYTE)uVar6 < 9; uVar6 = (UWORD)(UBYTE)((UBYTE)uVar6 + 1)) {
         for (p2 = 0; (UBYTE)p2 < 6; p2 = (UWORD)(UBYTE)((UBYTE)p2 + 1)) {
-          cVar4 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6],p2,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+          cVar4 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6],p2,&(*(BYTE *)((UBYTE *)frame_ + 3)),
                             &(*(BYTE *)((UBYTE *)frame_ + 2)));
           if ((cVar4 != '\0') &&
              (cVar4 = InView((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
-                             (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                             (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1]),
+                             (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(uVar1 & 0xff) + 3),
+                             (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(uVar1 & 0xff)]),
              cVar4 != '\0')) {
             DrawCombatIcon((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
-                           (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                           (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],3,uVar5 & 1,
-                           0x18);
+                           (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(uVar1 & 0xff) + 3),
+                           (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(uVar1 & 0xff)],3,
+                           uVar6 & 1,0x18);
           }
         }
         UpdateScreen();
@@ -576,9 +577,9 @@ void CombatantFalls(Player *p1)
         *(WORD *)(&DAT_768fc + (LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10) = (WORD)cVar3;
       }
       WaitShort();
-      DrawCombatCellAt(0,0,(UWORD)bVar1);
-      bVar1 = CombatantIndex(p1);
-      (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] = 0;
+      DrawCombatCellAt(0,0,uVar1 & 0xff);
+      uVar1 = CombatantIndex(p1);
+      (&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6] = 0;
       RebuildOccupancy();
       CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,3,8);
       p1->turn->initiative = 0;
@@ -602,34 +603,33 @@ BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 {
     LONG frame_[6];   /* original stack frame: uStack_7=-$7, local_6=-$6, local_5=-$5 */
   UBYTE bVar1;
-  UBYTE bVar2;
-  UWORD uVar3;
-  BYTE cVar4;
+  UWORD uVar2;
+  BYTE cVar3;
 
   
   if (GameMode == 5) {
-    cVar4 = '\0';
-    bVar2 = CombatantIndex(p1);
-    (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6] = p1->combat_size & 0x7f;
-    *(UWORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar2 * 6) = p2 & 0xff;
-    *(UWORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar2 * 6) = p3 & 0xff;
+    cVar3 = '\0';
+    uVar2 = CombatantIndex(p1);
+    (&DAT_762a1)[(LONG)(WORD)(uVar2 & 0xff) * 6] = p1->combat_size & 0x7f;
+    *(UWORD *)(&CombatantPos + (LONG)(WORD)(uVar2 & 0xff) * 6) = p2 & 0xff;
+    *(UWORD *)(&DAT_7629e + (LONG)(WORD)(uVar2 & 0xff) * 6) = p3 & 0xff;
     ProbeCombatStep(p1,8,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 2)),&(*(UBYTE *)((UBYTE *)frame_ + 1)));
     if ((((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(UBYTE *)((UBYTE *)frame_ + 2)) != 0)) && ((&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 2)) * 4] != -1)) {
-      cVar4 = 1;
+      cVar3 = 1;
       if (((BYTE)p4 != '\0') && (p1->turn->not_party == 0)) {
-        for (uVar3 = 1; (UBYTE)uVar3 <= DAT_768fe; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar3 * 10) == p1) {
-            if ((&DAT_768fe)[(LONG)(WORD)uVar3 * 10] != 0x1f) {
-              (*(UBYTE *)((UBYTE *)frame_ + 2)) = (&DAT_768fe)[(LONG)(WORD)uVar3 * 10];
+        for (uVar2 = 1; (UBYTE)uVar2 <= DAT_768fe; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
+          if (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar2 * 10) == p1) {
+            if ((&DAT_768fe)[(LONG)(WORD)uVar2 * 10] != 0x1f) {
+              (*(UBYTE *)((UBYTE *)frame_ + 2)) = (&DAT_768fe)[(LONG)(WORD)uVar2 * 10];
             }
-            SetMem(&DAT_768f6 + (LONG)(WORD)uVar3 * 10,10,0);
+            SetMem(&DAT_768f6 + (LONG)(WORD)uVar2 * 10,10,0);
           }
         }
         bVar1 = false;
-        for (uVar3 = 1; (UBYTE)uVar3 <= DAT_768fe; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if (((*(LONG *)(&DAT_768f6 + (LONG)(WORD)uVar3 * 10) != 0) &&
-              (*(UWORD *)(&DAT_768fa + (LONG)(WORD)uVar3 * 10) == (p2 & 0xffU))) &&
-             (*(UWORD *)(&DAT_768fc + (LONG)(WORD)uVar3 * 10) == (p3 & 0xffU))) {
+        for (uVar2 = 1; (UBYTE)uVar2 <= DAT_768fe; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
+          if (((*(LONG *)(&DAT_768f6 + (LONG)(WORD)uVar2 * 10) != 0) &&
+              (*(UWORD *)(&DAT_768fa + (LONG)(WORD)uVar2 * 10) == (p2 & 0xffU))) &&
+             (*(UWORD *)(&DAT_768fc + (LONG)(WORD)uVar2 * 10) == (p3 & 0xffU))) {
             bVar1 = true;
           }
         }
@@ -640,13 +640,13 @@ BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
       RebuildOccupancy();
     }
     else {
-      (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6] = 0;
+      (&DAT_762a1)[(LONG)(WORD)(uVar2 & 0xff) * 6] = 0;
     }
   }
   else {
-    cVar4 = 1;
+    cVar3 = 1;
   }
-  return cVar4;
+  return cVar3;
 }
 
 /*
@@ -656,22 +656,21 @@ BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 void SetCombatantFrame(Player *p1,WORD p2,WORD p3)
 
 {
-  UBYTE bVar1;
-  UWORD p3_00;
+  UWORD uVar1;
   BYTE cVar2;
   WORD p2_00;
   WORD p4;
   
   *(UBYTE *)(Combatants + 6) = (UBYTE)p3;
-  bVar1 = CombatantIndex(p1);
-  *(UBYTE *)(Combatants + 7) = (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6];
+  uVar1 = CombatantIndex(p1);
+  *(UBYTE *)(Combatants + 7) = (&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6];
   if (DAT_75e25 != '\0') {
-    p3_00 = p2 & 0xff;
+    uVar1 = p2 & 0xff;
     p4 = 8;
     cVar2 = CombatantY(p1);
     p2_00 = (WORD)cVar2;
     cVar2 = CombatantX(p1);
-    CenterView((WORD)cVar2,p2_00,p3_00,p4);
+    CenterView((WORD)cVar2,p2_00,uVar1,p4);
   }
   *(UBYTE *)(Combatants + 6) = 0;
   *(UBYTE *)(Combatants + 7) = 1;

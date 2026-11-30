@@ -17,14 +17,14 @@ void SpellTeleport(void)
 
 {
   Player *p1;
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
   WORD p2;
   ULONG uVar3;
   
   p1 = CurrentPlayer;
-  bVar1 = CombatantIndex(CurrentPlayer);
-  DrawCombatCellAt(0,0,(UWORD)bVar1);
+  uVar1 = CombatantIndex(CurrentPlayer);
+  DrawCombatCellAt(0,0,uVar1 & 0xff);
   PlaceCombatant(p1,(WORD)DAT_76c50,(WORD)DAT_76c51,0);
   uVar3 = 8;
   cVar2 = CombatantY(p1);

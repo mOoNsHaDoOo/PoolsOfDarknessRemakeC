@@ -20,8 +20,8 @@ BYTE AiTryTurnUndead(Player *p1)
 
 {
     LONG frame_[7];   /* original stack frame: local_9=-$9, auStack_8=-$8 */
-  BYTE cVar1;
-  UBYTE bVar2;
+  WORD sVar1;
+  BYTE cVar2;
   BYTE cVar3;
 
   
@@ -31,8 +31,8 @@ BYTE AiTryTurnUndead(Player *p1)
   }
   (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0xd;
   if ((p1->turn->turned_undead < DAT_75e27) &&
-     (((cVar1 = ClassLevel(p1,0), cVar1 != '\0' || (bVar2 = ClassLevel(p1,3), 2 < bVar2)) &&
-      (cVar1 = FindUndead(p1,((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 3))), cVar1 != '\0')))) {
+     (((sVar1 = ClassLevel(p1,0), (BYTE)sVar1 != '\0' || (sVar1 = ClassLevel(p1,3), 2 < (UBYTE)sVar1)
+       ) && (cVar2 = FindUndead(p1,((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 3))), cVar2 != '\0')))) {
     cVar3 = 1;
     TurnUndead(p1);
   }
@@ -56,27 +56,28 @@ BYTE FUN_168a6(void)
 BYTE AiTryCast(Player *p1)
 
 {
-  UBYTE bVar2;
-  BYTE cVar3;
-  BYTE cVar4;
+  UBYTE bVar3;
   WORD sVar1;
+  WORD sVar2;
+  BYTE cVar4;
   BYTE local_9 [69];   /* Ghidra: 5 */
   
   if (p1->turn->fleeing == 0) {
     if (((GameVars->unk_002 == 0) && (p1->turn->can_cast != 0)) &&
        ((0x7e < p1->control || (DAT_75e28 != '\0')))) {
       local_9[0] = '\0';
-      bVar2 = AiChooseSpell(p1);
-      cVar3 = ClassLevel(p1,2);
-      cVar4 = ClassLevel(p1,3);
-      cVar4 += cVar3;
-      cVar3 = ClassLevel(p1,4);
-      cVar3 += cVar4;
-      cVar4 = ClassLevel(p1,1);
-      if (((bVar2 != 0) &&
-          (sVar1 = RollDice(1,100), (WORD)(UWORD)(UBYTE)((cVar4 + cVar3) * 4) < sVar1)) &&
-         (sVar1 = RollDice(1,5), sVar1 <= (WORD)(UWORD)SpellTable[bVar2].ai_level)) {
-        BeginCasting((UWORD)bVar2,1,(LONG)local_9);
+      bVar3 = AiChooseSpell(p1);
+      sVar1 = ClassLevel(p1,2);
+      cVar4 = (BYTE)sVar1;
+      sVar1 = ClassLevel(p1,3);
+      cVar4 = (BYTE)sVar1 + cVar4;
+      sVar1 = ClassLevel(p1,4);
+      cVar4 = (BYTE)sVar1 + cVar4;
+      sVar1 = ClassLevel(p1,1);
+      if (((bVar3 != 0) &&
+          (sVar2 = RollDice(1,100), (WORD)(UWORD)(UBYTE)(((BYTE)sVar1 + cVar4) * 4) < sVar2)) &&
+         (sVar1 = RollDice(1,5), sVar1 <= (WORD)(UWORD)SpellTable[bVar3].ai_level)) {
+        BeginCasting((UWORD)bVar3,1,(LONG)local_9);
       }
     }
     else {

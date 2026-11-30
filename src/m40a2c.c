@@ -16,17 +16,18 @@ extern __far BYTE LAB_40aa8[];
 void SpellMagicMissile(void)
 
 {
-  BYTE cVar2;
-  WORD sVar1;
+  UBYTE bVar1;
+  WORD sVar2;
   WORD p5;
   UBYTE *p6;
   
-  cVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
+  sVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
+  bVar1 = (BYTE)sVar2 + 1;
   p6 = &LAB_40a88;
   p5 = 8;
-  sVar1 = RollDamageDice((WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)(cVar2 + 1U) / 2),4);
-  ApplySpellToTargets((UWORD)CastingSpell,0,0,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)(cVar2 + 1U) / 2) + sVar1,p5,
-            (LONG)p6);
+  sVar2 = RollDamageDice((WORD)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2),4);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,(WORD)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) + sVar2,p5,
+                      (LONG)p6);
   return;
 }
 

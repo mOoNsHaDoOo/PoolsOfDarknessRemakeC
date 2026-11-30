@@ -239,7 +239,7 @@ BYTE AiSpellTargetScore(Player *p1,WORD p2)
     if (DAT_76d44 != 0) {
       while ((bVar3 <= bVar4 && (cVar2 < 1))) {
         cVar2 = AiSpellWorth((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
-                          p2 & 0xff,(WORD)(BYTE)bVar1);
+                             p2 & 0xff,(WORD)(BYTE)bVar1);
         bVar3++;
       }
     }
@@ -254,19 +254,20 @@ BYTE AiSpellTargetScore(Player *p1,WORD p2)
 BYTE FUN_1bf74(Player *p1)
 
 {
-  BYTE cVar2;
+  UWORD uVar1;
   UBYTE bVar3;
-  WORD sVar1;
+  WORD sVar2;
   WORD iVar4;
   
-  cVar2 = ClassLevel(p1,3);
-  if (cVar2 == '\0') {
+  uVar1 = ClassLevel(p1,3);
+  uVar1 = uVar1 & 0xff;
+  if (uVar1 == 0) {
     iVar4 = 0;
   }
-  else if (cVar2 == 1) {
+  else if (uVar1 == 1) {
     iVar4 = 0x14;
   }
-  else if (cVar2 == 2) {
+  else if (uVar1 == 2) {
     iVar4 = 0x28;
   }
   else {
@@ -278,8 +279,8 @@ BYTE FUN_1bf74(Player *p1)
   else {
     bVar3 = p1->ability[AB_CHA].current * 5 + 0xbf;
   }
-  sVar1 = RollDice(1,100);
-  return sVar1 < (WORD)((UWORD)bVar3 + iVar4);
+  sVar2 = RollDice(1,100);
+  return sVar2 < (WORD)((UWORD)bVar3 + iVar4);
 }
 
 /*
@@ -289,29 +290,30 @@ BYTE FUN_1bf74(Player *p1)
 void SetCombatControl(void)
 
 {
-  BYTE cVar1;
-  Player *pPVar2;
+  WORD sVar1;
+  BYTE cVar2;
   Player *pPVar3;
+  Player *pPVar4;
   
-  for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
-    if (pPVar2->combat_side == 0) {
-      pPVar2->auto_control = pPVar2->control & 0x80;
+  for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+    if (pPVar3->combat_side == 0) {
+      pPVar3->auto_control = pPVar3->control & 0x80;
     }
     else {
-      pPVar2->auto_control = 1;
+      pPVar3->auto_control = 1;
     }
   }
-  for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
-    if ((pPVar2->combat_side == 0) && ((pPVar2->control & 0x80) == 0)) {
-      cVar1 = ClassLevel(pPVar2,3);
-      if ((cVar1 != '\0') && (pPVar2->status == 0)) {
-        for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
-          if ((((pPVar3->combat_side == 0) && ((pPVar3->control & 0x80) != 0)) &&
-              (pPVar3->auto_control != 0)) &&
-             ((pPVar3->status == 0 && (3 < pPVar3->ability[AB_INT].current)))) {
-            cVar1 = FUN_1bf74(pPVar2);
-            if (cVar1 != '\0') {
-              pPVar3->auto_control = 0;
+  for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+    if ((pPVar3->combat_side == 0) && ((pPVar3->control & 0x80) == 0)) {
+      sVar1 = ClassLevel(pPVar3,3);
+      if (((BYTE)sVar1 != '\0') && (pPVar3->status == 0)) {
+        for (pPVar4 = PartyList; pPVar4 != (Player *)0x0; pPVar4 = pPVar4->next) {
+          if ((((pPVar4->combat_side == 0) && ((pPVar4->control & 0x80) != 0)) &&
+              (pPVar4->auto_control != 0)) &&
+             ((pPVar4->status == 0 && (3 < pPVar4->ability[AB_INT].current)))) {
+            cVar2 = FUN_1bf74(pPVar3);
+            if (cVar2 != '\0') {
+              pPVar4->auto_control = 0;
             }
           }
         }

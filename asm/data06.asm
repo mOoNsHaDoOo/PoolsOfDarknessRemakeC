@@ -39,13 +39,12 @@
 	xdef	_ALV_7097e
 	xdef	_ALV_70984
 	xdef	_ALV_70996
-	xdef	_ALV_7099c
 	xdef	_ALV_709a2
 	xdef	_ALV_709ae
+	xdef	_ALV_709b4
 	xdef	_ALV_709ba
 	xdef	_ALV_709c0
 	xdef	_ALV_709c6
-	xdef	_ALV_709cc
 	xdef	_ALV_709d2
 	xref	_WaitForInput
 	xref	_WaitTicks

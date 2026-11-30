@@ -82,14 +82,15 @@ void FUN_26174(UBYTE *p1)
 void EffectRangerGiantDamage(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
-  UBYTE bVar1;
+  UBYTE bVar2;
+  UWORD uVar1;
   
   if ((BYTE)p4 == '\0') {
     ActionTarget = p1->turn->target;
-    bVar1 = CombatantDistance(p1,ActionTarget);
-    if ((bVar1 < 2) && ((ActionTarget->creature_flags & 8) != 0)) {
-      bVar1 = ClassLevel(p1,4);
-      DamageAmount = (UWORD)bVar1 + DamageAmount;
+    bVar2 = CombatantDistance(p1,ActionTarget);
+    if ((bVar2 < 2) && ((ActionTarget->creature_flags & 8) != 0)) {
+      uVar1 = ClassLevel(p1,4);
+      DamageAmount = (uVar1 & 0xff) + DamageAmount;
     }
   }
   return;
@@ -183,11 +184,11 @@ void FUN_262f6(UBYTE *p1)
 void EffectPaladinCureUses(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   
   if ((BYTE)p4 != '\0') {
-    bVar1 = ClassLevel(p1,3);
-    p1->cure_disease_uses = (BYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 5) + 1;
+    uVar1 = ClassLevel(p1,3);
+    p1->cure_disease_uses = (BYTE)((ULONG)(LONG)(WORD)(uVar1 & 0xff) / 5) + 1;
   }
   return;
 }

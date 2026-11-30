@@ -7,14 +7,12 @@
 	xdef	_FUN_385d0
 	xdef	_LAB_38790
 	xdef	_LAB_38792
-	xdef	_FUN_387da
 	xdef	_FUN_388ac
 	xdef	_FUN_3896e
 	xdef	_LAB_38ce6
 	xdef	_LAB_38ce7
 	xref	_SetChosenPlayer
 	xref	_GetChosenPlayer
-	xref	_FUN_38192
 	xref	_FUN_38396
 	xref	_FUN_383a4
 	xref	_MenuAlloc
@@ -24,15 +22,13 @@
 	xref	_SplitMenuWords
 	xref	_FUN_386a4
 	xref	_FUN_38796
+	xref	_FUN_387da
 	xref	_FUN_38a7c
 	xref	_PrepareMenuBar
 	xref	_FUN_38b72
 	xref	_FUN_38b7a
 	xref	_BuildMenuHotkeys
-	xref	_ALV_7000c
-	xref	_ALV_70018
 	xref	_ALV_701c2
-	xref	_ALV_70402
 	xref	_ALV_70a56
 	xref	_ALV_70a5c
 	xref	_ALV_70b4c
@@ -47,7 +43,6 @@
 	xref	_DAT_74f85
 	xref	_DAT_74f8e
 	xref	_PartyList
-	xref	_CurrentPlayer
 	xref	_DAT_77930
 	xref	_DAT_77932
 	xref	_DAT_779de
@@ -168,90 +163,7 @@ _LAB_38792:
 
 ; _FUN_38796 [$38796-$387da] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_387da   [$387da]
-; called from: _FUN_3896e
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_FUN_387da:
-	link.w	a5,#$fffc
-	movem.l	d2-d4/a2,-(sp)
-	clr.b	_DAT_72362(a4)
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	12(a5),-(sp)
-	move.w	10(a5),-(sp)
-	move.w	_DAT_77932(a4),-(sp)
-	move.w	_DAT_77930(a4),-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d4
-	ext.l	d4
-	divs.w	#4,d4
-	moveq	#0,d2
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d3
-	lea	16(sp),sp
-_LAB_38818:
-	cmpi.b	#1,d3
-	beq.w	_LAB_3882e
-	cmpa.l	_CurrentPlayer(a4),a2
-	bne.w	_LAB_38828
-	moveq	#1,d3
-	bra.w	_LAB_3882c
-_LAB_38828:
-	movea.l	(a2),a2
-	addq.w	#1,d2
-_LAB_3882c:
-	bra.w	_LAB_38818
-_LAB_3882e:
-	cmp.w	d4,d2
-	bne.w	_LAB_38856
-	cmpi.w	#$d,_MenuMode(a4)
-	beq.w	_LAB_38842
-	cmpi.w	#9,_MenuMode(a4)
-	bne.w	_LAB_38856
-_LAB_38842:
-	move.w	#$14,-(sp)
-	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	move.b	#1,_DAT_72362(a4)
-	addq.w	#4,sp
-_LAB_38856:
-	cmp.w	d4,d2
-	beq.w	_LAB_38882
-	jsr	_ALV_7000c(a4)                     ; far call -> _FUN_10010
-	tst.b	d0
-	bne.w	_LAB_3886e
-	move.w	#$85,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
-	addq.w	#2,sp
-	bra.w	_LAB_38872
-_LAB_3886e:
-	jsr	_ALV_70018(a4)                     ; far call -> _MoveMemberDown
-_LAB_38872:
-	move.w	d2,d0
-	addq.w	#1,d0
-	move.w	d0,d2
-	ext.l	d2
-	divs.w	_DAT_779de(a4),d2
-	swap	d2
-	bra.w	_LAB_38856
-_LAB_38882:
-	tst.b	_DAT_72362(a4)
-	bne.w	_LAB_388a4
-	cmpi.w	#$c,_MenuMode(a4)
-	bne.w	_LAB_3889a
-	move.w	#1,-(sp)
-	jsr	_FUN_38192
-	addq.w	#2,sp
-_LAB_3889a:
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
-	addq.w	#4,sp
-_LAB_388a4:
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _FUN_387da [$387da-$388ac] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_388ac   [$388ac]
@@ -394,7 +306,7 @@ _LAB_389fa:
 _LAB_38a0a:
 	clr.w	-(sp)
 	move.w	#$14,-(sp)
-	pea	_FUN_387da(pc)
+	pea	_FUN_387da
 	move.w	#$22,-(sp)
 	move.w	#$a0,d0
 	sub.w	d2,d0
@@ -412,7 +324,7 @@ _LAB_38a0a:
 	bra.w	_LAB_38a70
 _LAB_38a40:
 	clr.w	-(sp)
-	pea	_FUN_387da(pc)
+	pea	_FUN_387da
 	move.w	#$22,-(sp)
 	move.w	#$a0,d0
 	sub.w	d2,d0

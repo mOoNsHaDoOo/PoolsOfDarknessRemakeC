@@ -19,11 +19,12 @@ void SpellPowerWordStun(void)
 
 {
   Player *p1;
-  WORD sVar1;
   UBYTE bVar2;
   UBYTE *p8;
-  UBYTE bVar3;
-  LONG lVar4;
+  WORD sVar1;
+  UWORD uVar4;
+  ULONG uVar3;
+  LONG lVar5;
   
   p1 = FirstSpellTarget;
   DAT_76c53 = 1;
@@ -80,10 +81,11 @@ override_jmp_00043924_case_0:
     bVar2 = 0;
   }
   p8 = (UBYTE *)FormatText((LONG)LAB_43976 /* "is %s" */,DAT_72150);
-  lVar4 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].save_kind << 0x10;
-  sVar1 = 0;
-  bVar3 = SpellCasterLevel(0x75,1);
-  ApplySpellEffect(p1,(UWORD)SpellTable[0x75].effect,(UWORD)bVar2,(UWORD)bVar3,sVar1,
-                   (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4,p8);
+  lVar5 = (ULONG)(UWORD)(WORD)(BYTE)SpellTable[0x75].save_kind << 0x10;
+  uVar4 = 0;
+  sVar1 = SpellCasterLevel(0x75,1);
+  uVar3 = CONCAT22(sVar1,uVar4) & 0xffffff;
+  ApplySpellEffect(p1,(UWORD)SpellTable[0x75].effect,(UWORD)bVar2,(WORD)(uVar3 >> 0x10),(WORD)uVar3,
+                   (WORD)((ULONG)lVar5 >> 0x10),(WORD)lVar5,p8);
   return;
 }

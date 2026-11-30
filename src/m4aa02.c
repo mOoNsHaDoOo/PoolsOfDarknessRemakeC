@@ -126,7 +126,7 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
     }
   }
   DrawMapIcon((BYTE)((BYTE)p1 - (BYTE)sVar2) + 2,(BYTE)((BYTE)p2 - (BYTE)sVar3) + 2,
-            (WORD)((ULONG)(LONG)(WORD)(p3 & 0xff) / 2) + 0x110,1,0);
+              (WORD)((ULONG)(LONG)(WORD)(p3 & 0xff) / 2) + 0x110,1,0);
   UpdateScreen();
   return;
 }

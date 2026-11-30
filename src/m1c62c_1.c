@@ -5,7 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UWORD DAT_749a6;
+extern volatile UWORD DAT_749a8;
+extern volatile UBYTE DAT_749b2;
 extern volatile BYTE DAT_749c0;
+extern volatile UWORD DAT_76e78;
+extern volatile UWORD DAT_76e7a;
 
 /*
  * FUN_1c7ec   [$1c7ec, original module m1c62c_1]
@@ -15,4 +20,26 @@ BYTE FUN_1c7ec(void)
 
 {
   return DAT_749c0;
+}
+
+/*
+ * ChooseIconHead   [$1cada, original module m1c62c_1]
+ * called from: EditCombatIcon
+ */
+void ChooseIconHead(void)
+
+{
+  DrawHeadChoices();
+  DAT_76e78 = 0;
+  DAT_76e7a = 0;
+  DAT_749a8 = 0;
+  DAT_749a6 = 0;
+  FUN_38a7c();
+  BeginGadgets();
+  AddUiGadget(5);
+  DrawGadgets(1);
+  RunGadgets((UBYTE *)0x0);
+  EndGadgets();
+  DAT_749b2 = 0;
+  return;
 }

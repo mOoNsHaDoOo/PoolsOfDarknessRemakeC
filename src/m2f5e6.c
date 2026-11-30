@@ -42,13 +42,13 @@ extern Player * volatile PartyList;
 void EclAddNpc(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   
   EclReadOperands(2);
-  bVar1 = EclEvalOperand(1);
-  AddNpcToParty((UWORD)bVar1);
-  bVar1 = EclEvalOperand(2);
-  CurrentPlayer->control = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar1 / 2) | 0x80;
+  uVar1 = EclEvalOperand(1);
+  AddNpcToParty(uVar1 & 0xff);
+  uVar1 = EclEvalOperand(2);
+  CurrentPlayer->control = (UBYTE)((ULONG)(LONG)(WORD)(uVar1 & 0xff) / 2) | 0x80;
   RecalcStats(CurrentPlayer);
   ShowPartyList(CurrentPlayer);
   return;
@@ -63,7 +63,7 @@ void EclSpell(void)
 {
   UBYTE bVar1;
   UBYTE bVar2;
-  UBYTE bVar3;
+  WORD sVar3;
   WORD p1;
   WORD p1_00;
   UWORD p2;
@@ -72,7 +72,7 @@ void EclSpell(void)
   
   bVar2 = false;
   EclReadOperands(3);
-  bVar3 = EclEvalOperand(1);
+  sVar3 = EclEvalOperand(1);
   p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   p1_00 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
   p2 = 1;
@@ -82,7 +82,7 @@ void EclSpell(void)
     p2 = 0;
     if (pPVar5->active != 0) {
       do {
-        if (pPVar5->memorized[(WORD)p2] == bVar3) {
+        if (pPVar5->memorized[(WORD)p2] == (UBYTE)sVar3) {
           bVar2 = true;
         }
         else if ((UBYTE)p2 < 0x8c) {

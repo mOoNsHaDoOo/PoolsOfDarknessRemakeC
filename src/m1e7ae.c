@@ -127,6 +127,45 @@ void FixAlignmentForClass(void)
 }
 
 /*
+ * UpdateAlignmentGadgets   [$1f160, original module m1e7ae]
+ * called from: FUN_1f38c, FUN_1f3c4
+ */
+void UpdateAlignmentGadgets(void)
+
+{
+  UBYTE bVar1;
+  UBYTE bVar2;
+  UWORD uVar3;
+  UBYTE bVar4;
+  
+  bVar1 = (&DAT_7123e)
+          [(LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc];
+  uVar3 = 1;
+  while (bVar4 = (UBYTE)uVar3, bVar4 < 4) {
+    bVar2 = false;
+    DAT_757a2 = '\0';
+    while (((WORD)DAT_757a2 < (WORD)(UWORD)bVar1 && (!bVar2))) {
+      NewCharacter->alignment = (bVar4 + (BYTE)DAT_749bc * 3) - 4;
+      if ((&DAT_7123f)
+          [(LONG)(WORD)DAT_757a2 +
+           (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
+          NewCharacter->alignment) {
+        bVar2 = true;
+      }
+      DAT_757a2++;
+    }
+    if (bVar2) {
+      GadgetMessage(uVar3 + 0x20,0x18);
+    }
+    else {
+      GadgetMessage(uVar3 + 0x20,0x10);
+    }
+    uVar3 = (UWORD)(UBYTE)(bVar4 + 1);
+  }
+  return;
+}
+
+/*
  * FUN_1f23a   [$1f23a, original module m1e7ae]
  * called from: FUN_1f3c4, FixAlignmentForClass
  */

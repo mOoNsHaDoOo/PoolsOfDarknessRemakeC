@@ -74,7 +74,7 @@ BYTE EclHorizontalChoice(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
  * called from: EclVerticalMenu
  */
 void EclListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,LONG p9,
-              LONG p10,LONG p11)
+                LONG p10,LONG p11)
 
 {
   UBYTE uStack_61;

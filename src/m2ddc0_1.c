@@ -28,17 +28,17 @@ BYTE FUN_2ddc8(void)
 void EclLoadCharacter(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   UBYTE bVar2;
   Player *pPVar3;
   
   DAT_74e18 = 1;
   EclReadOperands(1);
   bVar2 = 0;
-  bVar1 = EclEvalOperand(1);
+  uVar1 = EclEvalOperand(1);
   pPVar3 = PartyList;
-  if ((bVar1 & 0x7f) != 0) {
-    for (; (bVar2 < (bVar1 & 0x7f) && (pPVar3 != (Player *)0x0)); pPVar3 = pPVar3->next) {
+  if ((uVar1 & 0x7f) != 0) {
+    for (; (bVar2 < ((UBYTE)uVar1 & 0x7f) && (pPVar3 != (Player *)0x0)); pPVar3 = pPVar3->next) {
       bVar2++;
     }
   }

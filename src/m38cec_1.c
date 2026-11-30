@@ -5,19 +5,54 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_72360;
-extern volatile WORD DAT_72366;
+extern volatile BYTE DAT_72363;
 extern UBYTE * volatile DAT_731ba;
-extern volatile ULONG DAT_74e30;
-extern UBYTE * volatile DAT_74e34;
+extern volatile BYTE DAT_74e38;
+extern volatile BYTE DAT_74e39;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_757c9;
-extern volatile BYTE DAT_77922;
 extern volatile WORD DAT_77930;
 extern volatile WORD DAT_77932;
-extern volatile UBYTE MenuEntries;
 extern volatile WORD MenuMode;
+
+/*
+ * FUN_3920c   [$3920c, original module m38cec_1]
+ * called from: BuildCombatMenu, CombatMove
+ */
+BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
+
+{
+  BYTE cVar1;
+  WORD p1_00;
+  BYTE cVar2;
+  UBYTE auStack_54 [144];   /* Ghidra: 80 */
+  
+  cVar2 = (BYTE)p5;
+  cVar1 = (BYTE)p6;
+  if ((DAT_74e39 != (BYTE)p5) || (DAT_74e38 != (BYTE)p6)) {
+    FUN_38a7c();
+    DAT_74e39 = cVar2;
+    DAT_74e38 = cVar1;
+  }
+  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
+  FUN_38b72(p1_00);
+  if (DAT_74f2c != '\0') {
+    AddUiGadget(5);
+  }
+  if (DAT_74f2c != '\0') {
+    AddUiGadget(5);
+  }
+  if (DAT_74f2c != '\0') {
+    AddUiGadget(7);
+  }
+  SetMenuMode(4);
+  cVar2 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
+  if (DAT_72363 != '\0') {
+    DAT_72363 = '\0';
+    cVar2 = ' ';
+  }
+  return cVar2;
+}
 
 /*
  * WaitContinue   [$39666, original module m38cec_1]
@@ -77,110 +112,4 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
   }
   cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
-}
-
-/*
- * ListMenu   [$39b60, original module m38cec_1]
- * called from: AddCharacterMenu, ChooseCoinType, DeleteCharacterMenu, DropItemToVault, DualClassMenu, EclListMenu, ShopBuyMenu, ShowPartySpellEffects ...
- */
-BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
-             UBYTE *p10,UBYTE *p11,UBYTE *p12)
-
-{
-    LONG frame_[33];   /* original stack frame: uStack_73=-$73, local_72=-$72, local_22=-$22, local_20=-$20, local_1e=-$1e, local_1c=-$1c, local_1a=-$1a, local_18=-$18, local_16=-$16, local_14=-$14, local_12=-$12, local_e=-$e, local_a=-$a, uStack_5=-$5 */
-  BYTE cVar2;
-  WORD p1_00;
-  WORD sVar1;
-  UBYTE bVar3;
-  WORD iVar4;
-  WORD *p1_01;
-
-  
-  if (p7 == (UBYTE *)0x0) {
-    cVar2 = 0x1b;
-  }
-  else {
-    p1_00 = PrepareMenuBar(p2,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
-    sVar1 = MinWord(*(WORD *)p11,DAT_72366);
-    (*(WORD *)((UBYTE *)frame_ + 92)) = MaxWord(0,sVar1);
-    DAT_74e34 = p7;
-    iVar4 = 0;
-    for (; p7 != (UBYTE *)0x0; p7 = *(UBYTE **)(p7 + 0x2a)) {
-      if ((iVar4 == *(WORD *)p11) && (p7[0x29] != '\0')) {
-        *(WORD *)p11 = *(WORD *)p11 + 1;
-      }
-      iVar4++;
-    }
-    (*(WORD *)((UBYTE *)frame_ + 82)) = (WORD)(BYTE)p4 << 2;
-    (*(WORD *)((UBYTE *)frame_ + 84)) = (WORD)(BYTE)p3 << 2;
-    (*(WORD *)((UBYTE *)frame_ + 86)) = (WORD)(BYTE)p6 - (WORD)(BYTE)p4;
-    (*(WORD *)((UBYTE *)frame_ + 88)) = (WORD)(BYTE)p5 - (WORD)(BYTE)p3;
-    if ((WORD)(BYTE)p6 - (WORD)(BYTE)p4 < iVar4) {
-      (*(WORD *)((UBYTE *)frame_ + 90)) = 2;
-    }
-    else {
-      (*(WORD *)((UBYTE *)frame_ + 90)) = 0;
-    }
-    (*(UWORD *)((UBYTE *)frame_ + 94)) = *(UWORD *)p11;
-    (*(WORD *)((UBYTE *)frame_ + 96)) = p1_00 + 1;
-    (*(CODE * *)((UBYTE *)frame_ + 98)) = FUN_39ae4;
-    (*(CODE * *)((UBYTE *)frame_ + 102)) = FUN_39b4e;
-    (*(ULONG *)((UBYTE *)frame_ + 106)) = 0;
-    if ((*(WORD *)((UBYTE *)frame_ + 90)) == 0) {
-      if ((BYTE)p5 != '&') {
-        (*(WORD *)((UBYTE *)frame_ + 88)) = (*(WORD *)((UBYTE *)frame_ + 88)) + 1;
-      }
-    }
-    else if ((BYTE)p5 == '&') {
-      (*(WORD *)((UBYTE *)frame_ + 88)) = (*(WORD *)((UBYTE *)frame_ + 88)) + -1;
-    }
-    FUN_38a7c();
-    BeginGadgets();
-    DrawOnFrontScreen(1);
-    SetDrawMode(1);
-    ClearStatusLine();
-    FUN_386a4(p1_00,(UBYTE *)((BYTE * *)((UBYTE *)frame_ + 2)),(UBYTE *)p1,0,1);
-    DrawGadgets(1);
-    SetDrawMode(0);
-    UpdateScreen();
-    p1_01 = &(*(WORD *)((UBYTE *)frame_ + 82));
-    ListBoxInit((UBYTE *)p1_01,(WORD)(BYTE)*p10);
-    *p10 = 0;
-    GadgetMessage(1,0x21,0x40,(WORD)((ULONG)p1_01 >> 0x10));
-    sVar1 = WaitMenuEvent(0);
-    if (DAT_72360 == '\0') {
-      EndGadgets();
-      if (sVar1 == 0) {
-        cVar2 = 0x1b;
-        DAT_757c6 = 1;
-      }
-      else if (p1_00 < sVar1) {
-        cVar2 = *((BYTE * *)((UBYTE *)frame_ + 2))[0];
-      }
-      else {
-        cVar2 = *((BYTE * *)((UBYTE *)frame_ + 2))[sVar1 + -1];
-      }
-      bVar3 = 0;
-      while ((bVar3 < 0x14 && ((&DAT_757c9)[(ULONG)bVar3 * 2] != cVar2))) {
-        bVar3++;
-      }
-      if (bVar3 < 0x14) {
-        cVar2 = (&MenuEntries)[(ULONG)bVar3 * 2];
-      }
-      else if (cVar2 == 0x1b) {
-        cVar2 = 0x1b;
-      }
-      else {
-        cVar2 = -1;
-      }
-      *(UWORD *)p11 = (*(UWORD *)((UBYTE *)frame_ + 94));
-      FUN_39ae4(*(WORD *)p11,&(*(UBYTE *)((UBYTE *)frame_ + 111)));
-      *(ULONG *)p12 = DAT_74e30;
-      DAT_72366 = (*(WORD *)((UBYTE *)frame_ + 92));
-    }
-    else {
-      cVar2 = DAT_77922;
-    }
-  }
-  return cVar2;
 }

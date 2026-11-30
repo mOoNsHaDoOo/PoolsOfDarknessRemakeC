@@ -25,24 +25,25 @@ extern volatile SpellInfo SpellTable[128];
 void AddItemSpells(WORD p1,WORD p2)
 
 {
-  BYTE cVar1;
-  UWORD uVar2;
+  BYTE cVar2;
+  WORD sVar1;
+  UWORD uVar3;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if (((BYTE)p2 == '\0') || (ItemTypes[DAT_77a3e->type].slot != 0xc)) {
-    cVar1 = FindEffect(CurrentPlayer,EF_READING_MAGIC,auStack_8);
-    if ((cVar1 != '\0') ||
-       ((cVar1 = ClassLevel(CurrentPlayer,0), cVar1 != '\0' &&
+    cVar2 = FindEffect(CurrentPlayer,EF_READING_MAGIC,auStack_8);
+    if ((cVar2 != '\0') ||
+       ((sVar1 = ClassLevel(CurrentPlayer,0), (BYTE)sVar1 != '\0' &&
         (ItemTypes[DAT_77a3e->type].slot == 0xc)))) {
       DAT_77a3e->ident_flags = DAT_77a3e->ident_flags & 0xf8;
     }
     if ((DAT_77a3e->ident_flags & 7) == 0) {
-      for (uVar2 = 1; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
-        if (((((BYTE)p1 != '\0') && (0x80 < DAT_77a3e->spell_slot[(WORD)uVar2])) ||
-            (((BYTE)p1 == '\0' && (DAT_77a3e->spell_slot[(WORD)uVar2] != 0)))) &&
-           (cVar1 = CanUseSpellClass(CurrentPlayer,(UWORD)DAT_77a3e->spell_slot[(WORD)uVar2],1),
-           cVar1 != '\0')) {
-          AddSpellMenuEntry((UWORD)DAT_77a3e->spell_slot[(WORD)uVar2]);
+      for (uVar3 = 1; (UBYTE)uVar3 < 4; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
+        if (((((BYTE)p1 != '\0') && (0x80 < DAT_77a3e->spell_slot[(WORD)uVar3])) ||
+            (((BYTE)p1 == '\0' && (DAT_77a3e->spell_slot[(WORD)uVar3] != 0)))) &&
+           (cVar2 = CanUseSpellClass(CurrentPlayer,(UWORD)DAT_77a3e->spell_slot[(WORD)uVar3],1),
+           cVar2 != '\0')) {
+          AddSpellMenuEntry((UWORD)DAT_77a3e->spell_slot[(WORD)uVar3]);
           (&DAT_77c14)[DAT_77d77] = DAT_77a3e;
           DAT_77d77++;
         }
@@ -182,8 +183,8 @@ BYTE BuildSpellList(WORD p1)
     case 10:
       for (uVar3 = 0; (UWORD)uVar3 < 0x8d; uVar3 = (ULONG)((UWORD)uVar3 + 1)) {
         if (((CurrentPlayer->memorized[uVar3] & 0x80) != 0) &&
-           (cVar2 = CanUseSpellClass(CurrentPlayer,CurrentPlayer->memorized[uVar3] & 0x7f,0), cVar2 != '\0'
-           )) {
+           (cVar2 = CanUseSpellClass(CurrentPlayer,CurrentPlayer->memorized[uVar3] & 0x7f,0),
+           cVar2 != '\0')) {
           InsertSpellEntry((UWORD)CurrentPlayer->memorized[uVar3]);
         }
       }
@@ -238,12 +239,12 @@ BYTE BuildSpellList(WORD p1)
 BYTE SpellRange(WORD p1)
 
 {
-  BYTE cVar1;
+  WORD sVar1;
   UBYTE bVar2;
   
   if (DAT_779be == '\0') {
-    cVar1 = SpellCasterLevel(p1 & 0xff,0);
-    bVar2 = SpellTable[(UBYTE)p1].range_base + cVar1 * SpellTable[(UBYTE)p1].range_per_level;
+    sVar1 = SpellCasterLevel(p1 & 0xff,0);
+    bVar2 = SpellTable[(UBYTE)p1].range_base + (BYTE)sVar1 * SpellTable[(UBYTE)p1].range_per_level;
   }
   else {
     bVar2 = SpellTable[(UBYTE)p1].range_base + SpellTable[(UBYTE)p1].range_per_level * 6;
@@ -269,7 +270,6 @@ WORD SpellDuration(WORD p1)
 {
   WORD iVar1;
   WORD sVar2;
-  UBYTE bVar4;
   UWORD uVar3;
   
   uVar3 = p1 & 0xff;
@@ -290,9 +290,9 @@ WORD SpellDuration(WORD p1)
         return sVar2 * 10 + 0x28;
       }
       if (uVar3 != 0x82) {
-        bVar4 = SpellCasterLevel(p1 & 0xff,0);
+        uVar3 = SpellCasterLevel(p1 & 0xff,0);
         return (UWORD)SpellTable[(UBYTE)p1].duration_base +
-               (UWORD)bVar4 * (UWORD)SpellTable[(UBYTE)p1].duration_per_level;
+               (uVar3 & 0xff) * (UWORD)SpellTable[(UBYTE)p1].duration_per_level;
       }
     }
     iVar1 = RollDice(5,4);

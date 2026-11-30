@@ -113,6 +113,7 @@
 0x1c7f4 DrawIconPreview
 0x1c884 FUN_1c884
 0x1c886 FUN_1c886
+0x1c892 HeadGridClick
 0x1c9f0 DrawHeadChoices
 0x1cada ChooseIconHead
 0x1cba8 FUN_1cba8
@@ -134,6 +135,7 @@
 0x1efec FUN_1efec
 0x1eff4 FUN_1eff4
 0x1f016 FixAlignmentForClass
+0x1f160 UpdateAlignmentGadgets
 0x1f23a FUN_1f23a
 0x1f3ac FUN_1f3ac
 0x1f3b2 FUN_1f3b2
@@ -351,10 +353,8 @@
 0x2af22 ChooseCharacter
 0x2b0b0 HasRangedWeapon
 0x2b0e6 FUN_2b0e6
-0x2b132 GetAmmunition
 0x2b1aa MakeItem
 0x2b2ea FreePlayer
-0x2b408 RemoveCurrentMember
 0x2b4d8 CanAdvanceLevel
 0x2b982 FUN_2b982
 0x2b99a FUN_2b99a
@@ -382,6 +382,7 @@
 0x2c53c DrawOnFrontScreen
 0x2c564 SetDrawMode
 0x2c57e SetCurrentPicture
+0x2c5e8 UpdateScreen
 0x2c6f0 FUN_2c6f0
 0x2c76c FUN_2c76c
 0x2c7e4 FUN_2c7e4
@@ -410,7 +411,6 @@
 0x2d730 PressButtonToContinue
 0x2d78a PadLeft
 0x2d7c8 ReadItemTypes
-0x2d8a0 InitGame
 0x2dbf8 ResetGameState
 0x2dd50 FUN_2dd50
 0x2dd8c LoadItemData
@@ -419,22 +419,29 @@
 0x2ddd0 EclExit
 0x2de40 EclGoto
 0x2de64 EclGosub
+0x2de78 EclCompare
 0x2df98 EclRandom
+0x2dff8 EclSave
 0x2e054 EclLoadCharacter
 0x2e0a8 EclSetupMonster
 0x2e420 EclApproach
 0x2e46a ShowEventPicture
+0x2e540 EclPicture
 0x2e55c EclInputNumber
 0x2e5aa EclInputString
+0x2e620 EclPrint
+0x2e720 EclCompareAnd
 0x2e7e6 EclIf
 0x2e800 EclNewEcl
 0x2e856 EclLoadFiles
 0x2e900 EclAndOr
 0x2e990 EclGetTable
+0x2ea04 EclSaveTable
 0x2ed08 EclClearMonsters
 0x2ed12 EclCheckParty
 0x2edae EclCombat
 0x2eef8 EclOnGoto
+0x2ef8a EclTreasure
 0x2f0d6 EclRob
 0x2f156 EclFindItem
 0x2f1c0 EclDelay
@@ -457,6 +464,7 @@
 0x30436 EclPartyStrength
 0x30470 EclPartySurprise
 0x304a8 EclLoadPieces
+0x30548 EclJournalEntry
 0x3060a EclSurprise
 0x3062a EclParlay
 0x30680 EclEncounterMenu
@@ -486,6 +494,7 @@
 0x3430c AdjustLevelHitPoints
 0x34528 ConHpAdjustment
 0x34a28 FUN_34a28
+0x34a82 ListBoxClick
 0x34c80 ListBoxScrollBar
 0x34d44 ListBoxInit
 0x34f52 ListBoxSelect
@@ -508,7 +517,6 @@
 0x368dc ReadSaveGame
 0x36a78 LoadSavedGame
 0x36cc8 LoadImportParty
-0x370b8 WriteSaveGame
 0x37260 ChooseSaveSlot
 0x3736c AddToParty
 0x37432 FUN_37432
@@ -544,6 +552,7 @@
 0x3854a SplitMenuWords
 0x386a4 FUN_386a4
 0x38796 FUN_38796
+0x387da FUN_387da
 0x38a7c FUN_38a7c
 0x38a84 PrepareMenuBar
 0x38b72 FUN_38b72
@@ -551,6 +560,7 @@
 0x38b80 BuildMenuHotkeys
 0x3909a SetMenuMode
 0x390a2 FUN_390a2
+0x391e8 FUN_391e8
 0x3920c FUN_3920c
 0x394a8 FUN_394a8
 0x395e0 FUN_395e0
@@ -559,7 +569,7 @@
 0x39834 FUN_39834
 0x39a7a ChooseMenu
 0x39ae4 FUN_39ae4
-0x39b60 ListMenu
+0x39b4e FUN_39b4e
 0x39d90 SelectModifyField
 0x39e18 FUN_39e18
 0x39e20 FUN_39e20
@@ -1091,7 +1101,6 @@
 0x58778 SetGadgetClass
 0x587b0 BeginGadgets
 0x587c6 AddUiGadget
-0x58cf0 GadgetMessage
 0x58dbc FUN_58dbc
 0x58ef2 SliderDrawKnob
 0x59060 SliderUpdate

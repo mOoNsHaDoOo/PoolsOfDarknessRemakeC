@@ -28,40 +28,42 @@ void ApplyItemSpecial(Player *p1,WORD p2)
 
 {
   Player *pPVar1;
-  UBYTE bVar2;
-  UWORD uVar3;
+  WORD sVar2;
+  UBYTE bVar3;
+  UWORD uVar4;
   
   pPVar1 = CurrentPlayer;
-  bVar2 = *(UBYTE *)((LONG)&p1->turn + 1);
-  if ((bVar2 & 0x7f) < 10) {
+  bVar3 = *(UBYTE *)((LONG)&p1->turn + 1);
+  if ((bVar3 & 0x7f) < 10) {
                     /* WARNING: Switch is manually overridden */
-    switch(bVar2 * 2) {
+    switch(bVar3 * 2) {
     case 0:
       DAT_77703 = 1;
       CallEffectHandler((UWORD)*(UBYTE *)&p1->turn,CurrentPlayer,p1,(UWORD)((BYTE)p2 == '\0'));
       break;
     case 2:
       if ((BYTE)p2 == '\0') {
-        bVar2 = ClassLevel(CurrentPlayer,5);
+        sVar2 = ClassLevel(CurrentPlayer,5);
+        bVar3 = (UBYTE)sVar2;
         pPVar1->spells_per_level[0x16] = 0;
-        if (bVar2 < 0x1e) {
-          if (bVar2 < 2) {
-            bVar2 = 2;
+        if (bVar3 < 0x1e) {
+          if (bVar3 < 2) {
+            bVar3 = 2;
           }
         }
         else {
-          bVar2 = 0x1d;
+          bVar3 = 0x1d;
         }
         pPVar1->spells_per_level[0x16] =
-             *(BYTE *)((LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71329 * 0x105 + (LONG)&DAT_71480)
+             *(BYTE *)((LONG)(WORD)(bVar3 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71329 * 0x105 + (LONG)&DAT_71480)
              + pPVar1->spells_per_level[0x16];
-        bVar2 = 0;
-        for (uVar3 = 0; (UBYTE)uVar3 < 0x8d; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if ((((pPVar1->memorized[(WORD)uVar3] != 0) &&
-               (SpellTable[pPVar1->memorized[(WORD)uVar3]].spell_class == 2)) &&
-              (SpellTable[pPVar1->memorized[(WORD)uVar3]].spell_level == 5)) &&
-             (bVar2 = bVar2 + 1, pPVar1->spells_per_level[0x16] < bVar2)) {
-            pPVar1->memorized[(WORD)uVar3] = 0;
+        bVar3 = 0;
+        for (uVar4 = 0; (UBYTE)uVar4 < 0x8d; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
+          if ((((pPVar1->memorized[(WORD)uVar4] != 0) &&
+               (SpellTable[pPVar1->memorized[(WORD)uVar4]].spell_class == 2)) &&
+              (SpellTable[pPVar1->memorized[(WORD)uVar4]].spell_level == 5)) &&
+             (bVar3 = bVar3 + 1, pPVar1->spells_per_level[0x16] < bVar3)) {
+            pPVar1->memorized[(WORD)uVar4] = 0;
           }
         }
       }

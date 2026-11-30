@@ -17,10 +17,10 @@ Definizioni C: `include/pod_structs.h`.
 | `$757A4` | `PartyList` | `Player *` |
 | `$757A8` | `CurrentPlayer` | `Player *` |
 | `$757AC` | `GameVars` | `GameVars *` |
-| `$757F2` | `DAT_000757f2` | `Player *` |
+| `$757F2` | `FirstSpellTarget` | `Player *` |
 | `$76968` | `ItemTypes` | `ItemType *` |
-| `$76C4C` | `DAT_00076c4c` | `Item *` |
-| `$76E8C` | `DAT_00076e8c` | `Player *` |
+| `$76C4C` | `TreasureItems` | `Item *` |
+| `$76E8C` | `NewCharacter` | `Player *` |
 | `$77A3E` | `DAT_00077a3e` | `Item *` |
 | `$77AE4` | `SheetPlayer` | `Player *` |
 | `$77D86` | `DAT_00077d86` | `Item *` |

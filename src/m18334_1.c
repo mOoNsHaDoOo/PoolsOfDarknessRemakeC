@@ -25,16 +25,16 @@ void CombatStep(Player *p1,WORD p2)
   BYTE cVar1;
   BYTE cVar2;
   BYTE cVar3;
-  UBYTE bVar4;
+  UWORD uVar4;
   BYTE cVar5;
   BYTE cVar6;
   UBYTE bVar7;
   WORD p3;
   UBYTE *pbVar8;
   
-  bVar4 = CombatantIndex(p1);
-  cVar6 = (&DAT_7629d)[(LONG)(WORD)(UWORD)bVar4 * 6];
-  cVar1 = (&DAT_7629f)[(LONG)(WORD)(UWORD)bVar4 * 6];
+  uVar4 = CombatantIndex(p1);
+  cVar6 = (&DAT_7629d)[(LONG)(WORD)(uVar4 & 0xff) * 6];
+  cVar1 = (&DAT_7629f)[(LONG)(WORD)(uVar4 & 0xff) * 6];
   cVar2 = (&DirDX)[(WORD)(p2 & 0xff)] + cVar6;
   cVar3 = (&DirDY)[(WORD)(p2 & 0xff)] + cVar1;
   cVar5 = IsOdd(p2 & 0xff);
@@ -64,10 +64,10 @@ void CombatStep(Player *p1,WORD p2)
     }
   }
   if (DAT_75e25 != '\0') {
-    DrawCombatCellAt(0,0,(UWORD)bVar4);
+    DrawCombatCellAt(0,0,uVar4 & 0xff);
   }
-  *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
-  *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar3;
+  *(WORD *)(&CombatantPos + (LONG)(WORD)(uVar4 & 0xff) * 6) = (WORD)cVar2;
+  *(WORD *)(&DAT_7629e + (LONG)(WORD)(uVar4 & 0xff) * 6) = (WORD)cVar3;
   RebuildOccupancy();
   if (DAT_75e25 != '\0') {
     CenterView((WORD)cVar2,(WORD)cVar3,p3,8);

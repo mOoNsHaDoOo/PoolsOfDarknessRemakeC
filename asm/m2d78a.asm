@@ -6,9 +6,8 @@
 
 	xdef	_LAB_2d7c4
 	xdef	_AllocGameMemory
-	xdef	_LAB_2dbc6
-	xdef	_LAB_2dbca
-	xdef	_LAB_2dbe0
+	xdef	_InitGame
+	xref	_InstallEffectHandlers
 	xref	_InitPlayerPool
 	xref	_InitItemPool
 	xref	_FUN_2baba
@@ -16,20 +15,109 @@
 	xref	_FUN_2baee
 	xref	_InitCombatTurnPool
 	xref	_FUN_2bb42
+	xref	_FUN_2bb72
+	xref	_FUN_2c384
+	xref	_ClearPictureSlots
+	xref	_FUN_2cae0
 	xref	_PadLeft
 	xref	_ReadItemTypes
-	xref	_InitGame
+	xref	_LoadItemData
+	xref	_ALV_70006
+	xref	_ALV_702e2
+	xref	_ALV_702e8
+	xref	_ALV_702ee
+	xref	_ALV_7033c
+	xref	_ALV_7040e
+	xref	_ALV_7049e
 	xref	_ALV_7063c
+	xref	_ALV_70642
+	xref	_ALV_70672
+	xref	_ALV_706ba
+	xref	_ALV_706cc
+	xref	_ALV_706f6
 	xref	_ALV_7077a
+	xref	_ALV_70888
+	xref	_ALV_708e2
+	xref	_ALV_708fa
 	xref	_ALV_70900
+	xref	_ALV_70918
+	xref	_ALV_709b4
+	xref	_ALV_70a26
 	xref	_ALV_70a38
 	xref	_ALV_70b34
+	xref	_PartyList
+	xref	_CurrentPlayer
 	xref	_GameVars
+	xref	_DAT_757b0
+	xref	_DAT_757f0
+	xref	_DAT_75b11
+	xref	_GameMode
+	xref	_DAT_75b16
+	xref	_DAT_75b2b
+	xref	_DAT_75b40
+	xref	_DAT_75b41
+	xref	_DAT_75b42
+	xref	_DAT_75b43
+	xref	_DAT_75b81
+	xref	_DAT_75b8a
+	xref	_DAT_75b8c
+	xref	_DAT_75cf4
+	xref	_DAT_75e23
+	xref	_DAT_75e24
+	xref	_DAT_75e25
 	xref	_Combatants
+	xref	_PartyX
+	xref	_PartyY
+	xref	_PartyFacing
+	xref	_DAT_75f2c
+	xref	_DAT_76950
+	xref	_DAT_76951
+	xref	_DAT_76958
+	xref	_DAT_76959
+	xref	_DAT_7695a
 	xref	_ItemTypes
+	xref	_TreasureItems
 	xref	_DAT_76e68
 	xref	_DAT_76e96
+	xref	_EclPC
 	xref	_EclCode
+	xref	_DAT_772b6
+	xref	_DAT_772d0
+	xref	_DAT_772d1
+	xref	_DAT_77432
+	xref	_DAT_77434
+	xref	_DAT_7743a
+	xref	_DAT_7743c
+	xref	_DAT_77703
+	xref	_DAT_77936
+	xref	_DAT_77938
+	xref	_DAT_77942
+	xref	_DAT_779c6
+	xref	_DAT_779cc
+	xref	_DAT_779e0
+	xref	_DAT_779ec
+	xref	_DAT_779f4
+	xref	_DAT_779f5
+	xref	_DAT_779f6
+	xref	_DAT_779f7
+	xref	_DAT_779fa
+	xref	_DAT_77a01
+	xref	_DAT_77a04
+	xref	_DAT_77a07
+	xref	_DAT_77a08
+	xref	_DAT_77a09
+	xref	_DAT_77a26
+	xref	_DAT_77a27
+	xref	_DAT_77a48
+	xref	_BigPicture
+	xref	_DAT_77a5c
+	xref	_DAT_77a6e
+	xref	_DAT_77a72
+	xref	_DAT_77a76
+	xref	_DAT_77a9a
+	xref	_DAT_77ad4
+	xref	_DAT_77ad8
+	xref	_DAT_77adc
 
 	section	text,code
 
@@ -88,7 +176,232 @@ _AllocGameMemory:
 	lea	32(sp),sp
 	rts
 
-; _InitGame [$2d8a0-$2dbc6] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _InitGame   [$2d8a0]
+; called from: _GameMain
+; stack parameters: none
+;----------------------------------------------------------------------
+_InitGame:
+	movem.l	d2,-(sp)
+	pea	_LAB_2dbc6(pc)
+	move.w	#$31,-(sp)
+	jsr	_ALV_709b4(a4)                     ; far call -> _LoadPaletteFile
+	jsr	_ALV_7040e(a4)                     ; far call -> _FUN_34060
+	pea	_LAB_2dbca(pc)
+	move.w	#$b,-(sp)
+	move.w	#$1f40,-(sp)
+	move.w	#$1fa0,-(sp)
+	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
+	clr.w	-(sp)
+	pea	_LAB_2dbe0(pc)
+	move.w	#$31,-(sp)
+	jsr	_ALV_708fa(a4)                     ; far call -> _LoadTileLibrary
+	clr.w	-(sp)
+	clr.w	-(sp)
+	clr.w	-(sp)
+	jsr	_ALV_70918(a4)                     ; far call -> _LoadResourcePalette
+	jsr	_ALV_70642(a4)                     ; far call -> _LoadSounds
+	jsr	_ClearPictureSlots
+	jsr	_ALV_7049e(a4)                     ; far call -> _FUN_38160
+	jsr	_ALV_706ba(a4)                     ; far call -> _FUN_4890a
+	jsr	_FUN_2bb72
+	jsr	_ALV_706f6(a4)                     ; far call -> _FUN_48a24
+	clr.l	_DAT_779fa(a4)
+	move.w	#4,-(sp)
+	pea	_DAT_77a5c(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
+	clr.w	-(sp)
+	move.w	#4,-(sp)
+	pea	_DAT_75cf4(a4)
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
+	clr.w	-(sp)
+	move.w	#$400,-(sp)
+	movea.l	_GameVars(a4),a0
+	addq.l	#1,a0
+	move.l	a0,-(sp)
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
+	lea	52(sp),sp
+	movea.l	_GameVars(a4),a0
+	move.b	#3,39(a0)
+	movea.l	_GameVars(a4),a0
+	move.b	#1,34(a0)
+	movea.l	_GameVars(a4),a0
+	clr.b	22(a0)
+	move.b	#$5a,_DAT_779e0(a4)
+	movea.l	_GameVars(a4),a0
+	move.b	#$b,57(a0)
+	clr.w	-(sp)
+	move.w	#$1e00,-(sp)
+	movea.l	_EclCode(a4),a0
+	adda.l	#$8000,a0
+	move.l	a0,-(sp)
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
+	move.w	#8,-(sp)
+	pea	_DAT_779ec(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
+	clr.b	_DAT_779f5(a4)
+	clr.b	_DAT_779f4(a4)
+	move.w	#$99,-(sp)
+	pea	_DAT_77942(a4)
+	jsr	_FUN_2c384
+	move.w	#$24,-(sp)
+	pea	_DAT_77a76(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
+	move.w	#$20,-(sp)
+	pea	_DAT_77a9a(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
+	moveq	#1,d2
+	lea	32(sp),sp
+	bra.w	_LAB_2d9de
+_LAB_2d9ae:
+	moveq	#0,d0
+	move.b	d2,d0
+	ext.l	d0
+	move.l	d0,d1
+	lsl.l	#1,d0
+	add.l	d1,d0
+	lsl.l	#1,d0
+	lea	_DAT_77a48(a4),a0
+	move.b	#$ff,0(a0,d0.l)
+	moveq	#0,d0
+	move.b	d2,d0
+	ext.l	d0
+	move.l	d0,d1
+	lsl.l	#1,d0
+	add.l	d1,d0
+	lsl.l	#1,d0
+	lea	_DAT_77a48(a4),a0
+	clr.l	2(a0,d0.l)
+	addq.b	#1,d2
+_LAB_2d9de:
+	cmpi.b	#2,d2
+	bls.w	_LAB_2d9ae
+	clr.w	-(sp)
+	move.w	#6,-(sp)
+	pea	_DAT_77434(a4)
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
+	clr.l	_BigPicture(a4)
+	clr.l	_TreasureItems(a4)
+	clr.w	-(sp)
+	move.w	#6,-(sp)
+	pea	_PartyX(a4)
+	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
+	move.b	#7,_PartyX(a4)
+	move.b	#$d,_PartyY(a4)
+	clr.b	_PartyFacing(a4)
+	move.w	#4,-(sp)
+	pea	_DAT_75f2c(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
+	move.b	#1,_DAT_77a72(a4)
+	move.b	#1,_DAT_75e24(a4)
+	clr.b	_DAT_772d0(a4)
+	clr.w	_DAT_75b8c(a4)
+	clr.l	_PartyList(a4)
+	clr.l	_CurrentPlayer(a4)
+	clr.l	_DAT_77a6e(a4)
+	clr.l	_DAT_77938(a4)
+	move.w	#$8000,_EclPC(a4)
+	movea.l	_GameVars(a4),a0
+	move.b	#4,18(a0)
+	clr.b	_DAT_75e23(a4)
+	clr.b	_DAT_77432(a4)
+	movea.l	_GameVars(a4),a0
+	clr.b	32(a0)
+	move.w	#1,_DAT_77a48(a4)
+	clr.b	_DAT_75b8a(a4)
+	clr.b	_DAT_77a09(a4)
+	clr.b	_DAT_77a08(a4)
+	clr.b	_DAT_77a07(a4)
+	clr.b	_DAT_772b6(a4)
+	clr.b	_DAT_75b43(a4)
+	clr.b	_DAT_7743a(a4)
+	clr.b	_DAT_772d1(a4)
+	clr.b	_DAT_75b16(a4)
+	clr.b	_DAT_75b2b(a4)
+	move.b	#$ff,_DAT_75b40(a4)
+	move.b	#$ff,_DAT_75b41(a4)
+	clr.b	_DAT_75b42(a4)
+	move.b	#$e8,_DAT_77a26(a4)
+	move.b	#$db,_DAT_77a27(a4)
+	clr.b	_DAT_77a04(a4)
+	clr.b	_DAT_757f0(a4)
+	move.b	#1,_DAT_75e25(a4)
+	move.b	#$ff,_DAT_76951(a4)
+	move.b	#1,_DAT_757b0(a4)
+	move.b	#4,_GameMode(a4)
+	clr.b	_DAT_7743c(a4)
+	clr.b	_DAT_77703(a4)
+	clr.b	_DAT_75b11(a4)
+	clr.b	_DAT_76950(a4)
+	clr.b	_DAT_779cc(a4)
+	clr.b	_DAT_77936(a4)
+	clr.l	_DAT_77ad4(a4)
+	clr.l	_DAT_77ad8(a4)
+	clr.l	_DAT_77adc(a4)
+	clr.b	_DAT_77a01(a4)
+	clr.b	_DAT_76958(a4)
+	clr.b	_DAT_76959(a4)
+	clr.b	_DAT_7695a(a4)
+	clr.b	_DAT_779c6(a4)
+	clr.b	_DAT_75b81(a4)
+	move.w	#$31,-(sp)
+	jsr	_ALV_702e8(a4)                     ; far call -> _SetPictureGroup
+	pea	_DAT_77ad4(a4)
+	clr.w	-(sp)
+	move.w	#1,-(sp)
+	move.w	#$ffff,-(sp)
+	pea	_LAB_2dbe7(pc)
+	jsr	_ALV_702ee(a4)                     ; far call -> _LoadPicture
+	moveq	#$f,d2
+	lea	38(sp),sp
+	bra.w	_LAB_2db7e
+_LAB_2db34:
+	moveq	#0,d0
+	move.b	d2,d0
+	move.w	d0,-(sp)
+	move.l	_DAT_77942(a4),-(sp)
+	move.w	#1,-(sp)
+	moveq	#0,d0
+	move.b	d2,d0
+	subi.w	#$f,d0
+	move.w	d0,-(sp)
+	move.l	_DAT_77ad4(a4),-(sp)
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
+	moveq	#0,d0
+	move.b	d2,d0
+	addi.w	#$25,d0
+	move.w	d0,-(sp)
+	move.l	_DAT_77942(a4),-(sp)
+	move.w	#1,-(sp)
+	moveq	#0,d0
+	move.b	d2,d0
+	addi.w	#$71,d0
+	move.w	d0,-(sp)
+	move.l	_DAT_77ad4(a4),-(sp)
+	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
+	lea	28(sp),sp
+	addq.b	#1,d2
+_LAB_2db7e:
+	cmpi.b	#$24,d2
+	bls.w	_LAB_2db34
+	pea	_DAT_77ad4(a4)
+	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
+	pea	_ReadItemTypes
+	clr.w	-(sp)
+	pea	_LAB_2dbee(pc)
+	move.w	#$31,-(sp)
+	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
+	clr.b	_DAT_779f6(a4)
+	clr.b	_DAT_779f7(a4)
+	jsr	_ALV_70672(a4)                     ; far call -> _FUN_44d32
+	jsr	_InstallEffectHandlers
+	jsr	_FUN_2cae0
+	clr.w	-(sp)
+	jsr	_ALV_70006(a4)                     ; far call -> _FUN_10008
+	jsr	_LoadItemData
+	lea	18(sp),sp
+	movem.l	(sp)+,d2
+	rts
 _LAB_2dbc6:
 	dc.b	$70,$6f,$64,$00
 _LAB_2dbca:

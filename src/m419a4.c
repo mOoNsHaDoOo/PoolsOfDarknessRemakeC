@@ -38,7 +38,8 @@ void SpellFireball(void)
     bVar2 = (BYTE)sVar1 * 2 + 1;
   }
   else {
-    bVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
+    sVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+    bVar2 = (UBYTE)sVar1;
   }
   if (GameVars->unk_022 == 0) {
     FindInArea((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
@@ -69,28 +70,30 @@ void SpellFireball(void)
 void CounterEffectOnSide(WORD p1,WORD p2,LONG p3)
 
 {
-  BYTE cVar1;
+  WORD sVar1;
   BYTE cVar2;
-  ULONG uVar3;
+  BYTE cVar3;
+  ULONG uVar4;
   
   DAT_76c53 = 1;
-  cVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
-  for (uVar3 = 1; (UBYTE)uVar3 <= SpellTargetCount; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-    if ((*(BYTE *)(*(LONG *)(&SpellTargets + uVar3 * 4) + 0x5f) == (BYTE)p2) && (cVar1 != '\0')) {
-      cVar1 = cVar1 + -1;
-      cVar2 = CureEffect(*(Player **)(&SpellTargets + uVar3 * 4),p1 & 0xff);
-      if (cVar2 != '\0') {
-        *(ULONG *)(&SpellTargets + uVar3 * 4) = 0;
+  sVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  cVar2 = (BYTE)sVar1;
+  for (uVar4 = 1; (UBYTE)uVar4 <= SpellTargetCount; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+    if ((*(BYTE *)(*(LONG *)(&SpellTargets + uVar4 * 4) + 0x5f) == (BYTE)p2) && (cVar2 != '\0')) {
+      cVar2 = cVar2 + -1;
+      cVar3 = CureEffect(*(Player **)(&SpellTargets + uVar4 * 4),p1 & 0xff);
+      if (cVar3 != '\0') {
+        *(ULONG *)(&SpellTargets + uVar4 * 4) = 0;
       }
     }
     else {
-      *(ULONG *)(&SpellTargets + uVar3 * 4) = 0;
+      *(ULONG *)(&SpellTargets + uVar4 * 4) = 0;
     }
   }
   ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,p3);
-  for (uVar3 = 1; (UBYTE)uVar3 <= SpellTargetCount; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-    if (*(LONG *)(&SpellTargets + uVar3 * 4) != 0) {
-      TriggerEvent(0x12,&SpellTargets + uVar3 * 4);
+  for (uVar4 = 1; (UBYTE)uVar4 <= SpellTargetCount; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+    if (*(LONG *)(&SpellTargets + uVar4 * 4) != 0) {
+      TriggerEvent(0x12,&SpellTargets + uVar4 * 4);
     }
   }
   return;

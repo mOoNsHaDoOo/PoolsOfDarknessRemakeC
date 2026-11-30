@@ -105,20 +105,20 @@ void AffectSpellTargets(WORD p1,LONG p2)
   WORD iVar1;
   WORD iVar2;
   WORD iVar3;
-  BYTE cVar5;
   UWORD p4;
+  UBYTE bVar5;
   UBYTE bVar6;
   UBYTE bVar7;
-  UBYTE bVar8;
+  BYTE cVar8;
   WORD sVar9;
   WORD p6;
   UBYTE *p8;
   
-  cVar5 = '\0';
-  for (bVar7 = SpellTargetCount; bVar7 != 0; bVar7 = bVar7 - 1) {
-    if (*(LONG *)(&SpellTargets + (ULONG)bVar7 * 4) != 0) {
-      p1_00 = *(Player **)(&SpellTargets + (ULONG)bVar7 * 4);
-      if (bVar7 < SpellTargetCount) {
+  cVar8 = '\0';
+  for (bVar6 = SpellTargetCount; bVar6 != 0; bVar6 = bVar6 - 1) {
+    if (*(LONG *)(&SpellTargets + (ULONG)bVar6 * 4) != 0) {
+      p1_00 = *(Player **)(&SpellTargets + (ULONG)bVar6 * 4);
+      if (bVar6 < SpellTargetCount) {
         PlaySound(3);
         LoadMissileFrames(0x13);
         p6 = 0x1e;
@@ -132,13 +132,13 @@ void AffectSpellTargets(WORD p1,LONG p2)
         cVar4 = CombatantX(CurrentPlayer);
         AnimateMissile((WORD)cVar4,iVar3,iVar2,iVar1,sVar9,p6);
       }
-      if (((CastingSpell == 0x4f) || (CastingSpell == 0x51)) && (bVar7 == SpellTargetCount)) {
+      if (((CastingSpell == 0x4f) || (CastingSpell == 0x51)) && (bVar6 == SpellTargetCount)) {
         cVar4 = 1;
-        bVar8 = 1;
+        bVar7 = 1;
       }
       else {
         cVar4 = SavingThrow(p1_00,(WORD)(BYTE)SpellTable[CastingSpell].save_type,(WORD)(BYTE)p1);
-        bVar8 = SpellTable[CastingSpell].save_kind;
+        bVar7 = SpellTable[CastingSpell].save_kind;
       }
       if ((p1_00->race == 6) && ((CastingSpell == 0x17 || (CastingSpell == 0x31)))) {
         cVar4 = 1;
@@ -147,17 +147,18 @@ void AffectSpellTargets(WORD p1,LONG p2)
         cVar4 = 1;
       }
       if (CastingSpell == 0x51) {
-        cVar5 = SpellCasterLevel(0x51,1);
-        bVar6 = CurrentPlayer->combat_side * -0x80 + cVar5;
-        cVar5 = 1;
+        sVar9 = SpellCasterLevel(0x51,1);
+        bVar5 = CurrentPlayer->combat_side * -0x80 + (BYTE)sVar9;
+        cVar8 = 1;
       }
       else {
-        bVar6 = SpellCasterLevel((UWORD)CastingSpell,1);
+        sVar9 = SpellCasterLevel((UWORD)CastingSpell,1);
+        bVar5 = (UBYTE)sVar9;
       }
       iVar1 = (WORD)cVar4;
-      iVar2 = (WORD)(BYTE)bVar8;
-      iVar3 = (WORD)cVar5;
-      p4 = (UWORD)bVar6;
+      iVar2 = (WORD)(BYTE)bVar7;
+      iVar3 = (WORD)cVar8;
+      p4 = (UWORD)bVar5;
       p8 = (UBYTE *)p2;
       sVar9 = SpellDuration((UWORD)CastingSpell);
       ApplySpellEffect(p1_00,(UWORD)SpellTable[CastingSpell].effect,sVar9,p4,iVar3,iVar2,iVar1,p8);

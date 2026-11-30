@@ -23,8 +23,8 @@ void BuildCombatMenu(Player *p1,UBYTE *p2)
   WORD iVar1;
   WORD iVar2;
   UBYTE bVar3;
-  BYTE cVar4;
-  UBYTE bVar5;
+  WORD sVar4;
+  BYTE cVar5;
   BYTE cVar6;
   UWORD uVar7;
   UBYTE local_5;
@@ -43,10 +43,10 @@ void BuildCombatMenu(Player *p1,UBYTE *p2)
   if (((bVar3) && (p1->turn->can_cast != 0)) && (GameVars->unk_002 == 0)) {
     MenuAddEntry(3,&local_5);
   }
-  cVar4 = ClassLevel(p1,0);
-  if (cVar4 == '\0') {
-    bVar5 = ClassLevel(p1,3);
-    if (2 < bVar5) goto L_1400e;
+  sVar4 = ClassLevel(p1,0);
+  if ((BYTE)sVar4 == '\0') {
+    sVar4 = ClassLevel(p1,3);
+    if (2 < (UBYTE)sVar4) goto L_1400e;
   }
   else {
 L_1400e:
@@ -54,17 +54,17 @@ L_1400e:
       MenuAddEntry(4,&local_5);
     }
   }
-  cVar4 = HasRangedWeapon(p1);
-  if (cVar4 != '\0') {
-    cVar4 = FUN_2b0e6(p1);
-    if (cVar4 == '\0') goto L_14050;
+  cVar5 = HasRangedWeapon(p1);
+  if (cVar5 != '\0') {
+    cVar5 = FUN_2b0e6(p1);
+    if (cVar5 == '\0') goto L_14050;
   }
   MenuAddEntry(5,&local_5);
 L_14050:
   MenuAddEntry(6,&local_5);
   MenuAddEntry(7,&local_5);
-  cVar4 = BandageDying(0);
-  if (cVar4 != '\0') {
+  cVar5 = BandageDying(0);
+  if (cVar5 != '\0') {
     MenuAddEntry(8,&local_5);
   }
   for (uVar7 = 9; (UBYTE)uVar7 < 0xc; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
@@ -72,7 +72,7 @@ L_14050:
   }
   DAT_75e29 = '\0';
   do {
-    cVar4 = CombatantY(p1);
+    cVar5 = CombatantY(p1);
     iVar1 = *(WORD *)(Combatants + 4);
     cVar6 = CombatantX(p1);
     iVar2 = *(WORD *)(Combatants + 2);
@@ -82,9 +82,9 @@ L_14050:
     else {
       SetMenuMode(4);
     }
-    cVar4 = FUN_3920c((LONG)LAB_1418e,(LONG)DAT_73546,1,0,
-                      cVar4 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);
-    *p2 = cVar4;
+    cVar5 = FUN_3920c((LONG)LAB_1418e,(LONG)DAT_73546,1,0,
+                      cVar5 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);
+    *p2 = cVar5;
     if (DAT_757c6 != '\0') {
       if ((((*p2 == 1) || (*p2 == 0x11)) ||
           ((*p2 == '\r' || ((*p2 == 0x18 || (*p2 == 0x12)))))) ||

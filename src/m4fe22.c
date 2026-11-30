@@ -269,7 +269,8 @@ void FUN_5062a(WORD p1)
  * ImageScreenRect   [$50632, original module m4fe22]
  * called from: GadgetHandler1, GadgetHandler3, SliderArrowRepeat
  */
-void ImageScreenRect(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG p8)
+void ImageScreenRect(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5,UBYTE *p6,LONG p7,LONG p8
+                    )
 
 {
     LONG frame_[7];   /* original stack frame: local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -413,7 +414,7 @@ void SetPointerFromImage(WORD p1,WORD p2)
  * LoadResourcePalette   [$50890, original module m4fe22]
  * called from: InitGame, UpdateScreen
  */
-void LoadResourcePalette(WORD p1,WORD p2,WORD p3,WORD p4)
+void LoadResourcePalette(WORD p1,WORD p2,WORD p3,...)
 
 {
     LONG frame_[199];   /* original stack frame: auStack_30c=-$30c, auStack_c=-$c, local_5=-$5 */

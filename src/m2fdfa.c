@@ -12,6 +12,7 @@ extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e19;
 extern UBYTE DAT_75b2b;
 extern volatile UBYTE DAT_75b41;
+extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2e;
@@ -23,6 +24,7 @@ extern volatile WORD DAT_772c6;
 extern volatile WORD DAT_772c8;
 extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_7743c;
+extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77a0a;
 extern volatile UBYTE EclOpcode;
 extern volatile WORD EclPC;
@@ -30,6 +32,8 @@ extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_301e2[];
 extern __far UBYTE LAB_3046e;
+extern __far BYTE LAB_305e2[];
+extern __far UBYTE LAB_30608;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
@@ -332,5 +336,30 @@ void EclLoadPieces(void)
     bVar3 = 0xff;
   }
   EclWriteVar(p1,(UWORD)bVar3,(UWORD)DAT_76eab);
+  return;
+}
+
+/*
+ * EclJournalEntry   [$30548, original module m2fdfa]
+ * called from: EclDispatch
+ */
+void EclJournalEntry(void)
+
+{
+  WORD p1;
+  LONG lVar1;
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
+  
+  EclReadOperands(1);
+  p1 = EclEvalOperand(1);
+  DAT_76ad4 = 0x11;
+  DAT_7759f = 1;
+  lVar1 = ByteToText(p1);
+  lVar1 = FormatText((LONG)LAB_305e2 /* "This is recorded as journal entry %s." */,(LONG)lVar1);
+  strcpy((LONG)auStack_2d,lVar1);
+  PrintTextBox(1,0x11,0x26,0x16,10,0,1,auStack_2d);
+  strcpy((LONG)auStack_2d,(LONG)DAT_731be);
+  EclHorizontalChoice(&LAB_30608,auStack_2d,1,(WORD)DAT_772b6);
+  ClearStatusLine();
   return;
 }

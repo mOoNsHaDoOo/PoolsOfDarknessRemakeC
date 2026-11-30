@@ -171,26 +171,27 @@ void AttackDamage(Player *p1,Player *p2,WORD p3)
 {
   WORD sVar1;
   WORD sVar2;
-  BYTE cVar3;
-  UBYTE bVar4;
+  BYTE cVar4;
+  UWORD uVar3;
+  UBYTE bVar5;
   
   sVar1 = p3;
   sVar2 = RollDamageDice((UWORD)p1->attacks[(LONG)(WORD)(p3 & 0xff) + 1],
-                    (UWORD)p1->damage_dice[(LONG)(WORD)(p3 & 0xff) + 1]);
+                         (UWORD)p1->damage_dice[(LONG)(WORD)(p3 & 0xff) + 1]);
   DamageAmount = (BYTE)p1->damage_sides[(LONG)(WORD)(sVar1 & 0xff) + 1] + sVar2;
   if (DamageAmount < 0) {
     DamageAmount = 0;
   }
   TriggerEvent(4,(UBYTE *)&p1);
   TriggerEvent(5,(UBYTE *)&p2);
-  cVar3 = IsBackstab(p1,p2);
-  if (cVar3 != '\0') {
-    bVar4 = ClassLevel(p1,6);
-    bVar4 = (BYTE)((LONG)(WORD)(bVar4 - 1) / 4) + 2;
-    if (5 < bVar4) {
-      bVar4 = 5;
+  cVar4 = IsBackstab(p1,p2);
+  if (cVar4 != '\0') {
+    uVar3 = ClassLevel(p1,6);
+    bVar5 = (BYTE)((LONG)(WORD)((uVar3 & 0xff) - 1) / 4) + 2;
+    if (5 < bVar5) {
+      bVar5 = 5;
     }
-    DamageAmount = (UWORD)bVar4 * DamageAmount;
+    DamageAmount = (UWORD)bVar5 * DamageAmount;
   }
   DamageType = 0;
   return;

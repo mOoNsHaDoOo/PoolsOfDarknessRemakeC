@@ -127,7 +127,7 @@ void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
  * CombatantIndex   [$49610, original module m4890a_1]
  * called from: CenterOnCombatant, CombatAttacks, CombatMove, CombatStep, CombatSweep, CombatantFalls, CombatantSize, CombatantVisible ...
  */
-BYTE CombatantIndex(Player *p1)
+WORD CombatantIndex(Player *p1)
 
 {
   UBYTE bVar1;
@@ -146,5 +146,5 @@ BYTE CombatantIndex(Player *p1)
   if (bVar1) {
     bVar3 = bVar2;
   }
-  return bVar3;
+  return (WORD)bVar3;
 }

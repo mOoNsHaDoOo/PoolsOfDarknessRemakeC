@@ -16,14 +16,14 @@ void SpellShockingGrasp(void)
 
 {
   WORD sVar1;
-  UBYTE bVar2;
+  UWORD uVar2;
   WORD p5;
   UBYTE *p6;
   
   p6 = &LAB_40afc;
   p5 = 0xc;
   sVar1 = RollDamageDice(1,8);
-  bVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
-  ApplySpellToTargets((UWORD)CastingSpell,0,0,(UWORD)bVar2 + sVar1,p5,(LONG)p6);
+  uVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,(uVar2 & 0xff) + sVar1,p5,(LONG)p6);
   return;
 }

@@ -11,6 +11,10 @@ extern UBYTE * volatile DAT_731ba;
 extern volatile BYTE DAT_75b43;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_76ad4;
+extern volatile UWORD DAT_76ae0;
+extern volatile LONG DAT_76c44;
+extern volatile LONG DAT_76c48;
+extern volatile LONG DAT_76e96;
 extern volatile BYTE DAT_76eab;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76eee;
@@ -40,6 +44,8 @@ extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
+extern volatile LONG PooledMoney;
+extern Item * volatile TreasureItems;
 
 /*
  * EclClearMonsters   [$2ed08, original module m2ed08]
@@ -146,22 +152,22 @@ void EclOnGoto(void)
 
 {
   UBYTE bVar1;
-  UBYTE bVar2;
-  UBYTE bVar3;
+  WORD sVar2;
+  UWORD uVar3;
   UBYTE bVar4;
   
   bVar1 = false;
   EclReadOperands(2);
-  bVar2 = EclEvalOperand(1);
-  bVar3 = EclEvalOperand(2);
+  sVar2 = EclEvalOperand(1);
+  uVar3 = EclEvalOperand(2);
   EclPC = EclPC + -1;
-  EclReadOperands((UWORD)bVar3);
+  EclReadOperands(uVar3 & 0xff);
   bVar4 = 0;
-  while ((bVar4 < bVar3 && (!bVar1))) {
-    if (bVar2 == bVar4) {
+  while ((bVar4 < (UBYTE)uVar3 && (!bVar1))) {
+    if ((UBYTE)sVar2 == bVar4) {
       if (EclOpcode == '%') {
         EclPC = MakeWord((UWORD)(UBYTE)(&DAT_76eec)[(WORD)(UWORD)bVar4],
-                                 (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
+                                (UWORD)(UBYTE)(&DAT_76f2d)[(WORD)(UWORD)bVar4]);
       }
       else {
         EclPushReturn(bVar4 + 1);
@@ -176,29 +182,110 @@ void EclOnGoto(void)
 }
 
 /*
+ * EclTreasure   [$2ef8a, original module m2ed08]
+ * called from: EclDispatch
+ */
+void EclTreasure(void)
+
+{
+    LONG frame_[28];   /* original stack frame: uStack_5e=-$5e, auStack_5a=-$5a, local_35=-$35, local_34=-$34, auStack_30=-$30, local_1c=-$1c, auStack_18=-$18 */
+  BYTE *pcVar1;
+  UWORD uVar2;
+  UWORD uVar3;
+  WORD iVar4;
+  UWORD p1;
+  Item *pIVar5;
+  Item *pIVar6;
+  ULONG *puVar7;
+  ULONG *puVar8;
+
+  
+  EclReadOperands(4);
+  uVar2 = EclEvalOperand(1);
+  PooledMoney = (ULONG)uVar2 + PooledMoney;
+  uVar2 = EclEvalOperand(2);
+  DAT_76c44 = (ULONG)uVar2 + DAT_76c44;
+  uVar2 = EclEvalOperand(3);
+  DAT_76c48 = (ULONG)uVar2 + DAT_76c48;
+  uVar2 = EclEvalOperand(4);
+  EclPC = EclPC + -1;
+  EclReadOperands(uVar2 & 0xff);
+  for (p1 = 1; (UBYTE)p1 <= (UBYTE)uVar2; p1 = (UWORD)(UBYTE)((UBYTE)p1 + 1)) {
+    uVar3 = EclEvalOperand(p1);
+    if (((BYTE)uVar3 == -1) || (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14) != -1)) {
+      if ((BYTE)uVar3 == -1) {
+        MakeRandomScroll(((UBYTE *)((UBYTE *)frame_ + 72)));
+        FUN_3d4ca((Player *)((UBYTE *)((UBYTE *)frame_ + 72)),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),0x14);
+        (*(Item * *)((UBYTE *)frame_ + 68)) = (Item *)0x0;
+      }
+      else {
+        FUN_3d4ca((Player *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),
+                  0x14);
+      }
+      pIVar5 = TreasureItems;
+      (*(ULONG *)((UBYTE *)frame_ + 44)) = 0;
+      (*(UBYTE *)((UBYTE *)frame_ + 43)) = 0;
+      if (TreasureItems == (Item *)0x0) {
+        PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&DAT_76ae0);
+        iVar4 = 0x10;
+        pIVar5 = TreasureItems;
+        puVar8 = &(*(ULONG *)((UBYTE *)frame_ + 2));
+        do {
+          puVar7 = puVar8 + 1;
+          pcVar1 = pIVar5->name;
+          *(ULONG *)pIVar5->name = *puVar8;
+          iVar4 = iVar4 + -1;
+          pIVar5 = (Item *)(pcVar1 + 4);
+          puVar8 = puVar7;
+        } while (iVar4 != -1);
+        *(UWORD *)((Item *)(pcVar1 + 4))->name = *(UWORD *)puVar7;
+      }
+      else {
+        PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&DAT_76ae0);
+        iVar4 = 0x10;
+        pIVar6 = TreasureItems;
+        puVar8 = &(*(ULONG *)((UBYTE *)frame_ + 2));
+        do {
+          puVar7 = puVar8 + 1;
+          pcVar1 = pIVar6->name;
+          *(ULONG *)pIVar6->name = *puVar8;
+          iVar4 = iVar4 + -1;
+          pIVar6 = (Item *)(pcVar1 + 4);
+          puVar8 = puVar7;
+        } while (iVar4 != -1);
+        *(UWORD *)((Item *)(pcVar1 + 4))->name = *(UWORD *)puVar7;
+        TreasureItems->next = pIVar5;
+      }
+    }
+  }
+  return;
+}
+
+/*
  * EclRob   [$2f0d6, original module m2ed08]
  * called from: EclDispatch
  */
 void EclRob(void)
 
 {
-  BYTE cVar1;
-  UBYTE bVar2;
-  UBYTE bVar3;
+  WORD p1;
+  WORD sVar1;
+  UWORD uVar2;
   Player *p2;
   
   EclReadOperands(3);
-  cVar1 = EclEvalOperand(1);
-  bVar2 = EclEvalOperand(2);
-  bVar3 = EclEvalOperand(3);
-  if (cVar1 == '\0') {
-    RobMoney(100 - (UWORD)bVar2,CurrentPlayer);
-    RobItems((UWORD)bVar3,CurrentPlayer);
+  sVar1 = EclEvalOperand(1);
+  uVar2 = EclEvalOperand(2);
+  p1 = 100 - (uVar2 & 0xff);
+  uVar2 = EclEvalOperand(3);
+  if ((BYTE)sVar1 == '\0') {
+    RobMoney(p1,CurrentPlayer);
+    RobItems(uVar2 & 0xff,CurrentPlayer);
   }
   else {
     for (p2 = PartyList; p2 != (Player *)0x0; p2 = p2->next) {
-      RobMoney(100 - (UWORD)bVar2,p2);
-      RobItems((UWORD)bVar3,p2);
+      RobMoney(p1,p2);
+      RobItems(uVar2 & 0xff,p2);
     }
   }
   return;
@@ -212,20 +299,20 @@ void EclFindItem(void)
 
 {
   UBYTE bVar1;
-  UBYTE bVar2;
+  WORD sVar2;
   Item *pIVar3;
   Player *pPVar4;
   
   EclReadOperands(1);
   bVar1 = false;
-  bVar2 = EclEvalOperand(1);
+  sVar2 = EclEvalOperand(1);
   SetMem(&DAT_772c0,6,0);
   DAT_772c1 = 1;
   pPVar4 = PartyList;
   while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
     pIVar3 = pPVar4->items;
     while ((pIVar3 != (Item *)0x0 && (!bVar1))) {
-      if (bVar2 == pIVar3->type) {
+      if ((UBYTE)sVar2 == pIVar3->type) {
         DAT_772c0 = 1;
         DAT_772c1 = 0;
         bVar1 = true;
@@ -257,95 +344,95 @@ void EclDamage(void)
 
 {
   Player *pPVar1;
-  UBYTE bVar3;
-  UBYTE bVar4;
-  UBYTE bVar5;
-  UBYTE bVar6;
-  UBYTE bVar7;
-  WORD sVar2;
+  UWORD uVar2;
+  UWORD uVar3;
+  UWORD uVar4;
+  UWORD uVar5;
+  UWORD uVar6;
+  WORD sVar7;
   BYTE cVar8;
   UWORD p1;
   UBYTE bVar9;
   UBYTE bVar10;
-  Player *pPVar11;
-  UBYTE bVar12;
+  UBYTE bVar11;
+  Player *pPVar12;
+  UBYTE bVar13;
   UBYTE local_9;
   
   pPVar1 = CurrentPlayer;
-  pPVar11 = PartyList;
+  pPVar12 = PartyList;
   EclReadOperands(5);
-  bVar3 = EclEvalOperand(1);
-  bVar4 = EclEvalOperand(2);
-  bVar5 = EclEvalOperand(3);
-  bVar6 = EclEvalOperand(4);
-  bVar7 = EclEvalOperand(5);
-  sVar2 = RollDice((UWORD)bVar4,(UWORD)bVar5);
-  p1 = (UWORD)bVar6 + sVar2;
-  bVar10 = bVar3 & 0x10;
-  bVar12 = (bVar3 & 0x40) == 0;
-  if (bVar12) {
-    sVar2 = RollDice(1,(UWORD)GameVars->party_count);
-    local_9 = (UBYTE)sVar2;
+  uVar2 = EclEvalOperand(1);
+  uVar3 = EclEvalOperand(2);
+  uVar4 = EclEvalOperand(3);
+  uVar5 = EclEvalOperand(4);
+  uVar6 = EclEvalOperand(5);
+  sVar7 = RollDice(uVar3 & 0xff,uVar4 & 0xff);
+  p1 = (uVar5 & 0xff) + sVar7;
+  bVar13 = (uVar2 & 0x40) == 0;
+  if (bVar13) {
+    sVar7 = RollDice(1,(UWORD)GameVars->party_count);
+    local_9 = (UBYTE)sVar7;
   }
-  if ((bVar3 & 0x80) == 0) {
-    for (bVar10 = 1; pPVar11 = PartyList, bVar10 <= bVar3; bVar10++) {
-      sVar2 = RollDice(1,(UWORD)GameVars->party_count);
-      for (bVar9 = 1; bVar9 < (UBYTE)sVar2; bVar9++) {
-        pPVar11 = pPVar11->next;
+  if ((uVar2 & 0x80) == 0) {
+    for (bVar11 = 1; pPVar12 = PartyList, bVar11 <= (UBYTE)uVar2; bVar11++) {
+      sVar7 = RollDice(1,(UWORD)GameVars->party_count);
+      for (bVar9 = 1; bVar9 < (UBYTE)sVar7; bVar9++) {
+        pPVar12 = pPVar12->next;
       }
-      cVar8 = EclAttackHits(pPVar11,(UWORD)bVar7);
+      cVar8 = EclAttackHits(pPVar12,uVar6 & 0xff);
       if (cVar8 != '\0') {
-        ShowDamage(p1,pPVar11);
+        ShowDamage(p1,pPVar12);
       }
-      sVar2 = RollDice((UWORD)bVar4,(UWORD)bVar5);
-      p1 = (UWORD)bVar6 + sVar2;
+      sVar7 = RollDice(uVar3 & 0xff,uVar4 & 0xff);
+      p1 = (uVar5 & 0xff) + sVar7;
     }
   }
   else {
-    bVar4 = bVar3 & 0xf;
-    bVar5 = bVar7 & 7;
-    if (bVar12) {
-      if ((bVar7 & 0x80) == 0) {
-        for (bVar3 = 2; bVar3 <= local_9; bVar3++) {
-          pPVar11 = pPVar11->next;
+    bVar11 = (UBYTE)uVar2 & 0xf;
+    bVar9 = (UBYTE)uVar6 & 7;
+    if (bVar13) {
+      if ((uVar6 & 0x80) == 0) {
+        for (bVar10 = 2; bVar10 <= local_9; bVar10++) {
+          pPVar12 = pPVar12->next;
         }
-        cVar8 = SavingThrow(pPVar11,(WORD)(BYTE)bVar5,(UWORD)bVar4);
+        cVar8 = SavingThrow(pPVar12,(WORD)(BYTE)bVar9,(UWORD)bVar11);
         if (cVar8 == '\0') {
-          ShowDamage(p1 >> 1,pPVar11);
+          ShowDamage(p1 >> 1,pPVar12);
         }
-        else if (bVar10 != 0) {
-          ShowDamage(p1,pPVar11);
+        else if ((uVar2 & 0x10) != 0) {
+          ShowDamage(p1,pPVar12);
         }
       }
-      else if ((bVar5 == 0) ||
-              (cVar8 = SavingThrow(CurrentPlayer,(WORD)(BYTE)(bVar5 - 1),(UWORD)bVar4), cVar8 == '\0')
-              ) {
+      else if (((uVar6 & 7) == 0) ||
+              (cVar8 = SavingThrow(CurrentPlayer,(WORD)(BYTE)(bVar9 - 1),(UWORD)bVar11), cVar8 == '\0'
+              )) {
         ShowDamage(p1,CurrentPlayer);
       }
-      else if (bVar10 != 0) {
+      else if ((uVar2 & 0x10) != 0) {
         ShowDamage(p1 >> 1,CurrentPlayer);
       }
     }
     else {
-      for (; pPVar11 != (Player *)0x0; pPVar11 = pPVar11->next) {
-        if ((bVar3 & 0x20) == 0) {
-          cVar8 = SavingThrow(pPVar11,(WORD)(BYTE)bVar5,(UWORD)bVar4);
+      for (; pPVar12 != (Player *)0x0; pPVar12 = pPVar12->next) {
+        if ((uVar2 & 0x20) == 0) {
+          cVar8 = SavingThrow(pPVar12,(WORD)(BYTE)bVar9,(UWORD)bVar11);
           if (cVar8 == '\0') {
-            ShowDamage(p1 >> 1,pPVar11);
+            ShowDamage(p1 >> 1,pPVar12);
           }
-          else if (bVar10 != 0) {
-            ShowDamage(p1,pPVar11);
+          else if ((uVar2 & 0x10) != 0) {
+            ShowDamage(p1,pPVar12);
           }
         }
         else {
-          ShowDamage(p1,pPVar11);
+          ShowDamage(p1,pPVar12);
         }
       }
     }
   }
   DAT_75b43 = 1;
-  for (pPVar11 = PartyList; pPVar11 != (Player *)0x0; pPVar11 = pPVar11->next) {
-    if (pPVar11->active != 0) {
+  for (pPVar12 = PartyList; pPVar12 != (Player *)0x0; pPVar12 = pPVar12->next) {
+    if (pPVar12->active != 0) {
       DAT_75b43 = '\0';
     }
   }

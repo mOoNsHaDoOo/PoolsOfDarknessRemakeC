@@ -23,7 +23,6 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
   BYTE *pcVar1;
   BYTE cVar3;
   UBYTE bVar4;
-  UBYTE bVar5;
   WORD sVar2;
   UBYTE uStack_7;
   UWORD local_6;
@@ -108,10 +107,10 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
     }
     else {
       ClearMessageArea();
-      cVar3 = ClassLevel(CurrentPlayer,5);
-      if ((cVar3 == '\0') && (cVar3 = ClassLevel(CurrentPlayer,0), cVar3 == '\0')) {
-        bVar5 = ClassLevel(CurrentPlayer,6);
-        if ((bVar5 < 10) || (sVar2 = RollDice(1,100), 0x4b < sVar2)) {
+      sVar2 = ClassLevel(CurrentPlayer,5);
+      if (((BYTE)sVar2 == '\0') && (sVar2 = ClassLevel(CurrentPlayer,0), (BYTE)sVar2 == '\0')) {
+        sVar2 = ClassLevel(CurrentPlayer,6);
+        if (((UBYTE)sVar2 < 10) || (sVar2 = RollDice(1,100), 0x4b < sVar2)) {
           PlayerMessage(CurrentPlayer,"oops!",DAT_76ad4 + 1,1);
         }
         else {

@@ -209,35 +209,33 @@ void FUN_20206(void)
  * EclEvalOperand   [$20324, original module m1fdf2]
  * called from: EclAddExperience, EclAddNpc, EclAndOr, EclArithmetic, EclCheckParty, EclClock, EclCompare, EclCompareAnd ...
  */
-BYTE EclEvalOperand(WORD p1)
+WORD EclEvalOperand(WORD p1)
 
 {
   UBYTE bVar1;
-  BYTE cVar3;
-  WORD sVar2;
+  BYTE cVar2;
+  WORD sVar3;
   
   bVar1 = (&EclOperandLo)[(WORD)(BYTE)p1];
-  cVar3 = (&EclOperandType)[(WORD)(BYTE)p1];
-  if (cVar3 == '\0') {
-    return bVar1;
+  cVar2 = (&EclOperandType)[(WORD)(BYTE)p1];
+  if (cVar2 == '\0') {
+    return (UWORD)bVar1;
   }
-  if (cVar3 == 1) {
+  if (cVar2 == 1) {
 L_20362:
-    sVar2 = EclReadVar(CONCAT11((&EclOperandHi)[(WORD)(BYTE)p1],bVar1),
+    sVar3 = EclReadVar(CONCAT11((&EclOperandHi)[(WORD)(BYTE)p1],bVar1),
                        (UWORD)(UBYTE)(&EclOperandType)[(WORD)(BYTE)p1]);
-    cVar3 = (BYTE)sVar2;
   }
   else {
-    if (cVar3 != 2) {
-      if ((cVar3 == 3) || (cVar3 == -0x80)) goto L_20362;
-      if (cVar3 != -0x7f) {
-        return '\0';
+    if (cVar2 != 2) {
+      if ((cVar2 == 3) || (cVar2 == -0x80)) goto L_20362;
+      if (cVar2 != -0x7f) {
+        return 0;
       }
     }
-    sVar2 = MakeWord((UWORD)bVar1,(UWORD)(UBYTE)(&EclOperandHi)[(WORD)(BYTE)p1]);
-    cVar3 = (BYTE)sVar2;
+    sVar3 = MakeWord((UWORD)bVar1,(UWORD)(UBYTE)(&EclOperandHi)[(WORD)(BYTE)p1]);
   }
-  return cVar3;
+  return sVar3;
 }
 
 /*

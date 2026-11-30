@@ -52,7 +52,8 @@ void CampFixParty(UBYTE *p1)
     sVar1 = PartyHitPointsLost();
     if (sVar1 != 0) {
       CountHealingSpells((UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),
-                (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)));
+                         (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),
+                         (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)));
       MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
       ComputeHealTime(((UBYTE *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 48)),((UBYTE *)((UBYTE *)frame_ + 50)),((UBYTE *)((UBYTE *)frame_ + 52)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)));
       DAT_75b11 = 1;
@@ -69,11 +70,12 @@ void CampFixParty(UBYTE *p1)
         ShowPositionLine();
         MoveMem(((UBYTE *)((UBYTE *)frame_ + 34)),&RestTimeField,0xe);
         MoveMem(&RestTimeField,((UBYTE *)((UBYTE *)frame_ + 34)),0xe);
-        CountPartyAilments(((UBYTE *)((UBYTE *)frame_ + 28)),(LONG)((UBYTE *)((UBYTE *)frame_ + 24)),(LONG)((UBYTE *)((UBYTE *)frame_ + 20)),(LONG)((UBYTE *)((UBYTE *)frame_ + 16)),(LONG)((UBYTE *)((UBYTE *)frame_ + 12)),
-                  (LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
-        ComputeCureTime(((UBYTE *)((UBYTE *)frame_ + 24)),((UBYTE *)((UBYTE *)frame_ + 20)),((UBYTE *)((UBYTE *)frame_ + 12)),((UBYTE *)((UBYTE *)frame_ + 8)),((UBYTE *)((UBYTE *)frame_ + 16)),((UBYTE *)((UBYTE *)frame_ + 28)),((UBYTE *)((UBYTE *)frame_ + 4)),
-                  (LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
-                  (LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)));
+        CountPartyAilments(((UBYTE *)((UBYTE *)frame_ + 28)),(LONG)((UBYTE *)((UBYTE *)frame_ + 24)),(LONG)((UBYTE *)((UBYTE *)frame_ + 20)),(LONG)((UBYTE *)((UBYTE *)frame_ + 16)),
+                           (LONG)((UBYTE *)((UBYTE *)frame_ + 12)),(LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
+        ComputeCureTime(((UBYTE *)((UBYTE *)frame_ + 24)),((UBYTE *)((UBYTE *)frame_ + 20)),((UBYTE *)((UBYTE *)frame_ + 12)),((UBYTE *)((UBYTE *)frame_ + 8)),((UBYTE *)((UBYTE *)frame_ + 16)),((UBYTE *)((UBYTE *)frame_ + 28)),((UBYTE *)((UBYTE *)frame_ + 4))
+                        ,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 22)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 26)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 14)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 30)),
+                        (LONG)&(*(UWORD *)((UBYTE *)frame_ + 10)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 18)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 32)),
+                        (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 6)));
         DAT_75b11 = 1;
         cVar2 = AskStopResting(0);
         *p1 = cVar2;

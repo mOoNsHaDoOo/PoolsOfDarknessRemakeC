@@ -108,7 +108,7 @@ BYTE FormerClassActive(Player *p1)
  * ClassLevel   [$4d01e, original module m4ceea]
  * called from: AddItemSpells, AiTryCast, AiTryTurnUndead, ApplyItemSpecial, AttackDamage, BuildCombatMenu, CanUseSpellClass, ComputeClericSpells ...
  */
-BYTE ClassLevel(Player *p1,WORD p2)
+WORD ClassLevel(Player *p1,WORD p2)
 
 {
   UBYTE bVar1;
@@ -126,5 +126,5 @@ BYTE ClassLevel(Player *p1,WORD p2)
   if (bVar3 < bVar1) {
     bVar3 = bVar1;
   }
-  return bVar3;
+  return (WORD)bVar3;
 }

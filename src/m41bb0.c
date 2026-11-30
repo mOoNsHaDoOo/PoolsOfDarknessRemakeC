@@ -16,13 +16,13 @@ extern volatile UWORD DamageType;
 void SpellLightningBolt(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   WORD sVar2;
   
   DamageType = 0xc;
   sVar2 = 6;
-  bVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
-  sVar2 = RollDamageDice((UWORD)bVar1,sVar2);
+  uVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  sVar2 = RollDamageDice(uVar1 & 0xff,sVar2);
   LightningBoltPath(7,sVar2,1);
   return;
 }

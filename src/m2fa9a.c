@@ -26,7 +26,7 @@ void EclProgram(void)
 {
   UBYTE uVar1;
   UWORD uVar2;
-  BYTE cVar3;
+  UWORD uVar3;
   
   uVar1 = DAT_7695a;
   DAT_7695a = 0;
@@ -35,9 +35,10 @@ void EclProgram(void)
     DAT_74e18 = '\0';
   }
   EclReadOperands(1);
-  cVar3 = EclEvalOperand(1);
+  uVar3 = EclEvalOperand(1);
   uVar2 = EclPC;
-  if (cVar3 == '\0') {
+  uVar3 = uVar3 & 0xff;
+  if (uVar3 == 0) {
     LoadGameMenu(0);
     if ((((DAT_75b40 != '\t') && (GameVars->unk_022 == 0)) && (GameVars->unk_024 == 1)) &&
        (DAT_77a00 == '\0')) {
@@ -45,15 +46,15 @@ void EclProgram(void)
       DrawOverlandParty();
     }
   }
-  else if (cVar3 == 1) {
+  else if (uVar3 == 1) {
     PlayFinale();
   }
-  else if (cVar3 == 2) {
+  else if (uVar3 == 2) {
     QuitGame();
   }
   else {
     EclPC = uVar2;
-    if ((cVar3 == '\t') && (EclCampMenu(), EclPC = uVar2, GameVars->unk_024 == 1)) {
+    if ((uVar3 == 9) && (EclCampMenu(), EclPC = uVar2, GameVars->unk_024 == 1)) {
       EclExit();
     }
   }
@@ -68,14 +69,14 @@ void EclProgram(void)
 void EclFindSpecial(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   SetMem(&DAT_772c0,6,0);
   EclReadOperands(1);
-  bVar1 = EclEvalOperand(1);
-  cVar2 = FindEffect(CurrentPlayer,(UWORD)bVar1,auStack_8);
+  uVar1 = EclEvalOperand(1);
+  cVar2 = FindEffect(CurrentPlayer,uVar1 & 0xff,auStack_8);
   if (cVar2 == '\0') {
     DAT_772c1 = 1;
   }
@@ -95,19 +96,19 @@ void EclDestroyItems(void)
   Item *pIVar1;
   UBYTE bVar2;
   Player *pPVar3;
-  UBYTE bVar4;
+  UWORD uVar4;
   Item *p1;
   Player *p1_00;
   
   EclReadOperands(1);
-  bVar4 = EclEvalOperand(1);
+  uVar4 = EclEvalOperand(1);
   pPVar3 = CurrentPlayer;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
     bVar2 = false;
     p1 = p1_00->items;
     while (p1 != (Item *)0x0) {
       pIVar1 = p1->next;
-      if (((bVar4 & 0x7f) == p1->type) && (((bVar4 & 0x80) == 0 || (p1->bonus != 0)))) {
+      if ((((UBYTE)uVar4 & 0x7f) == p1->type) && (((uVar4 & 0x80) == 0 || (p1->bonus != 0)))) {
         CurrentPlayer = p1_00;
         if (p1->readied != 0) {
           ToggleReadyItem(p1->name);

@@ -8,10 +8,13 @@
 extern volatile ULONG BigPicture;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e19;
+extern volatile UBYTE DAT_75e24;
 extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76950;
 extern volatile UBYTE DAT_76951;
+extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_76ea2;
+extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eac;
 extern volatile UBYTE DAT_76ead;
 extern volatile UBYTE DAT_76eec;
@@ -20,20 +23,24 @@ extern volatile UBYTE DAT_76eee;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_76f2e;
 extern volatile UBYTE DAT_76f2f;
-extern volatile UBYTE DAT_772aa;
+extern volatile UBYTE DAT_76f96;
 extern volatile BYTE DAT_772b6;
 extern volatile UBYTE DAT_772b8;
 extern volatile UBYTE DAT_772b9;
+extern volatile UBYTE DAT_772c0;
+extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_77433;
 extern volatile UBYTE DAT_77434;
 extern volatile BYTE DAT_7743a;
 extern volatile BYTE DAT_7743c;
+extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
 extern volatile BYTE DAT_779c0;
+extern volatile UBYTE DAT_77a05;
 extern volatile UBYTE DAT_77a0a;
 extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
-extern volatile UBYTE EclOpcode;
+extern volatile BYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
 extern volatile BYTE GameMode;
@@ -104,6 +111,21 @@ void ShowEventPicture(WORD p1)
 }
 
 /*
+ * EclPicture   [$2e540, original module m2e420]
+ * called from: EclDispatch
+ */
+void EclPicture(void)
+
+{
+  WORD p1;
+  
+  EclReadOperands(1);
+  p1 = EclEvalOperand(1);
+  ShowEventPicture(p1);
+  return;
+}
+
+/*
  * EclInputNumber   [$2e55c, original module m2e420]
  * called from: EclDispatch
  */
@@ -143,15 +165,85 @@ void EclInputString(void)
 }
 
 /*
- * EclIf   [$2e7e6, original module m2e420]
+ * EclPrint   [$2e620, original module m2e420]
  * called from: EclDispatch
  */
-void EclIf(void)
+void EclPrint(void)
 
 {
-  EclPC++;
-  if ((&DAT_772aa)[(WORD)(UWORD)EclOpcode] == '\0') {
-    EclSkipCommand();
+  WORD p1;
+  LONG p2;
+  WORD p5;
+  
+  if (GameVars->unk_039 == 0) {
+    p5 = 10;
+  }
+  else {
+    p5 = 0xf;
+  }
+  EclReadOperands(1);
+  DAT_77a05 = 0;
+  DAT_75e24 = 1;
+  if (DAT_76eab < 0x80) {
+    p1 = EclEvalOperand(1);
+    p2 = WordToText(p1);
+    strcpy((LONG)&DAT_76f96,p2);
+  }
+  if (EclOpcode == 0x11) {
+    PrintTextBox(1,0x11,0x26,0x16,p5,0,0,&DAT_76f96);
+  }
+  else {
+    DAT_76ad4 = 0x11;
+    DAT_7759f = 1;
+    PrintTextBox(1,0x11,0x26,0x16,p5,0,1,&DAT_76f96);
+  }
+  DAT_75e24 = 0;
+  return;
+}
+
+/*
+ * EclCompareAnd   [$2e720, original module m2e420]
+ * called from: EclDispatch
+ */
+void EclCompareAnd(void)
+
+{
+  WORD sVar1;
+  WORD sVar2;
+  UBYTE bVar3;
+  UBYTE bVar4;
+  
+  ClearMem((LONG)&DAT_772c0,4);
+  EclReadOperands(4);
+  if (DAT_76eab < 0x80) {
+    sVar1 = EclEvalOperand(1);
+    sVar2 = EclEvalOperand(2);
+    bVar4 = sVar1 == sVar2;
+    if (DAT_76ead < 0x80) {
+      sVar1 = EclEvalOperand(3);
+      sVar2 = EclEvalOperand(4);
+      bVar3 = sVar1 == sVar2;
+    }
+    else {
+      bVar3 = false;
+    }
+  }
+  else {
+    bVar4 = false;
+    if (DAT_76ead < 0x80) {
+      sVar1 = EclEvalOperand(3);
+      sVar2 = EclEvalOperand(4);
+      bVar3 = sVar1 == sVar2;
+    }
+    else {
+      bVar3 = false;
+    }
+  }
+  if ((bVar4) && (bVar3)) {
+    DAT_772c0 = 1;
+  }
+  else {
+    DAT_772c1 = 1;
   }
   return;
 }
@@ -163,10 +255,13 @@ void EclIf(void)
 void EclNewEcl(void)
 
 {
+  UWORD uVar1;
+  
   EclReadOperands(1);
   GameVars->unk_016 = DAT_77a0a;
-  DAT_77a0a = EclEvalOperand(1);
-  LoadEclProgram((UWORD)DAT_77a0a);
+  uVar1 = EclEvalOperand(1);
+  DAT_77a0a = (UBYTE)uVar1;
+  LoadEclProgram(uVar1 & 0xff);
   FUN_203ba();
   EclStop = 1;
   DAT_74e19 = 1;
@@ -181,21 +276,21 @@ void EclNewEcl(void)
 void EclLoadFiles(void)
 
 {
-  UBYTE bVar1;
-  UBYTE bVar2;
+  UWORD uVar1;
+  UWORD uVar2;
   
   EclReadOperands(2);
-  bVar1 = EclEvalOperand(1);
-  bVar2 = EclEvalOperand(2);
-  if ((bVar1 < 0x7f) && (GameVars->unk_022 != 0)) {
-    GameVars->unk_013 = bVar1;
-    LoadAreaMap((UWORD)bVar1);
+  uVar1 = EclEvalOperand(1);
+  uVar2 = EclEvalOperand(2);
+  if (((UBYTE)uVar1 < 0x7f) && (GameVars->unk_022 != 0)) {
+    GameVars->unk_013 = (UBYTE)uVar1;
+    LoadAreaMap(uVar1 & 0xff);
     GameVars->unk_003 = 0;
   }
-  if ((bVar2 != 0xff) && (bVar2 != DAT_75f2c)) {
+  if (((BYTE)uVar2 != -1) && ((uVar2 & 0xff) != DAT_75f2c)) {
     FreePicture((UBYTE *)&BigPicture);
     DAT_76951 = 0;
-    LoadWallSet((UWORD)bVar2,0);
+    LoadWallSet(uVar2 & 0xff,0);
   }
   if (((DAT_7743c == 3) && (GameMode != 3)) && (DAT_779c0 != '\0')) {
     DrawExploreFrame();
@@ -207,6 +302,33 @@ void EclLoadFiles(void)
 }
 
 /*
+ * EclAndOr   [$2e900, original module m2e420]
+ * called from: EclDispatch
+ */
+void EclAndOr(void)
+
+{
+  WORD sVar1;
+  WORD sVar2;
+  WORD p1;
+  UBYTE bVar3;
+  
+  EclReadOperands(3);
+  sVar1 = EclEvalOperand(1);
+  sVar2 = EclEvalOperand(2);
+  p1 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
+  if (EclOpcode == '/') {
+    bVar3 = (UBYTE)sVar2 & (UBYTE)sVar1;
+  }
+  else {
+    bVar3 = (UBYTE)sVar2 | (UBYTE)sVar1;
+  }
+  SetCompareFlags(0,(UWORD)bVar3);
+  EclWriteVar(p1,(UWORD)bVar3,(UWORD)DAT_76ead);
+  return;
+}
+
+/*
  * EclGetTable   [$2e990, original module m2e420]
  * called from: EclDispatch
  */
@@ -214,14 +336,33 @@ void EclGetTable(void)
 
 {
   WORD sVar1;
-  UBYTE bVar2;
+  UWORD uVar2;
   WORD p1;
   
   EclReadOperands(3);
   sVar1 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
-  bVar2 = EclEvalOperand(2);
+  uVar2 = EclEvalOperand(2);
   p1 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
-  sVar1 = EclReadVar(sVar1 + (UWORD)bVar2,(UWORD)DAT_76ead);
+  sVar1 = EclReadVar(sVar1 + (uVar2 & 0xff),(UWORD)DAT_76ead);
   EclWriteVar(p1,sVar1,(UWORD)DAT_76ead);
+  return;
+}
+
+/*
+ * EclSaveTable   [$2ea04, original module m2e420]
+ * called from: EclDispatch
+ */
+void EclSaveTable(void)
+
+{
+  WORD p2;
+  WORD sVar1;
+  WORD sVar2;
+  
+  EclReadOperands(3);
+  p2 = EclEvalOperand(1);
+  sVar1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  sVar2 = EclEvalOperand(3);
+  EclWriteVar(sVar2 + sVar1,p2,(UWORD)DAT_76eab);
   return;
 }

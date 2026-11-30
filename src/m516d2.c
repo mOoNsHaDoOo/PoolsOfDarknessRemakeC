@@ -20,7 +20,7 @@ extern volatile UBYTE ResourceIndex;
 void FUN_516d2(Player *p1,Player *p2,LONG p3)
 
 {
-  MoveMemLong(p1,p2,p3);
+  MoveMemLong((LONG)p1,p2,p3);
   return;
 }
 

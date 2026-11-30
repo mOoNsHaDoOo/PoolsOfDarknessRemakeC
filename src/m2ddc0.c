@@ -9,13 +9,16 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_74e12;
 extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
-extern volatile BYTE DAT_768fc;
+extern volatile UBYTE DAT_768fc;
 extern volatile UBYTE DAT_76ad4;
+extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eac;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_76f2e;
+extern volatile UBYTE DAT_76f96;
+extern volatile UBYTE DAT_76fbe;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772b8;
 extern volatile LONG DAT_772bc;
@@ -95,24 +98,69 @@ void EclGosub(void)
 }
 
 /*
+ * EclCompare   [$2de78, original module m2ddc0]
+ * called from: EclDispatch
+ */
+void EclCompare(void)
+
+{
+  WORD p1;
+  WORD p2;
+  
+  EclReadOperands(2);
+  if ((DAT_76eab < 0x80) && (DAT_76eac < 0x80)) {
+    p1 = EclEvalOperand(1);
+    p2 = EclEvalOperand(2);
+    SetCompareFlags(p1,p2);
+  }
+  else {
+    SetStringCompareFlags(&DAT_76f96,&DAT_76fbe);
+  }
+  return;
+}
+
+/*
  * EclRandom   [$2df98, original module m2ddc0]
  * called from: EclDispatch
  */
 void EclRandom(void)
 
 {
-  UBYTE bVar2;
-  WORD p1;
-  UWORD uVar1;
+  WORD sVar1;
+  UBYTE bVar3;
+  UWORD uVar2;
   
   EclReadOperands(2);
-  bVar2 = EclEvalOperand(1);
-  if (bVar2 != 0xff) {
-    bVar2++;
+  sVar1 = EclEvalOperand(1);
+  bVar3 = (UBYTE)sVar1;
+  if (bVar3 != 0xff) {
+    bVar3++;
   }
+  sVar1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
+  uVar2 = Random((UWORD)bVar3);
+  EclWriteVar(sVar1,uVar2 & 0xff,(UWORD)DAT_76eac);
+  return;
+}
+
+/*
+ * EclSave   [$2dff8, original module m2ddc0]
+ * called from: EclDispatch
+ */
+void EclSave(void)
+
+{
+  WORD p1;
+  WORD p2;
+  
+  EclReadOperands(2);
   p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
-  uVar1 = Random((UWORD)bVar2);
-  EclWriteVar(p1,uVar1 & 0xff,(UWORD)DAT_76eac);
+  if (DAT_76eab < 0x80) {
+    p2 = EclEvalOperand(1);
+    EclWriteVar(p1,p2,(UWORD)DAT_76eac);
+  }
+  else {
+    EclWriteStringVar(p1,&DAT_76f96);
+  }
   return;
 }
 
@@ -123,16 +171,20 @@ void EclRandom(void)
 void EclSetupMonster(void)
 
 {
-  UBYTE bVar1;
+  WORD sVar1;
+  UBYTE bVar2;
   
   EclReadOperands(4);
-  DAT_77a1d = EclEvalOperand(1);
-  bVar1 = EclEvalOperand(2);
-  GameVars->unk_038 = bVar1;
-  DAT_77a1c = EclEvalOperand(3);
-  DAT_768fc = EclEvalOperand(4);
-  bVar1 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
-  GameVars->unk_037 = bVar1;
+  sVar1 = EclEvalOperand(1);
+  DAT_77a1d = (UBYTE)sVar1;
+  sVar1 = EclEvalOperand(2);
+  GameVars->unk_038 = (UBYTE)sVar1;
+  sVar1 = EclEvalOperand(3);
+  DAT_77a1c = (UBYTE)sVar1;
+  sVar1 = EclEvalOperand(4);
+  DAT_768fc = (UBYTE)sVar1;
+  bVar2 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
+  GameVars->unk_037 = bVar2;
   if (GameVars->unk_038 < GameVars->unk_037) {
     GameVars->unk_037 = GameVars->unk_038;
   }

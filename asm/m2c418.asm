@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_UpdateScreen
 	xdef	_PrintAt
 	xdef	_FUN_2cd42
 	xdef	_FUN_2cdbc
@@ -19,6 +18,7 @@
 	xref	_DrawOnFrontScreen
 	xref	_SetDrawMode
 	xref	_SetCurrentPicture
+	xref	_UpdateScreen
 	xref	_FUN_2c6f0
 	xref	_FUN_2c76c
 	xref	_FUN_2c7e4
@@ -36,23 +36,10 @@
 	xref	_IsPunctuation
 	xref	_ALV_70330
 	xref	_ALV_70888
-	xref	_ALV_70918
-	xref	_ALV_70948
-	xref	_ALV_70960
-	xref	_ALV_7099c
-	xref	_ALV_709ae
 	xref	_ALV_709ba
-	xref	_ALV_709c6
-	xref	_ALV_709cc
-	xref	_ALV_70a20
 	xref	_ALV_70a44
 	xref	_ALV_70bb8
 	xref	_ALV_70bee
-	xref	_DAT_721b1
-	xref	_DAT_721b2
-	xref	_DAT_721b3
-	xref	_DAT_74d18
-	xref	_DAT_74d78
 	xref	_GameMode
 
 	section	text,code
@@ -79,119 +66,7 @@
 
 ; _SetCurrentPicture [$2c57e-$2c5e8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _UpdateScreen   [$2c5e8]
-; called from: $70332, _AnimateMissile, _AnimateSpellBurst, _BodyGridClick, _CenterOnCombatant, _CenterView, _CheckSaveDisk, _CombatantFalls ...
-; stack parameters: none
-;----------------------------------------------------------------------
-_UpdateScreen:
-	link.w	a5,#$ffa0
-	movem.l	d2-d3,-(sp)
-	tst.b	_DAT_721b2(a4)
-	beq.w	_LAB_2c5fe
-_LAB_2c5f6:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
-_LAB_2c5fe:
-	tst.b	_DAT_721b3(a4)
-	beq.w	_LAB_2c67c
-	tst.l	_DAT_74d78(a4)
-	beq.w	_LAB_2c67c
-	move.w	#$60,-(sp)
-	pea	-96(a5)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_70960(a4)                     ; far call -> _GlibEntryAddr
-	addq.w	#6,sp
-	addq.l	#8,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	moveq	#1,d2
-	lea	10(sp),sp
-_LAB_2c632:
-	moveq	#0,d3
-_LAB_2c634:
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	movea.w	d3,a0
-	add.l	a0,d0
-	lea	_DAT_74d18(a4),a0
-	move.l	d0,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	move.w	d3,d1
-	ext.l	d1
-	add.l	d1,d0
-	lea	-96(a5),a1
-	move.l	(sp)+,d1
-	move.b	0(a0,d1.l),0(a1,d0.l)
-	addq.w	#1,d3
-	cmpi.w	#3,d3
-	blt.w	_LAB_2c634
-	cmpi.w	#3,d2
-	bne.w	_LAB_2c674
-	moveq	#$12,d2
-_LAB_2c674:
-	addq.w	#1,d2
-	cmpi.w	#$20,d2
-	blt.w	_LAB_2c632
-_LAB_2c67c:
-	tst.b	_DAT_721b1(a4)
-	beq.w	_LAB_2c6c4
-	tst.b	_DAT_721b3(a4)
-	beq.w	_LAB_2c6b0
-	tst.l	_DAT_74d78(a4)
-	beq.w	_LAB_2c69c
-	clr.w	-(sp)
-	pea	-96(a5)
-	jsr	_ALV_709cc(a4)                     ; far call -> _SetPaletteSwap
-	addq.w	#6,sp
-	bra.w	_LAB_2c6ae
-_LAB_2c69c:
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70918(a4)                     ; far call -> _LoadResourcePalette
-	addq.w	#8,sp
-_LAB_2c6ae:
-	bra.w	_LAB_2c6b4
-_LAB_2c6b0:
-	jsr	_ALV_7099c(a4)                     ; far call -> _SwapScreens
-_LAB_2c6b4:
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	clr.b	_DAT_721b1(a4)
-	addq.w	#2,sp
-	bra.w	_LAB_2c6e8
-_LAB_2c6c4:
-	tst.b	_DAT_721b3(a4)
-	beq.w	_LAB_2c6e8
-	tst.l	_DAT_74d78(a4)
-	beq.w	_LAB_2c6dc
-	pea	-96(a5)
-	jsr	_ALV_709c6(a4)                     ; far call -> _SetPalette
-	addq.w	#4,sp
-	bra.w	_LAB_2c6e8
-_LAB_2c6dc:
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70918(a4)                     ; far call -> _LoadResourcePalette
-	addq.w	#6,sp
-_LAB_2c6e8:
-	clr.b	_DAT_721b3(a4)
-	bra.w	_LAB_2c5f6
+; _UpdateScreen [$2c5e8-$2c6f0] is implemented in C (src/)
 
 ; _FUN_2c6f0 [$2c6f0-$2c76c] is implemented in C (src/)
 

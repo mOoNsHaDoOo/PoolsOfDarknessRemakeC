@@ -5,33 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_76ead;
-extern volatile UBYTE DAT_76eee;
-extern volatile UBYTE DAT_76f2f;
-extern volatile BYTE EclOpcode;
+extern volatile UBYTE DAT_772aa;
+extern volatile UBYTE EclOpcode;
+extern volatile WORD EclPC;
 
 /*
- * EclAndOr   [$2e900, original module m2e420_1]
+ * EclIf   [$2e7e6, original module m2e420_1]
  * called from: EclDispatch
  */
-void EclAndOr(void)
+void EclIf(void)
 
 {
-  UBYTE bVar1;
-  UBYTE bVar2;
-  WORD p1;
-  
-  EclReadOperands(3);
-  bVar1 = EclEvalOperand(1);
-  bVar2 = EclEvalOperand(2);
-  p1 = MakeWord((UWORD)DAT_76eee,(UWORD)DAT_76f2f);
-  if (EclOpcode == '/') {
-    bVar2 = bVar2 & bVar1;
+  EclPC++;
+  if ((&DAT_772aa)[(WORD)(UWORD)EclOpcode] == '\0') {
+    EclSkipCommand();
   }
-  else {
-    bVar2 = bVar2 | bVar1;
-  }
-  SetCompareFlags(0,(UWORD)bVar2);
-  EclWriteVar(p1,(UWORD)bVar2,(UWORD)DAT_76ead);
   return;
 }

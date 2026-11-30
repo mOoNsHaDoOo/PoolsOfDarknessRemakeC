@@ -159,7 +159,8 @@ BYTE FUN_11950(Player *p1)
  * CountHealingSpells   [$11970, original module m11722]
  * called from: CampFixParty
  */
-void CountHealingSpells(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG p7,UBYTE *p8)
+void CountHealingSpells(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG p7,
+                       UBYTE *p8)
 
 {
   BYTE cVar1;

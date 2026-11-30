@@ -64,7 +64,7 @@ void CombatAttacks(Player *p1,WORD p2)
   Player *pPVar1;
   Player *p1_00;
   UBYTE bVar2;
-  UBYTE bVar3;
+  UWORD uVar3;
   UBYTE bVar4;
   UBYTE bVar5;
   BYTE cVar6;
@@ -74,11 +74,10 @@ void CombatAttacks(Player *p1,WORD p2)
   WORD p2_00;
   UWORD uVar7;
   UWORD uVar8;
-  UWORD uVar9;
   UBYTE abStackY_8011 [32771];   /* Ghidra: 32707 */
 
   
-  bVar3 = CombatantIndex(p1);
+  uVar3 = CombatantIndex(p1);
   bVar4 = CombatantsNear(p1,1,0);
   if (bVar4 != 0) {
     ClearMem((LONG)(((UBYTE *)((UBYTE *)frame_ + 7)) + 1),0xc);
@@ -87,7 +86,7 @@ void CombatAttacks(Player *p1,WORD p2)
     while( true ) {
       if (bVar4 < (UBYTE)uVar8) break;
       cVar6 = IsHelpless((Player *)
-                        (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)]);
+                         (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)]);
       if (((cVar6 == '\0') &&
           (*(BYTE *)(*(LONG *)((&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)] +
                               0x40) + 0x12) == '\0')) &&
@@ -100,40 +99,40 @@ void CombatAttacks(Player *p1,WORD p2)
       uVar8 = (UWORD)(UBYTE)((UBYTE)uVar8 + 1);
     }
     bVar4 = (BYTE)uVar7 - 1;
-    *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar3 * 6) =
+    *(WORD *)(&CombatantPos + (LONG)(WORD)(uVar3 & 0xff) * 6) =
          (WORD)(BYTE)(&DirDX)[(WORD)(p2 & 0xff)] +
-         *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar3 * 6);
-    *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar3 * 6) =
+         *(WORD *)(&CombatantPos + (LONG)(WORD)(uVar3 & 0xff) * 6);
+    *(WORD *)(&DAT_7629e + (LONG)(WORD)(uVar3 & 0xff) * 6) =
          (WORD)(BYTE)(&DirDY)[(WORD)(p2 & 0xff)] +
-         *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar3 * 6);
+         *(WORD *)(&DAT_7629e + (LONG)(WORD)(uVar3 & 0xff) * 6);
     bVar5 = CombatantsNear(p1,1,0);
-    *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar3 * 6) =
-         *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar3 * 6) -
+    *(WORD *)(&CombatantPos + (LONG)(WORD)(uVar3 & 0xff) * 6) =
+         *(WORD *)(&CombatantPos + (LONG)(WORD)(uVar3 & 0xff) * 6) -
          (WORD)(BYTE)(&DirDX)[(WORD)(p2 & 0xff)];
-    *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar3 * 6) =
-         *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar3 * 6) -
+    *(WORD *)(&DAT_7629e + (LONG)(WORD)(uVar3 & 0xff) * 6) =
+         *(WORD *)(&DAT_7629e + (LONG)(WORD)(uVar3 & 0xff) * 6) -
          (WORD)(BYTE)(&DirDY)[(WORD)(p2 & 0xff)];
-    for (uVar7 = 1; (UBYTE)uVar7 <= bVar4; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
+    for (uVar3 = 1; (UBYTE)uVar3 <= bVar4; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
       bVar2 = false;
-      for (uVar8 = 1; (UBYTE)uVar8 <= bVar5; uVar8 = (UWORD)(UBYTE)((UBYTE)uVar8 + 1)) {
-        if (((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7] == *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar8 + 3)) {
+      for (uVar7 = 1; (UBYTE)uVar7 <= bVar5; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
+        if (((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar3] == *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar7 + 3)) {
           bVar2 = true;
         }
       }
       if (bVar2) {
-        ((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7] = 0;
+        ((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar3] = 0;
       }
     }
-    for (uVar7 = 1; (UBYTE)uVar7 <= bVar4; uVar7 = (UWORD)(UBYTE)((UBYTE)uVar7 + 1)) {
-      if ((((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7] != 0) && (p1->active != 0)) {
+    for (uVar3 = 1; (UBYTE)uVar3 <= bVar4; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
+      if ((((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar3] != 0) && (p1->active != 0)) {
         DAT_75e26 = 1;
         DAT_75e25 = 1;
         bVar2 = false;
-        p1_00 = (Player *)(&Combatants)[((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7]];
+        p1_00 = (Player *)(&Combatants)[((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar3]];
         cVar6 = CanAttack(p1_00,p1,0);
         if ((cVar6 != '\0') &&
-           ((cVar6 = HasRangedWeapon(p1_00), cVar6 == '\0' || (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0'))))
-        {
+           ((cVar6 = HasRangedWeapon(p1_00), cVar6 == '\0' ||
+            (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0')))) {
           for ((*(UBYTE *)((UBYTE *)frame_ + 0)) = p1_00->turn->facing + 6; (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 0)) <= p1_00->turn->facing + 10;
               (*(UBYTE *)((UBYTE *)frame_ + 0)) = (*(UBYTE *)((UBYTE *)frame_ + 0)) + 1) {
             if (!bVar2) {
@@ -149,19 +148,19 @@ void CombatAttacks(Player *p1,WORD p2)
                 cVar6 = InFrontArc((WORD)cVar6,p2_00,p3,p4,p5);
                 if (cVar6 == '\0') goto L_18932;
               }
-              uVar8 = 1;
+              uVar7 = 1;
               if (p1_00->attacks_base[0] == 0) {
-                uVar8 = 2;
+                uVar7 = 2;
               }
-              for (uVar9 = 1; (UBYTE)uVar9 < 3; uVar9 = (UWORD)(UBYTE)((UBYTE)uVar9 + 1)) {
-                if (p1_00->attacks[(LONG)(WORD)uVar9 + -1] != 0) {
-                  uVar8 = uVar9;
+              for (uVar8 = 1; (UBYTE)uVar8 < 3; uVar8 = (UWORD)(UBYTE)((UBYTE)uVar8 + 1)) {
+                if (p1_00->attacks[(LONG)(WORD)uVar8 + -1] != 0) {
+                  uVar7 = uVar8;
                 }
               }
-              if (p1_00->attacks[(LONG)(WORD)uVar8 + -1] == 0) {
-                p1_00->attacks[(LONG)(WORD)uVar8 + -1] = 1;
+              if (p1_00->attacks[(LONG)(WORD)uVar7 + -1] == 0) {
+                p1_00->attacks[(LONG)(WORD)uVar7 + -1] = 1;
               }
-              p1_00->turn->attack_index = (UBYTE)uVar8;
+              p1_00->turn->attack_index = (UBYTE)uVar7;
               pPVar1 = p1_00->turn->target;
               AttackTarget(p1_00,p1,1,(Player *)0x0,(LONG)&DAT_76ad5);
               bVar2 = true;

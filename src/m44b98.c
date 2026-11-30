@@ -15,52 +15,52 @@ extern volatile SpellInfo SpellTable[128];
 BYTE CanUseSpellClass(Player *p1,WORD p2,WORD p3)
 
 {
-  BYTE cVar1;
   BYTE cVar2;
-  UBYTE bVar3;
+  WORD sVar1;
   
-  cVar1 = '\0';
+  cVar2 = '\0';
   if ((UWORD)(WORD)(BYTE)SpellTable[(UBYTE)p2 & 0x7f].spell_class < 5) {
                     /* WARNING: Switch is manually overridden */
     switch((WORD)(BYTE)SpellTable[(UBYTE)p2 & 0x7f].spell_class) {
     case 0:
       if ((p1->ability[AB_WIS].current < 9) ||
-         ((cVar1 = ClassLevel(p1,0), cVar1 == '\0' && (bVar3 = ClassLevel(p1,3), bVar3 < 9)))) {
-        cVar1 = '\0';
+         ((sVar1 = ClassLevel(p1,0), (BYTE)sVar1 == '\0' &&
+          (sVar1 = ClassLevel(p1,3), (UBYTE)sVar1 < 9)))) {
+        cVar2 = '\0';
       }
       else {
-        cVar1 = 1;
+        cVar2 = 1;
       }
       break;
     case 1:
-      if ((p1->ability[AB_WIS].current < 9) || (cVar1 = ClassLevel(p1,4), cVar1 == '\0')) {
-        cVar1 = '\0';
+      if ((p1->ability[AB_WIS].current < 9) || (sVar1 = ClassLevel(p1,4), (BYTE)sVar1 == '\0')) {
+        cVar2 = '\0';
       }
       else {
-        cVar1 = 1;
+        cVar2 = 1;
       }
       break;
     case 2:
-      cVar1 = '\0';
+      cVar2 = '\0';
       if (8 < p1->ability[AB_INT].current) {
-        cVar2 = ClassLevel(p1,5);
-        cVar1 = '\0';
-        if ((cVar2 != '\0') &&
+        sVar1 = ClassLevel(p1,5);
+        cVar2 = '\0';
+        if (((BYTE)sVar1 != '\0') &&
            (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (GameMode != 5)))) {
-          cVar1 = 1;
+          cVar2 = 1;
         }
-        bVar3 = ClassLevel(p1,4);
-        if (8 < bVar3) {
-          cVar1 = 1;
+        sVar1 = ClassLevel(p1,4);
+        if (8 < (UBYTE)sVar1) {
+          cVar2 = 1;
         }
-        if (((BYTE)p3 != '\0') && (bVar3 = ClassLevel(p1,6), 10 < bVar3)) {
-          cVar1 = 1;
+        if (((BYTE)p3 != '\0') && (sVar1 = ClassLevel(p1,6), 10 < (UBYTE)sVar1)) {
+          cVar2 = 1;
         }
       }
       break;
     case 4:
-      cVar1 = '\0';
+      cVar2 = '\0';
     }
   }
-  return cVar1;
+  return cVar2;
 }

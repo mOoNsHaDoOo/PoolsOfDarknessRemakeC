@@ -8,7 +8,8 @@
 	xdef	_LAB_301e2
 	xdef	_AdventureLoop
 	xdef	_LAB_3046e
-	xdef	_EclJournalEntry
+	xdef	_LAB_305e2
+	xdef	_LAB_30608
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
 	xref	_EclCampMenu
@@ -17,30 +18,22 @@
 	xref	_EclPartyStrength
 	xref	_EclPartySurprise
 	xref	_EclLoadPieces
+	xref	_EclJournalEntry
 	xref	_ALV_70060
-	xref	_ALV_70066
-	xref	_ALV_7006c
 	xref	_ALV_70072
 	xref	_ALV_70078
-	xref	_ALV_700a8
 	xref	_ALV_701c2
-	xref	_ALV_701ec
 	xref	_ALV_70288
 	xref	_ALV_702b8
-	xref	_ALV_70372
 	xref	_ALV_7044a
-	xref	_ALV_704c2
 	xref	_ALV_70558
 	xref	_ALV_7055e
-	xref	_ALV_705d0
 	xref	_ALV_7064e
 	xref	_ALV_70654
 	xref	_ALV_706c0
 	xref	_ALV_706c6
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
-	xref	_ALV_70be8
-	xref	_DAT_731be
 	xref	_DAT_74e14
 	xref	_DAT_74e18
 	xref	_DAT_74e19
@@ -56,7 +49,6 @@
 	xref	_PartyX
 	xref	_PartyY
 	xref	_DAT_7695a
-	xref	_DAT_76ad4
 	xref	_DAT_76ea2
 	xref	_EclPC
 	xref	_EclCode
@@ -66,7 +58,6 @@
 	xref	_DAT_772ce
 	xref	_DAT_772d0
 	xref	_EclOpcode
-	xref	_DAT_7759f
 	xref	_DAT_779c0
 	xref	_DAT_77a00
 	xref	_DAT_77a09
@@ -360,55 +351,7 @@ _LAB_3046e:
 
 ; _EclLoadPieces [$304a8-$30548] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclJournalEntry   [$30548]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclJournalEntry:
-	link.w	a5,#$ffd6
-	movem.l	d2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.w	d0,d2
-	move.b	#$11,_DAT_76ad4(a4)
-	move.b	#1,_DAT_7759f(a4)
-	move.w	d2,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	_LAB_305e2(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-41(a5)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	move.l	_DAT_731be(a4),-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.b	_DAT_772b6(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	pea	-41(a5)
-	pea	_LAB_30608(pc)
-	jsr	_ALV_700a8(a4)                     ; far call -> _EclHorizontalChoice
-	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	lea	50(sp),sp
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _EclJournalEntry [$30548-$305e2] is implemented in C (src/)
 _LAB_305e2:
 	dc.b	'This is recorded as journal entry %s.',0
 _LAB_30608:

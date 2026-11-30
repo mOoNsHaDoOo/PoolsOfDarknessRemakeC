@@ -4,27 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_EclTreasure
 	xref	_EclClearMonsters
 	xref	_EclCheckParty
 	xref	_EclCombat
 	xref	_EclOnGoto
+	xref	_EclTreasure
 	xref	_EclRob
 	xref	_EclFindItem
 	xref	_EclDelay
 	xref	_EclDamage
-	xref	_ALV_70066
-	xref	_ALV_7006c
-	xref	_ALV_700f0
-	xref	_ALV_70594
-	xref	_ALV_705a6
-	xref	_DAT_76ae0
-	xref	_PooledMoney
-	xref	_DAT_76c44
-	xref	_DAT_76c48
-	xref	_TreasureItems
-	xref	_DAT_76e96
-	xref	_EclPC
 
 	section	text,code
 
@@ -36,121 +24,7 @@
 
 ; _EclOnGoto [$2eef8-$2ef8a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclTreasure   [$2ef8a]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclTreasure:
-	link.w	a5,#$ffa6
-	movem.l	d2-d4/a2,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	moveq	#0,d1
-	move.w	d0,d1
-	add.l	d1,_PooledMoney(a4)
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	moveq	#0,d1
-	move.w	d0,d1
-	add.l	d1,_DAT_76c44(a4)
-	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	moveq	#0,d1
-	move.w	d0,d1
-	add.l	d1,_DAT_76c48(a4)
-	move.w	#4,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d4
-	addi.w	#$ffff,_EclPC(a4)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	moveq	#1,d3
-	lea	12(sp),sp
-	bra.w	_LAB_2f0c8
-_LAB_2efee:
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d2
-	cmpi.b	#$ff,d2
-	addq.w	#2,sp
-	beq.w	_LAB_2f018
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$14,d0
-	movea.l	_DAT_76e96(a4),a0
-	cmpi.b	#$ff,0(a0,d0.l)
-	beq.w	_LAB_2f0c6
-_LAB_2f018:
-	cmpi.b	#$ff,d2
-	bne.w	_LAB_2f040
-	pea	-20(a5)
-	jsr	_ALV_700f0(a4)                     ; far call -> _MakeRandomScroll
-	move.w	#$14,-(sp)
-	pea	-44(a5)
-	pea	-20(a5)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
-	clr.l	-24(a5)
-	lea	14(sp),sp
-	bra.w	_LAB_2f05e
-_LAB_2f040:
-	move.w	#$14,-(sp)
-	pea	-44(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$14,d0
-	add.l	_DAT_76e96(a4),d0
-	move.l	d0,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
-	lea	10(sp),sp
-_LAB_2f05e:
-	clr.l	-48(a5)
-	clr.b	-49(a5)
-	tst.l	_TreasureItems(a4)
-	bne.w	_LAB_2f094
-	pea	_DAT_76ae0(a4)
-	move.w	#$46,-(sp)
-	pea	_TreasureItems(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_TreasureItems(a4),a0
-	lea	-90(a5),a1
-	moveq	#$10,d0
-	lea	10(sp),sp
-_LAB_2f08a:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_2f08a
-	move.w	(a1)+,(a0)+
-	bra.w	_LAB_2f0c6
-_LAB_2f094:
-	movea.l	_TreasureItems(a4),a2
-	pea	_DAT_76ae0(a4)
-	move.w	#$46,-(sp)
-	pea	_TreasureItems(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_TreasureItems(a4),a0
-	lea	-90(a5),a1
-	moveq	#$10,d0
-	lea	10(sp),sp
-_LAB_2f0b6:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_2f0b6
-	move.w	(a1)+,(a0)+
-	movea.l	_TreasureItems(a4),a0
-	move.l	a2,42(a0)
-_LAB_2f0c6:
-	addq.b	#1,d3
-_LAB_2f0c8:
-	cmp.b	d4,d3
-	bls.w	_LAB_2efee
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _EclTreasure [$2ef8a-$2f0d6] is implemented in C (src/)
 
 ; _EclRob [$2f0d6-$2f156] is implemented in C (src/)
 

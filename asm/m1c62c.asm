@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_HeadGridClick
 	xref	_FindSweepTargets
 	xref	_FUN_1c70c
 	xref	_DefaultCombatIcon
@@ -13,23 +12,9 @@
 	xref	_DrawIconPreview
 	xref	_FUN_1c884
 	xref	_FUN_1c886
+	xref	_HeadGridClick
 	xref	_DrawHeadChoices
 	xref	_ChooseIconHead
-	xref	_ALV_7031e
-	xref	_ALV_70330
-	xref	_ALV_70414
-	xref	_ALV_70426
-	xref	_ALV_706a8
-	xref	_ALV_70a8c
-	xref	_ALV_70b6a
-	xref	_ALV_70bbe
-	xref	_DAT_749a2
-	xref	_DAT_749a6
-	xref	_DAT_749a8
-	xref	_CurrentPlayer
-	xref	_DAT_76e77
-	xref	_DAT_76e78
-	xref	_DAT_76e7a
 
 	section	text,code
 
@@ -49,122 +34,7 @@
 
 ; _FUN_1c886 [$1c886-$1c892] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _HeadGridClick   [$1c892]
-; called from: _ChooseIconHead
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_HeadGridClick:
-	link.w	a5,#$fffc
-	movem.l	d2-d4,-(sp)
-	move.w	10(a5),d3
-	move.w	12(a5),d4
-	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)                     ; far call -> _DrawOnFrontScreen
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	d4,-(sp)
-	move.w	d3,-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f44,-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d0
-	ext.l	d0
-	divs.w	#$c,d0
-	move.w	d0,_DAT_76e78(a4)
-	move.w	-4(a5),d0
-	ext.l	d0
-	divs.w	#$c,d0
-	move.w	d0,_DAT_76e7a(a4)
-	move.w	_DAT_76e78(a4),d0
-	muls.w	#7,d0
-	move.w	d0,d2
-	add.w	_DAT_76e7a(a4),d2
-	cmp.w	_DAT_749a2(a4),d2
-	lea	18(sp),sp
-	beq.w	_LAB_1c99a
-	move.w	#$1e,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	_DAT_749a2(a4),d0
-	ext.l	d0
-	divs.w	#7,d0
-	move.w	d0,-(sp)
-	move.w	_DAT_749a2(a4),d0
-	ext.l	d0
-	divs.w	#7,d0
-	swap	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	move.w	#$f,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	_DAT_749a2(a4),d0
-	ext.l	d0
-	divs.w	#7,d0
-	move.w	d0,-(sp)
-	move.w	_DAT_749a2(a4),d0
-	ext.l	d0
-	divs.w	#7,d0
-	swap	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
-	move.w	#$1f,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	_DAT_76e78(a4),-(sp)
-	move.w	_DAT_76e7a(a4),-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
-	moveq	#0,d0
-	move.b	_DAT_76e77(a4),d0
-	add.w	d2,d0
-	ext.l	d0
-	divs.w	#$e,d0
-	swap	d0
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	d0,187(a0)
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	move.w	#$f,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	_DAT_76e78(a4),-(sp)
-	move.w	_DAT_76e7a(a4),-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
-	lea	44(sp),sp
-	bra.w	_LAB_1c9d8
-_LAB_1c99a:
-	move.w	d3,d0
-	sub.w	_DAT_749a8(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
-	cmpi.w	#5,d0
-	addq.w	#2,sp
-	bge.w	_LAB_1c9d8
-	move.w	d4,d0
-	sub.w	_DAT_749a6(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
-	cmpi.w	#5,d0
-	addq.w	#2,sp
-	bge.w	_LAB_1c9d8
-	jsr	_ALV_70414(a4)                     ; far call -> _FUN_3406a
-	tst.b	d0
-	beq.w	_LAB_1c9d8
-	move.w	#$14,-(sp)
-	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#4,sp
-_LAB_1c9d8:
-	move.w	d3,_DAT_749a8(a4)
-	move.w	d4,_DAT_749a6(a4)
-	move.w	d2,_DAT_749a2(a4)
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	movem.l	(sp)+,d2-d4
-	unlk	a5
-	rts
+; _HeadGridClick [$1c892-$1c9f0] is implemented in C (src/)
 
 ; _DrawHeadChoices [$1c9f0-$1cada] is implemented in C (src/)
 

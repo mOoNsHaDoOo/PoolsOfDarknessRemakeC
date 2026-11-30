@@ -87,8 +87,9 @@ void MemorizeMenu(void)
           bVar4 = true;
         }
         else {
-          cVar1 = SpellsLeftToMemorize((UWORD)SpellTable[bVar2].spell_level,
-                            (WORD)(BYTE)SpellTable[bVar2].spell_class,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+          cVar1 = SpellsLeftToMemorize
+                            ((UWORD)SpellTable[bVar2].spell_level,
+                             (WORD)(BYTE)SpellTable[bVar2].spell_class,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
           if ((cVar1 != '\0') || ((SpellTable[bVar2].spell_class == 2 && (DAT_757b1 != '\0')))) {
             DAT_757c0 = 0;
             for (uVar3 = 0; CurrentPlayer->memorized[(WORD)uVar3] != 0;

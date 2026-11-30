@@ -121,8 +121,8 @@ void ChooseCoinType(WORD p1)
         lVar2 = FormatText((LONG)LAB_339aa /* "How much %swill you drop? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 6)),lVar2);
       }
-      uVar4 = InputAmount((ULONG)*(UWORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40)
-                        ,((UBYTE *)((UBYTE *)frame_ + 6)),10);
+      uVar4 = InputAmount((ULONG)*(UWORD *)((LONG)CurrentPlayer->readied +
+                                          (LONG)(WORD)cVar5 * 2 + 0x40),((UBYTE *)((UBYTE *)frame_ + 6)),10);
       DropMoney(CurrentPlayer,(ULONG)uVar4,(WORD)cVar5);
       bVar1 = true;
       for (cVar5 = '\0'; cVar5 < 3; cVar5++) {

@@ -16,10 +16,11 @@ void SpellMirrorImage(void)
 
 {
   WORD sVar1;
-  UBYTE bVar2;
+  WORD sVar2;
   
   sVar1 = RollDice(1,4);
-  bVar2 = SpellCasterLevel((UWORD)CastingSpell,1);
-  ApplySpellToTargets((UWORD)CastingSpell,(UWORD)(UBYTE)(bVar2 | (UBYTE)(sVar1 << 5)),0,0,0,(LONG)LAB_40efa /* "is duplicated" */);
+  sVar2 = SpellCasterLevel((UWORD)CastingSpell,1);
+  ApplySpellToTargets((UWORD)CastingSpell,(UWORD)(UBYTE)((UBYTE)sVar2 | (UBYTE)(sVar1 << 5)),0,0,0,
+                      (LONG)LAB_40efa /* "is duplicated" */);
   return;
 }

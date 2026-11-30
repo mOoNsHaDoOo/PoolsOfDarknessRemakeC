@@ -124,7 +124,7 @@ WORD ReverseBits(LONG p1)
 void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 
 {
-  MoveMemLong((Player *)p1,(Player *)p2,(ULONG)(UWORD)p3);
+  MoveMemLong((LONG)p1,p2,(ULONG)(UWORD)p3);
   return;
 }
 

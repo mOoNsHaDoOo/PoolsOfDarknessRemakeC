@@ -182,7 +182,8 @@ BYTE FUN_17372(Player *p1)
   
   ClearMessageArea();
   cVar1 = IsHelpless(p1);
-  if (((cVar1 == '\0') && (cVar1 = HasRangedWeapon(p1), cVar1 == '\0')) && (p1->turn->initiative != 0)) {
+  if (((cVar1 == '\0') && (cVar1 = HasRangedWeapon(p1), cVar1 == '\0')) &&
+     (p1->turn->initiative != 0)) {
     cVar1 = CombatGuard(p1);
     return cVar1;
   }

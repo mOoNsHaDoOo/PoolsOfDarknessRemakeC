@@ -5,64 +5,58 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_74e24;
-extern UBYTE DAT_75f2c;
-extern UBYTE DAT_75f2e;
-extern volatile LONG DAT_76e96;
-extern UBYTE DAT_7743c;
-extern UBYTE GameMode;
-extern volatile GameVars * GameVars;
-extern Player * volatile PartyList;
-extern UBYTE PartyX;
+extern volatile LONG DAT_734aa;
+extern UBYTE * volatile DAT_73532;
+extern volatile BYTE DAT_757c6;
+extern volatile UBYTE DAT_75b42;
+extern volatile UBYTE DAT_77934;
+extern volatile BYTE DAT_779e0;
+extern volatile BYTE GameMode;
+extern __far BYTE LAB_37346[];
+extern __far BYTE LAB_3735b[];
+extern __far BYTE LAB_37367[];
 
 /*
- * WriteSaveGame   [$370b8, original module m370b8]
- * called from: ChooseSaveSlot
+ * ChooseSaveSlot   [$37260, original module m370b8]
+ * called from: CampMenu, LoadGameMenu
  */
-LONG WriteSaveGame(WORD p1)
+void ChooseSaveSlot(void)
 
 {
-  UBYTE bVar1;
-  WORD sVar4;
-  WORD sVar5;
-  WORD sVar6;
-  WORD sVar7;
-  WORD sVar8;
-  WORD sVar9;
-  WORD sVar10;
-  BYTE cVar11;
-  LONG lVar2;
-  ULONG uVar3;
-  Player *pPVar12;
-  WORD local_6;
+  BYTE cVar1;
+  UBYTE bVar2;
+  BYTE cVar3;
+  UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  sVar4 = FileWrite(p1,(LONG)&GameVars->unk_001,0x400);
-  sVar5 = FileWrite(p1,(LONG)&PartyX,6);
-  sVar6 = FileWrite(p1,(LONG)&DAT_7743c,1);
-  sVar7 = FileWrite(p1,(LONG)&GameMode,1);
-  sVar8 = FileWrite(p1,(LONG)&DAT_75f2c,2);
-  sVar9 = FileWrite(p1,(LONG)&DAT_75f2e,2);
-  pPVar12 = PartyList;
-  for (local_6 = 0; (pPVar12 != (Player *)0x0 && (local_6 < 8)); local_6++) {
-    pPVar12 = pPVar12->next;
+  do {
+    MenuInitEntries(7);
+    bVar2 = ChooseMenu(DAT_734aa,DAT_73532,0,
+                       (WORD)(GameMode == 2));
+    if (bVar2 < 10) break;
+  } while ((DAT_757c6 == '\0') || (bVar2 != 0x1b));
+  if (bVar2 < 10) {
+    cVar1 = bVar2 + 0x41;
+    cVar3 = RequestSaveDisk();
+    if (cVar3 != '\0') {
+      ClearStatusLine();
+      PrintAt(0,0x18,10,0,(LONG)LAB_37346 /* "Saving...Please Wait" */);
+      FormatTo((LONG)auStack_2d,(LONG)LAB_3735b /* "%s%c" */,3,0x7360,(WORD)cVar1);
+      SetFileExtension(auStack_2d,(LONG)LAB_37367 /* "pty" */,1);
+      DAT_77934 = 1;
+      cVar3 = RetryFileAccess(auStack_2d,WriteSaveGame);
+      if (cVar3 == '\0') {
+        ClearStatusLine();
+      }
+      else {
+        if (DAT_779e0 != cVar1) {
+          LoadVaultFile();
+          DAT_779e0 = cVar1;
+          SaveVaultFile();
+        }
+        DAT_75b42 = 1;
+        ClearStatusLine();
+      }
+    }
   }
-  sVar10 = FileWrite(p1,(LONG)&local_6,2);
-  bVar1 = (((((sVar4 != 0x400 || sVar5 != 6) || sVar6 != 1) || sVar7 != 1) || sVar8 != 2) ||
-          sVar9 != 2) || sVar10 != 2;
-  pPVar12 = PartyList;
-  while ((pPVar12 != (Player *)0x0 && (local_6 < 8))) {
-    DAT_74e24 = pPVar12;
-    cVar11 = WriteCharacterFile(p1);
-    bVar1 = (UBYTE)(bVar1 | cVar11 == '\0');
-    pPVar12 = pPVar12->next;
-  }
-  lVar2 = FileSeek(p1,0,1);
-  if ((lVar2 < 0x2a4c) &&
-     (sVar4 = FileWrite(p1,DAT_76e96,0x2a4c - (WORD)lVar2), (LONG)sVar4 != 0x2a4c - lVar2)) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = (ULONG)(UWORD)(WORD)!bVar1;
-  }
-  return uVar3;
+  return;
 }

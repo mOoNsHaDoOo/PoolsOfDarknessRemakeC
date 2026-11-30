@@ -30,10 +30,10 @@ void EraseOverlandParty(void)
 BYTE FUN_3d068(WORD p1)
 
 {
-  BYTE cVar1;
+  WORD sVar1;
   
-  cVar1 = ToUpperCase((WORD)(BYTE)p1);
-  return cVar1;
+  sVar1 = ToUpperCase((WORD)(BYTE)p1);
+  return (BYTE)sVar1;
 }
 
 /*

@@ -5,7 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71ba0;
 extern volatile LONG DAT_73796;
 extern volatile WORD DAT_75b92;
@@ -31,54 +30,6 @@ extern volatile WORD DAT_775a2;
 extern volatile UWORD DAT_775a4;
 extern volatile LONG DAT_775a6;
 extern volatile UBYTE DAT_779cc;
-extern volatile GameVars * GameVars;
-extern Player * volatile PartyList;
-
-/*
- * RemoveCurrentMember   [$2b408, original module m2b408]
- * called from: AdventureLoop, AskAreYouSure, CheckCombatOutcome, EclDump, LoadGameMenu, PlaceCombatants, ReadImportParty, RemoveCombatMonsters
- */
-void RemoveCurrentMember(WORD p1,WORD p2)
-
-{
-  Player *pPVar1;
-  
-  if (PartyList != (Player *)0x0) {
-    pPVar1 = PartyList;
-    if (PartyList == CurrentPlayer) {
-      if ((BYTE)p2 != '\0') {
-        FUN_46c60((UWORD)CurrentPlayer->icon_slot);
-      }
-      PartyList = CurrentPlayer->next;
-      pPVar1 = CurrentPlayer->next;
-      FreePlayer((LONG)&CurrentPlayer);
-      CurrentPlayer = pPVar1;
-      if ((BYTE)p1 == '\0') {
-        GameVars->party_count--;
-      }
-    }
-    else {
-      for (; (pPVar1->next != CurrentPlayer && (pPVar1->next != (Player *)0x0));
-          pPVar1 = pPVar1->next) {
-      }
-      if (pPVar1->next != (Player *)0x0) {
-        if ((BYTE)p2 != '\0') {
-          FUN_46c60((UWORD)CurrentPlayer->icon_slot);
-        }
-        pPVar1->next = CurrentPlayer->next;
-        FreePlayer((LONG)&CurrentPlayer);
-        CurrentPlayer = pPVar1;
-        if ((BYTE)p1 == '\0') {
-          GameVars->party_count--;
-        }
-      }
-    }
-    if (CurrentPlayer == (Player *)0x0) {
-      CurrentPlayer = PartyList;
-    }
-  }
-  return;
-}
 
 /*
  * CanAdvanceLevel   [$2b4d8, original module m2b408]

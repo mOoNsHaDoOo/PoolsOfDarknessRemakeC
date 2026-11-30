@@ -7,7 +7,6 @@
 	xdef	_MaxPossibleHitPoints
 	xdef	_ListBoxCount
 	xdef	_ListBoxScrollTo
-	xdef	_ListBoxClick
 	xdef	_ListBoxKeys
 	xref	_FUN_33fc6
 	xref	_FUN_34060
@@ -15,6 +14,7 @@
 	xref	_AdjustLevelHitPoints
 	xref	_ConHpAdjustment
 	xref	_FUN_34a28
+	xref	_ListBoxClick
 	xref	_ListBoxScrollBar
 	xref	_ListBoxInit
 	xref	_ListBoxSelect
@@ -28,10 +28,8 @@
 	xref	_ALV_70a86
 	xref	_ALV_70a8c
 	xref	_ALV_70b6a
-	xref	_ALV_70b94
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
-	xref	_ALV_70bbe
 	xref	_DAT_71e91
 	xref	_DAT_71e9f
 	xref	_DAT_74e20
@@ -770,82 +768,7 @@ _LAB_34a25:
 
 ; _FUN_34a28 [$34a28-$34a82] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ListBoxClick   [$34a82]
-; called from: _ListBoxInit
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_ListBoxClick:
-	link.w	a5,#$fffc
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	_DAT_74e20(a4),a2
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	12(a5),-(sp)
-	move.w	10(a5),-(sp)
-	move.w	2(a2),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	(a2),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d0
-	asr.w	#2,d0
-	move.w	d0,d2
-	add.w	10(a2),d2
-	move.l	a2,-(sp)
-	move.w	#1,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ListBoxSelect
-	move.w	d0,d3
-	cmpi.w	#1,d3
-	lea	24(sp),sp
-	bne.w	_LAB_34af8
-	tst.l	20(a2)
-	beq.w	_LAB_34af8
-	movea.l	20(a2),a0
-	jsr	(a0)
-	tst.b	d0
-	beq.w	_LAB_34af6
-	move.w	#$14,-(sp)
-	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#4,sp
-_LAB_34af6:
-	bra.w	_LAB_34b4c
-_LAB_34af8:
-	pea	12(a5)
-	pea	10(a5)
-	jsr	_ALV_70b94(a4)                     ; far call -> _FUN_59d18
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_34b4c
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	12(a5),-(sp)
-	move.w	10(a5),-(sp)
-	move.w	2(a2),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	(a2),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d0
-	asr.w	#2,d0
-	move.w	d0,d2
-	add.w	10(a2),d2
-	move.l	a2,-(sp)
-	clr.w	-(sp)
-	move.w	d2,-(sp)
-	jsr	_ListBoxSelect
-	lea	24(sp),sp
-	bra.w	_LAB_34af8
-_LAB_34b4c:
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _ListBoxClick [$34a82-$34b54] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ListBoxKeys   [$34b54]

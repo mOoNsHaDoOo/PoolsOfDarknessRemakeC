@@ -14,7 +14,7 @@ extern volatile UBYTE DAT_71e9f;
 extern volatile LONG DAT_73492;
 extern UBYTE * volatile DAT_734e6;
 extern volatile LONG DAT_74e1c;
-extern UBYTE * volatile DAT_74e20;
+extern WORD * volatile DAT_74e20;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_779c1;
 extern __far BYTE LAB_350c4[];
@@ -222,74 +222,33 @@ BYTE ConHpAdjustment(Player *p1,WORD p2)
 }
 
 /*
- * ListBoxScrollBar   [$34c80, original module m33fc6]
+ * ListBoxClick   [$34a82, original module m33fc6]
  * called from: ListBoxInit
  */
-void ListBoxScrollBar(WORD p1,WORD p2)
+void ListBoxClick(WORD p1,WORD p2,WORD p3)
 
 {
-  if (p2 + 2U < 5) {
-                    /* WARNING: Switch is manually overridden */
-    switch(p2 + 2U) {
-    case 0:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
-                *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-      break;
-    case 1:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) + -1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-      break;
-    case 2:
-      goto switchD_00034d3a_caseD_0;
-    case 3:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) + 1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-      break;
-    case 4:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
-                *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+    LONG frame_[6];   /* original stack frame: auStack_8=-$8, local_6=-$6 */
+  WORD *p3_00;
+  WORD sVar1;
+  BYTE cVar2;
+
+  
+  p3_00 = DAT_74e20;
+  FUN_5a3a4(*DAT_74e20 + 8000,DAT_74e20[1] + 8000,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
+  sVar1 = ListBoxSelect(p3_00[5] + ((*(WORD *)((UBYTE *)frame_ + 2)) >> 2),1,(UBYTE *)p3_00);
+  if ((sVar1 == 1) && (*(LONG *)(p3_00 + 10) != 0)) {
+    cVar2 = (**(CODE **)(p3_00 + 10))();
+    if (cVar2 != '\0') {
+      GadgetMessage(p1,0x14);
     }
   }
   else {
-switchD_00034d3a_caseD_0:
-    ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10),*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
-  }
-  return;
-}
-
-/*
- * ListBoxInit   [$34d44, original module m33fc6]
- * called from: ListMenu
- */
-void ListBoxInit(UBYTE *p1,WORD p2)
-
-{
-  WORD iVar1;
-  WORD p1_00;
-  WORD p2_00;
-  
-  DAT_74e20 = p1;
-  iVar1 = *(WORD *)(p1 + 4);
-  p1_00 = *(WORD *)(p1 + 10);
-  p2_00 = *(WORD *)(p1 + 0xc);
-  ListBoxCount(p1);
-  AddUiGadget(5);
-  if (*(WORD *)(p1 + 8) == 1) {
-    AddUiGadget(1);
-  }
-  else if (*(WORD *)(p1 + 8) == 2) {
-    if (iVar1 < 7) {
-      AddUiGadget(8);
-    }
-    else if ((iVar1 < 7) || (0xc < iVar1)) {
-      if (0xc < iVar1) {
-        AddUiGadget(8);
-      }
-    }
-    else {
-      AddUiGadget(8);
+    while (cVar2 = FUN_59d18((UBYTE *)&p2,(UBYTE *)&p3), cVar2 == '\0') {
+      FUN_5a3a4(*p3_00 + 8000,p3_00[1] + 8000,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
+      ListBoxSelect(p3_00[5] + ((*(WORD *)((UBYTE *)frame_ + 2)) >> 2),0,(UBYTE *)p3_00);
     }
   }
-  ListBoxScrollTo(p1_00,p2_00,(WORD)(BYTE)p2,p1);
-  ListBoxSelect(p2_00,(UWORD)((BYTE)p2 == '\0'),p1);
   return;
 }
 

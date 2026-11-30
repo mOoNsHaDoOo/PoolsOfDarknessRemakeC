@@ -15,13 +15,13 @@ extern __far UBYTE LAB_40724;
 void SpellBurningHands(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   WORD p5;
   UBYTE *p6;
   
   p6 = &LAB_40724;
   p5 = 9;
-  bVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
-  ApplySpellToTargets((UWORD)CastingSpell,0,0,(UWORD)bVar1,p5,(LONG)p6);
+  uVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  ApplySpellToTargets((UWORD)CastingSpell,0,0,uVar1 & 0xff,p5,(LONG)p6);
   return;
 }

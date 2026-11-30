@@ -61,8 +61,8 @@ void DrawMapSymbol(WORD p1,WORD p2,WORD p3,WORD p4)
           (*(BYTE *)(DAT_77d78 + (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c) != '\0'))))
       {
         DrawMapIcon(iVar4 + 2,iVar3 + 2,
-                  (UWORD)*(UBYTE *)(DAT_77d78 + (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c
-                                 ),1,1);
+                    (UWORD)*(UBYTE *)(DAT_77d78 +
+                                   (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c),1,1);
       }
       bVar5++;
     }

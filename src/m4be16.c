@@ -55,94 +55,96 @@ void LimitSpellsByInt(Player *p1)
 void ComputeSpellSlots(Player *p1)
 
 {
-  UBYTE bVar2;
-  WORD iVar1;
-  ULONG uVar3;
-  UWORD uVar4;
-  BYTE cVar5;
-  Item *pIVar6;
+  WORD sVar1;
+  UBYTE bVar3;
+  WORD iVar2;
+  ULONG uVar4;
+  UWORD uVar5;
+  BYTE cVar6;
+  Item *pIVar7;
   
   SetMem(p1->spells_per_level,0x1b,0);
-  for (cVar5 = '\0'; cVar5 < 8; cVar5++) {
-    bVar2 = ClassLevel(p1,(WORD)cVar5);
-    if (0x1d < bVar2) {
-      bVar2 = 0x1d;
+  for (cVar6 = '\0'; cVar6 < 8; cVar6++) {
+    sVar1 = ClassLevel(p1,(WORD)cVar6);
+    bVar3 = (UBYTE)sVar1;
+    if (0x1d < bVar3) {
+      bVar3 = 0x1d;
     }
-    if ((bVar2 != 0) && ((UWORD)(WORD)cVar5 < 6)) {
+    if ((bVar3 != 0) && ((UWORD)(WORD)cVar6 < 6)) {
                     /* WARNING: Switch is manually overridden */
-      switch((WORD)cVar5) {
+      switch((WORD)cVar6) {
       case 0:
         ComputeClericSpells(p1);
-        for (uVar3 = 1; (UBYTE)uVar3 < 0x7f; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if ((SpellTable[uVar3].spell_class == 0) &&
-             (p1->known_spells[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 0xf] != 0)) {
-            iVar1 = (WORD)uVar3;
-            p1->known_spells[(iVar1 + -1) / 8] =
-                 (&DAT_721a8)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
+        for (uVar4 = 1; (UBYTE)uVar4 < 0x7f; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+          if ((SpellTable[uVar4].spell_class == 0) &&
+             (p1->known_spells[(LONG)(WORD)(UWORD)SpellTable[uVar4].spell_level + 0xf] != 0)) {
+            iVar2 = (WORD)uVar4;
+            p1->known_spells[(iVar2 + -1) / 8] =
+                 (&DAT_721a8)[(iVar2 + -1) % 8] | p1->known_spells[(iVar2 + -1) / 8];
           }
         }
         break;
       case 3:
-        if (8 < bVar2) {
-          for (uVar4 = 1; (UBYTE)uVar4 < 5; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-            p1->spells_per_level[(WORD)(uVar4 - 1)] =
+        if (8 < bVar3) {
+          for (uVar5 = 1; (UBYTE)uVar5 < 5; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
+            p1->spells_per_level[(WORD)(uVar5 - 1)] =
                  (&DAT_7147c)
-                 [(LONG)(WORD)(uVar4 - 1) +
-                  (LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71327 * 0x105] +
-                 p1->spells_per_level[(WORD)(uVar4 - 1)];
+                 [(LONG)(WORD)(uVar5 - 1) +
+                  (LONG)(WORD)(bVar3 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71327 * 0x105] +
+                 p1->spells_per_level[(WORD)(uVar5 - 1)];
           }
-          for (uVar3 = 1; (UBYTE)uVar3 < 0x7f; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-            if ((SpellTable[uVar3].spell_class == 0) &&
-               (p1->known_spells[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 0xf] != 0)) {
-              p1->known_spells[((WORD)uVar3 + -1) / 8] =
-                   (&DAT_721a8)[((WORD)uVar3 + -1) % 8] | p1->known_spells[((WORD)uVar3 + -1) / 8];
+          for (uVar4 = 1; (UBYTE)uVar4 < 0x7f; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+            if ((SpellTable[uVar4].spell_class == 0) &&
+               (p1->known_spells[(LONG)(WORD)(UWORD)SpellTable[uVar4].spell_level + 0xf] != 0)) {
+              p1->known_spells[((WORD)uVar4 + -1) / 8] =
+                   (&DAT_721a8)[((WORD)uVar4 + -1) % 8] | p1->known_spells[((WORD)uVar4 + -1) / 8];
             }
           }
         }
         break;
       case 4:
-        if (7 < bVar2) {
-          for (uVar4 = 1; (UBYTE)uVar4 < 5; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-            p1->spells_per_level[(LONG)(WORD)(uVar4 - 1) + 9] =
+        if (7 < bVar3) {
+          for (uVar5 = 1; (UBYTE)uVar5 < 5; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
+            p1->spells_per_level[(LONG)(WORD)(uVar5 - 1) + 9] =
                  (&DAT_7147c)
-                 [(LONG)(WORD)(uVar4 - 1) +
-                  (LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71328 * 0x105] +
-                 p1->spells_per_level[(LONG)(WORD)(uVar4 - 1) + 9];
+                 [(LONG)(WORD)(uVar5 - 1) +
+                  (LONG)(WORD)(bVar3 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71328 * 0x105] +
+                 p1->spells_per_level[(LONG)(WORD)(uVar5 - 1) + 9];
           }
-          for (uVar4 = 5; (UBYTE)uVar4 < 9; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-            p1->spells_per_level[(LONG)(WORD)((uVar4 - 4 & 0xff) - 1) + 0x12] =
+          for (uVar5 = 5; (UBYTE)uVar5 < 9; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
+            p1->spells_per_level[(LONG)(WORD)((uVar5 - 4 & 0xff) - 1) + 0x12] =
                  (&DAT_7147c)
-                 [(LONG)(WORD)(uVar4 - 1) +
-                  (LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71328 * 0x105] +
-                 p1->spells_per_level[(LONG)(WORD)((uVar4 - 4 & 0xff) - 1) + 0x12];
+                 [(LONG)(WORD)(uVar5 - 1) +
+                  (LONG)(WORD)(bVar3 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71328 * 0x105] +
+                 p1->spells_per_level[(LONG)(WORD)((uVar5 - 4 & 0xff) - 1) + 0x12];
           }
         }
-        for (uVar3 = 1; (UBYTE)uVar3 < 0x7f; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
-          if ((((SpellTable[uVar3].spell_class == 1) &&
-               (p1->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 8] != 0)) ||
-              ((SpellTable[uVar3].spell_class == 2 &&
-               (p1->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 0x11] != 0))))
-             && (p1->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 8] != 0)) {
-            iVar1 = (WORD)uVar3;
-            p1->known_spells[(iVar1 + -1) / 8] =
-                 (&DAT_721a8)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
+        for (uVar4 = 1; (UBYTE)uVar4 < 0x7f; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+          if ((((SpellTable[uVar4].spell_class == 1) &&
+               (p1->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar4].spell_level + 8] != 0)) ||
+              ((SpellTable[uVar4].spell_class == 2 &&
+               (p1->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar4].spell_level + 0x11] != 0))))
+             && (p1->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar4].spell_level + 8] != 0)) {
+            iVar2 = (WORD)uVar4;
+            p1->known_spells[(iVar2 + -1) / 8] =
+                 (&DAT_721a8)[(iVar2 + -1) % 8] | p1->known_spells[(iVar2 + -1) / 8];
           }
         }
         break;
       case 5:
-        for (uVar4 = 1; (UBYTE)uVar4 < 10; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
-          p1->spells_per_level[(LONG)(WORD)(uVar4 - 1) + 0x12] =
+        for (uVar5 = 1; (UBYTE)uVar5 < 10; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
+          p1->spells_per_level[(LONG)(WORD)(uVar5 - 1) + 0x12] =
                (&DAT_7147c)
-               [(LONG)(WORD)(uVar4 - 1) +
-                (LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71329 * 0x105] +
-               p1->spells_per_level[(LONG)(WORD)(uVar4 - 1) + 0x12];
+               [(LONG)(WORD)(uVar5 - 1) +
+                (LONG)(WORD)(bVar3 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71329 * 0x105] +
+               p1->spells_per_level[(LONG)(WORD)(uVar5 - 1) + 0x12];
           LimitSpellsByInt(p1);
         }
       }
     }
   }
-  for (pIVar6 = p1->items; pIVar6 != (Item *)0x0; pIVar6 = pIVar6->next) {
-    if ((pIVar6->spell_slot[3] == 0x41) && (pIVar6->readied != 0)) {
+  for (pIVar7 = p1->items; pIVar7 != (Item *)0x0; pIVar7 = pIVar7->next) {
+    if ((pIVar7->spell_slot[3] == 0x41) && (pIVar7->readied != 0)) {
       p1->spells_per_level[0x16] = p1->spells_per_level[0x16] + p1->spells_per_level[0x16];
     }
   }
@@ -157,43 +159,45 @@ void UpdateClassAbilities(Player *p1)
 
 {
   Player *pPVar1;
-  UBYTE bVar2;
-  BYTE cVar3;
-  UBYTE bVar4;
+  WORD sVar2;
+  UBYTE bVar3;
+  BYTE cVar4;
+  UBYTE bVar5;
   
   p1->thac0_base = 0;
-  for (cVar3 = '\0'; cVar3 < 7; cVar3++) {
-    bVar2 = ClassLevel(p1,(WORD)cVar3);
-    if (bVar2 < 0x16) {
-      bVar4 = bVar2;
+  for (cVar4 = '\0'; cVar4 < 7; cVar4++) {
+    sVar2 = ClassLevel(p1,(WORD)cVar4);
+    bVar3 = (UBYTE)sVar2;
+    if (bVar3 < 0x16) {
+      bVar5 = bVar3;
     }
     else {
-      bVar4 = 0x15;
+      bVar5 = 0x15;
     }
-    if (p1->thac0_base < (UBYTE)(&DAT_71de0)[(ULONG)bVar4 + (LONG)(WORD)cVar3 * 0x16]) {
-      p1->thac0_base = (&DAT_71de0)[(ULONG)bVar4 + (LONG)(WORD)cVar3 * 0x16];
+    if (p1->thac0_base < (UBYTE)(&DAT_71de0)[(ULONG)bVar5 + (LONG)(WORD)cVar4 * 0x16]) {
+      p1->thac0_base = (&DAT_71de0)[(ULONG)bVar5 + (LONG)(WORD)cVar4 * 0x16];
     }
-    if (p1->highest_level < bVar2) {
-      p1->highest_level = bVar2;
+    if (p1->highest_level < bVar3) {
+      p1->highest_level = bVar3;
     }
-    if ((UWORD)(WORD)cVar3 < 5) {
+    if ((UWORD)(WORD)cVar4 < 5) {
                     /* WARNING: Switch is manually overridden */
-      switch((WORD)cVar3) {
+      switch((WORD)cVar4) {
       case 0:
         break;
       default:
-        if (6 < bVar2) {
+        if (6 < bVar3) {
           p1->attacks_base[0] = 3;
         }
-        if (0xc < bVar2) {
+        if (0xc < bVar3) {
           p1->attacks_base[0] = 4;
         }
         break;
       case 4:
-        if (7 < bVar2) {
+        if (7 < bVar3) {
           p1->attacks_base[0] = 3;
         }
-        if (0xe < bVar2) {
+        if (0xe < bVar3) {
           p1->attacks_base[0] = 4;
         }
       }
@@ -205,32 +209,32 @@ void UpdateClassAbilities(Player *p1)
     ComputeThiefSkills(p1);
   }
   p1->weapon_mask = 0;
-  for (cVar3 = '\0'; pPVar1 = CurrentPlayer, cVar3 < 7; cVar3++) {
-    if ((p1->level[(WORD)cVar3] != 0) ||
-       ((p1->level_former[(WORD)cVar3] != 0 && (p1->level_former[(WORD)cVar3] < p1->highest_level))))
+  for (cVar4 = '\0'; pPVar1 = CurrentPlayer, cVar4 < 7; cVar4++) {
+    if ((p1->level[(WORD)cVar4] != 0) ||
+       ((p1->level_former[(WORD)cVar4] != 0 && (p1->level_former[(WORD)cVar4] < p1->highest_level))))
     {
-      p1->weapon_mask = (&DAT_71e7a)[(WORD)cVar3] + p1->weapon_mask;
+      p1->weapon_mask = (&DAT_71e7a)[(WORD)cVar4] + p1->weapon_mask;
     }
   }
-  for (cVar3 = '\0'; cVar3 < '\r'; cVar3++) {
-    if ((((p1->readied[(WORD)cVar3] != (Item *)0x0) &&
-         ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar3]->type].class_mask) == 0)) &&
-        (p1->readied[(WORD)cVar3]->cursed == 0)) && (p1->readied[(WORD)cVar3]->readied != 0)) {
+  for (cVar4 = '\0'; cVar4 < '\r'; cVar4++) {
+    if ((((p1->readied[(WORD)cVar4] != (Item *)0x0) &&
+         ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar4]->type].class_mask) == 0)) &&
+        (p1->readied[(WORD)cVar4]->cursed == 0)) && (p1->readied[(WORD)cVar4]->readied != 0)) {
       CurrentPlayer = p1;
-      ToggleReadyItem(p1->readied[(WORD)cVar3]->name);
+      ToggleReadyItem(p1->readied[(WORD)cVar4]->name);
     }
   }
   CurrentPlayer = pPVar1;
-  cVar3 = FormerClassActive(p1);
-  if (cVar3 != '\0') {
-    for (cVar3 = '\0'; cVar3 < 7; cVar3++) {
-      bVar2 = p1->level_former[(WORD)cVar3];
-      if ((WORD)cVar3 - 2U < 5) {
+  cVar4 = FormerClassActive(p1);
+  if (cVar4 != '\0') {
+    for (cVar4 = '\0'; cVar4 < 7; cVar4++) {
+      bVar3 = p1->level_former[(WORD)cVar4];
+      if ((WORD)cVar4 - 2U < 5) {
                     /* WARNING: Switch is manually overridden */
-        switch((WORD)cVar3 - 2U) {
+        switch((WORD)cVar4 - 2U) {
         default:
-          if (bVar2 < 0xd) {
-            if (6 < bVar2) {
+          if (bVar3 < 0xd) {
+            if (6 < bVar3) {
               p1->attacks_base[0] = 3;
             }
           }
@@ -239,8 +243,8 @@ void UpdateClassAbilities(Player *p1)
           }
           break;
         case 2:
-          if (bVar2 < 0xf) {
-            if (7 < bVar2) {
+          if (bVar3 < 0xf) {
+            if (7 < bVar3) {
               p1->attacks_base[0] = 3;
             }
           }
@@ -251,7 +255,7 @@ void UpdateClassAbilities(Player *p1)
         case 3:
           break;
         case 4:
-          if (bVar2 != 0) {
+          if (bVar3 != 0) {
             ComputeThiefSkills(p1);
           }
         }
@@ -268,23 +272,25 @@ void UpdateClassAbilities(Player *p1)
 void ComputeClericSpells(Player *p1)
 
 {
-  UBYTE bVar1;
-  UWORD uVar2;
+  WORD sVar1;
+  UBYTE bVar2;
+  UWORD uVar3;
   
-  bVar1 = ClassLevel(p1,0);
-  if (bVar1 != 0) {
-    if (0x1d < bVar1) {
-      bVar1 = 0x1d;
+  sVar1 = ClassLevel(p1,0);
+  bVar2 = (UBYTE)sVar1;
+  if (bVar2 != 0) {
+    if (0x1d < bVar2) {
+      bVar2 = 0x1d;
     }
-    for (uVar2 = 1; (UBYTE)uVar2 < 8; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
+    for (uVar3 = 1; (UBYTE)uVar3 < 8; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
       if (DAT_71324 == 0xff) {
-        p1->known_spells[(LONG)(WORD)uVar2 + 0xf] = 0;
+        p1->known_spells[(LONG)(WORD)uVar3 + 0xf] = 0;
       }
       else {
-        p1->known_spells[(LONG)(WORD)uVar2 + 0xf] =
+        p1->known_spells[(LONG)(WORD)uVar3 + 0xf] =
              (&DAT_7147c)
-             [(LONG)(WORD)(uVar2 - 1) +
-              (LONG)(WORD)(bVar1 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71324 * 0x105];
+             [(LONG)(WORD)(uVar3 - 1) +
+              (LONG)(WORD)(bVar2 - 1) * 9 + (LONG)(WORD)(UWORD)DAT_71324 * 0x105];
       }
     }
     if ((0xc < p1->ability[AB_WIS].current) && (p1->spells_per_level[0] != 0)) {
@@ -323,36 +329,38 @@ void ComputeSavingThrows(Player *p1)
 
 {
   UWORD uVar1;
-  UBYTE bVar2;
-  BYTE cVar3;
+  WORD sVar2;
+  UBYTE bVar3;
   BYTE cVar4;
-  Item *pIVar5;
-  UBYTE bVar6;
+  BYTE cVar5;
+  Item *pIVar6;
+  UBYTE bVar7;
   
-  bVar6 = false;
-  pIVar5 = p1->items;
-  while ((pIVar5 != (Item *)0x0 && (!bVar6))) {
-    if ((0x80 < pIVar5->spell_slot[3]) && (pIVar5->readied != 0)) {
-      bVar6 = (pIVar5->spell_slot[3] & 0x7f) == 6;
+  bVar7 = false;
+  pIVar6 = p1->items;
+  while ((pIVar6 != (Item *)0x0 && (!bVar7))) {
+    if ((0x80 < pIVar6->spell_slot[3]) && (pIVar6->readied != 0)) {
+      bVar7 = (pIVar6->spell_slot[3] & 0x7f) == 6;
     }
-    pIVar5 = pIVar5->next;
+    pIVar6 = pIVar6->next;
   }
-  for (cVar3 = '\0'; cVar3 < 5; cVar3++) {
-    p1->saving_throw[(WORD)cVar3] = 0x14;
-    for (cVar4 = '\0'; cVar4 < 7; cVar4++) {
-      bVar2 = ClassLevel(p1,(WORD)cVar4);
-      if (bVar2 != 0) {
-        if (0x15 < bVar2) {
-          bVar2 = 0x15;
+  for (cVar4 = '\0'; cVar4 < 5; cVar4++) {
+    p1->saving_throw[(WORD)cVar4] = 0x14;
+    for (cVar5 = '\0'; cVar5 < 7; cVar5++) {
+      sVar2 = ClassLevel(p1,(WORD)cVar5);
+      bVar3 = (UBYTE)sVar2;
+      if (bVar3 != 0) {
+        if (0x15 < bVar3) {
+          bVar3 = 0x15;
         }
         if ((UBYTE)(&DAT_7189e)
-                  [(LONG)(WORD)cVar3 + (LONG)(WORD)(UWORD)bVar2 * 5 + (LONG)(WORD)cVar4 * 0x6e] <
-            p1->saving_throw[(WORD)cVar3]) {
-          p1->saving_throw[(WORD)cVar3] =
+                  [(LONG)(WORD)cVar4 + (LONG)(WORD)(UWORD)bVar3 * 5 + (LONG)(WORD)cVar5 * 0x6e] <
+            p1->saving_throw[(WORD)cVar4]) {
+          p1->saving_throw[(WORD)cVar4] =
                (&DAT_7189e)
-               [(LONG)(WORD)cVar3 + (LONG)(WORD)(UWORD)bVar2 * 5 + (LONG)(WORD)cVar4 * 0x6e];
+               [(LONG)(WORD)cVar4 + (LONG)(WORD)(UWORD)bVar3 * 5 + (LONG)(WORD)cVar5 * 0x6e];
         }
-        if (((cVar3 == '\0') && (bVar6)) && (uVar1 = p1->ability[AB_CON].current - 4, uVar1 < 0xf)) {
+        if (((cVar4 == '\0') && (bVar7)) && (uVar1 = p1->ability[AB_CON].current - 4, uVar1 < 0xf)) {
                     /* WARNING: Switch is manually overridden */
           switch(uVar1) {
           case 0:
@@ -378,7 +386,7 @@ void ComputeSavingThrows(Player *p1)
             p1->saving_throw[0] = p1->saving_throw[0] + 5;
           }
         }
-        if ((cVar3 == '\0') && (uVar1 = p1->ability[AB_CON].current - 0x13, uVar1 < 7)) {
+        if ((cVar4 == '\0') && (uVar1 = p1->ability[AB_CON].current - 0x13, uVar1 < 7)) {
                     /* WARNING: Switch is manually overridden */
           switch(uVar1) {
           default:
@@ -409,12 +417,13 @@ void ComputeSavingThrows(Player *p1)
 void ComputeThiefSkills(Player *p1)
 
 {
-  UBYTE bVar2;
   WORD sVar1;
+  UBYTE bVar2;
   UWORD uVar3;
   UBYTE bVar4;
   
-  bVar2 = ClassLevel(p1,6);
+  sVar1 = ClassLevel(p1,6);
+  bVar2 = (UBYTE)sVar1;
   if (0x12 < bVar2) {
     bVar2 = 0x12;
   }
@@ -459,8 +468,9 @@ BYTE CanDualClassTo(WORD p1,Player *p2)
   cVar5 = (&DAT_710a1)[(LONG)(DAT_757a2 + -1) + (LONG)(WORD)(BYTE)p2->race * 0xe];
   cVar4 = '\0';
   while ((cVar4 < 6 &&
-         ((cVar3 = HumanCurrentClass(p2), (UBYTE)(&DAT_711d8)[(LONG)(WORD)cVar4 + (LONG)(WORD)cVar3 * 6] < 9
-          || (0xe < p2->ability[(WORD)cVar4].base))))) {
+         ((cVar3 = HumanCurrentClass(p2),
+          (UBYTE)(&DAT_711d8)[(LONG)(WORD)cVar4 + (LONG)(WORD)cVar3 * 6] < 9 ||
+          (0xe < p2->ability[(WORD)cVar4].base))))) {
     cVar4++;
   }
   if ((cVar2 == cVar5) || (cVar4 < 6)) {

@@ -26,7 +26,7 @@ void SpellSummon(void)
   BYTE cVar1;
   BYTE cVar2;
   UBYTE bVar3;
-  UBYTE bVar4;
+  UWORD uVar4;
   BYTE cVar5;
   BYTE cVar6;
   Player *pPVar7;
@@ -71,10 +71,10 @@ void SpellSummon(void)
         if (((cVar1 < '2') && (-1 < cVar1)) && ((cVar2 < 0x19 && (-1 < cVar2)))) {
           CombatMapCell((WORD)cVar1,(WORD)cVar2,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 4)));
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(BYTE *)((UBYTE *)frame_ + 4)) == (*(BYTE *)((UBYTE *)frame_ + 2)))) {
-            bVar4 = CombatantIndex(pPVar7);
-            (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->combat_size & 7;
-            *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar1;
-            *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
+            uVar4 = CombatantIndex(pPVar7);
+            (&DAT_762a1)[(LONG)(WORD)(uVar4 & 0xff) * 6] = pPVar7->combat_size & 7;
+            *(WORD *)(&CombatantPos + (LONG)(WORD)(uVar4 & 0xff) * 6) = (WORD)cVar1;
+            *(WORD *)(&DAT_7629e + (LONG)(WORD)(uVar4 & 0xff) * 6) = (WORD)cVar2;
             cVar5 = ReviveCombatant(pPVar7,(UWORD)pPVar7->hp_max,(LONG)LAB_4434e /* "gates in" */);
             if (cVar5 != '\0') {
               (*(BYTE *)((UBYTE *)frame_ + 5)) = (*(BYTE *)((UBYTE *)frame_ + 5)) + 1;

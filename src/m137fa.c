@@ -79,9 +79,10 @@ void PlayerCombatTurn(Player *p1)
 {
     LONG frame_[8];   /* original stack frame: auStack_10=-$10, local_6=-$6, local_5=-$5 */
   UBYTE bVar1;
-  BYTE cVar2;
-  LONG lVar3;
-  Player *pPVar4;
+  WORD sVar2;
+  BYTE cVar3;
+  LONG lVar4;
+  Player *pPVar5;
 
   
   if (p1->active == 0) {
@@ -114,8 +115,8 @@ void PlayerCombatTurn(Player *p1)
             BeginCasting(0,0,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
             break;
           case 8:
-            cVar2 = ClassLevel(p1,0);
-            if (((cVar2 != '\0') || (bVar1 = ClassLevel(p1,3), 2 < bVar1)) &&
+            sVar2 = ClassLevel(p1,0);
+            if ((((BYTE)sVar2 != '\0') || (sVar2 = ClassLevel(p1,3), 2 < (UBYTE)sVar2)) &&
                (p1->turn->turned_undead < DAT_75e27)) {
               TurnUndead(p1);
               (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);
@@ -135,11 +136,11 @@ void PlayerCombatTurn(Player *p1)
           case 0xe:
             p1->turn->initiative = 1;
             DAT_757a2 = DAT_75e20;
-            lVar3 = *(LONG *)(&TurnOrder + (LONG)(DAT_75e20 + 1) * 4);
-            while ((lVar3 != 0 && (DAT_757a2 < 'H'))) {
-              *(LONG *)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = lVar3;
+            lVar4 = *(LONG *)(&TurnOrder + (LONG)(DAT_75e20 + 1) * 4);
+            while ((lVar4 != 0 && (DAT_757a2 < 'H'))) {
+              *(LONG *)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = lVar4;
               DAT_757a2++;
-              lVar3 = *(LONG *)(&TurnOrder + (LONG)(DAT_757a2 + 1) * 4);
+              lVar4 = *(LONG *)(&TurnOrder + (LONG)(DAT_757a2 + 1) * 4);
             }
             *(Player **)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = p1;
             DAT_75e20 = DAT_75e20 + -1;
@@ -168,8 +169,8 @@ void PlayerCombatTurn(Player *p1)
 L_13e66:
         DAT_75e20 = DAT_75e20 + -1;
         p1->turn->initiative = 0x14;
-        for (pPVar4 = PartyList; pPVar4 != (Player *)0x0; pPVar4 = pPVar4->next) {
-          CombatQuick(pPVar4);
+        for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
+          CombatQuick(pPVar5);
         }
         ClearStatusLine();
         WaitMillis(200);
@@ -187,8 +188,8 @@ L_13e66:
       else {
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x11) goto L_13e66;
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x18) {
-          cVar2 = GodsIntervene();
-          if (cVar2 == '\0') {
+          cVar3 = GodsIntervene();
+          if (cVar3 == '\0') {
             ShowStatus((LONG)LAB_13f5a /* "That doesn't work" */);
           }
           else {
@@ -197,9 +198,9 @@ L_13e66:
           }
         }
         else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x20) {
-          for (pPVar4 = PartyList; pPVar4 != (Player *)0x0; pPVar4 = pPVar4->next) {
-            if (pPVar4->control < 0x80) {
-              pPVar4->auto_control = 0;
+          for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
+            if (pPVar5->control < 0x80) {
+              pPVar5->auto_control = 0;
             }
           }
         }

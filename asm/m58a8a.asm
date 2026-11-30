@@ -7,11 +7,11 @@
 	xdef	_WaitGadgetEvent
 	xdef	_UpdateGadgetPointer
 	xdef	_EndGadgets
-	xdef	_LAB_58d4e
+	xdef	_GadgetMessage
 	xref	_FUN_56ee2
 	xref	_DrawGadgets
-	xref	_GadgetMessage
 	xref	_GadgetBroadcast
+	xref	_ALV_7088e
 	xref	_ALV_70912
 	xref	_ALV_709ae
 	xref	_ALV_70ac8
@@ -303,7 +303,48 @@ _EndGadgets:
 	addq.w	#6,sp
 	rts
 
-; _GadgetMessage [$58cf0-$58d4e] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _GadgetMessage   [$58cf0]
+; called from: $70b6c, _BodyGridClick, _FUN_1cf8c, _FUN_1f38c, _FUN_1f3c4, _FUN_27724, _FUN_278cc, _FUN_387da ...
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
+;----------------------------------------------------------------------
+_GadgetMessage:
+	movem.l	d2,-(sp)
+	move.w	8(sp),d2
+	tst.b	_DAT_7572b(a4)
+	bne.w	_LAB_58d04
+_LAB_58cfe:
+	movem.l	(sp)+,d2
+	rts
+_LAB_58d04:
+	tst.w	d2
+	blt.w	_LAB_58d0e
+	cmp.w	_DAT_7572c(a4),d2
+	blt.w	_LAB_58d20
+_LAB_58d0e:
+	move.w	_DAT_7572c(a4),-(sp)
+	move.w	d2,-(sp)
+	pea	_LAB_58d4e(pc)
+	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
+	addq.w	#8,sp
+	bra.w	_LAB_58cfe
+_LAB_58d20:
+	move.w	14(sp),-(sp)
+	move.w	14(sp),-(sp)
+	move.w	14(sp),-(sp)
+	move.w	d2,d0
+	ext.l	d0
+	asl.l	#5,d0
+	add.l	_GadgetTable(a4),d0
+	move.l	d0,-(sp)
+	move.w	d2,d0
+	ext.l	d0
+	asl.l	#5,d0
+	movea.l	_GadgetTable(a4),a0
+	movea.l	0(a0,d0.l),a0
+	jsr	(a0)
+	lea	10(sp),sp
+	bra.w	_LAB_58cfe
 _LAB_58d4e:
 	dc.b	'DLItem index %d/%d invalid',0
 	dc.b	$00

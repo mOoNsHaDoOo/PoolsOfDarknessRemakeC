@@ -196,18 +196,16 @@ BYTE IsDigitChar(WORD p1)
  * ToUpperCase   [$55d04, original module m55b50]
  * called from: FUN_385d0, FUN_3d068, IsVolumeMounted, TryLoadFile, UpperCaseString
  */
-BYTE ToUpperCase(WORD p1)
+WORD ToUpperCase(WORD p1)
 
 {
   BYTE cVar1;
-  BYTE cVar2;
   
   cVar1 = IsLowerCase(p1);
-  cVar2 = (BYTE)p1;
   if (cVar1 != '\0') {
-    cVar2 = cVar2 + -0x20;
+    p1 = p1 + -0x20;
   }
-  return cVar2;
+  return p1;
 }
 
 /*
@@ -233,11 +231,11 @@ WORD ToLowerCase(WORD p1)
 void UpperCaseString(UBYTE *p1)
 
 {
-  BYTE cVar1;
+  WORD sVar1;
   
   for (; *p1 != '\0'; p1++) {
-    cVar1 = ToUpperCase((WORD)(BYTE)*p1);
-    *p1 = cVar1;
+    sVar1 = ToUpperCase((WORD)(BYTE)*p1);
+    *p1 = (BYTE)sVar1;
   }
   return;
 }

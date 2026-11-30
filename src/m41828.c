@@ -15,7 +15,7 @@ extern Player * volatile CurrentPlayer;
 void SpellPrayer(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   WORD p3;
   WORD p4;
   WORD p5;
@@ -25,8 +25,8 @@ void SpellPrayer(void)
   p5 = 0;
   p4 = 0;
   p3 = 0;
-  bVar1 = SpellCasterLevel((UWORD)CastingSpell,1);
-  ApplySpellToTargets((UWORD)CastingSpell,(BYTE)CurrentPlayer->combat_side * 0x80 + (UWORD)bVar1,p3,p4,p5,
-            (LONG)p6);
+  uVar1 = SpellCasterLevel((UWORD)CastingSpell,1);
+  ApplySpellToTargets((UWORD)CastingSpell,(BYTE)CurrentPlayer->combat_side * 0x80 + (uVar1 & 0xff),p3
+                      ,p4,p5,(LONG)p6);
   return;
 }

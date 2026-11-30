@@ -54,7 +54,7 @@ BYTE CanCureDisease(Player *p1)
 void LayOnHands(Player *p1)
 
 {
-  UBYTE bVar2;
+  UWORD uVar2;
   BYTE cVar3;
   LONG lVar1;
   WORD p3;
@@ -68,8 +68,8 @@ void LayOnHands(Player *p1)
   }
   else {
     p3 = 0;
-    bVar2 = ClassLevel(p1,3);
-    cVar3 = HealPlayer(local_8,(UWORD)bVar2 * 2,p3);
+    uVar2 = ClassLevel(p1,3);
+    cVar3 = HealPlayer(local_8,(uVar2 & 0xff) * 2,p3);
     if (cVar3 == '\0') {
       lVar1 = FormatText((LONG)LAB_33e69 /* "%s is unaffected" */,(LONG)local_8->name);
       ShowStatus(lVar1);

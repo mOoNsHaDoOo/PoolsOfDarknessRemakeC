@@ -6,7 +6,6 @@
 
 	xdef	_RollAbilityScores
 	xdef	_RollStartingAge
-	xdef	_UpdateAlignmentGadgets
 	xdef	_UpdateClassGadgets
 	xdef	_FUN_1f38c
 	xdef	_FUN_1f3c4
@@ -18,6 +17,7 @@
 	xref	_FUN_1efec
 	xref	_FUN_1eff4
 	xref	_FixAlignmentForClass
+	xref	_UpdateAlignmentGadgets
 	xref	_FUN_1f23a
 	xref	_FUN_1f3ac
 	xref	_FUN_1f3b2
@@ -772,96 +772,7 @@ _LAB_1eefe:
 
 ; _FixAlignmentForClass [$1f016-$1f160] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _UpdateAlignmentGadgets   [$1f160]
-; called from: _FUN_1f38c, _FUN_1f3c4
-; stack parameters: none
-;----------------------------------------------------------------------
-_UpdateAlignmentGadgets:
-	movem.l	d2-d4,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
-	movea.l	_NewCharacter(a4),a0
-	move.b	89(a0),d1
-	ext.w	d1
-	add.w	d1,d0
-	muls.w	#$c,d0
-	lea	_DAT_7123e(a4),a0
-	move.b	0(a0,d0.l),d4
-	moveq	#1,d2
-	bra.w	_LAB_1f22c
-_LAB_1f188:
-	moveq	#0,d3
-	clr.b	_DAT_757a2(a4)
-	bra.w	_LAB_1f1ea
-_LAB_1f190:
-	move.w	_DAT_749bc(a4),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	add.w	d1,d0
-	addi.w	#$fffc,d0
-	movea.l	_NewCharacter(a4),a0
-	move.b	d0,93(a0)
-	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
-	movea.l	_NewCharacter(a4),a0
-	move.b	89(a0),d1
-	ext.w	d1
-	add.w	d1,d0
-	muls.w	#$c,d0
-	move.b	_DAT_757a2(a4),d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	lea	_DAT_7123e(a4),a0
-	movea.l	_NewCharacter(a4),a1
-	move.b	1(a0,d0.l),d0
-	cmp.b	93(a1),d0
-	bne.w	_LAB_1f1e6
-	moveq	#1,d3
-_LAB_1f1e6:
-	addq.b	#1,_DAT_757a2(a4)
-_LAB_1f1ea:
-	move.b	_DAT_757a2(a4),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	d4,d1
-	cmp.w	d1,d0
-	bge.w	_LAB_1f1fc
-	tst.b	d3
-	beq.w	_LAB_1f190
-_LAB_1f1fc:
-	tst.b	d3
-	beq.w	_LAB_1f216
-	move.w	#$18,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$20,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#4,sp
-	bra.w	_LAB_1f22a
-_LAB_1f216:
-	move.w	#$10,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$20,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#4,sp
-_LAB_1f22a:
-	addq.b	#1,d2
-_LAB_1f22c:
-	cmpi.b	#3,d2
-	bls.w	_LAB_1f188
-	movem.l	(sp)+,d2-d4
-	rts
+; _UpdateAlignmentGadgets [$1f160-$1f23a] is implemented in C (src/)
 
 ; _FUN_1f23a [$1f23a-$1f294] is implemented in C (src/)
 
@@ -976,7 +887,7 @@ _LAB_1f382:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1f38c:
-	jsr	_UpdateAlignmentGadgets(pc)
+	jsr	_UpdateAlignmentGadgets
 	jsr	_FixAlignmentForClass
 	move.w	_DAT_749ba(a4),-(sp)
 	move.w	#4,-(sp)
@@ -1200,7 +1111,7 @@ _LAB_1f5fa:
 _LAB_1f612:
 	jsr	_FUN_1f23a
 _LAB_1f616:
-	jsr	_UpdateAlignmentGadgets(pc)
+	jsr	_UpdateAlignmentGadgets
 	move.w	_DAT_749bc(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$1c,-(sp)

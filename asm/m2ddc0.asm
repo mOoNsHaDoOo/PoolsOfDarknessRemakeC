@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_EclCompare
 	xdef	_EclArithmetic
-	xdef	_EclSave
 	xdef	_EclLoadMonster
 	xref	_FUN_2ddc0
 	xref	_FUN_2ddc8
 	xref	_EclExit
 	xref	_EclGoto
 	xref	_EclGosub
+	xref	_EclCompare
 	xref	_EclRandom
+	xref	_EclSave
 	xref	_EclLoadCharacter
 	xref	_EclSetupMonster
 	xref	_ALV_70066
@@ -21,9 +21,6 @@
 	xref	_ALV_7007e
 	xref	_ALV_70090
 	xref	_ALV_70096
-	xref	_ALV_700a2
-	xref	_ALV_700b4
-	xref	_ALV_700ba
 	xref	_ALV_70192
 	xref	_ALV_70594
 	xref	_ALV_706a2
@@ -32,15 +29,9 @@
 	xref	_GameVars
 	xref	_DAT_75e27
 	xref	_DAT_76ae0
-	xref	_DAT_76eab
-	xref	_DAT_76eac
 	xref	_DAT_76ead
-	xref	_DAT_76eed
 	xref	_DAT_76eee
-	xref	_DAT_76f2e
 	xref	_DAT_76f2f
-	xref	_DAT_76f96
-	xref	_DAT_76fbe
 	xref	_DAT_772ba
 	xref	_DAT_772d2
 	xref	_EclOpcode
@@ -60,40 +51,7 @@
 
 ; _EclGosub [$2de64-$2de78] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclCompare   [$2de78]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclCompare:
-	movem.l	d2-d3,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	cmpi.b	#$80,_DAT_76eab(a4)
-	addq.w	#2,sp
-	bcc.w	_LAB_2de96
-	cmpi.b	#$80,_DAT_76eac(a4)
-	bcs.w	_LAB_2dea6
-_LAB_2de96:
-	pea	_DAT_76fbe(a4)
-	pea	_DAT_76f96(a4)
-	jsr	_ALV_700b4(a4)                     ; far call -> _SetStringCompareFlags
-	addq.w	#8,sp
-	bra.w	_LAB_2dec4
-_LAB_2dea6:
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.w	d0,d2
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.w	d0,d3
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_700ba(a4)                     ; far call -> _SetCompareFlags
-	addq.w	#8,sp
-_LAB_2dec4:
-	movem.l	(sp)+,d2-d3
-	rts
+; _EclCompare [$2de78-$2deca] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _EclArithmetic   [$2deca]
@@ -181,45 +139,7 @@ _LAB_2df7c:
 
 ; _EclRandom [$2df98-$2dff8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclSave   [$2dff8]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclSave:
-	movem.l	d2-d3,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	moveq	#0,d0
-	move.b	_DAT_76f2e(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eed(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
-	move.w	d0,d2
-	cmpi.b	#$80,_DAT_76eab(a4)
-	addq.w	#6,sp
-	bcc.w	_LAB_2e042
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.w	d0,d3
-	moveq	#0,d0
-	move.b	_DAT_76eac(a4),d0
-	move.w	d0,-(sp)
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
-	addq.w	#8,sp
-	bra.w	_LAB_2e04e
-_LAB_2e042:
-	pea	_DAT_76f96(a4)
-	move.w	d2,-(sp)
-	jsr	_ALV_700a2(a4)                     ; far call -> _EclWriteStringVar
-	addq.w	#6,sp
-_LAB_2e04e:
-	movem.l	(sp)+,d2-d3
-	rts
+; _EclSave [$2dff8-$2e054] is implemented in C (src/)
 
 ; _EclLoadCharacter [$2e054-$2e0a8] is implemented in C (src/)
 

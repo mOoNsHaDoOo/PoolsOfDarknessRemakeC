@@ -179,14 +179,14 @@ void FUN_21f76(UBYTE *p1)
 
 {
   UBYTE bVar1;
-  UBYTE bVar3;
-  WORD sVar2;
+  UWORD uVar2;
+  WORD sVar3;
   
   bVar1 = p1[0xca];
   if ((bVar1 != 0) && ((DAT_77702 != '\0' || ((DamageType & 8) != 0)))) {
-    bVar3 = SpellCasterLevel((UWORD)CastingSpell,0);
-    sVar2 = RollDice(1,100);
-    if ((sVar2 <= (WORD)((UWORD)bVar1 + (0xb - (UWORD)bVar3) * 5)) &&
+    uVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
+    sVar3 = RollDice(1,100);
+    if ((sVar3 <= (WORD)((UWORD)bVar1 + (0xb - (uVar2 & 0xff)) * 5)) &&
        ((DamageAmount = 0, DAT_77702 != '[' && (DAT_77702 != 'R')))) {
       DAT_77702 = '\0';
     }
@@ -203,42 +203,42 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
 {
     LONG frame_[66];   /* original stack frame: local_f8=-$f8, auStack_f4=-$f4 */
   UBYTE bVar1;
-  BYTE cVar2;
-  UBYTE bVar3;
+  BYTE cVar3;
+  UBYTE bVar4;
   WORD p2_00;
+  WORD sVar2;
   UWORD p5;
-  ULONG uVar4;
-  WORD p3;
+  ULONG uVar5;
   Player *p1_00;
   WORD p4;
 
   
   p1_00 = PartyList;
   bVar1 = false;
-  cVar2 = FindEffect(*(Player **)p1,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
-  if (cVar2 == '\0') {
+  cVar3 = FindEffect(*(Player **)p1,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
+  if (cVar3 == '\0') {
     if (((((BYTE)p2 == 0x15) || ((BYTE)p2 == '-')) || ((BYTE)p2 == '.')) || ((BYTE)p2 == '1')) {
       FUN_3d4ca((Player *)&DAT_76c54,(Player *)((UBYTE *)((UBYTE *)frame_ + 4)),0xf0);
       while ((p1_00 != (Player *)0x0 && (!bVar1))) {
-        cVar2 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
-        if (cVar2 != '\0') {
+        cVar3 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
+        if (cVar3 != '\0') {
           if (GameMode == 5) {
             if ((BYTE)p2 == '1') {
-              p3 = 6;
+              sVar2 = 6;
             }
             else {
-              p3 = 1;
+              sVar2 = 1;
             }
-            bVar3 = CombatantSize(p1_00);
-            p5 = (UWORD)bVar3;
+            bVar4 = CombatantSize(p1_00);
+            p5 = (UWORD)bVar4;
             p4 = 0xff;
-            cVar2 = CombatantY(p1_00);
-            p2_00 = (WORD)cVar2;
-            cVar2 = CombatantX(p1_00);
-            FindInArea((WORD)cVar2,p2_00,p3,p4,p5);
-            for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-              cVar2 = CombatantIndex(*(Player **)p1);
-              if (cVar2 == (&DAT_76c50)[uVar4 * 4]) {
+            cVar3 = CombatantY(p1_00);
+            p2_00 = (WORD)cVar3;
+            cVar3 = CombatantX(p1_00);
+            FindInArea((WORD)cVar3,p2_00,sVar2,p4,p5);
+            for (uVar5 = 1; (UBYTE)uVar5 <= DAT_76d44; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
+              sVar2 = CombatantIndex(*(Player **)p1);
+              if ((BYTE)sVar2 == (&DAT_76c50)[uVar5 * 4]) {
                 bVar1 = true;
               }
             }

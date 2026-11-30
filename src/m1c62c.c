@@ -7,15 +7,15 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile UWORD DAT_749a6;
-extern volatile UWORD DAT_749a8;
-extern volatile UBYTE DAT_749b2;
+extern volatile WORD DAT_749a2;
+extern volatile WORD DAT_749a6;
+extern volatile WORD DAT_749a8;
 extern volatile UBYTE DAT_749c0;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
 extern volatile UBYTE DAT_76e77;
-extern volatile UWORD DAT_76e78;
-extern volatile UWORD DAT_76e7a;
+extern volatile WORD DAT_76e78;
+extern volatile WORD DAT_76e7a;
 extern ItemType * volatile ItemTypes;
 
 /*
@@ -168,6 +168,52 @@ void FUN_1c886(void)
 }
 
 /*
+ * HeadGridClick   [$1c892, original module m1c62c]
+ * called from: ChooseIconHead
+ */
+void HeadGridClick(WORD p1,WORD p2,WORD p3)
+
+{
+    LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
+  WORD iVar1;
+  WORD sVar2;
+  BYTE cVar3;
+
+  
+  DrawOnFrontScreen(1);
+  FUN_5a3a4(0x1f44,0x1f44,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
+  DAT_76e78 = (*(WORD *)((UBYTE *)frame_ + 2)) / 0xc;
+  DAT_76e7a = (*(WORD *)((UBYTE *)frame_ + 0)) / 0xc;
+  iVar1 = DAT_76e7a + DAT_76e78 * 7;
+  if (iVar1 == DAT_749a2) {
+    sVar2 = Abs(p2 - DAT_749a8);
+    if (sVar2 < 5) {
+      sVar2 = Abs(p3 - DAT_749a6);
+      if (sVar2 < 5) {
+        cVar3 = FUN_3406a();
+        if (cVar3 != '\0') {
+          GadgetMessage(p1,0x14);
+        }
+      }
+    }
+  }
+  else {
+    DrawCombatIcon(DAT_749a2 % 7,DAT_749a2 / 7,0,0,0x1e);
+    LoadCharacterIcon(1);
+    DrawCombatIcon(DAT_749a2 % 7,DAT_749a2 / 7,0,0,0xf);
+    DrawCombatIcon(DAT_76e7a,DAT_76e78,0,0,0x1f);
+    CurrentPlayer->icon_head = (UBYTE)((LONG)(WORD)(iVar1 + (UWORD)DAT_76e77) % 0xe);
+    LoadCharacterIcon(1);
+    DrawCombatIcon(DAT_76e7a,DAT_76e78,0,0,0xf);
+  }
+  DAT_749a8 = p2;
+  DAT_749a6 = p3;
+  DAT_749a2 = iVar1;
+  UpdateScreen();
+  return;
+}
+
+/*
  * DrawHeadChoices   [$1c9f0, original module m1c62c]
  * called from: ChooseIconHead
  */
@@ -201,27 +247,5 @@ void DrawHeadChoices(void)
   } while (iVar1 < 0xe);
   FUN_46c60(0xf);
   UpdateScreen();
-  return;
-}
-
-/*
- * ChooseIconHead   [$1cada, original module m1c62c]
- * called from: EditCombatIcon
- */
-void ChooseIconHead(void)
-
-{
-  DrawHeadChoices();
-  DAT_76e78 = 0;
-  DAT_76e7a = 0;
-  DAT_749a8 = 0;
-  DAT_749a6 = 0;
-  FUN_38a7c();
-  BeginGadgets();
-  AddUiGadget(5);
-  DrawGadgets(1);
-  RunGadgets((UBYTE *)0x0);
-  EndGadgets();
-  DAT_749b2 = 0;
   return;
 }

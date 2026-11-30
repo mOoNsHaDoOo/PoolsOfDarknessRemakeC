@@ -14,7 +14,7 @@ same function; the base global is mapped to its library by tools/libbases.
 
 usage: sigs.py EXE frames.json lvo.json names.json OUT.txt OUT_libcalls.json
 """
-import sys, os, json, collections
+import sys, os, re, json, collections
 from capstone import m68k as M
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import disasm
@@ -72,6 +72,27 @@ def ret_size_after_call(p, a):
     return None
 
 
+def popped_after_call(p, site):
+    """argument bytes removed from the stack by the caller after the call"""
+    x = site + p.insn[site].size
+    for _ in range(6):
+        i = p.insn.get(x)
+        if i is None:
+            return None
+        m, o = i.mnemonic, i.op_str.replace(' ', '')
+        mm = re.match(r'#\$?([0-9a-f]+),(?:sp|a7)$', o)
+        if m.startswith('addq') and mm:
+            return int(mm.group(1), 16)
+        mm = re.match(r'\$?([0-9a-f]+)\((?:sp|a7)\),(?:sp|a7)$', o)
+        if m.startswith('lea') and mm:
+            return int(mm.group(1), 16)
+        b = m.split('.')[0]
+        if b in ('jsr', 'bsr', 'rts', 'bra', 'jmp') or (b.startswith('b') and b not in ('btst', 'bset', 'bclr', 'bchg')):
+            return 0
+        x += i.size
+    return 0
+
+
 def callee_ret_size(p, f):
     """size of the last write to D0 before each RTS of function f (0 if a
     path returns without setting D0 just before)"""
@@ -98,6 +119,11 @@ def callee_ret_size(p, f):
                     found = 4
                 if base == 'ext':
                     found = 2 if i.mnemonic.endswith('.w') else 4
+                # moveq #0,d0 / move.b x,d0: the byte is zero-extended to 32 bits
+                if found < 4 and base == 'move':
+                    pc = [y for y in (x - 2, x - 4) if y in p.insn and y + p.insn[y].size == x]
+                    if pc and p.insn[pc[0]].mnemonic == 'moveq' and p.insn[pc[0]].op_str.replace(' ', '') in ('#0,d0', '#$0,d0'):
+                        found = 4
                 break
             if base in ('movem', 'unlk', 'lea', 'addq', 'move') and not any(
                     o.type == M.M68K_OP_REG and o.reg == M.M68K_REG_D0 for o in ops):
@@ -122,6 +148,12 @@ def main():
                 r = ret_size_after_call(p, int(site, 16))
                 if r is not None:
                     rets[int(callee, 16)][r] += 1
+    # bytes popped by the caller after each call (Lattice: caller pops)
+    pops = collections.defaultdict(collections.Counter)
+    for f, fr in frames.items():
+        for site, callee, d in fr['calls']:
+            if callee:
+                pops[int(callee, 16)][popped_after_call(p, int(site, 16))] += 1
     L = []
     for f, fr in sorted(frames.items(), key=lambda x: int(x[0], 16)):
         fa = int(f, 16)
@@ -135,6 +167,13 @@ def main():
             r = callee_ret_size(p, fa)
             if r == 4 and rc:
                 r = 4
+        elif rc and max(rc) > r and fa < 0x5a000:
+            # some callers read D0 wider than most do: if the function
+            # really returns the wider value (word, or zero-extended byte),
+            # declare it so, otherwise those callers see 'extraout' bytes
+            cr = callee_ret_size(p, fa)
+            if cr >= max(rc):
+                r = max(rc)
         name = names.get(fa, 'FUN_%05x' % fa)
         ps = fr['params']
         va = ''
@@ -143,6 +182,17 @@ def main():
             # variadic function (printf family): fixed part only + '...'
             ps = ps[:-1]
             va = ' ...'
+        # callers popping different amounts of arguments (e.g. a message
+        # forwarder called with 2, 3 or 4 words): variadic, fixed part =
+        # the parameters every caller pushes
+        pp = [x for x in pops.get(fa, {}) if x]
+        if not va and len(set(pp)) > 1 and min(pp) < sum(s for o, s, k in ps):
+            keep, tot = [], 0
+            for x in ps:
+                if tot + x[1] > min(pp):
+                    break
+                keep.append(x); tot += x[1]
+            ps, va = keep, ' ...'
         L.append('FUNC 0x%x %s %d %s%s' % (fa, name, r, ' '.join((str(s) + ('p' if k == 'ptr' else '')) for o, s, k in ps), va))
     for a, t in sorted(p.alv.items()):
         L.append('ALV 0x%x 0x%x' % (a, t))

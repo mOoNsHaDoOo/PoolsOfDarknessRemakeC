@@ -6,13 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_72362;
-extern volatile BYTE DAT_72363;
+extern volatile UBYTE DAT_72363;
 extern volatile BYTE DAT_72368;
 extern UBYTE * volatile DAT_731ba;
 extern volatile LONG DAT_74e30;
 extern volatile LONG DAT_74e34;
-extern volatile BYTE DAT_74e38;
-extern volatile BYTE DAT_74e39;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_757c6;
 extern volatile UWORD DAT_77930;
@@ -59,42 +57,17 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_3920c   [$3920c, original module m38cec]
- * called from: BuildCombatMenu, CombatMove
+ * FUN_391e8   [$391e8, original module m38cec]
+ * called from: FUN_3920c
  */
-BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
+LONG FUN_391e8(WORD p1,WORD p2)
 
 {
-  BYTE cVar1;
-  WORD p1_00;
-  BYTE cVar2;
-  UBYTE auStack_54 [144];   /* Ghidra: 80 */
-  
-  cVar2 = (BYTE)p5;
-  cVar1 = (BYTE)p6;
-  if ((DAT_74e39 != (BYTE)p5) || (DAT_74e38 != (BYTE)p6)) {
-    FUN_38a7c();
-    DAT_74e39 = cVar2;
-    DAT_74e38 = cVar1;
+  if ((BYTE)p2 == ' ') {
+    DAT_72363 = 1;
+    GadgetMessage(p1,0x14);
   }
-  p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
-  if (DAT_74f2c != '\0') {
-    AddUiGadget(5);
-  }
-  if (DAT_74f2c != '\0') {
-    AddUiGadget(5);
-  }
-  if (DAT_74f2c != '\0') {
-    AddUiGadget(7);
-  }
-  SetMenuMode(4);
-  cVar2 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
-  if (DAT_72363 != '\0') {
-    DAT_72363 = '\0';
-    cVar2 = ' ';
-  }
-  return cVar2;
+  return (ULONG)((BYTE)p2 == ' ');
 }
 
 /*
@@ -233,6 +206,17 @@ LONG FUN_39ae4(WORD p1,UBYTE *p2)
     lVar1 = DAT_74e30;
   }
   return lVar1;
+}
+
+/*
+ * FUN_39b4e   [$39b4e, original module m38cec]
+ * called from: ListMenu
+ */
+LONG FUN_39b4e(void)
+
+{
+  GadgetMessage(1,4);
+  return 1;
 }
 
 /*

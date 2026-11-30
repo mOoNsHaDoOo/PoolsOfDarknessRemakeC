@@ -18,10 +18,10 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
 
 {
   BYTE cVar1;
-  BYTE cVar2;
+  BYTE cVar3;
   WORD p2_00;
-  UBYTE bVar3;
-  UWORD uVar4;
+  UWORD uVar2;
+  UBYTE bVar4;
   UBYTE bVar5;
   WORD sVar6;
   WORD sVar7;
@@ -36,14 +36,14 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
       sVar7 = 0x17;
     }
     LoadMissileFrames(sVar7);
-    cVar2 = CombatantVisible(p1,1);
-    if (cVar2 == '\0') {
+    cVar3 = CombatantVisible(p1,1);
+    if (cVar3 == '\0') {
       sVar9 = 8;
       sVar7 = 3;
-      cVar2 = CombatantY(p1);
-      p2_00 = (WORD)cVar2;
-      cVar2 = CombatantX(p1);
-      CenterView((WORD)cVar2,p2_00,sVar7,sVar9);
+      cVar3 = CombatantY(p1);
+      p2_00 = (WORD)cVar3;
+      cVar3 = CombatantX(p1);
+      CenterView((WORD)cVar3,p2_00,sVar7,sVar9);
     }
     if ((BYTE)p2 == '\0') {
       PlaySound(4);
@@ -53,35 +53,35 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
     }
     PlayerMessage(p1,p3,10,0);
     if ((BYTE)p2 == '\0') {
-      bVar5 = 0;
+      bVar4 = 0;
     }
     else {
-      bVar5 = GameVars->game_speed;
+      bVar4 = GameVars->game_speed;
     }
-    bVar3 = CombatantIndex(p1);
-    cVar2 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar3 + 3) * 3;
-    bVar3 = CombatantIndex(p1);
-    cVar1 = (&DAT_77981)[(WORD)(UWORD)bVar3] * 3;
-    for (bVar3 = 0; bVar3 <= bVar5; bVar3++) {
-      for (uVar4 = 0; (UBYTE)uVar4 < 4; uVar4 = (UWORD)(UBYTE)((UBYTE)uVar4 + 1)) {
+    uVar2 = CombatantIndex(p1);
+    cVar3 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(uVar2 & 0xff) + 3) * 3;
+    uVar2 = CombatantIndex(p1);
+    cVar1 = (&DAT_77981)[(WORD)(uVar2 & 0xff)] * 3;
+    for (bVar5 = 0; bVar5 <= bVar4; bVar5++) {
+      for (uVar2 = 0; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
         SetDrawMode(2);
         sVar8 = 0xc;
         sVar6 = 0xc;
-        sVar7 = FUN_29e3e((WORD)cVar2);
+        sVar7 = FUN_29e3e((WORD)cVar3);
         sVar9 = FUN_29e32((WORD)cVar1);
         SaveScreenArea(sVar9,sVar7,sVar6,sVar8);
-        FUN_29e4a((WORD)cVar2,(WORD)cVar1,uVar4 + 0x95,5,DAT_77942);
+        FUN_29e4a((WORD)cVar3,(WORD)cVar1,uVar2 + 0x95,5,DAT_77942);
         WaitMillis(0x46);
         sVar8 = 0xc;
         sVar6 = 0xc;
-        sVar7 = FUN_29e3e((WORD)cVar2);
+        sVar7 = FUN_29e3e((WORD)cVar3);
         sVar9 = FUN_29e32((WORD)cVar1);
         RestoreScreenArea(sVar9,sVar7,sVar6,sVar8);
         SetDrawMode(0);
       }
     }
     UpdateScreen();
-    if (bVar5 == 0) {
+    if (bVar4 == 0) {
       WaitShort();
     }
   }

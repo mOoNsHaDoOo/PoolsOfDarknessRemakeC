@@ -5,6 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile CurrentPlayer;
+extern volatile BYTE DAT_72362;
 extern volatile UBYTE DAT_72364;
 extern volatile UBYTE DAT_72365;
 extern volatile WORD DAT_74f2e;
@@ -17,11 +19,16 @@ extern volatile WORD DAT_74f8e;
 extern UBYTE * volatile DAT_757c2;
 extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_757c9;
+extern volatile WORD DAT_77930;
+extern volatile WORD DAT_77932;
+extern volatile WORD DAT_779de;
 extern __far BYTE LAB_38790[];
 extern __far BYTE LAB_38792[];
 extern __far BYTE LAB_38ce6[];
 extern __far BYTE LAB_38ce7[];
 extern volatile UBYTE MenuEntries;
+extern volatile WORD MenuMode;
+extern Player * volatile PartyList;
 
 /*
  * FUN_38396   [$38396, original module m38396]
@@ -274,6 +281,56 @@ void FUN_38796(WORD p1,WORD p2,WORD p3)
   FUN_5a3a4(0x1f44,0x1f44,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
   DAT_74f88 = (*(WORD *)((UBYTE *)frame_ + 2)) / 0xc;
   DAT_74f86 = (*(WORD *)((UBYTE *)frame_ + 0)) / 0xc;
+  return;
+}
+
+/*
+ * FUN_387da   [$387da, original module m38396]
+ * called from: FUN_3896e
+ */
+void FUN_387da(WORD p1,WORD p2,WORD p3)
+
+{
+    LONG frame_[6];   /* original stack frame: auStack_8=-$8, local_6=-$6 */
+  UBYTE bVar1;
+  BYTE cVar2;
+  ULONG uVar3;
+  Player *pPVar4;
+
+  
+  DAT_72362 = '\0';
+  FUN_5a3a4(DAT_77930,DAT_77932,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
+  uVar3 = 0;
+  bVar1 = false;
+  pPVar4 = PartyList;
+  while (!bVar1) {
+    if (pPVar4 == CurrentPlayer) {
+      bVar1 = true;
+    }
+    else {
+      pPVar4 = pPVar4->next;
+      uVar3 = (ULONG)((WORD)uVar3 + 1);
+    }
+  }
+  if (((WORD)uVar3 == (*(WORD *)((UBYTE *)frame_ + 2)) / 4) && ((MenuMode == 0xd || (MenuMode == 9)))) {
+    GadgetMessage(p1,0x14);
+    DAT_72362 = 1;
+  }
+  for (; (WORD)uVar3 != (*(WORD *)((UBYTE *)frame_ + 2)) / 4; uVar3 = (LONG)((WORD)uVar3 + 1) % (LONG)DAT_779de & 0xffff) {
+    cVar2 = FUN_10010();
+    if (cVar2 == '\0') {
+      CyclePartyMember(0x85);
+    }
+    else {
+      MoveMemberDown();
+    }
+  }
+  if (DAT_72362 == '\0') {
+    if (MenuMode == 0xc) {
+      FUN_38192(1);
+    }
+    ShowPartyList(CurrentPlayer);
+  }
   return;
 }
 

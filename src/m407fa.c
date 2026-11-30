@@ -19,9 +19,8 @@ void SpellEnlarge(void)
 {
     LONG frame_[7];   /* original stack frame: auStack_a=-$a, local_5=-$5 */
   Player *p1;
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
-  UWORD p4;
   WORD p3;
   WORD p5;
 
@@ -29,10 +28,10 @@ void SpellEnlarge(void)
   p1 = FirstSpellTarget;
   DAT_77b7a = 0x12;
   DAT_77b7b = 0;
-  bVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
-  if (bVar1 < 10) {
+  uVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
+  if ((uVar1 & 0xff) < 10) {
                     /* WARNING: Switch is manually overridden */
-    switch(bVar1) {
+    switch(uVar1 & 0xff) {
     case 0:
       goto switchD_00040894_caseD_0;
     case 1:
@@ -75,9 +74,9 @@ switchD_00040894_caseD_0:
   }
   PlayerMessage(p1,"is stronger",10,1);
   p5 = 1;
-  p4 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
+  uVar1 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7));
   p3 = SpellDuration((UWORD)CastingSpell);
-  AddEffect(p1,EF_ENLARGED,p3,p4,p5);
+  AddEffect(p1,EF_ENLARGED,p3,uVar1,p5);
   RecomputeStat(p1,0);
   return;
 }

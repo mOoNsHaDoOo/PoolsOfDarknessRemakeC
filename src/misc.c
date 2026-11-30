@@ -16,11 +16,11 @@ void FUN_34a28(WORD p1)
 {
   if (p1 - *(WORD *)(DAT_74e20 + 0xe) == 2) {
     ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
-              *(WORD *)(DAT_74e20 + 0xc),0,DAT_74e20);
+                    *(WORD *)(DAT_74e20 + 0xc),0,DAT_74e20);
   }
   else if (p1 - *(WORD *)(DAT_74e20 + 0xe) == 3) {
     ListBoxScrollTo(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
-              *(WORD *)(DAT_74e20 + 0xc),0,DAT_74e20);
+                    *(WORD *)(DAT_74e20 + 0xc),0,DAT_74e20);
   }
   return;
 }

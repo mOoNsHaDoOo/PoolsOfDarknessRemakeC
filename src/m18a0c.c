@@ -113,10 +113,10 @@ void TurnUndead(Player *p1)
     LONG frame_[7];   /* original stack frame: local_9=-$9, local_8=-$8 */
   UBYTE bVar1;
   UWORD uVar2;
-  BYTE cVar4;
-  UBYTE bVar5;
-  BYTE cVar6;
   WORD sVar3;
+  UWORD uVar4;
+  BYTE cVar5;
+  BYTE cVar6;
   BYTE cVar7;
   BYTE cVar8;
   BYTE cVar9;
@@ -130,44 +130,45 @@ void TurnUndead(Player *p1)
   pbVar10 = &p1->turn->turned_undead;
   *pbVar10 = *pbVar10 + 1;
   (*(BYTE *)((UBYTE *)frame_ + 3)) = '\r';
-  cVar9 = 6;
+  cVar8 = 6;
   uVar2 = RollDice(1,0x14);
-  cVar4 = ClassLevel(p1,0);
-  bVar5 = ClassLevel(p1,3);
-  if ((WORD)cVar4 < (WORD)(bVar5 - 2)) {
-    cVar4 = ClassLevel(p1,3);
-    cVar4 = cVar4 + -2;
+  sVar3 = ClassLevel(p1,0);
+  cVar9 = (BYTE)sVar3;
+  uVar4 = ClassLevel(p1,3);
+  if ((WORD)cVar9 < (WORD)((uVar4 & 0xff) - 2)) {
+    sVar3 = ClassLevel(p1,3);
+    cVar9 = (BYTE)sVar3 + -2;
   }
-  if (8 < cVar4) {
-    if (cVar4 < 0xe) {
-      cVar4 = '\t';
+  if (8 < cVar9) {
+    if (cVar9 < 0xe) {
+      cVar9 = '\t';
     }
     else {
-      cVar4 = '\n';
+      cVar9 = '\n';
     }
   }
-  if ((WORD)cVar4 < (WORD)(UWORD)GameVars->unk_00f) {
-    cVar4 = '\0';
+  if ((WORD)cVar9 < (WORD)(UWORD)GameVars->unk_00f) {
+    cVar9 = '\0';
   }
   else {
-    cVar4 -= GameVars->unk_00f;
+    cVar9 -= GameVars->unk_00f;
   }
-  cVar7 = -1;
-  while ((cVar6 = FindUndead(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar6 != '\0' &&
-         (cVar7 != '\0'))) {
-    cVar6 = (&DAT_70d96)[(LONG)(WORD)cVar4 + (LONG)((BYTE)(*(Player * *)((UBYTE *)frame_ + 4))->unk_05a + -1) * 0xb];
-    if (cVar7 == -1) {
-      if (cVar6 < '\0') {
+  cVar6 = -1;
+  while ((cVar5 = FindUndead(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar5 != '\0' &&
+         (cVar6 != '\0'))) {
+    cVar5 = (&DAT_70d96)[(LONG)(WORD)cVar9 + (LONG)((BYTE)(*(Player * *)((UBYTE *)frame_ + 4))->unk_05a + -1) * 0xb];
+    if (cVar6 == -1) {
+      if (cVar5 < '\0') {
         sVar3 = RollDice(1,6);
-        cVar7 = (BYTE)sVar3 + 6;
+        cVar6 = (BYTE)sVar3 + 6;
       }
       else {
         sVar3 = RollDice(1,0xc);
-        cVar7 = (BYTE)sVar3;
+        cVar6 = (BYTE)sVar3;
       }
     }
-    cVar8 = AbsByte((WORD)cVar6);
-    if ((WORD)(uVar2 & 0xff) < (WORD)cVar8) {
+    cVar7 = AbsByte((WORD)cVar5);
+    if ((WORD)(uVar2 & 0xff) < (WORD)cVar7) {
       (*(BYTE *)((UBYTE *)frame_ + 3)) = (*(BYTE *)((UBYTE *)frame_ + 3)) + -1;
     }
     else {
@@ -175,7 +176,7 @@ void TurnUndead(Player *p1)
       SetCombatantFrame((*(Player * *)((UBYTE *)frame_ + 4)),3,0);
       DAT_75e26 = 1;
       ShowCombatantPanel((*(Player * *)((UBYTE *)frame_ + 4)));
-      if (cVar6 < 1) {
+      if (cVar5 < 1) {
         PlayerMessage((*(Player * *)((UBYTE *)frame_ + 4)),"Is destroyed",10,0);
         CombatantFalls((*(Player * *)((UBYTE *)frame_ + 4)));
         (*(Player * *)((UBYTE *)frame_ + 4))->status = 8;
@@ -184,14 +185,14 @@ void TurnUndead(Player *p1)
       else {
         LeaveCombat((*(Player * *)((UBYTE *)frame_ + 4)),3,(LONG)LAB_18e06 /* "is turned" */);
       }
-      if (cVar9 != '\0') {
-        cVar9 = cVar9 + -1;
+      if (cVar8 != '\0') {
+        cVar8 = cVar8 + -1;
       }
-      cVar8 = cVar7 + -1;
-      if (((cVar8 == '\0') && (cVar9 != '\0')) && (cVar6 < '\0')) {
-        cVar8 = cVar7;
+      cVar7 = cVar6 + -1;
+      if (((cVar7 == '\0') && (cVar8 != '\0')) && (cVar5 < '\0')) {
+        cVar7 = cVar6;
       }
-      cVar7 = cVar8;
+      cVar6 = cVar7;
       ClearMessageArea();
     }
   }

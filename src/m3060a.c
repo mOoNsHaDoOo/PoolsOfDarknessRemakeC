@@ -29,17 +29,17 @@ void EclSurprise(void)
 void EclParlay(void)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   
   EclReadOperands(1);
-  bVar1 = EclEvalOperand(1);
-  if ((bVar1 & 0x80) == 0) {
-    if ((bVar1 < 0xf) && (1 < bVar1)) {
-      PlaySound(bVar1 + 1);
+  uVar1 = EclEvalOperand(1);
+  if ((uVar1 & 0x80) == 0) {
+    if (((UBYTE)uVar1 < 0xf) && (1 < (UBYTE)uVar1)) {
+      PlaySound((uVar1 & 0xff) + 1);
     }
   }
   else {
-    PlaySound((bVar1 & 0x7f) + 0xd);
+    PlaySound((uVar1 & 0x7f) + 0xd);
   }
   return;
 }

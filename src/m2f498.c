@@ -25,13 +25,13 @@ extern __far BYTE LAB_2f5cd[];
 void EclClock(void)
 
 {
-  UBYTE bVar1;
-  BYTE cVar2;
+  UWORD uVar1;
+  WORD sVar2;
   
   EclReadOperands(2);
-  bVar1 = EclEvalOperand(1);
-  cVar2 = EclEvalOperand(2);
-  AdvanceTime((UWORD)bVar1,(WORD)cVar2);
+  uVar1 = EclEvalOperand(1);
+  sVar2 = EclEvalOperand(2);
+  AdvanceTime(uVar1 & 0xff,(WORD)(BYTE)sVar2);
   return;
 }
 

@@ -65,7 +65,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   bVar1 = false;
   while (!bVar1) {
     bVar5 = AimMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
-                      (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)cVar3,(WORD)cVar4);
+                    (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)cVar3,(WORD)cVar4);
     DAT_76e50 = (UWORD)bVar5;
     if ((DAT_757c6 != '\0') && (DAT_76e50 == 0x1b)) {
       DAT_76e50 = 5;
@@ -219,8 +219,8 @@ BYTE GodsIntervene(void)
 {
   UBYTE *p1;
   WORD sVar1;
-  BYTE cVar2;
-  UBYTE bVar3;
+  BYTE cVar3;
+  UWORD uVar2;
   Player *p1_00;
   UBYTE *p2;
   
@@ -233,16 +233,16 @@ BYTE GodsIntervene(void)
       if (p1_00->combat_side == 1) {
         p1_00->active = 0;
         p1_00->status = 6;
-        bVar3 = CombatantIndex(p1_00);
-        (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar3 * 6] = 0;
+        uVar2 = CombatantIndex(p1_00);
+        (&DAT_762a1)[(LONG)(WORD)(uVar2 & 0xff) * 6] = 0;
       }
       ResetCombatTurn(p1_00);
     }
     CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
-    cVar2 = 1;
+    cVar3 = 1;
   }
   else {
-    cVar2 = '\0';
+    cVar3 = '\0';
   }
-  return cVar2;
+  return cVar3;
 }

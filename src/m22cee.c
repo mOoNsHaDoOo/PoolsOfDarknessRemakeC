@@ -196,11 +196,11 @@ void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void LeaveCombat(Player *p1,WORD p2,LONG p3)
 
 {
-  UBYTE bVar1;
+  UWORD uVar1;
   BYTE cVar2;
   
   if (p1->active != 0) {
-    bVar1 = CombatantIndex(p1);
+    uVar1 = CombatantIndex(p1);
     SetCombatantFrame(p1,3,0);
     PlayerMessage(p1,(UBYTE *)p3,10,1);
     p1->active = 0;
@@ -208,9 +208,9 @@ void LeaveCombat(Player *p1,WORD p2,LONG p3)
     if (p1->status != 3) {
       p1->hp = 0;
     }
-    DrawCombatCellAt(0,0,(UWORD)bVar1);
+    DrawCombatCellAt(0,0,uVar1 & 0xff);
     UpdateScreen();
-    (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] = 0;
+    (&DAT_762a1)[(LONG)(WORD)(uVar1 & 0xff) * 6] = 0;
     RebuildOccupancy();
     cVar2 = ResetCombatTurn(p1);
     if (cVar2 != '\0') {
