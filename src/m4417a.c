@@ -16,10 +16,10 @@ extern __far BYTE LAB_4434e[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_4417a   [$4417a, original module m4417a]
+ * SpellSummon   [$4417a, original module m4417a]
  * called from: FUN_44d32
  */
-void FUN_4417a(void)
+void SpellSummon(void)
 
 {
     LONG frame_[7];   /* original stack frame: local_a=-$a, local_9=-$9, local_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
@@ -69,7 +69,7 @@ void FUN_4417a(void)
         cVar1 = (&DirDX)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 7));
         cVar2 = (&DirDY)[(WORD)cVar6] + (*(BYTE *)((UBYTE *)frame_ + 6));
         if (((cVar1 < '2') && (-1 < cVar1)) && ((cVar2 < 0x19 && (-1 < cVar2)))) {
-          FUN_48eda((WORD)cVar1,(WORD)cVar2,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 4)));
+          CombatMapCell((WORD)cVar1,(WORD)cVar2,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 4)));
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') && ((*(BYTE *)((UBYTE *)frame_ + 4)) == (*(BYTE *)((UBYTE *)frame_ + 2)))) {
             bVar4 = CombatantIndex(pPVar7);
             (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar4 * 6] = pPVar7->combat_size & 7;

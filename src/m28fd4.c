@@ -80,7 +80,7 @@ void PrintHitPoints(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_29122   [$29122, original module m28fd4]
- * called from: BeginCasting, DamagePlayer, FUN_13a64, FUN_13b8e, FUN_17710, FUN_185cc, FUN_1930c, FUN_1a252 ...
+ * called from: AimCursor, AttackTarget, BeginCasting, BreathLightning, BreathPoison, CloudCoughing, CombatAttacks, CombatantTurn ...
  */
 void FUN_29122(Player *p1)
 

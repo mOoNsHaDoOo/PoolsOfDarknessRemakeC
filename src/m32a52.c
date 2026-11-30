@@ -14,10 +14,10 @@ extern __far BYTE LAB_32d6d[];
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_32a52   [$32a52, original module m32a52]
+ * UseItemInCombat   [$32a52, original module m32a52]
  * called from: DropItemToVault
  */
-void FUN_32a52(Player *p1,UBYTE *p2)
+void UseItemInCombat(Player *p1,UBYTE *p2)
 
 {
   BYTE *pcVar1;
@@ -52,7 +52,7 @@ void FUN_32a52(Player *p1,UBYTE *p2)
   }
   else {
     if ((GameMode == 5) && (CurrentPlayer->auto_control == 0)) {
-      FUN_2aef2();
+      CenterViewOnCursor();
     }
     if (DAT_779be != '\0') {
       PlayerMessage(CurrentPlayer,"uses an item",10,0);
@@ -136,7 +136,7 @@ void FUN_32a52(Player *p1,UBYTE *p2)
           pcVar1 = (BYTE *)((LONG)p1->readied + 0x33);
           *pcVar1 = *pcVar1 + -1;
           if (*(BYTE *)((LONG)p1->readied + 0x33) == '\0') {
-            FUN_29a92(CurrentPlayer,p1);
+            FUN_29a92(CurrentPlayer,(UBYTE *)p1);
           }
         }
         else {

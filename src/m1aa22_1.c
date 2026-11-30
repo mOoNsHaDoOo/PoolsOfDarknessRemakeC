@@ -21,10 +21,10 @@ extern __far BYTE LAB_1b452[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_1ad2a   [$1ad2a, original module m1aa22_1]
- * called from: FUN_13b8e, FUN_19700
+ * AimCursor   [$1ad2a, original module m1aa22_1]
+ * called from: FUN_19700, PlayerCombatTurn
  */
-void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
+void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
@@ -56,7 +56,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   cVar3 = CombatantY(p1);
   iVar2 = (WORD)cVar3;
   cVar3 = CombatantX(p1);
-  FUN_48cbc((WORD)cVar3,iVar2);
+  RedrawCombatCell((WORD)cVar3,iVar2);
   FUN_1ac50(p1);
   cVar3 = CombatantX(DAT_76e4a);
   cVar4 = CombatantY(DAT_76e4a);
@@ -88,8 +88,8 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           cVar4 = CombatantY(DAT_76e4a);
           break;
         case 2:
-          FUN_1a518(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
-                    &(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
+          TargetMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+                     &(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
           if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
             (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
           }
@@ -120,7 +120,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             }
             if (*(BYTE *)p6 == '\0') {
               *(UBYTE *)(Combatants + 6) = 0;
-              FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
+              CenterView((WORD)cVar3,(WORD)cVar4,0,8);
             }
           }
           DAT_757b0 = 3;
@@ -140,14 +140,14 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           }
           if (*(BYTE *)p6 == '\0') {
             *(UBYTE *)(Combatants + 6) = 0;
-            FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
+            CenterView((WORD)cVar3,(WORD)cVar4,0,8);
           }
           bVar1 = true;
           break;
         case 4:
           *(UBYTE *)(Combatants + 6) = 1;
           *(UBYTE *)(Combatants + 7) = 1;
-          FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
+          CenterView((WORD)cVar3,(WORD)cVar4,0,8);
           *(UBYTE *)(Combatants + 6) = 0;
           DAT_76e4f = '\0';
           break;
@@ -160,8 +160,8 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             (((DAT_76e50 == 0x86 || (DAT_76e50 == 0x87)) ||
              ((DAT_76e50 == 0x85 || ((DAT_76e50 == 0x81 || (DAT_76e50 == 0x83)))))))) {
       DAT_76d4c = DAT_76e50;
-      FUN_1a518(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),
-                &(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
+      TargetMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+                 &(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
       if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
         (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
       }
@@ -189,14 +189,14 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         }
         if (*(BYTE *)p6 == '\0') {
           *(UBYTE *)(Combatants + 6) = 0;
-          FUN_49334((WORD)cVar3,(WORD)cVar4,0,8);
+          CenterView((WORD)cVar3,(WORD)cVar4,0,8);
         }
       }
     }
     cVar6 = CombatantY(DAT_76e4a);
     iVar2 = (WORD)cVar6;
     cVar6 = CombatantX(DAT_76e4a);
-    FUN_48cbc((WORD)cVar6,iVar2);
+    RedrawCombatCell((WORD)cVar6,iVar2);
     DAT_76e4a = (Player *)FUN_1aa22((WORD)DAT_76e4f,p1);
     if ((DAT_76e4a != (Player *)0x0) &&
        (((DAT_76e50 == 0 || (DAT_76e50 == 1)) || (DAT_76e50 == 3)))) {
@@ -212,7 +212,7 @@ void FUN_1ad2a(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
 
 /*
  * FUN_1b3b4   [$1b3b4, original module m1aa22_1]
- * called from: FUN_13b8e, FUN_173c0
+ * called from: FUN_173c0, PlayerCombatTurn
  */
 BYTE FUN_1b3b4(void)
 
@@ -238,7 +238,7 @@ BYTE FUN_1b3b4(void)
       }
       ResetCombatTurn(p1_00);
     }
-    FUN_49334(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
+    CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
     cVar2 = 1;
   }
   else {

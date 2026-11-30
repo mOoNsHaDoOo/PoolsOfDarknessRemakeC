@@ -4,18 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_18eae
-	xdef	_FUN_1930c
+	xdef	_ResolveAttack
+	xdef	_AttackTarget
 	xdef	_FUN_1980a
 	xref	_FUN_17f1c
-	xref	_FUN_17fdc
+	xref	_DealDamage
 	xref	_FUN_18e30
-	xref	_FUN_1929c
+	xref	_RecordAttack
 	xref	_FUN_19596
 	xref	_FUN_1960e
 	xref	_FUN_19700
 	xref	_FUN_19f24
-	xref	_FUN_19fd4
+	xref	_ShowMissileAttack
 	xref	_ALV_70108
 	xref	_ALV_7011a
 	xref	_ALV_70126
@@ -70,11 +70,11 @@
 ; _FUN_18e30 [$18e30-$18eae] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_18eae   [$18eae]
-; called from: _FUN_1930c
+; _ResolveAttack   [$18eae]
+; called from: _AttackTarget
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) byte, 14(sp) ptr, 18(sp) long
 ;----------------------------------------------------------------------
-_FUN_18eae:
+_ResolveAttack:
 	link.w	a5,#$ffee
 	movem.l	d2-d7/a2,-(sp)
 	movea.l	18(a5),a2
@@ -134,7 +134,7 @@ _LAB_18f30:
 	move.w	#3,-(sp)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_17fdc
+	jsr	_DealDamage
 	move.l	8(a5),-(sp)
 	jsr	_ALV_7013e(a4)                     ; far call -> _FUN_230be
 	movea.l	8(a5),a0
@@ -191,7 +191,7 @@ _LAB_19016:
 	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
 	pea	12(a5)
 	move.w	#$b,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	clr.b	-18(a5)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
@@ -212,7 +212,7 @@ _LAB_19054:
 	bls.w	_LAB_19092
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	movea.l	12(a5),a0
 	movea.l	64(a0),a0
 	cmp.b	11(a0),d0
@@ -328,7 +328,7 @@ _LAB_1916e:
 	move.w	d0,-(sp)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_17fdc
+	jsr	_DealDamage
 	lea	16(sp),sp
 _LAB_191c8:
 	movea.l	12(a5),a0
@@ -341,7 +341,7 @@ _LAB_191c8:
 	move.b	d2,d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	addq.w	#6,sp
 _LAB_191ea:
 	movea.l	12(a5),a0
@@ -381,7 +381,7 @@ _LAB_19236:
 	move.w	d0,-(sp)
 	move.l	12(a5),-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_17fdc
+	jsr	_DealDamage
 	lea	16(sp),sp
 _LAB_19252:
 	move.b	#1,(a2)
@@ -417,14 +417,14 @@ _LAB_19294:
 	unlk	a5
 	rts
 
-; _FUN_1929c [$1929c-$1930c] is implemented in C (src/)
+; _RecordAttack [$1929c-$1930c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1930c   [$1930c]
-; called from: _FUN_146a4, _FUN_16f84, _FUN_18334, _FUN_185cc, _FUN_1a40a, _FUN_1c4d2
+; _AttackTarget   [$1930c]
+; called from: _CombatAttacks, _CombatSweep, _FUN_146a4, _FUN_1a40a, _GuardAttacks, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) byte, 14(sp) long, 18(sp) long
 ;----------------------------------------------------------------------
-_FUN_1930c:
+_AttackTarget:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -445,7 +445,7 @@ _FUN_1930c:
 	bne.w	_LAB_19378
 	move.l	a2,-(sp)
 	move.l	d2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d4
 	moveq	#0,d0
 	move.b	d4,d0
@@ -461,7 +461,7 @@ _FUN_1930c:
 _LAB_19378:
 	clr.w	-(sp)
 	move.l	d2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
+	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_193ac
@@ -482,7 +482,7 @@ _LAB_19378:
 _LAB_193ac:
 	clr.w	-(sp)
 	move.l	d2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
+	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_193ce
@@ -492,12 +492,12 @@ _LAB_193ac:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.l	d2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	lea	10(sp),sp
 _LAB_193ce:
 	move.l	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d4
 	move.l	a2,-(sp)
 	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
@@ -507,7 +507,7 @@ _LAB_193ce:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	movea.l	64(a2),a0
 	move.l	d2,12(a0)
 	move.w	#$64,-(sp)
@@ -518,7 +518,7 @@ _LAB_193ce:
 	move.l	d3,-(sp)
 	move.l	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_19fd4
+	jsr	_ShowMissileAttack
 	lea	12(sp),sp
 _LAB_19416:
 	movea.l	12(a2),a0
@@ -531,7 +531,7 @@ _LAB_1942e:
 	move.l	12(a2),-(sp)
 	move.l	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_19fd4
+	jsr	_ShowMissileAttack
 	lea	12(sp),sp
 _LAB_1943e:
 	movea.l	d5,a0
@@ -550,7 +550,7 @@ _LAB_19452:
 	move.w	d0,-(sp)
 	move.l	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_18eae(pc)
+	jsr	_ResolveAttack(pc)
 	tst.l	d3
 	lea	18(sp),sp
 	beq.w	_LAB_1952e
@@ -631,7 +631,7 @@ _LAB_1953a:
 _LAB_1954c:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
+	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_1958e
@@ -642,7 +642,7 @@ _LAB_1954c:
 	move.b	11(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	clr.w	-(sp)
 	clr.w	-(sp)
 	movea.l	64(a2),a0
@@ -650,7 +650,7 @@ _LAB_1954c:
 	move.b	11(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	lea	20(sp),sp
 _LAB_1958e:
 	movem.l	(sp)+,d2-d7/a2-a3
@@ -665,7 +665,7 @@ _LAB_1958e:
 
 ;----------------------------------------------------------------------
 ; _FUN_1980a   [$1980a]
-; called from: _FUN_138e2
+; called from: _CombatMainLoop
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_1980a:
@@ -866,7 +866,7 @@ _LAB_199da:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70708(a4)                     ; far call -> _FUN_48cbc
+	jsr	_ALV_70708(a4)                     ; far call -> _RedrawCombatCell
 	addq.w	#4,sp
 	bra.w	_LAB_19a04
 _LAB_199fe:
@@ -907,7 +907,7 @@ _LAB_19a16:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
+	jsr	_ALV_7048c(a4)                     ; far call -> _FindInArea
 	moveq	#1,d2
 	lea	10(sp),sp
 	bra.w	_LAB_19a98
@@ -975,7 +975,7 @@ _LAB_19af6:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
+	jsr	_ALV_7048c(a4)                     ; far call -> _FindInArea
 	moveq	#1,d2
 	lea	10(sp),sp
 	bra.w	_LAB_19b56
@@ -1110,7 +1110,7 @@ _LAB_19c5e:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70708(a4)                     ; far call -> _FUN_48cbc
+	jsr	_ALV_70708(a4)                     ; far call -> _RedrawCombatCell
 	addq.w	#4,sp
 	bra.w	_LAB_19c86
 _LAB_19c82:

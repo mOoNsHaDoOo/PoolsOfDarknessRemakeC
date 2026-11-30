@@ -11,10 +11,10 @@ extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 
 /*
- * FUN_2a510   [$2a510, original module m292ca_1]
- * called from: ApplySpellEffect, DamagePlayer, FUN_23c32, FUN_24072, FUN_248f4, FUN_4146e, FUN_415ce, FUN_420f8 ...
+ * ShowCombatHit   [$2a510, original module m292ca_1]
+ * called from: ApplySpellEffect, ConfusionEffect, DamagePlayer, FUN_23c32, FUN_24072, FUN_4146e, FUN_415ce, FUN_420f8 ...
  */
-void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
+void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
 
 {
   BYTE cVar1;
@@ -35,15 +35,15 @@ void FUN_2a510(Player *p1,WORD p2,UBYTE *p3)
     else {
       sVar7 = 0x17;
     }
-    FUN_29dd6(sVar7);
-    cVar2 = FUN_490e4(p1,1);
+    LoadMissileFrames(sVar7);
+    cVar2 = CombatantVisible(p1,1);
     if (cVar2 == '\0') {
       sVar9 = 8;
       sVar7 = 3;
       cVar2 = CombatantY(p1);
       p2_00 = (WORD)cVar2;
       cVar2 = CombatantX(p1);
-      FUN_49334((WORD)cVar2,p2_00,sVar7,sVar9);
+      CenterView((WORD)cVar2,p2_00,sVar7,sVar9);
     }
     if ((BYTE)p2 == '\0') {
       FUN_3faf0(4);

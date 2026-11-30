@@ -23,16 +23,16 @@ void FUN_43482(void)
   DAT_76ad2 = 0x48;
   local_8 = DAT_757f2;
   DAT_76ad0 = 0xff;
-  FUN_22176(9,(UBYTE *)&local_8);
+  TriggerEvent(9,(UBYTE *)&local_8);
   if (DAT_76ad0 == 0) {
     PlayerMessage(local_8,"is unaffected",10,1);
   }
   else {
     cVar1 = SavingThrow(local_8,4,0);
     if (cVar1 == '\0') {
-      FUN_21e06(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
+      KnockOut(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
       while (local_8->items != (Item *)0x0) {
-        FUN_29a92(local_8,(Player *)local_8->items);
+        FUN_29a92(local_8,local_8->items->name);
       }
     }
     else {

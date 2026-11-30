@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_3cfc4
-	xdef	_FUN_3d07a
+	xdef	_AbsByte
 	xdef	_FUN_3d098
 	xdef	_LAB_3d0cc
 	xdef	_StrLength
@@ -76,11 +76,11 @@ _FUN_3cfc4:
 ; _FUN_3d068 [$3d068-$3d07a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3d07a   [$3d07a]
-; called from: $70572, _FUN_49e56, _TurnUndead
+; _AbsByte   [$3d07a]
+; called from: $70572, _DirectionBetween, _TurnUndead
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_3d07a:
+_AbsByte:
 	movem.l	d2-d3,-(sp)
 	move.b	13(sp),d3
 	tst.b	d3

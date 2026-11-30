@@ -27,7 +27,7 @@
 	xref	_CurrentPlayer
 	xref	_DAT_757f2
 	xref	_DAT_758e2
-	xref	_DAT_75b8e
+	xref	_CloudList
 	xref	_DAT_75b92
 	xref	_Combatants
 	xref	_DAT_76c50
@@ -144,7 +144,7 @@ _LAB_4100c:
 	pea	-6(a5)
 	move.w	d4,-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_70714(a4)                     ; far call -> _FUN_48eda
+	jsr	_ALV_70714(a4)                     ; far call -> _CombatMapCell
 	moveq	#1,d6
 	lea	12(sp),sp
 	bra.w	_LAB_410a6
@@ -231,8 +231,8 @@ _LAB_4114a:
 	cmp.b	d5,d2
 	bls.w	_LAB_4100c
 	movea.l	-4(a5),a0
-	move.l	_DAT_75b8e(a4),4(a0)
-	move.l	-4(a5),_DAT_75b8e(a4)
+	move.l	_CloudList(a4),4(a0)
+	move.l	-4(a5),_CloudList(a4)
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
 	move.b	_DAT_76c51(a4),d0
@@ -241,7 +241,7 @@ _LAB_4114a:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	moveq	#1,d2
 	addq.w	#8,sp
 	bra.w	_LAB_411c2

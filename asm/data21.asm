@@ -30,7 +30,7 @@
 	xdef	_DAT_77902
 	xdef	_DAT_77903
 	xdef	_DAT_77904
-	xdef	_DAT_77918
+	xdef	_ActionTarget
 	xdef	_DAT_7791c
 	xdef	_DAT_7791d
 	xdef	_DAT_7791e
@@ -177,7 +177,7 @@ _DAT_77903:
 	ds.b	1
 _DAT_77904:
 	ds.b	20
-_DAT_77918:
+_ActionTarget:
 	ds.b	4
 _DAT_7791c:
 	ds.b	1

@@ -233,7 +233,7 @@ BYTE FUN_45944(WORD p1)
 
 /*
  * FUN_45cf0   [$45cf0, original module m45728]
- * called from: FUN_1960e, FUN_19700, FUN_1ba16, FUN_1bb10
+ * called from: CombatSpellTargets, FUN_1960e, FUN_19700, FUN_1ba16
  */
 BYTE FUN_45cf0(WORD p1)
 
@@ -262,7 +262,7 @@ BYTE FUN_45cf0(WORD p1)
 
 /*
  * FUN_45db4   [$45db4, original module m45728]
- * called from: FUN_407fa, FUN_411ce, FUN_42478, FUN_42648, FUN_42798, FUN_428b6, FUN_429e8, FUN_42b18 ...
+ * called from: AffectSpellTargets, FUN_407fa, FUN_411ce, FUN_42478, FUN_42648, FUN_42798, FUN_429e8, FUN_42b18 ...
  */
 WORD FUN_45db4(WORD p1)
 

@@ -106,7 +106,7 @@ BYTE FormerClassActive(Player *p1)
 
 /*
  * ClassLevel   [$4d01e, original module m4ceea]
- * called from: ComputeSavingThrows, ComputeSpellSlots, FUN_13b8e, FUN_13f6c, FUN_16828, FUN_168b6, FUN_17f1c, FUN_19f24 ...
+ * called from: AiTryCast, AiTryTurnUndead, BuildCombatMenu, ComputeSavingThrows, ComputeSpellSlots, FUN_17f1c, FUN_19f24, FUN_1bf74 ...
  */
 BYTE ClassLevel(Player *p1,WORD p2)
 

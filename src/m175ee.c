@@ -68,7 +68,7 @@ void FUN_17c04(UBYTE *p1,Player *p2)
 
 /*
  * FUN_17cc8   [$17cc8, original module m175ee]
- * called from: FUN_168b6
+ * called from: AiTryCast
  */
 BYTE FUN_17cc8(Player *p1)
 
@@ -101,10 +101,10 @@ void FUN_17d34(void)
 }
 
 /*
- * FUN_17d36   [$17d36, original module m175ee]
- * called from: FUN_138e2
+ * PrepareCombatTurn   [$17d36, original module m175ee]
+ * called from: CombatMainLoop
  */
-void FUN_17d36(Player *p1)
+void PrepareCombatTurn(Player *p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, uStack_5=-$5 */
@@ -136,7 +136,7 @@ void FUN_17d36(Player *p1)
   FUN_18a0c(p1);
   DAT_76acd = p1->attacks_base[1];
   DAT_76ace = 0;
-  FUN_22176(0x12,(UBYTE *)&p1);
+  TriggerEvent(0x12,(UBYTE *)&p1);
   bVar2 = FUN_18afe((UWORD)DAT_76acd);
   p1->attacks[1] = bVar2;
   if (p1->active == 0) {
@@ -164,7 +164,7 @@ void FUN_17d36(Player *p1)
 
 /*
  * FUN_17f1c   [$17f1c, original module m175ee]
- * called from: FUN_18eae
+ * called from: ResolveAttack
  */
 void FUN_17f1c(Player *p1,Player *p2,WORD p3)
 
@@ -181,8 +181,8 @@ void FUN_17f1c(Player *p1,Player *p2,WORD p3)
   if (DAT_76ad0 < 0) {
     DAT_76ad0 = 0;
   }
-  FUN_22176(4,(UBYTE *)&p1);
-  FUN_22176(5,(UBYTE *)&p2);
+  TriggerEvent(4,(UBYTE *)&p1);
+  TriggerEvent(5,(UBYTE *)&p2);
   cVar3 = FUN_19f24(p1,p2);
   if (cVar3 != '\0') {
     bVar4 = ClassLevel(p1,6);

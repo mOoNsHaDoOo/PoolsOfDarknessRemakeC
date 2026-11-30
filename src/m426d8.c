@@ -14,6 +14,6 @@ extern __far BYTE LAB_426e6[];
 void FUN_426d8(void)
 
 {
-  FUN_46a3e(0,(LONG)LAB_426e6 /* "is highlighted" */);
+  AffectSpellTargets(0,(LONG)LAB_426e6 /* "is highlighted" */);
   return;
 }

@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_32d6d
-	xref	_FUN_32a52
+	xref	_UseItemInCombat
 
 	section	text,code
 
-; _FUN_32a52 [$32a52-$32d60] is implemented in C (src/)
+; _UseItemInCombat [$32a52-$32d60] is implemented in C (src/)
 _LAB_32d60:
 	dc.b	'uses an item',0
 _LAB_32d6d:

@@ -101,10 +101,10 @@ void FUN_21cda(WORD p1,WORD p2)
 }
 
 /*
- * FUN_21e06   [$21e06, original module m21c48]
- * called from: DrainLevels, FUN_13546, FUN_1c188, FUN_22822, FUN_243fc, FUN_247b8, FUN_24fa8, FUN_2529a ...
+ * KnockOut   [$21e06, original module m21c48]
+ * called from: DrainLevels, FUN_13546, FUN_22822, FUN_243fc, FUN_247b8, FUN_2529a, FUN_2535a, FUN_25990 ...
  */
-void FUN_21e06(Player *p1,WORD p2,LONG p3)
+void KnockOut(Player *p1,WORD p2,LONG p3)
 
 {
   UBYTE bVar1;
@@ -116,9 +116,9 @@ void FUN_21e06(Player *p1,WORD p2,LONG p3)
     p1->active = 0;
     p1->hp = 0;
     FUN_230fc(p1);
-    FUN_22176(0xd,(UBYTE *)&p1);
+    TriggerEvent(0xd,(UBYTE *)&p1);
     if (p1->active == 0) {
-      FUN_497c4(p1);
+      CombatantFalls(p1);
     }
     WaitShort();
     FUN_29ca6();
@@ -131,7 +131,7 @@ void FUN_21e06(Player *p1,WORD p2,LONG p3)
 
 /*
  * RemoveEffect   [$21e98, original module m21c48]
- * called from: ApplySpellEffect, CureEffect, FUN_11f2e, FUN_127fa, FUN_230be, FUN_230fc, FUN_233ac, FUN_24072 ...
+ * called from: ApplySpellEffect, ConfusionEffect, CureEffect, FUN_11f2e, FUN_127fa, FUN_230be, FUN_230fc, FUN_233ac ...
  */
 void RemoveEffect(Player *p1,WORD p2,Player *p3)
 
@@ -173,7 +173,7 @@ void RemoveEffect(Player *p1,WORD p2,Player *p3)
 
 /*
  * FUN_21f76   [$21f76, original module m21c48]
- * called from: FUN_22176
+ * called from: TriggerEvent
  */
 void FUN_21f76(UBYTE *p1)
 
@@ -195,10 +195,10 @@ void FUN_21f76(UBYTE *p1)
 }
 
 /*
- * FUN_21fee   [$21fee, original module m21c48]
- * called from: FUN_22176
+ * EffectEventCheck   [$21fee, original module m21c48]
+ * called from: TriggerEvent
  */
-void FUN_21fee(UBYTE *p1,WORD p2)
+void EffectEventCheck(UBYTE *p1,WORD p2)
 
 {
     LONG frame_[66];   /* original stack frame: local_f8=-$f8, auStack_f4=-$f4 */
@@ -235,7 +235,7 @@ void FUN_21fee(UBYTE *p1,WORD p2)
             cVar2 = CombatantY(p1_00);
             p2_00 = (WORD)cVar2;
             cVar2 = CombatantX(p1_00);
-            FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
+            FindInArea((WORD)cVar2,p2_00,p3,p4,p5);
             for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
               cVar2 = CombatantIndex(*(Player **)p1);
               if (cVar2 == (&DAT_76c50)[uVar4 * 4]) {
@@ -262,10 +262,10 @@ void FUN_21fee(UBYTE *p1,WORD p2)
 }
 
 /*
- * FUN_22176   [$22176, original module m21c48]
- * called from: ApplySpellEffect, DamagePlayer, FUN_138e2, FUN_13a64, FUN_14190, FUN_16506, FUN_16f84, FUN_1747c ...
+ * TriggerEvent   [$22176, original module m21c48]
+ * called from: ApplySpellEffect, CanAttack, CombatMainLoop, CombatantTurn, DamagePlayer, FUN_14190, FUN_17f1c, FUN_18a0c ...
  */
-void FUN_22176(WORD p1,UBYTE *p2)
+void TriggerEvent(WORD p1,UBYTE *p2)
 
 {
   if ((p1 & 0xffU) < 0x19) {
@@ -274,196 +274,196 @@ void FUN_22176(WORD p1,UBYTE *p2)
     case 0:
       break;
     case 2:
-      FUN_21fee(p2,0x19);
-      FUN_21fee(p2,0x45);
-      FUN_21fee(p2,0x25);
+      EffectEventCheck(p2,0x19);
+      EffectEventCheck(p2,0x45);
+      EffectEventCheck(p2,0x25);
       break;
     case 4:
-      FUN_21fee(p2,0x56);
-      FUN_21fee(p2,0x65);
-      FUN_21fee(p2,0x66);
-      FUN_21fee(p2,0x79);
-      FUN_21fee(p2,0x41);
-      FUN_21fee(p2,0x73);
-      FUN_21fee(p2,0x20);
-      FUN_21fee(p2,0x58);
+      EffectEventCheck(p2,0x56);
+      EffectEventCheck(p2,0x65);
+      EffectEventCheck(p2,0x66);
+      EffectEventCheck(p2,0x79);
+      EffectEventCheck(p2,0x41);
+      EffectEventCheck(p2,0x73);
+      EffectEventCheck(p2,0x20);
+      EffectEventCheck(p2,0x58);
       break;
     case 6:
-      FUN_21fee(p2,0x40);
-      FUN_21fee(p2,0x56);
-      FUN_21fee(p2,0x65);
-      FUN_21fee(p2,0x66);
-      FUN_21fee(p2,0x79);
-      FUN_21fee(p2,0x41);
-      FUN_21fee(p2,0x20);
-      FUN_21fee(p2,0x68);
-      FUN_21fee(p2,0x6c);
+      EffectEventCheck(p2,0x40);
+      EffectEventCheck(p2,0x56);
+      EffectEventCheck(p2,0x65);
+      EffectEventCheck(p2,0x66);
+      EffectEventCheck(p2,0x79);
+      EffectEventCheck(p2,0x41);
+      EffectEventCheck(p2,0x20);
+      EffectEventCheck(p2,0x68);
+      EffectEventCheck(p2,0x6c);
       break;
     case 8:
-      FUN_21fee(p2,0x1d);
-      FUN_21fee(p2,0x69);
-      FUN_21fee(p2,0x78);
-      FUN_21fee(p2,0x4b);
-      FUN_21fee(p2,0x74);
+      EffectEventCheck(p2,0x1d);
+      EffectEventCheck(p2,0x69);
+      EffectEventCheck(p2,0x78);
+      EffectEventCheck(p2,0x4b);
+      EffectEventCheck(p2,0x74);
       break;
     case 10:
-      FUN_21fee(p2,0x1c);
-      FUN_21fee(p2,0x29);
-      FUN_21fee(p2,0x3c);
-      FUN_21fee(p2,0x42);
-      FUN_21fee(p2,0x43);
-      FUN_21fee(p2,0x50);
-      FUN_21fee(p2,0x51);
-      FUN_21fee(p2,0x70);
-      FUN_21fee(p2,0x52);
-      FUN_21fee(p2,0x67);
-      FUN_21fee(p2,0x7d);
+      EffectEventCheck(p2,0x1c);
+      EffectEventCheck(p2,0x29);
+      EffectEventCheck(p2,0x3c);
+      EffectEventCheck(p2,0x42);
+      EffectEventCheck(p2,0x43);
+      EffectEventCheck(p2,0x50);
+      EffectEventCheck(p2,0x51);
+      EffectEventCheck(p2,0x70);
+      EffectEventCheck(p2,0x52);
+      EffectEventCheck(p2,0x67);
+      EffectEventCheck(p2,0x7d);
       break;
     case 0xc:
       FUN_21f76(*(UBYTE **)p2);
-      FUN_21fee(p2,10);
-      FUN_21fee(p2,0x11);
-      FUN_21fee(p2,0x14);
-      FUN_21fee(p2,0x1c);
-      FUN_21fee(p2,6);
-      FUN_21fee(p2,0x28);
-      FUN_21fee(p2,0x32);
-      FUN_21fee(p2,0x36);
-      FUN_21fee(p2,0x3d);
-      FUN_21fee(p2,0x49);
-      FUN_21fee(p2,0x4f);
-      FUN_21fee(p2,0x5d);
-      FUN_21fee(p2,0x62);
-      FUN_21fee(p2,0x3f);
-      FUN_21fee(p2,0x39);
-      FUN_21fee(p2,0x77);
+      EffectEventCheck(p2,10);
+      EffectEventCheck(p2,0x11);
+      EffectEventCheck(p2,0x14);
+      EffectEventCheck(p2,0x1c);
+      EffectEventCheck(p2,6);
+      EffectEventCheck(p2,0x28);
+      EffectEventCheck(p2,0x32);
+      EffectEventCheck(p2,0x36);
+      EffectEventCheck(p2,0x3d);
+      EffectEventCheck(p2,0x49);
+      EffectEventCheck(p2,0x4f);
+      EffectEventCheck(p2,0x5d);
+      EffectEventCheck(p2,0x62);
+      EffectEventCheck(p2,0x3f);
+      EffectEventCheck(p2,0x39);
+      EffectEventCheck(p2,0x77);
       FUN_23efa(*(UBYTE **)p2);
       break;
     case 0xe:
-      FUN_21fee(p2,3);
-      FUN_21fee(p2,0x1b);
-      FUN_21fee(p2,0x1f);
-      FUN_21fee(p2,0x34);
-      FUN_21fee(p2,0x35);
-      FUN_21fee(p2,0x6a);
-      FUN_21fee(p2,0x33);
+      EffectEventCheck(p2,3);
+      EffectEventCheck(p2,0x1b);
+      EffectEventCheck(p2,0x1f);
+      EffectEventCheck(p2,0x34);
+      EffectEventCheck(p2,0x35);
+      EffectEventCheck(p2,0x6a);
+      EffectEventCheck(p2,0x33);
       break;
     case 0x10:
-      FUN_21fee(p2,0x38);
-      FUN_21fee(p2,0x59);
-      FUN_21fee(p2,100);
+      EffectEventCheck(p2,0x38);
+      EffectEventCheck(p2,0x59);
+      EffectEventCheck(p2,100);
       break;
     case 0x12:
       FUN_21f76(*(UBYTE **)p2);
-      FUN_21fee(p2,0x12);
-      FUN_21fee(p2,0x1c);
-      FUN_21fee(p2,0x28);
-      FUN_21fee(p2,0x39);
-      FUN_21fee(p2,0x3f);
-      FUN_21fee(p2,0x4c);
-      FUN_21fee(p2,0x4f);
-      FUN_21fee(p2,0x5c);
-      FUN_21fee(p2,0x5f);
-      FUN_21fee(p2,0x7b);
+      EffectEventCheck(p2,0x12);
+      EffectEventCheck(p2,0x1c);
+      EffectEventCheck(p2,0x28);
+      EffectEventCheck(p2,0x39);
+      EffectEventCheck(p2,0x3f);
+      EffectEventCheck(p2,0x4c);
+      EffectEventCheck(p2,0x4f);
+      EffectEventCheck(p2,0x5c);
+      EffectEventCheck(p2,0x5f);
+      EffectEventCheck(p2,0x7b);
       break;
     case 0x14:
-      FUN_21fee(p2,1);
-      FUN_21fee(p2,2);
-      FUN_21fee(p2,0x1a);
-      FUN_21fee(p2,0x21);
-      FUN_21fee(p2,0x24);
-      FUN_21fee(p2,0x31);
-      FUN_21fee(p2,0x78);
+      EffectEventCheck(p2,1);
+      EffectEventCheck(p2,2);
+      EffectEventCheck(p2,0x1a);
+      EffectEventCheck(p2,0x21);
+      EffectEventCheck(p2,0x24);
+      EffectEventCheck(p2,0x31);
+      EffectEventCheck(p2,0x78);
       break;
     case 0x16:
-      FUN_21fee(p2,4);
-      FUN_21fee(p2,8);
-      FUN_21fee(p2,9);
-      FUN_21fee(p2,0xd);
-      FUN_21fee(p2,0x11);
-      FUN_21fee(p2,0x1e);
-      FUN_21fee(p2,0x21);
-      FUN_21fee(p2,0x2d);
-      FUN_21fee(p2,0x2e);
-      FUN_21fee(p2,0x76);
-      FUN_21fee(p2,0x47);
-      FUN_21fee(p2,0x7a);
+      EffectEventCheck(p2,4);
+      EffectEventCheck(p2,8);
+      EffectEventCheck(p2,9);
+      EffectEventCheck(p2,0xd);
+      EffectEventCheck(p2,0x11);
+      EffectEventCheck(p2,0x1e);
+      EffectEventCheck(p2,0x21);
+      EffectEventCheck(p2,0x2d);
+      EffectEventCheck(p2,0x2e);
+      EffectEventCheck(p2,0x76);
+      EffectEventCheck(p2,0x47);
+      EffectEventCheck(p2,0x7a);
       break;
     case 0x18:
-      FUN_21fee(p2,8);
-      FUN_21fee(p2,9);
-      FUN_21fee(p2,10);
-      FUN_21fee(p2,0xd);
-      FUN_21fee(p2,0x11);
-      FUN_21fee(p2,0x14);
-      FUN_21fee(p2,0x21);
-      FUN_21fee(p2,0x24);
-      FUN_21fee(p2,0x2d);
-      FUN_21fee(p2,0x2e);
-      FUN_21fee(p2,0x31);
-      FUN_21fee(p2,0x32);
-      FUN_21fee(p2,0x36);
-      FUN_21fee(p2,0x3d);
-      FUN_21fee(p2,0x5e);
-      FUN_21fee(p2,0x61);
-      FUN_21fee(p2,0x7e);
+      EffectEventCheck(p2,8);
+      EffectEventCheck(p2,9);
+      EffectEventCheck(p2,10);
+      EffectEventCheck(p2,0xd);
+      EffectEventCheck(p2,0x11);
+      EffectEventCheck(p2,0x14);
+      EffectEventCheck(p2,0x21);
+      EffectEventCheck(p2,0x24);
+      EffectEventCheck(p2,0x2d);
+      EffectEventCheck(p2,0x2e);
+      EffectEventCheck(p2,0x31);
+      EffectEventCheck(p2,0x32);
+      EffectEventCheck(p2,0x36);
+      EffectEventCheck(p2,0x3d);
+      EffectEventCheck(p2,0x5e);
+      EffectEventCheck(p2,0x61);
+      EffectEventCheck(p2,0x7e);
       break;
     case 0x1a:
       break;
     case 0x1c:
-      FUN_21fee(p2,0x46);
-      FUN_21fee(p2,0x53);
-      FUN_21fee(p2,0x54);
-      FUN_21fee(p2,0x55);
-      FUN_21fee(p2,0x5a);
-      FUN_21fee(p2,0x5b);
-      FUN_21fee(p2,0x60);
-      FUN_21fee(p2,0x3a);
-      FUN_21fee(p2,0x75);
-      FUN_21fee(p2,0x72);
+      EffectEventCheck(p2,0x46);
+      EffectEventCheck(p2,0x53);
+      EffectEventCheck(p2,0x54);
+      EffectEventCheck(p2,0x55);
+      EffectEventCheck(p2,0x5a);
+      EffectEventCheck(p2,0x5b);
+      EffectEventCheck(p2,0x60);
+      EffectEventCheck(p2,0x3a);
+      EffectEventCheck(p2,0x75);
+      EffectEventCheck(p2,0x72);
       break;
     case 0x1e:
-      FUN_21fee(p2,0xb);
-      FUN_21fee(p2,0x15);
-      FUN_21fee(p2,0x1e);
-      FUN_21fee(p2,0x44);
-      FUN_21fee(p2,0x52);
+      EffectEventCheck(p2,0xb);
+      EffectEventCheck(p2,0x15);
+      EffectEventCheck(p2,0x1e);
+      EffectEventCheck(p2,0x44);
+      EffectEventCheck(p2,0x52);
       break;
     case 0x20:
-      FUN_21fee(p2,0x19);
-      FUN_21fee(p2,0x45);
-      FUN_21fee(p2,0x25);
-      FUN_21fee(p2,0x2f);
-      FUN_21fee(p2,0x30);
-      FUN_21fee(p2,0x59);
+      EffectEventCheck(p2,0x19);
+      EffectEventCheck(p2,0x45);
+      EffectEventCheck(p2,0x25);
+      EffectEventCheck(p2,0x2f);
+      EffectEventCheck(p2,0x30);
+      EffectEventCheck(p2,0x59);
       break;
     case 0x22:
-      FUN_21fee(p2,1);
-      FUN_21fee(p2,0xb);
+      EffectEventCheck(p2,1);
+      EffectEventCheck(p2,0xb);
       break;
     case 0x24:
-      FUN_21fee(p2,0x4a);
-      FUN_21fee(p2,0x27);
-      FUN_21fee(p2,0x2a);
-      FUN_21fee(p2,99);
+      EffectEventCheck(p2,0x4a);
+      EffectEventCheck(p2,0x27);
+      EffectEventCheck(p2,0x2a);
+      EffectEventCheck(p2,99);
       break;
     case 0x26:
-      FUN_21fee(p2,0xb);
-      FUN_21fee(p2,0x17);
+      EffectEventCheck(p2,0xb);
+      EffectEventCheck(p2,0x17);
       break;
     case 0x28:
-      FUN_21fee(p2,0x32);
-      FUN_21fee(p2,0x36);
+      EffectEventCheck(p2,0x32);
+      EffectEventCheck(p2,0x36);
       break;
     case 0x2a:
-      FUN_21fee(p2,0x23);
+      EffectEventCheck(p2,0x23);
       break;
     case 0x2c:
       break;
     case 0x2e:
       break;
     case 0x30:
-      FUN_21fee(p2,100);
+      EffectEventCheck(p2,100);
     }
   }
   return;

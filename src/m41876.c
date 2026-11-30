@@ -38,11 +38,11 @@ void RemoveCurse(void)
       p3 = *(Player **)((LONG)p3->readied + 0x1e);
     }
     if (bVar1) {
-      FUN_2a510(DAT_757f2,1,"has an item un-cursed");
+      ShowCombatHit(DAT_757f2,1,"has an item un-cursed");
     }
   }
   else {
-    FUN_2a510(DAT_757f2,1,"is un-cursed");
+    ShowCombatHit(DAT_757f2,1,"is un-cursed");
   }
   return;
 }

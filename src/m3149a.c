@@ -20,7 +20,7 @@ extern Player * volatile SheetPlayer;
 
 /*
  * FUN_3149e   [$3149e, original module m3149a]
- * called from: FUN_12566, FUN_13b8e, FUN_3ca36, FUN_3e76e, FUN_3f7ea, FUN_4ab7c, FUN_4dd14, LoadGameMenu
+ * called from: FUN_12566, FUN_3ca36, FUN_3e76e, FUN_3f7ea, FUN_4ab7c, FUN_4dd14, LoadGameMenu, PlayerCombatTurn
  */
 void FUN_3149e(UBYTE *p1)
 

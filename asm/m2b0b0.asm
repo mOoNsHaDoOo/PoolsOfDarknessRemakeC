@@ -24,7 +24,7 @@
 
 ;----------------------------------------------------------------------
 ; _BandageDying   [$2b278]
-; called from: $702b4, _FUN_13b8e, _FUN_13f6c, _FUN_14190, _FUN_16f84
+; called from: $702b4, _BuildCombatMenu, _FUN_14190, _MonsterTurn, _PlayerCombatTurn
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _BandageDying:

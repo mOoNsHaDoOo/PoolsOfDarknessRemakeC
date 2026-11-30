@@ -39,7 +39,7 @@ void FUN_40524(WORD p1,LONG p2)
     }
     if (*(BYTE *)(*(LONG *)(&DAT_757ee + uVar2 * 4) + 0x5f) == (BYTE)p1) {
       if ((DAT_758e2 == 1) && (GameMode == 5)) {
-        cVar1 = FUN_2a8a8(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
+        cVar1 = CombatantsNear(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_40578;
       }
     }

@@ -18,7 +18,7 @@ void FUN_4146e(void)
   
   cVar1 = CureEffect(DAT_757f2,0x21);
   if (cVar1 != '\0') {
-    FUN_2a510(DAT_757f2,1,"can see");
+    ShowCombatHit(DAT_757f2,1,"can see");
   }
   return;
 }

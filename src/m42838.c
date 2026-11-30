@@ -10,10 +10,10 @@ extern volatile BYTE DAT_76c50;
 extern volatile BYTE DAT_76c51;
 
 /*
- * FUN_42838   [$42838, original module m42838]
+ * SpellTeleport   [$42838, original module m42838]
  * called from: FUN_44d32
  */
-void FUN_42838(void)
+void SpellTeleport(void)
 
 {
   Player *p1;
@@ -24,13 +24,13 @@ void FUN_42838(void)
   
   p1 = CurrentPlayer;
   bVar1 = CombatantIndex(CurrentPlayer);
-  FUN_48f3e(0,0,(UWORD)bVar1);
-  FUN_49ace(p1,(WORD)DAT_76c50,(WORD)DAT_76c51,0);
+  DrawCombatCellAt(0,0,(UWORD)bVar1);
+  PlaceCombatant(p1,(WORD)DAT_76c50,(WORD)DAT_76c51,0);
   uVar3 = 8;
   cVar2 = CombatantY(p1);
   p2 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
-  FUN_49334((WORD)cVar2,p2,(WORD)((ULONG)uVar3 >> 0x10),(WORD)uVar3);
+  CenterView((WORD)cVar2,p2,(WORD)((ULONG)uVar3 >> 0x10),(WORD)uVar3);
   PlayerMessage(p1,"teleports",10,1);
   return;
 }

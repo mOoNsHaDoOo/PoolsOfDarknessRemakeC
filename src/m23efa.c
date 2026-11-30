@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile ActionTarget;
 extern volatile UWORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_77702;
-extern Player * volatile DAT_77918;
 
 /*
  * FUN_23efa   [$23efa, original module m23efa]
- * called from: FUN_22176
+ * called from: TriggerEvent
  */
 void FUN_23efa(UBYTE *p1)
 
@@ -42,8 +42,8 @@ void FUN_23f46(Player *p1,WORD p2,WORD p3)
 {
   BYTE cVar1;
   
-  DAT_77918 = p1->turn->target;
-  cVar1 = SavingThrow(DAT_77918,0,(WORD)(BYTE)p3);
-  ApplySpellEffect(DAT_77918,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
+  ActionTarget = p1->turn->target;
+  cVar1 = SavingThrow(ActionTarget,0,(WORD)(BYTE)p3);
+  ApplySpellEffect(ActionTarget,0x34,10,0xc,0,1,(WORD)cVar1,"paralyzed by poison");
   return;
 }

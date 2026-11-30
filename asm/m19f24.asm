@@ -7,7 +7,7 @@
 	xdef	_FUN_19f24
 	xdef	_FUN_1a1a4
 	xdef	_LAB_1a404
-	xref	_FUN_19fd4
+	xref	_ShowMissileAttack
 	xref	_FUN_1a13a
 	xref	_FUN_1a1f4
 	xref	_FUN_1a252
@@ -22,7 +22,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_19f24   [$19f24]
-; called from: _FUN_17f1c, _FUN_18eae
+; called from: _FUN_17f1c, _ResolveAttack
 ; stack parameters: 4(sp) long, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_19f24:
@@ -79,7 +79,7 @@ _LAB_19f80:
 	bgt.w	_LAB_19fc8
 	move.l	a2,-(sp)
 	move.l	d3,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	movea.l	64(a2),a0
 	cmp.b	11(a0),d0
 	addq.w	#8,sp
@@ -94,13 +94,13 @@ _LAB_19fca:
 	movem.l	(sp)+,d2-d5/a2-a3
 	rts
 
-; _FUN_19fd4 [$19fd4-$1a13a] is implemented in C (src/)
+; _ShowMissileAttack [$19fd4-$1a13a] is implemented in C (src/)
 
 ; _FUN_1a13a [$1a13a-$1a1a4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_1a1a4   [$1a1a4]
-; called from: _FUN_1747c, _FUN_1895c
+; called from: _FUN_1895c, _ForceFlee
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_1a1a4:
@@ -112,7 +112,7 @@ _LAB_1a1b2:
 	move.l	a2,d0
 	beq.w	_LAB_1a1e8
 	move.l	a3,-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _FUN_2a854
+	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
 	cmp.b	95(a2),d0
 	addq.w	#4,sp
 	bne.w	_LAB_1a1e4

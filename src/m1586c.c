@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG CloudList;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_70cd1;
 extern volatile UBYTE DAT_70ce5;
 extern volatile UBYTE DAT_70ce6;
 extern volatile UBYTE DAT_758e2;
-extern volatile ULONG DAT_75b8e;
 extern volatile UBYTE DAT_75e21;
 extern volatile UBYTE DAT_75e22;
 extern volatile UBYTE DAT_75e24;
@@ -45,10 +45,10 @@ extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 
 /*
- * FUN_1586c   [$1586c, original module m1586c]
- * called from: FUN_16506
+ * InitCombatants   [$1586c, original module m1586c]
+ * called from: StartCombat
  */
-void FUN_1586c(void)
+void InitCombatants(void)
 
 {
   UBYTE bVar1;
@@ -98,7 +98,7 @@ BYTE FUN_15944(WORD p1,WORD p2)
 
 /*
  * FUN_15fd8   [$15fd8, original module m1586c]
- * called from: FUN_16196
+ * called from: PlaceCombatants
  */
 void FUN_15fd8(void)
 
@@ -154,10 +154,10 @@ void FUN_15fd8(void)
 }
 
 /*
- * FUN_16506   [$16506, original module m1586c]
- * called from: FUN_138e2
+ * StartCombat   [$16506, original module m1586c]
+ * called from: CombatMainLoop
  */
-void FUN_16506(void)
+void StartCombat(void)
 
 {
   BYTE cVar1;
@@ -176,25 +176,25 @@ void FUN_16506(void)
   DAT_75e22 = 0xf;
   DAT_76952 = 0;
   DAT_768fe = 0;
-  DAT_75b8e = 0;
+  CloudList = 0;
   DAT_76954 = 0;
   ClearMem(0x76900,0x50);
   GameVars->unk_036 = 0;
-  FUN_157c4();
+  LoadCombatBackdrop();
   FUN_489d2();
-  FUN_1586c();
+  InitCombatants();
   FUN_489d2();
-  FUN_16196();
+  PlaceCombatants();
   FUN_489d2();
   cVar1 = CombatantX(PartyList);
   *(WORD *)(Combatants + 2) = cVar1 + -3;
   cVar1 = CombatantY(PartyList);
   *(WORD *)(Combatants + 4) = cVar1 + -3;
-  FUN_2aef2();
+  CenterViewOnCursor();
   FUN_2c57e((UBYTE *)0x0);
   for (local_8 = PartyList; local_8 != (Player *)0x0; local_8 = local_8->next) {
     local_8->turn->turned_undead = 0;
-    FUN_22176(8,(UBYTE *)&local_8);
+    TriggerEvent(8,(UBYTE *)&local_8);
   }
   FUN_1a13a();
   DAT_76958 = 0;

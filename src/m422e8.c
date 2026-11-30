@@ -23,7 +23,7 @@ void FUN_422e8(void)
     FUN_45e88((UWORD)DAT_758e2,0,0,0,8,(LONG)LAB_42360);
     local_8 = CurrentPlayer->turn->target;
     DAT_77702 = '@';
-    FUN_22176(9,(UBYTE *)&local_8);
+    TriggerEvent(9,(UBYTE *)&local_8);
     if (DAT_77702 == '@') {
       CallEffectHandler(0x40,CurrentPlayer,(Player *)0x0,0);
     }

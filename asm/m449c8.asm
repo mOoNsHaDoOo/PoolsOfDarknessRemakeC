@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_449c8
+	xdef	_BreathLightning
 	xref	_FUN_41bb0
 	xref	_ALV_701d4
 	xref	_ALV_70222
@@ -27,11 +27,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_449c8   [$449c8]
+; _BreathLightning   [$449c8]
 ; called from: _FUN_44b98
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_449c8:
+_BreathLightning:
 	movem.l	d2-d4/a2-a3,-(sp)
 	movea.l	24(sp),a2
 	movea.l	28(sp),a3
@@ -66,7 +66,7 @@ _LAB_449e8:
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.l	_DAT_757f2(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d4
 	move.l	a2,-(sp)
 	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
@@ -76,11 +76,11 @@ _LAB_449e8:
 	move.b	d4,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	move.w	#9,-(sp)
 	jsr	_ALV_70636(a4)                     ; far call -> _FUN_3faf0
 	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$32,-(sp)
 	move.w	#4,-(sp)
 	move.b	_DAT_76c51(a4),d0
@@ -95,7 +95,7 @@ _LAB_449e8:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.b	129(a2),d0

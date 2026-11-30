@@ -32,11 +32,11 @@
 	xref	_FUN_2461a
 	xref	_FUN_24654
 	xref	_FUN_2471a
-	xref	_FUN_24730
+	xref	_CloudCoughing
 	xref	_FUN_247b8
 	xref	_FUN_24876
 	xref	_FUN_248b2
-	xref	_FUN_248f4
+	xref	_ConfusionEffect
 	xref	_FUN_24b36
 	xref	_FUN_24b4e
 	xref	_FUN_24b80
@@ -53,7 +53,7 @@
 	xref	_FUN_24f34
 	xref	_FUN_24f36
 	xref	_FUN_24f7c
-	xref	_FUN_24fa8
+	xref	_PetrifyingGaze
 	xref	_FUN_25160
 	xref	_FUN_251be
 	xref	_FUN_251c8
@@ -63,16 +63,16 @@
 	xref	_FUN_2535a
 	xref	_FUN_253be
 	xref	_FUN_25402
-	xref	_FUN_25442
+	xref	_IntellectDrain
 	xref	_FUN_25514
-	xref	_FUN_25554
+	xref	_FeeblemindGaze
 	xref	_FUN_25684
 	xref	_LAB_256b2
 	xref	_FUN_256b4
 	xref	_FUN_256d2
 	xref	_FUN_256e4
 	xref	_FUN_25742
-	xref	_FUN_25756
+	xref	_BerserkEffect
 	xref	_FUN_2584c
 	xref	_FUN_2585a
 	xref	_FUN_25920
@@ -95,13 +95,13 @@
 	xref	_FUN_26174
 	xref	_FUN_261cc
 	xref	_FUN_26224
-	xref	_FUN_26230
+	xref	_CharmEffect
 	xref	_FUN_262f6
 	xref	_FUN_2634e
 	xref	_FUN_2637e
 	xref	_FUN_263b2
 	xref	_FUN_26432
-	xref	_FUN_2646a
+	xref	_ParalyzingGaze
 	xref	_FUN_26624
 	xref	_FUN_26678
 	xref	_FUN_26880
@@ -344,7 +344,7 @@ _FUN_26a40:
 	move.l	a0,_DAT_77770(a4)
 	lea	_FUN_2471a,a0
 	move.l	a0,_DAT_77774(a4)
-	lea	_FUN_24730,a0
+	lea	_CloudCoughing,a0
 	move.l	a0,_DAT_77778(a4)
 	lea	_FUN_24020,a0
 	move.l	a0,_DAT_7777c(a4)
@@ -354,7 +354,7 @@ _FUN_26a40:
 	move.l	a0,_DAT_77784(a4)
 	lea	_FUN_248b2,a0
 	move.l	a0,_DAT_77788(a4)
-	lea	_FUN_248f4,a0
+	lea	_ConfusionEffect,a0
 	move.l	a0,_DAT_7778c(a4)
 	lea	_FUN_24b36,a0
 	move.l	a0,_DAT_77790(a4)
@@ -400,7 +400,7 @@ _FUN_26a40:
 	move.l	a0,_DAT_777e0(a4)
 	lea	_FUN_24f7c,a0
 	move.l	a0,_DAT_777e4(a4)
-	lea	_FUN_24fa8,a0
+	lea	_PetrifyingGaze,a0
 	move.l	a0,_DAT_777e8(a4)
 	lea	_FUN_25160,a0
 	move.l	a0,_DAT_777ec(a4)
@@ -420,11 +420,11 @@ _FUN_26a40:
 	move.l	a0,_DAT_77808(a4)
 	lea	_FUN_25402,a0
 	move.l	a0,_DAT_7780c(a4)
-	lea	_FUN_25442,a0
+	lea	_IntellectDrain,a0
 	move.l	a0,_DAT_77810(a4)
 	lea	_FUN_25514,a0
 	move.l	a0,_DAT_77814(a4)
-	lea	_FUN_25554,a0
+	lea	_FeeblemindGaze,a0
 	move.l	a0,_DAT_77818(a4)
 	lea	_FUN_25684,a0
 	move.l	a0,_DAT_7781c(a4)
@@ -438,7 +438,7 @@ _FUN_26a40:
 	move.l	a0,_DAT_7782c(a4)
 	lea	_FUN_25742,a0
 	move.l	a0,_DAT_77830(a4)
-	lea	_FUN_25756,a0
+	lea	_BerserkEffect,a0
 	move.l	a0,_DAT_77834(a4)
 	lea	_FUN_2584c,a0
 	move.l	a0,_DAT_77838(a4)
@@ -486,7 +486,7 @@ _FUN_26a40:
 	move.l	a0,_DAT_778a4(a4)
 	lea	_FUN_26224,a0
 	move.l	a0,_DAT_778a8(a4)
-	lea	_FUN_26230,a0
+	lea	_CharmEffect,a0
 	move.l	a0,_DAT_778ac(a4)
 	lea	_FUN_262f6,a0
 	move.l	a0,_DAT_778b0(a4)
@@ -500,7 +500,7 @@ _FUN_26a40:
 	move.l	a0,_DAT_778c0(a4)
 	lea	_FUN_26432,a0
 	move.l	a0,_DAT_778c4(a4)
-	lea	_FUN_2646a,a0
+	lea	_ParalyzingGaze,a0
 	move.l	a0,_DAT_778c8(a4)
 	lea	_FUN_26624,a0
 	move.l	a0,_DAT_778cc(a4)

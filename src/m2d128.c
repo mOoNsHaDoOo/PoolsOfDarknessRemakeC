@@ -37,7 +37,7 @@ void FUN_2d460(LONG p1,WORD p2,WORD p3,...)
 
 /*
  * WaitShort   [$2d4f0, original module m2d128]
- * called from: DrainLevels, DropItemToVault, EclAddExperience, EclCall, FUN_17fdc, FUN_21e06, FUN_22822, FUN_2529a ...
+ * called from: CombatantFalls, DealDamage, DrainLevels, DropItemToVault, EclAddExperience, EclCall, FUN_22822, FUN_2529a ...
  */
 void WaitShort(void)
 

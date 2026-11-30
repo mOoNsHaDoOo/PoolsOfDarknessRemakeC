@@ -10,7 +10,7 @@
 	xref	_FUN_46516
 	xref	_FUN_46552
 	xref	_FUN_46588
-	xref	_FUN_46a3e
+	xref	_AffectSpellTargets
 	xref	_FUN_46bea
 	xref	_FUN_46bec
 	xref	_FUN_46c60
@@ -89,7 +89,7 @@
 
 ;----------------------------------------------------------------------
 ; _CastSpell   [$46142]
-; called from: $70692, _BeginCasting, _CampCastMenu, _FUN_13b8e, _FUN_1c188, _FUN_32a52, _FUN_3e76e, _FleeInPanic
+; called from: $70692, _BeginCasting, _CampCastMenu, _FUN_3e76e, _FleeInPanic, _MonsterRayAttack, _PlayerCombatTurn, _UseItemInCombat
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
 _CastSpell:
@@ -203,12 +203,12 @@ _LAB_4623a:
 	bne.w	_LAB_46296
 _LAB_4628a:
 	move.w	#$20,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	addq.w	#2,sp
 	bra.w	_LAB_462a0
 _LAB_46296:
 	move.w	#$13,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	addq.w	#2,sp
 _LAB_462a0:
 	move.l	a2,-(sp)
@@ -269,7 +269,7 @@ _LAB_46314:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	moveq	#0,d0
 	move.b	d2,d0
 	lea	10(sp),sp
@@ -312,7 +312,7 @@ _LAB_46366:
 	move.b	d4,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
 	moveq	#0,d0
 	move.b	d2,d0
 	lea	12(sp),sp
@@ -375,7 +375,7 @@ _LAB_46410:
 _LAB_46432:
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
+	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_46474
@@ -386,7 +386,7 @@ _LAB_46432:
 	move.b	11(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	clr.w	-(sp)
 	clr.w	-(sp)
 	movea.l	64(a2),a0
@@ -394,7 +394,7 @@ _LAB_46432:
 	move.b	11(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	lea	20(sp),sp
 _LAB_46474:
 	move.l	a2,-(sp)
@@ -470,7 +470,7 @@ _LAB_46510:
 
 ;----------------------------------------------------------------------
 ; _FUN_46614   [$46614]
-; called from: _FUN_428b6, _FUN_42c7c, _FUN_43dc4, _FUN_44370, _FUN_4482c
+; called from: _BreathPoison, _FUN_42c7c, _FUN_43dc4, _FUN_44370, _SpellFear
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _FUN_46614:
@@ -613,7 +613,7 @@ _LAB_46756:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70480(a4)                     ; far call -> _FUN_37798
+	jsr	_ALV_70480(a4)                     ; far call -> _LineOfSight
 	pea	-28(a5)
 	move.b	15(a5),d0
 	ext.w	d0
@@ -651,7 +651,7 @@ _LAB_467da:
 	pea	-111(a5)
 	move.w	-12(a5),-(sp)
 	move.w	-14(a5),-(sp)
-	jsr	_ALV_70714(a4)                     ; far call -> _FUN_48eda
+	jsr	_ALV_70714(a4)                     ; far call -> _CombatMapCell
 	tst.b	-111(a5)
 	lea	12(sp),sp
 	bls.w	_LAB_46856
@@ -783,7 +783,7 @@ _LAB_4696a:
 	move.b	13(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
+	jsr	_ALV_7048c(a4)                     ; far call -> _FindInArea
 	move.b	#1,_DAT_757a2(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_469c0
@@ -848,7 +848,7 @@ _LAB_46a36:
 	unlk	a5
 	rts
 
-; _FUN_46a3e [$46a3e-$46bea] is implemented in C (src/)
+; _AffectSpellTargets [$46a3e-$46bea] is implemented in C (src/)
 
 ; _FUN_46bea [$46bea-$46bec] is implemented in C (src/)
 

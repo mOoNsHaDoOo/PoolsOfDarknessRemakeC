@@ -20,7 +20,7 @@ void FUN_42722(void)
   ULONG uVar2;
   Player *local_8;
   
-  FUN_46a3e(0,(LONG)LAB_4278c /* "is charmed" */);
+  AffectSpellTargets(0,(LONG)LAB_4278c /* "is charmed" */);
   for (uVar2 = 1; (UBYTE)uVar2 <= DAT_76c52; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
     cVar1 = FindEffect(*(Player **)(&DAT_757ee + uVar2 * 4),0xb,(UBYTE *)&local_8);
     if (cVar1 != '\0') {

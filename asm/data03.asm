@@ -61,9 +61,9 @@
 	xref	_FUN_374da
 	xref	_FUN_37608
 	xref	_FUN_3766e
-	xref	_FUN_37798
+	xref	_LineOfSight
 	xref	_FUN_378f4
-	xref	_FUN_37bd4
+	xref	_FindInArea
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
 	xref	_FUN_38160
@@ -101,7 +101,7 @@
 	xref	_DoMoveForward
 	xref	_FUN_3cfc4
 	xref	_FUN_3d068
-	xref	_FUN_3d07a
+	xref	_AbsByte
 	xref	_FUN_3d098
 	xref	_IntToText
 	xref	_FUN_3d0d0
@@ -136,11 +136,11 @@ _ALV_70474:
 _ALV_7047a:
 	jmp	_FUN_3766e
 _ALV_70480:
-	jmp	_FUN_37798
+	jmp	_LineOfSight
 _ALV_70486:
 	jmp	_FUN_378f4
 _ALV_7048c:
-	jmp	_FUN_37bd4
+	jmp	_FindInArea
 _ALV_70492:
 	jmp	_MenuAddEntry
 _ALV_70498:
@@ -216,7 +216,7 @@ _ALV_70564:
 _ALV_7056a:
 	jmp	_FUN_3d068
 _ALV_70570:
-	jmp	_FUN_3d07a
+	jmp	_AbsByte
 _ALV_70576:
 	jmp	_FUN_3d098
 _ALV_7057c:

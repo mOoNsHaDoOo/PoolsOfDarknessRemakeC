@@ -43,10 +43,10 @@ void FUN_25402(void)
 }
 
 /*
- * FUN_25442   [$25442, original module m253be]
+ * IntellectDrain   [$25442, original module m253be]
  * called from: FUN_26a40
  */
-void FUN_25442(Player *p1,WORD p2,WORD p3,WORD p4)
+void IntellectDrain(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UWORD uVar1;

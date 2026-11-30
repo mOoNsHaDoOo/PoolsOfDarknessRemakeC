@@ -35,7 +35,7 @@ void FUN_43768(void)
     }
     if (*(UBYTE *)(*(LONG *)(&DAT_757ee + uVar2 * 4) + 0x5f) == CurrentPlayer->combat_side) {
       if (GameMode == 5) {
-        cVar1 = FUN_2a8a8(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
+        cVar1 = CombatantsNear(*(Player **)(&DAT_757ee + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_437b8;
       }
     }

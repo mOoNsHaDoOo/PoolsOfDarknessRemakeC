@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG CloudList;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_71dc7;
-extern volatile LONG DAT_75b8e;
 extern volatile UWORD DAT_75b92;
 extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_768f6;
@@ -51,7 +51,7 @@ BYTE FUN_23b9e(Player *p1,WORD p2,WORD p3)
 
 /*
  * FUN_23c32   [$23c32, original module m23b9e]
- * called from: FUN_4417a
+ * called from: SpellSummon
  */
 BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
 
@@ -65,7 +65,7 @@ BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
   cVar2 = CombatantY(p1);
   p3_00 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
-  cVar2 = FUN_49ace(p1,(WORD)cVar2,p3_00,p4);
+  cVar2 = PlaceCombatant(p1,(WORD)cVar2,p3_00,p4);
   if (cVar2 == '\0') {
     cVar2 = '\0';
   }
@@ -76,11 +76,11 @@ BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
     uVar1 = DAT_75e25;
     if (GameMode == 5) {
       DAT_75e25 = 1;
-      FUN_49ca4(p1,3,0);
+      SetCombatantFrame(p1,3,0);
     }
     DAT_75e25 = uVar1;
-    FUN_2a510(p1,1,(UBYTE *)p3);
-    FUN_2a872();
+    ShowCombatHit(p1,1,(UBYTE *)p3);
+    CountCombatSides();
     cVar2 = 1;
   }
   return cVar2;
@@ -88,7 +88,7 @@ BYTE FUN_23c32(Player *p1,WORD p2,LONG p3)
 
 /*
  * FUN_23cbe   [$23cbe, original module m23b9e]
- * called from: FUN_23d4a
+ * called from: AgeClouds
  */
 void FUN_23cbe(void)
 
@@ -96,7 +96,7 @@ void FUN_23cbe(void)
   UWORD uVar1;
   LONG lVar2;
   
-  for (lVar2 = DAT_75b8e; lVar2 != 0; lVar2 = *(LONG *)(lVar2 + 4)) {
+  for (lVar2 = CloudList; lVar2 != 0; lVar2 = *(LONG *)(lVar2 + 4)) {
     for (uVar1 = 1; (UBYTE)uVar1 < 10; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
       if (*(BYTE *)(lVar2 + 0x12 + (LONG)(WORD)uVar1) != '\0') {
         *(UBYTE *)
@@ -112,10 +112,10 @@ void FUN_23cbe(void)
 }
 
 /*
- * FUN_23d4a   [$23d4a, original module m23b9e]
+ * AgeClouds   [$23d4a, original module m23b9e]
  * called from: FUN_14190, FUN_415ce
  */
-void FUN_23d4a(WORD p1)
+void AgeClouds(WORD p1)
 
 {
   LONG lVar1;
@@ -130,7 +130,7 @@ void FUN_23d4a(WORD p1)
   
   bVar4 = false;
   lVar7 = 0;
-  p1_00 = DAT_75b8e;
+  p1_00 = CloudList;
   while (p1_00 != 0) {
     lVar1 = *(LONG *)(p1_00 + 4);
     if ((BYTE)p1 == '\0') {
@@ -170,7 +170,7 @@ void FUN_23d4a(WORD p1)
       }
       bVar4 = true;
       if (lVar7 == 0) {
-        DAT_75b8e = lVar1;
+        CloudList = lVar1;
       }
       else {
         *(LONG *)(lVar7 + 4) = lVar1;

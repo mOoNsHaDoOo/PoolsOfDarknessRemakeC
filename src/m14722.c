@@ -15,7 +15,7 @@ extern volatile UBYTE MenuEntries;
 
 /*
  * FUN_14722   [$14722, original module m14722]
- * called from: FUN_13b8e
+ * called from: PlayerCombatTurn
  */
 void FUN_14722(void)
 

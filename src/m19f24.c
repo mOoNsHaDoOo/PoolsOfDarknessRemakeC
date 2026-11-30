@@ -20,10 +20,10 @@ extern volatile UBYTE MenuEntries;
 extern Player * volatile PartyList;
 
 /*
- * FUN_19fd4   [$19fd4, original module m19f24]
- * called from: FUN_1930c
+ * ShowMissileAttack   [$19fd4, original module m19f24]
+ * called from: AttackTarget
  */
-void FUN_19fd4(Player *p1,Player *p2,UBYTE *p3)
+void ShowMissileAttack(Player *p1,Player *p2,Player *p3)
 
 {
   UBYTE bVar1;
@@ -34,13 +34,13 @@ void FUN_19fd4(Player *p1,Player *p2,UBYTE *p3)
   WORD p5;
   WORD p6;
   
-  bVar1 = FUN_4a02a(p1,p2);
+  bVar1 = DirectionToward(p1,p2);
   p5 = 1;
   p6 = 10;
-  cVar2 = p3[0x2e];
+  cVar2 = *(BYTE *)((LONG)p3->readied + 0x22);
   if ((cVar2 == 2) || (cVar2 == 3)) {
 L_1a01a:
-    FUN_29dd6(0x12);
+    LoadMissileFrames(0x12);
     p5 = 4;
     p6 = 0x32;
     FUN_3faf0(10);
@@ -82,13 +82,13 @@ L_1a0f0:
   cVar2 = CombatantY(p1);
   p2_00 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
-  FUN_29e70((WORD)cVar2,p2_00,p3_00,p4,p5,p6);
+  AnimateMissile((WORD)cVar2,p2_00,p3_00,p4,p5,p6);
   return;
 }
 
 /*
  * FUN_1a13a   [$1a13a, original module m19f24]
- * called from: FUN_14190, FUN_16506
+ * called from: FUN_14190, StartCombat
  */
 void FUN_1a13a(void)
 
@@ -125,7 +125,7 @@ BYTE FUN_1a1f4(Player *p1,Player *p2)
   BYTE cVar3;
   
   uVar1 = DAT_757c6;
-  bVar2 = FUN_2a854(p2);
+  bVar2 = IsPartySide(p2);
   if ((bVar2 == p1->combat_side) || (p1->auto_control != 0)) {
     cVar3 = 1;
   }
@@ -138,7 +138,7 @@ BYTE FUN_1a1f4(Player *p1,Player *p2)
       cVar3 = 1;
       DAT_76d45 = 1;
       GameVars->unk_036 = 1;
-      FUN_2a872();
+      CountCombatSides();
     }
   }
   DAT_757c6 = uVar1;
@@ -147,7 +147,7 @@ BYTE FUN_1a1f4(Player *p1,Player *p2)
 
 /*
  * FUN_1a252   [$1a252, original module m19f24]
- * called from: FUN_1ad2a
+ * called from: AimCursor
  */
 BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WORD p9)
 
@@ -172,7 +172,7 @@ BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WOR
   cVar3 = CombatantY(p1);
   p2_00 = (WORD)cVar3;
   cVar3 = CombatantX(p1);
-  FUN_37798((WORD)cVar3,p2_00,p3_00,lVar2,(UBYTE *)p5_00);
+  LineOfSight((WORD)cVar3,p2_00,p3_00,lVar2,(UBYTE *)p5_00);
   *(UBYTE *)(Combatants + 8) = uVar1;
   (*(UWORD *)((UBYTE *)frame_ + 2)) = (*(UWORD *)((UBYTE *)frame_ + 2)) >> 1;
   if ((BYTE)p4 != '\0') {
@@ -199,8 +199,8 @@ BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WOR
           else {
             cVar3 = FUN_2b132(p1,((UBYTE *)((UBYTE *)frame_ + 4)));
             if ((cVar3 != '\0') &&
-               ((cVar3 = FUN_2a8a8(p1,1,0), cVar3 == '\0' || (cVar3 = FUN_2b0e6(p1), cVar3 != '\0'))
-               )) {
+               ((cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0' ||
+                (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')))) {
               MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
             }
           }
@@ -213,7 +213,7 @@ BYTE FUN_1a252(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WOR
     p1_00 = (UWORD)(UBYTE)(bVar4 + 1);
   }
   if (p2 != (Player *)0x0) {
-    FUN_49ca4(p2,3,1);
+    SetCombatantFrame(p2,3,1);
     DAT_75e26 = 1;
     FUN_29122(p2);
   }

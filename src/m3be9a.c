@@ -65,8 +65,9 @@ void FUN_3be9a(void)
     (*(Player * *)((UBYTE *)frame_ + 60)) = (*(Player * *)((UBYTE *)frame_ + 64));
     (*(Player * *)((UBYTE *)frame_ + 56)) = (*(Player * *)((UBYTE *)frame_ + 64));
     MenuInitEntries(1);
-    cVar4 = FUN_39b60((LONG)DAT_732d2,DAT_734e6,2,2,0x12,8,(*(Player * *)((UBYTE *)frame_ + 64)),1,0,
-                      &(*(UBYTE *)((UBYTE *)frame_ + 3)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 60)));
+    cVar4 = FUN_39b60((LONG)DAT_732d2,DAT_734e6,2,2,0x12,8,
+                      (UBYTE *)(*(Player * *)((UBYTE *)frame_ + 64)),1,0,&(*(UBYTE *)((UBYTE *)frame_ + 3)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),
+                      (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 60)));
     if ((((*(Player * *)((UBYTE *)frame_ + 60)) == (Player *)0x0) || (cVar4 == 1)) ||
        ((DAT_757c6 != '\0' && (cVar4 == 0x1b)))) {
       bVar1 = true;

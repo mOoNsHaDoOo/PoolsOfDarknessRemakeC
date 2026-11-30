@@ -8,7 +8,7 @@
 	xdef	_FUN_14d4e
 	xdef	_FUN_1502c
 	xdef	_FUN_15128
-	xref	_FUN_14848
+	xref	_CombatQuick
 	xref	_FUN_14880
 	xref	_OutsideArea
 	xref	_FUN_14994
@@ -20,7 +20,7 @@
 	xref	_FUN_15468
 	xref	_FUN_15624
 	xref	_FUN_15792
-	xref	_FUN_157c4
+	xref	_LoadCombatBackdrop
 	xref	_ALV_70126
 	xref	_DAT_70d21
 	xref	_GameVars
@@ -32,7 +32,7 @@
 
 	section	text,code
 
-; _FUN_14848 [$14848-$14880] is implemented in C (src/)
+; _CombatQuick [$14848-$14880] is implemented in C (src/)
 
 ; _FUN_14880 [$14880-$1490e] is implemented in C (src/)
 
@@ -772,6 +772,6 @@ _LAB_152c2:
 
 ; _FUN_15792 [$15792-$157c4] is implemented in C (src/)
 
-; _FUN_157c4 [$157c4-$1585a] is implemented in C (src/)
+; _LoadCombatBackdrop [$157c4-$1585a] is implemented in C (src/)
 
 	end

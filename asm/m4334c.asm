@@ -96,7 +96,7 @@ _LAB_43404:
 	move.w	#$64,_DAT_76ad0(a4)
 	pea	-4(a5)
 	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	movea.l	-4(a5),a0
 	moveq	#0,d0
 	move.b	198(a0),d0
@@ -113,7 +113,7 @@ _LAB_43404:
 	pea	_LAB_43476(pc)
 	move.w	#6,-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	lea	10(sp),sp
 	bra.w	_LAB_43464
 _LAB_43456:

@@ -25,7 +25,7 @@ extern __far UBYTE LAB_3da1f;
 
 /*
  * FUN_3d4be   [$3d4be, original module m3d4be]
- * called from: FUN_142c4, FUN_15ad0, FUN_169ca, FUN_183e0, FUN_18afe, FUN_2b99a, PrintItemName
+ * called from: AiStepDirection, CombatMove, CombatStep, FUN_15ad0, FUN_18afe, FUN_2b99a, PrintItemName
  */
 BYTE FUN_3d4be(WORD p1)
 
@@ -35,7 +35,7 @@ BYTE FUN_3d4be(WORD p1)
 
 /*
  * FUN_3d4ca   [$3d4ca, original module m3d4be]
- * called from: EclProtection, EclTreasure, FUN_1930c, FUN_1c62c, FUN_20054, FUN_20e64, FUN_21fee, FUN_29b3c ...
+ * called from: AttackTarget, CombatantsNear, EclProtection, EclTreasure, EffectEventCheck, FUN_1c62c, FUN_20054, FUN_20e64 ...
  */
 void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
 

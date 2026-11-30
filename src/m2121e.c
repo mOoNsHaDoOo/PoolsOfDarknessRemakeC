@@ -85,7 +85,7 @@ void FUN_21312(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p8,
   FUN_21160(auStack_60,auStack_2d,(LONG)&uStack_61);
   MenuInitEntries(0);
   FUN_39b60(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
-            (Player *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
+            p7->name,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
   return;
 }
 
@@ -259,7 +259,7 @@ void ShowDamage(WORD p1,Player *p2)
     }
     DAT_7759f = 0x26;
     PrintTextBox(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
-    FUN_2a704(p2,p1);
+    UpdateDyingStatus(p2,p1);
     ClearTextArea(0x11,1,0x26,0xf);
     FUN_28e32(CurrentPlayer);
   }

@@ -6,11 +6,11 @@
 
 	xdef	_FUN_2a994
 	xdef	_LAB_2aac8
-	xref	_FUN_2a854
-	xref	_FUN_2a872
-	xref	_FUN_2a8a8
+	xref	_IsPartySide
+	xref	_CountCombatSides
+	xref	_CombatantsNear
 	xref	_ResetCombatTurn
-	xref	_FUN_2aa90
+	xref	_CombatGuard
 	xref	_ALV_7048c
 	xref	_ALV_705a6
 	xref	_ALV_70738
@@ -22,15 +22,15 @@
 
 	section	text,code
 
-; _FUN_2a854 [$2a854-$2a872] is implemented in C (src/)
+; _IsPartySide [$2a854-$2a872] is implemented in C (src/)
 
-; _FUN_2a872 [$2a872-$2a8a8] is implemented in C (src/)
+; _CountCombatSides [$2a872-$2a8a8] is implemented in C (src/)
 
-; _FUN_2a8a8 [$2a8a8-$2a994] is implemented in C (src/)
+; _CombatantsNear [$2a8a8-$2a994] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2a994   [$2a994]
-; called from: $70272, _FUN_16f84, _FUN_19596, _FUN_19f24, _FUN_1a40a, _FUN_1c188, _FUN_1c4d2, _FUN_24c12 ...
+; called from: $70272, _CombatSweep, _FUN_19596, _FUN_19f24, _FUN_1a40a, _FUN_24c12, _FUN_259e8, _FUN_261cc ...
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_2a994:
@@ -62,7 +62,7 @@ _FUN_2a994:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7048c(a4)                     ; far call -> _FUN_37bd4
+	jsr	_ALV_7048c(a4)                     ; far call -> _FindInArea
 	movea.l	_Combatants(a4),a0
 	clr.b	8(a0)
 	moveq	#1,d2
@@ -106,7 +106,7 @@ _LAB_2aa26:
 
 ; _ResetCombatTurn [$2aa5e-$2aa90] is implemented in C (src/)
 
-; _FUN_2aa90 [$2aa90-$2aac8] is implemented in C (src/)
+; _CombatGuard [$2aa90-$2aac8] is implemented in C (src/)
 _LAB_2aac8:
 	dc.b	'Guarding',0
 	dc.b	$00

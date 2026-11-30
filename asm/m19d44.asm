@@ -16,7 +16,7 @@
 	xref	_ALV_70762
 	xref	_SpellTable
 	xref	_CurrentPlayer
-	xref	_DAT_75cfc
+	xref	_TurnOrder
 	xref	_DAT_75e20
 	xref	_DAT_75e25
 	xref	_DAT_75e26
@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _BeginCasting   [$19d44]
-; called from: _FUN_13b8e, _FUN_168b6
+; called from: _AiTryCast, _PlayerCombatTurn
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
 _BeginCasting:
@@ -64,13 +64,13 @@ _LAB_19d88:
 _LAB_19da8:
 	tst.b	d6
 	bne.w	_LAB_19dd4
-	jsr	_ALV_70294(a4)                     ; far call -> _FUN_2aef2
+	jsr	_ALV_70294(a4)                     ; far call -> _CenterViewOnCursor
 	move.b	#1,_DAT_75e25(a4)
 	move.b	#1,_DAT_75e26(a4)
 	move.w	#1,-(sp)
 	move.w	#3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70762(a4)                     ; far call -> _FUN_49ca4
+	jsr	_ALV_70762(a4)                     ; far call -> _SetCombatantFrame
 	move.l	a2,-(sp)
 	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
 	lea	12(sp),sp
@@ -135,7 +135,7 @@ _LAB_19e66:
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	movea.l	0(a0,d0.l),a3
 _LAB_19e7c:
 	move.l	a3,d0
@@ -160,7 +160,7 @@ _LAB_19eb8:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	move.l	a3,0(a0,d0.l)
 	addq.b	#1,d2
 	moveq	#0,d0
@@ -168,14 +168,14 @@ _LAB_19eb8:
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	movea.l	0(a0,d0.l),a3
 	bra.w	_LAB_19e7c
 _LAB_19edc:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	move.l	a2,0(a0,d0.l)
 	moveq	#0,d0
 	move.b	_DAT_75e20(a4),d0

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_40c3a
-	xref	_FUN_46a3e
+	xref	_AffectSpellTargets
 	xref	_DAT_758e2
 	xref	_DAT_76c52
 
@@ -55,7 +55,7 @@ _LAB_40c78:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46a3e
+	jsr	_AffectSpellTargets
 	addq.w	#6,sp
 	movem.l	(sp)+,d2
 	rts

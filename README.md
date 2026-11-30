@@ -70,13 +70,17 @@ Stato dei nomi: `Player` ha 382 byte su 404 con un nome, `Item` 68 su 70,
 `SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
 oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). Circa 310 funzioni del gioco hanno un
+`Gadget` (elementi dell'interfaccia). Circa 400 funzioni del gioco hanno un
 nome: l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
 `TrainCharacter`, `CastSpell`, ...), l'interfaccia (`PrintAt`, `ChooseMenu`,
 `AskYesNo`, ...), la grafica (blitter, bitplane, palette, clipping, immagini
-compresse, gadget dell'interfaccia, puntatore del mouse), la mappa e la vista
+compresse, gadget dell'interfaccia, puntatore del mouse), il combattimento (`CombatMainLoop`,
+`BuildTurnOrder`, `PlayerCombatTurn`, `MonsterTurn`, `AiPickTarget`,
+`AttackTarget`, `ResolveAttack`, `RecordAttack`, `LineOfSight`,
+`FindInArea`, la mappa di combattimento, gli effetti e gli attacchi speciali
+dei mostri), la mappa e la vista
 3D (`Draw3DView`, `MoveForward`, `WallType`, `SquareFlags`, `LoadWallSet`,
 `DrawOverheadMap`, ...) e il sistema (display, timer, file, tastiera,
 console, audio). I nomi stanno in

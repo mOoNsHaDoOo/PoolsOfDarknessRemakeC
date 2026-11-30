@@ -6,7 +6,7 @@
 
 	xdef	_LAB_1418e
 	xdef	_FUN_14190
-	xref	_FUN_13f6c
+	xref	_BuildCombatMenu
 	xref	_FUN_1a13a
 	xref	_ALV_70024
 	xref	_ALV_70108
@@ -28,13 +28,13 @@
 
 	section	text,code
 
-; _FUN_13f6c [$13f6c-$1418e] is implemented in C (src/)
+; _BuildCombatMenu [$13f6c-$1418e] is implemented in C (src/)
 _LAB_1418e:
 	dc.b	$00,$00
 
 ;----------------------------------------------------------------------
 ; _FUN_14190   [$14190]
-; called from: _FUN_138e2
+; called from: _CombatMainLoop
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_14190:
@@ -45,7 +45,7 @@ _FUN_14190:
 	move.w	#1,-(sp)
 	jsr	_ALV_70024(a4)                     ; far call -> _FUN_129f6
 	clr.w	-(sp)
-	jsr	_ALV_70174(a4)                     ; far call -> _FUN_23d4a
+	jsr	_ALV_70174(a4)                     ; far call -> _AgeClouds
 	addq.b	#1,_DAT_75e21(a4)
 	jsr	_FUN_1a13a
 	move.l	_PartyList(a4),-4(a5)
@@ -56,7 +56,7 @@ _LAB_141c0:
 	beq.w	_LAB_14226
 	pea	-4(a5)
 	move.w	#$13,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	move.l	-4(a5),-(sp)
@@ -90,7 +90,7 @@ _LAB_14226:
 	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_1423c:
-	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
+	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
 	movea.l	_Combatants(a4),a0
@@ -101,7 +101,7 @@ _LAB_1423c:
 	movea.w	2(a0),a0
 	addq.w	#3,a0
 	move.w	a0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	tst.b	_DAT_75cf2(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_1427c

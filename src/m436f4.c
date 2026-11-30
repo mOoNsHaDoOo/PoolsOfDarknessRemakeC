@@ -23,11 +23,11 @@ void FUN_436f4(void)
   DAT_76ad2 = 0x40;
   local_8 = DAT_757f2;
   DAT_76ad0 = 0xff;
-  FUN_22176(9,(UBYTE *)&local_8);
+  TriggerEvent(9,(UBYTE *)&local_8);
   if (DAT_76ad0 != 0) {
     cVar1 = SavingThrow(local_8,4,0);
     if (cVar1 == '\0') {
-      FUN_21e06(local_8,7,(LONG)LAB_43754 /* "is turned to stone" */);
+      KnockOut(local_8,7,(LONG)LAB_43754 /* "is turned to stone" */);
     }
   }
   return;

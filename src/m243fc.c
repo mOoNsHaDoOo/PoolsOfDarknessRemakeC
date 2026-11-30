@@ -21,7 +21,7 @@ void FUN_243fc(Player *p1,WORD p2,WORD p3,WORD p4)
   if ((BYTE)p4 == '\0') {
     cVar1 = FindEffect(p1,0x37,auStack_8);
     if (cVar1 != '\0') {
-      FUN_21e06(p1,6,(LONG)LAB_24458 /* "dies from poison" */);
+      KnockOut(p1,6,(LONG)LAB_24458 /* "dies from poison" */);
     }
     DAT_75b10 = 1;
     RemoveEffect(p1,0xf,(Player *)0x0);

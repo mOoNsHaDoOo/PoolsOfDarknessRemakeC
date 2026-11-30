@@ -48,24 +48,24 @@
 	xdef	_ALV_7085e
 	xdef	_ALV_70864
 	xdef	_ALV_7086a
-	xref	_FUN_48cbc
-	xref	_FUN_48daa
-	xref	_FUN_48eda
-	xref	_FUN_48f3e
-	xref	_FUN_490b4
-	xref	_FUN_490e4
-	xref	_FUN_49334
-	xref	_FUN_49488
+	xref	_RedrawCombatCell
+	xref	_RebuildOccupancy
+	xref	_CombatMapCell
+	xref	_DrawCombatCellAt
+	xref	_InView
+	xref	_CombatantVisible
+	xref	_CenterView
+	xref	_CenterOnCombatant
 	xref	_CombatantX
 	xref	_CombatantY
 	xref	_CombatantSize
 	xref	_CombatantIndex
 	xref	_FUN_4964e
-	xref	_FUN_497c4
-	xref	_FUN_49ace
-	xref	_FUN_49ca4
+	xref	_CombatantFalls
+	xref	_PlaceCombatant
+	xref	_SetCombatantFrame
 	xref	_FUN_49d3a
-	xref	_FUN_4a02a
+	xref	_DirectionToward
 	xref	_FUN_4ab7c
 	xref	_AllocViewMemory
 	xref	_SetSkyGround
@@ -111,21 +111,21 @@
 
 	section	__MERGED,data
 _ALV_70708:
-	jmp	_FUN_48cbc
+	jmp	_RedrawCombatCell
 _ALV_7070e:
-	jmp	_FUN_48daa
+	jmp	_RebuildOccupancy
 _ALV_70714:
-	jmp	_FUN_48eda
+	jmp	_CombatMapCell
 _ALV_7071a:
-	jmp	_FUN_48f3e
+	jmp	_DrawCombatCellAt
 _ALV_70720:
-	jmp	_FUN_490b4
+	jmp	_InView
 _ALV_70726:
-	jmp	_FUN_490e4
+	jmp	_CombatantVisible
 _ALV_7072c:
-	jmp	_FUN_49334
+	jmp	_CenterView
 _ALV_70732:
-	jmp	_FUN_49488
+	jmp	_CenterOnCombatant
 _ALV_70738:
 	jmp	_CombatantX
 _ALV_7073e:
@@ -137,15 +137,15 @@ _ALV_7074a:
 _ALV_70750:
 	jmp	_FUN_4964e
 _ALV_70756:
-	jmp	_FUN_497c4
+	jmp	_CombatantFalls
 _ALV_7075c:
-	jmp	_FUN_49ace
+	jmp	_PlaceCombatant
 _ALV_70762:
-	jmp	_FUN_49ca4
+	jmp	_SetCombatantFrame
 _ALV_70768:
 	jmp	_FUN_49d3a
 _ALV_7076e:
-	jmp	_FUN_4a02a
+	jmp	_DirectionToward
 _ALV_70774:
 	jmp	_FUN_4ab7c
 _ALV_7077a:

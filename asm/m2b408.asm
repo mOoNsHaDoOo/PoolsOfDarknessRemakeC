@@ -105,7 +105,7 @@ _FUN_2b6c6:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_76c50(a4),d3
 	move.b	_DAT_76c51(a4),d4
 	moveq	#0,d0
@@ -287,7 +287,7 @@ _LAB_2b8c2:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	addq.w	#8,sp
 	movem.l	(sp)+,d2-d7
 	unlk	a5

@@ -25,10 +25,10 @@ BYTE FUN_48914(void)
 }
 
 /*
- * FUN_48b0e   [$48b0e, original module m4890a_1]
- * called from: FUN_49334
+ * RedrawGroundAt   [$48b0e, original module m4890a_1]
+ * called from: CenterView
  */
-void FUN_48b0e(WORD p1,WORD p2)
+void RedrawGroundAt(WORD p1,WORD p2)
 
 {
     LONG frame_[6];   /* original stack frame: uStack_8=-$8, local_7=-$7, local_6=-$6, local_5=-$5 */
@@ -40,28 +40,28 @@ void FUN_48b0e(WORD p1,WORD p2)
   
   cVar1 = (BYTE)p1 - (BYTE)*(UWORD *)(Combatants + 2);
   cVar2 = (BYTE)p2 - (BYTE)*(UWORD *)(Combatants + 4);
-  FUN_49d22();
+  ClipCombatView();
   for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
-    cVar3 = FUN_48a38((UWORD)*(UBYTE *)(Combatants + 7),p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+    cVar3 = ShapeCell((UWORD)*(UBYTE *)(Combatants + 7),p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
     if (cVar3 != '\0') {
-      cVar3 = FUN_490b4((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2);
+      cVar3 = InView((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2);
       if (cVar3 != '\0') {
-        FUN_4a078((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2,(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)(BYTE)p1,
-                  (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)p2);
+        DrawCombatCell((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2,
+                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)(BYTE)p1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)p2);
         if (*(BYTE *)(Combatants + 6) != '\0') {
-          FUN_46f32((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2,0,0,0x1e);
+          DrawCombatIcon((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar1,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar2,0,0,0x1e);
         }
       }
     }
   }
-  FUN_48eda((WORD)(BYTE)p1,(WORD)(BYTE)p2,&(*(UBYTE *)((UBYTE *)frame_ + 1)),&(*(UBYTE *)((UBYTE *)frame_ + 0)));
+  CombatMapCell((WORD)(BYTE)p1,(WORD)(BYTE)p2,&(*(UBYTE *)((UBYTE *)frame_ + 1)),&(*(UBYTE *)((UBYTE *)frame_ + 0)));
   if ((*(UBYTE *)((UBYTE *)frame_ + 1)) != 0) {
-    cVar1 = FUN_490e4((Player *)(&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))],0);
+    cVar1 = CombatantVisible((Player *)(&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))],0);
     if (cVar1 != '\0') {
-      FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)) + 3),
-                (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1))],
-                (UWORD)*(UBYTE *)(*(LONG *)((&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0x40) + 0xb),0,
-                (UWORD)*(UBYTE *)((&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0xbd));
+      DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)) + 3),
+                     (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1))],
+                     (UWORD)*(UBYTE *)(*(LONG *)((&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0x40) + 0xb),0,
+                     (UWORD)*(UBYTE *)((&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0xbd));
     }
   }
   ResetClipRect();
@@ -69,10 +69,10 @@ void FUN_48b0e(WORD p1,WORD p2)
 }
 
 /*
- * FUN_49334   [$49334, original module m4890a_1]
- * called from: FUN_14190, FUN_142c4, FUN_16f84, FUN_18334, FUN_183e0, FUN_1a40a, FUN_1a518, FUN_1ad2a ...
+ * CenterView   [$49334, original module m4890a_1]
+ * called from: AimCursor, AnimateMissile, CenterOnCombatant, CenterViewOnCursor, CombatMove, CombatStep, CombatantFalls, FUN_14190 ...
  */
-void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
+void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   Player *p1_00;
@@ -85,26 +85,25 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
   FUN_2c53c(1);
   cVar3 = (&DirDX)[(WORD)(p4 & 0xff)] + (BYTE)p1;
   cVar4 = (&DirDY)[(WORD)(p4 & 0xff)] + (BYTE)p2;
-  cVar2 = FUN_491c0((WORD)cVar3,(WORD)cVar4,p3 & 0xff);
+  cVar2 = ScrollViewTo((WORD)cVar3,(WORD)cVar4,p3 & 0xff);
   if (cVar2 != '\0') {
-    FUN_49d22();
+    ClipCombatView();
     for (uVar5 = 1; (UBYTE)uVar5 <= CombatantCount; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
       p1_00 = (Player *)(&Combatants)[uVar5];
       if (((p1_00 != (Player *)0x0) && (p1_00->active != 0)) &&
          (iVar1 = (WORD)uVar5, (&DAT_762a1)[(LONG)iVar1 * 6] != '\0')) {
-        cVar2 = FUN_490e4(p1_00,0);
+        cVar2 = CombatantVisible(p1_00,0);
         if (cVar2 != '\0') {
-          FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)iVar1 + 3),
-                    (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)p1_00->turn->facing,0,
-                    (UWORD)p1_00->icon_slot);
+          DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)iVar1 + 3),
+                         (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)p1_00->turn->facing,0,
+                         (UWORD)p1_00->icon_slot);
         }
       }
     }
     ResetClipRect();
   }
-  FUN_48cbc((WORD)(BYTE)p1,(WORD)(BYTE)p2);
-  cVar2 = FUN_490b4((WORD)cVar3 - *(WORD *)(Combatants + 2),(WORD)cVar4 - *(WORD *)(Combatants + 4))
-  ;
+  RedrawCombatCell((WORD)(BYTE)p1,(WORD)(BYTE)p2);
+  cVar2 = InView((WORD)cVar3 - *(WORD *)(Combatants + 2),(WORD)cVar4 - *(WORD *)(Combatants + 4));
   if (cVar2 == '\0') {
     if ('1' < cVar3) {
       cVar3 = '1';
@@ -119,14 +118,14 @@ void FUN_49334(WORD p1,WORD p2,WORD p3,WORD p4)
       cVar4 = '\0';
     }
   }
-  FUN_48b0e((WORD)cVar3,(WORD)cVar4);
+  RedrawGroundAt((WORD)cVar3,(WORD)cVar4);
   FUN_2c5e8();
   return;
 }
 
 /*
  * CombatantIndex   [$49610, original module m4890a_1]
- * called from: CombatantSize, CombatantX, CombatantY, FUN_142c4, FUN_183e0, FUN_185cc, FUN_1b3b4, FUN_1c4d2 ...
+ * called from: CenterOnCombatant, CombatAttacks, CombatMove, CombatStep, CombatSweep, CombatantFalls, CombatantSize, CombatantVisible ...
  */
 BYTE CombatantIndex(Player *p1)
 

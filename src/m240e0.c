@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG ActionTarget;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71ffc;
 extern volatile BYTE DAT_758e2;
@@ -13,21 +14,7 @@ extern volatile UBYTE DAT_76961;
 extern volatile UWORD DAT_76ad0;
 extern volatile UBYTE DAT_76ad2;
 extern volatile BYTE DAT_77902;
-extern volatile LONG DAT_77918;
 extern __far BYTE LAB_243f6[];
-
-/*
- * FUN_240e0   [$240e0, original module m240e0]
- * called from: FUN_26a40
- */
-void FUN_240e0(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
-
-{
-  if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 1) != 0)) {
-    DAT_76952 = DAT_76952 + -7;
-  }
-  return;
-}
 
 /*
  * FUN_240fc   [$240fc, original module m240e0]
@@ -50,8 +37,8 @@ void FUN_2410e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
-     (DAT_77918 = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
-     (*(UBYTE *)(DAT_77918 + 0xc6) & 4) != 0)) {
+     (ActionTarget = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
+     (*(UBYTE *)(ActionTarget + 0xc6) & 4) != 0)) {
     DAT_76952++;
   }
   return;
@@ -106,7 +93,7 @@ void FUN_241d0(UBYTE *p1,UBYTE *p2,WORD p3)
           p1[0x93] = 0xb3;
         }
         *(ULONG *)(*(LONG *)(p1 + 0x40) + 0xc) = 0;
-        FUN_2a872();
+        CountCombatSides();
       }
       DAT_76961 = 100;
     }

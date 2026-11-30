@@ -44,13 +44,13 @@ void FUN_1cd14(void)
   for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2++) {
     FUN_2c53c(1);
     if (DAT_757a2 == '\0') {
-      FUN_46f32(0,0,0,0,0x1f);
+      DrawCombatIcon(0,0,0,0,0x1f);
     }
     else {
-      FUN_46f32((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0x1e);
+      DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0x1e);
     }
     FUN_355c2(1);
-    FUN_46f32((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
+    DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
     FUN_2c5e8();
     CurrentPlayer->icon_body++;
     if (0x1f < CurrentPlayer->icon_body) {

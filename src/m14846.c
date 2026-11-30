@@ -23,10 +23,10 @@ extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
 
 /*
- * FUN_14848   [$14848, original module m14846]
- * called from: FUN_13b8e
+ * CombatQuick   [$14848, original module m14846]
+ * called from: PlayerCombatTurn
  */
-void FUN_14848(Player *p1)
+void CombatQuick(Player *p1)
 
 {
   p1->auto_control = 1;
@@ -159,7 +159,7 @@ void FUN_14ad6(void)
 
 /*
  * BuildCombatMap   [$14f30, original module m14846]
- * called from: FUN_157c4
+ * called from: LoadCombatBackdrop
  */
 void BuildCombatMap(void)
 
@@ -386,7 +386,7 @@ void FUN_15624(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 /*
  * FUN_15792   [$15792, original module m14846]
- * called from: FUN_157c4
+ * called from: LoadCombatBackdrop
  */
 void FUN_15792(void)
 
@@ -400,10 +400,10 @@ void FUN_15792(void)
 }
 
 /*
- * FUN_157c4   [$157c4, original module m14846]
- * called from: FUN_16506
+ * LoadCombatBackdrop   [$157c4, original module m14846]
+ * called from: StartCombat
  */
-void FUN_157c4(void)
+void LoadCombatBackdrop(void)
 
 {
   UBYTE bVar1;

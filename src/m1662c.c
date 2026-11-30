@@ -9,7 +9,7 @@ extern volatile BYTE DAT_75e29;
 
 /*
  * FleeInPanic   [$1662c, original module m1662c]
- * called from: FUN_13a64, FUN_13b8e
+ * called from: CombatantTurn, PlayerCombatTurn
  */
 void FleeInPanic(Player *p1)
 
@@ -20,7 +20,7 @@ void FleeInPanic(Player *p1)
   BYTE local_5;
   
   if (p1->turn->target == (Player *)0x0) {
-    FUN_1b224(p1,0xff,1,0,0);
+    AiPickTarget(p1,0xff,1,0,0);
   }
   local_5 = FUN_173c0(p1);
   ClearStatusLine();
@@ -42,7 +42,7 @@ void FleeInPanic(Player *p1)
   }
   p1->turn->step_deviation = bVar2;
   if (local_5 == '\0') {
-    local_5 = FUN_1747c(p1);
+    local_5 = ForceFlee(p1);
   }
   if ((p1->turn->fleeing != 0) && (p1->turn->forced_flee == 0)) {
     PlayerMessage(p1,"flees in panic",10,1);
@@ -51,19 +51,19 @@ void FleeInPanic(Player *p1)
     cVar3 = FUN_168a6();
     if (cVar3 == '\0') {
       if (p1->turn->spell == 0) {
-        cVar3 = FUN_16828(p1);
+        cVar3 = AiTryTurnUndead(p1);
         if (cVar3 == '\0') {
-          cVar3 = FUN_168b6(p1);
+          cVar3 = AiTryCast(p1);
           if (cVar3 == '\0') {
             FUN_17710(p1,p1->turn->target);
             local_5 = FUN_173c0(p1);
             while (local_5 == '\0') {
-              cVar3 = FUN_1b224(p1,0xff,1,0,0);
+              cVar3 = AiPickTarget(p1,0xff,1,0,0);
               if (((cVar3 == '\0') || (p1->turn->initiative < 1)) || (p1->active == 0)) {
                 local_5 = FUN_17372(p1);
               }
               else {
-                local_5 = FUN_16f84(p1);
+                local_5 = MonsterTurn(p1);
               }
             }
           }

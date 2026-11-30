@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
+	xdef	_FUN_240e0
 	xdef	_FUN_241ae
 	xdef	_LAB_24270
 	xdef	_FUN_2435c
 	xdef	_LAB_243f6
-	xref	_FUN_240e0
 	xref	_FUN_240fc
 	xref	_FUN_2410e
 	xref	_FUN_24148
@@ -21,13 +21,30 @@
 	xref	_FUN_242fc
 	xref	_FUN_2432e
 	xref	_FUN_2437e
+	xref	_CurrentPlayer
+	xref	_DAT_76952
 	xref	_DAT_76ad0
 	xref	_DAT_76ad3
 	xref	_DAT_77902
 
 	section	text,code
 
-; _FUN_240e0 [$240e0-$240fc] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FUN_240e0   [$240e0]
+; called from: _FUN_26a40
+; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
+;----------------------------------------------------------------------
+_FUN_240e0:
+	tst.b	13(sp)
+	bne.w	_LAB_240fa
+	movea.l	_CurrentPlayer(a4),a0
+	moveq	#0,d0
+	move.b	197(a0),d0
+	andi.w	#1,d0
+	beq.w	_LAB_240fa
+	subq.b	#7,_DAT_76952(a4)
+_LAB_240fa:
+	rts
 
 ; _FUN_240fc [$240fc-$2410e] is implemented in C (src/)
 

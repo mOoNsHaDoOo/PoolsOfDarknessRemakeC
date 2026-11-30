@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile ActionTarget;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_72084;
 extern volatile UBYTE DAT_758e2;
 extern volatile UWORD DAT_76ad0;
-extern Player * volatile DAT_77918;
 extern __far BYTE LAB_25334[];
 extern __far BYTE LAB_2533a[];
 extern volatile SpellInfo SpellTable[128];
@@ -105,15 +105,15 @@ void FUN_2529a(UBYTE *p1,WORD p2)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   if (*(LONG *)(p1 + 0x40) != 0) {
-    DAT_77918 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
-    cVar1 = SavingThrow(DAT_77918,0,(WORD)(BYTE)p2);
+    ActionTarget = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
+    cVar1 = SavingThrow(ActionTarget,0,(WORD)(BYTE)p2);
     p8 = (UBYTE *)
          FormatText((LONG)LAB_25334 /* "is %s" */,(LONG)DAT_72084);
-    ApplySpellEffect(DAT_77918,0x37,0,0xff,0,1,(WORD)cVar1,p8);
+    ApplySpellEffect(ActionTarget,0x37,0,0xff,0,1,(WORD)cVar1,p8);
     WaitShort();
-    cVar1 = FindEffect(DAT_77918,0x37,auStack_8);
+    cVar1 = FindEffect(ActionTarget,0x37,auStack_8);
     if (cVar1 != '\0') {
-      FUN_21e06(DAT_77918,6,(LONG)LAB_2533a /* "is killed" */);
+      KnockOut(ActionTarget,6,(LONG)LAB_2533a /* "is killed" */);
     }
   }
   return;

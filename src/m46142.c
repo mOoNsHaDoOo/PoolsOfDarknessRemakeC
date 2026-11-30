@@ -71,7 +71,7 @@ void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
     cVar2 = FUN_3766e((UBYTE *)p4);
     *(UBYTE *)p5 = cVar2 == '\0';
     if (*(BYTE *)p5 == '\0') {
-      FUN_48eda(*(WORD *)(p4 + 0xe),*(WORD *)(p4 + 0x10),p3,(UBYTE *)p2);
+      CombatMapCell(*(WORD *)(p4 + 0xe),*(WORD *)(p4 + 0x10),p3,(UBYTE *)p2);
       uVar3 = 1;
       bVar1 = false;
       if (*p3 != '\0') {
@@ -94,10 +94,10 @@ void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
 }
 
 /*
- * FUN_46a3e   [$46a3e, original module m46142]
+ * AffectSpellTargets   [$46a3e, original module m46142]
  * called from: FUN_40c3a, FUN_426d8, FUN_42722, FUN_43264
  */
-void FUN_46a3e(WORD p1,LONG p2)
+void AffectSpellTargets(WORD p1,LONG p2)
 
 {
   Player *p1_00;
@@ -120,7 +120,7 @@ void FUN_46a3e(WORD p1,LONG p2)
       p1_00 = *(Player **)(&DAT_757ee + (ULONG)bVar7 * 4);
       if (bVar7 < DAT_76c52) {
         FUN_3faf0(3);
-        FUN_29dd6(0x13);
+        LoadMissileFrames(0x13);
         p6 = 0x1e;
         sVar9 = 4;
         cVar4 = CombatantY(p1_00);
@@ -130,7 +130,7 @@ void FUN_46a3e(WORD p1,LONG p2)
         cVar4 = CombatantY(CurrentPlayer);
         iVar3 = (WORD)cVar4;
         cVar4 = CombatantX(CurrentPlayer);
-        FUN_29e70((WORD)cVar4,iVar3,iVar2,iVar1,sVar9,p6);
+        AnimateMissile((WORD)cVar4,iVar3,iVar2,iVar1,sVar9,p6);
       }
       if (((DAT_758e2 == 0x4f) || (DAT_758e2 == 0x51)) && (bVar7 == DAT_76c52)) {
         cVar4 = 1;
@@ -177,7 +177,7 @@ void FUN_46bea(void)
 
 /*
  * FUN_46bec   [$46bec, original module m46142]
- * called from: FUN_157c4
+ * called from: LoadCombatBackdrop
  */
 void FUN_46bec(UBYTE *p1,WORD p2,WORD p3)
 

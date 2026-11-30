@@ -14,7 +14,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * FUN_18e30   [$18e30, original module m18e30]
- * called from: FUN_16828, TurnUndead
+ * called from: AiTryTurnUndead, TurnUndead
  */
 BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
 
@@ -27,7 +27,7 @@ BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
   
   cVar4 = '\0';
   *(ULONG *)p2 = 0;
-  bVar2 = FUN_2a8a8(p1,0xff,0);
+  bVar2 = CombatantsNear(p1,0xff,0);
   cVar5 = '\0';
   for (uVar3 = 1; (UBYTE)uVar3 <= bVar2; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
     lVar1 = (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar3 + 3)];
@@ -43,10 +43,10 @@ BYTE FUN_18e30(Player *p1,UBYTE *p2,LONG p3)
 }
 
 /*
- * FUN_1929c   [$1929c, original module m18e30]
- * called from: FUN_146a4, FUN_16f84, FUN_18334, FUN_1a40a, FUN_1c4d2
+ * RecordAttack   [$1929c, original module m18e30]
+ * called from: CombatSweep, FUN_146a4, FUN_1a40a, GuardAttacks, MonsterTurn
  */
-void FUN_1929c(Player *p1,Player *p2)
+void RecordAttack(Player *p1,Player *p2)
 
 {
   LONG lVar1;
@@ -56,7 +56,7 @@ void FUN_1929c(Player *p1,Player *p2)
   
   pbVar4 = &p2->turn->attacks_received;
   *pbVar4 = *pbVar4 + 1;
-  bVar2 = FUN_4a02a(p2,p1);
+  bVar2 = DirectionToward(p2,p1);
   lVar1 = (LONG)(WORD)(((UWORD)bVar2 - (UWORD)p2->turn->facing) + 8) % 8;
   uVar3 = (UWORD)lVar1 & 0xff;
   bVar2 = (UBYTE)lVar1;
@@ -69,7 +69,7 @@ void FUN_1929c(Player *p1,Player *p2)
 
 /*
  * FUN_19596   [$19596, original module m18e30]
- * called from: FUN_18eae
+ * called from: ResolveAttack
  */
 void FUN_19596(Player *p1,Player *p2,UBYTE *p3)
 
@@ -117,14 +117,14 @@ BYTE FUN_1960e(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
   p4_00 = 1;
   p3_00 = 0;
   bVar1 = FUN_45cf0((UWORD)*(UBYTE *)p4);
-  cVar2 = FUN_1b224(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5_00);
+  cVar2 = AiPickTarget(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5_00);
   if (cVar2 != '\0') {
     *(Player **)p3 = CurrentPlayer->turn->target;
     if (bVar4) {
       *p2 = CurrentPlayer->combat_side;
     }
     else {
-      cVar2 = FUN_2a854(CurrentPlayer);
+      cVar2 = IsPartySide(CurrentPlayer);
       *p2 = cVar2;
     }
     cVar2 = FUN_1b680(*(Player **)p3,(UWORD)*(UBYTE *)p4,(WORD)(BYTE)*p2);
@@ -168,7 +168,7 @@ BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
     p3_00 = 0;
     p7 = p4;
     bVar1 = FUN_45cf0(p1 & 0xff);
-    FUN_1ad2a(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5,(LONG)p6,p7);
+    AimCursor(CurrentPlayer,(UWORD)bVar1,p3_00,p4_00,p5,(LONG)p6,p7);
     CurrentPlayer->turn->target = *(Player **)p1_00;
   }
   else if ((BYTE)p3 == '\0') {
@@ -178,7 +178,7 @@ BYTE FUN_19700(WORD p1,WORD p2,WORD p3,UBYTE *p4)
     (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1960e(p4,&(*(UBYTE *)((UBYTE *)frame_ + 1)),(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)&p1 + 1,(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 6)));
   }
   else {
-    (*(BYTE *)((UBYTE *)frame_ + 7)) = FUN_1bb10(p1 & 0xff,p4);
+    (*(BYTE *)((UBYTE *)frame_ + 7)) = CombatSpellTargets(p1 & 0xff,p4);
   }
   bVar2 = (*(BYTE *)((UBYTE *)frame_ + 7)) == '\0';
   if (bVar2) {

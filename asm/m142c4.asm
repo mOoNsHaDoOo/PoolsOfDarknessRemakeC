@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_142c4
+	xdef	_CombatMove
 	xref	_FUN_146a4
-	xref	_FUN_183e0
-	xref	_FUN_185cc
+	xref	_CombatStep
+	xref	_CombatAttacks
 	xref	_FUN_1895c
 	xref	_ALV_7010e
 	xref	_ALV_701da
@@ -37,11 +37,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_142c4   [$142c4]
-; called from: _FUN_13b8e
+; _CombatMove   [$142c4]
+; called from: _PlayerCombatTurn
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_142c4:
+_CombatMove:
 	link.w	a5,#$ffd0
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -124,7 +124,7 @@ _LAB_143ae:
 	move.w	d1,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7071a(a4)                     ; far call -> _FUN_48f3e
+	jsr	_ALV_7071a(a4)                     ; far call -> _DrawCombatCellAt
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.b	-1(a5),d0
@@ -133,7 +133,7 @@ _LAB_143ae:
 	move.b	d7,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7075c(a4)                     ; far call -> _FUN_49ace
+	jsr	_ALV_7075c(a4)                     ; far call -> _PlaceCombatant
 	tst.b	d0
 	lea	16(sp),sp
 	bne.w	_LAB_143ee
@@ -155,7 +155,7 @@ _LAB_143f0:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	movea.l	64(a2),a0
 	move.b	d6,11(a0)
 	moveq	#8,d2
@@ -225,7 +225,7 @@ _LAB_1447a:
 	move.w	d1,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_7071a(a4)                     ; far call -> _FUN_48f3e
+	jsr	_ALV_7071a(a4)                     ; far call -> _DrawCombatCellAt
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.b	-1(a5),d0
@@ -234,7 +234,7 @@ _LAB_1447a:
 	move.b	d7,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7075c(a4)                     ; far call -> _FUN_49ace
+	jsr	_ALV_7075c(a4)                     ; far call -> _PlaceCombatant
 	tst.b	d0
 	lea	16(sp),sp
 	bne.w	_LAB_144be
@@ -256,7 +256,7 @@ _LAB_144c0:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	movea.l	64(a2),a0
 	move.b	d6,11(a0)
 	moveq	#8,d2
@@ -270,7 +270,7 @@ _LAB_144f0:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	pea	-4(a5)
 	pea	-3(a5)
 	pea	-2(a5)
@@ -362,7 +362,7 @@ _LAB_145ea:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_185cc
+	jsr	_CombatAttacks
 	tst.b	388(a2)
 	addq.w	#6,sp
 	bne.w	_LAB_1460a
@@ -379,7 +379,7 @@ _LAB_1460a:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_183e0
+	jsr	_CombatStep
 	addq.w	#6,sp
 _LAB_14622:
 	tst.b	388(a2)

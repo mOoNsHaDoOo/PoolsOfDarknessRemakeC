@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FUN_24ec4
-	xdef	_FUN_24fa8
+	xdef	_PetrifyingGaze
 	xref	_FUN_24da8
 	xref	_FUN_24e2e
 	xref	_FUN_24e4c
@@ -30,7 +30,7 @@
 	xref	_DAT_76ad3
 	xref	_DAT_77901
 	xref	_DAT_77902
-	xref	_DAT_77918
+	xref	_ActionTarget
 
 	section	text,code
 
@@ -89,11 +89,11 @@ _LAB_24f02:
 ; _FUN_24f7c [$24f7c-$24fa8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_24fa8   [$24fa8]
+; _PetrifyingGaze   [$24fa8]
 ; called from: _FUN_26a40
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_24fa8:
+_PetrifyingGaze:
 	link.w	a5,#$fffc
 	movem.l	a2,-(sp)
 	movea.l	8(a5),a2
@@ -110,7 +110,7 @@ _LAB_24fc2:
 	movea.l	_DAT_75cf8(a4),a0
 	jsr	(a0)
 	move.l	a2,-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _FUN_2a854
+	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
 	movea.l	_DAT_757f2(a4),a0
 	cmp.b	95(a0),d0
 	lea	12(sp),sp
@@ -119,22 +119,22 @@ _LAB_24fc2:
 _LAB_24fec:
 	tst.b	_DAT_75e29(a4)
 	beq.w	_LAB_25132
-	move.l	_DAT_757f2(a4),_DAT_77918(a4)
+	move.l	_DAT_757f2(a4),_ActionTarget(a4)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
 	pea	_LAB_25136(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
@@ -149,7 +149,7 @@ _LAB_24fec:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
 	pea	-4(a5)
 	move.w	#$3b,-(sp)
 	move.l	a2,-(sp)
@@ -159,7 +159,7 @@ _LAB_24fec:
 	beq.w	_LAB_250da
 	pea	-4(a5)
 	move.w	#$48,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
@@ -167,7 +167,7 @@ _LAB_24fec:
 	clr.w	-(sp)
 	move.w	#$c,-(sp)
 	pea	_LAB_2513f(pc)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
@@ -181,45 +181,45 @@ _LAB_24fec:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
-	move.l	a2,_DAT_77918(a4)
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
+	move.l	a2,_ActionTarget(a4)
 	lea	24(sp),sp
 _LAB_250da:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_25132
 	pea	-4(a5)
 	move.w	#$7e,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_25132
 	pea	-4(a5)
 	move.w	#$4f,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_25132
 	pea	_LAB_2514c(pc)
 	move.w	#7,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	move.l	_ActionTarget(a4),-(sp)
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	lea	10(sp),sp
 _LAB_25132:
 	bra.w	_LAB_24fba

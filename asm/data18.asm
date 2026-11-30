@@ -28,7 +28,7 @@
 	xdef	_DAT_75b81
 	xdef	_DAT_75b8a
 	xdef	_DAT_75b8c
-	xdef	_DAT_75b8e
+	xdef	_CloudList
 	xdef	_DAT_75b92
 	xdef	_DAT_75b94
 	xdef	_DAT_75b96
@@ -36,7 +36,7 @@
 	xdef	_DAT_75cf3
 	xdef	_DAT_75cf4
 	xdef	_DAT_75cf8
-	xdef	_DAT_75cfc
+	xdef	_TurnOrder
 	xdef	_DAT_75d00
 	xdef	_DAT_75e20
 	xdef	_DAT_75e21
@@ -89,7 +89,7 @@
 	xdef	_DAT_76416
 	xdef	_DAT_76417
 	xdef	_DAT_76418
-	xdef	_DAT_7641a
+	xdef	_CombatOccupancy
 	xdef	_DAT_768f6
 	xdef	_DAT_768fa
 	xdef	_DAT_768fc
@@ -174,7 +174,7 @@ _DAT_75b8a:
 	ds.b	2
 _DAT_75b8c:
 	ds.b	2
-_DAT_75b8e:
+_CloudList:
 	ds.b	4
 _DAT_75b92:
 	ds.b	2
@@ -190,7 +190,7 @@ _DAT_75cf4:
 	ds.b	4
 _DAT_75cf8:
 	ds.b	4
-_DAT_75cfc:
+_TurnOrder:
 	ds.b	4
 _DAT_75d00:
 	ds.b	288
@@ -296,7 +296,7 @@ _DAT_76417:
 	ds.b	1
 _DAT_76418:
 	ds.b	2
-_DAT_7641a:
+_CombatOccupancy:
 	ds.b	1244
 _DAT_768f6:
 	ds.b	4

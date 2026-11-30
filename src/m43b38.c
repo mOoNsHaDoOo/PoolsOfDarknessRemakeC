@@ -30,7 +30,7 @@ void FUN_43b38(void)
   
   local_8 = DAT_757f2;
   RecalcStats(DAT_757f2);
-  FUN_22176(0xb,(UBYTE *)&local_8);
+  TriggerEvent(0xb,(UBYTE *)&local_8);
   cVar2 = FUN_22d80(CurrentPlayer,(WORD)((ULONG)local_8 >> 0x10),(WORD)local_8,
                     (UWORD)local_8->armor_class);
   if (cVar2 != '\0') {

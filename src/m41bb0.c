@@ -38,7 +38,7 @@ void FUN_41f0e(void)
   BYTE *p3;
   
   p3 = "is Slowed";
-  cVar1 = FUN_2a854(CurrentPlayer);
+  cVar1 = IsPartySide(CurrentPlayer);
   FUN_41aaa(0x27,(WORD)cVar1,(LONG)p3);
   return;
 }

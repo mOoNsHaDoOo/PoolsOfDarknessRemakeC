@@ -6,13 +6,13 @@
 
 	xdef	_LAB_1aa1c
 	xref	_FUN_1a40a
-	xref	_FUN_1a518
+	xref	_TargetMenu
 
 	section	text,code
 
 ; _FUN_1a40a [$1a40a-$1a518] is implemented in C (src/)
 
-; _FUN_1a518 [$1a518-$1aa1c] is implemented in C (src/)
+; _TargetMenu [$1a518-$1aa1c] is implemented in C (src/)
 _LAB_1aa1c:
 	dc.b	'%s%d'
 	dc.b	$09,$00

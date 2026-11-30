@@ -39,10 +39,10 @@ void FUN_248b2(Player *p1,Player *p2,WORD p3)
 }
 
 /*
- * FUN_248f4   [$248f4, original module m24876]
+ * ConfusionEffect   [$248f4, original module m24876]
  * called from: FUN_26a40
  */
-void FUN_248f4(Player *p1,LONG p2,WORD p3)
+void ConfusionEffect(Player *p1,LONG p2,WORD p3)
 
 {
   UWORD uVar1;
@@ -75,7 +75,7 @@ void FUN_248f4(Player *p1,LONG p2,WORD p3)
         ApplySpellEffect(p1,0x6f,10,0,1,1,0,"runs away");
         break;
       default:
-        FUN_2a510(p1,1,"is confused");
+        ShowCombatHit(p1,1,"is confused");
         FUN_29ca6();
         FUN_24020(p1);
         break;
@@ -103,7 +103,7 @@ void FUN_248f4(Player *p1,LONG p2,WORD p3)
         CallEffectHandler(0x4d,p1,(Player *)0x0,0);
         break;
       case 0xa2:
-        FUN_2a510(p1,1,"is enraged");
+        ShowCombatHit(p1,1,"is enraged");
         FUN_29ca6();
       }
     }

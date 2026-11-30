@@ -24,7 +24,7 @@ extern Player * volatile DAT_76e4a;
 
 /*
  * FUN_1aa22   [$1aa22, original module m1aa22]
- * called from: FUN_1ac50, FUN_1ad2a
+ * called from: AimCursor, FUN_1ac50
  */
 LONG FUN_1aa22(WORD p1,Player *p2)
 
@@ -83,7 +83,7 @@ LONG FUN_1aa22(WORD p1,Player *p2)
     DAT_76e48 = DAT_76e46;
   }
   else {
-    FUN_29e70((WORD)DAT_76e45,(WORD)DAT_76e46,(WORD)DAT_76e47,(WORD)DAT_76e48,1,0);
+    AnimateMissile((WORD)DAT_76e45,(WORD)DAT_76e46,(WORD)DAT_76e47,(WORD)DAT_76e48,1,0);
   }
   DAT_76e45 = DAT_76e47;
   DAT_76e46 = DAT_76e48;
@@ -92,7 +92,7 @@ LONG FUN_1aa22(WORD p1,Player *p2)
 
 /*
  * FUN_1ac50   [$1ac50, original module m1aa22]
- * called from: FUN_1ad2a
+ * called from: AimCursor
  */
 void FUN_1ac50(Player *p1)
 
@@ -114,11 +114,11 @@ void FUN_1ac50(Player *p1)
   cVar2 = CombatantY(p1);
   p2_00 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
-  FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
+  FindInArea((WORD)cVar2,p2_00,p3,p4,p5);
   DAT_76e44 = 0;
   for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
     p2 = (Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]];
-    cVar2 = FUN_18b30(p1,p2,0);
+    cVar2 = CanAttack(p1,p2,0);
     if (cVar2 != '\0') {
       DAT_76e44++;
       *(ULONG *)(&DAT_76d50 + (ULONG)DAT_76e44 * 4) =

@@ -6,7 +6,7 @@
 
 	xref	_FUN_253be
 	xref	_FUN_25402
-	xref	_FUN_25442
+	xref	_IntellectDrain
 
 	section	text,code
 
@@ -14,7 +14,7 @@
 
 ; _FUN_25402 [$25402-$25442] is implemented in C (src/)
 
-; _FUN_25442 [$25442-$254f6] is implemented in C (src/)
+; _IntellectDrain [$25442-$254f6] is implemented in C (src/)
 _LAB_254f6:
 	dc.b	'loses intellect',0
 _LAB_25506:

@@ -101,9 +101,9 @@ void FUN_43178(void)
   local_8 = DAT_757f2;
   DAT_76ad2 = 0x48;
   DAT_76ad0 = 0xff;
-  FUN_22176(9,(UBYTE *)&local_8);
+  TriggerEvent(9,(UBYTE *)&local_8);
   if (((local_8->creature_flags2 & 8) == 0) && (DAT_76ad0 != 0)) {
-    FUN_21e06(local_8,8,(LONG)LAB_431e4 /* "is destroyed" */);
+    KnockOut(local_8,8,(LONG)LAB_431e4 /* "is destroyed" */);
   }
   else {
     PlayerMessage(local_8,"is unaffected",10,1);

@@ -8,11 +8,11 @@
 	xdef	_FUN_22822
 	xref	_FUN_21c48
 	xref	_FUN_21cda
-	xref	_FUN_21e06
+	xref	_KnockOut
 	xref	_RemoveEffect
 	xref	_FUN_21f76
-	xref	_FUN_21fee
-	xref	_FUN_22176
+	xref	_EffectEventCheck
+	xref	_TriggerEvent
 	xref	_SavingThrow
 	xref	_RollDice
 	xref	_FUN_22f82
@@ -46,17 +46,17 @@
 ; _FUN_21cda [$21cda-$21e04] is implemented in C (src/)
 	dc.b	$4e,$75
 
-; _FUN_21e06 [$21e06-$21e98] is implemented in C (src/)
+; _KnockOut [$21e06-$21e98] is implemented in C (src/)
 
 ; _RemoveEffect [$21e98-$21f76] is implemented in C (src/)
 
 ; _FUN_21f76 [$21f76-$21fee] is implemented in C (src/)
 
-; _FUN_21fee [$21fee-$22124] is implemented in C (src/)
+; _EffectEventCheck [$21fee-$22124] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CallEffectHandler   [$22124]
-; called from: $70104, _FUN_21fee, _FUN_22822, _FUN_248b2, _FUN_248f4, _FUN_31fb6, _FUN_40726, _FUN_40e26 ...
+; called from: $70104, _ConfusionEffect, _EffectEventCheck, _FUN_22822, _FUN_248b2, _FUN_31fb6, _FUN_40726, _FUN_40e26 ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr, 14(sp) byte
 ;----------------------------------------------------------------------
 _CallEffectHandler:
@@ -92,11 +92,11 @@ _LAB_22170:
 	movem.l	(sp)+,d2/a2-a3
 	rts
 
-; _FUN_22176 [$22176-$22822] is implemented in C (src/)
+; _TriggerEvent [$22176-$22822] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_22822   [$22822]
-; called from: $70110, _FUN_14190, _FUN_142c4, _FUN_16b92, _FUN_40f32
+; called from: $70110, _CombatMove, _FUN_14190, _FUN_40f32, _MonsterMove
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _FUN_22822:
@@ -127,7 +127,7 @@ _LAB_2283c:
 _LAB_22876:
 	move.w	#1,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
+	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_228b8
@@ -145,7 +145,7 @@ _LAB_22876:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	addq.w	#8,sp
 _LAB_228b8:
 	moveq	#0,d0
@@ -294,7 +294,7 @@ _LAB_22a60:
 	pea	_LAB_22ca7(pc)
 	move.w	#6,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_21e06
+	jsr	_KnockOut
 	lea	34(sp),sp
 	bra.w	_LAB_22b90
 _LAB_22aa2:
@@ -320,7 +320,7 @@ _LAB_22aa2:
 	pea	_LAB_22cbd(pc)
 	move.w	#6,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_21e06
+	jsr	_KnockOut
 	lea	34(sp),sp
 _LAB_22af4:
 	bra.w	_LAB_22b90
@@ -347,7 +347,7 @@ _LAB_22af8:
 	pea	_LAB_22cd3(pc)
 	move.w	#6,-(sp)
 	move.l	8(a5),-(sp)
-	jsr	_FUN_21e06
+	jsr	_KnockOut
 	lea	34(sp),sp
 _LAB_22b48:
 	bra.w	_LAB_22b90
@@ -388,7 +388,7 @@ _LAB_22b94:
 	move.w	#$ff,_DAT_76ad0(a4)
 	pea	8(a5)
 	move.w	#9,-(sp)
-	jsr	_FUN_22176
+	jsr	_TriggerEvent
 	tst.w	_DAT_76ad0(a4)
 	addq.w	#6,sp
 	beq.w	_LAB_22c14

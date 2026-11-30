@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_42838
+	xref	_SpellTeleport
 
 	section	text,code
 
-; _FUN_42838 [$42838-$428ac] is implemented in C (src/)
+; _SpellTeleport [$42838-$428ac] is implemented in C (src/)
 _LAB_428ac:
 	dc.b	'teleports',0
 

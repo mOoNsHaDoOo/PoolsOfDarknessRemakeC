@@ -5,9 +5,9 @@
 	include	"pod.i"
 
 	xdef	_FUN_4892e
-	xdef	_FUN_48cbc
-	xdef	_FUN_48daa
-	xdef	_FUN_48f3e
+	xdef	_RedrawCombatCell
+	xdef	_RebuildOccupancy
+	xdef	_DrawCombatCellAt
 	xref	_FUN_4890a
 	xref	_FUN_4890c
 	xref	_FUN_48914
@@ -18,29 +18,29 @@
 	xref	_NewItem
 	xref	_FUN_48a04
 	xref	_FUN_48a24
-	xref	_FUN_48a38
-	xref	_FUN_48a98
+	xref	_ShapeCell
+	xref	_UpdateViewPositions
 	xref	_FUN_48b02
-	xref	_FUN_48b0e
-	xref	_FUN_48eda
-	xref	_FUN_490b4
-	xref	_FUN_490e4
-	xref	_FUN_491c0
-	xref	_FUN_49334
-	xref	_FUN_49488
+	xref	_RedrawGroundAt
+	xref	_CombatMapCell
+	xref	_InView
+	xref	_CombatantVisible
+	xref	_ScrollViewTo
+	xref	_CenterView
+	xref	_CenterOnCombatant
 	xref	_CombatantX
 	xref	_CombatantY
 	xref	_CombatantSize
 	xref	_CombatantIndex
 	xref	_FUN_4964e
-	xref	_FUN_497c4
-	xref	_FUN_49ace
-	xref	_FUN_49ca4
-	xref	_FUN_49d22
+	xref	_CombatantFalls
+	xref	_PlaceCombatant
+	xref	_SetCombatantFrame
+	xref	_ClipCombatView
 	xref	_FUN_49d3a
-	xref	_FUN_49e56
-	xref	_FUN_4a02a
-	xref	_FUN_4a078
+	xref	_DirectionBetween
+	xref	_DirectionToward
+	xref	_DrawCombatCell
 	xref	_FUN_4a206
 	xref	_FUN_4a238
 	xref	_FUN_4a29c
@@ -53,7 +53,7 @@
 	xref	_ALV_70bf4
 	xref	_Combatants
 	xref	_CombatantPos
-	xref	_DAT_7641a
+	xref	_CombatOccupancy
 	xref	_CombatantCount
 	xref	_DAT_77945
 	xref	_DAT_77981
@@ -95,20 +95,20 @@ _FUN_4892e:
 
 ; _FUN_48a24 [$48a24-$48a38] is implemented in C (src/)
 
-; _FUN_48a38 [$48a38-$48a98] is implemented in C (src/)
+; _ShapeCell [$48a38-$48a98] is implemented in C (src/)
 
-; _FUN_48a98 [$48a98-$48b02] is implemented in C (src/)
+; _UpdateViewPositions [$48a98-$48b02] is implemented in C (src/)
 
 ; _FUN_48b02 [$48b02-$48b0e] is implemented in C (src/)
 
-; _FUN_48b0e [$48b0e-$48cbc] is implemented in C (src/)
+; _RedrawGroundAt [$48b0e-$48cbc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_48cbc   [$48cbc]
-; called from: $7070a, _FUN_13a64, _FUN_1980a, _FUN_1a518, _FUN_1ad2a, _FUN_49334
+; _RedrawCombatCell   [$48cbc]
+; called from: $7070a, _AimCursor, _CenterView, _CombatantTurn, _FUN_1980a, _TargetMenu
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
-_FUN_48cbc:
+_RedrawCombatCell:
 	link.w	a5,#$fffe
 	movem.l	d2-d5,-(sp)
 	move.b	9(a5),d4
@@ -123,7 +123,7 @@ _FUN_48cbc:
 	movea.l	_Combatants(a4),a0
 	sub.w	4(a0),d0
 	move.b	d0,d3
-	jsr	_FUN_49d22
+	jsr	_ClipCombatView
 	clr.w	-(sp)
 	move.b	d3,d0
 	ext.w	d0
@@ -131,7 +131,7 @@ _FUN_48cbc:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_48f3e(pc)
+	jsr	_DrawCombatCellAt(pc)
 	pea	-2(a5)
 	pea	-1(a5)
 	move.b	d5,d0
@@ -140,7 +140,7 @@ _FUN_48cbc:
 	move.b	d4,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_48eda
+	jsr	_CombatMapCell
 	tst.b	-1(a5)
 	lea	18(sp),sp
 	bls.w	_LAB_48d9e
@@ -150,7 +150,7 @@ _FUN_48cbc:
 	asl.l	#2,d0
 	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_FUN_490e4
+	jsr	_CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_48d9e
@@ -184,7 +184,7 @@ _FUN_48cbc:
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
+	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	lea	10(sp),sp
 _LAB_48d9e:
 	jsr	_ALV_70a14(a4)                     ; far call -> _ResetClipRect
@@ -193,15 +193,15 @@ _LAB_48d9e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_48daa   [$48daa]
-; called from: $70710, _FUN_16196, _FUN_183e0, _FUN_23026, _FUN_497c4, _FUN_49ace
+; _RebuildOccupancy   [$48daa]
+; called from: $70710, _CombatStep, _CombatantFalls, _FUN_23026, _PlaceCombatant, _PlaceCombatants
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_48daa:
+_RebuildOccupancy:
 	link.w	a5,#$fffe
 	movem.l	d2-d3,-(sp)
 	move.w	#$4e2,-(sp)
-	pea	_DAT_7641a(a4)
+	pea	_CombatOccupancy(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	moveq	#1,d2
 	addq.w	#6,sp
@@ -236,7 +236,7 @@ _LAB_48de6:
 	moveq	#0,d1
 	move.b	5(a0,d0.l),d1
 	move.w	d1,-(sp)
-	jsr	_FUN_48a38
+	jsr	_ShapeCell
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_48e6a
@@ -269,7 +269,7 @@ _LAB_48de6:
 	ext.l	d0
 	move.l	(sp)+,d1
 	add.l	d0,d1
-	lea	_DAT_7641a(a4),a0
+	lea	_CombatOccupancy(a4),a0
 	move.b	d2,0(a0,d1.l)
 _LAB_48e6a:
 	addq.b	#1,d3
@@ -315,14 +315,14 @@ _LAB_48eca:
 	unlk	a5
 	rts
 
-; _FUN_48eda [$48eda-$48f3e] is implemented in C (src/)
+; _CombatMapCell [$48eda-$48f3e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_48f3e   [$48f3e]
-; called from: $7071c, _FUN_142c4, _FUN_183e0, _FUN_23026, _FUN_42838, _FUN_48cbc, _FUN_49488, _FUN_497c4
+; _DrawCombatCellAt   [$48f3e]
+; called from: $7071c, _CenterOnCombatant, _CombatMove, _CombatStep, _CombatantFalls, _FUN_23026, _RedrawCombatCell, _SpellTeleport
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_48f3e:
+_DrawCombatCellAt:
 	link.w	a5,#$fffc
 	movem.l	d2-d7,-(sp)
 	move.b	9(a5),d2
@@ -347,7 +347,7 @@ _FUN_48f3e:
 	move.b	d4,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_48eda
+	jsr	_CombatMapCell
 	lea	12(sp),sp
 _LAB_48f8c:
 	tst.b	13(a5)
@@ -390,7 +390,7 @@ _LAB_48fea:
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_48a38
+	jsr	_ShapeCell
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_4906e
@@ -406,7 +406,7 @@ _LAB_48fea:
 	ext.w	d1
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_490b4
+	jsr	_InView
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_4906e
@@ -434,7 +434,7 @@ _LAB_48fea:
 	ext.w	d1
 	add.w	d1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4a078
+	jsr	_DrawCombatCell
 	addq.w	#8,sp
 _LAB_4906e:
 	addq.b	#1,d6
@@ -449,7 +449,7 @@ _LAB_4907a:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_490b4
+	jsr	_InView
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_490ac
@@ -465,22 +465,22 @@ _LAB_4907a:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_4a078
+	jsr	_DrawCombatCell
 	addq.w	#8,sp
 _LAB_490ac:
 	movem.l	(sp)+,d2-d7
 	unlk	a5
 	rts
 
-; _FUN_490b4 [$490b4-$490e4] is implemented in C (src/)
+; _InView [$490b4-$490e4] is implemented in C (src/)
 
-; _FUN_490e4 [$490e4-$491c0] is implemented in C (src/)
+; _CombatantVisible [$490e4-$491c0] is implemented in C (src/)
 
-; _FUN_491c0 [$491c0-$49334] is implemented in C (src/)
+; _ScrollViewTo [$491c0-$49334] is implemented in C (src/)
 
-; _FUN_49334 [$49334-$49488] is implemented in C (src/)
+; _CenterView [$49334-$49488] is implemented in C (src/)
 
-; _FUN_49488 [$49488-$4958c] is implemented in C (src/)
+; _CenterOnCombatant [$49488-$4958c] is implemented in C (src/)
 
 ; _CombatantX [$4958c-$495b8] is implemented in C (src/)
 
@@ -492,21 +492,21 @@ _LAB_490ac:
 
 ; _FUN_4964e [$4964e-$497c4] is implemented in C (src/)
 
-; _FUN_497c4 [$497c4-$49ace] is implemented in C (src/)
+; _CombatantFalls [$497c4-$49ace] is implemented in C (src/)
 
-; _FUN_49ace [$49ace-$49ca4] is implemented in C (src/)
+; _PlaceCombatant [$49ace-$49ca4] is implemented in C (src/)
 
-; _FUN_49ca4 [$49ca4-$49d22] is implemented in C (src/)
+; _SetCombatantFrame [$49ca4-$49d22] is implemented in C (src/)
 
-; _FUN_49d22 [$49d22-$49d3a] is implemented in C (src/)
+; _ClipCombatView [$49d22-$49d3a] is implemented in C (src/)
 
 ; _FUN_49d3a [$49d3a-$49e56] is implemented in C (src/)
 
-; _FUN_49e56 [$49e56-$4a02a] is implemented in C (src/)
+; _DirectionBetween [$49e56-$4a02a] is implemented in C (src/)
 
-; _FUN_4a02a [$4a02a-$4a078] is implemented in C (src/)
+; _DirectionToward [$4a02a-$4a078] is implemented in C (src/)
 
-; _FUN_4a078 [$4a078-$4a206] is implemented in C (src/)
+; _DrawCombatCell [$4a078-$4a206] is implemented in C (src/)
 
 ; _FUN_4a206 [$4a206-$4a238] is implemented in C (src/)
 

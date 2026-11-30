@@ -29,6 +29,6 @@ void FUN_43264(void)
   else {
     cVar1 = '\0';
   }
-  FUN_46a3e((WORD)cVar1,(LONG)LAB_432a4 /* "is held" */);
+  AffectSpellTargets((WORD)cVar1,(LONG)LAB_432a4 /* "is held" */);
   return;
 }

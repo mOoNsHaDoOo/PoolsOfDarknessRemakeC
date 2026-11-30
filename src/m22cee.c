@@ -35,7 +35,7 @@ BYTE FUN_22cee(Player *p1,WORD p2)
     if (DAT_76952 == 0x14) {
       DAT_76952 = 'd';
     }
-    FUN_22176(0x10,(UBYTE *)&p1);
+    TriggerEvent(0x10,(UBYTE *)&p1);
     if (-1 < DAT_76952) {
       iVar1 = (p2 & 0xffU) + (WORD)DAT_76952;
       bVar2 = (WORD)(UWORD)p1->armor_class < iVar1;
@@ -52,7 +52,7 @@ BYTE FUN_22cee(Player *p1,WORD p2)
 
 /*
  * FUN_22d80   [$22d80, original module m22cee]
- * called from: FUN_18eae, FUN_43b38, FUN_45e88
+ * called from: FUN_43b38, FUN_45e88, ResolveAttack
  */
 BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -73,8 +73,8 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
     if (DAT_76952 == 0x14) {
       DAT_76952 = 'd';
     }
-    FUN_22176(10,(UBYTE *)&p1);
-    FUN_22176(0x10,(UBYTE *)&p2);
+    TriggerEvent(10,(UBYTE *)&p1);
+    TriggerEvent(0x10,(UBYTE *)&p2);
     if (p1->combat_side == 0) {
       bVar4 = GameVars->unk_02f;
       bVar1 = GameVars->unk_027;
@@ -115,7 +115,7 @@ BYTE FUN_22d80(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * SavingThrow   [$22e88, original module m22cee]
- * called from: EclDamage, FUN_1c188, FUN_22822, FUN_23f46, FUN_247b8, FUN_248f4, FUN_24fa8, FUN_2529a ...
+ * called from: AffectSpellTargets, BreathPoison, ConfusionEffect, EclDamage, FUN_22822, FUN_23f46, FUN_247b8, FUN_2529a ...
  */
 BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 
@@ -142,7 +142,7 @@ BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
   else {
     DAT_77902 = (BYTE)p3 + p1->save_bonus + DAT_77902;
     DAT_77903 = cVar1;
-    FUN_22176(0xc,(UBYTE *)&p1);
+    TriggerEvent(0xc,(UBYTE *)&p1);
     DAT_77901 = p1->saving_throw[(WORD)cVar1] <= DAT_77902;
   }
   return DAT_77901;
@@ -150,7 +150,7 @@ BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 
 /*
  * FUN_22f82   [$22f82, original module m22cee]
- * called from: FUN_17f1c, FUN_1c188, FUN_22822, FUN_256e4, FUN_26174, FUN_262f6, FUN_26932, FUN_4063a ...
+ * called from: FUN_17f1c, FUN_22822, FUN_256e4, FUN_26174, FUN_262f6, FUN_26932, FUN_4063a, FUN_40a2c ...
  */
 WORD FUN_22f82(WORD p1,WORD p2)
 
@@ -191,7 +191,7 @@ void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_23026   [$23026, original module m22cee]
- * called from: FUN_1747c, FUN_1895c, TurnUndead
+ * called from: FUN_1895c, ForceFlee, TurnUndead
  */
 void FUN_23026(Player *p1,WORD p2,LONG p3)
 
@@ -201,17 +201,17 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
   
   if (p1->active != 0) {
     bVar1 = CombatantIndex(p1);
-    FUN_49ca4(p1,3,0);
+    SetCombatantFrame(p1,3,0);
     PlayerMessage(p1,(UBYTE *)p3,10,1);
     p1->active = 0;
     p1->status = (UBYTE)p2;
     if (p1->status != 3) {
       p1->hp = 0;
     }
-    FUN_48f3e(0,0,(UWORD)bVar1);
+    DrawCombatCellAt(0,0,(UWORD)bVar1);
     FUN_2c5e8();
     (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] = 0;
-    FUN_48daa();
+    RebuildOccupancy();
     cVar2 = ResetCombatTurn(p1);
     if (cVar2 != '\0') {
       FUN_230fc(p1);
@@ -222,7 +222,7 @@ void FUN_23026(Player *p1,WORD p2,LONG p3)
 
 /*
  * FUN_230be   [$230be, original module m22cee]
- * called from: CastSpell, FUN_18eae, FUN_22d80
+ * called from: CastSpell, FUN_22d80, ResolveAttack
  */
 void FUN_230be(Player *p1)
 
@@ -240,7 +240,7 @@ void FUN_230be(Player *p1)
 
 /*
  * FUN_230fc   [$230fc, original module m22cee]
- * called from: DamagePlayer, FUN_1349a, FUN_17fdc, FUN_21e06, FUN_23026
+ * called from: DamagePlayer, DealDamage, FUN_1349a, FUN_23026, KnockOut
  */
 void FUN_230fc(Player *p1)
 

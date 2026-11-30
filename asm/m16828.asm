@@ -4,17 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_16b92
-	xref	_FUN_16828
+	xdef	_MonsterMove
+	xref	_AiTryTurnUndead
 	xref	_FUN_168a6
-	xref	_FUN_168b6
-	xref	_FUN_169ca
+	xref	_AiTryCast
+	xref	_AiStepDirection
 	xref	_FUN_17372
 	xref	_FUN_173c0
-	xref	_FUN_183e0
-	xref	_FUN_185cc
+	xref	_CombatStep
+	xref	_CombatAttacks
 	xref	_FUN_1895c
-	xref	_FUN_1b224
+	xref	_AiPickTarget
 	xref	_ALV_7010e
 	xref	_ALV_70126
 	xref	_ALV_701da
@@ -36,20 +36,20 @@
 
 	section	text,code
 
-; _FUN_16828 [$16828-$168a6] is implemented in C (src/)
+; _AiTryTurnUndead [$16828-$168a6] is implemented in C (src/)
 
 ; _FUN_168a6 [$168a6-$168b6] is implemented in C (src/)
 
-; _FUN_168b6 [$168b6-$169ca] is implemented in C (src/)
+; _AiTryCast [$168b6-$169ca] is implemented in C (src/)
 
-; _FUN_169ca [$169ca-$16b92] is implemented in C (src/)
+; _AiStepDirection [$169ca-$16b92] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_16b92   [$16b92]
-; called from: _FUN_16f84
+; _MonsterMove   [$16b92]
+; called from: _MonsterTurn
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_16b92:
+_MonsterMove:
 	link.w	a5,#$fffe
 	movem.l	d2-d5/a2,-(sp)
 	movea.l	8(a5),a2
@@ -149,7 +149,7 @@ _LAB_16cac:
 	movea.l	64(a2),a0
 	move.l	12(a0),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d4
 	addq.w	#8,sp
 	bra.w	_LAB_16d18
@@ -200,7 +200,7 @@ _LAB_16d20:
 	move.b	d3,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_169ca
+	jsr	_AiStepDirection
 	tst.b	d0
 	lea	12(sp),sp
 	bne.w	_LAB_16d68
@@ -297,7 +297,7 @@ _LAB_16e32:
 	move.w	#1,-(sp)
 	move.w	#$ff,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_1b224
+	jsr	_AiPickTarget
 	tst.b	d0
 	lea	12(sp),sp
 	bne.w	_LAB_16e56
@@ -319,7 +319,7 @@ _LAB_16e64:
 	bne.w	_LAB_16e84
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _FUN_490e4
+	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_16e84
@@ -338,13 +338,13 @@ _LAB_16e8a:
 	move.b	d5,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	movea.l	64(a2),a0
 	moveq	#0,d0
 	move.b	11(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_185cc
+	jsr	_CombatAttacks
 	tst.b	388(a2)
 	lea	16(sp),sp
 	bne.w	_LAB_16ec6
@@ -362,7 +362,7 @@ _LAB_16ec6:
 	move.b	11(a0),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_183e0
+	jsr	_CombatStep
 	addq.w	#6,sp
 _LAB_16ee4:
 	tst.b	388(a2)
@@ -396,7 +396,7 @@ _LAB_16f0e:
 	tst.b	22(a0)
 	bne.w	_LAB_16f34
 	move.l	a2,-(sp)
-	jsr	_FUN_168b6
+	jsr	_AiTryCast
 	move.b	d0,d2
 	addq.w	#4,sp
 _LAB_16f34:

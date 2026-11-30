@@ -14,10 +14,10 @@ extern volatile UBYTE DAT_768fe;
 extern UBYTE * volatile DAT_77942;
 
 /*
- * FUN_4a078   [$4a078, original module m4890a_2]
- * called from: FUN_48b0e, FUN_48f3e, FUN_491c0
+ * DrawCombatCell   [$4a078, original module m4890a_2]
+ * called from: DrawCombatCellAt, RedrawGroundAt, ScrollViewTo
  */
-void FUN_4a078(WORD p1,WORD p2,WORD p3,WORD p4)
+void DrawCombatCell(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;

@@ -5,15 +5,15 @@
 	include	"pod.i"
 
 	xdef	_FUN_1b4a4
-	xdef	_FUN_1bb10
+	xdef	_CombatSpellTargets
 	xref	_FUN_1b466
 	xref	_FUN_1b680
 	xref	_FUN_1ba16
 	xref	_FUN_1bf74
-	xref	_FUN_1bffc
-	xref	_FUN_1c09e
+	xref	_SetCombatControl
+	xref	_AnimateRay
 	xref	_FUN_1c0fc
-	xref	_FUN_1c188
+	xref	_MonsterRayAttack
 	xref	_ALV_7025e
 	xref	_ALV_702dc
 	xref	_ALV_70480
@@ -81,7 +81,7 @@ _LAB_1b4ee:
 	move.w	#3,-(sp)
 	move.w	_DAT_76d48(a4),-(sp)
 	move.w	_DAT_76d46(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_71c32(a4),d0
 	ext.w	d0
 	add.w	d0,_DAT_76d46(a4)
@@ -102,7 +102,7 @@ _LAB_1b526:
 	move.w	#3,-(sp)
 	move.w	_DAT_76d48(a4),-(sp)
 	move.w	_DAT_76d46(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DirDX(a4),d0
 	ext.w	d0
 	add.w	d0,_DAT_76d46(a4)
@@ -123,7 +123,7 @@ _LAB_1b55c:
 	move.w	#3,-(sp)
 	move.w	_DAT_76d48(a4),-(sp)
 	move.w	_DAT_76d46(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_71c2e(a4),d0
 	ext.w	d0
 	add.w	d0,_DAT_76d46(a4)
@@ -144,7 +144,7 @@ _LAB_1b594:
 	move.w	#3,-(sp)
 	move.w	_DAT_76d48(a4),-(sp)
 	move.w	_DAT_76d46(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_71c30(a4),d0
 	ext.w	d0
 	add.w	d0,_DAT_76d46(a4)
@@ -260,11 +260,11 @@ _LAB_1b67a:
 ; _FUN_1ba16 [$1ba16-$1bb10] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1bb10   [$1bb10]
+; _CombatSpellTargets   [$1bb10]
 ; called from: _FUN_19700
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_1bb10:
+_CombatSpellTargets:
 	link.w	a5,#$ffd8
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.b	9(a5),d3
@@ -280,7 +280,7 @@ _FUN_1bb10:
 	bra.w	_LAB_1bb4a
 _LAB_1bb3c:
 	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _FUN_2a854
+	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
 	move.b	d0,-39(a5)
 	addq.w	#4,sp
 _LAB_1bb4a:
@@ -625,7 +625,7 @@ _LAB_1bea6:
 	move.w	-10(a5),d0
 	add.w	d4,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70480(a4)                     ; far call -> _FUN_37798
+	jsr	_ALV_70480(a4)                     ; far call -> _LineOfSight
 	tst.b	d0
 	lea	16(sp),sp
 	beq.w	_LAB_1bf24
@@ -664,12 +664,12 @@ _LAB_1bf66:
 
 ; _FUN_1bf74 [$1bf74-$1bffc] is implemented in C (src/)
 
-; _FUN_1bffc [$1bffc-$1c09e] is implemented in C (src/)
+; _SetCombatControl [$1bffc-$1c09e] is implemented in C (src/)
 
-; _FUN_1c09e [$1c09e-$1c0fc] is implemented in C (src/)
+; _AnimateRay [$1c09e-$1c0fc] is implemented in C (src/)
 
 ; _FUN_1c0fc [$1c0fc-$1c188] is implemented in C (src/)
 
-; _FUN_1c188 [$1c188-$1c450] is implemented in C (src/)
+; _MonsterRayAttack [$1c188-$1c450] is implemented in C (src/)
 
 	end

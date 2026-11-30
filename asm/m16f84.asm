@@ -6,13 +6,13 @@
 
 	xdef	_LAB_17468
 	xdef	_LAB_17471
-	xref	_FUN_16f84
+	xref	_MonsterTurn
 	xref	_FUN_17372
 	xref	_FUN_173c0
 
 	section	text,code
 
-; _FUN_16f84 [$16f84-$17372] is implemented in C (src/)
+; _MonsterTurn [$16f84-$17372] is implemented in C (src/)
 
 ; _FUN_17372 [$17372-$173c0] is implemented in C (src/)
 

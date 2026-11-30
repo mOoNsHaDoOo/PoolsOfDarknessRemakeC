@@ -10,7 +10,7 @@ extern ItemType * volatile ItemTypes;
 
 /*
  * FUN_2b0b0   [$2b0b0, original module m2b0b0]
- * called from: FUN_13f6c, FUN_146a4, FUN_16f84, FUN_17372, FUN_185cc, FUN_18a0c, FUN_19596, FUN_1a252 ...
+ * called from: BuildCombatMenu, CombatAttacks, FUN_146a4, FUN_17372, FUN_18a0c, FUN_19596, FUN_1a252, FUN_1a40a ...
  */
 BYTE FUN_2b0b0(Player *p1)
 
@@ -28,7 +28,7 @@ BYTE FUN_2b0b0(Player *p1)
 
 /*
  * FUN_2b0e6   [$2b0e6, original module m2b0b0]
- * called from: FUN_13f6c, FUN_146a4, FUN_16f84, FUN_185cc, FUN_1930c, FUN_1a252, FUN_1a40a, FUN_1a518
+ * called from: AttackTarget, BuildCombatMenu, CombatAttacks, FUN_146a4, FUN_1a252, FUN_1a40a, MonsterTurn, TargetMenu
  */
 BYTE FUN_2b0e6(Player *p1)
 
@@ -47,7 +47,7 @@ BYTE FUN_2b0e6(Player *p1)
 
 /*
  * FUN_2b132   [$2b132, original module m2b0b0]
- * called from: FUN_16f84, FUN_18a0c, FUN_1a252, FUN_1a40a, FUN_1a518, FUN_24c8a
+ * called from: FUN_18a0c, FUN_1a252, FUN_1a40a, FUN_24c8a, MonsterTurn, TargetMenu
  */
 BYTE FUN_2b132(Player *p1,UBYTE *p2)
 

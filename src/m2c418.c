@@ -44,7 +44,7 @@ void FUN_2c42e(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 /*
  * FUN_2c462   [$2c462, original module m2c418]
- * called from: FUN_46f32, FUN_4a078
+ * called from: DrawCombatCell, DrawCombatIcon
  */
 void FUN_2c462(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
@@ -69,7 +69,7 @@ void FUN_2c48a(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 /*
  * FUN_2c4a8   [$2c4a8, original module m2c418]
- * called from: FUN_29d7e, FUN_46f32
+ * called from: DrawCombatIcon, FUN_29d7e
  */
 void FUN_2c4a8(UBYTE *p1,WORD p2)
 
@@ -120,7 +120,7 @@ void FUN_2c522(UBYTE *p1,WORD p2)
 
 /*
  * FUN_2c53c   [$2c53c, original module m2c418]
- * called from: Draw3DView, DrawOverheadMap, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_2c42e, FUN_2c462 ...
+ * called from: CenterView, Draw3DView, DrawOverheadMap, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_2c42e ...
  */
 void FUN_2c53c(WORD p1)
 
@@ -137,7 +137,7 @@ void FUN_2c53c(WORD p1)
 
 /*
  * FUN_2c564   [$2c564, original module m2c418]
- * called from: FUN_27180, FUN_278cc, FUN_29e70, FUN_2a510, FUN_38a84, FUN_39b60, LoadGameMenu
+ * called from: AnimateMissile, FUN_27180, FUN_278cc, FUN_38a84, FUN_39b60, LoadGameMenu, ShowCombatHit
  */
 void FUN_2c564(WORD p1)
 
@@ -151,7 +151,7 @@ void FUN_2c564(WORD p1)
 
 /*
  * FUN_2c57e   [$2c57e, original module m2c418]
- * called from: Draw3DView, FUN_16506, FUN_1d248, FUN_273d8, FUN_2f7ec, FUN_3d83a, FUN_3da52, FUN_3db3a ...
+ * called from: Draw3DView, FUN_1d248, FUN_273d8, FUN_2f7ec, FUN_3d83a, FUN_3da52, FUN_3db3a, FUN_48b02 ...
  */
 void FUN_2c57e(UBYTE *p1)
 
@@ -264,7 +264,7 @@ void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
 
 /*
  * FUN_2c804   [$2c804, original module m2c418]
- * called from: FUN_29d7e, FUN_2d8a0, FUN_46c60, FUN_46cea, FUN_46f32
+ * called from: DrawCombatIcon, FUN_29d7e, FUN_2d8a0, FUN_46c60, FUN_46cea
  */
 void FUN_2c804(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
 
@@ -345,7 +345,7 @@ void FUN_2c900(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 /*
  * FUN_2c956   [$2c956, original module m2c418]
- * called from: FUN_29e70, FUN_2a510, FUN_3cfc4
+ * called from: AnimateMissile, FUN_3cfc4, ShowCombatHit
  */
 void FUN_2c956(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -379,7 +379,7 @@ void FUN_2c956(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_2ca12   [$2ca12, original module m2c418]
- * called from: FUN_29e70, FUN_2a510, FUN_3d030
+ * called from: AnimateMissile, FUN_3d030, ShowCombatHit
  */
 void FUN_2ca12(WORD p1,WORD p2,WORD p3,WORD p4)
 

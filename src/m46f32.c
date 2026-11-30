@@ -15,10 +15,10 @@ extern __far BYTE LAB_47140[];
 extern __far BYTE LAB_47148[];
 
 /*
- * FUN_46f32   [$46f32, original module m46f32]
- * called from: FUN_1c7f4, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14, FUN_48b0e, FUN_48cbc, FUN_49334 ...
+ * DrawCombatIcon   [$46f32, original module m46f32]
+ * called from: CenterOnCombatant, CenterView, CombatantFalls, FUN_1c7f4, FUN_1c892, FUN_1c9f0, FUN_1cbb6, FUN_1cd14 ...
  */
-void FUN_46f32(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   WORD p1_00;

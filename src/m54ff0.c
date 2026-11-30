@@ -84,7 +84,7 @@ WORD FUN_55064(void)
 
 /*
  * ResetClipRect   [$55110, original module m54ff0]
- * called from: ClearStatusLine, Draw3DView, FUN_38244, FUN_48b0e, FUN_48cbc, FUN_49334, FUN_49488, FUN_497c4 ...
+ * called from: CenterOnCombatant, CenterView, ClearStatusLine, CombatantFalls, Draw3DView, FUN_38244, FUN_58ef2, RedrawCombatCell ...
  */
 void ResetClipRect(void)
 

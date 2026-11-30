@@ -52,7 +52,7 @@ void FUN_25990(Player *p1)
   
   lVar1 = FUN_24c8a(CurrentPlayer);
   if ((lVar1 != 0) && (*(BYTE *)(lVar1 + 0x2e) == 'J')) {
-    FUN_21e06(p1,6,(LONG)LAB_259c6 /* "is slain" */);
+    KnockOut(p1,6,(LONG)LAB_259c6 /* "is slain" */);
   }
   return;
 }

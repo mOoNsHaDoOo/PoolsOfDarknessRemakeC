@@ -30,7 +30,7 @@ _FUN_42f42:
 	pea	_LAB_42f74(pc)
 	move.w	#1,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_70246(a4)                     ; far call -> _FUN_2a510
+	jsr	_ALV_70246(a4)                     ; far call -> _ShowCombatHit
 	lea	10(sp),sp
 _LAB_42f72:
 	rts

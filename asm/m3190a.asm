@@ -10,7 +10,7 @@
 	xref	_FUN_3237a
 	xref	_FUN_32426
 	xref	_FUN_3264e
-	xref	_FUN_32a52
+	xref	_UseItemInCombat
 	xref	_FUN_32d7a
 	xref	_FUN_330f4
 	xref	_ALV_701b6
@@ -56,7 +56,7 @@
 
 ;----------------------------------------------------------------------
 ; _DropItemToVault   [$3190a]
-; called from: $703e0, _FUN_13b8e, _FUN_3149e, _FUN_4dd14
+; called from: $703e0, _FUN_3149e, _FUN_4dd14, _PlayerCombatTurn
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _DropItemToVault:
@@ -286,7 +286,7 @@ _LAB_31bb4:
 _LAB_31bce:
 	move.l	d6,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_32a52
+	jsr	_UseItemInCombat
 	cmpi.b	#5,_GameMode(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_31be4

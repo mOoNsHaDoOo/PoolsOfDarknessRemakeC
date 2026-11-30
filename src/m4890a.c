@@ -5,6 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG CloudList;
+extern volatile UBYTE CombatOccupancy;
 extern volatile UBYTE CombatantCount;
 extern volatile UBYTE CombatantPos;
 extern volatile LONG Combatants;
@@ -18,7 +20,6 @@ extern UBYTE * volatile DAT_73446;
 extern UBYTE * volatile DAT_73452;
 extern volatile UBYTE DAT_7502a;
 extern volatile UBYTE DAT_75b10;
-extern volatile LONG DAT_75b8e;
 extern UBYTE * volatile DAT_75cf4;
 extern volatile BYTE DAT_75e23;
 extern volatile BYTE DAT_75e25;
@@ -27,7 +28,6 @@ extern volatile UBYTE DAT_7629e;
 extern volatile UBYTE DAT_7629f;
 extern volatile UBYTE DAT_762a1;
 extern UBYTE DAT_762a2;
-extern volatile UBYTE DAT_7641a;
 extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
@@ -53,7 +53,7 @@ void FUN_4890a(void)
 
 /*
  * FUN_4890c   [$4890c, original module m4890a]
- * called from: FUN_138e2, FUN_48946, RunEcl
+ * called from: CombatMainLoop, FUN_48946, RunEcl
  */
 void FUN_4890c(WORD p1)
 
@@ -64,7 +64,7 @@ void FUN_4890c(WORD p1)
 
 /*
  * ClearMem   [$4891c, original module m4890a]
- * called from: EclCompareAnd, EclPartySurprise, FUN_12a96, FUN_16506, FUN_17cc8, FUN_185cc, FUN_1980a, FUN_1bb10 ...
+ * called from: CombatAttacks, CombatSpellTargets, EclCompareAnd, EclPartySurprise, FUN_12a96, FUN_17cc8, FUN_1980a, FUN_20054 ...
  */
 void ClearMem(LONG p1,WORD p2)
 
@@ -123,7 +123,7 @@ BYTE FUN_48946(void)
 
 /*
  * FUN_489ce   [$489ce, original module m4890a]
- * called from: FUN_13b8e, FUN_173c0, FUN_1a518, FUN_1eb3e, FUN_273d8, FUN_2d730, FUN_307cc, FUN_355c2 ...
+ * called from: FUN_173c0, FUN_1eb3e, FUN_273d8, FUN_2d730, FUN_307cc, FUN_355c2, FUN_362b6, FUN_36d62 ...
  */
 void FUN_489ce(void)
 
@@ -134,7 +134,7 @@ void FUN_489ce(void)
 
 /*
  * FUN_489d2   [$489d2, original module m4890a]
- * called from: FUN_16196, FUN_16506, FUN_489ce
+ * called from: FUN_489ce, PlaceCombatants, StartCombat
  */
 void FUN_489d2(void)
 
@@ -186,10 +186,10 @@ void FUN_48a24(void)
 }
 
 /*
- * FUN_48a38   [$48a38, original module m4890a]
- * called from: FUN_37bd4, FUN_48b0e, FUN_48daa, FUN_48f3e, FUN_490e4, FUN_4964e, FUN_497c4
+ * ShapeCell   [$48a38, original module m4890a]
+ * called from: CombatantFalls, CombatantVisible, DrawCombatCellAt, FUN_4964e, FindInArea, RebuildOccupancy, RedrawGroundAt
  */
-BYTE FUN_48a38(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
+BYTE ShapeCell(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
 
 {
   UBYTE bVar1;
@@ -206,10 +206,10 @@ BYTE FUN_48a38(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
 }
 
 /*
- * FUN_48a98   [$48a98, original module m4890a]
- * called from: FUN_491c0
+ * UpdateViewPositions   [$48a98, original module m4890a]
+ * called from: ScrollViewTo
  */
-void FUN_48a98(void)
+void UpdateViewPositions(void)
 
 {
   UWORD uVar1;
@@ -227,7 +227,7 @@ void FUN_48a98(void)
 
 /*
  * FUN_48b02   [$48b02, original module m4890a]
- * called from: FUN_2aef2, FUN_3149e
+ * called from: CenterViewOnCursor, FUN_3149e
  */
 void FUN_48b02(void)
 
@@ -237,10 +237,10 @@ void FUN_48b02(void)
 }
 
 /*
- * FUN_48eda   [$48eda, original module m4890a]
- * called from: FUN_1a518, FUN_40f32, FUN_415ce, FUN_41bb0, FUN_41e5a, FUN_4417a, FUN_46588, FUN_46614 ...
+ * CombatMapCell   [$48eda, original module m4890a]
+ * called from: DrawCombatCellAt, FUN_40f32, FUN_415ce, FUN_41bb0, FUN_41e5a, FUN_46588, FUN_46614, FUN_4964e ...
  */
-void FUN_48eda(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
+void CombatMapCell(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
 
 {
   if (((((BYTE)p1 < '\0') || ('1' < (BYTE)p1)) || ((BYTE)p2 < '\0')) || (0x18 < (BYTE)p2)) {
@@ -249,16 +249,16 @@ void FUN_48eda(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
   }
   else {
     *p4 = *(UBYTE *)(Combatants + 9 + (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32);
-    *p3 = (&DAT_7641a)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32];
+    *p3 = (&CombatOccupancy)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32];
   }
   return;
 }
 
 /*
- * FUN_490b4   [$490b4, original module m4890a]
- * called from: FUN_183e0, FUN_29e70, FUN_48b0e, FUN_48f3e, FUN_490e4, FUN_49334, FUN_497c4
+ * InView   [$490b4, original module m4890a]
+ * called from: AnimateMissile, CenterView, CombatStep, CombatantFalls, CombatantVisible, DrawCombatCellAt, RedrawGroundAt
  */
-BYTE FUN_490b4(WORD p1,WORD p2)
+BYTE InView(WORD p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -273,10 +273,10 @@ BYTE FUN_490b4(WORD p1,WORD p2)
 }
 
 /*
- * FUN_490e4   [$490e4, original module m4890a]
- * called from: CastSpell, FUN_13a64, FUN_16b92, FUN_1930c, FUN_22822, FUN_2a510, FUN_43dc4, FUN_48b0e ...
+ * CombatantVisible   [$490e4, original module m4890a]
+ * called from: AttackTarget, CastSpell, CenterOnCombatant, CenterView, CombatantFalls, CombatantTurn, FUN_22822, FUN_43dc4 ...
  */
-BYTE FUN_490e4(Player *p1,WORD p2)
+BYTE CombatantVisible(Player *p1,WORD p2)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
@@ -293,12 +293,12 @@ BYTE FUN_490e4(Player *p1,WORD p2)
   }
   else {
     for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
-      cVar2 = FUN_48a38((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+      cVar2 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),
                         &(*(BYTE *)((UBYTE *)frame_ + 2)));
       if (cVar2 != '\0') {
-        cVar3 = FUN_490b4((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
-                          (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                          (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1]);
+        cVar3 = InView((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
+                       (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
+                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1]);
         if (cVar3 == '\0') {
           cVar3 = '\0';
           if ((BYTE)p2 != '\0') {
@@ -318,10 +318,10 @@ BYTE FUN_490e4(Player *p1,WORD p2)
 }
 
 /*
- * FUN_491c0   [$491c0, original module m4890a]
- * called from: FUN_49334
+ * ScrollViewTo   [$491c0, original module m4890a]
+ * called from: CenterView
  */
-BYTE FUN_491c0(WORD p1,WORD p2,WORD p3)
+BYTE ScrollViewTo(WORD p1,WORD p2,WORD p3)
 
 {
   BYTE cVar1;
@@ -361,12 +361,12 @@ BYTE FUN_491c0(WORD p1,WORD p2,WORD p3)
     for (local_6 = '\0'; local_6 < 7; local_6++) {
       cVar2 = *(BYTE *)(Combatants + 3);
       for (local_5 = '\0'; local_5 < 7; local_5++) {
-        FUN_4a078((WORD)local_5,(WORD)local_6,(WORD)cVar2,(WORD)cVar1);
+        DrawCombatCell((WORD)local_5,(WORD)local_6,(WORD)cVar2,(WORD)cVar1);
         cVar2++;
       }
       cVar1++;
     }
-    FUN_48a98();
+    UpdateViewPositions();
     cVar1 = 1;
   }
   else {
@@ -376,10 +376,10 @@ BYTE FUN_491c0(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_49488   [$49488, original module m4890a]
- * called from: CastSpell, FUN_142c4, FUN_16b92, FUN_1930c, FUN_43dc4, FUN_44370, FUN_4482c, FUN_449c8 ...
+ * CenterOnCombatant   [$49488, original module m4890a]
+ * called from: AttackTarget, BreathLightning, BreathPoison, CastSpell, CombatMove, FUN_43dc4, FUN_44370, GazeAttack ...
  */
-void FUN_49488(Player *p1,WORD p2,WORD p3,WORD p4)
+void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -389,28 +389,28 @@ void FUN_49488(Player *p1,WORD p2,WORD p3,WORD p4)
   WORD p4_00;
   
   bVar1 = CombatantIndex(p1);
-  cVar2 = FUN_490e4(p1,1);
+  cVar2 = CombatantVisible(p1,1);
   if ((cVar2 == '\0') && (DAT_75e25 != '\0')) {
     p4_00 = 8;
     p3_00 = 3;
     cVar2 = CombatantY(p1);
     p2_00 = (WORD)cVar2;
     cVar2 = CombatantX(p1);
-    FUN_49334((WORD)cVar2,p2_00,p3_00,p4_00);
+    CenterView((WORD)cVar2,p2_00,p3_00,p4_00);
   }
   if (((((WORD)((ULONG)(LONG)(WORD)(UWORD)p1->turn->facing / 4) !=
          (WORD)((ULONG)(LONG)(WORD)(p2 & 0xff) / 4)) || ((BYTE)p3 != '\0')) || ((BYTE)p4 != '\0')) &&
      (DAT_75e25 != '\0')) {
-    FUN_48f3e(0,0,(UWORD)bVar1);
+    DrawCombatCellAt(0,0,(UWORD)bVar1);
   }
   p1->turn->facing = (UBYTE)p2;
   if ((BYTE)p4 == '\0') {
-    cVar2 = FUN_490e4(p1,0);
+    cVar2 = CombatantVisible(p1,0);
     if ((cVar2 != '\0') && (DAT_75e25 != '\0')) {
-      FUN_49d22();
-      FUN_46f32((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],p2 & 0xff,(WORD)(BYTE)p3,
-                (UWORD)p1->icon_slot);
+      ClipCombatView();
+      DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
+                     (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],p2 & 0xff,(WORD)(BYTE)p3,
+                     (UWORD)p1->icon_slot);
       ResetClipRect();
       FUN_2c5e8();
     }
@@ -420,7 +420,7 @@ void FUN_49488(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * CombatantX   [$4958c, original module m4890a]
- * called from: CastSpell, FUN_13a64, FUN_13f6c, FUN_142c4, FUN_16506, FUN_16f84, FUN_18334, FUN_185cc ...
+ * called from: AffectSpellTargets, AimCursor, AnimateRay, BerserkEffect, BreathLightning, BreathPoison, BuildCombatMenu, CastSpell ...
  */
 BYTE CombatantX(Player *p1)
 
@@ -433,7 +433,7 @@ BYTE CombatantX(Player *p1)
 
 /*
  * CombatantY   [$495b8, original module m4890a]
- * called from: CastSpell, FUN_13a64, FUN_13f6c, FUN_142c4, FUN_16506, FUN_16f84, FUN_18334, FUN_185cc ...
+ * called from: AffectSpellTargets, AimCursor, AnimateRay, BerserkEffect, BreathLightning, BreathPoison, BuildCombatMenu, CastSpell ...
  */
 BYTE CombatantY(Player *p1)
 
@@ -446,7 +446,7 @@ BYTE CombatantY(Player *p1)
 
 /*
  * CombatantSize   [$495e4, original module m4890a]
- * called from: FUN_1ac50, FUN_1ba16, FUN_1c62c, FUN_21fee, FUN_25756, FUN_26230, FUN_2a8a8, FUN_2a994
+ * called from: BerserkEffect, CharmEffect, CombatantsNear, EffectEventCheck, FUN_1ac50, FUN_1ba16, FUN_1c62c, FUN_2a994
  */
 BYTE CombatantSize(Player *p1)
 
@@ -459,7 +459,7 @@ BYTE CombatantSize(Player *p1)
 
 /*
  * FUN_4964e   [$4964e, original module m4890a]
- * called from: FUN_142c4, FUN_15970, FUN_169ca, FUN_17d36, FUN_22822, FUN_49ace
+ * called from: AiStepDirection, CombatMove, FUN_15970, FUN_22822, PlaceCombatant, PrepareCombatTurn
  */
 void FUN_4964e(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 
@@ -480,12 +480,12 @@ void FUN_4964e(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
   cVar1 = (&DAT_7629d)[(LONG)(WORD)(UWORD)bVar2 * 6];
   (*(BYTE *)((UBYTE *)frame_ + 5)) = (&DAT_7629f)[(LONG)(WORD)(UWORD)bVar2 * 6];
   for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
-    cVar3 = FUN_48a38((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 4)),
+    cVar3 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6],p2_00,&(*(BYTE *)((UBYTE *)frame_ + 4)),
                       &(*(BYTE *)((UBYTE *)frame_ + 3)));
     if (cVar3 != '\0') {
-      FUN_48eda((WORD)(BYTE)((&DirDX)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 4)) + cVar1),
-                (WORD)(BYTE)((&DirDY)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 3)) + (*(BYTE *)((UBYTE *)frame_ + 5))),&(*(UBYTE *)((UBYTE *)frame_ + 7)),&(*(UBYTE *)((UBYTE *)frame_ + 6))
-               );
+      CombatMapCell((WORD)(BYTE)((&DirDX)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 4)) + cVar1),
+                    (WORD)(BYTE)((&DirDY)[(WORD)(p2 & 0xff)] + (*(BYTE *)((UBYTE *)frame_ + 3)) + (*(BYTE *)((UBYTE *)frame_ + 5))),&(*(UBYTE *)((UBYTE *)frame_ + 7)),
+                    &(*(UBYTE *)((UBYTE *)frame_ + 6)));
       if ((*(UBYTE *)((UBYTE *)frame_ + 7)) == bVar2) {
         (*(UBYTE *)((UBYTE *)frame_ + 7)) = 0;
       }
@@ -508,10 +508,10 @@ void FUN_4964e(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 }
 
 /*
- * FUN_497c4   [$497c4, original module m4890a]
- * called from: DamagePlayer, FUN_17fdc, FUN_21e06, TurnUndead
+ * CombatantFalls   [$497c4, original module m4890a]
+ * called from: DamagePlayer, DealDamage, KnockOut, TurnUndead
  */
-void FUN_497c4(Player *p1)
+void CombatantFalls(Player *p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
@@ -532,25 +532,26 @@ void FUN_497c4(Player *p1)
       bVar1 = CombatantIndex(p1);
       cVar2 = CombatantX(p1);
       cVar3 = CombatantY(p1);
-      cVar4 = FUN_490e4(p1,1);
+      cVar4 = CombatantVisible(p1,1);
       if (cVar4 == '\0') {
-        FUN_49334((WORD)cVar2,(WORD)cVar3,3,8);
+        CenterView((WORD)cVar2,(WORD)cVar3,3,8);
       }
-      FUN_48f3e(0,0,(UWORD)bVar1);
+      DrawCombatCellAt(0,0,(UWORD)bVar1);
       FUN_3faf0(6);
-      FUN_49d22();
+      ClipCombatView();
       for (uVar5 = 0; (UBYTE)uVar5 < 9; uVar5 = (UWORD)(UBYTE)((UBYTE)uVar5 + 1)) {
         for (p2 = 0; (UBYTE)p2 < 6; p2 = (UWORD)(UBYTE)((UBYTE)p2 + 1)) {
-          cVar4 = FUN_48a38((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6],p2,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+          cVar4 = ShapeCell((UWORD)(UBYTE)(&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6],p2,&(*(BYTE *)((UBYTE *)frame_ + 3)),
                             &(*(BYTE *)((UBYTE *)frame_ + 2)));
           if ((cVar4 != '\0') &&
-             (cVar4 = FUN_490b4((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
-                                (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                                (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1]),
+             (cVar4 = InView((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
+                             (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
+                             (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1]),
              cVar4 != '\0')) {
-            FUN_46f32((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
-                      (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
-                      (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],3,uVar5 & 1,0x18);
+            DrawCombatIcon((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) +
+                           (WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)bVar1 + 3),
+                           (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)bVar1],3,uVar5 & 1,
+                           0x18);
           }
         }
         FUN_2c5e8();
@@ -575,11 +576,11 @@ void FUN_497c4(Player *p1)
         *(WORD *)(&DAT_768fc + (LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10) = (WORD)cVar3;
       }
       WaitShort();
-      FUN_48f3e(0,0,(UWORD)bVar1);
+      DrawCombatCellAt(0,0,(UWORD)bVar1);
       bVar1 = CombatantIndex(p1);
       (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar1 * 6] = 0;
-      FUN_48daa();
-      FUN_49334(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,3,8);
+      RebuildOccupancy();
+      CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,3,8);
       p1->turn->initiative = 0;
       p1->turn->movement_left = 0;
       p1->turn->guarding = 0;
@@ -593,10 +594,10 @@ void FUN_497c4(Player *p1)
 }
 
 /*
- * FUN_49ace   [$49ace, original module m4890a]
- * called from: FUN_142c4, FUN_23c32, FUN_42838, FUN_4358a
+ * PlaceCombatant   [$49ace, original module m4890a]
+ * called from: CombatMove, FUN_23c32, SpellStoneToFlesh, SpellTeleport
  */
-BYTE FUN_49ace(Player *p1,WORD p2,WORD p3,WORD p4)
+BYTE PlaceCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
     LONG frame_[6];   /* original stack frame: uStack_7=-$7, local_6=-$6, local_5=-$5 */
@@ -636,7 +637,7 @@ BYTE FUN_49ace(Player *p1,WORD p2,WORD p3,WORD p4)
           *(UBYTE *)(Combatants + 9 + (ULONG)(UBYTE)p2 + (LONG)(WORD)(p3 & 0xff) * 0x32) = (*(UBYTE *)((UBYTE *)frame_ + 2));
         }
       }
-      FUN_48daa();
+      RebuildOccupancy();
     }
     else {
       (&DAT_762a1)[(LONG)(WORD)(UWORD)bVar2 * 6] = 0;
@@ -649,10 +650,10 @@ BYTE FUN_49ace(Player *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_49ca4   [$49ca4, original module m4890a]
- * called from: BeginCasting, FUN_13a64, FUN_13b8e, FUN_1a252, FUN_23026, FUN_23c32, TurnUndead
+ * SetCombatantFrame   [$49ca4, original module m4890a]
+ * called from: BeginCasting, CombatantTurn, FUN_1a252, FUN_23026, FUN_23c32, PlayerCombatTurn, TurnUndead
  */
-void FUN_49ca4(Player *p1,WORD p2,WORD p3)
+void SetCombatantFrame(Player *p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -670,7 +671,7 @@ void FUN_49ca4(Player *p1,WORD p2,WORD p3)
     cVar2 = CombatantY(p1);
     p2_00 = (WORD)cVar2;
     cVar2 = CombatantX(p1);
-    FUN_49334((WORD)cVar2,p2_00,p3_00,p4);
+    CenterView((WORD)cVar2,p2_00,p3_00,p4);
   }
   *(UBYTE *)(Combatants + 6) = 0;
   *(UBYTE *)(Combatants + 7) = 1;
@@ -678,10 +679,10 @@ void FUN_49ca4(Player *p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_49d22   [$49d22, original module m4890a]
- * called from: FUN_48b0e, FUN_48cbc, FUN_49334, FUN_49488, FUN_497c4
+ * ClipCombatView   [$49d22, original module m4890a]
+ * called from: CenterOnCombatant, CenterView, CombatantFalls, RedrawCombatCell, RedrawGroundAt
  */
-void FUN_49d22(void)
+void ClipCombatView(void)
 
 {
   SetClipRect(0x1f44,0x1f44,0x1f98,0x1f98);
@@ -690,7 +691,7 @@ void FUN_49d22(void)
 
 /*
  * FUN_49d3a   [$49d3a, original module m4890a]
- * called from: FUN_16196, FUN_40f32, FUN_497c4, FUN_4a078
+ * called from: CombatantFalls, DrawCombatCell, FUN_40f32, PlaceCombatants
  */
 BYTE FUN_49d3a(WORD p1,WORD p2)
 
@@ -701,7 +702,7 @@ BYTE FUN_49d3a(WORD p1,WORD p2)
   
   cVar2 = *(BYTE *)(Combatants + 9 + (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32);
   if (((cVar2 == 0x1d) || (cVar2 == 0x1c)) || (cVar2 == 0x1b)) {
-    for (lVar3 = DAT_75b8e; lVar3 != 0; lVar3 = *(LONG *)(lVar3 + 4)) {
+    for (lVar3 = CloudList; lVar3 != 0; lVar3 = *(LONG *)(lVar3 + 4)) {
       for (uVar1 = 1; (UBYTE)uVar1 < 10; uVar1 = (UWORD)(UBYTE)((UBYTE)uVar1 + 1)) {
         if (((*(BYTE *)(lVar3 + 0x12 + (LONG)(WORD)uVar1) != '\0') &&
             ((WORD)(BYTE)(&DirDX)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar1]] +
@@ -725,10 +726,10 @@ BYTE FUN_49d3a(WORD p1,WORD p2)
 }
 
 /*
- * FUN_49e56   [$49e56, original module m4890a]
- * called from: FUN_4a02a
+ * DirectionBetween   [$49e56, original module m4890a]
+ * called from: DirectionToward
  */
-BYTE FUN_49e56(WORD p1,WORD p2,WORD p3,WORD p4)
+BYTE DirectionBetween(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -737,9 +738,9 @@ BYTE FUN_49e56(WORD p1,WORD p2,WORD p3,WORD p4)
   WORD iVar3;
   UBYTE local_6;
   
-  cVar4 = FUN_3d07a(p3 - p1);
+  cVar4 = AbsByte(p3 - p1);
   iVar2 = (WORD)cVar4;
-  cVar4 = FUN_3d07a(p4 - p2);
+  cVar4 = AbsByte(p4 - p2);
   iVar3 = (WORD)cVar4;
   local_6 = 0;
   bVar1 = false;
@@ -824,10 +825,10 @@ BYTE FUN_49e56(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_4a02a   [$4a02a, original module m4890a]
- * called from: FUN_16b92, FUN_16f84, FUN_18eae, FUN_1929c, FUN_1930c, FUN_19f24, FUN_19fd4, FUN_44370 ...
+ * DirectionToward   [$4a02a, original module m4890a]
+ * called from: AttackTarget, BreathLightning, BreathPoison, FUN_19f24, FUN_44370, GazeAttack, MonsterMove, MonsterTurn ...
  */
-BYTE FUN_4a02a(Player *p1,Player *p2)
+BYTE DirectionToward(Player *p1,Player *p2)
 
 {
   BYTE cVar1;
@@ -842,7 +843,7 @@ BYTE FUN_4a02a(Player *p1,Player *p2)
   cVar1 = CombatantY(p1);
   p2_00 = (WORD)cVar1;
   cVar1 = CombatantX(p1);
-  cVar1 = FUN_49e56((WORD)cVar1,p2_00,p3,p4);
+  cVar1 = DirectionBetween((WORD)cVar1,p2_00,p3,p4);
   return cVar1;
 }
 

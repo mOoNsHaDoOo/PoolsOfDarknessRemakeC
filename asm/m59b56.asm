@@ -221,7 +221,7 @@ _LAB_59ebc:
 
 ;----------------------------------------------------------------------
 ; _KeyPressed   [$59efc]
-; called from: $54fba, $70ba2, _FUN_138e2, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
+; called from: $54fba, $70ba2, _CombatMainLoop, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _KeyPressed:
@@ -265,7 +265,7 @@ _LAB_59f64:
 
 ;----------------------------------------------------------------------
 ; _GetKey   [$59f68]
-; called from: $54fd2, $70ba8, _FUN_138e2, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
+; called from: $54fd2, $70ba8, _CombatMainLoop, _FUN_27724, _FUN_307cc, _FUN_34b54, _FUN_3846a, _FUN_384e2 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetKey:

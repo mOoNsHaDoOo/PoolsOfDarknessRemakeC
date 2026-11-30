@@ -144,7 +144,7 @@ _LAB_4442c:
 	bra.w	_LAB_444b4
 _LAB_44492:
 	move.l	a2,-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _FUN_2a854
+	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
 	moveq	#0,d1
 	move.b	d2,d1
 	asl.l	#2,d1
@@ -174,7 +174,7 @@ _LAB_444b4:
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.l	_DAT_757f2(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,-24(a5)
 	move.l	a2,-(sp)
 	jsr	_ALV_701d4(a4)                     ; far call -> _FUN_29122
@@ -184,9 +184,9 @@ _LAB_444b4:
 	move.b	-24(a5),d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	move.w	#$13,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$1e,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
@@ -209,7 +209,7 @@ _LAB_444b4:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
 	moveq	#1,d2
 	lea	48(sp),sp
 	bra.w	_LAB_445a8

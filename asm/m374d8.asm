@@ -6,14 +6,14 @@
 
 	xdef	_FUN_374fc
 	xdef	_FUN_378f4
-	xdef	_FUN_37bd4
+	xdef	_FindInArea
 	xdef	_FUN_37f40
 	xdef	_FUN_3815c
 	xref	_FUN_374d8
 	xref	_FUN_374da
 	xref	_FUN_37608
 	xref	_FUN_3766e
-	xref	_FUN_37798
+	xref	_LineOfSight
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
 	xref	_FUN_38160
@@ -51,7 +51,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_374fc   [$374fc]
-; called from: _FUN_37bd4
+; called from: _FindInArea
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_374fc:
@@ -169,11 +169,11 @@ _LAB_37600:
 
 ; _FUN_3766e [$3766e-$37798] is implemented in C (src/)
 
-; _FUN_37798 [$37798-$378f4] is implemented in C (src/)
+; _LineOfSight [$37798-$378f4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_378f4   [$378f4]
-; called from: $70488, _CastSpell, _FUN_185cc, _FUN_37bd4, _FUN_43dc4
+; called from: $70488, _CastSpell, _CombatAttacks, _FUN_43dc4, _FindInArea
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _FUN_378f4:
@@ -565,11 +565,11 @@ _LAB_37bca:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_37bd4   [$37bd4]
-; called from: $7048e, _FUN_1980a, _FUN_1ac50, _FUN_1ba16, _FUN_1c62c, _FUN_21fee, _FUN_25756, _FUN_26230 ...
+; _FindInArea   [$37bd4]
+; called from: $7048e, _BerserkEffect, _CharmEffect, _CombatantsNear, _EffectEventCheck, _FUN_1980a, _FUN_1ac50, _FUN_1ba16 ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) word, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_37bd4:
+_FindInArea:
 	link.w	a5,#$ffe0
 	movem.l	d2-d7/a2,-(sp)
 	moveq	#0,d2
@@ -583,7 +583,7 @@ _LAB_37be0:
 	moveq	#0,d0
 	move.b	17(a5),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_706fc(a4)                     ; far call -> _FUN_48a38
+	jsr	_ALV_706fc(a4)                     ; far call -> _ShapeCell
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_37c2c
@@ -645,7 +645,7 @@ _LAB_37c74:
 	moveq	#0,d1
 	move.b	5(a0,d0.l),d1
 	move.w	d1,-(sp)
-	jsr	_ALV_706fc(a4)                     ; far call -> _FUN_48a38
+	jsr	_ALV_706fc(a4)                     ; far call -> _ShapeCell
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_37cfe
@@ -763,7 +763,7 @@ _LAB_37d32:
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_37798
+	jsr	_LineOfSight
 	tst.b	d0
 	lea	16(sp),sp
 	beq.w	_LAB_37e06

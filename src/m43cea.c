@@ -48,7 +48,7 @@ BYTE FUN_43cea(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4,LONG p5,LONG p6,UBYTE *p7,
       *p8 = *p7;
     }
   }
-  cVar1 = FUN_37798((WORD)(BYTE)*p4,(WORD)(BYTE)*p3,p8,p6,(UBYTE *)p9);
+  cVar1 = LineOfSight((WORD)(BYTE)*p4,(WORD)(BYTE)*p3,p8,p6,(UBYTE *)p9);
   *(UWORD *)p9 = *(UWORD *)p9 >> 1;
   return cVar1;
 }
@@ -102,16 +102,16 @@ void FUN_43dc4(void)
       uVar5 = (UWORD)(UBYTE)((BYTE)uVar5 + 1);
     }
     DAT_75e25 = 1;
-    FUN_49488(p1,uVar5,1,0);
-    FUN_29dd6(0x20);
+    CenterOnCombatant(p1,uVar5,1,0);
+    LoadMissileFrames(0x20);
     FUN_2b99a(uVar5,0x20);
-    FUN_29e70((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0x1e);
+    AnimateMissile((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0x1e);
     DAT_76c50 = (*(BYTE *)((UBYTE *)frame_ + 3));
     DAT_76c51 = (*(BYTE *)((UBYTE *)frame_ + 2));
     FUN_2b6c6(1,0x19,0xc);
     FUN_46614((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,(*(WORD *)((UBYTE *)frame_ + 0)));
     bVar1 = DAT_76c52;
-    FUN_37bd4((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0xff,1);
+    FindInArea((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0xff,1);
     for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       DAT_76c52++;
       *(ULONG *)(&DAT_757ee + (ULONG)DAT_76c52 * 4) =
@@ -137,10 +137,10 @@ void FUN_43dc4(void)
       }
       uVar4 = (ULONG)(UBYTE)(bVar6 + 1);
     }
-    cVar3 = FUN_490e4(p1,0);
+    cVar3 = CombatantVisible(p1,0);
     if (cVar3 != '\0') {
-      FUN_49488(p1,(UWORD)p1->turn->facing,1,1);
-      FUN_49488(p1,(UWORD)p1->turn->facing,0,0);
+      CenterOnCombatant(p1,(UWORD)p1->turn->facing,1,1);
+      CenterOnCombatant(p1,(UWORD)p1->turn->facing,0,0);
     }
     p2 = (UWORD)(UBYTE)((UBYTE)p2 + 1);
   } while( true );

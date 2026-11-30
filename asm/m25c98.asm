@@ -467,7 +467,7 @@ _LAB_260be:
 	pea	_LAB_260fb(pc)
 	move.w	#8,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	lea	10(sp),sp
 	bra.w	_LAB_260ea
 _LAB_260d2:
@@ -476,7 +476,7 @@ _LAB_260d2:
 	pea	_LAB_2610f(pc)
 	move.w	#4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	lea	10(sp),sp
 _LAB_260ea:
 	bra.w	_LAB_25e9c

@@ -41,14 +41,14 @@ void FUN_419a4(void)
     bVar2 = FUN_2aad2((UWORD)DAT_758e2,0);
   }
   if (GameVars->unk_022 == 0) {
-    FUN_37bd4((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
+    FindInArea((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
     for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
       *(ULONG *)(&DAT_757ee + uVar3 * 4) = (&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]]
       ;
     }
     DAT_76c52 = DAT_76d44;
   }
-  FUN_49334((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,0,8);
+  CenterView((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,0,8);
   if (DAT_758e2 == 0x73) {
     uVar4 = (UWORD)bVar2;
   }
@@ -90,7 +90,7 @@ void FUN_41aaa(WORD p1,WORD p2,LONG p3)
   FUN_45e88((UWORD)DAT_758e2,0,0,0,0,p3);
   for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76c52; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
     if (*(LONG *)(&DAT_757ee + uVar3 * 4) != 0) {
-      FUN_22176(0x12,&DAT_757ee + uVar3 * 4);
+      TriggerEvent(0x12,&DAT_757ee + uVar3 * 4);
     }
   }
   return;

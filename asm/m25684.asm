@@ -10,7 +10,7 @@
 	xref	_FUN_256d2
 	xref	_FUN_256e4
 	xref	_FUN_25742
-	xref	_FUN_25756
+	xref	_BerserkEffect
 
 	section	text,code
 
@@ -26,7 +26,7 @@ _LAB_256b2:
 
 ; _FUN_25742 [$25742-$25756] is implemented in C (src/)
 
-; _FUN_25756 [$25756-$2583e] is implemented in C (src/)
+; _BerserkEffect [$25756-$2583e] is implemented in C (src/)
 _LAB_2583e:
 	dc.b	'goes berserk',0
 	dc.b	$00

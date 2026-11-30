@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1b224
+	xdef	_AiPickTarget
 	xdef	_LAB_1b452
-	xref	_FUN_18b30
+	xref	_CanAttack
 	xref	_FUN_1aa22
 	xref	_FUN_1ac50
-	xref	_FUN_1ad2a
+	xref	_AimCursor
 	xref	_FUN_1b3b4
 	xref	_ALV_70126
 	xref	_ALV_7026a
@@ -22,14 +22,14 @@
 
 ; _FUN_1ac50 [$1ac50-$1ad2a] is implemented in C (src/)
 
-; _FUN_1ad2a [$1ad2a-$1b224] is implemented in C (src/)
+; _AimCursor [$1ad2a-$1b224] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1b224   [$1b224]
-; called from: _FUN_16b92, _FUN_16f84, _FUN_1960e, _FUN_1c0fc, _FleeInPanic
+; _AiPickTarget   [$1b224]
+; called from: _FUN_1960e, _FUN_1c0fc, _FleeInPanic, _MonsterMove, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
-_FUN_1b224:
+_AiPickTarget:
 	link.w	a5,#$fffe
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a3
@@ -53,7 +53,7 @@ _FUN_1b224:
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
-	jsr	_FUN_18b30
+	jsr	_CanAttack
 	tst.b	d0
 	lea	10(sp),sp
 	bne.w	_LAB_1b27c
@@ -85,7 +85,7 @@ _LAB_1b2ae:
 	move.b	13(a5),d0
 	move.w	d0,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_7026a(a4)                     ; far call -> _FUN_2a8a8
+	jsr	_ALV_7026a(a4)                     ; far call -> _CombatantsNear
 	move.b	d0,d4
 	tst.b	d4
 	addq.w	#8,sp
@@ -134,7 +134,7 @@ _LAB_1b32e:
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
 	move.l	a3,-(sp)
-	jsr	_FUN_18b30
+	jsr	_CanAttack
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_1b350

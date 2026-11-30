@@ -28,11 +28,11 @@ extern __far BYTE LAB_1aa1c[];
 extern volatile UBYTE MenuEntries;
 
 /*
- * FUN_1a518   [$1a518, original module m1a40a_1]
- * called from: FUN_1ad2a
+ * TargetMenu   [$1a518, original module m1a40a_1]
+ * called from: AimCursor
  */
-void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,UBYTE *p8
-              ,LONG p9,WORD p10,WORD p11)
+void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
+               UBYTE *p8,LONG p9,WORD p10,WORD p11)
 
 {
     LONG frame_[9];   /* original stack frame: auStack_12=-$12, local_d=-$d, local_c=-$c, local_b=-$b, local_a=-$a, local_7=-$7, local_6=-$6 */
@@ -61,7 +61,7 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
   DAT_76d4a = '\0';
   while (((cVar3 != '\0' && (cVar3 != 2)) || (DAT_76d4a != '\0'))) {
     if (DAT_76d4a == '\0') {
-      FUN_49334((WORD)cVar1,(WORD)cVar2,3,p4_00);
+      CenterView((WORD)cVar1,(WORD)cVar2,3,p4_00);
       cVar1 = (&DirDX)[p4_00] + cVar1;
       cVar2 = (&DirDY)[p4_00] + cVar2;
       if (cVar1 < '\0') {
@@ -81,7 +81,7 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
       cVar1 = (BYTE)DAT_76d46;
       cVar2 = (BYTE)DAT_76d48;
     }
-    FUN_48eda((WORD)cVar1,(WORD)cVar2,((UBYTE *)((UBYTE *)frame_ + 14)),&(*(UBYTE *)((UBYTE *)frame_ + 13)));
+    CombatMapCell((WORD)cVar1,(WORD)cVar2,((UBYTE *)((UBYTE *)frame_ + 14)),&(*(UBYTE *)((UBYTE *)frame_ + 13)));
     FUN_489ce();
     (*(UWORD *)((UBYTE *)frame_ + 10)) = 0xff;
     *p7 = 0;
@@ -95,7 +95,7 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
     cVar3 = CombatantY(p1);
     p2_00 = (WORD)cVar3;
     cVar3 = CombatantX(p1);
-    cVar3 = FUN_37798((WORD)cVar3,p2_00,p3_00,(LONG)p4_01,(UBYTE *)p5_01);
+    cVar3 = LineOfSight((WORD)cVar3,p2_00,p3_00,(LONG)p4_01,(UBYTE *)p5_01);
     if (cVar3 == '\0') {
       if ((BYTE)p4 != '\0') {
         FUN_38244();
@@ -141,7 +141,7 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
       }
     }
     else {
-      cVar3 = FUN_18b30(p1,p1_00,1);
+      cVar3 = CanAttack(p1,p1_00,1);
       if ((cVar3 == '\0') || ((BYTE)p6 == '\0')) {
         *p7 = 0;
       }
@@ -153,8 +153,8 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
           cVar3 = FUN_2b0b0(p1);
           if ((cVar3 != '\0') &&
              ((cVar3 = FUN_2b132(p1,((UBYTE *)((UBYTE *)frame_ + 2))), cVar3 == '\0' ||
-              ((cVar3 = FUN_2a8a8(p1,1,0), cVar3 != '\0' && (cVar3 = FUN_2b0e6(p1), cVar3 == '\0')))
-              ))) {
+              ((cVar3 = CombatantsNear(p1,1,0), cVar3 != '\0' &&
+               (cVar3 = FUN_2b0e6(p1), cVar3 == '\0')))))) {
             *p7 = 0;
           }
         }
@@ -197,15 +197,15 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
             *(Player **)p9 = p1_00;
           }
           *(UBYTE *)(Combatants + 6) = 0;
-          FUN_48cbc((WORD)cVar1,(WORD)cVar2);
+          RedrawCombatCell((WORD)cVar1,(WORD)cVar2);
           DAT_75e29 = 0;
         }
         else if (cVar3 == 1) {
-          FUN_49334((WORD)cVar1,(WORD)cVar2,0,8);
+          CenterView((WORD)cVar1,(WORD)cVar2,0,8);
           p4_00 = 8;
         }
         else if (cVar3 == 2) {
-          FUN_48cbc((WORD)cVar1,(WORD)cVar2);
+          RedrawCombatCell((WORD)cVar1,(WORD)cVar2);
           SetMem((UBYTE *)p9,10,0);
           *p8 = 0;
         }
@@ -214,13 +214,13 @@ void FUN_1a518(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,U
         }
       }
       else if (cVar3 == 0x1b) {
-        FUN_48cbc((WORD)cVar1,(WORD)cVar2);
+        RedrawCombatCell((WORD)cVar1,(WORD)cVar2);
         SetMem((UBYTE *)p9,10,0);
         *p8 = 0;
         cVar3 = 2;
       }
       else if (cVar3 == ' ') {
-        FUN_49334((WORD)cVar1,(WORD)cVar2,0,8);
+        CenterView((WORD)cVar1,(WORD)cVar2,0,8);
         p4_00 = 8;
       }
       else if (cVar3 == -0x7f) {

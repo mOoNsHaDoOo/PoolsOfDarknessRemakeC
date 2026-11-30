@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_25554
+	xdef	_FeeblemindGaze
 	xref	_FUN_25514
 	xref	_ALV_70120
 	xref	_ALV_70126
@@ -19,18 +19,18 @@
 	xref	_DAT_757f2
 	xref	_DAT_75cf8
 	xref	_DAT_76ad2
-	xref	_DAT_77918
+	xref	_ActionTarget
 
 	section	text,code
 
 ; _FUN_25514 [$25514-$25554] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_25554   [$25554]
+; _FeeblemindGaze   [$25554]
 ; called from: _FUN_26a40
 ; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_25554:
+_FeeblemindGaze:
 	link.w	a5,#$fffa
 	movem.l	a2,-(sp)
 	movea.l	8(a5),a2
@@ -46,11 +46,11 @@ _LAB_2556e:
 	move.w	#$44,-(sp)
 	movea.l	_DAT_75cf8(a4),a0
 	jsr	(a0)
-	move.l	_DAT_757f2(a4),_DAT_77918(a4)
+	move.l	_DAT_757f2(a4),_ActionTarget(a4)
 	tst.b	-5(a5)
 	addq.w	#8,sp
 	beq.w	_LAB_25668
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_70270(a4)                     ; far call -> _FUN_2a994
 	cmpi.b	#2,d0
@@ -63,15 +63,15 @@ _LAB_2556e:
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$2d,-(sp)
 	move.w	#4,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
 	addq.w	#4,sp
 	ext.w	d0
@@ -86,17 +86,17 @@ _LAB_2556e:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
 	clr.w	-(sp)
 	move.w	#4,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
 	tst.b	d0
 	lea	34(sp),sp
 	bne.w	_LAB_25668
 	pea	-4(a5)
 	move.w	#$7e,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
 	tst.b	d0
 	lea	10(sp),sp
@@ -115,7 +115,7 @@ _LAB_2556e:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	#$23,-(sp)
-	move.l	_DAT_77918(a4),-(sp)
+	move.l	_ActionTarget(a4),-(sp)
 	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
 	lea	20(sp),sp
 _LAB_25668:

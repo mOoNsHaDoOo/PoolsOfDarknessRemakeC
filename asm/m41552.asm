@@ -20,7 +20,7 @@
 	xref	_DAT_757ee
 	xref	_DAT_758e2
 	xref	_GameMode
-	xref	_DAT_75b8e
+	xref	_CloudList
 	xref	_DAT_76c50
 	xref	_DAT_76c51
 	xref	_DAT_76c52
@@ -125,7 +125,7 @@ _LAB_416b2:
 	pea	_LAB_4181c(pc)
 	move.w	#1,-(sp)
 	move.l	d3,-(sp)
-	jsr	_ALV_70246(a4)                     ; far call -> _FUN_2a510
+	jsr	_ALV_70246(a4)                     ; far call -> _ShowCombatHit
 	lea	10(sp),sp
 _LAB_416c8:
 	addq.b	#1,d2
@@ -155,14 +155,14 @@ _LAB_416e4:
 	move.b	d6,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70714(a4)                     ; far call -> _FUN_48eda
+	jsr	_ALV_70714(a4)                     ; far call -> _CombatMapCell
 	cmpi.b	#$1d,-2(a5)
 	lea	12(sp),sp
 	beq.w	_LAB_41736
 	cmpi.b	#$1c,-2(a5)
 	bne.w	_LAB_417fc
 _LAB_41736:
-	movea.l	_DAT_75b8e(a4),a3
+	movea.l	_CloudList(a4),a3
 	cmpi.b	#$1d,-2(a5)
 	bne.w	_LAB_4174a
 	move.b	#4,-3(a5)
@@ -234,7 +234,7 @@ _LAB_417de:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	addq.w	#8,sp
 _LAB_417fc:
 	addq.b	#1,_DAT_757a2(a4)
@@ -242,7 +242,7 @@ _LAB_41800:
 	cmpi.b	#8,_DAT_757a2(a4)
 	ble.w	_LAB_416e4
 	move.w	#1,-(sp)
-	jsr	_ALV_70174(a4)                     ; far call -> _FUN_23d4a
+	jsr	_ALV_70174(a4)                     ; far call -> _AgeClouds
 	addq.w	#2,sp
 _LAB_41814:
 	movem.l	(sp)+,d2-d7/a2-a3

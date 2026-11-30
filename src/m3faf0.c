@@ -12,7 +12,7 @@ extern Player * volatile DAT_74ff8;
 
 /*
  * FUN_3faf0   [$3faf0, original module m3faf0]
- * called from: CastSpell, EclParlay, FUN_183e0, FUN_18eae, FUN_19fd4, FUN_273d8, FUN_2a510, FUN_2b6c6 ...
+ * called from: AffectSpellTargets, BreathLightning, CastSpell, CombatStep, CombatantFalls, EclParlay, FUN_273d8, FUN_2b6c6 ...
  */
 void FUN_3faf0(WORD p1)
 

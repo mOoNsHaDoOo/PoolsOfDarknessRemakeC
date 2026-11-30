@@ -18,10 +18,10 @@ extern volatile BYTE GameMode;
 extern __far BYTE LAB_436f2[];
 
 /*
- * FUN_4358a   [$4358a, original module m4358a]
+ * SpellStoneToFlesh   [$4358a, original module m4358a]
  * called from: FUN_44d32
  */
-void FUN_4358a(void)
+void SpellStoneToFlesh(void)
 
 {
   Player *p1;
@@ -59,9 +59,9 @@ void FUN_4358a(void)
       cVar3 = CombatantY(p1);
       p3 = (WORD)cVar3;
       cVar3 = CombatantX(p1);
-      cVar3 = FUN_49ace(p1,(WORD)cVar3,p3,p4);
+      cVar3 = PlaceCombatant(p1,(WORD)cVar3,p3,p4);
       if (cVar3 != '\0') {
-        FUN_49334((WORD)DAT_76c50,(WORD)DAT_76c51,0,8);
+        CenterView((WORD)DAT_76c50,(WORD)DAT_76c51,0,8);
       }
     }
   }

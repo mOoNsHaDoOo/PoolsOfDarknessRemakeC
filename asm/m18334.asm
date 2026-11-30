@@ -6,18 +6,18 @@
 
 	xdef	_LAB_189f0
 	xdef	_LAB_189f9
-	xref	_FUN_18334
-	xref	_FUN_183e0
-	xref	_FUN_185cc
+	xref	_GuardAttacks
+	xref	_CombatStep
+	xref	_CombatAttacks
 	xref	_FUN_1895c
 
 	section	text,code
 
-; _FUN_18334 [$18334-$183e0] is implemented in C (src/)
+; _GuardAttacks [$18334-$183e0] is implemented in C (src/)
 
-; _FUN_183e0 [$183e0-$185cc] is implemented in C (src/)
+; _CombatStep [$183e0-$185cc] is implemented in C (src/)
 
-; _FUN_185cc [$185cc-$1895c] is implemented in C (src/)
+; _CombatAttacks [$185cc-$1895c] is implemented in C (src/)
 
 ; _FUN_1895c [$1895c-$189f0] is implemented in C (src/)
 _LAB_189f0:

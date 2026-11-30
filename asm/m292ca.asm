@@ -10,7 +10,7 @@
 	xdef	_FUN_29988
 	xdef	_LAB_29bca
 	xdef	_PrintPlayerName
-	xdef	_FUN_29e70
+	xdef	_AnimateMissile
 	xref	_FUN_28750
 	xref	_FUN_2888c
 	xref	_FUN_288f6
@@ -30,13 +30,13 @@
 	xref	_PlayerMessage
 	xref	_FUN_29ca6
 	xref	_FUN_29d7e
-	xref	_FUN_29dd6
+	xref	_LoadMissileFrames
 	xref	_FUN_29e32
 	xref	_FUN_29e3e
 	xref	_FUN_29e4a
-	xref	_FUN_2a510
+	xref	_ShowCombatHit
 	xref	_FindEffect
-	xref	_FUN_2a704
+	xref	_UpdateDyingStatus
 	xref	_FUN_2a7be
 	xref	_ALV_70324
 	xref	_ALV_70330
@@ -69,7 +69,7 @@
 
 ;----------------------------------------------------------------------
 ; _RecalcStats   [$29400]
-; called from: $701e8, _AppraiseGems, _DropItemToVault, _EclAddNpc, _EclDestroyItems, _FUN_13a64, _FUN_1586c, _FUN_17710 ...
+; called from: $701e8, _AppraiseGems, _AttackTarget, _CloudCoughing, _CombatantTurn, _DropItemToVault, _EclAddNpc, _EclDestroyItems ...
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _RecalcStats:
@@ -531,7 +531,7 @@ _LAB_29bca:
 
 ;----------------------------------------------------------------------
 ; _PrintPlayerName   [$29cde]
-; called from: $70230, _AppraiseGems, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_17fdc, _FUN_28cbc ...
+; called from: $70230, _AppraiseGems, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DealDamage, _DropItemToVault, _FUN_28cbc ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _PrintPlayerName:
@@ -603,7 +603,7 @@ _LAB_29d7b:
 
 ; _FUN_29d7e [$29d7e-$29dd6] is implemented in C (src/)
 
-; _FUN_29dd6 [$29dd6-$29e32] is implemented in C (src/)
+; _LoadMissileFrames [$29dd6-$29e32] is implemented in C (src/)
 
 ; _FUN_29e32 [$29e32-$29e3e] is implemented in C (src/)
 
@@ -612,11 +612,11 @@ _LAB_29d7b:
 ; _FUN_29e4a [$29e4a-$29e70] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_29e70   [$29e70]
-; called from: $70242, _CastSpell, _FUN_19fd4, _FUN_1aa22, _FUN_1c09e, _FUN_24fa8, _FUN_25554, _FUN_2646a ...
+; _AnimateMissile   [$29e70]
+; called from: $70242, _AffectSpellTargets, _AnimateRay, _BreathLightning, _BreathPoison, _CastSpell, _FUN_1aa22, _FUN_41bb0 ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
-_FUN_29e70:
+_AnimateMissile:
 	link.w	a5,#$ff44
 	movem.l	d2-d7/a2-a3,-(sp)
 	tst.w	8(a5)
@@ -736,7 +736,7 @@ _LAB_29f88:
 	move.w	8(a5),d0
 	sub.w	2(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70720(a4)                     ; far call -> _FUN_490b4
+	jsr	_ALV_70720(a4)                     ; far call -> _InView
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_29ff6
@@ -748,7 +748,7 @@ _LAB_29f88:
 	move.w	12(a5),d0
 	sub.w	2(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70720(a4)                     ; far call -> _FUN_490b4
+	jsr	_ALV_70720(a4)                     ; far call -> _InView
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_2a064
@@ -802,7 +802,7 @@ _LAB_2a086:
 	move.w	#$ff,-(sp)
 	move.w	-180(a5),-(sp)
 	move.w	-178(a5),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	moveq	#0,d6
 	moveq	#0,d4
 	moveq	#0,d5
@@ -1011,7 +1011,7 @@ _LAB_2a2b6:
 	move.w	#$ff,-(sp)
 	move.w	-180(a5),-(sp)
 	move.w	-178(a5),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.w	12(a5),d0
 	movea.l	_Combatants(a4),a0
 	sub.w	2(a0),d0
@@ -1141,7 +1141,7 @@ _LAB_2a416:
 	move.w	12(a5),d0
 	sub.w	2(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70720(a4)                     ; far call -> _FUN_490b4
+	jsr	_ALV_70720(a4)                     ; far call -> _InView
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_2a458
@@ -1149,7 +1149,7 @@ _LAB_2a416:
 	move.w	#3,-(sp)
 	move.w	14(a5),-(sp)
 	move.w	12(a5),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _FUN_49334
+	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	addq.w	#8,sp
 _LAB_2a458:
 	move.w	12(a5),d0
@@ -1215,11 +1215,11 @@ _LAB_2a500:
 	jsr	_ALV_70330(a4)                     ; far call -> _FUN_2c5e8
 	bra.w	_LAB_29f80
 
-; _FUN_2a510 [$2a510-$2a6c6] is implemented in C (src/)
+; _ShowCombatHit [$2a510-$2a6c6] is implemented in C (src/)
 
 ; _FindEffect [$2a6c6-$2a704] is implemented in C (src/)
 
-; _FUN_2a704 [$2a704-$2a7be] is implemented in C (src/)
+; _UpdateDyingStatus [$2a704-$2a7be] is implemented in C (src/)
 
 ; _FUN_2a7be [$2a7be-$2a830] is implemented in C (src/)
 

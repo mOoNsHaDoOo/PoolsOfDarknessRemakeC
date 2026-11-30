@@ -26,7 +26,7 @@
 
 ;----------------------------------------------------------------------
 ; _RollDice   [$22f4e]
-; called from: $70128, _AppraiseGems, _AskStopResting, _BeginCasting, _EclDamage, _FUN_11ae4, _FUN_137fa, _FUN_15058 ...
+; called from: $70128, _AiPickTarget, _AiTryCast, _AppraiseGems, _AskStopResting, _BeginCasting, _BuildTurnOrder, _ConfusionEffect ...
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _RollDice:

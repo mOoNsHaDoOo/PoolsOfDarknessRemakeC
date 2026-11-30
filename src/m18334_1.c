@@ -16,10 +16,10 @@ extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 
 /*
- * FUN_183e0   [$183e0, original module m18334_1]
- * called from: FUN_142c4, FUN_16b92
+ * CombatStep   [$183e0, original module m18334_1]
+ * called from: CombatMove, MonsterMove
  */
-void FUN_183e0(Player *p1,WORD p2)
+void CombatStep(Player *p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -58,25 +58,24 @@ void FUN_183e0(Player *p1,WORD p2)
   p3 = 1;
   if (p1->auto_control != 0) {
     p3 = 3;
-    cVar5 = FUN_490b4((WORD)cVar2 - *(WORD *)(Combatants + 2),
-                      (WORD)cVar3 - *(WORD *)(Combatants + 4));
+    cVar5 = InView((WORD)cVar2 - *(WORD *)(Combatants + 2),(WORD)cVar3 - *(WORD *)(Combatants + 4));
     if ((cVar5 == '\0') && (DAT_75e25 != '\0')) {
-      FUN_49334((WORD)cVar6,(WORD)cVar1,2,8);
+      CenterView((WORD)cVar6,(WORD)cVar1,2,8);
     }
   }
   if (DAT_75e25 != '\0') {
-    FUN_48f3e(0,0,(UWORD)bVar4);
+    DrawCombatCellAt(0,0,(UWORD)bVar4);
   }
   *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar2;
   *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar4 * 6) = (WORD)cVar3;
-  FUN_48daa();
+  RebuildOccupancy();
   if (DAT_75e25 != '\0') {
-    FUN_49334((WORD)cVar2,(WORD)cVar3,p3,8);
+    CenterView((WORD)cVar2,(WORD)cVar3,p3,8);
   }
   p1->turn->attacks_received = 0;
   p1->turn->off_facing_sum = 0;
   FUN_3faf0(0xb);
-  FUN_18334(p1);
+  GuardAttacks(p1);
   if ((p1->active == 0) || (cVar6 = FUN_292ca(p1), cVar6 != '\0')) {
     p1->turn->movement_left = 0;
     return;

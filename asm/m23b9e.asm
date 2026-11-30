@@ -8,7 +8,7 @@
 	xref	_FUN_23b9e
 	xref	_FUN_23c32
 	xref	_FUN_23cbe
-	xref	_FUN_23d4a
+	xref	_AgeClouds
 
 	section	text,code
 
@@ -18,7 +18,7 @@
 
 ; _FUN_23cbe [$23cbe-$23d4a] is implemented in C (src/)
 
-; _FUN_23d4a [$23d4a-$23ede] is implemented in C (src/)
+; _AgeClouds [$23d4a-$23ede] is implemented in C (src/)
 _LAB_23ede:
 	dc.b	'The air clears a little...',0
 	dc.b	$00

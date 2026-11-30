@@ -223,7 +223,7 @@ void FUN_233ac(Player *p1,WORD p2)
 
 /*
  * DamagePlayer   [$2376e, original module m231c2]
- * called from: FUN_1c188, FUN_22822, FUN_2428c, FUN_24da8, FUN_26174, FUN_262f6, FUN_263b2, FUN_26932 ...
+ * called from: BreathPoison, FUN_22822, FUN_2428c, FUN_24da8, FUN_26174, FUN_262f6, FUN_263b2, FUN_26932 ...
  */
 void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
 
@@ -233,9 +233,9 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   DAT_76ad0 = p2 & 0xff;
-  FUN_22176(6,(UBYTE *)&p1);
+  TriggerEvent(6,(UBYTE *)&p1);
   if ((BYTE)p4 == '\0') {
-    FUN_22176(0x14,(UBYTE *)&p1);
+    TriggerEvent(0x14,(UBYTE *)&p1);
   }
   else if ((BYTE)p3 == 1) {
     DAT_76ad0 = 0;
@@ -269,8 +269,8 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
     }
     DAT_75e26 = 1;
     FUN_29122(p1);
-    FUN_2a510(p1,0,auStack_55);
-    FUN_2a704(p1,DAT_76ad0);
+    ShowCombatHit(p1,0,auStack_55);
+    UpdateDyingStatus(p1,DAT_76ad0);
     if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       FUN_29a4c(p1,(UWORD)p1->turn->spell);
@@ -290,9 +290,9 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
       PlayerMessage(p1,auStack_55,DAT_76ad4 + 1,0);
       if (GameMode == 5) {
         FUN_230fc(p1);
-        FUN_22176(0xd,(UBYTE *)&p1);
+        TriggerEvent(0xd,(UBYTE *)&p1);
         if ((p1->active == 0) && (p1->status != 10)) {
-          FUN_497c4(p1);
+          CombatantFalls(p1);
         }
         else {
           WaitGameSpeed();

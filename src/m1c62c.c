@@ -20,7 +20,7 @@ extern ItemType * volatile ItemTypes;
 
 /*
  * FUN_1c62c   [$1c62c, original module m1c62c]
- * called from: FUN_1c4d2
+ * called from: CombatSweep
  */
 BYTE FUN_1c62c(Player *p1,WORD p2)
 
@@ -42,12 +42,12 @@ BYTE FUN_1c62c(Player *p1,WORD p2)
   cVar3 = CombatantY(p1);
   p2_00 = (WORD)cVar3;
   cVar3 = CombatantX(p1);
-  FUN_37bd4((WORD)cVar3,p2_00,p3,p4,CONCAT11(uVar6,cVar2));
+  FindInArea((WORD)cVar3,p2_00,p3,p4,CONCAT11(uVar6,cVar2));
   bVar1 = DAT_76d44;
   bVar5 = 0;
   if (DAT_76d44 != 0) {
     for (uVar4 = 1; (UBYTE)uVar4 <= bVar1; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
-      cVar2 = FUN_2a854(p1);
+      cVar2 = IsPartySide(p1);
       if (cVar2 == *(BYTE *)((&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f)) {
         bVar5++;
         FUN_3d4ca((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
@@ -138,10 +138,10 @@ void FUN_1c7e4(WORD p1)
 void FUN_1c7f4(WORD p1,WORD p2)
 
 {
-  FUN_46f32(p1 & 0xff,(p2 & 0xffU) - 1000,0,0,0x1e);
-  FUN_46f32((p1 & 0xffU) + 3,(p2 & 0xffU) - 1000,0,0,0x1f);
-  FUN_46f32(p1 & 0xff,(p2 & 0xffU) - 1000,0,0,0xf);
-  FUN_46f32((p1 & 0xffU) + 3,(p2 & 0xffU) - 1000,0,1,0xf);
+  DrawCombatIcon(p1 & 0xff,(p2 & 0xffU) - 1000,0,0,0x1e);
+  DrawCombatIcon((p1 & 0xffU) + 3,(p2 & 0xffU) - 1000,0,0,0x1f);
+  DrawCombatIcon(p1 & 0xff,(p2 & 0xffU) - 1000,0,0,0xf);
+  DrawCombatIcon((p1 & 0xffU) + 3,(p2 & 0xffU) - 1000,0,1,0xf);
   FUN_2c5e8();
   return;
 }
@@ -185,13 +185,13 @@ void FUN_1c9f0(void)
   do {
     FUN_2c53c(1);
     if (iVar1 == 0) {
-      FUN_46f32(0,0,0,0,0x1f);
+      DrawCombatIcon(0,0,0,0,0x1f);
     }
     else {
-      FUN_46f32(iVar1 % 7,iVar1 / 7,0,0,0x1e);
+      DrawCombatIcon(iVar1 % 7,iVar1 / 7,0,0,0x1e);
     }
     FUN_355c2(1);
-    FUN_46f32(iVar1 % 7,iVar1 / 7,0,0,0xf);
+    DrawCombatIcon(iVar1 % 7,iVar1 / 7,0,0,0xf);
     FUN_2c5e8();
     CurrentPlayer->icon_head++;
     if (0xd < CurrentPlayer->icon_head) {

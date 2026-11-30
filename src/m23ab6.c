@@ -9,7 +9,7 @@ extern volatile UBYTE DAT_77702;
 
 /*
  * ApplySpellEffect   [$23ab6, original module m23ab6]
- * called from: FUN_22822, FUN_23f46, FUN_248f4, FUN_2529a, FUN_25554, FUN_25c02, FUN_2646a, FUN_41f36 ...
+ * called from: AffectSpellTargets, ConfusionEffect, FUN_22822, FUN_23f46, FUN_2529a, FUN_25c02, FUN_41f36, FUN_42478 ...
  */
 void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,UBYTE *p8
                      )
@@ -24,7 +24,7 @@ void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7
   p3_00 = p8;
   sVar1 = p2;
   DAT_77702 = (UBYTE)p2;
-  FUN_22176(9,(UBYTE *)&p1);
+  TriggerEvent(9,(UBYTE *)&p1);
   if ((DAT_77702 == 0) || (((BYTE)p7 != '\0' && ((BYTE)p6 == 1)))) {
     PlayerMessage(p1,"is Unaffected",10,1);
   }
@@ -36,7 +36,7 @@ void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7
     uVar3 = CONCAT22(p4,(WORD)(BYTE)p5) & 0xffffff;
     AddEffect(p1,sVar1 & 0xff,p3,(WORD)(uVar3 >> 0x10),(WORD)uVar3);
     if ((p3_00 != (UBYTE *)0x0) && (*p3_00 != '\0')) {
-      FUN_2a510(p1,1,p3_00);
+      ShowCombatHit(p1,1,p3_00);
       FUN_29ca6();
     }
   }

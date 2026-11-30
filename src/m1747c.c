@@ -11,10 +11,10 @@ extern volatile GameVars * GameVars;
 extern __far BYTE LAB_175e2[];
 
 /*
- * FUN_1747c   [$1747c, original module m1747c]
+ * ForceFlee   [$1747c, original module m1747c]
  * called from: FleeInPanic
  */
-BYTE FUN_1747c(Player *p1)
+BYTE ForceFlee(Player *p1)
 
 {
   UBYTE bVar1;
@@ -26,12 +26,12 @@ BYTE FUN_1747c(Player *p1)
   if (p1->turn->forced_flee == 0) {
     if ((p1->control & 0x80) != 0) {
       DAT_76961 = p1->control * 2;
-      FUN_22176(0x11,(UBYTE *)&p1);
+      TriggerEvent(0x11,(UBYTE *)&p1);
       if (((WORD)(UWORD)DAT_76961 <
            100 - (WORD)((ULONG)(LONG)(WORD)((UWORD)p1->hp * 100) / (ULONG)(LONG)(WORD)(UWORD)p1->hp_max))
          || (DAT_76961 == 0)) {
         DAT_76961 = DAT_76962;
-        FUN_22176(0x11,(UBYTE *)&p1);
+        TriggerEvent(0x11,(UBYTE *)&p1);
         if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)GameVars->unk_01b)) ||
            ((DAT_76961 == 0 || (p1->combat_side == 0)))) {
           bVar1 = FUN_1a1a4(p1);

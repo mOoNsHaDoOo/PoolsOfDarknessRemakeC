@@ -319,7 +319,7 @@ void FUN_4e06c(void)
 
 /*
  * FUN_4e082   [$4e082, original module m4d9b6]
- * called from: FUN_1c9f0, FUN_1cd14, FUN_2aef2
+ * called from: CenterViewOnCursor, FUN_1c9f0, FUN_1cd14
  */
 void FUN_4e082(void)
 

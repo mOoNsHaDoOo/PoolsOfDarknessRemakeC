@@ -17,10 +17,10 @@ extern __far BYTE LAB_17471[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_16f84   [$16f84, original module m16f84]
+ * MonsterTurn   [$16f84, original module m16f84]
  * called from: FleeInPanic
  */
-BYTE FUN_16f84(Player *p1)
+BYTE MonsterTurn(Player *p1)
 
 {
     LONG frame_[8];   /* original stack frame: local_e=-$e, local_d=-$d, local_c=-$c, local_8=-$8, local_5=-$5 */
@@ -43,7 +43,7 @@ BYTE FUN_16f84(Player *p1)
   bVar5 = 0;
   bVar6 = true;
   (*(BYTE *)((UBYTE *)frame_ + 11)) = '\0';
-  FUN_22176(0xe,(UBYTE *)&p1);
+  TriggerEvent(0xe,(UBYTE *)&p1);
   if ((p1->combat_side == 0) && (cVar3 = BandageDying(1), cVar3 != '\0')) {
     p1->turn->initiative = 0;
   }
@@ -54,7 +54,7 @@ BYTE FUN_16f84(Player *p1)
     if (p1->turn->fleeing != 0) {
       while (((p1->turn->movement_left != 0 && (0 < p1->turn->initiative)) &&
              (p1->turn->initiative < 0x14))) {
-        FUN_16b92(p1);
+        MonsterMove(p1);
       }
     }
     if ((p1->turn->initiative == 0) || (p1->turn->initiative == 0x14)) {
@@ -82,7 +82,7 @@ BYTE FUN_16f84(Player *p1)
       if ((p2->active == 0) || (p2->combat_side == 0)) {
         p2 = (Player *)0x0;
       }
-      if ((p2 != (Player *)0x0) && (cVar3 = FUN_18b30(p1,p2,0), cVar3 != '\0')) {
+      if ((p2 != (Player *)0x0) && (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
         (*(BYTE *)((UBYTE *)frame_ + 3)) = CombatantX(p2);
         (*(BYTE *)((UBYTE *)frame_ + 2)) = CombatantY(p2);
         (*(UWORD *)((UBYTE *)frame_ + 8)) = (UWORD)bVar4;
@@ -93,20 +93,20 @@ BYTE FUN_16f84(Player *p1)
         cVar3 = CombatantY(p1);
         iVar1 = (WORD)cVar3;
         cVar3 = CombatantX(p1);
-        cVar3 = FUN_37798((WORD)cVar3,iVar1,p3,(LONG)p4,(UBYTE *)p5);
+        cVar3 = LineOfSight((WORD)cVar3,iVar1,p3,(LONG)p4,(UBYTE *)p5);
         if ((cVar3 != '\0') && ((*(UWORD *)((UBYTE *)frame_ + 8)) >> 1 <= (UWORD)bVar4)) {
           DAT_76965 = 1;
         }
       }
       if (DAT_76965 == '\0') {
-        bVar4 = FUN_2a8a8(p1,(UWORD)bVar4,0);
+        bVar4 = CombatantsNear(p1,(UWORD)bVar4,0);
         if (bVar4 == 0) {
-          cVar3 = FUN_1b224(p1,0xff,0,0,0);
+          cVar3 = AiPickTarget(p1,0xff,0,0,0);
           if (cVar3 == '\0') {
             (*(BYTE *)((UBYTE *)frame_ + 11)) = FUN_17372(p1);
           }
           else {
-            FUN_16b92(p1);
+            MonsterMove(p1);
             if (p1->turn->spell != 0) {
               bVar6 = false;
             }
@@ -118,9 +118,9 @@ BYTE FUN_16f84(Player *p1)
                (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)(uVar2 & 0xff) + 3)];
           cVar3 = FUN_2b0b0(p1);
           if (((cVar3 == '\0') || (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')) ||
-             (cVar3 = FUN_2a8a8(p1,1,0), cVar3 == '\0')) {
+             (cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0')) {
             cVar3 = FUN_2a994(p1,p2);
-            if ((cVar3 == 1) || (cVar3 = FUN_18b30(p1,p2,0), cVar3 != '\0')) {
+            if ((cVar3 == 1) || (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
               DAT_76965 = 1;
             }
           }
@@ -131,18 +131,18 @@ BYTE FUN_16f84(Player *p1)
         }
       }
       if (DAT_76965 != '\0') {
-        bVar4 = FUN_4a02a(p1,p2);
+        bVar4 = DirectionToward(p1,p2);
         uVar2 = (UWORD)bVar4;
         p3_00 = 2;
         cVar3 = CombatantY(p1);
         iVar1 = (WORD)cVar3;
         cVar3 = CombatantX(p1);
-        FUN_49334((WORD)cVar3,iVar1,p3_00,uVar2);
+        CenterView((WORD)cVar3,iVar1,p3_00,uVar2);
       }
       if (DAT_76965 != '\0') {
-        cVar3 = FUN_1c4d2(p1,p2);
+        cVar3 = CombatSweep(p1,p2);
         if (cVar3 == '\0') {
-          FUN_1929c(p1,p2);
+          RecordAttack(p1,p2);
           (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
           cVar3 = FUN_2b0b0(p1);
           if (cVar3 != '\0') {
@@ -152,7 +152,7 @@ BYTE FUN_16f84(Player *p1)
               (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
             }
           }
-          FUN_1930c(p1,p2,0,(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 11)));
+          AttackTarget(p1,p2,0,(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 11)));
           if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
             if (p2->active == 0) {
               (*(BYTE *)((UBYTE *)frame_ + 11)) = 1;
@@ -173,7 +173,7 @@ BYTE FUN_16f84(Player *p1)
 
 /*
  * FUN_17372   [$17372, original module m16f84]
- * called from: FUN_16b92, FUN_16f84, FleeInPanic
+ * called from: FleeInPanic, MonsterMove, MonsterTurn
  */
 BYTE FUN_17372(Player *p1)
 
@@ -183,7 +183,7 @@ BYTE FUN_17372(Player *p1)
   FUN_29ca6();
   cVar1 = FUN_292ca(p1);
   if (((cVar1 == '\0') && (cVar1 = FUN_2b0b0(p1), cVar1 == '\0')) && (p1->turn->initiative != 0)) {
-    cVar1 = FUN_2aa90(p1);
+    cVar1 = CombatGuard(p1);
     return cVar1;
   }
   cVar1 = ResetCombatTurn(p1);
@@ -192,7 +192,7 @@ BYTE FUN_17372(Player *p1)
 
 /*
  * FUN_173c0   [$173c0, original module m16f84]
- * called from: FUN_16b92, FleeInPanic
+ * called from: FleeInPanic, MonsterMove
  */
 BYTE FUN_173c0(Player *p1)
 

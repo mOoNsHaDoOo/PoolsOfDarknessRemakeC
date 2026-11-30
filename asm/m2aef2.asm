@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_LAB_2b0a8
-	xref	_FUN_2aef2
+	xref	_CenterViewOnCursor
 	xref	_FUN_2af22
 
 	section	text,code
 
-; _FUN_2aef2 [$2aef2-$2af22] is implemented in C (src/)
+; _CenterViewOnCursor [$2aef2-$2af22] is implemented in C (src/)
 
 ; _FUN_2af22 [$2af22-$2b0a8] is implemented in C (src/)
 _LAB_2b0a8:

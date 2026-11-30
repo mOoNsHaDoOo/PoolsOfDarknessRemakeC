@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_2aad2   [$2aad2]
-; called from: $70284, _FUN_1980a, _FUN_21f76, _FUN_406f0, _FUN_40726, _FUN_407fa, _FUN_40a2c, _FUN_40ab4 ...
+; called from: $70284, _AffectSpellTargets, _FUN_1980a, _FUN_21f76, _FUN_406f0, _FUN_40726, _FUN_407fa, _FUN_40a2c ...
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2aad2:

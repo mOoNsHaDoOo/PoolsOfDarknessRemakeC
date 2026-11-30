@@ -135,7 +135,7 @@ _LAB_45f24:
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	#$b,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0

@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1c4d2
-	xref	_FUN_1929c
-	xref	_FUN_1930c
+	xdef	_CombatSweep
+	xref	_RecordAttack
+	xref	_AttackTarget
 	xref	_FUN_1c62c
 	xref	_ALV_70222
 	xref	_ALV_70270
@@ -19,11 +19,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_1c4d2   [$1c4d2]
-; called from: _FUN_16f84
+; _CombatSweep   [$1c4d2]
+; called from: _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_1c4d2:
+_CombatSweep:
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	36(sp),a2
 	move.l	40(sp),d4
@@ -125,14 +125,14 @@ _LAB_1c5ae:
 	movea.l	0(a0,d1.l),a3
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_1929c
+	jsr	_RecordAttack
 	move.b	#1,393(a2)
 	pea	_DAT_76ad5(a4)
 	clr.l	-(sp)
 	clr.w	-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_1930c
+	jsr	_AttackTarget
 	moveq	#0,d0
 	move.b	d3,d0
 	subq.w	#1,d0

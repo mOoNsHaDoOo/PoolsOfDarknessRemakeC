@@ -12,7 +12,7 @@
 
 ;----------------------------------------------------------------------
 ; _PoolFree   [$3d3fc]
-; called from: $7059c, _EclExit, _EclReturn, _FUN_1349a, _FUN_23d4a, _FUN_2446a, _FUN_28112, _FUN_283de ...
+; called from: $7059c, _AgeClouds, _EclExit, _EclReturn, _FUN_1349a, _FUN_2446a, _FUN_28112, _FUN_283de ...
 ; stack parameters: 4(sp) long, 8(sp) word, 10(sp) ptr
 ;----------------------------------------------------------------------
 _PoolFree:

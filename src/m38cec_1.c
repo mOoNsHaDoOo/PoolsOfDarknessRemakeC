@@ -10,7 +10,7 @@ extern volatile BYTE DAT_72360;
 extern volatile WORD DAT_72366;
 extern UBYTE * volatile DAT_731ba;
 extern volatile ULONG DAT_74e30;
-extern Player * volatile DAT_74e34;
+extern UBYTE * volatile DAT_74e34;
 extern volatile BYTE DAT_74f2c;
 extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_757c9;
@@ -83,7 +83,7 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
  * FUN_39b60   [$39b60, original module m38cec_1]
  * called from: DropItemToVault, FUN_10ef6, FUN_21312, FUN_28112, FUN_283de, FUN_3335c, FUN_3362c, FUN_3be9a ...
  */
-BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p8,WORD p9,
+BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9,
               UBYTE *p10,UBYTE *p11,UBYTE *p12)
 
 {
@@ -96,7 +96,7 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p
   WORD *p1_01;
 
   
-  if (p7 == (Player *)0x0) {
+  if (p7 == (UBYTE *)0x0) {
     cVar2 = 0x1b;
   }
   else {
@@ -105,8 +105,8 @@ BYTE FUN_39b60(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p
     (*(WORD *)((UBYTE *)frame_ + 92)) = FUN_55ffe(0,sVar1);
     DAT_74e34 = p7;
     iVar4 = 0;
-    for (; p7 != (Player *)0x0; p7 = *(Player **)((LONG)p7->readied + 0x1e)) {
-      if ((iVar4 == *(WORD *)p11) && (*(BYTE *)((LONG)p7->readied + 0x1d) != '\0')) {
+    for (; p7 != (UBYTE *)0x0; p7 = *(UBYTE **)(p7 + 0x2a)) {
+      if ((iVar4 == *(WORD *)p11) && (p7[0x29] != '\0')) {
         *(WORD *)p11 = *(WORD *)p11 + 1;
       }
       iVar4++;

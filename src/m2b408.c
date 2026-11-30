@@ -36,7 +36,7 @@ extern Player * volatile PartyList;
 
 /*
  * RemoveCurrentMember   [$2b408, original module m2b408]
- * called from: AskAreYouSure, EclDump, FUN_16196, FUN_301e4, FUN_36b78, FUN_3dfea, FUN_3ea3a, LoadGameMenu
+ * called from: AskAreYouSure, EclDump, FUN_301e4, FUN_36b78, FUN_3dfea, FUN_3ea3a, LoadGameMenu, PlaceCombatants
  */
 void RemoveCurrentMember(WORD p1,WORD p2)
 
@@ -178,7 +178,7 @@ void FUN_2b982(void)
 
 /*
  * FUN_2b99a   [$2b99a, original module m2b408]
- * called from: CastSpell, FUN_19fd4, FUN_43dc4
+ * called from: CastSpell, FUN_43dc4, ShowMissileAttack
  */
 void FUN_2b99a(WORD p1,WORD p2)
 
@@ -201,7 +201,7 @@ void FUN_2b99a(WORD p1,WORD p2)
 
 /*
  * FUN_2ba3c   [$2ba3c, original module m2b408]
- * called from: FUN_1bb10
+ * called from: CombatSpellTargets
  */
 BYTE FUN_2ba3c(WORD p1)
 

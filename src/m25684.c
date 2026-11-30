@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile ActionTarget;
 extern volatile ULONG Combatants;
 extern volatile BYTE DAT_76952;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
-extern Player * volatile DAT_77918;
 extern volatile BYTE DAT_7791c;
 extern volatile BYTE GameMode;
 
@@ -65,7 +65,7 @@ void FUN_256e4(Player *p1,WORD p2,WORD p3,WORD p4)
   BYTE cVar2;
   
   if (((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) &&
-     (DAT_77918 = p1->turn->target, (DAT_77918->creature_flags2 & 1) != 0)) {
+     (ActionTarget = p1->turn->target, (ActionTarget->creature_flags2 & 1) != 0)) {
     sVar1 = FUN_22f82(6,6);
     cVar2 = FUN_29914(p1);
     DAT_76ad0 = cVar2 + sVar1;
@@ -88,10 +88,10 @@ void FUN_25742(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_25756   [$25756, original module m25684]
+ * BerserkEffect   [$25756, original module m25684]
  * called from: FUN_26a40
  */
-void FUN_25756(Player *p1,WORD p2,WORD p3,WORD p4)
+void BerserkEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -119,7 +119,7 @@ void FUN_25756(Player *p1,WORD p2,WORD p3,WORD p4)
         cVar2 = CombatantY(p1);
         p2_00 = (WORD)cVar2;
         cVar2 = CombatantX(p1);
-        FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4_00,p5);
+        FindInArea((WORD)cVar2,p2_00,p3_00,p4_00,p5);
         p1->turn->target = (Player *)(&Combatants)[DAT_76c58];
         p1->turn->can_cast = 0;
         p1->combat_side = p1->turn->target->combat_side ^ 1;

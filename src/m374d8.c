@@ -31,7 +31,7 @@ void FUN_374d8(void)
 
 /*
  * FUN_374da   [$374da, original module m374d8]
- * called from: FUN_29e70, FUN_37608
+ * called from: AnimateMissile, FUN_37608
  */
 WORD FUN_374da(WORD p1)
 
@@ -52,7 +52,7 @@ WORD FUN_374da(WORD p1)
 
 /*
  * FUN_37608   [$37608, original module m374d8]
- * called from: FUN_29e70, FUN_37798, FUN_41bb0, FUN_46516
+ * called from: AnimateMissile, FUN_41bb0, FUN_46516, LineOfSight
  */
 void FUN_37608(UBYTE *p1)
 
@@ -76,7 +76,7 @@ void FUN_37608(UBYTE *p1)
 
 /*
  * FUN_3766e   [$3766e, original module m374d8]
- * called from: FUN_29e70, FUN_37798, FUN_41bb0, FUN_46588, FUN_46614
+ * called from: AnimateMissile, FUN_41bb0, FUN_46588, FUN_46614, LineOfSight
  */
 BYTE FUN_3766e(UBYTE *p1)
 
@@ -127,10 +127,10 @@ BYTE FUN_3766e(UBYTE *p1)
 }
 
 /*
- * FUN_37798   [$37798, original module m374d8]
- * called from: FUN_16f84, FUN_1a252, FUN_1a518, FUN_1bb10, FUN_1c0fc, FUN_37bd4, FUN_43cea, FUN_46614
+ * LineOfSight   [$37798, original module m374d8]
+ * called from: CombatSpellTargets, FUN_1a252, FUN_1c0fc, FUN_43cea, FUN_46614, FindInArea, MonsterTurn, TargetMenu
  */
-BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
+BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
 {
     LONG frame_[17];   /* original stack frame: local_34=-$34, local_32=-$32, local_30=-$30, local_2e=-$2e, local_24=-$24, local_1c=-$1c, local_1a=-$1a, local_18=-$18, local_16=-$16, local_12=-$12, local_10=-$10, local_e=-$e, local_c=-$c, local_6=-$6 */
@@ -178,7 +178,7 @@ BYTE FUN_37798(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
 /*
  * MenuAddEntry   [$37ed4, original module m374d8]
- * called from: AppraiseGems, DropItemToVault, FUN_1120c, FUN_115b0, FUN_12566, FUN_13f6c, FUN_14722, FUN_1a252 ...
+ * called from: AppraiseGems, BuildCombatMenu, DropItemToVault, FUN_1120c, FUN_115b0, FUN_12566, FUN_14722, FUN_1a252 ...
  */
 LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
@@ -196,7 +196,7 @@ LONG MenuAddEntry(WORD p1,UBYTE *p2)
 
 /*
  * MenuInitEntries   [$37f0a, original module m374d8]
- * called from: AskYesNo, FUN_10ef6, FUN_1153c, FUN_11722, FUN_12cda, FUN_142c4, FUN_1a518, FUN_2121e ...
+ * called from: AskYesNo, CombatMove, FUN_10ef6, FUN_1153c, FUN_11722, FUN_12cda, FUN_2121e, FUN_21312 ...
  */
 void MenuInitEntries(WORD p1)
 
@@ -291,7 +291,7 @@ WORD FUN_381d0(UBYTE *p1)
 
 /*
  * ClearStatusLine   [$381ee, original module m374d8]
- * called from: AppraiseGems, AskStopResting, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, FUN_12566, FUN_13b8e, FUN_16506 ...
+ * called from: AppraiseGems, AskStopResting, EclHorizontalMenu, EclPartyStrength, EclPartySurprise, FUN_12566, FUN_27090, FUN_2d460 ...
  */
 void ClearStatusLine(void)
 
@@ -310,7 +310,7 @@ void ClearStatusLine(void)
 
 /*
  * FUN_38244   [$38244, original module m374d8]
- * called from: CastSpell, CastSpellMessage, FUN_1a518, FUN_1ad2a
+ * called from: AimCursor, CastSpell, CastSpellMessage, TargetMenu
  */
 void FUN_38244(void)
 
@@ -323,7 +323,7 @@ void FUN_38244(void)
 
 /*
  * FUN_38276   [$38276, original module m374d8]
- * called from: FUN_13f6c
+ * called from: BuildCombatMenu
  */
 void FUN_38276(void)
 
@@ -335,7 +335,7 @@ void FUN_38276(void)
 
 /*
  * AskYesNo   [$38292, original module m374d8]
- * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CastSpell, DropItemToVault, EclPartySurprise, FUN_12566, FUN_14190 ...
+ * called from: AskAreYouSure, AskLoseScrollSpells, AskStopResting, CastSpell, CombatMove, DropItemToVault, EclPartySurprise, FUN_12566 ...
  */
 BYTE AskYesNo(UBYTE *p1)
 

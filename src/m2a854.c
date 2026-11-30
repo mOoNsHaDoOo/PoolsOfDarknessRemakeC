@@ -15,20 +15,20 @@ extern __far BYTE LAB_2aac8[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_2a854   [$2a854, original module m2a854]
- * called from: FUN_1960e, FUN_1a1a4, FUN_1a1f4, FUN_1ba16, FUN_1bb10, FUN_1c62c, FUN_24fa8, FUN_2646a ...
+ * IsPartySide   [$2a854, original module m2a854]
+ * called from: CombatSpellTargets, CombatantsNear, FUN_1960e, FUN_1a1a4, FUN_1a1f4, FUN_1ba16, FUN_1c62c, FUN_405da ...
  */
-BYTE FUN_2a854(Player *p1)
+BYTE IsPartySide(Player *p1)
 
 {
   return p1->combat_side == 0;
 }
 
 /*
- * FUN_2a872   [$2a872, original module m2a854]
- * called from: FUN_138e2, FUN_14190, FUN_16196, FUN_1a1f4, FUN_23c32, FUN_241d0, TurnUndead
+ * CountCombatSides   [$2a872, original module m2a854]
+ * called from: CombatMainLoop, FUN_14190, FUN_1a1f4, FUN_23c32, FUN_241d0, PlaceCombatants, TurnUndead
  */
-void FUN_2a872(void)
+void CountCombatSides(void)
 
 {
   Player *pPVar1;
@@ -45,10 +45,10 @@ void FUN_2a872(void)
 }
 
 /*
- * FUN_2a8a8   [$2a8a8, original module m2a854]
- * called from: FUN_16f84, FUN_17710, FUN_18334, FUN_185cc, FUN_1895c, FUN_18e30, FUN_1a252, FUN_1a518 ...
+ * CombatantsNear   [$2a8a8, original module m2a854]
+ * called from: AiPickTarget, CombatAttacks, FUN_17710, FUN_1895c, FUN_18e30, FUN_1a252, FUN_1b680, FUN_40524 ...
  */
-BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
+BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -68,10 +68,10 @@ BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
   cVar2 = CombatantY(p1);
   p2_00 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
-  FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4,p5);
+  FindInArea((WORD)cVar2,p2_00,p3_00,p4,p5);
   bVar1 = DAT_76d44;
   if ((BYTE)p3 == '\0') {
-    bVar3 = FUN_2a854(p1);
+    bVar3 = IsPartySide(p1);
   }
   else {
     bVar3 = p1->combat_side;
@@ -96,7 +96,7 @@ BYTE FUN_2a8a8(Player *p1,WORD p2,WORD p3)
 
 /*
  * ResetCombatTurn   [$2aa5e, original module m2a854]
- * called from: BeginCasting, DamagePlayer, FUN_13b8e, FUN_142c4, FUN_16b92, FUN_16f84, FUN_17372, FUN_1747c ...
+ * called from: AttackTarget, BeginCasting, BreathLightning, BreathPoison, CombatGuard, CombatMove, DamagePlayer, DealDamage ...
  */
 BYTE ResetCombatTurn(Player *p1)
 
@@ -109,10 +109,10 @@ BYTE ResetCombatTurn(Player *p1)
 }
 
 /*
- * FUN_2aa90   [$2aa90, original module m2a854]
- * called from: FUN_13b8e, FUN_17372
+ * CombatGuard   [$2aa90, original module m2a854]
+ * called from: FUN_17372, PlayerCombatTurn
  */
-BYTE FUN_2aa90(Player *p1)
+BYTE CombatGuard(Player *p1)
 
 {
   BYTE cVar1;

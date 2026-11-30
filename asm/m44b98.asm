@@ -73,8 +73,8 @@
 	xref	_FUN_426f6
 	xref	_FUN_42722
 	xref	_FUN_42798
-	xref	_FUN_42838
-	xref	_FUN_428b6
+	xref	_SpellTeleport
+	xref	_SpellFear
 	xref	_FUN_429e8
 	xref	_FUN_42b18
 	xref	_FUN_42bee
@@ -97,7 +97,7 @@
 	xref	_FUN_4334c
 	xref	_FUN_43482
 	xref	_FUN_4355e
-	xref	_FUN_4358a
+	xref	_SpellStoneToFlesh
 	xref	_FUN_436f4
 	xref	_FUN_43768
 	xref	_FUN_43802
@@ -108,11 +108,11 @@
 	xref	_FUN_43c02
 	xref	_FUN_43dc4
 	xref	_FUN_4408e
-	xref	_FUN_4417a
+	xref	_SpellSummon
 	xref	_FUN_44370
-	xref	_FUN_4482c
-	xref	_FUN_449c8
-	xref	_FUN_44ad6
+	xref	_BreathPoison
+	xref	_BreathLightning
+	xref	_GazeAttack
 	xref	_FUN_44fde
 	xref	_ALV_70498
 	xref	_ALV_704ec
@@ -368,7 +368,7 @@ _FUN_44b98:
 	move.l	a0,_DAT_75990(a4)
 	lea	_FUN_4194a,a0
 	move.l	a0,_DAT_75994(a4)
-	lea	_FUN_449c8,a0
+	lea	_BreathLightning,a0
 	move.l	a0,_DAT_7786c(a4)
 	lea	_FUN_44370,a0
 	move.l	a0,_DAT_77850(a4)
@@ -376,11 +376,11 @@ _FUN_44b98:
 	move.l	a0,_DAT_7784c(a4)
 	lea	_FUN_44370,a0
 	move.l	a0,_DAT_77854(a4)
-	lea	_FUN_4482c,a0
+	lea	_BreathPoison,a0
 	move.l	a0,_DAT_77868(a4)
 	lea	_FUN_44370,a0
 	move.l	a0,_DAT_77880(a4)
-	lea	_FUN_44ad6,a0
+	lea	_GazeAttack,a0
 	move.l	a0,_DAT_778f0(a4)
 	rts
 
@@ -471,9 +471,9 @@ _FUN_44d32:
 	move.l	a0,_DAT_75a28(a4)
 	lea	_FUN_42798,a0
 	move.l	a0,_DAT_75a2c(a4)
-	lea	_FUN_42838,a0
+	lea	_SpellTeleport,a0
 	move.l	a0,_DAT_75a30(a4)
-	lea	_FUN_428b6,a0
+	lea	_SpellFear,a0
 	move.l	a0,_DAT_75a34(a4)
 	lea	_FUN_429e8,a0
 	move.l	a0,_DAT_75a38(a4)
@@ -531,7 +531,7 @@ _FUN_44d32:
 	move.l	a0,_DAT_75aa0(a4)
 	lea	_FUN_4355e,a0
 	move.l	a0,_DAT_75aa4(a4)
-	lea	_FUN_4358a,a0
+	lea	_SpellStoneToFlesh,a0
 	move.l	a0,_DAT_75aa8(a4)
 	lea	_FUN_436f4,a0
 	move.l	a0,_DAT_75aac(a4)
@@ -557,7 +557,7 @@ _FUN_44d32:
 	move.l	a0,_DAT_75ad4(a4)
 	lea	_FUN_4408e,a0
 	move.l	a0,_DAT_75ad8(a4)
-	lea	_FUN_4417a,a0
+	lea	_SpellSummon,a0
 	move.l	a0,_DAT_75adc(a4)
 	jsr	_FUN_44b98(pc)
 	rts

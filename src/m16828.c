@@ -13,10 +13,10 @@ extern volatile GameVars * GameVars;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_16828   [$16828, original module m16828]
+ * AiTryTurnUndead   [$16828, original module m16828]
  * called from: FleeInPanic
  */
-BYTE FUN_16828(Player *p1)
+BYTE AiTryTurnUndead(Player *p1)
 
 {
     LONG frame_[7];   /* original stack frame: local_9=-$9, auStack_8=-$8 */
@@ -50,10 +50,10 @@ BYTE FUN_168a6(void)
 }
 
 /*
- * FUN_168b6   [$168b6, original module m16828]
- * called from: FUN_16b92, FleeInPanic
+ * AiTryCast   [$168b6, original module m16828]
+ * called from: FleeInPanic, MonsterMove
  */
-BYTE FUN_168b6(Player *p1)
+BYTE AiTryCast(Player *p1)
 
 {
   UBYTE bVar2;
@@ -90,10 +90,10 @@ BYTE FUN_168b6(Player *p1)
 }
 
 /*
- * FUN_169ca   [$169ca, original module m16828]
- * called from: FUN_16b92
+ * AiStepDirection   [$169ca, original module m16828]
+ * called from: MonsterMove
  */
-BYTE FUN_169ca(Player *p1,WORD p2,WORD p3,UBYTE *p4)
+BYTE AiStepDirection(Player *p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
     LONG frame_[7];   /* original stack frame: local_b=-$b, local_a=-$a, local_9=-$9, auStack_8=-$8 */

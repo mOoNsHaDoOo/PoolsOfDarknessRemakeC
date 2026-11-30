@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_436f2
-	xref	_FUN_4358a
+	xref	_SpellStoneToFlesh
 
 	section	text,code
 
-; _FUN_4358a [$4358a-$436dc] is implemented in C (src/)
+; _SpellStoneToFlesh [$4358a-$436dc] is implemented in C (src/)
 _LAB_436dc:
 	dc.b	'is no longer a statue',0
 _LAB_436f2:

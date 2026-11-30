@@ -131,7 +131,7 @@ void FUN_289d6(Player *p1)
 
 /*
  * PrintItemName   [$28a28, original module m28748]
- * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32a52, FUN_32d7a, FUN_330f4, FUN_3e44c ...
+ * called from: DropItemToVault, FUN_29122, FUN_3212a, FUN_3264e, FUN_32d7a, FUN_330f4, FUN_3e44c, FUN_3f1c6 ...
  */
 void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
 

@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern Player * volatile DAT_77918;
+extern Player * volatile ActionTarget;
 extern __far BYTE LAB_24854[];
 
 /*
@@ -18,13 +18,13 @@ void FUN_247b8(Player *p1,WORD p2,WORD p3,WORD p4)
   BYTE cVar1;
   
   if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) {
-    DAT_77918 = p1->turn->target;
-    cVar1 = SavingThrow(DAT_77918,4,0);
-    if ((DAT_77918->creature_flags & 1 & cVar1 == '\0') == 0) {
-      PlayerMessage(DAT_77918,"resists dispel evil",10,1);
+    ActionTarget = p1->turn->target;
+    cVar1 = SavingThrow(ActionTarget,4,0);
+    if ((ActionTarget->creature_flags & 1 & cVar1 == '\0') == 0) {
+      PlayerMessage(ActionTarget,"resists dispel evil",10,1);
     }
     else {
-      FUN_21e06(DAT_77918,8,(LONG)LAB_24854 /* "is dispelled" */);
+      KnockOut(ActionTarget,8,(LONG)LAB_24854 /* "is dispelled" */);
       RemoveEffect(p1,4,(Player *)0x0);
       RemoveEffect(p1,0x20,(Player *)0x0);
     }

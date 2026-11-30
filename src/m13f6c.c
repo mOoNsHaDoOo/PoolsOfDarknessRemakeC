@@ -14,10 +14,10 @@ extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1418e[];
 
 /*
- * FUN_13f6c   [$13f6c, original module m13f6c]
- * called from: FUN_13b8e
+ * BuildCombatMenu   [$13f6c, original module m13f6c]
+ * called from: PlayerCombatTurn
  */
-void FUN_13f6c(Player *p1,UBYTE *p2)
+void BuildCombatMenu(Player *p1,UBYTE *p2)
 
 {
   WORD iVar1;

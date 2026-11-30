@@ -6,7 +6,7 @@
 
 	xref	_FUN_24876
 	xref	_FUN_248b2
-	xref	_FUN_248f4
+	xref	_ConfusionEffect
 
 	section	text,code
 
@@ -14,7 +14,7 @@
 
 ; _FUN_248b2 [$248b2-$248f4] is implemented in C (src/)
 
-; _FUN_248f4 [$248f4-$24b08] is implemented in C (src/)
+; _ConfusionEffect [$248f4-$24b08] is implemented in C (src/)
 _LAB_24b08:
 	dc.b	'runs away',0
 _LAB_24b12:

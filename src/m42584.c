@@ -25,14 +25,14 @@ void FUN_42584(void)
   local_8 = DAT_757f2;
   DAT_76ad2 = 0x40;
   DAT_76ad0 = 0x43;
-  FUN_22176(9,(UBYTE *)&local_8);
+  TriggerEvent(9,(UBYTE *)&local_8);
   if (DAT_76ad0 == 0) {
     PlayerMessage(local_8,"is unaffected",10,1);
   }
   else {
     cVar2 = SavingThrow(local_8,4,0);
     if ((cVar2 == '\0') && (local_8->creature_flags2 == 0)) {
-      FUN_21e06(local_8,6,(LONG)LAB_42630 /* "is slain" */);
+      KnockOut(local_8,6,(LONG)LAB_42630 /* "is slain" */);
     }
     else {
       DAT_76ad2 = 8;

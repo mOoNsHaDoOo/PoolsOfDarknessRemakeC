@@ -53,7 +53,7 @@
 	xdef	_ALV_702ca
 	xref	_FUN_23b9e
 	xref	_FUN_23c32
-	xref	_FUN_23d4a
+	xref	_AgeClouds
 	xref	_FUN_26e2a
 	xref	_FUN_26e66
 	xref	_FUN_26eea
@@ -86,22 +86,22 @@
 	xref	_FUN_29ca6
 	xref	_PrintPlayerName
 	xref	_FUN_29d7e
-	xref	_FUN_29dd6
-	xref	_FUN_29e70
-	xref	_FUN_2a510
+	xref	_LoadMissileFrames
+	xref	_AnimateMissile
+	xref	_ShowCombatHit
 	xref	_FindEffect
-	xref	_FUN_2a704
+	xref	_UpdateDyingStatus
 	xref	_FUN_2a7be
-	xref	_FUN_2a854
-	xref	_FUN_2a872
-	xref	_FUN_2a8a8
+	xref	_IsPartySide
+	xref	_CountCombatSides
+	xref	_CombatantsNear
 	xref	_FUN_2a994
 	xref	_ResetCombatTurn
-	xref	_FUN_2aa90
+	xref	_CombatGuard
 	xref	_FUN_2aad2
 	xref	_FUN_2ac02
 	xref	_ShowPositionLine
-	xref	_FUN_2aef2
+	xref	_CenterViewOnCursor
 	xref	_FUN_2af22
 	xref	_FUN_2b0b0
 	xref	_FUN_2b0e6
@@ -118,7 +118,7 @@ _ALV_70168:
 _ALV_7016e:
 	jmp	_FUN_23c32
 _ALV_70174:
-	jmp	_FUN_23d4a
+	jmp	_AgeClouds
 _ALV_7017a:
 	jmp	_FUN_26e2a
 _ALV_70180:
@@ -184,29 +184,29 @@ _ALV_7022e:
 _ALV_70234:
 	jmp	_FUN_29d7e
 _ALV_7023a:
-	jmp	_FUN_29dd6
+	jmp	_LoadMissileFrames
 _ALV_70240:
-	jmp	_FUN_29e70
+	jmp	_AnimateMissile
 _ALV_70246:
-	jmp	_FUN_2a510
+	jmp	_ShowCombatHit
 _ALV_7024c:
 	jmp	_FindEffect
 _ALV_70252:
-	jmp	_FUN_2a704
+	jmp	_UpdateDyingStatus
 _ALV_70258:
 	jmp	_FUN_2a7be
 _ALV_7025e:
-	jmp	_FUN_2a854
+	jmp	_IsPartySide
 _ALV_70264:
-	jmp	_FUN_2a872
+	jmp	_CountCombatSides
 _ALV_7026a:
-	jmp	_FUN_2a8a8
+	jmp	_CombatantsNear
 _ALV_70270:
 	jmp	_FUN_2a994
 _ALV_70276:
 	jmp	_ResetCombatTurn
 _ALV_7027c:
-	jmp	_FUN_2aa90
+	jmp	_CombatGuard
 _ALV_70282:
 	jmp	_FUN_2aad2
 _ALV_70288:
@@ -214,7 +214,7 @@ _ALV_70288:
 _ALV_7028e:
 	jmp	_ShowPositionLine
 _ALV_70294:
-	jmp	_FUN_2aef2
+	jmp	_CenterViewOnCursor
 _ALV_7029a:
 	jmp	_FUN_2af22
 _ALV_702a0:

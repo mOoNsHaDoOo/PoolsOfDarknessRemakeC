@@ -7,11 +7,11 @@
 	xdef	_FUN_175ee
 	xdef	_FUN_17710
 	xdef	_FUN_17ba6
-	xdef	_FUN_17fdc
+	xdef	_DealDamage
 	xref	_FUN_17c04
 	xref	_FUN_17cc8
 	xref	_FUN_17d34
-	xref	_FUN_17d36
+	xref	_PrepareCombatTurn
 	xref	_FUN_17f1c
 	xref	_FUN_18a0c
 	xref	_ALV_70144
@@ -175,7 +175,7 @@ _LAB_17702:
 
 ;----------------------------------------------------------------------
 ; _FUN_17710   [$17710]
-; called from: _FUN_16f84, _FleeInPanic
+; called from: _FleeInPanic, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_17710:
@@ -471,7 +471,7 @@ _LAB_17a22:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7026a(a4)                     ; far call -> _FUN_2a8a8
+	jsr	_ALV_7026a(a4)                     ; far call -> _CombatantsNear
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_17a5a
@@ -648,16 +648,16 @@ _LAB_17bfa:
 
 ; _FUN_17d34 [$17d34-$17d36] is implemented in C (src/)
 
-; _FUN_17d36 [$17d36-$17f1c] is implemented in C (src/)
+; _PrepareCombatTurn [$17d36-$17f1c] is implemented in C (src/)
 
 ; _FUN_17f1c [$17f1c-$17fdc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_17fdc   [$17fdc]
-; called from: _FUN_18eae
+; _DealDamage   [$17fdc]
+; called from: _ResolveAttack
 ; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) byte, 14(sp) word, 16(sp) word, 18(sp) byte
 ;----------------------------------------------------------------------
-_FUN_17fdc:
+_DealDamage:
 	link.w	a5,#$ffae
 	movem.l	d2-d5/a2,-(sp)
 	movea.l	12(a5),a2
@@ -774,7 +774,7 @@ _LAB_18104:
 _LAB_1811e:
 	move.w	d4,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70252(a4)                     ; far call -> _FUN_2a704
+	jsr	_ALV_70252(a4)                     ; far call -> _UpdateDyingStatus
 	addq.w	#6,sp
 	bra.w	_LAB_18144
 _LAB_1812a:
@@ -891,7 +891,7 @@ _LAB_18250:
 	cmpi.b	#$a,94(a2)
 	beq.w	_LAB_18270
 	move.l	a2,-(sp)
-	jsr	_ALV_70756(a4)                     ; far call -> _FUN_497c4
+	jsr	_ALV_70756(a4)                     ; far call -> _CombatantFalls
 	addq.w	#4,sp
 	bra.w	_LAB_18274
 _LAB_18270:

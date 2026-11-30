@@ -58,7 +58,7 @@
 
 ;----------------------------------------------------------------------
 ; _SetClipRect   [$5507a]
-; called from: $70a10, _ClearStatusLine, _Draw3DView, _FUN_38244, _FUN_49d22, _FUN_58ef2
+; called from: $70a10, _ClearStatusLine, _ClipCombatView, _Draw3DView, _FUN_38244, _FUN_58ef2
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetClipRect:
@@ -313,7 +313,7 @@ _LAB_55390:
 
 ;----------------------------------------------------------------------
 ; _SetMem   [$553be]
-; called from: $70a28, _AddToParty, _AddUiGadget, _AppraiseGems, _AskStopResting, _BuildCombatMap, _ClearMem, _ComputeRestTime ...
+; called from: $70a28, _AddToParty, _AddUiGadget, _AimCursor, _AnimateMissile, _AppraiseGems, _AskStopResting, _BuildCombatMap ...
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetMem:

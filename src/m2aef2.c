@@ -19,15 +19,15 @@ extern __far BYTE LAB_2b0a8[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_2aef2   [$2aef2, original module m2aef2]
- * called from: BeginCasting, FUN_13b8e, FUN_16506, FUN_32a52
+ * CenterViewOnCursor   [$2aef2, original module m2aef2]
+ * called from: BeginCasting, PlayerCombatTurn, StartCombat, UseItemInCombat
  */
-void FUN_2aef2(void)
+void CenterViewOnCursor(void)
 
 {
   FUN_4e082();
   FUN_48b02();
-  FUN_49334(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
+  CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
   return;
 }
 

@@ -115,7 +115,7 @@ void EclCombat(void)
     if (bVar2 < GameVars->unk_037) {
       GameVars->unk_037 = bVar2;
     }
-    FUN_138e2();
+    CombatMainLoop();
     FUN_3ead2();
     if (GameVars->unk_022 == 0) {
       FUN_3dad4((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);

@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xref	_FUN_2471a
-	xref	_FUN_24730
+	xref	_CloudCoughing
 
 	section	text,code
 
 ; _FUN_2471a [$2471a-$24730] is implemented in C (src/)
 
-; _FUN_24730 [$24730-$247ac] is implemented in C (src/)
+; _CloudCoughing [$24730-$247ac] is implemented in C (src/)
 _LAB_247ac:
 	dc.b	'is coughing',0
 

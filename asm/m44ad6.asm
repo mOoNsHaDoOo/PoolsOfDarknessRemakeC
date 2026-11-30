@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_44ad6
+	xdef	_GazeAttack
 	xref	_ALV_70222
 	xref	_ALV_7023a
 	xref	_ALV_70240
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_44ad6   [$44ad6]
+; _GazeAttack   [$44ad6]
 ; called from: _FUN_44b98
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_44ad6:
+_GazeAttack:
 	link.w	a5,#$fffe
 	movem.l	d2/a2,-(sp)
 	movea.l	8(a5),a2
@@ -49,7 +49,7 @@ _FUN_44ad6:
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
 	move.l	_DAT_757f2(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _FUN_4a02a
+	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
 	move.b	d0,d2
 	clr.w	-(sp)
 	move.w	#1,-(sp)
@@ -57,9 +57,9 @@ _FUN_44ad6:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _FUN_49488
+	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
 	move.w	#$13,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _FUN_29dd6
+	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$32,-(sp)
 	move.w	#4,-(sp)
 	move.b	_DAT_76c51(a4),d0
@@ -78,7 +78,7 @@ _FUN_44ad6:
 	addq.w	#4,sp
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _FUN_29e70
+	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
 	move.b	#$a,_DAT_758e2(a4)
 	movea.l	_DAT_7590c(a4),a0
 	jsr	(a0)

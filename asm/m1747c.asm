@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_175e2
-	xref	_FUN_1747c
+	xref	_ForceFlee
 
 	section	text,code
 
-; _FUN_1747c [$1747c-$175d0] is implemented in C (src/)
+; _ForceFlee [$1747c-$175d0] is implemented in C (src/)
 _LAB_175d0:
 	dc.b	'is forced to flee',0
 _LAB_175e2:

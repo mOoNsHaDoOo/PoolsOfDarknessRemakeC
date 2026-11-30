@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_428b6
+	xdef	_SpellFear
 	xref	_FUN_45db4
 	xref	_FUN_46614
 	xref	_ALV_70120
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_428b6   [$428b6]
+; _SpellFear   [$428b6]
 ; called from: _FUN_44d32
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_428b6:
+_SpellFear:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2-a3,-(sp)
 	move.b	#1,_DAT_76c53(a4)

@@ -85,7 +85,7 @@
 	xref	_FUN_46bec
 	xref	_FUN_46c60
 	xref	_FUN_46cea
-	xref	_FUN_46f32
+	xref	_DrawCombatIcon
 	xref	_FUN_47076
 	xref	_FUN_4724e
 	xref	_FUN_4890a
@@ -99,7 +99,7 @@
 	xref	_NewItem
 	xref	_FUN_48a04
 	xref	_FUN_48a24
-	xref	_FUN_48a38
+	xref	_ShapeCell
 	xref	_FUN_48b02
 
 	section	__MERGED,data
@@ -192,7 +192,7 @@ _ALV_7069c:
 _ALV_706a2:
 	jmp	_FUN_46cea
 _ALV_706a8:
-	jmp	_FUN_46f32
+	jmp	_DrawCombatIcon
 _ALV_706ae:
 	jmp	_FUN_47076
 _ALV_706b4:
@@ -220,7 +220,7 @@ _ALV_706f0:
 _ALV_706f6:
 	jmp	_FUN_48a24
 _ALV_706fc:
-	jmp	_FUN_48a38
+	jmp	_ShapeCell
 _ALV_70702:
 	jmp	_FUN_48b02
 

@@ -23,7 +23,7 @@ extern __far BYTE LAB_39df4[];
 
 /*
  * FUN_3909a   [$3909a, original module m38cec]
- * called from: FUN_13f6c, FUN_142c4, FUN_1a518, FUN_278cc, FUN_383a4, FUN_390a2, FUN_3920c, FUN_395e0 ...
+ * called from: BuildCombatMenu, CombatMove, FUN_278cc, FUN_383a4, FUN_390a2, FUN_3920c, FUN_395e0, FUN_39666 ...
  */
 void FUN_3909a(WORD p1)
 
@@ -60,7 +60,7 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
 
 /*
  * FUN_3920c   [$3920c, original module m38cec]
- * called from: FUN_13f6c, FUN_142c4
+ * called from: BuildCombatMenu, CombatMove
  */
 BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
@@ -99,7 +99,7 @@ BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 /*
  * FUN_394a8   [$394a8, original module m38cec]
- * called from: FUN_1a518
+ * called from: TargetMenu
  */
 BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
 

@@ -51,10 +51,10 @@
 	xref	_FUN_12566
 	xref	_FUN_129f6
 	xref	_TwoDigits
-	xref	_FUN_138e2
+	xref	_CombatMainLoop
 	xref	_FUN_1b4a4
-	xref	_FUN_1bffc
-	xref	_FUN_1c188
+	xref	_SetCombatControl
+	xref	_MonsterRayAttack
 	xref	_FUN_1c7ec
 	xref	_FUN_1d9a4
 	xref	_FUN_1fc9a
@@ -84,10 +84,10 @@
 	xref	_UpdateAfterMove
 	xref	_FUN_21a2a
 	xref	_FUN_21c48
-	xref	_FUN_21e06
+	xref	_KnockOut
 	xref	_RemoveEffect
 	xref	_CallEffectHandler
-	xref	_FUN_22176
+	xref	_TriggerEvent
 	xref	_FUN_22822
 	xref	_FUN_22cee
 	xref	_FUN_22d80
@@ -122,13 +122,13 @@ _ALV_70024:
 _ALV_7002a:
 	jmp	_TwoDigits
 _ALV_70030:
-	jmp	_FUN_138e2
+	jmp	_CombatMainLoop
 _ALV_70036:
 	jmp	_FUN_1b4a4
 _ALV_7003c:
-	jmp	_FUN_1bffc
+	jmp	_SetCombatControl
 _ALV_70042:
-	jmp	_FUN_1c188
+	jmp	_MonsterRayAttack
 _ALV_70048:
 	jmp	_FUN_1c7ec
 _ALV_7004e:
@@ -188,13 +188,13 @@ _ALV_700ea:
 _ALV_700f0:
 	jmp	_FUN_21c48
 _ALV_700f6:
-	jmp	_FUN_21e06
+	jmp	_KnockOut
 _ALV_700fc:
 	jmp	_RemoveEffect
 _ALV_70102:
 	jmp	_CallEffectHandler
 _ALV_70108:
-	jmp	_FUN_22176
+	jmp	_TriggerEvent
 _ALV_7010e:
 	jmp	_FUN_22822
 _ALV_70114:

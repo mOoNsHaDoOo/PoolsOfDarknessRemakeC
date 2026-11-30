@@ -23,10 +23,10 @@ void FUN_2471a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_24730   [$24730, original module m2471a]
+ * CloudCoughing   [$24730, original module m2471a]
  * called from: FUN_26a40
  */
-void FUN_24730(Player *p1)
+void CloudCoughing(Player *p1)
 
 {
   if ((p1->turn != (CombatTurn *)0x0) && (GameMode == 5)) {

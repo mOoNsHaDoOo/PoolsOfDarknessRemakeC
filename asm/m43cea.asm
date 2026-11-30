@@ -42,14 +42,14 @@ _FUN_4408e:
 	move.w	#$ff,_DAT_76ad0(a4)
 	pea	_DAT_757f2(a4)
 	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	tst.w	_DAT_76ad0(a4)
 	addq.w	#6,sp
 	beq.w	_LAB_440ec
 	pea	_LAB_44168(pc)
 	move.w	#6,-(sp)
 	move.l	_DAT_757f2(a4),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	lea	10(sp),sp
 _LAB_440ec:
 	bra.w	_LAB_44162
@@ -78,7 +78,7 @@ _LAB_440f2:
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	tst.w	_DAT_76ad0(a4)
 	addq.w	#6,sp
 	beq.w	_LAB_4415a
@@ -89,7 +89,7 @@ _LAB_440f2:
 	asl.l	#2,d0
 	lea	_DAT_757ee(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	lea	10(sp),sp
 _LAB_4415a:
 	addq.b	#1,d2

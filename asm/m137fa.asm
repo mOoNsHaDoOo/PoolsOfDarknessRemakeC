@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_137fa
-	xdef	_FUN_138e2
+	xdef	_BuildTurnOrder
+	xdef	_CombatMainLoop
 	xdef	_LAB_13f5a
 	xref	_FUN_1349a
 	xref	_FUN_13546
-	xref	_FUN_13a64
-	xref	_FUN_13b8e
+	xref	_CombatantTurn
+	xref	_PlayerCombatTurn
 	xref	_FUN_14190
-	xref	_FUN_16506
-	xref	_FUN_17d36
+	xref	_StartCombat
+	xref	_PrepareCombatTurn
 	xref	_FUN_1980a
 	xref	_ALV_7003c
 	xref	_ALV_70108
@@ -32,7 +32,7 @@
 	xref	_DAT_75cf2
 	xref	_DAT_75cf3
 	xref	_DAT_75cf8
-	xref	_DAT_75cfc
+	xref	_TurnOrder
 	xref	_DAT_75d00
 	xref	_DAT_75e20
 	xref	_DAT_75e21
@@ -43,16 +43,16 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_137fa   [$137fa]
-; called from: _FUN_138e2
+; _BuildTurnOrder   [$137fa]
+; called from: _CombatMainLoop
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_137fa:
+_BuildTurnOrder:
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	_PartyList(a4),d7
 	clr.w	-(sp)
 	move.w	#$124,-(sp)
-	pea	_DAT_75cfc(a4)
+	pea	_TurnOrder(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	addq.w	#8,sp
 _LAB_13812:
@@ -71,13 +71,13 @@ _LAB_13826:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	tst.l	0(a0,d0.l)
 	beq.w	_LAB_13858
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	movea.l	0(a0,d0.l),a0
 	movea.l	64(a0),a0
 	move.b	5(a0),d5
@@ -106,12 +106,12 @@ _LAB_1387e:
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	movea.l	0(a0,d0.l),a3
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	move.l	d7,0(a0,d0.l)
 	move.l	a3,d0
 	beq.w	_LAB_138d4
@@ -126,12 +126,12 @@ _LAB_138a2:
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	movea.l	0(a0,d0.l),a2
 	moveq	#0,d0
 	move.b	d4,d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	move.l	a3,0(a0,d0.l)
 	movea.l	a2,a3
 	move.l	a2,d0
@@ -148,11 +148,11 @@ _LAB_138dc:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_138e2   [$138e2]
+; _CombatMainLoop   [$138e2]
 ; called from: $70032, _EclCombat
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_138e2:
+_CombatMainLoop:
 	link.w	a5,#$fffa
 	movem.l	d2-d4,-(sp)
 	moveq	#0,d3
@@ -160,8 +160,8 @@ _FUN_138e2:
 	move.b	#5,_GameMode(a4)
 	lea	_FUN_1980a,a0
 	move.l	a0,_DAT_75cf8(a4)
-	jsr	_ALV_7003c(a4)                     ; far call -> _FUN_1bffc
-	jsr	_FUN_16506
+	jsr	_ALV_7003c(a4)                     ; far call -> _SetCombatControl
+	jsr	_StartCombat
 	clr.b	-1(a5)
 	tst.b	_DAT_75cf2(a4)
 	beq.w	_LAB_13914
@@ -176,7 +176,7 @@ _LAB_13920:
 	beq.w	_LAB_1393e
 	pea	-6(a5)
 	move.w	#$18,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _FUN_22176
+	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
 	movea.l	-6(a5),a0
 	move.l	(a0),-6(a5)
 	addq.w	#6,sp
@@ -184,13 +184,13 @@ _LAB_13920:
 _LAB_1393e:
 	tst.b	-1(a5)
 	bne.w	_LAB_13a48
-	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
+	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
 	move.l	_PartyList(a4),-6(a5)
 _LAB_13950:
 	tst.l	-6(a5)
 	beq.w	_LAB_1396a
 	move.l	-6(a5),-(sp)
-	jsr	_FUN_17d36
+	jsr	_PrepareCombatTurn
 	movea.l	-6(a5),a0
 	move.l	(a0),-6(a5)
 	addq.w	#4,sp
@@ -198,7 +198,7 @@ _LAB_13950:
 _LAB_1396a:
 	movea.l	_GameVars(a4),a0
 	clr.b	46(a0)
-	jsr	_FUN_137fa(pc)
+	jsr	_BuildTurnOrder(pc)
 	move.l	_DAT_75d00(a4),-6(a5)
 	move.b	#1,_DAT_75e20(a4)
 _LAB_13982:
@@ -209,7 +209,7 @@ _LAB_13982:
 	tst.b	-1(a5)
 	bne.w	_LAB_13a26
 	move.l	-6(a5),-(sp)
-	jsr	_FUN_13a64
+	jsr	_CombatantTurn
 	addq.b	#1,_DAT_75e20(a4)
 	cmpi.b	#$48,_DAT_75e20(a4)
 	addq.w	#4,sp
@@ -220,10 +220,10 @@ _LAB_139b4:
 	moveq	#0,d0
 	move.b	_DAT_75e20(a4),d0
 	asl.l	#2,d0
-	lea	_DAT_75cfc(a4),a0
+	lea	_TurnOrder(a4),a0
 	move.l	0(a0,d0.l),-6(a5)
 _LAB_139c6:
-	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
+	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
 	tst.b	_DAT_75cf2(a4)
 	beq.w	_LAB_139e0
 	tst.b	_DAT_75cf3(a4)
@@ -283,9 +283,9 @@ _LAB_13a52:
 	unlk	a5
 	rts
 
-; _FUN_13a64 [$13a64-$13b8e] is implemented in C (src/)
+; _CombatantTurn [$13a64-$13b8e] is implemented in C (src/)
 
-; _FUN_13b8e [$13b8e-$13f5a] is implemented in C (src/)
+; _PlayerCombatTurn [$13b8e-$13f5a] is implemented in C (src/)
 _LAB_13f5a:
 	dc.b	'That doesn'
 	dc.b	$27

@@ -11,7 +11,6 @@ extern UBYTE * volatile DAT_733fa;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_75cfc;
 extern volatile BYTE DAT_75e20;
 extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_75e26;
@@ -19,12 +18,13 @@ extern volatile UBYTE DAT_75e27;
 extern volatile BYTE DAT_75e28;
 extern __far BYTE LAB_13f5a[];
 extern Player * volatile PartyList;
+extern volatile UBYTE TurnOrder;
 
 /*
- * FUN_13a64   [$13a64, original module m137fa]
- * called from: FUN_138e2
+ * CombatantTurn   [$13a64, original module m137fa]
+ * called from: CombatMainLoop
  */
-void FUN_13a64(Player *p1)
+void CombatantTurn(Player *p1)
 
 {
   BYTE cVar1;
@@ -33,7 +33,7 @@ void FUN_13a64(Player *p1)
   p1->turn->attacks_received = 0;
   p1->turn->off_facing_sum = 0;
   p1->turn->guarding = 0;
-  FUN_22176(7,(UBYTE *)&p1);
+  TriggerEvent(7,(UBYTE *)&p1);
   if (p1->turn->initiative < 1) {
     return;
   }
@@ -41,23 +41,23 @@ void FUN_13a64(Player *p1)
     p1->turn->initiative = 0x13;
   }
   CurrentPlayer = p1;
-  if ((p1->combat_side == 0) || (cVar1 = FUN_490e4(p1,0), cVar1 != '\0')) {
+  if ((p1->combat_side == 0) || (cVar1 = CombatantVisible(p1,0), cVar1 != '\0')) {
     DAT_75e25 = 1;
   }
   else {
     DAT_75e25 = 0;
   }
-  FUN_49ca4(p1,2,1);
+  SetCombatantFrame(p1,2,1);
   RecalcStats(p1);
   DAT_75e26 = 1;
   FUN_29122(p1);
-  FUN_22176(0xf,(UBYTE *)&p1);
+  TriggerEvent(0xf,(UBYTE *)&p1);
   if (p1->turn->spell == 0) {
-    FUN_22176(0x15,(UBYTE *)&p1);
+    TriggerEvent(0x15,(UBYTE *)&p1);
   }
   if (0 < p1->turn->initiative) {
     if (p1->auto_control == 0) {
-      FUN_13b8e(p1);
+      PlayerCombatTurn(p1);
     }
     else {
       FleeInPanic(p1);
@@ -66,15 +66,15 @@ void FUN_13a64(Player *p1)
   cVar1 = CombatantY(p1);
   p2 = (WORD)cVar1;
   cVar1 = CombatantX(p1);
-  FUN_48cbc((WORD)cVar1,p2);
+  RedrawCombatCell((WORD)cVar1,p2);
   return;
 }
 
 /*
- * FUN_13b8e   [$13b8e, original module m137fa]
- * called from: FUN_13a64
+ * PlayerCombatTurn   [$13b8e, original module m137fa]
+ * called from: CombatantTurn
  */
-void FUN_13b8e(Player *p1)
+void PlayerCombatTurn(Player *p1)
 
 {
     LONG frame_[8];   /* original stack frame: auStack_10=-$10, local_6=-$6, local_5=-$5 */
@@ -91,23 +91,23 @@ void FUN_13b8e(Player *p1)
     (*(BYTE *)((UBYTE *)frame_ + 10)) = '\0';
     while ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
       DAT_757b0 = 1;
-      FUN_13f6c(p1,&(*(UBYTE *)((UBYTE *)frame_ + 11)));
+      BuildCombatMenu(p1,&(*(UBYTE *)((UBYTE *)frame_ + 11)));
       if (DAT_757c6 == '\0') {
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) < 0xc) {
                     /* WARNING: Switch is manually overridden */
           switch((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)) + (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11))) {
           case 0:
-            FUN_142c4(p1,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(BYTE *)((UBYTE *)frame_ + 10)));
+            CombatMove(p1,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(BYTE *)((UBYTE *)frame_ + 10)));
             break;
           case 2:
-            FUN_1ad2a(p1,0xff,1,0,1,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)),((UBYTE *)((UBYTE *)frame_ + 0)));
+            AimCursor(p1,0xff,1,0,1,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)),((UBYTE *)((UBYTE *)frame_ + 0)));
             break;
           case 4:
             DAT_757b0 = 2;
             DropItemToVault((LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
             FUN_18a0c(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
-              FUN_2aef2();
+              CenterViewOnCursor();
             }
             break;
           case 6:
@@ -122,10 +122,10 @@ void FUN_13b8e(Player *p1)
             }
             break;
           case 10:
-            (*(BYTE *)((UBYTE *)frame_ + 10)) = FUN_2aa90(p1);
+            (*(BYTE *)((UBYTE *)frame_ + 10)) = CombatGuard(p1);
             break;
           case 0xc:
-            FUN_14848(p1);
+            CombatQuick(p1);
             ClearStatusLine();
             FUN_489ce();
             FUN_3d7d0(200);
@@ -135,13 +135,13 @@ void FUN_13b8e(Player *p1)
           case 0xe:
             p1->turn->initiative = 1;
             DAT_757a2 = DAT_75e20;
-            lVar3 = *(LONG *)(&DAT_75cfc + (LONG)(DAT_75e20 + 1) * 4);
+            lVar3 = *(LONG *)(&TurnOrder + (LONG)(DAT_75e20 + 1) * 4);
             while ((lVar3 != 0 && (DAT_757a2 < 'H'))) {
-              *(LONG *)(&DAT_75cfc + (LONG)(WORD)DAT_757a2 * 4) = lVar3;
+              *(LONG *)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = lVar3;
               DAT_757a2++;
-              lVar3 = *(LONG *)(&DAT_75cfc + (LONG)(DAT_757a2 + 1) * 4);
+              lVar3 = *(LONG *)(&TurnOrder + (LONG)(DAT_757a2 + 1) * 4);
             }
-            *(Player **)(&DAT_75cfc + (LONG)(WORD)DAT_757a2 * 4) = p1;
+            *(Player **)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = p1;
             DAT_75e20 = DAT_75e20 + -1;
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
             break;
@@ -153,7 +153,7 @@ void FUN_13b8e(Player *p1)
             FUN_3149e(&(*(BYTE *)((UBYTE *)frame_ + 10)));
             FUN_18a0c(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
-              FUN_2aef2();
+              CenterViewOnCursor();
             }
             break;
           case 0x14:
@@ -169,7 +169,7 @@ L_13e66:
         DAT_75e20 = DAT_75e20 + -1;
         p1->turn->initiative = 0x14;
         for (pPVar4 = PartyList; pPVar4 != (Player *)0x0; pPVar4 = pPVar4->next) {
-          FUN_14848(pPVar4);
+          CombatQuick(pPVar4);
         }
         ClearStatusLine();
         FUN_3d7d0(200);
@@ -192,7 +192,7 @@ L_13e66:
             ShowStatus((LONG)LAB_13f5a /* "That doesn't work" */);
           }
           else {
-            FUN_49ca4(p1,3,0);
+            SetCombatantFrame(p1,3,0);
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
           }
         }
@@ -206,11 +206,11 @@ L_13e66:
         else if (((((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x81) || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x82)) || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x83)) ||
                 ((((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x84 || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x85)) ||
                  (((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x86 || (((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x87 || ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x88)))))))) {
-          FUN_142c4(p1,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(BYTE *)((UBYTE *)frame_ + 10)));
+          CombatMove(p1,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(BYTE *)((UBYTE *)frame_ + 10)));
         }
       }
       if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
-        FUN_49ca4(p1,2,1);
+        SetCombatantFrame(p1,2,1);
         DAT_75e26 = 1;
         FUN_29122(p1);
       }

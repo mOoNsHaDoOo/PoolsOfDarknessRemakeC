@@ -58,7 +58,7 @@ void FUN_2400e(WORD p1)
 
 /*
  * FUN_24020   [$24020, original module m23fae]
- * called from: FUN_248f4, FUN_26a40
+ * called from: ConfusionEffect, FUN_26a40
  */
 void FUN_24020(Player *p1)
 
@@ -111,7 +111,7 @@ void FUN_24072(Player *p1,UBYTE *p2)
   else {
     RemoveEffect(p1,3,(Player *)0x0);
   }
-  FUN_2a510(p1,1,"is fighting with snakes");
+  ShowCombatHit(p1,1,"is fighting with snakes");
   FUN_29ca6();
   ResetCombatTurn(p1);
   return;

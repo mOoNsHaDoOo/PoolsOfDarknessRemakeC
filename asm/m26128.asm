@@ -10,7 +10,7 @@
 	xref	_FUN_26174
 	xref	_FUN_261cc
 	xref	_FUN_26224
-	xref	_FUN_26230
+	xref	_CharmEffect
 	xref	_FUN_262f6
 	xref	_FUN_2634e
 	xref	_FUN_2637e
@@ -30,7 +30,7 @@
 
 ; _FUN_26224 [$26224-$26230] is implemented in C (src/)
 
-; _FUN_26230 [$26230-$262f6] is implemented in C (src/)
+; _CharmEffect [$26230-$262f6] is implemented in C (src/)
 
 ; _FUN_262f6 [$262f6-$2634e] is implemented in C (src/)
 

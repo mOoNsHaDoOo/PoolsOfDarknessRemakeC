@@ -493,7 +493,7 @@ WORD FUN_55ffe(WORD p1,WORD p2)
 
 /*
  * Abs   [$5601a, original module m55b50]
- * called from: FUN_1c892, FUN_1cbb6, FUN_29e70, FUN_345ec, FUN_37608, FUN_4c7b6, FUN_4ea98, PrintArmorClass ...
+ * called from: AnimateMissile, FUN_1c892, FUN_1cbb6, FUN_345ec, FUN_37608, FUN_4c7b6, FUN_4ea98, PrintArmorClass ...
  */
 WORD Abs(WORD p1)
 

@@ -6,13 +6,13 @@
 
 	xdef	_FUN_15970
 	xdef	_FUN_15ad0
-	xdef	_FUN_16196
+	xdef	_PlaceCombatants
 	xdef	_LAB_16618
 	xref	_FUN_14994
-	xref	_FUN_1586c
+	xref	_InitCombatants
 	xref	_FUN_15944
 	xref	_FUN_15fd8
-	xref	_FUN_16506
+	xref	_StartCombat
 	xref	_ALV_70264
 	xref	_ALV_702b8
 	xref	_ALV_705a0
@@ -52,7 +52,7 @@
 	xref	_DAT_76416
 	xref	_DAT_76417
 	xref	_DAT_76418
-	xref	_DAT_7641a
+	xref	_CombatOccupancy
 	xref	_DAT_768f6
 	xref	_DAT_768fc
 	xref	_CombatantCount
@@ -60,7 +60,7 @@
 
 	section	text,code
 
-; _FUN_1586c [$1586c-$15944] is implemented in C (src/)
+; _InitCombatants [$1586c-$15944] is implemented in C (src/)
 
 ; _FUN_15944 [$15944-$15970] is implemented in C (src/)
 
@@ -208,7 +208,7 @@ _LAB_15aca:
 
 ;----------------------------------------------------------------------
 ; _FUN_15ad0   [$15ad0]
-; called from: _FUN_16196
+; called from: _PlaceCombatants
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_15ad0:
@@ -668,16 +668,16 @@ _LAB_15fca:
 ; _FUN_15fd8 [$15fd8-$16196] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_16196   [$16196]
-; called from: _FUN_16506
+; _PlaceCombatants   [$16196]
+; called from: _StartCombat
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_16196:
+_PlaceCombatants:
 	movem.l	d2-d6/a2-a3,-(sp)
 	move.b	_PartyFacing(a4),_DAT_76412(a4)
 	move.b	#$ff,_DAT_76413(a4)
 	clr.b	_DAT_76417(a4)
-	jsr	_ALV_70264(a4)                     ; far call -> _FUN_2a872
+	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
 	moveq	#0,d6
 	moveq	#0,d5
 	move.b	#1,_DAT_76418(a4)
@@ -698,7 +698,7 @@ _LAB_161d6:
 	bls.w	_LAB_161ba
 	clr.w	-(sp)
 	move.w	#$4e2,-(sp)
-	pea	_DAT_7641a(a4)
+	pea	_CombatOccupancy(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.b	_DAT_7640a(a4)
 	clr.b	_DAT_7640c(a4)
@@ -933,7 +933,7 @@ _LAB_1646a:
 	lea	_CombatantPos(a4),a0
 	clr.b	5(a0,d0.l)
 _LAB_1648e:
-	jsr	_ALV_7070e(a4)                     ; far call -> _FUN_48daa
+	jsr	_ALV_7070e(a4)                     ; far call -> _RebuildOccupancy
 	addq.b	#1,_DAT_76418(a4)
 	addq.b	#1,_CombatantCount(a4)
 	addq.b	#1,d5
@@ -977,7 +977,7 @@ _LAB_164f8:
 	movem.l	(sp)+,d2-d6/a2-a3
 	rts
 
-; _FUN_16506 [$16506-$16618] is implemented in C (src/)
+; _StartCombat [$16506-$16618] is implemented in C (src/)
 _LAB_16618:
 	dc.b	'A battle begins...',0
 	dc.b	$00

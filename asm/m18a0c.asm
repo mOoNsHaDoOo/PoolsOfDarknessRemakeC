@@ -8,7 +8,7 @@
 	xdef	_LAB_18e06
 	xdef	_LAB_18e1d
 	xref	_FUN_18a0c
-	xref	_FUN_18b30
+	xref	_CanAttack
 	xref	_TurnUndead
 	xref	_ALV_705a0
 	xref	_DAT_75e21
@@ -19,7 +19,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_18afe   [$18afe]
-; called from: _FUN_17d36, _FUN_18a0c
+; called from: _FUN_18a0c, _PrepareCombatTurn
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_18afe:
@@ -44,7 +44,7 @@ _LAB_18b1a:
 	movem.l	(sp)+,d2-d3
 	rts
 
-; _FUN_18b30 [$18b30-$18be8] is implemented in C (src/)
+; _CanAttack [$18b30-$18be8] is implemented in C (src/)
 
 ; _TurnUndead [$18be8-$18df6] is implemented in C (src/)
 _LAB_18df6:

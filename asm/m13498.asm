@@ -35,7 +35,7 @@
 	xref	_DAT_737fa
 	xref	_PartyList
 	xref	_DAT_75b81
-	xref	_DAT_75b8e
+	xref	_CloudList
 	xref	_DAT_75b92
 	xref	_DAT_75cf3
 	xref	_DAT_75cf4
@@ -47,22 +47,22 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_1349a   [$1349a]
-; called from: _FUN_138e2
+; called from: _CombatMainLoop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_1349a:
 	link.w	a5,#$fffc
 	movem.l	d2/a2-a3,-(sp)
 _LAB_134a2:
-	tst.l	_DAT_75b8e(a4)
+	tst.l	_CloudList(a4)
 	beq.w	_LAB_134ca
-	movea.l	_DAT_75b8e(a4),a0
+	movea.l	_CloudList(a4),a0
 	movea.l	4(a0),a3
 	pea	_DAT_75b92(a4)
 	move.w	#$22,-(sp)
-	move.l	_DAT_75b8e(a4),-(sp)
+	move.l	_CloudList(a4),-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
-	move.l	a3,_DAT_75b8e(a4)
+	move.l	a3,_CloudList(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_134a2
 _LAB_134ca:
@@ -116,7 +116,7 @@ _LAB_13526:
 
 ;----------------------------------------------------------------------
 ; _FUN_13546   [$13546]
-; called from: _FUN_138e2
+; called from: _CombatMainLoop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_13546:
@@ -255,7 +255,7 @@ _LAB_13678:
 	move.l	_DAT_737ea(a4),-(sp)
 	move.w	#8,-(sp)
 	move.l	a3,-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _FUN_21e06
+	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
 	movea.l	_PartyList(a4),a2
 	moveq	#0,d4
 	lea	44(sp),sp

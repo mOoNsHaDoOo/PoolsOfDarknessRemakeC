@@ -9,7 +9,7 @@ extern volatile LONG Combatants;
 
 /*
  * FUN_1a40a   [$1a40a, original module m1a40a]
- * called from: FUN_1ad2a
+ * called from: AimCursor
  */
 void FUN_1a40a(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
 
@@ -32,15 +32,15 @@ void FUN_1a40a(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
     cVar1 = CombatantY(p2);
     *(WORD *)(p5 + 6) = (WORD)cVar1;
     *(UBYTE *)(Combatants + 6) = 0;
-    FUN_49334(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,3,8);
+    CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,3,8);
     if ((BYTE)p3 == 1) {
-      FUN_1929c(p1,p2);
+      RecordAttack(p1,p2);
       cVar1 = FUN_2b0b0(p1);
       if ((((cVar1 != '\0') && (cVar1 = FUN_2b132(p1,(UBYTE *)&local_8), cVar1 != '\0')) &&
           (cVar1 = FUN_2b0e6(p1), cVar1 != '\0')) && (cVar1 = FUN_2a994(p1,p2), cVar1 == 1)) {
         local_8 = (Player *)0x0;
       }
-      FUN_1930c(p1,p2,0,local_8,p4);
+      AttackTarget(p1,p2,0,local_8,p4);
     }
   }
   return;

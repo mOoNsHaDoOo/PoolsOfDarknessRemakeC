@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG ActionTarget;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_758e2;
 extern volatile BYTE DAT_76952;
 extern volatile BYTE DAT_76c53;
-extern volatile LONG DAT_77918;
 extern volatile BYTE GameMode;
 extern volatile SpellInfo SpellTable[128];
 
@@ -40,8 +40,8 @@ void FUN_2461a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
-     (DAT_77918 = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
-     (*(UBYTE *)(DAT_77918 + 0xc5) & 0x80) != 0)) {
+     (ActionTarget = *(LONG *)(*(LONG *)(p1 + 0x40) + 0xc),
+     (*(UBYTE *)(ActionTarget + 0xc5) & 0x80) != 0)) {
     DAT_76952++;
   }
   return;

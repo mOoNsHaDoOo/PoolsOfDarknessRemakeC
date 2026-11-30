@@ -5,11 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_4434e
-	xref	_FUN_4417a
+	xref	_SpellSummon
 
 	section	text,code
 
-; _FUN_4417a [$4417a-$4434e] is implemented in C (src/)
+; _SpellSummon [$4417a-$4434e] is implemented in C (src/)
 _LAB_4434e:
 	dc.b	'gates in',0
 _LAB_44357:

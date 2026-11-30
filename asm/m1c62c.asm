@@ -95,7 +95,7 @@ _FUN_1c892:
 	divs.w	#7,d0
 	swap	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
+	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	move.w	#1,-(sp)
 	jsr	_ALV_70426(a4)                     ; far call -> _FUN_355c2
 	move.w	#$f,-(sp)
@@ -110,13 +110,13 @@ _FUN_1c892:
 	divs.w	#7,d0
 	swap	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
+	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	move.w	#$1f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.w	_DAT_76e78(a4),-(sp)
 	move.w	_DAT_76e7a(a4),-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
+	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	moveq	#0,d0
 	move.b	_DAT_76e77(a4),d0
 	add.w	d2,d0
@@ -132,7 +132,7 @@ _FUN_1c892:
 	clr.w	-(sp)
 	move.w	_DAT_76e78(a4),-(sp)
 	move.w	_DAT_76e7a(a4),-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _FUN_46f32
+	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	lea	44(sp),sp
 	bra.w	_LAB_1c9d8
 _LAB_1c99a:

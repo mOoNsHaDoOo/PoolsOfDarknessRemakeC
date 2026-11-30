@@ -18,10 +18,10 @@ extern __far BYTE LAB_189f0[];
 extern __far BYTE LAB_189f9[];
 
 /*
- * FUN_18334   [$18334, original module m18334]
- * called from: FUN_183e0
+ * GuardAttacks   [$18334, original module m18334]
+ * called from: CombatStep
  */
-void FUN_18334(Player *p1)
+void GuardAttacks(Player *p1)
 
 {
   Player *p1_00;
@@ -32,7 +32,7 @@ void FUN_18334(Player *p1)
   ULONG uVar4;
   UBYTE uStack_5;
   
-  bVar1 = FUN_2a8a8(p1,1,0);
+  bVar1 = CombatantsNear(p1,1,0);
   for (uVar3 = 1; (UBYTE)uVar3 <= bVar1; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
     if ((p1->active != 0) &&
        (p1_00 = (Player *)(&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar3 + 3)],
@@ -43,10 +43,10 @@ void FUN_18334(Player *p1)
         cVar2 = CombatantY(p1);
         p2 = (WORD)cVar2;
         cVar2 = CombatantX(p1);
-        FUN_49334((WORD)cVar2,p2,(WORD)((ULONG)uVar4 >> 0x10),(WORD)uVar4);
+        CenterView((WORD)cVar2,p2,(WORD)((ULONG)uVar4 >> 0x10),(WORD)uVar4);
         p1_00->turn->guarding = 0;
-        FUN_1929c(p1_00,p1);
-        FUN_1930c(p1_00,p1,0,(Player *)0x0,(LONG)&uStack_5);
+        RecordAttack(p1_00,p1);
+        AttackTarget(p1_00,p1,0,(Player *)0x0,(LONG)&uStack_5);
       }
     }
   }
@@ -54,10 +54,10 @@ void FUN_18334(Player *p1)
 }
 
 /*
- * FUN_185cc   [$185cc, original module m18334]
- * called from: FUN_142c4, FUN_16b92
+ * CombatAttacks   [$185cc, original module m18334]
+ * called from: CombatMove, MonsterMove
  */
-void FUN_185cc(Player *p1,WORD p2)
+void CombatAttacks(Player *p1,WORD p2)
 
 {
     LONG frame_[10];   /* original stack frame: local_18=-$18, auStack_14=-$14, abStack_11=-$11 */
@@ -79,7 +79,7 @@ void FUN_185cc(Player *p1,WORD p2)
 
   
   bVar3 = CombatantIndex(p1);
-  bVar4 = FUN_2a8a8(p1,1,0);
+  bVar4 = CombatantsNear(p1,1,0);
   if (bVar4 != 0) {
     ClearMem((LONG)(((UBYTE *)((UBYTE *)frame_ + 7)) + 1),0xc);
     uVar7 = 1;
@@ -106,7 +106,7 @@ void FUN_185cc(Player *p1,WORD p2)
     *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar3 * 6) =
          (WORD)(BYTE)(&DirDY)[(WORD)(p2 & 0xff)] +
          *(WORD *)(&DAT_7629e + (LONG)(WORD)(UWORD)bVar3 * 6);
-    bVar5 = FUN_2a8a8(p1,1,0);
+    bVar5 = CombatantsNear(p1,1,0);
     *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar3 * 6) =
          *(WORD *)(&CombatantPos + (LONG)(WORD)(UWORD)bVar3 * 6) -
          (WORD)(BYTE)(&DirDX)[(WORD)(p2 & 0xff)];
@@ -130,7 +130,7 @@ void FUN_185cc(Player *p1,WORD p2)
         DAT_75e25 = 1;
         bVar2 = false;
         p1_00 = (Player *)(&Combatants)[((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar7]];
-        cVar6 = FUN_18b30(p1_00,p1,0);
+        cVar6 = CanAttack(p1_00,p1,0);
         if ((cVar6 != '\0') &&
            ((cVar6 = FUN_2b0b0(p1_00), cVar6 == '\0' || (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0'))))
         {
@@ -163,7 +163,7 @@ void FUN_185cc(Player *p1,WORD p2)
               }
               p1_00->turn->attack_index = (UBYTE)uVar8;
               pPVar1 = p1_00->turn->target;
-              FUN_1930c(p1_00,p1,1,(Player *)0x0,(LONG)&DAT_76ad5);
+              AttackTarget(p1_00,p1,1,(Player *)0x0,(LONG)&DAT_76ad5);
               bVar2 = true;
               p1_00->turn->target = pPVar1;
               if (p1->active != 0) {
@@ -182,7 +182,7 @@ L_18932:
 
 /*
  * FUN_1895c   [$1895c, original module m18334]
- * called from: FUN_142c4, FUN_16b92
+ * called from: CombatMove, MonsterMove
  */
 BYTE FUN_1895c(Player *p1)
 
@@ -194,7 +194,7 @@ BYTE FUN_1895c(Player *p1)
   WORD sVar2;
   
   bVar1 = false;
-  cVar3 = FUN_2a8a8(p1,0xff,0);
+  cVar3 = CombatantsNear(p1,0xff,0);
   if (cVar3 == '\0') {
     bVar1 = true;
   }

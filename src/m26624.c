@@ -18,7 +18,7 @@ void FUN_26624(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 {
   if ((((GameMode == 5) && ((BYTE)p4 == '\0')) && (DAT_77900 != '\0')) &&
      (((*(Player **)(*(LONG *)(p1 + 0x40) + 0xc))->creature_flags2 & 0x20) == 0)) {
-    FUN_21e06(*(Player **)(*(LONG *)(p1 + 0x40) + 0xc),6,(LONG)LAB_2666c /* "is beheaded" */);
+    KnockOut(*(Player **)(*(LONG *)(p1 + 0x40) + 0xc),6,(LONG)LAB_2666c /* "is beheaded" */);
   }
   return;
 }

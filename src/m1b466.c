@@ -28,7 +28,7 @@ extern volatile SpellInfo SpellTable[128];
 void FUN_1b466(WORD p1)
 
 {
-  FUN_49334(DAT_76d46,DAT_76d48,3,p1);
+  CenterView(DAT_76d46,DAT_76d48,3,p1);
   DAT_76d46 = (BYTE)(&DirDX)[p1] + DAT_76d46;
   DAT_76d48 = (BYTE)(&DirDY)[p1] + DAT_76d48;
   return;
@@ -36,7 +36,7 @@ void FUN_1b466(WORD p1)
 
 /*
  * FUN_1b680   [$1b680, original module m1b466]
- * called from: FUN_1960e, FUN_1ba16, FUN_1bb10
+ * called from: CombatSpellTargets, FUN_1960e, FUN_1ba16
  */
 BYTE FUN_1b680(Player *p1,WORD p2,WORD p3)
 
@@ -54,7 +54,7 @@ BYTE FUN_1b680(Player *p1,WORD p2,WORD p3)
   uVar2 = p2 & 0xff;
   if (uVar2 == 1) {
     cVar3 = FindEffect(p1,1,auStack_8);
-    if ((cVar3 == '\0') && (cVar3 = FUN_2a8a8(p1,1,0), cVar3 == '\0')) {
+    if ((cVar3 == '\0') && (cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0')) {
       bVar4 = true;
     }
     goto L_1b9b4;
@@ -218,7 +218,7 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
     bVar1 = p1->combat_side;
   }
   else {
-    bVar1 = FUN_2a854(p1);
+    bVar1 = IsPartySide(p1);
   }
   if (SpellTable[(UBYTE)p2].targeting == 0) {
     cVar2 = FUN_1b680(p1,p2 & 0xff,(WORD)(BYTE)bVar1);
@@ -232,7 +232,7 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
     cVar2 = CombatantY(p1);
     p2_00 = (WORD)cVar2;
     cVar2 = CombatantX(p1);
-    FUN_37bd4((WORD)cVar2,p2_00,p3,p4,p5);
+    FindInArea((WORD)cVar2,p2_00,p3,p4,p5);
     bVar4 = DAT_76d44;
     bVar3 = 1;
     cVar2 = '\0';
@@ -249,7 +249,7 @@ BYTE FUN_1ba16(Player *p1,WORD p2)
 
 /*
  * FUN_1bf74   [$1bf74, original module m1b466]
- * called from: FUN_1bffc
+ * called from: SetCombatControl
  */
 BYTE FUN_1bf74(Player *p1)
 
@@ -283,10 +283,10 @@ BYTE FUN_1bf74(Player *p1)
 }
 
 /*
- * FUN_1bffc   [$1bffc, original module m1b466]
- * called from: FUN_138e2
+ * SetCombatControl   [$1bffc, original module m1b466]
+ * called from: CombatMainLoop
  */
-void FUN_1bffc(void)
+void SetCombatControl(void)
 
 {
   BYTE cVar1;
@@ -322,10 +322,10 @@ void FUN_1bffc(void)
 }
 
 /*
- * FUN_1c09e   [$1c09e, original module m1b466]
- * called from: FUN_1c188
+ * AnimateRay   [$1c09e, original module m1b466]
+ * called from: MonsterRayAttack
  */
-void FUN_1c09e(WORD p1,Player *p2,Player *p3)
+void AnimateRay(WORD p1,Player *p2,Player *p3)
 
 {
   BYTE cVar1;
@@ -334,7 +334,7 @@ void FUN_1c09e(WORD p1,Player *p2,Player *p3)
   WORD p2_00;
   ULONG uVar2;
   
-  FUN_29dd6(p1 & 0xff);
+  LoadMissileFrames(p1 & 0xff);
   uVar2 = 0x1001e;
   cVar1 = CombatantY(p2);
   p4 = (WORD)cVar1;
@@ -343,13 +343,13 @@ void FUN_1c09e(WORD p1,Player *p2,Player *p3)
   cVar1 = CombatantY(p3);
   p2_00 = (WORD)cVar1;
   cVar1 = CombatantX(p3);
-  FUN_29e70((WORD)cVar1,p2_00,p3_00,p4,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
+  AnimateMissile((WORD)cVar1,p2_00,p3_00,p4,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
   return;
 }
 
 /*
  * FUN_1c0fc   [$1c0fc, original module m1b466]
- * called from: FUN_1c188
+ * called from: MonsterRayAttack
  */
 void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
 
@@ -362,7 +362,7 @@ void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
 
   
   *p4 = 1;
-  cVar1 = FUN_1b224(p3,0xff,0,(WORD)(BYTE)p1,0);
+  cVar1 = AiPickTarget(p3,0xff,0,(WORD)(BYTE)p1,0);
   if (cVar1 != '\0') {
     (*(BYTE *)((UBYTE *)frame_ + 3)) = CombatantX(p3->turn->target);
     (*(BYTE *)((UBYTE *)frame_ + 2)) = CombatantY(p3->turn->target);
@@ -371,7 +371,7 @@ void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
     cVar1 = CombatantY(p3);
     p2_00 = (WORD)cVar1;
     cVar1 = CombatantX(p3);
-    cVar1 = FUN_37798((WORD)cVar1,p2_00,p3_00,(LONG)p4_00,(UBYTE *)p2);
+    cVar1 = LineOfSight((WORD)cVar1,p2_00,p3_00,(LONG)p4_00,(UBYTE *)p2);
     if (cVar1 != '\0') {
       *p4 = 0;
     }
@@ -380,10 +380,10 @@ void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
 }
 
 /*
- * FUN_1c188   [$1c188, original module m1b466]
+ * MonsterRayAttack   [$1c188, original module m1b466]
  * called from: FUN_26a40
  */
-void FUN_1c188(Player *p1)
+void MonsterRayAttack(Player *p1)
 
 {
     LONG frame_[6];   /* original stack frame: local_7=-$7, local_6=-$6 */
@@ -447,7 +447,7 @@ void FUN_1c188(Player *p1)
             else {
               bVar4 = true;
               PlayerMessage(p1,"Causes Serious Wounds",10,1);
-              FUN_1c09e(0x13,p2,p1);
+              AnimateRay(0x13,p2,p1);
               DAT_758e2 = 0x42;
               uVar12 = 0;
               sVar8 = FUN_22f82(2,8);
@@ -459,10 +459,10 @@ void FUN_1c188(Player *p1)
             DAT_76ad2 = 0x48;
             bVar3 = true;
             PlayerMessage(p1,"fires a death ray",10,1);
-            FUN_1c09e(0x13,p2,p1);
+            AnimateRay(0x13,p2,p1);
             cVar11 = SavingThrow(p2,0,0);
             if (cVar11 == '\0') {
-              FUN_21e06(p2,6,(LONG)LAB_1c4b1 /* "is killed" */);
+              KnockOut(p2,6,(LONG)LAB_1c4b1 /* "is killed" */);
             }
             FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
           }
@@ -470,10 +470,10 @@ void FUN_1c188(Player *p1)
         else {
           bVar2 = true;
           PlayerMessage(p1,"fires a flesh to stone ray",10,1);
-          FUN_1c09e(0x13,p2,p1);
+          AnimateRay(0x13,p2,p1);
           cVar11 = SavingThrow(p2,1,0);
           if (cVar11 == '\0') {
-            FUN_21e06(p2,7,(LONG)LAB_1c495 /* "is Stoned" */);
+            KnockOut(p2,7,(LONG)LAB_1c495 /* "is Stoned" */);
           }
           FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
         }
@@ -481,10 +481,10 @@ void FUN_1c188(Player *p1)
       else {
         bVar1 = true;
         PlayerMessage(p1,"fires a disintegrate ray",10,1);
-        FUN_1c09e(0x13,p2,p1);
+        AnimateRay(0x13,p2,p1);
         cVar11 = SavingThrow(p2,3,0);
         if (cVar11 == '\0') {
-          FUN_21e06(p2,8,(LONG)LAB_1c469 /* "is disintegrated" */);
+          KnockOut(p2,8,(LONG)LAB_1c469 /* "is disintegrated" */);
         }
         FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
       }

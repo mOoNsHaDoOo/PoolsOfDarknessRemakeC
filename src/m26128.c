@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile ActionTarget;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile WORD DAT_76ad0;
 extern volatile UWORD DAT_76ad2;
 extern volatile UBYTE DAT_76c58;
-extern Player * volatile DAT_77918;
 extern volatile BYTE GameMode;
 
 /*
@@ -85,9 +85,9 @@ void FUN_261cc(Player *p1,WORD p2,WORD p3,WORD p4)
   UBYTE bVar1;
   
   if ((BYTE)p4 == '\0') {
-    DAT_77918 = p1->turn->target;
-    bVar1 = FUN_2a994(p1,DAT_77918);
-    if ((bVar1 < 2) && ((DAT_77918->creature_flags & 8) != 0)) {
+    ActionTarget = p1->turn->target;
+    bVar1 = FUN_2a994(p1,ActionTarget);
+    if ((bVar1 < 2) && ((ActionTarget->creature_flags & 8) != 0)) {
       bVar1 = ClassLevel(p1,4);
       DAT_76ad0 = (UWORD)bVar1 + DAT_76ad0;
     }
@@ -107,10 +107,10 @@ void FUN_26224(Player *p1)
 }
 
 /*
- * FUN_26230   [$26230, original module m26128]
+ * CharmEffect   [$26230, original module m26128]
  * called from: FUN_26a40
  */
-void FUN_26230(Player *p1,UBYTE *p2,WORD p3)
+void CharmEffect(Player *p1,UBYTE *p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -137,7 +137,7 @@ void FUN_26230(Player *p1,UBYTE *p2,WORD p3)
       cVar2 = CombatantY(p1);
       p2_00 = (WORD)cVar2;
       cVar2 = CombatantX(p1);
-      FUN_37bd4((WORD)cVar2,p2_00,p3_00,p4,p5);
+      FindInArea((WORD)cVar2,p2_00,p3_00,p4,p5);
       p1->turn->target = (Player *)(&Combatants)[DAT_76c58];
       p1->combat_side = p1->turn->target->combat_side ^ 1;
     }

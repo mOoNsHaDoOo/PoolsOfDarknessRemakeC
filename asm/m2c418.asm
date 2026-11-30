@@ -81,7 +81,7 @@
 
 ;----------------------------------------------------------------------
 ; _FUN_2c5e8   [$2c5e8]
-; called from: $70332, _Draw3DView, _DrawOverheadMap, _FUN_1c7f4, _FUN_1c892, _FUN_1c9f0, _FUN_1cbb6, _FUN_1cd14 ...
+; called from: $70332, _AnimateMissile, _CenterOnCombatant, _CenterView, _CombatantFalls, _Draw3DView, _DrawOverheadMap, _FUN_1c7f4 ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_2c5e8:
@@ -223,7 +223,7 @@ _LAB_2c6e8:
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _AppraiseGems, _AskStopResting, _CastSpell, _CastSpellMessage, _ChooseSpell, _DropItemToVault, _FUN_105ac ...
+; called from: $7036e, _AppraiseGems, _AskStopResting, _CastSpell, _CastSpellMessage, _ChooseSpell, _DealDamage, _DropItemToVault ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:
