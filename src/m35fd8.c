@@ -19,14 +19,13 @@ extern __far BYTE LAB_36588[];
 void ConvertImportCharacter(UBYTE *p1,Player *p2)
 
 {
-  UWORD uVar1;
-  WORD sVar2;
+  WORD sVar1;
   WORD p1_00;
   WORD p3;
   
   ClearMem((LONG)p2,0x194);
-  FUN_3d4ca((Player *)p1,(Player *)p2->name,0x10);
-  FUN_3d4ca((Player *)(p1 + 0x10),(Player *)p2->ability,0xc);
+  CopyBytes((Player *)p1,(Player *)p2->name,0x10);
+  CopyBytes((Player *)(p1 + 0x10),(Player *)p2->ability,0xc);
   p2->exc_strength = p1[0x1c];
   p2->exc_strength_base = p1[0x1d];
   p2->rest_flag = p1[0x69];
@@ -37,15 +36,15 @@ void ConvertImportCharacter(UBYTE *p1,Player *p2)
   p2->age = *(UWORD *)(p1 + 0x6e);
   p2->hp_max = p1[0x70];
   p2->combat_size = p1[0x81];
-  FUN_3d4ca((Player *)(p1 + 0x82),(Player *)p2->saving_throw,5);
+  CopyBytes((Player *)(p1 + 0x82),(Player *)p2->saving_throw,5);
   p2->movement_base = p1[0x87];
   p2->highest_level = p1[0x88];
-  p2->unk_05a = p1[0x8c];
-  FUN_3d4ca((Player *)(p1 + 0x8d),(Player *)&p2->unk_08b,8);
+  p2->undead_type = p1[0x8c];
+  CopyBytes((Player *)(p1 + 0x8d),(Player *)p2->thief_skill,8);
   p2->effects = *(Effect **)(p1 + 0x96);
   p2->control = p1[0x9a];
-  FUN_3d4ca((Player *)(p1 + 0xa6),(Player *)&p2->platinum,6);
-  FUN_3d4ca((Player *)(p1 + 0xac),(Player *)p2->level,8);
+  CopyBytes((Player *)(p1 + 0xa6),(Player *)&p2->platinum,6);
+  CopyBytes((Player *)(p1 + 0xac),(Player *)p2->level,8);
   p2->sex = p1[0xba];
   p2->alignment = p1[0xbb];
   p2->attacks_base[0] = p1[0xbc];
@@ -61,16 +60,14 @@ void ConvertImportCharacter(UBYTE *p1,Player *p2)
   p2->experience = *(ULONG *)(p1 + 200);
   p2->weapon_mask = p1[0xcc];
   p2->hp_base = p1[0xcd];
-  uVar1 = *(UWORD *)(p1 + 0xea);
-  p2->unk_054 = (BYTE)((UWORD)(UWORD)uVar1 >> 8);
-  p2->unk_055 = (BYTE)uVar1;
+  p2->monster_xp = *(UWORD *)(p1 + 0xea);
   p2->unk_0b9 = p1[0xed];
   p2->unk_0ba = p1[0xee];
   p2->icon_head = p1[0xef];
   p2->icon_body = p1[0xf0];
   p2->icon_slot = p1[0xf1];
   p2->icon_size = p1[0xf2];
-  FUN_3d4ca((Player *)(p1 + 0xf3),(Player *)p2->icon_colour,6);
+  CopyBytes((Player *)(p1 + 0xf3),(Player *)p2->icon_colour,6);
   p2->creature_flags = p1[0xf9];
   p2->creature_flags2 = p1[0xfa];
   p2->item_count = p1[0xfc];
@@ -80,13 +77,13 @@ void ConvertImportCharacter(UBYTE *p1,Player *p2)
   p2->encumbrance = *(UWORD *)(p1 + 0x138);
   p2->next = *(Player **)(p1 + 0x13a);
   p2->turn = *(CombatTurn **)(p1 + 0x13e);
-  p2->unk_0ca = p1[0x142];
+  p2->magic_resistance = p1[0x142];
   p2->status = p1[0x143];
   p2->active = p1[0x144];
   p2->combat_side = p1[0x145];
   p2->auto_control = p1[0x146];
   p2->thac0 = p1[0x147];
-  FUN_3d4ca((Player *)(p1 + 0x148),(Player *)&p2->armor_class,2);
+  CopyBytes((Player *)(p1 + 0x148),(Player *)&p2->armor_class,2);
   p2->attacks[0] = p1[0x14a];
   p2->attacks[1] = p1[0x14b];
   p2->damage_dice[0] = p1[0x14c];
@@ -97,23 +94,23 @@ void ConvertImportCharacter(UBYTE *p1,Player *p2)
   p2->damage_bonus[1] = p1[0x151];
   p2->hp = p1[0x152];
   p2->movement = p1[0x153];
-  FUN_3d4ca((Player *)(p1 + 0x71),(Player *)p2->known_spells,0xf);
+  CopyBytes((Player *)(p1 + 0x71),(Player *)p2->known_spells,0xf);
   p1_00 = 0;
   do {
     if (p1_00 != 2) {
       p3 = 7;
-      sVar2 = MinWord(p1_00,2);
-      FUN_3d4ca((Player *)(p1 + (LONG)p1_00 * 7 + 0xce),
-                (Player *)(p2->spells_per_level + (LONG)sVar2 * 9),p3);
+      sVar1 = MinWord(p1_00,2);
+      CopyBytes((Player *)(p1 + (LONG)p1_00 * 7 + 0xce),
+                (Player *)(p2->spells_per_level + (LONG)sVar1 * 9),p3);
     }
     p1_00++;
   } while (p1_00 < 4);
   p2->dual_class_level = p1[0x89];
-  p2->unk_094 = p1[0x9b];
+  p2->npc_share = p1[0x9b];
   p2->unk_05b = p1[0x9c];
   p2->unk_095 = p1[0x9d];
-  FUN_3d4ca((Player *)(p1 + 0xb3),(Player *)p2->level_former,7);
-  p2->unk_0b4 = p1[0xc5];
+  CopyBytes((Player *)(p1 + 0xb3),(Player *)p2->level_former,7);
+  p2->str_bonus_applies = p1[0xc5];
   p2->race--;
   p2->turn = (CombatTurn *)0x0;
   p2->next = (Player *)0x0;
@@ -136,7 +133,7 @@ void LoadCharacter(UBYTE *p1,Player *p2)
   else if (DAT_77934 == 2) {
     LoadImportCharacter((LONG)p1,p2);
   }
-  FUN_489ce();
+  FlushKeys();
   RecalcStats(p2);
   UpdateClassAbilities(p2);
   return;
@@ -229,9 +226,9 @@ void SaveCharacter(Player *p1,LONG p2)
           strcpy((LONG)local_2d,lVar1);
           MakeFileName(local_2d);
           if (local_2d[0] != '\0') break;
-          cVar2 = FUN_2cad8();
+          cVar2 = LastInputAccepted();
         } while (cVar2 != '\0');
-        cVar2 = FUN_2cad8();
+        cVar2 = LastInputAccepted();
         if (cVar2 == '\0') {
           return;
         }

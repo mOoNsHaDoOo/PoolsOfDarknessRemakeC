@@ -10,7 +10,7 @@ extern Player * volatile CurrentPlayer;
 
 /*
  * SpellFriends   [$409e6, original module m409e6]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellFriends(void)
 

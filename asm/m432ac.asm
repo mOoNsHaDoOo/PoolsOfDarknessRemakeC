@@ -15,7 +15,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellProtectionFromFire   [$432ac]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellProtectionFromFire:

@@ -7,8 +7,8 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_747a0;
 extern volatile BYTE DAT_74ff6;
-extern volatile BYTE DAT_74ff7;
 extern UBYTE * volatile DAT_74ff8;
+extern volatile BYTE MusicModuleLoaded;
 
 /*
  * PlaySound   [$3faf0, original module m3faf0]
@@ -27,17 +27,17 @@ void PlaySound(WORD p1)
     if (p1 == 0) {
       cVar1 = SoundEnabled();
       if (cVar1 != '\0') {
-        FUN_3fd10();
+        ToggleSound();
       }
     }
     else if (p1 == 1) {
       cVar1 = SoundEnabled();
       if (cVar1 == '\0') {
-        FUN_3fd10();
+        ToggleSound();
       }
     }
     else if (p1 == 2) {
-      if ((DAT_74ff7 == '\0') || (DAT_74ff6 == '\0')) {
+      if ((MusicModuleLoaded == '\0') || (DAT_74ff6 == '\0')) {
         while (cVar1 = MusicVoicesActive(), cVar1 != '\0') {
           UpdateMusic();
         }
@@ -57,7 +57,7 @@ void PlaySound(WORD p1)
     }
     else if ((((p1 == 0xe) || (p1 == 0xf)) || (p1 == 0x10)) ||
             (((p1 == 0x11 || (p1 == 0x12)) || ((p1 == 0x13 || ((p1 == 0x14 || (p1 == 0x15)))))))) {
-      FUN_3fa6c(p1 + -0xe);
+      PlayModuleSong(p1 + -0xe);
     }
     else if (p1 == 0xff) {
       StopMusic();

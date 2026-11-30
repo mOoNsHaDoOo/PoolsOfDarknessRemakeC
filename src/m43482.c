@@ -12,7 +12,7 @@ extern __far BYTE LAB_43534[];
 
 /*
  * SpellDisintegrate   [$43482, original module m43482]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellDisintegrate(void)
 
@@ -32,7 +32,7 @@ void SpellDisintegrate(void)
     if (cVar1 == '\0') {
       KnockOut(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
       while (local_8->items != (Item *)0x0) {
-        DestroyItem(local_8,local_8->items->name);
+        DestroyItem(local_8,(Player *)local_8->items);
       }
     }
     else {

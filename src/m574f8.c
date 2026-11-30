@@ -218,7 +218,7 @@ void InitGadgets(WORD p1)
 
 {
   DAT_75732 = p1;
-  DAT_7572e = FUN_55b54(p1 << 5);
+  DAT_7572e = AllocBlockShort(p1 << 5);
   if (DAT_7572e == 0) {
     ConsolePrintf((LONG)LAB_58756 /* "Insufficient memory in DLInit\n" */);
     FUN_5ab88(1);

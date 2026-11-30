@@ -14,7 +14,7 @@
 	xdef	_DAT_75b00
 	xdef	_DAT_75b04
 	xdef	_DAT_75b08
-	xdef	_DAT_75b10
+	xdef	_EffectAddSuppressed
 	xdef	_DAT_75b11
 	xdef	_GameMode
 	xdef	_DAT_75b14
@@ -34,14 +34,14 @@
 	xdef	_DAT_75b96
 	xdef	_DAT_75cf2
 	xdef	_DAT_75cf3
-	xdef	_DAT_75cf4
-	xdef	_DAT_75cf8
+	xdef	_CombatTilesetPic
+	xdef	_ChooseSpellTargetsHook
 	xdef	_TurnOrder
 	xdef	_DAT_75d00
 	xdef	_DAT_75e20
 	xdef	_DAT_75e21
 	xdef	_DAT_75e22
-	xdef	_DAT_75e23
+	xdef	_DemoMode
 	xdef	_DAT_75e24
 	xdef	_DAT_75e25
 	xdef	_DAT_75e26
@@ -146,7 +146,7 @@ _DAT_75b04:
 	ds.b	4
 _DAT_75b08:
 	ds.b	8
-_DAT_75b10:
+_EffectAddSuppressed:
 	ds.b	1
 _DAT_75b11:
 	ds.b	1
@@ -186,9 +186,9 @@ _DAT_75cf2:
 	ds.b	1
 _DAT_75cf3:
 	ds.b	1
-_DAT_75cf4:
+_CombatTilesetPic:
 	ds.b	4
-_DAT_75cf8:
+_ChooseSpellTargetsHook:
 	ds.b	4
 _TurnOrder:
 	ds.b	4
@@ -200,7 +200,7 @@ _DAT_75e21:
 	ds.b	1
 _DAT_75e22:
 	ds.b	1
-_DAT_75e23:
+_DemoMode:
 	ds.b	1
 _DAT_75e24:
 	ds.b	1

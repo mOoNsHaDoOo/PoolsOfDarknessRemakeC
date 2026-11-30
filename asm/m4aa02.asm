@@ -19,7 +19,7 @@
 	xref	_CastingSpell
 	xref	_DAT_75a7c
 	xref	_DAT_75a88
-	xref	_DAT_75b10
+	xref	_EffectAddSuppressed
 
 	section	text,code
 
@@ -72,7 +72,7 @@ _LAB_4aa52:
 	bne.w	_LAB_4aa7a
 	move.b	#1,401(a2)
 _LAB_4aa7a:
-	move.b	#1,_DAT_75b10(a4)
+	move.b	#1,_EffectAddSuppressed(a4)
 	clr.l	-(sp)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
@@ -85,7 +85,7 @@ _LAB_4aa7a:
 	move.w	#$f,-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.b	_DAT_75b10(a4)
+	clr.b	_EffectAddSuppressed(a4)
 	move.b	#1,388(a2)
 	clr.b	94(a2)
 	lea	30(sp),sp

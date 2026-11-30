@@ -26,7 +26,7 @@ void CenterViewOnCursor(void)
 
 {
   DrawCombatFrame();
-  FUN_48b02();
+  SelectCombatTileset();
   CenterView(*(WORD *)(Combatants + 2) + 3,*(WORD *)(Combatants + 4) + 3,0xff,8);
   return;
 }
@@ -72,7 +72,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
     }
     p2_00 = FormatText((LONG)LAB_2b0a8 /* "%s%s" */,(LONG)p1,2,0xb0ad);
     strcpy((LONG)auStack_2e,p2_00);
-    bVar3 = FUN_395e0((LONG)auStack_2e,DAT_734e6,1,(WORD)cVar4);
+    bVar3 = ChooseCharMenuChoice((LONG)auStack_2e,DAT_734e6,1,(WORD)cVar4);
     pPVar2 = (Player *)GetChosenPlayer();
     pPVar5 = pPVar2;
     if (DAT_757c6 == '\0') {

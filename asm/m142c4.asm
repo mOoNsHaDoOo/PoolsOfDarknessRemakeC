@@ -103,7 +103,7 @@ _LAB_14300:
 	move.w	#1,-(sp)
 	move.l	_DAT_7354a(a4),-(sp)
 	pea	-44(a5)
-	jsr	_ALV_70504(a4)                     ; far call -> _FUN_3920c
+	jsr	_ALV_70504(a4)                     ; far call -> _CombatMenuChoice
 	move.b	d0,d3
 	lea	42(sp),sp
 _LAB_1439c:
@@ -392,7 +392,7 @@ _LAB_14632:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7010e(a4)                     ; far call -> _FUN_22822
+	jsr	_ALV_7010e(a4)                     ; far call -> _CheckCombatantInCloud
 	move.l	a2,-(sp)
 	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
 	tst.b	d0

@@ -27,7 +27,7 @@
 
 ;----------------------------------------------------------------------
 ; _GlibInsertItem   [$5277e]
-; called from: $70986, _FUN_2c020, _FUN_2c384
+; called from: $70986, _CreateEmptyPicture, _ReadPictureBlock
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) long
 ;----------------------------------------------------------------------
 _GlibInsertItem:

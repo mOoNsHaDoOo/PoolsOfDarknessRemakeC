@@ -8,10 +8,10 @@
 extern volatile LONG DAT_74e28;
 
 /*
- * FUN_35270   [$35270, original module m35270]
+ * ReadCharFileName   [$35270, original module m35270]
  * called from: ScanCharacterFiles
  */
-LONG FUN_35270(WORD p1)
+LONG ReadCharFileName(WORD p1)
 
 {
   LONG lVar1;
@@ -30,10 +30,10 @@ LONG FUN_35270(WORD p1)
 }
 
 /*
- * FUN_352b6   [$352b6, original module m35270]
+ * ReadCharFileNameAt0   [$352b6, original module m35270]
  * called from: ScanCharacterFiles
  */
-WORD FUN_352b6(WORD p1)
+WORD ReadCharFileNameAt0(WORD p1)
 
 {
   WORD sVar1;

@@ -156,7 +156,7 @@ void TurnUndead(Player *p1)
   cVar6 = -1;
   while ((cVar5 = FindUndead(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar5 != '\0' &&
          (cVar6 != '\0'))) {
-    cVar5 = (&DAT_70d96)[(LONG)(WORD)cVar9 + (LONG)((BYTE)(*(Player * *)((UBYTE *)frame_ + 4))->unk_05a + -1) * 0xb];
+    cVar5 = (&DAT_70d96)[(LONG)(WORD)cVar9 + (LONG)((BYTE)(*(Player * *)((UBYTE *)frame_ + 4))->undead_type + -1) * 0xb];
     if (cVar6 == -1) {
       if (cVar5 < '\0') {
         sVar3 = RollDice(1,6);

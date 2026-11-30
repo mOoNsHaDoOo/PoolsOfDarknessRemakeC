@@ -5,34 +5,34 @@
 	include	"pod.i"
 
 	xdef	_PrintAt
-	xdef	_FUN_2cd42
+	xdef	_PrintCharAt
 	xdef	_FUN_2cdbc
-	xref	_FUN_2c418
-	xref	_FUN_2c42e
-	xref	_FUN_2c462
-	xref	_FUN_2c48a
-	xref	_FUN_2c4a8
-	xref	_FUN_2c4c6
-	xref	_FUN_2c4f8
-	xref	_FUN_2c522
+	xref	_PictureFrameCount
+	xref	_DrawFrameFrontAtCell
+	xref	_DrawFrameFrontAt
+	xref	_DrawFrameAt
+	xref	_MirrorPictureFrame
+	xref	_DrawPictureAtCell
+	xref	_DrawPictureFrameAtCell
+	xref	_FindPictureFrameId
 	xref	_DrawOnFrontScreen
 	xref	_SetDrawMode
 	xref	_SetCurrentPicture
 	xref	_UpdateScreen
-	xref	_FUN_2c6f0
-	xref	_FUN_2c76c
-	xref	_FUN_2c7e4
+	xref	_FadeToPicturePalette
+	xref	_SetPicturePalette
+	xref	_TranslatePictureColours
 	xref	_CopyGlibEntry
 	xref	_ClearPictureSlots
-	xref	_FUN_2c900
+	xref	_FillHalfCellRect
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
 	xref	_FUN_2cad0
 	xref	_FUN_2cad2
 	xref	_FUN_2cad4
 	xref	_FUN_2cad6
-	xref	_FUN_2cad8
-	xref	_FUN_2cae0
+	xref	_LastInputAccepted
+	xref	_InitMessageWindow
 	xref	_IsPunctuation
 	xref	_ALV_70330
 	xref	_ALV_70888
@@ -44,21 +44,21 @@
 
 	section	text,code
 
-; _FUN_2c418 [$2c418-$2c42e] is implemented in C (src/)
+; _PictureFrameCount [$2c418-$2c42e] is implemented in C (src/)
 
-; _FUN_2c42e [$2c42e-$2c462] is implemented in C (src/)
+; _DrawFrameFrontAtCell [$2c42e-$2c462] is implemented in C (src/)
 
-; _FUN_2c462 [$2c462-$2c48a] is implemented in C (src/)
+; _DrawFrameFrontAt [$2c462-$2c48a] is implemented in C (src/)
 
-; _FUN_2c48a [$2c48a-$2c4a8] is implemented in C (src/)
+; _DrawFrameAt [$2c48a-$2c4a8] is implemented in C (src/)
 
-; _FUN_2c4a8 [$2c4a8-$2c4c6] is implemented in C (src/)
+; _MirrorPictureFrame [$2c4a8-$2c4c6] is implemented in C (src/)
 
-; _FUN_2c4c6 [$2c4c6-$2c4f8] is implemented in C (src/)
+; _DrawPictureAtCell [$2c4c6-$2c4f8] is implemented in C (src/)
 
-; _FUN_2c4f8 [$2c4f8-$2c522] is implemented in C (src/)
+; _DrawPictureFrameAtCell [$2c4f8-$2c522] is implemented in C (src/)
 
-; _FUN_2c522 [$2c522-$2c53c] is implemented in C (src/)
+; _FindPictureFrameId [$2c522-$2c53c] is implemented in C (src/)
 
 ; _DrawOnFrontScreen [$2c53c-$2c564] is implemented in C (src/)
 
@@ -68,17 +68,17 @@
 
 ; _UpdateScreen [$2c5e8-$2c6f0] is implemented in C (src/)
 
-; _FUN_2c6f0 [$2c6f0-$2c76c] is implemented in C (src/)
+; _FadeToPicturePalette [$2c6f0-$2c76c] is implemented in C (src/)
 
-; _FUN_2c76c [$2c76c-$2c7e4] is implemented in C (src/)
+; _SetPicturePalette [$2c76c-$2c7e4] is implemented in C (src/)
 
-; _FUN_2c7e4 [$2c7e4-$2c804] is implemented in C (src/)
+; _TranslatePictureColours [$2c7e4-$2c804] is implemented in C (src/)
 
 ; _CopyGlibEntry [$2c804-$2c8d6] is implemented in C (src/)
 
 ; _ClearPictureSlots [$2c8d6-$2c900] is implemented in C (src/)
 
-; _FUN_2c900 [$2c900-$2c956] is implemented in C (src/)
+; _FillHalfCellRect [$2c900-$2c956] is implemented in C (src/)
 
 ; _SaveScreenArea [$2c956-$2ca12] is implemented in C (src/)
 
@@ -92,13 +92,13 @@
 
 ; _FUN_2cad6 [$2cad6-$2cad8] is implemented in C (src/)
 
-; _FUN_2cad8 [$2cad8-$2cae0] is implemented in C (src/)
+; _LastInputAccepted [$2cad8-$2cae0] is implemented in C (src/)
 
-; _FUN_2cae0 [$2cae0-$2cb00] is implemented in C (src/)
+; _InitMessageWindow [$2cae0-$2cb00] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PrintAt   [$2cb00]
-; called from: $7036e, _AimMenu, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage, _CheckSaveDisk ...
+; called from: $7036e, _AddMenuBarGadgets, _AimMenu, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
 ;----------------------------------------------------------------------
 _PrintAt:
@@ -302,11 +302,11 @@ _LAB_2cd3f:
 	dc.b	$25,$73,$00
 
 ;----------------------------------------------------------------------
-; _FUN_2cd42   [$2cd42]
+; _PrintCharAt   [$2cd42]
 ; called from: _PrintTextBox
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2cd42:
+_PrintCharAt:
 	movem.l	d2-d6,-(sp)
 	move.b	27(sp),d6
 	move.b	31(sp),d3
@@ -361,7 +361,7 @@ _LAB_2cdac:
 
 ;----------------------------------------------------------------------
 ; _FUN_2cdbc   [$2cdbc]
-; called from: _FUN_2cd42
+; called from: _PrintCharAt
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _FUN_2cdbc:

@@ -36,16 +36,16 @@ void EffectImmuneDragonBreath(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') && ((DamageType & 0x20) != 0)) {
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }
 
 /*
- * FUN_256d2   [$256d2, original module m25684]
+ * EffectMagicalBootsSpeed   [$256d2, original module m25684]
  * called from: InstallEffectHandlers
  */
-void FUN_256d2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectMagicalBootsSpeed(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
@@ -55,10 +55,10 @@ void FUN_256d2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_256e4   [$256e4, original module m25684]
+ * EffectSlayerDamage   [$256e4, original module m25684]
  * called from: InstallEffectHandlers
  */
-void FUN_256e4(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectSlayerDamage(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   WORD sVar1;
@@ -82,7 +82,7 @@ void EffectImmuneDisease(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    FUN_23fae(0x22);
+    CancelIncomingEffect(0x22);
   }
   return;
 }

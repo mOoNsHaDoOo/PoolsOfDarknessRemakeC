@@ -82,7 +82,7 @@ BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
     for (uVar4 = 1; (UBYTE)uVar4 <= bVar1; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       if (*(UBYTE *)((&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f) == bVar3) {
         bVar5++;
-        FUN_3d4ca((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
+        CopyBytes((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
                   ,4);
       }
     }
@@ -96,7 +96,7 @@ BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
 
 /*
  * ResetCombatTurn   [$2aa5e, original module m2a854]
- * called from: AttackTarget, BeginCasting, BreathLightning, BreathPoison, BreathWeapon, CombatFlee, CombatGuard, CombatMove ...
+ * called from: AttackTarget, BeginCasting, BreathLightning, BreathPoison, BreathWeapon, CheckCombatantInCloud, CombatFlee, CombatGuard ...
  */
 BYTE ResetCombatTurn(Player *p1)
 
@@ -110,7 +110,7 @@ BYTE ResetCombatTurn(Player *p1)
 
 /*
  * CombatGuard   [$2aa90, original module m2a854]
- * called from: FUN_17372, PlayerCombatTurn
+ * called from: MonsterEndTurn, PlayerCombatTurn
  */
 BYTE CombatGuard(Player *p1)
 

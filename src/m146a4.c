@@ -17,7 +17,7 @@ void AttackByMoving(Player *p1,Player *p2,LONG p3)
   BYTE cVar1;
   
   cVar1 = HasRangedWeapon(p1);
-  if ((cVar1 != '\0') && (cVar1 = FUN_2b0e6(p1), cVar1 == '\0')) {
+  if ((cVar1 != '\0') && (cVar1 = IsThrowingWeaponReadied(p1), cVar1 == '\0')) {
     ShowStatus((LONG)LAB_1470c /* "Not with that weapon" */);
     return;
   }

@@ -264,7 +264,7 @@ _LAB_2838e:
 _LAB_283a8:
 	move.l	-8(a5),-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7045c(a4)                     ; far call -> _FUN_37432
+	jsr	_ALV_7045c(a4)                     ; far call -> _FreeMenuPair
 	addq.w	#8,sp
 _LAB_283b6:
 	bra.w	_LAB_28170

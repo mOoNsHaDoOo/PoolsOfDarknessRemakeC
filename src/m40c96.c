@@ -10,7 +10,7 @@ extern __far BYTE LAB_40cb4[];
 
 /*
  * SpellResistFire   [$40c96, original module m40c96]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellResistFire(void)
 

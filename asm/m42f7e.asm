@@ -7,7 +7,7 @@
 	xdef	_LAB_42f9c
 	xdef	_SpellEnergyDrain
 	xdef	_LAB_431e4
-	xref	_FUN_42f7e
+	xref	_SpellBestowCurseAlt
 	xref	_SpellRestoration
 	xref	_SpellDestruction
 	xref	_CurrentPlayer
@@ -16,7 +16,7 @@
 
 	section	text,code
 
-; _FUN_42f7e [$42f7e-$42f9c] is implemented in C (src/)
+; _SpellBestowCurseAlt [$42f7e-$42f9c] is implemented in C (src/)
 _LAB_42f9c:
 	dc.b	$00,$00
 
@@ -24,7 +24,7 @@ _LAB_42f9c:
 
 ;----------------------------------------------------------------------
 ; _SpellEnergyDrain   [$43156]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellEnergyDrain:

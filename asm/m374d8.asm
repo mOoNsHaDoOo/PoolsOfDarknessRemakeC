@@ -7,7 +7,7 @@
 	xdef	_SortAreaResults
 	xdef	_InFrontArc
 	xdef	_FindInArea
-	xdef	_FUN_37f40
+	xdef	_ButtonClassProc
 	xdef	_FUN_3815c
 	xref	_FUN_374d8
 	xref	_SignOf
@@ -16,18 +16,18 @@
 	xref	_LineOfSight
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
-	xref	_FUN_38160
-	xref	_FUN_38174
-	xref	_FUN_3817c
+	xref	_InstallButtonClass
+	xref	_PartyListReclicked
+	xref	_SetPartyListReclicked
 	xref	_SetChosenPlayer
 	xref	_GetChosenPlayer
-	xref	_FUN_38192
-	xref	_FUN_3819a
+	xref	_SetTreasurePartyPick
+	xref	_TreasurePartyPicked
 	xref	_MenuEntryAt
 	xref	_MenuLength
 	xref	_ClearStatusLine
-	xref	_FUN_38244
-	xref	_FUN_38276
+	xref	_ClearMenuLine
+	xref	_RedrawFrameResetMenu
 	xref	_AskYesNo
 	xref	_ShowPressReturn
 	xref	_ALV_706fc
@@ -37,7 +37,7 @@
 	xref	_ALV_70bb8
 	xref	_DirDX
 	xref	_DirDY
-	xref	_DAT_74f30
+	xref	_PrevButtonClassProc
 	xref	_CombatantPos
 	xref	_CombatantCount
 	xref	_DAT_76c50
@@ -566,7 +566,7 @@ _LAB_37bca:
 
 ;----------------------------------------------------------------------
 ; _FindInArea   [$37bd4]
-; called from: $7048e, _AiSpellTargetScore, _BerserkEffect, _BuildAimTargetList, _CharmEffect, _CombatantDistance, _CombatantsNear, _EffectEventCheck ...
+; called from: $7048e, _AiSpellTargetScore, _BerserkEffect, _BuildAimTargetList, _CharmEffect, _ChooseCombatSpellTargets, _CombatantDistance, _CombatantsNear ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) word, 10(sp) byte, 12(sp) byte
 ;----------------------------------------------------------------------
 _FindInArea:
@@ -858,11 +858,11 @@ _LAB_37ec0:
 ; _MenuInitEntries [$37f0a-$37f40] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_37f40   [$37f40]
-; called from: _FUN_38160
+; _ButtonClassProc   [$37f40]
+; called from: _InstallButtonClass
 ; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
 ;----------------------------------------------------------------------
-_FUN_37f40:
+_ButtonClassProc:
 	link.w	a5,#$fff8
 	movem.l	d2-d6/a2,-(sp)
 	movea.l	8(a5),a2
@@ -1059,32 +1059,32 @@ _LAB_38146:
 	move.w	d5,-(sp)
 	move.w	d4,-(sp)
 	move.l	a2,-(sp)
-	movea.l	_DAT_74f30(a4),a0
+	movea.l	_PrevButtonClassProc(a4),a0
 	jsr	(a0)
 	lea	10(sp),sp
 	bra.w	_LAB_37f82
 
 ;----------------------------------------------------------------------
 ; _FUN_3815c   [$3815c]
-; called from: _FUN_37f40
+; called from: _ButtonClassProc
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_3815c:
 	move.l	-(a3),0(a2)
 
-; _FUN_38160 [$38160-$38174] is implemented in C (src/)
+; _InstallButtonClass [$38160-$38174] is implemented in C (src/)
 
-; _FUN_38174 [$38174-$3817c] is implemented in C (src/)
+; _PartyListReclicked [$38174-$3817c] is implemented in C (src/)
 
-; _FUN_3817c [$3817c-$38184] is implemented in C (src/)
+; _SetPartyListReclicked [$3817c-$38184] is implemented in C (src/)
 
 ; _SetChosenPlayer [$38184-$3818c] is implemented in C (src/)
 
 ; _GetChosenPlayer [$3818c-$38192] is implemented in C (src/)
 
-; _FUN_38192 [$38192-$3819a] is implemented in C (src/)
+; _SetTreasurePartyPick [$38192-$3819a] is implemented in C (src/)
 
-; _FUN_3819a [$3819a-$381a2] is implemented in C (src/)
+; _TreasurePartyPicked [$3819a-$381a2] is implemented in C (src/)
 
 ; _MenuEntryAt [$381a2-$381d0] is implemented in C (src/)
 
@@ -1092,9 +1092,9 @@ _FUN_3815c:
 
 ; _ClearStatusLine [$381ee-$38244] is implemented in C (src/)
 
-; _FUN_38244 [$38244-$38276] is implemented in C (src/)
+; _ClearMenuLine [$38244-$38276] is implemented in C (src/)
 
-; _FUN_38276 [$38276-$38292] is implemented in C (src/)
+; _RedrawFrameResetMenu [$38276-$38292] is implemented in C (src/)
 
 ; _AskYesNo [$38292-$38300] is implemented in C (src/)
 

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_56924
+	xdef	_CreateDirectory
 	xdef	_FindByteIndex
 	xdef	_FindByteBackward
 	xdef	_FindWordIndex
@@ -17,7 +17,7 @@
 	xref	_OpenPrinter
 
 	section	text,code
-_LAB_56924:
+_CreateDirectory:
 	dc.b	$2f,$00
 
 ; _MakeDir [$56926-$56946] is implemented in C (src/)

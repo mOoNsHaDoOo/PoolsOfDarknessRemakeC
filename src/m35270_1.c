@@ -30,7 +30,7 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
   *(ULONG *)p2 = 0;
   if (DAT_77934 == 2) {
     DAT_74e2c = "/Secret Drawer/SAVE";
-    cVar2 = FUN_4fbaa(0,(LONG)LAB_354d2 /* "/Secret Drawer/SAVE" */,p1,1,0);
+    cVar2 = ScanDiskDirFirst(0,(LONG)LAB_354d2 /* "/Secret Drawer/SAVE" */,p1,1,0);
     if (cVar2 == '\0') {
       MenuInitEntries(1);
       cVar2 = ChooseMenu((LONG)LAB_354e6 /* "Place Secret save disk in DF0:" */,"Ok Exit",0,0);
@@ -38,11 +38,11 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
         return;
       }
       DAT_74e2c = "DF0:SAVE";
-      FUN_4fbaa(0,(LONG)LAB_3550d /* "DF0:SAVE" */,p1,1,0);
+      ScanDiskDirFirst(0,(LONG)LAB_3550d /* "DF0:SAVE" */,p1,1,0);
     }
   }
   else {
-    FUN_4fbaa(0x53,0,p1,1,0);
+    ScanDiskDirFirst(0x53,0,p1,1,0);
   }
   p2_00 = (UBYTE *)ScanDirNextFiltered(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
   if (p2_00 != (UBYTE *)0x0) {
@@ -77,12 +77,12 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
       strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
       DAT_74e28 = (*(UBYTE * *)((UBYTE *)frame_ + 84));
       if (DAT_77934 == 1) {
-        LoadFromDisk(0x53,p2_00,0,FUN_35270);
+        LoadFromDisk(0x53,p2_00,0,ReadCharFileName);
       }
       else if (DAT_77934 == 2) {
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
         AppendPathPart(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
-        LoadFromDisk(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,FUN_352b6);
+        LoadFromDisk(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,ReadCharFileNameAt0);
       }
       p2_00 = (UBYTE *)ScanDirNextFiltered(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
     } while (p2_00 != (UBYTE *)0x0);

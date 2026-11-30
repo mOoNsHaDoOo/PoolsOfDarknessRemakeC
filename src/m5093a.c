@@ -9,7 +9,7 @@ extern __far BYTE LAB_509f2[];
 
 /*
  * MirrorImage   [$5093a, original module m5093a]
- * called from: FUN_2c4a8
+ * called from: MirrorPictureFrame
  */
 void MirrorImage(Player *p1,WORD p2)
 

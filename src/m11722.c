@@ -146,10 +146,10 @@ void CountPartyAilments(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p
 }
 
 /*
- * FUN_11950   [$11950, original module m11722]
+ * IsPlayerOkay   [$11950, original module m11722]
  * called from: ComputeCureTime, ComputeHealTime, CountHealingSpells
  */
-BYTE FUN_11950(Player *p1)
+BYTE IsPlayerOkay(Player *p1)
 
 {
   return p1->status == 0;
@@ -169,7 +169,7 @@ void CountHealingSpells(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG
   
   iVar2 = 0;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-    cVar1 = FUN_11950(p1_00);
+    cVar1 = IsPlayerOkay(p1_00);
     if (cVar1 != '\0') {
       if ((DAT_721aa & p1_00->known_spells[0]) != 0) {
         iVar2 = (UWORD)p1_00->spells_per_level[0] * 9 + iVar2;
@@ -241,7 +241,7 @@ void ComputeHealTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
   *(UWORD *)p1 = 0;
   uVar4 = 0;
   for (; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-    cVar3 = FUN_11950(p1_00);
+    cVar3 = IsPlayerOkay(p1_00);
     if ((cVar3 != '\0') && (3 < p1_00->ability[AB_WIS].current)) {
       bVar1 = p1_00->spells_per_level[0];
       *(UWORD *)p4 = (UWORD)bVar1 + *(WORD *)p4;

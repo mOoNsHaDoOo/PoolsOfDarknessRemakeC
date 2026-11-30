@@ -19,7 +19,7 @@
 	xref	_ALV_7076e
 	xref	_SpellTargets
 	xref	_FirstSpellTarget
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_75e21
 	xref	_DamageType
 	xref	_DAT_76c50
@@ -31,7 +31,7 @@
 
 ;----------------------------------------------------------------------
 ; _BreathPoison   [$4482c]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: 4(sp) ptr, 8(sp) long
 ;----------------------------------------------------------------------
 _BreathPoison:
@@ -57,7 +57,7 @@ _LAB_44850:
 	pea	-1(a5)
 	move.w	#1,-(sp)
 	move.w	#$82,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	tst.b	-1(a5)
 	lea	16(sp),sp

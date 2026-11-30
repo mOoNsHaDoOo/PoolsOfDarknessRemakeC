@@ -8,10 +8,10 @@
 extern Player * volatile PartyList;
 
 /*
- * FUN_32616   [$32616, original module m32616]
+ * CountPartyContainerItems   [$32616, original module m32616]
  * called from: AddItemToPlayer, JoinItems, ReadCharacterFile, ReadImportCharacter
  */
-WORD FUN_32616(void)
+WORD CountPartyContainerItems(void)
 
 {
   WORD iVar1;

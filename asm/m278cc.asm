@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_278cc
-	xref	_FUN_27724
+	xdef	_PartyMenuGadgets
+	xref	_PartyMenuKeyHandler
 	xref	_ALV_70324
 	xref	_ALV_70330
 	xref	_ALV_704a4
@@ -27,13 +27,13 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_278cc   [$278cc]
+; _PartyMenuGadgets   [$278cc]
 ; called from: _LoadGameMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_278cc:
+_PartyMenuGadgets:
 	movem.l	d2-d3,-(sp)
-	jsr	_ALV_704f8(a4)                     ; far call -> _FUN_38a7c
+	jsr	_ALV_704f8(a4)                     ; far call -> _InvalidateMenuBar
 	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
@@ -166,7 +166,7 @@ _FUN_278cc:
 	lea	90(sp),sp
 	clr.w	-(sp)
 	move.w	#$14,-(sp)
-	pea	_FUN_27724
+	pea	_PartyMenuKeyHandler
 	move.w	#7,-(sp)
 	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	move.w	#$1f50,_DAT_77930(a4)
@@ -175,7 +175,7 @@ _FUN_278cc:
 	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
 	move.w	_DAT_77932(a4),-(sp)
 	move.w	_DAT_77930(a4),-(sp)
-	jsr	_ALV_704f2(a4)                     ; far call -> _FUN_3896e
+	jsr	_ALV_704f2(a4)                     ; far call -> _AddPartyListGadget
 	moveq	#0,d2
 	lea	16(sp),sp
 _LAB_27b0e:
@@ -204,13 +204,13 @@ _LAB_27b32:
 	clr.l	-(sp)
 	jsr	_ALV_70b58(a4)                     ; far call -> _RunGadgets
 	move.w	d0,d3
-	jsr	_ALV_704a4(a4)                     ; far call -> _FUN_38174
+	jsr	_ALV_704a4(a4)                     ; far call -> _PartyListReclicked
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_27b68
 	moveq	#5,d3
 	clr.w	-(sp)
-	jsr	_ALV_704aa(a4)                     ; far call -> _FUN_3817c
+	jsr	_ALV_704aa(a4)                     ; far call -> _SetPartyListReclicked
 	addq.w	#2,sp
 _LAB_27b68:
 	move.w	d3,_DAT_74a20(a4)

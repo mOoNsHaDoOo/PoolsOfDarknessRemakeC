@@ -24,14 +24,14 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1179 in C o librerie SAS/C** (1119 generate, verificate dal test differenziale; 3 scritte a
+* **1180 in C o librerie SAS/C** (1120 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 441 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 440 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
 
@@ -66,11 +66,11 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
    usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
    dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "Armor Class" */)`).
 
-Stato dei nomi: `Player` ha 383 byte su 404 con un nome, `Item` 68 su 70,
+Stato dei nomi: `Player` ha 399 byte su 404 con un nome, `Item` 68 su 70,
 `SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
 oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). 1181 delle 1494 funzioni del gioco hanno un
+`Gadget` (elementi dell'interfaccia). 1418 delle 1494 funzioni del gioco hanno un
 nome (la motivazione dei nomi dati in blocco è in `tools/names_evidence.json`): l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,

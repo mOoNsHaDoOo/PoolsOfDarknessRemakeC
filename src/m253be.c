@@ -11,10 +11,10 @@ extern volatile BYTE GameMode;
 extern ItemType * volatile ItemTypes;
 
 /*
- * FUN_253be   [$253be, original module m253be]
+ * EffectHalveDamageKindLow   [$253be, original module m253be]
  * called from: InstallEffectHandlers
  */
-void FUN_253be(void)
+void EffectHalveDamageKindLow(void)
 
 {
   LONG lVar1;
@@ -27,10 +27,10 @@ void FUN_253be(void)
 }
 
 /*
- * FUN_25402   [$25402, original module m253be]
+ * EffectHalveDamageKind80   [$25402, original module m253be]
  * called from: InstallEffectHandlers
  */
-void FUN_25402(void)
+void EffectHalveDamageKind80(void)
 
 {
   LONG lVar1;

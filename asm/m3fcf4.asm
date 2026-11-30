@@ -141,17 +141,17 @@
 	xdef	_LAB_404dd
 	xdef	_LAB_404f2
 	xdef	_LAB_40509
-	xref	_FUN_3fcf4
-	xref	_FUN_3fd10
-	xref	_FUN_3fd28
+	xref	_UnloadMusicModule
+	xref	_ToggleSound
+	xref	_ToggleMusic
 
 	section	text,code
 
-; _FUN_3fcf4 [$3fcf4-$3fd10] is implemented in C (src/)
+; _UnloadMusicModule [$3fcf4-$3fd10] is implemented in C (src/)
 
-; _FUN_3fd10 [$3fd10-$3fd28] is implemented in C (src/)
+; _ToggleSound [$3fd10-$3fd28] is implemented in C (src/)
 
-; _FUN_3fd28 [$3fd28-$3fd66] is implemented in C (src/)
+; _ToggleMusic [$3fd28-$3fd66] is implemented in C (src/)
 _LAB_3fd66:
 	dc.b	'Bless',0
 _LAB_3fd6c:

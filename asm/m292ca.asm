@@ -29,11 +29,11 @@
 	xref	_ShowStatus
 	xref	_PlayerMessage
 	xref	_ClearMessageArea
-	xref	_FUN_29d7e
+	xref	_CopyMissileFrame
 	xref	_LoadMissileFrames
-	xref	_FUN_29e32
-	xref	_FUN_29e3e
-	xref	_FUN_29e4a
+	xref	_MissileCellToRow
+	xref	_MissileCellToColumn
+	xref	_DrawMissileFrame
 	xref	_ShowCombatHit
 	xref	_FindEffect
 	xref	_UpdateDyingStatus
@@ -601,15 +601,15 @@ _LAB_29d78:
 _LAB_29d7b:
 	dc.b	$27,$73,$00
 
-; _FUN_29d7e [$29d7e-$29dd6] is implemented in C (src/)
+; _CopyMissileFrame [$29d7e-$29dd6] is implemented in C (src/)
 
 ; _LoadMissileFrames [$29dd6-$29e32] is implemented in C (src/)
 
-; _FUN_29e32 [$29e32-$29e3e] is implemented in C (src/)
+; _MissileCellToRow [$29e32-$29e3e] is implemented in C (src/)
 
-; _FUN_29e3e [$29e3e-$29e4a] is implemented in C (src/)
+; _MissileCellToColumn [$29e3e-$29e4a] is implemented in C (src/)
 
-; _FUN_29e4a [$29e4a-$29e70] is implemented in C (src/)
+; _DrawMissileFrame [$29e4a-$29e70] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AnimateMissile   [$29e70]
@@ -868,11 +868,11 @@ _LAB_2a130:
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_29e3e
+	jsr	_MissileCellToColumn
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_29e32
+	jsr	_MissileCellToRow
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
@@ -884,7 +884,7 @@ _LAB_2a130:
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_29e4a
+	jsr	_DrawMissileFrame
 	moveq	#0,d0
 	move.b	19(a5),d0
 	add.w	d0,d0
@@ -893,11 +893,11 @@ _LAB_2a130:
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_29e3e
+	jsr	_MissileCellToColumn
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_29e32
+	jsr	_MissileCellToRow
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_7034e(a4)                     ; far call -> _RestoreScreenArea
@@ -1171,11 +1171,11 @@ _LAB_2a458:
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_29e3e
+	jsr	_MissileCellToColumn
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_29e32
+	jsr	_MissileCellToRow
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
@@ -1187,7 +1187,7 @@ _LAB_2a458:
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_29e4a
+	jsr	_DrawMissileFrame
 	tst.b	19(a5)
 	lea	20(sp),sp
 	bls.w	_LAB_2a500
@@ -1200,11 +1200,11 @@ _LAB_2a458:
 	move.w	#$c,-(sp)
 	move.w	#$c,-(sp)
 	move.w	d2,-(sp)
-	jsr	_FUN_29e3e
+	jsr	_MissileCellToColumn
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_29e32
+	jsr	_MissileCellToRow
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_7034e(a4)                     ; far call -> _RestoreScreenArea

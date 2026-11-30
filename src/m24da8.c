@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_77902;
 extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 extern volatile BYTE HitRollValue;
+extern volatile BYTE SaveRollValue;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -22,7 +22,7 @@ void HitPointDrainEffect(Player *p1,UBYTE *p2)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_23fd0(p1,0x2c,(UWORD)(UBYTE)p2[4],10);
+  cVar1 = AddEffectUnlessSuppressed(p1,0x2c,(UWORD)(UBYTE)p2[4],10);
   if (cVar1 != '\0') {
     if (p1->hp < 2) {
       AddEffect(p1,EF_HELPLESS,0,0xff,0);
@@ -39,10 +39,10 @@ void HitPointDrainEffect(Player *p1,UBYTE *p2)
 }
 
 /*
- * FUN_24e2e   [$24e2e, original module m24da8]
+ * EffectToHitMinus4FlagBit2   [$24e2e, original module m24da8]
  * called from: InstallEffectHandlers
  */
-void FUN_24e2e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectToHitMinus4FlagBit2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 4) != 0)) {
@@ -52,10 +52,10 @@ void FUN_24e2e(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_24e4c   [$24e4c, original module m24da8]
+ * EffectToHitMinus4FlagBit5   [$24e4c, original module m24da8]
  * called from: InstallEffectHandlers
  */
-void FUN_24e4c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectToHitMinus4FlagBit5(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') && ((CurrentPlayer->creature_flags & 0x20) != 0)) {
@@ -73,11 +73,12 @@ void PrayerEffect(UBYTE *p1,UBYTE *p2,WORD p3)
 {
   if ((BYTE)p3 == '\0') {
     if (p1[0x5f] == (BYTE)((ULONG)(LONG)(WORD)((UBYTE)p2[4] & 0x80) / 0x80)) {
-      FUN_2402c((WORD)((ULONG)p1 >> 0x10),(WORD)p1,(WORD)((ULONG)p2 >> 0x10),(WORD)p2,0);
+      AddSaveAndHitBonus((WORD)((ULONG)p1 >> 0x10),(WORD)p1,(WORD)((ULONG)p2 >> 0x10),(WORD)p2,0
+                        );
     }
     else {
       HitRollValue = HitRollValue + -1;
-      DAT_77902 = DAT_77902 + -1;
+      SaveRollValue = SaveRollValue + -1;
     }
   }
   return;
@@ -117,7 +118,7 @@ void EffectGlobeOfInvulnerability(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 5)) {
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }

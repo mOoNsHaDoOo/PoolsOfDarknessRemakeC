@@ -7,7 +7,7 @@
 	xdef	_LAB_42f06
 	xdef	_LAB_42f3c
 	xref	_PotionOfInvisibility
-	xref	_FUN_42f08
+	xref	_SpellCureLightWoundsAlt
 
 	section	text,code
 
@@ -15,7 +15,7 @@
 _LAB_42f06:
 	dc.b	$00,$00
 
-; _FUN_42f08 [$42f08-$42f3c] is implemented in C (src/)
+; _SpellCureLightWoundsAlt [$42f08-$42f3c] is implemented in C (src/)
 _LAB_42f3c:
 	dc.b	'Bg?<',0
 	dc.b	$04

@@ -79,10 +79,10 @@ BYTE StrengthRaises(Player *p1,WORD p2,WORD p3,UBYTE *p4)
 }
 
 /*
- * FUN_23270   [$23270, original module m231c2]
+ * KeepBestStrength   [$23270, original module m231c2]
  * called from: RecomputeStat
  */
-void FUN_23270(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
+void KeepBestStrength(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
 
 {
   if ((*(UBYTE *)p3 < (UBYTE)*p4) || ((*p4 == 0x12 && ((UBYTE)*p1 < *(UBYTE *)p2)))) {
@@ -94,7 +94,7 @@ void FUN_23270(UBYTE *p1,LONG p2,LONG p3,UBYTE *p4)
 
 /*
  * RecomputeStat   [$233ac, original module m231c2]
- * called from: ApplyItemSpecial, CampFix, FUN_412e0, FullyRestoreParty, PotionOfFrost, ReadImportCharacter, RemoveCurse, RemoveEffect ...
+ * called from: ApplyItemSpecial, CampFix, CureDiseaseEffects, FullyRestoreParty, PotionOfFrost, ReadImportCharacter, RemoveCurse, RemoveEffect ...
  */
 void RecomputeStat(Player *p1,WORD p2)
 
@@ -122,7 +122,7 @@ void RecomputeStat(Player *p1,WORD p2)
       else if ((bVar1 == 5) && ((*(UBYTE *)((UBYTE *)frame_ + 10)) = pIVar5->spell_slot[2] + 0x12, (*(UBYTE *)((UBYTE *)frame_ + 10)) == 0x12)) {
         (*(UBYTE *)((UBYTE *)frame_ + 8)) = 100;
       }
-      FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
+      KeepBestStrength(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
     }
   }
   if ((UWORD)(WORD)(BYTE)p2 < 6) {
@@ -146,17 +146,17 @@ void RecomputeStat(Player *p1,WORD p2)
             (*(UBYTE *)((UBYTE *)frame_ + 10)) = 0x12;
           }
         }
-        FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
+        KeepBestStrength(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
       cVar2 = FindEffect(p1,EF_GIANT_STRENGTH,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         DecodeStrengthValue((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
-        FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
+        KeepBestStrength(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
       cVar2 = FindEffect(p1,EF_ENLARGED,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 4)));
       if (cVar2 != '\0') {
         DecodeStrengthValue((*(UBYTE * *)((UBYTE *)frame_ + 4)),&(*(UBYTE *)((UBYTE *)frame_ + 10)),&(*(UBYTE *)((UBYTE *)frame_ + 8)));
-        FUN_23270(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
+        KeepBestStrength(&(*(UBYTE *)((UBYTE *)frame_ + 9)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 8)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 11)),&(*(UBYTE *)((UBYTE *)frame_ + 10)));
       }
       p1->ability[AB_STR].current = (*(UBYTE *)((UBYTE *)frame_ + 11));
       p1->exc_strength = (*(UBYTE *)((UBYTE *)frame_ + 9));
@@ -176,7 +176,7 @@ void RecomputeStat(Player *p1,WORD p2)
       p1->hp_max = p1->hp_base;
       for (cVar2 = '\0'; cVar2 < 7; cVar2++) {
         if (p1->level_former[(WORD)cVar2] != 0) {
-          FUN_232a8((WORD)cVar2,(UWORD)p1->level_former[(WORD)cVar2],&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 11)));
+          AddConHitPointBonus((WORD)cVar2,(UWORD)p1->level_former[(WORD)cVar2],&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 11)));
         }
         bVar3 = p1->level[(WORD)cVar2];
         if (bVar3 != 0) {
@@ -186,7 +186,8 @@ void RecomputeStat(Player *p1,WORD p2)
           bVar3 = (&DAT_71e91)[(WORD)cVar2];
         }
         if (p1->dual_class_level < bVar3) {
-          FUN_232a8((WORD)cVar2,(UWORD)(UBYTE)(bVar3 - p1->dual_class_level),&(*(UBYTE *)((UBYTE *)frame_ + 3)),&(*(UBYTE *)((UBYTE *)frame_ + 11)));
+          AddConHitPointBonus((WORD)cVar2,(UWORD)(UBYTE)(bVar3 - p1->dual_class_level),&(*(UBYTE *)((UBYTE *)frame_ + 3)),
+                              &(*(UBYTE *)((UBYTE *)frame_ + 11)));
         }
       }
       (*(UBYTE *)((UBYTE *)frame_ + 3)) = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 3)) / (ULONG)(LONG)(WORD)(UWORD)bVar4);
@@ -223,7 +224,7 @@ void RecomputeStat(Player *p1,WORD p2)
 
 /*
  * DamagePlayer   [$2376e, original module m231c2]
- * called from: ApplySpellToTargets, BoltHitCell, BreathPoison, BreathWeapon, EffectFireTouch, EffectZapAttackers, FUN_22822, FUN_26174 ...
+ * called from: ApplySpellToTargets, BoltHitCell, BreathPoison, BreathWeapon, CheckCombatantInCloud, EffectFireDamage2d6, EffectFireDamage4d6, EffectFireTouch ...
  */
 void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
 

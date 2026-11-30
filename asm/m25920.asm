@@ -7,7 +7,7 @@
 	xdef	_LAB_259c6
 	xref	_EffectHalveDamageBelowPlus3
 	xref	_EffectHalveDamageBelowPlus4
-	xref	_FUN_25990
+	xref	_EffectSlainByItemType4A
 
 	section	text,code
 
@@ -15,7 +15,7 @@
 
 ; _EffectHalveDamageBelowPlus4 [$25958-$25990] is implemented in C (src/)
 
-; _FUN_25990 [$25990-$259c6] is implemented in C (src/)
+; _EffectSlainByItemType4A [$25990-$259c6] is implemented in C (src/)
 _LAB_259c6:
 	dc.b	'is slain',0
 	dc.b	$00

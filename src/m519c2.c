@@ -11,7 +11,7 @@ extern __far BYTE LAB_51abe[];
 
 /*
  * ReadGlibIntoGroup   [$519c2, original module m519c2]
- * called from: FUN_2c020, ReadGlibCallback
+ * called from: ReadGlibCallback, ReadPictureBlock
  */
 BYTE ReadGlibIntoGroup(WORD p1,LONG p2,WORD p3)
 

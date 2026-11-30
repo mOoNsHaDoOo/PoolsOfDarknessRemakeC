@@ -8,10 +8,10 @@
 extern __far BYTE LAB_2d122[];
 
 /*
- * FUN_2d0e4   [$2d0e4, original module m2cde2]
+ * PrintSpacesAt   [$2d0e4, original module m2cde2]
  * called from: DrawModifyField, InputAmount
  */
-void FUN_2d0e4(WORD p1,WORD p2,WORD p3,WORD p4)
+void PrintSpacesAt(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   PrintAt(p1 & 0xff,p2 & 0xff,p3 & 0xff,p3 & 0xff,(LONG)LAB_2d122 /* "%( %)" */,p4 & 0xff);

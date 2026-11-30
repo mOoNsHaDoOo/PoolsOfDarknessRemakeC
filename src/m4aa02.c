@@ -138,8 +138,8 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
 void AllocViewMemory(void)
 
 {
-  DAT_77d78 = FUN_55b54(0x924);
-  DAT_77d7c = FUN_55b54(0x400);
+  DAT_77d78 = AllocBlockShort(0x924);
+  DAT_77d7c = AllocBlockShort(0x400);
   return;
 }
 
@@ -166,14 +166,14 @@ void DrawSkyGround(void)
 {
   BYTE cVar1;
   
-  FUN_2c900(2,0x10,0xb,0x2c,(UWORD)DAT_7792c);
-  FUN_2c900(2,0x3c,0xb,2,(UWORD)DAT_7792a);
-  FUN_2c900(2,0x3e,0xb,0x2a,(UWORD)DAT_77929);
+  FillHalfCellRect(2,0x10,0xb,0x2c,(UWORD)DAT_7792c);
+  FillHalfCellRect(2,0x3c,0xb,2,(UWORD)DAT_7792a);
+  FillHalfCellRect(2,0x3e,0xb,0x2a,(UWORD)DAT_77929);
   cVar1 = DAT_779f4;
   if ((SquareFlagsHere & 0x80) == 0) {
     DAT_779f5 = DAT_779f4;
     DAT_779f4 = 1;
-    if ((GameVars->unk_03a == 0) || (GameVars->unk_03a == 4)) {
+    if ((GameVars->area_style == 0) || (GameVars->area_style == 4)) {
       if (GameVars->hours < 0xe) {
         if (GameVars->unk_03b != 0) {
           DAT_779f4 = 3;
@@ -197,13 +197,13 @@ void DrawSkyGround(void)
       DAT_779f7 = 1;
       DAT_779f6 = '\0';
     }
-    FUN_2c42e(2,2,1,0,DAT_779f0);
+    DrawFrameFrontAtCell(2,2,1,0,DAT_779f0);
   }
   else {
     if (DAT_779ec == (UBYTE *)0x0) {
       LoadBackdrop(DAT_75f2c);
     }
-    FUN_2c42e(2,2,1,0,DAT_779ec);
+    DrawFrameFrontAtCell(2,2,1,0,DAT_779ec);
     if (DAT_779f6 == '\0') {
       DAT_779f7 = 1;
       DAT_779f6 = 1;

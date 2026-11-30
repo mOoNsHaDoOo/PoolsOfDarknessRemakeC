@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_27724
+	xdef	_PartyMenuKeyHandler
 	xref	_FUN_27722
 	xref	_ALV_701c2
 	xref	_ALV_70402
@@ -30,11 +30,11 @@
 ; _FUN_27722 [$27722-$27724] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_27724   [$27724]
-; called from: _FUN_278cc
+; _PartyMenuKeyHandler   [$27724]
+; called from: _PartyMenuGadgets
 ; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_27724:
+_PartyMenuKeyHandler:
 	movem.l	d2,-(sp)
 	move.w	10(sp),d2
 _LAB_2772c:
@@ -43,12 +43,12 @@ _LAB_2772c:
 	beq.w	_LAB_27754
 	cmpi.w	#$13,d2
 	bne.w	_LAB_27740
-	jsr	_ALV_7064e(a4)                     ; far call -> _FUN_3fd10
+	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
 	bra.w	_LAB_27752
 _LAB_27740:
 	cmpi.w	#$14,d2
 	bne.w	_LAB_2774c
-	jsr	_ALV_70654(a4)                     ; far call -> _FUN_3fd28
+	jsr	_ALV_70654(a4)                     ; far call -> _ToggleMusic
 	bra.w	_LAB_27752
 _LAB_2774c:
 	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
@@ -58,7 +58,7 @@ _LAB_27752:
 _LAB_27754:
 	cmpi.w	#$13,d2
 	bne.w	_LAB_27766
-	jsr	_ALV_7064e(a4)                     ; far call -> _FUN_3fd10
+	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
 	moveq	#0,d0
 _LAB_27760:
 	movem.l	(sp)+,d2
@@ -66,7 +66,7 @@ _LAB_27760:
 _LAB_27766:
 	cmpi.w	#$14,d2
 	bne.w	_LAB_27774
-	jsr	_ALV_70654(a4)                     ; far call -> _FUN_3fd28
+	jsr	_ALV_70654(a4)                     ; far call -> _ToggleMusic
 	moveq	#0,d0
 	bra.w	_LAB_27760
 _LAB_27774:
@@ -79,7 +79,7 @@ _LAB_27774:
 _LAB_27788:
 	pea	_LAB_278ae(pc)
 	move.w	#2,-(sp)
-	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
+	jsr	_ALV_705ca(a4)                     ; far call -> _GetProgramArg
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings

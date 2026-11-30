@@ -7,7 +7,7 @@
 	xdef	_ApplySpellToTargets
 	xdef	_ChooseSpellTargets
 	xref	_AddItemSpells
-	xref	_FUN_45842
+	xref	_GatherItemSpells
 	xref	_CollectItemSpells
 	xref	_BuildSpellList
 	xref	_SpellRange
@@ -35,7 +35,7 @@
 
 ; _AddItemSpells [$45728-$45842] is implemented in C (src/)
 
-; _FUN_45842 [$45842-$45896] is implemented in C (src/)
+; _GatherItemSpells [$45842-$45896] is implemented in C (src/)
 
 ; _CollectItemSpells [$45896-$45944] is implemented in C (src/)
 
@@ -47,7 +47,7 @@
 
 ;----------------------------------------------------------------------
 ; _ApplySpellToTargets   [$45e88]
-; called from: _ApplySpellToSide, _CounterEffectOnSide, _FUN_42f7e, _PotionOfInvisibility, _PotionOfSpeed, _ScrollOfProtection, _SpellBarkskin, _SpellBestowCurse ...
+; called from: _ApplySpellToSide, _CounterEffectOnSide, _PotionOfInvisibility, _PotionOfSpeed, _ScrollOfProtection, _SpellBarkskin, _SpellBestowCurse, _SpellBestowCurseAlt ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) word, 14(sp) long
 ;----------------------------------------------------------------------
 _ApplySpellToTargets:
@@ -233,7 +233,7 @@ _LAB_46042:
 
 ;----------------------------------------------------------------------
 ; _ChooseSpellTargets   [$46052]
-; called from: $7068c, _EndCombatCleanup, _FUN_44d32
+; called from: $7068c, _EndCombatCleanup, _InitSpellHandlers
 ; stack parameters: 4(sp) byte, 6(sp) word (unused), 8(sp) ptr
 ;----------------------------------------------------------------------
 _ChooseSpellTargets:

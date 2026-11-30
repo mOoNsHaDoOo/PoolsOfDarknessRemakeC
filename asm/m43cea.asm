@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_SpellPowerWordKill
-	xref	_FUN_43cea
+	xref	_MeteorLineOfSight
 	xref	_SpellMeteorSwarm
 	xref	_ALV_700f6
 	xref	_ALV_70108
@@ -17,13 +17,13 @@
 
 	section	text,code
 
-; _FUN_43cea [$43cea-$43dc4] is implemented in C (src/)
+; _MeteorLineOfSight [$43cea-$43dc4] is implemented in C (src/)
 
 ; _SpellMeteorSwarm [$43dc4-$4408e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SpellPowerWordKill   [$4408e]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellPowerWordKill:

@@ -21,7 +21,7 @@ extern __far BYTE LAB_23ede[];
 
 /*
  * HealPlayer   [$23b9e, original module m23b9e]
- * called from: DistributeHealing, EffectRegeneration, FUN_42f08, LayOnHands, PotionOfExtraHealing, PotionOfHealing, RestNaturalHealing, SpellCureCriticalWounds ...
+ * called from: DistributeHealing, EffectRegeneration, LayOnHands, PotionOfExtraHealing, PotionOfHealing, RestNaturalHealing, SpellCureCriticalWounds, SpellCureLightWounds ...
  */
 BYTE HealPlayer(Player *p1,WORD p2,WORD p3)
 

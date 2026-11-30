@@ -7,7 +7,7 @@
 	xdef	_LAB_47140
 	xdef	_LAB_47148
 	xref	_DrawCombatIcon
-	xref	_FUN_47076
+	xref	_FreeCombatTileset
 	xref	_FUN_47082
 	xref	_LoadMapIconSet
 
@@ -15,7 +15,7 @@
 
 ; _DrawCombatIcon [$46f32-$47076] is implemented in C (src/)
 
-; _FUN_47076 [$47076-$47082] is implemented in C (src/)
+; _FreeCombatTileset [$47076-$47082] is implemented in C (src/)
 
 ; _FUN_47082 [$47082-$47084] is implemented in C (src/)
 

@@ -7,19 +7,19 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UWORD DAT_749a6;
 extern volatile UWORD DAT_749a8;
-extern volatile UBYTE DAT_749b2;
-extern volatile BYTE DAT_749c0;
 extern volatile UWORD DAT_76e78;
 extern volatile UWORD DAT_76e7a;
+extern volatile UBYTE IconEditorMode;
+extern volatile BYTE ModifyingNewCharacter;
 
 /*
- * FUN_1c7ec   [$1c7ec, original module m1c62c_1]
- * called from: FUN_390a2, ModifyCharacter, ModifyCharisma, ModifyHitPoints, TrainCharacter
+ * IsModifyingNewCharacter   [$1c7ec, original module m1c62c_1]
+ * called from: ModifyCharacter, ModifyCharisma, ModifyHitPoints, ModifyMenuChoice, TrainCharacter
  */
-BYTE FUN_1c7ec(void)
+BYTE IsModifyingNewCharacter(void)
 
 {
-  return DAT_749c0;
+  return ModifyingNewCharacter;
 }
 
 /*
@@ -34,12 +34,12 @@ void ChooseIconHead(void)
   DAT_76e7a = 0;
   DAT_749a8 = 0;
   DAT_749a6 = 0;
-  FUN_38a7c();
+  InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(5);
   DrawGadgets(1);
   RunGadgets((UBYTE *)0x0);
   EndGadgets();
-  DAT_749b2 = 0;
+  IconEditorMode = 0;
   return;
 }

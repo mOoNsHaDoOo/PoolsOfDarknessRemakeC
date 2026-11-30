@@ -6,10 +6,10 @@
 
 	xdef	_MonsterMove
 	xref	_AiTryTurnUndead
-	xref	_FUN_168a6
+	xref	_AiTryUseItem
 	xref	_AiTryCast
 	xref	_AiStepDirection
-	xref	_FUN_17372
+	xref	_MonsterEndTurn
 	xref	_CheckCombatHotkeys
 	xref	_CombatStep
 	xref	_CombatAttacks
@@ -38,7 +38,7 @@
 
 ; _AiTryTurnUndead [$16828-$168a6] is implemented in C (src/)
 
-; _FUN_168a6 [$168a6-$168b6] is implemented in C (src/)
+; _AiTryUseItem [$168a6-$168b6] is implemented in C (src/)
 
 ; _AiTryCast [$168b6-$169ca] is implemented in C (src/)
 
@@ -302,7 +302,7 @@ _LAB_16e32:
 	lea	12(sp),sp
 	bne.w	_LAB_16e56
 	move.l	a2,-(sp)
-	jsr	_FUN_17372
+	jsr	_MonsterEndTurn
 	move.b	d0,d2
 	addq.w	#4,sp
 _LAB_16e56:
@@ -381,7 +381,7 @@ _LAB_16f00:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_7010e(a4)                     ; far call -> _FUN_22822
+	jsr	_ALV_7010e(a4)                     ; far call -> _CheckCombatantInCloud
 	addq.w	#8,sp
 _LAB_16f0c:
 	bra.w	_LAB_16f42
@@ -403,7 +403,7 @@ _LAB_16f34:
 	tst.b	d2
 	bne.w	_LAB_16f42
 	move.l	a2,-(sp)
-	jsr	_FUN_17372
+	jsr	_MonsterEndTurn
 	move.b	d0,d2
 	addq.w	#4,sp
 _LAB_16f42:

@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_44b98
-	xdef	_FUN_44d32
+	xdef	_InitSpellHandlersPart1
+	xdef	_InitSpellHandlers
 	xdef	_SpellListMenu
 	xref	_SpellBless
 	xref	_SpellCurse
@@ -85,9 +85,9 @@
 	xref	_ScrollOfProtection
 	xref	_SpellCharmPersonOrMammal
 	xref	_PotionOfInvisibility
-	xref	_FUN_42f08
+	xref	_SpellCureLightWoundsAlt
 	xref	_LAB_42f3c
-	xref	_FUN_42f7e
+	xref	_SpellBestowCurseAlt
 	xref	_SpellRestoration
 	xref	_SpellEnergyDrain
 	xref	_SpellDestruction
@@ -256,8 +256,8 @@
 	xref	_DAT_75b00
 	xref	_DAT_75b04
 	xref	_DAT_75b08
-	xref	_DAT_75b10
-	xref	_DAT_75cf8
+	xref	_EffectAddSuppressed
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_7784c
 	xref	_DAT_77850
 	xref	_DAT_77854
@@ -275,11 +275,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_44b98   [$44b98]
-; called from: _FUN_44d32
+; _InitSpellHandlersPart1   [$44b98]
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_44b98:
+_InitSpellHandlersPart1:
 	lea	_SpellBless,a0
 	move.l	a0,_DAT_758e8(a4)
 	lea	_SpellCurse,a0
@@ -385,14 +385,14 @@ _FUN_44b98:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_44d32   [$44d32]
+; _InitSpellHandlers   [$44d32]
 ; called from: $70674, _InitGame
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_44d32:
+_InitSpellHandlers:
 	lea	_ALV_7068a(a4),a0
-	move.l	a0,_DAT_75cf8(a4)
-	clr.b	_DAT_75b10(a4)
+	move.l	a0,_ChooseSpellTargetsHook(a4)
+	clr.b	_EffectAddSuppressed(a4)
 	clr.b	_DAT_779be(a4)
 	move.b	#1,_DAT_77a5a(a4)
 	lea	_SpellBlink,a0
@@ -501,11 +501,11 @@ _FUN_44d32:
 	move.l	a0,_DAT_75a64(a4)
 	lea	_PotionOfInvisibility,a0
 	move.l	a0,_DAT_75b04(a4)
-	lea	_FUN_42f08,a0
+	lea	_SpellCureLightWoundsAlt,a0
 	move.l	a0,_DAT_75a6c(a4)
 	lea	_LAB_42f3c,a0
 	move.l	a0,_DAT_75b08(a4)
-	lea	_FUN_42f7e,a0
+	lea	_SpellBestowCurseAlt,a0
 	move.l	a0,_DAT_75a74(a4)
 	lea	_SpellCreateCloud,a0
 	move.l	a0,_DAT_75a78(a4)
@@ -559,7 +559,7 @@ _FUN_44d32:
 	move.l	a0,_DAT_75ad8(a4)
 	lea	_SpellSummon,a0
 	move.l	a0,_DAT_75adc(a4)
-	jsr	_FUN_44b98(pc)
+	jsr	_InitSpellHandlersPart1(pc)
 	rts
 
 ; _CanUseSpellClass [$44fde-$450f2] is implemented in C (src/)

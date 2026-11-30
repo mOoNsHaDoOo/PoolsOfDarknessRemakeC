@@ -9,7 +9,7 @@ extern __far BYTE LAB_51b0c[];
 
 /*
  * GlibCount   [$51ad4, original module m51ad4]
- * called from: FUN_2c418, GlibDeleteItem, GlibInsertItem, GlibReadItem, GlibResizeItem
+ * called from: GlibDeleteItem, GlibInsertItem, GlibReadItem, GlibResizeItem, PictureFrameCount
  */
 WORD GlibCount(Player *p1)
 

@@ -111,7 +111,7 @@ _LAB_36de0:
 	move.l	a0,_DAT_74e2c(a4)
 	move.l	_DAT_74e2c(a4),-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_708ee(a4)                     ; far call -> _FUN_4fbaa
+	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
 	tst.b	d0
 	lea	14(sp),sp
 	bne.w	_LAB_36e7e
@@ -134,7 +134,7 @@ _LAB_36e60:
 	move.l	a0,_DAT_74e2c(a4)
 	move.l	_DAT_74e2c(a4),-(sp)
 	clr.w	-(sp)
-	jsr	_ALV_708ee(a4)                     ; far call -> _FUN_4fbaa
+	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
 	lea	14(sp),sp
 _LAB_36e7e:
 	bra.w	_LAB_36ea2
@@ -149,7 +149,7 @@ _LAB_36e8c:
 	move.l	a3,-(sp)
 	clr.l	-(sp)
 	move.w	#$53,-(sp)
-	jsr	_ALV_708ee(a4)                     ; far call -> _FUN_4fbaa
+	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
 	lea	14(sp),sp
 _LAB_36ea2:
 	pea	-52(a5)
@@ -284,7 +284,7 @@ _LAB_3702c:
 	subq.w	#1,d0
 	beq.w	_LAB_37020
 _LAB_37034:
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
+	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	clr.b	_GameMode(a4)
 	bra.w	_LAB_36dba

@@ -28,7 +28,7 @@ LONG ReadFileToEnd(WORD p1)
 
 /*
  * BuildDiskPath   [$4f7b0, original module m4f784]
- * called from: FUN_4fbaa, TryLoadFile
+ * called from: ScanDiskDirFirst, TryLoadFile
  */
 void BuildDiskPath(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
 

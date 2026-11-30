@@ -18,7 +18,7 @@
 	xref	_ResourceAddr
 	xref	_ResourceSize
 	xref	_ResourceShift
-	xref	_FUN_516d2
+	xref	_ResourceMoveBytes
 	xref	_DeleteResourceGroup
 	xref	_FilePartOf
 	xref	_ALV_70a26
@@ -39,7 +39,7 @@
 
 ;----------------------------------------------------------------------
 ; _ResetResources   [$512a4]
-; called from: $70944, _FUN_2c020, _FreeBlockMemory
+; called from: $70944, _FreeBlockMemory, _ReadPictureBlock
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _ResetResources:
@@ -165,7 +165,7 @@ _LAB_51542:
 	asl.l	#2,d0
 	lea	_ResourceTable(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_FUN_516d2
+	jsr	_ResourceMoveBytes
 	lea	12(sp),sp
 _LAB_5159e:
 	cmp.w	_ResourceGroupCount(a4),d2

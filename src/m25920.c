@@ -42,10 +42,10 @@ void EffectHalveDamageBelowPlus4(void)
 }
 
 /*
- * FUN_25990   [$25990, original module m25920]
+ * EffectSlainByItemType4A   [$25990, original module m25920]
  * called from: InstallEffectHandlers
  */
-void FUN_25990(Player *p1)
+void EffectSlainByItemType4A(Player *p1)
 
 {
   LONG lVar1;

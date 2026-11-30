@@ -6,13 +6,13 @@
 
 	xdef	_GameMain
 	xref	_ShowDiskRequest
-	xref	_FUN_270fa
+	xref	_InsertDiskMessage
 	xref	_PrintTitleCredits
 	xref	_CheckSaveDisk
 	xref	_AllocGameMemory
 	xref	_InitGame
 	xref	_ResetGameState
-	xref	_FUN_2ddc8
+	xref	_IsLoadGameRequested
 	xref	_ALV_701a4
 	xref	_ALV_701c2
 	xref	_ALV_7028e
@@ -52,8 +52,8 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_GameMode
-	xref	_DAT_75e23
-	xref	_DAT_76e52
+	xref	_DemoMode
+	xref	_CheatCode
 	xref	_DAT_7791d
 	xref	_DAT_7791e
 	xref	_DAT_77922
@@ -85,12 +85,12 @@ _GameMain:
 	jsr	_ALV_70858(a4)                     ; far call -> _InitSystem
 	move.l	a2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_705c4(a4)                     ; far call -> _FUN_3d516
+	jsr	_ALV_705c4(a4)                     ; far call -> _SetProgramArgs
 	move.w	#$33,-(sp)
 	pea	_LAB_2770c(pc)
 	move.w	#1,-(sp)
-	pea	_FUN_270fa
-	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
+	pea	_InsertDiskMessage
+	jsr	_ALV_708e8(a4)                     ; far call -> _SetDiskPromptHook
 	jsr	_InitGame
 	clr.b	_DAT_7791d(a4)
 	clr.w	-(sp)
@@ -98,7 +98,7 @@ _GameMain:
 	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
 	pea	_LAB_27710(pc)
 	move.w	#2,-(sp)
-	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
+	jsr	_ALV_705ca(a4)                     ; far call -> _GetProgramArg
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
@@ -116,8 +116,8 @@ _LAB_2744e:
 	pea	_LAB_27715(pc)
 	move.w	#1,-(sp)
 	pea	_ShowDiskRequest
-	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
-	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
+	jsr	_ALV_708e8(a4)                     ; far call -> _SetDiskPromptHook
+	jsr	_ALV_702d0(a4)                     ; far call -> _ClearLoadedMonsters
 	move.l	#$1b58,_DAT_7791e(a4)
 	move.b	#1,_DAT_77922(a4)
 	move.w	#2,-(sp)
@@ -137,7 +137,7 @@ _LAB_2744e:
 	cmpi.b	#1,d2
 	lea	32(sp),sp
 	bne.w	_LAB_274c8
-	move.b	#1,_DAT_75e23(a4)
+	move.b	#1,_DemoMode(a4)
 _LAB_274c8:
 	cmpi.b	#2,d2
 	beq.w	_LAB_276f2
@@ -145,7 +145,7 @@ _LAB_274c8:
 	bne.w	_LAB_274d8
 	jsr	_CheckSaveDisk
 _LAB_274d8:
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_274ea
 	movea.l	_GameVars(a4),a0
 	move.b	#5,18(a0)
@@ -153,7 +153,7 @@ _LAB_274d8:
 _LAB_274ea:
 	move.b	#1,_DAT_7791d(a4)
 _LAB_274f0:
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	bne.w	_LAB_27592
 	tst.b	_DAT_77923(a4)
 	bne.w	_LAB_27592
@@ -161,16 +161,16 @@ _LAB_274f0:
 	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	move.w	#1,-(sp)
 	jsr	_ALV_701a4(a4)                     ; far call -> _LoadGameMenu
-	pea	_DAT_76e52(a4)
+	pea	_CheatCode(a4)
 	move.w	#3,-(sp)
-	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
+	jsr	_ALV_705ca(a4)                     ; far call -> _GetProgramArg
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
 	tst.w	d0
 	lea	12(sp),sp
 	beq.w	_LAB_27566
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	bne.w	_LAB_27566
 	jsr	_ALV_7062a(a4)                     ; far call -> _JournalWordCheck
 	tst.b	d0
@@ -197,7 +197,7 @@ _LAB_27566:
 	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	bne.w	_LAB_27580
-	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
+	jsr	_ALV_70834(a4)                     ; far call -> _DrawPictureFrame
 	bra.w	_LAB_27592
 _LAB_27580:
 	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
@@ -220,13 +220,13 @@ _LAB_27592:
 	move.w	d0,-(sp)
 	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
 	jsr	_ALV_703b4(a4)                     ; far call -> _AdventureLoop
-	jsr	_FUN_2ddc8
+	jsr	_IsLoadGameRequested
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_2763a
 _LAB_275c4:
 	clr.w	-(sp)
-	jsr	_ALV_703ae(a4)                     ; far call -> _FUN_2ddc0
+	jsr	_ALV_703ae(a4)                     ; far call -> _SetLoadGameRequested
 	move.w	#$ff,-(sp)
 	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
 	move.w	#1,-(sp)
@@ -237,7 +237,7 @@ _LAB_275c4:
 	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	bne.w	_LAB_275f6
-	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
+	jsr	_ALV_70834(a4)                     ; far call -> _DrawPictureFrame
 	bra.w	_LAB_27608
 _LAB_275f6:
 	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
@@ -261,14 +261,14 @@ _LAB_27608:
 	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
 	jsr	_ALV_703b4(a4)                     ; far call -> _AdventureLoop
 	addq.w	#8,sp
-	jsr	_FUN_2ddc8
+	jsr	_IsLoadGameRequested
 	tst.b	d0
 	bne.w	_LAB_275c4
 _LAB_2763a:
 	jsr	_ResetGameState
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_276ee
-	jsr	_ALV_706c6(a4)                     ; far call -> _FUN_48914
+	jsr	_ALV_706c6(a4)                     ; far call -> _IsDemoAborted
 	tst.b	d0
 	bne.w	_LAB_27694
 	clr.w	-(sp)
@@ -277,8 +277,8 @@ _LAB_2763a:
 	move.w	#$33,-(sp)
 	pea	_LAB_27719(pc)
 	move.w	#1,-(sp)
-	pea	_FUN_270fa
-	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
+	pea	_InsertDiskMessage
+	jsr	_ALV_708e8(a4)                     ; far call -> _SetDiskPromptHook
 	jsr	_ALV_703ba(a4)                     ; far call -> _PlayTitleIntro
 	clr.w	-(sp)
 	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
@@ -287,7 +287,7 @@ _LAB_2763a:
 	pea	_LAB_2771d(pc)
 	move.w	#1,-(sp)
 	pea	_ShowDiskRequest
-	jsr	_ALV_708e8(a4)                     ; far call -> _FUN_4fb90
+	jsr	_ALV_708e8(a4)                     ; far call -> _SetDiskPromptHook
 	lea	30(sp),sp
 	bra.w	_LAB_2769c
 _LAB_27694:
@@ -295,7 +295,7 @@ _LAB_27694:
 	jsr	_ALV_70852(a4)                     ; far call -> _LoadFrame
 	addq.w	#2,sp
 _LAB_2769c:
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
+	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
 	move.l	#$3e8,_DAT_7791e(a4)
 	move.b	#1,_DAT_77922(a4)
 	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
@@ -318,12 +318,12 @@ _LAB_2769c:
 _LAB_276e8:
 	moveq	#0,d0
 _LAB_276ea:
-	move.b	d0,_DAT_75e23(a4)
+	move.b	d0,_DemoMode(a4)
 _LAB_276ee:
 	bra.w	_LAB_274c8
 _LAB_276f2:
 	jsr	_ALV_70b3a(a4)                     ; far call -> _FUN_58776
-	jsr	_ALV_70648(a4)                     ; far call -> _FUN_3fcf4
+	jsr	_ALV_70648(a4)                     ; far call -> _UnloadMusicModule
 	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)
 	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88

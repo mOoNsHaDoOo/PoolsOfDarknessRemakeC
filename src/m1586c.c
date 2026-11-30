@@ -79,10 +79,10 @@ void InitCombatants(void)
 }
 
 /*
- * FUN_15944   [$15944, original module m1586c]
- * called from: FUN_15ad0
+ * OutsideDeployGrid   [$15944, original module m1586c]
+ * called from: PlaceCombatantInSpiral
  */
-BYTE FUN_15944(WORD p1,WORD p2)
+BYTE OutsideDeployGrid(WORD p1,WORD p2)
 
 {
   BYTE cVar1;
@@ -97,20 +97,20 @@ BYTE FUN_15944(WORD p1,WORD p2)
 }
 
 /*
- * FUN_15fd8   [$15fd8, original module m1586c]
+ * SetupDeployGroups   [$15fd8, original module m1586c]
  * called from: PlaceCombatants
  */
-void FUN_15fd8(void)
+void SetupDeployGroups(void)
 
 {
   BYTE cVar1;
   UBYTE bVar2;
   
-  if ((GameVars->unk_037 == 0) && (PartyFacing != DAT_76412)) {
+  if ((GameVars->encounter_distance == 0) && (PartyFacing != DAT_76412)) {
     bVar2 = 1;
   }
   else {
-    bVar2 = GameVars->unk_037;
+    bVar2 = GameVars->encounter_distance;
   }
   if (PartyFacing != DAT_76413) {
     DAT_76413 = PartyFacing;

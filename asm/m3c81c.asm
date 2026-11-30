@@ -6,8 +6,8 @@
 
 	xdef	_MoveOverland
 	xdef	_ExploreMenu
-	xref	_FUN_39734
-	xref	_FUN_39834
+	xref	_ExploreMenuChoice
+	xref	_OverlandMenuChoice
 	xref	_FUN_3c81c
 	xref	_MoveForward
 	xref	_WalkForward
@@ -46,9 +46,9 @@
 	xref	_PartyFacing
 	xref	_WallAhead
 	xref	_DAT_7695a
-	xref	_DAT_76e52
+	xref	_CheatCode
 	xref	_EclPC
-	xref	_DAT_772c8
+	xref	_EclEntryAfterStep
 	xref	_DAT_77432
 	xref	_DAT_779f7
 	xref	_DAT_77a05
@@ -160,7 +160,7 @@ _LAB_3ca74:
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_FUN_39734
+	jsr	_ExploreMenuChoice
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d4
 	move.b	#1,_DAT_7695a(a4)
@@ -178,9 +178,9 @@ _LAB_3cabe:
 	movea.l	_GameVars(a4),a0
 	tst.b	26(a0)
 	beq.w	_LAB_3cae2
-	pea	_DAT_76e52(a4)
+	pea	_CheatCode(a4)
 	move.w	#3,-(sp)
-	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
+	jsr	_ALV_705ca(a4)                     ; far call -> _GetProgramArg
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	jsr	_ALV_70a92(a4)                     ; far call -> _CompareStrings
@@ -250,7 +250,7 @@ _LAB_3cb6c:
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
-	move.w	_DAT_772c8(a4),_EclPC(a4)
+	move.w	_EclEntryAfterStep(a4),_EclPC(a4)
 	moveq	#1,d3
 	addq.w	#4,sp
 	bra.w	_LAB_3cbe4
@@ -456,7 +456,7 @@ _LAB_3cd7c:
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_FUN_39834
+	jsr	_OverlandMenuChoice
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d4
 	tst.b	_DAT_757c6(a4)
@@ -503,7 +503,7 @@ _LAB_3ce08:
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
-	jsr	_FUN_39834
+	jsr	_OverlandMenuChoice
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d4
 	tst.b	_DAT_757c6(a4)

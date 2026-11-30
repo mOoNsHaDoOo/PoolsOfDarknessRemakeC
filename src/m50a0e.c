@@ -25,7 +25,7 @@ void FUN_50a0e(LONG p1,LONG p2)
 
 /*
  * TranslateImageColours   [$50a30, original module m50a0e]
- * called from: FUN_2c7e4
+ * called from: TranslatePictureColours
  */
 void TranslateImageColours(Player *p1,WORD p2,LONG p3)
 

@@ -40,7 +40,7 @@ void BuildCombatMenu(Player *p1,UBYTE *p2)
       bVar3 = true;
     }
   }
-  if (((bVar3) && (p1->turn->can_cast != 0)) && (GameVars->unk_002 == 0)) {
+  if (((bVar3) && (p1->turn->can_cast != 0)) && (GameVars->no_magic == 0)) {
     MenuAddEntry(3,&local_5);
   }
   sVar4 = ClassLevel(p1,0);
@@ -56,7 +56,7 @@ L_1400e:
   }
   cVar5 = HasRangedWeapon(p1);
   if (cVar5 != '\0') {
-    cVar5 = FUN_2b0e6(p1);
+    cVar5 = IsThrowingWeaponReadied(p1);
     if (cVar5 == '\0') goto L_14050;
   }
   MenuAddEntry(5,&local_5);
@@ -82,8 +82,8 @@ L_14050:
     else {
       SetMenuMode(4);
     }
-    cVar5 = FUN_3920c((LONG)LAB_1418e,(LONG)DAT_73546,1,0,
-                      cVar5 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);
+    cVar5 = CombatMenuChoice((LONG)LAB_1418e,(LONG)DAT_73546,1,0,
+                             cVar5 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);
     *p2 = cVar5;
     if (DAT_757c6 != '\0') {
       if ((((*p2 == 1) || (*p2 == 0x11)) ||
@@ -101,6 +101,6 @@ L_14050:
       DAT_75e29 = 1;
     }
   } while (DAT_75e29 == '\0');
-  FUN_38276();
+  RedrawFrameResetMenu();
   return;
 }

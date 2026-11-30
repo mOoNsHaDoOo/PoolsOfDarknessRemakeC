@@ -6,7 +6,7 @@
 
 	xdef	_SpellCreateCloud
 	xdef	_SpellStrength
-	xref	_FUN_412e0
+	xref	_CureDiseaseEffects
 	xref	_SpellHeal
 	xref	_SpellDuration
 	xref	_ALV_7010e
@@ -37,7 +37,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellCreateCloud   [$40f32]
-; called from: _FUN_44b98, _FUN_44d32
+; called from: _InitSpellHandlers, _InitSpellHandlersPart1
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellCreateCloud:
@@ -182,7 +182,7 @@ _LAB_410a6:
 	move.w	d0,0(a0,d1.l)
 	move.w	d4,-(sp)
 	move.w	d3,-(sp)
-	jsr	_ALV_70768(a4)                     ; far call -> _FUN_49d3a
+	jsr	_ALV_70768(a4)                     ; far call -> _CombatCellWithOverlays
 	move.b	d0,-5(a5)
 	tst.b	-5(a5)
 	addq.w	#4,sp
@@ -267,7 +267,7 @@ _LAB_41182:
 	asl.l	#2,d0
 	lea	_Combatants(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7010e(a4)                     ; far call -> _FUN_22822
+	jsr	_ALV_7010e(a4)                     ; far call -> _CheckCombatantInCloud
 	addq.w	#8,sp
 _LAB_411c0:
 	addq.b	#1,d2
@@ -280,7 +280,7 @@ _LAB_411c2:
 
 ;----------------------------------------------------------------------
 ; _SpellStrength   [$411ce]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellStrength:
@@ -389,7 +389,7 @@ _LAB_412d8:
 	unlk	a5
 	rts
 
-; _FUN_412e0 [$412e0-$4134a] is implemented in C (src/)
+; _CureDiseaseEffects [$412e0-$4134a] is implemented in C (src/)
 
 ; _SpellHeal [$4134a-$41436] is implemented in C (src/)
 _LAB_41436:

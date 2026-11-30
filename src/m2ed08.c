@@ -33,13 +33,13 @@ extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_77433;
 extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
-extern volatile BYTE DAT_779cc;
 extern volatile UBYTE DAT_77ae1;
 extern volatile UBYTE DAT_77ae2;
 extern volatile BYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile BYTE MonstersLoaded;
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
@@ -55,7 +55,7 @@ void EclClearMonsters(void)
 
 {
   EclPC++;
-  FUN_2b982();
+  ClearLoadedMonsters();
   return;
 }
 
@@ -100,7 +100,7 @@ void EclCombat(void)
   EclPC++;
   bVar3 = true;
   DAT_77433 = 1;
-  if (DAT_779cc == '\0') {
+  if (MonstersLoaded == '\0') {
     if (GameVars->unk_031 == 1) {
       GameVars->unk_031 = 0;
       VaultMenu();
@@ -117,14 +117,14 @@ void EclCombat(void)
   else {
     UnloadPicFile();
     FUN_21a2a();
-    bVar2 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
-    if (bVar2 < GameVars->unk_037) {
-      GameVars->unk_037 = bVar2;
+    bVar2 = FreeStepsInDirection((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
+    if (bVar2 < GameVars->encounter_distance) {
+      GameVars->encounter_distance = bVar2;
     }
     CombatMainLoop();
     EndCombat();
     if (GameVars->unk_022 == 0) {
-      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
+      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
     }
   }
   if (GameVars->unk_022 == 0) {
@@ -215,11 +215,11 @@ void EclTreasure(void)
     if (((BYTE)uVar3 == -1) || (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14) != -1)) {
       if ((BYTE)uVar3 == -1) {
         MakeRandomScroll(((UBYTE *)((UBYTE *)frame_ + 72)));
-        FUN_3d4ca((Player *)((UBYTE *)((UBYTE *)frame_ + 72)),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),0x14);
+        CopyBytes((Player *)((UBYTE *)((UBYTE *)frame_ + 72)),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),0x14);
         (*(Item * *)((UBYTE *)frame_ + 68)) = (Item *)0x0;
       }
       else {
-        FUN_3d4ca((Player *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),
+        CopyBytes((Player *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),
                   0x14);
       }
       pIVar5 = TreasureItems;
@@ -444,6 +444,6 @@ void EclDamage(void)
     WaitMillis(3000);
   }
   CurrentPlayer = pPVar1;
-  FUN_2d49e(0xf,0,DAT_731ba);
+  ShowMessageAndWait(0xf,0,DAT_731ba);
   return;
 }

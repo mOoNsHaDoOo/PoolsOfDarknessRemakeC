@@ -22,7 +22,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellMassCharm   [$439da]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellMassCharm:

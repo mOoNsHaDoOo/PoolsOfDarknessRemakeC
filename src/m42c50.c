@@ -10,7 +10,7 @@ extern __far BYTE LAB_42c6e[];
 
 /*
  * SpellBarkskin   [$42c50, original module m42c50]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellBarkskin(void)
 

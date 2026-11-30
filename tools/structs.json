@@ -616,6 +616,13 @@
      "age in years (sheet: \"%d years\")"
     ],
     [
+     84,
+     "UWORD",
+     1,
+     "monster_xp",
+     "experience given by the defeated monster (word); position as CoK +$13C, byte-swapped with the other words in the PC format"
+    ],
+    [
      86,
      "UWORD",
      1,
@@ -635,6 +642,13 @@
      1,
      "char_class",
      "class or class combination (names DATA $731C2)"
+    ],
+    [
+     90,
+     "UBYTE",
+     1,
+     "undead_type",
+     "undead type (0 = not undead), row of the turn undead table DATA $70D96"
     ],
     [
      92,
@@ -756,11 +770,25 @@
      "level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive)"
     ],
     [
+     139,
+     "UBYTE",
+     8,
+     "thief_skill",
+     "thief skills (by position, as CoK +$E0; copied by ConvertImportCharacter)"
+    ],
+    [
      147,
      "UBYTE",
      1,
      "control",
      "control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK"
+    ],
+    [
+     148,
+     "UBYTE",
+     1,
+     "npc_share",
+     "NPC share of the treasure (by position: after control, as CoK +$ED)"
     ],
     [
      150,
@@ -817,6 +845,13 @@
      1,
      "armor_class_base",
      "encoded base armour class, copied into armor_class"
+    ],
+    [
+     180,
+     "UBYTE",
+     1,
+     "str_bonus_applies",
+     "applies the strength bonuses (by position: between base AC and id, as CoK +$11B)"
     ],
     [
      181,
@@ -917,6 +952,20 @@
      "saving throw bonus: sum of Item.save_bonus of the readied items"
     ],
     [
+     202,
+     "UBYTE",
+     1,
+     "magic_resistance",
+     "magic resistance in % (> 100: spells always fail); just before status as CoK +$196"
+    ],
+    [
+     203,
+     "UBYTE",
+     1,
+     "can_advance_level",
+     "non zero: enough experience to train (CanAdvanceLevel); PrintPlayerName shows it in another colour"
+    ],
+    [
      204,
      "UBYTE",
      141,
@@ -964,6 +1013,13 @@
      1,
      "armor_class",
      "encoded current armour class (sheet: Armor Class)"
+    ],
+    [
+     392,
+     "UBYTE",
+     1,
+     "armor_class_rear",
+     "encoded AC from behind (without dexterity and shield, RecalcStats); attacks from behind use it"
     ],
     [
      393,
@@ -1014,6 +1070,13 @@
    "size": 1026,
    "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based).",
    "fields": [
+    [
+     2,
+     "UBYTE",
+     1,
+     "no_magic",
+     "non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI)"
+    ],
     [
      6,
      "UBYTE",
@@ -1097,6 +1160,48 @@
      1,
      "overland_y",
      "overland map: row"
+    ],
+    [
+     39,
+     "UBYTE",
+     1,
+     "difficulty",
+     "difficulty level (DifficultyMenu; 3 at start; used by AttackRoll)"
+    ],
+    [
+     43,
+     "UBYTE",
+     1,
+     "rest_encounter_period",
+     "rest intervals between encounter checks (0 = none)"
+    ],
+    [
+     44,
+     "UBYTE",
+     1,
+     "rest_encounter_chance",
+     "chance in % of an encounter at each check while resting"
+    ],
+    [
+     55,
+     "UBYTE",
+     1,
+     "encounter_distance",
+     "distance of the encounter (EclApproach decrements it)"
+    ],
+    [
+     56,
+     "UBYTE",
+     1,
+     "encounter_distance_start",
+     "starting distance of the encounter (EclSetupMonster)"
+    ],
+    [
+     58,
+     "UBYTE",
+     1,
+     "area_style",
+     "style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop"
     ],
     [
      198,

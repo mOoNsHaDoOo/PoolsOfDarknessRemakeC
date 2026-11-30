@@ -63,7 +63,7 @@
 	xref	_HidePointer
 	xref	_ShowPointer
 	xref	_GetMouseClick
-	xref	_FUN_59d18
+	xref	_GetMouseRelease
 	xref	_SetPointerImage
 	xref	_KeyPressed
 	xref	_GetKey
@@ -139,7 +139,7 @@ _ALV_70b88:
 _ALV_70b8e:
 	jmp	_GetMouseClick
 _ALV_70b94:
-	jmp	_FUN_59d18
+	jmp	_GetMouseRelease
 _ALV_70b9a:
 	jmp	_SetPointerImage
 _ALV_70ba0:

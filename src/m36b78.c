@@ -22,7 +22,7 @@ void LoadImportParty(LONG p1)
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
-  DAT_77ae8 = GameVars->unk_03a;
+  DAT_77ae8 = GameVars->area_style;
   DAT_779e0 = 0x5a;
   strcpy((LONG)auStack_53,DAT_74e2c);
   AppendPathPart(auStack_53,p1);

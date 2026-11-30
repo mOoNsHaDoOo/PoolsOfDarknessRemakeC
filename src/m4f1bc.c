@@ -14,7 +14,7 @@ extern __far BYTE LAB_4f22a[];
 void AllocMusicBuffer(WORD p1)
 
 {
-  DAT_75092 = FUN_55b54(p1);
+  DAT_75092 = AllocBlockShort(p1);
   if (DAT_75092 == 0) {
     ConsolePrintf((LONG)LAB_4f22a /* "Insufficient memory in MLoad\n" */);
     FUN_5ab88(1);

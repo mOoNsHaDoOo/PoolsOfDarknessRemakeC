@@ -7,8 +7,8 @@
 	xdef	_LAB_11326
 	xdef	_PartyOrderMenu
 	xdef	_LAB_1171c
-	xref	_FUN_10008
-	xref	_FUN_10010
+	xref	_SetPartyOrderMoving
+	xref	_IsPartyOrderMoving
 	xref	_CampMagicMenu
 	xref	_MoveMemberUp
 	xref	_MoveMemberDown
@@ -49,7 +49,7 @@ _LAB_11326:
 _PartyOrderMenu:
 	movem.l	d2-d3,-(sp)
 	clr.w	-(sp)
-	jsr	_FUN_10008
+	jsr	_SetPartyOrderMoving
 	move.b	#$ff,d2
 	moveq	#1,d3
 	addq.w	#2,sp
@@ -65,7 +65,7 @@ _LAB_1141c:
 	move.w	#$28,-(sp)
 	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	jsr	_FUN_10010
+	jsr	_IsPartyOrderMoving
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_1143e
@@ -86,7 +86,7 @@ _LAB_11442:
 	tst.b	_DAT_757c6(a4)
 	lea	12(sp),sp
 	beq.w	_LAB_114da
-	jsr	_FUN_10010
+	jsr	_IsPartyOrderMoving
 	tst.b	d0
 	bne.w	_LAB_1149e
 	clr.w	-(sp)
@@ -140,7 +140,7 @@ _LAB_114da:
 	cmpi.b	#$1b,d2
 	bne.w	_LAB_11526
 _LAB_114ec:
-	jsr	_FUN_10010
+	jsr	_IsPartyOrderMoving
 	tst.b	d0
 	bne.w	_LAB_114f8
 	moveq	#1,d0
@@ -149,8 +149,8 @@ _LAB_114f8:
 	moveq	#0,d0
 _LAB_114fa:
 	move.w	d0,-(sp)
-	jsr	_FUN_10008
-	jsr	_FUN_10010
+	jsr	_SetPartyOrderMoving
+	jsr	_IsPartyOrderMoving
 	tst.b	d0
 	addq.w	#2,sp
 	beq.w	_LAB_11522
@@ -167,7 +167,7 @@ _LAB_11526:
 	bra.w	_LAB_11406
 _LAB_1152a:
 	clr.w	-(sp)
-	jsr	_FUN_10008
+	jsr	_SetPartyOrderMoving
 	clr.b	_DAT_757f0(a4)
 	addq.w	#2,sp
 	movem.l	(sp)+,d2-d3

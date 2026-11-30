@@ -7,8 +7,8 @@
 	xdef	_LAB_256b2
 	xref	_EffectMagicallyHighlighted
 	xref	_EffectImmuneDragonBreath
-	xref	_FUN_256d2
-	xref	_FUN_256e4
+	xref	_EffectMagicalBootsSpeed
+	xref	_EffectSlayerDamage
 	xref	_EffectImmuneDisease
 	xref	_BerserkEffect
 
@@ -20,9 +20,9 @@ _LAB_256b2:
 
 ; _EffectImmuneDragonBreath [$256b4-$256d2] is implemented in C (src/)
 
-; _FUN_256d2 [$256d2-$256e4] is implemented in C (src/)
+; _EffectMagicalBootsSpeed [$256d2-$256e4] is implemented in C (src/)
 
-; _FUN_256e4 [$256e4-$25742] is implemented in C (src/)
+; _EffectSlayerDamage [$256e4-$25742] is implemented in C (src/)
 
 ; _EffectImmuneDisease [$25742-$25756] is implemented in C (src/)
 

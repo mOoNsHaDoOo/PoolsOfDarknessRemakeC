@@ -85,7 +85,7 @@
 	xref	_PlayerMessage
 	xref	_ClearMessageArea
 	xref	_PrintPlayerName
-	xref	_FUN_29d7e
+	xref	_CopyMissileFrame
 	xref	_LoadMissileFrames
 	xref	_AnimateMissile
 	xref	_ShowCombatHit
@@ -104,7 +104,7 @@
 	xref	_CenterViewOnCursor
 	xref	_ChooseCharacter
 	xref	_HasRangedWeapon
-	xref	_FUN_2b0e6
+	xref	_IsThrowingWeaponReadied
 	xref	_GetAmmunition
 	xref	_BandageDying
 	xref	_RemoveCurrentMember
@@ -182,7 +182,7 @@ _ALV_70228:
 _ALV_7022e:
 	jmp	_PrintPlayerName
 _ALV_70234:
-	jmp	_FUN_29d7e
+	jmp	_CopyMissileFrame
 _ALV_7023a:
 	jmp	_LoadMissileFrames
 _ALV_70240:
@@ -220,7 +220,7 @@ _ALV_7029a:
 _ALV_702a0:
 	jmp	_HasRangedWeapon
 _ALV_702a6:
-	jmp	_FUN_2b0e6
+	jmp	_IsThrowingWeaponReadied
 _ALV_702ac:
 	jmp	_GetAmmunition
 _ALV_702b2:

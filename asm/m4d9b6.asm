@@ -8,18 +8,18 @@
 	xdef	_LAB_4df06
 	xdef	_LAB_4e1b8
 	xref	_FreeVaultItems
-	xref	_FUN_4da50
-	xref	_FUN_4da58
+	xref	_SetVaultItemCount
+	xref	_VaultItemCount
 	xref	_WriteVault
 	xref	_VaultMenu
 	xref	_DrawFrameDivider
 	xref	_DrawPlainFrame
 	xref	_DrawCharacterFrame
 	xref	_DrawExploreFrame
-	xref	_FUN_4e05c
+	xref	_DrawPictureFrame
 	xref	_DrawMemorizeFrame
 	xref	_DrawCombatFrame
-	xref	_FUN_4e10a
+	xref	_DrawTextOnlyFrame
 	xref	_ShowGenFrame
 	xref	_LoadFrame
 	xref	_ALV_70594
@@ -36,9 +36,9 @@
 
 ; _FreeVaultItems [$4d9b6-$4da50] is implemented in C (src/)
 
-; _FUN_4da50 [$4da50-$4da58] is implemented in C (src/)
+; _SetVaultItemCount [$4da50-$4da58] is implemented in C (src/)
 
-; _FUN_4da58 [$4da58-$4da5e] is implemented in C (src/)
+; _VaultItemCount [$4da58-$4da5e] is implemented in C (src/)
 
 ; _WriteVault [$4da5e-$4db74] is implemented in C (src/)
 
@@ -186,7 +186,7 @@ _LAB_4dcf2:
 	bra.w	_LAB_4dd04
 _LAB_4dcfc:
 	move.w	d3,-(sp)
-	jsr	_FUN_4da50
+	jsr	_SetVaultItemCount
 	addq.w	#2,sp
 _LAB_4dd04:
 	tst.b	d2
@@ -211,13 +211,13 @@ _LAB_4df06:
 
 ; _DrawExploreFrame [$4e02e-$4e05c] is implemented in C (src/)
 
-; _FUN_4e05c [$4e05c-$4e06c] is implemented in C (src/)
+; _DrawPictureFrame [$4e05c-$4e06c] is implemented in C (src/)
 
 ; _DrawMemorizeFrame [$4e06c-$4e082] is implemented in C (src/)
 
 ; _DrawCombatFrame [$4e082-$4e10a] is implemented in C (src/)
 
-; _FUN_4e10a [$4e10a-$4e120] is implemented in C (src/)
+; _DrawTextOnlyFrame [$4e10a-$4e120] is implemented in C (src/)
 
 ; _ShowGenFrame [$4e120-$4e1b8] is implemented in C (src/)
 _LAB_4e1b8:

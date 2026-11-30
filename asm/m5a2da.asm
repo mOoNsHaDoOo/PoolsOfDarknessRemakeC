@@ -20,7 +20,7 @@
 	xref	_CloseDevice
 	xref	_DoIO
 	xref	_FreeMem
-	xref	_DAT_74990
+	xref	_PartyOrderMoving
 	xref	_DAT_7573e
 	xref	_DAT_75746
 	xref	_DAT_7574a
@@ -84,7 +84,7 @@ _ConsoleWrite:
 
 ;----------------------------------------------------------------------
 ; _VirtualToPixel   [$5a362]
-; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _DrawPicture, _FUN_37f40 ...
+; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _ButtonClassProc, _DrawPicture ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) ptr
 ;----------------------------------------------------------------------
 _VirtualToPixel:
@@ -118,7 +118,7 @@ _LAB_5a39e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a3a4   [$5a3a4]
-; called from: $70bc0, _BodyGridClick, _FUN_38796, _FUN_387da, _FUN_388ac, _GadgetHandler1, _GadgetHandler5, _HeadGridClick ...
+; called from: $70bc0, _BodyGridClick, _GadgetHandler1, _GadgetHandler5, _HeadGridClick, _ListBoxClick, _MessageAskYesNo, _PartyListClickChosen ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a3a4:
@@ -213,8 +213,8 @@ _FUN_5a456:
 ;----------------------------------------------------------------------
 _FUN_5a45c:
 	jsr	_FUN_5a4ce
-	lea	_DAT_74990(a4),a1
-	lea	_DAT_74990(a4),a2
+	lea	_PartyOrderMoving(a4),a1
+	lea	_PartyOrderMoving(a4),a2
 	cmpa.l	a1,a2
 	bne.w	_LAB_5a478
 	move.w	#$d92,d1

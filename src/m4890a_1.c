@@ -7,21 +7,21 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CombatantCount;
 extern volatile ULONG Combatants;
-extern volatile BYTE DAT_7502a;
 extern volatile UBYTE DAT_762a1;
 extern volatile ULONG DAT_77942;
 extern volatile UBYTE DAT_77981;
+extern volatile BYTE DemoAbortedFlag;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 
 /*
- * FUN_48914   [$48914, original module m4890a_1]
+ * IsDemoAborted   [$48914, original module m4890a_1]
  * called from: GameMain, RunEcl
  */
-BYTE FUN_48914(void)
+BYTE IsDemoAborted(void)
 
 {
-  return DAT_7502a;
+  return DemoAbortedFlag;
 }
 
 /*
@@ -70,7 +70,7 @@ void RedrawGroundAt(WORD p1,WORD p2)
 
 /*
  * CenterView   [$49334, original module m4890a_1]
- * called from: AimCursor, AimSelectTarget, AnimateMissile, AnimateSpellBurst, CenterOnCombatant, CenterViewOnCursor, CombatMove, CombatStep ...
+ * called from: AimCursor, AimSelectTarget, AnimateMissile, AnimateSpellBurst, CenterOnCombatant, CenterViewOnCursor, CheckCombatantInCloud, CombatMove ...
  */
 void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
 

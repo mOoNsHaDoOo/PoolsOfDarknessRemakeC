@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_ShowDiskRequest
-	xdef	_FUN_270fa
+	xdef	_InsertDiskMessage
 	xdef	_PrintTitleCredits
 	xdef	_LAB_272f5
 	xdef	_LAB_2730e
@@ -19,7 +19,7 @@
 	xref	_FUN_27030
 	xref	_FUN_27032
 	xref	_SwitchDisplayMode
-	xref	_FUN_2716e
+	xref	_StoreSaveDiskPath
 	xref	_CheckSaveDisk
 	xref	_ALV_70330
 	xref	_ALV_7036c
@@ -84,11 +84,11 @@ _LAB_270ee:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_270fa   [$270fa]
+; _InsertDiskMessage   [$270fa]
 ; called from: _GameMain
 ; stack parameters: 4(sp) word (unused), 6(sp) byte, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_270fa:
+_InsertDiskMessage:
 	movem.l	d2,-(sp)
 	move.b	11(sp),d2
 	cmpi.b	#$41,d2
@@ -111,7 +111,7 @@ _LAB_2711e:
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.l	16(sp),-(sp)
-	jsr	_ALV_708b8(a4)                     ; far call -> _FUN_4ed1c
+	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
 	addq.w	#8,sp
 	movem.l	(sp)+,d2
 	rts
@@ -137,7 +137,7 @@ _PrintTitleCredits:
 	lea	24(sp),sp
 	rts
 
-; _FUN_2716e [$2716e-$27180] is implemented in C (src/)
+; _StoreSaveDiskPath [$2716e-$27180] is implemented in C (src/)
 
 ; _CheckSaveDisk [$27180-$272ec] is implemented in C (src/)
 _LAB_272ec:

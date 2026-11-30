@@ -235,7 +235,7 @@ _AddItemToPlayer:
 	move.l	24(sp),d3
 	cmpi.b	#$49,46(a3)
 	bne.w	_LAB_3f3da
-	jsr	_ALV_703ea(a4)                     ; far call -> _FUN_32616
+	jsr	_ALV_703ea(a4)                     ; far call -> _CountPartyContainerItems
 	moveq	#0,d1
 	move.b	58(a3),d1
 	add.w	d1,d0

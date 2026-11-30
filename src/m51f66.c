@@ -8,8 +8,8 @@
 extern volatile WORD DAT_75590;
 extern volatile WORD DAT_75592;
 extern volatile LONG DAT_75594;
-extern __far BYTE LAB_51fa0[];
 extern __far BYTE LAB_520b2[];
+extern __far BYTE ReadTextEntry[];
 
 /*
  * LoadTextLibrary   [$51f66, original module m51f66]
@@ -20,7 +20,7 @@ void LoadTextLibrary(WORD p1,LONG p2,WORD p3)
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   strcpy((LONG)auStack_53,p2);
-  SetFileExtension(auStack_53,(LONG)LAB_51fa0 /* "BTX" */,0);
+  SetFileExtension(auStack_53,(LONG)ReadTextEntry,0);
   LoadGlibFile((WORD)(BYTE)p1,(LONG)auStack_53,p3);
   return;
 }

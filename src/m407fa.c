@@ -12,7 +12,7 @@ extern Player * volatile FirstSpellTarget;
 
 /*
  * SpellEnlarge   [$407fa, original module m407fa]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellEnlarge(void)
 

@@ -10,7 +10,7 @@ extern __far BYTE LAB_51c24[];
 
 /*
  * GlibEntryAddr   [$51b80, original module m51b80]
- * called from: CopyGlibEntry, FUN_2c6f0, FUN_2c76c, GlibFindId, GlibReadItem, GlibReadText, ImageHeader, PlaySampleAtRate ...
+ * called from: CopyGlibEntry, FadeToPicturePalette, GlibFindId, GlibReadItem, GlibReadText, ImageHeader, PlaySampleAtRate, PlaySampleRepeat ...
  */
 LONG GlibEntryAddr(UBYTE *p1,WORD p2)
 

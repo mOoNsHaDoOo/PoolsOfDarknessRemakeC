@@ -10,13 +10,13 @@ extern Player * volatile CurrentPlayer;
 extern volatile WORD DAT_749a2;
 extern volatile WORD DAT_749a6;
 extern volatile WORD DAT_749a8;
-extern volatile UBYTE DAT_749c0;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76d44;
 extern volatile UBYTE DAT_76e77;
 extern volatile WORD DAT_76e78;
 extern volatile WORD DAT_76e7a;
 extern ItemType * volatile ItemTypes;
+extern volatile UBYTE ModifyingNewCharacter;
 
 /*
  * FindSweepTargets   [$1c62c, original module m1c62c]
@@ -50,7 +50,7 @@ BYTE FindSweepTargets(Player *p1,WORD p2)
       cVar2 = IsPartySide(p1);
       if (cVar2 == *(BYTE *)((&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f)) {
         bVar5++;
-        FUN_3d4ca((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
+        CopyBytes((Player *)(&DAT_76c50 + uVar4 * 4),(Player *)(&DAT_76c50 + (ULONG)bVar5 * 4)
                   ,4);
       }
     }
@@ -121,19 +121,19 @@ void DefaultCombatIcon(void)
 }
 
 /*
- * FUN_1c7e4   [$1c7e4, original module m1c62c]
+ * SetModifyingNewCharacter   [$1c7e4, original module m1c62c]
  * called from: RollStartingAge
  */
-void FUN_1c7e4(WORD p1)
+void SetModifyingNewCharacter(WORD p1)
 
 {
-  DAT_749c0 = (UBYTE)p1;
+  ModifyingNewCharacter = (UBYTE)p1;
   return;
 }
 
 /*
  * DrawIconPreview   [$1c7f4, original module m1c62c]
- * called from: FUN_1cf8c, IconEditorMain, PickIconColour, SetIconSize, StepIconBody, StepIconHead
+ * called from: IconEditorMain, IconEditorUndoClick, PickIconColour, SetIconSize, StepIconBody, StepIconHead
  */
 void DrawIconPreview(WORD p1,WORD p2)
 
@@ -157,10 +157,10 @@ void FUN_1c884(void)
 }
 
 /*
- * FUN_1c886   [$1c886, original module m1c62c]
+ * CancelIconHeadPick   [$1c886, original module m1c62c]
  * called from: ChooseIconHead
  */
-void FUN_1c886(void)
+void CancelIconHeadPick(void)
 
 {
   CurrentPlayer->icon_head = DAT_76e77;
@@ -190,7 +190,7 @@ void HeadGridClick(WORD p1,WORD p2,WORD p3)
     if (sVar2 < 5) {
       sVar2 = Abs(p3 - DAT_749a6);
       if (sVar2 < 5) {
-        cVar3 = FUN_3406a();
+        cVar3 = IsDoubleClick();
         if (cVar3 != '\0') {
           GadgetMessage(p1,0x14);
         }
@@ -245,7 +245,7 @@ void DrawHeadChoices(void)
     }
     iVar1++;
   } while (iVar1 < 0xe);
-  FUN_46c60(0xf);
+  FreeCombatIcon(0xf);
   UpdateScreen();
   return;
 }

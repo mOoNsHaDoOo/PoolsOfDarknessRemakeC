@@ -6,7 +6,7 @@
 
 	xdef	_ResolveAttack
 	xdef	_AttackTarget
-	xdef	_FUN_1980a
+	xdef	_ChooseCombatSpellTargets
 	xref	_AttackDamage
 	xref	_DealDamage
 	xref	_FindUndead
@@ -566,7 +566,7 @@ _LAB_1948c:
 	tst.b	58(a0)
 	bne.w	_LAB_1952e
 	move.l	a2,-(sp)
-	jsr	_ALV_702a6(a4)                     ; far call -> _FUN_2b0e6
+	jsr	_ALV_702a6(a4)                     ; far call -> _IsThrowingWeaponReadied
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_19524
@@ -580,7 +580,7 @@ _LAB_1948c:
 	move.w	#$46,-(sp)
 	move.l	-4(a5),-(sp)
 	move.l	d3,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	movea.l	_TreasureItems(a4),a3
 	move.l	a3,d0
 	lea	20(sp),sp
@@ -664,11 +664,11 @@ _LAB_1958e:
 ; _SelectSpellTarget [$19700-$1980a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1980a   [$1980a]
+; _ChooseCombatSpellTargets   [$1980a]
 ; called from: _CombatMainLoop
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_1980a:
+_ChooseCombatSpellTargets:
 	link.w	a5,#$fff2
 	movem.l	d2-d7/a2,-(sp)
 	move.b	9(a5),d5

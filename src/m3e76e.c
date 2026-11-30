@@ -8,7 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
 extern volatile BYTE DAT_75b43;
-extern volatile BYTE DAT_75e23;
 extern volatile UBYTE DAT_75e24;
 extern volatile UWORD DAT_75f30;
 extern volatile UBYTE DAT_76ad4;
@@ -20,6 +19,7 @@ extern volatile LONG DAT_77a0c;
 extern volatile UBYTE DAT_77b21;
 extern volatile BYTE DAT_77b22;
 extern volatile BYTE DAT_77b23;
+extern volatile BYTE DemoMode;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
@@ -75,12 +75,12 @@ void EndCombat(void)
   GameVars->unk_02e = 0;
   ClearMem((LONG)&DAT_772c0,4);
   DAT_77b21 = 0;
-  if (DAT_75e23 == '\0') {
+  if (DemoMode == '\0') {
     CheckCombatOutcome();
   }
   GameMode = 6;
   RemoveCombatMonsters();
-  if (DAT_75e23 == '\0') {
+  if (DemoMode == '\0') {
     DAT_772c1 = 1;
     for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
       RecalcStats(p1);
@@ -100,7 +100,7 @@ void EndCombat(void)
         }
         TreasureItems = (Item *)0x0;
       }
-      if (DAT_75e23 == '\0') {
+      if (DemoMode == '\0') {
         ShowCombatResults(DAT_77a0c);
         if ((DAT_779d3 != '\0') || (DAT_77b23 != '\0')) {
           TreasureMenu();
@@ -113,7 +113,7 @@ void EndCombat(void)
       DAT_7759f = 2;
       DAT_76ad4 = 6;
       PrintTextBox(2,5,0x25,0x16,10,0,1,"The monsters rejoice, for the party has been destroyed!");
-      FUN_2d49e(10,0,DAT_731ba);
+      ShowMessageAndWait(10,0,DAT_731ba);
     }
     DAT_75e24 = 1;
     GameVars->unk_001 = 0;
@@ -122,7 +122,7 @@ void EndCombat(void)
     GameVars->unk_01e = 0;
     GameVars->unk_01d = 0;
     GameVars->unk_01f = 0;
-    FUN_2b982();
+    ClearLoadedMonsters();
   }
   return;
 }

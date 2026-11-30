@@ -31,7 +31,7 @@
 
 ;----------------------------------------------------------------------
 ; _IsVolumeMounted   [$56b36]
-; called from: _FUN_4fbaa, _ScanDirFirst, _TryLoadFile
+; called from: _ScanDirFirst, _ScanDiskDirFirst, _TryLoadFile
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
 _IsVolumeMounted:

@@ -134,11 +134,12 @@ struct Player {
     UWORD gems;                       /* +$4E: gems (appraised by AppraiseGems) */
     UWORD jewelry;                    /* +$50: jewelry */
     UWORD age;                        /* +$52: age in years (sheet: "%d years") */
-    UBYTE unk_054, unk_055;              /* +$54..+$55: not known yet */
+    UWORD monster_xp;                 /* +$54: experience given by the defeated monster (word); position as CoK +$13C, byte-swapped with the other words in the PC format */
     UWORD encumbrance;                /* +$56: encumbrance (sheet: Encumbrance) */
     UBYTE race;                       /* +$58: race: Elf, Half-Elf, Dwarf, Gnome, Halfling, Human, Monster (DATA $7320A) */
     UBYTE char_class;                 /* +$59: class or class combination (names DATA $731C2) */
-    UBYTE unk_05a, unk_05b;              /* +$5A..+$5B: not known yet */
+    UBYTE undead_type;                /* +$5A: undead type (0 = not undead), row of the turn undead table DATA $70D96 */
+    UBYTE unk_05b;                      /* +$5B..+$5B: not known yet */
     UBYTE sex;                        /* +$5C: 0 male, 1 female (DATA $7324A) */
     UBYTE alignment;                  /* +$5D: alignment 0..8 (names DATA $73226) */
     UBYTE status;                     /* +$5E: 0 Okay, Animated, tempgone, Running, Unconscious, Dying, Dead, Petrified, ... (DATA $7325E) */
@@ -156,9 +157,10 @@ struct Player {
     UBYTE movement_base;              /* +$88: base movement, copied into movement */
     UBYTE highest_level;              /* +$89: highest level (hit dice) */
     UBYTE dual_class_level;           /* +$8A: level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) */
-    UBYTE unk_08b, unk_08c, unk_08d, unk_08e, unk_08f, unk_090, unk_091, unk_092; /* +$8B..+$92: not known yet */
+    UBYTE thief_skill[8];             /* +$8B: thief skills (by position, as CoK +$E0; copied by ConvertImportCharacter) */
     UBYTE control;                    /* +$93: control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK */
-    UBYTE unk_094, unk_095;              /* +$94..+$95: not known yet */
+    UBYTE npc_share;                  /* +$94: NPC share of the treasure (by position: after control, as CoK +$ED) */
+    UBYTE unk_095;                      /* +$95..+$95: not known yet */
     UBYTE level_max[7];               /* +$96: highest level reached per class (before a level drain; raised with level) */
     UBYTE level[7];                   /* +$9D: level per class (CL_*); sheet: Level */
     UBYTE level_former[7];            /* +$A4: levels of the former class of a dual-class human */
@@ -167,7 +169,7 @@ struct Player {
     UBYTE damage_sides_base[2];       /* +$AF: base sides of the damage die, attacks 1 and 2 */
     BYTE damage_bonus_base[2];        /* +$B1: base damage bonus, attacks 1 and 2 */
     UBYTE armor_class_base;           /* +$B3: encoded base armour class, copied into armor_class */
-    UBYTE unk_0b4;                      /* +$B4..+$B4: not known yet */
+    UBYTE str_bonus_applies;          /* +$B4: applies the strength bonuses (by position: between base AC and id, as CoK +$11B) */
     UBYTE id;                         /* +$B5: identifier (set when the record is created), as CoK +$11C */
     UBYTE hp_max_prev;                /* +$B6: maximum hit points before a level drain */
     UBYTE weapon_mask;                /* +$B7: usable weapons: sum of the class masks (DATA $71E7A) */
@@ -183,7 +185,8 @@ struct Player {
     UBYTE item_count;                 /* +$C7: number of items owned (max 16) */
     UBYTE hands_used;                 /* +$C8: hands used by the readied items (item type table +1) */
     BYTE save_bonus;                  /* +$C9: saving throw bonus: sum of Item.save_bonus of the readied items */
-    UBYTE unk_0ca, unk_0cb;              /* +$CA..+$CB: not known yet */
+    UBYTE magic_resistance;           /* +$CA: magic resistance in % (> 100: spells always fail); just before status as CoK +$196 */
+    UBYTE can_advance_level;          /* +$CB: non zero: enough experience to train (CanAdvanceLevel); PrintPlayerName shows it in another colour */
     UBYTE memorized[141];             /* +$CC: memorized spells: spell id | $80 = selected, still to be memorized */
     UBYTE known_spells[16];           /* +$159: spells known: bit (n-1) % 8 of byte (n-1) / 8 for spell n (DATA $721A8 bit table) */
     UBYTE spells_per_level[27];       /* +$169: spells that can be memorized: [class * 9 + level - 1] */
@@ -191,7 +194,7 @@ struct Player {
     UBYTE auto_control;               /* +$185: automatic control in combat (1 = AI); as CoK +$19A */
     UBYTE thac0;                      /* +$186: encoded current THAC0 (60 - THAC0; sheet: THAC0) */
     UBYTE armor_class;                /* +$187: encoded current armour class (sheet: Armor Class) */
-    UBYTE unk_188;                      /* +$188..+$188: not known yet */
+    UBYTE armor_class_rear;           /* +$188: encoded AC from behind (without dexterity and shield, RecalcStats); attacks from behind use it */
     UBYTE attacks[2];                 /* +$189: attacks per 2 rounds this round, attacks 1 and 2 */
     UBYTE damage_dice[2];             /* +$18B: number of damage dice, attacks 1 and 2 (sheet: Damage %dd%s) */
     UBYTE damage_sides[2];            /* +$18D: sides of the damage die, attacks 1 and 2 */
@@ -203,7 +206,9 @@ struct Player {
 
 /* Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ($402 bytes) */
 struct GameVars {
-    UBYTE unk_000, unk_001, unk_002, unk_003, unk_004, unk_005; /* +$00..+$05: not known yet */
+    UBYTE unk_000, unk_001;              /* +$00..+$01: not known yet */
+    UBYTE no_magic;                   /* +$02: non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI) */
+    UBYTE unk_003, unk_004, unk_005;      /* +$03..+$05: not known yet */
     UBYTE minutes;                    /* +$06: clock: minutes, units */
     UBYTE minutes_tens;               /* +$07: clock: minutes, tens */
     UBYTE hours;                      /* +$08: clock: hours */
@@ -221,26 +226,34 @@ struct GameVars {
     UBYTE unk_022, unk_023, unk_024;      /* +$22..+$24: not known yet */
     UBYTE overland_x;                 /* +$25: overland map: column (0..37) */
     UBYTE overland_y;                 /* +$26: overland map: row */
-    UBYTE unk_027, unk_028, unk_029, unk_02a, unk_02b, unk_02c, unk_02d, unk_02e; /* +$27..+$2E: not known yet */
-    UBYTE unk_02f, unk_030, unk_031, unk_032, unk_033, unk_034, unk_035, unk_036; /* +$2F..+$36: not known yet */
-    UBYTE unk_037, unk_038, unk_039, unk_03a, unk_03b, unk_03c, unk_03d, unk_03e; /* +$37..+$3E: not known yet */
-    UBYTE unk_03f, unk_040, unk_041, unk_042, unk_043, unk_044, unk_045, unk_046; /* +$3F..+$46: not known yet */
-    UBYTE unk_047, unk_048, unk_049, unk_04a, unk_04b, unk_04c, unk_04d, unk_04e; /* +$47..+$4E: not known yet */
-    UBYTE unk_04f, unk_050, unk_051, unk_052, unk_053, unk_054, unk_055, unk_056; /* +$4F..+$56: not known yet */
-    UBYTE unk_057, unk_058, unk_059, unk_05a, unk_05b, unk_05c, unk_05d, unk_05e; /* +$57..+$5E: not known yet */
-    UBYTE unk_05f, unk_060, unk_061, unk_062, unk_063, unk_064, unk_065, unk_066; /* +$5F..+$66: not known yet */
-    UBYTE unk_067, unk_068, unk_069, unk_06a, unk_06b, unk_06c, unk_06d, unk_06e; /* +$67..+$6E: not known yet */
-    UBYTE unk_06f, unk_070, unk_071, unk_072, unk_073, unk_074, unk_075, unk_076; /* +$6F..+$76: not known yet */
-    UBYTE unk_077, unk_078, unk_079, unk_07a, unk_07b, unk_07c, unk_07d, unk_07e; /* +$77..+$7E: not known yet */
-    UBYTE unk_07f, unk_080, unk_081, unk_082, unk_083, unk_084, unk_085, unk_086; /* +$7F..+$86: not known yet */
-    UBYTE unk_087, unk_088, unk_089, unk_08a, unk_08b, unk_08c, unk_08d, unk_08e; /* +$87..+$8E: not known yet */
-    UBYTE unk_08f, unk_090, unk_091, unk_092, unk_093, unk_094, unk_095, unk_096; /* +$8F..+$96: not known yet */
-    UBYTE unk_097, unk_098, unk_099, unk_09a, unk_09b, unk_09c, unk_09d, unk_09e; /* +$97..+$9E: not known yet */
-    UBYTE unk_09f, unk_0a0, unk_0a1, unk_0a2, unk_0a3, unk_0a4, unk_0a5, unk_0a6; /* +$9F..+$A6: not known yet */
-    UBYTE unk_0a7, unk_0a8, unk_0a9, unk_0aa, unk_0ab, unk_0ac, unk_0ad, unk_0ae; /* +$A7..+$AE: not known yet */
-    UBYTE unk_0af, unk_0b0, unk_0b1, unk_0b2, unk_0b3, unk_0b4, unk_0b5, unk_0b6; /* +$AF..+$B6: not known yet */
-    UBYTE unk_0b7, unk_0b8, unk_0b9, unk_0ba, unk_0bb, unk_0bc, unk_0bd, unk_0be; /* +$B7..+$BE: not known yet */
-    UBYTE unk_0bf, unk_0c0, unk_0c1, unk_0c2, unk_0c3, unk_0c4, unk_0c5; /* +$BF..+$C5: not known yet */
+    UBYTE difficulty;                 /* +$27: difficulty level (DifficultyMenu; 3 at start; used by AttackRoll) */
+    UBYTE unk_028, unk_029, unk_02a;      /* +$28..+$2A: not known yet */
+    UBYTE rest_encounter_period;      /* +$2B: rest intervals between encounter checks (0 = none) */
+    UBYTE rest_encounter_chance;      /* +$2C: chance in % of an encounter at each check while resting */
+    UBYTE unk_02d, unk_02e, unk_02f, unk_030, unk_031, unk_032, unk_033, unk_034; /* +$2D..+$34: not known yet */
+    UBYTE unk_035, unk_036;              /* +$35..+$36: not known yet */
+    UBYTE encounter_distance;         /* +$37: distance of the encounter (EclApproach decrements it) */
+    UBYTE encounter_distance_start;   /* +$38: starting distance of the encounter (EclSetupMonster) */
+    UBYTE unk_039;                      /* +$39..+$39: not known yet */
+    UBYTE area_style;                 /* +$3A: style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop */
+    UBYTE unk_03b, unk_03c, unk_03d, unk_03e, unk_03f, unk_040, unk_041, unk_042; /* +$3B..+$42: not known yet */
+    UBYTE unk_043, unk_044, unk_045, unk_046, unk_047, unk_048, unk_049, unk_04a; /* +$43..+$4A: not known yet */
+    UBYTE unk_04b, unk_04c, unk_04d, unk_04e, unk_04f, unk_050, unk_051, unk_052; /* +$4B..+$52: not known yet */
+    UBYTE unk_053, unk_054, unk_055, unk_056, unk_057, unk_058, unk_059, unk_05a; /* +$53..+$5A: not known yet */
+    UBYTE unk_05b, unk_05c, unk_05d, unk_05e, unk_05f, unk_060, unk_061, unk_062; /* +$5B..+$62: not known yet */
+    UBYTE unk_063, unk_064, unk_065, unk_066, unk_067, unk_068, unk_069, unk_06a; /* +$63..+$6A: not known yet */
+    UBYTE unk_06b, unk_06c, unk_06d, unk_06e, unk_06f, unk_070, unk_071, unk_072; /* +$6B..+$72: not known yet */
+    UBYTE unk_073, unk_074, unk_075, unk_076, unk_077, unk_078, unk_079, unk_07a; /* +$73..+$7A: not known yet */
+    UBYTE unk_07b, unk_07c, unk_07d, unk_07e, unk_07f, unk_080, unk_081, unk_082; /* +$7B..+$82: not known yet */
+    UBYTE unk_083, unk_084, unk_085, unk_086, unk_087, unk_088, unk_089, unk_08a; /* +$83..+$8A: not known yet */
+    UBYTE unk_08b, unk_08c, unk_08d, unk_08e, unk_08f, unk_090, unk_091, unk_092; /* +$8B..+$92: not known yet */
+    UBYTE unk_093, unk_094, unk_095, unk_096, unk_097, unk_098, unk_099, unk_09a; /* +$93..+$9A: not known yet */
+    UBYTE unk_09b, unk_09c, unk_09d, unk_09e, unk_09f, unk_0a0, unk_0a1, unk_0a2; /* +$9B..+$A2: not known yet */
+    UBYTE unk_0a3, unk_0a4, unk_0a5, unk_0a6, unk_0a7, unk_0a8, unk_0a9, unk_0aa; /* +$A3..+$AA: not known yet */
+    UBYTE unk_0ab, unk_0ac, unk_0ad, unk_0ae, unk_0af, unk_0b0, unk_0b1, unk_0b2; /* +$AB..+$B2: not known yet */
+    UBYTE unk_0b3, unk_0b4, unk_0b5, unk_0b6, unk_0b7, unk_0b8, unk_0b9, unk_0ba; /* +$B3..+$BA: not known yet */
+    UBYTE unk_0bb, unk_0bc, unk_0bd, unk_0be, unk_0bf, unk_0c0, unk_0c1, unk_0c2; /* +$BB..+$C2: not known yet */
+    UBYTE unk_0c3, unk_0c4, unk_0c5;      /* +$C3..+$C5: not known yet */
     UBYTE area_map;                   /* +$C6: id of the loaded area map (LoadAreaMap) */
     UBYTE unk_0c7, unk_0c8, unk_0c9, unk_0ca, unk_0cb, unk_0cc, unk_0cd, unk_0ce; /* +$C7..+$CE: not known yet */
     UBYTE unk_0cf, unk_0d0, unk_0d1, unk_0d2, unk_0d3, unk_0d4, unk_0d5, unk_0d6; /* +$CF..+$D6: not known yet */

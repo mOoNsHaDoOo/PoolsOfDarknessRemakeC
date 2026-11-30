@@ -44,10 +44,10 @@ LONG ImageHeader(UBYTE *p1,WORD p2,LONG p3)
 }
 
 /*
- * FUN_4fe64   [$4fe64, original module m4fe22]
+ * ReadImageSize   [$4fe64, original module m4fe22]
  * called from: DrawImageClipped
  */
-LONG FUN_4fe64(Player *p1,UBYTE *p2,UBYTE *p3)
+LONG ReadImageSize(Player *p1,UBYTE *p2,UBYTE *p3)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
@@ -60,10 +60,10 @@ LONG FUN_4fe64(Player *p1,UBYTE *p2,UBYTE *p3)
 }
 
 /*
- * FUN_4fe9e   [$4fe9e, original module m4fe22]
+ * InvertTileMaskCb   [$4fe9e, original module m4fe22]
  * called from: InitTileLibrary
  */
-LONG FUN_4fe9e(WORD p1,LONG p2,LONG p3)
+LONG InvertTileMaskCb(WORD p1,LONG p2,LONG p3)
 
 {
   InvertImageMask(p1,(UBYTE *)p2);
@@ -71,10 +71,10 @@ LONG FUN_4fe9e(WORD p1,LONG p2,LONG p3)
 }
 
 /*
- * FUN_4feb0   [$4feb0, original module m4fe22]
+ * InvertBytes   [$4feb0, original module m4fe22]
  * called from: InvertImageMask
  */
-void FUN_4feb0(WORD p1,WORD p2,UBYTE *p3,WORD p4)
+void InvertBytes(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 {
   while (0 < p4) {
@@ -87,7 +87,7 @@ void FUN_4feb0(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 /*
  * InvertImageMask   [$4fed6, original module m4fe22]
- * called from: FUN_4fe9e
+ * called from: InvertTileMaskCb
  */
 void InvertImageMask(WORD p1,UBYTE *p2)
 
@@ -106,12 +106,12 @@ void InvertImageMask(WORD p1,UBYTE *p2)
   p3 = (UBYTE *)ImageHeader(p2 + lVar1,p2_00,(LONG)p3_00);
   if (p3 != (UBYTE *)0x0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) == 1) {
-      FUN_4feb0((WORD)((ULONG)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])) >> 0x10),
-                (WORD)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])),p3,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0]);
+      InvertBytes((WORD)((ULONG)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])) >> 0x10),
+                  (WORD)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])),p3,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0]);
     }
     else if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) == 10) {
       p4 = (((WORD *)((UBYTE *)frame_ + 0))[0] - DAT_752aa) * (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6));
-      FUN_4feb0((WORD)((ULONG)(p3 + p4) >> 0x10),(WORD)(p3 + p4),p3,p4);
+      InvertBytes((WORD)((ULONG)(p3 + p4) >> 0x10),(WORD)(p3 + p4),p3,p4);
     }
   }
   return;
@@ -193,7 +193,7 @@ void FUN_500c2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,W
 
 /*
  * DrawPicture   [$5050c, original module m4fe22]
- * called from: DrawPicture, DrawResourcePicture, FUN_50608
+ * called from: DrawPicture, DrawPictureById, DrawResourcePicture
  */
 void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
@@ -229,7 +229,7 @@ void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 /*
  * DrawResourcePicture   [$505e6, original module m4fe22]
- * called from: ClearStatusLine, DrawCharacterFrame, DrawCombatFrame, DrawExploreFrame, DrawFrameDivider, DrawGadgetFrame, DrawIconEditor, DrawOverlandParty ...
+ * called from: ButtonClassProc, ClearMenuLine, ClearStatusLine, DrawCharacterFrame, DrawCombatFrame, DrawExploreFrame, DrawFrameAt, DrawFrameDivider ...
  */
 void DrawResourcePicture(WORD p1,WORD p2,WORD p3,WORD p4)
 
@@ -242,9 +242,9 @@ void DrawResourcePicture(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_50608   [$50608, original module m4fe22]
+ * DrawPictureById   [$50608, original module m4fe22]
  */
-void FUN_50608(WORD p1,WORD p2,WORD p3,WORD p4)
+void DrawPictureById(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE *p3_00;

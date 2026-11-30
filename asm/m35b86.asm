@@ -126,7 +126,7 @@ _LAB_35cec:
 	bne.w	_LAB_35e4e
 	movea.l	a3,a2
 	moveq	#0,d2
-	jsr	_ALV_703ea(a4)                     ; far call -> _FUN_32616
+	jsr	_ALV_703ea(a4)                     ; far call -> _CountPartyContainerItems
 	moveq	#0,d1
 	move.b	58(a3),d1
 	add.w	d1,d0

@@ -7,13 +7,13 @@
 	xdef	_CastSpell
 	xdef	_FindConeTargets
 	xdef	_LoadCombatSprites
-	xref	_FUN_46516
+	xref	_LineInitPoints
 	xref	_ClampToCombatMap
-	xref	_FUN_46588
+	xref	_TraceLineCells
 	xref	_AffectSpellTargets
 	xref	_FUN_46bea
-	xref	_FUN_46bec
-	xref	_FUN_46c60
+	xref	_LoadCombatTileset
+	xref	_FreeCombatIcon
 	xref	_ALV_7013e
 	xref	_ALV_7020a
 	xref	_ALV_7021c
@@ -73,7 +73,7 @@
 	xref	_CastingSpell
 	xref	_SpellHandlers
 	xref	_GameMode
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_75e25
 	xref	_Combatants
 	xref	_DAT_76c50
@@ -183,7 +183,7 @@ _LAB_4623a:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	tst.b	(a3)
 	addq.w	#8,sp
@@ -256,7 +256,7 @@ _LAB_462fe:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_702d6(a4)                     ; far call -> _FUN_2b99a
+	jsr	_ALV_702d6(a4)                     ; far call -> _LoadMissileFrameForDir
 	addq.w	#4,sp
 	bra.w	_LAB_46314
 _LAB_46312:
@@ -457,16 +457,16 @@ _LAB_46500:
 	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
 	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_46510
-	jsr	_ALV_704c8(a4)                     ; far call -> _FUN_38244
+	jsr	_ALV_704c8(a4)                     ; far call -> _ClearMenuLine
 _LAB_46510:
 	movem.l	(sp)+,d2-d7/a2-a3
 	rts
 
-; _FUN_46516 [$46516-$46552] is implemented in C (src/)
+; _LineInitPoints [$46516-$46552] is implemented in C (src/)
 
 ; _ClampToCombatMap [$46552-$46588] is implemented in C (src/)
 
-; _FUN_46588 [$46588-$46614] is implemented in C (src/)
+; _TraceLineCells [$46588-$46614] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FindConeTargets   [$46614]
@@ -490,7 +490,7 @@ _FindConeTargets:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516
+	jsr	_LineInitPoints
 	lea	12(sp),sp
 _LAB_4664a:
 	pea	-28(a5)
@@ -627,7 +627,7 @@ _LAB_46756:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516
+	jsr	_LineInitPoints
 	move.w	#$1e,-(sp)
 	pea	-110(a5)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
@@ -740,13 +740,13 @@ _LAB_46856:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516
+	jsr	_LineInitPoints
 	pea	-29(a5)
 	pea	-28(a5)
 	pea	-111(a5)
 	pea	-112(a5)
 	pea	-110(a5)
-	jsr	_FUN_46588
+	jsr	_TraceLineCells
 	cmpi.b	#2,17(a5)
 	lea	48(sp),sp
 	bls.w	_LAB_4696a
@@ -763,13 +763,13 @@ _LAB_46856:
 	move.b	9(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_46516
+	jsr	_LineInitPoints
 	pea	-29(a5)
 	pea	-28(a5)
 	pea	-111(a5)
 	pea	-112(a5)
 	pea	-110(a5)
-	jsr	_FUN_46588
+	jsr	_TraceLineCells
 	lea	32(sp),sp
 _LAB_4696a:
 	cmpi.b	#$ff,17(a5)
@@ -852,9 +852,9 @@ _LAB_46a36:
 
 ; _FUN_46bea [$46bea-$46bec] is implemented in C (src/)
 
-; _FUN_46bec [$46bec-$46c60] is implemented in C (src/)
+; _LoadCombatTileset [$46bec-$46c60] is implemented in C (src/)
 
-; _FUN_46c60 [$46c60-$46cea] is implemented in C (src/)
+; _FreeCombatIcon [$46c60-$46cea] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _LoadCombatSprites   [$46cea]
@@ -894,7 +894,7 @@ _LAB_46d22:
 	move.b	-1(a2,d0.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7056a(a4)                     ; far call -> _FUN_3d068
+	jsr	_ALV_7056a(a4)                     ; far call -> _UpcaseChar
 	cmpi.b	#$54,d0
 	addq.w	#2,sp
 	bne.w	_LAB_46d56
@@ -1061,7 +1061,7 @@ _LAB_46ee2:
 	jsr	_ALV_70354(a4)                     ; far call -> _FUN_2cad0
 	addq.w	#8,sp
 _LAB_46f0e:
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
+	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
 	movem.l	(sp)+,d2-d3/a2
 	unlk	a5
 	rts

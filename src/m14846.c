@@ -38,7 +38,7 @@ void CombatQuick(Player *p1)
 
 /*
  * SetCombatMapTile   [$14880, original module m14846]
- * called from: FUN_14a1a, FUN_14ad6, FUN_14b62, FUN_14d4e
+ * called from: CombatBlockFloorAndWest, CombatBlockNorthEast, CombatBlockNorthMiddle, CombatBlockNorthWest
  */
 void SetCombatMapTile(WORD p1,WORD p2,WORD p3)
 
@@ -56,7 +56,7 @@ void SetCombatMapTile(WORD p1,WORD p2,WORD p3)
 
 /*
  * OutsideArea   [$1490e, original module m14846]
- * called from: FUN_14994
+ * called from: CombatWallBetween
  */
 BYTE OutsideArea(WORD p1,WORD p2,WORD p3)
 
@@ -90,10 +90,10 @@ BYTE OutsideArea(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_14994   [$14994, original module m14846]
- * called from: BuildCombatMap, FUN_14b62, FUN_14d4e, FUN_15ad0
+ * CombatWallBetween   [$14994, original module m14846]
+ * called from: BuildCombatMap, CombatBlockNorthEast, CombatBlockNorthWest, PlaceCombatantInSpiral
  */
-BYTE FUN_14994(WORD p1,WORD p2,WORD p3)
+BYTE CombatWallBetween(WORD p1,WORD p2,WORD p3)
 
 {
   UBYTE bVar1;
@@ -107,10 +107,10 @@ BYTE FUN_14994(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_14a1a   [$14a1a, original module m14846]
+ * CombatBlockFloorAndWest   [$14a1a, original module m14846]
  * called from: BuildCombatMap
  */
-void FUN_14a1a(void)
+void CombatBlockFloorAndWest(void)
 
 {
   UWORD uVar1;
@@ -136,10 +136,10 @@ void FUN_14a1a(void)
 }
 
 /*
- * FUN_14ad6   [$14ad6, original module m14846]
+ * CombatBlockNorthMiddle   [$14ad6, original module m14846]
  * called from: BuildCombatMap
  */
-void FUN_14ad6(void)
+void CombatBlockNorthMiddle(void)
 
 {
   if (DAT_75f27 == 1) {
@@ -172,24 +172,24 @@ void BuildCombatMap(void)
     for (DAT_75f1e = -6; DAT_75f1e < 7; DAT_75f1e++) {
       (*(BYTE *)((UBYTE *)frame_ + 3)) = DAT_75f1e + PartyX;
       (*(BYTE *)((UBYTE *)frame_ + 2)) = DAT_75f1f + PartyY;
-      DAT_75f26 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),6);
-      DAT_75f27 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),0);
-      DAT_75f28 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),2);
-      DAT_75f29 = FUN_14994((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),4);
-      FUN_14a1a();
-      FUN_14ad6();
-      FUN_14b62(&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
-      FUN_14d4e(&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+      DAT_75f26 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),6);
+      DAT_75f27 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),0);
+      DAT_75f28 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),2);
+      DAT_75f29 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),4);
+      CombatBlockFloorAndWest();
+      CombatBlockNorthMiddle();
+      CombatBlockNorthWest(&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+      CombatBlockNorthEast(&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
     }
   }
   return;
 }
 
 /*
- * FUN_15058   [$15058, original module m14846]
- * called from: FUN_15128
+ * PlaceWildStripCrossing   [$15058, original module m14846]
+ * called from: PlaceWildStrip
  */
-void FUN_15058(WORD p1,WORD p2,UBYTE *p3)
+void PlaceWildStripCrossing(WORD p1,WORD p2,UBYTE *p3)
 
 {
   WORD sVar1;
@@ -213,10 +213,10 @@ void FUN_15058(WORD p1,WORD p2,UBYTE *p3)
 }
 
 /*
- * FUN_152ce   [$152ce, original module m14846]
+ * PlaceWildTallObjects   [$152ce, original module m14846]
  * called from: GenerateWildernessMap
  */
-void FUN_152ce(void)
+void PlaceWildTallObjects(void)
 
 {
   UBYTE bVar2;
@@ -277,10 +277,10 @@ void FUN_152ce(void)
 }
 
 /*
- * FUN_15468   [$15468, original module m14846]
+ * DecorateWildGround   [$15468, original module m14846]
  * called from: GenerateWildernessMap
  */
-void FUN_15468(void)
+void DecorateWildGround(void)
 
 {
   UBYTE bVar1;
@@ -319,19 +319,19 @@ void FUN_15468(void)
           [(ULONG)*(UBYTE *)(Combatants + 9 + (LONG)(WORD)cVar3 + (LONG)(WORD)cVar4 * 0x32) * 4] ==
           '%') {
         if ((-0x1f < iVar2) && (iVar2 < 10)) {
-          FUN_15624((WORD)cVar3,(WORD)cVar4,0,0,0,0x1e,0xf);
+          PlaceWildGroundTile((WORD)cVar3,(WORD)cVar4,0,0,0,0x1e,0xf);
         }
         if ((9 < iVar2) && (iVar2 < 0x1e)) {
-          FUN_15624((WORD)cVar3,(WORD)cVar4,0,1,5,0x14,10);
+          PlaceWildGroundTile((WORD)cVar3,(WORD)cVar4,0,1,5,0x14,10);
         }
         if ((0x1d < iVar2) && (iVar2 < 0x46)) {
-          FUN_15624((WORD)cVar3,(WORD)cVar4,0,2,5,10,5);
+          PlaceWildGroundTile((WORD)cVar3,(WORD)cVar4,0,2,5,10,5);
         }
         if ((0x45 < iVar2) && (iVar2 < 0x5a)) {
-          FUN_15624((WORD)cVar3,(WORD)cVar4,10,2,10,10,1);
+          PlaceWildGroundTile((WORD)cVar3,(WORD)cVar4,10,2,10,10,1);
         }
         if ((0x59 < iVar2) && (iVar2 < 0x6f)) {
-          FUN_15624((WORD)cVar3,(WORD)cVar4,0xf,5,0xf,10,1);
+          PlaceWildGroundTile((WORD)cVar3,(WORD)cVar4,0xf,5,0xf,10,1);
         }
       }
     }
@@ -340,10 +340,10 @@ void FUN_15468(void)
 }
 
 /*
- * FUN_15624   [$15624, original module m14846]
- * called from: FUN_15468
+ * PlaceWildGroundTile   [$15624, original module m14846]
+ * called from: DecorateWildGround
  */
-void FUN_15624(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
+void PlaceWildGroundTile(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 
 {
   UWORD uVar1;
@@ -393,9 +393,9 @@ void GenerateWildernessMap(void)
 {
   SetMem((UBYTE *)(Combatants + 9),0x4e2,0x45);
   DAT_75f2a = GameVars->unk_1a2;
-  FUN_15128();
-  FUN_152ce();
-  FUN_15468();
+  PlaceWildStrip();
+  PlaceWildTallObjects();
+  DecorateWildGround();
   return;
 }
 
@@ -409,16 +409,16 @@ void LoadCombatBackdrop(void)
   UBYTE bVar1;
   
   if (GameVars->unk_022 == 0) {
-    if ((GameVars->unk_03a == 1) || (GameVars->unk_03a == 2)) {
-      bVar1 = GameVars->unk_03a;
+    if ((GameVars->area_style == 1) || (GameVars->area_style == 2)) {
+      bVar1 = GameVars->area_style;
     }
     else {
       bVar1 = 0;
     }
-    FUN_46bec("WildCom1",(UWORD)bVar1,0);
+    LoadCombatTileset("WildCom1",(UWORD)bVar1,0);
   }
   else {
-    FUN_46bec("DungCom1",DAT_75f2c,0);
+    LoadCombatTileset("DungCom1",DAT_75f2c,0);
   }
   *(UBYTE *)(Combatants + 6) = 0;
   *(UBYTE *)(Combatants + 7) = 1;

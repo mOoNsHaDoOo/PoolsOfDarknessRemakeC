@@ -11,7 +11,7 @@ extern volatile ULONG LibSignatures;
 
 /*
  * GlibReadItem   [$52abe, original module m52abe]
- * called from: FUN_2c020
+ * called from: ReadPictureBlock
  */
 BYTE GlibReadItem(WORD p1,LONG p2,WORD p3,WORD p4,LONG p5)
 

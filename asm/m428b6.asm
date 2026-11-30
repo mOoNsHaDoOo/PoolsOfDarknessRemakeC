@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellFear   [$428b6]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellFear:

@@ -61,7 +61,7 @@
 
 ;----------------------------------------------------------------------
 ; _GetTicks   [$54424]
-; called from: $709fe, _Beep, _EditCharacterName, _ErrorBuzz, _FUN_2d524, _FUN_34060, _FUN_3406a, _FadePalette ...
+; called from: $709fe, _Beep, _EditCharacterName, _ErrorBuzz, _FadePalette, _GadgetHandler1, _GetTimeoutClock, _InputString ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetTicks:

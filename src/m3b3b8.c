@@ -29,7 +29,7 @@ void DrawModifyField(WORD p1,WORD p2)
         PrintAt(1,1,10,0,(LONG)CurrentPlayer->name);
       }
       else {
-        FUN_2d0e4(1,1,0,0x10);
+        PrintSpacesAt(1,1,0,0x10);
         PrintAt(1,1,0xf,0,(LONG)CurrentPlayer->name);
       }
       break;
@@ -42,7 +42,7 @@ void DrawModifyField(WORD p1,WORD p2)
 
 /*
  * ForgetMageSpells   [$3b484, original module m3b3b8]
- * called from: FUN_3a02c
+ * called from: CommitModifyCharacter
  */
 void ForgetMageSpells(void)
 

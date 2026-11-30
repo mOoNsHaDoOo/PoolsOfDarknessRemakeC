@@ -37,7 +37,7 @@ void CloudCoughing(Player *p1)
     p1->turn->can_cast = 0;
     RecalcStats(p1);
     p1->armor_class -= 2;
-    p1->unk_188 -= 2;
+    p1->armor_class_rear -= 2;
     if (p1 == CurrentPlayer) {
       ShowCombatantPanel(p1);
     }

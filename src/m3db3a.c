@@ -10,12 +10,12 @@ extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71da6;
 extern volatile UBYTE DAT_74ff0;
 extern volatile BYTE DAT_75b43;
-extern volatile BYTE DAT_75e23;
 extern volatile BYTE DAT_76951;
 extern volatile BYTE DAT_77a0b;
 extern volatile ULONG DAT_77a0c;
 extern volatile BYTE DAT_77a10;
 extern volatile BYTE DAT_77b22;
+extern volatile BYTE DemoMode;
 extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
 extern Item * volatile TreasureItems;
@@ -30,8 +30,8 @@ void ShowBigPic(void)
   if (DAT_76951 == -1) {
     LoadBigPic((UWORD)DAT_74ff0);
   }
-  FUN_4e05c();
-  FUN_2c4f8(1,1,1,BigPicture);
+  DrawPictureFrame();
+  DrawPictureFrameAtCell(1,1,1,BigPicture);
   SetCurrentPicture(BigPicture);
   return;
 }
@@ -134,7 +134,7 @@ void CheckCombatOutcome(void)
   }
   DAT_77a0b = '\0';
   pPVar5 = PartyList;
-  if (DAT_75e23 == '\0') {
+  if (DemoMode == '\0') {
     while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
       if ((((pPVar5->status == 3) || ((pPVar5->status == 1 || (pPVar5->status == 0)))) &&
           (pPVar5->combat_side == 0)) && ((pPVar5->control & 0x80) == 0)) {

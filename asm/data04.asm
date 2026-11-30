@@ -46,13 +46,13 @@
 	xdef	_ALV_706f6
 	xdef	_ALV_706fc
 	xref	_IsOdd
-	xref	_FUN_3d4ca
+	xref	_CopyBytes
 	xref	_Random
 	xref	_PollKey
 	xref	_HighByte
 	xref	_LowByte
-	xref	_FUN_3d516
-	xref	_FUN_3d524
+	xref	_SetProgramArgs
+	xref	_GetProgramArg
 	xref	_FormatText
 	xref	_StringGreater
 	xref	_StringLess
@@ -73,44 +73,44 @@
 	xref	_PlaySound
 	xref	_LoadMusicData
 	xref	_LoadSounds
-	xref	_FUN_3fcf4
-	xref	_FUN_3fd10
-	xref	_FUN_3fd28
+	xref	_UnloadMusicModule
+	xref	_ToggleSound
+	xref	_ToggleMusic
 	xref	_RemoveCurse
 	xref	_ItemHoldsSpells
 	xref	_RemoveItemSpell
 	xref	_CastSpellMessage
-	xref	_FUN_44d32
+	xref	_InitSpellHandlers
 	xref	_SpellListMenu
 	xref	_BuildSpellList
 	xref	_SpellRange
 	xref	_ChooseSpellTargets
 	xref	_CastSpell
-	xref	_FUN_46bec
-	xref	_FUN_46c60
+	xref	_LoadCombatTileset
+	xref	_FreeCombatIcon
 	xref	_LoadCombatSprites
 	xref	_DrawCombatIcon
-	xref	_FUN_47076
+	xref	_FreeCombatTileset
 	xref	_FreeMapIconSets
 	xref	_FUN_4890a
-	xref	_FUN_4890c
-	xref	_FUN_48914
+	xref	_SetDemoAborted
+	xref	_IsDemoAborted
 	xref	_ClearMem
 	xref	_QuitGame
-	xref	_FUN_48946
-	xref	_FUN_489ce
+	xref	_ReadGameKey
+	xref	_FlushKeys
 	xref	_FlushKeyboard
 	xref	_NewItem
 	xref	_FreeItem
-	xref	_FUN_48a24
+	xref	_ResetCombatants
 	xref	_ShapeCell
-	xref	_FUN_48b02
+	xref	_SelectCombatTileset
 
 	section	__MERGED,data
 _ALV_705a0:
 	jmp	_IsOdd
 _ALV_705a6:
-	jmp	_FUN_3d4ca
+	jmp	_CopyBytes
 _ALV_705ac:
 	jmp	_Random
 _ALV_705b2:
@@ -120,9 +120,9 @@ _ALV_705b8:
 _ALV_705be:
 	jmp	_LowByte
 _ALV_705c4:
-	jmp	_FUN_3d516
+	jmp	_SetProgramArgs
 _ALV_705ca:
-	jmp	_FUN_3d524
+	jmp	_GetProgramArg
 _ALV_705d0:
 	jmp	_FormatText
 _ALV_705d6:
@@ -164,11 +164,11 @@ _ALV_7063c:
 _ALV_70642:
 	jmp	_LoadSounds
 _ALV_70648:
-	jmp	_FUN_3fcf4
+	jmp	_UnloadMusicModule
 _ALV_7064e:
-	jmp	_FUN_3fd10
+	jmp	_ToggleSound
 _ALV_70654:
-	jmp	_FUN_3fd28
+	jmp	_ToggleMusic
 _ALV_7065a:
 	jmp	_RemoveCurse
 _ALV_70660:
@@ -178,7 +178,7 @@ _ALV_70666:
 _ALV_7066c:
 	jmp	_CastSpellMessage
 _ALV_70672:
-	jmp	_FUN_44d32
+	jmp	_InitSpellHandlers
 _ALV_70678:
 	jmp	_SpellListMenu
 _ALV_7067e:
@@ -190,31 +190,31 @@ _ALV_7068a:
 _ALV_70690:
 	jmp	_CastSpell
 _ALV_70696:
-	jmp	_FUN_46bec
+	jmp	_LoadCombatTileset
 _ALV_7069c:
-	jmp	_FUN_46c60
+	jmp	_FreeCombatIcon
 _ALV_706a2:
 	jmp	_LoadCombatSprites
 _ALV_706a8:
 	jmp	_DrawCombatIcon
 _ALV_706ae:
-	jmp	_FUN_47076
+	jmp	_FreeCombatTileset
 _ALV_706b4:
 	jmp	_FreeMapIconSets
 _ALV_706ba:
 	jmp	_FUN_4890a
 _ALV_706c0:
-	jmp	_FUN_4890c
+	jmp	_SetDemoAborted
 _ALV_706c6:
-	jmp	_FUN_48914
+	jmp	_IsDemoAborted
 _ALV_706cc:
 	jmp	_ClearMem
 _ALV_706d2:
 	jmp	_QuitGame
 _ALV_706d8:
-	jmp	_FUN_48946
+	jmp	_ReadGameKey
 _ALV_706de:
-	jmp	_FUN_489ce
+	jmp	_FlushKeys
 _ALV_706e4:
 	jmp	_FlushKeyboard
 _ALV_706ea:
@@ -222,10 +222,10 @@ _ALV_706ea:
 _ALV_706f0:
 	jmp	_FreeItem
 _ALV_706f6:
-	jmp	_FUN_48a24
+	jmp	_ResetCombatants
 _ALV_706fc:
 	jmp	_ShapeCell
 _ALV_70702:
-	jmp	_FUN_48b02
+	jmp	_SelectCombatTileset
 
 	end

@@ -9,7 +9,6 @@ extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_7347a;
 extern Player * volatile DAT_74e14;
-extern volatile BYTE DAT_74e19;
 extern UBYTE DAT_75b2b;
 extern volatile UBYTE DAT_75b41;
 extern volatile UBYTE DAT_76ad4;
@@ -20,12 +19,13 @@ extern UBYTE DAT_76f96;
 extern volatile BYTE DAT_772b6;
 extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
-extern volatile WORD DAT_772c6;
-extern volatile WORD DAT_772c8;
-extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_7743c;
 extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77a0a;
+extern volatile WORD EclEntryAfterStep;
+extern volatile WORD EclEntryStart;
+extern volatile WORD EclEntryStep;
+extern volatile BYTE EclNewProgram;
 extern volatile UBYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile BYTE GameMode;
@@ -225,36 +225,36 @@ void EclDispatch(void)
 }
 
 /*
- * FUN_30118   [$30118, original module m2fdfa]
- * called from: AdventureLoop, FUN_30118
+ * EnterArea   [$30118, original module m2fdfa]
+ * called from: AdventureLoop, EnterArea
  */
-void FUN_30118(void)
+void EnterArea(void)
 
 {
   do {
     UnloadPicFile();
     strcpy((LONG)&DAT_75b2b,(LONG)LAB_301e2);
     DAT_75b41 = 0xff;
-    DAT_74e19 = '\0';
+    EclNewProgram = '\0';
     SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
     GameVars->left_area = 0;
     DAT_74e14 = CurrentPlayer;
-    RunEcl(DAT_772ce);
-    if (DAT_74e19 == '\0') {
+    RunEcl(EclEntryStart);
+    if (EclNewProgram == '\0') {
       GameVars->unk_016 = DAT_77a0a;
     }
-    if (DAT_74e19 == '\0') {
+    if (EclNewProgram == '\0') {
       if (((DAT_7743c != 4) || (GameMode == 4)) || (GameMode == 4)) {
         RedrawView();
       }
-      DAT_74e19 = '\0';
-      RunEcl(DAT_772c6);
-      if ((DAT_74e19 == '\0') && (RunEcl(DAT_772c8), DAT_74e19 == '\0')) {
+      EclNewProgram = '\0';
+      RunEcl(EclEntryStep);
+      if ((EclNewProgram == '\0') && (RunEcl(EclEntryAfterStep), EclNewProgram == '\0')) {
         CurrentPlayer = DAT_74e14;
         ShowPartyList(DAT_74e14);
       }
     }
-  } while (DAT_74e19 != '\0');
+  } while (EclNewProgram != '\0');
   DAT_7743c = GameMode;
   return;
 }

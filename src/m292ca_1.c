@@ -67,15 +67,15 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
         SetDrawMode(2);
         sVar8 = 0xc;
         sVar6 = 0xc;
-        sVar7 = FUN_29e3e((WORD)cVar3);
-        sVar9 = FUN_29e32((WORD)cVar1);
+        sVar7 = MissileCellToColumn((WORD)cVar3);
+        sVar9 = MissileCellToRow((WORD)cVar1);
         SaveScreenArea(sVar9,sVar7,sVar6,sVar8);
-        FUN_29e4a((WORD)cVar3,(WORD)cVar1,uVar2 + 0x95,5,DAT_77942);
+        DrawMissileFrame((WORD)cVar3,(WORD)cVar1,uVar2 + 0x95,5,DAT_77942);
         WaitMillis(0x46);
         sVar8 = 0xc;
         sVar6 = 0xc;
-        sVar7 = FUN_29e3e((WORD)cVar3);
-        sVar9 = FUN_29e32((WORD)cVar1);
+        sVar7 = MissileCellToColumn((WORD)cVar3);
+        sVar9 = MissileCellToRow((WORD)cVar1);
         RestoreScreenArea(sVar9,sVar7,sVar6,sVar8);
         SetDrawMode(0);
       }

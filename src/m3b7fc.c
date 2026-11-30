@@ -21,7 +21,7 @@ void GiveMoney(UBYTE *p1,UBYTE *p2,LONG p3,WORD p4)
   if ((LONG)(ULONG)uVar1 < (LONG)(p3 + (ULONG)*(UWORD *)(*(LONG *)p2 + 0x56))) {
     ShowStatus((LONG)LAB_3b898 /* "Overloaded" */);
     WaitShort();
-    FUN_489ce();
+    FlushKeys();
   }
   else {
     p2_00 = (WORD)p3;

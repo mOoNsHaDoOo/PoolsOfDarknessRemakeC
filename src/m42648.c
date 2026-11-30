@@ -12,7 +12,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellEntangle   [$42648, original module m42648]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellEntangle(void)
 

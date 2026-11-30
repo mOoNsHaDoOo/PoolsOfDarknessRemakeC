@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_74990
+	xdef	_PartyOrderMoving
 	xdef	_DAT_74992
 	xdef	_DAT_74994
 	xdef	_DAT_74996
@@ -20,20 +20,20 @@
 	xdef	_DAT_749ac
 	xdef	_DAT_749ae
 	xdef	_DAT_749b0
-	xdef	_DAT_749b2
+	xdef	_IconEditorMode
 	xdef	_DAT_749b4
 	xdef	_DAT_749b6
 	xdef	_DAT_749b8
 	xdef	_DAT_749ba
 	xdef	_DAT_749bc
 	xdef	_DAT_749be
-	xdef	_DAT_749c0
+	xdef	_ModifyingNewCharacter
 	xdef	_DAT_749c2
 	xdef	_DAT_749c6
 	xdef	_DAT_749ca
 	xdef	_DAT_749cc
 	xdef	_DAT_749ce
-	xdef	_DAT_749d0
+	xdef	_SaveDiskPath
 	xdef	_DAT_74a20
 	xdef	_DAT_74a22
 	xdef	_DAT_74a24
@@ -49,15 +49,15 @@
 	xdef	_DAT_74d84
 	xdef	_DAT_74d86
 	xdef	_PictureSlots
-	xdef	_DAT_74de8
+	xdef	_InputAccepted
 	xdef	_DAT_74dea
 	xdef	_DAT_74deb
-	xdef	_DAT_74e12
+	xdef	_LoadGameRequested
 	xdef	_DAT_74e14
 	xdef	_DAT_74e18
-	xdef	_DAT_74e19
+	xdef	_EclNewProgram
 	xdef	_EclStop
-	xdef	_DAT_74e1c
+	xdef	_LastClickTicks
 	xdef	_DAT_74e20
 	xdef	_DAT_74e24
 	xdef	_DAT_74e28
@@ -73,37 +73,37 @@
 	xdef	_DAT_74f2c
 	xdef	_DAT_74f2e
 	xdef	_DAT_74f2f
-	xdef	_DAT_74f30
+	xdef	_PrevButtonClassProc
 	xdef	_DAT_74f34
 	xdef	_DAT_74f85
 	xdef	_DAT_74f86
 	xdef	_DAT_74f88
 	xdef	_DAT_74f8a
-	xdef	_DAT_74f8e
+	xdef	_MenuWordCountVar
 	xdef	_DAT_74f90
 	xdef	_DAT_74f91
 	xdef	_DAT_74f92
-	xdef	_DAT_74f94
-	xdef	_DAT_74f98
-	xdef	_DAT_74f9a
+	xdef	_FormatTextPtr
+	xdef	_ProgramArgCount
+	xdef	_ProgramArgv
 	xdef	_DAT_74f9e
 	xdef	_DAT_74ff0
 	xdef	_DAT_74ff2
-	xdef	_DAT_74ff4
+	xdef	_MusicOnFlag
 	xdef	_DAT_74ff5
 	xdef	_DAT_74ff6
-	xdef	_DAT_74ff7
+	xdef	_MusicModuleLoaded
 	xdef	_DAT_74ff8
 	xdef	_DAT_74ffc
 	xdef	_DAT_75022
 	xdef	_DAT_75023
-	xdef	_DAT_7502a
-	xdef	_DAT_7502c
+	xdef	_DemoAbortedFlag
+	xdef	_VaultItemCountVar
 	xdef	_DAT_7502e
 	xdef	_DAT_75032
-	xdef	_DAT_75034
-	xdef	_DAT_75036
-	xdef	_DAT_75038
+	xdef	_PrintColour
+	xdef	_PrintX
+	xdef	_PrintY
 	xdef	_DAT_7503a
 	xdef	_DAT_7503e
 	xdef	_DAT_75088
@@ -113,7 +113,7 @@
 	xdef	_DAT_75098
 	xdef	_DAT_7509c
 	xdef	_DAT_7509d
-	xdef	_DAT_7509e
+	xdef	_DiskPromptHook
 	xdef	_DAT_750a2
 	xdef	_DAT_750a3
 	xdef	_DAT_750a4
@@ -126,7 +126,7 @@
 	xdef	_DAT_752ae
 
 	section	__MERGED,bss
-_DAT_74990:
+_PartyOrderMoving:
 	ds.b	2
 _DAT_74992:
 	ds.b	2
@@ -158,7 +158,7 @@ _DAT_749ae:
 	ds.b	2
 _DAT_749b0:
 	ds.b	2
-_DAT_749b2:
+_IconEditorMode:
 	ds.b	2
 _DAT_749b4:
 	ds.b	2
@@ -172,7 +172,7 @@ _DAT_749bc:
 	ds.b	2
 _DAT_749be:
 	ds.b	2
-_DAT_749c0:
+_ModifyingNewCharacter:
 	ds.b	2
 _DAT_749c2:
 	ds.b	4
@@ -184,7 +184,7 @@ _DAT_749cc:
 	ds.b	2
 _DAT_749ce:
 	ds.b	2
-_DAT_749d0:
+_SaveDiskPath:
 	ds.b	80
 _DAT_74a20:
 	ds.b	2
@@ -216,23 +216,23 @@ _DAT_74d86:
 	ds.b	2
 _PictureSlots:
 	ds.b	96
-_DAT_74de8:
+_InputAccepted:
 	ds.b	2
 _DAT_74dea:
 	ds.b	1
 _DAT_74deb:
 	ds.b	39
-_DAT_74e12:
+_LoadGameRequested:
 	ds.b	2
 _DAT_74e14:
 	ds.b	4
 _DAT_74e18:
 	ds.b	1
-_DAT_74e19:
+_EclNewProgram:
 	ds.b	1
 _EclStop:
 	ds.b	2
-_DAT_74e1c:
+_LastClickTicks:
 	ds.b	4
 _DAT_74e20:
 	ds.b	4
@@ -264,7 +264,7 @@ _DAT_74f2e:
 	ds.b	1
 _DAT_74f2f:
 	ds.b	1
-_DAT_74f30:
+_PrevButtonClassProc:
 	ds.b	4
 _DAT_74f34:
 	ds.b	81
@@ -276,7 +276,7 @@ _DAT_74f88:
 	ds.b	2
 _DAT_74f8a:
 	ds.b	4
-_DAT_74f8e:
+_MenuWordCountVar:
 	ds.b	2
 _DAT_74f90:
 	ds.b	1
@@ -284,11 +284,11 @@ _DAT_74f91:
 	ds.b	1
 _DAT_74f92:
 	ds.b	2
-_DAT_74f94:
+_FormatTextPtr:
 	ds.b	4
-_DAT_74f98:
+_ProgramArgCount:
 	ds.b	2
-_DAT_74f9a:
+_ProgramArgv:
 	ds.b	4
 _DAT_74f9e:
 	ds.b	82
@@ -296,13 +296,13 @@ _DAT_74ff0:
 	ds.b	2
 _DAT_74ff2:
 	ds.b	2
-_DAT_74ff4:
+_MusicOnFlag:
 	ds.b	1
 _DAT_74ff5:
 	ds.b	1
 _DAT_74ff6:
 	ds.b	1
-_DAT_74ff7:
+_MusicModuleLoaded:
 	ds.b	1
 _DAT_74ff8:
 	ds.b	4
@@ -312,19 +312,19 @@ _DAT_75022:
 	ds.b	1
 _DAT_75023:
 	ds.b	7
-_DAT_7502a:
+_DemoAbortedFlag:
 	ds.b	2
-_DAT_7502c:
+_VaultItemCountVar:
 	ds.b	2
 _DAT_7502e:
 	ds.b	4
 _DAT_75032:
 	ds.b	2
-_DAT_75034:
+_PrintColour:
 	ds.b	2
-_DAT_75036:
+_PrintX:
 	ds.b	2
-_DAT_75038:
+_PrintY:
 	ds.b	2
 _DAT_7503a:
 	ds.b	4
@@ -344,7 +344,7 @@ _DAT_7509c:
 	ds.b	1
 _DAT_7509d:
 	ds.b	1
-_DAT_7509e:
+_DiskPromptHook:
 	ds.b	4
 _DAT_750a2:
 	ds.b	1

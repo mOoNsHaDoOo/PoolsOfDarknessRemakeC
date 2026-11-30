@@ -17,7 +17,7 @@ extern volatile UBYTE SoundOn;
 
 /*
  * CloseAudio   [$571ca, original module m5709c]
- * called from: CloseSound, FUN_3fa6c
+ * called from: CloseSound, PlayModuleSong
  */
 void CloseAudio(void)
 
@@ -111,7 +111,7 @@ void SoundNote(WORD p1,WORD p2,WORD p3)
 
 /*
  * ErrorBuzz   [$574ba, original module m5709c]
- * called from: FUN_3fa6c, ShowError, WaitGadgetEvent
+ * called from: PlayModuleSong, ShowError, WaitGadgetEvent
  */
 void ErrorBuzz(void)
 

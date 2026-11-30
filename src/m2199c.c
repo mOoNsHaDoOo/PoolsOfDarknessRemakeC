@@ -13,7 +13,6 @@ extern volatile UBYTE DAT_76ea2;
 extern volatile BYTE DAT_772b6;
 extern volatile BYTE DAT_772b7;
 extern volatile UBYTE DAT_772b8;
-extern volatile UBYTE DAT_772ba;
 extern volatile UWORD DAT_772d2;
 extern volatile BYTE DAT_7743a;
 extern volatile BYTE DAT_7743b;
@@ -22,6 +21,7 @@ extern volatile UBYTE DAT_775a1;
 extern volatile UWORD DAT_775a2;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_21c42;
+extern volatile UBYTE NextMonsterIconSlot;
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
@@ -80,16 +80,16 @@ void FUN_21a2a(void)
   
   (*(Player * *)((UBYTE *)frame_ + 10)) = CurrentPlayer;
   (*(Player * *)((UBYTE *)frame_ + 18)) = (Player *)0x0;
-  LoadMonster((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)GameVars->unk_03a * 2],(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),
+  LoadMonster((UWORD)(UBYTE)(&DAT_70e49)[(ULONG)GameVars->area_style * 2],(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 14)),
               (UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(ULONG * *)((UBYTE *)frame_ + 2)));
   puVar6 = (*(ULONG * *)((UBYTE *)frame_ + 6));
   puVar5 = (*(ULONG * *)((UBYTE *)frame_ + 2));
   (*(Player * *)((UBYTE *)frame_ + 14))->status = 9;
   (*(Player * *)((UBYTE *)frame_ + 14))->control = (*(Player * *)((UBYTE *)frame_ + 14))->control | 0x32;
   pPVar15 = PartyList;
-  (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)GameVars->unk_03a * 2];
-  LoadCombatSprites(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)DAT_772ba);
-  (*(Player * *)((UBYTE *)frame_ + 14))->icon_slot = DAT_772ba;
+  (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)GameVars->area_style * 2];
+  LoadCombatSprites(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)NextMonsterIconSlot);
+  (*(Player * *)((UBYTE *)frame_ + 14))->icon_slot = NextMonsterIconSlot;
   for (; pPVar15->next != (Player *)0x0; pPVar15 = pPVar15->next) {
   }
   pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 14));
@@ -178,7 +178,7 @@ void FUN_21a2a(void)
     }
     (*(ULONG * *)((UBYTE *)frame_ + 2)) = puVar5;
   }
-  DAT_772ba++;
+  NextMonsterIconSlot++;
   CurrentPlayer = (*(Player * *)((UBYTE *)frame_ + 10));
   return;
 }

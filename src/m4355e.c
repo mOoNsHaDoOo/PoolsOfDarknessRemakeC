@@ -10,7 +10,7 @@ extern __far BYTE LAB_4357c[];
 
 /*
  * SpellGlobeOfInvulnerability   [$4355e, original module m4355e]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellGlobeOfInvulnerability(void)
 

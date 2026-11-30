@@ -6,8 +6,8 @@
 
 	xdef	_EclArithmetic
 	xdef	_EclLoadMonster
-	xref	_FUN_2ddc0
-	xref	_FUN_2ddc8
+	xref	_SetLoadGameRequested
+	xref	_IsLoadGameRequested
 	xref	_EclExit
 	xref	_EclGoto
 	xref	_EclGosub
@@ -32,18 +32,18 @@
 	xref	_DAT_76ead
 	xref	_DAT_76eee
 	xref	_DAT_76f2f
-	xref	_DAT_772ba
+	xref	_NextMonsterIconSlot
 	xref	_DAT_772d2
 	xref	_EclOpcode
 	xref	_DAT_775a1
 	xref	_DAT_775a2
-	xref	_DAT_779cc
+	xref	_MonstersLoaded
 
 	section	text,code
 
-; _FUN_2ddc0 [$2ddc0-$2ddc8] is implemented in C (src/)
+; _SetLoadGameRequested [$2ddc0-$2ddc8] is implemented in C (src/)
 
-; _FUN_2ddc8 [$2ddc8-$2ddd0] is implemented in C (src/)
+; _IsLoadGameRequested [$2ddc8-$2ddd0] is implemented in C (src/)
 
 ; _EclExit [$2ddd0-$2de40] is implemented in C (src/)
 
@@ -240,7 +240,7 @@ _LAB_2e26e:
 	move.b	d0,-1(a5)
 	movea.l	_PartyList(a4),a2
 	moveq	#0,d0
-	move.b	_DAT_772ba(a4),d0
+	move.b	_NextMonsterIconSlot(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	-1(a5),d0
@@ -248,7 +248,7 @@ _LAB_2e26e:
 	pea	_LAB_2e41a(pc)
 	jsr	_ALV_706a2(a4)                     ; far call -> _LoadCombatSprites
 	movea.l	-10(a5),a0
-	move.b	_DAT_772ba(a4),189(a0)
+	move.b	_NextMonsterIconSlot(a4),189(a0)
 	lea	10(sp),sp
 _LAB_2e2a4:
 	tst.l	(a2)
@@ -370,8 +370,8 @@ _LAB_2e3fa:
 	move.l	d6,-22(a5)
 	bra.w	_LAB_2e2ba
 _LAB_2e402:
-	addq.b	#1,_DAT_772ba(a4)
-	move.b	#1,_DAT_779cc(a4)
+	addq.b	#1,_NextMonsterIconSlot(a4)
+	move.b	#1,_MonstersLoaded(a4)
 	move.l	-14(a5),_CurrentPlayer(a4)
 _LAB_2e412:
 	movem.l	(sp)+,d2-d7/a2-a3

@@ -10,7 +10,7 @@ extern __far BYTE LAB_42e0e[];
 
 /*
  * ScrollOfProtection   [$42df0, original module m42c7c]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void ScrollOfProtection(void)
 

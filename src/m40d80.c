@@ -16,7 +16,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellSnakeCharm   [$40d80, original module m40d80]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellSnakeCharm(void)
 

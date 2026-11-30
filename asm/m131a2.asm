@@ -13,7 +13,7 @@
 	xref	_RestNaturalHealing
 	xref	_MemorizeNextSpell
 	xref	_ScribeNextScroll
-	xref	_FUN_13234
+	xref	_RestHourlyStudyTick
 	xref	_ALV_70126
 	xref	_ALV_70228
 	xref	_ALV_7036c
@@ -104,7 +104,7 @@ _LAB_1322c:
 	unlk	a5
 	rts
 
-; _FUN_13234 [$13234-$132b2] is implemented in C (src/)
+; _RestHourlyStudyTick [$13234-$132b2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AskStopResting   [$132b2]
@@ -217,7 +217,7 @@ _LAB_133aa:
 	jsr	_RestNaturalHealing
 	jsr	_RestStudyTick(pc)
 	pea	-1(a5)
-	jsr	_FUN_13234
+	jsr	_RestHourlyStudyTick
 	movea.l	_GameVars(a4),a0
 	tst.b	43(a0)
 	lea	10(sp),sp

@@ -9,7 +9,7 @@
 	xdef	_DrawGadgetFrame
 	xdef	_GadgetDefaultHandler
 	xdef	_GadgetHandler1
-	xref	_FUN_56ed0
+	xref	_InputMouseRelease
 	xref	_StartAudioIO
 	xref	_AllocSampleBuffer
 	xref	_FreeSampleBuffer
@@ -320,7 +320,7 @@ _LAB_578ee:
 _LAB_57912:
 	pea	-4(a5)
 	pea	-2(a5)
-	jsr	_FUN_56ed0
+	jsr	_InputMouseRelease
 	move.b	d0,d3
 	move.w	-4(a5),-(sp)
 	move.w	-2(a5),-(sp)

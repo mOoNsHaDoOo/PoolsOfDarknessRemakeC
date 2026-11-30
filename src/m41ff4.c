@@ -10,7 +10,7 @@ extern volatile BYTE SpellTargetCount;
 
 /*
  * SpellCureSeriousWounds   [$41ff4, original module m41ff4]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellCureSeriousWounds(void)
 
@@ -32,7 +32,7 @@ void SpellCureSeriousWounds(void)
 
 /*
  * PotionOfFrost   [$4202a, original module m41ff4]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void PotionOfFrost(void)
 

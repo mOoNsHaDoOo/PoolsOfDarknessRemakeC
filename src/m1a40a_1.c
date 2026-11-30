@@ -82,7 +82,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       cVar2 = (BYTE)DAT_76d48;
     }
     CombatMapCell((WORD)cVar1,(WORD)cVar2,((UBYTE *)((UBYTE *)frame_ + 14)),&(*(UBYTE *)((UBYTE *)frame_ + 13)));
-    FUN_489ce();
+    FlushKeys();
     (*(UWORD *)((UBYTE *)frame_ + 10)) = 0xff;
     *p7 = 0;
     DAT_76d46 = (WORD)cVar1;
@@ -98,7 +98,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
     cVar3 = LineOfSight((WORD)cVar3,p2_00,p3_00,(LONG)p4_01,(UBYTE *)p5_01);
     if (cVar3 == '\0') {
       if ((BYTE)p4 != '\0') {
-        FUN_38244();
+        ClearMenuLine();
       }
     }
     else {
@@ -154,7 +154,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
           if ((cVar3 != '\0') &&
              ((cVar3 = GetAmmunition(p1,((UBYTE *)((UBYTE *)frame_ + 2))), cVar3 == '\0' ||
               ((cVar3 = CombatantsNear(p1,1,0), cVar3 != '\0' &&
-               (cVar3 = FUN_2b0e6(p1), cVar3 == '\0')))))) {
+               (cVar3 = IsThrowingWeaponReadied(p1), cVar3 == '\0')))))) {
             *p7 = 0;
           }
         }
@@ -173,7 +173,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
     DAT_76d4a = '\0';
     DAT_76d4b = '\0';
     if (DAT_76d4c == 0) {
-      cVar3 = FUN_394a8((LONG)DAT_734be,(LONG)DAT_73552,1,0);
+      cVar3 = TargetMenuChoice((LONG)DAT_734be,(LONG)DAT_73552,1,0);
     }
     else {
       cVar3 = (BYTE)DAT_76d4c;

@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CombatTilesetPic;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_71c3d;
-extern UBYTE * volatile DAT_75cf4;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
 extern volatile UBYTE DAT_768fe;
@@ -35,7 +35,7 @@ void DrawCombatCell(WORD p1,WORD p2,WORD p3,WORD p4)
   bVar1 = (&DAT_71c3d)[(ULONG)bVar2 * 4];
   if ((((bVar2 == 0x1d) || (bVar2 == 0x1c)) || (bVar2 == 0x1b)) ||
      ((bVar2 == 0x1f || (bVar2 == 0x1e)))) {
-    bVar2 = FUN_49d3a((WORD)(BYTE)p3,(WORD)(BYTE)p4);
+    bVar2 = CombatCellWithOverlays((WORD)(BYTE)p3,(WORD)(BYTE)p4);
     if ((bVar2 == 0x1e) || (bVar2 == 0x1f)) {
       for (uVar3 = 1; (UBYTE)uVar3 <= DAT_768fe; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
         if ((*(WORD *)(&DAT_768fa + (LONG)(WORD)uVar3 * 10) == (WORD)(BYTE)p3) &&
@@ -47,11 +47,11 @@ void DrawCombatCell(WORD p1,WORD p2,WORD p3,WORD p4)
     if ((0x46 < bVar2) || (bVar2 == 0)) {
       bVar2 = 0x15;
     }
-    FUN_2c462(p1_00,p2_00,(UBYTE)(&DAT_71c3d)[(ULONG)bVar2 * 4] + 1,0,DAT_75cf4);
-    FUN_2c462(p1_00,p2_00,bVar1 + 0xf,1,DAT_77942);
+    DrawFrameFrontAt(p1_00,p2_00,(UBYTE)(&DAT_71c3d)[(ULONG)bVar2 * 4] + 1,0,CombatTilesetPic);
+    DrawFrameFrontAt(p1_00,p2_00,bVar1 + 0xf,1,DAT_77942);
   }
   else {
-    FUN_2c462(p1_00,p2_00,bVar1 + 1,0,DAT_75cf4);
+    DrawFrameFrontAt(p1_00,p2_00,bVar1 + 1,0,CombatTilesetPic);
   }
   return;
 }

@@ -6,12 +6,12 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75032;
-extern volatile WORD DAT_75034;
-extern volatile UWORD DAT_75036;
-extern volatile UWORD DAT_75038;
 extern volatile LONG DAT_77d94;
 extern __far BYTE LAB_4e5b4[];
 extern __far BYTE LAB_4e672[];
+extern volatile WORD PrintColour;
+extern volatile UWORD PrintX;
+extern volatile UWORD PrintY;
 
 /*
  * InitSystem   [$4e220, original module m4e220]
@@ -25,7 +25,7 @@ void InitSystem(WORD p1,UBYTE *p2,WORD p3,WORD p4)
   StartInput();
   OpenTimer();
   OpenConsole();
-  FUN_4e436();
+  SeedRandom();
   SetTextColour(0xf);
   InitBlockMemory(p3,p4);
   InitLibrarySignatures();
@@ -42,9 +42,9 @@ BYTE InputPending(void)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_56efa();
-  if (((cVar1 == '\0') && (cVar1 = FUN_56ef2(), cVar1 == '\0')) &&
-     (cVar1 = FUN_56f08(), cVar1 == '\0')) {
+  cVar1 = InputKeyPressed();
+  if (((cVar1 == '\0') && (cVar1 = InputClickPending(), cVar1 == '\0')) &&
+     (cVar1 = InputJoyButton(), cVar1 == '\0')) {
     return '\0';
   }
   return 1;
@@ -62,19 +62,19 @@ void FlushInput(void)
   WORD sVar1;
 
   
-  while (cVar2 = FUN_56efa(), cVar2 != '\0') {
-    FUN_56f02();
+  while (cVar2 = InputKeyPressed(), cVar2 != '\0') {
+    InputGetKey();
   }
   do {
-    sVar1 = FUN_56eb6(7,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
+    sVar1 = InputMouseClick(7,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
   } while (sVar1 != 0);
-  FUN_56f08();
+  InputJoyButton();
   return;
 }
 
 /*
  * WaitForInput   [$4e2f2, original module m4e220]
- * called from: FUN_2d49e, PrintMessageWait, TryLoadFile
+ * called from: PrintMessageWait, ShowMessageAndWait, TryLoadFile
  */
 void WaitForInput(void)
 
@@ -183,10 +183,10 @@ LONG DirectionFromDelta(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_4e436   [$4e436, original module m4e220]
+ * SeedRandom   [$4e436, original module m4e220]
  * called from: InitSystem
  */
-void FUN_4e436(void)
+void SeedRandom(void)
 
 {
   DAT_77d94 = TimerSeed();
@@ -205,7 +205,7 @@ void FUN_4e440(void)
 
 /*
  * FillScreenColour   [$4e494, original module m4e220]
- * called from: FUN_2d53c, OpenDisplay, PlayFinale, PlayTitleIntro
+ * called from: FillScreenBlack, OpenDisplay, PlayFinale, PlayTitleIntro
  */
 void FillScreenColour(WORD p1)
 
@@ -220,24 +220,24 @@ void FillScreenColour(WORD p1)
 }
 
 /*
- * FUN_4e4b2   [$4e4b2, original module m4e220]
+ * SetPrintColours   [$4e4b2, original module m4e220]
  */
-void FUN_4e4b2(WORD p1,WORD p2)
+void SetPrintColours(WORD p1,WORD p2)
 
 {
-  DAT_75034 = p1 + p2 * 0x10;
+  PrintColour = p1 + p2 * 0x10;
   DAT_75032 = 0;
   return;
 }
 
 /*
  * SetTextColour   [$4e4c6, original module m4e220]
- * called from: FUN_4e52e, InitSystem, PrintAtColour, ShowError
+ * called from: InitSystem, PrintAtColour, PrintFmtSetColour, ShowError
  */
 void SetTextColour(WORD p1)
 
 {
-  DAT_75034 = p1;
+  PrintColour = p1;
   DAT_75032 = (BYTE)((UWORD)p1 >> 8);
   return;
 }
@@ -249,37 +249,37 @@ void SetTextColour(WORD p1)
 void SetTextPos(WORD p1,WORD p2)
 
 {
-  VirtualToPixel(p1,p2,(UBYTE *)&DAT_75038,(UBYTE *)&DAT_75036);
+  VirtualToPixel(p1,p2,(UBYTE *)&PrintY,(UBYTE *)&PrintX);
   return;
 }
 
 /*
- * FUN_4e4fa   [$4e4fa, original module m4e220]
+ * PrintFmtSetRow   [$4e4fa, original module m4e220]
  * called from: PrintFormatted
  */
-void FUN_4e4fa(WORD p1,WORD p2)
+void PrintFmtSetRow(WORD p1,WORD p2)
 
 {
-  VirtualToPixel(p2,p1,(UBYTE *)&DAT_75038,(UBYTE *)&p1);
+  VirtualToPixel(p2,p1,(UBYTE *)&PrintY,(UBYTE *)&p1);
   return;
 }
 
 /*
- * FUN_4e514   [$4e514, original module m4e220]
+ * PrintFmtSetColumn   [$4e514, original module m4e220]
  * called from: PrintFormatted
  */
-void FUN_4e514(WORD p1,WORD p2)
+void PrintFmtSetColumn(WORD p1,WORD p2)
 
 {
-  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&DAT_75036);
+  VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&PrintX);
   return;
 }
 
 /*
- * FUN_4e52e   [$4e52e, original module m4e220]
+ * PrintFmtSetColour   [$4e52e, original module m4e220]
  * called from: PrintFormatted
  */
-void FUN_4e52e(WORD p1,WORD p2)
+void PrintFmtSetColour(WORD p1,WORD p2)
 
 {
   SetTextColour(p2);
@@ -288,7 +288,7 @@ void FUN_4e52e(WORD p1,WORD p2)
 
 /*
  * PrintAtColour   [$4e58c, original module m4e220]
- * called from: DrawCreationLabels, DrawGadgetFrame, DrawIconEditor, DumpResourceGroups, FUN_2cd42, FUN_37f40, GadgetHandler1, GadgetHandler6 ...
+ * called from: ButtonClassProc, DrawCreationLabels, DrawGadgetFrame, DrawIconEditor, DumpResourceGroups, GadgetHandler1, GadgetHandler6, InitGame ...
  */
 void PrintAtColour(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
@@ -303,7 +303,7 @@ void PrintAtColour(WORD p1,WORD p2,WORD p3,LONG p4,...)
 
 /*
  * ShowError   [$4e5b8, original module m4e220]
- * called from: AddUiGadget, AllocDBBuffer, AssertFailed, CheckResourceId, DumpResourceGroups, EnsureFarMemory, FUN_27724, FUN_3fa6c ...
+ * called from: AddUiGadget, AllocDBBuffer, AssertFailed, CheckResourceId, DumpResourceGroups, EnsureFarMemory, GadgetMessage, GlibConvert ...
  */
 void ShowError(LONG p1,...)
 

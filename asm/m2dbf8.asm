@@ -6,14 +6,14 @@
 
 	xdef	_LAB_2ddb6
 	xref	_ResetGameState
-	xref	_FUN_2dd50
+	xref	_ReadItemDataBlock
 	xref	_LoadItemData
 
 	section	text,code
 
 ; _ResetGameState [$2dbf8-$2dd50] is implemented in C (src/)
 
-; _FUN_2dd50 [$2dd50-$2dd8c] is implemented in C (src/)
+; _ReadItemDataBlock [$2dd50-$2dd8c] is implemented in C (src/)
 
 ; _LoadItemData [$2dd8c-$2ddb6] is implemented in C (src/)
 _LAB_2ddb6:

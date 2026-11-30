@@ -14,7 +14,7 @@ extern volatile WORD DAT_74d86;
 
 /*
  * FreePicture   [$2bff6, original module m2bff2]
- * called from: DrawSkyGround, EclLoadFiles, EndCombatCleanup, FUN_2c384, FUN_47076, FreeBackdrop, FreeBigPic, FreeMapIconSets ...
+ * called from: CreateEmptyPicture, DrawSkyGround, EclLoadFiles, EndCombatCleanup, FreeBackdrop, FreeBigPic, FreeCombatTileset, FreeMapIconSets ...
  */
 void FreePicture(UBYTE *p1)
 
@@ -30,19 +30,19 @@ void FreePicture(UBYTE *p1)
 }
 
 /*
- * FUN_2c020   [$2c020, original module m2bff2]
+ * ReadPictureBlock   [$2c020, original module m2bff2]
  * called from: LoadFrameLibrary, LoadPicture
  */
-LONG FUN_2c020(WORD p1)
+LONG ReadPictureBlock(WORD p1)
 
 {
   WORD sVar2;
   LONG lVar1;
   BYTE cVar3;
   
-  sVar2 = FUN_51db6(p1,DAT_74d86);
-  if (((sVar2 < 1) && (sVar2 = FUN_51db6(p1,DAT_74d86 + DAT_74d82 * 100), sVar2 < 1)) ||
-     (lVar1 = GlibFileSeekItem(p1,sVar2), lVar1 < 0)) {
+  sVar2 = GlibFileHasEntry(p1,DAT_74d86);
+  if (((sVar2 < 1) && (sVar2 = GlibFileHasEntry(p1,DAT_74d86 + DAT_74d82 * 100), sVar2 < 1))
+     || (lVar1 = GlibFileSeekItem(p1,sVar2), lVar1 < 0)) {
     lVar1 = 0;
   }
   else {
@@ -65,7 +65,7 @@ LONG FUN_2c020(WORD p1)
       if (DAT_74d7c == 2) {
         GlibInsertItem(DAT_74d84,1,0);
         lVar1 = FileSeek(p1,0,0);
-        if (((lVar1 < 0) || (sVar2 = FUN_51db6(p1,DAT_74d86 + 0x80), sVar2 < 1)) ||
+        if (((lVar1 < 0) || (sVar2 = GlibFileHasEntry(p1,DAT_74d86 + 0x80), sVar2 < 1)) ||
            ((lVar1 = GlibFileSeekItem(p1,sVar2), lVar1 < 0 ||
             (cVar3 = GlibReadItem(p1,lVar1,DAT_74d84,1,0x54494c45), cVar3 == '\0')))) {
           FreeResource(DAT_74d84);
@@ -81,7 +81,7 @@ LONG FUN_2c020(WORD p1)
 
 /*
  * SetPictureGroup   [$2c166, original module m2bff2]
- * called from: DrawSkyGround, FUN_46bec, InitGame, LoadBackdrop, LoadBigPic, LoadCombatSprites, LoadMapIconSet, LoadPicFile ...
+ * called from: DrawSkyGround, InitGame, LoadBackdrop, LoadBigPic, LoadCombatSprites, LoadCombatTileset, LoadMapIconSet, LoadPicFile ...
  */
 void SetPictureGroup(WORD p1)
 

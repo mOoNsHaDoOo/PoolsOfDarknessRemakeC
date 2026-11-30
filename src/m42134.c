@@ -9,7 +9,7 @@ extern Player * volatile CurrentPlayer;
 
 /*
  * ElixirOfYouth   [$42134, original module m42134]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void ElixirOfYouth(void)
 

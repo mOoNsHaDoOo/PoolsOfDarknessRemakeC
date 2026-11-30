@@ -84,9 +84,9 @@ void ShowPointer(void)
 }
 
 /*
- * FUN_59c64   [$59c64, original module m59b56]
+ * ClearMouseClicks   [$59c64, original module m59b56]
  */
-void FUN_59c64(void)
+void ClearMouseClicks(void)
 
 {
   DAT_75783 = 1;
@@ -95,10 +95,10 @@ void FUN_59c64(void)
 }
 
 /*
- * FUN_59d18   [$59d18, original module m59b56]
- * called from: FUN_56ed0, ListBoxClick
+ * GetMouseRelease   [$59d18, original module m59b56]
+ * called from: InputMouseRelease, ListBoxClick
  */
-BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
+BYTE GetMouseRelease(UBYTE *p1,UBYTE *p2)
 
 {
   BYTE cVar1;
@@ -125,7 +125,7 @@ BYTE FUN_59d18(UBYTE *p1,UBYTE *p2)
 
 /*
  * GetMousePos   [$59d74, original module m59b56]
- * called from: FUN_56ee2, FUN_59d18, GetMouseClick
+ * called from: GetMouseClick, GetMouseRelease, InputMousePos
  */
 void GetMousePos(UBYTE *p1,UBYTE *p2)
 
@@ -137,9 +137,9 @@ void GetMousePos(UBYTE *p1,UBYTE *p2)
 }
 
 /*
- * FUN_59d8a   [$59d8a, original module m59b56]
+ * MouseButtonHeld   [$59d8a, original module m59b56]
  */
-WORD FUN_59d8a(void)
+WORD MouseButtonHeld(void)
 
 {
   BYTE cVar1;

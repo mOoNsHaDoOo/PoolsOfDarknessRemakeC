@@ -11,7 +11,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * MemorizeNextSpell   [$12e80, original module m12e80]
- * called from: FUN_13234, RestStudyTick
+ * called from: RestHourlyStudyTick, RestStudyTick
  */
 BYTE MemorizeNextSpell(Player *p1,UBYTE *p2)
 

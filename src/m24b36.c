@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75b81;
 extern volatile BYTE DAT_76acd;
-extern volatile BYTE DAT_77902;
 extern volatile BYTE DAT_7791c;
 extern volatile BYTE HitRollValue;
 extern __far UBYTE LAB_24be2;
+extern volatile BYTE SaveRollValue;
 
 /*
  * AccursedEffect   [$24b36, original module m24b36]
@@ -21,7 +21,7 @@ void AccursedEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 {
   if ((BYTE)p5 == '\0') {
     HitRollValue = HitRollValue + -4;
-    DAT_77902 = DAT_77902 + -4;
+    SaveRollValue = SaveRollValue + -4;
   }
   return;
 }

@@ -11,7 +11,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellConfusion   [$42798, original module m42798]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellConfusion(void)
 

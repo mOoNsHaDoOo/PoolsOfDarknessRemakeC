@@ -15,7 +15,7 @@
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
 	xref	_DAT_7590c
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DamageType
 	xref	_DAT_76c50
 	xref	_DAT_76c51
@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _GazeAttack   [$44ad6]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _GazeAttack:
@@ -35,7 +35,7 @@ _GazeAttack:
 	pea	-1(a5)
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	tst.b	-1(a5)
 	addq.w	#8,sp

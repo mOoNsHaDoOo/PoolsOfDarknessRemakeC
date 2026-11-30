@@ -13,18 +13,18 @@ extern volatile UBYTE DAT_71e98;
 extern volatile UBYTE DAT_71e9f;
 extern volatile LONG DAT_73492;
 extern UBYTE * volatile DAT_734e6;
-extern volatile LONG DAT_74e1c;
 extern WORD * volatile DAT_74e20;
 extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_779c1;
 extern __far BYTE LAB_350c4[];
 extern __far BYTE LAB_350c7[];
 extern __far BYTE LAB_351cc[];
+extern volatile LONG LastClickTicks;
 
 /*
- * FUN_33fc6   [$33fc6, original module m33fc6]
+ * PickCharacterMenu   [$33fc6, original module m33fc6]
  */
-WORD FUN_33fc6(void)
+WORD PickCharacterMenu(void)
 
 {
   UBYTE uVar1;
@@ -53,29 +53,29 @@ WORD FUN_33fc6(void)
 }
 
 /*
- * FUN_34060   [$34060, original module m33fc6]
- * called from: FUN_1d21c, FUN_1d232, InitGame
+ * ResetDoubleClickTimer   [$34060, original module m33fc6]
+ * called from: IconBodyPickClick, IconHeadPickClick, InitGame
  */
-void FUN_34060(void)
+void ResetDoubleClickTimer(void)
 
 {
-  DAT_74e1c = GetTicks();
+  LastClickTicks = GetTicks();
   return;
 }
 
 /*
- * FUN_3406a   [$3406a, original module m33fc6]
+ * IsDoubleClick   [$3406a, original module m33fc6]
  * called from: BodyGridClick, HeadGridClick
  */
-BYTE FUN_3406a(void)
+BYTE IsDoubleClick(void)
 
 {
   LONG lVar1;
   LONG lVar2;
   
   lVar2 = GetTicks();
-  lVar1 = lVar2 - DAT_74e1c;
-  DAT_74e1c = lVar2;
+  lVar1 = lVar2 - LastClickTicks;
+  LastClickTicks = lVar2;
   return lVar1 < 0x30;
 }
 
@@ -188,7 +188,7 @@ void AdjustLevelHitPoints(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * ConHpAdjustment   [$34528, original module m33fc6]
- * called from: AdjustLevelHitPoints, FUN_39e28
+ * called from: AdjustLevelHitPoints, MinimumMaxHp
  */
 BYTE ConHpAdjustment(Player *p1,WORD p2)
 
@@ -244,7 +244,7 @@ void ListBoxClick(WORD p1,WORD p2,WORD p3)
     }
   }
   else {
-    while (cVar2 = FUN_59d18((UBYTE *)&p2,(UBYTE *)&p3), cVar2 == '\0') {
+    while (cVar2 = GetMouseRelease((UBYTE *)&p2,(UBYTE *)&p3), cVar2 == '\0') {
       FUN_5a3a4(*p3_00 + 8000,p3_00[1] + 8000,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
       ListBoxSelect(p3_00[5] + ((*(WORD *)((UBYTE *)frame_ + 2)) >> 2),0,(UBYTE *)p3_00);
     }
@@ -357,7 +357,7 @@ BYTE RequestSaveDisk(void)
   UBYTE uStack_5;
   
   do {
-    cVar2 = FUN_4fbaa(0x53,0,0,1,0);
+    cVar2 = ScanDiskDirFirst(0x53,0,0,1,0);
     if (cVar2 != '\0') {
       do {
         lVar1 = ScanDirNextFiltered(&uStack_5);

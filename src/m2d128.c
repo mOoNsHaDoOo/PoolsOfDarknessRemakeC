@@ -37,7 +37,7 @@ void ShowMessageLine(LONG p1,WORD p2,WORD p3,...)
 
 /*
  * WaitShort   [$2d4f0, original module m2d128]
- * called from: CombatantFalls, DealDamage, DrainLevels, DropItemToVault, EclAddExperience, EclCall, FUN_22822, GiveMoney ...
+ * called from: CheckCombatantInCloud, CombatantFalls, DealDamage, DrainLevels, DropItemToVault, EclAddExperience, EclCall, GiveMoney ...
  */
 void WaitShort(void)
 
@@ -58,9 +58,9 @@ void WaitGameSpeed(void)
 }
 
 /*
- * FUN_2d53c   [$2d53c, original module m2d128]
+ * FillScreenBlack   [$2d53c, original module m2d128]
  */
-void FUN_2d53c(void)
+void FillScreenBlack(void)
 
 {
   FillScreenColour(0);
@@ -79,10 +79,10 @@ void ClearTextArea(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_2d58a   [$2d58a, original module m2d128]
+ * FillTextCellRect   [$2d58a, original module m2d128]
  * called from: ClearTextWindow
  */
-void FUN_2d58a(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void FillTextCellRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   FillRect((BYTE)p2 * 4 + 8000,(BYTE)p1 * 4 + 8000,(BYTE)p4 * 4 + 0x1f44,(BYTE)p3 * 4 + 0x1f44,
@@ -99,8 +99,8 @@ void ClearTextWindow(void)
 {
   DAT_77ad3 = DAT_77ad0;
   DAT_77ad2 = DAT_77acf;
-  FUN_2d58a((UWORD)DAT_77ad0,(UWORD)DAT_77acf,(UWORD)DAT_77ace,(UWORD)DAT_77acd,
-            (UWORD)DAT_77acc);
+  FillTextCellRect((UWORD)DAT_77ad0,(UWORD)DAT_77acf,(UWORD)DAT_77ace,(UWORD)DAT_77acd,
+                   (UWORD)DAT_77acc);
   DAT_77ad1 = 0;
   return;
 }
@@ -127,7 +127,7 @@ void SetTextWindow(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void PressButtonToContinue(void)
 
 {
-  FUN_489ce();
-  FUN_2d49e(0,0xf,DAT_731ba);
+  FlushKeys();
+  ShowMessageAndWait(0,0xf,DAT_731ba);
   return;
 }

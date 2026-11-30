@@ -64,7 +64,7 @@
 	xref	_CombatantFalls
 	xref	_PlaceCombatant
 	xref	_SetCombatantFrame
-	xref	_FUN_49d3a
+	xref	_CombatCellWithOverlays
 	xref	_DirectionToward
 	xref	_TempleMenu
 	xref	_AllocViewMemory
@@ -90,18 +90,18 @@
 	xref	_ExperienceForLevel
 	xref	_TrainCharacter
 	xref	_FreeVaultItems
-	xref	_FUN_4da50
-	xref	_FUN_4da58
+	xref	_SetVaultItemCount
+	xref	_VaultItemCount
 	xref	_WriteVault
 	xref	_ReadVault
 	xref	_VaultMenu
 	xref	_DrawPlainFrame
 	xref	_DrawCharacterFrame
 	xref	_DrawExploreFrame
-	xref	_FUN_4e05c
+	xref	_DrawPictureFrame
 	xref	_DrawMemorizeFrame
 	xref	_DrawCombatFrame
-	xref	_FUN_4e10a
+	xref	_DrawTextOnlyFrame
 	xref	_ShowGenFrame
 	xref	_LoadFrame
 	xref	_InitSystem
@@ -143,7 +143,7 @@ _ALV_7075c:
 _ALV_70762:
 	jmp	_SetCombatantFrame
 _ALV_70768:
-	jmp	_FUN_49d3a
+	jmp	_CombatCellWithOverlays
 _ALV_7076e:
 	jmp	_DirectionToward
 _ALV_70774:
@@ -195,9 +195,9 @@ _ALV_707f8:
 _ALV_707fe:
 	jmp	_FreeVaultItems
 _ALV_70804:
-	jmp	_FUN_4da50
+	jmp	_SetVaultItemCount
 _ALV_7080a:
-	jmp	_FUN_4da58
+	jmp	_VaultItemCount
 _ALV_70810:
 	jmp	_WriteVault
 _ALV_70816:
@@ -211,13 +211,13 @@ _ALV_70828:
 _ALV_7082e:
 	jmp	_DrawExploreFrame
 _ALV_70834:
-	jmp	_FUN_4e05c
+	jmp	_DrawPictureFrame
 _ALV_7083a:
 	jmp	_DrawMemorizeFrame
 _ALV_70840:
 	jmp	_DrawCombatFrame
 _ALV_70846:
-	jmp	_FUN_4e10a
+	jmp	_DrawTextOnlyFrame
 _ALV_7084c:
 	jmp	_ShowGenFrame
 _ALV_70852:

@@ -27,9 +27,9 @@
 	xdef	_DAT_778fc
 	xdef	_DAT_77900
 	xdef	_DAT_77901
-	xdef	_DAT_77902
+	xdef	_SaveRollValue
 	xdef	_DAT_77903
-	xdef	_DAT_77904
+	xdef	_DamageDiceCount
 	xdef	_ActionTarget
 	xdef	_DAT_7791c
 	xdef	_DAT_7791d
@@ -68,7 +68,7 @@
 	xdef	_DAT_779c2
 	xdef	_DAT_779c6
 	xdef	_DAT_779c8
-	xdef	_DAT_779cc
+	xdef	_MonstersLoaded
 	xdef	_DAT_779d2
 	xdef	_DAT_779d3
 	xdef	_DAT_779de
@@ -171,11 +171,11 @@ _DAT_77900:
 	ds.b	1
 _DAT_77901:
 	ds.b	1
-_DAT_77902:
+_SaveRollValue:
 	ds.b	1
 _DAT_77903:
 	ds.b	1
-_DAT_77904:
+_DamageDiceCount:
 	ds.b	20
 _ActionTarget:
 	ds.b	4
@@ -253,7 +253,7 @@ _DAT_779c6:
 	ds.b	2
 _DAT_779c8:
 	ds.b	4
-_DAT_779cc:
+_MonstersLoaded:
 	ds.b	6
 _DAT_779d2:
 	ds.b	1

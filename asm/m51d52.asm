@@ -7,14 +7,14 @@
 	xdef	_LAB_51f36
 	xdef	_LAB_51f50
 	xref	_GlibFindId
-	xref	_FUN_51db6
+	xref	_GlibFileHasEntry
 	xref	_GlibFileSeekItem
 
 	section	text,code
 
 ; _GlibFindId [$51d52-$51db6] is implemented in C (src/)
 
-; _FUN_51db6 [$51db6-$51e4e] is implemented in C (src/)
+; _GlibFileHasEntry [$51db6-$51e4e] is implemented in C (src/)
 
 ; _GlibFileSeekItem [$51e4e-$51f36] is implemented in C (src/)
 _LAB_51f36:

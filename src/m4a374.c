@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_75b10;
+extern volatile UBYTE EffectAddSuppressed;
 extern __far BYTE LAB_4a60a[];
 
 /*
@@ -74,11 +74,11 @@ void TempleNeutralizePoison(void)
     if (CurrentPlayer->hp == 0) {
       CurrentPlayer->hp = 1;
     }
-    DAT_75b10 = 1;
+    EffectAddSuppressed = 1;
     RemoveEffect(CurrentPlayer,EF_POISONED,(Player *)0x0);
     RemoveEffect(CurrentPlayer,0x16,(Player *)0x0);
     RemoveEffect(CurrentPlayer,EF_SLOW_POISON,(Player *)0x0);
-    DAT_75b10 = 0;
+    EffectAddSuppressed = 0;
     CurrentPlayer->active = 1;
     CurrentPlayer->status = 0;
   }

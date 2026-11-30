@@ -6,10 +6,10 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_72050;
-extern volatile BYTE DAT_77902;
 extern volatile WORD DamageAmount;
 extern volatile UWORD DamageType;
 extern __far BYTE LAB_25919[];
+extern volatile BYTE SaveRollValue;
 
 /*
  * EffectMagicalStone   [$2584c, original module m2584c]
@@ -19,7 +19,7 @@ void EffectMagicalStone(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_77902++;
+    SaveRollValue++;
   }
   return;
 }
@@ -37,14 +37,14 @@ void EffectFireHeals(Player *p1)
   
   if (((DamageType & 1) == 0) || ((DamageType & 8) == 0)) {
     if ((DamageType & 4) == 0) {
-      FUN_23fae(0);
+      CancelIncomingEffect(0);
     }
     else {
       AddEffect(p1,EF_SLOWED,3,0xff,0);
       uVar2 = 0xa0001;
       p2 = (UBYTE *)FormatText((LONG)LAB_25919 /* "is %s" */,DAT_72050);
       PlayerMessage(p1,p2,(WORD)((ULONG)uVar2 >> 0x10),(WORD)uVar2);
-      FUN_23fae(0);
+      CancelIncomingEffect(0);
     }
   }
   else {
@@ -56,7 +56,7 @@ void EffectFireHeals(Player *p1)
     else {
       p1->hp = (UBYTE)uVar1;
     }
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }

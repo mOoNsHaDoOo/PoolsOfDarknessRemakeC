@@ -12,7 +12,7 @@ extern volatile UWORD DAT_749b8;
 extern volatile UWORD DAT_749ba;
 extern volatile UWORD DAT_749bc;
 extern volatile UWORD DAT_749be;
-extern volatile BYTE DAT_76e82;
+extern volatile BYTE EditorCancelled;
 extern Player * volatile NewCharacter;
 
 /*
@@ -22,7 +22,7 @@ extern Player * volatile NewCharacter;
 BYTE PickRaceClassScreen(void)
 
 {
-  DAT_76e82 = '\0';
+  EditorCancelled = '\0';
   DAT_7499e = 10;
   DAT_749b4 = 0xf;
   DrawCreationLabels();
@@ -36,7 +36,7 @@ BYTE PickRaceClassScreen(void)
   NewCharacter->alignment = 0;
   NewCharacter->sex = 0;
   NewCharacter->char_class = 2;
-  FUN_38a7c();
+  InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(2);
   AddUiGadget(2);
@@ -48,5 +48,5 @@ BYTE PickRaceClassScreen(void)
   DrawGadgets(1);
   RunGadgets((UBYTE *)0x0);
   EndGadgets();
-  return DAT_76e82 == '\0';
+  return EditorCancelled == '\0';
 }

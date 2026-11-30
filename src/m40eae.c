@@ -10,7 +10,7 @@ extern __far BYTE LAB_40efa[];
 
 /*
  * SpellMirrorImage   [$40eae, original module m40eae]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellMirrorImage(void)
 

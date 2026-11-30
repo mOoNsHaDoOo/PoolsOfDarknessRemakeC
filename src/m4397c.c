@@ -10,7 +10,7 @@ extern __far BYTE LAB_4399a[];
 
 /*
  * SpellFireTouch   [$4397c, original module m4397c]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellFireTouch(void)
 

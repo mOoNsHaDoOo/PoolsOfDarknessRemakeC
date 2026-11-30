@@ -10,16 +10,16 @@ extern volatile UBYTE DAT_74994;
 extern volatile WORD DAT_749ac;
 extern volatile UWORD DAT_749ae;
 extern volatile UWORD DAT_749b0;
-extern volatile UBYTE DAT_749b2;
 extern volatile UBYTE DAT_76e77;
 extern volatile UBYTE DAT_76e7c;
-extern volatile UBYTE DAT_76e82;
+extern volatile UBYTE EditorCancelled;
+extern volatile UBYTE IconEditorMode;
 
 /*
- * FUN_1cef8   [$1cef8, original module m1cef4]
- * called from: FUN_1cf8c, IconEditorMain
+ * LoadEditedIcon   [$1cef8, original module m1cef4]
+ * called from: IconEditorMain, IconEditorUndoClick
  */
-void FUN_1cef8(void)
+void LoadEditedIcon(void)
 
 {
   LoadCharacterIcon(1);
@@ -27,10 +27,10 @@ void FUN_1cef8(void)
 }
 
 /*
- * FUN_1cf04   [$1cf04, original module m1cef4]
+ * IconColourSelected   [$1cf04, original module m1cef4]
  * called from: IconEditorMain
  */
-void FUN_1cf04(void)
+void IconColourSelected(void)
 
 {
   DAT_749ae = (DAT_749ac - 1U) % 6;
@@ -57,10 +57,10 @@ void SetIconSize(WORD p1,WORD p2)
 }
 
 /*
- * FUN_1cf76   [$1cf76, original module m1cef4]
+ * IconEditorDoneClick   [$1cf76, original module m1cef4]
  * called from: IconEditorMain
  */
-void FUN_1cf76(void)
+void IconEditorDoneClick(void)
 
 {
   DAT_74994 = 1;
@@ -68,39 +68,39 @@ void FUN_1cf76(void)
 }
 
 /*
- * FUN_1cf7e   [$1cf7e, original module m1cef4]
+ * IconEditorExitClick   [$1cf7e, original module m1cef4]
  * called from: IconEditorMain
  */
-void FUN_1cf7e(void)
+void IconEditorExitClick(void)
 
 {
-  DAT_76e82 = 1;
+  EditorCancelled = 1;
   DAT_74994 = 1;
   return;
 }
 
 /*
- * FUN_1d21c   [$1d21c, original module m1cef4]
+ * IconHeadPickClick   [$1d21c, original module m1cef4]
  * called from: IconEditorMain
  */
-void FUN_1d21c(void)
+void IconHeadPickClick(void)
 
 {
-  FUN_34060();
+  ResetDoubleClickTimer();
   DAT_76e77 = CurrentPlayer->icon_head;
-  DAT_749b2 = 1;
+  IconEditorMode = 1;
   return;
 }
 
 /*
- * FUN_1d232   [$1d232, original module m1cef4]
+ * IconBodyPickClick   [$1d232, original module m1cef4]
  * called from: IconEditorMain
  */
-void FUN_1d232(void)
+void IconBodyPickClick(void)
 
 {
-  FUN_34060();
+  ResetDoubleClickTimer();
   DAT_76e7c = CurrentPlayer->icon_body;
-  DAT_749b2 = 2;
+  IconEditorMode = 2;
   return;
 }

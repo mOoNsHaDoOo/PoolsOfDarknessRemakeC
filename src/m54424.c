@@ -51,7 +51,7 @@ WORD FUN_544d4(void)
 
 /*
  * TimerSeed   [$544da, original module m54424]
- * called from: FUN_4e436
+ * called from: SeedRandom
  */
 LONG TimerSeed(void)
 

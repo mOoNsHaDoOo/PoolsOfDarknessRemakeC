@@ -11,7 +11,7 @@ extern __far BYTE LAB_40aa8[];
 
 /*
  * SpellMagicMissile   [$40a2c, original module m40a2c]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellMagicMissile(void)
 
@@ -33,7 +33,7 @@ void SpellMagicMissile(void)
 
 /*
  * SpellShield   [$40a8a, original module m40a2c]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellShield(void)
 

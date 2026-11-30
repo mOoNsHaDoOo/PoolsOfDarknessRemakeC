@@ -24,7 +24,7 @@ WORD UpdateGadgetPointer(void)
   Gadget *pGVar4;
 
   
-  FUN_56ee2((LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)));
+  InputMousePos((LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)));
   iVar3 = 0;
   pGVar4 = GadgetTable;
   while ((iVar3 < DAT_7572c &&

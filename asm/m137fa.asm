@@ -14,7 +14,7 @@
 	xref	_EndCombatRound
 	xref	_StartCombat
 	xref	_PrepareCombatTurn
-	xref	_FUN_1980a
+	xref	_ChooseCombatSpellTargets
 	xref	_ALV_7003c
 	xref	_ALV_70108
 	xref	_ALV_70126
@@ -31,13 +31,13 @@
 	xref	_DAT_75b81
 	xref	_DAT_75cf2
 	xref	_DAT_75cf3
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_TurnOrder
 	xref	_DAT_75d00
 	xref	_DAT_75e20
 	xref	_DAT_75e21
 	xref	_DAT_75e22
-	xref	_DAT_75e23
+	xref	_DemoMode
 	xref	_DAT_75e24
 
 	section	text,code
@@ -158,8 +158,8 @@ _CombatMainLoop:
 	moveq	#0,d3
 	moveq	#0,d4
 	move.b	#5,_GameMode(a4)
-	lea	_FUN_1980a,a0
-	move.l	a0,_DAT_75cf8(a4)
+	lea	_ChooseCombatSpellTargets,a0
+	move.l	a0,_ChooseSpellTargetsHook(a4)
 	jsr	_ALV_7003c(a4)                     ; far call -> _SetCombatControl
 	jsr	_StartCombat
 	clr.b	-1(a5)
@@ -240,17 +240,17 @@ _LAB_139ec:
 	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
 	tst.b	d0
 	beq.w	_LAB_13a22
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_13a22
 	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
 	move.b	d0,d2
 	cmpi.b	#$13,d2
 	bne.w	_LAB_13a0a
-	jsr	_ALV_7064e(a4)                     ; far call -> _FUN_3fd10
+	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
 _LAB_13a0a:
 	cmpi.b	#$14,d2
 	bne.w	_LAB_13a14
-	jsr	_ALV_70654(a4)                     ; far call -> _FUN_3fd28
+	jsr	_ALV_70654(a4)                     ; far call -> _ToggleMusic
 _LAB_13a14:
 	cmpi.b	#$1b,d2
 	beq.w	_LAB_13a20
@@ -268,7 +268,7 @@ _LAB_13a26:
 	beq.w	_LAB_13a44
 	move.b	#1,-1(a5)
 	move.w	#1,-(sp)
-	jsr	_ALV_706c0(a4)                     ; far call -> _FUN_4890c
+	jsr	_ALV_706c0(a4)                     ; far call -> _SetDemoAborted
 	addq.w	#2,sp
 _LAB_13a44:
 	bra.w	_LAB_1393e

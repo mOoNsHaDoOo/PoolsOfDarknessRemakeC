@@ -9,10 +9,10 @@ extern volatile UBYTE DAT_75b81;
 extern Player * volatile PartyList;
 
 /*
- * FUN_13234   [$13234, original module m131a2]
+ * RestHourlyStudyTick   [$13234, original module m131a2]
  * called from: AskStopResting
  */
-void FUN_13234(UBYTE *p1)
+void RestHourlyStudyTick(UBYTE *p1)
 
 {
   BYTE cVar1;

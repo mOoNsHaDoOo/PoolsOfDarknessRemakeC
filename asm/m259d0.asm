@@ -7,22 +7,22 @@
 	xdef	_EffectConSaveBonus
 	xdef	_EffectConSaveBonusMagic
 	xref	_EffectPoisonAttackMinus2
-	xref	_FUN_259e8
+	xref	_EffectParalyzeAdjacentTarget
 	xref	_EffectDisplacement
 	xref	_EffectImmuneFear
 	xref	_EffectImmuneFire
 	xref	_EffectResistCharmSleep90
 	xref	_EffectImmuneCold
-	xref	_FUN_25bd2
+	xref	_EffectRandomSecondAttacks
 	xref	_EffectTerrifyAura
-	xref	_DAT_77902
+	xref	_SaveRollValue
 	xref	_DAT_77903
 
 	section	text,code
 
 ; _EffectPoisonAttackMinus2 [$259d0-$259e8] is implemented in C (src/)
 
-; _FUN_259e8 [$259e8-$25a22] is implemented in C (src/)
+; _EffectParalyzeAdjacentTarget [$259e8-$25a22] is implemented in C (src/)
 
 ; _EffectDisplacement [$25a22-$25a6c] is implemented in C (src/)
 
@@ -97,7 +97,7 @@ _LAB_25b02:
 	jmp	_LAB_25b04(pc,d0.w)
 _LAB_25b04	equ	_LAB_25b02+2
 _LAB_25b06:
-	add.b	d2,_DAT_77902(a4)
+	add.b	d2,_SaveRollValue(a4)
 _LAB_25b0a:
 	bra.w	_LAB_25a96
 
@@ -168,13 +168,13 @@ _LAB_25bac:
 	jmp	_LAB_25bae(pc,d0.w)
 _LAB_25bae	equ	_LAB_25bac+2
 _LAB_25bb0:
-	add.b	d2,_DAT_77902(a4)
+	add.b	d2,_SaveRollValue(a4)
 _LAB_25bb4:
 	bra.w	_LAB_25b46
 
 ; _EffectImmuneCold [$25bb6-$25bd2] is implemented in C (src/)
 
-; _FUN_25bd2 [$25bd2-$25c02] is implemented in C (src/)
+; _EffectRandomSecondAttacks [$25bd2-$25c02] is implemented in C (src/)
 
 ; _EffectTerrifyAura [$25c02-$25c8a] is implemented in C (src/)
 _LAB_25c8a:

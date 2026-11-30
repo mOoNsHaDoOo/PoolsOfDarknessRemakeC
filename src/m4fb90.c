@@ -13,21 +13,21 @@ extern volatile LONG DAT_73894;
 extern volatile LONG DAT_75098;
 extern volatile UBYTE DAT_7509c;
 extern volatile UBYTE DAT_7509d;
-extern volatile LONG DAT_7509e;
 extern volatile LONG DAT_752a6;
+extern volatile LONG DiskPromptHook;
 extern __far UBYTE LAB_4fce4;
 extern __far BYTE LAB_4fce8[];
 extern __far BYTE LAB_4fdd8[];
 extern __far BYTE LAB_4fe0a[];
 
 /*
- * FUN_4fb90   [$4fb90, original module m4fb90]
+ * SetDiskPromptHook   [$4fb90, original module m4fb90]
  * called from: GameMain, LoadMusicData
  */
-void FUN_4fb90(LONG p1,WORD p2,LONG p3,WORD p4)
+void SetDiskPromptHook(LONG p1,WORD p2,LONG p3,WORD p4)
 
 {
-  DAT_7509e = p1;
+  DiskPromptHook = p1;
   DAT_73882 = (UBYTE)p2;
   DAT_73884 = p3;
   DAT_73888 = (UBYTE)p4;
@@ -35,10 +35,10 @@ void FUN_4fb90(LONG p1,WORD p2,LONG p3,WORD p4)
 }
 
 /*
- * FUN_4fbaa   [$4fbaa, original module m4fb90]
+ * ScanDiskDirFirst   [$4fbaa, original module m4fb90]
  * called from: LoadGameFromWhere, RequestSaveDisk, ScanCharacterFiles
  */
-BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
+BYTE ScanDiskDirFirst(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
 
 {
   WORD iVar1;
@@ -113,7 +113,7 @@ BYTE FUN_4fbaa(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
 void InitTileLibrary(void)
 
 {
-  RegisterLibSignature(0x54494c45,(LONG)FUN_4fe9e);
+  RegisterLibSignature(0x54494c45,(LONG)InvertTileMaskCb);
   FUN_5062a(8);
   return;
 }

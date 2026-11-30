@@ -13,7 +13,7 @@ extern __far BYTE LAB_3da50[];
 
 /*
  * UnloadPicFile   [$3da24, original module m3da24]
- * called from: DoMoveForward, EclCombat, FUN_30118, LoadPicFile, SwitchDisplayMode
+ * called from: DoMoveForward, EclCombat, EnterArea, LoadPicFile, SwitchDisplayMode
  */
 void UnloadPicFile(void)
 

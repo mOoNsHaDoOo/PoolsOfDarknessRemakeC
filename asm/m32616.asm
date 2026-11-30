@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_JoinItems
-	xref	_FUN_32616
+	xref	_CountPartyContainerItems
 	xref	_ALV_701b6
 	xref	_ALV_70210
 	xref	_ALV_7021c
@@ -17,7 +17,7 @@
 
 	section	text,code
 
-; _FUN_32616 [$32616-$3264e] is implemented in C (src/)
+; _CountPartyContainerItems [$32616-$3264e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _JoinItems   [$3264e]
@@ -84,7 +84,7 @@ _LAB_326ea:
 	movea.l	42(a2),a2
 	bra.w	_LAB_326d4
 _LAB_326f0:
-	jsr	_FUN_32616
+	jsr	_CountPartyContainerItems
 	moveq	#0,d1
 	move.b	d6,d1
 	add.w	d1,d0

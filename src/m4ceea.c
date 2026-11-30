@@ -8,7 +8,7 @@
 
 /*
  * HumanFormerClass   [$4ceea, original module m4ceea]
- * called from: DualClassMenu, FUN_27724
+ * called from: DualClassMenu, PartyMenuKeyHandler
  */
 BYTE HumanFormerClass(Player *p1)
 
@@ -83,7 +83,7 @@ BYTE DualClassLevel(Player *p1)
 
 /*
  * IsHuman   [$4cfd6, original module m4ceea]
- * called from: DualClassMenu, FUN_27724
+ * called from: DualClassMenu, PartyMenuKeyHandler
  */
 BYTE IsHuman(Player *p1)
 

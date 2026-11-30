@@ -10,7 +10,7 @@ extern __far BYTE LAB_42714[];
 
 /*
  * SpellInvisibilityToAnimals   [$426f6, original module m426f6]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellInvisibilityToAnimals(void)
 

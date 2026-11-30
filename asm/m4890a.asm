@@ -9,18 +9,18 @@
 	xdef	_RebuildOccupancy
 	xdef	_DrawCombatCellAt
 	xref	_FUN_4890a
-	xref	_FUN_4890c
-	xref	_FUN_48914
+	xref	_SetDemoAborted
+	xref	_IsDemoAborted
 	xref	_ClearMem
-	xref	_FUN_48946
-	xref	_FUN_489ce
+	xref	_ReadGameKey
+	xref	_FlushKeys
 	xref	_FlushKeyboard
 	xref	_NewItem
 	xref	_FreeItem
-	xref	_FUN_48a24
+	xref	_ResetCombatants
 	xref	_ShapeCell
 	xref	_UpdateViewPositions
-	xref	_FUN_48b02
+	xref	_SelectCombatTileset
 	xref	_RedrawGroundAt
 	xref	_CombatMapCell
 	xref	_InView
@@ -37,7 +37,7 @@
 	xref	_PlaceCombatant
 	xref	_SetCombatantFrame
 	xref	_ClipCombatView
-	xref	_FUN_49d3a
+	xref	_CombatCellWithOverlays
 	xref	_DirectionBetween
 	xref	_DirectionToward
 	xref	_DrawCombatCell
@@ -62,9 +62,9 @@
 
 ; _FUN_4890a [$4890a-$4890c] is implemented in C (src/)
 
-; _FUN_4890c [$4890c-$48914] is implemented in C (src/)
+; _SetDemoAborted [$4890c-$48914] is implemented in C (src/)
 
-; _FUN_48914 [$48914-$4891c] is implemented in C (src/)
+; _IsDemoAborted [$48914-$4891c] is implemented in C (src/)
 
 ; _ClearMem [$4891c-$4892e] is implemented in C (src/)
 
@@ -76,16 +76,16 @@
 _QuitGame:
 	clr.w	-(sp)
 	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
-	jsr	_ALV_70648(a4)                     ; far call -> _FUN_3fcf4
+	jsr	_ALV_70648(a4)                     ; far call -> _UnloadMusicModule
 	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)
 	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
 	addq.w	#4,sp
 	rts
 
-; _FUN_48946 [$48946-$489ce] is implemented in C (src/)
+; _ReadGameKey [$48946-$489ce] is implemented in C (src/)
 
-; _FUN_489ce [$489ce-$489d2] is implemented in C (src/)
+; _FlushKeys [$489ce-$489d2] is implemented in C (src/)
 
 ; _FlushKeyboard [$489d2-$489e4] is implemented in C (src/)
 
@@ -93,19 +93,19 @@ _QuitGame:
 
 ; _FreeItem [$48a04-$48a24] is implemented in C (src/)
 
-; _FUN_48a24 [$48a24-$48a38] is implemented in C (src/)
+; _ResetCombatants [$48a24-$48a38] is implemented in C (src/)
 
 ; _ShapeCell [$48a38-$48a98] is implemented in C (src/)
 
 ; _UpdateViewPositions [$48a98-$48b02] is implemented in C (src/)
 
-; _FUN_48b02 [$48b02-$48b0e] is implemented in C (src/)
+; _SelectCombatTileset [$48b02-$48b0e] is implemented in C (src/)
 
 ; _RedrawGroundAt [$48b0e-$48cbc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _RedrawCombatCell   [$48cbc]
-; called from: $7070a, _AimCursor, _CenterView, _CombatantTurn, _FUN_1980a, _TargetMenu
+; called from: $7070a, _AimCursor, _CenterView, _ChooseCombatSpellTargets, _CombatantTurn, _TargetMenu
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _RedrawCombatCell:
@@ -500,7 +500,7 @@ _LAB_490ac:
 
 ; _ClipCombatView [$49d22-$49d3a] is implemented in C (src/)
 
-; _FUN_49d3a [$49d3a-$49e56] is implemented in C (src/)
+; _CombatCellWithOverlays [$49d3a-$49e56] is implemented in C (src/)
 
 ; _DirectionBetween [$49e56-$4a02a] is implemented in C (src/)
 

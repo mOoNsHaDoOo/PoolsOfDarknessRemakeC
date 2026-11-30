@@ -20,7 +20,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellFireball   [$419a4, original module m419a4]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellFireball(void)
 
@@ -101,7 +101,7 @@ void CounterEffectOnSide(WORD p1,WORD p2,LONG p3)
 
 /*
  * SpellHaste   [$41b8a, original module m419a4]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellHaste(void)
 

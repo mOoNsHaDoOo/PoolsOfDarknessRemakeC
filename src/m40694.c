@@ -10,7 +10,7 @@ extern __far BYTE LAB_406b2[];
 
 /*
  * SpellProtection   [$40694, original module m40694]
- * called from: FUN_44b98, FUN_44d32
+ * called from: InitSpellHandlers, InitSpellHandlersPart1
  */
 void SpellProtection(void)
 

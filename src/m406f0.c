@@ -10,7 +10,7 @@ extern __far UBYTE LAB_40724;
 
 /*
  * SpellBurningHands   [$406f0, original module m406f0]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellBurningHands(void)
 

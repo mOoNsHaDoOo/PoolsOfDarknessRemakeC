@@ -101,7 +101,7 @@ WORD EclReadCharVar(WORD p1)
     else if ((((p1 == 0x53c) || (p1 == 0x53d)) || (p1 == 0x53e)) ||
             (((p1 == 0x53f || (p1 == 0x540)) || ((p1 == 0x541 || ((p1 == 0x542 || (p1 == 0x543))))))
             )) {
-      uVar2 = (UWORD)CurrentPlayer->saving_throw[(ULONG)(p1 - 0x53c) + 8];
+      uVar2 = (UWORD)CurrentPlayer->thief_skill[p1 - 0x53c];
     }
     else if ((((p1 == 0x54c) || (p1 == 0x54d)) || (p1 == 0x54e)) ||
             (((p1 == 0x54f || (p1 == 0x550)) || (p1 == 0x551)))) {
@@ -128,7 +128,7 @@ WORD EclReadCharVar(WORD p1)
       uVar2 = (UWORD)CurrentPlayer->armor_class_base;
     }
     else if (p1 == 0x5ec) {
-      uVar2 = (UWORD)CurrentPlayer->unk_0ca;
+      uVar2 = (UWORD)CurrentPlayer->magic_resistance;
     }
     else if (p1 == 0x5ee) {
       uVar2 = (UWORD)(BYTE)CurrentPlayer->status;
@@ -221,14 +221,14 @@ void EclWriteVar(WORD p1,WORD p2,WORD p3)
       PartyY = bVar3;
     }
     else if (p1 == 0x3a) {
-      if (((UWORD)GameVars->unk_03a != p2) && ((UWORD)p2 < 5)) {
+      if (((UWORD)GameVars->area_style != p2) && ((UWORD)p2 < 5)) {
         if (p2 == 4) {
           LoadFrame(0);
         }
         else {
           LoadFrame(p2);
         }
-        GameVars->unk_03a = bVar3;
+        GameVars->area_style = bVar3;
         RedrawScreen();
       }
     }
@@ -268,7 +268,7 @@ void EclWriteStringVar(WORD p1,UBYTE *p2)
   cVar2 = EclVarRegion(p1);
   uVar1 = StrLength((LONG)p2);
   if (cVar2 == '\0') {
-    FUN_3d4ca((Player *)p2,(Player *)(&GameVars->unk_000 + (UWORD)p1),uVar1 & 0xff);
+    CopyBytes((Player *)p2,(Player *)(&GameVars->unk_000 + (UWORD)p1),uVar1 & 0xff);
     (&GameVars->unk_000)[p1 + (uVar1 & 0xff)] = 0;
   }
   else if ((cVar2 == 1) && (p1 == 0x401)) {

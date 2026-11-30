@@ -67,7 +67,7 @@ BYTE MonsterTurn(Player *p1)
       bVar5++;
       if (0x14 < bVar5) {
         (*(BYTE *)((UBYTE *)frame_ + 11)) = 1;
-        cVar3 = FUN_17372(p1);
+        cVar3 = MonsterEndTurn(p1);
         bVar6 = cVar3 == '\0';
       }
       DAT_76965 = '\0';
@@ -103,7 +103,7 @@ BYTE MonsterTurn(Player *p1)
         if (bVar4 == 0) {
           cVar3 = AiPickTarget(p1,0xff,0,0,0);
           if (cVar3 == '\0') {
-            (*(BYTE *)((UBYTE *)frame_ + 11)) = FUN_17372(p1);
+            (*(BYTE *)((UBYTE *)frame_ + 11)) = MonsterEndTurn(p1);
           }
           else {
             MonsterMove(p1);
@@ -117,7 +117,7 @@ BYTE MonsterTurn(Player *p1)
           p2 = (Player *)
                (&Combatants)[*(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)(uVar2 & 0xff) + 3)];
           cVar3 = HasRangedWeapon(p1);
-          if (((cVar3 == '\0') || (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')) ||
+          if (((cVar3 == '\0') || (cVar3 = IsThrowingWeaponReadied(p1), cVar3 != '\0')) ||
              (cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0')) {
             cVar3 = CombatantDistance(p1,p2);
             if ((cVar3 == 1) || (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
@@ -147,7 +147,7 @@ BYTE MonsterTurn(Player *p1)
           cVar3 = HasRangedWeapon(p1);
           if (cVar3 != '\0') {
             DAT_76965 = GetAmmunition(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
-            cVar3 = FUN_2b0e6(p1);
+            cVar3 = IsThrowingWeaponReadied(p1);
             if ((cVar3 != '\0') && (cVar3 = CombatantDistance(p1,p2), cVar3 == 1)) {
               (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
             }
@@ -172,10 +172,10 @@ BYTE MonsterTurn(Player *p1)
 }
 
 /*
- * FUN_17372   [$17372, original module m16f84]
+ * MonsterEndTurn   [$17372, original module m16f84]
  * called from: FleeInPanic, MonsterMove, MonsterTurn
  */
-BYTE FUN_17372(Player *p1)
+BYTE MonsterEndTurn(Player *p1)
 
 {
   BYTE cVar1;
@@ -205,7 +205,7 @@ BYTE CheckCombatHotkeys(Player *p1)
   bVar3 = false;
   cVar1 = PollKey();
   if (cVar1 != '\0') {
-    cVar1 = FUN_48946();
+    cVar1 = ReadGameKey();
     if (cVar1 == '\r') {
       DAT_75e28 = DAT_75e28 == '\0';
       if ((UBYTE)DAT_75e28) {
@@ -230,6 +230,6 @@ BYTE CheckCombatHotkeys(Player *p1)
       }
     }
   }
-  FUN_489ce();
+  FlushKeys();
   return bVar3;
 }

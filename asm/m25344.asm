@@ -6,13 +6,13 @@
 
 	xdef	_LAB_253aa
 	xref	_EffectPoisonAttack
-	xref	_FUN_2535a
+	xref	_EffectPetrifyingTouch
 
 	section	text,code
 
 ; _EffectPoisonAttack [$25344-$2535a] is implemented in C (src/)
 
-; _FUN_2535a [$2535a-$253aa] is implemented in C (src/)
+; _EffectPetrifyingTouch [$2535a-$253aa] is implemented in C (src/)
 _LAB_253aa:
 	dc.b	'is turned to stone',0
 	dc.b	$00

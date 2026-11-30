@@ -40,10 +40,10 @@ BYTE AiTryTurnUndead(Player *p1)
 }
 
 /*
- * FUN_168a6   [$168a6, original module m16828]
+ * AiTryUseItem   [$168a6, original module m16828]
  * called from: FleeInPanic
  */
-BYTE FUN_168a6(void)
+BYTE AiTryUseItem(void)
 
 {
   return '\0';
@@ -63,7 +63,7 @@ BYTE AiTryCast(Player *p1)
   BYTE local_9 [69];   /* Ghidra: 5 */
   
   if (p1->turn->fleeing == 0) {
-    if (((GameVars->unk_002 == 0) && (p1->turn->can_cast != 0)) &&
+    if (((GameVars->no_magic == 0) && (p1->turn->can_cast != 0)) &&
        ((0x7e < p1->control || (DAT_75e28 != '\0')))) {
       local_9[0] = '\0';
       bVar3 = AiChooseSpell(p1);

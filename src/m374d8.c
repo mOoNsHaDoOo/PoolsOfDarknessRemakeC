@@ -12,13 +12,13 @@ extern volatile UBYTE DAT_71c3c;
 extern volatile UBYTE DAT_72361;
 extern volatile BYTE DAT_72362;
 extern UBYTE * volatile DAT_734de;
-extern volatile LONG DAT_74f30;
 extern Player * volatile DAT_74f8a;
 extern volatile BYTE DAT_757c6;
 extern volatile BYTE DAT_772b6;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_38374[];
 extern volatile UBYTE MenuEntries;
+extern volatile LONG PrevButtonClassProc;
 
 /*
  * FUN_374d8   [$374d8, original module m374d8]
@@ -52,7 +52,7 @@ WORD SignOf(WORD p1)
 
 /*
  * LineInit   [$37608, original module m374d8]
- * called from: AnimateMissile, FUN_46516, LightningBoltPath, LineOfSight
+ * called from: AnimateMissile, LightningBoltPath, LineInitPoints, LineOfSight
  */
 void LineInit(UBYTE *p1)
 
@@ -76,7 +76,7 @@ void LineInit(UBYTE *p1)
 
 /*
  * LineStep   [$3766e, original module m374d8]
- * called from: AnimateMissile, FUN_46588, FindConeTargets, LightningBoltPath, LineOfSight
+ * called from: AnimateMissile, FindConeTargets, LightningBoltPath, LineOfSight, TraceLineCells
  */
 BYTE LineStep(UBYTE *p1)
 
@@ -128,7 +128,7 @@ BYTE LineStep(UBYTE *p1)
 
 /*
  * LineOfSight   [$37798, original module m374d8]
- * called from: AimMenu, CombatSpellTargets, FUN_1c0fc, FUN_43cea, FindConeTargets, FindInArea, MonsterTurn, TargetMenu
+ * called from: AiPickRayTarget, AimMenu, CombatSpellTargets, FindConeTargets, FindInArea, MeteorLineOfSight, MonsterTurn, TargetMenu
  */
 BYTE LineOfSight(WORD p1,WORD p2,UBYTE *p3,LONG p4,UBYTE *p5)
 
@@ -214,21 +214,21 @@ void MenuInitEntries(WORD p1)
 }
 
 /*
- * FUN_38160   [$38160, original module m374d8]
+ * InstallButtonClass   [$38160, original module m374d8]
  * called from: InitGame
  */
-void FUN_38160(void)
+void InstallButtonClass(void)
 
 {
-  DAT_74f30 = SetGadgetClass(1,FUN_37f40);
+  PrevButtonClassProc = SetGadgetClass(1,ButtonClassProc);
   return;
 }
 
 /*
- * FUN_38174   [$38174, original module m374d8]
- * called from: FUN_278cc
+ * PartyListReclicked   [$38174, original module m374d8]
+ * called from: PartyMenuGadgets
  */
-BYTE FUN_38174(void)
+BYTE PartyListReclicked(void)
 
 {
   return DAT_72362;
@@ -236,7 +236,7 @@ BYTE FUN_38174(void)
 
 /*
  * SetChosenPlayer   [$38184, original module m374d8]
- * called from: ChooseCharacter, FUN_388ac
+ * called from: ChooseCharacter, PartyListClickChosen
  */
 void SetChosenPlayer(Player *p1)
 
@@ -246,10 +246,10 @@ void SetChosenPlayer(Player *p1)
 }
 
 /*
- * FUN_38192   [$38192, original module m374d8]
- * called from: FUN_387da, TreasureMenu
+ * SetTreasurePartyPick   [$38192, original module m374d8]
+ * called from: PartyListClickCurrent, TreasureMenu
  */
-void FUN_38192(WORD p1)
+void SetTreasurePartyPick(WORD p1)
 
 {
   DAT_72361 = (UBYTE)p1;
@@ -304,15 +304,15 @@ void ClearStatusLine(void)
     DrawResourcePicture(8000,8000,1,4);
   }
   ResetClipRect();
-  FUN_38a7c();
+  InvalidateMenuBar();
   return;
 }
 
 /*
- * FUN_38244   [$38244, original module m374d8]
+ * ClearMenuLine   [$38244, original module m374d8]
  * called from: AimCursor, CastSpell, CastSpellMessage, TargetMenu
  */
-void FUN_38244(void)
+void ClearMenuLine(void)
 
 {
   SetClipRect(0x1f98,8000,0x1f9d,0x1fe0);
@@ -322,14 +322,14 @@ void FUN_38244(void)
 }
 
 /*
- * FUN_38276   [$38276, original module m374d8]
+ * RedrawFrameResetMenu   [$38276, original module m374d8]
  * called from: BuildCombatMenu
  */
-void FUN_38276(void)
+void RedrawFrameResetMenu(void)
 
 {
   DrawResourcePicture(8000,8000,1,6);
-  FUN_38a7c();
+  InvalidateMenuBar();
   return;
 }
 
@@ -362,16 +362,16 @@ BYTE AskYesNo(UBYTE *p1)
 
 /*
  * ShowPressReturn   [$38300, original module m374d8]
- * called from: FUN_38396, FUN_383a4, WaitContinue
+ * called from: PressReturnMenu, WaitContinue, WaitPressReturn
  */
 void ShowPressReturn(void)
 
 {
-  FUN_489ce();
+  FlushKeys();
   DrawOnFrontScreen(1);
   ClearStatusLine();
   PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
-  FUN_38a7c();
+  InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(1);
   DrawGadgets(1);

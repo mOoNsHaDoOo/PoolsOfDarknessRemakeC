@@ -132,7 +132,7 @@ void CombatAttacks(Player *p1,WORD p2)
         cVar6 = CanAttack(p1_00,p1,0);
         if ((cVar6 != '\0') &&
            ((cVar6 = HasRangedWeapon(p1_00), cVar6 == '\0' ||
-            (cVar6 = FUN_2b0e6(p1_00), cVar6 != '\0')))) {
+            (cVar6 = IsThrowingWeaponReadied(p1_00), cVar6 != '\0')))) {
           for ((*(UBYTE *)((UBYTE *)frame_ + 0)) = p1_00->turn->facing + 6; (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 0)) <= p1_00->turn->facing + 10;
               (*(UBYTE *)((UBYTE *)frame_ + 0)) = (*(UBYTE *)((UBYTE *)frame_ + 0)) + 1) {
             if (!bVar2) {

@@ -7,7 +7,7 @@
 	xdef	_LAB_5341a
 	xdef	_PlotPixel
 	xdef	_FUN_54178
-	xdef	_FUN_5417a
+	xdef	_UnpackRleClipped
 	xref	_ResumeDisplay
 	xref	_CloseDisplay
 	xref	_SuspendDisplay
@@ -15,13 +15,13 @@
 	xref	_SwapScreens
 	xref	_ShowFrontScreen
 	xref	_CopyHiddenScreen
-	xref	_FUN_5320a
-	xref	_FUN_53214
+	xref	_SwapAndCopyScreen
+	xref	_MergeScreenPlanes
 	xref	_SelectDrawBuffer
 	xref	_DrawingHidden
 	xref	_ReadPaletteFile
 	xref	_LoadPaletteFile
-	xref	_FUN_5341e
+	xref	_ColourPlaneMasks
 	xref	_FillRect
 	xref	_SetPen
 	xref	_DrawRect
@@ -81,9 +81,9 @@
 
 ; _CopyHiddenScreen [$53000-$5320a] is implemented in C (src/)
 
-; _FUN_5320a [$5320a-$53214] is implemented in C (src/)
+; _SwapAndCopyScreen [$5320a-$53214] is implemented in C (src/)
 
-; _FUN_53214 [$53214-$53362] is implemented in C (src/)
+; _MergeScreenPlanes [$53214-$53362] is implemented in C (src/)
 
 ; _SelectDrawBuffer [$53362-$5338a] is implemented in C (src/)
 
@@ -95,11 +95,11 @@
 _LAB_5341a:
 	dc.b	$46,$4f,$4e,$00
 
-; _FUN_5341e [$5341e-$53470] is implemented in C (src/)
+; _ColourPlaneMasks [$5341e-$53470] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PlotPixel   [$53470]
-; called from: _FUN_4e538
+; called from: _PrintFmtPutChar
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _PlotPixel:
@@ -206,28 +206,28 @@ _LAB_5351e:
 	move.w	d0,-(sp)
 	pea	_DAT_755aa(a4)
 	pea	_DAT_755ac(a4)
-	jsr	_FUN_5341e
+	jsr	_ColourPlaneMasks
 	move.w	#2,-(sp)
 	move.b	d6,d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	pea	_DAT_755a6(a4)
 	pea	_DAT_755a8(a4)
-	jsr	_FUN_5341e
+	jsr	_ColourPlaneMasks
 	move.w	#4,-(sp)
 	move.b	d6,d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	pea	_DAT_755a2(a4)
 	pea	_DAT_755a4(a4)
-	jsr	_FUN_5341e
+	jsr	_ColourPlaneMasks
 	move.w	#8,-(sp)
 	move.b	d6,d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	pea	_DAT_7559e(a4)
 	pea	_DAT_755a0(a4)
-	jsr	_FUN_5341e
+	jsr	_ColourPlaneMasks
 	move.b	d6,d0
 	ext.w	d0
 	move.w	d0,_DAT_73e10(a4)
@@ -333,11 +333,11 @@ _FUN_54178:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5417a   [$5417a]
+; _UnpackRleClipped   [$5417a]
 ; called from: _DrawImageClipped
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) long, 16(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_5417a:
+_UnpackRleClipped:
 	movem.l	d2-d7/a2-a3,-(sp)
 	move.l	44(sp),d6
 	movea.l	48(sp),a2

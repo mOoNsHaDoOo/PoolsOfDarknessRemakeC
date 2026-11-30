@@ -18,7 +18,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellHarm   [$41f36]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellHarm:

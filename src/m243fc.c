@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_75b10;
+extern volatile UBYTE EffectAddSuppressed;
 extern __far BYTE LAB_24458[];
 
 /*
@@ -23,9 +23,9 @@ void PoisonedEffect(Player *p1,WORD p2,WORD p3,WORD p4)
     if (cVar1 != '\0') {
       KnockOut(p1,6,(LONG)LAB_24458 /* "dies from poison" */);
     }
-    DAT_75b10 = 1;
+    EffectAddSuppressed = 1;
     RemoveEffect(p1,EF_SLOW_POISON,(Player *)0x0);
-    DAT_75b10 = 0;
+    EffectAddSuppressed = 0;
   }
   return;
 }

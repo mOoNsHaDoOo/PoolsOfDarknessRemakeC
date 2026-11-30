@@ -10,7 +10,7 @@ extern Player * volatile CurrentPlayer;
 
 /*
  * SpellPrayer   [$41828, original module m41828]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellPrayer(void)
 

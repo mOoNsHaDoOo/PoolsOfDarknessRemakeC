@@ -10,7 +10,7 @@ extern __far BYTE LAB_51f50[];
 
 /*
  * GlibFindId   [$51d52, original module m51d52]
- * called from: CopyGlibEntry, FUN_2c522
+ * called from: CopyGlibEntry, FindPictureFrameId
  */
 WORD GlibFindId(Player *p1,WORD p2)
 
@@ -34,10 +34,10 @@ WORD GlibFindId(Player *p1,WORD p2)
 }
 
 /*
- * FUN_51db6   [$51db6, original module m51d52]
- * called from: FUN_26e6e, FUN_2c020
+ * GlibFileHasEntry   [$51db6, original module m51d52]
+ * called from: ReadDataFileBlock, ReadPictureBlock
  */
-WORD FUN_51db6(WORD p1,WORD p2)
+WORD GlibFileHasEntry(WORD p1,WORD p2)
 
 {
     LONG frame_[7];   /* original stack frame: local_a=-$a, local_8=-$8, local_6=-$6 */
@@ -71,7 +71,7 @@ WORD FUN_51db6(WORD p1,WORD p2)
 
 /*
  * GlibFileSeekItem   [$51e4e, original module m51d52]
- * called from: FUN_26e6e, FUN_2c020, FUN_51db6, ReadGlibItemCallback
+ * called from: GlibFileHasEntry, ReadDataFileBlock, ReadGlibItemCallback, ReadPictureBlock
  */
 LONG GlibFileSeekItem(WORD p1,WORD p2)
 

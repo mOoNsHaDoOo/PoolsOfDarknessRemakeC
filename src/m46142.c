@@ -6,20 +6,20 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
+extern volatile ULONG CombatTilesetPic;
 extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_731a0;
 extern volatile UBYTE DAT_74ffc;
-extern volatile ULONG DAT_75cf4;
 extern UBYTE * volatile DAT_77942;
 extern volatile SpellInfo SpellTable[128];
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_46516   [$46516, original module m46142]
+ * LineInitPoints   [$46516, original module m46142]
  * called from: FindConeTargets
  */
-void FUN_46516(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
+void LineInitPoints(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
   *(WORD *)p5 = (WORD)(BYTE)p1;
@@ -57,10 +57,10 @@ void ClampToCombatMap(UBYTE *p1,UBYTE *p2)
 }
 
 /*
- * FUN_46588   [$46588, original module m46142]
+ * TraceLineCells   [$46588, original module m46142]
  * called from: FindConeTargets
  */
-void FUN_46588(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
+void TraceLineCells(UBYTE *p1,LONG p2,UBYTE *p3,LONG p4,LONG p5)
 
 {
   UBYTE bVar1;
@@ -177,30 +177,30 @@ void FUN_46bea(void)
 }
 
 /*
- * FUN_46bec   [$46bec, original module m46142]
+ * LoadCombatTileset   [$46bec, original module m46142]
  * called from: LoadCombatBackdrop
  */
-void FUN_46bec(UBYTE *p1,WORD p2,WORD p3)
+void LoadCombatTileset(UBYTE *p1,WORD p2,WORD p3)
 
 {
   SetPictureGroup(0x32);
   if ((BYTE)p3 == '\0') {
-    LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&DAT_75cf4);
+    LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&CombatTilesetPic);
   }
   else {
     DAT_731a0 = p3 & 0xff;
-    LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&DAT_75cf4);
+    LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&CombatTilesetPic);
   }
   FUN_2cad0();
-  FUN_489ce();
+  FlushKeys();
   return;
 }
 
 /*
- * FUN_46c60   [$46c60, original module m46142]
+ * FreeCombatIcon   [$46c60, original module m46142]
  * called from: DrawBodyChoices, DrawHeadChoices, EndCombatCleanup, RemoveCurrentMember
  */
-void FUN_46c60(WORD p1)
+void FreeCombatIcon(WORD p1)
 
 {
   CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,p1 & 0xff);

@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CheatCode;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757c6;
@@ -15,7 +16,6 @@ extern Player * volatile DAT_76e4a;
 extern volatile UBYTE DAT_76e4e;
 extern volatile BYTE DAT_76e4f;
 extern volatile UWORD DAT_76e50;
-extern volatile UBYTE DAT_76e52;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_1b452[];
 extern Player * volatile PartyList;
@@ -38,7 +38,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   
   DAT_757b0 = 1;
   DAT_76d4c = 0;
-  FUN_29d7e(0x1e,0,0,0);
+  CopyMissileFrame(0x1e,0,0,0);
   SetMem(p7,10,0);
   *(UBYTE *)p6 = 0;
   DAT_76e4e = (UBYTE)p2;
@@ -205,7 +205,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
     }
   }
   if ((BYTE)p3 != '\0') {
-    FUN_38244();
+    ClearMenuLine();
   }
   return;
 }
@@ -224,8 +224,8 @@ BYTE GodsIntervene(void)
   Player *p1_00;
   UBYTE *p2;
   
-  p2 = &DAT_76e52;
-  p1 = (UBYTE *)FUN_3d524(3);
+  p2 = &CheatCode;
+  p1 = (UBYTE *)GetProgramArg(3);
   sVar1 = CompareStrings(p1,p2);
   if (sVar1 == 0) {
     ShowStatus((LONG)LAB_1b452 /* "The Gods intervene!" */);

@@ -7,7 +7,6 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG BigPicture;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_74e19;
 extern volatile UBYTE DAT_75e24;
 extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76950;
@@ -40,6 +39,7 @@ extern volatile UBYTE DAT_77a05;
 extern volatile UBYTE DAT_77a0a;
 extern volatile UBYTE DAT_77a1c;
 extern volatile UBYTE DAT_77a1d;
+extern volatile UBYTE EclNewProgram;
 extern volatile BYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
@@ -56,9 +56,10 @@ extern __far BYTE LAB_2e61d[];
 void EclApproach(void)
 
 {
-  if (GameVars->unk_037 != 0) {
-    GameVars->unk_037--;
-    LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
+  if (GameVars->encounter_distance != 0) {
+    GameVars->encounter_distance--;
+    LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->encounter_distance,
+               &DAT_772b8);
   }
   EclPC++;
   return;
@@ -262,9 +263,9 @@ void EclNewEcl(void)
   uVar1 = EclEvalOperand(1);
   DAT_77a0a = (UBYTE)uVar1;
   LoadEclProgram(uVar1 & 0xff);
-  FUN_203ba();
+  EclStartArea();
   EclStop = 1;
-  DAT_74e19 = 1;
+  EclNewProgram = 1;
   SetMem(&DAT_772b8,2,0);
   return;
 }

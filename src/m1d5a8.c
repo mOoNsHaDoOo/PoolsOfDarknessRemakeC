@@ -36,9 +36,9 @@ BYTE IconEditorMain(void)
   DAT_74994 = '\0';
   DAT_7499e = 10;
   DrawIconEditor();
-  FUN_1cef8();
+  LoadEditedIcon();
   DrawIconPreview(1,2);
-  FUN_38a7c();
+  InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(2);
   AddUiGadget(1);

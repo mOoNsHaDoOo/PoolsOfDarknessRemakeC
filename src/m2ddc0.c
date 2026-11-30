@@ -6,7 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_74e12;
 extern Player * volatile DAT_74e14;
 extern volatile BYTE DAT_74e18;
 extern volatile UBYTE DAT_768fc;
@@ -30,18 +29,19 @@ extern volatile UBYTE DAT_77a1d;
 extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
 extern volatile GameVars * GameVars;
+extern volatile UBYTE LoadGameRequested;
 extern volatile UBYTE PartyFacing;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
 
 /*
- * FUN_2ddc0   [$2ddc0, original module m2ddc0]
+ * SetLoadGameRequested   [$2ddc0, original module m2ddc0]
  * called from: AdventureLoop, CampMenu, GameMain, LoadGameMenu
  */
-void FUN_2ddc0(WORD p1)
+void SetLoadGameRequested(WORD p1)
 
 {
-  DAT_74e12 = (UBYTE)p1;
+  LoadGameRequested = (UBYTE)p1;
   return;
 }
 
@@ -178,16 +178,17 @@ void EclSetupMonster(void)
   sVar1 = EclEvalOperand(1);
   DAT_77a1d = (UBYTE)sVar1;
   sVar1 = EclEvalOperand(2);
-  GameVars->unk_038 = (UBYTE)sVar1;
+  GameVars->encounter_distance_start = (UBYTE)sVar1;
   sVar1 = EclEvalOperand(3);
   DAT_77a1c = (UBYTE)sVar1;
   sVar1 = EclEvalOperand(4);
   DAT_768fc = (UBYTE)sVar1;
-  bVar2 = FUN_20560((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
-  GameVars->unk_037 = bVar2;
-  if (GameVars->unk_038 < GameVars->unk_037) {
-    GameVars->unk_037 = GameVars->unk_038;
+  bVar2 = FreeStepsInDirection((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
+  GameVars->encounter_distance = bVar2;
+  if (GameVars->encounter_distance_start < GameVars->encounter_distance) {
+    GameVars->encounter_distance = GameVars->encounter_distance_start;
   }
-  LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->unk_037,&DAT_772b8);
+  LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->encounter_distance,&DAT_772b8)
+  ;
   return;
 }

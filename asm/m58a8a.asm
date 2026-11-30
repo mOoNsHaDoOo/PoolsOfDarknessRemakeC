@@ -41,7 +41,7 @@ _WaitGadgetEvent:
 	pea	-4(a5)
 	pea	-2(a5)
 	move.w	#7,-(sp)
-	jsr	_ALV_70ac8(a4)                     ; far call -> _FUN_56eb6
+	jsr	_ALV_70ac8(a4)                     ; far call -> _InputMouseClick
 	move.w	d0,d3
 	moveq	#0,d2
 	movea.l	_GadgetTable(a4),a2
@@ -148,10 +148,10 @@ _LAB_58b9a:
 	jsr	_ALV_70b9a(a4)                     ; far call -> _SetPointerImage
 	addq.w	#4,sp
 _LAB_58ba2:
-	jsr	_ALV_70ad4(a4)                     ; far call -> _FUN_56efa
+	jsr	_ALV_70ad4(a4)                     ; far call -> _InputKeyPressed
 	tst.b	d0
 	beq.w	_LAB_58c22
-	jsr	_ALV_70ada(a4)                     ; far call -> _FUN_56f02
+	jsr	_ALV_70ada(a4)                     ; far call -> _InputGetKey
 	move.w	d0,d3
 	moveq	#0,d2
 	movea.l	_GadgetTable(a4),a2
@@ -207,7 +207,7 @@ _LAB_58c22:
 
 ;----------------------------------------------------------------------
 ; _EndGadgets   [$58cd6]
-; called from: $70b66, _ChooseIconBody, _ChooseIconHead, _FUN_1e6c4, _FUN_278cc, _IconEditorMain, _ListMenu, _PickRaceClassScreen
+; called from: $70b66, _AskRollScoresChoice, _ChooseIconBody, _ChooseIconHead, _IconEditorMain, _ListMenu, _PartyMenuGadgets, _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _EndGadgets:
@@ -223,7 +223,7 @@ _EndGadgets:
 
 ;----------------------------------------------------------------------
 ; _GadgetMessage   [$58cf0]
-; called from: $70b6c, _BodyGridClick, _FUN_1cf8c, _FUN_1f38c, _FUN_1f3c4, _FUN_27724, _FUN_278cc, _FUN_387da ...
+; called from: $70b6c, _AddPartyListGadget, _BodyGridClick, _ClassGadgetClick, _CombatMenuSpaceKey, _FUN_39b4e, _HeadGridClick, _IconEditorUndoClick ...
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _GadgetMessage:

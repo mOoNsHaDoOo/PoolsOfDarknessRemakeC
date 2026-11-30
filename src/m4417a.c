@@ -17,7 +17,7 @@ extern Player * volatile PartyList;
 
 /*
  * SpellSummon   [$4417a, original module m4417a]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellSummon(void)
 

@@ -31,7 +31,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellConeOfCold   [$42c7c]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellConeOfCold:
@@ -107,7 +107,7 @@ _LAB_42d30:
 
 ;----------------------------------------------------------------------
 ; _SpellFeeblemind   [$42d32]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellFeeblemind:
@@ -197,7 +197,7 @@ _LAB_42e0e:
 
 ;----------------------------------------------------------------------
 ; _SpellCharmPersonOrMammal   [$42e10]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellCharmPersonOrMammal:

@@ -5,19 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_75b10;
+extern volatile UBYTE EffectAddSuppressed;
 extern Player * volatile FirstSpellTarget;
 
 /*
- * FUN_412e0   [$412e0, original module m40f32]
+ * CureDiseaseEffects   [$412e0, original module m40f32]
  * called from: SpellCureDisease, SpellHeal
  */
-BYTE FUN_412e0(void)
+BYTE CureDiseaseEffects(void)
 
 {
   BYTE cVar1;
   
-  DAT_75b10 = 1;
+  EffectAddSuppressed = 1;
   CureEffect(FirstSpellTarget,EF_DISEASED);
   cVar1 = CureEffect(FirstSpellTarget,0x2b);
   if (cVar1 != '\0') {
@@ -25,13 +25,13 @@ BYTE FUN_412e0(void)
     RemoveEffect(FirstSpellTarget,EF_HELPLESS,(Player *)0x0);
     RecomputeStat(FirstSpellTarget,0);
   }
-  DAT_75b10 = 0;
+  EffectAddSuppressed = 0;
   return 1;
 }
 
 /*
  * SpellHeal   [$4134a, original module m40f32]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellHeal(void)
 
@@ -42,7 +42,7 @@ void SpellHeal(void)
   UBYTE bVar3;
   
   p1 = FirstSpellTarget;
-  cVar2 = FUN_412e0();
+  cVar2 = CureDiseaseEffects();
   if (cVar2 != '\0') {
     PlayerMessage(p1,"is cured",10,0);
   }

@@ -26,7 +26,7 @@ L_3b058:
   }
   if (uVar1 == 1) {
 L_3b064:
-    cVar2 = FUN_1c7ec();
+    cVar2 = IsModifyingNewCharacter();
     if (cVar2 == '\0') {
       SelectModifyField(6);
     }
@@ -48,7 +48,7 @@ L_3b086:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3b162;
       }
       if (uVar1 == 5) {
@@ -63,9 +63,9 @@ L_3b086:
       }
     }
     CurrentPlayer->hp_max--;
-    bVar3 = FUN_39e28(CurrentPlayer);
+    bVar3 = MinimumMaxHp(CurrentPlayer);
     if (CurrentPlayer->hp_max < bVar3) {
-      bVar3 = FUN_39e28(CurrentPlayer);
+      bVar3 = MinimumMaxHp(CurrentPlayer);
       CurrentPlayer->hp_max = bVar3;
     }
     CurrentPlayer->hp = CurrentPlayer->hp_max;

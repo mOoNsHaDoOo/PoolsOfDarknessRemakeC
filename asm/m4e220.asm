@@ -17,16 +17,16 @@
 	xref	_WaitInputOrTicks
 	xref	_Beep
 	xref	_DirectionFromDelta
-	xref	_FUN_4e436
+	xref	_SeedRandom
 	xref	_FUN_4e440
 	xref	_FillScreenColour
-	xref	_FUN_4e4b2
+	xref	_SetPrintColours
 	xref	_SetTextColour
 	xref	_SetTextPos
-	xref	_FUN_4e4fa
-	xref	_FUN_4e514
-	xref	_FUN_4e52e
-	xref	_FUN_4e538
+	xref	_PrintFmtSetRow
+	xref	_PrintFmtSetColumn
+	xref	_PrintFmtSetColour
+	xref	_PrintFmtPutChar
 	xref	_PrintAtColour
 	xref	_ShowError
 	xref	_CloseMusic
@@ -76,7 +76,7 @@ _ShutdownSystem:
 
 ;----------------------------------------------------------------------
 ; _WaitTicks   [$4e340]
-; called from: $70878, _FUN_3fa6c
+; called from: $70878, _PlayModuleSong
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _WaitTicks:
@@ -106,7 +106,7 @@ _LAB_4e36c:
 
 ; _DirectionFromDelta [$4e3da-$4e436] is implemented in C (src/)
 
-; _FUN_4e436 [$4e436-$4e440] is implemented in C (src/)
+; _SeedRandom [$4e436-$4e440] is implemented in C (src/)
 
 ; _FUN_4e440 [$4e440-$4e442] is implemented in C (src/)
 
@@ -146,19 +146,19 @@ _LAB_4e458:
 
 ; _FillScreenColour [$4e494-$4e4b2] is implemented in C (src/)
 
-; _FUN_4e4b2 [$4e4b2-$4e4c6] is implemented in C (src/)
+; _SetPrintColours [$4e4b2-$4e4c6] is implemented in C (src/)
 
 ; _SetTextColour [$4e4c6-$4e4e0] is implemented in C (src/)
 
 ; _SetTextPos [$4e4e0-$4e4fa] is implemented in C (src/)
 
-; _FUN_4e4fa [$4e4fa-$4e514] is implemented in C (src/)
+; _PrintFmtSetRow [$4e4fa-$4e514] is implemented in C (src/)
 
-; _FUN_4e514 [$4e514-$4e52e] is implemented in C (src/)
+; _PrintFmtSetColumn [$4e514-$4e52e] is implemented in C (src/)
 
-; _FUN_4e52e [$4e52e-$4e538] is implemented in C (src/)
+; _PrintFmtSetColour [$4e52e-$4e538] is implemented in C (src/)
 
-; _FUN_4e538 [$4e538-$4e562] is implemented in C (src/)
+; _PrintFmtPutChar [$4e538-$4e562] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PrintFormatted   [$4e562]
@@ -166,11 +166,11 @@ _LAB_4e458:
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _PrintFormatted:
-	pea	_FUN_4e52e
-	pea	_FUN_4e514
-	pea	_FUN_4e4fa
+	pea	_PrintFmtSetColour
+	pea	_PrintFmtSetColumn
+	pea	_PrintFmtSetRow
 	pea	_LAB_4e588(pc)
-	pea	_FUN_4e538
+	pea	_PrintFmtPutChar
 	pea	28(sp)
 	move.l	28(sp),-(sp)
 	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_3d524
+	xdef	_GetProgramArg
 	xdef	_FormatText
 	xdef	_StringGreater
 	xdef	_StringLess
@@ -19,13 +19,13 @@
 	xdef	_LAB_3da1f
 	xref	_StrLength
 	xref	_IsOdd
-	xref	_FUN_3d4ca
+	xref	_CopyBytes
 	xref	_Random
 	xref	_PollKey
 	xref	_HighByte
 	xref	_LowByte
-	xref	_FUN_3d516
-	xref	_FUN_3d56a
+	xref	_SetProgramArgs
+	xref	_FormatTextPutChar
 	xref	_DrawPicFrame
 	xref	_LoadPicFile
 	xref	_ALV_70330
@@ -35,16 +35,16 @@
 	xref	_ALV_70aa4
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
-	xref	_DAT_74f94
-	xref	_DAT_74f98
-	xref	_DAT_74f9a
+	xref	_FormatTextPtr
+	xref	_ProgramArgCount
+	xref	_ProgramArgv
 	xref	_DAT_74f9e
 
 	section	text,code
 
 ; _IsOdd [$3d4be-$3d4ca] is implemented in C (src/)
 
-; _FUN_3d4ca [$3d4ca-$3d4e0] is implemented in C (src/)
+; _CopyBytes [$3d4ca-$3d4e0] is implemented in C (src/)
 
 ; _Random [$3d4e0-$3d4ec] is implemented in C (src/)
 
@@ -54,32 +54,32 @@
 
 ; _LowByte [$3d508-$3d516] is implemented in C (src/)
 
-; _FUN_3d516 [$3d516-$3d524] is implemented in C (src/)
+; _SetProgramArgs [$3d516-$3d524] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_3d524   [$3d524]
-; called from: $705cc, _ExploreMenu, _FUN_27724, _GameMain, _GodsIntervene, _ModifyCharacter
+; _GetProgramArg   [$3d524]
+; called from: $705cc, _ExploreMenu, _GameMain, _GodsIntervene, _ModifyCharacter, _PartyMenuKeyHandler
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_3d524:
+_GetProgramArg:
 	movem.l	d2,-(sp)
 	move.w	8(sp),d2
-	tst.l	_DAT_74f9a(a4)
+	tst.l	_ProgramArgv(a4)
 	beq.w	_LAB_3d560
 	tst.w	d2
 	blt.w	_LAB_3d560
-	cmp.w	_DAT_74f98(a4),d2
+	cmp.w	_ProgramArgCount(a4),d2
 	bge.w	_LAB_3d560
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	movea.l	_DAT_74f9a(a4),a0
+	movea.l	_ProgramArgv(a4),a0
 	tst.l	0(a0,d0.l)
 	beq.w	_LAB_3d560
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	movea.l	_DAT_74f9a(a4),a0
+	movea.l	_ProgramArgv(a4),a0
 	move.l	0(a0,d0.l),d0
 _LAB_3d55a:
 	movem.l	(sp)+,d2
@@ -91,7 +91,7 @@ _LAB_3d560:
 _LAB_3d568:
 	dc.b	$00,$00
 
-; _FUN_3d56a [$3d56a-$3d578] is implemented in C (src/)
+; _FormatTextPutChar [$3d56a-$3d578] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FormatText   [$3d578]
@@ -100,13 +100,13 @@ _LAB_3d568:
 ;----------------------------------------------------------------------
 _FormatText:
 	lea	_DAT_74f9e(a4),a0
-	move.l	a0,_DAT_74f94(a4)
+	move.l	a0,_FormatTextPtr(a4)
 	clr.l	-(sp)
-	pea	_FUN_3d56a
+	pea	_FormatTextPutChar
 	pea	16(sp)
 	move.l	16(sp),-(sp)
 	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore
-	movea.l	_DAT_74f94(a4),a0
+	movea.l	_FormatTextPtr(a4),a0
 	clr.b	(a0)
 	lea	_DAT_74f9e(a4),a0
 	move.l	a0,d0

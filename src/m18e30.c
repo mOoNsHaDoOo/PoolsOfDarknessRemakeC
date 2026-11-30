@@ -143,7 +143,7 @@ BYTE AiSelectSpellTarget(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4,LONG p5)
 
 /*
  * SelectSpellTarget   [$19700, original module m18e30]
- * called from: FUN_1980a
+ * called from: ChooseCombatSpellTargets
  */
 BYTE SelectSpellTarget(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 

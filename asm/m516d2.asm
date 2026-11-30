@@ -7,7 +7,7 @@
 	xdef	_DeleteResourceGroup
 	xdef	_LAB_51914
 	xdef	_LAB_5192e
-	xref	_FUN_516d2
+	xref	_ResourceMoveBytes
 	xref	_PurgeResourceGroup
 	xref	_CheckResourceId
 	xref	_ALV_70a20
@@ -20,7 +20,7 @@
 
 	section	text,code
 
-; _FUN_516d2 [$516d2-$516e8] is implemented in C (src/)
+; _ResourceMoveBytes [$516d2-$516e8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _DeleteResourceGroup   [$516e8]
@@ -114,7 +114,7 @@ _LAB_51788:
 	asl.l	#2,d0
 	lea	_ResourceTable(a4),a0
 	move.l	0(a0,d0.l),-(sp)
-	jsr	_FUN_516d2
+	jsr	_ResourceMoveBytes
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0

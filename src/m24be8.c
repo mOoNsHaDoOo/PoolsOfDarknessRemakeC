@@ -13,14 +13,14 @@ extern volatile UBYTE HitRollValue;
 extern volatile SpellInfo SpellTable[128];
 
 /*
- * FUN_24be8   [$24be8, original module m24be8]
+ * EffectBlockSpellsBelow8   [$24be8, original module m24be8]
  * called from: InstallEffectHandlers
  */
-void FUN_24be8(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void EffectBlockSpellsBelow8(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 8)) {
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }

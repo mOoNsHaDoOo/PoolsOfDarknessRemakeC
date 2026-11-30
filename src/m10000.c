@@ -44,10 +44,10 @@ void CancelPendingMemorize(Player *p1)
 }
 
 /*
- * FUN_10198   [$10198, original module m10000]
- * called from: FUN_10232, ScribeMenu
+ * CancelPendingScribe   [$10198, original module m10000]
+ * called from: CancelPartyPendingScribes, ScribeMenu
  */
-void FUN_10198(Player *p1)
+void CancelPendingScribe(Player *p1)
 
 {
   BYTE cVar1;
@@ -83,16 +83,16 @@ void FUN_10198(Player *p1)
 }
 
 /*
- * FUN_10232   [$10232, original module m10000]
+ * CancelPartyPendingScribes   [$10232, original module m10000]
  * called from: CampMenu
  */
-void FUN_10232(void)
+void CancelPartyPendingScribes(void)
 
 {
   Player *p1;
   
   for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
-    FUN_10198(p1);
+    CancelPendingScribe(p1);
   }
   return;
 }
@@ -161,7 +161,7 @@ BYTE CanUseMagicHere(WORD p1)
   BYTE local_2d [105];   /* Ghidra: 41 */
   
   local_2d[0] = '\0';
-  if (((BYTE)p1 == 1) && (GameVars->unk_002 != 0)) {
+  if (((BYTE)p1 == 1) && (GameVars->no_magic != 0)) {
     strcpy((LONG)local_2d,(LONG)LAB_10484 /* "cannot cast spells in this area" */);
   }
   else if ((CurrentPlayer->status == 1) || (CurrentPlayer->active == 0)) {

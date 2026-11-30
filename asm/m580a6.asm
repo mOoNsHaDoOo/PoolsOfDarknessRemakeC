@@ -10,7 +10,7 @@
 	xdef	_GadgetHandler6
 	xdef	_GadgetHandler7
 	xdef	_LAB_58756
-	xref	_FUN_56ed0
+	xref	_InputMouseRelease
 	xref	_DrawGadgetFrame
 	xref	_GadgetDefaultHandler
 	xref	_GadgetHandler2
@@ -312,7 +312,7 @@ _LAB_585c2:
 _LAB_585c4:
 	pea	-4(a5)
 	pea	-2(a5)
-	jsr	_FUN_56ed0
+	jsr	_InputMouseRelease
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_58552

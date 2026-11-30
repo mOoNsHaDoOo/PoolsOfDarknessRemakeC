@@ -59,21 +59,21 @@
 	xdef	_LAB_2bdaa
 	xdef	_LAB_2bdbd
 	xdef	_LAB_2bdd5
-	xref	_FUN_29d7e
-	xref	_FUN_29e4a
+	xref	_CopyMissileFrame
+	xref	_DrawMissileFrame
 	xref	_FreePlayer
 	xref	_CanAdvanceLevel
-	xref	_FUN_2b982
-	xref	_FUN_2b99a
+	xref	_ClearLoadedMonsters
+	xref	_LoadMissileFrameForDir
 	xref	_PercentChance
 	xref	_InitPlayerPool
 	xref	_InitItemPool
-	xref	_FUN_2baba
+	xref	_InitTextListPool
 	xref	_InitEffectPool
-	xref	_FUN_2baee
+	xref	_InitCloudPool
 	xref	_InitCombatTurnPool
-	xref	_FUN_2bb42
-	xref	_FUN_2bb72
+	xref	_InitEclStackPool
+	xref	_InitCheatCode
 	xref	_ALV_70330
 	xref	_ALV_705ac
 	xref	_ALV_70636
@@ -125,7 +125,7 @@ _LAB_2b43a:
 	moveq	#0,d0
 	move.b	189(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7069c(a4)                     ; far call -> _FUN_46c60
+	jsr	_ALV_7069c(a4)                     ; far call -> _FreeCombatIcon
 	addq.w	#2,sp
 _LAB_2b454:
 	movea.l	_CurrentPlayer(a4),a0
@@ -151,7 +151,7 @@ _LAB_2b480:
 	moveq	#0,d0
 	move.b	189(a0),d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7069c(a4)                     ; far call -> _FUN_46c60
+	jsr	_ALV_7069c(a4)                     ; far call -> _FreeCombatIcon
 	addq.w	#2,sp
 _LAB_2b496:
 	movea.l	_CurrentPlayer(a4),a0
@@ -208,28 +208,28 @@ _AnimateSpellBurst:
 	moveq	#0,d0
 	move.b	11(a5),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_29d7e
+	jsr	_CopyMissileFrame
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.b	11(a5),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_29d7e
+	jsr	_CopyMissileFrame
 	clr.w	-(sp)
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	11(a5),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_29d7e
+	jsr	_CopyMissileFrame
 	move.w	#1,-(sp)
 	move.w	#3,-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	11(a5),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_29d7e
+	jsr	_CopyMissileFrame
 	clr.b	-11(a5)
 	moveq	#0,d7
 	cmpi.b	#3,d3
@@ -357,7 +357,7 @@ _LAB_2b7f8:
 	ext.w	d0
 	addi.w	#9,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_29e4a
+	jsr	_DrawMissileFrame
 	lea	14(sp),sp
 _LAB_2b8b0:
 	subq.w	#1,-10(a5)
@@ -385,7 +385,7 @@ _LAB_2b8c2:
 
 ;----------------------------------------------------------------------
 ; _ConHitPointBonus   [$2b8f0]
-; called from: $702cc, _FUN_3a02c, _MaxPossibleHitPoints, _SpellRestoration
+; called from: $702cc, _CommitModifyCharacter, _MaxPossibleHitPoints, _SpellRestoration
 ; stack parameters: 4(sp) ptr, 8(sp) byte
 ;----------------------------------------------------------------------
 _ConHitPointBonus:
@@ -463,9 +463,9 @@ _LAB_2b976:
 	movem.l	(sp)+,d2-d4/a2
 	rts
 
-; _FUN_2b982 [$2b982-$2b99a] is implemented in C (src/)
+; _ClearLoadedMonsters [$2b982-$2b99a] is implemented in C (src/)
 
-; _FUN_2b99a [$2b99a-$2ba3c] is implemented in C (src/)
+; _LoadMissileFrameForDir [$2b99a-$2ba3c] is implemented in C (src/)
 
 ; _PercentChance [$2ba3c-$2ba66] is implemented in C (src/)
 
@@ -473,17 +473,17 @@ _LAB_2b976:
 
 ; _InitItemPool [$2ba90-$2baba] is implemented in C (src/)
 
-; _FUN_2baba [$2baba-$2bac4] is implemented in C (src/)
+; _InitTextListPool [$2baba-$2bac4] is implemented in C (src/)
 
 ; _InitEffectPool [$2bac4-$2baee] is implemented in C (src/)
 
-; _FUN_2baee [$2baee-$2bb18] is implemented in C (src/)
+; _InitCloudPool [$2baee-$2bb18] is implemented in C (src/)
 
 ; _InitCombatTurnPool [$2bb18-$2bb42] is implemented in C (src/)
 
-; _FUN_2bb42 [$2bb42-$2bb72] is implemented in C (src/)
+; _InitEclStackPool [$2bb42-$2bb72] is implemented in C (src/)
 
-; _FUN_2bb72 [$2bb72-$2bb82] is implemented in C (src/)
+; _InitCheatCode [$2bb72-$2bb82] is implemented in C (src/)
 _LAB_2bb82:
 	dc.b	$00
 _LAB_2bb83:

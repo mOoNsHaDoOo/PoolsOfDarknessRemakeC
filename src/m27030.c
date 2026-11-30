@@ -6,7 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UWORD DAT_70e7e;
-extern UBYTE DAT_749d0;
 extern __far BYTE LAB_272f5[];
 extern __far BYTE LAB_2730e[];
 extern __far BYTE LAB_27329[];
@@ -16,6 +15,7 @@ extern __far BYTE LAB_27372[];
 extern __far BYTE LAB_2738b[];
 extern __far BYTE LAB_273a4[];
 extern __far BYTE LAB_273b7[];
+extern UBYTE SaveDiskPath;
 
 /*
  * FUN_27030   [$27030, original module m27030]
@@ -69,13 +69,13 @@ void SwitchDisplayMode(WORD p1)
 }
 
 /*
- * FUN_2716e   [$2716e, original module m27030]
+ * StoreSaveDiskPath   [$2716e, original module m27030]
  * called from: CheckSaveDisk
  */
-LONG FUN_2716e(WORD p1,LONG p2)
+LONG StoreSaveDiskPath(WORD p1,LONG p2)
 
 {
-  strcpy((LONG)&DAT_749d0,p2);
+  strcpy((LONG)&SaveDiskPath,p2);
   return 1;
 }
 
@@ -93,9 +93,9 @@ void CheckSaveDisk(void)
   BYTE cVar3;
 
   
-  LoadFromDisk(0x53,"write.me",0,FUN_2716e);
+  LoadFromDisk(0x53,"write.me",0,StoreSaveDiskPath);
   bVar1 = true;
-  p1 = Lock((LONG)&DAT_749d0,-2);
+  p1 = Lock((LONG)&SaveDiskPath,-2);
   if (p1 != 0) {
     lVar2 = Info(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
     if ((lVar2 != 0) && ((*(LONG *)((UBYTE *)frame_ + 8)) == 0x52)) {

@@ -56,9 +56,9 @@
 	xref	_InputNumber
 	xref	_PushMessageWindow
 	xref	_SetMessageColour
-	xref	_FUN_4ebf8
+	xref	_SetMessageBeep
 	xref	_PopMessageWindow
-	xref	_FUN_4ed1c
+	xref	_PrintMessageNoWait
 	xref	_FadePalette
 	xref	_StopMusic
 	xref	_MusicVoicesActive
@@ -66,8 +66,8 @@
 	xref	_UpdateMusic
 	xref	_TryLoadFile
 	xref	_LoadFromDisk
-	xref	_FUN_4fb90
-	xref	_FUN_4fbaa
+	xref	_SetDiskPromptHook
+	xref	_ScanDiskDirFirst
 	xref	_ScanDirNextFiltered
 	xref	_LoadTileLibrary
 	xref	_AllocDBBuffer
@@ -89,7 +89,7 @@
 	xref	_GlibEntryAddr
 	xref	_GlibEntrySize
 	xref	_GlibFindId
-	xref	_FUN_51db6
+	xref	_GlibFileHasEntry
 	xref	_GlibFileSeekItem
 	xref	_CreateEmptyGlib
 	xref	_GlibInsertItem
@@ -129,11 +129,11 @@ _ALV_708a0:
 _ALV_708a6:
 	jmp	_SetMessageColour
 _ALV_708ac:
-	jmp	_FUN_4ebf8
+	jmp	_SetMessageBeep
 _ALV_708b2:
 	jmp	_PopMessageWindow
 _ALV_708b8:
-	jmp	_FUN_4ed1c
+	jmp	_PrintMessageNoWait
 _ALV_708be:
 	jmp	_FadePalette
 _ALV_708c4:
@@ -149,9 +149,9 @@ _ALV_708dc:
 _ALV_708e2:
 	jmp	_LoadFromDisk
 _ALV_708e8:
-	jmp	_FUN_4fb90
+	jmp	_SetDiskPromptHook
 _ALV_708ee:
-	jmp	_FUN_4fbaa
+	jmp	_ScanDiskDirFirst
 _ALV_708f4:
 	jmp	_ScanDirNextFiltered
 _ALV_708fa:
@@ -195,7 +195,7 @@ _ALV_70966:
 _ALV_7096c:
 	jmp	_GlibFindId
 _ALV_70972:
-	jmp	_FUN_51db6
+	jmp	_GlibFileHasEntry
 _ALV_70978:
 	jmp	_GlibFileSeekItem
 _ALV_7097e:

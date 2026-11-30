@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_75b10;
+extern volatile UBYTE EffectAddSuppressed;
 extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_421ec;
 extern __far UBYTE LAB_4221e;
 
 /*
  * WandOfMagicMissiles   [$421bc, original module m421bc]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void WandOfMagicMissiles(void)
 
@@ -31,7 +31,7 @@ void WandOfMagicMissiles(void)
 
 /*
  * SpellCauseSeriousWounds   [$421ee, original module m421bc]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellCauseSeriousWounds(void)
 
@@ -49,7 +49,7 @@ void SpellCauseSeriousWounds(void)
 
 /*
  * SpellNeutralizePoison   [$42220, original module m421bc]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellNeutralizePoison(void)
 
@@ -71,11 +71,11 @@ void SpellNeutralizePoison(void)
       if (p1->hp == 0) {
         p1->hp = 1;
       }
-      DAT_75b10 = 1;
+      EffectAddSuppressed = 1;
       RemoveEffect(p1,EF_POISONED,(Player *)0x0);
       RemoveEffect(p1,0x16,(Player *)0x0);
       RemoveEffect(p1,EF_SLOW_POISON,(Player *)0x0);
-      DAT_75b10 = 0;
+      EffectAddSuppressed = 0;
       PlayerMessage(p1,"is unpoisoned",10,1);
       p1->active = 1;
       p1->status = 0;

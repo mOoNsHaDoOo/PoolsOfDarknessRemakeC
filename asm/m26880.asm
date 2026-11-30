@@ -12,7 +12,7 @@
 	xref	_SnakesEffect
 	xref	_DispellingEvilEffect
 	xref	_ImmuneElectricityEffect
-	xref	_FUN_2410e
+	xref	_EffectToHitPlus1Flag2Bit2
 	xref	_ProtFromEvilEffect
 	xref	_ProtFromGoodEffect
 	xref	_ResistColdEffect
@@ -29,7 +29,7 @@
 	xref	_PoisonedEffect
 	xref	_SpiritualHammerEffect
 	xref	_InvisibleEffect
-	xref	_FUN_2461a
+	xref	_EffectToHitPlus1FlagBit7
 	xref	_MirrorImageEffect
 	xref	_WeakenedEffect
 	xref	_CloudCoughing
@@ -40,13 +40,13 @@
 	xref	_AccursedEffect
 	xref	_BlinkEffect
 	xref	_HasteEffect
-	xref	_FUN_24be8
+	xref	_EffectBlockSpellsBelow8
 	xref	_ProtNormalMissilesEffect
 	xref	_SlowEffect
 	xref	_StrengthDrainEffect
 	xref	_HitPointDrainEffect
-	xref	_FUN_24e2e
-	xref	_FUN_24e4c
+	xref	_EffectToHitMinus4FlagBit2
+	xref	_EffectToHitMinus4FlagBit5
 	xref	_PrayerEffect
 	xref	_FireShieldHotEffect
 	xref	_FireShieldColdEffect
@@ -56,30 +56,30 @@
 	xref	_PetrifyingGaze
 	xref	_FUN_25160
 	xref	_EffectNeedsPlus3Weapon
-	xref	_FUN_251c8
+	xref	_EffectFireResistRing
 	xref	_EffectRegeneration
 	xref	_EffectMinorGlobe
 	xref	_EffectPoisonAttack
-	xref	_FUN_2535a
-	xref	_FUN_253be
-	xref	_FUN_25402
+	xref	_EffectPetrifyingTouch
+	xref	_EffectHalveDamageKindLow
+	xref	_EffectHalveDamageKind80
 	xref	_IntellectDrain
 	xref	_EffectInvisibleToAnimals
 	xref	_FeeblemindGaze
 	xref	_EffectMagicallyHighlighted
 	xref	_LAB_256b2
 	xref	_EffectImmuneDragonBreath
-	xref	_FUN_256d2
-	xref	_FUN_256e4
+	xref	_EffectMagicalBootsSpeed
+	xref	_EffectSlayerDamage
 	xref	_EffectImmuneDisease
 	xref	_BerserkEffect
 	xref	_EffectMagicalStone
 	xref	_EffectFireHeals
 	xref	_EffectHalveDamageBelowPlus3
 	xref	_EffectHalveDamageBelowPlus4
-	xref	_FUN_25990
+	xref	_EffectSlainByItemType4A
 	xref	_EffectPoisonAttackMinus2
-	xref	_FUN_259e8
+	xref	_EffectParalyzeAdjacentTarget
 	xref	_EffectDisplacement
 	xref	_EffectImmuneFear
 	xref	_EffectImmuneFire
@@ -87,37 +87,37 @@
 	xref	_EffectResistCharmSleep90
 	xref	_EffectConSaveBonusMagic
 	xref	_EffectImmuneCold
-	xref	_FUN_25bd2
+	xref	_EffectRandomSecondAttacks
 	xref	_EffectTerrifyAura
 	xref	_EffectDrainOneLevel
 	xref	_EffectDrainTwoLevels
 	xref	_EffectNeedsPlus1Weapon
-	xref	_FUN_26174
+	xref	_EffectFireDamage4d6
 	xref	_EffectRangerGiantDamage
 	xref	_EffectStunned
 	xref	_CharmEffect
-	xref	_FUN_262f6
+	xref	_EffectFireDamage2d6
 	xref	_EffectPaladinCureUses
 	xref	_EffectFrightenedEnd
 	xref	_EffectZapAttackers
 	xref	_EffectGiantStrength
 	xref	_ParalyzingGaze
 	xref	_EffectVorpalWeapon
-	xref	_FUN_26678
-	xref	_FUN_26880
+	xref	_EffectChangingWeaponPlus4
+	xref	_EffectArmorClassMinus4
 	xref	_EffectResistFireDruid
-	xref	_FUN_2691a
+	xref	_EffectDamageAndHitMinus2
 	xref	_EffectFireTouch
 	xref	_EffectIronSkin
 	xref	_EffectMindBlank
 	xref	_EffectNeedsPlus2Weapon
-	xref	_FUN_269de
+	xref	_EffectAutoSaveDamageBit4
 	xref	_FUN_269f0
-	xref	_FUN_269f2
+	xref	_EffectToggleItemEffect
 	xref	_StripChar
 	xref	_MakeFileName
 	xref	_SetLoadGroup
-	xref	_FUN_26e6e
+	xref	_ReadDataFileBlock
 	xref	_ALV_70042
 	xref	_ALV_7088e
 	xref	_ALV_708e2
@@ -260,11 +260,11 @@
 
 	section	text,code
 
-; _FUN_26880 [$26880-$268a6] is implemented in C (src/)
+; _EffectArmorClassMinus4 [$26880-$268a6] is implemented in C (src/)
 
 ; _EffectResistFireDruid [$268a6-$2691a] is implemented in C (src/)
 
-; _FUN_2691a [$2691a-$26932] is implemented in C (src/)
+; _EffectDamageAndHitMinus2 [$2691a-$26932] is implemented in C (src/)
 
 ; _EffectFireTouch [$26932-$2698a] is implemented in C (src/)
 
@@ -274,11 +274,11 @@
 
 ; _EffectNeedsPlus2Weapon [$269d2-$269de] is implemented in C (src/)
 
-; _FUN_269de [$269de-$269f0] is implemented in C (src/)
+; _EffectAutoSaveDamageBit4 [$269de-$269f0] is implemented in C (src/)
 
 ; _FUN_269f0 [$269f0-$269f2] is implemented in C (src/)
 
-; _FUN_269f2 [$269f2-$26a40] is implemented in C (src/)
+; _EffectToggleItemEffect [$269f2-$26a40] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _InstallEffectHandlers   [$26a40]
@@ -298,7 +298,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77714(a4)
 	lea	_ImmuneElectricityEffect,a0
 	move.l	a0,_DAT_77718(a4)
-	lea	_FUN_2410e,a0
+	lea	_EffectToHitPlus1Flag2Bit2,a0
 	move.l	a0,_DAT_7771c(a4)
 	lea	_ProtFromEvilEffect,a0
 	move.l	a0,_DAT_77720(a4)
@@ -336,7 +336,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77760(a4)
 	lea	_InvisibleEffect,a0
 	move.l	a0,_DAT_77764(a4)
-	lea	_FUN_2461a,a0
+	lea	_EffectToHitPlus1FlagBit7,a0
 	move.l	a0,_DAT_77768(a4)
 	lea	_EndTurnEffect,a0
 	move.l	a0,_DAT_7776c(a4)
@@ -364,7 +364,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77798(a4)
 	lea	_HasteEffect,a0
 	move.l	a0,_DAT_7779c(a4)
-	lea	_FUN_24be8,a0
+	lea	_EffectBlockSpellsBelow8,a0
 	move.l	a0,_DAT_777a0(a4)
 	lea	_ProtNormalMissilesEffect,a0
 	move.l	a0,_DAT_777a4(a4)
@@ -378,9 +378,9 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_777b4(a4)
 	lea	_ProtFromGoodEffect,a0
 	move.l	a0,_DAT_777b8(a4)
-	lea	_FUN_24e2e,a0
+	lea	_EffectToHitMinus4FlagBit2,a0
 	move.l	a0,_DAT_777bc(a4)
-	lea	_FUN_24e4c,a0
+	lea	_EffectToHitMinus4FlagBit5,a0
 	move.l	a0,_DAT_777c0(a4)
 	lea	_PrayerEffect,a0
 	move.l	a0,_DAT_777c4(a4)
@@ -406,7 +406,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_777ec(a4)
 	lea	_EffectNeedsPlus3Weapon,a0
 	move.l	a0,_DAT_777f0(a4)
-	lea	_FUN_251c8,a0
+	lea	_EffectFireResistRing,a0
 	move.l	a0,_DAT_777f4(a4)
 	lea	_EffectRegeneration,a0
 	move.l	a0,_DAT_777f8(a4)
@@ -414,11 +414,11 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_777fc(a4)
 	lea	_EffectPoisonAttack,a0
 	move.l	a0,_DAT_77800(a4)
-	lea	_FUN_2535a,a0
+	lea	_EffectPetrifyingTouch,a0
 	move.l	a0,_DAT_77804(a4)
-	lea	_FUN_253be,a0
+	lea	_EffectHalveDamageKindLow,a0
 	move.l	a0,_DAT_77808(a4)
-	lea	_FUN_25402,a0
+	lea	_EffectHalveDamageKind80,a0
 	move.l	a0,_DAT_7780c(a4)
 	lea	_IntellectDrain,a0
 	move.l	a0,_DAT_77810(a4)
@@ -432,9 +432,9 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77820(a4)
 	lea	_EffectImmuneDragonBreath,a0
 	move.l	a0,_DAT_77824(a4)
-	lea	_FUN_256d2,a0
+	lea	_EffectMagicalBootsSpeed,a0
 	move.l	a0,_DAT_77828(a4)
-	lea	_FUN_256e4,a0
+	lea	_EffectSlayerDamage,a0
 	move.l	a0,_DAT_7782c(a4)
 	lea	_EffectImmuneDisease,a0
 	move.l	a0,_DAT_77830(a4)
@@ -448,13 +448,13 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77840(a4)
 	lea	_EffectHalveDamageBelowPlus4,a0
 	move.l	a0,_DAT_77844(a4)
-	lea	_FUN_25990,a0
+	lea	_EffectSlainByItemType4A,a0
 	move.l	a0,_DAT_77848(a4)
 	lea	_EffectPoisonAttackMinus2,a0
 	move.l	a0,_DAT_77858(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_7785c(a4)
-	lea	_FUN_259e8,a0
+	lea	_EffectParalyzeAdjacentTarget,a0
 	move.l	a0,_DAT_77860(a4)
 	lea	_EffectDisplacement,a0
 	move.l	a0,_DAT_77864(a4)
@@ -470,7 +470,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77884(a4)
 	lea	_EffectImmuneCold,a0
 	move.l	a0,_DAT_77888(a4)
-	lea	_FUN_25bd2,a0
+	lea	_EffectRandomSecondAttacks,a0
 	move.l	a0,_DAT_7788c(a4)
 	lea	_EffectTerrifyAura,a0
 	move.l	a0,_DAT_77890(a4)
@@ -480,7 +480,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77898(a4)
 	lea	_EffectNeedsPlus1Weapon,a0
 	move.l	a0,_DAT_7789c(a4)
-	lea	_FUN_26174,a0
+	lea	_EffectFireDamage4d6,a0
 	move.l	a0,_DAT_778a0(a4)
 	lea	_EffectRangerGiantDamage,a0
 	move.l	a0,_DAT_778a4(a4)
@@ -488,7 +488,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_778a8(a4)
 	lea	_CharmEffect,a0
 	move.l	a0,_DAT_778ac(a4)
-	lea	_FUN_262f6,a0
+	lea	_EffectFireDamage2d6,a0
 	move.l	a0,_DAT_778b0(a4)
 	lea	_FUN_269f0,a0
 	move.l	a0,_DAT_778b4(a4)
@@ -504,15 +504,15 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_778c8(a4)
 	lea	_EffectVorpalWeapon,a0
 	move.l	a0,_DAT_778cc(a4)
-	lea	_FUN_26678,a0
+	lea	_EffectChangingWeaponPlus4,a0
 	move.l	a0,_DAT_778d0(a4)
 	lea	_ALV_70042(a4),a0
 	move.l	a0,_DAT_778d4(a4)
-	lea	_FUN_26880,a0
+	lea	_EffectArmorClassMinus4,a0
 	move.l	a0,_DAT_778d8(a4)
 	lea	_EffectResistFireDruid,a0
 	move.l	a0,_DAT_778dc(a4)
-	lea	_FUN_2691a,a0
+	lea	_EffectDamageAndHitMinus2,a0
 	move.l	a0,_DAT_778e0(a4)
 	lea	_EffectFireTouch,a0
 	move.l	a0,_DAT_778e4(a4)
@@ -522,9 +522,9 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_778ec(a4)
 	lea	_EffectNeedsPlus2Weapon,a0
 	move.l	a0,_DAT_778f4(a4)
-	lea	_FUN_269de,a0
+	lea	_EffectAutoSaveDamageBit4,a0
 	move.l	a0,_DAT_778f8(a4)
-	lea	_FUN_269f2,a0
+	lea	_EffectToggleItemEffect,a0
 	move.l	a0,_DAT_778fc(a4)
 	rts
 
@@ -534,7 +534,7 @@ _InstallEffectHandlers:
 
 ; _SetLoadGroup [$26e66-$26e6e] is implemented in C (src/)
 
-; _FUN_26e6e [$26e6e-$26eea] is implemented in C (src/)
+; _ReadDataFileBlock [$26e6e-$26eea] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _LoadDataFile   [$26eea]
@@ -610,7 +610,7 @@ _LAB_26fac:
 	move.l	a3,_DAT_749c6(a4)
 	lea	-79(a5),a0
 	move.l	a0,_DAT_749c2(a4)
-	pea	_FUN_26e6e
+	pea	_ReadDataFileBlock
 	clr.w	-(sp)
 	pea	-79(a5)
 	move.b	_DAT_70e7d(a4),d0

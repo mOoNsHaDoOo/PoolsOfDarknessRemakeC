@@ -8,10 +8,10 @@
 extern UBYTE * volatile DAT_74e20;
 
 /*
- * FUN_34a28   [$34a28, original module misc]
+ * ListBoxPageScroll   [$34a28, original module misc]
  * called from: ListBoxInit
  */
-void FUN_34a28(WORD p1)
+void ListBoxPageScroll(WORD p1)
 
 {
   if (p1 - *(WORD *)(DAT_74e20 + 0xe) == 2) {

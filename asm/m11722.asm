@@ -11,7 +11,7 @@
 	xref	_AltMenu
 	xref	_CountDrainedLevels
 	xref	_CountPartyAilments
-	xref	_FUN_11950
+	xref	_IsPlayerOkay
 	xref	_CountHealingSpells
 	xref	_ComputeHealTime
 	xref	_ComputeCureTime
@@ -27,7 +27,7 @@
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
 	xref	_DAT_75a7c
-	xref	_DAT_75b10
+	xref	_EffectAddSuppressed
 
 	section	text,code
 
@@ -39,7 +39,7 @@ _LAB_117f2:
 
 ; _CountPartyAilments [$11862-$11950] is implemented in C (src/)
 
-; _FUN_11950 [$11950-$11970] is implemented in C (src/)
+; _IsPlayerOkay [$11950-$11970] is implemented in C (src/)
 
 ; _CountHealingSpells [$11970-$11ae4] is implemented in C (src/)
 
@@ -259,7 +259,7 @@ _LAB_12036:
 	bne.w	_LAB_12060
 	move.b	#1,401(a2)
 _LAB_12060:
-	move.b	#1,_DAT_75b10(a4)
+	move.b	#1,_EffectAddSuppressed(a4)
 	clr.l	-(sp)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
@@ -272,7 +272,7 @@ _LAB_12060:
 	move.w	#$f,-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.b	_DAT_75b10(a4)
+	clr.b	_EffectAddSuppressed(a4)
 	move.b	#1,388(a2)
 	clr.b	94(a2)
 	move.w	#1,-(sp)
@@ -295,12 +295,12 @@ _LAB_120c4:
 	bne.w	_LAB_1224e
 	tst.b	88(a2)
 	beq.w	_LAB_1224e
-	move.b	#1,_DAT_75b10(a4)
+	move.b	#1,_EffectAddSuppressed(a4)
 	clr.l	-(sp)
 	move.w	#$37,-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.b	_DAT_75b10(a4)
+	clr.b	_EffectAddSuppressed(a4)
 	move.b	#1,401(a2)
 	clr.b	94(a2)
 	move.b	#1,388(a2)

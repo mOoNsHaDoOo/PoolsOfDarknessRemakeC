@@ -202,7 +202,7 @@ _LAB_31ac4:
 	tst.b	_DAT_77a5a(a4)
 	beq.w	_LAB_31b2c
 _LAB_31ace:
-	jsr	_ALV_70846(a4)                     ; far call -> _FUN_4e10a
+	jsr	_ALV_70846(a4)                     ; far call -> _DrawTextOnlyFrame
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
@@ -330,7 +330,7 @@ _LAB_31c10:
 _LAB_31c32:
 	moveq	#1,d5
 _LAB_31c34:
-	jsr	_ALV_7080a(a4)                     ; far call -> _FUN_4da58
+	jsr	_ALV_7080a(a4)                     ; far call -> _VaultItemCount
 	add.w	d5,d0
 	cmpi.w	#$c8,d0
 	ble.w	_LAB_31c4a
@@ -371,10 +371,10 @@ _LAB_31c6c:
 	move.w	#$15,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	jsr	_ALV_7080a(a4)                     ; far call -> _FUN_4da58
+	jsr	_ALV_7080a(a4)                     ; far call -> _VaultItemCount
 	add.w	d5,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70804(a4)                     ; far call -> _FUN_4da50
+	jsr	_ALV_70804(a4)                     ; far call -> _SetVaultItemCount
 	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
 	tst.l	_TreasureItems(a4)
 	lea	20(sp),sp

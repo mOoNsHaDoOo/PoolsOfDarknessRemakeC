@@ -55,7 +55,7 @@ WORD PrinterOk(void)
 
 /*
  * ScanDirFirst   [$56bd4, original module m56aee]
- * called from: FUN_4fbaa
+ * called from: ScanDiskDirFirst
  */
 WORD ScanDirFirst(UBYTE *p1)
 

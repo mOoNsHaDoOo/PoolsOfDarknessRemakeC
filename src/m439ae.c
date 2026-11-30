@@ -10,7 +10,7 @@ extern __far BYTE LAB_439cc[];
 
 /*
  * SpellIronSkin   [$439ae, original module m439ae]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellIronSkin(void)
 

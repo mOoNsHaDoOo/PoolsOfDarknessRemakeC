@@ -12,11 +12,11 @@
 	xdef	_FileReadLong
 	xdef	_FormatLongDigits
 	xdef	_FormatCore
-	xref	_FUN_55b54
+	xref	_AllocBlockShort
 	xref	_AllocBlock
 	xref	_FreeAllBlocks
-	xref	_FUN_55bde
-	xref	_FUN_55c06
+	xref	_ConsolePrintfPutChar
+	xref	_FormatToPutChar
 	xref	_DebugPrintf
 	xref	_IsLowerCase
 	xref	_IsUpperCase
@@ -25,10 +25,10 @@
 	xref	_ToUpperCase
 	xref	_ToLowerCase
 	xref	_UpperCaseString
-	xref	_FUN_55d6e
+	xref	_ConsolePutChar
 	xref	_PutChar
 	xref	_FileOpenNew
-	xref	_FUN_55dd0
+	xref	_GetFileHandle
 	xref	_FileWrite
 	xref	_FileSeekRecord
 	xref	_FileSeek
@@ -43,7 +43,7 @@
 	xref	_MaxUWord
 	xref	_CompareStrings
 	xref	_FileClose
-	xref	_FUN_56120
+	xref	_ConsolePutString
 	xref	_CharPosition
 	xref	_FormatDigits
 	xref	_SetFileExtension
@@ -56,19 +56,19 @@
 	xref	_ALV_70bdc
 	xref	_ALV_70be2
 	xref	_FileHandles
-	xref	_DAT_75706
+	xref	_FormatToPtr
 
 	section	text,code
 _LAB_55b50:
 	dc.b	$4e,$6f,$0a,$00
 
-; _FUN_55b54 [$55b54-$55b60] is implemented in C (src/)
+; _AllocBlockShort [$55b54-$55b60] is implemented in C (src/)
 
 ; _AllocBlock [$55b60-$55bb0] is implemented in C (src/)
 
 ; _FreeAllBlocks [$55bb0-$55bde] is implemented in C (src/)
 
-; _FUN_55bde [$55bde-$55bee] is implemented in C (src/)
+; _ConsolePrintfPutChar [$55bde-$55bee] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ConsolePrintf   [$55bee]
@@ -77,14 +77,14 @@ _LAB_55b50:
 ;----------------------------------------------------------------------
 _ConsolePrintf:
 	clr.l	-(sp)
-	pea	_FUN_55bde
+	pea	_ConsolePrintfPutChar
 	pea	16(sp)
 	move.l	16(sp),-(sp)
 	jsr	_FormatCore(pc)
 	lea	16(sp),sp
 	rts
 
-; _FUN_55c06 [$55c06-$55c14] is implemented in C (src/)
+; _FormatToPutChar [$55c06-$55c14] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FormatTo   [$55c14]
@@ -92,13 +92,13 @@ _ConsolePrintf:
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) addr
 ;----------------------------------------------------------------------
 _FormatTo:
-	move.l	4(sp),_DAT_75706(a4)
+	move.l	4(sp),_FormatToPtr(a4)
 	clr.l	-(sp)
-	pea	_FUN_55c06
+	pea	_FormatToPutChar
 	pea	20(sp)
 	move.l	20(sp),-(sp)
 	jsr	_FormatCore(pc)
-	movea.l	_DAT_75706(a4),a0
+	movea.l	_FormatToPtr(a4),a0
 	clr.b	(a0)
 	lea	16(sp),sp
 	rts
@@ -121,13 +121,13 @@ _LAB_55c70:
 
 ; _UpperCaseString [$55d4c-$55d6e] is implemented in C (src/)
 
-; _FUN_55d6e [$55d6e-$55d7c] is implemented in C (src/)
+; _ConsolePutChar [$55d6e-$55d7c] is implemented in C (src/)
 
 ; _PutChar [$55d7c-$55d94] is implemented in C (src/)
 
 ; _FileOpenNew [$55d94-$55dd0] is implemented in C (src/)
 
-; _FUN_55dd0 [$55dd0-$55de2] is implemented in C (src/)
+; _GetFileHandle [$55dd0-$55de2] is implemented in C (src/)
 
 ; _FileWrite [$55de2-$55e06] is implemented in C (src/)
 
@@ -157,7 +157,7 @@ _LAB_55c70:
 
 ;----------------------------------------------------------------------
 ; _FileRead   [$560a4]
-; called from: $70a9a, _FUN_26e6e, _FUN_2dd50, _FUN_35270, _FUN_352b6, _FUN_51db6, _GlibFileSeekItem, _ReadCharacterFile ...
+; called from: $70a9a, _GlibFileHasEntry, _GlibFileSeekItem, _ReadCharFileName, _ReadCharFileNameAt0, _ReadCharacterFile, _ReadDataFileBlock, _ReadDecodeTable ...
 ; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
 ;----------------------------------------------------------------------
 _FileRead:
@@ -192,7 +192,7 @@ _FileReadLong:
 
 ; _FileClose [$560ea-$56120] is implemented in C (src/)
 
-; _FUN_56120 [$56120-$56140] is implemented in C (src/)
+; _ConsolePutString [$56120-$56140] is implemented in C (src/)
 
 ; _CharPosition [$56140-$56168] is implemented in C (src/)
 

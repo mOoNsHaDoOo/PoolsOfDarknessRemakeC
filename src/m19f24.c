@@ -23,7 +23,7 @@ extern Player * volatile PartyList;
  * ShowMissileAttack   [$19fd4, original module m19f24]
  * called from: AttackTarget
  */
-void ShowMissileAttack(Player *p1,Player *p2,Player *p3)
+void ShowMissileAttack(Player *p1,Player *p2,UBYTE *p3)
 
 {
   UBYTE bVar1;
@@ -37,7 +37,7 @@ void ShowMissileAttack(Player *p1,Player *p2,Player *p3)
   bVar1 = DirectionToward(p1,p2);
   p5 = 1;
   p6 = 10;
-  cVar2 = *(BYTE *)((LONG)p3->readied + 0x22);
+  cVar2 = p3[0x2e];
   if ((cVar2 == 2) || (cVar2 == 3)) {
 L_1a01a:
     LoadMissileFrames(0x12);
@@ -51,8 +51,8 @@ L_1a01a:
       if ((cVar2 != 7) && (cVar2 != 12)) {
         if ((cVar2 == 0x1c) || (cVar2 == 0x1d)) {
 L_1a034:
-          FUN_29d7e(0x16,0,0,0);
-          FUN_29d7e(0x16,1,1,0);
+          CopyMissileFrame(0x16,0,0,0);
+          CopyMissileFrame(0x16,1,1,0);
           p5 = 2;
           p6 = 10;
           PlaySound(7);
@@ -61,8 +61,8 @@ L_1a034:
         if ((cVar2 != 0x1e) && (cVar2 != 'B')) {
           if (cVar2 == 'C') goto L_1a034;
           if (cVar2 != 'J') {
-            FUN_29d7e(0x15,0,0,0);
-            FUN_29d7e(0x15,1,1,0);
+            CopyMissileFrame(0x15,0,0,0);
+            CopyMissileFrame(0x15,1,1,0);
             p5 = 2;
             p6 = 0x14;
             PlaySound(10);
@@ -71,7 +71,7 @@ L_1a034:
         }
       }
     }
-    FUN_2b99a((UWORD)bVar1,0xf);
+    LoadMissileFrameForDir((UWORD)bVar1,0xf);
     PlaySound(0xd);
   }
 L_1a0f0:
@@ -200,7 +200,7 @@ BYTE AimMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
             cVar3 = GetAmmunition(p1,((UBYTE *)((UBYTE *)frame_ + 4)));
             if ((cVar3 != '\0') &&
                ((cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0' ||
-                (cVar3 = FUN_2b0e6(p1), cVar3 != '\0')))) {
+                (cVar3 = IsThrowingWeaponReadied(p1), cVar3 != '\0')))) {
               MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
             }
           }

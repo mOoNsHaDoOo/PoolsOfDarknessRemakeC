@@ -25,17 +25,16 @@ extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772b7;
 extern volatile UBYTE DAT_772b8;
-extern volatile UBYTE DAT_772ba;
 extern volatile ULONG DAT_772bc;
 extern volatile UBYTE DAT_772c0;
-extern volatile WORD DAT_772c6;
-extern volatile WORD DAT_772c8;
-extern volatile WORD DAT_772ca;
-extern volatile WORD DAT_772cc;
-extern volatile WORD DAT_772ce;
 extern volatile BYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
 extern volatile LONG EclCode;
+extern volatile WORD EclEntryAfterCamp;
+extern volatile WORD EclEntryAfterStep;
+extern volatile WORD EclEntryCamp;
+extern volatile WORD EclEntryStart;
+extern volatile WORD EclEntryStep;
 extern volatile UBYTE EclOperandHi;
 extern volatile UBYTE EclOperandLo;
 extern volatile UBYTE EclOperandType;
@@ -43,6 +42,7 @@ extern volatile UWORD EclPC;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_20514;
+extern volatile UBYTE NextMonsterIconSlot;
 extern volatile UBYTE PartyFacing;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
@@ -50,7 +50,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * GrantStartingSpells   [$1fdf2, original module m1fdf2]
- * called from: CreateCharacter, FUN_3a02c
+ * called from: CommitModifyCharacter, CreateCharacter
  */
 void GrantStartingSpells(Player *p1)
 
@@ -146,7 +146,7 @@ void GiveStartingEquipment(Player *p1)
     bVar2 = (&DAT_71bcb)[(LONG)(WORD)(uVar4 - 1) * 2 + (LONG)(iVar3 + -1) * 0xc];
     if ((bVar2 != 0) && (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14) != -1)) {
       p1->item_count++;
-      FUN_3d4ca((Player *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14),(Player *)&p1_00->type,0x14
+      CopyBytes((Player *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14),(Player *)&p1_00->type,0x14
                );
       p1_00->next = (Item *)0x0;
       p1_00->name[0x29] = '\0';
@@ -175,7 +175,7 @@ void GiveStartingEquipment(Player *p1)
 
 /*
  * RedrawView   [$20192, original module m1fdf2]
- * called from: AdventureLoop, EclCampMenu, EclWriteVar, FUN_30118, LoadSprite, RedrawScreen, ShowEventPicture, UpdateAfterMove
+ * called from: AdventureLoop, EclCampMenu, EclWriteVar, EnterArea, LoadSprite, RedrawScreen, ShowEventPicture, UpdateAfterMove
  */
 void RedrawView(void)
 
@@ -188,7 +188,7 @@ void RedrawView(void)
       Draw3DView((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
     }
     else {
-      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
+      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
       ShowBigPic();
     }
     DAT_76ea2 = '\0';
@@ -239,32 +239,32 @@ L_20362:
 }
 
 /*
- * FUN_203ba   [$203ba, original module m1fdf2]
+ * EclStartArea   [$203ba, original module m1fdf2]
  * called from: AdventureLoop, EclNewEcl
  */
-void FUN_203ba(void)
+void EclStartArea(void)
 
 {
   DAT_772b6 = 0;
   DAT_772b7 = 1;
   SetMem(&DAT_772b8,2,0);
-  DAT_772ba = 8;
+  NextMonsterIconSlot = 8;
   EclPC = 0x8000;
   DAT_75e29 = 0;
   DAT_772bc = 0;
   SetMem(&DAT_772c0,4,0);
-  GameVars->unk_02b = 0;
-  GameVars->unk_02c = 0;
+  GameVars->rest_encounter_period = 0;
+  GameVars->rest_encounter_chance = 0;
   EclReadOperands(1);
-  DAT_772c6 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclEntryStep = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772c8 = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclEntryAfterStep = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772ca = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclEntryCamp = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772cc = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclEntryAfterCamp = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
-  DAT_772ce = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
+  EclEntryStart = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (DAT_772d0 == '\0') {
     for (DAT_757a2 = '\0'; DAT_757a2 < '2'; DAT_757a2++) {
       (&GameVars->unk_097)[(WORD)DAT_757a2] = 0;

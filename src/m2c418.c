@@ -12,14 +12,14 @@ extern volatile LONG DAT_721b4;
 extern volatile UBYTE DAT_74a48;
 extern volatile UBYTE DAT_74d18;
 extern UBYTE * volatile DAT_74d78;
-extern volatile BYTE DAT_74de8;
+extern volatile BYTE InputAccepted;
 extern volatile UWORD PictureSlots;
 
 /*
- * FUN_2c418   [$2c418, original module m2c418]
+ * PictureFrameCount   [$2c418, original module m2c418]
  * called from: LoadPicFile
  */
-BYTE FUN_2c418(UBYTE *p1)
+BYTE PictureFrameCount(UBYTE *p1)
 
 {
   Player *p1_00;
@@ -31,10 +31,10 @@ BYTE FUN_2c418(UBYTE *p1)
 }
 
 /*
- * FUN_2c42e   [$2c42e, original module m2c418]
- * called from: DrawMapIcon, DrawSkyGround, FUN_29e4a
+ * DrawFrameFrontAtCell   [$2c42e, original module m2c418]
+ * called from: DrawMapIcon, DrawMissileFrame, DrawSkyGround
  */
-void FUN_2c42e(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
+void DrawFrameFrontAtCell(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
   DrawOnFrontScreen(1);
@@ -43,10 +43,10 @@ void FUN_2c42e(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 }
 
 /*
- * FUN_2c462   [$2c462, original module m2c418]
+ * DrawFrameFrontAt   [$2c462, original module m2c418]
  * called from: DrawCombatCell, DrawCombatIcon
  */
-void FUN_2c462(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
+void DrawFrameFrontAt(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
   ULONG uVar1;
@@ -58,9 +58,9 @@ void FUN_2c462(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 }
 
 /*
- * FUN_2c48a   [$2c48a, original module m2c418]
+ * DrawFrameAt   [$2c48a, original module m2c418]
  */
-void FUN_2c48a(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
+void DrawFrameAt(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 
 {
   DrawResourcePicture(p2,p1,*(WORD *)p5,p3 & 0xff);
@@ -68,10 +68,10 @@ void FUN_2c48a(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 }
 
 /*
- * FUN_2c4a8   [$2c4a8, original module m2c418]
- * called from: DrawCombatIcon, FUN_29d7e
+ * MirrorPictureFrame   [$2c4a8, original module m2c418]
+ * called from: CopyMissileFrame, DrawCombatIcon
  */
-void FUN_2c4a8(UBYTE *p1,WORD p2)
+void MirrorPictureFrame(UBYTE *p1,WORD p2)
 
 {
   UWORD p2_00;
@@ -84,10 +84,10 @@ void FUN_2c4a8(UBYTE *p1,WORD p2)
 }
 
 /*
- * FUN_2c4c6   [$2c4c6, original module m2c418]
+ * DrawPictureAtCell   [$2c4c6, original module m2c418]
  * called from: ShowGenFrame
  */
-void FUN_2c4c6(WORD p1,WORD p2,UBYTE *p3)
+void DrawPictureAtCell(WORD p1,WORD p2,UBYTE *p3)
 
 {
   DrawResourcePicture(p2 * 4 + 8000,p1 * 4 + 8000,*(WORD *)p3,*(WORD *)(p3 + 2));
@@ -95,10 +95,10 @@ void FUN_2c4c6(WORD p1,WORD p2,UBYTE *p3)
 }
 
 /*
- * FUN_2c4f8   [$2c4f8, original module m2c418]
+ * DrawPictureFrameAtCell   [$2c4f8, original module m2c418]
  * called from: DrawMapIcon, DrawPicFrame, Show3DSprite, ShowBigPic, ShowFullPicture
  */
-void FUN_2c4f8(WORD p1,WORD p2,WORD p3,UBYTE *p4)
+void DrawPictureFrameAtCell(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 
 {
   DrawResourcePicture(p2 * 4 + 8000,p1 * 4 + 8000,*(WORD *)p4,p3);
@@ -106,9 +106,9 @@ void FUN_2c4f8(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 }
 
 /*
- * FUN_2c522   [$2c522, original module m2c418]
+ * FindPictureFrameId   [$2c522, original module m2c418]
  */
-void FUN_2c522(UBYTE *p1,WORD p2)
+void FindPictureFrameId(UBYTE *p1,WORD p2)
 
 {
   Player *p1_00;
@@ -120,7 +120,7 @@ void FUN_2c522(UBYTE *p1,WORD p2)
 
 /*
  * DrawOnFrontScreen   [$2c53c, original module m2c418]
- * called from: BodyGridClick, CenterView, Draw3DView, DrawBodyChoices, DrawCombatFrame, DrawHeadChoices, DrawOverheadMap, DrawPicFrame ...
+ * called from: BodyGridClick, CenterView, Draw3DView, DrawBodyChoices, DrawCombatFrame, DrawFrameFrontAt, DrawFrameFrontAtCell, DrawHeadChoices ...
  */
 void DrawOnFrontScreen(WORD p1)
 
@@ -137,7 +137,7 @@ void DrawOnFrontScreen(WORD p1)
 
 /*
  * SetDrawMode   [$2c564, original module m2c418]
- * called from: AnimateMissile, CheckSaveDisk, FUN_278cc, ListMenu, LoadGameMenu, PrepareMenuBar, ShowCombatHit
+ * called from: AnimateMissile, CheckSaveDisk, ListMenu, LoadGameMenu, PartyMenuGadgets, PrepareMenuBar, ShowCombatHit
  */
 void SetDrawMode(WORD p1)
 
@@ -151,7 +151,7 @@ void SetDrawMode(WORD p1)
 
 /*
  * SetCurrentPicture   [$2c57e, original module m2c418]
- * called from: Draw3DView, DrawCharacterFrame, DrawIconEditor, DrawMemorizeFrame, DrawPicFrame, FUN_48b02, FUN_4e10a, GameMain ...
+ * called from: Draw3DView, DrawCharacterFrame, DrawIconEditor, DrawMemorizeFrame, DrawPicFrame, DrawTextOnlyFrame, GameMain, PlayFinale ...
  */
 void SetCurrentPicture(UBYTE *p1)
 
@@ -185,10 +185,10 @@ void SetCurrentPicture(UBYTE *p1)
 }
 
 /*
- * FUN_2c6f0   [$2c6f0, original module m2c418]
- * called from: FUN_2c76c
+ * FadeToPicturePalette   [$2c6f0, original module m2c418]
+ * called from: SetPicturePalette
  */
-void FUN_2c6f0(UBYTE *p1)
+void FadeToPicturePalette(UBYTE *p1)
 
 {
   UBYTE *p1_00;
@@ -216,10 +216,10 @@ void FUN_2c6f0(UBYTE *p1)
 }
 
 /*
- * FUN_2c76c   [$2c76c, original module m2c418]
+ * SetPicturePalette   [$2c76c, original module m2c418]
  * called from: ShowFullPicture
  */
-void FUN_2c76c(WORD p1,UBYTE *p2)
+void SetPicturePalette(WORD p1,UBYTE *p2)
 
 {
   UBYTE *p1_00;
@@ -241,18 +241,18 @@ void FUN_2c76c(WORD p1,UBYTE *p2)
     DAT_721b3 = 1;
   }
   else {
-    FUN_2c6f0((UBYTE *)0x0);
+    FadeToPicturePalette((UBYTE *)0x0);
     SwapScreens();
-    FUN_2c6f0(p2);
+    FadeToPicturePalette(p2);
   }
   return;
 }
 
 /*
- * FUN_2c7e4   [$2c7e4, original module m2c418]
+ * TranslatePictureColours   [$2c7e4, original module m2c418]
  * called from: LoadCharacterIcon
  */
-void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
+void TranslatePictureColours(LONG p1,WORD p2,UBYTE *p3)
 
 {
   Player *p1_00;
@@ -264,7 +264,7 @@ void FUN_2c7e4(LONG p1,WORD p2,UBYTE *p3)
 
 /*
  * CopyGlibEntry   [$2c804, original module m2c418]
- * called from: DrawCombatIcon, FUN_29d7e, FUN_46c60, InitGame, LoadCombatSprites
+ * called from: CopyMissileFrame, DrawCombatIcon, FreeCombatIcon, InitGame, LoadCombatSprites
  */
 void CopyGlibEntry(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
 
@@ -332,10 +332,10 @@ void ClearPictureSlots(void)
 }
 
 /*
- * FUN_2c900   [$2c900, original module m2c418]
+ * FillHalfCellRect   [$2c900, original module m2c418]
  * called from: DrawSkyGround
  */
-void FUN_2c900(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void FillHalfCellRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   FillRect((p2 + 8 >> 1) + 8000,p1 * 4 + 0x1f44,(p4 + p2 + 8U >> 1) + 8000,(p3 + p1) * 4 + 0x1f44,
@@ -413,7 +413,7 @@ void RestoreScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * FUN_2cad0   [$2cad0, original module m2c418]
- * called from: DrawSkyGround, FUN_46bec, LoadBackdrop, LoadCombatSprites, LoadWallSet
+ * called from: DrawSkyGround, LoadBackdrop, LoadCombatSprites, LoadCombatTileset, LoadWallSet
  */
 void FUN_2cad0(void)
 
@@ -451,25 +451,25 @@ void FUN_2cad6(void)
 }
 
 /*
- * FUN_2cad8   [$2cad8, original module m2c418]
+ * LastInputAccepted   [$2cad8, original module m2c418]
  * called from: AskCharacterName, SaveCharacter
  */
-BYTE FUN_2cad8(void)
+BYTE LastInputAccepted(void)
 
 {
-  return DAT_74de8;
+  return InputAccepted;
 }
 
 /*
- * FUN_2cae0   [$2cae0, original module m2c418]
+ * InitMessageWindow   [$2cae0, original module m2c418]
  * called from: InitGame
  */
-void FUN_2cae0(void)
+void InitMessageWindow(void)
 
 {
   PushMessageWindow(0x1f9e,1);
   SetMessageColour(0x6a);
-  FUN_4ebf8(1);
+  SetMessageBeep(1);
   return;
 }
 

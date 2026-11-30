@@ -18,7 +18,7 @@ extern Player * volatile PartyList;
 
 /*
  * PrintPartyRow   [$28cbc, original module m28cbc]
- * called from: AltMenu, CampMagicMenu, CampMenu, DifficultyMenu, EclHorizontalChoice, ExploreMenu, FUN_33fc6, HitPointDrainEffect ...
+ * called from: AltMenu, CampMagicMenu, CampMenu, DifficultyMenu, EclHorizontalChoice, ExploreMenu, HitPointDrainEffect, LayOnHands ...
  */
 void PrintPartyRow(Player *p1,WORD p2)
 

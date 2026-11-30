@@ -20,7 +20,7 @@
 	xref	_DAT_73880
 	xref	_DAT_73888
 	xref	_DAT_75096
-	xref	_DAT_7509e
+	xref	_DiskPromptHook
 	xref	_MusicVoices
 	xref	_CurrentSong
 	xref	_MusicEnabled
@@ -267,7 +267,7 @@ _AskForDisk:
 	ext.w	d0
 	bra.w	_LAB_4f6c6
 _LAB_4f60a:
-	tst.l	_DAT_7509e(a4)
+	tst.l	_DiskPromptHook(a4)
 	beq.w	_LAB_4f62a
 	pea	_LAB_4f724(pc)
 	move.b	d2,d0
@@ -276,13 +276,13 @@ _LAB_4f60a:
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_7509e(a4),a0
+	movea.l	_DiskPromptHook(a4),a0
 	jsr	(a0)
 	addq.w	#8,sp
 	bra.w	_LAB_4f634
 _LAB_4f62a:
 	pea	_LAB_4f725(pc)
-	jsr	_ALV_708b8(a4)                     ; far call -> _FUN_4ed1c
+	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
 	addq.w	#4,sp
 _LAB_4f634:
 	move.b	_DAT_75096(a4),d0
@@ -358,7 +358,7 @@ _LAB_4f6d6:
 	move.b	d0,_DAT_75096(a4)
 	move.w	#1,-(sp)
 	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	tst.l	_DAT_7509e(a4)
+	tst.l	_DiskPromptHook(a4)
 	addq.w	#2,sp
 	beq.w	_LAB_4f70c
 	pea	-99(a5)
@@ -368,7 +368,7 @@ _LAB_4f6d6:
 	move.b	d3,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	movea.l	_DAT_7509e(a4),a0
+	movea.l	_DiskPromptHook(a4),a0
 	jsr	(a0)
 	addq.w	#8,sp
 	bra.w	_LAB_4f71c
@@ -377,7 +377,7 @@ _LAB_4f70c:
 	ext.w	d0
 	move.w	d0,-(sp)
 	pea	-99(a5)
-	jsr	_ALV_708b8(a4)                     ; far call -> _FUN_4ed1c
+	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
 	addq.w	#6,sp
 _LAB_4f71c:
 	movem.l	(sp)+,d2-d3

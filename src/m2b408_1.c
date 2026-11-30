@@ -9,10 +9,10 @@ extern UWORD * volatile DAT_757c2;
 extern volatile UWORD DAT_76ae0;
 
 /*
- * FUN_2baba   [$2baba, original module m2b408_1]
+ * InitTextListPool   [$2baba, original module m2b408_1]
  * called from: AllocGameMemory
  */
-void FUN_2baba(void)
+void InitTextListPool(void)
 
 {
   DAT_757c2 = &DAT_76ae0;

@@ -94,7 +94,7 @@ void TakePooledMoney(Player *p1,LONG p2,WORD p3)
   else {
     ShowStatus((LONG)LAB_3bde4 /* "Overloaded" */);
     WaitShort();
-    FUN_489ce();
+    FlushKeys();
   }
   return;
 }

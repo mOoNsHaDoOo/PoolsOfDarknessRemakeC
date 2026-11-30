@@ -18,7 +18,7 @@
 	xdef	_DAT_72362
 	xdef	_DAT_72363
 	xdef	_DAT_72364
-	xdef	_DAT_72365
+	xdef	_MenuBarDirty
 	xdef	_DAT_72366
 	xdef	_DAT_72368
 	xdef	_DAT_7236a
@@ -302,7 +302,7 @@ _DAT_72363:
 	dc.b	$00
 _DAT_72364:
 	dc.b	$00
-_DAT_72365:
+_MenuBarDirty:
 	dc.b	$01
 _DAT_72366:
 	dc.b	$00,$00

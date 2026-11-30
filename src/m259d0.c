@@ -25,10 +25,10 @@ void EffectPoisonAttackMinus2(LONG p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_259e8   [$259e8, original module m259d0]
+ * EffectParalyzeAdjacentTarget   [$259e8, original module m259d0]
  * called from: InstallEffectHandlers
  */
-void FUN_259e8(Player *p1,WORD p2,WORD p3,WORD p4)
+void EffectParalyzeAdjacentTarget(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -66,7 +66,7 @@ void EffectImmuneFear(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    FUN_23fae(0x6f);
+    CancelIncomingEffect(0x6f);
   }
   return;
 }
@@ -78,7 +78,7 @@ void EffectImmuneFear(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void EffectImmuneFire(void)
 
 {
-  FUN_2400e(1);
+  CancelDamageOfType(1);
   return;
 }
 
@@ -92,8 +92,8 @@ void EffectResistCharmSleep90(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   WORD sVar1;
   
   if (((BYTE)p5 == '\0') && (sVar1 = RollDice(1,100), sVar1 < 0x5b)) {
-    FUN_23fae(0xb);
-    FUN_23fae(0x35);
+    CancelIncomingEffect(0xb);
+    CancelIncomingEffect(0x35);
   }
   return;
 }
@@ -106,16 +106,16 @@ void EffectImmuneCold(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if (((BYTE)p5 == '\0') && ((DamageType & 2) != 0)) {
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }
 
 /*
- * FUN_25bd2   [$25bd2, original module m259d0]
+ * EffectRandomSecondAttacks   [$25bd2, original module m259d0]
  * called from: InstallEffectHandlers
  */
-void FUN_25bd2(UBYTE *p1)
+void EffectRandomSecondAttacks(UBYTE *p1)
 
 {
   WORD sVar1;

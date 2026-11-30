@@ -9,7 +9,7 @@ extern Player * volatile FirstSpellTarget;
 
 /*
  * SpellResurrection   [$43200, original module m43200]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellResurrection(void)
 

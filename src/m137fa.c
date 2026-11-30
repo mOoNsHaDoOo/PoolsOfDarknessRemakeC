@@ -128,7 +128,7 @@ void PlayerCombatTurn(Player *p1)
           case 0xc:
             CombatQuick(p1);
             ClearStatusLine();
-            FUN_489ce();
+            FlushKeys();
             WaitMillis(200);
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
             FleeInPanic(p1);

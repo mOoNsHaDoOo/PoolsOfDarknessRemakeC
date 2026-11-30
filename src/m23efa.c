@@ -6,15 +6,15 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile ActionTarget;
-extern volatile UBYTE DAT_77702;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
+extern volatile UBYTE IncomingEffect;
 
 /*
- * FUN_23efa   [$23efa, original module m23efa]
+ * CheckDamageTypeImmunity   [$23efa, original module m23efa]
  * called from: TriggerEvent
  */
-void FUN_23efa(UBYTE *p1)
+void CheckDamageTypeImmunity(UBYTE *p1)
 
 {
   UBYTE bVar1;
@@ -28,14 +28,14 @@ void FUN_23efa(UBYTE *p1)
   }
   if (bVar1) {
     DamageAmount = 0;
-    DAT_77702 = 0;
+    IncomingEffect = 0;
   }
   return;
 }
 
 /*
  * ParalyzingPoison   [$23f46, original module m23efa]
- * called from: FUN_259e8
+ * called from: EffectParalyzeAdjacentTarget
  */
 void ParalyzingPoison(Player *p1,WORD p2,WORD p3)
 

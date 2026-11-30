@@ -56,7 +56,7 @@
 	xref	_LoadGameFromWhere
 	xref	_ChooseSaveSlot
 	xref	_AddToParty
-	xref	_FUN_37432
+	xref	_FreeMenuPair
 	xref	_LoadVaultFile
 	xref	_SaveVaultFile
 	xref	_SignOf
@@ -67,26 +67,26 @@
 	xref	_FindInArea
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
-	xref	_FUN_38160
-	xref	_FUN_38174
-	xref	_FUN_3817c
+	xref	_InstallButtonClass
+	xref	_PartyListReclicked
+	xref	_SetPartyListReclicked
 	xref	_SetChosenPlayer
 	xref	_GetChosenPlayer
 	xref	_MenuEntryAt
 	xref	_ClearStatusLine
-	xref	_FUN_38244
-	xref	_FUN_38276
+	xref	_ClearMenuLine
+	xref	_RedrawFrameResetMenu
 	xref	_AskYesNo
-	xref	_FUN_38396
-	xref	_FUN_383a4
+	xref	_WaitPressReturn
+	xref	_PressReturnMenu
 	xref	_MenuAlloc
 	xref	_MenuFree
-	xref	_FUN_3896e
-	xref	_FUN_38a7c
+	xref	_AddPartyListGadget
+	xref	_InvalidateMenuBar
 	xref	_SetMenuMode
-	xref	_FUN_3920c
-	xref	_FUN_394a8
-	xref	_FUN_395e0
+	xref	_CombatMenuChoice
+	xref	_TargetMenuChoice
+	xref	_ChooseCharMenuChoice
 	xref	_WaitContinue
 	xref	_ChooseMenu
 	xref	_ListMenu
@@ -101,9 +101,9 @@
 	xref	_ExploreMenu
 	xref	_DoMoveForward
 	xref	_DrawOverlandParty
-	xref	_FUN_3d068
+	xref	_UpcaseChar
 	xref	_AbsByte
-	xref	_FUN_3d098
+	xref	_MinUnsignedWord
 	xref	_IntToText
 	xref	_SubString
 	xref	_StrLength
@@ -125,7 +125,7 @@ _ALV_70450:
 _ALV_70456:
 	jmp	_AddToParty
 _ALV_7045c:
-	jmp	_FUN_37432
+	jmp	_FreeMenuPair
 _ALV_70462:
 	jmp	_LoadVaultFile
 _ALV_70468:
@@ -147,11 +147,11 @@ _ALV_70492:
 _ALV_70498:
 	jmp	_MenuInitEntries
 _ALV_7049e:
-	jmp	_FUN_38160
+	jmp	_InstallButtonClass
 _ALV_704a4:
-	jmp	_FUN_38174
+	jmp	_PartyListReclicked
 _ALV_704aa:
-	jmp	_FUN_3817c
+	jmp	_SetPartyListReclicked
 _ALV_704b0:
 	jmp	_SetChosenPlayer
 _ALV_704b6:
@@ -161,31 +161,31 @@ _ALV_704bc:
 _ALV_704c2:
 	jmp	_ClearStatusLine
 _ALV_704c8:
-	jmp	_FUN_38244
+	jmp	_ClearMenuLine
 _ALV_704ce:
-	jmp	_FUN_38276
+	jmp	_RedrawFrameResetMenu
 _ALV_704d4:
 	jmp	_AskYesNo
 _ALV_704da:
-	jmp	_FUN_38396
+	jmp	_WaitPressReturn
 _ALV_704e0:
-	jmp	_FUN_383a4
+	jmp	_PressReturnMenu
 _ALV_704e6:
 	jmp	_MenuAlloc
 _ALV_704ec:
 	jmp	_MenuFree
 _ALV_704f2:
-	jmp	_FUN_3896e
+	jmp	_AddPartyListGadget
 _ALV_704f8:
-	jmp	_FUN_38a7c
+	jmp	_InvalidateMenuBar
 _ALV_704fe:
 	jmp	_SetMenuMode
 _ALV_70504:
-	jmp	_FUN_3920c
+	jmp	_CombatMenuChoice
 _ALV_7050a:
-	jmp	_FUN_394a8
+	jmp	_TargetMenuChoice
 _ALV_70510:
-	jmp	_FUN_395e0
+	jmp	_ChooseCharMenuChoice
 _ALV_70516:
 	jmp	_WaitContinue
 _ALV_7051c:
@@ -215,11 +215,11 @@ _ALV_7055e:
 _ALV_70564:
 	jmp	_DrawOverlandParty
 _ALV_7056a:
-	jmp	_FUN_3d068
+	jmp	_UpcaseChar
 _ALV_70570:
 	jmp	_AbsByte
 _ALV_70576:
-	jmp	_FUN_3d098
+	jmp	_MinUnsignedWord
 _ALV_7057c:
 	jmp	_IntToText
 _ALV_70582:

@@ -205,7 +205,7 @@ _LAB_33bf4:
 	beq.w	_LAB_33c08
 	cmpi.b	#2,d3
 	beq.w	_LAB_33c06
-	jsr	_ALV_70846(a4)                     ; far call -> _FUN_4e10a
+	jsr	_ALV_70846(a4)                     ; far call -> _DrawTextOnlyFrame
 _LAB_33c06:
 	bra.w	_LAB_33c0c
 _LAB_33c08:

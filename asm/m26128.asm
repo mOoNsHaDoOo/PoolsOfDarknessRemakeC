@@ -7,11 +7,11 @@
 	xref	_EffectDrainOneLevel
 	xref	_EffectDrainTwoLevels
 	xref	_EffectNeedsPlus1Weapon
-	xref	_FUN_26174
+	xref	_EffectFireDamage4d6
 	xref	_EffectRangerGiantDamage
 	xref	_EffectStunned
 	xref	_CharmEffect
-	xref	_FUN_262f6
+	xref	_EffectFireDamage2d6
 	xref	_EffectPaladinCureUses
 	xref	_EffectFrightenedEnd
 	xref	_EffectZapAttackers
@@ -24,7 +24,7 @@
 
 ; _EffectNeedsPlus1Weapon [$26168-$26174] is implemented in C (src/)
 
-; _FUN_26174 [$26174-$261cc] is implemented in C (src/)
+; _EffectFireDamage4d6 [$26174-$261cc] is implemented in C (src/)
 
 ; _EffectRangerGiantDamage [$261cc-$26224] is implemented in C (src/)
 
@@ -32,7 +32,7 @@
 
 ; _CharmEffect [$26230-$262f6] is implemented in C (src/)
 
-; _FUN_262f6 [$262f6-$2634e] is implemented in C (src/)
+; _EffectFireDamage2d6 [$262f6-$2634e] is implemented in C (src/)
 
 ; _EffectPaladinCureUses [$2634e-$2637e] is implemented in C (src/)
 

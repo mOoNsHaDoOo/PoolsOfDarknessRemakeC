@@ -10,10 +10,10 @@
 	xdef	_SliderHandler
 	xdef	_InputHandler
 	xdef	_OpenInput
-	xref	_FUN_55608
-	xref	_FUN_56ed0
+	xref	_InputHandlerEntry
+	xref	_InputMouseRelease
 	xref	_GadgetDefaultHandler
-	xref	_FUN_58dbc
+	xref	_GadgetQueryHandler
 	xref	_SliderDrawKnob
 	xref	_SliderUpdate
 	xref	_SliderDragKnob
@@ -95,7 +95,7 @@ _LAB_58db6:
 	movem.l	(sp)+,d2-d6
 	rts
 
-; _FUN_58dbc [$58dbc-$58e2e] is implemented in C (src/)
+; _GadgetQueryHandler [$58dbc-$58e2e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SliderKnobPos   [$58e2e]
@@ -346,7 +346,7 @@ _LAB_5927a:
 _LAB_59296:
 	pea	-6(a5)
 	pea	-4(a5)
-	jsr	_FUN_56ed0
+	jsr	_InputMouseRelease
 	tst.b	d0
 	addq.w	#8,sp
 	beq.w	_LAB_5918c
@@ -755,7 +755,7 @@ _LAB_59954:
 
 ;----------------------------------------------------------------------
 ; _InputHandler   [$59a14]
-; called from: _FUN_55608
+; called from: _InputHandlerEntry
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _InputHandler:
@@ -817,7 +817,7 @@ _OpenInput:
 	pea	_LAB_59b48(pc)
 	jsr	_OpenDevice
 	clr.l	_DAT_7575c(a4)
-	lea	_FUN_55608,a0
+	lea	_InputHandlerEntry,a0
 	move.l	a0,_DAT_75760(a4)
 	move.b	#$31,_DAT_75757(a4)
 	movea.l	_DAT_75764(a4),a0

@@ -18,7 +18,7 @@
 
 ;----------------------------------------------------------------------
 ; _DrawGadgets   [$589be]
-; called from: $70b54, _ChooseIconBody, _ChooseIconHead, _FUN_1cf8c, _FUN_278cc, _IconEditorMain, _ListMenu, _PickRaceClassScreen ...
+; called from: $70b54, _ChooseIconBody, _ChooseIconHead, _IconEditorMain, _IconEditorUndoClick, _ListMenu, _PartyMenuGadgets, _PickRaceClassScreen ...
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
 _DrawGadgets:
@@ -61,7 +61,7 @@ _LAB_58a0e:
 
 ;----------------------------------------------------------------------
 ; _RunGadgets   [$58a1a]
-; called from: $70b5a, _ChooseIconBody, _ChooseIconHead, _FUN_1e6c4, _FUN_278cc, _FUN_38396, _IconEditorMain, _PickRaceClassScreen
+; called from: $70b5a, _AskRollScoresChoice, _ChooseIconBody, _ChooseIconHead, _IconEditorMain, _PartyMenuGadgets, _PickRaceClassScreen, _WaitPressReturn
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
 _RunGadgets:

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_232a8
+	xdef	_AddConHitPointBonus
 	xdef	_LAB_23a16
 	xdef	_LAB_23a34
 	xdef	_LAB_23a4d
@@ -17,7 +17,7 @@
 	xref	_StrengthEffectValue
 	xref	_DecodeStrengthValue
 	xref	_StrengthRaises
-	xref	_FUN_23270
+	xref	_KeepBestStrength
 	xref	_RecomputeStat
 	xref	_DamagePlayer
 	xref	_DAT_71e91
@@ -30,14 +30,14 @@
 
 ; _StrengthRaises [$23226-$23270] is implemented in C (src/)
 
-; _FUN_23270 [$23270-$232a8] is implemented in C (src/)
+; _KeepBestStrength [$23270-$232a8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_232a8   [$232a8]
+; _AddConHitPointBonus   [$232a8]
 ; called from: _RecomputeStat
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_232a8:
+_AddConHitPointBonus:
 	movem.l	d2-d3/a2-a3,-(sp)
 	move.b	21(sp),d3
 	move.b	23(sp),d2

@@ -9,7 +9,7 @@ extern volatile BYTE MusicEnabled;
 
 /*
  * SetMusicEnabled   [$4f036, original module m4e6aa_1]
- * called from: Beep, FUN_3fd28
+ * called from: Beep, ToggleMusic
  */
 void SetMusicEnabled(WORD p1)
 

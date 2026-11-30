@@ -93,11 +93,11 @@ void EclFindSpecial(void)
 void EclDestroyItems(void)
 
 {
-  Item *pIVar1;
+  Player *pPVar1;
   UBYTE bVar2;
   Player *pPVar3;
   UWORD uVar4;
-  Item *p1;
+  Player *p1;
   Player *p1_00;
   
   EclReadOperands(1);
@@ -105,18 +105,19 @@ void EclDestroyItems(void)
   pPVar3 = CurrentPlayer;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
     bVar2 = false;
-    p1 = p1_00->items;
-    while (p1 != (Item *)0x0) {
-      pIVar1 = p1->next;
-      if ((((UBYTE)uVar4 & 0x7f) == p1->type) && (((uVar4 & 0x80) == 0 || (p1->bonus != 0)))) {
+    p1 = (Player *)p1_00->items;
+    while (p1 != (Player *)0x0) {
+      pPVar1 = *(Player **)((LONG)p1->readied + 0x1e);
+      if ((((UBYTE)uVar4 & 0x7f) == *(UBYTE *)((LONG)p1->readied + 0x22)) &&
+         (((uVar4 & 0x80) == 0 || (*(BYTE *)((LONG)p1->readied + 0x27) != '\0')))) {
         CurrentPlayer = p1_00;
-        if (p1->readied != 0) {
-          ToggleReadyItem(p1->name);
+        if (*(BYTE *)((LONG)p1->readied + 0x29) != '\0') {
+          ToggleReadyItem(p1);
         }
-        DestroyItem(p1_00,p1->name);
+        DestroyItem(p1_00,p1);
         bVar2 = true;
       }
-      p1 = pIVar1;
+      p1 = pPVar1;
     }
     if (bVar2) {
       RecalcStats(p1_00);

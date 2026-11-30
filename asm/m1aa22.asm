@@ -26,7 +26,7 @@
 
 ;----------------------------------------------------------------------
 ; _AiPickTarget   [$1b224]
-; called from: _AiSelectSpellTarget, _FUN_1c0fc, _FleeInPanic, _MonsterMove, _MonsterTurn
+; called from: _AiPickRayTarget, _AiSelectSpellTarget, _FleeInPanic, _MonsterMove, _MonsterTurn
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
 _AiPickTarget:

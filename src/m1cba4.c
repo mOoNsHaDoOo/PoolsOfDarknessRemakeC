@@ -20,10 +20,10 @@ void FUN_1cba8(void)
 }
 
 /*
- * FUN_1cbaa   [$1cbaa, original module m1cba4]
+ * CancelIconBodyPick   [$1cbaa, original module m1cba4]
  * called from: ChooseIconBody
  */
-void FUN_1cbaa(void)
+void CancelIconBodyPick(void)
 
 {
   CurrentPlayer->icon_body = DAT_76e7c;
@@ -57,6 +57,6 @@ void DrawBodyChoices(void)
       CurrentPlayer->icon_body = 0;
     }
   }
-  FUN_46c60(0xf);
+  FreeCombatIcon(0xf);
   return;
 }

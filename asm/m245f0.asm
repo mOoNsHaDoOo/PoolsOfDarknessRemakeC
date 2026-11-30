@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xref	_InvisibleEffect
-	xref	_FUN_2461a
+	xref	_EffectToHitPlus1FlagBit7
 	xref	_MirrorImageEffect
 
 	section	text,code
 
 ; _InvisibleEffect [$245f0-$2461a] is implemented in C (src/)
 
-; _FUN_2461a [$2461a-$24654] is implemented in C (src/)
+; _EffectToHitPlus1FlagBit7 [$2461a-$24654] is implemented in C (src/)
 
 ; _MirrorImageEffect [$24654-$2470c] is implemented in C (src/)
 _LAB_2470c:

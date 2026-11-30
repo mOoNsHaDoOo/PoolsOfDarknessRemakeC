@@ -37,7 +37,7 @@ void AimSelectTarget(Player *p1,Player *p2,WORD p3,LONG p4,LONG p5)
       RecordAttack(p1,p2);
       cVar1 = HasRangedWeapon(p1);
       if ((((cVar1 != '\0') && (cVar1 = GetAmmunition(p1,(UBYTE *)&local_8), cVar1 != '\0')) &&
-          (cVar1 = FUN_2b0e6(p1), cVar1 != '\0')) &&
+          (cVar1 = IsThrowingWeaponReadied(p1), cVar1 != '\0')) &&
          (cVar1 = CombatantDistance(p1,p2), cVar1 == 1)) {
         local_8 = (Player *)0x0;
       }

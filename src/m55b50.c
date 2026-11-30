@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern __far BYTE CreateDirectory[];
 extern ULONG * volatile DAT_73e4e;
 extern volatile UWORD DAT_75700;
 extern volatile LONG DAT_75702;
-extern UBYTE * volatile DAT_75706;
 extern volatile ULONG FileHandles;
+extern UBYTE * volatile FormatToPtr;
 extern __far BYTE LAB_55c70[];
-extern __far BYTE LAB_56924[];
 extern __far BYTE LAB_56ae8[];
 
 /*
- * FUN_55b54   [$55b54, original module m55b50]
- * called from: AllocGameMemory, AllocMusicBuffer, AllocViewMemory, FUN_2baee, FUN_2bb42, InitCombatTurnPool, InitEffectPool, InitGadgets ...
+ * AllocBlockShort   [$55b54, original module m55b50]
+ * called from: AllocGameMemory, AllocMusicBuffer, AllocViewMemory, InitCloudPool, InitCombatTurnPool, InitEclStackPool, InitEffectPool, InitGadgets ...
  */
-LONG FUN_55b54(WORD p1)
+LONG AllocBlockShort(WORD p1)
 
 {
   LONG lVar1;
@@ -29,7 +29,7 @@ LONG FUN_55b54(WORD p1)
 
 /*
  * AllocBlock   [$55b60, original module m55b50]
- * called from: AllocDBBuffer, FUN_55b54, LoadMusicData
+ * called from: AllocBlockShort, AllocDBBuffer, LoadMusicData
  */
 LONG AllocBlock(LONG p1)
 
@@ -70,28 +70,28 @@ void FreeAllBlocks(void)
 }
 
 /*
- * FUN_55bde   [$55bde, original module m55b50]
- * called from: ConsolePrintf, FUN_56120
+ * ConsolePrintfPutChar   [$55bde, original module m55b50]
+ * called from: ConsolePrintf, ConsolePutString
  */
-void FUN_55bde(WORD p1)
+void ConsolePrintfPutChar(WORD p1)
 
 {
-  FUN_55d6e((WORD)(BYTE)p1);
+  ConsolePutChar((WORD)(BYTE)p1);
   return;
 }
 
 /*
- * FUN_55c06   [$55c06, original module m55b50]
+ * FormatToPutChar   [$55c06, original module m55b50]
  * called from: FormatTo
  */
-void FUN_55c06(WORD p1)
+void FormatToPutChar(WORD p1)
 
 {
   UBYTE *puVar1;
   
-  puVar1 = DAT_75706 + 1;
-  *DAT_75706 = (UBYTE)p1;
-  DAT_75706 = puVar1;
+  puVar1 = FormatToPtr + 1;
+  *FormatToPtr = (UBYTE)p1;
+  FormatToPtr = puVar1;
   return;
 }
 
@@ -137,7 +137,7 @@ BYTE IsLowerCase(WORD p1)
 
 /*
  * IsUpperCase   [$55c96, original module m55b50]
- * called from: FUN_4fbaa, IsLetter, LoadFromDisk, SplitMenuWords, ToLowerCase, TryLoadFile
+ * called from: IsLetter, LoadFromDisk, ScanDiskDirFirst, SplitMenuWords, ToLowerCase, TryLoadFile
  */
 BYTE IsUpperCase(WORD p1)
 
@@ -176,7 +176,7 @@ L_55cda:
 
 /*
  * IsDigitChar   [$55ce2, original module m55b50]
- * called from: FUN_3d146, FUN_3d1d2, FUN_4fbaa, GetKey, LoadDataFile, LoadFromDisk, LoadPicture, ParseInt ...
+ * called from: GetKey, LoadDataFile, LoadFromDisk, LoadPicture, ParseInt, ParseTrailingNumber, ParseTrailingNumberU, ScanDiskDirFirst ...
  */
 BYTE IsDigitChar(WORD p1)
 
@@ -194,7 +194,7 @@ BYTE IsDigitChar(WORD p1)
 
 /*
  * ToUpperCase   [$55d04, original module m55b50]
- * called from: FUN_385d0, FUN_3d068, IsVolumeMounted, TryLoadFile, UpperCaseString
+ * called from: AddMenuWordGadgets, IsVolumeMounted, TryLoadFile, UpcaseChar, UpperCaseString
  */
 WORD ToUpperCase(WORD p1)
 
@@ -210,7 +210,7 @@ WORD ToUpperCase(WORD p1)
 
 /*
  * ToLowerCase   [$55d28, original module m55b50]
- * called from: FUN_385d0, HotkeyMatches, IsPrefixNoCase, MessageAskYesNo, StringAfterNoCase, StringsEqualNoCase
+ * called from: AddMenuWordGadgets, HotkeyMatches, IsPrefixNoCase, MessageAskYesNo, StringAfterNoCase, StringsEqualNoCase
  */
 WORD ToLowerCase(WORD p1)
 
@@ -241,10 +241,10 @@ void UpperCaseString(UBYTE *p1)
 }
 
 /*
- * FUN_55d6e   [$55d6e, original module m55b50]
- * called from: ConsoleReadLine, FUN_55bde
+ * ConsolePutChar   [$55d6e, original module m55b50]
+ * called from: ConsolePrintfPutChar, ConsoleReadLine
  */
-void FUN_55d6e(WORD p1)
+void ConsolePutChar(WORD p1)
 
 {
   PutChar((WORD)(BYTE)p1);
@@ -253,7 +253,7 @@ void FUN_55d6e(WORD p1)
 
 /*
  * PutChar   [$55d7c, original module m55b50]
- * called from: FUN_55d6e
+ * called from: ConsolePutChar
  */
 void PutChar(WORD p1)
 
@@ -296,10 +296,10 @@ WORD FileOpenNew(LONG p1)
 }
 
 /*
- * FUN_55dd0   [$55dd0, original module m55b50]
- * called from: FUN_3fc0e
+ * GetFileHandle   [$55dd0, original module m55b50]
+ * called from: LoadModuleFromFile
  */
-LONG FUN_55dd0(WORD p1)
+LONG GetFileHandle(WORD p1)
 
 {
   return (&FileHandles)[p1];
@@ -330,7 +330,7 @@ void FileSeekRecord(WORD p1,WORD p2)
 
 /*
  * FileSeek   [$55e2e, original module m55b50]
- * called from: FUN_2c020, FUN_35270, FUN_51db6, GlibFileSeekItem, ReadFileIntoGroup, ReadImportParty, WriteSaveGame
+ * called from: GlibFileHasEntry, GlibFileSeekItem, ReadCharFileName, ReadFileIntoGroup, ReadImportParty, ReadPictureBlock, WriteSaveGame
  */
 LONG FileSeek(WORD p1,LONG p2,WORD p3)
 
@@ -372,7 +372,7 @@ LONG FileSize(WORD p1)
 
 /*
  * IsPrefixNoCase   [$55ee0, original module m55b50]
- * called from: FUN_3d116, IsVolumeMounted, LoadGameFromWhere
+ * called from: FindStringNoCase, IsVolumeMounted, LoadGameFromWhere
  */
 BYTE IsPrefixNoCase(UBYTE *p1,UBYTE *p2)
 
@@ -446,14 +446,14 @@ void ConsoleReadLine(UBYTE *p1,WORD p2)
       if (p1 < pcVar4) {
         pcVar4 = pcVar4 + -1;
         iVar3 = iVar3 + -1;
-        FUN_55d6e(8);
-        FUN_55d6e(0x20);
-        FUN_55d6e(8);
+        ConsolePutChar(8);
+        ConsolePutChar(0x20);
+        ConsolePutChar(8);
       }
     }
     if ((cVar2 == '\r') || (cVar2 == '\n')) break;
     if (iVar3 < p2 + -1) {
-      FUN_55d6e((WORD)cVar2);
+      ConsolePutChar((WORD)cVar2);
       *pcVar4 = cVar2;
       iVar3++;
       pcVar4++;
@@ -528,7 +528,7 @@ WORD MaxUWord(WORD p1,WORD p2)
 
 /*
  * CompareStrings   [$5606c, original module m55b50]
- * called from: ExploreMenu, FUN_27724, GameMain, GodsIntervene, PrepareMenuBar, SetStringCompareFlags
+ * called from: ExploreMenu, GameMain, GodsIntervene, PartyMenuKeyHandler, PrepareMenuBar, SetStringCompareFlags
  */
 WORD CompareStrings(UBYTE *p1,UBYTE *p2)
 
@@ -563,13 +563,13 @@ LONG FileClose(WORD p1)
 }
 
 /*
- * FUN_56120   [$56120, original module m55b50]
+ * ConsolePutString   [$56120, original module m55b50]
  */
-void FUN_56120(UBYTE *p1)
+void ConsolePutString(UBYTE *p1)
 
 {
   for (; *p1 != '\0'; p1++) {
-    FUN_55bde((WORD)(BYTE)*p1);
+    ConsolePrintfPutChar((WORD)(BYTE)*p1);
   }
   return;
 }
@@ -748,7 +748,7 @@ void AppendPathPart(UBYTE *p1,LONG p2)
   if (*p1 != '\0') {
     sVar1 = strlen(p1);
     if ((p1[(LONG)sVar1 + -1] != '/') && (p1[(LONG)sVar1 + -1] != ':')) {
-      FUN_5a8d6((LONG)p1,(LONG)LAB_56924 /* "/" */);
+      FUN_5a8d6((LONG)p1,(LONG)CreateDirectory);
     }
   }
   FUN_5a8d6((LONG)p1,p2);
@@ -757,7 +757,7 @@ void AppendPathPart(UBYTE *p1,LONG p2)
 
 /*
  * FindCharPtr   [$56946, original module m55b50]
- * called from: FUN_3d146, FUN_3d1d2, IsPunctuation, LoadGameFromWhere
+ * called from: IsPunctuation, LoadGameFromWhere, ParseTrailingNumber, ParseTrailingNumberU
  */
 LONG FindCharPtr(UBYTE *p1,WORD p2)
 
@@ -785,7 +785,7 @@ WORD FindEitherByte(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * StringsEqualNoCase   [$56a0e, original module m55b50]
- * called from: ChooseMenu, DualClassMenu, EclHorizontalChoice, EclLoadPieces, EclWho, EditCharacterName, FUN_2d49e, IsNameInParty ...
+ * called from: ChooseMenu, DualClassMenu, EclHorizontalChoice, EclLoadPieces, EclWho, EditCharacterName, IsNameInParty, JournalWordCheck ...
  */
 WORD StringsEqualNoCase(UBYTE *p1,UBYTE *p2)
 

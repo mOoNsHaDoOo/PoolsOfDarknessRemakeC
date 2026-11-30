@@ -7,14 +7,14 @@
 	xdef	_LAB_3fc90
 	xdef	_LAB_3fc94
 	xref	_PlaySound
-	xref	_FUN_3fc0e
+	xref	_LoadModuleFromFile
 	xref	_LoadMusicData
 
 	section	text,code
 
 ; _PlaySound [$3faf0-$3fc0e] is implemented in C (src/)
 
-; _FUN_3fc0e [$3fc0e-$3fc3e] is implemented in C (src/)
+; _LoadModuleFromFile [$3fc0e-$3fc3e] is implemented in C (src/)
 
 ; _LoadMusicData [$3fc3e-$3fc90] is implemented in C (src/)
 _LAB_3fc90:

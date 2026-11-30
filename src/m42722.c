@@ -11,7 +11,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellCharmMonsters   [$42722, original module m42722]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellCharmMonsters(void)
 

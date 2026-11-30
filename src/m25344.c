@@ -22,10 +22,10 @@ void EffectPoisonAttack(LONG p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_2535a   [$2535a, original module m25344]
+ * EffectPetrifyingTouch   [$2535a, original module m25344]
  * called from: InstallEffectHandlers
  */
-void FUN_2535a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void EffectPetrifyingTouch(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   BYTE cVar1;

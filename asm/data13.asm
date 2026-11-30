@@ -33,7 +33,7 @@
 	xdef	_DAT_73860
 	xdef	_DAT_7386a
 	xdef	_DAT_73874
-	xdef	_DAT_7387e
+	xdef	_MessageBeepFlag
 	xdef	_DAT_73880
 	xdef	_DAT_73882
 	xdef	_DAT_73884
@@ -182,7 +182,7 @@ _DAT_7386a:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 _DAT_73874:
 	dc.b	$00,$0f,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_7387e:
+_MessageBeepFlag:
 	dc.b	$01,$00
 _DAT_73880:
 	dc.b	$02,$00

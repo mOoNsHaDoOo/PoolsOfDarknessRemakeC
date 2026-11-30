@@ -11,7 +11,7 @@ extern volatile UWORD DamageType;
 
 /*
  * SpellLightningBolt   [$41ecc, original module m41bb0]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellLightningBolt(void)
 
@@ -29,7 +29,7 @@ void SpellLightningBolt(void)
 
 /*
  * SpellSlow   [$41f0e, original module m41bb0]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellSlow(void)
 

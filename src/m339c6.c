@@ -11,7 +11,7 @@ extern Player * volatile PartyList;
 
 /*
  * CyclePartyMember   [$33ad4, original module m339c6]
- * called from: AltMenu, CampMagicMenu, CampMenu, DifficultyMenu, EclHorizontalChoice, ExploreMenu, FUN_27724, FUN_33fc6 ...
+ * called from: AltMenu, CampMagicMenu, CampMenu, DifficultyMenu, EclHorizontalChoice, ExploreMenu, LoadGameMenu, PartyListClickCurrent ...
  */
 void CyclePartyMember(WORD p1)
 

@@ -17,7 +17,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellFumble   [$42b18]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellFumble:

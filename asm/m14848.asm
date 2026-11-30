@@ -4,21 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_14b62
-	xdef	_FUN_14d4e
+	xdef	_CombatBlockNorthWest
+	xdef	_CombatBlockNorthEast
 	xdef	_WildernessTerrainFlags
-	xdef	_FUN_15128
+	xdef	_PlaceWildStrip
 	xref	_CombatQuick
 	xref	_SetCombatMapTile
 	xref	_OutsideArea
-	xref	_FUN_14994
-	xref	_FUN_14a1a
-	xref	_FUN_14ad6
+	xref	_CombatWallBetween
+	xref	_CombatBlockFloorAndWest
+	xref	_CombatBlockNorthMiddle
 	xref	_BuildCombatMap
-	xref	_FUN_15058
-	xref	_FUN_152ce
-	xref	_FUN_15468
-	xref	_FUN_15624
+	xref	_PlaceWildStripCrossing
+	xref	_PlaceWildTallObjects
+	xref	_DecorateWildGround
+	xref	_PlaceWildGroundTile
 	xref	_GenerateWildernessMap
 	xref	_LoadCombatBackdrop
 	xref	_ALV_70126
@@ -38,18 +38,18 @@
 
 ; _OutsideArea [$1490e-$14994] is implemented in C (src/)
 
-; _FUN_14994 [$14994-$14a1a] is implemented in C (src/)
+; _CombatWallBetween [$14994-$14a1a] is implemented in C (src/)
 
-; _FUN_14a1a [$14a1a-$14ad6] is implemented in C (src/)
+; _CombatBlockFloorAndWest [$14a1a-$14ad6] is implemented in C (src/)
 
-; _FUN_14ad6 [$14ad6-$14b62] is implemented in C (src/)
+; _CombatBlockNorthMiddle [$14ad6-$14b62] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_14b62   [$14b62]
+; _CombatBlockNorthWest   [$14b62]
 ; called from: _BuildCombatMap
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_14b62:
+_CombatBlockNorthWest:
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	36(sp),a2
 	movea.l	40(sp),a3
@@ -61,7 +61,7 @@ _FUN_14b62:
 	move.b	(a2),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_14994
+	jsr	_CombatWallBetween
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_14ba8
@@ -73,7 +73,7 @@ _FUN_14b62:
 	ext.w	d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_14994
+	jsr	_CombatWallBetween
 	tst.b	d0
 	addq.w	#6,sp
 	bne.w	_LAB_14ba8
@@ -322,11 +322,11 @@ _LAB_14cf8:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_14d4e   [$14d4e]
+; _CombatBlockNorthEast   [$14d4e]
 ; called from: _BuildCombatMap
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_14d4e:
+_CombatBlockNorthEast:
 	link.w	a5,#$fffe
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
@@ -339,7 +339,7 @@ _FUN_14d4e:
 	move.b	(a2),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_14994
+	jsr	_CombatWallBetween
 	move.b	d0,d6
 	clr.w	-(sp)
 	move.b	(a3),d0
@@ -349,7 +349,7 @@ _FUN_14d4e:
 	ext.w	d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_14994
+	jsr	_CombatWallBetween
 	move.b	d0,d4
 	tst.b	d6
 	lea	12(sp),sp
@@ -572,7 +572,7 @@ _LAB_14ed6:
 
 ;----------------------------------------------------------------------
 ; _WildernessTerrainFlags   [$1502c]
-; called from: _FUN_152ce, _FUN_15468
+; called from: _DecorateWildGround, _PlaceWildTallObjects
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _WildernessTerrainFlags:
@@ -593,14 +593,14 @@ _LAB_1503a:
 	unlk	a5
 	rts
 
-; _FUN_15058 [$15058-$15128] is implemented in C (src/)
+; _PlaceWildStripCrossing [$15058-$15128] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_15128   [$15128]
+; _PlaceWildStrip   [$15128]
 ; called from: _GenerateWildernessMap
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_15128:
+_PlaceWildStrip:
 	link.w	a5,#$fffe
 	movem.l	d2-d3,-(sp)
 	movea.l	_GameVars(a4),a0
@@ -663,7 +663,7 @@ _LAB_15178:
 	ext.w	d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_15058
+	jsr	_PlaceWildStripCrossing
 	addq.w	#8,sp
 	bra.w	_LAB_15296
 _LAB_151d6:
@@ -764,11 +764,11 @@ _LAB_152c2:
 	ble.w	_LAB_15178
 	bra.w	_LAB_1513a
 
-; _FUN_152ce [$152ce-$15468] is implemented in C (src/)
+; _PlaceWildTallObjects [$152ce-$15468] is implemented in C (src/)
 
-; _FUN_15468 [$15468-$15624] is implemented in C (src/)
+; _DecorateWildGround [$15468-$15624] is implemented in C (src/)
 
-; _FUN_15624 [$15624-$15792] is implemented in C (src/)
+; _PlaceWildGroundTile [$15624-$15792] is implemented in C (src/)
 
 ; _GenerateWildernessMap [$15792-$157c4] is implemented in C (src/)
 

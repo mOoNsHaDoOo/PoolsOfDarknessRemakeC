@@ -10,7 +10,7 @@ extern Player * volatile FirstSpellTarget;
 
 /*
  * RemoveCurse   [$41876, original module m41876]
- * called from: CampFix, FUN_44b98, FUN_44d32, TempleRemoveCurse
+ * called from: CampFix, InitSpellHandlers, InitSpellHandlersPart1, TempleRemoveCurse
  */
 void RemoveCurse(void)
 

@@ -7,19 +7,19 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_74ff5;
 extern volatile UBYTE DAT_74ff6;
-extern volatile BYTE DAT_74ff7;
 extern __far BYTE LAB_3fade[];
+extern volatile BYTE MusicModuleLoaded;
 
 /*
- * FUN_3fa6c   [$3fa6c, original module m3f7ea_1]
+ * PlayModuleSong   [$3fa6c, original module m3f7ea_1]
  * called from: PlaySound
  */
-void FUN_3fa6c(WORD p1)
+void PlayModuleSong(WORD p1)
 
 {
   BYTE cVar1;
   
-  if (DAT_74ff7 == '\0') {
+  if (MusicModuleLoaded == '\0') {
     if (p1 != 0) {
       ErrorBuzz();
       WaitTicks(6);
@@ -28,7 +28,7 @@ void FUN_3fa6c(WORD p1)
     }
     p1 = 0;
   }
-  if (DAT_74ff7 != '\0') {
+  if (MusicModuleLoaded != '\0') {
     DAT_74ff5 = SoundEnabled();
     SoundStopAll();
     SetSoundEnabled(0);

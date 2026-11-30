@@ -9,27 +9,27 @@
 	xdef	_ListMenu
 	xdef	_LAB_39df4
 	xref	_ListBoxInit
-	xref	_FUN_3819a
+	xref	_TreasurePartyPicked
 	xref	_ClearStatusLine
-	xref	_FUN_386a4
-	xref	_FUN_38a7c
+	xref	_AddMenuBarGadgets
+	xref	_InvalidateMenuBar
 	xref	_PrepareMenuBar
-	xref	_FUN_38b72
-	xref	_FUN_38b7a
+	xref	_SetMenuWordCount
+	xref	_MenuWordCount
 	xref	_SetMenuMode
-	xref	_FUN_390a2
-	xref	_FUN_391e8
-	xref	_FUN_3920c
-	xref	_FUN_394a8
-	xref	_FUN_395e0
+	xref	_ModifyMenuChoice
+	xref	_CombatMenuSpaceKey
+	xref	_CombatMenuChoice
+	xref	_TargetMenuChoice
+	xref	_ChooseCharMenuChoice
 	xref	_WaitContinue
-	xref	_FUN_39734
-	xref	_FUN_39834
+	xref	_ExploreMenuChoice
+	xref	_OverlandMenuChoice
 	xref	_ChooseMenu
-	xref	_FUN_39ae4
+	xref	_ListMenuGetEntry
 	xref	_FUN_39b4e
 	xref	_SelectModifyField
-	xref	_FUN_39e18
+	xref	_SetModifyFieldClicked
 	xref	_ALV_70036
 	xref	_ALV_7031e
 	xref	_ALV_70324
@@ -107,7 +107,7 @@ _LAB_38d44:
 	move.b	#1,_DAT_757a2(a4)
 	bra.w	_LAB_38d66
 _LAB_38d4c:
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	move.b	_DAT_757a2(a4),d1
 	ext.w	d1
 	ext.l	d1
@@ -118,9 +118,9 @@ _LAB_38d4c:
 _LAB_38d66:
 	cmpi.b	#4,_DAT_757a2(a4)
 	ble.w	_LAB_38d4c
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	move.l	d0,d4
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	move.l	d0,d2
 	addi.l	#$1e,d2
 	move.l	d2,d3
@@ -147,7 +147,7 @@ _LAB_38dbc:
 	bne.w	_LAB_38de4
 	cmpi.b	#$50,_DAT_75b40(a4)
 	beq.w	_LAB_38de4
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	cmp.l	d2,d0
 	blt.w	_LAB_38de4
 	move.l	d3,d2
@@ -166,7 +166,7 @@ _LAB_38de4:
 	move.w	#3,-(sp)
 	move.w	#3,-(sp)
 	jsr	_ALV_705f4(a4)                     ; far call -> _DrawPicFrame
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	sub.l	d4,d0
 	cmpi.l	#$1e,d0
 	addq.w	#8,sp
@@ -177,12 +177,12 @@ _LAB_38de4:
 	bls.w	_LAB_38e2c
 	move.b	_DAT_77ab7(a4),_DAT_77ab9(a4)
 _LAB_38e2c:
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	move.l	d0,d4
 _LAB_38e32:
 	tst.l	_DAT_7791e(a4)
 	ble.w	_LAB_38e4c
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	sub.l	d4,d0
 	cmp.l	_DAT_7791e(a4),d0
 	blt.w	_LAB_38e4c
@@ -195,7 +195,7 @@ _LAB_38e4c:
 	bne.w	_LAB_38e74
 	cmpi.b	#$50,_DAT_75b40(a4)
 	beq.w	_LAB_38e74
-	jsr	_ALV_7039c(a4)                     ; far call -> _FUN_2d524
+	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
 	cmp.l	d3,d0
 	blt.w	_LAB_38e74
 	move.l	d2,d3
@@ -204,7 +204,7 @@ _LAB_38e74:
 	tst.w	d5
 	blt.w	_LAB_38d88
 _LAB_38e7a:
-	jsr	_FUN_3819a
+	jsr	_TreasurePartyPicked
 	tst.b	d0
 	beq.w	_LAB_38e84
 	moveq	#0,d5
@@ -216,7 +216,7 @@ _LAB_38e84:
 
 ;----------------------------------------------------------------------
 ; _WaitMenuChoice   [$38e8e]
-; called from: _ChooseMenu, _FUN_383a4, _FUN_390a2, _FUN_3920c, _FUN_394a8, _FUN_395e0, _FUN_39734, _FUN_39834 ...
+; called from: _ChooseCharMenuChoice, _ChooseMenu, _CombatMenuChoice, _ExploreMenuChoice, _ModifyMenuChoice, _OverlandMenuChoice, _PressReturnMenu, _TargetMenuChoice ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr
 ;----------------------------------------------------------------------
 _WaitMenuChoice:
@@ -235,7 +235,7 @@ _LAB_38eae:
 	movem.l	(sp)+,d2-d6
 	rts
 _LAB_38eb4:
-	jsr	_FUN_38b7a
+	jsr	_MenuWordCount
 	move.w	d0,d5
 	cmpi.w	#1,_MenuMode(a4)
 	bne.w	_LAB_38ec4
@@ -333,15 +333,15 @@ _LAB_38f8c:
 	ble.w	_LAB_38fc0
 	cmpi.w	#$ff,d3
 	beq.w	_LAB_38fc0
-	jsr	_FUN_38b7a
+	jsr	_MenuWordCount
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	jsr	_FUN_38b72
-	jsr	_FUN_38b7a
+	jsr	_SetMenuWordCount
+	jsr	_MenuWordCount
 	sub.w	d0,d3
 	move.b	d3,d2
 	move.w	#1,-(sp)
-	jsr	_FUN_39e18
+	jsr	_SetModifyFieldClicked
 	addq.w	#4,sp
 	bra.w	_LAB_3908c
 _LAB_38fc0:
@@ -361,7 +361,7 @@ _LAB_38fd4:
 _LAB_38fe8:
 	cmpi.w	#$c,_MenuMode(a4)
 	bne.w	_LAB_38ffe
-	jsr	_FUN_3819a
+	jsr	_TreasurePartyPicked
 	tst.b	d0
 	beq.w	_LAB_38ffe
 	moveq	#$53,d2
@@ -431,25 +431,25 @@ _LAB_3908c:
 
 ; _SetMenuMode [$3909a-$390a2] is implemented in C (src/)
 
-; _FUN_390a2 [$390a2-$391e8] is implemented in C (src/)
+; _ModifyMenuChoice [$390a2-$391e8] is implemented in C (src/)
 
-; _FUN_391e8 [$391e8-$3920c] is implemented in C (src/)
+; _CombatMenuSpaceKey [$391e8-$3920c] is implemented in C (src/)
 
-; _FUN_3920c [$3920c-$394a8] is implemented in C (src/)
+; _CombatMenuChoice [$3920c-$394a8] is implemented in C (src/)
 
-; _FUN_394a8 [$394a8-$395e0] is implemented in C (src/)
+; _TargetMenuChoice [$394a8-$395e0] is implemented in C (src/)
 
-; _FUN_395e0 [$395e0-$39666] is implemented in C (src/)
+; _ChooseCharMenuChoice [$395e0-$39666] is implemented in C (src/)
 
 ; _WaitContinue [$39666-$39734] is implemented in C (src/)
 
-; _FUN_39734 [$39734-$39834] is implemented in C (src/)
+; _ExploreMenuChoice [$39734-$39834] is implemented in C (src/)
 
-; _FUN_39834 [$39834-$39a7a] is implemented in C (src/)
+; _OverlandMenuChoice [$39834-$39a7a] is implemented in C (src/)
 
 ; _ChooseMenu [$39a7a-$39ae4] is implemented in C (src/)
 
-; _FUN_39ae4 [$39ae4-$39b4e] is implemented in C (src/)
+; _ListMenuGetEntry [$39ae4-$39b4e] is implemented in C (src/)
 
 ; _FUN_39b4e [$39b4e-$39b60] is implemented in C (src/)
 
@@ -539,7 +539,7 @@ _LAB_39c32:
 	move.w	d5,d0
 	addq.w	#1,d0
 	move.w	d0,-16(a5)
-	lea	_FUN_39ae4,a0
+	lea	_ListMenuGetEntry,a0
 	move.l	a0,-14(a5)
 	lea	_FUN_39b4e,a0
 	move.l	a0,-10(a5)
@@ -556,7 +556,7 @@ _LAB_39c66:
 	beq.w	_LAB_39c72
 	addq.w	#1,-24(a5)
 _LAB_39c72:
-	jsr	_FUN_38a7c
+	jsr	_InvalidateMenuBar
 	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
 	move.w	#1,-(sp)
 	jsr	_ALV_7031e(a4)                     ; far call -> _DrawOnFrontScreen
@@ -568,7 +568,7 @@ _LAB_39c72:
 	move.l	8(a5),-(sp)
 	pea	-110(a5)
 	move.w	d5,-(sp)
-	jsr	_FUN_386a4
+	jsr	_AddMenuBarGadgets
 	move.w	#1,-(sp)
 	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
 	clr.w	-(sp)
@@ -650,7 +650,7 @@ _LAB_39d6a:
 	move.w	-18(a5),(a3)
 	pea	-1(a5)
 	move.w	(a3),-(sp)
-	jsr	_FUN_39ae4
+	jsr	_ListMenuGetEntry
 	movea.l	40(a5),a0
 	move.l	_DAT_74e30(a4),(a0)
 	move.w	-20(a5),_DAT_72366(a4)

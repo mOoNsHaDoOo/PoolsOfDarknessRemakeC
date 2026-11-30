@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51fa0
+	xdef	_ReadTextEntry
 	xdef	_LAB_520b2
 	xdef	_ReadDecodeTable
 	xref	_LoadTextLibrary
@@ -20,7 +20,7 @@
 	section	text,code
 
 ; _LoadTextLibrary [$51f66-$51fa0] is implemented in C (src/)
-_LAB_51fa0:
+_ReadTextEntry:
 	dc.b	$42,$54,$58,$00
 
 ; _GlibReadText [$51fa4-$52024] is implemented in C (src/)
@@ -45,7 +45,7 @@ _ReadDecodeTable:
 	jsr	_FileSize
 	move.w	d0,d2
 	move.w	d2,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_DAT_7558c(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_520ec

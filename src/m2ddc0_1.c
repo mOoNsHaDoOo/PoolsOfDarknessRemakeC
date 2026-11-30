@@ -6,19 +6,19 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_74e12;
 extern volatile UBYTE DAT_74e18;
 extern volatile UBYTE DAT_77a02;
+extern volatile BYTE LoadGameRequested;
 extern Player * volatile PartyList;
 
 /*
- * FUN_2ddc8   [$2ddc8, original module m2ddc0_1]
+ * IsLoadGameRequested   [$2ddc8, original module m2ddc0_1]
  * called from: AdventureLoop, GameMain
  */
-BYTE FUN_2ddc8(void)
+BYTE IsLoadGameRequested(void)
 
 {
-  return DAT_74e12;
+  return LoadGameRequested;
 }
 
 /*

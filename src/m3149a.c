@@ -115,7 +115,7 @@ void CharacterViewMenu(UBYTE *p1)
     }
   }
   if (GameMode == 5) {
-    FUN_48b02();
+    SelectCombatTileset();
   }
   RedrawScreen();
   return;

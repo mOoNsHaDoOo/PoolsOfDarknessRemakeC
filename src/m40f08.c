@@ -10,7 +10,7 @@ extern __far BYTE LAB_40f26[];
 
 /*
  * SpellRayOfEnfeeblement   [$40f08, original module m40f08]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellRayOfEnfeeblement(void)
 

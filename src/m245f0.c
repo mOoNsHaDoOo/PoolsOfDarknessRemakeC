@@ -33,10 +33,10 @@ void InvisibleEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
- * FUN_2461a   [$2461a, original module m245f0]
+ * EffectToHitPlus1FlagBit7   [$2461a, original module m245f0]
  * called from: InstallEffectHandlers
  */
-void FUN_2461a(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void EffectToHitPlus1FlagBit7(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
@@ -62,7 +62,7 @@ void MirrorImageEffect(Player *p1,UBYTE *p2,WORD p3)
     if ((1 < sVar1) &&
        ((DAT_76c53 == '\0' ||
         ((CastingSpell != 0 && (SpellTable[CastingSpell].ai_needs_target == 0)))))) {
-      FUN_23fae(0);
+      CancelIncomingEffect(0);
       PlayerMessage(p1,"lost an image",10,1);
       cVar2 = ((UBYTE)p2[4] >> 5) - 1;
       if (cVar2 == '\0') {

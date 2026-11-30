@@ -24,10 +24,10 @@ void EraseOverlandParty(void)
 }
 
 /*
- * FUN_3d068   [$3d068, original module m3cfc4]
+ * UpcaseChar   [$3d068, original module m3cfc4]
  * called from: LoadCombatSprites
  */
-BYTE FUN_3d068(WORD p1)
+BYTE UpcaseChar(WORD p1)
 
 {
   WORD sVar1;
@@ -60,9 +60,9 @@ LONG SubString(LONG p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_3d116   [$3d116, original module m3cfc4]
+ * FindStringNoCase   [$3d116, original module m3cfc4]
  */
-WORD FUN_3d116(LONG p1,UBYTE *p2)
+WORD FindStringNoCase(LONG p1,UBYTE *p2)
 
 {
   BYTE cVar1;
@@ -82,10 +82,10 @@ WORD FUN_3d116(LONG p1,UBYTE *p2)
 }
 
 /*
- * FUN_3d146   [$3d146, original module m3cfc4]
+ * ParseTrailingNumberU   [$3d146, original module m3cfc4]
  * called from: InputAmount
  */
-void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
+void ParseTrailingNumberU(UBYTE *p1,LONG p2,LONG p3)
 
 {
   BYTE *pcVar1;
@@ -119,10 +119,10 @@ void FUN_3d146(UBYTE *p1,LONG p2,LONG p3)
 }
 
 /*
- * FUN_3d1d2   [$3d1d2, original module m3cfc4]
+ * ParseTrailingNumber   [$3d1d2, original module m3cfc4]
  * called from: InputAmount
  */
-void FUN_3d1d2(UBYTE *p1,LONG p2,LONG p3)
+void ParseTrailingNumber(UBYTE *p1,LONG p2,LONG p3)
 
 {
   BYTE *pcVar1;

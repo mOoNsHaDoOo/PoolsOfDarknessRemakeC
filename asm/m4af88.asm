@@ -176,7 +176,7 @@ _LAB_4b1d4:
 
 ;----------------------------------------------------------------------
 ; _WallType   [$4b1de]
-; called from: $7078e, _CanMove, _Draw3DView, _DrawOverheadMap, _ExploreMenu, _FUN_20560, _OutsideArea, _StepPosition ...
+; called from: $7078e, _CanMove, _Draw3DView, _DrawOverheadMap, _ExploreMenu, _FreeStepsInDirection, _OutsideArea, _StepPosition ...
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
 _WallType:
@@ -309,7 +309,7 @@ _LAB_4b2f0:
 
 ;----------------------------------------------------------------------
 ; _SquareFlags   [$4b2f8]
-; called from: $70794, _FUN_30118, _StepPosition, _UpdateAfterMove, _WalkForward
+; called from: $70794, _EnterArea, _StepPosition, _UpdateAfterMove, _WalkForward
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _SquareFlags:

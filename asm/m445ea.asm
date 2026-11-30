@@ -168,7 +168,7 @@ _CastSpellMessage:
 	pea	_LAB_44814(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_704c8(a4)                     ; far call -> _FUN_38244
+	jsr	_ALV_704c8(a4)                     ; far call -> _ClearMenuLine
 	moveq	#0,d0
 	move.b	d2,d0
 	asl.l	#2,d0

@@ -17,7 +17,7 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_FirstSpellTarget
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DamageType
 	xref	_ActionTarget
 
@@ -44,7 +44,7 @@ _LAB_2556e:
 	pea	-5(a5)
 	move.w	#1,-(sp)
 	move.w	#$44,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	move.l	_FirstSpellTarget(a4),_ActionTarget(a4)
 	tst.b	-5(a5)

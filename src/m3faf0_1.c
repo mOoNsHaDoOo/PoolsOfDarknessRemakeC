@@ -6,28 +6,28 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_74ff6;
-extern volatile UBYTE DAT_74ff7;
 extern volatile LONG DAT_74ff8;
 extern __far BYTE LAB_3fc90[];
 extern __far BYTE LAB_3fc94[];
+extern volatile UBYTE MusicModuleLoaded;
 
 /*
- * FUN_3fc0e   [$3fc0e, original module m3faf0_1]
+ * LoadModuleFromFile   [$3fc0e, original module m3faf0_1]
  * called from: LoadMusicData
  */
-LONG FUN_3fc0e(WORD p1)
+LONG LoadModuleFromFile(WORD p1)
 
 {
   LONG p3;
   BYTE cVar1;
   
-  p3 = FUN_55dd0(p1);
+  p3 = GetFileHandle(p1);
   cVar1 = FUN_5cfd8((UBYTE *)0x0,0,p3);
   if (cVar1 == '\0') {
     FUN_5bc58();
   }
   else {
-    DAT_74ff7 = 1;
+    MusicModuleLoaded = 1;
     DAT_74ff6 = 0;
   }
   return 1;
@@ -44,11 +44,11 @@ void LoadMusicData(void)
   BYTE cVar2;
   
   DAT_74ff8 = AllocBlock(0xec00);
-  DAT_74ff7 = 0;
+  MusicModuleLoaded = 0;
   lVar1 = FUN_5bb32();
   if (lVar1 == 0) {
-    FUN_4fb90(0,1,(LONG)LAB_3fc90 /* "Pod" */,0x33);
-    cVar2 = TryLoadFile(0x31,(LONG)LAB_3fc94 /* "pod.mx" */,0,FUN_3fc0e);
+    SetDiskPromptHook(0,1,(LONG)LAB_3fc90 /* "Pod" */,0x33);
+    cVar2 = TryLoadFile(0x31,(LONG)LAB_3fc94 /* "pod.mx" */,0,LoadModuleFromFile);
     if (cVar2 == '\0') {
       FUN_5bc58();
     }

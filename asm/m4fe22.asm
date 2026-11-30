@@ -9,20 +9,20 @@
 	xdef	_LAB_5091e
 	xref	_TextHuffmanTable
 	xref	_ImageHeader
-	xref	_FUN_4fe64
-	xref	_FUN_4fe9e
-	xref	_FUN_4feb0
+	xref	_ReadImageSize
+	xref	_InvertTileMaskCb
+	xref	_InvertBytes
 	xref	_InvertImageMask
 	xref	_DrawImageBits
 	xref	_FUN_500c2
 	xref	_DrawPicture
 	xref	_DrawResourcePicture
-	xref	_FUN_50608
+	xref	_DrawPictureById
 	xref	_FUN_5062a
 	xref	_ImageScreenRect
 	xref	_SetPointerFromImage
 	xref	_LoadResourcePalette
-	xref	_FUN_5417a
+	xref	_UnpackRleClipped
 	xref	_ChunkyToPlanar4
 	xref	_ALV_709d8
 	xref	_ALV_709de
@@ -43,11 +43,11 @@
 
 ; _ImageHeader [$4fe28-$4fe64] is implemented in C (src/)
 
-; _FUN_4fe64 [$4fe64-$4fe9e] is implemented in C (src/)
+; _ReadImageSize [$4fe64-$4fe9e] is implemented in C (src/)
 
-; _FUN_4fe9e [$4fe9e-$4feb0] is implemented in C (src/)
+; _InvertTileMaskCb [$4fe9e-$4feb0] is implemented in C (src/)
 
-; _FUN_4feb0 [$4feb0-$4fed6] is implemented in C (src/)
+; _InvertBytes [$4feb0-$4fed6] is implemented in C (src/)
 
 ; _InvertImageMask [$4fed6-$4ff78] is implemented in C (src/)
 
@@ -364,7 +364,7 @@ _LAB_503e8:
 	pea	-10(a5)
 	pea	-12(a5)
 	move.l	a2,-(sp)
-	jsr	_FUN_4fe64
+	jsr	_ReadImageSize
 	movea.l	d0,a3
 	moveq	#0,d0
 	move.w	-12(a5),d0
@@ -388,7 +388,7 @@ _LAB_50426:
 	move.w	d7,-(sp)
 	move.w	d2,-(sp)
 	move.w	d3,-(sp)
-	jsr	_FUN_5417a
+	jsr	_UnpackRleClipped
 	moveq	#0,d0
 	move.w	-10(a5),d0
 	adda.l	d0,a2
@@ -464,7 +464,7 @@ _LAB_504e2:
 
 ; _DrawResourcePicture [$505e6-$50608] is implemented in C (src/)
 
-; _FUN_50608 [$50608-$5062a] is implemented in C (src/)
+; _DrawPictureById [$50608-$5062a] is implemented in C (src/)
 
 ; _FUN_5062a [$5062a-$50632] is implemented in C (src/)
 

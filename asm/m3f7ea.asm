@@ -11,7 +11,7 @@
 	xref	_AppraiseGems
 	xref	_ShopBuyItem
 	xref	_ResumeMusic
-	xref	_FUN_3fa6c
+	xref	_PlayModuleSong
 	xref	_ALV_701b6
 	xref	_ALV_701bc
 	xref	_ALV_701c2
@@ -280,7 +280,7 @@ _LAB_3fa2c:
 
 ; _ResumeMusic [$3fa40-$3fa6c] is implemented in C (src/)
 
-; _FUN_3fa6c [$3fa6c-$3fade] is implemented in C (src/)
+; _PlayModuleSong [$3fa6c-$3fade] is implemented in C (src/)
 _LAB_3fade:
 	dc.b	'Song not found %d',0
 

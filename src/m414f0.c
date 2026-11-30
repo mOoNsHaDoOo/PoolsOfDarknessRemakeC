@@ -12,7 +12,7 @@ extern __far BYTE LAB_4154c[];
 
 /*
  * SpellCauseDisease   [$414f0, original module m414f0]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellCauseDisease(void)
 

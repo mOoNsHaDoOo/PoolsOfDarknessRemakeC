@@ -7,16 +7,16 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_74ff5;
 extern volatile BYTE DAT_74ff6;
-extern volatile BYTE DAT_74ff7;
+extern volatile BYTE MusicModuleLoaded;
 
 /*
  * ResumeMusic   [$3fa40, original module m3f7ea]
- * called from: FUN_3fcf4, PlaySound
+ * called from: PlaySound, UnloadMusicModule
  */
 void ResumeMusic(void)
 
 {
-  if ((DAT_74ff7 != '\0') && (DAT_74ff6 != '\0')) {
+  if ((MusicModuleLoaded != '\0') && (DAT_74ff6 != '\0')) {
     FUN_5c84e();
     FUN_5be28();
     OpenAudio();

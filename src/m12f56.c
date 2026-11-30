@@ -14,7 +14,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * ScribeNextScroll   [$12f56, original module m12f56]
- * called from: FUN_13234, RestStudyTick
+ * called from: RestHourlyStudyTick, RestStudyTick
  */
 BYTE ScribeNextScroll(Player *p1,LONG p2)
 

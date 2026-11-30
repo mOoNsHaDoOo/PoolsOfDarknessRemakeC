@@ -12,7 +12,7 @@ extern __far BYTE LAB_42c42[];
 
 /*
  * SpellIceStorm   [$42bee, original module m42bee]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellIceStorm(void)
 
@@ -31,7 +31,7 @@ void SpellIceStorm(void)
 
 /*
  * SpellMinorGlobe   [$42c24, original module m42bee]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellMinorGlobe(void)
 

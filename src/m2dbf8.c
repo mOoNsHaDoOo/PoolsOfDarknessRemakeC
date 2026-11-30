@@ -36,7 +36,6 @@ extern volatile UBYTE DAT_77936;
 extern volatile ULONG DAT_77938;
 extern volatile UBYTE DAT_779c1;
 extern volatile UBYTE DAT_779c6;
-extern volatile UBYTE DAT_779cc;
 extern volatile UBYTE DAT_779e0;
 extern volatile UBYTE DAT_77a01;
 extern volatile UBYTE DAT_77a04;
@@ -51,6 +50,7 @@ extern volatile UWORD EclPC;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2ddb6[];
+extern volatile UBYTE MonstersLoaded;
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile UBYTE PartyX;
@@ -64,7 +64,7 @@ void ResetGameState(void)
 
 {
   SetMem(&GameVars->unk_001,0x400,0);
-  GameVars->unk_027 = 3;
+  GameVars->difficulty = 3;
   GameVars->unk_022 = 1;
   GameVars->unk_016 = 0;
   DAT_779e0 = 0x5a;
@@ -118,15 +118,15 @@ void ResetGameState(void)
   DAT_757f0 = 0;
   DAT_77936 = 0;
   DAT_75b81 = 0;
-  DAT_779cc = 0;
+  MonstersLoaded = 0;
   return;
 }
 
 /*
- * FUN_2dd50   [$2dd50, original module m2dbf8]
+ * ReadItemDataBlock   [$2dd50, original module m2dbf8]
  * called from: LoadItemData
  */
-WORD FUN_2dd50(WORD p1)
+WORD ReadItemDataBlock(WORD p1)
 
 {
   WORD sVar1;
@@ -146,6 +146,6 @@ void LoadItemData(void)
   UBYTE auStack_19 [85];   /* Ghidra: 21 */
   
   strcpy((LONG)auStack_19,(LONG)LAB_2ddb6 /* "item.dat" */);
-  LoadFromDisk(0x31,auStack_19,0,FUN_2dd50);
+  LoadFromDisk(0x31,auStack_19,0,ReadItemDataBlock);
   return;
 }

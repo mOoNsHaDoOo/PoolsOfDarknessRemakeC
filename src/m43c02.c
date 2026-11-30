@@ -12,7 +12,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellPowerWordBlind   [$43c02, original module m43c02]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellPowerWordBlind(void)
 

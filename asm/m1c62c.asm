@@ -7,11 +7,11 @@
 	xref	_FindSweepTargets
 	xref	_FUN_1c70c
 	xref	_DefaultCombatIcon
-	xref	_FUN_1c7e4
-	xref	_FUN_1c7ec
+	xref	_SetModifyingNewCharacter
+	xref	_IsModifyingNewCharacter
 	xref	_DrawIconPreview
 	xref	_FUN_1c884
-	xref	_FUN_1c886
+	xref	_CancelIconHeadPick
 	xref	_HeadGridClick
 	xref	_DrawHeadChoices
 	xref	_ChooseIconHead
@@ -24,15 +24,15 @@
 
 ; _DefaultCombatIcon [$1c70e-$1c7e4] is implemented in C (src/)
 
-; _FUN_1c7e4 [$1c7e4-$1c7ec] is implemented in C (src/)
+; _SetModifyingNewCharacter [$1c7e4-$1c7ec] is implemented in C (src/)
 
-; _FUN_1c7ec [$1c7ec-$1c7f4] is implemented in C (src/)
+; _IsModifyingNewCharacter [$1c7ec-$1c7f4] is implemented in C (src/)
 
 ; _DrawIconPreview [$1c7f4-$1c884] is implemented in C (src/)
 
 ; _FUN_1c884 [$1c884-$1c886] is implemented in C (src/)
 
-; _FUN_1c886 [$1c886-$1c892] is implemented in C (src/)
+; _CancelIconHeadPick [$1c886-$1c892] is implemented in C (src/)
 
 ; _HeadGridClick [$1c892-$1c9f0] is implemented in C (src/)
 

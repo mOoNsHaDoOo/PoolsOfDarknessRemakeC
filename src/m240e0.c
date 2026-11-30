@@ -10,11 +10,11 @@ extern volatile BYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71ffc;
 extern volatile UBYTE DAT_76961;
-extern volatile BYTE DAT_77902;
 extern volatile UWORD DamageAmount;
 extern volatile UBYTE DamageType;
 extern volatile BYTE HitRollValue;
 extern __far BYTE LAB_243f6[];
+extern volatile BYTE SaveRollValue;
 
 /*
  * ImmuneElectricityEffect   [$240fc, original module m240e0]
@@ -24,16 +24,16 @@ void ImmuneElectricityEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    FUN_2400e(4);
+    CancelDamageOfType(4);
   }
   return;
 }
 
 /*
- * FUN_2410e   [$2410e, original module m240e0]
+ * EffectToHitPlus1Flag2Bit2   [$2410e, original module m240e0]
  * called from: InstallEffectHandlers
  */
-void FUN_2410e(UBYTE *p1,WORD p2,WORD p3,WORD p4)
+void EffectToHitPlus1Flag2Bit2(UBYTE *p1,WORD p2,WORD p3,WORD p4)
 
 {
   if (((*(LONG *)(p1 + 0x40) != 0) && ((BYTE)p4 == '\0')) &&
@@ -54,7 +54,7 @@ void ProtFromEvilEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   if (((BYTE)p5 == '\0') &&
      (((CurrentPlayer->alignment == 2 || (CurrentPlayer->alignment == 5)) ||
       (CurrentPlayer->alignment == 8)))) {
-    DAT_77902 += 2;
+    SaveRollValue += 2;
     HitRollValue = HitRollValue + -2;
   }
   return;
@@ -70,7 +70,7 @@ void ProtFromGoodEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   if (((BYTE)p5 == '\0') &&
      (((CurrentPlayer->alignment == 0 || (CurrentPlayer->alignment == 3)) ||
       (CurrentPlayer->alignment == 6)))) {
-    DAT_77902 += 2;
+    SaveRollValue += 2;
     HitRollValue = HitRollValue + -2;
   }
   return;
@@ -117,7 +117,7 @@ void BarkskinEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 {
   if ((BYTE)p5 == '\0') {
     if (((UBYTE)DamageType & 8) == 0) {
-      DAT_77902++;
+      SaveRollValue++;
     }
     HitRollValue = HitRollValue + -1;
   }
@@ -155,7 +155,7 @@ void ShieldEffect(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     if ((UBYTE)p1[0x187] < 0x39) {
       p1[0x187] = 0x39;
     }
-    DAT_77902++;
+    SaveRollValue++;
     if (CastingSpell == 0xf) {
       DamageAmount = 0;
     }
@@ -175,8 +175,8 @@ void ResistCharmEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   if ((BYTE)p5 == '\0') {
     sVar1 = RollDice(1,100);
     if (sVar1 < 0x1f) {
-      FUN_23fae(0xb);
-      FUN_23fae(0x35);
+      CancelIncomingEffect(0xb);
+      CancelIncomingEffect(0x35);
     }
   }
   return;

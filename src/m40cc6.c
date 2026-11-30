@@ -10,7 +10,7 @@ extern __far BYTE LAB_40ce4[];
 
 /*
  * SpellSilence   [$40cc6, original module m40cc6]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellSilence(void)
 

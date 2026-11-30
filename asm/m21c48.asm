@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_CallEffectHandler
-	xdef	_FUN_22822
+	xdef	_CheckCombatantInCloud
 	xref	_MakeRandomScroll
 	xref	_EclWriteCharVar
 	xref	_KnockOut
 	xref	_RemoveEffect
-	xref	_FUN_21f76
+	xref	_CheckMagicResistance
 	xref	_EffectEventCheck
 	xref	_TriggerEvent
 	xref	_SavingThrow
@@ -50,13 +50,13 @@
 
 ; _RemoveEffect [$21e98-$21f76] is implemented in C (src/)
 
-; _FUN_21f76 [$21f76-$21fee] is implemented in C (src/)
+; _CheckMagicResistance [$21f76-$21fee] is implemented in C (src/)
 
 ; _EffectEventCheck [$21fee-$22124] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CallEffectHandler   [$22124]
-; called from: $70104, _ApplyItemSpecial, _ConfusionEffect, _DiseaseEffect, _EffectEventCheck, _FUN_22822, _RemoveCurse, _RemoveEffect ...
+; called from: $70104, _ApplyItemSpecial, _CheckCombatantInCloud, _ConfusionEffect, _DiseaseEffect, _EffectEventCheck, _RemoveCurse, _RemoveEffect ...
 ; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr, 14(sp) byte
 ;----------------------------------------------------------------------
 _CallEffectHandler:
@@ -95,11 +95,11 @@ _LAB_22170:
 ; _TriggerEvent [$22176-$22822] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_22822   [$22822]
+; _CheckCombatantInCloud   [$22822]
 ; called from: $70110, _CombatMove, _EndCombatRound, _MonsterMove, _SpellCreateCloud
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
-_FUN_22822:
+_CheckCombatantInCloud:
 	link.w	a5,#$fff4
 	movem.l	d2/a2,-(sp)
 	movea.l	8(a5),a0

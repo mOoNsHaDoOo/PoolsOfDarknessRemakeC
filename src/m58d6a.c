@@ -28,9 +28,9 @@ extern volatile WORD DAT_757a0;
 extern Gadget * volatile GadgetTable;
 
 /*
- * FUN_58dbc   [$58dbc, original module m58d6a]
+ * GadgetQueryHandler   [$58dbc, original module m58d6a]
  */
-LONG FUN_58dbc(WORD p1,WORD p2)
+LONG GadgetQueryHandler(WORD p1,WORD p2)
 
 {
   LONG lVar1;
@@ -181,7 +181,7 @@ BYTE SliderDragKnob(Gadget *p1,WORD p2)
   sVar2 = SliderKnobPos(p1,*(WORD *)p1->value);
   sVar4 = sVar2;
   do {
-    cVar5 = FUN_56ed0((LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
+    cVar5 = InputMouseRelease((LONG)&(*(WORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
     if (((((*(WORD *)((UBYTE *)frame_ + 2)) < (*(WORD *)((UBYTE *)frame_ + 18))) || ((*(WORD *)((UBYTE *)frame_ + 14)) <= (*(WORD *)((UBYTE *)frame_ + 2)))) || ((*(WORD *)((UBYTE *)frame_ + 0)) < (*(WORD *)((UBYTE *)frame_ + 16)))) ||
        ((*(WORD *)((UBYTE *)frame_ + 12)) <= (*(WORD *)((UBYTE *)frame_ + 0)))) {
       (*(WORD *)((UBYTE *)frame_ + 10)) = sVar2;
@@ -268,7 +268,7 @@ void MouseButtonEvent(WORD p1,WORD p2,WORD p3)
 
 /*
  * FUN_59a70   [$59a70, original module m58d6a]
- * called from: ErrorBuzz, FUN_59d18, GetMouseClick, GetMousePos, KeyPressed
+ * called from: ErrorBuzz, GetMouseClick, GetMousePos, GetMouseRelease, KeyPressed
  */
 void FUN_59a70(void)
 

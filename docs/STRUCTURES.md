@@ -156,9 +156,11 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$4E` | `UWORD` | `gems` | gems (appraised by AppraiseGems) |
 | `$50` | `UWORD` | `jewelry` | jewelry |
 | `$52` | `UWORD` | `age` | age in years (sheet: "%d years") |
+| `$54` | `UWORD` | `monster_xp` | experience given by the defeated monster (word); position as CoK +$13C, byte-swapped with the other words in the PC format |
 | `$56` | `UWORD` | `encumbrance` | encumbrance (sheet: Encumbrance) |
 | `$58` | `UBYTE` | `race` | race: Elf, Half-Elf, Dwarf, Gnome, Halfling, Human, Monster (DATA $7320A) |
 | `$59` | `UBYTE` | `char_class` | class or class combination (names DATA $731C2) |
+| `$5A` | `UBYTE` | `undead_type` | undead type (0 = not undead), row of the turn undead table DATA $70D96 |
 | `$5C` | `UBYTE` | `sex` | 0 male, 1 female (DATA $7324A) |
 | `$5D` | `UBYTE` | `alignment` | alignment 0..8 (names DATA $73226) |
 | `$5E` | `UBYTE` | `status` | 0 Okay, Animated, tempgone, Running, Unconscious, Dying, Dead, Petrified, ... (DATA $7325E) |
@@ -176,7 +178,9 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$88` | `UBYTE` | `movement_base` | base movement, copied into movement |
 | `$89` | `UBYTE` | `highest_level` | highest level (hit dice) |
 | `$8A` | `UBYTE` | `dual_class_level` | level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) |
+| `$8B` | `UBYTE[8]` | `thief_skill` | thief skills (by position, as CoK +$E0; copied by ConvertImportCharacter) |
 | `$93` | `UBYTE` | `control` | control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK |
+| `$94` | `UBYTE` | `npc_share` | NPC share of the treasure (by position: after control, as CoK +$ED) |
 | `$96` | `UBYTE[7]` | `level_max` | highest level reached per class (before a level drain; raised with level) |
 | `$9D` | `UBYTE[7]` | `level` | level per class (CL_*); sheet: Level |
 | `$A4` | `UBYTE[7]` | `level_former` | levels of the former class of a dual-class human |
@@ -185,6 +189,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$AF` | `UBYTE[2]` | `damage_sides_base` | base sides of the damage die, attacks 1 and 2 |
 | `$B1` | `BYTE[2]` | `damage_bonus_base` | base damage bonus, attacks 1 and 2 |
 | `$B3` | `UBYTE` | `armor_class_base` | encoded base armour class, copied into armor_class |
+| `$B4` | `UBYTE` | `str_bonus_applies` | applies the strength bonuses (by position: between base AC and id, as CoK +$11B) |
 | `$B5` | `UBYTE` | `id` | identifier (set when the record is created), as CoK +$11C |
 | `$B6` | `UBYTE` | `hp_max_prev` | maximum hit points before a level drain |
 | `$B7` | `UBYTE` | `weapon_mask` | usable weapons: sum of the class masks (DATA $71E7A) |
@@ -199,6 +204,8 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$C7` | `UBYTE` | `item_count` | number of items owned (max 16) |
 | `$C8` | `UBYTE` | `hands_used` | hands used by the readied items (item type table +1) |
 | `$C9` | `BYTE` | `save_bonus` | saving throw bonus: sum of Item.save_bonus of the readied items |
+| `$CA` | `UBYTE` | `magic_resistance` | magic resistance in % (> 100: spells always fail); just before status as CoK +$196 |
+| `$CB` | `UBYTE` | `can_advance_level` | non zero: enough experience to train (CanAdvanceLevel); PrintPlayerName shows it in another colour |
 | `$CC` | `UBYTE[141]` | `memorized` | memorized spells: spell id \| $80 = selected, still to be memorized |
 | `$159` | `UBYTE[16]` | `known_spells` | spells known: bit (n-1) % 8 of byte (n-1) / 8 for spell n (DATA $721A8 bit table) |
 | `$169` | `UBYTE[27]` | `spells_per_level` | spells that can be memorized: [class * 9 + level - 1] |
@@ -206,6 +213,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$185` | `UBYTE` | `auto_control` | automatic control in combat (1 = AI); as CoK +$19A |
 | `$186` | `UBYTE` | `thac0` | encoded current THAC0 (60 - THAC0; sheet: THAC0) |
 | `$187` | `UBYTE` | `armor_class` | encoded current armour class (sheet: Armor Class) |
+| `$188` | `UBYTE` | `armor_class_rear` | encoded AC from behind (without dexterity and shield, RecalcStats); attacks from behind use it |
 | `$189` | `UBYTE[2]` | `attacks` | attacks per 2 rounds this round, attacks 1 and 2 |
 | `$18B` | `UBYTE[2]` | `damage_dice` | number of damage dice, attacks 1 and 2 (sheet: Damage %dd%s) |
 | `$18D` | `UBYTE[2]` | `damage_sides` | sides of the damage die, attacks 1 and 2 |
@@ -219,6 +227,7 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
+| `$02` | `UBYTE` | `no_magic` | non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI) |
 | `$06` | `UBYTE` | `minutes` | clock: minutes, units |
 | `$07` | `UBYTE` | `minutes_tens` | clock: minutes, tens |
 | `$08` | `UBYTE` | `hours` | clock: hours |
@@ -231,6 +240,12 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$21` | `UBYTE` | `left_area` | set when a step leaves the 16x16 area |
 | `$25` | `UBYTE` | `overland_x` | overland map: column (0..37) |
 | `$26` | `UBYTE` | `overland_y` | overland map: row |
+| `$27` | `UBYTE` | `difficulty` | difficulty level (DifficultyMenu; 3 at start; used by AttackRoll) |
+| `$2B` | `UBYTE` | `rest_encounter_period` | rest intervals between encounter checks (0 = none) |
+| `$2C` | `UBYTE` | `rest_encounter_chance` | chance in % of an encounter at each check while resting |
+| `$37` | `UBYTE` | `encounter_distance` | distance of the encounter (EclApproach decrements it) |
+| `$38` | `UBYTE` | `encounter_distance_start` | starting distance of the encounter (EclSetupMonster) |
+| `$3A` | `UBYTE` | `area_style` | style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop |
 | `$C6` | `UBYTE` | `area_map` | id of the loaded area map (LoadAreaMap) |
 
 ## `Gadget` ($20 byte)

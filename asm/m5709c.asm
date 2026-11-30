@@ -133,7 +133,7 @@ _LAB_57168:
 
 ;----------------------------------------------------------------------
 ; _SoundStopAll   [$5726e]
-; called from: $70b06, _CloseAudio, _ErrorBuzz, _FUN_3fa6c, _FUN_3fcf4, _MusicTick, _PlaySound, _SetMusicEnabled ...
+; called from: $70b06, _CloseAudio, _ErrorBuzz, _MusicTick, _PlayModuleSong, _PlaySound, _SetMusicEnabled, _SetSoundEnabled ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SoundStopAll:

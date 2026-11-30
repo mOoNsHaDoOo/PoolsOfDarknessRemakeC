@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_20560
+	xdef	_FreeStepsInDirection
 	xdef	_LAB_20710
 	xref	_LoadMonster
 	xref	_LoadSprite
@@ -16,11 +16,11 @@
 ; _LoadMonster [$2051a-$20560] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_20560   [$20560]
+; _FreeStepsInDirection   [$20560]
 ; called from: $70086, _EclCombat, _EclSetupMonster
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
 ;----------------------------------------------------------------------
-_FUN_20560:
+_FreeStepsInDirection:
 	movem.l	d2-d7,-(sp)
 	move.b	29(sp),d3
 	move.b	31(sp),d4

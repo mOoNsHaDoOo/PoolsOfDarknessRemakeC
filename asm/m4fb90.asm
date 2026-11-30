@@ -8,8 +8,8 @@
 	xdef	_LAB_4fce8
 	xdef	_LAB_4fdd8
 	xdef	_LAB_4fe0a
-	xref	_FUN_4fb90
-	xref	_FUN_4fbaa
+	xref	_SetDiskPromptHook
+	xref	_ScanDiskDirFirst
 	xref	_ScanDirNextFiltered
 	xref	_InitTileLibrary
 	xref	_FUN_4fd9a
@@ -18,9 +18,9 @@
 
 	section	text,code
 
-; _FUN_4fb90 [$4fb90-$4fbaa] is implemented in C (src/)
+; _SetDiskPromptHook [$4fb90-$4fbaa] is implemented in C (src/)
 
-; _FUN_4fbaa [$4fbaa-$4fce4] is implemented in C (src/)
+; _ScanDiskDirFirst [$4fbaa-$4fce4] is implemented in C (src/)
 _LAB_4fce4:
 	dc.b	$2a,$2e,$2a,$00
 _LAB_4fce8:

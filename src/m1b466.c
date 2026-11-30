@@ -191,7 +191,7 @@ L_1b9b4:
     if ((bVar1 < 4) && (cVar3 = FindEffect(p1,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY,auStack_8), cVar3 != '\0')) {
       bVar4 = false;
     }
-    if (100 < p1->unk_0ca) {
+    if (100 < p1->magic_resistance) {
       bVar4 = false;
     }
   }
@@ -248,10 +248,10 @@ BYTE AiSpellTargetScore(Player *p1,WORD p2)
 }
 
 /*
- * FUN_1bf74   [$1bf74, original module m1b466]
+ * PaladinLeadershipRoll   [$1bf74, original module m1b466]
  * called from: SetCombatControl
  */
-BYTE FUN_1bf74(Player *p1)
+BYTE PaladinLeadershipRoll(Player *p1)
 
 {
   UWORD uVar1;
@@ -311,7 +311,7 @@ void SetCombatControl(void)
           if ((((pPVar4->combat_side == 0) && ((pPVar4->control & 0x80) != 0)) &&
               (pPVar4->auto_control != 0)) &&
              ((pPVar4->status == 0 && (3 < pPVar4->ability[AB_INT].current)))) {
-            cVar2 = FUN_1bf74(pPVar3);
+            cVar2 = PaladinLeadershipRoll(pPVar3);
             if (cVar2 != '\0') {
               pPVar4->auto_control = 0;
             }
@@ -350,10 +350,10 @@ void AnimateRay(WORD p1,Player *p2,Player *p3)
 }
 
 /*
- * FUN_1c0fc   [$1c0fc, original module m1b466]
+ * AiPickRayTarget   [$1c0fc, original module m1b466]
  * called from: MonsterRayAttack
  */
-void FUN_1c0fc(WORD p1,LONG p2,Player *p3,UBYTE *p4)
+void AiPickRayTarget(WORD p1,LONG p2,Player *p3,UBYTE *p4)
 
 {
     LONG frame_[6];   /* original stack frame: local_6=-$6, local_5=-$5 */
@@ -414,7 +414,7 @@ void MonsterRayAttack(Player *p1)
   cVar10 = 4;
   (*(UBYTE *)((UBYTE *)frame_ + 1)) = 0;
   p1->turn->target = (Player *)0x0;
-  FUN_1c0fc(1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+  AiPickRayTarget(1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
   do {
     DamageType = 8;
     p2 = p1->turn->target;
@@ -454,7 +454,7 @@ void MonsterRayAttack(Player *p1)
               uVar12 = 0;
               sVar8 = RollDamageDice(2,8);
               DamagePlayer(p2,sVar8 + 1,(WORD)((ULONG)uVar12 >> 0x10),(WORD)uVar12);
-              FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+              AiPickRayTarget(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
             }
           }
           else {
@@ -466,7 +466,7 @@ void MonsterRayAttack(Player *p1)
             if (cVar11 == '\0') {
               KnockOut(p2,6,(LONG)LAB_1c4b1 /* "is killed" */);
             }
-            FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+            AiPickRayTarget(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
           }
         }
         else {
@@ -477,7 +477,7 @@ void MonsterRayAttack(Player *p1)
           if (cVar11 == '\0') {
             KnockOut(p2,7,(LONG)LAB_1c495 /* "is Stoned" */);
           }
-          FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+          AiPickRayTarget(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
         }
       }
       else {
@@ -488,7 +488,7 @@ void MonsterRayAttack(Player *p1)
         if (cVar11 == '\0') {
           KnockOut(p2,8,(LONG)LAB_1c469 /* "is disintegrated" */);
         }
-        FUN_1c0fc(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+        AiPickRayTarget(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
       }
     }
   } while ((cVar10 != '\0') && (p1->turn->target != (Player *)0x0));

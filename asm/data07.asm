@@ -61,7 +61,7 @@
 	xref	_SetMem
 	xref	_SwapWord
 	xref	_SwapLong
-	xref	_FUN_55b54
+	xref	_AllocBlockShort
 	xref	_AllocBlock
 	xref	_FormatTo
 	xref	_IsUpperCase
@@ -69,7 +69,7 @@
 	xref	_ToUpperCase
 	xref	_ToLowerCase
 	xref	_UpperCaseString
-	xref	_FUN_55dd0
+	xref	_GetFileHandle
 	xref	_FileWrite
 	xref	_FileSeek
 	xref	_IsPrefixNoCase
@@ -85,11 +85,11 @@
 	xref	_FindCharPtr
 	xref	_FindByteIndex
 	xref	_StringsEqualNoCase
-	xref	_FUN_56eb6
-	xref	_FUN_56ef2
-	xref	_FUN_56efa
-	xref	_FUN_56f02
-	xref	_FUN_56f08
+	xref	_InputMouseClick
+	xref	_InputClickPending
+	xref	_InputKeyPressed
+	xref	_InputGetKey
+	xref	_InputJoyButton
 	xref	_OpenAudio
 	xref	_InitSound
 	xref	_CloseAudio
@@ -140,7 +140,7 @@ _ALV_70a2c:
 _ALV_70a32:
 	jmp	_SwapLong
 _ALV_70a38:
-	jmp	_FUN_55b54
+	jmp	_AllocBlockShort
 _ALV_70a3e:
 	jmp	_AllocBlock
 _ALV_70a44:
@@ -156,7 +156,7 @@ _ALV_70a5c:
 _ALV_70a62:
 	jmp	_UpperCaseString
 _ALV_70a68:
-	jmp	_FUN_55dd0
+	jmp	_GetFileHandle
 _ALV_70a6e:
 	jmp	_FileWrite
 _ALV_70a74:
@@ -188,15 +188,15 @@ _ALV_70abc:
 _ALV_70ac2:
 	jmp	_StringsEqualNoCase
 _ALV_70ac8:
-	jmp	_FUN_56eb6
+	jmp	_InputMouseClick
 _ALV_70ace:
-	jmp	_FUN_56ef2
+	jmp	_InputClickPending
 _ALV_70ad4:
-	jmp	_FUN_56efa
+	jmp	_InputKeyPressed
 _ALV_70ada:
-	jmp	_FUN_56f02
+	jmp	_InputGetKey
 _ALV_70ae0:
-	jmp	_FUN_56f08
+	jmp	_InputJoyButton
 _ALV_70ae6:
 	jmp	_OpenAudio
 _ALV_70aec:

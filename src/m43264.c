@@ -10,7 +10,7 @@ extern volatile BYTE SpellTargetCount;
 
 /*
  * SpellHoldAnimal   [$43264, original module m43264]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellHoldAnimal(void)
 

@@ -10,15 +10,15 @@
 	xref	_InstallEffectHandlers
 	xref	_InitPlayerPool
 	xref	_InitItemPool
-	xref	_FUN_2baba
+	xref	_InitTextListPool
 	xref	_InitEffectPool
-	xref	_FUN_2baee
+	xref	_InitCloudPool
 	xref	_InitCombatTurnPool
-	xref	_FUN_2bb42
-	xref	_FUN_2bb72
-	xref	_FUN_2c384
+	xref	_InitEclStackPool
+	xref	_InitCheatCode
+	xref	_CreateEmptyPicture
 	xref	_ClearPictureSlots
-	xref	_FUN_2cae0
+	xref	_InitMessageWindow
 	xref	_PadLeft
 	xref	_ReadItemTypes
 	xref	_LoadItemData
@@ -61,8 +61,8 @@
 	xref	_DAT_75b81
 	xref	_DAT_75b8a
 	xref	_DAT_75b8c
-	xref	_DAT_75cf4
-	xref	_DAT_75e23
+	xref	_CombatTilesetPic
+	xref	_DemoMode
 	xref	_DAT_75e24
 	xref	_DAT_75e25
 	xref	_Combatants
@@ -93,7 +93,7 @@
 	xref	_DAT_77938
 	xref	_DAT_77942
 	xref	_DAT_779c6
-	xref	_DAT_779cc
+	xref	_MonstersLoaded
 	xref	_DAT_779e0
 	xref	_DAT_779ec
 	xref	_DAT_779f4
@@ -138,37 +138,37 @@ _AllocGameMemory:
 	move.w	#$28,-(sp)
 	jsr	_ALV_70b34(a4)                     ; far call -> _InitGadgets
 	move.w	#$400,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_GameVars(a4)
 	addi.l	#$ffffffff,_GameVars(a4)
 	move.w	#$1e00,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_EclCode(a4)
 	addi.l	#$ffff8000,_EclCode(a4)
 	move.w	#$810,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_ItemTypes(a4)
 	move.w	#$ab2,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_DAT_76e68(a4)
 	move.w	#$4ec,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_Combatants(a4)
 	move.w	#$13ec,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _FUN_55b54
+	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_DAT_76e96(a4)
 	move.w	#$3a,-(sp)
 	jsr	_InitPlayerPool
 	move.w	#$1c0,-(sp)
 	jsr	_InitItemPool
 	move.w	#$32,-(sp)
-	jsr	_FUN_2bb42
+	jsr	_InitEclStackPool
 	move.w	#$190,-(sp)
 	jsr	_InitEffectPool
 	move.w	#$c8,-(sp)
-	jsr	_FUN_2baba
+	jsr	_InitTextListPool
 	move.w	#$14,-(sp)
-	jsr	_FUN_2baee
+	jsr	_InitCloudPool
 	move.w	#$3b,-(sp)
 	jsr	_InitCombatTurnPool
 	jsr	_ALV_7077a(a4)                     ; far call -> _AllocViewMemory
@@ -186,7 +186,7 @@ _InitGame:
 	pea	_LAB_2dbc6(pc)
 	move.w	#$31,-(sp)
 	jsr	_ALV_709b4(a4)                     ; far call -> _LoadPaletteFile
-	jsr	_ALV_7040e(a4)                     ; far call -> _FUN_34060
+	jsr	_ALV_7040e(a4)                     ; far call -> _ResetDoubleClickTimer
 	pea	_LAB_2dbca(pc)
 	move.w	#$b,-(sp)
 	move.w	#$1f40,-(sp)
@@ -202,17 +202,17 @@ _InitGame:
 	jsr	_ALV_70918(a4)                     ; far call -> _LoadResourcePalette
 	jsr	_ALV_70642(a4)                     ; far call -> _LoadSounds
 	jsr	_ClearPictureSlots
-	jsr	_ALV_7049e(a4)                     ; far call -> _FUN_38160
+	jsr	_ALV_7049e(a4)                     ; far call -> _InstallButtonClass
 	jsr	_ALV_706ba(a4)                     ; far call -> _FUN_4890a
-	jsr	_FUN_2bb72
-	jsr	_ALV_706f6(a4)                     ; far call -> _FUN_48a24
+	jsr	_InitCheatCode
+	jsr	_ALV_706f6(a4)                     ; far call -> _ResetCombatants
 	clr.l	_DAT_779fa(a4)
 	move.w	#4,-(sp)
 	pea	_DAT_77a5c(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	clr.w	-(sp)
 	move.w	#4,-(sp)
-	pea	_DAT_75cf4(a4)
+	pea	_CombatTilesetPic(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.w	-(sp)
 	move.w	#$400,-(sp)
@@ -243,7 +243,7 @@ _InitGame:
 	clr.b	_DAT_779f4(a4)
 	move.w	#$99,-(sp)
 	pea	_DAT_77942(a4)
-	jsr	_FUN_2c384
+	jsr	_CreateEmptyPicture
 	move.w	#$24,-(sp)
 	pea	_DAT_77a76(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
@@ -303,7 +303,7 @@ _LAB_2d9de:
 	move.w	#$8000,_EclPC(a4)
 	movea.l	_GameVars(a4),a0
 	move.b	#4,18(a0)
-	clr.b	_DAT_75e23(a4)
+	clr.b	_DemoMode(a4)
 	clr.b	_DAT_77432(a4)
 	movea.l	_GameVars(a4),a0
 	clr.b	32(a0)
@@ -333,7 +333,7 @@ _LAB_2d9de:
 	clr.b	_DAT_77703(a4)
 	clr.b	_DAT_75b11(a4)
 	clr.b	_DAT_76950(a4)
-	clr.b	_DAT_779cc(a4)
+	clr.b	_MonstersLoaded(a4)
 	clr.b	_DAT_77936(a4)
 	clr.l	_DAT_77ad4(a4)
 	clr.l	_DAT_77ad8(a4)
@@ -393,11 +393,11 @@ _LAB_2db7e:
 	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
 	clr.b	_DAT_779f6(a4)
 	clr.b	_DAT_779f7(a4)
-	jsr	_ALV_70672(a4)                     ; far call -> _FUN_44d32
+	jsr	_ALV_70672(a4)                     ; far call -> _InitSpellHandlers
 	jsr	_InstallEffectHandlers
-	jsr	_FUN_2cae0
+	jsr	_InitMessageWindow
 	clr.w	-(sp)
-	jsr	_ALV_70006(a4)                     ; far call -> _FUN_10008
+	jsr	_ALV_70006(a4)                     ; far call -> _SetPartyOrderMoving
 	jsr	_LoadItemData
 	lea	18(sp),sp
 	movem.l	(sp)+,d2

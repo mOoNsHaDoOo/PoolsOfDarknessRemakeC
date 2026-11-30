@@ -40,8 +40,8 @@
 	xdef	_ALV_7015c
 	xdef	_ALV_70162
 	xref	_StartupCode
-	xref	_FUN_10008
-	xref	_FUN_10010
+	xref	_SetPartyOrderMoving
+	xref	_IsPartyOrderMoving
 	xref	_CampCastMenu
 	xref	_MoveMemberDown
 	xref	_CampMenu
@@ -51,17 +51,17 @@
 	xref	_MoveAimCursorTo
 	xref	_SetCombatControl
 	xref	_MonsterRayAttack
-	xref	_FUN_1c7ec
+	xref	_IsModifyingNewCharacter
 	xref	_EditCombatIcon
 	xref	_CreateCharacter
 	xref	_GrantStartingSpells
 	xref	_RedrawView
 	xref	_EclReadOperands
 	xref	_EclEvalOperand
-	xref	_FUN_203ba
+	xref	_EclStartArea
 	xref	_LoadEclProgram
 	xref	_LoadMonster
-	xref	_FUN_20560
+	xref	_FreeStepsInDirection
 	xref	_LoadSprite
 	xref	_MakeWord
 	xref	_EclWriteVar
@@ -84,7 +84,7 @@
 	xref	_RemoveEffect
 	xref	_CallEffectHandler
 	xref	_TriggerEvent
-	xref	_FUN_22822
+	xref	_CheckCombatantInCloud
 	xref	_EclAttackHits
 	xref	_AttackRoll
 	xref	_SavingThrow
@@ -104,9 +104,9 @@
 _ALV_70000:
 	jmp	_StartupCode
 _ALV_70006:
-	jmp	_FUN_10008
+	jmp	_SetPartyOrderMoving
 _ALV_7000c:
-	jmp	_FUN_10010
+	jmp	_IsPartyOrderMoving
 _ALV_70012:
 	jmp	_CampCastMenu
 _ALV_70018:
@@ -126,7 +126,7 @@ _ALV_7003c:
 _ALV_70042:
 	jmp	_MonsterRayAttack
 _ALV_70048:
-	jmp	_FUN_1c7ec
+	jmp	_IsModifyingNewCharacter
 _ALV_7004e:
 	jmp	_EditCombatIcon
 _ALV_70054:
@@ -140,13 +140,13 @@ _ALV_70066:
 _ALV_7006c:
 	jmp	_EclEvalOperand
 _ALV_70072:
-	jmp	_FUN_203ba
+	jmp	_EclStartArea
 _ALV_70078:
 	jmp	_LoadEclProgram
 _ALV_7007e:
 	jmp	_LoadMonster
 _ALV_70084:
-	jmp	_FUN_20560
+	jmp	_FreeStepsInDirection
 _ALV_7008a:
 	jmp	_LoadSprite
 _ALV_70090:
@@ -192,7 +192,7 @@ _ALV_70102:
 _ALV_70108:
 	jmp	_TriggerEvent
 _ALV_7010e:
-	jmp	_FUN_22822
+	jmp	_CheckCombatantInCloud
 _ALV_70114:
 	jmp	_EclAttackHits
 _ALV_7011a:

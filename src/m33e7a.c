@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_75b10;
+extern volatile UBYTE EffectAddSuppressed;
 extern __far BYTE LAB_33f7a[];
 extern __far BYTE LAB_33fb0[];
 extern Player * volatile PartyList;
@@ -33,7 +33,7 @@ void PaladinCureDisease(Player *p1)
     cVar1 = AskYesNo("cure anyway: ");
     ClearMessageArea();
     if (cVar1 == 1) {
-      DAT_75b10 = 0;
+      EffectAddSuppressed = 0;
       if (p1->cure_disease_uses != 0) {
         p1->cure_disease_uses--;
       }

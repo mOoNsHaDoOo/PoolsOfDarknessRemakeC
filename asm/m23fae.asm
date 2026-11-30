@@ -4,26 +4,26 @@
 
 	include	"pod.i"
 
-	xref	_FUN_23fae
-	xref	_FUN_23fd0
-	xref	_FUN_2400e
+	xref	_CancelIncomingEffect
+	xref	_AddEffectUnlessSuppressed
+	xref	_CancelDamageOfType
 	xref	_EndTurnEffect
-	xref	_FUN_2402c
+	xref	_AddSaveAndHitBonus
 	xref	_BlessEffect
 	xref	_CurseEffect
 	xref	_SnakesEffect
 
 	section	text,code
 
-; _FUN_23fae [$23fae-$23fd0] is implemented in C (src/)
+; _CancelIncomingEffect [$23fae-$23fd0] is implemented in C (src/)
 
-; _FUN_23fd0 [$23fd0-$2400e] is implemented in C (src/)
+; _AddEffectUnlessSuppressed [$23fd0-$2400e] is implemented in C (src/)
 
-; _FUN_2400e [$2400e-$24020] is implemented in C (src/)
+; _CancelDamageOfType [$2400e-$24020] is implemented in C (src/)
 
 ; _EndTurnEffect [$24020-$2402c] is implemented in C (src/)
 
-; _FUN_2402c [$2402c-$2403c] is implemented in C (src/)
+; _AddSaveAndHitBonus [$2402c-$2403c] is implemented in C (src/)
 
 ; _BlessEffect [$2403c-$2404c] is implemented in C (src/)
 

@@ -7,6 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG CloudList;
 extern volatile UBYTE CombatOccupancy;
+extern UBYTE * volatile CombatTilesetPic;
 extern volatile UBYTE CombatantCount;
 extern volatile UBYTE CombatantPos;
 extern volatile LONG Combatants;
@@ -17,10 +18,6 @@ extern volatile UBYTE DAT_71d57;
 extern volatile UBYTE DAT_71dc7;
 extern UBYTE * volatile DAT_73446;
 extern UBYTE * volatile DAT_73452;
-extern volatile UBYTE DAT_7502a;
-extern volatile UBYTE DAT_75b10;
-extern UBYTE * volatile DAT_75cf4;
-extern volatile BYTE DAT_75e23;
 extern volatile BYTE DAT_75e25;
 extern volatile UBYTE DAT_7629d;
 extern volatile UBYTE DAT_7629e;
@@ -34,9 +31,12 @@ extern volatile UBYTE DAT_768fe;
 extern volatile UWORD DAT_76ae0;
 extern volatile ULONG DAT_77942;
 extern volatile UBYTE DAT_77981;
+extern volatile UBYTE DemoAbortedFlag;
+extern volatile BYTE DemoMode;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern volatile UBYTE DiseaseEffects;
+extern volatile UBYTE EffectAddSuppressed;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_4a35a[];
 extern __far BYTE LAB_4a36a[];
@@ -52,19 +52,19 @@ void FUN_4890a(void)
 }
 
 /*
- * FUN_4890c   [$4890c, original module m4890a]
- * called from: CombatMainLoop, FUN_48946, RunEcl
+ * SetDemoAborted   [$4890c, original module m4890a]
+ * called from: CombatMainLoop, ReadGameKey, RunEcl
  */
-void FUN_4890c(WORD p1)
+void SetDemoAborted(WORD p1)
 
 {
-  DAT_7502a = (UBYTE)p1;
+  DemoAbortedFlag = (UBYTE)p1;
   return;
 }
 
 /*
  * ClearMem   [$4891c, original module m4890a]
- * called from: AiChooseSpell, BuildSpellList, CombatAttacks, CombatSpellTargets, ConvertImportCharacter, DecrementRestTime, DualClassMenu, EclCompareAnd ...
+ * called from: AiChooseSpell, BuildSpellList, ChooseCombatSpellTargets, CombatAttacks, CombatSpellTargets, ConvertImportCharacter, DecrementRestTime, DualClassMenu ...
  */
 void ClearMem(LONG p1,WORD p2)
 
@@ -74,16 +74,16 @@ void ClearMem(LONG p1,WORD p2)
 }
 
 /*
- * FUN_48946   [$48946, original module m4890a]
+ * ReadGameKey   [$48946, original module m4890a]
  * called from: CheckCombatHotkeys, EditCharacterName, FlushKeyboard, InputAmount
  */
-BYTE FUN_48946(void)
+BYTE ReadGameKey(void)
 
 {
   BYTE cVar2;
   WORD iVar1;
   
-  if (DAT_75e23 == '\0') {
+  if (DemoMode == '\0') {
     iVar1 = GetKey();
   }
   else {
@@ -95,23 +95,23 @@ BYTE FUN_48946(void)
       iVar1 = GetKey();
     }
     if ((iVar1 == 0x1b) || (iVar1 == 0x60)) {
-      FUN_4890c(1);
+      SetDemoAborted(1);
     }
   }
   if (iVar1 == 0x13) {
-    FUN_3fd10();
+    ToggleSound();
   }
   if (iVar1 == 0x14) {
-    FUN_3fd28();
+    ToggleMusic();
   }
   if (iVar1 != 0) {
     while (cVar2 = KeyPressed(), cVar2 != '\0') {
       iVar1 = GetKey();
       if (iVar1 == 0x13) {
-        FUN_3fd10();
+        ToggleSound();
       }
       if (iVar1 == 0x14) {
-        FUN_3fd28();
+        ToggleMusic();
       }
     }
   }
@@ -122,10 +122,10 @@ BYTE FUN_48946(void)
 }
 
 /*
- * FUN_489ce   [$489ce, original module m4890a]
- * called from: CheckCombatHotkeys, FUN_46bec, GameMain, GiveMoney, LoadCharacter, LoadCharacterIcon, LoadCombatSprites, LoadGameFromWhere ...
+ * FlushKeys   [$489ce, original module m4890a]
+ * called from: CheckCombatHotkeys, GameMain, GiveMoney, LoadCharacter, LoadCharacterIcon, LoadCombatSprites, LoadCombatTileset, LoadGameFromWhere ...
  */
-void FUN_489ce(void)
+void FlushKeys(void)
 
 {
   FlushKeyboard();
@@ -134,7 +134,7 @@ void FUN_489ce(void)
 
 /*
  * FlushKeyboard   [$489d2, original module m4890a]
- * called from: FUN_489ce, PlaceCombatants, StartCombat
+ * called from: FlushKeys, PlaceCombatants, StartCombat
  */
 void FlushKeyboard(void)
 
@@ -143,7 +143,7 @@ void FlushKeyboard(void)
   
   cVar1 = KeyPressed();
   if (cVar1 != '\0') {
-    FUN_48946();
+    ReadGameKey();
   }
   FlushInput();
   return;
@@ -174,10 +174,10 @@ void FreeItem(UBYTE *p1)
 }
 
 /*
- * FUN_48a24   [$48a24, original module m4890a]
+ * ResetCombatants   [$48a24, original module m4890a]
  * called from: InitGame
  */
-void FUN_48a24(void)
+void ResetCombatants(void)
 
 {
   ClearMem((LONG)&DAT_762a2,0x168);
@@ -226,19 +226,19 @@ void UpdateViewPositions(void)
 }
 
 /*
- * FUN_48b02   [$48b02, original module m4890a]
+ * SelectCombatTileset   [$48b02, original module m4890a]
  * called from: CenterViewOnCursor, CharacterViewMenu
  */
-void FUN_48b02(void)
+void SelectCombatTileset(void)
 
 {
-  SetCurrentPicture(DAT_75cf4);
+  SetCurrentPicture(CombatTilesetPic);
   return;
 }
 
 /*
  * CombatMapCell   [$48eda, original module m4890a]
- * called from: BoltHitCell, DrawCombatCellAt, FUN_46588, FindConeTargets, LightningBoltPath, ProbeCombatStep, RedrawCombatCell, RedrawGroundAt ...
+ * called from: BoltHitCell, DrawCombatCellAt, FindConeTargets, LightningBoltPath, ProbeCombatStep, RedrawCombatCell, RedrawGroundAt, SpellCreateCloud ...
  */
 void CombatMapCell(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
 
@@ -274,7 +274,7 @@ BYTE InView(WORD p1,WORD p2)
 
 /*
  * CombatantVisible   [$490e4, original module m4890a]
- * called from: AttackTarget, CastSpell, CenterOnCombatant, CenterView, CombatantFalls, CombatantTurn, FUN_22822, MonsterMove ...
+ * called from: AttackTarget, CastSpell, CenterOnCombatant, CenterView, CheckCombatantInCloud, CombatantFalls, CombatantTurn, MonsterMove ...
  */
 BYTE CombatantVisible(Player *p1,WORD p2)
 
@@ -420,7 +420,7 @@ void CenterOnCombatant(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * CombatantX   [$4958c, original module m4890a]
- * called from: AffectSpellTargets, AiSelectSpellTarget, AiSpellTargetScore, AimCursor, AimMenu, AimSelectTarget, AnimateRay, BerserkEffect ...
+ * called from: AffectSpellTargets, AiPickRayTarget, AiSelectSpellTarget, AiSpellTargetScore, AimCursor, AimMenu, AimSelectTarget, AnimateRay ...
  */
 BYTE CombatantX(Player *p1)
 
@@ -433,7 +433,7 @@ BYTE CombatantX(Player *p1)
 
 /*
  * CombatantY   [$495b8, original module m4890a]
- * called from: AffectSpellTargets, AiSelectSpellTarget, AiSpellTargetScore, AimCursor, AimMenu, AimSelectTarget, AnimateRay, BerserkEffect ...
+ * called from: AffectSpellTargets, AiPickRayTarget, AiSelectSpellTarget, AiSpellTargetScore, AimCursor, AimMenu, AimSelectTarget, AnimateRay ...
  */
 BYTE CombatantY(Player *p1)
 
@@ -459,7 +459,7 @@ BYTE CombatantSize(Player *p1)
 
 /*
  * ProbeCombatStep   [$4964e, original module m4890a]
- * called from: AiStepDirection, CombatMove, FUN_15970, FUN_22822, PlaceCombatant, PrepareCombatTurn
+ * called from: AiStepDirection, CheckCombatantInCloud, CombatMove, PlaceCombatant, PrepareCombatTurn, TryPlaceCombatant
  */
 void ProbeCombatStep(Player *p1,WORD p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
 
@@ -560,7 +560,7 @@ void CombatantFalls(Player *p1)
       }
       ResetClipRect();
       if ((p1->turn->not_party == 0) && (p1->status != 8)) {
-        cVar4 = FUN_49d3a((WORD)cVar2,(WORD)cVar3);
+        cVar4 = CombatCellWithOverlays((WORD)cVar2,(WORD)cVar3);
         DAT_768fe++;
         (&DAT_768fe)[(LONG)(WORD)(UWORD)(UBYTE)DAT_768fe * 10] = cVar4;
         if ((*(BYTE *)(Combatants + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar3 * 0x32) != 0x1d) &&
@@ -689,10 +689,10 @@ void ClipCombatView(void)
 }
 
 /*
- * FUN_49d3a   [$49d3a, original module m4890a]
+ * CombatCellWithOverlays   [$49d3a, original module m4890a]
  * called from: CombatantFalls, DrawCombatCell, PlaceCombatants, SpellCreateCloud
  */
-BYTE FUN_49d3a(WORD p1,WORD p2)
+BYTE CombatCellWithOverlays(WORD p1,WORD p2)
 
 {
   UWORD uVar1;
@@ -910,12 +910,12 @@ void TempleCureDisease(void)
     uVar3 = (UWORD)(UBYTE)(bVar4 + 1);
   }
   if (bVar1) {
-    DAT_75b10 = 1;
+    EffectAddSuppressed = 1;
     for (uVar3 = 1; (UBYTE)uVar3 < 5; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
       RemoveEffect(CurrentPlayer,(UWORD)(UBYTE)(&DiseaseEffects)[(WORD)uVar3],(Player *)0x0);
     }
     RecomputeStat(CurrentPlayer,0);
-    DAT_75b10 = 0;
+    EffectAddSuppressed = 0;
     strcpy((LONG)auStack_31,(LONG)LAB_4a36a /* "is cured" */);
   }
   else {

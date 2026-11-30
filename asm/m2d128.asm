@@ -7,16 +7,16 @@
 	xdef	_InputTextLine
 	xdef	_InputNumberField
 	xdef	_LAB_2d49a
-	xdef	_FUN_2d49e
-	xdef	_FUN_2d524
+	xdef	_ShowMessageAndWait
+	xdef	_GetTimeoutClock
 	xdef	_ShowLoadingMessage
 	xref	_PrintAt
 	xref	_ShowMessageLine
 	xref	_WaitShort
 	xref	_WaitGameSpeed
-	xref	_FUN_2d53c
+	xref	_FillScreenBlack
 	xref	_ClearTextArea
-	xref	_FUN_2d58a
+	xref	_FillTextCellRect
 	xref	_ClearTextWindow
 	xref	_SetTextWindow
 	xref	_PrintWrapped
@@ -38,7 +38,7 @@
 	xref	_ALV_70bb8
 	xref	_ALV_70bdc
 	xref	_DAT_731ba
-	xref	_DAT_74de8
+	xref	_InputAccepted
 	xref	_DAT_74dea
 	xref	_DAT_74deb
 
@@ -181,10 +181,10 @@ _LAB_2d148:
 	tst.b	d0
 	lea	12(sp),sp
 	beq.w	_LAB_2d2c0
-	move.b	#1,_DAT_74de8(a4)
+	move.b	#1,_InputAccepted(a4)
 	bra.w	_LAB_2d2c4
 _LAB_2d2c0:
-	clr.b	_DAT_74de8(a4)
+	clr.b	_InputAccepted(a4)
 _LAB_2d2c4:
 	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
 	pea	_DAT_74dea(a4)
@@ -337,11 +337,11 @@ _LAB_2d49a:
 	dc.b	$25,$72,$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_2d49e   [$2d49e]
+; _ShowMessageAndWait   [$2d49e]
 ; called from: $7038c, _CheckOldAge, _EclDamage, _EndCombat, _PressButtonToContinue, _ShowDamage
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_2d49e:
+_ShowMessageAndWait:
 	movem.l	d2/a2,-(sp)
 	move.b	15(sp),d2
 	movea.l	16(sp),a2
@@ -351,7 +351,7 @@ _FUN_2d49e:
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_2d4c0
-	jsr	_ALV_704da(a4)                     ; far call -> _FUN_38396
+	jsr	_ALV_704da(a4)                     ; far call -> _WaitPressReturn
 	bra.w	_LAB_2d4ea
 _LAB_2d4c0:
 	tst.b	d2
@@ -368,7 +368,7 @@ _LAB_2d4c6:
 	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
 	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	move.l	a2,-(sp)
-	jsr	_ALV_708b8(a4)                     ; far call -> _FUN_4ed1c
+	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
 	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
 	addq.w	#6,sp
 _LAB_2d4ea:
@@ -380,11 +380,11 @@ _LAB_2d4ea:
 ; _WaitGameSpeed [$2d508-$2d524] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2d524   [$2d524]
+; _GetTimeoutClock   [$2d524]
 ; called from: $7039e, _WaitKeyTimeout, _WaitMenuEvent
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2d524:
+_GetTimeoutClock:
 	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	move.l	d0,d1
 	lsl.l	#1,d0
@@ -396,11 +396,11 @@ _FUN_2d524:
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	rts
 
-; _FUN_2d53c [$2d53c-$2d546] is implemented in C (src/)
+; _FillScreenBlack [$2d53c-$2d546] is implemented in C (src/)
 
 ; _ClearTextArea [$2d546-$2d58a] is implemented in C (src/)
 
-; _FUN_2d58a [$2d58a-$2d5d4] is implemented in C (src/)
+; _FillTextCellRect [$2d58a-$2d5d4] is implemented in C (src/)
 
 ; _ClearTextWindow [$2d5d4-$2d614] is implemented in C (src/)
 

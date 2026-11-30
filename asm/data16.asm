@@ -54,7 +54,7 @@
 	xdef	_DAT_755f8
 	xdef	_DAT_75700
 	xdef	_DAT_75702
-	xdef	_DAT_75706
+	xdef	_FormatToPtr
 	xdef	_DAT_7570a
 	xdef	_SoundOn
 	xdef	_DAT_75710
@@ -229,7 +229,7 @@ _DAT_75700:
 	ds.b	2
 _DAT_75702:
 	ds.b	4
-_DAT_75706:
+_FormatToPtr:
 	ds.b	4
 _DAT_7570a:
 	ds.b	4

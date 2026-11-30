@@ -10,7 +10,7 @@ extern __far BYTE LAB_414bc[];
 
 /*
  * SpellCauseBlindness   [$4149e, original module m4149e]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellCauseBlindness(void)
 

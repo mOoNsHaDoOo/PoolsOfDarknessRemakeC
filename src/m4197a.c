@@ -10,7 +10,7 @@ extern __far BYTE LAB_41998[];
 
 /*
  * SpellBlink   [$4197a, original module m4197a]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellBlink(void)
 

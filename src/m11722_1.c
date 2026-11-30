@@ -29,7 +29,7 @@ void ComputeCureTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5,
   Player *p1_00;
   
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-    cVar6 = FUN_11950(p1_00);
+    cVar6 = IsPlayerOkay(p1_00);
     if (cVar6 != '\0') {
       *(UWORD *)p15 = (UWORD)p1_00->spells_per_level[6] + *(WORD *)p15;
       *(UWORD *)p14 = (UWORD)p1_00->spells_per_level[6] + *(WORD *)p14;
@@ -42,19 +42,19 @@ void ComputeCureTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5,
       *(UWORD *)p8 = (UWORD)p1_00->spells_per_level[2] + *(WORD *)p8;
     }
   }
-  lVar2 = FUN_3d098(*(WORD *)p15,*(WORD *)p7);
-  lVar3 = FUN_3d098(*(WORD *)p14,*(WORD *)p6);
-  lVar4 = FUN_3d098(*(WORD *)p13,*(WORD *)p5);
-  lVar5 = FUN_3d098(*(WORD *)p12,*(WORD *)p4);
+  lVar2 = MinUnsignedWord(*(WORD *)p15,*(WORD *)p7);
+  lVar3 = MinUnsignedWord(*(WORD *)p14,*(WORD *)p6);
+  lVar4 = MinUnsignedWord(*(WORD *)p13,*(WORD *)p5);
+  lVar5 = MinUnsignedWord(*(WORD *)p12,*(WORD *)p4);
   iVar7 = (WORD)lVar5 * 0x5a + (WORD)lVar4 * 0x5a + (WORD)lVar3 * 0x69 + (WORD)lVar2 * 0x69;
   if (*(WORD *)p14 == 0) {
-    lVar2 = FUN_3d098(*(WORD *)p11,*(WORD *)p6);
+    lVar2 = MinUnsignedWord(*(WORD *)p11,*(WORD *)p6);
     iVar7 = (WORD)lVar2 * 0x4b + iVar7;
     *(UWORD *)p11 = 0;
   }
-  lVar2 = FUN_3d098(*(WORD *)p10,*(WORD *)p3);
-  lVar3 = FUN_3d098(*(WORD *)p8,*(WORD *)p2);
-  lVar4 = FUN_3d098(*(WORD *)p9,*(WORD *)p1);
+  lVar2 = MinUnsignedWord(*(WORD *)p10,*(WORD *)p3);
+  lVar3 = MinUnsignedWord(*(WORD *)p8,*(WORD *)p2);
+  lVar4 = MinUnsignedWord(*(WORD *)p9,*(WORD *)p1);
   uVar1 = (WORD)lVar4 * 0x2d + (WORD)lVar3 * 0x2d + (WORD)lVar2 * 0x3c + iVar7;
   RestHours = uVar1 / 0x3c;
   RestTensOfMinutes = (uVar1 % 0x3c) / 10;

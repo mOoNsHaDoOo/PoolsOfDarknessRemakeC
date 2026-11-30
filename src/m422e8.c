@@ -7,12 +7,12 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_77702;
+extern volatile BYTE IncomingEffect;
 extern __far BYTE LAB_42360[];
 
 /*
  * SpellPoison   [$422e8, original module m422e8]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellPoison(void)
 
@@ -22,9 +22,9 @@ void SpellPoison(void)
   if (CurrentPlayer->turn != (CombatTurn *)0x0) {
     ApplySpellToTargets((UWORD)CastingSpell,0,0,0,8,(LONG)LAB_42360);
     local_8 = CurrentPlayer->turn->target;
-    DAT_77702 = '@';
+    IncomingEffect = '@';
     TriggerEvent(9,(UBYTE *)&local_8);
-    if (DAT_77702 == '@') {
+    if (IncomingEffect == '@') {
       CallEffectHandler(0x40,CurrentPlayer,(Player *)0x0,0);
     }
   }

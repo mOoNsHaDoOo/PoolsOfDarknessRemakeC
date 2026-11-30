@@ -7,31 +7,31 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_7479e;
 extern volatile UBYTE DAT_747a1;
-extern volatile BYTE DAT_74ff4;
-extern volatile BYTE DAT_74ff7;
+extern volatile BYTE MusicModuleLoaded;
+extern volatile BYTE MusicOnFlag;
 
 /*
- * FUN_3fcf4   [$3fcf4, original module m3fcf4]
+ * UnloadMusicModule   [$3fcf4, original module m3fcf4]
  * called from: GameMain, QuitGame
  */
-void FUN_3fcf4(void)
+void UnloadMusicModule(void)
 
 {
   ResumeMusic();
-  if (DAT_74ff7 != '\0') {
+  if (MusicModuleLoaded != '\0') {
     FUN_5bc58();
     StartMusicTask();
   }
-  DAT_74ff7 = 0;
+  MusicModuleLoaded = 0;
   SoundStopAll();
   return;
 }
 
 /*
- * FUN_3fd10   [$3fd10, original module m3fcf4]
- * called from: CombatMainLoop, FUN_27724, FUN_3846a, FUN_384e2, FUN_48946, ListBoxKeys, PlaySound, RunEcl ...
+ * ToggleSound   [$3fd10, original module m3fcf4]
+ * called from: CombatMainLoop, ListBoxKeys, MenuBarEscKeyFilter, MenuBarKeyFilter, PartyMenuKeyHandler, PlaySound, ReadGameKey, RunEcl ...
  */
-void FUN_3fd10(void)
+void ToggleSound(void)
 
 {
   BYTE cVar1;
@@ -42,18 +42,18 @@ void FUN_3fd10(void)
 }
 
 /*
- * FUN_3fd28   [$3fd28, original module m3fcf4]
- * called from: CombatMainLoop, FUN_27724, FUN_3846a, FUN_384e2, FUN_48946, RunEcl, WaitKeyTimeout
+ * ToggleMusic   [$3fd28, original module m3fcf4]
+ * called from: CombatMainLoop, MenuBarEscKeyFilter, MenuBarKeyFilter, PartyMenuKeyHandler, ReadGameKey, RunEcl, WaitKeyTimeout
  */
-void FUN_3fd28(void)
+void ToggleMusic(void)
 
 {
-  DAT_74ff4 = DAT_74ff4 == '\0';
-  if (DAT_74ff7 == '\0') {
-    SetMusicEnabled((WORD)DAT_74ff4);
+  MusicOnFlag = MusicOnFlag == '\0';
+  if (MusicModuleLoaded == '\0') {
+    SetMusicEnabled((WORD)MusicOnFlag);
   }
   else {
-    if ((UBYTE)DAT_74ff4) {
+    if ((UBYTE)MusicOnFlag) {
       DAT_7479e = 0x40;
     }
     else {

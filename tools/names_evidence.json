@@ -2906,5 +2906,1113 @@
  "0x77ef6": [
   "LibConverters",
   "converter functions paired with LibSignatures"
+ ],
+ "0x10008": [
+  "SetPartyOrderMoving",
+  "sets byte 0x74990; PartyOrderMenu toggles it on Select (\"has been selected\") and clears it on entry/exit"
+ ],
+ "0x10010": [
+  "IsPartyOrderMoving",
+  "returns 0x74990; PartyOrderMenu/387da move the member (MoveMemberDown) instead of cycling when set"
+ ],
+ "0x10198": [
+  "CancelPendingScribe",
+  "clears bit 7 (to be scribed) of spell_slot[1..3] of every scroll (and of 'I' container contents) of a player; called by ScribeMenu when ChooseSpell is cancelled"
+ ],
+ "0x10232": [
+  "CancelPartyPendingScribes",
+  "CancelPendingScribe on every PartyList member; called from CampMenu"
+ ],
+ "0x11950": [
+  "IsPlayerOkay",
+  "returns Player.status == 0 (Okay); used by CountHealingSpells/ComputeHealTime/ComputeCureTime"
+ ],
+ "0x13234": [
+  "RestHourlyStudyTick",
+  "every 12th 5-minute rest step decrements rest_flag of each member and runs ScribeNextScroll/MemorizeNextSpell (after RestStudyTick in 132b2)"
+ ],
+ "0x14994": [
+  "CombatWallBetween",
+  "OR of OutsideArea(x,y,dir) and OutsideArea(neighbour, opposite dir); DKK wall_between (H102+$06D2), feeds DAT_75f26..29 in BuildCombatMap"
+ ],
+ "0x14a1a": [
+  "CombatBlockFloorAndWest",
+  "BuildCombatMap block: rows 2..4 floor tile $16 then west wall/door tiles from DAT_75f26; DKK block_floor_and_west"
+ ],
+ "0x14ad6": [
+  "CombatBlockNorthMiddle",
+  "BuildCombatMap block: tiles (3..4,0..1) from north side DAT_75f27; DKK block_north_middle"
+ ],
+ "0x14b62": [
+  "CombatBlockNorthWest",
+  "BuildCombatMap block: corner tiles (1..2,0..1) from west/north walls; DKK block_north_west"
+ ],
+ "0x14d4e": [
+  "CombatBlockNorthEast",
+  "BuildCombatMap block: corner tiles from north/east walls (dirs 2 and 0); DKK block_north_east"
+ ],
+ "0x15058": [
+  "PlaceWildStripCrossing",
+  "helper of 15128: writes wilderness combat tiles $3A, $3B/$3C (random), $3D across the strip and sets *flag"
+ ],
+ "0x15128": [
+  "PlaceWildStrip",
+  "GenerateWildernessMap step (if GameVars+$33): vertical band of tiles $34..$39 across all 25 rows of the combat map at a random column"
+ ],
+ "0x152ce": [
+  "PlaceWildTallObjects",
+  "GenerateWildernessMap step: on pairs of vertically adjacent '%' ground squares puts 2-tile objects ($20..$24 over $25..$29) or $2A/$2B, density from WildernessTerrainFlags"
+ ],
+ "0x15468": [
+  "DecorateWildGround",
+  "GenerateWildernessMap step: terrain value 50 adjusted by WildernessTerrainFlags, then PlaceWildGroundTile on every '%' square; DKK decorate_wild_ground"
+ ],
+ "0x15624": [
+  "PlaceWildGroundTile",
+  "d100 against cumulative thresholds picks tile $32/$33, $2C, $2D..$31, $44 or $3E..$43; DKK place_ground (H102+$1164)"
+ ],
+ "0x15944": [
+  "OutsideDeployGrid",
+  "(x,y) outside the 11x6 deployment grid test used by 15ad0; DKK outside_grid (H102+$17BC)"
+ ],
+ "0x15970": [
+  "TryPlaceCombatant",
+  "checks grid DAT_76092 cell, sets CombatantPos, ProbeCombatStep; on a free passable square marks the cell used and returns 1; DKK try_place"
+ ],
+ "0x15ad0": [
+  "PlaceCombatantInSpiral",
+  "searches a free square ring after ring around the side's start point (DAT_7640a/c) for PlaceCombatants; DKK place_in_spiral"
+ ],
+ "0x15fd8": [
+  "SetupDeployGroups",
+  "when PartyFacing changed: enemy start point at distance GameVars+$37 and deployment grids DAT_76092 from table $70CE5; DKK setup_groups"
+ ],
+ "0x168a6": [
+  "AiTryUseItem",
+  "stub returning 0, called by FleeInPanic before AiTryTurnUndead (position of DKK monster_use_item H104+$089C)"
+ ],
+ "0x17372": [
+  "MonsterEndTurn",
+  "ClearMessageArea; if not helpless, no ranged weapon and initiative left -> CombatGuard else ResetCombatTurn; DKK monster_end"
+ ],
+ "0x1980a": [
+  "ChooseCombatSpellTargets",
+  "combat target chooser stored in DAT_75cf8 by CombatMainLoop (ChooseSpellTargets is the camp one); fills SpellTargets via SelectSpellTarget per SpellTable targeting type"
+ ],
+ "0x1bf74": [
+  "PaladinLeadershipRoll",
+  "d100 < 20/40/80 by paladin level (ClassLevel 3) + charisma bonus (Cha>=14); SetCombatControl gives the player control of an NPC on success"
+ ],
+ "0x1c0fc": [
+  "AiPickRayTarget",
+  "MonsterRayAttack helper: AiPickTarget then LineOfSight to the target; clears *flag when a target in sight is found"
+ ],
+ "0x1c7e4": [
+  "SetModifyingNewCharacter",
+  "sets byte 0x749c0; RollAbilityScores sets 1 around ModifyCharacter during creation, 0 after"
+ ],
+ "0x1c7ec": [
+  "IsModifyingNewCharacter",
+  "returns 0x749c0; tested by ModifyCharacter/ModifyHitPoints/ModifyCharisma and menu bar (extra gadget)"
+ ],
+ "0x1c886": [
+  "CancelIconHeadPick",
+  "'Exit' gadget of ChooseIconHead: restores CurrentPlayer->icon_head from the saved DAT_76e77"
+ ],
+ "0x1cbaa": [
+  "CancelIconBodyPick",
+  "'Exit' gadget of ChooseIconBody: restores CurrentPlayer->icon_body from the saved DAT_76e7c"
+ ],
+ "0x1cef8": [
+  "LoadEditedIcon",
+  "LoadCharacterIcon(1); called by IconEditorMain and the Undo gadget before DrawIconPreview"
+ ],
+ "0x1cf04": [
+  "IconColourSelected",
+  "change callback of the colour selector gadget (DAT_749ac) in IconEditorMain: splits index-1 into column %6 (749ae) and row /6 (749b0)"
+ ],
+ "0x1cf76": [
+  "IconEditorDoneClick",
+  "'Done' gadget callback of IconEditorMain: sets DAT_74994 = 1 (editor finished)"
+ ],
+ "0x1cf7e": [
+  "IconEditorExitClick",
+  "'Exit' gadget callback of IconEditorMain: sets cancel flag DAT_76e82 and DAT_74994 (finished); caller then restores the saved player"
+ ],
+ "0x1cf8c": [
+  "IconEditorUndoClick",
+  "'Undo' gadget callback: swaps CurrentPlayer with saved copy (0x194 bytes, MoveMem) and redraws preview and size gadgets"
+ ],
+ "0x1d21c": [
+  "IconHeadPickClick",
+  "'Head Pick' gadget callback: saves icon_head in DAT_76e77 and sets editor mode DAT_749b2 = 1 (ChooseIconHead)"
+ ],
+ "0x1d232": [
+  "IconBodyPickClick",
+  "'Body Pick' gadget callback: saves icon_body in DAT_76e7c and sets editor mode DAT_749b2 = 2 (ChooseIconBody)"
+ ],
+ "0x1e6c4": [
+  "AskRollScoresChoice",
+  "runs the roll-scores gadgets and returns choice DAT_76e88 (1 reroll, 2 modify, 3 keep) for RollAbilityScores loop"
+ ],
+ "0x1eff4": [
+  "SetAlignmentFromAxes",
+  "NewCharacter->alignment = goodEvil(749ba) + lawChaos(749bc)*3 - 4"
+ ],
+ "0x1f23a": [
+  "DefaultAlignmentAxes",
+  "sets the law/chaos and good/evil gadget values (749bc/749ba) to 1,1 or 2,2 by class (749b6); called by FixAlignmentForClass"
+ ],
+ "0x1f38c": [
+  "LawChaosGadgetClick",
+  "callback of LAWFUL/NEUTRAL/CHAOTIC gadget (DAT_749bc): UpdateAlignmentGadgets, FixAlignmentForClass, SetAlignmentFromAxes"
+ ],
+ "0x1f3ac": [
+  "GoodEvilGadgetClick",
+  "callback of GOOD/NEUTRAL/EVIL gadget (DAT_749ba): SetAlignmentFromAxes"
+ ],
+ "0x1f3b2": [
+  "SexGadgetClick",
+  "callback of MALE/FEMALE gadget (DAT_749b8): NewCharacter->sex = value-1"
+ ],
+ "0x1f3c4": [
+  "ClassGadgetClick",
+  "callback of the class gadget (DAT_749b6, CLERIC..MAGIC-USER/THIEF): sets char_class, enables alignment gadgets, picks first allowed alignment"
+ ],
+ "0x203ba": [
+  "EclStartArea",
+  "clears ECL state and reads the five entry addresses into 772c6..772ce with EclReadOperands; DKK ecl_start_area (H064+$1C74)"
+ ],
+ "0x20560": [
+  "FreeStepsInDirection",
+  "free squares (max 2) from (x,y) towards dir before a wall (WallType), 2 outdoors; EclCombat lowers GameVars+$37 with it; DKK free_steps"
+ ],
+ "0x21f76": [
+  "CheckMagicResistance",
+  "if target magic_resistance (+$CA) and a magical incoming effect, d100 <= MR + (11-caster level)*5 cancels it (TriggerEvent)"
+ ],
+ "0x22822": [
+  "CheckCombatantInCloud",
+  "combatant on a cloud square (ProbeCombatStep): saving throw, nausea effects $1E/$1F (spell $22 stinking cloud); DKK check_cloud"
+ ],
+ "0x23270": [
+  "KeepBestStrength",
+  "RecomputeStat helper: replaces strength/exceptional strength with the candidate when higher (18/xx compares exceptional)"
+ ],
+ "0x232a8": [
+  "AddConHitPointBonus",
+  "RecomputeStat case 4: adds constitution HP bonus * levels per class, warrior classes get 5..7 for Con 19+; levels capped by table $71E91"
+ ],
+ "0x23efa": [
+  "CheckDamageTypeImmunity",
+  "cancels damage/incoming effect when DamageType bit $80/$40 meets creature_flags2 bit $10/$8 (TriggerEvent)"
+ ],
+ "0x23fae": [
+  "CancelIncomingEffect",
+  "if type 0 or IncomingEffect(77702)==type clears DamageAmount and IncomingEffect; DKK cancel_incoming (H043+$0254)"
+ ],
+ "0x23fd0": [
+  "AddEffectUnlessSuppressed",
+  "AddEffect unless DAT_75b10 is set, returns 1 if added; DKK add_effect_unless_quiet"
+ ],
+ "0x2400e": [
+  "CancelDamageOfType",
+  "CancelIncomingEffect(0) when DamageType & mask; used by ImmuneElectricityEffect, EffectImmuneFire"
+ ],
+ "0x2402c": [
+  "AddSaveAndHitBonus",
+  "unless flag: SaveRollValue+1 and HitRollValue+1; called by PrayerEffect (DKK H043+$032C)"
+ ],
+ "0x2410e": [
+  "EffectToHitPlus1Flag2Bit2",
+  "handler of effect 7 (EffectHandlers+$1C): +1 HitRollValue against a target with creature_flags2 bit 2"
+ ],
+ "0x2461a": [
+  "EffectToHitPlus1FlagBit7",
+  "handler of effect $1A (EffectHandlers+$68): +1 HitRollValue against a target with creature_flags bit 7 (DKK effect_to_hit_plus_1_flag7)"
+ ],
+ "0x24be8": [
+  "EffectBlockSpellsBelow8",
+  "handler of effect $28: cancels incoming effects of CastingSpell with spell_level < 8"
+ ],
+ "0x24e2e": [
+  "EffectToHitMinus4FlagBit2",
+  "handler of effect $2F: -4 HitRollValue when CurrentPlayer creature_flags bit 2 (DKK H043+$1540)"
+ ],
+ "0x24e4c": [
+  "EffectToHitMinus4FlagBit5",
+  "handler of effect $30: -4 HitRollValue when CurrentPlayer creature_flags bit 5"
+ ],
+ "0x251c8": [
+  "EffectFireResistRing",
+  "handler of effect $3D 'Fire Resistant (ring)': fire damage -2 per die (min 1 per die), save +4, cancel non-magic fire"
+ ],
+ "0x2535a": [
+  "EffectPetrifyingTouch",
+  "handler of effect $41: target of the turn fails save vs 1 -> KnockOut 'is turned to stone'"
+ ],
+ "0x253be": [
+  "EffectHalveDamageKindLow",
+  "handler of effect $42: halves DamageAmount if attacker's weapon damage_kind < 2"
+ ],
+ "0x25402": [
+  "EffectHalveDamageKind80",
+  "handler of effect $43: halves DamageAmount if attacker's weapon damage_kind bit 7"
+ ],
+ "0x256d2": [
+  "EffectMagicalBootsSpeed",
+  "handler of effect $4A 'Wearing Magical Boots': doubles DAT_7791c (movement)"
+ ],
+ "0x256e4": [
+  "EffectSlayerDamage",
+  "handler of effect $4B: against target with creature_flags2 bit 0 damage = 6d6 + strength bonus, +1 to hit"
+ ],
+ "0x25990": [
+  "EffectSlainByItemType4A",
+  "handler of effect $52: if CurrentPlayer's weapon is item type $4A the holder 'is slain' (KnockOut 6)"
+ ],
+ "0x259e8": [
+  "EffectParalyzeAdjacentTarget",
+  "handler of effect $58: target at distance < 2 -> ParalyzingPoison(100)"
+ ],
+ "0x25bd2": [
+  "EffectRandomSecondAttacks",
+  "handler of effect $63: attacks[1] (+$18A) = 8 on 1d4==1 else 4"
+ ],
+ "0x26174": [
+  "EffectFireDamage4d6",
+  "handler of effect $68: in combat, target of the turn takes 4d6 (DamageType 9) with save vs 4"
+ ],
+ "0x262f6": [
+  "EffectFireDamage2d6",
+  "handler of effect $6C: in combat, target of the turn takes 2d6 (DamageType 9) with save vs 4"
+ ],
+ "0x26678": [
+  "EffectChangingWeaponPlus4",
+  "handler of effect $74: damage and message as a +4 Two-Handed Sword/Bastard/Long Sword/Scimitar/Dagger/Spear chosen by DAT_76ade"
+ ],
+ "0x26880": [
+  "EffectArmorClassMinus4",
+  "handler of effect $76: armor_class and armor_class_rear -4"
+ ],
+ "0x2691a": [
+  "EffectDamageAndHitMinus2",
+  "handler of effect $78: DamageAmount -2 (min 0) and HitRollValue -2"
+ ],
+ "0x269de": [
+  "EffectAutoSaveDamageBit4",
+  "handler of effect $7E: SaveRollValue = 20 when DamageType bit 4"
+ ],
+ "0x269f2": [
+  "EffectToggleItemEffect",
+  "handler of effect $7F: AddEffect / RemoveEffect of the effect type at item +$40 depending on flag"
+ ],
+ "0x26e6e": [
+  "ReadDataFileBlock",
+  "LoadFromDisk callback of LoadDataFile: finds the glib entry and FileReads it into DAT_749c6, size in 749ca"
+ ],
+ "0x270fa": [
+  "InsertDiskMessage",
+  "disk prompt callback installed by GameMain: maps drive letters A/B/C to 1/2/3 and prints the message in colour $F"
+ ],
+ "0x2716e": [
+  "StoreSaveDiskPath",
+  "LoadFromDisk callback of CheckSaveDisk ('write.me'): strcpy the found path into DAT_749d0"
+ ],
+ "0x27724": [
+  "PartyMenuKeyHandler",
+  "key gadget callback of 278cc: J toggles 'training on/off' cheat, cursor keys CyclePartyMember"
+ ],
+ "0x278cc": [
+  "PartyMenuGadgets",
+  "builds the 12-entry party menu gadgets (enabled by DAT_73286[]) and returns the choice for LoadGameMenu (Create/Delete/Modify...)"
+ ],
+ "0x29d7e": [
+  "CopyMissileFrame",
+  "CopyGlibEntry of frame p1+p2*37 of picture DAT_77942 into slot $95+p3, mirrored if flag; used by LoadMissileFrames/AimCursor"
+ ],
+ "0x29e32": [
+  "MissileCellToRow",
+  "returns n*4+$1F44 (cell to screen coordinate) for the second coordinate in AnimateMissile/ShowCombatHit"
+ ],
+ "0x29e3e": [
+  "MissileCellToColumn",
+  "returns n*4+$1F44 (cell to screen coordinate) for the first coordinate in AnimateMissile/ShowCombatHit"
+ ],
+ "0x29e4a": [
+  "DrawMissileFrame",
+  "wrapper of DrawFrameFrontAtCell with byte arguments, used by AnimateMissile/ShowCombatHit/AnimateSpellBurst"
+ ],
+ "0x2b0e6": [
+  "IsThrowingWeaponReadied",
+  "HasRangedWeapon and readied weapon type weapon_flags & $14 == $14 (usable thrown and in melee)"
+ ],
+ "0x2b982": [
+  "ClearLoadedMonsters",
+  "clears monster count 775a1, loaded flag 779cc, icon slot 772ba=8 and FreeVaultItems; used by EclClearMonsters/EndCombat"
+ ],
+ "0x2b99a": [
+  "LoadMissileFrameForDir",
+  "picks frame/mirroring of a missile for direction 0..7 and calls CopyMissileFrame"
+ ],
+ "0x2baba": [
+  "InitTextListPool",
+  "DAT_757c2 = item pool header 76ae0; pool used by AddTextListLine ($2E-byte lines)"
+ ],
+ "0x2baee": [
+  "InitCloudPool",
+  "pool of p1 entries of $22 bytes at 75b92 (freed with CloudList in 1349a/23d4a)"
+ ],
+ "0x2bb42": [
+  "InitEclStackPool",
+  "pool of p1 entries of 6 bytes at 7743e used by EclPushReturn/EclReturn"
+ ],
+ "0x2bb72": [
+  "InitCheatCode",
+  "copies 'Gem' into DAT_76e52, compared by GodsIntervene"
+ ],
+ "0x2c020": [
+  "ReadPictureBlock",
+  "LoadFromDisk callback of LoadPicture: GlibFileSeekItem + ReadGlibIntoGroup/GlibReadItem 'TILE'"
+ ],
+ "0x2c384": [
+  "CreateEmptyPicture",
+  "takes a free PictureSlots entry and creates an empty glib with p2 items"
+ ],
+ "0x2c418": [
+  "PictureFrameCount",
+  "GlibCount of the picture's resource"
+ ],
+ "0x2c42e": [
+  "DrawFrameFrontAtCell",
+  "DrawOnFrontScreen(1) then DrawResourcePicture at cell coordinates n*4+$1F44"
+ ],
+ "0x2c462": [
+  "DrawFrameFrontAt",
+  "DrawOnFrontScreen(1) then DrawResourcePicture at raw coordinates; used by DrawCombatCell/DrawCombatIcon"
+ ],
+ "0x2c48a": [
+  "DrawFrameAt",
+  "DrawResourcePicture of picture frame at raw coordinates (unreferenced twin of DrawFrameFrontAt)"
+ ],
+ "0x2c4a8": [
+  "MirrorPictureFrame",
+  "MirrorImage of a frame of the picture's resource"
+ ],
+ "0x2c4c6": [
+  "DrawPictureAtCell",
+  "DrawResourcePicture at cell coordinates n*4+8000 with the frame stored in the picture (+2); ShowGenFrame"
+ ],
+ "0x2c4f8": [
+  "DrawPictureFrameAtCell",
+  "DrawResourcePicture at cell coordinates n*4+8000 with explicit frame; ShowBigPic/DrawPicFrame"
+ ],
+ "0x2c522": [
+  "FindPictureFrameId",
+  "GlibFindId on the picture's resource (unreferenced)"
+ ],
+ "0x2c6f0": [
+  "FadeToPicturePalette",
+  "FadePalette from DAT_74d18 to the palette of the picture (black when NULL)"
+ ],
+ "0x2c76c": [
+  "SetPicturePalette",
+  "flag 0: SetPaletteSwap to the picture palette; else fade to black, SwapScreens, fade in (ShowFullPicture)"
+ ],
+ "0x2c7e4": [
+  "TranslatePictureColours",
+  "TranslateImageColours on the picture's resource (LoadCharacterIcon)"
+ ],
+ "0x2c900": [
+  "FillHalfCellRect",
+  "FillRect with half-cell x coordinates; DrawSkyGround"
+ ],
+ "0x2cad8": [
+  "LastInputAccepted",
+  "returns DAT_74de8 set by InputTextLine (1 when input confirmed); AskCharacterName/SaveCharacter"
+ ],
+ "0x2cae0": [
+  "InitMessageWindow",
+  "PushMessageWindow($1F9E,1), SetMessageColour($6A); called from InitGame"
+ ],
+ "0x2cd42": [
+  "PrintCharAt",
+  "prints one character ('%c') with PrintAtColour count times; PrintTextBox"
+ ],
+ "0x2d0e4": [
+  "PrintSpacesAt",
+  "PrintAt with format '%( %)' (count spaces) to erase a field; DrawModifyField/InputAmount"
+ ],
+ "0x2d49e": [
+  "ShowMessageAndWait",
+  "prints a message line in colour and WaitForInput, or the standard prompt for 'Press button or enter to continue'"
+ ],
+ "0x2d524": [
+  "GetTimeoutClock",
+  "GetTicks()*100/72; WaitKeyTimeout/WaitMenuEvent compare it with deadlines"
+ ],
+ "0x2d53c": [
+  "FillScreenBlack",
+  "FillScreenColour(0) (unreferenced)"
+ ],
+ "0x2d58a": [
+  "FillTextCellRect",
+  "FillRect over text cells (n*4+8000 to n*4+$1F44) with colour; ClearTextWindow"
+ ],
+ "0x2dd50": [
+  "ReadItemDataBlock",
+  "LoadFromDisk callback of LoadItemData: clears DAT_76e96 ($13EC) and reads $13D8 bytes"
+ ],
+ "0x2ddc0": [
+  "SetLoadGameRequested",
+  "sets DAT_74e12; 'Game not saved. Load anyway?' sets 1, GameMain clears it"
+ ],
+ "0x2ddc8": [
+  "IsLoadGameRequested",
+  "returns DAT_74e12; GameMain/AdventureLoop reload the game while set"
+ ],
+ "0x30118": [
+  "EnterArea",
+  "runs ECL entry start (772ce), then step entries 772c6/772c8, repeating while a new ECL is loaded (74e19); DKK enter_area"
+ ],
+ "0x32616": [
+  "CountPartyContainerItems",
+  "sums quantity of items of type $49 ('I' containers) in the party; limit 120 in AddItemToPlayer/ReadCharacterFile"
+ ],
+ "0x33fc6": [
+  "PickCharacterMenu",
+  "'Pick Character' / 'Select Exit' menu cycling CurrentPlayer (unreferenced)"
+ ],
+ "0x34060": [
+  "ResetDoubleClickTimer",
+  "DAT_74e1c = GetTicks(); 3406a compares against it (< $30) for double clicks"
+ ],
+ "0x74990": [
+  "PartyOrderMoving",
+  "flag of SetPartyOrderMoving/IsPartyOrderMoving"
+ ],
+ "0x749c0": [
+  "ModifyingNewCharacter",
+  "flag of SetModifyingNewCharacter"
+ ],
+ "0x77702": [
+  "IncomingEffect",
+  "incoming effect type cleared by CancelIncomingEffect (DKK g_incoming_effect)"
+ ],
+ "0x75b10": [
+  "EffectAddSuppressed",
+  "set by PoisonedEffect around RemoveEffect; AddEffectUnlessSuppressed skips AddEffect"
+ ],
+ "0x77902": [
+  "SaveRollValue",
+  "d20 saving throw roll in SavingThrow; effects add bonuses"
+ ],
+ "0x77904": [
+  "DamageDiceCount",
+  "number of dice stored by RollDamageDice"
+ ],
+ "0x772c6": [
+  "EclEntryStep",
+  "ECL entry run after each step (EnterArea/AdventureLoop), read by EclStartArea"
+ ],
+ "0x772c8": [
+  "EclEntryAfterStep",
+  "second step ECL entry, read by EclStartArea"
+ ],
+ "0x772ca": [
+  "EclEntryCamp",
+  "ECL entry run before CampMenu in EclCampMenu"
+ ],
+ "0x772cc": [
+  "EclEntryAfterCamp",
+  "ECL entry run after resting in EclCampMenu"
+ ],
+ "0x772ce": [
+  "EclEntryStart",
+  "ECL entry run when entering the area (EnterArea)"
+ ],
+ "0x74e19": [
+  "EclNewProgram",
+  "set when the ECL loaded another area; EnterArea loops while set"
+ ],
+ "0x75cf8": [
+  "ChooseSpellTargetsHook",
+  "pointer set to ChooseSpellTargets or ChooseCombatSpellTargets, called by effect/spell code"
+ ],
+ "0x74e12": [
+  "LoadGameRequested",
+  "flag of SetLoadGameRequested"
+ ],
+ "0x749d0": [
+  "SaveDiskPath",
+  "path stored by StoreSaveDiskPath, Lock()ed by CheckSaveDisk"
+ ],
+ "0x76e52": [
+  "CheatCode",
+  "'Gem' copied by InitCheatCode, compared by GodsIntervene"
+ ],
+ "0x74de8": [
+  "InputAccepted",
+  "result flag of InputTextLine, returned by LastInputAccepted"
+ ],
+ "0x74e1c": [
+  "LastClickTicks",
+  "GetTicks of the last click (ResetDoubleClickTimer)"
+ ],
+ "0x779cc": [
+  "MonstersLoaded",
+  "EclCombat fights only when set; cleared by ClearLoadedMonsters"
+ ],
+ "0x772ba": [
+  "NextMonsterIconSlot",
+  "combat icon slot for the next loaded monster, reset to 8 (EclStartArea, ClearLoadedMonsters)"
+ ],
+ "0x76e82": [
+  "EditorCancelled",
+  "set by IconEditorExitClick; icon editor restores the saved player, creation screen returns 0"
+ ],
+ "0x749b2": [
+  "IconEditorMode",
+  "0 main editor, 1 ChooseIconHead, 2 ChooseIconBody (set by Head/Body Pick gadgets)"
+ ],
+ "0x3406a": [
+  "IsDoubleClick",
+  "returns ticks since previous call (DAT_74e1c) < 0x30; used by Body/HeadGridClick"
+ ],
+ "0x34a28": [
+  "ListBoxPageScroll",
+  "gadget msg base+2/base+3 -> ListBoxScrollTo(top -/+ (visible-1)) on DAT_74e20 list box"
+ ],
+ "0x35270": [
+  "ReadCharFileName",
+  "LoadFromDisk callback in ScanCharacterFiles: FileSeek(fd,0x60) then read 16-byte Player.name (+$60)"
+ ],
+ "0x352b6": [
+  "ReadCharFileNameAt0",
+  "LoadFromDisk callback (path mode 2) in ScanCharacterFiles: reads 16-byte name from file start into DAT_74e28"
+ ],
+ "0x37432": [
+  "FreeMenuPair",
+  "MenuFree(&p1); MenuFree(&p3) - frees two menu lists, used by Add/DeleteCharacterMenu"
+ ],
+ "0x37f40": [
+  "ButtonClassProc",
+  "gadget class 1 proc installed via SetGadgetClass(1,..): msg1 draws button tiles 0xd-0xf + hotkey text, msg2 hit test, else chains to old proc"
+ ],
+ "0x38160": [
+  "InstallButtonClass",
+  "DAT_74f30 = SetGadgetClass(1, ButtonClassProc); called from InitGame"
+ ],
+ "0x38174": [
+  "PartyListReclicked",
+  "getter of DAT_72362, set by party-list handler when current member is clicked again; FUN_278cc then returns 5"
+ ],
+ "0x3817c": [
+  "SetPartyListReclicked",
+  "setter of DAT_72362 (cleared by FUN_278cc after reading)"
+ ],
+ "0x38192": [
+  "SetTreasurePartyPick",
+  "setter of DAT_72361, set by party-list click handler in MenuMode 0xc (treasure menu)"
+ ],
+ "0x3819a": [
+  "TreasurePartyPicked",
+  "getter of DAT_72361; WaitMenuChoice returns 'S' in MenuMode 0xc when set"
+ ],
+ "0x38244": [
+  "ClearMenuLine",
+  "SetClipRect over virtual rows 0x1f98-0x1f9d full width, redraws frame picture 6, ResetClipRect (bottom menu line)"
+ ],
+ "0x38276": [
+  "RedrawFrameResetMenu",
+  "DrawResourcePicture(frame 6) then sets MenuBarDirty (FUN_38a7c); from BuildCombatMenu"
+ ],
+ "0x38396": [
+  "WaitPressReturn",
+  "ShowPressReturn(); RunGadgets(NULL)"
+ ],
+ "0x383a4": [
+  "PressReturnMenu",
+  "ShowPressReturn(); SetMenuMode(2); WaitMenuChoice(p1,NULL); from ChooseMenu/EclHorizontalChoice"
+ ],
+ "0x3846a": [
+  "MenuBarKeyFilter",
+  "gadget key handler: accepts arrows 0x101-0x108, ESC, '`', ctrl-letters -> DAT_74f2e; handles ^S/^T sound/music toggles"
+ ],
+ "0x384e2": [
+  "MenuBarEscKeyFilter",
+  "gadget key handler: accepts only ESC/'`' -> DAT_74f2e, ^S/^T toggle sound/music"
+ ],
+ "0x385d0": [
+  "AddMenuWordGadgets",
+  "loops over menu words: strlen + hotkey letter case, AddUiGadget(1) per word; called from FUN_386a4"
+ ],
+ "0x386a4": [
+  "AddMenuBarGadgets",
+  "PrepareMenuBar helper: prints prompt with ':' appended (PrintAt '%s'), adds key gadget (7) and word buttons (FUN_385d0)"
+ ],
+ "0x38796": [
+  "TargetMapClickHandler",
+  "TargetMenu gadget handler: converts click to map cell (pixel/12) into DAT_74f88/74f86, later used by MoveAimCursorTo"
+ ],
+ "0x387da": [
+  "PartyListClickCurrent",
+  "party-list gadget handler: cycles CurrentPlayer to clicked row (CyclePartyMember/MoveMemberDown), ShowPartyList"
+ ],
+ "0x388ac": [
+  "PartyListClickChosen",
+  "party-list gadget handler for MenuMode 7: walks Get/SetChosenPlayer to clicked row, ShowPartyList"
+ ],
+ "0x3896e": [
+  "AddPartyListGadget",
+  "counts PartyList (<=9) into DAT_779de, adds gadget 5 with FUN_388ac/FUN_387da handler or resizes it via GadgetMessage 0x2a"
+ ],
+ "0x38a7c": [
+  "InvalidateMenuBar",
+  "sets DAT_72365=1, which forces PrepareMenuBar to rebuild/redraw the gadgets"
+ ],
+ "0x38b72": [
+  "SetMenuWordCount",
+  "setter of DAT_74f8e = SplitMenuWords result in PrepareMenuBar"
+ ],
+ "0x38b7a": [
+  "MenuWordCount",
+  "getter of DAT_74f8e, used by WaitMenuChoice to offset gadget ids"
+ ],
+ "0x390a2": [
+  "ModifyMenuChoice",
+  "PrepareMenuBar + SetMenuMode(10) + WaitMenuChoice; used by ModifyCharacter"
+ ],
+ "0x391e8": [
+  "CombatMenuSpaceKey",
+  "key handler: on ' ' sets DAT_72363 and GadgetMessage(p1,0x14); FUN_3920c then returns ' '"
+ ],
+ "0x3920c": [
+  "CombatMenuChoice",
+  "PrepareMenuBar + SetMenuMode(4) + WaitMenuChoice; from BuildCombatMenu/CombatMove, handles space key flag"
+ ],
+ "0x394a8": [
+  "TargetMenuChoice",
+  "PrepareMenuBar + map click gadgets (TargetMapClickHandler) + WaitMenuChoice; from TargetMenu"
+ ],
+ "0x395e0": [
+  "ChooseCharMenuChoice",
+  "SetMenuMode(7) + PrepareMenuBar + AddPartyListGadget + WaitMenuChoice; from ChooseCharacter"
+ ],
+ "0x39734": [
+  "ExploreMenuChoice",
+  "SetMenuMode(1) + PrepareMenuBar + AddPartyListGadget + WaitMenuChoice; from ExploreMenu"
+ ],
+ "0x39834": [
+  "OverlandMenuChoice",
+  "SetMenuMode(4) menu with direction arrow gadgets, called by ExploreMenu with 'Move Area Cast View Encamp Search' and overland_x/y"
+ ],
+ "0x39ae4": [
+  "ListMenuGetEntry",
+  "ListMenu callback: returns n-th (or next if <0) node of list DAT_74e34 (+0x2a next), hotkey from +0x29"
+ ],
+ "0x39e18": [
+  "SetModifyFieldClicked",
+  "setter of DAT_74f90; WaitMenuChoice sets it in MenuMode 10 when a field row is clicked"
+ ],
+ "0x39e20": [
+  "ModifyFieldClicked",
+  "getter of DAT_74f90, tested in ModifyCharacter to select clicked field"
+ ],
+ "0x39e28": [
+  "MinimumMaxHp",
+  "computes lowest legal hp_max from class levels and ConHpAdjustment; Modify Con/HP clamp hp_max to it"
+ ],
+ "0x3a02c": [
+  "CommitModifyCharacter",
+  "recomputes spell slots, hp_base = hp_max - con bonus, copies ability current->base, sets DAT_74f92 (exit modify loop)"
+ ],
+ "0x3d068": [
+  "UpcaseChar",
+  "returns (char)ToUpperCase(p1)"
+ ],
+ "0x3d098": [
+  "MinUnsignedWord",
+  "returns unsigned min(p1,p2)"
+ ],
+ "0x3d116": [
+  "FindStringNoCase",
+  "index of first position in p2 where IsPrefixNoCase(p1, ...) matches, 0 if none"
+ ],
+ "0x3d146": [
+  "ParseTrailingNumberU",
+  "parses trailing decimal digits of a string into *p2 (unsigned), *p3 = index before digits; InputAmount"
+ ],
+ "0x3d1d2": [
+  "ParseTrailingNumber",
+  "signed variant of ParseTrailingNumberU; InputAmount"
+ ],
+ "0x3d4ca": [
+  "CopyBytes",
+  "thin wrapper MoveMem(p1,p2,p3) used by combat code and ConvertImportCharacter"
+ ],
+ "0x3d516": [
+  "SetProgramArgs",
+  "stores argc/argv in DAT_74f98/DAT_74f9a; called first thing in GameMain(p1,p2)"
+ ],
+ "0x3d524": [
+  "GetProgramArg",
+  "returns argv[i] or \"\" if out of range/NULL (DAT_74f98/74f9a); GameMain/ExploreMenu query args 2,3"
+ ],
+ "0x3d56a": [
+  "FormatTextPutChar",
+  "output callback: *DAT_74f94++ = c; buffer set up by FormatText"
+ ],
+ "0x3fa6c": [
+  "PlayModuleSong",
+  "PlaySound ids 0xe-0x15: stops samples, CloseAudio, starts tracker song p1 ('Song not found %d'); double ErrorBuzz if no module"
+ ],
+ "0x3fc0e": [
+  "LoadModuleFromFile",
+  "TryLoadFile callback in LoadMusicData: loads tracker module from FileHandles[fd], sets DAT_74ff7 module flag"
+ ],
+ "0x3fcf4": [
+  "UnloadMusicModule",
+  "ResumeMusic; if module loaded frees player (FUN_5bc58) and StartMusicTask; clears DAT_74ff7; GameMain/QuitGame"
+ ],
+ "0x3fd10": [
+  "ToggleSound",
+  "SetSoundEnabled(!SoundEnabled()); invoked on Ctrl-S (0x13) key"
+ ],
+ "0x3fd28": [
+  "ToggleMusic",
+  "flips DAT_74ff4, SetMusicEnabled or module volume 0x40/0; invoked on Ctrl-T (0x14)"
+ ],
+ "0x412e0": [
+  "CureDiseaseEffects",
+  "CureEffect EF_DISEASED and 0x2b; if cured removes 0x2c and EF_HELPLESS; from SpellCureDisease/SpellHeal"
+ ],
+ "0x42f08": [
+  "SpellCureLightWoundsAlt",
+  "SpellHandlers[98] (SpellNames[98]='Cure Light Wounds'): HealPlayer 1d8 + ReportHealing"
+ ],
+ "0x42f7e": [
+  "SpellBestowCurseAlt",
+  "SpellHandlers[100] (SpellNames[100]='Bestow Curse', second entry; SpellBestowCurse is [44]): ApplySpellToTargets(CastingSpell,...)"
+ ],
+ "0x43cea": [
+  "MeteorLineOfSight",
+  "SpellMeteorSwarm helper: offsets target by direction tables 0x72fd6/0x72fde then LineOfSight"
+ ],
+ "0x44b98": [
+  "InitSpellHandlersPart1",
+  "fills SpellHandlers[1..] with SpellBless, SpellCurse, ...; called from FUN_44d32"
+ ],
+ "0x44d32": [
+  "InitSpellHandlers",
+  "fills SpellHandlers entries (SpellBlink.., item handlers PotionOfSpeed..), from InitGame"
+ ],
+ "0x45842": [
+  "GatherItemSpells",
+  "clears 0x33-byte spell list DAT_77c14, walks item list calling AddItemSpells; from BuildSpellList"
+ ],
+ "0x46516": [
+  "LineInitPoints",
+  "stores 4 coordinates into line struct then LineInit; FindConeTargets"
+ ],
+ "0x46588": [
+  "TraceLineCells",
+  "LineStep loop collecting distinct CombatMapCell values along the line; FindConeTargets"
+ ],
+ "0x46bec": [
+  "LoadCombatTileset",
+  "SetPictureGroup(0x32), LoadPicture(\"WildCom1\"/\"DungCom1\") into DAT_75cf4"
+ ],
+ "0x46c60": [
+  "FreeCombatIcon",
+  "CopyGlibEntry(NULL,...) on icon slot p1 and its +0x25/+0x4a/+0x6f frames; RemoveCurrentMember/EndCombatCleanup"
+ ],
+ "0x47076": [
+  "FreeCombatTileset",
+  "FreePicture(&DAT_75cf4); EndCombatCleanup"
+ ],
+ "0x4890c": [
+  "SetDemoAborted",
+  "setter of DAT_7502a, set to 1 on ESC while DemoMode (DAT_75e23)"
+ ],
+ "0x48914": [
+  "IsDemoAborted",
+  "getter of DAT_7502a, polled by GameMain/RunEcl demo loop"
+ ],
+ "0x48946": [
+  "ReadGameKey",
+  "GetKey (non-blocking in demo mode, ESC aborts demo), handles ^S ToggleSound/^T ToggleMusic, drains buffer"
+ ],
+ "0x489ce": [
+  "FlushKeys",
+  "thin wrapper of FlushKeyboard"
+ ],
+ "0x48a24": [
+  "ResetCombatants",
+  "ClearMem(0x762a2,0x168); CombatantCount=0; from InitGame"
+ ],
+ "0x48b02": [
+  "SelectCombatTileset",
+  "SetCurrentPicture(DAT_75cf4) (combat tileset picture)"
+ ],
+ "0x49d3a": [
+  "CombatCellWithOverlays",
+  "CombatMapCell value replaced by cloud (0x1b-0x1d) or 0x1f overlay tiles from DAT_75b8e/768fa lists"
+ ],
+ "0x4da50": [
+  "SetVaultItemCount",
+  "setter of DAT_7502c, item count checked <201 in GameMode 10 by DropItemToVault/PickUpItems"
+ ],
+ "0x4da58": [
+  "VaultItemCount",
+  "getter of DAT_7502c"
+ ],
+ "0x4e05c": [
+  "DrawPictureFrame",
+  "DrawPlainFrame + DrawFrameDivider(0x10); LoadGameMenu/ShowBigPic/TempleHealMenu"
+ ],
+ "0x4e10a": [
+  "DrawTextOnlyFrame",
+  "DrawPlainFrame + DrawFrameDivider(2) + SetCurrentPicture(NULL); ChooseSpell/DropItemToVault"
+ ],
+ "0x4e436": [
+  "SeedRandom",
+  "DAT_77d94 = TimerSeed(); from InitSystem"
+ ],
+ "0x4e4b2": [
+  "SetPrintColours",
+  "DAT_75034 = fg + bg*16, clears DAT_75032"
+ ],
+ "0x4e4fa": [
+  "PrintFmtSetRow",
+  "PrintFormatted/FormatCore position callback: VirtualToPixel -> DAT_75038 (y used by PlotPixel)"
+ ],
+ "0x4e514": [
+  "PrintFmtSetColumn",
+  "PrintFormatted/FormatCore position callback: VirtualToPixel -> DAT_75036 (x)"
+ ],
+ "0x4e52e": [
+  "PrintFmtSetColour",
+  "PrintFormatted/FormatCore colour callback -> SetTextColour"
+ ],
+ "0x4e538": [
+  "PrintFmtPutChar",
+  "PrintFormatted/FormatCore output callback: PlotPixel(y,x,c,colour), x += width"
+ ],
+ "0x4eb8e": [
+  "SetWaitPointer",
+  "sets DAT_7385e/DAT_77d98 = pointer image+frame used by PrintMessageWait/MessageAskYesNo SetPointerFromImage"
+ ],
+ "0x4ebf8": [
+  "SetMessageBeep",
+  "setter of DAT_7387e; PrintMessageWait Beep()s when set"
+ ],
+ "0x4ed1c": [
+  "PrintMessageNoWait",
+  "SelectDrawBuffer(1); PrintMessageV - PrintMessageWait without beep/wait; AskForDisk"
+ ],
+ "0x4fb90": [
+  "SetDiskPromptHook",
+  "sets DAT_7509e disk-request callback used by AskForDisk, plus volume name 'Pod' and save-disk letter"
+ ],
+ "0x4fbaa": [
+  "ScanDiskDirFirst",
+  "builds disk path (drive/'S' save) and ScanDirFirst with retries over volumes, sets pattern/dir/file flags DAT_75098/9c/9d"
+ ],
+ "0x4fe64": [
+  "ReadImageSize",
+  "copies 2 words (width,height) from image header, returns pointer past them; DrawImageClipped"
+ ],
+ "0x4fe9e": [
+  "InvertTileMaskCb",
+  "callback passed by InitTileLibrary: InvertImageMask(p1,p2), returns p3"
+ ],
+ "0x4feb0": [
+  "InvertBytes",
+  "XORs p4 bytes at p3 with 0xff; InvertImageMask"
+ ],
+ "0x50608": [
+  "DrawPictureById",
+  "DrawPicture(x,y,ResourceAddr(id),mode)"
+ ],
+ "0x516d2": [
+  "ResourceMoveBytes",
+  "thin MoveMemLong wrapper used by Delete/ResizeResourceGroup/ResourceShift"
+ ],
+ "0x51db6": [
+  "GlibFileHasEntry",
+  "seeks glib item table, scans 4-byte ids for p2, restores file position; -1 on read error"
+ ],
+ "0x51fa0": [
+  "ReadTextEntry",
+  "copies text library entry p2 of p1 (GlibEntryAddr/Size), Huffman-decodes if high bit set, NUL-terminates"
+ ],
+ "0x5320a": [
+  "SwapAndCopyScreen",
+  "SwapScreens(); CopyHiddenScreen()"
+ ],
+ "0x53214": [
+  "MergeScreenPlanes",
+  "MergePlanes4/MergePlanes5 between the two screen bitplane sets (DAT_77f0e) per Colours32"
+ ],
+ "0x5341e": [
+  "ColourPlaneMasks",
+  "computes per-plane fill/xor masks for a colour bit; PlotPixel helper"
+ ],
+ "0x5417a": [
+  "UnpackRleClipped",
+  "decodes 0x80/0x40 run-length image rows with row/column clipping; DrawImageClipped"
+ ],
+ "0x55608": [
+  "InputHandlerEntry",
+  "asm stub passing A0 to InputHandler; installed by OpenInput"
+ ],
+ "0x55b54": [
+  "AllocBlockShort",
+  "thin wrapper AllocBlock((long)p1); AllocGameMemory/AllocMusicBuffer/AllocViewMemory"
+ ],
+ "0x55bde": [
+  "ConsolePrintfPutChar",
+  "FormatCore output callback of ConsolePrintf -> ConsolePutChar"
+ ],
+ "0x55c06": [
+  "FormatToPutChar",
+  "output callback: *DAT_75706++ = c (FormatTo buffer)"
+ ],
+ "0x55d6e": [
+  "ConsolePutChar",
+  "thin wrapper of PutChar (Write to Output()); ConsoleReadLine echo"
+ ],
+ "0x55dd0": [
+  "GetFileHandle",
+  "returns FileHandles[p1]"
+ ],
+ "0x56120": [
+  "ConsolePutString",
+  "writes NUL-terminated string via ConsolePrintfPutChar"
+ ],
+ "0x56924": [
+  "CreateDirectory",
+  "CreateDir(name) then UnLock the returned lock"
+ ],
+ "0x56eb6": [
+  "InputMouseClick",
+  "thin wrapper of GetMouseClick; FlushInput/WaitGadgetEvent"
+ ],
+ "0x56ed0": [
+  "InputMouseRelease",
+  "thin wrapper of GetMouseRelease (FUN_59d18); gadget handlers/slider"
+ ],
+ "0x56ee2": [
+  "InputMousePos",
+  "thin wrapper of GetMousePos; UpdateGadgetPointer"
+ ],
+ "0x56ef2": [
+  "InputClickPending",
+  "thin wrapper of MouseClickPending (FUN_59da0); InputPending"
+ ],
+ "0x56efa": [
+  "InputKeyPressed",
+  "thin wrapper of KeyPressed; FlushInput/InputPending"
+ ],
+ "0x56f02": [
+  "InputGetKey",
+  "thin wrapper of GetKey; FlushInput/WaitGadgetEvent"
+ ],
+ "0x56f08": [
+  "InputJoyButton",
+  "thin wrapper of JoystickButton; FlushInput/InputPending"
+ ],
+ "0x58dbc": [
+  "GadgetQueryHandler",
+  "gadget msg 0x10-0x16 returns GadgetTable[p1].flags bit, 0x24 returns height"
+ ],
+ "0x59c64": [
+  "ClearMouseClicks",
+  "sets left/right click-consumed flags DAT_75783/75784"
+ ],
+ "0x59d18": [
+  "GetMouseRelease",
+  "returns pending button-release position recorded by MouseButtonEvent (0xe8/0xe9), else GetMousePos"
+ ],
+ "0x59d8a": [
+  "MouseButtonHeld",
+  "1 unless both button-up flags DAT_75781/75782 set (set on 0xe8/0xe9 releases)"
+ ],
+ "0x59da0": [
+  "MouseClickPending",
+  "1 unless both click-consumed flags DAT_75783/75784 set (cleared on 0x68/0x69 presses)"
+ ],
+ "0x74f30": [
+  "PrevButtonClassProc",
+  "previous class-1 gadget proc returned by SetGadgetClass, chained by ButtonClassProc"
+ ],
+ "0x72365": [
+  "MenuBarDirty",
+  "forces PrepareMenuBar redraw"
+ ],
+ "0x74f8e": [
+  "MenuWordCountVar",
+  "menu word count/first gadget id after menu words"
+ ],
+ "0x75e23": [
+  "DemoMode",
+  "set when 'Demo' chosen in GameMain title menu"
+ ],
+ "0x7502a": [
+  "DemoAbortedFlag",
+  "set on ESC during demo"
+ ],
+ "0x7502c": [
+  "VaultItemCountVar",
+  "vault item count"
+ ],
+ "0x74ff7": [
+  "MusicModuleLoaded",
+  "set by LoadModuleFromFile"
+ ],
+ "0x74ff4": [
+  "MusicOnFlag",
+  "toggled by ToggleMusic"
+ ],
+ "0x74f98": [
+  "ProgramArgCount",
+  "argc saved by SetProgramArgs"
+ ],
+ "0x74f9a": [
+  "ProgramArgv",
+  "argv saved by SetProgramArgs"
+ ],
+ "0x74f94": [
+  "FormatTextPtr",
+  "output pointer of FormatTextPutChar"
+ ],
+ "0x75706": [
+  "FormatToPtr",
+  "output pointer of FormatToPutChar"
+ ],
+ "0x7509e": [
+  "DiskPromptHook",
+  "callback used by AskForDisk"
+ ],
+ "0x75cf4": [
+  "CombatTilesetPic",
+  "picture loaded by LoadCombatTileset"
+ ],
+ "0x7387e": [
+  "MessageBeepFlag",
+  "PrintMessageWait beeps when set"
+ ],
+ "0x75034": [
+  "PrintColour",
+  "PrintFmtPutChar colour"
+ ],
+ "0x75036": [
+  "PrintX",
+  "PrintFmtPutChar x"
+ ],
+ "0x75038": [
+  "PrintY",
+  "PrintFmtPutChar y"
  ]
 }

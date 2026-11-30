@@ -13,7 +13,7 @@ extern volatile BYTE SpellTargetCount;
 
 /*
  * SpellCureLightWounds   [$40606, original module m40606]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellCureLightWounds(void)
 
@@ -35,7 +35,7 @@ void SpellCureLightWounds(void)
 
 /*
  * SpellCauseLightWounds   [$4063a, original module m40606]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellCauseLightWounds(void)
 
@@ -53,7 +53,7 @@ void SpellCauseLightWounds(void)
 
 /*
  * SpellDetection   [$4066a, original module m40606]
- * called from: FUN_44b98, FUN_44d32
+ * called from: InitSpellHandlers, InitSpellHandlersPart1
  */
 void SpellDetection(void)
 

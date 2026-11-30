@@ -9,7 +9,7 @@
 	xdef	_LAB_2bff4
 	xdef	_LoadPicture
 	xref	_FreePicture
-	xref	_FUN_2c020
+	xref	_ReadPictureBlock
 	xref	_SetPictureGroup
 	xref	_ALV_708e2
 	xref	_ALV_708fa
@@ -40,13 +40,13 @@ _LAB_2bff4	equ	_FUN_2bff2+2
 
 ; _FreePicture [$2bff6-$2c020] is implemented in C (src/)
 
-; _FUN_2c020 [$2c020-$2c166] is implemented in C (src/)
+; _ReadPictureBlock [$2c020-$2c166] is implemented in C (src/)
 
 ; _SetPictureGroup [$2c166-$2c16e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _LoadPicture   [$2c16e]
-; called from: $702f0, _DrawSkyGround, _FUN_46bec, _InitGame, _LoadBackdrop, _LoadBigPic, _LoadCombatSprites, _LoadMapIconSet ...
+; called from: $702f0, _DrawSkyGround, _InitGame, _LoadBackdrop, _LoadBigPic, _LoadCombatSprites, _LoadCombatTileset, _LoadMapIconSet ...
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) ptr
 ;----------------------------------------------------------------------
 _LoadPicture:
@@ -164,7 +164,7 @@ _LAB_2c28e:
 	bne.w	_LAB_2c2a6
 	move.b	#2,_DAT_74d7c(a4)
 _LAB_2c2a6:
-	pea	_FUN_2c020
+	pea	_ReadPictureBlock
 	clr.w	-(sp)
 	pea	-79(a5)
 	move.b	_DAT_721b0(a4),d0

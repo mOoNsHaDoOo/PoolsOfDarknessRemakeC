@@ -17,7 +17,7 @@
 	xref	_ALV_7073e
 	xref	_ALV_7076e
 	xref	_FirstSpellTarget
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_75e21
 	xref	_DAT_75e29
 	xref	_DamageType
@@ -28,7 +28,7 @@
 
 ;----------------------------------------------------------------------
 ; _BreathLightning   [$449c8]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _BreathLightning:
@@ -54,7 +54,7 @@ _LAB_449e8:
 	pea	_DAT_75e29(a4)
 	move.w	#1,-(sp)
 	move.w	#$33,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	tst.b	_DAT_75e29(a4)
 	lea	16(sp),sp

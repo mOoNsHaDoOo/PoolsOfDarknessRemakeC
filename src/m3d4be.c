@@ -5,9 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_74f94;
-extern volatile WORD DAT_74f98;
-extern volatile LONG DAT_74f9a;
 extern volatile UBYTE DAT_75b16;
 extern volatile BYTE DAT_75b40;
 extern UBYTE * volatile DAT_77436;
@@ -16,16 +13,19 @@ extern volatile UBYTE DAT_77ab6;
 extern volatile UBYTE DAT_77ab7;
 extern volatile BYTE DAT_77ab8;
 extern volatile UBYTE DAT_77ab9;
+extern UBYTE * volatile FormatTextPtr;
 extern __far UBYTE LAB_3d9f8;
 extern __far BYTE LAB_3d9fc[];
 extern __far BYTE LAB_3da12[];
 extern __far UBYTE LAB_3da17;
 extern __far UBYTE LAB_3da1b;
 extern __far UBYTE LAB_3da1f;
+extern volatile WORD ProgramArgCount;
+extern volatile LONG ProgramArgv;
 
 /*
  * IsOdd   [$3d4be, original module m3d4be]
- * called from: AiStepDirection, CombatMove, CombatStep, FUN_15ad0, FUN_2b99a, HalfRound, PrintItemName
+ * called from: AiStepDirection, CombatMove, CombatStep, HalfRound, LoadMissileFrameForDir, PlaceCombatantInSpiral, PrintItemName
  */
 BYTE IsOdd(WORD p1)
 
@@ -34,10 +34,10 @@ BYTE IsOdd(WORD p1)
 }
 
 /*
- * FUN_3d4ca   [$3d4ca, original module m3d4be]
+ * CopyBytes   [$3d4ca, original module m3d4be]
  * called from: AttackTarget, CombatantDistance, CombatantsNear, ConvertImportCharacter, EclProtection, EclTreasure, EclWriteStringVar, EffectEventCheck ...
  */
-void FUN_3d4ca(Player *p1,Player *p2,WORD p3)
+void CopyBytes(Player *p1,Player *p2,WORD p3)
 
 {
   MoveMem((UBYTE *)p1,(UBYTE *)p2,p3);
@@ -92,29 +92,29 @@ BYTE LowByte(WORD p1)
 }
 
 /*
- * FUN_3d516   [$3d516, original module m3d4be]
+ * SetProgramArgs   [$3d516, original module m3d4be]
  * called from: GameMain
  */
-void FUN_3d516(WORD p1,LONG p2)
+void SetProgramArgs(WORD p1,LONG p2)
 
 {
-  DAT_74f98 = p1;
-  DAT_74f9a = p2;
+  ProgramArgCount = p1;
+  ProgramArgv = p2;
   return;
 }
 
 /*
- * FUN_3d56a   [$3d56a, original module m3d4be]
+ * FormatTextPutChar   [$3d56a, original module m3d4be]
  * called from: FormatText
  */
-void FUN_3d56a(WORD p1)
+void FormatTextPutChar(WORD p1)
 
 {
   UBYTE *puVar1;
   
-  puVar1 = DAT_74f94 + 1;
-  *DAT_74f94 = (UBYTE)p1;
-  DAT_74f94 = puVar1;
+  puVar1 = FormatTextPtr + 1;
+  *FormatTextPtr = (UBYTE)p1;
+  FormatTextPtr = puVar1;
   return;
 }
 
@@ -129,9 +129,9 @@ void DrawPicFrame(WORD p1,WORD p2,WORD p3,WORD p4)
     if ((BYTE)p3 != '\0') {
       DrawOnFrontScreen(1);
       if ((BYTE)p4 != '\0') {
-        FUN_2c4f8(p1,p2,1,DAT_77436);
+        DrawPictureFrameAtCell(p1,p2,1,DAT_77436);
       }
-      FUN_2c4f8(p1,p2,(p4 & 0xffU) + 1,DAT_77436);
+      DrawPictureFrameAtCell(p1,p2,(p4 & 0xffU) + 1,DAT_77436);
     }
     SetCurrentPicture(DAT_77436);
     UpdateScreen();
@@ -177,7 +177,7 @@ void LoadPicFile(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     p2_00 = p2 & 0xff;
     p1_00 = (UBYTE *)FormatText((LONG)LAB_3da12 /* "%s%s" */,p1,auStack_6);
     LoadPicture(p1_00,p2_00,sVar1,p4_00,p5);
-    cVar2 = FUN_2c418(*(UBYTE **)(p4 + 2));
+    cVar2 = PictureFrameCount(*(UBYTE **)(p4 + 2));
     *p4 = cVar2;
     sVar1 = StringsEqualNoCase(p1,&LAB_3da17 /* "PIC" */);
     if (sVar1 == 0) {
@@ -203,7 +203,7 @@ void LoadPicFile(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     }
     DAT_77ab6 = 0;
     DAT_77ab9 = 0;
-    FUN_489ce();
+    FlushKeys();
     ClearStatusLine();
   }
   return;

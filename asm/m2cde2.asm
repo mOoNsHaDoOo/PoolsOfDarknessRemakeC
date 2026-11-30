@@ -6,9 +6,9 @@
 
 	xdef	_PrintTextBox
 	xdef	_LAB_2d122
-	xref	_FUN_2cd42
+	xref	_PrintCharAt
 	xref	_IsPunctuation
-	xref	_FUN_2d0e4
+	xref	_PrintSpacesAt
 	xref	_ClearTextArea
 	xref	_PressButtonToContinue
 	xref	_ALV_70330
@@ -187,7 +187,7 @@ _LAB_2cf46:
 	moveq	#0,d0
 	move.b	_DAT_7759f(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2cd42
+	jsr	_PrintCharAt
 	tst.b	_DAT_75e24(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_2cf9e
@@ -259,7 +259,7 @@ _LAB_2d006:
 	moveq	#0,d0
 	move.b	_DAT_7759f(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2cd42
+	jsr	_PrintCharAt
 	tst.b	_DAT_75e24(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_2d05e
@@ -299,7 +299,7 @@ _LAB_2d068:
 	moveq	#0,d0
 	move.b	_DAT_7759f(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_2cd42
+	jsr	_PrintCharAt
 	tst.b	_DAT_75e24(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_2d0c0
@@ -328,7 +328,7 @@ _LAB_2d0c8:
 _LAB_2d0e0:
 	bra.w	_LAB_2ce2a
 
-; _FUN_2d0e4 [$2d0e4-$2d122] is implemented in C (src/)
+; _PrintSpacesAt [$2d0e4-$2d122] is implemented in C (src/)
 _LAB_2d122:
 	dc.b	'%( %)',0
 

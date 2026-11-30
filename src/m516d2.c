@@ -14,10 +14,10 @@ extern volatile WORD ResourceGroupCount;
 extern volatile UBYTE ResourceIndex;
 
 /*
- * FUN_516d2   [$516d2, original module m516d2]
+ * ResourceMoveBytes   [$516d2, original module m516d2]
  * called from: DeleteResourceGroup, ResizeResourceGroup, ResourceShift
  */
-void FUN_516d2(Player *p1,Player *p2,LONG p3)
+void ResourceMoveBytes(Player *p1,Player *p2,LONG p3)
 
 {
   MoveMemLong((LONG)p1,p2,p3);

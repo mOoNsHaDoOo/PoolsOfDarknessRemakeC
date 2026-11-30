@@ -6,18 +6,18 @@
 
 	xdef	_DrawOverlandParty
 	xdef	_AbsByte
-	xdef	_FUN_3d098
+	xdef	_MinUnsignedWord
 	xdef	_LAB_3d0cc
 	xdef	_StrLength
 	xdef	_LAB_3d3be
 	xdef	_LAB_3d3dd
 	xref	_EraseOverlandParty
-	xref	_FUN_3d068
+	xref	_UpcaseChar
 	xref	_IntToText
 	xref	_SubString
-	xref	_FUN_3d116
-	xref	_FUN_3d146
-	xref	_FUN_3d1d2
+	xref	_FindStringNoCase
+	xref	_ParseTrailingNumberU
+	xref	_ParseTrailingNumber
 	xref	_InsertString
 	xref	_DeleteChars
 	xref	_PoolAlloc
@@ -73,7 +73,7 @@ _DrawOverlandParty:
 
 ; _EraseOverlandParty [$3d030-$3d068] is implemented in C (src/)
 
-; _FUN_3d068 [$3d068-$3d07a] is implemented in C (src/)
+; _UpcaseChar [$3d068-$3d07a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AbsByte   [$3d07a]
@@ -97,11 +97,11 @@ _LAB_3d08e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3d098   [$3d098]
+; _MinUnsignedWord   [$3d098]
 ; called from: $70578, _ComputeCureTime
 ; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_3d098:
+_MinUnsignedWord:
 	movem.l	d2-d4,-(sp)
 	move.w	16(sp),d3
 	move.w	18(sp),d4
@@ -133,11 +133,11 @@ _StrLength:
 	addq.w	#4,sp
 	rts
 
-; _FUN_3d116 [$3d116-$3d146] is implemented in C (src/)
+; _FindStringNoCase [$3d116-$3d146] is implemented in C (src/)
 
-; _FUN_3d146 [$3d146-$3d1d2] is implemented in C (src/)
+; _ParseTrailingNumberU [$3d146-$3d1d2] is implemented in C (src/)
 
-; _FUN_3d1d2 [$3d1d2-$3d262] is implemented in C (src/)
+; _ParseTrailingNumber [$3d1d2-$3d262] is implemented in C (src/)
 
 ; _InsertString [$3d262-$3d2ae] is implemented in C (src/)
 

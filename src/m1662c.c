@@ -48,7 +48,7 @@ void FleeInPanic(Player *p1)
     PlayerMessage(p1,"flees in panic",10,1);
   }
   if (local_5 == '\0') {
-    cVar3 = FUN_168a6();
+    cVar3 = AiTryUseItem();
     if (cVar3 == '\0') {
       if (p1->turn->spell == 0) {
         cVar3 = AiTryTurnUndead(p1);
@@ -60,7 +60,7 @@ void FleeInPanic(Player *p1)
             while (local_5 == '\0') {
               cVar3 = AiPickTarget(p1,0xff,1,0,0);
               if (((cVar3 == '\0') || (p1->turn->initiative < 1)) || (p1->active == 0)) {
-                local_5 = FUN_17372(p1);
+                local_5 = MonsterEndTurn(p1);
               }
               else {
                 local_5 = MonsterTurn(p1);

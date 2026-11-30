@@ -5,38 +5,38 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_75b10;
 extern volatile BYTE DAT_76961;
-extern volatile BYTE DAT_77702;
-extern volatile BYTE DAT_77902;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
+extern volatile BYTE EffectAddSuppressed;
 extern volatile BYTE HitRollValue;
+extern volatile BYTE IncomingEffect;
+extern volatile BYTE SaveRollValue;
 
 /*
- * FUN_23fae   [$23fae, original module m23fae]
- * called from: EffectFireHeals, EffectGlobeOfInvulnerability, EffectImmuneCold, EffectImmuneDisease, EffectImmuneDragonBreath, EffectImmuneFear, EffectMindBlank, EffectMinorGlobe ...
+ * CancelIncomingEffect   [$23fae, original module m23fae]
+ * called from: CancelDamageOfType, EffectBlockSpellsBelow8, EffectFireHeals, EffectFireResistRing, EffectGlobeOfInvulnerability, EffectImmuneCold, EffectImmuneDisease, EffectImmuneDragonBreath ...
  */
-void FUN_23fae(WORD p1)
+void CancelIncomingEffect(WORD p1)
 
 {
-  if (((BYTE)p1 == '\0') || (DAT_77702 == (BYTE)p1)) {
+  if (((BYTE)p1 == '\0') || (IncomingEffect == (BYTE)p1)) {
     DamageAmount = 0;
-    DAT_77702 = '\0';
+    IncomingEffect = '\0';
   }
   return;
 }
 
 /*
- * FUN_23fd0   [$23fd0, original module m23fae]
+ * AddEffectUnlessSuppressed   [$23fd0, original module m23fae]
  * called from: EffectRegeneration, HitPointDrainEffect, SlowPoisonEffect, StrengthDrainEffect
  */
-BYTE FUN_23fd0(Player *p1,WORD p2,WORD p3,WORD p4)
+BYTE AddEffectUnlessSuppressed(Player *p1,WORD p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
   
-  bVar1 = DAT_75b10 == '\0';
+  bVar1 = EffectAddSuppressed == '\0';
   if (bVar1) {
     AddEffect(p1,p2 & 0xff,p4,p3 & 0xff,1);
   }
@@ -44,14 +44,14 @@ BYTE FUN_23fd0(Player *p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_2400e   [$2400e, original module m23fae]
+ * CancelDamageOfType   [$2400e, original module m23fae]
  * called from: EffectImmuneFire, ImmuneElectricityEffect
  */
-void FUN_2400e(WORD p1)
+void CancelDamageOfType(WORD p1)
 
 {
   if ((p1 & DamageType) != 0) {
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }
@@ -68,14 +68,14 @@ void EndTurnEffect(Player *p1)
 }
 
 /*
- * FUN_2402c   [$2402c, original module m23fae]
+ * AddSaveAndHitBonus   [$2402c, original module m23fae]
  * called from: PrayerEffect
  */
-void FUN_2402c(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+void AddSaveAndHitBonus(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_77902++;
+    SaveRollValue++;
     HitRollValue++;
   }
   return;

@@ -13,7 +13,7 @@ extern __far BYTE LAB_589a0[];
 
 /*
  * AddUiGadget   [$587c6, original module m58776_1]
- * called from: ChooseIconBody, ChooseIconHead, FUN_1e6c4, FUN_278cc, FUN_385d0, FUN_386a4, FUN_3896e, FUN_390a2 ...
+ * called from: AddMenuBarGadgets, AddMenuWordGadgets, AddPartyListGadget, AskRollScoresChoice, ChooseIconBody, ChooseIconHead, CombatMenuChoice, ExploreMenuChoice ...
  */
 void AddUiGadget(WORD p1)
 

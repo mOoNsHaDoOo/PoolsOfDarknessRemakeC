@@ -46,3 +46,16 @@ meccanismo che `tools/disasm.py` modella esplicitamente.
   Lattice: codice eseguito solo con FPU presente (test di `AttnFlags`).
   Capstone in modalità 68000 lo lascia come dati (`dc.w`), con lo stesso
   risultato in byte.
+
+## Possibili inizi di funzione spuri
+
+Durante l'assegnazione dei nomi sono emersi indirizzi che l'analisi tratta
+come funzioni ma non lo sono: ingressi alternativi di 2 byte nel mezzo di
+un'istruzione o di un prologo, che ricadono nella funzione successiva, e due
+stringhe ("TLB" a `$4FDD8`, "BTX" a `$51FA0`) decodificate come codice. Il
+codice generato resta comunque identico (round trip), ma questi indirizzi
+non hanno un nome:
+
+`$1120A $12BC6 $14846 $1CBA4 $1CEF4 $1E7AE $1EB3A $1FC96 $29D78 $2BFF2
+$2CD3C $2CDBC $2E61C $308C4 $30F18 $3149A $34A16 $350C4 $3815C $3D0CC
+$3D568 $3F39A $4FA6A $4FCE4 $4FDD8 $51FA0 $580A6`

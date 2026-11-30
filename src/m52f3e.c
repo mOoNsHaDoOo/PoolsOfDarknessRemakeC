@@ -72,7 +72,7 @@ void FUN_52f98(void)
 
 /*
  * SwapScreens   [$52f9c, original module m52f3e]
- * called from: FUN_2c76c, FUN_52f98, FUN_5320a, SetPaletteSwap, UpdateScreen
+ * called from: FUN_52f98, SetPaletteSwap, SetPicturePalette, SwapAndCopyScreen, UpdateScreen
  */
 void SwapScreens(void)
 
@@ -105,7 +105,7 @@ void ShowFrontScreen(void)
 
 /*
  * CopyHiddenScreen   [$53000, original module m52f3e]
- * called from: DrawOnFrontScreen, FUN_5320a
+ * called from: DrawOnFrontScreen, SwapAndCopyScreen
  */
 void CopyHiddenScreen(void)
 
@@ -142,9 +142,9 @@ void CopyHiddenScreen(void)
 }
 
 /*
- * FUN_5320a   [$5320a, original module m52f3e]
+ * SwapAndCopyScreen   [$5320a, original module m52f3e]
  */
-void FUN_5320a(void)
+void SwapAndCopyScreen(void)
 
 {
   SwapScreens();
@@ -153,9 +153,9 @@ void FUN_5320a(void)
 }
 
 /*
- * FUN_53214   [$53214, original module m52f3e]
+ * MergeScreenPlanes   [$53214, original module m52f3e]
  */
-void FUN_53214(void)
+void MergeScreenPlanes(void)
 
 {
   WORD iVar1;
@@ -187,7 +187,7 @@ void FUN_53214(void)
 
 /*
  * SelectDrawBuffer   [$53362, original module m52f3e]
- * called from: AskForDisk, DrawOnFrontScreen, DumpResourceGroups, FUN_4ed1c, InputString, MessageAskYesNo, OpenDisplay, PlayFinale ...
+ * called from: AskForDisk, DrawOnFrontScreen, DumpResourceGroups, InputString, MessageAskYesNo, OpenDisplay, PlayFinale, PlayTitleIntro ...
  */
 void SelectDrawBuffer(WORD p1)
 
@@ -250,10 +250,10 @@ void LoadPaletteFile(WORD p1,LONG p2)
 }
 
 /*
- * FUN_5341e   [$5341e, original module m52f3e]
+ * ColourPlaneMasks   [$5341e, original module m52f3e]
  * called from: PlotPixel
  */
-void FUN_5341e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
+void ColourPlaneMasks(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
 {
   UBYTE bVar1;
@@ -285,7 +285,7 @@ void FUN_5341e(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
 
 /*
  * FillRect   [$53650, original module m52f3e]
- * called from: ClearTextArea, DrawIconEditor, EditCharacterName, FUN_2c900, FUN_2d58a, FillScreenColour, InputNumberField, InputString ...
+ * called from: ClearTextArea, DrawIconEditor, EditCharacterName, FillHalfCellRect, FillScreenColour, FillTextCellRect, InputNumberField, InputString ...
  */
 void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -565,7 +565,7 @@ void FUN_53f10(void)
 
 /*
  * ScreenHeight   [$53f12, original module m52f3e]
- * called from: FUN_37f40, FillScreenColour, GadgetHandler1, ResetClipRect, ScrollArea, SetClipRect
+ * called from: ButtonClassProc, FillScreenColour, GadgetHandler1, ResetClipRect, ScrollArea, SetClipRect
  */
 WORD ScreenHeight(void)
 

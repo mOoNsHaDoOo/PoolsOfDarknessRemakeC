@@ -8,7 +8,7 @@
 	xdef	_BodyGridClick
 	xdef	_ChooseIconBody
 	xref	_FUN_1cba8
-	xref	_FUN_1cbaa
+	xref	_CancelIconBodyPick
 	xref	_DrawBodyChoices
 	xref	_ALV_7031e
 	xref	_ALV_70330
@@ -28,7 +28,7 @@
 	xref	_DAT_749a4
 	xref	_DAT_749a6
 	xref	_DAT_749a8
-	xref	_DAT_749b2
+	xref	_IconEditorMode
 	xref	_CurrentPlayer
 	xref	_DAT_76e7c
 	xref	_DAT_76e7e
@@ -46,7 +46,7 @@ _FUN_1cba4:
 
 ; _FUN_1cba8 [$1cba8-$1cbaa] is implemented in C (src/)
 
-; _FUN_1cbaa [$1cbaa-$1cbb6] is implemented in C (src/)
+; _CancelIconBodyPick [$1cbaa-$1cbb6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _BodyGridClick   [$1cbb6]
@@ -149,7 +149,7 @@ _LAB_1ccbe:
 	cmpi.w	#5,d0
 	addq.w	#2,sp
 	bge.w	_LAB_1ccfc
-	jsr	_ALV_70414(a4)                     ; far call -> _FUN_3406a
+	jsr	_ALV_70414(a4)                     ; far call -> _IsDoubleClick
 	tst.b	d0
 	beq.w	_LAB_1ccfc
 	move.w	#$14,-(sp)
@@ -180,11 +180,11 @@ _ChooseIconBody:
 	clr.w	_DAT_749a6(a4)
 	clr.w	_DAT_749a4(a4)
 	clr.w	_DAT_74992(a4)
-	jsr	_ALV_704f8(a4)                     ; far call -> _FUN_38a7c
+	jsr	_ALV_704f8(a4)                     ; far call -> _InvalidateMenuBar
 	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
 	clr.w	-(sp)
 	move.w	#$15,-(sp)
-	pea	_FUN_1cbaa
+	pea	_CancelIconBodyPick
 	move.w	#$22,-(sp)
 	move.w	#4,-(sp)
 	move.w	#$24,-(sp)
@@ -230,7 +230,7 @@ _ChooseIconBody:
 	clr.l	-(sp)
 	jsr	_ALV_70b58(a4)                     ; far call -> _RunGadgets
 	jsr	_ALV_70b64(a4)                     ; far call -> _EndGadgets
-	clr.b	_DAT_749b2(a4)
+	clr.b	_IconEditorMode(a4)
 	addq.w	#6,sp
 	rts
 _LAB_1ceee:

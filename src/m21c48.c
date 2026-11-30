@@ -12,10 +12,10 @@ extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76c54;
 extern volatile UBYTE DAT_76d44;
 extern volatile UWORD DAT_775a2;
-extern volatile BYTE DAT_77702;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
+extern volatile BYTE IncomingEffect;
 extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
 
@@ -81,7 +81,7 @@ void EclWriteCharVar(WORD p1,WORD p2)
       CurrentPlayer->armor_class_base = bVar1;
     }
     else if (p1 == 0x5ec) {
-      CurrentPlayer->unk_0ca = bVar1;
+      CurrentPlayer->magic_resistance = bVar1;
     }
     else if (p1 == 0x5ee) {
       CurrentPlayer->status = bVar1;
@@ -102,7 +102,7 @@ void EclWriteCharVar(WORD p1,WORD p2)
 
 /*
  * KnockOut   [$21e06, original module m21c48]
- * called from: CheckOldAge, DispelEvilEffect, DrainLevels, EffectVorpalWeapon, FUN_22822, FUN_2535a, FUN_25990, MonsterRayAttack ...
+ * called from: CheckCombatantInCloud, CheckOldAge, DispelEvilEffect, DrainLevels, EffectPetrifyingTouch, EffectSlainByItemType4A, EffectVorpalWeapon, MonsterRayAttack ...
  */
 void KnockOut(Player *p1,WORD p2,LONG p3)
 
@@ -131,7 +131,7 @@ void KnockOut(Player *p1,WORD p2,LONG p3)
 
 /*
  * RemoveEffect   [$21e98, original module m21c48]
- * called from: ApplyItemSpecial, ApplySpellEffect, CampFix, CheckCombatOutcome, ConfusionEffect, CureEffect, DispelEvilEffect, DropEffects ...
+ * called from: ApplyItemSpecial, ApplySpellEffect, CampFix, CheckCombatOutcome, ConfusionEffect, CureDiseaseEffects, CureEffect, DispelEvilEffect ...
  */
 void RemoveEffect(Player *p1,WORD p2,Player *p3)
 
@@ -172,10 +172,10 @@ void RemoveEffect(Player *p1,WORD p2,Player *p3)
 }
 
 /*
- * FUN_21f76   [$21f76, original module m21c48]
+ * CheckMagicResistance   [$21f76, original module m21c48]
  * called from: TriggerEvent
  */
-void FUN_21f76(UBYTE *p1)
+void CheckMagicResistance(UBYTE *p1)
 
 {
   UBYTE bVar1;
@@ -183,12 +183,12 @@ void FUN_21f76(UBYTE *p1)
   WORD sVar3;
   
   bVar1 = p1[0xca];
-  if ((bVar1 != 0) && ((DAT_77702 != '\0' || ((DamageType & 8) != 0)))) {
+  if ((bVar1 != 0) && ((IncomingEffect != '\0' || ((DamageType & 8) != 0)))) {
     uVar2 = SpellCasterLevel((UWORD)CastingSpell,0);
     sVar3 = RollDice(1,100);
     if ((sVar3 <= (WORD)((UWORD)bVar1 + (0xb - (uVar2 & 0xff)) * 5)) &&
-       ((DamageAmount = 0, DAT_77702 != '[' && (DAT_77702 != 'R')))) {
-      DAT_77702 = '\0';
+       ((DamageAmount = 0, IncomingEffect != '[' && (IncomingEffect != 'R')))) {
+      IncomingEffect = '\0';
     }
   }
   return;
@@ -218,7 +218,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
   cVar3 = FindEffect(*(Player **)p1,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
   if (cVar3 == '\0') {
     if (((((BYTE)p2 == 0x15) || ((BYTE)p2 == '-')) || ((BYTE)p2 == '.')) || ((BYTE)p2 == '1')) {
-      FUN_3d4ca((Player *)&DAT_76c54,(Player *)((UBYTE *)((UBYTE *)frame_ + 4)),0xf0);
+      CopyBytes((Player *)&DAT_76c54,(Player *)((UBYTE *)((UBYTE *)frame_ + 4)),0xf0);
       while ((p1_00 != (Player *)0x0 && (!bVar1))) {
         cVar3 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
         if (cVar3 != '\0') {
@@ -249,7 +249,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
         }
         p1_00 = p1_00->next;
       }
-      FUN_3d4ca((Player *)((UBYTE *)((UBYTE *)frame_ + 4)),(Player *)&DAT_76c54,0xf0);
+      CopyBytes((Player *)((UBYTE *)((UBYTE *)frame_ + 4)),(Player *)&DAT_76c54,0xf0);
     }
   }
   else {
@@ -263,7 +263,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
 
 /*
  * TriggerEvent   [$22176, original module m21c48]
- * called from: ApplySpellEffect, ApplySpellToTargets, AttackDamage, AttackRoll, CanAttack, CombatMainLoop, CombatantTurn, ComputeAttacksThisRound ...
+ * called from: ApplySpellEffect, ApplySpellToTargets, AttackDamage, AttackRoll, CanAttack, CheckCombatantInCloud, CombatMainLoop, CombatantTurn ...
  */
 void TriggerEvent(WORD p1,UBYTE *p2)
 
@@ -320,7 +320,7 @@ void TriggerEvent(WORD p1,UBYTE *p2)
       EffectEventCheck(p2,0x7d);
       break;
     case 0xc:
-      FUN_21f76(*(UBYTE **)p2);
+      CheckMagicResistance(*(UBYTE **)p2);
       EffectEventCheck(p2,EF_RESISTANT_TO_COLD);
       EffectEventCheck(p2,EF_SHIELDED);
       EffectEventCheck(p2,EF_FIRE_RESISTANT_SPELL);
@@ -337,7 +337,7 @@ void TriggerEvent(WORD p1,UBYTE *p2)
       EffectEventCheck(p2,EF_IN_MINOR_GLOBE_OF_INVULNERABILITY);
       EffectEventCheck(p2,EF_WITHIN_GLOBE_OF_INVULNERABILITY);
       EffectEventCheck(p2,EF_RESIST_FIRE_DRUID);
-      FUN_23efa(*(UBYTE **)p2);
+      CheckDamageTypeImmunity(*(UBYTE **)p2);
       break;
     case 0xe:
       EffectEventCheck(p2,EF_HARRASSED_BY_SNAKES);
@@ -354,7 +354,7 @@ void TriggerEvent(WORD p1,UBYTE *p2)
       EffectEventCheck(p2,100);
       break;
     case 0x12:
-      FUN_21f76(*(UBYTE **)p2);
+      CheckMagicResistance(*(UBYTE **)p2);
       EffectEventCheck(p2,0x12);
       EffectEventCheck(p2,EF_DUPLICATED);
       EffectEventCheck(p2,0x28);

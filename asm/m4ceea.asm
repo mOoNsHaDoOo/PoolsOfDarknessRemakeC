@@ -408,7 +408,7 @@ _LAB_4d3e2:
 _LAB_4d3e4:
 	cmpi.b	#6,d2
 	ble.w	_LAB_4d118
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	bne.w	_LAB_4d4a8
 	clr.l	-14(a5)
@@ -484,7 +484,7 @@ _LAB_4d45a:
 	move.l	d4,d7
 	subq.l	#1,d7
 _LAB_4d4a8:
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	bne.w	_LAB_4d57a
 	clr.l	-14(a5)
@@ -568,7 +568,7 @@ _LAB_4d526:
 _LAB_4d57a:
 	tst.l	d7
 	ble.w	_LAB_4d598
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	bne.w	_LAB_4d598
 	movea.l	_CurrentPlayer(a4),a0
@@ -584,7 +584,7 @@ _LAB_4d598:
 	move.b	#1,_DAT_76e8a(a4)
 	movea.l	_CurrentPlayer(a4),a0
 	clr.b	203(a0)
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	bne.w	_LAB_4d5c8
 	clr.w	-(sp)
@@ -595,7 +595,7 @@ _LAB_4d598:
 _LAB_4d5c8:
 	bra.w	_LAB_4d100
 _LAB_4d5cc:
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	bne.w	_LAB_4d746
 	move.w	#$16,-(sp)
@@ -756,7 +756,7 @@ _LAB_4d79c:
 	ble.w	_LAB_4d760
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_UpdateClassAbilities
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4d8de

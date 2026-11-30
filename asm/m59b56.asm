@@ -17,12 +17,12 @@
 	xref	_HidePointer
 	xref	_FUN_59c0a
 	xref	_ShowPointer
-	xref	_FUN_59c64
+	xref	_ClearMouseClicks
 	xref	_GetMouseClick
-	xref	_FUN_59d18
+	xref	_GetMouseRelease
 	xref	_GetMousePos
-	xref	_FUN_59d8a
-	xref	_FUN_59da0
+	xref	_MouseButtonHeld
+	xref	_MouseClickPending
 	xref	_ConsoleQueueRead
 	xref	_ConsoleWrite
 	xref	_CreatePort
@@ -99,17 +99,17 @@ _CloseInput:
 
 ; _ShowPointer [$59c0e-$59c64] is implemented in C (src/)
 
-; _FUN_59c64 [$59c64-$59c72] is implemented in C (src/)
+; _ClearMouseClicks [$59c64-$59c72] is implemented in C (src/)
 
 ; _GetMouseClick [$59c72-$59d18] is implemented in C (src/)
 
-; _FUN_59d18 [$59d18-$59d74] is implemented in C (src/)
+; _GetMouseRelease [$59d18-$59d74] is implemented in C (src/)
 
 ; _GetMousePos [$59d74-$59d8a] is implemented in C (src/)
 
-; _FUN_59d8a [$59d8a-$59da0] is implemented in C (src/)
+; _MouseButtonHeld [$59d8a-$59da0] is implemented in C (src/)
 
-; _FUN_59da0 [$59da0-$59db6] is implemented in C (src/)
+; _MouseClickPending [$59da0-$59db6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SetPointerImage   [$59db6]
@@ -221,7 +221,7 @@ _LAB_59ebc:
 
 ;----------------------------------------------------------------------
 ; _KeyPressed   [$59efc]
-; called from: $54fba, $70ba2, _CombatMainLoop, _FUN_27724, _FUN_3846a, _FUN_384e2, _FUN_48946, _FUN_56efa ...
+; called from: $54fba, $70ba2, _CombatMainLoop, _FlushKeyboard, _GetKey, _InputKeyPressed, _InputString, _ListBoxKeys ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _KeyPressed:
@@ -265,7 +265,7 @@ _LAB_59f64:
 
 ;----------------------------------------------------------------------
 ; _GetKey   [$59f68]
-; called from: $54fd2, $70ba8, _CombatMainLoop, _ConsoleAskYesNo, _ConsoleReadLine, _FUN_27724, _FUN_3846a, _FUN_384e2 ...
+; called from: $54fd2, $70ba8, _CombatMainLoop, _ConsoleAskYesNo, _ConsoleReadLine, _GetKey, _InputGetKey, _InputString ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetKey:

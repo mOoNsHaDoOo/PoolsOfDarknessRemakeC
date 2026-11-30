@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_26678
+	xdef	_EffectChangingWeaponPlus4
 	xref	_StrengthDamageBonus
 	xref	_ALV_70126
 	xref	_ALV_70372
@@ -23,11 +23,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_26678   [$26678]
+; _EffectChangingWeaponPlus4   [$26678]
 ; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) long
 ;----------------------------------------------------------------------
-_FUN_26678:
+_EffectChangingWeaponPlus4:
 	link.w	a5,#$ffd6
 	movem.l	d2,-(sp)
 	pea	_LAB_26860(pc)

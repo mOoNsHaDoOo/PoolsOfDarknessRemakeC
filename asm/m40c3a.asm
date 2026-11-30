@@ -13,7 +13,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellHold   [$40c3a]
-; called from: _FUN_44b98, _FUN_44d32
+; called from: _InitSpellHandlers, _InitSpellHandlersPart1
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellHold:

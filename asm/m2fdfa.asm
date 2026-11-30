@@ -10,11 +10,11 @@
 	xdef	_LAB_3046e
 	xdef	_LAB_305e2
 	xdef	_LAB_30608
-	xref	_FUN_2ddc0
-	xref	_FUN_2ddc8
+	xref	_SetLoadGameRequested
+	xref	_IsLoadGameRequested
 	xref	_EclCampMenu
 	xref	_EclDispatch
-	xref	_FUN_30118
+	xref	_EnterArea
 	xref	_EclPartyStrength
 	xref	_EclPartySurprise
 	xref	_EclLoadPieces
@@ -36,7 +36,7 @@
 	xref	_ALV_70ba6
 	xref	_DAT_74e14
 	xref	_DAT_74e18
-	xref	_DAT_74e19
+	xref	_EclNewProgram
 	xref	_EclStop
 	xref	_DAT_757a2
 	xref	_PartyList
@@ -45,7 +45,7 @@
 	xref	_DAT_757b0
 	xref	_GameMode
 	xref	_DAT_75b43
-	xref	_DAT_75e23
+	xref	_DemoMode
 	xref	_PartyX
 	xref	_PartyY
 	xref	_DAT_7695a
@@ -53,9 +53,9 @@
 	xref	_EclPC
 	xref	_EclCode
 	xref	_DAT_772b6
-	xref	_DAT_772c6
-	xref	_DAT_772c8
-	xref	_DAT_772ce
+	xref	_EclEntryStep
+	xref	_EclEntryAfterStep
+	xref	_EclEntryStart
 	xref	_DAT_772d0
 	xref	_EclOpcode
 	xref	_DAT_779c0
@@ -70,7 +70,7 @@
 
 ;----------------------------------------------------------------------
 ; _RunEcl   [$30060]
-; called from: _AdventureLoop, _EclCampMenu, _FUN_30118
+; called from: _AdventureLoop, _EclCampMenu, _EnterArea
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _RunEcl:
@@ -79,7 +79,7 @@ _RunEcl:
 	move.w	12(sp),_EclPC(a4)
 	clr.b	_EclStop(a4)
 	clr.w	-(sp)
-	jsr	_ALV_706c0(a4)                     ; far call -> _FUN_4890c
+	jsr	_ALV_706c0(a4)                     ; far call -> _SetDemoAborted
 	moveq	#0,d3
 	addq.w	#2,sp
 _LAB_3007e:
@@ -87,9 +87,9 @@ _LAB_3007e:
 	bne.w	_LAB_3010e
 	tst.b	_DAT_75b43(a4)
 	bne.w	_LAB_3010e
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_300a2
-	jsr	_ALV_706c6(a4)                     ; far call -> _FUN_48914
+	jsr	_ALV_706c6(a4)                     ; far call -> _IsDemoAborted
 	tst.b	d0
 	beq.w	_LAB_300a2
 	tst.b	_DAT_77a00(a4)
@@ -101,7 +101,7 @@ _LAB_300a2:
 	movea.l	_EclCode(a4),a0
 	move.b	0(a0,d0.l),_EclOpcode(a4)
 	jsr	_EclDispatch
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	bne.w	_LAB_300cc
 	addq.w	#1,d3
 	move.w	d3,d0
@@ -115,13 +115,13 @@ _LAB_300cc:
 	move.b	d0,d2
 	cmpi.b	#$13,d2
 	bne.w	_LAB_300e4
-	jsr	_ALV_7064e(a4)                     ; far call -> _FUN_3fd10
+	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
 _LAB_300e4:
 	cmpi.b	#$14,d2
 	bne.w	_LAB_300ee
-	jsr	_ALV_70654(a4)                     ; far call -> _FUN_3fd28
+	jsr	_ALV_70654(a4)                     ; far call -> _ToggleMusic
 _LAB_300ee:
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_3010a
 	cmpi.b	#$1b,d2
 	beq.w	_LAB_30100
@@ -129,7 +129,7 @@ _LAB_300ee:
 	bne.w	_LAB_3010a
 _LAB_30100:
 	move.w	#1,-(sp)
-	jsr	_ALV_706c0(a4)                     ; far call -> _FUN_4890c
+	jsr	_ALV_706c0(a4)                     ; far call -> _SetDemoAborted
 	addq.w	#2,sp
 _LAB_3010a:
 	bra.w	_LAB_3007e
@@ -138,7 +138,7 @@ _LAB_3010e:
 	movem.l	(sp)+,d2-d3
 	rts
 
-; _FUN_30118 [$30118-$301e2] is implemented in C (src/)
+; _EnterArea [$30118-$301e2] is implemented in C (src/)
 _LAB_301e2:
 	dc.b	$00,$00
 
@@ -155,14 +155,14 @@ _LAB_301e8:
 	move.b	#1,_DAT_76ea2(a4)
 	clr.b	_DAT_74e18(a4)
 	move.b	#4,_GameMode(a4)
-	clr.b	_DAT_74e19(a4)
+	clr.b	_EclNewProgram(a4)
 	clr.w	-(sp)
-	jsr	_FUN_2ddc0
+	jsr	_SetLoadGameRequested
 	movea.l	_GameVars(a4),a0
 	tst.b	22(a0)
 	addq.w	#2,sp
 	bne.w	_LAB_30238
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_30226
 	move.b	#4,_DAT_77a0a(a4)
 	bra.w	_LAB_30236
@@ -186,10 +186,10 @@ _LAB_30252:
 	move.b	_DAT_77a0a(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70078(a4)                     ; far call -> _LoadEclProgram
-	jsr	_ALV_70072(a4)                     ; far call -> _FUN_203ba
-	move.w	_DAT_772ce(a4),-(sp)
+	jsr	_ALV_70072(a4)                     ; far call -> _EclStartArea
+	move.w	_EclEntryStart(a4),-(sp)
 	jsr	_RunEcl(pc)
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	addq.w	#4,sp
 	beq.w	_LAB_30296
 	movea.l	_PartyList(a4),a2
@@ -207,13 +207,13 @@ _LAB_30290:
 	movem.l	(sp)+,d2-d3/a2
 	rts
 _LAB_30296:
-	tst.b	_DAT_74e19(a4)
+	tst.b	_EclNewProgram(a4)
 	bne.w	_LAB_302a8
 	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a0a(a4),22(a0)
 	bra.w	_LAB_302ac
 _LAB_302a8:
-	jsr	_FUN_30118
+	jsr	_EnterArea
 _LAB_302ac:
 	cmpi.b	#3,_GameMode(a4)
 	beq.w	_LAB_302d0
@@ -235,7 +235,7 @@ _LAB_302da:
 	move.b	d0,d2
 	move.b	_DAT_757b0(a4),d3
 	move.l	_CurrentPlayer(a4),_DAT_74e14(a4)
-	tst.b	_DAT_74e19(a4)
+	tst.b	_EclNewProgram(a4)
 	bne.w	_LAB_302fe
 	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a0a(a4),22(a0)
@@ -263,12 +263,12 @@ _LAB_30328:
 	move.b	#1,25(a0)
 	move.b	#1,_DAT_76ea2(a4)
 	jsr	_ALV_70060(a4)                     ; far call -> _RedrawView
-	move.w	_DAT_772c8(a4),-(sp)
+	move.w	_EclEntryAfterStep(a4),-(sp)
 	jsr	_RunEcl(pc)
-	tst.b	_DAT_74e19(a4)
+	tst.b	_EclNewProgram(a4)
 	addq.w	#2,sp
 	beq.w	_LAB_30360
-	jsr	_FUN_30118
+	jsr	_EnterArea
 _LAB_30360:
 	movea.l	_GameVars(a4),a0
 	move.b	_DAT_77a09(a4),25(a0)
@@ -289,13 +289,13 @@ _LAB_3038e:
 	bne.w	_LAB_303a4
 	tst.b	_DAT_77a00(a4)
 	bne.w	_LAB_303a4
-	move.w	_DAT_772c6(a4),-(sp)
+	move.w	_EclEntryStep(a4),-(sp)
 	jsr	_RunEcl(pc)
 	addq.w	#2,sp
 _LAB_303a4:
-	tst.b	_DAT_74e19(a4)
+	tst.b	_EclNewProgram(a4)
 	beq.w	_LAB_303b0
-	jsr	_FUN_30118
+	jsr	_EnterArea
 	bra.w	_LAB_303f0
 _LAB_303b0:
 	tst.b	_DAT_75b43(a4)
@@ -309,12 +309,12 @@ _LAB_303b0:
 	jsr	_ALV_7055e(a4)                     ; far call -> _DoMoveForward
 	jsr	_ALV_70060(a4)                     ; far call -> _RedrawView
 	clr.b	_DAT_772b6(a4)
-	move.w	_DAT_772c8(a4),-(sp)
+	move.w	_EclEntryAfterStep(a4),-(sp)
 	jsr	_RunEcl(pc)
-	tst.b	_DAT_74e19(a4)
+	tst.b	_EclNewProgram(a4)
 	addq.w	#2,sp
 	beq.w	_LAB_303f0
-	jsr	_FUN_30118
+	jsr	_EnterArea
 _LAB_303f0:
 	tst.b	_DAT_75b43(a4)
 	bne.w	_LAB_303fe
@@ -336,7 +336,7 @@ _LAB_3040e:
 	addq.w	#4,sp
 	bra.w	_LAB_3040e
 _LAB_30426:
-	jsr	_FUN_2ddc8
+	jsr	_IsLoadGameRequested
 	tst.b	d0
 	beq.w	_LAB_30432
 	jsr	_ALV_7044a(a4)                     ; far call -> _LoadGameFromWhere

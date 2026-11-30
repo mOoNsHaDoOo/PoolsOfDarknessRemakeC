@@ -20,7 +20,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellFireShield   [$429e8]
-; called from: _FUN_44d32
+; called from: _InitSpellHandlers
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellFireShield:

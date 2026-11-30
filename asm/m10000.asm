@@ -5,8 +5,8 @@
 	include	"pod.i"
 
 	xdef	_StartupCode
-	xdef	_FUN_10008
-	xdef	_FUN_10010
+	xdef	_SetPartyOrderMoving
+	xdef	_IsPartyOrderMoving
 	xdef	_LAB_10484
 	xdef	_LAB_104a4
 	xdef	_LAB_104bb
@@ -15,12 +15,12 @@
 	xref	_FUN_10006
 	xref	_PlayerMemorizeMinutes
 	xref	_CancelPendingMemorize
-	xref	_FUN_10198
-	xref	_FUN_10232
+	xref	_CancelPendingScribe
+	xref	_CancelPartyPendingScribes
 	xref	_SpellsLeftToMemorize
 	xref	_CanUseMagicHere
 	xref	_FUN_5a45c
-	xref	_DAT_74990
+	xref	_PartyOrderMoving
 
 	section	text,code
 
@@ -35,21 +35,21 @@ _StartupCode:
 ; _FUN_10006 [$10006-$10008] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_10008   [$10008]
+; _SetPartyOrderMoving   [$10008]
 ; called from: $70008, _InitGame, _PartyOrderMenu
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_10008:
-	move.b	5(sp),_DAT_74990(a4)
+_SetPartyOrderMoving:
+	move.b	5(sp),_PartyOrderMoving(a4)
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_10010   [$10010]
-; called from: $7000e, _FUN_387da, _PartyOrderMenu
+; _IsPartyOrderMoving   [$10010]
+; called from: $7000e, _PartyListClickCurrent, _PartyOrderMenu
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_10010:
-	move.b	_DAT_74990(a4),d0
+_IsPartyOrderMoving:
+	move.b	_PartyOrderMoving(a4),d0
 	ext.w	d0
 	rts
 
@@ -57,9 +57,9 @@ _FUN_10010:
 
 ; _CancelPendingMemorize [$10158-$10198] is implemented in C (src/)
 
-; _FUN_10198 [$10198-$10232] is implemented in C (src/)
+; _CancelPendingScribe [$10198-$10232] is implemented in C (src/)
 
-; _FUN_10232 [$10232-$10250] is implemented in C (src/)
+; _CancelPartyPendingScribes [$10232-$10250] is implemented in C (src/)
 
 ; _SpellsLeftToMemorize [$10250-$103be] is implemented in C (src/)
 

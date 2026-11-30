@@ -7,20 +7,20 @@
 	xdef	_RollAbilityScores
 	xdef	_RollStartingAge
 	xdef	_UpdateClassGadgets
-	xdef	_FUN_1f38c
-	xdef	_FUN_1f3c4
+	xdef	_LawChaosGadgetClick
+	xdef	_ClassGadgetClick
 	xdef	_DrawCreationLabels
-	xref	_FUN_1c7e4
+	xref	_SetModifyingNewCharacter
 	xref	_ApplyAbilityLimits
-	xref	_FUN_1e6c4
+	xref	_AskRollScoresChoice
 	xref	_InitNewCharacterClass
 	xref	_FUN_1efec
-	xref	_FUN_1eff4
+	xref	_SetAlignmentFromAxes
 	xref	_FixAlignmentForClass
 	xref	_UpdateAlignmentGadgets
-	xref	_FUN_1f23a
-	xref	_FUN_1f3ac
-	xref	_FUN_1f3b2
+	xref	_DefaultAlignmentAxes
+	xref	_GoodEvilGadgetClick
+	xref	_SexGadgetClick
 	xref	_ALV_70126
 	xref	_ALV_701ec
 	xref	_ALV_7036c
@@ -50,7 +50,7 @@
 	xref	_DAT_749ba
 	xref	_DAT_749bc
 	xref	_DAT_749be
-	xref	_DAT_749c0
+	xref	_ModifyingNewCharacter
 	xref	_DAT_757a2
 	xref	_CurrentPlayer
 	xref	_GameVars
@@ -331,7 +331,7 @@ _LAB_1e9e4:
 	movea.l	_GameVars(a4),a0
 	move.b	#$ff,48(a0)
 	clr.b	_DAT_76e8a(a4)
-	move.b	#1,_DAT_749c0(a4)
+	move.b	#1,_ModifyingNewCharacter(a4)
 	move.b	_DAT_76e8b(a4),-43(a5)
 	clr.b	_DAT_76e8b(a4)
 	lea	10(sp),sp
@@ -342,7 +342,7 @@ _LAB_1ea3e:
 	move.b	-43(a5),_DAT_76e8b(a4)
 	movea.l	_GameVars(a4),a0
 	move.b	-1(a5),48(a0)
-	clr.b	_DAT_749c0(a4)
+	clr.b	_ModifyingNewCharacter(a4)
 	moveq	#0,d7
 	clr.b	-42(a5)
 	moveq	#0,d2
@@ -713,14 +713,14 @@ _LAB_1ee78:
 	jsr	_RollAbilityScores(pc)
 	addq.w	#4,sp
 _LAB_1ee88:
-	jsr	_FUN_1e6c4
+	jsr	_AskRollScoresChoice
 	cmpi.w	#2,_DAT_76e88(a4)
 	bne.w	_LAB_1eeac
 	move.w	#1,-(sp)
-	jsr	_FUN_1c7e4
+	jsr	_SetModifyingNewCharacter
 	jsr	_ALV_70528(a4)                     ; far call -> _ModifyCharacter
 	clr.w	-(sp)
-	jsr	_FUN_1c7e4
+	jsr	_SetModifyingNewCharacter
 	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	addq.w	#4,sp
 _LAB_1eeac:
@@ -728,7 +728,7 @@ _LAB_1eeac:
 	bne.w	_LAB_1eec0
 	move.l	a2,-(sp)
 	jsr	_RollAbilityScores(pc)
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
+	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
 	addq.w	#4,sp
 _LAB_1eec0:
 	cmpi.w	#3,_DAT_76e88(a4)
@@ -768,13 +768,13 @@ _LAB_1eefe:
 
 ; _FUN_1efec [$1efec-$1eff4] is implemented in C (src/)
 
-; _FUN_1eff4 [$1eff4-$1f016] is implemented in C (src/)
+; _SetAlignmentFromAxes [$1eff4-$1f016] is implemented in C (src/)
 
 ; _FixAlignmentForClass [$1f016-$1f160] is implemented in C (src/)
 
 ; _UpdateAlignmentGadgets [$1f160-$1f23a] is implemented in C (src/)
 
-; _FUN_1f23a [$1f23a-$1f294] is implemented in C (src/)
+; _DefaultAlignmentAxes [$1f23a-$1f294] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _UpdateClassGadgets   [$1f294]
@@ -882,31 +882,31 @@ _LAB_1f382:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_1f38c   [$1f38c]
+; _LawChaosGadgetClick   [$1f38c]
 ; called from: _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1f38c:
+_LawChaosGadgetClick:
 	jsr	_UpdateAlignmentGadgets
 	jsr	_FixAlignmentForClass
 	move.w	_DAT_749ba(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$20,-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	jsr	_FUN_1eff4
+	jsr	_SetAlignmentFromAxes
 	addq.w	#6,sp
 	rts
 
-; _FUN_1f3ac [$1f3ac-$1f3b2] is implemented in C (src/)
+; _GoodEvilGadgetClick [$1f3ac-$1f3b2] is implemented in C (src/)
 
-; _FUN_1f3b2 [$1f3b2-$1f3c4] is implemented in C (src/)
+; _SexGadgetClick [$1f3b2-$1f3c4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1f3c4   [$1f3c4]
+; _ClassGadgetClick   [$1f3c4]
 ; called from: _PickRaceClassScreen
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1f3c4:
+_ClassGadgetClick:
 	move.w	_DAT_749b6(a4),d0
 	addi.w	#$ffff,d0
 	movea.l	_NewCharacter(a4),a0
@@ -1109,7 +1109,7 @@ _LAB_1f5fa:
 	move.w	d0,_DAT_749bc(a4)
 	bra.w	_LAB_1f616
 _LAB_1f612:
-	jsr	_FUN_1f23a
+	jsr	_DefaultAlignmentAxes
 _LAB_1f616:
 	jsr	_UpdateAlignmentGadgets
 	move.w	_DAT_749bc(a4),-(sp)

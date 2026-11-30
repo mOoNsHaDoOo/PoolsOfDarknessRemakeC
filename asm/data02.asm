@@ -48,44 +48,44 @@
 	xdef	_ALV_70426
 	xdef	_ALV_7042c
 	xdef	_ALV_70432
-	xref	_FUN_2b982
-	xref	_FUN_2b99a
+	xref	_ClearLoadedMonsters
+	xref	_LoadMissileFrameForDir
 	xref	_PercentChance
 	xref	_FreePicture
 	xref	_SetPictureGroup
 	xref	_LoadPicture
 	xref	_LoadFrameLibrary
-	xref	_FUN_2c418
-	xref	_FUN_2c42e
-	xref	_FUN_2c462
-	xref	_FUN_2c4a8
-	xref	_FUN_2c4c6
-	xref	_FUN_2c4f8
+	xref	_PictureFrameCount
+	xref	_DrawFrameFrontAtCell
+	xref	_DrawFrameFrontAt
+	xref	_MirrorPictureFrame
+	xref	_DrawPictureAtCell
+	xref	_DrawPictureFrameAtCell
 	xref	_DrawOnFrontScreen
 	xref	_SetDrawMode
 	xref	_SetCurrentPicture
 	xref	_UpdateScreen
-	xref	_FUN_2c7e4
+	xref	_TranslatePictureColours
 	xref	_CopyGlibEntry
-	xref	_FUN_2c900
+	xref	_FillHalfCellRect
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
 	xref	_FUN_2cad0
 	xref	_FUN_2cad4
 	xref	_FUN_2cad6
-	xref	_FUN_2cad8
+	xref	_LastInputAccepted
 	xref	_PrintAt
 	xref	_PrintTextBox
-	xref	_FUN_2d0e4
+	xref	_PrintSpacesAt
 	xref	_InputTextLine
 	xref	_ShowMessageLine
-	xref	_FUN_2d49e
+	xref	_ShowMessageAndWait
 	xref	_WaitShort
 	xref	_WaitGameSpeed
-	xref	_FUN_2d524
+	xref	_GetTimeoutClock
 	xref	_ClearTextArea
 	xref	_PadLeft
-	xref	_FUN_2ddc0
+	xref	_SetLoadGameRequested
 	xref	_AdventureLoop
 	xref	_PlayTitleIntro
 	xref	_ShowCharacterSheet
@@ -95,14 +95,14 @@
 	xref	_CharacterViewMenu
 	xref	_DropItemToVault
 	xref	_ToggleReadyItem
-	xref	_FUN_32616
+	xref	_CountPartyContainerItems
 	xref	_JoinItems
 	xref	_ChooseCoinType
 	xref	_CannotCarry
 	xref	_CyclePartyMember
 	xref	_ChooseSpell
-	xref	_FUN_34060
-	xref	_FUN_3406a
+	xref	_ResetDoubleClickTimer
+	xref	_IsDoubleClick
 	xref	_AdjustLevelHitPoints
 	xref	_ListCharacterFiles
 	xref	_LoadCharacterIcon
@@ -111,9 +111,9 @@
 
 	section	__MERGED,data
 _ALV_702d0:
-	jmp	_FUN_2b982
+	jmp	_ClearLoadedMonsters
 _ALV_702d6:
-	jmp	_FUN_2b99a
+	jmp	_LoadMissileFrameForDir
 _ALV_702dc:
 	jmp	_PercentChance
 _ALV_702e2:
@@ -125,17 +125,17 @@ _ALV_702ee:
 _ALV_702f4:
 	jmp	_LoadFrameLibrary
 _ALV_702fa:
-	jmp	_FUN_2c418
+	jmp	_PictureFrameCount
 _ALV_70300:
-	jmp	_FUN_2c42e
+	jmp	_DrawFrameFrontAtCell
 _ALV_70306:
-	jmp	_FUN_2c462
+	jmp	_DrawFrameFrontAt
 _ALV_7030c:
-	jmp	_FUN_2c4a8
+	jmp	_MirrorPictureFrame
 _ALV_70312:
-	jmp	_FUN_2c4c6
+	jmp	_DrawPictureAtCell
 _ALV_70318:
-	jmp	_FUN_2c4f8
+	jmp	_DrawPictureFrameAtCell
 _ALV_7031e:
 	jmp	_DrawOnFrontScreen
 _ALV_70324:
@@ -145,11 +145,11 @@ _ALV_7032a:
 _ALV_70330:
 	jmp	_UpdateScreen
 _ALV_70336:
-	jmp	_FUN_2c7e4
+	jmp	_TranslatePictureColours
 _ALV_7033c:
 	jmp	_CopyGlibEntry
 _ALV_70342:
-	jmp	_FUN_2c900
+	jmp	_FillHalfCellRect
 _ALV_70348:
 	jmp	_SaveScreenArea
 _ALV_7034e:
@@ -161,31 +161,31 @@ _ALV_7035a:
 _ALV_70360:
 	jmp	_FUN_2cad6
 _ALV_70366:
-	jmp	_FUN_2cad8
+	jmp	_LastInputAccepted
 _ALV_7036c:
 	jmp	_PrintAt
 _ALV_70372:
 	jmp	_PrintTextBox
 _ALV_70378:
-	jmp	_FUN_2d0e4
+	jmp	_PrintSpacesAt
 _ALV_7037e:
 	jmp	_InputTextLine
 _ALV_70384:
 	jmp	_ShowMessageLine
 _ALV_7038a:
-	jmp	_FUN_2d49e
+	jmp	_ShowMessageAndWait
 _ALV_70390:
 	jmp	_WaitShort
 _ALV_70396:
 	jmp	_WaitGameSpeed
 _ALV_7039c:
-	jmp	_FUN_2d524
+	jmp	_GetTimeoutClock
 _ALV_703a2:
 	jmp	_ClearTextArea
 _ALV_703a8:
 	jmp	_PadLeft
 _ALV_703ae:
-	jmp	_FUN_2ddc0
+	jmp	_SetLoadGameRequested
 _ALV_703b4:
 	jmp	_AdventureLoop
 _ALV_703ba:
@@ -205,7 +205,7 @@ _ALV_703de:
 _ALV_703e4:
 	jmp	_ToggleReadyItem
 _ALV_703ea:
-	jmp	_FUN_32616
+	jmp	_CountPartyContainerItems
 _ALV_703f0:
 	jmp	_JoinItems
 _ALV_703f6:
@@ -217,9 +217,9 @@ _ALV_70402:
 _ALV_70408:
 	jmp	_ChooseSpell
 _ALV_7040e:
-	jmp	_FUN_34060
+	jmp	_ResetDoubleClickTimer
 _ALV_70414:
-	jmp	_FUN_3406a
+	jmp	_IsDoubleClick
 _ALV_7041a:
 	jmp	_AdjustLevelHitPoints
 _ALV_70420:

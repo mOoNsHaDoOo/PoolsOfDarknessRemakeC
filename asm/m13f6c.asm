@@ -23,7 +23,7 @@
 	xref	_DAT_75cf3
 	xref	_DAT_75e21
 	xref	_DAT_75e22
-	xref	_DAT_75e23
+	xref	_DemoMode
 	xref	_Combatants
 
 	section	text,code
@@ -60,7 +60,7 @@ _LAB_141c0:
 	move.w	#1,-(sp)
 	clr.w	-(sp)
 	move.l	-4(a5),-(sp)
-	jsr	_ALV_7010e(a4)                     ; far call -> _FUN_22822
+	jsr	_ALV_7010e(a4)                     ; far call -> _CheckCombatantInCloud
 	movea.l	-4(a5),a0
 	cmpi.b	#5,94(a0)
 	lea	14(sp),sp
@@ -117,7 +117,7 @@ _LAB_14280:
 	bls.w	_LAB_142a4
 	tst.b	_DAT_75cf3(a4)
 	bne.w	_LAB_142a4
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	bne.w	_LAB_142a4
 	clr.w	-(sp)
 	move.l	_DAT_734c6(a4),-(sp)

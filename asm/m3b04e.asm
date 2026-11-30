@@ -5,10 +5,10 @@
 	include	"pod.i"
 
 	xdef	_ModifyCharacter
-	xref	_FUN_390a2
+	xref	_ModifyMenuChoice
 	xref	_SelectModifyField
-	xref	_FUN_39e18
-	xref	_FUN_39e20
+	xref	_SetModifyFieldClicked
+	xref	_ModifyFieldClicked
 	xref	_ModifyStrength
 	xref	_ModifyIntelligence
 	xref	_ModifyWisdom
@@ -57,7 +57,7 @@ _ModifyCharacter:
 	cmpi.l	#$7a120,68(a0)
 	beq.w	_LAB_3b1d8
 	move.w	#3,-(sp)
-	jsr	_ALV_705ca(a4)                     ; far call -> _FUN_3d524
+	jsr	_ALV_705ca(a4)                     ; far call -> _GetProgramArg
 	cmpi.l	#_LAB_3b382,d0
 	addq.w	#2,sp
 	beq.w	_LAB_3b1d8
@@ -101,7 +101,7 @@ _LAB_3b1fc:
 	pea	_DAT_77af6(a4)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	clr.b	_DAT_74f91(a4)
-	jsr	_ALV_70048(a4)                     ; far call -> _FUN_1c7ec
+	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	addq.w	#8,sp
 	bne.w	_LAB_3b244
@@ -127,16 +127,16 @@ _LAB_3b26a:
 	cmpi.b	#6,_DAT_72368(a4)
 	beq.w	_LAB_3b2c2
 	clr.w	-(sp)
-	jsr	_FUN_39e18
+	jsr	_SetModifyFieldClicked
 	move.w	#5,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	pea	_LAB_3b397(pc)
 	pea	_LAB_3b38f(pc)
-	jsr	_FUN_390a2
+	jsr	_ModifyMenuChoice
 	move.b	d0,d2
-	jsr	_FUN_39e20
+	jsr	_ModifyFieldClicked
 	tst.b	d0
 	lea	16(sp),sp
 	beq.w	_LAB_3b2c2
@@ -151,7 +151,7 @@ _LAB_3b26a:
 	jsr	_SelectModifyField
 	addq.w	#6,sp
 _LAB_3b2c2:
-	jsr	_FUN_39e20
+	jsr	_ModifyFieldClicked
 	tst.b	d0
 	bne.w	_LAB_3b35e
 	moveq	#0,d0
@@ -230,7 +230,7 @@ _LAB_3b35c:
 	bra.w	_LAB_3b366
 _LAB_3b35e:
 	clr.w	-(sp)
-	jsr	_FUN_39e18
+	jsr	_SetModifyFieldClicked
 	addq.w	#2,sp
 _LAB_3b366:
 	jsr	_ALV_703cc(a4)                     ; far call -> _ShowCombatStats

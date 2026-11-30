@@ -20,7 +20,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * AddItemSpells   [$45728, original module m45728]
- * called from: BuildSpellList, CollectItemSpells, FUN_45842
+ * called from: BuildSpellList, CollectItemSpells, GatherItemSpells
  */
 void AddItemSpells(WORD p1,WORD p2)
 
@@ -54,10 +54,10 @@ void AddItemSpells(WORD p1,WORD p2)
 }
 
 /*
- * FUN_45842   [$45842, original module m45728]
+ * GatherItemSpells   [$45842, original module m45728]
  * called from: BuildSpellList
  */
-void FUN_45842(WORD p1)
+void GatherItemSpells(WORD p1)
 
 {
   WORD iVar1;
@@ -194,7 +194,7 @@ BYTE BuildSpellList(WORD p1)
       bVar1 = false;
       break;
     case 0xe:
-      FUN_45842(0);
+      GatherItemSpells(0);
       bVar1 = false;
     }
   }

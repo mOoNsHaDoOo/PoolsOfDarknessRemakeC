@@ -8,12 +8,12 @@
 	xdef	_ListBoxCount
 	xdef	_ListBoxScrollTo
 	xdef	_ListBoxKeys
-	xref	_FUN_33fc6
-	xref	_FUN_34060
-	xref	_FUN_3406a
+	xref	_PickCharacterMenu
+	xref	_ResetDoubleClickTimer
+	xref	_IsDoubleClick
 	xref	_AdjustLevelHitPoints
 	xref	_ConHpAdjustment
-	xref	_FUN_34a28
+	xref	_ListBoxPageScroll
 	xref	_ListBoxClick
 	xref	_ListBoxScrollBar
 	xref	_ListBoxInit
@@ -36,11 +36,11 @@
 
 	section	text,code
 
-; _FUN_33fc6 [$33fc6-$34060] is implemented in C (src/)
+; _PickCharacterMenu [$33fc6-$34060] is implemented in C (src/)
 
-; _FUN_34060 [$34060-$3406a] is implemented in C (src/)
+; _ResetDoubleClickTimer [$34060-$3406a] is implemented in C (src/)
 
-; _FUN_3406a [$3406a-$34096] is implemented in C (src/)
+; _IsDoubleClick [$3406a-$34096] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _MaxPossibleHitPoints   [$34096]
@@ -362,7 +362,7 @@ _LAB_345e2:
 
 ;----------------------------------------------------------------------
 ; _ListBoxScrollTo   [$345ec]
-; called from: _FUN_34a28, _ListBoxInit, _ListBoxScrollBar, _ListBoxSelect
+; called from: _ListBoxInit, _ListBoxPageScroll, _ListBoxScrollBar, _ListBoxSelect
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) byte, 10(sp) ptr
 ;----------------------------------------------------------------------
 _ListBoxScrollTo:
@@ -766,7 +766,7 @@ _LAB_34a22:
 _LAB_34a25:
 	dc.b	$25,$73,$00
 
-; _FUN_34a28 [$34a28-$34a82] is implemented in C (src/)
+; _ListBoxPageScroll [$34a28-$34a82] is implemented in C (src/)
 
 ; _ListBoxClick [$34a82-$34b54] is implemented in C (src/)
 
@@ -789,7 +789,7 @@ _LAB_34b66:
 	move.w	d0,d2
 	cmpi.w	#$13,d2
 	bne.w	_LAB_34b80
-	jsr	_ALV_7064e(a4)                     ; far call -> _FUN_3fd10
+	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
 	bra.w	_LAB_34b82
 _LAB_34b80:
 	move.w	d2,d4
@@ -799,7 +799,7 @@ _LAB_34b84:
 	move.w	d4,d0
 	bra.w	_LAB_34c4e
 _LAB_34b8a:
-	jsr	_ALV_7064e(a4)                     ; far call -> _FUN_3fd10
+	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
 	moveq	#0,d0
 _LAB_34b90:
 	movem.l	(sp)+,d2-d5/a2

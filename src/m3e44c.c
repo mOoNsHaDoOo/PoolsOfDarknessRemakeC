@@ -33,8 +33,8 @@ void TakeItemsMenu(UBYTE *p1,UBYTE *p2,LONG p3,LONG p4)
     PrintItemName(0,0,p3_00,0,0,0,0);
   }
   MenuInitEntries(1);
-  cVar1 = ListMenu(DAT_734ce,(LONG)DAT_7357e,1,1,0x26,0x16,p7->name,1,0,&local_5,
-                   (UBYTE *)p4,(UBYTE *)p3);
+  cVar1 = ListMenu(DAT_734ce,(LONG)DAT_7357e,1,1,0x26,0x16,(Player *)p7,1,0,
+                   &local_5,(UBYTE *)p4,(UBYTE *)p3);
   *p1 = cVar1;
   *(ULONG *)p2 = *(ULONG *)p3;
   return;
@@ -67,12 +67,12 @@ void PickUpItems(void)
       if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
         if (GameMode == '\n') {
           if (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x22) == 0x49) {
-            sVar2 = FUN_4da58();
-            FUN_4da50(sVar2 - (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x2e) + 1));
+            sVar2 = VaultItemCount();
+            SetVaultItemCount(sVar2 - (*(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 12))->readied + 0x2e) + 1));
           }
           else {
-            sVar2 = FUN_4da58();
-            FUN_4da50(sVar2 + -1);
+            sVar2 = VaultItemCount();
+            SetVaultItemCount(sVar2 + -1);
           }
         }
         if ((Player *)pIVar3 == (*(Player * *)((UBYTE *)frame_ + 12))) {

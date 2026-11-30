@@ -12,7 +12,7 @@ extern __far BYTE LAB_42630[];
 
 /*
  * SpellSlayLiving   [$42584, original module m42584]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellSlayLiving(void)
 

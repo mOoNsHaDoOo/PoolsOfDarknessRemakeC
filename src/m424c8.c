@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_75b10;
 extern volatile UBYTE DAT_76c53;
+extern volatile UBYTE EffectAddSuppressed;
 extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_424fc;
 
 /*
  * SpellFlameStrike   [$424c8, original module m424c8]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellFlameStrike(void)
 
@@ -32,7 +32,7 @@ void SpellFlameStrike(void)
 
 /*
  * SpellRaiseDead   [$424fe, original module m424c8]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellRaiseDead(void)
 
@@ -42,9 +42,9 @@ void SpellRaiseDead(void)
   p1 = FirstSpellTarget;
   if ((((FirstSpellTarget->status == 6) || (FirstSpellTarget->status == 1)) &&
       (FirstSpellTarget->ability[AB_CON].base != 0)) && (FirstSpellTarget->race != 0)) {
-    DAT_75b10 = 1;
+    EffectAddSuppressed = 1;
     RemoveEffect(FirstSpellTarget,EF_POISONED,(Player *)0x0);
-    DAT_75b10 = 0;
+    EffectAddSuppressed = 0;
     p1->status = 0;
     p1->active = 1;
     p1->ability[AB_CON].base = p1->ability[AB_CON].base - 1;

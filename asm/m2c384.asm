@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2c384
+	xdef	_CreateEmptyPicture
 	xref	_FreePicture
 	xref	_ALV_7097e
 	xref	_ALV_70984
@@ -13,11 +13,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_2c384   [$2c384]
+; _CreateEmptyPicture   [$2c384]
 ; called from: _InitGame
 ; stack parameters: 4(sp) ptr, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_2c384:
+_CreateEmptyPicture:
 	movem.l	d2-d3/a2,-(sp)
 	movea.l	16(sp),a2
 	move.w	20(sp),d3

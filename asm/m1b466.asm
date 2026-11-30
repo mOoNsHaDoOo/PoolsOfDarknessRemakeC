@@ -9,10 +9,10 @@
 	xref	_StepAimCursor
 	xref	_AiSpellWorth
 	xref	_AiSpellTargetScore
-	xref	_FUN_1bf74
+	xref	_PaladinLeadershipRoll
 	xref	_SetCombatControl
 	xref	_AnimateRay
-	xref	_FUN_1c0fc
+	xref	_AiPickRayTarget
 	xref	_MonsterRayAttack
 	xref	_ALV_7025e
 	xref	_ALV_702dc
@@ -662,13 +662,13 @@ _LAB_1bf66:
 	unlk	a5
 	rts
 
-; _FUN_1bf74 [$1bf74-$1bffc] is implemented in C (src/)
+; _PaladinLeadershipRoll [$1bf74-$1bffc] is implemented in C (src/)
 
 ; _SetCombatControl [$1bffc-$1c09e] is implemented in C (src/)
 
 ; _AnimateRay [$1c09e-$1c0fc] is implemented in C (src/)
 
-; _FUN_1c0fc [$1c0fc-$1c188] is implemented in C (src/)
+; _AiPickRayTarget [$1c0fc-$1c188] is implemented in C (src/)
 
 ; _MonsterRayAttack [$1c188-$1c450] is implemented in C (src/)
 

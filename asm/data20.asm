@@ -16,7 +16,7 @@
 	xdef	_DAT_775a4
 	xdef	_DAT_775a6
 	xdef	_EffectHandlers
-	xdef	_DAT_77702
+	xdef	_IncomingEffect
 	xdef	_DAT_77703
 	xdef	_DAT_77704
 	xdef	_DAT_77708
@@ -150,7 +150,7 @@ _DAT_775a6:
 	ds.b	346
 _EffectHandlers:
 	ds.b	2
-_DAT_77702:
+_IncomingEffect:
 	ds.b	1
 _DAT_77703:
 	ds.b	1

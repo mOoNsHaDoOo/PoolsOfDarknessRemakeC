@@ -48,7 +48,7 @@ void ScribeMenu(void)
       cVar4 = ChooseSpell(6,9,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       bVar11 = cVar4 != '\0';
       if (!bVar11) {
-        FUN_10198(CurrentPlayer);
+        CancelPendingScribe(CurrentPlayer);
       }
     }
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
@@ -149,7 +149,7 @@ void ScribeMenu(void)
       (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
       cVar4 = ChooseSpell(6,9,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));
       if (cVar4 == '\0') {
-        FUN_10198(CurrentPlayer);
+        CancelPendingScribe(CurrentPlayer);
       }
     }
     if (bVar3) {

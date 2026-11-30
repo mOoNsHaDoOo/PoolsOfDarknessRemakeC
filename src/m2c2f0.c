@@ -33,7 +33,7 @@ void LoadFrameLibrary(WORD p1,UBYTE *p2,WORD p3,WORD p4)
     DAT_74d84 = p4;
     DAT_74d82 = (BYTE)p1 + -0x30;
     DAT_74d7c = 0;
-    LoadFromDisk((WORD)(BYTE)p1,auStack_a2,0,FUN_2c020);
+    LoadFromDisk((WORD)(BYTE)p1,auStack_a2,0,ReadPictureBlock);
   }
   return;
 }

@@ -12,7 +12,7 @@ extern volatile LONG DAT_755e4;
 
 /*
  * StartMusicTask   [$54cd2, original module m54cd2]
- * called from: FUN_3fcf4, OpenTimer
+ * called from: OpenTimer, UnloadMusicModule
  */
 void StartMusicTask(void)
 

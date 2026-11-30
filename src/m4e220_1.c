@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_75034;
-extern volatile WORD DAT_75036;
-extern volatile WORD DAT_75038;
+extern volatile WORD PrintColour;
+extern volatile WORD PrintX;
+extern volatile WORD PrintY;
 
 /*
- * FUN_4e538   [$4e538, original module m4e220_1]
+ * PrintFmtPutChar   [$4e538, original module m4e220_1]
  * called from: PrintFormatted
  */
-void FUN_4e538(WORD p1)
+void PrintFmtPutChar(WORD p1)
 
 {
   WORD sVar1;
   
-  sVar1 = PlotPixel(DAT_75038,DAT_75036,(WORD)(BYTE)p1,DAT_75034);
-  DAT_75036 = sVar1 + DAT_75036;
+  sVar1 = PlotPixel(PrintY,PrintX,(WORD)(BYTE)p1,PrintColour);
+  PrintX = sVar1 + PrintX;
   return;
 }

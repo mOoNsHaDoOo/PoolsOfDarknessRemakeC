@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_15970
-	xdef	_FUN_15ad0
+	xdef	_TryPlaceCombatant
+	xdef	_PlaceCombatantInSpiral
 	xdef	_PlaceCombatants
 	xdef	_LAB_16618
-	xref	_FUN_14994
+	xref	_CombatWallBetween
 	xref	_InitCombatants
-	xref	_FUN_15944
-	xref	_FUN_15fd8
+	xref	_OutsideDeployGrid
+	xref	_SetupDeployGroups
 	xref	_StartCombat
 	xref	_ALV_70264
 	xref	_ALV_702b8
@@ -62,14 +62,14 @@
 
 ; _InitCombatants [$1586c-$15944] is implemented in C (src/)
 
-; _FUN_15944 [$15944-$15970] is implemented in C (src/)
+; _OutsideDeployGrid [$15944-$15970] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_15970   [$15970]
-; called from: _FUN_15ad0
+; _TryPlaceCombatant   [$15970]
+; called from: _PlaceCombatantInSpiral
 ; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
 ;----------------------------------------------------------------------
-_FUN_15970:
+_TryPlaceCombatant:
 	link.w	a5,#$fffc
 	movem.l	d2-d6,-(sp)
 	move.b	9(a5),d4
@@ -207,11 +207,11 @@ _LAB_15aca:
 	bra.w	_LAB_159d2
 
 ;----------------------------------------------------------------------
-; _FUN_15ad0   [$15ad0]
+; _PlaceCombatantInSpiral   [$15ad0]
 ; called from: _PlaceCombatants
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_15ad0:
+_PlaceCombatantInSpiral:
 	link.w	a5,#$ffee
 	movem.l	d2-d7,-(sp)
 	move.b	#1,-2(a5)
@@ -445,7 +445,7 @@ _LAB_15d46:
 	move.b	-17(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_15944
+	jsr	_OutsideDeployGrid
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_15da0
@@ -519,7 +519,7 @@ _LAB_15e00:
 	move.b	d7,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_14994
+	jsr	_CombatWallBetween
 	cmpi.b	#1,d0
 	addq.w	#6,sp
 	beq.w	_LAB_15e52
@@ -545,7 +545,7 @@ _LAB_15e6c:
 	move.b	-17(a5),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_15944
+	jsr	_OutsideDeployGrid
 	tst.b	d0
 	addq.w	#4,sp
 	beq.w	_LAB_15f6a
@@ -591,7 +591,7 @@ _LAB_15e96:
 	move.b	d7,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_FUN_14994
+	jsr	_CombatWallBetween
 	cmpi.b	#1,d0
 	addq.w	#6,sp
 	beq.w	_LAB_15f5a
@@ -643,7 +643,7 @@ _LAB_15f6a:
 	moveq	#0,d0
 	move.b	9(a5),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_15970(pc)
+	jsr	_TryPlaceCombatant(pc)
 	move.b	d0,-1(a5)
 	lea	12(sp),sp
 _LAB_15faa:
@@ -665,7 +665,7 @@ _LAB_15fca:
 	unlk	a5
 	rts
 
-; _FUN_15fd8 [$15fd8-$16196] is implemented in C (src/)
+; _SetupDeployGroups [$15fd8-$16196] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PlaceCombatants   [$16196]
@@ -744,7 +744,7 @@ _LAB_16240:
 	ext.l	d0
 	divs.w	d1,d0
 	move.b	d0,_DAT_76411(a4)
-	jsr	_FUN_15fd8
+	jsr	_SetupDeployGroups
 	move.b	#1,_DAT_76418(a4)
 	move.b	#1,_CombatantCount(a4)
 	movea.l	_PartyList(a4),a3
@@ -805,7 +805,7 @@ _LAB_162e6:
 	add.b	d0,d0
 	move.b	d0,_PartyFacing(a4)
 _LAB_16314:
-	jsr	_FUN_15fd8
+	jsr	_SetupDeployGroups
 _LAB_16318:
 	move.b	_PartyFacing(a4),d2
 	cmpi.b	#1,95(a2)
@@ -828,7 +828,7 @@ _LAB_16334:
 	moveq	#0,d0
 	move.b	_DAT_76418(a4),d0
 	move.w	d0,-(sp)
-	jsr	_FUN_15ad0(pc)
+	jsr	_PlaceCombatantInSpiral(pc)
 	move.b	d0,d4
 	tst.b	d4
 	addq.w	#2,sp
@@ -875,7 +875,7 @@ _LAB_16334:
 	move.b	_DAT_76416(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_ALV_70768(a4)                     ; far call -> _FUN_49d3a
+	jsr	_ALV_70768(a4)                     ; far call -> _CombatCellWithOverlays
 	moveq	#0,d1
 	move.b	_DAT_768fe(a4),d1
 	muls.w	#$a,d1

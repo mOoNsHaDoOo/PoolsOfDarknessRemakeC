@@ -18,7 +18,7 @@ void SlowPoisonEffect(Player *p1,UBYTE *p2)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_23fd0(p1,0x1a,(UWORD)(UBYTE)p2[4],10);
+  cVar1 = AddEffectUnlessSuppressed(p1,0x1a,(UWORD)(UBYTE)p2[4],10);
   if ((cVar1 != '\0') && (1 < p1->hp)) {
     DamageType = 0;
     DamagePlayer(p1,1,0,0);

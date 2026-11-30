@@ -115,7 +115,7 @@ _LAB_358ba:
 	cmpi.b	#$49,46(a2)
 	bne.w	_LAB_359f6
 	movea.l	a2,a3
-	jsr	_ALV_703ea(a4)                     ; far call -> _FUN_32616
+	jsr	_ALV_703ea(a4)                     ; far call -> _CountPartyContainerItems
 	moveq	#0,d1
 	move.b	58(a2),d1
 	add.w	d1,d0

@@ -16,11 +16,11 @@ extern volatile UBYTE DAT_76eee;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_76f2e;
 extern volatile UBYTE DAT_76f2f;
-extern volatile WORD DAT_772ca;
-extern volatile WORD DAT_772cc;
 extern volatile UBYTE DAT_77ab7;
 extern volatile UBYTE DAT_77ab8;
 extern volatile UBYTE DAT_77ab9;
+extern volatile WORD EclEntryAfterCamp;
+extern volatile WORD EclEntryCamp;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2fa58[];
 extern __far BYTE LAB_2fa5e[];
@@ -144,11 +144,11 @@ void EclCampMenu(void)
   BYTE local_5;
   
   local_5 = '\0';
-  RunEcl(DAT_772ca);
+  RunEcl(EclEntryCamp);
   CampMenu(&local_5);
   if (local_5 != '\0') {
     RedrawScreen();
-    RunEcl(DAT_772cc);
+    RunEcl(EclEntryAfterCamp);
   }
   DAT_76ea2 = 1;
   RedrawView();

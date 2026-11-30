@@ -21,9 +21,9 @@
 	xref	_DAT_7499a
 	xref	_DAT_749a0
 	xref	_DAT_749a1
-	xref	_DAT_749b2
+	xref	_IconEditorMode
 	xref	_CurrentPlayer
-	xref	_DAT_76e82
+	xref	_EditorCancelled
 
 	section	text,code
 
@@ -54,15 +54,15 @@ _EditCombatIcon:
 	move.l	_DAT_74996(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	clr.b	_DAT_76e82(a4)
+	clr.b	_EditorCancelled(a4)
 	clr.b	_DAT_74994(a4)
-	clr.b	_DAT_749b2(a4)
+	clr.b	_IconEditorMode(a4)
 	lea	22(sp),sp
 _LAB_1da08:
 	tst.b	_DAT_74994(a4)
 	bne.w	_LAB_1da42
 	moveq	#0,d0
-	move.b	_DAT_749b2(a4),d0
+	move.b	_IconEditorMode(a4),d0
 	bra.w	_LAB_1da32
 _LAB_1da16:
 	jsr	_IconEditorMain
@@ -75,7 +75,7 @@ _LAB_1da26:
 	jsr	_ChooseIconBody
 	bra.w	_LAB_1da40
 _LAB_1da2c:
-	clr.b	_DAT_749b2(a4)
+	clr.b	_IconEditorMode(a4)
 	bra.w	_LAB_1da40
 _LAB_1da32:
 	tst.w	d0
@@ -88,7 +88,7 @@ _LAB_1da32:
 _LAB_1da40:
 	bra.w	_LAB_1da08
 _LAB_1da42:
-	tst.b	_DAT_76e82(a4)
+	tst.b	_EditorCancelled(a4)
 	beq.w	_LAB_1da5c
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
@@ -100,7 +100,7 @@ _LAB_1da5c:
 	move.b	_DAT_749a1(a4),189(a0)
 	move.w	#1,-(sp)
 	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	tst.b	_DAT_76e82(a4)
+	tst.b	_EditorCancelled(a4)
 	addq.w	#2,sp
 	bne.w	_LAB_1da7a
 	moveq	#1,d0

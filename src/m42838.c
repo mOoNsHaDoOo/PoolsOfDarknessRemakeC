@@ -11,7 +11,7 @@ extern volatile BYTE DAT_76c51;
 
 /*
  * SpellTeleport   [$42838, original module m42838]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellTeleport(void)
 

@@ -76,8 +76,8 @@ BYTE WaitKeyTimeout(WORD p1)
   LONG lVar2;
   WORD sVar3;
   
-  FUN_489ce();
-  lVar1 = FUN_2d524();
+  FlushKeys();
+  lVar1 = GetTimeoutClock();
   lVar1 = lVar1 + (ULONG)(UWORD)(p1 * 0x50);
   sVar3 = 0x20;
 L_307f2:
@@ -85,13 +85,13 @@ L_307f2:
   if (cVar4 == '\0') goto code_r0x000307fa;
   goto L_30804;
 code_r0x000307fa:
-  lVar2 = FUN_2d524();
+  lVar2 = GetTimeoutClock();
   if (lVar1 <= lVar2) {
 L_30804:
     cVar4 = KeyPressed();
     if (cVar4 == '\0') {
 L_30832:
-      lVar2 = FUN_2d524();
+      lVar2 = GetTimeoutClock();
       if (lVar2 < lVar1) {
         cVar4 = (BYTE)sVar3;
       }
@@ -103,11 +103,11 @@ L_30832:
     }
     sVar3 = GetKey();
     if (sVar3 == 0x13) {
-      FUN_3fd10();
+      ToggleSound();
     }
     else {
       if (sVar3 != 0x14) goto L_30832;
-      FUN_3fd28();
+      ToggleMusic();
     }
   }
   goto L_307f2;
@@ -134,8 +134,8 @@ void ShowFullPicture(LONG p1,WORD p2,WORD p3,WORD p4)
     p4_00 = 0xf;
   }
   LoadPicture(((UBYTE *)((UBYTE *)frame_ + 4)),p2 & 0xff,3,p4_00,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
-  FUN_2c4f8(0,0,1,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
-  FUN_2c76c((WORD)(BYTE)p3,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  DrawPictureFrameAtCell(0,0,1,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
+  SetPicturePalette((WORD)(BYTE)p3,(*(UBYTE * *)((UBYTE *)frame_ + 0)));
   FreePicture((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 0)));
   return;
 }

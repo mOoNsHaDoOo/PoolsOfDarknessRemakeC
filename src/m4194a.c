@@ -10,7 +10,7 @@ extern __far BYTE LAB_41968[];
 
 /*
  * SpellBestowCurse   [$4194a, original module m4194a]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellBestowCurse(void)
 

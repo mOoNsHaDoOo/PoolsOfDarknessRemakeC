@@ -89,8 +89,8 @@
 	xdef	_LAB_3eebc
 	xdef	_LAB_3eec3
 	xdef	_LAB_3eecc
-	xref	_FUN_38192
-	xref	_FUN_3819a
+	xref	_SetTreasurePartyPick
+	xref	_TreasurePartyPicked
 	xref	_SharePooledMoney
 	xref	_TakeMenu
 	xref	_RemoveCombatMonsters
@@ -289,7 +289,7 @@ _LAB_3e902:
 	subq.w	#4,d0
 	beq.w	_LAB_3e8d8
 _LAB_3e912:
-	jsr	_FUN_3819a
+	jsr	_TreasurePartyPicked
 	tst.b	d0
 	bne.w	_LAB_3ea1a
 	moveq	#0,d0
@@ -390,7 +390,7 @@ _LAB_3ea18:
 	bra.w	_LAB_3ea22
 _LAB_3ea1a:
 	clr.w	-(sp)
-	jsr	_FUN_38192
+	jsr	_SetTreasurePartyPick
 	addq.w	#2,sp
 _LAB_3ea22:
 	tst.b	d6

@@ -42,7 +42,7 @@ BYTE GrowLastGroup(LONG p1)
 
 /*
  * DropLastGroup   [$5124e, original module m511f0]
- * called from: FUN_2c020, ReadGlibIntoGroup
+ * called from: ReadGlibIntoGroup, ReadPictureBlock
  */
 void DropLastGroup(void)
 
@@ -63,7 +63,7 @@ void DropLastGroup(void)
 
 /*
  * FreeResource   [$51294, original module m511f0]
- * called from: FUN_2c020, FreePicture, LoadDataFile, LoadFrame, QuitGame
+ * called from: FreePicture, LoadDataFile, LoadFrame, QuitGame, ReadPictureBlock
  */
 WORD FreeResource(WORD p1)
 
@@ -137,7 +137,7 @@ void LoadResourceFile(WORD p1,UBYTE *p2,WORD p3)
 
 /*
  * ResourceAddr   [$51420, original module m511f0]
- * called from: CopyGlibEntry, DrawResourcePicture, FUN_2c418, FUN_2c4a8, FUN_2c522, FUN_2c6f0, FUN_2c76c, FUN_2c7e4 ...
+ * called from: CopyGlibEntry, DrawPictureById, DrawResourcePicture, FadeToPicturePalette, FindPictureFrameId, GlibConvert, GlibDeleteItem, GlibInsertItem ...
  */
 LONG ResourceAddr(WORD p1)
 
@@ -208,13 +208,13 @@ void ResourceShift(WORD p1,LONG p2,LONG p3)
     }
     if (p3 < 0) {
       lVar2 = ResourceAddr(p1);
-      FUN_516d2((Player *)((lVar2 + p2) - p3),(Player *)(lVar2 + p2),p3 + (lVar1 - p2));
+      ResourceMoveBytes((Player *)((lVar2 + p2) - p3),(Player *)(lVar2 + p2),p3 + (lVar1 - p2));
     }
     ResizeResourceGroup(p1,p3);
     if (0 < p3) {
       lVar2 = ResourceAddr(p1);
-      FUN_516d2((Player *)(lVar2 + p2),
-                (Player *)((LONG)((Player *)(lVar2 + p2))->readied + p3 + -0xc),lVar1 - p2);
+      ResourceMoveBytes((Player *)(lVar2 + p2),
+                        (Player *)((LONG)((Player *)(lVar2 + p2))->readied + p3 + -0xc),lVar1 - p2);
     }
   }
   return;

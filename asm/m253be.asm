@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xref	_FUN_253be
-	xref	_FUN_25402
+	xref	_EffectHalveDamageKindLow
+	xref	_EffectHalveDamageKind80
 	xref	_IntellectDrain
 
 	section	text,code
 
-; _FUN_253be [$253be-$25402] is implemented in C (src/)
+; _EffectHalveDamageKindLow [$253be-$25402] is implemented in C (src/)
 
-; _FUN_25402 [$25402-$25442] is implemented in C (src/)
+; _EffectHalveDamageKind80 [$25402-$25442] is implemented in C (src/)
 
 ; _IntellectDrain [$25442-$254f6] is implemented in C (src/)
 _LAB_254f6:

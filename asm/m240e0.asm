@@ -10,7 +10,7 @@
 	xdef	_ResistFireEffect
 	xdef	_LAB_243f6
 	xref	_ImmuneElectricityEffect
-	xref	_FUN_2410e
+	xref	_EffectToHitPlus1Flag2Bit2
 	xref	_ProtFromEvilEffect
 	xref	_ProtFromGoodEffect
 	xref	_CharmedEffect
@@ -25,7 +25,7 @@
 	xref	_HitRollValue
 	xref	_DamageAmount
 	xref	_DAT_76ad3
-	xref	_DAT_77902
+	xref	_SaveRollValue
 
 	section	text,code
 
@@ -48,7 +48,7 @@ _LAB_240fa:
 
 ; _ImmuneElectricityEffect [$240fc-$2410e] is implemented in C (src/)
 
-; _FUN_2410e [$2410e-$24148] is implemented in C (src/)
+; _EffectToHitPlus1Flag2Bit2 [$2410e-$24148] is implemented in C (src/)
 
 ; _ProtFromEvilEffect [$24148-$2417c] is implemented in C (src/)
 
@@ -68,7 +68,7 @@ _ResistColdEffect:
 	ext.l	d0
 	divs.w	#2,d0
 	move.w	d0,_DamageAmount(a4)
-	addq.b	#3,_DAT_77902(a4)
+	addq.b	#3,_SaveRollValue(a4)
 _LAB_241ce:
 	rts
 
@@ -102,7 +102,7 @@ _ResistFireEffect:
 	ext.l	d0
 	divs.w	#2,d0
 	move.w	d0,_DamageAmount(a4)
-	addq.b	#3,_DAT_77902(a4)
+	addq.b	#3,_SaveRollValue(a4)
 _LAB_2437c:
 	rts
 

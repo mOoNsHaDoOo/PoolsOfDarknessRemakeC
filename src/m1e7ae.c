@@ -16,9 +16,9 @@ extern volatile UWORD DAT_749b8;
 extern volatile UWORD DAT_749ba;
 extern volatile UWORD DAT_749bc;
 extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_76e82;
 extern volatile UBYTE DAT_76e90;
 extern volatile BYTE DAT_76e91;
+extern volatile UBYTE EditorCancelled;
 extern Player * volatile NewCharacter;
 
 /*
@@ -63,15 +63,15 @@ void InitNewCharacterClass(void)
 void FUN_1efec(void)
 
 {
-  DAT_76e82 = 1;
+  EditorCancelled = 1;
   return;
 }
 
 /*
- * FUN_1eff4   [$1eff4, original module m1e7ae]
- * called from: FUN_1f38c, FUN_1f3ac
+ * SetAlignmentFromAxes   [$1eff4, original module m1e7ae]
+ * called from: GoodEvilGadgetClick, LawChaosGadgetClick
  */
-void FUN_1eff4(void)
+void SetAlignmentFromAxes(void)
 
 {
   NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
@@ -80,7 +80,7 @@ void FUN_1eff4(void)
 
 /*
  * FixAlignmentForClass   [$1f016, original module m1e7ae]
- * called from: FUN_1f38c, FUN_1f3c4
+ * called from: ClassGadgetClick, LawChaosGadgetClick
  */
 void FixAlignmentForClass(void)
 
@@ -120,7 +120,7 @@ void FixAlignmentForClass(void)
     }
     DAT_749ba--;
     if (!bVar1) {
-      FUN_1f23a();
+      DefaultAlignmentAxes();
     }
   }
   return;
@@ -128,7 +128,7 @@ void FixAlignmentForClass(void)
 
 /*
  * UpdateAlignmentGadgets   [$1f160, original module m1e7ae]
- * called from: FUN_1f38c, FUN_1f3c4
+ * called from: ClassGadgetClick, LawChaosGadgetClick
  */
 void UpdateAlignmentGadgets(void)
 
@@ -166,10 +166,10 @@ void UpdateAlignmentGadgets(void)
 }
 
 /*
- * FUN_1f23a   [$1f23a, original module m1e7ae]
- * called from: FUN_1f3c4, FixAlignmentForClass
+ * DefaultAlignmentAxes   [$1f23a, original module m1e7ae]
+ * called from: ClassGadgetClick, FixAlignmentForClass
  */
-void FUN_1f23a(void)
+void DefaultAlignmentAxes(void)
 
 {
   if (DAT_749b6 - 1U < 0x11) {
@@ -188,21 +188,21 @@ void FUN_1f23a(void)
 }
 
 /*
- * FUN_1f3ac   [$1f3ac, original module m1e7ae]
+ * GoodEvilGadgetClick   [$1f3ac, original module m1e7ae]
  * called from: PickRaceClassScreen
  */
-void FUN_1f3ac(void)
+void GoodEvilGadgetClick(void)
 
 {
-  FUN_1eff4();
+  SetAlignmentFromAxes();
   return;
 }
 
 /*
- * FUN_1f3b2   [$1f3b2, original module m1e7ae]
+ * SexGadgetClick   [$1f3b2, original module m1e7ae]
  * called from: PickRaceClassScreen
  */
-void FUN_1f3b2(void)
+void SexGadgetClick(void)
 
 {
   NewCharacter->sex = (BYTE)DAT_749b8 - 1;

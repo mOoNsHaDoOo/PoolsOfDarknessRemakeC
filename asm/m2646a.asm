@@ -15,7 +15,7 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_FirstSpellTarget
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_75e29
 	xref	_DamageType
 	xref	_ActionTarget
@@ -41,7 +41,7 @@ _LAB_26484:
 	pea	_DAT_75e29(a4)
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	move.l	a2,-(sp)
 	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide

@@ -14,10 +14,10 @@ extern __far BYTE LAB_42f9c[];
 extern __far BYTE LAB_431e4[];
 
 /*
- * FUN_42f7e   [$42f7e, original module m42f7e]
- * called from: FUN_44d32
+ * SpellBestowCurseAlt   [$42f7e, original module m42f7e]
+ * called from: InitSpellHandlers
  */
-void FUN_42f7e(void)
+void SpellBestowCurseAlt(void)
 
 {
   ApplySpellToTargets((UWORD)CastingSpell,0,0,0,0,(LONG)LAB_42f9c);
@@ -26,7 +26,7 @@ void FUN_42f7e(void)
 
 /*
  * SpellRestoration   [$42f9e, original module m42f7e]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellRestoration(void)
 
@@ -85,13 +85,13 @@ void SpellRestoration(void)
     }
   }
   bVar3 = CanAdvanceLevel(p1);
-  p1->unk_0cb = bVar3;
+  p1->can_advance_level = bVar3;
   return;
 }
 
 /*
  * SpellDestruction   [$43178, original module m42f7e]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellDestruction(void)
 

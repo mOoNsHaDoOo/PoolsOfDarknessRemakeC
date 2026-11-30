@@ -6,9 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_75b42;
-extern volatile BYTE DAT_77902;
 extern volatile WORD DamageAmount;
 extern volatile UBYTE DamageType;
+extern volatile BYTE SaveRollValue;
 
 /*
  * FireShieldColdEffect   [$24f04, original module m24da8_1]
@@ -24,7 +24,7 @@ void FireShieldColdEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
       }
     }
     else {
-      DAT_77902 += 2;
+      SaveRollValue += 2;
     }
   }
   return;

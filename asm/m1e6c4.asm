@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_1e6c4
+	xref	_AskRollScoresChoice
 
 	section	text,code
 
-; _FUN_1e6c4 [$1e6c4-$1e794] is implemented in C (src/)
+; _AskRollScoresChoice [$1e6c4-$1e794] is implemented in C (src/)
 _LAB_1e794:
 	dc.b	'Done',0
 _LAB_1e799:

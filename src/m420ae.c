@@ -11,7 +11,7 @@ extern __far BYTE LAB_420e4[];
 
 /*
  * JavelinOfLightning   [$420ae, original module m420ae]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void JavelinOfLightning(void)
 
@@ -23,7 +23,7 @@ void JavelinOfLightning(void)
 
 /*
  * WandOfParalyzation   [$420c6, original module m420ae]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void WandOfParalyzation(void)
 

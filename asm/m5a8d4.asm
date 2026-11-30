@@ -139,7 +139,7 @@ _FUN_5a8d4:
 
 ;----------------------------------------------------------------------
 ; _FUN_5a8d6   [$5a8d6]
-; called from: $70bd2, _AppendPathPart, _BuildDiskPath, _CanUseMagicHere, _EclReadStringOperand, _FUN_386a4, _LoadCombatSprites, _PrintArmorClass ...
+; called from: $70bd2, _AddMenuBarGadgets, _AppendPathPart, _BuildDiskPath, _CanUseMagicHere, _EclReadStringOperand, _LoadCombatSprites, _PrintArmorClass ...
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _FUN_5a8d6:
@@ -230,7 +230,7 @@ _FUN_5a93e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
-; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _FUN_2d524, _FUN_4f07e, _FormatLongDigits ...
+; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _FUN_4f07e, _FormatLongDigits, _GetTimeoutClock ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:

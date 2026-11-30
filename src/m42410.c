@@ -15,7 +15,7 @@ extern volatile BYTE SpellTargetCount;
 
 /*
  * SpellCureCriticalWounds   [$42410, original module m42410]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellCureCriticalWounds(void)
 
@@ -37,7 +37,7 @@ void SpellCureCriticalWounds(void)
 
 /*
  * SpellCauseCriticalWounds   [$42446, original module m42410]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellCauseCriticalWounds(void)
 
@@ -55,7 +55,7 @@ void SpellCauseCriticalWounds(void)
 
 /*
  * SpellDispelEvil   [$42478, original module m42410]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellDispelEvil(void)
 

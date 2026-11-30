@@ -11,7 +11,7 @@ extern Player * volatile FirstSpellTarget;
 
 /*
  * SpellIrresistibleDance   [$43b38, original module m43b38]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellIrresistibleDance(void)
 

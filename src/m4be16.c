@@ -50,7 +50,7 @@ void LimitSpellsByInt(Player *p1)
 
 /*
  * ComputeSpellSlots   [$4be54, original module m4be16]
- * called from: FUN_3a02c, UpdateClassAbilities
+ * called from: CommitModifyCharacter, UpdateClassAbilities
  */
 void ComputeSpellSlots(Player *p1)
 
@@ -221,7 +221,7 @@ void UpdateClassAbilities(Player *p1)
          ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar4]->type].class_mask) == 0)) &&
         (p1->readied[(WORD)cVar4]->cursed == 0)) && (p1->readied[(WORD)cVar4]->readied != 0)) {
       CurrentPlayer = p1;
-      ToggleReadyItem(p1->readied[(WORD)cVar4]->name);
+      ToggleReadyItem((Player *)p1->readied[(WORD)cVar4]);
     }
   }
   CurrentPlayer = pPVar1;
@@ -433,15 +433,15 @@ void ComputeThiefSkills(Player *p1)
     if ((BYTE)(&DAT_71f3c)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(BYTE)p1->race * 8] < '\0' &&
         (WORD)(UWORD)(UBYTE)(&DAT_71eac)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(bVar2 - 1) * 8] <
         sVar1) {
-      p1->saving_throw[(LONG)(WORD)uVar3 + 7] = 0;
+      p1->thief_skill[(LONG)(WORD)uVar3 + -1] = 0;
     }
     else {
-      p1->saving_throw[(LONG)(WORD)uVar3 + 7] =
+      p1->thief_skill[(LONG)(WORD)uVar3 + -1] =
            (&DAT_71f3c)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(BYTE)p1->race * 8] +
            (&DAT_71eac)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(bVar2 - 1) * 8];
       if (bVar4 < 6) {
-        p1->saving_throw[(LONG)(WORD)uVar3 + 7] =
-             p1->saving_throw[(LONG)(WORD)uVar3 + 7] +
+        p1->thief_skill[(LONG)(WORD)uVar3 + -1] =
+             p1->thief_skill[(LONG)(WORD)uVar3 + -1] +
              (&DAT_71f6c)[(LONG)(WORD)(uVar3 - 1) + (LONG)(WORD)(p1->ability[AB_DEX].current - 9) * 5];
       }
     }

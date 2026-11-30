@@ -30,7 +30,7 @@
 
 ;----------------------------------------------------------------------
 ; _CombatantDistance   [$2a994]
-; called from: $70272, _AimSelectTarget, _AvoidMissile, _CombatSweep, _EffectRangerGiantDamage, _EffectZapAttackers, _FUN_259e8, _FeeblemindGaze ...
+; called from: $70272, _AimSelectTarget, _AvoidMissile, _CombatSweep, _EffectParalyzeAdjacentTarget, _EffectRangerGiantDamage, _EffectZapAttackers, _FeeblemindGaze ...
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _CombatantDistance:
@@ -41,7 +41,7 @@ _CombatantDistance:
 	move.w	#4,-(sp)
 	pea	-1020(a5)
 	pea	_DAT_76c50(a4)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	movea.l	_Combatants(a4),a0
 	move.b	#1,8(a0)
 	move.l	a2,-(sp)
@@ -96,7 +96,7 @@ _LAB_2aa26:
 	move.w	#4,-(sp)
 	pea	_DAT_76c50(a4)
 	pea	-1020(a5)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	moveq	#0,d0
 	move.b	d3,d0
 	lea	10(sp),sp

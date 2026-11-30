@@ -16,10 +16,10 @@ extern volatile WORD DAT_77932;
 extern volatile WORD MenuMode;
 
 /*
- * FUN_3920c   [$3920c, original module m38cec_1]
+ * CombatMenuChoice   [$3920c, original module m38cec_1]
  * called from: BuildCombatMenu, CombatMove
  */
-BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
+BYTE CombatMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 {
   BYTE cVar1;
@@ -30,12 +30,12 @@ BYTE FUN_3920c(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   cVar2 = (BYTE)p5;
   cVar1 = (BYTE)p6;
   if ((DAT_74e39 != (BYTE)p5) || (DAT_74e38 != (BYTE)p6)) {
-    FUN_38a7c();
+    InvalidateMenuBar();
     DAT_74e39 = cVar2;
     DAT_74e38 = cVar1;
   }
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
+  SetMenuWordCount(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }
@@ -74,15 +74,15 @@ BYTE WaitContinue(LONG p1,UBYTE *p2,WORD p3,WORD p4)
       SetMenuMode(2);
     }
     sVar1 = PrepareMenuBar((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-    FUN_38b72(sVar1);
-    FUN_3896e(DAT_77930,DAT_77932);
+    SetMenuWordCount(sVar1);
+    AddPartyListGadget(DAT_77930,DAT_77932);
     cVar2 = WaitMenuChoice((WORD)cVar2,auStack_54);
   }
   else {
-    FUN_38b72(1);
+    SetMenuWordCount(1);
     SetMenuMode(2);
     ShowPressReturn();
-    FUN_3896e(DAT_77930,DAT_77932);
+    AddPartyListGadget(DAT_77930,DAT_77932);
     WaitMenuChoice((WORD)cVar2,(UBYTE *)0x0);
     DAT_757c6 = 0;
     cVar2 = '\r';
@@ -91,10 +91,10 @@ BYTE WaitContinue(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_39734   [$39734, original module m38cec_1]
+ * ExploreMenuChoice   [$39734, original module m38cec_1]
  * called from: ExploreMenu
  */
-BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
+BYTE ExploreMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4)
 
 {
   WORD p1_00;
@@ -105,8 +105,8 @@ BYTE FUN_39734(LONG p1,LONG p2,WORD p3,WORD p4)
   DAT_77932 = 0x1f84;
   SetMenuMode(1);
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
-  FUN_3896e(DAT_77930,DAT_77932);
+  SetMenuWordCount(p1_00);
+  AddPartyListGadget(DAT_77930,DAT_77932);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }

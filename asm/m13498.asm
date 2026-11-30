@@ -38,8 +38,8 @@
 	xref	_CloudList
 	xref	_DAT_75b92
 	xref	_DAT_75cf3
-	xref	_DAT_75cf4
-	xref	_DAT_75cf8
+	xref	_CombatTilesetPic
+	xref	_ChooseSpellTargetsHook
 
 	section	text,code
 
@@ -92,23 +92,23 @@ _LAB_13502:
 	addq.w	#4,sp
 	bra.w	_LAB_134ce
 _LAB_1350e:
-	jsr	_ALV_706ae(a4)                     ; far call -> _FUN_47076
+	jsr	_ALV_706ae(a4)                     ; far call -> _FreeCombatTileset
 	move.b	#$94,d2
 	bra.w	_LAB_13526
 _LAB_13518:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_ALV_7069c(a4)                     ; far call -> _FUN_46c60
+	jsr	_ALV_7069c(a4)                     ; far call -> _FreeCombatIcon
 	addq.w	#2,sp
 	addq.b	#1,d2
 _LAB_13526:
 	cmpi.b	#$99,d2
 	bcs.w	_LAB_13518
-	pea	_DAT_75cf4(a4)
+	pea	_CombatTilesetPic(a4)
 	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
 	lea	_ALV_7068a(a4),a0
-	move.l	a0,_DAT_75cf8(a4)
+	move.l	a0,_ChooseSpellTargetsHook(a4)
 	addq.w	#4,sp
 	movem.l	(sp)+,d2/a2-a3
 	unlk	a5
@@ -203,7 +203,7 @@ _LAB_135d2:
 	move.l	_DAT_731ba(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _FUN_2d49e
+	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
 	move.w	#$15,-(sp)
 	move.w	#$26,-(sp)
 	moveq	#0,d0
@@ -244,7 +244,7 @@ _LAB_13678:
 	move.l	_DAT_731ba(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _FUN_2d49e
+	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
 	move.w	#$15,-(sp)
 	move.w	#$26,-(sp)
 	moveq	#0,d0
@@ -338,7 +338,7 @@ _LAB_13780:
 	move.l	_DAT_731ba(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _FUN_2d49e
+	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
 	lea	34(sp),sp
 _LAB_137cc:
 	movea.l	(a3),a3

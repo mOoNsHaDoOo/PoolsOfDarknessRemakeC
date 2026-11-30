@@ -46,7 +46,7 @@ _EclProtection:
 	movem.l	d2-d6/a2,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
+	jsr	_ALV_702d0(a4)                     ; far call -> _ClearLoadedMonsters
 	move.w	#1,-(sp)
 	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d2
@@ -106,7 +106,7 @@ _LAB_3071e:
 	move.w	#$14,-(sp)
 	pea	-44(a5)
 	pea	-20(a5)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	andi.b	#$f8,-36(a5)
 	clr.l	-24(a5)
 	clr.l	-48(a5)
@@ -151,7 +151,7 @@ _LAB_307b0:
 	cmp.w	d6,d0
 	bls.w	_LAB_306de
 	jsr	_ALV_70630(a4)                     ; far call -> _ShopMenu
-	jsr	_ALV_702d0(a4)                     ; far call -> _FUN_2b982
+	jsr	_ALV_702d0(a4)                     ; far call -> _ClearLoadedMonsters
 	movem.l	(sp)+,d2-d6/a2
 	unlk	a5
 	rts

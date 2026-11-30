@@ -21,7 +21,7 @@ extern volatile WORD MenuMode;
 
 /*
  * SetMenuMode   [$3909a, original module m38cec]
- * called from: BuildCombatMenu, CombatMove, FUN_278cc, FUN_383a4, FUN_390a2, FUN_3920c, FUN_395e0, FUN_39734 ...
+ * called from: BuildCombatMenu, ChooseCharMenuChoice, CombatMenuChoice, CombatMove, ExploreMenuChoice, ModifyMenuChoice, OverlandMenuChoice, PartyMenuGadgets ...
  */
 void SetMenuMode(WORD p1)
 
@@ -31,10 +31,10 @@ void SetMenuMode(WORD p1)
 }
 
 /*
- * FUN_390a2   [$390a2, original module m38cec]
+ * ModifyMenuChoice   [$390a2, original module m38cec]
  * called from: ModifyCharacter
  */
-BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
+BYTE ModifyMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4)
 
 {
   WORD p1_00;
@@ -42,10 +42,10 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
+  SetMenuWordCount(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
-    cVar1 = FUN_1c7ec();
+    cVar1 = IsModifyingNewCharacter();
     if (cVar1 != '\0') {
       AddUiGadget(0x11);
     }
@@ -57,10 +57,10 @@ BYTE FUN_390a2(LONG p1,LONG p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_391e8   [$391e8, original module m38cec]
- * called from: FUN_3920c
+ * CombatMenuSpaceKey   [$391e8, original module m38cec]
+ * called from: CombatMenuChoice
  */
-LONG FUN_391e8(WORD p1,WORD p2)
+LONG CombatMenuSpaceKey(WORD p1,WORD p2)
 
 {
   if ((BYTE)p2 == ' ') {
@@ -71,10 +71,10 @@ LONG FUN_391e8(WORD p1,WORD p2)
 }
 
 /*
- * FUN_394a8   [$394a8, original module m38cec]
+ * TargetMenuChoice   [$394a8, original module m38cec]
  * called from: TargetMenu
  */
-BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
+BYTE TargetMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4)
 
 {
   WORD p1_00;
@@ -82,7 +82,7 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
+  SetMenuWordCount(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }
@@ -94,10 +94,10 @@ BYTE FUN_394a8(LONG p1,LONG p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_395e0   [$395e0, original module m38cec]
+ * ChooseCharMenuChoice   [$395e0, original module m38cec]
  * called from: ChooseCharacter
  */
-BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
+BYTE ChooseCharMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4)
 
 {
   WORD p1_00;
@@ -106,7 +106,7 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
   
   SetMenuMode(7);
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
+  SetMenuWordCount(p1_00);
   if (GameMode == '\0') {
     DAT_77932 = 0x1f44;
   }
@@ -114,27 +114,27 @@ BYTE FUN_395e0(LONG p1,LONG p2,WORD p3,WORD p4)
     DAT_77932 = 0x1f84;
   }
   DAT_77930 = 0x1f50;
-  FUN_3896e(0x1f50,DAT_77932);
+  AddPartyListGadget(0x1f50,DAT_77932);
   DAT_72362 = 0;
   cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
 
 /*
- * FUN_39834   [$39834, original module m38cec]
+ * OverlandMenuChoice   [$39834, original module m38cec]
  * called from: ExploreMenu
  */
-BYTE FUN_39834(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
+BYTE OverlandMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 {
   WORD p1_00;
   BYTE cVar1;
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
-  FUN_38a7c();
+  InvalidateMenuBar();
   SetMenuMode(4);
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
-  FUN_38b72(p1_00);
+  SetMenuWordCount(p1_00);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }
@@ -166,7 +166,7 @@ BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
     cVar2 = WaitMenuChoice((WORD)cVar2,auStack_54);
   }
   else {
-    FUN_383a4((WORD)cVar2);
+    PressReturnMenu((WORD)cVar2);
     cVar2 = '\r';
     DAT_757c6 = 0;
   }
@@ -174,10 +174,10 @@ BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_39ae4   [$39ae4, original module m38cec]
+ * ListMenuGetEntry   [$39ae4, original module m38cec]
  * called from: ListMenu
  */
-LONG FUN_39ae4(WORD p1,UBYTE *p2)
+LONG ListMenuGetEntry(WORD p1,UBYTE *p2)
 
 {
   LONG lVar1;
@@ -233,7 +233,7 @@ void SelectModifyField(WORD p1)
     DrawModifyField(0,6);
   }
   else if ((DAT_72368 == 6) && ((BYTE)p1 != 6)) {
-    FUN_489ce();
+    FlushKeys();
     ShowPointer();
   }
   DAT_72368 = (BYTE)p1;

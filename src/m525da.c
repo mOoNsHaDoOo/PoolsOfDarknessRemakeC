@@ -90,7 +90,7 @@ LONG LzwUnpack(Player *p1,LONG p2,WORD p3,UBYTE *p4)
 
 /*
  * CreateEmptyGlib   [$5271e, original module m525da]
- * called from: FUN_2c020, FUN_2c384
+ * called from: CreateEmptyPicture, ReadPictureBlock
  */
 void CreateEmptyGlib(LONG p1,WORD p2,LONG p3)
 

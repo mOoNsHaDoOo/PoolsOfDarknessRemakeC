@@ -11,7 +11,7 @@ extern __far BYTE LAB_40d74[];
 
 /*
  * SpellSlowPoison   [$40cf0, original module m40cf0]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellSlowPoison(void)
 

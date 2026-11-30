@@ -11,7 +11,7 @@
 	xref	_RedrawView
 	xref	_FUN_20206
 	xref	_EclEvalOperand
-	xref	_FUN_203ba
+	xref	_EclStartArea
 	xref	_LoadEclProgram
 	xref	_MakeWord
 	xref	_EclReadStringOperand
@@ -143,7 +143,7 @@ _LAB_2030e:
 
 ; _EclEvalOperand [$20324-$203ba] is implemented in C (src/)
 
-; _FUN_203ba [$203ba-$204da] is implemented in C (src/)
+; _EclStartArea [$203ba-$204da] is implemented in C (src/)
 
 ; _LoadEclProgram [$204da-$20514] is implemented in C (src/)
 _LAB_20514:

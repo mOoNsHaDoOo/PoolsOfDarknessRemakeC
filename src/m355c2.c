@@ -16,7 +16,7 @@ extern __far BYTE LAB_35788[];
 
 /*
  * LoadCharacterIcon   [$355c2, original module m355c2]
- * called from: AddCharacterMenu, BodyGridClick, DrawBodyChoices, DrawHeadChoices, EditCombatIcon, FUN_1cef8, HeadGridClick, LoadImportParty ...
+ * called from: AddCharacterMenu, BodyGridClick, DrawBodyChoices, DrawHeadChoices, EditCombatIcon, HeadGridClick, LoadEditedIcon, LoadImportParty ...
  */
 void LoadCharacterIcon(WORD p1)
 
@@ -49,12 +49,12 @@ void LoadCharacterIcon(WORD p1)
       abStack_24[(WORD)(UWORD)(UBYTE)(&DAT_72356)[(WORD)(UWORD)(UBYTE)(&DAT_71ea6)[(WORD)uVar2]]] =
            (&DAT_7234e)[(WORD)(CurrentPlayer->icon_colour[(WORD)uVar2] & 0xf0) >> 4];
     }
-    FUN_2c7e4((LONG)abStack_24,(UWORD)CurrentPlayer->icon_slot,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->icon_slot + 0x25,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->icon_slot + 0x4a,DAT_77942);
-    FUN_2c7e4((LONG)abStack_24,CurrentPlayer->icon_slot + 0x6f,DAT_77942);
+    TranslatePictureColours((LONG)abStack_24,(UWORD)CurrentPlayer->icon_slot,DAT_77942);
+    TranslatePictureColours((LONG)abStack_24,CurrentPlayer->icon_slot + 0x25,DAT_77942);
+    TranslatePictureColours((LONG)abStack_24,CurrentPlayer->icon_slot + 0x4a,DAT_77942);
+    TranslatePictureColours((LONG)abStack_24,CurrentPlayer->icon_slot + 0x6f,DAT_77942);
   }
   FUN_27032();
-  FUN_489ce();
+  FlushKeys();
   return;
 }

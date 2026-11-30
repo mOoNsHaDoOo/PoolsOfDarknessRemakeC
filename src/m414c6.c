@@ -9,14 +9,14 @@ extern Player * volatile FirstSpellTarget;
 
 /*
  * SpellCureDisease   [$414c6, original module m414c6]
- * called from: FUN_44b98, FUN_44d32
+ * called from: InitSpellHandlers, InitSpellHandlersPart1
  */
 void SpellCureDisease(void)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_412e0();
+  cVar1 = CureDiseaseEffects();
   if (cVar1 != '\0') {
     PlayerMessage(FirstSpellTarget,"is cured",10,0);
   }

@@ -5,19 +5,19 @@
 	include	"pod.i"
 
 	xdef	_FUN_1cef4
-	xdef	_FUN_1cf8c
+	xdef	_IconEditorUndoClick
 	xdef	_PickIconColour
 	xdef	_StepIconHead
 	xdef	_StepIconBody
 	xdef	_DrawIconEditor
 	xref	_DrawIconPreview
-	xref	_FUN_1cef8
-	xref	_FUN_1cf04
+	xref	_LoadEditedIcon
+	xref	_IconColourSelected
 	xref	_SetIconSize
-	xref	_FUN_1cf76
-	xref	_FUN_1cf7e
-	xref	_FUN_1d21c
-	xref	_FUN_1d232
+	xref	_IconEditorDoneClick
+	xref	_IconEditorExitClick
+	xref	_IconHeadPickClick
+	xref	_IconBodyPickClick
 	xref	_ALV_7032a
 	xref	_ALV_7036c
 	xref	_ALV_70426
@@ -61,22 +61,22 @@ _FUN_1cef4:
 	moveq	#$69,d4
 	moveq	#0,d2
 
-; _FUN_1cef8 [$1cef8-$1cf04] is implemented in C (src/)
+; _LoadEditedIcon [$1cef8-$1cf04] is implemented in C (src/)
 
-; _FUN_1cf04 [$1cf04-$1cf34] is implemented in C (src/)
+; _IconColourSelected [$1cf04-$1cf34] is implemented in C (src/)
 
 ; _SetIconSize [$1cf34-$1cf76] is implemented in C (src/)
 
-; _FUN_1cf76 [$1cf76-$1cf7e] is implemented in C (src/)
+; _IconEditorDoneClick [$1cf76-$1cf7e] is implemented in C (src/)
 
-; _FUN_1cf7e [$1cf7e-$1cf8c] is implemented in C (src/)
+; _IconEditorExitClick [$1cf7e-$1cf8c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_1cf8c   [$1cf8c]
+; _IconEditorUndoClick   [$1cf8c]
 ; called from: _IconEditorMain
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1cf8c:
+_IconEditorUndoClick:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	_CurrentPlayer(a4),a2
 	movea.l	_DAT_7499a(a4),a3
@@ -125,7 +125,7 @@ _LAB_1d002:
 	moveq	#0,d0
 	move.b	188(a0),d0
 	move.w	d0,_DAT_76e86(a4)
-	jsr	_FUN_1cef8
+	jsr	_LoadEditedIcon
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
 	jsr	_DrawIconPreview
@@ -316,9 +316,9 @@ _LAB_1d1f6:
 	movem.l	(sp)+,d2
 	rts
 
-; _FUN_1d21c [$1d21c-$1d232] is implemented in C (src/)
+; _IconHeadPickClick [$1d21c-$1d232] is implemented in C (src/)
 
-; _FUN_1d232 [$1d232-$1d248] is implemented in C (src/)
+; _IconBodyPickClick [$1d232-$1d248] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _DrawIconEditor   [$1d248]

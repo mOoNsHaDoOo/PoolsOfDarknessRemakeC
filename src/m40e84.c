@@ -10,7 +10,7 @@ extern __far BYTE LAB_40ea2[];
 
 /*
  * SpellKnock   [$40e84, original module m40e84]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellKnock(void)
 

@@ -63,7 +63,7 @@ BYTE EclHorizontalChoice(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
     }
   }
   else {
-    FUN_383a4((WORD)(BYTE)p4);
+    PressReturnMenu((WORD)(BYTE)p4);
     bVar2 = 0;
   }
   return bVar2;
@@ -85,7 +85,7 @@ void EclListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Item *p7,WORD p
   ParseMenuHotkeys(auStack_60,auStack_2d,(LONG)&uStack_61);
   MenuInitEntries(0);
   ListMenu(p1,(LONG)DAT_734e2,(WORD)(BYTE)p3,(WORD)(BYTE)p4,(WORD)(BYTE)p5,(WORD)(BYTE)p6,
-           p7->name,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
+           (Player *)p7,(WORD)(BYTE)p8,0,(UBYTE *)p9,(UBYTE *)p10,(UBYTE *)p11);
   return;
 }
 
@@ -255,7 +255,7 @@ void ShowDamage(WORD p1,Player *p2)
     bVar1 = 0x16 < DAT_76ad4;
     if (bVar1) {
       DAT_76ad4 = 0x11;
-      FUN_2d49e(0xf,0,DAT_731ba);
+      ShowMessageAndWait(0xf,0,DAT_731ba);
     }
     DAT_7759f = 0x26;
     PrintTextBox(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));

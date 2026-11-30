@@ -25,7 +25,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellCasterLevel   [$2aad2]
-; called from: $70284, _AffectSpellTargets, _ApplySpellToTargets, _CounterEffectOnSide, _FUN_1980a, _FUN_21f76, _SpellBurningHands, _SpellCharmPerson ...
+; called from: $70284, _AffectSpellTargets, _ApplySpellToTargets, _CheckMagicResistance, _ChooseCombatSpellTargets, _CounterEffectOnSide, _SpellBurningHands, _SpellCharmPerson ...
 ; stack parameters: 4(sp) byte, 6(sp) byte
 ;----------------------------------------------------------------------
 _SpellCasterLevel:

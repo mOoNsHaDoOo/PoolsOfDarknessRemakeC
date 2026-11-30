@@ -10,7 +10,7 @@ extern __far BYTE LAB_406de[];
 
 /*
  * SpellResistCold   [$406c0, original module m406c0]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellResistCold(void)
 

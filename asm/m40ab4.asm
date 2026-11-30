@@ -25,7 +25,7 @@ _LAB_40afc:
 
 ;----------------------------------------------------------------------
 ; _SpellSleep   [$40afe]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellSleep:

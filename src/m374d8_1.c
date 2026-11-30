@@ -10,10 +10,10 @@ extern volatile UBYTE DAT_72362;
 extern volatile LONG DAT_74f8a;
 
 /*
- * FUN_3817c   [$3817c, original module m374d8_1]
- * called from: FUN_278cc
+ * SetPartyListReclicked   [$3817c, original module m374d8_1]
+ * called from: PartyMenuGadgets
  */
-void FUN_3817c(WORD p1)
+void SetPartyListReclicked(WORD p1)
 
 {
   DAT_72362 = (UBYTE)p1;
@@ -22,7 +22,7 @@ void FUN_3817c(WORD p1)
 
 /*
  * GetChosenPlayer   [$3818c, original module m374d8_1]
- * called from: ChooseCharacter, EclWho, FUN_388ac
+ * called from: ChooseCharacter, EclWho, PartyListClickChosen
  */
 LONG GetChosenPlayer(void)
 
@@ -31,10 +31,10 @@ LONG GetChosenPlayer(void)
 }
 
 /*
- * FUN_3819a   [$3819a, original module m374d8_1]
+ * TreasurePartyPicked   [$3819a, original module m374d8_1]
  * called from: TreasureMenu, WaitMenuChoice, WaitMenuEvent
  */
-BYTE FUN_3819a(void)
+BYTE TreasurePartyPicked(void)
 
 {
   return DAT_72361;

@@ -37,13 +37,15 @@ void DrawMapIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
     }
     DAT_77a73 = uVar1;
     if ((BYTE)p4 == '\0') {
-      FUN_2c4f8((WORD)(BYTE)p1,(WORD)(BYTE)p2,(p3 - *(WORD *)(&DAT_71c1c + uVar2 * 2)) + 1,
-                *(UBYTE **)(&DAT_77a5c + uVar2 * 4));
+      DrawPictureFrameAtCell
+                ((WORD)(BYTE)p1,(WORD)(BYTE)p2,(p3 - *(WORD *)(&DAT_71c1c + uVar2 * 2)) + 1,
+                 *(UBYTE **)(&DAT_77a5c + uVar2 * 4));
     }
     else {
       uVar3 = CONCAT22((p3 - *(WORD *)(&DAT_71c1c + uVar2 * 2)) + 1,p5) & 0xffff00ff;
-      FUN_2c42e((WORD)(BYTE)p1,(WORD)(BYTE)p2,(WORD)(uVar3 >> 0x10),(WORD)uVar3,
-                *(UBYTE **)(&DAT_77a5c + uVar2 * 4));
+      DrawFrameFrontAtCell
+                ((WORD)(BYTE)p1,(WORD)(BYTE)p2,(WORD)(uVar3 >> 0x10),(WORD)uVar3,
+                 *(UBYTE **)(&DAT_77a5c + uVar2 * 4));
     }
   }
   return;

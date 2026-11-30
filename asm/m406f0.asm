@@ -24,7 +24,7 @@ _LAB_40724:
 
 ;----------------------------------------------------------------------
 ; _SpellCharmPerson   [$40726]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellCharmPerson:

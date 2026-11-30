@@ -35,10 +35,10 @@ extern volatile UBYTE DAT_77af5;
 extern UBYTE DAT_77af6;
 
 /*
- * FUN_39e18   [$39e18, original module m39e18]
+ * SetModifyFieldClicked   [$39e18, original module m39e18]
  * called from: ModifyCharacter, WaitMenuChoice
  */
-void FUN_39e18(WORD p1)
+void SetModifyFieldClicked(WORD p1)
 
 {
   DAT_74f90 = (UBYTE)p1;
@@ -46,10 +46,10 @@ void FUN_39e18(WORD p1)
 }
 
 /*
- * FUN_39e28   [$39e28, original module m39e18]
+ * MinimumMaxHp   [$39e28, original module m39e18]
  * called from: ModifyConstitution, ModifyHitPoints
  */
-BYTE FUN_39e28(Player *p1)
+BYTE MinimumMaxHp(Player *p1)
 
 {
   UWORD uVar1;
@@ -133,10 +133,10 @@ void UndoModifyCharacter(void)
 }
 
 /*
- * FUN_3a02c   [$3a02c, original module m39e18]
+ * CommitModifyCharacter   [$3a02c, original module m39e18]
  * called from: ModifyCharisma, ModifyConstitution, ModifyDexterity, ModifyHitPoints, ModifyIntelligence, ModifyStrength, ModifyWisdom
  */
-void FUN_3a02c(void)
+void CommitModifyCharacter(void)
 
 {
   BYTE cVar1;
@@ -223,7 +223,7 @@ L_3a1de:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3a3e6;
       }
       if (uVar1 == 5) {
@@ -299,7 +299,7 @@ L_3a416:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3a54c;
       }
       if (uVar1 == 5) {
@@ -368,7 +368,7 @@ L_3a580:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3a6de;
       }
       if (uVar1 == 5) {
@@ -437,7 +437,7 @@ L_3a712:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3a848;
       }
       if (uVar1 == 5) {
@@ -500,9 +500,9 @@ L_3a87c:
       CurrentPlayer->ability[AB_CON].current =
            (&DAT_7104d)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
-    bVar2 = FUN_39e28(CurrentPlayer);
+    bVar2 = MinimumMaxHp(CurrentPlayer);
     if (CurrentPlayer->hp_max < bVar2) {
-      bVar2 = FUN_39e28(CurrentPlayer);
+      bVar2 = MinimumMaxHp(CurrentPlayer);
       CurrentPlayer->hp_max = bVar2;
     }
     CurrentPlayer->hp = CurrentPlayer->hp_max;
@@ -511,7 +511,7 @@ L_3a87c:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3aa32;
       }
       if (uVar1 == 5) {
@@ -564,7 +564,7 @@ void ModifyCharisma(WORD p1)
   uVar1 = p1 & 0xff;
   if (uVar1 == 0) {
 L_3aa4a:
-    cVar2 = FUN_1c7ec();
+    cVar2 = IsModifyingNewCharacter();
     if (cVar2 == '\0') {
       SelectModifyField(6);
     }
@@ -591,7 +591,7 @@ L_3aa7a:
   else {
     if (uVar1 != 3) {
       if (uVar1 == 4) {
-        FUN_3a02c();
+        CommitModifyCharacter();
         goto L_3abb0;
       }
       if (uVar1 == 5) {

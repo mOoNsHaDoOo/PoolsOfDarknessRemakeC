@@ -11,7 +11,7 @@ extern volatile UBYTE DAT_7791c;
 
 /*
  * CurrentWeaponItem   [$24c8a, original module m24c8a]
- * called from: EffectHalveDamageBelowPlus3, EffectHalveDamageBelowPlus4, EffectNeedsMagicWeapon, FUN_253be, FUN_25402, FUN_25990, ProtNormalMissilesEffect
+ * called from: EffectHalveDamageBelowPlus3, EffectHalveDamageBelowPlus4, EffectHalveDamageKind80, EffectHalveDamageKindLow, EffectNeedsMagicWeapon, EffectSlainByItemType4A, ProtNormalMissilesEffect
  */
 LONG CurrentWeaponItem(Player *p1)
 
@@ -69,7 +69,7 @@ void StrengthDrainEffect(Player *p1,UBYTE *p2)
   UBYTE *pbVar1;
   BYTE cVar2;
   
-  cVar2 = FUN_23fd0(p1,0x2b,(UWORD)(UBYTE)p2[4],0x3c);
+  cVar2 = AddEffectUnlessSuppressed(p1,0x2b,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar2 != '\0') {
     if (p1->ability[AB_STR].current < 4) {
       AddEffect(p1,EF_HELPLESS,0,0xff,0);

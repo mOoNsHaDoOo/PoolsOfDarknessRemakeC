@@ -153,7 +153,7 @@ _LAB_36700:
 	lea	-628(a5),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	movea.l	d2,a0
 	clr.l	6(a0)
 	movea.l	d2,a0
@@ -207,7 +207,7 @@ _LAB_3678c:
 	lea	-628(a5),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	clr.l	66(a2)
 	move.w	56(a2),-(sp)
 	jsr	_ALV_70a2c(a4)                     ; far call -> _SwapWord
@@ -239,7 +239,7 @@ _LAB_36804:
 	bhi.w	_LAB_3678c
 _LAB_3680c:
 	clr.b	_DAT_772d1(a4)
-	jsr	_ALV_706de(a4)                     ; far call -> _FUN_489ce
+	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
 	clr.b	183(a3)
 	moveq	#0,d6
 	bra.w	_LAB_36840

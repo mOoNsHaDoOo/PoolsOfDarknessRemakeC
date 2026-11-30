@@ -19,7 +19,7 @@ extern __far BYTE LAB_436f2[];
 
 /*
  * SpellStoneToFlesh   [$4358a, original module m4358a]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellStoneToFlesh(void)
 

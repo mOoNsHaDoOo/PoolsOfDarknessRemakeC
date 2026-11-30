@@ -38,7 +38,7 @@ void CampFixParty(UBYTE *p1)
   BYTE cVar2;
 
   
-  if (GameVars->unk_002 == 0) {
+  if (GameVars->no_magic == 0) {
     (*(UWORD *)((UBYTE *)frame_ + 30)) = 0;
     (*(UWORD *)((UBYTE *)frame_ + 26)) = 0;
     (*(UWORD *)((UBYTE *)frame_ + 22)) = 0;
@@ -117,14 +117,14 @@ void CampMenu(UBYTE *p1)
   RedrawScreen();
   ClearTextArea(1,0x11,0x26,0x16);
   PrintAt(1,0x12,10,0,(LONG)DAT_733e6);
-  FUN_10232();
+  CancelPartyPendingScribes();
   *p1 = 0;
   bVar2 = 0xff;
   uVar4 = 1;
   do {
     while( true ) {
       if ((*p1 != '\0') || (bVar2 == 7)) {
-        FUN_10232();
+        CancelPartyPendingScribes();
         GameMode = uVar1;
         ShowPositionLine();
         ClearMessageArea();
@@ -134,8 +134,8 @@ void CampMenu(UBYTE *p1)
       SetMem(&MenuEntries,0x28,0xff);
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
       for (DAT_757a2 = '\0'; DAT_757a2 < 8; DAT_757a2++) {
-        if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) || (GameVars->unk_02c < 100)) ||
-           (GameVars->unk_02b != 1)) {
+        if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) ||
+            (GameVars->rest_encounter_chance < 100)) || (GameVars->rest_encounter_period != 1)) {
           MenuAddEntry((WORD)DAT_757a2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
         }
       }
@@ -174,7 +174,7 @@ void CampMenu(UBYTE *p1)
       case 10:
         if (((CurrentPlayer == (Player *)0x0) || (DAT_75b42 != '\0')) ||
            (cVar3 = AskYesNo("Game not saved. Load anyway? "), cVar3 != '\0')) {
-          FUN_2ddc0(1);
+          SetLoadGameRequested(1);
           DAT_75b43 = 1;
           return;
         }

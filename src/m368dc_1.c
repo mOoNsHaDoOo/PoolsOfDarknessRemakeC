@@ -23,7 +23,7 @@ extern Player * volatile PartyList;
 void LoadSavedGame(LONG p1)
 
 {
-  DAT_77ae8 = GameVars->unk_03a;
+  DAT_77ae8 = GameVars->area_style;
   DAT_779e0 = DAT_77ae9;
   LoadFromDisk(0x53,(UBYTE *)p1,0,ReadSaveGame);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
@@ -36,18 +36,18 @@ void LoadSavedGame(LONG p1)
   }
   CurrentPlayer = PartyList;
   if (GameVars->unk_022 == 0) {
-    LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->unk_03a]);
+    LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
   }
   else if (0 < DAT_75f2c) {
     LoadAreaMap((UWORD)GameVars->unk_013);
     LoadWallSet(DAT_75f2c,DAT_75f2e);
   }
-  if (DAT_77ae8 != GameVars->unk_03a) {
-    if (GameVars->unk_03a == 4) {
+  if (DAT_77ae8 != GameVars->area_style) {
+    if (GameVars->area_style == 4) {
       LoadFrame(0);
     }
     else {
-      LoadFrame((UWORD)GameVars->unk_03a);
+      LoadFrame((UWORD)GameVars->area_style);
     }
   }
   return;

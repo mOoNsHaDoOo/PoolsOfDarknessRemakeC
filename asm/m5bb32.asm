@@ -108,7 +108,7 @@ _LAB_5bc50:
 
 ;----------------------------------------------------------------------
 ; _FUN_5bc58   [$5bc58]
-; called from: $70c80, _FUN_3fc0e, _FUN_3fcf4, _FUN_5bb32, _LoadMusicData
+; called from: $70c80, _FUN_5bb32, _LoadModuleFromFile, _LoadMusicData, _UnloadMusicModule
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5bc58:

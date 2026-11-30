@@ -31,7 +31,7 @@ WORD InputAmount(LONG p1,UBYTE *p2,WORD p3)
   UpdateScreen();
   bVar4 = (UBYTE)uVar1;
   do {
-    bVar3 = FUN_48946();
+    bVar3 = ReadGameKey();
     if (bVar3 == 8) {
       sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 10)));
       if (0 < sVar2) {
@@ -39,7 +39,7 @@ WORD InputAmount(LONG p1,UBYTE *p2,WORD p3)
         p2_00 = SubString((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),1,sVar2 + -1);
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),p2_00);
         bVar4--;
-        FUN_2d0e4((UWORD)bVar4,0x18,0,1);
+        PrintSpacesAt((UWORD)bVar4,0x18,0,1);
       }
     }
     else if ((((((bVar3 == 0x30) || (bVar3 == 0x31)) || (bVar3 == 0x32)) ||
@@ -47,7 +47,7 @@ WORD InputAmount(LONG p1,UBYTE *p2,WORD p3)
                ((bVar3 == 0x35 || ((bVar3 == 0x36 || (bVar3 == 0x37)))))))) || (bVar3 == 0x38)) ||
             (bVar3 == 0x39)) {
       FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)LAB_3b7f7 /* "%s%c" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(UWORD)bVar3);
-      FUN_3d1d2(((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)&(*(LONG *)((UBYTE *)frame_ + 6)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
+      ParseTrailingNumber(((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)&(*(LONG *)((UBYTE *)frame_ + 6)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
       if (p1 < (*(LONG *)((UBYTE *)frame_ + 6))) {
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)((UBYTE *)((UBYTE *)frame_ + 17)));
         sVar2 = strlen(((UBYTE *)((UBYTE *)frame_ + 17)));
@@ -64,7 +64,7 @@ WORD InputAmount(LONG p1,UBYTE *p2,WORD p3)
     (*(WORD *)((UBYTE *)frame_ + 2)) = 0;
   }
   else {
-    FUN_3d146(((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
+    ParseTrailingNumberU(((UBYTE *)((UBYTE *)frame_ + 10)),(LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
   }
   return (*(WORD *)((UBYTE *)frame_ + 2));
 }

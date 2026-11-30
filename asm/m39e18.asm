@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xref	_FUN_39e18
-	xref	_FUN_39e20
-	xref	_FUN_39e28
+	xref	_SetModifyFieldClicked
+	xref	_ModifyFieldClicked
+	xref	_MinimumMaxHp
 	xref	_UndoModifyCharacter
-	xref	_FUN_3a02c
+	xref	_CommitModifyCharacter
 	xref	_ModifyStrength
 	xref	_ModifyIntelligence
 	xref	_ModifyWisdom
@@ -19,15 +19,15 @@
 
 	section	text,code
 
-; _FUN_39e18 [$39e18-$39e20] is implemented in C (src/)
+; _SetModifyFieldClicked [$39e18-$39e20] is implemented in C (src/)
 
-; _FUN_39e20 [$39e20-$39e28] is implemented in C (src/)
+; _ModifyFieldClicked [$39e20-$39e28] is implemented in C (src/)
 
-; _FUN_39e28 [$39e28-$39fb4] is implemented in C (src/)
+; _MinimumMaxHp [$39e28-$39fb4] is implemented in C (src/)
 
 ; _UndoModifyCharacter [$39fb4-$3a02c] is implemented in C (src/)
 
-; _FUN_3a02c [$3a02c-$3a1b8] is implemented in C (src/)
+; _CommitModifyCharacter [$3a02c-$3a1b8] is implemented in C (src/)
 
 ; _ModifyStrength [$3a1b8-$3a3f2] is implemented in C (src/)
 

@@ -22,7 +22,7 @@ extern __far BYTE LAB_55b50[];
 
 /*
  * JoystickButton   [$54ff0, original module m54ff0]
- * called from: FUN_56f08, JoystickDelta, OpenGamePort
+ * called from: InputJoyButton, JoystickDelta, OpenGamePort
  */
 BYTE JoystickButton(void)
 
@@ -84,7 +84,7 @@ WORD JoystickDirection(void)
 
 /*
  * ResetClipRect   [$55110, original module m54ff0]
- * called from: CenterOnCombatant, CenterView, ClearStatusLine, CombatantFalls, Draw3DView, FUN_38244, RedrawCombatCell, RedrawGroundAt ...
+ * called from: CenterOnCombatant, CenterView, ClearMenuLine, ClearStatusLine, CombatantFalls, Draw3DView, RedrawCombatCell, RedrawGroundAt ...
  */
 void ResetClipRect(void)
 
@@ -119,7 +119,7 @@ WORD ReverseBits(LONG p1)
 
 /*
  * MoveMem   [$553a0, original module m54ff0]
- * called from: AppendToLastGroup, CampFixParty, CopyGlibEntry, CopyHiddenScreen, DeleteChars, DeleteResourceGroup, DrawPicture, DropLastGroup ...
+ * called from: AppendToLastGroup, CampFixParty, CopyBytes, CopyGlibEntry, CopyHiddenScreen, DeleteChars, DeleteResourceGroup, DrawPicture ...
  */
 void MoveMem(UBYTE *p1,UBYTE *p2,WORD p3)
 

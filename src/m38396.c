@@ -8,14 +8,11 @@
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_72362;
 extern volatile UBYTE DAT_72364;
-extern volatile UBYTE DAT_72365;
 extern volatile WORD DAT_74f2e;
-extern volatile ULONG DAT_74f30;
 extern volatile UBYTE DAT_74f34;
 extern volatile UBYTE DAT_74f85;
 extern volatile WORD DAT_74f86;
 extern volatile WORD DAT_74f88;
-extern volatile WORD DAT_74f8e;
 extern UBYTE * volatile DAT_757c2;
 extern volatile UBYTE DAT_757c6;
 extern volatile UBYTE DAT_757c9;
@@ -26,15 +23,18 @@ extern __far BYTE LAB_38790[];
 extern __far BYTE LAB_38792[];
 extern __far BYTE LAB_38ce6[];
 extern __far BYTE LAB_38ce7[];
+extern volatile UBYTE MenuBarDirty;
 extern volatile UBYTE MenuEntries;
 extern volatile WORD MenuMode;
+extern volatile WORD MenuWordCountVar;
 extern Player * volatile PartyList;
+extern volatile ULONG PrevButtonClassProc;
 
 /*
- * FUN_38396   [$38396, original module m38396]
- * called from: FUN_2d49e
+ * WaitPressReturn   [$38396, original module m38396]
+ * called from: ShowMessageAndWait
  */
-void FUN_38396(void)
+void WaitPressReturn(void)
 
 {
   ShowPressReturn();
@@ -43,10 +43,10 @@ void FUN_38396(void)
 }
 
 /*
- * FUN_383a4   [$383a4, original module m38396]
+ * PressReturnMenu   [$383a4, original module m38396]
  * called from: ChooseMenu, EclHorizontalChoice
  */
-void FUN_383a4(WORD p1)
+void PressReturnMenu(WORD p1)
 
 {
   ShowPressReturn();
@@ -86,7 +86,7 @@ void MenuAlloc(WORD p1,UBYTE *p2)
 
 /*
  * MenuFree   [$38438, original module m38396]
- * called from: ChooseCoinType, DualClassMenu, EclVerticalMenu, FUN_37432, ShowPartySpellEffects, SpellListMenu, TakeMoney, TempleHealMenu ...
+ * called from: ChooseCoinType, DualClassMenu, EclVerticalMenu, FreeMenuPair, ShowPartySpellEffects, SpellListMenu, TakeMoney, TempleHealMenu ...
  */
 void MenuFree(UBYTE *p1)
 
@@ -105,10 +105,10 @@ void MenuFree(UBYTE *p1)
 }
 
 /*
- * FUN_3846a   [$3846a, original module m38396]
- * called from: FUN_386a4
+ * MenuBarKeyFilter   [$3846a, original module m38396]
+ * called from: AddMenuBarGadgets
  */
-LONG FUN_3846a(WORD p1,WORD p2)
+LONG MenuBarKeyFilter(WORD p1,WORD p2)
 
 {
   BYTE cVar2;
@@ -116,10 +116,10 @@ LONG FUN_3846a(WORD p1,WORD p2)
   
   while (cVar2 = KeyPressed(), cVar2 != '\0') {
     if (p2 == 0x13) {
-      FUN_3fd10();
+      ToggleSound();
     }
     else if (p2 == 0x14) {
-      FUN_3fd28();
+      ToggleMusic();
     }
     else {
       p2 = GetKey();
@@ -131,10 +131,10 @@ LONG FUN_3846a(WORD p1,WORD p2)
   }
   else {
     if (p2 == 0x13) {
-      FUN_3fd10();
+      ToggleSound();
     }
     if (p2 == 0x14) {
-      FUN_3fd28();
+      ToggleMusic();
     }
     lVar1 = 1;
     DAT_74f2e = p2;
@@ -143,10 +143,10 @@ LONG FUN_3846a(WORD p1,WORD p2)
 }
 
 /*
- * FUN_384e2   [$384e2, original module m38396]
- * called from: FUN_386a4
+ * MenuBarEscKeyFilter   [$384e2, original module m38396]
+ * called from: AddMenuBarGadgets
  */
-LONG FUN_384e2(WORD p1,WORD p2)
+LONG MenuBarEscKeyFilter(WORD p1,WORD p2)
 
 {
   BYTE cVar2;
@@ -154,10 +154,10 @@ LONG FUN_384e2(WORD p1,WORD p2)
   
   while (cVar2 = KeyPressed(), cVar2 != '\0') {
     if (p2 == 0x13) {
-      FUN_3fd10();
+      ToggleSound();
     }
     else if (p2 == 0x14) {
-      FUN_3fd28();
+      ToggleMusic();
     }
     else {
       p2 = GetKey();
@@ -168,11 +168,11 @@ LONG FUN_384e2(WORD p1,WORD p2)
     DAT_74f2e = p2;
   }
   else if (p2 == 0x13) {
-    FUN_3fd10();
+    ToggleSound();
     lVar1 = 0;
   }
   else if (p2 == 0x14) {
-    FUN_3fd28();
+    ToggleMusic();
     lVar1 = 0;
   }
   else {
@@ -231,10 +231,10 @@ WORD SplitMenuWords(UBYTE *p1,UBYTE *p2)
 }
 
 /*
- * FUN_386a4   [$386a4, original module m38396]
+ * AddMenuBarGadgets   [$386a4, original module m38396]
  * called from: ListMenu, PrepareMenuBar
  */
-void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
+void AddMenuBarGadgets(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
 
 {
   WORD iVar1;
@@ -263,16 +263,16 @@ void FUN_386a4(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
     iVar1 = iVar1 * 4 + 0x1f44;
   }
   if (((BYTE)p5 != '\0') && (AddUiGadget(7), **(BYTE **)p2 != '\0')) {
-    FUN_385d0(iVar1,p1,p2);
+    AddMenuWordGadgets(iVar1,p1,p2);
   }
   return;
 }
 
 /*
- * FUN_38796   [$38796, original module m38396]
- * called from: FUN_394a8
+ * TargetMapClickHandler   [$38796, original module m38396]
+ * called from: TargetMenuChoice
  */
-void FUN_38796(WORD p1,WORD p2,WORD p3)
+void TargetMapClickHandler(WORD p1,WORD p2,WORD p3)
 
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
@@ -285,10 +285,10 @@ void FUN_38796(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_387da   [$387da, original module m38396]
- * called from: FUN_3896e
+ * PartyListClickCurrent   [$387da, original module m38396]
+ * called from: AddPartyListGadget
  */
-void FUN_387da(WORD p1,WORD p2,WORD p3)
+void PartyListClickCurrent(WORD p1,WORD p2,WORD p3)
 
 {
     LONG frame_[6];   /* original stack frame: auStack_8=-$8, local_6=-$6 */
@@ -317,7 +317,7 @@ void FUN_387da(WORD p1,WORD p2,WORD p3)
     DAT_72362 = 1;
   }
   for (; (WORD)uVar3 != (*(WORD *)((UBYTE *)frame_ + 2)) / 4; uVar3 = (LONG)((WORD)uVar3 + 1) % (LONG)DAT_779de & 0xffff) {
-    cVar2 = FUN_10010();
+    cVar2 = IsPartyOrderMoving();
     if (cVar2 == '\0') {
       CyclePartyMember(0x85);
     }
@@ -327,7 +327,7 @@ void FUN_387da(WORD p1,WORD p2,WORD p3)
   }
   if (DAT_72362 == '\0') {
     if (MenuMode == 0xc) {
-      FUN_38192(1);
+      SetTreasurePartyPick(1);
     }
     ShowPartyList(CurrentPlayer);
   }
@@ -335,35 +335,35 @@ void FUN_387da(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_38a7c   [$38a7c, original module m38396]
- * called from: ChooseIconBody, ChooseIconHead, ClearStatusLine, DrawCombatFrame, DrawPlainFrame, FUN_1e6c4, FUN_278cc, FUN_38276 ...
+ * InvalidateMenuBar   [$38a7c, original module m38396]
+ * called from: AskRollScoresChoice, ChooseIconBody, ChooseIconHead, ClearStatusLine, CombatMenuChoice, DrawCombatFrame, DrawPlainFrame, IconEditorMain ...
  */
-void FUN_38a7c(void)
+void InvalidateMenuBar(void)
 
 {
-  DAT_72365 = 1;
+  MenuBarDirty = 1;
   return;
 }
 
 /*
- * FUN_38b72   [$38b72, original module m38396]
- * called from: FUN_390a2, FUN_3920c, FUN_394a8, FUN_395e0, FUN_39734, FUN_39834, PrepareMenuBar, WaitContinue ...
+ * SetMenuWordCount   [$38b72, original module m38396]
+ * called from: ChooseCharMenuChoice, CombatMenuChoice, ExploreMenuChoice, ModifyMenuChoice, OverlandMenuChoice, PrepareMenuBar, TargetMenuChoice, WaitContinue ...
  */
-void FUN_38b72(WORD p1)
+void SetMenuWordCount(WORD p1)
 
 {
-  DAT_74f8e = p1;
+  MenuWordCountVar = p1;
   return;
 }
 
 /*
- * FUN_38b7a   [$38b7a, original module m38396]
+ * MenuWordCount   [$38b7a, original module m38396]
  * called from: WaitMenuChoice
  */
-WORD FUN_38b7a(void)
+WORD MenuWordCount(void)
 
 {
-  return DAT_74f8e;
+  return MenuWordCountVar;
 }
 
 /*
@@ -391,8 +391,8 @@ void BuildMenuHotkeys(UBYTE *p1)
     while( true ) {
       if ((UBYTE)sVar2 <= bVar4) {
         uVar3 = StrLength((LONG)&DAT_74f34);
-        if ((*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == ' ') ||
-           (*(BYTE *)((LONG)&DAT_74f30 + (LONG)(WORD)(uVar3 & 0xff) + 3) == '@')) {
+        if ((*(BYTE *)((LONG)&PrevButtonClassProc + (LONG)(WORD)(uVar3 & 0xff) + 3) == ' ') ||
+           (*(BYTE *)((LONG)&PrevButtonClassProc + (LONG)(WORD)(uVar3 & 0xff) + 3) == '@')) {
           DeleteChars(&DAT_74f34,uVar3 & 0xff,1);
         }
         return;

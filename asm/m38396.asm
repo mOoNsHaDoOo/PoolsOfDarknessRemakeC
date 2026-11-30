@@ -4,29 +4,29 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_385d0
+	xdef	_AddMenuWordGadgets
 	xdef	_LAB_38790
 	xdef	_LAB_38792
-	xdef	_FUN_388ac
-	xdef	_FUN_3896e
+	xdef	_PartyListClickChosen
+	xdef	_AddPartyListGadget
 	xdef	_LAB_38ce6
 	xdef	_LAB_38ce7
 	xref	_SetChosenPlayer
 	xref	_GetChosenPlayer
-	xref	_FUN_38396
-	xref	_FUN_383a4
+	xref	_WaitPressReturn
+	xref	_PressReturnMenu
 	xref	_MenuAlloc
 	xref	_MenuFree
-	xref	_FUN_3846a
-	xref	_FUN_384e2
+	xref	_MenuBarKeyFilter
+	xref	_MenuBarEscKeyFilter
 	xref	_SplitMenuWords
-	xref	_FUN_386a4
-	xref	_FUN_38796
-	xref	_FUN_387da
-	xref	_FUN_38a7c
+	xref	_AddMenuBarGadgets
+	xref	_TargetMapClickHandler
+	xref	_PartyListClickCurrent
+	xref	_InvalidateMenuBar
 	xref	_PrepareMenuBar
-	xref	_FUN_38b72
-	xref	_FUN_38b7a
+	xref	_SetMenuWordCount
+	xref	_MenuWordCount
 	xref	_BuildMenuHotkeys
 	xref	_ALV_701c2
 	xref	_ALV_70a56
@@ -41,7 +41,7 @@
 	xref	_DAT_74f2a
 	xref	_DAT_74f2c
 	xref	_DAT_74f85
-	xref	_DAT_74f8e
+	xref	_MenuWordCountVar
 	xref	_PartyList
 	xref	_DAT_77930
 	xref	_DAT_77932
@@ -49,26 +49,26 @@
 
 	section	text,code
 
-; _FUN_38396 [$38396-$383a4] is implemented in C (src/)
+; _WaitPressReturn [$38396-$383a4] is implemented in C (src/)
 
-; _FUN_383a4 [$383a4-$383c8] is implemented in C (src/)
+; _PressReturnMenu [$383a4-$383c8] is implemented in C (src/)
 
 ; _MenuAlloc [$383c8-$38438] is implemented in C (src/)
 
 ; _MenuFree [$38438-$3846a] is implemented in C (src/)
 
-; _FUN_3846a [$3846a-$384e2] is implemented in C (src/)
+; _MenuBarKeyFilter [$3846a-$384e2] is implemented in C (src/)
 
-; _FUN_384e2 [$384e2-$3854a] is implemented in C (src/)
+; _MenuBarEscKeyFilter [$384e2-$3854a] is implemented in C (src/)
 
 ; _SplitMenuWords [$3854a-$385d0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_385d0   [$385d0]
-; called from: _FUN_386a4
+; _AddMenuWordGadgets   [$385d0]
+; called from: _AddMenuBarGadgets
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_385d0:
+_AddMenuWordGadgets:
 	movem.l	d2-d6/a2,-(sp)
 	move.w	28(sp),d4
 	movea.l	32(sp),a2
@@ -155,22 +155,22 @@ _LAB_38696:
 	movem.l	(sp)+,d2-d6/a2
 	rts
 
-; _FUN_386a4 [$386a4-$38790] is implemented in C (src/)
+; _AddMenuBarGadgets [$386a4-$38790] is implemented in C (src/)
 _LAB_38790:
 	dc.b	$20,$00
 _LAB_38792:
 	dc.b	$25,$73,$00,$00
 
-; _FUN_38796 [$38796-$387da] is implemented in C (src/)
+; _TargetMapClickHandler [$38796-$387da] is implemented in C (src/)
 
-; _FUN_387da [$387da-$388ac] is implemented in C (src/)
+; _PartyListClickCurrent [$387da-$388ac] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_388ac   [$388ac]
-; called from: _FUN_3896e
+; _PartyListClickChosen   [$388ac]
+; called from: _AddPartyListGadget
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
 ;----------------------------------------------------------------------
-_FUN_388ac:
+_PartyListClickChosen:
 	link.w	a5,#$fffc
 	movem.l	d2-d4/a2,-(sp)
 	pea	-4(a5)
@@ -245,11 +245,11 @@ _LAB_3895a:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_3896e   [$3896e]
-; called from: $704f4, _FUN_278cc, _FUN_395e0, _FUN_39734, _WaitContinue
+; _AddPartyListGadget   [$3896e]
+; called from: $704f4, _ChooseCharMenuChoice, _ExploreMenuChoice, _PartyMenuGadgets, _WaitContinue
 ; stack parameters: 4(sp) word, 6(sp) word
 ;----------------------------------------------------------------------
-_FUN_3896e:
+_AddPartyListGadget:
 	movem.l	d2-d3/a2,-(sp)
 	move.w	16(sp),d3
 	move.w	18(sp),d2
@@ -273,7 +273,7 @@ _LAB_38996:
 	asl.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	#$2a,-(sp)
-	move.w	_DAT_74f8e(a4),-(sp)
+	move.w	_MenuWordCountVar(a4),-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#6,sp
 _LAB_389bc:
@@ -282,7 +282,7 @@ _LAB_389c0:
 	cmpi.w	#7,_MenuMode(a4)
 	bne.w	_LAB_389fa
 	clr.w	-(sp)
-	pea	_FUN_388ac(pc)
+	pea	_PartyListClickChosen(pc)
 	move.w	#$22,-(sp)
 	move.w	#$a0,d0
 	sub.w	d2,d0
@@ -306,7 +306,7 @@ _LAB_389fa:
 _LAB_38a0a:
 	clr.w	-(sp)
 	move.w	#$14,-(sp)
-	pea	_FUN_387da
+	pea	_PartyListClickCurrent
 	move.w	#$22,-(sp)
 	move.w	#$a0,d0
 	sub.w	d2,d0
@@ -324,7 +324,7 @@ _LAB_38a0a:
 	bra.w	_LAB_38a70
 _LAB_38a40:
 	clr.w	-(sp)
-	pea	_FUN_387da
+	pea	_PartyListClickCurrent
 	move.w	#$22,-(sp)
 	move.w	#$a0,d0
 	sub.w	d2,d0
@@ -344,13 +344,13 @@ _LAB_38a70:
 	movem.l	(sp)+,d2-d3/a2
 	rts
 
-; _FUN_38a7c [$38a7c-$38a84] is implemented in C (src/)
+; _InvalidateMenuBar [$38a7c-$38a84] is implemented in C (src/)
 
 ; _PrepareMenuBar [$38a84-$38b72] is implemented in C (src/)
 
-; _FUN_38b72 [$38b72-$38b7a] is implemented in C (src/)
+; _SetMenuWordCount [$38b72-$38b7a] is implemented in C (src/)
 
-; _FUN_38b7a [$38b7a-$38b80] is implemented in C (src/)
+; _MenuWordCount [$38b7a-$38b80] is implemented in C (src/)
 
 ; _BuildMenuHotkeys [$38b80-$38ce6] is implemented in C (src/)
 _LAB_38ce6:

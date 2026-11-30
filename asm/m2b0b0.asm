@@ -7,7 +7,7 @@
 	xdef	_BandageDying
 	xref	_PlayerMessage
 	xref	_HasRangedWeapon
-	xref	_FUN_2b0e6
+	xref	_IsThrowingWeaponReadied
 	xref	_GetAmmunition
 	xref	_MakeItem
 	xref	_PartyList
@@ -16,7 +16,7 @@
 
 ; _HasRangedWeapon [$2b0b0-$2b0e6] is implemented in C (src/)
 
-; _FUN_2b0e6 [$2b0e6-$2b132] is implemented in C (src/)
+; _IsThrowingWeaponReadied [$2b0e6-$2b132] is implemented in C (src/)
 
 ; _GetAmmunition [$2b132-$2b1aa] is implemented in C (src/)
 

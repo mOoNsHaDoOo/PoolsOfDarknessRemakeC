@@ -10,7 +10,7 @@ extern volatile BYTE SpellTargetCount;
 
 /*
  * SpellReduce   [$40964, original module m40964]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellReduce(void)
 

@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_74ff4;
-extern volatile BYTE DAT_74ff7;
 extern volatile LONG DAT_74ff8;
+extern volatile BYTE MusicModuleLoaded;
+extern volatile UBYTE MusicOnFlag;
 
 /*
  * ReadSoundsFile   [$3fc9c, original module m3fc9c]
@@ -29,10 +29,10 @@ WORD ReadSoundsFile(WORD p1)
 void LoadSounds(void)
 
 {
-  if (DAT_74ff7 != '\0') {
+  if (MusicModuleLoaded != '\0') {
     StopMusicTask();
   }
   LoadFromDisk(0x31,"sounds.glb",0,ReadSoundsFile);
-  DAT_74ff4 = 1;
+  MusicOnFlag = 1;
   return;
 }

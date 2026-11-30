@@ -9,7 +9,7 @@ extern Player * volatile FirstSpellTarget;
 
 /*
  * SpellCureBlindness   [$4146e, original module m4146e]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellCureBlindness(void)
 

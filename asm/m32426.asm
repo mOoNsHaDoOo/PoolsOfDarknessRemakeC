@@ -154,7 +154,7 @@ _LAB_325a4:
 	move.w	#$46,-(sp)
 	move.l	-4(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _FUN_3d4ca
+	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
 	movea.l	-4(a5),a0
 	move.b	d2,58(a0)
 	movea.l	-4(a5),a0

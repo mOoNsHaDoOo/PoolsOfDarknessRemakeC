@@ -24,7 +24,7 @@ void FUN_58776(void)
 
 /*
  * SetGadgetClass   [$58778, original module m58776]
- * called from: FUN_38160
+ * called from: InstallButtonClass
  */
 LONG SetGadgetClass(WORD p1,UBYTE *p2)
 
@@ -40,7 +40,7 @@ LONG SetGadgetClass(WORD p1,UBYTE *p2)
 
 /*
  * BeginGadgets   [$587b0, original module m58776]
- * called from: ChooseIconBody, ChooseIconHead, FUN_1e6c4, FUN_278cc, IconEditorMain, ListMenu, PickRaceClassScreen, PrepareMenuBar ...
+ * called from: AskRollScoresChoice, ChooseIconBody, ChooseIconHead, IconEditorMain, ListMenu, PartyMenuGadgets, PickRaceClassScreen, PrepareMenuBar ...
  */
 void BeginGadgets(void)
 

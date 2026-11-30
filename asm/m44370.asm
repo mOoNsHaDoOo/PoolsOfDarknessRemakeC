@@ -23,7 +23,7 @@
 	xref	_ALV_70be8
 	xref	_SpellTargets
 	xref	_FirstSpellTarget
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_75e21
 	xref	_DAT_75e29
 	xref	_DamageType
@@ -36,7 +36,7 @@
 
 ;----------------------------------------------------------------------
 ; _BreathWeapon   [$44370]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: 4(sp) ptr, 8(sp) ptr
 ;----------------------------------------------------------------------
 _BreathWeapon:
@@ -115,7 +115,7 @@ _LAB_4442c:
 	pea	_DAT_75e29(a4)
 	move.w	#1,-(sp)
 	move.w	#$17,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	tst.b	_DAT_75e29(a4)
 	lea	16(sp),sp

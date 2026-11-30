@@ -272,11 +272,11 @@ L_1e64c:
     strcpy((LONG)local_14,(LONG)p1->name);
     MakeFileName(local_14);
     if (local_14[0] == '\0') {
-      cVar1 = FUN_2cad8();
+      cVar1 = LastInputAccepted();
       if (cVar1 != '\0') goto L_1e64c;
     }
     if ((local_14[0] < '0') || ('9' < local_14[0])) {
-      cVar1 = FUN_2cad8();
+      cVar1 = LastInputAccepted();
       return cVar1;
     }
   } while( true );

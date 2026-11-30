@@ -20,7 +20,7 @@ void Show3DSprite(WORD p1)
     QuitGame();
   }
   if (DAT_77436 != (UBYTE *)0x0) {
-    FUN_2c4f8(3,3,p1 & 0xff,DAT_77436);
+    DrawPictureFrameAtCell(3,3,p1 & 0xff,DAT_77436);
     SetCurrentPicture(DAT_77436);
     WaitMillis(300);
     UpdateScreen();

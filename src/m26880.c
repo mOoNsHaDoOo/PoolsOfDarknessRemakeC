@@ -12,16 +12,16 @@ extern volatile WORD DAT_749ca;
 extern volatile WORD DAT_749cc;
 extern volatile WORD DAT_749ce;
 extern volatile UBYTE DAT_77703;
-extern volatile UBYTE DAT_77902;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
+extern volatile UBYTE SaveRollValue;
 
 /*
- * FUN_26880   [$26880, original module m26880]
+ * EffectArmorClassMinus4   [$26880, original module m26880]
  * called from: InstallEffectHandlers
  */
-void FUN_26880(UBYTE *p1)
+void EffectArmorClassMinus4(UBYTE *p1)
 
 {
   p1[0x187] = p1[0x187] + -4;
@@ -100,11 +100,11 @@ void EffectIronSkin(UBYTE *p1)
 void EffectMindBlank(void)
 
 {
-  FUN_23fae(0xb);
-  FUN_23fae(0x23);
-  FUN_23fae(0x34);
-  FUN_23fae(0x44);
-  FUN_23fae(0x6f);
+  CancelIncomingEffect(0xb);
+  CancelIncomingEffect(0x23);
+  CancelIncomingEffect(0x34);
+  CancelIncomingEffect(0x44);
+  CancelIncomingEffect(0x6f);
   return;
 }
 
@@ -120,14 +120,14 @@ void EffectNeedsPlus2Weapon(void)
 }
 
 /*
- * FUN_269de   [$269de, original module m26880]
+ * EffectAutoSaveDamageBit4   [$269de, original module m26880]
  * called from: InstallEffectHandlers
  */
-void FUN_269de(void)
+void EffectAutoSaveDamageBit4(void)
 
 {
   if ((DamageType & 0x10) != 0) {
-    DAT_77902 = 0x14;
+    SaveRollValue = 0x14;
   }
   return;
 }
@@ -143,10 +143,10 @@ void FUN_269f0(void)
 }
 
 /*
- * FUN_269f2   [$269f2, original module m26880]
+ * EffectToggleItemEffect   [$269f2, original module m26880]
  * called from: InstallEffectHandlers
  */
-void FUN_269f2(Player *p1,UBYTE *p2,WORD p3)
+void EffectToggleItemEffect(Player *p1,UBYTE *p2,WORD p3)
 
 {
   DAT_77703 = 0;
@@ -208,21 +208,22 @@ void SetLoadGroup(WORD p1)
 }
 
 /*
- * FUN_26e6e   [$26e6e, original module m26880]
+ * ReadDataFileBlock   [$26e6e, original module m26880]
  * called from: LoadDataFile
  */
-LONG FUN_26e6e(WORD p1)
+LONG ReadDataFileBlock(WORD p1)
 
 {
   WORD sVar2;
   LONG lVar1;
   
-  sVar2 = FUN_51db6(p1,DAT_749ce);
+  sVar2 = GlibFileHasEntry(p1,DAT_749ce);
   if (sVar2 < 0) {
     lVar1 = 0;
   }
   else {
-    if ((sVar2 == 0) && (sVar2 = FUN_51db6(p1,DAT_749ce + DAT_749cc * 100), sVar2 < 0)) {
+    if ((sVar2 == 0) && (sVar2 = GlibFileHasEntry(p1,DAT_749ce + DAT_749cc * 100), sVar2 < 0))
+    {
       return 0;
     }
     if (sVar2 == 0) {

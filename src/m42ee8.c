@@ -12,7 +12,7 @@ extern volatile BYTE SpellTargetCount;
 
 /*
  * PotionOfInvisibility   [$42ee8, original module m42ee8]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void PotionOfInvisibility(void)
 
@@ -22,10 +22,10 @@ void PotionOfInvisibility(void)
 }
 
 /*
- * FUN_42f08   [$42f08, original module m42ee8]
- * called from: FUN_44d32
+ * SpellCureLightWoundsAlt   [$42f08, original module m42ee8]
+ * called from: InitSpellHandlers
  */
-void FUN_42f08(void)
+void SpellCureLightWoundsAlt(void)
 
 {
   WORD p2;

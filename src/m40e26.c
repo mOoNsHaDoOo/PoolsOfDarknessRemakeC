@@ -12,7 +12,7 @@ extern __far BYTE LAB_40e76[];
 
 /*
  * SpellSpiritualHammer   [$40e26, original module m40e26]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellSpiritualHammer(void)
 
@@ -24,7 +24,7 @@ void SpellSpiritualHammer(void)
 
 /*
  * SpellInvisibility   [$40e58, original module m40e26]
- * called from: FUN_44b98, FUN_44d32
+ * called from: InitSpellHandlers, InitSpellHandlersPart1
  */
 void SpellInvisibility(void)
 

@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_77702;
+extern volatile UBYTE IncomingEffect;
 
 /*
  * ApplySpellEffect   [$23ab6, original module m23ab6]
- * called from: AffectSpellTargets, ApplySpellToTargets, ConfusionEffect, EffectTerrifyAura, FUN_22822, FeeblemindGaze, ParalyzingGaze, ParalyzingPoison ...
+ * called from: AffectSpellTargets, ApplySpellToTargets, CheckCombatantInCloud, ConfusionEffect, EffectTerrifyAura, FeeblemindGaze, ParalyzingGaze, ParalyzingPoison ...
  */
 void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,UBYTE *p8
                      )
@@ -23,13 +23,13 @@ void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7
   
   p3_00 = p8;
   sVar1 = p2;
-  DAT_77702 = (UBYTE)p2;
+  IncomingEffect = (UBYTE)p2;
   TriggerEvent(9,(UBYTE *)&p1);
-  if ((DAT_77702 == 0) || (((BYTE)p7 != '\0' && ((BYTE)p6 == 1)))) {
+  if ((IncomingEffect == 0) || (((BYTE)p7 != '\0' && ((BYTE)p6 == 1)))) {
     PlayerMessage(p1,"is Unaffected",10,1);
   }
   else {
-    cVar2 = FindEffect(p1,(UWORD)DAT_77702,(UBYTE *)&local_8);
+    cVar2 = FindEffect(p1,(UWORD)IncomingEffect,(UBYTE *)&local_8);
     if ((cVar2 != '\0') && (*(WORD *)((LONG)&local_8->next + 2) != 0)) {
       RemoveEffect(p1,sVar1 & 0xff,local_8);
     }

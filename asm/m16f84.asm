@@ -7,14 +7,14 @@
 	xdef	_LAB_17468
 	xdef	_LAB_17471
 	xref	_MonsterTurn
-	xref	_FUN_17372
+	xref	_MonsterEndTurn
 	xref	_CheckCombatHotkeys
 
 	section	text,code
 
 ; _MonsterTurn [$16f84-$17372] is implemented in C (src/)
 
-; _FUN_17372 [$17372-$173c0] is implemented in C (src/)
+; _MonsterEndTurn [$17372-$173c0] is implemented in C (src/)
 
 ; _CheckCombatHotkeys [$173c0-$17468] is implemented in C (src/)
 _LAB_17468:

@@ -39,7 +39,8 @@ void CampMagicMenu(UBYTE *p1)
     local_5 = 0;
     p1_00 = 0;
     while (bVar1 = (UBYTE)p1_00, bVar1 < 6) {
-      if (((bVar1 != 4) || (GameVars->unk_02c < 100)) || (GameVars->unk_02b != 1)) {
+      if (((bVar1 != 4) || (GameVars->rest_encounter_chance < 100)) ||
+         (GameVars->rest_encounter_period != 1)) {
         MenuAddEntry(p1_00,&local_5);
       }
       p1_00 = (UWORD)(UBYTE)(bVar1 + 1);
@@ -124,7 +125,7 @@ void MoveMemberUp(void)
 
 /*
  * MoveMemberDown   [$11398, original module m1120a]
- * called from: FUN_387da, PartyOrderMenu
+ * called from: PartyListClickCurrent, PartyOrderMenu
  */
 void MoveMemberDown(void)
 
@@ -166,7 +167,7 @@ void DifficultyMenu(void)
   UBYTE bVar1;
   UBYTE bVar2;
   
-  bVar2 = GameVars->unk_027;
+  bVar2 = GameVars->difficulty;
   DAT_757b0 = bVar2;
   MenuInitEntries(4);
   bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_735a6,0,1);
@@ -180,7 +181,7 @@ void DifficultyMenu(void)
     CyclePartyMember((UWORD)bVar1);
     PrintPartyRow(CurrentPlayer,1);
   }
-  GameVars->unk_027 = bVar2;
+  GameVars->difficulty = bVar2;
   return;
 }
 

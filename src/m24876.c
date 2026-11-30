@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_77902;
 extern volatile BYTE HitRollValue;
+extern volatile BYTE SaveRollValue;
 
 /*
  * BlindnessEffect   [$24876, original module m24876]
@@ -19,7 +19,7 @@ void BlindnessEffect(UBYTE *p1,WORD p2,WORD p3,WORD p4)
     HitRollValue = HitRollValue + -4;
     p1[0x187] = p1[0x187] + -4;
     p1[0x188] = p1[0x188] + -4;
-    DAT_77902 = DAT_77902 + -4;
+    SaveRollValue = SaveRollValue + -4;
   }
   return;
 }

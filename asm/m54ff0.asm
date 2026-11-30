@@ -13,7 +13,7 @@
 	xdef	_FUN_55406
 	xdef	_MergePlanes5
 	xdef	_ScrollPlanes
-	xdef	_FUN_55608
+	xdef	_InputHandlerEntry
 	xdef	_FUN_55618
 	xdef	_TranslatePlanes4
 	xdef	_TranslatePlanes5
@@ -58,7 +58,7 @@
 
 ;----------------------------------------------------------------------
 ; _SetClipRect   [$5507a]
-; called from: $70a10, _ClearStatusLine, _ClipCombatView, _Draw3DView, _FUN_38244, _SliderDrawKnob
+; called from: $70a10, _ClearMenuLine, _ClearStatusLine, _ClipCombatView, _Draw3DView, _SliderDrawKnob
 ; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
 ;----------------------------------------------------------------------
 _SetClipRect:
@@ -350,7 +350,7 @@ _LAB_553fc:
 
 ;----------------------------------------------------------------------
 ; _MergePlanes4   [$55402]
-; called from: _FUN_53214
+; called from: _MergeScreenPlanes
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) long, 28(sp) long, 32(sp) long
 ;----------------------------------------------------------------------
 _MergePlanes4:
@@ -426,7 +426,7 @@ _LAB_554a0:
 
 ;----------------------------------------------------------------------
 ; _MergePlanes5   [$554a8]
-; called from: _FUN_53214
+; called from: _MergeScreenPlanes
 ; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) ptr, 28(sp) long, 32(sp) long, 36(sp) long, 40(sp) ptr
 ;----------------------------------------------------------------------
 _MergePlanes5:
@@ -548,11 +548,11 @@ _LAB_55598:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_55608   [$55608]
+; _InputHandlerEntry   [$55608]
 ; called from: $59aaa, _OpenInput
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_55608:
+_InputHandlerEntry:
 	movem.l	a0-a1,-(sp)
 	jsr	_InputHandler
 	addq.l	#8,sp
@@ -709,7 +709,7 @@ _LAB_557a2:
 
 ;----------------------------------------------------------------------
 ; _MoveMemLong   [$557aa]
-; called from: _FUN_516d2, _MoveMem
+; called from: _MoveMem, _ResourceMoveBytes
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
 _MoveMemLong:

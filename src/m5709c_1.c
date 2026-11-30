@@ -9,7 +9,7 @@ extern volatile BYTE SoundOn;
 
 /*
  * SetSoundEnabled   [$5729a, original module m5709c_1]
- * called from: FUN_3fa6c, FUN_3fd10, ResumeMusic
+ * called from: PlayModuleSong, ResumeMusic, ToggleSound
  */
 void SetSoundEnabled(WORD p1)
 
@@ -23,7 +23,7 @@ void SetSoundEnabled(WORD p1)
 
 /*
  * SoundEnabled   [$572a6, original module m5709c_1]
- * called from: FUN_3fa6c, FUN_3fd10, PlaySampleAtRate, PlaySampleRepeat, PlaySampleTimes, PlaySound
+ * called from: PlayModuleSong, PlaySampleAtRate, PlaySampleRepeat, PlaySampleTimes, PlaySound, ToggleSound
  */
 BYTE SoundEnabled(void)
 

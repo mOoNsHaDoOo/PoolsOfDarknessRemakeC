@@ -9,7 +9,7 @@ extern __far BYTE LAB_426e6[];
 
 /*
  * SpellFaerieFire   [$426d8, original module m426d8]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellFaerieFire(void)
 

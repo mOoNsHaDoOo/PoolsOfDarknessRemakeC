@@ -18,10 +18,10 @@ extern __far BYTE LAB_3b037[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_39e20   [$39e20, original module m39e18_1]
+ * ModifyFieldClicked   [$39e20, original module m39e18_1]
  * called from: ModifyCharacter
  */
-BYTE FUN_39e20(void)
+BYTE ModifyFieldClicked(void)
 
 {
   return DAT_74f90;
@@ -55,7 +55,7 @@ void EditCharacterName(void)
     }
     cVar4 = PollKey();
   } while (cVar4 == '\0');
-  bVar5 = FUN_48946();
+  bVar5 = ReadGameKey();
   uVar6 = (UWORD)bVar5;
   if (((uVar6 < 0x31) || (0x39 < uVar6)) && (uVar6 != 0x5c)) {
     if ((bVar5 & 0x80) == 0) {

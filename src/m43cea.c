@@ -19,11 +19,11 @@ extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
 
 /*
- * FUN_43cea   [$43cea, original module m43cea]
+ * MeteorLineOfSight   [$43cea, original module m43cea]
  * called from: SpellMeteorSwarm
  */
-BYTE FUN_43cea(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4,LONG p5,LONG p6,UBYTE *p7,
-              UBYTE *p8,LONG p9)
+BYTE MeteorLineOfSight(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4,LONG p5,LONG p6,UBYTE *p7,
+                      UBYTE *p8,LONG p9)
 
 {
   BYTE cVar1;
@@ -55,7 +55,7 @@ BYTE FUN_43cea(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4,LONG p5,LONG p6,UBYTE *p7,
 
 /*
  * SpellMeteorSwarm   [$43dc4, original module m43cea]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellMeteorSwarm(void)
 
@@ -89,8 +89,8 @@ void SpellMeteorSwarm(void)
     ClearMem((LONG)&SpellTargets,4);
     uVar5 = 1;
     do {
-      cVar3 = FUN_43cea(uVar5,p2,&(*(BYTE *)((UBYTE *)frame_ + 4)),&(*(BYTE *)((UBYTE *)frame_ + 5)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 6)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 7)),&(*(BYTE *)((UBYTE *)frame_ + 3)),
-                        (LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
+      cVar3 = MeteorLineOfSight(uVar5,p2,&(*(BYTE *)((UBYTE *)frame_ + 4)),&(*(BYTE *)((UBYTE *)frame_ + 5)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 6)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 2)),&(*(BYTE *)((UBYTE *)frame_ + 7)),
+                                &(*(BYTE *)((UBYTE *)frame_ + 3)),(LONG)&(*(WORD *)((UBYTE *)frame_ + 0)));
       bVar1 = (BYTE)uVar5 + 1;
       uVar5 = (UWORD)bVar1;
       if (4 < bVar1) break;
@@ -104,7 +104,7 @@ void SpellMeteorSwarm(void)
     DAT_75e25 = 1;
     CenterOnCombatant(p1,uVar5,1,0);
     LoadMissileFrames(0x20);
-    FUN_2b99a(uVar5,0x20);
+    LoadMissileFrameForDir(uVar5,0x20);
     AnimateMissile((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0x1e);
     DAT_76c50 = (*(BYTE *)((UBYTE *)frame_ + 3));
     DAT_76c51 = (*(BYTE *)((UBYTE *)frame_ + 2));

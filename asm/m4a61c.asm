@@ -143,7 +143,7 @@ _LAB_4a7cc:
 	move.l	-30(a5),-26(a5)
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	move.b	#1,-31(a5)
-	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
+	jsr	_ALV_70834(a4)                     ; far call -> _DrawPictureFrame
 	clr.w	-34(a5)
 _LAB_4a7e4:
 	move.w	#$13,-(sp)

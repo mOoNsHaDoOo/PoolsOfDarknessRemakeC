@@ -9,10 +9,10 @@ extern volatile WORD DamageAmount;
 extern volatile BYTE HitRollValue;
 
 /*
- * FUN_2691a   [$2691a, original module m26880_1]
+ * EffectDamageAndHitMinus2   [$2691a, original module m26880_1]
  * called from: InstallEffectHandlers
  */
-void FUN_2691a(void)
+void EffectDamageAndHitMinus2(void)
 
 {
   if (DamageAmount < 3) {

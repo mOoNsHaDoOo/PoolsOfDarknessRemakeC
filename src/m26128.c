@@ -51,10 +51,10 @@ void EffectNeedsPlus1Weapon(void)
 }
 
 /*
- * FUN_26174   [$26174, original module m26128]
+ * EffectFireDamage4d6   [$26174, original module m26128]
  * called from: InstallEffectHandlers
  */
-void FUN_26174(UBYTE *p1)
+void EffectFireDamage4d6(UBYTE *p1)
 
 {
   Player *p1_00;
@@ -153,10 +153,10 @@ void CharmEffect(Player *p1,UBYTE *p2,WORD p3)
 }
 
 /*
- * FUN_262f6   [$262f6, original module m26128]
+ * EffectFireDamage2d6   [$262f6, original module m26128]
  * called from: InstallEffectHandlers
  */
-void FUN_262f6(UBYTE *p1)
+void EffectFireDamage2d6(UBYTE *p1)
 
 {
   Player *p1_00;

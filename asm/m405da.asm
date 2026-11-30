@@ -15,7 +15,7 @@
 
 ;----------------------------------------------------------------------
 ; _SpellCurse   [$405da]
-; called from: _FUN_44b98
+; called from: _InitSpellHandlersPart1
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SpellCurse:

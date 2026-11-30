@@ -8,7 +8,7 @@
 	xdef	_LAB_4eb40
 	xdef	_PrintMessageV
 	xdef	_PrintMessage
-	xdef	_FUN_4ed1c
+	xdef	_PrintMessageNoWait
 	xdef	_PrintMessageWait
 	xdef	_MessageAskYesNo
 	xdef	_FadePalette
@@ -20,10 +20,10 @@
 	xref	_InputNumber
 	xref	_SetAltRandomSeed
 	xref	_AltRandomBelow
-	xref	_FUN_4eb8e
+	xref	_SetWaitPointer
 	xref	_PushMessageWindow
 	xref	_SetMessageColour
-	xref	_FUN_4ebf8
+	xref	_SetMessageBeep
 	xref	_PopMessageWindow
 	xref	_InitMusic
 	xref	_CloseMusic
@@ -59,7 +59,7 @@
 	xref	_DAT_73860
 	xref	_DAT_7386a
 	xref	_DAT_73874
-	xref	_DAT_7387e
+	xref	_MessageBeepFlag
 	xref	_DAT_77d98
 	xref	_MusicTickHook
 
@@ -446,19 +446,19 @@ _LAB_4eb40:
 
 ; _AltRandomBelow [$4eb62-$4eb8e] is implemented in C (src/)
 
-; _FUN_4eb8e [$4eb8e-$4eb9c] is implemented in C (src/)
+; _SetWaitPointer [$4eb8e-$4eb9c] is implemented in C (src/)
 
 ; _PushMessageWindow [$4eb9c-$4ebe4] is implemented in C (src/)
 
 ; _SetMessageColour [$4ebe4-$4ebf8] is implemented in C (src/)
 
-; _FUN_4ebf8 [$4ebf8-$4ec00] is implemented in C (src/)
+; _SetMessageBeep [$4ebf8-$4ec00] is implemented in C (src/)
 
 ; _PopMessageWindow [$4ec00-$4ec0c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PrintMessageV   [$4ec0c]
-; called from: _FUN_4ed1c, _MessageAskYesNo, _PrintMessage, _PrintMessageWait
+; called from: _MessageAskYesNo, _PrintMessage, _PrintMessageNoWait, _PrintMessageWait
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
 _PrintMessageV:
@@ -555,11 +555,11 @@ _PrintMessage:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4ed1c   [$4ed1c]
-; called from: $708ba, _AskForDisk, _FUN_270fa, _FUN_2d49e
+; _PrintMessageNoWait   [$4ed1c]
+; called from: $708ba, _AskForDisk, _InsertDiskMessage, _ShowMessageAndWait
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
-_FUN_4ed1c:
+_PrintMessageNoWait:
 	move.w	#1,-(sp)
 	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
 	pea	10(sp)
@@ -578,7 +578,7 @@ _PrintMessageWait:
 	pea	10(sp)
 	move.l	10(sp),-(sp)
 	jsr	_PrintMessageV(pc)
-	tst.b	_DAT_7387e(a4)
+	tst.b	_MessageBeepFlag(a4)
 	lea	10(sp),sp
 	beq.w	_LAB_4ed58
 	jsr	_Beep
@@ -731,7 +731,7 @@ _LAB_4eec2:
 
 ;----------------------------------------------------------------------
 ; _FadePalette   [$4eece]
-; called from: $708c0, _FUN_2c6f0
+; called from: $708c0, _FadeToPicturePalette
 ; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
 ;----------------------------------------------------------------------
 _FadePalette:

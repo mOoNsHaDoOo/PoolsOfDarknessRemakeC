@@ -4,31 +4,31 @@
 
 	include	"pod.i"
 
-	xref	_FUN_56eb6
-	xref	_FUN_56ed0
-	xref	_FUN_56ee2
-	xref	_FUN_56ef2
-	xref	_FUN_56efa
-	xref	_FUN_56f02
-	xref	_FUN_56f08
+	xref	_InputMouseClick
+	xref	_InputMouseRelease
+	xref	_InputMousePos
+	xref	_InputClickPending
+	xref	_InputKeyPressed
+	xref	_InputGetKey
+	xref	_InputJoyButton
 	xref	_InitAudioRequests
 	xref	_OpenAudio
 
 	section	text,code
 
-; _FUN_56eb6 [$56eb6-$56ed0] is implemented in C (src/)
+; _InputMouseClick [$56eb6-$56ed0] is implemented in C (src/)
 
-; _FUN_56ed0 [$56ed0-$56ee2] is implemented in C (src/)
+; _InputMouseRelease [$56ed0-$56ee2] is implemented in C (src/)
 
-; _FUN_56ee2 [$56ee2-$56ef2] is implemented in C (src/)
+; _InputMousePos [$56ee2-$56ef2] is implemented in C (src/)
 
-; _FUN_56ef2 [$56ef2-$56efa] is implemented in C (src/)
+; _InputClickPending [$56ef2-$56efa] is implemented in C (src/)
 
-; _FUN_56efa [$56efa-$56f02] is implemented in C (src/)
+; _InputKeyPressed [$56efa-$56f02] is implemented in C (src/)
 
-; _FUN_56f02 [$56f02-$56f08] is implemented in C (src/)
+; _InputGetKey [$56f02-$56f08] is implemented in C (src/)
 
-; _FUN_56f08 [$56f08-$56f10] is implemented in C (src/)
+; _InputJoyButton [$56f08-$56f10] is implemented in C (src/)
 
 ; _InitAudioRequests [$56f10-$5703e] is implemented in C (src/)
 

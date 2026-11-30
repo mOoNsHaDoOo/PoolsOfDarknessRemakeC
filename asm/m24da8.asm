@@ -7,8 +7,8 @@
 	xdef	_FireShieldHotEffect
 	xdef	_PetrifyingGaze
 	xref	_HitPointDrainEffect
-	xref	_FUN_24e2e
-	xref	_FUN_24e4c
+	xref	_EffectToHitMinus4FlagBit2
+	xref	_EffectToHitMinus4FlagBit5
 	xref	_PrayerEffect
 	xref	_FireShieldColdEffect
 	xref	_FUN_24f34
@@ -24,21 +24,21 @@
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_FirstSpellTarget
-	xref	_DAT_75cf8
+	xref	_ChooseSpellTargetsHook
 	xref	_DAT_75e29
 	xref	_DamageAmount
 	xref	_DAT_76ad3
 	xref	_DAT_77901
-	xref	_DAT_77902
+	xref	_SaveRollValue
 	xref	_ActionTarget
 
 	section	text,code
 
 ; _HitPointDrainEffect [$24da8-$24e2e] is implemented in C (src/)
 
-; _FUN_24e2e [$24e2e-$24e4c] is implemented in C (src/)
+; _EffectToHitMinus4FlagBit2 [$24e2e-$24e4c] is implemented in C (src/)
 
-; _FUN_24e4c [$24e4c-$24e6a] is implemented in C (src/)
+; _EffectToHitMinus4FlagBit5 [$24e4c-$24e6a] is implemented in C (src/)
 
 ; _PrayerEffect [$24e6a-$24ec4] is implemented in C (src/)
 
@@ -55,7 +55,7 @@ _LAB_24eca:
 _LAB_24ecc:
 	btst	#1,_DAT_76ad3(a4)
 	beq.w	_LAB_24eda
-	addq.b	#2,_DAT_77902(a4)
+	addq.b	#2,_SaveRollValue(a4)
 	bra.w	_LAB_24f02
 _LAB_24eda:
 	tst.b	_DAT_77901(a4)
@@ -107,7 +107,7 @@ _LAB_24fc2:
 	pea	_DAT_75e29(a4)
 	move.w	#1,-(sp)
 	move.w	#$82,-(sp)
-	movea.l	_DAT_75cf8(a4),a0
+	movea.l	_ChooseSpellTargetsHook(a4),a0
 	jsr	(a0)
 	move.l	a2,-(sp)
 	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide

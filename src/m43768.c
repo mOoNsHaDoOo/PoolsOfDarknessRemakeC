@@ -16,7 +16,7 @@ extern volatile UBYTE SpellTargets;
 
 /*
  * SpellMassInvisibility   [$43768, original module m43768]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellMassInvisibility(void)
 

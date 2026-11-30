@@ -10,7 +10,7 @@ extern ItemType * volatile ItemTypes;
 
 /*
  * HasRangedWeapon   [$2b0b0, original module m2b0b0]
- * called from: AimMenu, AimSelectTarget, AttackByMoving, BuildCombatMenu, CombatAttacks, ComputeAttacksThisRound, FUN_17372, FUN_2b0e6 ...
+ * called from: AimMenu, AimSelectTarget, AttackByMoving, BuildCombatMenu, CombatAttacks, ComputeAttacksThisRound, IsThrowingWeaponReadied, MonsterEndTurn ...
  */
 BYTE HasRangedWeapon(Player *p1)
 
@@ -27,10 +27,10 @@ BYTE HasRangedWeapon(Player *p1)
 }
 
 /*
- * FUN_2b0e6   [$2b0e6, original module m2b0b0]
+ * IsThrowingWeaponReadied   [$2b0e6, original module m2b0b0]
  * called from: AimMenu, AimSelectTarget, AttackByMoving, AttackTarget, BuildCombatMenu, CombatAttacks, MonsterTurn, TargetMenu
  */
-BYTE FUN_2b0e6(Player *p1)
+BYTE IsThrowingWeaponReadied(Player *p1)
 
 {
   BYTE cVar1;

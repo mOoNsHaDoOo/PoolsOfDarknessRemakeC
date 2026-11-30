@@ -10,7 +10,7 @@ extern __far UBYTE LAB_40afc;
 
 /*
  * SpellShockingGrasp   [$40ab4, original module m40ab4]
- * called from: FUN_44b98
+ * called from: InitSpellHandlersPart1
  */
 void SpellShockingGrasp(void)
 

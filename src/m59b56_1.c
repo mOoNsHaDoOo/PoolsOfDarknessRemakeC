@@ -27,7 +27,7 @@ extern volatile UWORD DAT_7579c;
 
 /*
  * GetMouseClick   [$59c72, original module m59b56_1]
- * called from: FUN_56eb6, InputString, MessageAskYesNo, WaitMenuEvent
+ * called from: InputMouseClick, InputString, MessageAskYesNo, WaitMenuEvent
  */
 WORD GetMouseClick(WORD p1,UBYTE *p2,UBYTE *p3)
 
@@ -69,10 +69,10 @@ WORD GetMouseClick(WORD p1,UBYTE *p2,UBYTE *p3)
 }
 
 /*
- * FUN_59da0   [$59da0, original module m59b56_1]
- * called from: FUN_56ef2
+ * MouseClickPending   [$59da0, original module m59b56_1]
+ * called from: InputClickPending
  */
-BYTE FUN_59da0(void)
+BYTE MouseClickPending(void)
 
 {
   BYTE cVar1;

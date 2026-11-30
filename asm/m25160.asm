@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_251c8
+	xdef	_EffectFireResistRing
 	xdef	_LAB_25334
 	xdef	_LAB_2533a
-	xref	_FUN_23fae
+	xref	_CancelIncomingEffect
 	xref	_FUN_25160
 	xref	_EffectNeedsMagicWeapon
 	xref	_EffectNeedsPlus3Weapon
@@ -16,8 +16,8 @@
 	xref	_PoisonOnHit
 	xref	_DamageAmount
 	xref	_DAT_76ad3
-	xref	_DAT_77902
-	xref	_DAT_77904
+	xref	_SaveRollValue
+	xref	_DamageDiceCount
 
 	section	text,code
 
@@ -28,11 +28,11 @@
 ; _EffectNeedsPlus3Weapon [$251be-$251c8] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_251c8   [$251c8]
+; _EffectFireResistRing   [$251c8]
 ; called from: _InstallEffectHandlers
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
 ;----------------------------------------------------------------------
-_FUN_251c8:
+_EffectFireResistRing:
 	movem.l	d2,-(sp)
 	tst.b	17(sp)
 	beq.w	_LAB_251d8
@@ -49,22 +49,22 @@ _LAB_251d8:
 _LAB_251ea:
 	subq.w	#2,_DamageAmount(a4)
 	moveq	#0,d0
-	move.b	_DAT_77904(a4),d0
+	move.b	_DamageDiceCount(a4),d0
 	cmp.w	_DamageAmount(a4),d0
 	ble.w	_LAB_25204
 	moveq	#0,d0
-	move.b	_DAT_77904(a4),d0
+	move.b	_DamageDiceCount(a4),d0
 	move.w	d0,_DamageAmount(a4)
 _LAB_25204:
 	addq.b	#1,d2
 _LAB_25206:
-	cmp.b	_DAT_77904(a4),d2
+	cmp.b	_DamageDiceCount(a4),d2
 	bls.w	_LAB_251ea
-	addq.b	#4,_DAT_77902(a4)
+	addq.b	#4,_SaveRollValue(a4)
 	btst	#3,_DAT_76ad3(a4)
 	bne.w	_LAB_25220
 	clr.w	-(sp)
-	jsr	_FUN_23fae
+	jsr	_CancelIncomingEffect
 	addq.w	#2,sp
 _LAB_25220:
 	bra.w	_LAB_251d2

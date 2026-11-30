@@ -44,7 +44,7 @@
 	xdef	_DAT_76e4e
 	xdef	_DAT_76e4f
 	xdef	_DAT_76e50
-	xdef	_DAT_76e52
+	xdef	_CheatCode
 	xdef	_DAT_76e68
 	xdef	_DAT_76e77
 	xdef	_DAT_76e78
@@ -52,7 +52,7 @@
 	xdef	_DAT_76e7c
 	xdef	_DAT_76e7e
 	xdef	_DAT_76e80
-	xdef	_DAT_76e82
+	xdef	_EditorCancelled
 	xdef	_DAT_76e84
 	xdef	_DAT_76e85
 	xdef	_DAT_76e86
@@ -97,7 +97,7 @@
 	xdef	_DAT_772b7
 	xdef	_DAT_772b8
 	xdef	_DAT_772b9
-	xdef	_DAT_772ba
+	xdef	_NextMonsterIconSlot
 	xdef	_DAT_772bc
 	xdef	_DAT_772c0
 	xdef	_DAT_772c1
@@ -105,11 +105,11 @@
 	xdef	_DAT_772c3
 	xdef	_DAT_772c4
 	xdef	_DAT_772c5
-	xdef	_DAT_772c6
-	xdef	_DAT_772c8
-	xdef	_DAT_772ca
-	xdef	_DAT_772cc
-	xdef	_DAT_772ce
+	xdef	_EclEntryStep
+	xdef	_EclEntryAfterStep
+	xdef	_EclEntryCamp
+	xdef	_EclEntryAfterCamp
+	xdef	_EclEntryStart
 	xdef	_DAT_772d0
 	xdef	_DAT_772d1
 	xdef	_DAT_772d2
@@ -210,7 +210,7 @@ _DAT_76e4f:
 	ds.b	1
 _DAT_76e50:
 	ds.b	2
-_DAT_76e52:
+_CheatCode:
 	ds.b	22
 _DAT_76e68:
 	ds.b	15
@@ -226,7 +226,7 @@ _DAT_76e7e:
 	ds.b	2
 _DAT_76e80:
 	ds.b	2
-_DAT_76e82:
+_EditorCancelled:
 	ds.b	2
 _DAT_76e84:
 	ds.b	1
@@ -316,7 +316,7 @@ _DAT_772b8:
 	ds.b	1
 _DAT_772b9:
 	ds.b	1
-_DAT_772ba:
+_NextMonsterIconSlot:
 	ds.b	2
 _DAT_772bc:
 	ds.b	3
@@ -334,15 +334,15 @@ _DAT_772c4:
 	ds.b	1
 _DAT_772c5:
 	ds.b	1
-_DAT_772c6:
+_EclEntryStep:
 	ds.b	2
-_DAT_772c8:
+_EclEntryAfterStep:
 	ds.b	2
-_DAT_772ca:
+_EclEntryCamp:
 	ds.b	2
-_DAT_772cc:
+_EclEntryAfterCamp:
 	ds.b	2
-_DAT_772ce:
+_EclEntryStart:
 	ds.b	2
 _DAT_772d0:
 	ds.b	1

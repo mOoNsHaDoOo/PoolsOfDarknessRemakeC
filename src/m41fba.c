@@ -11,7 +11,7 @@ extern __far BYTE LAB_41fea[];
 
 /*
  * PotionOfSpeed   [$41fba, original module m41fba]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void PotionOfSpeed(void)
 

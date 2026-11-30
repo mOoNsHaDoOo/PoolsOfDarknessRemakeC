@@ -8,7 +8,6 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_73592;
 extern volatile WORD DAT_7385a;
-extern volatile WORD DAT_7502c;
 extern volatile ULONG DAT_7502e;
 extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_757b0;
@@ -27,10 +26,11 @@ extern __far UBYTE LAB_4e1b8;
 extern UBYTE MenuEntries;
 extern UBYTE PooledMoney;
 extern Item * volatile TreasureItems;
+extern volatile WORD VaultItemCountVar;
 
 /*
  * FreeVaultItems   [$4d9b6, original module m4d9b6]
- * called from: EndCombat, FUN_2b982, LoadVaultFile, ReadVault, VaultMenu, WriteVault
+ * called from: ClearLoadedMonsters, EndCombat, LoadVaultFile, ReadVault, VaultMenu, WriteVault
  */
 void FreeVaultItems(void)
 
@@ -62,24 +62,24 @@ void FreeVaultItems(void)
 }
 
 /*
- * FUN_4da50   [$4da50, original module m4d9b6]
+ * SetVaultItemCount   [$4da50, original module m4d9b6]
  * called from: DropItemToVault, PickUpItems, ReadVault
  */
-void FUN_4da50(WORD p1)
+void SetVaultItemCount(WORD p1)
 
 {
-  DAT_7502c = p1;
+  VaultItemCountVar = p1;
   return;
 }
 
 /*
- * FUN_4da58   [$4da58, original module m4d9b6]
+ * VaultItemCount   [$4da58, original module m4d9b6]
  * called from: DropItemToVault, PickUpItems
  */
-WORD FUN_4da58(void)
+WORD VaultItemCount(void)
 
 {
-  return DAT_7502c;
+  return VaultItemCountVar;
 }
 
 /*
@@ -219,13 +219,13 @@ void VaultMenu(void)
   } while (!bVar1);
   DAT_779e0 = 0x54;
   SaveVaultFile();
-  FUN_2b982();
+  ClearLoadedMonsters();
   return;
 }
 
 /*
  * DrawFrameDivider   [$4df08, original module m4d9b6]
- * called from: DrawCharacterFrame, DrawExploreFrame, DrawMemorizeFrame, FUN_4e05c, FUN_4e10a
+ * called from: DrawCharacterFrame, DrawExploreFrame, DrawMemorizeFrame, DrawPictureFrame, DrawTextOnlyFrame
  */
 void DrawFrameDivider(WORD p1)
 
@@ -258,7 +258,7 @@ void DrawPlainFrame(void)
   DrawResourcePicture(8000,8000,1,2);
   DrawResourcePicture(8000,8000,1,3);
   DrawResourcePicture(8000,8000,1,4);
-  FUN_38a7c();
+  InvalidateMenuBar();
   return;
 }
 
@@ -293,10 +293,10 @@ void DrawExploreFrame(void)
 }
 
 /*
- * FUN_4e05c   [$4e05c, original module m4d9b6]
+ * DrawPictureFrame   [$4e05c, original module m4d9b6]
  * called from: GameMain, LoadGameMenu, ShowBigPic, TempleHealMenu
  */
-void FUN_4e05c(void)
+void DrawPictureFrame(void)
 
 {
   DrawPlainFrame();
@@ -331,15 +331,15 @@ void DrawCombatFrame(void)
   DrawResourcePicture(8000,8000,1,3);
   DrawResourcePicture(8000,8000,1,5);
   DrawResourcePicture(8000,8000,1,6);
-  FUN_38a7c();
+  InvalidateMenuBar();
   return;
 }
 
 /*
- * FUN_4e10a   [$4e10a, original module m4d9b6]
+ * DrawTextOnlyFrame   [$4e10a, original module m4d9b6]
  * called from: ChooseSpell, DropItemToVault
  */
-void FUN_4e10a(void)
+void DrawTextOnlyFrame(void)
 
 {
   DrawPlainFrame();
@@ -362,9 +362,9 @@ void ShowGenFrame(void)
   DrawResourcePicture(8000,8000,1,1);
   DrawResourcePicture(8000,8000,1,2);
   DrawResourcePicture(8000,8000,1,3);
-  FUN_2c4c6(0,0,DAT_7502e);
+  DrawPictureAtCell(0,0,DAT_7502e);
   SetCurrentPicture((UBYTE *)0x0);
-  FUN_38a7c();
+  InvalidateMenuBar();
   FreePicture((UBYTE *)&DAT_7502e);
   return;
 }

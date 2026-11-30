@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_LoadGameMenu
-	xref	_FUN_278cc
+	xref	_PartyMenuGadgets
 	xref	_AddCharacterMenu
 	xref	_DeleteCharacterMenu
 	xref	_AskAreYouSure
@@ -58,7 +58,7 @@
 	xref	_DAT_75b40
 	xref	_DAT_75b42
 	xref	_DAT_75b43
-	xref	_DAT_75e23
+	xref	_DemoMode
 	xref	_DAT_76e8b
 	xref	_DAT_772d0
 	xref	_DAT_7743c
@@ -153,7 +153,7 @@ _LAB_27d1a:
 	clr.b	_DAT_7328f(a4)
 	clr.b	_DAT_73290(a4)
 _LAB_27d48:
-	jsr	_FUN_278cc
+	jsr	_PartyMenuGadgets
 	move.w	d0,d2
 	cmpi.w	#7,d2
 	beq.w	_LAB_27d5e
@@ -352,7 +352,7 @@ _LAB_27f64:
 	bra.w	_LAB_27f7e
 _LAB_27f66:
 	move.w	#1,-(sp)
-	jsr	_ALV_703ae(a4)                     ; far call -> _FUN_2ddc0
+	jsr	_ALV_703ae(a4)                     ; far call -> _SetLoadGameRequested
 	move.b	#1,_DAT_75b43(a4)
 	addq.w	#2,sp
 _LAB_27f76:
@@ -374,7 +374,7 @@ _LAB_27f96:
 	beq.w	_LAB_28034
 	tst.l	_PartyList(a4)
 	bne.w	_LAB_27fac
-	tst.b	_DAT_75e23(a4)
+	tst.b	_DemoMode(a4)
 	beq.w	_LAB_28034
 _LAB_27fac:
 	move.b	_DAT_7743c(a4),_GameMode(a4)
@@ -391,7 +391,7 @@ _LAB_27fbe:
 	movea.l	_GameVars(a4),a0
 	cmpi.b	#1,36(a0)
 	bne.w	_LAB_27fe6
-	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
+	jsr	_ALV_70834(a4)                     ; far call -> _DrawPictureFrame
 	bra.w	_LAB_27fea
 _LAB_27fe6:
 	jsr	_ALV_7082e(a4)                     ; far call -> _DrawExploreFrame
@@ -411,7 +411,7 @@ _LAB_27ffe:
 	addq.w	#4,sp
 	bra.w	_LAB_28020
 _LAB_2800e:
-	jsr	_ALV_70834(a4)                     ; far call -> _FUN_4e05c
+	jsr	_ALV_70834(a4)                     ; far call -> _DrawPictureFrame
 	bra.w	_LAB_28020
 _LAB_28014:
 	tst.w	d0

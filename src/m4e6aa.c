@@ -11,7 +11,6 @@ extern volatile WORD DAT_7385e;
 extern volatile UBYTE DAT_73860;
 extern volatile UBYTE DAT_7386a;
 extern volatile UBYTE DAT_73874;
-extern volatile UBYTE DAT_7387e;
 extern volatile ULONG DAT_7503a;
 extern volatile UBYTE DAT_7503e;
 extern UBYTE DAT_75088;
@@ -21,6 +20,7 @@ extern volatile ULONG DAT_77d94;
 extern volatile WORD DAT_77d98;
 extern __far BYTE LAB_4eb40[];
 extern __far BYTE LAB_4f19e[];
+extern volatile UBYTE MessageBeepFlag;
 extern volatile UBYTE MusicEnabled;
 extern volatile ULONG MusicTickHook;
 extern volatile ULONG MusicVoices;
@@ -101,9 +101,9 @@ WORD AltRandomBelow(WORD p1)
 }
 
 /*
- * FUN_4eb8e   [$4eb8e, original module m4e6aa]
+ * SetWaitPointer   [$4eb8e, original module m4e6aa]
  */
-void FUN_4eb8e(WORD p1,WORD p2)
+void SetWaitPointer(WORD p1,WORD p2)
 
 {
   DAT_7385e = p1;
@@ -113,7 +113,7 @@ void FUN_4eb8e(WORD p1,WORD p2)
 
 /*
  * PushMessageWindow   [$4eb9c, original module m4e6aa]
- * called from: FUN_2cae0, GameMain, InputNumberField, InputTextLine
+ * called from: GameMain, InitMessageWindow, InputNumberField, InputTextLine
  */
 LONG PushMessageWindow(WORD p1,WORD p2)
 
@@ -132,7 +132,7 @@ LONG PushMessageWindow(WORD p1,WORD p2)
 
 /*
  * SetMessageColour   [$4ebe4, original module m4e6aa]
- * called from: FUN_270fa, FUN_2cae0, FUN_2d49e, InputNumberField, InputTextLine
+ * called from: InitMessageWindow, InputNumberField, InputTextLine, InsertDiskMessage, ShowMessageAndWait
  */
 LONG SetMessageColour(WORD p1)
 
@@ -145,13 +145,13 @@ LONG SetMessageColour(WORD p1)
 }
 
 /*
- * FUN_4ebf8   [$4ebf8, original module m4e6aa]
- * called from: FUN_2cae0
+ * SetMessageBeep   [$4ebf8, original module m4e6aa]
+ * called from: InitMessageWindow
  */
-void FUN_4ebf8(WORD p1)
+void SetMessageBeep(WORD p1)
 
 {
-  DAT_7387e = (UBYTE)p1;
+  MessageBeepFlag = (UBYTE)p1;
   return;
 }
 
@@ -266,7 +266,7 @@ LONG ReadMusicFile(WORD p1)
   FileRead(p1,(LONG)&DAT_75088,10);
   FileRead(p1,(LONG)&DAT_7503e,(DAT_75090 + 1) * 2);
   if ((DAT_75092 == 0) &&
-     (DAT_75092 = FUN_55b54(*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2)),
+     (DAT_75092 = AllocBlockShort(*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2)),
      DAT_75092 == 0)) {
     ShowError((LONG)LAB_4f19e /* "Insufficient memory in MLoad" */);
     uVar1 = 0;

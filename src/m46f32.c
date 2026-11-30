@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG CombatTilesetPic;
 extern volatile UBYTE DAT_731b2;
 extern volatile UBYTE DAT_74ffc;
 extern volatile UBYTE DAT_75022;
-extern volatile ULONG DAT_75cf4;
 extern UBYTE * volatile DAT_77942;
 extern volatile UBYTE DAT_77a5c;
 extern __far BYTE LAB_47140[];
@@ -30,32 +30,32 @@ void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   }
   p2_00 = p2 * 0xc + 0x1f44;
   if ((UBYTE)p3 < 4) {
-    FUN_2c462(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,1,DAT_77942);
+    DrawFrameFrontAt(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,1,DAT_77942);
     if ((&DAT_74ffc)[(WORD)(p5 & 0xff)] != '\0') {
-      FUN_2c462(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,1,DAT_77942);
+      DrawFrameFrontAt(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,1,DAT_77942);
     }
   }
   else {
     CopyGlibEntry(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,0,DAT_77942,0x94);
-    FUN_2c4a8(DAT_77942,0x94);
-    FUN_2c462(p1_00,p2_00,0x94,1,DAT_77942);
+    MirrorPictureFrame(DAT_77942,0x94);
+    DrawFrameFrontAt(p1_00,p2_00,0x94,1,DAT_77942);
     if ((&DAT_74ffc)[(WORD)(p5 & 0xff)] != '\0') {
       CopyGlibEntry(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,0,DAT_77942,0x94);
-      FUN_2c4a8(DAT_77942,0x94);
-      FUN_2c462(p1_00,p2_00,0x94,1,DAT_77942);
+      MirrorPictureFrame(DAT_77942,0x94);
+      DrawFrameFrontAt(p1_00,p2_00,0x94,1,DAT_77942);
     }
   }
   return;
 }
 
 /*
- * FUN_47076   [$47076, original module m46f32]
+ * FreeCombatTileset   [$47076, original module m46f32]
  * called from: EndCombatCleanup
  */
-void FUN_47076(void)
+void FreeCombatTileset(void)
 
 {
-  FreePicture((UBYTE *)&DAT_75cf4);
+  FreePicture((UBYTE *)&CombatTilesetPic);
   return;
 }
 
@@ -97,6 +97,6 @@ void LoadMapIconSet(WORD p1,WORD p2)
   if (!bVar1) {
     SetPictureGroup(0x32);
   }
-  FUN_489ce();
+  FlushKeys();
   return;
 }

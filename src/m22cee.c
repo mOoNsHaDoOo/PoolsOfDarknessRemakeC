@@ -10,11 +10,11 @@ extern volatile UBYTE DAT_762a1;
 extern volatile UWORD DAT_775a2;
 extern volatile BYTE DAT_77900;
 extern volatile UBYTE DAT_77901;
-extern volatile UBYTE DAT_77902;
 extern volatile BYTE DAT_77903;
-extern volatile UBYTE DAT_77904;
+extern volatile UBYTE DamageDiceCount;
 extern volatile GameVars * GameVars;
 extern volatile BYTE HitRollValue;
+extern volatile UBYTE SaveRollValue;
 
 /*
  * EclAttackHits   [$22cee, original module m22cee]
@@ -77,7 +77,7 @@ BYTE AttackRoll(Player *p1,WORD p2,WORD p3,WORD p4)
     TriggerEvent(0x10,(UBYTE *)&p2);
     if (p1->combat_side == 0) {
       bVar4 = GameVars->unk_02f;
-      bVar1 = GameVars->unk_027;
+      bVar1 = GameVars->difficulty;
       if (bVar1 < 6) {
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar1 + (UWORD)bVar1) {
@@ -115,7 +115,7 @@ BYTE AttackRoll(Player *p1,WORD p2,WORD p3,WORD p4)
 
 /*
  * SavingThrow   [$22e88, original module m22cee]
- * called from: AffectSpellTargets, ApplySpellToTargets, BoltHitCell, BreathPoison, BreathWeapon, ConfusionEffect, DispelEvilEffect, EclDamage ...
+ * called from: AffectSpellTargets, ApplySpellToTargets, BoltHitCell, BreathPoison, BreathWeapon, CheckCombatantInCloud, ConfusionEffect, DispelEvilEffect ...
  */
 BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
 
@@ -128,43 +128,43 @@ BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
   cVar1 = (BYTE)p2;
   DAT_77901 = 1;
   sVar2 = RollDice(1,0x14);
-  DAT_77902 = (UBYTE)sVar2;
+  SaveRollValue = (UBYTE)sVar2;
   cVar3 = FindEffect(p1,0x76,auStack_8);
   if (cVar3 != '\0') {
-    DAT_77902 = 1;
+    SaveRollValue = 1;
   }
-  if (DAT_77902 == 1) {
+  if (SaveRollValue == 1) {
     DAT_77901 = false;
   }
-  else if (DAT_77902 == 0x14) {
+  else if (SaveRollValue == 0x14) {
     DAT_77901 = true;
   }
   else {
-    DAT_77902 = (BYTE)p3 + p1->save_bonus + DAT_77902;
+    SaveRollValue = (BYTE)p3 + p1->save_bonus + SaveRollValue;
     DAT_77903 = cVar1;
     TriggerEvent(0xc,(UBYTE *)&p1);
-    DAT_77901 = p1->saving_throw[(WORD)cVar1] <= DAT_77902;
+    DAT_77901 = p1->saving_throw[(WORD)cVar1] <= SaveRollValue;
   }
   return DAT_77901;
 }
 
 /*
  * RollDamageDice   [$22f82, original module m22cee]
- * called from: AttackDamage, BreathWeapon, EffectFireTouch, FUN_22822, FUN_256e4, FUN_26174, FUN_262f6, MonsterRayAttack ...
+ * called from: AttackDamage, BreathWeapon, CheckCombatantInCloud, EffectFireDamage2d6, EffectFireDamage4d6, EffectFireTouch, EffectSlayerDamage, MonsterRayAttack ...
  */
 WORD RollDamageDice(WORD p1,WORD p2)
 
 {
   UWORD uVar1;
   
-  DAT_77904 = (UBYTE)p1;
+  DamageDiceCount = (UBYTE)p1;
   uVar1 = RollDice(p1 & 0xff,p2 & 0xff);
   return uVar1 & 0xff;
 }
 
 /*
  * AddEffect   [$22fac, original module m22cee]
- * called from: ApplyRaceTraits, ApplySpellEffect, EffectFireHeals, FUN_22822, FUN_23fd0, FUN_269f2, HitPointDrainEffect, InvisibilityRingEffect ...
+ * called from: AddEffectUnlessSuppressed, ApplyRaceTraits, ApplySpellEffect, CheckCombatantInCloud, EffectFireHeals, EffectToggleItemEffect, HitPointDrainEffect, InvisibilityRingEffect ...
  */
 void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
@@ -261,7 +261,7 @@ void DropEffects(Player *p1)
 
 /*
  * CureEffect   [$2315a, original module m22cee]
- * called from: CounterEffectOnSide, FUN_412e0, PotionOfSpeed, RemoveCurse, SpellCureBlindness, SpellHeal
+ * called from: CounterEffectOnSide, CureDiseaseEffects, PotionOfSpeed, RemoveCurse, SpellCureBlindness, SpellHeal
  */
 BYTE CureEffect(Player *p1,WORD p2)
 

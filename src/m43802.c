@@ -13,7 +13,7 @@ extern volatile SpellInfo SpellTable[128];
 
 /*
  * SpellPowerWordStun   [$43802, original module m43802]
- * called from: FUN_44d32
+ * called from: InitSpellHandlers
  */
 void SpellPowerWordStun(void)
 

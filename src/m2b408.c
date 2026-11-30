@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE CheatCode;
 extern volatile UBYTE DAT_71ba0;
 extern volatile LONG DAT_73796;
 extern volatile WORD DAT_75b92;
@@ -17,8 +18,6 @@ extern volatile LONG DAT_75f34;
 extern volatile WORD DAT_76ae0;
 extern volatile UWORD DAT_76ae2;
 extern volatile LONG DAT_76ae4;
-extern UBYTE DAT_76e52;
-extern volatile UBYTE DAT_772ba;
 extern volatile WORD DAT_772d2;
 extern volatile UWORD DAT_772d4;
 extern volatile LONG DAT_772d6;
@@ -29,7 +28,8 @@ extern volatile UBYTE DAT_775a1;
 extern volatile WORD DAT_775a2;
 extern volatile UWORD DAT_775a4;
 extern volatile LONG DAT_775a6;
-extern volatile UBYTE DAT_779cc;
+extern volatile UBYTE MonstersLoaded;
+extern volatile UBYTE NextMonsterIconSlot;
 
 /*
  * CanAdvanceLevel   [$2b4d8, original module m2b408]
@@ -113,39 +113,39 @@ BYTE CanAdvanceLevel(Player *p1)
 }
 
 /*
- * FUN_2b982   [$2b982, original module m2b408]
+ * ClearLoadedMonsters   [$2b982, original module m2b408]
  * called from: EclClearMonsters, EclProtection, EndCombat, GameMain, VaultMenu
  */
-void FUN_2b982(void)
+void ClearLoadedMonsters(void)
 
 {
   DAT_75e27 = 0;
   DAT_775a1 = 0;
-  DAT_779cc = 0;
-  DAT_772ba = 8;
+  MonstersLoaded = 0;
+  NextMonsterIconSlot = 8;
   FreeVaultItems();
   return;
 }
 
 /*
- * FUN_2b99a   [$2b99a, original module m2b408]
+ * LoadMissileFrameForDir   [$2b99a, original module m2b408]
  * called from: CastSpell, ShowMissileAttack, SpellMeteorSwarm
  */
-void FUN_2b99a(WORD p1,WORD p2)
+void LoadMissileFrameForDir(WORD p1,WORD p2)
 
 {
   BYTE cVar1;
   
   cVar1 = IsOdd(p1 & 0xff);
   if (cVar1 == '\0') {
-    FUN_29d7e((p2 & 0xffU) + (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) % 4),
-              (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) / 4),0,0);
+    CopyMissileFrame((p2 & 0xffU) + (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) % 4),
+                     (WORD)((ULONG)(LONG)(WORD)(p1 & 0xff) / 4),0,0);
   }
   else if (((BYTE)p1 == 3) || ((BYTE)p1 == 5)) {
-    FUN_29d7e((p2 & 0xffU) + 1,1,0,(WORD)((BYTE)p1 == 5));
+    CopyMissileFrame((p2 & 0xffU) + 1,1,0,(WORD)((BYTE)p1 == 5));
   }
   else {
-    FUN_29d7e((p2 & 0xffU) + 1,0,0,(WORD)((BYTE)p1 == 7));
+    CopyMissileFrame((p2 & 0xffU) + 1,0,0,(WORD)((BYTE)p1 == 7));
   }
   return;
 }
@@ -172,7 +172,7 @@ void InitPlayerPool(WORD p1)
 {
   DAT_772d2 = p1;
   DAT_772d4 = 0x194;
-  DAT_772d6 = FUN_55b54(p1 * 0x194);
+  DAT_772d6 = AllocBlockShort(p1 * 0x194);
   return;
 }
 
@@ -185,7 +185,7 @@ void InitItemPool(WORD p1)
 {
   DAT_76ae0 = p1;
   DAT_76ae2 = 0x46;
-  DAT_76ae4 = FUN_55b54(p1 * 0x46);
+  DAT_76ae4 = AllocBlockShort(p1 * 0x46);
   return;
 }
 
@@ -198,20 +198,20 @@ void InitEffectPool(WORD p1)
 {
   DAT_775a2 = p1;
   DAT_775a4 = 10;
-  DAT_775a6 = FUN_55b54(p1 * 10);
+  DAT_775a6 = AllocBlockShort(p1 * 10);
   return;
 }
 
 /*
- * FUN_2baee   [$2baee, original module m2b408]
+ * InitCloudPool   [$2baee, original module m2b408]
  * called from: AllocGameMemory
  */
-void FUN_2baee(WORD p1)
+void InitCloudPool(WORD p1)
 
 {
   DAT_75b92 = p1;
   DAT_75b94 = 0x22;
-  DAT_75b96 = FUN_55b54(p1 * 0x22);
+  DAT_75b96 = AllocBlockShort(p1 * 0x22);
   return;
 }
 
@@ -224,30 +224,30 @@ void InitCombatTurnPool(WORD p1)
 {
   DAT_75f30 = p1;
   DAT_75f32 = 0x1a;
-  DAT_75f34 = FUN_55b54(p1 * 0x1a);
+  DAT_75f34 = AllocBlockShort(p1 * 0x1a);
   return;
 }
 
 /*
- * FUN_2bb42   [$2bb42, original module m2b408]
+ * InitEclStackPool   [$2bb42, original module m2b408]
  * called from: AllocGameMemory
  */
-void FUN_2bb42(WORD p1)
+void InitEclStackPool(WORD p1)
 
 {
   DAT_7743e = p1;
   DAT_77440 = 6;
-  DAT_77442 = FUN_55b54(p1 * 6);
+  DAT_77442 = AllocBlockShort(p1 * 6);
   return;
 }
 
 /*
- * FUN_2bb72   [$2bb72, original module m2b408]
+ * InitCheatCode   [$2bb72, original module m2b408]
  * called from: InitGame
  */
-void FUN_2bb72(void)
+void InitCheatCode(void)
 
 {
-  strcpy((LONG)&DAT_76e52,DAT_73796);
+  strcpy((LONG)&CheatCode,DAT_73796);
   return;
 }

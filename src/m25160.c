@@ -70,7 +70,7 @@ void EffectRegeneration(Player *p1,UBYTE *p2)
 {
   BYTE cVar1;
   
-  cVar1 = FUN_23fd0(p1,0x3e,(UWORD)(UBYTE)p2[4],0x3c);
+  cVar1 = AddEffectUnlessSuppressed(p1,0x3e,(UWORD)(UBYTE)p2[4],0x3c);
   if (cVar1 != '\0') {
     cVar1 = HealPlayer(p1,1,1);
     if (cVar1 != '\0') {
@@ -88,7 +88,7 @@ void EffectMinorGlobe(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 4)) {
-    FUN_23fae(0);
+    CancelIncomingEffect(0);
   }
   return;
 }

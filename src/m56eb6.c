@@ -11,10 +11,10 @@ extern volatile ULONG DAT_7571c;
 extern volatile LONG DAT_77f86;
 
 /*
- * FUN_56eb6   [$56eb6, original module m56eb6]
+ * InputMouseClick   [$56eb6, original module m56eb6]
  * called from: FlushInput, WaitGadgetEvent
  */
-WORD FUN_56eb6(WORD p1,LONG p2,LONG p3)
+WORD InputMouseClick(WORD p1,LONG p2,LONG p3)
 
 {
   WORD sVar1;
@@ -24,23 +24,23 @@ WORD FUN_56eb6(WORD p1,LONG p2,LONG p3)
 }
 
 /*
- * FUN_56ed0   [$56ed0, original module m56eb6]
+ * InputMouseRelease   [$56ed0, original module m56eb6]
  * called from: GadgetDefaultHandler, GadgetHandler5, SliderArrowRepeat, SliderDragKnob
  */
-BYTE FUN_56ed0(LONG p1,LONG p2)
+BYTE InputMouseRelease(LONG p1,LONG p2)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_59d18((UBYTE *)p1,(UBYTE *)p2);
+  cVar1 = GetMouseRelease((UBYTE *)p1,(UBYTE *)p2);
   return cVar1;
 }
 
 /*
- * FUN_56ee2   [$56ee2, original module m56eb6]
+ * InputMousePos   [$56ee2, original module m56eb6]
  * called from: UpdateGadgetPointer
  */
-void FUN_56ee2(LONG p1,LONG p2)
+void InputMousePos(LONG p1,LONG p2)
 
 {
   GetMousePos((UBYTE *)p1,(UBYTE *)p2);
@@ -48,23 +48,23 @@ void FUN_56ee2(LONG p1,LONG p2)
 }
 
 /*
- * FUN_56ef2   [$56ef2, original module m56eb6]
+ * InputClickPending   [$56ef2, original module m56eb6]
  * called from: InputPending
  */
-BYTE FUN_56ef2(void)
+BYTE InputClickPending(void)
 
 {
   BYTE cVar1;
   
-  cVar1 = FUN_59da0();
+  cVar1 = MouseClickPending();
   return cVar1;
 }
 
 /*
- * FUN_56efa   [$56efa, original module m56eb6]
+ * InputKeyPressed   [$56efa, original module m56eb6]
  * called from: FlushInput, InputPending, WaitGadgetEvent
  */
-BYTE FUN_56efa(void)
+BYTE InputKeyPressed(void)
 
 {
   BYTE cVar1;
@@ -74,10 +74,10 @@ BYTE FUN_56efa(void)
 }
 
 /*
- * FUN_56f02   [$56f02, original module m56eb6]
+ * InputGetKey   [$56f02, original module m56eb6]
  * called from: FlushInput, WaitGadgetEvent
  */
-WORD FUN_56f02(void)
+WORD InputGetKey(void)
 
 {
   WORD sVar1;
@@ -87,10 +87,10 @@ WORD FUN_56f02(void)
 }
 
 /*
- * FUN_56f08   [$56f08, original module m56eb6]
+ * InputJoyButton   [$56f08, original module m56eb6]
  * called from: FlushInput, InputPending
  */
-BYTE FUN_56f08(void)
+BYTE InputJoyButton(void)
 
 {
   BYTE cVar1;
