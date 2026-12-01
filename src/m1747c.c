@@ -32,7 +32,7 @@ BYTE ForceFlee(Player *p1)
          || (DAT_76961 == 0)) {
         DAT_76961 = EnemyStrength;
         TriggerEvent(0x11,(UBYTE *)&p1);
-        if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)GameVars->unk_01b)) ||
+        if (((WORD)(UWORD)DAT_76961 < (WORD)(100 - (UWORD)GameVars->monster_morale)) ||
            ((DAT_76961 == 0 || (p1->combat_side == 0)))) {
           bVar1 = SideMaxMovement(p1);
           bVar2 = ComputeMovement(p1);

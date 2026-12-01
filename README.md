@@ -24,14 +24,14 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1180 in C o librerie SAS/C** (1120 generate, verificate dal test differenziale; 3 scritte a
+* **1178 in C o librerie SAS/C** (1118 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
   argomenti e il test differenziale confronta anche quelli variabili
-* 440 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
+* 442 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
   passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
   esclusi dal test differenziale (motivo in `c_skip.txt`)
 
@@ -96,7 +96,11 @@ effetti del gioco stesso (DATA $71FA8): `FindEffect(p1, EF_POISONED, ...)`.
 Le variabili globali con un nome sono 473 (i riferimenti `DAT_` nel C generato
 sono scesi da 4288 a 1692): orologio e tempo di riposo, tabelle per razza e
 classe (dadi vita, punteggi minimi, soglie di età), registri ombra del blitter,
-stato dei menu, del mouse e della musica, ... I valori di `GameMode` sono
+stato dei menu, del mouse e della musica, ... Gli script delle aree si leggono con
+`tools/ecldis.py` (disassemblatore ECL, `docs/ECL.md`): da lì vengono i nomi
+delle variabili di `GameVars` usate dagli script, compresi circa 260 flag
+della storia (`thorne_defeated`, `kalistes_slain`, `council_mission`, ...).
+I valori di `GameMode` sono
 costanti `GM_*` (`GM_COMBAT`, `GM_EXPLORE`, `GM_CAMP`, ...).
 I nomi stanno in
 `tools/names.json` e valgono ovunque (C, assembler, test); quelli dati dopo
@@ -158,7 +162,7 @@ make verify
 ```
 
 Dettagli in `docs/BUILD.md`, `docs/CROSSCHECK.md`, `docs/DIFFTEST.md`,
-`docs/STRUCTURES.md`, `docs/RESOURCES.md`.
+`docs/STRUCTURES.md`, `docs/RESOURCES.md`, `docs/ECL.md`.
 
 ## Test in emulatore
 

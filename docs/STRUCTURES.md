@@ -236,7 +236,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 
 ## `GameVars` ($402 byte)
 
-Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead.
+Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB): $001-$03F engine variables, $097-$0BE variables reused by every area with its own meaning, $0BF-$0C3 temporaries, $100-$2FF story state (flags set in one area and tested in a few others).
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
@@ -252,10 +252,12 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$12` | `UBYTE` | `game_speed` | game speed (message delays: WaitGameSpeed) |
 | `$13` | `UBYTE` | `area_map_request` | area map to load (EclLoadFiles, LoadSavedGame -> LoadAreaMap) |
 | `$15` | `UBYTE` | `monsters_removed` | counter of the monsters removed from the combat (RemoveCombatMonsters) |
+| `$16` | `UBYTE` | `current_area` | number of the area (ECL program) being run: area N sets it to N; copied by AdventureLoop |
 | `$17` | `UBYTE` | `overland_prev_x` | overland map: previous column |
 | `$18` | `UBYTE` | `overland_prev_y` | overland map: previous row |
 | `$19` | `UBYTE` | `flags` | bit 0: search mode (status line) |
 | `$1A` | `UBYTE` | `hide_coords` | non zero: the status line does not show x,y |
+| `$1B` | `UBYTE` | `monster_morale` | morale of the monsters of the encounter set by the scripts (40..100): a monster flees when its morale falls below 100 - monster_morale (ForceFlee) |
 | `$1C` | `BYTE` | `party_movement_bonus` | added to the movement of the party members in combat (ComputeMovement; minimum 1) |
 | `$1E` | `UBYTE` | `no_monster_loot` | 1: the monsters' items are not collected after the combat |
 | `$1F` | `UBYTE` | `no_combat_xp` | non zero: no experience after the combat (AwardExperience) |
@@ -275,8 +277,271 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$38` | `UBYTE` | `encounter_distance_start` | starting distance of the encounter (EclSetupMonster) |
 | `$39` | `UBYTE` | `print_colour` | text colour of EclPrint (0: 10); 11 at start |
 | `$3A` | `UBYTE` | `area_style` | style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop |
+| `$BF` | `UBYTE` | `script_temp0` | temporary of the scripts: menu choice, results of GETTABLE/COMPARE |
+| `$C0` | `UBYTE` | `script_temp1` | temporary of the scripts |
+| `$C1` | `UBYTE` | `script_temp2` | temporary of the scripts |
+| `$C2` | `UBYTE` | `script_temp3` | temporary of the scripts |
+| `$C3` | `UBYTE` | `script_temp4` | temporary of the scripts |
 | `$C6` | `UBYTE` | `area_map` | id of the loaded area map (LoadAreaMap) |
+| `$C9` | `UBYTE` | `phlan_places_seen` | bit flags set on first visit to Phlan sites (park, inn, council, library, bar) in areas 5/12/13 |
+| `$CB` | `UBYTE` | `phlan_story_bits` | bit flags in areas 12/13: seer's darkness prophecy, Rolf meeting at the dock, ship captain's proposal |
+| `$CC` | `UBYTE` | `phlan_late_places_seen` | area 13 first-visit bits for Phlan sites (park, lake, inn, library, Elminster's appearance) |
+| `$CE` | `UBYTE` | `council_meeting_bits` | bits for the Phlan council audiences (Sasha, Unhar, Shal) in areas 5/12/13 |
+| `$CF` | `UBYTE` | `phlan_gate_just_entered` | set to 1 when the party enters Phlan through a gate, cleared on the next gate step so the leave prompt is skipped (areas 5/13) |
+| `$D0` | `UBYTE` | `came_to_phlan_from_area39` | area 13 sets it to 1 when arriving from area 39; non-zero skips Rolf's dock meeting |
+| `$D1` | `UBYTE` | `bar_ettin_challenger_met` | area 12: set after the bar patron's first greeting, before he offers the ettin fight |
+| `$D2` | `UBYTE` | `council_missions_offered` | bits in area 12 for the missions the clerk has offered (Priam, Vala, Cormyr, Sasha); area 5 uses bits for the gate warrior and the hostage family |
+| `$D3` | `UBYTE` | `phlan_siege_state` | area 5: 1 after the dragon attack at the gate, 255 once the hostage family is rescued; tested by the council in area 12 |
+| `$D4` | `UBYTE` | `library_search_count` | area 12 town library: counts the searches and picks the find (ON GOTO) |
+| `$D5` | `UBYTE` | `seer_prophecies_seen` | area 12 bits for each prophecy the seer has told; bit 128 set in area 5 for the soldier's report |
+| `$D6` | `UBYTE` | `council_mission` | area 12 stores the accepted council mission number; 128 when done (set by areas 11/22/34/38), 255 while offered |
+| `$D7` | `UBYTE` | `phlan_return_init_done` | area 13 sets it to 255 the first time the party is placed back on a Phlan street |
+| `$D8` | `UBYTE` | `overland_zone` | area 6/14 overland: zone code from the map lookup, dispatched with ON GOTO |
+| `$D9` | `UBYTE` | `overland_step_count` | area 6/14: step counter that triggers an overland event every 6/10 steps then resets |
+| `$DA` | `UBYTE` | `overland_site` | area 6/9: index of the overland site entered (table lookup of position and facing) |
+| `$DB` | `UBYTE` | `overland_sites_cleared` | area 6 masks site events with these bits; area 9 sets bit 128 when the giants' hoard is taken |
+| `$DD` | `UBYTE` | `overland_sights_seen` | area 6 bits: dragon cave entrance revealed, crater of Phlan temple scene seen |
+| `$E0` | `UBYTE` | `melvaunt_crater_seen` | area 6: set to 1 at the crater of Melvaunt temple, tested at the crater of Phlan |
+| `$E1` | `UBYTE` | `overland_camp_loot_given` | area 6: first visit gives fixed items then sets 1; later visits give random treasure |
+| `$E2` | `UBYTE` | `left_arcam_labyrinth` | set to 1 by area 21 when the party goes up to the surface; area 6 tests and clears it |
+| `$E7` | `UBYTE` | `limbo_from_area` | area 7 saves current_area on arrival at Elminster's camp and branches on where the party came from |
+| `$E8` | `UBYTE` | `elminster_trophies_shown` | area 7 bits for items shown to Elminster (dracolich, drow ring, Marcus' tower, orbs) |
+| `$E9` | `UBYTE` | `elminster_story_bits` | area 7 bits for each part of the story told to Elminster |
+| `$EA` | `UBYTE` | `elminster_gift_given` | area 7: set to 1 after Elminster hands over his saved magic |
+| `$EB` | `UBYTE` | `elminster_briefings` | area 7 bits for Elminster's briefings (Kalistes' lands, glabrezu Tanetal, limbo winds) |
+| `$F7` | `UBYTE` | `zhentil_keep_entry` | area 8: 1 after entering Zhentil Keep, 2 after passing into Manshoon's tower; tested by areas 8/28 to place the party |
+| `$F8` | `UBYTE` | `city_places_seen` | first-visit bits for shops/bars/arena in Zhentil Keep (area 8) and Mulmaster (area 15) |
+| `$F9` | `UBYTE` | `zk_alarm_stage` | area 8: incremented each time guards answer the alarm, ON GOTO picks the next response |
+| `$FA` | `UBYTE` | `zk_events` | bits in area 8 (gate guard fight, wounded man, wagon sneak) and bit 128 in area 15 (Mulmaster alarm) |
+| `$FB` | `UBYTE` | `zk_drow_barracks_fights` | area 8: counts fights in the drow barracks (empty after 8) |
+| `$FC` | `UBYTE` | `mulmaster_barracks_state` | area 15 counts barracks fights (empty after 8); area 14 reads 255 as Mulmaster sealed |
+| `$FD` | `UBYTE` | `mulmaster_lairs_cleared` | area 15 bits for overrun Mulmaster sites cleared (banshees, purple worms, salamanders, margoyles, spiders) |
+| `$105` | `UBYTE` | `outpost_events_a` | area 9 bit flags for village/keep events (wounded man, priests' bodies, huntsman) |
+| `$106` | `UBYTE` | `outpost_events_b` | area 9 bit flags (abandoned farmhouse, coughing man, keep knights, giants' hoard) |
+| `$107` | `UBYTE` | `hidden_weapons_known` | area 9: set to 1 when told where the weapons are hidden, tested at the stores |
+| `$108` | `UBYTE` | `ransacked_store_searched` | area 9: set to 1 after searching the ransacked supply store |
+| `$109` | `UBYTE` | `outpost_events_c` | area 9 bit flags (basilisk village fight, innkeeper, tired warrior) |
+| `$114` | `UBYTE` | `steading_events_a` | area 10 giant steading bit flags (courtyard battle, Kardal, cloud giants' table) |
+| `$115` | `UBYTE` | `steading_events_b` | area 10 bit flags (gate opened by hill giants, assassins, fire knife commander) |
+| `$116` | `UBYTE` | `shaman_vault_opened` | area 10: set to 255 on finding the shamans' vault, tested by the doors in areas 9/10 |
+| `$117` | `UBYTE` | `steading_rumor_index` | area 10: counter cycling the overheard tavern rumors |
+| `$118` | `UBYTE` | `steading_rooms_cleared` | area 10: one bit per private guard room fought |
+| `$119` | `UBYTE` | `steading_squares_fought` | area 10: bits (by square code) of wandering fights already done |
+| `$11A` | `UBYTE` | `steading_events_c` | area 10 bit flags (pickpocket, money found, authority challenge) |
+| `$11B` | `UBYTE` | `steading_warning_count` | area 10: counts the giants' warnings to leave; set to 4 to stop them |
+| `$123` | `UBYTE` | `kimarr_defeated` | set to 1 in area 11 when Kimarr (blue dragon) dies; tested in areas 6 and 11 |
+| `$124` | `UBYTE` | `taydome_events_a` | area 11 Taydome's keep bit flags (giants' greeting, tapestries, library) |
+| `$125` | `UBYTE` | `taydome_events_b` | area 11 bit flags (feasting giants, training hall, barracks, Ruoln's talk) |
+| `$126` | `UBYTE` | `taydome_events_c` | area 11 bit flags (Kimarr's intrusion scene, cupboard, parchment) |
+| `$127` | `UBYTE` | `ruoln_state` | area 11: 1 while Ruoln guides the party, 2 after slipping away / Kimarr's defeat |
+| `$128` | `UBYTE` | `taydome_guard_freed` | area 11: set to 1 when the chained guard is freed; he joins a later fight |
+| `$129` | `UBYTE` | `taydome_notes_bits` | area 11 bit flags for the fading notes and dead guard scenes |
+| `$12A` | `UBYTE` | `taydome_wander_count` | area 11: counts wandering encounters before Kimarr's defeat |
+| `$12C` | `UBYTE` | `taydome_note_index` | area 11: index of the next scribbled note found (ON GOSUB, up to 8) |
+| `$12D` | `UBYTE` | `followed_quil` | area 11: set to 1 when the party follows Quil |
+| `$132` | `UBYTE` | `dragon_cave_events_a` | area 17 bit flags (tunnel cave-in, ring thrown, magic breeze, fire giant mage) |
+| `$133` | `UBYTE` | `dragon_cave_events_b` | area 17 bit flags (warning the dragons, assassins' table) |
+| `$134` | `UBYTE` | `assassin_guide_bits` | area 17 bits for the assassin escort; bit 1 also tested in area 6 |
+| `$135` | `UBYTE` | `hill_giant_plan_state` | area 17: 1/2 after talking to the hill giants about the fire giant mage, 3 once their cave-in is sprung |
+| `$141` | `UBYTE` | `modthryth_defeated` | area 18: set to 255 after the fight with Modthryth's dracoliches, changes the aerie events |
+| `$142` | `UBYTE` | `aerie_events_a` | area 18 dragon aerie bit flags (first battle, scroll, Modthryth's spell) |
+| `$143` | `UBYTE` | `aerie_wander_count` | area 18: counts wandering encounters, ON GOTO picks the next |
+| `$144` | `UBYTE` | `aerie_keys_found` | area 18 bits for the four keys (silver, blue steel, large, copper); 255 opens the four locks |
+| `$145` | `UBYTE` | `aerie_events_b` | area 18 bit flags for the Modthryth pursuit scenes |
+| `$146` | `UBYTE` | `aerie_events_c` | area 18 bit flags (dragons' quarrel, homage, amphora) |
+| `$150` | `UBYTE` | `thorne_lair_events_a` | area 19 bit flags (arrival, captives, tremor, horn of doom) |
+| `$151` | `UBYTE` | `thorne_lair_doors` | area 19 bits for the secret doors / Raizel's pit trap |
+| `$152` | `UBYTE` | `thorne_defeated` | set to 255 in area 19 after Thorne is beaten; tested in areas 6, 7, 12, 36 |
+| `$153` | `UBYTE` | `raizel_guide_bits` | area 19 bits for Raizel's guidance scenes |
+| `$154` | `UBYTE` | `thorne_lair_events_b` | area 19 bit flags (Raizel's loot, dragons' hall, ki-rin spirit) |
+| `$155` | `UBYTE` | `raizel_left_with_prisoners` | area 19: set to 255 when Raizel leaves with the freed prisoners |
+| `$156` | `UBYTE` | `thorne_lair_events_c` | area 19 bit flags (rotting corpse, old man's gift) |
+| `$15F` | `UBYTE` | `patrol_encounter_chance` | areas 20/28: random patrol chance, raised by 10/5 each time no patrol shows |
+| `$160` | `UBYTE` | `zk_dungeon_flags` | area 28 Zhentil Keep dungeon bit flags (examination room, escorts) |
+| `$161` | `UBYTE` | `gelt_released` | set to 1 when the gelt is destroyed (area 28) or freed (area 29); area 28 skips its scene |
+| `$162` | `UBYTE` | `manshoon_defeated` | set to 255 in area 29 when Manshoon flees; tested in areas 20, 27, 28 |
+| `$163` | `UBYTE` | `zk_dungeon_events` | area 28 bit flags (fanatics, spiders, guards' stand, dragon allies) |
+| `$164` | `UBYTE` | `manshoon_chamber_events` | area 28 bits in Manshoon's lower chamber (necklace, roof collapse) |
+| `$165` | `UBYTE` | `zk_patrols_cleared` | area 28: bit per patrol type beaten; 255 stops the patrols |
+| `$166` | `UBYTE` | `zk_visit_count` | area 8 counts entries into Zhentil Keep (to 3); the clerics' quiz in area 29 checks it |
+| `$167` | `UBYTE` | `zk_alarm_guard_count` | area 28: number of guards sent after the alarm at the gate |
+| `$168` | `UBYTE` | `zk_shaft_x` | area 28: x of the wagon shaft where forces gathered |
+| `$169` | `UBYTE` | `zk_shaft_y` | area 28: y of the wagon shaft where forces gathered |
+| `$16A` | `UBYTE` | `zk_shaft_visits` | area 28: counts visits to the wagon shaft, used as random range |
+| `$16B` | `UBYTE` | `zk_patrol_index` | area 28: patrol table index, wraps after 3 |
+| `$16E` | `UBYTE` | `myth_drannor_sights_seen` | area 6 bits: Myth Drannor ruins scene and Red Tower ambush seen |
+| `$170` | `UBYTE` | `red_tower_encounter_chance` | area 42: random encounter chance, starts at 20 and grows by 10 |
+| `$172` | `UBYTE` | `red_tower_events_a` | area 42 bit flags (garden arrival, guard line, 14 warriors) |
+| `$173` | `UBYTE` | `red_tower_events_b` | area 42 bit flags (killer trees, brutes, cultists, dead hero) |
+| `$175` | `UBYTE` | `hand_mosaic_visits` | area 48: counts visits to the palm of the hand mosaic |
+| `$177` | `UBYTE` | `red_tower_sanctum_state` | area 42: 1 after the enthralling scene, 2 after opening the coffins |
+| `$179` | `UBYTE` | `red_tower_wizards_fought` | area 42: set to 1 once the wizard battle has happened |
+| `$17A` | `UBYTE` | `red_tower_level` | area 42: current tower level (sets position from tables, printed on arrival) |
+| `$17D` | `UBYTE` | `tyr_temple_events_a` | area 30 Temple of Tyr bit flags (meeting room, altar stain, braziers lit) |
+| `$17E` | `UBYTE` | `tyr_temple_events_b` | area 30 bit flags (warded paint, vampire's office, bells) |
+| `$17F` | `UBYTE` | `tyr_temple_events_c` | areas 30/34 bit flags (Tyr's blessing, ritual at the altar) |
+| `$180` | `UBYTE` | `tyr_temple_events_d` | area 30 bit flags (Priam's fate, vampire's arrows page) |
+| `$181` | `UBYTE` | `tyr_temple_cleansed` | set to 1 in area 30 when the braziers and bells are restored; tested in areas 6, 8, 12 |
+| `$182` | `UBYTE` | `priam_char_index` | areas 30/34: party slot of Priam (LOAD PIECES 'PRIAM'), 255 if absent |
+| `$183` | `UBYTE` | `returning_from_crypt` | area 34 sets 1 on its up-stairs so area 30 places the party there; area 30 clears it |
+| `$184` | `UBYTE` | `tyr_library_searched` | area 30: set to 1 after the ruined library is searched |
+| `$185` | `UBYTE` | `tyr_judgment_felt` | area 34: set to 1 after the presence judges the party |
+| `$186` | `UBYTE` | `tyr_bells_rung` | area 30: counts how many times the bells were rung |
+| `$188` | `UBYTE` | `tyr_brazier_index` | area 30: next brazier to light (ON GOSUB) |
+| `$18A` | `UBYTE` | `priam_armory_found` | set to 1 in area 34 when the armory is found; tested by the mission list in area 12 |
+| `$18C` | `UBYTE` | `drow_caves_events_a` | area 20 bit flags (coach, sharp-eyed drow, ladder ambush) |
+| `$18D` | `UBYTE` | `drow_patrols_cleared` | area 20: bit per patrol type beaten; 255 stops the patrols |
+| `$18E` | `UBYTE` | `patrol_table_index` | areas 20/28: random patrol type index used for table lookups |
+| `$191` | `UBYTE` | `drow_coach_events` | areas 20/26 bits for the coach ride and its ambush |
+| `$192` | `UBYTE` | `drow_ambushes_done` | area 20: bits of drow archer ambushes done, 15 = all |
+| `$193` | `UBYTE` | `traned_ambush_count` | area 20: counts the halfling's ambushes before Traned offers to join |
+| `$194` | `UBYTE` | `ladder_pulled_y` | area 20: row where the ladder was drawn up; 0 once put back |
+| `$195` | `UBYTE` | `drow_caves_events_b` | area 20 bit flags (drow king pillar, Zhentilar meeting, umber hulks) |
+| `$196` | `UBYTE` | `drow_caves_events_c` | area 20 bit flags (door burst, meeting Traned, captives) |
+| `$197` | `UBYTE` | `traned_char_index` | areas 20/26: party slot of Traned (LOAD PIECES 'TRANED'), 255 if absent |
+| `$198` | `UBYTE` | `coach_wrecked` | set to 1 in areas 20/26 when the coach crashes or bolts |
+| `$19B` | `UBYTE` | `arcam_caves_events` | area 21 bit flags (Arcam flees, prisoner escape, envoy, bag) |
+| `$19C` | `UBYTE` | `arcam_tunnel_exit_known` | set to 255 by area 21 on going up; area 6 then shows the tunnel underground |
+| `$19D` | `UBYTE` | `arcam_stairs_exit_known` | set to 255 by area 21 on going up; area 6 then shows the stairs into the earth |
+| `$19E` | `UBYTE` | `council_missions_done` | bits: 1 Sasha freed (area 11), 2 Priam (area 30), 4 Vala (area 22); listed in area 27 |
+| `$19F` | `UBYTE` | `arcam_alert_state` | area 21: 0/1/2 state of Arcam's guards, copied to surprised_sides |
+| `$1A1` | `UBYTE` | `arcam_encounter_chance` | area 21: wandering encounter chance, starts at 25 and grows by 10 |
 | `$1A2` | `UBYTE` | `wilderness_terrain` | terrain kind of the wilderness combat map (GenerateWildernessMap) |
+| `$1A3` | `UBYTE` | `arcam_merc_teams` | area 21: number of Arcam's mercenary teams left |
+| `$1A4` | `UBYTE` | `arcam_caves_flags` | area 21 bit flags (skulking beholder, chant); 255 ends the wandering events |
+| `$1A6` | `UBYTE` | `arcam_squads_cleared` | area 21: bit per encounter group beaten; 255 stops them |
+| `$1A7` | `UBYTE` | `arcam_chancellor_state` | area 21: 1 after Arcam's mercenaries muster, 2 when the chancellor covers his retreat |
+| `$1A8` | `UBYTE` | `arcam_contract_state` | 1 when the party accepts the job in area 27; 2 after Thorne (19), Manshoon (29) or area 49 victory; area 21 resets |
+| `$1A9` | `UBYTE` | `fled_arcam_caves` | set to 1 when the party flees area 21; area 27 then mocks the failed heroes |
+| `$1AA` | `UBYTE` | `vala_state` | area 22: Vala's state (1 disappointed / left, 255 gave the shield); area 12 mission list tests it |
+| `$1AB` | `UBYTE` | `vaasa_cave_flags` | area 22 flags (bit 128 Vala's body, 255 end) also tested in area 12 |
+| `$1AC` | `UBYTE` | `vaasa_cave_events_a` | area 22 bit flags (silver lady, giants' talk, breaking through) |
+| `$1AD` | `UBYTE` | `vaasa_cave_events_b` | area 22 bit flags (worldstone, gnarled staff, crucible); 15 = done |
+| `$1AE` | `UBYTE` | `vaasa_cave_events_c` | area 22 bit flags (rock taken, Vala's charge, tyrant's flame) |
+| `$1AF` | `UBYTE` | `vaasa_cave_events_d` | area 22 bit flags (hill giants, rock monsters, Vaasan breach) |
+| `$1B9` | `UBYTE` | `gothmenes_phlan_events_a` | area 36 bit flags (Sasha pulled through the door, horn of doom, monument, park) |
+| `$1BA` | `UBYTE` | `gothmenes_phlan_events_b` | area 36 bit flags (mausoleum guards, plaza screams, gown, Cadorna) |
+| `$1BB` | `UBYTE` | `iron_wall_opened` | area 36: set to 255 when the horn's final note breaks the iron wall |
+| `$1BC` | `UBYTE` | `sasha_events` | area 36 bits for Sasha's scenes; area 12 tests whether she has returned |
+| `$1BD` | `UBYTE` | `cadorna_wedding_stopped` | area 36: set to 255 once the wedding ceremony is broken up |
+| `$1C9` | `UBYTE` | `gothmenes_shelves_seen` | area 46: bit per library shelf examined |
+| `$1CA` | `UBYTE` | `gothmenes_books_burned` | area 46: bits for Gothmenes' favorite book collections |
+| `$1CB` | `UBYTE` | `gothmenes_displays_seen` | area 45: bit per treasure display examined |
+| `$1CC` | `UBYTE` | `gothmenes_exhibits_seen` | area 45: bits for the museum exhibits (torture tools, stuffed beings, hoard) |
+| `$1CE` | `UBYTE` | `doom_clock_strikes` | area 45: counts the clock strikes (printed), compared with the limit |
+| `$1CF` | `UBYTE` | `bane_crystal_taken` | area 45: 255 when a hero grabs the Crystal of Bane, 0 when it drops; tested in area 37 |
+| `$1D1` | `UBYTE` | `elminster_join_choice` | area 37 menu choice when Elminster offers to come along; tested in area 46 |
+| `$1D2` | `UBYTE` | `gothmenes_palace_events_a` | area 37 bit flags (footsteps, Xoham, dragon circle) |
+| `$1D3` | `UBYTE` | `gothmenes_palace_events_b` | areas 37/45 bit flags (dragons' terror, secret door, clerics' box) |
+| `$1D4` | `UBYTE` | `gothmenes_palace_events_c` | areas 37/45/46 bit flags (horn voices, minions dismayed, crystal) |
+| `$1D5` | `UBYTE` | `gothmenes_palace_events_d` | area 46 bit flags (horn voices, Xoham's orders, dragons, minions) |
+| `$1D6` | `UBYTE` | `gothmenes_palace_events_e` | area 46 bit flags (dragons, minions charge, ambush, chambers) |
+| `$1D7` | `UBYTE` | `myth_drannor_events_a` | area 38 bit flags (knights scouting, rope over wall, elf at table, spectres) |
+| `$1D8` | `UBYTE` | `tyranthraxus_defeated` | set to 255 in area 38 after the fight with Tyranthraxus; tested in areas 12 and 38 |
+| `$1D9` | `UBYTE` | `myth_drannor_events_b` | area 38 bit flags (knights, rakshasa illusion) |
+| `$1DA` | `UBYTE` | `md_stuck_door_opened` | area 38: set to 1 once the stuck door opens |
+| `$1DB` | `UBYTE` | `nacacia_events` | area 38 bits for Nacacia's scenes |
+| `$1E6` | `UBYTE` | `kalistes_land_zone` | area 50: zone code from the map lookup, like overland_zone |
+| `$1E7` | `UBYTE` | `kalistes_land_steps` | area 50: step counter (event every 4 steps) |
+| `$1E8` | `UBYTE` | `kalistes_land_site` | area 50 site index (ON GOSUB); area 53 uses it to pick the arrival point |
+| `$1EA` | `UBYTE` | `kalistes_land_loot_given` | area 50: first visit gives fixed treasure then sets 1; later random treasure |
+| `$1EB` | `UBYTE` | `spider_realm_score_0` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1EC` | `UBYTE` | `spider_realm_score_1` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1ED` | `UBYTE` | `spider_realm_score_2` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1EE` | `UBYTE` | `spider_realm_score_3` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1EF` | `UBYTE` | `spider_realm_score_4` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1F0` | `UBYTE` | `spider_realm_score_5` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1F1` | `UBYTE` | `spider_realm_score_6` | area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) |
+| `$1F5` | `UBYTE` | `testing_ground_state` | area 51: 1/2 while in the testing ground, 0 after it is done |
+| `$1F7` | `UBYTE` | `has_safe_passage_ward` | set to 1 in area 51 when the party takes the ward; Kalistes' pets ignore the party in area 50; area 55 clears it |
+| `$1F8` | `UBYTE` | `testing_barracks_cleared` | area 51: bits for the barracks rooms cleared |
+| `$1F9` | `UBYTE` | `testing_ground_events` | area 51 bit flags (pens, Balia's room) |
+| `$1FA` | `UBYTE` | `testing_trials_done` | area 51: bits for the trial chambers passed (wall, fear, spiders, drider) |
+| `$1FB` | `UBYTE` | `bane_voice_count` | area 51: counts the answers to the rumbling voice (up to 4) |
+| `$1FC` | `UBYTE` | `test_passed` | area 51: set to 1 when the party passes the test |
+| `$1FD` | `UBYTE` | `daris_ward_events` | area 51 bits for chasing Daris and the ward of safe passage |
+| `$1FE` | `UBYTE` | `kalistes_basin_alarm` | area 51: set to 1 when the basin alarm reveals Kalistes; tested in area 52 |
+| `$1FF` | `UBYTE` | `spider_amulets_taken` | area 51: set to 1 when the amulets are taken; spiders spare the party in areas 51/52 |
+| `$203` | `UBYTE` | `testing_ground_resume_event` | event index saved by area 51 (testing ground) before handing off to area 56; both dispatch on it with ON GOTO on return |
+| `$204` | `UBYTE` | `parlor_flags_a` | bitmask of one-time events in Kalistes' parlor (area 52): chute, guard room, kitchen trap door, descent |
+| `$205` | `UBYTE` | `parlor_flags_b` | bitmask of one-time events in area 52 (teleporter, door, food, scrying mirror, throne); bit 8 also set in area 54 at the feast |
+| `$206` | `UBYTE` | `parlor_entry_route` | area 52 entry: 0 via foyer with the ward, 1 via the slave's entrance, 2 dumped in the larder; tested in area 54 |
+| `$207` | `UBYTE` | `parlor_small_key_found` | set in area 52 when the small key is found in the throne's arm; tested at the locked door |
+| `$208` | `UBYTE` | `kalistes_slain` | set in area 52 when the party wins the fight with Kalistes; tested in many areas (6,7,8,12,20,40,41,43,53...) to change events after her death |
+| `$209` | `UBYTE` | `arta_met` | set in area 52 when Storm's companion introduces herself as Arta; tested at the slave pens and in area 54 |
+| `$20A` | `UBYTE` | `parlor_flags_c` | bitmask of one-time events in area 52 (slave's entrance greeting, mirror, late worker) |
+| `$20B` | `UBYTE` | `parlor_flags_d` | bitmask of area 52 events: female/male slave pens visited, bound slaves, pets room, Kalistes attack |
+| `$20C` | `UBYTE` | `parlor_flags_e` | bitmask of area 52 events: throne room viewed and infernal machine room cleared |
+| `$212` | `UBYTE` | `parlor_resume_event` | event index saved by area 52 (Kalistes' parlor) before jumping to area 54; ON GOTO dispatch on return in both |
+| `$213` | `UBYTE` | `web_plain_visited` | set on first arrival in area 53 (landscape of spiderwebs); later entries skip the arrival scene |
+| `$214` | `UBYTE` | `assassin_deal_accepted` | set in area 55 when the party agrees to go with the man hired by Daris to the testing grounds; tested in areas 51 and 53 |
+| `$215` | `UBYTE` | `dennia_help_agreed` | set in area 55 when the party agrees to help Dennia rescue her son Hern; tested in areas 51 and 53 |
+| `$217` | `UBYTE` | `locaste_devoured` | set in area 55 when Locaste is devoured by spiders at the parlor wall |
+| `$219` | `UBYTE` | `drow_slave_ally` | 1 when the party accepts the drow slave's offer to sneak them in (area 53), 2 once he has helped inside (areas 52, 54); tested at parlor entry |
+| `$21A` | `UBYTE` | `web_plain_resume_event` | event index saved by area 53 before handing off to area 55; both dispatch on it with ON GOTO |
+| `$21B` | `UBYTE` | `parlor_wall_entered` | cleared on entering area 55, set when the party reaches/enters Kalistes' parlor wall; area 53 then sends the party to the parlor |
+| `$21D` | `UBYTE` | `web_plain_flags_a` | bitmask of one-time events in areas 53/55 (Eyes of Kalistes, drider, patrols, Locaste at the wall) |
+| `$21E` | `UBYTE` | `web_plain_flags_b` | bitmask of one-time events in area 53 (cocoons, funnel web dagger, guardshack, weapons cache) |
+| `$21F` | `UBYTE` | `web_plain_flags_c` | bitmask of one-time events in area 53 (cocoons, drow guards, elfin chain, fresh dirt, treasures) |
+| `$220` | `UBYTE` | `web_plain_flags_d` | bitmask of one-time events in area 53 (brutes, Storm restrained, drider, fights) |
+| `$221` | `UBYTE` | `web_plain_flags_e` | bitmask of one-time events in area 53 (drow patrols, captured drow, cave, exit route) |
+| `$222` | `UBYTE` | `moander_terrain_zone` | area 31 (Moander's body surface): terrain zone of the current overland square, drives rest encounters |
+| `$223` | `UBYTE` | `moander_encounter_steps` | area 31 step counter between random encounter checks, reset after an encounter |
+| `$224` | `UBYTE` | `moander_entrance_site` | area 31 sets the index of the entrance site entered on Moander's body; areas 32/33 dispatch on it, area 7 resets it |
+| `$225` | `UBYTE` | `moander_sites_done` | area 31 bitmask masking entrance sites already used (e.g. bit 64 after the woman's scream) |
+| `$227` | `UBYTE` | `moander_special_loot_given` | area 31: set the first time a special treasure is handed out, later ones are random |
+| `$22D` | `UBYTE` | `subarea_event_id` | event id passed between an area and its companion program (areas 20/26, 21/27, 28/29, 39, 42/48/49): ON GOSUB/GOTO dispatch on it |
+| `$22E` | `UBYTE` | `area_vars_copy_index` | loop index used to copy the 51 area variables to/from the V385 table when switching programs |
+| `$22F` | `UBYTE` | `area_vars_copy_value` | value temporary of the V385 area variable copy loop |
+| `$232` | `UBYTE` | `moander_body_flags_a` | bitmask of one-time events inside Moander (area 32): brain, mage, young man, Aeghwaet, captives |
+| `$233` | `UBYTE` | `elemental_pits_won` | area 32 count of elemental excavation fights won, indexes the monster tables |
+| `$234` | `UBYTE` | `moander_body_flags_b` | bitmask of area 32 events (woman freed, altar, belongings, priestess, amphora taken); bit 64 tested in area 31 |
+| `$235` | `UBYTE` | `brain_devices_destroyed` | area 32 bitmask of brain device squares already fought |
+| `$236` | `UBYTE` | `brain_device_fights` | area 32 count of brain device fights (selects the monster group) |
+| `$237` | `UBYTE` | `device_visions_seen` | area 32 count of visions seen by looking into the brain devices (max 3) |
+| `$238` | `UBYTE` | `moander_body_flags_c` | bitmask of area 32 events (dragged forward, sacrifice room, umber hulks, hermit) |
+| `$239` | `UBYTE` | `moander_pits_cleared` | area 32 bitmask of the elemental pits cleared; value 30 means all done and unlocks Aeghwaet |
+| `$23B` | `UBYTE` | `aeghwaet_vials_received` | set in area 32 when Aeghwaet hands over his vials; tested before entering the heart |
+| `$23E` | `UBYTE` | `tuning_fork_received` | set in area 33 when the Watcher gives the tuning fork |
+| `$23F` | `UBYTE` | `moander_body_flags_d` | bitmask of area 32 events (amphora cast into the throat, potion on wall, old man killed) |
+| `$240` | `UBYTE` | `heart_resume_event` | event index saved by area 33 (Moander's heart) before jumping to area 35; ON GOTO dispatch in both |
+| `$241` | `UBYTE` | `heart_quest_stage` | progress of the heart quest in areas 33/35 (potion drunk, tuning fork given, Watcher lost...), tested for Tanetal events |
+| `$242` | `UBYTE` | `watcher_dialogue_stage` | area 33 stage of the meetings with the Watcher (ON GOTO dispatch, incremented after each) |
+| `$243` | `UBYTE` | `heart_beat_rate` | area 33 heartbeat value (60 at entry), copied into the area timer V0A0/V0A1 |
+| `$245` | `UBYTE` | `talisman_of_bane_found` | set in area 33 when the Talisman of Bane is picked up; tested in areas 7, 12, 23, 52 |
+| `$24A` | `UBYTE` | `heart_flags_a` | bitmask of one-time events in area 33 (muscle tissue, cache, vial, potions) |
+| `$24B` | `UBYTE` | `heart_flags_b` | bitmask of events in areas 33/35 (organisms, weapons, mouth creature in pouch) |
+| `$24C` | `UBYTE` | `heart_flags_c` | bitmask of events in areas 33/35 (Talisman sense, potions, Tanetal agents, fake Tanetal) |
+| `$24E` | `UBYTE` | `heart_flags_d` | bitmask of events in areas 33/35 (Talisman carried, Watcher met) |
+| `$24F` | `UBYTE` | `transform_temple_flags_a` | bitmask of one-time events in area 39 (clerics' leftovers, Vessel of Moander, Temple of Transformation, statues) |
+| `$250` | `UBYTE` | `marcus_shal_state` | area 49: 255 after Marcus is beaten, 1 once Shal and Petra are reunited; tested in areas 5, 6, 12, 27, 38, 39, 47 |
+| `$251` | `UBYTE` | `transform_temple_flags_b` | bitmask of fights/events in area 39 (vines, red wizards, Black Circle, diagram); bit 2 also in area 49 |
+| `$254` | `UBYTE` | `crystal_search_countdown` | 1 when Elminster distracts Gothmenes (area 37), counted up in area 45 until he returns at 6; 255 once the crystal is taken; tested in 47 |
+| `$256` | `UBYTE` | `crystal_ring_worn` | set in areas 37/45/46 when a character puts on the crystal ring; tested by the objects-of-power scenes |
+| `$257` | `UBYTE` | `pit_fiend_waves` | area 45 count of fiend waves from the pit (indexes the monsters, max 4); tested with the Tantalus clock in 45/46 |
+| `$259` | `UBYTE` | `gothmenes_palace_flags` | bitmask of one-time events in area 46 (objects of power, beholders, ambush) |
+| `$25E` | `UBYTE` | `silk_ally_state` | Silk the drow: 1 joined the party (area 40), 2 left, 3 after the swanmay prison (area 43); tested in 40, 43, 53 |
+| `$260` | `UBYTE` | `drow_city_flags_a` | bitmask of one-time events in areas 40/43 (temple, fountain, iron medallion, barracks, bridge, vials); tested in 28 |
+| `$261` | `UBYTE` | `drow_city_flags_b` | bitmask of one-time events in areas 40/43 (ceremony, pens, spiders, golem, letter, prison) |
+| `$262` | `UBYTE` | `drow_guards_beaten` | bitmask of drow guard groups defeated in areas 40/43 |
+| `$263` | `UBYTE` | `drow_chests_opened` | area 40 bitmask of chests whose lock was picked |
+| `$264` | `UBYTE` | `drow_alarm_level` | areas 40/43 count of patrols met; at 4 (2 in 43) the random encounter strength starts rising |
+| `$26D` | `UBYTE` | `drow_temple_flags_a` | bitmask of one-time events in area 41 (dungeon items, vial theft, candidate at the altar) |
+| `$26F` | `UBYTE` | `priest_suspicious` | set in area 44 when the priest's question is failed and guards are called; tested in area 41 |
+| `$270` | `UBYTE` | `traned_in_party` | 1 when Traned joins (areas 41/44), 0 when he dies; tested for his dialogue |
+| `$272` | `UBYTE` | `slave_groups_freed` | bitmask of slave groups rescued in areas 41/44 |
+| `$274` | `UBYTE` | `vial_stolen` | set in area 41 when the vial is stolen from the attendant; tested when freeing the slaves |
+| `$275` | `UBYTE` | `slaves_rescue_started` | set in areas 41/44 when the party starts freeing slaves; tested when calling them out |
+| `$276` | `UBYTE` | `drow_temple_flags_b` | bitmask of events in areas 41/44 (attendant alarm, map, oracle visits, slave advice) |
+| `$277` | `UBYTE` | `oracle_visited` | set in area 41 on the first visit to the oracle; later visits get other replies |
+| `$278` | `UBYTE` | `night_spawn_portals_closed` | set in area 41 when the statue's hands are smashed and the portals go dark; then the portal to Kalistes' realm opens |
+| `$27A` | `UBYTE` | `drow_temple_flags_c` | bitmask of events in areas 41/44 (tingle trap, slave thanks, map, assassin answer) |
+| `$27B` | `UBYTE` | `drow_temple_resume_event` | event index saved by area 41 before jumping to area 44; ON GOTO dispatch in both |
+| `$27C` | `UBYTE` | `phlan_reunion_count` | count of old-friend meetings on the peaceful Phlan streets (area 13, max 5); area 12 dispatches on it |
+| `$2E6` | `UBYTE` | `jumper_menu_choice` | debug JUMPER (area 1): last chosen action (jump, train, go to ECL), dispatched by ON GOTO |
+| `$2EE` | `UBYTE` | `bane_crystal_destroyed` | set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15) |
+| `$385` | `UBYTE[51]` | `saved_area_vars` | 51-byte table where an area saves V097.. before switching to its companion program and restores them after (areas 20-29, 39, 42, 45, 48, 49) |
+| `$3E9` | `UBYTE[16]` | `saved_area_vars_short` | 16-byte table holding V098.. across the area pairs 33/35, 41/44, 51/56, 52/54, 53/55 |
 
 ## `Gadget` ($20 byte)
 

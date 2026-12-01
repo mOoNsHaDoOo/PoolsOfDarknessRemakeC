@@ -66,7 +66,7 @@ void ResetGameState(void)
   SetMem(&GameVars->unk_001,0x400,0);
   GameVars->difficulty = 3;
   GameVars->dungeon_area = 1;
-  GameVars->unk_016 = 0;
+  GameVars->current_area = 0;
   VaultSlot = 0x5a;
   GameVars->print_colour = 0xb;
   SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);

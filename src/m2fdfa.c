@@ -241,7 +241,7 @@ void EnterArea(void)
     SavedCurrentPlayer = CurrentPlayer;
     RunEcl(EclEntryStart);
     if (EclNewProgram == '\0') {
-      GameVars->unk_016 = EclArea;
+      GameVars->current_area = EclArea;
     }
     if (EclNewProgram == '\0') {
       if (((PrevGameMode != 4) || (GameMode == GM_EXPLORE)) || (GameMode == GM_EXPLORE)) {

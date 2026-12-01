@@ -4,13 +4,14 @@
 
 	include	"pod.i"
 
+	xdef	_GetAmmunition
 	xdef	_BandageDying
 	xref	_PlayerMessage
 	xref	_HasRangedWeapon
 	xref	_IsThrowingWeaponReadied
-	xref	_GetAmmunition
 	xref	_MakeItem
 	xref	_PartyList
+	xref	_ItemTypes
 
 	section	text,code
 
@@ -18,7 +19,62 @@
 
 ; _IsThrowingWeaponReadied [$2b0e6-$2b132] is implemented in C (src/)
 
-; _GetAmmunition [$2b132-$2b1aa] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _GetAmmunition   [$2b132]
+; called from: $702ae, _AimMenu, _AimSelectTarget, _ComputeAttacksThisRound, _CurrentWeaponItem, _MonsterTurn, _TargetMenu
+; stack parameters: 4(sp) long, 8(sp) ptr
+;----------------------------------------------------------------------
+_GetAmmunition:
+	movem.l	d2-d4/a2-a3,-(sp)
+	move.l	24(sp),d4
+	movea.l	28(sp),a2
+	moveq	#0,d3
+	movea.l	d4,a0
+	movea.l	12(a0),a3
+	clr.l	(a2)
+	moveq	#0,d2
+	move.l	a3,d0
+	beq.w	_LAB_2b194
+	moveq	#0,d0
+	move.b	46(a3),d0
+	asl.l	#4,d0
+	movea.l	_ItemTypes(a4),a0
+	move.b	14(a0,d0.l),d2
+	moveq	#0,d0
+	move.b	d2,d0
+	andi.w	#$10,d0
+	beq.w	_LAB_2b16a
+	move.l	a3,(a2)
+_LAB_2b16a:
+	moveq	#0,d0
+	move.b	d2,d0
+	andi.w	#8,d0
+	beq.w	_LAB_2b194
+	moveq	#0,d0
+	move.b	d2,d0
+	andi.w	#1,d0
+	beq.w	_LAB_2b184
+	movea.l	d4,a0
+	move.l	56(a0),(a2)
+_LAB_2b184:
+	moveq	#0,d0
+	move.b	d2,d0
+	andi.w	#$80,d0
+	beq.w	_LAB_2b194
+	movea.l	d4,a0
+	move.l	60(a0),(a2)
+_LAB_2b194:
+	tst.l	(a2)
+	bne.w	_LAB_2b19e
+	cmpi.b	#$a,d2
+	bne.w	_LAB_2b1a0
+_LAB_2b19e:
+	moveq	#1,d3
+_LAB_2b1a0:
+	move.b	d3,d0
+	ext.w	d0
+	movem.l	(sp)+,d2-d4/a2-a3
+	rts
 
 ; _MakeItem [$2b1aa-$2b278] is implemented in C (src/)
 

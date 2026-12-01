@@ -259,7 +259,7 @@ void EclNewEcl(void)
   UWORD uVar1;
   
   EclReadOperands(1);
-  GameVars->unk_016 = EclArea;
+  GameVars->current_area = EclArea;
   uVar1 = EclEvalOperand(1);
   EclArea = (UBYTE)uVar1;
   LoadEclProgram(uVar1 & 0xff);
