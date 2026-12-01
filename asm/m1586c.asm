@@ -6,21 +6,15 @@
 
 	xdef	_TryPlaceCombatant
 	xdef	_PlaceCombatantInSpiral
-	xdef	_PlaceCombatants
 	xdef	_LAB_16618
 	xref	_CombatWallBetween
 	xref	_InitCombatants
 	xref	_OutsideDeployGrid
 	xref	_SetupDeployGroups
+	xref	_PlaceCombatants
 	xref	_StartCombat
-	xref	_ALV_70264
-	xref	_ALV_702b8
 	xref	_ALV_705a0
-	xref	_ALV_706e4
-	xref	_ALV_7070e
 	xref	_ALV_70750
-	xref	_ALV_70768
-	xref	_ALV_70a26
 	xref	_DAT_70cb1
 	xref	_DAT_70cc1
 	xref	_DAT_70cd1
@@ -29,15 +23,10 @@
 	xref	_DirDX
 	xref	_DirDY
 	xref	_DAT_71c3a
-	xref	_PartyList
-	xref	_CurrentPlayer
 	xref	_GameMode
-	xref	_SideCounts
-	xref	_EnemySideCount
 	xref	_Combatants
 	xref	_PartyX
 	xref	_PartyY
-	xref	_PartyFacing
 	xref	_DAT_76090
 	xref	_DeployMasks
 	xref	_CombatantPos
@@ -45,18 +34,6 @@
 	xref	_DeployGroupY
 	xref	_DAT_7640e
 	xref	_DAT_76410
-	xref	_DAT_76411
-	xref	_SavedPartyFacing
-	xref	_DeployFacing
-	xref	_DAT_76415
-	xref	_DAT_76416
-	xref	_DAT_76417
-	xref	_DAT_76418
-	xref	_CombatOccupancy
-	xref	_Bodies
-	xref	_DAT_768fc
-	xref	_CombatantCount
-	xref	_BodyCount
 
 	section	text,code
 
@@ -667,315 +644,7 @@ _LAB_15fca:
 
 ; _SetupDeployGroups [$15fd8-$16196] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PlaceCombatants   [$16196]
-; called from: _StartCombat
-; stack parameters: none
-;----------------------------------------------------------------------
-_PlaceCombatants:
-	movem.l	d2-d6/a2-a3,-(sp)
-	move.b	_PartyFacing(a4),_SavedPartyFacing(a4)
-	move.b	#$ff,_DeployFacing(a4)
-	clr.b	_DAT_76417(a4)
-	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
-	moveq	#0,d6
-	moveq	#0,d5
-	move.b	#1,_DAT_76418(a4)
-	bra.w	_LAB_161d6
-_LAB_161ba:
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	clr.b	5(a0,d0.l)
-	addq.b	#1,_DAT_76418(a4)
-_LAB_161d6:
-	cmpi.b	#$3c,_DAT_76418(a4)
-	bls.w	_LAB_161ba
-	clr.w	-(sp)
-	move.w	#$4e2,-(sp)
-	pea	_CombatOccupancy(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	clr.b	_DeployGroupX(a4)
-	clr.b	_DeployGroupY(a4)
-	moveq	#0,d0
-	move.b	_SideCounts(a4),d0
-	addq.w	#1,d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.b	d0,_DAT_76410(a4)
-	moveq	#0,d3
-	move.b	_DAT_768fc(a4),d0
-	andi.b	#$f,d0
-	addq.w	#8,sp
-	bne.w	_LAB_16218
-	addq.b	#1,d3
-	bra.w	_LAB_16240
-_LAB_16218:
-	btst	#0,_DAT_768fc(a4)
-	beq.w	_LAB_16222
-	addq.b	#1,d3
-_LAB_16222:
-	btst	#1,_DAT_768fc(a4)
-	beq.w	_LAB_1622c
-	addq.b	#1,d3
-_LAB_1622c:
-	btst	#2,_DAT_768fc(a4)
-	beq.w	_LAB_16236
-	addq.b	#1,d3
-_LAB_16236:
-	btst	#3,_DAT_768fc(a4)
-	beq.w	_LAB_16240
-	addq.b	#1,d3
-_LAB_16240:
-	add.b	d3,d3
-	moveq	#0,d0
-	move.b	_EnemySideCount(a4),d0
-	moveq	#0,d1
-	move.b	d3,d1
-	add.w	d1,d0
-	subq.w	#1,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	ext.l	d0
-	divs.w	d1,d0
-	move.b	d0,_DAT_76411(a4)
-	jsr	_SetupDeployGroups
-	move.b	#1,_DAT_76418(a4)
-	move.b	#1,_CombatantCount(a4)
-	movea.l	_PartyList(a4),a3
-	movea.l	_PartyList(a4),a2
-_LAB_16274:
-	move.l	a2,d0
-	beq.w	_LAB_164f8
-	jsr	_ALV_706e4(a4)                     ; far call -> _FlushKeyboard
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	asl.l	#2,d0
-	lea	_Combatants(a4),a0
-	move.l	a2,0(a0,d0.l)
-	move.b	95(a2),_DAT_76090(a4)
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.b	_DAT_76418(a4),4(a0,d0.l)
-	move.b	130(a2),d0
-	andi.b	#7,d0
-	move.b	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.b	(sp)+,d1
-	move.b	d1,5(a0,d0.l)
-	tst.b	_DAT_768fc(a4)
-	beq.w	_LAB_16318
-	tst.b	95(a2)
-	bne.w	_LAB_162e6
-	move.b	_SavedPartyFacing(a4),_PartyFacing(a4)
-	bra.w	_LAB_16314
-_LAB_162e6:
-	moveq	#0,d0
-	move.b	_DAT_76417(a4),d0
-	addq.w	#1,d0
-	andi.w	#3,d0
-	move.b	d0,_DAT_76417(a4)
-	moveq	#0,d0
-	move.b	_DAT_76417(a4),d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	moveq	#0,d0
-	move.b	_DAT_768fc(a4),d0
-	and.w	d0,d1
-	beq.w	_LAB_162e6
-	move.b	_DAT_76417(a4),d0
-	add.b	d0,d0
-	move.b	d0,_PartyFacing(a4)
-_LAB_16314:
-	jsr	_SetupDeployGroups
-_LAB_16318:
-	move.b	_PartyFacing(a4),d2
-	cmpi.b	#1,95(a2)
-	bne.w	_LAB_16334
-	moveq	#0,d0
-	move.b	d2,d0
-	addq.w	#4,d0
-	ext.l	d0
-	divs.w	#8,d0
-	swap	d0
-	move.b	d0,d2
-_LAB_16334:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#2,d0
-	lea	_DAT_70cd1(a4),a0
-	movea.l	64(a2),a1
-	move.b	0(a0,d0.w),11(a1)
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	move.w	d0,-(sp)
-	jsr	_PlaceCombatantInSpiral(pc)
-	move.b	d0,d4
-	tst.b	d4
-	addq.w	#2,sp
-	beq.w	_LAB_1649e
-	movea.l	a2,a3
-	tst.b	388(a2)
-	bne.w	_LAB_1646a
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	clr.b	5(a0,d0.l)
-	movea.l	64(a2),a0
-	tst.b	21(a0)
-	bne.w	_LAB_1646a
-	cmpi.b	#8,94(a2)
-	beq.w	_LAB_1646a
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.b	1(a0,d0.l),_DAT_76416(a4)
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.b	3(a0,d0.l),_DAT_76415(a4)
-	addq.b	#1,_BodyCount(a4)
-	move.b	_DAT_76415(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76416(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70768(a4)                     ; far call -> _CombatCellWithOverlays
-	moveq	#0,d1
-	move.b	_BodyCount(a4),d1
-	muls.w	#$a,d1
-	lea	_Bodies(a4),a0
-	move.b	d0,8(a0,d1.l)
-	cmpi.b	#7,94(a2)
-	addq.w	#4,sp
-	bne.w	_LAB_16406
-	moveq	#$1e,d0
-	bra.w	_LAB_16408
-_LAB_16406:
-	moveq	#$1f,d0
-_LAB_16408:
-	move.b	_DAT_76415(a4),d1
-	ext.w	d1
-	muls.w	#$32,d1
-	move.b	d0,-(sp)
-	move.b	_DAT_76416(a4),d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d1
-	movea.l	_Combatants(a4),a0
-	move.b	(sp)+,d0
-	move.b	d0,9(a0,d1.l)
-	moveq	#0,d0
-	move.b	_BodyCount(a4),d0
-	muls.w	#$a,d0
-	lea	_Bodies(a4),a0
-	move.l	a2,0(a0,d0.l)
-	move.b	_DAT_76416(a4),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_BodyCount(a4),d1
-	muls.w	#$a,d1
-	lea	_Bodies(a4),a0
-	move.w	d0,4(a0,d1.l)
-	move.b	_DAT_76415(a4),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	_BodyCount(a4),d1
-	muls.w	#$a,d1
-	lea	_Bodies(a4),a0
-	move.w	d0,6(a0,d1.l)
-_LAB_1646a:
-	cmpi.b	#9,94(a2)
-	bne.w	_LAB_1648e
-	clr.b	388(a2)
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	clr.b	5(a0,d0.l)
-_LAB_1648e:
-	jsr	_ALV_7070e(a4)                     ; far call -> _RebuildOccupancy
-	addq.b	#1,_DAT_76418(a4)
-	addq.b	#1,_CombatantCount(a4)
-	addq.b	#1,d5
-	bra.w	_LAB_164f2
-_LAB_1649e:
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	clr.b	5(a0,d0.l)
-	movea.l	64(a2),a0
-	cmpi.b	#1,21(a0)
-	bne.w	_LAB_164e8
-	addq.b	#1,d6
-	moveq	#0,d0
-	move.b	_DAT_76418(a4),d0
-	asl.l	#2,d0
-	lea	_Combatants(a4),a0
-	clr.l	0(a0,d0.l)
-	move.l	a2,_CurrentPlayer(a4)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
-	movea.l	a3,a2
-	addq.w	#4,sp
-	bra.w	_LAB_164f2
-_LAB_164e8:
-	movea.l	a2,a3
-	addq.b	#1,_DAT_76418(a4)
-	addq.b	#1,_CombatantCount(a4)
-_LAB_164f2:
-	movea.l	(a2),a2
-	bra.w	_LAB_16274
-_LAB_164f8:
-	clr.l	(a3)
-	move.b	_SavedPartyFacing(a4),_PartyFacing(a4)
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
+; _PlaceCombatants [$16196-$16506] is implemented in C (src/)
 
 ; _StartCombat [$16506-$16618] is implemented in C (src/)
 _LAB_16618:

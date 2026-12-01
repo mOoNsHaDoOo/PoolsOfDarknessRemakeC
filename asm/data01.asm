@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_ALV_70168
-	xdef	_ALV_70174
 	xdef	_ALV_70180
 	xdef	_ALV_70186
 	xdef	_ALV_70192
@@ -41,10 +40,8 @@
 	xdef	_ALV_70282
 	xdef	_ALV_70288
 	xdef	_ALV_7028e
-	xdef	_ALV_70294
 	xdef	_ALV_7029a
 	xdef	_ALV_702a6
-	xdef	_ALV_702b2
 	xdef	_ALV_702b8
 	xdef	_ALV_702be
 	xref	_HealPlayer

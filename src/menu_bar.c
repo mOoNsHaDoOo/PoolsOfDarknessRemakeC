@@ -3,9 +3,9 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: WaitPressReturn, PressReturnMenu, MenuAlloc, MenuFree,
  *   MenuBarKeyFilter, MenuBarEscKeyFilter, SplitMenuWords,
- *   AddMenuBarGadgets, TargetMapClickHandler, PartyListClickCurrent,
- *   InvalidateMenuBar, SetMenuWordCount, MenuWordCount,
- *   BuildMenuHotkeys
+ *   AddMenuWordGadgets, AddMenuBarGadgets, TargetMapClickHandler,
+ *   PartyListClickCurrent, InvalidateMenuBar, SetMenuWordCount,
+ *   MenuWordCount, BuildMenuHotkeys
  * Prototypes: include/menu_bar.h;
  * the other functions of the module: asm/m38396.asm */
 
@@ -235,6 +235,24 @@ WORD SplitMenuWords(UBYTE *p1,UBYTE *p2)
     } while (!bVar2);
   }
   return iVar4;
+}
+
+/*
+ * AddMenuWordGadgets   [$385d0, original module m38396]
+ * called from: AddMenuBarGadgets
+ */
+void AddMenuWordGadgets(WORD p1,WORD p2,UBYTE *p3)
+
+{
+  WORD iVar1;
+  
+  for (iVar1 = 0; iVar1 < p2; iVar1++) {
+    strlen(*(UBYTE **)(p3 + (LONG)iVar1 * 4));
+    ToLowerCase((WORD)**(BYTE **)(p3 + (LONG)iVar1 * 4));
+    ToUpperCase((WORD)**(BYTE **)(p3 + (LONG)iVar1 * 4));
+    AddUiGadget(1);
+  }
+  return;
 }
 
 /*

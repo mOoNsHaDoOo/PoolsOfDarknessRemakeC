@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_DrawOverlandParty
 	xdef	_MinUnsignedWord
 	xdef	_LAB_3d0cc
 	xdef	_LAB_3d3be
 	xdef	_LAB_3d3dd
+	xref	_DrawOverlandParty
 	xref	_EraseOverlandParty
 	xref	_UpcaseChar
 	xref	_AbsByte
@@ -21,54 +21,10 @@
 	xref	_InsertString
 	xref	_DeleteChars
 	xref	_PoolAlloc
-	xref	_ALV_70348
-	xref	_ALV_70906
-	xref	_GameVars
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _DrawOverlandParty   [$3cfc4]
-; called from: $70566, _EclCampMenu, _EclCombat, _EclProgram, _MoveOverland, _ShowEventPicture
-; stack parameters: none
-;----------------------------------------------------------------------
-_DrawOverlandParty:
-	move.w	#4,-(sp)
-	move.w	#4,-(sp)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	37(a0),d0
-	addq.w	#1,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	38(a0),d0
-	addq.w	#1,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
-	move.w	#$1d,-(sp)
-	clr.w	-(sp)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	37(a0),d0
-	addq.w	#1,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	38(a0),d0
-	addq.w	#1,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	lea	16(sp),sp
-	rts
+; _DrawOverlandParty [$3cfc4-$3d030] is implemented in C (src/)
 
 ; _EraseOverlandParty [$3d030-$3d068] is implemented in C (src/)
 

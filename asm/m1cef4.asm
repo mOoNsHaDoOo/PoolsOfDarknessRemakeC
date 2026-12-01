@@ -6,7 +6,6 @@
 
 	xdef	_FUN_1cef4
 	xdef	_IconEditorUndoClick
-	xdef	_PickIconColour
 	xdef	_StepIconHead
 	xdef	_StepIconBody
 	xdef	_LAB_1d554
@@ -24,21 +23,16 @@
 	xref	_SetIconSize
 	xref	_IconEditorDoneClick
 	xref	_IconEditorExitClick
+	xref	_PickIconColour
 	xref	_IconHeadPickClick
 	xref	_IconBodyPickClick
 	xref	_DrawIconEditor
 	xref	_ALV_70426
 	xref	_ALV_70a20
-	xref	_ALV_70abc
 	xref	_ALV_70b52
 	xref	_ALV_70b6a
-	xref	_ALV_70bbe
-	xref	_DAT_70e28
-	xref	_IconColourMap
 	xref	_DAT_74996
 	xref	_IconUndoBuffer
-	xref	_IconColourSlot
-	xref	_IconColourNibble
 	xref	_CurrentPlayer
 	xref	_EditIconHead
 	xref	_DAT_76e85
@@ -146,83 +140,7 @@ _LAB_1d05e:
 	movem.l	(sp)+,d2-d5/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _PickIconColour   [$1d06e]
-; called from: _IconEditorMain
-; stack parameters: 4(sp) word (unused), 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_PickIconColour:
-	link.w	a5,#$fffc
-	movem.l	d2-d4,-(sp)
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	12(a5),-(sp)
-	move.w	10(a5),-(sp)
-	move.w	#$1fb0,-(sp)
-	move.w	#$1f4c,-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d3
-	ext.l	d3
-	divs.w	#7,d3
-	move.w	-4(a5),d4
-	ext.l	d4
-	divs.w	#7,d4
-	move.w	d3,d0
-	ext.l	d0
-	asl.l	#3,d0
-	movea.w	d4,a0
-	adda.l	a0,a0
-	add.l	a0,d0
-	lea	_DAT_70e28(a4),a0
-	move.w	0(a0,d0.l),d2
-	move.w	d2,-(sp)
-	move.w	#$f,-(sp)
-	pea	_IconColourMap(a4)
-	jsr	_ALV_70abc(a4)                     ; far call -> _FindByteIndex
-	move.w	d0,d2
-	tst.w	_IconColourNibble(a4)
-	lea	24(sp),sp
-	beq.w	_LAB_1d102
-	moveq	#0,d0
-	move.w	_IconColourSlot(a4),d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$bf,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.l),d1
-	andi.w	#$f0,d1
-	or.w	d2,d1
-	moveq	#0,d0
-	move.w	_IconColourSlot(a4),d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$bf,a0
-	move.b	d1,0(a0,d0.l)
-	bra.w	_LAB_1d132
-_LAB_1d102:
-	moveq	#0,d0
-	move.w	_IconColourSlot(a4),d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$bf,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.l),d1
-	andi.w	#$f,d1
-	move.w	d2,d0
-	asl.w	#4,d0
-	or.w	d0,d1
-	moveq	#0,d0
-	move.w	_IconColourSlot(a4),d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$bf,a0
-	move.b	d1,0(a0,d0.l)
-_LAB_1d132:
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_DrawIconPreview
-	addq.w	#6,sp
-	movem.l	(sp)+,d2-d4
-	unlk	a5
-	rts
+; _PickIconColour [$1d06e-$1d150] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _StepIconHead   [$1d150]

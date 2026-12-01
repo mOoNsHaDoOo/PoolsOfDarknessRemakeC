@@ -5,26 +5,9 @@
 	include	"pod.i"
 
 	xdef	_LAB_1418e
-	xdef	_EndCombatRound
+	xdef	_LAB_142ac
 	xref	_BuildCombatMenu
-	xref	_ComputeEnemyStrength
-	xref	_ALV_70024
-	xref	_ALV_70108
-	xref	_ALV_7010e
-	xref	_ALV_70174
-	xref	_ALV_7021c
-	xref	_ALV_70264
-	xref	_ALV_702b2
-	xref	_ALV_704d4
-	xref	_ALV_7072c
-	xref	_DAT_734c6
-	xref	_PartyList
-	xref	_SideCounts
-	xref	_EnemySideCount
-	xref	_CombatRound
-	xref	_CombatEndRound
-	xref	_DemoMode
-	xref	_Combatants
+	xref	_EndCombatRound
 
 	section	text,code
 
@@ -32,104 +15,7 @@
 _LAB_1418e:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _EndCombatRound   [$14190]
-; called from: _CombatMainLoop
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_EndCombatRound:
-	link.w	a5,#$fffc
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
-	clr.w	-(sp)
-	jsr	_ALV_70174(a4)                     ; far call -> _AgeClouds
-	addq.b	#1,_CombatRound(a4)
-	jsr	_ComputeEnemyStrength
-	move.l	_PartyList(a4),-4(a5)
-	moveq	#1,d2
-	addq.w	#6,sp
-_LAB_141c0:
-	tst.l	-4(a5)
-	beq.w	_LAB_14226
-	pea	-4(a5)
-	move.w	#$13,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_7010e(a4)                     ; far call -> _CheckCombatantInCloud
-	movea.l	-4(a5),a0
-	cmpi.b	#5,94(a0)
-	lea	14(sp),sp
-	bne.w	_LAB_1421a
-	movea.l	-4(a5),a0
-	movea.l	64(a0),a0
-	adda.l	#$10,a0
-	addq.b	#1,(a0)
-	movea.l	-4(a5),a0
-	movea.l	64(a0),a0
-	cmpi.b	#9,16(a0)
-	bls.w	_LAB_1421a
-	movea.l	-4(a5),a0
-	move.b	#6,94(a0)
-_LAB_1421a:
-	addq.b	#1,d2
-	movea.l	-4(a5),a0
-	move.l	(a0),-4(a5)
-	bra.w	_LAB_141c0
-_LAB_14226:
-	clr.w	-(sp)
-	jsr	_ALV_702b2(a4)                     ; far call -> _BandageDying
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_1423c
-	pea	_LAB_142ac(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
-	addq.w	#4,sp
-_LAB_1423c:
-	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
-	move.w	#8,-(sp)
-	move.w	#$ff,-(sp)
-	movea.l	_Combatants(a4),a0
-	movea.w	4(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	movea.l	_Combatants(a4),a0
-	movea.w	2(a0),a0
-	addq.w	#3,a0
-	move.w	a0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	tst.b	_SideCounts(a4)
-	addq.w	#8,sp
-	beq.w	_LAB_1427c
-	tst.b	_EnemySideCount(a4)
-	beq.w	_LAB_1427c
-	move.b	_CombatRound(a4),d0
-	cmp.b	_CombatEndRound(a4),d0
-	bcs.w	_LAB_14280
-_LAB_1427c:
-	move.b	#1,(a2)
-_LAB_14280:
-	tst.b	_SideCounts(a4)
-	bls.w	_LAB_142a4
-	tst.b	_EnemySideCount(a4)
-	bne.w	_LAB_142a4
-	tst.b	_DemoMode(a4)
-	bne.w	_LAB_142a4
-	clr.w	-(sp)
-	move.l	_DAT_734c6(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_142a4
-	clr.b	(a2)
-_LAB_142a4:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
+; _EndCombatRound [$14190-$142ac] is implemented in C (src/)
 _LAB_142ac:
 	dc.b	'Your Teammate is Dying',0
 	dc.b	$00

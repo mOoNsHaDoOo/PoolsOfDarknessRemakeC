@@ -4,16 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_SpellPowerWordKill
+	xdef	_LAB_44168
+	xdef	_LAB_44171
 	xref	_MeteorLineOfSight
 	xref	_SpellMeteorSwarm
-	xref	_ALV_700f6
-	xref	_ALV_70108
-	xref	_SpellTargets
-	xref	_FirstSpellTarget
-	xref	_DamageAmount
-	xref	_SpellTargetCount
-	xref	_AreaSpell
+	xref	_SpellPowerWordKill
 
 	section	text,code
 
@@ -21,84 +16,7 @@
 
 ; _SpellMeteorSwarm [$43dc4-$4408e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SpellPowerWordKill   [$4408e]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellPowerWordKill:
-	movem.l	d2,-(sp)
-	move.b	#1,_AreaSpell(a4)
-	tst.b	_SpellTargetCount(a4)
-	bls.w	_LAB_44162
-	tst.l	_FirstSpellTarget(a4)
-	beq.w	_LAB_440ee
-	movea.l	_FirstSpellTarget(a4),a0
-	cmpi.b	#$3c,129(a0)
-	bhi.w	_LAB_440ee
-	movea.l	_FirstSpellTarget(a4),a0
-	cmpi.b	#$a,129(a0)
-	bls.w	_LAB_440ee
-	move.w	#$ff,_DamageAmount(a4)
-	pea	_FirstSpellTarget(a4)
-	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
-	tst.w	_DamageAmount(a4)
-	addq.w	#6,sp
-	beq.w	_LAB_440ec
-	pea	_LAB_44168(pc)
-	move.w	#6,-(sp)
-	move.l	_FirstSpellTarget(a4),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
-	lea	10(sp),sp
-_LAB_440ec:
-	bra.w	_LAB_44162
-_LAB_440ee:
-	moveq	#1,d2
-	bra.w	_LAB_4415c
-_LAB_440f2:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_4415a
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	movea.l	0(a0,d0.l),a0
-	cmpi.b	#$a,129(a0)
-	bhi.w	_LAB_4415a
-	move.w	#$ff,_DamageAmount(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
-	tst.w	_DamageAmount(a4)
-	addq.w	#6,sp
-	beq.w	_LAB_4415a
-	pea	_LAB_44171(pc)
-	move.w	#6,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
-	lea	10(sp),sp
-_LAB_4415a:
-	addq.b	#1,d2
-_LAB_4415c:
-	cmp.b	_SpellTargetCount(a4),d2
-	bls.w	_LAB_440f2
-_LAB_44162:
-	movem.l	(sp)+,d2
-	rts
+; _SpellPowerWordKill [$4408e-$44168] is implemented in C (src/)
 _LAB_44168:
 	dc.b	'is slain',0
 _LAB_44171:

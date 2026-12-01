@@ -3,7 +3,8 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: PickCharacterMenu, ResetDoubleClickTimer, IsDoubleClick,
  *   MaxPossibleHitPoints, AdjustLevelHitPoints, ConHpAdjustment,
- *   ListBoxClick, ListBoxSelect, ListBoxMove, RequestSaveDisk
+ *   ListBoxCount, ListBoxClick, ListBoxSelect, ListBoxMove,
+ *   RequestSaveDisk
  * Prototypes: include/list_box.h;
  * the other functions of the module: asm/m33fc6.asm */
 
@@ -320,6 +321,26 @@ BYTE ConHpAdjustment(Player *p1,WORD p2)
     }
   }
   return cVar2;
+}
+
+/*
+ * ListBoxCount   [$345aa, original module m33fc6]
+ * called from: ListBoxInit, ListBoxKeys, ListBoxMove, ListBoxScrollTo, ListBoxSelect
+ */
+WORD ListBoxCount(UBYTE *p1)
+
+{
+  LONG lVar1;
+  WORD iVar2;
+  UBYTE uStack_5;
+  
+  iVar2 = 0;
+  lVar1 = (**(CODE **)(p1 + 0x10))(0,&uStack_5);
+  while (lVar1 != 0) {
+    lVar1 = (**(CODE **)(p1 + 0x10))(0xffff,&uStack_5);
+    iVar2++;
+  }
+  return iVar2;
 }
 
 /*

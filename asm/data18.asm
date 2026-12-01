@@ -72,6 +72,7 @@
 	xdef	_DAT_7629d
 	xdef	_DAT_7629e
 	xdef	_DAT_7629f
+	xdef	_DAT_762a0
 	xdef	_DAT_762a1
 	xdef	_DAT_762a2
 	xdef	_DeployGroupX
@@ -260,7 +261,9 @@ _DAT_7629d:
 _DAT_7629e:
 	ds.b	1
 _DAT_7629f:
-	ds.b	2
+	ds.b	1
+_DAT_762a0:
+	ds.b	1
 _DAT_762a1:
 	ds.b	1
 _DAT_762a2:

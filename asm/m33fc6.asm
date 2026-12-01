@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ListBoxCount
 	xdef	_ListBoxScrollTo
 	xdef	_ListBoxKeys
 	xref	_PickCharacterMenu
@@ -13,6 +12,7 @@
 	xref	_MaxPossibleHitPoints
 	xref	_AdjustLevelHitPoints
 	xref	_ConHpAdjustment
+	xref	_ListBoxCount
 	xref	_ListBoxPageScroll
 	xref	_ListBoxClick
 	xref	_ListBoxScrollBar
@@ -45,38 +45,7 @@
 
 ; _ConHpAdjustment [$34528-$345aa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ListBoxCount   [$345aa]
-; called from: _ListBoxInit, _ListBoxKeys, _ListBoxMove, _ListBoxScrollTo, _ListBoxSelect
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_ListBoxCount:
-	link.w	a5,#$fffe
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	8(a5),a3
-	moveq	#0,d2
-	pea	-1(a5)
-	clr.w	-(sp)
-	movea.l	16(a3),a0
-	jsr	(a0)
-	movea.l	d0,a2
-	addq.w	#6,sp
-_LAB_345c8:
-	move.l	a2,d0
-	beq.w	_LAB_345e2
-	pea	-1(a5)
-	move.w	#$ffff,-(sp)
-	movea.l	16(a3),a0
-	jsr	(a0)
-	movea.l	d0,a2
-	addq.w	#1,d2
-	addq.w	#6,sp
-	bra.w	_LAB_345c8
-_LAB_345e2:
-	move.w	d2,d0
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
+; _ListBoxCount [$345aa-$345ec] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ListBoxScrollTo   [$345ec]
@@ -90,7 +59,7 @@ _ListBoxScrollTo:
 	move.w	10(a5),d6
 	movea.l	14(a5),a2
 	move.l	a2,-(sp)
-	bsr.w	_ListBoxCount
+	jsr	_ListBoxCount
 	move.w	d0,-2(a5)
 	move.w	4(a2),d7
 	move.w	d4,-(sp)
@@ -534,7 +503,7 @@ _LAB_34b96:
 	bne.w	_LAB_34bc2
 	move.l	a2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ListBoxCount(pc)
+	jsr	_ListBoxCount
 	addq.w	#4,sp
 	subq.w	#1,d0
 	move.w	d0,-(sp)

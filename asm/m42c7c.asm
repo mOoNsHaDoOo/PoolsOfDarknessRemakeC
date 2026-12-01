@@ -7,19 +7,18 @@
 	xdef	_SpellConeOfCold
 	xdef	_SpellFeeblemind
 	xdef	_LAB_42e0e
-	xdef	_SpellCharmPersonOrMammal
+	xdef	_LAB_42ed8
+	xdef	_LAB_42ede
 	xref	_ScrollOfProtection
+	xref	_SpellCharmPersonOrMammal
 	xref	_ApplySpellToTargets
 	xref	_FindConeTargets
 	xref	_ALV_70102
 	xref	_ALV_7012c
-	xref	_ALV_70222
 	xref	_ALV_7024c
 	xref	_ALV_70282
-	xref	_ALV_705d0
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_DAT_71fd4
 	xref	_CurrentPlayer
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
@@ -195,83 +194,7 @@ _LAB_42dee:
 _LAB_42e0e:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _SpellCharmPersonOrMammal   [$42e10]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellCharmPersonOrMammal:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	_FirstSpellTarget(a4),a2
-	move.l	a2,d0
-	bne.w	_LAB_42e28
-_LAB_42e20:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_42e28:
-	cmpi.b	#6,88(a2)
-	blt.w	_LAB_42e3c
-	moveq	#0,d0
-	move.b	197(a2),d0
-	andi.w	#2,d0
-	beq.w	_LAB_42eb2
-_LAB_42e3c:
-	move.l	_DAT_71fd4(a4),-(sp)
-	pea	_LAB_42ed8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	95(a0),d0
-	ext.w	d0
-	asl.w	#7,d0
-	add.w	d0,d1
-	move.w	d1,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToTargets
-	pea	-4(a5)
-	move.w	#$b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	24(sp),sp
-	beq.w	_LAB_42eb0
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	move.l	a2,-(sp)
-	move.w	#$b,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
-	lea	12(sp),sp
-_LAB_42eb0:
-	bra.w	_LAB_42ed4
-_LAB_42eb2:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	move.l	_DAT_71fd4(a4),-(sp)
-	pea	_LAB_42ede(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-_LAB_42ed4:
-	bra.w	_LAB_42e20
+; _SpellCharmPersonOrMammal [$42e10-$42ed8] is implemented in C (src/)
 _LAB_42ed8:
 	dc.b	'is %s',0
 _LAB_42ede:

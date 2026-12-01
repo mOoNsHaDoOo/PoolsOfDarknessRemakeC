@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_EclArithmetic
-	xdef	_EclLoadMonster
+	xdef	_LAB_2e41a
 	xref	_SetLoadGameRequested
 	xref	_IsLoadGameRequested
 	xref	_EclExit
@@ -16,28 +16,16 @@
 	xref	_EclSave
 	xref	_EclLoadCharacter
 	xref	_EclSetupMonster
+	xref	_EclLoadMonster
 	xref	_ALV_70066
 	xref	_ALV_7006c
-	xref	_ALV_7007e
 	xref	_ALV_70090
 	xref	_ALV_70096
-	xref	_ALV_70192
-	xref	_ALV_70594
-	xref	_ALV_706a2
-	xref	_PartyList
-	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_UndeadMonsterCount
-	xref	_ItemPool
 	xref	_DAT_76ead
 	xref	_DAT_76eee
 	xref	_DAT_76f2f
-	xref	_NextMonsterIconSlot
-	xref	_PlayerPool
 	xref	_EclOpcode
-	xref	_LoadedMonsterCount
-	xref	_EffectPool
-	xref	_MonstersLoaded
 
 	section	text,code
 
@@ -145,238 +133,7 @@ _LAB_2df7c:
 
 ; _EclSetupMonster [$2e0a8-$2e156] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclLoadMonster   [$2e156]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclLoadMonster:
-	link.w	a5,#$ffea
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_70192(a4)                     ; far call -> _SwitchDisplayMode
-	move.l	_CurrentPlayer(a4),-14(a5)
-	moveq	#1,d3
-	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	cmpi.b	#$30,_LoadedMonsterCount(a4)
-	addq.w	#4,sp
-	bcc.w	_LAB_2e412
-	suba.l	a2,a2
-	clr.l	-6(a5)
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d7
-	pea	-22(a5)
-	pea	-18(a5)
-	pea	-10(a5)
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7007e(a4)                     ; far call -> _LoadMonster
-	movea.l	-10(a5),a0
-	cmpi.b	#1,95(a0)
-	lea	16(sp),sp
-	bne.w	_LAB_2e246
-	movea.l	_GameVars(a4),a0
-	tst.b	39(a0)
-	bls.w	_LAB_2e246
-	movea.l	_GameVars(a4),a0
-	cmpi.b	#6,39(a0)
-	bcc.w	_LAB_2e246
-	movea.l	-10(a5),a0
-	moveq	#0,d0
-	move.b	401(a0),d0
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d1
-	move.b	39(a0),d1
-	addq.w	#1,d1
-	muls.w	d1,d0
-	ext.l	d0
-	divs.w	#4,d0
-	movea.l	-10(a5),a0
-	move.b	d0,401(a0)
-	movea.l	-10(a5),a0
-	moveq	#0,d0
-	move.b	129(a0),d0
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d1
-	move.b	39(a0),d1
-	addq.w	#1,d1
-	muls.w	d1,d0
-	ext.l	d0
-	divs.w	#4,d0
-	movea.l	-10(a5),a0
-	move.b	d0,129(a0)
-	movea.l	-10(a5),a0
-	tst.b	401(a0)
-	beq.w	_LAB_2e232
-	movea.l	-10(a5),a0
-	tst.b	129(a0)
-	bne.w	_LAB_2e246
-_LAB_2e232:
-	movea.l	-10(a5),a0
-	move.b	#1,401(a0)
-	movea.l	-10(a5),a0
-	move.b	#1,129(a0)
-_LAB_2e246:
-	movea.l	-10(a5),a0
-	tst.b	90(a0)
-	beq.w	_LAB_2e254
-	addq.b	#1,_UndeadMonsterCount(a4)
-_LAB_2e254:
-	move.l	-18(a5),d5
-	move.l	-22(a5),d6
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d4
-	tst.b	d4
-	addq.w	#2,sp
-	bhi.w	_LAB_2e26e
-	moveq	#1,d4
-_LAB_2e26e:
-	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,-1(a5)
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d0
-	move.b	_NextMonsterIconSlot(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	pea	_LAB_2e41a(pc)
-	jsr	_ALV_706a2(a4)                     ; far call -> _LoadCombatSprites
-	movea.l	-10(a5),a0
-	move.b	_NextMonsterIconSlot(a4),189(a0)
-	lea	10(sp),sp
-_LAB_2e2a4:
-	tst.l	(a2)
-	beq.w	_LAB_2e2ac
-	movea.l	(a2),a2
-	bra.w	_LAB_2e2a4
-_LAB_2e2ac:
-	move.l	-10(a5),(a2)
-	movea.l	(a2),a2
-	clr.l	(a2)
-	addq.b	#1,_LoadedMonsterCount(a4)
-	addq.b	#1,d3
-_LAB_2e2ba:
-	cmp.b	d4,d3
-	bhi.w	_LAB_2e402
-	cmpi.b	#$3f,_LoadedMonsterCount(a4)
-	bcc.w	_LAB_2e402
-	pea	_PlayerPool(a4)
-	move.w	#$194,-(sp)
-	pea	-6(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	move.l	-6(a5),(a2)
-	movea.l	(a2),a2
-	movea.l	a2,a0
-	movea.l	-10(a5),a1
-	moveq	#$64,d0
-	lea	10(sp),sp
-_LAB_2e2ec:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_2e2ec
-	clr.l	(a2)
-	clr.l	4(a2)
-	clr.l	8(a2)
-	addq.b	#1,d3
-	addq.b	#1,_LoadedMonsterCount(a4)
-_LAB_2e302:
-	tst.l	-18(a5)
-	beq.w	_LAB_2e380
-	tst.l	8(a2)
-	bne.w	_LAB_2e340
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	lea	8(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	8(a2),a0
-	movea.l	-18(a5),a1
-	moveq	#$10,d0
-	lea	10(sp),sp
-_LAB_2e32e:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_2e32e
-	move.w	(a1)+,(a0)+
-	movea.l	8(a2),a0
-	clr.l	42(a0)
-	bra.w	_LAB_2e374
-_LAB_2e340:
-	movea.l	8(a2),a3
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	lea	8(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	8(a2),a0
-	movea.l	-18(a5),a1
-	moveq	#$10,d0
-	lea	10(sp),sp
-_LAB_2e364:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_2e364
-	move.w	(a1)+,(a0)+
-	movea.l	8(a2),a0
-	move.l	a3,42(a0)
-_LAB_2e374:
-	movea.l	-18(a5),a0
-	move.l	42(a0),-18(a5)
-	bra.w	_LAB_2e302
-_LAB_2e380:
-	move.l	d5,-18(a5)
-_LAB_2e384:
-	tst.l	-22(a5)
-	beq.w	_LAB_2e3fa
-	tst.l	4(a2)
-	bne.w	_LAB_2e3be
-	pea	_EffectPool(a4)
-	move.w	#$a,-(sp)
-	lea	4(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	4(a2),a0
-	movea.l	-22(a5),a1
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.w	(a1)+,(a0)+
-	movea.l	4(a2),a0
-	clr.l	6(a0)
-	lea	10(sp),sp
-	bra.w	_LAB_2e3ee
-_LAB_2e3be:
-	move.l	4(a2),d2
-	pea	_EffectPool(a4)
-	move.w	#$a,-(sp)
-	lea	4(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	4(a2),a0
-	movea.l	-22(a5),a1
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.w	(a1)+,(a0)+
-	movea.l	4(a2),a0
-	move.l	d2,6(a0)
-	lea	10(sp),sp
-_LAB_2e3ee:
-	movea.l	-22(a5),a0
-	move.l	6(a0),-22(a5)
-	bra.w	_LAB_2e384
-_LAB_2e3fa:
-	move.l	d6,-22(a5)
-	bra.w	_LAB_2e2ba
-_LAB_2e402:
-	addq.b	#1,_NextMonsterIconSlot(a4)
-	move.b	#1,_MonstersLoaded(a4)
-	move.l	-14(a5),_CurrentPlayer(a4)
-_LAB_2e412:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _EclLoadMonster [$2e156-$2e41a] is implemented in C (src/)
 _LAB_2e41a:
 	dc.b	'CPIC',0
 	dc.b	$00

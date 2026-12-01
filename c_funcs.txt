@@ -27,6 +27,7 @@
 0x11950 IsPlayerOkay
 0x11970 CountHealingSpells
 0x11ae4 RollCampHealing
+0x11b8a PartyHitPointsLost
 0x11bb6 ComputeHealTime
 0x11d14 ComputeCureTime
 0x11ed2 DistributeHealing
@@ -42,11 +43,14 @@
 0x12dec RestNaturalHealing
 0x12e80 MemorizeNextSpell
 0x12f56 ScribeNextScroll
+0x131a2 RestStudyTick
 0x13234 RestHourlyStudyTick
 0x13498 FUN_13498
+0x137fa BuildTurnOrder
 0x13a64 CombatantTurn
 0x13b8e PlayerCombatTurn
 0x13f6c BuildCombatMenu
+0x14190 EndCombatRound
 0x142c4 CombatMove
 0x146a4 AttackByMoving
 0x14722 CombatSpeedMenu
@@ -66,6 +70,7 @@
 0x1586c InitCombatants
 0x15944 OutsideDeployGrid
 0x15fd8 SetupDeployGroups
+0x16196 PlaceCombatants
 0x16506 StartCombat
 0x1662c FleeInPanic
 0x16828 AiTryTurnUndead
@@ -77,6 +82,7 @@
 0x173c0 CheckCombatHotkeys
 0x1747c ForceFlee
 0x175ee AiRateWeapon
+0x17710 AiReadyBestWeapon
 0x17c04 AiSortCombatSpells
 0x17cc8 AiChooseSpell
 0x17d34 FUN_17d34
@@ -97,8 +103,10 @@
 0x19596 RangePenalty
 0x1960e AiSelectSpellTarget
 0x19700 SelectSpellTarget
+0x19d44 BeginCasting
 0x19fd4 ShowMissileAttack
 0x1a13a ComputeEnemyStrength
+0x1a1a4 SideMaxMovement
 0x1a1f4 ConfirmAttack
 0x1a252 AimMenu
 0x1a40a AimSelectTarget
@@ -135,6 +143,7 @@
 0x1cf34 SetIconSize
 0x1cf76 IconEditorDoneClick
 0x1cf7e IconEditorExitClick
+0x1d06e PickIconColour
 0x1d21c IconHeadPickClick
 0x1d232 IconBodyPickClick
 0x1d248 DrawIconEditor
@@ -160,14 +169,17 @@
 0x20054 GiveStartingEquipment
 0x20192 RedrawView
 0x20206 FUN_20206
+0x20208 EclReadOperands
 0x20324 EclEvalOperand
 0x203ba EclStartArea
 0x204da LoadEclProgram
 0x2051a LoadMonster
+0x20560 FreeStepsInDirection
 0x20608 LoadSprite
 0x20714 MakeWord
 0x20726 DecodeEclChar
 0x20748 EclVarRegion
+0x20794 PartyIndex
 0x207c6 EclReadCharVar
 0x20ae0 EclWriteVar
 0x20cbc EclReadVar
@@ -181,6 +193,7 @@
 0x21502 StepPosition
 0x215bc RobMoney
 0x21616 RobItems
+0x216a0 EclSkipCommand
 0x2181e PartySpeedRange
 0x2186a ShowDamage
 0x2199c UpdateAfterMove
@@ -341,6 +354,7 @@
 0x27180 CheckSaveDisk
 0x27722 SliderHookNop
 0x280e0 IsNameInParty
+0x283de DeleteCharacterMenu
 0x28604 AskAreYouSure
 0x28748 SetExploreFrameFlag
 0x28750 ApplyWeaponStats
@@ -349,11 +363,13 @@
 0x289d6 ApplyEncumbranceMovement
 0x28a28 PrintItemName
 0x28cbc PrintPartyRow
+0x28e32 ShowPartyList
 0x28fd4 PrintArmorClass
 0x2906e PrintHitPoints
 0x29122 ShowCombatantPanel
 0x292ca IsHelpless
 0x29312 ComputeMovement
+0x29400 RecalcStats
 0x296cc ByteToText
 0x296e6 WordToText
 0x296fc LongToText
@@ -388,11 +404,13 @@
 0x2af22 ChooseCharacter
 0x2b0b0 HasRangedWeapon
 0x2b0e6 IsThrowingWeaponReadied
+0x2b132 GetAmmunition
 0x2b1aa MakeItem
 0x2b278 BandageDying
 0x2b2ea FreePlayer
 0x2b408 RemoveCurrentMember
 0x2b4d8 CanAdvanceLevel
+0x2b6c6 AnimateSpellBurst
 0x2b982 ClearLoadedMonsters
 0x2b99a LoadMissileFrameForDir
 0x2ba3c PercentChance
@@ -469,6 +487,7 @@
 0x2dff8 EclSave
 0x2e054 EclLoadCharacter
 0x2e0a8 EclSetupMonster
+0x2e156 EclLoadMonster
 0x2e420 EclApproach
 0x2e46a ShowEventPicture
 0x2e540 EclPicture
@@ -545,6 +564,7 @@
 0x34096 MaxPossibleHitPoints
 0x3430c AdjustLevelHitPoints
 0x34528 ConHpAdjustment
+0x345aa ListBoxCount
 0x34a28 ListBoxPageScroll
 0x34a82 ListBoxClick
 0x34c80 ListBoxScrollBar
@@ -603,6 +623,7 @@
 0x3846a MenuBarKeyFilter
 0x384e2 MenuBarEscKeyFilter
 0x3854a SplitMenuWords
+0x385d0 AddMenuWordGadgets
 0x386a4 AddMenuBarGadgets
 0x38796 TargetMapClickHandler
 0x387da PartyListClickCurrent
@@ -658,6 +679,7 @@
 0x3c81e MoveForward
 0x3c8c0 WalkForward
 0x3cf34 DoMoveForward
+0x3cfc4 DrawOverlandParty
 0x3d030 EraseOverlandParty
 0x3d068 UpcaseChar
 0x3d07a AbsByte
@@ -700,6 +722,7 @@
 0x3eece DecodeJournalWord
 0x3f1c6 ShopBuyMenu
 0x3f49a ShowFunds
+0x3f560 ShopBuyItem
 0x3fa40 ResumeMusic
 0x3fa6c PlayModuleSong
 0x3faf0 PlaySound
@@ -741,6 +764,7 @@
 0x414c6 SpellCureDisease
 0x414f0 SpellCauseDisease
 0x41552 DispelRoll
+0x415ce SpellDispelMagic
 0x41828 SpellPrayer
 0x41876 RemoveCurse
 0x4194a SpellBestowCurse
@@ -777,6 +801,7 @@
 0x42c24 SpellMinorGlobe
 0x42c50 SpellBarkskin
 0x42df0 ScrollOfProtection
+0x42e10 SpellCharmPersonOrMammal
 0x42ee8 PotionOfInvisibility
 0x42f08 SpellCureLightWoundsAlt
 0x42f7e SpellBestowCurseAlt
@@ -796,8 +821,10 @@
 0x43c02 SpellPowerWordBlind
 0x43cea MeteorLineOfSight
 0x43dc4 SpellMeteorSwarm
+0x4408e SpellPowerWordKill
 0x4417a SpellSummon
 0x445ea ItemHoldsSpells
+0x4482c BreathPoison
 0x44fde CanUseSpellClass
 0x450f2 SpellListMenu
 0x452ee AddSpellMenuEntry
@@ -867,6 +894,7 @@
 0x4a61c TempleRemoveCurse
 0x4a696 TempleStoneToFlesh
 0x4a74e TempleHealMenu
+0x4aa02 FullyRestoreParty
 0x4ab7c TempleMenu
 0x4ac54 DrawOverheadMap
 0x4adca AllocViewMemory

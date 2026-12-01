@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_BuildTurnOrder
 	xdef	_CombatMainLoop
 	xdef	_LAB_13f5a
 	xref	_EndCombatCleanup
 	xref	_CheckOldAge
+	xref	_BuildTurnOrder
 	xref	_CombatantTurn
 	xref	_PlayerCombatTurn
 	xref	_EndCombatRound
@@ -17,12 +17,10 @@
 	xref	_ChooseCombatSpellTargets
 	xref	_ALV_7003c
 	xref	_ALV_70108
-	xref	_ALV_70126
 	xref	_ALV_70264
 	xref	_ALV_7064e
 	xref	_ALV_70654
 	xref	_ALV_706c0
-	xref	_ALV_70a26
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
 	xref	_PartyList
@@ -42,110 +40,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _BuildTurnOrder   [$137fa]
-; called from: _CombatMainLoop
-; stack parameters: none
-;----------------------------------------------------------------------
-_BuildTurnOrder:
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.l	_PartyList(a4),d7
-	clr.w	-(sp)
-	move.w	#$124,-(sp)
-	pea	_TurnOrder(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	addq.w	#8,sp
-_LAB_13812:
-	tst.l	d7
-	beq.w	_LAB_138dc
-	moveq	#1,d2
-	moveq	#1,d3
-	movea.l	d7,a0
-	movea.l	64(a0),a0
-	move.b	5(a0),d6
-_LAB_13826:
-	cmpi.b	#$41,d2
-	bcc.w	_LAB_1387e
-	tst.b	d3
-	beq.w	_LAB_1387e
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_TurnOrder(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_13858
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_TurnOrder(a4),a0
-	movea.l	0(a0,d0.l),a0
-	movea.l	64(a0),a0
-	move.b	5(a0),d5
-	bra.w	_LAB_1385a
-_LAB_13858:
-	moveq	#-1,d5
-_LAB_1385a:
-	cmp.b	d5,d6
-	bgt.w	_LAB_13876
-	cmp.b	d5,d6
-	bne.w	_LAB_1387a
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	cmpi.w	#1,d0
-	addq.w	#4,sp
-	bne.w	_LAB_1387a
-_LAB_13876:
-	moveq	#0,d3
-	bra.w	_LAB_1387c
-_LAB_1387a:
-	addq.b	#1,d2
-_LAB_1387c:
-	bra.w	_LAB_13826
-_LAB_1387e:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_TurnOrder(a4),a0
-	movea.l	0(a0,d0.l),a3
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_TurnOrder(a4),a0
-	move.l	d7,0(a0,d0.l)
-	move.l	a3,d0
-	beq.w	_LAB_138d4
-	move.b	d2,d4
-	moveq	#1,d3
-_LAB_138a2:
-	cmpi.b	#$48,d4
-	bcc.w	_LAB_138d4
-	tst.b	d3
-	beq.w	_LAB_138d4
-	addq.b	#1,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	asl.l	#2,d0
-	lea	_TurnOrder(a4),a0
-	movea.l	0(a0,d0.l),a2
-	moveq	#0,d0
-	move.b	d4,d0
-	asl.l	#2,d0
-	lea	_TurnOrder(a4),a0
-	move.l	a3,0(a0,d0.l)
-	movea.l	a2,a3
-	move.l	a2,d0
-	bne.w	_LAB_138d2
-	moveq	#0,d3
-_LAB_138d2:
-	bra.w	_LAB_138a2
-_LAB_138d4:
-	movea.l	d7,a0
-	move.l	(a0),d7
-	bra.w	_LAB_13812
-_LAB_138dc:
-	movem.l	(sp)+,d2-d7/a2-a3
-	rts
+; _BuildTurnOrder [$137fa-$138e2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CombatMainLoop   [$138e2]
@@ -198,7 +93,7 @@ _LAB_13950:
 _LAB_1396a:
 	movea.l	_GameVars(a4),a0
 	clr.b	46(a0)
-	jsr	_BuildTurnOrder(pc)
+	jsr	_BuildTurnOrder
 	move.l	_DAT_75d00(a4),-6(a5)
 	move.b	#1,_TurnOrderIndex(a4)
 _LAB_13982:

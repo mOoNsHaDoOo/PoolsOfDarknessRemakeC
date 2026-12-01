@@ -3,7 +3,7 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: EclHorizontalChoice, EclListMenu, SetStringCompareFlags,
  *   SetCompareFlags, StepPosition, RobMoney, RobItems,
- *   PartySpeedRange, ShowDamage
+ *   EclSkipCommand, PartySpeedRange, ShowDamage
  * Prototypes: include/ecl_misc.h;
  * the other functions of the module: asm/m2121e.asm */
 
@@ -20,7 +20,10 @@ extern volatile UBYTE DAT_772c3;
 extern volatile UBYTE DAT_772c4;
 extern volatile UBYTE DAT_772c5;
 extern volatile UBYTE DAT_7743b;
+extern volatile LONG EclCode;
 extern volatile UBYTE EclCompareFlags;
+extern volatile UBYTE EclOpcode;
+extern volatile UWORD EclPC;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_21962[];
@@ -270,6 +273,88 @@ void RobItems(WORD p1,Player *p2)
       DestroyItem(p2,p1_00);
     }
     p1_00 = pPVar1;
+  }
+  return;
+}
+
+/*
+ * EclSkipCommand   [$216a0, original module m2121e]
+ * called from: EclIf
+ */
+void EclSkipCommand(void)
+
+{
+  WORD sVar1;
+  
+  EclOpcode = *(UBYTE *)(EclCode + (ULONG)EclPC);
+  if (EclOpcode < 0x42) {
+                    /* WARNING: Switch is manually overridden */
+    switch((UWORD)EclOpcode + (UWORD)EclOpcode) {
+    default:
+      goto override_jmp_00021818_case_0;
+    case 2:
+    case 4:
+    case 0x14:
+    case 0x1c:
+    case 0x22:
+    case 0x24:
+    case 0x3e:
+    case 0x40:
+    case 0x58:
+    case 0x5a:
+      EclReadOperands(1);
+      break;
+    case 6:
+    case 0x10:
+    case 0x12:
+    case 0x1e:
+    case 0x20:
+    case 0x42:
+      EclReadOperands(2);
+      break;
+    case 8:
+    case 10:
+    case 0xc:
+    case 0xe:
+    case 0x16:
+    case 0x50:
+    case 0x54:
+      EclReadOperands(3);
+      break;
+    case 0x18:
+    case 0x28:
+      EclReadOperands(4);
+      break;
+    case 0x2a:
+      EclReadOperands(3);
+      EclPC--;
+      sVar1 = EclEvalOperand(3);
+      EclReadOperands(sVar1);
+      break;
+    case 0x3c:
+      EclReadOperands(6);
+      break;
+    case 0x4a:
+    case 0x4c:
+    case 0x56:
+      EclReadOperands(2);
+      EclPC--;
+      sVar1 = EclEvalOperand(2);
+      EclReadOperands(sVar1);
+      break;
+    case 0x4e:
+      EclReadOperands(4);
+      EclPC--;
+      sVar1 = EclEvalOperand(4);
+      EclReadOperands(sVar1);
+      break;
+    case 0x5c:
+      EclReadOperands(5);
+    }
+  }
+  else {
+override_jmp_00021818_case_0:
+    EclPC++;
   }
   return;
 }

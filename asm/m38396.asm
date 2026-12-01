@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_AddMenuWordGadgets
 	xdef	_LAB_38790
 	xdef	_LAB_38792
 	xdef	_AddPartyListGadget
@@ -17,6 +16,7 @@
 	xref	_MenuBarKeyFilter
 	xref	_MenuBarEscKeyFilter
 	xref	_SplitMenuWords
+	xref	_AddMenuWordGadgets
 	xref	_AddMenuBarGadgets
 	xref	_TargetMapClickHandler
 	xref	_PartyListClickCurrent
@@ -26,16 +26,11 @@
 	xref	_SetMenuWordCount
 	xref	_MenuWordCount
 	xref	_BuildMenuHotkeys
-	xref	_ALV_70a56
-	xref	_ALV_70a5c
 	xref	_ALV_70b4c
 	xref	_ALV_70b6a
-	xref	_ALV_70bee
 	xref	_MenuMode
-	xref	_DAT_72364
 	xref	_DAT_74f2a
 	xref	_DAT_74f2c
-	xref	_DAT_74f85
 	xref	_MenuWordCountVar
 	xref	_PartyList
 	xref	_PartyListCount
@@ -56,97 +51,7 @@
 
 ; _SplitMenuWords [$3854a-$385d0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AddMenuWordGadgets   [$385d0]
-; called from: _AddMenuBarGadgets
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr
-;----------------------------------------------------------------------
-_AddMenuWordGadgets:
-	movem.l	d2-d6/a2,-(sp)
-	move.w	28(sp),d4
-	movea.l	32(sp),a2
-	move.w	d4,d6
-	moveq	#0,d2
-	bra.w	_LAB_38696
-_LAB_385e4:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	move.l	0(a2,d0.l),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,d5
-	tst.b	_DAT_72364(a4)
-	addq.w	#4,sp
-	beq.w	_LAB_38612
-	moveq	#0,d0
-	move.b	_DAT_74f85(a4),d0
-	cmp.w	d2,d0
-	blt.w	_LAB_3860c
-	move.w	#$1f99,d3
-	bra.w	_LAB_38610
-_LAB_3860c:
-	move.w	#$1f9f,d3
-_LAB_38610:
-	bra.w	_LAB_38616
-_LAB_38612:
-	move.w	#$1f9e,d3
-_LAB_38616:
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	0(a2,d0.l),a0
-	move.b	(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a5c(a4)                     ; far call -> _ToLowerCase
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$21,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	0(a2,d0.l),a0
-	move.b	(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a56(a4)                     ; far call -> _ToUpperCase
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$20,-(sp)
-	move.w	d5,-(sp)
-	move.w	#$24,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	move.l	0(a2,d0.l),-(sp)
-	move.w	d4,-(sp)
-	move.w	d3,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	tst.b	_DAT_72364(a4)
-	lea	28(sp),sp
-	beq.w	_LAB_3868c
-	moveq	#0,d0
-	move.b	_DAT_74f85(a4),d0
-	cmp.w	d2,d0
-	bne.w	_LAB_3868c
-	move.w	d6,d4
-	bra.w	_LAB_38694
-_LAB_3868c:
-	move.w	d5,d0
-	addq.w	#1,d0
-	asl.w	#2,d0
-	add.w	d0,d4
-_LAB_38694:
-	addq.w	#1,d2
-_LAB_38696:
-	cmp.w	30(sp),d2
-	blt.w	_LAB_385e4
-	movem.l	(sp)+,d2-d6/a2
-	rts
+; _AddMenuWordGadgets [$385d0-$386a4] is implemented in C (src/)
 
 ; _AddMenuBarGadgets [$386a4-$38790] is implemented in C (src/)
 _LAB_38790:

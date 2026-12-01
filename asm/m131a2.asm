@@ -4,15 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_RestStudyTick
 	xdef	_AskStopResting
 	xref	_AdvanceTime
 	xref	_DecrementRestTime
 	xref	_PrintRestTime
 	xref	_RestTimeMenu
 	xref	_RestNaturalHealing
-	xref	_MemorizeNextSpell
-	xref	_ScribeNextScroll
+	xref	_RestStudyTick
 	xref	_RestHourlyStudyTick
 	xref	_ALV_70126
 	xref	_ALV_70228
@@ -36,73 +34,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _RestStudyTick   [$131a2]
-; called from: _AskStopResting
-; stack parameters: none
-;----------------------------------------------------------------------
-_RestStudyTick:
-	link.w	a5,#$fffe
-	movem.l	d2-d3/a2,-(sp)
-	moveq	#1,d2
-	movea.l	_PartyList(a4),a2
-_LAB_131b0:
-	move.l	a2,d0
-	beq.w	_LAB_1322c
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b81(a4),a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_131d6
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	d0,a0
-	lea	_DAT_75b81(a4),a1
-	adda.l	a1,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-_LAB_131d6:
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b81(a4),a0
-	tst.b	0(a0,d0.w)
-	bne.w	_LAB_13226
-	tst.b	126(a2)
-	bne.w	_LAB_13226
-	clr.b	-1(a5)
-	pea	-1(a5)
-	move.l	a2,-(sp)
-	jsr	_ScribeNextScroll
-	move.b	d0,d3
-	tst.b	d3
-	addq.w	#8,sp
-	bne.w	_LAB_1320e
-	pea	-1(a5)
-	move.l	a2,-(sp)
-	jsr	_MemorizeNextSpell
-	move.b	d0,d3
-	addq.w	#8,sp
-_LAB_1320e:
-	moveq	#0,d0
-	move.b	d3,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	lea	_DAT_75b81(a4),a0
-	move.b	d0,0(a0,d1.w)
-_LAB_13226:
-	movea.l	(a2),a2
-	addq.b	#1,d2
-	bra.w	_LAB_131b0
-_LAB_1322c:
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _RestStudyTick [$131a2-$13234] is implemented in C (src/)
 
 ; _RestHourlyStudyTick [$13234-$132b2] is implemented in C (src/)
 
@@ -215,7 +147,7 @@ _LAB_133aa:
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_RestNaturalHealing
-	jsr	_RestStudyTick(pc)
+	jsr	_RestStudyTick
 	pea	-1(a5)
 	jsr	_RestHourlyStudyTick
 	movea.l	_GameVars(a4),a0

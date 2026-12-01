@@ -221,3 +221,19 @@ il vecchio criterio.
   una tabella di handler, l'originale scrive indirizzi del proprio codice e
   la versione C i suoi: il test li considera uguali quando indicano la
   stessa funzione.
+
+## Immagini di codice in entrambe le memorie, thunk, timeout
+
+* **Puntatori casuali che cadono in un'immagine di codice.** Con gli
+  indirizzi a 24 bit, un puntatore casuale (per esempio `GameVars =
+  $0C740005`) può cadere nel codice della versione SAS/C, caricato solo
+  nella memoria di B: le due esecuzioni leggevano byte diversi. Ora le
+  immagini di codice (e i letterali di B) sono caricate in tutte e due le
+  memorie.
+* **Thunk ALV.** Un puntatore a funzione scritto da B può essere l'indirizzo
+  di un thunk `jmp` creato da slink: il test lo segue per sapere quale
+  funzione indica.
+* **Timeout dell'originale, errore di B.** Se l'originale finisce in un
+  ciclo infinito sui dati casuali e la versione C, con più passi a
+  disposizione, arriva a un errore di accesso, il confronto si ferma al
+  punto raggiunto dall'originale.

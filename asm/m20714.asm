@@ -4,20 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_PartyIndex
 	xdef	_EclReadStringOperand
 	xdef	_LAB_21156
 	xdef	_LAB_2115b
 	xref	_MakeWord
 	xref	_DecodeEclChar
 	xref	_EclVarRegion
+	xref	_PartyIndex
 	xref	_EclReadCharVar
 	xref	_EclWriteVar
 	xref	_EclReadVar
 	xref	_EclWriteStringVar
 	xref	_EclReadStringVar
 	xref	_ALV_70bd0
-	xref	_PartyList
 	xref	_EclPC
 	xref	_EclCode
 	xref	_EclStrings
@@ -30,36 +29,7 @@
 
 ; _EclVarRegion [$20748-$20794] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PartyIndex   [$20794]
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_PartyIndex:
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	24(sp),a3
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d2
-	moveq	#0,d3
-_LAB_207a4:
-	move.l	a2,d0
-	beq.w	_LAB_207ba
-	tst.b	d2
-	bne.w	_LAB_207ba
-	cmpa.l	a3,a2
-	bne.w	_LAB_207b4
-	moveq	#1,d2
-	bra.w	_LAB_207b8
-_LAB_207b4:
-	addq.b	#1,d3
-	movea.l	(a2),a2
-_LAB_207b8:
-	bra.w	_LAB_207a4
-_LAB_207ba:
-	move.b	d3,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _PartyIndex [$20794-$207c6] is implemented in C (src/)
 
 ; _EclReadCharVar [$207c6-$20ae0] is implemented in C (src/)
 

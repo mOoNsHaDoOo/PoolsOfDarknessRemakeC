@@ -5,18 +5,15 @@
 	include	"pod.i"
 
 	xdef	_IsBackstab
-	xdef	_SideMaxMovement
 	xdef	_LAB_1a404
 	xref	_ShowMissileAttack
 	xref	_ComputeEnemyStrength
+	xref	_SideMaxMovement
 	xref	_ConfirmAttack
 	xref	_AimMenu
-	xref	_ALV_701e0
-	xref	_ALV_7025e
 	xref	_ALV_70270
 	xref	_ALV_7076e
 	xref	_ALV_707ec
-	xref	_PartyList
 
 	section	text,code
 
@@ -98,46 +95,7 @@ _LAB_19fca:
 
 ; _ComputeEnemyStrength [$1a13a-$1a1a4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SideMaxMovement   [$1a1a4]
-; called from: _CombatFlee, _ForceFlee
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_SideMaxMovement:
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	24(sp),a3
-	moveq	#0,d3
-	movea.l	_PartyList(a4),a2
-_LAB_1a1b2:
-	move.l	a2,d0
-	beq.w	_LAB_1a1e8
-	move.l	a3,-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
-	cmp.b	95(a2),d0
-	addq.w	#4,sp
-	bne.w	_LAB_1a1e4
-	tst.b	388(a2)
-	beq.w	_LAB_1a1e4
-	move.l	a2,-(sp)
-	jsr	_ALV_701e0(a4)                     ; far call -> _ComputeMovement
-	moveq	#0,d1
-	move.b	d0,d1
-	ext.l	d1
-	divs.w	#2,d1
-	move.b	d1,d2
-	cmp.b	d3,d2
-	addq.w	#4,sp
-	bls.w	_LAB_1a1e4
-	move.b	d2,d3
-_LAB_1a1e4:
-	movea.l	(a2),a2
-	bra.w	_LAB_1a1b2
-_LAB_1a1e8:
-	move.b	d3,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _SideMaxMovement [$1a1a4-$1a1f4] is implemented in C (src/)
 
 ; _ConfirmAttack [$1a1f4-$1a252] is implemented in C (src/)
 

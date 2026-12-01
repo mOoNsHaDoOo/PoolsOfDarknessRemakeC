@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_AnimateSpellBurst
 	xdef	_ConHitPointBonus
 	xdef	_LAB_2bb82
 	xdef	_LAB_2bb83
@@ -58,10 +57,9 @@
 	xdef	_LAB_2bdaa
 	xdef	_LAB_2bdbd
 	xdef	_LAB_2bdd5
-	xref	_CopyMissileFrame
-	xref	_DrawMissileFrame
 	xref	_RemoveCurrentMember
 	xref	_CanAdvanceLevel
+	xref	_AnimateSpellBurst
 	xref	_ClearLoadedMonsters
 	xref	_LoadMissileFrameForDir
 	xref	_PercentChance
@@ -73,15 +71,6 @@
 	xref	_InitCombatTurnPool
 	xref	_InitEclStackPool
 	xref	_InitCheatCode
-	xref	_ALV_70330
-	xref	_ALV_705ac
-	xref	_ALV_70636
-	xref	_ALV_7072c
-	xref	_ALV_7087c
-	xref	_DAT_70e80
-	xref	_DAT_76c50
-	xref	_TargetY
-	xref	_CombatIconPic
 
 	section	text,code
 
@@ -89,209 +78,7 @@
 
 ; _CanAdvanceLevel [$2b4d8-$2b6c6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AnimateSpellBurst   [$2b6c6]
-; called from: $702c6, _CastSpell, _SpellMeteorSwarm
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
-;----------------------------------------------------------------------
-_AnimateSpellBurst:
-	link.w	a5,#$fff4
-	movem.l	d2-d7,-(sp)
-	move.w	#8,-(sp)
-	move.w	#$ff,-(sp)
-	move.b	_TargetY(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	move.b	_DAT_76c50(a4),d3
-	move.b	_TargetY(a4),d4
-	moveq	#0,d0
-	move.b	13(a5),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	11(a5),d0
-	move.w	d0,-(sp)
-	jsr	_CopyMissileFrame
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	11(a5),d0
-	move.w	d0,-(sp)
-	jsr	_CopyMissileFrame
-	clr.w	-(sp)
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	11(a5),d0
-	move.w	d0,-(sp)
-	jsr	_CopyMissileFrame
-	move.w	#1,-(sp)
-	move.w	#3,-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	11(a5),d0
-	move.w	d0,-(sp)
-	jsr	_CopyMissileFrame
-	clr.b	-11(a5)
-	moveq	#0,d7
-	cmpi.b	#3,d3
-	lea	42(sp),sp
-	bge.w	_LAB_2b77a
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	subi.w	#9,d0
-	move.b	d0,-11(a5)
-	bra.w	_LAB_2b794
-_LAB_2b77a:
-	cmpi.b	#$2e,d3
-	ble.w	_LAB_2b794
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	subi.w	#$8a,d0
-	move.b	d0,-11(a5)
-_LAB_2b794:
-	cmpi.b	#3,d4
-	bge.w	_LAB_2b7ae
-	move.b	d4,d0
-	ext.w	d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	subi.w	#9,d0
-	move.b	d0,d7
-	bra.w	_LAB_2b7c6
-_LAB_2b7ae:
-	cmpi.b	#$15,d4
-	ble.w	_LAB_2b7c6
-	move.b	d4,d0
-	ext.w	d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	subi.w	#$3f,d0
-	move.b	d0,d7
-_LAB_2b7c6:
-	moveq	#0,d0
-	move.b	9(a5),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	addq.w	#1,d0
-	move.b	d0,-7(a5)
-	moveq	#1,d2
-	bra.w	_LAB_2b8c2
-_LAB_2b7e0:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-4(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	add.w	d0,d0
-	subq.w	#2,d0
-	move.w	d0,-10(a5)
-	bra.w	_LAB_2b8b4
-_LAB_2b7f8:
-	move.w	#$b4,-(sp)
-	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow
-	move.w	d0,-6(a5)
-	move.w	-6(a5),d0
-	addi.w	#$2d,d0
-	ext.l	d0
-	divs.w	#$b4,d0
-	swap	d0
-	lea	_DAT_70e80(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	muls.w	-4(a5),d0
-	addi.w	#$32,d0
-	ext.l	d0
-	divs.w	#$64,d0
-	move.b	-11(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.b	d0,d5
-	move.w	-6(a5),d0
-	lea	_DAT_70e80(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	muls.w	-4(a5),d0
-	addi.w	#$32,d0
-	ext.l	d0
-	divs.w	#$64,d0
-	move.b	d7,d1
-	ext.w	d1
-	add.w	d1,d0
-	move.b	d0,d6
-	cmpi.b	#$f7,d5
-	addq.w	#2,sp
-	blt.w	_LAB_2b8b0
-	cmpi.b	#9,d5
-	bgt.w	_LAB_2b8b0
-	cmpi.b	#$f7,d6
-	blt.w	_LAB_2b8b0
-	cmpi.b	#9,d6
-	bgt.w	_LAB_2b8b0
-	move.w	#4,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _Random
-	move.b	d0,-1(a5)
-	move.l	_CombatIconPic(a4),-(sp)
-	move.w	#4,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	addi.w	#$95,d0
-	move.w	d0,-(sp)
-	move.b	d6,d0
-	ext.w	d0
-	addi.w	#9,d0
-	move.w	d0,-(sp)
-	move.b	d5,d0
-	ext.w	d0
-	addi.w	#9,d0
-	move.w	d0,-(sp)
-	jsr	_DrawMissileFrame
-	lea	14(sp),sp
-_LAB_2b8b0:
-	subq.w	#1,-10(a5)
-_LAB_2b8b4:
-	tst.w	-10(a5)
-	bge.w	_LAB_2b7f8
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	addq.b	#1,d2
-_LAB_2b8c2:
-	cmp.b	-7(a5),d2
-	bls.w	_LAB_2b7e0
-	move.w	#8,-(sp)
-	move.w	#$ff,-(sp)
-	move.b	_TargetY(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	addq.w	#8,sp
-	movem.l	(sp)+,d2-d7
-	unlk	a5
-	rts
+; _AnimateSpellBurst [$2b6c6-$2b8f0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ConHitPointBonus   [$2b8f0]

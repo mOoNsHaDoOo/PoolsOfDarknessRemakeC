@@ -4,166 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_FullyRestoreParty
+	xref	_FullyRestoreParty
 	xref	_TempleMenu
 	xref	_DrawOverheadMap
 	xref	_AllocViewMemory
 	xref	_SetSkyGround
 	xref	_DrawSkyGround
-	xref	_ALV_700fc
-	xref	_ALV_70156
-	xref	_ALV_7024c
-	xref	_DiseaseEffects
-	xref	_PartyList
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
-	xref	_DAT_75a7c
-	xref	_DAT_75a88
-	xref	_EffectAddSuppressed
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FullyRestoreParty   [$4aa02]
-; called from: _TempleMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_FullyRestoreParty:
-	link.w	a5,#$fffc
-	movem.l	d2-d5/a2,-(sp)
-	movea.l	_PartyList(a4),a2
-_LAB_4aa0e:
-	move.l	a2,d0
-	beq.w	_LAB_4ab74
-	clr.l	-(sp)
-	move.w	#$44,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.l	-(sp)
-	move.w	#$21,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	moveq	#1,d4
-	lea	20(sp),sp
-	bra.w	_LAB_4aa52
-_LAB_4aa34:
-	clr.l	-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	lea	_DiseaseEffects(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	d1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	lea	10(sp),sp
-	addq.b	#1,d4
-_LAB_4aa52:
-	cmpi.b	#4,d4
-	bls.w	_LAB_4aa34
-	pea	-4(a5)
-	move.w	#$37,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_4aab6
-	tst.b	401(a2)
-	bne.w	_LAB_4aa7a
-	move.b	#1,401(a2)
-_LAB_4aa7a:
-	move.b	#1,_EffectAddSuppressed(a4)
-	clr.l	-(sp)
-	move.w	#$37,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.l	-(sp)
-	move.w	#$16,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.l	-(sp)
-	move.w	#$f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	clr.b	_EffectAddSuppressed(a4)
-	move.b	#1,388(a2)
-	clr.b	94(a2)
-	lea	30(sp),sp
-_LAB_4aab6:
-	cmpi.b	#6,94(a2)
-	bne.w	_LAB_4aad4
-	tst.b	88(a2)
-	beq.w	_LAB_4aad4
-	move.l	a2,_FirstSpellTarget(a4)
-	move.b	#$69,_CastingSpell(a4)
-	movea.l	_DAT_75a88(a4),a0
-	jsr	(a0)
-_LAB_4aad4:
-	cmpi.b	#7,94(a2)
-	bne.w	_LAB_4aae6
-	clr.b	94(a2)
-	move.b	#1,388(a2)
-_LAB_4aae6:
-	moveq	#0,d3
-	moveq	#0,d2
-	bra.w	_LAB_4ab0e
-_LAB_4aaec:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	move.b	d2,d1
-	ext.w	d1
-	movea.l	a2,a1
-	adda.w	#$96,a1
-	move.b	0(a0,d0.w),d0
-	cmp.b	0(a1,d1.w),d0
-	bcc.w	_LAB_4ab0c
-	moveq	#1,d3
-_LAB_4ab0c:
-	addq.b	#1,d2
-_LAB_4ab0e:
-	cmpi.b	#6,d2
-	ble.w	_LAB_4aaec
-	tst.b	d3
-	beq.w	_LAB_4ab28
-	move.l	a2,_FirstSpellTarget(a4)
-	move.b	#$66,_CastingSpell(a4)
-	movea.l	_DAT_75a7c(a4),a0
-	jsr	(a0)
-_LAB_4ab28:
-	tst.b	d3
-	bne.w	_LAB_4aae6
-	moveq	#0,d5
-	bra.w	_LAB_4ab40
-_LAB_4ab30:
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
-	addq.w	#6,sp
-	addq.b	#1,d5
-_LAB_4ab40:
-	cmpi.b	#5,d5
-	ble.w	_LAB_4ab30
-	cmpi.b	#8,94(a2)
-	beq.w	_LAB_4ab5c
-	cmpi.b	#6,94(a2)
-	beq.w	_LAB_4ab5c
-	move.b	129(a2),401(a2)
-_LAB_4ab5c:
-	cmpi.b	#4,94(a2)
-	bne.w	_LAB_4ab6e
-	clr.b	94(a2)
-	move.b	#1,388(a2)
-_LAB_4ab6e:
-	movea.l	(a2),a2
-	bra.w	_LAB_4aa0e
-_LAB_4ab74:
-	movem.l	(sp)+,d2-d5/a2
-	unlk	a5
-	rts
+; _FullyRestoreParty [$4aa02-$4ab7c] is implemented in C (src/)
 
 ; _TempleMenu [$4ab7c-$4ac54] is implemented in C (src/)
 

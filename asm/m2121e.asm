@@ -5,12 +5,9 @@
 	include	"pod.i"
 
 	xdef	_EclPushReturn
-	xdef	_EclSkipCommand
 	xdef	_LAB_21962
 	xdef	_LAB_21971
 	xdef	_LAB_2197c
-	xref	_EclReadOperands
-	xref	_EclEvalOperand
 	xref	_MakeWord
 	xref	_EclHorizontalChoice
 	xref	_EclListMenu
@@ -19,16 +16,15 @@
 	xref	_StepPosition
 	xref	_RobMoney
 	xref	_RobItems
+	xref	_EclSkipCommand
 	xref	_PartySpeedRange
 	xref	_ShowDamage
 	xref	_ALV_70594
 	xref	_EclPC
-	xref	_EclCode
 	xref	_EclOperandLo
 	xref	_EclOperandHi
 	xref	_EclReturnStack
 	xref	_EclStackPool
-	xref	_EclOpcode
 
 	section	text,code
 
@@ -94,163 +90,7 @@ _LAB_214ca:
 
 ; _RobItems [$21616-$216a0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclSkipCommand   [$216a0]
-; called from: $700da, _EclIf
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclSkipCommand:
-	moveq	#0,d0
-	move.w	_EclPC(a4),d0
-	movea.l	_EclCode(a4),a0
-	move.b	0(a0,d0.l),_EclOpcode(a4)
-	moveq	#0,d0
-	move.b	_EclOpcode(a4),d0
-	bra.w	_LAB_21806
-_LAB_216ba:
-	move.w	#1,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#2,sp
-	bra.w	_LAB_2181c
-_LAB_216c8:
-	move.w	#2,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#2,sp
-	bra.w	_LAB_2181c
-_LAB_216d6:
-	move.w	#3,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#2,sp
-	bra.w	_LAB_2181c
-_LAB_216e4:
-	move.w	#4,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#2,sp
-	bra.w	_LAB_2181c
-_LAB_216f2:
-	move.w	#5,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#2,sp
-	bra.w	_LAB_2181c
-_LAB_21700:
-	move.w	#6,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#2,sp
-	bra.w	_LAB_2181c
-_LAB_2170e:
-	move.w	#2,-(sp)
-	jsr	_EclReadOperands
-	addi.w	#$ffff,_EclPC(a4)
-	move.w	#2,-(sp)
-	jsr	_EclEvalOperand
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#4,sp
-	bra.w	_LAB_2181c
-_LAB_21732:
-	move.w	#3,-(sp)
-	jsr	_EclReadOperands
-	addi.w	#$ffff,_EclPC(a4)
-	move.w	#3,-(sp)
-	jsr	_EclEvalOperand
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#4,sp
-	bra.w	_LAB_2181c
-_LAB_21756:
-	move.w	#4,-(sp)
-	jsr	_EclReadOperands
-	addi.w	#$ffff,_EclPC(a4)
-	move.w	#4,-(sp)
-	jsr	_EclEvalOperand
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	jsr	_EclReadOperands
-	addq.w	#4,sp
-	bra.w	_LAB_2181c
-_LAB_2177a:
-	addq.w	#1,_EclPC(a4)
-	bra.w	_LAB_2181c
-_JTAB_21782:
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216e4-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216e4-_LAB_2181a
-	dc.w	_LAB_21732-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_21700-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2170e-_LAB_2181a
-	dc.w	_LAB_2170e-_LAB_2181a
-	dc.w	_LAB_21756-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_2170e-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216f2-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_2170e-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216d6-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_2177a-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216ba-_LAB_2181a
-	dc.w	_LAB_216c8-_LAB_2181a
-_LAB_21806:
-	cmpi.w	#$42,d0
-	bcc.w	_LAB_2177a
-	add.w	d0,d0
-	lea	_JTAB_21782(pc),a0
-	move.w	0(a0,d0.w),d0
-_LAB_21818:
-	jmp	_LAB_2181a(pc,d0.w)
-_LAB_2181a	equ	_LAB_21818+2
-_LAB_2181c:
-	rts
+; _EclSkipCommand [$216a0-$2181e] is implemented in C (src/)
 
 ; _PartySpeedRange [$2181e-$2186a] is implemented in C (src/)
 

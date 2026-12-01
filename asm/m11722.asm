@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_LAB_117f2
-	xdef	_PartyHitPointsLost
 	xdef	_CampFix
 	xref	_AltMenu
 	xref	_CountDrainedLevels
@@ -13,6 +12,7 @@
 	xref	_IsPlayerOkay
 	xref	_CountHealingSpells
 	xref	_RollCampHealing
+	xref	_PartyHitPointsLost
 	xref	_ComputeHealTime
 	xref	_ComputeCureTime
 	xref	_DistributeHealing
@@ -44,31 +44,7 @@ _LAB_117f2:
 
 ; _RollCampHealing [$11ae4-$11b8a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PartyHitPointsLost   [$11b8a]
-; called from: _CampFixParty, _ComputeHealTime
-; stack parameters: none
-;----------------------------------------------------------------------
-_PartyHitPointsLost:
-	movem.l	d2-d3/a2,-(sp)
-	moveq	#0,d2
-	movea.l	_PartyList(a4),a2
-_LAB_11b94:
-	move.l	a2,d0
-	beq.w	_LAB_11bac
-	moveq	#0,d0
-	move.b	129(a2),d0
-	moveq	#0,d1
-	move.b	401(a2),d1
-	sub.w	d1,d0
-	add.w	d0,d2
-	movea.l	(a2),a2
-	bra.w	_LAB_11b94
-_LAB_11bac:
-	move.w	d2,d3
-	move.w	d3,d0
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _PartyHitPointsLost [$11b8a-$11bb6] is implemented in C (src/)
 
 ; _ComputeHealTime [$11bb6-$11d14] is implemented in C (src/)
 

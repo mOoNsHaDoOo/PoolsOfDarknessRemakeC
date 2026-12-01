@@ -305,6 +305,15 @@ def format_va_size(b):
     return n
 
 
+def code_name(r, v):
+    """name of the function at code address v in runner r (also through an
+    ALV thunk made by the linker: jmp abs.l)"""
+    nm = r.entries.get(v)
+    if nm is None and v < RAM_KB * 1024 - 6 and r.mem.r16(v) == 0x4ef9:
+        nm = r.entries.get(r.mem.r32(v + 2))
+    return nm
+
+
 def hash_ret(events):
     h = hashlib.md5(repr(len(events)).encode() + repr(events[-1][:2]).encode()).digest()
     # small values: game code often uses results as booleans or small ints
@@ -465,6 +474,13 @@ def test(addr, ncases=24):
                 # so both runs read identical data; A's code is present too
                 # and calls through those pointers are intercepted by name
                 r.mem.w_block(A.bases[0], bytes(A.blobs[0]))
+            else:
+                # B's code and literals in A's memory too: a random pointer
+                # (24-bit addresses) that lands in a code image then reads
+                # the same bytes in both runs
+                r.mem.w_block(B.bases[0], bytes(B.blobs[0]))
+                lo = B.bases[1]
+                r.mem.w_block(lo, bytes(B.blobs[1][:0x70000 - lo]))
             r.mem.w16(END_MAGIC, 0x60fe)
             r.mem.w32(0, STACK_TOP)
             r.mem.w32(4, 0xA10000)
@@ -479,6 +495,14 @@ def test(addr, ncases=24):
         # a fault (random pointer outside RAM) ends the comparable part
         fa = next((i for i, e in enumerate(ea) if e[0] == 'fault'), None)
         fb = next((i for i, e in enumerate(eb) if e[0] == 'fault'), None)
+        if ea and ea[-1] == ('timeout',) and fb is not None and fa is None:
+            # the original ran into an endless loop on random data, the
+            # SAS/C code (larger step budget) went on to a fault: compare
+            # up to the point the original reached
+            n = len(ea) - 1
+            if ea[:n] != eb[:n]:
+                return addr, 'FAIL', 'case %d: events before timeout differ: A=%s B=%s' % (case, ea[-2:], eb[:n + 1][-2:])
+            continue
         if fa is not None or fb is not None:
             if fa != fb or ea[:fa] != eb[:fb]:
                 return addr, 'FAIL', 'case %d: fault/events differ: A=%s B=%s' % (case, ea[:(fa or 0) + 1][-2:], eb[:(fb or 0) + 1][-2:])
@@ -527,7 +551,7 @@ def test(addr, ncases=24):
                     for st in range(max(0, i - 3) & ~1, i + 1, 2):
                         va = int.from_bytes(x[st:st + 4], 'big')
                         vb = int.from_bytes(y[st:st + 4], 'big')
-                        na, nb = ra.entries.get(va), rb.entries.get(vb)
+                        na, nb = code_name(ra, va), code_name(rb, vb)
                         if st + 4 <= len(x) and na is not None and na == nb:
                             x[st:st + 4] = y[st:st + 4] = b'\0\0\0\0'
                             break
