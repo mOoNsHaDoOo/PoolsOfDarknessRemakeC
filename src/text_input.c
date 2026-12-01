@@ -4,7 +4,7 @@
  * Functions: InputTextLine, ShowMessageLine, ShowMessageAndWait, WaitShort,
  *   WaitGameSpeed, GetTimeoutClock, FillScreenBlack, ClearTextArea,
  *   FillTextCellRect, ClearTextWindow, SetTextWindow,
- *   PressButtonToContinue
+ *   PressButtonToContinue, ShowLoadingMessage
  * Prototypes: include/text_input.h;
  * the other functions of the module: asm/m2d128.asm */
 
@@ -20,6 +20,7 @@ extern volatile GameVars * GameVars;
 extern volatile UBYTE InputAccepted;
 extern volatile UBYTE InputLineBuffer;
 extern __far BYTE LAB_2d49a[];
+extern __far BYTE LAB_2d774[];
 extern volatile UBYTE TextWindowBottom;
 extern volatile UBYTE TextWindowColour;
 extern volatile UBYTE TextWindowHasText;
@@ -223,5 +224,16 @@ void PressButtonToContinue(void)
 {
   FlushKeys();
   ShowMessageAndWait(0,0xf,DAT_731ba);
+  return;
+}
+
+/*
+ * ShowLoadingMessage   [$2d746, original module m2d128]
+ */
+void ShowLoadingMessage(void)
+
+{
+  ClearTextArea(0x15,0x18,0x27,0x18);
+  PrintAt(0,0x18,10,0,(LONG)LAB_2d774 /* "Loading...Please Wait" */);
   return;
 }

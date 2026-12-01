@@ -24,16 +24,24 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1248 in C o librerie SAS/C** (1188 generate, verificate dal test differenziale; 3 scritte a
+* **1264 in C o librerie SAS/C** (1204 generate, verificate dal test differenziale; 3 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
 * 15 funzioni variadiche (famiglia printf, riconosciute dal `va_start`
   sull'ultimo parametro) hanno firma `(...)`: le chiamate C passano tutti gli
-  argomenti e il test differenziale confronta anche quelli variabili
-* 442 ancora in assembler: runtime Lattice (startup, printf, I/O), funzioni con
-  passaggio di valori nei registri (`unaff_`/`in_`), funzioni variadiche, casi
-  esclusi dal test differenziale (motivo in `c_skip.txt`)
+  argomenti; il test differenziale conta gli argomenti variabili dal formato
+  (`%d` = 2 byte, `%s`/`%ld` = 4) e confronta proprio quelli
+* le divisioni, i resti e le moltiplicazioni a 32 bit, che nell'originale
+  passano da routine della runtime con gli argomenti in D0/D1, sono
+  operatori C (`/`, `%`, `*`): `sigs.py` dichiara a Ghidra le routine con gli
+  argomenti nei registri e `ghidra2c.py` traduce le chiamate
+* 356 ancora in assembler: runtime Lattice (startup, I/O), il driver
+  audio, le funzioni che toccano direttamente i registri custom (`$DFFxxx`:
+  Ghidra non dà la dimensione dell'accesso in modo affidabile), funzioni con
+  passaggio di valori nei registri, e quelle che il test differenziale trova
+  diverse (motivo in `c_skip.txt`; gli errori di compilazione in
+  `build/cfix_errors.log`)
 
 ### Runtime Lattice → librerie SAS/C
 
@@ -42,7 +50,8 @@ come il gioco); `CreatePort`, `DeletePort`, `CreateExtIO`, `DeleteExtIO`,
 `CreateStdIO`, `DeleteStdIO`, `NewList` da `amiga.lib`; i 48 stub delle
 librerie OS sono chiamate dirette con le pragma dell'NDK 1.3. Restano in
 assembler lo startup/exit di Lattice (strutture dati proprie), gli helper
-aritmetici a registri, `strcat`/`strncat`/`strncpy` (lo startup usa dei loro
+aritmetici a registri (usati ancora dalle funzioni in assembler; nel C sono
+operatori), `strcat`/`strncat`/`strncpy` (lo startup usa dei loro
 ingressi alternativi che ricadono nel corpo della funzione) e il driver audio
 scritto a mano. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
 scrivono -1 anche nel reply port prima di `FreeMem` (memoria subito liberata).

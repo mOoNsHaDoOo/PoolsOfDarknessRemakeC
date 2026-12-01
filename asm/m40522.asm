@@ -4,12 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_SpellBless
+	xdef	_LAB_405d4
 	xref	_FUN_40522
 	xref	_ApplySpellToSide
-	xref	_ALV_705d0
-	xref	_DAT_71fac
-	xref	_CurrentPlayer
+	xref	_SpellBless
 
 	section	text,code
 
@@ -17,24 +15,7 @@
 
 ; _ApplySpellToSide [$40524-$405b0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SpellBless   [$405b0]
-; called from: _InitSpellHandlersPart1
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellBless:
-	move.l	_DAT_71fac(a4),-(sp)
-	pea	_LAB_405d4(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	95(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToSide
-	addq.w	#6,sp
-	rts
+; _SpellBless [$405b0-$405d4] is implemented in C (src/)
 _LAB_405d4:
 	dc.b	'is %s',0
 

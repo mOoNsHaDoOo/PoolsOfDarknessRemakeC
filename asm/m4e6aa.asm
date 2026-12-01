@@ -4,14 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_InputString
+	xdef	_LAB_4ea82
+	xdef	_LAB_4ea85
+	xdef	_LAB_4ea89
+	xdef	_LAB_4ea8d
+	xdef	_LAB_4ea8f
+	xdef	_LAB_4ea93
 	xdef	_LAB_4eb40
-	xdef	_PrintMessageV
+	xdef	_LAB_4ed08
 	xdef	_FadePalette
 	xdef	_CallMusicHook
 	xdef	_NoteDuration
 	xdef	_LAB_4f19e
-	xref	_Beep
+	xref	_InputString
 	xref	_InputNumber
 	xref	_SetAltRandomSeed
 	xref	_AltRandomBelow
@@ -20,6 +25,7 @@
 	xref	_SetMessageColour
 	xref	_SetMessageBeep
 	xref	_PopMessageWindow
+	xref	_PrintMessageV
 	xref	_PrintMessage
 	xref	_PrintMessageNoWait
 	xref	_PrintMessageWait
@@ -32,389 +38,15 @@
 	xref	_UpdateMusic
 	xref	_SongTimeToTicks
 	xref	_ReadMusicFile
-	xref	_ALV_70888
-	xref	_ALV_709ae
-	xref	_ALV_709ba
 	xref	_ALV_709c6
 	xref	_ALV_709d8
 	xref	_ALV_709de
 	xref	_ALV_709fc
-	xref	_ALV_70a44
-	xref	_ALV_70b82
-	xref	_ALV_70b88
-	xref	_ALV_70b8e
-	xref	_ALV_70ba0
-	xref	_ALV_70ba6
-	xref	_ALV_70bc4
-	xref	_ALV_70bee
-	xref	_MessageWindowDepth
-	xref	_MessageWindowY
-	xref	_MessageWindowX
-	xref	_MessageWindowColours
 	xref	_MusicTickHook
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _InputString   [$4e6aa]
-; called from: $70896, _InputNumber, _InputTextLine
-; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) word, 14(sp) word
-;----------------------------------------------------------------------
-_InputString:
-	link.w	a5,#$fff2
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	12(a5),a2
-	jsr	_ALV_70b82(a4)                     ; far call -> _HidePointer
-	tst.b	(a2)
-	beq.w	_LAB_4e6d2
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	cmpi.b	#1,1(a2,d0.w)
-	addq.w	#4,sp
-	bne.w	_LAB_4e6d2
-	moveq	#1,d0
-	bra.w	_LAB_4e6d4
-_LAB_4e6d2:
-	moveq	#0,d0
-_LAB_4e6d4:
-	move.b	d0,d5
-	movea.l	a2,a3
-	moveq	#0,d2
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),d0
-	andi.w	#$f,d0
-	move.b	d0,-11(a5)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),d0
-	asr.w	#4,d0
-	andi.w	#$f,d0
-	move.b	d0,-12(a5)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	btst	#1,0(a0,d0.l)
-	addq.w	#2,sp
-	beq.w	_LAB_4e72e
-	moveq	#2,d0
-	bra.w	_LAB_4e730
-_LAB_4e72e:
-	moveq	#4,d0
-_LAB_4e730:
-	move.w	d0,d4
-	pea	-10(a5)
-	pea	-6(a5)
-	clr.w	-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	#$1fe0,d1
-	sub.w	0(a0,d0.l),d1
-	move.w	d1,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	tst.l	8(a5)
-	lea	16(sp),sp
-	beq.w	_LAB_4e7f6
-	move.b	-12(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-6(a5),-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	0(a0,d0.l),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	move.l	8(a5),-(sp)
-	pea	_LAB_4ea82(pc)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	0(a0,d0.l),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	24(sp),sp
-_LAB_4e7f6:
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	0(a0,d0.l),d0
-	add.w	d4,d0
-	move.w	d0,d3
-	addi.w	#$1f40,d3
-	tst.l	8(a5)
-	beq.w	_LAB_4e824
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	muls.w	d4,d0
-	add.w	d0,d3
-	addq.w	#4,sp
-	bra.w	_LAB_4e828
-_LAB_4e824:
-	add.w	18(a5),d3
-_LAB_4e828:
-	tst.b	d5
-	beq.w	_LAB_4e860
-	move.l	a2,-(sp)
-	pea	_LAB_4ea85(pc)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	d3,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	moveq	#-1,d2
-	lea	14(sp),sp
-	bra.w	_LAB_4e862
-_LAB_4e860:
-	clr.b	(a3)
-_LAB_4e862:
-	moveq	#1,d7
-_LAB_4e864:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	move.l	d0,-4(a5)
-	andi.l	#$1f,d0
-	bne.w	_LAB_4e8b8
-	btst	#5,-1(a5)
-	beq.w	_LAB_4e882
-	move.b	-11(a5),d0
-	bra.w	_LAB_4e886
-_LAB_4e882:
-	move.b	-12(a5),d0
-_LAB_4e886:
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	d2,d0
-	muls.w	d4,d0
-	add.w	d3,d0
-	add.w	d4,d0
-	move.w	d0,-(sp)
-	move.w	-6(a5),-(sp)
-	move.w	d2,d0
-	muls.w	d4,d0
-	add.w	d3,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	lea	10(sp),sp
-_LAB_4e8b8:
-	pea	-10(a5)
-	pea	-8(a5)
-	move.w	#7,-(sp)
-	jsr	_ALV_70b8e(a4)                     ; far call -> _GetMouseClick
-	tst.w	d0
-	lea	10(sp),sp
-	beq.w	_LAB_4e8d4
-	jsr	_Beep
-_LAB_4e8d4:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
-	tst.b	d0
-	beq.w	_LAB_4ea6e
-	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
-	move.w	d0,d6
-	bra.w	_LAB_4ea10
-_LAB_4e8e8:
-	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
-	clr.b	-13(a5)
-	moveq	#0,d7
-	bra.w	_LAB_4ea3e
-_LAB_4e8f6:
-	tst.b	d5
-	beq.w	_LAB_4e906
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,d2
-	moveq	#0,d5
-	addq.w	#4,sp
-_LAB_4e906:
-	tst.w	d2
-	beq.w	_LAB_4e918
-	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
-	moveq	#0,d7
-	move.b	#1,-13(a5)
-	bra.w	_LAB_4e91c
-_LAB_4e918:
-	jsr	_Beep
-_LAB_4e91c:
-	bra.w	_LAB_4ea3e
-_LAB_4e920:
-	tst.b	d5
-	beq.w	_LAB_4e968
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	pea	_LAB_4ea89(pc)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	d3,d0
-	sub.w	d4,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	clr.b	(a3)
-	moveq	#0,d2
-	moveq	#0,d5
-	lea	12(sp),sp
-_LAB_4e968:
-	tst.w	d2
-	ble.w	_LAB_4e9a6
-	pea	_LAB_4ea8d(pc)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	d2,d0
-	muls.w	d4,d0
-	add.w	d3,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	subq.w	#1,d2
-	subq.l	#1,a3
-	clr.b	(a3)
-	lea	10(sp),sp
-_LAB_4e9a6:
-	bra.w	_LAB_4ea3e
-_LAB_4e9aa:
-	cmpi.w	#$20,d6
-	blt.w	_LAB_4e9bc
-	cmpi.w	#$7e,d6
-	bgt.w	_LAB_4e9bc
-	cmp.w	16(a5),d2
-	blt.w	_LAB_4e9c2
-_LAB_4e9bc:
-	jsr	_Beep
-	bra.w	_LAB_4ea0e
-_LAB_4e9c2:
-	tst.b	d5
-	beq.w	_LAB_4ea08
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	pea	_LAB_4ea8f(pc)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	d3,d0
-	sub.w	d4,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	moveq	#0,d2
-	moveq	#0,d5
-	lea	12(sp),sp
-_LAB_4ea08:
-	move.b	d6,(a3)+
-	clr.b	(a3)
-	addq.w	#1,d2
-_LAB_4ea0e:
-	bra.w	_LAB_4ea3e
-_LAB_4ea10:
-	subq.w	#8,d0
-	beq.w	_LAB_4e920
-	subq.w	#2,d0
-	beq.w	_LAB_4e8f6
-	subq.w	#3,d0
-	beq.w	_LAB_4e8f6
-	subi.w	#$e,d0
-	beq.w	_LAB_4e8e8
-	subi.w	#$45,d0
-	beq.w	_LAB_4e8e8
-	subi.w	#$a6,d0
-	beq.w	_LAB_4e920
-	bra.w	_LAB_4e9aa
-_LAB_4ea3e:
-	move.l	a2,-(sp)
-	pea	_LAB_4ea93(pc)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	d3,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	14(sp),sp
-_LAB_4ea6e:
-	tst.b	d7
-	bne.w	_LAB_4e864
-	move.b	-13(a5),d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _InputString [$4e6aa-$4ea82] is implemented in C (src/)
 _LAB_4ea82:
 	dc.b	$25,$73,$00
 _LAB_4ea85:
@@ -446,90 +78,7 @@ _LAB_4eb40:
 
 ; _PopMessageWindow [$4ec00-$4ec0c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintMessageV   [$4ec0c]
-; called from: _MessageAskYesNo, _PrintMessage, _PrintMessageNoWait, _PrintMessageWait
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_PrintMessageV:
-	link.w	a5,#$ffac
-	pea	-4(a5)
-	pea	-2(a5)
-	clr.w	-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	#$1fe0,d1
-	sub.w	0(a0,d0.l),d1
-	move.w	d1,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),d0
-	asr.w	#4,d0
-	andi.w	#$f,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	0(a0,d0.l),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	pea	_LAB_4ed08(pc)
-	pea	-84(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	moveq	#$28,d0
-	move.w	_MessageWindowDepth(a4),d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_MessageWindowX(a4),a0
-	move.w	0(a0,d1.l),d1
-	asr.w	#1,d1
-	sub.w	d1,d0
-	lea	-84(a5),a0
-	clr.b	0(a0,d0.w)
-	pea	-84(a5)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowColours(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	pea	-84(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	add.w	d0,d0
-	move.w	#$1f90,d1
-	sub.w	d0,d1
-	move.w	d1,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	52(sp),sp
-	unlk	a5
-	rts
+; _PrintMessageV [$4ec0c-$4ed08] is implemented in C (src/)
 _LAB_4ed08:
 	dc.b	$25,$72,$00,$00
 

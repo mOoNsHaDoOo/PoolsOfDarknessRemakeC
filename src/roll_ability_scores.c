@@ -3,7 +3,8 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: InitNewCharacterClass, IconEditorCancel, SetAlignmentFromAxes,
  *   FixAlignmentForClass, UpdateAlignmentGadgets,
- *   DefaultAlignmentAxes, GoodEvilGadgetClick, SexGadgetClick
+ *   DefaultAlignmentAxes, GoodEvilGadgetClick, SexGadgetClick,
+ *   DrawCreationLabels
  * Prototypes: include/roll_ability_scores.h;
  * the other functions of the module: asm/m1e7ae.asm */
 
@@ -18,11 +19,16 @@ extern volatile UBYTE ClassAlignmentTable;
 extern volatile WORD ClassListChoice;
 extern volatile UBYTE ClassThac0Table;
 extern volatile UBYTE ClassWeaponMasks;
+extern volatile WORD CreationLabelColour;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70e26;
 extern volatile UBYTE DAT_7123f;
 extern volatile UWORD DAT_749b8;
 extern volatile UBYTE EditorCancelled;
+extern __far BYTE LAB_1f69a[];
+extern __far BYTE LAB_1f6a4[];
+extern __far BYTE LAB_1f6b3[];
+extern __far BYTE LAB_1f6bf[];
 extern volatile BYTE LoopCounter;
 extern Player * volatile NewCharacter;
 
@@ -211,5 +217,20 @@ void SexGadgetClick(void)
 
 {
   NewCharacter->sex = (BYTE)DAT_749b8 - 1;
+  return;
+}
+
+/*
+ * DrawCreationLabels   [$1f640, original module m1e7ae]
+ * called from: PickRaceClassScreen
+ */
+void DrawCreationLabels(void)
+
+{
+  DrawPlainFrame();
+  PrintAtColour(0x1f46,0x1f46,CreationLabelColour,(LONG)LAB_1f69a /* "PICK RACE" */);
+  PrintAtColour(0x1f68,0x1f46,CreationLabelColour,(LONG)LAB_1f6a4 /* "PICK ALIGNMENT" */);
+  PrintAtColour(0x1f8c,0x1f46,CreationLabelColour,(LONG)LAB_1f6b3 /* "PICK GENDER" */);
+  PrintAtColour(0x1f4c,0x1f84,CreationLabelColour,(LONG)LAB_1f6bf /* "PICK CLASS" */);
   return;
 }

@@ -4,8 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ShowDiskRequest
-	xdef	_PrintTitleCredits
 	xdef	_LAB_272f5
 	xdef	_LAB_2730e
 	xdef	_LAB_27329
@@ -18,15 +16,11 @@
 	xref	_FUN_27030
 	xref	_IconHookNop
 	xref	_SwitchDisplayMode
+	xref	_ShowDiskRequest
 	xref	_InsertDiskMessage
+	xref	_PrintTitleCredits
 	xref	_StoreSaveDiskPath
 	xref	_CheckSaveDisk
-	xref	_ALV_70330
-	xref	_ALV_7036c
-	xref	_ALV_704c2
-	xref	_ALV_70a44
-	xref	_DAT_7347e
-	xref	_DAT_73482
 
 	section	text,code
 
@@ -36,73 +30,11 @@
 
 ; _SwitchDisplayMode [$27034-$27090] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ShowDiskRequest   [$27090]
-; called from: _GameMain
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
-;----------------------------------------------------------------------
-_ShowDiskRequest:
-	link.w	a5,#$ffd8
-	movem.l	d2,-(sp)
-	move.b	11(a5),d2
-	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	tst.b	9(a5)
-	beq.w	_LAB_270ee
-	cmpi.b	#$41,d2
-	bne.w	_LAB_270b0
-	moveq	#$31,d2
-	bra.w	_LAB_270c2
-_LAB_270b0:
-	cmpi.b	#$42,d2
-	bne.w	_LAB_270ba
-	moveq	#$32,d2
-	bra.w	_LAB_270c2
-_LAB_270ba:
-	cmpi.b	#$43,d2
-	bne.w	_LAB_270c2
-	moveq	#$33,d2
-_LAB_270c2:
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	12(a5),-(sp)
-	pea	-39(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	pea	-39(a5)
-	move.w	#6,-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$18,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	22(sp),sp
-_LAB_270ee:
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _ShowDiskRequest [$27090-$270fa] is implemented in C (src/)
 
 ; _InsertDiskMessage [$270fa-$2713c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintTitleCredits   [$2713c]
-; called from: _GameMain
-; stack parameters: none
-;----------------------------------------------------------------------
-_PrintTitleCredits:
-	move.l	_DAT_7347e(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#5,-(sp)
-	move.w	#$b,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.l	_DAT_73482(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#6,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	24(sp),sp
-	rts
+; _PrintTitleCredits [$2713c-$2716e] is implemented in C (src/)
 
 ; _StoreSaveDiskPath [$2716e-$27180] is implemented in C (src/)
 

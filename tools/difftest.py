@@ -23,7 +23,7 @@ are identical.
 
 usage: difftest.py [-n CASES] [-j JOBS] [ADDR ...]      (default: all of c_funcs.txt)
 """
-import sys, os, json, random, struct, hashlib, argparse, multiprocessing
+import sys, os, re, json, random, struct, hashlib, argparse, multiprocessing
 import machine68k as MK
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,6 +147,15 @@ class Runner:
             # pointers to the caller's locals: frame layouts differ between
             # Lattice and SAS/C, so record them symbolically and emulate the
             # callee writing an output word there
+            # printf family: the format (last fixed pointer argument) tells
+            # how many variable arguments there are; read it before the
+            # output-parameter emulation below writes into stack buffers
+            fmt_va = None
+            if nm in VARIADIC:
+                lay = ARGLAYOUT.get(nm, [])
+                if lay and lay[-1] == 4 and len(args) >= sum(lay):
+                    fx = struct.unpack('>I', args[sum(lay) - 4:sum(lay)])[0]
+                    fmt_va = format_va_size(bytes(mem.r_block(fx, 256)) if fx < 0xFFFF00 else b'')
             norm = []
             k = 0
             for psz in ARGLAYOUT.get(nm, []):
@@ -178,8 +187,16 @@ class Runner:
                 elif op == 0x4fef:
                     npop = mem.r16(ra + 2)
                 extra = npop - n
+                if fmt_va is not None:
+                    # the words past the arguments the format reads are the
+                    # caller's stack (Lattice and SAS/C both pop the
+                    # arguments of several calls at once): not compared
+                    extra = fmt_va
                 if 0 < extra <= 64:
-                    norm.append(('VA', self.norm_va(bytes(mem.r_block(sp + 4 + n, extra)))))
+                    # 'VAF': counted from the format, compared in full;
+                    # 'VA': from the pop size, the last item may be cut
+                    norm.append(('VAF' if fmt_va is not None else 'VA',
+                                 self.norm_va(bytes(mem.r_block(sp + 4 + n, extra)))))
             self.events.append(('call', nm, tuple(norm)))
             self.ret(hash_ret(self.events))
 
@@ -253,6 +270,27 @@ class Runner:
             n += 1
         d0 = cpu.r_reg(MK.Register.D0)
         return d0, self.events
+
+
+FMT = re.compile(rb'%[-+ #0]*(\*|[0-9]+)?(?:\.(\*|[0-9]+))?(l?)([a-zA-Z%])')
+
+
+def format_va_size(b):
+    """bytes of variable arguments read by a printf format (16-bit int
+    ABI: %d/%c/%x... = 2, %ld/%s/%p... = 4); None when b is not a string"""
+    if 0 not in b:
+        return None
+    s = b[:b.index(0)]
+    if any(x < 9 or 13 < x < 32 or x > 126 for x in s):
+        return None
+    n = 0
+    for m in FMT.finditer(s):
+        w, pr, l, c = m.groups()
+        if c == b'%':
+            continue
+        n += 2 * ((w == b'*') + (pr == b'*'))
+        n += 4 if (l or c in b'sp') else 2
+    return n
 
 
 def hash_ret(events):

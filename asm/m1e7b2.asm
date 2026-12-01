@@ -9,7 +9,10 @@
 	xdef	_UpdateClassGadgets
 	xdef	_LawChaosGadgetClick
 	xdef	_ClassGadgetClick
-	xdef	_DrawCreationLabels
+	xdef	_LAB_1f69a
+	xdef	_LAB_1f6a4
+	xdef	_LAB_1f6b3
+	xdef	_LAB_1f6bf
 	xref	_SetModifyingNewCharacter
 	xref	_ApplyAbilityLimits
 	xref	_AskRollScoresChoice
@@ -21,6 +24,7 @@
 	xref	_DefaultAlignmentAxes
 	xref	_GoodEvilGadgetClick
 	xref	_SexGadgetClick
+	xref	_DrawCreationLabels
 	xref	_ALV_70126
 	xref	_ALV_701ec
 	xref	_ALV_7036c
@@ -34,8 +38,6 @@
 	xref	_ALV_707bc
 	xref	_ALV_707da
 	xref	_ALV_707f8
-	xref	_ALV_70822
-	xref	_ALV_70888
 	xref	_ALV_70a26
 	xref	_ALV_70b6a
 	xref	_ALV_70bd0
@@ -45,7 +47,6 @@
 	xref	_ClassAlignmentTable
 	xref	_BitMasks
 	xref	_SpellTable
-	xref	_CreationLabelColour
 	xref	_ClassListChoice
 	xref	_AlignmentMoralAxis
 	xref	_AlignmentLawAxis
@@ -1123,35 +1124,7 @@ _LAB_1f616:
 	lea	12(sp),sp
 	rts
 
-;----------------------------------------------------------------------
-; _DrawCreationLabels   [$1f640]
-; called from: _PickRaceClassScreen
-; stack parameters: none
-;----------------------------------------------------------------------
-_DrawCreationLabels:
-	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
-	pea	_LAB_1f69a(pc)
-	move.w	_CreationLabelColour(a4),-(sp)
-	move.w	#$1f46,-(sp)
-	move.w	#$1f46,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1f6a4(pc)
-	move.w	_CreationLabelColour(a4),-(sp)
-	move.w	#$1f46,-(sp)
-	move.w	#$1f68,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1f6b3(pc)
-	move.w	_CreationLabelColour(a4),-(sp)
-	move.w	#$1f46,-(sp)
-	move.w	#$1f8c,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1f6bf(pc)
-	move.w	_CreationLabelColour(a4),-(sp)
-	move.w	#$1f84,-(sp)
-	move.w	#$1f4c,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	40(sp),sp
-	rts
+; _DrawCreationLabels [$1f640-$1f69a] is implemented in C (src/)
 _LAB_1f69a:
 	dc.b	'PICK RACE',0
 _LAB_1f6a4:

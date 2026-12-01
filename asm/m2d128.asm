@@ -6,8 +6,7 @@
 
 	xdef	_InputNumberField
 	xdef	_LAB_2d49a
-	xdef	_ShowLoadingMessage
-	xref	_PrintAt
+	xdef	_LAB_2d774
 	xref	_InputTextLine
 	xref	_ShowMessageLine
 	xref	_ShowMessageAndWait
@@ -21,6 +20,7 @@
 	xref	_SetTextWindow
 	xref	_PrintWrapped
 	xref	_PressButtonToContinue
+	xref	_ShowLoadingMessage
 	xref	_ALV_7089a
 	xref	_ALV_708a0
 	xref	_ALV_708a6
@@ -194,24 +194,7 @@ _LAB_2d49a:
 
 ; _PressButtonToContinue [$2d730-$2d746] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ShowLoadingMessage (unreferenced)   [$2d746]
-; stack parameters: none
-;----------------------------------------------------------------------
-_ShowLoadingMessage:
-	move.w	#$18,-(sp)
-	move.w	#$27,-(sp)
-	move.w	#$18,-(sp)
-	move.w	#$15,-(sp)
-	jsr	_ClearTextArea
-	pea	_LAB_2d774(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$18,-(sp)
-	clr.w	-(sp)
-	jsr	_PrintAt
-	lea	20(sp),sp
-	rts
+; _ShowLoadingMessage [$2d746-$2d774] is implemented in C (src/)
 _LAB_2d774:
 	dc.b	'Loading...Please Wait',0
 

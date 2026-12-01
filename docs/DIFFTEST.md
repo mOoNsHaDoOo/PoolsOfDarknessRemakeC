@@ -149,3 +149,18 @@ riguarda solo letture oltre la fine della tabella.
   `IntuitionBase`** quando il C li usa: altrimenti slink prende la versione
   auto-open di scs.lib, con il codice di avvio della libreria, e i dati si
   spostano di 44 byte.
+
+## Argomenti variabili contati dal formato
+
+Le parole che il test leggeva come argomenti variabili di `PrintAt` & co.
+venivano dal numero di byte che il chiamante toglie dallo stack dopo la
+chiamata; ma sia Lattice sia SAS/C tolgono a volte in un colpo solo gli
+argomenti di più chiamate, e le parole in più sono memoria del chiamante
+(diversa fra le due versioni). Ora, quando l'ultimo argomento fisso è una
+stringa, il test conta gli argomenti dal formato (`%d`/`%c`/`%x` = 2 byte
+con gli int a 16 bit, `%ld`/`%s` = 4, `*` = 2) e confronta esattamente
+quelli (`VAF` nel log). Sono entrate 16 funzioni (`ShowFunds`,
+`PrintTitleCredits`, `ShowLoadingMessage`, `ShowCombatResults`,
+`InputString`, `PrintMessageV`, ...). Quando il formato è un buffer sullo
+stack riempito da una funzione intercettata il contenuto non è noto e resta
+il vecchio criterio.

@@ -6,33 +6,31 @@
 
 	xdef	_AiReadyBestWeapon
 	xdef	_AiNextSpellCandidate
-	xdef	_DealDamage
+	xdef	_LAB_18280
+	xdef	_LAB_1828c
+	xdef	_LAB_1829b
+	xdef	_LAB_182a3
+	xdef	_LAB_182b2
+	xdef	_LAB_182b3
+	xdef	_LAB_182c7
+	xdef	_LAB_182d8
+	xdef	_LAB_182e2
+	xdef	_LAB_182ed
+	xdef	_LAB_182f9
+	xdef	_LAB_1831d
 	xref	_AiRateWeapon
 	xref	_AiSortCombatSpells
 	xref	_AiChooseSpell
 	xref	_FUN_17d34
 	xref	_PrepareCombatTurn
 	xref	_AttackDamage
+	xref	_DealDamage
 	xref	_ComputeAttacksThisRound
-	xref	_ALV_70144
 	xref	_ALV_701d4
 	xref	_ALV_701e6
-	xref	_ALV_701ec
-	xref	_ALV_7020a
-	xref	_ALV_70222
-	xref	_ALV_70228
-	xref	_ALV_7022e
 	xref	_ALV_7024c
-	xref	_ALV_70252
 	xref	_ALV_7026a
-	xref	_ALV_70276
-	xref	_ALV_7036c
-	xref	_ALV_70372
-	xref	_ALV_70390
 	xref	_ALV_703e4
-	xref	_ALV_705d0
-	xref	_ALV_70756
-	xref	_ALV_70be8
 	xref	_ItemTypes
 	xref	_DAT_769a8
 	xref	_DAT_769a9
@@ -42,7 +40,6 @@
 	xref	_AiSpellListIndex
 	xref	_AiSpellCandidates
 	xref	_AiSpellCandidate
-	xref	_TextRow
 
 	section	text,code
 
@@ -527,255 +524,7 @@ _LAB_17bfa:
 
 ; _AttackDamage [$17f1c-$17fdc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DealDamage   [$17fdc]
-; called from: _ResolveAttack
-; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) byte, 14(sp) word, 16(sp) word, 18(sp) byte
-;----------------------------------------------------------------------
-_DealDamage:
-	link.w	a5,#$ffae
-	movem.l	d2-d5/a2,-(sp)
-	movea.l	12(a5),a2
-	move.b	17(a5),d3
-	move.w	18(a5),d4
-	move.w	20(a5),d5
-	moveq	#0,d0
-	move.b	d3,d0
-	bra.w	_LAB_1802a
-_LAB_17ffa:
-	pea	_LAB_18280(pc)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_18034
-_LAB_1800a:
-	pea	_LAB_1828c(pc)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_18034
-_LAB_1801a:
-	pea	_LAB_1829b(pc)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_18034
-_LAB_1802a:
-	subq.w	#2,d0
-	beq.w	_LAB_17ffa
-	subq.w	#1,d0
-	beq.w	_LAB_1800a
-	bra.w	_LAB_1801a
-_LAB_18034:
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	-82(a5)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	moveq	#$c,d2
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
-	addq.b	#1,d2
-	cmpi.b	#1,d3
-	lea	22(sp),sp
-	bne.w	_LAB_18076
-	pea	_LAB_182a3(pc)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_18084
-_LAB_18076:
-	pea	_LAB_182b2(pc)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_18084:
-	tst.b	23(a5)
-	beq.w	_LAB_1812a
-	cmpi.b	#3,d3
-	bne.w	_LAB_180a2
-	pea	_LAB_182b3(pc)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_1811e
-_LAB_180a2:
-	move.w	d5,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-82(a5)
-	pea	_LAB_182c7(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	cmpi.w	#1,d5
-	addq.w	#8,sp
-	bne.w	_LAB_180ea
-	pea	-82(a5)
-	pea	_LAB_182d8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_18104
-_LAB_180ea:
-	pea	-82(a5)
-	pea	_LAB_182e2(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_18104:
-	pea	-82(a5)
-	pea	_LAB_182ed(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_1811e:
-	move.w	d4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70252(a4)                     ; far call -> _UpdateDyingStatus
-	addq.w	#6,sp
-	bra.w	_LAB_18144
-_LAB_1812a:
-	pea	-82(a5)
-	pea	_LAB_182f9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-82(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_18144:
-	cmpi.b	#8,94(a2)
-	beq.w	_LAB_18178
-	pea	-82(a5)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	addq.w	#3,d0
-	move.w	d0,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	lea	18(sp),sp
-_LAB_18178:
-	move.b	_TextRow(a4),d2
-	addq.b	#1,d2
-	tst.w	d4
-	bls.w	_LAB_181ca
-	movea.l	64(a2),a0
-	clr.b	1(a0)
-	movea.l	64(a2),a0
-	tst.b	(a0)
-	bls.w	_LAB_181c4
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	move.w	#1,-(sp)
-	move.w	#$c,-(sp)
-	pea	_LAB_18306(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	movea.l	64(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
-	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
-	lea	22(sp),sp
-	bra.w	_LAB_181c8
-_LAB_181c4:
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-_LAB_181c8:
-	bra.w	_LAB_181ce
-_LAB_181ca:
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-_LAB_181ce:
-	tst.b	388(a2)
-	bne.w	_LAB_18274
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	pea	_LAB_18313(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	moveq	#0,d0
-	move.b	198(a2),d0
-	andi.w	#8,d0
-	lea	12(sp),sp
-	bne.w	_LAB_18250
-	addq.b	#2,d2
-	cmpi.b	#5,94(a2)
-	bne.w	_LAB_18220
-	pea	_LAB_1831d(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	12(sp),sp
-	bra.w	_LAB_1824e
-_LAB_18220:
-	cmpi.b	#6,94(a2)
-	beq.w	_LAB_18238
-	cmpi.b	#8,94(a2)
-	beq.w	_LAB_18238
-	cmpi.b	#7,94(a2)
-	bne.w	_LAB_1824e
-_LAB_18238:
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	pea	_LAB_1832a(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-_LAB_1824e:
-	addq.b	#2,d2
-_LAB_18250:
-	move.l	a2,-(sp)
-	jsr	_ALV_70144(a4)                     ; far call -> _DropEffects
-	tst.b	388(a2)
-	addq.w	#4,sp
-	bne.w	_LAB_18270
-	cmpi.b	#$a,94(a2)
-	beq.w	_LAB_18270
-	move.l	a2,-(sp)
-	jsr	_ALV_70756(a4)                     ; far call -> _CombatantFalls
-	addq.w	#4,sp
-	bra.w	_LAB_18274
-_LAB_18270:
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-_LAB_18274:
-	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
-	movem.l	(sp)+,d2-d5/a2
-	unlk	a5
-	rts
+; _DealDamage [$17fdc-$18280] is implemented in C (src/)
 _LAB_18280:
 	dc.b	'-Backstabs-',0
 _LAB_1828c:

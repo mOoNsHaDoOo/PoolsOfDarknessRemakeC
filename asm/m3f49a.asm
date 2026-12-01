@@ -4,67 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_ShowFunds
-	xref	_ALV_7036c
-	xref	_ALV_703a8
-	xref	_ALV_705d0
-	xref	_ALV_70be8
-	xref	_CurrentPlayer
-	xref	_PooledMoney
+	xdef	_LAB_3f536
+	xdef	_LAB_3f539
+	xdef	_LAB_3f54b
+	xdef	_LAB_3f54f
+	xref	_ShowFunds
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _ShowFunds   [$3f49a]
-; called from: _ShopBuyItem
-; stack parameters: none
-;----------------------------------------------------------------------
-_ShowFunds:
-	link.w	a5,#$fff4
-	movea.l	_CurrentPlayer(a4),a0
-	move.w	76(a0),-(sp)
-	pea	_LAB_3f536(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#6,sp
-	move.l	d0,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#$a,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
-	pea	-12(a5)
-	pea	_LAB_3f539(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.l	_PooledMoney(a4),-(sp)
-	pea	_LAB_3f54b(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#$a,-(sp)
-	pea	-12(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
-	pea	-12(a5)
-	pea	_LAB_3f54f(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	52(sp),sp
-	unlk	a5
-	rts
+; _ShowFunds [$3f49a-$3f536] is implemented in C (src/)
 _LAB_3f536:
 	dc.b	$25,$64,$00
 _LAB_3f539:

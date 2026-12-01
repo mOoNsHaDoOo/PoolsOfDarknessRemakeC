@@ -81,6 +81,7 @@
 0x17d34 FUN_17d34
 0x17d36 PrepareCombatTurn
 0x17f1c AttackDamage
+0x17fdc DealDamage
 0x18334 GuardAttacks
 0x183e0 CombatStep
 0x185cc CombatAttacks
@@ -135,6 +136,7 @@
 0x1cf7e IconEditorExitClick
 0x1d21c IconHeadPickClick
 0x1d232 IconBodyPickClick
+0x1d248 DrawIconEditor
 0x1d5a8 IconEditorMain
 0x1da82 SetStartingLevels
 0x1dc30 ApplyAbilityLimits
@@ -149,6 +151,7 @@
 0x1f23a DefaultAlignmentAxes
 0x1f3ac GoodEvilGadgetClick
 0x1f3b2 SexGadgetClick
+0x1f640 DrawCreationLabels
 0x1f6ca PickRaceClassScreen
 0x1fdf2 GrantStartingSpells
 0x20054 GiveStartingEquipment
@@ -323,11 +326,14 @@
 0x27030 FUN_27030
 0x27032 IconHookNop
 0x27034 SwitchDisplayMode
+0x27090 ShowDiskRequest
 0x270fa InsertDiskMessage
+0x2713c PrintTitleCredits
 0x2716e StoreSaveDiskPath
 0x27180 CheckSaveDisk
 0x27722 SliderHookNop
 0x280e0 IsNameInParty
+0x28604 AskAreYouSure
 0x28748 SetExploreFrameFlag
 0x28750 ApplyWeaponStats
 0x2888c ApplyArmorMovement
@@ -438,6 +444,7 @@
 0x2d614 SetTextWindow
 0x2d636 PrintWrapped
 0x2d730 PressButtonToContinue
+0x2d746 ShowLoadingMessage
 0x2d78a PadLeft
 0x2d7c8 ReadItemTypes
 0x2d7f2 AllocGameMemory
@@ -515,6 +522,7 @@
 0x32616 CountPartyContainerItems
 0x3264e JoinItems
 0x32a52 UseItemInCombat
+0x330f4 IdentifyItem
 0x3362c ChooseCoinType
 0x339c6 CannotCarry
 0x33ad4 CyclePartyMember
@@ -673,6 +681,7 @@
 0x3dd32 CollectMonsterLoot
 0x3dea2 AwardExperience
 0x3dfea CheckCombatOutcome
+0x3e296 ShowCombatResults
 0x3e44c TakeItemsMenu
 0x3e4d4 PickUpItems
 0x3e5d0 TakeMenu
@@ -680,6 +689,8 @@
 0x3ead2 EndCombat
 0x3eece DecodeJournalWord
 0x3ef4a JournalWordCheck
+0x3f1c6 ShopBuyMenu
+0x3f49a ShowFunds
 0x3fa40 ResumeMusic
 0x3fa6c PlayModuleSong
 0x3faf0 PlaySound
@@ -692,6 +703,7 @@
 0x3fd28 ToggleMusic
 0x40522 FUN_40522
 0x40524 ApplySpellToSide
+0x405b0 SpellBless
 0x40606 SpellCureLightWounds
 0x4063a SpellCauseLightWounds
 0x4066a SpellDetection
@@ -729,6 +741,7 @@
 0x41b8a SpellHaste
 0x41ecc SpellLightningBolt
 0x41f0e SpellSlow
+0x41f36 SpellHarm
 0x41fba PotionOfSpeed
 0x41ff4 SpellCureSeriousWounds
 0x4202a PotionOfFrost
@@ -843,6 +856,7 @@
 0x4a54c TempleNeutralizePoison
 0x4a61c TempleRemoveCurse
 0x4a696 TempleStoneToFlesh
+0x4a74e TempleHealMenu
 0x4ab7c TempleMenu
 0x4ac54 DrawOverheadMap
 0x4adca AllocViewMemory
@@ -907,6 +921,7 @@
 0x4e58c PrintAtColour
 0x4e5b8 ShowError
 0x4e67c AssertFailed
+0x4e6aa InputString
 0x4ea98 InputNumber
 0x4eb44 SetAltRandomSeed
 0x4eb62 AltRandomBelow
@@ -915,6 +930,7 @@
 0x4ebe4 SetMessageColour
 0x4ebf8 SetMessageBeep
 0x4ec00 PopMessageWindow
+0x4ec0c PrintMessageV
 0x4ed0c PrintMessage
 0x4ed1c PrintMessageNoWait
 0x4ed36 PrintMessageWait

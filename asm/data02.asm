@@ -44,7 +44,6 @@
 	xdef	_ALV_7041a
 	xdef	_ALV_70420
 	xdef	_ALV_70426
-	xdef	_ALV_7042c
 	xdef	_ALV_70432
 	xref	_ClearLoadedMonsters
 	xref	_LoadMissileFrameForDir

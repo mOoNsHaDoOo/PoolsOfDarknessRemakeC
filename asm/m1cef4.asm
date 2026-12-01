@@ -9,7 +9,15 @@
 	xdef	_PickIconColour
 	xdef	_StepIconHead
 	xdef	_StepIconBody
-	xdef	_DrawIconEditor
+	xdef	_LAB_1d554
+	xdef	_LAB_1d55d
+	xdef	_LAB_1d564
+	xdef	_LAB_1d56a
+	xdef	_LAB_1d57a
+	xdef	_LAB_1d582
+	xdef	_LAB_1d588
+	xdef	_LAB_1d590
+	xdef	_LAB_1d59f
 	xref	_DrawIconPreview
 	xref	_LoadEditedIcon
 	xref	_IconColourSelected
@@ -18,31 +26,17 @@
 	xref	_IconEditorExitClick
 	xref	_IconHeadPickClick
 	xref	_IconBodyPickClick
-	xref	_ALV_7032a
-	xref	_ALV_7036c
+	xref	_DrawIconEditor
 	xref	_ALV_70426
-	xref	_ALV_705d0
-	xref	_ALV_707da
-	xref	_ALV_70822
-	xref	_ALV_70888
-	xref	_ALV_70906
-	xref	_ALV_709ba
 	xref	_ALV_70a20
 	xref	_ALV_70abc
 	xref	_ALV_70b52
 	xref	_ALV_70b6a
 	xref	_ALV_70bbe
-	xref	_ALV_70be8
-	xref	_ALV_70bee
 	xref	_DAT_70e28
 	xref	_IconColourMap
-	xref	_DAT_731c2
-	xref	_DAT_7320a
-	xref	_DAT_73226
-	xref	_DAT_7324a
 	xref	_DAT_74996
 	xref	_IconUndoBuffer
-	xref	_EditorTextColour
 	xref	_IconColourSlot
 	xref	_IconColourNibble
 	xref	_CurrentPlayer
@@ -320,257 +314,7 @@ _LAB_1d1f6:
 
 ; _IconBodyPickClick [$1d232-$1d248] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DrawIconEditor   [$1d248]
-; called from: _IconEditorMain
-; stack parameters: none
-;----------------------------------------------------------------------
-_DrawIconEditor:
-	link.w	a5,#$ffae
-	movem.l	d2-d5,-(sp)
-	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
-	clr.l	-(sp)
-	jsr	_ALV_7032a(a4)                     ; far call -> _SetCurrentPicture
-	move.w	#$17,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$1fb0,-(sp)
-	move.w	#$1f4c,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	movea.l	_CurrentPlayer(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_1d554(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	147(a0),d0
-	andi.b	#$80,d0
-	lea	28(sp),sp
-	beq.w	_LAB_1d2ce
-	pea	_LAB_1d557(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	movea.l	_CurrentPlayer(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	addq.w	#3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	12(sp),sp
-_LAB_1d2ce:
-	moveq	#1,d2
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	92(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_7324a(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#2,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	-81(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	moveq	#0,d1
-	move.b	d2,d1
-	add.w	d1,d0
-	addq.w	#1,d0
-	move.b	d0,d2
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	88(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_7320a(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#2,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	-81(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	moveq	#0,d1
-	move.b	d2,d1
-	add.w	d1,d0
-	addq.w	#1,d0
-	move.b	d0,d2
-	movea.l	_CurrentPlayer(a4),a0
-	move.w	82(a0),-(sp)
-	pea	_LAB_1d55d(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#6,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#2,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	60(sp),sp
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	93(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73226(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#3,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	89(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_731c2(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#5,88(a0)
-	lea	28(sp),sp
-	bne.w	_LAB_1d456
-	moveq	#0,d3
-	bra.w	_LAB_1d450
-_LAB_1d3f2:
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$a4,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_1d44e
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707da(a4)                     ; far call -> _DualClassLevel
-	move.b	d3,d1
-	ext.w	d1
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$a4,a0
-	cmp.b	0(a0,d1.w),d0
-	addq.w	#4,sp
-	bls.w	_LAB_1d44e
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_731c2(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	pea	_LAB_1d564(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#6,d3
-	addq.w	#8,sp
-_LAB_1d44e:
-	addq.b	#1,d3
-_LAB_1d450:
-	cmpi.b	#6,d3
-	ble.w	_LAB_1d3f2
-_LAB_1d456:
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_1d56a(pc)
-	move.w	_EditorTextColour(a4),-(sp)
-	move.w	#$1f50,-(sp)
-	move.w	#$1f69,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1d57a(pc)
-	move.w	_EditorTextColour(a4),-(sp)
-	move.w	#$1f48,-(sp)
-	move.w	#$1f74,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1d582(pc)
-	move.w	_EditorTextColour(a4),-(sp)
-	move.w	#$1f6c,-(sp)
-	move.w	#$1f74,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1d588(pc)
-	move.w	_EditorTextColour(a4),-(sp)
-	move.w	#$1f82,-(sp)
-	move.w	#$1f82,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	52(sp),sp
-	pea	_LAB_1d590(pc)
-	move.w	_EditorTextColour(a4),-(sp)
-	move.w	#$1fa4,-(sp)
-	move.w	#$1f70,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	pea	_LAB_1d59f(pc)
-	move.w	_EditorTextColour(a4),-(sp)
-	move.w	#$1fa4,-(sp)
-	move.w	#$1f78,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	moveq	#0,d4
-	lea	20(sp),sp
-_LAB_1d4ee:
-	moveq	#0,d5
-_LAB_1d4f0:
-	move.w	d4,d0
-	ext.l	d0
-	asl.l	#3,d0
-	movea.w	d5,a0
-	adda.l	a0,a0
-	add.l	a0,d0
-	lea	_DAT_70e28(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	d5,d0
-	muls.w	#7,d0
-	addi.w	#$1fb7,d0
-	move.w	d0,-(sp)
-	move.w	d4,d0
-	muls.w	#7,d0
-	addi.w	#$1f53,d0
-	move.w	d0,-(sp)
-	move.w	d5,d0
-	muls.w	#7,d0
-	addi.w	#$1fb0,d0
-	move.w	d0,-(sp)
-	move.w	d4,d0
-	muls.w	#7,d0
-	addi.w	#$1f4c,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	lea	10(sp),sp
-	addq.w	#1,d5
-	cmpi.w	#4,d5
-	blt.w	_LAB_1d4f0
-	addq.w	#1,d4
-	cmpi.w	#4,d4
-	blt.w	_LAB_1d4ee
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _DrawIconEditor [$1d248-$1d554] is implemented in C (src/)
 _LAB_1d554:
 	dc.b	$25,$73,$00
 _LAB_1d557:
