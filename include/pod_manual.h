@@ -4,7 +4,6 @@
 #define POD_MANUAL_H
 
 
-void ComputeRestTime(UBYTE *result);
 BYTE ItemHoldsSpells(struct Item *it);
 
 #endif

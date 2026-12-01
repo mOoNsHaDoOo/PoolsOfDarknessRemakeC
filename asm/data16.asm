@@ -120,7 +120,7 @@
 	xdef	_RestHours
 	xdef	_RestDays
 	xdef	_DAT_757bc
-	xdef	_DAT_757c0
+	xdef	_SpellListFlag
 	xdef	_TextListPool
 	xdef	_SpecialChoiceFlag
 	xdef	_MenuEntries
@@ -361,7 +361,7 @@ _RestDays:
 	ds.b	2
 _DAT_757bc:
 	ds.b	4
-_DAT_757c0:
+_SpellListFlag:
 	ds.b	2
 _TextListPool:
 	ds.b	4

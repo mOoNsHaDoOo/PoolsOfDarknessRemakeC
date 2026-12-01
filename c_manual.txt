@@ -1,5 +1,4 @@
 # functions written by hand (readable), see src/*.c without the m prefix
-0x107a4 ComputeRestTime
 0x445ea ItemHoldsSpells
 0x544e8 BlitStart
 # amiga.lib stubs (stack -> registers): C code calls the OS directly through the

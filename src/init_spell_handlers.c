@@ -17,7 +17,6 @@ extern volatile LONG DAT_734ee;
 extern volatile LONG DAT_734f2;
 extern volatile LONG DAT_734f6;
 extern volatile LONG DAT_734fa;
-extern volatile UBYTE DAT_757c0;
 extern UBYTE * volatile DAT_758e8;
 extern UBYTE * volatile DAT_758ec;
 extern UBYTE * volatile DAT_758f0;
@@ -73,6 +72,7 @@ extern Item * volatile DAT_77a3e;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_452e8[];
 extern volatile UBYTE MenuSelection;
+extern volatile UBYTE SpellListFlag;
 extern volatile UBYTE SpellMenuIds;
 extern volatile ULONG SpellMenuItems;
 extern volatile ULONG SpellMenuList;
@@ -251,7 +251,7 @@ override_jmp_000451f4_case_0:
   }
   if ((BYTE)p1 == 2) {
     p6 = 0xf;
-    (*(UBYTE *)((UBYTE *)frame_ + 3)) = DAT_757c0;
+    (*(UBYTE *)((UBYTE *)frame_ + 3)) = SpellListFlag;
   }
   else {
     p6 = 0x16;

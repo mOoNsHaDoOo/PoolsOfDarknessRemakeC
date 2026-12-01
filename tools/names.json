@@ -2024,5 +2024,8 @@
  "0x10787": "LabelDruidSpells",
  "0x10794": "LabelMageSpells",
  "0x107a1": "FmtNumber",
- "0x757b1": "ExtraMageSpells"
+ "0x757b1": "ExtraMageSpells",
+ "0x10ada": "MsgCannotMemorize",
+ "0x10af5": "MsgCannotMemorize2",
+ "0x757c0": "SpellListFlag"
 }

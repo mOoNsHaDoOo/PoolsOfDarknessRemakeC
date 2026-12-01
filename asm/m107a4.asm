@@ -4,6 +4,8 @@
 
 	include	"pod.i"
 
+	xdef	_MsgCannotMemorize
+	xdef	_MsgCannotMemorize2
 	xref	_ComputeRestTime
 	xref	_SortMemorizedSpells
 	xref	_MemorizeMenu
@@ -15,9 +17,9 @@
 ; _SortMemorizedSpells [$10832-$108f4] is implemented in C (src/)
 
 ; _MemorizeMenu [$108f4-$10ada] is implemented in C (src/)
-_LAB_10ada:
+_MsgCannotMemorize:
 	dc.b	'cannot memorize any spells',0
-_LAB_10af5:
+_MsgCannotMemorize2:
 	dc.b	'cannot memorize any spells',0
 
 	end

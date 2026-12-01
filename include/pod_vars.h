@@ -16,6 +16,7 @@ extern UBYTE MenuSelection;             /* $757B0 */
 
 /* spells */
 extern BYTE ExtraMageSpells;            /* $757B1 magic-user spells allowed beyond the table */
+extern UBYTE SpellListFlag;             /* $757C0 flag passed to the spell list (SpellListMenu) */
 
 /* game state */
 extern struct GameVars *GameVars;       /* $757AC saved game state (ECL variables) */

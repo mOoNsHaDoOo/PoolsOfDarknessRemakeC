@@ -19,31 +19,6 @@
 #define SPELL_LEVEL(entry)  (SpellTable[(entry) & SPELL_ID_MASK].spell_level)
 
 /*
- * ComputeRestTime   [$107A4]
- * Fills the rest time of the camp menu with the time needed by the slowest
- * party member, then lets the player edit it.  *result receives the answer
- * of the menu prompt.
- */
-void ComputeRestTime(UBYTE *result)
-{
-    struct Player *pl;
-    UWORD minutes = 0, m;
-
-    for (pl = PartyList; pl != NULL; pl = pl->next) {
-        m = PlayerMemorizeMinutes(pl);
-        if (minutes < m)
-            minutes = m;
-    }
-    RestHours         = minutes / 60;
-    RestTensOfMinutes = (minutes % 60) / 10;
-    RestMinutes       = minutes % 10;
-
-    *result = (UBYTE)AskStopResting(1);
-    SetMem(&RestTimeField, 0xe, 0);
-    ShowPositionLine();
-}
-
-/*
  * ItemHoldsSpells   [$445EA]
  * True for the item types that carry spells: scrolls ($27, $28) and
  * containers of spell items ('I').
