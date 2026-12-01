@@ -1968,5 +1968,7 @@
  "0x7119e": "RaceAgeLimit1",
  "0x711a0": "RaceAgeLimit2",
  "0x711a2": "RaceAgeLimit3",
- "0x711a4": "RaceAgeLimit4"
+ "0x711a4": "RaceAgeLimit4",
+ "0x544d4": "GetAudioTimeBase",
+ "0x4f07e": "SongTimeToTicks"
 }

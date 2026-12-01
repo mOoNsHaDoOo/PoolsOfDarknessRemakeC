@@ -233,11 +233,11 @@ void EclWriteVar(WORD p1,WORD p2,WORD p3)
       }
     }
     if (cVar4 == 1) {
-      GameVars->saved_area_vars[(ULONG)(UWORD)p1 - 0x385] = (UBYTE)p2;
+      GameVars->unused_03c[(ULONG)(UWORD)p1 - 0x3c] = (UBYTE)p2;
     }
     else {
-      GameVars->saved_area_vars[(ULONG)(UWORD)p1 - 0x385] = (UBYTE)p2;
-      GameVars->saved_area_vars[(ULONG)(p1 + 1) - 0x385] = (UBYTE)((UWORD)p2 >> 8);
+      GameVars->unused_03c[(ULONG)(UWORD)p1 - 0x3c] = (UBYTE)p2;
+      GameVars->unused_03c[(ULONG)(p1 + 1) - 0x3c] = (UBYTE)((UWORD)p2 >> 8);
     }
   }
   else if (cVar2 == 1) {
@@ -268,9 +268,9 @@ void EclWriteStringVar(WORD p1,UBYTE *p2)
   cVar2 = EclVarRegion(p1);
   uVar1 = StrLength((LONG)p2);
   if (cVar2 == '\0') {
-    CopyBytes((Player *)p2,(Player *)(GameVars->saved_area_vars + ((ULONG)(UWORD)p1 - 0x385)),
-              uVar1 & 0xff);
-    GameVars->saved_area_vars[(ULONG)(p1 + (uVar1 & 0xff)) - 0x385] = 0;
+    CopyBytes((Player *)p2,(Player *)(GameVars->unused_03c + ((ULONG)(UWORD)p1 - 0x3c)),uVar1 & 0xff)
+    ;
+    GameVars->unused_03c[(ULONG)(p1 + (uVar1 & 0xff)) - 0x3c] = 0;
   }
   else if ((cVar2 == 1) && (p1 == 0x401)) {
     strcpy((LONG)CurrentPlayer->name,(LONG)p2);
@@ -293,10 +293,10 @@ void EclReadStringVar(WORD p1,WORD p2)
   (&EclStrings)[(LONG)(WORD)(p1 & 0xff) * 0x28] = 0;
   uVar3 = 0;
   if (cVar2 == '\0') {
-    while (GameVars->saved_area_vars[(ULONG)(p2 + uVar3) - 0x385] != 0) {
+    while (GameVars->unused_03c[(ULONG)(p2 + uVar3) - 0x3c] != 0) {
       lVar1 = FormatText((LONG)LAB_21156 /* "%s%c" */,(WORD)((ULONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
                                       0x10),(WORD)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),
-                         (UWORD)GameVars->saved_area_vars[(ULONG)(p2 + uVar3) - 0x385]);
+                         (UWORD)GameVars->unused_03c[(ULONG)(p2 + uVar3) - 0x3c]);
       strcpy((LONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }

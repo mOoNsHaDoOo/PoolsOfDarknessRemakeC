@@ -129,7 +129,7 @@ void CheckCombatOutcome(void)
     }
     pPVar5 = pPVar5->next;
   }
-  if ((GameVars->unk_01d != 0) && (bVar3)) {
+  if ((GameVars->combat_nonlethal != 0) && (bVar3)) {
     PartyGone = '\0';
   }
   PartySurvived = '\0';
@@ -167,7 +167,7 @@ void CheckCombatOutcome(void)
           }
           else if (bVar2 == 4) {
             if (pPVar5->hp == 0) {
-              if (GameVars->unk_01d != 0) {
+              if (GameVars->combat_nonlethal != 0) {
                 pPVar5->status = 0;
                 pPVar5->active = 1;
                 pPVar5->hp = 1;
@@ -179,7 +179,7 @@ void CheckCombatOutcome(void)
             }
           }
           else if (bVar2 == 5) {
-            if (GameVars->unk_01d == 0) {
+            if (GameVars->combat_nonlethal == 0) {
               pPVar5->status = 4;
             }
             else {

@@ -75,3 +75,29 @@ Uso da parte degli script (conteggi di `tools/ecldis.py`):
 
 I nomi dati ai flag della storia vengono dalla lettura degli script e sono
 in `tools/structs.json` (struttura `GameVars`) con la motivazione.
+
+## Variabili del personaggio (`$401-$800`)
+
+`EclReadCharVar` le legge dal personaggio corrente (`CurrentPlayer`); gli
+indirizzi sono quelli del formato dei personaggi dei Gold Box precedenti,
+convertiti nei campi del `Player` di PoD:
+
+| Variabile ECL | Campo |
+|---|---|
+| `$411-$41C` | `ability[0..5]` (base, current) |
+| `$41D` / `$41E` | `exc_strength` / `exc_strength_base` |
+| `$41F-$4AB` | `memorized[]` |
+| `$4AE` / `$4AF` | `race` / `char_class` |
+| `$4B1-$4B2` | `age` (word) |
+| `$4B3` | `hp_max` |
+| `$538` | `movement_base` |
+| `$53C-$543` | `thief_skill[0..7]` |
+| `$54C-$551` | `platinum`, `gems`, `jewelry` (word) |
+| `$552-$558` | `level[0..6]` |
+| `$559-$55F` | `level_former[0..6]` |
+| `$567` / `$568` | `sex` / `alignment` |
+| `$571` | `armor_class_base` |
+| `$5EC` | `magic_resistance` |
+| `$5EE` | `status` |
+| `$5F0` | `combat_side` |
+| `$5FD` | `hp` |

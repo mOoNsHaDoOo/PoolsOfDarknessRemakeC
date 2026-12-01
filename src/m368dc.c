@@ -37,7 +37,7 @@ WORD ReadSaveGame(WORD p1)
   WORD iVar10;
 
   
-  sVar2 = FileRead(p1,(LONG)&GameVars->unk_001,0x400);
+  sVar2 = FileRead(p1,(LONG)&GameVars->monster_hit_bonus,0x400);
   sVar3 = FileRead(p1,(LONG)&PartyX,6);
   sVar4 = FileRead(p1,(LONG)&PrevGameMode,1);
   sVar5 = FileRead(p1,(LONG)&GameMode,1);

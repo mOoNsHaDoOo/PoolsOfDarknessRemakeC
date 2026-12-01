@@ -14,7 +14,7 @@
 	xref	_CallMusicHook
 	xref	_DrawPosAddr
 	xref	_CloseTimer
-	xref	_FUN_544d4
+	xref	_GetAudioTimeBase
 	xref	_TimerSeed
 	xref	_BlitCopy
 	xref	_BlitMasked
@@ -115,7 +115,7 @@ _GetMusicTicks:
 	move.l	d1,d0
 	rts
 
-; _FUN_544d4 [$544d4-$544da] is implemented in C (src/)
+; _GetAudioTimeBase [$544d4-$544da] is implemented in C (src/)
 
 ; _TimerSeed [$544da-$544e8] is implemented in C (src/)
 

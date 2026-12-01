@@ -48,7 +48,7 @@ void StartSongVoices(WORD p1,LONG p2)
   
   psVar3 = (WORD *)(MusicBuffer + (ULONG)*(UWORD *)(&SongOffsets + (LONG)p1 * 2));
   lVar4 = MusicBuffer + (ULONG)*(UWORD *)(&SongOffsets + (LONG)p1 * 2);
-  sVar1 = FUN_4f07e(*psVar3);
+  sVar1 = SongTimeToTicks(*psVar3);
   if (1 < *(UBYTE *)((LONG)psVar3 + 3)) {
     MusicHookNop();
   }

@@ -175,7 +175,6 @@
 0x21fee EffectEventCheck
 0x22176 TriggerEvent
 0x22cee EclAttackHits
-0x22d80 AttackRoll
 0x22e88 SavingThrow
 0x22f82 RollDamageDice
 0x22fac AddEffect
@@ -990,7 +989,7 @@
 0x54116 PutMaskedBlock
 0x5439a OpenTimer
 0x54462 CloseTimer
-0x544d4 FUN_544d4
+0x544d4 GetAudioTimeBase
 0x544da TimerSeed
 0x5454a BlitCopy
 0x545ae BlitMasked

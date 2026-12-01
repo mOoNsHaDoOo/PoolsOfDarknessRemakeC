@@ -286,7 +286,7 @@ void EclLoadFiles(void)
   if (((UBYTE)uVar1 < 0x7f) && (GameVars->dungeon_area != 0)) {
     GameVars->area_map_request = (UBYTE)uVar1;
     LoadAreaMap(uVar1 & 0xff);
-    GameVars->unk_003 = 0;
+    GameVars->skip_next_step = 0;
   }
   if (((BYTE)uVar2 != -1) && ((uVar2 & 0xff) != CurrentWallSet)) {
     FreePicture((UBYTE *)&BigPicture);

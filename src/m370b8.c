@@ -36,7 +36,7 @@ LONG WriteSaveGame(WORD p1)
   Player *pPVar12;
   WORD local_6;
   
-  sVar4 = FileWrite(p1,(LONG)&GameVars->unk_001,0x400);
+  sVar4 = FileWrite(p1,(LONG)&GameVars->monster_hit_bonus,0x400);
   sVar5 = FileWrite(p1,(LONG)&PartyX,6);
   sVar6 = FileWrite(p1,(LONG)&PrevGameMode,1);
   sVar7 = FileWrite(p1,(LONG)&GameMode,1);

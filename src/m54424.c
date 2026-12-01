@@ -40,10 +40,10 @@ void CloseTimer(void)
 }
 
 /*
- * FUN_544d4   [$544d4, original module m54424]
- * called from: FUN_4f07e
+ * GetAudioTimeBase   [$544d4, original module m54424]
+ * called from: SongTimeToTicks
  */
-WORD FUN_544d4(void)
+WORD GetAudioTimeBase(void)
 
 {
   return 12000;

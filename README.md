@@ -70,7 +70,7 @@ Stato dei nomi: tutti i byte di `Player`, `Item`, `SpellInfo`, `CombatTurn`,
 `Effect`, `ItemType` (la tabella dei tipi di oggetto) e `Gadget` hanno un nome
 (i pochi byte che il gioco non usa sono `pad_XX`/`import_XX`, con la spiegazione) (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). 1436 delle 1494 funzioni del gioco hanno un
+`Gadget` (elementi dell'interfaccia). 1438 delle 1494 funzioni del gioco hanno un
 nome (la motivazione dei nomi dati in blocco è in `tools/names_evidence.json`): l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,
@@ -99,7 +99,10 @@ classe (dadi vita, punteggi minimi, soglie di età), registri ombra del blitter,
 stato dei menu, del mouse e della musica, ... Gli script delle aree si leggono con
 `tools/ecldis.py` (disassemblatore ECL, `docs/ECL.md`): da lì vengono i nomi
 delle variabili di `GameVars` usate dagli script, compresi circa 260 flag
-della storia (`thorne_defeated`, `kalistes_slain`, `council_mission`, ...).
+della storia (`thorne_defeated`, `kalistes_slain`, `council_mission`, ...);
+i byte mai usati sono array `unused_XXX` e restano 18 byte `unk_` dal
+significato incerto. Le variabili del personaggio lette dagli script
+(`$401-$800`) sono in `docs/ECL.md`.
 I valori di `GameMode` sono
 costanti `GM_*` (`GM_COMBAT`, `GM_EXPLORE`, `GM_CAMP`, ...).
 I nomi stanno in

@@ -158,7 +158,7 @@ struct Player {
     UBYTE movement_base;              /* +$88: base movement, copied into movement */
     UBYTE highest_level;              /* +$89: highest level (hit dice) */
     UBYTE dual_class_level;           /* +$8A: level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) */
-    UBYTE thief_skill[8];             /* +$8B: thief skills (by position, as CoK +$E0; copied by ConvertImportCharacter) */
+    UBYTE thief_skill[8];             /* +$8B: thief skills: ECL character variables $53C-$543 (EclReadCharVar), as CoK +$E0 */
     UBYTE control;                    /* +$93: control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK */
     UBYTE npc_share;                  /* +$94: NPC share of the treasure (by position: after control, as CoK +$ED) */
     UBYTE import_9d;                  /* +$95: copied from offset $9D of an imported character; not used otherwise */
@@ -208,9 +208,11 @@ struct Player {
 
 /* Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB): $001-$03F engine variables, $097-$0BE variables reused by every area with its own meaning, $0BF-$0C3 temporaries, $100-$2FF story state (flags set in one area and tested in a few others). ($402 bytes) */
 struct GameVars {
-    UBYTE unk_000, unk_001;              /* +$00..+$01: not known yet */
+    UBYTE ecl_var0;                   /* +$00: base of the ECL variables: variable N is (&ecl_var0)[N] (EclReadVar/EclWriteVar); the byte before the saved block */
+    BYTE monster_hit_bonus;           /* +$01: to-hit bonus of the monsters (AttackRoll); the scripts raise it (10) before hard fights; EndCombat clears it */
     UBYTE no_magic;                   /* +$02: non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI) */
-    UBYTE unk_003, unk_004;              /* +$03..+$04: not known yet */
+    UBYTE skip_next_step;             /* +$03: 255 = the next forward step in exploration is swallowed (DoMoveForward resets it to 0); scripts set it after moving the party or changing area */
+    UBYTE unk_004;                      /* +$04..+$04: not known yet */
     UBYTE clock_fraction;             /* +$05: clock: units below the minute (carry at 10; carry table DATA $71DD2) */
     UBYTE minutes;                    /* +$06: clock: minutes, units */
     UBYTE minutes_tens;               /* +$07: clock: minutes, tens */
@@ -218,12 +220,15 @@ struct GameVars {
     UBYTE days;                       /* +$09: clock: days (carry at 30) */
     UBYTE months;                     /* +$0A: clock: months (carry at 12) */
     UBYTE years;                      /* +$0B: clock: last unit (carry at 100: the party ages one year, CarryTimeUnits) */
-    UBYTE unk_00c, unk_00d, unk_00e;      /* +$0C..+$0E: not known yet */
+    UBYTE years_high;                 /* +$0C: clock: high byte of the year (SetGameTime) */
+    UBYTE selected_character;         /* +$0D: index of a party member picked by a script (LOAD CHARACTER, GETTABLE index after a 'who does it' choice) */
+    UBYTE area_entry_point;           /* +$0E: written before NEW ECL / setting the overland position: which entrance of the next area is used */
     UBYTE turn_undead_penalty;        /* +$0F: subtracted from the cleric level in TurnUndead */
-    UBYTE unk_010, unk_011;              /* +$10..+$11: not known yet */
+    UBYTE ecl_detects_magic;          /* +$10: ECL variable $10: computed by EclReadVar (1 if a member has EF_DETECTING_MAGIC); the byte itself is not read */
+    UBYTE ecl_facing;                 /* +$11: ECL variable $11: facing, read from/written to PartyFacing by EclReadVar/EclWriteVar (in 4 steps in a dungeon) */
     UBYTE game_speed;                 /* +$12: game speed (message delays: WaitGameSpeed) */
     UBYTE area_map_request;           /* +$13: area map to load (EclLoadFiles, LoadSavedGame -> LoadAreaMap) */
-    UBYTE unk_014;                      /* +$14..+$14: not known yet */
+    UBYTE building_is_temple;         /* +$14: 1: the building menu opens the temple (TempleMenu); set by the scripts at temples */
     UBYTE monsters_removed;           /* +$15: counter of the monsters removed from the combat (RemoveCombatMonsters) */
     UBYTE current_area;               /* +$16: number of the area (ECL program) being run: area N sets it to N; copied by AdventureLoop */
     UBYTE overland_prev_x;            /* +$17: overland map: previous column */
@@ -232,59 +237,93 @@ struct GameVars {
     UBYTE hide_coords;                /* +$1A: non zero: the status line does not show x,y */
     UBYTE monster_morale;             /* +$1B: morale of the monsters of the encounter set by the scripts (40..100): a monster flees when its morale falls below 100 - monster_morale (ForceFlee) */
     BYTE party_movement_bonus;        /* +$1C: added to the movement of the party members in combat (ComputeMovement; minimum 1) */
-    UBYTE unk_01d;                      /* +$1D..+$1D: not known yet */
+    UBYTE combat_nonlethal;           /* +$1D: nonzero: losing the fight does not kill; dying characters are revived with 1 hp after combat (CheckCombatOutcome); cleared with the other combat modifiers */
     UBYTE no_monster_loot;            /* +$1E: 1: the monsters' items are not collected after the combat */
     UBYTE no_combat_xp;               /* +$1F: non zero: no experience after the combat (AwardExperience) */
     UBYTE party_count;                /* +$20: members in the party (max 8) */
     UBYTE left_area;                  /* +$21: set when a step leaves the 16x16 area */
     UBYTE dungeon_area;               /* +$22: 1: dungeon area (3D view, facing in 4 steps for ECL var $11, dungeon combat backdrop) */
-    UBYTE unk_023;                      /* +$23..+$23: not known yet */
+    UBYTE ecl_facing8;                /* +$23: ECL variable $23: PartyFacing in 8 steps (computed by EclReadVar) */
     UBYTE full_frame;                 /* +$24: 1 on the overland map: full-screen picture frame instead of the party list (DrawPictureFrame) */
     UBYTE overland_x;                 /* +$25: overland map: column (0..37) */
     UBYTE overland_y;                 /* +$26: overland map: row */
     UBYTE difficulty;                 /* +$27: difficulty level (DifficultyMenu; 3 at start; used by AttackRoll) */
     UBYTE shop_price_mode;            /* +$28: price calculation of the shop (1: value / 16) */
     UBYTE div_remainder;              /* +$29: remainder of the last ECL DIVIDE (EclArithmetic) */
-    UBYTE unk_02a;                      /* +$2A..+$2A: not known yet */
+    UBYTE unused_02a;                 /* +$2A: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE rest_encounter_period;      /* +$2B: rest intervals between encounter checks (0 = none) */
     UBYTE rest_encounter_chance;      /* +$2C: chance in % of an encounter at each check while resting */
-    UBYTE unk_02d;                      /* +$2D..+$2D: not known yet */
+    UBYTE ecl_square_flags;           /* +$2D: ECL variable $2D: flags of the party's square (computed, SquareFlagsHere) */
     UBYTE surprised_sides;            /* +$2E: bit (combat_side + 1) set: that side is surprised, initiative -6 */
-    UBYTE unk_02f, unk_030, unk_031, unk_032, unk_033, unk_034, unk_035, unk_036; /* +$2F..+$36: not known yet */
+    BYTE party_hit_bonus;             /* +$2F: to-hit bonus of the party, adjusted by difficulty (AttackRoll); the scripts set negative values; EndCombat clears it */
+    UBYTE training_allowed;           /* +$30: nonzero: training is available (training hall menu); 255 while a new character is created, scripts set 127 */
+    UBYTE building_is_vault;          /* +$31: 1: the building menu opens the vault (VaultMenu) */
+    UBYTE ecl_wall_ahead;             /* +$32: ECL variable $32: wall in front of the party (computed, WallAhead) */
+    UBYTE combat_river;               /* +$33: non zero: the wilderness combat map gets a river (PlaceWildStrip) */
+    UBYTE ecl_party_x;                /* +$34: ECL variable $34: PartyX (read and written through EclReadVar/EclWriteVar) */
+    UBYTE ecl_party_y;                /* +$35: ECL variable $35: PartyY (read and written through EclReadVar/EclWriteVar) */
+    UBYTE attacked_friendly;          /* +$36: set by ConfirmAttack when the party attacks non hostile creatures, cleared by StartCombat */
     UBYTE encounter_distance;         /* +$37: distance of the encounter (EclApproach decrements it) */
     UBYTE encounter_distance_start;   /* +$38: starting distance of the encounter (EclSetupMonster) */
     UBYTE print_colour;               /* +$39: text colour of EclPrint (0: 10); 11 at start */
     UBYTE area_style;                 /* +$3A: style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop */
-    UBYTE unk_03b, unk_03c, unk_03d, unk_03e, unk_03f, unk_040, unk_041, unk_042; /* +$3B..+$42: not known yet */
-    UBYTE unk_043, unk_044, unk_045, unk_046, unk_047, unk_048, unk_049, unk_04a; /* +$43..+$4A: not known yet */
-    UBYTE unk_04b, unk_04c, unk_04d, unk_04e, unk_04f, unk_050, unk_051, unk_052; /* +$4B..+$52: not known yet */
-    UBYTE unk_053, unk_054, unk_055, unk_056, unk_057, unk_058, unk_059, unk_05a; /* +$53..+$5A: not known yet */
-    UBYTE unk_05b, unk_05c, unk_05d, unk_05e, unk_05f, unk_060, unk_061, unk_062; /* +$5B..+$62: not known yet */
-    UBYTE unk_063, unk_064, unk_065, unk_066, unk_067, unk_068, unk_069, unk_06a; /* +$63..+$6A: not known yet */
-    UBYTE unk_06b, unk_06c, unk_06d, unk_06e, unk_06f, unk_070, unk_071, unk_072; /* +$6B..+$72: not known yet */
-    UBYTE unk_073, unk_074, unk_075, unk_076, unk_077, unk_078, unk_079, unk_07a; /* +$73..+$7A: not known yet */
-    UBYTE unk_07b, unk_07c, unk_07d, unk_07e, unk_07f, unk_080, unk_081, unk_082; /* +$7B..+$82: not known yet */
-    UBYTE unk_083, unk_084, unk_085, unk_086, unk_087, unk_088, unk_089, unk_08a; /* +$83..+$8A: not known yet */
-    UBYTE unk_08b, unk_08c, unk_08d, unk_08e, unk_08f, unk_090, unk_091, unk_092; /* +$8B..+$92: not known yet */
-    UBYTE unk_093, unk_094, unk_095, unk_096, unk_097, unk_098, unk_099, unk_09a; /* +$93..+$9A: not known yet */
-    UBYTE unk_09b, unk_09c, unk_09d, unk_09e, unk_09f, unk_0a0, unk_0a1, unk_0a2; /* +$9B..+$A2: not known yet */
-    UBYTE unk_0a3, unk_0a4, unk_0a5, unk_0a6, unk_0a7, unk_0a8, unk_0a9, unk_0aa; /* +$A3..+$AA: not known yet */
-    UBYTE unk_0ab, unk_0ac, unk_0ad, unk_0ae, unk_0af, unk_0b0, unk_0b1, unk_0b2; /* +$AB..+$B2: not known yet */
-    UBYTE unk_0b3, unk_0b4, unk_0b5, unk_0b6, unk_0b7, unk_0b8, unk_0b9, unk_0ba; /* +$B3..+$BA: not known yet */
-    UBYTE unk_0bb, unk_0bc, unk_0bd, unk_0be; /* +$BB..+$BE: not known yet */
+    UBYTE alt_day_sky;                /* +$3B: nonzero: in daytime outdoor areas the sky/ground picture uses frame 3 instead of 1 (DrawSkyGround) */
+    UBYTE unused_03c[91];             /* +$3C: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
+    UBYTE area_var_97;                /* +$97: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_98;                /* +$98: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_99;                /* +$99: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_9a;                /* +$9A: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_9b;                /* +$9B: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_9c;                /* +$9C: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_9d;                /* +$9D: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_9e;                /* +$9E: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_9f;                /* +$9F: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a0;                /* +$A0: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a1;                /* +$A1: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a2;                /* +$A2: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a3;                /* +$A3: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a4;                /* +$A4: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a5;                /* +$A5: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a6;                /* +$A6: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a7;                /* +$A7: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a8;                /* +$A8: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_a9;                /* +$A9: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_aa;                /* +$AA: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_ab;                /* +$AB: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_ac;                /* +$AC: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_ad;                /* +$AD: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_ae;                /* +$AE: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_af;                /* +$AF: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b0;                /* +$B0: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b1;                /* +$B1: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b2;                /* +$B2: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b3;                /* +$B3: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b4;                /* +$B4: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b5;                /* +$B5: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b6;                /* +$B6: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b7;                /* +$B7: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b8;                /* +$B8: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_b9;                /* +$B9: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_ba;                /* +$BA: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_bb;                /* +$BB: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_bc;                /* +$BC: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_bd;                /* +$BD: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_be;                /* +$BE: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
     UBYTE script_temp0;               /* +$BF: temporary of the scripts: menu choice, results of GETTABLE/COMPARE */
     UBYTE script_temp1;               /* +$C0: temporary of the scripts */
     UBYTE script_temp2;               /* +$C1: temporary of the scripts */
     UBYTE script_temp3;               /* +$C2: temporary of the scripts */
     UBYTE script_temp4;               /* +$C3: temporary of the scripts */
-    UBYTE unk_0c4, unk_0c5;              /* +$C4..+$C5: not known yet */
+    UBYTE area_var_c4;                /* +$C4: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_c5;                /* +$C5: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
     UBYTE area_map;                   /* +$C6: id of the loaded area map (LoadAreaMap) */
-    UBYTE unk_0c7, unk_0c8;              /* +$C7..+$C8: not known yet */
+    UBYTE area_var_c7;                /* +$C7: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
+    UBYTE area_var_c8;                /* +$C8: variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning */
     UBYTE phlan_places_seen;          /* +$C9: bit flags set on first visit to Phlan sites (park, inn, council, library, bar) in areas 5/12/13 */
     UBYTE unk_0ca;                      /* +$CA..+$CA: not known yet */
     UBYTE phlan_story_bits;           /* +$CB: bit flags in areas 12/13: seer's darkness prophecy, Rolf meeting at the dock, ship captain's proposal */
     UBYTE phlan_late_places_seen;     /* +$CC: area 13 first-visit bits for Phlan sites (park, lake, inn, library, Elminster's appearance) */
-    UBYTE unk_0cd;                      /* +$CD..+$CD: not known yet */
+    UBYTE unused_0cd;                 /* +$CD: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE council_meeting_bits;       /* +$CE: bits for the Phlan council audiences (Sasha, Unhar, Shal) in areas 5/12/13 */
     UBYTE phlan_gate_just_entered;    /* +$CF: set to 1 when the party enters Phlan through a gate, cleared on the next gate step so the leave prompt is skipped (areas 5/13) */
     UBYTE came_to_phlan_from_area39;  /* +$D0: area 13 sets it to 1 when arriving from area 39; non-zero skips Rolf's dock meeting */
@@ -299,20 +338,20 @@ struct GameVars {
     UBYTE overland_step_count;        /* +$D9: area 6/14: step counter that triggers an overland event every 6/10 steps then resets */
     UBYTE overland_site;              /* +$DA: area 6/9: index of the overland site entered (table lookup of position and facing) */
     UBYTE overland_sites_cleared;     /* +$DB: area 6 masks site events with these bits; area 9 sets bit 128 when the giants' hoard is taken */
-    UBYTE unk_0dc;                      /* +$DC..+$DC: not known yet */
+    UBYTE unused_0dc;                 /* +$DC: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE overland_sights_seen;       /* +$DD: area 6 bits: dragon cave entrance revealed, crater of Phlan temple scene seen */
-    UBYTE unk_0de, unk_0df;              /* +$DE..+$DF: not known yet */
+    UBYTE unused_0de[2];              /* +$DE: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE melvaunt_crater_seen;       /* +$E0: area 6: set to 1 at the crater of Melvaunt temple, tested at the crater of Phlan */
     UBYTE overland_camp_loot_given;   /* +$E1: area 6: first visit gives fixed items then sets 1; later visits give random treasure */
     UBYTE left_arcam_labyrinth;       /* +$E2: set to 1 by area 21 when the party goes up to the surface; area 6 tests and clears it */
-    UBYTE unk_0e3, unk_0e4, unk_0e5, unk_0e6; /* +$E3..+$E6: not known yet */
+    UBYTE unused_0e3[4];              /* +$E3: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE limbo_from_area;            /* +$E7: area 7 saves current_area on arrival at Elminster's camp and branches on where the party came from */
     UBYTE elminster_trophies_shown;   /* +$E8: area 7 bits for items shown to Elminster (dracolich, drow ring, Marcus' tower, orbs) */
     UBYTE elminster_story_bits;       /* +$E9: area 7 bits for each part of the story told to Elminster */
     UBYTE elminster_gift_given;       /* +$EA: area 7: set to 1 after Elminster hands over his saved magic */
     UBYTE elminster_briefings;        /* +$EB: area 7 bits for Elminster's briefings (Kalistes' lands, glabrezu Tanetal, limbo winds) */
-    UBYTE unk_0ec, unk_0ed, unk_0ee, unk_0ef, unk_0f0, unk_0f1, unk_0f2, unk_0f3; /* +$EC..+$F3: not known yet */
-    UBYTE unk_0f4, unk_0f5, unk_0f6;      /* +$F4..+$F6: not known yet */
+    UBYTE unk_0ec;                      /* +$EC..+$EC: not known yet */
+    UBYTE unused_0ed[10];             /* +$ED: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE zhentil_keep_entry;         /* +$F7: area 8: 1 after entering Zhentil Keep, 2 after passing into Manshoon's tower; tested by areas 8/28 to place the party */
     UBYTE city_places_seen;           /* +$F8: first-visit bits for shops/bars/arena in Zhentil Keep (area 8) and Mulmaster (area 15) */
     UBYTE zk_alarm_stage;             /* +$F9: area 8: incremented each time guards answer the alarm, ON GOTO picks the next response */
@@ -320,14 +359,13 @@ struct GameVars {
     UBYTE zk_drow_barracks_fights;    /* +$FB: area 8: counts fights in the drow barracks (empty after 8) */
     UBYTE mulmaster_barracks_state;   /* +$FC: area 15 counts barracks fights (empty after 8); area 14 reads 255 as Mulmaster sealed */
     UBYTE mulmaster_lairs_cleared;    /* +$FD: area 15 bits for overrun Mulmaster sites cleared (banshees, purple worms, salamanders, margoyles, spiders) */
-    UBYTE unk_0fe, unk_0ff, unk_100, unk_101, unk_102, unk_103, unk_104; /* +$FE..+$104: not known yet */
+    UBYTE unused_0fe[7];              /* +$FE: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE outpost_events_a;           /* +$105: area 9 bit flags for village/keep events (wounded man, priests' bodies, huntsman) */
     UBYTE outpost_events_b;           /* +$106: area 9 bit flags (abandoned farmhouse, coughing man, keep knights, giants' hoard) */
     UBYTE hidden_weapons_known;       /* +$107: area 9: set to 1 when told where the weapons are hidden, tested at the stores */
     UBYTE ransacked_store_searched;   /* +$108: area 9: set to 1 after searching the ransacked supply store */
     UBYTE outpost_events_c;           /* +$109: area 9 bit flags (basilisk village fight, innkeeper, tired warrior) */
-    UBYTE unk_10a, unk_10b, unk_10c, unk_10d, unk_10e, unk_10f, unk_110, unk_111; /* +$10A..+$111: not known yet */
-    UBYTE unk_112, unk_113;              /* +$112..+$113: not known yet */
+    UBYTE unused_10a[10];             /* +$10A: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE steading_events_a;          /* +$114: area 10 giant steading bit flags (courtyard battle, Kardal, cloud giants' table) */
     UBYTE steading_events_b;          /* +$115: area 10 bit flags (gate opened by hill giants, assassins, fire knife commander) */
     UBYTE shaman_vault_opened;        /* +$116: area 10: set to 255 on finding the shamans' vault, tested by the doors in areas 9/10 */
@@ -336,7 +374,7 @@ struct GameVars {
     UBYTE steading_squares_fought;    /* +$119: area 10: bits (by square code) of wandering fights already done */
     UBYTE steading_events_c;          /* +$11A: area 10 bit flags (pickpocket, money found, authority challenge) */
     UBYTE steading_warning_count;     /* +$11B: area 10: counts the giants' warnings to leave; set to 4 to stop them */
-    UBYTE unk_11c, unk_11d, unk_11e, unk_11f, unk_120, unk_121, unk_122; /* +$11C..+$122: not known yet */
+    UBYTE unused_11c[7];              /* +$11C: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE kimarr_defeated;            /* +$123: set to 1 in area 11 when Kimarr (blue dragon) dies; tested in areas 6 and 11 */
     UBYTE taydome_events_a;           /* +$124: area 11 Taydome's keep bit flags (giants' greeting, tapestries, library) */
     UBYTE taydome_events_b;           /* +$125: area 11 bit flags (feasting giants, training hall, barracks, Ruoln's talk) */
@@ -345,24 +383,22 @@ struct GameVars {
     UBYTE taydome_guard_freed;        /* +$128: area 11: set to 1 when the chained guard is freed; he joins a later fight */
     UBYTE taydome_notes_bits;         /* +$129: area 11 bit flags for the fading notes and dead guard scenes */
     UBYTE taydome_wander_count;       /* +$12A: area 11: counts wandering encounters before Kimarr's defeat */
-    UBYTE unk_12b;                      /* +$12B..+$12B: not known yet */
+    UBYTE unused_12b;                 /* +$12B: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE taydome_note_index;         /* +$12C: area 11: index of the next scribbled note found (ON GOSUB, up to 8) */
     UBYTE followed_quil;              /* +$12D: area 11: set to 1 when the party follows Quil */
-    UBYTE unk_12e, unk_12f, unk_130, unk_131; /* +$12E..+$131: not known yet */
+    UBYTE unused_12e[4];              /* +$12E: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE dragon_cave_events_a;       /* +$132: area 17 bit flags (tunnel cave-in, ring thrown, magic breeze, fire giant mage) */
     UBYTE dragon_cave_events_b;       /* +$133: area 17 bit flags (warning the dragons, assassins' table) */
     UBYTE assassin_guide_bits;        /* +$134: area 17 bits for the assassin escort; bit 1 also tested in area 6 */
     UBYTE hill_giant_plan_state;      /* +$135: area 17: 1/2 after talking to the hill giants about the fire giant mage, 3 once their cave-in is sprung */
-    UBYTE unk_136, unk_137, unk_138, unk_139, unk_13a, unk_13b, unk_13c, unk_13d; /* +$136..+$13D: not known yet */
-    UBYTE unk_13e, unk_13f, unk_140;      /* +$13E..+$140: not known yet */
+    UBYTE unused_136[11];             /* +$136: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE modthryth_defeated;         /* +$141: area 18: set to 255 after the fight with Modthryth's dracoliches, changes the aerie events */
     UBYTE aerie_events_a;             /* +$142: area 18 dragon aerie bit flags (first battle, scroll, Modthryth's spell) */
     UBYTE aerie_wander_count;         /* +$143: area 18: counts wandering encounters, ON GOTO picks the next */
     UBYTE aerie_keys_found;           /* +$144: area 18 bits for the four keys (silver, blue steel, large, copper); 255 opens the four locks */
     UBYTE aerie_events_b;             /* +$145: area 18 bit flags for the Modthryth pursuit scenes */
     UBYTE aerie_events_c;             /* +$146: area 18 bit flags (dragons' quarrel, homage, amphora) */
-    UBYTE unk_147, unk_148, unk_149, unk_14a, unk_14b, unk_14c, unk_14d, unk_14e; /* +$147..+$14E: not known yet */
-    UBYTE unk_14f;                      /* +$14F..+$14F: not known yet */
+    UBYTE unused_147[9];              /* +$147: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE thorne_lair_events_a;       /* +$150: area 19 bit flags (arrival, captives, tremor, horn of doom) */
     UBYTE thorne_lair_doors;          /* +$151: area 19 bits for the secret doors / Raizel's pit trap */
     UBYTE thorne_defeated;            /* +$152: set to 255 in area 19 after Thorne is beaten; tested in areas 6, 7, 12, 36 */
@@ -370,7 +406,7 @@ struct GameVars {
     UBYTE thorne_lair_events_b;       /* +$154: area 19 bit flags (Raizel's loot, dragons' hall, ki-rin spirit) */
     UBYTE raizel_left_with_prisoners; /* +$155: area 19: set to 255 when Raizel leaves with the freed prisoners */
     UBYTE thorne_lair_events_c;       /* +$156: area 19 bit flags (rotting corpse, old man's gift) */
-    UBYTE unk_157, unk_158, unk_159, unk_15a, unk_15b, unk_15c, unk_15d, unk_15e; /* +$157..+$15E: not known yet */
+    UBYTE unused_157[8];              /* +$157: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE patrol_encounter_chance;    /* +$15F: areas 20/28: random patrol chance, raised by 10/5 each time no patrol shows */
     UBYTE zk_dungeon_flags;           /* +$160: area 28 Zhentil Keep dungeon bit flags (examination room, escorts) */
     UBYTE gelt_released;              /* +$161: set to 1 when the gelt is destroyed (area 28) or freed (area 29); area 28 skips its scene */
@@ -384,21 +420,22 @@ struct GameVars {
     UBYTE zk_shaft_y;                 /* +$169: area 28: y of the wagon shaft where forces gathered */
     UBYTE zk_shaft_visits;            /* +$16A: area 28: counts visits to the wagon shaft, used as random range */
     UBYTE zk_patrol_index;            /* +$16B: area 28: patrol table index, wraps after 3 */
-    UBYTE unk_16c, unk_16d;              /* +$16C..+$16D: not known yet */
+    UBYTE conjurer_alerted;           /* +$16C: area 28: the conjuring master has been disturbed */
+    UBYTE red_tower_saved_sky;        /* +$16D: area 42: copy of alt_day_sky, saved on entering and restored on changing level */
     UBYTE myth_drannor_sights_seen;   /* +$16E: area 6 bits: Myth Drannor ruins scene and Red Tower ambush seen */
-    UBYTE unk_16f;                      /* +$16F..+$16F: not known yet */
+    UBYTE red_tower_counter_a;        /* +$16F: area 42: counter of a repeated action, checked against 4 */
     UBYTE red_tower_encounter_chance; /* +$170: area 42: random encounter chance, starts at 20 and grows by 10 */
-    UBYTE unk_171;                      /* +$171..+$171: not known yet */
+    UBYTE red_tower_alert_limit;      /* +$171: area 42: alert level at which reinforcements arrive (compared with red_tower_alert) */
     UBYTE red_tower_events_a;         /* +$172: area 42 bit flags (garden arrival, guard line, 14 warriors) */
     UBYTE red_tower_events_b;         /* +$173: area 42 bit flags (killer trees, brutes, cultists, dead hero) */
-    UBYTE unk_174;                      /* +$174..+$174: not known yet */
+    UBYTE red_tower_counter_b;        /* +$174: area 42: counter of a repeated action, checked against 4 */
     UBYTE hand_mosaic_visits;         /* +$175: area 48: counts visits to the palm of the hand mosaic */
-    UBYTE unk_176;                      /* +$176..+$176: not known yet */
+    UBYTE red_tower_guard_line_y;     /* +$176: area 42: y of the square where the guards formed their line */
     UBYTE red_tower_sanctum_state;    /* +$177: area 42: 1 after the enthralling scene, 2 after opening the coffins */
-    UBYTE unk_178;                      /* +$178..+$178: not known yet */
+    UBYTE red_tower_alert;            /* +$178: area 42: alarm level of the tower garrison */
     UBYTE red_tower_wizards_fought;   /* +$179: area 42: set to 1 once the wizard battle has happened */
     UBYTE red_tower_level;            /* +$17A: area 42: current tower level (sets position from tables, printed on arrival) */
-    UBYTE unk_17b, unk_17c;              /* +$17B..+$17C: not known yet */
+    UBYTE unused_17b[2];              /* +$17B: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE tyr_temple_events_a;        /* +$17D: area 30 Temple of Tyr bit flags (meeting room, altar stain, braziers lit) */
     UBYTE tyr_temple_events_b;        /* +$17E: area 30 bit flags (warded paint, vampire's office, bells) */
     UBYTE tyr_temple_events_c;        /* +$17F: areas 30/34 bit flags (Tyr's blessing, ritual at the altar) */
@@ -409,11 +446,11 @@ struct GameVars {
     UBYTE tyr_library_searched;       /* +$184: area 30: set to 1 after the ruined library is searched */
     UBYTE tyr_judgment_felt;          /* +$185: area 34: set to 1 after the presence judges the party */
     UBYTE tyr_bells_rung;             /* +$186: area 30: counts how many times the bells were rung */
-    UBYTE unk_187;                      /* +$187..+$187: not known yet */
+    UBYTE unused_187;                 /* +$187: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE tyr_brazier_index;          /* +$188: area 30: next brazier to light (ON GOSUB) */
-    UBYTE unk_189;                      /* +$189..+$189: not known yet */
+    UBYTE unused_189;                 /* +$189: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE priam_armory_found;         /* +$18A: set to 1 in area 34 when the armory is found; tested by the mission list in area 12 */
-    UBYTE unk_18b;                      /* +$18B..+$18B: not known yet */
+    UBYTE unused_18b;                 /* +$18B: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE drow_caves_events_a;        /* +$18C: area 20 bit flags (coach, sharp-eyed drow, ladder ambush) */
     UBYTE drow_patrols_cleared;       /* +$18D: area 20: bit per patrol type beaten; 255 stops the patrols */
     UBYTE patrol_table_index;         /* +$18E: areas 20/28: random patrol type index used for table lookups */
@@ -426,18 +463,18 @@ struct GameVars {
     UBYTE drow_caves_events_c;        /* +$196: area 20 bit flags (door burst, meeting Traned, captives) */
     UBYTE traned_char_index;          /* +$197: areas 20/26: party slot of Traned (LOAD PIECES 'TRANED'), 255 if absent */
     UBYTE coach_wrecked;              /* +$198: set to 1 in areas 20/26 when the coach crashes or bolts */
-    UBYTE unk_199, unk_19a;              /* +$199..+$19A: not known yet */
+    UBYTE unused_199[2];              /* +$199: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE arcam_caves_events;         /* +$19B: area 21 bit flags (Arcam flees, prisoner escape, envoy, bag) */
     UBYTE arcam_tunnel_exit_known;    /* +$19C: set to 255 by area 21 on going up; area 6 then shows the tunnel underground */
     UBYTE arcam_stairs_exit_known;    /* +$19D: set to 255 by area 21 on going up; area 6 then shows the stairs into the earth */
     UBYTE council_missions_done;      /* +$19E: bits: 1 Sasha freed (area 11), 2 Priam (area 30), 4 Vala (area 22); listed in area 27 */
     UBYTE arcam_alert_state;          /* +$19F: area 21: 0/1/2 state of Arcam's guards, copied to surprised_sides */
-    UBYTE unk_1a0;                      /* +$1A0..+$1A0: not known yet */
+    UBYTE council_missions_seen;      /* +$1A0: area 21: value of council_missions_done at the last visit */
     UBYTE arcam_encounter_chance;     /* +$1A1: area 21: wandering encounter chance, starts at 25 and grows by 10 */
     UBYTE wilderness_terrain;         /* +$1A2: terrain kind of the wilderness combat map (GenerateWildernessMap) */
     UBYTE arcam_merc_teams;           /* +$1A3: area 21: number of Arcam's mercenary teams left */
     UBYTE arcam_caves_flags;          /* +$1A4: area 21 bit flags (skulking beholder, chant); 255 ends the wandering events */
-    UBYTE unk_1a5;                      /* +$1A5..+$1A5: not known yet */
+    UBYTE arcam_cell_flags;           /* +$1A5: area 21: bits of the prison cells already visited */
     UBYTE arcam_squads_cleared;       /* +$1A6: area 21: bit per encounter group beaten; 255 stops them */
     UBYTE arcam_chancellor_state;     /* +$1A7: area 21: 1 after Arcam's mercenaries muster, 2 when the chancellor covers his retreat */
     UBYTE arcam_contract_state;       /* +$1A8: 1 when the party accepts the job in area 27; 2 after Thorne (19), Manshoon (29) or area 49 victory; area 21 resets */
@@ -448,15 +485,14 @@ struct GameVars {
     UBYTE vaasa_cave_events_b;        /* +$1AD: area 22 bit flags (worldstone, gnarled staff, crucible); 15 = done */
     UBYTE vaasa_cave_events_c;        /* +$1AE: area 22 bit flags (rock taken, Vala's charge, tyrant's flame) */
     UBYTE vaasa_cave_events_d;        /* +$1AF: area 22 bit flags (hill giants, rock monsters, Vaasan breach) */
-    UBYTE unk_1b0, unk_1b1, unk_1b2, unk_1b3, unk_1b4, unk_1b5, unk_1b6, unk_1b7; /* +$1B0..+$1B7: not known yet */
-    UBYTE unk_1b8;                      /* +$1B8..+$1B8: not known yet */
+    UBYTE unused_1b0[9];              /* +$1B0: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE gothmenes_phlan_events_a;   /* +$1B9: area 36 bit flags (Sasha pulled through the door, horn of doom, monument, park) */
     UBYTE gothmenes_phlan_events_b;   /* +$1BA: area 36 bit flags (mausoleum guards, plaza screams, gown, Cadorna) */
     UBYTE iron_wall_opened;           /* +$1BB: area 36: set to 255 when the horn's final note breaks the iron wall */
     UBYTE sasha_events;               /* +$1BC: area 36 bits for Sasha's scenes; area 12 tests whether she has returned */
     UBYTE cadorna_wedding_stopped;    /* +$1BD: area 36: set to 255 once the wedding ceremony is broken up */
-    UBYTE unk_1be, unk_1bf, unk_1c0, unk_1c1, unk_1c2, unk_1c3, unk_1c4, unk_1c5; /* +$1BE..+$1C5: not known yet */
-    UBYTE unk_1c6, unk_1c7, unk_1c8;      /* +$1C6..+$1C8: not known yet */
+    UBYTE unused_1be[10];             /* +$1BE: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
+    UBYTE unk_1c8;                      /* +$1C8..+$1C8: not known yet */
     UBYTE gothmenes_shelves_seen;     /* +$1C9: area 46: bit per library shelf examined */
     UBYTE gothmenes_books_burned;     /* +$1CA: area 46: bits for Gothmenes' favorite book collections */
     UBYTE gothmenes_displays_seen;    /* +$1CB: area 45: bit per treasure display examined */
@@ -476,8 +512,7 @@ struct GameVars {
     UBYTE myth_drannor_events_b;      /* +$1D9: area 38 bit flags (knights, rakshasa illusion) */
     UBYTE md_stuck_door_opened;       /* +$1DA: area 38: set to 1 once the stuck door opens */
     UBYTE nacacia_events;             /* +$1DB: area 38 bits for Nacacia's scenes */
-    UBYTE unk_1dc, unk_1dd, unk_1de, unk_1df, unk_1e0, unk_1e1, unk_1e2, unk_1e3; /* +$1DC..+$1E3: not known yet */
-    UBYTE unk_1e4, unk_1e5;              /* +$1E4..+$1E5: not known yet */
+    UBYTE unused_1dc[10];             /* +$1DC: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE kalistes_land_zone;         /* +$1E6: area 50: zone code from the map lookup, like overland_zone */
     UBYTE kalistes_land_steps;        /* +$1E7: area 50: step counter (event every 4 steps) */
     UBYTE kalistes_land_site;         /* +$1E8: area 50 site index (ON GOSUB); area 53 uses it to pick the arrival point */
@@ -490,9 +525,11 @@ struct GameVars {
     UBYTE spider_realm_score_4;       /* +$1EF: area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) */
     UBYTE spider_realm_score_5;       /* +$1F0: area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) */
     UBYTE spider_realm_score_6;       /* +$1F1: area 53: one of seven event counters (raised as events happen there, set to 6 once above 5) */
-    UBYTE unk_1f2, unk_1f3, unk_1f4;      /* +$1F2..+$1F4: not known yet */
+    UBYTE unused_1f2;                 /* +$1F2: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
+    UBYTE unk_1f3;                      /* +$1F3..+$1F3: not known yet */
+    UBYTE unused_1f4;                 /* +$1F4: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE testing_ground_state;       /* +$1F5: area 51: 1/2 while in the testing ground, 0 after it is done */
-    UBYTE unk_1f6;                      /* +$1F6..+$1F6: not known yet */
+    UBYTE unused_1f6;                 /* +$1F6: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE has_safe_passage_ward;      /* +$1F7: set to 1 in area 51 when the party takes the ward; Kalistes' pets ignore the party in area 50; area 55 clears it */
     UBYTE testing_barracks_cleared;   /* +$1F8: area 51: bits for the barracks rooms cleared */
     UBYTE testing_ground_events;      /* +$1F9: area 51 bit flags (pens, Balia's room) */
@@ -502,7 +539,7 @@ struct GameVars {
     UBYTE daris_ward_events;          /* +$1FD: area 51 bits for chasing Daris and the ward of safe passage */
     UBYTE kalistes_basin_alarm;       /* +$1FE: area 51: set to 1 when the basin alarm reveals Kalistes; tested in area 52 */
     UBYTE spider_amulets_taken;       /* +$1FF: area 51: set to 1 when the amulets are taken; spiders spare the party in areas 51/52 */
-    UBYTE unk_200, unk_201, unk_202;      /* +$200..+$202: not known yet */
+    UBYTE unused_200[3];              /* +$200: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE testing_ground_resume_event;/* +$203: event index saved by area 51 (testing ground) before handing off to area 56; both dispatch on it with ON GOTO on return */
     UBYTE parlor_flags_a;             /* +$204: bitmask of one-time events in Kalistes' parlor (area 52): chute, guard room, kitchen trap door, descent */
     UBYTE parlor_flags_b;             /* +$205: bitmask of one-time events in area 52 (teleporter, door, food, scrying mirror, throne); bit 8 also set in area 54 at the feast */
@@ -513,18 +550,22 @@ struct GameVars {
     UBYTE parlor_flags_c;             /* +$20A: bitmask of one-time events in area 52 (slave's entrance greeting, mirror, late worker) */
     UBYTE parlor_flags_d;             /* +$20B: bitmask of area 52 events: female/male slave pens visited, bound slaves, pets room, Kalistes attack */
     UBYTE parlor_flags_e;             /* +$20C: bitmask of area 52 events: throne room viewed and infernal machine room cleared */
-    UBYTE unk_20d, unk_20e, unk_20f, unk_210, unk_211; /* +$20D..+$211: not known yet */
+    UBYTE unused_20d;                 /* +$20D: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
+    UBYTE slaves_freed_count;         /* +$20E: area 52: counter of the freed slaves, up to 7 */
+    UBYTE trap_door_open;             /* +$20F: area 52: the trap door has been opened */
+    UBYTE unk_210;                      /* +$210..+$210: not known yet */
+    UBYTE parlor_event_index;         /* +$211: area 52: next event of the parlor sequence, up to 7 */
     UBYTE parlor_resume_event;        /* +$212: event index saved by area 52 (Kalistes' parlor) before jumping to area 54; ON GOTO dispatch on return in both */
     UBYTE web_plain_visited;          /* +$213: set on first arrival in area 53 (landscape of spiderwebs); later entries skip the arrival scene */
     UBYTE assassin_deal_accepted;     /* +$214: set in area 55 when the party agrees to go with the man hired by Daris to the testing grounds; tested in areas 51 and 53 */
     UBYTE dennia_help_agreed;         /* +$215: set in area 55 when the party agrees to help Dennia rescue her son Hern; tested in areas 51 and 53 */
-    UBYTE unk_216;                      /* +$216..+$216: not known yet */
+    UBYTE kalistes_eyes_present;      /* +$216: area 53: Kalistes' watcher is present */
     UBYTE locaste_devoured;           /* +$217: set in area 55 when Locaste is devoured by spiders at the parlor wall */
-    UBYTE unk_218;                      /* +$218..+$218: not known yet */
+    UBYTE unused_218;                 /* +$218: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE drow_slave_ally;            /* +$219: 1 when the party accepts the drow slave's offer to sneak them in (area 53), 2 once he has helped inside (areas 52, 54); tested at parlor entry */
     UBYTE web_plain_resume_event;     /* +$21A: event index saved by area 53 before handing off to area 55; both dispatch on it with ON GOTO */
     UBYTE parlor_wall_entered;        /* +$21B: cleared on entering area 55, set when the party reaches/enters Kalistes' parlor wall; area 53 then sends the party to the parlor */
-    UBYTE unk_21c;                      /* +$21C..+$21C: not known yet */
+    UBYTE unused_21c;                 /* +$21C: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE web_plain_flags_a;          /* +$21D: bitmask of one-time events in areas 53/55 (Eyes of Kalistes, drider, patrols, Locaste at the wall) */
     UBYTE web_plain_flags_b;          /* +$21E: bitmask of one-time events in area 53 (cocoons, funnel web dagger, guardshack, weapons cache) */
     UBYTE web_plain_flags_c;          /* +$21F: bitmask of one-time events in area 53 (cocoons, drow guards, elfin chain, fresh dirt, treasures) */
@@ -534,13 +575,14 @@ struct GameVars {
     UBYTE moander_encounter_steps;    /* +$223: area 31 step counter between random encounter checks, reset after an encounter */
     UBYTE moander_entrance_site;      /* +$224: area 31 sets the index of the entrance site entered on Moander's body; areas 32/33 dispatch on it, area 7 resets it */
     UBYTE moander_sites_done;         /* +$225: area 31 bitmask masking entrance sites already used (e.g. bit 64 after the woman's scream) */
-    UBYTE unk_226;                      /* +$226..+$226: not known yet */
+    UBYTE unused_226;                 /* +$226: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE moander_special_loot_given; /* +$227: area 31: set the first time a special treasure is handed out, later ones are random */
-    UBYTE unk_228, unk_229, unk_22a, unk_22b, unk_22c; /* +$228..+$22C: not known yet */
+    UBYTE unused_228[5];              /* +$228: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE subarea_event_id;           /* +$22D: event id passed between an area and its companion program (areas 20/26, 21/27, 28/29, 39, 42/48/49): ON GOSUB/GOTO dispatch on it */
     UBYTE area_vars_copy_index;       /* +$22E: loop index used to copy the 51 area variables to/from the V385 table when switching programs */
     UBYTE area_vars_copy_value;       /* +$22F: value temporary of the V385 area variable copy loop */
-    UBYTE unk_230, unk_231;              /* +$230..+$231: not known yet */
+    UBYTE unk_230;                      /* +$230..+$230: not known yet */
+    UBYTE unused_231;                 /* +$231: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE moander_body_flags_a;       /* +$232: bitmask of one-time events inside Moander (area 32): brain, mage, young man, Aeghwaet, captives */
     UBYTE elemental_pits_won;         /* +$233: area 32 count of elemental excavation fights won, indexes the monster tables */
     UBYTE moander_body_flags_b;       /* +$234: bitmask of area 32 events (woman freed, altar, belongings, priestess, amphora taken); bit 64 tested in area 31 */
@@ -549,9 +591,10 @@ struct GameVars {
     UBYTE device_visions_seen;        /* +$237: area 32 count of visions seen by looking into the brain devices (max 3) */
     UBYTE moander_body_flags_c;       /* +$238: bitmask of area 32 events (dragged forward, sacrifice room, umber hulks, hermit) */
     UBYTE moander_pits_cleared;       /* +$239: area 32 bitmask of the elemental pits cleared; value 30 means all done and unlocks Aeghwaet */
-    UBYTE unk_23a;                      /* +$23A..+$23A: not known yet */
+    UBYTE unused_23a;                 /* +$23A: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE aeghwaet_vials_received;    /* +$23B: set in area 32 when Aeghwaet hands over his vials; tested before entering the heart */
-    UBYTE unk_23c, unk_23d;              /* +$23C..+$23D: not known yet */
+    UBYTE heart_entry_state;          /* +$23C: areas 32-33: 1 = need a potion to go on, 2 = the old man was killed */
+    UBYTE unused_23d;                 /* +$23D: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE tuning_fork_received;       /* +$23E: set in area 33 when the Watcher gives the tuning fork */
     UBYTE moander_body_flags_d;       /* +$23F: bitmask of area 32 events (amphora cast into the throat, potion on wall, old man killed) */
     UBYTE heart_resume_event;         /* +$240: event index saved by area 33 (Moander's heart) before jumping to area 35; ON GOTO dispatch in both */
@@ -560,7 +603,8 @@ struct GameVars {
     UBYTE heart_beat_rate;            /* +$243: area 33 heartbeat value (60 at entry), copied into the area timer V0A0/V0A1 */
     UBYTE unk_244;                      /* +$244..+$244: not known yet */
     UBYTE talisman_of_bane_found;     /* +$245: set in area 33 when the Talisman of Bane is picked up; tested in areas 7, 12, 23, 52 */
-    UBYTE unk_246, unk_247, unk_248, unk_249; /* +$246..+$249: not known yet */
+    UBYTE muscle_tissue_entered;      /* +$246: area 33: the party has entered the muscle tissue */
+    UBYTE unused_247[3];              /* +$247: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE heart_flags_a;              /* +$24A: bitmask of one-time events in area 33 (muscle tissue, cache, vial, potions) */
     UBYTE heart_flags_b;              /* +$24B: bitmask of events in areas 33/35 (organisms, weapons, mouth creature in pouch) */
     UBYTE heart_flags_c;              /* +$24C: bitmask of events in areas 33/35 (Talisman sense, potions, Tanetal agents, fake Tanetal) */
@@ -569,85 +613,52 @@ struct GameVars {
     UBYTE transform_temple_flags_a;   /* +$24F: bitmask of one-time events in area 39 (clerics' leftovers, Vessel of Moander, Temple of Transformation, statues) */
     UBYTE marcus_shal_state;          /* +$250: area 49: 255 after Marcus is beaten, 1 once Shal and Petra are reunited; tested in areas 5, 6, 12, 27, 38, 39, 47 */
     UBYTE transform_temple_flags_b;   /* +$251: bitmask of fights/events in area 39 (vines, red wizards, Black Circle, diagram); bit 2 also in area 49 */
-    UBYTE unk_252, unk_253;              /* +$252..+$253: not known yet */
+    UBYTE unused_252[2];              /* +$252: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE crystal_search_countdown;   /* +$254: 1 when Elminster distracts Gothmenes (area 37), counted up in area 45 until he returns at 6; 255 once the crystal is taken; tested in 47 */
     UBYTE unk_255;                      /* +$255..+$255: not known yet */
     UBYTE crystal_ring_worn;          /* +$256: set in areas 37/45/46 when a character puts on the crystal ring; tested by the objects-of-power scenes */
     UBYTE pit_fiend_waves;            /* +$257: area 45 count of fiend waves from the pit (indexes the monsters, max 4); tested with the Tantalus clock in 45/46 */
     UBYTE unk_258;                      /* +$258..+$258: not known yet */
     UBYTE gothmenes_palace_flags;     /* +$259: bitmask of one-time events in area 46 (objects of power, beholders, ambush) */
-    UBYTE unk_25a, unk_25b, unk_25c, unk_25d; /* +$25A..+$25D: not known yet */
+    UBYTE unused_25a[2];              /* +$25A: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
+    UBYTE evil_command_choice;        /* +$25C: area 47: 1 or 2, selects the branch of an ON GOTO */
+    UBYTE unk_25d;                      /* +$25D..+$25D: not known yet */
     UBYTE silk_ally_state;            /* +$25E: Silk the drow: 1 joined the party (area 40), 2 left, 3 after the swanmay prison (area 43); tested in 40, 43, 53 */
-    UBYTE unk_25f;                      /* +$25F..+$25F: not known yet */
+    UBYTE unused_25f;                 /* +$25F: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE drow_city_flags_a;          /* +$260: bitmask of one-time events in areas 40/43 (temple, fountain, iron medallion, barracks, bridge, vials); tested in 28 */
     UBYTE drow_city_flags_b;          /* +$261: bitmask of one-time events in areas 40/43 (ceremony, pens, spiders, golem, letter, prison) */
     UBYTE drow_guards_beaten;         /* +$262: bitmask of drow guard groups defeated in areas 40/43 */
     UBYTE drow_chests_opened;         /* +$263: area 40 bitmask of chests whose lock was picked */
     UBYTE drow_alarm_level;           /* +$264: areas 40/43 count of patrols met; at 4 (2 in 43) the random encounter strength starts rising */
-    UBYTE unk_265, unk_266, unk_267, unk_268, unk_269, unk_26a, unk_26b, unk_26c; /* +$265..+$26C: not known yet */
+    UBYTE drow_ceremony_running;      /* +$265: area 40: the drow temple ceremony is still in progress */
+    UBYTE unused_266[7];              /* +$266: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE drow_temple_flags_a;        /* +$26D: bitmask of one-time events in area 41 (dungeon items, vial theft, candidate at the altar) */
-    UBYTE unk_26e;                      /* +$26E..+$26E: not known yet */
+    UBYTE party_captured;             /* +$26E: area 41: the party has been captured and thrown in the cells */
     UBYTE priest_suspicious;          /* +$26F: set in area 44 when the priest's question is failed and guards are called; tested in area 41 */
     UBYTE traned_in_party;            /* +$270: 1 when Traned joins (areas 41/44), 0 when he dies; tested for his dialogue */
-    UBYTE unk_271;                      /* +$271..+$271: not known yet */
+    UBYTE unused_271;                 /* +$271: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE slave_groups_freed;         /* +$272: bitmask of slave groups rescued in areas 41/44 */
-    UBYTE unk_273;                      /* +$273..+$273: not known yet */
+    UBYTE unused_273;                 /* +$273: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE vial_stolen;                /* +$274: set in area 41 when the vial is stolen from the attendant; tested when freeing the slaves */
     UBYTE slaves_rescue_started;      /* +$275: set in areas 41/44 when the party starts freeing slaves; tested when calling them out */
     UBYTE drow_temple_flags_b;        /* +$276: bitmask of events in areas 41/44 (attendant alarm, map, oracle visits, slave advice) */
     UBYTE oracle_visited;             /* +$277: set in area 41 on the first visit to the oracle; later visits get other replies */
     UBYTE night_spawn_portals_closed; /* +$278: set in area 41 when the statue's hands are smashed and the portals go dark; then the portal to Kalistes' realm opens */
-    UBYTE unk_279;                      /* +$279..+$279: not known yet */
+    UBYTE proclamation_heard;         /* +$279: area 44: the steward's proclamation has been read */
     UBYTE drow_temple_flags_c;        /* +$27A: bitmask of events in areas 41/44 (tingle trap, slave thanks, map, assassin answer) */
     UBYTE drow_temple_resume_event;   /* +$27B: event index saved by area 41 before jumping to area 44; ON GOTO dispatch in both */
     UBYTE phlan_reunion_count;        /* +$27C: count of old-friend meetings on the peaceful Phlan streets (area 13, max 5); area 12 dispatches on it */
-    UBYTE unk_27d, unk_27e, unk_27f, unk_280, unk_281, unk_282, unk_283, unk_284; /* +$27D..+$284: not known yet */
-    UBYTE unk_285, unk_286, unk_287, unk_288, unk_289, unk_28a, unk_28b, unk_28c; /* +$285..+$28C: not known yet */
-    UBYTE unk_28d, unk_28e, unk_28f, unk_290, unk_291, unk_292, unk_293, unk_294; /* +$28D..+$294: not known yet */
-    UBYTE unk_295, unk_296, unk_297, unk_298, unk_299, unk_29a, unk_29b, unk_29c; /* +$295..+$29C: not known yet */
-    UBYTE unk_29d, unk_29e, unk_29f, unk_2a0, unk_2a1, unk_2a2, unk_2a3, unk_2a4; /* +$29D..+$2A4: not known yet */
-    UBYTE unk_2a5, unk_2a6, unk_2a7, unk_2a8, unk_2a9, unk_2aa, unk_2ab, unk_2ac; /* +$2A5..+$2AC: not known yet */
-    UBYTE unk_2ad, unk_2ae, unk_2af, unk_2b0, unk_2b1, unk_2b2, unk_2b3, unk_2b4; /* +$2AD..+$2B4: not known yet */
-    UBYTE unk_2b5, unk_2b6, unk_2b7, unk_2b8, unk_2b9, unk_2ba, unk_2bb, unk_2bc; /* +$2B5..+$2BC: not known yet */
-    UBYTE unk_2bd, unk_2be, unk_2bf, unk_2c0, unk_2c1, unk_2c2, unk_2c3, unk_2c4; /* +$2BD..+$2C4: not known yet */
-    UBYTE unk_2c5, unk_2c6, unk_2c7, unk_2c8, unk_2c9, unk_2ca, unk_2cb, unk_2cc; /* +$2C5..+$2CC: not known yet */
-    UBYTE unk_2cd, unk_2ce, unk_2cf, unk_2d0, unk_2d1, unk_2d2, unk_2d3, unk_2d4; /* +$2CD..+$2D4: not known yet */
-    UBYTE unk_2d5, unk_2d6, unk_2d7, unk_2d8, unk_2d9, unk_2da, unk_2db, unk_2dc; /* +$2D5..+$2DC: not known yet */
-    UBYTE unk_2dd, unk_2de, unk_2df, unk_2e0, unk_2e1, unk_2e2, unk_2e3, unk_2e4; /* +$2DD..+$2E4: not known yet */
-    UBYTE unk_2e5;                      /* +$2E5..+$2E5: not known yet */
+    UBYTE unused_27d[104];            /* +$27D: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
+    UBYTE debug_menu_flag;            /* +$2E5: area 1 (test area): set and cleared by the test menu */
     UBYTE jumper_menu_choice;         /* +$2E6: debug JUMPER (area 1): last chosen action (jump, train, go to ECL), dispatched by ON GOTO */
-    UBYTE unk_2e7, unk_2e8, unk_2e9, unk_2ea, unk_2eb, unk_2ec, unk_2ed; /* +$2E7..+$2ED: not known yet */
+    UBYTE unused_2e7[7];              /* +$2E7: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE bane_crystal_destroyed;     /* +$2EE: set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15) */
-    UBYTE unk_2ef, unk_2f0, unk_2f1, unk_2f2, unk_2f3, unk_2f4, unk_2f5, unk_2f6; /* +$2EF..+$2F6: not known yet */
-    UBYTE unk_2f7, unk_2f8, unk_2f9, unk_2fa, unk_2fb, unk_2fc, unk_2fd, unk_2fe; /* +$2F7..+$2FE: not known yet */
-    UBYTE unk_2ff, unk_300, unk_301, unk_302, unk_303, unk_304, unk_305, unk_306; /* +$2FF..+$306: not known yet */
-    UBYTE unk_307, unk_308, unk_309, unk_30a, unk_30b, unk_30c, unk_30d, unk_30e; /* +$307..+$30E: not known yet */
-    UBYTE unk_30f, unk_310, unk_311, unk_312, unk_313, unk_314, unk_315, unk_316; /* +$30F..+$316: not known yet */
-    UBYTE unk_317, unk_318, unk_319, unk_31a, unk_31b, unk_31c, unk_31d, unk_31e; /* +$317..+$31E: not known yet */
-    UBYTE unk_31f, unk_320, unk_321, unk_322, unk_323, unk_324, unk_325, unk_326; /* +$31F..+$326: not known yet */
-    UBYTE unk_327, unk_328, unk_329, unk_32a, unk_32b, unk_32c, unk_32d, unk_32e; /* +$327..+$32E: not known yet */
-    UBYTE unk_32f, unk_330, unk_331, unk_332, unk_333, unk_334, unk_335, unk_336; /* +$32F..+$336: not known yet */
-    UBYTE unk_337, unk_338, unk_339, unk_33a, unk_33b, unk_33c, unk_33d, unk_33e; /* +$337..+$33E: not known yet */
-    UBYTE unk_33f, unk_340, unk_341, unk_342, unk_343, unk_344, unk_345, unk_346; /* +$33F..+$346: not known yet */
-    UBYTE unk_347, unk_348, unk_349, unk_34a, unk_34b, unk_34c, unk_34d, unk_34e; /* +$347..+$34E: not known yet */
-    UBYTE unk_34f, unk_350, unk_351, unk_352, unk_353, unk_354, unk_355, unk_356; /* +$34F..+$356: not known yet */
-    UBYTE unk_357, unk_358, unk_359, unk_35a, unk_35b, unk_35c, unk_35d, unk_35e; /* +$357..+$35E: not known yet */
-    UBYTE unk_35f, unk_360, unk_361, unk_362, unk_363, unk_364, unk_365, unk_366; /* +$35F..+$366: not known yet */
-    UBYTE unk_367, unk_368, unk_369, unk_36a, unk_36b, unk_36c, unk_36d, unk_36e; /* +$367..+$36E: not known yet */
-    UBYTE unk_36f, unk_370, unk_371, unk_372, unk_373, unk_374, unk_375, unk_376; /* +$36F..+$376: not known yet */
-    UBYTE unk_377, unk_378, unk_379, unk_37a, unk_37b, unk_37c, unk_37d, unk_37e; /* +$377..+$37E: not known yet */
-    UBYTE unk_37f, unk_380, unk_381, unk_382, unk_383, unk_384; /* +$37F..+$384: not known yet */
+    UBYTE unk_2ef;                      /* +$2EF..+$2EF: not known yet */
+    UBYTE unused_2f0[149];            /* +$2F0: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE saved_area_vars[51];        /* +$385: 51-byte table where an area saves V097.. before switching to its companion program and restores them after (areas 20-29, 39, 42, 45, 48, 49) */
-    UBYTE unk_3b8, unk_3b9, unk_3ba, unk_3bb, unk_3bc, unk_3bd, unk_3be, unk_3bf; /* +$3B8..+$3BF: not known yet */
-    UBYTE unk_3c0, unk_3c1, unk_3c2, unk_3c3, unk_3c4, unk_3c5, unk_3c6, unk_3c7; /* +$3C0..+$3C7: not known yet */
-    UBYTE unk_3c8, unk_3c9, unk_3ca, unk_3cb, unk_3cc, unk_3cd, unk_3ce, unk_3cf; /* +$3C8..+$3CF: not known yet */
-    UBYTE unk_3d0, unk_3d1, unk_3d2, unk_3d3, unk_3d4, unk_3d5, unk_3d6, unk_3d7; /* +$3D0..+$3D7: not known yet */
-    UBYTE unk_3d8, unk_3d9, unk_3da, unk_3db, unk_3dc, unk_3dd, unk_3de, unk_3df; /* +$3D8..+$3DF: not known yet */
-    UBYTE unk_3e0, unk_3e1, unk_3e2, unk_3e3, unk_3e4, unk_3e5, unk_3e6, unk_3e7; /* +$3E0..+$3E7: not known yet */
-    UBYTE unk_3e8;                      /* +$3E8..+$3E8: not known yet */
+    UBYTE unused_3b8[49];             /* +$3B8: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE saved_area_vars_short[16];  /* +$3E9: 16-byte table holding V098.. across the area pairs 33/35, 41/44, 51/56, 52/54, 53/55 */
-    UBYTE unk_3f9, unk_3fa, unk_3fb, unk_3fc, unk_3fd, unk_3fe, unk_3ff, unk_400; /* +$3F9..+$400: not known yet */
-    UBYTE unk_401;                      /* +$401..+$401: not known yet */
+    UBYTE unused_3f9[9];              /* +$3F9: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
 };
 
 /* User interface gadget (GadgetTable, $20 bytes each): the handler of its class receives the messages (1 draw, 2 click, ...). ($20 bytes) */

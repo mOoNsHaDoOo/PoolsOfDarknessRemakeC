@@ -34,7 +34,7 @@ void SetGameTime(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   bVar1 = LowByte(p7);
   GameVars->years = bVar1;
   bVar1 = HighByte(p7);
-  GameVars->unk_00c = bVar1;
+  GameVars->years_high = bVar1;
   return;
 }
 

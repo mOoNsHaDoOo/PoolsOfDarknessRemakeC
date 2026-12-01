@@ -63,7 +63,7 @@ extern volatile UBYTE VaultSlot;
 void ResetGameState(void)
 
 {
-  SetMem(&GameVars->unk_001,0x400,0);
+  SetMem(&GameVars->monster_hit_bonus,0x400,0);
   GameVars->difficulty = 3;
   GameVars->dungeon_area = 1;
   GameVars->current_area = 0;

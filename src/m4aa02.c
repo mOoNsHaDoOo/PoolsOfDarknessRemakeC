@@ -175,7 +175,7 @@ void DrawSkyGround(void)
     SkyGroundFrame = 1;
     if ((GameVars->area_style == 0) || (GameVars->area_style == 4)) {
       if (GameVars->hours < 0xe) {
-        if (GameVars->unk_03b != 0) {
+        if (GameVars->alt_day_sky != 0) {
           SkyGroundFrame = 3;
         }
       }

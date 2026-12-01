@@ -179,7 +179,7 @@ void StartCombat(void)
   CloudList = 0;
   LastThrownItem = 0;
   ClearMem(0x76900,0x50);
-  GameVars->unk_036 = 0;
+  GameVars->attacked_friendly = 0;
   LoadCombatBackdrop();
   FlushKeyboard();
   InitCombatants();

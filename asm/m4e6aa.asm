@@ -13,7 +13,7 @@
 	xdef	_MessageAskYesNo
 	xdef	_FadePalette
 	xdef	_CallMusicHook
-	xdef	_FUN_4f07e
+	xdef	_SongTimeToTicks
 	xdef	_NoteDuration
 	xdef	_LAB_4f19e
 	xref	_Beep
@@ -32,7 +32,7 @@
 	xref	_SetMusicEnabled
 	xref	_UpdateMusic
 	xref	_ReadMusicFile
-	xref	_FUN_544d4
+	xref	_GetAudioTimeBase
 	xref	_ALV_7086a
 	xref	_ALV_70870
 	xref	_ALV_70888
@@ -859,12 +859,12 @@ _LAB_4f07c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_4f07e (unreferenced)   [$4f07e]
+; _SongTimeToTicks (unreferenced)   [$4f07e]
 ; called from: _StartSongVoices
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_4f07e:
-	jsr	_FUN_544d4
+_SongTimeToTicks:
+	jsr	_GetAudioTimeBase
 	add.w	d0,d0
 	move.w	d0,d1
 	ext.l	d1

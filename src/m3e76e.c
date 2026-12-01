@@ -116,11 +116,11 @@ void EndCombat(void)
       ShowMessageAndWait(10,0,DAT_731ba);
     }
     DAT_75e24 = 1;
-    GameVars->unk_001 = 0;
-    GameVars->unk_02f = 0;
+    GameVars->monster_hit_bonus = 0;
+    GameVars->party_hit_bonus = 0;
     GameVars->party_movement_bonus = 0;
     GameVars->no_monster_loot = 0;
-    GameVars->unk_01d = 0;
+    GameVars->combat_nonlethal = 0;
     GameVars->no_combat_xp = 0;
     ClearLoadedMonsters();
   }

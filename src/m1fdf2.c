@@ -267,7 +267,7 @@ void EclStartArea(void)
   EclEntryStart = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   if (GameJustLoaded == '\0') {
     for (LoopCounter = '\0'; LoopCounter < '2'; LoopCounter++) {
-      GameVars->saved_area_vars[(LONG)(WORD)LoopCounter + -0x2ee] = 0;
+      GameVars->unused_03c[(LONG)(WORD)LoopCounter + 0x5b] = 0;
     }
   }
   return;

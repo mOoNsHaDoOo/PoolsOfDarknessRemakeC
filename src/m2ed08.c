@@ -101,13 +101,13 @@ void EclCombat(void)
   bVar3 = true;
   DAT_77433 = 1;
   if (MonstersLoaded == '\0') {
-    if (GameVars->unk_031 == 1) {
-      GameVars->unk_031 = 0;
+    if (GameVars->building_is_vault == 1) {
+      GameVars->building_is_vault = 0;
       VaultMenu();
     }
-    else if (GameVars->unk_014 == 1) {
+    else if (GameVars->building_is_temple == 1) {
       TempleMenu();
-      GameVars->unk_014 = 0;
+      GameVars->building_is_temple = 0;
       bVar3 = GameVars->dungeon_area != 0;
     }
     else {

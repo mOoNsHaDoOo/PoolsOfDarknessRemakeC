@@ -230,7 +230,7 @@ _FUN_5a93e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5aac2   [$5aac2]
-; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _FUN_4f07e, _FormatLongDigits, _GetTimeoutClock ...
+; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _SongTimeToTicks, _FormatLongDigits, _GetTimeoutClock ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5aac2:

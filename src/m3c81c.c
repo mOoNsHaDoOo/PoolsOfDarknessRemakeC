@@ -111,14 +111,14 @@ void DoMoveForward(void)
   
   DAT_75e29 = 0;
   if (GameMode == GM_OVERLAND) {
-    if (GameVars->unk_003 != 0xff) {
+    if (GameVars->skip_next_step != 0xff) {
       MoveOverland();
       ShowPositionLine();
     }
   }
   else if (GameMode == GM_EXPLORE) {
-    if (GameVars->unk_003 == 0xff) {
-      GameVars->unk_003 = 0;
+    if (GameVars->skip_next_step == 0xff) {
+      GameVars->skip_next_step = 0;
     }
     else {
       DAT_76ea2 = 1;
@@ -131,7 +131,7 @@ void DoMoveForward(void)
     }
   }
   else {
-    GameVars->unk_003 = 0;
+    GameVars->skip_next_step = 0;
   }
   UnloadPicFile();
   return;

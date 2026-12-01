@@ -10,7 +10,6 @@ extern volatile UBYTE DAT_762a1;
 extern volatile BYTE DAT_77900;
 extern volatile UBYTE DamageDiceCount;
 extern volatile UWORD EffectPool;
-extern volatile GameVars * GameVars;
 extern volatile BYTE HitRollValue;
 extern volatile UBYTE SaveRollValue;
 extern volatile UBYTE SaveSucceeded;
@@ -48,69 +47,6 @@ BYTE EclAttackHits(Player *p1,WORD p2)
     }
   }
   return bVar2;
-}
-
-/*
- * AttackRoll   [$22d80, original module m22cee]
- * called from: ApplySpellToTargets, ResolveAttack, SpellIrresistibleDance
- */
-BYTE AttackRoll(Player *p1,WORD p2,WORD p3,WORD p4)
-
-{
-  UBYTE bVar1;
-  UBYTE bVar2;
-  WORD sVar3;
-  UBYTE bVar4;
-  BYTE cVar5;
-  
-  bVar2 = false;
-  cVar5 = '\0';
-  RemoveInvisibility(p1);
-  sVar3 = RollDice(1,0x14);
-  HitRollValue = (BYTE)sVar3;
-  if (1 < HitRollValue) {
-    DAT_77900 = 0x10 < HitRollValue;
-    if (HitRollValue == 0x14) {
-      HitRollValue = 'd';
-    }
-    TriggerEvent(10,(UBYTE *)&p1);
-    TriggerEvent(0x10,(UBYTE *)&p2);
-    if (p1->combat_side == 0) {
-      bVar4 = GameVars->unk_02f;
-      bVar1 = GameVars->difficulty;
-      if (bVar1 < 6) {
-                    /* WARNING: Switch is manually overridden */
-        switch((UWORD)bVar1 + (UWORD)bVar1) {
-        case 2:
-          bVar4 += 2;
-          break;
-        case 4:
-          bVar4++;
-          break;
-        case 8:
-          bVar4--;
-          break;
-        case 10:
-          bVar4 -= 2;
-        }
-      }
-    }
-    else {
-      bVar4 = GameVars->unk_001;
-    }
-    if ((-1 < HitRollValue) &&
-       ((WORD)(p4 & 0xffU) <= (WORD)((WORD)(BYTE)bVar4 + (UWORD)p1->thac0 + (WORD)HitRollValue))) {
-      bVar2 = true;
-      cVar5 = 1;
-    }
-    if ((DAT_77900 == '\0') || (!bVar2)) {
-      DAT_77900 = 0;
-    }
-    else {
-      DAT_77900 = 1;
-    }
-  }
-  return cVar5;
 }
 
 /*

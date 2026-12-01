@@ -837,7 +837,7 @@
      "UBYTE",
      8,
      "thief_skill",
-     "thief skills (by position, as CoK +$E0; copied by ConvertImportCharacter)"
+     "thief skills: ECL character variables $53C-$543 (EclReadCharVar), as CoK +$E0"
     ],
     [
      147,
@@ -1162,11 +1162,32 @@
    "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. Use by the scripts (tools/ecldis.py on ECL.GLB): $001-$03F engine variables, $097-$0BE variables reused by every area with its own meaning, $0BF-$0C3 temporaries, $100-$2FF story state (flags set in one area and tested in a few others).",
    "fields": [
     [
+     0,
+     "UBYTE",
+     1,
+     "ecl_var0",
+     "base of the ECL variables: variable N is (&ecl_var0)[N] (EclReadVar/EclWriteVar); the byte before the saved block"
+    ],
+    [
+     1,
+     "BYTE",
+     1,
+     "monster_hit_bonus",
+     "to-hit bonus of the monsters (AttackRoll); the scripts raise it (10) before hard fights; EndCombat clears it"
+    ],
+    [
      2,
      "UBYTE",
      1,
      "no_magic",
      "non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI)"
+    ],
+    [
+     3,
+     "UBYTE",
+     1,
+     "skip_next_step",
+     "255 = the next forward step in exploration is swallowed (DoMoveForward resets it to 0); scripts set it after moving the party or changing area"
     ],
     [
      5,
@@ -1218,11 +1239,46 @@
      "clock: last unit (carry at 100: the party ages one year, CarryTimeUnits)"
     ],
     [
+     12,
+     "UBYTE",
+     1,
+     "years_high",
+     "clock: high byte of the year (SetGameTime)"
+    ],
+    [
+     13,
+     "UBYTE",
+     1,
+     "selected_character",
+     "index of a party member picked by a script (LOAD CHARACTER, GETTABLE index after a 'who does it' choice)"
+    ],
+    [
+     14,
+     "UBYTE",
+     1,
+     "area_entry_point",
+     "written before NEW ECL / setting the overland position: which entrance of the next area is used"
+    ],
+    [
      15,
      "UBYTE",
      1,
      "turn_undead_penalty",
      "subtracted from the cleric level in TurnUndead"
+    ],
+    [
+     16,
+     "UBYTE",
+     1,
+     "ecl_detects_magic",
+     "ECL variable $10: computed by EclReadVar (1 if a member has EF_DETECTING_MAGIC); the byte itself is not read"
+    ],
+    [
+     17,
+     "UBYTE",
+     1,
+     "ecl_facing",
+     "ECL variable $11: facing, read from/written to PartyFacing by EclReadVar/EclWriteVar (in 4 steps in a dungeon)"
     ],
     [
      18,
@@ -1237,6 +1293,13 @@
      1,
      "area_map_request",
      "area map to load (EclLoadFiles, LoadSavedGame -> LoadAreaMap)"
+    ],
+    [
+     20,
+     "UBYTE",
+     1,
+     "building_is_temple",
+     "1: the building menu opens the temple (TempleMenu); set by the scripts at temples"
     ],
     [
      21,
@@ -1295,6 +1358,13 @@
      "added to the movement of the party members in combat (ComputeMovement; minimum 1)"
     ],
     [
+     29,
+     "UBYTE",
+     1,
+     "combat_nonlethal",
+     "nonzero: losing the fight does not kill; dying characters are revived with 1 hp after combat (CheckCombatOutcome); cleared with the other combat modifiers"
+    ],
+    [
      30,
      "UBYTE",
      1,
@@ -1328,6 +1398,13 @@
      1,
      "dungeon_area",
      "1: dungeon area (3D view, facing in 4 steps for ECL var $11, dungeon combat backdrop)"
+    ],
+    [
+     35,
+     "UBYTE",
+     1,
+     "ecl_facing8",
+     "ECL variable $23: PartyFacing in 8 steps (computed by EclReadVar)"
     ],
     [
      36,
@@ -1372,6 +1449,13 @@
      "remainder of the last ECL DIVIDE (EclArithmetic)"
     ],
     [
+     42,
+     "UBYTE",
+     1,
+     "unused_02a",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      43,
      "UBYTE",
      1,
@@ -1386,11 +1470,74 @@
      "chance in % of an encounter at each check while resting"
     ],
     [
+     45,
+     "UBYTE",
+     1,
+     "ecl_square_flags",
+     "ECL variable $2D: flags of the party's square (computed, SquareFlagsHere)"
+    ],
+    [
      46,
      "UBYTE",
      1,
      "surprised_sides",
      "bit (combat_side + 1) set: that side is surprised, initiative -6"
+    ],
+    [
+     47,
+     "BYTE",
+     1,
+     "party_hit_bonus",
+     "to-hit bonus of the party, adjusted by difficulty (AttackRoll); the scripts set negative values; EndCombat clears it"
+    ],
+    [
+     48,
+     "UBYTE",
+     1,
+     "training_allowed",
+     "nonzero: training is available (training hall menu); 255 while a new character is created, scripts set 127"
+    ],
+    [
+     49,
+     "UBYTE",
+     1,
+     "building_is_vault",
+     "1: the building menu opens the vault (VaultMenu)"
+    ],
+    [
+     50,
+     "UBYTE",
+     1,
+     "ecl_wall_ahead",
+     "ECL variable $32: wall in front of the party (computed, WallAhead)"
+    ],
+    [
+     51,
+     "UBYTE",
+     1,
+     "combat_river",
+     "non zero: the wilderness combat map gets a river (PlaceWildStrip)"
+    ],
+    [
+     52,
+     "UBYTE",
+     1,
+     "ecl_party_x",
+     "ECL variable $34: PartyX (read and written through EclReadVar/EclWriteVar)"
+    ],
+    [
+     53,
+     "UBYTE",
+     1,
+     "ecl_party_y",
+     "ECL variable $35: PartyY (read and written through EclReadVar/EclWriteVar)"
+    ],
+    [
+     54,
+     "UBYTE",
+     1,
+     "attacked_friendly",
+     "set by ConfirmAttack when the party attacks non hostile creatures, cleared by StartCombat"
     ],
     [
      55,
@@ -1419,6 +1566,300 @@
      1,
      "area_style",
      "style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop"
+    ],
+    [
+     59,
+     "UBYTE",
+     1,
+     "alt_day_sky",
+     "nonzero: in daytime outdoor areas the sky/ground picture uses frame 3 instead of 1 (DrawSkyGround)"
+    ],
+    [
+     60,
+     "UBYTE",
+     91,
+     "unused_03c",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
+     151,
+     "UBYTE",
+     1,
+     "area_var_97",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     152,
+     "UBYTE",
+     1,
+     "area_var_98",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     153,
+     "UBYTE",
+     1,
+     "area_var_99",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     154,
+     "UBYTE",
+     1,
+     "area_var_9a",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     155,
+     "UBYTE",
+     1,
+     "area_var_9b",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     156,
+     "UBYTE",
+     1,
+     "area_var_9c",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     157,
+     "UBYTE",
+     1,
+     "area_var_9d",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     158,
+     "UBYTE",
+     1,
+     "area_var_9e",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     159,
+     "UBYTE",
+     1,
+     "area_var_9f",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     160,
+     "UBYTE",
+     1,
+     "area_var_a0",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     161,
+     "UBYTE",
+     1,
+     "area_var_a1",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     162,
+     "UBYTE",
+     1,
+     "area_var_a2",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     163,
+     "UBYTE",
+     1,
+     "area_var_a3",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     164,
+     "UBYTE",
+     1,
+     "area_var_a4",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     165,
+     "UBYTE",
+     1,
+     "area_var_a5",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     166,
+     "UBYTE",
+     1,
+     "area_var_a6",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     167,
+     "UBYTE",
+     1,
+     "area_var_a7",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     168,
+     "UBYTE",
+     1,
+     "area_var_a8",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     169,
+     "UBYTE",
+     1,
+     "area_var_a9",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     170,
+     "UBYTE",
+     1,
+     "area_var_aa",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     171,
+     "UBYTE",
+     1,
+     "area_var_ab",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     172,
+     "UBYTE",
+     1,
+     "area_var_ac",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     173,
+     "UBYTE",
+     1,
+     "area_var_ad",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     174,
+     "UBYTE",
+     1,
+     "area_var_ae",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     175,
+     "UBYTE",
+     1,
+     "area_var_af",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     176,
+     "UBYTE",
+     1,
+     "area_var_b0",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     177,
+     "UBYTE",
+     1,
+     "area_var_b1",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     178,
+     "UBYTE",
+     1,
+     "area_var_b2",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     179,
+     "UBYTE",
+     1,
+     "area_var_b3",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     180,
+     "UBYTE",
+     1,
+     "area_var_b4",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     181,
+     "UBYTE",
+     1,
+     "area_var_b5",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     182,
+     "UBYTE",
+     1,
+     "area_var_b6",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     183,
+     "UBYTE",
+     1,
+     "area_var_b7",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     184,
+     "UBYTE",
+     1,
+     "area_var_b8",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     185,
+     "UBYTE",
+     1,
+     "area_var_b9",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     186,
+     "UBYTE",
+     1,
+     "area_var_ba",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     187,
+     "UBYTE",
+     1,
+     "area_var_bb",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     188,
+     "UBYTE",
+     1,
+     "area_var_bc",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     189,
+     "UBYTE",
+     1,
+     "area_var_bd",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     190,
+     "UBYTE",
+     1,
+     "area_var_be",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
     ],
     [
      191,
@@ -1456,11 +1897,39 @@
      "temporary of the scripts"
     ],
     [
+     196,
+     "UBYTE",
+     1,
+     "area_var_c4",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     197,
+     "UBYTE",
+     1,
+     "area_var_c5",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
      198,
      "UBYTE",
      1,
      "area_map",
      "id of the loaded area map (LoadAreaMap)"
+    ],
+    [
+     199,
+     "UBYTE",
+     1,
+     "area_var_c7",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
+    ],
+    [
+     200,
+     "UBYTE",
+     1,
+     "area_var_c8",
+     "variable of the current area: cleared by EclStartArea, saved in saved_area_vars when the area switches to its companion program; each area gives it its own meaning"
     ],
     [
      201,
@@ -1482,6 +1951,13 @@
      1,
      "phlan_late_places_seen",
      "area 13 first-visit bits for Phlan sites (park, lake, inn, library, Elminster's appearance)"
+    ],
+    [
+     205,
+     "UBYTE",
+     1,
+     "unused_0cd",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      206,
@@ -1582,11 +2058,25 @@
      "area 6 masks site events with these bits; area 9 sets bit 128 when the giants' hoard is taken"
     ],
     [
+     220,
+     "UBYTE",
+     1,
+     "unused_0dc",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      221,
      "UBYTE",
      1,
      "overland_sights_seen",
      "area 6 bits: dragon cave entrance revealed, crater of Phlan temple scene seen"
+    ],
+    [
+     222,
+     "UBYTE",
+     2,
+     "unused_0de",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      224,
@@ -1608,6 +2098,13 @@
      1,
      "left_arcam_labyrinth",
      "set to 1 by area 21 when the party goes up to the surface; area 6 tests and clears it"
+    ],
+    [
+     227,
+     "UBYTE",
+     4,
+     "unused_0e3",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      231,
@@ -1643,6 +2140,13 @@
      1,
      "elminster_briefings",
      "area 7 bits for Elminster's briefings (Kalistes' lands, glabrezu Tanetal, limbo winds)"
+    ],
+    [
+     237,
+     "UBYTE",
+     10,
+     "unused_0ed",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      247,
@@ -1694,6 +2198,13 @@
      "area 15 bits for overrun Mulmaster sites cleared (banshees, purple worms, salamanders, margoyles, spiders)"
     ],
     [
+     254,
+     "UBYTE",
+     7,
+     "unused_0fe",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      261,
      "UBYTE",
      1,
@@ -1727,6 +2238,13 @@
      1,
      "outpost_events_c",
      "area 9 bit flags (basilisk village fight, innkeeper, tired warrior)"
+    ],
+    [
+     266,
+     "UBYTE",
+     10,
+     "unused_10a",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      276,
@@ -1785,6 +2303,13 @@
      "area 10: counts the giants' warnings to leave; set to 4 to stop them"
     ],
     [
+     284,
+     "UBYTE",
+     7,
+     "unused_11c",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      291,
      "UBYTE",
      1,
@@ -1841,6 +2366,13 @@
      "area 11: counts wandering encounters before Kimarr's defeat"
     ],
     [
+     299,
+     "UBYTE",
+     1,
+     "unused_12b",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      300,
      "UBYTE",
      1,
@@ -1853,6 +2385,13 @@
      1,
      "followed_quil",
      "area 11: set to 1 when the party follows Quil"
+    ],
+    [
+     302,
+     "UBYTE",
+     4,
+     "unused_12e",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      306,
@@ -1881,6 +2420,13 @@
      1,
      "hill_giant_plan_state",
      "area 17: 1/2 after talking to the hill giants about the fire giant mage, 3 once their cave-in is sprung"
+    ],
+    [
+     310,
+     "UBYTE",
+     11,
+     "unused_136",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      321,
@@ -1923,6 +2469,13 @@
      1,
      "aerie_events_c",
      "area 18 bit flags (dragons' quarrel, homage, amphora)"
+    ],
+    [
+     327,
+     "UBYTE",
+     9,
+     "unused_147",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      336,
@@ -1972,6 +2525,13 @@
      1,
      "thorne_lair_events_c",
      "area 19 bit flags (rotting corpse, old man's gift)"
+    ],
+    [
+     343,
+     "UBYTE",
+     8,
+     "unused_157",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      351,
@@ -2065,6 +2625,20 @@
      "area 28: patrol table index, wraps after 3"
     ],
     [
+     364,
+     "UBYTE",
+     1,
+     "conjurer_alerted",
+     "area 28: the conjuring master has been disturbed"
+    ],
+    [
+     365,
+     "UBYTE",
+     1,
+     "red_tower_saved_sky",
+     "area 42: copy of alt_day_sky, saved on entering and restored on changing level"
+    ],
+    [
      366,
      "UBYTE",
      1,
@@ -2072,11 +2646,25 @@
      "area 6 bits: Myth Drannor ruins scene and Red Tower ambush seen"
     ],
     [
+     367,
+     "UBYTE",
+     1,
+     "red_tower_counter_a",
+     "area 42: counter of a repeated action, checked against 4"
+    ],
+    [
      368,
      "UBYTE",
      1,
      "red_tower_encounter_chance",
      "area 42: random encounter chance, starts at 20 and grows by 10"
+    ],
+    [
+     369,
+     "UBYTE",
+     1,
+     "red_tower_alert_limit",
+     "area 42: alert level at which reinforcements arrive (compared with red_tower_alert)"
     ],
     [
      370,
@@ -2093,6 +2681,13 @@
      "area 42 bit flags (killer trees, brutes, cultists, dead hero)"
     ],
     [
+     372,
+     "UBYTE",
+     1,
+     "red_tower_counter_b",
+     "area 42: counter of a repeated action, checked against 4"
+    ],
+    [
      373,
      "UBYTE",
      1,
@@ -2100,11 +2695,25 @@
      "area 48: counts visits to the palm of the hand mosaic"
     ],
     [
+     374,
+     "UBYTE",
+     1,
+     "red_tower_guard_line_y",
+     "area 42: y of the square where the guards formed their line"
+    ],
+    [
      375,
      "UBYTE",
      1,
      "red_tower_sanctum_state",
      "area 42: 1 after the enthralling scene, 2 after opening the coffins"
+    ],
+    [
+     376,
+     "UBYTE",
+     1,
+     "red_tower_alert",
+     "area 42: alarm level of the tower garrison"
     ],
     [
      377,
@@ -2119,6 +2728,13 @@
      1,
      "red_tower_level",
      "area 42: current tower level (sets position from tables, printed on arrival)"
+    ],
+    [
+     379,
+     "UBYTE",
+     2,
+     "unused_17b",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      381,
@@ -2191,6 +2807,13 @@
      "area 30: counts how many times the bells were rung"
     ],
     [
+     391,
+     "UBYTE",
+     1,
+     "unused_187",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      392,
      "UBYTE",
      1,
@@ -2198,11 +2821,25 @@
      "area 30: next brazier to light (ON GOSUB)"
     ],
     [
+     393,
+     "UBYTE",
+     1,
+     "unused_189",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      394,
      "UBYTE",
      1,
      "priam_armory_found",
      "set to 1 in area 34 when the armory is found; tested by the mission list in area 12"
+    ],
+    [
+     395,
+     "UBYTE",
+     1,
+     "unused_18b",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      396,
@@ -2282,6 +2919,13 @@
      "set to 1 in areas 20/26 when the coach crashes or bolts"
     ],
     [
+     409,
+     "UBYTE",
+     2,
+     "unused_199",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      411,
      "UBYTE",
      1,
@@ -2317,6 +2961,13 @@
      "area 21: 0/1/2 state of Arcam's guards, copied to surprised_sides"
     ],
     [
+     416,
+     "UBYTE",
+     1,
+     "council_missions_seen",
+     "area 21: value of council_missions_done at the last visit"
+    ],
+    [
      417,
      "UBYTE",
      1,
@@ -2343,6 +2994,13 @@
      1,
      "arcam_caves_flags",
      "area 21 bit flags (skulking beholder, chant); 255 ends the wandering events"
+    ],
+    [
+     421,
+     "UBYTE",
+     1,
+     "arcam_cell_flags",
+     "area 21: bits of the prison cells already visited"
     ],
     [
      422,
@@ -2415,6 +3073,13 @@
      "area 22 bit flags (hill giants, rock monsters, Vaasan breach)"
     ],
     [
+     432,
+     "UBYTE",
+     9,
+     "unused_1b0",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      441,
      "UBYTE",
      1,
@@ -2448,6 +3113,13 @@
      1,
      "cadorna_wedding_stopped",
      "area 36: set to 255 once the wedding ceremony is broken up"
+    ],
+    [
+     446,
+     "UBYTE",
+     10,
+     "unused_1be",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      457,
@@ -2569,6 +3241,13 @@
      "area 38 bits for Nacacia's scenes"
     ],
     [
+     476,
+     "UBYTE",
+     10,
+     "unused_1dc",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      486,
      "UBYTE",
      1,
@@ -2646,11 +3325,32 @@
      "area 53: one of seven event counters (raised as events happen there, set to 6 once above 5)"
     ],
     [
+     498,
+     "UBYTE",
+     1,
+     "unused_1f2",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
+     500,
+     "UBYTE",
+     1,
+     "unused_1f4",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      501,
      "UBYTE",
      1,
      "testing_ground_state",
      "area 51: 1/2 while in the testing ground, 0 after it is done"
+    ],
+    [
+     502,
+     "UBYTE",
+     1,
+     "unused_1f6",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      503,
@@ -2714,6 +3414,13 @@
      1,
      "spider_amulets_taken",
      "area 51: set to 1 when the amulets are taken; spiders spare the party in areas 51/52"
+    ],
+    [
+     512,
+     "UBYTE",
+     3,
+     "unused_200",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      515,
@@ -2786,6 +3493,34 @@
      "bitmask of area 52 events: throne room viewed and infernal machine room cleared"
     ],
     [
+     525,
+     "UBYTE",
+     1,
+     "unused_20d",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
+     526,
+     "UBYTE",
+     1,
+     "slaves_freed_count",
+     "area 52: counter of the freed slaves, up to 7"
+    ],
+    [
+     527,
+     "UBYTE",
+     1,
+     "trap_door_open",
+     "area 52: the trap door has been opened"
+    ],
+    [
+     529,
+     "UBYTE",
+     1,
+     "parlor_event_index",
+     "area 52: next event of the parlor sequence, up to 7"
+    ],
+    [
      530,
      "UBYTE",
      1,
@@ -2814,11 +3549,25 @@
      "set in area 55 when the party agrees to help Dennia rescue her son Hern; tested in areas 51 and 53"
     ],
     [
+     534,
+     "UBYTE",
+     1,
+     "kalistes_eyes_present",
+     "area 53: Kalistes' watcher is present"
+    ],
+    [
      535,
      "UBYTE",
      1,
      "locaste_devoured",
      "set in area 55 when Locaste is devoured by spiders at the parlor wall"
+    ],
+    [
+     536,
+     "UBYTE",
+     1,
+     "unused_218",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      537,
@@ -2840,6 +3589,13 @@
      1,
      "parlor_wall_entered",
      "cleared on entering area 55, set when the party reaches/enters Kalistes' parlor wall; area 53 then sends the party to the parlor"
+    ],
+    [
+     540,
+     "UBYTE",
+     1,
+     "unused_21c",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      541,
@@ -2905,11 +3661,25 @@
      "area 31 bitmask masking entrance sites already used (e.g. bit 64 after the woman's scream)"
     ],
     [
+     550,
+     "UBYTE",
+     1,
+     "unused_226",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      551,
      "UBYTE",
      1,
      "moander_special_loot_given",
      "area 31: set the first time a special treasure is handed out, later ones are random"
+    ],
+    [
+     552,
+     "UBYTE",
+     5,
+     "unused_228",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      557,
@@ -2931,6 +3701,13 @@
      1,
      "area_vars_copy_value",
      "value temporary of the V385 area variable copy loop"
+    ],
+    [
+     561,
+     "UBYTE",
+     1,
+     "unused_231",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      562,
@@ -2989,11 +3766,32 @@
      "area 32 bitmask of the elemental pits cleared; value 30 means all done and unlocks Aeghwaet"
     ],
     [
+     570,
+     "UBYTE",
+     1,
+     "unused_23a",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      571,
      "UBYTE",
      1,
      "aeghwaet_vials_received",
      "set in area 32 when Aeghwaet hands over his vials; tested before entering the heart"
+    ],
+    [
+     572,
+     "UBYTE",
+     1,
+     "heart_entry_state",
+     "areas 32-33: 1 = need a potion to go on, 2 = the old man was killed"
+    ],
+    [
+     573,
+     "UBYTE",
+     1,
+     "unused_23d",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      574,
@@ -3045,6 +3843,20 @@
      "set in area 33 when the Talisman of Bane is picked up; tested in areas 7, 12, 23, 52"
     ],
     [
+     582,
+     "UBYTE",
+     1,
+     "muscle_tissue_entered",
+     "area 33: the party has entered the muscle tissue"
+    ],
+    [
+     583,
+     "UBYTE",
+     3,
+     "unused_247",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      586,
      "UBYTE",
      1,
@@ -3094,6 +3906,13 @@
      "bitmask of fights/events in area 39 (vines, red wizards, Black Circle, diagram); bit 2 also in area 49"
     ],
     [
+     594,
+     "UBYTE",
+     2,
+     "unused_252",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      596,
      "UBYTE",
      1,
@@ -3122,11 +3941,32 @@
      "bitmask of one-time events in area 46 (objects of power, beholders, ambush)"
     ],
     [
+     602,
+     "UBYTE",
+     2,
+     "unused_25a",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
+     604,
+     "UBYTE",
+     1,
+     "evil_command_choice",
+     "area 47: 1 or 2, selects the branch of an ON GOTO"
+    ],
+    [
      606,
      "UBYTE",
      1,
      "silk_ally_state",
      "Silk the drow: 1 joined the party (area 40), 2 left, 3 after the swanmay prison (area 43); tested in 40, 43, 53"
+    ],
+    [
+     607,
+     "UBYTE",
+     1,
+     "unused_25f",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      608,
@@ -3164,11 +4004,32 @@
      "areas 40/43 count of patrols met; at 4 (2 in 43) the random encounter strength starts rising"
     ],
     [
+     613,
+     "UBYTE",
+     1,
+     "drow_ceremony_running",
+     "area 40: the drow temple ceremony is still in progress"
+    ],
+    [
+     614,
+     "UBYTE",
+     7,
+     "unused_266",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      621,
      "UBYTE",
      1,
      "drow_temple_flags_a",
      "bitmask of one-time events in area 41 (dungeon items, vial theft, candidate at the altar)"
+    ],
+    [
+     622,
+     "UBYTE",
+     1,
+     "party_captured",
+     "area 41: the party has been captured and thrown in the cells"
     ],
     [
      623,
@@ -3185,11 +4046,25 @@
      "1 when Traned joins (areas 41/44), 0 when he dies; tested for his dialogue"
     ],
     [
+     625,
+     "UBYTE",
+     1,
+     "unused_271",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      626,
      "UBYTE",
      1,
      "slave_groups_freed",
      "bitmask of slave groups rescued in areas 41/44"
+    ],
+    [
+     627,
+     "UBYTE",
+     1,
+     "unused_273",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      628,
@@ -3227,6 +4102,13 @@
      "set in area 41 when the statue's hands are smashed and the portals go dark; then the portal to Kalistes' realm opens"
     ],
     [
+     633,
+     "UBYTE",
+     1,
+     "proclamation_heard",
+     "area 44: the steward's proclamation has been read"
+    ],
+    [
      634,
      "UBYTE",
      1,
@@ -3248,11 +4130,32 @@
      "count of old-friend meetings on the peaceful Phlan streets (area 13, max 5); area 12 dispatches on it"
     ],
     [
+     637,
+     "UBYTE",
+     104,
+     "unused_27d",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
+     741,
+     "UBYTE",
+     1,
+     "debug_menu_flag",
+     "area 1 (test area): set and cleared by the test menu"
+    ],
+    [
      742,
      "UBYTE",
      1,
      "jumper_menu_choice",
      "debug JUMPER (area 1): last chosen action (jump, train, go to ECL), dispatched by ON GOTO"
+    ],
+    [
+     743,
+     "UBYTE",
+     7,
+     "unused_2e7",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      750,
@@ -3262,6 +4165,13 @@
      "set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15)"
     ],
     [
+     752,
+     "UBYTE",
+     149,
+     "unused_2f0",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      901,
      "UBYTE",
      51,
@@ -3269,11 +4179,25 @@
      "51-byte table where an area saves V097.. before switching to its companion program and restores them after (areas 20-29, 39, 42, 45, 48, 49)"
     ],
     [
+     952,
+     "UBYTE",
+     49,
+     "unused_3b8",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
      1001,
      "UBYTE",
      16,
      "saved_area_vars_short",
      "16-byte table holding V098.. across the area pairs 33/35, 41/44, 51/56, 52/54, 53/55"
+    ],
+    [
+     1017,
+     "UBYTE",
+     9,
+     "unused_3f9",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ]
    ]
   },

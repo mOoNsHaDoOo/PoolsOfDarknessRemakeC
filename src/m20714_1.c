@@ -69,11 +69,11 @@ WORD EclReadVar(WORD p1,WORD p2)
       uVar2 = (UWORD)PartyY;
     }
     else if (cVar4 == 1) {
-      uVar2 = (UWORD)GameVars->saved_area_vars[(ULONG)(UWORD)p1 - 0x385];
+      uVar2 = (UWORD)GameVars->unused_03c[(ULONG)(UWORD)p1 - 0x3c];
     }
     else {
-      uVar2 = CONCAT11(GameVars->saved_area_vars[(ULONG)(p1 + 1) - 0x385],
-                       GameVars->saved_area_vars[(ULONG)(UWORD)p1 - 0x385]);
+      uVar2 = CONCAT11(GameVars->unused_03c[(ULONG)(p1 + 1) - 0x3c],
+                       GameVars->unused_03c[(ULONG)(UWORD)p1 - 0x3c]);
     }
   }
   else if (cVar3 == 1) {

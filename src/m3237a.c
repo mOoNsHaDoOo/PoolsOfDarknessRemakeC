@@ -31,7 +31,7 @@ void TradeItem(Player *p1)
       if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
         *(ULONG *)((LONG)&p1->turn + 2) = 0;
       }
-      DestroyItem(CurrentPlayer,p1);
+      DestroyItem(CurrentPlayer,(UBYTE *)p1);
       RecalcStats(local_8);
     }
     else {
