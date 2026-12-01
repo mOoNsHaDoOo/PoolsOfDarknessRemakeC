@@ -32,7 +32,7 @@ BYTE ScribeNextScroll(Player *p1,LONG p2)
   if (DAT_75b11 == '\0') {
     bVar2 = 0;
     p1_00 = (Player *)p1->items;
-    while ((p1_00 != (Player *)0x0 && (bVar2 == 0))) {
+    while ((p1_00 != 0 && (bVar2 == 0))) {
       cVar3 = ItemHoldsSpells(p1_00);
       if (cVar3 != '\0') {
         if (*(BYTE *)((LONG)p1_00->readied + 0x22) == 'I') {

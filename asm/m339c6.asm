@@ -4,11 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_CannotCarry
 	xdef	_ChooseSpell
+	xref	_CannotCarry
 	xref	_CyclePartyMember
-	xref	_ALV_701e6
-	xref	_ALV_70204
 	xref	_ALV_7022e
 	xref	_ALV_7036c
 	xref	_ALV_70588
@@ -22,108 +20,7 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _CannotCarry   [$339c6]
-; called from: $703fe, _AddItemToPlayer, _TradeItem
-; stack parameters: 4(sp) long, 8(sp) byte, 10(sp) ptr
-;----------------------------------------------------------------------
-_CannotCarry:
-	movem.l	d2-d6/a2-a3,-(sp)
-	move.l	32(sp),d3
-	movea.l	38(sp),a3
-	move.l	d3,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
-	moveq	#0,d4
-	moveq	#0,d2
-	movea.l	d3,a0
-	movea.l	8(a0),a2
-	tst.b	58(a3)
-	addq.w	#4,sp
-	bls.w	_LAB_33a86
-	tst.b	37(sp)
-	beq.w	_LAB_33a86
-_LAB_339f4:
-	tst.b	d2
-	bne.w	_LAB_33a86
-	move.l	a2,d0
-	beq.w	_LAB_33a86
-	move.b	48(a2),d0
-	cmp.b	48(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	49(a2),d0
-	cmp.b	49(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	50(a2),d0
-	cmp.b	50(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	46(a2),d0
-	cmp.b	46(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	51(a2),d0
-	cmp.b	51(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	52(a2),d0
-	cmp.b	52(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	55(a2),d0
-	cmp.b	55(a3),d0
-	bne.w	_LAB_33a7a
-	move.w	56(a2),d0
-	cmp.w	56(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	63(a2),d0
-	cmp.b	63(a3),d0
-	bne.w	_LAB_33a7a
-	cmpi.b	#2,63(a2)
-	bcc.w	_LAB_33a7a
-	move.b	64(a2),d0
-	cmp.b	64(a3),d0
-	bne.w	_LAB_33a7a
-	move.b	65(a2),d0
-	cmp.b	65(a3),d0
-	bne.w	_LAB_33a7a
-	moveq	#1,d0
-	bra.w	_LAB_33a7c
-_LAB_33a7a:
-	moveq	#0,d0
-_LAB_33a7c:
-	move.b	d0,d2
-	movea.l	42(a2),a2
-	bra.w	_LAB_339f4
-_LAB_33a86:
-	movea.l	d3,a0
-	cmpi.b	#$f,199(a0)
-	bls.w	_LAB_33a96
-	tst.b	d2
-	bne.w	_LAB_33a96
-	moveq	#1,d4
-_LAB_33a96:
-	move.w	56(a3),d5
-	tst.b	58(a3)
-	bls.w	_LAB_33aae
-	moveq	#0,d0
-	move.b	58(a3),d0
-	swap	d5
-	clr.w	d5
-	swap	d5
-	mulu.w	d0,d5
-_LAB_33aae:
-	move.l	d3,-(sp)
-	jsr	_ALV_70204(a4)                     ; far call -> _StrengthWeightAllowance
-	addi.w	#$5dc,d0
-	movea.l	d3,a0
-	movea.w	86(a0),a0
-	adda.w	d5,a0
-	cmp.w	a0,d0
-	addq.w	#4,sp
-	bcc.w	_LAB_33ac8
-	moveq	#1,d4
-_LAB_33ac8:
-	move.b	d4,d6
-	move.b	d6,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
+; _CannotCarry [$339c6-$33ad4] is implemented in C (src/)
 
 ; _CyclePartyMember [$33ad4-$33b64] is implemented in C (src/)
 

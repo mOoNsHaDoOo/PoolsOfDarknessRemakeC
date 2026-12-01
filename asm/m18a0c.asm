@@ -4,45 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_HalfRound
 	xdef	_LAB_18e06
 	xdef	_LAB_18e1d
 	xref	_ComputeAttacksThisRound
+	xref	_HalfRound
 	xref	_CanAttack
 	xref	_TurnUndead
-	xref	_ALV_705a0
-	xref	_CombatRound
 
 	section	text,code
 
 ; _ComputeAttacksThisRound [$18a0c-$18afe] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _HalfRound   [$18afe]
-; called from: _ComputeAttacksThisRound, _PrepareCombatTurn
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_HalfRound:
-	movem.l	d2-d3,-(sp)
-	move.b	13(sp),d2
-	moveq	#0,d0
-	move.b	_CombatRound(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_705a0(a4)                     ; far call -> _IsOdd
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_18b1a
-	addq.b	#1,d2
-_LAB_18b1a:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.b	d0,d3
-	moveq	#0,d0
-	move.b	d3,d0
-	movem.l	(sp)+,d2-d3
-	rts
+; _HalfRound [$18afe-$18b30] is implemented in C (src/)
 
 ; _CanAttack [$18b30-$18be8] is implemented in C (src/)
 

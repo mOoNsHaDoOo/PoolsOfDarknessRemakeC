@@ -5,19 +5,17 @@
 	include	"pod.i"
 
 	xdef	_PlaySampleRepeat
-	xdef	_PlaySample
 	xdef	_DrawGadgetFrame
 	xdef	_GadgetHandler1
-	xref	_StartAudioIO
 	xref	_AllocSampleBuffer
 	xref	_FreeSampleBuffer
 	xref	_SetSampleLibrary
 	xref	_PlaySampleAtRate
 	xref	_PlaySampleTimes
+	xref	_PlaySample
 	xref	_HotkeyMatches
 	xref	_GadgetDefaultHandler
 	xref	_LAB_580a6
-	xref	_WaitIO
 	xref	_ALV_70864
 	xref	_ALV_70888
 	xref	_ALV_70906
@@ -26,20 +24,13 @@
 	xref	_ALV_70960
 	xref	_ALV_709d2
 	xref	_ALV_709fc
-	xref	_ALV_70a20
-	xref	_ALV_70a80
 	xref	_ALV_70b10
 	xref	_ALV_70bb8
 	xref	_ALV_70bbe
 	xref	_ALV_70bc4
-	xref	_ALV_70bdc
 	xref	_ALV_70bee
-	xref	_AudioChannelRequests
-	xref	_DAT_73f2c
-	xref	_SamplePlaying
 	xref	_SampleLibrarySet
 	xref	_SampleLibrary
-	xref	_SampleBuffer
 	xref	_GadgetRepeatTicks
 	xref	_GadgetTable
 
@@ -97,7 +88,7 @@ _LAB_57632:
 	subq.w	#1,d2
 	blt.w	_LAB_57646
 	move.l	a3,-(sp)
-	bsr.w	_PlaySample
+	jsr	_PlaySample
 	jsr	_ALV_70864(a4)                     ; far call -> _InputPending
 	tst.b	d0
 	addq.w	#4,sp
@@ -108,59 +99,7 @@ _LAB_57646:
 
 ; _PlaySampleTimes [$57648-$57678] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PlaySample   [$57678]
-; called from: _PlaySampleAtRate, _PlaySampleRepeat, _PlaySampleTimes
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_PlaySample:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	moveq	#0,d0
-	move.w	(a2),d0
-	move.l	d0,d2
-	move.l	2(a2),d3
-	move.l	d2,d0
-	asr.l	#1,d0
-	addi.l	#$369e99,d0
-	move.l	d2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d2
-	tst.b	_SamplePlaying(a4)
-	beq.w	_LAB_576b4
-	move.l	_AudioChannelRequests(a4),-(sp)
-	jsr	_WaitIO
-	move.l	_DAT_73f2c(a4),-(sp)
-	jsr	_WaitIO
-	addq.w	#8,sp
-_LAB_576b4:
-	move.w	d3,-(sp)
-	move.w	#$3000,-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	_SampleBuffer(a4),-(sp)
-	lea	6(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.w	#1,-(sp)
-	move.w	#$2d,-(sp)
-	move.w	d2,-(sp)
-	move.l	d3,-(sp)
-	move.l	_SampleBuffer(a4),-(sp)
-	move.l	_AudioChannelRequests(a4),-(sp)
-	jsr	_StartAudioIO
-	move.w	#1,-(sp)
-	move.w	#$2d,-(sp)
-	move.w	d2,-(sp)
-	move.l	d3,-(sp)
-	move.l	_SampleBuffer(a4),-(sp)
-	move.l	_DAT_73f2c(a4),-(sp)
-	jsr	_StartAudioIO
-	move.b	#1,_SamplePlaying(a4)
-	lea	46(sp),sp
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _PlaySample [$57678-$57710] is implemented in C (src/)
 
 ; _HotkeyMatches [$57710-$577aa] is implemented in C (src/)
 

@@ -8,10 +8,10 @@
  *   FileSeekRecord, FileSeek, FileSize, IsPrefixNoCase, ParseInt,
  *   ConsoleReadLine, MinWord, MaxWord, Abs, MinUWord, MaxUWord,
  *   CompareStrings, FileClose, ConsolePutString, CharPosition,
- *   FormatDigits, SetFileExtension, FilePartOf, ExtensionOf,
- *   BaseNameOf, DirPartOf, AppendPathPart, FindCharPtr,
- *   FindEitherByte, StringsEqualNoCase, StringAfterNoCase,
- *   OpenPrinter
+ *   FormatDigits, FormatLongDigits, SetFileExtension, FilePartOf,
+ *   ExtensionOf, BaseNameOf, DirPartOf, AppendPathPart, FindCharPtr,
+ *   FindByteIndex, FindByteBackward, FindEitherByte, FindWordIndex,
+ *   StringsEqualNoCase, StringAfterNoCase, OpenPrinter
  * Prototypes: include/format_strings.h;
  * the other functions of the module: asm/m55b50.asm */
 
@@ -74,7 +74,7 @@ void FreeAllBlocks(void)
 {
   ULONG *puVar1;
   
-  while (AllocBlockList != (ULONG *)0x0) {
+  while (AllocBlockList != 0) {
     puVar1 = (ULONG *)*AllocBlockList;
     FreeMem((UBYTE *)AllocBlockList,AllocBlockList[1]);
     AllocBlockList = puVar1;
@@ -645,6 +645,51 @@ void FormatDigits(WORD p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
 }
 
 /*
+ * FormatLongDigits   [$561e2, original module m55b50]
+ * called from: FormatCore, FormatLongDigits
+ */
+void FormatLongDigits(LONG p1,WORD p2,WORD p3,WORD p4,UBYTE *p5)
+
+{
+  WORD p3_00;
+  LONG lVar1;
+  UWORD uVar2;
+  WORD iVar3;
+  WORD p4_00;
+  UBYTE *p5_00;
+  
+  if (p1 < (LONG)(ULONG)(UWORD)p4) {
+    while (p2 + -1 != 0 && 0 < p2) {
+      if ((BYTE)p3 == '\0') {
+        uVar2 = 0x20;
+      }
+      else {
+        uVar2 = 0x30;
+      }
+      (*(CODE *)p5)(uVar2);
+      p2 = p2 + -1;
+    }
+  }
+  else {
+    p3_00 = (WORD)(BYTE)p3;
+    iVar3 = p2 + -1;
+    p4_00 = p4;
+    p5_00 = p5;
+    lVar1 = ((LONG)(p1) / (LONG)((ULONG)(UWORD)p4));
+    FormatLongDigits(lVar1,iVar3,p3_00,p4_00,p5_00);
+  }
+  lVar1 = ((LONG)(p1) % (LONG)((ULONG)(UWORD)p4));
+  if ((UWORD)lVar1 < 10) {
+    iVar3 = 0x30;
+  }
+  else {
+    iVar3 = 0x37;
+  }
+  (*(CODE *)p5)((UWORD)lVar1 + iVar3);
+  return;
+}
+
+/*
  * SetFileExtension   [$56768, original module m55b50]
  * called from: ChooseSaveSlot, DeleteCharacterFile, LoadGameFromWhere, LoadGlibFile, LoadGlibItem, LoadPaletteFile, LoadSongLibrary, LoadTextLibrary ...
  */
@@ -781,6 +826,39 @@ LONG FindCharPtr(UBYTE *p1,WORD p2)
 }
 
 /*
+ * FindByteIndex   [$56968, original module m55b50]
+ * called from: PickIconColour, PurgeResourceGroup, ResourceSize, SetupResourceGroup
+ */
+WORD FindByteIndex(UBYTE *p1,WORD p2,WORD p3)
+
+{
+  WORD iVar1;
+  
+  iVar1 = 0;
+  while ((iVar1 < p2 && (*p1 != (BYTE)p3))) {
+    iVar1++;
+    p1++;
+  }
+  return iVar1;
+}
+
+/*
+ * FindByteBackward   [$56990, original module m55b50]
+ */
+WORD FindByteBackward(UBYTE *p1,WORD p2,WORD p3)
+
+{
+  WORD iVar1;
+  
+  iVar1 = 0;
+  while ((iVar1 < p2 && (*p1 != (BYTE)p3))) {
+    iVar1++;
+    p1 = p1 + -1;
+  }
+  return -iVar1;
+}
+
+/*
  * FindEitherByte   [$569ba, original module m55b50]
  */
 WORD FindEitherByte(UBYTE *p1,WORD p2,WORD p3,WORD p4)
@@ -792,6 +870,22 @@ WORD FindEitherByte(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   while (((iVar1 < p2 && (*p1 != (BYTE)p3)) && (*p1 != (BYTE)p4))) {
     iVar1++;
     p1++;
+  }
+  return iVar1;
+}
+
+/*
+ * FindWordIndex   [$569e6, original module m55b50]
+ */
+WORD FindWordIndex(UBYTE *p1,WORD p2,WORD p3)
+
+{
+  WORD iVar1;
+  
+  iVar1 = 0;
+  while ((iVar1 < p2 && (*(WORD *)p1 != p3))) {
+    iVar1++;
+    p1 += 2;
   }
   return iVar1;
 }

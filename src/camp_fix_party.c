@@ -175,7 +175,7 @@ void CampMenu(UBYTE *p1)
         CampFixParty(p1);
         break;
       case 10:
-        if (((CurrentPlayer == (Player *)0x0) || (DAT_75b42 != '\0')) ||
+        if (((CurrentPlayer == 0) || (DAT_75b42 != '\0')) ||
            (cVar3 = AskYesNo("Game not saved. Load anyway? "), cVar3 != '\0')) {
           SetLoadGameRequested(1);
           PartyGone = 1;

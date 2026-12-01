@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_DispellingEvilEffect
 	xdef	_ResistColdEffect
 	xdef	_LAB_24270
 	xdef	_ResistFireEffect
 	xdef	_LAB_243f6
+	xref	_DispellingEvilEffect
 	xref	_ImmuneElectricityEffect
 	xref	_EffectToHitPlus1Flag2Bit2
 	xref	_ProtFromEvilEffect
@@ -21,30 +21,13 @@
 	xref	_ShieldEffect
 	xref	_ResistCharmEffect
 	xref	_SilencedEffect
-	xref	_CurrentPlayer
-	xref	_HitRollValue
 	xref	_DamageAmount
 	xref	_DAT_76ad3
 	xref	_SaveRollValue
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _DispellingEvilEffect   [$240e0]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_DispellingEvilEffect:
-	tst.b	13(sp)
-	bne.w	_LAB_240fa
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	197(a0),d0
-	andi.w	#1,d0
-	beq.w	_LAB_240fa
-	subq.b	#7,_HitRollValue(a4)
-_LAB_240fa:
-	rts
+; _DispellingEvilEffect [$240e0-$240fc] is implemented in C (src/)
 
 ; _ImmuneElectricityEffect [$240fc-$2410e] is implemented in C (src/)
 

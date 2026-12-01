@@ -34,8 +34,8 @@ void SpellDisintegrate(void)
     cVar1 = SavingThrow(local_8,4,0);
     if (cVar1 == '\0') {
       KnockOut(local_8,6,(LONG)LAB_43534 /* "disintegrates" */);
-      while (local_8->items != (Item *)0x0) {
-        DestroyItem(local_8,local_8->items->name);
+      while (local_8->items != 0) {
+        DestroyItem(local_8,(Player *)local_8->items);
       }
     }
     else {

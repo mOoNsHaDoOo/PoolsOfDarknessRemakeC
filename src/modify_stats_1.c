@@ -148,7 +148,7 @@ void EditCharacterName(void)
         }
         if ((uVar7 == 0x87) || (uVar7 == 0x88)) {
           bVar1 = false;
-          for (pPVar8 = PartyList; pPVar8 != (Player *)0x0; pPVar8 = pPVar8->next) {
+          for (pPVar8 = PartyList; pPVar8 != 0; pPVar8 = pPVar8->next) {
             sVar3 = StringsEqualNoCase(pPVar8->name,CurrentPlayer->name);
             if ((sVar3 != 0) && (pPVar8 != CurrentPlayer)) {
               bVar1 = true;
@@ -195,7 +195,7 @@ void EditCharacterName(void)
       }
     }
     bVar1 = false;
-    for (pPVar8 = PartyList; pPVar8 != (Player *)0x0; pPVar8 = pPVar8->next) {
+    for (pPVar8 = PartyList; pPVar8 != 0; pPVar8 = pPVar8->next) {
       sVar3 = StringsEqualNoCase(pPVar8->name,CurrentPlayer->name);
       if ((sVar3 != 0) && (pPVar8 != CurrentPlayer)) {
         bVar1 = true;

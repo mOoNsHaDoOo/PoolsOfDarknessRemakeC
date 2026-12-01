@@ -4,6 +4,6 @@
 #define POD_TOGGLE_READY_ITEM_H
 
 void ApplyItemSpecial(Player *p1,WORD p2);
-void ToggleReadyItem(UBYTE *p1);
+void ToggleReadyItem(Player *p1);
 
 #endif

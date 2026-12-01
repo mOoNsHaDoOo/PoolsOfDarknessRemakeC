@@ -31,7 +31,7 @@ void ComputeCureTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5,
   WORD iVar7;
   Player *p1_00;
   
-  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
     cVar6 = IsPlayerOkay(p1_00);
     if (cVar6 != '\0') {
       *(UWORD *)p15 = (UWORD)p1_00->spells_per_level[6] + *(WORD *)p15;

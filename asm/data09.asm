@@ -86,6 +86,7 @@
 	xdef	_MaxHitDiceLevels
 	xdef	_DAT_71e98
 	xdef	_ClassHitDice
+	xdef	_DAT_71ea3
 	xdef	_DAT_71ea6
 	xdef	_DAT_71eac
 	xdef	_RaceThiefAdjust
@@ -560,7 +561,9 @@ _MaxHitDiceLevels:
 _DAT_71e98:
 	dc.b	$01,$02,$01,$01,$02,$01,$01
 _ClassHitDice:
-	dc.b	$08,$0a,$0a,$0a,$08,$04,$06
+	dc.b	$08,$0a,$0a,$0a
+_DAT_71ea3:
+	dc.b	$08,$04,$06
 _DAT_71ea6:
 	dc.b	$01,$02,$03,$04,$06,$07
 _DAT_71eac:

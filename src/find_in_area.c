@@ -272,7 +272,7 @@ LONG MenuEntryAt(WORD p1,UBYTE *p2)
 {
   WORD iVar1;
   
-  for (iVar1 = 0; (p2 != (UBYTE *)0x0 && (iVar1 != p1)); iVar1++) {
+  for (iVar1 = 0; (p2 != 0 && (iVar1 != p1)); iVar1++) {
     p2 = *(UBYTE **)(p2 + 0x2a);
   }
   if (iVar1 != p1) {
@@ -290,7 +290,7 @@ WORD MenuLength(UBYTE *p1)
   WORD iVar1;
   
   iVar1 = 0;
-  for (; p1 != (UBYTE *)0x0; p1 = *(UBYTE **)(p1 + 0x2a)) {
+  for (; p1 != 0; p1 = *(UBYTE **)(p1 + 0x2a)) {
     iVar1++;
   }
   return iVar1;

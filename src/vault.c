@@ -46,13 +46,13 @@ void FreeVaultItems(void)
   
   ClearMem((LONG)&PooledMoney,0xc);
   DAT_779c8 = TreasureItems;
-  while (DAT_779c8 != (Item *)0x0) {
+  while (DAT_779c8 != 0) {
     if (DAT_779c8->type == 0x49) {
       pIVar2 = DAT_779c8->contents;
       for (LoopCounter = 1; (WORD)LoopCounter <= (WORD)(UWORD)DAT_779c8->quantity;
           LoopCounter = LoopCounter + 1) {
         pIVar1 = pIVar2;
-        if (pIVar2 != (Item *)0x0) {
+        if (pIVar2 != 0) {
           pIVar1 = pIVar2->contents;
           PoolFree((LONG)pIVar2,0x46,(UBYTE *)&ItemPool);
         }
@@ -105,14 +105,14 @@ LONG WriteVault(WORD p1)
   sVar1 = FileWrite(p1,(LONG)&PooledMoney,0xc);
   if (sVar1 == 0xc) {
     (*(WORD *)((UBYTE *)frame_ + 2)) = 0;
-    for (pIVar3 = TreasureItems; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
+    for (pIVar3 = TreasureItems; pIVar3 != 0; pIVar3 = pIVar3->next) {
       (*(WORD *)((UBYTE *)frame_ + 2)) = (*(WORD *)((UBYTE *)frame_ + 2)) + 1;
     }
     (*(UWORD *)((UBYTE *)frame_ + 0)) = 0xffff;
     iVar2 = 0;
     sVar1 = FileWrite(p1,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)),4);
     if (sVar1 == 4) {
-      for (pIVar3 = TreasureItems; pIVar3 != (Item *)0x0; pIVar3 = pIVar3->next) {
+      for (pIVar3 = TreasureItems; pIVar3 != 0; pIVar3 = pIVar3->next) {
         sVar1 = FileWrite(p1,(LONG)&pIVar3->type,0x14);
         if (sVar1 != 0x14) {
           return 0;
@@ -178,7 +178,7 @@ void VaultMenu(void)
        (CurrentPlayer->jewelry != 0)) {
       MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
-    if (CurrentPlayer->items != (Item *)0x0) {
+    if (CurrentPlayer->items != 0) {
       MenuAddEntry(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));

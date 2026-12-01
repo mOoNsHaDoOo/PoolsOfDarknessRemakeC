@@ -26,7 +26,7 @@ void RemoveCurse(void)
   if (cVar2 == '\0') {
     bVar1 = false;
     p3 = (Player *)FirstSpellTarget->items;
-    while ((p3 != (Player *)0x0 && (!bVar1))) {
+    while ((p3 != 0 && (!bVar1))) {
       if (*(BYTE *)((LONG)p3->readied + 0x2b) != '\0') {
         bVar1 = true;
         *(UBYTE *)((LONG)p3->readied + 0x29) = 0;

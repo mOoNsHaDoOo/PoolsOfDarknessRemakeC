@@ -4,165 +4,27 @@
 
 	include	"pod.i"
 
-	xdef	_ExpireEffects
 	xdef	_AdvanceTime
-	xdef	_DecrementRestTime
 	xdef	_LAB_12bc2
 	xdef	_LAB_12bc6
 	xdef	_PrintRestTime
 	xref	_SetGameTime
+	xref	_ExpireEffects
 	xref	_CarryTimeUnits
 	xref	_NormalizeRestTime
+	xref	_DecrementRestTime
 	xref	_TwoDigits
-	xref	_ALV_700fc
 	xref	_ALV_7036c
-	xref	_ALV_706cc
-	xref	_ALV_70a26
-	xref	_TimeUnitSizes
-	xref	_PartyList
 	xref	_GameVars
 	xref	_RestTimeField
 	xref	_RestMinutes
 	xref	_RestTensOfMinutes
-	xref	_RestHours
-	xref	_RestDays
-	xref	_GameMode
-	xref	_DAT_75b44
 
 	section	text,code
 
 ; _SetGameTime [$12792-$127fa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ExpireEffects   [$127fa]
-; called from: _AdvanceTime
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_ExpireEffects:
-	movem.l	d2-d6/a2-a3,-(sp)
-	cmpi.b	#2,_GameMode(a4)
-	beq.w	_LAB_1281a
-	move.w	#1,-(sp)
-	move.w	#$3d,-(sp)
-	pea	_DAT_75b44(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	addq.w	#8,sp
-	bra.w	_LAB_1284a
-_LAB_1281a:
-	moveq	#1,d2
-_LAB_1281c:
-	addq.b	#1,d2
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b44(a4),a0
-	tst.b	0(a0,d0.w)
-	bne.w	_LAB_12836
-	movea.l	_GameVars(a4),a0
-	cmp.b	32(a0),d2
-	bls.w	_LAB_1281c
-_LAB_12836:
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b44(a4),a0
-	tst.b	0(a0,d0.w)
-	bne.w	_LAB_1284a
-_LAB_12844:
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
-_LAB_1284a:
-	moveq	#0,d0
-	move.b	33(sp),d0
-	move.w	d0,d5
-	move.b	35(sp),d6
-_LAB_12856:
-	cmpi.b	#1,d6
-	ble.w	_LAB_12878
-	move.b	d6,d0
-	ext.w	d0
-	subq.w	#1,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_TimeUnitSizes(a4),a0
-	swap	d5
-	clr.w	d5
-	swap	d5
-	mulu.w	0(a0,d0.l),d5
-	subq.b	#1,d6
-	bra.w	_LAB_12856
-_LAB_12878:
-	tst.w	d5
-	bls.w	_LAB_1291c
-	cmpi.w	#$a,d5
-	bls.w	_LAB_12888
-	moveq	#$a,d3
-	bra.w	_LAB_1288a
-_LAB_12888:
-	move.b	d5,d3
-_LAB_1288a:
-	moveq	#1,d2
-	movea.l	_PartyList(a4),a3
-_LAB_12890:
-	move.l	a3,d0
-	beq.w	_LAB_1290a
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b44(a4),a0
-	tst.b	0(a0,d0.w)
-	beq.w	_LAB_12904
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b44(a4),a0
-	clr.b	0(a0,d0.w)
-	movea.l	4(a3),a2
-_LAB_128b2:
-	move.l	a2,d0
-	beq.w	_LAB_12904
-	tst.w	2(a2)
-	bne.w	_LAB_128c2
-	movea.l	6(a2),a2
-	bra.w	_LAB_12902
-_LAB_128c2:
-	moveq	#0,d0
-	move.b	d3,d0
-	cmp.w	2(a2),d0
-	bcc.w	_LAB_128ea
-	moveq	#0,d0
-	move.b	d3,d0
-	lea	2(a2),a0
-	sub.w	d0,(a0)
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_75b44(a4),a0
-	move.b	#1,0(a0,d0.w)
-	movea.l	6(a2),a2
-	bra.w	_LAB_12902
-_LAB_128ea:
-	move.l	6(a2),d4
-	move.l	a2,-(sp)
-	moveq	#0,d0
-	move.b	(a2),d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_700fc(a4)                     ; far call -> _RemoveEffect
-	movea.l	d4,a2
-	lea	10(sp),sp
-_LAB_12902:
-	bra.w	_LAB_128b2
-_LAB_12904:
-	addq.b	#1,d2
-	movea.l	(a3),a3
-	bra.w	_LAB_12890
-_LAB_1290a:
-	cmpi.w	#$a,d5
-	bls.w	_LAB_12916
-	addi.w	#$fff6,d5
-	bra.w	_LAB_12918
-_LAB_12916:
-	moveq	#0,d5
-_LAB_12918:
-	bra.w	_LAB_12878
-_LAB_1291c:
-	bra.w	_LAB_12844
+; _ExpireEffects [$127fa-$12920] is implemented in C (src/)
 
 ; _CarryTimeUnits [$12920-$129c0] is implemented in C (src/)
 
@@ -236,117 +98,13 @@ _LAB_12a76:
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	jsr	_ExpireEffects(pc)
+	jsr	_ExpireEffects
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d5
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _DecrementRestTime   [$12a96]
-; called from: _AskStopResting, _RestTimeMenu
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_DecrementRestTime:
-	movem.l	d2-d5,-(sp)
-	move.b	21(sp),d5
-	move.b	23(sp),d4
-	tst.w	_RestDays(a4)
-	bne.w	_LAB_12ac0
-	tst.w	_RestHours(a4)
-	bne.w	_LAB_12ac0
-	tst.w	_RestTensOfMinutes(a4)
-	bne.w	_LAB_12ac0
-	tst.w	_RestMinutes(a4)
-	bne.w	_LAB_12ac0
-_LAB_12aba:
-	movem.l	(sp)+,d2-d5
-	rts
-_LAB_12ac0:
-	moveq	#0,d0
-	move.b	d5,d0
-	move.b	d4,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d1
-	lea	_RestTimeField(a4),a0
-	cmp.w	0(a0,d1.l),d0
-	bls.w	_LAB_12b62
-	move.b	d4,d2
-	addq.b	#1,d2
-_LAB_12adc:
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_RestTimeField(a4),a0
-	tst.w	0(a0,d0.l)
-	bne.w	_LAB_12af8
-	cmpi.b	#5,d2
-	bge.w	_LAB_12af8
-	addq.b	#1,d2
-	bra.w	_LAB_12adc
-_LAB_12af8:
-	cmpi.b	#5,d2
-	bne.w	_LAB_12b10
-	move.w	#$e,-(sp)
-	pea	_RestTimeField(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
-	moveq	#0,d5
-	addq.w	#6,sp
-	bra.w	_LAB_12b5e
-_LAB_12b10:
-	move.b	d2,d3
-	bra.w	_LAB_12b50
-_LAB_12b14:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	movea.l	d0,a0
-	adda.l	a0,a0
-	lea	_RestTimeField(a4),a1
-	adda.l	a1,a0
-	addi.w	#$ffff,(a0)
-	move.b	d3,d0
-	ext.w	d0
-	subq.w	#1,d0
-	ext.l	d0
-	movea.l	d0,a0
-	adda.l	a0,a0
-	lea	_RestTimeField(a4),a1
-	adda.l	a1,a0
-	move.b	d3,d0
-	ext.w	d0
-	subq.w	#1,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_TimeUnitSizes(a4),a1
-	move.w	0(a1,d0.l),d0
-	add.w	d0,(a0)
-	subq.b	#1,d3
-_LAB_12b50:
-	move.b	d3,d0
-	ext.w	d0
-	move.b	d4,d1
-	ext.w	d1
-	addq.w	#1,d1
-	cmp.w	d1,d0
-	bge.w	_LAB_12b14
-_LAB_12b5e:
-	bra.w	_LAB_12ac0
-_LAB_12b62:
-	move.b	d4,d0
-	ext.w	d0
-	ext.l	d0
-	movea.l	d0,a0
-	adda.l	a0,a0
-	lea	_RestTimeField(a4),a1
-	adda.l	a1,a0
-	moveq	#0,d0
-	move.b	d5,d0
-	sub.w	d0,(a0)
-	jsr	_NormalizeRestTime
-	bra.w	_LAB_12aba
+; _DecrementRestTime [$12a96-$12b80] is implemented in C (src/)
 
 ; _TwoDigits [$12b80-$12bc2] is implemented in C (src/)
 _LAB_12bc2:

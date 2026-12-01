@@ -5,22 +5,15 @@
 	include	"pod.i"
 
 	xdef	_LAB_2d7c4
-	xdef	_AllocGameMemory
 	xdef	_InitGame
 	xref	_InstallEffectHandlers
-	xref	_InitPlayerPool
-	xref	_InitItemPool
-	xref	_InitTextListPool
-	xref	_InitEffectPool
-	xref	_InitCloudPool
-	xref	_InitCombatTurnPool
-	xref	_InitEclStackPool
 	xref	_InitCheatCode
 	xref	_CreateEmptyPicture
 	xref	_ClearPictureSlots
 	xref	_InitMessageWindow
 	xref	_PadLeft
 	xref	_ReadItemTypes
+	xref	_AllocGameMemory
 	xref	_LoadItemData
 	xref	_ALV_70006
 	xref	_ALV_702e2
@@ -29,22 +22,17 @@
 	xref	_ALV_7033c
 	xref	_ALV_7040e
 	xref	_ALV_7049e
-	xref	_ALV_7063c
 	xref	_ALV_70642
 	xref	_ALV_70672
 	xref	_ALV_706ba
 	xref	_ALV_706cc
 	xref	_ALV_706f6
-	xref	_ALV_7077a
 	xref	_ALV_70888
 	xref	_ALV_708e2
 	xref	_ALV_708fa
-	xref	_ALV_70900
 	xref	_ALV_70918
 	xref	_ALV_709b4
 	xref	_ALV_70a26
-	xref	_ALV_70a38
-	xref	_ALV_70b34
 	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_GameVars
@@ -65,7 +53,6 @@
 	xref	_DemoMode
 	xref	_DAT_75e24
 	xref	_DAT_75e25
-	xref	_Combatants
 	xref	_PartyX
 	xref	_PartyY
 	xref	_PartyFacing
@@ -75,10 +62,7 @@
 	xref	_DAT_76958
 	xref	_DAT_76959
 	xref	_DAT_7695a
-	xref	_ItemTypes
 	xref	_TreasureItems
-	xref	_AreaTargetGrid
-	xref	_ItemDataBlock
 	xref	_EclPC
 	xref	_EclCode
 	xref	_DAT_772b6
@@ -127,54 +111,7 @@ _LAB_2d7c4:
 
 ; _ReadItemTypes [$2d7c8-$2d7f2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AllocGameMemory   [$2d7f2]
-; called from: _GameMain
-; stack parameters: none
-;----------------------------------------------------------------------
-_AllocGameMemory:
-	pea	($410).w
-	jsr	_ALV_70900(a4)                     ; far call -> _AllocDBBuffer
-	move.w	#$28,-(sp)
-	jsr	_ALV_70b34(a4)                     ; far call -> _InitGadgets
-	move.w	#$400,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_GameVars(a4)
-	addi.l	#$ffffffff,_GameVars(a4)
-	move.w	#$1e00,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_EclCode(a4)
-	addi.l	#$ffff8000,_EclCode(a4)
-	move.w	#$810,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_ItemTypes(a4)
-	move.w	#$ab2,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_AreaTargetGrid(a4)
-	move.w	#$4ec,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_Combatants(a4)
-	move.w	#$13ec,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_ItemDataBlock(a4)
-	move.w	#$3a,-(sp)
-	jsr	_InitPlayerPool
-	move.w	#$1c0,-(sp)
-	jsr	_InitItemPool
-	move.w	#$32,-(sp)
-	jsr	_InitEclStackPool
-	move.w	#$190,-(sp)
-	jsr	_InitEffectPool
-	move.w	#$c8,-(sp)
-	jsr	_InitTextListPool
-	move.w	#$14,-(sp)
-	jsr	_InitCloudPool
-	move.w	#$3b,-(sp)
-	jsr	_InitCombatTurnPool
-	jsr	_ALV_7077a(a4)                     ; far call -> _AllocViewMemory
-	jsr	_ALV_7063c(a4)                     ; far call -> _LoadMusicData
-	lea	32(sp),sp
-	rts
+; _AllocGameMemory [$2d7f2-$2d8a0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _InitGame   [$2d8a0]

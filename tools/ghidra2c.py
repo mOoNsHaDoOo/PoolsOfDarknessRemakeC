@@ -52,7 +52,42 @@ TYPEMAP = [
     (r'\bushort\b', 'UWORD'), (r'\bshort\b', 'WORD'), (r'\buint\b', 'UWORD'), (r'\bint\b', 'WORD'),
     (r'\bulong\b', 'ULONG'), (r'\blong\b', 'LONG'), (r'\bbool\b', 'UBYTE'), (r'\bchar\b', 'BYTE'),
     (r'\bcode\b', 'CODE'), (r'\bdword\b', 'ULONG'), (r'\bword\b', 'UWORD'),
+    (r'\bsbyte\b', 'BYTE'), (r'\bint3\b', 'LONG'), (r'\buint3\b', 'ULONG'),
 ]
+
+
+# runtime arithmetic helpers (register arguments D0/D1, declared by
+# tools/sigs.py): their calls become C operators, compiled by SAS/C with its
+# own library routines
+ARITH = {'LongMul': ('LONG', '*'), 'LongDivS': ('LONG', '/'), 'LongModS': ('LONG', '%'),
+         'LongDivU': ('ULONG', '/'), 'LongModU': ('ULONG', '%'),
+         'SndLongMul': ('LONG', '*'), 'SndLongDivS': ('LONG', '/'),
+         'SndLongDivU': ('ULONG', '/'), 'SndLongModU': ('ULONG', '%')}
+
+
+def arith_ops(c):
+    rx = re.compile(r'\b(%s)\(' % '|'.join(ARITH))
+    while True:
+        m = rx.search(c)
+        if not m:
+            return c
+        j, depth, args, st = m.end(), 0, [], m.end()
+        while j < len(c):
+            ch = c[j]
+            if ch in '([':
+                depth += 1
+            elif ch in ')]':
+                if depth == 0:
+                    break
+                depth -= 1
+            elif ch == ',' and depth == 0:
+                args.append(c[st:j].strip()); st = j + 1
+            j += 1
+        args.append(c[st:j].strip())
+        ty, op = ARITH[m.group(1)]
+        if len(args) != 2 or not all(args):
+            return c                 # unexpected form: leave it (SAS/C rejects it)
+        c = c[:m.start()] + '((%s)(%s) %s (%s)(%s))' % (ty, args[0], op, ty, args[1]) + c[j + 1:]
 
 
 def split_struct(body):
@@ -356,12 +391,52 @@ def main():
                     return '%s[%d]' % (nm, (off - o) // sz)
         return 'unk_%03x' % off
 
+    gnames = {v for k, v in names.items() if p.in_data(k)}
+
     def conv(text, a):
         t = text
         # GameVars fields named after the last Ghidra run: unk_XXX -> name
         t = re.sub(r'(GameVars->)unk_([0-9a-f]{3})\b', lambda m: m.group(1) + gv_field(int(m.group(2), 16)), t)
         if renamed:
             t = re.sub(r'\b(%s)\b' % '|'.join(map(re.escape, renamed)), lambda m: renamed[m.group(1)], t)
+        # custom chip registers ($DFFxxx) are left alone: Ghidra does not
+        # give the access size reliably (a byte btst on DMACONR, long writes
+        # to BLTCON0/1), so those functions stay in assembler
+        # constants Ghidra took for addresses outside the program: numbers
+        def notaddr(m):
+            v = int(m.group(2), 16)
+            if p.in_code(v) or p.in_data(v):
+                return m.group(0)
+            return '%s0x%x' % (m.group(1) or '', v)
+        t = re.sub(r'(\(\w+ ?\**\))?&(?:DAT|UNK)_0*([0-9a-f]{5,8})\b', notaddr, t)
+        # xRam000NNNNN: a global Ghidra did not type; read it with the size
+        # it has in the original data
+        def ramref(m):
+            v = int(m.group(2), 16)
+            if not (p.in_code(v) or p.in_data(v)):
+                return m.group(0)
+            n = gtypes.get(v, (1, ''))[0]
+            sgn = m.group(1) in 'clis'
+            ty = {1: 'BYTE', 2: 'WORD', 4: 'LONG'}.get(n, 'LONG')
+            used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
+            return '(*(%s%s *)&%s)' % ('' if sgn else 'U', ty, addr_name(v, names, p))
+        t = re.sub(r'\b([a-z])Ram0*([0-9a-f]{5})\b', ramref, t)
+        # calls through a global that holds a code address
+        def gcall(m):
+            nm = m.group(1)
+            if nm.startswith('DAT_') or nm in gnames:
+                return '(*(LONG (*)())%s)(' % nm
+            return m.group(0)
+        t = re.sub(r'\(\*(\w+)\)\(', gcall, t)
+        if a != -1:                   # not in the prototypes
+            t = arith_ops(t)
+        # comparisons with a null pointer: plain 0 works whatever the
+        # declared type of the other side
+        t = re.sub(r'([!=]=) \(\w+ \*+\)0x0\b', r'\1 0', t)
+        # GameVars is both a type and the global pointer: casts use the tag
+        t = re.sub(r'\(GameVars \*\)', '(struct GameVars *)', t)
+        # OS library bases are typed pointers: offsets are byte offsets
+        t = re.sub(r'\b(SysBase|DOSBase|GfxBase|IntuitionBase) \+ ', r'(UBYTE *)\1 + ', t)
         for rx, rep in TYPEMAP:
             t = re.sub(rx, rep, t)
 
@@ -432,6 +507,8 @@ def main():
     for a, sig in sorted(protos.items()):
         if addr_name(a, names, p) in manual_protos:
             continue                  # readable prototype in pod_manual.h
+        if addr_name(a, names, p) in ARITH:
+            continue                  # register arguments: calls become operators
         s = conv(sig, -1)
         if not s.strip() or '(' not in s:
             continue
@@ -630,6 +707,17 @@ def main():
     for f in glob.glob(os.path.join(ROOT, 'src', '*.c')):
         if 'Generated by tools/ghidra2c.py' in open(f).read(300):     # generated files only
             os.remove(f)
+    declared = set(manual_protos)
+    for ps in modprotos.values():
+        declared |= {re.search(r'(\w+)\(', s).group(1) for s in ps if re.search(r'(\w+)\(', s)}
+    fnnames = {addr_name(f, names, p) for f in p.funcs}
+    for m, fs in out.items():
+        body = '\n'.join(fs)
+        miss = sorted({x for x in re.findall(r'\b([A-Z]\w+)\b(?!\s*\()', body)
+                       if x in fnnames and x not in declared})
+        if miss:
+            file_ext.setdefault(m, {}).update({x: 'extern LONG %s();   /* no prototype: used as a value */' % x
+                                               for x in miss})
     for m, fs in out.items():
         base, _, k = m.partition('_')
         fn = fnames.get(base, base) + ('_' + k if k else '')

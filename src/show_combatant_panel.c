@@ -100,7 +100,7 @@ void ShowCombatantPanel(Player *p1)
     PrintAt(0x17,5,10,0,(LONG)LAB_292b2 /* "AC" */);
     PrintArmorClass(p1,0x1a,5);
     TextRow = 5;
-    if (p1->readied[0] != (Item *)0x0) {
+    if (p1->readied[0] != 0) {
       PrintItemName((WORD)((ULONG)p1 >> 0x10),(WORD)p1,p1->readied[0],0,0,0,0);
       PrintTextBox(0x17,7,0x26,9,10,0,1,p1->readied[0]->name);
     }

@@ -40,7 +40,7 @@ void RemoveCombatMonsters(void)
   
   GameVars->monsters_removed = 0;
   pPVar2 = PartyList;
-  while (pPVar2 != (Player *)0x0) {
+  while (pPVar2 != 0) {
     if ((pPVar2->turn->not_party == 1) || (pPVar2->combat_side == 1)) {
       DAT_77b21 = 1;
       if (pPVar2->active == 0) {
@@ -52,7 +52,7 @@ void RemoveCombatMonsters(void)
       pPVar2 = pPVar1;
     }
     else {
-      if (pPVar2->turn != (CombatTurn *)0x0) {
+      if (pPVar2->turn != 0) {
         PoolFree((LONG)pPVar2->turn,0x1a,(UBYTE *)&CombatTurnPool);
         pPVar2->turn = (CombatTurn *)0x0;
       }
@@ -85,7 +85,7 @@ void EndCombat(void)
   RemoveCombatMonsters();
   if (DemoMode == '\0') {
     DAT_772c1 = 1;
-    for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+    for (p1 = PartyList; p1 != 0; p1 = p1->next) {
       RecalcStats(p1);
     }
     if (PartyGone == '\0') {
@@ -95,7 +95,7 @@ void EndCombat(void)
       }
       else {
         pIVar2 = TreasureItems;
-        while (pIVar2 != (Item *)0x0) {
+        while (pIVar2 != 0) {
           pIVar1 = pIVar2->next;
           local_8 = pIVar2;
           FreeItem((UBYTE *)&local_8);

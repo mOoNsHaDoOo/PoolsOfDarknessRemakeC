@@ -8,7 +8,8 @@
  *   SetPicturePalette, TranslatePictureColours, CopyGlibEntry,
  *   ClearPictureSlots, FillHalfCellRect, SaveScreenArea,
  *   RestoreScreenArea, BackdropHookNop, FUN_2cad2, ViewHookNop1,
- *   ViewHookNop2, LastInputAccepted, InitMessageWindow, IsPunctuation
+ *   ViewHookNop2, LastInputAccepted, InitMessageWindow, PrintAt,
+ *   PrintCharAt, IsPunctuation
  * Prototypes: include/screen_text.h;
  * the other functions of the module: asm/m2c418.asm */
 
@@ -20,7 +21,10 @@ extern volatile LONG DAT_721b4;
 extern volatile UBYTE DAT_74a48;
 extern volatile BYTE DrawMode;
 extern volatile BYTE DrawingOnFront;
+extern volatile BYTE GameMode;
 extern volatile BYTE InputAccepted;
+extern __far BYTE LAB_2cd3c[];
+extern __far BYTE LAB_2cd3f[];
 extern volatile UBYTE PaletteChanged;
 extern volatile UBYTE PicturePalette;
 extern volatile UWORD PictureSlots;
@@ -172,7 +176,7 @@ void SetCurrentPicture(UBYTE *p1)
   UBYTE *p2_00;
   WORD p3;
   
-  if (p1 == (UBYTE *)0x0) {
+  if (p1 == 0) {
     lVar1 = -1;
   }
   else {
@@ -182,7 +186,7 @@ void SetCurrentPicture(UBYTE *p1)
     PaletteChanged = 1;
     CurrentPicture = p1;
     DAT_721b4 = lVar1;
-    if (p1 != (UBYTE *)0x0) {
+    if (p1 != 0) {
       p3 = 0x60;
       p2_00 = &PicturePalette;
       p2 = 0;
@@ -208,7 +212,7 @@ void FadeToPicturePalette(UBYTE *p1)
   WORD p3;
   UBYTE auStack_64 [160];   /* Ghidra: 96 */
   
-  if (p1 == (UBYTE *)0x0) {
+  if (p1 == 0) {
     SetMem(auStack_64,0x60,0);
   }
   else {
@@ -289,7 +293,7 @@ void CopyGlibEntry(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4,WORD p5)
   UWORD uVar7;
   WORD p3_00;
   
-  if (p1 == (UBYTE *)0x0) {
+  if (p1 == 0) {
     GlibResizeItem(*(WORD *)p4,p5 & 0xff,0);
     return;
   }
@@ -480,6 +484,88 @@ void InitMessageWindow(void)
   PushMessageWindow(0x1f9e,1);
   SetMessageColour(0x6a);
   SetMessageBeep(1);
+  return;
+}
+
+/*
+ * PrintAt   [$2cb00, original module m2c418]
+ * called from: AddMenuBarGadgets, AimMenu, AppraiseGems, AskStopResting, CampMenu, CastSpell, CastSpellMessage, CheckSaveDisk ...
+ */
+void PrintAt(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5,...)
+
+{
+    LONG frame_[19];   /* original stack frame: auStack_3b=-$3b, auStack_12=-$12, local_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
+  UWORD uStack00000010;
+
+  
+  FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2cd3c /* "%r" */,p5,&uStack00000010);
+  UpdateScreen();
+  if ((UBYTE)p4 == 0) {
+    if ((UBYTE)p2 < 0x17) {
+      (*(UBYTE *)((UBYTE *)&p4 + 1)) = 0;
+    }
+    else {
+      (*(UBYTE *)((UBYTE *)&p4 + 1)) = 6;
+      if ((UBYTE)p3 == 6) {
+        (*(UBYTE *)((UBYTE *)&p3 + 1)) = 10;
+      }
+      else if ((UBYTE)p3 == 10) {
+        (*(UBYTE *)((UBYTE *)&p3 + 1)) = 10;
+      }
+    }
+  }
+  if ((UBYTE)p2 == 0x18) {
+    VirtualToPixel(0x1f9e,8000,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 54)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 52)));
+    (*(WORD *)((UBYTE *)frame_ + 54)) = (*(WORD *)((UBYTE *)frame_ + 54)) + 1;
+    (*(UBYTE *)((UBYTE *)&p1 + 1)) = (UBYTE)p1 + 1;
+    VirtualToPixel((*(WORD *)((UBYTE *)frame_ + 54)),0,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 52)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 50)));
+    VirtualToPixel(0x1fa2,(UWORD)(UBYTE)p1 * 4 + 8000,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 44)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 48)));
+    (*(WORD *)((UBYTE *)frame_ + 44)) = (*(WORD *)((UBYTE *)frame_ + 44)) + 1;
+    (*(WORD *)((UBYTE *)frame_ + 50)) = strlen(((UBYTE *)((UBYTE *)frame_ + 1)));
+    VirtualToPixel(0,((*(WORD *)((UBYTE *)frame_ + 50)) + (UWORD)(UBYTE)p1) * 4 + 8000,((UBYTE *)((UBYTE *)frame_ + 42)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 46)));
+    FillRect((*(WORD *)((UBYTE *)frame_ + 52)) + -2,(*(WORD *)((UBYTE *)frame_ + 48)) + -1,(*(WORD *)((UBYTE *)frame_ + 52)) + -1,(*(WORD *)((UBYTE *)frame_ + 46)) + 1,0);
+    FillRect((*(WORD *)((UBYTE *)frame_ + 52)) + -1,(*(WORD *)((UBYTE *)frame_ + 48)),(*(WORD *)((UBYTE *)frame_ + 52)),(*(WORD *)((UBYTE *)frame_ + 46)),(UWORD)(UBYTE)p4);
+    FillRect((*(WORD *)((UBYTE *)frame_ + 52)) + -1,(*(WORD *)((UBYTE *)frame_ + 48)) + -1,(*(WORD *)((UBYTE *)frame_ + 44)),(*(WORD *)((UBYTE *)frame_ + 48)),0);
+    FillRect((*(WORD *)((UBYTE *)frame_ + 52)) + -1,(*(WORD *)((UBYTE *)frame_ + 46)),(*(WORD *)((UBYTE *)frame_ + 44)),(*(WORD *)((UBYTE *)frame_ + 46)) + 1,0);
+    FillRect((*(WORD *)((UBYTE *)frame_ + 44)),(*(WORD *)((UBYTE *)frame_ + 48)) + -1,(*(WORD *)((UBYTE *)frame_ + 44)) + 1,(*(WORD *)((UBYTE *)frame_ + 46)) + 1,0);
+  }
+  else if ((GameMode == GM_COMBAT) && ((UBYTE)p2 == 0x17)) {
+    (*(WORD *)((UBYTE *)frame_ + 54)) = 0x1f99;
+    (*(UBYTE *)((UBYTE *)&p1 + 1)) = (UBYTE)p1 + 1;
+    VirtualToPixel(0x1f99,(UWORD)(UBYTE)p1 * 4 + 8000,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 44)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 48)));
+    (*(WORD *)((UBYTE *)frame_ + 50)) = strlen(((UBYTE *)((UBYTE *)frame_ + 1)));
+    FillRect((*(WORD *)((UBYTE *)frame_ + 44)) + -1,(UWORD)(UBYTE)p1 * 4 + 8000,(*(WORD *)((UBYTE *)frame_ + 44)),((*(WORD *)((UBYTE *)frame_ + 50)) + (UWORD)(UBYTE)p1) * 4 + 8000,
+             (UWORD)(UBYTE)p4);
+  }
+  else {
+    (*(WORD *)((UBYTE *)frame_ + 54)) = (p2 & 0xffU) * 4 + 8000;
+  }
+  PrintAtColour((*(WORD *)((UBYTE *)frame_ + 54)),(UWORD)(UBYTE)p1 * 4 + 8000,(UWORD)(UBYTE)p3 + (UWORD)(UBYTE)p4 * 0x10,(LONG)LAB_2cd3f /* "%s" */,
+                ((UBYTE *)((UBYTE *)frame_ + 1)));
+  return;
+}
+
+/*
+ * PrintCharAt   [$2cd42, original module m2c418]
+ * called from: PrintTextBox
+ */
+void PrintCharAt(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
+
+{
+  WORD iVar1;
+  
+  if ((UBYTE)p4 == 0) {
+    if ((UBYTE)p2 < 0x17) {
+      (*(UBYTE *)((UBYTE *)&p4 + 1)) = 0;
+    }
+    else {
+      (*(UBYTE *)((UBYTE *)&p4 + 1)) = 6;
+    }
+  }
+  for (iVar1 = 0; iVar1 < (WORD)(p5 & 0xffU); iVar1++) {
+    PrintAtColour((p2 & 0xffU) * 4 + 8000,(p1 & 0xffU) * 4 + 8000 + iVar1 * 4,
+                  (p3 & 0xffU) + (UWORD)(UBYTE)p4 * 0x10,(LONG)FUN_2cdbc,p6 & 0xff);
+  }
   return;
 }
 

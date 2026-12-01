@@ -4,11 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_InitSound
 	xdef	_SoundStopAll
 	xdef	_SoundTone
 	xdef	_StartAudioIO
-	xref	_OpenAudio
+	xref	_InitSound
 	xref	_CloseAudio
 	xref	_CloseSound
 	xref	_MusicHookNop
@@ -17,113 +16,15 @@
 	xref	_SetVoiceInstrument
 	xref	_SoundNote
 	xref	_ErrorBuzz
-	xref	_AllocSampleBuffer
 	xref	_DoBeginIO
-	xref	_CreatePort
-	xref	_ALV_7087c
-	xref	_ALV_70a20
-	xref	_ALV_70c0c
-	xref	_DAT_73e70
-	xref	_DAT_73e82
-	xref	_DAT_73eb8
-	xref	_DAT_7570a
 	xref	_SoundOn
-	xref	_NoiseWave
 	xref	_ToneWaveLong
 	xref	_ToneWaveMid
 	xref	_ToneWaveform
-	xref	_AudioRequest
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _InitSound   [$5709c]
-; called from: $70aee, _InitMusic
-; stack parameters: none
-;----------------------------------------------------------------------
-_InitSound:
-	movem.l	d2,-(sp)
-	jsr	_AllocSampleBuffer
-	pea	($10003).l
-	pea	($44).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_AudioRequest(a4)
-	clr.l	-(sp)
-	clr.l	-(sp)
-	jsr	_CreatePort
-	movea.l	_AudioRequest(a4),a0
-	move.l	d0,14(a0)
-	jsr	_OpenAudio
-	pea	($10003).l
-	pea	($12).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_ToneWaveform(a4)
-	move.w	#$12,-(sp)
-	move.l	_ToneWaveform(a4),-(sp)
-	pea	_DAT_73e70(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	pea	($10003).l
-	pea	($36).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_ToneWaveMid(a4)
-	move.w	#$36,-(sp)
-	move.l	_ToneWaveMid(a4),-(sp)
-	pea	_DAT_73e82(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	52(sp),sp
-	pea	($10003).l
-	pea	($6c).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_ToneWaveLong(a4)
-	move.w	#$6c,-(sp)
-	move.l	_ToneWaveLong(a4),-(sp)
-	pea	_DAT_73eb8(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	pea	($10003).l
-	pea	($200).w
-	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_NoiseWave(a4)
-	moveq	#0,d2
-	lea	26(sp),sp
-_LAB_5714c:
-	move.w	#$100,-(sp)
-	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow
-	movea.l	_NoiseWave(a4),a0
-	move.b	d0,0(a0,d2.w)
-	addq.w	#2,sp
-	addq.w	#1,d2
-	cmpi.w	#$200,d2
-	blt.w	_LAB_5714c
-	moveq	#0,d2
-_LAB_57168:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	clr.w	8(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.w	#9,4(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.l	_ToneWaveform(a4),0(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.w	#$fa,6(a0,d0.l)
-	lea	_DAT_7570a(a4),a0
-	clr.b	0(a0,d2.w)
-	addq.w	#1,d2
-	cmpi.w	#4,d2
-	blt.w	_LAB_57168
-	move.b	#1,_SoundOn(a4)
-	movem.l	(sp)+,d2
-	rts
+; _InitSound [$5709c-$571ca] is implemented in C (src/)
 
 ; _CloseAudio [$571ca-$571da] is implemented in C (src/)
 

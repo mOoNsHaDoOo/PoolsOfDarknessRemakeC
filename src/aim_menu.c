@@ -26,7 +26,7 @@ extern volatile UBYTE SpecialChoiceFlag;
  * ShowMissileAttack   [$19fd4, original module m19f24]
  * called from: AttackTarget
  */
-void ShowMissileAttack(Player *p1,Player *p2,Player *p3)
+void ShowMissileAttack(Player *p1,Player *p2,UBYTE *p3)
 
 {
   UBYTE bVar1;
@@ -40,7 +40,7 @@ void ShowMissileAttack(Player *p1,Player *p2,Player *p3)
   bVar1 = DirectionToward(p1,p2);
   p5 = 1;
   p6 = 10;
-  cVar2 = *(BYTE *)((LONG)p3->readied + 0x22);
+  cVar2 = p3[0x2e];
   if ((cVar2 == 2) || (cVar2 == 3)) {
 L_1a01a:
     LoadMissileFrames(0x12);
@@ -102,7 +102,7 @@ void ComputeEnemyStrength(void)
   
   uVar1 = 0;
   uVar2 = 0;
-  for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+  for (pPVar3 = PartyList; pPVar3 != 0; pPVar3 = pPVar3->next) {
     if ((pPVar3->combat_side == 1) && (pPVar3->status != 9)) {
       if (pPVar3->active != 0) {
         uVar2 = pPVar3->hp + uVar2;
@@ -189,8 +189,8 @@ BYTE AimMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
     if (bVar4 == 3) {
       if (((*(UWORD *)((UBYTE *)frame_ + 2)) <= (p3 & 0xffU)) && ((BYTE)p7 != '\0')) {
         if ((BYTE)p4 == '\0') {
-          if ((((BYTE)p6 != '\0') && (p2 != (Player *)0x0)) ||
-             (((BYTE)p5 != '\0' && (p2 == (Player *)0x0)))) {
+          if ((((BYTE)p6 != '\0') && (p2 != 0)) ||
+             (((BYTE)p5 != '\0' && (p2 == 0)))) {
             MenuAddEntry(3,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
           }
         }
@@ -215,7 +215,7 @@ BYTE AimMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
     }
     p1_00 = (UWORD)(UBYTE)(bVar4 + 1);
   }
-  if (p2 != (Player *)0x0) {
+  if (p2 != 0) {
     SetCombatantFrame(p2,3,1);
     RedrawCombatPanel = 1;
     ShowCombatantPanel(p2);

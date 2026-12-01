@@ -10,7 +10,6 @@
 	xdef	_LAB_55c70
 	xdef	_FileRead
 	xdef	_FileReadLong
-	xdef	_FormatLongDigits
 	xdef	_FormatCore
 	xref	_AllocBlockShort
 	xref	_AllocBlock
@@ -46,6 +45,7 @@
 	xref	_ConsolePutString
 	xref	_CharPosition
 	xref	_FormatDigits
+	xref	_FormatLongDigits
 	xref	_SetFileExtension
 	xref	_FilePartOf
 	xref	_ExtensionOf
@@ -53,8 +53,6 @@
 	xref	_DirPartOf
 	xref	_AppendPathPart
 	xref	_Read
-	xref	_ALV_70bdc
-	xref	_ALV_70be2
 	xref	_FileHandles
 	xref	_FormatToPtr
 
@@ -198,71 +196,7 @@ _FileReadLong:
 
 ; _FormatDigits [$56168-$561e2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FormatLongDigits   [$561e2]
-; called from: _FormatCore, _FormatLongDigits
-; stack parameters: 4(sp) long, 8(sp) word, 10(sp) byte, 12(sp) word, 14(sp) ptr
-;----------------------------------------------------------------------
-_FormatLongDigits:
-	movem.l	d2-d5/a2,-(sp)
-	move.l	24(sp),d5
-	move.w	28(sp),d3
-	move.b	31(sp),d4
-	move.w	32(sp),d2
-	movea.l	34(sp),a2
-	moveq	#0,d0
-	move.w	d2,d0
-	cmp.l	d5,d0
-	bgt.w	_LAB_56226
-	move.l	a2,-(sp)
-	move.w	d2,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	d3,d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.l	d5,d0
-	moveq	#0,d1
-	move.w	d2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,-(sp)
-	bsr.w	_FormatLongDigits
-	lea	14(sp),sp
-	bra.w	_LAB_5623c
-_LAB_56226:
-	subq.w	#1,d3
-	ble.w	_LAB_5623c
-	tst.b	d4
-	beq.w	_LAB_56232
-	moveq	#$30,d0
-	bra.w	_LAB_56234
-_LAB_56232:
-	moveq	#$20,d0
-_LAB_56234:
-	move.w	d0,-(sp)
-	jsr	(a2)
-	addq.w	#2,sp
-	bra.w	_LAB_56226
-_LAB_5623c:
-	move.l	d5,d0
-	moveq	#0,d1
-	move.w	d2,d1
-	jsr	_ALV_70be2(a4)                     ; far call -> _LongModS
-	move.w	d0,d2
-	cmpi.w	#9,d2
-	bls.w	_LAB_56252
-	moveq	#$37,d0
-	bra.w	_LAB_56254
-_LAB_56252:
-	moveq	#$30,d0
-_LAB_56254:
-	add.w	d2,d0
-	move.w	d0,-(sp)
-	jsr	(a2)
-	addq.w	#2,sp
-	movem.l	(sp)+,d2-d5/a2
-	rts
+; _FormatLongDigits [$561e2-$56262] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FormatCore   [$56262]
@@ -526,7 +460,7 @@ _LAB_5649e:
 	movea.l	-18(a5),a0
 	addq.l	#4,-18(a5)
 	move.l	(a0),-(sp)
-	jsr	_FormatLongDigits(pc)
+	jsr	_FormatLongDigits
 	move.l	-18(a5),-8(a5)
 	lea	14(sp),sp
 	bra.w	_LAB_56750

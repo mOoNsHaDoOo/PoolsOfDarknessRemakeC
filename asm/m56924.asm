@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xdef	_CreateDirectory
-	xdef	_FindByteIndex
-	xdef	_FindByteBackward
-	xdef	_FindWordIndex
 	xdef	_LAB_56ae8
 	xref	_MakeDir
 	xref	_FindCharPtr
+	xref	_FindByteIndex
+	xref	_FindByteBackward
 	xref	_FindEitherByte
+	xref	_FindWordIndex
 	xref	_StringsEqualNoCase
 	xref	_StringAfterNoCase
 	xref	_OpenPrinter
@@ -24,78 +24,13 @@ _CreateDirectory:
 
 ; _FindCharPtr [$56946-$56968] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FindByteIndex   [$56968]
-; called from: $70abe, _PickIconColour, _PurgeResourceGroup, _ResourceSize, _SetupResourceGroup
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) byte
-;----------------------------------------------------------------------
-_FindByteIndex:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-	bra.w	_LAB_56972
-_LAB_56970:
-	addq.w	#1,d2
-_LAB_56972:
-	cmp.w	12(sp),d2
-	bge.w	_LAB_56988
-	movea.l	8(sp),a0
-	addq.l	#1,8(sp)
-	move.b	(a0),d0
-	cmp.b	15(sp),d0
-	bne.w	_LAB_56970
-_LAB_56988:
-	move.w	d2,d0
-	movem.l	(sp)+,d2
-	rts
+; _FindByteIndex [$56968-$56990] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FindByteBackward   [$56990]
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) byte
-;----------------------------------------------------------------------
-_FindByteBackward:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-	bra.w	_LAB_5699a
-_LAB_56998:
-	addq.w	#1,d2
-_LAB_5699a:
-	cmp.w	12(sp),d2
-	bge.w	_LAB_569b0
-	movea.l	8(sp),a0
-	subq.l	#1,8(sp)
-	move.b	(a0),d0
-	cmp.b	15(sp),d0
-	bne.w	_LAB_56998
-_LAB_569b0:
-	move.w	d2,d0
-	neg.w	d0
-	movem.l	(sp)+,d2
-	rts
+; _FindByteBackward [$56990-$569ba] is implemented in C (src/)
 
 ; _FindEitherByte [$569ba-$569e6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FindWordIndex   [$569e6]
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_FindWordIndex:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-	bra.w	_LAB_569f0
-_LAB_569ee:
-	addq.w	#1,d2
-_LAB_569f0:
-	cmp.w	12(sp),d2
-	bge.w	_LAB_56a06
-	movea.l	8(sp),a0
-	addq.l	#2,8(sp)
-	movea.w	(a0),a0
-	cmpa.w	14(sp),a0
-	bne.w	_LAB_569ee
-_LAB_56a06:
-	move.w	d2,d0
-	movem.l	(sp)+,d2
-	rts
+; _FindWordIndex [$569e6-$56a0e] is implemented in C (src/)
 
 ; _StringsEqualNoCase [$56a0e-$56a60] is implemented in C (src/)
 

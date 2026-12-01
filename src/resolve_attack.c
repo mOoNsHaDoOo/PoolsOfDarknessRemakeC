@@ -9,6 +9,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern LONG ChooseCombatSpellTargets();   /* no prototype: used as a value */
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile ULONG DAT_76ad8;
@@ -85,7 +86,7 @@ void ResolveAttack(Player *p1,Player *p2,WORD p3,UBYTE *p4,Player *p5)
   p1->turn->has_attacked = 1;
   cVar4 = IsHelpless(p2);
   if (cVar4 == '\0') {
-    if ((p1->readied[0] != (Item *)0x0) && ((0x80 < p2->combat_size || (1 < (p2->combat_size & 7))))
+    if ((p1->readied[0] != 0) && ((0x80 < p2->combat_size || (1 < (p2->combat_size & 7))))
        ) {
       pIVar10 = ItemTypes + p1->readied[0]->type;
       (*(UBYTE *)((UBYTE *)&(*(ULONG *)((UBYTE *)frame_ + 4)) + 0)) = pIVar10->slot;
@@ -156,7 +157,7 @@ void ResolveAttack(Player *p1,Player *p2,WORD p3,UBYTE *p4,Player *p5)
       }
     }
     if (!bVar2) {
-      if (p5 == (Player *)0x0) {
+      if (p5 == 0) {
         PlaySound(10);
       }
       DealDamage(p1,p2,uVar7,0,0,0);

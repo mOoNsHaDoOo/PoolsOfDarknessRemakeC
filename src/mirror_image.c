@@ -25,7 +25,7 @@ void MirrorImage(Player *p1,WORD p2)
 
   
   p1_00 = (UBYTE *)ImageHeader((UBYTE *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 0)));
-  if (p1_00 != (UBYTE *)0x0) {
+  if (p1_00 != 0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf0) == 0) {
       iVar3 = 4;
     }

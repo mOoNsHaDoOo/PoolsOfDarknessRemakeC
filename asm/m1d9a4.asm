@@ -5,15 +5,14 @@
 	include	"pod.i"
 
 	xdef	_EditCombatIcon
-	xdef	_SetStartingLevels
 	xdef	_LAB_1e6b4
 	xref	_ChooseIconHead
 	xref	_ChooseIconBody
 	xref	_IconEditorMain
+	xref	_SetStartingLevels
 	xref	_ApplyAbilityLimits
 	xref	_ApplyRaceTraits
 	xref	_AskCharacterName
-	xref	_ALV_70132
 	xref	_ALV_70426
 	xref	_ALV_70a20
 	xref	_IconEditorDone
@@ -112,135 +111,7 @@ _LAB_1da7c:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _SetStartingLevels   [$1da82]
-; called from: _InitNewCharacterClass
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_SetStartingLevels:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.b	89(a2),d0
-	ext.w	d0
-	bra.w	_LAB_1dc1a
-_LAB_1da94:
-	move.b	89(a2),d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	move.b	#1,0(a0,d0.w)
-	bra.w	_LAB_1dc2a
-_LAB_1daaa:
-	move.b	89(a2),d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	move.b	#1,0(a0,d0.w)
-	bra.w	_LAB_1dc2a
-_LAB_1dac0:
-	move.b	#1,128(a2)
-	move.b	#1,160(a2)
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#8,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
-	lea	12(sp),sp
-	bra.w	_LAB_1dc2a
-_LAB_1dae6:
-	move.b	#1,161(a2)
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$69,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
-	lea	12(sp),sp
-	bra.w	_LAB_1dc2a
-_LAB_1db06:
-	move.b	#1,157(a2)
-	move.b	#1,159(a2)
-	move.l	#$b71b0,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1db1e:
-	move.b	#1,157(a2)
-	move.b	#1,159(a2)
-	move.b	#1,162(a2)
-	move.l	#$7a120,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1db3c:
-	move.b	#1,157(a2)
-	move.b	#1,161(a2)
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$69,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
-	move.l	#$b71b0,68(a2)
-	lea	12(sp),sp
-	bra.w	_LAB_1dc2a
-_LAB_1db6a:
-	move.b	#1,157(a2)
-	move.b	#1,162(a2)
-	move.l	#$b71b0,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1db82:
-	move.b	#1,157(a2)
-	move.b	#1,163(a2)
-	move.l	#$b71b0,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1db9a:
-	move.b	#1,159(a2)
-	move.b	#1,162(a2)
-	move.l	#$b71b0,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1dbb0:
-	move.b	#1,159(a2)
-	move.b	#1,163(a2)
-	move.l	#$b71b0,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1dbc6:
-	move.b	#1,159(a2)
-	move.b	#1,162(a2)
-	move.b	#1,163(a2)
-	move.l	#$7a120,68(a2)
-	bra.w	_LAB_1dc2a
-_LAB_1dbe2:
-	move.b	#1,162(a2)
-	move.b	#1,163(a2)
-	move.l	#$b71b0,68(a2)
-	bra.w	_LAB_1dc2a
-_JTAB_1dbf8:
-	dc.w	_LAB_1da94-_LAB_1dc28
-	dc.w	_LAB_1dc2a-_LAB_1dc28
-	dc.w	_LAB_1da94-_LAB_1dc28
-	dc.w	_LAB_1dac0-_LAB_1dc28
-	dc.w	_LAB_1dae6-_LAB_1dc28
-	dc.w	_LAB_1daaa-_LAB_1dc28
-	dc.w	_LAB_1daaa-_LAB_1dc28
-	dc.w	_LAB_1dc2a-_LAB_1dc28
-	dc.w	_LAB_1db06-_LAB_1dc28
-	dc.w	_LAB_1db1e-_LAB_1dc28
-	dc.w	_LAB_1db3c-_LAB_1dc28
-	dc.w	_LAB_1db6a-_LAB_1dc28
-	dc.w	_LAB_1db82-_LAB_1dc28
-	dc.w	_LAB_1db9a-_LAB_1dc28
-	dc.w	_LAB_1dbb0-_LAB_1dc28
-	dc.w	_LAB_1dbc6-_LAB_1dc28
-	dc.w	_LAB_1dbe2-_LAB_1dc28
-_LAB_1dc1a:
-	cmpi.w	#$11,d0
-	bcc.w	_LAB_1dc2a
-	add.w	d0,d0
-	move.w	_JTAB_1dbf8(pc,d0.w),d0
-_LAB_1dc26:
-	jmp	_LAB_1dc28(pc,d0.w)
-_LAB_1dc28	equ	_LAB_1dc26+2
-_LAB_1dc2a:
-	movem.l	(sp)+,a2
-	rts
+; _SetStartingLevels [$1da82-$1dc30] is implemented in C (src/)
 
 ; _ApplyAbilityLimits [$1dc30-$1e524] is implemented in C (src/)
 

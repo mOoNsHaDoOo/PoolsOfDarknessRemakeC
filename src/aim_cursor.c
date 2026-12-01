@@ -37,7 +37,7 @@ LONG AimCycleTarget(WORD p1,Player *p2)
   Player *pPVar3;
   
   DAT_76ad8 = (Player *)(&Combatants)[(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4]];
-  if (DAT_76ad8 == (Player *)0x0) {
+  if (DAT_76ad8 == 0) {
     DAT_76ad8 = p2;
   }
   if (AimTargetCount == 0) {
@@ -80,7 +80,7 @@ LONG AimCycleTarget(WORD p1,Player *p2)
                  [(LONG)(WORD)(UWORD)(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4] * 6];
   AimTargetY = (&DAT_7629f)
                  [(LONG)(WORD)(UWORD)(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4] * 6];
-  if (((pPVar3 == (Player *)0x0) || (AimTargetX < '\0')) || (AimTargetY < '\0')) {
+  if (((pPVar3 == 0) || (AimTargetX < '\0')) || (AimTargetY < '\0')) {
     pPVar3 = DAT_76ad8;
     AimTargetX = AimPrevX;
     AimTargetY = AimPrevY;

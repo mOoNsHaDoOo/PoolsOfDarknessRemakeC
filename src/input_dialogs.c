@@ -3,8 +3,9 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: InputNumber, SetAltRandomSeed, AltRandomBelow, SetWaitPointer,
  *   PushMessageWindow, SetMessageColour, SetMessageBeep,
- *   PopMessageWindow, InitMusic, CloseMusic, StopMusic,
- *   MusicVoicesActive, UpdateMusic, ReadMusicFile
+ *   PopMessageWindow, PrintMessage, PrintMessageNoWait,
+ *   MessageAskYesNo, InitMusic, CloseMusic, StopMusic,
+ *   MusicVoicesActive, UpdateMusic, SongTimeToTicks, ReadMusicFile
  * Prototypes: include/input_dialogs.h;
  * the other functions of the module: asm/m4e6aa.asm */
 
@@ -56,13 +57,13 @@ WORD InputNumber(WORD p1,WORD p2,UBYTE *p3,WORD p4)
   for (uVar3 = (ULONG)(UWORD)-sVar1; (WORD)uVar3 < -9; uVar3 = (LONG)(WORD)uVar3 / 10 & 0xffff) {
     p3_00++;
   }
-  if (p3 != (UBYTE *)0x0) {
+  if (p3 != 0) {
     FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 8)),(LONG)LAB_4eb40 /* "%r" */,(LONG)p3,(WORD)((ULONG)&p4 >> 0x10),
              (WORD)&p4);
   }
   while( true ) {
     ((UBYTE *)((UBYTE *)frame_ + 0))[0] = 0;
-    if (p3 == (UBYTE *)0x0) {
+    if (p3 == 0) {
       p1_00 = (UBYTE *)0x0;
     }
     else {
@@ -175,6 +176,87 @@ void PopMessageWindow(void)
 }
 
 /*
+ * PrintMessage   [$4ed0c, original module m4e6aa]
+ */
+void PrintMessage(LONG p1,...)
+
+{
+  UWORD uStack00000008;
+  
+  PrintMessageV(p1,(LONG)&uStack00000008);
+  return;
+}
+
+/*
+ * PrintMessageNoWait   [$4ed1c, original module m4e6aa]
+ * called from: AskForDisk, InsertDiskMessage, ShowMessageAndWait
+ */
+void PrintMessageNoWait(LONG p1,...)
+
+{
+  UWORD uStack00000008;
+  
+  SelectDrawBuffer(1);
+  PrintMessageV(p1,(LONG)&uStack00000008);
+  return;
+}
+
+/*
+ * MessageAskYesNo   [$4ed8a, original module m4e6aa]
+ */
+WORD MessageAskYesNo(UBYTE *p1,...)
+
+{
+    LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
+  BYTE cVar2;
+  WORD sVar1;
+  UWORD uStack00000008;
+
+  
+  SelectDrawBuffer(1);
+  if (p1 != 0) {
+    PrintMessageV((LONG)p1,(LONG)&uStack00000008);
+  }
+  Beep();
+  FlushInput();
+  do {
+    cVar2 = KeyPressed();
+    if (cVar2 != '\0') {
+      sVar1 = GetKey();
+      sVar1 = ToLowerCase(sVar1);
+      if (((sVar1 == 0x1b) || (sVar1 == 0x60)) || (sVar1 == 0x6e)) {
+        cVar2 = '\0';
+L_4eeae:
+        if (-1 < WaitPointerImage) {
+          SetPointerFromImage(WaitPointerImage,WaitPointerFrame);
+        }
+        return (WORD)cVar2;
+      }
+      if (sVar1 == 0x79) {
+        cVar2 = 1;
+        goto L_4eeae;
+      }
+      Beep();
+    }
+    sVar1 = GetMouseClick(7,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
+    FUN_5a3a4(*(WORD *)(&MessageWindowY + (LONG)MessageWindowDepth * 2),
+              *(WORD *)(&MessageWindowX + (LONG)MessageWindowDepth * 2) + 8000,(*(WORD *)((UBYTE *)frame_ + 2)),(*(WORD *)((UBYTE *)frame_ + 0)),
+              (UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
+    if ((((*(WORD *)((UBYTE *)frame_ + 2)) < 0) || (3 < (*(WORD *)((UBYTE *)frame_ + 2)))) ||
+       (((*(WORD *)((UBYTE *)frame_ + 0)) < 0 || (0xa0 - *(WORD *)(&MessageWindowX + (LONG)MessageWindowDepth * 2) <= (*(WORD *)((UBYTE *)frame_ + 0)))))) {
+      cVar2 = '\0';
+    }
+    else {
+      cVar2 = 1;
+    }
+    if ((BYTE)sVar1 != '\0') goto L_4eeae;
+    if (-1 < WaitPointerImage) {
+      SetPointerFromImage(WaitPointerImage,WaitPointerFrame + (UWORD)(cVar2 == '\0'));
+    }
+  } while( true );
+}
+
+/*
  * InitMusic   [$4ef9e, original module m4e6aa]
  * called from: InitSystem
  */
@@ -257,6 +339,21 @@ void UpdateMusic(void)
   p1 = GetMusicTicks();
   CallMusicHook(p1);
   return;
+}
+
+/*
+ * SongTimeToTicks   [$4f07e, original module m4e6aa]
+ * called from: StartSongVoices
+ */
+WORD SongTimeToTicks(WORD p1)
+
+{
+  WORD sVar2;
+  LONG lVar1;
+  
+  sVar2 = GetAudioTimeBase();
+  lVar1 = ((LONG)((ULONG)(UWORD)p1 * 0x69) / (LONG)((LONG)(sVar2 * 2)));
+  return (WORD)lVar1;
 }
 
 /*

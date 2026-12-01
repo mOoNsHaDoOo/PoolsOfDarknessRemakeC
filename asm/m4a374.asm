@@ -4,94 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_TempleRaiseDead
 	xdef	_LAB_4a60a
-	xref	_TempleRefuse
 	xref	_TempleCureWounds
+	xref	_TempleRaiseDead
 	xref	_TempleNeutralizePoison
-	xref	_DAT_7345a
-	xref	_DAT_7345e
-	xref	_DAT_73462
-	xref	_CurrentPlayer
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
-	xref	_DAT_75a10
 
 	section	text,code
 
 ; _TempleCureWounds [$4a374-$4a4b2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _TempleRaiseDead   [$4a4b2]
-; called from: _TempleHealMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_TempleRaiseDead:
-	movem.l	d2-d5/a2,-(sp)
-	movea.l	_CurrentPlayer(a4),a2
-	moveq	#0,d4
-	moveq	#0,d3
-	moveq	#1,d2
-	cmpi.b	#6,94(a2)
-	beq.w	_LAB_4a4d0
-	cmpi.b	#1,94(a2)
-	bne.w	_LAB_4a4d2
-_LAB_4a4d0:
-	moveq	#1,d4
-_LAB_4a4d2:
-	cmpi.b	#8,94(a2)
-	bne.w	_LAB_4a4de
-	moveq	#1,d0
-	bra.w	_LAB_4a4e0
-_LAB_4a4de:
-	moveq	#0,d0
-_LAB_4a4e0:
-	move.b	d0,d5
-	cmpi.b	#1,88(a2)
-	bge.w	_LAB_4a4ec
-	moveq	#1,d3
-_LAB_4a4ec:
-	tst.b	d4
-	beq.w	_LAB_4a4f4
-	tst.b	d3
-	beq.w	_LAB_4a524
-_LAB_4a4f4:
-	tst.b	d3
-	beq.w	_LAB_4a506
-	move.l	_DAT_7345a(a4),-(sp)
-	jsr	_TempleRefuse
-	move.b	d0,d2
-	addq.w	#4,sp
-	bra.w	_LAB_4a524
-_LAB_4a506:
-	tst.b	d5
-	beq.w	_LAB_4a518
-	move.l	_DAT_7345e(a4),-(sp)
-	jsr	_TempleRefuse
-	move.b	d0,d2
-	addq.w	#4,sp
-	bra.w	_LAB_4a524
-_LAB_4a518:
-	move.l	_DAT_73462(a4),-(sp)
-	jsr	_TempleRefuse
-	move.b	d0,d2
-	addq.w	#4,sp
-_LAB_4a524:
-	cmpi.b	#1,d2
-	bne.w	_LAB_4a546
-	tst.b	d4
-	beq.w	_LAB_4a546
-	tst.b	d3
-	bne.w	_LAB_4a546
-	tst.b	d5
-	bne.w	_LAB_4a546
-	move.l	a2,_FirstSpellTarget(a4)
-	move.b	#$4b,_CastingSpell(a4)
-	movea.l	_DAT_75a10(a4),a0
-	jsr	(a0)
-_LAB_4a546:
-	movem.l	(sp)+,d2-d5/a2
-	rts
+; _TempleRaiseDead [$4a4b2-$4a54c] is implemented in C (src/)
 
 ; _TempleNeutralizePoison [$4a54c-$4a60a] is implemented in C (src/)
 _LAB_4a60a:

@@ -27,7 +27,7 @@ void RestHourlyStudyTick(UBYTE *p1)
   if (0xb < (UBYTE)*p1) {
     *p1 = 0;
     uVar2 = 1;
-    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
       if (('\0' < (BYTE)p1_00->rest_flag) &&
          (p1_00->rest_flag = p1_00->rest_flag - 1, p1_00->rest_flag == 0)) {
         local_5 = 1;

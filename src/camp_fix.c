@@ -122,7 +122,7 @@ void CountPartyAilments(UBYTE *p1,LONG p2,LONG p3,LONG p4,LONG p5,LONG p6,LONG p
   *(UWORD *)p4 = 0;
   *(UWORD *)p5 = 0;
   *(UWORD *)p6 = 0;
-  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
     CountDrainedLevels(p1_00);
     if (p1_00->status == 7) {
       *(WORD *)p6 = *(WORD *)p6 + 1;
@@ -172,7 +172,7 @@ void CountHealingSpells(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG
   Player *p1_00;
   
   iVar2 = 0;
-  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
     cVar1 = IsPlayerOkay(p1_00);
     if (cVar1 != '\0') {
       if ((DAT_721aa & p1_00->known_spells[0]) != 0) {
@@ -244,7 +244,7 @@ void ComputeHealTime(UBYTE *p1,UBYTE *p2,UBYTE *p3,UBYTE *p4,UBYTE *p5)
   *(UWORD *)p2 = 0;
   *(UWORD *)p1 = 0;
   uVar4 = 0;
-  for (; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (; p1_00 != 0; p1_00 = p1_00->next) {
     cVar3 = IsPlayerOkay(p1_00);
     if ((cVar3 != '\0') && (3 < p1_00->ability[AB_WIS].current)) {
       bVar1 = p1_00->spells_per_level[0];
@@ -287,7 +287,7 @@ void DistributeHealing(UBYTE *p1)
   UWORD p2;
   Player *p1_00;
   
-  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
     if (p1_00->hp < p1_00->hp_max) {
       p2 = (UWORD)p1_00->hp_max - (UWORD)p1_00->hp;
       if (*(UWORD *)p1 < p2) {

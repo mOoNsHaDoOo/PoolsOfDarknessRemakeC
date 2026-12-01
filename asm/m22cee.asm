@@ -4,10 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_AttackRoll
 	xdef	_RollDice
-	xref	_TriggerEvent
 	xref	_EclAttackHits
+	xref	_AttackRoll
 	xref	_SavingThrow
 	xref	_RollDamageDice
 	xref	_AddEffect
@@ -16,125 +15,12 @@
 	xref	_DropEffects
 	xref	_CureEffect
 	xref	_ALV_705ac
-	xref	_GameVars
-	xref	_HitRollValue
-	xref	_DAT_77900
 
 	section	text,code
 
 ; _EclAttackHits [$22cee-$22d80] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AttackRoll   [$22d80]
-; called from: $7011c, _ApplySpellToTargets, _ResolveAttack, _SpellIrresistibleDance
-; stack parameters: 4(sp) ptr, 8(sp) addr, 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_AttackRoll:
-	movem.l	d2-d4,-(sp)
-	moveq	#0,d3
-	moveq	#0,d4
-	move.l	16(sp),-(sp)
-	jsr	_RemoveInvisibility
-	move.w	#$14,-(sp)
-	move.w	#1,-(sp)
-	jsr	_RollDice(pc)
-	move.b	d0,_HitRollValue(a4)
-	cmpi.b	#1,_HitRollValue(a4)
-	addq.w	#8,sp
-	ble.w	_LAB_22e7e
-	cmpi.b	#$10,_HitRollValue(a4)
-	ble.w	_LAB_22dbc
-	move.b	#1,_DAT_77900(a4)
-	bra.w	_LAB_22dc0
-_LAB_22dbc:
-	clr.b	_DAT_77900(a4)
-_LAB_22dc0:
-	cmpi.b	#$14,_HitRollValue(a4)
-	bne.w	_LAB_22dce
-	move.b	#$64,_HitRollValue(a4)
-_LAB_22dce:
-	pea	16(sp)
-	move.w	#$a,-(sp)
-	jsr	_TriggerEvent
-	pea	26(sp)
-	move.w	#$10,-(sp)
-	jsr	_TriggerEvent
-	movea.l	28(sp),a0
-	tst.b	95(a0)
-	lea	12(sp),sp
-	bne.w	_LAB_22e36
-	movea.l	_GameVars(a4),a0
-	move.b	47(a0),d2
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	39(a0),d0
-	bra.w	_LAB_22e24
-_LAB_22e08:
-	addq.b	#2,d2
-	bra.w	_LAB_22e34
-_LAB_22e0c:
-	addq.b	#1,d2
-	bra.w	_LAB_22e34
-_LAB_22e10:
-	subq.b	#1,d2
-	bra.w	_LAB_22e34
-_LAB_22e14:
-	subq.b	#2,d2
-	bra.w	_LAB_22e34
-_JTAB_22e18:
-	dc.w	_LAB_22e34-_LAB_22e32
-	dc.w	_LAB_22e08-_LAB_22e32
-	dc.w	_LAB_22e0c-_LAB_22e32
-	dc.w	_LAB_22e34-_LAB_22e32
-	dc.w	_LAB_22e10-_LAB_22e32
-	dc.w	_LAB_22e14-_LAB_22e32
-_LAB_22e24:
-	cmpi.w	#6,d0
-	bcc.w	_LAB_22e34
-	add.w	d0,d0
-	move.w	_JTAB_22e18(pc,d0.w),d0
-_LAB_22e30:
-	jmp	_LAB_22e32(pc,d0.w)
-_LAB_22e32	equ	_LAB_22e30+2
-_LAB_22e34:
-	bra.w	_LAB_22e3e
-_LAB_22e36:
-	movea.l	_GameVars(a4),a0
-	move.b	1(a0),d2
-_LAB_22e3e:
-	tst.b	_HitRollValue(a4)
-	blt.w	_LAB_22e6a
-	move.b	_HitRollValue(a4),d0
-	ext.w	d0
-	movea.l	16(sp),a0
-	moveq	#0,d1
-	move.b	390(a0),d1
-	add.w	d1,d0
-	move.b	d2,d1
-	ext.w	d1
-	add.w	d1,d0
-	moveq	#0,d1
-	move.b	25(sp),d1
-	cmp.w	d1,d0
-	blt.w	_LAB_22e6a
-	moveq	#1,d3
-	moveq	#1,d4
-_LAB_22e6a:
-	tst.b	_DAT_77900(a4)
-	beq.w	_LAB_22e78
-	tst.b	d3
-	beq.w	_LAB_22e78
-	moveq	#1,d0
-	bra.w	_LAB_22e7a
-_LAB_22e78:
-	moveq	#0,d0
-_LAB_22e7a:
-	move.b	d0,_DAT_77900(a4)
-_LAB_22e7e:
-	move.b	d4,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _AttackRoll [$22d80-$22e88] is implemented in C (src/)
 
 ; _SavingThrow [$22e88-$22f4e] is implemented in C (src/)
 

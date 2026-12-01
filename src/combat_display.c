@@ -13,6 +13,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
 extern UBYTE * volatile CombatIconPic;
 extern Player * volatile CurrentPlayer;
 extern UBYTE DAT_74a26;
@@ -64,7 +65,7 @@ BYTE ComputeMovement(Player *p1)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   p1->movement = p1->movement_base;
-  for (p2 = p1->items; p2 != (Item *)0x0; p2 = p2->next) {
+  for (p2 = p1->items; p2 != 0; p2 = p2->next) {
     if (p2->readied != 0) {
       ApplyArmorMovement(p1,p2->name);
     }
@@ -318,28 +319,29 @@ void MarkSpellCast(Player *p1,WORD p2)
  * DestroyItem   [$29a92, original module m292ca]
  * called from: AttackTarget, DropItemToVault, EclDestroyItems, JoinItems, RemoveItemSpell, RobItems, SellItem, SpellDisintegrate ...
  */
-void DestroyItem(Player *p1,UBYTE *p2)
+void DestroyItem(Player *p1,Player *p2)
 
 {
-  Item *local_8;
+  Player *local_8;
   
-  if (p2[0x2e] == 'I') {
-    while (*(LONG *)(p2 + 0x42) != 0) {
-      local_8 = *(Item **)(p2 + 0x42);
-      *(Item **)(p2 + 0x42) = local_8->contents;
+  if (*(BYTE *)((LONG)p2->readied + 0x22) == 'I') {
+    while (*(LONG *)((LONG)&p2->turn + 2) != 0) {
+      local_8 = *(Player **)((LONG)&p2->turn + 2);
+      *(ULONG *)((LONG)&p2->turn + 2) = *(ULONG *)((LONG)&local_8->turn + 2);
       FreeItem((UBYTE *)&local_8);
     }
   }
-  local_8 = p1->items;
-  if (local_8 == (Item *)p2) {
-    p1->items = *(Item **)(p2 + 0x2a);
+  local_8 = (Player *)p1->items;
+  if (local_8 == p2) {
+    p1->items = *(Item **)((LONG)p2->readied + 0x1e);
   }
   else {
-    for (; (local_8 != (Item *)0x0 && (local_8->next != (Item *)p2)); local_8 = local_8->next) {
+    for (; (local_8 != 0 && (*(Player **)((LONG)local_8->readied + 0x1e) != p2));
+        local_8 = *(Player **)((LONG)local_8->readied + 0x1e)) {
     }
   }
-  local_8->next = *(Item **)(p2 + 0x2a);
-  *(ULONG *)(p2 + 0x2a) = 0;
+  *(Item **)((LONG)local_8->readied + 0x1e) = *(Item **)((LONG)p2->readied + 0x1e);
+  *(ULONG *)((LONG)p2->readied + 0x1e) = 0;
   FreeItem((UBYTE *)&p2);
   return;
 }
@@ -358,11 +360,11 @@ void GiveItemCopy(Player *p1,Player *p2)
   CopyBytes(p2,local_8,0x46);
   *(Item **)((LONG)local_8->readied + 0x1e) = (Item *)0x0;
   pIVar1 = p1->items;
-  if (pIVar1 == (Item *)0x0) {
+  if (pIVar1 == 0) {
     p1->items = (Item *)local_8;
   }
   else {
-    for (; pIVar1->next != (Item *)0x0; pIVar1 = pIVar1->next) {
+    for (; pIVar1->next != 0; pIVar1 = pIVar1->next) {
     }
     pIVar1->next = (Item *)local_8;
   }

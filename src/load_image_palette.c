@@ -33,7 +33,7 @@ void LoadImagePalette(WORD p1,WORD p2)
   sVar2 = p2;
   puVar1 = (UBYTE *)ResourceAddr(p1);
   puVar1 = (UBYTE *)ImageHeader(puVar1,sVar2,(LONG)p3);
-  if (puVar1 != (UBYTE *)0x0) {
+  if (puVar1 != 0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
         cVar3 = PaletteLockedStub();

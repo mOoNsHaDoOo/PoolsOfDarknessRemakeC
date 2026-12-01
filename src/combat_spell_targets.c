@@ -300,7 +300,7 @@ void SetCombatControl(void)
   Player *pPVar3;
   Player *pPVar4;
   
-  for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+  for (pPVar3 = PartyList; pPVar3 != 0; pPVar3 = pPVar3->next) {
     if (pPVar3->combat_side == 0) {
       pPVar3->auto_control = pPVar3->control & 0x80;
     }
@@ -308,11 +308,11 @@ void SetCombatControl(void)
       pPVar3->auto_control = 1;
     }
   }
-  for (pPVar3 = PartyList; pPVar3 != (Player *)0x0; pPVar3 = pPVar3->next) {
+  for (pPVar3 = PartyList; pPVar3 != 0; pPVar3 = pPVar3->next) {
     if ((pPVar3->combat_side == 0) && ((pPVar3->control & 0x80) == 0)) {
       sVar1 = ClassLevel(pPVar3,3);
       if (((BYTE)sVar1 != '\0') && (pPVar3->status == 0)) {
-        for (pPVar4 = PartyList; pPVar4 != (Player *)0x0; pPVar4 = pPVar4->next) {
+        for (pPVar4 = PartyList; pPVar4 != 0; pPVar4 = pPVar4->next) {
           if ((((pPVar4->combat_side == 0) && ((pPVar4->control & 0x80) != 0)) &&
               (pPVar4->auto_control != 0)) &&
              ((pPVar4->status == 0 && (3 < pPVar4->ability[AB_INT].current)))) {
@@ -426,7 +426,7 @@ void MonsterRayAttack(Player *p1)
     bVar9 = CombatantDistance(p1,p2);
     (*(UWORD *)((UBYTE *)frame_ + 2)) = (UWORD)bVar9;
     cVar10 = cVar10 + -1;
-    if (p2 != (Player *)0x0) {
+    if (p2 != 0) {
       if ((2 < (*(UWORD *)((UBYTE *)frame_ + 2))) || (bVar1)) {
         if ((3 < (*(UWORD *)((UBYTE *)frame_ + 2))) || (bVar2)) {
           if ((4 < (*(UWORD *)((UBYTE *)frame_ + 2))) || (bVar3)) {
@@ -496,6 +496,6 @@ void MonsterRayAttack(Player *p1)
         AiPickRayTarget(0,(LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),p1,&(*(UBYTE *)((UBYTE *)frame_ + 1)));
       }
     }
-  } while ((cVar10 != '\0') && (p1->turn->target != (Player *)0x0));
+  } while ((cVar10 != '\0') && (p1->turn->target != 0));
   return;
 }

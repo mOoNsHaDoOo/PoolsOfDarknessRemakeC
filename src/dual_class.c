@@ -148,7 +148,7 @@ void ComputeSpellSlots(Player *p1)
       }
     }
   }
-  for (pIVar7 = p1->items; pIVar7 != (Item *)0x0; pIVar7 = pIVar7->next) {
+  for (pIVar7 = p1->items; pIVar7 != 0; pIVar7 = pIVar7->next) {
     if ((pIVar7->spell_slot[3] == 0x41) && (pIVar7->readied != 0)) {
       p1->spells_per_level[0x16] = p1->spells_per_level[0x16] + p1->spells_per_level[0x16];
     }
@@ -222,11 +222,11 @@ void UpdateClassAbilities(Player *p1)
     }
   }
   for (cVar4 = '\0'; cVar4 < '\r'; cVar4++) {
-    if ((((p1->readied[(WORD)cVar4] != (Item *)0x0) &&
+    if ((((p1->readied[(WORD)cVar4] != 0) &&
          ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar4]->type].class_mask) == 0)) &&
         (p1->readied[(WORD)cVar4]->cursed == 0)) && (p1->readied[(WORD)cVar4]->readied != 0)) {
       CurrentPlayer = p1;
-      ToggleReadyItem(p1->readied[(WORD)cVar4]->name);
+      ToggleReadyItem((Player *)p1->readied[(WORD)cVar4]);
     }
   }
   CurrentPlayer = pPVar1;
@@ -343,7 +343,7 @@ void ComputeSavingThrows(Player *p1)
   
   bVar7 = false;
   pIVar6 = p1->items;
-  while ((pIVar6 != (Item *)0x0 && (!bVar7))) {
+  while ((pIVar6 != 0 && (!bVar7))) {
     if ((0x80 < pIVar6->spell_slot[3]) && (pIVar6->readied != 0)) {
       bVar7 = (pIVar6->spell_slot[3] & 0x7f) == 6;
     }

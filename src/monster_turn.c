@@ -75,7 +75,7 @@ BYTE MonsterTurn(Player *p1)
       }
       HasAmmunition = '\0';
       bVar4 = 1;
-      if (p1->readied[0] != (Item *)0x0) {
+      if (p1->readied[0] != 0) {
         bVar4 = ItemTypes[p1->readied[0]->type].range;
       }
       if ((bVar4 == 0) || (bVar4 == 0xff)) {
@@ -85,7 +85,7 @@ BYTE MonsterTurn(Player *p1)
       if ((p2->active == 0) || (p2->combat_side == 0)) {
         p2 = (Player *)0x0;
       }
-      if ((p2 != (Player *)0x0) && (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
+      if ((p2 != 0) && (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
         (*(BYTE *)((UBYTE *)frame_ + 3)) = CombatantX(p2);
         (*(BYTE *)((UBYTE *)frame_ + 2)) = CombatantY(p2);
         (*(UWORD *)((UBYTE *)frame_ + 8)) = (UWORD)bVar4;
@@ -222,7 +222,7 @@ BYTE CheckCombatHotkeys(Player *p1)
       GodsIntervene();
     }
     else if (cVar1 == ' ') {
-      for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
+      for (pPVar2 = PartyList; pPVar2 != 0; pPVar2 = pPVar2->next) {
         if ((pPVar2->control < 0x80) && (pPVar2->status != 1)) {
           pPVar2->auto_control = 0;
         }

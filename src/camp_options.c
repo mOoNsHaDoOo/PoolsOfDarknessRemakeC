@@ -97,7 +97,7 @@ void MoveMemberUp(void)
   pPVar1 = PartyList;
   pPVar2 = PartyList;
   if (PartyList == CurrentPlayer) {
-    for (; pPVar2->next != (Player *)0x0; pPVar2 = pPVar2->next) {
+    for (; pPVar2->next != 0; pPVar2 = pPVar2->next) {
     }
   }
   else {
@@ -108,7 +108,7 @@ void MoveMemberUp(void)
   }
   pPVar1 = CurrentPlayer->next;
   if (PartyList == CurrentPlayer) {
-    if (pPVar1 != (Player *)0x0) {
+    if (pPVar1 != 0) {
       PartyList = pPVar1;
     }
     pPVar2->next = CurrentPlayer;
@@ -117,7 +117,7 @@ void MoveMemberUp(void)
   else {
     pPVar2->next = pPVar1;
     CurrentPlayer->next = pPVar2;
-    if ((pPVar2 == PartyList) || (pPVar3 == (Player *)0x0)) {
+    if ((pPVar2 == PartyList) || (pPVar3 == 0)) {
       PartyList = CurrentPlayer;
     }
     else {
@@ -143,7 +143,7 @@ void MoveMemberDown(void)
     }
   }
   pPVar1 = CurrentPlayer->next;
-  if (pPVar1 == (Player *)0x0) {
+  if (pPVar1 == 0) {
     CurrentPlayer->next = PartyList;
     PartyList = CurrentPlayer;
     pPVar2->next = (Player *)0x0;

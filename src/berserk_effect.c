@@ -69,7 +69,7 @@ void EffectSlayerDamage(Player *p1,WORD p2,WORD p3,WORD p4)
   WORD sVar1;
   BYTE cVar2;
   
-  if (((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) &&
+  if (((p1->turn != 0) && ((BYTE)p4 == '\0')) &&
      (ActionTarget = p1->turn->target, (ActionTarget->creature_flags2 & 1) != 0)) {
     sVar1 = RollDamageDice(6,6);
     cVar2 = StrengthDamageBonus(p1);
@@ -106,7 +106,7 @@ void BerserkEffect(Player *p1,WORD p2,WORD p3,WORD p4)
   WORD p3_00;
   WORD p4_00;
   
-  if (p1->turn != (CombatTurn *)0x0) {
+  if (p1->turn != 0) {
     if ((BYTE)p4 == '\0') {
       p1->auto_control = 1;
       if (((p1->control & 0x80) == 0) || (p1->control == 0xb3)) {

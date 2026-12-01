@@ -35,7 +35,7 @@ LONG SetGadgetClass(WORD p1,UBYTE *p2)
   UBYTE *puVar1;
   
   puVar1 = (&DAT_73f46)[p1 + -1];
-  if (p2 != (UBYTE *)0x0) {
+  if (p2 != 0) {
     (&DAT_73f46)[p1 + -1] = p2;
   }
   return (LONG)puVar1;

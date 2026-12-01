@@ -46,12 +46,12 @@ void SpellSummon(void)
   else {
     (*(BYTE *)((UBYTE *)frame_ + 2)) = 0x17;
   }
-  for (; (p1 = PartyList, pPVar7 != (Player *)0x0 && (pPVar7->status != 9)); pPVar7 = pPVar7->next)
+  for (; (p1 = PartyList, pPVar7 != 0 && (pPVar7->status != 9)); pPVar7 = pPVar7->next)
   {
   }
   do {
     if (7 < cVar6) {
-      if (((p1 == (Player *)0x0) || (p1->next == (Player *)0x0)) || (p1->status == 9)) {
+      if (((p1 == 0) || (p1->next == 0)) || (p1->status == 9)) {
         bVar3 = true;
         p1 = CurrentPlayer;
       }
@@ -60,7 +60,7 @@ void SpellSummon(void)
       }
       cVar6 = '\0';
     }
-    if ((pPVar7 == (Player *)0x0) || ((*(BYTE *)((UBYTE *)frame_ + 5)) == 2)) {
+    if ((pPVar7 == 0) || ((*(BYTE *)((UBYTE *)frame_ + 5)) == 2)) {
       bVar3 = true;
     }
     else {
@@ -82,7 +82,7 @@ void SpellSummon(void)
             if (cVar5 != '\0') {
               (*(BYTE *)((UBYTE *)frame_ + 5)) = (*(BYTE *)((UBYTE *)frame_ + 5)) + 1;
               pPVar7 = pPVar7->next;
-              if ((pPVar7 == (Player *)0x0) || (pPVar7->status != 9)) {
+              if ((pPVar7 == 0) || (pPVar7->status != 9)) {
                 bVar3 = true;
               }
             }

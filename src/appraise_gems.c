@@ -27,7 +27,7 @@ void TreasureAvailable(UBYTE *p1,UBYTE *p2)
       *p1 = 1;
     }
   }
-  if (TreasureItems != (Item *)0x0) {
+  if (TreasureItems != 0) {
     *p2 = 1;
   }
   return;

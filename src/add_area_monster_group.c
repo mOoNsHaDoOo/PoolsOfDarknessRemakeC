@@ -93,7 +93,7 @@ void AddAreaMonsterGroup(void)
   (*(UBYTE *)((UBYTE *)frame_ + 23)) = (&DAT_70e53)[(ULONG)GameVars->area_style * 2];
   LoadCombatSprites(&LAB_21c42 /* "CPIC" */,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 23)),(UWORD)NextMonsterIconSlot);
   (*(Player * *)((UBYTE *)frame_ + 14))->icon_slot = NextMonsterIconSlot;
-  for (; pPVar15->next != (Player *)0x0; pPVar15 = pPVar15->next) {
+  for (; pPVar15->next != 0; pPVar15 = pPVar15->next) {
   }
   pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 14));
   pPVar15 = pPVar15->next;
@@ -118,8 +118,8 @@ void AddAreaMonsterGroup(void)
     pPVar15->items = (Item *)0x0;
     bVar8++;
     LoadedMonsterCount++;
-    for (; (*(ULONG * *)((UBYTE *)frame_ + 6)) != (ULONG *)0x0; (*(ULONG * *)((UBYTE *)frame_ + 6)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 6)) + 0x2a)) {
-      if (pPVar15->items == (Item *)0x0) {
+    for (; (*(ULONG * *)((UBYTE *)frame_ + 6)) != 0; (*(ULONG * *)((UBYTE *)frame_ + 6)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 6)) + 0x2a)) {
+      if (pPVar15->items == 0) {
         PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&ItemPool);
         iVar7 = 0x10;
         pIVar10 = pPVar15->items;
@@ -154,8 +154,8 @@ void AddAreaMonsterGroup(void)
       }
     }
     (*(ULONG * *)((UBYTE *)frame_ + 6)) = puVar6;
-    for (; (*(ULONG * *)((UBYTE *)frame_ + 2)) != (ULONG *)0x0; (*(ULONG * *)((UBYTE *)frame_ + 2)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 2)) + 6)) {
-      if (pPVar15->effects == (Effect *)0x0) {
+    for (; (*(ULONG * *)((UBYTE *)frame_ + 2)) != 0; (*(ULONG * *)((UBYTE *)frame_ + 2)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 2)) + 6)) {
+      if (pPVar15->effects == 0) {
         PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&EffectPool);
         pEVar2 = pPVar15->effects;
         uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));

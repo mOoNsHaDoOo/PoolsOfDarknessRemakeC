@@ -10,6 +10,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE AreaCount;
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
 extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE EnemySideCount;
@@ -39,7 +40,7 @@ void CountCombatSides(void)
   
   SideCounts = 0;
   EnemySideCount = 0;
-  for (pPVar1 = PartyList; pPVar1 != (Player *)0x0; pPVar1 = pPVar1->next) {
+  for (pPVar1 = PartyList; pPVar1 != 0; pPVar1 = pPVar1->next) {
     if (pPVar1->active != 0) {
       (&SideCounts)[(WORD)(BYTE)pPVar1->combat_side] =
            (&SideCounts)[(WORD)(BYTE)pPVar1->combat_side] + 1;

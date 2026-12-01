@@ -6,6 +6,7 @@
 
 	xdef	_LAB_5341a
 	xdef	_PlotPixel
+	xdef	_ScrollScreenRows
 	xdef	_FUN_54178
 	xdef	_UnpackRleClipped
 	xref	_ResumeDisplay
@@ -26,7 +27,6 @@
 	xref	_SetPen
 	xref	_DrawRect
 	xref	_SetWriteMaskAll
-	xref	_ScrollScreenRows
 	xref	_ScrollArea
 	xref	_BlitScreenBox
 	xref	_LoadPalette
@@ -48,6 +48,8 @@
 	xref	_DrawPackedImage
 	xref	_PutMaskedBlock
 	xref	_OpenTimer
+	xref	_ScrollPlanes
+	xref	_ALV_70a20
 	xref	_Colours32
 	xref	_ColourRemapLoaded
 	xref	_DAT_73a0d
@@ -282,7 +284,179 @@ _LAB_5364a:
 
 ; _SetWriteMaskAll [$537f8-$53804] is implemented in C (src/)
 
-; _ScrollScreenRows [$53804-$539f4] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _ScrollScreenRows   [$53804]
+; called from: _ScrollArea
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
+;----------------------------------------------------------------------
+_ScrollScreenRows:
+	movem.l	d2-d7,-(sp)
+	move.w	28(sp),d3
+	move.w	30(sp),d5
+	move.w	32(sp),d4
+	move.w	34(sp),d7
+	tst.w	d4
+	ble.w	_LAB_538e8
+	move.w	d3,d2
+	add.w	d4,d2
+	move.w	d3,d6
+	move.w	#$28,-(sp)
+	move.w	d5,d0
+	sub.w	d2,d0
+	addq.w	#1,d0
+	move.w	d0,-(sp)
+	move.w	d6,d0
+	muls.w	#$28,d0
+	move.w	d0,-(sp)
+	move.w	d2,d0
+	muls.w	#$28,d0
+	move.w	d0,-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	12(a0,d0.l),-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	8(a0,d0.l),-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	4(a0,d0.l),-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	0(a0,d0.l),-(sp)
+	jsr	_ScrollPlanes
+	tst.b	_Colours32(a4)
+	lea	24(sp),sp
+	beq.w	_LAB_538e4
+	move.w	d5,d0
+	sub.w	d2,d0
+	muls.w	#$28,d0
+	addi.w	#$28,d0
+	move.w	d0,-(sp)
+	move.w	d6,d0
+	muls.w	#$28,d0
+	ext.l	d0
+	move.b	_DrawBufferIndex(a4),d1
+	ext.w	d1
+	muls.w	#$14,d1
+	lea	_ScreenPlanes(a4),a0
+	add.l	16(a0,d1.l),d0
+	move.l	d0,-(sp)
+	move.w	d2,d0
+	muls.w	#$28,d0
+	ext.l	d0
+	move.b	_DrawBufferIndex(a4),d1
+	ext.w	d1
+	muls.w	#$14,d1
+	lea	_ScreenPlanes(a4),a0
+	add.l	16(a0,d1.l),d0
+	move.l	d0,-(sp)
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
+	lea	10(sp),sp
+_LAB_538e4:
+	bra.w	_LAB_539b0
+_LAB_538e8:
+	move.w	d5,d2
+	add.w	d4,d2
+	move.w	d5,d6
+	move.w	#$ffd8,-(sp)
+	move.w	d3,d0
+	sub.w	d2,d0
+	addq.w	#1,d0
+	move.w	d0,-(sp)
+	move.w	d6,d0
+	muls.w	#$28,d0
+	move.w	d0,-(sp)
+	move.w	d2,d0
+	muls.w	#$28,d0
+	move.w	d0,-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	12(a0,d0.l),-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	8(a0,d0.l),-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	4(a0,d0.l),-(sp)
+	move.b	_DrawBufferIndex(a4),d0
+	ext.w	d0
+	muls.w	#$14,d0
+	lea	_ScreenPlanes(a4),a0
+	move.l	0(a0,d0.l),-(sp)
+	jsr	_ScrollPlanes
+	tst.b	_Colours32(a4)
+	lea	24(sp),sp
+	beq.w	_LAB_539b0
+	move.w	d3,d0
+	sub.w	d2,d0
+	muls.w	#$28,d0
+	addi.w	#$28,d0
+	move.w	d0,-(sp)
+	move.w	d3,d0
+	sub.w	d4,d0
+	muls.w	#$28,d0
+	ext.l	d0
+	move.b	_DrawBufferIndex(a4),d1
+	ext.w	d1
+	muls.w	#$14,d1
+	lea	_ScreenPlanes(a4),a0
+	add.l	16(a0,d1.l),d0
+	move.l	d0,-(sp)
+	move.w	d3,d0
+	muls.w	#$28,d0
+	ext.l	d0
+	move.b	_DrawBufferIndex(a4),d1
+	ext.w	d1
+	muls.w	#$14,d1
+	lea	_ScreenPlanes(a4),a0
+	add.l	16(a0,d1.l),d0
+	move.l	d0,-(sp)
+	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
+	lea	10(sp),sp
+_LAB_539b0:
+	tst.w	d7
+	blt.w	_LAB_539ee
+	tst.w	d4
+	ble.w	_LAB_539d4
+	move.w	d7,-(sp)
+	jsr	_ScreenWidth
+	move.w	d0,-(sp)
+	move.w	d5,-(sp)
+	clr.w	-(sp)
+	move.w	d5,d0
+	sub.w	d4,d0
+	move.w	d0,-(sp)
+	jsr	_FillRect
+	lea	10(sp),sp
+	bra.w	_LAB_539ee
+_LAB_539d4:
+	move.w	d7,-(sp)
+	jsr	_ScreenWidth
+	move.w	d0,-(sp)
+	move.w	d3,d0
+	sub.w	d4,d0
+	move.w	d0,-(sp)
+	clr.w	-(sp)
+	move.w	d3,-(sp)
+	jsr	_FillRect
+	lea	10(sp),sp
+_LAB_539ee:
+	movem.l	(sp)+,d2-d7
+	rts
 
 ; _ScrollArea [$539f4-$53b3a] is implemented in C (src/)
 

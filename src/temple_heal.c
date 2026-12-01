@@ -26,7 +26,7 @@ void TempleRemoveCurse(void)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   bVar1 = false;
-  for (pIVar3 = CurrentPlayer->items; pIVar3 != (Item *)0x0 && !bVar1; pIVar3 = pIVar3->next) {
+  for (pIVar3 = CurrentPlayer->items; pIVar3 != 0 && !bVar1; pIVar3 = pIVar3->next) {
     if (pIVar3->cursed != 0) {
       bVar1 = true;
     }

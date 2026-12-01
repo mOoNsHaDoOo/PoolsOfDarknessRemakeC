@@ -154,7 +154,7 @@ void GiveStartingEquipment(Player *p1)
                );
       p1_00->next = (Item *)0x0;
       p1_00->name[0x29] = '\0';
-      if (p1->items == (Item *)0x0) {
+      if (p1->items == 0) {
         p1->items = p1_00;
       }
       else {

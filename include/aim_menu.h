@@ -4,7 +4,7 @@
 #define POD_AIM_MENU_H
 
 BYTE IsBackstab(Player *p1,Player *p2);
-void ShowMissileAttack(Player *p1,Player *p2,Player *p3);
+void ShowMissileAttack(Player *p1,Player *p2,UBYTE *p3);
 void ComputeEnemyStrength(void);
 BYTE SideMaxMovement(Player *p1);
 BYTE ConfirmAttack(Player *p1,Player *p2);

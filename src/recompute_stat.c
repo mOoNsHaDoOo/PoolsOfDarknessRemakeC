@@ -9,6 +9,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
@@ -116,7 +117,7 @@ void RecomputeStat(Player *p1,WORD p2)
   (*(UBYTE *)((UBYTE *)frame_ + 8)) = 0;
   (*(UBYTE *)((UBYTE *)frame_ + 11)) = p1->ability[(WORD)(BYTE)p2].base;
   (*(UBYTE *)((UBYTE *)frame_ + 9)) = p1->exc_strength_base;
-  for (pIVar5 = p1->items; pIVar5 != (Item *)0x0; pIVar5 = pIVar5->next) {
+  for (pIVar5 = p1->items; pIVar5 != 0; pIVar5 = pIVar5->next) {
     if (((0x80 < pIVar5->spell_slot[3]) && (pIVar5->readied != 0)) &&
        (bVar1 = pIVar5->spell_slot[3] & 0x7f, (BYTE)p2 == '\0')) {
       if (bVar1 == 3) {

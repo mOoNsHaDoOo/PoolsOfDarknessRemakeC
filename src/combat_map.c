@@ -17,6 +17,8 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE Bodies;
 extern volatile UBYTE BodyCount;
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
+extern LONG ChooseCombatSpellTargets();   /* no prototype: used as a value */
 extern volatile LONG CloudList;
 extern volatile ULONG CombatIconPic;
 extern volatile UBYTE CombatOccupancy;

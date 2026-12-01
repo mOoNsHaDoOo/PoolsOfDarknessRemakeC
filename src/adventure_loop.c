@@ -321,7 +321,7 @@ void EclLoadPieces(void)
   bVar1 = false;
   bVar3 = 0;
   pPVar4 = PartyList;
-  while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
+  while ((pPVar4 != 0 && (!bVar1))) {
     sVar2 = StringsEqualNoCase(pPVar4->name,auStack_2d);
     if ((sVar2 == 0) || ((pPVar4->control & 0x80) == 0)) {
       pPVar4 = pPVar4->next;

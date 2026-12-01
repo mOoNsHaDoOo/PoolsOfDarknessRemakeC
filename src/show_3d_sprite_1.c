@@ -22,7 +22,7 @@ void Show3DSprite(WORD p1)
     ShowError((LONG)LAB_3dab4 /* "Illegal range in Show3DSprite." */);
     QuitGame();
   }
-  if (PicFilePicture != (UBYTE *)0x0) {
+  if (PicFilePicture != 0) {
     DrawPictureFrameAtCell(3,3,p1 & 0xff,PicFilePicture);
     SetCurrentPicture(PicFilePicture);
     WaitMillis(300);

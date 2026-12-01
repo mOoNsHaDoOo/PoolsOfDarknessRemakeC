@@ -24,9 +24,9 @@ LONG CurrentWeaponItem(Player *p1)
   Item *local_8;
   
   local_8 = (Item *)0x0;
-  if (p1->readied[0] != (Item *)0x0) {
+  if (p1->readied[0] != 0) {
     cVar1 = GetAmmunition(p1,(UBYTE *)&local_8);
-    if ((cVar1 == '\0') || (local_8 == (Item *)0x0)) {
+    if ((cVar1 == '\0') || (local_8 == 0)) {
       local_8 = p1->readied[0];
     }
   }

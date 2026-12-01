@@ -28,7 +28,7 @@ LONG ScanDirNextFiltered(UBYTE *p1)
     while( true ) {
       do {
         p1_00 = (BYTE *)ScanDirNext();
-        if (p1_00 == (BYTE *)0x0) {
+        if (p1_00 == 0) {
           return 0;
         }
         uVar1 = DirEntryIsDir();
@@ -39,7 +39,7 @@ LONG ScanDirNextFiltered(UBYTE *p1)
       if ((*p1_00 != '.') || ((p1_00[1] != '\0' && ((p1_00[1] != '.' || (p1_00[2] != '\0'))))))
       goto L_4fd64;
     }
-    if (ScanDirPattern == (UBYTE *)0x0) break;
+    if (ScanDirPattern == 0) break;
     ExtensionOf(p1_00,(LONG)auStack_53);
     sVar2 = StringsEqualNoCase(ScanDirPattern,auStack_53);
   } while (sVar2 == 0);

@@ -6,12 +6,7 @@
 void FUN_5a8d4(LONG p1,LONG p2);
 void StrCat(LONG p1,LONG p2);
 void StrNCpy(LONG p1,LONG p2,LONG p3);
-LONG LongMul(void);
 void DoBeginIO(UBYTE *p1);
-LONG LongDivS(void);
-WORD LongModS(void);
-void LongModU(void);
-void LongDivU(void);
 LONG LongDivModU(void);
 void RunExitHandlers(WORD p1);
 void FUN_5abba(WORD p1);
@@ -29,11 +24,7 @@ void SndReleaseVoice(void);
 void SndResetVoice(void);
 void FUN_5b680(void);
 void FUN_5b81e(void);
-WORD SndLongDivS(void);
-LONG SndLongModU(void);
-LONG SndLongDivU(void);
 void SndLongDivModU(void);
-LONG SndLongMul(void);
 WORD FUN_5b8ea(void);
 
 #endif

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_MaxPossibleHitPoints
 	xdef	_ListBoxCount
 	xdef	_ListBoxScrollTo
 	xdef	_ListBoxKeys
 	xref	_PickCharacterMenu
 	xref	_ResetDoubleClickTimer
 	xref	_IsDoubleClick
+	xref	_MaxPossibleHitPoints
 	xref	_AdjustLevelHitPoints
 	xref	_ConHpAdjustment
 	xref	_ListBoxPageScroll
@@ -19,7 +19,6 @@
 	xref	_ListBoxInit
 	xref	_ListBoxSelect
 	xref	_ListBoxMove
-	xref	_ALV_702ca
 	xref	_ALV_7036c
 	xref	_ALV_703a2
 	xref	_ALV_7064e
@@ -30,8 +29,6 @@
 	xref	_ALV_70b6a
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
-	xref	_MaxHitDiceLevels
-	xref	_ClassHitDice
 	xref	_CurrentListBox
 
 	section	text,code
@@ -42,286 +39,7 @@
 
 ; _IsDoubleClick [$3406a-$34096] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MaxPossibleHitPoints   [$34096]
-; called from: _AdjustLevelHitPoints, _ModifyConstitution, _ModifyHitPoints
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_MaxPossibleHitPoints:
-	link.w	a5,#$fffc
-	movem.l	d2-d7/a2,-(sp)
-	movea.l	8(a5),a2
-	clr.b	-1(a5)
-	moveq	#0,d4
-	moveq	#0,d2
-	bra.w	_LAB_342d4
-_LAB_340ae:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_340d2
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	move.b	0(a0,d0.w),d0
-	cmp.b	138(a2),d0
-	bhi.w	_LAB_340e4
-_LAB_340d2:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$a4,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_342d2
-_LAB_340e4:
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_702ca(a4)                     ; far call -> _ConHitPointBonus
-	move.b	d0,-3(a5)
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$a4,a0
-	tst.b	0(a0,d0.w)
-	addq.w	#6,sp
-	bls.w	_LAB_34118
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$a4,a0
-	move.b	0(a0,d0.w),d3
-	moveq	#1,d5
-	bra.w	_LAB_34138
-_LAB_34118:
-	addq.b	#1,-1(a5)
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	move.b	0(a0,d0.w),d3
-	tst.b	138(a2)
-	bne.w	_LAB_34134
-	moveq	#1,d0
-	bra.w	_LAB_34136
-_LAB_34134:
-	moveq	#0,d0
-_LAB_34136:
-	move.b	d0,d5
-_LAB_34138:
-	move.b	d2,d0
-	ext.w	d0
-	lea	_MaxHitDiceLevels(a4),a0
-	cmp.b	0(a0,d0.w),d3
-	bcc.w	_LAB_34186
-	tst.b	d5
-	bne.w	_LAB_34158
-	cmp.b	138(a2),d3
-	bls.w	_LAB_34158
-	sub.b	138(a2),d3
-	moveq	#1,d5
-	bra.w	_LAB_34160
-_LAB_34158:
-	cmpi.b	#4,d2
-	bne.w	_LAB_34160
-	addq.b	#1,d3
-_LAB_34160:
-	tst.b	d5
-	beq.w	_LAB_34182
-	move.b	d2,d0
-	ext.w	d0
-	lea	_ClassHitDice(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.b	-3(a5),d0
-	ext.w	d0
-	add.w	d0,d1
-	moveq	#0,d0
-	move.b	d3,d0
-	muls.w	d0,d1
-	add.w	d1,d4
-_LAB_34182:
-	bra.w	_LAB_342d2
-_LAB_34186:
-	tst.b	d5
-	bne.w	_LAB_34210
-	cmp.b	138(a2),d3
-	bls.w	_LAB_34210
-	moveq	#1,d5
-	moveq	#0,d0
-	move.b	138(a2),d0
-	move.b	d2,d1
-	ext.w	d1
-	lea	_MaxHitDiceLevels(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	0(a0,d1.w),d0
-	subq.w	#1,d0
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	blt.w	_LAB_341bc
-	move.b	d3,d7
-	sub.b	138(a2),d7
-	moveq	#0,d6
-	bra.w	_LAB_3420e
-_LAB_341bc:
-	move.b	d2,d0
-	ext.w	d0
-	lea	_MaxHitDiceLevels(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	moveq	#0,d0
-	move.b	138(a2),d0
-	sub.w	d0,d1
-	subq.w	#1,d1
-	move.b	d2,d0
-	ext.w	d0
-	lea	_ClassHitDice(a4),a0
-	move.w	d1,-(sp)
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.b	-3(a5),d0
-	ext.w	d0
-	add.w	d0,d1
-	move.w	(sp)+,d0
-	move.w	d0,d6
-	muls.w	d1,d6
-	moveq	#0,d0
-	move.b	d3,d0
-	move.b	d2,d1
-	ext.w	d1
-	lea	_MaxHitDiceLevels(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	0(a0,d1.w),d0
-	move.w	(sp)+,d1
-	sub.w	d0,d1
-	addq.w	#1,d1
-	move.b	d1,d7
-_LAB_3420e:
-	bra.w	_LAB_3425a
-_LAB_34210:
-	moveq	#0,d0
-	move.b	d3,d0
-	move.b	d2,d1
-	ext.w	d1
-	lea	_MaxHitDiceLevels(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	0(a0,d1.w),d0
-	move.w	(sp)+,d1
-	sub.w	d0,d1
-	addq.w	#1,d1
-	move.b	d1,d7
-	move.b	d2,d0
-	ext.w	d0
-	lea	_ClassHitDice(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.b	-3(a5),d0
-	ext.w	d0
-	add.w	d0,d1
-	move.b	d2,d0
-	ext.w	d0
-	lea	_MaxHitDiceLevels(a4),a0
-	move.w	d1,-(sp)
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	subq.w	#1,d1
-	move.w	(sp)+,d0
-	move.w	d0,d6
-	muls.w	d1,d6
-_LAB_3425a:
-	cmpi.b	#4,d2
-	bne.w	_LAB_3427c
-	move.b	-3(a5),d0
-	ext.w	d0
-	move.b	d2,d1
-	ext.w	d1
-	lea	_ClassHitDice(a4),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	0(a0,d1.w),d0
-	move.w	(sp)+,d1
-	add.w	d0,d1
-	add.w	d1,d6
-_LAB_3427c:
-	tst.b	d5
-	beq.w	_LAB_342d2
-	move.b	d2,d0
-	ext.w	d0
-	bra.w	_LAB_342c2
-_LAB_34286:
-	moveq	#0,d0
-	move.b	d7,d0
-	add.w	d0,d0
-	add.w	d4,d0
-	move.w	d0,d4
-	add.w	d6,d4
-	bra.w	_LAB_342d2
-_LAB_34294:
-	moveq	#0,d0
-	move.b	d7,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	add.w	d4,d0
-	move.w	d0,d4
-	add.w	d6,d4
-	bra.w	_LAB_342d2
-_LAB_342a8:
-	moveq	#0,d0
-	move.b	d7,d0
-	add.w	d4,d0
-	move.w	d0,d4
-	add.w	d6,d4
-	bra.w	_LAB_342d2
-_JTAB_342b4:
-	dc.w	_LAB_34286-_LAB_342d0
-	dc.w	_LAB_342d2-_LAB_342d0
-	dc.w	_LAB_34294-_LAB_342d0
-	dc.w	_LAB_34294-_LAB_342d0
-	dc.w	_LAB_34286-_LAB_342d0
-	dc.w	_LAB_342a8-_LAB_342d0
-	dc.w	_LAB_34286-_LAB_342d0
-_LAB_342c2:
-	cmpi.w	#7,d0
-	bcc.w	_LAB_342d2
-	add.w	d0,d0
-	move.w	_JTAB_342b4(pc,d0.w),d0
-_LAB_342ce:
-	jmp	_LAB_342d0(pc,d0.w)
-_LAB_342d0	equ	_LAB_342ce+2
-_LAB_342d2:
-	addq.b	#1,d2
-_LAB_342d4:
-	cmpi.b	#6,d2
-	ble.w	_LAB_340ae
-	tst.b	-1(a5)
-	bls.w	_LAB_342f2
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	swap	d4
-	clr.w	d4
-	swap	d4
-	divu.w	d0,d4
-	bra.w	_LAB_342fa
-_LAB_342f2:
-	tst.b	138(a2)
-	bne.w	_LAB_342fa
-	moveq	#0,d4
-_LAB_342fa:
-	move.b	d4,-2(a5)
-	moveq	#0,d0
-	move.b	-2(a5),d0
-	movem.l	(sp)+,d2-d7/a2
-	unlk	a5
-	rts
+; _MaxPossibleHitPoints [$34096-$3430c] is implemented in C (src/)
 
 ; _AdjustLevelHitPoints [$3430c-$34528] is implemented in C (src/)
 

@@ -36,7 +36,7 @@ void CombatQuick(Player *p1)
 
 {
   p1->auto_control = 1;
-  if ((p1->turn->target != (Player *)0x0) && (p1->turn->target->combat_side == p1->combat_side)) {
+  if ((p1->turn->target != 0) && (p1->turn->target->combat_side == p1->combat_side)) {
     p1->turn->target = (Player *)0x0;
   }
   return;

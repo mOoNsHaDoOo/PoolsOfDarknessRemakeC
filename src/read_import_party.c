@@ -30,7 +30,7 @@ void LoadImportParty(LONG p1)
   strcpy((LONG)auStack_53,ImportPath);
   AppendPathPart(auStack_53,p1);
   LoadFromDisk(0,auStack_53,0,ReadImportParty);
-  for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
+  for (; CurrentPlayer != 0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
       LoadCharacterIcon(1);
     }

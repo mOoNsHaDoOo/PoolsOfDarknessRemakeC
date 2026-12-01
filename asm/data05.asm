@@ -7,8 +7,6 @@
 	xdef	_ALV_70708
 	xdef	_ALV_7070e
 	xdef	_ALV_70714
-	xdef	_ALV_7071a
-	xdef	_ALV_70720
 	xdef	_ALV_70726
 	xdef	_ALV_7072c
 	xdef	_ALV_70732
@@ -18,11 +16,9 @@
 	xdef	_ALV_7074a
 	xdef	_ALV_70750
 	xdef	_ALV_70756
-	xdef	_ALV_7075c
 	xdef	_ALV_70762
 	xdef	_ALV_70768
 	xdef	_ALV_7076e
-	xdef	_ALV_7077a
 	xdef	_ALV_70780
 	xdef	_ALV_7078c
 	xdef	_ALV_70798
@@ -47,7 +43,6 @@
 	xdef	_ALV_70858
 	xdef	_ALV_7085e
 	xdef	_ALV_70864
-	xdef	_ALV_7086a
 	xref	_RedrawCombatCell
 	xref	_RebuildOccupancy
 	xref	_CombatMapCell

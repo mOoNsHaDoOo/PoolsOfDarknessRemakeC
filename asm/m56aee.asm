@@ -4,22 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_IsVolumeMounted
-	xdef	_VolumeDeviceName
 	xdef	_LAB_56ea0
 	xdef	_LAB_56ea4
 	xdef	_LAB_56ea6
-	xref	_ToUpperCase
-	xref	_IsPrefixNoCase
-	xref	_StringsEqualNoCase
 	xref	_ClosePrinter
 	xref	_PrinterPutChar
 	xref	_PrinterOk
+	xref	_IsVolumeMounted
 	xref	_ScanDirFirst
 	xref	_ScanDirNext
 	xref	_DirEntryIsDir
+	xref	_VolumeDeviceName
 	xref	_GetCurrentDirPath
-	xref	_DOSBase
 
 	section	text,code
 
@@ -29,84 +25,7 @@
 
 ; _PrinterOk [$56b2e-$56b36] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _IsVolumeMounted   [$56b36]
-; called from: _ScanDirFirst, _ScanDiskDirFirst, _TryLoadFile
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_IsVolumeMounted:
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.l	36(sp),d7
-	movea.l	d7,a3
-	bra.w	_LAB_56b52
-_LAB_56b42:
-	move.b	(a3),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ToUpperCase
-	move.b	d0,(a3)
-	addq.w	#2,sp
-	addq.l	#1,a3
-_LAB_56b52:
-	tst.b	(a3)
-	bne.w	_LAB_56b42
-	movea.l	_DOSBase(a4),a0
-	move.l	34(a0),d3
-	movea.l	d3,a0
-	move.l	24(a0),d0
-	asl.l	#2,d0
-	move.l	d0,d4
-	movea.l	d4,a0
-	move.l	4(a0),d0
-	asl.l	#2,d0
-	move.l	d0,d2
-	movea.l	d2,a2
-	bra.w	_LAB_56bcc
-_LAB_56b76:
-	move.l	40(a2),d6
-	move.l	d6,d0
-	asl.l	#2,d0
-	movea.l	d0,a3
-	addq.l	#1,a3
-	tst.l	4(a2)
-	bne.w	_LAB_56bc6
-	move.l	a3,-(sp)
-	move.l	d7,-(sp)
-	jsr	_IsPrefixNoCase
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_56bc6
-	move.l	8(a2),d5
-	movea.l	d2,a2
-	bra.w	_LAB_56bbe
-_LAB_56b9e:
-	cmpi.l	#2,4(a2)
-	bne.w	_LAB_56bb8
-	move.l	8(a2),d0
-	cmp.l	d5,d0
-	bne.w	_LAB_56bb8
-	moveq	#1,d0
-_LAB_56bb2:
-	movem.l	(sp)+,d2-d7/a2-a3
-	rts
-_LAB_56bb8:
-	move.l	(a2),d0
-	asl.l	#2,d0
-	movea.l	d0,a2
-_LAB_56bbe:
-	move.l	a2,d0
-	bne.w	_LAB_56b9e
-	moveq	#0,d0
-	bra.w	_LAB_56bb2
-_LAB_56bc6:
-	move.l	(a2),d0
-	asl.l	#2,d0
-	movea.l	d0,a2
-_LAB_56bcc:
-	move.l	a2,d0
-	bne.w	_LAB_56b76
-	moveq	#-1,d0
-	bra.w	_LAB_56bb2
+; _IsVolumeMounted [$56b36-$56bd4] is implemented in C (src/)
 
 ; _ScanDirFirst [$56bd4-$56c70] is implemented in C (src/)
 
@@ -114,74 +33,7 @@ _LAB_56bcc:
 
 ; _DirEntryIsDir [$56ca6-$56cba] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _VolumeDeviceName   [$56cba]
-; called from: _GetCurrentDirPath
-; stack parameters: 4(sp) long, 8(sp) word
-;----------------------------------------------------------------------
-_VolumeDeviceName:
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	_DOSBase(a4),a0
-	move.l	34(a0),d4
-	movea.l	d4,a0
-	move.l	24(a0),d0
-	asl.l	#2,d0
-	move.l	d0,d5
-	movea.l	d5,a0
-	move.l	4(a0),d0
-	asl.l	#2,d0
-	move.l	d0,d3
-	movea.l	d3,a2
-	bra.w	_LAB_56d3e
-_LAB_56cde:
-	move.l	40(a2),d2
-	move.l	d2,d0
-	asl.l	#2,d0
-	movea.l	d0,a3
-	addq.l	#1,a3
-	movea.w	36(sp),a0
-	cmpa.l	4(a2),a0
-	bne.w	_LAB_56d38
-	move.l	a3,-(sp)
-	move.l	36(sp),-(sp)
-	jsr	_StringsEqualNoCase
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_56d38
-	move.l	8(a2),d6
-	movea.l	d3,a2
-	bra.w	_LAB_56d34
-_LAB_56d0c:
-	tst.l	4(a2)
-	bne.w	_LAB_56d2e
-	move.l	8(a2),d0
-	cmp.l	d6,d0
-	bne.w	_LAB_56d2e
-	move.l	40(a2),d2
-	move.l	d2,d0
-	asl.l	#2,d0
-	movea.l	d0,a3
-	addq.l	#1,a3
-	move.l	a3,d0
-_LAB_56d28:
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
-_LAB_56d2e:
-	move.l	(a2),d0
-	asl.l	#2,d0
-	movea.l	d0,a2
-_LAB_56d34:
-	move.l	a2,d0
-	bne.w	_LAB_56d0c
-_LAB_56d38:
-	move.l	(a2),d0
-	asl.l	#2,d0
-	movea.l	d0,a2
-_LAB_56d3e:
-	move.l	a2,d0
-	bne.w	_LAB_56cde
-	moveq	#0,d0
-	bra.w	_LAB_56d28
+; _VolumeDeviceName [$56cba-$56d46] is implemented in C (src/)
 
 ; _GetCurrentDirPath [$56d46-$56ea0] is implemented in C (src/)
 _LAB_56ea0:

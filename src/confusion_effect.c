@@ -51,7 +51,7 @@ void ConfusionEffect(Player *p1,LONG p2,WORD p3)
   UWORD uVar1;
   BYTE cVar2;
   
-  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p3 == '\0')) {
+  if ((p1->turn != 0) && ((BYTE)p3 == '\0')) {
     uVar1 = RollDice(1,100);
     if ((uVar1 & 0xff) < 0x65) {
                     /* WARNING: Switch is manually overridden */

@@ -47,7 +47,7 @@ void TakeMoney(void)
     (*(Player * *)((UBYTE *)frame_ + 60)) = (Player *)0x0;
     for (cVar4 = '\0'; cVar4 < 3; cVar4++) {
       if (0 < (LONG)(&PooledMoney)[(WORD)cVar4]) {
-        if ((*(Player * *)((UBYTE *)frame_ + 64)) == (Player *)0x0) {
+        if ((*(Player * *)((UBYTE *)frame_ + 64)) == 0) {
           PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,TextListPool);
           *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1e) = 0;
         }
@@ -68,10 +68,9 @@ void TakeMoney(void)
     (*(Player * *)((UBYTE *)frame_ + 60)) = (*(Player * *)((UBYTE *)frame_ + 64));
     (*(Player * *)((UBYTE *)frame_ + 56)) = (*(Player * *)((UBYTE *)frame_ + 64));
     MenuInitEntries(1);
-    cVar4 = ListMenu((LONG)DAT_732d2,DAT_734e6,2,2,0x12,8,
-                     (UBYTE *)(*(Player * *)((UBYTE *)frame_ + 64)),1,0,&(*(UBYTE *)((UBYTE *)frame_ + 3)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 60))
-                    );
-    if ((((*(Player * *)((UBYTE *)frame_ + 60)) == (Player *)0x0) || (cVar4 == 1)) ||
+    cVar4 = ListMenu((LONG)DAT_732d2,DAT_734e6,2,2,0x12,8,(*(Player * *)((UBYTE *)frame_ + 64)),1,0,
+                     &(*(UBYTE *)((UBYTE *)frame_ + 3)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 60)));
+    if ((((*(Player * *)((UBYTE *)frame_ + 60)) == 0) || (cVar4 == 1)) ||
        ((SpecialChoiceFlag != '\0' && (cVar4 == 0x1b)))) {
       bVar1 = true;
     }

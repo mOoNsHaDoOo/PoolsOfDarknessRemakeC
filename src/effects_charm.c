@@ -70,7 +70,7 @@ void EffectFireDamage4d6(UBYTE *p1)
   WORD p3;
   
   if ((GameMode == GM_COMBAT) &&
-     (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
+     (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != 0)) {
     DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;
@@ -127,7 +127,7 @@ void CharmEffect(Player *p1,UBYTE *p2,WORD p3)
   WORD p3_00;
   WORD p4;
   
-  if (p1->turn != (CombatTurn *)0x0) {
+  if (p1->turn != 0) {
     if ((BYTE)p3 == '\0') {
       p1->auto_control = 1;
       if (((p1->control & 0x80) == 0) || (p1->control == 0xb3)) {
@@ -172,7 +172,7 @@ void EffectFireDamage2d6(UBYTE *p1)
   WORD p3;
   
   if ((GameMode == GM_COMBAT) &&
-     (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
+     (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != 0)) {
     DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;

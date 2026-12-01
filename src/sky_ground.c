@@ -204,7 +204,7 @@ void DrawSkyGround(void)
     DrawFrameFrontAtCell(2,2,1,0,SkyGroundPicture);
   }
   else {
-    if (BackdropPicture == (UBYTE *)0x0) {
+    if (BackdropPicture == 0) {
       LoadBackdrop(CurrentWallSet);
     }
     DrawFrameFrontAtCell(2,2,1,0,BackdropPicture);

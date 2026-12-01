@@ -22,7 +22,7 @@
 	xdef	_ALV_70a50
 	xdef	_ALV_70a56
 	xdef	_ALV_70a5c
-	xdef	_ALV_70a62
+	xdef	_ALV_70a6e
 	xdef	_ALV_70a74
 	xdef	_ALV_70a7a
 	xdef	_ALV_70a80
@@ -43,7 +43,6 @@
 	xdef	_ALV_70b16
 	xdef	_ALV_70b22
 	xdef	_ALV_70b28
-	xdef	_ALV_70b34
 	xdef	_ALV_70b3a
 	xref	_PixelByteShift
 	xref	_PlaneCount

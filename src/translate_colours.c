@@ -40,7 +40,7 @@ void TranslateImageColours(Player *p1,WORD p2,LONG p3)
 
   
   p1_00 = (UBYTE *)ImageHeader((UBYTE *)p1,p2,(LONG)((WORD *)((UBYTE *)frame_ + 256)));
-  if (p1_00 != (UBYTE *)0x0) {
+  if (p1_00 != 0) {
     FUN_50a0e(p3,(LONG)((UBYTE *)((UBYTE *)frame_ + 0)));
     p2_00 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 262)) * ((WORD *)((UBYTE *)frame_ + 256))[0];
     if (((*(UBYTE *)((UBYTE *)frame_ + 263)) & 0xf) == 1) {

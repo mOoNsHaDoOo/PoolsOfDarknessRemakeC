@@ -66,7 +66,7 @@ void LayOnHands(Player *p1)
   RedrawScreen();
   local_8 = PartyList;
   ChooseCharacter((LONG)LAB_33e4a /* "Heal whom? " */,1,0,(UBYTE *)&local_8);
-  if (local_8 == (Player *)0x0) {
+  if (local_8 == 0) {
     ShowCharacterSheet();
   }
   else {

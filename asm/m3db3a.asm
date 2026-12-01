@@ -4,15 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_CollectMonsterLoot
-	xdef	_AwardExperience
 	xdef	_ShowCombatResults
 	xref	_ShowBigPic
 	xref	_FreeBigPic
 	xref	_FUN_3db86
 	xref	_StackTreasureItem
+	xref	_CollectMonsterLoot
+	xref	_AwardExperience
 	xref	_CheckCombatOutcome
-	xref	_ALV_702be
 	xref	_ALV_7036c
 	xref	_ALV_7051c
 	xref	_ALV_70552
@@ -21,8 +20,6 @@
 	xref	_ALV_706f0
 	xref	_ALV_70822
 	xref	_ALV_70a44
-	xref	_ALV_70bd6
-	xref	_ALV_70bdc
 	xref	_ALV_70be8
 	xref	_DAT_731ba
 	xref	_DAT_7341a
@@ -32,16 +29,11 @@
 	xref	_DAT_73436
 	xref	_DAT_7343a
 	xref	_DAT_7347a
-	xref	_PartyList
 	xref	_GameVars
-	xref	_LastThrownItem
 	xref	_PooledMoney
-	xref	_DAT_76c44
-	xref	_DAT_76c48
 	xref	_TreasureItems
 	xref	_TreasureHasMoney
 	xref	_PartySurvived
-	xref	_DAT_77a10
 	xref	_DAT_77b21
 	xref	_DAT_77b22
 	xref	_TreasureHasItems
@@ -56,283 +48,9 @@
 
 ; _StackTreasureItem [$3db88-$3dd32] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CollectMonsterLoot   [$3dd32]
-; called from: _CheckCombatOutcome
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_CollectMonsterLoot:
-	movem.l	d2-d5/a2-a3,-(sp)
-	moveq	#0,d4
-	movea.l	_PartyList(a4),a3
-	moveq	#0,d5
-_LAB_3dd3e:
-	move.l	a3,d0
-	beq.w	_LAB_3de10
-	movea.l	8(a3),a2
-	cmpi.b	#1,95(a3)
-	bne.w	_LAB_3de0a
-	tst.b	94(a3)
-	beq.w	_LAB_3de0a
-	cmpi.b	#3,94(a3)
-	beq.w	_LAB_3de0a
-	cmpi.b	#9,94(a3)
-	beq.w	_LAB_3de0a
-	move.b	#1,_DAT_77b21(a4)
-	movea.l	64(a3),a0
-	cmpi.b	#1,21(a0)
-	bne.w	_LAB_3de0a
-	moveq	#0,d3
-	bra.w	_LAB_3dda8
-_LAB_3dd86:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	d0,a0
-	lea	_PooledMoney(a4),a1
-	adda.l	a1,a0
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	moveq	#0,d1
-	move.w	76(a3,d0.l),d1
-	add.l	d1,(a0)
-	addq.b	#1,d3
-_LAB_3dda8:
-	cmpi.b	#2,d3
-	ble.w	_LAB_3dd86
-	moveq	#0,d0
-	move.w	84(a3),d0
-	add.l	d0,d4
-	movea.l	_GameVars(a4),a0
-	cmpi.b	#1,30(a0)
-	beq.w	_LAB_3de0a
-	move.l	a2,d0
-	beq.w	_LAB_3de0a
-	cmpi.b	#$69,46(a2)
-	beq.w	_LAB_3de0a
-	move.l	_TreasureItems(a4),d2
-	move.l	a2,_TreasureItems(a4)
-_LAB_3ddd6:
-	addq.b	#1,d5
-	clr.b	53(a2)
-	tst.l	42(a2)
-	beq.w	_LAB_3de02
-	movea.l	_TreasureItems(a4),a0
-	tst.b	58(a0)
-	bls.w	_LAB_3ddfc
-	tst.b	54(a2)
-	beq.w	_LAB_3ddfc
-	move.l	_TreasureItems(a4),-(sp)
-	jsr	_StackTreasureItem
-	addq.w	#4,sp
-_LAB_3ddfc:
-	movea.l	42(a2),a2
-	bra.w	_LAB_3ddd6
-_LAB_3de02:
-	move.l	d2,42(a2)
-	clr.l	8(a3)
-_LAB_3de0a:
-	movea.l	(a3),a3
-	bra.w	_LAB_3dd3e
-_LAB_3de10:
-	move.l	_PooledMoney(a4),d0
-	add.l	d0,d0
-	add.l	d0,d4
-	move.l	_DAT_76c44(a4),d0
-	move.l	#$fa,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	add.l	d0,d4
-	move.l	_DAT_76c48(a4),d0
-	move.l	#$898,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	add.l	d0,d4
-	move.l	_TreasureItems(a4),d2
-_LAB_3de3c:
-	tst.l	d2
-	beq.w	_LAB_3de66
-	cmp.l	_LastThrownItem(a4),d2
-	beq.w	_LAB_3de66
-	movea.l	d2,a0
-	tst.b	51(a0)
-	ble.w	_LAB_3de5e
-	movea.l	d2,a0
-	move.b	51(a0),d0
-	ext.w	d0
-	muls.w	#$190,d0
-	ext.l	d0
-	add.l	d0,d4
-_LAB_3de5e:
-	movea.l	d2,a0
-	move.l	42(a0),d2
-	bra.w	_LAB_3de3c
-_LAB_3de66:
-	movea.l	_GameVars(a4),a0
-	move.b	_DAT_77a10(a4),d0
-	cmp.b	32(a0),d0
-	bcs.w	_LAB_3de7a
-	addi.b	#$ff,_DAT_77a10(a4)
-_LAB_3de7a:
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	32(a0),d0
-	moveq	#0,d1
-	move.b	_DAT_77a10(a4),d1
-	sub.w	d1,d0
-	move.w	d0,d1
-	ext.l	d1
-	move.l	d4,d0
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	movea.l	28(sp),a0
-	move.l	d0,(a0)
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _CollectMonsterLoot [$3dd32-$3dea2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AwardExperience   [$3dea2]
-; called from: _CheckCombatOutcome
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_AwardExperience:
-	movem.l	d2-d3/a2,-(sp)
-	move.l	16(sp),d2
-	movea.l	_GameVars(a4),a0
-	tst.b	31(a0)
-	beq.w	_LAB_3deba
-_LAB_3deb4:
-	movem.l	(sp)+,d2-d3/a2
-	rts
-_LAB_3deba:
-	movea.l	_PartyList(a4),a2
-_LAB_3debe:
-	move.l	a2,d0
-	beq.w	_LAB_3dfe6
-	tst.b	388(a2)
-	beq.w	_LAB_3dfe0
-	cmpi.b	#1,94(a2)
-	beq.w	_LAB_3dfe0
-	move.l	d2,d3
-	move.b	89(a2),d0
-	ext.w	d0
-	bra.w	_LAB_3dfbe
-_LAB_3dee2:
-	cmpi.b	#$e,117(a2)
-	bls.w	_LAB_3def6
-	move.l	d2,d0
-	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	add.l	d2,d3
-_LAB_3def6:
-	bra.w	_LAB_3dfce
-_LAB_3defa:
-	cmpi.b	#$f,113(a2)
-	bls.w	_LAB_3df0e
-	move.l	d2,d0
-	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	add.l	d2,d3
-_LAB_3df0e:
-	bra.w	_LAB_3dfce
-_LAB_3df12:
-	cmpi.b	#$f,113(a2)
-	bls.w	_LAB_3df2e
-	cmpi.b	#$f,117(a2)
-	bls.w	_LAB_3df2e
-	move.l	d2,d0
-	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	add.l	d2,d3
-_LAB_3df2e:
-	bra.w	_LAB_3dfce
-_LAB_3df32:
-	cmpi.b	#$f,113(a2)
-	bls.w	_LAB_3df56
-	cmpi.b	#$f,115(a2)
-	bls.w	_LAB_3df56
-	cmpi.b	#$f,117(a2)
-	bls.w	_LAB_3df56
-	move.l	d2,d0
-	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	add.l	d2,d3
-_LAB_3df56:
-	bra.w	_LAB_3dfce
-_LAB_3df58:
-	cmpi.b	#$f,115(a2)
-	bls.w	_LAB_3df6c
-	move.l	d2,d0
-	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	add.l	d2,d3
-_LAB_3df6c:
-	bra.w	_LAB_3dfce
-_LAB_3df6e:
-	cmpi.b	#$f,119(a2)
-	bls.w	_LAB_3df82
-	move.l	d2,d0
-	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	add.l	d2,d3
-_LAB_3df82:
-	bra.w	_LAB_3dfce
-_LAB_3df84:
-	move.l	d2,d0
-	moveq	#2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	bra.w	_LAB_3dfce
-_LAB_3df90:
-	move.l	d2,d0
-	moveq	#3,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d3
-	bra.w	_LAB_3dfce
-_JTAB_3df9c:
-	dc.w	_LAB_3dee2-_LAB_3dfcc
-	dc.w	_LAB_3dfce-_LAB_3dfcc
-	dc.w	_LAB_3defa-_LAB_3dfcc
-	dc.w	_LAB_3df12-_LAB_3dfcc
-	dc.w	_LAB_3df32-_LAB_3dfcc
-	dc.w	_LAB_3df58-_LAB_3dfcc
-	dc.w	_LAB_3df6e-_LAB_3dfcc
-	dc.w	_LAB_3dfce-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-	dc.w	_LAB_3df90-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-	dc.w	_LAB_3df90-_LAB_3dfcc
-	dc.w	_LAB_3df84-_LAB_3dfcc
-_LAB_3dfbe:
-	cmpi.w	#$11,d0
-	bcc.w	_LAB_3dfce
-	add.w	d0,d0
-	move.w	_JTAB_3df9c(pc,d0.w),d0
-_LAB_3dfca:
-	jmp	_LAB_3dfcc(pc,d0.w)
-_LAB_3dfcc	equ	_LAB_3dfca+2
-_LAB_3dfce:
-	lea	68(a2),a0
-	add.l	d3,(a0)
-	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
-	move.b	d0,203(a2)
-	addq.w	#4,sp
-_LAB_3dfe0:
-	movea.l	(a2),a2
-	bra.w	_LAB_3debe
-_LAB_3dfe6:
-	bra.w	_LAB_3deb4
+; _AwardExperience [$3dea2-$3dfea] is implemented in C (src/)
 
 ; _CheckCombatOutcome [$3dfea-$3e296] is implemented in C (src/)
 

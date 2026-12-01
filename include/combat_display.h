@@ -16,7 +16,7 @@ BYTE StrengthHitBonus(Player *p1);
 BYTE StrengthDamageBonus(Player *p1);
 WORD StrengthWeightAllowance(Player *p1);
 void MarkSpellCast(Player *p1,WORD p2);
-void DestroyItem(Player *p1,UBYTE *p2);
+void DestroyItem(Player *p1,Player *p2);
 void GiveItemCopy(Player *p1,Player *p2);
 void ShowStatus(LONG p1);
 void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4);

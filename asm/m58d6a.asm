@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_GadgetBroadcast
-	xdef	_SliderKnobPos
 	xdef	_SliderArrowRepeat
 	xdef	_SliderHandler
 	xdef	_InputHandler
@@ -14,6 +13,7 @@
 	xref	_InputMouseRelease
 	xref	_GadgetDefaultHandler
 	xref	_GadgetQueryHandler
+	xref	_SliderKnobPos
 	xref	_SliderDrawKnob
 	xref	_SliderUpdate
 	xref	_SliderDragKnob
@@ -33,8 +33,6 @@
 	xref	_ALV_70bb8
 	xref	_ALV_70bbe
 	xref	_ALV_70bc4
-	xref	_ALV_70bd6
-	xref	_ALV_70bdc
 	xref	_InputOpen
 	xref	_GadgetsActive
 	xref	_DAT_7574e
@@ -97,74 +95,7 @@ _LAB_58db6:
 
 ; _GadgetQueryHandler [$58dbc-$58e2e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SliderKnobPos   [$58e2e]
-; called from: _SliderArrowRepeat, _SliderDragKnob, _SliderHandler, _SliderUpdate
-; stack parameters: 4(sp) ptr, 8(sp) word
-;----------------------------------------------------------------------
-_SliderKnobPos:
-	link.w	a5,#$fff8
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	btst	#6,28(a2)
-	lea	12(sp),sp
-	beq.w	_LAB_58e86
-	pea	-6(a5)
-	pea	-8(a5)
-	move.w	22(a2),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	move.w	-4(a5),-2(a5)
-	lea	16(sp),sp
-	bra.w	_LAB_58eaa
-_LAB_58e86:
-	pea	-8(a5)
-	pea	-6(a5)
-	clr.w	-(sp)
-	move.w	22(a2),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	lea	16(sp),sp
-_LAB_58eaa:
-	cmpi.w	#1,24(a2)
-	ble.w	_LAB_58eec
-	move.w	-6(a5),d0
-	sub.w	-2(a5),d0
-	ext.l	d0
-	move.l	d0,d2
-	movea.w	12(a5),a0
-	move.l	a0,d0
-	move.l	d2,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	move.l	d0,d2
-	move.l	d2,d0
-	move.w	24(a2),d1
-	subq.w	#1,d1
-	ext.l	d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d2
-	movea.w	-2(a5),a0
-	add.l	a0,d2
-	move.l	d2,d0
-_LAB_58ee4:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_58eec:
-	move.w	-2(a5),d0
-	bra.w	_LAB_58ee4
+; _SliderKnobPos [$58e2e-$58ef2] is implemented in C (src/)
 
 ; _SliderDrawKnob [$58ef2-$59060] is implemented in C (src/)
 
@@ -309,7 +240,7 @@ _LAB_5921a:
 	movea.l	8(a2),a0
 	move.w	(a0),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderKnobPos(pc)
+	jsr	_SliderKnobPos
 	move.w	d0,-2(a5)
 	btst	#6,28(a2)
 	addq.w	#6,sp
@@ -556,7 +487,7 @@ _LAB_5971a:
 	movea.l	8(a2),a0
 	move.w	(a0),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderKnobPos(pc)
+	jsr	_SliderKnobPos
 	move.w	d0,d2
 	pea	-6(a5)
 	pea	-2(a5)
@@ -604,7 +535,7 @@ _LAB_597ae:
 	movea.l	8(a2),a0
 	move.w	(a0),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderKnobPos(pc)
+	jsr	_SliderKnobPos
 	move.w	d0,d2
 	pea	-4(a5)
 	pea	-6(a5)
@@ -694,7 +625,7 @@ _LAB_598ac:
 	movea.l	8(a2),a0
 	move.w	(a0),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderKnobPos(pc)
+	jsr	_SliderKnobPos
 	move.w	d0,-2(a5)
 	move.w	14(a5),24(a2)
 	movea.l	8(a2),a0
@@ -710,7 +641,7 @@ _LAB_598e6:
 	movea.l	8(a2),a0
 	move.w	(a0),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderKnobPos(pc)
+	jsr	_SliderKnobPos
 	addq.w	#6,sp
 	move.w	d0,-(sp)
 	move.w	-2(a5),-(sp)

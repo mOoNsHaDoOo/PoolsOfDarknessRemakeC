@@ -51,7 +51,7 @@ void ChooseCoinType(WORD p1)
     for (cVar5 = 2; -1 < cVar5; cVar5--) {
       if (*(WORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40) != 0) {
         (*(WORD *)((UBYTE *)frame_ + 96)) = (*(WORD *)((UBYTE *)frame_ + 96)) + 1;
-        if ((*(Player * *)((UBYTE *)frame_ + 90)) == (Player *)0x0) {
+        if ((*(Player * *)((UBYTE *)frame_ + 90)) == 0) {
           PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 90)),0x2e,TextListPool);
           *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 90))->readied + 0x1e) = 0;
         }
@@ -94,9 +94,9 @@ void ChooseCoinType(WORD p1)
       (*(UBYTE *)((UBYTE *)frame_ + 1)) = 0xf;
     }
     cVar5 = ListMenu((LONG)DAT_732d2,DAT_734e6,sVar3,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 2)),0x26
-                     ,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)),(UBYTE *)(*(Player * *)((UBYTE *)frame_ + 90)),1,1,&(*(UBYTE *)((UBYTE *)frame_ + 81)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 94)),
+                     ,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)),(*(Player * *)((UBYTE *)frame_ + 90)),1,1,&(*(UBYTE *)((UBYTE *)frame_ + 81)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 94)),
                      (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 86)));
-    if ((((*(Player * *)((UBYTE *)frame_ + 86)) == (Player *)0x0) || (cVar5 == 1)) ||
+    if ((((*(Player * *)((UBYTE *)frame_ + 86)) == 0) || (cVar5 == 1)) ||
        ((SpecialChoiceFlag != '\0' && (cVar5 == 0x1b)))) {
       bVar1 = true;
     }
@@ -134,7 +134,7 @@ void ChooseCoinType(WORD p1)
         }
       }
     }
-    if ((*(Player * *)((UBYTE *)frame_ + 82)) != (Player *)0x0) {
+    if ((*(Player * *)((UBYTE *)frame_ + 82)) != 0) {
       MenuFree((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 82)));
     }
   } while (!bVar1);

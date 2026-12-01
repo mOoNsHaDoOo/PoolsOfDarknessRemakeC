@@ -117,7 +117,7 @@ void EclProtection(void)
       (*(Item * *)((UBYTE *)frame_ + 68)) = (Item *)0x0;
       (*(ULONG *)((UBYTE *)frame_ + 44)) = 0;
       (*(UBYTE *)((UBYTE *)frame_ + 43)) = 0;
-      if (TreasureItems == (Item *)0x0) {
+      if (TreasureItems == 0) {
         PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&ItemPool);
         iVar4 = 0x10;
         pIVar6 = TreasureItems;

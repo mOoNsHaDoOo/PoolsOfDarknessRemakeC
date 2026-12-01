@@ -6,7 +6,6 @@
 
 	xdef	_SetClipRect
 	xdef	_ChunkyToPlanar4
-	xdef	_HuffmanDecode
 	xdef	_UnpackBits
 	xdef	_SetMem
 	xdef	_MergePlanes4
@@ -32,6 +31,7 @@
 	xref	_SaveClipRect
 	xref	_RestoreClipRect
 	xref	_ReverseBits
+	xref	_HuffmanDecode
 	xref	_MoveMem
 	xref	_SwapWord
 	xref	_SwapLong
@@ -212,65 +212,7 @@ _LAB_5524e:
 	movem.l	(sp)+,d2-d5/a2-a4
 	rts
 
-;----------------------------------------------------------------------
-; _HuffmanDecode   [$552e2]
-; called from: _GlibReadText, _GlibUnpackEntry
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word, 14(sp) ptr
-;----------------------------------------------------------------------
-_HuffmanDecode:
-	link.w	a6,#0
-	movem.l	d2-d4/a2,-(sp)
-	movea.l	8(a6),a0
-	movea.l	12(a6),a1
-	move.w	16(a6),d1
-	movea.l	18(a6),a2
-	move.b	(a0)+,d2
-	asl.w	#8,d2
-	move.b	(a0)+,d2
-	moveq	#8,d3
-	moveq	#0,d4
-	subq.w	#1,d1
-_LAB_55306:
-	move.w	d2,d0
-	lsr.w	#8,d0
-	move.b	d0,d4
-	move.b	0(a2,d4.w),d0
-	move.b	d0,(a1)+
-	addi.w	#$100,d4
-	move.b	0(a2,d4.w),d0
-	bpl.w	_LAB_5532a
-	subq.l	#1,a1
-	addi.w	#$100,d4
-	addq.w	#1,d1
-	andi.w	#$f,d0
-	bra.w	_LAB_5532c
-_LAB_5532a:
-	moveq	#0,d4
-_LAB_5532c:
-	cmp.b	d3,d0
-	blt.w	_LAB_55342
-	lsl.w	d3,d2
-	move.b	(a0)+,d2
-	sub.w	d3,d0
-	lsl.w	d0,d2
-	moveq	#8,d3
-	sub.w	d0,d3
-	dbra	d1,_LAB_55306
-	bra.w	_LAB_5534a
-_LAB_55342:
-	lsl.w	d0,d2
-	sub.w	d0,d3
-	dbra	d1,_LAB_55306
-_LAB_5534a:
-	move.l	a0,d0
-	subq.l	#1,d0
-	cmpi.w	#8,d3
-	bne.w	_LAB_55356
-	subq.l	#1,d0
-_LAB_55356:
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a6
-	rts
+; _HuffmanDecode [$552e2-$5535e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _UnpackBits   [$5535e]

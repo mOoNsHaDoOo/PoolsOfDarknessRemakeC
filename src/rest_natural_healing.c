@@ -114,7 +114,7 @@ void RestNaturalHealing(WORD p1)
   DAT_75b14++;
   if (0x11f < DAT_75b14) {
     bVar1 = false;
-    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
       cVar2 = HealPlayer(p1_00,1,0);
       if (cVar2 != '\0') {
         bVar1 = true;

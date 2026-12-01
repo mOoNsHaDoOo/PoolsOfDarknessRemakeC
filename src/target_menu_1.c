@@ -128,7 +128,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
         p1_00 = (Player *)(&Combatants)[((UBYTE *)((UBYTE *)frame_ + 14))[0]];
       }
     }
-    if (p1_00 == (Player *)0x0) {
+    if (p1_00 == 0) {
       ClearTextArea(0x17,1,0x26,0x15);
     }
     else {
@@ -138,7 +138,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
     if (((p3 & 0xffU) < (*(UWORD *)((UBYTE *)frame_ + 10))) || ((&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 13)) * 4] == -1)) {
       *p7 = 0;
     }
-    if (p1_00 == (Player *)0x0) {
+    if (p1_00 == 0) {
       if ((BYTE)p5 == '\0') {
         *p7 = 0;
       }
@@ -193,7 +193,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
           *p8 = 1;
           *(WORD *)(p9 + 4) = (WORD)cVar1;
           *(WORD *)(p9 + 6) = (WORD)cVar2;
-          if (p1_00 == (Player *)0x0) {
+          if (p1_00 == 0) {
             *(ULONG *)p9 = 0;
           }
           else {

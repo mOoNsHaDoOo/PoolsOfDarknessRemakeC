@@ -4,23 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_EclAddExperience
+	xdef	_LAB_2fdd4
 	xref	_EclProgram
 	xref	_EclDump
 	xref	_EclFindSpecial
 	xref	_EclDestroyItems
-	xref	_ALV_70066
-	xref	_ALV_7006c
-	xref	_ALV_701c2
-	xref	_ALV_702be
-	xref	_ALV_70372
-	xref	_ALV_70390
-	xref	_ALV_705d0
-	xref	_ALV_70bdc
-	xref	_PartyList
-	xref	_CurrentPlayer
-	xref	_TextRow
-	xref	_TextColumn
+	xref	_EclAddExperience
 
 	section	text,code
 
@@ -32,140 +21,7 @@
 
 ; _EclDestroyItems [$2fbc2-$2fc4a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclAddExperience   [$2fc4a]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclAddExperience:
-	movem.l	d2-d7/a2,-(sp)
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	moveq	#0,d1
-	move.w	d0,d1
-	move.l	d1,d7
-	move.l	d7,d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	add.l	d1,d0
-	lsl.l	#2,d0
-	move.l	d0,d5
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d6
-	move.b	#$11,_TextRow(a4)
-	move.b	#1,_TextColumn(a4)
-	tst.b	d6
-	addq.w	#6,sp
-	beq.w	_LAB_2fd1e
-	pea	_LAB_2fda8(pc)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	movea.l	_PartyList(a4),a2
-	lea	18(sp),sp
-_LAB_2fcc0:
-	move.l	a2,d0
-	beq.w	_LAB_2fd10
-	tst.b	388(a2)
-	beq.w	_LAB_2fd0c
-	moveq	#0,d3
-	moveq	#0,d2
-	bra.w	_LAB_2fce4
-_LAB_2fcd0:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_2fce2
-	addq.b	#1,d3
-_LAB_2fce2:
-	addq.b	#1,d2
-_LAB_2fce4:
-	cmpi.b	#6,d2
-	ble.w	_LAB_2fcd0
-	move.l	d5,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d4
-	move.l	68(a2),d0
-	add.l	d4,d0
-	move.l	d0,68(a2)
-	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
-	move.b	d0,203(a2)
-	addq.w	#4,sp
-_LAB_2fd0c:
-	movea.l	(a2),a2
-	bra.w	_LAB_2fcc0
-_LAB_2fd10:
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
-	addq.w	#4,sp
-	bra.w	_LAB_2fda2
-_LAB_2fd1e:
-	movea.l	_CurrentPlayer(a4),a2
-	tst.b	388(a2)
-	beq.w	_LAB_2fda2
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	pea	_LAB_2fdd4(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	moveq	#0,d3
-	moveq	#0,d2
-	lea	18(sp),sp
-	bra.w	_LAB_2fd7a
-_LAB_2fd66:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	a2,a0
-	adda.w	#$9d,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_2fd78
-	addq.b	#1,d3
-_LAB_2fd78:
-	addq.b	#1,d2
-_LAB_2fd7a:
-	cmpi.b	#6,d2
-	ble.w	_LAB_2fd66
-	move.l	d5,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d4
-	move.l	68(a2),d0
-	add.l	d4,d0
-	move.l	d0,68(a2)
-	move.l	a2,-(sp)
-	jsr	_ALV_702be(a4)                     ; far call -> _CanAdvanceLevel
-	move.b	d0,203(a2)
-	addq.w	#4,sp
-_LAB_2fda2:
-	movem.l	(sp)+,d2-d7/a2
-	rts
+; _EclAddExperience [$2fc4a-$2fda8] is implemented in C (src/)
 _LAB_2fda8:
 	dc.b	'Congratulations the party gains experience!',0
 _LAB_2fdd4:

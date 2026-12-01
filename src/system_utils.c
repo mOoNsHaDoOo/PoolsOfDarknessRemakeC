@@ -5,7 +5,7 @@
  *   Beep, DirectionFromDelta, SeedRandom, ShutdownHookNop1,
  *   FillScreenColour, SetPrintColours, SetTextColour, SetTextPos,
  *   PrintFmtSetRow, PrintFmtSetColumn, PrintFmtSetColour,
- *   PrintAtColour, ShowError
+ *   PrintFormatted, PrintAtColour, ShowError
  * Prototypes: include/system_utils.h;
  * the other functions of the module: asm/m4e220.asm */
 
@@ -13,6 +13,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75032;
+extern __far BYTE LAB_4e588[];
 extern __far BYTE LAB_4e5b4[];
 extern __far BYTE LAB_4e672[];
 extern volatile WORD PrintColour;
@@ -290,6 +291,20 @@ void PrintFmtSetColour(WORD p1,WORD p2)
 
 {
   SetTextColour(p2);
+  return;
+}
+
+/*
+ * PrintFormatted   [$4e562, original module m4e220]
+ * called from: PrintAtColour, ShowError
+ */
+void PrintFormatted(LONG p1,...)
+
+{
+  UWORD uStack00000008;
+  
+  FormatCore((UBYTE *)p1,(LONG)&uStack00000008,PrintFmtPutChar,(LONG)LAB_4e588 /* "vka" */,PrintFmtSetRow,
+             PrintFmtSetColumn,PrintFmtSetColour);
   return;
 }
 

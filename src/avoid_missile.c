@@ -38,7 +38,7 @@ void AvoidMissile(Player *p1,WORD p2)
   UBYTE bVar2;
   WORD sVar1;
   
-  if (CurrentPlayer->readied[0] != (Item *)0x0) {
+  if (CurrentPlayer->readied[0] != 0) {
     bVar2 = CombatantDistance(CurrentPlayer,p1);
     if (1 < bVar2) {
       sVar1 = RollDice(1,100);

@@ -81,7 +81,7 @@ void GatherItemSpells(WORD p1)
     iVar1++;
   } while (iVar1 < 0x33);
   ItemSpellCount = 0;
-  for (DAT_77a3e = DAT_77a3e->contents; DAT_77a3e != (Item *)0x0;
+  for (DAT_77a3e = DAT_77a3e->contents; DAT_77a3e != 0;
       DAT_77a3e = DAT_77a3e->contents) {
     AddItemSpells((WORD)(BYTE)p1,0);
   }
@@ -105,14 +105,14 @@ void CollectItemSpells(WORD p1,WORD p2)
     iVar3++;
   } while (iVar3 < 0x33);
   ItemSpellCount = 0;
-  for (DAT_77a3e = CurrentPlayer->items; DAT_77a3e != (Item *)0x0;
+  for (DAT_77a3e = CurrentPlayer->items; DAT_77a3e != 0;
       DAT_77a3e = DAT_77a3e->next) {
     cVar2 = ItemHoldsSpells((Player *)DAT_77a3e);
     pIVar1 = DAT_77a3e;
     DAT_77a3e = pIVar1;
     if (cVar2 != '\0') {
       if (DAT_77a3e->type == 0x49) {
-        for (DAT_77a3e = DAT_77a3e->contents; DAT_77a3e != (Item *)0x0;
+        for (DAT_77a3e = DAT_77a3e->contents; DAT_77a3e != 0;
             DAT_77a3e = DAT_77a3e->contents) {
           AddItemSpells((WORD)(BYTE)p1,(WORD)(BYTE)p2);
         }
@@ -399,12 +399,12 @@ void ChooseSpellTargets(WORD p1,WORD p2,UBYTE *p3)
   if (bVar1 != 1) {
     if (bVar1 == 2) {
       RedrawScreen();
-      if (DAT_77a6e != (Player *)0x0) {
+      if (DAT_77a6e != 0) {
         FirstSpellTarget = DAT_77a6e;
       }
       ChooseCharacter((LONG)LAB_4612e /* "Cast Spell on whom" */,1,1,(UBYTE *)&FirstSpellTarget);
       DAT_77a6e = FirstSpellTarget;
-      if (FirstSpellTarget == (Player *)0x0) {
+      if (FirstSpellTarget == 0) {
         SpellTargetCount = 0;
         *p3 = 0;
       }

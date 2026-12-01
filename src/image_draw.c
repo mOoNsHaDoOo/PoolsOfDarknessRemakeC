@@ -111,7 +111,7 @@ void InvertImageMask(WORD p1,UBYTE *p2)
   p2_00 = -1;
   lVar1 = ResourceAddr(p1);
   p3 = (UBYTE *)ImageHeader(p2 + lVar1,p2_00,(LONG)p3_00);
-  if (p3 != (UBYTE *)0x0) {
+  if (p3 != 0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 7)) & 0xf) == 1) {
       InvertBytes((WORD)((ULONG)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])) >> 0x10),
                   (WORD)(p3 + (WORD)((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0])),p3,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * ((WORD *)((UBYTE *)frame_ + 0))[0]);
@@ -325,7 +325,7 @@ void DrawPicture(WORD p1,WORD p2,UBYTE *p3,WORD p4)
   p1_00 = p3;
   VirtualToPixel(p1,p2,(UBYTE *)&p1,(UBYTE *)&p2);
   p1_01 = (Player *)ImageHeader(p1_00,p4,(LONG)&(*(WORD *)((UBYTE *)frame_ + 8)));
-  if (p1_01 != (Player *)0x0) {
+  if (p1_01 != 0) {
     p1 = p1 - (*(WORD *)((UBYTE *)frame_ + 10));
     p2 = p2 - (*(WORD *)((UBYTE *)frame_ + 12));
     if (((*(UBYTE *)((UBYTE *)frame_ + 15)) & 0xf) == 9) {
@@ -459,7 +459,7 @@ void SetPointerFromImage(WORD p1,WORD p2)
   p3 = &(*(UWORD *)((UBYTE *)frame_ + 0));
   puVar1 = (UBYTE *)ResourceAddr(p1);
   puVar1 = (UBYTE *)ImageHeader(puVar1,p2,(LONG)p3);
-  if (puVar1 != (UBYTE *)0x0) {
+  if (puVar1 != 0) {
     iVar6 = (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 6)) * (*(UWORD *)((UBYTE *)frame_ + 0));
     uVar2 = PixelByteShift();
     (*(UBYTE *)((UBYTE *)frame_ + 6)) = (*(UBYTE *)((UBYTE *)frame_ + 6)) << (uVar2 & 0x3f);
@@ -544,7 +544,7 @@ void LoadResourcePalette(WORD p1,WORD p2,WORD p3,...)
   p2_00 = p2;
   puVar1 = (UBYTE *)ResourceAddr(p1);
   puVar1 = (UBYTE *)ImageHeader(puVar1,p2_00,(LONG)p3_00);
-  if (puVar1 != (UBYTE *)0x0) {
+  if (puVar1 != 0) {
     if (((*(UBYTE *)((UBYTE *)frame_ + 775)) & 0xf) == 8) {
       MoveMem(puVar1,((UBYTE *)((UBYTE *)frame_ + 0)),0x300);
       if ((BYTE)p3 == '\0') {

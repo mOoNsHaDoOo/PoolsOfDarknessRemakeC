@@ -76,7 +76,7 @@ void EffectFireTouch(UBYTE *p1)
   WORD p3;
   
   if ((GameMode == GM_COMBAT) &&
-     (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
+     (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != 0)) {
     DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
     p4 = (WORD)cVar1;

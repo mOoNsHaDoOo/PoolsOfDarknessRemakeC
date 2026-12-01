@@ -59,7 +59,7 @@ void InitCombatants(void)
   Player *p1;
   
   bVar2 = 0;
-  for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+  for (p1 = PartyList; p1 != 0; p1 = p1->next) {
     RecalcStats(p1);
     bVar2++;
     PoolAlloc((UBYTE *)&p1->turn,0x1a,(UBYTE *)&CombatTurnPool);
@@ -195,7 +195,7 @@ void StartCombat(void)
   *(WORD *)(Combatants + 4) = cVar1 + -3;
   CenterViewOnCursor();
   SetCurrentPicture((UBYTE *)0x0);
-  for (local_8 = PartyList; local_8 != (Player *)0x0; local_8 = local_8->next) {
+  for (local_8 = PartyList; local_8 != 0; local_8 = local_8->next) {
     local_8->turn->turned_undead = 0;
     TriggerEvent(8,(UBYTE *)&local_8);
   }

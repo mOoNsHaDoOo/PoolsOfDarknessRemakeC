@@ -8,6 +8,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
 extern volatile ULONG CombatIconPic;
 extern volatile UBYTE CombatantCount;
 extern volatile UBYTE CombatantViewY;
@@ -93,7 +94,7 @@ void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
     ClipCombatView();
     for (uVar5 = 1; (UBYTE)uVar5 <= CombatantCount; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
       p1_00 = (Player *)(&Combatants)[uVar5];
-      if (((p1_00 != (Player *)0x0) && (p1_00->active != 0)) &&
+      if (((p1_00 != 0) && (p1_00->active != 0)) &&
          (iVar1 = (WORD)uVar5, (&DAT_762a1)[(LONG)iVar1 * 6] != '\0')) {
         cVar2 = CombatantVisible(p1_00,0);
         if (cVar2 != '\0') {

@@ -10,7 +10,6 @@
 	xdef	_StringLess
 	xdef	_StringStartsWith
 	xdef	_StringIsPrefix
-	xdef	_WaitMillis
 	xdef	_LAB_3d9f8
 	xdef	_LAB_3d9fc
 	xdef	_LAB_3da12
@@ -26,15 +25,10 @@
 	xref	_LowByte
 	xref	_SetProgramArgs
 	xref	_FormatTextPutChar
+	xref	_WaitMillis
 	xref	_DrawPicFrame
 	xref	_LoadPicFile
-	xref	_ALV_70330
-	xref	_ALV_7087c
-	xref	_ALV_708d6
-	xref	_ALV_709fc
 	xref	_ALV_70aa4
-	xref	_ALV_70bdc
-	xref	_ALV_70be2
 	xref	_FormatTextPtr
 	xref	_ProgramArgCount
 	xref	_ProgramArgv
@@ -413,55 +407,7 @@ _LAB_3d7c6:
 	movem.l	(sp)+,d2-d5/a2-a3
 	rts
 
-;----------------------------------------------------------------------
-; _WaitMillis   [$3d7d0]
-; called from: $705f0, _AnimateMissile, _AttackTarget, _CombatantFalls, _EclDamage, _EclDelay, _PlayerCombatTurn, _PrintTextBox ...
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_WaitMillis:
-	movem.l	d2-d4,-(sp)
-	move.w	16(sp),d4
-	tst.w	d4
-	bne.w	_LAB_3d7e2
-_LAB_3d7dc:
-	movem.l	(sp)+,d2-d4
-	rts
-_LAB_3d7e2:
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	moveq	#0,d0
-	move.w	d4,d0
-	move.l	d0,d2
-	move.l	d2,d0
-	move.l	d0,d1
-	lsl.l	#3,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	move.l	d0,d2
-	move.l	d2,d0
-	move.l	#$3e8,d1
-	jsr	_ALV_70be2(a4)                     ; far call -> _LongModS
-	move.w	d0,d3
-	move.l	d2,d0
-	move.l	#$3e8,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d2
-	move.w	#$3e8,-(sp)
-	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow
-	cmp.w	d3,d0
-	addq.w	#2,sp
-	bge.w	_LAB_3d824
-	addq.l	#1,d2
-_LAB_3d824:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	add.l	d0,d2
-_LAB_3d82a:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	cmp.l	d2,d0
-	bge.w	_LAB_3d838
-	jsr	_ALV_708d6(a4)                     ; far call -> _UpdateMusic
-	bra.w	_LAB_3d82a
-_LAB_3d838:
-	bra.w	_LAB_3d7dc
+; _WaitMillis [$3d7d0-$3d83a] is implemented in C (src/)
 
 ; _DrawPicFrame [$3d83a-$3d8a4] is implemented in C (src/)
 

@@ -23,7 +23,7 @@ void SpellReduce(void)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   p1 = FirstSpellTarget;
-  if ((FirstSpellTarget != (Player *)0x0) && (SpellTargetCount != '\0')) {
+  if ((FirstSpellTarget != 0) && (SpellTargetCount != '\0')) {
     cVar1 = SavingThrow(FirstSpellTarget,4,0);
     if (cVar1 == '\0') {
       cVar1 = FindEffect(p1,EF_ENLARGED,auStack_8);

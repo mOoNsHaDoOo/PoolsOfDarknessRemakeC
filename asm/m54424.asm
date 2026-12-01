@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_GetTicks
-	xdef	_GetMusicTicks
 	xdef	_BlitStart
 	xdef	_BlitPatternRows
 	xdef	_BlitTestOverlap
 	xdef	_InitMusicTimer
 	xref	_CallMusicHook
 	xref	_DrawPosAddr
+	xref	_GetTicks
 	xref	_CloseTimer
+	xref	_GetMusicTicks
 	xref	_GetAudioTimeBase
 	xref	_TimerSeed
 	xref	_BlitCopy
@@ -40,7 +40,6 @@
 	xref	_MusicTimerRequest
 	xref	_MusicTask
 	xref	_TimerBaseSeconds
-	xref	_TimerRequest
 	xref	_DAT_77f3c
 	xref	_DrawAddress
 	xref	_BlitCon0
@@ -58,61 +57,11 @@
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _GetTicks   [$54424]
-; called from: $709fe, _Beep, _EditCharacterName, _ErrorBuzz, _FadePalette, _GadgetHandler1, _GetTimeoutClock, _InputString ...
-; stack parameters: none
-;----------------------------------------------------------------------
-_GetTicks:
-	move.l	_TimerRequest(a4),-(sp)
-	jsr	_DoIO
-	movea.l	_TimerRequest(a4),a0
-	move.l	32(a0),d0
-	sub.l	_TimerBaseSeconds(a4),d0
-	move.l	d0,d1
-	lsl.l	#3,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	movea.l	_TimerRequest(a4),a0
-	addq.w	#4,sp
-	move.l	d0,-(sp)
-	move.l	36(a0),d0
-	move.l	#$3640,d1
-	jsr	_LongDivU
-	move.l	(sp)+,d1
-	add.l	d0,d1
-	move.l	d1,d0
-	rts
+; _GetTicks [$54424-$54462] is implemented in C (src/)
 
 ; _CloseTimer [$54462-$54492] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GetMusicTicks   [$54492]
-; called from: _StartSongVoices, _UpdateMusic
-; stack parameters: none
-;----------------------------------------------------------------------
-_GetMusicTicks:
-	move.l	_TimerRequest(a4),-(sp)
-	jsr	_DoIO
-	movea.l	_TimerRequest(a4),a0
-	move.l	32(a0),d0
-	sub.l	_TimerBaseSeconds(a4),d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	movea.l	_TimerRequest(a4),a0
-	addq.w	#4,sp
-	move.l	d0,-(sp)
-	move.l	36(a0),d0
-	move.l	#$1388,d1
-	jsr	_LongDivU
-	move.l	(sp)+,d1
-	add.l	d0,d1
-	move.l	d1,d0
-	rts
+; _GetMusicTicks [$54492-$544d4] is implemented in C (src/)
 
 ; _GetAudioTimeBase [$544d4-$544da] is implemented in C (src/)
 

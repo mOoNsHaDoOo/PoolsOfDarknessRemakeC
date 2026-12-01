@@ -29,7 +29,7 @@ void LoadSavedGame(LONG p1)
   PrevAreaStyle = GameVars->area_style;
   VaultSlot = SaveSlotLetter;
   LoadFromDisk(0x53,(UBYTE *)p1,0,ReadSaveGame);
-  for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
+  for (; CurrentPlayer != 0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
       LoadCharacterIcon(1);
     }

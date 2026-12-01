@@ -48,13 +48,13 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
     ScanDiskDirFirst(0x53,0,p1,1,0);
   }
   p2_00 = (UBYTE *)ScanDirNextFiltered(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
-  if (p2_00 != (UBYTE *)0x0) {
+  if (p2_00 != 0) {
     bVar1 = true;
     do {
       if (bVar1) {
         PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,TextListPool);
         PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,TextListPool);
-        if ((*(UBYTE * *)((UBYTE *)frame_ + 80)) == (UBYTE *)0x0) {
+        if ((*(UBYTE * *)((UBYTE *)frame_ + 80)) == 0) {
           *(ULONG *)p2 = 0;
           *(ULONG *)p3 = 0;
           return;
@@ -88,7 +88,7 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
         LoadFromDisk(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,ReadCharFileNameAt0);
       }
       p2_00 = (UBYTE *)ScanDirNextFiltered(&(*(UBYTE *)((UBYTE *)frame_ + 79)));
-    } while (p2_00 != (UBYTE *)0x0);
+    } while (p2_00 != 0);
   }
   return;
 }

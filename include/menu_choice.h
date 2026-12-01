@@ -17,7 +17,7 @@ BYTE OverlandMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6);
 BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4);
 LONG ListMenuGetEntry(WORD p1,UBYTE *p2);
 LONG FUN_39b4e(void);
-BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,WORD p8,WORD p9, UBYTE *p10,UBYTE *p11,UBYTE *p12);
+BYTE ListMenu(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6,Player *p7,WORD p8,WORD p9, UBYTE *p10,UBYTE *p11,UBYTE *p12);
 void SelectModifyField(WORD p1);
 
 #endif

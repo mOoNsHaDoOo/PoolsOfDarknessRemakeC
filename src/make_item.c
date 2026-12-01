@@ -21,7 +21,7 @@ BYTE HasRangedWeapon(Player *p1)
 {
   BYTE cVar1;
   
-  if ((p1->readied[0] == (Item *)0x0) || (ItemTypes[p1->readied[0]->type].range < 2)) {
+  if ((p1->readied[0] == 0) || (ItemTypes[p1->readied[0]->type].range < 2)) {
     cVar1 = '\0';
   }
   else {
@@ -89,7 +89,7 @@ BYTE BandageDying(WORD p1)
   Player *p1_00;
   
   cVar1 = '\0';
-  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
     if (((p1_00->turn->not_party == 0) && (p1_00->combat_side == 0)) && (p1_00->status == 5)) {
       cVar1 = 1;
       if ((BYTE)p1 != '\0') {

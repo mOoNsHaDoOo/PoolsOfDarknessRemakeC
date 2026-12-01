@@ -11,6 +11,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE AreaCount;
 extern volatile UBYTE CastingSpell;
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76c54;
@@ -142,12 +143,12 @@ void RemoveEffect(Player *p1,WORD p2,Player *p3)
 {
   Effect *pEVar1;
   
-  if (p3 == (Player *)0x0) {
-    for (p3 = (Player *)p1->effects; (p3 != (Player *)0x0 && (*(BYTE *)&p3->next != (BYTE)p2));
+  if (p3 == 0) {
+    for (p3 = (Player *)p1->effects; (p3 != 0 && (*(BYTE *)&p3->next != (BYTE)p2));
         p3 = *(Player **)((LONG)&p3->effects + 2)) {
     }
   }
-  if (p3 != (Player *)0x0) {
+  if (p3 != 0) {
     if (*(BYTE *)((LONG)&p3->effects + 1) != '\0') {
       CallEffectHandler(p2 & 0xff,p1,p3,1);
     }
@@ -155,7 +156,7 @@ void RemoveEffect(Player *p1,WORD p2,Player *p3)
       p1->effects = *(Effect **)((LONG)&p3->effects + 2);
     }
     else {
-      for (pEVar1 = p1->effects; (pEVar1 != (Effect *)0x0 && ((Player *)pEVar1->next != p3));
+      for (pEVar1 = p1->effects; (pEVar1 != 0 && ((Player *)pEVar1->next != p3));
           pEVar1 = pEVar1->next) {
       }
       pEVar1->next = *(Effect **)((LONG)&p3->effects + 2);
@@ -223,7 +224,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
   if (cVar3 == '\0') {
     if (((((BYTE)p2 == 0x15) || ((BYTE)p2 == '-')) || ((BYTE)p2 == '.')) || ((BYTE)p2 == '1')) {
       CopyBytes((Player *)&DAT_76c54,(Player *)((UBYTE *)((UBYTE *)frame_ + 4)),0xf0);
-      while ((p1_00 != (Player *)0x0 && (!bVar1))) {
+      while ((p1_00 != 0 && (!bVar1))) {
         cVar3 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
         if (cVar3 != '\0') {
           if (GameMode == GM_COMBAT) {

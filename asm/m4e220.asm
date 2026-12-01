@@ -6,8 +6,7 @@
 
 	xdef	_ShutdownSystem
 	xdef	_WaitTicks
-	xdef	_RandomBelow
-	xdef	_PrintFormatted
+	xdef	_LAB_4e588
 	xdef	_LAB_4e5b4
 	xdef	_LAB_4e672
 	xref	_InitSystem
@@ -19,6 +18,7 @@
 	xref	_DirectionFromDelta
 	xref	_SeedRandom
 	xref	_ShutdownHookNop1
+	xref	_RandomBelow
 	xref	_FillScreenColour
 	xref	_SetPrintColours
 	xref	_SetTextColour
@@ -27,6 +27,7 @@
 	xref	_PrintFmtSetColumn
 	xref	_PrintFmtSetColour
 	xref	_PrintFmtPutChar
+	xref	_PrintFormatted
 	xref	_PrintAtColour
 	xref	_ShowError
 	xref	_CloseMusic
@@ -38,12 +39,8 @@
 	xref	_ALV_708ca
 	xref	_ALV_708d6
 	xref	_ALV_709fc
-	xref	_ALV_70aa4
 	xref	_ALV_70b7c
 	xref	_ALV_70bb2
-	xref	_ALV_70bd6
-	xref	_ALV_70bdc
-	xref	_RandomSeed
 
 	section	text,code
 
@@ -110,39 +107,7 @@ _LAB_4e36c:
 
 ; _ShutdownHookNop1 [$4e440-$4e442] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RandomBelow   [$4e442]
-; called from: $7087e, _AltRandomBelow, _AnimateSpellBurst, _InitSound, _PurgeResourceGroup, _Random, _WaitMillis
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_RandomBelow:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d3
-	cmpi.w	#1,d3
-	bgt.w	_LAB_4e458
-	moveq	#0,d0
-_LAB_4e452:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_4e458:
-	movea.w	d3,a0
-	move.l	a0,d2
-	addi.l	#$3fffffff,d2
-	move.l	d2,d0
-	movea.w	d3,a0
-	move.l	a0,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.l	d0,d2
-	move.l	_RandomSeed(a4),d0
-	move.l	#$6d25,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	addq.l	#1,d0
-	move.l	d0,_RandomSeed(a4)
-	move.l	_RandomSeed(a4),d0
-	andi.l	#$3fffffff,d0
-	move.l	d2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	bra.w	_LAB_4e452
+; _RandomBelow [$4e442-$4e494] is implemented in C (src/)
 
 ; _FillScreenColour [$4e494-$4e4b2] is implemented in C (src/)
 
@@ -160,22 +125,7 @@ _LAB_4e458:
 
 ; _PrintFmtPutChar [$4e538-$4e562] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintFormatted   [$4e562]
-; called from: _PrintAtColour, _ShowError
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_PrintFormatted:
-	pea	_PrintFmtSetColour
-	pea	_PrintFmtSetColumn
-	pea	_PrintFmtSetRow
-	pea	_LAB_4e588(pc)
-	pea	_PrintFmtPutChar
-	pea	28(sp)
-	move.l	28(sp),-(sp)
-	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore
-	lea	28(sp),sp
-	rts
+; _PrintFormatted [$4e562-$4e588] is implemented in C (src/)
 _LAB_4e588:
 	dc.b	$76,$6b,$61,$00
 

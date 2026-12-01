@@ -7,13 +7,8 @@
 	xdef	_InputString
 	xdef	_LAB_4eb40
 	xdef	_PrintMessageV
-	xdef	_PrintMessage
-	xdef	_PrintMessageNoWait
-	xdef	_PrintMessageWait
-	xdef	_MessageAskYesNo
 	xdef	_FadePalette
 	xdef	_CallMusicHook
-	xdef	_SongTimeToTicks
 	xdef	_NoteDuration
 	xdef	_LAB_4f19e
 	xref	_Beep
@@ -25,18 +20,19 @@
 	xref	_SetMessageColour
 	xref	_SetMessageBeep
 	xref	_PopMessageWindow
+	xref	_PrintMessage
+	xref	_PrintMessageNoWait
+	xref	_PrintMessageWait
+	xref	_MessageAskYesNo
 	xref	_InitMusic
 	xref	_CloseMusic
 	xref	_StopMusic
 	xref	_MusicVoicesActive
 	xref	_SetMusicEnabled
 	xref	_UpdateMusic
+	xref	_SongTimeToTicks
 	xref	_ReadMusicFile
-	xref	_GetAudioTimeBase
-	xref	_ALV_7086a
-	xref	_ALV_70870
 	xref	_ALV_70888
-	xref	_ALV_70912
 	xref	_ALV_709ae
 	xref	_ALV_709ba
 	xref	_ALV_709c6
@@ -44,23 +40,17 @@
 	xref	_ALV_709de
 	xref	_ALV_709fc
 	xref	_ALV_70a44
-	xref	_ALV_70a5c
 	xref	_ALV_70b82
 	xref	_ALV_70b88
 	xref	_ALV_70b8e
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
-	xref	_ALV_70bbe
 	xref	_ALV_70bc4
-	xref	_ALV_70bdc
 	xref	_ALV_70bee
 	xref	_MessageWindowDepth
-	xref	_WaitPointerImage
 	xref	_MessageWindowY
 	xref	_MessageWindowX
 	xref	_MessageWindowColours
-	xref	_MessageBeepFlag
-	xref	_WaitPointerFrame
 	xref	_MusicTickHook
 
 	section	text,code
@@ -543,191 +533,13 @@ _PrintMessageV:
 _LAB_4ed08:
 	dc.b	$25,$72,$00,$00
 
-;----------------------------------------------------------------------
-; _PrintMessage (unreferenced)   [$4ed0c]
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_PrintMessage:
-	pea	8(sp)
-	move.l	8(sp),-(sp)
-	jsr	_PrintMessageV(pc)
-	addq.w	#8,sp
-	rts
+; _PrintMessage [$4ed0c-$4ed1c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintMessageNoWait   [$4ed1c]
-; called from: $708ba, _AskForDisk, _InsertDiskMessage, _ShowMessageAndWait
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_PrintMessageNoWait:
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	pea	10(sp)
-	move.l	10(sp),-(sp)
-	jsr	_PrintMessageV(pc)
-	lea	10(sp),sp
-	rts
+; _PrintMessageNoWait [$4ed1c-$4ed36] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintMessageWait (unreferenced)   [$4ed36]
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_PrintMessageWait:
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	pea	10(sp)
-	move.l	10(sp),-(sp)
-	jsr	_PrintMessageV(pc)
-	tst.b	_MessageBeepFlag(a4)
-	lea	10(sp),sp
-	beq.w	_LAB_4ed58
-	jsr	_Beep
-_LAB_4ed58:
-	tst.w	_WaitPointerImage(a4)
-	blt.w	_LAB_4ed70
-	move.w	_WaitPointerFrame(a4),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	_WaitPointerImage(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
-	addq.w	#4,sp
-_LAB_4ed70:
-	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
-	tst.w	_WaitPointerImage(a4)
-	blt.w	_LAB_4ed88
-	move.w	_WaitPointerFrame(a4),-(sp)
-	move.w	_WaitPointerImage(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
-	addq.w	#4,sp
-_LAB_4ed88:
-	rts
+; _PrintMessageWait [$4ed36-$4ed8a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MessageAskYesNo (unreferenced)   [$4ed8a]
-; stack parameters: 4(sp) ptr, 8(sp) addr
-;----------------------------------------------------------------------
-_MessageAskYesNo:
-	link.w	a5,#$fffc
-	movem.l	d2-d4/a2,-(sp)
-	movea.l	8(a5),a2
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	move.l	a2,d0
-	addq.w	#2,sp
-	beq.w	_LAB_4edb0
-	pea	12(a5)
-	move.l	a2,-(sp)
-	jsr	_PrintMessageV(pc)
-	addq.w	#8,sp
-_LAB_4edb0:
-	jsr	_Beep
-	jsr	_ALV_7086a(a4)                     ; far call -> _FlushInput
-_LAB_4edb8:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
-	tst.b	d0
-	beq.w	_LAB_4edf8
-	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
-	move.w	d0,d2
-	move.w	d2,-(sp)
-	jsr	_ALV_70a5c(a4)                     ; far call -> _ToLowerCase
-	move.w	d0,d2
-	cmpi.w	#$1b,d2
-	addq.w	#2,sp
-	beq.w	_LAB_4ede2
-	cmpi.w	#$60,d2
-	beq.w	_LAB_4ede2
-	cmpi.w	#$6e,d2
-	bne.w	_LAB_4ede8
-_LAB_4ede2:
-	moveq	#0,d2
-	bra.w	_LAB_4eeae
-_LAB_4ede8:
-	cmpi.w	#$79,d2
-	bne.w	_LAB_4edf4
-	moveq	#1,d2
-	bra.w	_LAB_4eeae
-_LAB_4edf4:
-	jsr	_Beep
-_LAB_4edf8:
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	#7,-(sp)
-	jsr	_ALV_70b8e(a4)                     ; far call -> _GetMouseClick
-	move.b	d0,d4
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	0(a0,d0.l),d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowY(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	tst.w	-2(a5)
-	lea	26(sp),sp
-	blt.w	_LAB_4ee7a
-	cmpi.w	#4,-2(a5)
-	bge.w	_LAB_4ee7a
-	tst.w	-4(a5)
-	blt.w	_LAB_4ee7a
-	move.w	_MessageWindowDepth(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_MessageWindowX(a4),a0
-	move.w	#$a0,d1
-	sub.w	0(a0,d0.l),d1
-	cmp.w	-4(a5),d1
-	ble.w	_LAB_4ee7a
-	moveq	#1,d0
-	bra.w	_LAB_4ee7c
-_LAB_4ee7a:
-	moveq	#0,d0
-_LAB_4ee7c:
-	move.b	d0,d3
-	tst.b	d4
-	beq.w	_LAB_4ee8a
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,d2
-	bra.w	_LAB_4eeae
-_LAB_4ee8a:
-	tst.w	_WaitPointerImage(a4)
-	blt.w	_LAB_4eeaa
-	tst.b	d3
-	beq.w	_LAB_4ee98
-	moveq	#0,d0
-	bra.w	_LAB_4ee9a
-_LAB_4ee98:
-	moveq	#1,d0
-_LAB_4ee9a:
-	add.w	_WaitPointerFrame(a4),d0
-	move.w	d0,-(sp)
-	move.w	_WaitPointerImage(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
-	addq.w	#4,sp
-_LAB_4eeaa:
-	bra.w	_LAB_4edb8
-_LAB_4eeae:
-	tst.w	_WaitPointerImage(a4)
-	blt.w	_LAB_4eec2
-	move.w	_WaitPointerFrame(a4),-(sp)
-	move.w	_WaitPointerImage(a4),-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
-	addq.w	#4,sp
-_LAB_4eec2:
-	move.w	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _MessageAskYesNo [$4ed8a-$4eece] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FadePalette   [$4eece]
@@ -858,29 +670,7 @@ _CallMusicHook:
 _LAB_4f07c:
 	rts
 
-;----------------------------------------------------------------------
-; _SongTimeToTicks (unreferenced)   [$4f07e]
-; called from: _StartSongVoices
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_SongTimeToTicks:
-	jsr	_GetAudioTimeBase
-	add.w	d0,d0
-	move.w	d0,d1
-	ext.l	d1
-	moveq	#0,d0
-	move.w	4(sp),d0
-	move.l	d1,-(sp)
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#2,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	add.l	d1,d0
-	move.l	(sp)+,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	rts
+; _SongTimeToTicks [$4f07e-$4f0a6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _NoteDuration (unreferenced)   [$4f0a6]

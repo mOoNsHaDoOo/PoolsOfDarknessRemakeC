@@ -172,7 +172,7 @@ void PlayerCombatTurn(Player *p1)
 L_13e66:
         TurnOrderIndex = TurnOrderIndex + -1;
         p1->turn->initiative = 0x14;
-        for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
+        for (pPVar5 = PartyList; pPVar5 != 0; pPVar5 = pPVar5->next) {
           CombatQuick(pPVar5);
         }
         ClearStatusLine();
@@ -201,7 +201,7 @@ L_13e66:
           }
         }
         else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0x20) {
-          for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
+          for (pPVar5 = PartyList; pPVar5 != 0; pPVar5 = pPVar5->next) {
             if (pPVar5->control < 0x80) {
               pPVar5->auto_control = 0;
             }

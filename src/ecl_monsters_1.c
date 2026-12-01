@@ -41,13 +41,13 @@ void EclLoadCharacter(void)
   uVar1 = EclEvalOperand(1);
   pPVar3 = PartyList;
   if ((uVar1 & 0x7f) != 0) {
-    for (; (bVar2 < ((UBYTE)uVar1 & 0x7f) && (pPVar3 != (Player *)0x0)); pPVar3 = pPVar3->next) {
+    for (; (bVar2 < ((UBYTE)uVar1 & 0x7f) && (pPVar3 != 0)); pPVar3 = pPVar3->next) {
       bVar2++;
     }
   }
-  if (pPVar3 != (Player *)0x0) {
+  if (pPVar3 != 0) {
     CurrentPlayer = pPVar3;
   }
-  DAT_77a02 = pPVar3 == (Player *)0x0;
+  DAT_77a02 = pPVar3 == 0;
   return;
 }

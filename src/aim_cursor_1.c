@@ -46,7 +46,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   *(UBYTE *)p6 = 0;
   AimRange = (UBYTE)p2;
   if ((UBYTE)p2 == 0xff) {
-    if (p1->readied[0] == (Item *)0x0) {
+    if (p1->readied[0] == 0) {
       AimRange = 1;
     }
     else {
@@ -102,7 +102,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             cVar4 = p7[7];
           }
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') || ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
-            if ((p1 != (Player *)0x0) && ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
+            if ((p1 != 0) && ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
               RedrawCombatPanel = 1;
               ShowCombatantPanel(p1);
             }
@@ -111,7 +111,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
             AimKey = 3;
             bVar1 = true;
             MenuSelection = 4;
-            if (AimTarget == (Player *)0x0) {
+            if (AimTarget == 0) {
               *(ULONG *)p7 = 0;
             }
             else {
@@ -131,7 +131,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         case 3:
           *(WORD *)(p7 + 4) = (WORD)cVar3;
           *(WORD *)(p7 + 6) = (WORD)cVar4;
-          if (AimTarget == (Player *)0x0) {
+          if (AimTarget == 0) {
             *(ULONG *)p7 = 0;
           }
           else {
@@ -180,7 +180,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         AimKey = 3;
         bVar1 = true;
         MenuSelection = 4;
-        if (AimTarget == (Player *)0x0) {
+        if (AimTarget == 0) {
           *(ULONG *)p7 = 0;
         }
         else {
@@ -201,7 +201,7 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
     cVar6 = CombatantX(AimTarget);
     RedrawCombatCell((WORD)cVar6,iVar2);
     AimTarget = (Player *)AimCycleTarget((WORD)AimCycleStep,p1);
-    if ((AimTarget != (Player *)0x0) &&
+    if ((AimTarget != 0) &&
        (((AimKey == 0 || (AimKey == 1)) || (AimKey == 3)))) {
       cVar3 = CombatantX(AimTarget);
       cVar4 = CombatantY(AimTarget);
@@ -232,7 +232,7 @@ BYTE GodsIntervene(void)
   sVar1 = CompareStrings(p1,p2);
   if (sVar1 == 0) {
     ShowStatus((LONG)LAB_1b452 /* "The Gods intervene!" */);
-    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
       if (p1_00->combat_side == 1) {
         p1_00->active = 0;
         p1_00->status = 6;

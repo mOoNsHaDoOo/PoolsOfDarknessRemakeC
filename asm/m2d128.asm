@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_InputTextLine
 	xdef	_InputNumberField
 	xdef	_LAB_2d49a
-	xdef	_GetTimeoutClock
 	xdef	_ShowLoadingMessage
 	xref	_PrintAt
+	xref	_InputTextLine
 	xref	_ShowMessageLine
 	xref	_ShowMessageAndWait
 	xref	_WaitShort
 	xref	_WaitGameSpeed
+	xref	_GetTimeoutClock
 	xref	_FillScreenBlack
 	xref	_ClearTextArea
 	xref	_FillTextCellRect
@@ -21,174 +21,16 @@
 	xref	_SetTextWindow
 	xref	_PrintWrapped
 	xref	_PressButtonToContinue
-	xref	_ALV_70894
 	xref	_ALV_7089a
 	xref	_ALV_708a0
 	xref	_ALV_708a6
 	xref	_ALV_708b2
 	xref	_ALV_709ba
-	xref	_ALV_709fc
-	xref	_ALV_70a62
-	xref	_ALV_70a80
 	xref	_ALV_70bb8
-	xref	_ALV_70bdc
-	xref	_InputAccepted
-	xref	_InputLineBuffer
-	xref	_DAT_74deb
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _InputTextLine   [$2d128]
-; called from: $70380, _AskCharacterName, _EclInputString, _JournalWordCheck, _SaveCharacter
-; stack parameters: 4(sp) long, 8(sp) byte, 10(sp) byte, 12(sp) byte
-;----------------------------------------------------------------------
-_InputTextLine:
-	link.w	a5,#$fff0
-	movem.l	d2-d4,-(sp)
-	move.b	13(a5),d3
-	move.b	15(a5),d2
-	move.b	17(a5),d4
-	tst.b	d2
-	bne.w	_LAB_2d142
-	moveq	#6,d2
-_LAB_2d142:
-	cmp.b	d2,d3
-	bne.w	_LAB_2d148
-	moveq	#$a,d3
-_LAB_2d148:
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.w	#$23,-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
-	move.b	d0,d4
-	clr.b	_DAT_74deb(a4)
-	clr.b	_InputLineBuffer(a4)
-	pea	-16(a5)
-	pea	-2(a5)
-	move.w	#$1f40,-(sp)
-	move.w	#$1f9e,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	addq.w	#1,-2(a5)
-	clr.w	-16(a5)
-	addq.w	#1,-16(a5)
-	pea	-6(a5)
-	pea	-4(a5)
-	clr.w	-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-8(a5)
-	pea	-12(a5)
-	move.w	-16(a5),d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	#$1fa2,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	addq.w	#1,-12(a5)
-	move.w	#$26,-6(a5)
-	pea	-10(a5)
-	pea	-14(a5)
-	move.w	-16(a5),d0
-	add.w	-6(a5),d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	lea	52(sp),sp
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	-12(a5),-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	move.w	#1,-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
-	lea	54(sp),sp
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	d3,d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	pea	_InputLineBuffer(a4)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70894(a4)                     ; far call -> _InputString
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_2d2c0
-	move.b	#1,_InputAccepted(a4)
-	bra.w	_LAB_2d2c4
-_LAB_2d2c0:
-	clr.b	_InputAccepted(a4)
-_LAB_2d2c4:
-	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
-	pea	_InputLineBuffer(a4)
-	jsr	_ALV_70a62(a4)                     ; far call -> _UpperCaseString
-	lea	_InputLineBuffer(a4),a0
-	move.l	a0,d0
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d4
-	unlk	a5
-	rts
+; _InputTextLine [$2d128-$2d2e0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _InputNumberField   [$2d2e0]
@@ -336,22 +178,7 @@ _LAB_2d49a:
 
 ; _WaitGameSpeed [$2d508-$2d524] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GetTimeoutClock   [$2d524]
-; called from: $7039e, _WaitKeyTimeout, _WaitMenuEvent
-; stack parameters: none
-;----------------------------------------------------------------------
-_GetTimeoutClock:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	add.l	d1,d0
-	lsl.l	#2,d0
-	moveq	#$48,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	rts
+; _GetTimeoutClock [$2d524-$2d53c] is implemented in C (src/)
 
 ; _FillScreenBlack [$2d53c-$2d546] is implemented in C (src/)
 

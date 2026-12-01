@@ -22,7 +22,7 @@ void FleeInPanic(Player *p1)
   BYTE cVar3;
   BYTE local_5;
   
-  if (p1->turn->target == (Player *)0x0) {
+  if (p1->turn->target == 0) {
     AiPickTarget(p1,0xff,1,0,0);
   }
   local_5 = CheckCombatHotkeys(p1);

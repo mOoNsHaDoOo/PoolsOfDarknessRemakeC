@@ -6,7 +6,7 @@
 
 	xdef	_InitSpellHandlersPart1
 	xdef	_InitSpellHandlers
-	xdef	_SpellListMenu
+	xdef	_LAB_452e8
 	xref	_SpellBless
 	xref	_SpellCurse
 	xref	_SpellCureLightWounds
@@ -114,22 +114,8 @@
 	xref	_BreathLightning
 	xref	_GazeAttack
 	xref	_CanUseSpellClass
-	xref	_ALV_70498
-	xref	_ALV_704ec
-	xref	_ALV_70522
+	xref	_SpellListMenu
 	xref	_ALV_7068a
-	xref	_ALV_70be8
-	xref	_DAT_7347a
-	xref	_DAT_73486
-	xref	_DAT_734ae
-	xref	_DAT_734b2
-	xref	_DAT_734ea
-	xref	_DAT_734ee
-	xref	_DAT_734f2
-	xref	_DAT_734f6
-	xref	_DAT_734fa
-	xref	_MenuSelection
-	xref	_DAT_757c0
 	xref	_DAT_758e8
 	xref	_DAT_758ec
 	xref	_DAT_758f0
@@ -266,11 +252,7 @@
 	xref	_DAT_77880
 	xref	_DAT_778f0
 	xref	_SpellFromItem
-	xref	_DAT_77a3e
 	xref	_DAT_77a5a
-	xref	_SpellMenuList
-	xref	_SpellMenuIds
-	xref	_SpellMenuItems
 
 	section	text,code
 
@@ -564,197 +546,7 @@ _InitSpellHandlers:
 
 ; _CanUseSpellClass [$44fde-$450f2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SpellListMenu   [$450f2]
-; called from: $7067a, _ChooseSpell
-; stack parameters: 4(sp) byte, 6(sp) ptr
-;----------------------------------------------------------------------
-_SpellListMenu:
-	link.w	a5,#$ffa6
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.b	9(a5),d5
-	movea.l	10(a5),a3
-	move.l	_DAT_73486(a4),-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#$16,d4
-	moveq	#0,d6
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
-	clr.b	-89(a5)
-	move.b	#1,_MenuSelection(a4)
-	moveq	#0,d0
-	move.b	d5,d0
-	lea	10(sp),sp
-	bra.w	_LAB_451e8
-_LAB_45130:
-	move.l	_DAT_734ea(a4),-(sp)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_451f8
-_LAB_45142:
-	move.l	_DAT_734ee(a4),-(sp)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_451f8
-_LAB_45154:
-	move.l	_DAT_734f6(a4),-(sp)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_451f8
-_LAB_45166:
-	move.l	_DAT_734fa(a4),-(sp)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_451f8
-_LAB_45178:
-	move.l	_DAT_734ae(a4),-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.l	_DAT_734f2(a4),-(sp)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	16(sp),sp
-	bra.w	_LAB_451f8
-_LAB_45196:
-	move.l	_DAT_734b2(a4),-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.l	_DAT_734f2(a4),-(sp)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	16(sp),sp
-	bra.w	_LAB_451f8
-_LAB_451b4:
-	moveq	#-1,d6
-	move.l	_DAT_7347a(a4),-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	_LAB_452e8(pc)
-	pea	-88(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	16(sp),sp
-	bra.w	_LAB_451f8
-_JTAB_451d4:
-	dc.w	_LAB_451b4-_LAB_451f6
-	dc.w	_LAB_45130-_LAB_451f6
-	dc.w	_LAB_45142-_LAB_451f6
-	dc.w	_LAB_45154-_LAB_451f6
-	dc.w	_LAB_45166-_LAB_451f6
-	dc.w	_LAB_451b4-_LAB_451f6
-	dc.w	_LAB_451b4-_LAB_451f6
-	dc.w	_LAB_451b4-_LAB_451f6
-	dc.w	_LAB_45178-_LAB_451f6
-	dc.w	_LAB_45196-_LAB_451f6
-_LAB_451e8:
-	cmpi.w	#$a,d0
-	bcc.w	_LAB_451b4
-	add.w	d0,d0
-	move.w	_JTAB_451d4(pc,d0.w),d0
-_LAB_451f4:
-	jmp	_LAB_451f6(pc,d0.w)
-_LAB_451f6	equ	_LAB_451f4+2
-_LAB_451f8:
-	cmpi.b	#2,d5
-	bne.w	_LAB_45208
-	moveq	#$f,d4
-	move.b	_DAT_757c0(a4),-89(a5)
-	bra.w	_LAB_4520a
-_LAB_45208:
-	moveq	#$16,d4
-_LAB_4520a:
-	cmpi.b	#4,d5
-	beq.w	_LAB_45214
-	moveq	#1,d0
-	bra.w	_LAB_45216
-_LAB_45214:
-	moveq	#0,d0
-_LAB_45216:
-	move.b	d0,d7
-	tst.w	(a3)
-	bge.w	_LAB_45224
-	move.b	#1,-89(a5)
-	clr.w	(a3)
-_LAB_45224:
-	cmpi.b	#4,d5
-	beq.w	_LAB_45230
-	cmpi.b	#1,d5
-	bne.w	_LAB_45236
-_LAB_45230:
-	move.b	#1,-89(a5)
-_LAB_45236:
-	clr.l	-6(a5)
-_LAB_4523a:
-	pea	-6(a5)
-	move.l	a3,-(sp)
-	pea	-89(a5)
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d7,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	_SpellMenuList(a4),-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#5,-(sp)
-	move.w	#1,-(sp)
-	pea	-88(a5)
-	pea	-47(a5)
-	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
-	move.b	d0,d2
-	lea	36(sp),sp
-	tst.b	d2
-	beq.w	_LAB_45288
-	cmpi.b	#1,d2
-	beq.w	_LAB_45288
-	cmpi.b	#$1b,d2
-	bne.w	_LAB_4523a
-_LAB_45288:
-	movea.l	_SpellMenuList(a4),a2
-	moveq	#0,d3
-_LAB_4528e:
-	cmpa.l	-6(a5),a2
-	beq.w	_LAB_452a2
-	tst.b	41(a2)
-	bne.w	_LAB_4529c
-	addq.w	#1,d3
-_LAB_4529c:
-	movea.l	42(a2),a2
-	bra.w	_LAB_4528e
-_LAB_452a2:
-	tst.b	d2
-	beq.w	_LAB_452ac
-	clr.b	-1(a5)
-	bra.w	_LAB_452ba
-_LAB_452ac:
-	moveq	#0,d0
-	move.w	d3,d0
-	lea	_SpellMenuIds(a4),a0
-	move.b	0(a0,d0.l),-1(a5)
-_LAB_452ba:
-	cmpi.b	#3,d5
-	bne.w	_LAB_452d0
-	moveq	#0,d0
-	move.w	d3,d0
-	asl.l	#2,d0
-	lea	_SpellMenuItems(a4),a0
-	move.l	0(a0,d0.l),_DAT_77a3e(a4)
-_LAB_452d0:
-	pea	_SpellMenuList(a4)
-	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _SpellListMenu [$450f2-$452e8] is implemented in C (src/)
 _LAB_452e8:
 	dc.b	'Exit',0
 	dc.b	$00

@@ -149,7 +149,7 @@ void EffectTerrifyAura(UBYTE *p1)
   
   AreaSpell = 1;
   local_8 = 0;
-  for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
     if ((p1_00->combat_side != p1[0x5f]) && (p1_00->status == 0)) {
       cVar1 = SavingThrow(p1_00,1,-4);
       if (cVar1 == '\0') {

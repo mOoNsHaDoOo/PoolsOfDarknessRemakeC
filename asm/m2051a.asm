@@ -4,16 +4,105 @@
 
 	include	"pod.i"
 
+	xdef	_FreeStepsInDirection
 	xdef	_LAB_20710
 	xref	_LoadMonster
-	xref	_FreeStepsInDirection
 	xref	_LoadSprite
+	xref	_ALV_7078c
+	xref	_GameVars
 
 	section	text,code
 
 ; _LoadMonster [$2051a-$20560] is implemented in C (src/)
 
-; _FreeStepsInDirection [$20560-$20608] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _FreeStepsInDirection   [$20560]
+; called from: $70086, _EclCombat, _EclSetupMonster
+; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
+;----------------------------------------------------------------------
+_FreeStepsInDirection:
+	movem.l	d2-d7,-(sp)
+	move.b	29(sp),d3
+	move.b	31(sp),d4
+	move.b	33(sp),d7
+	moveq	#0,d2
+	moveq	#0,d5
+	moveq	#0,d6
+	movea.l	_GameVars(a4),a0
+	tst.b	34(a0)
+	bne.w	_LAB_2058e
+	moveq	#2,d6
+	movea.l	_GameVars(a4),a0
+	move.b	#2,56(a0)
+	bra.w	_LAB_205fe
+_LAB_2058e:
+	cmpi.b	#2,d2
+	bcc.w	_LAB_205fe
+	tst.b	d5
+	bne.w	_LAB_205fe
+	moveq	#0,d0
+	move.b	d7,d0
+	move.w	d0,-(sp)
+	moveq	#0,d0
+	move.b	d4,d0
+	move.w	d0,-(sp)
+	moveq	#0,d0
+	move.b	d3,d0
+	move.w	d0,-(sp)
+	jsr	_ALV_7078c(a4)                     ; far call -> _WallType
+	tst.b	d0
+	addq.w	#6,sp
+	bne.w	_LAB_205fa
+	addq.b	#1,d2
+	move.b	d2,d6
+	moveq	#0,d0
+	move.b	d7,d0
+	bra.w	_LAB_205e8
+_LAB_205be:
+	moveq	#0,d0
+	move.b	d4,d0
+	subq.w	#1,d0
+	move.b	d0,d4
+	bra.w	_LAB_205f8
+_LAB_205c8:
+	addq.b	#1,d3
+	bra.w	_LAB_205f8
+_LAB_205cc:
+	addq.b	#1,d4
+	bra.w	_LAB_205f8
+_LAB_205d0:
+	moveq	#0,d0
+	move.b	d3,d0
+	subq.w	#1,d0
+	move.b	d0,d3
+	bra.w	_LAB_205f8
+_JTAB_205da:
+	dc.w	_LAB_205be-_LAB_205f6
+	dc.w	_LAB_205f8-_LAB_205f6
+	dc.w	_LAB_205c8-_LAB_205f6
+	dc.w	_LAB_205f8-_LAB_205f6
+	dc.w	_LAB_205cc-_LAB_205f6
+	dc.w	_LAB_205f8-_LAB_205f6
+	dc.w	_LAB_205d0-_LAB_205f6
+_LAB_205e8:
+	cmpi.w	#7,d0
+	bcc.w	_LAB_205f8
+	add.w	d0,d0
+	move.w	_JTAB_205da(pc,d0.w),d0
+_LAB_205f4:
+	jmp	_LAB_205f6(pc,d0.w)
+_LAB_205f6	equ	_LAB_205f4+2
+_LAB_205f8:
+	bra.w	_LAB_205fc
+_LAB_205fa:
+	moveq	#1,d5
+_LAB_205fc:
+	bra.w	_LAB_2058e
+_LAB_205fe:
+	moveq	#0,d0
+	move.b	d6,d0
+	movem.l	(sp)+,d2-d7
+	rts
 
 ; _LoadSprite [$20608-$2070a] is implemented in C (src/)
 _LAB_2070a:

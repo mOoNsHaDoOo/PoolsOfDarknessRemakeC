@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_DecodeEclChar
 	xdef	_PartyIndex
 	xdef	_EclReadStringOperand
 	xdef	_LAB_21156
 	xdef	_LAB_2115b
 	xref	_MakeWord
+	xref	_DecodeEclChar
 	xref	_EclVarRegion
 	xref	_EclReadCharVar
 	xref	_EclWriteVar
@@ -26,26 +26,7 @@
 
 ; _MakeWord [$20714-$20726] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DecodeEclChar   [$20726]
-; called from: _EclReadStringOperand
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_DecodeEclChar:
-	movem.l	d2-d3,-(sp)
-	move.b	13(sp),d3
-	cmpi.b	#$1f,d3
-	bls.w	_LAB_20738
-	move.b	d3,d2
-	bra.w	_LAB_2073e
-_LAB_20738:
-	move.b	d3,d2
-	addi.b	#$40,d2
-_LAB_2073e:
-	moveq	#0,d0
-	move.b	d2,d0
-	movem.l	(sp)+,d2-d3
-	rts
+; _DecodeEclChar [$20726-$20748] is implemented in C (src/)
 
 ; _EclVarRegion [$20748-$20794] is implemented in C (src/)
 
@@ -188,7 +169,7 @@ _LAB_20fa8:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_DecodeEclChar(pc)
+	jsr	_DecodeEclChar
 	move.b	d0,-2(a5)
 	pea	-2(a5)
 	moveq	#0,d0
@@ -211,7 +192,7 @@ _LAB_20fda:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	jsr	_DecodeEclChar(pc)
+	jsr	_DecodeEclChar
 	move.b	d0,-2(a5)
 	pea	-2(a5)
 	moveq	#0,d0

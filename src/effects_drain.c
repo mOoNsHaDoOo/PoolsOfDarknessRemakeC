@@ -3,18 +3,24 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: HitPointDrainEffect, EffectToHitMinus4FlagBit2,
  *   EffectToHitMinus4FlagBit5, PrayerEffect, FUN_24f34,
- *   InvisibilityRingEffect, EffectGlobeOfInvulnerability
+ *   InvisibilityRingEffect, EffectGlobeOfInvulnerability,
+ *   PetrifyingGaze
  * Prototypes: include/effects_drain.h;
  * the other functions of the module: asm/m24da8.asm */
 
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern Player * volatile ActionTarget;
 extern volatile UBYTE CastingSpell;
+extern UBYTE * volatile ChooseSpellTargetsHook;
 extern Player * volatile CurrentPlayer;
+extern volatile UBYTE DAT_75e29;
 extern volatile UWORD DamageType;
+extern Player * volatile FirstSpellTarget;
 extern volatile BYTE GameMode;
 extern volatile BYTE HitRollValue;
+extern __far BYTE LAB_2514c[];
 extern volatile BYTE SaveRollValue;
 extern volatile SpellInfo SpellTable[128];
 
@@ -124,6 +130,67 @@ void EffectGlobeOfInvulnerability(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 {
   if ((((BYTE)p5 == '\0') && (CastingSpell != 0)) && (SpellTable[CastingSpell].spell_level < 5)) {
     CancelIncomingEffect(0);
+  }
+  return;
+}
+
+/*
+ * PetrifyingGaze   [$24fa8, original module m24da8]
+ * called from: InstallEffectHandlers
+ */
+void PetrifyingGaze(Player *p1,WORD p2,WORD p3,WORD p4)
+
+{
+  UBYTE bVar4;
+  BYTE cVar5;
+  WORD iVar1;
+  WORD iVar2;
+  WORD iVar3;
+  WORD sVar6;
+  WORD sVar7;
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
+  
+  if ((BYTE)p4 == '\0') {
+    (*(LONG (*)())ChooseSpellTargetsHook)(0x82,1,&DAT_75e29);
+    bVar4 = IsPartySide(p1);
+    if (bVar4 != FirstSpellTarget->combat_side) {
+      DAT_75e29 = '\0';
+    }
+    if (DAT_75e29 != '\0') {
+      ActionTarget = FirstSpellTarget;
+      PlayerMessage(p1,"gazes...",10,0);
+      LoadMissileFrames(0x14);
+      sVar7 = 0x2d;
+      sVar6 = 4;
+      cVar5 = CombatantY(ActionTarget);
+      iVar1 = (WORD)cVar5;
+      cVar5 = CombatantX(ActionTarget);
+      iVar2 = (WORD)cVar5;
+      cVar5 = CombatantY(p1);
+      iVar3 = (WORD)cVar5;
+      cVar5 = CombatantX(p1);
+      AnimateMissile((WORD)cVar5,iVar3,iVar2,iVar1,sVar6,sVar7);
+      cVar5 = FindEffect(p1,0x3b,auStack_8);
+      if ((cVar5 != '\0') && (cVar5 = FindEffect(ActionTarget,0x48,auStack_8), cVar5 != '\0')) {
+        PlayerMessage(ActionTarget,"reflects it!",0xc,0);
+        sVar7 = 0x2d;
+        sVar6 = 4;
+        cVar5 = CombatantY(p1);
+        iVar1 = (WORD)cVar5;
+        cVar5 = CombatantX(p1);
+        iVar2 = (WORD)cVar5;
+        cVar5 = CombatantY(ActionTarget);
+        iVar3 = (WORD)cVar5;
+        cVar5 = CombatantX(ActionTarget);
+        AnimateMissile((WORD)cVar5,iVar3,iVar2,iVar1,sVar6,sVar7);
+        ActionTarget = p1;
+      }
+      cVar5 = SavingThrow(ActionTarget,1,0);
+      if (((cVar5 == '\0') && (cVar5 = FindEffect(ActionTarget,0x7e,auStack_8), cVar5 == '\0')) &&
+         (cVar5 = FindEffect(ActionTarget,0x4f,auStack_8), cVar5 == '\0')) {
+        KnockOut(ActionTarget,7,(LONG)LAB_2514c /* "is turned to stone" */);
+      }
+    }
   }
   return;
 }

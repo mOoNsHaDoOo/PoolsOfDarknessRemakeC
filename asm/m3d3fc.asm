@@ -4,76 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_PoolFree
-	xref	_ALV_7088e
-	xref	_ALV_70bdc
+	xdef	_LAB_3d484
+	xdef	_LAB_3d4a0
+	xref	_PoolFree
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _PoolFree   [$3d3fc]
-; called from: $7059c, _AddCharacterMenu, _AgeClouds, _DeleteCharacterMenu, _EclExit, _EclReturn, _EndCombatCleanup, _FreeItem ...
-; stack parameters: 4(sp) long, 8(sp) word, 10(sp) ptr
-;----------------------------------------------------------------------
-_PoolFree:
-	movem.l	d2-d5/a2,-(sp)
-	move.w	28(sp),d5
-	movea.l	30(sp),a2
-	cmp.w	2(a2),d5
-	ble.w	_LAB_3d424
-	move.w	2(a2),-(sp)
-	move.w	d5,-(sp)
-	pea	_LAB_3d484(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#8,sp
-_LAB_3d41e:
-	movem.l	(sp)+,d2-d5/a2
-	rts
-_LAB_3d424:
-	move.l	24(sp),d0
-	sub.l	4(a2),d0
-	move.w	2(a2),d1
-	ext.l	d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.w	d0,d2
-	tst.w	d2
-	blt.w	_LAB_3d440
-	cmp.w	(a2),d2
-	blt.w	_LAB_3d454
-_LAB_3d440:
-	move.w	(a2),-(sp)
-	move.w	d2,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	pea	_LAB_3d4a0(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#8,sp
-	bra.w	_LAB_3d41e
-_LAB_3d454:
-	move.w	d2,d0
-	asr.w	#3,d0
-	move.b	d0,d3
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.w	#3,d0
-	move.w	d2,d1
-	sub.w	d0,d1
-	move.b	d1,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	not.w	d1
-	moveq	#0,d0
-	move.b	d3,d0
-	movea.l	d0,a0
-	adda.l	a2,a0
-	addq.l	#8,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	and.w	d0,d1
-	move.b	d1,(a0)
-	bra.w	_LAB_3d41e
+; _PoolFree [$3d3fc-$3d484] is implemented in C (src/)
 _LAB_3d484:
 	dc.b	'Dispose size error! (%d/%d)',0
 _LAB_3d4a0:

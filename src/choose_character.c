@@ -93,7 +93,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
     }
     else if ((bVar3 == 0x84) || (bVar3 == 0x85)) {
       pPVar5 = pPVar2->next;
-      if (pPVar2->next == (Player *)0x0) {
+      if (pPVar2->next == 0) {
         pPVar5 = PartyList;
       }
     }
@@ -101,7 +101,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
       if (DAT_779c6 == '\0') {
         pPVar5 = PartyList;
         if (*(Player **)p4 == PartyList) {
-          for (; pPVar5->next != (Player *)0x0; pPVar5 = pPVar5->next) {
+          for (; pPVar5->next != 0; pPVar5 = pPVar5->next) {
           }
         }
         else {

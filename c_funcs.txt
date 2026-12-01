@@ -32,8 +32,10 @@
 0x12372 CampFixParty
 0x12566 CampMenu
 0x12792 SetGameTime
+0x127fa ExpireEffects
 0x12920 CarryTimeUnits
 0x129c0 NormalizeRestTime
+0x12a96 DecrementRestTime
 0x12b80 TwoDigits
 0x12cda RestTimeMenu
 0x12dec RestNaturalHealing
@@ -44,6 +46,7 @@
 0x13a64 CombatantTurn
 0x13b8e PlayerCombatTurn
 0x13f6c BuildCombatMenu
+0x142c4 CombatMove
 0x146a4 AttackByMoving
 0x14722 CombatSpeedMenu
 0x14848 CombatQuick
@@ -83,6 +86,7 @@
 0x185cc CombatAttacks
 0x1895c CombatFlee
 0x18a0c ComputeAttacksThisRound
+0x18afe HalfRound
 0x18b30 CanAttack
 0x18be8 TurnUndead
 0x18e30 FindUndead
@@ -132,6 +136,7 @@
 0x1d21c IconHeadPickClick
 0x1d232 IconBodyPickClick
 0x1d5a8 IconEditorMain
+0x1da82 SetStartingLevels
 0x1dc30 ApplyAbilityLimits
 0x1e524 ApplyRaceTraits
 0x1e640 AskCharacterName
@@ -153,9 +158,9 @@
 0x203ba EclStartArea
 0x204da LoadEclProgram
 0x2051a LoadMonster
-0x20560 FreeStepsInDirection
 0x20608 LoadSprite
 0x20714 MakeWord
+0x20726 DecodeEclChar
 0x20748 EclVarRegion
 0x207c6 EclReadCharVar
 0x20ae0 EclWriteVar
@@ -168,6 +173,7 @@
 0x21386 SetStringCompareFlags
 0x21420 SetCompareFlags
 0x21502 StepPosition
+0x215bc RobMoney
 0x21616 RobItems
 0x2181e PartySpeedRange
 0x2186a ShowDamage
@@ -181,6 +187,7 @@
 0x21fee EffectEventCheck
 0x22176 TriggerEvent
 0x22cee EclAttackHits
+0x22d80 AttackRoll
 0x22e88 SavingThrow
 0x22f82 RollDamageDice
 0x22fac AddEffect
@@ -209,6 +216,7 @@
 0x2403c BlessEffect
 0x2404c CurseEffect
 0x24072 SnakesEffect
+0x240e0 DispellingEvilEffect
 0x240fc ImmuneElectricityEffect
 0x2410e EffectToHitPlus1Flag2Bit2
 0x24148 ProtFromEvilEffect
@@ -249,6 +257,7 @@
 0x24f34 FUN_24f34
 0x24f36 InvisibilityRingEffect
 0x24f7c EffectGlobeOfInvulnerability
+0x24fa8 PetrifyingGaze
 0x25160 FUN_25160
 0x25162 EffectNeedsMagicWeapon
 0x251be EffectNeedsPlus3Weapon
@@ -261,6 +270,7 @@
 0x25402 EffectHalveDamageKind80
 0x25442 IntellectDrain
 0x25514 EffectInvisibleToAnimals
+0x25554 FeeblemindGaze
 0x25684 EffectMagicallyHighlighted
 0x256b4 EffectImmuneDragonBreath
 0x256d2 EffectMagicalBootsSpeed
@@ -293,7 +303,9 @@
 0x2637e EffectFrightenedEnd
 0x263b2 EffectZapAttackers
 0x26432 EffectGiantStrength
+0x2646a ParalyzingGaze
 0x26624 EffectVorpalWeapon
+0x26678 EffectChangingWeaponPlus4
 0x26880 EffectArmorClassMinus4
 0x268a6 EffectResistFireDruid
 0x2691a EffectDamageAndHitMinus2
@@ -317,6 +329,7 @@
 0x27722 SliderHookNop
 0x280e0 IsNameInParty
 0x28748 SetExploreFrameFlag
+0x28750 ApplyWeaponStats
 0x2888c ApplyArmorMovement
 0x288f6 ApplyItemProtection
 0x289d6 ApplyEncumbranceMovement
@@ -345,6 +358,7 @@
 0x29e32 MissileCellToRow
 0x29e3e MissileCellToColumn
 0x29e4a DrawMissileFrame
+0x29e70 AnimateMissile
 0x2a510 ShowCombatHit
 0x2a6c6 FindEffect
 0x2a704 UpdateDyingStatus
@@ -363,6 +377,7 @@
 0x2b1aa MakeItem
 0x2b278 BandageDying
 0x2b2ea FreePlayer
+0x2b408 RemoveCurrentMember
 0x2b4d8 CanAdvanceLevel
 0x2b982 ClearLoadedMonsters
 0x2b99a LoadMissileFrameForDir
@@ -405,12 +420,17 @@
 0x2cad6 ViewHookNop2
 0x2cad8 LastInputAccepted
 0x2cae0 InitMessageWindow
+0x2cb00 PrintAt
+0x2cd42 PrintCharAt
 0x2cdc0 IsPunctuation
+0x2cde2 PrintTextBox
 0x2d0e4 PrintSpacesAt
+0x2d128 InputTextLine
 0x2d460 ShowMessageLine
 0x2d49e ShowMessageAndWait
 0x2d4f0 WaitShort
 0x2d508 WaitGameSpeed
+0x2d524 GetTimeoutClock
 0x2d53c FillScreenBlack
 0x2d546 ClearTextArea
 0x2d58a FillTextCellRect
@@ -420,6 +440,7 @@
 0x2d730 PressButtonToContinue
 0x2d78a PadLeft
 0x2d7c8 ReadItemTypes
+0x2d7f2 AllocGameMemory
 0x2dbf8 ResetGameState
 0x2dd50 ReadItemDataBlock
 0x2dd8c LoadItemData
@@ -468,6 +489,7 @@
 0x2fb4a EclDump
 0x2fb6a EclFindSpecial
 0x2fbc2 EclDestroyItems
+0x2fc4a EclAddExperience
 0x2fdfa EclDispatch
 0x30118 EnterArea
 0x30436 EclPartyStrength
@@ -491,8 +513,10 @@
 0x3212a ToggleReadyItem
 0x3237a TradeItem
 0x32616 CountPartyContainerItems
+0x3264e JoinItems
 0x32a52 UseItemInCombat
 0x3362c ChooseCoinType
+0x339c6 CannotCarry
 0x33ad4 CyclePartyMember
 0x33cd2 CanLayOnHands
 0x33d30 CanCureDisease
@@ -501,6 +525,7 @@
 0x33fc6 PickCharacterMenu
 0x34060 ResetDoubleClickTimer
 0x3406a IsDoubleClick
+0x34096 MaxPossibleHitPoints
 0x3430c AdjustLevelHitPoints
 0x34528 ConHpAdjustment
 0x34a28 ListBoxPageScroll
@@ -527,8 +552,8 @@
 0x368dc ReadSaveGame
 0x36a78 LoadSavedGame
 0x36cc8 LoadImportParty
-0x370b8 WriteSaveGame
 0x37260 ChooseSaveSlot
+0x3736c AddToParty
 0x37432 FreeMenuPair
 0x37446 LoadVaultFile
 0x37490 SaveVaultFile
@@ -605,6 +630,7 @@
 0x3b7fc GiveMoney
 0x3b8a4 PoolPartyMoney
 0x3b920 CountPartyMembers
+0x3b94e SharePooledMoney
 0x3bcbe DropMoney
 0x3bd34 TakePooledMoney
 0x3be9a TakeMoney
@@ -615,6 +641,7 @@
 0x3cf34 DoMoveForward
 0x3d030 EraseOverlandParty
 0x3d068 UpcaseChar
+0x3d07a AbsByte
 0x3d0b6 IntToText
 0x3d0d0 SubString
 0x3d10a StrLength
@@ -624,6 +651,7 @@
 0x3d262 InsertString
 0x3d2ae DeleteChars
 0x3d302 PoolAlloc
+0x3d3fc PoolFree
 0x3d4be IsOdd
 0x3d4ca CopyBytes
 0x3d4e0 Random
@@ -632,6 +660,7 @@
 0x3d508 LowByte
 0x3d516 SetProgramArgs
 0x3d56a FormatTextPutChar
+0x3d7d0 WaitMillis
 0x3d83a DrawPicFrame
 0x3d8a4 LoadPicFile
 0x3da24 UnloadPicFile
@@ -641,6 +670,8 @@
 0x3db74 FreeBigPic
 0x3db86 FUN_3db86
 0x3db88 StackTreasureItem
+0x3dd32 CollectMonsterLoot
+0x3dea2 AwardExperience
 0x3dfea CheckCombatOutcome
 0x3e44c TakeItemsMenu
 0x3e4d4 PickUpItems
@@ -746,6 +777,7 @@
 0x4417a SpellSummon
 0x445ea ItemHoldsSpells
 0x44fde CanUseSpellClass
+0x450f2 SpellListMenu
 0x452ee AddSpellMenuEntry
 0x45490 InsertSpellEntry
 0x45728 AddItemSpells
@@ -807,6 +839,7 @@
 0x4a238 TempleCureBlindness
 0x4a29c TempleCureDisease
 0x4a374 TempleCureWounds
+0x4a4b2 TempleRaiseDead
 0x4a54c TempleNeutralizePoison
 0x4a61c TempleRemoveCurse
 0x4a696 TempleStoneToFlesh
@@ -817,6 +850,8 @@
 0x4ae00 DrawSkyGround
 0x4af88 DrawMapSymbol
 0x4b064 InsideArea
+0x4b094 CanMove
+0x4b2f8 SquareFlags
 0x4b374 Draw3DView
 0x4bc96 LoadBackdrop
 0x4bcde FreeBackdrop
@@ -859,6 +894,7 @@
 0x4e3da DirectionFromDelta
 0x4e436 SeedRandom
 0x4e440 ShutdownHookNop1
+0x4e442 RandomBelow
 0x4e494 FillScreenColour
 0x4e4b2 SetPrintColours
 0x4e4c6 SetTextColour
@@ -867,6 +903,7 @@
 0x4e514 PrintFmtSetColumn
 0x4e52e PrintFmtSetColour
 0x4e538 PrintFmtPutChar
+0x4e562 PrintFormatted
 0x4e58c PrintAtColour
 0x4e5b8 ShowError
 0x4e67c AssertFailed
@@ -878,12 +915,17 @@
 0x4ebe4 SetMessageColour
 0x4ebf8 SetMessageBeep
 0x4ec00 PopMessageWindow
+0x4ed0c PrintMessage
+0x4ed1c PrintMessageNoWait
+0x4ed36 PrintMessageWait
+0x4ed8a MessageAskYesNo
 0x4ef9e InitMusic
 0x4efd4 CloseMusic
 0x4efdc StopMusic
 0x4f008 MusicVoicesActive
 0x4f036 SetMusicEnabled
 0x4f05e UpdateMusic
+0x4f07e SongTimeToTicks
 0x4f100 ReadMusicFile
 0x4f206 AllocMusicBuffer
 0x4f248 PlayMusic
@@ -982,7 +1024,6 @@
 0x53760 SetPen
 0x537ce DrawRect
 0x537f8 SetWriteMaskAll
-0x53804 ScrollScreenRows
 0x539f4 ScrollArea
 0x53b3a BlitScreenBox
 0x53d88 LoadPalette
@@ -1004,7 +1045,9 @@
 0x5404a DrawPackedImage
 0x54116 PutMaskedBlock
 0x5439a OpenTimer
+0x54424 GetTicks
 0x54462 CloseTimer
+0x54492 GetMusicTicks
 0x544d4 GetAudioTimeBase
 0x544da TimerSeed
 0x5454a BlitCopy
@@ -1026,6 +1069,7 @@
 0x551cc SaveClipRect
 0x551e6 RestoreClipRect
 0x55200 ReverseBits
+0x552e2 HuffmanDecode
 0x553a0 MoveMem
 0x5563a SwapWord
 0x55642 SwapLong
@@ -1069,6 +1113,7 @@
 0x56120 ConsolePutString
 0x56140 CharPosition
 0x56168 FormatDigits
+0x561e2 FormatLongDigits
 0x56768 SetFileExtension
 0x567bc FilePartOf
 0x56806 ExtensionOf
@@ -1077,16 +1122,21 @@
 0x568da AppendPathPart
 0x56926 MakeDir
 0x56946 FindCharPtr
+0x56968 FindByteIndex
+0x56990 FindByteBackward
 0x569ba FindEitherByte
+0x569e6 FindWordIndex
 0x56a0e StringsEqualNoCase
 0x56a60 StringAfterNoCase
 0x56ace OpenPrinter
 0x56aee ClosePrinter
 0x56afe PrinterPutChar
 0x56b2e PrinterOk
+0x56b36 IsVolumeMounted
 0x56bd4 ScanDirFirst
 0x56c70 ScanDirNext
 0x56ca6 DirEntryIsDir
+0x56cba VolumeDeviceName
 0x56d46 GetCurrentDirPath
 0x56eb6 InputMouseClick
 0x56ed0 InputMouseRelease
@@ -1097,6 +1147,7 @@
 0x56f08 InputJoyButton
 0x56f10 InitAudioRequests
 0x5703e OpenAudio
+0x5709c InitSound
 0x571ca CloseAudio
 0x571da CloseSound
 0x5726c MusicHookNop
@@ -1110,6 +1161,7 @@
 0x57534 SetSampleLibrary
 0x57542 PlaySampleAtRate
 0x57648 PlaySampleTimes
+0x57678 PlaySample
 0x57710 HotkeyMatches
 0x578c2 GadgetDefaultHandler
 0x580aa GadgetHandler2
@@ -1121,6 +1173,7 @@
 0x587c6 AddUiGadget
 0x58c28 UpdateGadgetPointer
 0x58dbc GadgetQueryHandler
+0x58e2e SliderKnobPos
 0x58ef2 SliderDrawKnob
 0x59060 SliderUpdate
 0x592cc SliderDragKnob

@@ -54,7 +54,7 @@ void IntellectDrain(Player *p1,WORD p2,WORD p3,WORD p4)
 {
   UWORD uVar1;
   
-  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) {
+  if ((p1->turn != 0) && ((BYTE)p4 == '\0')) {
     p1->ability[AB_INT].current = 3;
     p1->ability[AB_WIS].current = 3;
     PlayerMessage(p1,"loses intellect",10,1);

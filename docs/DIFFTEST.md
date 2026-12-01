@@ -117,3 +117,35 @@ riguarda solo letture oltre la fine della tabella.
 | Valore di ritorno dichiarato `char` ma letto come word da una parte dei chiamanti (`EclEvalOperand`: `moveq #0,d0` + `move.b`, oppure la word di `EclReadVar`): Ghidra mostrava `extraout_var` nei chiamanti | `sigs.py`: un byte caricato dopo `moveq #0,d0` vale 32 bit; se la funzione garantisce il valore più largo letto da qualche chiamante, vale quello |
 | Funzioni chiamate con un numero diverso di argomenti (`GadgetMessage` con 2, 3 o 4 word, `LoadResourcePalette`): Ghidra riempiva quelli mancanti con `unaff_D2` | `sigs.py`: se i chiamanti tolgono dallo stack quantità diverse, la funzione è variadica e la parte fissa è quella comune |
 | Accessi parziali di Ghidra `x._O_S_` (es. `p1._1_1_ = 0`: il byte basso di un parametro word) | `ghidra2c.py`: `(*(UBYTE *)((UBYTE *)&p1 + 1))`; l'offset è in memoria (big-endian), verificato sull'assembler |
+
+## Giro "slot degli argomenti, aritmetica della runtime"
+
+* **Slot degli argomenti non confrontati.** Il codice originale (C
+  compilato da Lattice) scrive a volte nei propri parametri, per esempio
+  restringendo un argomento byte sul posto; SAS/C tiene il valore in un
+  registro. Dopo il ritorno il chiamante toglie gli argomenti dallo stack
+  senza rileggerli, quindi la differenza non è osservabile: il test non
+  confronta più quell'area. Così sono entrate funzioni come `PrintAt`,
+  `PrintTextBox`, `CanMove`, `SquareFlags`, `ExpireEffects`.
+* **Routine aritmetiche con argomenti nei registri.** Le divisioni, i
+  resti e le moltiplicazioni a 32 bit passano da `LongDivS`, `LongModS`,
+  `LongDivU`, `LongModU`, `LongMul` (argomenti in D0/D1). `tools/sigs.py` le
+  dichiara a Ghidra con gli argomenti nei registri (righe `LIBFN` di
+  `ghidra_apply.txt`) e `tools/ghidra2c.py` trasforma le chiamate in
+  operatori C (`/`, `%`, `*`), che SAS/C compila con le proprie routine.
+  Prima Ghidra mostrava le chiamate senza operandi.
+* **Errori di compilazione risolti nel convertitore:** chiamate attraverso
+  un globale che contiene un indirizzo di codice (cast a puntatore a
+  funzione), funzioni usate come valore senza prototipo (dichiarate nel
+  file), variabili `xRam` lette con la dimensione che hanno nei dati,
+  costanti che Ghidra prendeva per indirizzi fuori dal programma, confronti
+  con il puntatore nullo, cast a `GameVars *` (che è anche il nome della
+  variabile), `sbyte`/`int3`.
+* **Registri custom (`$DFFxxx`) lasciati in assembler:** Ghidra non dà in
+  modo affidabile la dimensione dell'accesso (un `btst.b` su DMACONR, le
+  scritture a 32 bit su BLTCON0/1), quindi le funzioni del blitter e del
+  suono che li toccano restano in assembler.
+* **I moduli dati esportano `SysBase`, `DOSBase`, `GfxBase`,
+  `IntuitionBase`** quando il C li usa: altrimenti slink prende la versione
+  auto-open di scs.lib, con il codice di avvio della libreria, e i dati si
+  spostano di 44 byte.

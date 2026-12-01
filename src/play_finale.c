@@ -81,7 +81,7 @@ void EclSpell(void)
   p2 = 1;
   bVar4 = 0;
   pPVar5 = PartyList;
-  while ((bVar1 = false, pPVar5 != (Player *)0x0 && (!bVar2))) {
+  while ((bVar1 = false, pPVar5 != 0 && (!bVar2))) {
     p2 = 0;
     if (pPVar5->active != 0) {
       do {
@@ -97,7 +97,7 @@ void EclSpell(void)
       } while ((!bVar1) && (!bVar2));
     }
     pPVar5 = pPVar5->next;
-    if ((pPVar5 != (Player *)0x0) && (!bVar2)) {
+    if ((pPVar5 != 0) && (!bVar2)) {
       bVar4++;
     }
   }

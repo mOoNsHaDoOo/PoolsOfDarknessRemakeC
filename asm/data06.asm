@@ -8,7 +8,6 @@
 	xdef	_ALV_7087c
 	xdef	_ALV_70888
 	xdef	_ALV_7088e
-	xdef	_ALV_70894
 	xdef	_ALV_7089a
 	xdef	_ALV_708a0
 	xdef	_ALV_708a6
@@ -22,7 +21,6 @@
 	xdef	_ALV_708ee
 	xdef	_ALV_708f4
 	xdef	_ALV_708fa
-	xdef	_ALV_70900
 	xdef	_ALV_70906
 	xdef	_ALV_7090c
 	xdef	_ALV_70912

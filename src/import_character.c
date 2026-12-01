@@ -158,7 +158,7 @@ BYTE WriteCharacterFile(WORD p1)
   UBYTE bVar5;
   
   iVar3 = 0;
-  for (pIVar4 = DAT_74e24->items; pIVar4 != (Item *)0x0; pIVar4 = pIVar4->next) {
+  for (pIVar4 = DAT_74e24->items; pIVar4 != 0; pIVar4 = pIVar4->next) {
     iVar3++;
   }
   pIVar4 = DAT_74e24->items;
@@ -167,7 +167,7 @@ BYTE WriteCharacterFile(WORD p1)
   bVar5 = sVar1 != 0x194;
   DAT_74e24->items = pIVar4;
   pIVar4 = DAT_74e24->items;
-  while ((pIVar4 != (Item *)0x0 && (!bVar5))) {
+  while ((pIVar4 != 0 && (!bVar5))) {
     sVar1 = FileWrite(p1,(LONG)&pIVar4->type,0x14);
     bVar5 = sVar1 != 0x14;
     if ((!bVar5) && (pIVar4->type == 0x49)) {
@@ -184,7 +184,7 @@ BYTE WriteCharacterFile(WORD p1)
     pIVar4 = pIVar4->next;
   }
   p2 = DAT_74e24->effects;
-  while ((p2 != (Effect *)0x0 && (!bVar5))) {
+  while ((p2 != 0 && (!bVar5))) {
     sVar1 = FileWrite(p1,(LONG)p2,10);
     p2 = p2->next;
     bVar5 = sVar1 != 10;

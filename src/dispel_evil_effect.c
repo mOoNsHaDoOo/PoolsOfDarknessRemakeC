@@ -20,7 +20,7 @@ void DispelEvilEffect(Player *p1,WORD p2,WORD p3,WORD p4)
 {
   BYTE cVar1;
   
-  if ((p1->turn != (CombatTurn *)0x0) && ((BYTE)p4 == '\0')) {
+  if ((p1->turn != 0) && ((BYTE)p4 == '\0')) {
     ActionTarget = p1->turn->target;
     cVar1 = SavingThrow(ActionTarget,4,0);
     if ((ActionTarget->creature_flags & 1 & cVar1 == '\0') == 0) {

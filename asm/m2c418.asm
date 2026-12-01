@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_PrintAt
-	xdef	_PrintCharAt
+	xdef	_LAB_2cd3c
+	xdef	_LAB_2cd3f
 	xdef	_FUN_2cdbc
 	xref	_PictureFrameCount
 	xref	_DrawFrameFrontAtCell
@@ -33,14 +33,9 @@
 	xref	_ViewHookNop2
 	xref	_LastInputAccepted
 	xref	_InitMessageWindow
+	xref	_PrintAt
+	xref	_PrintCharAt
 	xref	_IsPunctuation
-	xref	_ALV_70330
-	xref	_ALV_70888
-	xref	_ALV_709ba
-	xref	_ALV_70a44
-	xref	_ALV_70bb8
-	xref	_ALV_70bee
-	xref	_GameMode
 
 	section	text,code
 
@@ -96,268 +91,13 @@
 
 ; _InitMessageWindow [$2cae0-$2cb00] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintAt   [$2cb00]
-; called from: $7036e, _AddMenuBarGadgets, _AimMenu, _AppraiseGems, _AskStopResting, _CampMenu, _CastSpell, _CastSpellMessage ...
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) long, 16(sp) addr
-;----------------------------------------------------------------------
-_PrintAt:
-	link.w	a5,#$ffc8
-	movem.l	d2-d5,-(sp)
-	move.b	9(a5),d2
-	move.b	11(a5),d5
-	move.b	13(a5),d4
-	move.b	15(a5),d3
-	pea	20(a5)
-	move.l	16(a5),-(sp)
-	pea	_LAB_2cd3c(pc)
-	pea	-55(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	tst.b	d3
-	lea	16(sp),sp
-	bne.w	_LAB_2cb56
-	cmpi.b	#$17,d5
-	bcs.w	_LAB_2cb54
-	moveq	#6,d3
-	cmpi.b	#6,d4
-	bne.w	_LAB_2cb4a
-	moveq	#$a,d4
-	bra.w	_LAB_2cb52
-_LAB_2cb4a:
-	cmpi.b	#$a,d4
-	bne.w	_LAB_2cb52
-	moveq	#$a,d4
-_LAB_2cb52:
-	bra.w	_LAB_2cb56
-_LAB_2cb54:
-	moveq	#0,d3
-_LAB_2cb56:
-	cmpi.b	#$18,d5
-	bne.w	_LAB_2cc82
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	#$1f40,-(sp)
-	move.w	#$1f9e,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	addq.w	#1,-2(a5)
-	addq.b	#1,d2
-	pea	-6(a5)
-	pea	-4(a5)
-	clr.w	-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-8(a5)
-	pea	-12(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	#$1fa2,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	addq.w	#1,-12(a5)
-	pea	-55(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,-6(a5)
-	pea	-10(a5)
-	pea	-14(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	add.w	-6(a5),d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	lea	52(sp),sp
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	-12(a5),-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	lea	50(sp),sp
-	bra.w	_LAB_2cd06
-_LAB_2cc82:
-	cmpi.b	#5,_GameMode(a4)
-	bne.w	_LAB_2ccf8
-	cmpi.b	#$17,d5
-	bne.w	_LAB_2ccf8
-	move.w	#$1f99,-2(a5)
-	addq.b	#1,d2
-	pea	-8(a5)
-	pea	-12(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-55(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,-6(a5)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	add.w	-6(a5),d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	lea	26(sp),sp
-	bra.w	_LAB_2cd06
-_LAB_2ccf8:
-	moveq	#0,d0
-	move.b	d5,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-2(a5)
-_LAB_2cd06:
-	pea	-55(a5)
-	pea	_LAB_2cd3f(pc)
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	d4,d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	14(sp),sp
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _PrintAt [$2cb00-$2cd3c] is implemented in C (src/)
 _LAB_2cd3c:
 	dc.b	$25,$72,$00
 _LAB_2cd3f:
 	dc.b	$25,$73,$00
 
-;----------------------------------------------------------------------
-; _PrintCharAt   [$2cd42]
-; called from: _PrintTextBox
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
-;----------------------------------------------------------------------
-_PrintCharAt:
-	movem.l	d2-d6,-(sp)
-	move.b	27(sp),d6
-	move.b	31(sp),d3
-	moveq	#0,d0
-	move.b	d6,d0
-	asl.w	#2,d0
-	move.w	d0,d4
-	addi.w	#$1f40,d4
-	moveq	#0,d0
-	move.b	25(sp),d0
-	asl.w	#2,d0
-	move.w	d0,d5
-	addi.w	#$1f40,d5
-	tst.b	d3
-	bne.w	_LAB_2cd78
-	cmpi.b	#$17,d6
-	bcs.w	_LAB_2cd76
-	moveq	#6,d3
-	bra.w	_LAB_2cd78
-_LAB_2cd76:
-	moveq	#0,d3
-_LAB_2cd78:
-	moveq	#0,d2
-	bra.w	_LAB_2cdac
-_LAB_2cd7c:
-	moveq	#0,d0
-	move.b	35(sp),d0
-	move.w	d0,-(sp)
-	pea	_FUN_2cdbc(pc)
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	35(sp),d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	move.w	d2,d0
-	asl.w	#2,d0
-	add.w	d5,d0
-	move.w	d0,-(sp)
-	move.w	d4,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	12(sp),sp
-	addq.w	#1,d2
-_LAB_2cdac:
-	moveq	#0,d0
-	move.b	33(sp),d0
-	cmp.w	d2,d0
-	bgt.w	_LAB_2cd7c
-	movem.l	(sp)+,d2-d6
-	rts
+; _PrintCharAt [$2cd42-$2cdbc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2cdbc   [$2cdbc]

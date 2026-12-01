@@ -72,7 +72,7 @@ void ScribeMenu(void)
             CurrentPlayer->known_spells[(WORD)(bVar5 - 1) / 8]) == 0) {
           p1 = (Player *)CurrentPlayer->items;
           bVar2 = false;
-          while ((p1 != (Player *)0x0 && (!bVar2))) {
+          while ((p1 != 0 && (!bVar2))) {
             cVar4 = ItemHoldsSpells(p1);
             if (cVar4 != '\0') {
               if (*(BYTE *)((LONG)p1->readied + 0x22) == 'I') {
@@ -108,7 +108,7 @@ void ScribeMenu(void)
             }
             else {
               pIVar8 = CurrentPlayer->items;
-              while ((pIVar8 != (Item *)0x0 && (!bVar2))) {
+              while ((pIVar8 != 0 && (!bVar2))) {
                 if (pIVar8->type == 0x49) {
                   pIVar10 = pIVar8->contents;
                   for (bVar7 = 1; bVar7 <= pIVar8->quantity; bVar7++) {

@@ -56,7 +56,7 @@ void CharacterViewMenu(UBYTE *p1)
         bVar1 = true;
       }
     }
-    if (SheetPlayer->items != (Item *)0x0) {
+    if (SheetPlayer->items != 0) {
       MenuAddEntry(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if ((*(BYTE *)((UBYTE *)frame_ + 7)) != '\0') {

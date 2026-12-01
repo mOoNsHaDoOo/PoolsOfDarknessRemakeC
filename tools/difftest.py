@@ -394,8 +394,10 @@ def test(addr, ncases=24):
     mask = {0: 0, 1: 0xff, 2: 0xffff, 4: 0xffffffff}[ret]
     nargs = sum(s for s, k in params)
     ranges = [(0x70000, 0x70000 + 0x7fdc), HEAP]
-    if nargs:
-        ranges.append((STACK_TOP - 64 - nargs - 16, STACK_TOP - 64 - 16))
+    # the argument slots are not compared: after the return the caller pops
+    # them and never reads them again (the original, compiled C, writes into
+    # its own parameters, e.g. a byte argument narrowed in place; SAS/C keeps
+    # it in a register), so a difference there is not observable
     for case in range(ncases):
         seed = addr * 1000 + case
         base = make_memory(seed, g['orig_data'])

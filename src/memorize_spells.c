@@ -82,7 +82,7 @@ void CancelPendingScribe(Player *p1)
   Player *p1_00;
   LONG lVar3;
   
-  for (p1_00 = (Player *)p1->items; p1_00 != (Player *)0x0;
+  for (p1_00 = (Player *)p1->items; p1_00 != 0;
       p1_00 = *(Player **)((LONG)p1_00->readied + 0x1e)) {
     cVar1 = ItemHoldsSpells(p1_00);
     if (cVar1 != '\0') {
@@ -118,7 +118,7 @@ void CancelPartyPendingScribes(void)
 {
   Player *p1;
   
-  for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
+  for (p1 = PartyList; p1 != 0; p1 = p1->next) {
     CancelPendingScribe(p1);
   }
   return;

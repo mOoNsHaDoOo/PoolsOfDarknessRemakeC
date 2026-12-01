@@ -229,7 +229,7 @@ void EclTreasure(void)
       pIVar5 = TreasureItems;
       (*(ULONG *)((UBYTE *)frame_ + 44)) = 0;
       (*(UBYTE *)((UBYTE *)frame_ + 43)) = 0;
-      if (TreasureItems == (Item *)0x0) {
+      if (TreasureItems == 0) {
         PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&ItemPool);
         iVar4 = 0x10;
         pIVar5 = TreasureItems;
@@ -287,7 +287,7 @@ void EclRob(void)
     RobItems(uVar2 & 0xff,CurrentPlayer);
   }
   else {
-    for (p2 = PartyList; p2 != (Player *)0x0; p2 = p2->next) {
+    for (p2 = PartyList; p2 != 0; p2 = p2->next) {
       RobMoney(p1,p2);
       RobItems(uVar2 & 0xff,p2);
     }
@@ -313,9 +313,9 @@ void EclFindItem(void)
   SetMem(&EclCompareFlags,6,0);
   DAT_772c1 = 1;
   pPVar4 = PartyList;
-  while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
+  while ((pPVar4 != 0 && (!bVar1))) {
     pIVar3 = pPVar4->items;
-    while ((pIVar3 != (Item *)0x0 && (!bVar1))) {
+    while ((pIVar3 != 0 && (!bVar1))) {
       if ((UBYTE)sVar2 == pIVar3->type) {
         EclCompareFlags = 1;
         DAT_772c1 = 0;
@@ -418,7 +418,7 @@ void EclDamage(void)
       }
     }
     else {
-      for (; pPVar12 != (Player *)0x0; pPVar12 = pPVar12->next) {
+      for (; pPVar12 != 0; pPVar12 = pPVar12->next) {
         if ((uVar2 & 0x20) == 0) {
           cVar8 = SavingThrow(pPVar12,(WORD)(BYTE)bVar9,(UWORD)bVar11);
           if (cVar8 == '\0') {
@@ -435,7 +435,7 @@ void EclDamage(void)
     }
   }
   PartyGone = 1;
-  for (pPVar12 = PartyList; pPVar12 != (Player *)0x0; pPVar12 = pPVar12->next) {
+  for (pPVar12 = PartyList; pPVar12 != 0; pPVar12 = pPVar12->next) {
     if (pPVar12->active != 0) {
       PartyGone = '\0';
     }

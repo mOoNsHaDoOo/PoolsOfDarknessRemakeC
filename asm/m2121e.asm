@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_EclPushReturn
-	xdef	_RobMoney
 	xdef	_EclSkipCommand
 	xdef	_LAB_21962
 	xdef	_LAB_21971
@@ -17,12 +16,11 @@
 	xref	_SetStringCompareFlags
 	xref	_SetCompareFlags
 	xref	_StepPosition
+	xref	_RobMoney
 	xref	_RobItems
 	xref	_PartySpeedRange
 	xref	_ShowDamage
 	xref	_ALV_70594
-	xref	_ALV_70bd6
-	xref	_ALV_70bdc
 	xref	_EclPC
 	xref	_EclCode
 	xref	_EclOperandLo
@@ -91,41 +89,7 @@ _LAB_214ca:
 
 ; _StepPosition [$21502-$215bc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RobMoney   [$215bc]
-; called from: $700ce, _EclRob
-; stack parameters: 4(sp) word, 6(sp) ptr
-;----------------------------------------------------------------------
-_RobMoney:
-	movem.l	d2/a2,-(sp)
-	move.w	12(sp),d2
-	movea.l	14(sp),a2
-	moveq	#0,d0
-	move.w	76(a2),d0
-	movea.w	d2,a0
-	move.l	a0,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	moveq	#$64,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.w	d0,76(a2)
-	moveq	#0,d0
-	move.w	78(a2),d0
-	movea.w	d2,a0
-	move.l	a0,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	moveq	#$64,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.w	d0,78(a2)
-	moveq	#0,d0
-	move.w	80(a2),d0
-	movea.w	d2,a0
-	move.l	a0,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
-	moveq	#$64,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
-	move.w	d0,80(a2)
-	movem.l	(sp)+,d2/a2
-	rts
+; _RobMoney [$215bc-$21616] is implemented in C (src/)
 
 ; _RobItems [$21616-$216a0] is implemented in C (src/)
 

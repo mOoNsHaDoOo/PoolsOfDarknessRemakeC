@@ -22,7 +22,7 @@ void SpellPoison(void)
 {
   Player *local_8;
   
-  if (CurrentPlayer->turn != (CombatTurn *)0x0) {
+  if (CurrentPlayer->turn != 0) {
     ApplySpellToTargets((UWORD)CastingSpell,0,0,0,8,(LONG)LAB_42360);
     local_8 = CurrentPlayer->turn->target;
     IncomingEffect = '@';

@@ -25,11 +25,9 @@
 	xdef	_ALV_70bd0
 	xdef	_ALV_70bd6
 	xdef	_ALV_70bdc
-	xdef	_ALV_70be2
 	xdef	_ALV_70be8
 	xdef	_ALV_70bee
 	xdef	_ALV_70bf4
-	xdef	_ALV_70c0c
 	xdef	_ALV_70c1e
 	xdef	_DAT_70ca4
 	xdef	_DAT_70cb0

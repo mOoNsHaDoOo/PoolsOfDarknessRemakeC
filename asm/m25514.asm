@@ -4,122 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FeeblemindGaze
 	xref	_EffectInvisibleToAnimals
-	xref	_ALV_70120
-	xref	_ALV_70126
-	xref	_ALV_70162
-	xref	_ALV_70222
-	xref	_ALV_7023a
-	xref	_ALV_70240
-	xref	_ALV_7024c
-	xref	_ALV_70270
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_FirstSpellTarget
-	xref	_ChooseSpellTargetsHook
-	xref	_DamageType
-	xref	_ActionTarget
+	xref	_FeeblemindGaze
 
 	section	text,code
 
 ; _EffectInvisibleToAnimals [$25514-$25554] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FeeblemindGaze   [$25554]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_FeeblemindGaze:
-	link.w	a5,#$fffa
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	tst.b	17(a5)
-	beq.w	_LAB_2556e
-_LAB_25566:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_2556e:
-	pea	-5(a5)
-	move.w	#1,-(sp)
-	move.w	#$44,-(sp)
-	movea.l	_ChooseSpellTargetsHook(a4),a0
-	jsr	(a0)
-	move.l	_FirstSpellTarget(a4),_ActionTarget(a4)
-	tst.b	-5(a5)
-	addq.w	#8,sp
-	beq.w	_LAB_25668
-	move.l	_ActionTarget(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70270(a4)                     ; far call -> _CombatantDistance
-	cmpi.b	#2,d0
-	addq.w	#8,sp
-	bcc.w	_LAB_25668
-	move.w	#$10,_DamageType(a4)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_2566c(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
-	move.w	#$2d,-(sp)
-	move.w	#4,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
-	tst.b	d0
-	lea	34(sp),sp
-	bne.w	_LAB_25668
-	pea	-4(a5)
-	move.w	#$7e,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_25668
-	pea	_LAB_25675(pc)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.b	95(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	addq.w	#4,sp
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	#$23,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	lea	20(sp),sp
-_LAB_25668:
-	bra.w	_LAB_25566
+; _FeeblemindGaze [$25554-$2566c] is implemented in C (src/)
 _LAB_2566c:
 	dc.b	'gazes...',0
 _LAB_25675:

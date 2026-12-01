@@ -22,7 +22,7 @@ BYTE IsNameInParty(Player *p1)
   
   pPVar2 = PartyList;
   while( true ) {
-    if (pPVar2 == (Player *)0x0) {
+    if (pPVar2 == 0) {
       return '\0';
     }
     sVar1 = StringsEqualNoCase(pPVar2->name,(UBYTE *)p1);

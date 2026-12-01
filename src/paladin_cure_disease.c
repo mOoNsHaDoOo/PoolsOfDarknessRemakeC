@@ -28,7 +28,7 @@ void PaladinCureDisease(Player *p1)
   RedrawScreen();
   (*(Player * *)((UBYTE *)frame_ + 4)) = PartyList;
   ChooseCharacter((LONG)LAB_33f7a /* "Cure whom? " */,1,0,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
-  if ((*(Player * *)((UBYTE *)frame_ + 4)) == (Player *)0x0) {
+  if ((*(Player * *)((UBYTE *)frame_ + 4)) == 0) {
     ShowCharacterSheet();
   }
   else {

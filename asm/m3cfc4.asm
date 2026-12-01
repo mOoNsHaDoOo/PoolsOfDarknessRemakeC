@@ -5,13 +5,13 @@
 	include	"pod.i"
 
 	xdef	_DrawOverlandParty
-	xdef	_AbsByte
 	xdef	_MinUnsignedWord
 	xdef	_LAB_3d0cc
 	xdef	_LAB_3d3be
 	xdef	_LAB_3d3dd
 	xref	_EraseOverlandParty
 	xref	_UpcaseChar
+	xref	_AbsByte
 	xref	_IntToText
 	xref	_SubString
 	xref	_StrLength
@@ -74,26 +74,7 @@ _DrawOverlandParty:
 
 ; _UpcaseChar [$3d068-$3d07a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AbsByte   [$3d07a]
-; called from: $70572, _DirectionBetween, _TurnUndead
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_AbsByte:
-	movem.l	d2-d3,-(sp)
-	move.b	13(sp),d3
-	tst.b	d3
-	ble.w	_LAB_3d08a
-	move.b	d3,d2
-	bra.w	_LAB_3d08e
-_LAB_3d08a:
-	move.b	d3,d2
-	neg.b	d2
-_LAB_3d08e:
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d3
-	rts
+; _AbsByte [$3d07a-$3d098] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _MinUnsignedWord   [$3d098]

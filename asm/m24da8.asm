@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_FireShieldHotEffect
-	xdef	_PetrifyingGaze
+	xdef	_LAB_2514c
 	xref	_HitPointDrainEffect
 	xref	_EffectToHitMinus4FlagBit2
 	xref	_EffectToHitMinus4FlagBit5
@@ -14,23 +14,11 @@
 	xref	_FUN_24f34
 	xref	_InvisibilityRingEffect
 	xref	_EffectGlobeOfInvulnerability
-	xref	_ALV_700f6
-	xref	_ALV_70120
-	xref	_ALV_70222
-	xref	_ALV_7023a
-	xref	_ALV_70240
-	xref	_ALV_7024c
-	xref	_ALV_7025e
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_FirstSpellTarget
-	xref	_ChooseSpellTargetsHook
-	xref	_DAT_75e29
+	xref	_PetrifyingGaze
 	xref	_DamageAmount
 	xref	_DAT_76ad3
 	xref	_SaveSucceeded
 	xref	_SaveRollValue
-	xref	_ActionTarget
 
 	section	text,code
 
@@ -88,141 +76,7 @@ _LAB_24f02:
 
 ; _EffectGlobeOfInvulnerability [$24f7c-$24fa8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PetrifyingGaze   [$24fa8]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_PetrifyingGaze:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	8(a5),a2
-	tst.b	17(a5)
-	beq.w	_LAB_24fc2
-_LAB_24fba:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_24fc2:
-	pea	_DAT_75e29(a4)
-	move.w	#1,-(sp)
-	move.w	#$82,-(sp)
-	movea.l	_ChooseSpellTargetsHook(a4),a0
-	jsr	(a0)
-	move.l	a2,-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
-	movea.l	_FirstSpellTarget(a4),a0
-	cmp.b	95(a0),d0
-	lea	12(sp),sp
-	beq.w	_LAB_24fec
-	clr.b	_DAT_75e29(a4)
-_LAB_24fec:
-	tst.b	_DAT_75e29(a4)
-	beq.w	_LAB_25132
-	move.l	_FirstSpellTarget(a4),_ActionTarget(a4)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_25136(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
-	move.w	#$2d,-(sp)
-	move.w	#4,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
-	pea	-4(a5)
-	move.w	#$3b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	36(sp),sp
-	beq.w	_LAB_250da
-	pea	-4(a5)
-	move.w	#$48,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_250da
-	clr.w	-(sp)
-	move.w	#$c,-(sp)
-	pea	_LAB_2513f(pc)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.w	#$2d,-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
-	move.l	a2,_ActionTarget(a4)
-	lea	24(sp),sp
-_LAB_250da:
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_25132
-	pea	-4(a5)
-	move.w	#$7e,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_25132
-	pea	-4(a5)
-	move.w	#$4f,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_25132
-	pea	_LAB_2514c(pc)
-	move.w	#7,-(sp)
-	move.l	_ActionTarget(a4),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
-	lea	10(sp),sp
-_LAB_25132:
-	bra.w	_LAB_24fba
+; _PetrifyingGaze [$24fa8-$25136] is implemented in C (src/)
 _LAB_25136:
 	dc.b	'gazes...',0
 _LAB_2513f:

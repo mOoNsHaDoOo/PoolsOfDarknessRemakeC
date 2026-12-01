@@ -135,6 +135,13 @@ def callee_ret_size(p, f):
     return 0
 
 
+# runtime helpers with register arguments (see tools/names_evidence.json)
+REGFUNCS = {0x5a91a: 'LongMul', 0x5aac2: 'LongDivS', 0x5aaea: 'LongModS',
+            0x5ab04: 'LongModU', 0x5ab10: 'LongDivU',
+            0x5b84a: 'SndLongDivS', 0x5b86c: 'SndLongModU', 0x5b872: 'SndLongDivU',
+            0x5b8c6: 'SndLongMul'}
+
+
 def main():
     exe, frf, lvof, namesf, out, outlib = sys.argv[1:7]
     p = disasm.analyse(exe)
@@ -249,6 +256,12 @@ def main():
             for an, rg in zip(args.split(','), regs.replace(',', '/').split('/')):
                 pr.append('%s:%s' % (rg.strip(), an.strip()))
         L.append('LIBFN 0x%x %s %s D0 %s' % (fa, nm, lib, ' '.join(pr)))
+    # runtime arithmetic helpers: arguments in D0/D1, result in D0 (Lattice
+    # __CXD33 & co.); declared with register storage so that Ghidra shows
+    # their operands; tools/ghidra2c.py turns the calls into C operators
+    L = [l for l in L if not (l.startswith('FUNC ') and int(l.split()[1], 16) in REGFUNCS)]
+    for fa, nm in sorted(REGFUNCS.items()):
+        L.append('LIBFN 0x%x %s runtime D0 D0:a D1:b' % (fa, nm))
     for a, (nm, lib) in LIBBASES.items():
         L.append('GLOBAL 0x%x %s ptr' % (a, nm))
     open(out, 'w').write('\n'.join(L) + '\n')

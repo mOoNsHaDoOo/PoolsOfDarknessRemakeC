@@ -5,11 +5,10 @@
  *   ShowFrontScreen, CopyHiddenScreen, SwapAndCopyScreen,
  *   MergeScreenPlanes, SelectDrawBuffer, DrawingHidden,
  *   ReadPaletteFile, LoadPaletteFile, ColourPlaneMasks, FillRect,
- *   SetPen, DrawRect, ScrollScreenRows, ScrollArea, BlitScreenBox,
- *   SetPaletteColour, ConvertPalette, SetPalette, PaletteHookNop,
- *   ScreenHeight, ScreenWidth, PixelByteShift, PlaneCount,
- *   PaletteLockedStub, SelectPlane, SetDrawPos, GetScreenBlock,
- *   OpenTimer
+ *   SetPen, DrawRect, ScrollArea, BlitScreenBox, SetPaletteColour,
+ *   ConvertPalette, SetPalette, PaletteHookNop, ScreenHeight,
+ *   ScreenWidth, PixelByteShift, PlaneCount, PaletteLockedStub,
+ *   SelectPlane, SetDrawPos, GetScreenBlock, OpenTimer
  * Prototypes: include/screen_blit.h;
  * the other functions of the module: asm/m52f3e.asm */
 
@@ -362,55 +361,6 @@ void DrawRect(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
   RectFill(DrawRastPort,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
-  return;
-}
-
-/*
- * ScrollScreenRows   [$53804, original module m52f3e]
- * called from: ScrollArea
- */
-void ScrollScreenRows(WORD p1,WORD p2,WORD p3,WORD p4)
-
-{
-  WORD iVar1;
-  WORD sVar2;
-  
-  if (p3 < 1) {
-    iVar1 = p3 + p2;
-    ScrollPlanes((UBYTE *)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5],
-                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DrawBufferIndex * 5],
-                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DrawBufferIndex * 5],
-                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DrawBufferIndex * 5],iVar1 * 0x28,p2 * 0x28,
-                 (p1 - iVar1) + 1,-0x28);
-    if (Colours32 != '\0') {
-      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)(p1 * 0x28)),
-              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)((p1 - p3) * 0x28))
-              ,(p1 - iVar1) * 0x28 + 0x28);
-    }
-  }
-  else {
-    iVar1 = p3 + p1;
-    ScrollPlanes((UBYTE *)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5],
-                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DrawBufferIndex * 5],
-                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DrawBufferIndex * 5],
-                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DrawBufferIndex * 5],iVar1 * 0x28,p1 * 0x28,
-                 (p2 - iVar1) + 1,0x28);
-    if (Colours32 != '\0') {
-      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)(iVar1 * 0x28)),
-              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)(p1 * 0x28)),
-              (p2 - iVar1) * 0x28 + 0x28);
-    }
-  }
-  if (-1 < p4) {
-    if (p3 < 1) {
-      sVar2 = ScreenWidth();
-      FillRect(p1,0,p1 - p3,sVar2,p4);
-    }
-    else {
-      sVar2 = ScreenWidth();
-      FillRect(p2 - p3,0,p2,sVar2,p4);
-    }
-  }
   return;
 }
 

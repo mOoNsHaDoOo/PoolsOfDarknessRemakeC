@@ -32,7 +32,7 @@ void PrintPartyRow(Player *p1,WORD p2)
   Player *p1_00;
   
   if (((GameMode != GM_OVERLAND) || (GameVars->full_frame != 1)) && (DAT_77936 == '\0')) {
-    if (DAT_77938 == (Player *)0x0) {
+    if (DAT_77938 == 0) {
       DAT_77938 = p1;
     }
     if (GameMode == '\0') {
@@ -46,7 +46,7 @@ void PrintPartyRow(Player *p1,WORD p2)
     PartyListRow = 3;
     p2_00 = 4;
     DAT_7793c = bVar2;
-    for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
+    for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
       PartyListRow++;
       if ((p1_00 == DAT_77938) || (p1_00 == p1)) {
         if (((BYTE)p2 == '\0') || (p1_00 != p1)) {

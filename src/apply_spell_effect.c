@@ -8,6 +8,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern LONG CheckCombatantInCloud();   /* no prototype: used as a value */
 extern volatile UBYTE IncomingEffect;
 
 /*
@@ -38,7 +39,7 @@ void ApplySpellEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7
     }
     uVar3 = CONCAT22(p4,(WORD)(BYTE)p5) & 0xffffff;
     AddEffect(p1,sVar1 & 0xff,p3,(WORD)(uVar3 >> 0x10),(WORD)uVar3);
-    if ((p3_00 != (UBYTE *)0x0) && (*p3_00 != '\0')) {
+    if ((p3_00 != 0) && (*p3_00 != '\0')) {
       ShowCombatHit(p1,1,p3_00);
       ClearMessageArea();
     }
