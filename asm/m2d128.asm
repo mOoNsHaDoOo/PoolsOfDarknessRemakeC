@@ -7,11 +7,11 @@
 	xdef	_InputTextLine
 	xdef	_InputNumberField
 	xdef	_LAB_2d49a
-	xdef	_ShowMessageAndWait
 	xdef	_GetTimeoutClock
 	xdef	_ShowLoadingMessage
 	xref	_PrintAt
 	xref	_ShowMessageLine
+	xref	_ShowMessageAndWait
 	xref	_WaitShort
 	xref	_WaitGameSpeed
 	xref	_FillScreenBlack
@@ -21,23 +21,17 @@
 	xref	_SetTextWindow
 	xref	_PrintWrapped
 	xref	_PressButtonToContinue
-	xref	_ALV_70330
-	xref	_ALV_704da
-	xref	_ALV_70870
 	xref	_ALV_70894
 	xref	_ALV_7089a
 	xref	_ALV_708a0
 	xref	_ALV_708a6
 	xref	_ALV_708b2
-	xref	_ALV_708b8
 	xref	_ALV_709ba
 	xref	_ALV_709fc
 	xref	_ALV_70a62
 	xref	_ALV_70a80
-	xref	_ALV_70ac2
 	xref	_ALV_70bb8
 	xref	_ALV_70bdc
-	xref	_DAT_731ba
 	xref	_InputAccepted
 	xref	_InputLineBuffer
 	xref	_DAT_74deb
@@ -336,44 +330,7 @@ _LAB_2d452:
 _LAB_2d49a:
 	dc.b	$25,$72,$00,$00
 
-;----------------------------------------------------------------------
-; _ShowMessageAndWait   [$2d49e]
-; called from: $7038c, _CheckOldAge, _EclDamage, _EndCombat, _PressButtonToContinue, _ShowDamage
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr
-;----------------------------------------------------------------------
-_ShowMessageAndWait:
-	movem.l	d2/a2,-(sp)
-	move.b	15(sp),d2
-	movea.l	16(sp),a2
-	move.l	_DAT_731ba(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_2d4c0
-	jsr	_ALV_704da(a4)                     ; far call -> _WaitPressReturn
-	bra.w	_LAB_2d4ea
-_LAB_2d4c0:
-	tst.b	d2
-	bne.w	_LAB_2d4c6
-	moveq	#6,d2
-_LAB_2d4c6:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	13(sp),d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	move.l	a2,-(sp)
-	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
-	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
-	addq.w	#6,sp
-_LAB_2d4ea:
-	movem.l	(sp)+,d2/a2
-	rts
+; _ShowMessageAndWait [$2d49e-$2d4f0] is implemented in C (src/)
 
 ; _WaitShort [$2d4f0-$2d508] is implemented in C (src/)
 

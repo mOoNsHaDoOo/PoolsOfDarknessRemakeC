@@ -36,7 +36,7 @@
 
 ;----------------------------------------------------------------------
 ; _GetA4   [$5a4ce]
-; called from: $59a20, $5a452, _CallSavingA4, _CStartup, _InputHandler
+; called from: $59a20, $5a452, _CStartup, _CallSavingA4, _InputHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetA4:

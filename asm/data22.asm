@@ -92,7 +92,7 @@
 	xdef	_BlitBMod
 	xdef	_BlitAMod
 	xdef	_BlitDMod
-	xdef	_DAT_77f7c
+	xdef	_DAT_77f7a
 	xdef	_BlitAData
 	xdef	_BlitSize
 	xdef	_DOSBase
@@ -297,7 +297,9 @@ _BlitBMod:
 _BlitAMod:
 	ds.b	2
 _BlitDMod:
-	ds.b	4
+	ds.b	2
+_DAT_77f7a:
+	ds.b	2
 _DAT_77f7c:
 	ds.b	2
 _BlitAData:

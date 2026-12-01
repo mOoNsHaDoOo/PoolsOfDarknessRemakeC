@@ -225,7 +225,7 @@ _LAB_5be20:
 
 ;----------------------------------------------------------------------
 ; _SndStop   [$5be28]
-; called from: $70c86, _SndShutdown, _FUN_5cfd8, _ResumeMusic
+; called from: $70c86, _FUN_5cfd8, _ResumeMusic, _SndShutdown
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndStop:
@@ -259,7 +259,7 @@ _LAB_5be8e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5be94   [$5be94]
-; called from: _SndTick, _SndCommandHandler
+; called from: _SndCommandHandler, _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5be94:
@@ -557,7 +557,7 @@ _LAB_5c206:
 
 ;----------------------------------------------------------------------
 ; _SndReleaseAllVoices   [$5c208]
-; called from: _SndStop, _FUN_5c796, _FUN_5c894
+; called from: _FUN_5c796, _FUN_5c894, _SndStop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndReleaseAllVoices:
@@ -609,7 +609,7 @@ _FUN_5c266:
 
 ;----------------------------------------------------------------------
 ; _SndSetTempo   [$5c26a]
-; called from: _SndTick, _FUN_5c796
+; called from: _FUN_5c796, _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndSetTempo:
@@ -656,7 +656,7 @@ _FUN_5c2b6:
 
 ;----------------------------------------------------------------------
 ; _SetAudioFilter   [$5c2ba]
-; called from: _FUN_5b680, _SndStop, _FUN_5c796
+; called from: _FUN_5b680, _FUN_5c796, _SndStop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SetAudioFilter:
@@ -672,7 +672,7 @@ _LAB_5c2cc:
 
 ;----------------------------------------------------------------------
 ; _GetAudioFilter   [$5c2d6]
-; called from: _SndStart, _SetAudioFilter
+; called from: _SetAudioFilter, _SndStart
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetAudioFilter:
@@ -1260,7 +1260,7 @@ _LAB_5c9c6:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c9d0   [$5c9d0]
-; called from: _SndTick, _FUN_5c9d0, _SndCommandHandler
+; called from: _FUN_5c9d0, _SndCommandHandler, _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c9d0:
@@ -1732,7 +1732,7 @@ _FUN_5cf52:
 
 ;----------------------------------------------------------------------
 ; _SndFreeAllSamples   [$5cf56]
-; called from: _SndShutdown, _FUN_5cfd8
+; called from: _FUN_5cfd8, _SndShutdown
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndFreeAllSamples:

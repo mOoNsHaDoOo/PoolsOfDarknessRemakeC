@@ -4,29 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_EclProtection
 	xdef	_LAB_308c4
 	xdef	_LAB_30912
 	xref	_EclSurprise
 	xref	_EclParlay
 	xref	_EclEncounterMenu
+	xref	_EclProtection
 	xref	_FUN_307ca
 	xref	_WaitKeyTimeout
 	xref	_ShowFullPicture
 	xref	_ShowTitlePictures
-	xref	_ALV_70066
-	xref	_ALV_7006c
-	xref	_ALV_700f0
-	xref	_ALV_702d0
-	xref	_ALV_70594
-	xref	_ALV_705a6
-	xref	_ALV_70630
-	xref	_DAT_721cc
-	xref	_DAT_721e2
-	xref	_DAT_721f8
-	xref	_ItemPool
-	xref	_TreasureItems
-	xref	_ItemDataBlock
 
 	section	text,code
 
@@ -36,125 +23,7 @@
 
 ; _EclEncounterMenu [$30680-$30686] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclProtection   [$30686]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclProtection:
-	link.w	a5,#$ffa6
-	movem.l	d2-d6/a2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	jsr	_ALV_702d0(a4)                     ; far call -> _ClearLoadedMonsters
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d2
-	cmpi.b	#$b,d2
-	addq.w	#4,sp
-	bhi.w	_LAB_306b2
-	cmpi.b	#1,d2
-	bcc.w	_LAB_306b4
-_LAB_306b2:
-	moveq	#1,d2
-_LAB_306b4:
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_721cc(a4),a0
-	move.w	0(a0,d0.l),d5
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_721e2(a4),a0
-	move.w	0(a0,d0.l),d6
-	move.b	d5,d3
-	bra.w	_LAB_307b0
-_LAB_306de:
-	moveq	#0,d0
-	move.b	d3,d0
-	subq.w	#1,d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_721f8(a4),a0
-	move.b	1(a0,d0.l),d4
-	cmpi.b	#$ff,d4
-	bne.w	_LAB_30702
-	pea	-20(a5)
-	jsr	_ALV_700f0(a4)                     ; far call -> _MakeRandomScroll
-	addq.w	#4,sp
-	bra.w	_LAB_3071e
-_LAB_30702:
-	lea	-20(a5),a0
-	moveq	#0,d0
-	move.b	d4,d0
-	muls.w	#$14,d0
-	movea.l	d0,a1
-	adda.l	_ItemDataBlock(a4),a1
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-_LAB_3071e:
-	cmpi.b	#$ff,-20(a5)
-	beq.w	_LAB_307ae
-	move.w	#$14,-(sp)
-	pea	-44(a5)
-	pea	-20(a5)
-	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
-	andi.b	#$f8,-36(a5)
-	clr.l	-24(a5)
-	clr.l	-48(a5)
-	clr.b	-49(a5)
-	tst.l	_TreasureItems(a4)
-	lea	10(sp),sp
-	bne.w	_LAB_3077c
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	pea	_TreasureItems(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_TreasureItems(a4),a0
-	lea	-90(a5),a1
-	moveq	#$10,d0
-	lea	10(sp),sp
-_LAB_30772:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_30772
-	move.w	(a1)+,(a0)+
-	bra.w	_LAB_307ae
-_LAB_3077c:
-	movea.l	_TreasureItems(a4),a2
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	pea	_TreasureItems(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_TreasureItems(a4),a0
-	lea	-90(a5),a1
-	moveq	#$10,d0
-	lea	10(sp),sp
-_LAB_3079e:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_3079e
-	move.w	(a1)+,(a0)+
-	movea.l	_TreasureItems(a4),a0
-	move.l	a2,42(a0)
-_LAB_307ae:
-	addq.b	#1,d3
-_LAB_307b0:
-	moveq	#0,d0
-	move.b	d3,d0
-	cmp.w	d6,d0
-	bls.w	_LAB_306de
-	jsr	_ALV_70630(a4)                     ; far call -> _ShopMenu
-	jsr	_ALV_702d0(a4)                     ; far call -> _ClearLoadedMonsters
-	movem.l	(sp)+,d2-d6/a2
-	unlk	a5
-	rts
+; _EclProtection [$30686-$307ca] is implemented in C (src/)
 
 ; _FUN_307ca [$307ca-$307cc] is implemented in C (src/)
 

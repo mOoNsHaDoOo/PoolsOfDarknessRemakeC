@@ -108,7 +108,7 @@ _LAB_5bc50:
 
 ;----------------------------------------------------------------------
 ; _SndShutdown   [$5bc58]
-; called from: $70c80, _SndInit, _LoadModuleFromFile, _LoadMusicData, _UnloadMusicModule
+; called from: $70c80, _LoadModuleFromFile, _LoadMusicData, _SndInit, _UnloadMusicModule
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndShutdown:

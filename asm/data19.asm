@@ -8,7 +8,6 @@
 	xdef	_DAT_76ad5
 	xdef	_DAT_76ad6
 	xdef	_DAT_76ad8
-	xdef	_DAT_76adb
 	xdef	_DAT_76adc
 	xdef	_DAT_76add
 	xdef	_DAT_76ade

@@ -6,29 +6,21 @@
 
 	xdef	_FUN_1cba4
 	xdef	_BodyGridClick
-	xdef	_ChooseIconBody
 	xref	_FUN_1cba8
 	xref	_CancelIconBodyPick
 	xref	_DrawBodyChoices
+	xref	_ChooseIconBody
 	xref	_ALV_7031e
 	xref	_ALV_70330
 	xref	_ALV_70414
 	xref	_ALV_70426
-	xref	_ALV_704f8
 	xref	_ALV_706a8
 	xref	_ALV_70a8c
-	xref	_ALV_70b46
-	xref	_ALV_70b4c
-	xref	_ALV_70b52
-	xref	_ALV_70b58
-	xref	_ALV_70b64
 	xref	_ALV_70b6a
 	xref	_ALV_70bbe
 	xref	_DAT_74992
-	xref	_DAT_749a4
 	xref	_IconGridClickY
 	xref	_IconGridClickX
-	xref	_IconEditorMode
 	xref	_CurrentPlayer
 	xref	_SavedIconBody
 	xref	_BodyGridRow
@@ -167,72 +159,7 @@ _LAB_1ccfc:
 
 ; _DrawBodyChoices [$1cd14-$1ce06] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ChooseIconBody   [$1ce06]
-; called from: _EditCombatIcon
-; stack parameters: none
-;----------------------------------------------------------------------
-_ChooseIconBody:
-	jsr	_DrawBodyChoices
-	clr.w	_BodyGridRow(a4)
-	clr.w	_BodyGridCol(a4)
-	clr.w	_IconGridClickX(a4)
-	clr.w	_IconGridClickY(a4)
-	clr.w	_DAT_749a4(a4)
-	clr.w	_DAT_74992(a4)
-	jsr	_ALV_704f8(a4)                     ; far call -> _InvalidateMenuBar
-	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	pea	_CancelIconBodyPick
-	move.w	#$22,-(sp)
-	move.w	#4,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$23,-(sp)
-	move.w	#$21,-(sp)
-	move.w	#$45,-(sp)
-	move.w	#$20,-(sp)
-	move.w	#$14,-(sp)
-	pea	_LAB_1cef3(pc)
-	move.w	#$1f58,-(sp)
-	move.w	#$1f9e,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	pea	_FUN_1cba8
-	move.w	#$22,-(sp)
-	move.w	#4,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$44,-(sp)
-	move.w	#$20,-(sp)
-	move.w	#$14,-(sp)
-	pea	_LAB_1ceee(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f9e,-(sp)
-	move.w	#1,-(sp)
-	pea	_BodyGridClick(pc)
-	move.w	#$22,-(sp)
-	move.w	#$30,-(sp)
-	move.w	#$c,-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f74,-(sp)
-	move.w	#5,-(sp)
-	pea	_BodyGridClick(pc)
-	move.w	#$22,-(sp)
-	move.w	#$54,-(sp)
-	move.w	#$30,-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	94(sp),sp
-	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
-	clr.l	-(sp)
-	jsr	_ALV_70b58(a4)                     ; far call -> _RunGadgets
-	jsr	_ALV_70b64(a4)                     ; far call -> _EndGadgets
-	clr.b	_IconEditorMode(a4)
-	addq.w	#6,sp
-	rts
+; _ChooseIconBody [$1ce06-$1ceee] is implemented in C (src/)
 _LAB_1ceee:
 	dc.b	'Done',0
 _LAB_1cef3:

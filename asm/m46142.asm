@@ -6,7 +6,10 @@
 
 	xdef	_CastSpell
 	xdef	_FindConeTargets
-	xdef	_LoadCombatSprites
+	xdef	_LAB_46f1a
+	xdef	_LAB_46f26
+	xdef	_LAB_46f28
+	xdef	_LAB_46f2d
 	xref	_LineInitPoints
 	xref	_ClampToCombatMap
 	xref	_TraceLineCells
@@ -14,6 +17,7 @@
 	xref	_FUN_46bea
 	xref	_LoadCombatTileset
 	xref	_FreeCombatIcon
+	xref	_LoadCombatSprites
 	xref	_ALV_7013e
 	xref	_ALV_7020a
 	xref	_ALV_7021c
@@ -22,11 +26,6 @@
 	xref	_ALV_70240
 	xref	_ALV_702c4
 	xref	_ALV_702d6
-	xref	_ALV_702e2
-	xref	_ALV_702e8
-	xref	_ALV_702ee
-	xref	_ALV_7033c
-	xref	_ALV_70354
 	xref	_ALV_7036c
 	xref	_ALV_7047a
 	xref	_ALV_70480
@@ -34,21 +33,14 @@
 	xref	_ALV_7048c
 	xref	_ALV_704c8
 	xref	_ALV_704d4
-	xref	_ALV_7056a
-	xref	_ALV_70582
 	xref	_ALV_70636
 	xref	_ALV_7066c
 	xref	_ALV_706cc
-	xref	_ALV_706de
 	xref	_ALV_70714
 	xref	_ALV_70726
 	xref	_ALV_70732
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_ALV_70ac2
-	xref	_ALV_70bd0
-	xref	_ALV_70be8
-	xref	_ALV_70bee
 	xref	_DirDX
 	xref	_DirDY
 	xref	_SpellNames
@@ -65,7 +57,6 @@
 	xref	_DAT_732a6
 	xref	_DAT_732aa
 	xref	_DAT_732ae
-	xref	_DAT_74ffc
 	xref	_LoopCounter
 	xref	_CurrentPlayer
 	xref	_GameVars
@@ -81,9 +72,7 @@
 	xref	_SpellTargetCount
 	xref	_AreaSpell
 	xref	_AreaCount
-	xref	_CombatIconPic
 	xref	_SpellFromItem
-	xref	_DAT_779e8
 
 	section	text,code
 
@@ -856,215 +845,7 @@ _LAB_46a36:
 
 ; _FreeCombatIcon [$46c60-$46cea] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _LoadCombatSprites   [$46cea]
-; called from: $706a4, _AddAreaMonsterGroup, _AddNpcToParty, _EclLoadMonster, _LoadCharacterIcon, _LoadImportParty, _LoadSavedGame
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
-;----------------------------------------------------------------------
-_LoadCombatSprites:
-	link.w	a5,#$ffac
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	8(a5),a2
-	move.b	13(a5),d3
-	move.b	15(a5),d2
-	cmpi.b	#$43,(a2)
-	bne.w	_LAB_46d72
-	cmpi.b	#$48,1(a2)
-	beq.w	_LAB_46d14
-	cmpi.b	#$42,1(a2)
-	bne.w	_LAB_46d72
-_LAB_46d14:
-	cmpi.b	#$48,1(a2)
-	bne.w	_LAB_46d20
-	moveq	#1,d0
-	bra.w	_LAB_46d22
-_LAB_46d20:
-	moveq	#0,d0
-_LAB_46d22:
-	moveq	#0,d1
-	move.b	d2,d1
-	ext.l	d1
-	divs.w	#$25,d1
-	swap	d1
-	lea	_DAT_74ffc(a4),a0
-	move.b	d0,0(a0,d1.w)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	move.b	-1(a2,d0.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7056a(a4)                     ; far call -> _UpcaseChar
-	cmpi.b	#$54,d0
-	addq.w	#2,sp
-	bne.w	_LAB_46d56
-	addi.b	#$40,d3
-_LAB_46d56:
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70582(a4)                     ; far call -> _SubString
-	movea.l	d0,a2
-	addq.w	#8,sp
-	bra.w	_LAB_46d7e
-_LAB_46d72:
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_74ffc(a4),a0
-	clr.b	0(a0,d0.w)
-_LAB_46d7e:
-	clr.l	-4(a5)
-	pea	_LAB_46f1a(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	addq.w	#8,sp
-	tst.w	d0
-	beq.w	_LAB_46d96
-	moveq	#$32,d0
-	bra.w	_LAB_46dac
-_LAB_46d96:
-	pea	_LAB_46f1f(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	addq.w	#8,sp
-	tst.w	d0
-	beq.w	_LAB_46daa
-	moveq	#$31,d0
-	bra.w	_LAB_46dac
-_LAB_46daa:
-	moveq	#$33,d0
-_LAB_46dac:
-	move.w	d0,-(sp)
-	jsr	_ALV_702e8(a4)                     ; far call -> _SetPictureGroup
-	move.l	a2,-(sp)
-	pea	-83(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	_LAB_46f26(pc)
-	pea	-83(a5)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
-	pea	_LAB_46f28(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	lea	26(sp),sp
-	beq.w	_LAB_46e52
-	pea	-4(a5)
-	cmpi.b	#$43,(a2)
-	bne.w	_LAB_46df0
-	cmpi.b	#$48,1(a2)
-	bne.w	_LAB_46df0
-	moveq	#0,d0
-	bra.w	_LAB_46df2
-_LAB_46df0:
-	moveq	#$f,d0
-_LAB_46df2:
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	pea	-83(a5)
-	jsr	_ALV_702ee(a4)                     ; far call -> _LoadPicture
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_CombatIconPic(a4),-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$25,d0
-	move.w	d0,-(sp)
-	move.l	_CombatIconPic(a4),-(sp)
-	clr.w	-(sp)
-	cmpi.b	#$43,(a2)
-	bne.w	_LAB_46e3e
-	cmpi.b	#$48,1(a2)
-	bne.w	_LAB_46e3e
-	moveq	#0,d0
-	bra.w	_LAB_46e40
-_LAB_46e3e:
-	moveq	#1,d0
-_LAB_46e40:
-	move.w	d0,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
-	lea	42(sp),sp
-	bra.w	_LAB_46ee2
-_LAB_46e52:
-	pea	-4(a5)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#$ffff,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_702ee(a4)                     ; far call -> _LoadPicture
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	_CombatIconPic(a4),-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
-	cmpi.b	#$43,(a2)
-	lea	28(sp),sp
-	bne.w	_LAB_46eba
-	cmpi.b	#$48,1(a2)
-	bne.w	_LAB_46eba
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$25,d0
-	move.w	d0,-(sp)
-	move.l	_CombatIconPic(a4),-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
-	lea	14(sp),sp
-	bra.w	_LAB_46ee2
-_LAB_46eba:
-	moveq	#0,d0
-	move.b	d2,d0
-	addi.w	#$25,d0
-	move.w	d0,-(sp)
-	move.l	_CombatIconPic(a4),-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	addi.w	#$80,d0
-	move.w	d0,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
-	lea	14(sp),sp
-_LAB_46ee2:
-	pea	-4(a5)
-	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
-	pea	_LAB_46f2d(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	lea	12(sp),sp
-	beq.w	_LAB_46f0e
-	pea	_DAT_779e8(a4)
-	move.w	#$70,-(sp)
-	move.w	#$90,-(sp)
-	jsr	_ALV_70354(a4)                     ; far call -> _BackdropHookNop
-	addq.w	#8,sp
-_LAB_46f0e:
-	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _LoadCombatSprites [$46cea-$46f1a] is implemented in C (src/)
 _LAB_46f1a:
 	dc.b	'CPIC',0
 _LAB_46f1f:

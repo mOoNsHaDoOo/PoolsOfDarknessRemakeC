@@ -7,7 +7,6 @@
 	xdef	_GetTicks
 	xdef	_GetMusicTicks
 	xdef	_BlitStart
-	xdef	_MaskPlaneWords
 	xdef	_BlitPatternRows
 	xdef	_BlitTestOverlap
 	xdef	_InitMusicTimer
@@ -20,6 +19,7 @@
 	xref	_BlitMasked
 	xref	_BlitMaskedShifted
 	xref	_FillPlaneWords
+	xref	_MaskPlaneWords
 	xref	_BlitShifted
 	xref	_BlitMaskedPlanes
 	xref	_CallSavingA4
@@ -53,7 +53,6 @@
 	xref	_BlitCMod
 	xref	_BlitAMod
 	xref	_BlitDMod
-	xref	_DAT_77f7c
 	xref	_BlitAData
 	xref	_BlitSize
 
@@ -166,73 +165,7 @@ _LAB_54544:
 
 ; _FillPlaneWords [$546b2-$54740] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MaskPlaneWords   [$54740]
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_MaskPlaneWords:
-	movem.l	d2-d5/a2,-(sp)
-	move.w	24(sp),d3
-	move.w	26(sp),d4
-	move.w	28(sp),d5
-	move.w	30(sp),d2
-	cmpi.w	#1,d5
-	bgt.w	_LAB_54788
-	asr.w	#1,d2
-	jsr	_DrawPosAddr
-	movea.l	d0,a2
-	bra.w	_LAB_54770
-_LAB_54766:
-	move.w	(a2),d0
-	and.w	d4,d0
-	eor.w	d3,d0
-	move.w	d0,(a2)
-	addq.l	#2,a2
-_LAB_54770:
-	subq.w	#1,d2
-	bge.w	_LAB_54766
-	tst.b	_DAT_77f3c(a4)
-	beq.w	_LAB_5477e
-	moveq	#$14,d0
-	bra.w	_LAB_54780
-_LAB_5477e:
-	moveq	#$28,d0
-_LAB_54780:
-	ext.l	d0
-	add.l	d0,_DrawAddress(a4)
-	bra.w	_LAB_547e0
-_LAB_54788:
-	move.w	#$36c,_BlitCon0(a4)
-	clr.w	_BlitCon1(a4)
-	move.w	#$ffff,_BlitLastMask(a4)
-	move.w	#$ffff,_BlitFirstMask(a4)
-	jsr	_DrawPosAddr
-	move.l	d0,_BlitDPtr(a4)
-	move.l	d0,_BlitCPtr(a4)
-	tst.b	_DAT_77f3c(a4)
-	beq.w	_LAB_547b6
-	moveq	#$28,d0
-	bra.w	_LAB_547b8
-_LAB_547b6:
-	moveq	#$50,d0
-_LAB_547b8:
-	sub.w	d2,d0
-	move.w	d0,_BlitDMod(a4)
-	move.w	d0,_BlitCMod(a4)
-	move.w	d4,_BlitAData(a4)
-	move.w	d3,_DAT_77f7c(a4)
-	move.w	d5,d0
-	asl.w	#6,d0
-	move.w	d2,d1
-	asr.w	#1,d1
-	add.w	d1,d0
-	move.w	d0,_BlitSize(a4)
-	clr.w	-(sp)
-	jsr	_BlitStart(pc)
-	addq.w	#2,sp
-_LAB_547e0:
-	movem.l	(sp)+,d2-d5/a2
-	rts
+; _MaskPlaneWords [$54740-$547e6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _BlitPatternRows   [$547e6]

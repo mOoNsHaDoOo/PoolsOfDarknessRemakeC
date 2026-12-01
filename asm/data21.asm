@@ -73,7 +73,6 @@
 	xdef	_TreasureHasMoney
 	xdef	_PartyListCount
 	xdef	_VaultSlot
-	xdef	_DAT_779e8
 	xdef	_BackdropPicture
 	xdef	_SkyGroundPicture
 	xdef	_SkyGroundFrame

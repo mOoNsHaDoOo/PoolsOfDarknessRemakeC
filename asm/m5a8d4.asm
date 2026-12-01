@@ -230,7 +230,7 @@ _DoBeginIO:
 
 ;----------------------------------------------------------------------
 ; _LongDivS   [$5aac2]
-; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _SongTimeToTicks, _FormatLongDigits, _GetTimeoutClock ...
+; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _FormatLongDigits, _GetTimeoutClock, _PlaySample ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _LongDivS:
@@ -306,7 +306,7 @@ _LongDivU:
 
 ;----------------------------------------------------------------------
 ; _LongDivModU   [$5ab1a]
-; called from: _LongDivS, _LongModS, _LongModU, _LongDivU
+; called from: _LongDivS, _LongDivU, _LongModS, _LongModU
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _LongDivModU:
@@ -357,7 +357,7 @@ _LAB_5ab5e:
 
 ;----------------------------------------------------------------------
 ; _RunExitHandlers   [$5ab88]
-; called from: $70bf6, _AllocMusicBuffer, _FUN_5a4d6, _RunExitHandlers, _GameMain, _InitGadgets, _LoadFromDisk, _QuitGame ...
+; called from: $70bf6, _AllocMusicBuffer, _FUN_5a4d6, _GameMain, _InitGadgets, _LoadFromDisk, _QuitGame, _RunExitHandlers ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _RunExitHandlers:
@@ -801,7 +801,7 @@ _LAB_5b292:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b294   [$5b294]
-; called from: _SndUpdateVoice, _FUN_5be94
+; called from: _FUN_5be94, _SndUpdateVoice
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b294:
@@ -1092,7 +1092,7 @@ _LAB_5b5a0:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b5bc   [$5b5bc]
-; called from: _SndReleaseVoice, _SndStop, _SndCommandHandler
+; called from: _SndCommandHandler, _SndReleaseVoice, _SndStop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b5bc:
@@ -1119,7 +1119,7 @@ _LAB_5b602:
 
 ;----------------------------------------------------------------------
 ; _SndReleaseVoice   [$5b608]
-; called from: _SndUpdateVoice, _FUN_5be94, _SndReleaseAllVoices, _FUN_5c84e, _SndCommandHandler
+; called from: _FUN_5be94, _FUN_5c84e, _SndCommandHandler, _SndReleaseAllVoices, _SndUpdateVoice
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndReleaseVoice:
@@ -1141,7 +1141,7 @@ _LAB_5b620:
 
 ;----------------------------------------------------------------------
 ; _SndResetVoice   [$5b63a]
-; called from: _FUN_5b680, _SndInit, _SndStart, _SndReleaseAllVoices
+; called from: _FUN_5b680, _SndInit, _SndReleaseAllVoices, _SndStart
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndResetVoice:
@@ -1376,7 +1376,7 @@ _SndLongDivU:
 
 ;----------------------------------------------------------------------
 ; _SndLongDivModU   [$5b876]
-; called from: _SndLongDivS, _SndLongModU, _SndLongDivU
+; called from: _SndLongDivS, _SndLongDivU, _SndLongModU
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndLongDivModU:
@@ -1422,7 +1422,7 @@ _LAB_5b8bc:
 
 ;----------------------------------------------------------------------
 ; _SndLongMul   [$5b8c6]
-; called from: _FUN_5b294, _SndTick, _SndFreeAllSamples, _FUN_5cfd8
+; called from: _FUN_5b294, _FUN_5cfd8, _SndFreeAllSamples, _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndLongMul:

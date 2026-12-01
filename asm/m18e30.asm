@@ -4,24 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_ResolveAttack
 	xdef	_AttackTarget
 	xdef	_ChooseCombatSpellTargets
-	xref	_AttackDamage
-	xref	_DealDamage
 	xref	_FindUndead
+	xref	_ResolveAttack
 	xref	_RecordAttack
 	xref	_RangePenalty
 	xref	_AiSelectSpellTarget
 	xref	_SelectSpellTarget
-	xref	_IsBackstab
 	xref	_ShowMissileAttack
-	xref	_ALV_70108
-	xref	_ALV_7011a
 	xref	_ALV_70126
-	xref	_ALV_7013e
 	xref	_ALV_701d4
-	xref	_ALV_701da
 	xref	_ALV_701e6
 	xref	_ALV_70210
 	xref	_ALV_7021c
@@ -32,7 +25,6 @@
 	xref	_ALV_70594
 	xref	_ALV_705a6
 	xref	_ALV_705ee
-	xref	_ALV_70636
 	xref	_ALV_706cc
 	xref	_ALV_70708
 	xref	_ALV_70726
@@ -50,13 +42,7 @@
 	xref	_RedrawCombatPanel
 	xref	_Combatants
 	xref	_LastThrownItem
-	xref	_ItemTypes
-	xref	_DamageAmount
-	xref	_DAT_76adb
-	xref	_DAT_76adc
-	xref	_DAT_76add
 	xref	_DAT_76ade
-	xref	_DAT_76adf
 	xref	_ItemPool
 	xref	_TreasureItems
 	xref	_DAT_76c50
@@ -69,353 +55,7 @@
 
 ; _FindUndead [$18e30-$18eae] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ResolveAttack   [$18eae]
-; called from: _AttackTarget
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) byte, 14(sp) ptr, 18(sp) long
-;----------------------------------------------------------------------
-_ResolveAttack:
-	link.w	a5,#$ffee
-	movem.l	d2-d7/a2,-(sp)
-	movea.l	18(a5),a2
-	move.b	17(a5),d7
-	clr.b	(a2)
-	clr.b	_DAT_76adc(a4)
-	clr.b	_DAT_76add(a4)
-	clr.b	_DAT_76ade(a4)
-	clr.b	_DAT_76adf(a4)
-	moveq	#0,d5
-	moveq	#0,d3
-	clr.w	_DamageAmount(a4)
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	move.b	#1,10(a0)
-	move.l	12(a5),-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_18f94
-	move.w	#8,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
-	addq.w	#2,sp
-_LAB_18f00:
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	moveq	#0,d0
-	move.b	6(a0),d0
-	movea.l	8(a5),a0
-	adda.w	#$188,a0
-	tst.b	0(a0,d0.w)
-	bne.w	_LAB_18f30
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	addq.l	#6,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	bra.w	_LAB_18f00
-_LAB_18f30:
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	moveq	#0,d0
-	move.b	6(a0),d0
-	movea.l	d0,a0
-	lea	_DAT_76add(a4),a1
-	adda.l	a1,a0
-	addq.b	#1,(a0)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	movea.l	12(a5),a0
-	moveq	#0,d0
-	move.b	401(a0),d0
-	addq.w	#5,d0
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_DealDamage
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7013e(a4)                     ; far call -> _RemoveInvisibility
-	movea.l	8(a5),a0
-	clr.b	393(a0)
-	movea.l	8(a5),a0
-	clr.b	394(a0)
-	moveq	#1,d5
-	move.b	#1,(a2)
-	lea	20(sp),sp
-	bra.w	_LAB_19276
-_LAB_18f94:
-	movea.l	8(a5),a0
-	tst.l	12(a0)
-	beq.w	_LAB_19016
-	movea.l	12(a5),a0
-	cmpi.b	#$80,130(a0)
-	bhi.w	_LAB_18fbe
-	movea.l	12(a5),a0
-	moveq	#0,d0
-	move.b	130(a0),d0
-	andi.w	#7,d0
-	cmpi.w	#1,d0
-	ble.w	_LAB_19016
-_LAB_18fbe:
-	lea	-16(a5),a0
-	movea.l	8(a5),a1
-	movea.l	12(a1),a1
-	moveq	#0,d0
-	move.b	46(a1),d0
-	asl.l	#4,d0
-	movea.l	d0,a1
-	adda.l	_ItemTypes(a4),a1
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	move.l	(a1)+,(a0)+
-	movea.l	8(a5),a0
-	move.b	-14(a5),395(a0)
-	movea.l	8(a5),a0
-	move.b	-13(a5),397(a0)
-	movea.l	8(a5),a0
-	move.b	399(a0),d0
-	ext.w	d0
-	move.b	-5(a5),d1
-	ext.w	d1
-	sub.w	d1,d0
-	move.b	-12(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	movea.l	8(a5),a0
-	move.b	d0,399(a0)
-_LAB_19016:
-	move.l	12(a5),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
-	pea	12(a5)
-	move.w	#$b,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
-	clr.b	-18(a5)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_IsBackstab
-	tst.b	d0
-	lea	18(sp),sp
-	beq.w	_LAB_19054
-	movea.l	12(a5),a0
-	moveq	#0,d0
-	move.b	392(a0),d0
-	subq.w	#4,d0
-	move.b	d0,-17(a5)
-	bra.w	_LAB_190b0
-_LAB_19054:
-	movea.l	12(a5),a0
-	movea.l	64(a0),a0
-	cmpi.b	#1,17(a0)
-	bls.w	_LAB_19092
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
-	movea.l	12(a5),a0
-	movea.l	64(a0),a0
-	cmp.b	11(a0),d0
-	addq.w	#8,sp
-	bne.w	_LAB_19092
-	movea.l	12(a5),a0
-	movea.l	64(a0),a0
-	cmpi.b	#4,20(a0)
-	bls.w	_LAB_19092
-	moveq	#1,d7
-_LAB_19092:
-	tst.b	d7
-	beq.w	_LAB_1909c
-	move.b	#1,-18(a5)
-_LAB_1909c:
-	move.b	-18(a5),d0
-	ext.w	d0
-	movea.l	12(a5),a0
-	adda.w	#$187,a0
-	move.b	0(a0,d0.w),-17(a5)
-_LAB_190b0:
-	pea	-17(a5)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_RangePenalty
-	moveq	#0,d4
-	tst.b	d7
-	lea	12(sp),sp
-	beq.w	_LAB_190cc
-	moveq	#1,d4
-_LAB_190cc:
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_IsBackstab
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_190e0
-	moveq	#2,d4
-_LAB_190e0:
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	move.b	6(a0),d6
-	move.b	d6,d2
-	bra.w	_LAB_1921a
-_LAB_190f2:
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	8(a5),a0
-	adda.w	#$188,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_19216
-	tst.b	d3
-	bne.w	_LAB_19216
-	moveq	#0,d0
-	move.b	d2,d0
-	subq.w	#1,d0
-	ext.l	d0
-	movea.l	d0,a0
-	adda.l	8(a5),a0
-	adda.l	#$189,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	move.b	d2,6(a0)
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	d0,a0
-	lea	_DAT_76add(a4),a1
-	adda.l	a1,a0
-	addq.b	#1,(a0)
-	moveq	#0,d0
-	move.b	-17(a5),d0
-	move.w	d0,-(sp)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7011a(a4)                     ; far call -> _AttackRoll
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_1916e
-	move.l	12(a5),-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_19212
-_LAB_1916e:
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	d0,a0
-	lea	_DAT_76adb(a4),a1
-	adda.l	a1,a0
-	addq.b	#1,(a0)
-	move.w	#8,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
-	moveq	#1,d5
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_AttackDamage
-	movea.l	12(a5),a0
-	tst.b	388(a0)
-	lea	12(sp),sp
-	beq.w	_LAB_191c8
-	move.w	#1,-(sp)
-	move.w	_DamageAmount(a4),-(sp)
-	move.w	_DamageAmount(a4),-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_DealDamage
-	lea	16(sp),sp
-_LAB_191c8:
-	movea.l	12(a5),a0
-	tst.b	388(a0)
-	beq.w	_LAB_191ea
-	tst.w	_DamageAmount(a4)
-	ble.w	_LAB_191ea
-	pea	8(a5)
-	moveq	#0,d0
-	move.b	d2,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
-	addq.w	#6,sp
-_LAB_191ea:
-	movea.l	12(a5),a0
-	tst.b	388(a0)
-	bne.w	_LAB_191f6
-	moveq	#1,d3
-_LAB_191f6:
-	movea.l	8(a5),a0
-	tst.b	388(a0)
-	bne.w	_LAB_19212
-	moveq	#0,d6
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	8(a5),a0
-	adda.w	#$188,a0
-	clr.b	0(a0,d0.w)
-_LAB_19212:
-	bra.w	_LAB_190f2
-_LAB_19216:
-	addi.b	#$ff,d2
-_LAB_1921a:
-	cmpi.b	#1,d2
-	bcc.w	_LAB_190f2
-	tst.b	d5
-	bne.w	_LAB_19252
-	tst.l	22(a5)
-	bne.w	_LAB_19236
-	move.w	#$a,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
-	addq.w	#2,sp
-_LAB_19236:
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.l	12(a5),-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_DealDamage
-	lea	16(sp),sp
-_LAB_19252:
-	move.b	#1,(a2)
-	moveq	#1,d2
-	bra.w	_LAB_19270
-_LAB_1925a:
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	8(a5),a0
-	adda.w	#$188,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_1926e
-	clr.b	(a2)
-_LAB_1926e:
-	addq.b	#1,d2
-_LAB_19270:
-	cmpi.b	#2,d2
-	bls.w	_LAB_1925a
-_LAB_19276:
-	movea.l	8(a5),a0
-	tst.b	388(a0)
-	bne.w	_LAB_19284
-	move.b	#1,(a2)
-_LAB_19284:
-	tst.b	(a2)
-	beq.w	_LAB_19294
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
-	move.b	d0,(a2)
-	addq.w	#4,sp
-_LAB_19294:
-	movem.l	(sp)+,d2-d7/a2
-	unlk	a5
-	rts
+; _ResolveAttack [$18eae-$1929c] is implemented in C (src/)
 
 ; _RecordAttack [$1929c-$1930c] is implemented in C (src/)
 
@@ -550,7 +190,7 @@ _LAB_19452:
 	move.w	d0,-(sp)
 	move.l	d2,-(sp)
 	move.l	a2,-(sp)
-	jsr	_ResolveAttack(pc)
+	jsr	_ResolveAttack
 	tst.l	d3
 	lea	18(sp),sp
 	beq.w	_LAB_1952e

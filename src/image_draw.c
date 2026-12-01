@@ -3,8 +3,9 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: TextHuffmanTable, ImageHeader, ReadImageSize, InvertTileMaskCb,
  *   InvertBytes, InvertImageMask, DrawImageBits, FUN_500c2,
- *   DrawPicture, DrawResourcePicture, DrawPictureById, SetTileGroup,
- *   ImageScreenRect, SetPointerFromImage, LoadResourcePalette
+ *   DrawImageClipped, DrawPicture, DrawResourcePicture,
+ *   DrawPictureById, SetTileGroup, ImageScreenRect,
+ *   SetPointerFromImage, LoadResourcePalette
  * Prototypes: include/image_draw.h;
  * the other functions of the module: asm/m4fe22.asm */
 
@@ -193,6 +194,116 @@ void FUN_500c2(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,W
   for (p1_00 = 0; p1_00 < p5; p1_00++) {
     SelectPlane(p1_00);
     FUN_54178();
+  }
+  return;
+}
+
+/*
+ * DrawImageClipped   [$5024e, original module m4fe22]
+ * called from: DrawImageClipped, DrawPicture
+ */
+void DrawImageClipped(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
+
+{
+    LONG frame_[8];   /* original stack frame: local_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
+  WORD p5_00;
+  WORD sVar1;
+  UWORD uVar2;
+  WORD p3_00;
+  LONG p5_01;
+  WORD iVar3;
+  WORD p7;
+  UBYTE *p6_00;
+  WORD iVar4;
+
+  
+  sVar1 = p6;
+  if ((((p4 < ClipBottom) && (ClipTop < p2 + p4)) && (p5 < ClipRight)) &&
+     (uVar2 = PixelByteShift(), iVar3 = DAT_752aa, ClipLeft < p5 + (p3 << (uVar2 & 0x3f)))) {
+    if ((p6 & 0xf0U) == 0) {
+      (*(WORD *)((UBYTE *)frame_ + 4)) = 4;
+    }
+    else if ((p6 & 0xf0U) == 0xe0) {
+      (*(WORD *)((UBYTE *)frame_ + 4)) = 5;
+    }
+    else {
+      (*(WORD *)((UBYTE *)frame_ + 4)) = 1;
+    }
+    (*(UBYTE *)((UBYTE *)&p6 + 1)) = (UBYTE)p6 & 0xf;
+    if ((UBYTE)p6 == 10) {
+      if ((*(WORD *)((UBYTE *)frame_ + 4)) == 1) {
+        (*(UWORD *)((UBYTE *)frame_ + 2)) = p3 * 2 * (p2 - DAT_752aa);
+        (*(WORD *)((UBYTE *)frame_ + 6)) = 0x80;
+      }
+      else if ((*(WORD *)((UBYTE *)frame_ + 4)) == 4) {
+        (*(WORD *)((UBYTE *)frame_ + 6)) = 0;
+        (*(UWORD *)((UBYTE *)frame_ + 2)) = (p2 - DAT_752aa) * p3 * 5;
+      }
+      if (DAT_752aa < p2) {
+        DrawImageClipped(p1,p2 - DAT_752aa,p3,p4,p5,(*(WORD *)((UBYTE *)frame_ + 6)) + 1);
+      }
+      DrawImageClipped((Player *)((LONG)p1->readied + ((ULONG)(*(UWORD *)((UBYTE *)frame_ + 2)) - 0xc)),iVar3,p3,
+                       (p2 + p4) - iVar3,p5,(*(WORD *)((UBYTE *)frame_ + 6)));
+    }
+    else {
+      (*(UWORD *)((UBYTE *)frame_ + 2)) = p2 * p3;
+      if (p4 < ClipTop) {
+        iVar3 = ClipTop - p4;
+      }
+      else {
+        iVar3 = 0;
+      }
+      if (ClipBottom < p2 + p4) {
+        (*(WORD *)((UBYTE *)frame_ + 10)) = p2 - (ClipBottom - p4);
+        p2 = ClipBottom - p4;
+      }
+      else {
+        (*(WORD *)((UBYTE *)frame_ + 10)) = 0;
+      }
+      if (p5 < ClipLeft) {
+        uVar2 = PixelByteShift();
+        p7 = ClipLeft - p5 >> (uVar2 & 0x3f);
+      }
+      else {
+        p7 = 0;
+      }
+      uVar2 = PixelByteShift();
+      if (ClipRight < p5 + (p3 << (uVar2 & 0x3f))) {
+        uVar2 = PixelByteShift();
+        iVar4 = (p5 + (p3 << (uVar2 & 0x3f))) - ClipRight;
+        uVar2 = PixelByteShift();
+        (*(WORD *)((UBYTE *)frame_ + 8)) = iVar4 >> (uVar2 & 0x3f);
+      }
+      else {
+        (*(WORD *)((UBYTE *)frame_ + 8)) = 0;
+      }
+      iVar4 = iVar3 + p4;
+      p3_00 = MaxWord(p5,ClipLeft);
+      p5_00 = p2 - iVar3;
+      if ((UBYTE)p6 == 3) {
+        p5_01 = ReadImageSize(p1,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 2)));
+        p6_00 = (UBYTE *)(p5_01 + (ULONG)(*(UWORD *)((UBYTE *)frame_ + 0)));
+        for ((*(WORD *)((UBYTE *)frame_ + 6)) = 0; (*(WORD *)((UBYTE *)frame_ + 6)) < (*(WORD *)((UBYTE *)frame_ + 4)); (*(WORD *)((UBYTE *)frame_ + 6)) = (*(WORD *)((UBYTE *)frame_ + 6)) + 1) {
+          SelectPlane((*(WORD *)((UBYTE *)frame_ + 6)));
+          SetDrawPos(iVar4,p3_00);
+          UnpackRleClipped(iVar3,p5_00,p7,(p3 - p7) - (*(WORD *)((UBYTE *)frame_ + 8)),p5_01,p6_00);
+          p6_00 = p6_00 + (*(UWORD *)((UBYTE *)frame_ + 2));
+        }
+      }
+      else if ((UBYTE)p6 == 2) {
+        DrawRLEImage(iVar4,p3_00,p5_00,p3,(*(WORD *)((UBYTE *)frame_ + 4)),iVar3,p7,(*(WORD *)((UBYTE *)frame_ + 8)),p1);
+      }
+      else if ((UBYTE)p6 == 7) {
+        FUN_500c2(iVar4,p3_00,p5_00,p3,(*(WORD *)((UBYTE *)frame_ + 4)),iVar3,p7,(*(WORD *)((UBYTE *)frame_ + 10)),(*(WORD *)((UBYTE *)frame_ + 8)),p1);
+      }
+      else {
+        (*(WORD *)((UBYTE *)frame_ + 8)) = p7 + (*(WORD *)((UBYTE *)frame_ + 8));
+        if ((0 < p5_00) && (0 < p3 - (*(WORD *)((UBYTE *)frame_ + 8)))) {
+          DrawImageBits((UBYTE *)((LONG)p1->readied + (LONG)(p7 + iVar3 * p3) + -0xc),iVar4,
+                        p3_00,(*(UWORD *)((UBYTE *)frame_ + 2)),p5_00,p3 - (*(WORD *)((UBYTE *)frame_ + 8)),(*(WORD *)((UBYTE *)frame_ + 4)),(*(WORD *)((UBYTE *)frame_ + 8)),sVar1 & 0xf);
+        }
+      }
+    }
   }
   return;
 }

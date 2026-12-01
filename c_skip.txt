@@ -1,82 +1,5 @@
 # functions kept in assembler because SAS/C rejects the generated C
-0x10008
-0x10010
-0x11f2e
-0x127fa
-0x12a96
-0x138e2
-0x142c4
-0x18afe
-0x18eae
-0x19d44
-0x1ce06
-0x1da82
-0x20726
-0x2147e
-0x21616
-0x22124
-0x232a8
-0x24fa8
-0x25554
-0x2646a
-0x26a40
-0x27090
-0x270fa
-0x2b278
-0x2cb00
-0x2cd42
-0x2cde2
-0x2d128
-0x2d49e
-0x30686
-0x34096
-0x3d07a
-0x428b6
-0x43156
-0x4408e
-0x4482c
-0x449c8
-0x44ad6
-0x44b98
-0x44d32
-0x45e88
-0x46cea
-0x4a4b2
-0x4a6e8
-0x4aa02
-0x4b2f8
-0x4f06a
-0x5024e
-0x51fa0
-0x52d44
-0x544e8
-0x54740
-0x547e6
-0x54890
-0x56b36
-0x56cba
-0x5709c
-0x5726e
-0x572d0
-0x578c2
-0x552e2
 0x2c16e   # FS-UAE bisection
-0x20560
-0x26678
-0x450f2
-0x4b094
-0x37f40
-0x46142
-0x4ca76
-0x4f5ee
-0x46052
-0x28750
-0x339c6
-0x3d10a
-0x2d7f2
-0x3264e
-0x36598
-0x22d80
 0x113f4   # difftest: case 12: events differ at #15: A=('call', 'FUN_28e32', (b'\x
 0x11ae4   # difftest: case 1: events differ at #12499: A=('call', 'FUN_22f4e', (b'
 0x11b8a   # difftest: case 2: fault/events differ: A=[] B=[('fault', 14057685)]
@@ -250,6 +173,81 @@
 0x5afaa   # difftest: 5afaa nosym 
 0x5afbc   # difftest: 5afbc nosym 
 0x5b0f6   # difftest: 5b0f6 nosym 
+0x5aa38   # difftest: case 1: memory differs at $2682d2 A=5340003d3480003c B=fffff
+0x5aa88   # difftest: case 0: memory differs at $2d6b48 A=0023364000000001 B=fffff
+0x5ad56   # difftest: 5ad56 nosym 
+0x5ad68   # difftest: 5ad68 nosym 
+0x5ad7a   # difftest: 5ad7a nosym 
+0x5ad8c   # difftest: 5ad8c nosym 
+0x5ada4   # difftest: 5ada4 nosym 
+0x5adec   # difftest: 5adec nosym 
+0x5ae04   # difftest: 5ae04 nosym 
+0x5ae12   # difftest: 5ae12 nosym 
+0x5ae3c   # difftest: 5ae3c nosym 
+0x5ae66   # difftest: 5ae66 nosym 
+0x5ae7e   # difftest: 5ae7e nosym 
+0x5ae90   # difftest: 5ae90 nosym 
+0x5af04   # difftest: 5af04 nosym 
+0x5af70   # difftest: 5af70 nosym 
+0x5af82   # difftest: 5af82 nosym 
+0x11f2e
+0x138e2
+0x1da82
+0x2147e
+0x22124
+0x22d80
+0x24fa8
+0x25554
+0x2646a
+0x26678
+0x28750
+0x2d7f2
+0x3264e
+0x339c6
+0x34096
+0x36598
+0x37f40
+0x428b6
+0x43156
+0x4482c
+0x449c8
+0x44ad6
+0x44b98
+0x44d32
+0x450f2
+0x46142
+0x4a4b2
+0x4a6e8
+0x4aa02
+0x4ca76
+0x4f06a
+0x4f5ee
+0x544e8
+0x547e6
+0x54890
+0x552e2
+0x56b36
+0x56cba
+0x5709c
+0x5726e
+0x572d0
+0x127fa   # difftest: case 0: memory differs at $1effaf A=02 B=01
+0x12a96   # difftest: case 8: memory differs at $1effad A=7f0003 B=000003
+0x142c4   # difftest: case 2: memory differs at $1effab A=0500335e34 B=0000335e34
+0x18afe   # difftest: case 0: memory differs at $1effaf A=00 B=01
+0x19d44   # difftest: case 1: memory differs at $1effa9 A=000007003e0b0e B=e800070
+0x20726   # difftest: case 0: memory differs at $1effaf A=07 B=47
+0x232a8   # difftest: case 1: memory differs at $28d4f0 A=0000000c9dd46ae5 B=82000
+0x26a40   # difftest: case 0: memory differs at $77705 A=61403c0061404c00 B=737f0c
+0x27090   # difftest: case 0: events differ at #2: A=('call', 'FUN_2cb00', (b'\x00
+0x2cb00   # difftest: case 5: memory differs at $1effa9 A=00002792e20001 B=0600279
+0x2cd42   # difftest: case 13: memory differs at $1effab A=0000010002 B=0600010002
+0x2cde2   # difftest: case 11: memory differs at $1effa9 A=00ffff00399be0 B=06ffff
+0x2d128   # difftest: case 12: memory differs at $1effad A=000008 B=060008
+0x3d07a   # difftest: case 5: memory differs at $1effaf A=ff B=01
+0x4408e   # difftest: case 13: fault/events differ: A=[('call', 'FUN_21e06', (b'\x
+0x4b094   # difftest: case 0: memory differs at $1effad A=ff00ff B=0f00ff
+0x4b2f8   # difftest: case 5: memory differs at $1effad A=ff0021 B=0f0000
 0x5aa38   # difftest: case 1: memory differs at $2682d2 A=5340003d3480003c B=fffff
 0x5aa88   # difftest: case 0: memory differs at $2d6b48 A=0023364000000001 B=fffff
 0x5ad56   # difftest: 5ad56 nosym 

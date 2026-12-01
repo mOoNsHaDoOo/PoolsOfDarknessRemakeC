@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_ShowDiskRequest
-	xdef	_InsertDiskMessage
 	xdef	_PrintTitleCredits
 	xdef	_LAB_272f5
 	xdef	_LAB_2730e
@@ -19,13 +18,12 @@
 	xref	_FUN_27030
 	xref	_IconHookNop
 	xref	_SwitchDisplayMode
+	xref	_InsertDiskMessage
 	xref	_StoreSaveDiskPath
 	xref	_CheckSaveDisk
 	xref	_ALV_70330
 	xref	_ALV_7036c
 	xref	_ALV_704c2
-	xref	_ALV_708a6
-	xref	_ALV_708b8
 	xref	_ALV_70a44
 	xref	_DAT_7347e
 	xref	_DAT_73482
@@ -83,38 +81,7 @@ _LAB_270ee:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _InsertDiskMessage   [$270fa]
-; called from: _GameMain
-; stack parameters: 4(sp) word (unused), 6(sp) byte, 8(sp) long
-;----------------------------------------------------------------------
-_InsertDiskMessage:
-	movem.l	d2,-(sp)
-	move.b	11(sp),d2
-	cmpi.b	#$41,d2
-	bne.w	_LAB_2710c
-	moveq	#$31,d2
-	bra.w	_LAB_2711e
-_LAB_2710c:
-	cmpi.b	#$42,d2
-	bne.w	_LAB_27116
-	moveq	#$32,d2
-	bra.w	_LAB_2711e
-_LAB_27116:
-	cmpi.b	#$43,d2
-	bne.w	_LAB_2711e
-	moveq	#$33,d2
-_LAB_2711e:
-	move.w	#$f,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	16(sp),-(sp)
-	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
-	addq.w	#8,sp
-	movem.l	(sp)+,d2
-	rts
+; _InsertDiskMessage [$270fa-$2713c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PrintTitleCredits   [$2713c]

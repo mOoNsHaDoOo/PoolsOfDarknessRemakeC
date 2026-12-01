@@ -498,7 +498,14 @@ def main():
             ga = int(ga, 16)
             nm = addr_name(ga, names, p)
             # functions (also once named in tools/names.json) are declared by pod_protos.h
-            if nm.startswith('FUN_') or ga in p.funcs or ga in p.alv or nm in ('SysBase', 'DOSBase', 'GfxBase', 'IntuitionBase'):
+            if nm in ('SysBase', 'DOSBase', 'GfxBase', 'IntuitionBase'):
+                # declared by pod_lib13.h, defined by asm/data*.asm: the data
+                # module must export it, or slink takes the auto-open one of
+                # scs.lib (and the library start-up code with it)
+                if re.search(r'\b%s\b' % nm, c):
+                    clabels.add(ga)
+                continue
+            if nm.startswith('FUN_') or ga in p.funcs or ga in p.alv:
                 continue
             if ga >= 0x200000 or not (p.in_code(ga) or p.in_data(ga)):
                 continue

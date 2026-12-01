@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xdef	_StartupCode
-	xdef	_SetPartyOrderMoving
-	xdef	_IsPartyOrderMoving
 	xdef	_LAB_10484
 	xdef	_LAB_104a4
 	xdef	_LAB_104bb
 	xdef	_LAB_104cb
 	xdef	_LAB_104db
 	xref	_FUN_10006
+	xref	_SetPartyOrderMoving
+	xref	_IsPartyOrderMoving
 	xref	_PlayerMemorizeMinutes
 	xref	_CancelPendingMemorize
 	xref	_CancelPendingScribe
@@ -20,7 +20,6 @@
 	xref	_SpellsLeftToMemorize
 	xref	_CanUseMagicHere
 	xref	_CStartup
-	xref	_PartyOrderMoving
 
 	section	text,code
 
@@ -34,24 +33,9 @@ _StartupCode:
 
 ; _FUN_10006 [$10006-$10008] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SetPartyOrderMoving   [$10008]
-; called from: $70008, _InitGame, _PartyOrderMenu
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_SetPartyOrderMoving:
-	move.b	5(sp),_PartyOrderMoving(a4)
-	rts
+; _SetPartyOrderMoving [$10008-$10010] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _IsPartyOrderMoving   [$10010]
-; called from: $7000e, _PartyListClickCurrent, _PartyOrderMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_IsPartyOrderMoving:
-	move.b	_PartyOrderMoving(a4),d0
-	ext.w	d0
-	rts
+; _IsPartyOrderMoving [$10010-$10018] is implemented in C (src/)
 
 ; _PlayerMemorizeMinutes [$10018-$10158] is implemented in C (src/)
 

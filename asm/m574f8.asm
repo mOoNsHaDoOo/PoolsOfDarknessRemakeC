@@ -7,9 +7,7 @@
 	xdef	_PlaySampleRepeat
 	xdef	_PlaySample
 	xdef	_DrawGadgetFrame
-	xdef	_GadgetDefaultHandler
 	xdef	_GadgetHandler1
-	xref	_InputMouseRelease
 	xref	_StartAudioIO
 	xref	_AllocSampleBuffer
 	xref	_FreeSampleBuffer
@@ -17,6 +15,7 @@
 	xref	_PlaySampleAtRate
 	xref	_PlaySampleTimes
 	xref	_HotkeyMatches
+	xref	_GadgetDefaultHandler
 	xref	_LAB_580a6
 	xref	_WaitIO
 	xref	_ALV_70864
@@ -39,7 +38,6 @@
 	xref	_DAT_73f2c
 	xref	_SamplePlaying
 	xref	_SampleLibrarySet
-	xref	_DAT_73f46
 	xref	_SampleLibrary
 	xref	_SampleBuffer
 	xref	_GadgetRepeatTicks
@@ -282,333 +280,7 @@ _LAB_5788e:
 _LAB_578be:
 	bra.w	_LAB_577cc
 
-;----------------------------------------------------------------------
-; _GadgetDefaultHandler   [$578c2]
-; called from: _GadgetHandler1, _GadgetHandler2, _GadgetHandler3, _GadgetHandler4, _GadgetHandler5, _GadgetHandler6, _GadgetHandler7, _SliderHandler
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr
-;----------------------------------------------------------------------
-_GadgetDefaultHandler:
-	link.w	a5,#$fffc
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.w	12(a5),d6
-	move.w	16(a5),d7
-	movea.l	8(a5),a2
-	move.w	d6,d0
-	bra.w	_LAB_57bb0
-_LAB_578dc:
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bset	#7,d0
-	move.b	d0,(a0)
-	bra.w	_LAB_57bc0
-_LAB_578ee:
-	moveq	#1,d2
-	move.w	#$13,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.w	#7,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	lea	18(sp),sp
-_LAB_57912:
-	pea	-4(a5)
-	pea	-2(a5)
-	jsr	_InputMouseRelease
-	move.b	d0,d3
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#2,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	tst.w	d0
-	lea	18(sp),sp
-	beq.w	_LAB_5793e
-	moveq	#1,d0
-	bra.w	_LAB_57940
-_LAB_5793e:
-	moveq	#0,d0
-_LAB_57940:
-	move.b	d0,d4
-	cmp.b	d4,d2
-	beq.w	_LAB_57968
-	move.b	d4,d2
-	tst.b	d2
-	beq.w	_LAB_57950
-	moveq	#$13,d0
-	bra.w	_LAB_57952
-_LAB_57950:
-	moveq	#$1b,d0
-_LAB_57952:
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	lea	12(sp),sp
-_LAB_57968:
-	tst.b	d2
-	beq.w	_LAB_5797c
-	tst.b	d3
-	bne.w	_LAB_5797c
-	move.w	#7,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	addq.w	#6,sp
-_LAB_5797c:
-	tst.b	d3
-	beq.w	_LAB_57912
-	move.w	#$1b,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#6,sp
-_LAB_57990:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_57998:
-	move.b	28(a2),d0
-	andi.b	#3,d0
-	beq.w	_LAB_579a6
-	moveq	#0,d0
-	bra.w	_LAB_57990
-_LAB_579a6:
-	move.w	14(a5),-(sp)
-	move.b	29(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_HotkeyMatches
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_579d2
-	move.w	14(a5),-(sp)
-	move.b	30(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_HotkeyMatches
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_579d6
-_LAB_579d2:
-	moveq	#1,d0
-	bra.w	_LAB_579d8
-_LAB_579d6:
-	moveq	#0,d0
-_LAB_579d8:
-	bra.w	_LAB_57990
-_LAB_579da:
-	tst.l	4(a2)
-	beq.w	_LAB_579f2
-	move.l	a2,d0
-	sub.l	_GadgetTable(a4),d0
-	asr.l	#5,d0
-	move.w	d0,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#2,sp
-_LAB_579f2:
-	bra.w	_LAB_57bc0
-_LAB_579f6:
-	move.b	28(a2),d5
-	move.w	d6,d0
-	subi.w	#$10,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	or.w	d0,d1
-	move.b	d1,(a0)
-	move.b	28(a2),d0
-	cmp.b	d5,d0
-	beq.w	_LAB_57a26
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_57a26:
-	bra.w	_LAB_57bc0
-_LAB_57a2a:
-	move.b	28(a2),d5
-	move.w	d6,d0
-	subi.w	#$18,d0
-	moveq	#1,d1
-	asl.w	d0,d1
-	not.w	d1
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	and.w	d0,d1
-	move.b	d1,(a0)
-	move.b	28(a2),d0
-	cmp.b	d5,d0
-	beq.w	_LAB_57a5c
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_57a5c:
-	bra.w	_LAB_57bc0
-_LAB_57a60:
-	move.b	15(a5),29(a2)
-	bra.w	_LAB_57bc0
-_LAB_57a6a:
-	move.b	15(a5),30(a2)
-	bra.w	_LAB_57bc0
-_LAB_57a74:
-	move.l	14(a5),4(a2)
-	bra.w	_LAB_57bc0
-_LAB_57a7e:
-	move.l	14(a5),8(a2)
-	bra.w	_LAB_57bc0
-_LAB_57a88:
-	move.w	14(a5),24(a2)
-	bra.w	_LAB_57bc0
-_LAB_57a92:
-	move.w	26(a2),d0
-	cmp.w	14(a5),d0
-	beq.w	_LAB_57ab0
-	move.w	14(a5),26(a2)
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_57ab0:
-	bra.w	_LAB_57bc0
-_LAB_57ab4:
-	moveq	#0,d0
-	move.b	31(a2),d0
-	cmp.w	14(a5),d0
-	beq.w	_LAB_57ad4
-	move.b	15(a5),31(a2)
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_57ad4:
-	bra.w	_LAB_57bc0
-_LAB_57ad8:
-	movea.l	14(a5),a3
-	movea.l	12(a2),a0
-	cmpa.l	a3,a0
-	beq.w	_LAB_57af6
-	move.l	a3,12(a2)
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_57af6:
-	bra.w	_LAB_57bc0
-_LAB_57afa:
-	move.w	16(a2),d0
-	cmp.w	14(a5),d0
-	bne.w	_LAB_57b0c
-	move.w	18(a2),d0
-	cmp.w	d7,d0
-	beq.w	_LAB_57b24
-_LAB_57b0c:
-	move.w	14(a5),16(a2)
-	move.w	d7,18(a2)
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_57b24:
-	bra.w	_LAB_57bc0
-_LAB_57b28:
-	move.w	14(a5),20(a2)
-	bra.w	_LAB_57bc0
-_LAB_57b32:
-	move.w	14(a5),22(a2)
-	bra.w	_LAB_57bc0
-_LAB_57b3c:
-	move.w	14(a5),d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73f46(a4),a0
-	move.l	0(a0,d0.l),(a2)
-	bra.w	_LAB_57bc0
-_LAB_57b50:
-	move.l	14(a5),(a2)
-	bra.w	_LAB_57bc0
-_JTAB_57b56:
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_578dc-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_578ee-_LAB_57bbe
-	dc.w	_LAB_579da-_LAB_57bbe
-	dc.w	_LAB_57998-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_579f6-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57a2a-_LAB_57bbe
-	dc.w	_LAB_57bc0-_LAB_57bbe
-	dc.w	_LAB_57a60-_LAB_57bbe
-	dc.w	_LAB_57a6a-_LAB_57bbe
-	dc.w	_LAB_57a74-_LAB_57bbe
-	dc.w	_LAB_57a7e-_LAB_57bbe
-	dc.w	_LAB_57a88-_LAB_57bbe
-	dc.w	_LAB_57a92-_LAB_57bbe
-	dc.w	_LAB_57ab4-_LAB_57bbe
-	dc.w	_LAB_57ad8-_LAB_57bbe
-	dc.w	_LAB_57afa-_LAB_57bbe
-	dc.w	_LAB_57b28-_LAB_57bbe
-	dc.w	_LAB_57b32-_LAB_57bbe
-	dc.w	_LAB_57b3c-_LAB_57bbe
-	dc.w	_LAB_57b50-_LAB_57bbe
-_LAB_57bb0:
-	cmpi.w	#$2d,d0
-	bcc.w	_LAB_57bc0
-	add.w	d0,d0
-	move.w	_JTAB_57b56(pc,d0.w),d0
-_LAB_57bbc:
-	jmp	_LAB_57bbe(pc,d0.w)
-_LAB_57bbe	equ	_LAB_57bbc+2
-_LAB_57bc0:
-	moveq	#0,d0
-	bra.w	_LAB_57990
+; _GadgetDefaultHandler [$578c2-$57bc6] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _GadgetHandler1   [$57bc6]
@@ -999,7 +671,7 @@ _LAB_58006:
 	move.w	d3,-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_GadgetDefaultHandler(pc)
+	jsr	_GadgetDefaultHandler
 	move.w	d0,-2(a5)
 	lea	10(sp),sp
 	bne.w	_LAB_58020
@@ -1037,7 +709,7 @@ _LAB_5806c:
 	move.w	d3,-(sp)
 	move.w	d5,-(sp)
 	move.l	a2,-(sp)
-	jsr	_GadgetDefaultHandler(pc)
+	jsr	_GadgetDefaultHandler
 	lea	10(sp),sp
 	bra.w	_LAB_57bfc
 _JTAB_58080:

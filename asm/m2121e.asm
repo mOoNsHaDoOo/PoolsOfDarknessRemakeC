@@ -6,7 +6,6 @@
 
 	xdef	_EclPushReturn
 	xdef	_RobMoney
-	xdef	_RobItems
 	xdef	_EclSkipCommand
 	xdef	_LAB_21962
 	xdef	_LAB_21971
@@ -18,11 +17,9 @@
 	xref	_SetStringCompareFlags
 	xref	_SetCompareFlags
 	xref	_StepPosition
+	xref	_RobItems
 	xref	_PartySpeedRange
 	xref	_ShowDamage
-	xref	_ALV_70126
-	xref	_ALV_70210
-	xref	_ALV_703e4
 	xref	_ALV_70594
 	xref	_ALV_70bd6
 	xref	_ALV_70bdc
@@ -130,70 +127,7 @@ _RobMoney:
 	movem.l	(sp)+,d2/a2
 	rts
 
-;----------------------------------------------------------------------
-; _RobItems   [$21616]
-; called from: $700d4, _EclRob
-; stack parameters: 4(sp) byte, 6(sp) long
-;----------------------------------------------------------------------
-_RobItems:
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.b	25(sp),d2
-	move.l	26(sp),d4
-	movea.l	d4,a0
-	movea.l	8(a0),a2
-_LAB_21628:
-	move.l	a2,d0
-	beq.w	_LAB_2169a
-	cmpi.w	#$ff,56(a2)
-	bls.w	_LAB_2164a
-	cmpi.b	#$5a,d2
-	bls.w	_LAB_21646
-	moveq	#0,d0
-	move.b	d2,d0
-	subi.w	#$5a,d0
-	move.b	d0,d2
-	bra.w	_LAB_21648
-_LAB_21646:
-	moveq	#0,d2
-_LAB_21648:
-	bra.w	_LAB_21666
-_LAB_2164a:
-	cmpi.w	#$18,56(a2)
-	bls.w	_LAB_21666
-	cmpi.b	#$32,d2
-	bls.w	_LAB_21664
-	moveq	#0,d0
-	move.b	d2,d0
-	subi.w	#$32,d0
-	move.b	d0,d2
-	bra.w	_LAB_21666
-_LAB_21664:
-	moveq	#0,d2
-_LAB_21666:
-	move.w	#$64,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	move.b	d0,d3
-	movea.l	42(a2),a3
-	cmp.b	d2,d3
-	addq.w	#4,sp
-	bhi.w	_LAB_21696
-	tst.b	53(a2)
-	beq.w	_LAB_2168c
-	move.l	a2,-(sp)
-	jsr	_ALV_703e4(a4)                     ; far call -> _ToggleReadyItem
-	addq.w	#4,sp
-_LAB_2168c:
-	move.l	a2,-(sp)
-	move.l	d4,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
-	addq.w	#8,sp
-_LAB_21696:
-	movea.l	a3,a2
-	bra.w	_LAB_21628
-_LAB_2169a:
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _RobItems [$21616-$216a0] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _EclSkipCommand   [$216a0]

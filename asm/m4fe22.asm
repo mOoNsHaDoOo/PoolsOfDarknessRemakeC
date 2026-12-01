@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_DrawRLEImage
-	xdef	_DrawImageClipped
 	xdef	_LAB_5091e
 	xref	_TextHuffmanTable
 	xref	_ImageHeader
@@ -15,6 +14,7 @@
 	xref	_InvertImageMask
 	xref	_DrawImageBits
 	xref	_FUN_500c2
+	xref	_DrawImageClipped
 	xref	_DrawPicture
 	xref	_DrawResourcePicture
 	xref	_DrawPictureById
@@ -22,20 +22,12 @@
 	xref	_ImageScreenRect
 	xref	_SetPointerFromImage
 	xref	_LoadResourcePalette
-	xref	_UnpackRleClipped
 	xref	_ChunkyToPlanar4
-	xref	_ALV_709d8
 	xref	_ALV_709de
 	xref	_ALV_709e4
 	xref	_ALV_709ea
 	xref	_ALV_709f6
 	xref	_ALV_70a1a
-	xref	_ALV_70a86
-	xref	_DAT_752aa
-	xref	_ClipBottom
-	xref	_ClipTop
-	xref	_ClipRight
-	xref	_ClipLeft
 
 	section	text,code
 
@@ -183,282 +175,7 @@ _LAB_50246:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _DrawImageClipped   [$5024e]
-; called from: _DrawImageClipped, _DrawPicture
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) byte
-;----------------------------------------------------------------------
-_DrawImageClipped:
-	link.w	a5,#$fff4
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d2
-	move.w	14(a5),d4
-	move.w	16(a5),d5
-	move.w	18(a5),d6
-	cmp.w	_ClipBottom(a4),d5
-	bge.w	_LAB_50290
-	move.w	d5,d0
-	add.w	d2,d0
-	cmp.w	_ClipTop(a4),d0
-	ble.w	_LAB_50290
-	cmp.w	_ClipRight(a4),d6
-	bge.w	_LAB_50290
-	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
-	move.w	d4,d1
-	asl.w	d0,d1
-	add.w	d6,d1
-	cmp.w	_ClipLeft(a4),d1
-	bgt.w	_LAB_50298
-_LAB_50290:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_50298:
-	move.b	21(a5),d0
-	andi.b	#$f0,d0
-	beq.w	_LAB_502c2
-	moveq	#0,d0
-	move.b	21(a5),d0
-	andi.w	#$f0,d0
-	cmpi.w	#$e0,d0
-	bne.w	_LAB_502ba
-	move.w	#5,-8(a5)
-	bra.w	_LAB_502c0
-_LAB_502ba:
-	move.w	#1,-8(a5)
-_LAB_502c0:
-	bra.w	_LAB_502c8
-_LAB_502c2:
-	move.w	#4,-8(a5)
-_LAB_502c8:
-	andi.b	#$f,21(a5)
-	cmpi.b	#$a,21(a5)
-	bne.w	_LAB_50362
-	move.w	_DAT_752aa(a4),d3
-	move.w	-8(a5),d0
-	bra.w	_LAB_50310
-_LAB_502e2:
-	move.w	d4,d0
-	add.w	d0,d0
-	move.w	d2,d1
-	sub.w	d3,d1
-	muls.w	d1,d0
-	move.w	d0,-10(a5)
-	move.w	#$80,-6(a5)
-	bra.w	_LAB_50318
-_LAB_502f8:
-	clr.w	-6(a5)
-	move.w	d2,d0
-	sub.w	d3,d0
-	muls.w	d4,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#2,d0
-	add.l	d1,d0
-	move.w	d0,-10(a5)
-	bra.w	_LAB_50318
-_LAB_50310:
-	subq.w	#1,d0
-	beq.w	_LAB_502e2
-	subq.w	#3,d0
-	beq.w	_LAB_502f8
-_LAB_50318:
-	cmp.w	d3,d2
-	ble.w	_LAB_5033a
-	move.w	-6(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	move.w	d4,-(sp)
-	move.w	d2,d0
-	sub.w	d3,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_DrawImageClipped(pc)
-	lea	14(sp),sp
-_LAB_5033a:
-	move.w	-6(a5),-(sp)
-	move.w	d6,-(sp)
-	move.w	d5,d0
-	add.w	d2,d0
-	sub.w	d3,d0
-	move.w	d0,-(sp)
-	move.w	d4,-(sp)
-	move.w	d3,-(sp)
-	moveq	#0,d0
-	move.w	-10(a5),d0
-	add.l	a2,d0
-	move.l	d0,-(sp)
-	jsr	_DrawImageClipped(pc)
-	lea	14(sp),sp
-	bra.w	_LAB_50290
-_LAB_50362:
-	move.w	d2,d0
-	muls.w	d4,d0
-	move.w	d0,-10(a5)
-	cmp.w	_ClipTop(a4),d5
-	bge.w	_LAB_50378
-	move.w	_ClipTop(a4),d3
-	sub.w	d5,d3
-	bra.w	_LAB_5037a
-_LAB_50378:
-	moveq	#0,d3
-_LAB_5037a:
-	move.w	d5,d0
-	add.w	d2,d0
-	cmp.w	_ClipBottom(a4),d0
-	ble.w	_LAB_5039a
-	move.w	_ClipBottom(a4),d0
-	sub.w	d5,d0
-	move.w	d2,d1
-	sub.w	d0,d1
-	move.w	d1,-2(a5)
-	move.w	_ClipBottom(a4),d2
-	sub.w	d5,d2
-	bra.w	_LAB_5039e
-_LAB_5039a:
-	clr.w	-2(a5)
-_LAB_5039e:
-	cmp.w	_ClipLeft(a4),d6
-	bge.w	_LAB_503b4
-	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
-	move.w	_ClipLeft(a4),d1
-	sub.w	d6,d1
-	move.w	d1,d7
-	asr.w	d0,d7
-	bra.w	_LAB_503b6
-_LAB_503b4:
-	moveq	#0,d7
-_LAB_503b6:
-	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
-	move.w	d4,d1
-	asl.w	d0,d1
-	add.w	d6,d1
-	cmp.w	_ClipRight(a4),d1
-	ble.w	_LAB_503e4
-	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
-	move.w	d4,d1
-	asl.w	d0,d1
-	add.w	d6,d1
-	sub.w	_ClipRight(a4),d1
-	move.w	d1,-(sp)
-	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
-	move.w	(sp)+,d1
-	asr.w	d0,d1
-	move.w	d1,-4(a5)
-	bra.w	_LAB_503e8
-_LAB_503e4:
-	clr.w	-4(a5)
-_LAB_503e8:
-	add.w	d3,d5
-	move.w	_ClipLeft(a4),-(sp)
-	move.w	d6,-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
-	move.w	d0,d6
-	sub.w	d3,d2
-	cmpi.b	#3,21(a5)
-	addq.w	#4,sp
-	bne.w	_LAB_5046c
-	pea	-10(a5)
-	pea	-12(a5)
-	move.l	a2,-(sp)
-	jsr	_ReadImageSize
-	movea.l	d0,a3
-	moveq	#0,d0
-	move.w	-12(a5),d0
-	movea.l	d0,a2
-	adda.l	a3,a2
-	clr.w	-6(a5)
-	lea	12(sp),sp
-	bra.w	_LAB_5045e
-_LAB_50426:
-	move.w	-6(a5),-(sp)
-	jsr	_ALV_709e4(a4)                     ; far call -> _SelectPlane
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	jsr	_ALV_709ea(a4)                     ; far call -> _SetDrawPos
-	move.l	a2,-(sp)
-	move.l	a3,-(sp)
-	move.w	d4,d0
-	sub.w	d7,d0
-	sub.w	-4(a5),d0
-	move.w	d0,-(sp)
-	move.w	d7,-(sp)
-	move.w	d2,-(sp)
-	move.w	d3,-(sp)
-	jsr	_UnpackRleClipped
-	moveq	#0,d0
-	move.w	-10(a5),d0
-	adda.l	d0,a2
-	lea	22(sp),sp
-	addq.w	#1,-6(a5)
-_LAB_5045e:
-	move.w	-6(a5),d0
-	cmp.w	-8(a5),d0
-	blt.w	_LAB_50426
-	bra.w	_LAB_50290
-_LAB_5046c:
-	cmpi.b	#2,21(a5)
-	bne.w	_LAB_50496
-	move.l	a2,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	d7,-(sp)
-	move.w	d3,-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	d4,-(sp)
-	move.w	d2,-(sp)
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	jsr	_DrawRLEImage(pc)
-	lea	20(sp),sp
-	bra.w	_LAB_50290
-_LAB_50496:
-	cmpi.b	#7,21(a5)
-	bne.w	_LAB_504c4
-	move.l	a2,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	d7,-(sp)
-	move.w	d3,-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	d4,-(sp)
-	move.w	d2,-(sp)
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	jsr	_FUN_500c2
-	lea	22(sp),sp
-	bra.w	_LAB_50290
-_LAB_504c4:
-	move.w	d3,d0
-	muls.w	d4,d0
-	add.w	d7,d0
-	ext.l	d0
-	adda.l	d0,a2
-	add.w	d7,-4(a5)
-	sub.w	-4(a5),d4
-	tst.w	d2
-	ble.w	_LAB_504de
-	tst.w	d4
-	bgt.w	_LAB_504e2
-_LAB_504de:
-	bra.w	_LAB_50290
-_LAB_504e2:
-	moveq	#0,d0
-	move.b	21(a5),d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	d4,-(sp)
-	move.w	d2,-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	move.l	a2,-(sp)
-	jsr	_DrawImageBits
-	lea	20(sp),sp
-	bra.w	_LAB_50290
+; _DrawImageClipped [$5024e-$5050c] is implemented in C (src/)
 
 ; _DrawPicture [$5050c-$505e6] is implemented in C (src/)
 

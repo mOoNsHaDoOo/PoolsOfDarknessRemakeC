@@ -8,13 +8,13 @@
 	xdef	_AbsByte
 	xdef	_MinUnsignedWord
 	xdef	_LAB_3d0cc
-	xdef	_StrLength
 	xdef	_LAB_3d3be
 	xdef	_LAB_3d3dd
 	xref	_EraseOverlandParty
 	xref	_UpcaseChar
 	xref	_IntToText
 	xref	_SubString
+	xref	_StrLength
 	xref	_FindStringNoCase
 	xref	_ParseTrailingNumberU
 	xref	_ParseTrailingNumber
@@ -23,7 +23,6 @@
 	xref	_PoolAlloc
 	xref	_ALV_70348
 	xref	_ALV_70906
-	xref	_ALV_70bee
 	xref	_GameVars
 
 	section	text,code
@@ -122,16 +121,7 @@ _LAB_3d0cc:
 
 ; _SubString [$3d0d0-$3d10a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StrLength   [$3d10a]
-; called from: $7058a, _AskLoseScrollSpells, _BuildMenuHotkeys, _CastSpellMessage, _ChooseCoinType, _ChooseSpell, _DecodeJournalWord, _DropItemToVault ...
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_StrLength:
-	move.l	4(sp),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	rts
+; _StrLength [$3d10a-$3d116] is implemented in C (src/)
 
 ; _FindStringNoCase [$3d116-$3d146] is implemented in C (src/)
 

@@ -22,13 +22,11 @@
 	xdef	_ALV_70096
 	xdef	_ALV_700a8
 	xdef	_ALV_700ae
-	xdef	_ALV_700f0
 	xdef	_ALV_700f6
 	xdef	_ALV_700fc
 	xdef	_ALV_70102
 	xdef	_ALV_70108
 	xdef	_ALV_7010e
-	xdef	_ALV_7011a
 	xdef	_ALV_70120
 	xdef	_ALV_70126
 	xdef	_ALV_7012c

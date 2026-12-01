@@ -5,12 +5,10 @@
 	include	"pod.i"
 
 	xdef	_GetAmmunition
-	xdef	_BandageDying
-	xref	_PlayerMessage
 	xref	_HasRangedWeapon
 	xref	_IsThrowingWeaponReadied
 	xref	_MakeItem
-	xref	_PartyList
+	xref	_BandageDying
 	xref	_ItemTypes
 
 	section	text,code
@@ -78,48 +76,7 @@ _LAB_2b1a0:
 
 ; _MakeItem [$2b1aa-$2b278] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _BandageDying   [$2b278]
-; called from: $702b4, _BuildCombatMenu, _EndCombatRound, _MonsterTurn, _PlayerCombatTurn
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_BandageDying:
-	movem.l	d2-d4/a2,-(sp)
-	move.b	21(sp),d2
-	moveq	#0,d3
-	movea.l	_PartyList(a4),a2
-_LAB_2b286:
-	move.l	a2,d0
-	beq.w	_LAB_2b2d2
-	movea.l	64(a2),a0
-	tst.b	21(a0)
-	bne.w	_LAB_2b2ce
-	tst.b	95(a2)
-	bne.w	_LAB_2b2ce
-	cmpi.b	#5,94(a2)
-	bne.w	_LAB_2b2ce
-	moveq	#1,d3
-	tst.b	d2
-	beq.w	_LAB_2b2ce
-	move.b	#4,94(a2)
-	movea.l	64(a2),a0
-	clr.b	16(a0)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_2b2de(pc)
-	move.l	a2,-(sp)
-	jsr	_PlayerMessage
-	moveq	#0,d2
-	lea	12(sp),sp
-_LAB_2b2ce:
-	movea.l	(a2),a2
-	bra.w	_LAB_2b286
-_LAB_2b2d2:
-	move.b	d3,d4
-	move.b	d4,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d4/a2
-	rts
+; _BandageDying [$2b278-$2b2de] is implemented in C (src/)
 _LAB_2b2de:
 	dc.b	'is bandaged',0
 
