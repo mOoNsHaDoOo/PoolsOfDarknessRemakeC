@@ -4,23 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_SoundStopAll
-	xdef	_SoundTone
 	xdef	_StartAudioIO
 	xref	_InitSound
 	xref	_CloseAudio
 	xref	_CloseSound
 	xref	_MusicHookNop
+	xref	_SoundStopAll
 	xref	_SetSoundEnabled
 	xref	_SoundEnabled
 	xref	_SetVoiceInstrument
+	xref	_SoundTone
 	xref	_SoundNote
 	xref	_ErrorBuzz
 	xref	_DoBeginIO
-	xref	_SoundOn
-	xref	_ToneWaveLong
-	xref	_ToneWaveMid
-	xref	_ToneWaveform
 
 	section	text,code
 
@@ -32,26 +28,7 @@
 
 ; _MusicHookNop [$5726c-$5726e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SoundStopAll   [$5726e]
-; called from: $70b06, _CloseAudio, _ErrorBuzz, _MusicTick, _PlayModuleSong, _PlaySound, _SetMusicEnabled, _SetSoundEnabled ...
-; stack parameters: none
-;----------------------------------------------------------------------
-_SoundStopAll:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-_LAB_57274:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	clr.w	8(a0,d0.l)
-	addq.w	#1,d2
-	cmpi.w	#4,d2
-	blt.w	_LAB_57274
-	move.w	#$f,($dff096).l
-	movem.l	(sp)+,d2
-	rts
+; _SoundStopAll [$5726e-$5729a] is implemented in C (src/)
 
 ; _SetSoundEnabled [$5729a-$572a6] is implemented in C (src/)
 
@@ -59,118 +36,7 @@ _LAB_57274:
 
 ; _SetVoiceInstrument [$572ae-$572d0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SoundTone   [$572d0]
-; called from: $70b1e, _Beep, _ErrorBuzz, _SoundNote
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_SoundTone:
-	movem.l	d2-d4,-(sp)
-	move.w	16(sp),d2
-	move.w	18(sp),d3
-	move.w	20(sp),d4
-	tst.b	_SoundOn(a4)
-	beq.w	_LAB_5740a
-	tst.w	d2
-	blt.w	_LAB_5740a
-	cmpi.w	#3,d2
-	bgt.w	_LAB_5740a
-	tst.w	d3
-	beq.w	_LAB_572fe
-	tst.w	d4
-	bne.w	_LAB_5731c
-_LAB_572fe:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	clr.w	8(a0,d0.l)
-	moveq	#1,d0
-	asl.w	d2,d0
-	move.w	d0,($dff096).l
-	bra.w	_LAB_5740a
-_LAB_5731c:
-	cmpi.w	#$177,d3
-	bcc.w	_LAB_5735a
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.l	_ToneWaveform(a4),0(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.w	#9,4(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.w	d3,6(a0,d0.l)
-	bra.w	_LAB_573e6
-_LAB_5735a:
-	cmpi.w	#$2ee,d3
-	bcc.w	_LAB_573a4
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.l	_ToneWaveMid(a4),0(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.w	#$1b,4(a0,d0.l)
-	move.w	d3,d0
-	addq.w	#1,d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	divu.w	#3,d0
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#4,d1
-	movea.l	#$dff0a0,a0
-	move.w	d0,6(a0,d1.l)
-	bra.w	_LAB_573e6
-_LAB_573a4:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.l	_ToneWaveLong(a4),0(a0,d0.l)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#4,d0
-	movea.l	#$dff0a0,a0
-	move.w	#$36,4(a0,d0.l)
-	move.w	d3,d0
-	addq.w	#3,d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	divu.w	#6,d0
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#4,d1
-	movea.l	#$dff0a0,a0
-	move.w	d0,6(a0,d1.l)
-_LAB_573e6:
-	move.w	d4,d0
-	asr.w	#3,d0
-	addq.w	#3,d0
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#4,d1
-	movea.l	#$dff0a0,a0
-	move.w	d0,8(a0,d1.l)
-	moveq	#1,d0
-	asl.w	d2,d0
-	bset	#$f,d0
-	move.w	d0,($dff096).l
-_LAB_5740a:
-	movem.l	(sp)+,d2-d4
-	rts
+; _SoundTone [$572d0-$57410] is implemented in C (src/)
 
 ; _SoundNote [$57410-$57486] is implemented in C (src/)
 

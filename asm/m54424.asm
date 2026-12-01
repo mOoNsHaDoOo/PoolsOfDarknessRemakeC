@@ -4,22 +4,21 @@
 
 	include	"pod.i"
 
-	xdef	_BlitStart
-	xdef	_BlitPatternRows
-	xdef	_BlitTestOverlap
 	xdef	_InitMusicTimer
 	xref	_CallMusicHook
-	xref	_DrawPosAddr
 	xref	_GetTicks
 	xref	_CloseTimer
 	xref	_GetMusicTicks
 	xref	_GetAudioTimeBase
 	xref	_TimerSeed
+	xref	_BlitStart
 	xref	_BlitCopy
 	xref	_BlitMasked
 	xref	_BlitMaskedShifted
 	xref	_FillPlaneWords
 	xref	_MaskPlaneWords
+	xref	_BlitPatternRows
+	xref	_BlitTestOverlap
 	xref	_BlitShifted
 	xref	_BlitMaskedPlanes
 	xref	_CallSavingA4
@@ -32,28 +31,11 @@
 	xref	_FreeMem
 	xref	_OpenDevice
 	xref	_SetTaskPri
-	xref	_DisownBlitter
-	xref	_OwnBlitter
-	xref	_WaitBlit
 	xref	_MusicTaskAlive
 	xref	_MusicTaskRun
 	xref	_MusicTimerRequest
 	xref	_MusicTask
 	xref	_TimerBaseSeconds
-	xref	_DAT_77f3c
-	xref	_DrawAddress
-	xref	_BlitCon0
-	xref	_BlitCon1
-	xref	_BlitFirstMask
-	xref	_BlitLastMask
-	xref	_BlitCPtr
-	xref	_BlitAPtr
-	xref	_BlitDPtr
-	xref	_BlitCMod
-	xref	_BlitAMod
-	xref	_BlitDMod
-	xref	_BlitAData
-	xref	_BlitSize
 
 	section	text,code
 
@@ -67,44 +49,7 @@
 
 ; _TimerSeed [$544da-$544e8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _BlitStart   [$544e8]
-; called from: _BlitCopy, _BlitMasked, _BlitMaskedPlanes, _BlitMaskedShifted, _BlitPatternRows, _BlitShifted, _BlitTestOverlap, _FillPlaneWords ...
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_BlitStart:
-	movem.l	d2/a2-a3,-(sp)
-	jsr	_OwnBlitter
-	lea	_BlitCon0(a4),a0
-	movea.l	a0,a3
-	movea.l	#$dff040,a2
-_LAB_544fe:
-	jsr	_WaitBlit
-	btst	#6,($dff002).l
-	bne.w	_LAB_544fe
-	move.l	(a3)+,(a2)+
-	move.l	(a3)+,(a2)+
-	move.l	(a3)+,(a2)+
-	move.l	(a3)+,(a2)+
-	move.l	(a3)+,(a2)+
-	move.l	(a3)+,(a2)+
-	lea	8(a2),a2
-	move.l	(a3)+,(a2)+
-	move.l	(a3)+,(a2)+
-	lea	8(a2),a2
-	move.l	(a3)+,(a2)+
-	move.l	a3,d2
-	movea.l	d2,a0
-	addq.l	#2,d2
-	move.w	(a0),(a2)
-	movea.l	d2,a0
-	move.w	(a0),($dff058).l
-	tst.b	17(sp)
-	bne.w	_LAB_54544
-	jsr	_DisownBlitter
-_LAB_54544:
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _BlitStart [$544e8-$5454a] is implemented in C (src/)
 
 ; _BlitCopy [$5454a-$545ae] is implemented in C (src/)
 
@@ -116,170 +61,9 @@ _LAB_54544:
 
 ; _MaskPlaneWords [$54740-$547e6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _BlitPatternRows   [$547e6]
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) word
-;----------------------------------------------------------------------
-_BlitPatternRows:
-	movem.l	d2-d5/a2,-(sp)
-	move.w	24(sp),d4
-	move.w	26(sp),d5
-	movea.l	28(sp),a2
-	move.w	32(sp),d2
-	move.w	#$1f0,_BlitCon0(a4)
-	clr.w	_BlitCon1(a4)
-	move.w	#$ffff,_BlitLastMask(a4)
-	move.w	#$ffff,_BlitFirstMask(a4)
-	jsr	_DrawPosAddr
-	move.l	d0,_BlitDPtr(a4)
-	tst.b	_DAT_77f3c(a4)
-	beq.w	_LAB_54824
-	moveq	#$28,d0
-	bra.w	_LAB_54826
-_LAB_54824:
-	moveq	#$50,d0
-_LAB_54826:
-	sub.w	d5,d0
-	move.w	d0,_BlitDMod(a4)
-	move.w	d2,d0
-	andi.w	#$f,d0
-	ext.l	d0
-	add.l	d0,d0
-	move.w	0(a2,d0.l),_BlitAData(a4)
-	move.w	d5,d0
-	asr.w	#1,d0
-	addi.w	#$40,d0
-	move.w	d0,_BlitSize(a4)
-	move.w	d0,d3
-	move.w	#1,-(sp)
-	jsr	_BlitStart(pc)
-	addq.w	#2,sp
-_LAB_54854:
-	subq.w	#1,d4
-	ble.w	_LAB_54884
-	addq.w	#1,d2
-_LAB_5485a:
-	jsr	_WaitBlit
-	btst	#6,($dff002).l
-	bne.w	_LAB_5485a
-	move.w	d2,d0
-	andi.w	#$f,d0
-	ext.l	d0
-	add.l	d0,d0
-	move.w	0(a2,d0.l),($dff074).l
-	move.w	d3,($dff058).l
-	bra.w	_LAB_54854
-_LAB_54884:
-	jsr	_DisownBlitter
-	movem.l	(sp)+,d2-d5/a2
-	rts
+; _BlitPatternRows [$547e6-$54890] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _BlitTestOverlap   [$54890]
-; called from: _BlitTestOverlap
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) word, 18(sp) word
-;----------------------------------------------------------------------
-_BlitTestOverlap:
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	36(sp),a2
-	move.w	40(sp),d7
-	move.w	42(sp),d2
-	movea.w	44(sp),a3
-	move.w	48(sp),d6
-	move.w	50(sp),d3
-	andi.w	#$f,d3
-	move.w	46(sp),_BlitFirstMask(a4)
-	move.w	d6,_BlitLastMask(a4)
-	move.w	d3,d0
-	moveq	#$c,d1
-	asl.w	d1,d0
-	move.w	d0,_BlitCon1(a4)
-	move.w	_BlitCon1(a4),d0
-	addi.w	#$aa0,d0
-	move.w	d0,_BlitCon0(a4)
-	move.l	a2,_BlitAPtr(a4)
-	jsr	_DrawPosAddr
-	move.l	d0,_BlitCPtr(a4)
-	move.w	a3,_BlitAMod(a4)
-	tst.b	_DAT_77f3c(a4)
-	beq.w	_LAB_548ec
-	moveq	#$28,d0
-	bra.w	_LAB_548ee
-_LAB_548ec:
-	moveq	#$50,d0
-_LAB_548ee:
-	sub.w	d2,d0
-	move.w	d0,_BlitCMod(a4)
-	move.w	d7,d0
-	asl.w	#6,d0
-	move.w	d2,d1
-	asr.w	#1,d1
-	add.w	d1,d0
-	move.w	d0,_BlitSize(a4)
-	tst.w	d3
-	beq.w	_LAB_5491e
-	clr.w	_BlitLastMask(a4)
-	cmpi.w	#$ffff,d6
-	bne.w	_LAB_5491e
-	subq.w	#2,_BlitAMod(a4)
-	subq.w	#2,_BlitCMod(a4)
-	addq.w	#1,_BlitSize(a4)
-	moveq	#0,d3
-_LAB_5491e:
-	move.w	#1,-(sp)
-	jsr	_BlitStart(pc)
-	addq.w	#2,sp
-_LAB_54928:
-	jsr	_WaitBlit
-	move.w	($dff002).l,d4
-	btst	#$e,d4
-	bne.w	_LAB_54928
-	btst	#$d,d4
-	beq.w	_LAB_54944
-	moveq	#0,d0
-	bra.w	_LAB_54946
-_LAB_54944:
-	moveq	#1,d0
-_LAB_54946:
-	move.b	d0,d5
-	jsr	_DisownBlitter
-	tst.b	d5
-	bne.w	_LAB_5499e
-	tst.w	d3
-	beq.w	_LAB_5499e
-	move.w	d2,d0
-	subq.w	#2,d0
-	ext.l	d0
-	add.l	d0,_DrawAddress(a4)
-	move.w	d3,-(sp)
-	move.w	#$ffff,-(sp)
-	move.w	d6,-(sp)
-	move.w	a3,d0
-	add.w	d2,d0
-	subq.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	#2,-(sp)
-	move.w	d7,-(sp)
-	move.w	d2,d0
-	asr.w	#1,d0
-	ext.l	d0
-	add.l	d0,d0
-	add.l	a2,d0
-	addi.l	#$fffffffe,d0
-	move.l	d0,-(sp)
-	jsr	_BlitTestOverlap(pc)
-	move.b	d0,d5
-	move.w	d2,d0
-	subq.w	#2,d0
-	ext.l	d0
-	neg.l	d0
-	add.l	d0,_DrawAddress(a4)
-	lea	16(sp),sp
-_LAB_5499e:
-	move.b	d5,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d7/a2-a3
-	rts
+; _BlitTestOverlap [$54890-$549a8] is implemented in C (src/)
 
 ; _BlitShifted [$549a8-$54a9a] is implemented in C (src/)
 

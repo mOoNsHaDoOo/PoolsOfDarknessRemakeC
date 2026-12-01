@@ -223,7 +223,6 @@
 0x2403c BlessEffect
 0x2404c CurseEffect
 0x24072 SnakesEffect
-0x240e0 DispellingEvilEffect
 0x240fc ImmuneElectricityEffect
 0x2410e EffectToHitPlus1Flag2Bit2
 0x24148 ProtFromEvilEffect
@@ -1078,11 +1077,14 @@
 0x54492 GetMusicTicks
 0x544d4 GetAudioTimeBase
 0x544da TimerSeed
+0x544e8 BlitStart
 0x5454a BlitCopy
 0x545ae BlitMasked
 0x54626 BlitMaskedShifted
 0x546b2 FillPlaneWords
 0x54740 MaskPlaneWords
+0x547e6 BlitPatternRows
+0x54890 BlitTestOverlap
 0x549a8 BlitShifted
 0x54a9a BlitMaskedPlanes
 0x54cd2 StartMusicTask
@@ -1181,9 +1183,11 @@
 0x571ca CloseAudio
 0x571da CloseSound
 0x5726c MusicHookNop
+0x5726e SoundStopAll
 0x5729a SetSoundEnabled
 0x572a6 SoundEnabled
 0x572ae SetVoiceInstrument
+0x572d0 SoundTone
 0x57410 SoundNote
 0x574ba ErrorBuzz
 0x574f8 AllocSampleBuffer

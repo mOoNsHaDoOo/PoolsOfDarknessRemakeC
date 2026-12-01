@@ -518,6 +518,21 @@ def test(addr, ncases=24):
                 for q in g['codeptrs']:          # relocated code pointers differ legitimately
                     if s0 <= q < e0:
                         x[q - s0:q - s0 + 4] = y[q - s0:q - s0 + 4] = b'\0\0\0\0'
+                # a code pointer stored by the function: A stores an address
+                # of the original code, B one of its own; equal when both
+                # name the same function
+                i = 0
+                while x != y:
+                    i = next(k for k in range(i, len(x)) if x[k] != y[k])
+                    for st in range(max(0, i - 3) & ~1, i + 1, 2):
+                        va = int.from_bytes(x[st:st + 4], 'big')
+                        vb = int.from_bytes(y[st:st + 4], 'big')
+                        na, nb = ra.entries.get(va), rb.entries.get(vb)
+                        if st + 4 <= len(x) and na is not None and na == nb:
+                            x[st:st + 4] = y[st:st + 4] = b'\0\0\0\0'
+                            break
+                    else:
+                        break
                 if x != y:
                     i = next(i for i in range(len(x)) if x[i] != y[i])
                     md = (s0 + i, bytes(x[i:i + 8]).hex(), bytes(y[i:i + 8]).hex())

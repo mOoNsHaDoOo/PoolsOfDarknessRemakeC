@@ -206,3 +206,18 @@ il vecchio criterio.
 * **Salti fuori dal codice.** Un salto sotto `$600000` (dove il test non
   carica codice), esclusa l'area DATA con i thunk ALV, chiude la parte
   confrontabile come un errore di accesso.
+
+## Registri custom, puntatori a funzione nelle tabelle
+
+* **Registri custom (`$DFFxxx`).** La dimensione di ogni accesso viene
+  dalle istruzioni della funzione che indirizzano il registro in modo
+  assoluto (Capstone dà il suffisso `.b`/`.w`/`.l`): `btst.b #6,$dff002`
+  diventa `(*(volatile UBYTE *)0xdff002) & 0x40`. `&DAT_dffxxx` è solo
+  l'indirizzo. `BlitStart`, che carica tutti i registri del blitter
+  attraverso un registro indirizzo con scritture a 32 bit, è scritta a mano
+  (`src/blit_start.c`). Sono entrate `BlitStart`, `BlitPatternRows`,
+  `BlitTestOverlap`, `SoundStopAll`, `SoundTone`.
+* **Puntatori a funzione scritti in memoria.** Quando la funzione riempie
+  una tabella di handler, l'originale scrive indirizzi del proprio codice e
+  la versione C i suoi: il test li considera uguali quando indicano la
+  stessa funzione.

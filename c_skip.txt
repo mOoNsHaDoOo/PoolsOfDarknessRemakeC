@@ -71,11 +71,6 @@
 0x36598
 0x428b6
 0x4ca76
-0x544e8
-0x547e6
-0x54890
-0x5726e
-0x572d0
 0x113f4   # difftest: case 12: events differ at #15: A=('call', 'FUN_28e32', (b'\x
 0x11b8a   # difftest: case 2: d0 A=0 B=6 (ret size 2)
 0x11f2e   # difftest: case 8: fault/events differ: A=[('call', 'FUN_117f4', (b'\x0
@@ -216,3 +211,26 @@
 0x5afaa   # difftest: 5afaa nosym 
 0x5afbc   # difftest: 5afbc nosym 
 0x5b0f6   # difftest: 5b0f6 nosym 
+0x240e0   # difftest: case 16: memory differs at $76952 A=0000000000000002 B=f9000
+0x5aa38   # difftest: case 1: memory differs at $2682d2 A=5340003d3480003c B=fffff
+0x5aa88   # difftest: case 0: memory differs at $2d6b48 A=0023364000000001 B=fffff
+0x5ad56   # difftest: 5ad56 nosym 
+0x5ad68   # difftest: 5ad68 nosym 
+0x5ad7a   # difftest: 5ad7a nosym 
+0x5ad8c   # difftest: 5ad8c nosym 
+0x5ada4   # difftest: 5ada4 nosym 
+0x5adec   # difftest: 5adec nosym 
+0x5ae04   # difftest: 5ae04 nosym 
+0x5ae12   # difftest: 5ae12 nosym 
+0x5ae3c   # difftest: 5ae3c nosym 
+0x5ae66   # difftest: 5ae66 nosym 
+0x5ae7e   # difftest: 5ae7e nosym 
+0x5ae90   # difftest: 5ae90 nosym 
+0x5af04   # difftest: 5af04 nosym 
+0x5af70   # difftest: 5af70 nosym 
+0x5af82   # difftest: 5af82 nosym 
+0x5afaa   # difftest: 5afaa nosym 
+0x5afbc   # difftest: 5afbc nosym 
+0x5afce   # difftest: 5afce nosym 
+0x5aff4   # difftest: 5aff4 nosym 
+0x5b07c   # difftest: 5b07c nosym 
