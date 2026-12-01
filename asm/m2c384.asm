@@ -4,79 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_CreateEmptyPicture
-	xref	_FreePicture
-	xref	_ALV_7097e
-	xref	_ALV_70984
-	xref	_PictureSlots
+	xdef	_LAB_2c412
+	xref	_CreateEmptyPicture
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _CreateEmptyPicture   [$2c384]
-; called from: _InitGame
-; stack parameters: 4(sp) ptr, 8(sp) word
-;----------------------------------------------------------------------
-_CreateEmptyPicture:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.w	20(sp),d3
-	tst.l	(a2)
-	beq.w	_LAB_2c39c
-	move.l	a2,-(sp)
-	jsr	_FreePicture
-	addq.w	#4,sp
-_LAB_2c39c:
-	moveq	#0,d2
-	bra.w	_LAB_2c3a2
-_LAB_2c3a0:
-	addq.w	#1,d2
-_LAB_2c3a2:
-	cmpi.w	#$10,d2
-	bge.w	_LAB_2c3be
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_PictureSlots(a4),a0
-	tst.w	0(a0,d0.l)
-	bge.w	_LAB_2c3a0
-_LAB_2c3be:
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_PictureSlots(a4),a0
-	add.l	a0,d0
-	move.l	d0,(a2)
-	addq.w	#2,d2
-	movea.l	(a2),a0
-	move.w	d2,(a0)
-	movea.l	(a2),a0
-	move.w	#$ffff,2(a0)
-	pea	($54494c45).l
-	move.w	d2,-(sp)
-	pea	_LAB_2c412(pc)
-	jsr	_ALV_7097e(a4)                     ; far call -> _CreateEmptyGlib
-	lea	10(sp),sp
-_LAB_2c3f4:
-	move.w	d3,d0
-	addi.w	#$ffff,d3
-	tst.w	d0
-	bls.w	_LAB_2c40c
-	clr.l	-(sp)
-	clr.w	-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70984(a4)                     ; far call -> _GlibInsertItem
-	addq.w	#8,sp
-	bra.w	_LAB_2c3f4
-_LAB_2c40c:
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _CreateEmptyPicture [$2c384-$2c412] is implemented in C (src/)
 _LAB_2c412:
 	dc.b	'activ',0
 

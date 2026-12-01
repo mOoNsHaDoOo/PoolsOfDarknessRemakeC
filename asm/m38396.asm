@@ -7,12 +7,9 @@
 	xdef	_AddMenuWordGadgets
 	xdef	_LAB_38790
 	xdef	_LAB_38792
-	xdef	_PartyListClickChosen
 	xdef	_AddPartyListGadget
 	xdef	_LAB_38ce6
 	xdef	_LAB_38ce7
-	xref	_SetChosenPlayer
-	xref	_GetChosenPlayer
 	xref	_WaitPressReturn
 	xref	_PressReturnMenu
 	xref	_MenuAlloc
@@ -23,28 +20,24 @@
 	xref	_AddMenuBarGadgets
 	xref	_TargetMapClickHandler
 	xref	_PartyListClickCurrent
+	xref	_PartyListClickChosen
 	xref	_InvalidateMenuBar
 	xref	_PrepareMenuBar
 	xref	_SetMenuWordCount
 	xref	_MenuWordCount
 	xref	_BuildMenuHotkeys
-	xref	_ALV_701c2
 	xref	_ALV_70a56
 	xref	_ALV_70a5c
 	xref	_ALV_70b4c
 	xref	_ALV_70b6a
-	xref	_ALV_70bbe
 	xref	_ALV_70bee
 	xref	_MenuMode
-	xref	_PartyListReclick
 	xref	_DAT_72364
 	xref	_DAT_74f2a
 	xref	_DAT_74f2c
 	xref	_DAT_74f85
 	xref	_MenuWordCountVar
 	xref	_PartyList
-	xref	_PartyListX
-	xref	_PartyListY
 	xref	_PartyListCount
 
 	section	text,code
@@ -165,84 +158,7 @@ _LAB_38792:
 
 ; _PartyListClickCurrent [$387da-$388ac] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PartyListClickChosen   [$388ac]
-; called from: _AddPartyListGadget
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_PartyListClickChosen:
-	link.w	a5,#$fffc
-	movem.l	d2-d4/a2,-(sp)
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	12(a5),-(sp)
-	move.w	10(a5),-(sp)
-	move.w	_PartyListY(a4),-(sp)
-	move.w	_PartyListX(a4),-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	move.w	-2(a5),d4
-	ext.l	d4
-	divs.w	#4,d4
-	moveq	#0,d2
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d3
-	lea	16(sp),sp
-_LAB_388e6:
-	cmpi.b	#1,d3
-	beq.w	_LAB_388fe
-	jsr	_GetChosenPlayer
-	cmp.l	a2,d0
-	bne.w	_LAB_388f8
-	moveq	#1,d3
-	bra.w	_LAB_388fc
-_LAB_388f8:
-	movea.l	(a2),a2
-	addq.w	#1,d2
-_LAB_388fc:
-	bra.w	_LAB_388e6
-_LAB_388fe:
-	cmp.w	d4,d2
-	bne.w	_LAB_38926
-	cmpi.w	#$d,_MenuMode(a4)
-	beq.w	_LAB_38912
-	cmpi.w	#7,_MenuMode(a4)
-	bne.w	_LAB_38926
-_LAB_38912:
-	move.w	#$14,-(sp)
-	move.w	8(a5),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	move.b	#1,_PartyListReclick(a4)
-	addq.w	#4,sp
-_LAB_38926:
-	cmp.w	d4,d2
-	beq.w	_LAB_3895a
-	jsr	_GetChosenPlayer
-	movea.l	d0,a0
-	move.l	(a0),-(sp)
-	jsr	_SetChosenPlayer
-	jsr	_GetChosenPlayer
-	tst.l	d0
-	addq.w	#4,sp
-	bne.w	_LAB_3894a
-	move.l	_PartyList(a4),-(sp)
-	jsr	_SetChosenPlayer
-	addq.w	#4,sp
-_LAB_3894a:
-	move.w	d2,d0
-	addq.w	#1,d0
-	move.w	d0,d2
-	ext.l	d2
-	divs.w	_PartyListCount(a4),d2
-	swap	d2
-	bra.w	_LAB_38926
-_LAB_3895a:
-	jsr	_GetChosenPlayer
-	move.l	d0,-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _PartyListClickChosen [$388ac-$3896e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _AddPartyListGadget   [$3896e]
@@ -282,7 +198,7 @@ _LAB_389c0:
 	cmpi.w	#7,_MenuMode(a4)
 	bne.w	_LAB_389fa
 	clr.w	-(sp)
-	pea	_PartyListClickChosen(pc)
+	pea	_PartyListClickChosen
 	move.w	#$22,-(sp)
 	move.w	#$a0,d0
 	sub.w	d2,d0

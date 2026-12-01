@@ -4,17 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_RollDice
 	xref	_EclAttackHits
 	xref	_AttackRoll
 	xref	_SavingThrow
+	xref	_RollDice
 	xref	_RollDamageDice
 	xref	_AddEffect
 	xref	_LeaveCombat
 	xref	_RemoveInvisibility
 	xref	_DropEffects
 	xref	_CureEffect
-	xref	_ALV_705ac
 
 	section	text,code
 
@@ -24,36 +23,7 @@
 
 ; _SavingThrow [$22e88-$22f4e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RollDice   [$22f4e]
-; called from: $70128, _AdjustLevelHitPoints, _AiPickTarget, _AiTryCast, _AppraiseGems, _AskStopResting, _AttackRoll, _AvoidMissile ...
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_RollDice:
-	movem.l	d2-d4,-(sp)
-	move.b	17(sp),d4
-	moveq	#0,d3
-	tst.b	d4
-	bls.w	_LAB_22f7a
-	moveq	#1,d2
-	bra.w	_LAB_22f76
-_LAB_22f60:
-	moveq	#0,d0
-	move.b	19(sp),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _Random
-	add.w	d3,d0
-	move.w	d0,d3
-	addq.w	#1,d3
-	addq.w	#2,sp
-	addq.b	#1,d2
-_LAB_22f76:
-	cmp.b	d4,d2
-	bls.w	_LAB_22f60
-_LAB_22f7a:
-	move.w	d3,d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _RollDice [$22f4e-$22f82] is implemented in C (src/)
 
 ; _RollDamageDice [$22f82-$22fac] is implemented in C (src/)
 

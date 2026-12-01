@@ -26,9 +26,11 @@
 0x11862 CountPartyAilments
 0x11950 IsPlayerOkay
 0x11970 CountHealingSpells
+0x11ae4 RollCampHealing
 0x11bb6 ComputeHealTime
 0x11d14 ComputeCureTime
 0x11ed2 DistributeHealing
+0x11f2e CampFix
 0x12372 CampFixParty
 0x12566 CampMenu
 0x12792 SetGameTime
@@ -143,6 +145,8 @@
 0x1e524 ApplyRaceTraits
 0x1e640 AskCharacterName
 0x1e6c4 AskRollScoresChoice
+0x1e7b2 RollAbilityScores
+0x1eb3e RollStartingAge
 0x1ef0e InitNewCharacterClass
 0x1efec IconEditorCancel
 0x1eff4 SetAlignmentFromAxes
@@ -192,6 +196,7 @@
 0x22cee EclAttackHits
 0x22d80 AttackRoll
 0x22e88 SavingThrow
+0x22f4e RollDice
 0x22f82 RollDamageDice
 0x22fac AddEffect
 0x23026 LeaveCombat
@@ -400,6 +405,7 @@
 0x2c020 ReadPictureBlock
 0x2c166 SetPictureGroup
 0x2c2f0 LoadFrameLibrary
+0x2c384 CreateEmptyPicture
 0x2c418 PictureFrameCount
 0x2c42e DrawFrameFrontAtCell
 0x2c462 DrawFrameFrontAt
@@ -498,7 +504,9 @@
 0x2fbc2 EclDestroyItems
 0x2fc4a EclAddExperience
 0x2fdfa EclDispatch
+0x30060 RunEcl
 0x30118 EnterArea
+0x301e4 AdventureLoop
 0x30436 EclPartyStrength
 0x30470 EclPartySurprise
 0x304a8 EclLoadPieces
@@ -567,6 +575,7 @@
 0x37490 SaveVaultFile
 0x374d8 FUN_374d8
 0x374da SignOf
+0x374fc SortAreaResults
 0x37608 LineInit
 0x3766e LineStep
 0x37798 LineOfSight
@@ -596,6 +605,7 @@
 0x386a4 AddMenuBarGadgets
 0x38796 TargetMapClickHandler
 0x387da PartyListClickCurrent
+0x388ac PartyListClickChosen
 0x38a7c InvalidateMenuBar
 0x38a84 PrepareMenuBar
 0x38b72 SetMenuWordCount
@@ -904,6 +914,7 @@
 0x4e2be FlushInput
 0x4e2f2 WaitForInput
 0x4e304 WaitInputOrTicks
+0x4e340 WaitTicks
 0x4e376 Beep
 0x4e3da DirectionFromDelta
 0x4e436 SeedRandom
@@ -935,6 +946,7 @@
 0x4ed1c PrintMessageNoWait
 0x4ed36 PrintMessageWait
 0x4ed8a MessageAskYesNo
+0x4eece FadePalette
 0x4ef9e InitMusic
 0x4efd4 CloseMusic
 0x4efdc StopMusic
@@ -984,11 +996,13 @@
 0x511f0 GrowLastGroup
 0x5124e DropLastGroup
 0x51294 FreeResource
+0x512a4 ResetResources
 0x51318 ReadRestIntoGroup
 0x51328 ReadFileIntoGroup
 0x513ea LoadResourceFile
 0x51420 ResourceAddr
 0x5144c ResourceSize
+0x514fc ResizeResourceGroup
 0x515ea ResourceShift
 0x516d2 ResourceMoveBytes
 0x51834 PurgeResourceGroup
@@ -1020,6 +1034,7 @@
 0x5271e CreateEmptyGlib
 0x52abe GlibReadItem
 0x52bf8 LzwOutputCode
+0x52c4e LzwDecode
 0x52d34 SetColourMode
 0x52d44 OpenDisplay
 0x52f3e ResumeDisplay
@@ -1086,7 +1101,9 @@
 0x551e6 RestoreClipRect
 0x55200 ReverseBits
 0x552e2 HuffmanDecode
+0x5535e UnpackBits
 0x553a0 MoveMem
+0x553be SetMem
 0x5563a SwapWord
 0x55642 SwapLong
 0x5564e ReverseBytes
@@ -1182,12 +1199,15 @@
 0x578c2 GadgetDefaultHandler
 0x580aa GadgetHandler2
 0x5836e GadgetHandler4
+0x584a0 GadgetHandler5
+0x586be GadgetHandler7
 0x5871c InitGadgets
 0x58776 MainHookNop
 0x58778 SetGadgetClass
 0x587b0 BeginGadgets
 0x587c6 AddUiGadget
 0x58c28 UpdateGadgetPointer
+0x58d6a GadgetBroadcast
 0x58dbc GadgetQueryHandler
 0x58e2e SliderKnobPos
 0x58ef2 SliderDrawKnob
@@ -1206,6 +1226,7 @@
 0x59d8a MouseButtonHeld
 0x59da0 MouseClickPending
 0x59ebe ConsoleQueueRead
+0x59f68 GetKey
 0x5a950 CreatePort
 0x5a9e2 DeletePort
 0x5aa28 CreateStdIO

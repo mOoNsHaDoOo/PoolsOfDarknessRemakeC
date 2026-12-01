@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_SortAreaResults
 	xdef	_InFrontArc
 	xdef	_FindInArea
 	xdef	_ButtonClassProc
 	xdef	_FUN_3815c
 	xref	_FUN_374d8
 	xref	_SignOf
+	xref	_SortAreaResults
 	xref	_LineInit
 	xref	_LineStep
 	xref	_LineOfSight
@@ -49,121 +49,7 @@
 
 ; _SignOf [$374da-$374fc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SortAreaResults   [$374fc]
-; called from: _FindInArea
-; stack parameters: none
-;----------------------------------------------------------------------
-_SortAreaResults:
-	link.w	a5,#$fffc
-	movem.l	d2-d5,-(sp)
-	cmpi.b	#1,_AreaCount(a4)
-	bls.w	_LAB_37600
-	moveq	#1,d2
-	bra.w	_LAB_375ee
-_LAB_37514:
-	move.b	d2,d3
-	addq.b	#1,d3
-	bra.w	_LAB_375e4
-_LAB_3751c:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_DAT_76c50(a4),a0
-	move.b	2(a0,d0.l),d5
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#2,d0
-	lea	_DAT_76c50(a4),a0
-	move.b	2(a0,d0.l),d4
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#2,d0
-	lea	_DAT_76c50(a4),a0
-	moveq	#0,d1
-	move.b	d2,d1
-	asl.l	#2,d1
-	lea	_DAT_76c50(a4),a1
-	move.b	1(a0,d0.l),d0
-	cmp.b	1(a1,d1.l),d0
-	bcs.w	_LAB_37594
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#2,d0
-	lea	_DAT_76c50(a4),a0
-	moveq	#0,d1
-	move.b	d2,d1
-	asl.l	#2,d1
-	lea	_DAT_76c50(a4),a1
-	move.b	1(a0,d0.l),d0
-	cmp.b	1(a1,d1.l),d0
-	bne.w	_LAB_375e2
-	cmp.b	d5,d4
-	bcc.w	_LAB_375e2
-	moveq	#0,d0
-	move.b	d4,d0
-	ext.l	d0
-	divs.w	#2,d0
-	swap	d0
-	moveq	#0,d1
-	move.b	d5,d1
-	ext.l	d1
-	divs.w	#2,d1
-	swap	d1
-	cmp.w	d1,d0
-	bgt.w	_LAB_375e2
-_LAB_37594:
-	lea	-4(a5),a0
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	movea.l	d0,a1
-	move.l	a0,-(sp)
-	lea	_DAT_76c50(a4),a0
-	adda.l	a0,a1
-	movea.l	(sp)+,a0
-	move.l	(a1)+,(a0)+
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	movea.l	d0,a0
-	lea	_DAT_76c50(a4),a1
-	adda.l	a1,a0
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#2,d0
-	movea.l	d0,a1
-	move.l	a0,-(sp)
-	lea	_DAT_76c50(a4),a0
-	adda.l	a0,a1
-	movea.l	(sp)+,a0
-	move.l	(a1)+,(a0)+
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.l	#2,d0
-	movea.l	d0,a0
-	lea	_DAT_76c50(a4),a1
-	adda.l	a1,a0
-	lea	-4(a5),a1
-	move.l	(a1)+,(a0)+
-_LAB_375e2:
-	addq.b	#1,d3
-_LAB_375e4:
-	cmp.b	_AreaCount(a4),d3
-	bls.w	_LAB_3751c
-	addq.b	#1,d2
-_LAB_375ee:
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#0,d1
-	move.b	_AreaCount(a4),d1
-	subq.w	#1,d1
-	cmp.w	d1,d0
-	ble.w	_LAB_37514
-_LAB_37600:
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _SortAreaResults [$374fc-$37608] is implemented in C (src/)
 
 ; _LineInit [$37608-$3766e] is implemented in C (src/)
 
@@ -848,7 +734,7 @@ _LAB_37ebe:
 _LAB_37ec0:
 	cmp.b	_CombatantCount(a4),d5
 	bls.w	_LAB_37c4c
-	jsr	_SortAreaResults(pc)
+	jsr	_SortAreaResults
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5
 	rts

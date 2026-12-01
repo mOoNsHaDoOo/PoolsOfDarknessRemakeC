@@ -123,7 +123,16 @@ class Runner:
             self.stop = True
             self.m.abort_execute()
             return
-        if self.steps > MAXSTEPS:
+        if pc < 0x10000 or HEAP[0] <= pc < HEAP[1]:
+            # jump through a random code pointer (a small number or a heap
+            # address): what runs there depends on the memory layout of the
+            # run, not on the function; ends the comparable part like a fault
+            self.events.append(('fault', 'jump'))
+            self.stop = True
+            self.m.abort_execute()
+            return
+        if self.steps > (MAXSTEPS * 4 if self.name == 'B' else MAXSTEPS):
+            # the SAS/C build is not optimised: up to 4x the instructions
             self.events.append(('timeout',))
             self.stop = True
             self.m.abort_execute()
@@ -486,11 +495,16 @@ def test(addr, ncases=24):
                 out.append(e)
             return out
         ea, eb = trimva(ea, eb), trimva(eb, ea)
+        a_timeout = bool(ea) and ea[-1] == ('timeout',)
+        if a_timeout:
+            # the original did not finish (endless loop on random data): B,
+            # which has a larger step budget, is compared up to that point
+            ea, eb = ea[:-1], eb[:len(ea) - 1]
         if ea != eb:
             k = next((i for i in range(min(len(ea), len(eb))) if ea[i] != eb[i]), min(len(ea), len(eb)))
             return addr, 'FAIL', 'case %d: events differ at #%d: A=%s B=%s' % (
                 case, k, ea[k] if k < len(ea) else None, eb[k] if k < len(eb) else None)
-        if ea and ea[-1][0] in ('timeout',):
+        if a_timeout or (ea and ea[-1][0] in ('timeout',)):
             continue
         if (da & mask) != (db_ & mask):
             return addr, 'FAIL', 'case %d: d0 A=%x B=%x (ret size %d)' % (case, da & mask, db_ & mask, ret)

@@ -12,7 +12,6 @@
 	xdef	_LAB_4ea93
 	xdef	_LAB_4eb40
 	xdef	_LAB_4ed08
-	xdef	_FadePalette
 	xdef	_CallMusicHook
 	xdef	_NoteDuration
 	xdef	_LAB_4f19e
@@ -30,6 +29,7 @@
 	xref	_PrintMessageNoWait
 	xref	_PrintMessageWait
 	xref	_MessageAskYesNo
+	xref	_FadePalette
 	xref	_InitMusic
 	xref	_CloseMusic
 	xref	_StopMusic
@@ -38,10 +38,6 @@
 	xref	_UpdateMusic
 	xref	_SongTimeToTicks
 	xref	_ReadMusicFile
-	xref	_ALV_709c6
-	xref	_ALV_709d8
-	xref	_ALV_709de
-	xref	_ALV_709fc
 	xref	_MusicTickHook
 
 	section	text,code
@@ -90,107 +86,7 @@ _LAB_4ed08:
 
 ; _MessageAskYesNo [$4ed8a-$4eece] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FadePalette   [$4eece]
-; called from: $708c0, _FadeToPicturePalette
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
-;----------------------------------------------------------------------
-_FadePalette:
-	link.w	a5,#$fcfc
-	movem.l	d2-d7/a2-a3,-(sp)
-	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
-	cmpi.w	#1,d0
-	ble.w	_LAB_4eeea
-	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
-	moveq	#1,d4
-	asl.w	d0,d4
-	bra.w	_LAB_4eefa
-_LAB_4eeea:
-	jsr	_ALV_709d8(a4)                     ; far call -> _PixelByteShift
-	moveq	#3,d1
-	sub.w	d0,d1
-	moveq	#1,d0
-	asl.w	d1,d0
-	moveq	#1,d4
-	asl.w	d0,d4
-_LAB_4eefa:
-	move.w	d4,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	move.w	d0,d4
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	move.w	d0,d3
-	moveq	#0,d2
-	bra.w	_LAB_4ef8e
-_LAB_4ef10:
-	moveq	#0,d6
-	movea.l	8(a5),a2
-	movea.l	12(a5),a3
-	lea	-768(a5),a0
-	move.l	a0,-772(a5)
-	bra.w	_LAB_4ef5a
-_LAB_4ef24:
-	move.l	a2,d0
-	beq.w	_LAB_4ef30
-	moveq	#0,d0
-	move.b	(a2)+,d0
-	move.w	d0,d5
-	bra.w	_LAB_4ef32
-_LAB_4ef30:
-	moveq	#0,d5
-_LAB_4ef32:
-	move.l	a3,d0
-	beq.w	_LAB_4ef3e
-	moveq	#0,d0
-	move.b	(a3)+,d0
-	move.w	d0,d7
-	bra.w	_LAB_4ef40
-_LAB_4ef3e:
-	moveq	#0,d7
-_LAB_4ef40:
-	move.w	d7,d0
-	sub.w	d5,d0
-	muls.w	d2,d0
-	ext.l	d0
-	divs.w	16(a5),d0
-	add.w	d5,d0
-	movea.l	-772(a5),a0
-	addq.l	#1,-772(a5)
-	move.b	d0,(a0)
-	addq.w	#1,d6
-_LAB_4ef5a:
-	cmp.w	d4,d6
-	blt.w	_LAB_4ef24
-	pea	-768(a5)
-	jsr	_ALV_709c6(a4)                     ; far call -> _SetPalette
-	addq.w	#4,sp
-_LAB_4ef68:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	movea.w	d3,a0
-	cmp.l	a0,d0
-	bgt.w	_LAB_4ef74
-	bra.w	_LAB_4ef68
-_LAB_4ef74:
-	addq.w	#1,d3
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	movea.w	d3,a0
-	cmp.l	a0,d0
-	ble.w	_LAB_4ef8c
-	move.w	16(a5),d0
-	subq.w	#1,d0
-	cmp.w	d2,d0
-	ble.w	_LAB_4ef8c
-	addq.w	#1,d2
-_LAB_4ef8c:
-	addq.w	#1,d2
-_LAB_4ef8e:
-	cmp.w	16(a5),d2
-	ble.w	_LAB_4ef10
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _FadePalette [$4eece-$4ef9e] is implemented in C (src/)
 
 ; _InitMusic [$4ef9e-$4efd4] is implemented in C (src/)
 

@@ -6,20 +6,18 @@
 
 	xdef	_LAB_580a6
 	xdef	_GadgetHandler3
-	xdef	_GadgetHandler5
 	xdef	_GadgetHandler6
-	xdef	_GadgetHandler7
 	xdef	_LAB_58756
-	xref	_InputMouseRelease
 	xref	_DrawGadgetFrame
 	xref	_GadgetDefaultHandler
 	xref	_GadgetHandler2
 	xref	_GadgetHandler4
+	xref	_GadgetHandler5
+	xref	_GadgetHandler7
 	xref	_InitGadgets
 	xref	_ALV_70888
 	xref	_ALV_7090c
 	xref	_ALV_70bb8
-	xref	_ALV_70bbe
 	xref	_ALV_70bc4
 	xref	_ALV_70bee
 	xref	_DAT_73f4a
@@ -187,181 +185,7 @@ _LAB_58368:
 
 ; _GadgetHandler4 [$5836e-$584a0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GadgetHandler5   [$584a0]
-; called from: $73f56, _GadgetHandler5
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
-;----------------------------------------------------------------------
-_GadgetHandler5:
-	link.w	a5,#$fffc
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	movea.w	12(a5),a3
-	move.w	14(a5),d6
-	move.w	16(a5),d7
-	move.w	a3,d0
-	bra.w	_LAB_5862a
-_LAB_584be:
-	move.b	28(a2),d0
-	andi.b	#3,d0
-	beq.w	_LAB_584d2
-	moveq	#0,d0
-_LAB_584ca:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_584d2:
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
-	tst.w	-2(a5)
-	lea	16(sp),sp
-	blt.w	_LAB_58536
-	move.w	-2(a5),d0
-	cmp.w	22(a2),d0
-	bge.w	_LAB_58536
-	tst.w	-4(a5)
-	blt.w	_LAB_58536
-	move.w	-4(a5),d0
-	cmp.w	24(a2),d0
-	bge.w	_LAB_58536
-	btst	#6,28(a2)
-	beq.w	_LAB_58532
-	tst.l	4(a2)
-	beq.w	_LAB_58532
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	move.w	#$fffe,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	tst.w	d0
-	addq.w	#6,sp
-	beq.w	_LAB_5863c
-_LAB_58532:
-	moveq	#1,d0
-	bra.w	_LAB_584ca
-_LAB_58536:
-	bra.w	_LAB_5863c
-_LAB_5853a:
-	btst	#6,28(a2)
-	bne.w	_LAB_58546
-	moveq	#1,d0
-	bra.w	_LAB_584ca
-_LAB_58546:
-	moveq	#0,d3
-	move.w	d6,-2(a5)
-	move.w	d7,-4(a5)
-	moveq	#-1,d2
-_LAB_58552:
-	tst.l	4(a2)
-	beq.w	_LAB_58582
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#$fffe,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	move.w	d0,d5
-	tst.w	d2
-	addq.w	#6,sp
-	bge.w	_LAB_58574
-	move.w	d5,d2
-_LAB_58574:
-	cmp.w	d2,d5
-	bne.w	_LAB_5857c
-	moveq	#1,d0
-	bra.w	_LAB_5857e
-_LAB_5857c:
-	moveq	#0,d0
-_LAB_5857e:
-	move.b	d0,d4
-	bra.w	_LAB_585a4
-_LAB_58582:
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_GadgetHandler5(pc)
-	tst.w	d0
-	lea	10(sp),sp
-	beq.w	_LAB_585a0
-	moveq	#1,d0
-	bra.w	_LAB_585a2
-_LAB_585a0:
-	moveq	#0,d0
-_LAB_585a2:
-	move.b	d0,d4
-_LAB_585a4:
-	cmp.b	d4,d3
-	beq.w	_LAB_585c4
-	tst.l	4(a2)
-	beq.w	_LAB_585c2
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	move.w	#$fffd,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#6,sp
-_LAB_585c2:
-	move.b	d4,d3
-_LAB_585c4:
-	pea	-4(a5)
-	pea	-2(a5)
-	jsr	_InputMouseRelease
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_58552
-	tst.b	d3
-	beq.w	_LAB_585f0
-	tst.l	4(a2)
-	beq.w	_LAB_585f0
-	move.w	d2,-(sp)
-	move.w	#$fffc,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#4,sp
-_LAB_585f0:
-	move.b	d3,d0
-	ext.w	d0
-	bra.w	_LAB_584ca
-_LAB_585f8:
-	tst.l	4(a2)
-	beq.w	_LAB_58614
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	move.l	a2,d0
-	sub.l	_GadgetTable(a4),d0
-	asr.l	#5,d0
-	move.w	d0,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#6,sp
-_LAB_58614:
-	bra.w	_LAB_5863c
-_LAB_58616:
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	move.w	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_GadgetDefaultHandler
-	lea	10(sp),sp
-	bra.w	_LAB_584ca
-_LAB_5862a:
-	subq.w	#2,d0
-	beq.w	_LAB_584be
-	subq.w	#1,d0
-	beq.w	_LAB_5853a
-	subq.w	#1,d0
-	beq.w	_LAB_585f8
-	bra.w	_LAB_58616
-_LAB_5863c:
-	moveq	#0,d0
-	bra.w	_LAB_584ca
+; _GadgetHandler5 [$584a0-$58642] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _GadgetHandler6   [$58642]
@@ -419,47 +243,7 @@ _LAB_586ba:
 	moveq	#0,d0
 	bra.w	_LAB_5866a
 
-;----------------------------------------------------------------------
-; _GadgetHandler7   [$586be]
-; called from: $73f5e
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
-;----------------------------------------------------------------------
-_GadgetHandler7:
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	16(sp),a2
-	move.w	20(sp),d2
-	move.w	22(sp),d3
-	cmpi.w	#5,d2
-	bne.w	_LAB_586fe
-	tst.l	4(a2)
-	beq.w	_LAB_586fe
-	move.b	28(a2),d0
-	andi.b	#3,d0
-	bne.w	_LAB_586fe
-	move.w	d3,-(sp)
-	move.l	a2,d0
-	sub.l	_GadgetTable(a4),d0
-	asr.l	#5,d0
-	move.w	d0,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#4,sp
-_LAB_586f8:
-	movem.l	(sp)+,d2-d3/a2
-	rts
-_LAB_586fe:
-	cmpi.w	#4,d2
-	bne.w	_LAB_58708
-	moveq	#0,d0
-	bra.w	_LAB_586f8
-_LAB_58708:
-	move.w	24(sp),-(sp)
-	move.w	d3,-(sp)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_GadgetDefaultHandler
-	lea	10(sp),sp
-	bra.w	_LAB_586f8
+; _GadgetHandler7 [$586be-$5871c] is implemented in C (src/)
 
 ; _InitGadgets [$5871c-$58756] is implemented in C (src/)
 _LAB_58756:

@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_ShutdownSystem
-	xdef	_WaitTicks
 	xdef	_LAB_4e588
 	xdef	_LAB_4e5b4
 	xdef	_LAB_4e672
@@ -14,6 +13,7 @@
 	xref	_FlushInput
 	xref	_WaitForInput
 	xref	_WaitInputOrTicks
+	xref	_WaitTicks
 	xref	_Beep
 	xref	_DirectionFromDelta
 	xref	_SeedRandom
@@ -36,9 +36,6 @@
 	xref	_ShutdownHookNop3
 	xref	_SuspendDisplay
 	xref	_CloseTimer
-	xref	_ALV_708ca
-	xref	_ALV_708d6
-	xref	_ALV_709fc
 	xref	_ALV_70b7c
 	xref	_ALV_70bb2
 
@@ -71,33 +68,7 @@ _ShutdownSystem:
 
 ; _WaitInputOrTicks [$4e304-$4e340] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _WaitTicks   [$4e340]
-; called from: $70878, _PlayModuleSong
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_WaitTicks:
-	movem.l	d2,-(sp)
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	move.w	8(sp),d1
-	muls.w	#7,d1
-	ext.l	d1
-	move.l	d0,d2
-	add.l	d1,d2
-_LAB_4e356:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	cmp.l	d2,d0
-	bge.w	_LAB_4e36c
-	jsr	_ALV_708ca(a4)                     ; far call -> _MusicVoicesActive
-	tst.b	d0
-	beq.w	_LAB_4e36a
-	jsr	_ALV_708d6(a4)                     ; far call -> _UpdateMusic
-_LAB_4e36a:
-	bra.w	_LAB_4e356
-_LAB_4e36c:
-	jsr	_FlushInput
-	movem.l	(sp)+,d2
-	rts
+; _WaitTicks [$4e340-$4e376] is implemented in C (src/)
 
 ; _Beep [$4e376-$4e3da] is implemented in C (src/)
 

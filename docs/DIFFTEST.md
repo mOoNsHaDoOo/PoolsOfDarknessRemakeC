@@ -164,3 +164,21 @@ quelli (`VAF` nel log). Sono entrate 16 funzioni (`ShowFunds`,
 `InputString`, `PrintMessageV`, ...). Quando il formato è un buffer sullo
 stack riempito da una funzione intercettata il contenuto non è noto e resta
 il vecchio criterio.
+
+## Salti attraverso puntatori casuali, budget di passi
+
+* **Salti in memoria bassa o nello heap.** Alcune funzioni chiamano un
+  puntatore a funzione letto da una struttura (callback delle liste, dei
+  gadget, degli handler). Con la memoria casuale del test il puntatore vale
+  spesso un numero piccolo: le due versioni saltavano in memoria bassa,
+  eseguivano byte a zero e finivano in posti diversi secondo la disposizione
+  della memoria della singola esecuzione. Ora un salto sotto `$10000` o
+  nello heap chiude la parte confrontabile come un errore di accesso.
+* **Budget di passi.** La versione SAS/C non è ottimizzata e può eseguire
+  molte più istruzioni dell'originale: ha un limite quattro volte più alto.
+  Se è l'originale ad andare in timeout (ciclo infinito sui dati casuali),
+  la versione C si confronta fino allo stesso punto della sequenza di
+  chiamate.
+* Sono entrate 21 funzioni, fra cui `RunEcl`, `AdventureLoop`, `RollDice`,
+  `RollAbilityScores`, `CampFix`, `UnpackBits`, `SetMem`, `LzwDecode`,
+  `FadePalette`, `GetKey`, `ResizeResourceGroup`.

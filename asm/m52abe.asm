@@ -4,13 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_LzwDecode
 	xdef	_LAB_52d1c
 	xdef	_LAB_52d28
 	xdef	_LAB_52d2e
-	xref	_LzwPruneTable
 	xref	_GlibReadItem
 	xref	_LzwOutputCode
+	xref	_LzwDecode
 
 	section	text,code
 
@@ -18,92 +17,7 @@
 
 ; _LzwOutputCode [$52bf8-$52c4e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _LzwDecode   [$52c4e]
-; called from: _LzwUnpack
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) word, 14(sp) long, 18(sp) ptr, 22(sp) ptr
-;----------------------------------------------------------------------
-_LzwDecode:
-	link.w	a5,#$fffe
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.w	8(a5),d3
-	move.w	10(a5),d5
-	movea.l	12(a5),a3
-	move.w	16(a5),d2
-	movea.l	22(a5),a2
-	moveq	#6,d4
-_LAB_52c6c:
-	movea.l	26(a5),a0
-	movea.l	(a0),a0
-	cmpa.l	18(a5),a0
-	bcc.w	_LAB_52d0e
-	tst.w	d4
-	beq.w	_LAB_52c8a
-	asl.w	#8,d3
-	moveq	#0,d0
-	move.b	(a3)+,d0
-	or.w	d0,d3
-	subq.w	#2,d4
-	bra.w	_LAB_52c9a
-_LAB_52c8a:
-	moveq	#0,d0
-	move.b	(a3)+,d0
-	move.w	d0,d3
-	asl.w	#8,d3
-	moveq	#0,d0
-	move.b	(a3)+,d0
-	or.w	d0,d3
-	moveq	#6,d4
-_LAB_52c9a:
-	move.w	d3,d0
-	lsr.w	d4,d0
-	move.w	d0,d6
-	andi.w	#$3ff,d6
-	move.l	a2,-(sp)
-	move.w	d6,-(sp)
-	move.l	26(a5),-(sp)
-	jsr	_LzwOutputCode
-	move.b	d0,-1(a5)
-	cmpi.w	#$400,d2
-	lea	10(sp),sp
-	blt.w	_LAB_52ccc
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	move.w	d5,-(sp)
-	jsr	_LzwPruneTable
-	move.w	d0,d2
-	addq.w	#8,sp
-_LAB_52ccc:
-	move.b	#1,0(a2,d5.w)
-	move.b	#$ff,0(a2,d2.w)
-	movea.l	a2,a0
-	adda.w	#$402,a0
-	move.b	-1(a5),0(a0,d2.w)
-	move.w	d2,d0
-	ext.l	d0
-	add.l	d0,d0
-	movea.l	a2,a0
-	adda.w	#$802,a0
-	move.w	d5,0(a0,d0.l)
-	movea.w	d2,a0
-	move.l	a0,d7
-	add.l	a2,d7
-_LAB_52cfa:
-	addq.l	#1,d7
-	movea.l	d7,a0
-	tst.b	(a0)
-	bne.w	_LAB_52cfa
-	move.l	d7,d0
-	sub.l	a2,d0
-	move.w	d0,d2
-	move.w	d6,d5
-	bra.w	_LAB_52c6c
-_LAB_52d0e:
-	move.w	d2,4098(a2)
-	move.l	a3,d0
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _LzwDecode [$52c4e-$52d1c] is implemented in C (src/)
 _LAB_52d1c:
 	dc.b	'topaz.font',0
 	dc.b	$00

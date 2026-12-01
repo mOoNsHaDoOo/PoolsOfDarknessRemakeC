@@ -7,11 +7,9 @@
 	xdef	_CloseInput
 	xdef	_SetPointerImage
 	xdef	_KeyPressed
-	xdef	_GetKey
 	xdef	_FUN_5a10c
 	xdef	_OpenConsole
 	xref	_MoveMem
-	xref	_IsDigitChar
 	xref	_InputPollNop
 	xref	_StartInput
 	xref	_HidePointer
@@ -24,6 +22,7 @@
 	xref	_MouseButtonHeld
 	xref	_MouseClickPending
 	xref	_ConsoleQueueRead
+	xref	_GetKey
 	xref	_ConsoleWrite
 	xref	_CreatePort
 	xref	_DeletePort
@@ -35,7 +34,6 @@
 	xref	_FreeMem
 	xref	_GetMsg
 	xref	_OpenDevice
-	xref	_Wait
 	xref	_SetPointer
 	xref	_InputOpen
 	xref	_DAT_73f64
@@ -263,193 +261,7 @@ _LAB_59f64:
 	moveq	#0,d0
 	bra.w	_LAB_59f08
 
-;----------------------------------------------------------------------
-; _GetKey   [$59f68]
-; called from: $54fd2, $70ba8, _CombatMainLoop, _ConsoleAskYesNo, _ConsoleReadLine, _GetKey, _InputGetKey, _InputString ...
-; stack parameters: none
-;----------------------------------------------------------------------
-_GetKey:
-	movem.l	d2,-(sp)
-_LAB_59f6c:
-	bsr.w	_KeyPressed
-	tst.b	d0
-	bne.w	_LAB_59f80
-	pea	(-$1).w
-	jsr	_Wait
-	addq.w	#4,sp
-	bra.w	_LAB_59f6c
-_LAB_59f80:
-	move.b	_LastKeyChar(a4),d0
-	ext.w	d0
-	move.w	d0,d2
-	andi.w	#$ff,d2
-	clr.b	_KeyAvailable(a4)
-	move.w	d2,d0
-	bra.w	_LAB_5a0f2
-_LAB_59f96:
-	bsr.w	_GetKey
-	move.w	d0,d2
-	bra.w	_LAB_59ff4
-_LAB_59f9c:
-	addi.w	#$e0,d2
-_LAB_59fa0:
-	jsr	_KeyPressed(pc)
-	tst.b	d0
-	beq.w	_LAB_59fb2
-	bsr.w	_GetKey
-	cmpi.w	#$7e,d0
-	beq.w	_LAB_59fb2
-	bra.w	_LAB_59fa0
-_LAB_59fb2:
-	bra.w	_LAB_5a046
-_LAB_59fb6:
-	move.w	#$108,d0
-_LAB_59fba:
-	movem.l	(sp)+,d2
-	rts
-_LAB_59fc0:
-	move.w	#$104,d0
-	bra.w	_LAB_59fba
-_LAB_59fc6:
-	move.w	#$102,d0
-	bra.w	_LAB_59fba
-_LAB_59fcc:
-	move.w	#$106,d0
-	bra.w	_LAB_59fba
-_LAB_59fd2:
-	bsr.w	_GetKey
-	move.w	d0,d2
-	bra.w	_LAB_59fe4
-_LAB_59fd8:
-	move.w	#$106,d0
-	bra.w	_LAB_59fba
-_LAB_59fde:
-	move.w	#$102,d0
-	bra.w	_LAB_59fba
-_LAB_59fe4:
-	subi.w	#$40,d0
-	beq.w	_LAB_59fde
-	subq.w	#1,d0
-	beq.w	_LAB_59fd8
-	bra.w	_LAB_5a046
-_LAB_59ff0:
-	moveq	#0,d0
-	bra.w	_LAB_59fba
-_LAB_59ff4:
-	subi.w	#$20,d0
-	beq.w	_LAB_59fd2
-	subi.w	#$10,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#1,d0
-	beq.w	_LAB_59f9c
-	subq.w	#8,d0
-	beq.w	_LAB_59fb6
-	subq.w	#1,d0
-	beq.w	_LAB_59fc0
-	subq.w	#1,d0
-	beq.w	_LAB_59fc6
-	subq.w	#1,d0
-	beq.w	_LAB_59fcc
-	subi.w	#$f,d0
-	beq.w	_LAB_59fc0
-	subq.w	#1,d0
-	beq.w	_LAB_59fb6
-	bra.w	_LAB_59ff0
-_LAB_5a046:
-	bra.w	_LAB_5a106
-_LAB_5a04a:
-	move.w	#$10a,d0
-	bra.w	_LAB_59fba
-_LAB_5a052:
-	btst	#7,d2
-	beq.w	_LAB_5a0f0
-	move.w	d2,d0
-	andi.w	#$7f,d0
-	move.w	d0,-(sp)
-	jsr	_IsDigitChar
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_5a0f0
-	move.w	d2,d0
-	andi.w	#$7f,d0
-	bra.w	_LAB_5a0dc
-_LAB_5a078:
-	move.w	#$109,d0
-	bra.w	_LAB_59fba
-_LAB_5a080:
-	move.w	#$105,d0
-	bra.w	_LAB_59fba
-_LAB_5a088:
-	move.w	#$104,d0
-	bra.w	_LAB_59fba
-_LAB_5a090:
-	move.w	#$103,d0
-	bra.w	_LAB_59fba
-_LAB_5a098:
-	move.w	#$106,d0
-	bra.w	_LAB_59fba
-_LAB_5a0a0:
-	move.w	#$100,d0
-	bra.w	_LAB_59fba
-_LAB_5a0a8:
-	move.w	#$102,d0
-	bra.w	_LAB_59fba
-_LAB_5a0b0:
-	move.w	#$107,d0
-	bra.w	_LAB_59fba
-_LAB_5a0b8:
-	move.w	#$108,d0
-	bra.w	_LAB_59fba
-_LAB_5a0c0:
-	move.w	#$101,d0
-	bra.w	_LAB_59fba
-_JTAB_5a0c8:
-	dc.w	_LAB_5a078-_LAB_5a0ee
-	dc.w	_LAB_5a080-_LAB_5a0ee
-	dc.w	_LAB_5a088-_LAB_5a0ee
-	dc.w	_LAB_5a090-_LAB_5a0ee
-	dc.w	_LAB_5a098-_LAB_5a0ee
-	dc.w	_LAB_5a0a0-_LAB_5a0ee
-	dc.w	_LAB_5a0a8-_LAB_5a0ee
-	dc.w	_LAB_5a0b0-_LAB_5a0ee
-	dc.w	_LAB_5a0b8-_LAB_5a0ee
-	dc.w	_LAB_5a0c0-_LAB_5a0ee
-_LAB_5a0dc:
-	subi.w	#$30,d0
-	cmpi.w	#$a,d0
-	bcc.w	_LAB_5a0f0
-	add.w	d0,d0
-	move.w	_JTAB_5a0c8(pc,d0.w),d0
-_LAB_5a0ec:
-	jmp	_LAB_5a0ee(pc,d0.w)
-_LAB_5a0ee	equ	_LAB_5a0ec+2
-_LAB_5a0f0:
-	bra.w	_LAB_5a106
-_LAB_5a0f2:
-	subi.w	#$7f,d0
-	beq.w	_LAB_5a04a
-	subi.w	#$1c,d0
-	beq.w	_LAB_59f96
-	bra.w	_LAB_5a052
-_LAB_5a106:
-	move.w	d2,d0
-	bra.w	_LAB_59fba
+; _GetKey [$59f68-$5a10c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_5a10c (unreferenced)   [$5a10c]
@@ -568,7 +380,7 @@ _LAB_5a2a0:
 	jsr	_KeyPressed(pc)
 	tst.b	d0
 	beq.w	_LAB_5a2ae
-	jsr	_GetKey(pc)
+	jsr	_GetKey
 	bra.w	_LAB_5a2a0
 _LAB_5a2ae:
 	movem.l	(sp)+,d2/a2-a3

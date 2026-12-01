@@ -4,9 +4,9 @@
  * Functions: InputString, InputNumber, SetAltRandomSeed, AltRandomBelow,
  *   SetWaitPointer, PushMessageWindow, SetMessageColour,
  *   SetMessageBeep, PopMessageWindow, PrintMessageV, PrintMessage,
- *   PrintMessageNoWait, MessageAskYesNo, InitMusic, CloseMusic,
- *   StopMusic, MusicVoicesActive, UpdateMusic, SongTimeToTicks,
- *   ReadMusicFile
+ *   PrintMessageNoWait, MessageAskYesNo, FadePalette, InitMusic,
+ *   CloseMusic, StopMusic, MusicVoicesActive, UpdateMusic,
+ *   SongTimeToTicks, ReadMusicFile
  * Prototypes: include/input_dialogs.h;
  * the other functions of the module: asm/m4e6aa.asm */
 
@@ -448,6 +448,72 @@ L_4eeae:
       SetPointerFromImage(WaitPointerImage,WaitPointerFrame + (UWORD)(cVar2 == '\0'));
     }
   } while( true );
+}
+
+/*
+ * FadePalette   [$4eece, original module m4e6aa]
+ * called from: FadeToPicturePalette
+ */
+void FadePalette(UBYTE *p1,UBYTE *p2,WORD p3)
+
+{
+  WORD sVar3;
+  UWORD uVar4;
+  ULONG uVar1;
+  UWORD uVar5;
+  UWORD uVar6;
+  LONG lVar2;
+  WORD iVar7;
+  WORD iVar8;
+  UBYTE *pbVar9;
+  UBYTE *pbVar10;
+  BYTE *local_308;
+  BYTE local_304 [832];   /* Ghidra: 768 */
+  
+  sVar3 = PlaneCount();
+  if (sVar3 < 2) {
+    sVar3 = PixelByteShift();
+    uVar4 = 1 << (3U - sVar3 & 0x3f);
+  }
+  else {
+    uVar4 = PlaneCount();
+  }
+  uVar1 = GetTicks();
+  uVar1 = uVar1 & 0xffff;
+  for (iVar7 = 0; iVar7 <= p3; iVar7++) {
+    pbVar9 = p1;
+    pbVar10 = p2;
+    local_308 = local_304;
+    for (iVar8 = 0; iVar8 < (1 << ((ULONG)uVar4 & 0x3f)) * 3; iVar8++) {
+      if (pbVar9 == 0) {
+        uVar5 = 0;
+      }
+      else {
+        uVar5 = (UWORD)*pbVar9;
+        pbVar9++;
+      }
+      if (pbVar10 == 0) {
+        uVar6 = 0;
+      }
+      else {
+        uVar6 = (UWORD)*pbVar10;
+        pbVar10++;
+      }
+      *local_308 = (BYTE)uVar5 + (BYTE)((WORD)((uVar6 - uVar5) * iVar7) / p3);
+      local_308++;
+    }
+    SetPalette((LONG)local_304);
+    do {
+      lVar2 = GetTicks();
+    } while (lVar2 <= (WORD)uVar1);
+    uVar5 = (WORD)uVar1 + 1;
+    uVar1 = (ULONG)uVar5;
+    lVar2 = GetTicks();
+    if (((WORD)uVar5 < lVar2) && (iVar7 < p3 + -1)) {
+      iVar7++;
+    }
+  }
+  return;
 }
 
 /*

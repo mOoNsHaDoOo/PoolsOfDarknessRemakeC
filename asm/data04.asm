@@ -19,7 +19,6 @@
 	xdef	_ALV_70648
 	xdef	_ALV_7064e
 	xdef	_ALV_70654
-	xdef	_ALV_7065a
 	xdef	_ALV_70660
 	xdef	_ALV_7066c
 	xdef	_ALV_70672

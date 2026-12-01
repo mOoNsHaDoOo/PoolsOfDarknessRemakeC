@@ -4,30 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_ResetResources
-	xdef	_ResizeResourceGroup
 	xdef	_LAB_5169e
 	xdef	_LAB_516ba
-	xref	_EnsureFarMemory
 	xref	_GrowLastGroup
 	xref	_DropLastGroup
 	xref	_FreeResource
+	xref	_ResetResources
 	xref	_ReadRestIntoGroup
 	xref	_ReadFileIntoGroup
 	xref	_LoadResourceFile
 	xref	_ResourceAddr
 	xref	_ResourceSize
+	xref	_ResizeResourceGroup
 	xref	_ResourceShift
-	xref	_ResourceMoveBytes
-	xref	_DeleteResourceGroup
-	xref	_FilePartOf
-	xref	_ALV_70a26
-	xref	_ALV_70ac2
-	xref	_ResourceMinFree
-	xref	_ResourceGroupCount
-	xref	_ResourceGroupNames
-	xref	_ResourceIndex
-	xref	_ResourceTable
 
 	section	text,code
 
@@ -37,57 +26,7 @@
 
 ; _FreeResource [$51294-$512a4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ResetResources   [$512a4]
-; called from: $70944, _FreeBlockMemory, _ReadPictureBlock
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_ResetResources:
-	link.w	a5,#$ffb0
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	move.l	a2,d0
-	bne.w	_LAB_512cc
-	clr.w	_ResourceGroupCount(a4)
-	move.w	#$ffff,-(sp)
-	move.w	#$30,-(sp)
-	pea	_ResourceIndex(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	addq.w	#8,sp
-	bra.w	_LAB_51310
-_LAB_512cc:
-	pea	-79(a5)
-	move.l	a2,-(sp)
-	jsr	_FilePartOf
-	clr.b	-66(a5)
-	moveq	#0,d2
-	addq.w	#8,sp
-	bra.w	_LAB_5130a
-_LAB_512e0:
-	pea	-79(a5)
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_ResourceGroupNames(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_51308
-	move.w	d2,d0
-	subq.w	#1,d2
-	move.w	d0,-(sp)
-	jsr	_DeleteResourceGroup
-	addq.w	#2,sp
-_LAB_51308:
-	addq.w	#1,d2
-_LAB_5130a:
-	cmp.w	_ResourceGroupCount(a4),d2
-	blt.w	_LAB_512e0
-_LAB_51310:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
+; _ResetResources [$512a4-$51318] is implemented in C (src/)
 
 ; _ReadRestIntoGroup [$51318-$51328] is implemented in C (src/)
 
@@ -99,103 +38,7 @@ _LAB_51310:
 
 ; _ResourceSize [$5144c-$514fc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ResizeResourceGroup   [$514fc]
-; called from: _ResourceShift
-; stack parameters: 4(sp) word, 6(sp) long
-;----------------------------------------------------------------------
-_ResizeResourceGroup:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d2
-	move.l	14(sp),d3
-	move.w	d2,-(sp)
-	jsr	_ResourceSize
-	move.l	d3,d1
-	neg.l	d1
-	cmp.l	d1,d0
-	addq.w	#2,sp
-	bge.w	_LAB_51524
-	move.w	d2,-(sp)
-	jsr	_ResourceSize
-	move.l	d0,d3
-	neg.l	d3
-	addq.w	#2,sp
-_LAB_51524:
-	tst.l	d3
-	beq.w	_LAB_515c6
-	tst.l	d3
-	ble.w	_LAB_51542
-	move.l	d3,-(sp)
-	jsr	_EnsureFarMemory
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_51542
-	moveq	#0,d0
-_LAB_5153c:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_51542:
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	move.w	d0,d2
-	addq.w	#1,d2
-	cmp.w	_ResourceGroupCount(a4),d2
-	bge.w	_LAB_5159e
-	move.w	_ResourceGroupCount(a4),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	_ResourceTable(a4),a1
-	move.l	0(a0,d0.l),d0
-	sub.l	0(a1,d1.l),d0
-	move.l	d0,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	movea.l	d3,a1
-	adda.l	0(a0,d0.l),a1
-	move.l	a1,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ResourceMoveBytes
-	lea	12(sp),sp
-_LAB_5159e:
-	cmp.w	_ResourceGroupCount(a4),d2
-	bgt.w	_LAB_515c6
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	movea.l	d3,a1
-	adda.l	0(a0,d0.l),a1
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	move.l	a1,0(a0,d0.l)
-	addq.w	#1,d2
-	bra.w	_LAB_5159e
-_LAB_515c6:
-	move.w	#$ffff,-(sp)
-	jsr	_ResourceSize
-	cmp.l	_ResourceMinFree(a4),d0
-	addq.w	#2,sp
-	bge.w	_LAB_515e4
-	move.w	#$ffff,-(sp)
-	jsr	_ResourceSize
-	move.l	d0,_ResourceMinFree(a4)
-	addq.w	#2,sp
-_LAB_515e4:
-	moveq	#1,d0
-	bra.w	_LAB_5153c
+; _ResizeResourceGroup [$514fc-$515ea] is implemented in C (src/)
 
 ; _ResourceShift [$515ea-$5169e] is implemented in C (src/)
 _LAB_5169e:

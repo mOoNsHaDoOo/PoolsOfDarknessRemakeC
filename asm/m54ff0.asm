@@ -6,8 +6,6 @@
 
 	xdef	_SetClipRect
 	xdef	_ChunkyToPlanar4
-	xdef	_UnpackBits
-	xdef	_SetMem
 	xdef	_MergePlanes4
 	xdef	_FUN_55406
 	xdef	_MergePlanes5
@@ -32,7 +30,9 @@
 	xref	_RestoreClipRect
 	xref	_ReverseBits
 	xref	_HuffmanDecode
+	xref	_UnpackBits
 	xref	_MoveMem
+	xref	_SetMem
 	xref	_SwapWord
 	xref	_SwapLong
 	xref	_ReverseBytes
@@ -214,81 +214,11 @@ _LAB_5524e:
 
 ; _HuffmanDecode [$552e2-$5535e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _UnpackBits   [$5535e]
-; called from: $70a1c, _DrawRLEImage, _GlibUnpackEntry, _ReadMonsterRecord
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word
-;----------------------------------------------------------------------
-_UnpackBits:
-	link.w	a6,#0
-	movem.l	d2-d3,-(sp)
-	movea.l	8(a6),a0
-	movea.l	12(a6),a1
-	moveq	#0,d0
-	move.w	16(a6),d0
-	moveq	#0,d1
-_LAB_55376:
-	move.b	(a0)+,d1
-	bpl.w	_LAB_55388
-	neg.b	d1
-	move.w	d1,d3
-	move.b	(a0)+,d2
-_LAB_55380:
-	move.b	d2,(a1)+
-	dbra	d3,_LAB_55380
-	bra.w	_LAB_55390
-_LAB_55388:
-	move.w	d1,d3
-_LAB_5538a:
-	move.b	(a0)+,(a1)+
-	dbra	d3,_LAB_5538a
-_LAB_55390:
-	sub.w	d1,d0
-	subq.w	#1,d0
-	bgt.w	_LAB_55376
-	move.l	a0,d0
-	movem.l	(sp)+,d2-d3
-	unlk	a6
-	rts
+; _UnpackBits [$5535e-$553a0] is implemented in C (src/)
 
 ; _MoveMem [$553a0-$553be] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SetMem   [$553be]
-; called from: $70a28, _AddToParty, _AddUiGadget, _AimCursor, _AimMenu, _AimSelectTarget, _AnimateMissile, _AppraiseGems ...
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_SetMem:
-	movea.l	4(sp),a0
-	moveq	#0,d0
-	move.w	8(sp),d0
-	move.l	a0,d1
-	andi.b	#1,d1
-	bne.w	_LAB_553f4
-	move.b	d0,d1
-	andi.b	#3,d1
-	bne.w	_LAB_553f4
-	asr.l	#2,d0
-	move.w	10(sp),d1
-	asl.w	#8,d1
-	move.b	11(sp),d1
-	move.w	d1,-(sp)
-	swap	d1
-	move.w	(sp)+,d1
-	bra.w	_LAB_553ee
-_LAB_553ec:
-	move.l	d1,(a0)+
-_LAB_553ee:
-	dbra	d0,_LAB_553ec
-	rts
-_LAB_553f4:
-	move.b	11(sp),d1
-	bra.w	_LAB_553fc
-_LAB_553fa:
-	move.b	d1,(a0)+
-_LAB_553fc:
-	dbra	d0,_LAB_553fa
-	rts
+; _SetMem [$553be-$55402] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _MergePlanes4   [$55402]
