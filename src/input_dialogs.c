@@ -92,7 +92,7 @@ BYTE InputString(LONG p1,UBYTE *p2,WORD p3,WORD p4)
     PrintAtColour(*(WORD *)(&MessageWindowY + (LONG)MessageWindowDepth * 2),
                   *(WORD *)(&MessageWindowX + (LONG)MessageWindowDepth * 2) + 8000,
                   *(WORD *)(&MessageWindowColours + (LONG)MessageWindowDepth * 2),(LONG)LAB_4ea82 /* "%s" */,
-                  (LONG)p1);
+                  (WORD)((ULONG)p1 >> 0x10),(WORD)p1);
   }
   iVar11 = *(WORD *)(&MessageWindowX + (LONG)MessageWindowDepth * 2);
   if (p1 != 0) {

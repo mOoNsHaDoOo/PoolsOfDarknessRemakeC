@@ -78,7 +78,7 @@ void LoadGlibFile(WORD p1,LONG p2,WORD p3)
   p1_00 = (UBYTE *)ResourceAddr(p3);
   MoveMem(p1_00,(UBYTE *)p2_00,p3_00);
   if (local_14[0] != 0x474c4942) {
-    ShowError((LONG)LAB_51abe /* "LBLoad: Bad Lib: '%s'" */,(LONG)auStack_63);
+    ShowError((LONG)LAB_51abe /* "LBLoad: Bad Lib: '%s'" */,(WORD)((ULONG)auStack_63 >> 0x10),(WORD)auStack_63);
   }
   return;
 }

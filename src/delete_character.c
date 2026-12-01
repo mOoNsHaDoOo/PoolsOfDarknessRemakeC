@@ -42,7 +42,7 @@ void DeleteCharacterMenu(void)
         (*(Player * *)((UBYTE *)frame_ + 48)) = *(Player **)((LONG)(*(Player * *)((UBYTE *)frame_ + 48))->readied + 0x1e)) {
       cVar3 = IsNameInParty((*(Player * *)((UBYTE *)frame_ + 48)));
       if (cVar3 != '\0') {
-        lVar1 = FormatText((LONG)LAB_285dc /* "* %s" */,(LONG)(*(Player * *)((UBYTE *)frame_ + 48)));
+        lVar1 = FormatText((LONG)LAB_285dc /* "* %s" */,(WORD)((ULONG)(*(Player * *)((UBYTE *)frame_ + 48)) >> 0x10),(WORD)(*(Player * *)((UBYTE *)frame_ + 48)));
         strcpy((LONG)(*(Player * *)((UBYTE *)frame_ + 48)),lVar1);
       }
     }
@@ -62,7 +62,7 @@ void DeleteCharacterMenu(void)
           iVar2 = 0;
         }
         lVar1 = (LONG)(*(Player * *)((UBYTE *)frame_ + 48))->readied + (LONG)iVar2 + -0xc;
-        lVar1 = FormatText((LONG)LAB_285e1 /* "Delete %s forever? " */,(LONG)lVar1);
+        lVar1 = FormatText((LONG)LAB_285e1 /* "Delete %s forever? " */,(WORD)((ULONG)lVar1 >> 0x10),(WORD)lVar1);
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),lVar1);
         cVar4 = AskYesNo(((UBYTE *)((UBYTE *)frame_ + 7)));
         if (cVar4 != '\0') {

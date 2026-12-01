@@ -206,7 +206,7 @@ void GameSpeedMenu(void)
     lVar1 = ByteToText((UWORD)GameVars->game_speed);
     lVar1 = FormatText((LONG)LAB_1171c /* "%s%s" */,(WORD)((ULONG)DAT_733e2 >> 0x10)
                        ,(*(WORD *)((UBYTE *)&DAT_733e2 + 2)),
-                       (LONG)lVar1);
+                       (WORD)((ULONG)lVar1 >> 0x10),(WORD)lVar1);
     PrintAt(1,0x12,10,0,lVar1);
     SetMem(&MenuEntries,0x28,0xff);
     local_5 = 0;

@@ -24,7 +24,7 @@ convertiti), leggibile e commentato.
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea` non
   sono più prese per funzioni)
-* **1336 in C o librerie SAS/C** (1275 generate, verificate dal test differenziale; 4 scritte a
+* **1339 in C o librerie SAS/C** (1278 generate, verificate dal test differenziale; 4 scritte a
   mano leggibili; 48 stub di amiga.lib sostituiti da chiamate dirette all'OS
   tramite le pragma dell'NDK 1.3; 9 funzioni del runtime prese da scs.lib/amiga.lib);
   il build ibrido arriva all'intro e al titolo in FS-UAE
@@ -36,7 +36,7 @@ convertiti), leggibile e commentato.
   passano da routine della runtime con gli argomenti in D0/D1, sono
   operatori C (`/`, `%`, `*`): `sigs.py` dichiara a Ghidra le routine con gli
   argomenti nei registri e `ghidra2c.py` traduce le chiamate
-* 284 ancora in assembler: runtime Lattice (startup, I/O), il driver
+* 281 ancora in assembler: runtime Lattice (startup, I/O), il driver
   audio, le funzioni che toccano direttamente i registri custom (`$DFFxxx`:
   Ghidra non dà la dimensione dell'accesso in modo affidabile), funzioni con
   passaggio di valori nei registri, e quelle che il test differenziale trova

@@ -364,7 +364,7 @@ void EclJournalEntry(void)
   TextRow = 0x11;
   TextColumn = 1;
   lVar1 = ByteToText(p1);
-  lVar1 = FormatText((LONG)LAB_305e2 /* "This is recorded as journal entry %s." */,(LONG)lVar1);
+  lVar1 = FormatText((LONG)LAB_305e2 /* "This is recorded as journal entry %s." */,(WORD)((ULONG)lVar1 >> 0x10),(WORD)lVar1);
   strcpy((LONG)auStack_2d,lVar1);
   PrintTextBox(1,0x11,0x26,0x16,10,0,1,auStack_2d);
   strcpy((LONG)auStack_2d,(LONG)DAT_731be);

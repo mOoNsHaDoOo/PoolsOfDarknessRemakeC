@@ -41,7 +41,7 @@ void AskForDisk(WORD p1,WORD p2,LONG p3)
       (*(UBYTE *)((UBYTE *)&p2 + 1)) = DAT_73888;
     }
     if ((BYTE)p2 == '\0') {
-      FormatTo((LONG)auStack_67,(LONG)LAB_4f75b /* "'%s' not found" */,(LONG)p3);
+      FormatTo((LONG)auStack_67,(LONG)LAB_4f75b /* "'%s' not found" */,(WORD)((ULONG)p3 >> 0x10),(WORD)p3);
     }
     else {
       if ((BYTE)p2 == ' ') {
@@ -53,7 +53,7 @@ void AskForDisk(WORD p1,WORD p2,LONG p3)
       else {
         pcVar1 = "Disk %c";
       }
-      FormatTo((LONG)auStack_67,(LONG)LAB_4f726 /* "Insert %s and Press a Key" */,(LONG)pcVar1);
+      FormatTo((LONG)auStack_67,(LONG)LAB_4f726 /* "Insert %s and Press a Key" */,(WORD)((ULONG)pcVar1 >> 0x10),(WORD)pcVar1);
     }
   }
   else if ((BYTE)p1 == 2) {
@@ -63,7 +63,7 @@ void AskForDisk(WORD p1,WORD p2,LONG p3)
     else {
       pcVar1 = "write";
     }
-    FormatTo((LONG)auStack_67,(LONG)LAB_4f76a /* "Disk %s error" */,(LONG)pcVar1);
+    FormatTo((LONG)auStack_67,(LONG)LAB_4f76a /* "Disk %s error" */,(WORD)((ULONG)pcVar1 >> 0x10),(WORD)pcVar1);
   }
   if ((BYTE)p1 != '\0') {
     DAT_75096 = DrawingHidden();

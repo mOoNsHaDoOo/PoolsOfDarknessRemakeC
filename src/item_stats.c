@@ -249,7 +249,7 @@ void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
       if ((p3->type == 0x49) && (cVar3 == 2)) {
         lVar2 = FormatText((LONG)LAB_28ca7 /* "%d" */,(UWORD)p3->quantity);
         strcpy((LONG)auStack_31,lVar2);
-        lVar2 = FormatText((LONG)LAB_28caa /* "%s%s" */,uVar6,(WORD)p3,(LONG)auStack_31);
+        lVar2 = FormatText((LONG)LAB_28caa /* "%s%s" */,uVar6,(WORD)p3,(WORD)((ULONG)auStack_31 >> 0x10),(WORD)auStack_31);
         strcpy((LONG)p3,lVar2);
       }
       else {

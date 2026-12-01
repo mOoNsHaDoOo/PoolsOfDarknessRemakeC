@@ -226,7 +226,8 @@ void SilencedEffect(Player *p1,WORD p2,WORD p3,WORD p4)
       p4_00 = 1;
       p3_00 = 10;
       p2_00 = (UBYTE *)
-              FormatText((LONG)LAB_243f6 /* "is %s" */,(LONG)DAT_71ffc);
+              FormatText((LONG)LAB_243f6 /* "is %s" */,(WORD)((ULONG)DAT_71ffc >> 0x10),
+                         (*(WORD *)((UBYTE *)&DAT_71ffc + 2)));
       PlayerMessage(p1,p2_00,p3_00,p4_00);
     }
     if (p1->turn->spell != 0) {

@@ -105,7 +105,7 @@ void InsertSpellEntry(WORD p1)
   if (1 < (UBYTE)(&SpellListCounts)[(WORD)uVar5]) {
     lVar4 = ByteToText((UWORD)(UBYTE)(&SpellListCounts)[(WORD)uVar5]);
     lVar4 = FormatText((LONG)LAB_45720 /* "%s (%s)" */,(LONG)(*(LONG *)((UBYTE *)frame_ + 4)),
-                       (LONG)lVar4);
+                       (WORD)((ULONG)lVar4 >> 0x10),(WORD)lVar4);
     strcpy((*(LONG *)((UBYTE *)frame_ + 4)),lVar4);
   }
   if ((UWORD)(UBYTE)(&SpellMenuIds)[(WORD)uVar5] != (p1 & 0x7fU)) {

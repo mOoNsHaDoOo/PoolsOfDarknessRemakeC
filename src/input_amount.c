@@ -29,7 +29,7 @@ WORD InputAmount(LONG p1,UBYTE *p2,WORD p3)
   ClearStatusLine();
   PrintAt(0,0x18,p3 & 0xff,0,(LONG)p2);
   uVar1 = strlen(p2);
-  FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 17)),(LONG)LAB_3b7f4 /* "%l" */,(LONG)p1);
+  FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 17)),(LONG)LAB_3b7f4 /* "%l" */,(WORD)((ULONG)p1 >> 0x10),(WORD)p1);
   ((UBYTE *)((UBYTE *)frame_ + 10))[0] = 0;
   UpdateScreen();
   bVar4 = (UBYTE)uVar1;

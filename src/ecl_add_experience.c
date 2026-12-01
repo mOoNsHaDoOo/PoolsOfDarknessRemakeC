@@ -157,7 +157,7 @@ void EclAddExperience(void)
   if ((BYTE)sVar3 == '\0') {
     if (CurrentPlayer->active != 0) {
       p8 = (UBYTE *)
-           FormatText((LONG)LAB_2fdd4 /* "Congratulations %s gains experience!" */,(LONG)CurrentPlayer->name);
+           FormatText((LONG)LAB_2fdd4 /* "Congratulations %s gains experience!" */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),(WORD)CurrentPlayer->name);
       PrintTextBox(1,0x11,0x26,0x16,10,0,1,p8);
       WaitShort();
       bVar4 = 0;

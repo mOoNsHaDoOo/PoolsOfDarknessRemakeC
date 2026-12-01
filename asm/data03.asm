@@ -20,7 +20,6 @@
 	xdef	_ALV_704aa
 	xdef	_ALV_704bc
 	xdef	_ALV_704c2
-	xdef	_ALV_704c8
 	xdef	_ALV_704d4
 	xdef	_ALV_704e6
 	xdef	_ALV_704ec

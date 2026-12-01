@@ -140,7 +140,8 @@ void PoisonOnHit(UBYTE *p1,WORD p2)
     ActionTarget = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc);
     cVar1 = SavingThrow(ActionTarget,0,(WORD)(BYTE)p2);
     p8 = (UBYTE *)
-         FormatText((LONG)LAB_25334 /* "is %s" */,(LONG)DAT_72084);
+         FormatText((LONG)LAB_25334 /* "is %s" */,(WORD)((ULONG)DAT_72084 >> 0x10),
+                    (*(WORD *)((UBYTE *)&DAT_72084 + 2)));
     ApplySpellEffect(ActionTarget,EF_POISONED,0,0xff,0,1,(WORD)cVar1,p8);
     WaitShort();
     cVar1 = FindEffect(ActionTarget,EF_POISONED,auStack_8);

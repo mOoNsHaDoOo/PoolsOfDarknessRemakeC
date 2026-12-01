@@ -8,7 +8,8 @@
 	xdef	_StrengthIndex
 	xdef	_StrengthWeightAllowance
 	xdef	_LAB_29bca
-	xdef	_PrintPlayerName
+	xdef	_LAB_29d78
+	xdef	_LAB_29d7b
 	xref	_IsHelpless
 	xref	_ComputeMovement
 	xref	_RecalcStats
@@ -25,6 +26,7 @@
 	xref	_ShowStatus
 	xref	_PlayerMessage
 	xref	_ClearMessageArea
+	xref	_PrintPlayerName
 	xref	_CopyMissileFrame
 	xref	_LoadMissileFrames
 	xref	_MissileCellToRow
@@ -35,9 +37,6 @@
 	xref	_FindEffect
 	xref	_UpdateDyingStatus
 	xref	_ReportHealing
-	xref	_ALV_7036c
-	xref	_ALV_70588
-	xref	_GameMode
 
 	section	text,code
 
@@ -231,73 +230,7 @@ _LAB_29bca:
 
 ; _ClearMessageArea [$29ca6-$29cde] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PrintPlayerName   [$29cde]
-; called from: $70230, _AppraiseGems, _AskLoseScrollSpells, _CastSpellMessage, _ChooseSpell, _DealDamage, _DropItemToVault, _PlayerMessage ...
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte
-;----------------------------------------------------------------------
-_PrintPlayerName:
-	movem.l	d2-d4/a2,-(sp)
-	movea.l	20(sp),a2
-	move.b	25(sp),d3
-	move.b	27(sp),d4
-	tst.b	388(a2)
-	bne.w	_LAB_29cf8
-	moveq	#4,d2
-	bra.w	_LAB_29d18
-_LAB_29cf8:
-	cmpi.b	#1,95(a2)
-	bne.w	_LAB_29d0c
-	cmpi.b	#5,_GameMode(a4)
-	bne.w	_LAB_29d0c
-	moveq	#9,d2
-	bra.w	_LAB_29d18
-_LAB_29d0c:
-	tst.b	203(a2)
-	beq.w	_LAB_29d16
-	moveq	#$d,d2
-	bra.w	_LAB_29d18
-_LAB_29d16:
-	moveq	#$a,d2
-_LAB_29d18:
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	pea	_LAB_29d78(pc)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	tst.b	45(sp)
-	lea	16(sp),sp
-	beq.w	_LAB_29d72
-	pea	_LAB_29d7b(pc)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d3,d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	12(sp),sp
-_LAB_29d72:
-	movem.l	(sp)+,d2-d4/a2
-	rts
+; _PrintPlayerName [$29cde-$29d78] is implemented in C (src/)
 _LAB_29d78:
 	dc.b	$25,$73,$00
 _LAB_29d7b:

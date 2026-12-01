@@ -220,7 +220,7 @@ void SaveCharacter(Player *p1,LONG p2)
     while ((cVar3 == '\0' &&
            (cVar3 = TryLoadFile(0x73,(LONG)local_2d,0,(UBYTE *)0x0), cVar3 != '\0'))) {
       DrawPlainFrame();
-      lVar1 = FormatText((LONG)LAB_3657d /* "Update %s?" */,(LONG)p1->name);
+      lVar1 = FormatText((LONG)LAB_3657d /* "Update %s?" */,(WORD)((ULONG)p1->name >> 0x10),(WORD)p1->name);
       strcpy((LONG)auStack_56,lVar1);
       cVar3 = AskYesNo(auStack_56);
       if (cVar3 == '\0') {

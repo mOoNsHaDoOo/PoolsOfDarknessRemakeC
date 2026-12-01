@@ -146,13 +146,13 @@ void DrawIconEditor(void)
   DrawPlainFrame();
   SetCurrentPicture((UBYTE *)0x0);
   DrawResourcePicture(0x1f4c,0x1fb0,1,0x17);
-  PrintAt(1,1,10,0,(LONG)LAB_1d554 /* "%s" */,(LONG)CurrentPlayer->name);
+  PrintAt(1,1,10,0,(LONG)LAB_1d554 /* "%s" */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),(WORD)CurrentPlayer->name);
   if ((CurrentPlayer->control & 0x80) != 0) {
     p5 = "(NPC)";
     uVar8 = 0xa0000;
     sVar7 = 1;
     sVar2 = strlen(CurrentPlayer->name);
-    PrintAt(sVar2 + 3,sVar7,(LONG)uVar8,(LONG)p5);
+    PrintAt(sVar2 + 3,sVar7,(WORD)((ULONG)uVar8 >> 0x10),(WORD)uVar8,(LONG)p5);
   }
   strcpy((LONG)auStack_55,(LONG)(&DAT_7324a)[(WORD)(BYTE)CurrentPlayer->sex]);
   PrintAt(1,2,10,0,(LONG)auStack_55);

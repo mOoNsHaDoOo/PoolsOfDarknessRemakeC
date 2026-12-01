@@ -68,13 +68,13 @@ void ChooseCoinType(WORD p1)
         (*(UBYTE *)((UBYTE *)frame_ + 99)) = cVar7 - (BYTE)sVar3;
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 47)),(LONG)LAB_33946);
         for (bVar6 = 1; bVar6 <= (*(UBYTE *)((UBYTE *)frame_ + 99)); bVar6++) {
-          lVar2 = FormatText((LONG)LAB_33947 /* "%s " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 47)));
+          lVar2 = FormatText((LONG)LAB_33947 /* "%s " */,(WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 47)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 47)));
           strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 47)),lVar2);
         }
         lVar2 = FormatText((LONG)LAB_3394b /* "%s%s%s" */,(WORD)((ULONG)(&DAT_73252)[(WORD)cVar5] >> 0x10),
                            (WORD)(&DAT_73252)[(WORD)cVar5],
                            (LONG)((UBYTE *)((UBYTE *)frame_ + 47)),
-                           (LONG)((UBYTE *)((UBYTE *)frame_ + 64)));
+                           (WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 64)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 64)));
         strcpy((LONG)(*(Player * *)((UBYTE *)frame_ + 90)),lVar2);
         *(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 90))->readied + 0x1d) = 0;
       }
@@ -107,21 +107,21 @@ void ChooseCoinType(WORD p1)
         sVar3 = StrLength((LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
         if (sVar3 < 8) {
           if (cVar5 == 1) {
-            lVar2 = FormatText((LONG)LAB_3396e /* "How many %swill you deposit? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
+            lVar2 = FormatText((LONG)LAB_3396e /* "How many %swill you deposit? " */,(WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 6)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 6)));
             strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 6)),lVar2);
           }
           else {
-            lVar2 = FormatText((LONG)LAB_3398c /* "How much %swill you deposit? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
+            lVar2 = FormatText((LONG)LAB_3398c /* "How much %swill you deposit? " */,(WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 6)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 6)));
             strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 6)),lVar2);
           }
         }
         else {
-          lVar2 = FormatText((LONG)LAB_33952 /* "How much %sdo you deposit? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
+          lVar2 = FormatText((LONG)LAB_33952 /* "How much %sdo you deposit? " */,(WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 6)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 6)));
           strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 6)),lVar2);
         }
       }
       else {
-        lVar2 = FormatText((LONG)LAB_339aa /* "How much %swill you drop? " */,(LONG)((UBYTE *)((UBYTE *)frame_ + 6)));
+        lVar2 = FormatText((LONG)LAB_339aa /* "How much %swill you drop? " */,(WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 6)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 6)));
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 6)),lVar2);
       }
       uVar4 = InputAmount((ULONG)*(UWORD *)((LONG)CurrentPlayer->readied +

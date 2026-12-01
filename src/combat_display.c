@@ -5,9 +5,9 @@
  *   LongToText, DexterityAcBonus, DexterityMissileBonus,
  *   StrengthHitBonus, StrengthDamageBonus, MarkSpellCast,
  *   DestroyItem, GiveItemCopy, ShowStatus, PlayerMessage,
- *   ClearMessageArea, CopyMissileFrame, LoadMissileFrames,
- *   MissileCellToRow, MissileCellToColumn, DrawMissileFrame,
- *   FindEffect, UpdateDyingStatus, ReportHealing
+ *   ClearMessageArea, PrintPlayerName, CopyMissileFrame,
+ *   LoadMissileFrames, MissileCellToRow, MissileCellToColumn,
+ *   DrawMissileFrame, FindEffect, UpdateDyingStatus, ReportHealing
  * Prototypes: include/combat_display.h;
  * the other functions of the module: asm/m292ca.asm */
 
@@ -27,6 +27,8 @@ extern volatile UWORD ItemPool;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_29718[];
 extern __far BYTE LAB_29bca[];
+extern __far BYTE LAB_29d78[];
+extern __far UBYTE LAB_29d7b;
 extern __far BYTE LAB_2a830[];
 extern __far BYTE LAB_2a840[];
 extern volatile UBYTE MovementRate;
@@ -539,6 +541,41 @@ void ClearMessageArea(void)
   }
   else {
     ClearTextArea(1,0x12,0x26,0x16);
+  }
+  return;
+}
+
+/*
+ * PrintPlayerName   [$29cde, original module m292ca]
+ * called from: AppraiseGems, AskLoseScrollSpells, CastSpellMessage, ChooseSpell, DealDamage, DropItemToVault, PlayerMessage, PrintPartyRow ...
+ */
+void PrintPlayerName(Player *p1,WORD p2,WORD p3,WORD p4)
+
+{
+  UWORD uVar1;
+  WORD sVar2;
+  LONG lVar3;
+  UBYTE *p5;
+  
+  if (p1->active == 0) {
+    uVar1 = 4;
+  }
+  else if ((p1->combat_side == 1) && (GameMode == GM_COMBAT)) {
+    uVar1 = 9;
+  }
+  else if (p1->can_advance_level == 0) {
+    uVar1 = 10;
+  }
+  else {
+    uVar1 = 0xd;
+  }
+  PrintAt(p2 & 0xff,p3 & 0xff,uVar1,0,(LONG)LAB_29d78 /* "%s" */,p1->name);
+  if ((BYTE)p4 != '\0') {
+    p5 = &LAB_29d7b;
+    lVar3 = (ULONG)uVar1 << 0x10;
+    uVar1 = p3 & 0xff;
+    sVar2 = StrLength((LONG)p1->name);
+    PrintAt((p2 & 0xffU) + sVar2,uVar1,(WORD)((ULONG)lVar3 >> 0x10),(WORD)lVar3,(LONG)p5);
   }
   return;
 }

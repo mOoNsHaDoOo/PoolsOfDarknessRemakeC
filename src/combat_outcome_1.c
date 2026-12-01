@@ -225,7 +225,7 @@ void ShowCombatResults(LONG p1)
       ClearMem((LONG)&PooledMoney,0xc);
     }
   }
-  FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 85)),(LONG)LAB_3e443 /* "%l" */,(LONG)p1);
+  FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 85)),(LONG)LAB_3e443 /* "%l" */,(WORD)((ULONG)p1 >> 0x10),(WORD)p1);
   p2 = FormatText((LONG)LAB_3e446 /* "%s%ld" */,DAT_73436,p1);
   strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),p2);
   if (GameVars->no_combat_xp == 0) {

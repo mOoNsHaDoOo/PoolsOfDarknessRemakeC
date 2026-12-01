@@ -387,6 +387,7 @@
 0x29b9e ShowStatus
 0x29bce PlayerMessage
 0x29ca6 ClearMessageArea
+0x29cde PrintPlayerName
 0x29d7e CopyMissileFrame
 0x29dd6 LoadMissileFrames
 0x29e32 MissileCellToRow
@@ -559,6 +560,7 @@
 0x3362c ChooseCoinType
 0x339c6 CannotCarry
 0x33ad4 CyclePartyMember
+0x33b64 ChooseSpell
 0x33cd2 CanLayOnHands
 0x33d30 CanCureDisease
 0x33e7a PaladinCureDisease
@@ -833,6 +835,7 @@
 0x4408e SpellPowerWordKill
 0x4417a SpellSummon
 0x445ea ItemHoldsSpells
+0x44742 CastSpellMessage
 0x4482c BreathPoison
 0x449c8 BreathLightning
 0x44ad6 GazeAttack

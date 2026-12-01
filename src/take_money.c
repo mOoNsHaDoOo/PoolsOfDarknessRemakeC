@@ -60,7 +60,7 @@ void TakeMoney(void)
                  (WORD)(&PooledMoney)[(WORD)cVar4]);
         lVar2 = FormatText((LONG)LAB_3c0be /* "%s %s" */,(WORD)((ULONG)(&DAT_73252)[(WORD)cVar4] >> 0x10),
                            (WORD)(&DAT_73252)[(WORD)cVar4],
-                           (LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
+                           (WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 4)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 4)));
         strcpy((LONG)(*(Player * *)((UBYTE *)frame_ + 64)),lVar2);
         *(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1d) = 0;
       }

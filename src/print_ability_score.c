@@ -45,13 +45,13 @@ void PrintAbilityScore(WORD p1,WORD p2)
     lVar1 = ByteToText((UWORD)CurrentPlayer->exc_strength);
     strcpy((LONG)auStack_2d,lVar1);
     if (CurrentPlayer->exc_strength < 10) {
-      lVar1 = FormatText((LONG)LAB_3148e /* "0%s" */,(LONG)auStack_2d);
+      lVar1 = FormatText((LONG)LAB_3148e /* "0%s" */,(WORD)((ULONG)auStack_2d >> 0x10),(WORD)auStack_2d);
       strcpy((LONG)auStack_2d,lVar1);
     }
     if (CurrentPlayer->exc_strength == 100) {
       strcpy((LONG)auStack_2d,(LONG)LAB_31492 /* "00" */);
     }
-    lVar1 = FormatText((LONG)LAB_31495 /* "(%s)" */,(LONG)auStack_2d);
+    lVar1 = FormatText((LONG)LAB_31495 /* "(%s)" */,(WORD)((ULONG)auStack_2d >> 0x10),(WORD)auStack_2d);
     PrintAt(7,9,p3,0,lVar1);
   }
   if ((CurrentPlayer->ability[(WORD)(BYTE)p1].current == CurrentPlayer->ability[(WORD)(BYTE)p1].base)

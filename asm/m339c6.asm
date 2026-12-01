@@ -4,19 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_ChooseSpell
+	xdef	_LAB_33cc8
 	xref	_CannotCarry
 	xref	_CyclePartyMember
-	xref	_ALV_7022e
-	xref	_ALV_7036c
-	xref	_ALV_70588
-	xref	_ALV_705d0
-	xref	_ALV_70678
-	xref	_ALV_7067e
-	xref	_ALV_70822
-	xref	_ALV_70846
-	xref	_CurrentPlayer
-	xref	_GameMode
+	xref	_ChooseSpell
 
 	section	text,code
 
@@ -24,126 +15,7 @@
 
 ; _CyclePartyMember [$33ad4-$33b64] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ChooseSpell   [$33b64]
-; called from: $7040a, _BeginCasting, _CampCastMenu, _CharacterViewMenu, _MemorizeMenu, _ScribeMenu, _TrainCharacter, _UseItemInCombat
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) long
-;----------------------------------------------------------------------
-_ChooseSpell:
-	movem.l	d2-d5/a2-a3,-(sp)
-	move.b	29(sp),d4
-	move.b	31(sp),d3
-	movea.l	32(sp),a3
-	move.l	36(sp),d5
-	moveq	#0,d0
-	move.b	d4,d0
-	bra.w	_LAB_33bc4
-_LAB_33b7e:
-	lea	_LAB_33c72(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33b84:
-	lea	_LAB_33c7c(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33b8a:
-	lea	_LAB_33c88(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33b90:
-	lea	_LAB_33c92(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33b96:
-	lea	_LAB_33c9c(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33b9c:
-	lea	_LAB_33ca7(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33ba2:
-	lea	_LAB_33cb1(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33ba8:
-	lea	_LAB_33cbd(pc),a2
-	bra.w	_LAB_33bd4
-_LAB_33bae:
-	lea	_LAB_33cc7(pc),a2
-	bra.w	_LAB_33bd4
-_JTAB_33bb4:
-	dc.w	_LAB_33b7e-_LAB_33bd2
-	dc.w	_LAB_33b84-_LAB_33bd2
-	dc.w	_LAB_33b8a-_LAB_33bd2
-	dc.w	_LAB_33b96-_LAB_33bd2
-	dc.w	_LAB_33b9c-_LAB_33bd2
-	dc.w	_LAB_33ba2-_LAB_33bd2
-	dc.w	_LAB_33ba8-_LAB_33bd2
-	dc.w	_LAB_33b90-_LAB_33bd2
-_LAB_33bc4:
-	cmpi.w	#8,d0
-	bcc.w	_LAB_33bae
-	add.w	d0,d0
-	move.w	_JTAB_33bb4(pc,d0.w),d0
-_LAB_33bd0:
-	jmp	_LAB_33bd2(pc,d0.w)
-_LAB_33bd2	equ	_LAB_33bd0+2
-_LAB_33bd4:
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7067e(a4)                     ; far call -> _BuildSpellList
-	movea.l	d5,a0
-	move.b	d0,(a0)
-	movea.l	d5,a0
-	tst.b	(a0)
-	addq.w	#2,sp
-	beq.w	_LAB_33c66
-	tst.w	(a3)
-	blt.w	_LAB_33bf4
-	cmpi.b	#1,d3
-	bne.w	_LAB_33c0c
-_LAB_33bf4:
-	cmpi.b	#5,_GameMode(a4)
-	beq.w	_LAB_33c08
-	cmpi.b	#2,d3
-	beq.w	_LAB_33c06
-	jsr	_ALV_70846(a4)                     ; far call -> _DrawTextOnlyFrame
-_LAB_33c06:
-	bra.w	_LAB_33c0c
-_LAB_33c08:
-	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
-_LAB_33c0c:
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
-	move.l	a2,-(sp)
-	pea	_LAB_33cc8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	movea.l	_CurrentPlayer(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
-	addq.w	#4,sp
-	addq.w	#4,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.l	a3,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70678(a4)                     ; far call -> _SpellListMenu
-	move.b	d0,d2
-	lea	28(sp),sp
-	bra.w	_LAB_33c68
-_LAB_33c66:
-	moveq	#0,d2
-_LAB_33c68:
-	moveq	#0,d0
-	move.b	d2,d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _ChooseSpell [$33b64-$33c72] is implemented in C (src/)
 _LAB_33c72:
 	dc.b	'in Memory',0
 _LAB_33c7c:

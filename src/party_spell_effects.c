@@ -92,7 +92,7 @@ void ShowPartySpellEffects(void)
       if (bVar2) {
         cVar3++;
         p3 = &(*(Player * *)((UBYTE *)frame_ + 44));
-        p2 = FormatText((LONG)LAB_111f2 /* " %s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
+        p2 = FormatText((LONG)LAB_111f2 /* " %s" */,(WORD)((ULONG)((UBYTE *)((UBYTE *)frame_ + 2)) >> 0x10),(WORD)((UBYTE *)((UBYTE *)frame_ + 2)));
         AddTextListLine(0,p2,(UBYTE *)p3);
       }
     }

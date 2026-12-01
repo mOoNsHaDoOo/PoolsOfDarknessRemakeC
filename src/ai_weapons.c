@@ -316,7 +316,7 @@ void DealDamage(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6)
     strcpy((LONG)auStack_56,(LONG)LAB_182b2);
   }
   if ((BYTE)p6 == '\0') {
-    lVar3 = FormatText((LONG)LAB_182f9 /* "%sand Misses" */,(LONG)auStack_56);
+    lVar3 = FormatText((LONG)LAB_182f9 /* "%sand Misses" */,(WORD)((ULONG)auStack_56 >> 0x10),(WORD)auStack_56);
     strcpy((LONG)auStack_56,lVar3);
   }
   else {
@@ -326,17 +326,17 @@ void DealDamage(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6)
     else {
       lVar3 = ByteToText(p5);
       lVar3 = FormatText((LONG)LAB_182c7 /* "%sHitting for %s" */,(LONG)auStack_56,
-                         (LONG)lVar3);
+                         (WORD)((ULONG)lVar3 >> 0x10),(WORD)lVar3);
       strcpy((LONG)auStack_56,lVar3);
       if (p5 == 1) {
-        lVar3 = FormatText((LONG)LAB_182d8 /* "%s point " */,(LONG)auStack_56);
+        lVar3 = FormatText((LONG)LAB_182d8 /* "%s point " */,(WORD)((ULONG)auStack_56 >> 0x10),(WORD)auStack_56);
         strcpy((LONG)auStack_56,lVar3);
       }
       else {
-        lVar3 = FormatText((LONG)LAB_182e2 /* "%s points " */,(LONG)auStack_56);
+        lVar3 = FormatText((LONG)LAB_182e2 /* "%s points " */,(WORD)((ULONG)auStack_56 >> 0x10),(WORD)auStack_56);
         strcpy((LONG)auStack_56,lVar3);
       }
-      lVar3 = FormatText((LONG)LAB_182ed /* "%sof damage" */,(LONG)auStack_56);
+      lVar3 = FormatText((LONG)LAB_182ed /* "%sof damage" */,(WORD)((ULONG)auStack_56 >> 0x10),(WORD)auStack_56);
       strcpy((LONG)auStack_56,lVar3);
     }
     UpdateDyingStatus(p2,p4);

@@ -267,12 +267,12 @@ void ResourceShift(WORD p1,LONG p2,LONG p3)
   
   lVar1 = ResourceSize(p1);
   if ((p2 < 0) || (lVar1 < p2)) {
-    ShowError((LONG)LAB_5169e /* "FCInsDel: Invalid offset %l" */,(LONG)p2);
+    ShowError((LONG)LAB_5169e /* "FCInsDel: Invalid offset %l" */,(WORD)((ULONG)p2 >> 0x10),(WORD)p2);
   }
   else {
     if (p3 < 0) {
       if (lVar1 < p2 - p3) {
-        ShowError((LONG)LAB_516ba /* "FCInsDel: bad length %l" */,(LONG)p3);
+        ShowError((LONG)LAB_516ba /* "FCInsDel: bad length %l" */,(WORD)((ULONG)p3 >> 0x10),(WORD)p3);
         return;
       }
     }

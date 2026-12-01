@@ -255,6 +255,7 @@ def concat_address(body):
 
 
 VARIADIC_NAMES = set()
+VARIADIC_FIXED = {}        # variadic function -> number of fixed parameters
 MERGE_RX = re.compile(r'\(WORD\)\(\(ULONG\)([A-Za-z_][\w.>-]*|\(\w+\)[A-Za-z_]\w*) >> 0x10\),\s*\(WORD\)\1(?=[,)])')
 
 
@@ -272,7 +273,12 @@ def merge_variadic_longs(t):
             depth += {'(': 1, ')': -1}.get(t[j], 0)
             j += 1
         out.append(t[i:m.end()])
-        out.append(MERGE_RX.sub(r'(LONG)\1', t[m.end():j]))
+        # only the variable arguments: a fixed parameter is prototyped
+        # (a WORD parameter would get only the low word of the long)
+        args, _ = split_args(t[:j - 1] + ')', m.end())
+        nf = VARIADIC_FIXED.get(m.group(1), 0)
+        head, tail = args[:nf], args[nf:]
+        out.append(','.join(head + ([MERGE_RX.sub(r'(LONG)\1', ','.join(tail))] if tail else [])) + ')')
         i = j
     out.append(t[i:])
     return ''.join(out)
@@ -357,6 +363,10 @@ def main():
     for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
         if l.startswith('FUNC ') and l.rstrip().endswith('...'):
             variadic.add(int(l.split()[1], 16))
+    for l in open(os.path.join(ROOT, 'build/ghidra_apply.txt')):
+        if l.startswith('FUNC ') and l.rstrip().endswith('...'):
+            f = l.split()
+            VARIADIC_FIXED[addr_name(int(f[1], 16), names, p)] = len(f) - 5
     for v in variadic:
         VARIADIC_NAMES.add(addr_name(v, names, p))
     skip_manual = set()

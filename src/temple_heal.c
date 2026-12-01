@@ -153,7 +153,7 @@ void TempleHealMenu(void)
   (*(UWORD *)((UBYTE *)frame_ + 14)) = 0;
   do {
     ClearTextArea(1,0x13,0x26,0x13);
-    PrintAt(1,0x13,0xf,0,(LONG)LAB_4a9f6 /* "%s" */,(LONG)CurrentPlayer->name)
+    PrintAt(1,0x13,0xf,0,(LONG)LAB_4a9f6 /* "%s" */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),(WORD)CurrentPlayer->name)
     ;
     lVar2 = WordToText((UWORD)CurrentPlayer->hp);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),lVar2);
@@ -166,10 +166,11 @@ void TempleHealMenu(void)
     }
     PrintAt(0x12,0x13,p3,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
     lVar2 = WordToText((UWORD)CurrentPlayer->hp_max);
-    FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)LAB_4a9f9 /* "/%s" */,(LONG)lVar2);
+    FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 2)),(LONG)LAB_4a9f9 /* "/%s" */,(WORD)((ULONG)lVar2 >> 0x10),(WORD)lVar2);
     PrintAt((uVar4 & 0xff) + 0x12,0x13,0xf,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
     PrintAt(1,1,0xf,0,(LONG)LAB_4a9fd /* "%s%s" */,(LONG)CurrentPlayer->name,
-            (LONG)DAT_73476);
+            (WORD)((ULONG)DAT_73476 >> 0x10),
+            (*(WORD *)((UBYTE *)&DAT_73476 + 2)));
     MenuInitEntries(1);
     cVar5 = ListMenu((LONG)DAT_7347a,(LONG)DAT_7358a,2,3,0x26,0xf,(*(Player * *)((UBYTE *)frame_ + 22)),1,0
                      ,&(*(UBYTE *)((UBYTE *)frame_ + 17)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 18)));

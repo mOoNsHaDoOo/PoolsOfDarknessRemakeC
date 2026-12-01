@@ -26,18 +26,20 @@ void AskAreYouSure(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   if (CurrentPlayer != 0) {
-    lVar1 = FormatText((LONG)LAB_286dc /* "Drop %s forever? " */,(LONG)CurrentPlayer->name);
+    lVar1 = FormatText((LONG)LAB_286dc /* "Drop %s forever? " */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),(WORD)CurrentPlayer->name);
     strcpy((LONG)auStack_2d,lVar1);
     cVar2 = AskYesNo(auStack_2d);
     if (cVar2 != '\0') {
       cVar2 = AskYesNo("Are you sure? ");
       if (cVar2 != '\0') {
         if (CurrentPlayer->active == 0) {
-          lVar1 = FormatText((LONG)LAB_286fd /* "You dump %s out back." */,(LONG)CurrentPlayer->name);
+          lVar1 = FormatText((LONG)LAB_286fd /* "You dump %s out back." */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),
+                             (WORD)CurrentPlayer->name);
           ShowStatus(lVar1);
         }
         else {
-          lVar1 = FormatText((LONG)LAB_28713 /* "%s bids you farewell." */,(LONG)CurrentPlayer->name);
+          lVar1 = FormatText((LONG)LAB_28713 /* "%s bids you farewell." */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),
+                             (WORD)CurrentPlayer->name);
           ShowStatus(lVar1);
         }
         DeleteCharacterFile(CurrentPlayer);
@@ -45,7 +47,7 @@ void AskAreYouSure(void)
         goto L_286ce;
       }
     }
-    lVar1 = FormatText((LONG)LAB_28729 /* "%s breathes a sigh of relief." */,(LONG)CurrentPlayer->name);
+    lVar1 = FormatText((LONG)LAB_28729 /* "%s breathes a sigh of relief." */,(WORD)((ULONG)CurrentPlayer->name >> 0x10),(WORD)CurrentPlayer->name);
     ShowStatus(lVar1);
   }
 L_286ce:

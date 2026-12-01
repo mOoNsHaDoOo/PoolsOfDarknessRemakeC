@@ -39,7 +39,7 @@ void PrintArmorClass(Player *p1,WORD p2,WORD p3)
   strcpy((LONG)auStack_55,lVar2);
   StrCat((LONG)auStack_55,(LONG)LAB_29068 /* " " */);
   if (0 < (WORD)(bVar1 - 0x3c)) {
-    lVar2 = FormatText((LONG)LAB_2906a /* "-%s" */,(LONG)auStack_55);
+    lVar2 = FormatText((LONG)LAB_2906a /* "-%s" */,(WORD)((ULONG)auStack_55 >> 0x10),(WORD)auStack_55);
     strcpy((LONG)auStack_55,lVar2);
   }
   uVar3 = CONCAT22(p2,p3) & 0xff00ff;

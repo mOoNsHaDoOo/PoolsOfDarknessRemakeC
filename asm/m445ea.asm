@@ -5,22 +5,12 @@
 	include	"pod.i"
 
 	xdef	_RemoveItemSpell
-	xdef	_CastSpellMessage
+	xdef	_LAB_44822
 	xref	_ItemHoldsSpells
+	xref	_CastSpellMessage
 	xref	_ALV_70210
-	xref	_ALV_70222
-	xref	_ALV_70228
-	xref	_ALV_7022e
-	xref	_ALV_7036c
-	xref	_ALV_70396
-	xref	_ALV_703a2
-	xref	_ALV_704c8
-	xref	_ALV_70588
 	xref	_ALV_7059a
-	xref	_ALV_705d0
 	xref	_ALV_70a20
-	xref	_SpellNames
-	xref	_GameMode
 	xref	_ItemPool
 
 	section	text,code
@@ -152,77 +142,7 @@ _LAB_44716:
 _LAB_4473e:
 	bra.w	_LAB_44676
 
-;----------------------------------------------------------------------
-; _CastSpellMessage   [$44742]
-; called from: $7066e, _CastSpell, _MemorizeNextSpell, _ScribeNextScroll
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) byte
-;----------------------------------------------------------------------
-_CastSpellMessage:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.b	21(sp),d2
-	cmpi.b	#5,_GameMode(a4)
-	bne.w	_LAB_4479c
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_44814(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_704c8(a4)                     ; far call -> _ClearMenuLine
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellNames(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	_LAB_44822(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$17,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	24(sp),sp
-	bra.w	_LAB_4480e
-_LAB_4479c:
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	clr.w	-(sp)
-	move.w	#$13,-(sp)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
-	move.l	34(sp),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$13,-(sp)
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
-	addq.w	#4,sp
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellNames(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	jsr	_ALV_70396(a4)                     ; far call -> _WaitGameSpeed
-	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
-	lea	42(sp),sp
-_LAB_4480e:
-	movem.l	(sp)+,d2/a2
-	rts
+; _CastSpellMessage [$44742-$44814] is implemented in C (src/)
 _LAB_44814:
 	dc.b	'Casts a Spell',0
 _LAB_44822:
