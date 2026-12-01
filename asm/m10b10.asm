@@ -4,24 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_10e2c
-	xdef	_LAB_10e48
-	xdef	_LAB_10e6c
-	xdef	_LAB_10e90
+	xdef	_MsgNoCopyableScrolls
+	xdef	_MsgSpellAlreadyKnown
+	xdef	_MsgAlreadyScribing
+	xdef	_MsgAlreadyScribing2
+	xdef	_MsgCannotScribe
 	xref	_ScribeMenu
 
 	section	text,code
 
 ; _ScribeMenu [$10b10-$10e14] is implemented in C (src/)
-_LAB_10e14:
+_MsgNoCopyableScrolls:
 	dc.b	'has no copyable scrolls',0
-_LAB_10e2c:
+_MsgSpellAlreadyKnown:
 	dc.b	'You already know that spell',0
-_LAB_10e48:
+_MsgAlreadyScribing:
 	dc.b	'You are already scribing that spell',0
-_LAB_10e6c:
+_MsgAlreadyScribing2:
 	dc.b	'You are already scribing that spell',0
-_LAB_10e90:
+_MsgCannotScribe:
 	dc.b	'You can not scribe that spell.',0
 	dc.b	$00
 

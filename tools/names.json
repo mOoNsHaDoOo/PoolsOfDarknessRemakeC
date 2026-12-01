@@ -2027,5 +2027,10 @@
  "0x757b1": "ExtraMageSpells",
  "0x10ada": "MsgCannotMemorize",
  "0x10af5": "MsgCannotMemorize2",
- "0x757c0": "SpellListFlag"
+ "0x757c0": "SpellListFlag",
+ "0x10e14": "MsgNoCopyableScrolls",
+ "0x10e2c": "MsgSpellAlreadyKnown",
+ "0x10e48": "MsgAlreadyScribing",
+ "0x10e6c": "MsgAlreadyScribing2",
+ "0x10e90": "MsgCannotScribe"
 }

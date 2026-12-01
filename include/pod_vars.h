@@ -23,6 +23,7 @@ extern struct GameVars *GameVars;       /* $757AC saved game state (ECL variable
 
 /* rules tables */
 extern struct SpellInfo SpellTable[];   /* $72726 */
+extern UBYTE BitMasks[8];               /* $721A8 1 << n */
 
 /* rest time shown in the camp menu ($757B2...) */
 extern UBYTE RestTimeField;             /* $757B2 */
