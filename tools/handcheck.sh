@@ -4,7 +4,7 @@
 #   tools/handcheck.sh 10006 10008 ...
 cd "$(dirname "$0")/.." || exit 1
 python3 -I tools/ghidra2c.py | tail -1
-rm -rf build/cobj
+
 make -k -j3 $(ls src/*.c | sed 's#src/\(.*\)\.c#build/cobj/\1.o#') > build/cmake.log 2>&1
 for f in build/cobj/*.clog; do
   s=src/$(basename "$f" .clog).c
@@ -13,9 +13,9 @@ for f in build/cobj/*.clog; do
   fi
 done
 python3 -I tools/cfix.py
-rm -f asm/m*.asm asm/data*.asm build/pod build/pod.with
+rm -f build/pod build/pod.with
 python3 -I tools/modules.py orig/pod.exe asm --names tools/names.json --cfuncs c_funcs.txt --modmap build/modmap_c.json | tail -1
-rm -rf build/obj
+
 make -j3 > build/make.log 2>&1 || { tail -20 build/make.log; exit 1; }
 python3 -I tools/difftest.py -j 3 -n 48 "$@" | tail -20
 python3 tools/uae_check.py build/pod 2>&1 | grep -v Deprec | tail -1

@@ -232,7 +232,9 @@ class ModEmitter(emit.Emitter):
         if db:
             H.append('\txref\t_LinkerDB')
         H.append('')
-        open(path, 'w').write('\n'.join(H + body + ['', '\tend', '']))
+        text = '\n'.join(H + body + ['', '\tend', ''])
+        if not (os.path.exists(path) and open(path).read() == text):   # make rebuilds only what changed
+            open(path, 'w').write(text)
 
 
 def module_bounds(p):
