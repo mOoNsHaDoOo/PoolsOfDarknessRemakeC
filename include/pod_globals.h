@@ -3,10 +3,6 @@
 #ifndef POD_GLOBALS_H
 #define POD_GLOBALS_H
 
-extern BYTE LAB_1077a[];
-extern BYTE LAB_10787[];
-extern BYTE LAB_10794[];
-extern UBYTE LAB_107a1;
 extern BYTE LAB_10e2c[];
 extern BYTE LAB_10e48[];
 extern BYTE LAB_10e6c[];
@@ -1070,7 +1066,7 @@ extern UWORD MouseX;
 extern UBYTE LoopCounter;
 extern Player * CurrentPlayer;
 extern UBYTE MenuSelection;
-extern UBYTE DAT_757b1;
+extern UBYTE ExtraMageSpells;
 extern UBYTE RestTimeField;
 extern UWORD RestMinutes;
 extern UWORD RestTensOfMinutes;

@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1077a
-	xdef	_LAB_10787
-	xdef	_LAB_10794
-	xdef	_LAB_107a1
+	xdef	_LabelClericSpells
+	xdef	_LabelDruidSpells
+	xdef	_LabelMageSpells
+	xdef	_FmtNumber
 	xref	_ShowSpellsLeftTable
 
 	section	text,code
 
 ; _ShowSpellsLeftTable [$105ac-$1077a] is implemented in C (src/)
-_LAB_1077a:
+_LabelClericSpells:
 	dc.b	'    Cleric :',0
-_LAB_10787:
+_LabelDruidSpells:
 	dc.b	'     Druid :',0
-_LAB_10794:
+_LabelMageSpells:
 	dc.b	'Magic-User :',0
-_LAB_107a1:
+_FmtNumber:
 	dc.b	$25,$64,$00
 
 	end

@@ -9,8 +9,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_757b1;
 extern volatile UBYTE DAT_757c0;
+extern volatile BYTE ExtraMageSpells;
 extern volatile UBYTE MenuSelection;
 extern volatile SpellInfo SpellTable[128];
 
@@ -93,7 +93,7 @@ void MemorizeMenu(void)
           cVar1 = SpellsLeftToMemorize
                             ((UWORD)SpellTable[bVar2].spell_level,
                              (WORD)(BYTE)SpellTable[bVar2].spell_class,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
-          if ((cVar1 != '\0') || ((SpellTable[bVar2].spell_class == 2 && (DAT_757b1 != '\0')))) {
+          if ((cVar1 != '\0') || ((SpellTable[bVar2].spell_class == 2 && (ExtraMageSpells != '\0')))) {
             DAT_757c0 = 0;
             for (uVar3 = 0; CurrentPlayer->memorized[(WORD)uVar3] != 0;
                 uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1)) {

@@ -11,6 +11,12 @@ extern struct Player   *PartyList;      /* $757A4 first party member */
 extern struct Player   *CurrentPlayer;  /* $757A8 selected party member */
 extern UBYTE            PartyOrderMoving; /* $74990 party order menu: moving a member */
 
+/* menus */
+extern UBYTE MenuSelection;             /* $757B0 */
+
+/* spells */
+extern BYTE ExtraMageSpells;            /* $757B1 magic-user spells allowed beyond the table */
+
 /* game state */
 extern struct GameVars *GameVars;       /* $757AC saved game state (ECL variables) */
 

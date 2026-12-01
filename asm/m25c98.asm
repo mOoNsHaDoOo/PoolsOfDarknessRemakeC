@@ -10,7 +10,7 @@
 	xref	_DrainLevels
 	xref	_ALV_706cc
 	xref	_SpellTable
-	xref	_DAT_757b1
+	xref	_ExtraMageSpells
 
 	section	text,code
 
@@ -98,7 +98,7 @@ _LAB_25cb8:
 	adda.w	#$169,a0
 	tst.b	0(a0,d0.l)
 	beq.w	_LAB_25d7a
-	tst.b	_DAT_757b1(a4)
+	tst.b	_ExtraMageSpells(a4)
 	beq.w	_LAB_25d7a
 	cmpi.b	#2,d3
 	beq.w	_LAB_25d8a
@@ -111,9 +111,9 @@ _LAB_25d7a:
 	bra.w	_LAB_25d96
 _LAB_25d8a:
 	moveq	#0,d0
-	move.b	_DAT_757b1(a4),d0
+	move.b	_ExtraMageSpells(a4),d0
 	subq.w	#1,d0
-	move.b	d0,_DAT_757b1(a4)
+	move.b	d0,_ExtraMageSpells(a4)
 _LAB_25d96:
 	bra.w	_LAB_25db6
 _LAB_25d98:

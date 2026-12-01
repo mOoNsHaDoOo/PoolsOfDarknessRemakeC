@@ -56,7 +56,7 @@ variabili globali hanno dichiarazioni leggibili in `include/pod_vars.h`.
 scritto a mano. Ogni funzione riscritta passa dal test differenziale e la
 build dall'avvio in FS-UAE: `tools/handcheck.sh <indirizzi>`.
 
-Moduli riscritti: `memorize_spells` (m10000).
+Moduli riscritti: `memorize_spells` (m10000), `camp_cast_menu` (m104ee), `show_spells_left_table` (m105ac).
 
 ### Runtime Lattice → librerie SAS/C
 

@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgNoSpellsMemorized
 	xref	_CampCastMenu
 
 	section	text,code
 
 ; _CampCastMenu [$104ee-$10594] is implemented in C (src/)
-_LAB_10594:
+_MsgNoSpellsMemorized:
 	dc.b	'has no spells memorized',0
 
 	end

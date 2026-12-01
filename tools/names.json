@@ -2018,5 +2018,11 @@
  "0x104a4": "MsgNotInCondition",
  "0x104bb": "MsgToCastSpells",
  "0x104cb": "MsgToMemorize",
- "0x104db": "MsgToScribe"
+ "0x104db": "MsgToScribe",
+ "0x10594": "MsgNoSpellsMemorized",
+ "0x1077a": "LabelClericSpells",
+ "0x10787": "LabelDruidSpells",
+ "0x10794": "LabelMageSpells",
+ "0x107a1": "FmtNumber",
+ "0x757b1": "ExtraMageSpells"
 }

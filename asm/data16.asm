@@ -113,7 +113,7 @@
 	xdef	_CurrentPlayer
 	xdef	_GameVars
 	xdef	_MenuSelection
-	xdef	_DAT_757b1
+	xdef	_ExtraMageSpells
 	xdef	_RestTimeField
 	xdef	_RestMinutes
 	xdef	_RestTensOfMinutes
@@ -347,7 +347,7 @@ _GameVars:
 	ds.b	4
 _MenuSelection:
 	ds.b	1
-_DAT_757b1:
+_ExtraMageSpells:
 	ds.b	1
 _RestTimeField:
 	ds.b	2
