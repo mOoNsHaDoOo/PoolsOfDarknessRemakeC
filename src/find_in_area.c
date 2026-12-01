@@ -5,7 +5,7 @@
  *   MenuAddEntry, MenuInitEntries, ButtonClassProc,
  *   PartyListReclicked, SetChosenPlayer, SetTreasurePartyPick,
  *   MenuEntryAt, MenuLength, ClearStatusLine, ClearMenuLine,
- *   RedrawFrameResetMenu, AskYesNo
+ *   RedrawFrameResetMenu, AskYesNo, ShowPressReturn
  * Prototypes: include/find_in_area.h;
  * the other functions of the module: asm/m374d8.asm */
 
@@ -23,6 +23,7 @@ extern Player * volatile DAT_74f8a;
 extern volatile UBYTE DAT_76c50;
 extern volatile BYTE DAT_772b6;
 extern volatile BYTE GameMode;
+extern __far BYTE LAB_38374[];
 extern volatile UBYTE MenuEntries;
 extern volatile BYTE PartyListReclick;
 extern UBYTE * volatile PrevButtonClassProc;
@@ -475,4 +476,23 @@ BYTE AskYesNo(UBYTE *p1)
     }
   } while (1 < bVar1);
   return bVar1 == 0;
+}
+
+/*
+ * ShowPressReturn   [$38300, original module m374d8]
+ * called from: PressReturnMenu, WaitContinue, WaitPressReturn
+ */
+void ShowPressReturn(void)
+
+{
+  FlushKeys();
+  DrawOnFrontScreen(1);
+  ClearStatusLine();
+  PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
+  InvalidateMenuBar();
+  BeginGadgets();
+  AddUiGadget(1);
+  DrawGadgets(1);
+  UpdateScreen();
+  return;
 }

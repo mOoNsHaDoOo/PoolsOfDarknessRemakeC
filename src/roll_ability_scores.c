@@ -22,7 +22,6 @@ extern volatile UBYTE ClassThac0Table;
 extern volatile UBYTE ClassWeaponMasks;
 extern volatile WORD CreationLabelColour;
 extern Player * volatile CurrentPlayer;
-extern UBYTE DAT_70007;
 extern volatile UBYTE DAT_70e26;
 extern volatile UBYTE DAT_710fc;
 extern volatile UBYTE DAT_710fe;
@@ -172,7 +171,7 @@ void RollAbilityScores(Player *p1)
     }
   }
   StrCat((LONG)local_2e,(LONG)LAB_1eb3c /* " " */);
-  PrintAt((LONG)&DAT_70007,0xf,0,(LONG)local_2e);
+  PrintAt(7,7,0xf,0,(LONG)local_2e);
   ShowCombatStats();
   ShowMoney();
   return;

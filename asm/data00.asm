@@ -5,8 +5,6 @@
 	include	"pod.i"
 
 	xdef	_ALV_70006
-	xdef	_DAT_70007
-	xdef	_DAT_70009
 	xdef	_ALV_70012
 	xdef	_ALV_70024
 	xdef	_ALV_70036
@@ -98,8 +96,6 @@ _ALV_70000:
 	jmp	_StartupCode
 _ALV_70006:
 	jmp	_SetPartyOrderMoving
-_DAT_70007	equ	_ALV_70006+1
-_DAT_70009	equ	_ALV_70006+3
 _ALV_7000c:
 	jmp	_IsPartyOrderMoving
 _ALV_70012:

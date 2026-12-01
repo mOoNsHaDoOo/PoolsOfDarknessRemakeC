@@ -123,9 +123,10 @@ def join_split_pointers(c, varnames, is_addr):
             return c
         args, end = split_args(c, m.end())
         out, i, changed = [], 0, False
+        nfixed = varnames[m.group(1)]
         while i < len(args):
             a0 = args[i].strip()
-            if i + 1 < len(args) and re.fullmatch(r'[1-7]', a0) and \
+            if i >= nfixed and i + 1 < len(args) and re.fullmatch(r'[1-7]', a0) and \
                     re.fullmatch(r'0x[0-9a-f]{1,4}|\d+', args[i + 1].strip()):
                 v = (int(a0) << 16) | int(args[i + 1].strip(), 0)
                 nm = is_addr(v)
@@ -446,7 +447,12 @@ def main():
         if '$dff' in ins.op_str and ins.mnemonic[-2:] in ('.b', '.w', '.l'):
             for r in re.findall(r'\$(dff[0-9a-f]{3})\.l', ins.op_str):
                 custom_sizes[(p.fn_of.get(ia), int(r, 16))].add({'b': 1, 'w': 2, 'l': 4}[ins.mnemonic[-1]])
-    varnames = {addr_name(f, names, p) for f, s in protos.items() if '...' in s}
+    # variadic functions -> number of fixed parameters
+    varnames = {}
+    for f, s in protos.items():
+        if '...' in s:
+            ps = s[s.index('(') + 1:s.rindex(')')].split(',')
+            varnames[addr_name(f, names, p)] = len([x for x in ps if x.strip() and x.strip() != '...'])
     # size of the scalar globals (globals.txt), by C name
     gsize_by_name = {addr_name(g, names, p): n for g, (n, ty) in gtypes.items()
                      if n in (2, 4) and '[' not in ty}
@@ -563,7 +569,7 @@ def main():
         t = re.sub(r'goto LAB_([0-9a-f]{5});', lambda m: 'goto L_%s;' % m.group(1), t)
         if a != -1:
             def is_addr(v):
-                if (p.in_code(v) and (v in p.labels or v in p.funcs)) or p.in_data(v):
+                if p.in_code(v) and (v in p.labels or v in p.funcs):
                     used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
                     return ('' if p.in_code(v) else '&') + addr_name(v, names, p)
                 return None

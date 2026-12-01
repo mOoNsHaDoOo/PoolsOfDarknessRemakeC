@@ -622,6 +622,7 @@
 0x38244 ClearMenuLine
 0x38276 RedrawFrameResetMenu
 0x38292 AskYesNo
+0x38300 ShowPressReturn
 0x38396 WaitPressReturn
 0x383a4 PressReturnMenu
 0x383c8 MenuAlloc
@@ -720,6 +721,7 @@
 0x3dd32 CollectMonsterLoot
 0x3dea2 AwardExperience
 0x3dfea CheckCombatOutcome
+0x3e296 ShowCombatResults
 0x3e44c TakeItemsMenu
 0x3e4d4 PickUpItems
 0x3e5d0 TakeMenu
