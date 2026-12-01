@@ -168,13 +168,13 @@ BYTE CanUseMagicHere(WORD p1)
     strcpy((LONG)local_2d,(LONG)LAB_104a4 /* "is in no condition to " */);
     uVar1 = p1 & 0xff;
     if (uVar1 == 1) {
-      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104bb /* "cast any spells" */);
+      StrCat((LONG)local_2d,(LONG)LAB_104bb /* "cast any spells" */);
     }
     else if (uVar1 == 2) {
-      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104cb /* "memorize spells" */);
+      StrCat((LONG)local_2d,(LONG)LAB_104cb /* "memorize spells" */);
     }
     else if (uVar1 == 3) {
-      FUN_5a8d6((LONG)local_2d,(LONG)LAB_104db /* "scribe any scrolls" */);
+      StrCat((LONG)local_2d,(LONG)LAB_104db /* "scribe any scrolls" */);
     }
   }
   bVar2 = local_2d[0] != '\0';

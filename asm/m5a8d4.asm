@@ -5,16 +5,16 @@
 	include	"pod.i"
 
 	xdef	_FUN_5a8d4
-	xdef	_FUN_5a8d6
-	xdef	_FUN_5a8ea
-	xdef	_FUN_5a91a
-	xdef	_FUN_5a93e
-	xdef	_FUN_5aac2
-	xdef	_FUN_5aaea
-	xdef	_FUN_5ab04
-	xdef	_FUN_5ab10
-	xdef	_FUN_5ab1a
-	xdef	_FUN_5ab88
+	xdef	_StrCat
+	xdef	_StrNCpy
+	xdef	_LongMul
+	xdef	_DoBeginIO
+	xdef	_LongDivS
+	xdef	_LongModS
+	xdef	_LongModU
+	xdef	_LongDivU
+	xdef	_LongDivModU
+	xdef	_RunExitHandlers
 	xdef	_FUN_5abba
 	xdef	_FUN_5acec
 	xdef	_FUN_5acf2
@@ -23,18 +23,18 @@
 	xdef	_FUN_5b258
 	xdef	_FUN_5b294
 	xdef	_FUN_5b354
-	xdef	_FUN_5b386
-	xdef	_FUN_5b57e
+	xdef	_SndUpdateVoice
+	xdef	_SndUpdateVoices
 	xdef	_FUN_5b5bc
-	xdef	_FUN_5b608
-	xdef	_FUN_5b63a
+	xdef	_SndReleaseVoice
+	xdef	_SndResetVoice
 	xdef	_FUN_5b680
 	xdef	_FUN_5b81e
-	xdef	_FUN_5b84a
-	xdef	_FUN_5b86c
-	xdef	_FUN_5b872
-	xdef	_FUN_5b876
-	xdef	_FUN_5b8c6
+	xdef	_SndLongDivS
+	xdef	_SndLongModU
+	xdef	_SndLongDivU
+	xdef	_SndLongDivModU
+	xdef	_SndLongMul
 	xdef	_FUN_5b8ea
 	xref	_CreatePort
 	xref	_DeletePort
@@ -95,7 +95,7 @@
 	xref	_ShowTitle
 	xref	_LAB_5b930
 	xref	_FUN_5c1d6
-	xref	_FUN_5c2ba
+	xref	_SetAudioFilter
 	xref	_DAT_73fae
 	xref	_DAT_73fb4
 	xref	_DAT_74538
@@ -138,11 +138,11 @@ _FUN_5a8d4:
 	move.l	d0,d5
 
 ;----------------------------------------------------------------------
-; _FUN_5a8d6   [$5a8d6]
+; _StrCat   [$5a8d6]
 ; called from: $70bd2, _AddMenuBarGadgets, _AppendPathPart, _BuildDiskPath, _CanUseMagicHere, _EclReadStringOperand, _LoadCombatSprites, _PrintArmorClass ...
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_5a8d6:
+_StrCat:
 	movem.l	4(sp),a0-a1
 	move.l	a0,d0
 _LAB_5a8de:
@@ -155,11 +155,11 @@ _LAB_5a8e4:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a8ea   [$5a8ea]
+; _StrNCpy   [$5a8ea]
 ; called from: _FUN_5a642
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
-_FUN_5a8ea:
+_StrNCpy:
 	movem.l	4(sp),a0-a1
 	move.l	a0,d0
 	move.l	12(sp),d1
@@ -181,11 +181,11 @@ _LAB_5a90c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a91a   [$5a91a]
+; _LongMul   [$5a91a]
 ; called from: $70bd8, _CollectMonsterLoot, _ExperienceForLevel, _RandomBelow, _RobMoney, _SliderDragKnob, _SliderKnobPos
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a91a:
+_LongMul:
 	movem.l	d2-d3,-(sp)
 	move.w	d1,d2
 	mulu.w	d0,d2
@@ -204,11 +204,11 @@ _FUN_5a91a:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a93e   [$5a93e]
+; _DoBeginIO   [$5a93e]
 ; called from: _StartAudioIO
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_5a93e:
+_DoBeginIO:
 	move.l	a6,-(sp)
 	movea.l	8(sp),a1
 	movea.l	20(a1),a6
@@ -229,11 +229,11 @@ _FUN_5a93e:
 ; _DeleteExtIO [$5aa88-$5aac2] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5aac2   [$5aac2]
+; _LongDivS   [$5aac2]
 ; called from: $70bde, _AwardExperience, _CollectMonsterLoot, _DrainLevels, _EclAddExperience, _SongTimeToTicks, _FormatLongDigits, _GetTimeoutClock ...
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5aac2:
+_LongDivS:
 	move.l	d1,-(sp)
 	move.w	d4,-(sp)
 	sub.w	d4,d4
@@ -247,7 +247,7 @@ _LAB_5aad0:
 	neg.l	d1
 	eori.w	#1,d4
 _LAB_5aada:
-	bsr.w	_FUN_5ab1a
+	bsr.w	_LongDivModU
 _LAB_5aadc:
 	tst.w	d4
 	beq.w	_LAB_5aae2
@@ -259,11 +259,11 @@ _LAB_5aae2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5aaea   [$5aaea]
+; _LongModS   [$5aaea]
 ; called from: $70be4, _FormatLongDigits, _SharePooledMoney, _WaitMillis
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5aaea:
+_LongModS:
 	move.l	d1,-(sp)
 	move.w	d4,-(sp)
 	sub.w	d4,d4
@@ -276,40 +276,40 @@ _LAB_5aaf8:
 	bpl.w	_LAB_5aafe
 	neg.l	d1
 _LAB_5aafe:
-	bsr.w	_FUN_5ab1a
+	bsr.w	_LongDivModU
 	move.l	d1,d0
 	bra.w	_LAB_5aadc
 
 ;----------------------------------------------------------------------
-; _FUN_5ab04 (unreferenced)   [$5ab04]
+; _LongModU (unreferenced)   [$5ab04]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5ab04:
+_LongModU:
 	move.l	d1,-(sp)
-	bsr.w	_FUN_5ab1a
+	bsr.w	_LongDivModU
 	move.l	d1,d0
 	move.l	(sp)+,d1
 	tst.l	d0
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5ab10   [$5ab10]
+; _LongDivU   [$5ab10]
 ; called from: $54456, $544c8, $54c6e, _GetMusicTicks, _GetTicks, _InitMusicTimer
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5ab10:
+_LongDivU:
 	move.l	d1,-(sp)
-	bsr.w	_FUN_5ab1a
+	bsr.w	_LongDivModU
 	move.l	(sp)+,d1
 	tst.l	d0
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5ab1a   [$5ab1a]
-; called from: _FUN_5aac2, _FUN_5aaea, _FUN_5ab04, _FUN_5ab10
+; _LongDivModU   [$5ab1a]
+; called from: _LongDivS, _LongModS, _LongModU, _LongDivU
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5ab1a:
+_LongDivModU:
 	swap	d1
 	tst.w	d1
 	bne.w	_LAB_5ab3c
@@ -356,11 +356,11 @@ _LAB_5ab5e:
 ; _strlen [$5ab76-$5ab88] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5ab88   [$5ab88]
-; called from: $70bf6, _AllocMusicBuffer, _FUN_5a4d6, _FUN_5ab88, _GameMain, _InitGadgets, _LoadFromDisk, _QuitGame ...
+; _RunExitHandlers   [$5ab88]
+; called from: $70bf6, _AllocMusicBuffer, _FUN_5a4d6, _RunExitHandlers, _GameMain, _InitGadgets, _LoadFromDisk, _QuitGame ...
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_5ab88:
+_RunExitHandlers:
 	tst.l	_ExitHandlerList(a4)
 	beq.w	_LAB_5aba2
 	movea.l	_ExitHandlerList(a4),a0
@@ -368,7 +368,7 @@ _FUN_5ab88:
 	jsr	(a0)
 	movea.l	_ExitHandlerList(a4),a0
 	move.l	(a0),_ExitHandlerList(a4)
-	bra.w	_FUN_5ab88
+	bra.w	_RunExitHandlers
 _LAB_5aba2:
 	tst.l	_DAT_77fba(a4)
 	beq.w	_LAB_5abae
@@ -382,7 +382,7 @@ _LAB_5abae:
 
 ;----------------------------------------------------------------------
 ; _FUN_5abba   [$5abba]
-; called from: _FUN_5ab88
+; called from: _RunExitHandlers
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5abba:
@@ -643,7 +643,7 @@ _LAB_5ad3e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b12a   [$5b12a]
-; called from: _FUN_5b386
+; called from: _SndUpdateVoice
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b12a:
@@ -680,7 +680,7 @@ _LAB_5b16e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b170   [$5b170]
-; called from: _FUN_5be94, _FUN_5ca96
+; called from: _FUN_5be94, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b170:
@@ -801,7 +801,7 @@ _LAB_5b292:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b294   [$5b294]
-; called from: _FUN_5b386, _FUN_5be94
+; called from: _SndUpdateVoice, _FUN_5be94
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b294:
@@ -818,7 +818,7 @@ _FUN_5b294:
 	ext.l	d1
 	move.l	24(a0),d0
 	move.l	a0,-(sp)
-	jsr	_FUN_5b8c6(pc)
+	jsr	_SndLongMul(pc)
 	movea.l	(sp)+,a0
 	divs.w	6(a2),d0
 	move.w	d0,d3
@@ -874,7 +874,7 @@ _LAB_5b34c:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b354   [$5b354]
-; called from: _FUN_5b386
+; called from: _SndUpdateVoice
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b354:
@@ -888,7 +888,7 @@ _LAB_5b362:
 	move.w	d0,d3
 	mulu.w	#$3e8,d0
 	mulu.w	_DAT_747fa,d1
-	jsr	_FUN_5b872(pc)
+	jsr	_SndLongDivU(pc)
 	cmp.w	d0,d3
 	bmi.w	_LAB_5b382
 	tst.l	d2
@@ -902,11 +902,11 @@ _LAB_5b382:
 	bra.w	_LAB_5b37c
 
 ;----------------------------------------------------------------------
-; _FUN_5b386   [$5b386]
-; called from: _FUN_5b57e
+; _SndUpdateVoice   [$5b386]
+; called from: _SndUpdateVoices
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b386:
+_SndUpdateVoice:
 	move.l	(a2),d0
 	beq.w	_LAB_5b57c
 	movea.l	d0,a3
@@ -922,7 +922,7 @@ _LAB_5b3b2:
 	cmpi.b	#1,49(a2)
 	bne.w	_LAB_5b3c4
 	movea.l	a2,a0
-	bsr.w	_FUN_5b608
+	bsr.w	_SndReleaseVoice
 	bra.w	_LAB_5b57c
 _LAB_5b3c4:
 	movea.l	4(a2),a5
@@ -1067,17 +1067,17 @@ _LAB_5b57c:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b57e   [$5b57e]
-; called from: _FUN_5c2ea
+; _SndUpdateVoices   [$5b57e]
+; called from: _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b57e:
+_SndUpdateVoices:
 	movem.l	d2-d4/a2-a3/a5-a6,-(sp)
 	move.l	d0,d2
 	lea	_DAT_74538,a2
 	moveq	#3,d3
 _LAB_5b58c:
-	bsr.w	_FUN_5b386
+	bsr.w	_SndUpdateVoice
 	lea	52(a2),a2
 	dbra	d3,_LAB_5b58c
 	lea	_DAT_74608,a0
@@ -1092,7 +1092,7 @@ _LAB_5b5a0:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b5bc   [$5b5bc]
-; called from: _FUN_5b608, _FUN_5be28, _FUN_5ca96
+; called from: _SndReleaseVoice, _SndStop, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b5bc:
@@ -1118,11 +1118,11 @@ _LAB_5b602:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b608   [$5b608]
-; called from: _FUN_5b386, _FUN_5be94, _FUN_5c208, _FUN_5c84e, _FUN_5ca96
+; _SndReleaseVoice   [$5b608]
+; called from: _SndUpdateVoice, _FUN_5be94, _SndReleaseAllVoices, _FUN_5c84e, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b608:
+_SndReleaseVoice:
 	movea.l	(a0),a1
 	cmpi.b	#$10,15(a1)
 	beq.w	_LAB_5b620
@@ -1140,11 +1140,11 @@ _LAB_5b620:
 	bra.w	_FUN_5b5bc
 
 ;----------------------------------------------------------------------
-; _FUN_5b63a   [$5b63a]
-; called from: _FUN_5b680, _FUN_5bb32, _FUN_5bcb0, _FUN_5c208
+; _SndResetVoice   [$5b63a]
+; called from: _FUN_5b680, _SndInit, _SndStart, _SndReleaseAllVoices
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b63a:
+_SndResetVoice:
 	move.w	#$1f4,6(a0)
 	move.w	#$2000,8(a0)
 	clr.w	10(a0)
@@ -1164,7 +1164,7 @@ _LAB_5b66c:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b680   [$5b680]
-; called from: _FUN_5c2ea
+; called from: _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b680:
@@ -1273,7 +1273,7 @@ _LAB_5b7a4:
 _LAB_5b7ba:
 	move.w	_MusicFilterOn,d0
 _LAB_5b7c0:
-	jsr	_FUN_5c2ba
+	jsr	_SetAudioFilter
 	bra.w	_LAB_5b81c
 _LAB_5b7c6:
 	cmpi.b	#$64,d0
@@ -1288,7 +1288,7 @@ _LAB_5b7d4:
 _LAB_5b7e2:
 	cmpi.b	#$79,d0
 	bne.w	_LAB_5b7ee
-	bsr.w	_FUN_5b63a
+	bsr.w	_SndResetVoice
 	bra.w	_LAB_5b81c
 _LAB_5b7ee:
 	cmpi.b	#$7b,d0
@@ -1311,7 +1311,7 @@ _LAB_5b81c:
 
 ;----------------------------------------------------------------------
 ; _FUN_5b81e   [$5b81e]
-; called from: _FUN_5c2ea
+; called from: _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5b81e:
@@ -1331,11 +1331,11 @@ _FUN_5b81e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b84a   [$5b84a]
-; called from: _FUN_5c2ea
+; _SndLongDivS   [$5b84a]
+; called from: _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b84a:
+_SndLongDivS:
 	move.l	d4,-(sp)
 	clr.l	d4
 	tst.l	d0
@@ -1348,7 +1348,7 @@ _LAB_5b856:
 	neg.l	d1
 	eori.w	#1,d4
 _LAB_5b860:
-	bsr.w	_FUN_5b876
+	bsr.w	_SndLongDivModU
 	tst.w	d4
 	beq.w	_LAB_5b868
 	neg.l	d0
@@ -1357,29 +1357,29 @@ _LAB_5b868:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b86c (unreferenced)   [$5b86c]
+; _SndLongModU (unreferenced)   [$5b86c]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b86c:
-	bsr.w	_FUN_5b876
+_SndLongModU:
+	bsr.w	_SndLongDivModU
 	move.l	d1,d0
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b872   [$5b872]
-; called from: _FUN_5b354, _FUN_5bb32, _FUN_5c26a
+; _SndLongDivU   [$5b872]
+; called from: _FUN_5b354, _SndInit, _SndSetTempo
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b872:
-	bsr.w	_FUN_5b876
+_SndLongDivU:
+	bsr.w	_SndLongDivModU
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b876   [$5b876]
-; called from: _FUN_5b84a, _FUN_5b86c, _FUN_5b872
+; _SndLongDivModU   [$5b876]
+; called from: _SndLongDivS, _SndLongModU, _SndLongDivU
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b876:
+_SndLongDivModU:
 	movem.l	d2-d3,-(sp)
 	swap	d1
 	tst.w	d1
@@ -1421,11 +1421,11 @@ _LAB_5b8bc:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5b8c6   [$5b8c6]
-; called from: _FUN_5b294, _FUN_5c2ea, _FUN_5cf56, _FUN_5cfd8
+; _SndLongMul   [$5b8c6]
+; called from: _FUN_5b294, _SndTick, _SndFreeAllSamples, _FUN_5cfd8
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5b8c6:
+_SndLongMul:
 	movem.l	d2-d3,-(sp)
 	move.w	d1,d2
 	mulu.w	d0,d2

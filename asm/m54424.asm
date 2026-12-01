@@ -22,10 +22,10 @@
 	xref	_FillPlaneWords
 	xref	_BlitShifted
 	xref	_BlitMaskedPlanes
-	xref	_FUN_5a44a
+	xref	_CallSavingA4
 	xref	_CreatePort
 	xref	_DeletePort
-	xref	_FUN_5ab10
+	xref	_LongDivU
 	xref	_AllocMem
 	xref	_CloseDevice
 	xref	_DoIO
@@ -79,7 +79,7 @@ _GetTicks:
 	move.l	d0,-(sp)
 	move.l	36(a0),d0
 	move.l	#$3640,d1
-	jsr	_FUN_5ab10
+	jsr	_LongDivU
 	move.l	(sp)+,d1
 	add.l	d0,d1
 	move.l	d1,d0
@@ -109,7 +109,7 @@ _GetMusicTicks:
 	move.l	d0,-(sp)
 	move.l	36(a0),d0
 	move.l	#$1388,d1
-	jsr	_FUN_5ab10
+	jsr	_LongDivU
 	move.l	(sp)+,d1
 	add.l	d0,d1
 	move.l	d1,d0
@@ -409,7 +409,7 @@ _LAB_5499e:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _InitMusicTimer:
-	jsr	_FUN_5a44a
+	jsr	_CallSavingA4
 	pea	($10003).l
 	pea	($28).w
 	jsr	_AllocMem
@@ -457,7 +457,7 @@ _LAB_54c02:
 	move.l	d0,-(sp)
 	move.l	36(a0),d0
 	move.l	#$1388,d1
-	jsr	_FUN_5ab10
+	jsr	_LongDivU
 	move.l	(sp)+,d1
 	add.l	d0,d1
 	move.l	d1,-(sp)

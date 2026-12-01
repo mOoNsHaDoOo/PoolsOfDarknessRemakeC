@@ -748,10 +748,10 @@ void AppendPathPart(UBYTE *p1,LONG p2)
   if (*p1 != '\0') {
     sVar1 = strlen(p1);
     if ((p1[(LONG)sVar1 + -1] != '/') && (p1[(LONG)sVar1 + -1] != ':')) {
-      FUN_5a8d6((LONG)p1,(LONG)CreateDirectory);
+      StrCat((LONG)p1,(LONG)CreateDirectory);
     }
   }
-  FUN_5a8d6((LONG)p1,p2);
+  StrCat((LONG)p1,p2);
   return;
 }
 

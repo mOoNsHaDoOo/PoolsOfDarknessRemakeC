@@ -326,7 +326,7 @@ _LAB_276f2:
 	jsr	_ALV_70648(a4)                     ; far call -> _UnloadMusicModule
 	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)
-	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
+	jsr	_ALV_70bf4(a4)                     ; far call -> _RunExitHandlers
 	addq.w	#2,sp
 	movem.l	(sp)+,d2-d3/a2
 	rts

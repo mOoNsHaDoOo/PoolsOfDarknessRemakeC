@@ -17,7 +17,7 @@ void AllocMusicBuffer(WORD p1)
   MusicBuffer = AllocBlockShort(p1);
   if (MusicBuffer == 0) {
     ConsolePrintf((LONG)LAB_4f22a /* "Insufficient memory in MLoad\n" */);
-    FUN_5ab88(1);
+    RunExitHandlers(1);
   }
   return;
 }

@@ -64,7 +64,7 @@ _LAB_3b984:
 	move.l	0(a0,d0.l),d0
 	moveq	#0,d1
 	move.b	d3,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.b	d2,d1
 	ext.w	d1
 	ext.l	d1
@@ -79,7 +79,7 @@ _LAB_3b984:
 	move.l	0(a0,d0.l),d0
 	moveq	#0,d1
 	move.b	d3,d1
-	jsr	_ALV_70be2(a4)                     ; far call -> _FUN_5aaea
+	jsr	_ALV_70be2(a4)                     ; far call -> _LongModS
 	move.b	d2,d1
 	ext.w	d1
 	ext.l	d1

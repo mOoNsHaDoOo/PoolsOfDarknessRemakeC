@@ -1190,6 +1190,13 @@
      "255 = the next forward step in exploration is swallowed (DoMoveForward resets it to 0); scripts set it after moving the party or changing area"
     ],
     [
+     4,
+     "UBYTE",
+     1,
+     "shop_flag_unread",
+     "set to 1 by the scripts before opening a shop or a shop dialogue; never read by the engine nor by the scripts"
+    ],
+    [
      5,
      "UBYTE",
      1,
@@ -1939,6 +1946,13 @@
      "bit flags set on first visit to Phlan sites (park, inn, council, library, bar) in areas 5/12/13"
     ],
     [
+     202,
+     "UBYTE",
+     1,
+     "phlan_scene_flags",
+     "areas 5 and 12: bits of town scenes already shown (bit 1 docks, bit 2 children)"
+    ],
+    [
      203,
      "UBYTE",
      1,
@@ -2140,6 +2154,13 @@
      1,
      "elminster_briefings",
      "area 7 bits for Elminster's briefings (Kalistes' lands, glabrezu Tanetal, limbo winds)"
+    ],
+    [
+     236,
+     "UBYTE",
+     1,
+     "area7_event_bits",
+     "area 7: bits of the events already seen, tested with the mask in area_var_a1"
     ],
     [
      237,
@@ -2863,6 +2884,20 @@
      "areas 20/28: random patrol type index used for table lookups"
     ],
     [
+     399,
+     "UBYTE",
+     1,
+     "saved_char_status",
+     "area 20: status of a character saved by the script (copy of ECL variable $5EE); 6 = not saved"
+    ],
+    [
+     400,
+     "UBYTE",
+     1,
+     "came_by_wagon",
+     "area 20 sets it when the party takes the supply wagons; areas 8 and 28 test and clear it"
+    ],
+    [
      401,
      "UBYTE",
      1,
@@ -3122,6 +3157,13 @@
      "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
+     456,
+     "UBYTE",
+     1,
+     "doom_clock_tick",
+     "area 45: state of the clock that strikes while the party fights (0, 1, 2)"
+    ],
+    [
      457,
      "UBYTE",
      1,
@@ -3150,6 +3192,13 @@
      "area 45: bits for the museum exhibits (torture tools, stuffed beings, hoard)"
     ],
     [
+     461,
+     "UBYTE",
+     1,
+     "doom_clock_limit",
+     "area 37 sets it (66 or 77): number of clock strikes before the end; area 45 compares doom_clock_strikes with it"
+    ],
+    [
      462,
      "UBYTE",
      1,
@@ -3162,6 +3211,13 @@
      1,
      "bane_crystal_taken",
      "area 45: 255 when a hero grabs the Crystal of Bane, 0 when it drops; tested in area 37"
+    ],
+    [
+     464,
+     "UBYTE",
+     1,
+     "final_area_resumed",
+     "255: the final area is entered again and its introduction is skipped (areas 37, 45, 46)"
     ],
     [
      465,
@@ -3269,6 +3325,13 @@
      "area 50 site index (ON GOSUB); area 53 uses it to pick the arrival point"
     ],
     [
+     489,
+     "UBYTE",
+     1,
+     "area50_mask",
+     "area 50: mask read in an AND, never written (always 0)"
+    ],
+    [
      490,
      "UBYTE",
      1,
@@ -3330,6 +3393,13 @@
      1,
      "unused_1f2",
      "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
+    ],
+    [
+     499,
+     "UBYTE",
+     1,
+     "area53_leave_flag",
+     "area 53: bit 1 set when the party is asked whether to leave"
     ],
     [
      500,
@@ -3512,6 +3582,13 @@
      1,
      "trap_door_open",
      "area 52: the trap door has been opened"
+    ],
+    [
+     528,
+     "UBYTE",
+     1,
+     "area52_setting",
+     "area 52: set to 35 at the start, never read"
     ],
     [
      529,
@@ -3703,6 +3780,13 @@
      "value temporary of the V385 area variable copy loop"
     ],
     [
+     560,
+     "UBYTE",
+     1,
+     "recruiter_offer_made",
+     "area 27: a job offer has been made to the party; area 21 clears it"
+    ],
+    [
      561,
      "UBYTE",
      1,
@@ -3836,6 +3920,13 @@
      "area 33 heartbeat value (60 at entry), copied into the area timer V0A0/V0A1"
     ],
     [
+     580,
+     "UBYTE",
+     1,
+     "heart_companion_state",
+     "areas 33 and 35: state of a companion met inside the heart (tested before the dialogues, cleared in area 35)"
+    ],
+    [
      581,
      "UBYTE",
      1,
@@ -3876,6 +3967,13 @@
      1,
      "heart_flags_c",
      "bitmask of events in areas 33/35 (Talisman sense, potions, Tanetal agents, fake Tanetal)"
+    ],
+    [
+     589,
+     "UBYTE",
+     1,
+     "heart_weapon_flags",
+     "area 33: bits (mask in area_var_a3) of the weapons already found"
     ],
     [
      590,
@@ -3920,6 +4018,13 @@
      "1 when Elminster distracts Gothmenes (area 37), counted up in area 45 until he returns at 6; 255 once the crystal is taken; tested in 47"
     ],
     [
+     597,
+     "UBYTE",
+     1,
+     "bat_swarm_pending",
+     "area 45: a bat swarm attack is pending, cleared when it is fought"
+    ],
+    [
      598,
      "UBYTE",
      1,
@@ -3932,6 +4037,13 @@
      1,
      "pit_fiend_waves",
      "area 45 count of fiend waves from the pit (indexes the monsters, max 4); tested with the Tantalus clock in 45/46"
+    ],
+    [
+     600,
+     "UBYTE",
+     1,
+     "whispers_heard",
+     "area 37: the party has heard the whispers (tested before a random event)"
     ],
     [
      601,
@@ -3953,6 +4065,13 @@
      1,
      "evil_command_choice",
      "area 47: 1 or 2, selects the branch of an ON GOTO"
+    ],
+    [
+     605,
+     "UBYTE",
+     1,
+     "objects_of_power_held",
+     "area 37 sets it when the party holds the three objects of power; areas 45 and 46 test and clear it"
     ],
     [
      606,

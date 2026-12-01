@@ -131,17 +131,17 @@ _LAB_4e458:
 	move.l	d2,d0
 	movea.w	d3,a0
 	move.l	a0,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d2
 	move.l	_RandomSeed(a4),d0
 	move.l	#$6d25,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	addq.l	#1,d0
 	move.l	d0,_RandomSeed(a4)
 	move.l	_RandomSeed(a4),d0
 	andi.l	#$3fffffff,d0
 	move.l	d2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	bra.w	_LAB_4e452
 
 ; _FillScreenColour [$4e494-$4e4b2] is implemented in C (src/)

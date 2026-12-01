@@ -327,7 +327,7 @@ void ShowError(LONG p1,...)
   cVar3 = KeyPressed();
   if ((cVar3 != '\0') && (sVar1 = GetKey(), sVar1 == 0x71)) {
     ShutdownSystem();
-    FUN_5ab88(1);
+    RunExitHandlers(1);
   }
   FlushInput();
   SetTextColour(0xf);

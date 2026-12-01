@@ -197,7 +197,7 @@ _LAB_20fa8:
 	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
+	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
 	lea	10(sp),sp
 _LAB_20fd6:
 	bra.w	_LAB_20f06
@@ -220,7 +220,7 @@ _LAB_20fda:
 	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
+	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
 	lea	10(sp),sp
 _LAB_21014:
 	movem.l	(sp)+,d2-d7

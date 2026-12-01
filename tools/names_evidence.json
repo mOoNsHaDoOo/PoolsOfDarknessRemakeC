@@ -5506,5 +5506,173 @@
  "0x711a4": [
   "RaceAgeLimit4",
   "fourth age threshold: strength -1; elf 1600 (AD&D thresholds shifted by one step)"
+ ],
+ "0x5a45c": [
+  "CStartup",
+  "SAS/C startup code: StartupCode jumps here (clears BSS, sets A4)"
+ ],
+ "0x5a4ce": [
+  "GetA4",
+  "loads the small-data base register A4 (geta4)"
+ ],
+ "0x5a44a": [
+  "CallSavingA4",
+  "pushes A4 and calls GetA4 before jumping on (callback entry)"
+ ],
+ "0x5a456": [
+  "ReturnRestoringA4",
+  "pops the saved A4 and returns (pair of CallSavingA4)"
+ ],
+ "0x5a7e6": [
+  "StrNCat",
+  "appends at most n characters of src to dst"
+ ],
+ "0x5a8d6": [
+  "StrCat",
+  "appends src to dst"
+ ],
+ "0x5a8ea": [
+  "StrNCpy",
+  "copies at most n characters"
+ ],
+ "0x5a91a": [
+  "LongMul",
+  "32x32 bit multiply with 16-bit mulu (runtime helper)"
+ ],
+ "0x5aac2": [
+  "LongDivS",
+  "signed 32-bit division (runtime helper, sign fix-up around LongDivModU)"
+ ],
+ "0x5aaea": [
+  "LongModS",
+  "signed 32-bit remainder (runtime helper)"
+ ],
+ "0x5ab04": [
+  "LongModU",
+  "unsigned 32-bit remainder: LongDivModU, remainder in D0"
+ ],
+ "0x5ab10": [
+  "LongDivU",
+  "unsigned 32-bit division: LongDivModU, quotient in D0"
+ ],
+ "0x5ab1a": [
+  "LongDivModU",
+  "unsigned 32-bit division core: quotient D0, remainder D1"
+ ],
+ "0x5ab88": [
+  "RunExitHandlers",
+  "calls and unlinks the chain of exit handlers at A4-$48"
+ ],
+ "0x5a93e": [
+  "DoBeginIO",
+  "calls BeginIO (-30) of the device of the IORequest"
+ ],
+ "0x5b84a": [
+  "SndLongDivS",
+  "sound driver copy of the signed 32-bit division"
+ ],
+ "0x5b86c": [
+  "SndLongModU",
+  "sound driver: unsigned remainder (SndLongDivModU, D1 to D0)"
+ ],
+ "0x5b872": [
+  "SndLongDivU",
+  "sound driver: unsigned division (SndLongDivModU)"
+ ],
+ "0x5b876": [
+  "SndLongDivModU",
+  "sound driver copy of the unsigned 32-bit division core"
+ ],
+ "0x5b8c6": [
+  "SndLongMul",
+  "sound driver copy of the 32x32 bit multiply"
+ ],
+ "0x5bb32": [
+  "SndInit",
+  "sound driver: allocates its $440-byte public cleared block and sets up the interrupts (once)"
+ ],
+ "0x5bc58": [
+  "SndShutdown",
+  "sound driver: SndStop, frees all the samples, removes the interrupts"
+ ],
+ "0x5bcb0": [
+  "SndStart",
+  "sound driver: saves the audio filter state and starts playing"
+ ],
+ "0x5be28": [
+  "SndStop",
+  "sound driver: stops the 4 voices (SndReleaseAllVoices) and the playing flags"
+ ],
+ "0x5c208": [
+  "SndReleaseAllVoices",
+  "sound driver: SndReleaseVoice on each of the 4 voices ($34 bytes each at $74538)"
+ ],
+ "0x5b608": [
+  "SndReleaseVoice",
+  "sound driver: frees the voice and lowers the count of voices in use"
+ ],
+ "0x5b63a": [
+  "SndResetVoice",
+  "sound driver: default values of a voice (period $1F4, volume $2000, ...)"
+ ],
+ "0x5b386": [
+  "SndUpdateVoice",
+  "sound driver: advances one voice by one tick"
+ ],
+ "0x5b57e": [
+  "SndUpdateVoices",
+  "sound driver: SndUpdateVoice on the 4 voices"
+ ],
+ "0x5c24e": [
+  "SndGetInstrument",
+  "sound driver: address of instrument n (table at $73FB8, $16 bytes each)"
+ ],
+ "0x5cf04": [
+  "SndFreeInstrument",
+  "sound driver: frees the memory of instrument n"
+ ],
+ "0x5cec4": [
+  "SndFreeSampleSlot",
+  "sound driver: frees sample slot n (64 slots)"
+ ],
+ "0x5cf56": [
+  "SndFreeAllSamples",
+  "sound driver: SndFreeSampleSlot on the 64 slots"
+ ],
+ "0x5c26a": [
+  "SndSetTempo",
+  "sound driver: stores the tempo and recomputes the tick length"
+ ],
+ "0x5c290": [
+  "SndGetTempo",
+  "sound driver: the tempo set by SndSetTempo"
+ ],
+ "0x5c2d6": [
+  "GetAudioFilter",
+  "1 when the audio low-pass filter is on (CIA-A PRA bit 1, power LED)"
+ ],
+ "0x5c2ba": [
+  "SetAudioFilter",
+  "turns the audio low-pass filter on or off (CIA-A PRA bit 1)"
+ ],
+ "0x5c2ea": [
+  "SndTick",
+  "sound driver: work of one interrupt tick"
+ ],
+ "0x5ca96": [
+  "SndCommandHandler",
+  "sound driver: software interrupt that runs the command posted by the command functions"
+ ],
+ "0x5d2c6": [
+  "SndTickServer",
+  "interrupt server: calls SndTick, returns 0"
+ ],
+ "0x5d2d2": [
+  "SndCommandServer",
+  "software interrupt server: calls SndCommandHandler"
+ ],
+ "0x5c134": [
+  "SndWaitAudioDma",
+  "sound driver: waits a few raster lines (VHPOSR) for the audio DMA"
  ]
 }

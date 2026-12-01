@@ -879,7 +879,7 @@ _SongTimeToTicks:
 	lsl.l	#3,d0
 	add.l	d1,d0
 	move.l	(sp)+,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	rts
 
 ;----------------------------------------------------------------------

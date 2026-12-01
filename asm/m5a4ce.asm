@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5a4ce
+	xdef	_GetA4
 	xdef	_FUN_5a4d6
 	xdef	_FUN_5a642
 	xdef	_FUN_5a7e4
-	xdef	_FUN_5a7e6
+	xdef	_StrNCat
 	xdef	_FUN_5a80a
 	xref	_FUN_5a8d4
-	xref	_FUN_5a8ea
+	xref	_StrNCpy
 	xref	_ALV_70198
 	xref	_ALV_70be8
 	xref	_ALV_70bee
@@ -35,17 +35,17 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_5a4ce   [$5a4ce]
-; called from: $59a20, $5a452, _FUN_5a44a, _FUN_5a45c, _InputHandler
+; _GetA4   [$5a4ce]
+; called from: $59a20, $5a452, _CallSavingA4, _CStartup, _InputHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a4ce:
+_GetA4:
 	lea	_LinkerDB,a4
 	rts
 
 ;----------------------------------------------------------------------
 ; _FUN_5a4d6   [$5a4d6]
-; called from: _FUN_5a45c
+; called from: _CStartup
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) ptr
 ;----------------------------------------------------------------------
 _FUN_5a4d6:
@@ -152,7 +152,7 @@ _LAB_5a624:
 	jsr	_ALV_70198(a4)                     ; far call -> _GameMain
 	addq.w	#6,sp
 	move.w	d0,-(sp)
-	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
+	jsr	_ALV_70bf4(a4)                     ; far call -> _RunExitHandlers
 	addq.w	#2,sp
 	movem.l	(sp)+,a2-a3/a6
 	rts
@@ -209,7 +209,7 @@ _LAB_5a69e:
 	lea	1(a2),a0
 	move.l	a0,-(sp)
 	move.l	_CmdLineBuffer(a4),-(sp)
-	jsr	_FUN_5a8ea
+	jsr	_StrNCpy
 	pea	_FUN_5a7e4(pc)
 	movea.w	d2,a0
 	adda.l	_CmdLineBuffer(a4),a0
@@ -218,7 +218,7 @@ _LAB_5a69e:
 	move.l	d5,-(sp)
 	move.l	a3,-(sp)
 	move.l	_CmdLineBuffer(a4),-(sp)
-	jsr	_FUN_5a7e6(pc)
+	jsr	_StrNCat(pc)
 	movea.l	_CmdLineBuffer(a4),a0
 	clr.b	0(a0,d2.w)
 	move.w	#1,_StartupArgc(a4)
@@ -344,11 +344,11 @@ _FUN_5a7e4:
 	move.l	d0,d0
 
 ;----------------------------------------------------------------------
-; _FUN_5a7e6   [$5a7e6]
+; _StrNCat   [$5a7e6]
 ; called from: _FUN_5a642
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
-_FUN_5a7e6:
+_StrNCat:
 	movem.l	4(sp),a0-a1
 	move.l	a0,d0
 	move.l	12(sp),d1

@@ -167,12 +167,12 @@ void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
     p1_01 = p1_01->next;
   }
   if ((bVar1) && (((0 < p3->bonus || (0 < p3->save_bonus)) || (p3->cursed != 0)))) {
-    FUN_5a8d6((LONG)p3,(LONG)LAB_28ca2 /* "* " */);
+    StrCat((LONG)p3,(LONG)LAB_28ca2 /* "* " */);
   }
   if ((p3->quantity != 0) && (p3->type != 0x49)) {
     lVar2 = ByteToText((UWORD)p3->quantity);
-    FUN_5a8d6((LONG)p3,lVar2);
-    FUN_5a8d6((LONG)p3,(LONG)LAB_28ca5 /* " " */);
+    StrCat((LONG)p3,lVar2);
+    StrCat((LONG)p3,(LONG)LAB_28ca5 /* " " */);
   }
   p1_00 = 0;
   uVar5 = 1;
@@ -211,7 +211,7 @@ void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
         strcpy((LONG)p3,lVar2);
       }
       if ((p3->quantity < 2) || (bVar1)) {
-        FUN_5a8d6((LONG)p3,(LONG)LAB_28cb4 /* " " */);
+        StrCat((LONG)p3,(LONG)LAB_28cb4 /* " " */);
       }
       else {
         if (((1 << (uVar5 - 1 & 0x3f) != p1_00) && ((cVar3 != 1 || ((UBYTE)p1_00 < 5)))) &&
@@ -223,12 +223,12 @@ void PrintItemName(WORD p1,WORD p2,Item *p3,WORD p4,WORD p5,WORD p6,WORD p7)
           if (((cVar3 != 3) ||
               ((((p3->type != 0x37 && (p3->type != 0x1e)) && (p3->type != 5)) &&
                ((p3->type != 7 && (p3->type != 0xc)))))) || (p3->name_word[2] == 0x5d)) {
-            FUN_5a8d6((LONG)p3,(LONG)LAB_28cb9 /* " " */);
+            StrCat((LONG)p3,(LONG)LAB_28cb9 /* " " */);
             goto L_28c5c;
           }
         }
 L_28c40:
-        FUN_5a8d6((LONG)p3,(LONG)LAB_28cb6 /* "s " */);
+        StrCat((LONG)p3,(LONG)LAB_28cb6 /* "s " */);
         bVar1 = true;
       }
     }

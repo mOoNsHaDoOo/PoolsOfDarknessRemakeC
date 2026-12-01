@@ -254,7 +254,7 @@ void AddMenuBarGadgets(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
       }
     }
     else if (p3[(LONG)iVar1 + -1] != ':') {
-      FUN_5a8d6((LONG)auStack_2d,(LONG)LAB_38790 /* " " */);
+      StrCat((LONG)auStack_2d,(LONG)LAB_38790 /* " " */);
       iVar1++;
     }
     if ((BYTE)p5 != '\0') {

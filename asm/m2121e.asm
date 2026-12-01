@@ -107,25 +107,25 @@ _RobMoney:
 	move.w	76(a2),d0
 	movea.w	d2,a0
 	move.l	a0,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	moveq	#$64,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.w	d0,76(a2)
 	moveq	#0,d0
 	move.w	78(a2),d0
 	movea.w	d2,a0
 	move.l	a0,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	moveq	#$64,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.w	d0,78(a2)
 	moveq	#0,d0
 	move.w	80(a2),d0
 	movea.w	d2,a0
 	move.l	a0,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	moveq	#$64,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.w	d0,80(a2)
 	movem.l	(sp)+,d2/a2
 	rts

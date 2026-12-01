@@ -945,7 +945,7 @@ _LAB_46dac:
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	_LAB_46f26(pc)
 	pea	-83(a5)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
+	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
 	pea	_LAB_46f28(pc)
 	move.l	a2,-(sp)
 	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase

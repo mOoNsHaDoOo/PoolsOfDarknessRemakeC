@@ -393,7 +393,7 @@ _GetTimeoutClock:
 	add.l	d1,d0
 	lsl.l	#2,d0
 	moveq	#$48,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	rts
 
 ; _FillScreenBlack [$2d53c-$2d546] is implemented in C (src/)

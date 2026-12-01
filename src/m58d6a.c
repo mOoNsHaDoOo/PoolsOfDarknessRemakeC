@@ -205,8 +205,8 @@ BYTE SliderDragKnob(Gadget *p1,WORD p2)
     cVar5 = '\0';
   }
   else {
-    FUN_5a91a();
-    lVar1 = FUN_5aac2();
+    LongMul();
+    lVar1 = LongDivS();
     *(WORD *)p1->value = (WORD)lVar1;
     if (p1->callback != 0) {
       (*(CODE *)p1->callback)((WORD)((LONG)p1 - (LONG)GadgetTable >> 5),0);

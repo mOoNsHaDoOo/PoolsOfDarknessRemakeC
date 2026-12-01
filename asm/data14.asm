@@ -33,8 +33,8 @@
 	xdef	_DAT_74886
 	xdef	_DAT_7488a
 	xref	_FUN_5d2a8
-	xref	_FUN_5d2c6
-	xref	_FUN_5d2d2
+	xref	_SndTickServer
+	xref	_SndCommandServer
 
 	section	__MERGED,data
 _DAT_747f4:
@@ -82,11 +82,11 @@ _DAT_7482a:
 _DAT_74840:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00
-	dc.l	_FUN_5d2c6
+	dc.l	_SndTickServer
 _DAT_74856:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00
-	dc.l	_FUN_5d2d2
+	dc.l	_SndCommandServer
 	dc.b	$00,$00
 _DAT_7486e:
 	dc.b	$00,$00,$00,$00

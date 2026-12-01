@@ -374,7 +374,7 @@ _LAB_1eaa8:
 	beq.w	_LAB_1eaba
 	pea	_LAB_1eb3a(pc)
 	pea	-42(a5)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
+	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
 	addq.w	#8,sp
 _LAB_1eaba:
 	move.b	d2,d0
@@ -397,7 +397,7 @@ _LAB_1eaba:
 	addq.w	#2,sp
 	move.l	d0,-(sp)
 	pea	-42(a5)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
+	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
 	moveq	#1,d7
 	addq.w	#8,sp
 _LAB_1eafa:
@@ -407,7 +407,7 @@ _LAB_1eafc:
 	ble.w	_LAB_1ea68
 	pea	_LAB_1eb3c(pc)
 	pea	-42(a5)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
+	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
 	pea	-42(a5)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)

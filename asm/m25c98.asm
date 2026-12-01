@@ -392,7 +392,7 @@ _LAB_25ffe:
 	move.l	d7,d0
 	sub.l	d6,d0
 	moveq	#2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	add.l	d6,d0
 	move.l	d0,68(a2)
 	move.b	d2,d0

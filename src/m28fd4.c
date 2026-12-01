@@ -34,7 +34,7 @@ void PrintArmorClass(Player *p1,WORD p2,WORD p3)
   p1_00 = Abs(p1->armor_class - 0x3c);
   lVar2 = ByteToText(p1_00);
   strcpy((LONG)auStack_55,lVar2);
-  FUN_5a8d6((LONG)auStack_55,(LONG)LAB_29068 /* " " */);
+  StrCat((LONG)auStack_55,(LONG)LAB_29068 /* " " */);
   if (0 < (WORD)(bVar1 - 0x3c)) {
     lVar2 = FormatText((LONG)LAB_2906a /* "-%s" */,(LONG)auStack_55);
     strcpy((LONG)auStack_55,lVar2);

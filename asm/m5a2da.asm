@@ -10,10 +10,10 @@
 	xdef	_VirtualToPixel
 	xdef	_FUN_5a3a4
 	xdef	_FUN_5a3dc
-	xdef	_FUN_5a44a
-	xdef	_FUN_5a456
-	xdef	_FUN_5a45c
-	xref	_FUN_5a4ce
+	xdef	_CallSavingA4
+	xdef	_ReturnRestoringA4
+	xdef	_CStartup
+	xref	_GetA4
 	xref	_FUN_5a4d6
 	xref	_DeletePort
 	xref	_DeleteStdIO
@@ -187,32 +187,32 @@ _LAB_5a444:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a44a   [$5a44a]
+; _CallSavingA4   [$5a44a]
 ; called from: $54bb0, _InitMusicTimer
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a44a:
+_CallSavingA4:
 	movea.l	(sp)+,a0
 	move.l	a4,-(sp)
 	move.l	a0,-(sp)
-	jmp	_FUN_5a4ce
+	jmp	_GetA4
 
 ;----------------------------------------------------------------------
-; _FUN_5a456 (unreferenced)   [$5a456]
+; _ReturnRestoringA4 (unreferenced)   [$5a456]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a456:
+_ReturnRestoringA4:
 	movea.l	(sp)+,a0
 	movea.l	(sp)+,a4
 	jmp	(a0)
 
 ;----------------------------------------------------------------------
-; _FUN_5a45c   [$5a45c]
+; _CStartup   [$5a45c]
 ; called from: $10002, $70bcc, _StartupCode
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5a45c:
-	jsr	_FUN_5a4ce
+_CStartup:
+	jsr	_GetA4
 	lea	_PartyOrderMoving(a4),a1
 	lea	_PartyOrderMoving(a4),a2
 	cmpa.l	a1,a2

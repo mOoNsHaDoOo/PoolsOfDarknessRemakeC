@@ -46,10 +46,10 @@ void BuildDiskPath(UBYTE *p1,WORD p2,WORD p3,UBYTE *p4)
     }
     if (DAT_73882 != '\0') {
       if ((BYTE)p2 == 'S') {
-        FUN_5a8d6((LONG)p1,(LONG)LAB_4f841 /* "SAVE" */);
+        StrCat((LONG)p1,(LONG)LAB_4f841 /* "SAVE" */);
       }
       else if (' ' < (BYTE)p2) {
-        FUN_5a8d6((LONG)p1,(LONG)LAB_4f846 /* "DISKA" */);
+        StrCat((LONG)p1,(LONG)LAB_4f846 /* "DISKA" */);
         sVar1 = strlen(p1);
         p1[(LONG)sVar1 + -1] = (BYTE)p2;
       }

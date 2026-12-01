@@ -143,11 +143,11 @@ _LAB_3de10:
 	add.l	d0,d4
 	move.l	_DAT_76c44(a4),d0
 	move.l	#$fa,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	add.l	d0,d4
 	move.l	_DAT_76c48(a4),d0
 	move.l	#$898,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	add.l	d0,d4
 	move.l	_TreasureItems(a4),d2
 _LAB_3de3c:
@@ -184,7 +184,7 @@ _LAB_3de7a:
 	move.w	d0,d1
 	ext.l	d1
 	move.l	d4,d0
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	movea.l	28(sp),a0
 	move.l	d0,(a0)
 	movem.l	(sp)+,d2-d5/a2-a3
@@ -222,7 +222,7 @@ _LAB_3dee2:
 	bls.w	_LAB_3def6
 	move.l	d2,d0
 	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	add.l	d2,d3
 _LAB_3def6:
@@ -232,7 +232,7 @@ _LAB_3defa:
 	bls.w	_LAB_3df0e
 	move.l	d2,d0
 	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	add.l	d2,d3
 _LAB_3df0e:
@@ -244,7 +244,7 @@ _LAB_3df12:
 	bls.w	_LAB_3df2e
 	move.l	d2,d0
 	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	add.l	d2,d3
 _LAB_3df2e:
@@ -258,7 +258,7 @@ _LAB_3df32:
 	bls.w	_LAB_3df56
 	move.l	d2,d0
 	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	add.l	d2,d3
 _LAB_3df56:
@@ -268,7 +268,7 @@ _LAB_3df58:
 	bls.w	_LAB_3df6c
 	move.l	d2,d0
 	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	add.l	d2,d3
 _LAB_3df6c:
@@ -278,7 +278,7 @@ _LAB_3df6e:
 	bls.w	_LAB_3df82
 	move.l	d2,d0
 	moveq	#$a,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	add.l	d2,d3
 _LAB_3df82:
@@ -286,13 +286,13 @@ _LAB_3df82:
 _LAB_3df84:
 	move.l	d2,d0
 	moveq	#2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	bra.w	_LAB_3dfce
 _LAB_3df90:
 	move.l	d2,d0
 	moveq	#3,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d3
 	bra.w	_LAB_3dfce
 _JTAB_3df9c:

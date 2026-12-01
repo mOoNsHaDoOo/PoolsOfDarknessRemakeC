@@ -72,14 +72,14 @@
 	xref	_VirtualToPixel
 	xref	_FUN_5a3a4
 	xref	_FUN_5a3dc
-	xref	_FUN_5a45c
-	xref	_FUN_5a8d6
-	xref	_FUN_5a91a
-	xref	_FUN_5aac2
-	xref	_FUN_5aaea
+	xref	_CStartup
+	xref	_StrCat
+	xref	_LongMul
+	xref	_LongDivS
+	xref	_LongModS
 	xref	_strcpy
 	xref	_strlen
-	xref	_FUN_5ab88
+	xref	_RunExitHandlers
 	xref	_Info
 	xref	_Lock
 	xref	_UnLock
@@ -101,9 +101,9 @@
 	xref	_OpenWindow
 	xref	_ScreenToFront
 	xref	_ShowTitle
-	xref	_FUN_5bb32
-	xref	_FUN_5bc58
-	xref	_FUN_5be28
+	xref	_SndInit
+	xref	_SndShutdown
+	xref	_SndStop
 	xref	_FUN_5c796
 	xref	_FUN_5c84e
 	xref	_FUN_5c894
@@ -157,21 +157,21 @@ _ALV_70bbe:
 _ALV_70bc4:
 	jmp	_FUN_5a3dc
 _ALV_70bca:
-	jmp	_FUN_5a45c
+	jmp	_CStartup
 _ALV_70bd0:
-	jmp	_FUN_5a8d6
+	jmp	_StrCat
 _ALV_70bd6:
-	jmp	_FUN_5a91a
+	jmp	_LongMul
 _ALV_70bdc:
-	jmp	_FUN_5aac2
+	jmp	_LongDivS
 _ALV_70be2:
-	jmp	_FUN_5aaea
+	jmp	_LongModS
 _ALV_70be8:
 	jmp	_strcpy
 _ALV_70bee:
 	jmp	_strlen
 _ALV_70bf4:
-	jmp	_FUN_5ab88
+	jmp	_RunExitHandlers
 _ALV_70bfa:
 	jmp	_Info
 _ALV_70c00:
@@ -215,11 +215,11 @@ _ALV_70c6c:
 _ALV_70c72:
 	jmp	_ShowTitle
 _ALV_70c78:
-	jmp	_FUN_5bb32
+	jmp	_SndInit
 _ALV_70c7e:
-	jmp	_FUN_5bc58
+	jmp	_SndShutdown
 _ALV_70c84:
-	jmp	_FUN_5be28
+	jmp	_SndStop
 _ALV_70c8a:
 	jmp	_FUN_5c796
 _ALV_70c90:

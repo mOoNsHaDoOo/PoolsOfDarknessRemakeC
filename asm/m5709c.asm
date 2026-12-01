@@ -18,7 +18,7 @@
 	xref	_SoundNote
 	xref	_ErrorBuzz
 	xref	_AllocSampleBuffer
-	xref	_FUN_5a93e
+	xref	_DoBeginIO
 	xref	_CreatePort
 	xref	_ALV_7087c
 	xref	_ALV_70a20
@@ -287,7 +287,7 @@ _StartAudioIO:
 	move.w	22(sp),44(a2)
 	move.w	24(sp),46(a2)
 	move.l	a2,-(sp)
-	jsr	_FUN_5a93e
+	jsr	_DoBeginIO
 	addq.w	#4,sp
 	movem.l	(sp)+,a2
 	rts

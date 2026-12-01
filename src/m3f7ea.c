@@ -18,7 +18,7 @@ void ResumeMusic(void)
 {
   if ((MusicModuleLoaded != '\0') && (ModuleSongPlaying != '\0')) {
     FUN_5c84e();
-    FUN_5be28();
+    SndStop();
     OpenAudio();
     SetSoundEnabled((WORD)DAT_74ff5);
     ModuleSongPlaying = '\0';

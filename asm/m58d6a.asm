@@ -21,7 +21,7 @@
 	xref	_InputPollNop
 	xref	_HidePointer
 	xref	_SetPointerImage
-	xref	_FUN_5a4ce
+	xref	_GetA4
 	xref	_CreatePort
 	xref	_CreateStdIO
 	xref	_AllocMem
@@ -147,13 +147,13 @@ _LAB_58eaa:
 	movea.w	12(a5),a0
 	move.l	a0,d0
 	move.l	d2,d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	move.l	d0,d2
 	move.l	d2,d0
 	move.w	24(a2),d1
 	subq.w	#1,d1
 	ext.l	d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d2
 	movea.w	-2(a5),a0
 	add.l	a0,d2
@@ -762,7 +762,7 @@ _InputHandler:
 	movem.l	a2-a3,-(sp)
 	movea.l	12(sp),a3
 	move.l	a4,-(sp)
-	jsr	_FUN_5a4ce
+	jsr	_GetA4
 	movea.l	a3,a2
 	bra.w	_LAB_59a62
 _LAB_59a28:

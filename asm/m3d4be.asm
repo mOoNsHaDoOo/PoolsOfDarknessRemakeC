@@ -439,11 +439,11 @@ _LAB_3d7e2:
 	move.l	d0,d2
 	move.l	d2,d0
 	move.l	#$3e8,d1
-	jsr	_ALV_70be2(a4)                     ; far call -> _FUN_5aaea
+	jsr	_ALV_70be2(a4)                     ; far call -> _LongModS
 	move.w	d0,d3
 	move.l	d2,d0
 	move.l	#$3e8,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d2
 	move.w	#$3e8,-(sp)
 	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow

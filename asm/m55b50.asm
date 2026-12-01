@@ -225,7 +225,7 @@ _FormatLongDigits:
 	move.l	d5,d0
 	moveq	#0,d1
 	move.w	d2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,-(sp)
 	bsr.w	_FormatLongDigits
 	lea	14(sp),sp
@@ -248,7 +248,7 @@ _LAB_5623c:
 	move.l	d5,d0
 	moveq	#0,d1
 	move.w	d2,d1
-	jsr	_ALV_70be2(a4)                     ; far call -> _FUN_5aaea
+	jsr	_ALV_70be2(a4)                     ; far call -> _LongModS
 	move.w	d0,d2
 	cmpi.w	#9,d2
 	bls.w	_LAB_56252

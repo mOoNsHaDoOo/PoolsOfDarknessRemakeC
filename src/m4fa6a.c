@@ -41,7 +41,7 @@ void LoadFromDisk(WORD p1,UBYTE *p2,WORD p3,UBYTE *p4)
     AskForDisk(0,0,0);
     if (sVar1 == 0x51) {
       ShutdownSystem();
-      FUN_5ab88(1);
+      RunExitHandlers(1);
     }
     else {
       if (sVar1 == 0x43) {

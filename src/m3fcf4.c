@@ -19,7 +19,7 @@ void UnloadMusicModule(void)
 {
   ResumeMusic();
   if (MusicModuleLoaded != '\0') {
-    FUN_5bc58();
+    SndShutdown();
     StartMusicTask();
   }
   MusicModuleLoaded = 0;

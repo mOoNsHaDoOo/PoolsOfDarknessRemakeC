@@ -24,7 +24,7 @@ LONG LoadModuleFromFile(WORD p1)
   p3 = GetFileHandle(p1);
   cVar1 = FUN_5cfd8((UBYTE *)0x0,0,p3);
   if (cVar1 == '\0') {
-    FUN_5bc58();
+    SndShutdown();
   }
   else {
     MusicModuleLoaded = 1;
@@ -45,12 +45,12 @@ void LoadMusicData(void)
   
   SoundsData = AllocBlock(0xec00);
   MusicModuleLoaded = 0;
-  lVar1 = FUN_5bb32();
+  lVar1 = SndInit();
   if (lVar1 == 0) {
     SetDiskPromptHook(0,1,(LONG)LAB_3fc90 /* "Pod" */,0x33);
     cVar2 = TryLoadFile(0x31,(LONG)LAB_3fc94 /* "pod.mx" */,0,LoadModuleFromFile);
     if (cVar2 == '\0') {
-      FUN_5bc58();
+      SndShutdown();
     }
   }
   return;

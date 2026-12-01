@@ -126,7 +126,7 @@ _PlaySample:
 	asr.l	#1,d0
 	addi.l	#$369e99,d0
 	move.l	d2,d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.l	d0,d2
 	tst.b	_SamplePlaying(a4)
 	beq.w	_LAB_576b4

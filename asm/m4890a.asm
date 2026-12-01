@@ -79,7 +79,7 @@ _QuitGame:
 	jsr	_ALV_70648(a4)                     ; far call -> _UnloadMusicModule
 	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)
-	jsr	_ALV_70bf4(a4)                     ; far call -> _FUN_5ab88
+	jsr	_ALV_70bf4(a4)                     ; far call -> _RunExitHandlers
 	addq.w	#4,sp
 	rts
 

@@ -93,7 +93,7 @@ _LAB_4d0a0:
 	asl.l	#2,d1
 	lea	_DAT_70f34(a4),a1
 	move.l	0(a1,d1.l),d1
-	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
+	jsr	_ALV_70bd6(a4)                     ; far call -> _LongMul
 	move.l	(sp)+,d1
 	move.l	44(a0,d1.l),d2
 	add.l	d0,d2

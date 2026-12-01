@@ -34,7 +34,7 @@ _LAB_3d424:
 	sub.l	4(a2),d0
 	move.w	2(a2),d1
 	ext.l	d1
-	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
+	jsr	_ALV_70bdc(a4)                     ; far call -> _LongDivS
 	move.w	d0,d2
 	tst.w	d2
 	blt.w	_LAB_3d440

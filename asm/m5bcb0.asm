@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5bcb0
-	xdef	_FUN_5be28
+	xdef	_SndStart
+	xdef	_SndStop
 	xdef	_FUN_5be94
-	xdef	_FUN_5c134
+	xdef	_SndWaitAudioDma
 	xdef	_FUN_5c17c
 	xdef	_FUN_5c1d6
-	xdef	_FUN_5c208
-	xdef	_FUN_5c24e
+	xdef	_SndReleaseAllVoices
+	xdef	_SndGetInstrument
 	xdef	_FUN_5c266
-	xdef	_FUN_5c26a
-	xdef	_FUN_5c290
+	xdef	_SndSetTempo
+	xdef	_SndGetTempo
 	xdef	_FUN_5c29e
 	xdef	_FUN_5c2b6
-	xdef	_FUN_5c2ba
-	xdef	_FUN_5c2d6
-	xdef	_FUN_5c2ea
+	xdef	_SetAudioFilter
+	xdef	_GetAudioFilter
+	xdef	_SndTick
 	xdef	_FUN_5c71a
 	xdef	_FUN_5c75e
 	xdef	_FUN_5c796
@@ -35,27 +35,27 @@
 	xdef	_FUN_5c9a0
 	xdef	_FUN_5c9d0
 	xdef	_FUN_5ca60
-	xdef	_FUN_5ca96
+	xdef	_SndCommandHandler
 	xdef	_FUN_5ce70
-	xdef	_FUN_5cec4
-	xdef	_FUN_5cf04
+	xdef	_SndFreeSampleSlot
+	xdef	_SndFreeInstrument
 	xdef	_FUN_5cf52
-	xdef	_FUN_5cf56
+	xdef	_SndFreeAllSamples
 	xdef	_FUN_5cfd8
 	xdef	_FUN_5d2a8
-	xdef	_FUN_5d2c6
-	xdef	_FUN_5d2d2
+	xdef	_SndTickServer
+	xdef	_SndCommandServer
 	xref	_FUN_5b170
 	xref	_FUN_5b294
-	xref	_FUN_5b57e
+	xref	_SndUpdateVoices
 	xref	_FUN_5b5bc
-	xref	_FUN_5b608
-	xref	_FUN_5b63a
+	xref	_SndReleaseVoice
+	xref	_SndResetVoice
 	xref	_FUN_5b680
 	xref	_FUN_5b81e
-	xref	_FUN_5b84a
-	xref	_FUN_5b872
-	xref	_FUN_5b8c6
+	xref	_SndLongDivS
+	xref	_SndLongDivU
+	xref	_SndLongMul
 	xref	_LAB_5bca2
 	xref	_DAT_73fb8
 	xref	_DAT_74102
@@ -118,15 +118,15 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_5bcb0   [$5bcb0]
-; called from: _FUN_5c796, _FUN_5ca96
+; _SndStart   [$5bcb0]
+; called from: _FUN_5c796, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5bcb0:
+_SndStart:
 	movem.l	d2/a2-a3/a6,-(sp)
 	tst.l	_DAT_74886
 	bne.w	_LAB_5be18
-	jsr	_FUN_5c2d6(pc)
+	jsr	_GetAudioFilter(pc)
 	move.b	d0,_DAT_74812
 	bclr	#0,_DAT_74811
 	bclr	#0,_DAT_747a0
@@ -140,7 +140,7 @@ _LAB_5bcec:
 	move.b	d2,15(a2)
 	clr.w	4(a2)
 	movea.l	a2,a0
-	jsr	_FUN_5b63a
+	jsr	_SndResetVoice
 	lea	-20(a2),a2
 	dbra	d2,_LAB_5bcec
 	moveq	#$3f,d2
@@ -224,17 +224,17 @@ _LAB_5be20:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5be28   [$5be28]
-; called from: $70c86, _FUN_5bc58, _FUN_5cfd8, _ResumeMusic
+; _SndStop   [$5be28]
+; called from: $70c86, _SndShutdown, _FUN_5cfd8, _ResumeMusic
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5be28:
+_SndStop:
 	movem.l	d2/a2/a6,-(sp)
 	tst.l	_DAT_74886
 	beq.w	_LAB_5be8e
 	bclr	#0,_DAT_74811
 	bclr	#0,_DAT_747a0
-	bsr.w	_FUN_5c208
+	bsr.w	_SndReleaseAllVoices
 	move.w	#3,d2
 	lea	_DAT_74538,a2
 _LAB_5be52:
@@ -248,7 +248,7 @@ _LAB_5be60:
 	dbra	d2,_LAB_5be52
 	moveq	#0,d0
 	move.b	_DAT_74812,d0
-	jsr	_FUN_5c2ba(pc)
+	jsr	_SetAudioFilter(pc)
 	movea.l	_DAT_74872,a1
 	movea.l	_SysBase,a6
 	jsr	-450(a6)                           ; exec.library CloseDevice(ioRequest:A1)
@@ -259,7 +259,7 @@ _LAB_5be8e:
 
 ;----------------------------------------------------------------------
 ; _FUN_5be94   [$5be94]
-; called from: _FUN_5c2ea, _FUN_5ca96
+; called from: _SndTick, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5be94:
@@ -323,7 +323,7 @@ _LAB_5bf48:
 	tst.l	(a5)
 	beq.w	_LAB_5bf5a
 	movea.l	a5,a0
-	jsr	_FUN_5b608
+	jsr	_SndReleaseVoice
 	move.b	#1,50(a5)
 	bra.w	_LAB_5bf5e
 _LAB_5bf5a:
@@ -384,7 +384,7 @@ _LAB_5bfa6:
 	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 	bra.w	_LAB_5c120
 _LAB_5c022:
-	bsr.w	_FUN_5c134
+	bsr.w	_SndWaitAudioDma
 _LAB_5c026:
 	movea.l	d3,a0
 	tst.l	12(a0)
@@ -428,7 +428,7 @@ _LAB_5c092:
 	beq.w	_LAB_5c120
 	bra.w	_LAB_5c0bc
 _LAB_5c0ba:
-	bsr.w	_FUN_5c134
+	bsr.w	_SndWaitAudioDma
 _LAB_5c0bc:
 	cmpi.b	#$10,15(a2)
 	beq.w	_LAB_5c10a
@@ -465,11 +465,11 @@ _LAB_5c120:
 	bra.w	_LAB_5c11a
 
 ;----------------------------------------------------------------------
-; _FUN_5c134   [$5c134]
-; called from: _FUN_5be94, _FUN_5ca96
+; _SndWaitAudioDma   [$5c134]
+; called from: _FUN_5be94, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c134:
+_SndWaitAudioDma:
 	move.l	a1,d0
 	movea.l	_DAT_74886,a1
 	cmpi.w	#$24,20(a1)
@@ -494,7 +494,7 @@ _LAB_5c17a:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c17c   [$5c17c]
-; called from: _FUN_5c2ea
+; called from: _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c17c:
@@ -556,11 +556,11 @@ _LAB_5c206:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5c208   [$5c208]
-; called from: _FUN_5be28, _FUN_5c796, _FUN_5c894
+; _SndReleaseAllVoices   [$5c208]
+; called from: _SndStop, _FUN_5c796, _FUN_5c894
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c208:
+_SndReleaseAllVoices:
 	movem.l	d2/a2,-(sp)
 	lea	_DAT_74538,a2
 	moveq	#3,d2
@@ -568,7 +568,7 @@ _LAB_5c214:
 	tst.l	(a2)
 	beq.w	_LAB_5c21e
 	movea.l	a2,a0
-	jsr	_FUN_5b608
+	jsr	_SndReleaseVoice
 _LAB_5c21e:
 	lea	52(a2),a2
 	dbra	d2,_LAB_5c214
@@ -576,7 +576,7 @@ _LAB_5c21e:
 	moveq	#$f,d2
 _LAB_5c22e:
 	movea.l	a2,a0
-	jsr	_FUN_5b63a
+	jsr	_SndResetVoice
 	bclr	#1,16(a2)
 	moveq	#-1,d0
 	move.b	d0,17(a2)
@@ -586,11 +586,11 @@ _LAB_5c22e:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5c24e   [$5c24e]
-; called from: _FUN_5c2ea
+; _SndGetInstrument   [$5c24e]
+; called from: _SndTick
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c24e:
+_SndGetInstrument:
 	moveq	#0,d0
 	move.b	(a1),d0
 	andi.w	#$3f,d0
@@ -608,11 +608,11 @@ _FUN_5c266:
 	move.l	4(sp),d0
 
 ;----------------------------------------------------------------------
-; _FUN_5c26a   [$5c26a]
-; called from: _FUN_5c2ea, _FUN_5c796
+; _SndSetTempo   [$5c26a]
+; called from: _SndTick, _FUN_5c796
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c26a:
+_SndSetTempo:
 	lea	_DAT_747a2,a0
 	move.w	d0,98(a0)
 	lsr.w	#4,d0
@@ -620,16 +620,16 @@ _FUN_5c26a:
 	move.w	88(a0),d1
 	mulu.w	#$3c,d1
 	move.l	a0,-(sp)
-	jsr	_FUN_5b872
+	jsr	_SndLongDivU
 	movea.l	(sp)+,a0
 	move.l	d0,12(a0)
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5c290 (unreferenced)   [$5c290]
+; _SndGetTempo (unreferenced)   [$5c290]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c290:
+_SndGetTempo:
 	lea	_DAT_747a2,a0
 	moveq	#0,d0
 	move.w	98(a0),d0
@@ -655,13 +655,13 @@ _FUN_5c2b6:
 	move.l	4(sp),d0
 
 ;----------------------------------------------------------------------
-; _FUN_5c2ba   [$5c2ba]
-; called from: _FUN_5b680, _FUN_5be28, _FUN_5c796
+; _SetAudioFilter   [$5c2ba]
+; called from: _FUN_5b680, _SndStop, _FUN_5c796
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c2ba:
+_SetAudioFilter:
 	move.w	d0,d1
-	bsr.w	_FUN_5c2d6
+	bsr.w	_GetAudioFilter
 	tst.w	d1
 	bne.w	_LAB_5c2cc
 	bset	#1,($bfe001).l
@@ -671,11 +671,11 @@ _LAB_5c2cc:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5c2d6   [$5c2d6]
-; called from: _FUN_5bcb0, _FUN_5c2ba
+; _GetAudioFilter   [$5c2d6]
+; called from: _SndStart, _SetAudioFilter
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c2d6:
+_GetAudioFilter:
 	move.b	($bfe001).l,d0
 	btst	#1,d0
 	bne.w	_LAB_5c2e6
@@ -686,11 +686,11 @@ _LAB_5c2e6:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5c2ea   [$5c2ea]
-; called from: _FUN_5d2c6
+; _SndTick   [$5c2ea]
+; called from: _SndTickServer
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c2ea:
+_SndTick:
 	movem.l	d2-d5/a2-a3/a6,-(sp)
 	subq.w	#2,sp
 	tst.b	_MusicVolumeChanged
@@ -815,7 +815,7 @@ _LAB_5c47e:
 	moveq	#0,d0
 	move.b	1(a2),d0
 	lsl.w	#4,d0
-	bsr.w	_FUN_5c26a
+	bsr.w	_SndSetTempo
 	clr.l	_DAT_747b6
 	bra.w	_LAB_5c658
 _LAB_5c4a8:
@@ -885,7 +885,7 @@ _LAB_5c578:
 	lea	_DAT_74608,a0
 	adda.w	d0,a0
 	movea.l	sp,a1
-	bsr.w	_FUN_5c24e
+	bsr.w	_SndGetInstrument
 	bra.w	_LAB_5c658
 _LAB_5c5a0:
 	cmpi.b	#$a0,d1
@@ -956,20 +956,20 @@ _LAB_5c666:
 	bmi.w	_LAB_5c69c
 	move.w	_DAT_74806,d0
 	add.w	_DAT_74808,d0
-	bsr.w	_FUN_5c26a
+	bsr.w	_SndSetTempo
 	clr.l	_DAT_747b6
 	bra.w	_LAB_5c6bc
 _LAB_5c69c:
 	moveq	#0,d0
 	move.w	_DAT_74808,d0
-	jsr	_FUN_5b8c6
+	jsr	_SndLongMul
 	move.l	_DAT_747b6,d1
-	jsr	_FUN_5b84a
+	jsr	_SndLongDivS
 	add.w	_DAT_74806,d0
-	bsr.w	_FUN_5c26a
+	bsr.w	_SndSetTempo
 _LAB_5c6bc:
 	move.l	_DAT_747b2,d0
-	jsr	_FUN_5b57e
+	jsr	_SndUpdateVoices
 	bset	#2,_DAT_74811
 	lea	_DAT_74538,a2
 	moveq	#3,d2
@@ -996,7 +996,7 @@ _LAB_5c6f2:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c71a   [$5c71a]
-; called from: _FUN_5c796, _FUN_5ca96
+; called from: _FUN_5c796, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c71a:
@@ -1062,13 +1062,13 @@ _FUN_5c796:
 _FUN_5c79a:
 	move.w	d2,-(sp)
 	move.w	d0,d2
-	jsr	_FUN_5bcb0(pc)
+	jsr	_SndStart(pc)
 	tst.l	d0
 	bne.w	_LAB_5c834
 	bclr	#0,_DAT_74811
 	bclr	#0,_DAT_747a0
 	bclr	#4,_DAT_74811
-	jsr	_FUN_5c208(pc)
+	jsr	_SndReleaseAllVoices(pc)
 	movea.l	_DAT_747ca,a0
 	move.l	(a0),_DAT_747ce
 	move.w	d2,d0
@@ -1080,9 +1080,9 @@ _FUN_5c79a:
 	move.b	d0,_DAT_747f4
 	move.w	_MusicInitialTempo,d0
 	lsl.w	#4,d0
-	bsr.w	_FUN_5c26a
+	bsr.w	_SndSetTempo
 	move.w	_MusicFilterOn,d0
-	bsr.w	_FUN_5c2ba
+	bsr.w	_SetAudioFilter
 	clr.b	_DAT_7480e
 	clr.l	_DAT_747c6
 	clr.l	_DAT_747b6
@@ -1124,7 +1124,7 @@ _LAB_5c86a:
 	tst.l	(a2)
 	beq.w	_LAB_5c874
 	movea.l	a2,a0
-	jsr	_FUN_5b608
+	jsr	_SndReleaseVoice
 _LAB_5c874:
 	lea	52(a2),a2
 	dbra	d2,_LAB_5c86a
@@ -1155,7 +1155,7 @@ _FUN_5c894:
 	lsl.w	#3,d0
 	adda.w	d0,a0
 	move.l	a0,_DAT_747ca
-	bsr.w	_FUN_5c208
+	bsr.w	_SndReleaseAllVoices
 	moveq	#1,d0
 	rts
 _LAB_5c8c8:
@@ -1260,7 +1260,7 @@ _LAB_5c9c6:
 
 ;----------------------------------------------------------------------
 ; _FUN_5c9d0   [$5c9d0]
-; called from: _FUN_5c2ea, _FUN_5c9d0, _FUN_5ca96
+; called from: _SndTick, _FUN_5c9d0, _SndCommandHandler
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c9d0:
@@ -1329,11 +1329,11 @@ _LAB_5ca86:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5ca96   [$5ca96]
-; called from: _FUN_5d2d2
+; _SndCommandHandler   [$5ca96]
+; called from: _SndCommandServer
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5ca96:
+_SndCommandHandler:
 	movem.l	d2-d3/a2-a3/a5-a6,-(sp)
 	move.w	_DAT_74814,d2
 	clr.w	_DAT_74814
@@ -1341,7 +1341,7 @@ _FUN_5ca96:
 	bne.w	_LAB_5cb4c
 	movea.l	_DAT_74816,a2
 	clr.l	_DAT_74816
-	bsr.w	_FUN_5bcb0
+	bsr.w	_SndStart
 	tst.l	d0
 	bne.w	_LAB_5ce6a
 	lea	_DAT_74748,a0
@@ -1387,7 +1387,7 @@ _LAB_5cb4c:
 	bne.w	_LAB_5cd78
 	movea.l	_DAT_74816,a2
 	clr.l	_DAT_74816
-	bsr.w	_FUN_5bcb0
+	bsr.w	_SndStart
 	tst.l	d0
 	bne.w	_LAB_5ce6a
 	move.w	12(a2),d1
@@ -1468,7 +1468,7 @@ _LAB_5cb78:
 	tst.l	(a5)
 	beq.w	_LAB_5cc84
 	movea.l	a5,a0
-	jsr	_FUN_5b608
+	jsr	_SndReleaseVoice
 _LAB_5cc84:
 	bset	#3,50(a5)
 _LAB_5cc8a:
@@ -1477,7 +1477,7 @@ _LAB_5cc8a:
 	tst.l	(a5)
 	beq.w	_LAB_5cc98
 	movea.l	a5,a0
-	jsr	_FUN_5b608
+	jsr	_SndReleaseVoice
 _LAB_5cc98:
 	bset	#3,50(a5)
 	movea.l	a3,a1
@@ -1491,7 +1491,7 @@ _LAB_5ccb4:
 	tst.b	31(a3)
 	bne.w	_LAB_5ccc2
 	movea.l	a3,a1
-	bsr.w	_FUN_5c134
+	bsr.w	_SndWaitAudioDma
 	bra.w	_LAB_5ccd6
 _LAB_5ccc2:
 	movea.l	a3,a1
@@ -1663,11 +1663,11 @@ _LAB_5ceb8:
 	bra.w	_LAB_5ceb2
 
 ;----------------------------------------------------------------------
-; _FUN_5cec4   [$5cec4]
-; called from: _FUN_5cf56
+; _SndFreeSampleSlot   [$5cec4]
+; called from: _SndFreeAllSamples
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5cec4:
+_SndFreeSampleSlot:
 	movem.l	a2/a6,-(sp)
 	lea	_DAT_7488a,a0
 	add.w	d0,d0
@@ -1693,11 +1693,11 @@ _LAB_5cefe:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5cf04   [$5cf04]
-; called from: _FUN_5cf56
+; _SndFreeInstrument   [$5cf04]
+; called from: _SndFreeAllSamples
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5cf04:
+_SndFreeInstrument:
 	movem.l	a2/a6,-(sp)
 	lea	_DAT_73fb8,a2
 	mulu.w	#$16,d0
@@ -1731,11 +1731,11 @@ _FUN_5cf52:
 	move.l	4(sp),d0
 
 ;----------------------------------------------------------------------
-; _FUN_5cf56   [$5cf56]
-; called from: _FUN_5bc58, _FUN_5cfd8
+; _SndFreeAllSamples   [$5cf56]
+; called from: _SndShutdown, _FUN_5cfd8
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5cf56:
+_SndFreeAllSamples:
 	movem.l	d2-d3/a2/a6,-(sp)
 	move.w	d0,d2
 	cmpi.w	#1,d2
@@ -1743,12 +1743,12 @@ _FUN_5cf56:
 	moveq	#$3f,d3
 _LAB_5cf64:
 	move.w	d3,d0
-	bsr.w	_FUN_5cec4
+	bsr.w	_SndFreeSampleSlot
 	dbra	d3,_LAB_5cf64
 	moveq	#$3f,d3
 _LAB_5cf70:
 	move.w	d3,d0
-	bsr.w	_FUN_5cf04
+	bsr.w	_SndFreeInstrument
 	dbra	d3,_LAB_5cf70
 _LAB_5cf78:
 	cmpi.w	#2,d2
@@ -1762,7 +1762,7 @@ _LAB_5cf98:
 	move.l	4(a2),d0
 	beq.w	_LAB_5cfb0
 	moveq	#6,d1
-	jsr	_FUN_5b8c6
+	jsr	_SndLongMul
 	movea.l	(a2),a1
 	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 	clr.l	(a2)
@@ -1793,9 +1793,9 @@ _FUN_5cfd8:
 	movea.l	a0,a2
 	move.w	d0,d4
 	move.l	d1,d7
-	bsr.w	_FUN_5be28
+	bsr.w	_SndStop
 	move.w	d4,d0
-	bsr.w	_FUN_5cf56
+	bsr.w	_SndFreeAllSamples
 	movea.l	_DOSBase,a6
 	move.l	a2,d1
 	beq.w	_LAB_5d01c
@@ -1862,7 +1862,7 @@ _LAB_5d0b8:
 	bne.w	_LAB_5d294
 	move.l	(sp),d0
 	moveq	#6,d1
-	jsr	_FUN_5b8c6
+	jsr	_SndLongMul
 	move.l	d0,4(sp)
 	cmpi.w	#2,d4
 	beq.w	_LAB_5d0e4
@@ -2038,25 +2038,25 @@ _LAB_5d2b4:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5d2c6   [$5d2c6]
+; _SndTickServer   [$5d2c6]
 ; called from: $74852
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5d2c6:
+_SndTickServer:
 	move.l	a6,-(sp)
-	bsr.w	_FUN_5c2ea
+	bsr.w	_SndTick
 	movea.l	(sp)+,a6
 	moveq	#0,d0
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5d2d2   [$5d2d2]
+; _SndCommandServer   [$5d2d2]
 ; called from: $74868
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5d2d2:
+_SndCommandServer:
 	move.l	a6,-(sp)
-	bsr.w	_FUN_5ca96
+	bsr.w	_SndCommandHandler
 	movea.l	(sp)+,a6
 	moveq	#0,d0
 	rts

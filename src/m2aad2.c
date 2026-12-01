@@ -107,7 +107,7 @@ void ShowPositionLine(void)
                        (WORD)((ULONG)(&DirectionNames + (LONG)(WORD)(UWORD)PartyFacing * 3) >> 0x10),
                        (WORD)(&DirectionNames + (LONG)(WORD)(UWORD)PartyFacing * 3),&LAB_2aeca /* " " */);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
-    FUN_5a8d6((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc /* " " */);
+    StrCat((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),(LONG)LAB_2aecc /* " " */);
     lVar3 = FormatText((LONG)LAB_2aece /* "%s%s:%s" */,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     ClearTextArea(0x11,0xf,0x26,0xf);

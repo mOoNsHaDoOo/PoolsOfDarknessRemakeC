@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5bb32
-	xdef	_FUN_5bc58
+	xdef	_SndInit
+	xdef	_SndShutdown
 	xdef	_LAB_5bca2
-	xref	_FUN_5b63a
-	xref	_FUN_5b872
-	xref	_FUN_5be28
-	xref	_FUN_5cf56
+	xref	_SndResetVoice
+	xref	_SndLongDivU
+	xref	_SndStop
+	xref	_SndFreeAllSamples
 	xref	_GfxBase
 	xref	_DAT_74748
 	xref	_DAT_7475c
@@ -24,11 +24,11 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_5bb32   [$5bb32]
+; _SndInit   [$5bb32]
 ; called from: $70c7a, _LoadMusicData
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5bb32:
+_SndInit:
 	move.l	a6,-(sp)
 	tst.l	_DAT_747b2
 	bne.w	_LAB_5bc4a
@@ -60,7 +60,7 @@ _FUN_5bb32:
 	move.w	d1,88(a0)
 	move.l	#$3e800,d0
 	move.l	a0,-(sp)
-	jsr	_FUN_5b872
+	jsr	_SndLongDivU
 	movea.l	(sp)+,a0
 	move.l	d0,16(a0)
 	move.l	#_DAT_7475c,40(a0)
@@ -91,7 +91,7 @@ _LAB_5bc1c:
 	move.b	#$10,15(a0)
 	move.b	#0,16(a0)
 	move.b	#1,14(a0)
-	jsr	_FUN_5b63a
+	jsr	_SndResetVoice
 	moveq	#5,d0
 	lea	_DAT_7482a,a1
 	movea.l	_SysBase,a6
@@ -101,21 +101,21 @@ _LAB_5bc4a:
 	movea.l	(sp)+,a6
 	rts
 _LAB_5bc50:
-	bsr.w	_FUN_5bc58
+	bsr.w	_SndShutdown
 	moveq	#1,d0
 	movea.l	(sp)+,a6
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5bc58   [$5bc58]
-; called from: $70c80, _FUN_5bb32, _LoadModuleFromFile, _LoadMusicData, _UnloadMusicModule
+; _SndShutdown   [$5bc58]
+; called from: $70c80, _SndInit, _LoadModuleFromFile, _LoadMusicData, _UnloadMusicModule
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5bc58:
+_SndShutdown:
 	move.l	a6,-(sp)
-	jsr	_FUN_5be28
+	jsr	_SndStop
 	moveq	#0,d0
-	jsr	_FUN_5cf56
+	jsr	_SndFreeAllSamples
 	movea.l	_SysBase,a6
 	tst.l	_DAT_747b2
 	beq.w	_LAB_5bc84

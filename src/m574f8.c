@@ -221,7 +221,7 @@ void InitGadgets(WORD p1)
   GadgetBuffer = AllocBlockShort(p1 << 5);
   if (GadgetBuffer == 0) {
     ConsolePrintf((LONG)LAB_58756 /* "Insufficient memory in DLInit\n" */);
-    FUN_5ab88(1);
+    RunExitHandlers(1);
   }
   GadgetsDrawn = 0;
   GadgetsActive = 0;

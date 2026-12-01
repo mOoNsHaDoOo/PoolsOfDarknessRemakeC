@@ -19,7 +19,7 @@
 	xref	_CancelPartyPendingScribes
 	xref	_SpellsLeftToMemorize
 	xref	_CanUseMagicHere
-	xref	_FUN_5a45c
+	xref	_CStartup
 	xref	_PartyOrderMoving
 
 	section	text,code
@@ -30,7 +30,7 @@
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _StartupCode:
-	jmp	_FUN_5a45c
+	jmp	_CStartup
 
 ; _FUN_10006 [$10006-$10008] is implemented in C (src/)
 
