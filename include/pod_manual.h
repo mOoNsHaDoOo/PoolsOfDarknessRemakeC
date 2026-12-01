@@ -4,7 +4,6 @@
 #define POD_MANUAL_H
 
 
-WORD PlayerMemorizeMinutes(struct Player *pl);
 void ComputeRestTime(UBYTE *result);
 BYTE ItemHoldsSpells(struct Item *it);
 

@@ -2012,5 +2012,11 @@
  "0x5ca96": "SndCommandHandler",
  "0x5d2c6": "SndTickServer",
  "0x5d2d2": "SndCommandServer",
- "0x5c134": "SndWaitAudioDma"
+ "0x5c134": "SndWaitAudioDma",
+ "0x10006": "UnusedReturn",
+ "0x10484": "MsgNoMagicHere",
+ "0x104a4": "MsgNotInCondition",
+ "0x104bb": "MsgToCastSpells",
+ "0x104cb": "MsgToMemorize",
+ "0x104db": "MsgToScribe"
 }

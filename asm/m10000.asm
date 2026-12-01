@@ -5,12 +5,12 @@
 	include	"pod.i"
 
 	xdef	_StartupCode
-	xdef	_LAB_10484
-	xdef	_LAB_104a4
-	xdef	_LAB_104bb
-	xdef	_LAB_104cb
-	xdef	_LAB_104db
-	xref	_FUN_10006
+	xdef	_MsgNoMagicHere
+	xdef	_MsgNotInCondition
+	xdef	_MsgToCastSpells
+	xdef	_MsgToMemorize
+	xdef	_MsgToScribe
+	xref	_UnusedReturn
 	xref	_SetPartyOrderMoving
 	xref	_IsPartyOrderMoving
 	xref	_PlayerMemorizeMinutes
@@ -31,7 +31,7 @@
 _StartupCode:
 	jmp	_CStartup
 
-; _FUN_10006 [$10006-$10008] is implemented in C (src/)
+; _UnusedReturn [$10006-$10008] is implemented in C (src/)
 
 ; _SetPartyOrderMoving [$10008-$10010] is implemented in C (src/)
 
@@ -48,15 +48,15 @@ _StartupCode:
 ; _SpellsLeftToMemorize [$10250-$103be] is implemented in C (src/)
 
 ; _CanUseMagicHere [$103be-$10484] is implemented in C (src/)
-_LAB_10484:
+_MsgNoMagicHere:
 	dc.b	'cannot cast spells in this area',0
-_LAB_104a4:
+_MsgNotInCondition:
 	dc.b	'is in no condition to ',0
-_LAB_104bb:
+_MsgToCastSpells:
 	dc.b	'cast any spells',0
-_LAB_104cb:
+_MsgToMemorize:
 	dc.b	'memorize spells',0
-_LAB_104db:
+_MsgToScribe:
 	dc.b	'scribe any scrolls',0
 
 	end

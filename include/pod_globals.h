@@ -3,11 +3,6 @@
 #ifndef POD_GLOBALS_H
 #define POD_GLOBALS_H
 
-extern BYTE LAB_10484[];
-extern BYTE LAB_104a4[];
-extern BYTE LAB_104bb[];
-extern BYTE LAB_104cb[];
-extern BYTE LAB_104db[];
 extern BYTE LAB_1077a[];
 extern BYTE LAB_10787[];
 extern BYTE LAB_10794[];

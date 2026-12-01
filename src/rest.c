@@ -19,58 +19,6 @@
 #define SPELL_LEVEL(entry)  (SpellTable[(entry) & SPELL_ID_MASK].spell_level)
 
 /*
- * PlayerMemorizeMinutes   [$10018]
- * Minutes this character needs to memorize the selected spells and to
- * scribe the selected scroll spells.  Also sets pl->rest_flag:
- *   0 nothing to do, 4 something to learn, 6 a spell above level 2.
- */
-WORD PlayerMemorizeMinutes(struct Player *pl)
-{
-    UBYTE i;
-    UBYTE lvl;
-    UBYTE book_max = 0, book_sum = 0;       /* spells being memorized */
-    UBYTE scroll_max = 0, scroll_sum = 0;   /* spells being scribed */
-    UBYTE flag;
-    struct Item *it, *holder;
-
-    for (i = 0; i <= MEMORIZED_SIZE - 1; i++) {
-        if ((pl->memorized[i] & SPELL_SELECTED) && pl->active) {
-            lvl = SPELL_LEVEL(pl->memorized[i]);
-            if (lvl > book_max)
-                book_max = lvl;
-            book_sum += lvl;
-        }
-    }
-
-    for (it = pl->items; it != NULL; it = it->next) {
-        if (!ItemHoldsSpells(it))
-            continue;
-        /* a container ('I') is scanned through its chain of contents */
-        holder = (it->type == ITEM_CONTAINER) ? it->contents : it;
-        do {
-            for (i = 1; i <= 3; i++) {
-                if (holder->spell_slot[i] & SPELL_SELECTED) {
-                    lvl = SPELL_LEVEL(holder->spell_slot[i]);
-                    if (lvl > scroll_max)
-                        scroll_max = lvl;
-                    scroll_sum += lvl;
-                }
-            }
-            holder = holder->contents;
-        } while (it->type == ITEM_CONTAINER && holder != NULL);
-    }
-
-    flag = 0;
-    if (book_sum > 0 || scroll_sum > 0)
-        flag = 4;
-    if (book_max > 2 || scroll_max > 2)
-        flag = 6;
-    pl->rest_flag = flag;
-
-    return (WORD)(flag * 60 + book_sum * 15 + scroll_sum * 15);
-}
-
-/*
  * ComputeRestTime   [$107A4]
  * Fills the rest time of the camp menu with the time needed by the slowest
  * party member, then lets the player edit it.  *result receives the answer

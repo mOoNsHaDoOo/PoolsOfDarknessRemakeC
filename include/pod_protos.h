@@ -7,7 +7,6 @@
 #ifndef POD_PROTOS_H
 #define POD_PROTOS_H
 
-#include "memorize_spells.h"
 #include "camp_cast_menu.h"
 #include "show_spells_left_table.h"
 #include "memorize_menu.h"
@@ -348,5 +347,6 @@ void MakeDir(LONG p1);
 #include "runtime_lib.h"
 #include "sound_driver_init.h"
 #include "sound_driver.h"
+#include "memorize_spells.h"
 
 #endif
