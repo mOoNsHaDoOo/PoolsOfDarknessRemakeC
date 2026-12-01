@@ -8,8 +8,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_734ba;
-extern UBYTE * volatile DAT_7353a;
+extern UBYTE * volatile GameSpeedMenuText;
+extern UBYTE * volatile GameSpeedTitle;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1483a[];
 extern __far BYTE LAB_14843[];
@@ -35,7 +35,7 @@ void CombatSpeedMenu(void)
   while (bVar3 != 2) {
     puVar4 = &LAB_14845;
     lVar1 = ByteToText((UWORD)GameVars->game_speed);
-    lVar1 = FormatText((LONG)LAB_1483a /* "%s%s%s%s" */,(LONG)DAT_734ba,(LONG)LAB_14843 /* "(" */,(LONG)lVar1,puVar4);
+    lVar1 = FormatText((LONG)LAB_1483a /* "%s%s%s%s" */,(LONG)GameSpeedTitle,(LONG)LAB_14843 /* "(" */,(LONG)lVar1,puVar4);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),lVar1);
     SetMem(&MenuEntries,0x28,0xff);
     (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
@@ -46,7 +46,7 @@ void CombatSpeedMenu(void)
       MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
     }
     MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
-    bVar3 = ChooseMenu((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),DAT_7353a,0,0);
+    bVar3 = ChooseMenu((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),GameSpeedMenuText,0,0);
     if (SpecialChoiceFlag != '\0') {
       uVar2 = (UWORD)bVar3;
       if (uVar2 == 0x1b) {

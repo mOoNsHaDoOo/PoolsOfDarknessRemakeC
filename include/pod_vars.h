@@ -17,7 +17,18 @@ extern char  *EmptyTextPtr;             /* $7347A an empty string */
 extern char  *ExitTextPtr;              /* $73542 the "Exit" menu entry */
 
 /* menus */
-extern UBYTE MenuSelection;             /* $757B0 */
+extern UBYTE MenuSelection;             /* $757B0 entry highlighted in the current menu */
+extern UBYTE SpecialChoiceFlag;         /* $757C6 the last menu answer was a key (member cycling, Esc) */
+extern UBYTE MenuEntries[40];           /* $757C8 enabled entries of the next menu ($FF = all) */
+extern UBYTE PlayerChoiceMode;          /* $757F0 menus pick a party member */
+extern UBYTE *CampMagicMenuText;        /* $7359E entries of the camp magic menu */
+extern char *PartyOrderTitle;           /* $734B6 */
+extern UBYTE *PartyOrderMenuText;       /* $73536 */
+extern UBYTE *MsgHasBeenSelected;       /* $733DE */
+extern UBYTE *DifficultyMenuText;       /* $735A6 */
+extern char *GameSpeedLabel;            /* $733E2 */
+extern char *GameSpeedTitle;            /* $734BA */
+extern UBYTE *GameSpeedMenuText;        /* $7353A */
 
 /* spells */
 extern BYTE ExtraMageSpells;            /* $757B1 magic-user spells allowed beyond the table */

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_757f0
+	xdef	_PlayerChoiceMode
 	xdef	_FirstSpellTarget
 	xdef	_CastingSpell
 	xdef	_SpellHandlers
@@ -126,7 +126,7 @@
 	xdef	_DAT_75ae0
 
 	section	__MERGED,bss
-_DAT_757f0:
+_PlayerChoiceMode:
 	ds.b	2
 _FirstSpellTarget:
 	ds.b	240

@@ -64,8 +64,8 @@
 	xdef	_DAT_73366
 	xdef	_DAT_7336a
 	xdef	_DAT_7336e
-	xdef	_DAT_733de
-	xdef	_DAT_733e2
+	xdef	_MsgHasBeenSelected
+	xdef	_GameSpeedLabel
 	xdef	_DAT_733e6
 	xdef	_DAT_733ea
 	xdef	_DAT_733ee
@@ -106,8 +106,8 @@
 	xdef	_DAT_734aa
 	xdef	_DAT_734ae
 	xdef	_DAT_734b2
-	xdef	_DAT_734b6
-	xdef	_DAT_734ba
+	xdef	_PartyOrderTitle
+	xdef	_GameSpeedTitle
 	xdef	_DAT_734be
 	xdef	_DAT_734c6
 	xdef	_DAT_734ce
@@ -130,8 +130,8 @@
 	xdef	_DAT_73522
 	xdef	_DAT_73526
 	xdef	_DAT_73532
-	xdef	_DAT_73536
-	xdef	_DAT_7353a
+	xdef	_PartyOrderMenuText
+	xdef	_GameSpeedMenuText
 	xdef	_DAT_7353e
 	xdef	_ExitTextPtr
 	xdef	_DAT_73546
@@ -147,9 +147,9 @@
 	xdef	_DAT_7358e
 	xdef	_DAT_73592
 	xdef	_DAT_7359a
-	xdef	_DAT_7359e
+	xdef	_CampMagicMenuText
 	xdef	_DAT_735a2
-	xdef	_DAT_735a6
+	xdef	_DifficultyMenuText
 	xdef	_DAT_735ae
 	xdef	_DAT_735be
 	xdef	_DAT_735e2
@@ -830,9 +830,9 @@ _DAT_7336e:
 	dc.l	_LAB_47a58
 	dc.l	_LAB_47a64
 	dc.l	_LAB_47a68
-_DAT_733de:
+_MsgHasBeenSelected:
 	dc.l	_LAB_47a7a
-_DAT_733e2:
+_GameSpeedLabel:
 	dc.l	_LAB_47a8c
 _DAT_733e6:
 	dc.l	_LAB_47ab0
@@ -926,9 +926,9 @@ _DAT_734ae:
 	dc.l	_LAB_47eb2
 _DAT_734b2:
 	dc.l	_LAB_47ebe
-_DAT_734b6:
+_PartyOrderTitle:
 	dc.l	_LAB_47ed4
-_DAT_734ba:
+_GameSpeedTitle:
 	dc.l	_LAB_47ee2
 _DAT_734be:
 	dc.l	_LAB_47ef0
@@ -982,9 +982,9 @@ _DAT_73526:
 	dc.l	_LAB_480b6
 _DAT_73532:
 	dc.l	_LAB_480ca
-_DAT_73536:
+_PartyOrderMenuText:
 	dc.l	_LAB_480de
-_DAT_7353a:
+_GameSpeedMenuText:
 	dc.l	_LAB_480f0
 _DAT_7353e:
 	dc.l	_LAB_48104
@@ -1019,11 +1019,11 @@ _DAT_73592:
 	dc.b	$00,$00,$00,$00
 _DAT_7359a:
 	dc.l	_LAB_48268
-_DAT_7359e:
+_CampMagicMenuText:
 	dc.l	_LAB_4828f
 _DAT_735a2:
 	dc.l	_LAB_482b6
-_DAT_735a6:
+_DifficultyMenuText:
 	dc.l	_LAB_482d7
 	dc.l	_LAB_482fc
 _DAT_735ae:

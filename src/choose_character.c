@@ -11,7 +11,6 @@
 extern volatile LONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_734e6;
-extern volatile BYTE DAT_757f0;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_779c1;
 extern Player * volatile DAT_779c2;
@@ -20,6 +19,7 @@ extern volatile BYTE GameMode;
 extern __far BYTE LAB_2b0a8[];
 extern __far BYTE LAB_2b0ad[];
 extern Player * volatile PartyList;
+extern volatile BYTE PlayerChoiceMode;
 extern volatile BYTE SpecialChoiceFlag;
 
 /*
@@ -53,7 +53,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
   
   SetChosenPlayer(*(Player **)p4);
   uVar1 = DAT_779c1;
-  DAT_757f0 = (BYTE)p3;
+  PlayerChoiceMode = (BYTE)p3;
   DAT_779c2 = CurrentPlayer;
   bVar3 = 0xff;
   local_5 = DAT_7695a;
@@ -112,7 +112,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
       }
       else {
         pPVar5 = CurrentPlayer;
-        if (DAT_757f0 != '\0') {
+        if (PlayerChoiceMode != '\0') {
           pPVar5 = DAT_779c2;
         }
       }
@@ -121,6 +121,6 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
     SetChosenPlayer(*(Player **)p4);
   }
   DAT_7695a = local_5;
-  DAT_757f0 = 0;
+  PlayerChoiceMode = 0;
   return;
 }

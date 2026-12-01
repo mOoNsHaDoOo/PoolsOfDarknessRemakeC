@@ -4,179 +4,31 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_11326
-	xdef	_PartyOrderMenu
-	xdef	_LAB_1171c
-	xref	_SetPartyOrderMoving
-	xref	_IsPartyOrderMoving
+	xdef	_EmptyTitle
+	xdef	_FmtTwoStrings
 	xref	_CampMagicMenu
 	xref	_MoveMemberUp
 	xref	_MoveMemberDown
+	xref	_PartyOrderMenu
 	xref	_DifficultyMenu
 	xref	_GameSpeedMenu
-	xref	_ALV_701bc
-	xref	_ALV_701c2
-	xref	_ALV_70222
-	xref	_ALV_70228
-	xref	_ALV_70402
-	xref	_ALV_70516
-	xref	_ALV_70a26
-	xref	_DAT_733de
-	xref	_DAT_734b6
-	xref	_DAT_73536
-	xref	_CurrentPlayer
-	xref	_MenuSelection
-	xref	_SpecialChoiceFlag
-	xref	_MenuEntries
-	xref	_DAT_757ca
-	xref	_DAT_757f0
 
 	section	text,code
 
 ; _CampMagicMenu [$1120c-$11326] is implemented in C (src/)
-_LAB_11326:
+_EmptyTitle:
 	dc.b	$00,$00
 
 ; _MoveMemberUp [$11328-$11398] is implemented in C (src/)
 
 ; _MoveMemberDown [$11398-$113f4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PartyOrderMenu   [$113f4]
-; called from: _AltMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_PartyOrderMenu:
-	movem.l	d2-d3,-(sp)
-	clr.w	-(sp)
-	jsr	_SetPartyOrderMoving
-	move.b	#$ff,d2
-	moveq	#1,d3
-	addq.w	#2,sp
-_LAB_11406:
-	cmpi.b	#2,d2
-	beq.w	_LAB_1152a
-	tst.b	_SpecialChoiceFlag(a4)
-	beq.w	_LAB_1141c
-	cmpi.b	#$1b,d2
-	beq.w	_LAB_1152a
-_LAB_1141c:
-	move.w	#$ff,-(sp)
-	move.w	#$28,-(sp)
-	pea	_MenuEntries(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	jsr	_IsPartyOrderMoving
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_1143e
-	move.b	#1,_MenuEntries(a4)
-	bra.w	_LAB_11442
-_LAB_1143e:
-	clr.b	_MenuEntries(a4)
-_LAB_11442:
-	move.b	#2,_DAT_757ca(a4)
-	move.b	d3,_MenuSelection(a4)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.l	_DAT_73536(a4),-(sp)
-	move.l	_DAT_734b6(a4),-(sp)
-	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
-	move.b	d0,d2
-	move.b	_MenuSelection(a4),d3
-	tst.b	_SpecialChoiceFlag(a4)
-	lea	12(sp),sp
-	beq.w	_LAB_114da
-	jsr	_IsPartyOrderMoving
-	tst.b	d0
-	bne.w	_LAB_1149e
-	clr.w	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70402(a4)                     ; far call -> _CyclePartyMember
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
-	lea	14(sp),sp
-	bra.w	_LAB_114d8
-_LAB_1149e:
-	moveq	#0,d0
-	move.b	d2,d0
-	bra.w	_LAB_114ba
-_LAB_114a4:
-	jsr	_MoveMemberUp
-	bra.w	_LAB_114ce
-_LAB_114aa:
-	jsr	_MoveMemberDown
-	bra.w	_LAB_114ce
-_JTAB_114b0:
-	dc.w	_LAB_114aa-_LAB_114cc
-	dc.w	_LAB_114aa-_LAB_114cc
-	dc.w	_LAB_114ce-_LAB_114cc
-	dc.w	_LAB_114a4-_LAB_114cc
-	dc.w	_LAB_114a4-_LAB_114cc
-_LAB_114ba:
-	subi.w	#$84,d0
-	cmpi.w	#5,d0
-	bcc.w	_LAB_114ce
-	add.w	d0,d0
-	move.w	_JTAB_114b0(pc,d0.w),d0
-_LAB_114ca:
-	jmp	_LAB_114cc(pc,d0.w)
-_LAB_114cc	equ	_LAB_114ca+2
-_LAB_114ce:
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
-	addq.w	#4,sp
-_LAB_114d8:
-	bra.w	_LAB_11526
-_LAB_114da:
-	cmpi.b	#2,d2
-	bcs.w	_LAB_114ec
-	tst.b	_SpecialChoiceFlag(a4)
-	beq.w	_LAB_11526
-	cmpi.b	#$1b,d2
-	bne.w	_LAB_11526
-_LAB_114ec:
-	jsr	_IsPartyOrderMoving
-	tst.b	d0
-	bne.w	_LAB_114f8
-	moveq	#1,d0
-	bra.w	_LAB_114fa
-_LAB_114f8:
-	moveq	#0,d0
-_LAB_114fa:
-	move.w	d0,-(sp)
-	jsr	_SetPartyOrderMoving
-	jsr	_IsPartyOrderMoving
-	tst.b	d0
-	addq.w	#2,sp
-	beq.w	_LAB_11522
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.l	_DAT_733de(a4),-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-	bra.w	_LAB_11526
-_LAB_11522:
-	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
-_LAB_11526:
-	bra.w	_LAB_11406
-_LAB_1152a:
-	clr.w	-(sp)
-	jsr	_SetPartyOrderMoving
-	clr.b	_DAT_757f0(a4)
-	addq.w	#2,sp
-	movem.l	(sp)+,d2-d3
-	rts
+; _PartyOrderMenu [$113f4-$1153c] is implemented in C (src/)
 
 ; _DifficultyMenu [$1153c-$115b0] is implemented in C (src/)
 
 ; _GameSpeedMenu [$115b0-$1171c] is implemented in C (src/)
-_LAB_1171c:
+_FmtTwoStrings:
 	dc.b	'%s%s',0
 	dc.b	$00
 

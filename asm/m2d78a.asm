@@ -37,7 +37,7 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_MenuSelection
-	xref	_DAT_757f0
+	xref	_PlayerChoiceMode
 	xref	_DAT_75b11
 	xref	_GameMode
 	xref	_LoadedPicFileName
@@ -261,7 +261,7 @@ _LAB_2d9de:
 	move.b	#$e8,_DAT_77a26(a4)
 	move.b	#$db,_DAT_77a27(a4)
 	clr.b	_DAT_77a04(a4)
-	clr.b	_DAT_757f0(a4)
+	clr.b	_PlayerChoiceMode(a4)
 	move.b	#1,_DAT_75e25(a4)
 	move.b	#$ff,_BigPicId(a4)
 	move.b	#1,_MenuSelection(a4)

@@ -2037,5 +2037,16 @@
  "0x73542": "ExitTextPtr",
  "0x111f2": "FmtIndentedString",
  "0x111f6": "MsgNoSpellEffects",
- "0x1120a": "TextBlankLine"
+ "0x1120a": "TextBlankLine",
+ "0x7359e": "CampMagicMenuText",
+ "0x734b6": "PartyOrderTitle",
+ "0x73536": "PartyOrderMenuText",
+ "0x733de": "MsgHasBeenSelected",
+ "0x11326": "EmptyTitle",
+ "0x757f0": "PlayerChoiceMode",
+ "0x735a6": "DifficultyMenuText",
+ "0x733e2": "GameSpeedLabel",
+ "0x734ba": "GameSpeedTitle",
+ "0x7353a": "GameSpeedMenuText",
+ "0x1171c": "FmtTwoStrings"
 }

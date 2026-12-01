@@ -19,6 +19,7 @@
 0x1120c CampMagicMenu
 0x11328 MoveMemberUp
 0x11398 MoveMemberDown
+0x113f4 PartyOrderMenu
 0x1153c DifficultyMenu
 0x115b0 GameSpeedMenu
 0x11722 AltMenu
