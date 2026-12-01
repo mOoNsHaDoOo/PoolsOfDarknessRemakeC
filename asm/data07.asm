@@ -21,7 +21,6 @@
 	xdef	_ALV_70a50
 	xdef	_ALV_70a56
 	xdef	_ALV_70a5c
-	xdef	_ALV_70a6e
 	xdef	_ALV_70a74
 	xdef	_ALV_70a7a
 	xdef	_ALV_70a80

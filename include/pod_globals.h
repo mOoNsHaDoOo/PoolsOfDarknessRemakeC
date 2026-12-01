@@ -986,6 +986,7 @@ extern UWORD DAT_7579c;
 extern UWORD MouseY;
 extern UWORD MouseX;
 extern UBYTE LoopCounter;
+extern Player * CurrentPlayer;
 extern UBYTE MenuSelection;
 extern UBYTE DAT_757b1;
 extern UBYTE RestTimeField;

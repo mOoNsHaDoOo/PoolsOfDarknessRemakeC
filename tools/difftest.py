@@ -381,7 +381,7 @@ def setup():
         return _G
     # code far from the region that random small values can point to
     A = Image(os.path.join(ROOT, 'orig/pod.exe'), ACODE, 0x70000)
-    B = Image(os.path.join(ROOT, 'build/pod'), BCODE, align_data=True)
+    B = Image(os.environ.get('POD_B', os.path.join(ROOT, 'build/pod')), BCODE, align_data=True)
     db = json.load(open(os.path.join(ROOT, 'build/db.json')))
     frames = json.load(open(os.path.join(ROOT, 'build/frames.json')))
     apply = {}
