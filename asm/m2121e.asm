@@ -6,7 +6,9 @@
 
 	xdef	_EclPushReturn
 	xdef	_EclSkipCommand
-	xdef	_ShowDamage
+	xdef	_LAB_21962
+	xdef	_LAB_21971
+	xdef	_LAB_2197c
 	xref	_EclReadOperands
 	xref	_EclEvalOperand
 	xref	_MakeWord
@@ -18,19 +20,8 @@
 	xref	_RobMoney
 	xref	_RobItems
 	xref	_PartySpeedRange
-	xref	_ALV_701c2
-	xref	_ALV_70252
-	xref	_ALV_70372
-	xref	_ALV_7038a
-	xref	_ALV_703a2
-	xref	_ALV_7057c
+	xref	_ShowDamage
 	xref	_ALV_70594
-	xref	_ALV_705d0
-	xref	_ALV_70a44
-	xref	_ALV_70be8
-	xref	_DAT_731ba
-	xref	_CurrentPlayer
-	xref	_TextRow
 	xref	_EclPC
 	xref	_EclCode
 	xref	_EclOperandLo
@@ -38,7 +29,6 @@
 	xref	_EclReturnStack
 	xref	_EclStackPool
 	xref	_EclOpcode
-	xref	_TextColumn
 
 	section	text,code
 
@@ -264,90 +254,7 @@ _LAB_2181c:
 
 ; _PartySpeedRange [$2181e-$2186a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ShowDamage   [$2186a]
-; called from: $700e0, _EclDamage
-; stack parameters: 4(sp) word, 6(sp) ptr
-;----------------------------------------------------------------------
-_ShowDamage:
-	link.w	a5,#$ffaa
-	movem.l	d2-d3/a2,-(sp)
-	move.w	8(a5),d3
-	movea.l	10(a5),a2
-	tst.b	388(a2)
-	beq.w	_LAB_2195a
-	moveq	#0,d2
-	pea	-85(a5)
-	move.w	d3,-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
-	moveq	#0,d0
-	move.b	401(a2),d0
-	addi.w	#$a,d0
-	cmp.w	d3,d0
-	addq.w	#6,sp
-	bcc.w	_LAB_218ba
-	pea	_LAB_21969(pc)
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	pea	_LAB_21962(pc)
-	pea	-81(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	lea	16(sp),sp
-	bra.w	_LAB_218e4
-_LAB_218ba:
-	pea	_LAB_21989(pc)
-	pea	-85(a5)
-	pea	_LAB_2197c(pc)
-	lea	96(a2),a0
-	move.l	a0,-(sp)
-	pea	_LAB_21971(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	20(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_218e4:
-	cmpi.b	#$16,_TextRow(a4)
-	bls.w	_LAB_21906
-	move.b	#$11,_TextRow(a4)
-	moveq	#1,d2
-	move.l	_DAT_731ba(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
-	addq.w	#8,sp
-	bra.w	_LAB_21908
-_LAB_21906:
-	moveq	#0,d2
-_LAB_21908:
-	move.b	#$26,_TextColumn(a4)
-	pea	-81(a5)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70252(a4)                     ; far call -> _UpdateDyingStatus
-	move.w	#$f,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$11,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
-	lea	36(sp),sp
-_LAB_2195a:
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
+; _ShowDamage [$2186a-$21962] is implemented in C (src/)
 _LAB_21962:
 	dc.b	'  %s%s',0
 _LAB_21969:

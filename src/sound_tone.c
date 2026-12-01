@@ -51,10 +51,10 @@ void InitSound(void)
   } while (iVar3 < 0x200);
   iVar3 = 0;
   do {
-    *(UWORD *)(0xdff0a8 + (LONG)iVar3 * 0x10) = 0;
-    *(UWORD *)(0xdff0a4 + (LONG)iVar3 * 0x10) = 9;
-    *(UBYTE **)(0xdff0a0 + (LONG)iVar3 * 0x10) = ToneWaveform;
-    *(UWORD *)(0xdff0a6 + (LONG)iVar3 * 0x10) = 0xfa;
+    *(UWORD *)(((volatile UBYTE *)0xdff0a8) + (LONG)iVar3 * 0x10) = 0;
+    *(UWORD *)(((volatile UBYTE *)0xdff0a4) + (LONG)iVar3 * 0x10) = 9;
+    *(UBYTE **)(((volatile UBYTE *)0xdff0a0) + (LONG)iVar3 * 0x10) = ToneWaveform;
+    *(UWORD *)(((volatile UBYTE *)0xdff0a6) + (LONG)iVar3 * 0x10) = 0xfa;
     (&DAT_7570a)[iVar3] = 0;
     iVar3++;
   } while (iVar3 < 4);

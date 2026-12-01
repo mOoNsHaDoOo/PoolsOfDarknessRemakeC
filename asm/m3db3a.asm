@@ -4,9 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3e430
-	xdef	_LAB_3e443
-	xdef	_LAB_3e446
+	xdef	_ShowCombatResults
 	xref	_ShowBigPic
 	xref	_FreeBigPic
 	xref	_FUN_3db86
@@ -14,7 +12,31 @@
 	xref	_CollectMonsterLoot
 	xref	_AwardExperience
 	xref	_CheckCombatOutcome
-	xref	_ShowCombatResults
+	xref	_ALV_7036c
+	xref	_ALV_7051c
+	xref	_ALV_70552
+	xref	_ALV_705d0
+	xref	_ALV_706cc
+	xref	_ALV_706f0
+	xref	_ALV_70822
+	xref	_ALV_70a44
+	xref	_ALV_70be8
+	xref	_DAT_731ba
+	xref	_DAT_7341a
+	xref	_DAT_7341e
+	xref	_DAT_7342e
+	xref	_DAT_73432
+	xref	_DAT_73436
+	xref	_DAT_7343a
+	xref	_DAT_7347a
+	xref	_GameVars
+	xref	_PooledMoney
+	xref	_TreasureItems
+	xref	_TreasureHasMoney
+	xref	_PartySurvived
+	xref	_DAT_77b21
+	xref	_DAT_77b22
+	xref	_TreasureHasItems
 
 	section	text,code
 
@@ -32,7 +54,138 @@
 
 ; _CheckCombatOutcome [$3dfea-$3e296] is implemented in C (src/)
 
-; _ShowCombatResults [$3e296-$3e430] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _ShowCombatResults   [$3e296]
+; called from: _EndCombat
+; stack parameters: 4(sp) long
+;----------------------------------------------------------------------
+_ShowCombatResults:
+	link.w	a5,#$ffa0
+	movem.l	d2/a2,-(sp)
+	move.l	8(a5),d2
+	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
+	tst.b	_DAT_77b21(a4)
+	beq.w	_LAB_3e34c
+	tst.b	_DAT_77b22(a4)
+	beq.w	_LAB_3e304
+	move.l	_DAT_7341a(a4),-(sp)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#3,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	moveq	#0,d2
+	move.l	_TreasureItems(a4),-96(a5)
+	lea	12(sp),sp
+_LAB_3e2d6:
+	tst.l	-96(a5)
+	beq.w	_LAB_3e2f4
+	movea.l	-96(a5),a0
+	movea.l	42(a0),a2
+	pea	-96(a5)
+	jsr	_ALV_706f0(a4)                     ; far call -> _FreeItem
+	move.l	a2,-96(a5)
+	addq.w	#4,sp
+	bra.w	_LAB_3e2d6
+_LAB_3e2f4:
+	move.w	#$c,-(sp)
+	pea	_PooledMoney(a4)
+	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
+	addq.w	#6,sp
+	bra.w	_LAB_3e34c
+_LAB_3e304:
+	tst.b	_PartySurvived(a4)
+	bne.w	_LAB_3e332
+	movea.l	_GameVars(a4),a0
+	tst.b	29(a0)
+	beq.w	_LAB_3e332
+	move.l	_DAT_7341e(a4),-(sp)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#3,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	moveq	#0,d2
+	lea	12(sp),sp
+	bra.w	_LAB_3e34c
+_LAB_3e332:
+	pea	_LAB_3e430(pc)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#3,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	lea	12(sp),sp
+_LAB_3e34c:
+	move.l	d2,-(sp)
+	pea	_LAB_3e443(pc)
+	pea	-11(a5)
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
+	move.l	d2,-(sp)
+	move.l	_DAT_73436(a4),-(sp)
+	pea	_LAB_3e446(pc)
+	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
+	lea	12(sp),sp
+	move.l	d0,-(sp)
+	pea	-92(a5)
+	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
+	movea.l	_GameVars(a4),a0
+	tst.b	31(a0)
+	lea	20(sp),sp
+	bne.w	_LAB_3e3b4
+	pea	-92(a5)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#5,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	move.l	_DAT_7343a(a4),-(sp)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#7,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	lea	24(sp),sp
+_LAB_3e3b4:
+	clr.b	_TreasureHasMoney(a4)
+	clr.b	_TreasureHasItems(a4)
+	pea	_TreasureHasItems(a4)
+	pea	_TreasureHasMoney(a4)
+	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
+	tst.b	_DAT_77b21(a4)
+	addq.w	#8,sp
+	beq.w	_LAB_3e412
+	tst.b	_TreasureHasMoney(a4)
+	bne.w	_LAB_3e3dc
+	tst.b	_TreasureHasItems(a4)
+	beq.w	_LAB_3e3f8
+_LAB_3e3dc:
+	move.l	_DAT_7342e(a4),-(sp)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#$a,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	lea	12(sp),sp
+	bra.w	_LAB_3e412
+_LAB_3e3f8:
+	move.l	_DAT_73432(a4),-(sp)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#$a,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	lea	12(sp),sp
+_LAB_3e412:
+	clr.w	-(sp)
+	move.w	#1,-(sp)
+	move.l	_DAT_731ba(a4),-(sp)
+	move.l	_DAT_7347a(a4),-(sp)
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
+	lea	12(sp),sp
+	movem.l	(sp)+,d2/a2
+	unlk	a5
+	rts
 _LAB_3e430:
 	dc.b	'The party has won.',0
 _LAB_3e443:

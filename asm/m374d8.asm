@@ -8,6 +8,7 @@
 	xdef	_FindInArea
 	xdef	_ButtonClassProc
 	xdef	_FUN_3815c
+	xdef	_ShowPressReturn
 	xref	_FUN_374d8
 	xref	_SignOf
 	xref	_SortAreaResults
@@ -29,11 +30,20 @@
 	xref	_ClearMenuLine
 	xref	_RedrawFrameResetMenu
 	xref	_AskYesNo
-	xref	_ShowPressReturn
+	xref	_LAB_38374
+	xref	_LAB_3838e
+	xref	_InvalidateMenuBar
+	xref	_ALV_7031e
+	xref	_ALV_70330
+	xref	_ALV_7036c
+	xref	_ALV_706de
 	xref	_ALV_706fc
 	xref	_ALV_70888
 	xref	_ALV_70906
 	xref	_ALV_709d2
+	xref	_ALV_70b46
+	xref	_ALV_70b4c
+	xref	_ALV_70b52
 	xref	_ALV_70bb8
 	xref	_DirDX
 	xref	_DirDY
@@ -984,6 +994,41 @@ _FUN_3815c:
 
 ; _AskYesNo [$38292-$38300] is implemented in C (src/)
 
-; _ShowPressReturn [$38300-$38374] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _ShowPressReturn   [$38300]
+; called from: _PressReturnMenu, _WaitContinue, _WaitPressReturn
+; stack parameters: none
+;----------------------------------------------------------------------
+_ShowPressReturn:
+	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
+	move.w	#1,-(sp)
+	jsr	_ALV_7031e(a4)                     ; far call -> _DrawOnFrontScreen
+	jsr	_ClearStatusLine
+	pea	_LAB_38374
+	move.w	#6,-(sp)
+	move.w	#$a,-(sp)
+	move.w	#$18,-(sp)
+	move.w	#7,-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	jsr	_InvalidateMenuBar
+	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
+	clr.w	-(sp)
+	move.w	#$15,-(sp)
+	move.w	#$16,-(sp)
+	move.w	#$14,-(sp)
+	move.w	#$40,-(sp)
+	move.w	#$20,-(sp)
+	move.w	#6,-(sp)
+	move.w	#$24,-(sp)
+	pea	_LAB_3838e
+	move.w	#$1f78,-(sp)
+	move.w	#$1f9e,-(sp)
+	move.w	#1,-(sp)
+	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
+	move.w	#1,-(sp)
+	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
+	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
+	lea	42(sp),sp
+	rts
 
 	end

@@ -47,7 +47,9 @@
 0x13a64 CombatantTurn
 0x13b8e PlayerCombatTurn
 0x13f6c BuildCombatMenu
+0x142c4 CombatMove
 0x146a4 AttackByMoving
+0x14722 CombatSpeedMenu
 0x14848 CombatQuick
 0x14880 SetCombatMapTile
 0x1490e OutsideArea
@@ -180,6 +182,7 @@
 0x215bc RobMoney
 0x21616 RobItems
 0x2181e PartySpeedRange
+0x2186a ShowDamage
 0x2199c UpdateAfterMove
 0x21a2a AddAreaMonsterGroup
 0x21c48 MakeRandomScroll
@@ -382,12 +385,12 @@
 0x2ac02 RedrawScreen
 0x2ad2e ShowPositionLine
 0x2aef2 CenterViewOnCursor
+0x2af22 ChooseCharacter
 0x2b0b0 HasRangedWeapon
 0x2b0e6 IsThrowingWeaponReadied
 0x2b1aa MakeItem
 0x2b278 BandageDying
 0x2b2ea FreePlayer
-0x2b408 RemoveCurrentMember
 0x2b4d8 CanAdvanceLevel
 0x2b982 ClearLoadedMonsters
 0x2b99a LoadMissileFrameForDir
@@ -565,7 +568,7 @@
 0x368dc ReadSaveGame
 0x36a78 LoadSavedGame
 0x36cc8 LoadImportParty
-0x3736c AddToParty
+0x37260 ChooseSaveSlot
 0x37432 FreeMenuPair
 0x37446 LoadVaultFile
 0x37490 SaveVaultFile
@@ -590,7 +593,6 @@
 0x38244 ClearMenuLine
 0x38276 RedrawFrameResetMenu
 0x38292 AskYesNo
-0x38300 ShowPressReturn
 0x38396 WaitPressReturn
 0x383a4 PressReturnMenu
 0x383c8 MenuAlloc
@@ -687,7 +689,6 @@
 0x3dd32 CollectMonsterLoot
 0x3dea2 AwardExperience
 0x3dfea CheckCombatOutcome
-0x3e296 ShowCombatResults
 0x3e44c TakeItemsMenu
 0x3e4d4 PickUpItems
 0x3e5d0 TakeMenu

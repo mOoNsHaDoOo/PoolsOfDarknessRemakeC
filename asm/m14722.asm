@@ -4,130 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_CombatSpeedMenu
-	xref	_ALV_701ec
-	xref	_ALV_70492
-	xref	_ALV_7051c
-	xref	_ALV_705d0
-	xref	_ALV_70a26
-	xref	_ALV_70be8
-	xref	_DAT_734ba
-	xref	_DAT_7353a
-	xref	_GameVars
-	xref	_SpecialChoiceFlag
-	xref	_MenuEntries
+	xdef	_LAB_1483a
+	xdef	_LAB_14843
+	xdef	_LAB_14845
+	xref	_CombatSpeedMenu
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _CombatSpeedMenu   [$14722]
-; called from: _PlayerCombatTurn
-; stack parameters: none
-;----------------------------------------------------------------------
-_CombatSpeedMenu:
-	link.w	a5,#$ffd6
-	movem.l	d2,-(sp)
-	move.b	#$ff,d2
-_LAB_1472e:
-	cmpi.b	#2,d2
-	beq.w	_LAB_14832
-	pea	_LAB_14845(pc)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	18(a0),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	_LAB_14843(pc)
-	move.l	_DAT_734ba(a4),-(sp)
-	pea	_LAB_1483a(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	20(sp),sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#$ff,-(sp)
-	move.w	#$28,-(sp)
-	pea	_MenuEntries(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	clr.b	-42(a5)
-	movea.l	_GameVars(a4),a0
-	tst.b	18(a0)
-	lea	16(sp),sp
-	bls.w	_LAB_1479a
-	pea	-42(a5)
-	clr.w	-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
-	addq.w	#6,sp
-_LAB_1479a:
-	movea.l	_GameVars(a4),a0
-	cmpi.b	#9,18(a0)
-	bcc.w	_LAB_147b4
-	pea	-42(a5)
-	move.w	#1,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
-	addq.w	#6,sp
-_LAB_147b4:
-	pea	-42(a5)
-	move.w	#2,-(sp)
-	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	_DAT_7353a(a4),-(sp)
-	pea	-41(a5)
-	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
-	move.b	d0,d2
-	tst.b	_SpecialChoiceFlag(a4)
-	lea	18(sp),sp
-	beq.w	_LAB_147fe
-	moveq	#0,d0
-	move.b	d2,d0
-	bra.w	_LAB_147ee
-_LAB_147e2:
-	moveq	#2,d2
-	bra.w	_LAB_147fe
-_LAB_147e6:
-	moveq	#1,d2
-	bra.w	_LAB_147fe
-_LAB_147ea:
-	moveq	#0,d2
-	bra.w	_LAB_147fe
-_LAB_147ee:
-	subi.w	#$1b,d0
-	beq.w	_LAB_147e2
-	subi.w	#$e9,d0
-	beq.w	_LAB_147ea
-	subq.w	#4,d0
-	beq.w	_LAB_147e6
-_LAB_147fe:
-	moveq	#0,d0
-	move.b	d2,d0
-	bra.w	_LAB_14826
-_LAB_14804:
-	movea.l	_GameVars(a4),a0
-	adda.l	#$12,a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	bra.w	_LAB_1482e
-_LAB_14818:
-	movea.l	_GameVars(a4),a0
-	adda.l	#$12,a0
-	addq.b	#1,(a0)
-	bra.w	_LAB_1482e
-_LAB_14826:
-	tst.w	d0
-	beq.w	_LAB_14804
-	subq.w	#1,d0
-	beq.w	_LAB_14818
-_LAB_1482e:
-	bra.w	_LAB_1472e
-_LAB_14832:
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _CombatSpeedMenu [$14722-$1483a] is implemented in C (src/)
 _LAB_1483a:
 	dc.b	'%s%s%s%s',0
 _LAB_14843:

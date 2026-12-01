@@ -5,6 +5,7 @@
 	include	"pod.i"
 
 	xdef	_LAB_38374
+	xdef	_LAB_3838e
 
 	section	text,code
 _LAB_38374:

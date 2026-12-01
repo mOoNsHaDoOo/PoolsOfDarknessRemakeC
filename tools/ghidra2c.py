@@ -440,6 +440,12 @@ def main():
         return 'unk_%03x' % off
 
     gnames = {v for k, v in names.items() if p.in_data(k)}
+    # access sizes of the custom registers, per function (absolute operands)
+    custom_sizes = collections.defaultdict(set)
+    for ia, ins in p.insn.items():
+        if '$dff' in ins.op_str and ins.mnemonic[-2:] in ('.b', '.w', '.l'):
+            for r in re.findall(r'\$(dff[0-9a-f]{3})\.l', ins.op_str):
+                custom_sizes[(p.fn_of.get(ia), int(r, 16))].add({'b': 1, 'w': 2, 'l': 4}[ins.mnemonic[-1]])
     varnames = {addr_name(f, names, p) for f, s in protos.items() if '...' in s}
     # size of the scalar globals (globals.txt), by C name
     gsize_by_name = {addr_name(g, names, p): n for g, (n, ty) in gtypes.items()
@@ -451,9 +457,21 @@ def main():
         t = re.sub(r'(GameVars->)unk_([0-9a-f]{3})\b', lambda m: m.group(1) + gv_field(int(m.group(2), 16)), t)
         if renamed:
             t = re.sub(r'\b(%s)\b' % '|'.join(map(re.escape, renamed)), lambda m: renamed[m.group(1)], t)
-        # custom chip registers ($DFFxxx) are left alone: Ghidra does not
-        # give the access size reliably (a byte btst on DMACONR, long writes
-        # to BLTCON0/1), so those functions stay in assembler
+        # custom chip registers ($DFFxxx): Ghidra does not give the access
+        # size reliably (a byte btst on DMACONR shows as the word register),
+        # so the size comes from the instructions of the function that
+        # address the register absolutely; with no such instruction, or
+        # with several sizes, the name stays and the function stays in
+        # assembler (SAS/C rejects it). &DAT_dffxxx is just the address.
+        t = re.sub(r'&_?DAT_00(dff[0-9a-f]{3})\b', r'((volatile UBYTE *)0x\1)', t)
+        def custom(m):
+            reg = int(m.group(1), 16)
+            sz = custom_sizes.get((a, reg), set())
+            if len(sz) != 1:
+                return m.group(0)
+            ty = {1: 'UBYTE', 2: 'UWORD', 4: 'ULONG'}[sz.pop() if False else next(iter(sz))]
+            return '(*(volatile %s *)0x%x)' % (ty, reg)
+        t = re.sub(r'\b_?DAT_00(dff[0-9a-f]{3})\b', custom, t)
         # constants Ghidra took for addresses outside the program: numbers
         def notaddr(m):
             v = int(m.group(2), 16)
