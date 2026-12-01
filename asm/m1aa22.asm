@@ -4,17 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_AiPickTarget
 	xdef	_LAB_1b452
-	xref	_CanAttack
 	xref	_AimCycleTarget
 	xref	_BuildAimTargetList
 	xref	_AimCursor
+	xref	_AiPickTarget
 	xref	_GodsIntervene
-	xref	_ALV_70126
-	xref	_ALV_7026a
-	xref	_Combatants
-	xref	_DAT_7696b
 
 	section	text,code
 
@@ -24,174 +19,7 @@
 
 ; _AimCursor [$1ad2a-$1b224] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AiPickTarget   [$1b224]
-; called from: _AiPickRayTarget, _AiSelectSpellTarget, _FleeInPanic, _MonsterMove, _MonsterTurn
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
-;----------------------------------------------------------------------
-_AiPickTarget:
-	link.w	a5,#$fffe
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a3
-	move.b	19(a5),d7
-	moveq	#0,d6
-	moveq	#0,d3
-	clr.b	-2(a5)
-	movea.l	64(a3),a0
-	movea.l	12(a0),a2
-	tst.b	17(a5)
-	bne.w	_LAB_1b274
-	move.l	a2,d0
-	beq.w	_LAB_1b27c
-	move.b	95(a2),d0
-	cmp.b	95(a3),d0
-	beq.w	_LAB_1b274
-	tst.b	388(a2)
-	beq.w	_LAB_1b274
-	move.b	d7,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	move.l	a3,-(sp)
-	jsr	_CanAttack
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_1b27c
-_LAB_1b274:
-	movea.l	64(a3),a0
-	clr.l	12(a0)
-_LAB_1b27c:
-	movea.l	64(a3),a0
-	tst.l	12(a0)
-	beq.w	_LAB_1b288
-	moveq	#1,d3
-_LAB_1b288:
-	tst.b	d3
-	bne.w	_LAB_1b39a
-	tst.b	-2(a5)
-	bne.w	_LAB_1b39a
-	move.b	d6,-2(a5)
-	tst.b	d6
-	beq.w	_LAB_1b2ae
-	tst.b	17(a5)
-	bne.w	_LAB_1b2ae
-	movea.l	_Combatants(a4),a0
-	move.b	#1,8(a0)
-_LAB_1b2ae:
-	move.b	d7,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	13(a5),d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_7026a(a4)                     ; far call -> _CombatantsNear
-	move.b	d0,d4
-	tst.b	d4
-	addq.w	#8,sp
-	bls.w	_LAB_1b2dc
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	move.b	d0,d2
-	addq.w	#4,sp
-_LAB_1b2dc:
-	move.b	d4,d5
-_LAB_1b2de:
-	tst.b	d5
-	bls.w	_LAB_1b390
-	tst.b	d3
-	bne.w	_LAB_1b390
-	tst.b	d4
-	bls.w	_LAB_1b390
-	moveq	#0,d0
-	move.b	d5,d0
-	subq.w	#1,d0
-	move.b	d0,d5
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_7696b(a4),a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_1b380
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_7696b(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	asl.l	#2,d1
-	lea	_Combatants(a4),a0
-	movea.l	0(a0,d1.l),a2
-	tst.b	15(a5)
-	beq.w	_LAB_1b32e
-	movea.l	_Combatants(a4),a0
-	tst.b	8(a0)
-	bne.w	_LAB_1b344
-_LAB_1b32e:
-	move.b	d7,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	move.l	a3,-(sp)
-	jsr	_CanAttack
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_1b350
-_LAB_1b344:
-	moveq	#1,d3
-	movea.l	64(a3),a0
-	move.l	a2,12(a0)
-	bra.w	_LAB_1b380
-_LAB_1b350:
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_7696b(a4),a0
-	clr.b	0(a0,d0.w)
-	moveq	#1,d2
-	bra.w	_LAB_1b372
-_LAB_1b360:
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_7696b(a4),a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_1b370
-	moveq	#1,d3
-_LAB_1b370:
-	addq.b	#1,d2
-_LAB_1b372:
-	cmp.b	d4,d2
-	bls.w	_LAB_1b360
-	tst.b	d3
-	beq.w	_LAB_1b37e
-	moveq	#0,d3
-	bra.w	_LAB_1b380
-_LAB_1b37e:
-	moveq	#0,d4
-_LAB_1b380:
-	tst.b	d3
-	bne.w	_LAB_1b38c
-	addq.b	#1,d2
-	cmp.b	d4,d2
-	bls.w	_LAB_1b38c
-	moveq	#1,d2
-_LAB_1b38c:
-	bra.w	_LAB_1b2de
-_LAB_1b390:
-	tst.b	d6
-	bne.w	_LAB_1b396
-	moveq	#1,d6
-_LAB_1b396:
-	bra.w	_LAB_1b288
-_LAB_1b39a:
-	movea.l	_Combatants(a4),a0
-	clr.b	8(a0)
-	move.b	d3,-1(a5)
-	move.b	-1(a5),d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _AiPickTarget [$1b224-$1b3b4] is implemented in C (src/)
 
 ; _GodsIntervene [$1b3b4-$1b452] is implemented in C (src/)
 _LAB_1b452:

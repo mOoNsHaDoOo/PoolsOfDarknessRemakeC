@@ -3,12 +3,13 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: InitHookNop, SetDemoAborted, ClearMem, ReadGameKey, FlushKeys,
  *   FlushKeyboard, NewItem, FreeItem, ResetCombatants, ShapeCell,
- *   UpdateViewPositions, SelectCombatTileset, CombatMapCell, InView,
- *   CombatantVisible, ScrollViewTo, CenterOnCombatant, CombatantX,
- *   CombatantY, CombatantSize, ProbeCombatStep, CombatantFalls,
- *   PlaceCombatant, SetCombatantFrame, ClipCombatView,
- *   CombatCellWithOverlays, DirectionBetween, DirectionToward,
- *   TempleRefuse, TempleCureBlindness, TempleCureDisease
+ *   UpdateViewPositions, SelectCombatTileset, CombatMapCell,
+ *   DrawCombatCellAt, InView, CombatantVisible, ScrollViewTo,
+ *   CenterOnCombatant, CombatantX, CombatantY, CombatantSize,
+ *   ProbeCombatStep, CombatantFalls, PlaceCombatant,
+ *   SetCombatantFrame, ClipCombatView, CombatCellWithOverlays,
+ *   DirectionBetween, DirectionToward, TempleRefuse,
+ *   TempleCureBlindness, TempleCureDisease
  * Prototypes: include/combat_map.h;
  * the other functions of the module: asm/m4890a.asm */
 
@@ -262,6 +263,55 @@ void CombatMapCell(WORD p1,WORD p2,UBYTE *p3,UBYTE *p4)
   else {
     *p4 = *(UBYTE *)(Combatants + 9 + (LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32);
     *p3 = (&CombatOccupancy)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2 * 0x32];
+  }
+  return;
+}
+
+/*
+ * DrawCombatCellAt   [$48f3e, original module m4890a]
+ * called from: CenterOnCombatant, CombatMove, CombatStep, CombatantFalls, LeaveCombat, RedrawCombatCell, SpellTeleport
+ */
+void DrawCombatCellAt(WORD p1,WORD p2,WORD p3)
+
+{
+    LONG frame_[6];   /* original stack frame: uStack_7=-$7, local_6=-$6, local_5=-$5 */
+  UWORD uVar1;
+  UWORD uVar2;
+  BYTE cVar3;
+  UBYTE bVar4;
+  BYTE cVar5;
+  BYTE cVar6;
+  BYTE unaff_D4b;
+  BYTE unaff_D5b;
+  UWORD p2_00;
+
+  
+  if ((BYTE)p3 == '\0') {
+    unaff_D4b = (BYTE)*(UWORD *)(Combatants + 2) + (BYTE)p1;
+    unaff_D5b = (BYTE)*(UWORD *)(Combatants + 4) + (BYTE)p2;
+    CombatMapCell((WORD)unaff_D4b,(WORD)unaff_D5b,(UBYTE *)((LONG)&p3 + 1),&(*(UBYTE *)((UBYTE *)frame_ + 1)));
+  }
+  if ((BYTE)p3 == '\0') {
+    cVar6 = InView((WORD)(BYTE)p1,(WORD)(BYTE)p2);
+    if (cVar6 != '\0') {
+      DrawCombatCell((WORD)(BYTE)p1,(WORD)(BYTE)p2,(WORD)unaff_D4b,(WORD)unaff_D5b);
+    }
+  }
+  else {
+    cVar6 = *(BYTE *)((LONG)&CombatIconPic + (LONG)(WORD)(p3 & 0xff) + 3);
+    cVar3 = (&CombatantViewY)[(WORD)(p3 & 0xff)];
+    uVar1 = *(UWORD *)(Combatants + 2);
+    uVar2 = *(UWORD *)(Combatants + 4);
+    bVar4 = (&DAT_762a1)[(LONG)(WORD)(p3 & 0xff) * 6];
+    for (p2_00 = 0; (UBYTE)p2_00 < 6; p2_00 = (UWORD)(UBYTE)((UBYTE)p2_00 + 1)) {
+      cVar5 = ShapeCell((UWORD)bVar4,p2_00,&(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)));
+      if ((cVar5 != '\0') &&
+         (cVar5 = InView((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar6,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar3), cVar5 != '\0')) {
+        DrawCombatCell((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)cVar6,(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)cVar3,
+                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)) + (WORD)(BYTE)((BYTE)uVar1 + cVar6),
+                       (WORD)(*(BYTE *)((UBYTE *)frame_ + 2)) + (WORD)(BYTE)((BYTE)uVar2 + cVar3));
+      }
+    }
   }
   return;
 }

@@ -4,18 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_WaitMenuEvent
-	xdef	_WaitMenuChoice
 	xdef	_ListMenu
 	xdef	_LAB_39df4
 	xref	_ListBoxInit
-	xref	_TreasurePartyPicked
 	xref	_ClearStatusLine
 	xref	_AddMenuBarGadgets
 	xref	_InvalidateMenuBar
 	xref	_PrepareMenuBar
-	xref	_SetMenuWordCount
-	xref	_MenuWordCount
+	xref	_WaitMenuEvent
+	xref	_WaitMenuChoice
 	xref	_SetMenuMode
 	xref	_ModifyMenuChoice
 	xref	_CombatMenuSpaceKey
@@ -29,405 +26,28 @@
 	xref	_ListMenuGetEntry
 	xref	_FUN_39b4e
 	xref	_SelectModifyField
-	xref	_SetModifyFieldClicked
-	xref	_ALV_70036
 	xref	_ALV_7031e
 	xref	_ALV_70324
 	xref	_ALV_70330
-	xref	_ALV_7039c
-	xref	_ALV_705f4
-	xref	_ALV_70864
 	xref	_ALV_70a80
 	xref	_ALV_70a86
 	xref	_ALV_70b46
 	xref	_ALV_70b52
-	xref	_ALV_70b5e
 	xref	_ALV_70b64
 	xref	_ALV_70b6a
-	xref	_ALV_70b8e
-	xref	_MenuMode
 	xref	_MenuTimedOut
-	xref	_PartyListReclick
 	xref	_DAT_72366
 	xref	_ListMenuCurrentEntry
 	xref	_DAT_74e34
-	xref	_MenuBarKey
-	xref	_DAT_74f2f
-	xref	_DAT_74f86
-	xref	_DAT_74f88
-	xref	_LoopCounter
 	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
-	xref	_GameMode
-	xref	_LoadedPicId
-	xref	_BigPicId
-	xref	_DAT_77435
-	xref	_MenuTimeout
 	xref	_MenuTimeoutKey
-	xref	_AnimLoopStart
-	xref	_PicLastFrame
-	xref	_PicAnimFrame
-	xref	_DAT_77aba
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _WaitMenuEvent   [$38cec]
-; called from: _ListMenu, _WaitMenuChoice
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_WaitMenuEvent:
-	link.w	a5,#$ffe8
-	movem.l	d2-d7,-(sp)
-	move.b	9(a5),d6
-	pea	-24(a5)
-	pea	-22(a5)
-	move.w	#7,-(sp)
-	jsr	_ALV_70b8e(a4)                     ; far call -> _GetMouseClick
-	clr.b	_MenuTimedOut(a4)
-	tst.b	_DAT_77aba(a4)
-	lea	10(sp),sp
-	beq.w	_LAB_38d1a
-	moveq	#0,d6
-	bra.w	_LAB_38d24
-_LAB_38d1a:
-	cmpi.b	#1,_PicLastFrame(a4)
-	bcc.w	_LAB_38d24
-	moveq	#0,d6
-_LAB_38d24:
-	cmpi.w	#2,_MenuMode(a4)
-	beq.w	_LAB_38d44
-	cmpi.w	#7,_MenuMode(a4)
-	beq.w	_LAB_38d44
-	cmpi.w	#$d,_MenuMode(a4)
-	beq.w	_LAB_38d44
-	cmpi.w	#$c,_MenuMode(a4)
-	bne.w	_LAB_38d88
-_LAB_38d44:
-	move.b	#1,_LoopCounter(a4)
-	bra.w	_LAB_38d66
-_LAB_38d4c:
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	move.b	_LoopCounter(a4),d1
-	ext.w	d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	-20(a5),a0
-	move.l	d0,0(a0,d1.l)
-	addq.b	#1,_LoopCounter(a4)
-_LAB_38d66:
-	cmpi.b	#4,_LoopCounter(a4)
-	ble.w	_LAB_38d4c
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	move.l	d0,d4
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	move.l	d0,d2
-	addi.l	#$1e,d2
-	move.l	d2,d3
-	addi.l	#$32,d3
-_LAB_38d88:
-	jsr	_ALV_70864(a4)                     ; far call -> _InputPending
-	move.b	d0,d7
-	jsr	_ALV_70b5e(a4)                     ; far call -> _WaitGadgetEvent
-	move.w	d0,d5
-	tst.b	d7
-	bne.w	_LAB_38e74
-	cmpi.w	#2,_MenuMode(a4)
-	beq.w	_LAB_38dbc
-	cmpi.w	#7,_MenuMode(a4)
-	beq.w	_LAB_38dbc
-	cmpi.w	#$d,_MenuMode(a4)
-	beq.w	_LAB_38dbc
-	cmpi.w	#$c,_MenuMode(a4)
-	bne.w	_LAB_38e74
-_LAB_38dbc:
-	cmpi.b	#3,_GameMode(a4)
-	bne.w	_LAB_38de4
-	cmpi.b	#$79,_BigPicId(a4)
-	bne.w	_LAB_38de4
-	cmpi.b	#$50,_LoadedPicId(a4)
-	beq.w	_LAB_38de4
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	cmp.l	d2,d0
-	blt.w	_LAB_38de4
-	move.l	d3,d2
-	addi.l	#$1e,d2
-_LAB_38de4:
-	tst.b	d6
-	beq.w	_LAB_38e32
-	tst.b	_DAT_77435(a4)
-	bls.w	_LAB_38e32
-	moveq	#0,d0
-	move.b	_PicAnimFrame(a4),d0
-	move.w	d0,-(sp)
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#3,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_705f4(a4)                     ; far call -> _DrawPicFrame
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	sub.l	d4,d0
-	cmpi.l	#$1e,d0
-	addq.w	#8,sp
-	blt.w	_LAB_38e32
-	addq.b	#1,_PicAnimFrame(a4)
-	move.b	_PicAnimFrame(a4),d0
-	cmp.b	_PicLastFrame(a4),d0
-	bls.w	_LAB_38e2c
-	move.b	_AnimLoopStart(a4),_PicAnimFrame(a4)
-_LAB_38e2c:
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	move.l	d0,d4
-_LAB_38e32:
-	tst.l	_MenuTimeout(a4)
-	ble.w	_LAB_38e4c
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	sub.l	d4,d0
-	cmp.l	_MenuTimeout(a4),d0
-	blt.w	_LAB_38e4c
-	move.b	#1,_MenuTimedOut(a4)
-	bra.w	_LAB_38e7a
-_LAB_38e4c:
-	cmpi.b	#3,_GameMode(a4)
-	bne.w	_LAB_38e74
-	cmpi.b	#$79,_BigPicId(a4)
-	bne.w	_LAB_38e74
-	cmpi.b	#$50,_LoadedPicId(a4)
-	beq.w	_LAB_38e74
-	jsr	_ALV_7039c(a4)                     ; far call -> _GetTimeoutClock
-	cmp.l	d3,d0
-	blt.w	_LAB_38e74
-	move.l	d2,d3
-	addi.l	#$32,d3
-_LAB_38e74:
-	tst.w	d5
-	blt.w	_LAB_38d88
-_LAB_38e7a:
-	jsr	_TreasurePartyPicked
-	tst.b	d0
-	beq.w	_LAB_38e84
-	moveq	#0,d5
-_LAB_38e84:
-	move.w	d5,d0
-	movem.l	(sp)+,d2-d7
-	unlk	a5
-	rts
+; _WaitMenuEvent [$38cec-$38e8e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _WaitMenuChoice   [$38e8e]
-; called from: _ChooseCharMenuChoice, _ChooseMenu, _CombatMenuChoice, _ExploreMenuChoice, _ModifyMenuChoice, _OverlandMenuChoice, _PressReturnMenu, _TargetMenuChoice ...
-; stack parameters: 4(sp) byte, 6(sp) ptr
-;----------------------------------------------------------------------
-_WaitMenuChoice:
-	movem.l	d2-d6,-(sp)
-	move.b	25(sp),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_WaitMenuEvent(pc)
-	move.w	d0,d3
-	tst.b	_MenuTimedOut(a4)
-	addq.w	#2,sp
-	beq.w	_LAB_38eb4
-	moveq	#0,d0
-	move.b	_MenuTimeoutKey(a4),d0
-_LAB_38eae:
-	movem.l	(sp)+,d2-d6
-	rts
-_LAB_38eb4:
-	jsr	_MenuWordCount
-	move.w	d0,d5
-	cmpi.w	#1,_MenuMode(a4)
-	bne.w	_LAB_38ec4
-	addq.w	#1,d5
-_LAB_38ec4:
-	cmpi.w	#4,_MenuMode(a4)
-	beq.w	_LAB_38ed4
-	cmpi.w	#1,_MenuMode(a4)
-	bne.w	_LAB_38f42
-_LAB_38ed4:
-	cmp.w	d5,d3
-	ble.w	_LAB_38f42
-	move.w	d5,d0
-	addq.w	#8,d0
-	cmp.w	d3,d0
-	blt.w	_LAB_38f42
-	move.b	#1,_SpecialChoiceFlag(a4)
-	move.w	d3,d0
-	sub.w	d5,d0
-	bra.w	_LAB_38f2e
-_LAB_38eec:
-	move.b	#$86,d2
-	bra.w	_LAB_38f3e
-_LAB_38ef2:
-	move.b	#$88,d2
-	bra.w	_LAB_38f3e
-_LAB_38ef8:
-	move.b	#$82,d2
-	bra.w	_LAB_38f3e
-_LAB_38efe:
-	move.b	#$84,d2
-	bra.w	_LAB_38f3e
-_LAB_38f04:
-	move.b	#$87,d2
-	bra.w	_LAB_38f3e
-_LAB_38f0a:
-	move.b	#$81,d2
-	bra.w	_LAB_38f3e
-_LAB_38f10:
-	move.b	#$83,d2
-	bra.w	_LAB_38f3e
-_LAB_38f16:
-	move.b	#$85,d2
-	bra.w	_LAB_38f3e
-_JTAB_38f1c:
-	dc.w	_LAB_38f3e-_LAB_38f3c
-	dc.w	_LAB_38eec-_LAB_38f3c
-	dc.w	_LAB_38ef2-_LAB_38f3c
-	dc.w	_LAB_38ef8-_LAB_38f3c
-	dc.w	_LAB_38efe-_LAB_38f3c
-	dc.w	_LAB_38f04-_LAB_38f3c
-	dc.w	_LAB_38f0a-_LAB_38f3c
-	dc.w	_LAB_38f10-_LAB_38f3c
-	dc.w	_LAB_38f16-_LAB_38f3c
-_LAB_38f2e:
-	cmpi.w	#9,d0
-	bcc.w	_LAB_38f3e
-	add.w	d0,d0
-	move.w	_JTAB_38f1c(pc,d0.w),d0
-_LAB_38f3a:
-	jmp	_LAB_38f3c(pc,d0.w)
-_LAB_38f3c	equ	_LAB_38f3a+2
-_LAB_38f3e:
-	bra.w	_LAB_3908c
-_LAB_38f42:
-	cmpi.w	#4,_MenuMode(a4)
-	bne.w	_LAB_38f60
-	move.w	d5,d0
-	addi.w	#9,d0
-	cmp.w	d3,d0
-	bne.w	_LAB_38f60
-	move.b	#1,_SpecialChoiceFlag(a4)
-	moveq	#$20,d2
-	bra.w	_LAB_3908c
-_LAB_38f60:
-	cmpi.w	#5,_MenuMode(a4)
-	bne.w	_LAB_38f8c
-	cmp.w	d5,d3
-	ble.w	_LAB_38f8c
-	cmpi.w	#$ff,d3
-	beq.w	_LAB_38f8c
-	move.w	_DAT_74f86(a4),-(sp)
-	move.w	_DAT_74f88(a4),-(sp)
-	move.w	d3,d0
-	sub.w	d5,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70036(a4)                     ; far call -> _MoveAimCursorTo
-	moveq	#$1b,d2
-	addq.w	#6,sp
-	bra.w	_LAB_3908c
-_LAB_38f8c:
-	cmpi.w	#$a,_MenuMode(a4)
-	bne.w	_LAB_38fc0
-	cmp.w	d5,d3
-	ble.w	_LAB_38fc0
-	cmpi.w	#$ff,d3
-	beq.w	_LAB_38fc0
-	jsr	_MenuWordCount
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_SetMenuWordCount
-	jsr	_MenuWordCount
-	sub.w	d0,d3
-	move.b	d3,d2
-	move.w	#1,-(sp)
-	jsr	_SetModifyFieldClicked
-	addq.w	#4,sp
-	bra.w	_LAB_3908c
-_LAB_38fc0:
-	cmpi.w	#7,_MenuMode(a4)
-	bne.w	_LAB_38fd4
-	tst.b	_PartyListReclick(a4)
-	beq.w	_LAB_38fd4
-	moveq	#$53,d2
-	bra.w	_LAB_3908c
-_LAB_38fd4:
-	cmpi.w	#$d,_MenuMode(a4)
-	bne.w	_LAB_38fe8
-	tst.b	_PartyListReclick(a4)
-	beq.w	_LAB_38fe8
-	moveq	#$53,d2
-	bra.w	_LAB_3908c
-_LAB_38fe8:
-	cmpi.w	#$c,_MenuMode(a4)
-	bne.w	_LAB_38ffe
-	jsr	_TreasurePartyPicked
-	tst.b	d0
-	beq.w	_LAB_38ffe
-	moveq	#$53,d2
-	bra.w	_LAB_3908c
-_LAB_38ffe:
-	tst.w	d3
-	bne.w	_LAB_3902e
-	cmpi.w	#$ff,_MenuBarKey(a4)
-	ble.w	_LAB_3901a
-	move.w	_MenuBarKey(a4),d0
-	andi.w	#$7f,d0
-	addi.w	#$80,d0
-	move.b	d0,d2
-	bra.w	_LAB_3902c
-_LAB_3901a:
-	move.b	_DAT_74f2f(a4),d2
-	cmpi.w	#$20,_MenuBarKey(a4)
-	bge.w	_LAB_3902c
-	move.b	#1,_SpecialChoiceFlag(a4)
-_LAB_3902c:
-	bra.w	_LAB_39078
-_LAB_3902e:
-	moveq	#0,d4
-	move.w	d3,d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	26(sp),a0
-	movea.l	0(a0,d0.l),a0
-	move.b	(a0),d6
-_LAB_39042:
-	cmpi.b	#$14,d4
-	bcc.w	_LAB_3905e
-	moveq	#0,d0
-	move.b	d4,d0
-	add.l	d0,d0
-	lea	_MenuEntries(a4),a0
-	move.b	1(a0,d0.l),d0
-	cmp.b	d6,d0
-	beq.w	_LAB_3905e
-	addq.b	#1,d4
-	bra.w	_LAB_39042
-_LAB_3905e:
-	cmpi.b	#$14,d4
-	bcc.w	_LAB_39074
-	moveq	#0,d0
-	move.b	d4,d0
-	add.l	d0,d0
-	lea	_MenuEntries(a4),a0
-	move.b	0(a0,d0.l),d2
-	bra.w	_LAB_39078
-_LAB_39074:
-	move.b	#$ff,d2
-_LAB_39078:
-	cmpi.b	#$60,d2
-	bne.w	_LAB_39080
-	moveq	#$1b,d2
-_LAB_39080:
-	cmpi.b	#$14,d2
-	bls.w	_LAB_3908c
-	move.b	#1,_SpecialChoiceFlag(a4)
-_LAB_3908c:
-	move.w	#2,_MenuMode(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	bra.w	_LAB_38eae
+; _WaitMenuChoice [$38e8e-$3909a] is implemented in C (src/)
 
 ; _SetMenuMode [$3909a-$390a2] is implemented in C (src/)
 
@@ -587,7 +207,7 @@ _LAB_39c72:
 	move.w	#1,-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	clr.w	-(sp)
-	jsr	_WaitMenuEvent(pc)
+	jsr	_WaitMenuEvent
 	move.w	d0,d6
 	tst.b	_MenuTimedOut(a4)
 	lea	36(sp),sp

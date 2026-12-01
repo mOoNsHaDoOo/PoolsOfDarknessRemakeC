@@ -110,7 +110,6 @@
 	xdef	_HasAmmunition
 	xdef	_DAT_76966
 	xdef	_ItemTypes
-	xdef	_DAT_7696b
 	xdef	_DAT_7696c
 	xdef	_DAT_769a8
 	xdef	_DAT_769a9

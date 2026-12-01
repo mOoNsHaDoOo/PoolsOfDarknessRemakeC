@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_EclReadStringOperand
 	xdef	_LAB_21156
 	xdef	_LAB_2115b
 	xref	_MakeWord
@@ -15,11 +14,8 @@
 	xref	_EclWriteVar
 	xref	_EclReadVar
 	xref	_EclWriteStringVar
+	xref	_EclReadStringOperand
 	xref	_EclReadStringVar
-	xref	_ALV_70bd0
-	xref	_EclPC
-	xref	_EclCode
-	xref	_EclStrings
 
 	section	text,code
 
@@ -39,144 +35,7 @@
 
 ; _EclWriteStringVar [$20e64-$20ee0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclReadStringOperand   [$20ee0]
-; called from: _EclReadOperands
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_EclReadStringOperand:
-	link.w	a5,#$fffe
-	movem.l	d2-d7,-(sp)
-	move.b	11(a5),d7
-	moveq	#0,d0
-	move.b	d7,d0
-	muls.w	#$28,d0
-	lea	_EclStrings(a4),a0
-	clr.b	0(a0,d0.l)
-	moveq	#0,d6
-	moveq	#1,d4
-	clr.b	-1(a5)
-	moveq	#0,d3
-_LAB_20f06:
-	cmp.b	9(a5),d6
-	bcc.w	_LAB_20fda
-	cmpi.b	#4,d4
-	bcc.w	_LAB_20f2a
-	addq.w	#1,_EclPC(a4)
-	move.b	d3,d5
-	moveq	#0,d0
-	move.w	_EclPC(a4),d0
-	movea.l	_EclCode(a4),a0
-	move.b	0(a0,d0.l),d3
-	addq.b	#1,d6
-_LAB_20f2a:
-	moveq	#0,d0
-	move.b	d4,d0
-	bra.w	_LAB_20f8c
-_LAB_20f30:
-	moveq	#0,d0
-	move.b	d3,d0
-	asr.w	#2,d0
-	move.b	d0,d2
-	andi.b	#$3f,d2
-	bra.w	_LAB_20f9c
-_LAB_20f3e:
-	moveq	#0,d0
-	move.b	d5,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	d0,d1
-	moveq	#0,d0
-	move.b	d3,d0
-	asr.w	#4,d0
-	andi.w	#$ff,d0
-	add.w	d0,d1
-	andi.w	#$3f,d1
-	move.b	d1,d2
-	bra.w	_LAB_20f9c
-_LAB_20f5c:
-	moveq	#0,d0
-	move.b	d5,d0
-	asl.w	#2,d0
-	moveq	#0,d1
-	move.b	d0,d1
-	moveq	#0,d0
-	move.b	d3,d0
-	asr.w	#6,d0
-	andi.w	#$ff,d0
-	add.w	d0,d1
-	andi.w	#$3f,d1
-	move.b	d1,d2
-	bra.w	_LAB_20f9c
-_LAB_20f7a:
-	move.b	d3,d2
-	andi.b	#$3f,d2
-	bra.w	_LAB_20f9c
-_JTAB_20f82:
-	dc.w	_LAB_20f9c-_LAB_20f9a
-	dc.w	_LAB_20f30-_LAB_20f9a
-	dc.w	_LAB_20f3e-_LAB_20f9a
-	dc.w	_LAB_20f5c-_LAB_20f9a
-	dc.w	_LAB_20f7a-_LAB_20f9a
-_LAB_20f8c:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_20f9c
-	add.w	d0,d0
-	move.w	_JTAB_20f82(pc,d0.w),d0
-_LAB_20f98:
-	jmp	_LAB_20f9a(pc,d0.w)
-_LAB_20f9a	equ	_LAB_20f98+2
-_LAB_20f9c:
-	cmpi.b	#4,d4
-	bcc.w	_LAB_20fa6
-	addq.b	#1,d4
-	bra.w	_LAB_20fa8
-_LAB_20fa6:
-	moveq	#1,d4
-_LAB_20fa8:
-	tst.b	d2
-	beq.w	_LAB_20fd6
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_DecodeEclChar
-	move.b	d0,-2(a5)
-	pea	-2(a5)
-	moveq	#0,d0
-	move.b	d7,d0
-	muls.w	#$28,d0
-	lea	_EclStrings(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
-	lea	10(sp),sp
-_LAB_20fd6:
-	bra.w	_LAB_20f06
-_LAB_20fda:
-	cmpi.b	#4,d4
-	bne.w	_LAB_21014
-	move.b	d3,d2
-	andi.b	#$3f,d2
-	tst.b	d2
-	beq.w	_LAB_21014
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_DecodeEclChar
-	move.b	d0,-2(a5)
-	pea	-2(a5)
-	moveq	#0,d0
-	move.b	d7,d0
-	muls.w	#$28,d0
-	lea	_EclStrings(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70bd0(a4)                     ; far call -> _StrCat
-	lea	10(sp),sp
-_LAB_21014:
-	movem.l	(sp)+,d2-d7
-	unlk	a5
-	rts
+; _EclReadStringOperand [$20ee0-$2101c] is implemented in C (src/)
 
 ; _EclReadStringVar [$2101c-$21156] is implemented in C (src/)
 _LAB_21156:

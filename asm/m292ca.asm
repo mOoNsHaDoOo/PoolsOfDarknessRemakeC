@@ -6,7 +6,6 @@
 
 	xdef	_LAB_29718
 	xdef	_StrengthIndex
-	xdef	_StrengthWeightAllowance
 	xdef	_LAB_29bca
 	xdef	_LAB_29d78
 	xdef	_LAB_29d7b
@@ -20,6 +19,7 @@
 	xref	_DexterityMissileBonus
 	xref	_StrengthHitBonus
 	xref	_StrengthDamageBonus
+	xref	_StrengthWeightAllowance
 	xref	_MarkSpellCast
 	xref	_DestroyItem
 	xref	_GiveItemCopy
@@ -128,93 +128,7 @@ _LAB_2988a:
 
 ; _StrengthDamageBonus [$29914-$29988] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StrengthWeightAllowance   [$29988]
-; called from: $70206, _ApplyEncumbranceMovement, _CannotCarry, _MaxEncumbrance
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_StrengthWeightAllowance:
-	movem.l	d2-d3,-(sp)
-	move.l	12(sp),-(sp)
-	jsr	_StrengthIndex(pc)
-	move.b	d0,d2
-	tst.b	d2
-	addq.w	#4,sp
-	bhi.w	_LAB_299a0
-	bra.w	_LAB_29a44
-_LAB_299a0:
-	cmpi.b	#3,d2
-	bhi.w	_LAB_299ae
-	move.w	#$fea2,d3
-	bra.w	_LAB_29a44
-_LAB_299ae:
-	cmpi.b	#5,d2
-	bhi.w	_LAB_299bc
-	move.w	#$ff06,d3
-	bra.w	_LAB_29a44
-_LAB_299bc:
-	cmpi.b	#7,d2
-	bhi.w	_LAB_299c8
-	move.w	#$ff6a,d3
-	bra.w	_LAB_29a44
-_LAB_299c8:
-	cmpi.b	#$b,d2
-	bhi.w	_LAB_299d2
-	moveq	#0,d3
-	bra.w	_LAB_29a44
-_LAB_299d2:
-	cmpi.b	#$d,d2
-	bhi.w	_LAB_299dc
-	moveq	#$64,d3
-	bra.w	_LAB_29a44
-_LAB_299dc:
-	cmpi.b	#$f,d2
-	bhi.w	_LAB_299e8
-	move.w	#$c8,d3
-	bra.w	_LAB_29a44
-_LAB_299e8:
-	cmpi.b	#$10,d2
-	bhi.w	_LAB_299f4
-	move.w	#$15e,d3
-	bra.w	_LAB_29a44
-_LAB_299f4:
-	cmpi.b	#$15,d2
-	bhi.w	_LAB_29a0a
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$fa,d0
-	move.w	d0,d3
-	subi.w	#$ea6,d3
-	bra.w	_LAB_29a44
-_LAB_29a0a:
-	cmpi.b	#$1a,d2
-	bhi.w	_LAB_29a20
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$3e8,d0
-	move.w	d0,d3
-	subi.w	#$4e20,d3
-	bra.w	_LAB_29a44
-_LAB_29a20:
-	cmpi.b	#$1b,d2
-	bhi.w	_LAB_29a2c
-	move.w	#$1d4c,d3
-	bra.w	_LAB_29a44
-_LAB_29a2c:
-	cmpi.b	#$1e,d2
-	bhi.w	_LAB_29a42
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$bb8,d0
-	move.w	d0,d3
-	subi.w	#$24f8,d3
-	bra.w	_LAB_29a44
-_LAB_29a42:
-	moveq	#0,d3
-_LAB_29a44:
-	move.w	d3,d0
-	movem.l	(sp)+,d2-d3
-	rts
+; _StrengthWeightAllowance [$29988-$29a4c] is implemented in C (src/)
 
 ; _MarkSpellCast [$29a4c-$29a92] is implemented in C (src/)
 

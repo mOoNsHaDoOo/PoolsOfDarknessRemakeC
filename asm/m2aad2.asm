@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_SpellCasterLevel
 	xdef	_LAB_2ad26
 	xdef	_LAB_2ad2a
 	xdef	_LAB_2aebc
@@ -14,143 +13,13 @@
 	xdef	_LAB_2aece
 	xdef	_LAB_2aed6
 	xdef	_LAB_2aee4
+	xref	_SpellCasterLevel
 	xref	_RedrawScreen
 	xref	_ShowPositionLine
-	xref	_ALV_707ec
-	xref	_SpellTable
-	xref	_CurrentPlayer
-	xref	_SpellFromItem
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellCasterLevel   [$2aad2]
-; called from: $70284, _AffectSpellTargets, _ApplySpellToTargets, _CheckMagicResistance, _ChooseCombatSpellTargets, _CounterEffectOnSide, _SpellBurningHands, _SpellCharmPerson ...
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_SpellCasterLevel:
-	movem.l	d2-d5,-(sp)
-	move.b	21(sp),d5
-	clr.w	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_2ab2a
-	move.w	#5,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_2ab2a
-	move.w	#4,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	cmpi.b	#8,d0
-	addq.w	#6,sp
-	bcc.w	_LAB_2ab2a
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	cmpi.b	#9,d0
-	addq.w	#6,sp
-	bcc.w	_LAB_2ab2a
-	moveq	#6,d2
-	bra.w	_LAB_2abce
-_LAB_2ab2a:
-	moveq	#0,d0
-	move.b	d5,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	move.b	0(a0,d0.l),d0
-	ext.w	d0
-	bra.w	_LAB_2abbe
-_LAB_2ab3e:
-	clr.w	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	move.b	d0,d2
-	move.w	#3,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	move.b	d0,d3
-	cmp.b	d3,d2
-	lea	12(sp),sp
-	bge.w	_LAB_2ab62
-	move.b	d3,d2
-_LAB_2ab62:
-	bra.w	_LAB_2abce
-_LAB_2ab64:
-	move.w	#4,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	moveq	#0,d1
-	move.b	d0,d1
-	subq.w	#7,d1
-	move.b	d1,d2
-	tst.b	d2
-	addq.w	#6,sp
-	bge.w	_LAB_2ab80
-	moveq	#0,d2
-_LAB_2ab80:
-	bra.w	_LAB_2abce
-_LAB_2ab82:
-	move.w	#5,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	move.b	d0,d2
-	move.w	#4,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	moveq	#0,d1
-	move.b	d0,d1
-	subq.w	#8,d1
-	move.b	d1,d3
-	cmp.b	d3,d2
-	lea	12(sp),sp
-	bge.w	_LAB_2abae
-	move.b	d3,d2
-_LAB_2abae:
-	bra.w	_LAB_2abce
-_LAB_2abb0:
-	moveq	#$c,d2
-	bra.w	_LAB_2abce
-_JTAB_2abb4:
-	dc.w	_LAB_2ab3e-_LAB_2abcc
-	dc.w	_LAB_2ab64-_LAB_2abcc
-	dc.w	_LAB_2ab82-_LAB_2abcc
-	dc.w	_LAB_2abce-_LAB_2abcc
-	dc.w	_LAB_2abb0-_LAB_2abcc
-_LAB_2abbe:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_2abce
-	add.w	d0,d0
-	move.w	_JTAB_2abb4(pc,d0.w),d0
-_LAB_2abca:
-	jmp	_LAB_2abcc(pc,d0.w)
-_LAB_2abcc	equ	_LAB_2abca+2
-_LAB_2abce:
-	tst.b	_SpellFromItem(a4)
-	beq.w	_LAB_2abe8
-	moveq	#0,d0
-	move.b	d5,d0
-	asl.l	#4,d0
-	lea	_SpellTable(a4),a0
-	cmpi.b	#4,0(a0,d0.l)
-	beq.w	_LAB_2abe8
-	moveq	#6,d2
-_LAB_2abe8:
-	tst.b	23(sp)
-	beq.w	_LAB_2abf6
-	cmpi.b	#$1f,d2
-	ble.w	_LAB_2abf6
-	moveq	#$1f,d2
-_LAB_2abf6:
-	move.b	d2,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	movem.l	(sp)+,d2-d5
-	rts
+; _SpellCasterLevel [$2aad2-$2ac02] is implemented in C (src/)
 
 ; _RedrawScreen [$2ac02-$2ad26] is implemented in C (src/)
 _LAB_2ad26:

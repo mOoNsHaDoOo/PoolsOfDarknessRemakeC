@@ -4,92 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_IsBackstab
 	xdef	_LAB_1a404
+	xref	_IsBackstab
 	xref	_ShowMissileAttack
 	xref	_ComputeEnemyStrength
 	xref	_SideMaxMovement
 	xref	_ConfirmAttack
 	xref	_AimMenu
-	xref	_ALV_70270
-	xref	_ALV_7076e
-	xref	_ALV_707ec
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _IsBackstab   [$19f24]
-; called from: _AttackDamage, _ResolveAttack
-; stack parameters: 4(sp) long, 8(sp) ptr
-;----------------------------------------------------------------------
-_IsBackstab:
-	movem.l	d2-d5/a2-a3,-(sp)
-	move.l	28(sp),d3
-	movea.l	32(sp),a2
-	moveq	#0,d5
-	movea.l	d3,a0
-	movea.l	12(a0),a3
-	move.l	a3,d0
-	beq.w	_LAB_19f40
-	move.b	46(a3),d2
-_LAB_19f40:
-	move.w	#6,-(sp)
-	move.l	d3,-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	tst.b	d0
-	addq.w	#6,sp
-	bls.w	_LAB_19f80
-	move.l	a3,d0
-	beq.w	_LAB_19f7e
-	cmpi.b	#3,d2
-	beq.w	_LAB_19f7e
-	cmpi.b	#4,d2
-	beq.w	_LAB_19f7e
-	cmpi.b	#$11,d2
-	beq.w	_LAB_19f7e
-	cmpi.b	#$12,d2
-	beq.w	_LAB_19f7e
-	cmpi.b	#$13,d2
-	beq.w	_LAB_19f7e
-	cmpi.b	#$3f,d2
-	beq.w	_LAB_19f7e
-	cmpi.b	#$43,d2
-	bne.w	_LAB_19f80
-_LAB_19f7e:
-	moveq	#1,d5
-_LAB_19f80:
-	tst.b	d5
-	beq.w	_LAB_19fc8
-	movea.l	64(a2),a0
-	cmpi.b	#1,17(a0)
-	bls.w	_LAB_19fc8
-	move.l	a2,-(sp)
-	move.l	d3,-(sp)
-	jsr	_ALV_70270(a4)                     ; far call -> _CombatantDistance
-	cmpi.b	#2,d0
-	addq.w	#8,sp
-	bcc.w	_LAB_19fc8
-	moveq	#0,d0
-	move.b	130(a2),d0
-	andi.w	#$7f,d0
-	cmpi.w	#1,d0
-	bgt.w	_LAB_19fc8
-	move.l	a2,-(sp)
-	move.l	d3,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
-	movea.l	64(a2),a0
-	cmp.b	11(a0),d0
-	addq.w	#8,sp
-	bne.w	_LAB_19fc8
-	moveq	#1,d4
-	bra.w	_LAB_19fca
-_LAB_19fc8:
-	moveq	#0,d4
-_LAB_19fca:
-	move.b	d4,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _IsBackstab [$19f24-$19fd4] is implemented in C (src/)
 
 ; _ShowMissileAttack [$19fd4-$1a13a] is implemented in C (src/)
 

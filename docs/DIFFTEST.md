@@ -237,3 +237,14 @@ il vecchio criterio.
   ciclo infinito sui dati casuali e la versione C, con più passi a
   disposizione, arriva a un errore di accesso, il confronto si ferma al
   punto raggiunto dall'originale.
+
+## Registri non inizializzati (`unaff_`)
+
+Ghidra chiama `unaff_D2b` (e simili) un registro callee-saved letto prima di
+essere scritto su qualche percorso: quasi sempre è una variabile locale
+assegnata solo dove serve (in `IsBackstab` il tipo dell'arma viene letto
+solo se l'arma c'è). Il convertitore ora tiene queste funzioni (la
+variabile diventa un locale) e scarta solo `unaff_` di D0/D1 (un valore
+passato in un registro di lavoro) e di A4-A7; il test differenziale, con i
+registri iniziali casuali, scopre le funzioni che dipendono davvero dal
+valore del chiamante.

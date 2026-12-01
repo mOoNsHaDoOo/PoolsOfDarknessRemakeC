@@ -3,11 +3,12 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: IsHelpless, ComputeMovement, RecalcStats, ByteToText, WordToText,
  *   LongToText, DexterityAcBonus, DexterityMissileBonus,
- *   StrengthHitBonus, StrengthDamageBonus, MarkSpellCast,
- *   DestroyItem, GiveItemCopy, ShowStatus, PlayerMessage,
- *   ClearMessageArea, PrintPlayerName, CopyMissileFrame,
- *   LoadMissileFrames, MissileCellToRow, MissileCellToColumn,
- *   DrawMissileFrame, FindEffect, UpdateDyingStatus, ReportHealing
+ *   StrengthHitBonus, StrengthDamageBonus, StrengthWeightAllowance,
+ *   MarkSpellCast, DestroyItem, GiveItemCopy, ShowStatus,
+ *   PlayerMessage, ClearMessageArea, PrintPlayerName,
+ *   CopyMissileFrame, LoadMissileFrames, MissileCellToRow,
+ *   MissileCellToColumn, DrawMissileFrame, FindEffect,
+ *   UpdateDyingStatus, ReportHealing
  * Prototypes: include/combat_display.h;
  * the other functions of the module: asm/m292ca.asm */
 
@@ -404,6 +405,58 @@ BYTE StrengthDamageBonus(Player *p1)
     }
   }
   return cVar2;
+}
+
+/*
+ * StrengthWeightAllowance   [$29988, original module m292ca]
+ * called from: ApplyEncumbranceMovement, CannotCarry, MaxEncumbrance
+ */
+WORD StrengthWeightAllowance(Player *p1)
+
+{
+  UBYTE bVar1;
+  WORD unaff_D3w;
+  
+  bVar1 = StrengthIndex(p1);
+  if (bVar1 != 0) {
+    if (bVar1 < 4) {
+      unaff_D3w = -0x15e;
+    }
+    else if (bVar1 < 6) {
+      unaff_D3w = -0xfa;
+    }
+    else if (bVar1 < 8) {
+      unaff_D3w = -0x96;
+    }
+    else if (bVar1 < 0xc) {
+      unaff_D3w = 0;
+    }
+    else if (bVar1 < 0xe) {
+      unaff_D3w = 100;
+    }
+    else if (bVar1 < 0x10) {
+      unaff_D3w = 200;
+    }
+    else if (bVar1 < 0x11) {
+      unaff_D3w = 0x15e;
+    }
+    else if (bVar1 < 0x16) {
+      unaff_D3w = (UWORD)bVar1 * 0xfa + -0xea6;
+    }
+    else if (bVar1 < 0x1b) {
+      unaff_D3w = (UWORD)bVar1 * 1000 + -20000;
+    }
+    else if (bVar1 < 0x1c) {
+      unaff_D3w = 0x1d4c;
+    }
+    else if (bVar1 < 0x1f) {
+      unaff_D3w = (UWORD)bVar1 * 3000 + -0x24f8;
+    }
+    else {
+      unaff_D3w = 0;
+    }
+  }
+  return unaff_D3w;
 }
 
 /*

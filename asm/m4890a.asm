@@ -7,7 +7,6 @@
 	xdef	_QuitGame
 	xdef	_RedrawCombatCell
 	xdef	_RebuildOccupancy
-	xdef	_DrawCombatCellAt
 	xref	_InitHookNop
 	xref	_SetDemoAborted
 	xref	_IsDemoAborted
@@ -23,6 +22,7 @@
 	xref	_SelectCombatTileset
 	xref	_RedrawGroundAt
 	xref	_CombatMapCell
+	xref	_DrawCombatCellAt
 	xref	_InView
 	xref	_CombatantVisible
 	xref	_ScrollViewTo
@@ -131,7 +131,7 @@ _RedrawCombatCell:
 	move.b	d2,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	jsr	_DrawCombatCellAt(pc)
+	jsr	_DrawCombatCellAt
 	pea	-2(a5)
 	pea	-1(a5)
 	move.b	d5,d0
@@ -317,160 +317,7 @@ _LAB_48eca:
 
 ; _CombatMapCell [$48eda-$48f3e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DrawCombatCellAt   [$48f3e]
-; called from: $7071c, _CenterOnCombatant, _CombatMove, _CombatStep, _CombatantFalls, _LeaveCombat, _RedrawCombatCell, _SpellTeleport
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
-;----------------------------------------------------------------------
-_DrawCombatCellAt:
-	link.w	a5,#$fffc
-	movem.l	d2-d7,-(sp)
-	move.b	9(a5),d2
-	move.b	11(a5),d3
-	tst.b	13(a5)
-	bne.w	_LAB_48f8c
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_Combatants(a4),a0
-	add.w	2(a0),d0
-	move.b	d0,d4
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	_Combatants(a4),a0
-	add.w	4(a0),d0
-	move.b	d0,d5
-	pea	-3(a5)
-	pea	13(a5)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_CombatMapCell
-	lea	12(sp),sp
-_LAB_48f8c:
-	tst.b	13(a5)
-	bls.w	_LAB_4907a
-	moveq	#0,d0
-	move.b	13(a5),d0
-	lea	_DAT_77945(a4),a0
-	move.b	0(a0,d0.w),d2
-	moveq	#0,d0
-	move.b	13(a5),d0
-	lea	_CombatantViewY(a4),a0
-	move.b	0(a0,d0.w),d3
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_Combatants(a4),a0
-	add.w	2(a0),d0
-	move.b	d0,d4
-	move.b	d3,d0
-	ext.w	d0
-	movea.l	_Combatants(a4),a0
-	add.w	4(a0),d0
-	move.b	d0,d5
-	moveq	#0,d0
-	move.b	13(a5),d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.b	5(a0,d0.l),d7
-	moveq	#0,d6
-	bra.w	_LAB_49070
-_LAB_48fea:
-	pea	-2(a5)
-	pea	-1(a5)
-	moveq	#0,d0
-	move.b	d6,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	jsr	_ShapeCell
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_4906e
-	move.b	d3,d0
-	ext.w	d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.b	-1(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_InView
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_4906e
-	move.b	d5,d0
-	ext.w	d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.b	-1(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.b	-1(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_DrawCombatCell
-	addq.w	#8,sp
-_LAB_4906e:
-	addq.b	#1,d6
-_LAB_49070:
-	cmpi.b	#5,d6
-	bls.w	_LAB_48fea
-	bra.w	_LAB_490ac
-_LAB_4907a:
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_InView
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_490ac
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_DrawCombatCell
-	addq.w	#8,sp
-_LAB_490ac:
-	movem.l	(sp)+,d2-d7
-	unlk	a5
-	rts
+; _DrawCombatCellAt [$48f3e-$490b4] is implemented in C (src/)
 
 ; _InView [$490b4-$490e4] is implemented in C (src/)
 

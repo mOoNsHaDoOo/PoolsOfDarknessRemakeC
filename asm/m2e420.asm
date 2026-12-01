@@ -9,7 +9,8 @@
 	xdef	_FUN_2e61c
 	xdef	_LAB_2e61d
 	xdef	_EclReturn
-	xdef	_EclVerticalMenu
+	xdef	_LAB_2ebbe
+	xdef	_LAB_2ebbf
 	xdef	_EclHorizontalMenu
 	xref	_EclExit
 	xref	_EclApproach
@@ -25,33 +26,26 @@
 	xref	_EclAndOr
 	xref	_EclGetTable
 	xref	_EclSaveTable
+	xref	_EclVerticalMenu
 	xref	_ALV_70066
 	xref	_ALV_7006c
 	xref	_ALV_70090
 	xref	_ALV_70096
 	xref	_ALV_700a8
-	xref	_ALV_700ae
 	xref	_ALV_70372
-	xref	_ALV_703a2
 	xref	_ALV_704c2
-	xref	_ALV_704e6
-	xref	_ALV_704ec
 	xref	_ALV_7059a
 	xref	_ALV_705d0
 	xref	_ALV_70be8
 	xref	_MenuSelection
-	xref	_TextRow
 	xref	_EclPC
 	xref	_DAT_76eab
 	xref	_DAT_76eec
 	xref	_DAT_76f2d
 	xref	_EclStrings
-	xref	_EclStringBuffer
 	xref	_DAT_772b6
 	xref	_EclReturnStack
 	xref	_EclStackPool
-	xref	_TextColumn
-	xref	_DAT_77a05
 
 	section	text,code
 
@@ -121,111 +115,7 @@ _LAB_2e71a:
 
 ; _EclSaveTable [$2ea04-$2ea6a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclVerticalMenu   [$2ea6a]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclVerticalMenu:
-	link.w	a5,#$ffa2
-	movem.l	d2-d5,-(sp)
-	move.b	#1,_MenuSelection(a4)
-	clr.b	_DAT_77a05(a4)
-	move.b	#1,-93(a5)
-	moveq	#1,d2
-	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	moveq	#0,d0
-	move.b	_DAT_76f2d(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eec(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
-	move.w	d0,d5
-	pea	_EclStringBuffer(a4)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#3,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d4
-	addi.w	#$ffff,_EclPC(a4)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	pea	-86(a5)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_704e6(a4)                     ; far call -> _MenuAlloc
-	move.l	-86(a5),-90(a5)
-	move.b	#1,_TextColumn(a4)
-	move.b	#$11,_TextRow(a4)
-	pea	-81(a5)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	lea	42(sp),sp
-_LAB_2eb0e:
-	tst.l	-86(a5)
-	beq.w	_LAB_2eb48
-	move.b	_DAT_76eab(a4),d3
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$28,d0
-	lea	_EclStrings(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	move.l	-86(a5),-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	movea.l	-86(a5),a0
-	clr.b	41(a0)
-	movea.l	-86(a5),a0
-	move.l	42(a0),-86(a5)
-	addq.b	#1,d2
-	addq.w	#8,sp
-	bra.w	_LAB_2eb0e
-_LAB_2eb48:
-	move.l	-90(a5),-86(a5)
-	clr.w	-92(a5)
-	pea	-90(a5)
-	pea	-92(a5)
-	pea	-93(a5)
-	clr.w	-(sp)
-	move.l	-86(a5),-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	_TextRow(a4),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	pea	_LAB_2ebbf(pc)
-	pea	_LAB_2ebbe(pc)
-	jsr	_ALV_700ae(a4)                     ; far call -> _EclListMenu
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.w	-92(a5),-(sp)
-	move.w	d5,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
-	pea	-86(a5)
-	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	lea	52(sp),sp
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _EclVerticalMenu [$2ea6a-$2ebbe] is implemented in C (src/)
 _LAB_2ebbe:
 	dc.b	$00
 _LAB_2ebbf:

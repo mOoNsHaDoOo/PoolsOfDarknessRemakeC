@@ -4,143 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_RemoveItemSpell
 	xdef	_LAB_44822
 	xref	_ItemHoldsSpells
+	xref	_RemoveItemSpell
 	xref	_CastSpellMessage
-	xref	_ALV_70210
-	xref	_ALV_7059a
-	xref	_ALV_70a20
-	xref	_ItemPool
 
 	section	text,code
 
 ; _ItemHoldsSpells [$445ea-$4461e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RemoveItemSpell   [$4461e]
-; called from: $70668, _ScribeNextScroll, _UseItemInCombat
-; stack parameters: 4(sp) long, 8(sp) ptr, 12(sp) byte
-;----------------------------------------------------------------------
-_RemoveItemSpell:
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	36(sp),a2
-	move.b	41(sp),d6
-	moveq	#0,d3
-	cmpi.b	#$49,46(a2)
-	bne.w	_LAB_446ea
-	movea.l	a2,a3
-	moveq	#0,d4
-_LAB_4463a:
-	tst.l	66(a2)
-	beq.w	_LAB_44672
-	tst.b	d4
-	bne.w	_LAB_44672
-	move.l	a2,d5
-	movea.l	66(a2),a2
-	moveq	#1,d2
-	bra.w	_LAB_4466a
-_LAB_4464e:
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#0,d1
-	move.b	62(a2,d0.w),d1
-	andi.w	#$7f,d1
-	moveq	#0,d0
-	move.b	d6,d0
-	cmp.w	d0,d1
-	bne.w	_LAB_44668
-	move.b	d2,d3
-	moveq	#1,d4
-_LAB_44668:
-	addq.b	#1,d2
-_LAB_4466a:
-	cmpi.b	#3,d2
-	bls.w	_LAB_4464e
-	bra.w	_LAB_4463a
-_LAB_44672:
-	tst.b	d4
-	bne.w	_LAB_4467c
-_LAB_44676:
-	movem.l	(sp)+,d2-d6/a2-a3
-	rts
-_LAB_4467c:
-	moveq	#0,d0
-	move.b	d3,d0
-	clr.b	62(a2,d0.w)
-	lea	48(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	cmpi.b	#$64,48(a2)
-	bcc.w	_LAB_446e8
-	movea.l	d5,a0
-	move.l	66(a2),66(a0)
-	lea	58(a3),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	cmpi.b	#1,58(a3)
-	bne.w	_LAB_446d2
-	move.l	42(a3),d5
-	move.w	#$46,-(sp)
-	move.l	a3,-(sp)
-	move.l	66(a3),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	clr.l	66(a3)
-	move.l	d5,42(a3)
-	lea	10(sp),sp
-_LAB_446d2:
-	move.l	a2,d0
-	beq.w	_LAB_446e8
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
-	lea	10(sp),sp
-_LAB_446e8:
-	bra.w	_LAB_4473e
-_LAB_446ea:
-	moveq	#1,d2
-	bra.w	_LAB_44708
-_LAB_446ee:
-	moveq	#0,d0
-	move.b	d2,d0
-	moveq	#0,d1
-	move.b	62(a2,d0.w),d1
-	andi.w	#$7f,d1
-	moveq	#0,d0
-	move.b	d6,d0
-	cmp.w	d0,d1
-	bne.w	_LAB_44706
-	move.b	d2,d3
-_LAB_44706:
-	addq.b	#1,d2
-_LAB_44708:
-	cmpi.b	#3,d2
-	bls.w	_LAB_446ee
-	tst.b	d3
-	bne.w	_LAB_44716
-	bra.w	_LAB_44676
-_LAB_44716:
-	moveq	#0,d0
-	move.b	d3,d0
-	clr.b	62(a2,d0.w)
-	lea	48(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	cmpi.b	#$64,48(a2)
-	bcc.w	_LAB_4473e
-	move.l	a2,-(sp)
-	move.l	36(sp),-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
-	addq.w	#8,sp
-_LAB_4473e:
-	bra.w	_LAB_44676
+; _RemoveItemSpell [$4461e-$44742] is implemented in C (src/)
 
 ; _CastSpellMessage [$44742-$44814] is implemented in C (src/)
 _LAB_44814:

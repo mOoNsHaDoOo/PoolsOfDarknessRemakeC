@@ -33,14 +33,11 @@
 	xdef	_ALV_70246
 	xdef	_ALV_7024c
 	xdef	_ALV_7025e
-	xdef	_ALV_7026a
-	xdef	_ALV_70270
 	xdef	_ALV_70276
 	xdef	_ALV_70282
 	xdef	_ALV_70288
 	xdef	_ALV_7028e
 	xdef	_ALV_7029a
-	xdef	_ALV_702a6
 	xdef	_ALV_702b8
 	xdef	_ALV_702be
 	xref	_HealPlayer

@@ -36,7 +36,7 @@ EFNAMES = {v: d for d, v, doc in json.load(open(os.path.join(
 GMNAMES = {v: d for d, v, doc in json.load(open(os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'tools/structs.json'))).get('defines', [])
     if d.startswith('GM_')}
-REJECT = [r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'decompilation failed',
+REJECT = [r'\bin_[A-Za-z0-9]', r'\bunaff_(?:D[01]|A[4-7]|[a-z])', r'\bextraout_', r'halt_baddata', r'decompilation failed',
           r'Could not recover', r'indirect jump', r'undefined8', r'longlong', r'\bfloat\b',
           r'\bdouble\b', r'\bin_stack', r'Bad instruction', r'__return_storage_ptr__',
           r'\bSUB[0-9]{2}\b', r'\bZEXT', r'\bSEXT', r'POPCOUNT', r'LZCOUNT', r'\bCARRY[0-9]',
@@ -45,6 +45,11 @@ REJECT = [r'\bin_[A-Za-z0-9]', r'\bunaff_', r'\bextraout_', r'halt_baddata', r'd
           # arrays of structs on the stack: no headroom can be given safely
           r'(?m)^\s+(?:%s) \w+ \[\d+\];' % '|'.join(STRUCTS)]
 # '<' rejects stray template-ish artefacts; real comparisons are kept: see below
+# unaff_D2..D7/A2/A3: a callee-saved register Ghidra sees read before it is
+# set on some path -- a local that may be uninitialised (often only on paths
+# where it is not used); kept, the differential test (random registers)
+# catches a function that really depends on the caller's value.  unaff_D0/D1
+# (a value passed in a scratch register) and A4-A7 stay rejected.
 
 TYPEMAP = [
     (r'\bundefined1\b', 'UBYTE'), (r'\bundefined2\b', 'UWORD'), (r'\bundefined4\b', 'ULONG'),

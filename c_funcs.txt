@@ -80,6 +80,7 @@
 0x168a6 AiTryUseItem
 0x168b6 AiTryCast
 0x169ca AiStepDirection
+0x16b92 MonsterMove
 0x16f84 MonsterTurn
 0x17372 MonsterEndTurn
 0x173c0 CheckCombatHotkeys
@@ -103,10 +104,12 @@
 0x18e30 FindUndead
 0x18eae ResolveAttack
 0x1929c RecordAttack
+0x1930c AttackTarget
 0x19596 RangePenalty
 0x1960e AiSelectSpellTarget
 0x19700 SelectSpellTarget
 0x19d44 BeginCasting
+0x19f24 IsBackstab
 0x19fd4 ShowMissileAttack
 0x1a13a ComputeEnemyStrength
 0x1a1a4 SideMaxMovement
@@ -117,8 +120,10 @@
 0x1aa22 AimCycleTarget
 0x1ac50 BuildAimTargetList
 0x1ad2a AimCursor
+0x1b224 AiPickTarget
 0x1b3b4 GodsIntervene
 0x1b466 StepAimCursor
+0x1b4a4 MoveAimCursorTo
 0x1b680 AiSpellWorth
 0x1ba16 AiSpellTargetScore
 0x1bf74 PaladinLeadershipRoll
@@ -126,6 +131,7 @@
 0x1c09e AnimateRay
 0x1c0fc AiPickRayTarget
 0x1c188 MonsterRayAttack
+0x1c4d2 CombatSweep
 0x1c62c FindSweepTargets
 0x1c70c FUN_1c70c
 0x1c70e DefaultCombatIcon
@@ -187,6 +193,7 @@
 0x20ae0 EclWriteVar
 0x20cbc EclReadVar
 0x20e64 EclWriteStringVar
+0x20ee0 EclReadStringOperand
 0x2101c EclReadStringVar
 0x21160 ParseMenuHotkeys
 0x2121e EclHorizontalChoice
@@ -319,6 +326,7 @@
 0x25bb6 EffectImmuneCold
 0x25bd2 EffectRandomSecondAttacks
 0x25c02 EffectTerrifyAura
+0x25e8c DrainLevels
 0x26128 EffectDrainOneLevel
 0x26148 EffectDrainTwoLevels
 0x26168 EffectNeedsPlus1Weapon
@@ -381,6 +389,7 @@
 0x297a2 DexterityMissileBonus
 0x29894 StrengthHitBonus
 0x29914 StrengthDamageBonus
+0x29988 StrengthWeightAllowance
 0x29a4c MarkSpellCast
 0x29a92 DestroyItem
 0x29b3c GiveItemCopy
@@ -403,6 +412,7 @@
 0x2a8a8 CombatantsNear
 0x2aa5e ResetCombatTurn
 0x2aa90 CombatGuard
+0x2aad2 SpellCasterLevel
 0x2ac02 RedrawScreen
 0x2ad2e ShowPositionLine
 0x2aef2 CenterViewOnCursor
@@ -506,6 +516,7 @@
 0x2e900 EclAndOr
 0x2e990 EclGetTable
 0x2ea04 EclSaveTable
+0x2ea6a EclVerticalMenu
 0x2ed08 EclClearMonsters
 0x2ed12 EclCheckParty
 0x2edae EclCombat
@@ -553,10 +564,12 @@
 0x31fb6 ApplyItemSpecial
 0x3212a ToggleReadyItem
 0x3237a TradeItem
+0x32426 HalveItem
 0x32616 CountPartyContainerItems
 0x3264e JoinItems
 0x32a52 UseItemInCombat
 0x330f4 IdentifyItem
+0x3335c TradeMoney
 0x3362c ChooseCoinType
 0x339c6 CannotCarry
 0x33ad4 CyclePartyMember
@@ -586,8 +599,10 @@
 0x35516 ListCharacterFiles
 0x355c2 LoadCharacterIcon
 0x35790 DeleteCharacterFile
+0x357de ReadCharacterFile
 0x35b86 LoadPcCharacter
 0x35bb6 LoadImportCharacter
+0x35bf0 ReadImportCharacter
 0x35fd8 ConvertImportCharacter
 0x362b6 LoadCharacter
 0x36310 WriteCharacterFile
@@ -642,6 +657,8 @@
 0x38b72 SetMenuWordCount
 0x38b7a MenuWordCount
 0x38b80 BuildMenuHotkeys
+0x38cec WaitMenuEvent
+0x38e8e WaitMenuChoice
 0x3909a SetMenuMode
 0x390a2 ModifyMenuChoice
 0x391e8 CombatMenuSpaceKey
@@ -710,6 +727,10 @@
 0x3d508 LowByte
 0x3d516 SetProgramArgs
 0x3d56a FormatTextPutChar
+0x3d5a4 StringGreater
+0x3d650 StringLess
+0x3d6fc StringStartsWith
+0x3d766 StringIsPrefix
 0x3d7d0 WaitMillis
 0x3d83a DrawPicFrame
 0x3d8a4 LoadPicFile
@@ -782,6 +803,7 @@
 0x419a4 SpellFireball
 0x41aaa CounterEffectOnSide
 0x41b8a SpellHaste
+0x41bb0 LightningBoltPath
 0x41ecc SpellLightningBolt
 0x41f0e SpellSlow
 0x41f36 SpellHarm
@@ -835,6 +857,7 @@
 0x4408e SpellPowerWordKill
 0x4417a SpellSummon
 0x445ea ItemHoldsSpells
+0x4461e RemoveItemSpell
 0x44742 CastSpellMessage
 0x4482c BreathPoison
 0x449c8 BreathLightning
@@ -856,6 +879,7 @@
 0x46516 LineInitPoints
 0x46552 ClampToCombatMap
 0x46588 TraceLineCells
+0x46614 FindConeTargets
 0x46a3e AffectSpellTargets
 0x46bea FUN_46bea
 0x46bec LoadCombatTileset
@@ -882,6 +906,7 @@
 0x48b02 SelectCombatTileset
 0x48b0e RedrawGroundAt
 0x48eda CombatMapCell
+0x48f3e DrawCombatCellAt
 0x490b4 InView
 0x490e4 CombatantVisible
 0x491c0 ScrollViewTo
@@ -942,6 +967,7 @@
 0x4da50 SetVaultItemCount
 0x4da58 VaultItemCount
 0x4da5e WriteVault
+0x4db74 ReadVault
 0x4dd14 VaultMenu
 0x4df08 DrawFrameDivider
 0x4df80 DrawPlainFrame
@@ -1008,6 +1034,7 @@
 0x4f5ee AskForDisk
 0x4f784 ReadFileToEnd
 0x4f7b0 BuildDiskPath
+0x4f84c TryLoadFile
 0x4fa6e LoadFromDisk
 0x4fb90 SetDiskPromptHook
 0x4fbaa ScanDiskDirFirst

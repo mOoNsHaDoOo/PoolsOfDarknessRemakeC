@@ -8,12 +8,10 @@
 	xdef	_ALV_70b4c
 	xdef	_ALV_70b52
 	xdef	_ALV_70b58
-	xdef	_ALV_70b5e
 	xdef	_ALV_70b64
 	xdef	_ALV_70b6a
 	xdef	_ALV_70b7c
 	xdef	_ALV_70b88
-	xdef	_ALV_70b8e
 	xdef	_ALV_70b9a
 	xdef	_ALV_70ba0
 	xdef	_ALV_70ba6
@@ -21,9 +19,7 @@
 	xdef	_ALV_70bb8
 	xdef	_ALV_70bbe
 	xdef	_ALV_70bc4
-	xdef	_ALV_70bd0
 	xdef	_ALV_70bd6
-	xdef	_ALV_70bdc
 	xdef	_ALV_70be8
 	xdef	_ALV_70bee
 	xdef	_ALV_70bf4

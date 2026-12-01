@@ -4,47 +4,27 @@
 
 	include	"pod.i"
 
-	xdef	_AttackTarget
 	xdef	_ChooseCombatSpellTargets
 	xref	_FindUndead
 	xref	_ResolveAttack
 	xref	_RecordAttack
+	xref	_AttackTarget
 	xref	_RangePenalty
 	xref	_AiSelectSpellTarget
 	xref	_SelectSpellTarget
-	xref	_ShowMissileAttack
 	xref	_ALV_70126
-	xref	_ALV_701d4
-	xref	_ALV_701e6
-	xref	_ALV_70210
 	xref	_ALV_7021c
-	xref	_ALV_70276
 	xref	_ALV_70282
-	xref	_ALV_702a6
 	xref	_ALV_7048c
-	xref	_ALV_70594
-	xref	_ALV_705a6
-	xref	_ALV_705ee
 	xref	_ALV_706cc
 	xref	_ALV_70708
-	xref	_ALV_70726
-	xref	_ALV_70732
 	xref	_ALV_70738
 	xref	_ALV_7073e
-	xref	_ALV_7076e
 	xref	_SpellTable
 	xref	_CurrentPlayer
 	xref	_SpellTargets
 	xref	_FirstSpellTarget
-	xref	_CombatRound
-	xref	_CombatEndRound
-	xref	_DAT_75e25
-	xref	_RedrawCombatPanel
 	xref	_Combatants
-	xref	_LastThrownItem
-	xref	_DAT_76ade
-	xref	_ItemPool
-	xref	_TreasureItems
 	xref	_DAT_76c50
 	xref	_TargetY
 	xref	_SpellTargetCount
@@ -59,243 +39,7 @@
 
 ; _RecordAttack [$1929c-$1930c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AttackTarget   [$1930c]
-; called from: _AimSelectTarget, _AttackByMoving, _CombatAttacks, _CombatSweep, _GuardAttacks, _MonsterTurn
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) byte, 14(sp) long, 18(sp) long
-;----------------------------------------------------------------------
-_AttackTarget:
-	link.w	a5,#$fffc
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.l	12(a5),d2
-	move.b	17(a5),d6
-	move.l	18(a5),d3
-	move.l	22(a5),d5
-	move.b	#1,_DAT_75e25(a4)
-	move.b	#1,_RedrawCombatPanel(a4)
-	move.b	_CombatRound(a4),d0
-	addi.b	#$f,d0
-	move.b	d0,_CombatEndRound(a4)
-	movea.l	d2,a0
-	movea.l	64(a0),a0
-	cmpi.b	#2,17(a0)
-	bcc.w	_LAB_19378
-	tst.b	d6
-	bne.w	_LAB_19378
-	move.l	a2,-(sp)
-	move.l	d2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
-	move.b	d0,d4
-	moveq	#0,d0
-	move.b	d4,d0
-	addq.w	#4,d0
-	ext.l	d0
-	divs.w	#8,d0
-	swap	d0
-	movea.l	d2,a0
-	movea.l	64(a0),a0
-	move.b	d0,11(a0)
-	addq.w	#8,sp
-	bra.w	_LAB_193ac
-_LAB_19378:
-	clr.w	-(sp)
-	move.l	d2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_193ac
-	movea.l	d2,a0
-	movea.l	64(a0),a0
-	move.b	11(a0),d4
-	tst.b	d6
-	bne.w	_LAB_193ac
-	moveq	#0,d0
-	move.b	d4,d0
-	addq.w	#4,d0
-	ext.l	d0
-	divs.w	#8,d0
-	swap	d0
-	movea.l	d2,a0
-	movea.l	64(a0),a0
-	move.b	d0,11(a0)
-_LAB_193ac:
-	clr.w	-(sp)
-	move.l	d2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_193ce
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.l	d2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
-	lea	10(sp),sp
-_LAB_193ce:
-	move.l	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
-	move.b	d0,d4
-	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
-	movea.l	64(a2),a0
-	move.l	d2,12(a0)
-	move.w	#$64,-(sp)
-	jsr	_ALV_705ee(a4)                     ; far call -> _WaitMillis
-	tst.l	d3
-	lea	24(sp),sp
-	beq.w	_LAB_19416
-	move.l	d3,-(sp)
-	move.l	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ShowMissileAttack
-	lea	12(sp),sp
-_LAB_19416:
-	movea.l	12(a2),a0
-	cmpi.b	#$1c,46(a0)
-	beq.w	_LAB_1942e
-	movea.l	12(a2),a0
-	cmpi.b	#$1d,46(a0)
-	bne.w	_LAB_1943e
-_LAB_1942e:
-	move.l	12(a2),-(sp)
-	move.l	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ShowMissileAttack
-	lea	12(sp),sp
-_LAB_1943e:
-	movea.l	d5,a0
-	move.b	#1,(a0)
-	tst.b	393(a2)
-	bhi.w	_LAB_19452
-	tst.b	394(a2)
-	bls.w	_LAB_1953a
-_LAB_19452:
-	move.l	_CurrentPlayer(a4),d7
-	move.l	a2,_CurrentPlayer(a4)
-	move.l	d3,-(sp)
-	move.l	d5,-(sp)
-	move.b	d6,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ResolveAttack
-	tst.l	d3
-	lea	18(sp),sp
-	beq.w	_LAB_1952e
-	movea.l	d3,a0
-	tst.b	58(a0)
-	bls.w	_LAB_1948c
-	movea.l	d3,a0
-	adda.l	#$3a,a0
-	move.b	_DAT_76ade(a4),d0
-	sub.b	d0,(a0)
-_LAB_1948c:
-	movea.l	d3,a0
-	tst.b	58(a0)
-	bne.w	_LAB_1952e
-	move.l	a2,-(sp)
-	jsr	_ALV_702a6(a4)                     ; far call -> _IsThrowingWeaponReadied
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_19524
-	movea.l	d3,a0
-	cmpi.b	#$17,64(a0)
-	beq.w	_LAB_19524
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	pea	-4(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	move.w	#$46,-(sp)
-	move.l	-4(a5),-(sp)
-	move.l	d3,-(sp)
-	jsr	_ALV_705a6(a4)                     ; far call -> _CopyBytes
-	movea.l	_TreasureItems(a4),a3
-	move.l	a3,d0
-	lea	20(sp),sp
-	bne.w	_LAB_194e8
-	move.l	-4(a5),_TreasureItems(a4)
-	movea.l	-4(a5),a0
-	clr.l	42(a0)
-	bra.w	_LAB_1950a
-_LAB_194e8:
-	tst.l	42(a3)
-	beq.w	_LAB_194fa
-	cmpa.l	_LastThrownItem(a4),a3
-	beq.w	_LAB_194fa
-	movea.l	42(a3),a3
-	bra.w	_LAB_194e8
-_LAB_194fa:
-	movea.l	-4(a5),a0
-	move.l	42(a3),42(a0)
-	move.l	-4(a5),42(a3)
-_LAB_1950a:
-	movea.l	-4(a5),a0
-	clr.b	53(a0)
-	move.l	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
-	move.l	-4(a5),_LastThrownItem(a4)
-	addq.w	#8,sp
-	bra.w	_LAB_1952e
-_LAB_19524:
-	move.l	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70210(a4)                     ; far call -> _DestroyItem
-	addq.w	#8,sp
-_LAB_1952e:
-	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
-	move.l	d7,_CurrentPlayer(a4)
-	addq.w	#4,sp
-_LAB_1953a:
-	movea.l	d5,a0
-	tst.b	(a0)
-	beq.w	_LAB_1954c
-	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
-	movea.l	d5,a0
-	move.b	d0,(a0)
-	addq.w	#4,sp
-_LAB_1954c:
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_1958e
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	movea.l	64(a2),a0
-	moveq	#0,d0
-	move.b	11(a0),d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
-	clr.w	-(sp)
-	clr.w	-(sp)
-	movea.l	64(a2),a0
-	moveq	#0,d0
-	move.b	11(a0),d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
-	lea	20(sp),sp
-_LAB_1958e:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _AttackTarget [$1930c-$19596] is implemented in C (src/)
 
 ; _RangePenalty [$19596-$1960e] is implemented in C (src/)
 

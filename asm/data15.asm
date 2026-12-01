@@ -72,7 +72,6 @@
 	xdef	_DAT_74f2a
 	xdef	_DAT_74f2c
 	xdef	_MenuBarKey
-	xdef	_DAT_74f2f
 	xdef	_PrevButtonClassProc
 	xdef	_MenuBarText
 	xdef	_DAT_74f85

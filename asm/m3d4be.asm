@@ -6,17 +6,12 @@
 
 	xdef	_GetProgramArg
 	xdef	_FormatText
-	xdef	_StringGreater
-	xdef	_StringLess
-	xdef	_StringStartsWith
-	xdef	_StringIsPrefix
 	xdef	_LAB_3d9f8
 	xdef	_LAB_3d9fc
 	xdef	_LAB_3da12
 	xdef	_LAB_3da17
 	xdef	_LAB_3da1b
 	xdef	_LAB_3da1f
-	xref	_StrLength
 	xref	_IsOdd
 	xref	_CopyBytes
 	xref	_Random
@@ -25,6 +20,10 @@
 	xref	_LowByte
 	xref	_SetProgramArgs
 	xref	_FormatTextPutChar
+	xref	_StringGreater
+	xref	_StringLess
+	xref	_StringStartsWith
+	xref	_StringIsPrefix
 	xref	_WaitMillis
 	xref	_DrawPicFrame
 	xref	_LoadPicFile
@@ -107,305 +106,13 @@ _FormatText:
 	lea	16(sp),sp
 	rts
 
-;----------------------------------------------------------------------
-; _StringGreater   [$3d5a4]
-; called from: $705d8, _SetStringCompareFlags
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_StringGreater:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	28(sp),a2
-	movea.l	32(sp),a3
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	bge.w	_LAB_3d5d4
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	move.w	d0,d5
-	addq.w	#4,sp
-	bra.w	_LAB_3d5de
-_LAB_3d5d4:
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	move.w	d0,d5
-	addq.w	#4,sp
-_LAB_3d5de:
-	tst.w	d5
-	bne.w	_LAB_3d5f8
-	moveq	#1,d4
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	tst.w	d0
-	addq.w	#4,sp
-	bne.w	_LAB_3d5f4
-	moveq	#0,d2
-	bra.w	_LAB_3d5f6
-_LAB_3d5f4:
-	moveq	#1,d2
-_LAB_3d5f6:
-	bra.w	_LAB_3d5fa
-_LAB_3d5f8:
-	moveq	#0,d4
-_LAB_3d5fa:
-	moveq	#0,d3
-	bra.w	_LAB_3d61c
-_LAB_3d5fe:
-	move.b	0(a2,d3.w),d0
-	cmp.b	0(a3,d3.w),d0
-	beq.w	_LAB_3d61a
-	moveq	#1,d4
-	move.b	0(a2,d3.w),d0
-	cmp.b	0(a3,d3.w),d0
-	ble.w	_LAB_3d618
-	moveq	#1,d2
-	bra.w	_LAB_3d61a
-_LAB_3d618:
-	moveq	#0,d2
-_LAB_3d61a:
-	addq.w	#1,d3
-_LAB_3d61c:
-	tst.b	d4
-	bne.w	_LAB_3d624
-	cmp.w	d5,d3
-	blt.w	_LAB_3d5fe
-_LAB_3d624:
-	tst.b	d4
-	bne.w	_LAB_3d646
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	ble.w	_LAB_3d644
-	moveq	#1,d2
-	bra.w	_LAB_3d646
-_LAB_3d644:
-	moveq	#0,d2
-_LAB_3d646:
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _StringGreater [$3d5a4-$3d650] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StringLess   [$3d650]
-; called from: $705de, _SetStringCompareFlags
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_StringLess:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	28(sp),a3
-	movea.l	32(sp),a2
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	bge.w	_LAB_3d680
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	move.w	d0,d5
-	addq.w	#4,sp
-	bra.w	_LAB_3d68a
-_LAB_3d680:
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	move.w	d0,d5
-	addq.w	#4,sp
-_LAB_3d68a:
-	tst.w	d5
-	bne.w	_LAB_3d6a4
-	moveq	#1,d4
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	tst.w	d0
-	addq.w	#4,sp
-	bne.w	_LAB_3d6a0
-	moveq	#0,d2
-	bra.w	_LAB_3d6a2
-_LAB_3d6a0:
-	moveq	#1,d2
-_LAB_3d6a2:
-	bra.w	_LAB_3d6a6
-_LAB_3d6a4:
-	moveq	#0,d4
-_LAB_3d6a6:
-	moveq	#0,d3
-	bra.w	_LAB_3d6c8
-_LAB_3d6aa:
-	move.b	0(a3,d3.w),d0
-	cmp.b	0(a2,d3.w),d0
-	beq.w	_LAB_3d6c6
-	moveq	#1,d4
-	move.b	0(a3,d3.w),d0
-	cmp.b	0(a2,d3.w),d0
-	bge.w	_LAB_3d6c4
-	moveq	#1,d2
-	bra.w	_LAB_3d6c6
-_LAB_3d6c4:
-	moveq	#0,d2
-_LAB_3d6c6:
-	addq.w	#1,d3
-_LAB_3d6c8:
-	tst.b	d4
-	bne.w	_LAB_3d6d0
-	cmp.w	d5,d3
-	blt.w	_LAB_3d6aa
-_LAB_3d6d0:
-	tst.b	d4
-	bne.w	_LAB_3d6f2
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	bge.w	_LAB_3d6f0
-	moveq	#1,d2
-	bra.w	_LAB_3d6f2
-_LAB_3d6f0:
-	moveq	#0,d2
-_LAB_3d6f2:
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _StringLess [$3d650-$3d6fc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StringStartsWith   [$3d6fc]
-; called from: $705e4, _SetStringCompareFlags
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_StringStartsWith:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	28(sp),a3
-	movea.l	32(sp),a2
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	blt.w	_LAB_3d72e
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	move.w	d0,d5
-	moveq	#0,d2
-	addq.w	#4,sp
-	bra.w	_LAB_3d732
-_LAB_3d72e:
-	moveq	#1,d2
-	moveq	#0,d3
-_LAB_3d732:
-	tst.w	d5
-	bne.w	_LAB_3d73a
-	moveq	#1,d2
-	moveq	#1,d3
-_LAB_3d73a:
-	moveq	#0,d4
-	bra.w	_LAB_3d74e
-_LAB_3d73e:
-	move.b	0(a3,d4.w),d0
-	cmp.b	0(a2,d4.w),d0
-	beq.w	_LAB_3d74c
-	moveq	#1,d2
-	moveq	#0,d3
-_LAB_3d74c:
-	addq.w	#1,d4
-_LAB_3d74e:
-	tst.b	d2
-	bne.w	_LAB_3d756
-	cmp.w	d5,d4
-	blt.w	_LAB_3d73e
-_LAB_3d756:
-	tst.b	d2
-	bne.w	_LAB_3d75c
-	moveq	#1,d3
-_LAB_3d75c:
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _StringStartsWith [$3d6fc-$3d766] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StringIsPrefix   [$3d766]
-; called from: $705ea, _SetStringCompareFlags
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_StringIsPrefix:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	28(sp),a2
-	movea.l	32(sp),a3
-	move.l	a3,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	addq.w	#4,sp
-	move.w	(sp)+,d1
-	cmp.w	d0,d1
-	blt.w	_LAB_3d798
-	move.l	a2,-(sp)
-	jsr	_StrLength
-	move.w	d0,d5
-	moveq	#0,d2
-	addq.w	#4,sp
-	bra.w	_LAB_3d79c
-_LAB_3d798:
-	moveq	#1,d2
-	moveq	#0,d3
-_LAB_3d79c:
-	tst.w	d5
-	bne.w	_LAB_3d7a4
-	moveq	#1,d2
-	moveq	#1,d3
-_LAB_3d7a4:
-	moveq	#0,d4
-	bra.w	_LAB_3d7b8
-_LAB_3d7a8:
-	move.b	0(a2,d4.w),d0
-	cmp.b	0(a3,d4.w),d0
-	beq.w	_LAB_3d7b6
-	moveq	#1,d2
-	moveq	#0,d3
-_LAB_3d7b6:
-	addq.w	#1,d4
-_LAB_3d7b8:
-	tst.b	d2
-	bne.w	_LAB_3d7c0
-	cmp.w	d5,d4
-	blt.w	_LAB_3d7a8
-_LAB_3d7c0:
-	tst.b	d2
-	bne.w	_LAB_3d7c6
-	moveq	#1,d3
-_LAB_3d7c6:
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _StringIsPrefix [$3d766-$3d7d0] is implemented in C (src/)
 
 ; _WaitMillis [$3d7d0-$3d83a] is implemented in C (src/)
 

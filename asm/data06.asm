@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70870
 	xdef	_ALV_70888
 	xdef	_ALV_7088e
 	xdef	_ALV_7089a
@@ -29,7 +28,6 @@
 	xdef	_ALV_70960
 	xdef	_ALV_70966
 	xdef	_ALV_70996
-	xdef	_ALV_709a2
 	xdef	_ALV_709ae
 	xdef	_ALV_709b4
 	xdef	_ALV_709ba

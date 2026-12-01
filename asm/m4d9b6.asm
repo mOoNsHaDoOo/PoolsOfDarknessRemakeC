@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_ReadVault
 	xdef	_LAB_4df06
 	xdef	_LAB_4e1b8
 	xref	_FreeVaultItems
 	xref	_SetVaultItemCount
 	xref	_VaultItemCount
 	xref	_WriteVault
+	xref	_ReadVault
 	xref	_VaultMenu
 	xref	_DrawFrameDivider
 	xref	_DrawPlainFrame
@@ -22,15 +22,6 @@
 	xref	_DrawTextOnlyFrame
 	xref	_ShowGenFrame
 	xref	_LoadFrame
-	xref	_ALV_70594
-	xref	_ALV_70a20
-	xref	_ALV_70a26
-	xref	_ALV_70a98
-	xref	_LoopCounter
-	xref	_ItemPool
-	xref	_PooledMoney
-	xref	_TreasureItems
-	xref	_VaultHasItems
 
 	section	text,code
 
@@ -42,162 +33,7 @@
 
 ; _WriteVault [$4da5e-$4db74] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ReadVault   [$4db74]
-; called from: $70818, _LoadVaultFile
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_ReadVault:
-	link.w	a5,#$ffb6
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.w	8(a5),d4
-	jsr	_FreeVaultItems
-	moveq	#0,d3
-	move.w	#$c,-(sp)
-	pea	_PooledMoney(a4)
-	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
-	cmpi.w	#$c,d0
-	addq.w	#8,sp
-	beq.w	_LAB_4dba6
-	moveq	#0,d0
-_LAB_4db9e:
-	movem.l	(sp)+,d2-d4/a2-a3
-	unlk	a5
-	rts
-_LAB_4dba6:
-	clr.b	_VaultHasItems(a4)
-	move.w	#4,-(sp)
-	pea	-74(a5)
-	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
-	cmpi.w	#4,d0
-	addq.w	#8,sp
-	beq.w	_LAB_4dbc4
-	moveq	#0,d0
-	bra.w	_LAB_4db9e
-_LAB_4dbc4:
-	moveq	#0,d2
-	bra.w	_LAB_4dce6
-_LAB_4dbca:
-	clr.w	-(sp)
-	move.w	#$46,-(sp)
-	pea	-70(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	move.w	#$14,-(sp)
-	pea	-24(a5)
-	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
-	cmpi.w	#$14,d0
-	lea	16(sp),sp
-	beq.w	_LAB_4dbf2
-	moveq	#1,d2
-_LAB_4dbf2:
-	tst.b	d2
-	bne.w	_LAB_4dce0
-	tst.l	_TreasureItems(a4)
-	beq.w	_LAB_4dc1a
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	lea	42(a2),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	42(a2),a2
-	lea	10(sp),sp
-	bra.w	_LAB_4dc32
-_LAB_4dc1a:
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	pea	_TreasureItems(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_TreasureItems(a4),a2
-	lea	10(sp),sp
-_LAB_4dc32:
-	move.w	#$46,-(sp)
-	move.l	a2,-(sp)
-	pea	-70(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.b	#1,_VaultHasItems(a4)
-	addq.w	#1,d3
-	cmpi.b	#$49,46(a2)
-	lea	10(sp),sp
-	bne.w	_LAB_4dce0
-	movea.l	a2,a3
-	move.b	#1,_LoopCounter(a4)
-	bra.w	_LAB_4dcc4
-_LAB_4dc60:
-	clr.w	-(sp)
-	move.w	#$46,-(sp)
-	pea	-70(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	move.w	#$14,-(sp)
-	pea	-24(a5)
-	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
-	cmpi.w	#$14,d0
-	lea	16(sp),sp
-	beq.w	_LAB_4dc88
-	moveq	#1,d2
-_LAB_4dc88:
-	tst.b	d2
-	bne.w	_LAB_4dcb6
-	pea	_ItemPool(a4)
-	move.w	#$46,-(sp)
-	lea	66(a3),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	66(a3),a3
-	move.w	#$46,-(sp)
-	move.l	a3,-(sp)
-	pea	-70(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	20(sp),sp
-	bra.w	_LAB_4dcc0
-_LAB_4dcb6:
-	move.b	_LoopCounter(a4),d0
-	subq.b	#1,d0
-	move.b	d0,58(a2)
-_LAB_4dcc0:
-	addq.b	#1,_LoopCounter(a4)
-_LAB_4dcc4:
-	move.b	_LoopCounter(a4),d0
-	ext.w	d0
-	moveq	#0,d1
-	move.b	58(a2),d1
-	cmp.w	d1,d0
-	bgt.w	_LAB_4dcd8
-	tst.b	d2
-	beq.w	_LAB_4dc60
-_LAB_4dcd8:
-	moveq	#0,d0
-	move.b	58(a2),d0
-	add.w	d0,d3
-_LAB_4dce0:
-	addi.w	#$ffff,-72(a5)
-_LAB_4dce6:
-	tst.w	-72(a5)
-	bls.w	_LAB_4dcf2
-	tst.b	d2
-	beq.w	_LAB_4dbca
-_LAB_4dcf2:
-	tst.b	d2
-	beq.w	_LAB_4dcfc
-	jsr	_FreeVaultItems
-	bra.w	_LAB_4dd04
-_LAB_4dcfc:
-	move.w	d3,-(sp)
-	jsr	_SetVaultItemCount
-	addq.w	#2,sp
-_LAB_4dd04:
-	tst.b	d2
-	bne.w	_LAB_4dd0c
-	moveq	#1,d0
-	bra.w	_LAB_4dd0e
-_LAB_4dd0c:
-	moveq	#0,d0
-_LAB_4dd0e:
-	ext.w	d0
-	bra.w	_LAB_4db9e
+; _ReadVault [$4db74-$4dd14] is implemented in C (src/)
 
 ; _VaultMenu [$4dd14-$4df06] is implemented in C (src/)
 _LAB_4df06:

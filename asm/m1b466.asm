@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_MoveAimCursorTo
 	xdef	_CombatSpellTargets
 	xref	_StepAimCursor
+	xref	_MoveAimCursorTo
 	xref	_AiSpellWorth
 	xref	_AiSpellTargetScore
 	xref	_PaladinLeadershipRoll
@@ -19,241 +19,20 @@
 	xref	_ALV_70480
 	xref	_ALV_70684
 	xref	_ALV_706cc
-	xref	_ALV_7072c
 	xref	_ALV_70738
 	xref	_ALV_7073e
 	xref	_DAT_70d6c
-	xref	_DirDX
-	xref	_DAT_71c2e
-	xref	_DAT_71c30
-	xref	_DAT_71c32
-	xref	_DirDY
-	xref	_DAT_71c37
-	xref	_DAT_71c39
-	xref	_DAT_71c3b
 	xref	_SpellTable
 	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_Combatants
-	xref	_TargetCursorX
-	xref	_TargetCursorY
-	xref	_DAT_76d4a
-	xref	_DAT_76d4b
 	xref	_AreaTargetGrid
 
 	section	text,code
 
 ; _StepAimCursor [$1b466-$1b4a4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MoveAimCursorTo   [$1b4a4]
-; called from: $70038, _WaitMenuChoice
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word
-;----------------------------------------------------------------------
-_MoveAimCursorTo:
-	movem.l	d2-d7/a2,-(sp)
-	movea.w	32(sp),a2
-	move.w	34(sp),d4
-	move.w	36(sp),d7
-	movea.l	_Combatants(a4),a0
-	move.w	_TargetCursorY(a4),d2
-	sub.w	4(a0),d2
-	movea.l	_Combatants(a4),a0
-	move.w	_TargetCursorX(a4),d5
-	sub.w	2(a0),d5
-	cmpa.w	#5,a2
-	bne.w	_LAB_1b4e4
-	cmp.w	d2,d4
-	bne.w	_LAB_1b4e4
-	cmp.w	d5,d7
-	bne.w	_LAB_1b4e4
-	move.b	#1,_DAT_76d4b(a4)
-	bra.w	_LAB_1b67a
-_LAB_1b4e4:
-	move.w	a2,d0
-	bra.w	_LAB_1b634
-_LAB_1b4ea:
-	move.w	d5,d6
-	bra.w	_LAB_1b51a
-_LAB_1b4ee:
-	move.w	#6,-(sp)
-	move.w	#3,-(sp)
-	move.w	_TargetCursorY(a4),-(sp)
-	move.w	_TargetCursorX(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	move.b	_DAT_71c32(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorX(a4)
-	move.b	_DAT_71c3b(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorY(a4)
-	addq.w	#8,sp
-	subq.w	#1,d6
-_LAB_1b51a:
-	tst.w	d6
-	bge.w	_LAB_1b4ee
-	bra.w	_LAB_1b644
-_LAB_1b522:
-	move.w	d2,d6
-	bra.w	_LAB_1b550
-_LAB_1b526:
-	clr.w	-(sp)
-	move.w	#3,-(sp)
-	move.w	_TargetCursorY(a4),-(sp)
-	move.w	_TargetCursorX(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	move.b	_DirDX(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorX(a4)
-	move.b	_DirDY(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorY(a4)
-	addq.w	#8,sp
-	subq.w	#1,d6
-_LAB_1b550:
-	tst.w	d6
-	bge.w	_LAB_1b526
-	bra.w	_LAB_1b644
-_LAB_1b558:
-	move.w	d5,d6
-	bra.w	_LAB_1b588
-_LAB_1b55c:
-	move.w	#2,-(sp)
-	move.w	#3,-(sp)
-	move.w	_TargetCursorY(a4),-(sp)
-	move.w	_TargetCursorX(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	move.b	_DAT_71c2e(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorX(a4)
-	move.b	_DAT_71c37(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorY(a4)
-	addq.w	#8,sp
-	addq.w	#1,d6
-_LAB_1b588:
-	cmp.w	d7,d6
-	ble.w	_LAB_1b55c
-	bra.w	_LAB_1b644
-_LAB_1b590:
-	move.w	d2,d6
-	bra.w	_LAB_1b5c0
-_LAB_1b594:
-	move.w	#4,-(sp)
-	move.w	#3,-(sp)
-	move.w	_TargetCursorY(a4),-(sp)
-	move.w	_TargetCursorX(a4),-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	move.b	_DAT_71c30(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorX(a4)
-	move.b	_DAT_71c39(a4),d0
-	ext.w	d0
-	add.w	d0,_TargetCursorY(a4)
-	addq.w	#8,sp
-	addq.w	#1,d6
-_LAB_1b5c0:
-	cmp.w	d4,d6
-	ble.w	_LAB_1b594
-	bra.w	_LAB_1b644
-_LAB_1b5c6:
-	cmp.w	d2,d4
-	bne.w	_LAB_1b5ce
-	cmp.w	d5,d7
-	beq.w	_LAB_1b626
-_LAB_1b5ce:
-	cmp.w	d7,d5
-	bge.w	_LAB_1b5ec
-	addq.w	#1,d5
-	cmp.w	d4,d2
-	bge.w	_LAB_1b5de
-	addq.w	#1,d2
-	moveq	#3,d3
-	bra.w	_LAB_1b5ea
-_LAB_1b5de:
-	cmp.w	d4,d2
-	ble.w	_LAB_1b5e8
-	subq.w	#1,d2
-	moveq	#1,d3
-	bra.w	_LAB_1b5ea
-_LAB_1b5e8:
-	moveq	#2,d3
-_LAB_1b5ea:
-	bra.w	_LAB_1b61c
-_LAB_1b5ec:
-	cmp.w	d7,d5
-	ble.w	_LAB_1b60a
-	subq.w	#1,d5
-	cmp.w	d4,d2
-	bge.w	_LAB_1b5fc
-	addq.w	#1,d2
-	moveq	#5,d3
-	bra.w	_LAB_1b608
-_LAB_1b5fc:
-	cmp.w	d4,d2
-	ble.w	_LAB_1b606
-	subq.w	#1,d2
-	moveq	#7,d3
-	bra.w	_LAB_1b608
-_LAB_1b606:
-	moveq	#6,d3
-_LAB_1b608:
-	bra.w	_LAB_1b61c
-_LAB_1b60a:
-	cmp.w	d4,d2
-	bge.w	_LAB_1b614
-	addq.w	#1,d2
-	moveq	#4,d3
-	bra.w	_LAB_1b61c
-_LAB_1b614:
-	cmp.w	d4,d2
-	ble.w	_LAB_1b61c
-	subq.w	#1,d2
-	moveq	#0,d3
-_LAB_1b61c:
-	move.w	d3,-(sp)
-	jsr	_StepAimCursor
-	addq.w	#2,sp
-	bra.w	_LAB_1b5c6
-_LAB_1b626:
-	bra.w	_LAB_1b644
-_JTAB_1b628:
-	dc.w	_LAB_1b644-_LAB_1b642
-	dc.w	_LAB_1b4ea-_LAB_1b642
-	dc.w	_LAB_1b522-_LAB_1b642
-	dc.w	_LAB_1b558-_LAB_1b642
-	dc.w	_LAB_1b590-_LAB_1b642
-	dc.w	_LAB_1b5c6-_LAB_1b642
-_LAB_1b634:
-	cmpi.w	#6,d0
-	bcc.w	_LAB_1b644
-	add.w	d0,d0
-	move.w	_JTAB_1b628(pc,d0.w),d0
-_LAB_1b640:
-	jmp	_LAB_1b642(pc,d0.w)
-_LAB_1b642	equ	_LAB_1b640+2
-_LAB_1b644:
-	tst.w	_TargetCursorX(a4)
-	bge.w	_LAB_1b64e
-	clr.w	_TargetCursorX(a4)
-_LAB_1b64e:
-	tst.w	_TargetCursorY(a4)
-	bge.w	_LAB_1b658
-	clr.w	_TargetCursorY(a4)
-_LAB_1b658:
-	cmpi.w	#$31,_TargetCursorX(a4)
-	ble.w	_LAB_1b666
-	move.w	#$31,_TargetCursorX(a4)
-_LAB_1b666:
-	cmpi.w	#$18,_TargetCursorY(a4)
-	ble.w	_LAB_1b674
-	move.w	#$18,_TargetCursorY(a4)
-_LAB_1b674:
-	move.b	#1,_DAT_76d4a(a4)
-_LAB_1b67a:
-	movem.l	(sp)+,d2-d7/a2
-	rts
+; _MoveAimCursorTo [$1b4a4-$1b680] is implemented in C (src/)
 
 ; _AiSpellWorth [$1b680-$1ba16] is implemented in C (src/)
 
