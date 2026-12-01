@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG AudioChannelRequests;
+extern UBYTE * volatile AudioRequest;
 extern volatile UBYTE DAT_73e56;
-extern volatile ULONG DAT_73f24;
 extern volatile UBYTE DAT_7570a;
-extern UBYTE * volatile DAT_75710;
-extern UBYTE * volatile DAT_75714;
-extern UBYTE * volatile DAT_75718;
-extern UBYTE * volatile DAT_7571c;
-extern UBYTE * volatile DAT_77f86;
+extern UBYTE * volatile NoiseWave;
 extern volatile UBYTE SoundOn;
+extern UBYTE * volatile ToneWaveLong;
+extern UBYTE * volatile ToneWaveMid;
+extern UBYTE * volatile ToneWaveform;
 
 /*
  * CloseAudio   [$571ca, original module m5709c]
@@ -23,7 +23,7 @@ void CloseAudio(void)
 
 {
   SoundStopAll();
-  CloseDevice(DAT_77f86);
+  CloseDevice(AudioRequest);
   return;
 }
 
@@ -39,18 +39,18 @@ void CloseSound(void)
   FreeSampleBuffer();
   iVar1 = 0;
   do {
-    if ((&DAT_73f24)[(LONG)iVar1 * 2] != 0) {
-      FreeMem((UBYTE *)(&DAT_73f24)[(LONG)iVar1 * 2],0x44);
+    if ((&AudioChannelRequests)[(LONG)iVar1 * 2] != 0) {
+      FreeMem((UBYTE *)(&AudioChannelRequests)[(LONG)iVar1 * 2],0x44);
     }
     iVar1++;
   } while (iVar1 < 4);
   CloseAudio();
-  FreeMem(DAT_7571c,0x12);
-  FreeMem(DAT_75718,0x36);
-  FreeMem(DAT_75714,0x6c);
-  FreeMem(DAT_75710,0x200);
-  DeletePort(*(UBYTE **)(DAT_77f86 + 0xe));
-  FreeMem(DAT_77f86,0x44);
+  FreeMem(ToneWaveform,0x12);
+  FreeMem(ToneWaveMid,0x36);
+  FreeMem(ToneWaveLong,0x6c);
+  FreeMem(NoiseWave,0x200);
+  DeletePort(*(UBYTE **)(AudioRequest + 0xe));
+  FreeMem(AudioRequest,0x44);
   SoundOn = 0;
   return;
 }

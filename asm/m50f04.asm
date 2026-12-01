@@ -10,14 +10,14 @@
 	xref	_ALV_70888
 	xref	_ALV_7088e
 	xref	_ALV_709ae
-	xref	_DAT_752ac
-	xref	_DAT_752ae
-	xref	_DAT_752b0
-	xref	_DAT_752b2
-	xref	_DAT_752b6
+	xref	_MemoryPurgeCount
+	xref	_GroupPurgeCount
+	xref	_PeakResourceGroups
+	xref	_ResourceMinFree
+	xref	_ResourceMemEnd
 	xref	_ResourceGroupCount
-	xref	_DAT_752bc
-	xref	_DAT_752ec
+	xref	_ResourceGroupOrder
+	xref	_ResourceGroupNames
 	xref	_ResourceIndex
 	xref	_ResourceTable
 
@@ -56,7 +56,7 @@ _LAB_50f9c:
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	d2,-(sp)
@@ -98,7 +98,7 @@ _LAB_51024:
 	bne.w	_LAB_5107e
 	move.w	d2,d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	d2,d0
@@ -131,7 +131,7 @@ _LAB_51080:
 	blt.w	_LAB_51024
 	moveq	#0,d2
 _LAB_51088:
-	lea	_DAT_752bc(a4),a0
+	lea	_ResourceGroupOrder(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	andi.w	#$ff,d0
@@ -153,21 +153,21 @@ _LAB_51088:
 	addq.w	#1,d2
 	cmpi.w	#$30,d2
 	blt.w	_LAB_51088
-	move.w	_DAT_752ac(a4),-(sp)
-	move.w	_DAT_752ae(a4),-(sp)
+	move.w	_MemoryPurgeCount(a4),-(sp)
+	move.w	_GroupPurgeCount(a4),-(sp)
 	move.w	#$fffe,-(sp)
 	jsr	_ResourceSize
 	addq.w	#2,sp
-	sub.l	_DAT_752b2(a4),d0
+	sub.l	_ResourceMinFree(a4),d0
 	move.l	d0,-(sp)
 	move.w	#$30,-(sp)
-	move.w	_DAT_752b0(a4),-(sp)
+	move.w	_PeakResourceGroups(a4),-(sp)
 	pea	_LAB_51161(pc)
 	move.w	#$f,-(sp)
 	move.w	#$1f40,-(sp)
 	move.w	#$1f9c,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	move.l	_DAT_752b6(a4),d0
+	move.l	_ResourceMemEnd(a4),d0
 	sub.l	_ResourceTable(a4),d0
 	move.l	d0,-(sp)
 	move.l	d4,-(sp)

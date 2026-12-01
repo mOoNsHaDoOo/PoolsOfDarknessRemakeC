@@ -8,13 +8,13 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7350a;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
 extern volatile UWORD DAT_75b14;
 extern __far BYTE LAB_12e66[];
+extern volatile UBYTE MenuSelection;
 extern Player * volatile PartyList;
 extern volatile WORD RestMinutes;
 extern volatile UBYTE RestTimeField;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * RestTimeMenu   [$12cda, original module m12cda]
@@ -27,14 +27,14 @@ BYTE RestTimeMenu(void)
   BYTE cVar2;
   BYTE cVar3;
   
-  DAT_757b0 = 1;
+  MenuSelection = 1;
   cVar3 = '\0';
   cVar2 = 2;
   do {
     PrintRestTime((WORD)cVar2);
     MenuInitEntries(6);
     bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_7350a,1,0);
-    if (DAT_757c6 == '\0') goto L_12d54;
+    if (SpecialChoiceFlag == '\0') goto L_12d54;
     if (bVar1 - 0x82 < 7) {
                     /* WARNING: Switch is manually overridden */
       switch(bVar1 - 0x82) {

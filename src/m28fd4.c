@@ -6,8 +6,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_7325e;
-extern volatile BYTE DAT_75e26;
-extern volatile BYTE DAT_76ad4;
 extern __far BYTE LAB_29068[];
 extern __far BYTE LAB_2906a[];
 extern __far BYTE LAB_2911e[];
@@ -16,6 +14,8 @@ extern __far BYTE LAB_292a8[];
 extern __far BYTE LAB_292b2[];
 extern __far BYTE LAB_292b5[];
 extern __far BYTE LAB_292c0[];
+extern volatile BYTE RedrawCombatPanel;
+extern volatile BYTE TextRow;
 
 /*
  * PrintArmorClass   [$28fd4, original module m28fd4]
@@ -88,20 +88,20 @@ void ShowCombatantPanel(Player *p1)
   UBYTE bVar1;
   BYTE cVar2;
   
-  if (DAT_75e26 != '\0') {
-    DAT_75e26 = '\0';
+  if (RedrawCombatPanel != '\0') {
+    RedrawCombatPanel = '\0';
     ClearTextArea(0x17,1,0x26,0x15);
     PlayerMessage(p1,&LAB_292a6 /* " " */,1,0);
     PrintAt(0x17,3,10,0,(LONG)LAB_292a8 /* "Hitpoints" */);
     PrintHitPoints(p1,0x21,3,0,0);
     PrintAt(0x17,5,10,0,(LONG)LAB_292b2 /* "AC" */);
     PrintArmorClass(p1,0x1a,5);
-    DAT_76ad4 = 5;
+    TextRow = 5;
     if (p1->readied[0] != (Item *)0x0) {
       PrintItemName((WORD)((ULONG)p1 >> 0x10),(WORD)p1,p1->readied[0],0,0,0,0);
       PrintTextBox(0x17,7,0x26,9,10,0,1,p1->readied[0]->name);
     }
-    bVar1 = DAT_76ad4 + 1;
+    bVar1 = TextRow + 1;
     if (p1->active == 0) {
       PrintAt(0x17,bVar1 + 1,0xf,0,*(LONG *)(&DAT_7325e + (LONG)(WORD)(BYTE)p1->status * 4));
     }

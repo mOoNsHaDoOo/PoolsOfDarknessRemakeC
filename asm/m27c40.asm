@@ -37,15 +37,15 @@
 	xref	_ALV_7084c
 	xref	_DAT_73286
 	xref	_DAT_73287
-	xref	_DAT_73288
-	xref	_DAT_73289
+	xref	_MenuModifyEnabled
+	xref	_MenuTrainEnabled
 	xref	_DAT_7328a
-	xref	_DAT_7328b
-	xref	_DAT_7328c
-	xref	_DAT_7328d
+	xref	_MenuViewEnabled
+	xref	_MenuAddEnabled
+	xref	_MenuRemoveEnabled
 	xref	_DAT_7328e
-	xref	_DAT_7328f
-	xref	_DAT_73290
+	xref	_MenuSaveEnabled
+	xref	_MenuBeginEnabled
 	xref	_DAT_73291
 	xref	_DAT_73322
 	xref	_DAT_73326
@@ -55,13 +55,13 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_GameMode
-	xref	_DAT_75b40
+	xref	_LoadedPicId
 	xref	_DAT_75b42
-	xref	_DAT_75b43
+	xref	_PartyGone
 	xref	_DemoMode
-	xref	_DAT_76e8b
-	xref	_DAT_772d0
-	xref	_DAT_7743c
+	xref	_FreeTraining
+	xref	_GameJustLoaded
+	xref	_PrevGameMode
 	xref	_DAT_7792e
 
 	section	text,code
@@ -76,7 +76,7 @@ _LoadGameMenu:
 	movem.l	d2-d5/a2,-(sp)
 	move.b	9(a5),d5
 	move.w	#$a,_DAT_74a24(a4)
-	move.b	_GameMode(a4),_DAT_7743c(a4)
+	move.b	_GameMode(a4),_PrevGameMode(a4)
 	clr.b	_GameMode(a4)
 	move.b	#1,_DAT_7792e(a4)
 	moveq	#1,d2
@@ -102,12 +102,12 @@ _LAB_27c92:
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_701c2(a4)                     ; far call -> _ShowPartyList
 	move.b	#1,_DAT_73287(a4)
-	move.b	#1,_DAT_73288(a4)
+	move.b	#1,_MenuModifyEnabled(a4)
 	movea.l	_GameVars(a4),a0
 	tst.b	48(a0)
 	addq.w	#4,sp
 	bhi.w	_LAB_27cc0
-	tst.b	_DAT_76e8b(a4)
+	tst.b	_FreeTraining(a4)
 	beq.w	_LAB_27cc4
 _LAB_27cc0:
 	moveq	#1,d0
@@ -115,10 +115,10 @@ _LAB_27cc0:
 _LAB_27cc4:
 	moveq	#0,d0
 _LAB_27cc6:
-	move.b	d0,_DAT_73289(a4)
-	move.b	_DAT_73289(a4),_DAT_7328a(a4)
-	move.b	#1,_DAT_7328b(a4)
-	move.b	#1,_DAT_7328c(a4)
+	move.b	d0,_MenuTrainEnabled(a4)
+	move.b	_MenuTrainEnabled(a4),_DAT_7328a(a4)
+	move.b	#1,_MenuViewEnabled(a4)
+	move.b	#1,_MenuAddEnabled(a4)
 	moveq	#0,d3
 	movea.l	_PartyList(a4),a2
 	bra.w	_LAB_27cf2
@@ -134,24 +134,24 @@ _LAB_27cf2:
 	bne.w	_LAB_27ce4
 	cmpi.w	#5,d3
 	ble.w	_LAB_27d00
-	clr.b	_DAT_7328c(a4)
+	clr.b	_MenuAddEnabled(a4)
 _LAB_27d00:
-	move.b	#1,_DAT_7328d(a4)
+	move.b	#1,_MenuRemoveEnabled(a4)
 	move.b	#1,_DAT_7328e(a4)
-	move.b	#1,_DAT_7328f(a4)
-	move.b	#1,_DAT_73290(a4)
+	move.b	#1,_MenuSaveEnabled(a4)
+	move.b	#1,_MenuBeginEnabled(a4)
 	bra.w	_LAB_27d48
 _LAB_27d1a:
 	move.b	#1,_DAT_73287(a4)
-	clr.b	_DAT_73288(a4)
-	clr.b	_DAT_73289(a4)
+	clr.b	_MenuModifyEnabled(a4)
+	clr.b	_MenuTrainEnabled(a4)
 	clr.b	_DAT_7328a(a4)
-	clr.b	_DAT_7328b(a4)
-	move.b	#1,_DAT_7328c(a4)
-	clr.b	_DAT_7328d(a4)
+	clr.b	_MenuViewEnabled(a4)
+	move.b	#1,_MenuAddEnabled(a4)
+	clr.b	_MenuRemoveEnabled(a4)
 	move.b	#1,_DAT_7328e(a4)
-	clr.b	_DAT_7328f(a4)
-	clr.b	_DAT_73290(a4)
+	clr.b	_MenuSaveEnabled(a4)
+	clr.b	_MenuBeginEnabled(a4)
 _LAB_27d48:
 	jsr	_PartyMenuGadgets
 	move.w	d0,d2
@@ -182,7 +182,7 @@ _LAB_27d82:
 _LAB_27d8c:
 	bra.w	_LAB_280a2
 _LAB_27d90:
-	tst.b	_DAT_73288(a4)
+	tst.b	_MenuModifyEnabled(a4)
 	beq.w	_LAB_27da8
 	jsr	_ALV_70528(a4)                     ; far call -> _ModifyCharacter
 	clr.b	_DAT_75b42(a4)
@@ -192,7 +192,7 @@ _LAB_27d90:
 _LAB_27da8:
 	bra.w	_LAB_280a2
 _LAB_27dac:
-	tst.b	_DAT_73289(a4)
+	tst.b	_MenuTrainEnabled(a4)
 	beq.w	_LAB_27dc4
 	jsr	_ALV_707f8(a4)                     ; far call -> _TrainCharacter
 	clr.b	_DAT_75b42(a4)
@@ -270,7 +270,7 @@ _LAB_27e7a:
 _LAB_27e88:
 	bra.w	_LAB_280a2
 _LAB_27e8c:
-	tst.b	_DAT_7328b(a4)
+	tst.b	_MenuViewEnabled(a4)
 	beq.w	_LAB_27e9c
 	pea	-1(a5)
 	jsr	_ALV_703d8(a4)                     ; far call -> _CharacterViewMenu
@@ -278,14 +278,14 @@ _LAB_27e8c:
 _LAB_27e9c:
 	bra.w	_LAB_280a2
 _LAB_27ea0:
-	tst.b	_DAT_7328c(a4)
+	tst.b	_MenuAddEnabled(a4)
 	beq.w	_LAB_27eae
 	jsr	_AddCharacterMenu
 	clr.b	_DAT_75b42(a4)
 _LAB_27eae:
 	bra.w	_LAB_280a2
 _LAB_27eb2:
-	tst.b	_DAT_7328d(a4)
+	tst.b	_MenuRemoveEnabled(a4)
 	beq.w	_LAB_27f0a
 	tst.l	_CurrentPlayer(a4)
 	beq.w	_LAB_27f0a
@@ -312,7 +312,7 @@ _LAB_27ef0:
 	jsr	_ResetGameState
 	bra.w	_LAB_27f06
 _LAB_27f00:
-	move.b	#1,_DAT_75b43(a4)
+	move.b	#1,_PartyGone(a4)
 _LAB_27f06:
 	clr.b	_DAT_75b42(a4)
 _LAB_27f0a:
@@ -346,14 +346,14 @@ _LAB_27f4c:
 	tst.l	_CurrentPlayer(a4)
 	bne.w	_LAB_27f64
 	jsr	_ResetGameState
-	move.b	_GameMode(a4),_DAT_7743c(a4)
+	move.b	_GameMode(a4),_PrevGameMode(a4)
 	clr.b	_GameMode(a4)
 _LAB_27f64:
 	bra.w	_LAB_27f7e
 _LAB_27f66:
 	move.w	#1,-(sp)
 	jsr	_ALV_703ae(a4)                     ; far call -> _SetLoadGameRequested
-	move.b	#1,_DAT_75b43(a4)
+	move.b	#1,_PartyGone(a4)
 	addq.w	#2,sp
 _LAB_27f76:
 	movem.l	(sp)+,d2-d5/a2
@@ -362,7 +362,7 @@ _LAB_27f76:
 _LAB_27f7e:
 	bra.w	_LAB_280a2
 _LAB_27f82:
-	tst.b	_DAT_7328f(a4)
+	tst.b	_MenuSaveEnabled(a4)
 	beq.w	_LAB_27f92
 	tst.l	_PartyList(a4)
 	beq.w	_LAB_27f92
@@ -370,21 +370,21 @@ _LAB_27f82:
 _LAB_27f92:
 	bra.w	_LAB_280a2
 _LAB_27f96:
-	tst.b	_DAT_73290(a4)
+	tst.b	_MenuBeginEnabled(a4)
 	beq.w	_LAB_28034
 	tst.l	_PartyList(a4)
 	bne.w	_LAB_27fac
 	tst.b	_DemoMode(a4)
 	beq.w	_LAB_28034
 _LAB_27fac:
-	move.b	_DAT_7743c(a4),_GameMode(a4)
+	move.b	_PrevGameMode(a4),_GameMode(a4)
 	tst.b	_GameMode(a4)
 	bne.w	_LAB_27fbe
 	move.b	#4,_GameMode(a4)
 _LAB_27fbe:
-	tst.b	_DAT_772d0(a4)
+	tst.b	_GameJustLoaded(a4)
 	bne.w	_LAB_27ff6
-	cmpi.b	#9,_DAT_75b40(a4)
+	cmpi.b	#9,_LoadedPicId(a4)
 	beq.w	_LAB_27ff6
 	cmpi.b	#3,_GameMode(a4)
 	bne.w	_LAB_27fe6

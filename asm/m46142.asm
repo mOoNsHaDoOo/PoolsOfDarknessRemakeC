@@ -66,7 +66,7 @@
 	xref	_DAT_732aa
 	xref	_DAT_732ae
 	xref	_DAT_74ffc
-	xref	_DAT_757a2
+	xref	_LoopCounter
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_SpellTargets
@@ -77,12 +77,12 @@
 	xref	_DAT_75e25
 	xref	_Combatants
 	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_TargetY
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
-	xref	_DAT_76d44
-	xref	_DAT_77942
-	xref	_DAT_779be
+	xref	_AreaSpell
+	xref	_AreaCount
+	xref	_CombatIconPic
+	xref	_SpellFromItem
 	xref	_DAT_779e8
 
 	section	text,code
@@ -106,7 +106,7 @@ _CastSpell:
 	lea	_SpellTable(a4),a0
 	tst.b	7(a0,d0.l)
 	bne.w	_LAB_4621a
-	tst.b	_DAT_779be(a4)
+	tst.b	_SpellFromItem(a4)
 	bne.w	_LAB_461d0
 	moveq	#0,d0
 	move.b	d2,d0
@@ -164,7 +164,7 @@ _LAB_46214:
 _LAB_4621a:
 	tst.b	41(sp)
 	beq.w	_LAB_4623a
-	tst.b	_DAT_779be(a4)
+	tst.b	_SpellFromItem(a4)
 	bne.w	_LAB_4623a
 	moveq	#0,d0
 	move.b	d2,d0
@@ -223,7 +223,7 @@ _LAB_462b4:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -300,7 +300,7 @@ _LAB_46366:
 	moveq	#0,d0
 	move.b	d7,d0
 	move.w	d0,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -399,7 +399,7 @@ _LAB_46432:
 _LAB_46474:
 	move.l	a2,-(sp)
 	jsr	_ALV_7013e(a4)                     ; far call -> _RemoveInvisibility
-	tst.b	_DAT_779be(a4)
+	tst.b	_SpellFromItem(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_46494
 	tst.b	d2
@@ -419,7 +419,7 @@ _LAB_46494:
 	movea.l	0(a0,d0.l),a0
 	jsr	(a0)
 	clr.b	_CastingSpell(a4)
-	clr.b	_DAT_76c53(a4)
+	clr.b	_AreaSpell(a4)
 	bra.w	_LAB_464fc
 _LAB_464b4:
 	cmpi.b	#5,_GameMode(a4)
@@ -438,7 +438,7 @@ _LAB_464c0:
 _LAB_464d8:
 	move.l	_DAT_732ae(a4),-(sp)
 	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
-	tst.b	_DAT_779be(a4)
+	tst.b	_SpellFromItem(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_464fa
 	tst.b	d2
@@ -657,10 +657,10 @@ _LAB_467da:
 	bls.w	_LAB_46856
 	cmpi.b	#1,d3
 	bls.w	_LAB_4683c
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_4682a
 _LAB_46810:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	lea	-110(a5),a0
 	move.b	-1(a0,d0.w),d0
@@ -668,9 +668,9 @@ _LAB_46810:
 	bne.w	_LAB_46826
 	moveq	#1,d5
 _LAB_46826:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_4682a:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	d3,d1
@@ -784,25 +784,25 @@ _LAB_4696a:
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_7048c(a4)                     ; far call -> _FindInArea
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_469c0
 _LAB_4699e:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	ext.l	d0
 	asl.l	#2,d0
 	lea	_DAT_76c50(a4),a0
-	move.b	_DAT_757a2(a4),d1
+	move.b	_LoopCounter(a4),d1
 	ext.w	d1
 	lea	-110(a5),a1
 	move.b	0(a0,d0.l),-1(a1,d1.w)
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_469c0:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
-	move.b	_DAT_76d44(a4),d1
+	move.b	_AreaCount(a4),d1
 	cmp.w	d1,d0
 	ble.w	_LAB_4699e
 _LAB_469d0:
@@ -972,7 +972,7 @@ _LAB_46df2:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	-4(a5),-(sp)
@@ -981,7 +981,7 @@ _LAB_46df2:
 	move.b	d2,d0
 	addi.w	#$25,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	clr.w	-(sp)
 	cmpi.b	#$43,(a2)
 	bne.w	_LAB_46e3e
@@ -1007,7 +1007,7 @@ _LAB_46e52:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	d3,d0
@@ -1023,7 +1023,7 @@ _LAB_46e52:
 	move.b	d2,d0
 	addi.w	#$25,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	d3,d0
@@ -1037,7 +1037,7 @@ _LAB_46eba:
 	move.b	d2,d0
 	addi.w	#$25,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	d3,d0

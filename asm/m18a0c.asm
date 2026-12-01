@@ -11,7 +11,7 @@
 	xref	_CanAttack
 	xref	_TurnUndead
 	xref	_ALV_705a0
-	xref	_DAT_75e21
+	xref	_CombatRound
 
 	section	text,code
 
@@ -26,7 +26,7 @@ _HalfRound:
 	movem.l	d2-d3,-(sp)
 	move.b	13(sp),d2
 	moveq	#0,d0
-	move.b	_DAT_75e21(a4),d0
+	move.b	_CombatRound(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_705a0(a4)                     ; far call -> _IsOdd
 	tst.b	d0

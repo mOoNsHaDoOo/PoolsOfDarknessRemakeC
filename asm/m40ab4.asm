@@ -13,7 +13,7 @@
 	xref	_SpellTargets
 	xref	_CastingSpell
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 	xref	_DAT_77b7a
 	xref	_DAT_77b7b
 
@@ -31,7 +31,7 @@ _LAB_40afc:
 _SpellSleep:
 	link.w	a5,#$fffc
 	movem.l	d2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	move.w	#4,-(sp)
 	move.w	#4,-(sp)
 	jsr	_ALV_70126(a4)                     ; far call -> _RollDice

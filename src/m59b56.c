@@ -5,30 +5,30 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_73f62;
+extern volatile LONG BlankPointerData;
 extern volatile UBYTE DAT_75744;
 extern volatile UBYTE DAT_75745;
 extern UBYTE * volatile DAT_75746;
-extern volatile WORD DAT_75772;
-extern volatile WORD DAT_75774;
-extern volatile LONG DAT_75776;
-extern volatile LONG DAT_7577a;
-extern volatile BYTE DAT_7577f;
-extern volatile BYTE DAT_75780;
-extern volatile BYTE DAT_75781;
-extern volatile BYTE DAT_75782;
-extern volatile UBYTE DAT_75783;
-extern volatile UBYTE DAT_75784;
-extern volatile BYTE DAT_75785;
-extern volatile UWORD DAT_75786;
-extern volatile UWORD DAT_75788;
-extern volatile UWORD DAT_7578e;
-extern volatile UWORD DAT_75790;
-extern volatile UWORD DAT_7579e;
-extern volatile UWORD DAT_757a0;
-extern volatile LONG DAT_77f36;
-extern volatile LONG DAT_77f3e;
-extern volatile WORD DAT_77f8e;
+extern volatile BYTE InputOpen;
+extern volatile BYTE LastClickRight;
+extern volatile BYTE LeftButtonUp;
+extern volatile UBYTE LeftClickTaken;
+extern volatile BYTE LeftReleaseTaken;
+extern volatile UWORD LeftReleaseX;
+extern volatile UWORD LeftReleaseY;
+extern volatile UWORD MouseX;
+extern volatile UWORD MouseY;
+extern volatile LONG PointerImage;
+extern volatile WORD PointerShowCount;
+extern volatile WORD PointerXOffset;
+extern volatile WORD PointerYOffset;
+extern volatile BYTE RightButtonUp;
+extern volatile UBYTE RightClickTaken;
+extern volatile BYTE RightReleaseTaken;
+extern volatile UWORD RightReleaseX;
+extern volatile UWORD RightReleaseY;
+extern volatile LONG ScreenWindow0;
+extern volatile LONG ScreenWindow1;
 
 /*
  * StartInput   [$59b56, original module m59b56]
@@ -37,7 +37,7 @@ extern volatile WORD DAT_77f8e;
 void StartInput(void)
 
 {
-  if (DAT_73f62 == '\0') {
+  if (InputOpen == '\0') {
     OpenInput();
   }
   return;
@@ -50,10 +50,10 @@ void StartInput(void)
 void HidePointer(void)
 
 {
-  DAT_77f8e = DAT_77f8e + -1;
-  if (DAT_77f8e == 0) {
-    SetPointer(DAT_77f36,DAT_75776,1,1,0,0);
-    SetPointer(DAT_77f3e,DAT_75776,1,1,0,0);
+  PointerShowCount = PointerShowCount + -1;
+  if (PointerShowCount == 0) {
+    SetPointer(ScreenWindow0,BlankPointerData,1,1,0,0);
+    SetPointer(ScreenWindow1,BlankPointerData,1,1,0,0);
   }
   return;
 }
@@ -75,10 +75,10 @@ void FUN_59c0a(void)
 void ShowPointer(void)
 
 {
-  DAT_77f8e++;
-  if (DAT_77f8e == 1) {
-    SetPointer(DAT_77f36,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
-    SetPointer(DAT_77f3e,DAT_7577a,0x10,0x10,(LONG)DAT_75774,(LONG)DAT_75772);
+  PointerShowCount++;
+  if (PointerShowCount == 1) {
+    SetPointer(ScreenWindow0,PointerImage,0x10,0x10,(LONG)PointerXOffset,(LONG)PointerYOffset);
+    SetPointer(ScreenWindow1,PointerImage,0x10,0x10,(LONG)PointerXOffset,(LONG)PointerYOffset);
   }
   return;
 }
@@ -89,8 +89,8 @@ void ShowPointer(void)
 void ClearMouseClicks(void)
 
 {
-  DAT_75783 = 1;
-  DAT_75784 = 1;
+  RightClickTaken = 1;
+  LeftClickTaken = 1;
   return;
 }
 
@@ -104,20 +104,20 @@ BYTE GetMouseRelease(UBYTE *p1,UBYTE *p2)
   BYTE cVar1;
   
   InputPollNop();
-  if ((DAT_75785 == '\0') && (DAT_75780 == '\0')) {
-    *(UWORD *)p1 = DAT_7578e;
-    *(UWORD *)p2 = DAT_75790;
-    DAT_75780 = 1;
+  if ((LastClickRight == '\0') && (LeftReleaseTaken == '\0')) {
+    *(UWORD *)p1 = LeftReleaseX;
+    *(UWORD *)p2 = LeftReleaseY;
+    LeftReleaseTaken = 1;
     cVar1 = 1;
   }
-  else if ((DAT_75785 == '\0') || (DAT_7577f != '\0')) {
+  else if ((LastClickRight == '\0') || (RightReleaseTaken != '\0')) {
     GetMousePos(p1,p2);
     cVar1 = '\0';
   }
   else {
-    *(UWORD *)p1 = DAT_75786;
-    *(UWORD *)p2 = DAT_75788;
-    DAT_7577f = 1;
+    *(UWORD *)p1 = RightReleaseX;
+    *(UWORD *)p2 = RightReleaseY;
+    RightReleaseTaken = 1;
     cVar1 = 1;
   }
   return cVar1;
@@ -131,8 +131,8 @@ void GetMousePos(UBYTE *p1,UBYTE *p2)
 
 {
   InputPollNop();
-  *(UWORD *)p2 = DAT_7579e;
-  *(UWORD *)p1 = DAT_757a0;
+  *(UWORD *)p2 = MouseY;
+  *(UWORD *)p1 = MouseX;
   return;
 }
 
@@ -144,7 +144,7 @@ WORD MouseButtonHeld(void)
 {
   BYTE cVar1;
   
-  if ((DAT_75782 == '\0') || (DAT_75781 == '\0')) {
+  if ((LeftButtonUp == '\0') || (RightButtonUp == '\0')) {
     cVar1 = 1;
   }
   else {

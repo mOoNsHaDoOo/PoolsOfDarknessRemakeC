@@ -8,26 +8,21 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_7347a;
-extern Player * volatile DAT_74e14;
 extern UBYTE DAT_75b2b;
-extern volatile UBYTE DAT_75b41;
-extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2e;
-extern UBYTE DAT_76f96;
 extern volatile BYTE DAT_772b6;
-extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
-extern volatile BYTE DAT_7743c;
-extern volatile UBYTE DAT_7759f;
-extern volatile UBYTE DAT_77a0a;
+extern volatile UBYTE EclArea;
+extern volatile UBYTE EclCompareFlags;
 extern volatile WORD EclEntryAfterStep;
 extern volatile WORD EclEntryStart;
 extern volatile WORD EclEntryStep;
 extern volatile BYTE EclNewProgram;
 extern volatile UBYTE EclOpcode;
 extern volatile WORD EclPC;
+extern UBYTE EclStringBuffer;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_301e2[];
@@ -37,7 +32,12 @@ extern __far UBYTE LAB_30608;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
+extern volatile BYTE PrevGameMode;
+extern Player * volatile SavedCurrentPlayer;
+extern volatile UBYTE SavedPicIndex;
 extern volatile BYTE SquareFlagsHere;
+extern volatile UBYTE TextColumn;
+extern volatile UBYTE TextRow;
 
 /*
  * EclDispatch   [$2fdfa, original module m2fdfa]
@@ -234,28 +234,28 @@ void EnterArea(void)
   do {
     UnloadPicFile();
     strcpy((LONG)&DAT_75b2b,(LONG)LAB_301e2);
-    DAT_75b41 = 0xff;
+    SavedPicIndex = 0xff;
     EclNewProgram = '\0';
     SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
     GameVars->left_area = 0;
-    DAT_74e14 = CurrentPlayer;
+    SavedCurrentPlayer = CurrentPlayer;
     RunEcl(EclEntryStart);
     if (EclNewProgram == '\0') {
-      GameVars->unk_016 = DAT_77a0a;
+      GameVars->unk_016 = EclArea;
     }
     if (EclNewProgram == '\0') {
-      if (((DAT_7743c != 4) || (GameMode == 4)) || (GameMode == 4)) {
+      if (((PrevGameMode != 4) || (GameMode == GM_EXPLORE)) || (GameMode == GM_EXPLORE)) {
         RedrawView();
       }
       EclNewProgram = '\0';
       RunEcl(EclEntryStep);
       if ((EclNewProgram == '\0') && (RunEcl(EclEntryAfterStep), EclNewProgram == '\0')) {
-        CurrentPlayer = DAT_74e14;
-        ShowPartyList(DAT_74e14);
+        CurrentPlayer = SavedCurrentPlayer;
+        ShowPartyList(SavedCurrentPlayer);
       }
     }
   } while (EclNewProgram != '\0');
-  DAT_7743c = GameMode;
+  PrevGameMode = GameMode;
   return;
 }
 
@@ -285,13 +285,13 @@ void EclPartySurprise(void)
   BYTE cVar1;
   
   EclPC++;
-  ClearMem((LONG)&DAT_772c0,4);
+  ClearMem((LONG)&EclCompareFlags,4);
   cVar1 = AskYesNo(DAT_7347a);
   if (cVar1 == '\0') {
     DAT_772c1 = 1;
   }
   else {
-    DAT_772c0 = 1;
+    EclCompareFlags = 1;
   }
   ClearStatusLine();
   return;
@@ -312,7 +312,7 @@ void EclLoadPieces(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   EclReadOperands(2);
-  strcpy((LONG)auStack_2d,(LONG)&DAT_76f96);
+  strcpy((LONG)auStack_2d,(LONG)&EclStringBuffer);
   p1 = MakeWord((UWORD)DAT_76eed,(UWORD)DAT_76f2e);
   bVar1 = false;
   bVar3 = 0;
@@ -352,8 +352,8 @@ void EclJournalEntry(void)
   
   EclReadOperands(1);
   p1 = EclEvalOperand(1);
-  DAT_76ad4 = 0x11;
-  DAT_7759f = 1;
+  TextRow = 0x11;
+  TextColumn = 1;
   lVar1 = ByteToText(p1);
   lVar1 = FormatText((LONG)LAB_305e2 /* "This is recorded as journal entry %s." */,(LONG)lVar1);
   strcpy((LONG)auStack_2d,lVar1);

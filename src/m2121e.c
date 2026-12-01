@@ -9,16 +9,13 @@ extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_734e2;
-extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_76ad4;
-extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_772c2;
 extern volatile UBYTE DAT_772c3;
 extern volatile UBYTE DAT_772c4;
 extern volatile UBYTE DAT_772c5;
 extern volatile UBYTE DAT_7743b;
-extern volatile UBYTE DAT_7759f;
+extern volatile UBYTE EclCompareFlags;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_21962[];
@@ -27,7 +24,10 @@ extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
+extern volatile BYTE SpecialChoiceFlag;
 extern volatile BYTE SquareFlagsHere;
+extern volatile UBYTE TextColumn;
+extern volatile UBYTE TextRow;
 extern volatile BYTE WallAhead;
 
 /*
@@ -48,8 +48,8 @@ BYTE EclHorizontalChoice(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
     MenuInitEntries((*(UBYTE *)((UBYTE *)frame_ + 2)) - 1);
     do {
       bVar2 = ChooseMenu((LONG)p1,p2,1,(WORD)(BYTE)p4);
-      if ((DAT_757c6 != '\0') && (bVar2 != 0x1b)) {
-        if ((GameMode != 3) && (GameVars->unk_022 == 1)) {
+      if ((SpecialChoiceFlag != '\0') && (bVar2 != 0x1b)) {
+        if ((GameMode != GM_OVERLAND) && (GameVars->dungeon_area == 1)) {
           PrintPartyRow(CurrentPlayer,0);
           CyclePartyMember((UWORD)bVar2);
           PrintPartyRow(CurrentPlayer,1);
@@ -57,7 +57,7 @@ BYTE EclHorizontalChoice(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4)
         bVar2 = 0xff;
       }
     } while (((*(UBYTE *)((UBYTE *)frame_ + 2)) <= bVar2) &&
-            (((bVar2 != 0x1b || (DAT_757c6 == '\0')) || ((BYTE)p3 == '\0'))));
+            (((bVar2 != 0x1b || (SpecialChoiceFlag == '\0')) || ((BYTE)p3 == '\0'))));
     if (bVar2 == 0x1b) {
       bVar2 = 0;
     }
@@ -99,10 +99,10 @@ void SetStringCompareFlags(UBYTE *p1,UBYTE *p2)
   WORD sVar1;
   BYTE cVar2;
   
-  SetMem(&DAT_772c0,6,0);
+  SetMem(&EclCompareFlags,6,0);
   sVar1 = CompareStrings(p1,p2);
   if (sVar1 == 0) {
-    DAT_772c0 = 1;
+    EclCompareFlags = 1;
   }
   sVar1 = CompareStrings(p1,p2);
   if (sVar1 != 0) {
@@ -134,9 +134,9 @@ void SetStringCompareFlags(UBYTE *p1,UBYTE *p2)
 void SetCompareFlags(WORD p1,WORD p2)
 
 {
-  SetMem(&DAT_772c0,6,0);
+  SetMem(&EclCompareFlags,6,0);
   if (p1 == p2) {
-    DAT_772c0 = 1;
+    EclCompareFlags = 1;
   }
   else {
     DAT_772c1 = 1;
@@ -252,12 +252,12 @@ void ShowDamage(WORD p1,Player *p2)
                          " points of Damage.");
       strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),p2_00);
     }
-    bVar1 = 0x16 < DAT_76ad4;
+    bVar1 = 0x16 < TextRow;
     if (bVar1) {
-      DAT_76ad4 = 0x11;
+      TextRow = 0x11;
       ShowMessageAndWait(0xf,0,DAT_731ba);
     }
-    DAT_7759f = 0x26;
+    TextColumn = 0x26;
     PrintTextBox(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
     UpdateDyingStatus(p2,p1);
     ClearTextArea(0x11,1,0x26,0xf);

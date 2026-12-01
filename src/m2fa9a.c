@@ -6,16 +6,16 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern Player * volatile DAT_74e14;
-extern volatile BYTE DAT_74e18;
-extern volatile BYTE DAT_75b40;
 extern volatile UBYTE DAT_7695a;
-extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile BYTE DAT_77a00;
+extern volatile UBYTE EclCompareFlags;
 extern volatile UWORD EclPC;
+extern volatile BYTE EclPlayerChanged;
 extern volatile GameVars * GameVars;
+extern volatile BYTE LoadedPicId;
 extern Player * volatile PartyList;
+extern Player * volatile SavedCurrentPlayer;
 
 /*
  * EclProgram   [$2fa9a, original module m2fa9a]
@@ -30,9 +30,9 @@ void EclProgram(void)
   
   uVar1 = DAT_7695a;
   DAT_7695a = 0;
-  if (DAT_74e18 != '\0') {
-    CurrentPlayer = DAT_74e14;
-    DAT_74e18 = '\0';
+  if (EclPlayerChanged != '\0') {
+    CurrentPlayer = SavedCurrentPlayer;
+    EclPlayerChanged = '\0';
   }
   EclReadOperands(1);
   uVar3 = EclEvalOperand(1);
@@ -40,8 +40,8 @@ void EclProgram(void)
   uVar3 = uVar3 & 0xff;
   if (uVar3 == 0) {
     LoadGameMenu(0);
-    if ((((DAT_75b40 != '\t') && (GameVars->unk_022 == 0)) && (GameVars->unk_024 == 1)) &&
-       (DAT_77a00 == '\0')) {
+    if ((((LoadedPicId != '\t') && (GameVars->dungeon_area == 0)) && (GameVars->full_frame == 1))
+       && (DAT_77a00 == '\0')) {
       RedrawScreen();
       DrawOverlandParty();
     }
@@ -54,7 +54,7 @@ void EclProgram(void)
   }
   else {
     EclPC = uVar2;
-    if ((uVar3 == 9) && (EclCampMenu(), EclPC = uVar2, GameVars->unk_024 == 1)) {
+    if ((uVar3 == 9) && (EclCampMenu(), EclPC = uVar2, GameVars->full_frame == 1)) {
       EclExit();
     }
   }
@@ -73,7 +73,7 @@ void EclFindSpecial(void)
   BYTE cVar2;
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
-  SetMem(&DAT_772c0,6,0);
+  SetMem(&EclCompareFlags,6,0);
   EclReadOperands(1);
   uVar1 = EclEvalOperand(1);
   cVar2 = FindEffect(CurrentPlayer,uVar1 & 0xff,auStack_8);
@@ -81,7 +81,7 @@ void EclFindSpecial(void)
     DAT_772c1 = 1;
   }
   else {
-    DAT_772c0 = 1;
+    EclCompareFlags = 1;
   }
   return;
 }

@@ -8,7 +8,6 @@
 extern volatile UBYTE CombatantPos;
 extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_75e25;
-extern volatile UBYTE DAT_75e26;
 extern volatile UBYTE DAT_7629e;
 extern UBYTE DAT_76ad5;
 extern volatile UBYTE DirDX;
@@ -16,6 +15,7 @@ extern volatile UBYTE DirDY;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_189f0[];
 extern __far BYTE LAB_189f9[];
+extern volatile UBYTE RedrawCombatPanel;
 
 /*
  * GuardAttacks   [$18334, original module m18334]
@@ -125,7 +125,7 @@ void CombatAttacks(Player *p1,WORD p2)
     }
     for (uVar3 = 1; (UBYTE)uVar3 <= bVar4; uVar3 = (UWORD)(UBYTE)((UBYTE)uVar3 + 1)) {
       if ((((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar3] != 0) && (p1->active != 0)) {
-        DAT_75e26 = 1;
+        RedrawCombatPanel = 1;
         DAT_75e25 = 1;
         bVar2 = false;
         p1_00 = (Player *)(&Combatants)[((UBYTE *)((UBYTE *)frame_ + 7))[(WORD)uVar3]];
@@ -166,7 +166,7 @@ void CombatAttacks(Player *p1,WORD p2)
               bVar2 = true;
               p1_00->turn->target = pPVar1;
               if (p1->active != 0) {
-                DAT_75e26 = 1;
+                RedrawCombatPanel = 1;
                 ShowCombatantPanel(p1);
               }
             }

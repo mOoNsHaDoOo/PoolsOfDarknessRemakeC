@@ -12,14 +12,14 @@ extern UBYTE * volatile DAT_732b6;
 extern UBYTE * volatile DAT_732ba;
 extern UBYTE * volatile DAT_732d2;
 extern volatile LONG DAT_734e6;
-extern UBYTE * volatile DAT_757c2;
-extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_77a3c;
 extern __far BYTE LAB_3c0ba[];
 extern __far BYTE LAB_3c0be[];
 extern __far BYTE LAB_3c0c4[];
 extern __far BYTE LAB_3c0cb[];
 extern volatile ULONG PooledMoney;
+extern volatile BYTE SpecialChoiceFlag;
+extern UBYTE * volatile TextListPool;
 
 /*
  * TakeMoney   [$3be9a, original module m3be9a]
@@ -45,12 +45,12 @@ void TakeMoney(void)
     for (cVar4 = '\0'; cVar4 < 3; cVar4++) {
       if (0 < (LONG)(&PooledMoney)[(WORD)cVar4]) {
         if ((*(Player * *)((UBYTE *)frame_ + 64)) == (Player *)0x0) {
-          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,DAT_757c2);
+          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,TextListPool);
           *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1e) = 0;
         }
         else {
           (*(Player * *)((UBYTE *)frame_ + 60)) = (*(Player * *)((UBYTE *)frame_ + 64));
-          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,DAT_757c2);
+          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 64)),0x2e,TextListPool);
           *(Player **)((LONG)(*(Player * *)((UBYTE *)frame_ + 64))->readied + 0x1e) = (*(Player * *)((UBYTE *)frame_ + 60));
         }
         FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_3c0ba /* "%ld" */,(WORD)((ULONG)(&PooledMoney)[(WORD)cVar4] >> 0x10),
@@ -69,7 +69,7 @@ void TakeMoney(void)
                      (UBYTE *)(*(Player * *)((UBYTE *)frame_ + 64)),1,0,&(*(UBYTE *)((UBYTE *)frame_ + 3)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 54)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 60))
                     );
     if ((((*(Player * *)((UBYTE *)frame_ + 60)) == (Player *)0x0) || (cVar4 == 1)) ||
-       ((DAT_757c6 != '\0' && (cVar4 == 0x1b)))) {
+       ((SpecialChoiceFlag != '\0' && (cVar4 == 0x1b)))) {
       bVar1 = true;
     }
     else {

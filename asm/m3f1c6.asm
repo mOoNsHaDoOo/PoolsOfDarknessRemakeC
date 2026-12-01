@@ -25,7 +25,7 @@
 	xref	_DAT_74ff2
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_757b0
+	xref	_MenuSelection
 	xref	_TreasureItems
 
 	section	text,code
@@ -179,7 +179,7 @@ _LAB_3f308:
 	bra.w	_LAB_3f1d6
 _LAB_3f320:
 	movea.l	_TreasureItems(a4),a3
-	clr.b	_DAT_757b0(a4)
+	clr.b	_MenuSelection(a4)
 	move.w	#1,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	move.l	d5,-(sp)

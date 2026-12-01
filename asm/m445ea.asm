@@ -21,7 +21,7 @@
 	xref	_ALV_70a20
 	xref	_SpellNames
 	xref	_GameMode
-	xref	_DAT_76ae0
+	xref	_ItemPool
 
 	section	text,code
 
@@ -105,7 +105,7 @@ _LAB_4467c:
 _LAB_446d2:
 	move.l	a2,d0
 	beq.w	_LAB_446e8
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	move.l	a2,-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree

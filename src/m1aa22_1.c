@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AimCycleStep;
+extern volatile UWORD AimKey;
+extern volatile UBYTE AimRange;
+extern Player * volatile AimTarget;
 extern volatile UBYTE CheatCode;
 extern volatile LONG Combatants;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_75e26;
 extern volatile UBYTE DAT_762a1;
 extern volatile UWORD DAT_76d4c;
-extern Player * volatile DAT_76e4a;
-extern volatile UBYTE DAT_76e4e;
-extern volatile BYTE DAT_76e4f;
-extern volatile UWORD DAT_76e50;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_1b452[];
+extern volatile UBYTE MenuSelection;
 extern Player * volatile PartyList;
+extern volatile UBYTE RedrawCombatPanel;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * AimCursor   [$1ad2a, original module m1aa22_1]
@@ -36,107 +36,107 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
   BYTE cVar6;
 
   
-  DAT_757b0 = 1;
+  MenuSelection = 1;
   DAT_76d4c = 0;
   CopyMissileFrame(0x1e,0,0,0);
   SetMem(p7,10,0);
   *(UBYTE *)p6 = 0;
-  DAT_76e4e = (UBYTE)p2;
+  AimRange = (UBYTE)p2;
   if ((UBYTE)p2 == 0xff) {
     if (p1->readied[0] == (Item *)0x0) {
-      DAT_76e4e = 1;
+      AimRange = 1;
     }
     else {
-      DAT_76e4e = ItemTypes[p1->readied[0]->type].range;
+      AimRange = ItemTypes[p1->readied[0]->type].range;
     }
   }
-  if ((DAT_76e4e == 0) || (DAT_76e4e == 0xff)) {
-    DAT_76e4e = 1;
+  if ((AimRange == 0) || (AimRange == 0xff)) {
+    AimRange = 1;
   }
   cVar3 = CombatantY(p1);
   iVar2 = (WORD)cVar3;
   cVar3 = CombatantX(p1);
   RedrawCombatCell((WORD)cVar3,iVar2);
   BuildAimTargetList(p1);
-  cVar3 = CombatantX(DAT_76e4a);
-  cVar4 = CombatantY(DAT_76e4a);
+  cVar3 = CombatantX(AimTarget);
+  cVar4 = CombatantY(AimTarget);
   (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
-  DAT_76e4f = '\0';
+  AimCycleStep = '\0';
   bVar1 = false;
   while (!bVar1) {
-    bVar5 = AimMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+    bVar5 = AimMenu(p1,AimTarget,(UWORD)AimRange,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
                     (WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)cVar3,(WORD)cVar4);
-    DAT_76e50 = (UWORD)bVar5;
-    if ((DAT_757c6 != '\0') && (DAT_76e50 == 0x1b)) {
-      DAT_76e50 = 5;
-      DAT_757c6 = '\0';
+    AimKey = (UWORD)bVar5;
+    if ((SpecialChoiceFlag != '\0') && (AimKey == 0x1b)) {
+      AimKey = 5;
+      SpecialChoiceFlag = '\0';
     }
-    if (DAT_757c6 == '\0') {
-      if (DAT_76e50 < 6) {
+    if (SpecialChoiceFlag == '\0') {
+      if (AimKey < 6) {
                     /* WARNING: Switch is manually overridden */
-        switch(DAT_76e50) {
+        switch(AimKey) {
         case 0:
           (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
-          DAT_76e4a = (Player *)AimCycleTarget(1,p1);
-          cVar3 = CombatantX(DAT_76e4a);
-          cVar4 = CombatantY(DAT_76e4a);
+          AimTarget = (Player *)AimCycleTarget(1,p1);
+          cVar3 = CombatantX(AimTarget);
+          cVar4 = CombatantY(AimTarget);
           break;
         case 1:
           (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
-          DAT_76e4a = (Player *)AimCycleTarget(-1,p1);
-          cVar3 = CombatantX(DAT_76e4a);
-          cVar4 = CombatantY(DAT_76e4a);
+          AimTarget = (Player *)AimCycleTarget(-1,p1);
+          cVar3 = CombatantX(AimTarget);
+          cVar4 = CombatantY(AimTarget);
           break;
         case 2:
-          TargetMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
+          TargetMenu(p1,AimTarget,(UWORD)AimRange,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,
                      &(*(BYTE *)((UBYTE *)frame_ + 3)),&(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
           if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
             (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
           }
           else {
-            DAT_76e4a = *(Player **)p7;
+            AimTarget = *(Player **)p7;
             cVar3 = p7[5];
             cVar4 = p7[7];
           }
           if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') || ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
             if ((p1 != (Player *)0x0) && ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
-              DAT_75e26 = 1;
+              RedrawCombatPanel = 1;
               ShowCombatantPanel(p1);
             }
           }
           else {
-            DAT_76e50 = 3;
+            AimKey = 3;
             bVar1 = true;
-            DAT_757b0 = 4;
-            if (DAT_76e4a == (Player *)0x0) {
+            MenuSelection = 4;
+            if (AimTarget == (Player *)0x0) {
               *(ULONG *)p7 = 0;
             }
             else {
-              *(Player **)p7 = DAT_76e4a;
+              *(Player **)p7 = AimTarget;
             }
             *(UBYTE *)p6 = 1;
             if ((BYTE)p3 == 1) {
-              AimSelectTarget(p1,DAT_76e4a,1,p6,(LONG)p7);
+              AimSelectTarget(p1,AimTarget,1,p6,(LONG)p7);
             }
             if (*(BYTE *)p6 == '\0') {
               *(UBYTE *)(Combatants + 6) = 0;
               CenterView((WORD)cVar3,(WORD)cVar4,0,8);
             }
           }
-          DAT_757b0 = 3;
+          MenuSelection = 3;
           break;
         case 3:
           *(WORD *)(p7 + 4) = (WORD)cVar3;
           *(WORD *)(p7 + 6) = (WORD)cVar4;
-          if (DAT_76e4a == (Player *)0x0) {
+          if (AimTarget == (Player *)0x0) {
             *(ULONG *)p7 = 0;
           }
           else {
-            *(Player **)p7 = DAT_76e4a;
+            *(Player **)p7 = AimTarget;
           }
           *(UBYTE *)p6 = 1;
           if ((BYTE)p3 == 1) {
-            AimSelectTarget(p1,DAT_76e4a,1,p6,(LONG)p7);
+            AimSelectTarget(p1,AimTarget,1,p6,(LONG)p7);
           }
           if (*(BYTE *)p6 == '\0') {
             *(UBYTE *)(Combatants + 6) = 0;
@@ -149,43 +149,43 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
           *(UBYTE *)(Combatants + 7) = 1;
           CenterView((WORD)cVar3,(WORD)cVar4,0,8);
           *(UBYTE *)(Combatants + 6) = 0;
-          DAT_76e4f = '\0';
+          AimCycleStep = '\0';
           break;
         case 5:
           bVar1 = true;
         }
       }
     }
-    else if ((((DAT_76e50 == 0x88) || (DAT_76e50 == 0x84)) || (DAT_76e50 == 0x82)) ||
-            (((DAT_76e50 == 0x86 || (DAT_76e50 == 0x87)) ||
-             ((DAT_76e50 == 0x85 || ((DAT_76e50 == 0x81 || (DAT_76e50 == 0x83)))))))) {
-      DAT_76d4c = DAT_76e50;
-      TargetMenu(p1,DAT_76e4a,(UWORD)DAT_76e4e,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),
+    else if ((((AimKey == 0x88) || (AimKey == 0x84)) || (AimKey == 0x82)) ||
+            (((AimKey == 0x86 || (AimKey == 0x87)) ||
+             ((AimKey == 0x85 || ((AimKey == 0x81 || (AimKey == 0x83)))))))) {
+      DAT_76d4c = AimKey;
+      TargetMenu(p1,AimTarget,(UWORD)AimRange,p3 & 0xff,(WORD)(BYTE)p4,(WORD)(BYTE)p5,&(*(BYTE *)((UBYTE *)frame_ + 3)),
                  &(*(BYTE *)((UBYTE *)frame_ + 2)),(LONG)p7,(WORD)cVar3,(WORD)cVar4);
       if ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0') {
         (*(BYTE *)((UBYTE *)frame_ + 3)) = 1;
       }
       else {
-        DAT_76e4a = *(Player **)p7;
+        AimTarget = *(Player **)p7;
         cVar3 = p7[5];
         cVar4 = p7[7];
       }
       if (((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') || ((*(BYTE *)((UBYTE *)frame_ + 2)) == '\0')) {
-        DAT_757b0 = 3;
+        MenuSelection = 3;
       }
       else {
-        DAT_76e50 = 3;
+        AimKey = 3;
         bVar1 = true;
-        DAT_757b0 = 4;
-        if (DAT_76e4a == (Player *)0x0) {
+        MenuSelection = 4;
+        if (AimTarget == (Player *)0x0) {
           *(ULONG *)p7 = 0;
         }
         else {
-          *(Player **)p7 = DAT_76e4a;
+          *(Player **)p7 = AimTarget;
         }
         *(UBYTE *)p6 = 1;
         if ((BYTE)p3 == 1) {
-          AimSelectTarget(p1,DAT_76e4a,1,p6,(LONG)p7);
+          AimSelectTarget(p1,AimTarget,1,p6,(LONG)p7);
         }
         if (*(BYTE *)p6 == '\0') {
           *(UBYTE *)(Combatants + 6) = 0;
@@ -193,15 +193,15 @@ void AimCursor(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5,LONG p6,UBYTE *p7)
         }
       }
     }
-    cVar6 = CombatantY(DAT_76e4a);
+    cVar6 = CombatantY(AimTarget);
     iVar2 = (WORD)cVar6;
-    cVar6 = CombatantX(DAT_76e4a);
+    cVar6 = CombatantX(AimTarget);
     RedrawCombatCell((WORD)cVar6,iVar2);
-    DAT_76e4a = (Player *)AimCycleTarget((WORD)DAT_76e4f,p1);
-    if ((DAT_76e4a != (Player *)0x0) &&
-       (((DAT_76e50 == 0 || (DAT_76e50 == 1)) || (DAT_76e50 == 3)))) {
-      cVar3 = CombatantX(DAT_76e4a);
-      cVar4 = CombatantY(DAT_76e4a);
+    AimTarget = (Player *)AimCycleTarget((WORD)AimCycleStep,p1);
+    if ((AimTarget != (Player *)0x0) &&
+       (((AimKey == 0 || (AimKey == 1)) || (AimKey == 3)))) {
+      cVar3 = CombatantX(AimTarget);
+      cVar4 = CombatantY(AimTarget);
     }
   }
   if ((BYTE)p3 != '\0') {

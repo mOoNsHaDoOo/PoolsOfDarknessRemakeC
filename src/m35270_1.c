@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_74e28;
-extern BYTE * volatile DAT_74e2c;
-extern UBYTE * volatile DAT_757c2;
-extern volatile BYTE DAT_77934;
+extern UBYTE * volatile CharNameDest;
+extern volatile BYTE CharacterSource;
+extern BYTE * volatile ImportPath;
 extern __far BYTE LAB_354d2[];
 extern __far BYTE LAB_354e6[];
 extern __far BYTE LAB_3550d[];
+extern UBYTE * volatile TextListPool;
 
 /*
  * ScanCharacterFiles   [$352d8, original module m35270_1]
@@ -28,8 +28,8 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
   
   *(ULONG *)p3 = 0;
   *(ULONG *)p2 = 0;
-  if (DAT_77934 == 2) {
-    DAT_74e2c = "/Secret Drawer/SAVE";
+  if (CharacterSource == 2) {
+    ImportPath = "/Secret Drawer/SAVE";
     cVar2 = ScanDiskDirFirst(0,(LONG)LAB_354d2 /* "/Secret Drawer/SAVE" */,p1,1,0);
     if (cVar2 == '\0') {
       MenuInitEntries(1);
@@ -37,7 +37,7 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
       if (cVar2 == 1) {
         return;
       }
-      DAT_74e2c = "DF0:SAVE";
+      ImportPath = "DF0:SAVE";
       ScanDiskDirFirst(0,(LONG)LAB_3550d /* "DF0:SAVE" */,p1,1,0);
     }
   }
@@ -49,8 +49,8 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
     bVar1 = true;
     do {
       if (bVar1) {
-        PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,DAT_757c2);
-        PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,DAT_757c2);
+        PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,TextListPool);
+        PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,TextListPool);
         if ((*(UBYTE * *)((UBYTE *)frame_ + 80)) == (UBYTE *)0x0) {
           *(ULONG *)p2 = 0;
           *(ULONG *)p3 = 0;
@@ -61,8 +61,8 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
         bVar1 = false;
       }
       else {
-        PoolAlloc((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a,0x2e,DAT_757c2);
-        PoolAlloc((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a,0x2e,DAT_757c2);
+        PoolAlloc((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a,0x2e,TextListPool);
+        PoolAlloc((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a,0x2e,TextListPool);
         if (*(LONG *)((*(UBYTE * *)((UBYTE *)frame_ + 80)) + 0x2a) == 0) {
           *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 84)) + 0x2a) = *(ULONG *)p2;
           *(ULONG *)p2 = *(ULONG *)(*(LONG *)p2 + 0x2a);
@@ -75,12 +75,12 @@ void ScanCharacterFiles(LONG p1,UBYTE *p2,UBYTE *p3)
       SetMem((*(UBYTE * *)((UBYTE *)frame_ + 84)),0x2e,0);
       SetMem((*(UBYTE * *)((UBYTE *)frame_ + 80)),0x2e,0);
       strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 80)),(LONG)p2_00);
-      DAT_74e28 = (*(UBYTE * *)((UBYTE *)frame_ + 84));
-      if (DAT_77934 == 1) {
+      CharNameDest = (*(UBYTE * *)((UBYTE *)frame_ + 84));
+      if (CharacterSource == 1) {
         LoadFromDisk(0x53,p2_00,0,ReadCharFileName);
       }
-      else if (DAT_77934 == 2) {
-        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)DAT_74e2c);
+      else if (CharacterSource == 2) {
+        strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)ImportPath);
         AppendPathPart(((UBYTE *)((UBYTE *)frame_ + 0)),(LONG)p2_00);
         LoadFromDisk(0,((UBYTE *)((UBYTE *)frame_ + 0)),0,ReadCharFileNameAt0);
       }

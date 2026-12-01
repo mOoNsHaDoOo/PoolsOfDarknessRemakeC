@@ -37,7 +37,7 @@ void SpellSummon(void)
   cVar6 = '\0';
   (*(BYTE *)((UBYTE *)frame_ + 5)) = '\0';
   pPVar7 = PartyList;
-  if (GameVars->unk_022 == 0) {
+  if (GameVars->dungeon_area == 0) {
     (*(BYTE *)((UBYTE *)frame_ + 2)) = 'E';
   }
   else {

@@ -23,9 +23,9 @@
 	xref	_FilePartOf
 	xref	_ALV_70a26
 	xref	_ALV_70ac2
-	xref	_DAT_752b2
+	xref	_ResourceMinFree
 	xref	_ResourceGroupCount
-	xref	_DAT_752ec
+	xref	_ResourceGroupNames
 	xref	_ResourceIndex
 	xref	_ResourceTable
 
@@ -67,7 +67,7 @@ _LAB_512e0:
 	pea	-79(a5)
 	move.w	d2,d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
@@ -186,12 +186,12 @@ _LAB_5159e:
 _LAB_515c6:
 	move.w	#$ffff,-(sp)
 	jsr	_ResourceSize
-	cmp.l	_DAT_752b2(a4),d0
+	cmp.l	_ResourceMinFree(a4),d0
 	addq.w	#2,sp
 	bge.w	_LAB_515e4
 	move.w	#$ffff,-(sp)
 	jsr	_ResourceSize
-	move.l	d0,_DAT_752b2(a4)
+	move.l	d0,_ResourceMinFree(a4)
 	addq.w	#2,sp
 _LAB_515e4:
 	moveq	#1,d0

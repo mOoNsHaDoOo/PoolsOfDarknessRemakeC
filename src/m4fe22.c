@@ -9,14 +9,14 @@ extern volatile WORD ClipBottom;
 extern volatile WORD ClipLeft;
 extern volatile WORD ClipRight;
 extern volatile WORD ClipTop;
-extern volatile LONG DAT_73894;
-extern volatile UBYTE DAT_750a2;
+extern volatile UBYTE CustomPointerImage;
 extern volatile UBYTE DAT_750a3;
 extern volatile UBYTE DAT_750a4;
 extern volatile UBYTE DAT_750a5;
 extern volatile UBYTE DAT_750a6;
 extern volatile UBYTE DAT_751a6;
 extern volatile WORD DAT_752aa;
+extern volatile LONG DBBuffer;
 extern __far BYTE LAB_5091e[];
 
 /*
@@ -26,7 +26,7 @@ extern __far BYTE LAB_5091e[];
 LONG TextHuffmanTable(void)
 
 {
-  return DAT_73894;
+  return DBBuffer;
 }
 
 /*
@@ -369,8 +369,8 @@ void SetPointerFromImage(WORD p1,WORD p2)
       sVar3 = PlaneCount();
       p2_00 = (WORD)(0x100 / (LONG)sVar3);
     }
-    SetMem(&DAT_750a2,0x204,0);
-    DAT_750a2 = (*(UBYTE *)((UBYTE *)frame_ + 3));
+    SetMem(&CustomPointerImage,0x204,0);
+    CustomPointerImage = (*(UBYTE *)((UBYTE *)frame_ + 3));
     DAT_750a3 = (*(UBYTE *)((UBYTE *)frame_ + 5));
     DAT_750a4 = (UBYTE)(*(UWORD *)((UBYTE *)frame_ + 0));
     DAT_750a5 = (*(UBYTE *)((UBYTE *)frame_ + 6));
@@ -405,7 +405,7 @@ void SetPointerFromImage(WORD p1,WORD p2)
       puVar1 += iVar6;
       iVar4++;
     }
-    SetPointerImage(&DAT_750a2);
+    SetPointerImage(&CustomPointerImage);
   }
   return;
 }

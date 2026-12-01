@@ -35,20 +35,20 @@
 	xref	_ALV_70be8
 	xref	_ALV_70bee
 	xref	_DAT_70e28
-	xref	_DAT_7234e
+	xref	_IconColourMap
 	xref	_DAT_731c2
 	xref	_DAT_7320a
 	xref	_DAT_73226
 	xref	_DAT_7324a
 	xref	_DAT_74996
-	xref	_DAT_7499a
-	xref	_DAT_7499e
-	xref	_DAT_749ae
-	xref	_DAT_749b0
+	xref	_IconUndoBuffer
+	xref	_EditorTextColour
+	xref	_IconColourSlot
+	xref	_IconColourNibble
 	xref	_CurrentPlayer
-	xref	_DAT_76e84
+	xref	_EditIconHead
 	xref	_DAT_76e85
-	xref	_DAT_76e86
+	xref	_EditIconBody
 	xref	_DAT_76e87
 
 	section	text,code
@@ -79,7 +79,7 @@ _FUN_1cef4:
 _IconEditorUndoClick:
 	movem.l	d2-d5/a2-a3,-(sp)
 	movea.l	_CurrentPlayer(a4),a2
-	movea.l	_DAT_7499a(a4),a3
+	movea.l	_IconUndoBuffer(a4),a3
 	moveq	#1,d3
 	moveq	#0,d2
 _LAB_1cf9c:
@@ -102,7 +102,7 @@ _LAB_1cfb4:
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	move.l	_DAT_7499a(a4),-(sp)
+	move.l	_IconUndoBuffer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	20(sp),sp
 	bra.w	_LAB_1d002
@@ -113,18 +113,18 @@ _LAB_1cfde:
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#$194,-(sp)
 	move.l	_DAT_74996(a4),-(sp)
-	move.l	_DAT_7499a(a4),-(sp)
+	move.l	_IconUndoBuffer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	20(sp),sp
 _LAB_1d002:
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	187(a0),d0
-	move.w	d0,_DAT_76e84(a4)
+	move.w	d0,_EditIconHead(a4)
 	movea.l	_CurrentPlayer(a4),a0
 	moveq	#0,d0
 	move.b	188(a0),d0
-	move.w	d0,_DAT_76e86(a4)
+	move.w	d0,_EditIconBody(a4)
 	jsr	_LoadEditedIcon
 	move.w	#2,-(sp)
 	move.w	#1,-(sp)
@@ -183,14 +183,14 @@ _PickIconColour:
 	move.w	0(a0,d0.l),d2
 	move.w	d2,-(sp)
 	move.w	#$f,-(sp)
-	pea	_DAT_7234e(a4)
+	pea	_IconColourMap(a4)
 	jsr	_ALV_70abc(a4)                     ; far call -> _FindByteIndex
 	move.w	d0,d2
-	tst.w	_DAT_749b0(a4)
+	tst.w	_IconColourNibble(a4)
 	lea	24(sp),sp
 	beq.w	_LAB_1d102
 	moveq	#0,d0
-	move.w	_DAT_749ae(a4),d0
+	move.w	_IconColourSlot(a4),d0
 	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$bf,a0
 	moveq	#0,d1
@@ -198,14 +198,14 @@ _PickIconColour:
 	andi.w	#$f0,d1
 	or.w	d2,d1
 	moveq	#0,d0
-	move.w	_DAT_749ae(a4),d0
+	move.w	_IconColourSlot(a4),d0
 	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$bf,a0
 	move.b	d1,0(a0,d0.l)
 	bra.w	_LAB_1d132
 _LAB_1d102:
 	moveq	#0,d0
-	move.w	_DAT_749ae(a4),d0
+	move.w	_IconColourSlot(a4),d0
 	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$bf,a0
 	moveq	#0,d1
@@ -215,7 +215,7 @@ _LAB_1d102:
 	asl.w	#4,d0
 	or.w	d0,d1
 	moveq	#0,d0
-	move.w	_DAT_749ae(a4),d0
+	move.w	_IconColourSlot(a4),d0
 	movea.l	_CurrentPlayer(a4),a0
 	adda.w	#$bf,a0
 	move.b	d1,0(a0,d0.l)
@@ -247,20 +247,20 @@ _LAB_1d162:
 	bne.w	_LAB_1d16a
 	moveq	#-3,d2
 _LAB_1d16a:
-	move.w	_DAT_76e84(a4),d0
+	move.w	_EditIconHead(a4),d0
 	add.w	d2,d0
 	cmpi.w	#$d,d0
 	ble.w	_LAB_1d17e
-	move.w	#$d,_DAT_76e84(a4)
+	move.w	#$d,_EditIconHead(a4)
 	bra.w	_LAB_1d190
 _LAB_1d17e:
-	move.w	_DAT_76e84(a4),d0
+	move.w	_EditIconHead(a4),d0
 	add.w	d2,d0
 	bge.w	_LAB_1d18c
-	clr.w	_DAT_76e84(a4)
+	clr.w	_EditIconHead(a4)
 	bra.w	_LAB_1d190
 _LAB_1d18c:
-	add.w	d2,_DAT_76e84(a4)
+	add.w	d2,_EditIconHead(a4)
 _LAB_1d190:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	_DAT_76e85(a4),187(a0)
@@ -290,20 +290,20 @@ _LAB_1d1c8:
 	bne.w	_LAB_1d1d0
 	moveq	#-3,d2
 _LAB_1d1d0:
-	move.w	_DAT_76e86(a4),d0
+	move.w	_EditIconBody(a4),d0
 	add.w	d2,d0
 	cmpi.w	#$1f,d0
 	ble.w	_LAB_1d1e4
-	move.w	#$1f,_DAT_76e86(a4)
+	move.w	#$1f,_EditIconBody(a4)
 	bra.w	_LAB_1d1f6
 _LAB_1d1e4:
-	move.w	_DAT_76e86(a4),d0
+	move.w	_EditIconBody(a4),d0
 	add.w	d2,d0
 	bge.w	_LAB_1d1f2
-	clr.w	_DAT_76e86(a4)
+	clr.w	_EditIconBody(a4)
 	bra.w	_LAB_1d1f6
 _LAB_1d1f2:
-	add.w	d2,_DAT_76e86(a4)
+	add.w	d2,_EditIconBody(a4)
 _LAB_1d1f6:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	_DAT_76e87(a4),188(a0)
@@ -501,33 +501,33 @@ _LAB_1d456:
 	move.w	#1,-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	pea	_LAB_1d56a(pc)
-	move.w	_DAT_7499e(a4),-(sp)
+	move.w	_EditorTextColour(a4),-(sp)
 	move.w	#$1f50,-(sp)
 	move.w	#$1f69,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d57a(pc)
-	move.w	_DAT_7499e(a4),-(sp)
+	move.w	_EditorTextColour(a4),-(sp)
 	move.w	#$1f48,-(sp)
 	move.w	#$1f74,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d582(pc)
-	move.w	_DAT_7499e(a4),-(sp)
+	move.w	_EditorTextColour(a4),-(sp)
 	move.w	#$1f6c,-(sp)
 	move.w	#$1f74,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d588(pc)
-	move.w	_DAT_7499e(a4),-(sp)
+	move.w	_EditorTextColour(a4),-(sp)
 	move.w	#$1f82,-(sp)
 	move.w	#$1f82,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	52(sp),sp
 	pea	_LAB_1d590(pc)
-	move.w	_DAT_7499e(a4),-(sp)
+	move.w	_EditorTextColour(a4),-(sp)
 	move.w	#$1fa4,-(sp)
 	move.w	#$1f70,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1d59f(pc)
-	move.w	_DAT_7499e(a4),-(sp)
+	move.w	_EditorTextColour(a4),-(sp)
 	move.w	#$1fa4,-(sp)
 	move.w	#$1f78,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour

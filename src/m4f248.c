@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile WORD CurrentSong;
-extern volatile UBYTE DAT_7503e;
-extern volatile LONG DAT_75092;
 extern volatile ULONG DAT_77d9e;
 extern volatile UWORD DAT_77da2;
 extern volatile UWORD DAT_77da4;
 extern volatile UBYTE DAT_77da6;
 extern volatile UBYTE DAT_77da7;
+extern volatile LONG MusicBuffer;
 extern volatile ULONG MusicVoices;
+extern volatile UBYTE SongOffsets;
 
 /*
  * PlayMusic   [$4f248, original module m4f248]
@@ -46,8 +46,8 @@ void StartSongVoices(WORD p1,LONG p2)
   WORD *psVar3;
   LONG lVar4;
   
-  psVar3 = (WORD *)(DAT_75092 + (ULONG)*(UWORD *)(&DAT_7503e + (LONG)p1 * 2));
-  lVar4 = DAT_75092 + (ULONG)*(UWORD *)(&DAT_7503e + (LONG)p1 * 2);
+  psVar3 = (WORD *)(MusicBuffer + (ULONG)*(UWORD *)(&SongOffsets + (LONG)p1 * 2));
+  lVar4 = MusicBuffer + (ULONG)*(UWORD *)(&SongOffsets + (LONG)p1 * 2);
   sVar1 = FUN_4f07e(*psVar3);
   if (1 < *(UBYTE *)((LONG)psVar3 + 3)) {
     MusicHookNop();

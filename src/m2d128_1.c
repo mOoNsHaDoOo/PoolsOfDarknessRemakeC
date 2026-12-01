@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_77acc;
-extern volatile UBYTE DAT_77acd;
-extern volatile UBYTE DAT_77ace;
-extern volatile UBYTE DAT_77acf;
-extern volatile UBYTE DAT_77ad0;
-extern volatile BYTE DAT_77ad1;
-extern volatile UBYTE DAT_77ad2;
 extern volatile UBYTE DAT_77ad3;
+extern volatile UBYTE TextWindowBottom;
+extern volatile UBYTE TextWindowColour;
+extern volatile BYTE TextWindowHasText;
+extern volatile UBYTE TextWindowLeft;
+extern volatile UBYTE TextWindowRight;
+extern volatile UBYTE TextWindowRow;
+extern volatile UBYTE TextWindowTop;
 
 /*
  * PrintWrapped   [$2d636, original module m2d128_1]
@@ -26,13 +26,13 @@ void PrintWrapped(WORD p1,UBYTE *p2)
   UWORD uVar3;
   
   sVar2 = StrLength((LONG)p2);
-  if ((WORD)(((UWORD)DAT_77ace - (UWORD)DAT_77ad0) + 1) < sVar2) {
-    uVar3 = (UWORD)DAT_77ace;
+  if ((WORD)(((UWORD)TextWindowRight - (UWORD)TextWindowLeft) + 1) < sVar2) {
+    uVar3 = (UWORD)TextWindowRight;
     do {
       uVar3--;
     } while (p2[(WORD)uVar3] != ' ');
     if ((WORD)uVar3 < 0) {
-      uVar3 = DAT_77ace - 1;
+      uVar3 = TextWindowRight - 1;
     }
     puVar1 = (UBYTE *)SubString((LONG)p2,0,uVar3 - 1);
     PrintWrapped(p1 & 0xff,puVar1);
@@ -41,18 +41,18 @@ void PrintWrapped(WORD p1,UBYTE *p2)
     PrintWrapped(p1 & 0xff,puVar1);
   }
   else {
-    if ((DAT_77acf < DAT_77ad2) && (DAT_77ad1 == '\0')) {
+    if ((TextWindowTop < TextWindowRow) && (TextWindowHasText == '\0')) {
       ClearTextWindow();
     }
-    else if (DAT_77acd < DAT_77ad2) {
-      if (DAT_77ad1 != '\0') {
+    else if (TextWindowBottom < TextWindowRow) {
+      if (TextWindowHasText != '\0') {
         PressButtonToContinue();
       }
       ClearTextWindow();
     }
-    PrintAt((UWORD)DAT_77ad3,(UWORD)DAT_77ad2,p1 & 0xff,(UWORD)DAT_77acc,(LONG)p2);
-    DAT_77ad1 = 1;
-    DAT_77ad2++;
+    PrintAt((UWORD)DAT_77ad3,(UWORD)TextWindowRow,p1 & 0xff,(UWORD)TextWindowColour,(LONG)p2);
+    TextWindowHasText = 1;
+    TextWindowRow++;
   }
   return;
 }

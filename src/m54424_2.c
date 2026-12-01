@@ -5,21 +5,21 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD BlitAMod;
+extern UBYTE * volatile BlitAPtr;
+extern volatile WORD BlitBMod;
+extern UBYTE * volatile BlitBPtr;
+extern volatile WORD BlitCMod;
+extern volatile LONG BlitCPtr;
+extern volatile WORD BlitCon0;
+extern volatile WORD BlitCon1;
+extern volatile WORD BlitDMod;
+extern volatile LONG BlitDPtr;
+extern volatile WORD BlitFirstMask;
+extern volatile WORD BlitLastMask;
+extern volatile WORD BlitSize;
 extern volatile BYTE DAT_77f3c;
-extern volatile LONG DAT_77f42;
-extern volatile WORD DAT_77f5a;
-extern volatile WORD DAT_77f5c;
-extern volatile WORD DAT_77f5e;
-extern volatile WORD DAT_77f60;
-extern volatile LONG DAT_77f62;
-extern UBYTE * volatile DAT_77f66;
-extern UBYTE * volatile DAT_77f6a;
-extern volatile LONG DAT_77f6e;
-extern volatile WORD DAT_77f72;
-extern volatile WORD DAT_77f74;
-extern volatile WORD DAT_77f76;
-extern volatile WORD DAT_77f78;
-extern volatile WORD DAT_77f80;
+extern volatile LONG DrawAddress;
 
 /*
  * BlitShifted   [$549a8, original module m54424_2]
@@ -32,34 +32,34 @@ void BlitShifted(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
   UWORD p7_00;
   
   p7_00 = p7 & 0xf;
-  DAT_77f5e = p5;
-  DAT_77f60 = p6;
-  DAT_77f5c = p7 * 0x1000;
-  DAT_77f5a = DAT_77f5c + 0xbfa;
-  DAT_77f6a = p1;
-  DAT_77f62 = DrawPosAddr();
-  DAT_77f76 = p4;
+  BlitFirstMask = p5;
+  BlitLastMask = p6;
+  BlitCon1 = p7 * 0x1000;
+  BlitCon0 = BlitCon1 + 0xbfa;
+  BlitAPtr = p1;
+  BlitCPtr = DrawPosAddr();
+  BlitAMod = p4;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
   }
   else {
     iVar1 = 0x28;
   }
-  DAT_77f78 = iVar1 - p3;
-  DAT_77f80 = (p3 >> 1) + p2 * 0x40;
-  if ((p7_00 != 0) && (DAT_77f60 = 0, p6 == -1)) {
-    DAT_77f76 = p4 + -2;
-    DAT_77f78 = DAT_77f78 + -2;
-    DAT_77f80++;
+  BlitDMod = iVar1 - p3;
+  BlitSize = (p3 >> 1) + p2 * 0x40;
+  if ((p7_00 != 0) && (BlitLastMask = 0, p6 == -1)) {
+    BlitAMod = p4 + -2;
+    BlitDMod = BlitDMod + -2;
+    BlitSize++;
     p7_00 = 0;
   }
-  DAT_77f6e = DAT_77f62;
-  DAT_77f72 = DAT_77f78;
+  BlitDPtr = BlitCPtr;
+  BlitCMod = BlitDMod;
   BlitStart(0);
   if (p7_00 != 0) {
-    DAT_77f42 = (p3 + -2) + DAT_77f42;
+    DrawAddress = (p3 + -2) + DrawAddress;
     BlitShifted(p1 + (LONG)(p3 >> 1) * 2 + -2,p2,2,p3 + p4 + -2,p6,-1,p7_00);
-    DAT_77f42 = DAT_77f42 - (p3 + -2);
+    DrawAddress = DrawAddress - (p3 + -2);
   }
   return;
 }
@@ -76,38 +76,38 @@ void BlitMaskedPlanes(UBYTE *p1,UBYTE *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p
   UWORD p8_00;
   
   p8_00 = p8 & 0xf;
-  DAT_77f5e = p6;
-  DAT_77f60 = p7;
-  DAT_77f5c = p8 * 0x1000;
-  DAT_77f5a = DAT_77f5c + 0xfca;
-  DAT_77f6a = p2;
-  DAT_77f66 = p1;
-  DAT_77f62 = DrawPosAddr();
-  DAT_77f76 = p5;
+  BlitFirstMask = p6;
+  BlitLastMask = p7;
+  BlitCon1 = p8 * 0x1000;
+  BlitCon0 = BlitCon1 + 0xfca;
+  BlitAPtr = p2;
+  BlitBPtr = p1;
+  BlitCPtr = DrawPosAddr();
+  BlitAMod = p5;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
   }
   else {
     iVar1 = 0x28;
   }
-  DAT_77f78 = iVar1 - p4;
+  BlitDMod = iVar1 - p4;
   iVar1 = p4 >> 1;
-  DAT_77f80 = iVar1 + p3 * 0x40;
-  if ((p8_00 != 0) && (DAT_77f60 = 0, p7 == -1)) {
-    DAT_77f76 = p5 + -2;
-    DAT_77f78 = DAT_77f78 + -2;
-    DAT_77f80++;
+  BlitSize = iVar1 + p3 * 0x40;
+  if ((p8_00 != 0) && (BlitLastMask = 0, p7 == -1)) {
+    BlitAMod = p5 + -2;
+    BlitDMod = BlitDMod + -2;
+    BlitSize++;
     p8_00 = 0;
   }
-  DAT_77f6e = DAT_77f62;
-  DAT_77f72 = DAT_77f78;
-  DAT_77f74 = DAT_77f76;
+  BlitDPtr = BlitCPtr;
+  BlitCMod = BlitDMod;
+  BlitBMod = BlitAMod;
   BlitStart(0);
   if (p8_00 != 0) {
-    DAT_77f42 = (p4 + -2) + DAT_77f42;
+    DrawAddress = (p4 + -2) + DrawAddress;
     BlitMaskedPlanes(p1 + (LONG)iVar1 * 2 + -2,p2 + (LONG)iVar1 * 2 + -2,p3,2,p4 + p5 + -2,p7,-1,
                      p8_00);
-    DAT_77f42 = DAT_77f42 - (p4 + -2);
+    DrawAddress = DrawAddress - (p4 + -2);
   }
   return;
 }

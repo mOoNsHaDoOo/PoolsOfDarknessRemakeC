@@ -7,7 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile BYTE DAT_76c50;
-extern volatile BYTE DAT_76c51;
+extern volatile BYTE TargetY;
 
 /*
  * SpellTeleport   [$42838, original module m42838]
@@ -25,7 +25,7 @@ void SpellTeleport(void)
   p1 = CurrentPlayer;
   uVar1 = CombatantIndex(CurrentPlayer);
   DrawCombatCellAt(0,0,uVar1 & 0xff);
-  PlaceCombatant(p1,(WORD)DAT_76c50,(WORD)DAT_76c51,0);
+  PlaceCombatant(p1,(WORD)DAT_76c50,(WORD)TargetY,0);
   uVar3 = 8;
   cVar2 = CombatantY(p1);
   p2 = (WORD)cVar2;

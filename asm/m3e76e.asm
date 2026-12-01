@@ -115,11 +115,11 @@
 	xref	_DAT_7347a
 	xref	_DAT_73586
 	xref	_CurrentPlayer
-	xref	_DAT_757b0
-	xref	_DAT_757c6
+	xref	_MenuSelection
+	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
-	xref	_DAT_779d3
-	xref	_DAT_77b23
+	xref	_TreasureHasMoney
+	xref	_TreasureHasItems
 
 	section	text,code
 
@@ -139,12 +139,12 @@ _LAB_3e77e:
 	move.w	#$28,-(sp)
 	pea	_MenuEntries(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	pea	_DAT_77b23(a4)
-	pea	_DAT_779d3(a4)
+	pea	_TreasureHasItems(a4)
+	pea	_TreasureHasMoney(a4)
 	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	moveq	#0,d2
 	moveq	#0,d3
-	tst.b	_DAT_77b23(a4)
+	tst.b	_TreasureHasItems(a4)
 	lea	16(sp),sp
 	beq.w	_LAB_3e822
 _LAB_3e7a8:
@@ -198,9 +198,9 @@ _LAB_3e82a:
 	move.b	d2,d0
 	bra.w	_LAB_3e888
 _LAB_3e830:
-	tst.b	_DAT_779d3(a4)
+	tst.b	_TreasureHasMoney(a4)
 	bne.w	_LAB_3e83c
-	tst.b	_DAT_77b23(a4)
+	tst.b	_TreasureHasItems(a4)
 	beq.w	_LAB_3e84a
 _LAB_3e83c:
 	pea	-1(a5)
@@ -210,7 +210,7 @@ _LAB_3e83c:
 _LAB_3e84a:
 	bra.w	_LAB_3e896
 _LAB_3e84c:
-	tst.b	_DAT_779d3(a4)
+	tst.b	_TreasureHasMoney(a4)
 	beq.w	_LAB_3e860
 	pea	-1(a5)
 	move.w	#3,-(sp)
@@ -248,7 +248,7 @@ _LAB_3e896:
 _LAB_3e898:
 	cmpi.b	#5,d2
 	bls.w	_LAB_3e82a
-	move.b	d7,_DAT_757b0(a4)
+	move.b	d7,_MenuSelection(a4)
 	move.w	#$c,-(sp)
 	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
 	move.w	#1,-(sp)
@@ -257,8 +257,8 @@ _LAB_3e898:
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d4
-	move.b	_DAT_757b0(a4),d7
-	tst.b	_DAT_757c6(a4)
+	move.b	_MenuSelection(a4),d7
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	14(sp),sp
 	beq.w	_LAB_3e912
 	moveq	#0,d0
@@ -301,8 +301,8 @@ _LAB_3e924:
 	addq.w	#4,sp
 	bra.w	_LAB_3ea18
 _LAB_3e932:
-	pea	_DAT_77b23(a4)
-	pea	_DAT_779d3(a4)
+	pea	_TreasureHasItems(a4)
+	pea	_TreasureHasMoney(a4)
 	jsr	_TakeMenu
 	addq.w	#8,sp
 	bra.w	_LAB_3ea18
@@ -323,13 +323,13 @@ _LAB_3e954:
 	lea	10(sp),sp
 	bra.w	_LAB_3ea18
 _LAB_3e96e:
-	pea	_DAT_77b23(a4)
-	pea	_DAT_779d3(a4)
+	pea	_TreasureHasItems(a4)
+	pea	_TreasureHasMoney(a4)
 	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
-	tst.b	_DAT_779d3(a4)
+	tst.b	_TreasureHasMoney(a4)
 	addq.w	#8,sp
 	bne.w	_LAB_3e988
-	tst.b	_DAT_77b23(a4)
+	tst.b	_TreasureHasItems(a4)
 	beq.w	_LAB_3e9f8
 _LAB_3e988:
 	move.l	_DAT_7343e(a4),-(sp)

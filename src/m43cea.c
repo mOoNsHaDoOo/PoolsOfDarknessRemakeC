@@ -5,18 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaCount;
+extern volatile UBYTE AreaSpell;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern UBYTE DAT_72fd6;
 extern UBYTE DAT_72fde;
 extern volatile UBYTE DAT_75e25;
 extern volatile UBYTE DAT_76c50;
-extern volatile BYTE DAT_76c51;
-extern volatile UBYTE DAT_76c53;
-extern volatile UBYTE DAT_76d44;
 extern volatile UWORD DamageType;
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
+extern volatile BYTE TargetY;
 
 /*
  * MeteorLineOfSight   [$43cea, original module m43cea]
@@ -75,12 +75,12 @@ void SpellMeteorSwarm(void)
 
   
   p1 = CurrentPlayer;
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   DamageType = 9;
   (*(BYTE *)((UBYTE *)frame_ + 5)) = CombatantX(CurrentPlayer);
   (*(BYTE *)((UBYTE *)frame_ + 4)) = CombatantY(p1);
   (*(BYTE *)((UBYTE *)frame_ + 7)) = DAT_76c50;
-  (*(BYTE *)((UBYTE *)frame_ + 6)) = DAT_76c51;
+  (*(BYTE *)((UBYTE *)frame_ + 6)) = TargetY;
   p2 = 1;
   do {
     if (4 < (UBYTE)p2) {
@@ -97,7 +97,7 @@ void SpellMeteorSwarm(void)
     } while (cVar3 == '\0');
     uVar5 = 0;
     while( true ) {
-      cVar3 = InFrontArc((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,uVar5);
+      cVar3 = InFrontArc((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(BYTE)DAT_76c50,(WORD)TargetY,uVar5);
       if (cVar3 != '\0') break;
       uVar5 = (UWORD)(UBYTE)((BYTE)uVar5 + 1);
     }
@@ -107,12 +107,12 @@ void SpellMeteorSwarm(void)
     LoadMissileFrameForDir(uVar5,0x20);
     AnimateMissile((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0x1e);
     DAT_76c50 = (*(BYTE *)((UBYTE *)frame_ + 3));
-    DAT_76c51 = (*(BYTE *)((UBYTE *)frame_ + 2));
+    TargetY = (*(BYTE *)((UBYTE *)frame_ + 2));
     AnimateSpellBurst(1,0x19,0xc);
     FindConeTargets((WORD)(*(BYTE *)((UBYTE *)frame_ + 5)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 4)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,(*(WORD *)((UBYTE *)frame_ + 0)));
     bVar1 = SpellTargetCount;
     FindInArea((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),1,0xff,1);
-    for (uVar4 = 1; (UBYTE)uVar4 <= DAT_76d44; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
+    for (uVar4 = 1; (UBYTE)uVar4 <= AreaCount; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       SpellTargetCount++;
       *(ULONG *)(&SpellTargets + (ULONG)SpellTargetCount * 4) =
            (&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]];

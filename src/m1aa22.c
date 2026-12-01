@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AimPrevX;
+extern volatile BYTE AimPrevY;
+extern Player * volatile AimTarget;
+extern volatile UBYTE AimTargetCount;
+extern volatile UBYTE AimTargetIndex;
+extern volatile BYTE AimTargetX;
+extern volatile BYTE AimTargetY;
+extern volatile UBYTE AimTargets;
+extern volatile UBYTE AreaCount;
 extern volatile ULONG Combatants;
-extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_757b0;
 extern volatile UBYTE DAT_7629d;
 extern volatile UBYTE DAT_7629f;
 extern Player * volatile DAT_76ad8;
 extern volatile UBYTE DAT_76c50;
-extern volatile UBYTE DAT_76d44;
-extern volatile UBYTE DAT_76d4e;
-extern volatile UBYTE DAT_76d50;
-extern volatile UBYTE DAT_76e44;
-extern volatile BYTE DAT_76e45;
-extern volatile BYTE DAT_76e46;
-extern volatile BYTE DAT_76e47;
-extern volatile BYTE DAT_76e48;
-extern Player * volatile DAT_76e4a;
+extern volatile BYTE LoopCounter;
+extern volatile UBYTE MenuSelection;
 
 /*
  * AimCycleTarget   [$1aa22, original module m1aa22]
@@ -33,60 +33,60 @@ LONG AimCycleTarget(WORD p1,Player *p2)
   LONG lVar2;
   Player *pPVar3;
   
-  DAT_76ad8 = (Player *)(&Combatants)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
+  DAT_76ad8 = (Player *)(&Combatants)[(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4]];
   if (DAT_76ad8 == (Player *)0x0) {
     DAT_76ad8 = p2;
   }
-  if (DAT_76e44 == 0) {
+  if (AimTargetCount == 0) {
     QuitGame();
   }
-  DAT_76e45 = (&DAT_7629d)
-                 [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
-  DAT_76e46 = (&DAT_7629f)
-                 [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
-  DAT_76d4e = (BYTE)p1 + DAT_76d4e;
-  if (DAT_76d4e == 0) {
-    DAT_76d4e = DAT_76e44;
+  AimPrevX = (&DAT_7629d)
+                 [(LONG)(WORD)(UWORD)(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4] * 6];
+  AimPrevY = (&DAT_7629f)
+                 [(LONG)(WORD)(UWORD)(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4] * 6];
+  AimTargetIndex = (BYTE)p1 + AimTargetIndex;
+  if (AimTargetIndex == 0) {
+    AimTargetIndex = AimTargetCount;
   }
-  if (DAT_76e44 < DAT_76d4e) {
-    DAT_76d4e = 1;
+  if (AimTargetCount < AimTargetIndex) {
+    AimTargetIndex = 1;
   }
-  lVar2 = (&Combatants)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
+  lVar2 = (&Combatants)[(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4]];
   if (((BYTE)p1 != '\0') && (*(BYTE *)(lVar2 + 0x5f) != 1)) {
     bVar1 = false;
-    DAT_757a2 = '\0';
-    while (((WORD)DAT_757a2 < (WORD)(UWORD)DAT_76e44 && (!bVar1))) {
+    LoopCounter = '\0';
+    while (((WORD)LoopCounter < (WORD)(UWORD)AimTargetCount && (!bVar1))) {
       if (*(BYTE *)(lVar2 + 0x5f) == '\0') {
-        DAT_76d4e = (BYTE)p1 + DAT_76d4e;
-        if (DAT_76d4e == 0) {
-          DAT_76d4e = DAT_76e44;
+        AimTargetIndex = (BYTE)p1 + AimTargetIndex;
+        if (AimTargetIndex == 0) {
+          AimTargetIndex = AimTargetCount;
         }
-        if (DAT_76e44 < DAT_76d4e) {
-          DAT_76d4e = 1;
+        if (AimTargetCount < AimTargetIndex) {
+          AimTargetIndex = 1;
         }
-        lVar2 = (&Combatants)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
+        lVar2 = (&Combatants)[(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4]];
       }
       else {
         bVar1 = true;
       }
-      DAT_757a2++;
+      LoopCounter++;
     }
   }
-  pPVar3 = (Player *)(&Combatants)[(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4]];
-  DAT_76e47 = (&DAT_7629d)
-                 [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
-  DAT_76e48 = (&DAT_7629f)
-                 [(LONG)(WORD)(UWORD)(UBYTE)(&DAT_76d50)[(ULONG)DAT_76d4e * 4] * 6];
-  if (((pPVar3 == (Player *)0x0) || (DAT_76e47 < '\0')) || (DAT_76e48 < '\0')) {
+  pPVar3 = (Player *)(&Combatants)[(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4]];
+  AimTargetX = (&DAT_7629d)
+                 [(LONG)(WORD)(UWORD)(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4] * 6];
+  AimTargetY = (&DAT_7629f)
+                 [(LONG)(WORD)(UWORD)(UBYTE)(&AimTargets)[(ULONG)AimTargetIndex * 4] * 6];
+  if (((pPVar3 == (Player *)0x0) || (AimTargetX < '\0')) || (AimTargetY < '\0')) {
     pPVar3 = DAT_76ad8;
-    DAT_76e47 = DAT_76e45;
-    DAT_76e48 = DAT_76e46;
+    AimTargetX = AimPrevX;
+    AimTargetY = AimPrevY;
   }
   else {
-    AnimateMissile((WORD)DAT_76e45,(WORD)DAT_76e46,(WORD)DAT_76e47,(WORD)DAT_76e48,1,0);
+    AnimateMissile((WORD)AimPrevX,(WORD)AimPrevY,(WORD)AimTargetX,(WORD)AimTargetY,1,0);
   }
-  DAT_76e45 = DAT_76e47;
-  DAT_76e46 = DAT_76e48;
+  AimPrevX = AimTargetX;
+  AimPrevY = AimTargetY;
   return (LONG)pPVar3;
 }
 
@@ -106,7 +106,7 @@ void BuildAimTargetList(Player *p1)
   WORD p3;
   WORD p4;
   
-  DAT_76d4e = 1;
+  AimTargetIndex = 1;
   bVar1 = CombatantSize(p1);
   p5 = (UWORD)bVar1;
   p4 = 0xff;
@@ -115,22 +115,22 @@ void BuildAimTargetList(Player *p1)
   p2_00 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
   FindInArea((WORD)cVar2,p2_00,p3,p4,p5);
-  DAT_76e44 = 0;
-  for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
+  AimTargetCount = 0;
+  for (uVar3 = 1; (UBYTE)uVar3 <= AreaCount; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
     p2 = (Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]];
     cVar2 = CanAttack(p1,p2,0);
     if (cVar2 != '\0') {
-      DAT_76e44++;
-      *(ULONG *)(&DAT_76d50 + (ULONG)DAT_76e44 * 4) =
+      AimTargetCount++;
+      *(ULONG *)(&AimTargets + (ULONG)AimTargetCount * 4) =
            *(ULONG *)(&DAT_76c50 + uVar3 * 4);
       if (p2 == p1->turn->target) {
-        DAT_76d4e = DAT_76e44;
+        AimTargetIndex = AimTargetCount;
       }
     }
   }
-  DAT_76e4a = (Player *)AimCycleTarget(0,p1);
-  if (DAT_76e4a != p1) {
-    DAT_757b0 = 4;
+  AimTarget = (Player *)AimCycleTarget(0,p1);
+  if (AimTarget != p1) {
+    MenuSelection = 4;
   }
   return;
 }

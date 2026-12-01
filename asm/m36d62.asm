@@ -25,13 +25,13 @@
 	xref	_DAT_734a6
 	xref	_DAT_7351a
 	xref	_DAT_73532
-	xref	_DAT_74e2c
-	xref	_DAT_757c6
+	xref	_ImportPath
+	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
 	xref	_GameMode
-	xref	_DAT_772d0
-	xref	_DAT_77934
-	xref	_DAT_77ae9
+	xref	_GameJustLoaded
+	xref	_CharacterSource
+	xref	_SaveSlotLetter
 
 	section	text,code
 
@@ -61,11 +61,11 @@ _LoadGameFromWhere:
 	lea	22(sp),sp
 	bra.w	_LAB_36dd2
 _LAB_36da2:
-	move.b	#1,_DAT_77934(a4)
+	move.b	#1,_CharacterSource(a4)
 	lea	_LAB_37044(pc),a3
 	bra.w	_LAB_36de0
 _LAB_36dae:
-	move.b	#2,_DAT_77934(a4)
+	move.b	#2,_CharacterSource(a4)
 	lea	_LAB_37048(pc),a3
 	bra.w	_LAB_36de0
 _LAB_36dba:
@@ -73,7 +73,7 @@ _LAB_36dba:
 	unlk	a5
 	rts
 _LAB_36dc2:
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_36dd0
 	cmpi.b	#$1b,d2
 	bne.w	_LAB_36dd0
@@ -101,15 +101,15 @@ _LAB_36de0:
 	move.l	a3,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_70aaa(a4)                     ; far call -> _SetFileExtension
-	cmpi.b	#2,_DAT_77934(a4)
+	cmpi.b	#2,_CharacterSource(a4)
 	lea	30(sp),sp
 	bne.w	_LAB_36e80
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	a3,-(sp)
 	lea	_LAB_37057(pc),a0
-	move.l	a0,_DAT_74e2c(a4)
-	move.l	_DAT_74e2c(a4),-(sp)
+	move.l	a0,_ImportPath(a4)
+	move.l	_ImportPath(a4),-(sp)
 	clr.w	-(sp)
 	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
 	tst.b	d0
@@ -131,8 +131,8 @@ _LAB_36e60:
 	move.w	#1,-(sp)
 	move.l	a3,-(sp)
 	lea	_LAB_37092(pc),a0
-	move.l	a0,_DAT_74e2c(a4)
-	move.l	_DAT_74e2c(a4),-(sp)
+	move.l	a0,_ImportPath(a4)
+	move.l	_ImportPath(a4),-(sp)
 	clr.w	-(sp)
 	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
 	lea	14(sp),sp
@@ -181,11 +181,11 @@ _LAB_36ee4:
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	moveq	#0,d4
 	moveq	#0,d3
-	move.b	#$41,_DAT_77ae9(a4)
+	move.b	#$41,_SaveSlotLetter(a4)
 	addq.w	#8,sp
 	bra.w	_LAB_36f28
 _LAB_36f02:
-	move.b	_DAT_77ae9(a4),d0
+	move.b	_SaveSlotLetter(a4),d0
 	ext.w	d0
 	lea	-51(a5),a0
 	tst.b	-65(a0,d0.w)
@@ -198,9 +198,9 @@ _LAB_36f02:
 	addq.b	#1,d4
 _LAB_36f22:
 	addq.b	#1,d3
-	addq.b	#1,_DAT_77ae9(a4)
+	addq.b	#1,_SaveSlotLetter(a4)
 _LAB_36f28:
-	cmpi.b	#$4a,_DAT_77ae9(a4)
+	cmpi.b	#$4a,_SaveSlotLetter(a4)
 	ble.w	_LAB_36f02
 	cmpi.b	#$ff,_MenuEntries(a4)
 	bne.w	_LAB_36f3c
@@ -212,42 +212,42 @@ _LAB_36f3c:
 	move.l	_DAT_734a6(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	12(sp),sp
 	beq.w	_LAB_36f66
 	cmpi.b	#$1b,d2
 	bne.w	_LAB_36f66
-	move.b	#$1b,_DAT_77ae9(a4)
+	move.b	#$1b,_SaveSlotLetter(a4)
 	bra.w	_LAB_36f70
 _LAB_36f66:
 	move.b	d2,d0
 	addi.b	#$41,d0
-	move.b	d0,_DAT_77ae9(a4)
+	move.b	d0,_SaveSlotLetter(a4)
 _LAB_36f70:
-	cmpi.b	#$41,_DAT_77ae9(a4)
+	cmpi.b	#$41,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$42,_DAT_77ae9(a4)
+	cmpi.b	#$42,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$43,_DAT_77ae9(a4)
+	cmpi.b	#$43,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$44,_DAT_77ae9(a4)
+	cmpi.b	#$44,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$45,_DAT_77ae9(a4)
+	cmpi.b	#$45,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$46,_DAT_77ae9(a4)
+	cmpi.b	#$46,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$47,_DAT_77ae9(a4)
+	cmpi.b	#$47,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$48,_DAT_77ae9(a4)
+	cmpi.b	#$48,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$49,_DAT_77ae9(a4)
+	cmpi.b	#$49,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$4a,_DAT_77ae9(a4)
+	cmpi.b	#$4a,_SaveSlotLetter(a4)
 	beq.w	_LAB_36fca
-	cmpi.b	#$1b,_DAT_77ae9(a4)
+	cmpi.b	#$1b,_SaveSlotLetter(a4)
 	bne.w	_LAB_36f3c
 _LAB_36fca:
-	cmpi.b	#$1b,_DAT_77ae9(a4)
+	cmpi.b	#$1b,_SaveSlotLetter(a4)
 	bne.w	_LAB_36fd6
 	bra.w	_LAB_36dba
 _LAB_36fd6:
@@ -255,7 +255,7 @@ _LAB_36fd6:
 	pea	-41(a5)
 	jsr	_ALV_70ab6(a4)                     ; far call -> _FindCharPtr
 	movea.l	d0,a0
-	move.b	_DAT_77ae9(a4),-1(a0)
+	move.b	_SaveSlotLetter(a4),-1(a0)
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	pea	_LAB_370a2(pc)
 	clr.w	-(sp)
@@ -263,8 +263,8 @@ _LAB_36fd6:
 	move.w	#$18,-(sp)
 	clr.w	-(sp)
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.b	#1,_DAT_772d0(a4)
-	move.b	_DAT_77934(a4),d0
+	move.b	#1,_GameJustLoaded(a4)
+	move.b	_CharacterSource(a4),d0
 	ext.w	d0
 	lea	18(sp),sp
 	bra.w	_LAB_3702c

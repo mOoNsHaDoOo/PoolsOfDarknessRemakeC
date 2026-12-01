@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_72363;
 extern UBYTE * volatile DAT_731ba;
 extern volatile BYTE DAT_74e38;
 extern volatile BYTE DAT_74e39;
 extern volatile BYTE DAT_74f2c;
-extern volatile UBYTE DAT_757c6;
-extern volatile WORD DAT_77930;
-extern volatile WORD DAT_77932;
 extern volatile WORD MenuMode;
+extern volatile WORD PartyListX;
+extern volatile WORD PartyListY;
+extern volatile BYTE SpaceKeyPressed;
+extern volatile UBYTE SpecialChoiceFlag;
 
 /*
  * CombatMenuChoice   [$3920c, original module m38cec_1]
@@ -47,8 +47,8 @@ BYTE CombatMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
   }
   SetMenuMode(4);
   cVar2 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
-  if (DAT_72363 != '\0') {
-    DAT_72363 = '\0';
+  if (SpaceKeyPressed != '\0') {
+    SpaceKeyPressed = '\0';
     cVar2 = ' ';
   }
   return cVar2;
@@ -66,8 +66,8 @@ BYTE WaitContinue(LONG p1,UBYTE *p2,WORD p3,WORD p4)
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
   cVar2 = (BYTE)p4;
-  DAT_77930 = 0x1f50;
-  DAT_77932 = 0x1f84;
+  PartyListX = 0x1f50;
+  PartyListY = 0x1f84;
   sVar1 = StringsEqualNoCase(p2,DAT_731ba);
   if (sVar1 == 0) {
     if ((MenuMode != 0xc) && (MenuMode != 0xd)) {
@@ -75,16 +75,16 @@ BYTE WaitContinue(LONG p1,UBYTE *p2,WORD p3,WORD p4)
     }
     sVar1 = PrepareMenuBar((LONG)p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
     SetMenuWordCount(sVar1);
-    AddPartyListGadget(DAT_77930,DAT_77932);
+    AddPartyListGadget(PartyListX,PartyListY);
     cVar2 = WaitMenuChoice((WORD)cVar2,auStack_54);
   }
   else {
     SetMenuWordCount(1);
     SetMenuMode(2);
     ShowPressReturn();
-    AddPartyListGadget(DAT_77930,DAT_77932);
+    AddPartyListGadget(PartyListX,PartyListY);
     WaitMenuChoice((WORD)cVar2,(UBYTE *)0x0);
-    DAT_757c6 = 0;
+    SpecialChoiceFlag = 0;
     cVar2 = '\r';
   }
   return cVar2;
@@ -101,12 +101,12 @@ BYTE ExploreMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4)
   BYTE cVar1;
   UBYTE auStack_54 [144];   /* Ghidra: 80 */
   
-  DAT_77930 = 0x1f50;
-  DAT_77932 = 0x1f84;
+  PartyListX = 0x1f50;
+  PartyListY = 0x1f84;
   SetMenuMode(1);
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   SetMenuWordCount(p1_00);
-  AddPartyListGadget(DAT_77930,DAT_77932);
+  AddPartyListGadget(PartyListX,PartyListY);
   if (DAT_74f2c != '\0') {
     AddUiGadget(5);
   }

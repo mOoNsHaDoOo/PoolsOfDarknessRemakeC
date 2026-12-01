@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BitMasks;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_721a8;
 extern __far BYTE LAB_10e2c[];
 extern __far BYTE LAB_10e48[];
 extern __far BYTE LAB_10e6c[];
@@ -65,7 +65,7 @@ void ScribeMenu(void)
       }
       else {
         bVar3 = true;
-        if (((&DAT_721a8)[(WORD)(bVar5 - 1) % 8] &
+        if (((&BitMasks)[(WORD)(bVar5 - 1) % 8] &
             CurrentPlayer->known_spells[(WORD)(bVar5 - 1) / 8]) == 0) {
           p1 = (Player *)CurrentPlayer->items;
           bVar2 = false;

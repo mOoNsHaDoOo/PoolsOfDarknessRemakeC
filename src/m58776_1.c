@@ -6,10 +6,10 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern void * volatile DAT_73f46;
-extern volatile WORD DAT_7572c;
-extern volatile WORD DAT_75732;
+extern volatile WORD GadgetCount;
 extern Gadget * volatile GadgetTable;
 extern __far BYTE LAB_589a0[];
+extern volatile WORD MaxGadgets;
 
 /*
  * AddUiGadget   [$587c6, original module m58776_1]
@@ -25,7 +25,7 @@ void AddUiGadget(WORD p1)
   Gadget *p1_00;
   
   puVar2 = (ULONG *)&p1;
-  pGVar4 = GadgetTable + (LONG)DAT_7572c + -1;
+  pGVar4 = GadgetTable + (LONG)GadgetCount + -1;
   do {
     puVar1 = (ULONG *)((LONG)puVar2 + 2);
     p1 = *(WORD *)puVar2;
@@ -44,11 +44,11 @@ void AddUiGadget(WORD p1)
       case 6:
       case 7:
       case 8:
-        if (DAT_75732 <= DAT_7572c) {
-          ShowError((LONG)LAB_589a0 /* "To many dialog items (%d/%d)" */,DAT_7572c,DAT_75732);
+        if (MaxGadgets <= GadgetCount) {
+          ShowError((LONG)LAB_589a0 /* "To many dialog items (%d/%d)" */,GadgetCount,MaxGadgets);
           return;
         }
-        DAT_7572c++;
+        GadgetCount++;
         p1_00 = pGVar4 + 1;
         SetMem((UBYTE *)p1_00,0x20,0);
         if (p1 == 8) {

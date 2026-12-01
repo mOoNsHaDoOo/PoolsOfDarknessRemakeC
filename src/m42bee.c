@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_76c53;
 extern __far UBYTE LAB_42c22;
 extern __far BYTE LAB_42c42[];
 
@@ -21,7 +21,7 @@ void SpellIceStorm(void)
   WORD p5;
   UBYTE *p6;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   p6 = &LAB_42c22;
   p5 = 8;
   p4 = RollDamageDice(3,10);

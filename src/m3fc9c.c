@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_74ff8;
 extern volatile BYTE MusicModuleLoaded;
 extern volatile UBYTE MusicOnFlag;
+extern volatile LONG SoundsData;
 
 /*
  * ReadSoundsFile   [$3fc9c, original module m3fc9c]
@@ -18,7 +18,7 @@ WORD ReadSoundsFile(WORD p1)
 {
   LONG lVar1;
   
-  lVar1 = FileReadLong(p1,DAT_74ff8,0xec00);
+  lVar1 = FileReadLong(p1,SoundsData,0xec00);
   return (WORD)(0 < lVar1);
 }
 

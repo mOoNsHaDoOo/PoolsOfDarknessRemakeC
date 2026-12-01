@@ -23,8 +23,8 @@
 	xref	_GameVars
 	xref	_Combatants
 	xref	_DAT_76c50
-	xref	_DAT_76c51
-	xref	_DAT_76c53
+	xref	_TargetY
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -50,7 +50,7 @@ _LightningBoltPath:
 	move.b	_DAT_76c50(a4),d0
 	ext.w	d0
 	move.w	d0,d7
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	movea.w	d0,a2
 	move.w	10(a5),-(sp)
@@ -63,7 +63,7 @@ _LightningBoltPath:
 	move.w	d7,-(sp)
 	jsr	_ALV_70714(a4)                     ; far call -> _CombatMapCell
 	add.w	d2,d2
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	moveq	#0,d3
 	move.b	#1,-4(a5)
 	lea	28(sp),sp
@@ -253,7 +253,7 @@ _LAB_41e1e:
 _LAB_41e4a:
 	bra.w	_LAB_41c20
 _LAB_41e4e:
-	clr.b	_DAT_76c53(a4)
+	clr.b	_AreaSpell(a4)
 	movem.l	(sp)+,d2-d7/a2
 	unlk	a5
 	rts

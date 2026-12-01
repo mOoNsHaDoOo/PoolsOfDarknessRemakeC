@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_75092;
 extern __far BYTE LAB_4f22a[];
+extern volatile LONG MusicBuffer;
 
 /*
  * AllocMusicBuffer   [$4f206, original module m4f1bc]
@@ -14,8 +14,8 @@ extern __far BYTE LAB_4f22a[];
 void AllocMusicBuffer(WORD p1)
 
 {
-  DAT_75092 = AllocBlockShort(p1);
-  if (DAT_75092 == 0) {
+  MusicBuffer = AllocBlockShort(p1);
+  if (MusicBuffer == 0) {
     ConsolePrintf((LONG)LAB_4f22a /* "Insufficient memory in MLoad\n" */);
     FUN_5ab88(1);
   }

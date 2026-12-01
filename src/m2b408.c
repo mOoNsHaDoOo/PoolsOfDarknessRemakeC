@@ -6,30 +6,30 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE CheatCode;
+extern volatile WORD CloudPool;
+extern volatile WORD CombatTurnPool;
 extern volatile UBYTE DAT_71ba0;
 extern volatile LONG DAT_73796;
-extern volatile WORD DAT_75b92;
 extern volatile UWORD DAT_75b94;
 extern volatile LONG DAT_75b96;
-extern volatile UBYTE DAT_75e27;
-extern volatile WORD DAT_75f30;
 extern volatile UWORD DAT_75f32;
 extern volatile LONG DAT_75f34;
-extern volatile WORD DAT_76ae0;
 extern volatile UWORD DAT_76ae2;
 extern volatile LONG DAT_76ae4;
-extern volatile WORD DAT_772d2;
 extern volatile UWORD DAT_772d4;
 extern volatile LONG DAT_772d6;
-extern volatile WORD DAT_7743e;
 extern volatile UWORD DAT_77440;
 extern volatile LONG DAT_77442;
-extern volatile UBYTE DAT_775a1;
-extern volatile WORD DAT_775a2;
 extern volatile UWORD DAT_775a4;
 extern volatile LONG DAT_775a6;
+extern volatile WORD EclStackPool;
+extern volatile WORD EffectPool;
+extern volatile WORD ItemPool;
+extern volatile UBYTE LoadedMonsterCount;
 extern volatile UBYTE MonstersLoaded;
 extern volatile UBYTE NextMonsterIconSlot;
+extern volatile WORD PlayerPool;
+extern volatile UBYTE UndeadMonsterCount;
 
 /*
  * CanAdvanceLevel   [$2b4d8, original module m2b408]
@@ -119,8 +119,8 @@ BYTE CanAdvanceLevel(Player *p1)
 void ClearLoadedMonsters(void)
 
 {
-  DAT_75e27 = 0;
-  DAT_775a1 = 0;
+  UndeadMonsterCount = 0;
+  LoadedMonsterCount = 0;
   MonstersLoaded = 0;
   NextMonsterIconSlot = 8;
   FreeVaultItems();
@@ -170,7 +170,7 @@ BYTE PercentChance(WORD p1)
 void InitPlayerPool(WORD p1)
 
 {
-  DAT_772d2 = p1;
+  PlayerPool = p1;
   DAT_772d4 = 0x194;
   DAT_772d6 = AllocBlockShort(p1 * 0x194);
   return;
@@ -183,7 +183,7 @@ void InitPlayerPool(WORD p1)
 void InitItemPool(WORD p1)
 
 {
-  DAT_76ae0 = p1;
+  ItemPool = p1;
   DAT_76ae2 = 0x46;
   DAT_76ae4 = AllocBlockShort(p1 * 0x46);
   return;
@@ -196,7 +196,7 @@ void InitItemPool(WORD p1)
 void InitEffectPool(WORD p1)
 
 {
-  DAT_775a2 = p1;
+  EffectPool = p1;
   DAT_775a4 = 10;
   DAT_775a6 = AllocBlockShort(p1 * 10);
   return;
@@ -209,7 +209,7 @@ void InitEffectPool(WORD p1)
 void InitCloudPool(WORD p1)
 
 {
-  DAT_75b92 = p1;
+  CloudPool = p1;
   DAT_75b94 = 0x22;
   DAT_75b96 = AllocBlockShort(p1 * 0x22);
   return;
@@ -222,7 +222,7 @@ void InitCloudPool(WORD p1)
 void InitCombatTurnPool(WORD p1)
 
 {
-  DAT_75f30 = p1;
+  CombatTurnPool = p1;
   DAT_75f32 = 0x1a;
   DAT_75f34 = AllocBlockShort(p1 * 0x1a);
   return;
@@ -235,7 +235,7 @@ void InitCombatTurnPool(WORD p1)
 void InitEclStackPool(WORD p1)
 
 {
-  DAT_7743e = p1;
+  EclStackPool = p1;
   DAT_77440 = 6;
   DAT_77442 = AllocBlockShort(p1 * 6);
   return;

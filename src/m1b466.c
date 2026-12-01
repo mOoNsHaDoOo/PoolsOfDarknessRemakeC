@@ -5,13 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaCount;
 extern volatile UBYTE CastingSpell;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_76c50;
-extern volatile UBYTE DAT_76d44;
-extern volatile WORD DAT_76d46;
-extern volatile WORD DAT_76d48;
 extern volatile UWORD DamageType;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
@@ -20,6 +18,8 @@ extern __far BYTE LAB_1c495[];
 extern __far BYTE LAB_1c4b1[];
 extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
+extern volatile WORD TargetCursorX;
+extern volatile WORD TargetCursorY;
 
 /*
  * StepAimCursor   [$1b466, original module m1b466]
@@ -28,9 +28,9 @@ extern volatile SpellInfo SpellTable[128];
 void StepAimCursor(WORD p1)
 
 {
-  CenterView(DAT_76d46,DAT_76d48,3,p1);
-  DAT_76d46 = (BYTE)(&DirDX)[p1] + DAT_76d46;
-  DAT_76d48 = (BYTE)(&DirDY)[p1] + DAT_76d48;
+  CenterView(TargetCursorX,TargetCursorY,3,p1);
+  TargetCursorX = (BYTE)(&DirDX)[p1] + TargetCursorX;
+  TargetCursorY = (BYTE)(&DirDY)[p1] + TargetCursorY;
   return;
 }
 
@@ -233,10 +233,10 @@ BYTE AiSpellTargetScore(Player *p1,WORD p2)
     p2_00 = (WORD)cVar2;
     cVar2 = CombatantX(p1);
     FindInArea((WORD)cVar2,p2_00,p3,p4,p5);
-    bVar4 = DAT_76d44;
+    bVar4 = AreaCount;
     bVar3 = 1;
     cVar2 = '\0';
-    if (DAT_76d44 != 0) {
+    if (AreaCount != 0) {
       while ((bVar3 <= bVar4 && (cVar2 < 1))) {
         cVar2 = AiSpellWorth((Player *)(&Combatants)[(UBYTE)(&DAT_76c50)[(ULONG)bVar3 * 4]],
                              p2 & 0xff,(WORD)(BYTE)bVar1);

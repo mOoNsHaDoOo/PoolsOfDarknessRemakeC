@@ -18,8 +18,8 @@
 	xref	_ChooseSpellTargetsHook
 	xref	_DamageType
 	xref	_DAT_76c50
-	xref	_DAT_76c51
-	xref	_DAT_76c53
+	xref	_TargetY
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -40,7 +40,7 @@ _GazeAttack:
 	tst.b	-1(a5)
 	addq.w	#8,sp
 	beq.w	_LAB_44b8a
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	move.w	#$10,_DamageType(a4)
 	move.w	#1,-(sp)
 	move.w	#$a,-(sp)
@@ -62,7 +62,7 @@ _GazeAttack:
 	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$32,-(sp)
 	move.w	#4,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -82,7 +82,7 @@ _GazeAttack:
 	move.b	#$a,_CastingSpell(a4)
 	movea.l	_DAT_7590c(a4),a0
 	jsr	(a0)
-	clr.b	_DAT_76c53(a4)
+	clr.b	_AreaSpell(a4)
 	lea	44(sp),sp
 _LAB_44b8a:
 	movem.l	(sp)+,d2/a2

@@ -31,7 +31,7 @@
 	xref	_DAT_733fe
 	xref	_DAT_73402
 	xref	_DAT_7354a
-	xref	_DAT_757c6
+	xref	_SpecialChoiceFlag
 	xref	_Combatants
 
 	section	text,code
@@ -108,7 +108,7 @@ _LAB_14300:
 	lea	42(sp),sp
 _LAB_1439c:
 	moveq	#8,d2
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_1447a
 	moveq	#0,d0
 	move.b	d3,d0
@@ -160,7 +160,7 @@ _LAB_143f0:
 	move.b	d6,11(a0)
 	moveq	#8,d2
 	moveq	#0,d3
-	clr.b	_DAT_757c6(a4)
+	clr.b	_SpecialChoiceFlag(a4)
 	addq.w	#8,sp
 	bra.w	_LAB_14478
 _LAB_14428:
@@ -406,7 +406,7 @@ _LAB_14650:
 	move.b	d0,(a3)
 	addq.w	#4,sp
 _LAB_1465a:
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_14664
 	move.b	#$ff,d3
 _LAB_14664:

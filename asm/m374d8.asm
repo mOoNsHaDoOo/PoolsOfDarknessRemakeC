@@ -41,7 +41,7 @@
 	xref	_CombatantPos
 	xref	_CombatantCount
 	xref	_DAT_76c50
-	xref	_DAT_76d44
+	xref	_AreaCount
 
 	section	text,code
 
@@ -57,7 +57,7 @@
 _SortAreaResults:
 	link.w	a5,#$fffc
 	movem.l	d2-d5,-(sp)
-	cmpi.b	#1,_DAT_76d44(a4)
+	cmpi.b	#1,_AreaCount(a4)
 	bls.w	_LAB_37600
 	moveq	#1,d2
 	bra.w	_LAB_375ee
@@ -149,14 +149,14 @@ _LAB_37594:
 _LAB_375e2:
 	addq.b	#1,d3
 _LAB_375e4:
-	cmp.b	_DAT_76d44(a4),d3
+	cmp.b	_AreaCount(a4),d3
 	bls.w	_LAB_3751c
 	addq.b	#1,d2
 _LAB_375ee:
 	moveq	#0,d0
 	move.b	d2,d0
 	moveq	#0,d1
-	move.b	_DAT_76d44(a4),d1
+	move.b	_AreaCount(a4),d1
 	subq.w	#1,d1
 	cmp.w	d1,d0
 	ble.w	_LAB_37514
@@ -610,7 +610,7 @@ _LAB_37c3a:
 _LAB_37c3c:
 	cmpi.b	#5,d2
 	bls.w	_LAB_37be0
-	clr.b	_DAT_76d44(a4)
+	clr.b	_AreaCount(a4)
 	moveq	#1,d5
 	bra.w	_LAB_37ec0
 _LAB_37c4c:
@@ -786,15 +786,15 @@ _LAB_37e12:
 	bls.w	_LAB_37d1c
 	tst.b	-1(a5)
 	beq.w	_LAB_37ebe
-	addq.b	#1,_DAT_76d44(a4)
+	addq.b	#1,_AreaCount(a4)
 	moveq	#0,d0
-	move.b	_DAT_76d44(a4),d0
+	move.b	_AreaCount(a4),d0
 	asl.l	#2,d0
 	lea	_DAT_76c50(a4),a0
 	move.b	d5,0(a0,d0.l)
 	move.w	a2,d0
 	moveq	#0,d1
-	move.b	_DAT_76d44(a4),d1
+	move.b	_AreaCount(a4),d1
 	asl.l	#2,d1
 	lea	_DAT_76c50(a4),a0
 	move.b	d0,1(a0,d1.l)
@@ -839,7 +839,7 @@ _LAB_37e58:
 	bra.w	_LAB_37e58
 _LAB_37eae:
 	moveq	#0,d0
-	move.b	_DAT_76d44(a4),d0
+	move.b	_AreaCount(a4),d0
 	asl.l	#2,d0
 	lea	_DAT_76c50(a4),a0
 	move.b	d4,2(a0,d0.l)

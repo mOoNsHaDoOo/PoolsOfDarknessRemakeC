@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD BlitAMod;
+extern volatile LONG BlitAPtr;
+extern volatile WORD BlitBMod;
+extern volatile LONG BlitBPtr;
+extern volatile WORD BlitCMod;
+extern volatile LONG BlitCPtr;
+extern volatile WORD BlitCon0;
+extern volatile WORD BlitCon1;
+extern volatile WORD BlitDMod;
+extern volatile LONG BlitDPtr;
+extern volatile UWORD BlitFirstMask;
+extern volatile UWORD BlitLastMask;
+extern volatile WORD BlitSize;
 extern volatile BYTE DAT_77f3c;
-extern volatile WORD DAT_77f5a;
-extern volatile WORD DAT_77f5c;
-extern volatile UWORD DAT_77f5e;
-extern volatile UWORD DAT_77f60;
-extern volatile LONG DAT_77f62;
-extern volatile LONG DAT_77f66;
-extern volatile LONG DAT_77f6a;
-extern volatile LONG DAT_77f6e;
-extern volatile WORD DAT_77f72;
-extern volatile WORD DAT_77f74;
-extern volatile WORD DAT_77f76;
-extern volatile WORD DAT_77f78;
-extern volatile WORD DAT_77f80;
 
 /*
  * BlitMaskedShifted   [$54626, original module m54424_1]
@@ -28,25 +28,25 @@ void BlitMaskedShifted(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5,WORD p6)
 {
   WORD iVar1;
   
-  DAT_77f5e = 0xffff;
-  DAT_77f60 = 0;
-  DAT_77f5c = p6 * 0x1000;
-  DAT_77f5a = DAT_77f5c + 0xfca;
-  DAT_77f6a = p2;
-  DAT_77f66 = p1;
-  DAT_77f62 = DrawPosAddr();
-  DAT_77f74 = p5 + -2;
+  BlitFirstMask = 0xffff;
+  BlitLastMask = 0;
+  BlitCon1 = p6 * 0x1000;
+  BlitCon0 = BlitCon1 + 0xfca;
+  BlitAPtr = p2;
+  BlitBPtr = p1;
+  BlitCPtr = DrawPosAddr();
+  BlitBMod = p5 + -2;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
   }
   else {
     iVar1 = 0x28;
   }
-  DAT_77f72 = (iVar1 - p4) + -2;
-  DAT_77f80 = (p4 >> 1) + p3 * 0x40 + 1;
-  DAT_77f6e = DAT_77f62;
-  DAT_77f76 = DAT_77f74;
-  DAT_77f78 = DAT_77f72;
+  BlitCMod = (iVar1 - p4) + -2;
+  BlitSize = (p4 >> 1) + p3 * 0x40 + 1;
+  BlitDPtr = BlitCPtr;
+  BlitAMod = BlitBMod;
+  BlitDMod = BlitCMod;
   BlitStart(0);
   return;
 }

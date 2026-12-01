@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_752ac;
-extern volatile UWORD DAT_752ae;
-extern volatile UWORD DAT_752b0;
-extern volatile LONG DAT_752b2;
-extern volatile LONG DAT_752b6;
-extern volatile UBYTE DAT_752ec;
+extern volatile UWORD GroupPurgeCount;
 extern __far BYTE LAB_50d20[];
+extern volatile UWORD MemoryPurgeCount;
+extern volatile UWORD PeakResourceGroups;
 extern volatile UWORD ResourceGroupCount;
+extern volatile UBYTE ResourceGroupNames;
 extern volatile UBYTE ResourceIndex;
+extern volatile LONG ResourceMemEnd;
+extern volatile LONG ResourceMinFree;
 extern volatile LONG ResourceTable;
 
 /*
@@ -54,7 +54,7 @@ void InitBlockMemory(WORD p1,WORD p2)
   
   ResourceGroupCount = 0;
   SetMem(&ResourceIndex,0x30,-1);
-  SetMem(&DAT_752ec,0x2a0,0);
+  SetMem(&ResourceGroupNames,0x2a0,0);
   lVar2 = (LONG)p2 << 10;
   lVar1 = AvailMem(0x20002);
   lVar1 = MaxLong((LONG)p1 << 10,lVar1 + -0xa000);
@@ -64,14 +64,14 @@ void InitBlockMemory(WORD p1,WORD p2)
     lVar2 = (LONG)p1 << 10;
     lVar1 = AllocMem(lVar2,2);
   }
-  DAT_752b6 = lVar1 + lVar2;
+  ResourceMemEnd = lVar1 + lVar2;
   ResourceTable = lVar1;
   if ((lVar1 == 0) || (lVar2 < (LONG)p1 * 0x400)) {
     ShowError((LONG)LAB_50d20 /* "Insufficient FAR Memory!" */);
   }
-  DAT_752b2 = lVar2;
-  DAT_752ac = 0;
-  DAT_752ae = 0;
-  DAT_752b0 = 0;
+  ResourceMinFree = lVar2;
+  MemoryPurgeCount = 0;
+  GroupPurgeCount = 0;
+  PeakResourceGroups = 0;
   return;
 }

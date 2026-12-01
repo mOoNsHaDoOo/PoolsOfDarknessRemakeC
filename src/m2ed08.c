@@ -5,16 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaStyleBigPics;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71fa3;
 extern UBYTE * volatile DAT_731ba;
-extern volatile BYTE DAT_75b43;
 extern volatile UBYTE DAT_7695a;
-extern volatile UBYTE DAT_76ad4;
-extern volatile UWORD DAT_76ae0;
 extern volatile LONG DAT_76c44;
 extern volatile LONG DAT_76c48;
-extern volatile LONG DAT_76e96;
 extern volatile BYTE DAT_76eab;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76eee;
@@ -28,23 +24,27 @@ extern volatile UBYTE DAT_76f31;
 extern volatile UBYTE DAT_76f32;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772b8;
-extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_77433;
-extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
 extern volatile UBYTE DAT_77ae1;
 extern volatile UBYTE DAT_77ae2;
+extern volatile UBYTE EclCompareFlags;
 extern volatile BYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile LONG ItemDataBlock;
+extern volatile UWORD ItemPool;
 extern volatile BYTE MonstersLoaded;
 extern volatile UBYTE PartyFacing;
+extern volatile BYTE PartyGone;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
 extern volatile LONG PooledMoney;
+extern volatile UBYTE TextColumn;
+extern volatile UBYTE TextRow;
 extern Item * volatile TreasureItems;
 
 /*
@@ -108,7 +108,7 @@ void EclCombat(void)
     else if (GameVars->unk_014 == 1) {
       TempleMenu();
       GameVars->unk_014 = 0;
-      bVar3 = GameVars->unk_022 != 0;
+      bVar3 = GameVars->dungeon_area != 0;
     }
     else {
       EndCombat();
@@ -123,21 +123,21 @@ void EclCombat(void)
     }
     CombatMainLoop();
     EndCombat();
-    if (GameVars->unk_022 == 0) {
-      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
+    if (GameVars->dungeon_area == 0) {
+      LoadBigPic((UWORD)(UBYTE)(&AreaStyleBigPics)[(WORD)(UWORD)GameVars->area_style]);
     }
   }
-  if (GameVars->unk_022 == 0) {
-    GameMode = 3;
+  if (GameVars->dungeon_area == 0) {
+    GameMode = GM_OVERLAND;
   }
   else {
-    GameMode = 4;
+    GameMode = GM_EXPLORE;
   }
   GameVars->flags = GameVars->flags & 1;
   SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
-  if ((((bVar3) && (RedrawScreen(), GameVars->unk_022 == 0)) && (DAT_75b43 == '\0')) &&
-     (GameVars->unk_024 == 1)) {
+  if ((((bVar3) && (RedrawScreen(), GameVars->dungeon_area == 0)) && (PartyGone == '\0')) &&
+     (GameVars->full_frame == 1)) {
     DrawOverlandParty();
   }
   DAT_7695a = uVar1;
@@ -212,21 +212,21 @@ void EclTreasure(void)
   EclReadOperands(uVar2 & 0xff);
   for (p1 = 1; (UBYTE)p1 <= (UBYTE)uVar2; p1 = (UWORD)(UBYTE)((UBYTE)p1 + 1)) {
     uVar3 = EclEvalOperand(p1);
-    if (((BYTE)uVar3 == -1) || (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14) != -1)) {
+    if (((BYTE)uVar3 == -1) || (*(BYTE *)(ItemDataBlock + (LONG)(WORD)(uVar3 & 0xff) * 0x14) != -1)) {
       if ((BYTE)uVar3 == -1) {
         MakeRandomScroll(((UBYTE *)((UBYTE *)frame_ + 72)));
         CopyBytes((Player *)((UBYTE *)((UBYTE *)frame_ + 72)),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),0x14);
         (*(Item * *)((UBYTE *)frame_ + 68)) = (Item *)0x0;
       }
       else {
-        CopyBytes((Player *)(DAT_76e96 + (LONG)(WORD)(uVar3 & 0xff) * 0x14),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),
+        CopyBytes((Player *)(ItemDataBlock + (LONG)(WORD)(uVar3 & 0xff) * 0x14),(Player *)((UBYTE *)((UBYTE *)frame_ + 48)),
                   0x14);
       }
       pIVar5 = TreasureItems;
       (*(ULONG *)((UBYTE *)frame_ + 44)) = 0;
       (*(UBYTE *)((UBYTE *)frame_ + 43)) = 0;
       if (TreasureItems == (Item *)0x0) {
-        PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&DAT_76ae0);
+        PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&ItemPool);
         iVar4 = 0x10;
         pIVar5 = TreasureItems;
         puVar8 = &(*(ULONG *)((UBYTE *)frame_ + 2));
@@ -241,7 +241,7 @@ void EclTreasure(void)
         *(UWORD *)((Item *)(pcVar1 + 4))->name = *(UWORD *)puVar7;
       }
       else {
-        PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&DAT_76ae0);
+        PoolAlloc((UBYTE *)&TreasureItems,0x46,(UBYTE *)&ItemPool);
         iVar4 = 0x10;
         pIVar6 = TreasureItems;
         puVar8 = &(*(ULONG *)((UBYTE *)frame_ + 2));
@@ -306,14 +306,14 @@ void EclFindItem(void)
   EclReadOperands(1);
   bVar1 = false;
   sVar2 = EclEvalOperand(1);
-  SetMem(&DAT_772c0,6,0);
+  SetMem(&EclCompareFlags,6,0);
   DAT_772c1 = 1;
   pPVar4 = PartyList;
   while ((pPVar4 != (Player *)0x0 && (!bVar1))) {
     pIVar3 = pPVar4->items;
     while ((pIVar3 != (Item *)0x0 && (!bVar1))) {
       if ((UBYTE)sVar2 == pIVar3->type) {
-        DAT_772c0 = 1;
+        EclCompareFlags = 1;
         DAT_772c1 = 0;
         bVar1 = true;
       }
@@ -430,16 +430,16 @@ void EclDamage(void)
       }
     }
   }
-  DAT_75b43 = 1;
+  PartyGone = 1;
   for (pPVar12 = PartyList; pPVar12 != (Player *)0x0; pPVar12 = pPVar12->next) {
     if (pPVar12->active != 0) {
-      DAT_75b43 = '\0';
+      PartyGone = '\0';
     }
   }
-  if (DAT_75b43 != '\0') {
+  if (PartyGone != '\0') {
     DrawPlainFrame();
-    DAT_7759f = 2;
-    DAT_76ad4 = 2;
+    TextColumn = 2;
+    TextRow = 2;
     PrintTextBox(1,1,0x26,0x16,10,0,1,"The entire party is killed!");
     WaitMillis(3000);
   }

@@ -8,7 +8,7 @@
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71329;
 extern UBYTE DAT_71480;
-extern volatile UBYTE DAT_77703;
+extern volatile UBYTE EffectHandlersDisabled;
 extern volatile BYTE GameMode;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_322fc[];
@@ -38,7 +38,7 @@ void ApplyItemSpecial(Player *p1,WORD p2)
                     /* WARNING: Switch is manually overridden */
     switch(bVar3 * 2) {
     case 0:
-      DAT_77703 = 1;
+      EffectHandlersDisabled = 1;
       CallEffectHandler((UWORD)*(UBYTE *)&p1->turn,CurrentPlayer,p1,(UWORD)((BYTE)p2 == '\0'));
       break;
     case 2:
@@ -149,7 +149,7 @@ void ToggleReadyItem(UBYTE *p1)
         ShowStatus(p1_00);
         break;
       case 3:
-        if ((GameMode != 5) || (CurrentPlayer->auto_control == 0)) {
+        if ((GameMode != GM_COMBAT) || (CurrentPlayer->auto_control == 0)) {
           ShowStatus((LONG)LAB_32326 /* "Your hands are full!" */);
         }
         break;

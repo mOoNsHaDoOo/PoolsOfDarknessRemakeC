@@ -23,7 +23,7 @@ BYTE RetryFileAccess(UBYTE *p1,UBYTE *p2)
     if (cVar1 != '\0') {
       return cVar1;
     }
-    cVar1 = ChooseMenu((LONG)LAB_35254 /* "Save error:" */,"Try again Exit",0,(WORD)(GameMode == 2));
+    cVar1 = ChooseMenu((LONG)LAB_35254 /* "Save error:" */,"Try again Exit",0,(WORD)(GameMode == GM_CAMP));
     if (cVar1 == 1) break;
     MenuInitEntries(1);
   }

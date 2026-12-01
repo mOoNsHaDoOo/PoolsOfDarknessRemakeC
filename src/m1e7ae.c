@@ -5,20 +5,20 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AlignmentAllowed;
+extern volatile UWORD AlignmentLawAxis;
+extern volatile UWORD AlignmentMoralAxis;
+extern volatile UBYTE ClassAlignmentCount;
+extern volatile UBYTE ClassAlignmentTable;
+extern volatile WORD ClassListChoice;
+extern volatile UBYTE ClassThac0Table;
+extern volatile UBYTE ClassWeaponMasks;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70e26;
-extern volatile UBYTE DAT_7123e;
 extern volatile UBYTE DAT_7123f;
-extern volatile UBYTE DAT_71de0;
-extern volatile UBYTE DAT_71e7a;
-extern volatile WORD DAT_749b6;
 extern volatile UWORD DAT_749b8;
-extern volatile UWORD DAT_749ba;
-extern volatile UWORD DAT_749bc;
-extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_76e90;
-extern volatile BYTE DAT_76e91;
 extern volatile UBYTE EditorCancelled;
+extern volatile BYTE LoopCounter;
 extern Player * volatile NewCharacter;
 
 /*
@@ -43,11 +43,11 @@ void InitNewCharacterClass(void)
   do {
     if (NewCharacter->level[iVar1] != 0) {
       if (NewCharacter->thac0_base <
-          (UBYTE)(&DAT_71de0)[(ULONG)NewCharacter->level[iVar1] + (LONG)iVar1 * 0x16]) {
+          (UBYTE)(&ClassThac0Table)[(ULONG)NewCharacter->level[iVar1] + (LONG)iVar1 * 0x16]) {
         NewCharacter->thac0_base =
-             (&DAT_71de0)[(ULONG)NewCharacter->level[iVar1] + (LONG)iVar1 * 0x16];
+             (&ClassThac0Table)[(ULONG)NewCharacter->level[iVar1] + (LONG)iVar1 * 0x16];
       }
-      NewCharacter->weapon_mask = (&DAT_71e7a)[iVar1] + NewCharacter->weapon_mask;
+      NewCharacter->weapon_mask = (&ClassWeaponMasks)[iVar1] + NewCharacter->weapon_mask;
     }
     iVar1++;
   } while (iVar1 < 7);
@@ -74,7 +74,7 @@ void IconEditorCancel(void)
 void SetAlignmentFromAxes(void)
 
 {
-  NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
+  NewCharacter->alignment = ((BYTE)AlignmentMoralAxis + (BYTE)AlignmentLawAxis * 3) - 4;
   return;
 }
 
@@ -87,38 +87,38 @@ void FixAlignmentForClass(void)
 {
   UBYTE bVar1;
   
-  DAT_76e90 = (&DAT_7123e)
+  ClassAlignmentCount = (&ClassAlignmentTable)
                  [(LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc];
-  DAT_76e91 = '\0';
-  DAT_757a2 = '\0';
-  while (((WORD)DAT_757a2 < (WORD)(UWORD)DAT_76e90 && (DAT_76e91 == '\0'))) {
-    NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
+  AlignmentAllowed = '\0';
+  LoopCounter = '\0';
+  while (((WORD)LoopCounter < (WORD)(UWORD)ClassAlignmentCount && (AlignmentAllowed == '\0'))) {
+    NewCharacter->alignment = ((BYTE)AlignmentMoralAxis + (BYTE)AlignmentLawAxis * 3) - 4;
     if ((&DAT_7123f)
-        [(LONG)(WORD)DAT_757a2 +
+        [(LONG)(WORD)LoopCounter +
          (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
         NewCharacter->alignment) {
-      DAT_76e91 = 1;
+      AlignmentAllowed = 1;
     }
-    DAT_757a2++;
+    LoopCounter++;
   }
-  if (DAT_76e91 == '\0') {
+  if (AlignmentAllowed == '\0') {
     bVar1 = false;
-    DAT_749ba = 1;
-    while ((DAT_749ba < 4 && (!bVar1))) {
-      NewCharacter->alignment = ((BYTE)DAT_749ba + (BYTE)DAT_749bc * 3) - 4;
-      DAT_757a2 = '\0';
-      while (((WORD)DAT_757a2 < (WORD)(UWORD)DAT_76e90 && (!bVar1))) {
+    AlignmentMoralAxis = 1;
+    while ((AlignmentMoralAxis < 4 && (!bVar1))) {
+      NewCharacter->alignment = ((BYTE)AlignmentMoralAxis + (BYTE)AlignmentLawAxis * 3) - 4;
+      LoopCounter = '\0';
+      while (((WORD)LoopCounter < (WORD)(UWORD)ClassAlignmentCount && (!bVar1))) {
         if ((&DAT_7123f)
-            [(LONG)(WORD)DAT_757a2 +
+            [(LONG)(WORD)LoopCounter +
              (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
             NewCharacter->alignment) {
           bVar1 = true;
         }
-        DAT_757a2++;
+        LoopCounter++;
       }
-      DAT_749ba++;
+      AlignmentMoralAxis++;
     }
-    DAT_749ba--;
+    AlignmentMoralAxis--;
     if (!bVar1) {
       DefaultAlignmentAxes();
     }
@@ -138,21 +138,21 @@ void UpdateAlignmentGadgets(void)
   UWORD uVar3;
   UBYTE bVar4;
   
-  bVar1 = (&DAT_7123e)
+  bVar1 = (&ClassAlignmentTable)
           [(LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc];
   uVar3 = 1;
   while (bVar4 = (UBYTE)uVar3, bVar4 < 4) {
     bVar2 = false;
-    DAT_757a2 = '\0';
-    while (((WORD)DAT_757a2 < (WORD)(UWORD)bVar1 && (!bVar2))) {
-      NewCharacter->alignment = (bVar4 + (BYTE)DAT_749bc * 3) - 4;
+    LoopCounter = '\0';
+    while (((WORD)LoopCounter < (WORD)(UWORD)bVar1 && (!bVar2))) {
+      NewCharacter->alignment = (bVar4 + (BYTE)AlignmentLawAxis * 3) - 4;
       if ((&DAT_7123f)
-          [(LONG)(WORD)DAT_757a2 +
+          [(LONG)(WORD)LoopCounter +
            (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
           NewCharacter->alignment) {
         bVar2 = true;
       }
-      DAT_757a2++;
+      LoopCounter++;
     }
     if (bVar2) {
       GadgetMessage(uVar3 + 0x20,0x18);
@@ -172,16 +172,16 @@ void UpdateAlignmentGadgets(void)
 void DefaultAlignmentAxes(void)
 
 {
-  if (DAT_749b6 - 1U < 0x11) {
+  if (ClassListChoice - 1U < 0x11) {
                     /* WARNING: Switch is manually overridden */
-    switch(DAT_749b6 - 1U) {
+    switch(ClassListChoice - 1U) {
     default:
-      DAT_749bc = 1;
-      DAT_749ba = 1;
+      AlignmentLawAxis = 1;
+      AlignmentMoralAxis = 1;
       break;
     case 6:
-      DAT_749bc = 2;
-      DAT_749ba = 2;
+      AlignmentLawAxis = 2;
+      AlignmentMoralAxis = 2;
     }
   }
   return;

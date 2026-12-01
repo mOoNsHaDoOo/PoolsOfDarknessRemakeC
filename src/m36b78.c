@@ -6,12 +6,12 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile LONG DAT_74e2c;
-extern volatile UBYTE DAT_779e0;
-extern volatile UBYTE DAT_77ae8;
 extern volatile GameVars * GameVars;
+extern volatile LONG ImportPath;
 extern __far UBYTE LAB_36d5c;
 extern Player * volatile PartyList;
+extern volatile UBYTE PrevAreaStyle;
+extern volatile UBYTE VaultSlot;
 
 /*
  * LoadImportParty   [$36cc8, original module m36b78]
@@ -22,9 +22,9 @@ void LoadImportParty(LONG p1)
 {
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
-  DAT_77ae8 = GameVars->area_style;
-  DAT_779e0 = 0x5a;
-  strcpy((LONG)auStack_53,DAT_74e2c);
+  PrevAreaStyle = GameVars->area_style;
+  VaultSlot = 0x5a;
+  strcpy((LONG)auStack_53,ImportPath);
   AppendPathPart(auStack_53,p1);
   LoadFromDisk(0,auStack_53,0,ReadImportParty);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {

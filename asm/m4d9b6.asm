@@ -26,11 +26,11 @@
 	xref	_ALV_70a20
 	xref	_ALV_70a26
 	xref	_ALV_70a98
-	xref	_DAT_757a2
-	xref	_DAT_76ae0
+	xref	_LoopCounter
+	xref	_ItemPool
 	xref	_PooledMoney
 	xref	_TreasureItems
-	xref	_DAT_779d2
+	xref	_VaultHasItems
 
 	section	text,code
 
@@ -66,7 +66,7 @@ _LAB_4db9e:
 	unlk	a5
 	rts
 _LAB_4dba6:
-	clr.b	_DAT_779d2(a4)
+	clr.b	_VaultHasItems(a4)
 	move.w	#4,-(sp)
 	pea	-74(a5)
 	move.w	d4,-(sp)
@@ -97,7 +97,7 @@ _LAB_4dbf2:
 	bne.w	_LAB_4dce0
 	tst.l	_TreasureItems(a4)
 	beq.w	_LAB_4dc1a
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	42(a2),a0
 	move.l	a0,-(sp)
@@ -106,7 +106,7 @@ _LAB_4dbf2:
 	lea	10(sp),sp
 	bra.w	_LAB_4dc32
 _LAB_4dc1a:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -117,13 +117,13 @@ _LAB_4dc32:
 	move.l	a2,-(sp)
 	pea	-70(a5)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.b	#1,_DAT_779d2(a4)
+	move.b	#1,_VaultHasItems(a4)
 	addq.w	#1,d3
 	cmpi.b	#$49,46(a2)
 	lea	10(sp),sp
 	bne.w	_LAB_4dce0
 	movea.l	a2,a3
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_4dcc4
 _LAB_4dc60:
 	clr.w	-(sp)
@@ -141,7 +141,7 @@ _LAB_4dc60:
 _LAB_4dc88:
 	tst.b	d2
 	bne.w	_LAB_4dcb6
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	66(a3),a0
 	move.l	a0,-(sp)
@@ -154,13 +154,13 @@ _LAB_4dc88:
 	lea	20(sp),sp
 	bra.w	_LAB_4dcc0
 _LAB_4dcb6:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	subq.b	#1,d0
 	move.b	d0,58(a2)
 _LAB_4dcc0:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_4dcc4:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	58(a2),d1

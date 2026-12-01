@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UWORD CurrentSong;
-extern volatile UBYTE DAT_75090;
 extern __far BYTE LAB_4f39c[];
+extern volatile UBYTE SongCount;
 
 /*
  * StartSong   [$4f354, original module m4f248_1]
@@ -20,11 +20,11 @@ void StartSong(WORD p1)
   
   uVar1 = CurrentSong;
   StopMusic();
-  if ((p1 < (WORD)(UWORD)DAT_75090) && (-1 < p1)) {
+  if ((p1 < (WORD)(UWORD)SongCount) && (-1 < p1)) {
     StartSongVoices(p1,0);
   }
   else {
-    ShowError((LONG)LAB_4f39c /* "Song out of range (%d/%d)" */,p1,(UWORD)DAT_75090);
+    ShowError((LONG)LAB_4f39c /* "Song out of range (%d/%d)" */,p1,(UWORD)SongCount);
   }
   CurrentSong = uVar1;
   return;

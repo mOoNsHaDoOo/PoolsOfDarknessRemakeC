@@ -33,7 +33,7 @@
 	xref	_DAT_73502
 	xref	_DAT_73506
 	xref	_CurrentPlayer
-	xref	_DAT_757c6
+	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
 	xref	_DAT_757ca
 
@@ -155,7 +155,7 @@ _LAB_3c266:
 	move.l	_DAT_7348e(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	18(sp),sp
 	beq.w	_LAB_3c298
 	cmpi.b	#$1b,d3

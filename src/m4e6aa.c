@@ -5,25 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG AltRandomSeed;
 extern volatile UWORD CurrentSong;
-extern volatile WORD DAT_7385c;
-extern volatile WORD DAT_7385e;
-extern volatile UBYTE DAT_73860;
-extern volatile UBYTE DAT_7386a;
-extern volatile UBYTE DAT_73874;
-extern volatile ULONG DAT_7503a;
-extern volatile UBYTE DAT_7503e;
 extern UBYTE DAT_75088;
-extern volatile UBYTE DAT_75090;
-extern volatile LONG DAT_75092;
-extern volatile ULONG DAT_77d94;
-extern volatile WORD DAT_77d98;
 extern __far BYTE LAB_4eb40[];
 extern __far BYTE LAB_4f19e[];
 extern volatile UBYTE MessageBeepFlag;
+extern volatile UBYTE MessageWindowColours;
+extern volatile WORD MessageWindowDepth;
+extern volatile UBYTE MessageWindowX;
+extern volatile UBYTE MessageWindowY;
+extern volatile LONG MusicBuffer;
 extern volatile UBYTE MusicEnabled;
 extern volatile ULONG MusicTickHook;
 extern volatile ULONG MusicVoices;
+extern volatile ULONG RandomSeed;
+extern volatile UBYTE SongCount;
+extern volatile UBYTE SongOffsets;
+extern volatile WORD WaitPointerFrame;
+extern volatile WORD WaitPointerImage;
 
 /*
  * InputNumber   [$4ea98, original module m4e6aa]
@@ -79,7 +79,7 @@ WORD InputNumber(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 void SetAltRandomSeed(WORD p1)
 
 {
-  DAT_7503a = (ULONG)(p1 & 0x7fff) << 0xf | (ULONG)(p1 & 0x7fff);
+  AltRandomSeed = (ULONG)(p1 & 0x7fff) << 0xf | (ULONG)(p1 & 0x7fff);
   return;
 }
 
@@ -92,11 +92,11 @@ WORD AltRandomBelow(WORD p1)
   ULONG uVar1;
   WORD sVar2;
   
-  uVar1 = DAT_77d94;
-  DAT_77d94 = DAT_7503a;
+  uVar1 = RandomSeed;
+  RandomSeed = AltRandomSeed;
   sVar2 = RandomBelow(p1);
-  DAT_7503a = DAT_77d94;
-  DAT_77d94 = uVar1;
+  AltRandomSeed = RandomSeed;
+  RandomSeed = uVar1;
   return sVar2;
 }
 
@@ -106,8 +106,8 @@ WORD AltRandomBelow(WORD p1)
 void SetWaitPointer(WORD p1,WORD p2)
 
 {
-  DAT_7385e = p1;
-  DAT_77d98 = p2;
+  WaitPointerImage = p1;
+  WaitPointerFrame = p2;
   return;
 }
 
@@ -120,13 +120,13 @@ LONG PushMessageWindow(WORD p1,WORD p2)
 {
   LONG lVar1;
   
-  if (DAT_7385c < 4) {
-    DAT_7385c++;
+  if (MessageWindowDepth < 4) {
+    MessageWindowDepth++;
   }
-  *(WORD *)(&DAT_73860 + (LONG)DAT_7385c * 2) = p1;
-  *(WORD *)(&DAT_7386a + (LONG)DAT_7385c * 2) = p2 << 2;
-  lVar1 = (LONG)DAT_7385c;
-  *(UWORD *)(&DAT_73874 + lVar1 * 2) = 0xf;
+  *(WORD *)(&MessageWindowY + (LONG)MessageWindowDepth * 2) = p1;
+  *(WORD *)(&MessageWindowX + (LONG)MessageWindowDepth * 2) = p2 << 2;
+  lVar1 = (LONG)MessageWindowDepth;
+  *(UWORD *)(&MessageWindowColours + lVar1 * 2) = 0xf;
   return lVar1 * 2;
 }
 
@@ -139,8 +139,8 @@ LONG SetMessageColour(WORD p1)
 {
   LONG lVar1;
   
-  lVar1 = (LONG)DAT_7385c;
-  *(WORD *)(&DAT_73874 + lVar1 * 2) = p1;
+  lVar1 = (LONG)MessageWindowDepth;
+  *(WORD *)(&MessageWindowColours + lVar1 * 2) = p1;
   return lVar1 * 2;
 }
 
@@ -162,8 +162,8 @@ void SetMessageBeep(WORD p1)
 void PopMessageWindow(void)
 
 {
-  if (0 < DAT_7385c) {
-    DAT_7385c = DAT_7385c + -1;
+  if (0 < MessageWindowDepth) {
+    MessageWindowDepth = MessageWindowDepth + -1;
   }
   return;
 }
@@ -264,16 +264,16 @@ LONG ReadMusicFile(WORD p1)
   WORD sVar2;
   
   FileRead(p1,(LONG)&DAT_75088,10);
-  FileRead(p1,(LONG)&DAT_7503e,(DAT_75090 + 1) * 2);
-  if ((DAT_75092 == 0) &&
-     (DAT_75092 = AllocBlockShort(*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2)),
-     DAT_75092 == 0)) {
+  FileRead(p1,(LONG)&SongOffsets,(SongCount + 1) * 2);
+  if ((MusicBuffer == 0) &&
+     (MusicBuffer = AllocBlockShort(*(WORD *)(&SongOffsets + (ULONG)SongCount * 2)),
+     MusicBuffer == 0)) {
     ShowError((LONG)LAB_4f19e /* "Insufficient memory in MLoad" */);
     uVar1 = 0;
   }
   else {
-    sVar2 = FileRead(p1,DAT_75092,*(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
-    uVar1 = (ULONG)(UWORD)(WORD)(sVar2 == *(WORD *)(&DAT_7503e + (ULONG)DAT_75090 * 2));
+    sVar2 = FileRead(p1,MusicBuffer,*(WORD *)(&SongOffsets + (ULONG)SongCount * 2));
+    uVar1 = (ULONG)(UWORD)(WORD)(sVar2 == *(WORD *)(&SongOffsets + (ULONG)SongCount * 2));
   }
   return uVar1;
 }

@@ -18,7 +18,7 @@
 	xref	_ALV_70744
 	xref	_Combatants
 	xref	_DAT_76c50
-	xref	_DAT_76d44
+	xref	_AreaCount
 
 	section	text,code
 
@@ -79,7 +79,7 @@ _LAB_2a9fe:
 	move.l	0(a0,d1.l),d1
 	cmp.l	a3,d1
 	beq.w	_LAB_2aa26
-	cmp.b	_DAT_76d44(a4),d2
+	cmp.b	_AreaCount(a4),d2
 	bcc.w	_LAB_2aa26
 	addq.b	#1,d2
 	bra.w	_LAB_2a9fe

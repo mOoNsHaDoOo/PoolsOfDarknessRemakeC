@@ -7,9 +7,9 @@
 	xdef	_DAT_747f4
 	xdef	_DAT_747fa
 	xdef	_DAT_747fc
-	xdef	_DAT_747fe
-	xdef	_DAT_74800
-	xdef	_DAT_74802
+	xdef	_MusicMasterVolume
+	xdef	_MusicFilterOn
+	xdef	_MusicInitialTempo
 	xdef	_DAT_74804
 	xdef	_DAT_74806
 	xdef	_DAT_74808
@@ -43,11 +43,11 @@ _DAT_747fa:
 	dc.b	$00,$00
 _DAT_747fc:
 	dc.b	$00,$00
-_DAT_747fe:
+_MusicMasterVolume:
 	dc.b	$00,$00
-_DAT_74800:
+_MusicFilterOn:
 	dc.b	$00,$00
-_DAT_74802:
+_MusicInitialTempo:
 	dc.b	$00,$00
 _DAT_74804:
 	dc.b	$00,$00

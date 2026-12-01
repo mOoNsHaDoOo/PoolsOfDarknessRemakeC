@@ -43,7 +43,7 @@
 	xref	_ALV_70bb2
 	xref	_ALV_70bd6
 	xref	_ALV_70bdc
-	xref	_DAT_77d94
+	xref	_RandomSeed
 
 	section	text,code
 
@@ -133,12 +133,12 @@ _LAB_4e458:
 	move.l	a0,d1
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	move.l	d0,d2
-	move.l	_DAT_77d94(a4),d0
+	move.l	_RandomSeed(a4),d0
 	move.l	#$6d25,d1
 	jsr	_ALV_70bd6(a4)                     ; far call -> _FUN_5a91a
 	addq.l	#1,d0
-	move.l	d0,_DAT_77d94(a4)
-	move.l	_DAT_77d94(a4),d0
+	move.l	d0,_RandomSeed(a4)
+	move.l	_RandomSeed(a4),d0
 	andi.l	#$3fffffff,d0
 	move.l	d2,d1
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2

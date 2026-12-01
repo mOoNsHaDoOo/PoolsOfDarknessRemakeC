@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_70d42;
 extern volatile UBYTE DAT_71c3a;
-extern volatile UBYTE DAT_75e27;
-extern volatile BYTE DAT_75e28;
 extern volatile GameVars * GameVars;
+extern volatile BYTE MagicOn;
 extern volatile SpellInfo SpellTable[128];
+extern volatile UBYTE UndeadMonsterCount;
 
 /*
  * AiTryTurnUndead   [$16828, original module m16828]
@@ -30,7 +30,7 @@ BYTE AiTryTurnUndead(Player *p1)
     return '\0';
   }
   (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0xd;
-  if ((p1->turn->turned_undead < DAT_75e27) &&
+  if ((p1->turn->turned_undead < UndeadMonsterCount) &&
      (((sVar1 = ClassLevel(p1,0), (BYTE)sVar1 != '\0' || (sVar1 = ClassLevel(p1,3), 2 < (UBYTE)sVar1)
        ) && (cVar2 = FindUndead(p1,((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)&(*(UBYTE *)((UBYTE *)frame_ + 3))), cVar2 != '\0')))) {
     cVar3 = 1;
@@ -64,7 +64,7 @@ BYTE AiTryCast(Player *p1)
   
   if (p1->turn->fleeing == 0) {
     if (((GameVars->no_magic == 0) && (p1->turn->can_cast != 0)) &&
-       ((0x7e < p1->control || (DAT_75e28 != '\0')))) {
+       ((0x7e < p1->control || (MagicOn != '\0')))) {
       local_9[0] = '\0';
       bVar3 = AiChooseSpell(p1);
       sVar1 = ClassLevel(p1,2);

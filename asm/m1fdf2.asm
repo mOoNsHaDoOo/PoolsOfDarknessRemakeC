@@ -21,7 +21,7 @@
 	xref	_EclOperandType
 	xref	_EclOperandLo
 	xref	_EclOperandHi
-	xref	_DAT_76f6e
+	xref	_EclStrings
 
 	section	text,code
 
@@ -90,7 +90,7 @@ _LAB_20294:
 	moveq	#0,d0
 	move.b	d3,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	clr.b	0(a0,d0.l)
 _LAB_202a4:
 	bra.w	_LAB_2030c

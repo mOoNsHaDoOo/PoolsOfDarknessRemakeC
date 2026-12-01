@@ -28,11 +28,11 @@
 	xref	_RestMinutes
 	xref	_RestTensOfMinutes
 	xref	_RestHours
-	xref	_DAT_757ba
+	xref	_RestDays
 	xref	_DAT_75b44
 	xref	_DAT_75b81
-	xref	_DAT_75b8a
-	xref	_DAT_75b8c
+	xref	_RestInProgress
+	xref	_RestEncounterCounter
 
 	section	text,code
 
@@ -147,7 +147,7 @@ _LAB_132dc:
 	jsr	_PrintRestTime
 	lea	10(sp),sp
 _LAB_13316:
-	move.b	#1,_DAT_75b8a(a4)
+	move.b	#1,_RestInProgress(a4)
 	tst.b	d3
 	beq.w	_LAB_13332
 	jsr	_RestTimeMenu
@@ -165,7 +165,7 @@ _LAB_13332:
 _LAB_13334:
 	tst.b	d2
 	bne.w	_LAB_1343e
-	tst.w	_DAT_757ba(a4)
+	tst.w	_RestDays(a4)
 	bhi.w	_LAB_13354
 	tst.w	_RestHours(a4)
 	bhi.w	_LAB_13354
@@ -222,13 +222,13 @@ _LAB_133aa:
 	tst.b	43(a0)
 	lea	10(sp),sp
 	bls.w	_LAB_1343a
-	addq.w	#1,_DAT_75b8c(a4)
+	addq.w	#1,_RestEncounterCounter(a4)
 	movea.l	_GameVars(a4),a0
 	moveq	#0,d0
 	move.b	43(a0),d0
-	cmp.w	_DAT_75b8c(a4),d0
+	cmp.w	_RestEncounterCounter(a4),d0
 	bhi.w	_LAB_1343a
-	clr.w	_DAT_75b8c(a4)
+	clr.w	_RestEncounterCounter(a4)
 	move.w	#$64,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
@@ -259,7 +259,7 @@ _LAB_1343e:
 	move.w	#$11,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	clr.b	_DAT_75b8a(a4)
+	clr.b	_RestInProgress(a4)
 	move.b	d6,d0
 	ext.w	d0
 	addq.w	#8,sp

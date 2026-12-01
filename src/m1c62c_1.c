@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_749a6;
-extern volatile UWORD DAT_749a8;
-extern volatile UWORD DAT_76e78;
-extern volatile UWORD DAT_76e7a;
+extern volatile UWORD HeadGridCol;
+extern volatile UWORD HeadGridRow;
 extern volatile UBYTE IconEditorMode;
+extern volatile UWORD IconGridClickX;
+extern volatile UWORD IconGridClickY;
 extern volatile BYTE ModifyingNewCharacter;
 
 /*
@@ -30,10 +30,10 @@ void ChooseIconHead(void)
 
 {
   DrawHeadChoices();
-  DAT_76e78 = 0;
-  DAT_76e7a = 0;
-  DAT_749a8 = 0;
-  DAT_749a6 = 0;
+  HeadGridRow = 0;
+  HeadGridCol = 0;
+  IconGridClickX = 0;
+  IconGridClickY = 0;
   InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(5);

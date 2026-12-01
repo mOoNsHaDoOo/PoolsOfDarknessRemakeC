@@ -8,7 +8,7 @@
 	xref	_DumpResourceGroups
 	xref	_PurgeResourceGroup
 	xref	_ALV_7088e
-	xref	_DAT_752b6
+	xref	_ResourceMemEnd
 	xref	_ResourceGroupCount
 	xref	_ResourceTable
 
@@ -27,7 +27,7 @@ _LAB_5119c:
 	ext.l	d0
 	asl.l	#2,d0
 	lea	_ResourceTable(a4),a0
-	move.l	_DAT_752b6(a4),d1
+	move.l	_ResourceMemEnd(a4),d1
 	sub.l	0(a0,d0.l),d1
 	cmp.l	d2,d1
 	blt.w	_LAB_511bc

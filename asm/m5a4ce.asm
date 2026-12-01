@@ -19,16 +19,16 @@
 	xref	_DAT_73fae
 	xref	_DAT_73fb0
 	xref	_DOSBase
-	xref	_DAT_77f90
+	xref	_StartupStackPtr
 	xref	_SysBase
 	xref	_DAT_77f98
 	xref	_DAT_77f9c
 	xref	_DAT_77fa0
-	xref	_DAT_77fa2
-	xref	_DAT_77fa6
-	xref	_DAT_77faa
+	xref	_WBenchMsg
+	xref	_StartupArgv
+	xref	_StartupArgc
 	xref	_DAT_77fac
-	xref	_DAT_77fae
+	xref	_CmdLineBuffer
 	xref	_DAT_77fb2
 	xref	_LinkerDB
 
@@ -69,7 +69,7 @@ _FUN_5a4d6:
 	movea.l	_SysBase(a4),a6
 	jsr	-108(a6)                           ; exec.library Alert(alertNum:D7, parameters:A5)
 	move.l	(sp)+,d7
-	movea.l	_DAT_77f90(a4),sp
+	movea.l	_StartupStackPtr(a4),sp
 	rts
 _LAB_5a51c:
 	movea.l	_DAT_77f98(a4),a0
@@ -78,8 +78,8 @@ _LAB_5a51c:
 	move.w	#1,16(a0)
 	movea.l	_DAT_77f98(a4),a0
 	move.w	#1,10(a0)
-	movea.l	_DAT_77f90(a4),a0
-	move.l	_DAT_77f90(a4),d0
+	movea.l	_StartupStackPtr(a4),a0
+	move.l	_StartupStackPtr(a4),d0
 	sub.l	4(a0),d0
 	addq.l	#8,d0
 	move.l	d0,_DAT_77f9c(a4)
@@ -111,21 +111,21 @@ _LAB_5a596:
 	lea	92(a2),a0
 	movea.l	_SysBase(a4),a6
 	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
-	move.l	d0,_DAT_77fa2(a4)
-	movea.l	_DAT_77fa2(a4),a0
+	move.l	d0,_WBenchMsg(a4)
+	movea.l	_WBenchMsg(a4),a0
 	tst.l	36(a0)
 	beq.w	_LAB_5a5da
-	movea.l	_DAT_77fa2(a4),a0
+	movea.l	_WBenchMsg(a4),a0
 	movea.l	36(a0),a0
 	move.l	(a0),d1
 	movea.l	_DOSBase(a4),a6
 	jsr	-126(a6)                           ; dos.library CurrentDir(lock:D1)
-	move.l	_DAT_77fa2(a4),-(sp)
+	move.l	_WBenchMsg(a4),-(sp)
 	move.l	a2,-(sp)
 	jsr	_FUN_5a80a(pc)
 	addq.w	#8,sp
 _LAB_5a5da:
-	move.l	_DAT_77fa2(a4),_DAT_77fa6(a4)
+	move.l	_WBenchMsg(a4),_StartupArgv(a4)
 _LAB_5a5e0:
 	movea.l	_DOSBase(a4),a6
 	jsr	-54(a6)                            ; dos.library Input()
@@ -147,8 +147,8 @@ _LAB_5a5e0:
 	movea.l	_DAT_77f98(a4),a0
 	move.l	d0,12(a0)
 _LAB_5a624:
-	move.l	_DAT_77fa6(a4),-(sp)
-	move.w	_DAT_77faa(a4),-(sp)
+	move.l	_StartupArgv(a4),-(sp)
+	move.w	_StartupArgc(a4),-(sp)
 	jsr	_ALV_70198(a4)                     ; far call -> _GameMain
 	addq.w	#6,sp
 	move.w	d0,-(sp)
@@ -195,7 +195,7 @@ _LAB_5a674:
 	move.l	a0,d0
 	movea.l	_SysBase(a4),a6
 	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	move.l	d0,_DAT_77fae(a4)
+	move.l	d0,_CmdLineBuffer(a4)
 	bne.w	_LAB_5a69e
 _LAB_5a698:
 	movem.l	(sp)+,d2-d5/a2-a3/a6
@@ -208,23 +208,23 @@ _LAB_5a69e:
 	move.l	a0,-(sp)
 	lea	1(a2),a0
 	move.l	a0,-(sp)
-	move.l	_DAT_77fae(a4),-(sp)
+	move.l	_CmdLineBuffer(a4),-(sp)
 	jsr	_FUN_5a8ea
 	pea	_FUN_5a7e4(pc)
 	movea.w	d2,a0
-	adda.l	_DAT_77fae(a4),a0
+	adda.l	_CmdLineBuffer(a4),a0
 	move.l	a0,-(sp)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.l	d5,-(sp)
 	move.l	a3,-(sp)
-	move.l	_DAT_77fae(a4),-(sp)
+	move.l	_CmdLineBuffer(a4),-(sp)
 	jsr	_FUN_5a7e6(pc)
-	movea.l	_DAT_77fae(a4),a0
+	movea.l	_CmdLineBuffer(a4),a0
 	clr.b	0(a0,d2.w)
-	move.w	#1,_DAT_77faa(a4)
+	move.w	#1,_StartupArgc(a4)
 	movea.w	d2,a0
 	movea.l	a0,a2
-	adda.l	_DAT_77fae(a4),a2
+	adda.l	_CmdLineBuffer(a4),a2
 	addq.l	#1,a2
 	movea.l	a2,a3
 	lea	32(sp),sp
@@ -294,30 +294,30 @@ _LAB_5a776:
 	bne.w	_LAB_5a77c
 	subq.l	#1,a2
 _LAB_5a77c:
-	addq.w	#1,_DAT_77faa(a4)
+	addq.w	#1,_StartupArgc(a4)
 	bra.w	_LAB_5a6f0
 _LAB_5a784:
 	clr.b	(a3)
 	moveq	#0,d1
-	move.w	_DAT_77faa(a4),d0
+	move.w	_StartupArgc(a4),d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
 	movea.l	_SysBase(a4),a6
 	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	move.l	d0,_DAT_77fa6(a4)
+	move.l	d0,_StartupArgv(a4)
 	bne.w	_LAB_5a7a8
-	clr.w	_DAT_77faa(a4)
+	clr.w	_StartupArgc(a4)
 	bra.w	_LAB_5a698
 _LAB_5a7a8:
 	moveq	#0,d2
-	movea.l	_DAT_77fae(a4),a2
+	movea.l	_CmdLineBuffer(a4),a2
 	bra.w	_LAB_5a7cc
 _LAB_5a7b0:
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	movea.l	_DAT_77fa6(a4),a0
+	movea.l	_StartupArgv(a4),a0
 	move.l	a2,0(a0,d0.l)
 	move.l	a2,-(sp)
 	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
@@ -326,12 +326,12 @@ _LAB_5a7b0:
 	addq.w	#4,sp
 	addq.w	#1,d2
 _LAB_5a7cc:
-	cmp.w	_DAT_77faa(a4),d2
+	cmp.w	_StartupArgc(a4),d2
 	blt.w	_LAB_5a7b0
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#2,d0
-	movea.l	_DAT_77fa6(a4),a0
+	movea.l	_StartupArgv(a4),a0
 	clr.l	0(a0,d0.l)
 	bra.w	_LAB_5a698
 

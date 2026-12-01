@@ -6,9 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_757b0;
 extern volatile BYTE DAT_757b1;
 extern volatile UBYTE DAT_757c0;
+extern volatile UBYTE MenuSelection;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -60,7 +60,7 @@ void MemorizeMenu(void)
   else {
     bVar4 = false;
     (*(WORD *)((UBYTE *)frame_ + 0)) = -1;
-    DAT_757b0 = 1;
+    MenuSelection = 1;
     (*(BYTE *)((UBYTE *)frame_ + 3)) = BuildSpellList(5);
     if ((*(BYTE *)((UBYTE *)frame_ + 3)) == '\0') {
       ChooseSpell(5,5,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3)));

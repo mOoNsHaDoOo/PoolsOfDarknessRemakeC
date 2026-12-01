@@ -5,21 +5,21 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE ClassHitDice;
+extern volatile UBYTE ClassMasks;
+extern WORD * volatile CurrentListBox;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_7130a;
-extern volatile UBYTE DAT_71e81;
-extern volatile UBYTE DAT_71e91;
 extern volatile UBYTE DAT_71e98;
-extern volatile UBYTE DAT_71e9f;
 extern volatile LONG DAT_73492;
 extern UBYTE * volatile DAT_734e6;
-extern WORD * volatile DAT_74e20;
-extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_779c1;
 extern __far BYTE LAB_350c4[];
 extern __far BYTE LAB_350c7[];
 extern __far BYTE LAB_351cc[];
 extern volatile LONG LastClickTicks;
+extern volatile UBYTE MaxHitDiceLevels;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * PickCharacterMenu   [$33fc6, original module m33fc6]
@@ -35,10 +35,10 @@ WORD PickCharacterMenu(void)
   do {
     MenuInitEntries(1);
     bVar2 = ChooseMenu(DAT_73492,DAT_734e6,1,0);
-    if (DAT_757c6 != '\0') {
+    if (SpecialChoiceFlag != '\0') {
       if (bVar2 == 0x1b) {
         bVar2 = 1;
-        DAT_757c6 = '\0';
+        SpecialChoiceFlag = '\0';
       }
       else {
         PrintPartyRow(CurrentPlayer,0);
@@ -46,7 +46,7 @@ WORD PickCharacterMenu(void)
         PrintPartyRow(CurrentPlayer,1);
       }
     }
-  } while ((DAT_757c6 != '\0') || (bVar2 < 2));
+  } while ((SpecialChoiceFlag != '\0') || (bVar2 < 2));
   PrintPartyRow(CurrentPlayer,1);
   DAT_779c1 = uVar1;
   return (WORD)(bVar2 == 0);
@@ -99,16 +99,16 @@ void AdjustLevelHitPoints(Player *p1,WORD p2,WORD p3,WORD p4)
   uVar7 = 0;
   for (cVar6 = '\0'; cVar6 < 7; cVar6++) {
     if ((p1->level[(WORD)cVar6] != 0) &&
-       (((UWORD)(UBYTE)(&DAT_71e81)[(WORD)cVar6] & p2 & 0xffU) != 0)) {
-      if (p1->level[(WORD)cVar6] < (UBYTE)(&DAT_71e91)[(WORD)cVar6]) {
+       (((UWORD)(UBYTE)(&ClassMasks)[(WORD)cVar6] & p2 & 0xffU) != 0)) {
+      if (p1->level[(WORD)cVar6] < (UBYTE)(&MaxHitDiceLevels)[(WORD)cVar6]) {
         if (p1->level[(WORD)cVar6] < 2) {
           bVar8 = (&DAT_71e98)[(WORD)cVar6];
         }
         else {
           bVar8 = 1;
         }
-        sVar1 = RollDice((UWORD)bVar8,(UWORD)(UBYTE)(&DAT_71e9f)[(WORD)cVar6]);
-        sVar2 = RollDice((UWORD)bVar8,(UWORD)(UBYTE)(&DAT_71e9f)[(WORD)cVar6]);
+        sVar1 = RollDice((UWORD)bVar8,(UWORD)(UBYTE)(&ClassHitDice)[(WORD)cVar6]);
+        sVar2 = RollDice((UWORD)bVar8,(UWORD)(UBYTE)(&ClassHitDice)[(WORD)cVar6]);
         bVar4 = (UBYTE)sVar1;
         if ((UBYTE)sVar1 < (UBYTE)sVar2) {
           bVar4 = (UBYTE)sVar2;
@@ -234,8 +234,8 @@ void ListBoxClick(WORD p1,WORD p2,WORD p3)
   BYTE cVar2;
 
   
-  p3_00 = DAT_74e20;
-  FUN_5a3a4(*DAT_74e20 + 8000,DAT_74e20[1] + 8000,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
+  p3_00 = CurrentListBox;
+  FUN_5a3a4(*CurrentListBox + 8000,CurrentListBox[1] + 8000,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
   sVar1 = ListBoxSelect(p3_00[5] + ((*(WORD *)((UBYTE *)frame_ + 2)) >> 2),1,(UBYTE *)p3_00);
   if ((sVar1 == 1) && (*(LONG *)(p3_00 + 10) != 0)) {
     cVar2 = (**(CODE **)(p3_00 + 10))();

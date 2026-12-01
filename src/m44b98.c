@@ -46,7 +46,7 @@ BYTE CanUseSpellClass(Player *p1,WORD p2,WORD p3)
         sVar1 = ClassLevel(p1,5);
         cVar2 = '\0';
         if (((BYTE)sVar1 != '\0') &&
-           (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (GameMode != 5)))) {
+           (((p1->race != 5 || (p1->readied[2] == (Item *)0x0)) || (GameMode != GM_COMBAT)))) {
           cVar2 = 1;
         }
         sVar1 = ClassLevel(p1,4);

@@ -17,9 +17,9 @@
 	xref	_SpellTargets
 	xref	_GameMode
 	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_TargetY
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -31,7 +31,7 @@
 _SpellFear:
 	link.w	a5,#$fffc
 	movem.l	d2-d3/a2-a3,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	cmpi.b	#5,_GameMode(a4)
 	beq.w	_LAB_428d4
 _LAB_428cc:
@@ -42,7 +42,7 @@ _LAB_428d4:
 	movea.l	_CurrentPlayer(a4),a3
 	move.w	#6,-(sp)
 	move.w	#3,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -121,7 +121,7 @@ _LAB_429b8:
 _LAB_429ba:
 	cmp.b	_SpellTargetCount(a4),d2
 	bls.w	_LAB_42916
-	clr.b	_DAT_76c53(a4)
+	clr.b	_AreaSpell(a4)
 	bra.w	_LAB_428cc
 _LAB_429ca:
 	dc.b	'flees in terror',0

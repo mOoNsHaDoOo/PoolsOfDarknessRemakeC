@@ -8,12 +8,12 @@
 extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_734ce;
 extern UBYTE * volatile DAT_7357e;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_3e734[];
 extern __far BYTE LAB_3e74b[];
 extern __far BYTE LAB_3e75c[];
+extern volatile UBYTE MenuSelection;
+extern volatile BYTE SpecialChoiceFlag;
 extern Item * volatile TreasureItems;
 
 /*
@@ -57,7 +57,7 @@ void PickUpItems(void)
   (*(Item * *)((UBYTE *)frame_ + 6)) = TreasureItems;
   (*(UWORD *)((UBYTE *)frame_ + 4)) = 0;
   DrawPlainFrame();
-  DAT_757b0 = 1;
+  MenuSelection = 1;
   do {
     TakeItemsMenu(&(*(BYTE *)((UBYTE *)frame_ + 11)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 12)),(LONG)&(*(Item * *)((UBYTE *)frame_ + 6)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 4)));
     if ((*(BYTE *)((UBYTE *)frame_ + 11)) == '\0') {
@@ -111,7 +111,7 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
   UBYTE bVar2;
   BYTE cVar3;
   
-  DAT_757b0 = 1;
+  MenuSelection = 1;
   bVar1 = false;
   if (*p1 == '\0') {
     PickUpItems();
@@ -140,7 +140,7 @@ void TakeMenu(UBYTE *p1,UBYTE *p2)
         MenuInitEntries(2);
         bVar2 = WaitContinue((LONG)LAB_3e734 /* "Take:" */,"Money Items Exit",1,1);
       }
-      if (DAT_757c6 == '\0') {
+      if (SpecialChoiceFlag == '\0') {
         if (bVar2 == 0) {
           TakeMoney();
           RedrawScreen();

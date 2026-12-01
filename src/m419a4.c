@@ -5,18 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaCount;
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_76c50;
-extern volatile BYTE DAT_76c51;
-extern volatile UBYTE DAT_76c53;
-extern volatile UBYTE DAT_76d44;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_41aa8;
 extern __far BYTE LAB_41ba6[];
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
+extern volatile BYTE TargetY;
 
 /*
  * SpellFireball   [$419a4, original module m419a4]
@@ -32,7 +32,7 @@ void SpellFireball(void)
   WORD p5;
   UBYTE *p6;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   if (CastingSpell == 0x85) {
     sVar1 = RollDice(1,3);
     bVar2 = (BYTE)sVar1 * 2 + 1;
@@ -41,15 +41,15 @@ void SpellFireball(void)
     sVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
     bVar2 = (UBYTE)sVar1;
   }
-  if (GameVars->unk_022 == 0) {
-    FindInArea((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,2,0xff,1);
-    for (uVar3 = 1; (UBYTE)uVar3 <= DAT_76d44; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
+  if (GameVars->dungeon_area == 0) {
+    FindInArea((WORD)(BYTE)DAT_76c50,(WORD)TargetY,2,0xff,1);
+    for (uVar3 = 1; (UBYTE)uVar3 <= AreaCount; uVar3 = (ULONG)(UBYTE)((UBYTE)uVar3 + 1)) {
       *(ULONG *)(&SpellTargets + uVar3 * 4) = (&Combatants)[(UBYTE)(&DAT_76c50)[uVar3 * 4]]
       ;
     }
-    SpellTargetCount = DAT_76d44;
+    SpellTargetCount = AreaCount;
   }
-  CenterView((WORD)(BYTE)DAT_76c50,(WORD)DAT_76c51,0,8);
+  CenterView((WORD)(BYTE)DAT_76c50,(WORD)TargetY,0,8);
   if (CastingSpell == 0x73) {
     uVar4 = (UWORD)bVar2;
   }
@@ -75,7 +75,7 @@ void CounterEffectOnSide(WORD p1,WORD p2,LONG p3)
   BYTE cVar3;
   ULONG uVar4;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   sVar1 = SpellCasterLevel((UWORD)CastingSpell,0);
   cVar2 = (BYTE)sVar1;
   for (uVar4 = 1; (UBYTE)uVar4 <= SpellTargetCount; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {

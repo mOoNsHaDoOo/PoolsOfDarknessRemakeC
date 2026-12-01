@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_74ff5;
-extern volatile UBYTE DAT_74ff6;
 extern __far BYTE LAB_3fade[];
+extern volatile UBYTE ModuleSongPlaying;
 extern volatile BYTE MusicModuleLoaded;
 
 /*
@@ -38,7 +38,7 @@ void PlayModuleSong(WORD p1)
       ShowError((LONG)LAB_3fade /* "Song not found %d" */,p1);
     }
     FUN_5c796(0);
-    DAT_74ff6 = 1;
+    ModuleSongPlaying = 1;
   }
   return;
 }

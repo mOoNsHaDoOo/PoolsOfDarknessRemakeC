@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_779e0;
 extern __far BYTE LAB_374cc[];
+extern volatile BYTE VaultSlot;
 
 /*
  * SaveVaultFile   [$37490, original module m37490]
@@ -17,8 +17,8 @@ void SaveVaultFile(void)
 {
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  if (DAT_779e0 != 'Z') {
-    FormatTo((LONG)auStack_2d,(LONG)LAB_374cc /* "Vault%c.DAT" */,(WORD)DAT_779e0);
+  if (VaultSlot != 'Z') {
+    FormatTo((LONG)auStack_2d,(LONG)LAB_374cc /* "Vault%c.DAT" */,(WORD)VaultSlot);
     LoadFromDisk(0x53,auStack_2d,1,WriteVault);
   }
   return;

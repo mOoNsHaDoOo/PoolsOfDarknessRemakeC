@@ -19,9 +19,9 @@
 	xref	_ALV_70be8
 	xref	_DAT_7336e
 	xref	_DAT_73526
-	xref	_DAT_757c2
-	xref	_DAT_757c6
-	xref	_DAT_77934
+	xref	_TextListPool
+	xref	_SpecialChoiceFlag
+	xref	_CharacterSource
 
 	section	text,code
 
@@ -38,7 +38,7 @@ _DeleteCharacterMenu:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	move.b	#1,_DAT_77934(a4)
+	move.b	#1,_CharacterSource(a4)
 	move.w	#1,-(sp)
 	pea	-8(a5)
 	pea	-4(a5)
@@ -86,7 +86,7 @@ _LAB_28460:
 	move.l	_DAT_7336e(a4),-(sp)
 	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d2
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	38(sp),sp
 	beq.w	_LAB_284b4
 	cmpi.b	#$1b,d2
@@ -152,7 +152,7 @@ _LAB_2854e:
 	movea.l	42(a2),a0
 	move.l	42(a0),42(a2)
 _LAB_28562:
-	move.l	_DAT_757c2(a4),-(sp)
+	move.l	_TextListPool(a4),-(sp)
 	move.w	#$2e,-(sp)
 	move.l	-12(a5),-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
@@ -175,7 +175,7 @@ _LAB_28594:
 	movea.l	42(a2),a0
 	move.l	42(a0),42(a2)
 _LAB_285a6:
-	move.l	_DAT_757c2(a4),-(sp)
+	move.l	_TextListPool(a4),-(sp)
 	move.w	#$2e,-(sp)
 	move.l	a3,-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree

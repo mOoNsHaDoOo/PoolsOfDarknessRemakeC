@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_72fe6[];
-extern UBYTE * volatile DAT_757c2;
-extern volatile LONG DAT_77b7c;
-extern volatile UBYTE DAT_77b80;
 extern __far BYTE LAB_45486[];
 extern __far BYTE LAB_45489[];
 extern __far BYTE LAB_4548b[];
+extern volatile UBYTE SpellMenuIds;
+extern volatile LONG SpellMenuList;
 extern volatile UBYTE SpellNames;
 extern volatile SpellInfo SpellTable[128];
+extern UBYTE * volatile TextListPool;
 
 /*
  * AddSpellMenuEntry   [$452ee, original module m452ee]
@@ -27,10 +27,10 @@ void AddSpellMenuEntry(WORD p1)
   UBYTE bVar2;
   LONG local_8;
   
-  local_8 = DAT_77b7c;
-  if (DAT_77b7c == 0) {
-    PoolAlloc((UBYTE *)&local_8,0x2e,DAT_757c2);
-    DAT_77b7c = local_8;
+  local_8 = SpellMenuList;
+  if (SpellMenuList == 0) {
+    PoolAlloc((UBYTE *)&local_8,0x2e,TextListPool);
+    SpellMenuList = local_8;
     bVar2 = 0;
     uVar1 = 0;
   }
@@ -41,8 +41,8 @@ void AddSpellMenuEntry(WORD p1)
         uVar1++;
       }
     }
-    bVar2 = SpellTable[(UBYTE)(&DAT_77b80)[uVar1 - 1]].spell_level;
-    PoolAlloc((UBYTE *)(local_8 + 0x2a),0x2e,DAT_757c2);
+    bVar2 = SpellTable[(UBYTE)(&SpellMenuIds)[uVar1 - 1]].spell_level;
+    PoolAlloc((UBYTE *)(local_8 + 0x2a),0x2e,TextListPool);
     local_8 = *(LONG *)(local_8 + 0x2a);
   }
   *(ULONG *)(local_8 + 0x2a) = 0;
@@ -50,7 +50,7 @@ void AddSpellMenuEntry(WORD p1)
     strcpy(local_8,(LONG)(DAT_72fe6 /* "Special" */ +
                          (LONG)(WORD)(UWORD)SpellTable[(WORD)(p1 & 0x7f)].spell_level * 0x29));
     *(UBYTE *)(local_8 + 0x29) = 1;
-    PoolAlloc((UBYTE *)(local_8 + 0x2a),0x2e,DAT_757c2);
+    PoolAlloc((UBYTE *)(local_8 + 0x2a),0x2e,TextListPool);
     local_8 = *(LONG *)(local_8 + 0x2a);
     *(ULONG *)(local_8 + 0x2a) = 0;
   }
@@ -64,6 +64,6 @@ void AddSpellMenuEntry(WORD p1)
                   *(ULONG *)(&SpellNames + (LONG)(WORD)(p1 & 0x7f) * 4));
   strcpy(local_8,p2);
   *(UBYTE *)(local_8 + 0x29) = 0;
-  (&DAT_77b80)[uVar1] = (UBYTE)p1 & 0x7f;
+  (&SpellMenuIds)[uVar1] = (UBYTE)p1 & 0x7f;
   return;
 }

@@ -14,10 +14,7 @@ extern volatile UBYTE DAT_77925;
 extern volatile UBYTE DAT_77926;
 extern volatile UBYTE DAT_77927;
 extern volatile UBYTE DAT_77928;
-extern volatile BYTE DAT_77b24;
-extern volatile UBYTE DAT_77b25;
 extern volatile UBYTE DAT_77b4e;
-extern volatile UBYTE DAT_77b4f;
 extern UBYTE DAT_77b50;
 extern __far BYTE LAB_3f16e[];
 extern __far BYTE LAB_3f16f[];
@@ -26,6 +23,9 @@ extern __far BYTE LAB_3f190[];
 extern __far BYTE LAB_3f1a1[];
 extern __far BYTE LAB_3f1aa[];
 extern __far BYTE LAB_3f1be[];
+extern volatile UBYTE ProtectionAnswer;
+extern volatile BYTE ProtectionTries;
+extern volatile UBYTE ProtectionWordIndex;
 
 /*
  * JournalWordCheck   [$3ef4a, original module m3ef4a]
@@ -43,20 +43,20 @@ BYTE JournalWordCheck(void)
   
   ClearMem((LONG)&DAT_77924,5);
   DrawPlainFrame();
-  DAT_77b24 = '\0';
+  ProtectionTries = '\0';
   do {
-    DAT_77b24++;
-    strcpy((LONG)&DAT_77b25,(LONG)LAB_3f16e);
+    ProtectionTries++;
+    strcpy((LONG)&ProtectionAnswer,(LONG)LAB_3f16e);
     DAT_77925 = 1;
     sVar2 = Random(0x15);
     DAT_77b4e = (UBYTE)sVar2;
     do {
       sVar2 = Random(3);
-      DAT_77b4f = (UBYTE)sVar2;
-    } while ((&DAT_7236f)[(ULONG)DAT_77b4f + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14] == -1);
-    DecodeJournalWord((LONG)&DAT_77b25,*(UBYTE **)
+      ProtectionWordIndex = (UBYTE)sVar2;
+    } while ((&DAT_7236f)[(ULONG)ProtectionWordIndex + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14] == -1);
+    DecodeJournalWord((LONG)&ProtectionAnswer,*(UBYTE **)
                                (&DAT_72372 +
-                               (ULONG)DAT_77b4f * 4 + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14));
+                               (ULONG)ProtectionWordIndex * 4 + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14));
     PrintAt(3,2,0xb,0,(LONG)LAB_3f16f /* " journal, page " */);
     pcVar5 = ")\t\t\t\t ";
     lVar1 = ByteToText((UWORD)(UBYTE)(&DAT_7236e)[(LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
@@ -66,7 +66,7 @@ BYTE JournalWordCheck(void)
     uVar3 = 3;
     uVar4 = 0xf1a6;
     lVar1 = ByteToText((UWORD)(UBYTE)(&DAT_7236f)
-                                   [(ULONG)DAT_77b4f + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
+                                   [(ULONG)ProtectionWordIndex + (LONG)(WORD)(UWORD)DAT_77b4e * 0x14]);
     lVar1 = FormatText((LONG)LAB_3f1a1 /* "%s%s" */,(LONG)lVar1,uVar3,uVar4);
     PrintAt(0x13,4,7,0,lVar1);
     PrintAt(3,6,0xb,0,(LONG)LAB_3f1aa /* " type anything.    " */);
@@ -77,10 +77,10 @@ BYTE JournalWordCheck(void)
     lVar1 = InputTextLine((LONG)LAB_3f1be /* "Enter " */,9,0,0x14);
     strcpy((LONG)&DAT_77b50,lVar1);
     DAT_77926 = 1;
-  } while ((DAT_77b24 != 3) &&
-          (sVar2 = StringsEqualNoCase(&DAT_77b25,&DAT_77b25), sVar2 == 0));
+  } while ((ProtectionTries != 3) &&
+          (sVar2 = StringsEqualNoCase(&ProtectionAnswer,&ProtectionAnswer), sVar2 == 0));
   DAT_77927 = 1;
-  sVar2 = StringsEqualNoCase(&DAT_77b25,&DAT_77b25);
+  sVar2 = StringsEqualNoCase(&ProtectionAnswer,&ProtectionAnswer);
   DAT_77928 = 1;
   return sVar2 != 0;
 }

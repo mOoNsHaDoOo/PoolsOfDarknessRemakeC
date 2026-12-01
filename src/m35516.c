@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_77934;
+extern volatile BYTE CharacterSource;
 extern __far BYTE LAB_3558a[];
 extern __far BYTE LAB_3558d[];
 
@@ -25,10 +25,10 @@ void ListCharacterFiles(UBYTE *p1,UBYTE *p2,WORD p3)
     *(ULONG *)p1 = 0;
   }
   else {
-    if (DAT_77934 == 1) {
+    if (CharacterSource == 1) {
       ScanCharacterFiles((LONG)LAB_3558a /* "pc" */,p1,p2);
     }
-    else if (DAT_77934 == 2) {
+    else if (CharacterSource == 2) {
       ScanCharacterFiles((LONG)LAB_3558d /* "who" */,p1,p2);
     }
     if (*(LONG *)p1 == 0) {

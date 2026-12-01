@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BitMasks;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_721a8;
 extern __far BYTE LAB_3b616[];
 extern volatile LONG PooledMoney;
 extern volatile SpellInfo SpellTable[128];
@@ -54,7 +54,7 @@ void ForgetMageSpells(void)
     if (SpellTable[uVar2].spell_class == 2) {
       iVar1 = (WORD)uVar2;
       CurrentPlayer->known_spells[(WORD)((ULONG)(LONG)iVar1 / 8)] =
-           ~(&DAT_721a8)[(WORD)((ULONG)(LONG)iVar1 % 8)] &
+           ~(&BitMasks)[(WORD)((ULONG)(LONG)iVar1 % 8)] &
            CurrentPlayer->known_spells[(WORD)((ULONG)(LONG)iVar1 / 8)];
     }
   }

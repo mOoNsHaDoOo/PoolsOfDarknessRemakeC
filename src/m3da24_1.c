@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_77436;
 extern __far BYTE LAB_3dab4[];
+extern UBYTE * volatile PicFilePicture;
 
 /*
  * Show3DSprite   [$3da52, original module m3da24_1]
@@ -19,9 +19,9 @@ void Show3DSprite(WORD p1)
     ShowError((LONG)LAB_3dab4 /* "Illegal range in Show3DSprite." */);
     QuitGame();
   }
-  if (DAT_77436 != (UBYTE *)0x0) {
-    DrawPictureFrameAtCell(3,3,p1 & 0xff,DAT_77436);
-    SetCurrentPicture(DAT_77436);
+  if (PicFilePicture != (UBYTE *)0x0) {
+    DrawPictureFrameAtCell(3,3,p1 & 0xff,PicFilePicture);
+    SetCurrentPicture(PicFilePicture);
     WaitMillis(300);
     UpdateScreen();
   }

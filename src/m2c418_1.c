@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_721b1;
-extern volatile BYTE DAT_721b2;
-extern volatile BYTE DAT_721b3;
-extern volatile UBYTE DAT_74d18;
-extern volatile LONG DAT_74d78;
+extern volatile LONG CurrentPicture;
+extern volatile BYTE DrawMode;
+extern volatile BYTE DrawingOnFront;
+extern volatile BYTE PaletteChanged;
+extern volatile UBYTE PicturePalette;
 
 /*
  * UpdateScreen   [$2c5e8, original module m2c418_1]
@@ -27,8 +27,8 @@ void UpdateScreen(void)
   WORD p3;
   UBYTE auStack_64 [160];   /* Ghidra: 96 */
   
-  if (DAT_721b2 == '\0') {
-    if ((DAT_721b3 != '\0') && (DAT_74d78 != 0)) {
+  if (DrawMode == '\0') {
+    if ((PaletteChanged != '\0') && (CurrentPicture != 0)) {
       p3 = 0x60;
       p2_00 = auStack_64;
       p2 = 0;
@@ -39,7 +39,7 @@ void UpdateScreen(void)
       do {
         iVar3 = 0;
         do {
-          auStack_64[(LONG)iVar3 + (LONG)iVar2 * 3] = (&DAT_74d18)[(LONG)iVar3 + (LONG)iVar2 * 3]
+          auStack_64[(LONG)iVar3 + (LONG)iVar2 * 3] = (&PicturePalette)[(LONG)iVar3 + (LONG)iVar2 * 3]
           ;
           iVar3++;
         } while (iVar3 < 3);
@@ -49,9 +49,9 @@ void UpdateScreen(void)
         iVar2++;
       } while (iVar2 < 0x20);
     }
-    if (DAT_721b1 == '\0') {
-      if (DAT_721b3 != '\0') {
-        if (DAT_74d78 == 0) {
+    if (DrawingOnFront == '\0') {
+      if (PaletteChanged != '\0') {
+        if (CurrentPicture == 0) {
           LoadResourcePalette(0,0,0);
         }
         else {
@@ -60,19 +60,19 @@ void UpdateScreen(void)
       }
     }
     else {
-      if (DAT_721b3 == '\0') {
+      if (PaletteChanged == '\0') {
         SwapScreens();
       }
-      else if (DAT_74d78 == 0) {
+      else if (CurrentPicture == 0) {
         LoadResourcePalette(0,0,1,1);
       }
       else {
         SetPaletteSwap((LONG)auStack_64);
       }
       SelectDrawBuffer(1);
-      DAT_721b1 = '\0';
+      DrawingOnFront = '\0';
     }
-    DAT_721b3 = '\0';
+    PaletteChanged = '\0';
   }
   return;
 }

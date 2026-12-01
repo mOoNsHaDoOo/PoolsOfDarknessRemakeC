@@ -5,18 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BitMasks;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_721a8;
 extern volatile BYTE DAT_72fe6[];
-extern UBYTE * volatile DAT_757c2;
-extern volatile BYTE DAT_779be;
 extern Item * volatile DAT_77a3e;
-extern volatile LONG DAT_77b7c;
-extern volatile UBYTE DAT_77b80;
-extern volatile ULONG DAT_77c14;
-extern volatile UBYTE DAT_77d77;
+extern volatile UBYTE ItemSpellCount;
 extern ItemType * volatile ItemTypes;
+extern volatile BYTE SpellFromItem;
+extern volatile UBYTE SpellMenuIds;
+extern volatile ULONG SpellMenuItems;
+extern volatile LONG SpellMenuList;
 extern volatile SpellInfo SpellTable[128];
+extern UBYTE * volatile TextListPool;
 
 /*
  * AddItemSpells   [$45728, original module m45728]
@@ -44,8 +44,8 @@ void AddItemSpells(WORD p1,WORD p2)
            (cVar2 = CanUseSpellClass(CurrentPlayer,(UWORD)DAT_77a3e->spell_slot[(WORD)uVar3],1),
            cVar2 != '\0')) {
           AddSpellMenuEntry((UWORD)DAT_77a3e->spell_slot[(WORD)uVar3]);
-          (&DAT_77c14)[DAT_77d77] = DAT_77a3e;
-          DAT_77d77++;
+          (&SpellMenuItems)[ItemSpellCount] = DAT_77a3e;
+          ItemSpellCount++;
         }
       }
     }
@@ -64,10 +64,10 @@ void GatherItemSpells(WORD p1)
   
   iVar1 = 0;
   do {
-    (&DAT_77c14)[iVar1] = 0;
+    (&SpellMenuItems)[iVar1] = 0;
     iVar1++;
   } while (iVar1 < 0x33);
-  DAT_77d77 = 0;
+  ItemSpellCount = 0;
   for (DAT_77a3e = DAT_77a3e->contents; DAT_77a3e != (Item *)0x0;
       DAT_77a3e = DAT_77a3e->contents) {
     AddItemSpells((WORD)(BYTE)p1,0);
@@ -88,10 +88,10 @@ void CollectItemSpells(WORD p1,WORD p2)
   
   iVar3 = 0;
   do {
-    (&DAT_77c14)[iVar3] = 0;
+    (&SpellMenuItems)[iVar3] = 0;
     iVar3++;
   } while (iVar3 < 0x33);
-  DAT_77d77 = 0;
+  ItemSpellCount = 0;
   for (DAT_77a3e = CurrentPlayer->items; DAT_77a3e != (Item *)0x0;
       DAT_77a3e = DAT_77a3e->next) {
     cVar2 = ItemHoldsSpells((Player *)DAT_77a3e);
@@ -133,8 +133,8 @@ BYTE BuildSpellList(WORD p1)
   
   bVar1 = true;
   cVar6 = '\0';
-  DAT_77b7c = 0;
-  ClearMem((LONG)&DAT_77b80,0x93);
+  SpellMenuList = 0;
+  ClearMem((LONG)&SpellMenuIds,0x93);
   if ((p1 & 0xffU) < 8) {
                     /* WARNING: Switch is manually overridden */
     switch((p1 & 0xffU) + (p1 & 0xffU)) {
@@ -150,7 +150,7 @@ BYTE BuildSpellList(WORD p1)
     case 2:
       uVar3 = 1;
       while (p2 = (UWORD)uVar3, p2 < 0x7f) {
-        if (((((&DAT_721a8)[(ULONG)(p2 - 1) & 7] & CurrentPlayer->known_spells[p2 - 1 >> 3]) != 0
+        if (((((&BitMasks)[(ULONG)(p2 - 1) & 7] & CurrentPlayer->known_spells[p2 - 1 >> 3]) != 0
              ) && (CurrentPlayer->spells_per_level
                    [(LONG)(WORD)(SpellTable[uVar3].spell_level - 1) +
                     (LONG)(WORD)(BYTE)SpellTable[uVar3].spell_class * 9] != 0)) &&
@@ -161,7 +161,7 @@ BYTE BuildSpellList(WORD p1)
       }
       break;
     case 4:
-      DAT_77d77 = 0;
+      ItemSpellCount = 0;
       AddItemSpells(0,0);
       bVar1 = false;
       break;
@@ -174,7 +174,7 @@ BYTE BuildSpellList(WORD p1)
         if (((CurrentPlayer->spells_per_level[(LONG)(WORD)(UWORD)SpellTable[uVar3].spell_level + 0x11]
               != 0) && (SpellTable[uVar3].spell_class == 2)) &&
            (p1_00 = (WORD)uVar3,
-           ((&DAT_721a8)[(p1_00 + -1) % 8] & CurrentPlayer->known_spells[(p1_00 + -1) / 8]) == 0)
+           ((&BitMasks)[(p1_00 + -1) % 8] & CurrentPlayer->known_spells[(p1_00 + -1) / 8]) == 0)
            ) {
           InsertSpellEntry(p1_00);
         }
@@ -198,24 +198,24 @@ BYTE BuildSpellList(WORD p1)
       bVar1 = false;
     }
   }
-  if (DAT_77b7c != 0) {
+  if (SpellMenuList != 0) {
     if (bVar1) {
       uVar3 = 0;
-      bVar4 = SpellTable[DAT_77b80].spell_level;
-      PoolAlloc((UBYTE *)&local_8,0x2e,DAT_757c2);
-      *(LONG *)(local_8 + 0x2a) = DAT_77b7c;
-      DAT_77b7c = local_8;
+      bVar4 = SpellTable[SpellMenuIds].spell_level;
+      PoolAlloc((UBYTE *)&local_8,0x2e,TextListPool);
+      *(LONG *)(local_8 + 0x2a) = SpellMenuList;
+      SpellMenuList = local_8;
       strcpy(local_8,(LONG)(DAT_72fe6 /* "Special" */ +
-                           (LONG)(WORD)(UWORD)SpellTable[DAT_77b80].spell_level * 0x29));
-      *(UBYTE *)(DAT_77b7c + 0x29) = 1;
-      p1_01 = DAT_77b7c;
+                           (LONG)(WORD)(UWORD)SpellTable[SpellMenuIds].spell_level * 0x29));
+      *(UBYTE *)(SpellMenuList + 0x29) = 1;
+      p1_01 = SpellMenuList;
       do {
         bVar5 = bVar4;
-        if ((&DAT_77b80)[uVar3] != '\0') {
-          bVar5 = SpellTable[(&DAT_77b80)[uVar3]].spell_level;
+        if ((&SpellMenuIds)[uVar3] != '\0') {
+          bVar5 = SpellTable[(&SpellMenuIds)[uVar3]].spell_level;
         }
         if (bVar4 < bVar5) {
-          PoolAlloc((UBYTE *)&local_8,0x2e,DAT_757c2);
+          PoolAlloc((UBYTE *)&local_8,0x2e,TextListPool);
           *(ULONG *)(local_8 + 0x2a) = *(ULONG *)(p1_01 + 0x2a);
           *(LONG *)(p1_01 + 0x2a) = local_8;
           p1_01 = *(LONG *)(p1_01 + 0x2a);
@@ -242,7 +242,7 @@ BYTE SpellRange(WORD p1)
   WORD sVar1;
   UBYTE bVar2;
   
-  if (DAT_779be == '\0') {
+  if (SpellFromItem == '\0') {
     sVar1 = SpellCasterLevel(p1 & 0xff,0);
     bVar2 = SpellTable[(UBYTE)p1].range_base + (BYTE)sVar1 * SpellTable[(UBYTE)p1].range_per_level;
   }

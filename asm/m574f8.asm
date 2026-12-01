@@ -35,14 +35,14 @@
 	xref	_ALV_70bc4
 	xref	_ALV_70bdc
 	xref	_ALV_70bee
-	xref	_DAT_73f24
+	xref	_AudioChannelRequests
 	xref	_DAT_73f2c
-	xref	_DAT_73f44
-	xref	_DAT_73f45
+	xref	_SamplePlaying
+	xref	_SampleLibrarySet
 	xref	_DAT_73f46
-	xref	_DAT_75720
-	xref	_DAT_75722
-	xref	_DAT_75726
+	xref	_SampleLibrary
+	xref	_SampleBuffer
+	xref	_GadgetRepeatTicks
 	xref	_GadgetTable
 
 	section	text,code
@@ -75,10 +75,10 @@ _LAB_575f2:
 	addq.l	#2,a2
 	addq.l	#2,a2
 	move.w	(a2)+,d2
-	tst.b	_DAT_73f45(a4)
+	tst.b	_SampleLibrarySet(a4)
 	beq.w	_LAB_57624
 	move.w	d3,-(sp)
-	move.b	_DAT_75720(a4),d0
+	move.b	_SampleLibrary(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
@@ -128,9 +128,9 @@ _PlaySample:
 	move.l	d2,d1
 	jsr	_ALV_70bdc(a4)                     ; far call -> _FUN_5aac2
 	move.l	d0,d2
-	tst.b	_DAT_73f44(a4)
+	tst.b	_SamplePlaying(a4)
 	beq.w	_LAB_576b4
-	move.l	_DAT_73f24(a4),-(sp)
+	move.l	_AudioChannelRequests(a4),-(sp)
 	jsr	_WaitIO
 	move.l	_DAT_73f2c(a4),-(sp)
 	jsr	_WaitIO
@@ -141,7 +141,7 @@ _LAB_576b4:
 	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
 	addq.w	#4,sp
 	move.w	d0,-(sp)
-	move.l	_DAT_75722(a4),-(sp)
+	move.l	_SampleBuffer(a4),-(sp)
 	lea	6(a2),a0
 	move.l	a0,-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
@@ -149,17 +149,17 @@ _LAB_576b4:
 	move.w	#$2d,-(sp)
 	move.w	d2,-(sp)
 	move.l	d3,-(sp)
-	move.l	_DAT_75722(a4),-(sp)
-	move.l	_DAT_73f24(a4),-(sp)
+	move.l	_SampleBuffer(a4),-(sp)
+	move.l	_AudioChannelRequests(a4),-(sp)
 	jsr	_StartAudioIO
 	move.w	#1,-(sp)
 	move.w	#$2d,-(sp)
 	move.w	d2,-(sp)
 	move.l	d3,-(sp)
-	move.l	_DAT_75722(a4),-(sp)
+	move.l	_SampleBuffer(a4),-(sp)
 	move.l	_DAT_73f2c(a4),-(sp)
 	jsr	_StartAudioIO
-	move.b	#1,_DAT_73f44(a4)
+	move.b	#1,_SamplePlaying(a4)
 	lea	46(sp),sp
 	movem.l	(sp)+,d2-d3/a2
 	rts
@@ -993,7 +993,7 @@ _LAB_57ff6:
 	btst	#2,28(a2)
 	beq.w	_LAB_58006
 	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	move.l	d0,_DAT_75726(a4)
+	move.l	d0,_GadgetRepeatTicks(a4)
 _LAB_58006:
 	move.w	d4,-(sp)
 	move.w	d3,-(sp)
@@ -1003,19 +1003,19 @@ _LAB_58006:
 	move.w	d0,-2(a5)
 	lea	10(sp),sp
 	bne.w	_LAB_58020
-	clr.l	_DAT_75726(a4)
+	clr.l	_GadgetRepeatTicks(a4)
 _LAB_58020:
 	move.w	-2(a5),d0
 	bra.w	_LAB_57bfc
 _LAB_58028:
-	tst.l	_DAT_75726(a4)
+	tst.l	_GadgetRepeatTicks(a4)
 	beq.w	_LAB_5805e
 	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	cmp.l	_DAT_75726(a4),d0
+	cmp.l	_GadgetRepeatTicks(a4),d0
 	blt.w	_LAB_5805e
 	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
 	addi.l	#$c,d0
-	move.l	d0,_DAT_75726(a4)
+	move.l	d0,_GadgetRepeatTicks(a4)
 	tst.l	4(a2)
 	beq.w	_LAB_5805e
 	move.l	a2,d0
@@ -1028,9 +1028,9 @@ _LAB_58028:
 _LAB_5805e:
 	bra.w	_LAB_580a0
 _LAB_58060:
-	tst.l	_DAT_75726(a4)
+	tst.l	_GadgetRepeatTicks(a4)
 	beq.w	_LAB_5806c
-	clr.l	_DAT_75726(a4)
+	clr.l	_GadgetRepeatTicks(a4)
 	bra.w	_LAB_580a0
 _LAB_5806c:
 	move.w	d4,-(sp)

@@ -5,25 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_7577f;
-extern volatile UBYTE DAT_75780;
-extern volatile BYTE DAT_75781;
-extern volatile BYTE DAT_75782;
-extern volatile BYTE DAT_75783;
-extern volatile BYTE DAT_75784;
-extern volatile UBYTE DAT_75785;
-extern volatile UWORD DAT_75786;
-extern volatile UWORD DAT_75788;
 extern volatile UWORD DAT_7578a;
 extern volatile UWORD DAT_7578c;
-extern volatile UWORD DAT_7578e;
-extern volatile UWORD DAT_75790;
 extern volatile UWORD DAT_75792;
 extern volatile UWORD DAT_75794;
 extern volatile UWORD DAT_75796;
 extern volatile UWORD DAT_75798;
 extern volatile UWORD DAT_7579a;
 extern volatile UWORD DAT_7579c;
+extern volatile UBYTE LastClickRight;
+extern volatile BYTE LeftButtonUp;
+extern volatile BYTE LeftClickTaken;
+extern volatile UBYTE LeftReleaseTaken;
+extern volatile UWORD LeftReleaseX;
+extern volatile UWORD LeftReleaseY;
+extern volatile BYTE RightButtonUp;
+extern volatile BYTE RightClickTaken;
+extern volatile UBYTE RightReleaseTaken;
+extern volatile UWORD RightReleaseX;
+extern volatile UWORD RightReleaseY;
 
 /*
  * GetMouseClick   [$59c72, original module m59b56_1]
@@ -35,34 +35,34 @@ WORD GetMouseClick(WORD p1,UBYTE *p2,UBYTE *p3)
   WORD sVar1;
   
   InputPollNop();
-  if (((p1 & 1U) == 0) || (DAT_75784 != '\0')) {
-    if (((p1 & 2U) == 0) || (DAT_75783 != '\0')) {
+  if (((p1 & 1U) == 0) || (LeftClickTaken != '\0')) {
+    if (((p1 & 2U) == 0) || (RightClickTaken != '\0')) {
       GetMousePos(p2,p3);
       sVar1 = 0;
     }
     else {
-      DAT_7577f = DAT_75781 == '\0';
-      if (!(UBYTE)DAT_7577f) {
-        DAT_75788 = DAT_7578c;
-        DAT_75786 = DAT_7578a;
+      RightReleaseTaken = RightButtonUp == '\0';
+      if (!(UBYTE)RightReleaseTaken) {
+        RightReleaseY = DAT_7578c;
+        RightReleaseX = DAT_7578a;
       }
       *(UWORD *)p2 = DAT_75796;
       *(UWORD *)p3 = DAT_75798;
-      DAT_75783 = 1;
-      DAT_75785 = 1;
+      RightClickTaken = 1;
+      LastClickRight = 1;
       sVar1 = 2;
     }
   }
   else {
-    DAT_75780 = DAT_75782 == '\0';
-    if (!(UBYTE)DAT_75780) {
-      DAT_75790 = DAT_75794;
-      DAT_7578e = DAT_75792;
+    LeftReleaseTaken = LeftButtonUp == '\0';
+    if (!(UBYTE)LeftReleaseTaken) {
+      LeftReleaseY = DAT_75794;
+      LeftReleaseX = DAT_75792;
     }
     *(UWORD *)p2 = DAT_7579a;
     *(UWORD *)p3 = DAT_7579c;
-    DAT_75784 = 1;
-    DAT_75785 = 0;
+    LeftClickTaken = 1;
+    LastClickRight = 0;
     sVar1 = 1;
   }
   return sVar1;
@@ -77,7 +77,7 @@ BYTE MouseClickPending(void)
 {
   BYTE cVar1;
   
-  if ((DAT_75784 == '\0') || (DAT_75783 == '\0')) {
+  if ((LeftClickTaken == '\0') || (RightClickTaken == '\0')) {
     cVar1 = 1;
   }
   else {

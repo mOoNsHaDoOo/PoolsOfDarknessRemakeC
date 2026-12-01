@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_72361;
-extern volatile UBYTE DAT_72362;
 extern volatile LONG DAT_74f8a;
+extern volatile UBYTE PartyListReclick;
 
 /*
  * SetPartyListReclicked   [$3817c, original module m374d8_1]
@@ -16,7 +16,7 @@ extern volatile LONG DAT_74f8a;
 void SetPartyListReclicked(WORD p1)
 
 {
-  DAT_72362 = (UBYTE)p1;
+  PartyListReclick = (UBYTE)p1;
   return;
 }
 

@@ -5,13 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BigPicId;
 extern volatile ULONG BigPicture;
 extern Player * volatile CurrentPlayer;
+extern volatile UWORD CurrentWallSet;
 extern volatile UBYTE DAT_75e24;
-extern volatile UWORD DAT_75f2c;
 extern volatile UBYTE DAT_76950;
-extern volatile UBYTE DAT_76951;
-extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eac;
@@ -22,32 +21,33 @@ extern volatile UBYTE DAT_76eee;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_76f2e;
 extern volatile UBYTE DAT_76f2f;
-extern volatile UBYTE DAT_76f96;
 extern volatile BYTE DAT_772b6;
 extern volatile UBYTE DAT_772b8;
 extern volatile UBYTE DAT_772b9;
-extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
 extern volatile UBYTE DAT_77433;
-extern volatile UBYTE DAT_77434;
 extern volatile BYTE DAT_7743a;
-extern volatile BYTE DAT_7743c;
-extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
 extern volatile BYTE DAT_779c0;
 extern volatile UBYTE DAT_77a05;
-extern volatile UBYTE DAT_77a0a;
-extern volatile UBYTE DAT_77a1c;
-extern volatile UBYTE DAT_77a1d;
+extern volatile UBYTE EclArea;
+extern volatile UBYTE EclCompareFlags;
 extern volatile UBYTE EclNewProgram;
 extern volatile BYTE EclOpcode;
 extern volatile WORD EclPC;
 extern volatile UBYTE EclStop;
+extern volatile UBYTE EclStringBuffer;
+extern volatile UBYTE EncounterPic;
+extern volatile UBYTE EncounterSprite;
+extern volatile UBYTE EventPicture;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_2e53c;
 extern __far UBYTE LAB_2e5a8;
 extern __far BYTE LAB_2e61d[];
+extern volatile BYTE PrevGameMode;
+extern volatile UBYTE TextColumn;
+extern volatile UBYTE TextRow;
 
 /*
  * EclApproach   [$2e420, original module m2e420]
@@ -58,7 +58,7 @@ void EclApproach(void)
 {
   if (GameVars->encounter_distance != 0) {
     GameVars->encounter_distance--;
-    LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->encounter_distance,
+    LoadSprite((UWORD)EncounterSprite,(UWORD)EncounterPic,(UWORD)GameVars->encounter_distance,
                &DAT_772b8);
   }
   EclPC++;
@@ -74,7 +74,7 @@ void ShowEventPicture(WORD p1)
 {
   GetTicks();
   if ((UBYTE)p1 == 0xff) {
-    if (((DAT_7743c != 4) || (GameMode == 4)) &&
+    if (((PrevGameMode != 4) || (GameMode == GM_EXPLORE)) &&
        ((DAT_772b6 != '\0' || (DAT_7743a != '\0')))) {
       DAT_76950 = 0;
       DAT_77433 = 1;
@@ -91,7 +91,7 @@ void ShowEventPicture(WORD p1)
     DAT_772b9 = 1;
     DAT_772b6 = 1;
     if ((UBYTE)p1 < 0xf0) {
-      LoadPicFile(&LAB_2e53c /* "PIC" */,p1 & 0xff,0,&DAT_77434);
+      LoadPicFile(&LAB_2e53c /* "PIC" */,p1 & 0xff,0,&EventPicture);
       DrawPicFrame(3,3,1,0);
       DAT_77433 = 1;
     }
@@ -99,7 +99,7 @@ void ShowEventPicture(WORD p1)
       LoadBigPic(p1 & 0xff);
       ShowBigPic();
       DAT_77433 = 1;
-      if (GameMode == 3) {
+      if (GameMode == GM_OVERLAND) {
         DrawOverlandParty();
       }
       else {
@@ -188,15 +188,15 @@ void EclPrint(void)
   if (DAT_76eab < 0x80) {
     p1 = EclEvalOperand(1);
     p2 = WordToText(p1);
-    strcpy((LONG)&DAT_76f96,p2);
+    strcpy((LONG)&EclStringBuffer,p2);
   }
   if (EclOpcode == 0x11) {
-    PrintTextBox(1,0x11,0x26,0x16,p5,0,0,&DAT_76f96);
+    PrintTextBox(1,0x11,0x26,0x16,p5,0,0,&EclStringBuffer);
   }
   else {
-    DAT_76ad4 = 0x11;
-    DAT_7759f = 1;
-    PrintTextBox(1,0x11,0x26,0x16,p5,0,1,&DAT_76f96);
+    TextRow = 0x11;
+    TextColumn = 1;
+    PrintTextBox(1,0x11,0x26,0x16,p5,0,1,&EclStringBuffer);
   }
   DAT_75e24 = 0;
   return;
@@ -214,7 +214,7 @@ void EclCompareAnd(void)
   UBYTE bVar3;
   UBYTE bVar4;
   
-  ClearMem((LONG)&DAT_772c0,4);
+  ClearMem((LONG)&EclCompareFlags,4);
   EclReadOperands(4);
   if (DAT_76eab < 0x80) {
     sVar1 = EclEvalOperand(1);
@@ -241,7 +241,7 @@ void EclCompareAnd(void)
     }
   }
   if ((bVar4) && (bVar3)) {
-    DAT_772c0 = 1;
+    EclCompareFlags = 1;
   }
   else {
     DAT_772c1 = 1;
@@ -259,9 +259,9 @@ void EclNewEcl(void)
   UWORD uVar1;
   
   EclReadOperands(1);
-  GameVars->unk_016 = DAT_77a0a;
+  GameVars->unk_016 = EclArea;
   uVar1 = EclEvalOperand(1);
-  DAT_77a0a = (UBYTE)uVar1;
+  EclArea = (UBYTE)uVar1;
   LoadEclProgram(uVar1 & 0xff);
   EclStartArea();
   EclStop = 1;
@@ -283,17 +283,17 @@ void EclLoadFiles(void)
   EclReadOperands(2);
   uVar1 = EclEvalOperand(1);
   uVar2 = EclEvalOperand(2);
-  if (((UBYTE)uVar1 < 0x7f) && (GameVars->unk_022 != 0)) {
+  if (((UBYTE)uVar1 < 0x7f) && (GameVars->dungeon_area != 0)) {
     GameVars->area_map_request = (UBYTE)uVar1;
     LoadAreaMap(uVar1 & 0xff);
     GameVars->unk_003 = 0;
   }
-  if (((BYTE)uVar2 != -1) && ((uVar2 & 0xff) != DAT_75f2c)) {
+  if (((BYTE)uVar2 != -1) && ((uVar2 & 0xff) != CurrentWallSet)) {
     FreePicture((UBYTE *)&BigPicture);
-    DAT_76951 = 0;
+    BigPicId = 0;
     LoadWallSet(uVar2 & 0xff,0);
   }
-  if (((DAT_7743c == 3) && (GameMode != 3)) && (DAT_779c0 != '\0')) {
+  if (((PrevGameMode == 3) && (GameMode != GM_OVERLAND)) && (DAT_779c0 != '\0')) {
     DrawExploreFrame();
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();

@@ -35,7 +35,7 @@
 	xref	_DAT_7358a
 	xref	_DAT_737fe
 	xref	_CurrentPlayer
-	xref	_DAT_757c6
+	xref	_SpecialChoiceFlag
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
 	xref	_DAT_75a7c
@@ -237,7 +237,7 @@ _LAB_4a85c:
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d3
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	38(sp),sp
 	beq.w	_LAB_4a92c
 	cmpi.b	#$1b,d3

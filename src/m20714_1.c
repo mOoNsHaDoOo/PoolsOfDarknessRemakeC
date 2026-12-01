@@ -45,7 +45,7 @@ WORD EclReadVar(WORD p1,WORD p2)
       uVar2 = (UWORD)(p1_00 != (Player *)0x0);
     }
     else if (p1 == 0x11) {
-      if (GameVars->unk_022 == 0) {
+      if (GameVars->dungeon_area == 0) {
         bVar1 = PartyFacing;
       }
       else {

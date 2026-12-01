@@ -5,29 +5,29 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BackdropChanged;
+extern UBYTE * volatile BackdropPicture;
 extern Player * volatile CurrentPlayer;
+extern volatile WORD CurrentWallSet;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7358e;
-extern volatile UBYTE DAT_757c6;
-extern volatile WORD DAT_75f2c;
-extern volatile UBYTE DAT_77929;
-extern volatile UBYTE DAT_7792a;
 extern volatile UBYTE DAT_7792b;
-extern volatile UBYTE DAT_7792c;
 extern volatile UBYTE DAT_779bf;
-extern UBYTE * volatile DAT_779ec;
-extern volatile ULONG DAT_779f0;
-extern volatile BYTE DAT_779f4;
 extern volatile BYTE DAT_779f5;
 extern volatile BYTE DAT_779f6;
-extern volatile UBYTE DAT_779f7;
 extern volatile UBYTE DAT_77a3c;
-extern volatile LONG DAT_77d78;
-extern volatile LONG DAT_77d7c;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile LONG GeoPlanes;
+extern volatile UBYTE GroundColour;
+extern volatile UBYTE HorizonColour;
 extern UBYTE PooledMoney;
+extern volatile UBYTE SkyColour;
+extern volatile BYTE SkyGroundFrame;
+extern volatile ULONG SkyGroundPicture;
+extern volatile UBYTE SpecialChoiceFlag;
 extern volatile UBYTE SquareFlagsHere;
+extern volatile LONG WallDefs;
 
 /*
  * TempleMenu   [$4ab7c, original module m4aa02]
@@ -39,7 +39,7 @@ void TempleMenu(void)
   UBYTE bVar1;
   UBYTE bVar2;
   
-  GameMode = 1;
+  GameMode = GM_SHOP;
   DAT_779bf = 0;
   RedrawScreen();
   DAT_779bf = 1;
@@ -50,7 +50,7 @@ void TempleMenu(void)
   do {
     MenuInitEntries(3);
     bVar2 = WaitContinue((LONG)DAT_7347a,DAT_7358e,1,0);
-    if (DAT_757c6 != '\0') {
+    if (SpecialChoiceFlag != '\0') {
       if (bVar2 == 0x1b) {
         bVar2 = 3;
       }
@@ -66,7 +66,7 @@ void TempleMenu(void)
         TempleHealMenu();
         break;
       case 2:
-        CharacterViewMenu(&DAT_757c6);
+        CharacterViewMenu(&SpecialChoiceFlag);
         break;
       case 4:
         FullyRestoreParty();
@@ -138,8 +138,8 @@ void DrawOverheadMap(WORD p1,WORD p2,WORD p3)
 void AllocViewMemory(void)
 
 {
-  DAT_77d78 = AllocBlockShort(0x924);
-  DAT_77d7c = AllocBlockShort(0x400);
+  WallDefs = AllocBlockShort(0x924);
+  GeoPlanes = AllocBlockShort(0x400);
   return;
 }
 
@@ -150,10 +150,10 @@ void AllocViewMemory(void)
 void SetSkyGround(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  DAT_7792c = (UBYTE)p1;
+  SkyColour = (UBYTE)p1;
   DAT_7792b = (UBYTE)p2;
-  DAT_7792a = (UBYTE)p3;
-  DAT_77929 = (UBYTE)p4;
+  HorizonColour = (UBYTE)p3;
+  GroundColour = (UBYTE)p4;
   return;
 }
 
@@ -166,46 +166,46 @@ void DrawSkyGround(void)
 {
   BYTE cVar1;
   
-  FillHalfCellRect(2,0x10,0xb,0x2c,(UWORD)DAT_7792c);
-  FillHalfCellRect(2,0x3c,0xb,2,(UWORD)DAT_7792a);
-  FillHalfCellRect(2,0x3e,0xb,0x2a,(UWORD)DAT_77929);
-  cVar1 = DAT_779f4;
+  FillHalfCellRect(2,0x10,0xb,0x2c,(UWORD)SkyColour);
+  FillHalfCellRect(2,0x3c,0xb,2,(UWORD)HorizonColour);
+  FillHalfCellRect(2,0x3e,0xb,0x2a,(UWORD)GroundColour);
+  cVar1 = SkyGroundFrame;
   if ((SquareFlagsHere & 0x80) == 0) {
-    DAT_779f5 = DAT_779f4;
-    DAT_779f4 = 1;
+    DAT_779f5 = SkyGroundFrame;
+    SkyGroundFrame = 1;
     if ((GameVars->area_style == 0) || (GameVars->area_style == 4)) {
       if (GameVars->hours < 0xe) {
         if (GameVars->unk_03b != 0) {
-          DAT_779f4 = 3;
+          SkyGroundFrame = 3;
         }
       }
       else {
-        DAT_779f4 = 2;
+        SkyGroundFrame = 2;
       }
     }
     else {
-      DAT_779f4 = 4;
+      SkyGroundFrame = 4;
     }
-    if (cVar1 != DAT_779f4) {
-      FreePicture((UBYTE *)&DAT_779f0);
+    if (cVar1 != SkyGroundFrame) {
+      FreePicture((UBYTE *)&SkyGroundPicture);
       SetPictureGroup(0x32);
-      LoadPicture("skygrnd1",(WORD)DAT_779f4,0,7,(UBYTE *)&DAT_779f0);
+      LoadPicture("skygrnd1",(WORD)SkyGroundFrame,0,7,(UBYTE *)&SkyGroundPicture);
       BackdropHookNop();
       DAT_779f6 = 1;
     }
     if (DAT_779f6 != '\0') {
-      DAT_779f7 = 1;
+      BackdropChanged = 1;
       DAT_779f6 = '\0';
     }
-    DrawFrameFrontAtCell(2,2,1,0,DAT_779f0);
+    DrawFrameFrontAtCell(2,2,1,0,SkyGroundPicture);
   }
   else {
-    if (DAT_779ec == (UBYTE *)0x0) {
-      LoadBackdrop(DAT_75f2c);
+    if (BackdropPicture == (UBYTE *)0x0) {
+      LoadBackdrop(CurrentWallSet);
     }
-    DrawFrameFrontAtCell(2,2,1,0,DAT_779ec);
+    DrawFrameFrontAtCell(2,2,1,0,BackdropPicture);
     if (DAT_779f6 == '\0') {
-      DAT_779f7 = 1;
+      BackdropChanged = 1;
       DAT_779f6 = 1;
     }
   }

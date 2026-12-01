@@ -16,7 +16,7 @@
 	xref	_EffectRandomSecondAttacks
 	xref	_EffectTerrifyAura
 	xref	_SaveRollValue
-	xref	_DAT_77903
+	xref	_SavingThrowType
 
 	section	text,code
 
@@ -43,11 +43,11 @@ _LAB_25a96:
 	movem.l	(sp)+,d2
 	rts
 _LAB_25a9c:
-	cmpi.b	#4,_DAT_77903(a4)
+	cmpi.b	#4,_SavingThrowType(a4)
 	beq.w	_LAB_25ab2
-	cmpi.b	#2,_DAT_77903(a4)
+	cmpi.b	#2,_SavingThrowType(a4)
 	beq.w	_LAB_25ab2
-	tst.b	_DAT_77903(a4)
+	tst.b	_SavingThrowType(a4)
 	bne.w	_LAB_25b0a
 _LAB_25ab2:
 	movea.l	8(sp),a0
@@ -116,9 +116,9 @@ _LAB_25b46:
 	movem.l	(sp)+,d2
 	rts
 _LAB_25b4c:
-	cmpi.b	#4,_DAT_77903(a4)
+	cmpi.b	#4,_SavingThrowType(a4)
 	beq.w	_LAB_25b5c
-	cmpi.b	#2,_DAT_77903(a4)
+	cmpi.b	#2,_SavingThrowType(a4)
 	bne.w	_LAB_25bb4
 _LAB_25b5c:
 	movea.l	8(sp),a0

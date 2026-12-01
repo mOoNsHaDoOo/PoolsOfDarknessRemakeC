@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_73f45;
-extern volatile UBYTE DAT_75720;
-extern volatile LONG DAT_75722;
-extern volatile ULONG DAT_75726;
-extern volatile UBYTE DAT_7572a;
-extern volatile UBYTE DAT_7572b;
-extern volatile LONG DAT_7572e;
-extern volatile WORD DAT_75732;
+extern volatile LONG GadgetBuffer;
+extern volatile ULONG GadgetRepeatTicks;
 extern Gadget * volatile GadgetTable;
+extern volatile UBYTE GadgetsActive;
+extern volatile UBYTE GadgetsDrawn;
 extern __far BYTE LAB_58756[];
+extern volatile WORD MaxGadgets;
+extern volatile LONG SampleBuffer;
+extern volatile UBYTE SampleLibrary;
+extern volatile UBYTE SampleLibrarySet;
 
 /*
  * AllocSampleBuffer   [$574f8, original module m574f8]
@@ -23,7 +23,7 @@ extern __far BYTE LAB_58756[];
 void AllocSampleBuffer(void)
 
 {
-  DAT_75722 = AllocMem(0x3000,3);
+  SampleBuffer = AllocMem(0x3000,3);
   return;
 }
 
@@ -33,8 +33,8 @@ void AllocSampleBuffer(void)
 void SetSampleLibrary(WORD p1)
 
 {
-  DAT_75720 = (UBYTE)p1;
-  DAT_73f45 = 1;
+  SampleLibrary = (UBYTE)p1;
+  SampleLibrarySet = 1;
   return;
 }
 
@@ -217,14 +217,14 @@ void GadgetHandler4(Gadget *p1,WORD p2,WORD p3,WORD p4)
 void InitGadgets(WORD p1)
 
 {
-  DAT_75732 = p1;
-  DAT_7572e = AllocBlockShort(p1 << 5);
-  if (DAT_7572e == 0) {
+  MaxGadgets = p1;
+  GadgetBuffer = AllocBlockShort(p1 << 5);
+  if (GadgetBuffer == 0) {
     ConsolePrintf((LONG)LAB_58756 /* "Insufficient memory in DLInit\n" */);
     FUN_5ab88(1);
   }
-  DAT_7572a = 0;
-  DAT_7572b = 0;
-  DAT_75726 = 0;
+  GadgetsDrawn = 0;
+  GadgetsActive = 0;
+  GadgetRepeatTicks = 0;
   return;
 }

@@ -5,18 +5,18 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaCount;
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
-extern volatile WORD DAT_749a2;
-extern volatile WORD DAT_749a6;
-extern volatile WORD DAT_749a8;
 extern volatile UBYTE DAT_76c50;
-extern volatile UBYTE DAT_76d44;
-extern volatile UBYTE DAT_76e77;
-extern volatile WORD DAT_76e78;
-extern volatile WORD DAT_76e7a;
+extern volatile WORD HeadGridCol;
+extern volatile WORD HeadGridLastCell;
+extern volatile WORD HeadGridRow;
+extern volatile WORD IconGridClickX;
+extern volatile WORD IconGridClickY;
 extern ItemType * volatile ItemTypes;
 extern volatile UBYTE ModifyingNewCharacter;
+extern volatile UBYTE SavedIconHead;
 
 /*
  * FindSweepTargets   [$1c62c, original module m1c62c]
@@ -43,9 +43,9 @@ BYTE FindSweepTargets(Player *p1,WORD p2)
   p2_00 = (WORD)cVar3;
   cVar3 = CombatantX(p1);
   FindInArea((WORD)cVar3,p2_00,p3,p4,CONCAT11(uVar6,cVar2));
-  bVar1 = DAT_76d44;
+  bVar1 = AreaCount;
   bVar5 = 0;
-  if (DAT_76d44 != 0) {
+  if (AreaCount != 0) {
     for (uVar4 = 1; (UBYTE)uVar4 <= bVar1; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
       cVar2 = IsPartySide(p1);
       if (cVar2 == *(BYTE *)((&Combatants)[(UBYTE)(&DAT_76c50)[uVar4 * 4]] + 0x5f)) {
@@ -54,9 +54,9 @@ BYTE FindSweepTargets(Player *p1,WORD p2)
                   ,4);
       }
     }
-    DAT_76d44 = bVar5;
+    AreaCount = bVar5;
   }
-  bVar5 = DAT_76d44;
+  bVar5 = AreaCount;
   for (uVar4 = 1; (UBYTE)uVar4 <= bVar5; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
     *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar4 + 3) = (&DAT_76c50)[uVar4 * 4];
   }
@@ -163,7 +163,7 @@ void FUN_1c884(void)
 void CancelIconHeadPick(void)
 
 {
-  CurrentPlayer->icon_head = DAT_76e77;
+  CurrentPlayer->icon_head = SavedIconHead;
   return;
 }
 
@@ -182,13 +182,13 @@ void HeadGridClick(WORD p1,WORD p2,WORD p3)
   
   DrawOnFrontScreen(1);
   FUN_5a3a4(0x1f44,0x1f44,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 0)));
-  DAT_76e78 = (*(WORD *)((UBYTE *)frame_ + 2)) / 0xc;
-  DAT_76e7a = (*(WORD *)((UBYTE *)frame_ + 0)) / 0xc;
-  iVar1 = DAT_76e7a + DAT_76e78 * 7;
-  if (iVar1 == DAT_749a2) {
-    sVar2 = Abs(p2 - DAT_749a8);
+  HeadGridRow = (*(WORD *)((UBYTE *)frame_ + 2)) / 0xc;
+  HeadGridCol = (*(WORD *)((UBYTE *)frame_ + 0)) / 0xc;
+  iVar1 = HeadGridCol + HeadGridRow * 7;
+  if (iVar1 == HeadGridLastCell) {
+    sVar2 = Abs(p2 - IconGridClickX);
     if (sVar2 < 5) {
-      sVar2 = Abs(p3 - DAT_749a6);
+      sVar2 = Abs(p3 - IconGridClickY);
       if (sVar2 < 5) {
         cVar3 = IsDoubleClick();
         if (cVar3 != '\0') {
@@ -198,17 +198,17 @@ void HeadGridClick(WORD p1,WORD p2,WORD p3)
     }
   }
   else {
-    DrawCombatIcon(DAT_749a2 % 7,DAT_749a2 / 7,0,0,0x1e);
+    DrawCombatIcon(HeadGridLastCell % 7,HeadGridLastCell / 7,0,0,0x1e);
     LoadCharacterIcon(1);
-    DrawCombatIcon(DAT_749a2 % 7,DAT_749a2 / 7,0,0,0xf);
-    DrawCombatIcon(DAT_76e7a,DAT_76e78,0,0,0x1f);
-    CurrentPlayer->icon_head = (UBYTE)((LONG)(WORD)(iVar1 + (UWORD)DAT_76e77) % 0xe);
+    DrawCombatIcon(HeadGridLastCell % 7,HeadGridLastCell / 7,0,0,0xf);
+    DrawCombatIcon(HeadGridCol,HeadGridRow,0,0,0x1f);
+    CurrentPlayer->icon_head = (UBYTE)((LONG)(WORD)(iVar1 + (UWORD)SavedIconHead) % 0xe);
     LoadCharacterIcon(1);
-    DrawCombatIcon(DAT_76e7a,DAT_76e78,0,0,0xf);
+    DrawCombatIcon(HeadGridCol,HeadGridRow,0,0,0xf);
   }
-  DAT_749a8 = p2;
-  DAT_749a6 = p3;
-  DAT_749a2 = iVar1;
+  IconGridClickX = p2;
+  IconGridClickY = p3;
+  HeadGridLastCell = iVar1;
   UpdateScreen();
   return;
 }

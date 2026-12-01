@@ -18,12 +18,12 @@
 	xref	_ALV_70a50
 	xref	_ALV_70be8
 	xref	_ALV_70bee
-	xref	_DAT_721b0
+	xref	_PictureGroup
 	xref	_DAT_74d7c
 	xref	_DAT_74d7e
 	xref	_DAT_74d82
 	xref	_DAT_74d84
-	xref	_DAT_74d86
+	xref	_PictureLoadId
 	xref	_PictureSlots
 
 	section	text,code
@@ -145,7 +145,7 @@ _LAB_2c1b0:
 	move.l	a0,_DAT_74d7e(a4)
 	moveq	#0,d0
 	move.b	d5,d0
-	move.w	d0,_DAT_74d86(a4)
+	move.w	d0,_PictureLoadId(a4)
 	move.w	d2,d0
 	addq.w	#2,d0
 	move.w	d0,_DAT_74d84(a4)
@@ -167,7 +167,7 @@ _LAB_2c2a6:
 	pea	_ReadPictureBlock
 	clr.w	-(sp)
 	pea	-79(a5)
-	move.b	_DAT_721b0(a4),d0
+	move.b	_PictureGroup(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
@@ -179,7 +179,7 @@ _LAB_2c2c2:
 	addq.w	#2,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	move.b	_DAT_721b0(a4),d0
+	move.b	_PictureGroup(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_708fa(a4)                     ; far call -> _LoadTileLibrary

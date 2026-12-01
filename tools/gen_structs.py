@@ -13,7 +13,7 @@ Ghidra lines:
   GTYPE  addr type          (type of a global)
   PTYPE  func index type    (type of a stack parameter, from build/ptypes.json)
 """
-import os, json, sys
+import os, re, json, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZES = {'UBYTE': 1, 'BYTE': 1, 'char': 1, 'UWORD': 2, 'WORD': 2, 'ULONG': 4, 'LONG': 4}
@@ -96,6 +96,8 @@ def main():
                 sys.exit('%s.%s: struct member at odd offset' % (name, fname))
             if (n > 1 or t.endswith('*')) and off % 2 and t not in ('UBYTE', 'BYTE', 'char'):
                 sys.exit('%s.%s: word/long at odd offset +$%X' % (name, fname, off))
+            if re.match(r'(in|unaff|extraout)_', fname):
+                sys.exit('%s.%s: prefix reserved for Ghidra register artefacts (ghidra2c rejects it)' % (name, fname))
             decl = '%s %s%s;' % (t, fname, '[%d]' % cnt if cnt > 1 else '')
             H.append('    %-34s/* +$%02X: %s */' % (decl, off, doc))
             G.append('FIELD %s %d %s %d %s' % (name, off, t.replace(' ', ''), cnt, fname))

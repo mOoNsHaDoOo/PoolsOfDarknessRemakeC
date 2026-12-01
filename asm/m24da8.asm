@@ -28,7 +28,7 @@
 	xref	_DAT_75e29
 	xref	_DamageAmount
 	xref	_DAT_76ad3
-	xref	_DAT_77901
+	xref	_SaveSucceeded
 	xref	_SaveRollValue
 	xref	_ActionTarget
 
@@ -58,7 +58,7 @@ _LAB_24ecc:
 	addq.b	#2,_SaveRollValue(a4)
 	bra.w	_LAB_24f02
 _LAB_24eda:
-	tst.b	_DAT_77901(a4)
+	tst.b	_SaveSucceeded(a4)
 	bne.w	_LAB_24ee4
 	moveq	#1,d0
 	bra.w	_LAB_24ee6

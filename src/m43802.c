@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaSpell;
 extern UBYTE * volatile DAT_72150;
-extern volatile UBYTE DAT_76c53;
 extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_43976[];
 extern volatile SpellInfo SpellTable[128];
@@ -27,7 +27,7 @@ void SpellPowerWordStun(void)
   LONG lVar5;
   
   p1 = FirstSpellTarget;
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   bVar2 = FirstSpellTarget->hp;
   if (bVar2 < 0x5b) {
                     /* WARNING: Switch is manually overridden */

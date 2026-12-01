@@ -5,44 +5,44 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BigPicId;
+extern volatile UBYTE BodyCount;
 extern volatile UBYTE CastingSpell;
 extern volatile ULONG CloudList;
+extern volatile UBYTE CombatEndRound;
+extern volatile UBYTE CombatRound;
+extern volatile UWORD CombatTurnPool;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_70cd1;
 extern volatile UBYTE DAT_70ce5;
 extern volatile UBYTE DAT_70ce6;
-extern volatile UBYTE DAT_75e21;
-extern volatile UBYTE DAT_75e22;
 extern volatile UBYTE DAT_75e24;
-extern volatile UBYTE DAT_75e28;
-extern volatile UWORD DAT_75f30;
-extern volatile UBYTE DAT_76092;
-extern volatile BYTE DAT_7640a;
 extern volatile BYTE DAT_7640b;
-extern volatile BYTE DAT_7640c;
 extern volatile BYTE DAT_7640d;
 extern volatile UBYTE DAT_7640e;
 extern volatile UBYTE DAT_7640f;
-extern volatile UBYTE DAT_76412;
-extern volatile UBYTE DAT_76413;
-extern volatile UBYTE DAT_76414;
 extern volatile BYTE DAT_76415;
 extern volatile BYTE DAT_76416;
-extern volatile UBYTE DAT_768fe;
 extern volatile UBYTE DAT_76950;
-extern volatile UBYTE DAT_76951;
-extern volatile ULONG DAT_76954;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
+extern volatile UBYTE DeployFacing;
+extern volatile BYTE DeployGroupX;
+extern volatile BYTE DeployGroupY;
+extern volatile UBYTE DeployMasks;
+extern volatile UBYTE DeployShape;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern volatile UBYTE HitRollValue;
 extern __far BYTE LAB_16618[];
+extern volatile ULONG LastThrownItem;
+extern volatile UBYTE MagicOn;
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
+extern volatile UBYTE SavedPartyFacing;
 
 /*
  * InitCombatants   [$1586c, original module m1586c]
@@ -59,7 +59,7 @@ void InitCombatants(void)
   for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
     RecalcStats(p1);
     bVar2++;
-    PoolAlloc((UBYTE *)&p1->turn,0x1a,(UBYTE *)&DAT_75f30);
+    PoolAlloc((UBYTE *)&p1->turn,0x1a,(UBYTE *)&CombatTurnPool);
     SetMem(&p1->turn->spell,0x1a,0);
     if (GameVars->party_count < bVar2) {
       p1->turn->not_party = 1;
@@ -106,41 +106,41 @@ void SetupDeployGroups(void)
   BYTE cVar1;
   UBYTE bVar2;
   
-  if ((GameVars->encounter_distance == 0) && (PartyFacing != DAT_76412)) {
+  if ((GameVars->encounter_distance == 0) && (PartyFacing != SavedPartyFacing)) {
     bVar2 = 1;
   }
   else {
     bVar2 = GameVars->encounter_distance;
   }
-  if (PartyFacing != DAT_76413) {
-    DAT_76413 = PartyFacing;
+  if (PartyFacing != DeployFacing) {
+    DeployFacing = PartyFacing;
     DAT_7640e = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)PartyFacing / 2);
-    DAT_7640b = DAT_7640a + (&DirDX)[(WORD)(UWORD)PartyFacing] * bVar2;
-    DAT_7640d = DAT_7640c + (&DirDY)[(WORD)(UWORD)PartyFacing] * bVar2;
+    DAT_7640b = DeployGroupX + (&DirDX)[(WORD)(UWORD)PartyFacing] * bVar2;
+    DAT_7640d = DeployGroupY + (&DirDY)[(WORD)(UWORD)PartyFacing] * bVar2;
     DAT_7640f = (UBYTE)((ULONG)(LONG)(WORD)((ULONG)(LONG)(WORD)(PartyFacing + 4) % 8) / 2);
     for (cVar1 = '\0'; cVar1 < 2; cVar1++) {
       for (bVar2 = 0; bVar2 < 4; bVar2++) {
         if (bVar2 == 1) {
-          DAT_76414 = 4;
+          DeployShape = 4;
         }
         else {
-          DAT_76414 = (&DAT_7640e)[(WORD)cVar1];
+          DeployShape = (&DAT_7640e)[(WORD)cVar1];
         }
         for (DAT_76415 = '\0'; DAT_76415 < 6; DAT_76415++) {
           for (DAT_76416 = '\0'; DAT_76416 < 11; DAT_76416++) {
             if ((DAT_76416 <
                  (BYTE)(&DAT_70ce5)
-                       [(LONG)(WORD)DAT_76415 * 2 + (LONG)(WORD)(UWORD)DAT_76414 * 0xc]) ||
+                       [(LONG)(WORD)DAT_76415 * 2 + (LONG)(WORD)(UWORD)DeployShape * 0xc]) ||
                ((BYTE)(&DAT_70ce6)
-                      [(LONG)(WORD)DAT_76415 * 2 + (LONG)(WORD)(UWORD)DAT_76414 * 0xc] <
+                      [(LONG)(WORD)DAT_76415 * 2 + (LONG)(WORD)(UWORD)DeployShape * 0xc] <
                 DAT_76416)) {
-              (&DAT_76092)
+              (&DeployMasks)
               [(LONG)(WORD)DAT_76416 +
                (LONG)(WORD)DAT_76415 * 0xb +
                (LONG)(WORD)(UWORD)bVar2 * 0x42 + (LONG)(WORD)cVar1 * 0x108] = 0;
             }
             else {
-              (&DAT_76092)
+              (&DeployMasks)
               [(LONG)(WORD)DAT_76416 +
                (LONG)(WORD)DAT_76415 * 0xb +
                (LONG)(WORD)(UWORD)bVar2 * 0x42 + (LONG)(WORD)cVar1 * 0x108] = 1;
@@ -166,18 +166,18 @@ void StartCombat(void)
   DAT_76950 = 0;
   DAT_75e24 = 0;
   SwitchDisplayMode(4);
-  DAT_76951 = 0xff;
-  GameMode = 4;
+  BigPicId = 0xff;
+  GameMode = GM_EXPLORE;
   ClearStatusLine();
-  GameMode = 5;
+  GameMode = GM_COMBAT;
   PrintAt(0,0x18,10,0,(LONG)LAB_16618 /* "A battle begins..." */);
-  DAT_75e28 = 0;
-  DAT_75e21 = 0;
-  DAT_75e22 = 0xf;
+  MagicOn = 0;
+  CombatRound = 0;
+  CombatEndRound = 0xf;
   HitRollValue = 0;
-  DAT_768fe = 0;
+  BodyCount = 0;
   CloudList = 0;
-  DAT_76954 = 0;
+  LastThrownItem = 0;
   ClearMem(0x76900,0x50);
   GameVars->unk_036 = 0;
   LoadCombatBackdrop();
@@ -199,7 +199,7 @@ void StartCombat(void)
   ComputeEnemyStrength();
   DAT_76958 = 0;
   DAT_76959 = 0;
-  GameMode = 5;
+  GameMode = GM_COMBAT;
   DAT_7695a = 0;
   CastingSpell = 0;
   return;

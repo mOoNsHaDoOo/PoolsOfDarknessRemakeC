@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_73e52;
-extern volatile LONG DAT_755f4;
+extern volatile LONG DirFileInfo;
+extern volatile LONG DirLock;
 
 /*
  * ScanDirNext   [$56c70, original module m56aee_1]
@@ -17,18 +17,18 @@ LONG ScanDirNext(void)
 {
   LONG lVar1;
   
-  if (DAT_73e52 == 0) {
+  if (DirLock == 0) {
     lVar1 = 0;
   }
   else {
-    lVar1 = ExNext(DAT_73e52,DAT_755f4);
+    lVar1 = ExNext(DirLock,DirFileInfo);
     if (lVar1 == 0) {
-      UnLock(DAT_73e52);
-      DAT_73e52 = 0;
+      UnLock(DirLock);
+      DirLock = 0;
       lVar1 = 0;
     }
     else {
-      lVar1 = DAT_755f4 + 8;
+      lVar1 = DirFileInfo + 8;
     }
   }
   return lVar1;
@@ -43,7 +43,7 @@ WORD DirEntryIsDir(void)
 {
   WORD sVar1;
   
-  if (*(LONG *)(DAT_755f4 + 0x78) < 0) {
+  if (*(LONG *)(DirFileInfo + 0x78) < 0) {
     sVar1 = 0;
   }
   else {

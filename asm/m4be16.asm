@@ -44,18 +44,18 @@
 	xref	_DAT_721ab
 	xref	_DAT_721ac
 	xref	_DAT_731c2
-	xref	_DAT_757a2
+	xref	_LoopCounter
 	xref	_CurrentPlayer
-	xref	_DAT_757c2
-	xref	_DAT_757c6
+	xref	_TextListPool
+	xref	_SpecialChoiceFlag
 	xref	_ItemTypes
 	xref	_DAT_77d80
-	xref	_DAT_77d82
+	xref	_DualClassMenuList
 	xref	_DAT_77d86
 	xref	_DAT_77d8a
 	xref	_DAT_77d8c
 	xref	_DAT_77d8d
-	xref	_DAT_77d8e
+	xref	_DualClassChoice
 	xref	_DAT_77d90
 
 	section	text,code
@@ -123,11 +123,11 @@ _LAB_4cae0:
 	muls.w	#$e,d0
 	lea	_DAT_710a0(a4),a0
 	move.b	0(a0,d0.l),_DAT_77d80(a4)
-	move.l	_DAT_757c2(a4),-(sp)
+	move.l	_TextListPool(a4),-(sp)
 	move.w	#$2e,-(sp)
-	pea	_DAT_77d82(a4)
+	pea	_DualClassMenuList(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	move.l	_DAT_77d82(a4),_DAT_77d86(a4)
+	move.l	_DualClassMenuList(a4),_DAT_77d86(a4)
 	movea.l	_DAT_77d86(a4),a0
 	clr.l	42(a0)
 	movea.l	_DAT_77d86(a4),a0
@@ -136,14 +136,14 @@ _LAB_4cae0:
 	move.l	_DAT_77d86(a4),-(sp)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#1,_DAT_77d8a(a4)
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	lea	18(sp),sp
 	bra.w	_LAB_4cbc2
 _LAB_4cb3c:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$e,d0
-	move.b	_DAT_757a2(a4),d1
+	move.b	_LoopCounter(a4),d1
 	ext.w	d1
 	subq.w	#1,d1
 	ext.l	d1
@@ -158,7 +158,7 @@ _LAB_4cb3c:
 	tst.b	d0
 	addq.w	#6,sp
 	beq.w	_LAB_4cbbe
-	move.l	_DAT_757c2(a4),-(sp)
+	move.l	_TextListPool(a4),-(sp)
 	move.w	#$2e,-(sp)
 	movea.l	_DAT_77d86(a4),a0
 	adda.l	#$2a,a0
@@ -181,9 +181,9 @@ _LAB_4cb3c:
 	addq.w	#1,_DAT_77d8a(a4)
 	lea	18(sp),sp
 _LAB_4cbbe:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_4cbc2:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	_DAT_77d80(a4),d1
@@ -198,13 +198,13 @@ _LAB_4cbc2:
 	move.w	#4,-(sp)
 	pea	_LAB_4ceb1
 	jsr	_ALV_70384(a4)                     ; far call -> _ShowMessageLine
-	pea	_DAT_77d82(a4)
+	pea	_DualClassMenuList(a4)
 	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	moveq	#$11,d0
 	lea	20(sp),sp
 	bra.w	_LAB_4ca9c
 _LAB_4cc08:
-	move.l	_DAT_77d82(a4),_DAT_77d86(a4)
+	move.l	_DualClassMenuList(a4),_DAT_77d86(a4)
 	clr.w	_DAT_77d8a(a4)
 	move.b	#1,_DAT_77d8c(a4)
 	move.b	#1,_DAT_77d8d(a4)
@@ -218,7 +218,7 @@ _LAB_4cc1e:
 	move.b	_DAT_77d8c(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77d82(a4),-(sp)
+	move.l	_DualClassMenuList(a4),-(sp)
 	move.w	#$16,-(sp)
 	move.w	#$26,-(sp)
 	move.w	#2,-(sp)
@@ -226,20 +226,20 @@ _LAB_4cc1e:
 	pea	_LAB_4cec9
 	pea	_LAB_4cec8
 	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
-	move.b	d0,_DAT_77d8e(a4)
-	tst.b	_DAT_757c6(a4)
+	move.b	d0,_DualClassChoice(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	38(sp),sp
 	beq.w	_LAB_4cc72
-	cmpi.b	#$1b,_DAT_77d8e(a4)
+	cmpi.b	#$1b,_DualClassChoice(a4)
 	beq.w	_LAB_4cc7a
 _LAB_4cc72:
-	cmpi.b	#1,_DAT_77d8e(a4)
+	cmpi.b	#1,_DualClassChoice(a4)
 	bne.w	_LAB_4cc80
 _LAB_4cc7a:
 	moveq	#$11,d0
 	bra.w	_LAB_4ca9c
 _LAB_4cc80:
-	tst.b	_DAT_77d8e(a4)
+	tst.b	_DualClassChoice(a4)
 	bne.w	_LAB_4cc1e
 	clr.l	68(a2)
 	move.b	#2,171(a2)
@@ -261,7 +261,7 @@ _LAB_4cc92:
 	addq.b	#1,d2
 	bra.w	_LAB_4cc92
 _LAB_4ccba:
-	pea	_DAT_77d82(a4)
+	pea	_DualClassMenuList(a4)
 	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	move.l	a2,-(sp)
 	jsr	_DualClassLevel

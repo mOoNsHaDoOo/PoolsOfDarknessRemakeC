@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_755da;
-extern volatile UBYTE DAT_755db;
-extern volatile LONG DAT_755e0;
-extern volatile LONG DAT_755e4;
+extern volatile LONG MusicTask;
+extern volatile UBYTE MusicTaskAlive;
+extern volatile UBYTE MusicTaskRun;
+extern volatile LONG MusicTaskStack;
 
 /*
  * StartMusicTask   [$54cd2, original module m54cd2]
@@ -19,17 +19,17 @@ void StartMusicTask(void)
 {
   LONG lVar1;
   
-  DAT_755e0 = AllocMem(0x300,0x10003);
-  DAT_755e4 = AllocMem(0x5c,0x10003);
-  *(LONG *)(DAT_755e4 + 0x3a) = DAT_755e0;
-  lVar1 = DAT_755e0 + 0x300;
-  *(LONG *)(DAT_755e4 + 0x3e) = lVar1;
-  *(LONG *)(DAT_755e4 + 0x36) = lVar1;
-  *(UBYTE *)(DAT_755e4 + 8) = 1;
-  *(UBYTE *)(DAT_755e4 + 9) = 1;
-  *(BYTE **)(DAT_755e4 + 10) = "Music.task";
-  DAT_755da = 1;
-  DAT_755db = 1;
-  AddTask(DAT_755e4,(LONG)InitMusicTimer,0);
+  MusicTaskStack = AllocMem(0x300,0x10003);
+  MusicTask = AllocMem(0x5c,0x10003);
+  *(LONG *)(MusicTask + 0x3a) = MusicTaskStack;
+  lVar1 = MusicTaskStack + 0x300;
+  *(LONG *)(MusicTask + 0x3e) = lVar1;
+  *(LONG *)(MusicTask + 0x36) = lVar1;
+  *(UBYTE *)(MusicTask + 8) = 1;
+  *(UBYTE *)(MusicTask + 9) = 1;
+  *(BYTE **)(MusicTask + 10) = "Music.task";
+  MusicTaskAlive = 1;
+  MusicTaskRun = 1;
+  AddTask(MusicTask,(LONG)InitMusicTimer,0);
   return;
 }

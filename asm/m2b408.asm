@@ -85,8 +85,8 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_DAT_76c50
-	xref	_DAT_76c51
-	xref	_DAT_77942
+	xref	_TargetY
+	xref	_CombatIconPic
 
 	section	text,code
 
@@ -189,7 +189,7 @@ _AnimateSpellBurst:
 	movem.l	d2-d7,-(sp)
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -197,7 +197,7 @@ _AnimateSpellBurst:
 	move.w	d0,-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_76c50(a4),d3
-	move.b	_DAT_76c51(a4),d4
+	move.b	_TargetY(a4),d4
 	moveq	#0,d0
 	move.b	13(a5),d0
 	move.w	d0,-(sp)
@@ -343,7 +343,7 @@ _LAB_2b7f8:
 	move.w	#4,-(sp)
 	jsr	_ALV_705ac(a4)                     ; far call -> _Random
 	move.b	d0,-1(a5)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#4,-(sp)
 	moveq	#0,d0
 	move.b	-1(a5),d0
@@ -371,7 +371,7 @@ _LAB_2b8c2:
 	bls.w	_LAB_2b7e0
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0

@@ -9,8 +9,8 @@ extern volatile UBYTE DAT_74e3a;
 extern volatile UBYTE DAT_74e8a;
 extern volatile UBYTE DAT_74eda;
 extern volatile BYTE DAT_74f2c;
-extern volatile UBYTE DAT_74f34;
 extern volatile BYTE MenuBarDirty;
+extern volatile UBYTE MenuBarText;
 extern volatile WORD MenuMode;
 
 /*
@@ -23,7 +23,7 @@ WORD PrepareMenuBar(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
   WORD sVar1;
   
   BuildMenuHotkeys((UBYTE *)p1);
-  sVar1 = CompareStrings(&DAT_74e8a,&DAT_74f34);
+  sVar1 = CompareStrings(&DAT_74e8a,&MenuBarText);
   if (sVar1 == 0) {
     sVar1 = CompareStrings(&DAT_74e3a,p3);
     if (sVar1 == 0) {
@@ -35,8 +35,8 @@ WORD PrepareMenuBar(LONG p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
   }
   MenuBarDirty = 1;
 L_38ad0:
-  strcpy((LONG)&DAT_74eda,(LONG)&DAT_74f34);
-  strcpy((LONG)&DAT_74e8a,(LONG)&DAT_74f34);
+  strcpy((LONG)&DAT_74eda,(LONG)&MenuBarText);
+  strcpy((LONG)&DAT_74e8a,(LONG)&MenuBarText);
   strcpy((LONG)&DAT_74e3a,(LONG)p3);
   sVar1 = SplitMenuWords(&DAT_74eda,p2);
   SetMenuWordCount(sVar1);

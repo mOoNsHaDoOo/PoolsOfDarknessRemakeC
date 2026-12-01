@@ -36,13 +36,13 @@
 	xref	_ItemTypes
 	xref	_DAT_769a8
 	xref	_DAT_769a9
-	xref	_DAT_769aa
+	xref	_TargetMinWeaponPlus
 	xref	_DAT_769ab
 	xref	_DAT_769ac
-	xref	_DAT_769b0
-	xref	_DAT_769b2
-	xref	_DAT_76acc
-	xref	_DAT_76ad4
+	xref	_AiSpellListIndex
+	xref	_AiSpellCandidates
+	xref	_AiSpellCandidate
+	xref	_TextRow
 
 	section	text,code
 
@@ -103,8 +103,8 @@ _LAB_17762:
 _LAB_177a4:
 	move.b	#1,_DAT_769ab(a4)
 _LAB_177aa:
-	move.b	_DAT_769ab(a4),_DAT_769aa(a4)
-	tst.b	_DAT_769aa(a4)
+	move.b	_DAT_769ab(a4),_TargetMinWeaponPlus(a4)
+	tst.b	_TargetMinWeaponPlus(a4)
 	bne.w	_LAB_177d2
 	pea	_DAT_769ac(a4)
 	move.w	#$29,-(sp)
@@ -113,7 +113,7 @@ _LAB_177aa:
 	tst.b	d0
 	lea	10(sp),sp
 	beq.w	_LAB_177d2
-	move.b	#1,_DAT_769aa(a4)
+	move.b	#1,_TargetMinWeaponPlus(a4)
 _LAB_177d2:
 	pea	_DAT_769ac(a4)
 	move.w	#$42,-(sp)
@@ -128,7 +128,7 @@ _LAB_177d2:
 	lea	20(sp),sp
 	bra.w	_LAB_17808
 _LAB_177fc:
-	clr.b	_DAT_769aa(a4)
+	clr.b	_TargetMinWeaponPlus(a4)
 	clr.b	_DAT_769a9(a4)
 	clr.b	_DAT_769a8(a4)
 _LAB_17808:
@@ -483,34 +483,34 @@ _AiNextSpellCandidate:
 	movem.l	d2,-(sp)
 	moveq	#0,d2
 _LAB_17bac:
-	move.w	_DAT_769b0(a4),d0
+	move.w	_AiSpellListIndex(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_769b2(a4),a0
+	lea	_AiSpellCandidates(a4),a0
 	tst.w	0(a0,d0.l)
 	bne.w	_LAB_17bc6
 	moveq	#1,d2
-	clr.b	_DAT_76acc(a4)
+	clr.b	_AiSpellCandidate(a4)
 	bra.w	_LAB_17bfa
 _LAB_17bc6:
-	move.w	_DAT_769b0(a4),d0
+	move.w	_AiSpellListIndex(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_769b2(a4),a0
+	lea	_AiSpellCandidates(a4),a0
 	moveq	#0,d1
-	move.b	_DAT_76acc(a4),d1
+	move.b	_AiSpellCandidate(a4),d1
 	move.w	0(a0,d0.l),d0
 	cmp.w	d1,d0
 	beq.w	_LAB_17bf6
-	move.w	_DAT_769b0(a4),d0
+	move.w	_AiSpellListIndex(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_769b2(a4),a0
-	move.b	1(a0,d0.l),_DAT_76acc(a4)
+	lea	_AiSpellCandidates(a4),a0
+	move.b	1(a0,d0.l),_AiSpellCandidate(a4)
 	moveq	#1,d2
 	bra.w	_LAB_17bfa
 _LAB_17bf6:
-	addq.w	#1,_DAT_769b0(a4)
+	addq.w	#1,_AiSpellListIndex(a4)
 _LAB_17bfa:
 	tst.b	d2
 	beq.w	_LAB_17bac
@@ -680,7 +680,7 @@ _LAB_18144:
 	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_18178:
-	move.b	_DAT_76ad4(a4),d2
+	move.b	_TextRow(a4),d2
 	addq.b	#1,d2
 	tst.w	d4
 	bls.w	_LAB_181ca

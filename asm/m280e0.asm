@@ -27,9 +27,9 @@
 	xref	_DAT_73522
 	xref	_PartyList
 	xref	_GameVars
-	xref	_DAT_757c6
-	xref	_DAT_772d2
-	xref	_DAT_77934
+	xref	_SpecialChoiceFlag
+	xref	_PlayerPool
+	xref	_CharacterSource
 
 	section	text,code
 
@@ -56,7 +56,7 @@ _AddCharacterMenu:
 	move.l	_DAT_73366(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	22(sp),sp
 	beq.w	_LAB_2815a
 	cmpi.b	#$1b,d3
@@ -67,17 +67,17 @@ _LAB_2815a:
 	move.b	d3,d0
 	bra.w	_LAB_28180
 _LAB_28160:
-	move.b	#1,_DAT_77934(a4)
+	move.b	#1,_CharacterSource(a4)
 	bra.w	_LAB_2818e
 _LAB_28168:
-	move.b	#2,_DAT_77934(a4)
+	move.b	#2,_CharacterSource(a4)
 	bra.w	_LAB_2818e
 _LAB_28170:
 	movem.l	(sp)+,d2-d4/a2-a3
 	unlk	a5
 	rts
 _LAB_28178:
-	move.b	#1,_DAT_77934(a4)
+	move.b	#1,_CharacterSource(a4)
 	bra.w	_LAB_2818e
 _LAB_28180:
 	tst.w	d0
@@ -137,7 +137,7 @@ _LAB_281f2:
 	move.l	_DAT_7336a(a4),-(sp)
 	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d3
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	38(sp),sp
 	beq.w	_LAB_28246
 	cmpi.b	#$1b,d3
@@ -149,7 +149,7 @@ _LAB_28246:
 	movea.l	-12(a5),a0
 	cmpi.b	#$2a,(a0)
 	beq.w	_LAB_2838e
-	pea	_DAT_772d2(a4)
+	pea	_PlayerPool(a4)
 	move.w	#$194,-(sp)
 	pea	-16(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -248,7 +248,7 @@ _LAB_28360:
 	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	addq.w	#4,sp
 _LAB_2837a:
-	pea	_DAT_772d2(a4)
+	pea	_PlayerPool(a4)
 	move.w	#$194,-(sp)
 	move.l	-16(a5),-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree

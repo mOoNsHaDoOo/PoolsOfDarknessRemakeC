@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_75f2c;
+extern volatile ULONG BackdropPicture;
+extern volatile UWORD CurrentWallSet;
 extern volatile UWORD DAT_75f2e;
 extern volatile UBYTE DAT_77433;
-extern volatile ULONG DAT_779ec;
-extern volatile ULONG DAT_779f0;
-extern volatile UBYTE DAT_779f4;
-extern volatile LONG DAT_77d78;
+extern volatile UBYTE SkyGroundFrame;
+extern volatile ULONG SkyGroundPicture;
+extern volatile LONG WallDefs;
 
 /*
  * FreeBackdrop   [$4bcde, original module m4bcde]
@@ -20,9 +20,9 @@ extern volatile LONG DAT_77d78;
 void FreeBackdrop(void)
 
 {
-  FreePicture((UBYTE *)&DAT_779ec);
-  FreePicture((UBYTE *)&DAT_779f0);
-  DAT_779f4 = 0;
+  FreePicture((UBYTE *)&BackdropPicture);
+  FreePicture((UBYTE *)&SkyGroundPicture);
+  SkyGroundFrame = 0;
   return;
 }
 
@@ -38,7 +38,7 @@ void LoadWallSet(WORD p1,WORD p2)
   
   SetLoadGroup(0x32);
   LoadDataFile("WALLDEF1",0,0,p1 & 0xff,(UBYTE *)&local_6,
-               (UBYTE *)(DAT_77d78 + (LONG)(WORD)(p2 & 0xff) * 0x30c));
+               (UBYTE *)(WallDefs + (LONG)(WORD)(p2 & 0xff) * 0x30c));
   uVar1 = 0;
   do {
     uVar1 += 0x30c;
@@ -47,7 +47,7 @@ void LoadWallSet(WORD p1,WORD p2)
   DAT_77433 = 1;
   LoadBackdrop(p1 & 0xff);
   BackdropHookNop();
-  DAT_75f2c = p1 & 0xff;
+  CurrentWallSet = p1 & 0xff;
   DAT_75f2e = p2 & 0xff;
   return;
 }

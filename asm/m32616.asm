@@ -13,7 +13,7 @@
 	xref	_ALV_705d0
 	xref	_ALV_70a20
 	xref	_CurrentPlayer
-	xref	_DAT_76ae0
+	xref	_ItemPool
 
 	section	text,code
 
@@ -104,7 +104,7 @@ _LAB_3270c:
 _LAB_32720:
 	cmpi.b	#$49,46(a3)
 	beq.w	_LAB_32788
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	66(a3),a0
 	move.l	a0,-(sp)
@@ -169,7 +169,7 @@ _LAB_327e8:
 	cmpi.b	#$28,46(a2)
 	bne.w	_LAB_328ae
 _LAB_327fa:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	movea.l	d2,a0
 	adda.l	#$42,a0

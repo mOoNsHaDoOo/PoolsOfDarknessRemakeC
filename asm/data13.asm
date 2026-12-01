@@ -28,19 +28,19 @@
 	xdef	_DAT_73856
 	xdef	_DAT_73858
 	xdef	_DAT_7385a
-	xdef	_DAT_7385c
-	xdef	_DAT_7385e
-	xdef	_DAT_73860
-	xdef	_DAT_7386a
-	xdef	_DAT_73874
+	xdef	_MessageWindowDepth
+	xdef	_WaitPointerImage
+	xdef	_MessageWindowY
+	xdef	_MessageWindowX
+	xdef	_MessageWindowColours
 	xdef	_MessageBeepFlag
-	xdef	_DAT_73880
+	xdef	_MusicTickLock
 	xdef	_DAT_73882
 	xdef	_DAT_73884
 	xdef	_DAT_73888
 	xdef	_DAT_7388a
-	xdef	_DAT_73894
-	xdef	_DAT_738d8
+	xdef	_DBBuffer
+	xdef	_DisplaySuspended
 	xdef	_GfxBase
 	xdef	_IntuitionBase
 	xdef	_Colours32
@@ -54,29 +54,29 @@
 	xdef	_DAT_7397a
 	xdef	_Palette
 	xdef	_DAT_739cc
-	xdef	_DAT_73a0c
+	xdef	_ColourRemapLoaded
 	xdef	_DAT_73a0d
 	xdef	_DAT_73d0d
 	xdef	_DAT_73e10
-	xdef	_DAT_73e12
+	xdef	_GamePortOpen
 	xdef	_DAT_73e13
 	xdef	_DAT_73e1c
 	xdef	_DAT_73e25
 	xdef	_FileHandles
-	xdef	_DAT_73e4e
-	xdef	_DAT_73e52
+	xdef	_AllocBlockList
+	xdef	_DirLock
 	xdef	_DAT_73e56
 	xdef	_DAT_73e6e
 	xdef	_DAT_73e70
 	xdef	_DAT_73e82
 	xdef	_DAT_73eb8
-	xdef	_DAT_73f24
+	xdef	_AudioChannelRequests
 	xdef	_DAT_73f2c
-	xdef	_DAT_73f44
-	xdef	_DAT_73f45
+	xdef	_SamplePlaying
+	xdef	_SampleLibrarySet
 	xdef	_DAT_73f46
 	xdef	_DAT_73f4a
-	xdef	_DAT_73f62
+	xdef	_InputOpen
 	xdef	_DAT_73f64
 	xdef	_DAT_73fa4
 	xdef	_DAT_73fae
@@ -92,18 +92,18 @@
 	xdef	_DAT_74748
 	xdef	_DAT_74758
 	xdef	_DAT_7475c
-	xdef	_DAT_7479c
-	xdef	_DAT_7479e
+	xdef	_MusicScoreCount
+	xdef	_MusicTargetVolume
 	xdef	_DAT_7479f
 	xdef	_DAT_747a0
-	xdef	_DAT_747a1
+	xdef	_MusicVolumeChanged
 	xdef	_DAT_747a2
 	xdef	_DAT_747aa
 	xdef	_DAT_747ae
 	xdef	_DAT_747b2
 	xdef	_DAT_747b6
 	xdef	_DAT_747ba
-	xdef	_DAT_747be
+	xdef	_MusicSyncTask
 	xdef	_DAT_747c2
 	xdef	_DAT_747c6
 	xdef	_DAT_747ca
@@ -172,19 +172,19 @@ _DAT_73858:
 	dc.b	$00,$04
 _DAT_7385a:
 	dc.b	$ff,$ff
-_DAT_7385c:
+_MessageWindowDepth:
 	dc.b	$00,$00
-_DAT_7385e:
+_WaitPointerImage:
 	dc.b	$ff,$ff
-_DAT_73860:
+_MessageWindowY:
 	dc.b	$1f,$a0,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_7386a:
+_MessageWindowX:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_73874:
+_MessageWindowColours:
 	dc.b	$00,$0f,$00,$00,$00,$00,$00,$00,$00,$00
 _MessageBeepFlag:
 	dc.b	$01,$00
-_DAT_73880:
+_MusicTickLock:
 	dc.b	$02,$00
 _DAT_73882:
 	dc.b	$00,$00
@@ -194,13 +194,13 @@ _DAT_73888:
 	dc.b	$53,$00
 _DAT_7388a:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_73894:
+_DBBuffer:
 	dc.b	$00,$00,$00,$00,$ff,$ff,$7f,$ff,$3f,$ff,$1f,$ff,$0f,$ff,$07,$ff
 	dc.b	$03,$ff,$01,$ff,$00,$ff,$00,$7f,$00,$3f,$00,$1f,$00,$0f,$00,$07
 	dc.b	$00,$03,$00,$01,$00,$00,$80,$00,$c0,$00,$e0,$00,$f0,$00,$f8,$00
 	dc.b	$fc,$00,$fe,$00,$ff,$00,$ff,$80,$ff,$c0,$ff,$e0,$ff,$f0,$ff,$f8
 	dc.b	$ff,$fc,$ff,$fe
-_DAT_738d8:
+_DisplaySuspended:
 	dc.b	$01,$00
 _GfxBase:
 	dc.b	$00,$00,$00,$00
@@ -247,7 +247,7 @@ _DAT_739cc:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_73a0c:
+_ColourRemapLoaded:
 	dc.b	$00
 _DAT_73a0d:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$18,$18,$18,$18,$18,$00,$18,$00
@@ -362,7 +362,7 @@ _DAT_73d0d:
 	dc.b	$00,$00,$00
 _DAT_73e10:
 	dc.b	$00,$00
-_DAT_73e12:
+_GamePortOpen:
 	dc.b	$00
 _DAT_73e13:
 	dc.b	$07,$08,$01,$06,$00,$02,$05,$04,$03
@@ -373,9 +373,9 @@ _DAT_73e25:
 _FileHandles:
 	dc.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 	dc.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
-_DAT_73e4e:
+_AllocBlockList:
 	dc.b	$00,$00,$00,$00
-_DAT_73e52:
+_DirLock:
 	dc.b	$00,$00,$00,$00
 _DAT_73e56:
 	dc.b	$02,$f8,$02,$cd,$02,$a5,$02,$7f,$02,$5b,$02,$39,$02,$19,$01,$fb
@@ -400,14 +400,14 @@ _DAT_73eb8:
 	dc.b	$19,$1b,$1e,$20,$22,$25,$27
 	dc.b	'*,.1358:=?ADFHKMPRTWY[^`cegjlnqsvxz}'
 	dc.b	$7f
-_DAT_73f24:
+_AudioChannelRequests:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00
 _DAT_73f2c:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_73f44:
+_SamplePlaying:
 	dc.b	$00
-_DAT_73f45:
+_SampleLibrarySet:
 	dc.b	$00
 _DAT_73f46:
 	dc.l	_GadgetHandler1
@@ -418,7 +418,7 @@ _DAT_73f4a:
 	dc.l	_GadgetHandler5
 	dc.l	_GadgetHandler6
 	dc.l	_GadgetHandler7
-_DAT_73f62:
+_InputOpen:
 	dc.b	$00,$00
 _DAT_73f64:
 	dc.b	$c0,$00,$00,$00,$e0,$00,$40,$00,$f0,$00,$60,$00,$f8,$00,$70,$00
@@ -574,15 +574,15 @@ _DAT_7475c:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_7479c:
+_MusicScoreCount:
 	dc.b	$00,$00
-_DAT_7479e:
+_MusicTargetVolume:
 	dc.b	$00
 _DAT_7479f:
 	dc.b	$00
 _DAT_747a0:
 	dc.b	$00
-_DAT_747a1:
+_MusicVolumeChanged:
 	dc.b	$00
 _DAT_747a2:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00
@@ -596,7 +596,7 @@ _DAT_747b6:
 	dc.b	$00,$00,$00,$00
 _DAT_747ba:
 	dc.b	$00,$00,$00,$00
-_DAT_747be:
+_MusicSyncTask:
 	dc.b	$00,$00,$00,$00
 _DAT_747c2:
 	dc.b	$00,$00,$00,$00

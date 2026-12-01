@@ -41,27 +41,27 @@
 	xref	_ALV_70bd0
 	xref	_DAT_70e26
 	xref	_DAT_710a0
-	xref	_DAT_710f4
-	xref	_DAT_7123e
-	xref	_DAT_721a8
+	xref	_StartingAgeBase
+	xref	_ClassAlignmentTable
+	xref	_BitMasks
 	xref	_SpellTable
-	xref	_DAT_749b4
-	xref	_DAT_749b6
-	xref	_DAT_749ba
-	xref	_DAT_749bc
+	xref	_CreationLabelColour
+	xref	_ClassListChoice
+	xref	_AlignmentMoralAxis
+	xref	_AlignmentLawAxis
 	xref	_DAT_749be
 	xref	_ModifyingNewCharacter
-	xref	_DAT_757a2
+	xref	_LoopCounter
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_76e88
+	xref	_RollScoresChoice
 	xref	_DAT_76e8a
-	xref	_DAT_76e8b
+	xref	_FreeTraining
 	xref	_NewCharacter
-	xref	_DAT_76e90
-	xref	_DAT_76e92
+	xref	_ClassAlignmentCount
+	xref	_MoralAxisFitFound
 	xref	_DAT_76e93
-	xref	_DAT_76e94
+	xref	_LawAxisFitFound
 	xref	_DAT_76e95
 
 	section	text,code
@@ -257,20 +257,20 @@ _LAB_1e948:
 	move.b	#2,361(a2)
 	move.l	a2,-(sp)
 	jsr	_ALV_707bc(a4)                     ; far call -> _ComputeClericSpells
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	addq.w	#4,sp
 	bra.w	_LAB_1e9d0
 _LAB_1e95e:
 	tst.b	89(a2)
 	bne.w	_LAB_1e9cc
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	ext.l	d0
 	asl.l	#4,d0
 	lea	_SpellTable(a4),a0
 	cmpi.b	#1,1(a0,d0.l)
 	bne.w	_LAB_1e9cc
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	subq.w	#1,d0
 	ext.l	d0
@@ -279,19 +279,19 @@ _LAB_1e95e:
 	adda.w	#$159,a0
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
-	move.b	_DAT_757a2(a4),d1
+	move.b	_LoopCounter(a4),d1
 	ext.w	d1
 	subq.w	#1,d1
 	ext.l	d1
 	divs.w	#8,d1
 	swap	d1
-	lea	_DAT_721a8(a4),a0
+	lea	_BitMasks(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
 	move.w	(sp)+,d1
 	or.w	d0,d1
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	subq.w	#1,d0
 	ext.l	d0
@@ -300,9 +300,9 @@ _LAB_1e95e:
 	adda.w	#$159,a0
 	move.b	d1,0(a0,d0.w)
 _LAB_1e9cc:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_1e9d0:
-	cmpi.b	#$7e,_DAT_757a2(a4)
+	cmpi.b	#$7e,_LoopCounter(a4)
 	ble.w	_LAB_1e95e
 	bra.w	_LAB_1e9e0
 _LAB_1e9da:
@@ -332,14 +332,14 @@ _LAB_1e9e4:
 	move.b	#$ff,48(a0)
 	clr.b	_DAT_76e8a(a4)
 	move.b	#1,_ModifyingNewCharacter(a4)
-	move.b	_DAT_76e8b(a4),-43(a5)
-	clr.b	_DAT_76e8b(a4)
+	move.b	_FreeTraining(a4),-43(a5)
+	clr.b	_FreeTraining(a4)
 	lea	10(sp),sp
 _LAB_1ea3e:
 	jsr	_ALV_707f8(a4)                     ; far call -> _TrainCharacter
 	tst.b	_DAT_76e8a(a4)
 	beq.w	_LAB_1ea3e
-	move.b	-43(a5),_DAT_76e8b(a4)
+	move.b	-43(a5),_FreeTraining(a4)
 	movea.l	_GameVars(a4),a0
 	move.b	-1(a5),48(a0)
 	clr.b	_ModifyingNewCharacter(a4)
@@ -443,7 +443,7 @@ _RollStartingAge:
 	ext.l	d1
 	asl.l	#2,d1
 	add.l	d1,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	3(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -455,7 +455,7 @@ _RollStartingAge:
 	ext.l	d1
 	asl.l	#2,d1
 	add.l	d1,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
 	move.w	d1,-(sp)
@@ -470,7 +470,7 @@ _RollStartingAge:
 	ext.l	d0
 	asl.l	#2,d0
 	add.l	d0,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	(sp)+,d0
 	add.w	0(a0,d1.l),d0
 	addi.w	#$a,d0
@@ -484,13 +484,13 @@ _LAB_1ebd0:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	3(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
@@ -499,7 +499,7 @@ _LAB_1ebd0:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	0(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -507,13 +507,13 @@ _LAB_1ec18:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	3(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
@@ -522,7 +522,7 @@ _LAB_1ec18:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	0(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -530,13 +530,13 @@ _LAB_1ec60:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	3(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
@@ -545,7 +545,7 @@ _LAB_1ec60:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	0(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -553,13 +553,13 @@ _LAB_1eca8:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	3(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
@@ -568,7 +568,7 @@ _LAB_1eca8:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	0(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -576,13 +576,13 @@ _LAB_1ecf0:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	23(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	22(a0,d0.l),d1
@@ -591,7 +591,7 @@ _LAB_1ecf0:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	20(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -599,13 +599,13 @@ _LAB_1ed38:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	11(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	10(a0,d0.l),d1
@@ -614,7 +614,7 @@ _LAB_1ed38:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	8(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -622,13 +622,13 @@ _LAB_1ed80:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	23(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	22(a0,d0.l),d1
@@ -637,7 +637,7 @@ _LAB_1ed80:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	20(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -645,13 +645,13 @@ _LAB_1edc8:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	23(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	22(a0,d0.l),d1
@@ -660,7 +660,7 @@ _LAB_1edc8:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	20(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -668,13 +668,13 @@ _LAB_1ee0e:
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	moveq	#0,d1
 	move.b	3(a0,d0.l),d1
 	move.b	88(a2),d0
 	ext.w	d0
 	muls.w	#$1c,d0
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	2(a0,d0.l),d1
@@ -683,7 +683,7 @@ _LAB_1ee0e:
 	move.b	88(a2),d1
 	ext.w	d1
 	muls.w	#$1c,d1
-	lea	_DAT_710f4(a4),a0
+	lea	_StartingAgeBase(a4),a0
 	add.w	0(a0,d1.l),d0
 	move.w	d0,82(a2)
 	bra.w	_LAB_1ee78
@@ -714,7 +714,7 @@ _LAB_1ee78:
 	addq.w	#4,sp
 _LAB_1ee88:
 	jsr	_AskRollScoresChoice
-	cmpi.w	#2,_DAT_76e88(a4)
+	cmpi.w	#2,_RollScoresChoice(a4)
 	bne.w	_LAB_1eeac
 	move.w	#1,-(sp)
 	jsr	_SetModifyingNewCharacter
@@ -724,19 +724,19 @@ _LAB_1ee88:
 	jsr	_ALV_703c0(a4)                     ; far call -> _ShowCharacterSheet
 	addq.w	#4,sp
 _LAB_1eeac:
-	cmpi.w	#1,_DAT_76e88(a4)
+	cmpi.w	#1,_RollScoresChoice(a4)
 	bne.w	_LAB_1eec0
 	move.l	a2,-(sp)
 	jsr	_RollAbilityScores(pc)
 	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
 	addq.w	#4,sp
 _LAB_1eec0:
-	cmpi.w	#3,_DAT_76e88(a4)
+	cmpi.w	#3,_RollScoresChoice(a4)
 	beq.w	_LAB_1eece
-	tst.w	_DAT_76e88(a4)
+	tst.w	_RollScoresChoice(a4)
 	bne.w	_LAB_1ee88
 _LAB_1eece:
-	cmpi.w	#3,_DAT_76e88(a4)
+	cmpi.w	#3,_RollScoresChoice(a4)
 	bne.w	_LAB_1eede
 	moveq	#0,d0
 _LAB_1eed8:
@@ -799,14 +799,14 @@ _UpdateClassGadgets:
 	moveq	#0,d2
 	bra.w	_LAB_1f360
 _LAB_1f2cc:
-	clr.b	_DAT_757a2(a4)
+	clr.b	_LoopCounter(a4)
 	bra.w	_LAB_1f30a
 _LAB_1f2d2:
 	movea.l	_NewCharacter(a4),a0
 	move.b	88(a0),d0
 	ext.w	d0
 	muls.w	#$e,d0
-	move.b	_DAT_757a2(a4),d1
+	move.b	_LoopCounter(a4),d1
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
@@ -823,9 +823,9 @@ _LAB_1f2d2:
 _LAB_1f304:
 	moveq	#1,d3
 _LAB_1f306:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_1f30a:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	d6,d1
@@ -838,7 +838,7 @@ _LAB_1f31c:
 	bne.w	_LAB_1f348
 	moveq	#0,d0
 	move.b	d2,d0
-	move.w	_DAT_749b6(a4),d1
+	move.w	_ClassListChoice(a4),d1
 	addi.w	#$ffff,d1
 	cmp.w	d1,d0
 	bne.w	_LAB_1f332
@@ -889,7 +889,7 @@ _LAB_1f382:
 _LawChaosGadgetClick:
 	jsr	_UpdateAlignmentGadgets
 	jsr	_FixAlignmentForClass
-	move.w	_DAT_749ba(a4),-(sp)
+	move.w	_AlignmentMoralAxis(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$20,-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
@@ -907,11 +907,11 @@ _LawChaosGadgetClick:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ClassGadgetClick:
-	move.w	_DAT_749b6(a4),d0
+	move.w	_ClassListChoice(a4),d0
 	addi.w	#$ffff,d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	d0,89(a0)
-	move.w	_DAT_749b6(a4),d0
+	move.w	_ClassListChoice(a4),d0
 	addi.w	#$ffff,d0
 	bra.w	_LAB_1f482
 _LAB_1f3e0:
@@ -984,16 +984,16 @@ _LAB_1f492:
 	ext.w	d1
 	add.w	d1,d0
 	muls.w	#$c,d0
-	lea	_DAT_7123e(a4),a0
-	move.b	0(a0,d0.l),_DAT_76e90(a4)
-	clr.b	_DAT_76e92(a4)
+	lea	_ClassAlignmentTable(a4),a0
+	move.b	0(a0,d0.l),_ClassAlignmentCount(a4)
+	clr.b	_MoralAxisFitFound(a4)
 	move.b	#1,_DAT_76e93(a4)
 	bra.w	_LAB_1f540
 _LAB_1f4c0:
-	clr.b	_DAT_757a2(a4)
+	clr.b	_LoopCounter(a4)
 	bra.w	_LAB_1f526
 _LAB_1f4c6:
-	move.w	_DAT_749bc(a4),d0
+	move.w	_AlignmentLawAxis(a4),d0
 	swap	d0
 	clr.w	d0
 	swap	d0
@@ -1013,46 +1013,46 @@ _LAB_1f4c6:
 	ext.w	d1
 	add.w	d1,d0
 	muls.w	#$c,d0
-	move.b	_DAT_757a2(a4),d1
+	move.b	_LoopCounter(a4),d1
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	lea	_DAT_7123e(a4),a0
+	lea	_ClassAlignmentTable(a4),a0
 	movea.l	_NewCharacter(a4),a1
 	move.b	1(a0,d0.l),d0
 	cmp.b	93(a1),d0
 	bne.w	_LAB_1f522
-	move.b	#1,_DAT_76e92(a4)
+	move.b	#1,_MoralAxisFitFound(a4)
 _LAB_1f522:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_1f526:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
-	move.b	_DAT_76e90(a4),d1
+	move.b	_ClassAlignmentCount(a4),d1
 	cmp.w	d1,d0
 	bge.w	_LAB_1f53c
-	tst.b	_DAT_76e92(a4)
+	tst.b	_MoralAxisFitFound(a4)
 	beq.w	_LAB_1f4c6
 _LAB_1f53c:
 	addq.b	#1,_DAT_76e93(a4)
 _LAB_1f540:
 	cmpi.b	#3,_DAT_76e93(a4)
 	bhi.w	_LAB_1f550
-	tst.b	_DAT_76e92(a4)
+	tst.b	_MoralAxisFitFound(a4)
 	beq.w	_LAB_1f4c0
 _LAB_1f550:
 	addi.b	#$ff,_DAT_76e93(a4)
-	tst.b	_DAT_76e92(a4)
+	tst.b	_MoralAxisFitFound(a4)
 	beq.w	_LAB_1f564
 	jsr	_FixAlignmentForClass
 	bra.w	_LAB_1f616
 _LAB_1f564:
-	clr.b	_DAT_76e94(a4)
+	clr.b	_LawAxisFitFound(a4)
 	move.b	#1,_DAT_76e95(a4)
 	bra.w	_LAB_1f5ea
 _LAB_1f570:
-	clr.b	_DAT_757a2(a4)
+	clr.b	_LoopCounter(a4)
 	bra.w	_LAB_1f5d0
 _LAB_1f576:
 	moveq	#0,d0
@@ -1061,7 +1061,7 @@ _LAB_1f576:
 	move.l	d0,d1
 	lsl.l	#1,d0
 	add.l	d1,d0
-	add.w	_DAT_749ba(a4),d0
+	add.w	_AlignmentMoralAxis(a4),d0
 	addi.w	#$fffc,d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	d0,93(a0)
@@ -1072,51 +1072,51 @@ _LAB_1f576:
 	ext.w	d1
 	add.w	d1,d0
 	muls.w	#$c,d0
-	move.b	_DAT_757a2(a4),d1
+	move.b	_LoopCounter(a4),d1
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	lea	_DAT_7123e(a4),a0
+	lea	_ClassAlignmentTable(a4),a0
 	movea.l	_NewCharacter(a4),a1
 	move.b	1(a0,d0.l),d0
 	cmp.b	93(a1),d0
 	bne.w	_LAB_1f5cc
-	move.b	#1,_DAT_76e94(a4)
+	move.b	#1,_LawAxisFitFound(a4)
 _LAB_1f5cc:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_1f5d0:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
-	move.b	_DAT_76e90(a4),d1
+	move.b	_ClassAlignmentCount(a4),d1
 	cmp.w	d1,d0
 	bge.w	_LAB_1f5e6
-	tst.b	_DAT_76e94(a4)
+	tst.b	_LawAxisFitFound(a4)
 	beq.w	_LAB_1f576
 _LAB_1f5e6:
 	addq.b	#1,_DAT_76e95(a4)
 _LAB_1f5ea:
 	cmpi.b	#3,_DAT_76e95(a4)
 	bhi.w	_LAB_1f5fa
-	tst.b	_DAT_76e94(a4)
+	tst.b	_LawAxisFitFound(a4)
 	beq.w	_LAB_1f570
 _LAB_1f5fa:
 	addi.b	#$ff,_DAT_76e95(a4)
-	tst.b	_DAT_76e94(a4)
+	tst.b	_LawAxisFitFound(a4)
 	beq.w	_LAB_1f612
 	moveq	#0,d0
 	move.b	_DAT_76e95(a4),d0
-	move.w	d0,_DAT_749bc(a4)
+	move.w	d0,_AlignmentLawAxis(a4)
 	bra.w	_LAB_1f616
 _LAB_1f612:
 	jsr	_DefaultAlignmentAxes
 _LAB_1f616:
 	jsr	_UpdateAlignmentGadgets
-	move.w	_DAT_749bc(a4),-(sp)
+	move.w	_AlignmentLawAxis(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$1c,-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	move.w	_DAT_749ba(a4),-(sp)
+	move.w	_AlignmentMoralAxis(a4),-(sp)
 	move.w	#4,-(sp)
 	move.w	#$20,-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
@@ -1131,22 +1131,22 @@ _LAB_1f616:
 _DrawCreationLabels:
 	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	pea	_LAB_1f69a(pc)
-	move.w	_DAT_749b4(a4),-(sp)
+	move.w	_CreationLabelColour(a4),-(sp)
 	move.w	#$1f46,-(sp)
 	move.w	#$1f46,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1f6a4(pc)
-	move.w	_DAT_749b4(a4),-(sp)
+	move.w	_CreationLabelColour(a4),-(sp)
 	move.w	#$1f46,-(sp)
 	move.w	#$1f68,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1f6b3(pc)
-	move.w	_DAT_749b4(a4),-(sp)
+	move.w	_CreationLabelColour(a4),-(sp)
 	move.w	#$1f46,-(sp)
 	move.w	#$1f8c,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	pea	_LAB_1f6bf(pc)
-	move.w	_DAT_749b4(a4),-(sp)
+	move.w	_CreationLabelColour(a4),-(sp)
 	move.w	#$1f84,-(sp)
 	move.w	#$1f4c,-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour

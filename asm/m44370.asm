@@ -24,13 +24,13 @@
 	xref	_SpellTargets
 	xref	_FirstSpellTarget
 	xref	_ChooseSpellTargetsHook
-	xref	_DAT_75e21
+	xref	_CombatRound
 	xref	_DAT_75e29
 	xref	_DamageType
 	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_TargetY
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -44,8 +44,8 @@ _BreathWeapon:
 	movem.l	d2-d7/a2-a3,-(sp)
 	movea.l	8(a5),a2
 	movea.l	12(a5),a3
-	move.b	#1,_DAT_76c53(a4)
-	tst.b	_DAT_75e21(a4)
+	move.b	#1,_AreaSpell(a4)
+	tst.b	_CombatRound(a4)
 	beq.w	_LAB_44394
 	cmpi.b	#3,4(a3)
 	bls.w	_LAB_4439a
@@ -126,7 +126,7 @@ _LAB_4442c:
 	moveq	#0,d0
 	move.b	d3,d0
 	move.w	d0,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -252,7 +252,7 @@ _LAB_445a8:
 	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
 	addq.w	#4,sp
 _LAB_445c2:
-	clr.b	_DAT_76c53(a4)
+	clr.b	_AreaSpell(a4)
 	movem.l	(sp)+,d2-d7/a2-a3
 	unlk	a5
 	rts

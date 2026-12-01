@@ -9,9 +9,9 @@
 	xref	_WaitGadgetEvent
 	xref	_GadgetBroadcast
 	xref	_ALV_7088e
-	xref	_DAT_7572a
-	xref	_DAT_7572b
-	xref	_DAT_7572c
+	xref	_GadgetsDrawn
+	xref	_GadgetsActive
+	xref	_GadgetCount
 	xref	_GadgetTable
 
 	section	text,code
@@ -23,15 +23,15 @@
 ;----------------------------------------------------------------------
 _DrawGadgets:
 	movem.l	d2/a2,-(sp)
-	tst.b	_DAT_7572a(a4)
+	tst.b	_GadgetsDrawn(a4)
 	bne.w	_LAB_589e0
 	clr.w	-(sp)
-	move.w	_DAT_7572c(a4),d0
+	move.w	_GadgetCount(a4),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	jsr	_GadgetBroadcast
-	move.b	#1,_DAT_7572a(a4)
+	move.b	#1,_GadgetsDrawn(a4)
 	addq.w	#6,sp
 _LAB_589e0:
 	moveq	#0,d2
@@ -54,7 +54,7 @@ _LAB_58a06:
 	addq.w	#1,d2
 	adda.l	#$20,a2
 _LAB_58a0e:
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	blt.w	_LAB_589e8
 	movem.l	(sp)+,d2/a2
 	rts
@@ -67,22 +67,22 @@ _LAB_58a0e:
 _RunGadgets:
 	movem.l	d2/a2,-(sp)
 	movea.l	12(sp),a2
-	tst.b	_DAT_7572b(a4)
+	tst.b	_GadgetsActive(a4)
 	bne.w	_LAB_58a34
 	pea	_LAB_58a70(pc)
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
 	addq.w	#4,sp
 	bra.w	_LAB_58a52
 _LAB_58a34:
-	tst.b	_DAT_7572a(a4)
+	tst.b	_GadgetsDrawn(a4)
 	bne.w	_LAB_58a52
 	clr.w	-(sp)
-	move.w	_DAT_7572c(a4),d0
+	move.w	_GadgetCount(a4),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	jsr	_GadgetBroadcast
-	move.b	#1,_DAT_7572a(a4)
+	move.b	#1,_GadgetsDrawn(a4)
 	addq.w	#6,sp
 _LAB_58a52:
 	jsr	_WaitGadgetEvent

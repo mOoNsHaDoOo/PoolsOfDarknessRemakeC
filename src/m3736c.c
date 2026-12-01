@@ -6,10 +6,10 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_779e0;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_37484[];
 extern Player * volatile PartyList;
+extern volatile BYTE VaultSlot;
 
 /*
  * AddToParty   [$3736c, original module m3736c]
@@ -71,8 +71,8 @@ void LoadVaultFile(void)
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
   FreeVaultItems();
-  if (DAT_779e0 != 'Z') {
-    FormatTo((LONG)auStack_2d,(LONG)LAB_37484 /* "Vault%c.DAT" */,(WORD)DAT_779e0);
+  if (VaultSlot != 'Z') {
+    FormatTo((LONG)auStack_2d,(LONG)LAB_37484 /* "Vault%c.DAT" */,(WORD)VaultSlot);
     LoadFromDisk(0x53,auStack_2d,0,ReadVault);
   }
   return;

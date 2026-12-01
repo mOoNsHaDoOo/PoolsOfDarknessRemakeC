@@ -22,7 +22,7 @@ void SlowPoisonEffect(Player *p1,UBYTE *p2)
   if ((cVar1 != '\0') && (1 < p1->hp)) {
     DamageType = 0;
     DamagePlayer(p1,1,0,0);
-    if (GameMode != 5) {
+    if (GameMode != GM_COMBAT) {
       PrintPartyRow(p1,(WORD)(p1 == CurrentPlayer));
     }
   }

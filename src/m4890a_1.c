@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG CombatIconPic;
 extern volatile UBYTE CombatantCount;
+extern volatile UBYTE CombatantViewY;
 extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_762a1;
-extern volatile ULONG DAT_77942;
-extern volatile UBYTE DAT_77981;
 extern volatile BYTE DemoAbortedFlag;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
@@ -58,8 +58,8 @@ void RedrawGroundAt(WORD p1,WORD p2)
   if ((*(UBYTE *)((UBYTE *)frame_ + 1)) != 0) {
     cVar1 = CombatantVisible((Player *)(&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))],0);
     if (cVar1 != '\0') {
-      DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)) + 3),
-                     (WORD)(BYTE)(&DAT_77981)[(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1))],
+      DrawCombatIcon((WORD)*(BYTE *)((LONG)&CombatIconPic + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)) + 3),
+                     (WORD)(BYTE)(&CombatantViewY)[(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1))],
                      (UWORD)*(UBYTE *)(*(LONG *)((&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0x40) + 0xb),0,
                      (UWORD)*(UBYTE *)((&Combatants)[(*(UBYTE *)((UBYTE *)frame_ + 1))] + 0xbd));
     }
@@ -94,8 +94,8 @@ void CenterView(WORD p1,WORD p2,WORD p3,WORD p4)
          (iVar1 = (WORD)uVar5, (&DAT_762a1)[(LONG)iVar1 * 6] != '\0')) {
         cVar2 = CombatantVisible(p1_00,0);
         if (cVar2 != '\0') {
-          DrawCombatIcon((WORD)*(BYTE *)((LONG)&DAT_77942 + (LONG)iVar1 + 3),
-                         (WORD)(BYTE)(&DAT_77981)[iVar1],(UWORD)p1_00->turn->facing,0,
+          DrawCombatIcon((WORD)*(BYTE *)((LONG)&CombatIconPic + (LONG)iVar1 + 3),
+                         (WORD)(BYTE)(&CombatantViewY)[iVar1],(UWORD)p1_00->turn->facing,0,
                          (UWORD)p1_00->icon_slot);
         }
       }

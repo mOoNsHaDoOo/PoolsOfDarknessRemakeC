@@ -134,9 +134,9 @@
 	xref	_DAT_70e7d
 	xref	_DAT_749c2
 	xref	_DAT_749c6
-	xref	_DAT_749ca
+	xref	_DataBlockSize
 	xref	_DAT_749cc
-	xref	_DAT_749ce
+	xref	_DataFileEntryId
 	xref	_DAT_77704
 	xref	_DAT_77708
 	xref	_DAT_7770c
@@ -592,8 +592,8 @@ _LoadDataFile:
 	beq.w	_LAB_26fac
 	move.w	#$13,-(sp)
 	jsr	_ALV_7094e(a4)                     ; far call -> _ResourceSize
-	move.w	d0,_DAT_749ca(a4)
-	move.w	_DAT_749ca(a4),-(sp)
+	move.w	d0,_DataBlockSize(a4)
+	move.w	_DataBlockSize(a4),-(sp)
 	move.l	a3,-(sp)
 	move.w	#$13,-(sp)
 	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
@@ -605,7 +605,7 @@ _LoadDataFile:
 _LAB_26fac:
 	moveq	#0,d0
 	move.b	d4,d0
-	move.w	d0,_DAT_749ce(a4)
+	move.w	d0,_DataFileEntryId(a4)
 	move.w	d3,_DAT_749cc(a4)
 	move.l	a3,_DAT_749c6(a4)
 	lea	-79(a5),a0
@@ -617,7 +617,7 @@ _LAB_26fac:
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
-	move.w	_DAT_749ca(a4),-(sp)
+	move.w	_DataBlockSize(a4),-(sp)
 	move.l	a3,-(sp)
 	jsr	_ALV_70930(a4)                     ; far call -> _AppendToLastGroup
 	lea	18(sp),sp
@@ -625,7 +625,7 @@ _LAB_26fe8:
 	move.w	#$13,-(sp)
 	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
 	movea.l	18(a5),a0
-	move.w	_DAT_749ca(a4),(a0)
+	move.w	_DataBlockSize(a4),(a0)
 	addq.w	#2,sp
 	bra.w	_LAB_27008
 _LAB_26ffc:

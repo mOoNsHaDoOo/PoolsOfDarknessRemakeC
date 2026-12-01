@@ -14,9 +14,9 @@
 	xref	_ALV_70a26
 	xref	_ALV_70a98
 	xref	_DAT_74e24
-	xref	_DAT_757a2
-	xref	_DAT_76ae0
-	xref	_DAT_775a2
+	xref	_LoopCounter
+	xref	_ItemPool
+	xref	_EffectPool
 	xref	_DAT_779c8
 
 	section	text,code
@@ -64,7 +64,7 @@ _LAB_3582a:
 	movea.l	_DAT_74e24(a4),a0
 	tst.l	8(a0)
 	beq.w	_LAB_3585e
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	42(a2),a0
 	move.l	a0,-(sp)
@@ -74,7 +74,7 @@ _LAB_3582a:
 	lea	10(sp),sp
 	bra.w	_LAB_35880
 _LAB_3585e:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	movea.l	_DAT_74e24(a4),a0
 	addq.l	#8,a0
@@ -125,7 +125,7 @@ _LAB_358ba:
 	cmpi.w	#$78,d0
 	ble.w	_LAB_35976
 	move.b	#1,-74(a5)
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_3591e
 _LAB_358f8:
 	tst.b	d4
@@ -144,9 +144,9 @@ _LAB_35916:
 _LAB_35918:
 	move.b	d0,d4
 _LAB_3591a:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_3591e:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	58(a2),d1
@@ -154,7 +154,7 @@ _LAB_3591e:
 	ble.w	_LAB_358f8
 	tst.l	d2
 	beq.w	_LAB_35950
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	movea.l	d2,a0
 	move.l	42(a0),-(sp)
@@ -164,7 +164,7 @@ _LAB_3591e:
 	lea	10(sp),sp
 	bra.w	_LAB_35970
 _LAB_35950:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	movea.l	_DAT_74e24(a4),a0
 	move.l	8(a0),-(sp)
@@ -176,12 +176,12 @@ _LAB_35970:
 	movea.l	d2,a2
 	bra.w	_LAB_359f6
 _LAB_35976:
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_359e6
 _LAB_3597e:
 	tst.b	d4
 	bne.w	_LAB_359e2
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	66(a3),a0
 	move.l	a0,-(sp)
@@ -209,16 +209,16 @@ _LAB_359c4:
 	clr.l	66(a3)
 	tst.b	d4
 	beq.w	_LAB_359de
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	subq.b	#1,d0
 	move.b	d0,58(a2)
 	bra.w	_LAB_359e2
 _LAB_359de:
 	addq.b	#1,-73(a5)
 _LAB_359e2:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_359e6:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	58(a2),d1
@@ -237,22 +237,22 @@ _LAB_35a06:
 	cmpi.b	#$49,46(a2)
 	bne.w	_LAB_35a52
 	movea.l	66(a2),a3
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_35a3e
 _LAB_35a1e:
 	move.l	a3,d0
 	beq.w	_LAB_35a3a
 	move.l	a3,d2
 	movea.l	66(a3),a3
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	move.l	d2,-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
 	lea	10(sp),sp
 _LAB_35a3a:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_35a3e:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	movea.l	_DAT_779c8(a4),a0
 	moveq	#0,d1
@@ -262,7 +262,7 @@ _LAB_35a3e:
 _LAB_35a52:
 	move.l	a2,d2
 	movea.l	42(a2),a2
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	move.l	d2,-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
@@ -286,7 +286,7 @@ _LAB_35a8a:
 	movea.l	_DAT_74e24(a4),a0
 	tst.l	4(a0)
 	beq.w	_LAB_35aba
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	movea.l	d3,a0
 	addq.l	#6,a0
@@ -297,7 +297,7 @@ _LAB_35a8a:
 	lea	10(sp),sp
 	bra.w	_LAB_35ada
 _LAB_35aba:
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	movea.l	_DAT_74e24(a4),a0
 	addq.l	#4,a0
@@ -336,7 +336,7 @@ _LAB_35b10:
 	move.l	d3,d5
 	movea.l	d3,a0
 	move.l	6(a0),d3
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	move.l	d5,-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree

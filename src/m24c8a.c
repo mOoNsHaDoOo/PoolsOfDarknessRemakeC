@@ -7,7 +7,7 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_76acd;
-extern volatile UBYTE DAT_7791c;
+extern volatile UBYTE MovementRate;
 
 /*
  * CurrentWeaponItem   [$24c8a, original module m24c8a]
@@ -53,7 +53,7 @@ void SlowEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_7791c = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)DAT_7791c / 2);
+    MovementRate = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)MovementRate / 2);
     DAT_76acd = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)DAT_76acd / 2);
   }
   return;

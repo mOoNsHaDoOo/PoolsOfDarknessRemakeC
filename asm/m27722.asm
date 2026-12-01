@@ -18,10 +18,10 @@
 	xref	_ALV_70b6a
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
-	xref	_DAT_73289
+	xref	_MenuTrainEnabled
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_76e8b
+	xref	_FreeTraining
 	xref	_DAT_7792d
 	xref	_DAT_7792e
 
@@ -86,19 +86,19 @@ _LAB_27788:
 	tst.w	d0
 	addq.w	#8,sp
 	beq.w	_LAB_277aa
-	clr.b	_DAT_76e8b(a4)
+	clr.b	_FreeTraining(a4)
 	moveq	#0,d0
 	bra.w	_LAB_27760
 _LAB_277aa:
-	tst.b	_DAT_76e8b(a4)
+	tst.b	_FreeTraining(a4)
 	bne.w	_LAB_277b4
 	moveq	#1,d0
 	bra.w	_LAB_277b6
 _LAB_277b4:
 	moveq	#0,d0
 _LAB_277b6:
-	move.b	d0,_DAT_76e8b(a4)
-	tst.b	_DAT_76e8b(a4)
+	move.b	d0,_FreeTraining(a4)
+	tst.b	_FreeTraining(a4)
 	beq.w	_LAB_277cc
 	pea	_LAB_278b3(pc)
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
@@ -112,7 +112,7 @@ _LAB_277d6:
 	movea.l	_GameVars(a4),a0
 	tst.b	48(a0)
 	bne.w	_LAB_277e4
-	clr.b	_DAT_73289(a4)
+	clr.b	_MenuTrainEnabled(a4)
 _LAB_277e4:
 	move.w	#$14,-(sp)
 	move.w	10(sp),-(sp)

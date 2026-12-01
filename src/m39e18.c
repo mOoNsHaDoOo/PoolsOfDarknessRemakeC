@@ -5,34 +5,34 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE ClassMinAbilities;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71040;
-extern volatile UBYTE DAT_71042;
-extern volatile UBYTE DAT_71044;
-extern volatile UBYTE DAT_71046;
-extern volatile UBYTE DAT_71047;
-extern volatile UBYTE DAT_71048;
-extern volatile UBYTE DAT_71049;
-extern volatile UBYTE DAT_7104a;
-extern volatile UBYTE DAT_7104b;
-extern volatile UBYTE DAT_7104c;
-extern volatile UBYTE DAT_7104d;
-extern volatile UBYTE DAT_7104e;
-extern volatile UBYTE DAT_7104f;
-extern volatile UBYTE DAT_711d8;
 extern volatile UBYTE DAT_711d9;
 extern volatile UBYTE DAT_711da;
 extern volatile UBYTE DAT_711db;
 extern volatile UBYTE DAT_711dc;
 extern volatile UBYTE DAT_711dd;
-extern volatile UBYTE DAT_71e91;
 extern volatile UBYTE DAT_74f90;
-extern volatile UBYTE DAT_74f92;
-extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_77aee;
 extern volatile UBYTE DAT_77af4;
-extern volatile UBYTE DAT_77af5;
 extern UBYTE DAT_77af6;
+extern volatile BYTE LoopCounter;
+extern volatile UBYTE MaxHitDiceLevels;
+extern volatile UBYTE ModifyDone;
+extern volatile UBYTE RaceAbilityLimits;
+extern volatile UBYTE RaceChaMax;
+extern volatile UBYTE RaceChaMin;
+extern volatile UBYTE RaceConMax;
+extern volatile UBYTE RaceConMin;
+extern volatile UBYTE RaceDexMax;
+extern volatile UBYTE RaceDexMin;
+extern volatile UBYTE RaceExcStrMax;
+extern volatile UBYTE RaceIntMax;
+extern volatile UBYTE RaceIntMin;
+extern volatile UBYTE RaceStrMax;
+extern volatile UBYTE RaceWisMax;
+extern volatile UBYTE RaceWisMin;
+extern volatile UBYTE SavedHpMax;
 
 /*
  * SetModifyFieldClicked   [$39e18, original module m39e18]
@@ -64,7 +64,7 @@ BYTE MinimumMaxHp(Player *p1)
   iVar4 = 0;
   for (cVar3 = '\0'; cVar3 < 7; cVar3++) {
     if (p1->level[(WORD)cVar3] != 0) {
-      if (p1->level[(WORD)cVar3] < (UBYTE)(&DAT_71e91)[(WORD)cVar3]) {
+      if (p1->level[(WORD)cVar3] < (UBYTE)(&MaxHitDiceLevels)[(WORD)cVar3]) {
         iVar4 = (UWORD)p1->level[(WORD)cVar3] + iVar4;
         bVar5++;
         if ((cVar3 == 4) || (cVar3 == 1)) {
@@ -75,7 +75,7 @@ BYTE MinimumMaxHp(Player *p1)
       }
       else {
         bVar5++;
-        uVar1 = ((UWORD)p1->level[(WORD)cVar3] - (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar3]) + 1;
+        uVar1 = ((UWORD)p1->level[(WORD)cVar3] - (UWORD)(UBYTE)(&MaxHitDiceLevels)[(WORD)cVar3]) + 1;
         if ((UWORD)(WORD)cVar3 < 7) {
                     /* WARNING: Switch is manually overridden */
           switch((WORD)cVar3) {
@@ -98,7 +98,7 @@ BYTE MinimumMaxHp(Player *p1)
           }
         }
         cVar2 = ConHpAdjustment(p1,(WORD)cVar3);
-        iVar6 = (WORD)cVar2 * ((UBYTE)(&DAT_71e91)[(WORD)cVar3] - 1) + iVar6;
+        iVar6 = (WORD)cVar2 * ((UBYTE)(&MaxHitDiceLevels)[(WORD)cVar3] - 1) + iVar6;
       }
     }
   }
@@ -124,11 +124,11 @@ void UndoModifyCharacter(void)
     CurrentPlayer->ability[(WORD)cVar1].current = (&DAT_77aee)[(WORD)cVar1];
   }
   CurrentPlayer->exc_strength = DAT_77af4;
-  CurrentPlayer->hp_max = DAT_77af5;
+  CurrentPlayer->hp_max = SavedHpMax;
   CurrentPlayer->hp = CurrentPlayer->hp_max;
   strcpy((LONG)CurrentPlayer->name,(LONG)&DAT_77af6);
   RecalcStats(CurrentPlayer);
-  DAT_74f92 = 1;
+  ModifyDone = 1;
   return;
 }
 
@@ -147,34 +147,34 @@ void CommitModifyCharacter(void)
     ForgetMageSpells();
     GrantStartingSpells(CurrentPlayer);
   }
-  DAT_77af5 = 0;
-  DAT_757a2 = '\0';
+  SavedHpMax = 0;
+  LoopCounter = '\0';
   for (cVar2 = '\0'; cVar2 < 7; cVar2++) {
     if (CurrentPlayer->level[(WORD)cVar2] != 0) {
-      if (CurrentPlayer->level[(WORD)cVar2] < (UBYTE)(&DAT_71e91)[(WORD)cVar2]) {
+      if (CurrentPlayer->level[(WORD)cVar2] < (UBYTE)(&MaxHitDiceLevels)[(WORD)cVar2]) {
         if (cVar2 == 4) {
           cVar1 = ConHitPointBonus(CurrentPlayer,4);
-          DAT_77af5 = DAT_77af5 + cVar1 * (CurrentPlayer->level[4] + 1);
+          SavedHpMax = SavedHpMax + cVar1 * (CurrentPlayer->level[4] + 1);
         }
         else {
           cVar1 = ConHitPointBonus(CurrentPlayer,(WORD)cVar2);
-          DAT_77af5 = DAT_77af5 + cVar1 * CurrentPlayer->level[(WORD)cVar2];
+          SavedHpMax = SavedHpMax + cVar1 * CurrentPlayer->level[(WORD)cVar2];
         }
       }
       else {
         cVar1 = ConHitPointBonus(CurrentPlayer,(WORD)cVar2);
-        DAT_77af5 = DAT_77af5 + cVar1 * ((&DAT_71e91)[(WORD)cVar2] + -1);
+        SavedHpMax = SavedHpMax + cVar1 * ((&MaxHitDiceLevels)[(WORD)cVar2] + -1);
       }
-      DAT_757a2++;
+      LoopCounter++;
     }
   }
-  DAT_77af5 = (UBYTE)((WORD)(UWORD)DAT_77af5 / (WORD)DAT_757a2);
-  CurrentPlayer->hp_base = CurrentPlayer->hp_max - DAT_77af5;
+  SavedHpMax = (UBYTE)((WORD)(UWORD)SavedHpMax / (WORD)LoopCounter);
+  CurrentPlayer->hp_base = CurrentPlayer->hp_max - SavedHpMax;
   for (cVar2 = '\0'; cVar2 < 6; cVar2++) {
     CurrentPlayer->ability[(WORD)cVar2].base = CurrentPlayer->ability[(WORD)cVar2].current;
   }
   CurrentPlayer->exc_strength_base = CurrentPlayer->exc_strength;
-  DAT_74f92 = 1;
+  ModifyDone = 1;
   return;
 }
 
@@ -203,20 +203,20 @@ L_3a1d0:
 L_3a1de:
     pbVar2 = &CurrentPlayer->ability[AB_STR].current;
     *pbVar2 = *pbVar2 + 1;
-    if ((UBYTE)(&DAT_71042)
+    if ((UBYTE)(&RaceStrMax)
               [(LONG)(WORD)(BYTE)CurrentPlayer->sex + (LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
         CurrentPlayer->ability[AB_STR].current) {
       if (((0x12 < CurrentPlayer->ability[AB_STR].current) &&
           ((((CurrentPlayer->level[2] != 0 || (CurrentPlayer->level[3] != 0)) ||
             (CurrentPlayer->level[4] != 0)) || (CurrentPlayer->level[1] != 0)))) &&
          (CurrentPlayer->exc_strength <
-          (UBYTE)(&DAT_71044)
+          (UBYTE)(&RaceExcStrMax)
                 [(LONG)(WORD)(BYTE)CurrentPlayer->sex + (LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10])
          ) {
         CurrentPlayer->exc_strength++;
       }
       CurrentPlayer->ability[AB_STR].current =
-           (&DAT_71042)
+           (&RaceStrMax)
            [(LONG)(WORD)(BYTE)CurrentPlayer->sex + (LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
   }
@@ -241,11 +241,11 @@ L_3a1de:
     *pbVar2 = *pbVar2 - 1;
     if (CurrentPlayer->exc_strength == 0) {
       if (CurrentPlayer->ability[AB_STR].current <
-          (UBYTE)(&DAT_71040)
+          (UBYTE)(&RaceAbilityLimits)
                 [(LONG)(WORD)(BYTE)CurrentPlayer->sex + (LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10])
       {
         CurrentPlayer->ability[AB_STR].current =
-             (&DAT_71040)
+             (&RaceAbilityLimits)
              [(LONG)(WORD)(BYTE)CurrentPlayer->sex + (LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
       }
     }
@@ -255,9 +255,9 @@ L_3a1de:
       *pbVar2 = *pbVar2 + 1;
     }
     if (CurrentPlayer->ability[AB_STR].current <
-        (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {
+        (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {
       CurrentPlayer->ability[AB_STR].current =
-           (&DAT_711d8)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6];
+           (&ClassMinAbilities)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6];
     }
   }
 L_3a3e6:
@@ -290,10 +290,10 @@ L_3a40a:
 L_3a416:
     pbVar2 = &CurrentPlayer->ability[AB_INT].current;
     *pbVar2 = *pbVar2 + 1;
-    if ((UBYTE)(&DAT_71047)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
+    if ((UBYTE)(&RaceIntMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
         CurrentPlayer->ability[AB_INT].current) {
       CurrentPlayer->ability[AB_INT].current =
-           (&DAT_71047)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceIntMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
   }
   else {
@@ -316,9 +316,9 @@ L_3a416:
     pbVar2 = &CurrentPlayer->ability[AB_INT].current;
     *pbVar2 = *pbVar2 - 1;
     if (CurrentPlayer->ability[AB_INT].current <
-        (UBYTE)(&DAT_71046)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
+        (UBYTE)(&RaceIntMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
       CurrentPlayer->ability[AB_INT].current =
-           (&DAT_71046)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceIntMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     if (CurrentPlayer->ability[AB_INT].current <
         (UBYTE)(&DAT_711d9)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {
@@ -356,10 +356,10 @@ L_3a572:
 L_3a580:
     pbVar2 = &CurrentPlayer->ability[AB_WIS].current;
     *pbVar2 = *pbVar2 + 1;
-    if ((UBYTE)(&DAT_71049)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
+    if ((UBYTE)(&RaceWisMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
         CurrentPlayer->ability[AB_WIS].current) {
       CurrentPlayer->ability[AB_WIS].current =
-           (&DAT_71049)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceWisMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     if (CurrentPlayer->spells_per_level[0] != 0) {
       CurrentPlayer->spells_per_level[0] = 1;
@@ -385,9 +385,9 @@ L_3a580:
     pbVar2 = &CurrentPlayer->ability[AB_WIS].current;
     *pbVar2 = *pbVar2 - 1;
     if (CurrentPlayer->ability[AB_WIS].current <
-        (UBYTE)(&DAT_71048)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
+        (UBYTE)(&RaceWisMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
       CurrentPlayer->ability[AB_WIS].current =
-           (&DAT_71048)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceWisMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     if (CurrentPlayer->ability[AB_WIS].current <
         (UBYTE)(&DAT_711da)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {
@@ -428,10 +428,10 @@ L_3a704:
 L_3a712:
     pbVar2 = &CurrentPlayer->ability[AB_DEX].current;
     *pbVar2 = *pbVar2 + 1;
-    if ((UBYTE)(&DAT_7104b)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
+    if ((UBYTE)(&RaceDexMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
         CurrentPlayer->ability[AB_DEX].current) {
       CurrentPlayer->ability[AB_DEX].current =
-           (&DAT_7104b)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceDexMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
   }
   else {
@@ -454,9 +454,9 @@ L_3a712:
     pbVar2 = &CurrentPlayer->ability[AB_DEX].current;
     *pbVar2 = *pbVar2 - 1;
     if (CurrentPlayer->ability[AB_DEX].current <
-        (UBYTE)(&DAT_7104a)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
+        (UBYTE)(&RaceDexMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
       CurrentPlayer->ability[AB_DEX].current =
-           (&DAT_7104a)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceDexMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     if (CurrentPlayer->ability[AB_DEX].current <
         (UBYTE)(&DAT_711db)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {
@@ -495,10 +495,10 @@ L_3a86e:
 L_3a87c:
     pbVar3 = &CurrentPlayer->ability[AB_CON].current;
     *pbVar3 = *pbVar3 + 1;
-    if ((UBYTE)(&DAT_7104d)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
+    if ((UBYTE)(&RaceConMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
         CurrentPlayer->ability[AB_CON].current) {
       CurrentPlayer->ability[AB_CON].current =
-           (&DAT_7104d)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceConMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     bVar2 = MinimumMaxHp(CurrentPlayer);
     if (CurrentPlayer->hp_max < bVar2) {
@@ -528,9 +528,9 @@ L_3a87c:
     pbVar3 = &CurrentPlayer->ability[AB_CON].current;
     *pbVar3 = *pbVar3 - 1;
     if (CurrentPlayer->ability[AB_CON].current <
-        (UBYTE)(&DAT_7104c)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
+        (UBYTE)(&RaceConMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
       CurrentPlayer->ability[AB_CON].current =
-           (&DAT_7104c)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceConMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     if (CurrentPlayer->ability[AB_CON].current <
         (UBYTE)(&DAT_711dc)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {
@@ -582,10 +582,10 @@ L_3aa6c:
 L_3aa7a:
     pbVar3 = &CurrentPlayer->ability[AB_CHA].current;
     *pbVar3 = *pbVar3 + 1;
-    if ((UBYTE)(&DAT_7104f)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
+    if ((UBYTE)(&RaceChaMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10] <
         CurrentPlayer->ability[AB_CHA].current) {
       CurrentPlayer->ability[AB_CHA].current =
-           (&DAT_7104f)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceChaMax)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
   }
   else {
@@ -608,9 +608,9 @@ L_3aa7a:
     pbVar3 = &CurrentPlayer->ability[AB_CHA].current;
     *pbVar3 = *pbVar3 - 1;
     if (CurrentPlayer->ability[AB_CHA].current <
-        (UBYTE)(&DAT_7104e)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
+        (UBYTE)(&RaceChaMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10]) {
       CurrentPlayer->ability[AB_CHA].current =
-           (&DAT_7104e)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
+           (&RaceChaMin)[(LONG)(WORD)(BYTE)CurrentPlayer->race * 0x10];
     }
     if (CurrentPlayer->ability[AB_CHA].current <
         (UBYTE)(&DAT_711dd)[(LONG)(WORD)(BYTE)CurrentPlayer->char_class * 6]) {

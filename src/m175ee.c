@@ -5,13 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AiSpellCandidate;
+extern volatile UBYTE AiSpellCandidates;
+extern volatile UWORD AiSpellListIndex;
 extern volatile BYTE DAT_769a8;
 extern volatile BYTE DAT_769a9;
-extern volatile UBYTE DAT_769aa;
 extern volatile UBYTE DAT_769ab;
-extern volatile UWORD DAT_769b0;
-extern volatile UBYTE DAT_769b2;
-extern volatile UBYTE DAT_76acc;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
 extern volatile WORD DamageAmount;
@@ -19,6 +18,7 @@ extern volatile UWORD DamageType;
 extern volatile GameVars * GameVars;
 extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
+extern volatile UBYTE TargetMinWeaponPlus;
 
 /*
  * AiRateWeapon   [$175ee, original module m175ee]
@@ -81,7 +81,7 @@ BYTE AiRateWeapon(Player *p1,Player *p2)
       cVar9 = '\0';
     }
   }
-  else if ((WORD)*(BYTE *)((LONG)p2->readied + 0x27) < (WORD)(UWORD)DAT_769aa) {
+  else if ((WORD)*(BYTE *)((LONG)p2->readied + 0x27) < (WORD)(UWORD)TargetMinWeaponPlus) {
     cVar9 = '\0';
   }
   return cVar9;
@@ -148,19 +148,19 @@ BYTE AiChooseSpell(Player *p1)
   UBYTE bVar1;
   BYTE cVar2;
   
-  ClearMem((LONG)&DAT_769b2,0x11a);
-  AiSortCombatSpells(&DAT_769b2,p1);
+  ClearMem((LONG)&AiSpellCandidates,0x11a);
+  AiSortCombatSpells(&AiSpellCandidates,p1);
   bVar1 = false;
-  DAT_76acc = 0;
-  DAT_769b0 = 0;
+  AiSpellCandidate = 0;
+  AiSpellListIndex = 0;
   do {
     AiNextSpellCandidate();
-    if (DAT_76acc != 0) {
-      cVar2 = AiSpellTargetScore(p1,(UWORD)DAT_76acc);
+    if (AiSpellCandidate != 0) {
+      cVar2 = AiSpellTargetScore(p1,(UWORD)AiSpellCandidate);
       bVar1 = '\0' < cVar2;
     }
-  } while ((!bVar1) && (DAT_76acc != 0));
-  return DAT_76acc;
+  } while ((!bVar1) && (AiSpellCandidate != 0));
+  return AiSpellCandidate;
 }
 
 /*

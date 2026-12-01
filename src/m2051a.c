@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AreaViewMode;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_772b6;
-extern volatile UWORD DAT_772d2;
-extern volatile BYTE DAT_77432;
 extern volatile UBYTE DAT_77433;
-extern volatile UBYTE DAT_77434;
 extern volatile UBYTE DAT_7743a;
+extern volatile UBYTE EventPicture;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_20710;
+extern volatile UWORD PlayerPool;
 
 /*
  * LoadMonster   [$2051a, original module m2051a]
@@ -24,7 +24,7 @@ void LoadMonster(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 
 {
   *(ULONG *)p2 = 0;
-  PoolAlloc(p2,0x194,(UBYTE *)&DAT_772d2);
+  PoolAlloc(p2,0x194,(UBYTE *)&PlayerPool);
   ReadMonsterRecord(p1 & 0xff,0,*(Player **)p2);
   *(ULONG *)p3 = *(ULONG *)(*(LONG *)p2 + 8);
   *(ULONG *)p4 = *(ULONG *)(*(LONG *)p2 + 4);
@@ -40,14 +40,14 @@ void LoadSprite(WORD p1,WORD p2,WORD p3,UBYTE *p4)
 {
   if ((p4[1] == '\0') && ((BYTE)p1 != -1)) {
     if (*p4 == '\0') {
-      if (DAT_77432 != '\0') {
-        DAT_77432 = '\0';
+      if (AreaViewMode != '\0') {
+        AreaViewMode = '\0';
         DAT_76ea2 = 1;
         DAT_77433 = 1;
         RedrawView();
       }
-      if (GameVars->unk_022 != 0) {
-        LoadPicFile("SPRIT",p1 & 0xff,1,&DAT_77434);
+      if (GameVars->dungeon_area != 0) {
+        LoadPicFile("SPRIT",p1 & 0xff,1,&EventPicture);
         *p4 = 1;
         DAT_7743a = 1;
       }
@@ -56,14 +56,14 @@ void LoadSprite(WORD p1,WORD p2,WORD p3,UBYTE *p4)
       DAT_76ea2 = 1;
       RedrawView();
     }
-    if (GameMode == 4) {
+    if (GameMode == GM_EXPLORE) {
       Show3DSprite((UWORD)(UBYTE)((BYTE)p3 + 1));
     }
   }
   if ((((p4[1] == '\0') && ((BYTE)p2 != -1)) && (((BYTE)p3 == '\0' || ((BYTE)p1 == -1)))) &&
-     (GameMode == 4)) {
+     (GameMode == GM_EXPLORE)) {
     DAT_772b6 = 1;
-    LoadPicFile(&LAB_20710 /* "PIC" */,p2 & 0xff,0,&DAT_77434);
+    LoadPicFile(&LAB_20710 /* "PIC" */,p2 & 0xff,0,&EventPicture);
     p4[1] = 1;
     DrawPicFrame(3,3,1,0);
     DAT_77433 = 1;

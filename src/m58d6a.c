@@ -5,27 +5,27 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_7577f;
-extern volatile BYTE DAT_75780;
-extern volatile UBYTE DAT_75781;
-extern volatile UBYTE DAT_75782;
-extern volatile UBYTE DAT_75783;
-extern volatile UBYTE DAT_75784;
-extern volatile WORD DAT_75786;
-extern volatile WORD DAT_75788;
 extern volatile WORD DAT_7578a;
 extern volatile WORD DAT_7578c;
-extern volatile WORD DAT_7578e;
-extern volatile WORD DAT_75790;
 extern volatile WORD DAT_75792;
 extern volatile WORD DAT_75794;
 extern volatile WORD DAT_75796;
 extern volatile WORD DAT_75798;
 extern volatile WORD DAT_7579a;
 extern volatile WORD DAT_7579c;
-extern volatile WORD DAT_7579e;
-extern volatile WORD DAT_757a0;
 extern Gadget * volatile GadgetTable;
+extern volatile UBYTE LeftButtonUp;
+extern volatile UBYTE LeftClickTaken;
+extern volatile BYTE LeftReleaseTaken;
+extern volatile WORD LeftReleaseX;
+extern volatile WORD LeftReleaseY;
+extern volatile WORD MouseX;
+extern volatile WORD MouseY;
+extern volatile UBYTE RightButtonUp;
+extern volatile UBYTE RightClickTaken;
+extern volatile BYTE RightReleaseTaken;
+extern volatile WORD RightReleaseX;
+extern volatile WORD RightReleaseY;
 
 /*
  * GadgetQueryHandler   [$58dbc, original module m58d6a]
@@ -228,40 +228,40 @@ void MouseButtonEvent(WORD p1,WORD p2,WORD p3)
 
 {
   if (p1 == 0x68) {
-    DAT_7579c = DAT_7579e;
-    DAT_7579a = DAT_757a0;
-    DAT_75784 = 0;
-    DAT_75782 = 0;
+    DAT_7579c = MouseY;
+    DAT_7579a = MouseX;
+    LeftClickTaken = 0;
+    LeftButtonUp = 0;
   }
   else if (p1 == 0x69) {
-    DAT_75798 = DAT_7579e;
-    DAT_75796 = DAT_757a0;
-    DAT_75783 = 0;
-    DAT_75781 = 0;
+    DAT_75798 = MouseY;
+    DAT_75796 = MouseX;
+    RightClickTaken = 0;
+    RightButtonUp = 0;
   }
   else if (p1 == 0xe8) {
-    DAT_75794 = DAT_7579e;
-    DAT_75792 = DAT_757a0;
-    DAT_75782 = 1;
-    if (DAT_75780 != '\0') {
-      DAT_75790 = DAT_7579e;
-      DAT_7578e = DAT_757a0;
-      DAT_75780 = '\0';
+    DAT_75794 = MouseY;
+    DAT_75792 = MouseX;
+    LeftButtonUp = 1;
+    if (LeftReleaseTaken != '\0') {
+      LeftReleaseY = MouseY;
+      LeftReleaseX = MouseX;
+      LeftReleaseTaken = '\0';
     }
   }
   else if (p1 == 0xe9) {
-    DAT_7578c = DAT_7579e;
-    DAT_7578a = DAT_757a0;
-    DAT_75781 = 1;
-    if (DAT_7577f != '\0') {
-      DAT_75788 = DAT_7579e;
-      DAT_75786 = DAT_757a0;
-      DAT_7577f = '\0';
+    DAT_7578c = MouseY;
+    DAT_7578a = MouseX;
+    RightButtonUp = 1;
+    if (RightReleaseTaken != '\0') {
+      RightReleaseY = MouseY;
+      RightReleaseX = MouseX;
+      RightReleaseTaken = '\0';
     }
   }
   else if (p1 == 0xff) {
-    DAT_7579e = p3;
-    DAT_757a0 = p2;
+    MouseY = p3;
+    MouseX = p2;
   }
   return;
 }

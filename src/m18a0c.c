@@ -7,7 +7,6 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70d96;
-extern volatile UBYTE DAT_75e26;
 extern volatile UBYTE DAT_76acd;
 extern volatile UBYTE DAT_76ace;
 extern volatile BYTE DAT_76ad5;
@@ -17,6 +16,7 @@ extern volatile GameVars * GameVars;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_18e06[];
 extern __far BYTE LAB_18e1d[];
+extern volatile UBYTE RedrawCombatPanel;
 
 /*
  * ComputeAttacksThisRound   [$18a0c, original module m18a0c]
@@ -174,7 +174,7 @@ void TurnUndead(Player *p1)
     else {
       bVar1 = true;
       SetCombatantFrame((*(Player * *)((UBYTE *)frame_ + 4)),3,0);
-      DAT_75e26 = 1;
+      RedrawCombatPanel = 1;
       ShowCombatantPanel((*(Player * *)((UBYTE *)frame_ + 4)));
       if (cVar5 < 1) {
         PlayerMessage((*(Player * *)((UBYTE *)frame_ + 4)),"Is destroyed",10,0);

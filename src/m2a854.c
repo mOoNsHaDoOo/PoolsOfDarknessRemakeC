@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaCount;
 extern volatile ULONG Combatants;
-extern volatile UBYTE DAT_75cf2;
-extern volatile UBYTE DAT_75cf3;
 extern volatile UBYTE DAT_76c50;
-extern volatile UBYTE DAT_76d44;
+extern volatile UBYTE EnemySideCount;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_2aac8[];
 extern Player * volatile PartyList;
+extern volatile UBYTE SideCounts;
 
 /*
  * IsPartySide   [$2a854, original module m2a854]
@@ -33,12 +33,12 @@ void CountCombatSides(void)
 {
   Player *pPVar1;
   
-  DAT_75cf2 = 0;
-  DAT_75cf3 = 0;
+  SideCounts = 0;
+  EnemySideCount = 0;
   for (pPVar1 = PartyList; pPVar1 != (Player *)0x0; pPVar1 = pPVar1->next) {
     if (pPVar1->active != 0) {
-      (&DAT_75cf2)[(WORD)(BYTE)pPVar1->combat_side] =
-           (&DAT_75cf2)[(WORD)(BYTE)pPVar1->combat_side] + 1;
+      (&SideCounts)[(WORD)(BYTE)pPVar1->combat_side] =
+           (&SideCounts)[(WORD)(BYTE)pPVar1->combat_side] + 1;
     }
   }
   return;
@@ -69,7 +69,7 @@ BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
   p2_00 = (WORD)cVar2;
   cVar2 = CombatantX(p1);
   FindInArea((WORD)cVar2,p2_00,p3_00,p4,p5);
-  bVar1 = DAT_76d44;
+  bVar1 = AreaCount;
   if ((BYTE)p3 == '\0') {
     bVar3 = IsPartySide(p1);
   }
@@ -86,7 +86,7 @@ BYTE CombatantsNear(Player *p1,WORD p2,WORD p3)
                   ,4);
       }
     }
-    DAT_76d44 = bVar5;
+    AreaCount = bVar5;
   }
   for (uVar4 = 1; (UBYTE)uVar4 <= bVar5; uVar4 = (ULONG)(UBYTE)((UBYTE)uVar4 + 1)) {
     *(UBYTE *)((LONG)&ItemTypes + (LONG)(WORD)uVar4 + 3) = (&DAT_76c50)[uVar4 * 4];

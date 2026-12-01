@@ -7,11 +7,11 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG Combatants;
 extern UBYTE * volatile DAT_73546;
-extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_75e27;
 extern volatile BYTE DAT_75e29;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1418e[];
+extern volatile BYTE SpecialChoiceFlag;
+extern volatile UBYTE UndeadMonsterCount;
 
 /*
  * BuildCombatMenu   [$13f6c, original module m13f6c]
@@ -50,7 +50,7 @@ void BuildCombatMenu(Player *p1,UBYTE *p2)
   }
   else {
 L_1400e:
-    if (p1->turn->turned_undead < DAT_75e27) {
+    if (p1->turn->turned_undead < UndeadMonsterCount) {
       MenuAddEntry(4,&local_5);
     }
   }
@@ -85,7 +85,7 @@ L_14050:
     cVar5 = CombatMenuChoice((LONG)LAB_1418e,(LONG)DAT_73546,1,0,
                              cVar5 - iVar1 & 0xff,cVar6 - iVar2 & 0xff);
     *p2 = cVar5;
-    if (DAT_757c6 != '\0') {
+    if (SpecialChoiceFlag != '\0') {
       if ((((*p2 == 1) || (*p2 == 0x11)) ||
           ((*p2 == '\r' || ((*p2 == 0x18 || (*p2 == 0x12)))))) ||
          ((*p2 == -0x78 ||

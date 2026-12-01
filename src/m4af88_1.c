@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_7792c;
-extern volatile ULONG DAT_779ec;
-extern volatile UBYTE DAT_779f7;
+extern volatile UBYTE BackdropChanged;
+extern volatile ULONG BackdropPicture;
+extern volatile UBYTE SkyColour;
 
 /*
  * LoadBackdrop   [$4bc96, original module m4af88_1]
@@ -17,8 +17,8 @@ void LoadBackdrop(WORD p1)
 
 {
   SetPictureGroup(0x32);
-  LoadPicture("back1",p1 & 0xff,0,(UWORD)DAT_7792c,(UBYTE *)&DAT_779ec);
+  LoadPicture("back1",p1 & 0xff,0,(UWORD)SkyColour,(UBYTE *)&BackdropPicture);
   BackdropHookNop();
-  DAT_779f7 = 1;
+  BackdropChanged = 1;
   return;
 }

@@ -16,10 +16,10 @@
 	xref	_ALV_70a26
 	xref	_ALV_70a2c
 	xref	_ALV_70a32
-	xref	_DAT_71e7a
-	xref	_DAT_76ae0
+	xref	_ClassWeaponMasks
+	xref	_ItemPool
 	xref	_DAT_772d1
-	xref	_DAT_775a2
+	xref	_EffectPool
 
 	section	text,code
 
@@ -138,7 +138,7 @@ _LAB_36676:
 	tst.w	d4
 	lea	12(sp),sp
 	beq.w	_LAB_3675c
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	lea	4(a3),a0
 	move.l	a0,-(sp)
@@ -165,7 +165,7 @@ _LAB_36700:
 	cmpi.w	#1,d4
 	lea	12(sp),sp
 	bls.w	_LAB_36754
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	movea.l	d2,a0
 	addq.l	#6,a0
@@ -187,7 +187,7 @@ _LAB_3675c:
 	move.l	d0,8(a3)
 	bra.w	_LAB_36788
 _LAB_36772:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	8(a3),a0
 	move.l	a0,-(sp)
@@ -225,7 +225,7 @@ _LAB_3678c:
 	move.l	d0,42(a2)
 	bra.w	_LAB_36800
 _LAB_367ea:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	42(a2),a0
 	move.l	a0,-(sp)
@@ -252,7 +252,7 @@ _LAB_3681c:
 	bls.w	_LAB_3683e
 	move.b	d6,d0
 	ext.w	d0
-	lea	_DAT_71e7a(a4),a0
+	lea	_ClassWeaponMasks(a4),a0
 	lea	183(a3),a1
 	move.b	0(a0,d0.w),d0
 	add.b	d0,(a1)

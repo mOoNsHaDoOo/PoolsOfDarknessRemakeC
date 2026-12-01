@@ -11,8 +11,8 @@
 	xref	_InsideArea
 	xref	_Draw3DView
 	xref	_LoadBackdrop
-	xref	_DAT_77a0a
-	xref	_DAT_77d7c
+	xref	_EclArea
+	xref	_GeoPlanes
 
 	section	text,code
 
@@ -40,9 +40,9 @@ _CanMove:
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4b0d2
-	tst.b	_DAT_77a0a(a4)
+	tst.b	_EclArea(a4)
 	beq.w	_LAB_4b0c6
-	cmpi.b	#$50,_DAT_77a0a(a4)
+	cmpi.b	#$50,_EclArea(a4)
 	bne.w	_LAB_4b0d2
 _LAB_4b0c6:
 	moveq	#0,d5
@@ -96,7 +96,7 @@ _LAB_4b11a:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$300,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
@@ -113,7 +113,7 @@ _LAB_4b144:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$300,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
@@ -130,7 +130,7 @@ _LAB_4b16c:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$300,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
@@ -147,7 +147,7 @@ _LAB_4b194:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$300,a0
 	move.b	0(a0,d0.l),d4
 	andi.b	#3,d4
@@ -193,9 +193,9 @@ _WallType:
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4b21a
-	tst.b	_DAT_77a0a(a4)
+	tst.b	_EclArea(a4)
 	beq.w	_LAB_4b20e
-	cmpi.b	#$50,_DAT_77a0a(a4)
+	cmpi.b	#$50,_EclArea(a4)
 	bne.w	_LAB_4b21a
 _LAB_4b20e:
 	moveq	#0,d4
@@ -235,7 +235,7 @@ _LAB_4b244:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
 	andi.w	#$f0,d1
@@ -251,7 +251,7 @@ _LAB_4b26a:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	move.b	0(a0,d0.l),d4
 	andi.b	#$f,d4
 	bra.w	_LAB_4b2f0
@@ -264,7 +264,7 @@ _LAB_4b288:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$100,a0
 	moveq	#0,d1
 	move.b	0(a0,d0.l),d1
@@ -281,7 +281,7 @@ _LAB_4b2b0:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$100,a0
 	move.b	0(a0,d0.l),d4
 	andi.b	#$f,d4
@@ -326,9 +326,9 @@ _SquareFlags:
 	tst.b	d0
 	addq.w	#4,sp
 	bne.w	_LAB_4b334
-	tst.b	_DAT_77a0a(a4)
+	tst.b	_EclArea(a4)
 	beq.w	_LAB_4b328
-	cmpi.b	#$50,_DAT_77a0a(a4)
+	cmpi.b	#$50,_EclArea(a4)
 	bne.w	_LAB_4b334
 _LAB_4b328:
 	moveq	#0,d4
@@ -363,7 +363,7 @@ _LAB_4b352:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	movea.l	_DAT_77d7c(a4),a0
+	movea.l	_GeoPlanes(a4),a0
 	adda.w	#$200,a0
 	move.b	0(a0,d0.l),d4
 	moveq	#0,d0

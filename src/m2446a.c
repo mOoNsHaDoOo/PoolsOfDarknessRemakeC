@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UWORD DAT_76ae0;
+extern volatile UWORD ItemPool;
 
 /*
  * SpiritualHammerEffect   [$2446a, original module m2446a]
@@ -34,7 +34,7 @@ void SpiritualHammerEffect(Player *p1,WORD p2,WORD p3,WORD p4)
     DestroyItem(p1,(UBYTE *)local_8);
   }
   if ((((BYTE)p4 == '\0') && (!bVar1)) && (p1->item_count < 0x10)) {
-    PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
+    PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&ItemPool);
     ClearMem((LONG)local_8,0x46);
     *(UBYTE *)((LONG)local_8->readied + 0x22) = 6;
     *(UBYTE *)((LONG)local_8->readied + 0x25) = 6;
@@ -43,7 +43,7 @@ void SpiritualHammerEffect(Player *p1,WORD p2,WORD p3,WORD p4)
     *(UBYTE *)&local_8->turn = 0x17;
     *(UBYTE *)((LONG)&local_8->turn + 1) = 0x80;
     GiveItemCopy(p1,local_8);
-    PoolFree((LONG)local_8,0x46,(UBYTE *)&DAT_76ae0);
+    PoolFree((LONG)local_8,0x46,(UBYTE *)&ItemPool);
     pPVar2 = CurrentPlayer;
     local_8 = (Player *)p1->items;
     bVar1 = false;

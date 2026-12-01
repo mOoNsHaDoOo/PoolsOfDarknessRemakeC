@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile ULONG DAT_77942;
-extern volatile UBYTE DAT_77981;
+extern volatile ULONG CombatIconPic;
+extern volatile UBYTE CombatantViewY;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 
@@ -28,7 +28,7 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
   WORD sVar8;
   WORD sVar9;
   
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     if ((BYTE)p2 == '\0') {
       sVar7 = 0x19;
     }
@@ -59,9 +59,9 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
       bVar4 = GameVars->game_speed;
     }
     uVar2 = CombatantIndex(p1);
-    cVar3 = *(BYTE *)((LONG)&DAT_77942 + (LONG)(WORD)(uVar2 & 0xff) + 3) * 3;
+    cVar3 = *(BYTE *)((LONG)&CombatIconPic + (LONG)(WORD)(uVar2 & 0xff) + 3) * 3;
     uVar2 = CombatantIndex(p1);
-    cVar1 = (&DAT_77981)[(WORD)(uVar2 & 0xff)] * 3;
+    cVar1 = (&CombatantViewY)[(WORD)(uVar2 & 0xff)] * 3;
     for (bVar5 = 0; bVar5 <= bVar4; bVar5++) {
       for (uVar2 = 0; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
         SetDrawMode(2);
@@ -70,7 +70,7 @@ void ShowCombatHit(Player *p1,WORD p2,UBYTE *p3)
         sVar7 = MissileCellToColumn((WORD)cVar3);
         sVar9 = MissileCellToRow((WORD)cVar1);
         SaveScreenArea(sVar9,sVar7,sVar6,sVar8);
-        DrawMissileFrame((WORD)cVar3,(WORD)cVar1,uVar2 + 0x95,5,DAT_77942);
+        DrawMissileFrame((WORD)cVar3,(WORD)cVar1,uVar2 + 0x95,5,CombatIconPic);
         WaitMillis(0x46);
         sVar8 = 0xc;
         sVar6 = 0xc;

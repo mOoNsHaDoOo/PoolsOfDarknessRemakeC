@@ -17,7 +17,7 @@
 	xref	_ALV_70b04
 	xref	_ALV_70b16
 	xref	_ALV_70b22
-	xref	_DAT_73880
+	xref	_MusicTickLock
 	xref	_DAT_73888
 	xref	_DAT_75096
 	xref	_DiskPromptHook
@@ -35,9 +35,9 @@
 _MusicTick:
 	movem.l	d2-d4/a2-a3,-(sp)
 	move.l	24(sp),d4
-	subq.b	#1,_DAT_73880(a4)
+	subq.b	#1,_MusicTickLock(a4)
 	bgt.w	_LAB_4f3ce
-	addq.b	#1,_DAT_73880(a4)
+	addq.b	#1,_MusicTickLock(a4)
 _LAB_4f3c8:
 	movem.l	(sp)+,d2-d4/a2-a3
 	rts
@@ -249,7 +249,7 @@ _LAB_4f5ba:
 _LAB_4f5e2:
 	jsr	_ALV_70b04(a4)                     ; far call -> _SoundStopAll
 _LAB_4f5e6:
-	addq.b	#1,_DAT_73880(a4)
+	addq.b	#1,_MusicTickLock(a4)
 	bra.w	_LAB_4f3c8
 
 ;----------------------------------------------------------------------

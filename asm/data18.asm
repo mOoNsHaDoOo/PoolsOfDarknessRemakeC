@@ -18,39 +18,39 @@
 	xdef	_DAT_75b11
 	xdef	_GameMode
 	xdef	_DAT_75b14
-	xdef	_DAT_75b16
+	xdef	_LoadedPicFileName
 	xdef	_DAT_75b2b
-	xdef	_DAT_75b40
-	xdef	_DAT_75b41
+	xdef	_LoadedPicId
+	xdef	_SavedPicIndex
 	xdef	_DAT_75b42
-	xdef	_DAT_75b43
+	xdef	_PartyGone
 	xdef	_DAT_75b44
 	xdef	_DAT_75b81
-	xdef	_DAT_75b8a
-	xdef	_DAT_75b8c
+	xdef	_RestInProgress
+	xdef	_RestEncounterCounter
 	xdef	_CloudList
-	xdef	_DAT_75b92
+	xdef	_CloudPool
 	xdef	_DAT_75b94
 	xdef	_DAT_75b96
-	xdef	_DAT_75cf2
-	xdef	_DAT_75cf3
+	xdef	_SideCounts
+	xdef	_EnemySideCount
 	xdef	_CombatTilesetPic
 	xdef	_ChooseSpellTargetsHook
 	xdef	_TurnOrder
 	xdef	_DAT_75d00
-	xdef	_DAT_75e20
-	xdef	_DAT_75e21
-	xdef	_DAT_75e22
+	xdef	_TurnOrderIndex
+	xdef	_CombatRound
+	xdef	_CombatEndRound
 	xdef	_DemoMode
 	xdef	_DAT_75e24
 	xdef	_DAT_75e25
-	xdef	_DAT_75e26
-	xdef	_DAT_75e27
-	xdef	_DAT_75e28
+	xdef	_RedrawCombatPanel
+	xdef	_UndeadMonsterCount
+	xdef	_MagicOn
 	xdef	_DAT_75e29
 	xdef	_Combatants
-	xdef	_DAT_75f1e
-	xdef	_DAT_75f1f
+	xdef	_CombatMapOffsetX
+	xdef	_CombatMapOffsetY
 	xdef	_PartyX
 	xdef	_PartyY
 	xdef	_PartyFacing
@@ -61,64 +61,64 @@
 	xdef	_DAT_75f28
 	xdef	_DAT_75f29
 	xdef	_DAT_75f2a
-	xdef	_DAT_75f2c
+	xdef	_CurrentWallSet
 	xdef	_DAT_75f2e
-	xdef	_DAT_75f30
+	xdef	_CombatTurnPool
 	xdef	_DAT_75f32
 	xdef	_DAT_75f34
 	xdef	_DAT_76090
-	xdef	_DAT_76092
+	xdef	_DeployMasks
 	xdef	_CombatantPos
 	xdef	_DAT_7629d
 	xdef	_DAT_7629e
 	xdef	_DAT_7629f
 	xdef	_DAT_762a1
 	xdef	_DAT_762a2
-	xdef	_DAT_7640a
+	xdef	_DeployGroupX
 	xdef	_DAT_7640b
-	xdef	_DAT_7640c
+	xdef	_DeployGroupY
 	xdef	_DAT_7640d
 	xdef	_DAT_7640e
 	xdef	_DAT_7640f
 	xdef	_DAT_76410
 	xdef	_DAT_76411
-	xdef	_DAT_76412
-	xdef	_DAT_76413
-	xdef	_DAT_76414
+	xdef	_SavedPartyFacing
+	xdef	_DeployFacing
+	xdef	_DeployShape
 	xdef	_DAT_76415
 	xdef	_DAT_76416
 	xdef	_DAT_76417
 	xdef	_DAT_76418
 	xdef	_CombatOccupancy
-	xdef	_DAT_768f6
+	xdef	_Bodies
 	xdef	_DAT_768fa
 	xdef	_DAT_768fc
 	xdef	_CombatantCount
-	xdef	_DAT_768fe
+	xdef	_BodyCount
 	xdef	_DAT_76950
-	xdef	_DAT_76951
+	xdef	_BigPicId
 	xdef	_HitRollValue
-	xdef	_DAT_76954
+	xdef	_LastThrownItem
 	xdef	_DAT_76958
 	xdef	_DAT_76959
 	xdef	_DAT_7695a
 	xdef	_DAT_76961
 	xdef	_EnemyStrength
-	xdef	_DAT_76963
+	xdef	_LastMoveDirection
 	xdef	_DAT_76964
-	xdef	_DAT_76965
+	xdef	_HasAmmunition
 	xdef	_DAT_76966
 	xdef	_ItemTypes
 	xdef	_DAT_7696b
 	xdef	_DAT_7696c
 	xdef	_DAT_769a8
 	xdef	_DAT_769a9
-	xdef	_DAT_769aa
+	xdef	_TargetMinWeaponPlus
 	xdef	_DAT_769ab
 	xdef	_DAT_769ac
-	xdef	_DAT_769b0
-	xdef	_DAT_769b2
-	xdef	_DAT_76acc
+	xdef	_AiSpellListIndex
+	xdef	_AiSpellCandidates
+	xdef	_AiSpellCandidate
 	xdef	_DAT_76acd
 	xdef	_DAT_76ace
 	xdef	_DamageAmount
@@ -154,37 +154,37 @@ _GameMode:
 	ds.b	2
 _DAT_75b14:
 	ds.b	2
-_DAT_75b16:
+_LoadedPicFileName:
 	ds.b	21
 _DAT_75b2b:
 	ds.b	21
-_DAT_75b40:
+_LoadedPicId:
 	ds.b	1
-_DAT_75b41:
+_SavedPicIndex:
 	ds.b	1
 _DAT_75b42:
 	ds.b	1
-_DAT_75b43:
+_PartyGone:
 	ds.b	1
 _DAT_75b44:
 	ds.b	61
 _DAT_75b81:
 	ds.b	9
-_DAT_75b8a:
+_RestInProgress:
 	ds.b	2
-_DAT_75b8c:
+_RestEncounterCounter:
 	ds.b	2
 _CloudList:
 	ds.b	4
-_DAT_75b92:
+_CloudPool:
 	ds.b	2
 _DAT_75b94:
 	ds.b	2
 _DAT_75b96:
 	ds.b	348
-_DAT_75cf2:
+_SideCounts:
 	ds.b	1
-_DAT_75cf3:
+_EnemySideCount:
 	ds.b	1
 _CombatTilesetPic:
 	ds.b	4
@@ -194,11 +194,11 @@ _TurnOrder:
 	ds.b	4
 _DAT_75d00:
 	ds.b	288
-_DAT_75e20:
+_TurnOrderIndex:
 	ds.b	1
-_DAT_75e21:
+_CombatRound:
 	ds.b	1
-_DAT_75e22:
+_CombatEndRound:
 	ds.b	1
 _DemoMode:
 	ds.b	1
@@ -206,19 +206,19 @@ _DAT_75e24:
 	ds.b	1
 _DAT_75e25:
 	ds.b	1
-_DAT_75e26:
+_RedrawCombatPanel:
 	ds.b	1
-_DAT_75e27:
+_UndeadMonsterCount:
 	ds.b	1
-_DAT_75e28:
+_MagicOn:
 	ds.b	1
 _DAT_75e29:
 	ds.b	1
 _Combatants:
 	ds.b	244
-_DAT_75f1e:
+_CombatMapOffsetX:
 	ds.b	1
-_DAT_75f1f:
+_CombatMapOffsetY:
 	ds.b	1
 _PartyX:
 	ds.b	1
@@ -240,11 +240,11 @@ _DAT_75f29:
 	ds.b	1
 _DAT_75f2a:
 	ds.b	2
-_DAT_75f2c:
+_CurrentWallSet:
 	ds.b	2
 _DAT_75f2e:
 	ds.b	2
-_DAT_75f30:
+_CombatTurnPool:
 	ds.b	2
 _DAT_75f32:
 	ds.b	2
@@ -252,7 +252,7 @@ _DAT_75f34:
 	ds.b	348
 _DAT_76090:
 	ds.b	2
-_DAT_76092:
+_DeployMasks:
 	ds.b	522
 _CombatantPos:
 	ds.b	1
@@ -266,11 +266,11 @@ _DAT_762a1:
 	ds.b	1
 _DAT_762a2:
 	ds.b	360
-_DAT_7640a:
+_DeployGroupX:
 	ds.b	1
 _DAT_7640b:
 	ds.b	1
-_DAT_7640c:
+_DeployGroupY:
 	ds.b	1
 _DAT_7640d:
 	ds.b	1
@@ -282,11 +282,11 @@ _DAT_76410:
 	ds.b	1
 _DAT_76411:
 	ds.b	1
-_DAT_76412:
+_SavedPartyFacing:
 	ds.b	1
-_DAT_76413:
+_DeployFacing:
 	ds.b	1
-_DAT_76414:
+_DeployShape:
 	ds.b	1
 _DAT_76415:
 	ds.b	1
@@ -298,7 +298,7 @@ _DAT_76418:
 	ds.b	2
 _CombatOccupancy:
 	ds.b	1244
-_DAT_768f6:
+_Bodies:
 	ds.b	4
 _DAT_768fa:
 	ds.b	2
@@ -306,17 +306,17 @@ _DAT_768fc:
 	ds.b	1
 _CombatantCount:
 	ds.b	1
-_DAT_768fe:
+_BodyCount:
 	ds.b	2
 _DAT_76900:
 	ds.b	80
 _DAT_76950:
 	ds.b	1
-_DAT_76951:
+_BigPicId:
 	ds.b	1
 _HitRollValue:
 	ds.b	2
-_DAT_76954:
+_LastThrownItem:
 	ds.b	4
 _DAT_76958:
 	ds.b	1
@@ -328,11 +328,11 @@ _DAT_76961:
 	ds.b	1
 _EnemyStrength:
 	ds.b	1
-_DAT_76963:
+_LastMoveDirection:
 	ds.b	1
 _DAT_76964:
 	ds.b	1
-_DAT_76965:
+_HasAmmunition:
 	ds.b	1
 _DAT_76966:
 	ds.b	2
@@ -346,17 +346,17 @@ _DAT_769a8:
 	ds.b	1
 _DAT_769a9:
 	ds.b	1
-_DAT_769aa:
+_TargetMinWeaponPlus:
 	ds.b	1
 _DAT_769ab:
 	ds.b	1
 _DAT_769ac:
 	ds.b	4
-_DAT_769b0:
+_AiSpellListIndex:
 	ds.b	2
-_DAT_769b2:
+_AiSpellCandidates:
 	ds.b	282
-_DAT_76acc:
+_AiSpellCandidate:
 	ds.b	1
 _DAT_76acd:
 	ds.b	1

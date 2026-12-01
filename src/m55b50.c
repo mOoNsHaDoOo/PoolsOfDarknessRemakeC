@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern ULONG * volatile AllocBlockList;
 extern __far BYTE CreateDirectory[];
-extern ULONG * volatile DAT_73e4e;
-extern volatile UWORD DAT_75700;
-extern volatile LONG DAT_75702;
 extern volatile ULONG FileHandles;
 extern UBYTE * volatile FormatToPtr;
 extern __far BYTE LAB_55c70[];
 extern __far BYTE LAB_56ae8[];
+extern volatile LONG PrinterHandle;
+extern volatile UWORD PrinterReady;
 
 /*
  * AllocBlockShort   [$55b54, original module m55b50]
@@ -44,10 +44,10 @@ LONG AllocBlock(LONG p1)
   }
   else {
     puVar3 = (ULONG *)AllocMem(p1 + 8,1);
-    *puVar3 = DAT_73e4e;
+    *puVar3 = AllocBlockList;
     puVar3[1] = p1 + 8;
     puVar2 = puVar3 + 2;
-    DAT_73e4e = puVar3;
+    AllocBlockList = puVar3;
   }
   return (LONG)puVar2;
 }
@@ -61,10 +61,10 @@ void FreeAllBlocks(void)
 {
   ULONG *puVar1;
   
-  while (DAT_73e4e != (ULONG *)0x0) {
-    puVar1 = (ULONG *)*DAT_73e4e;
-    FreeMem((UBYTE *)DAT_73e4e,DAT_73e4e[1]);
-    DAT_73e4e = puVar1;
+  while (AllocBlockList != (ULONG *)0x0) {
+    puVar1 = (ULONG *)*AllocBlockList;
+    FreeMem((UBYTE *)AllocBlockList,AllocBlockList[1]);
+    AllocBlockList = puVar1;
   }
   return;
 }
@@ -842,7 +842,7 @@ WORD StringAfterNoCase(UBYTE *p1,UBYTE *p2)
 void OpenPrinter(void)
 
 {
-  DAT_75702 = Open((LONG)LAB_56ae8 /* "PAR:" */,0x3ee);
-  DAT_75700 = 1;
+  PrinterHandle = Open((LONG)LAB_56ae8 /* "PAR:" */,0x3ee);
+  PrinterReady = 1;
   return;
 }

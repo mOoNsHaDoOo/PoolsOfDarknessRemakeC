@@ -13,8 +13,8 @@
 	xref	_ALV_70a20
 	xref	_ALV_70be8
 	xref	_ResourceGroupCount
-	xref	_DAT_752bc
-	xref	_DAT_752ec
+	xref	_ResourceGroupOrder
+	xref	_ResourceGroupNames
 	xref	_ResourceIndex
 	xref	_ResourceTable
 
@@ -52,7 +52,7 @@ _LAB_5170c:
 _LAB_51722:
 	cmp.w	_ResourceGroupCount(a4),d2
 	bge.w	_LAB_51774
-	lea	_DAT_752bc(a4),a0
+	lea	_ResourceGroupOrder(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	cmp.w	d3,d0
@@ -62,23 +62,23 @@ _LAB_51722:
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	movea.w	d2,a0
-	lea	_DAT_752bc(a4),a1
+	lea	_ResourceGroupOrder(a4),a1
 	adda.l	a1,a0
 	move.l	a0,-(sp)
 	movea.w	d2,a0
-	lea	_DAT_752bc(a4),a1
+	lea	_ResourceGroupOrder(a4),a1
 	adda.l	a1,a0
 	addq.l	#1,a0
 	move.l	a0,-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	10(sp),sp
 _LAB_5175e:
-	lea	_DAT_752bc(a4),a0
+	lea	_ResourceGroupOrder(a4),a0
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	cmp.w	d3,d0
 	ble.w	_LAB_51774
-	lea	_DAT_752bc(a4),a0
+	lea	_ResourceGroupOrder(a4),a0
 	adda.w	d2,a0
 	subq.b	#1,(a0)
 _LAB_51774:
@@ -130,12 +130,12 @@ _LAB_51788:
 	move.w	d2,d0
 	addq.w	#1,d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	d2,d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -146,7 +146,7 @@ _LAB_51816:
 	blt.w	_LAB_51788
 	move.w	_ResourceGroupCount(a4),d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	clr.b	0(a0,d0.l)
 	movem.l	(sp)+,d2-d4
 	rts

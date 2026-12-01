@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_77d7c;
 extern volatile GameVars * GameVars;
+extern UBYTE * volatile GeoPlanes;
 extern __far UBYTE LAB_4bdf0;
 extern __far BYTE LAB_4bdf5[];
 
@@ -20,7 +20,7 @@ void LoadAreaMap(WORD p1)
   WORD local_6;
   
   SetLoadGroup(0x33);
-  LoadDataFile(&LAB_4bdf0 /* "GEO1" */,0,0,p1 & 0xff,(UBYTE *)&local_6,DAT_77d7c);
+  LoadDataFile(&LAB_4bdf0 /* "GEO1" */,0,0,p1 & 0xff,(UBYTE *)&local_6,GeoPlanes);
   if (local_6 != 0x400) {
     ShowError((LONG)LAB_4bdf5 /* "Unable to load geo in Load3DMap." */);
     QuitGame();

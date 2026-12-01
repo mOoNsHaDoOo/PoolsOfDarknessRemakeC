@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BigPicId;
 extern volatile ULONG BigPicture;
-extern volatile UBYTE DAT_76951;
 
 /*
  * FreeBigPic   [$3db74, original module m3db3a_1]
@@ -16,6 +16,6 @@ void FreeBigPic(void)
 
 {
   FreePicture((UBYTE *)&BigPicture);
-  DAT_76951 = 0xff;
+  BigPicId = 0xff;
   return;
 }

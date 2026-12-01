@@ -19,7 +19,7 @@
 	xref	_ALV_707ec
 	xref	_SpellTable
 	xref	_CurrentPlayer
-	xref	_DAT_779be
+	xref	_SpellFromItem
 
 	section	text,code
 
@@ -130,7 +130,7 @@ _LAB_2abca:
 	jmp	_LAB_2abcc(pc,d0.w)
 _LAB_2abcc	equ	_LAB_2abca+2
 _LAB_2abce:
-	tst.b	_DAT_779be(a4)
+	tst.b	_SpellFromItem(a4)
 	beq.w	_LAB_2abe8
 	moveq	#0,d0
 	move.b	d5,d0

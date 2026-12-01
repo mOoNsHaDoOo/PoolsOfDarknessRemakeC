@@ -31,12 +31,12 @@
 	xref	_ALV_70bd6
 	xref	_DAT_70f34
 	xref	_DAT_7132c
-	xref	_DAT_71e81
-	xref	_DAT_721a8
+	xref	_ClassMasks
+	xref	_BitMasks
 	xref	_DAT_731c2
 	xref	_CurrentPlayer
 	xref	_DAT_76e8a
-	xref	_DAT_76e8b
+	xref	_FreeTraining
 
 	section	text,code
 
@@ -138,7 +138,7 @@ _LAB_4d118:
 	bls.w	_LAB_4d3e2
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	move.b	0(a0,d0.w),d0
 	add.b	d0,-1(a5)
 	moveq	#0,d5
@@ -332,12 +332,12 @@ _LAB_4d2fa:
 	addq.w	#8,sp
 	ble.w	_LAB_4d328
 _LAB_4d320:
-	tst.b	_DAT_76e8b(a4)
+	tst.b	_FreeTraining(a4)
 	beq.w	_LAB_4d3e2
 _LAB_4d328:
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	add.b	0(a0,d0.w),d6
 	move.b	d2,d0
 	ext.w	d0
@@ -420,7 +420,7 @@ _LAB_4d400:
 	move.b	d6,d0
 	move.b	d2,d1
 	ext.w	d1
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
@@ -460,7 +460,7 @@ _LAB_4d45a:
 	ble.w	_LAB_4d4a8
 	move.b	-15(a5),d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	or.b	0(a0,d0.w),d6
 	move.b	-15(a5),d0
 	ext.w	d0
@@ -501,7 +501,7 @@ _LAB_4d4bc:
 	move.b	d6,d0
 	move.b	d2,d1
 	ext.w	d1
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
@@ -541,7 +541,7 @@ _LAB_4d526:
 	ble.w	_LAB_4d57a
 	move.b	-15(a5),d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	or.b	0(a0,d0.w),d6
 	move.b	-15(a5),d0
 	ext.w	d0
@@ -577,7 +577,7 @@ _LAB_4d57a:
 	movea.l	_CurrentPlayer(a4),a0
 	move.l	d7,68(a0)
 _LAB_4d598:
-	tst.b	_DAT_76e8b(a4)
+	tst.b	_FreeTraining(a4)
 	bne.w	_LAB_4d5cc
 	tst.b	d6
 	bne.w	_LAB_4d5cc
@@ -637,7 +637,7 @@ _LAB_4d63c:
 	bls.w	_LAB_4d71c
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	move.b	0(a0,d0.w),d0
 	and.b	d6,d0
 	beq.w	_LAB_4d71c
@@ -738,7 +738,7 @@ _LAB_4d760:
 	addq.b	#1,-2(a5)
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	move.b	0(a0,d0.w),d0
 	and.b	d6,d0
 	beq.w	_LAB_4d79a
@@ -799,7 +799,7 @@ _LAB_4d800:
 	ext.l	d1
 	divs.w	#8,d1
 	swap	d1
-	lea	_DAT_721a8(a4),a0
+	lea	_BitMasks(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0

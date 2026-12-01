@@ -28,10 +28,10 @@
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
 	xref	_CloudList
-	xref	_DAT_75b92
+	xref	_CloudPool
 	xref	_Combatants
 	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_TargetY
 
 	section	text,code
 
@@ -46,7 +46,7 @@ _SpellCreateCloud:
 	move.w	#$12,-(sp)
 	pea	-24(a5)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
-	pea	_DAT_75b92(a4)
+	pea	_CloudPool(a4)
 	move.w	#$22,-(sp)
 	pea	-4(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -56,7 +56,7 @@ _SpellCreateCloud:
 	movea.l	-4(a5),a0
 	move.b	_DAT_76c50(a4),28(a0)
 	movea.l	-4(a5),a0
-	move.b	_DAT_76c51(a4),29(a0)
+	move.b	_TargetY(a4),29(a0)
 	movea.l	-4(a5),a0
 	move.l	_CurrentPlayer(a4),(a0)
 	move.w	#1,-(sp)
@@ -235,7 +235,7 @@ _LAB_4114a:
 	move.l	-4(a5),_CloudList(a4)
 	move.w	#8,-(sp)
 	move.w	#$ff,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0

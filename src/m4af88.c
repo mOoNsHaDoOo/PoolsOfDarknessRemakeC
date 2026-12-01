@@ -5,6 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AreaViewMode;
+extern volatile BYTE BackdropChanged;
 extern volatile UBYTE DAT_73814;
 extern volatile UBYTE DAT_7381e;
 extern volatile UBYTE DAT_73828;
@@ -29,13 +31,11 @@ extern volatile WORD DAT_73854;
 extern volatile WORD DAT_73856;
 extern volatile WORD DAT_73858;
 extern volatile UBYTE DAT_76950;
-extern volatile BYTE DAT_77432;
 extern volatile BYTE DAT_779f6;
-extern volatile BYTE DAT_779f7;
 extern volatile LONG DAT_77a68;
-extern volatile LONG DAT_77d78;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
+extern volatile LONG WallDefs;
 
 /*
  * DrawMapSymbol   [$4af88, original module m4af88]
@@ -58,10 +58,10 @@ void DrawMapSymbol(WORD p1,WORD p2,WORD p3,WORD p4)
     {
       if ((((-1 < iVar3) && (iVar3 < 0xb)) && (-1 < iVar4)) &&
          ((iVar4 < 0xb &&
-          (*(BYTE *)(DAT_77d78 + (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c) != '\0'))))
+          (*(BYTE *)(WallDefs + (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c) != '\0'))))
       {
         DrawMapIcon(iVar4 + 2,iVar3 + 2,
-                    (UWORD)*(UBYTE *)(DAT_77d78 +
+                    (UWORD)*(UBYTE *)(WallDefs +
                                    (ULONG)bVar5 + (LONG)(WORD)((p3 & 0xffU) - 1) * 0x9c),1,1);
       }
       bVar5++;
@@ -111,7 +111,7 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
   
   SwitchDisplayMode(0);
   SetCurrentPicture((UBYTE *)0x0);
-  if (DAT_77432 == '\0') {
+  if (AreaViewMode == '\0') {
     DrawOnFrontScreen(1);
     SetClipRect(0x1f4c,0x1f4c,0x1f78,0x1f78);
     DAT_76950 = 0;
@@ -301,7 +301,7 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
     } while (local_11 != -1);
     ResetClipRect();
     UpdateScreen();
-    if (DAT_779f7 != '\0') {
+    if (BackdropChanged != '\0') {
       if (DAT_779f6 == '\0') {
         ViewHookNop2();
         ViewHookNop1();
@@ -310,7 +310,7 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
         ViewHookNop2();
         ViewHookNop1();
       }
-      DAT_779f7 = '\0';
+      BackdropChanged = '\0';
     }
   }
   else {

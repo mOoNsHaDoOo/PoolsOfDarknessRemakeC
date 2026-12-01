@@ -5,24 +5,24 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile LONG CombatExperience;
+extern volatile UWORD CombatTurnPool;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_731ba;
-extern volatile BYTE DAT_75b43;
 extern volatile UBYTE DAT_75e24;
-extern volatile UWORD DAT_75f30;
-extern volatile UBYTE DAT_76ad4;
-extern volatile UBYTE DAT_772c0;
 extern volatile UBYTE DAT_772c1;
-extern volatile UBYTE DAT_7759f;
-extern volatile BYTE DAT_779d3;
-extern volatile LONG DAT_77a0c;
 extern volatile UBYTE DAT_77b21;
 extern volatile BYTE DAT_77b22;
-extern volatile BYTE DAT_77b23;
 extern volatile BYTE DemoMode;
+extern volatile UBYTE EclCompareFlags;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile BYTE PartyGone;
 extern Player * volatile PartyList;
+extern volatile UBYTE TextColumn;
+extern volatile UBYTE TextRow;
+extern volatile BYTE TreasureHasItems;
+extern volatile BYTE TreasureHasMoney;
 extern Item * volatile TreasureItems;
 
 /*
@@ -50,7 +50,7 @@ void RemoveCombatMonsters(void)
     }
     else {
       if (pPVar2->turn != (CombatTurn *)0x0) {
-        PoolFree((LONG)pPVar2->turn,0x1a,(UBYTE *)&DAT_75f30);
+        PoolFree((LONG)pPVar2->turn,0x1a,(UBYTE *)&CombatTurnPool);
         pPVar2->turn = (CombatTurn *)0x0;
       }
       pPVar2 = pPVar2->next;
@@ -73,21 +73,21 @@ void EndCombat(void)
   Item *local_8;
   
   GameVars->surprised_sides = 0;
-  ClearMem((LONG)&DAT_772c0,4);
+  ClearMem((LONG)&EclCompareFlags,4);
   DAT_77b21 = 0;
   if (DemoMode == '\0') {
     CheckCombatOutcome();
   }
-  GameMode = 6;
+  GameMode = GM_AFTER_COMBAT;
   RemoveCombatMonsters();
   if (DemoMode == '\0') {
     DAT_772c1 = 1;
     for (p1 = PartyList; p1 != (Player *)0x0; p1 = p1->next) {
       RecalcStats(p1);
     }
-    if (DAT_75b43 == '\0') {
+    if (PartyGone == '\0') {
       if (DAT_77b22 == '\0') {
-        DAT_772c0 = 1;
+        EclCompareFlags = 1;
         DAT_772c1 = 0;
       }
       else {
@@ -101,8 +101,8 @@ void EndCombat(void)
         TreasureItems = (Item *)0x0;
       }
       if (DemoMode == '\0') {
-        ShowCombatResults(DAT_77a0c);
-        if ((DAT_779d3 != '\0') || (DAT_77b23 != '\0')) {
+        ShowCombatResults(CombatExperience);
+        if ((TreasureHasMoney != '\0') || (TreasureHasItems != '\0')) {
           TreasureMenu();
         }
       }
@@ -110,8 +110,8 @@ void EndCombat(void)
     }
     else {
       DrawPlainFrame();
-      DAT_7759f = 2;
-      DAT_76ad4 = 6;
+      TextColumn = 2;
+      TextRow = 6;
       PrintTextBox(2,5,0x25,0x16,10,0,1,"The monsters rejoice, for the party has been destroyed!");
       ShowMessageAndWait(10,0,DAT_731ba);
     }

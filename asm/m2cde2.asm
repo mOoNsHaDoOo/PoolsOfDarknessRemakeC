@@ -17,8 +17,8 @@
 	xref	_ALV_705ee
 	xref	_GameVars
 	xref	_DAT_75e24
-	xref	_DAT_76ad4
-	xref	_DAT_7759f
+	xref	_TextRow
+	xref	_TextColumn
 
 	section	text,code
 
@@ -55,21 +55,21 @@ _LAB_2ce2a:
 	movem.l	(sp)+,d2-d7/a2
 	rts
 _LAB_2ce30:
-	move.b	_DAT_7759f(a4),d0
+	move.b	_TextColumn(a4),d0
 	cmp.b	d7,d0
 	bcs.w	_LAB_2ce56
-	move.b	_DAT_7759f(a4),d0
+	move.b	_TextColumn(a4),d0
 	cmp.b	37(sp),d0
 	bhi.w	_LAB_2ce56
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	cmp.b	35(sp),d0
 	bcs.w	_LAB_2ce56
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	cmp.b	39(sp),d0
 	bls.w	_LAB_2ce60
 _LAB_2ce56:
-	move.b	d7,_DAT_7759f(a4)
-	move.b	35(sp),_DAT_76ad4(a4)
+	move.b	d7,_TextColumn(a4)
+	move.b	35(sp),_TextRow(a4)
 _LAB_2ce60:
 	tst.b	45(sp)
 	beq.w	_LAB_2ce94
@@ -86,8 +86,8 @@ _LAB_2ce60:
 	move.b	d7,d0
 	move.w	d0,-(sp)
 	jsr	_ClearTextArea
-	move.b	d7,_DAT_7759f(a4)
-	move.b	43(sp),_DAT_76ad4(a4)
+	move.b	d7,_TextColumn(a4)
+	move.b	43(sp),_TextRow(a4)
 	addq.w	#8,sp
 _LAB_2ce94:
 	moveq	#0,d3
@@ -148,7 +148,7 @@ _LAB_2cf0c:
 	move.w	d2,d0
 	sub.w	d3,d0
 	moveq	#0,d1
-	move.b	_DAT_7759f(a4),d1
+	move.b	_TextColumn(a4),d1
 	add.w	d1,d0
 	moveq	#0,d1
 	move.b	37(sp),d1
@@ -157,7 +157,7 @@ _LAB_2cf0c:
 	move.w	d2,d0
 	sub.w	d3,d0
 	moveq	#0,d1
-	move.b	_DAT_7759f(a4),d1
+	move.b	_TextColumn(a4),d1
 	add.w	d1,d0
 	moveq	#0,d1
 	move.b	37(sp),d1
@@ -182,10 +182,10 @@ _LAB_2cf46:
 	move.b	d6,d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7759f(a4),d0
+	move.b	_TextColumn(a4),d0
 	move.w	d0,-(sp)
 	jsr	_PrintCharAt
 	tst.b	_DAT_75e24(a4)
@@ -203,11 +203,11 @@ _LAB_2cf46:
 	addq.w	#2,sp
 _LAB_2cf9e:
 	addq.w	#1,d3
-	addq.b	#1,_DAT_7759f(a4)
+	addq.b	#1,_TextColumn(a4)
 	bra.w	_LAB_2cf46
 _LAB_2cfa6:
-	move.b	d7,_DAT_7759f(a4)
-	addq.b	#1,_DAT_76ad4(a4)
+	move.b	d7,_TextColumn(a4)
+	addq.b	#1,_TextRow(a4)
 _LAB_2cfae:
 	cmp.w	d4,d3
 	bgt.w	_LAB_2cfbe
@@ -216,13 +216,13 @@ _LAB_2cfae:
 	addq.w	#1,d3
 	bra.w	_LAB_2cfae
 _LAB_2cfbe:
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	cmp.b	39(sp),d0
 	bls.w	_LAB_2d066
 	cmp.w	d4,d3
 	bge.w	_LAB_2d066
-	move.b	d7,_DAT_7759f(a4)
-	move.b	35(sp),_DAT_76ad4(a4)
+	move.b	d7,_TextColumn(a4)
+	move.b	35(sp),_TextRow(a4)
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
 	jsr	_PressButtonToContinue
 	moveq	#0,d0
@@ -254,10 +254,10 @@ _LAB_2d006:
 	move.b	d6,d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7759f(a4),d0
+	move.b	_TextColumn(a4),d0
 	move.w	d0,-(sp)
 	jsr	_PrintCharAt
 	tst.b	_DAT_75e24(a4)
@@ -275,7 +275,7 @@ _LAB_2d006:
 	addq.w	#2,sp
 _LAB_2d05e:
 	addq.w	#1,d3
-	addq.b	#1,_DAT_7759f(a4)
+	addq.b	#1,_TextColumn(a4)
 	bra.w	_LAB_2d006
 _LAB_2d066:
 	bra.w	_LAB_2d0c8
@@ -294,10 +294,10 @@ _LAB_2d068:
 	move.b	d6,d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7759f(a4),d0
+	move.b	_TextColumn(a4),d0
 	move.w	d0,-(sp)
 	jsr	_PrintCharAt
 	tst.b	_DAT_75e24(a4)
@@ -315,16 +315,16 @@ _LAB_2d068:
 	addq.w	#2,sp
 _LAB_2d0c0:
 	addq.w	#1,d3
-	addq.b	#1,_DAT_7759f(a4)
+	addq.b	#1,_TextColumn(a4)
 	bra.w	_LAB_2d068
 _LAB_2d0c8:
 	cmp.w	d4,d3
 	ble.w	_LAB_2cea8
-	move.b	_DAT_7759f(a4),d0
+	move.b	_TextColumn(a4),d0
 	cmp.b	37(sp),d0
 	bls.w	_LAB_2d0e0
-	move.b	d7,_DAT_7759f(a4)
-	addq.b	#1,_DAT_76ad4(a4)
+	move.b	d7,_TextColumn(a4)
+	addq.b	#1,_TextRow(a4)
 _LAB_2d0e0:
 	bra.w	_LAB_2ce2a
 

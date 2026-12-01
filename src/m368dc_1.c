@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaStyleBigPics;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_71fa3;
-extern volatile WORD DAT_75f2c;
+extern volatile WORD CurrentWallSet;
 extern volatile WORD DAT_75f2e;
-extern volatile UBYTE DAT_779e0;
-extern volatile UBYTE DAT_77ae8;
-extern volatile UBYTE DAT_77ae9;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_36b72;
 extern Player * volatile PartyList;
+extern volatile UBYTE PrevAreaStyle;
+extern volatile UBYTE SaveSlotLetter;
+extern volatile UBYTE VaultSlot;
 
 /*
  * LoadSavedGame   [$36a78, original module m368dc_1]
@@ -23,8 +23,8 @@ extern Player * volatile PartyList;
 void LoadSavedGame(LONG p1)
 
 {
-  DAT_77ae8 = GameVars->area_style;
-  DAT_779e0 = DAT_77ae9;
+  PrevAreaStyle = GameVars->area_style;
+  VaultSlot = SaveSlotLetter;
   LoadFromDisk(0x53,(UBYTE *)p1,0,ReadSaveGame);
   for (; CurrentPlayer != (Player *)0x0; CurrentPlayer = CurrentPlayer->next) {
     if (CurrentPlayer->control < 0x80) {
@@ -35,14 +35,14 @@ void LoadSavedGame(LONG p1)
     }
   }
   CurrentPlayer = PartyList;
-  if (GameVars->unk_022 == 0) {
-    LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
+  if (GameVars->dungeon_area == 0) {
+    LoadBigPic((UWORD)(UBYTE)(&AreaStyleBigPics)[(WORD)(UWORD)GameVars->area_style]);
   }
-  else if (0 < DAT_75f2c) {
+  else if (0 < CurrentWallSet) {
     LoadAreaMap((UWORD)GameVars->area_map_request);
-    LoadWallSet(DAT_75f2c,DAT_75f2e);
+    LoadWallSet(CurrentWallSet,DAT_75f2e);
   }
-  if (DAT_77ae8 != GameVars->area_style) {
+  if (PrevAreaStyle != GameVars->area_style) {
     if (GameVars->area_style == 4) {
       LoadFrame(0);
     }

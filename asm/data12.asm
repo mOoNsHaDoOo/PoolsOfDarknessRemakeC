@@ -12,7 +12,7 @@
 	xdef	_DAT_73190
 	xdef	_DAT_73198
 	xdef	_DAT_731a0
-	xdef	_DAT_731b2
+	xdef	_MapIconSetIds
 	xdef	_DAT_731ba
 	xdef	_DAT_731be
 	xdef	_DAT_731c2
@@ -24,15 +24,15 @@
 	xdef	_DAT_73282
 	xdef	_DAT_73286
 	xdef	_DAT_73287
-	xdef	_DAT_73288
-	xdef	_DAT_73289
+	xdef	_MenuModifyEnabled
+	xdef	_MenuTrainEnabled
 	xdef	_DAT_7328a
-	xdef	_DAT_7328b
-	xdef	_DAT_7328c
-	xdef	_DAT_7328d
+	xdef	_MenuViewEnabled
+	xdef	_MenuAddEnabled
+	xdef	_MenuRemoveEnabled
 	xdef	_DAT_7328e
-	xdef	_DAT_7328f
-	xdef	_DAT_73290
+	xdef	_MenuSaveEnabled
+	xdef	_MenuBeginEnabled
 	xdef	_DAT_73291
 	xdef	_DAT_73292
 	xdef	_DAT_73296
@@ -631,7 +631,7 @@ _DAT_73198:
 _DAT_731a0:
 	dc.b	$00,$7f,$00,$01,$02,$03,$04,$05,$06,$07,$00,$09,$0a,$0b,$0c,$0d
 	dc.b	$0e,$0f
-_DAT_731b2:
+_MapIconSetIds:
 	dc.b	$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 _DAT_731ba:
 	dc.l	_LAB_47276
@@ -697,23 +697,23 @@ _DAT_73286:
 	dc.b	$01
 _DAT_73287:
 	dc.b	$00
-_DAT_73288:
+_MenuModifyEnabled:
 	dc.b	$00
-_DAT_73289:
+_MenuTrainEnabled:
 	dc.b	$00
 _DAT_7328a:
 	dc.b	$00
-_DAT_7328b:
+_MenuViewEnabled:
 	dc.b	$00
-_DAT_7328c:
+_MenuAddEnabled:
 	dc.b	$01
-_DAT_7328d:
+_MenuRemoveEnabled:
 	dc.b	$00
 _DAT_7328e:
 	dc.b	$01
-_DAT_7328f:
+_MenuSaveEnabled:
 	dc.b	$00
-_DAT_73290:
+_MenuBeginEnabled:
 	dc.b	$00
 _DAT_73291:
 	dc.b	$01

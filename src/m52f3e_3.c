@@ -6,9 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE Colours32;
-extern volatile BYTE DAT_755b1;
-extern volatile ULONG DAT_77f06;
+extern volatile ULONG GameScreen;
 extern UBYTE Palette;
+extern volatile BYTE VisibleScreen;
 
 /*
  * SetPaletteSwap   [$53e98, original module m52f3e_3]
@@ -26,7 +26,7 @@ void SetPaletteSwap(LONG p1)
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&Palette,lVar1);
+  LoadRGB4((&GameScreen)[1 - VisibleScreen] + 0x2c,(LONG)&Palette,lVar1);
   SwapScreens();
   if (Colours32 == '\0') {
     lVar1 = 0x10;
@@ -34,6 +34,6 @@ void SetPaletteSwap(LONG p1)
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4((&DAT_77f06)[1 - DAT_755b1] + 0x2c,(LONG)&Palette,lVar1);
+  LoadRGB4((&GameScreen)[1 - VisibleScreen] + 0x2c,(LONG)&Palette,lVar1);
   return;
 }

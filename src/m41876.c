@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_77703;
+extern volatile UBYTE EffectHandlersDisabled;
 extern Player * volatile FirstSpellTarget;
 
 /*
@@ -28,7 +28,7 @@ void RemoveCurse(void)
         bVar1 = true;
         *(UBYTE *)((LONG)p3->readied + 0x29) = 0;
         if (((ULONG)p3->turn & 0x800000) != 0) {
-          DAT_77703 = 1;
+          EffectHandlersDisabled = 1;
           CallEffectHandler(0x7f,FirstSpellTarget,p3,1);
           for (cVar2 = '\0'; cVar2 < 6; cVar2++) {
             RecomputeStat(FirstSpellTarget,(WORD)cVar2);

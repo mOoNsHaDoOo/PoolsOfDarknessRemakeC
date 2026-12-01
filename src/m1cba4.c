@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_76e7c;
+extern volatile BYTE LoopCounter;
+extern volatile UBYTE SavedIconBody;
 
 /*
  * FUN_1cba8   [$1cba8, original module m1cba4]
@@ -26,7 +26,7 @@ void FUN_1cba8(void)
 void CancelIconBodyPick(void)
 
 {
-  CurrentPlayer->icon_body = DAT_76e7c;
+  CurrentPlayer->icon_body = SavedIconBody;
   return;
 }
 
@@ -41,16 +41,16 @@ void DrawBodyChoices(void)
   ClearTextArea(1,1,0x26,0x16);
   DrawCombatFrame();
   UpdateScreen();
-  for (DAT_757a2 = '\0'; DAT_757a2 < ' '; DAT_757a2++) {
+  for (LoopCounter = '\0'; LoopCounter < ' '; LoopCounter++) {
     DrawOnFrontScreen(1);
-    if (DAT_757a2 == '\0') {
+    if (LoopCounter == '\0') {
       DrawCombatIcon(0,0,0,0,0x1f);
     }
     else {
-      DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0x1e);
+      DrawCombatIcon((WORD)LoopCounter % 7,(WORD)LoopCounter / 7,0,0,0x1e);
     }
     LoadCharacterIcon(1);
-    DrawCombatIcon((WORD)DAT_757a2 % 7,(WORD)DAT_757a2 / 7,0,0,0xf);
+    DrawCombatIcon((WORD)LoopCounter % 7,(WORD)LoopCounter / 7,0,0,0xf);
     UpdateScreen();
     CurrentPlayer->icon_body++;
     if (0x1f < CurrentPlayer->icon_body) {

@@ -58,8 +58,8 @@
 	xref	_GameMode
 	xref	_Combatants
 	xref	_ItemTypes
-	xref	_DAT_77940
-	xref	_DAT_77942
+	xref	_ReadiedWeight
+	xref	_CombatIconPic
 
 	section	text,code
 
@@ -92,7 +92,7 @@ _LAB_2941e:
 	movea.l	8(a2),a3
 	clr.b	200(a2)
 	clr.w	86(a2)
-	clr.w	_DAT_77940(a4)
+	clr.w	_ReadiedWeight(a4)
 _LAB_29438:
 	move.l	a3,d0
 	beq.w	_LAB_2950e
@@ -112,7 +112,7 @@ _LAB_2945c:
 	add.w	d2,(a0)
 	tst.b	53(a3)
 	beq.w	_LAB_29506
-	add.w	d2,_DAT_77940(a4)
+	add.w	d2,_ReadiedWeight(a4)
 	moveq	#0,d0
 	move.b	46(a3),d0
 	asl.l	#4,d0
@@ -876,7 +876,7 @@ _LAB_2a130:
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#5,-(sp)
 	moveq	#0,d0
 	move.b	-174(a5),d0
@@ -1179,7 +1179,7 @@ _LAB_2a458:
 	addq.w	#2,sp
 	move.w	d0,-(sp)
 	jsr	_ALV_70348(a4)                     ; far call -> _SaveScreenArea
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#5,-(sp)
 	moveq	#0,d0
 	move.b	-174(a5),d0

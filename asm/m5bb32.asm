@@ -14,7 +14,7 @@
 	xref	_GfxBase
 	xref	_DAT_74748
 	xref	_DAT_7475c
-	xref	_DAT_7479e
+	xref	_MusicTargetVolume
 	xref	_DAT_747a2
 	xref	_DAT_747b2
 	xref	_DAT_7482a
@@ -66,7 +66,7 @@ _FUN_5bb32:
 	move.l	#_DAT_7475c,40(a0)
 	moveq	#$40,d0
 	move.w	d0,92(a0)
-	move.b	d0,_DAT_7479e
+	move.b	d0,_MusicTargetVolume
 	moveq	#0,d0
 	move.l	d0,20(a0)
 	move.l	d0,(a0)

@@ -10,7 +10,7 @@
 	xdef	_DAT_72084
 	xdef	_DAT_72150
 	xdef	_DAT_7216c
-	xdef	_DAT_721a8
+	xdef	_BitMasks
 	xdef	_DAT_721a9
 	xdef	_DAT_721aa
 	xdef	_DAT_721ab
@@ -18,10 +18,10 @@
 	xdef	_DAT_721ad
 	xdef	_DAT_721ae
 	xdef	_DAT_721af
-	xdef	_DAT_721b0
-	xdef	_DAT_721b1
-	xdef	_DAT_721b2
-	xdef	_DAT_721b3
+	xdef	_PictureGroup
+	xdef	_DrawingOnFront
+	xdef	_DrawMode
+	xdef	_PaletteChanged
 	xref	_LAB_2bcba
 	xref	_LAB_2bccc
 	xref	_LAB_2bccd
@@ -236,7 +236,7 @@ _DAT_7216c:
 	dc.l	_FUN_2bff2
 	dc.l	_LAB_2bff3
 	dc.l	_LAB_2bff4
-_DAT_721a8:
+_BitMasks:
 	dc.b	$01
 _DAT_721a9:
 	dc.b	$02
@@ -252,13 +252,13 @@ _DAT_721ae:
 	dc.b	$40
 _DAT_721af:
 	dc.b	$80
-_DAT_721b0:
+_PictureGroup:
 	dc.b	$31
-_DAT_721b1:
+_DrawingOnFront:
 	dc.b	$00
-_DAT_721b2:
+_DrawMode:
 	dc.b	$00
-_DAT_721b3:
+_PaletteChanged:
 	dc.b	$00
 
 	end

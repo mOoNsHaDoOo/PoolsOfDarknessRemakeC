@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_7743c
-	xdef	_DAT_7743e
+	xdef	_PrevGameMode
+	xdef	_EclStackPool
 	xdef	_DAT_77440
 	xdef	_DAT_77442
 	xdef	_EclOpcode
-	xdef	_DAT_7759f
+	xdef	_TextColumn
 	xdef	_DAT_775a0
-	xdef	_DAT_775a1
-	xdef	_DAT_775a2
+	xdef	_LoadedMonsterCount
+	xdef	_EffectPool
 	xdef	_DAT_775a4
 	xdef	_DAT_775a6
 	xdef	_EffectHandlers
 	xdef	_IncomingEffect
-	xdef	_DAT_77703
+	xdef	_EffectHandlersDisabled
 	xdef	_DAT_77704
 	xdef	_DAT_77708
 	xdef	_DAT_7770c
@@ -126,9 +126,9 @@
 	xdef	_DAT_778a8
 
 	section	__MERGED,bss
-_DAT_7743c:
+_PrevGameMode:
 	ds.b	2
-_DAT_7743e:
+_EclStackPool:
 	ds.b	2
 _DAT_77440:
 	ds.b	2
@@ -136,13 +136,13 @@ _DAT_77442:
 	ds.b	348
 _EclOpcode:
 	ds.b	1
-_DAT_7759f:
+_TextColumn:
 	ds.b	1
 _DAT_775a0:
 	ds.b	1
-_DAT_775a1:
+_LoadedMonsterCount:
 	ds.b	1
-_DAT_775a2:
+_EffectPool:
 	ds.b	2
 _DAT_775a4:
 	ds.b	2
@@ -152,7 +152,7 @@ _EffectHandlers:
 	ds.b	2
 _IncomingEffect:
 	ds.b	1
-_DAT_77703:
+_EffectHandlersDisabled:
 	ds.b	1
 _DAT_77704:
 	ds.b	4

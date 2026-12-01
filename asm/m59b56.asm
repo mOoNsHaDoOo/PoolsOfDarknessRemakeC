@@ -37,27 +37,27 @@
 	xref	_OpenDevice
 	xref	_Wait
 	xref	_SetPointer
-	xref	_DAT_73f62
+	xref	_InputOpen
 	xref	_DAT_73f64
 	xref	_DAT_73fa4
 	xref	_DAT_75734
 	xref	_DAT_7573e
-	xref	_DAT_75742
-	xref	_DAT_75743
+	xref	_KeyAvailable
+	xref	_LastKeyChar
 	xref	_DAT_75744
 	xref	_DAT_75745
 	xref	_DAT_75746
 	xref	_DAT_7574a
 	xref	_DAT_7574e
-	xref	_DAT_75764
-	xref	_DAT_75772
-	xref	_DAT_75774
-	xref	_DAT_75776
-	xref	_DAT_7577a
-	xref	_DAT_7577e
-	xref	_DAT_77f36
-	xref	_DAT_77f3e
-	xref	_DAT_77f8e
+	xref	_InputRequest
+	xref	_PointerYOffset
+	xref	_PointerXOffset
+	xref	_BlankPointerData
+	xref	_PointerImage
+	xref	_ShiftHeld
+	xref	_ScreenWindow0
+	xref	_ScreenWindow1
+	xref	_PointerShowCount
 
 	section	text,code
 
@@ -69,27 +69,27 @@
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _CloseInput:
-	movea.l	_DAT_75764(a4),a0
+	movea.l	_InputRequest(a4),a0
 	move.w	#$a,28(a0)
 	lea	_DAT_7574e(a4),a0
-	movea.l	_DAT_75764(a4),a1
+	movea.l	_InputRequest(a4),a1
 	move.l	a0,40(a1)
-	move.l	_DAT_75764(a4),-(sp)
+	move.l	_InputRequest(a4),-(sp)
 	jsr	_DoIO
-	move.l	_DAT_75764(a4),-(sp)
+	move.l	_InputRequest(a4),-(sp)
 	jsr	_CloseDevice
-	movea.l	_DAT_75764(a4),a0
+	movea.l	_InputRequest(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_DeletePort
-	move.l	_DAT_75764(a4),-(sp)
+	move.l	_InputRequest(a4),-(sp)
 	jsr	_DeleteStdIO
 	pea	($4c).w
-	move.l	_DAT_75776(a4),-(sp)
+	move.l	_BlankPointerData(a4),-(sp)
 	jsr	_FreeMem
 	pea	($4c).w
-	move.l	_DAT_7577a(a4),-(sp)
+	move.l	_PointerImage(a4),-(sp)
 	jsr	_FreeMem
-	clr.b	_DAT_73f62(a4)
+	clr.b	_InputOpen(a4)
 	lea	32(sp),sp
 	rts
 
@@ -158,12 +158,12 @@ _LAB_59e10:
 	moveq	#0,d5
 	move.w	d5,d4
 _LAB_59e1a:
-	cmp.w	_DAT_75772(a4),d4
+	cmp.w	_PointerYOffset(a4),d4
 	bne.w	_LAB_59e4e
-	cmp.w	_DAT_75774(a4),d5
+	cmp.w	_PointerXOffset(a4),d5
 	bne.w	_LAB_59e4e
 	move.l	a2,d6
-	move.l	_DAT_7577a(a4),d3
+	move.l	_PointerImage(a4),d3
 	addq.l	#4,d3
 	moveq	#$10,d2
 _LAB_59e30:
@@ -184,34 +184,34 @@ _LAB_59e46:
 	unlk	a5
 	rts
 _LAB_59e4e:
-	move.w	d4,_DAT_75772(a4)
-	move.w	d5,_DAT_75774(a4)
+	move.w	d4,_PointerYOffset(a4)
+	move.w	d5,_PointerXOffset(a4)
 	move.w	#$40,-(sp)
-	movea.l	_DAT_7577a(a4),a0
+	movea.l	_PointerImage(a4),a0
 	addq.l	#4,a0
 	move.l	a0,-(sp)
 	move.l	a2,-(sp)
 	jsr	_MoveMem
-	tst.w	_DAT_77f8e(a4)
+	tst.w	_PointerShowCount(a4)
 	lea	10(sp),sp
 	ble.w	_LAB_59ebc
-	movea.w	_DAT_75772(a4),a0
+	movea.w	_PointerYOffset(a4),a0
 	move.l	a0,-(sp)
-	movea.w	_DAT_75774(a4),a0
+	movea.w	_PointerXOffset(a4),a0
 	move.l	a0,-(sp)
 	pea	($10).w
 	pea	($10).w
-	move.l	_DAT_7577a(a4),-(sp)
-	move.l	_DAT_77f36(a4),-(sp)
+	move.l	_PointerImage(a4),-(sp)
+	move.l	_ScreenWindow0(a4),-(sp)
 	jsr	_SetPointer
-	movea.w	_DAT_75772(a4),a0
+	movea.w	_PointerYOffset(a4),a0
 	move.l	a0,-(sp)
-	movea.w	_DAT_75774(a4),a0
+	movea.w	_PointerXOffset(a4),a0
 	move.l	a0,-(sp)
 	pea	($10).w
 	pea	($10).w
-	move.l	_DAT_7577a(a4),-(sp)
-	move.l	_DAT_77f3e(a4),-(sp)
+	move.l	_PointerImage(a4),-(sp)
+	move.l	_ScreenWindow1(a4),-(sp)
 	jsr	_SetPointer
 	lea	48(sp),sp
 _LAB_59ebc:
@@ -226,7 +226,7 @@ _LAB_59ebc:
 ;----------------------------------------------------------------------
 _KeyPressed:
 	jsr	_InputPollNop
-	tst.b	_DAT_75742(a4)
+	tst.b	_KeyAvailable(a4)
 	beq.w	_LAB_59f0a
 	moveq	#1,d0
 _LAB_59f08:
@@ -238,8 +238,8 @@ _LAB_59f0a:
 	tst.l	d0
 	addq.w	#4,sp
 	beq.w	_LAB_59f36
-	move.b	_DAT_75744(a4),_DAT_75743(a4)
-	move.b	#1,_DAT_75742(a4)
+	move.b	_DAT_75744(a4),_LastKeyChar(a4)
+	move.b	#1,_KeyAvailable(a4)
 	move.l	_DAT_7574a(a4),-(sp)
 	jsr	_ConsoleQueueRead
 	moveq	#1,d0
@@ -252,8 +252,8 @@ _LAB_59f36:
 	tst.l	d0
 	addq.w	#4,sp
 	beq.w	_LAB_59f64
-	move.b	_DAT_75745(a4),_DAT_75743(a4)
-	move.b	#1,_DAT_75742(a4)
+	move.b	_DAT_75745(a4),_LastKeyChar(a4)
+	move.b	#1,_KeyAvailable(a4)
 	move.l	_DAT_75746(a4),-(sp)
 	jsr	_ConsoleQueueRead
 	moveq	#1,d0
@@ -279,11 +279,11 @@ _LAB_59f6c:
 	addq.w	#4,sp
 	bra.w	_LAB_59f6c
 _LAB_59f80:
-	move.b	_DAT_75743(a4),d0
+	move.b	_LastKeyChar(a4),d0
 	ext.w	d0
 	move.w	d0,d2
 	andi.w	#$ff,d2
-	clr.b	_DAT_75742(a4)
+	clr.b	_KeyAvailable(a4)
 	move.w	d2,d0
 	bra.w	_LAB_5a0f2
 _LAB_59f96:
@@ -456,7 +456,7 @@ _LAB_5a106:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a10c:
-	move.b	_DAT_7577e(a4),d0
+	move.b	_ShiftHeld(a4),d0
 	ext.w	d0
 	rts
 
@@ -476,7 +476,7 @@ _OpenConsole:
 	jsr	_CreateStdIO
 	move.l	d0,_DAT_7574a(a4)
 	movea.l	_DAT_7574a(a4),a0
-	move.l	_DAT_77f3e(a4),40(a0)
+	move.l	_ScreenWindow1(a4),40(a0)
 	movea.l	_DAT_7574a(a4),a0
 	move.l	#$88,36(a0)
 	clr.l	-(sp)
@@ -540,7 +540,7 @@ _LAB_5a1c4:
 	jsr	_CreateStdIO
 	move.l	d0,_DAT_75746(a4)
 	movea.l	_DAT_75746(a4),a0
-	move.l	_DAT_77f36(a4),40(a0)
+	move.l	_ScreenWindow0(a4),40(a0)
 	movea.l	_DAT_75746(a4),a0
 	move.l	#$88,36(a0)
 	clr.l	-(sp)

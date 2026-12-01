@@ -9,13 +9,13 @@ extern volatile WORD ClipBottom;
 extern volatile UWORD ClipLeft;
 extern volatile WORD ClipRight;
 extern volatile UWORD ClipTop;
-extern volatile BYTE DAT_73e12;
 extern volatile UBYTE DAT_73e1c;
 extern volatile UBYTE DAT_73e25;
-extern volatile UBYTE DAT_755bc;
-extern volatile BYTE DAT_755bd;
-extern volatile BYTE DAT_755be;
 extern volatile ULONG FileHandles;
+extern volatile BYTE GamePortOpen;
+extern volatile BYTE JoyButtonDown;
+extern volatile UBYTE JoyButtonPressed;
+extern volatile BYTE JoystickDir;
 extern __far BYTE LAB_55b48[];
 extern __far BYTE LAB_55b4b[];
 extern __far BYTE LAB_55b50[];
@@ -29,13 +29,13 @@ BYTE JoystickButton(void)
 {
   UBYTE bVar1;
   
-  if (DAT_73e12 == '\0') {
+  if (GamePortOpen == '\0') {
     bVar1 = false;
   }
   else {
     GamePortPoll();
-    DAT_755bc = 0;
-    bVar1 = DAT_755bd != '\0';
+    JoyButtonPressed = 0;
+    bVar1 = JoyButtonDown != '\0';
   }
   return bVar1;
 }
@@ -49,15 +49,15 @@ WORD JoystickDelta(UBYTE *p1,UBYTE *p2)
   BYTE cVar2;
   WORD iVar1;
   
-  if (DAT_73e12 == '\0') {
+  if (GamePortOpen == '\0') {
     *(UWORD *)p2 = 0;
     *(UWORD *)p1 = 0;
     iVar1 = 0;
   }
   else {
     GamePortPoll();
-    *(WORD *)p1 = (WORD)(BYTE)(&DAT_73e1c)[(WORD)DAT_755be];
-    *(WORD *)p2 = (WORD)(BYTE)(&DAT_73e25)[(WORD)DAT_755be];
+    *(WORD *)p1 = (WORD)(BYTE)(&DAT_73e1c)[(WORD)JoystickDir];
+    *(WORD *)p2 = (WORD)(BYTE)(&DAT_73e25)[(WORD)JoystickDir];
     cVar2 = JoystickButton();
     iVar1 = (WORD)cVar2;
   }
@@ -72,12 +72,12 @@ WORD JoystickDirection(void)
 {
   WORD iVar1;
   
-  if (DAT_73e12 == '\0') {
+  if (GamePortOpen == '\0') {
     iVar1 = 0;
   }
   else {
     GamePortPoll();
-    iVar1 = (WORD)DAT_755be;
+    iVar1 = (WORD)JoystickDir;
   }
   return iVar1;
 }

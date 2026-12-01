@@ -8,11 +8,11 @@
 extern Player * volatile ActionTarget;
 extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_76c58;
-extern volatile BYTE DAT_7791c;
 extern volatile WORD DamageAmount;
 extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
 extern volatile BYTE HitRollValue;
+extern volatile BYTE MovementRate;
 
 /*
  * EffectMagicallyHighlighted   [$25684, original module m25684]
@@ -49,7 +49,7 @@ void EffectMagicalBootsSpeed(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    DAT_7791c = DAT_7791c * 2;
+    MovementRate = MovementRate * 2;
   }
   return;
 }
@@ -110,7 +110,7 @@ void BerserkEffect(Player *p1,WORD p2,WORD p3,WORD p4)
       else {
         p1->control = 0xb2;
       }
-      if (GameMode == 5) {
+      if (GameMode == GM_COMBAT) {
         p1->turn->target = (Player *)0x0;
         bVar1 = CombatantSize(p1);
         p5 = (UWORD)bVar1;

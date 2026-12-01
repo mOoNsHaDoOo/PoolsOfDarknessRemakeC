@@ -6,12 +6,12 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_71e91;
 extern volatile WORD DamageAmount;
 extern volatile UWORD DamageType;
 extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_42f9c[];
 extern __far BYTE LAB_431e4[];
+extern volatile UBYTE MaxHitDiceLevels;
 
 /*
  * SpellBestowCurseAlt   [$42f7e, original module m42f7e]
@@ -64,7 +64,7 @@ void SpellRestoration(void)
   if (cVar5 != 0x11) {
     if (p1->hp_max < p1->hp_max_prev) {
       cVar4 = (BYTE)((WORD)((UWORD)p1->hp_max_prev - (UWORD)p1->hp_max) / (WORD)(UWORD)bVar3);
-      if (p1->level[(WORD)cVar5] + 1 < (UWORD)(UBYTE)(&DAT_71e91)[(WORD)cVar5]) {
+      if (p1->level[(WORD)cVar5] + 1 < (UWORD)(UBYTE)(&MaxHitDiceLevels)[(WORD)cVar5]) {
         cVar2 = ConHitPointBonus(p1,(WORD)cVar5);
         cVar2 = (BYTE)((WORD)cVar2 / (WORD)(UWORD)local_6);
       }

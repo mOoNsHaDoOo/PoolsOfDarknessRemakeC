@@ -110,13 +110,13 @@ void DoMoveForward(void)
   BYTE cVar1;
   
   DAT_75e29 = 0;
-  if (GameMode == 3) {
+  if (GameMode == GM_OVERLAND) {
     if (GameVars->unk_003 != 0xff) {
       MoveOverland();
       ShowPositionLine();
     }
   }
-  else if (GameMode == 4) {
+  else if (GameMode == GM_EXPLORE) {
     if (GameVars->unk_003 == 0xff) {
       GameVars->unk_003 = 0;
     }

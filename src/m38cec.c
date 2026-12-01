@@ -5,19 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_72362;
-extern volatile UBYTE DAT_72363;
-extern volatile BYTE DAT_72368;
 extern UBYTE * volatile DAT_731ba;
-extern volatile LONG DAT_74e30;
 extern volatile LONG DAT_74e34;
 extern volatile BYTE DAT_74f2c;
-extern volatile UBYTE DAT_757c6;
-extern volatile UWORD DAT_77930;
-extern volatile WORD DAT_77932;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_39df4[];
+extern volatile LONG ListMenuCurrentEntry;
 extern volatile WORD MenuMode;
+extern volatile BYTE ModifyField;
+extern volatile UBYTE PartyListReclick;
+extern volatile UWORD PartyListX;
+extern volatile WORD PartyListY;
+extern volatile UBYTE SpaceKeyPressed;
+extern volatile UBYTE SpecialChoiceFlag;
 
 /*
  * SetMenuMode   [$3909a, original module m38cec]
@@ -64,7 +64,7 @@ LONG CombatMenuSpaceKey(WORD p1,WORD p2)
 
 {
   if ((BYTE)p2 == ' ') {
-    DAT_72363 = 1;
+    SpaceKeyPressed = 1;
     GadgetMessage(p1,0x14);
   }
   return (ULONG)((BYTE)p2 == ' ');
@@ -108,14 +108,14 @@ BYTE ChooseCharMenuChoice(LONG p1,LONG p2,WORD p3,WORD p4)
   p1_00 = PrepareMenuBar(p2,auStack_54,(UBYTE *)p1,(UBYTE *)((LONG)&p3 + 1));
   SetMenuWordCount(p1_00);
   if (GameMode == '\0') {
-    DAT_77932 = 0x1f44;
+    PartyListY = 0x1f44;
   }
   else {
-    DAT_77932 = 0x1f84;
+    PartyListY = 0x1f84;
   }
-  DAT_77930 = 0x1f50;
-  AddPartyListGadget(0x1f50,DAT_77932);
-  DAT_72362 = 0;
+  PartyListX = 0x1f50;
+  AddPartyListGadget(0x1f50,PartyListY);
+  PartyListReclick = 0;
   cVar1 = WaitMenuChoice((WORD)(BYTE)p4,auStack_54);
   return cVar1;
 }
@@ -168,7 +168,7 @@ BYTE ChooseMenu(LONG p1,UBYTE *p2,WORD p3,WORD p4)
   else {
     PressReturnMenu((WORD)cVar2);
     cVar2 = '\r';
-    DAT_757c6 = 0;
+    SpecialChoiceFlag = 0;
   }
   return cVar2;
 }
@@ -184,26 +184,26 @@ LONG ListMenuGetEntry(WORD p1,UBYTE *p2)
   WORD iVar2;
   
   if (p1 < 0) {
-    if (*(LONG *)(DAT_74e30 + 0x2a) == 0) {
+    if (*(LONG *)(ListMenuCurrentEntry + 0x2a) == 0) {
       return 0;
     }
-    DAT_74e30 = *(LONG *)(DAT_74e30 + 0x2a);
+    ListMenuCurrentEntry = *(LONG *)(ListMenuCurrentEntry + 0x2a);
   }
   else {
-    DAT_74e30 = DAT_74e34;
+    ListMenuCurrentEntry = DAT_74e34;
     for (iVar2 = 0; iVar2 < p1; iVar2++) {
-      if (DAT_74e30 == 0) {
+      if (ListMenuCurrentEntry == 0) {
         return 0;
       }
-      DAT_74e30 = *(LONG *)(DAT_74e30 + 0x2a);
+      ListMenuCurrentEntry = *(LONG *)(ListMenuCurrentEntry + 0x2a);
     }
   }
-  if (DAT_74e30 == 0) {
+  if (ListMenuCurrentEntry == 0) {
     lVar1 = 0;
   }
   else {
-    *p2 = *(UBYTE *)(DAT_74e30 + 0x29);
-    lVar1 = DAT_74e30;
+    *p2 = *(UBYTE *)(ListMenuCurrentEntry + 0x29);
+    lVar1 = ListMenuCurrentEntry;
   }
   return lVar1;
 }
@@ -226,16 +226,16 @@ LONG FUN_39b4e(void)
 void SelectModifyField(WORD p1)
 
 {
-  if (((BYTE)p1 == 6) && (DAT_72368 != 6)) {
+  if (((BYTE)p1 == 6) && (ModifyField != 6)) {
     HidePointer();
     ClearStatusLine();
     PrintAt(0,0x18,10,6,(LONG)LAB_39df4 /* "Edit Name: Press return when done." */);
     DrawModifyField(0,6);
   }
-  else if ((DAT_72368 == 6) && ((BYTE)p1 != 6)) {
+  else if ((ModifyField == 6) && ((BYTE)p1 != 6)) {
     FlushKeys();
     ShowPointer();
   }
-  DAT_72368 = (BYTE)p1;
+  ModifyField = (BYTE)p1;
   return;
 }

@@ -39,7 +39,7 @@
 	xref	_ALV_70bdc
 	xref	_DAT_731ba
 	xref	_InputAccepted
-	xref	_DAT_74dea
+	xref	_InputLineBuffer
 	xref	_DAT_74deb
 
 	section	text,code
@@ -70,7 +70,7 @@ _LAB_2d148:
 	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
 	move.b	d0,d4
 	clr.b	_DAT_74deb(a4)
-	clr.b	_DAT_74dea(a4)
+	clr.b	_InputLineBuffer(a4)
 	pea	-16(a5)
 	pea	-2(a5)
 	move.w	#$1f40,-(sp)
@@ -175,7 +175,7 @@ _LAB_2d148:
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
-	pea	_DAT_74dea(a4)
+	pea	_InputLineBuffer(a4)
 	move.l	8(a5),-(sp)
 	jsr	_ALV_70894(a4)                     ; far call -> _InputString
 	tst.b	d0
@@ -187,9 +187,9 @@ _LAB_2d2c0:
 	clr.b	_InputAccepted(a4)
 _LAB_2d2c4:
 	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
-	pea	_DAT_74dea(a4)
+	pea	_InputLineBuffer(a4)
 	jsr	_ALV_70a62(a4)                     ; far call -> _UpperCaseString
-	lea	_DAT_74dea(a4),a0
+	lea	_InputLineBuffer(a4),a0
 	move.l	a0,d0
 	addq.w	#4,sp
 	movem.l	(sp)+,d2-d4

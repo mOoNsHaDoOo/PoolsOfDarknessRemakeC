@@ -6,29 +6,29 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_72362;
 extern volatile UBYTE DAT_72364;
-extern volatile WORD DAT_74f2e;
-extern volatile UBYTE DAT_74f34;
 extern volatile UBYTE DAT_74f85;
 extern volatile WORD DAT_74f86;
 extern volatile WORD DAT_74f88;
-extern UBYTE * volatile DAT_757c2;
-extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_757c9;
-extern volatile WORD DAT_77930;
-extern volatile WORD DAT_77932;
-extern volatile WORD DAT_779de;
 extern __far BYTE LAB_38790[];
 extern __far BYTE LAB_38792[];
 extern __far BYTE LAB_38ce6[];
 extern __far BYTE LAB_38ce7[];
 extern volatile UBYTE MenuBarDirty;
+extern volatile WORD MenuBarKey;
+extern volatile UBYTE MenuBarText;
 extern volatile UBYTE MenuEntries;
+extern volatile UBYTE MenuHotkeys;
 extern volatile WORD MenuMode;
 extern volatile WORD MenuWordCountVar;
 extern Player * volatile PartyList;
+extern volatile WORD PartyListCount;
+extern volatile BYTE PartyListReclick;
+extern volatile WORD PartyListX;
+extern volatile WORD PartyListY;
 extern volatile ULONG PrevButtonClassProc;
+extern volatile UBYTE SpecialChoiceFlag;
+extern UBYTE * volatile TextListPool;
 
 /*
  * WaitPressReturn   [$38396, original module m38396]
@@ -65,7 +65,7 @@ void MenuAlloc(WORD p1,UBYTE *p2)
   WORD iVar1;
   UBYTE *puVar2;
   
-  PoolAlloc(p2,0x2e,DAT_757c2);
+  PoolAlloc(p2,0x2e,TextListPool);
   if (*(LONG *)p2 != 0) {
     *(ULONG *)(*(LONG *)p2 + 0x2a) = 0;
     *(UBYTE *)(*(LONG *)p2 + 0x29) = 0;
@@ -73,7 +73,7 @@ void MenuAlloc(WORD p1,UBYTE *p2)
     puVar2 = *(UBYTE **)p2;
     iVar1 = 1;
     while ((iVar1 < p1 &&
-           (PoolAlloc(puVar2 + 0x2a,0x2e,DAT_757c2), *(LONG *)(puVar2 + 0x2a) != 0))) {
+           (PoolAlloc(puVar2 + 0x2a,0x2e,TextListPool), *(LONG *)(puVar2 + 0x2a) != 0))) {
       puVar2 = *(UBYTE **)(puVar2 + 0x2a);
       *(ULONG *)(puVar2 + 0x2a) = 0;
       puVar2[0x29] = 0;
@@ -98,7 +98,7 @@ void MenuFree(UBYTE *p1)
   while (p1_00 = lVar1, p1_00 != 0) {
     lVar1 = *(LONG *)(p1_00 + 0x2a);
     if (p1_00 != 0) {
-      PoolFree(p1_00,0x2e,DAT_757c2);
+      PoolFree(p1_00,0x2e,TextListPool);
     }
   }
   return;
@@ -137,7 +137,7 @@ LONG MenuBarKeyFilter(WORD p1,WORD p2)
       ToggleMusic();
     }
     lVar1 = 1;
-    DAT_74f2e = p2;
+    MenuBarKey = p2;
   }
   return lVar1;
 }
@@ -165,7 +165,7 @@ LONG MenuBarEscKeyFilter(WORD p1,WORD p2)
   }
   if ((p2 == 0x1b) || (p2 == 0x60)) {
     lVar1 = 1;
-    DAT_74f2e = p2;
+    MenuBarKey = p2;
   }
   else if (p2 == 0x13) {
     ToggleSound();
@@ -240,7 +240,7 @@ void AddMenuBarGadgets(WORD p1,UBYTE *p2,UBYTE *p3,WORD p4,WORD p5)
   WORD iVar1;
   UBYTE auStack_2d [105];   /* Ghidra: 41 */
   
-  DAT_757c6 = 0;
+  SpecialChoiceFlag = 0;
   if (*p3 == '\0') {
     iVar1 = 0x1f44;
   }
@@ -298,8 +298,8 @@ void PartyListClickCurrent(WORD p1,WORD p2,WORD p3)
   Player *pPVar4;
 
   
-  DAT_72362 = '\0';
-  FUN_5a3a4(DAT_77930,DAT_77932,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
+  PartyListReclick = '\0';
+  FUN_5a3a4(PartyListX,PartyListY,p2,p3,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 2)),((UBYTE *)((UBYTE *)frame_ + 0)));
   uVar3 = 0;
   bVar1 = false;
   pPVar4 = PartyList;
@@ -314,9 +314,9 @@ void PartyListClickCurrent(WORD p1,WORD p2,WORD p3)
   }
   if (((WORD)uVar3 == (*(WORD *)((UBYTE *)frame_ + 2)) / 4) && ((MenuMode == 0xd || (MenuMode == 9)))) {
     GadgetMessage(p1,0x14);
-    DAT_72362 = 1;
+    PartyListReclick = 1;
   }
-  for (; (WORD)uVar3 != (*(WORD *)((UBYTE *)frame_ + 2)) / 4; uVar3 = (LONG)((WORD)uVar3 + 1) % (LONG)DAT_779de & 0xffff) {
+  for (; (WORD)uVar3 != (*(WORD *)((UBYTE *)frame_ + 2)) / 4; uVar3 = (LONG)((WORD)uVar3 + 1) % (LONG)PartyListCount & 0xffff) {
     cVar2 = IsPartyOrderMoving();
     if (cVar2 == '\0') {
       CyclePartyMember(0x85);
@@ -325,7 +325,7 @@ void PartyListClickCurrent(WORD p1,WORD p2,WORD p3)
       MoveMemberDown();
     }
   }
-  if (DAT_72362 == '\0') {
+  if (PartyListReclick == '\0') {
     if (MenuMode == 0xc) {
       SetTreasurePartyPick(1);
     }
@@ -383,17 +383,17 @@ void BuildMenuHotkeys(UBYTE *p1)
   UBYTE auStack_55 [145];   /* Ghidra: 81 */
   
   sVar2 = StrLength((LONG)p1);
-  strcpy((LONG)&DAT_74f34,(LONG)LAB_38ce6);
+  strcpy((LONG)&MenuBarText,(LONG)LAB_38ce6);
   uVar6 = 0;
   cVar7 = '\0';
   bVar4 = 0;
   do {
     while( true ) {
       if ((UBYTE)sVar2 <= bVar4) {
-        uVar3 = StrLength((LONG)&DAT_74f34);
+        uVar3 = StrLength((LONG)&MenuBarText);
         if ((*(BYTE *)((LONG)&PrevButtonClassProc + (LONG)(WORD)(uVar3 & 0xff) + 3) == ' ') ||
            (*(BYTE *)((LONG)&PrevButtonClassProc + (LONG)(WORD)(uVar3 & 0xff) + 3) == '@')) {
-          DeleteChars(&DAT_74f34,uVar3 & 0xff,1);
+          DeleteChars(&MenuBarText,uVar3 & 0xff,1);
         }
         return;
       }
@@ -402,7 +402,7 @@ void BuildMenuHotkeys(UBYTE *p1)
       bVar4++;
     }
     if (cVar7 == (&MenuEntries)[uVar6 * 2]) {
-      (&DAT_757c9)[uVar6 * 2] = p1[(WORD)(UWORD)bVar4];
+      (&MenuHotkeys)[uVar6 * 2] = p1[(WORD)(UWORD)bVar4];
       bVar5 = bVar4;
       do {
         bVar5++;
@@ -411,8 +411,8 @@ void BuildMenuHotkeys(UBYTE *p1)
       } while (bVar5 < (UBYTE)sVar2);
       lVar1 = SubString((LONG)p1,bVar4 + 1,(UWORD)bVar5 - (UWORD)bVar4);
       strcpy((LONG)auStack_55,lVar1);
-      lVar1 = FormatText((LONG)LAB_38ce7 /* "%s%s" */,&DAT_74f34,auStack_55);
-      strcpy((LONG)&DAT_74f34,lVar1);
+      lVar1 = FormatText((LONG)LAB_38ce7 /* "%s%s" */,&MenuBarText,auStack_55);
+      strcpy((LONG)&MenuBarText,lVar1);
       uVar6 = (ULONG)(UBYTE)((BYTE)uVar6 + 1);
       bVar4 = bVar5;
     }

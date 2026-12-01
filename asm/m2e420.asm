@@ -39,18 +39,18 @@
 	xref	_ALV_7059a
 	xref	_ALV_705d0
 	xref	_ALV_70be8
-	xref	_DAT_757b0
-	xref	_DAT_76ad4
+	xref	_MenuSelection
+	xref	_TextRow
 	xref	_EclPC
 	xref	_DAT_76eab
 	xref	_DAT_76eec
 	xref	_DAT_76f2d
-	xref	_DAT_76f6e
-	xref	_DAT_76f96
+	xref	_EclStrings
+	xref	_EclStringBuffer
 	xref	_DAT_772b6
-	xref	_DAT_772bc
-	xref	_DAT_7743e
-	xref	_DAT_7759f
+	xref	_EclReturnStack
+	xref	_EclStackPool
+	xref	_TextColumn
 	xref	_DAT_77a05
 
 	section	text,code
@@ -88,17 +88,17 @@ _LAB_2e61d	equ	_FUN_2e61c+1
 _EclReturn:
 	movem.l	a2,-(sp)
 	addq.w	#1,_EclPC(a4)
-	tst.l	_DAT_772bc(a4)
+	tst.l	_EclReturnStack(a4)
 	beq.w	_LAB_2e716
-	movea.l	_DAT_772bc(a4),a0
+	movea.l	_EclReturnStack(a4),a0
 	move.w	(a0),_EclPC(a4)
-	movea.l	_DAT_772bc(a4),a0
+	movea.l	_EclReturnStack(a4),a0
 	movea.l	2(a0),a2
-	pea	_DAT_7743e(a4)
+	pea	_EclStackPool(a4)
 	move.w	#6,-(sp)
-	move.l	_DAT_772bc(a4),-(sp)
+	move.l	_EclReturnStack(a4),-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
-	move.l	a2,_DAT_772bc(a4)
+	move.l	a2,_EclReturnStack(a4)
 	lea	10(sp),sp
 	bra.w	_LAB_2e71a
 _LAB_2e716:
@@ -129,7 +129,7 @@ _LAB_2e71a:
 _EclVerticalMenu:
 	link.w	a5,#$ffa2
 	movem.l	d2-d5,-(sp)
-	move.b	#1,_DAT_757b0(a4)
+	move.b	#1,_MenuSelection(a4)
 	clr.b	_DAT_77a05(a4)
 	move.b	#1,-93(a5)
 	moveq	#1,d2
@@ -143,7 +143,7 @@ _EclVerticalMenu:
 	move.w	d0,-(sp)
 	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
 	move.w	d0,d5
-	pea	_DAT_76f96(a4)
+	pea	_EclStringBuffer(a4)
 	pea	-81(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	move.w	#3,-(sp)
@@ -160,8 +160,8 @@ _EclVerticalMenu:
 	move.w	d0,-(sp)
 	jsr	_ALV_704e6(a4)                     ; far call -> _MenuAlloc
 	move.l	-86(a5),-90(a5)
-	move.b	#1,_DAT_7759f(a4)
-	move.b	#$11,_DAT_76ad4(a4)
+	move.b	#1,_TextColumn(a4)
+	move.b	#$11,_TextRow(a4)
 	pea	-81(a5)
 	move.w	#1,-(sp)
 	clr.w	-(sp)
@@ -179,7 +179,7 @@ _LAB_2eb0e:
 	moveq	#0,d0
 	move.b	d2,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.l	-86(a5),-(sp)
@@ -202,7 +202,7 @@ _LAB_2eb48:
 	move.w	#$16,-(sp)
 	move.w	#$26,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_76ad4(a4),d0
+	move.b	_TextRow(a4),d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
@@ -252,7 +252,7 @@ _EclHorizontalMenu:
 	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	lea	18(sp),sp
 _LAB_2ebf2:
-	move.b	#1,_DAT_757b0(a4)
+	move.b	#1,_MenuSelection(a4)
 	pea	_LAB_2ecf8(pc)
 	pea	-81(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -282,7 +282,7 @@ _LAB_2ec48:
 	moveq	#0,d0
 	move.b	d3,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	pea	-81(a5)
@@ -305,7 +305,7 @@ _LAB_2ec76:
 	moveq	#0,d0
 	move.b	d2,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	pea	-81(a5)

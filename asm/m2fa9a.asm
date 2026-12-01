@@ -19,8 +19,8 @@
 	xref	_ALV_70bdc
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_76ad4
-	xref	_DAT_7759f
+	xref	_TextRow
+	xref	_TextColumn
 
 	section	text,code
 
@@ -57,8 +57,8 @@ _EclAddExperience:
 	move.w	#1,-(sp)
 	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
 	move.b	d0,d6
-	move.b	#$11,_DAT_76ad4(a4)
-	move.b	#1,_DAT_7759f(a4)
+	move.b	#$11,_TextRow(a4)
+	move.b	#1,_TextColumn(a4)
 	tst.b	d6
 	addq.w	#6,sp
 	beq.w	_LAB_2fd1e

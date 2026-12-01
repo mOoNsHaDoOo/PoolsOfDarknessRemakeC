@@ -32,12 +32,12 @@
 	xref	_DAT_7347a
 	xref	_DAT_7355a
 	xref	_CurrentPlayer
-	xref	_DAT_757b0
-	xref	_DAT_757c6
+	xref	_MenuSelection
+	xref	_SpecialChoiceFlag
 	xref	_GameMode
 	xref	_PooledMoney
 	xref	_TreasureItems
-	xref	_DAT_7743c
+	xref	_PrevGameMode
 	xref	_DAT_779bf
 	xref	_DAT_77a3c
 
@@ -51,7 +51,7 @@
 _ShopMenu:
 	link.w	a5,#$fffa
 	movem.l	d2-d5/a2,-(sp)
-	move.b	_GameMode(a4),_DAT_7743c(a4)
+	move.b	_GameMode(a4),_PrevGameMode(a4)
 	move.b	#1,_GameMode(a4)
 	clr.b	_DAT_779bf(a4)
 	jsr	_ALV_70288(a4)                     ; far call -> _RedrawScreen
@@ -112,15 +112,15 @@ _LAB_3f894:
 	cmpi.b	#6,d3
 	bls.w	_LAB_3f876
 _LAB_3f89a:
-	move.b	d5,_DAT_757b0(a4)
+	move.b	d5,_MenuSelection(a4)
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_7355a(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d2
-	move.b	_DAT_757b0(a4),d5
-	tst.b	_DAT_757c6(a4)
+	move.b	_MenuSelection(a4),d5
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	12(sp),sp
 	beq.w	_LAB_3f90c
 	moveq	#0,d0
@@ -273,7 +273,7 @@ _LAB_3fa2a	equ	_LAB_3fa28+2
 _LAB_3fa2c:
 	tst.b	d4
 	beq.w	_LAB_3f84e
-	move.b	_DAT_7743c(a4),_GameMode(a4)
+	move.b	_PrevGameMode(a4),_GameMode(a4)
 	movem.l	(sp)+,d2-d5/a2
 	unlk	a5
 	rts

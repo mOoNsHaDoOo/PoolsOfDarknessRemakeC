@@ -36,11 +36,11 @@
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_Combatants
-	xref	_DAT_76d46
-	xref	_DAT_76d48
+	xref	_TargetCursorX
+	xref	_TargetCursorY
 	xref	_DAT_76d4a
 	xref	_DAT_76d4b
-	xref	_DAT_76e68
+	xref	_AreaTargetGrid
 
 	section	text,code
 
@@ -57,10 +57,10 @@ _MoveAimCursorTo:
 	move.w	34(sp),d4
 	move.w	36(sp),d7
 	movea.l	_Combatants(a4),a0
-	move.w	_DAT_76d48(a4),d2
+	move.w	_TargetCursorY(a4),d2
 	sub.w	4(a0),d2
 	movea.l	_Combatants(a4),a0
-	move.w	_DAT_76d46(a4),d5
+	move.w	_TargetCursorX(a4),d5
 	sub.w	2(a0),d5
 	cmpa.w	#5,a2
 	bne.w	_LAB_1b4e4
@@ -79,15 +79,15 @@ _LAB_1b4ea:
 _LAB_1b4ee:
 	move.w	#6,-(sp)
 	move.w	#3,-(sp)
-	move.w	_DAT_76d48(a4),-(sp)
-	move.w	_DAT_76d46(a4),-(sp)
+	move.w	_TargetCursorY(a4),-(sp)
+	move.w	_TargetCursorX(a4),-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_71c32(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d46(a4)
+	add.w	d0,_TargetCursorX(a4)
 	move.b	_DAT_71c3b(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d48(a4)
+	add.w	d0,_TargetCursorY(a4)
 	addq.w	#8,sp
 	subq.w	#1,d6
 _LAB_1b51a:
@@ -100,15 +100,15 @@ _LAB_1b522:
 _LAB_1b526:
 	clr.w	-(sp)
 	move.w	#3,-(sp)
-	move.w	_DAT_76d48(a4),-(sp)
-	move.w	_DAT_76d46(a4),-(sp)
+	move.w	_TargetCursorY(a4),-(sp)
+	move.w	_TargetCursorX(a4),-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DirDX(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d46(a4)
+	add.w	d0,_TargetCursorX(a4)
 	move.b	_DirDY(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d48(a4)
+	add.w	d0,_TargetCursorY(a4)
 	addq.w	#8,sp
 	subq.w	#1,d6
 _LAB_1b550:
@@ -121,15 +121,15 @@ _LAB_1b558:
 _LAB_1b55c:
 	move.w	#2,-(sp)
 	move.w	#3,-(sp)
-	move.w	_DAT_76d48(a4),-(sp)
-	move.w	_DAT_76d46(a4),-(sp)
+	move.w	_TargetCursorY(a4),-(sp)
+	move.w	_TargetCursorX(a4),-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_71c2e(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d46(a4)
+	add.w	d0,_TargetCursorX(a4)
 	move.b	_DAT_71c37(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d48(a4)
+	add.w	d0,_TargetCursorY(a4)
 	addq.w	#8,sp
 	addq.w	#1,d6
 _LAB_1b588:
@@ -142,15 +142,15 @@ _LAB_1b590:
 _LAB_1b594:
 	move.w	#4,-(sp)
 	move.w	#3,-(sp)
-	move.w	_DAT_76d48(a4),-(sp)
-	move.w	_DAT_76d46(a4),-(sp)
+	move.w	_TargetCursorY(a4),-(sp)
+	move.w	_TargetCursorX(a4),-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	move.b	_DAT_71c30(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d46(a4)
+	add.w	d0,_TargetCursorX(a4)
 	move.b	_DAT_71c39(a4),d0
 	ext.w	d0
-	add.w	d0,_DAT_76d48(a4)
+	add.w	d0,_TargetCursorY(a4)
 	addq.w	#8,sp
 	addq.w	#1,d6
 _LAB_1b5c0:
@@ -234,21 +234,21 @@ _LAB_1b640:
 	jmp	_LAB_1b642(pc,d0.w)
 _LAB_1b642	equ	_LAB_1b640+2
 _LAB_1b644:
-	tst.w	_DAT_76d46(a4)
+	tst.w	_TargetCursorX(a4)
 	bge.w	_LAB_1b64e
-	clr.w	_DAT_76d46(a4)
+	clr.w	_TargetCursorX(a4)
 _LAB_1b64e:
-	tst.w	_DAT_76d48(a4)
+	tst.w	_TargetCursorY(a4)
 	bge.w	_LAB_1b658
-	clr.w	_DAT_76d48(a4)
+	clr.w	_TargetCursorY(a4)
 _LAB_1b658:
-	cmpi.w	#$31,_DAT_76d46(a4)
+	cmpi.w	#$31,_TargetCursorX(a4)
 	ble.w	_LAB_1b666
-	move.w	#$31,_DAT_76d46(a4)
+	move.w	#$31,_TargetCursorX(a4)
 _LAB_1b666:
-	cmpi.w	#$18,_DAT_76d48(a4)
+	cmpi.w	#$18,_TargetCursorY(a4)
 	ble.w	_LAB_1b674
-	move.w	#$18,_DAT_76d48(a4)
+	move.w	#$18,_TargetCursorY(a4)
 _LAB_1b674:
 	move.b	#1,_DAT_76d4a(a4)
 _LAB_1b67a:
@@ -375,7 +375,7 @@ _LAB_1bc16:
 	add.w	-8(a5),d0
 	move.b	d0,-35(a5)
 	move.w	#$ab2,-(sp)
-	move.l	_DAT_76e68(a4),-(sp)
+	move.l	_AreaTargetGrid(a4),-(sp)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	movea.l	_PartyList(a4),a2
 	addq.w	#6,sp
@@ -535,7 +535,7 @@ _LAB_1bddc:
 	ext.l	d0
 	add.l	d0,d0
 	adda.l	d0,a0
-	adda.l	_DAT_76e68(a4),a0
+	adda.l	_AreaTargetGrid(a4),a0
 	move.w	-26(a5),d0
 	add.w	d0,(a0)
 	addq.w	#1,d4
@@ -576,7 +576,7 @@ _LAB_1be5a:
 	ext.l	d1
 	add.l	d1,d1
 	add.l	d1,d0
-	movea.l	_DAT_76e68(a4),a0
+	movea.l	_AreaTargetGrid(a4),a0
 	move.w	0(a0,d0.l),-26(a5)
 	move.w	-26(a5),d0
 	cmp.w	-28(a5),d0

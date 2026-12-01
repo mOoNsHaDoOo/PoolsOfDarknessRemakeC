@@ -36,8 +36,8 @@
 	xref	_PartyList
 	xref	_DAT_75b81
 	xref	_CloudList
-	xref	_DAT_75b92
-	xref	_DAT_75cf3
+	xref	_CloudPool
+	xref	_EnemySideCount
 	xref	_CombatTilesetPic
 	xref	_ChooseSpellTargetsHook
 
@@ -58,7 +58,7 @@ _LAB_134a2:
 	beq.w	_LAB_134ca
 	movea.l	_CloudList(a4),a0
 	movea.l	4(a0),a3
-	pea	_DAT_75b92(a4)
+	pea	_CloudPool(a4)
 	move.w	#$22,-(sp)
 	move.l	_CloudList(a4),-(sp)
 	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
@@ -79,7 +79,7 @@ _LAB_134ce:
 	beq.w	_LAB_13502
 	tst.b	94(a2)
 	bne.w	_LAB_13502
-	cmpi.b	#1,_DAT_75cf3(a4)
+	cmpi.b	#1,_EnemySideCount(a4)
 	bls.w	_LAB_134fe
 	move.b	#3,94(a2)
 	bra.w	_LAB_13502

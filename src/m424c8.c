@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_76c53;
 extern volatile UBYTE EffectAddSuppressed;
 extern Player * volatile FirstSpellTarget;
 extern __far UBYTE LAB_424fc;
@@ -22,7 +22,7 @@ void SpellFlameStrike(void)
   WORD p5;
   UBYTE *p6;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   p6 = &LAB_424fc;
   p5 = 9;
   p4 = RollDamageDice(6,8);

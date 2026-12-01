@@ -8,17 +8,17 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_733f6;
 extern UBYTE * volatile DAT_733fa;
-extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
-extern volatile BYTE DAT_75e20;
 extern volatile UBYTE DAT_75e25;
-extern volatile UBYTE DAT_75e26;
-extern volatile UBYTE DAT_75e27;
-extern volatile BYTE DAT_75e28;
 extern __far BYTE LAB_13f5a[];
+extern volatile BYTE LoopCounter;
+extern volatile BYTE MagicOn;
+extern volatile UBYTE MenuSelection;
 extern Player * volatile PartyList;
+extern volatile UBYTE RedrawCombatPanel;
+extern volatile BYTE SpecialChoiceFlag;
 extern volatile UBYTE TurnOrder;
+extern volatile BYTE TurnOrderIndex;
+extern volatile UBYTE UndeadMonsterCount;
 
 /*
  * CombatantTurn   [$13a64, original module m137fa]
@@ -49,7 +49,7 @@ void CombatantTurn(Player *p1)
   }
   SetCombatantFrame(p1,2,1);
   RecalcStats(p1);
-  DAT_75e26 = 1;
+  RedrawCombatPanel = 1;
   ShowCombatantPanel(p1);
   TriggerEvent(0xf,(UBYTE *)&p1);
   if (p1->turn->spell == 0) {
@@ -91,9 +91,9 @@ void PlayerCombatTurn(Player *p1)
   else if (p1->turn->spell == 0) {
     (*(BYTE *)((UBYTE *)frame_ + 10)) = '\0';
     while ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
-      DAT_757b0 = 1;
+      MenuSelection = 1;
       BuildCombatMenu(p1,&(*(UBYTE *)((UBYTE *)frame_ + 11)));
-      if (DAT_757c6 == '\0') {
+      if (SpecialChoiceFlag == '\0') {
         if ((*(UBYTE *)((UBYTE *)frame_ + 11)) < 0xc) {
                     /* WARNING: Switch is manually overridden */
           switch((UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11)) + (UWORD)(*(UBYTE *)((UBYTE *)frame_ + 11))) {
@@ -104,7 +104,7 @@ void PlayerCombatTurn(Player *p1)
             AimCursor(p1,0xff,1,0,1,(LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)),((UBYTE *)((UBYTE *)frame_ + 0)));
             break;
           case 4:
-            DAT_757b0 = 2;
+            MenuSelection = 2;
             DropItemToVault((LONG)&(*(BYTE *)((UBYTE *)frame_ + 10)));
             ComputeAttacksThisRound(p1);
             if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
@@ -117,7 +117,7 @@ void PlayerCombatTurn(Player *p1)
           case 8:
             sVar2 = ClassLevel(p1,0);
             if ((((BYTE)sVar2 != '\0') || (sVar2 = ClassLevel(p1,3), 2 < (UBYTE)sVar2)) &&
-               (p1->turn->turned_undead < DAT_75e27)) {
+               (p1->turn->turned_undead < UndeadMonsterCount)) {
               TurnUndead(p1);
               (*(BYTE *)((UBYTE *)frame_ + 10)) = ResetCombatTurn(p1);
             }
@@ -135,15 +135,15 @@ void PlayerCombatTurn(Player *p1)
             break;
           case 0xe:
             p1->turn->initiative = 1;
-            DAT_757a2 = DAT_75e20;
-            lVar4 = *(LONG *)(&TurnOrder + (LONG)(DAT_75e20 + 1) * 4);
-            while ((lVar4 != 0 && (DAT_757a2 < 'H'))) {
-              *(LONG *)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = lVar4;
-              DAT_757a2++;
-              lVar4 = *(LONG *)(&TurnOrder + (LONG)(DAT_757a2 + 1) * 4);
+            LoopCounter = TurnOrderIndex;
+            lVar4 = *(LONG *)(&TurnOrder + (LONG)(TurnOrderIndex + 1) * 4);
+            while ((lVar4 != 0 && (LoopCounter < 'H'))) {
+              *(LONG *)(&TurnOrder + (LONG)(WORD)LoopCounter * 4) = lVar4;
+              LoopCounter++;
+              lVar4 = *(LONG *)(&TurnOrder + (LONG)(LoopCounter + 1) * 4);
             }
-            *(Player **)(&TurnOrder + (LONG)(WORD)DAT_757a2 * 4) = p1;
-            DAT_75e20 = DAT_75e20 + -1;
+            *(Player **)(&TurnOrder + (LONG)(WORD)LoopCounter * 4) = p1;
+            TurnOrderIndex = TurnOrderIndex + -1;
             (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
             break;
           case 0x10:
@@ -167,7 +167,7 @@ void PlayerCombatTurn(Player *p1)
       }
       else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 1) {
 L_13e66:
-        DAT_75e20 = DAT_75e20 + -1;
+        TurnOrderIndex = TurnOrderIndex + -1;
         p1->turn->initiative = 0x14;
         for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
           CombatQuick(pPVar5);
@@ -177,8 +177,8 @@ L_13e66:
         (*(BYTE *)((UBYTE *)frame_ + 10)) = 1;
       }
       else if ((*(UBYTE *)((UBYTE *)frame_ + 11)) == 0xd) {
-        DAT_75e28 = DAT_75e28 == '\0';
-        if ((UBYTE)DAT_75e28) {
+        MagicOn = MagicOn == '\0';
+        if ((UBYTE)MagicOn) {
           ShowStatus((LONG)DAT_733f6);
         }
         else {
@@ -212,7 +212,7 @@ L_13e66:
       }
       if ((*(BYTE *)((UBYTE *)frame_ + 10)) == '\0') {
         SetCombatantFrame(p1,2,1);
-        DAT_75e26 = 1;
+        RedrawCombatPanel = 1;
         ShowCombatantPanel(p1);
       }
     }

@@ -43,11 +43,11 @@
 	xref	_DAT_73512
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_757b0
-	xref	_DAT_757c6
+	xref	_MenuSelection
+	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
 	xref	_GameMode
-	xref	_DAT_76ae0
+	xref	_ItemPool
 	xref	_TreasureItems
 	xref	_DAT_779c8
 	xref	_DAT_77a5a
@@ -230,7 +230,7 @@ _LAB_31ace:
 	clr.b	_DAT_77a5a(a4)
 	lea	34(sp),sp
 _LAB_31b2c:
-	move.b	d7,_DAT_757b0(a4)
+	move.b	d7,_MenuSelection(a4)
 	move.l	a2,-10(a5)
 	pea	-10(a5)
 	pea	-4(a5)
@@ -247,8 +247,8 @@ _LAB_31b2c:
 	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d3
 	movea.l	-10(a5),a2
-	move.b	_DAT_757b0(a4),d7
-	tst.b	_DAT_757c6(a4)
+	move.b	_MenuSelection(a4),d7
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	36(sp),sp
 	beq.w	_LAB_31b84
 	cmpi.b	#$1b,d3
@@ -379,7 +379,7 @@ _LAB_31c6c:
 	tst.l	_TreasureItems(a4)
 	lea	20(sp),sp
 	bne.w	_LAB_31cec
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -387,7 +387,7 @@ _LAB_31c6c:
 	lea	10(sp),sp
 	bra.w	_LAB_31d12
 _LAB_31cec:
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	movea.l	_DAT_779c8(a4),a0
 	adda.l	#$2a,a0

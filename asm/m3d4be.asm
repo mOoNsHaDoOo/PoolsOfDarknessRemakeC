@@ -38,7 +38,7 @@
 	xref	_FormatTextPtr
 	xref	_ProgramArgCount
 	xref	_ProgramArgv
-	xref	_DAT_74f9e
+	xref	_TextScratchBuffer
 
 	section	text,code
 
@@ -99,7 +99,7 @@ _LAB_3d568:
 ; stack parameters: 4(sp) long, 8(sp) addr
 ;----------------------------------------------------------------------
 _FormatText:
-	lea	_DAT_74f9e(a4),a0
+	lea	_TextScratchBuffer(a4),a0
 	move.l	a0,_FormatTextPtr(a4)
 	clr.l	-(sp)
 	pea	_FormatTextPutChar
@@ -108,7 +108,7 @@ _FormatText:
 	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore
 	movea.l	_FormatTextPtr(a4),a0
 	clr.b	(a0)
-	lea	_DAT_74f9e(a4),a0
+	lea	_TextScratchBuffer(a4),a0
 	move.l	a0,d0
 	lea	16(sp),sp
 	rts

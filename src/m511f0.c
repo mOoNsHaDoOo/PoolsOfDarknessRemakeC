@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_752b2;
-extern volatile LONG DAT_752b6;
-extern volatile UBYTE DAT_752bc;
 extern volatile UBYTE DAT_752bd;
 extern __far BYTE LAB_5169e[];
 extern __far BYTE LAB_516ba[];
 extern volatile WORD ResourceGroupCount;
+extern volatile UBYTE ResourceGroupOrder;
 extern volatile UBYTE ResourceIndex;
+extern volatile LONG ResourceMemEnd;
+extern volatile LONG ResourceMinFree;
 extern volatile ULONG ResourceTable;
 
 /*
@@ -32,8 +32,8 @@ BYTE GrowLastGroup(LONG p1)
   else {
     (&ResourceTable)[ResourceGroupCount] = (&ResourceTable)[ResourceGroupCount] + p1;
     lVar1 = ResourceSize(-1);
-    if (lVar1 < DAT_752b2) {
-      DAT_752b2 = ResourceSize(-1);
+    if (lVar1 < ResourceMinFree) {
+      ResourceMinFree = ResourceSize(-1);
     }
     cVar2 = 1;
   }
@@ -57,7 +57,7 @@ void DropLastGroup(void)
     }
     iVar1++;
   } while (iVar1 < 0x30);
-  MoveMem(&DAT_752bd,&DAT_752bc,ResourceGroupCount);
+  MoveMem(&DAT_752bd,&ResourceGroupOrder,ResourceGroupCount);
   return;
 }
 
@@ -158,7 +158,7 @@ LONG ResourceSize(WORD p1)
   WORD p3;
   
   if (p1 < 0) {
-    lVar1 = DAT_752b6 - ResourceTable;
+    lVar1 = ResourceMemEnd - ResourceTable;
     if (p1 != -2) {
       for (p3 = 0; p3 < ResourceGroupCount; p3++) {
         sVar2 = FindByteIndex(&ResourceIndex,0x30,p3);

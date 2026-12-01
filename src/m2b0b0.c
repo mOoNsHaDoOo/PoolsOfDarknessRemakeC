@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_76ae0;
+extern volatile UWORD ItemPool;
 extern ItemType * volatile ItemTypes;
 
 /*
@@ -89,7 +89,7 @@ LONG MakeItem(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD p8,WO
 {
   UBYTE *local_8;
   
-  PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
+  PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&ItemPool);
   SetMem(local_8,0x46,0);
   local_8[0x2e] = (UBYTE)p1;
   local_8[0x30] = (UBYTE)p2;

@@ -7,9 +7,9 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75b81;
 extern volatile BYTE DAT_76acd;
-extern volatile BYTE DAT_7791c;
 extern volatile BYTE HitRollValue;
 extern __far UBYTE LAB_24be2;
+extern volatile BYTE MovementRate;
 extern volatile BYTE SaveRollValue;
 
 /*
@@ -40,7 +40,7 @@ void HasteEffect(Player *p1,UBYTE *p2,WORD p3)
       p1->age++;
       DAT_75b81 = 1;
     }
-    DAT_7791c = DAT_7791c * 2;
+    MovementRate = MovementRate * 2;
     DAT_76acd = DAT_76acd * 2;
   }
   return;

@@ -9,29 +9,29 @@ extern volatile WORD ClipBottom;
 extern volatile WORD ClipLeft;
 extern volatile WORD ClipRight;
 extern volatile WORD ClipTop;
+extern volatile UBYTE ColourRemapLoaded;
 extern volatile BYTE Colours32;
-extern volatile BYTE DAT_738d8;
-extern volatile UBYTE DAT_73a0c;
+extern volatile WORD CurrentPlane;
 extern UBYTE DAT_73a0d;
 extern UBYTE DAT_73d0d;
-extern UBYTE * volatile DAT_7559a;
-extern volatile WORD DAT_755ae;
-extern volatile BYTE DAT_755b0;
-extern volatile BYTE DAT_755b1;
-extern volatile BYTE DAT_755b2;
 extern volatile ULONG DAT_755e8;
-extern volatile ULONG DAT_755ec;
-extern UBYTE * volatile DAT_755f0;
-extern volatile ULONG DAT_77f06;
-extern volatile ULONG DAT_77f0e;
 extern volatile ULONG DAT_77f12;
 extern volatile ULONG DAT_77f16;
 extern volatile ULONG DAT_77f1a;
 extern volatile ULONG DAT_77f1e;
-extern volatile WORD DAT_77f3a;
-extern volatile LONG DAT_77f42;
+extern volatile BYTE DisplaySuspended;
+extern volatile LONG DrawAddress;
+extern volatile BYTE DrawBufferIndex;
+extern volatile BYTE DrawHiddenFlag;
+extern UBYTE * volatile DrawRastPort;
+extern volatile ULONG GameScreen;
 extern __far BYTE LAB_5341a[];
 extern volatile UWORD Palette;
+extern volatile ULONG ScreenPlanes;
+extern volatile WORD ScreenRowWords;
+extern volatile ULONG TimerBaseSeconds;
+extern UBYTE * volatile TimerRequest;
+extern volatile BYTE VisibleScreen;
 
 /*
  * ResumeDisplay   [$52f3e, original module m52f3e]
@@ -40,7 +40,7 @@ extern volatile UWORD Palette;
 void ResumeDisplay(void)
 
 {
-  if (DAT_738d8 != '\0') {
+  if (DisplaySuspended != '\0') {
     OpenDisplay();
   }
   ResetClipRect();
@@ -54,7 +54,7 @@ void ResumeDisplay(void)
 void SuspendDisplay(void)
 
 {
-  if (DAT_738d8 == '\0') {
+  if (DisplaySuspended == '\0') {
     CloseDisplay();
   }
   return;
@@ -80,9 +80,9 @@ void SwapScreens(void)
   LONG lVar1;
   LONG lVar2;
   
-  DAT_755b1 = 1 - DAT_755b1;
-  DAT_755b0 = 1 - DAT_755b0;
-  ScreenToFront((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
+  VisibleScreen = 1 - VisibleScreen;
+  DrawBufferIndex = 1 - DrawBufferIndex;
+  ScreenToFront((UBYTE *)(&GameScreen)[(WORD)VisibleScreen]);
   lVar1 = GetTicks();
   do {
     lVar2 = GetTicks();
@@ -97,8 +97,8 @@ void SwapScreens(void)
 void ShowFrontScreen(void)
 
 {
-  if (DAT_738d8 == '\0') {
-    ScreenToFront((UBYTE *)(&DAT_77f06)[(WORD)DAT_755b1]);
+  if (DisplaySuspended == '\0') {
+    ScreenToFront((UBYTE *)(&GameScreen)[(WORD)VisibleScreen]);
   }
   return;
 }
@@ -110,32 +110,32 @@ void ShowFrontScreen(void)
 void CopyHiddenScreen(void)
 
 {
-  if (DAT_755b2 == '\0') {
-    MoveMem((UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],
-            (UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    MoveMem((UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],
-            (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    MoveMem((UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],
-            (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],8000);
-    MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],
-            (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],8000);
+  if (DrawHiddenFlag == '\0') {
+    MoveMem((UBYTE *)(&ScreenPlanes)[(LONG)(1 - DrawBufferIndex) * 5],
+            (UBYTE *)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f12)[(LONG)(1 - DrawBufferIndex) * 5],
+            (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DrawBufferIndex * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f16)[(LONG)(1 - DrawBufferIndex) * 5],
+            (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DrawBufferIndex * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DrawBufferIndex) * 5],
+            (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DrawBufferIndex * 5],8000);
     if (Colours32 != '\0') {
-      MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],
-              (UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],8000);
+      MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DrawBufferIndex) * 5],
+              (UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5],8000);
     }
   }
   else {
-    MoveMem((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
-            (UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],8000);
-    MoveMem((UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
-            (UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],8000);
-    MoveMem((UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
-            (UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],8000);
-    MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],
-            (UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],8000);
+    MoveMem((UBYTE *)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5],
+            (UBYTE *)(&ScreenPlanes)[(LONG)(1 - DrawBufferIndex) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f12)[(LONG)(WORD)DrawBufferIndex * 5],
+            (UBYTE *)(&DAT_77f12)[(LONG)(1 - DrawBufferIndex) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f16)[(LONG)(WORD)DrawBufferIndex * 5],
+            (UBYTE *)(&DAT_77f16)[(LONG)(1 - DrawBufferIndex) * 5],8000);
+    MoveMem((UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DrawBufferIndex * 5],
+            (UBYTE *)(&DAT_77f1a)[(LONG)(1 - DrawBufferIndex) * 5],8000);
     if (Colours32 != '\0') {
-      MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5],
-              (UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],8000);
+      MoveMem((UBYTE *)(&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5],
+              (UBYTE *)(&DAT_77f1e)[(LONG)(1 - DrawBufferIndex) * 5],8000);
     }
   }
   return;
@@ -160,24 +160,24 @@ void MergeScreenPlanes(void)
 {
   WORD iVar1;
   
-  if (DAT_755b2 == '\0') {
-    iVar1 = (WORD)DAT_755b0;
+  if (DrawHiddenFlag == '\0') {
+    iVar1 = (WORD)DrawBufferIndex;
   }
   else {
-    iVar1 = 1 - DAT_755b0;
+    iVar1 = 1 - DrawBufferIndex;
   }
   if (Colours32 == '\0') {
-    MergePlanes4((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
+    MergePlanes4((UBYTE *)(&ScreenPlanes)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
                  (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
-                 (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
+                 (UBYTE *)(&ScreenPlanes)[(LONG)(1 - iVar1) * 5],
                  (&DAT_77f12)[(LONG)(1 - iVar1) * 5],(&DAT_77f16)[(LONG)(1 - iVar1) * 5],
                  (&DAT_77f1a)[(LONG)(1 - iVar1) * 5]);
   }
   else {
-    MergePlanes5((UBYTE *)(&DAT_77f0e)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
+    MergePlanes5((UBYTE *)(&ScreenPlanes)[(LONG)iVar1 * 5],(&DAT_77f12)[(LONG)iVar1 * 5],
                  (&DAT_77f16)[(LONG)iVar1 * 5],(&DAT_77f1a)[(LONG)iVar1 * 5],
                  (UBYTE *)(&DAT_77f1e)[(LONG)iVar1 * 5],
-                 (UBYTE *)(&DAT_77f0e)[(LONG)(1 - iVar1) * 5],
+                 (UBYTE *)(&ScreenPlanes)[(LONG)(1 - iVar1) * 5],
                  (&DAT_77f12)[(LONG)(1 - iVar1) * 5],(&DAT_77f16)[(LONG)(1 - iVar1) * 5],
                  (&DAT_77f1a)[(LONG)(1 - iVar1) * 5],
                  (UBYTE *)(&DAT_77f1e)[(LONG)(1 - iVar1) * 5]);
@@ -192,9 +192,9 @@ void MergeScreenPlanes(void)
 void SelectDrawBuffer(WORD p1)
 
 {
-  if (((BYTE)p1 != '\0') != (UBYTE)DAT_755b2) {
-    DAT_755b0 = 1 - DAT_755b0;
-    DAT_755b2 = (BYTE)p1 != '\0';
+  if (((BYTE)p1 != '\0') != (UBYTE)DrawHiddenFlag) {
+    DrawBufferIndex = 1 - DrawBufferIndex;
+    DrawHiddenFlag = (BYTE)p1 != '\0';
   }
   return;
 }
@@ -206,7 +206,7 @@ void SelectDrawBuffer(WORD p1)
 BYTE DrawingHidden(void)
 
 {
-  return DAT_755b2;
+  return DrawHiddenFlag;
 }
 
 /*
@@ -223,7 +223,7 @@ LONG ReadPaletteFile(WORD p1)
   if (sVar2 == 0x300) {
     sVar2 = FileRead(p1,(LONG)&DAT_73d0d,0x100);
     if (sVar2 == 0x100) {
-      DAT_73a0c = 1;
+      ColourRemapLoaded = 1;
     }
     lVar1 = 1;
   }
@@ -243,7 +243,7 @@ void LoadPaletteFile(WORD p1,LONG p2)
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   strcpy((LONG)auStack_53,p2);
-  DAT_73a0c = 0;
+  ColourRemapLoaded = 0;
   SetFileExtension(auStack_53,(LONG)LAB_5341a /* "FON" */,1);
   LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,ReadPaletteFile);
   return;
@@ -310,7 +310,7 @@ void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
     p4 = ClipRight;
   }
   if ((p1 < p3) && (p2 < p4)) {
-    lVar1 = (&DAT_77f06)[(WORD)DAT_755b0];
+    lVar1 = (&GameScreen)[(WORD)DrawBufferIndex];
     p1_00 = (UBYTE *)(lVar1 + 0x54);
     if ((sVar2 & 0x100U) == 0) {
       SetAPen(p1_00,(LONG)(WORD)(sVar2 & 0x1f));
@@ -332,14 +332,14 @@ void FillRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void SetPen(WORD p1)
 
 {
-  DAT_7559a = (UBYTE *)((&DAT_77f06)[(WORD)DAT_755b0] + 0x54);
+  DrawRastPort = (UBYTE *)((&GameScreen)[(WORD)DrawBufferIndex] + 0x54);
   if ((p1 & 0x100U) == 0) {
-    SetAPen(DAT_7559a,(LONG)(WORD)(p1 & 0x1f));
-    SetDrMd(DAT_7559a,0);
+    SetAPen(DrawRastPort,(LONG)(WORD)(p1 & 0x1f));
+    SetDrMd(DrawRastPort,0);
   }
   else {
-    SetDrMd(DAT_7559a,2);
-    DAT_7559a[0x18] = (UBYTE)p1 & 0x1f;
+    SetDrMd(DrawRastPort,2);
+    DrawRastPort[0x18] = (UBYTE)p1 & 0x1f;
   }
   return;
 }
@@ -350,7 +350,7 @@ void SetPen(WORD p1)
 void DrawRect(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  RectFill(DAT_7559a,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
+  RectFill(DrawRastPort,(LONG)p2,(LONG)p1,(LONG)p4 + -1,(LONG)p3 + -1);
   return;
 }
 
@@ -366,27 +366,27 @@ void ScrollScreenRows(WORD p1,WORD p2,WORD p3,WORD p4)
   
   if (p3 < 1) {
     iVar1 = p3 + p2;
-    ScrollPlanes((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
-                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
-                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
-                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p2 * 0x28,
+    ScrollPlanes((UBYTE *)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5],
+                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DrawBufferIndex * 5],
+                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DrawBufferIndex * 5],
+                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DrawBufferIndex * 5],iVar1 * 0x28,p2 * 0x28,
                  (p1 - iVar1) + 1,-0x28);
     if (Colours32 != '\0') {
-      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
-              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)((p1 - p3) * 0x28))
+      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)(p1 * 0x28)),
+              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)((p1 - p3) * 0x28))
               ,(p1 - iVar1) * 0x28 + 0x28);
     }
   }
   else {
     iVar1 = p3 + p1;
-    ScrollPlanes((UBYTE *)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5],
-                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DAT_755b0 * 5],
-                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DAT_755b0 * 5],
-                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DAT_755b0 * 5],iVar1 * 0x28,p1 * 0x28,
+    ScrollPlanes((UBYTE *)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5],
+                 (UBYTE *)(&DAT_77f12)[(LONG)(WORD)DrawBufferIndex * 5],
+                 (UBYTE *)(&DAT_77f16)[(LONG)(WORD)DrawBufferIndex * 5],
+                 (UBYTE *)(&DAT_77f1a)[(LONG)(WORD)DrawBufferIndex * 5],iVar1 * 0x28,p1 * 0x28,
                  (p2 - iVar1) + 1,0x28);
     if (Colours32 != '\0') {
-      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(iVar1 * 0x28)),
-              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DAT_755b0 * 5] + (LONG)(p1 * 0x28)),
+      MoveMem((UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)(iVar1 * 0x28)),
+              (UBYTE *)((&DAT_77f1e)[(LONG)(WORD)DrawBufferIndex * 5] + (LONG)(p1 * 0x28)),
               (p2 - iVar1) * 0x28 + 0x28);
     }
   }
@@ -431,7 +431,7 @@ void ScrollArea(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
       ScrollScreenRows(p1,p3,p5,p4_00);
     }
     else {
-      lVar1 = (&DAT_77f06)[(WORD)DAT_755b0];
+      lVar1 = (&GameScreen)[(WORD)DrawBufferIndex];
       SetBPen((UBYTE *)(lVar1 + 0x54),(LONG)(WORD)(p4_00 & 0x1f));
       ScrollRaster((UBYTE *)(lVar1 + 0x54),(LONG)p6,(LONG)p5,(LONG)p2,(LONG)p1,(LONG)p4 + -1,
                    (LONG)p3 + -1);
@@ -457,34 +457,34 @@ void BlitScreenBox(WORD p1,WORD p2,WORD p3,WORD p4)
     SetDrawPos(p1,p2);
     if (((p3_00 & 1) == 0) && ((p2 & 8U) == 0)) {
       SelectPlane(0);
-      BlitCopy((&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      BlitCopy((&ScreenPlanes)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,0x28 - p3_00);
       SelectPlane(1);
-      BlitCopy((&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      BlitCopy((&DAT_77f12)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,0x28 - p3_00);
       SelectPlane(2);
-      BlitCopy((&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      BlitCopy((&DAT_77f16)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,0x28 - p3_00);
       SelectPlane(3);
-      BlitCopy((&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+      BlitCopy((&DAT_77f1a)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,0x28 - p3_00);
       if (Colours32 != '\0') {
         SelectPlane(4);
-        BlitCopy((&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,0x28 - p3_00);
+        BlitCopy((&DAT_77f1e)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,0x28 - p3_00);
       }
     }
     else {
       SelectPlane(0);
-      PutScreenBlock((UBYTE *)(&DAT_77f0e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+      PutScreenBlock((UBYTE *)(&ScreenPlanes)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,
                      0x28 - p3_00);
       SelectPlane(1);
-      PutScreenBlock((UBYTE *)(&DAT_77f12)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+      PutScreenBlock((UBYTE *)(&DAT_77f12)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,
                      0x28 - p3_00);
       SelectPlane(2);
-      PutScreenBlock((UBYTE *)(&DAT_77f16)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+      PutScreenBlock((UBYTE *)(&DAT_77f16)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,
                      0x28 - p3_00);
       SelectPlane(3);
-      PutScreenBlock((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+      PutScreenBlock((UBYTE *)(&DAT_77f1a)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,
                      0x28 - p3_00);
       if (Colours32 != '\0') {
         SelectPlane(4);
-        PutScreenBlock((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DAT_755b0) * 5],p2_00,p3_00,
+        PutScreenBlock((UBYTE *)(&DAT_77f1e)[(LONG)(1 - DrawBufferIndex) * 5],p2_00,p3_00,
                        0x28 - p3_00);
       }
     }
@@ -630,10 +630,10 @@ void SelectPlane(WORD p1)
 {
   LONG lVar1;
   
-  lVar1 = (LONG)DAT_755ae;
-  DAT_755ae = p1;
-  DAT_77f42 = (&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)p1] +
-                 (DAT_77f42 - (&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + lVar1]);
+  lVar1 = (LONG)CurrentPlane;
+  CurrentPlane = p1;
+  DrawAddress = (&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + (LONG)p1] +
+                 (DrawAddress - (&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + lVar1]);
   return;
 }
 
@@ -644,7 +644,7 @@ void SelectPlane(WORD p1)
 void SetDrawPos(WORD p1,WORD p2)
 
 {
-  DAT_77f42 = (&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae] +
+  DrawAddress = (&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + (LONG)CurrentPlane] +
                  (LONG)(p2 >> 3) + (LONG)(p1 * 0x28);
   return;
 }
@@ -670,7 +670,7 @@ void GetScreenBlock(LONG p1,WORD p2,WORD p3)
       puVar3++;
       iVar2 = iVar2 + -1;
     }
-    puVar1 += DAT_77f3a;
+    puVar1 += ScreenRowWords;
     p2 = p2 + -1;
   }
   return;
@@ -685,16 +685,16 @@ void OpenTimer(void)
 {
   LONG lVar1;
   
-  DAT_755f0 = (UBYTE *)AllocMem(0x28,0x10003);
-  DAT_755f0[8] = 5;
-  DAT_755f0[9] = 0;
+  TimerRequest = (UBYTE *)AllocMem(0x28,0x10003);
+  TimerRequest[8] = 5;
+  TimerRequest[9] = 0;
   lVar1 = CreatePort((UBYTE *)0x0,0,0);
-  *(LONG *)(DAT_755f0 + 0xe) = lVar1;
-  OpenDevice("timer.device",0,(LONG)DAT_755f0,0);
-  *(UWORD *)(DAT_755f0 + 0x1c) = 10;
-  DoIO(DAT_755f0);
-  DAT_755ec = *(ULONG *)(DAT_755f0 + 0x20);
-  DAT_755e8 = *(ULONG *)(DAT_755f0 + 0x24);
+  *(LONG *)(TimerRequest + 0xe) = lVar1;
+  OpenDevice("timer.device",0,(LONG)TimerRequest,0);
+  *(UWORD *)(TimerRequest + 0x1c) = 10;
+  DoIO(TimerRequest);
+  TimerBaseSeconds = *(ULONG *)(TimerRequest + 0x20);
+  DAT_755e8 = *(ULONG *)(TimerRequest + 0x24);
   StartMusicTask();
   return;
 }

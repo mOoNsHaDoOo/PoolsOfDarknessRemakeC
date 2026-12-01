@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE CharacterSource;
 extern volatile LONG DAT_734aa;
 extern UBYTE * volatile DAT_73532;
-extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_75b42;
-extern volatile UBYTE DAT_77934;
-extern volatile BYTE DAT_779e0;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_37346[];
 extern __far BYTE LAB_3735b[];
 extern __far BYTE LAB_37367[];
+extern volatile BYTE SpecialChoiceFlag;
+extern volatile BYTE VaultSlot;
 
 /*
  * ChooseSaveSlot   [$37260, original module m370b8_1]
@@ -31,9 +31,9 @@ void ChooseSaveSlot(void)
   do {
     MenuInitEntries(7);
     bVar2 = ChooseMenu(DAT_734aa,DAT_73532,0,
-                       (WORD)(GameMode == 2));
+                       (WORD)(GameMode == GM_CAMP));
     if (bVar2 < 10) break;
-  } while ((DAT_757c6 == '\0') || (bVar2 != 0x1b));
+  } while ((SpecialChoiceFlag == '\0') || (bVar2 != 0x1b));
   if (bVar2 < 10) {
     cVar1 = bVar2 + 0x41;
     cVar3 = RequestSaveDisk();
@@ -42,15 +42,15 @@ void ChooseSaveSlot(void)
       PrintAt(0,0x18,10,0,(LONG)LAB_37346 /* "Saving...Please Wait" */);
       FormatTo((LONG)auStack_2d,(LONG)LAB_3735b /* "%s%c" */,3,0x7360,(WORD)cVar1);
       SetFileExtension(auStack_2d,(LONG)LAB_37367 /* "pty" */,1);
-      DAT_77934 = 1;
+      CharacterSource = 1;
       cVar3 = RetryFileAccess(auStack_2d,WriteSaveGame);
       if (cVar3 == '\0') {
         ClearStatusLine();
       }
       else {
-        if (DAT_779e0 != cVar1) {
+        if (VaultSlot != cVar1) {
           LoadVaultFile();
-          DAT_779e0 = cVar1;
+          VaultSlot = cVar1;
           SaveVaultFile();
         }
         DAT_75b42 = 1;

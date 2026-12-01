@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE Bodies;
+extern volatile UBYTE BodyCount;
 extern volatile UBYTE CastingSpell;
 extern volatile LONG Combatants;
-extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
-extern volatile UBYTE DAT_768fe;
 extern volatile BYTE DAT_76c50;
-extern volatile BYTE DAT_76c51;
 extern Player * volatile FirstSpellTarget;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_436f2[];
+extern volatile BYTE TargetY;
 
 /*
  * SpellStoneToFlesh   [$4358a, original module m4358a]
@@ -38,30 +38,30 @@ void SpellStoneToFlesh(void)
     p1->active = 1;
     p1->hp = 1;
     PlayerMessage(p1,"is no longer a statue",10,0);
-    if (GameMode == 5) {
+    if (GameMode == GM_COMBAT) {
       uVar4 = 1;
-      while (*(Player **)(&DAT_768f6 + (LONG)(WORD)uVar4 * 10) != p1) {
+      while (*(Player **)(&Bodies + (LONG)(WORD)uVar4 * 10) != p1) {
         uVar4 = (UWORD)(UBYTE)((BYTE)uVar4 + 1);
       }
       *(UBYTE *)(Combatants + 9 +
                (LONG)*(WORD *)(&DAT_768fa + (LONG)(WORD)uVar4 * 10) +
                (LONG)*(WORD *)(&DAT_768fc + (LONG)(WORD)uVar4 * 10) * 0x32) =
-           (&DAT_768fe)[(LONG)(WORD)uVar4 * 10];
-      for (; (WORD)uVar4 <= (WORD)(DAT_768fe - 1); uVar4 = (UWORD)(UBYTE)((BYTE)uVar4 + 1)) {
+           (&BodyCount)[(LONG)(WORD)uVar4 * 10];
+      for (; (WORD)uVar4 <= (WORD)(BodyCount - 1); uVar4 = (UWORD)(UBYTE)((BYTE)uVar4 + 1)) {
         lVar1 = (LONG)(WORD)uVar4 * 10;
         lVar2 = (LONG)(WORD)(uVar4 + 1) * 10;
-        *(ULONG *)(&DAT_768f6 + lVar1) = *(ULONG *)(&DAT_768f6 + lVar2);
+        *(ULONG *)(&Bodies + lVar1) = *(ULONG *)(&Bodies + lVar2);
         *(ULONG *)(&DAT_768fa + lVar1) = *(ULONG *)(&DAT_768fa + lVar2);
-        *(UWORD *)(&DAT_768fe + lVar1) = *(UWORD *)(&DAT_768fe + lVar2);
+        *(UWORD *)(&BodyCount + lVar1) = *(UWORD *)(&BodyCount + lVar2);
       }
-      DAT_768fe--;
+      BodyCount--;
       p4 = 1;
       cVar3 = CombatantY(p1);
       p3 = (WORD)cVar3;
       cVar3 = CombatantX(p1);
       cVar3 = PlaceCombatant(p1,(WORD)cVar3,p3,p4);
       if (cVar3 != '\0') {
-        CenterView((WORD)DAT_76c50,(WORD)DAT_76c51,0,8);
+        CenterView((WORD)DAT_76c50,(WORD)TargetY,0,8);
       }
     }
   }

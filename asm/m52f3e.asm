@@ -49,7 +49,7 @@
 	xref	_PutMaskedBlock
 	xref	_OpenTimer
 	xref	_Colours32
-	xref	_DAT_73a0c
+	xref	_ColourRemapLoaded
 	xref	_DAT_73a0d
 	xref	_DAT_73e10
 	xref	_DAT_7559e
@@ -60,10 +60,10 @@
 	xref	_DAT_755a8
 	xref	_DAT_755aa
 	xref	_DAT_755ac
-	xref	_DAT_755b0
-	xref	_DAT_77f0e
-	xref	_DAT_77f3a
-	xref	_DAT_77f42
+	xref	_DrawBufferIndex
+	xref	_ScreenPlanes
+	xref	_ScreenRowWords
+	xref	_DrawAddress
 
 	section	text,code
 
@@ -122,7 +122,7 @@ _LAB_5349c:
 _LAB_534a4:
 	cmpi.b	#$20,d7
 	bge.w	_LAB_534ba
-	tst.b	_DAT_73a0c(a4)
+	tst.b	_ColourRemapLoaded(a4)
 	beq.w	_LAB_534b6
 	addi.b	#$60,d7
 	bra.w	_LAB_534b8
@@ -152,10 +152,10 @@ _LAB_534be:
 	tst.b	_Colours32(a4)
 	addq.w	#4,sp
 	beq.w	_LAB_5351e
-	move.b	_DAT_755b0(a4),d0
+	move.b	_DrawBufferIndex(a4),d0
 	ext.w	d0
 	muls.w	#$14,d0
-	lea	_DAT_77f0e(a4),a0
+	lea	_ScreenPlanes(a4),a0
 	movea.w	d2,a1
 	movea.l	a1,a3
 	adda.l	16(a0,d0.l),a3
@@ -168,31 +168,31 @@ _LAB_53518:
 	subq.w	#1,-2(a5)
 	bge.w	_LAB_53512
 _LAB_5351e:
-	move.b	_DAT_755b0(a4),d0
+	move.b	_DrawBufferIndex(a4),d0
 	ext.w	d0
 	muls.w	#$14,d0
-	lea	_DAT_77f0e(a4),a0
+	lea	_ScreenPlanes(a4),a0
 	movea.w	d2,a1
 	movea.l	a1,a3
 	adda.l	0(a0,d0.l),a3
-	move.b	_DAT_755b0(a4),d0
+	move.b	_DrawBufferIndex(a4),d0
 	ext.w	d0
 	muls.w	#$14,d0
-	lea	_DAT_77f0e(a4),a0
+	lea	_ScreenPlanes(a4),a0
 	movea.w	d2,a1
 	move.l	a1,d3
 	add.l	4(a0,d0.l),d3
-	move.b	_DAT_755b0(a4),d0
+	move.b	_DrawBufferIndex(a4),d0
 	ext.w	d0
 	muls.w	#$14,d0
-	lea	_DAT_77f0e(a4),a0
+	lea	_ScreenPlanes(a4),a0
 	movea.w	d2,a1
 	move.l	a1,d4
 	add.l	8(a0,d0.l),d4
-	move.b	_DAT_755b0(a4),d0
+	move.b	_DrawBufferIndex(a4),d0
 	ext.w	d0
 	muls.w	#$14,d0
-	lea	_DAT_77f0e(a4),a0
+	lea	_ScreenPlanes(a4),a0
 	movea.w	d2,a1
 	move.l	a1,d5
 	add.l	12(a0,d0.l),d5
@@ -382,7 +382,7 @@ _LAB_541ce:
 _LAB_541d0:
 	bra.w	_LAB_54186
 _LAB_541d2:
-	movea.l	_DAT_77f42(a4),a3
+	movea.l	_DrawAddress(a4),a3
 _LAB_541d6:
 	subq.w	#1,38(sp)
 	blt.w	_LAB_54394
@@ -616,8 +616,8 @@ _LAB_5437c:
 _LAB_54380:
 	bra.w	_LAB_5433e
 _LAB_54382:
-	movea.w	_DAT_77f3a(a4),a0
-	movea.w	_DAT_77f3a(a4),a1
+	movea.w	_ScreenRowWords(a4),a0
+	movea.w	_ScreenRowWords(a4),a1
 	adda.l	a1,a0
 	movea.l	a0,a3
 	adda.l	d7,a3

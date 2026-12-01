@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7200c;
-extern volatile UBYTE DAT_76c53;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_437fc[];
 extern volatile UBYTE SpellTargetCount;
@@ -25,7 +25,7 @@ void SpellMassInvisibility(void)
   LONG p6;
   ULONG uVar2;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   uVar2 = 1;
   do {
     if (SpellTargetCount < (UBYTE)uVar2) {
@@ -34,7 +34,7 @@ void SpellMassInvisibility(void)
       return;
     }
     if (*(UBYTE *)(*(LONG *)(&SpellTargets + uVar2 * 4) + 0x5f) == CurrentPlayer->combat_side) {
-      if (GameMode == 5) {
+      if (GameMode == GM_COMBAT) {
         cVar1 = CombatantsNear(*(Player **)(&SpellTargets + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_437b8;
       }

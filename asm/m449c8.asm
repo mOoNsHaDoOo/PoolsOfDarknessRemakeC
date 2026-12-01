@@ -18,11 +18,11 @@
 	xref	_ALV_7076e
 	xref	_FirstSpellTarget
 	xref	_ChooseSpellTargetsHook
-	xref	_DAT_75e21
+	xref	_CombatRound
 	xref	_DAT_75e29
 	xref	_DamageType
 	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_TargetY
 
 	section	text,code
 
@@ -35,7 +35,7 @@ _BreathLightning:
 	movem.l	d2-d4/a2-a3,-(sp)
 	movea.l	24(sp),a2
 	movea.l	28(sp),a3
-	tst.b	_DAT_75e21(a4)
+	tst.b	_CombatRound(a4)
 	beq.w	_LAB_449e2
 	cmpi.b	#3,4(a3)
 	bls.w	_LAB_449e8
@@ -83,7 +83,7 @@ _LAB_449e8:
 	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
 	move.w	#$32,-(sp)
 	move.w	#4,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0

@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CombatIconPic;
 extern Player * volatile CurrentPlayer;
 extern UBYTE DAT_74a26;
 extern UBYTE DAT_74a30;
 extern UBYTE DAT_74a3c;
-extern volatile BYTE DAT_75b8a;
-extern volatile UBYTE DAT_75cf2;
-extern volatile UWORD DAT_76ae0;
-extern volatile UBYTE DAT_7791c;
-extern UBYTE * volatile DAT_77942;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern volatile UBYTE HelplessEffects;
+extern volatile UWORD ItemPool;
 extern __far BYTE LAB_29718[];
 extern __far BYTE LAB_29bca[];
 extern __far BYTE LAB_2a830[];
 extern __far BYTE LAB_2a840[];
+extern volatile UBYTE MovementRate;
+extern volatile BYTE RestInProgress;
+extern volatile UBYTE SideCounts;
 
 /*
  * IsHelpless   [$292ca, original module m292ca]
@@ -74,17 +74,17 @@ BYTE ComputeMovement(Player *p1)
   if (cVar1 != '\0') {
     p1->movement = p1->movement * 2;
   }
-  DAT_7791c = p1->movement;
+  MovementRate = p1->movement;
   if (p1->combat_side == 0) {
-    if ((WORD)((WORD)GameVars->party_movement_bonus + (UWORD)DAT_7791c) < 1) {
-      DAT_7791c = 1;
+    if ((WORD)((WORD)GameVars->party_movement_bonus + (UWORD)MovementRate) < 1) {
+      MovementRate = 1;
     }
     else {
-      DAT_7791c = GameVars->party_movement_bonus + DAT_7791c;
+      MovementRate = GameVars->party_movement_bonus + MovementRate;
     }
   }
-  DAT_7791c = DAT_7791c * 2;
-  return DAT_7791c;
+  MovementRate = MovementRate * 2;
+  return MovementRate;
 }
 
 /*
@@ -346,7 +346,7 @@ void GiveItemCopy(Player *p1,Player *p2)
   Item *pIVar1;
   Player *local_8;
   
-  PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&DAT_76ae0);
+  PoolAlloc((UBYTE *)&local_8,0x46,(UBYTE *)&ItemPool);
   CopyBytes(p2,local_8,0x46);
   *(Item **)((LONG)local_8->readied + 0x1e) = (Item *)0x0;
   pIVar1 = p1->items;
@@ -384,13 +384,13 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 {
   WORD p2_00;
   
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     ClearTextArea(0x17,p3 & 0xff,0x26,0x15);
     PrintPlayerName(p1,0x17,p3 & 0xff,0);
     PrintTextBox(0x17,(p3 & 0xffU) + 1,0x26,0x15,10,0,1,p2);
   }
   else {
-    if (DAT_75b8a == '\0') {
+    if (RestInProgress == '\0') {
       p2_00 = 0x11;
     }
     else {
@@ -414,7 +414,7 @@ void PlayerMessage(Player *p1,UBYTE *p2,WORD p3,WORD p4)
 void ClearMessageArea(void)
 
 {
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     ClearTextArea(0x17,10,0x26,0x15);
   }
   else {
@@ -430,9 +430,9 @@ void ClearMessageArea(void)
 void CopyMissileFrame(WORD p1,WORD p2,WORD p3,WORD p4)
 
 {
-  CopyGlibEntry(DAT_77942,(p1 & 0xffU) + (p2 & 0xffU) * 0x25,0,DAT_77942,(p3 & 0xffU) + 0x95);
+  CopyGlibEntry(CombatIconPic,(p1 & 0xffU) + (p2 & 0xffU) * 0x25,0,CombatIconPic,(p3 & 0xffU) + 0x95);
   if ((BYTE)p4 != '\0') {
-    MirrorPictureFrame(DAT_77942,(p3 & 0xffU) + 0x95);
+    MirrorPictureFrame(CombatIconPic,(p3 & 0xffU) + 0x95);
   }
   return;
 }
@@ -530,7 +530,7 @@ void UpdateDyingStatus(Player *p1,WORD p2)
     }
     else {
       p1->status = 5;
-      if (GameMode == 5) {
+      if (GameMode == GM_COMBAT) {
         p1->turn->rounds_below_zero = (UBYTE)uVar2;
       }
     }
@@ -544,8 +544,8 @@ void UpdateDyingStatus(Player *p1,WORD p2)
   else {
     p1->active = 0;
     p1->hp = 0;
-    if (GameMode == 5) {
-      (&DAT_75cf2)[(WORD)(BYTE)p1->combat_side] = (&DAT_75cf2)[(WORD)(BYTE)p1->combat_side] + -1
+    if (GameMode == GM_COMBAT) {
+      (&SideCounts)[(WORD)(BYTE)p1->combat_side] = (&SideCounts)[(WORD)(BYTE)p1->combat_side] + -1
       ;
       p1->turn->initiative = 0;
     }
@@ -569,7 +569,7 @@ void ReportHealing(Player *p1)
     strcpy((LONG)auStack_2d,(LONG)LAB_2a840 /* "is partially healed" */);
   }
   PlayerMessage(p1,auStack_2d,10,1);
-  if (GameMode != 5) {
+  if (GameMode != GM_COMBAT) {
     PrintPartyRow(p1,(WORD)(p1 == CurrentPlayer));
   }
   return;

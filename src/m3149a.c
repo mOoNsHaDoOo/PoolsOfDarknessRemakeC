@@ -7,16 +7,16 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_7350e;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_76ad4;
-extern volatile BYTE DAT_7759f;
 extern Player * volatile DAT_77a6e;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_316e4[];
 extern __far BYTE LAB_3187c[];
 extern volatile UBYTE MenuEntries;
+extern volatile UBYTE MenuSelection;
 extern Player * volatile SheetPlayer;
+extern volatile BYTE SpecialChoiceFlag;
+extern volatile BYTE TextColumn;
+extern volatile UBYTE TextRow;
 
 /*
  * CharacterViewMenu   [$3149e, original module m3149a]
@@ -60,7 +60,7 @@ void CharacterViewMenu(UBYTE *p1)
       MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if ((((SheetPlayer->control < 0x80) || (SheetPlayer->active == 0)) || (SheetPlayer->status == 1)
-        ) && ((bVar1 && (GameMode != 5)))) {
+        ) && ((bVar1 && (GameMode != GM_COMBAT)))) {
       MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     if (bVar1) {
@@ -80,10 +80,10 @@ void CharacterViewMenu(UBYTE *p1)
       MenuAddEntry(6,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     MenuAddEntry(7,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
-    DAT_757b0 = uVar5;
+    MenuSelection = uVar5;
     bVar3 = ChooseMenu((LONG)LAB_316e4,DAT_7350e,0,0);
-    uVar5 = DAT_757b0;
-    if ((DAT_757c6 != '\0') && (bVar3 == 0x1b)) {
+    uVar5 = MenuSelection;
+    if ((SpecialChoiceFlag != '\0') && (bVar3 == 0x1b)) {
       bVar3 = 7;
     }
     (*(UWORD *)((UBYTE *)frame_ + 4)) = 0xffff;
@@ -114,7 +114,7 @@ void CharacterViewMenu(UBYTE *p1)
       ShowCharacterSheet();
     }
   }
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     SelectCombatTileset();
   }
   RedrawScreen();
@@ -148,8 +148,8 @@ BYTE AskLoseScrollSpells(Player *p1)
               (((ULONG)p1->turn & 0x80000000) != 0)) || (((ULONG)p1->turn & 0x800000) != 0)) {
             PrintPlayerName(CurrentPlayer,1,0x15,0);
             sVar1 = StrLength((LONG)CurrentPlayer->name);
-            DAT_7759f = (BYTE)sVar1 + 2;
-            DAT_76ad4 = 0x15;
+            TextColumn = (BYTE)sVar1 + 2;
+            TextRow = 0x15;
             PrintTextBox(1,0x15,0x26,0x16,4,0,0," was going to scribe from that bundle");
             AskYesNo("is it Okay to lose it? ");
             ClearTextArea(1,0x15,0x26,0x16);
@@ -165,8 +165,8 @@ BYTE AskLoseScrollSpells(Player *p1)
     else {
       PrintPlayerName(CurrentPlayer,1,0x15,0);
       sVar1 = StrLength((LONG)CurrentPlayer->name);
-      DAT_7759f = (BYTE)sVar1 + 2;
-      DAT_76ad4 = 0x15;
+      TextColumn = (BYTE)sVar1 + 2;
+      TextRow = 0x15;
       PrintTextBox(1,0x15,0x26,0x16,4,0,0," was going to scribe from that scroll");
       cVar2 = AskYesNo("is it Okay to lose it? ");
       bVar4 = cVar2 != '\0';

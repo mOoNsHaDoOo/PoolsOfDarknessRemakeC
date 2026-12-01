@@ -66,18 +66,18 @@
 	xref	_DAT_74734
 	xref	_DAT_74748
 	xref	_DAT_7475c
-	xref	_DAT_7479c
-	xref	_DAT_7479e
+	xref	_MusicScoreCount
+	xref	_MusicTargetVolume
 	xref	_DAT_7479f
 	xref	_DAT_747a0
-	xref	_DAT_747a1
+	xref	_MusicVolumeChanged
 	xref	_DAT_747a2
 	xref	_DAT_747aa
 	xref	_DAT_747ae
 	xref	_DAT_747b2
 	xref	_DAT_747b6
 	xref	_DAT_747ba
-	xref	_DAT_747be
+	xref	_MusicSyncTask
 	xref	_DAT_747c2
 	xref	_DAT_747c6
 	xref	_DAT_747ca
@@ -88,9 +88,9 @@
 	xref	_DAT_747ee
 	xref	_DAT_747f4
 	xref	_DAT_747fc
-	xref	_DAT_747fe
-	xref	_DAT_74800
-	xref	_DAT_74802
+	xref	_MusicMasterVolume
+	xref	_MusicFilterOn
+	xref	_MusicInitialTempo
 	xref	_DAT_74804
 	xref	_DAT_74806
 	xref	_DAT_74808
@@ -693,11 +693,11 @@ _LAB_5c2e6:
 _FUN_5c2ea:
 	movem.l	d2-d5/a2-a3/a6,-(sp)
 	subq.w	#2,sp
-	tst.b	_DAT_747a1
+	tst.b	_MusicVolumeChanged
 	beq.w	_LAB_5c340
 	moveq	#0,d0
-	move.b	_DAT_7479e,d0
-	move.w	d0,_DAT_747fe
+	move.b	_MusicTargetVolume,d0
+	move.w	d0,_MusicMasterVolume
 	move.b	_DAT_747a0,d0
 	andi.b	#8,d0
 	andi.b	#$f7,_DAT_74811
@@ -712,7 +712,7 @@ _LAB_5c326:
 _LAB_5c332:
 	lea	52(a0),a0
 	dbra	d2,_LAB_5c326
-	clr.b	_DAT_747a1
+	clr.b	_MusicVolumeChanged
 _LAB_5c340:
 	move.l	_DAT_747ae,d0
 	add.l	d0,_DAT_747aa
@@ -895,7 +895,7 @@ _LAB_5c5a0:
 	move.b	4(a2),d0
 	cmpi.b	#1,d0
 	bne.w	_LAB_5c5dc
-	move.l	_DAT_747be,d0
+	move.l	_MusicSyncTask,d0
 	beq.w	_LAB_5c658
 	movea.l	d0,a1
 	move.l	_DAT_747c2,d0
@@ -1078,10 +1078,10 @@ _FUN_5c79a:
 	move.b	d0,_DAT_747e8
 	move.b	d0,_DAT_747ee
 	move.b	d0,_DAT_747f4
-	move.w	_DAT_74802,d0
+	move.w	_MusicInitialTempo,d0
 	lsl.w	#4,d0
 	bsr.w	_FUN_5c26a
-	move.w	_DAT_74800,d0
+	move.w	_MusicFilterOn,d0
 	bsr.w	_FUN_5c2ba
 	clr.b	_DAT_7480e
 	clr.l	_DAT_747c6
@@ -1772,9 +1772,9 @@ _LAB_5cfb0:
 _LAB_5cfb2:
 	dbra	d3,_LAB_5cf98
 	clr.w	_DAT_747fc
-	clr.w	_DAT_7479c
-	move.w	#$78,_DAT_74802
-	move.w	#1,_DAT_74800
+	clr.w	_MusicScoreCount
+	move.w	#$78,_MusicInitialTempo
+	move.w	#1,_MusicFilterOn
 _LAB_5cfd2:
 	movem.l	(sp)+,d2-d3/a2/a6
 	rts
@@ -1825,11 +1825,11 @@ _LAB_5d01e:
 	bne.w	_LAB_5d294
 	cmpi.w	#2,d4
 	beq.w	_LAB_5d08a
-	move.w	(sp),_DAT_74802
+	move.w	(sp),_MusicInitialTempo
 	move.w	2(sp),d0
 	move.w	d0,d1
 	andi.w	#1,d0
-	move.w	d0,_DAT_74800
+	move.w	d0,_MusicFilterOn
 	bclr	#3,_DAT_74811
 	bclr	#3,_DAT_747a0
 	btst	#1,d1
@@ -1883,7 +1883,7 @@ _LAB_5d0f0:
 	move.l	d0,(a3)
 	move.l	(sp),4(a3)
 	addq.w	#1,_DAT_747fc
-	addq.w	#1,_DAT_7479c
+	addq.w	#1,_MusicScoreCount
 	move.l	a2,d1
 	move.l	d0,d2
 	move.l	4(sp),d3

@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_76c53;
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
 
@@ -27,7 +27,7 @@ void SpellPowerWordBlind(void)
   ULONG uVar4;
   BYTE *p8;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   bVar3 = 1;
   bVar2 = 0;
   while ((bVar3 <= SpellTargetCount && (bVar2 < 0x65))) {

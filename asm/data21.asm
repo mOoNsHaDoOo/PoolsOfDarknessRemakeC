@@ -26,42 +26,42 @@
 	xdef	_DAT_778f8
 	xdef	_DAT_778fc
 	xdef	_DAT_77900
-	xdef	_DAT_77901
+	xdef	_SaveSucceeded
 	xdef	_SaveRollValue
-	xdef	_DAT_77903
+	xdef	_SavingThrowType
 	xdef	_DamageDiceCount
 	xdef	_ActionTarget
-	xdef	_DAT_7791c
+	xdef	_MovementRate
 	xdef	_DAT_7791d
-	xdef	_DAT_7791e
-	xdef	_DAT_77922
+	xdef	_MenuTimeout
+	xdef	_MenuTimeoutKey
 	xdef	_DAT_77923
 	xdef	_DAT_77924
 	xdef	_DAT_77925
 	xdef	_DAT_77926
 	xdef	_DAT_77927
 	xdef	_DAT_77928
-	xdef	_DAT_77929
-	xdef	_DAT_7792a
+	xdef	_GroundColour
+	xdef	_HorizonColour
 	xdef	_DAT_7792b
-	xdef	_DAT_7792c
+	xdef	_SkyColour
 	xdef	_DAT_7792d
 	xdef	_DAT_7792e
-	xdef	_DAT_77930
-	xdef	_DAT_77932
-	xdef	_DAT_77934
+	xdef	_PartyListX
+	xdef	_PartyListY
+	xdef	_CharacterSource
 	xdef	_DAT_77935
 	xdef	_DAT_77936
 	xdef	_DAT_77938
 	xdef	_DAT_7793c
 	xdef	_DAT_7793d
 	xdef	_DAT_7793e
-	xdef	_DAT_7793f
-	xdef	_DAT_77940
-	xdef	_DAT_77942
+	xdef	_PartyListRow
+	xdef	_ReadiedWeight
+	xdef	_CombatIconPic
 	xdef	_DAT_77945
-	xdef	_DAT_77981
-	xdef	_DAT_779be
+	xdef	_CombatantViewY
+	xdef	_SpellFromItem
 	xdef	_DAT_779bf
 	xdef	_DAT_779c0
 	xdef	_DAT_779c1
@@ -69,17 +69,17 @@
 	xdef	_DAT_779c6
 	xdef	_DAT_779c8
 	xdef	_MonstersLoaded
-	xdef	_DAT_779d2
-	xdef	_DAT_779d3
-	xdef	_DAT_779de
-	xdef	_DAT_779e0
+	xdef	_VaultHasItems
+	xdef	_TreasureHasMoney
+	xdef	_PartyListCount
+	xdef	_VaultSlot
 	xdef	_DAT_779e8
-	xdef	_DAT_779ec
-	xdef	_DAT_779f0
-	xdef	_DAT_779f4
+	xdef	_BackdropPicture
+	xdef	_SkyGroundPicture
+	xdef	_SkyGroundFrame
 	xdef	_DAT_779f5
 	xdef	_DAT_779f6
-	xdef	_DAT_779f7
+	xdef	_BackdropChanged
 	xdef	_DAT_779fa
 	xdef	_DAT_77a00
 	xdef	_DAT_77a01
@@ -88,13 +88,13 @@
 	xdef	_DAT_77a05
 	xdef	_DAT_77a07
 	xdef	_DAT_77a08
-	xdef	_DAT_77a09
-	xdef	_DAT_77a0a
-	xdef	_DAT_77a0b
-	xdef	_DAT_77a0c
+	xdef	_SavedGameFlags
+	xdef	_EclArea
+	xdef	_PartySurvived
+	xdef	_CombatExperience
 	xdef	_DAT_77a10
-	xdef	_DAT_77a1c
-	xdef	_DAT_77a1d
+	xdef	_EncounterPic
+	xdef	_EncounterSprite
 	xdef	_EclPrevOpcode
 	xdef	_DAT_77a26
 	xdef	_DAT_77a27
@@ -103,7 +103,7 @@
 	xdef	_DAT_77a48
 	xdef	_BigPicture
 	xdef	_DAT_77a5a
-	xdef	_DAT_77a5c
+	xdef	_MapIconSets
 	xdef	_DAT_77a68
 	xdef	_DAT_77a6e
 	xdef	_DAT_77a72
@@ -111,17 +111,17 @@
 	xdef	_DAT_77a76
 	xdef	_DAT_77a9a
 	xdef	_DAT_77ab6
-	xdef	_DAT_77ab7
-	xdef	_DAT_77ab8
-	xdef	_DAT_77ab9
+	xdef	_AnimLoopStart
+	xdef	_PicLastFrame
+	xdef	_PicAnimFrame
 	xdef	_DAT_77aba
-	xdef	_DAT_77acc
-	xdef	_DAT_77acd
-	xdef	_DAT_77ace
-	xdef	_DAT_77acf
-	xdef	_DAT_77ad0
-	xdef	_DAT_77ad1
-	xdef	_DAT_77ad2
+	xdef	_TextWindowColour
+	xdef	_TextWindowBottom
+	xdef	_TextWindowRight
+	xdef	_TextWindowTop
+	xdef	_TextWindowLeft
+	xdef	_TextWindowHasText
+	xdef	_TextWindowRow
 	xdef	_DAT_77ad3
 
 	section	__MERGED,bss
@@ -169,23 +169,23 @@ _DAT_778fc:
 	ds.b	4
 _DAT_77900:
 	ds.b	1
-_DAT_77901:
+_SaveSucceeded:
 	ds.b	1
 _SaveRollValue:
 	ds.b	1
-_DAT_77903:
+_SavingThrowType:
 	ds.b	1
 _DamageDiceCount:
 	ds.b	20
 _ActionTarget:
 	ds.b	4
-_DAT_7791c:
+_MovementRate:
 	ds.b	1
 _DAT_7791d:
 	ds.b	1
-_DAT_7791e:
+_MenuTimeout:
 	ds.b	4
-_DAT_77922:
+_MenuTimeoutKey:
 	ds.b	1
 _DAT_77923:
 	ds.b	1
@@ -199,23 +199,23 @@ _DAT_77927:
 	ds.b	1
 _DAT_77928:
 	ds.b	1
-_DAT_77929:
+_GroundColour:
 	ds.b	1
-_DAT_7792a:
+_HorizonColour:
 	ds.b	1
 _DAT_7792b:
 	ds.b	1
-_DAT_7792c:
+_SkyColour:
 	ds.b	1
 _DAT_7792d:
 	ds.b	1
 _DAT_7792e:
 	ds.b	2
-_DAT_77930:
+_PartyListX:
 	ds.b	2
-_DAT_77932:
+_PartyListY:
 	ds.b	2
-_DAT_77934:
+_CharacterSource:
 	ds.b	1
 _DAT_77935:
 	ds.b	1
@@ -229,17 +229,17 @@ _DAT_7793d:
 	ds.b	1
 _DAT_7793e:
 	ds.b	1
-_DAT_7793f:
+_PartyListRow:
 	ds.b	1
-_DAT_77940:
+_ReadiedWeight:
 	ds.b	2
-_DAT_77942:
+_CombatIconPic:
 	ds.b	3
 _DAT_77945:
 	ds.b	60
-_DAT_77981:
+_CombatantViewY:
 	ds.b	61
-_DAT_779be:
+_SpellFromItem:
 	ds.b	1
 _DAT_779bf:
 	ds.b	1
@@ -255,13 +255,13 @@ _DAT_779c8:
 	ds.b	4
 _MonstersLoaded:
 	ds.b	6
-_DAT_779d2:
+_VaultHasItems:
 	ds.b	1
-_DAT_779d3:
+_TreasureHasMoney:
 	ds.b	11
-_DAT_779de:
+_PartyListCount:
 	ds.b	2
-_DAT_779e0:
+_VaultSlot:
 	ds.b	7
 _DAT_779e7:
 	ds.b	1
@@ -271,17 +271,17 @@ _DAT_779ea:
 	ds.b	1
 _DAT_779eb:
 	ds.b	1
-_DAT_779ec:
+_BackdropPicture:
 	ds.b	4
-_DAT_779f0:
+_SkyGroundPicture:
 	ds.b	4
-_DAT_779f4:
+_SkyGroundFrame:
 	ds.b	1
 _DAT_779f5:
 	ds.b	1
 _DAT_779f6:
 	ds.b	1
-_DAT_779f7:
+_BackdropChanged:
 	ds.b	3
 _DAT_779fa:
 	ds.b	6
@@ -299,19 +299,19 @@ _DAT_77a07:
 	ds.b	1
 _DAT_77a08:
 	ds.b	1
-_DAT_77a09:
+_SavedGameFlags:
 	ds.b	1
-_DAT_77a0a:
+_EclArea:
 	ds.b	1
-_DAT_77a0b:
+_PartySurvived:
 	ds.b	1
-_DAT_77a0c:
+_CombatExperience:
 	ds.b	4
 _DAT_77a10:
 	ds.b	12
-_DAT_77a1c:
+_EncounterPic:
 	ds.b	1
-_DAT_77a1d:
+_EncounterSprite:
 	ds.b	2
 _EclPrevOpcode:
 	ds.b	7
@@ -329,7 +329,7 @@ _BigPicture:
 	ds.b	16
 _DAT_77a5a:
 	ds.b	2
-_DAT_77a5c:
+_MapIconSets:
 	ds.b	12
 _DAT_77a68:
 	ds.b	6
@@ -345,27 +345,27 @@ _DAT_77a9a:
 	ds.b	28
 _DAT_77ab6:
 	ds.b	1
-_DAT_77ab7:
+_AnimLoopStart:
 	ds.b	1
-_DAT_77ab8:
+_PicLastFrame:
 	ds.b	1
-_DAT_77ab9:
+_PicAnimFrame:
 	ds.b	1
 _DAT_77aba:
 	ds.b	18
-_DAT_77acc:
+_TextWindowColour:
 	ds.b	1
-_DAT_77acd:
+_TextWindowBottom:
 	ds.b	1
-_DAT_77ace:
+_TextWindowRight:
 	ds.b	1
-_DAT_77acf:
+_TextWindowTop:
 	ds.b	1
-_DAT_77ad0:
+_TextWindowLeft:
 	ds.b	1
-_DAT_77ad1:
+_TextWindowHasText:
 	ds.b	1
-_DAT_77ad2:
+_TextWindowRow:
 	ds.b	1
 _DAT_77ad3:
 	ds.b	1

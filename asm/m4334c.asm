@@ -12,7 +12,7 @@
 	xref	_DamageAmount
 	xref	_DamageType
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 	xref	_DAT_77b7a
 	xref	_DAT_77b7b
 
@@ -26,7 +26,7 @@
 _SpellDeathSpell:
 	link.w	a5,#$fffc
 	movem.l	d2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	move.w	#$40,_DamageType(a4)
 	move.w	#$14,-(sp)
 	move.w	#4,-(sp)

@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_74f9e;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_3d0cc[];
 extern __far BYTE LAB_3d3be[];
 extern __far BYTE LAB_3d3dd[];
+extern volatile UBYTE TextScratchBuffer;
 
 /*
  * EraseOverlandParty   [$3d030, original module m3cfc4]
@@ -54,9 +54,9 @@ void IntToText(WORD p1,LONG p2)
 LONG SubString(LONG p1,WORD p2,WORD p3)
 
 {
-  MoveMem((UBYTE *)(p1 + p2 + -1),&DAT_74f9e,p3);
-  (&DAT_74f9e)[p3] = 0;
-  return (LONG)&DAT_74f9e;
+  MoveMem((UBYTE *)(p1 + p2 + -1),&TextScratchBuffer,p3);
+  (&TextScratchBuffer)[p3] = 0;
+  return (LONG)&TextScratchBuffer;
 }
 
 /*

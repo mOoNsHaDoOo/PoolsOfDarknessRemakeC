@@ -8,9 +8,9 @@
 extern volatile ULONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_76c50;
-extern volatile UBYTE DAT_76c51;
 extern ItemType * volatile ItemTypes;
 extern volatile SpellInfo SpellTable[128];
+extern volatile UBYTE TargetY;
 
 /*
  * FindUndead   [$18e30, original module m18e30]
@@ -186,7 +186,7 @@ BYTE SelectSpellTarget(WORD p1,WORD p2,WORD p3,UBYTE *p4)
   }
   else {
     DAT_76c50 = p1_00[5];
-    DAT_76c51 = p1_00[7];
+    TargetY = p1_00[7];
   }
   return !bVar2;
 }

@@ -6,9 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG ActionTarget;
+extern volatile BYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_76c53;
 extern volatile BYTE GameMode;
 extern volatile BYTE HitRollValue;
 extern volatile SpellInfo SpellTable[128];
@@ -57,10 +57,10 @@ void MirrorImageEffect(Player *p1,UBYTE *p2,WORD p3)
   WORD sVar1;
   BYTE cVar2;
   
-  if (((BYTE)p3 == '\0') && (GameMode == 5)) {
+  if (((BYTE)p3 == '\0') && (GameMode == GM_COMBAT)) {
     sVar1 = RollDice(1,(WORD)((ULONG)(LONG)(WORD)(UWORD)(UBYTE)p2[4] / 0x20) + 1);
     if ((1 < sVar1) &&
-       ((DAT_76c53 == '\0' ||
+       ((AreaSpell == '\0' ||
         ((CastingSpell != 0 && (SpellTable[CastingSpell].ai_needs_target == 0)))))) {
       CancelIncomingEffect(0);
       PlayerMessage(p1,"lost an image",10,1);

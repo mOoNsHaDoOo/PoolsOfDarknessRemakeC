@@ -8,7 +8,6 @@
 extern volatile LONG Combatants;
 extern Player * volatile CurrentPlayer;
 extern volatile LONG DAT_734e6;
-extern volatile BYTE DAT_757c6;
 extern volatile BYTE DAT_757f0;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_779c1;
@@ -17,6 +16,7 @@ extern volatile BYTE DAT_779c6;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_2b0a8[];
 extern Player * volatile PartyList;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * CenterViewOnCursor   [$2aef2, original module m2aef2]
@@ -56,7 +56,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
   DAT_7695a = 0;
   while ((1 < bVar3 && (bVar3 != 0x1b))) {
     ShowPartyList(*(Player **)p4);
-    if ((GameMode == 2) || (GameMode == 6)) {
+    if ((GameMode == GM_CAMP) || (GameMode == GM_AFTER_COMBAT)) {
       cVar4 = 1;
     }
     else {
@@ -75,7 +75,7 @@ void ChooseCharacter(LONG p1,WORD p2,WORD p3,UBYTE *p4)
     bVar3 = ChooseCharMenuChoice((LONG)auStack_2e,DAT_734e6,1,(WORD)cVar4);
     pPVar2 = (Player *)GetChosenPlayer();
     pPVar5 = pPVar2;
-    if (DAT_757c6 == '\0') {
+    if (SpecialChoiceFlag == '\0') {
       if (((BYTE)p2 != '\0') && (bVar3 == 1)) {
         pPVar5 = (Player *)0x0;
       }

@@ -4086,5 +4086,1425 @@
  "0x21a2a": [
   "AddAreaMonsterGroup",
   "LoadMonster from the area_style table DATA $70E49, status 9, clones it (up to ~10) into the combatant list; called by EclCombat"
+ ],
+ "0x757a2": [
+  "LoopCounter",
+  "global byte used as for-loop index in dozens of functions (CampMenu, FreePlayer, DrawCombatIcon loops ...)"
+ ],
+ "0x757c6": [
+  "SpecialChoiceFlag",
+  "set by WaitMenuChoice/ListMenu when the result is a party-list click or control key, not a menu entry; DifficultyMenu then calls CyclePartyMember(choice)"
+ ],
+ "0x757b0": [
+  "MenuSelection",
+  "menus store their highlighted entry here before ChooseMenu/ExploreMenuChoice and read it back after (DifficultyMenu preloads GameVars->difficulty)"
+ ],
+ "0x755b0": [
+  "DrawBufferIndex",
+  "toggled 0/1 by SwapScreens; selects the 5-plane set in ScreenPlanes[buf*5+plane]"
+ ],
+ "0x755ae": [
+  "CurrentPlane",
+  "set by SelectPlane(p1); index of the plane within ScreenPlanes used by SetDrawPos/DrawPackedImage"
+ ],
+ "0x77f0e": [
+  "ScreenPlanes",
+  "OpenDisplay fills it with Screen->BitMap.Planes[0..4] (screen+0xc0..0xd0); indexed [DrawBufferIndex*5+plane]"
+ ],
+ "0x77f06": [
+  "GameScreen",
+  "= OpenScreen(...) in OpenDisplay; its bitplanes go to ScreenPlanes, LoadRGB4 on its ViewPort"
+ ],
+ "0x77f42": [
+  "DrawAddress",
+  "screen address computed by SetDrawPos/SelectPlane; returned by DrawPosAddr and advanced by the blit/plane routines"
+ ],
+ "0x77942": [
+  "CombatIconPic",
+  "picture created with 0x99 frames in InitGame; combat icons (frame x+y*0x25) and missile frames (0x95+n) drawn from it"
+ ],
+ "0x76c51": [
+  "TargetY",
+  "SelectSpellTarget sets it to the target's y; used as burst/missile destination y in CastSpell, AnimateMissile, CenterView"
+ ],
+ "0x76d44": [
+  "AreaCount",
+  "number of entries in AreaList; loops 1..AreaCount in CombatantsNear, BuildAimTargetList, EffectEventCheck"
+ ],
+ "0x76c53": [
+  "AreaSpell",
+  "set to 1 by area spells (Fireball, ConeOfCold, Fear, BreathWeapon, ApplySpellToSide...) and tested by MirrorImageEffect"
+ ],
+ "0x76ae0": [
+  "ItemPool",
+  "pool passed to PoolAlloc/PoolFree for 0x46-byte Item records (TreasureItems, player items)"
+ ],
+ "0x772d2": [
+  "PlayerPool",
+  "pool passed to PoolAlloc/PoolFree for 0x194-byte Player records; set by InitPlayerPool"
+ ],
+ "0x775a2": [
+  "EffectPool",
+  "pool passed to PoolAlloc/PoolFree for 10-byte Effect records (player->effects); set by InitEffectPool"
+ ],
+ "0x757c2": [
+  "TextListPool",
+  "set by InitTextListPool; pool pointer for 0x2e-byte menu/text-list entries in MenuAlloc/MenuFree/AddTextListLine"
+ ],
+ "0x7385c": [
+  "MessageWindowDepth",
+  "stack index of the current message window; indexes the per-window X/Y/colour tables in PushMessageWindow/PrintMessageV"
+ ],
+ "0x73860": [
+  "MessageWindowY",
+  "per-window row (word table indexed by MessageWindowDepth), set from p1 in PushMessageWindow; first coordinate of FillRect/PrintAtColour"
+ ],
+ "0x7386a": [
+  "MessageWindowX",
+  "per-window column (word table indexed by MessageWindowDepth), set from p2<<2 in PushMessageWindow; limits line width (0xa0 - X)"
+ ],
+ "0x73874": [
+  "MessageWindowColours",
+  "per-window colour word (indexed by MessageWindowDepth), default 0xf in PushMessageWindow, set by SetMessageColour"
+ ],
+ "0x74e20": [
+  "CurrentListBox",
+  "list-box record used by ListBoxClick/ListBoxKeys/ListBoxPageScroll/ListBoxScrollBar"
+ ],
+ "0x76ad4": [
+  "TextRow",
+  "current text row of the text box: PrintTextBox advances it, EclPrint resets to 0x11, PlayerMessage(...,TextRow+1)"
+ ],
+ "0x7759f": [
+  "TextColumn",
+  "current text column of PrintTextBox (PrintCharAt(TextColumn,...)), reset to 1 by EclPrint/EclExit"
+ ],
+ "0x768fe": [
+  "BodyCount",
+  "number of fallen party members on the combat map; incremented in PlaceCombatants/CombatantFalls for inactive party members"
+ ],
+ "0x768f6": [
+  "Bodies",
+  "10-byte entries (Player*, x, y, ...) indexed 1..BodyCount; filled in PlaceCombatants/CombatantFalls, searched by SpellStoneToFlesh"
+ ],
+ "0x76e4a": [
+  "AimTarget",
+  "Player* currently aimed at in AimCursor; changed by AimCycleTarget(+1/-1), passed to AimMenu/TargetMenu"
+ ],
+ "0x76e4e": [
+  "AimRange",
+  "range passed to AimMenu/TargetMenu; set from ItemTypes[readied weapon].range in AimCursor"
+ ],
+ "0x76e50": [
+  "AimKey",
+  "key/choice read in AimCursor and dispatched by switch (ESC, cursor codes 0x82..0x88)"
+ ],
+ "0x76d4e": [
+  "AimTargetIndex",
+  "index into AimTargets, stepped by AimCycleTarget and wrapped with AimTargetCount"
+ ],
+ "0x76e44": [
+  "AimTargetCount",
+  "number of entries built by BuildAimTargetList; wrap limit in AimCycleTarget"
+ ],
+ "0x76d50": [
+  "AimTargets",
+  "4-byte entries of combatant numbers built by BuildAimTargetList, indexed by AimTargetIndex"
+ ],
+ "0x76d46": [
+  "TargetCursorX",
+  "x of the combat target cursor: StepAimCursor adds DirDX[dir], CenterView(TargetCursorX,TargetCursorY,...)"
+ ],
+ "0x76d48": [
+  "TargetCursorY",
+  "y of the combat target cursor: StepAimCursor adds DirDY[dir], CenterView(TargetCursorX,TargetCursorY,...)"
+ ],
+ "0x74f91": [
+  "NameCursor",
+  "character index in EditCharacterName: CurrentPlayer->name[NameCursor]=c, max 15"
+ ],
+ "0x755d6": [
+  "GamePortRequest",
+  "IORequest for gameport.device: SendIO/GetMsg/AbortIO in GamePortQueueRead/GamePortPoll/CloseGamePort"
+ ],
+ "0x75764": [
+  "InputRequest",
+  "IORequest for input.device opened in OpenInput (DoIO cmd 9/10 install/remove handler), closed in CloseInput"
+ ],
+ "0x755f0": [
+  "TimerRequest",
+  "timerequest for timer.device allocated and opened in OpenTimer, used by GetTicks"
+ ],
+ "0x755dc": [
+  "MusicTimerRequest",
+  "second timer.device request opened in InitMusicTimer (TR_ADDREQUEST 10000us) for the music task"
+ ],
+ "0x755e4": [
+  "MusicTask",
+  "Task struct allocated in StartMusicTask (name \"Music.task\"), removed by StopMusicTask (RemTask)"
+ ],
+ "0x75092": [
+  "MusicBuffer",
+  "memory block allocated in AllocMusicBuffer/ReadMusicFile; StartSongVoices reads song data from it"
+ ],
+ "0x77f86": [
+  "AudioRequest",
+  "IOAudio request opened on audio.device in OpenAudio; copied into the per-channel requests by InitAudioRequests"
+ ],
+ "0x73f24": [
+  "AudioChannelRequests",
+  "per-channel IOAudio requests (stride 8) created in InitAudioRequests (unit mask 1<<n), freed in CloseSound"
+ ],
+ "0x73e52": [
+  "DirLock",
+  "Lock() of the directory scanned by ScanDirFirst/ScanDirNext (Examine/ExNext, UnLock)"
+ ],
+ "0x755f4": [
+  "DirFileInfo",
+  "FileInfoBlock pointer (=&buffer) used by Examine/ExNext in ScanDirFirst/ScanDirNext, DirEntryIsDir"
+ ],
+ "0x77faa": [
+  "StartupArgc",
+  "argument count built from the command line in the startup code and passed to GameMain(argc, argv)"
+ ],
+ "0x77fa6": [
+  "StartupArgv",
+  "argv array AllocMem'd in the startup code and passed to GameMain(argc, argv)"
+ ],
+ "0x77fae": [
+  "CmdLineBuffer",
+  "AllocMem copy of the command line split into argv strings by the startup code"
+ ],
+ "0x7572c": [
+  "GadgetCount",
+  "number of UI gadgets: bound in AddUiGadget/GadgetMessage (ShowError if p1>=GadgetCount)"
+ ],
+ "0x75b43": [
+  "PartyGone",
+  "set when the party quits/dies (CampMenu, LoadGameMenu, EclDamage); stops RunEcl and AdventureLoop (like dkk g_party_gone)"
+ ],
+ "0x75e26": [
+  "RedrawCombatPanel",
+  "set by combat actions (AttackTarget, DamagePlayer...), ShowCombatantPanel redraws and clears it (dkk g_redraw_combat_panel)"
+ ],
+ "0x779e0": [
+  "VaultSlot",
+  "save-slot letter of the vault ('Z' none, 'T' temp): LoadVaultFile/SaveVaultFile format the file name with it (dkk g_vault_slot)"
+ ],
+ "0x77ae9": [
+  "SaveSlotLetter",
+  "slot letter 'A'..'J' (or ESC) chosen in LoadGameFromWhere, copied to VaultSlot by LoadSavedGame"
+ ],
+ "0x721a8": [
+  "BitMasks",
+  "data table 01 02 04 08 10 20 40 80 used to test/set bits in known_spells[] (ScribeMenu, CountHealingSpells)"
+ ],
+ "0x71e91": [
+  "MaxHitDiceLevels",
+  "per-class level limit for hit dice (10,10,10,10,11,12,11..): above it MaxPossibleHitPoints/AddConHitPointBonus give fixed HP"
+ ],
+ "0x711d8": [
+  "ClassMinAbilities",
+  "per-class 6-byte minimum ability scores (druid wis12 cha15, paladin str12 wis13 cha17...) used by ApplyAbilityLimits/CanDualClassTo"
+ ],
+ "0x710f4": [
+  "StartingAgeBase",
+  "word of the [race][class] 4-byte table (race stride 0x1c): base age in RollStartingAge"
+ ],
+ "0x710f6": [
+  "StartingAgeDiceCount",
+  "dice count of the [race][class] age table: RollDice(count, sides) in RollStartingAge"
+ ],
+ "0x710f7": [
+  "StartingAgeDiceSides",
+  "dice sides of the [race][class] age table: RollDice(count, sides) in RollStartingAge"
+ ],
+ "0x772bc": [
+  "EclReturnStack",
+  "linked stack of 6-byte return nodes: EclPushReturn pushes EclPC, EclReturn pops into EclPC, EclExit frees all"
+ ],
+ "0x77934": [
+  "CharacterSource",
+  "1/2 selector of where character files are read (AddCharacterMenu sets it; ScanCharacterFiles/LoadCharacter branch on it)"
+ ],
+ "0x75e20": [
+  "TurnOrderIndex",
+  "current position in TurnOrder (0x75cfc): CombatMainLoop iterates 1..0x48 and reads TurnOrder[TurnOrderIndex]"
+ ],
+ "0x76f6e": [
+  "EclStrings",
+  "ECL string variables, 0x28 bytes each, written by EclReadStringOperand and printed by EclHorizontalMenu/EclVerticalMenu"
+ ],
+ "0x77a0a": [
+  "EclArea",
+  "id of the ECL program of the area: LoadEclProgram(EclArea), saved to GameVars in EnterArea/EclNewEcl (dkk g_ecl_area)"
+ ],
+ "0x749ba": [
+  "AlignmentMoralAxis",
+  "good/evil axis (1..3): alignment = moral + law*3 - 4 in SetAlignmentFromAxes"
+ ],
+ "0x749bc": [
+  "AlignmentLawAxis",
+  "law/chaos axis (1..3): alignment = moral + law*3 - 4 in SetAlignmentFromAxes"
+ ],
+ "0x752bc": [
+  "ResourceGroupOrder",
+  "byte list of group numbers (most recent first) shifted with MoveMem in SetupResourceGroup/DropLastGroup, count ResourceGroupCount"
+ ],
+ "0x752ec": [
+  "ResourceGroupNames",
+  "0xe-byte names of the resource groups, compared with StringsEqualNoCase and strcpy'd in SetupResourceGroup"
+ ],
+ "0x76e8b": [
+  "FreeTraining",
+  "cheat toggled in PartyMenuKeyHandler (\"training on\"/\"training off\"); TrainCharacter skips the XP check when set"
+ ],
+ "0x779d3": [
+  "TreasureHasMoney",
+  "TreasureAvailable sets it to 1 if PooledMoney has coins; TreasureMenu/TakeMenu use it"
+ ],
+ "0x77b23": [
+  "TreasureHasItems",
+  "TreasureAvailable sets it to 1 if TreasureItems != NULL; TreasureMenu/TakeMenu use it"
+ ],
+ "0x7743c": [
+  "PrevGameMode",
+  "copy of GameMode saved in EclWriteVar/LoadGameMenu and restored to GameMode (dkk g_prev_game_mode)"
+ ],
+ "0x72368": [
+  "ModifyField",
+  "field selected in the Modify character screen: SelectModifyField sets it, DrawModifyField(on/off, ModifyField)"
+ ],
+ "0x775a1": [
+  "LoadedMonsterCount",
+  "number of monster slots loaded by EclLoadMonster/AddAreaMonsterGroup (limit 0x3f), reset by ClearLoadedMonsters"
+ ],
+ "0x772c0": [
+  "EclCompareFlags",
+  "6 result flags of the last ECL comparison, cleared with SetMem(...,6,0) in SetCompareFlags/EclFindItem (dkk g_ecl_compare)"
+ ],
+ "0x76e88": [
+  "RollScoresChoice",
+  "result of RunGadgets in AskRollScoresChoice, tested (0..3) by the score-rolling loop and RollStartingAge"
+ ],
+ "0x779be": [
+  "SpellFromItem",
+  "set by UseItemInCombat; SpellCasterLevel/SpellRange/CastSpell behave differently for item-cast spells (dkk g_spell_from_item)"
+ ],
+ "0x77930": [
+  "PartyListX",
+  "x of the party-list gadget (0x1f50), passed to AddPartyListGadget and used for clicks"
+ ],
+ "0x77932": [
+  "PartyListY",
+  "y of the party-list gadget (0x1f44/0x1f84), passed to AddPartyListGadget and used for clicks"
+ ],
+ "0x77af5": [
+  "SavedHpMax",
+  "ModifyCharacter saves CurrentPlayer->hp_max here, UndoModifyCharacter restores it"
+ ],
+ "0x74e30": [
+  "ListMenuCurrentEntry",
+  "entry pointer walked along the +0x2a next links by ListMenuGetEntry, restarted from the list head 0x74e34"
+ ],
+ "0x75b40": [
+  "LoadedPicId",
+  "id of the loaded pic file (0xff none); LoadPicFile reloads only when the id differs"
+ ],
+ "0x77d7c": [
+  "GeoPlanes",
+  "0x400 block of four 16x16 map planes (walls +0/+0x100, flags +0x200, +0x300) read by WallType/SquareFlags/CanMove"
+ ],
+ "0x77981": [
+  "CombatantViewY",
+  "per-combatant row in the combat view: CombatantPos.y - view origin y, set in UpdateViewPositions"
+ ],
+ "0x77ab9": [
+  "PicAnimFrame",
+  "current frame of the animated pic: DrawPicFrame(3,3,..,PicAnimFrame), cycled between 0x77ab7 and 0x77ab8"
+ ],
+ "0x75e21": [
+  "CombatRound",
+  "combat round counter: reset in StartCombat, incremented in EndCombatRound, HalfRound tests IsOdd(CombatRound)"
+ ],
+ "0x76e96": [
+  "ItemDataBlock",
+  "0x13ec block of 0x14-byte item templates read by ReadItemDataBlock, copied into items by GiveStartingEquipment/EclTreasure"
+ ],
+ "0x77432": [
+  "AreaViewMode",
+  "toggled by the explore menu's Area option; Draw3DView draws the 3D view when 0 and the area map otherwise"
+ ],
+ "0x75cf2": [
+  "SideCounts",
+  "active combatants per side, indexed by combat_side (CountCombatSides/UpdateDyingStatus); combat ends when one is 0"
+ ],
+ "0x76951": [
+  "BigPicId",
+  "id of the loaded big picture (0xff none): LoadBigPic loads only when it differs, ShowBigPic checks it"
+ ],
+ "0x7499e": [
+  "EditorTextColour",
+  "colour passed to PrintAtColour in DrawIconEditor; set to 10 in IconEditorMain/PickRaceClassScreen"
+ ],
+ "0x779f4": [
+  "SkyGroundFrame",
+  "frame of \"skygrnd1\" chosen in DrawSkyGround (1..4 by area style and hour); picture reloaded when it changes"
+ ],
+ "0x77f3a": [
+  "ScreenRowWords",
+  "set to 0x14 (words per bitplane row) in OpenDisplay; row stride in GetScreenBlock/PutScreenBlock"
+ ],
+ "0x77f5a": [
+  "BlitCon0",
+  "written to BLTCON0 ($dff040) in BlitStart"
+ ],
+ "0x77f5c": [
+  "BlitCon1",
+  "written to BLTCON1 ($dff042) in BlitStart"
+ ],
+ "0x77f5e": [
+  "BlitFirstMask",
+  "written to BLTAFWM ($dff044) in BlitStart"
+ ],
+ "0x77f60": [
+  "BlitLastMask",
+  "written to BLTALWM ($dff046) in BlitStart"
+ ],
+ "0x77f62": [
+  "BlitCPtr",
+  "written to BLTCPT ($dff048) in BlitStart"
+ ],
+ "0x77f6e": [
+  "BlitDPtr",
+  "written to BLTDPT ($dff054) in BlitStart"
+ ],
+ "0x77f72": [
+  "BlitCMod",
+  "written to BLTCMOD ($dff060) in BlitStart"
+ ],
+ "0x77f76": [
+  "BlitAMod",
+  "written to BLTAMOD ($dff064) in BlitStart"
+ ],
+ "0x77f78": [
+  "BlitDMod",
+  "written to BLTDMOD ($dff066) in BlitStart"
+ ],
+ "0x77f80": [
+  "BlitSize",
+  "written to BLTSIZE ($dff058) last in BlitStart, starting the blit"
+ ],
+ "0x7385e": [
+  "WaitPointerImage",
+  "image index passed to SetPointerFromImage by SetWaitPointer/PrintMessageWait (<0 = none)"
+ ],
+ "0x77d98": [
+  "WaitPointerFrame",
+  "base frame for SetPointerFromImage(WaitPointerImage, frame/frame+1) set by SetWaitPointer"
+ ],
+ "0x77b7c": [
+  "SpellMenuList",
+  "head of the 0x2e-byte menu entry list built by AddSpellMenuEntry/InsertSpellEntry, shown by SpellListMenu and freed with MenuFree"
+ ],
+ "0x77b80": [
+  "SpellMenuIds",
+  "spell number per SpellListMenu line (SpellTable[SpellMenuIds[i]].spell_level), filled by AddSpellMenuEntry"
+ ],
+ "0x75e28": [
+  "MagicOn",
+  "toggled by Return in CheckCombatHotkeys (\"Magic On\"/\"Magic Off\"); AiTryCast lets quick-combat characters cast only when set"
+ ],
+ "0x76965": [
+  "HasAmmunition",
+  "MonsterTurn sets it from GetAmmunition(p1,...); MonsterMove tests it to choose a ranged attack"
+ ],
+ "0x77436": [
+  "PicFilePicture",
+  "picture of the loaded pic file: drawn by DrawPicFrame/Show3DSprite, freed by UnloadPicFile"
+ ],
+ "0x7791c": [
+  "MovementRate",
+  "working movement value: ComputeMovement starts from p1->movement, HasteEffect/MagicalBoots double it, SlowEffect halves it"
+ ],
+ "0x779de": [
+  "PartyListCount",
+  "number of party rows counted in AddPartyListGadget (<9), modulus for PartyListClick* cycling"
+ ],
+ "0x74e14": [
+  "SavedCurrentPlayer",
+  "CurrentPlayer saved in AdventureLoop/EnterArea and restored after the ECL program (EclProgram/EclExit)"
+ ],
+ "0x72362": [
+  "PartyListReclick",
+  "returned by PartyListReclicked, set by SetPartyListReclicked/PartyListClickCurrent when the current member is clicked again"
+ ],
+ "0x757a0": [
+  "MouseX",
+  "mouse x from the input event (ie_X) stored in MouseButtonEvent, returned by GetMousePos"
+ ],
+ "0x7579e": [
+  "MouseY",
+  "mouse y from the input event (ie_Y) stored in MouseButtonEvent, returned by GetMousePos"
+ ],
+ "0x76e84": [
+  "EditIconHead",
+  "head icon being edited: copied from CurrentPlayer->icon_head in IconEditorMain, stepped 0..13 by StepIconHead"
+ ],
+ "0x76e86": [
+  "EditIconBody",
+  "body icon being edited: copied from CurrentPlayer->icon_body in IconEditorMain, stepped 0..31 by StepIconBody"
+ ],
+ "0x71e81": [
+  "ClassMasks",
+  "per-class bit masks (02 02 08 10 20 01 04..) ANDed/ORed with class bits in TrainCharacter/AdjustLevelHitPoints"
+ ],
+ "0x75726": [
+  "GadgetRepeatTicks",
+  "GadgetHandler1: set to GetTicks() on press, re-fires callback when GetTicks()>=it and adds 0xc (auto-repeat time)"
+ ],
+ "0x7577a": [
+  "PointerImage",
+  "OpenInput AllocMem(0x4c,CHIP); passed as sprite data to SetPointer in ShowPointer, filled by SetPointerImage"
+ ],
+ "0x75774": [
+  "PointerXOffset",
+  "5th arg (xOffset) of SetPointer in ShowPointer/SetPointerImage"
+ ],
+ "0x75772": [
+  "PointerYOffset",
+  "6th arg (yOffset) of SetPointer in ShowPointer/SetPointerImage"
+ ],
+ "0x77f8e": [
+  "PointerShowCount",
+  "ShowPointer increments and sets real pointer at 1; HidePointer decrements and blanks it at 0"
+ ],
+ "0x77f36": [
+  "ScreenWindow0",
+  "OpenDisplay: OpenWindow on first screen (0x77f06); SetPointer/CloseWindow target"
+ ],
+ "0x77f3e": [
+  "ScreenWindow1",
+  "OpenDisplay: OpenWindow on second screen (0x77f0a); SetPointer/CloseWindow target"
+ ],
+ "0x755b1": [
+  "VisibleScreen",
+  "SwapScreens toggles it and ScreenToFront(screens[it]); ShowFrontScreen uses it"
+ ],
+ "0x755b2": [
+  "DrawHiddenFlag",
+  "SelectDrawBuffer(p1) stores p1!=0 here; DrawingHidden() returns it"
+ ],
+ "0x738d8": [
+  "DisplaySuspended",
+  "Set by SuspendDisplay/cleared by ResumeDisplay/OpenDisplay; ShowFrontScreen does nothing while set"
+ ],
+ "0x75784": [
+  "LeftClickTaken",
+  "MouseButtonEvent clears on 0x68 (LMB down); GetMouseClick sets when it reports a left click; MouseClickPending tests it"
+ ],
+ "0x75783": [
+  "RightClickTaken",
+  "MouseButtonEvent clears on 0x69 (RMB down); GetMouseClick sets when it reports a right click"
+ ],
+ "0x75782": [
+  "LeftButtonUp",
+  "MouseButtonEvent: 0 on 0x68 (LMB down), 1 on 0xe8 (LMB up); MouseButtonHeld tests it"
+ ],
+ "0x75781": [
+  "RightButtonUp",
+  "MouseButtonEvent: 0 on 0x69 (RMB down), 1 on 0xe9 (RMB up); MouseButtonHeld tests it"
+ ],
+ "0x75780": [
+  "LeftReleaseTaken",
+  "GetMouseRelease returns left release position and sets it; MouseButtonEvent clears it on 0xe8"
+ ],
+ "0x7577f": [
+  "RightReleaseTaken",
+  "GetMouseRelease returns right release position and sets it; MouseButtonEvent clears it on 0xe9"
+ ],
+ "0x75785": [
+  "LastClickRight",
+  "GetMouseClick sets 1 when reporting a right click, 0 for a left click; GetMouseRelease picks button by it"
+ ],
+ "0x75743": [
+  "LastKeyChar",
+  "KeyPressed stores the console character read; GetKey decodes it (0x7f, 0x9b CSI, keypad)"
+ ],
+ "0x75742": [
+  "KeyAvailable",
+  "KeyPressed sets 1 when a char is buffered and returns true while set; GetKey clears it"
+ ],
+ "0x77fa2": [
+  "WBenchMsg",
+  "GetMsg(process+0x5c pr_MsgPort) at startup; CurrentDir(wa_Lock of its arg list)"
+ ],
+ "0x7571c": [
+  "ToneWaveform",
+  "InitSound AllocMem(0x12,CHIP) copy of 0x73e70; set as AUDxLC (dff0a0) for SoundTone"
+ ],
+ "0x75722": [
+  "SampleBuffer",
+  "AllocSampleBuffer AllocMem(0x3000,CHIP); PlaySample copies sample into it and StartAudioIO's it"
+ ],
+ "0x77901": [
+  "SaveSucceeded",
+  "SavingThrow: = saving_throw[type] <= roll; returned by SavingThrow"
+ ],
+ "0x77903": [
+  "SavingThrowType",
+  "SavingThrow stores the save category; Con save bonus effects test it for 0/2/4"
+ ],
+ "0x74f2e": [
+  "MenuBarKey",
+  "MenuBarKeyFilter/MenuBarEscKeyFilter store key; WaitMenuChoice returns it as the choice"
+ ],
+ "0x749ae": [
+  "IconColourSlot",
+  "Icon editor: (choice-1)%6 indexes CurrentPlayer->icon_colour[] in IconColourSelected"
+ ],
+ "0x77d77": [
+  "ItemSpellCount",
+  "Collect/GatherItemSpells reset to 0, AddItemSpells stores item at 0x77c14[n] and increments"
+ ],
+ "0x77ad2": [
+  "TextWindowRow",
+  "PrintWrapped prints at row it and increments; ClearTextWindow resets to window top (0x77acf)"
+ ],
+ "0x77ace": [
+  "TextWindowRight",
+  "SetTextWindow p3; right column of text window (width = it - left + 1 in PrintWrapped)"
+ ],
+ "0x75090": [
+  "SongCount",
+  "ReadMusicFile reads (it+1) offsets; StartSong rejects song >= it"
+ ],
+ "0x7503e": [
+  "SongOffsets",
+  "ReadMusicFile reads (SongCount+1) words here; StartSongVoices data = buffer + it[song]"
+ ],
+ "0x749ca": [
+  "DataBlockSize",
+  "ReadDataFileBlock stores bytes read; LoadDataFile passes it to AppendToLastGroup"
+ ],
+ "0x77434": [
+  "EventPicture",
+  "Picture slot passed to LoadPicFile in ShowEventPicture/LoadSprite/RedrawScreen; SetMem(6) clears it"
+ ],
+ "0x749a2": [
+  "HeadGridLastCell",
+  "HeadGridClick: cell (col+row*7) of previous click, redrawn/compared for double click"
+ ],
+ "0x749a8": [
+  "IconGridClickX",
+  "Head/BodyGridClick: previous click x, Abs(p2-it)<5 test for double click"
+ ],
+ "0x749a6": [
+  "IconGridClickY",
+  "Head/BodyGridClick: previous click y, Abs(p3-it) test for double click"
+ ],
+ "0x76e78": [
+  "HeadGridRow",
+  "ChooseIconHead/HeadGridClick: row = y/0xc; cell = col + row*7; DrawCombatIcon(col,row)"
+ ],
+ "0x76e7a": [
+  "HeadGridCol",
+  "ChooseIconHead/HeadGridClick: col = x/0xc; DrawCombatIcon(col,row)"
+ ],
+ "0x76e7e": [
+  "BodyGridRow",
+  "ChooseIconBody/BodyGridClick: row = y/0xc; cell = col + row*7"
+ ],
+ "0x76e80": [
+  "BodyGridCol",
+  "ChooseIconBody/BodyGridClick: col = x/0xc; DrawCombatIcon(col,row)"
+ ],
+ "0x74ff6": [
+  "ModuleSongPlaying",
+  "PlayModuleSong sets 1; PlaySound/ResumeMusic stop module and reopen audio when set"
+ ],
+ "0x75590": [
+  "GlibItemSize",
+  "ReadGlibItemCallback: size from GlibFileSeekItem, FileRead of that size; LoadGlibItem returns it"
+ ],
+ "0x779d2": [
+  "VaultHasItems",
+  "ReadVault sets 1 when an item is read; 2nd out-param of TreasureAvailable in VaultMenu"
+ ],
+ "0x75f1e": [
+  "CombatMapOffsetX",
+  "BuildCombatMap loops it -6..6 around PartyX; SetCombatMapTile uses it for column"
+ ],
+ "0x75f1f": [
+  "CombatMapOffsetY",
+  "BuildCombatMap loops it -2..2 around PartyY; SetCombatMapTile uses it for row"
+ ],
+ "0x755be": [
+  "JoystickDir",
+  "GamePortPoll: index from 3x3 table of joystick dx/dy; JoystickDelta maps it back via 0x73e1c/0x73e25"
+ ],
+ "0x73e12": [
+  "GamePortOpen",
+  "OpenGamePort sets 1 after DoIO setup, CloseGamePort aborts IO and clears it"
+ ],
+ "0x7792c": [
+  "SkyColour",
+  "SetSkyGround p1; DrawSkyGround fills the sky band with it; LoadBackdrop passes it"
+ ],
+ "0x75b8a": [
+  "RestInProgress",
+  "AskStopResting sets 1 during the rest loop, 0 at end; PlayerMessage changes layout while set"
+ ],
+ "0x77a0c": [
+  "CombatExperience",
+  "CheckCombatOutcome: CollectMonsterLoot(&it) then AwardExperience(it)/ShowCombatResults(it)"
+ ],
+ "0x755ec": [
+  "TimerBaseSeconds",
+  "InitMusicTimer stores timer tv_secs; GetTicks/GetMusicTicks compute (secs - it)*rate"
+ ],
+ "0x77ab7": [
+  "AnimLoopStart",
+  "Animation frame counter 0x77ab9 wraps back to it when > last frame 0x77ab8 (EclCall, WaitMenuEvent)"
+ ],
+ "0x77a0b": [
+  "PartySurvived",
+  "CheckCombatOutcome sets 1 if a party member has status 0/1; gates loot+XP and result text"
+ ],
+ "0x75098": [
+  "ScanDirPattern",
+  "ScanDiskDirFirst p3; ScanDirNextFiltered compares each file name against it"
+ ],
+ "0x74d86": [
+  "PictureLoadId",
+  "LoadPicture stores entry number; ReadPictureBlock GlibFileHasEntry(file,it)"
+ ],
+ "0x73880": [
+  "MusicTickLock",
+  "MusicTick: decremented on entry (skip if busy), incremented on exit - reentrancy guard"
+ ],
+ "0x7793f": [
+  "PartyListRow",
+  "ShowPartyList/PrintPartyRow: starts at 3, incremented per party member printed"
+ ],
+ "0x7499a": [
+  "IconUndoBuffer",
+  "IconEditorUndoClick: 0x194-byte Player copy swapped with CurrentPlayer for undo"
+ ],
+ "0x7559a": [
+  "DrawRastPort",
+  "= screen+0x54 (Screen.RastPort) of draw buffer; SetAPen/SetDrMd target in SetPen/DrawRect"
+ ],
+ "0x77a5c": [
+  "MapIconSets",
+  "Array of picture ptrs: LoadMapIconSet loads into it[n], FreeMapIconSets frees, DrawMapIcon draws"
+ ],
+ "0x76e47": [
+  "AimTargetX",
+  "AimCycleTarget: x of target combatant (CombatantPos), AnimateMissile end x"
+ ],
+ "0x76e48": [
+  "AimTargetY",
+  "AimCycleTarget: y of target combatant (CombatantPos), AnimateMissile end y"
+ ],
+ "0x749b4": [
+  "CreationLabelColour",
+  "Colour arg of PrintAtColour for labels in DrawCreationLabels; set 0xf"
+ ],
+ "0x7640a": [
+  "DeployGroupX",
+  "PlaceCombatants: x offset per deploy group (indexed by group 0x76090), added to PartyX"
+ ],
+ "0x7640c": [
+  "DeployGroupY",
+  "PlaceCombatants: y offset per deploy group, added to PartyY"
+ ],
+ "0x76f96": [
+  "EclStringBuffer",
+  "ECL string: filled by EclInputString/EclWriteStringVar, printed by EclPrint PrintTextBox, compared in EclCompare"
+ ],
+ "0x76e90": [
+  "ClassAlignmentCount",
+  "= ClassAlignmentTable[class*0xc]; loop bound over allowed alignments in ClassGadgetClick"
+ ],
+ "0x7123e": [
+  "ClassAlignmentTable",
+  "12-byte rows per class: count then allowed alignments (data 09 00 01..08); CanDualClassTo/FixAlignmentForClass"
+ ],
+ "0x71e9f": [
+  "ClassHitDice",
+  "RollDice(n, it[class]) in AdjustLevelHitPoints; data 8,10,10,10,8,4,6"
+ ],
+ "0x757ba": [
+  "RestDays",
+  "Rest time field after RestHours; NormalizeRestTime adds 30*months (0x71dda=30), capped 99"
+ ],
+ "0x7572a": [
+  "GadgetsDrawn",
+  "RunGadgets broadcasts initial draw message once and sets it; BeginGadgets clears"
+ ],
+ "0x7572b": [
+  "GadgetsActive",
+  "BeginGadgets sets 1, EndGadgets 0; RunGadgets errors if 0"
+ ],
+ "0x75cf3": [
+  "EnemySideCount",
+  "CountCombatSides counts active combatants of combat_side 1 (0x75cf2[side]); 0 ends combat"
+ ],
+ "0x74e18": [
+  "EclPlayerChanged",
+  "EclLoadCharacter sets 1; EclExit/EclProgram restore CurrentPlayer from 0x74e14 and clear it"
+ ],
+ "0x77703": [
+  "EffectHandlersDisabled",
+  "CallEffectHandler calls EffectHandlers[n] only when it is 0"
+ ],
+ "0x749b6": [
+  "ClassListChoice",
+  "Race/class screen choice; NewCharacter->char_class = it - 1"
+ ],
+ "0x772d0": [
+  "GameJustLoaded",
+  "LoadGameMenu sets 1 before LoadSavedGame; AdventureLoop redraws and clears it"
+ ],
+ "0x75b8c": [
+  "RestEncounterCounter",
+  "AskStopResting: incremented per hour, encounter check when >= GameVars->rest_encounter_period"
+ ],
+ "0x75e27": [
+  "UndeadMonsterCount",
+  "EclLoadMonster increments for undead_type!=0; turn undead offered while turned_undead < it"
+ ],
+ "0x7791e": [
+  "MenuTimeout",
+  "WaitMenuEvent breaks after it ticks of GetTimeoutClock; title menu sets 7000/1000"
+ ],
+ "0x77922": [
+  "MenuTimeoutKey",
+  "Returned by WaitMenuChoice/ListMenu when the menu timed out; title sets 1 or 0x1b"
+ ],
+ "0x74e2c": [
+  "ImportPath",
+  "Directory path (\"/Secret Drawer/SAVE\" or \"DF0:SAVE\") for LoadImportCharacter/Party"
+ ],
+ "0x77ce0": [
+  "SpellListCounts",
+  "InsertSpellEntry: per-entry duplicate count parallel to 0x77b80 spell ids, printed as 'N x'"
+ ],
+ "0x77d82": [
+  "DualClassMenuList",
+  "DualClassMenu: PoolAlloc'd Item list of class names, shown with ListMenu then MenuFree'd"
+ ],
+ "0x74994": [
+  "IconEditorDone",
+  "IconEditorDoneClick/ExitClick set 1; IconEditorMain loop runs while 0"
+ ],
+ "0x76acc": [
+  "AiSpellCandidate",
+  "AiNextSpellCandidate sets next spell from sorted list 0x769b2; AiChooseSpell returns it"
+ ],
+ "0x769b0": [
+  "AiSpellListIndex",
+  "Index into AI sorted spell list 0x769b2 advanced by AiNextSpellCandidate"
+ ],
+ "0x77f6a": [
+  "BlitAPtr",
+  "Written to BLTAPT (dff050) in BlitStart; set by BlitCopy/BlitMasked"
+ ],
+ "0x752b6": [
+  "ResourceMemEnd",
+  "InitBlockMemory: block + size; free space = it - ResourceTable[last]"
+ ],
+ "0x752b2": [
+  "ResourceMinFree",
+  "InitBlockMemory sets total size; GrowLastGroup lowers it to ResourceSize(-1) (low-water mark)"
+ ],
+ "0x73e4e": [
+  "AllocBlockList",
+  "AllocBlock links each AllocMem'd block (next, size) here; FreeAllBlocks walks and FreeMem's"
+ ],
+ "0x7743e": [
+  "EclStackPool",
+  "Pool descriptor for 6-byte ECL return stack nodes (InitEclStackPool; PoolAlloc/PoolFree in EclPushReturn/EclReturn)"
+ ],
+ "0x77d94": [
+  "RandomSeed",
+  "SeedRandom = TimerSeed(); RandomBelow state; AltRandomBelow swaps it with 0x7503a"
+ ],
+ "0x74d78": [
+  "CurrentPicture",
+  "SetCurrentPicture stores picture ptr; UpdateScreen loads its palette or default when 0"
+ ],
+ "0x74d18": [
+  "PicturePalette",
+  "0x60-byte (32 RGB) palette: FadeToPicturePalette fades/copies it, SetPicturePalette"
+ ],
+ "0x721b3": [
+  "PaletteChanged",
+  "Set by SetCurrentPicture/SetPicturePalette/FadeToPicturePalette; UpdateScreen applies palette and clears"
+ ],
+ "0x779f7": [
+  "BackdropChanged",
+  "Set by LoadBackdrop/DrawSkyGround on new backdrop; Draw3DView acts on it and clears"
+ ],
+ "0x75f2c": [
+  "CurrentWallSet",
+  "SetWallSet stores p1 and LoadBackdrop(p1); LoadWallSet(it, 0x75f2e) and DungCom tileset use it"
+ ],
+ "0x71040": [
+  "RaceAbilityLimits",
+  "race*16+sex table: STR minimum clamp in ApplyAbilityLimits/ModifyStrength (base of per-race ability min/max table)"
+ ],
+ "0x71042": [
+  "RaceStrMax",
+  "race*16+sex: STR maximum clamp in ApplyAbilityLimits case 0"
+ ],
+ "0x71044": [
+  "RaceExcStrMax",
+  "race*16+sex: caps exc_strength (18/xx) in ApplyAbilityLimits"
+ ],
+ "0x71046": [
+  "RaceIntMin",
+  "race*16: INT minimum clamp (ApplyAbilityLimits case 1, ModifyIntelligence)"
+ ],
+ "0x71047": [
+  "RaceIntMax",
+  "race*16: INT maximum clamp (ApplyAbilityLimits case 1, ModifyIntelligence)"
+ ],
+ "0x71048": [
+  "RaceWisMin",
+  "race*16: WIS minimum clamp (ApplyAbilityLimits case 2, ModifyWisdom)"
+ ],
+ "0x71049": [
+  "RaceWisMax",
+  "race*16: WIS maximum clamp (ApplyAbilityLimits case 2, ModifyWisdom)"
+ ],
+ "0x7104a": [
+  "RaceDexMin",
+  "race*16: DEX minimum clamp (ModifyDexterity)"
+ ],
+ "0x7104b": [
+  "RaceDexMax",
+  "race*16: DEX maximum clamp (ModifyDexterity)"
+ ],
+ "0x7104c": [
+  "RaceConMin",
+  "race*16: CON minimum clamp (ModifyConstitution)"
+ ],
+ "0x7104d": [
+  "RaceConMax",
+  "race*16: CON maximum clamp (ModifyConstitution)"
+ ],
+ "0x7104e": [
+  "RaceChaMin",
+  "race*16: CHA minimum clamp (ModifyCharisma)"
+ ],
+ "0x7104f": [
+  "RaceChaMax",
+  "race*16: CHA maximum clamp (ModifyCharisma)"
+ ],
+ "0x710a1": [
+  "RaceAllowedClasses",
+  "race*14 list of class ids (count byte at 0x710a0) scanned by UpdateClassGadgets/CanDualClassTo/DualClassMenu"
+ ],
+ "0x71de0": [
+  "ClassThac0Table",
+  "class*0x16+level: thac0_base raised from it in InitNewCharacterClass/UpdateClassAbilities"
+ ],
+ "0x71e7a": [
+  "ClassWeaponMasks",
+  "per-class bits added to weapon_mask for each class with a level (InitNewCharacterClass, ReadMonsterRecord)"
+ ],
+ "0x71f3c": [
+  "RaceThiefAdjust",
+  "race*8 signed adjustments added to thief_skill[] in ComputeThiefSkills"
+ ],
+ "0x71dd2": [
+  "TimeUnitSizes",
+  "word table {10,10,6,24,30,12,100}: carry limits for each time unit in CarryTimeUnits/DecrementRestTime/ExpireEffects"
+ ],
+ "0x71fa3": [
+  "AreaStyleBigPics",
+  "byte table indexed by GameVars->area_style giving the LoadBigPic id (RedrawView, EclCombat, LoadSavedGame)"
+ ],
+ "0x7234e": [
+  "IconColourMap",
+  "16 pen indexes for icon colour nibbles (LoadCharacterIcon, PickIconColour FindByteIndex)"
+ ],
+ "0x72360": [
+  "MenuTimedOut",
+  "WaitMenuEvent sets 1 when the timeout clock expires; WaitMenuChoice/ListMenu test it"
+ ],
+ "0x72363": [
+  "SpaceKeyPressed",
+  "CombatMenuSpaceKey sets it on ' '; CombatMenuChoice consumes it and returns ' '"
+ ],
+ "0x73288": [
+  "MenuModifyEnabled",
+  "LoadGameMenu option-enable flag guarding case 2 ModifyCharacter"
+ ],
+ "0x73289": [
+  "MenuTrainEnabled",
+  "LoadGameMenu option-enable flag guarding case 3 TrainCharacter"
+ ],
+ "0x7328b": [
+  "MenuViewEnabled",
+  "LoadGameMenu option-enable flag guarding case 5 CharacterViewMenu"
+ ],
+ "0x7328c": [
+  "MenuAddEnabled",
+  "LoadGameMenu: set when fewer than 6 party members; guards AddCharacterMenu"
+ ],
+ "0x7328d": [
+  "MenuRemoveEnabled",
+  "LoadGameMenu option-enable flag guarding case 7 (save+remove current member)"
+ ],
+ "0x7328f": [
+  "MenuSaveEnabled",
+  "LoadGameMenu option-enable flag guarding case 9 ChooseSaveSlot"
+ ],
+ "0x73290": [
+  "MenuBeginEnabled",
+  "LoadGameMenu option-enable flag guarding case 10 (leave menu and start adventuring)"
+ ],
+ "0x731b2": [
+  "MapIconSetIds",
+  "word per icon slot: set id stored by LoadMapIconSet, reloaded on demand by DrawMapIcon (<0 = none)"
+ ],
+ "0x73894": [
+  "DBBuffer",
+  "block allocated by AllocDBBuffer and returned by TextHuffmanTable"
+ ],
+ "0x73a0c": [
+  "ColourRemapLoaded",
+  "ReadPaletteFile sets 1 after reading the extra 0x100-byte remap table; PlotPixel uses remapped colours only when set"
+ ],
+ "0x73f44": [
+  "SamplePlaying",
+  "PlaySample sets it after StartAudioIO; PlaySample/FreeSampleBuffer WaitIO both requests when set"
+ ],
+ "0x73f45": [
+  "SampleLibrarySet",
+  "SetSampleLibrary sets it; PlaySampleAtRate/Repeat then look samples up in SampleLibrary glib instead of as resources"
+ ],
+ "0x73f62": [
+  "InputOpen",
+  "OpenInput sets 1, CloseInput 0; StartInput opens input.device only if clear"
+ ],
+ "0x73fbc": [
+  "PatchAttackEnvs",
+  "MaxTrax patch table (0x16-byte entries at 0x73fb8): attack envelope pointer, length at +8 (FUN_5cfd8 loader, FUN_5cf04 free)"
+ ],
+ "0x73fc0": [
+  "PatchReleaseEnvs",
+  "MaxTrax patch table: release envelope pointer, length at +6 (FUN_5cfd8 loader, FUN_5cf04 free)"
+ ],
+ "0x7479c": [
+  "MusicScoreCount",
+  "incremented per score chunk read from the 'MXTX' (MaxTrax) file in FUN_5cfd8, zeroed by FUN_5cf56 free"
+ ],
+ "0x7479e": [
+  "MusicTargetVolume",
+  "ToggleMusic sets 0x40/0; copied to the master volume by the player tick when the change flag is set"
+ ],
+ "0x747a1": [
+  "MusicVolumeChanged",
+  "set by ToggleMusic, consumed in the MaxTrax tick FUN_5c2ea which then applies MusicTargetVolume"
+ ],
+ "0x747be": [
+  "MusicSyncTask",
+  "task signalled (Signal with mask at 0x747c2) on a MaxTrax sync event in FUN_5c2ea; set by FUN_5c29e"
+ ],
+ "0x747fe": [
+  "MusicMasterVolume",
+  "master volume (init 0x40) scaling each voice volume >>7 in FUN_5b12a"
+ ],
+ "0x74800": [
+  "MusicFilterOn",
+  "MaxTrax header flags&1; default 1 on reset (FUN_5cf56) - matches ScummVM MaxTrax filterOn"
+ ],
+ "0x74802": [
+  "MusicInitialTempo",
+  "MaxTrax header tempo word; default 0x78 (=120) on reset - matches ScummVM tempoInitial"
+ ],
+ "0x749ac": [
+  "IconColourChoice",
+  "selected icon colour slot 1..12 (IconEditorMain=4); IconColourSelected splits it into part (%6) and nibble (/6)"
+ ],
+ "0x749b0": [
+  "IconColourNibble",
+  "0 = edit high nibble, else low nibble of icon_colour[] in PickIconColour"
+ ],
+ "0x749ce": [
+  "DataFileEntryId",
+  "entry id requested by LoadDataFile, looked up by ReadDataFileBlock with GlibFileHasEntry"
+ ],
+ "0x74dea": [
+  "InputLineBuffer",
+  "buffer filled by InputString in InputTextLine, upper-cased and returned (0x74dea)"
+ ],
+ "0x74e28": [
+  "CharNameDest",
+  "destination buffer for the 16-byte character name read by ReadCharFileName/ReadCharFileNameAt0 (set in ScanCharacterFiles)"
+ ],
+ "0x74f34": [
+  "MenuBarText",
+  "menu bar string built by BuildMenuHotkeys and compared in PrepareMenuBar"
+ ],
+ "0x74f92": [
+  "ModifyDone",
+  "ModifyCharacter loops while 0; set by CommitModifyCharacter/UndoModifyCharacter"
+ ],
+ "0x74f9e": [
+  "TextScratchBuffer",
+  "static output buffer of SubString and FormatText (returned as 0x74f9e)"
+ ],
+ "0x74ff8": [
+  "SoundsData",
+  "0xec00 block allocated in LoadMusicData, filled by ReadSoundsFile, PlaySound takes glib entries from it"
+ ],
+ "0x7502e": [
+  "GenFramePicture",
+  "picture 'gen' loaded, drawn and freed in ShowGenFrame"
+ ],
+ "0x7503a": [
+  "AltRandomSeed",
+  "second RNG state set by SetAltRandomSeed and swapped with the main seed in AltRandomBelow"
+ ],
+ "0x7509c": [
+  "ScanWantFiles",
+  "ScanDiskDirFirst p4; ScanDirNextFiltered skips plain files when clear"
+ ],
+ "0x7509d": [
+  "ScanWantDirs",
+  "ScanDiskDirFirst p5; ScanDirNextFiltered skips directories when clear"
+ ],
+ "0x750a2": [
+  "CustomPointerImage",
+  "0x204-byte sprite image built by SetPointerFromImage and passed to SetPointerImage"
+ ],
+ "0x752ac": [
+  "MemoryPurgeCount",
+  "PurgeResourceGroup(0) counter (memory shortage), printed in DumpResourceGroups"
+ ],
+ "0x752ae": [
+  "GroupPurgeCount",
+  "PurgeResourceGroup(1) counter (group slots full), printed in DumpResourceGroups"
+ ],
+ "0x752b0": [
+  "PeakResourceGroups",
+  "MaxWord of ResourceGroupCount in SetupResourceGroup; printed as '%d/%d grps'"
+ ],
+ "0x7558c": [
+  "DecodeTableBuffer",
+  "block allocated and filled by ReadDecodeTable, passed to HuffmanDecode in GlibUnpackEntry"
+ ],
+ "0x755bc": [
+  "JoyButtonPressed",
+  "latched by GamePortPoll on button-down (0x68), cleared after read in JoystickButton"
+ ],
+ "0x755bd": [
+  "JoyButtonDown",
+  "GamePortPoll: 1 on IECODE button down (0x68), 0 on up (0xe8); returned by JoystickButton"
+ ],
+ "0x755da": [
+  "MusicTaskAlive",
+  "set by StartMusicTask, cleared by the task on exit; StopMusicTask busy-waits on it"
+ ],
+ "0x755db": [
+  "MusicTaskRun",
+  "task loop condition in InitMusicTimer; StopMusicTask clears it"
+ ],
+ "0x755e0": [
+  "MusicTaskStack",
+  "0x300-byte stack AllocMem'd for 'Music.task' in StartMusicTask"
+ ],
+ "0x75700": [
+  "PrinterReady",
+  "OpenPrinter sets 1; PrinterPutChar sets 0 on Write failure; returned by PrinterOk"
+ ],
+ "0x75702": [
+  "PrinterHandle",
+  "DOS handle from Open(\"PAR:\") used by PrinterPutChar/ClosePrinter"
+ ],
+ "0x75710": [
+  "NoiseWave",
+  "0x200 bytes of random chip data allocated in InitSound"
+ ],
+ "0x75714": [
+  "ToneWaveLong",
+  "0x6c-byte chip waveform (copied from 0x73eb8) used by SoundTone for high periods"
+ ],
+ "0x75718": [
+  "ToneWaveMid",
+  "0x36-byte chip waveform (copied from 0x73e82) used by SoundTone for mid periods"
+ ],
+ "0x75720": [
+  "SampleLibrary",
+  "resource id set by SetSampleLibrary; PlaySampleAtRate/Repeat take GlibEntryAddr from it"
+ ],
+ "0x7572e": [
+  "GadgetBuffer",
+  "AllocBlockShort(n*32) in InitGadgets; BeginGadgets copies it to GadgetTable"
+ ],
+ "0x75732": [
+  "MaxGadgets",
+  "InitGadgets p1; AddUiGadget errors 'To many dialog items (%d/%d)'"
+ ],
+ "0x75776": [
+  "BlankPointerData",
+  "0x4c-byte zeroed chip block passed to SetPointer by HidePointer"
+ ],
+ "0x7577e": [
+  "ShiftHeld",
+  "InputHandler sets from qualifier bits 0/1 (LSHIFT/RSHIFT); returned by FUN_5a10c"
+ ],
+ "0x75786": [
+  "RightReleaseX",
+  "MouseButtonEvent 0xe9 (right up) stores X; returned by GetMouseRelease"
+ ],
+ "0x75788": [
+  "RightReleaseY",
+  "MouseButtonEvent 0xe9 (right up) stores Y; returned by GetMouseRelease"
+ ],
+ "0x7578e": [
+  "LeftReleaseX",
+  "MouseButtonEvent 0xe8 (left up) stores X; returned by GetMouseRelease"
+ ],
+ "0x75790": [
+  "LeftReleaseY",
+  "MouseButtonEvent 0xe8 (left up) stores Y; returned by GetMouseRelease"
+ ],
+ "0x757c9": [
+  "MenuHotkeys",
+  "hotkey char of each menu entry (stride 2) written by BuildMenuHotkeys, matched in ListMenu/WaitMenuChoice"
+ ],
+ "0x75b16": [
+  "LoadedPicFileName",
+  "name of the loaded pic file; LoadPicFile compares and strcpy's into it"
+ ],
+ "0x75b41": [
+  "SavedPicIndex",
+  "CampMenu saves the loaded pic index (0x75b40) here; EnterArea/InitGame reset to 0xff"
+ ],
+ "0x75b92": [
+  "CloudPool",
+  "PoolAlloc/PoolFree pool of 0x22-byte cloud records (InitCloudPool, SpellCreateCloud, AgeClouds)"
+ ],
+ "0x75e22": [
+  "CombatEndRound",
+  "combat ends when round counter 0x75e21 reaches it; reset to round+15 on every attack (AttackTarget)"
+ ],
+ "0x75f30": [
+  "CombatTurnPool",
+  "PoolAlloc/PoolFree pool of 0x1a-byte CombatTurn records (InitCombatTurnPool, InitCombatants, FreePlayer)"
+ ],
+ "0x76092": [
+  "DeployMasks",
+  "[side][group][6][11] placement masks built by SetupDeployGroups, read by TryPlaceCombatant"
+ ],
+ "0x76412": [
+  "SavedPartyFacing",
+  "PlaceCombatants saves PartyFacing here and restores it afterwards"
+ ],
+ "0x76413": [
+  "DeployFacing",
+  "facing for which DeployMasks were built; SetupDeployGroups rebuilds when PartyFacing differs (0xff = invalid)"
+ ],
+ "0x76414": [
+  "DeployShape",
+  "formation index (4 or facing/2) selecting the row ranges at 0x70ce5 in SetupDeployGroups"
+ ],
+ "0x76954": [
+  "LastThrownItem",
+  "copy of the last thrown weapon appended to TreasureItems in AttackTarget; list scan stops at it"
+ ],
+ "0x76963": [
+  "LastMoveDirection",
+  "MonsterMove stores the step direction; reversing it counts as a deviation; MonsterTurn resets to 8"
+ ],
+ "0x769aa": [
+  "TargetMinWeaponPlus",
+  "from target's effects in AiReadyBestWeapon; AiRateWeapon rejects weapons whose plus (+0x27) is lower"
+ ],
+ "0x769b2": [
+  "AiSpellCandidates",
+  "0x11a-byte word list filled by AiSortCombatSpells in AiChooseSpell, walked by AiNextSpellCandidate"
+ ],
+ "0x76e45": [
+  "AimPrevX",
+  "screen X of previous aim target (CombatantPos) used as AnimateMissile source in AimCycleTarget"
+ ],
+ "0x76e46": [
+  "AimPrevY",
+  "screen Y of previous aim target used as AnimateMissile source in AimCycleTarget"
+ ],
+ "0x76e4f": [
+  "AimCycleStep",
+  "step passed to AimCycleTarget by AimCursor (0 = stay, +-1 = next/prev)"
+ ],
+ "0x76e68": [
+  "AreaTargetGrid",
+  "0xab2-byte 37x37 word score grid allocated in AllocGameMemory, filled by CombatSpellTargets"
+ ],
+ "0x76e77": [
+  "SavedIconHead",
+  "icon_head saved by IconHeadPickClick, restored by CancelIconHeadPick"
+ ],
+ "0x76e7c": [
+  "SavedIconBody",
+  "icon_body saved by IconBodyPickClick, restored by CancelIconBodyPick"
+ ],
+ "0x76e91": [
+  "AlignmentAllowed",
+  "FixAlignmentForClass: set when the chosen alignment is in the class's allowed list (0x7123f)"
+ ],
+ "0x76e92": [
+  "MoralAxisFitFound",
+  "ClassGadgetClick: set when varying the good/evil axis yields an allowed alignment"
+ ],
+ "0x76e94": [
+  "LawAxisFitFound",
+  "ClassGadgetClick: set when varying the law/chaos axis yields an allowed alignment"
+ ],
+ "0x77929": [
+  "GroundColour",
+  "SetSkyGround p4; DrawSkyGround fills the lower band (y 0x3e, h 0x2a) with it"
+ ],
+ "0x7792a": [
+  "HorizonColour",
+  "SetSkyGround p3; DrawSkyGround fills the 2-line band at y 0x3c with it"
+ ],
+ "0x77940": [
+  "ReadiedWeight",
+  "RecalcStats sums weight of readied items into it"
+ ],
+ "0x779ec": [
+  "BackdropPicture",
+  "'back1' picture loaded by LoadBackdrop, drawn by DrawSkyGround, freed by FreeBackdrop"
+ ],
+ "0x779f0": [
+  "SkyGroundPicture",
+  "'skygrnd1' picture loaded and drawn by DrawSkyGround"
+ ],
+ "0x77a09": [
+  "SavedGameFlags",
+  "AdventureLoop saves GameVars->flags&1 here around a forced redraw and restores it"
+ ],
+ "0x77a1c": [
+  "EncounterPic",
+  "close-up pic id from EclSetupMonster operand 3, passed to LoadSprite"
+ ],
+ "0x77a1d": [
+  "EncounterSprite",
+  "sprite id from EclSetupMonster operand 1, passed to LoadSprite (also EclApproach)"
+ ],
+ "0x77ab8": [
+  "PicLastFrame",
+  "frame count-1 set by LoadPicFile; animation index wraps past it (EclCall, WaitMenuEvent)"
+ ],
+ "0x77acc": [
+  "TextWindowColour",
+  "SetTextWindow p5; fill colour for ClearTextWindow and PrintAt in PrintWrapped"
+ ],
+ "0x77acd": [
+  "TextWindowBottom",
+  "SetTextWindow p4; PrintWrapped waits+clears when cursor row passes it"
+ ],
+ "0x77acf": [
+  "TextWindowTop",
+  "SetTextWindow p2; ClearTextWindow resets the cursor row to it"
+ ],
+ "0x77ad0": [
+  "TextWindowLeft",
+  "SetTextWindow p1; ClearTextWindow resets the cursor column to it"
+ ],
+ "0x77ad1": [
+  "TextWindowHasText",
+  "set by PrintWrapped after printing, cleared by ClearTextWindow; decides whether to wait before clearing"
+ ],
+ "0x77ad4": [
+  "ComSprPicture",
+  "temporary 'COMSPR' picture loaded in InitGame, copied into the combat sprite library, then freed"
+ ],
+ "0x77ae8": [
+  "PrevAreaStyle",
+  "GameVars->area_style saved before LoadSavedGame/LoadImportParty, compared afterwards"
+ ],
+ "0x77b24": [
+  "ProtectionTries",
+  "copy-protection attempt counter in JournalWordCheck (max 3)"
+ ],
+ "0x77b25": [
+  "ProtectionAnswer",
+  "expected journal word decoded by DecodeJournalWord in JournalWordCheck"
+ ],
+ "0x77b4f": [
+  "ProtectionWordIndex",
+  "random word number within the journal entry asked in JournalWordCheck"
+ ],
+ "0x77c14": [
+  "SpellMenuItems",
+  "Item* per spell menu entry (0x33) recorded by AddItemSpells, read back in SpellListMenu"
+ ],
+ "0x77d78": [
+  "WallDefs",
+  "0x924 block allocated in AllocViewMemory, WALLDEF data loaded into it by LoadWallSet (0x30c per set)"
+ ],
+ "0x77d8e": [
+  "DualClassChoice",
+  "ListMenu result in DualClassMenu"
+ ],
+ "0x77f66": [
+  "BlitBPtr",
+  "blitter shadow written to BLTBPT ($DFF04C) in BlitStart"
+ ],
+ "0x77f74": [
+  "BlitBMod",
+  "blitter shadow BLTBMOD (low word of the long written to $DFF060) in BlitStart"
+ ],
+ "0x77f7e": [
+  "BlitAData",
+  "blitter shadow written to BLTADAT ($DFF074) in BlitStart"
+ ],
+ "0x77f90": [
+  "StartupStackPtr",
+  "SP saved in StartupCode; used to locate the stack base in FUN_5a4d6"
+ ],
+ "0x77fb6": [
+  "ExitHandlerList",
+  "linked list of exit handlers called in order by the exit routine FUN_5ab88"
+ ],
+ "0x721b0": [
+  "PictureGroup",
+  "set by SetPictureGroup; disk/group id for LoadFromDisk/LoadTileLibrary in LoadPicture"
+ ],
+ "0x721b1": [
+  "DrawingOnFront",
+  "set by DrawOnFrontScreen after SelectDrawBuffer(0); UpdateScreen swaps back and clears it"
+ ],
+ "0x721b2": [
+  "DrawMode",
+  "set by SetDrawMode (2 = forces UpdateScreen); tested by DrawOnFrontScreen/UpdateScreen"
+ ],
+ "0x772b7": [
+  "AreaJustEntered",
+  "set by EclStartArea; UpdateAfterMove forces a full redraw then clears it"
+ ],
+ "0x7119e": [
+  "RaceAgeLimit1",
+  "per race (stride 10) age threshold: strength +1 above it (ApplyAbilityLimits); elf 550"
+ ],
+ "0x711a0": [
+  "RaceAgeLimit2",
+  "second age threshold: strength -1, intelligence/wisdom +1; elf 875"
+ ],
+ "0x711a2": [
+  "RaceAgeLimit3",
+  "third age threshold: strength -2; elf 1200"
+ ],
+ "0x711a4": [
+  "RaceAgeLimit4",
+  "fourth age threshold: strength -1; elf 1600 (AD&D thresholds shifted by one step)"
  ]
 }

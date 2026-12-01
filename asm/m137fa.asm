@@ -29,14 +29,14 @@
 	xref	_GameVars
 	xref	_GameMode
 	xref	_DAT_75b81
-	xref	_DAT_75cf2
-	xref	_DAT_75cf3
+	xref	_SideCounts
+	xref	_EnemySideCount
 	xref	_ChooseSpellTargetsHook
 	xref	_TurnOrder
 	xref	_DAT_75d00
-	xref	_DAT_75e20
-	xref	_DAT_75e21
-	xref	_DAT_75e22
+	xref	_TurnOrderIndex
+	xref	_CombatRound
+	xref	_CombatEndRound
 	xref	_DemoMode
 	xref	_DAT_75e24
 
@@ -163,9 +163,9 @@ _CombatMainLoop:
 	jsr	_ALV_7003c(a4)                     ; far call -> _SetCombatControl
 	jsr	_StartCombat
 	clr.b	-1(a5)
-	tst.b	_DAT_75cf2(a4)
+	tst.b	_SideCounts(a4)
 	beq.w	_LAB_13914
-	tst.b	_DAT_75cf3(a4)
+	tst.b	_EnemySideCount(a4)
 	bne.w	_LAB_1391a
 _LAB_13914:
 	move.b	#1,-1(a5)
@@ -200,7 +200,7 @@ _LAB_1396a:
 	clr.b	46(a0)
 	jsr	_BuildTurnOrder(pc)
 	move.l	_DAT_75d00(a4),-6(a5)
-	move.b	#1,_DAT_75e20(a4)
+	move.b	#1,_TurnOrderIndex(a4)
 _LAB_13982:
 	tst.l	-6(a5)
 	beq.w	_LAB_13a26
@@ -210,26 +210,26 @@ _LAB_13982:
 	bne.w	_LAB_13a26
 	move.l	-6(a5),-(sp)
 	jsr	_CombatantTurn
-	addq.b	#1,_DAT_75e20(a4)
-	cmpi.b	#$48,_DAT_75e20(a4)
+	addq.b	#1,_TurnOrderIndex(a4)
+	cmpi.b	#$48,_TurnOrderIndex(a4)
 	addq.w	#4,sp
 	bls.w	_LAB_139b4
 	clr.l	-6(a5)
 	bra.w	_LAB_139c6
 _LAB_139b4:
 	moveq	#0,d0
-	move.b	_DAT_75e20(a4),d0
+	move.b	_TurnOrderIndex(a4),d0
 	asl.l	#2,d0
 	lea	_TurnOrder(a4),a0
 	move.l	0(a0,d0.l),-6(a5)
 _LAB_139c6:
 	jsr	_ALV_70264(a4)                     ; far call -> _CountCombatSides
-	tst.b	_DAT_75cf2(a4)
+	tst.b	_SideCounts(a4)
 	beq.w	_LAB_139e0
-	tst.b	_DAT_75cf3(a4)
+	tst.b	_EnemySideCount(a4)
 	beq.w	_LAB_139e0
-	move.b	_DAT_75e21(a4),d0
-	cmp.b	_DAT_75e22(a4),d0
+	move.b	_CombatRound(a4),d0
+	cmp.b	_CombatEndRound(a4),d0
 	bcs.w	_LAB_139ec
 _LAB_139e0:
 	tst.b	d4

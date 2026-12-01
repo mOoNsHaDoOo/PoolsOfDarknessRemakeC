@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile ULONG Combatants;
-extern volatile BYTE DAT_75e28;
-extern volatile UBYTE DAT_76963;
 extern volatile UBYTE DAT_76964;
-extern volatile BYTE DAT_76965;
 extern volatile UBYTE DAT_76966;
+extern volatile BYTE HasAmmunition;
 extern ItemType * volatile ItemTypes;
 extern __far BYTE LAB_17468[];
 extern __far BYTE LAB_17471[];
+extern volatile UBYTE LastMoveDirection;
+extern volatile BYTE MagicOn;
 extern Player * volatile PartyList;
 
 /*
@@ -37,7 +37,7 @@ BYTE MonsterTurn(Player *p1)
   WORD p3_00;
 
   
-  DAT_76963 = 8;
+  LastMoveDirection = 8;
   DAT_76964 = 0;
   DAT_76966 = 0;
   bVar5 = 0;
@@ -70,7 +70,7 @@ BYTE MonsterTurn(Player *p1)
         cVar3 = MonsterEndTurn(p1);
         bVar6 = cVar3 == '\0';
       }
-      DAT_76965 = '\0';
+      HasAmmunition = '\0';
       bVar4 = 1;
       if (p1->readied[0] != (Item *)0x0) {
         bVar4 = ItemTypes[p1->readied[0]->type].range;
@@ -95,10 +95,10 @@ BYTE MonsterTurn(Player *p1)
         cVar3 = CombatantX(p1);
         cVar3 = LineOfSight((WORD)cVar3,iVar1,p3,(LONG)p4,(UBYTE *)p5);
         if ((cVar3 != '\0') && ((*(UWORD *)((UBYTE *)frame_ + 8)) >> 1 <= (UWORD)bVar4)) {
-          DAT_76965 = 1;
+          HasAmmunition = 1;
         }
       }
-      if (DAT_76965 == '\0') {
+      if (HasAmmunition == '\0') {
         bVar4 = CombatantsNear(p1,(UWORD)bVar4,0);
         if (bVar4 == 0) {
           cVar3 = AiPickTarget(p1,0xff,0,0,0);
@@ -121,7 +121,7 @@ BYTE MonsterTurn(Player *p1)
              (cVar3 = CombatantsNear(p1,1,0), cVar3 == '\0')) {
             cVar3 = CombatantDistance(p1,p2);
             if ((cVar3 == 1) || (cVar3 = CanAttack(p1,p2,0), cVar3 != '\0')) {
-              DAT_76965 = 1;
+              HasAmmunition = 1;
             }
           }
           else {
@@ -130,7 +130,7 @@ BYTE MonsterTurn(Player *p1)
           }
         }
       }
-      if (DAT_76965 != '\0') {
+      if (HasAmmunition != '\0') {
         bVar4 = DirectionToward(p1,p2);
         uVar2 = (UWORD)bVar4;
         p3_00 = 2;
@@ -139,14 +139,14 @@ BYTE MonsterTurn(Player *p1)
         cVar3 = CombatantX(p1);
         CenterView((WORD)cVar3,iVar1,p3_00,uVar2);
       }
-      if (DAT_76965 != '\0') {
+      if (HasAmmunition != '\0') {
         cVar3 = CombatSweep(p1,p2);
         if (cVar3 == '\0') {
           RecordAttack(p1,p2);
           (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
           cVar3 = HasRangedWeapon(p1);
           if (cVar3 != '\0') {
-            DAT_76965 = GetAmmunition(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
+            HasAmmunition = GetAmmunition(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)));
             cVar3 = IsThrowingWeaponReadied(p1);
             if ((cVar3 != '\0') && (cVar3 = CombatantDistance(p1,p2), cVar3 == 1)) {
               (*(Player * *)((UBYTE *)frame_ + 4)) = (Player *)0x0;
@@ -207,8 +207,8 @@ BYTE CheckCombatHotkeys(Player *p1)
   if (cVar1 != '\0') {
     cVar1 = ReadGameKey();
     if (cVar1 == '\r') {
-      DAT_75e28 = DAT_75e28 == '\0';
-      if ((UBYTE)DAT_75e28) {
+      MagicOn = MagicOn == '\0';
+      if ((UBYTE)MagicOn) {
         ShowStatus((LONG)LAB_17468 /* "Magic On" */);
       }
       else {

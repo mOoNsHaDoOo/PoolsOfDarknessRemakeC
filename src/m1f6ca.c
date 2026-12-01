@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_7499e;
-extern volatile UWORD DAT_749b4;
-extern volatile UWORD DAT_749b6;
+extern volatile UWORD AlignmentLawAxis;
+extern volatile UWORD AlignmentMoralAxis;
+extern volatile UWORD ClassListChoice;
+extern volatile UWORD CreationLabelColour;
 extern volatile UWORD DAT_749b8;
-extern volatile UWORD DAT_749ba;
-extern volatile UWORD DAT_749bc;
 extern volatile UWORD DAT_749be;
 extern volatile BYTE EditorCancelled;
+extern volatile UWORD EditorTextColour;
 extern Player * volatile NewCharacter;
 
 /*
@@ -23,15 +23,15 @@ BYTE PickRaceClassScreen(void)
 
 {
   EditorCancelled = '\0';
-  DAT_7499e = 10;
-  DAT_749b4 = 0xf;
+  EditorTextColour = 10;
+  CreationLabelColour = 0xf;
   DrawCreationLabels();
   UpdateScreen();
   DAT_749be = 6;
-  DAT_749bc = 1;
-  DAT_749ba = 1;
+  AlignmentLawAxis = 1;
+  AlignmentMoralAxis = 1;
   DAT_749b8 = 1;
-  DAT_749b6 = 3;
+  ClassListChoice = 3;
   NewCharacter->race = 5;
   NewCharacter->alignment = 0;
   NewCharacter->sex = 0;

@@ -15,7 +15,7 @@
 	xref	_DAT_74ff2
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_757c6
+	xref	_SpecialChoiceFlag
 	xref	_PooledMoney
 	xref	_TreasureItems
 
@@ -46,7 +46,7 @@ _LAB_3f580:
 	beq.w	_LAB_3f5b2
 	cmpi.b	#$1b,-5(a5)
 	bne.w	_LAB_3f5b8
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_3f5b8
 _LAB_3f5b2:
 	moveq	#1,d4

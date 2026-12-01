@@ -24,9 +24,9 @@
 	xref	_DAT_721cc
 	xref	_DAT_721e2
 	xref	_DAT_721f8
-	xref	_DAT_76ae0
+	xref	_ItemPool
 	xref	_TreasureItems
-	xref	_DAT_76e96
+	xref	_ItemDataBlock
 
 	section	text,code
 
@@ -94,7 +94,7 @@ _LAB_30702:
 	move.b	d4,d0
 	muls.w	#$14,d0
 	movea.l	d0,a1
-	adda.l	_DAT_76e96(a4),a1
+	adda.l	_ItemDataBlock(a4),a1
 	move.l	(a1)+,(a0)+
 	move.l	(a1)+,(a0)+
 	move.l	(a1)+,(a0)+
@@ -114,7 +114,7 @@ _LAB_3071e:
 	tst.l	_TreasureItems(a4)
 	lea	10(sp),sp
 	bne.w	_LAB_3077c
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -129,7 +129,7 @@ _LAB_30772:
 	bra.w	_LAB_307ae
 _LAB_3077c:
 	movea.l	_TreasureItems(a4),a2
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	pea	_TreasureItems(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc

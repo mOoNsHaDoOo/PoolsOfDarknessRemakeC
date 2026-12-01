@@ -18,10 +18,10 @@
 	xref	_ALV_70ada
 	xref	_ALV_70b28
 	xref	_ALV_70b9a
-	xref	_DAT_7385e
-	xref	_DAT_7572b
-	xref	_DAT_7572c
-	xref	_DAT_77d98
+	xref	_WaitPointerImage
+	xref	_GadgetsActive
+	xref	_GadgetCount
+	xref	_WaitPointerFrame
 	xref	_GadgetTable
 
 	section	text,code
@@ -51,7 +51,7 @@ _LAB_58abe:
 	addq.w	#1,d2
 	adda.l	#$20,a2
 _LAB_58ac6:
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	bge.w	_LAB_58ae6
 	move.w	-4(a5),-(sp)
 	move.w	-2(a5),-(sp)
@@ -65,7 +65,7 @@ _LAB_58ac6:
 _LAB_58ae6:
 	tst.w	d3
 	beq.w	_LAB_58b46
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	bge.w	_LAB_58b42
 	move.w	-4(a5),-(sp)
 	move.w	-2(a5),-(sp)
@@ -101,30 +101,30 @@ _LAB_58b40:
 _LAB_58b42:
 	jsr	_ALV_70b28(a4)                     ; far call -> _ErrorBuzz
 _LAB_58b46:
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	bge.w	_LAB_58b6a
 	tst.w	20(a2)
 	beq.w	_LAB_58b58
 	move.w	20(a2),d3
 	bra.w	_LAB_58b68
 _LAB_58b58:
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	bge.w	_LAB_58b62
 	moveq	#1,d0
 	bra.w	_LAB_58b66
 _LAB_58b62:
-	move.w	_DAT_77d98(a4),d0
+	move.w	_WaitPointerFrame(a4),d0
 _LAB_58b66:
 	move.w	d0,d3
 _LAB_58b68:
 	bra.w	_LAB_58b7c
 _LAB_58b6a:
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	bge.w	_LAB_58b74
 	moveq	#2,d0
 	bra.w	_LAB_58b7a
 _LAB_58b74:
-	move.w	_DAT_77d98(a4),d0
+	move.w	_WaitPointerFrame(a4),d0
 	addq.w	#1,d0
 _LAB_58b7a:
 	move.w	d0,d3
@@ -132,12 +132,12 @@ _LAB_58b7c:
 	tst.w	d3
 	blt.w	_LAB_58b9a
 	move.w	d3,-(sp)
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	bge.w	_LAB_58b8c
 	moveq	#0,d0
 	bra.w	_LAB_58b90
 _LAB_58b8c:
-	move.w	_DAT_7385e(a4),d0
+	move.w	_WaitPointerImage(a4),d0
 _LAB_58b90:
 	move.w	d0,-(sp)
 	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
@@ -160,7 +160,7 @@ _LAB_58bb8:
 	addq.w	#1,d2
 	adda.l	#$20,a2
 _LAB_58bc0:
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	bge.w	_LAB_58bd8
 	move.w	d3,-(sp)
 	move.w	#5,-(sp)
@@ -171,7 +171,7 @@ _LAB_58bc0:
 	addq.w	#8,sp
 	beq.w	_LAB_58bb8
 _LAB_58bd8:
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	bge.w	_LAB_58c1e
 	move.w	#$13,-(sp)
 	move.l	a2,-(sp)
@@ -212,12 +212,12 @@ _LAB_58c22:
 ;----------------------------------------------------------------------
 _EndGadgets:
 	move.w	#6,-(sp)
-	move.w	_DAT_7572c(a4),d0
+	move.w	_GadgetCount(a4),d0
 	subq.w	#1,d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	jsr	_GadgetBroadcast
-	clr.b	_DAT_7572b(a4)
+	clr.b	_GadgetsActive(a4)
 	addq.w	#6,sp
 	rts
 
@@ -229,7 +229,7 @@ _EndGadgets:
 _GadgetMessage:
 	movem.l	d2,-(sp)
 	move.w	8(sp),d2
-	tst.b	_DAT_7572b(a4)
+	tst.b	_GadgetsActive(a4)
 	bne.w	_LAB_58d04
 _LAB_58cfe:
 	movem.l	(sp)+,d2
@@ -237,10 +237,10 @@ _LAB_58cfe:
 _LAB_58d04:
 	tst.w	d2
 	blt.w	_LAB_58d0e
-	cmp.w	_DAT_7572c(a4),d2
+	cmp.w	_GadgetCount(a4),d2
 	blt.w	_LAB_58d20
 _LAB_58d0e:
-	move.w	_DAT_7572c(a4),-(sp)
+	move.w	_GadgetCount(a4),-(sp)
 	move.w	d2,-(sp)
 	pea	_LAB_58d4e(pc)
 	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError

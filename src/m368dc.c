@@ -6,16 +6,16 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
+extern UBYTE CurrentWallSet;
 extern Player * volatile DAT_74e24;
-extern UBYTE DAT_75f2c;
 extern UBYTE DAT_75f2e;
-extern volatile UWORD DAT_772d2;
-extern UBYTE DAT_7743c;
 extern volatile UBYTE DAT_77a72;
 extern UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern Player * volatile PartyList;
 extern UBYTE PartyX;
+extern volatile UWORD PlayerPool;
+extern UBYTE PrevGameMode;
 
 /*
  * ReadSaveGame   [$368dc, original module m368dc]
@@ -39,9 +39,9 @@ WORD ReadSaveGame(WORD p1)
   
   sVar2 = FileRead(p1,(LONG)&GameVars->unk_001,0x400);
   sVar3 = FileRead(p1,(LONG)&PartyX,6);
-  sVar4 = FileRead(p1,(LONG)&DAT_7743c,1);
+  sVar4 = FileRead(p1,(LONG)&PrevGameMode,1);
   sVar5 = FileRead(p1,(LONG)&GameMode,1);
-  sVar6 = FileRead(p1,(LONG)&DAT_75f2c,2);
+  sVar6 = FileRead(p1,(LONG)&CurrentWallSet,2);
   sVar7 = FileRead(p1,(LONG)&DAT_75f2e,2);
   sVar8 = FileRead(p1,(LONG)&(*(WORD *)((UBYTE *)frame_ + 6)),2);
   bVar1 = (((((sVar2 != 0x400 || sVar3 != 6) || sVar4 != 1) || sVar5 != 1) || sVar6 != 2) ||
@@ -50,12 +50,12 @@ WORD ReadSaveGame(WORD p1)
   GameVars->party_count = 0;
   iVar10 = 0;
   while ((iVar10 < (*(WORD *)((UBYTE *)frame_ + 6)) && (!bVar1))) {
-    PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
+    PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&PlayerPool);
     DAT_74e24 = (*(Player * *)((UBYTE *)frame_ + 2));
     cVar9 = ReadCharacterFile(p1);
     bVar1 = (UBYTE)(bVar1 | cVar9 == '\0');
     if (bVar1) {
-      PoolFree((LONG)(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&DAT_772d2);
+      PoolFree((LONG)(*(Player * *)((UBYTE *)frame_ + 2)),0x194,(UBYTE *)&PlayerPool);
     }
     else {
       RecalcStats((*(Player * *)((UBYTE *)frame_ + 2)));

@@ -56,7 +56,7 @@
 	xref	_CombatOccupancy
 	xref	_CombatantCount
 	xref	_DAT_77945
-	xref	_DAT_77981
+	xref	_CombatantViewY
 
 	section	text,code
 
@@ -174,7 +174,7 @@ _RedrawCombatCell:
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	-1(a5),d0
-	lea	_DAT_77981(a4),a0
+	lea	_CombatantViewY(a4),a0
 	move.b	0(a0,d0.w),d0
 	ext.w	d0
 	move.w	d0,-(sp)
@@ -304,7 +304,7 @@ _LAB_48e6c:
 	sub.w	4(a1),d0
 	moveq	#0,d1
 	move.b	d2,d1
-	lea	_DAT_77981(a4),a0
+	lea	_CombatantViewY(a4),a0
 	move.b	d0,0(a0,d1.w)
 _LAB_48ec8:
 	addq.b	#1,d2
@@ -358,7 +358,7 @@ _LAB_48f8c:
 	move.b	0(a0,d0.w),d2
 	moveq	#0,d0
 	move.b	13(a5),d0
-	lea	_DAT_77981(a4),a0
+	lea	_CombatantViewY(a4),a0
 	move.b	0(a0,d0.w),d3
 	move.b	d2,d0
 	ext.w	d0

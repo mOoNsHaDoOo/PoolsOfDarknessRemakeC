@@ -5,13 +5,13 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_73e12;
 extern volatile UBYTE DAT_755c0;
-extern UBYTE * volatile DAT_755d6;
-extern volatile BYTE DAT_755da;
-extern volatile UBYTE DAT_755db;
-extern UBYTE * volatile DAT_755e0;
-extern UBYTE * volatile DAT_755e4;
+extern volatile BYTE GamePortOpen;
+extern UBYTE * volatile GamePortRequest;
+extern UBYTE * volatile MusicTask;
+extern volatile BYTE MusicTaskAlive;
+extern volatile UBYTE MusicTaskRun;
+extern UBYTE * volatile MusicTaskStack;
 
 /*
  * StopMusicTask   [$54d6c, original module m54d6c]
@@ -20,12 +20,12 @@ extern UBYTE * volatile DAT_755e4;
 void StopMusicTask(void)
 
 {
-  DAT_755db = 0;
+  MusicTaskRun = 0;
   do {
-  } while (DAT_755da != '\0');
-  RemTask(DAT_755e4);
-  FreeMem(DAT_755e0,0x300);
-  FreeMem(DAT_755e4,0x5c);
+  } while (MusicTaskAlive != '\0');
+  RemTask(MusicTask);
+  FreeMem(MusicTaskStack,0x300);
+  FreeMem(MusicTask,0x5c);
   return;
 }
 
@@ -36,10 +36,10 @@ void StopMusicTask(void)
 void GamePortQueueRead(void)
 
 {
-  *(UWORD *)(DAT_755d6 + 0x1c) = 9;
-  *(UBYTE **)(DAT_755d6 + 0x28) = &DAT_755c0;
-  *(ULONG *)(DAT_755d6 + 0x24) = 0x16;
-  SendIO(DAT_755d6);
+  *(UWORD *)(GamePortRequest + 0x1c) = 9;
+  *(UBYTE **)(GamePortRequest + 0x28) = &DAT_755c0;
+  *(ULONG *)(GamePortRequest + 0x24) = 0x16;
+  SendIO(GamePortRequest);
   return;
 }
 
@@ -52,17 +52,17 @@ void CloseGamePort(void)
 {
   UBYTE local_5;
   
-  if (DAT_73e12 != '\0') {
-    AbortIO(DAT_755d6);
-    *(UWORD *)(DAT_755d6 + 0x1c) = 0xb;
-    *(ULONG *)(DAT_755d6 + 0x24) = 1;
+  if (GamePortOpen != '\0') {
+    AbortIO(GamePortRequest);
+    *(UWORD *)(GamePortRequest + 0x1c) = 0xb;
+    *(ULONG *)(GamePortRequest + 0x24) = 1;
     local_5 = 0;
-    *(UBYTE **)(DAT_755d6 + 0x28) = &local_5;
-    DoIO(DAT_755d6);
-    CloseDevice(DAT_755d6);
-    DeletePort(*(UBYTE **)(DAT_755d6 + 0xe));
-    DeleteStdIO((LONG)DAT_755d6);
-    DAT_73e12 = '\0';
+    *(UBYTE **)(GamePortRequest + 0x28) = &local_5;
+    DoIO(GamePortRequest);
+    CloseDevice(GamePortRequest);
+    DeletePort(*(UBYTE **)(GamePortRequest + 0xe));
+    DeleteStdIO((LONG)GamePortRequest);
+    GamePortOpen = '\0';
   }
   return;
 }

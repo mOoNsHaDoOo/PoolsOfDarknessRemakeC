@@ -13,7 +13,7 @@
 	xref	_FirstSpellTarget
 	xref	_DamageAmount
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -28,7 +28,7 @@
 ;----------------------------------------------------------------------
 _SpellPowerWordKill:
 	movem.l	d2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	tst.b	_SpellTargetCount(a4)
 	bls.w	_LAB_44162
 	tst.l	_FirstSpellTarget(a4)

@@ -26,13 +26,13 @@
 	xref	_ALV_70bbe
 	xref	_DAT_74992
 	xref	_DAT_749a4
-	xref	_DAT_749a6
-	xref	_DAT_749a8
+	xref	_IconGridClickY
+	xref	_IconGridClickX
 	xref	_IconEditorMode
 	xref	_CurrentPlayer
-	xref	_DAT_76e7c
-	xref	_DAT_76e7e
-	xref	_DAT_76e80
+	xref	_SavedIconBody
+	xref	_BodyGridRow
+	xref	_BodyGridCol
 
 	section	text,code
 
@@ -70,15 +70,15 @@ _BodyGridClick:
 	move.w	-2(a5),d0
 	ext.l	d0
 	divs.w	#$c,d0
-	move.w	d0,_DAT_76e7e(a4)
+	move.w	d0,_BodyGridRow(a4)
 	move.w	-4(a5),d0
 	ext.l	d0
 	divs.w	#$c,d0
-	move.w	d0,_DAT_76e80(a4)
-	move.w	_DAT_76e7e(a4),d0
+	move.w	d0,_BodyGridCol(a4)
+	move.w	_BodyGridRow(a4),d0
 	muls.w	#7,d0
 	move.w	d0,d2
-	add.w	_DAT_76e80(a4),d2
+	add.w	_BodyGridCol(a4),d2
 	cmp.w	_DAT_74992(a4),d2
 	lea	18(sp),sp
 	beq.w	_LAB_1ccbe
@@ -113,11 +113,11 @@ _BodyGridClick:
 	move.w	#$1f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	move.w	_DAT_76e7e(a4),-(sp)
-	move.w	_DAT_76e80(a4),-(sp)
+	move.w	_BodyGridRow(a4),-(sp)
+	move.w	_BodyGridCol(a4),-(sp)
 	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	moveq	#0,d0
-	move.b	_DAT_76e7c(a4),d0
+	move.b	_SavedIconBody(a4),d0
 	add.w	d2,d0
 	ext.l	d0
 	divs.w	#$20,d0
@@ -129,21 +129,21 @@ _BodyGridClick:
 	move.w	#$f,-(sp)
 	clr.w	-(sp)
 	clr.w	-(sp)
-	move.w	_DAT_76e7e(a4),-(sp)
-	move.w	_DAT_76e80(a4),-(sp)
+	move.w	_BodyGridRow(a4),-(sp)
+	move.w	_BodyGridCol(a4),-(sp)
 	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
 	lea	44(sp),sp
 	bra.w	_LAB_1ccfc
 _LAB_1ccbe:
 	move.w	d3,d0
-	sub.w	_DAT_749a8(a4),d0
+	sub.w	_IconGridClickX(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#5,d0
 	addq.w	#2,sp
 	bge.w	_LAB_1ccfc
 	move.w	d4,d0
-	sub.w	_DAT_749a6(a4),d0
+	sub.w	_IconGridClickY(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
 	cmpi.w	#5,d0
@@ -157,8 +157,8 @@ _LAB_1ccbe:
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#4,sp
 _LAB_1ccfc:
-	move.w	d3,_DAT_749a8(a4)
-	move.w	d4,_DAT_749a6(a4)
+	move.w	d3,_IconGridClickX(a4)
+	move.w	d4,_IconGridClickY(a4)
 	move.w	d2,_DAT_74992(a4)
 	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
 	movem.l	(sp)+,d2-d4
@@ -174,10 +174,10 @@ _LAB_1ccfc:
 ;----------------------------------------------------------------------
 _ChooseIconBody:
 	jsr	_DrawBodyChoices
-	clr.w	_DAT_76e7e(a4)
-	clr.w	_DAT_76e80(a4)
-	clr.w	_DAT_749a8(a4)
-	clr.w	_DAT_749a6(a4)
+	clr.w	_BodyGridRow(a4)
+	clr.w	_BodyGridCol(a4)
+	clr.w	_IconGridClickX(a4)
+	clr.w	_IconGridClickY(a4)
 	clr.w	_DAT_749a4(a4)
 	clr.w	_DAT_74992(a4)
 	jsr	_ALV_704f8(a4)                     ; far call -> _InvalidateMenuBar

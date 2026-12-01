@@ -9,9 +9,9 @@ extern volatile UBYTE DAT_74d7c;
 extern UBYTE * volatile DAT_74d7e;
 extern volatile WORD DAT_74d82;
 extern volatile WORD DAT_74d84;
-extern volatile WORD DAT_74d86;
 extern __far BYTE LAB_2c378[];
 extern __far BYTE LAB_2c37f[];
+extern volatile WORD PictureLoadId;
 
 /*
  * LoadFrameLibrary   [$2c2f0, original module m2c2f0]
@@ -29,7 +29,7 @@ void LoadFrameLibrary(WORD p1,UBYTE *p2,WORD p3,WORD p4)
   cVar1 = SetupResourceGroup((LONG)auStack_53,p4);
   if (cVar1 == '\0') {
     DAT_74d7e = auStack_53;
-    DAT_74d86 = p3;
+    PictureLoadId = p3;
     DAT_74d84 = p4;
     DAT_74d82 = (BYTE)p1 + -0x30;
     DAT_74d7c = 0;

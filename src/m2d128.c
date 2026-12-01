@@ -7,16 +7,16 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_721b8;
 extern UBYTE * volatile DAT_731ba;
-extern volatile UBYTE DAT_77acc;
-extern volatile UBYTE DAT_77acd;
-extern volatile UBYTE DAT_77ace;
-extern volatile UBYTE DAT_77acf;
-extern volatile UBYTE DAT_77ad0;
-extern volatile UBYTE DAT_77ad1;
-extern volatile UBYTE DAT_77ad2;
 extern volatile UBYTE DAT_77ad3;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_2d49a[];
+extern volatile UBYTE TextWindowBottom;
+extern volatile UBYTE TextWindowColour;
+extern volatile UBYTE TextWindowHasText;
+extern volatile UBYTE TextWindowLeft;
+extern volatile UBYTE TextWindowRight;
+extern volatile UBYTE TextWindowRow;
+extern volatile UBYTE TextWindowTop;
 
 /*
  * ShowMessageLine   [$2d460, original module m2d128]
@@ -97,11 +97,11 @@ void FillTextCellRect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void ClearTextWindow(void)
 
 {
-  DAT_77ad3 = DAT_77ad0;
-  DAT_77ad2 = DAT_77acf;
-  FillTextCellRect((UWORD)DAT_77ad0,(UWORD)DAT_77acf,(UWORD)DAT_77ace,(UWORD)DAT_77acd,
-                   (UWORD)DAT_77acc);
-  DAT_77ad1 = 0;
+  DAT_77ad3 = TextWindowLeft;
+  TextWindowRow = TextWindowTop;
+  FillTextCellRect((UWORD)TextWindowLeft,(UWORD)TextWindowTop,(UWORD)TextWindowRight,(UWORD)TextWindowBottom,
+                   (UWORD)TextWindowColour);
+  TextWindowHasText = 0;
   return;
 }
 
@@ -111,11 +111,11 @@ void ClearTextWindow(void)
 void SetTextWindow(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
-  DAT_77ad0 = (UBYTE)p1;
-  DAT_77acf = (UBYTE)p2;
-  DAT_77ace = (UBYTE)p3;
-  DAT_77acd = (UBYTE)p4;
-  DAT_77acc = (UBYTE)p5;
+  TextWindowLeft = (UBYTE)p1;
+  TextWindowTop = (UBYTE)p2;
+  TextWindowRight = (UBYTE)p3;
+  TextWindowBottom = (UBYTE)p4;
+  TextWindowColour = (UBYTE)p5;
   ClearTextWindow();
   return;
 }

@@ -16,15 +16,15 @@
 	xref	_DirDX
 	xref	_DirDY
 	xref	_DAT_71dc7
-	xref	_DAT_757a2
+	xref	_LoopCounter
 	xref	_SpellTargets
 	xref	_CastingSpell
 	xref	_GameMode
 	xref	_CloudList
 	xref	_DAT_76c50
-	xref	_DAT_76c51
+	xref	_TargetY
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 	xref	_DAT_77b7a
 	xref	_DAT_77b7b
 
@@ -40,7 +40,7 @@
 _SpellDispelMagic:
 	link.w	a5,#$fffc
 	movem.l	d2-d7/a2-a3,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	clr.w	-(sp)
 	moveq	#0,d0
 	move.b	_CastingSpell(a4),d0
@@ -134,18 +134,18 @@ _LAB_416ca:
 	bls.w	_LAB_415f6
 	cmpi.b	#5,_GameMode(a4)
 	bne.w	_LAB_41814
-	clr.b	_DAT_757a2(a4)
+	clr.b	_LoopCounter(a4)
 	bra.w	_LAB_41800
 _LAB_416e4:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	lea	_DirDX(a4),a0
 	move.b	_DAT_76c50(a4),d6
 	add.b	0(a0,d0.w),d6
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	lea	_DirDY(a4),a0
-	move.b	_DAT_76c51(a4),d7
+	move.b	_TargetY(a4),d7
 	add.b	0(a0,d0.w),d7
 	pea	-2(a5)
 	pea	-3(a5)
@@ -228,7 +228,7 @@ _LAB_417d0:
 _LAB_417de:
 	move.w	#8,-(sp)
 	move.w	#3,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0
@@ -237,9 +237,9 @@ _LAB_417de:
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
 	addq.w	#8,sp
 _LAB_417fc:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_41800:
-	cmpi.b	#8,_DAT_757a2(a4)
+	cmpi.b	#8,_LoopCounter(a4)
 	ble.w	_LAB_416e4
 	move.w	#1,-(sp)
 	jsr	_ALV_70174(a4)                     ; far call -> _AgeClouds

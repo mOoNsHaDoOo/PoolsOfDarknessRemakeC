@@ -1159,7 +1159,7 @@
   {
    "name": "GameVars",
    "size": 1026,
-   "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based).",
+   "doc": "Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead.",
    "fields": [
     [
      2,
@@ -1307,6 +1307,20 @@
      1,
      "left_area",
      "set when a step leaves the 16x16 area"
+    ],
+    [
+     34,
+     "UBYTE",
+     1,
+     "dungeon_area",
+     "1: dungeon area (3D view, facing in 4 steps for ECL var $11, dungeon combat backdrop)"
+    ],
+    [
+     36,
+     "UBYTE",
+     1,
+     "full_frame",
+     "1 on the overland map: full-screen picture frame instead of the party list (DrawPictureFrame)"
     ],
     [
      37,
@@ -1940,6 +1954,46 @@
    "EF_SHIELDED_BY_MIND_BLANK",
    123,
    "effect $7B: \"Shielded by Mind Blank\" (EffectNames, DATA $71FA8)"
+  ],
+  [
+   "GM_PARTY_MENU",
+   0,
+   "GameMode: party/load menu"
+  ],
+  [
+   "GM_SHOP",
+   1,
+   "GameMode: shop or temple"
+  ],
+  [
+   "GM_CAMP",
+   2,
+   "GameMode: camp"
+  ],
+  [
+   "GM_OVERLAND",
+   3,
+   "GameMode: overland map"
+  ],
+  [
+   "GM_EXPLORE",
+   4,
+   "GameMode: exploring an area (3D view)"
+  ],
+  [
+   "GM_COMBAT",
+   5,
+   "GameMode: combat"
+  ],
+  [
+   "GM_AFTER_COMBAT",
+   6,
+   "GameMode: after the combat (treasure)"
+  ],
+  [
+   "GM_VAULT",
+   10,
+   "GameMode: vault"
   ]
  ]
 }

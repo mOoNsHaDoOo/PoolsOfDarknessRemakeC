@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_74ff6;
-extern volatile LONG DAT_74ff8;
 extern __far BYTE LAB_3fc90[];
 extern __far BYTE LAB_3fc94[];
+extern volatile UBYTE ModuleSongPlaying;
 extern volatile UBYTE MusicModuleLoaded;
+extern volatile LONG SoundsData;
 
 /*
  * LoadModuleFromFile   [$3fc0e, original module m3faf0_1]
@@ -28,7 +28,7 @@ LONG LoadModuleFromFile(WORD p1)
   }
   else {
     MusicModuleLoaded = 1;
-    DAT_74ff6 = 0;
+    ModuleSongPlaying = 0;
   }
   return 1;
 }
@@ -43,7 +43,7 @@ void LoadMusicData(void)
   LONG lVar1;
   BYTE cVar2;
   
-  DAT_74ff8 = AllocBlock(0xec00);
+  SoundsData = AllocBlock(0xec00);
   MusicModuleLoaded = 0;
   lVar1 = FUN_5bb32();
   if (lVar1 == 0) {

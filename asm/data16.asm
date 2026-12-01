@@ -4,20 +4,20 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_752b0
-	xdef	_DAT_752b2
-	xdef	_DAT_752b6
+	xdef	_PeakResourceGroups
+	xdef	_ResourceMinFree
+	xdef	_ResourceMemEnd
 	xdef	_ResourceGroupCount
 	xdef	_DAT_752bb
-	xdef	_DAT_752bc
+	xdef	_ResourceGroupOrder
 	xdef	_DAT_752bd
-	xdef	_DAT_752ec
-	xdef	_DAT_7558c
-	xdef	_DAT_75590
+	xdef	_ResourceGroupNames
+	xdef	_DecodeTableBuffer
+	xdef	_GlibItemSize
 	xdef	_DAT_75592
 	xdef	_DAT_75594
 	xdef	_DAT_75598
-	xdef	_DAT_7559a
+	xdef	_DrawRastPort
 	xdef	_DAT_7559e
 	xdef	_DAT_755a0
 	xdef	_DAT_755a2
@@ -26,53 +26,53 @@
 	xdef	_DAT_755a8
 	xdef	_DAT_755aa
 	xdef	_DAT_755ac
-	xdef	_DAT_755ae
-	xdef	_DAT_755b0
-	xdef	_DAT_755b1
-	xdef	_DAT_755b2
+	xdef	_CurrentPlane
+	xdef	_DrawBufferIndex
+	xdef	_VisibleScreen
+	xdef	_DrawHiddenFlag
 	xdef	_DAT_755b4
 	xdef	_DAT_755b6
 	xdef	_DAT_755b8
 	xdef	_DAT_755ba
-	xdef	_DAT_755bc
-	xdef	_DAT_755bd
-	xdef	_DAT_755be
+	xdef	_JoyButtonPressed
+	xdef	_JoyButtonDown
+	xdef	_JoystickDir
 	xdef	_DAT_755c0
 	xdef	_DAT_755c6
 	xdef	_DAT_755ca
 	xdef	_DAT_755cc
-	xdef	_DAT_755d6
-	xdef	_DAT_755da
-	xdef	_DAT_755db
-	xdef	_DAT_755dc
-	xdef	_DAT_755e0
-	xdef	_DAT_755e4
+	xdef	_GamePortRequest
+	xdef	_MusicTaskAlive
+	xdef	_MusicTaskRun
+	xdef	_MusicTimerRequest
+	xdef	_MusicTaskStack
+	xdef	_MusicTask
 	xdef	_DAT_755e8
-	xdef	_DAT_755ec
-	xdef	_DAT_755f0
-	xdef	_DAT_755f4
+	xdef	_TimerBaseSeconds
+	xdef	_TimerRequest
+	xdef	_DirFileInfo
 	xdef	_DAT_755f8
-	xdef	_DAT_75700
-	xdef	_DAT_75702
+	xdef	_PrinterReady
+	xdef	_PrinterHandle
 	xdef	_FormatToPtr
 	xdef	_DAT_7570a
 	xdef	_SoundOn
-	xdef	_DAT_75710
-	xdef	_DAT_75714
-	xdef	_DAT_75718
-	xdef	_DAT_7571c
-	xdef	_DAT_75720
-	xdef	_DAT_75722
-	xdef	_DAT_75726
-	xdef	_DAT_7572a
-	xdef	_DAT_7572b
-	xdef	_DAT_7572c
-	xdef	_DAT_7572e
-	xdef	_DAT_75732
+	xdef	_NoiseWave
+	xdef	_ToneWaveLong
+	xdef	_ToneWaveMid
+	xdef	_ToneWaveform
+	xdef	_SampleLibrary
+	xdef	_SampleBuffer
+	xdef	_GadgetRepeatTicks
+	xdef	_GadgetsDrawn
+	xdef	_GadgetsActive
+	xdef	_GadgetCount
+	xdef	_GadgetBuffer
+	xdef	_MaxGadgets
 	xdef	_DAT_75734
 	xdef	_DAT_7573e
-	xdef	_DAT_75742
-	xdef	_DAT_75743
+	xdef	_KeyAvailable
+	xdef	_LastKeyChar
 	xdef	_DAT_75744
 	xdef	_DAT_75745
 	xdef	_DAT_75746
@@ -81,73 +81,73 @@
 	xdef	_DAT_75757
 	xdef	_DAT_7575c
 	xdef	_DAT_75760
-	xdef	_DAT_75764
-	xdef	_DAT_75772
-	xdef	_DAT_75774
-	xdef	_DAT_75776
-	xdef	_DAT_7577a
-	xdef	_DAT_7577e
-	xdef	_DAT_7577f
-	xdef	_DAT_75780
-	xdef	_DAT_75781
-	xdef	_DAT_75782
-	xdef	_DAT_75783
-	xdef	_DAT_75784
-	xdef	_DAT_75785
-	xdef	_DAT_75786
-	xdef	_DAT_75788
+	xdef	_InputRequest
+	xdef	_PointerYOffset
+	xdef	_PointerXOffset
+	xdef	_BlankPointerData
+	xdef	_PointerImage
+	xdef	_ShiftHeld
+	xdef	_RightReleaseTaken
+	xdef	_LeftReleaseTaken
+	xdef	_RightButtonUp
+	xdef	_LeftButtonUp
+	xdef	_RightClickTaken
+	xdef	_LeftClickTaken
+	xdef	_LastClickRight
+	xdef	_RightReleaseX
+	xdef	_RightReleaseY
 	xdef	_DAT_7578a
 	xdef	_DAT_7578c
-	xdef	_DAT_7578e
-	xdef	_DAT_75790
+	xdef	_LeftReleaseX
+	xdef	_LeftReleaseY
 	xdef	_DAT_75792
 	xdef	_DAT_75794
 	xdef	_DAT_75796
 	xdef	_DAT_75798
 	xdef	_DAT_7579a
 	xdef	_DAT_7579c
-	xdef	_DAT_7579e
-	xdef	_DAT_757a0
-	xdef	_DAT_757a2
+	xdef	_MouseY
+	xdef	_MouseX
+	xdef	_LoopCounter
 	xdef	_PartyList
 	xdef	_CurrentPlayer
 	xdef	_GameVars
-	xdef	_DAT_757b0
+	xdef	_MenuSelection
 	xdef	_DAT_757b1
 	xdef	_RestTimeField
 	xdef	_RestMinutes
 	xdef	_RestTensOfMinutes
 	xdef	_RestHours
-	xdef	_DAT_757ba
+	xdef	_RestDays
 	xdef	_DAT_757bc
 	xdef	_DAT_757c0
-	xdef	_DAT_757c2
-	xdef	_DAT_757c6
+	xdef	_TextListPool
+	xdef	_SpecialChoiceFlag
 	xdef	_MenuEntries
-	xdef	_DAT_757c9
+	xdef	_MenuHotkeys
 	xdef	_DAT_757ca
 	xdef	_SpellTargets
 
 	section	__MERGED,bss
-_DAT_752b0:
+_PeakResourceGroups:
 	ds.b	2
-_DAT_752b2:
+_ResourceMinFree:
 	ds.b	4
-_DAT_752b6:
+_ResourceMemEnd:
 	ds.b	4
 _ResourceGroupCount:
 	ds.b	1
 _DAT_752bb:
 	ds.b	1
-_DAT_752bc:
+_ResourceGroupOrder:
 	ds.b	1
 _DAT_752bd:
 	ds.b	47
-_DAT_752ec:
+_ResourceGroupNames:
 	ds.b	672
-_DAT_7558c:
+_DecodeTableBuffer:
 	ds.b	4
-_DAT_75590:
+_GlibItemSize:
 	ds.b	2
 _DAT_75592:
 	ds.b	2
@@ -155,7 +155,7 @@ _DAT_75594:
 	ds.b	4
 _DAT_75598:
 	ds.b	2
-_DAT_7559a:
+_DrawRastPort:
 	ds.b	4
 _DAT_7559e:
 	ds.b	2
@@ -173,13 +173,13 @@ _DAT_755aa:
 	ds.b	2
 _DAT_755ac:
 	ds.b	2
-_DAT_755ae:
+_CurrentPlane:
 	ds.b	2
-_DAT_755b0:
+_DrawBufferIndex:
 	ds.b	1
-_DAT_755b1:
+_VisibleScreen:
 	ds.b	1
-_DAT_755b2:
+_DrawHiddenFlag:
 	ds.b	2
 _DAT_755b4:
 	ds.b	2
@@ -189,11 +189,11 @@ _DAT_755b8:
 	ds.b	2
 _DAT_755ba:
 	ds.b	2
-_DAT_755bc:
+_JoyButtonPressed:
 	ds.b	1
-_DAT_755bd:
+_JoyButtonDown:
 	ds.b	1
-_DAT_755be:
+_JoystickDir:
 	ds.b	2
 _DAT_755c0:
 	ds.b	6
@@ -203,31 +203,31 @@ _DAT_755ca:
 	ds.b	2
 _DAT_755cc:
 	ds.b	10
-_DAT_755d6:
+_GamePortRequest:
 	ds.b	4
-_DAT_755da:
+_MusicTaskAlive:
 	ds.b	1
-_DAT_755db:
+_MusicTaskRun:
 	ds.b	1
-_DAT_755dc:
+_MusicTimerRequest:
 	ds.b	4
-_DAT_755e0:
+_MusicTaskStack:
 	ds.b	4
-_DAT_755e4:
+_MusicTask:
 	ds.b	4
 _DAT_755e8:
 	ds.b	4
-_DAT_755ec:
+_TimerBaseSeconds:
 	ds.b	4
-_DAT_755f0:
+_TimerRequest:
 	ds.b	4
-_DAT_755f4:
+_DirFileInfo:
 	ds.b	4
 _DAT_755f8:
 	ds.b	264
-_DAT_75700:
+_PrinterReady:
 	ds.b	2
-_DAT_75702:
+_PrinterHandle:
 	ds.b	4
 _FormatToPtr:
 	ds.b	4
@@ -235,37 +235,37 @@ _DAT_7570a:
 	ds.b	4
 _SoundOn:
 	ds.b	2
-_DAT_75710:
+_NoiseWave:
 	ds.b	4
-_DAT_75714:
+_ToneWaveLong:
 	ds.b	4
-_DAT_75718:
+_ToneWaveMid:
 	ds.b	4
-_DAT_7571c:
+_ToneWaveform:
 	ds.b	4
-_DAT_75720:
+_SampleLibrary:
 	ds.b	2
-_DAT_75722:
+_SampleBuffer:
 	ds.b	4
-_DAT_75726:
+_GadgetRepeatTicks:
 	ds.b	4
-_DAT_7572a:
+_GadgetsDrawn:
 	ds.b	1
-_DAT_7572b:
+_GadgetsActive:
 	ds.b	1
-_DAT_7572c:
+_GadgetCount:
 	ds.b	2
-_DAT_7572e:
+_GadgetBuffer:
 	ds.b	4
-_DAT_75732:
+_MaxGadgets:
 	ds.b	2
 _DAT_75734:
 	ds.b	10
 _DAT_7573e:
 	ds.b	4
-_DAT_75742:
+_KeyAvailable:
 	ds.b	1
-_DAT_75743:
+_LastKeyChar:
 	ds.b	1
 _DAT_75744:
 	ds.b	1
@@ -283,43 +283,43 @@ _DAT_7575c:
 	ds.b	4
 _DAT_75760:
 	ds.b	4
-_DAT_75764:
+_InputRequest:
 	ds.b	14
-_DAT_75772:
+_PointerYOffset:
 	ds.b	2
-_DAT_75774:
+_PointerXOffset:
 	ds.b	2
-_DAT_75776:
+_BlankPointerData:
 	ds.b	4
-_DAT_7577a:
+_PointerImage:
 	ds.b	4
-_DAT_7577e:
+_ShiftHeld:
 	ds.b	1
-_DAT_7577f:
+_RightReleaseTaken:
 	ds.b	1
-_DAT_75780:
+_LeftReleaseTaken:
 	ds.b	1
-_DAT_75781:
+_RightButtonUp:
 	ds.b	1
-_DAT_75782:
+_LeftButtonUp:
 	ds.b	1
-_DAT_75783:
+_RightClickTaken:
 	ds.b	1
-_DAT_75784:
+_LeftClickTaken:
 	ds.b	1
-_DAT_75785:
+_LastClickRight:
 	ds.b	1
-_DAT_75786:
+_RightReleaseX:
 	ds.b	2
-_DAT_75788:
+_RightReleaseY:
 	ds.b	2
 _DAT_7578a:
 	ds.b	2
 _DAT_7578c:
 	ds.b	2
-_DAT_7578e:
+_LeftReleaseX:
 	ds.b	2
-_DAT_75790:
+_LeftReleaseY:
 	ds.b	2
 _DAT_75792:
 	ds.b	2
@@ -333,11 +333,11 @@ _DAT_7579a:
 	ds.b	2
 _DAT_7579c:
 	ds.b	2
-_DAT_7579e:
+_MouseY:
 	ds.b	2
-_DAT_757a0:
+_MouseX:
 	ds.b	2
-_DAT_757a2:
+_LoopCounter:
 	ds.b	2
 _PartyList:
 	ds.b	4
@@ -345,7 +345,7 @@ _CurrentPlayer:
 	ds.b	4
 _GameVars:
 	ds.b	4
-_DAT_757b0:
+_MenuSelection:
 	ds.b	1
 _DAT_757b1:
 	ds.b	1
@@ -357,19 +357,19 @@ _RestTensOfMinutes:
 	ds.b	2
 _RestHours:
 	ds.b	2
-_DAT_757ba:
+_RestDays:
 	ds.b	2
 _DAT_757bc:
 	ds.b	4
 _DAT_757c0:
 	ds.b	2
-_DAT_757c2:
+_TextListPool:
 	ds.b	4
-_DAT_757c6:
+_SpecialChoiceFlag:
 	ds.b	2
 _MenuEntries:
 	ds.b	1
-_DAT_757c9:
+_MenuHotkeys:
 	ds.b	1
 _DAT_757ca:
 	ds.b	36

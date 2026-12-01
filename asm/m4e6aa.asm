@@ -54,13 +54,13 @@
 	xref	_ALV_70bc4
 	xref	_ALV_70bdc
 	xref	_ALV_70bee
-	xref	_DAT_7385c
-	xref	_DAT_7385e
-	xref	_DAT_73860
-	xref	_DAT_7386a
-	xref	_DAT_73874
+	xref	_MessageWindowDepth
+	xref	_WaitPointerImage
+	xref	_MessageWindowY
+	xref	_MessageWindowX
+	xref	_MessageWindowColours
 	xref	_MessageBeepFlag
-	xref	_DAT_77d98
+	xref	_WaitPointerFrame
 	xref	_MusicTickHook
 
 	section	text,code
@@ -92,25 +92,25 @@ _LAB_4e6d4:
 	moveq	#0,d2
 	move.w	#1,-(sp)
 	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),d0
 	andi.w	#$f,d0
 	move.b	d0,-11(a5)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),d0
 	asr.w	#4,d0
 	andi.w	#$f,d0
 	move.b	d0,-12(a5)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	btst	#1,0(a0,d0.l)
 	addq.w	#2,sp
 	beq.w	_LAB_4e72e
@@ -124,17 +124,17 @@ _LAB_4e730:
 	pea	-6(a5)
 	clr.w	-(sp)
 	move.w	#$1f44,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	#$1fe0,d1
 	sub.w	0(a0,d0.l),d1
 	move.w	d1,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
 	tst.l	8(a5)
@@ -145,45 +145,45 @@ _LAB_4e730:
 	move.w	d0,-(sp)
 	move.w	-10(a5),-(sp)
 	move.w	-6(a5),-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	0(a0,d0.l),d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.l	8(a5),-(sp)
 	pea	_LAB_4ea82(pc)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	0(a0,d0.l),d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	24(sp),sp
 _LAB_4e7f6:
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	0(a0,d0.l),d0
 	add.w	d4,d0
 	move.w	d0,d3
@@ -203,16 +203,16 @@ _LAB_4e828:
 	beq.w	_LAB_4e860
 	move.l	a2,-(sp)
 	pea	_LAB_4ea85(pc)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.w	d3,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	moveq	#-1,d2
@@ -246,10 +246,10 @@ _LAB_4e886:
 	muls.w	d4,d0
 	add.w	d3,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	lea	10(sp),sp
@@ -302,18 +302,18 @@ _LAB_4e920:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	pea	_LAB_4ea89(pc)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.w	d3,d0
 	sub.w	d4,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	clr.b	(a3)
@@ -324,19 +324,19 @@ _LAB_4e968:
 	tst.w	d2
 	ble.w	_LAB_4e9a6
 	pea	_LAB_4ea8d(pc)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.w	d2,d0
 	muls.w	d4,d0
 	add.w	d3,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	subq.w	#1,d2
@@ -364,18 +364,18 @@ _LAB_4e9c2:
 	addq.w	#1,d0
 	move.w	d0,-(sp)
 	pea	_LAB_4ea8f(pc)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.w	d3,d0
 	sub.w	d4,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	moveq	#0,d2
@@ -404,16 +404,16 @@ _LAB_4ea10:
 _LAB_4ea3e:
 	move.l	a2,-(sp)
 	pea	_LAB_4ea93(pc)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	move.w	d3,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	14(sp),sp
@@ -467,40 +467,40 @@ _PrintMessageV:
 	pea	-2(a5)
 	clr.w	-(sp)
 	move.w	#$1f44,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	#$1fe0,d1
 	sub.w	0(a0,d0.l),d1
 	move.w	d1,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),d0
 	asr.w	#4,d0
 	andi.w	#$f,d0
 	move.w	d0,-(sp)
 	move.w	-4(a5),-(sp)
 	move.w	-2(a5),-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	0(a0,d0.l),d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
 	move.l	12(a5),-(sp)
@@ -509,20 +509,20 @@ _PrintMessageV:
 	pea	-84(a5)
 	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
 	moveq	#$28,d0
-	move.w	_DAT_7385c(a4),d1
+	move.w	_MessageWindowDepth(a4),d1
 	ext.l	d1
 	add.l	d1,d1
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	0(a0,d1.l),d1
 	asr.w	#1,d1
 	sub.w	d1,d0
 	lea	-84(a5),a0
 	clr.b	0(a0,d0.w)
 	pea	-84(a5)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73874(a4),a0
+	lea	_MessageWindowColours(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	pea	-84(a5)
 	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
@@ -531,10 +531,10 @@ _PrintMessageV:
 	move.w	#$1f90,d1
 	sub.w	d0,d1
 	move.w	d1,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
 	lea	52(sp),sp
@@ -583,20 +583,20 @@ _PrintMessageWait:
 	beq.w	_LAB_4ed58
 	jsr	_Beep
 _LAB_4ed58:
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	blt.w	_LAB_4ed70
-	move.w	_DAT_77d98(a4),d0
+	move.w	_WaitPointerFrame(a4),d0
 	addq.w	#1,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385e(a4),-(sp)
+	move.w	_WaitPointerImage(a4),-(sp)
 	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4ed70:
 	jsr	_ALV_70870(a4)                     ; far call -> _WaitForInput
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	blt.w	_LAB_4ed88
-	move.w	_DAT_77d98(a4),-(sp)
-	move.w	_DAT_7385e(a4),-(sp)
+	move.w	_WaitPointerFrame(a4),-(sp)
+	move.w	_WaitPointerImage(a4),-(sp)
 	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4ed88:
@@ -658,17 +658,17 @@ _LAB_4edf8:
 	pea	-2(a5)
 	move.w	-4(a5),-(sp)
 	move.w	-2(a5),-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	0(a0,d0.l),d0
 	addi.w	#$1f40,d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_73860(a4),a0
+	lea	_MessageWindowY(a4),a0
 	move.w	0(a0,d0.l),-(sp)
 	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
 	tst.w	-2(a5)
@@ -678,10 +678,10 @@ _LAB_4edf8:
 	bge.w	_LAB_4ee7a
 	tst.w	-4(a5)
 	blt.w	_LAB_4ee7a
-	move.w	_DAT_7385c(a4),d0
+	move.w	_MessageWindowDepth(a4),d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_7386a(a4),a0
+	lea	_MessageWindowX(a4),a0
 	move.w	#$a0,d1
 	sub.w	0(a0,d0.l),d1
 	cmp.w	-4(a5),d1
@@ -699,7 +699,7 @@ _LAB_4ee7c:
 	move.w	d0,d2
 	bra.w	_LAB_4eeae
 _LAB_4ee8a:
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	blt.w	_LAB_4eeaa
 	tst.b	d3
 	beq.w	_LAB_4ee98
@@ -708,18 +708,18 @@ _LAB_4ee8a:
 _LAB_4ee98:
 	moveq	#1,d0
 _LAB_4ee9a:
-	add.w	_DAT_77d98(a4),d0
+	add.w	_WaitPointerFrame(a4),d0
 	move.w	d0,-(sp)
-	move.w	_DAT_7385e(a4),-(sp)
+	move.w	_WaitPointerImage(a4),-(sp)
 	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4eeaa:
 	bra.w	_LAB_4edb8
 _LAB_4eeae:
-	tst.w	_DAT_7385e(a4)
+	tst.w	_WaitPointerImage(a4)
 	blt.w	_LAB_4eec2
-	move.w	_DAT_77d98(a4),-(sp)
-	move.w	_DAT_7385e(a4),-(sp)
+	move.w	_WaitPointerFrame(a4),-(sp)
+	move.w	_WaitPointerImage(a4),-(sp)
 	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
 	addq.w	#4,sp
 _LAB_4eec2:

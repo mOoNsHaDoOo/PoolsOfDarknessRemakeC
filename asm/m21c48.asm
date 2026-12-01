@@ -34,9 +34,9 @@
 	xref	_DAT_75e25
 	xref	_DamageAmount
 	xref	_DamageType
-	xref	_DAT_76c53
+	xref	_AreaSpell
 	xref	_EffectHandlers
-	xref	_DAT_77703
+	xref	_EffectHandlersDisabled
 	xref	_DAT_778fc
 
 	section	text,code
@@ -64,7 +64,7 @@ _CallEffectHandler:
 	movea.l	18(sp),a2
 	movea.l	22(sp),a3
 	move.b	27(sp),d2
-	tst.b	_DAT_77703(a4)
+	tst.b	_EffectHandlersDisabled(a4)
 	beq.w	_LAB_22150
 	move.b	d2,d0
 	ext.w	d0
@@ -110,7 +110,7 @@ _LAB_22834:
 	unlk	a5
 	rts
 _LAB_2283c:
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	pea	-11(a5)
 	pea	-1(a5)
 	pea	-2(a5)
@@ -454,7 +454,7 @@ _LAB_22c56:
 	jmp	_LAB_22c58(pc,d0.w)
 _LAB_22c58	equ	_LAB_22c56+2
 _LAB_22c5a:
-	clr.b	_DAT_76c53(a4)
+	clr.b	_AreaSpell(a4)
 	bra.w	_LAB_22834
 _LAB_22c62:
 	dc.b	'starts to cough',0

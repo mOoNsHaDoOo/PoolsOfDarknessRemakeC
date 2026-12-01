@@ -5,19 +5,19 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE BigPicId;
 extern UBYTE * volatile BigPicture;
+extern volatile ULONG CombatExperience;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71da6;
 extern volatile UBYTE DAT_74ff0;
-extern volatile BYTE DAT_75b43;
-extern volatile BYTE DAT_76951;
-extern volatile BYTE DAT_77a0b;
-extern volatile ULONG DAT_77a0c;
 extern volatile BYTE DAT_77a10;
 extern volatile BYTE DAT_77b22;
 extern volatile BYTE DemoMode;
 extern volatile GameVars * GameVars;
+extern volatile BYTE PartyGone;
 extern Player * volatile PartyList;
+extern volatile BYTE PartySurvived;
 extern Item * volatile TreasureItems;
 
 /*
@@ -27,7 +27,7 @@ extern Item * volatile TreasureItems;
 void ShowBigPic(void)
 
 {
-  if (DAT_76951 == -1) {
+  if (BigPicId == -1) {
     LoadBigPic((UWORD)DAT_74ff0);
   }
   DrawPictureFrame();
@@ -111,7 +111,7 @@ void CheckCombatOutcome(void)
   Player *pPVar5;
   
   DAT_77a10 = '\0';
-  DAT_75b43 = 1;
+  PartyGone = 1;
   DAT_77b22 = '\0';
   pPVar5 = PartyList;
   while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
@@ -130,18 +130,18 @@ void CheckCombatOutcome(void)
     pPVar5 = pPVar5->next;
   }
   if ((GameVars->unk_01d != 0) && (bVar3)) {
-    DAT_75b43 = '\0';
+    PartyGone = '\0';
   }
-  DAT_77a0b = '\0';
+  PartySurvived = '\0';
   pPVar5 = PartyList;
   if (DemoMode == '\0') {
     while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
       if ((((pPVar5->status == 3) || ((pPVar5->status == 1 || (pPVar5->status == 0)))) &&
           (pPVar5->combat_side == 0)) && ((pPVar5->control & 0x80) == 0)) {
-        DAT_75b43 = '\0';
+        PartyGone = '\0';
       }
       if ((pPVar5->status == 1) || (pPVar5->status == 0)) {
-        DAT_77a0b = 1;
+        PartySurvived = 1;
         DAT_77b22 = '\0';
       }
       if ((pPVar5->active == 0) || (pPVar5->status == 1)) {
@@ -152,12 +152,12 @@ void CheckCombatOutcome(void)
       }
       pPVar5 = pPVar5->next;
     }
-    if (DAT_77a0b != '\0') {
-      CollectMonsterLoot((UBYTE *)&DAT_77a0c);
-      AwardExperience(DAT_77a0c);
+    if (PartySurvived != '\0') {
+      CollectMonsterLoot((UBYTE *)&CombatExperience);
+      AwardExperience(CombatExperience);
     }
     pPVar5 = PartyList;
-    if (DAT_75b43 == '\0') {
+    if (PartyGone == '\0') {
       while ((pPVar5 != (Player *)0x0 && (pPVar5->turn->not_party != 1))) {
         if (DAT_77b22 == '\0') {
           bVar2 = pPVar5->status;
@@ -221,9 +221,9 @@ void CheckCombatOutcome(void)
   else {
     for (; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
       if (((pPVar5->active != 0) && (pPVar5->status == 0)) && (pPVar5->combat_side != 1)) {
-        DAT_77a0b = 1;
-        CollectMonsterLoot((UBYTE *)&DAT_77a0c);
-        AwardExperience(DAT_77a0c);
+        PartySurvived = 1;
+        CollectMonsterLoot((UBYTE *)&CombatExperience);
+        AwardExperience(CombatExperience);
       }
     }
     for (pPVar5 = PartyList; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {

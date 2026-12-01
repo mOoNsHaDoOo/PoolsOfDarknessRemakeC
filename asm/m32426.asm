@@ -9,8 +9,8 @@
 	xref	_ALV_70594
 	xref	_ALV_705a6
 	xref	_ALV_70a20
-	xref	_DAT_757a2
-	xref	_DAT_76ae0
+	xref	_LoopCounter
+	xref	_ItemPool
 
 	section	text,code
 
@@ -34,7 +34,7 @@ _HalveItem:
 	bne.w	_LAB_325a4
 	move.b	58(a2),d3
 	sub.b	d2,d3
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	pea	-4(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -67,7 +67,7 @@ _LAB_3249a:
 	movea.l	-4(a5),a3
 	movea.l	-4(a5),a0
 	clr.w	60(a0)
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_324e2
 _LAB_324ca:
 	movea.l	66(a3),a3
@@ -75,9 +75,9 @@ _LAB_324ca:
 	adda.l	#$3c,a0
 	move.w	60(a3),d0
 	add.w	d0,(a0)
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_324e2:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	d2,d1
@@ -116,7 +116,7 @@ _LAB_32546:
 	move.b	d3,d0
 	move.w	d0,56(a2)
 	move.b	d3,49(a2)
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_3257a
 _LAB_3255e:
 	lea	60(a2),a0
@@ -125,9 +125,9 @@ _LAB_3255e:
 	sub.w	d0,(a0)
 	movea.l	66(a2),a0
 	move.l	66(a0),66(a2)
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_3257a:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	moveq	#0,d1
 	move.b	d2,d1
@@ -147,7 +147,7 @@ _LAB_3259c:
 _LAB_325a4:
 	move.b	58(a2),d3
 	sub.b	d2,d3
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	pea	-4(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc

@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE DAT_74ff5;
-extern volatile BYTE DAT_74ff6;
+extern volatile BYTE ModuleSongPlaying;
 extern volatile BYTE MusicModuleLoaded;
 
 /*
@@ -16,12 +16,12 @@ extern volatile BYTE MusicModuleLoaded;
 void ResumeMusic(void)
 
 {
-  if ((MusicModuleLoaded != '\0') && (DAT_74ff6 != '\0')) {
+  if ((MusicModuleLoaded != '\0') && (ModuleSongPlaying != '\0')) {
     FUN_5c84e();
     FUN_5be28();
     OpenAudio();
     SetSoundEnabled((WORD)DAT_74ff5);
-    DAT_74ff6 = '\0';
+    ModuleSongPlaying = '\0';
   }
   return;
 }

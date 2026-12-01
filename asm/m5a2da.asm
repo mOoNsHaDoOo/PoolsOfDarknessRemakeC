@@ -25,7 +25,7 @@
 	xref	_DAT_75746
 	xref	_DAT_7574a
 	xref	_DOSBase
-	xref	_DAT_77f90
+	xref	_StartupStackPtr
 	xref	_SysBase
 
 	section	text,code
@@ -224,7 +224,7 @@ _LAB_5a472:
 	move.l	d2,(a1)+
 	dbra	d1,_LAB_5a472
 _LAB_5a478:
-	move.l	sp,_DAT_77f90(a4)
+	move.l	sp,_StartupStackPtr(a4)
 	movea.l	($4).w,a6
 	move.l	a6,_SysBase(a4)
 	movem.l	d0/a0,-(sp)

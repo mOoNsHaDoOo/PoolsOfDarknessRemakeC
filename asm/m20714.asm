@@ -20,7 +20,7 @@
 	xref	_PartyList
 	xref	_EclPC
 	xref	_EclCode
-	xref	_DAT_76f6e
+	xref	_EclStrings
 
 	section	text,code
 
@@ -100,7 +100,7 @@ _EclReadStringOperand:
 	moveq	#0,d0
 	move.b	d7,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	clr.b	0(a0,d0.l)
 	moveq	#0,d6
 	moveq	#1,d4
@@ -194,7 +194,7 @@ _LAB_20fa8:
 	moveq	#0,d0
 	move.b	d7,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6
@@ -217,7 +217,7 @@ _LAB_20fda:
 	moveq	#0,d0
 	move.b	d7,d0
 	muls.w	#$28,d0
-	lea	_DAT_76f6e(a4),a0
+	lea	_EclStrings(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70bd0(a4)                     ; far call -> _FUN_5a8d6

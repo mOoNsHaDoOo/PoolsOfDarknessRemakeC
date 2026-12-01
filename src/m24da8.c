@@ -30,7 +30,7 @@ void HitPointDrainEffect(Player *p1,UBYTE *p2)
     else {
       DamageType = 0;
       DamagePlayer(p1,1,0,0);
-      if (GameMode != 5) {
+      if (GameMode != GM_COMBAT) {
         PrintPartyRow(p1,(WORD)(p1 == CurrentPlayer));
       }
     }
@@ -104,7 +104,7 @@ void InvisibilityRingEffect(Player *p1,WORD p2,WORD p3,WORD p4)
   if ((BYTE)p4 == '\0') {
     AddEffect(p1,EF_INVISIBLE_SPELL,1,0xc,0);
   }
-  else if (GameMode == 5) {
+  else if (GameMode == GM_COMBAT) {
     RemoveEffect(p1,EF_INVISIBLE_SPELL,(Player *)0x0);
   }
   return;

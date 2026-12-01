@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile ULONG AudioChannelRequests;
+extern volatile LONG AudioRequest;
 extern volatile UBYTE DAT_73e6e;
-extern volatile ULONG DAT_73f24;
-extern volatile ULONG DAT_7571c;
-extern volatile LONG DAT_77f86;
+extern volatile ULONG ToneWaveform;
 
 /*
  * InputMouseClick   [$56eb6, original module m56eb6]
@@ -111,24 +111,24 @@ void InitAudioRequests(void)
   
   uVar2 = 0;
   do {
-    if ((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] == 0) {
+    if ((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] == 0) {
       lVar1 = AllocMem(0x44,0x10003);
-      (&DAT_73f24)[(LONG)(WORD)uVar2 * 2] = lVar1;
+      (&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] = lVar1;
     }
-    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0xe) =
-         *(ULONG *)(DAT_77f86 + 0xe);
-    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x14) =
-         *(ULONG *)(DAT_77f86 + 0x14);
-    *(LONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x18) = (LONG)(1 << (uVar2 & 0x3f));
-    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x1c) = 3;
-    *(UBYTE *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x1e) = 0x10;
-    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x20) =
-         *(UWORD *)(DAT_77f86 + 0x20);
-    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x22) = DAT_7571c;
-    *(ULONG *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x26) = 2;
-    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2a) = 200;
-    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2c) = 0;
-    *(UWORD *)((&DAT_73f24)[(LONG)(WORD)uVar2 * 2] + 0x2e) = 0;
+    *(ULONG *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0xe) =
+         *(ULONG *)(AudioRequest + 0xe);
+    *(ULONG *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x14) =
+         *(ULONG *)(AudioRequest + 0x14);
+    *(LONG *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x18) = (LONG)(1 << (uVar2 & 0x3f));
+    *(UWORD *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x1c) = 3;
+    *(UBYTE *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x1e) = 0x10;
+    *(UWORD *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x20) =
+         *(UWORD *)(AudioRequest + 0x20);
+    *(ULONG *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x22) = ToneWaveform;
+    *(ULONG *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x26) = 2;
+    *(UWORD *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x2a) = 200;
+    *(UWORD *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x2c) = 0;
+    *(UWORD *)((&AudioChannelRequests)[(LONG)(WORD)uVar2 * 2] + 0x2e) = 0;
     uVar2++;
   } while ((WORD)uVar2 < 4);
   return;
@@ -141,12 +141,12 @@ void InitAudioRequests(void)
 void OpenAudio(void)
 
 {
-  *(UBYTE *)(DAT_77f86 + 9) = 0x7f;
-  *(UWORD *)(DAT_77f86 + 0x1c) = 0x20;
-  *(UBYTE *)(DAT_77f86 + 0x1e) = 0x40;
-  *(UBYTE **)(DAT_77f86 + 0x22) = &DAT_73e6e;
-  *(ULONG *)(DAT_77f86 + 0x26) = 1;
-  OpenDevice("audio.device",0,DAT_77f86,0);
+  *(UBYTE *)(AudioRequest + 9) = 0x7f;
+  *(UWORD *)(AudioRequest + 0x1c) = 0x20;
+  *(UBYTE *)(AudioRequest + 0x1e) = 0x40;
+  *(UBYTE **)(AudioRequest + 0x22) = &DAT_73e6e;
+  *(ULONG *)(AudioRequest + 0x26) = 1;
+  OpenDevice("audio.device",0,AudioRequest,0);
   InitAudioRequests();
   return;
 }

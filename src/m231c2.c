@@ -5,9 +5,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_71e91;
-extern volatile UBYTE DAT_75e26;
-extern volatile UBYTE DAT_76ad4;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
 extern volatile BYTE GameMode;
@@ -20,6 +17,9 @@ extern __far BYTE LAB_23a78[];
 extern __far BYTE LAB_23a92[];
 extern __far BYTE LAB_23a9c[];
 extern __far BYTE LAB_23aac[];
+extern volatile UBYTE MaxHitDiceLevels;
+extern volatile UBYTE RedrawCombatPanel;
+extern volatile UBYTE TextRow;
 
 /*
  * StrengthEffectValue   [$231c2, original module m231c2]
@@ -182,8 +182,8 @@ void RecomputeStat(Player *p1,WORD p2)
         if (bVar3 != 0) {
           bVar4++;
         }
-        if ((UBYTE)(&DAT_71e91)[(WORD)cVar2] < bVar3) {
-          bVar3 = (&DAT_71e91)[(WORD)cVar2];
+        if ((UBYTE)(&MaxHitDiceLevels)[(WORD)cVar2] < bVar3) {
+          bVar3 = (&MaxHitDiceLevels)[(WORD)cVar2];
         }
         if (p1->dual_class_level < bVar3) {
           AddConHitPointBonus((WORD)cVar2,(UWORD)(UBYTE)(bVar3 - p1->dual_class_level),&(*(UBYTE *)((UBYTE *)frame_ + 3)),
@@ -268,11 +268,11 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
       lVar2 = FormatText((LONG)LAB_23a78 /* "%sfrom Magic" */,auStack_55);
       strcpy((LONG)auStack_55,lVar2);
     }
-    DAT_75e26 = 1;
+    RedrawCombatPanel = 1;
     ShowCombatantPanel(p1);
     ShowCombatHit(p1,0,auStack_55);
     UpdateDyingStatus(p1,DamageAmount);
-    if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
+    if ((GameMode == GM_COMBAT) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       MarkSpellCast(p1,(UWORD)p1->turn->spell);
       ResetCombatTurn(p1);
@@ -288,8 +288,8 @@ void DamagePlayer(Player *p1,WORD p2,WORD p3,WORD p4)
           strcpy((LONG)auStack_55,(LONG)LAB_23aac /* "is killed" */);
         }
       }
-      PlayerMessage(p1,auStack_55,DAT_76ad4 + 1,0);
-      if (GameMode == 5) {
+      PlayerMessage(p1,auStack_55,TextRow + 1,0);
+      if (GameMode == GM_COMBAT) {
         DropEffects(p1);
         TriggerEvent(0xd,(UBYTE *)&p1);
         if ((p1->active == 0) && (p1->status != 10)) {

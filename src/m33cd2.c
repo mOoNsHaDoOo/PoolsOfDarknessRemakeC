@@ -23,7 +23,7 @@ BYTE CanLayOnHands(Player *p1)
   
   if ((((p1->char_class == 3) ||
        ((p1->level_former[3] != 0 && (cVar1 = FormerClassActive(p1), cVar1 != '\0')))) &&
-      (GameMode != 5)) &&
+      (GameMode != GM_COMBAT)) &&
      ((p1->status == 0 && (cVar1 = FindEffect(p1,0x8c,auStack_8), cVar1 == '\0')))) {
     return 1;
   }
@@ -41,7 +41,7 @@ BYTE CanCureDisease(Player *p1)
   
   if ((((p1->char_class == 3) ||
        ((p1->level_former[3] != 0 && (cVar1 = FormerClassActive(p1), cVar1 != '\0')))) &&
-      (GameMode != 5)) && ((p1->status == 0 && (p1->cure_disease_uses != 0)))) {
+      (GameMode != GM_COMBAT)) && ((p1->status == 0 && (p1->cure_disease_uses != 0)))) {
     return 1;
   }
   return '\0';

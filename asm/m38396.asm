@@ -36,16 +36,16 @@
 	xref	_ALV_70bbe
 	xref	_ALV_70bee
 	xref	_MenuMode
-	xref	_DAT_72362
+	xref	_PartyListReclick
 	xref	_DAT_72364
 	xref	_DAT_74f2a
 	xref	_DAT_74f2c
 	xref	_DAT_74f85
 	xref	_MenuWordCountVar
 	xref	_PartyList
-	xref	_DAT_77930
-	xref	_DAT_77932
-	xref	_DAT_779de
+	xref	_PartyListX
+	xref	_PartyListY
+	xref	_PartyListCount
 
 	section	text,code
 
@@ -177,8 +177,8 @@ _PartyListClickChosen:
 	pea	-2(a5)
 	move.w	12(a5),-(sp)
 	move.w	10(a5),-(sp)
-	move.w	_DAT_77932(a4),-(sp)
-	move.w	_DAT_77930(a4),-(sp)
+	move.w	_PartyListY(a4),-(sp)
+	move.w	_PartyListX(a4),-(sp)
 	jsr	_ALV_70bbe(a4)                     ; far call -> _FUN_5a3a4
 	move.w	-2(a5),d4
 	ext.l	d4
@@ -211,7 +211,7 @@ _LAB_38912:
 	move.w	#$14,-(sp)
 	move.w	8(a5),-(sp)
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	move.b	#1,_DAT_72362(a4)
+	move.b	#1,_PartyListReclick(a4)
 	addq.w	#4,sp
 _LAB_38926:
 	cmp.w	d4,d2
@@ -232,7 +232,7 @@ _LAB_3894a:
 	addq.w	#1,d0
 	move.w	d0,d2
 	ext.l	d2
-	divs.w	_DAT_779de(a4),d2
+	divs.w	_PartyListCount(a4),d2
 	swap	d2
 	bra.w	_LAB_38926
 _LAB_3895a:
@@ -254,22 +254,22 @@ _AddPartyListGadget:
 	move.w	16(sp),d3
 	move.w	18(sp),d2
 	movea.l	_PartyList(a4),a2
-	clr.w	_DAT_779de(a4)
+	clr.w	_PartyListCount(a4)
 _LAB_38982:
 	move.l	a2,d0
 	beq.w	_LAB_38996
-	cmpi.w	#9,_DAT_779de(a4)
+	cmpi.w	#9,_PartyListCount(a4)
 	bge.w	_LAB_38996
 	movea.l	(a2),a2
-	addq.w	#1,_DAT_779de(a4)
+	addq.w	#1,_PartyListCount(a4)
 	bra.w	_LAB_38982
 _LAB_38996:
 	tst.b	_DAT_74f2c(a4)
 	bne.w	_LAB_389c0
 	move.w	_DAT_74f2a(a4),d0
-	cmp.w	_DAT_779de(a4),d0
+	cmp.w	_PartyListCount(a4),d0
 	beq.w	_LAB_389bc
-	move.w	_DAT_779de(a4),d0
+	move.w	_PartyListCount(a4),d0
 	asl.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	#$2a,-(sp)
@@ -289,7 +289,7 @@ _LAB_389c0:
 	move.w	#$1fe0,d1
 	sub.w	d0,d1
 	move.w	d1,-(sp)
-	move.w	_DAT_779de(a4),d0
+	move.w	_PartyListCount(a4),d0
 	asl.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
@@ -313,7 +313,7 @@ _LAB_38a0a:
 	move.w	#$1fe0,d1
 	sub.w	d0,d1
 	move.w	d1,-(sp)
-	move.w	_DAT_779de(a4),d0
+	move.w	_PartyListCount(a4),d0
 	asl.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
@@ -331,7 +331,7 @@ _LAB_38a40:
 	move.w	#$1fe0,d1
 	sub.w	d0,d1
 	move.w	d1,-(sp)
-	move.w	_DAT_779de(a4),d0
+	move.w	_PartyListCount(a4),d0
 	asl.w	#2,d0
 	move.w	d0,-(sp)
 	move.w	d2,-(sp)
@@ -340,7 +340,7 @@ _LAB_38a40:
 	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
 	lea	18(sp),sp
 _LAB_38a70:
-	move.w	_DAT_779de(a4),_DAT_74f2a(a4)
+	move.w	_PartyListCount(a4),_DAT_74f2a(a4)
 	movem.l	(sp)+,d2-d3/a2
 	rts
 

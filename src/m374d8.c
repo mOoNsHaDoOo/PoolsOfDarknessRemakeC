@@ -10,15 +10,15 @@ extern volatile UBYTE DAT_71c12;
 extern volatile UBYTE DAT_71c3b;
 extern volatile UBYTE DAT_71c3c;
 extern volatile UBYTE DAT_72361;
-extern volatile BYTE DAT_72362;
 extern UBYTE * volatile DAT_734de;
 extern Player * volatile DAT_74f8a;
-extern volatile BYTE DAT_757c6;
 extern volatile BYTE DAT_772b6;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_38374[];
 extern volatile UBYTE MenuEntries;
+extern volatile BYTE PartyListReclick;
 extern volatile LONG PrevButtonClassProc;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * FUN_374d8   [$374d8, original module m374d8]
@@ -231,7 +231,7 @@ void InstallButtonClass(void)
 BYTE PartyListReclicked(void)
 
 {
-  return DAT_72362;
+  return PartyListReclick;
 }
 
 /*
@@ -297,7 +297,7 @@ void ClearStatusLine(void)
 
 {
   SetClipRect(0x1f9d,8000,0x1fa4,0x1fe0);
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     DrawResourcePicture(8000,8000,1,6);
   }
   else {
@@ -345,7 +345,7 @@ BYTE AskYesNo(UBYTE *p1)
   MenuInitEntries(1);
   do {
     bVar1 = ChooseMenu((LONG)p1,DAT_734de,1,(WORD)DAT_772b6);
-    if (DAT_757c6 != '\0') {
+    if (SpecialChoiceFlag != '\0') {
       if (bVar1 == 0xd) {
         bVar1 = 0;
       }

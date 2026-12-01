@@ -4,47 +4,47 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_77ad4
+	xdef	_ComSprPicture
 	xdef	_DAT_77ad8
 	xdef	_DAT_77adc
 	xdef	_DAT_77ae1
 	xdef	_DAT_77ae2
 	xdef	_SheetPlayer
-	xdef	_DAT_77ae8
-	xdef	_DAT_77ae9
+	xdef	_PrevAreaStyle
+	xdef	_SaveSlotLetter
 	xdef	_DAT_77aee
 	xdef	_DAT_77af4
-	xdef	_DAT_77af5
+	xdef	_SavedHpMax
 	xdef	_DAT_77af6
 	xdef	_DAT_77b1f
 	xdef	_DAT_77b20
 	xdef	_DAT_77b21
 	xdef	_DAT_77b22
-	xdef	_DAT_77b23
-	xdef	_DAT_77b24
-	xdef	_DAT_77b25
+	xdef	_TreasureHasItems
+	xdef	_ProtectionTries
+	xdef	_ProtectionAnswer
 	xdef	_DAT_77b4e
-	xdef	_DAT_77b4f
+	xdef	_ProtectionWordIndex
 	xdef	_DAT_77b50
 	xdef	_DAT_77b7a
 	xdef	_DAT_77b7b
-	xdef	_DAT_77b7c
-	xdef	_DAT_77b80
-	xdef	_DAT_77c14
-	xdef	_DAT_77ce0
-	xdef	_DAT_77d77
-	xdef	_DAT_77d78
-	xdef	_DAT_77d7c
+	xdef	_SpellMenuList
+	xdef	_SpellMenuIds
+	xdef	_SpellMenuItems
+	xdef	_SpellListCounts
+	xdef	_ItemSpellCount
+	xdef	_WallDefs
+	xdef	_GeoPlanes
 	xdef	_DAT_77d80
-	xdef	_DAT_77d82
+	xdef	_DualClassMenuList
 	xdef	_DAT_77d86
 	xdef	_DAT_77d8a
 	xdef	_DAT_77d8c
 	xdef	_DAT_77d8d
-	xdef	_DAT_77d8e
+	xdef	_DualClassChoice
 	xdef	_DAT_77d90
-	xdef	_DAT_77d94
-	xdef	_DAT_77d98
+	xdef	_RandomSeed
+	xdef	_WaitPointerFrame
 	xdef	_MusicVoices
 	xdef	_DAT_77d9e
 	xdef	_DAT_77da2
@@ -63,9 +63,9 @@
 	xdef	_LibSignatureCount
 	xdef	_LibSignatures
 	xdef	_LibConverters
-	xdef	_DAT_77f06
+	xdef	_GameScreen
 	xdef	_DAT_77f0a
-	xdef	_DAT_77f0e
+	xdef	_ScreenPlanes
 	xdef	_DAT_77f12
 	xdef	_DAT_77f16
 	xdef	_DAT_77f1a
@@ -75,42 +75,42 @@
 	xdef	_DAT_77f2a
 	xdef	_DAT_77f2e
 	xdef	_DAT_77f32
-	xdef	_DAT_77f36
-	xdef	_DAT_77f3a
+	xdef	_ScreenWindow0
+	xdef	_ScreenRowWords
 	xdef	_DAT_77f3c
-	xdef	_DAT_77f3e
-	xdef	_DAT_77f42
-	xdef	_DAT_77f5a
-	xdef	_DAT_77f5c
-	xdef	_DAT_77f5e
-	xdef	_DAT_77f60
-	xdef	_DAT_77f62
-	xdef	_DAT_77f66
-	xdef	_DAT_77f6a
-	xdef	_DAT_77f6e
-	xdef	_DAT_77f72
-	xdef	_DAT_77f74
-	xdef	_DAT_77f76
-	xdef	_DAT_77f78
+	xdef	_ScreenWindow1
+	xdef	_DrawAddress
+	xdef	_BlitCon0
+	xdef	_BlitCon1
+	xdef	_BlitFirstMask
+	xdef	_BlitLastMask
+	xdef	_BlitCPtr
+	xdef	_BlitBPtr
+	xdef	_BlitAPtr
+	xdef	_BlitDPtr
+	xdef	_BlitCMod
+	xdef	_BlitBMod
+	xdef	_BlitAMod
+	xdef	_BlitDMod
 	xdef	_DAT_77f7c
-	xdef	_DAT_77f7e
-	xdef	_DAT_77f80
+	xdef	_BlitAData
+	xdef	_BlitSize
 	xdef	_DOSBase
-	xdef	_DAT_77f86
+	xdef	_AudioRequest
 	xdef	_GadgetTable
-	xdef	_DAT_77f8e
-	xdef	_DAT_77f90
+	xdef	_PointerShowCount
+	xdef	_StartupStackPtr
 	xdef	_SysBase
 	xdef	_DAT_77f98
 	xdef	_DAT_77f9c
 	xdef	_DAT_77fa0
-	xdef	_DAT_77fa2
-	xdef	_DAT_77fa6
-	xdef	_DAT_77faa
+	xdef	_WBenchMsg
+	xdef	_StartupArgv
+	xdef	_StartupArgc
 	xdef	_DAT_77fac
-	xdef	_DAT_77fae
+	xdef	_CmdLineBuffer
 	xdef	_DAT_77fb2
-	xdef	_DAT_77fb6
+	xdef	_ExitHandlerList
 	xdef	_DAT_77fba
 	xdef	_DAT_77fbe
 	xdef	_DAT_77fc2
@@ -122,7 +122,7 @@
 	xdef	_DAT_77fda
 
 	section	__MERGED,bss
-_DAT_77ad4:
+_ComSprPicture:
 	ds.b	4
 _DAT_77ad8:
 	ds.b	4
@@ -134,15 +134,15 @@ _DAT_77ae2:
 	ds.b	2
 _SheetPlayer:
 	ds.b	4
-_DAT_77ae8:
+_PrevAreaStyle:
 	ds.b	1
-_DAT_77ae9:
+_SaveSlotLetter:
 	ds.b	5
 _DAT_77aee:
 	ds.b	6
 _DAT_77af4:
 	ds.b	1
-_DAT_77af5:
+_SavedHpMax:
 	ds.b	1
 _DAT_77af6:
 	ds.b	41
@@ -154,15 +154,15 @@ _DAT_77b21:
 	ds.b	1
 _DAT_77b22:
 	ds.b	1
-_DAT_77b23:
+_TreasureHasItems:
 	ds.b	1
-_DAT_77b24:
+_ProtectionTries:
 	ds.b	1
-_DAT_77b25:
+_ProtectionAnswer:
 	ds.b	41
 _DAT_77b4e:
 	ds.b	1
-_DAT_77b4f:
+_ProtectionWordIndex:
 	ds.b	1
 _DAT_77b50:
 	ds.b	42
@@ -170,23 +170,23 @@ _DAT_77b7a:
 	ds.b	1
 _DAT_77b7b:
 	ds.b	1
-_DAT_77b7c:
+_SpellMenuList:
 	ds.b	4
-_DAT_77b80:
+_SpellMenuIds:
 	ds.b	148
-_DAT_77c14:
+_SpellMenuItems:
 	ds.b	204
-_DAT_77ce0:
+_SpellListCounts:
 	ds.b	151
-_DAT_77d77:
+_ItemSpellCount:
 	ds.b	1
-_DAT_77d78:
+_WallDefs:
 	ds.b	4
-_DAT_77d7c:
+_GeoPlanes:
 	ds.b	4
 _DAT_77d80:
 	ds.b	2
-_DAT_77d82:
+_DualClassMenuList:
 	ds.b	4
 _DAT_77d86:
 	ds.b	4
@@ -196,13 +196,13 @@ _DAT_77d8c:
 	ds.b	1
 _DAT_77d8d:
 	ds.b	1
-_DAT_77d8e:
+_DualClassChoice:
 	ds.b	2
 _DAT_77d90:
 	ds.b	4
-_DAT_77d94:
+_RandomSeed:
 	ds.b	4
-_DAT_77d98:
+_WaitPointerFrame:
 	ds.b	2
 _MusicVoices:
 	ds.b	4
@@ -240,11 +240,11 @@ _LibSignatures:
 	ds.b	16
 _LibConverters:
 	ds.b	16
-_DAT_77f06:
+_GameScreen:
 	ds.b	4
 _DAT_77f0a:
 	ds.b	4
-_DAT_77f0e:
+_ScreenPlanes:
 	ds.b	4
 _DAT_77f12:
 	ds.b	4
@@ -264,55 +264,55 @@ _DAT_77f2e:
 	ds.b	4
 _DAT_77f32:
 	ds.b	4
-_DAT_77f36:
+_ScreenWindow0:
 	ds.b	4
-_DAT_77f3a:
+_ScreenRowWords:
 	ds.b	2
 _DAT_77f3c:
 	ds.b	2
-_DAT_77f3e:
+_ScreenWindow1:
 	ds.b	4
-_DAT_77f42:
+_DrawAddress:
 	ds.b	24
-_DAT_77f5a:
+_BlitCon0:
 	ds.b	2
-_DAT_77f5c:
+_BlitCon1:
 	ds.b	2
-_DAT_77f5e:
+_BlitFirstMask:
 	ds.b	2
-_DAT_77f60:
+_BlitLastMask:
 	ds.b	2
-_DAT_77f62:
+_BlitCPtr:
 	ds.b	4
-_DAT_77f66:
+_BlitBPtr:
 	ds.b	4
-_DAT_77f6a:
+_BlitAPtr:
 	ds.b	4
-_DAT_77f6e:
+_BlitDPtr:
 	ds.b	4
-_DAT_77f72:
+_BlitCMod:
 	ds.b	2
-_DAT_77f74:
+_BlitBMod:
 	ds.b	2
-_DAT_77f76:
+_BlitAMod:
 	ds.b	2
-_DAT_77f78:
+_BlitDMod:
 	ds.b	4
 _DAT_77f7c:
 	ds.b	2
-_DAT_77f7e:
+_BlitAData:
 	ds.b	2
-_DAT_77f80:
+_BlitSize:
 	ds.b	2
 _DOSBase:
 	ds.b	4
-_DAT_77f86:
+_AudioRequest:
 	ds.b	4
 _GadgetTable:
 	ds.b	4
-_DAT_77f8e:
+_PointerShowCount:
 	ds.b	2
-_DAT_77f90:
+_StartupStackPtr:
 	ds.b	4
 _SysBase:
 	ds.b	4
@@ -322,19 +322,19 @@ _DAT_77f9c:
 	ds.b	4
 _DAT_77fa0:
 	ds.b	2
-_DAT_77fa2:
+_WBenchMsg:
 	ds.b	4
-_DAT_77fa6:
+_StartupArgv:
 	ds.b	4
-_DAT_77faa:
+_StartupArgc:
 	ds.b	2
 _DAT_77fac:
 	ds.b	2
-_DAT_77fae:
+_CmdLineBuffer:
 	ds.b	4
 _DAT_77fb2:
 	ds.b	4
-_DAT_77fb6:
+_ExitHandlerList:
 	ds.b	4
 _DAT_77fba:
 	ds.b	4

@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_75098;
-extern volatile BYTE DAT_7509c;
-extern volatile BYTE DAT_7509d;
+extern UBYTE * volatile ScanDirPattern;
+extern volatile BYTE ScanWantDirs;
+extern volatile BYTE ScanWantFiles;
 
 /*
  * ScanDirNextFiltered   [$4fcec, original module m4fb90_1]
@@ -30,15 +30,15 @@ LONG ScanDirNextFiltered(UBYTE *p1)
         }
         uVar1 = DirEntryIsDir();
         uVar1 = uVar1 & 0x10;
-      } while (((uVar1 != 0) && (DAT_7509d == '\0')) || ((uVar1 == 0 && (DAT_7509c == '\0'))))
+      } while (((uVar1 != 0) && (ScanWantDirs == '\0')) || ((uVar1 == 0 && (ScanWantFiles == '\0'))))
       ;
       if (uVar1 == 0) break;
       if ((*p1_00 != '.') || ((p1_00[1] != '\0' && ((p1_00[1] != '.' || (p1_00[2] != '\0'))))))
       goto L_4fd64;
     }
-    if (DAT_75098 == (UBYTE *)0x0) break;
+    if (ScanDirPattern == (UBYTE *)0x0) break;
     ExtensionOf(p1_00,(LONG)auStack_53);
-    sVar2 = StringsEqualNoCase(DAT_75098,auStack_53);
+    sVar2 = StringsEqualNoCase(ScanDirPattern,auStack_53);
   } while (sVar2 == 0);
 L_4fd64:
   if (uVar1 == 0) {

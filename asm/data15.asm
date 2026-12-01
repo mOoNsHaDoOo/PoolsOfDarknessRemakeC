@@ -6,33 +6,33 @@
 
 	xdef	_PartyOrderMoving
 	xdef	_DAT_74992
-	xdef	_DAT_74994
+	xdef	_IconEditorDone
 	xdef	_DAT_74996
-	xdef	_DAT_7499a
-	xdef	_DAT_7499e
+	xdef	_IconUndoBuffer
+	xdef	_EditorTextColour
 	xdef	_DAT_749a0
 	xdef	_DAT_749a1
-	xdef	_DAT_749a2
+	xdef	_HeadGridLastCell
 	xdef	_DAT_749a4
-	xdef	_DAT_749a6
-	xdef	_DAT_749a8
+	xdef	_IconGridClickY
+	xdef	_IconGridClickX
 	xdef	_DAT_749aa
-	xdef	_DAT_749ac
-	xdef	_DAT_749ae
-	xdef	_DAT_749b0
+	xdef	_IconColourChoice
+	xdef	_IconColourSlot
+	xdef	_IconColourNibble
 	xdef	_IconEditorMode
-	xdef	_DAT_749b4
-	xdef	_DAT_749b6
+	xdef	_CreationLabelColour
+	xdef	_ClassListChoice
 	xdef	_DAT_749b8
-	xdef	_DAT_749ba
-	xdef	_DAT_749bc
+	xdef	_AlignmentMoralAxis
+	xdef	_AlignmentLawAxis
 	xdef	_DAT_749be
 	xdef	_ModifyingNewCharacter
 	xdef	_DAT_749c2
 	xdef	_DAT_749c6
-	xdef	_DAT_749ca
+	xdef	_DataBlockSize
 	xdef	_DAT_749cc
-	xdef	_DAT_749ce
+	xdef	_DataFileEntryId
 	xdef	_SaveDiskPath
 	xdef	_DAT_74a20
 	xdef	_DAT_74a22
@@ -41,28 +41,28 @@
 	xdef	_DAT_74a30
 	xdef	_DAT_74a3c
 	xdef	_DAT_74a48
-	xdef	_DAT_74d18
-	xdef	_DAT_74d78
+	xdef	_PicturePalette
+	xdef	_CurrentPicture
 	xdef	_DAT_74d7c
 	xdef	_DAT_74d7e
 	xdef	_DAT_74d82
 	xdef	_DAT_74d84
-	xdef	_DAT_74d86
+	xdef	_PictureLoadId
 	xdef	_PictureSlots
 	xdef	_InputAccepted
-	xdef	_DAT_74dea
+	xdef	_InputLineBuffer
 	xdef	_DAT_74deb
 	xdef	_LoadGameRequested
-	xdef	_DAT_74e14
-	xdef	_DAT_74e18
+	xdef	_SavedCurrentPlayer
+	xdef	_EclPlayerChanged
 	xdef	_EclNewProgram
 	xdef	_EclStop
 	xdef	_LastClickTicks
-	xdef	_DAT_74e20
+	xdef	_CurrentListBox
 	xdef	_DAT_74e24
-	xdef	_DAT_74e28
-	xdef	_DAT_74e2c
-	xdef	_DAT_74e30
+	xdef	_CharNameDest
+	xdef	_ImportPath
+	xdef	_ListMenuCurrentEntry
 	xdef	_DAT_74e34
 	xdef	_DAT_74e38
 	xdef	_DAT_74e39
@@ -71,50 +71,50 @@
 	xdef	_DAT_74eda
 	xdef	_DAT_74f2a
 	xdef	_DAT_74f2c
-	xdef	_DAT_74f2e
+	xdef	_MenuBarKey
 	xdef	_DAT_74f2f
 	xdef	_PrevButtonClassProc
-	xdef	_DAT_74f34
+	xdef	_MenuBarText
 	xdef	_DAT_74f85
 	xdef	_DAT_74f86
 	xdef	_DAT_74f88
 	xdef	_DAT_74f8a
 	xdef	_MenuWordCountVar
 	xdef	_DAT_74f90
-	xdef	_DAT_74f91
-	xdef	_DAT_74f92
+	xdef	_NameCursor
+	xdef	_ModifyDone
 	xdef	_FormatTextPtr
 	xdef	_ProgramArgCount
 	xdef	_ProgramArgv
-	xdef	_DAT_74f9e
+	xdef	_TextScratchBuffer
 	xdef	_DAT_74ff0
 	xdef	_DAT_74ff2
 	xdef	_MusicOnFlag
 	xdef	_DAT_74ff5
-	xdef	_DAT_74ff6
+	xdef	_ModuleSongPlaying
 	xdef	_MusicModuleLoaded
-	xdef	_DAT_74ff8
+	xdef	_SoundsData
 	xdef	_DAT_74ffc
 	xdef	_DAT_75022
 	xdef	_DAT_75023
 	xdef	_DemoAbortedFlag
 	xdef	_VaultItemCountVar
-	xdef	_DAT_7502e
+	xdef	_GenFramePicture
 	xdef	_DAT_75032
 	xdef	_PrintColour
 	xdef	_PrintX
 	xdef	_PrintY
-	xdef	_DAT_7503a
-	xdef	_DAT_7503e
+	xdef	_AltRandomSeed
+	xdef	_SongOffsets
 	xdef	_DAT_75088
-	xdef	_DAT_75090
-	xdef	_DAT_75092
+	xdef	_SongCount
+	xdef	_MusicBuffer
 	xdef	_DAT_75096
-	xdef	_DAT_75098
-	xdef	_DAT_7509c
-	xdef	_DAT_7509d
+	xdef	_ScanDirPattern
+	xdef	_ScanWantFiles
+	xdef	_ScanWantDirs
 	xdef	_DiskPromptHook
-	xdef	_DAT_750a2
+	xdef	_CustomPointerImage
 	xdef	_DAT_750a3
 	xdef	_DAT_750a4
 	xdef	_DAT_750a5
@@ -122,53 +122,53 @@
 	xdef	_DAT_751a6
 	xdef	_DAT_752a6
 	xdef	_DAT_752aa
-	xdef	_DAT_752ac
-	xdef	_DAT_752ae
+	xdef	_MemoryPurgeCount
+	xdef	_GroupPurgeCount
 
 	section	__MERGED,bss
 _PartyOrderMoving:
 	ds.b	2
 _DAT_74992:
 	ds.b	2
-_DAT_74994:
+_IconEditorDone:
 	ds.b	2
 _DAT_74996:
 	ds.b	4
-_DAT_7499a:
+_IconUndoBuffer:
 	ds.b	4
-_DAT_7499e:
+_EditorTextColour:
 	ds.b	2
 _DAT_749a0:
 	ds.b	1
 _DAT_749a1:
 	ds.b	1
-_DAT_749a2:
+_HeadGridLastCell:
 	ds.b	2
 _DAT_749a4:
 	ds.b	2
-_DAT_749a6:
+_IconGridClickY:
 	ds.b	2
-_DAT_749a8:
+_IconGridClickX:
 	ds.b	2
 _DAT_749aa:
 	ds.b	2
-_DAT_749ac:
+_IconColourChoice:
 	ds.b	2
-_DAT_749ae:
+_IconColourSlot:
 	ds.b	2
-_DAT_749b0:
+_IconColourNibble:
 	ds.b	2
 _IconEditorMode:
 	ds.b	2
-_DAT_749b4:
+_CreationLabelColour:
 	ds.b	2
-_DAT_749b6:
+_ClassListChoice:
 	ds.b	2
 _DAT_749b8:
 	ds.b	2
-_DAT_749ba:
+_AlignmentMoralAxis:
 	ds.b	2
-_DAT_749bc:
+_AlignmentLawAxis:
 	ds.b	2
 _DAT_749be:
 	ds.b	2
@@ -178,11 +178,11 @@ _DAT_749c2:
 	ds.b	4
 _DAT_749c6:
 	ds.b	4
-_DAT_749ca:
+_DataBlockSize:
 	ds.b	2
 _DAT_749cc:
 	ds.b	2
-_DAT_749ce:
+_DataFileEntryId:
 	ds.b	2
 _SaveDiskPath:
 	ds.b	80
@@ -200,9 +200,9 @@ _DAT_74a3c:
 	ds.b	12
 _DAT_74a48:
 	ds.b	720
-_DAT_74d18:
+_PicturePalette:
 	ds.b	96
-_DAT_74d78:
+_CurrentPicture:
 	ds.b	4
 _DAT_74d7c:
 	ds.b	2
@@ -212,21 +212,21 @@ _DAT_74d82:
 	ds.b	2
 _DAT_74d84:
 	ds.b	2
-_DAT_74d86:
+_PictureLoadId:
 	ds.b	2
 _PictureSlots:
 	ds.b	96
 _InputAccepted:
 	ds.b	2
-_DAT_74dea:
+_InputLineBuffer:
 	ds.b	1
 _DAT_74deb:
 	ds.b	39
 _LoadGameRequested:
 	ds.b	2
-_DAT_74e14:
+_SavedCurrentPlayer:
 	ds.b	4
-_DAT_74e18:
+_EclPlayerChanged:
 	ds.b	1
 _EclNewProgram:
 	ds.b	1
@@ -234,15 +234,15 @@ _EclStop:
 	ds.b	2
 _LastClickTicks:
 	ds.b	4
-_DAT_74e20:
+_CurrentListBox:
 	ds.b	4
 _DAT_74e24:
 	ds.b	4
-_DAT_74e28:
+_CharNameDest:
 	ds.b	4
-_DAT_74e2c:
+_ImportPath:
 	ds.b	4
-_DAT_74e30:
+_ListMenuCurrentEntry:
 	ds.b	4
 _DAT_74e34:
 	ds.b	4
@@ -260,13 +260,13 @@ _DAT_74f2a:
 	ds.b	2
 _DAT_74f2c:
 	ds.b	2
-_DAT_74f2e:
+_MenuBarKey:
 	ds.b	1
 _DAT_74f2f:
 	ds.b	1
 _PrevButtonClassProc:
 	ds.b	4
-_DAT_74f34:
+_MenuBarText:
 	ds.b	81
 _DAT_74f85:
 	ds.b	1
@@ -280,9 +280,9 @@ _MenuWordCountVar:
 	ds.b	2
 _DAT_74f90:
 	ds.b	1
-_DAT_74f91:
+_NameCursor:
 	ds.b	1
-_DAT_74f92:
+_ModifyDone:
 	ds.b	2
 _FormatTextPtr:
 	ds.b	4
@@ -290,7 +290,7 @@ _ProgramArgCount:
 	ds.b	2
 _ProgramArgv:
 	ds.b	4
-_DAT_74f9e:
+_TextScratchBuffer:
 	ds.b	82
 _DAT_74ff0:
 	ds.b	2
@@ -300,11 +300,11 @@ _MusicOnFlag:
 	ds.b	1
 _DAT_74ff5:
 	ds.b	1
-_DAT_74ff6:
+_ModuleSongPlaying:
 	ds.b	1
 _MusicModuleLoaded:
 	ds.b	1
-_DAT_74ff8:
+_SoundsData:
 	ds.b	4
 _DAT_74ffc:
 	ds.b	38
@@ -316,7 +316,7 @@ _DemoAbortedFlag:
 	ds.b	2
 _VaultItemCountVar:
 	ds.b	2
-_DAT_7502e:
+_GenFramePicture:
 	ds.b	4
 _DAT_75032:
 	ds.b	2
@@ -326,27 +326,27 @@ _PrintX:
 	ds.b	2
 _PrintY:
 	ds.b	2
-_DAT_7503a:
+_AltRandomSeed:
 	ds.b	4
-_DAT_7503e:
+_SongOffsets:
 	ds.b	74
 _DAT_75088:
 	ds.b	8
-_DAT_75090:
+_SongCount:
 	ds.b	2
-_DAT_75092:
+_MusicBuffer:
 	ds.b	4
 _DAT_75096:
 	ds.b	2
-_DAT_75098:
+_ScanDirPattern:
 	ds.b	4
-_DAT_7509c:
+_ScanWantFiles:
 	ds.b	1
-_DAT_7509d:
+_ScanWantDirs:
 	ds.b	1
 _DiskPromptHook:
 	ds.b	4
-_DAT_750a2:
+_CustomPointerImage:
 	ds.b	1
 _DAT_750a3:
 	ds.b	1
@@ -362,9 +362,9 @@ _DAT_752a6:
 	ds.b	4
 _DAT_752aa:
 	ds.b	2
-_DAT_752ac:
+_MemoryPurgeCount:
 	ds.b	2
-_DAT_752ae:
+_GroupPurgeCount:
 	ds.b	2
 
 	end

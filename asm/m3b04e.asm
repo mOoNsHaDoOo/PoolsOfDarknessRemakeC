@@ -25,14 +25,14 @@
 	xref	_ALV_70498
 	xref	_ALV_705ca
 	xref	_ALV_70be8
-	xref	_DAT_72368
+	xref	_ModifyField
 	xref	_DAT_73362
-	xref	_DAT_74f91
-	xref	_DAT_74f92
+	xref	_NameCursor
+	xref	_ModifyDone
 	xref	_CurrentPlayer
 	xref	_DAT_77aee
 	xref	_DAT_77af4
-	xref	_DAT_77af5
+	xref	_SavedHpMax
 	xref	_DAT_77af6
 	xref	_DAT_77b20
 
@@ -94,13 +94,13 @@ _LAB_3b1fc:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	124(a0),_DAT_77af4(a4)
 	movea.l	_CurrentPlayer(a4),a0
-	move.b	129(a0),_DAT_77af5(a4)
+	move.b	129(a0),_SavedHpMax(a4)
 	movea.l	_CurrentPlayer(a4),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
 	pea	_DAT_77af6(a4)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	clr.b	_DAT_74f91(a4)
+	clr.b	_NameCursor(a4)
 	jsr	_ALV_70048(a4)                     ; far call -> _IsModifyingNewCharacter
 	tst.b	d0
 	addq.w	#8,sp
@@ -113,18 +113,18 @@ _LAB_3b244:
 	clr.w	-(sp)
 	jsr	_SelectModifyField
 	moveq	#0,d0
-	move.b	_DAT_72368(a4),d0
+	move.b	_ModifyField(a4),d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	jsr	_DrawModifyField
-	clr.b	_DAT_74f92(a4)
+	clr.b	_ModifyDone(a4)
 	move.b	#1,_DAT_77b20(a4)
-	clr.b	_DAT_74f92(a4)
+	clr.b	_ModifyDone(a4)
 	addq.w	#6,sp
 _LAB_3b26a:
-	tst.b	_DAT_74f92(a4)
+	tst.b	_ModifyDone(a4)
 	bne.w	_LAB_3b37e
-	cmpi.b	#6,_DAT_72368(a4)
+	cmpi.b	#6,_ModifyField(a4)
 	beq.w	_LAB_3b2c2
 	clr.w	-(sp)
 	jsr	_SetModifyFieldClicked
@@ -141,7 +141,7 @@ _LAB_3b26a:
 	lea	16(sp),sp
 	beq.w	_LAB_3b2c2
 	moveq	#0,d0
-	move.b	_DAT_72368(a4),d0
+	move.b	_ModifyField(a4),d0
 	move.w	d0,-(sp)
 	clr.w	-(sp)
 	jsr	_DrawModifyField
@@ -155,7 +155,7 @@ _LAB_3b2c2:
 	tst.b	d0
 	bne.w	_LAB_3b35e
 	moveq	#0,d0
-	move.b	_DAT_72368(a4),d0
+	move.b	_ModifyField(a4),d0
 	bra.w	_LAB_3b34c
 _LAB_3b2d4:
 	moveq	#0,d0
@@ -235,7 +235,7 @@ _LAB_3b35e:
 _LAB_3b366:
 	jsr	_ALV_703cc(a4)                     ; far call -> _ShowCombatStats
 	moveq	#0,d0
-	move.b	_DAT_72368(a4),d0
+	move.b	_ModifyField(a4),d0
 	move.w	d0,-(sp)
 	move.w	#1,-(sp)
 	jsr	_DrawModifyField

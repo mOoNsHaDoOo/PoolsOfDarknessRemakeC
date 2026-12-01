@@ -55,7 +55,7 @@ void IntellectDrain(Player *p1,WORD p2,WORD p3,WORD p4)
     p1->ability[AB_INT].current = 3;
     p1->ability[AB_WIS].current = 3;
     PlayerMessage(p1,"loses intellect",10,1);
-    if ((GameMode == 5) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
+    if ((GameMode == GM_COMBAT) && (p1->turn->can_cast = 0, p1->turn->spell != 0)) {
       PlayerMessage(p1,"lost a spell",0xc,1);
       MarkSpellCast(p1,(UWORD)p1->turn->spell);
       p1->turn->spell = 0;

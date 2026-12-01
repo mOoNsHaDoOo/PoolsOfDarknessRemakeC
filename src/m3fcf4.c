@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_7479e;
-extern volatile UBYTE DAT_747a1;
 extern volatile BYTE MusicModuleLoaded;
 extern volatile BYTE MusicOnFlag;
+extern volatile UBYTE MusicTargetVolume;
+extern volatile UBYTE MusicVolumeChanged;
 
 /*
  * UnloadMusicModule   [$3fcf4, original module m3fcf4]
@@ -54,12 +54,12 @@ void ToggleMusic(void)
   }
   else {
     if ((UBYTE)MusicOnFlag) {
-      DAT_7479e = 0x40;
+      MusicTargetVolume = 0x40;
     }
     else {
-      DAT_7479e = 0;
+      MusicTargetVolume = 0;
     }
-    DAT_747a1 = 1;
+    MusicVolumeChanged = 1;
   }
   return;
 }

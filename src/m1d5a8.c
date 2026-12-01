@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_74994;
-extern volatile UWORD DAT_7499e;
 extern volatile UWORD DAT_749aa;
-extern volatile UWORD DAT_749ac;
-extern volatile UWORD DAT_749ae;
-extern volatile UWORD DAT_749b0;
-extern volatile UWORD DAT_76e84;
-extern volatile UWORD DAT_76e86;
+extern volatile UWORD EditIconBody;
+extern volatile UWORD EditIconHead;
+extern volatile UWORD EditorTextColour;
+extern volatile UWORD IconColourChoice;
+extern volatile UWORD IconColourNibble;
+extern volatile UWORD IconColourSlot;
+extern volatile BYTE IconEditorDone;
 
 /*
  * IconEditorMain   [$1d5a8, original module m1d5a8]
@@ -22,19 +22,19 @@ extern volatile UWORD DAT_76e86;
 BYTE IconEditorMain(void)
 
 {
-  DAT_749b0 = 1;
-  DAT_749ae = 3;
-  DAT_749ac = 4;
-  DAT_76e84 = (UWORD)CurrentPlayer->icon_head;
-  DAT_76e86 = (UWORD)CurrentPlayer->icon_body;
+  IconColourNibble = 1;
+  IconColourSlot = 3;
+  IconColourChoice = 4;
+  EditIconHead = (UWORD)CurrentPlayer->icon_head;
+  EditIconBody = (UWORD)CurrentPlayer->icon_body;
   if (CurrentPlayer->icon_size == 2) {
     DAT_749aa = 2;
   }
   else {
     DAT_749aa = 1;
   }
-  DAT_74994 = '\0';
-  DAT_7499e = 10;
+  IconEditorDone = '\0';
+  EditorTextColour = 10;
   DrawIconEditor();
   LoadEditedIcon();
   DrawIconPreview(1,2);
@@ -49,5 +49,5 @@ BYTE IconEditorMain(void)
   DrawGadgets(1);
   RunGadgets((UBYTE *)0x0);
   EndGadgets();
-  return DAT_74994;
+  return IconEditorDone;
 }

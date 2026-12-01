@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_76c53;
+extern volatile UBYTE AreaSpell;
 extern volatile GameVars * GameVars;
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
@@ -27,8 +27,8 @@ void SpellEntangle(void)
   WORD p6;
   BYTE *p8;
   
-  DAT_76c53 = 1;
-  if (GameVars->unk_022 == 0) {
+  AreaSpell = 1;
+  if (GameVars->dungeon_area == 0) {
     for (uVar2 = 1; (UBYTE)uVar2 <= SpellTargetCount; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if (*(LONG *)(&SpellTargets + uVar2 * 4) != 0) {
         p1 = *(Player **)(&SpellTargets + uVar2 * 4);
@@ -43,6 +43,6 @@ void SpellEntangle(void)
       }
     }
   }
-  DAT_76c53 = 0;
+  AreaSpell = 0;
   return;
 }

@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE * volatile CombatIconPic;
 extern volatile ULONG CombatTilesetPic;
-extern volatile UBYTE DAT_731b2;
 extern volatile UBYTE DAT_74ffc;
 extern volatile UBYTE DAT_75022;
-extern UBYTE * volatile DAT_77942;
-extern volatile UBYTE DAT_77a5c;
 extern __far BYTE LAB_47140[];
 extern __far BYTE LAB_47148[];
+extern volatile UBYTE MapIconSetIds;
+extern volatile UBYTE MapIconSets;
 
 /*
  * DrawCombatIcon   [$46f32, original module m46f32]
@@ -30,19 +30,19 @@ void DrawCombatIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
   }
   p2_00 = p2 * 0xc + 0x1f44;
   if ((UBYTE)p3 < 4) {
-    DrawFrameFrontAt(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,1,DAT_77942);
+    DrawFrameFrontAt(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,1,CombatIconPic);
     if ((&DAT_74ffc)[(WORD)(p5 & 0xff)] != '\0') {
-      DrawFrameFrontAt(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,1,DAT_77942);
+      DrawFrameFrontAt(p1_00,p2_00,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,1,CombatIconPic);
     }
   }
   else {
-    CopyGlibEntry(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,0,DAT_77942,0x94);
-    MirrorPictureFrame(DAT_77942,0x94);
-    DrawFrameFrontAt(p1_00,p2_00,0x94,1,DAT_77942);
+    CopyGlibEntry(CombatIconPic,(p5 & 0xffU) + (p4 & 0xffU) * 0x25,0,CombatIconPic,0x94);
+    MirrorPictureFrame(CombatIconPic,0x94);
+    DrawFrameFrontAt(p1_00,p2_00,0x94,1,CombatIconPic);
     if ((&DAT_74ffc)[(WORD)(p5 & 0xff)] != '\0') {
-      CopyGlibEntry(DAT_77942,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,0,DAT_77942,0x94);
-      MirrorPictureFrame(DAT_77942,0x94);
-      DrawFrameFrontAt(p1_00,p2_00,0x94,1,DAT_77942);
+      CopyGlibEntry(CombatIconPic,(p5 & 0xffU) + (p4 & 0xffU) * 0x25 + 0x4a,0,CombatIconPic,0x94);
+      MirrorPictureFrame(CombatIconPic,0x94);
+      DrawFrameFrontAt(p1_00,p2_00,0x94,1,CombatIconPic);
     }
   }
   return;
@@ -85,7 +85,7 @@ void LoadMapIconSet(WORD p1,WORD p2)
   else {
     FormatTo((LONG)auStack_12,(LONG)LAB_47140 /* "8x8DA%d" */,0);
   }
-  *(UWORD *)(&DAT_731b2 + (ULONG)(UBYTE)p2 * 2) = p1 & 0xff;
+  *(UWORD *)(&MapIconSetIds + (ULONG)(UBYTE)p2 * 2) = p1 & 0xff;
   *(UWORD *)(&DAT_75022 + (ULONG)(UBYTE)p2 * 2) = (UWORD)bVar1;
   if (bVar1 == 0) {
     SetPictureGroup(0x31);
@@ -93,7 +93,7 @@ void LoadMapIconSet(WORD p1,WORD p2)
   else {
     SetPictureGroup(0x32);
   }
-  LoadPicture(auStack_12,p1 & 0xff,1,7,&DAT_77a5c + (ULONG)(UBYTE)p2 * 4);
+  LoadPicture(auStack_12,p1 & 0xff,1,7,&MapIconSets + (ULONG)(UBYTE)p2 * 4);
   if (!bVar1) {
     SetPictureGroup(0x32);
   }

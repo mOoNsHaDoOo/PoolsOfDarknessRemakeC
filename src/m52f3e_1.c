@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_738d8;
-extern volatile LONG DAT_7559a;
-extern volatile WORD DAT_755ae;
-extern volatile BYTE DAT_755b0;
-extern UBYTE * volatile DAT_77f06;
+extern volatile WORD CurrentPlane;
 extern UBYTE * volatile DAT_77f0a;
-extern volatile ULONG DAT_77f0e;
-extern UBYTE * volatile DAT_77f36;
-extern volatile WORD DAT_77f3a;
-extern UBYTE * volatile DAT_77f3e;
-extern volatile ULONG DAT_77f42;
+extern volatile UBYTE DisplaySuspended;
+extern volatile ULONG DrawAddress;
+extern volatile BYTE DrawBufferIndex;
+extern volatile LONG DrawRastPort;
+extern UBYTE * volatile GameScreen;
+extern volatile ULONG ScreenPlanes;
+extern volatile WORD ScreenRowWords;
+extern UBYTE * volatile ScreenWindow0;
+extern UBYTE * volatile ScreenWindow1;
 
 /*
  * CloseDisplay   [$52f4e, original module m52f3e_1]
@@ -24,14 +24,14 @@ extern volatile ULONG DAT_77f42;
 void CloseDisplay(void)
 
 {
-  CloseWindow(DAT_77f36);
-  CloseWindow(DAT_77f3e);
-  CloseScreen(DAT_77f06);
+  CloseWindow(ScreenWindow0);
+  CloseWindow(ScreenWindow1);
+  CloseScreen(GameScreen);
   CloseScreen(DAT_77f0a);
   FreeAllBlocks();
   CloseLibrary(GfxBase);
   CloseLibrary(IntuitionBase);
-  DAT_738d8 = 1;
+  DisplaySuspended = 1;
   return;
 }
 
@@ -41,7 +41,7 @@ void CloseDisplay(void)
 void SetWriteMaskAll(void)
 
 {
-  *(UBYTE *)(DAT_7559a + 0x18) = 0xff;
+  *(UBYTE *)(DrawRastPort + 0x18) = 0xff;
   return;
 }
 
@@ -52,7 +52,7 @@ void SetWriteMaskAll(void)
 LONG DrawPosAddr(void)
 
 {
-  return DAT_77f42 & 0xfffffffe;
+  return DrawAddress & 0xfffffffe;
 }
 
 /*
@@ -63,16 +63,16 @@ void DrawPackedImage(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
 
 {
   if (p6 == 4) {
-    DrawPacked4Planes(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
-                      (WORD)DAT_77f42 -
-                      (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,
-                      p5,DAT_77f3a * 2 - p4);
+    DrawPacked4Planes(p1,p2,(UBYTE *)(&ScreenPlanes + (LONG)(WORD)DrawBufferIndex * 5),
+                      (WORD)DrawAddress -
+                      (WORD)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + (LONG)CurrentPlane],p3,p4,
+                      p5,ScreenRowWords * 2 - p4);
   }
   else {
-    DrawPacked5Planes(p1,p2,(UBYTE *)(&DAT_77f0e + (LONG)(WORD)DAT_755b0 * 5),
-                      (WORD)DAT_77f42 -
-                      (WORD)(&DAT_77f0e)[(LONG)(WORD)DAT_755b0 * 5 + (LONG)DAT_755ae],p3,p4,
-                      p5,DAT_77f3a * 2 - p4);
+    DrawPacked5Planes(p1,p2,(UBYTE *)(&ScreenPlanes + (LONG)(WORD)DrawBufferIndex * 5),
+                      (WORD)DrawAddress -
+                      (WORD)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + (LONG)CurrentPlane],p3,p4,
+                      p5,ScreenRowWords * 2 - p4);
   }
   return;
 }

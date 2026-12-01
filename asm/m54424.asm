@@ -35,27 +35,27 @@
 	xref	_DisownBlitter
 	xref	_OwnBlitter
 	xref	_WaitBlit
-	xref	_DAT_755da
-	xref	_DAT_755db
-	xref	_DAT_755dc
-	xref	_DAT_755e4
-	xref	_DAT_755ec
-	xref	_DAT_755f0
+	xref	_MusicTaskAlive
+	xref	_MusicTaskRun
+	xref	_MusicTimerRequest
+	xref	_MusicTask
+	xref	_TimerBaseSeconds
+	xref	_TimerRequest
 	xref	_DAT_77f3c
-	xref	_DAT_77f42
-	xref	_DAT_77f5a
-	xref	_DAT_77f5c
-	xref	_DAT_77f5e
-	xref	_DAT_77f60
-	xref	_DAT_77f62
-	xref	_DAT_77f6a
-	xref	_DAT_77f6e
-	xref	_DAT_77f72
-	xref	_DAT_77f76
-	xref	_DAT_77f78
+	xref	_DrawAddress
+	xref	_BlitCon0
+	xref	_BlitCon1
+	xref	_BlitFirstMask
+	xref	_BlitLastMask
+	xref	_BlitCPtr
+	xref	_BlitAPtr
+	xref	_BlitDPtr
+	xref	_BlitCMod
+	xref	_BlitAMod
+	xref	_BlitDMod
 	xref	_DAT_77f7c
-	xref	_DAT_77f7e
-	xref	_DAT_77f80
+	xref	_BlitAData
+	xref	_BlitSize
 
 	section	text,code
 
@@ -65,16 +65,16 @@
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetTicks:
-	move.l	_DAT_755f0(a4),-(sp)
+	move.l	_TimerRequest(a4),-(sp)
 	jsr	_DoIO
-	movea.l	_DAT_755f0(a4),a0
+	movea.l	_TimerRequest(a4),a0
 	move.l	32(a0),d0
-	sub.l	_DAT_755ec(a4),d0
+	sub.l	_TimerBaseSeconds(a4),d0
 	move.l	d0,d1
 	lsl.l	#3,d0
 	add.l	d1,d0
 	lsl.l	#3,d0
-	movea.l	_DAT_755f0(a4),a0
+	movea.l	_TimerRequest(a4),a0
 	addq.w	#4,sp
 	move.l	d0,-(sp)
 	move.l	36(a0),d0
@@ -93,18 +93,18 @@ _GetTicks:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GetMusicTicks:
-	move.l	_DAT_755f0(a4),-(sp)
+	move.l	_TimerRequest(a4),-(sp)
 	jsr	_DoIO
-	movea.l	_DAT_755f0(a4),a0
+	movea.l	_TimerRequest(a4),a0
 	move.l	32(a0),d0
-	sub.l	_DAT_755ec(a4),d0
+	sub.l	_TimerBaseSeconds(a4),d0
 	move.l	d0,d1
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#3,d0
 	add.l	d1,d0
 	lsl.l	#3,d0
-	movea.l	_DAT_755f0(a4),a0
+	movea.l	_TimerRequest(a4),a0
 	addq.w	#4,sp
 	move.l	d0,-(sp)
 	move.l	36(a0),d0
@@ -127,7 +127,7 @@ _GetMusicTicks:
 _BlitStart:
 	movem.l	d2/a2-a3,-(sp)
 	jsr	_OwnBlitter
-	lea	_DAT_77f5a(a4),a0
+	lea	_BlitCon0(a4),a0
 	movea.l	a0,a3
 	movea.l	#$dff040,a2
 _LAB_544fe:
@@ -199,16 +199,16 @@ _LAB_5477e:
 	moveq	#$28,d0
 _LAB_54780:
 	ext.l	d0
-	add.l	d0,_DAT_77f42(a4)
+	add.l	d0,_DrawAddress(a4)
 	bra.w	_LAB_547e0
 _LAB_54788:
-	move.w	#$36c,_DAT_77f5a(a4)
-	clr.w	_DAT_77f5c(a4)
-	move.w	#$ffff,_DAT_77f60(a4)
-	move.w	#$ffff,_DAT_77f5e(a4)
+	move.w	#$36c,_BlitCon0(a4)
+	clr.w	_BlitCon1(a4)
+	move.w	#$ffff,_BlitLastMask(a4)
+	move.w	#$ffff,_BlitFirstMask(a4)
 	jsr	_DrawPosAddr
-	move.l	d0,_DAT_77f6e(a4)
-	move.l	d0,_DAT_77f62(a4)
+	move.l	d0,_BlitDPtr(a4)
+	move.l	d0,_BlitCPtr(a4)
 	tst.b	_DAT_77f3c(a4)
 	beq.w	_LAB_547b6
 	moveq	#$28,d0
@@ -217,16 +217,16 @@ _LAB_547b6:
 	moveq	#$50,d0
 _LAB_547b8:
 	sub.w	d2,d0
-	move.w	d0,_DAT_77f78(a4)
-	move.w	d0,_DAT_77f72(a4)
-	move.w	d4,_DAT_77f7e(a4)
+	move.w	d0,_BlitDMod(a4)
+	move.w	d0,_BlitCMod(a4)
+	move.w	d4,_BlitAData(a4)
 	move.w	d3,_DAT_77f7c(a4)
 	move.w	d5,d0
 	asl.w	#6,d0
 	move.w	d2,d1
 	asr.w	#1,d1
 	add.w	d1,d0
-	move.w	d0,_DAT_77f80(a4)
+	move.w	d0,_BlitSize(a4)
 	clr.w	-(sp)
 	jsr	_BlitStart(pc)
 	addq.w	#2,sp
@@ -244,12 +244,12 @@ _BlitPatternRows:
 	move.w	26(sp),d5
 	movea.l	28(sp),a2
 	move.w	32(sp),d2
-	move.w	#$1f0,_DAT_77f5a(a4)
-	clr.w	_DAT_77f5c(a4)
-	move.w	#$ffff,_DAT_77f60(a4)
-	move.w	#$ffff,_DAT_77f5e(a4)
+	move.w	#$1f0,_BlitCon0(a4)
+	clr.w	_BlitCon1(a4)
+	move.w	#$ffff,_BlitLastMask(a4)
+	move.w	#$ffff,_BlitFirstMask(a4)
 	jsr	_DrawPosAddr
-	move.l	d0,_DAT_77f6e(a4)
+	move.l	d0,_BlitDPtr(a4)
 	tst.b	_DAT_77f3c(a4)
 	beq.w	_LAB_54824
 	moveq	#$28,d0
@@ -258,16 +258,16 @@ _LAB_54824:
 	moveq	#$50,d0
 _LAB_54826:
 	sub.w	d5,d0
-	move.w	d0,_DAT_77f78(a4)
+	move.w	d0,_BlitDMod(a4)
 	move.w	d2,d0
 	andi.w	#$f,d0
 	ext.l	d0
 	add.l	d0,d0
-	move.w	0(a2,d0.l),_DAT_77f7e(a4)
+	move.w	0(a2,d0.l),_BlitAData(a4)
 	move.w	d5,d0
 	asr.w	#1,d0
 	addi.w	#$40,d0
-	move.w	d0,_DAT_77f80(a4)
+	move.w	d0,_BlitSize(a4)
 	move.w	d0,d3
 	move.w	#1,-(sp)
 	jsr	_BlitStart(pc)
@@ -306,19 +306,19 @@ _BlitTestOverlap:
 	move.w	48(sp),d6
 	move.w	50(sp),d3
 	andi.w	#$f,d3
-	move.w	46(sp),_DAT_77f5e(a4)
-	move.w	d6,_DAT_77f60(a4)
+	move.w	46(sp),_BlitFirstMask(a4)
+	move.w	d6,_BlitLastMask(a4)
 	move.w	d3,d0
 	moveq	#$c,d1
 	asl.w	d1,d0
-	move.w	d0,_DAT_77f5c(a4)
-	move.w	_DAT_77f5c(a4),d0
+	move.w	d0,_BlitCon1(a4)
+	move.w	_BlitCon1(a4),d0
 	addi.w	#$aa0,d0
-	move.w	d0,_DAT_77f5a(a4)
-	move.l	a2,_DAT_77f6a(a4)
+	move.w	d0,_BlitCon0(a4)
+	move.l	a2,_BlitAPtr(a4)
 	jsr	_DrawPosAddr
-	move.l	d0,_DAT_77f62(a4)
-	move.w	a3,_DAT_77f76(a4)
+	move.l	d0,_BlitCPtr(a4)
+	move.w	a3,_BlitAMod(a4)
 	tst.b	_DAT_77f3c(a4)
 	beq.w	_LAB_548ec
 	moveq	#$28,d0
@@ -327,21 +327,21 @@ _LAB_548ec:
 	moveq	#$50,d0
 _LAB_548ee:
 	sub.w	d2,d0
-	move.w	d0,_DAT_77f72(a4)
+	move.w	d0,_BlitCMod(a4)
 	move.w	d7,d0
 	asl.w	#6,d0
 	move.w	d2,d1
 	asr.w	#1,d1
 	add.w	d1,d0
-	move.w	d0,_DAT_77f80(a4)
+	move.w	d0,_BlitSize(a4)
 	tst.w	d3
 	beq.w	_LAB_5491e
-	clr.w	_DAT_77f60(a4)
+	clr.w	_BlitLastMask(a4)
 	cmpi.w	#$ffff,d6
 	bne.w	_LAB_5491e
-	subq.w	#2,_DAT_77f76(a4)
-	subq.w	#2,_DAT_77f72(a4)
-	addq.w	#1,_DAT_77f80(a4)
+	subq.w	#2,_BlitAMod(a4)
+	subq.w	#2,_BlitCMod(a4)
+	addq.w	#1,_BlitSize(a4)
 	moveq	#0,d3
 _LAB_5491e:
 	move.w	#1,-(sp)
@@ -368,7 +368,7 @@ _LAB_54946:
 	move.w	d2,d0
 	subq.w	#2,d0
 	ext.l	d0
-	add.l	d0,_DAT_77f42(a4)
+	add.l	d0,_DrawAddress(a4)
 	move.w	d3,-(sp)
 	move.w	#$ffff,-(sp)
 	move.w	d6,-(sp)
@@ -391,7 +391,7 @@ _LAB_54946:
 	subq.w	#2,d0
 	ext.l	d0
 	neg.l	d0
-	add.l	d0,_DAT_77f42(a4)
+	add.l	d0,_DrawAddress(a4)
 	lea	16(sp),sp
 _LAB_5499e:
 	move.b	d5,d0
@@ -413,47 +413,47 @@ _InitMusicTimer:
 	pea	($10003).l
 	pea	($28).w
 	jsr	_AllocMem
-	move.l	d0,_DAT_755dc(a4)
-	movea.l	_DAT_755dc(a4),a0
+	move.l	d0,_MusicTimerRequest(a4)
+	movea.l	_MusicTimerRequest(a4),a0
 	move.b	#5,8(a0)
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	clr.b	9(a0)
 	clr.l	-(sp)
 	clr.l	-(sp)
 	jsr	_CreatePort
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.l	d0,14(a0)
 	clr.l	-(sp)
-	move.l	_DAT_755dc(a4),-(sp)
+	move.l	_MusicTimerRequest(a4),-(sp)
 	clr.l	-(sp)
 	pea	_LAB_54cc4(pc)
 	jsr	_OpenDevice
 	lea	32(sp),sp
 _LAB_54c02:
-	tst.b	_DAT_755db(a4)
+	tst.b	_MusicTaskRun(a4)
 	beq.w	_LAB_54c86
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.w	#9,28(a0)
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	clr.l	32(a0)
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.l	#$2710,36(a0)
-	move.l	_DAT_755dc(a4),-(sp)
+	move.l	_MusicTimerRequest(a4),-(sp)
 	jsr	_DoIO
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.w	#$a,28(a0)
-	move.l	_DAT_755dc(a4),-(sp)
+	move.l	_MusicTimerRequest(a4),-(sp)
 	jsr	_DoIO
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.l	32(a0),d0
-	sub.l	_DAT_755ec(a4),d0
+	sub.l	_TimerBaseSeconds(a4),d0
 	move.l	d0,d1
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#3,d0
 	add.l	d1,d0
 	lsl.l	#3,d0
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.l	d0,-(sp)
 	move.l	36(a0),d0
 	move.l	#$1388,d1
@@ -465,17 +465,17 @@ _LAB_54c02:
 	lea	12(sp),sp
 	bra.w	_LAB_54c02
 _LAB_54c86:
-	move.l	_DAT_755dc(a4),-(sp)
+	move.l	_MusicTimerRequest(a4),-(sp)
 	jsr	_CloseDevice
-	movea.l	_DAT_755dc(a4),a0
+	movea.l	_MusicTimerRequest(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_DeletePort
 	pea	($28).w
-	move.l	_DAT_755dc(a4),-(sp)
+	move.l	_MusicTimerRequest(a4),-(sp)
 	jsr	_FreeMem
-	clr.b	_DAT_755da(a4)
+	clr.b	_MusicTaskAlive(a4)
 	pea	(-$1).w
-	move.l	_DAT_755e4(a4),-(sp)
+	move.l	_MusicTask(a4),-(sp)
 	jsr	_SetTaskPri
 	lea	24(sp),sp
 _LAB_54cc2:

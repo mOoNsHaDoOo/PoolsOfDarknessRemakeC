@@ -5,13 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AreaViewMode;
 extern Player * volatile CurrentPlayer;
-extern volatile UWORD DAT_75f2c;
-extern volatile UBYTE DAT_76f6e;
-extern volatile BYTE DAT_77432;
+extern volatile UWORD CurrentWallSet;
 extern volatile UBYTE DAT_7743b;
-extern volatile UBYTE DAT_7743c;
 extern volatile LONG EclCode;
+extern volatile UBYTE EclStrings;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_21156[];
@@ -19,6 +18,7 @@ extern __far BYTE LAB_2115b[];
 extern volatile UBYTE PartyFacing;
 extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
+extern volatile UBYTE PrevGameMode;
 
 /*
  * MakeWord   [$20714, original module m20714]
@@ -194,21 +194,21 @@ void EclWriteVar(WORD p1,WORD p2,WORD p3)
       DAT_7743b = 1;
     }
     else if (p1 == 0x1a) {
-      if ((DAT_77432 != '\0') && (p2 != 0)) {
-        DAT_77432 = '\0';
+      if ((AreaViewMode != '\0') && (p2 != 0)) {
+        AreaViewMode = '\0';
         RedrawView();
       }
     }
     else if (p1 == 0x22) {
-      if ((UWORD)GameVars->unk_022 != p2) {
-        DAT_77432 = '\0';
-        DAT_7743c = GameMode;
+      if ((UWORD)GameVars->dungeon_area != p2) {
+        AreaViewMode = '\0';
+        PrevGameMode = GameMode;
         if (p2 == 0) {
-          GameMode = 3;
-          DAT_75f2c = 0;
+          GameMode = GM_OVERLAND;
+          CurrentWallSet = 0;
         }
         else {
-          GameMode = 4;
+          GameMode = GM_EXPLORE;
         }
       }
     }
@@ -289,28 +289,28 @@ void EclReadStringVar(WORD p1,WORD p2)
   UWORD uVar3;
   
   cVar2 = EclVarRegion(p2);
-  (&DAT_76f6e)[(LONG)(WORD)(p1 & 0xff) * 0x28] = 0;
+  (&EclStrings)[(LONG)(WORD)(p1 & 0xff) * 0x28] = 0;
   uVar3 = 0;
   if (cVar2 == '\0') {
     while ((&GameVars->unk_000)[p2 + uVar3] != 0) {
-      lVar1 = FormatText((LONG)LAB_21156 /* "%s%c" */,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
-                                      0x10),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
+      lVar1 = FormatText((LONG)LAB_21156 /* "%s%c" */,(WORD)((ULONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
+                                      0x10),(WORD)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),
                          (UWORD)(&GameVars->unk_000)[p2 + uVar3]);
-      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
+      strcpy((LONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }
   }
   else if (cVar2 == 1) {
     if (p2 == 0x401) {
-      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),(LONG)CurrentPlayer->name);
+      strcpy((LONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),(LONG)CurrentPlayer->name);
     }
   }
   else if (cVar2 == 2) {
     while (*(BYTE *)(EclCode + (ULONG)(p2 + uVar3)) != '\0') {
-      lVar1 = FormatText((LONG)LAB_2115b /* "%s%c" */,(WORD)((ULONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
-                                      0x10),(WORD)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),
+      lVar1 = FormatText((LONG)LAB_2115b /* "%s%c" */,(WORD)((ULONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28) >>
+                                      0x10),(WORD)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),
                          (UWORD)*(UBYTE *)(EclCode + (ULONG)(p2 + uVar3)));
-      strcpy((LONG)(&DAT_76f6e + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
+      strcpy((LONG)(&EclStrings + (LONG)(WORD)(p1 & 0xff) * 0x28),lVar1);
       uVar3 = (UWORD)(UBYTE)((BYTE)uVar3 + 1);
     }
   }

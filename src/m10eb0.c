@@ -7,12 +7,12 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_73542;
-extern UBYTE * volatile DAT_757c2;
 extern void * volatile EffectNames;
 extern __far BYTE LAB_111f2[];
 extern __far BYTE LAB_111f6[];
 extern __far BYTE LAB_1120a[];
 extern Player * volatile PartyList;
+extern UBYTE * volatile TextListPool;
 
 /*
  * AddTextListLine   [$10eb0, original module m10eb0]
@@ -21,7 +21,7 @@ extern Player * volatile PartyList;
 void AddTextListLine(WORD p1,LONG p2,UBYTE *p3)
 
 {
-  PoolAlloc((UBYTE *)(*(LONG *)p3 + 0x2a),0x2e,DAT_757c2);
+  PoolAlloc((UBYTE *)(*(LONG *)p3 + 0x2a),0x2e,TextListPool);
   *(ULONG *)p3 = *(ULONG *)(*(LONG *)p3 + 0x2a);
   *(ULONG *)(*(LONG *)p3 + 0x2a) = 0;
   strcpy(*(LONG *)p3,p2);
@@ -46,7 +46,7 @@ void ShowPartySpellEffects(void)
   UBYTE **p3;
 
   
-  PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)),0x2e,DAT_757c2);
+  PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)),0x2e,TextListPool);
   (*(UBYTE * *)((UBYTE *)frame_ + 44)) = (*(UBYTE * *)((UBYTE *)frame_ + 48));
   (*(UBYTE * *)((UBYTE *)frame_ + 48))[0x29] = 1;
   *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 48)) + 0x2a) = 0;

@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_772d2;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_368d6;
+extern volatile UWORD PlayerPool;
 
 /*
  * AddNpcToParty   [$36856, original module m36856]
@@ -20,7 +20,7 @@ void AddNpcToParty(WORD p1)
   Player *local_8;
   
   if (GameVars->party_count < 8) {
-    PoolAlloc((UBYTE *)&local_8,0x194,(UBYTE *)&DAT_772d2);
+    PoolAlloc((UBYTE *)&local_8,0x194,(UBYTE *)&PlayerPool);
     ReadMonsterRecord(p1 & 0xff,1,local_8);
     AddToParty(local_8);
     local_8->control = local_8->control | 0x80;

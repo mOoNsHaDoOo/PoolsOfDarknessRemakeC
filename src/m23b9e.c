@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE Bodies;
+extern volatile UBYTE BodyCount;
 extern volatile LONG CloudList;
+extern volatile UWORD CloudPool;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_71dc7;
-extern volatile UWORD DAT_75b92;
 extern volatile UBYTE DAT_75e25;
-extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
-extern volatile UBYTE DAT_768fe;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern volatile BYTE GameMode;
@@ -39,7 +39,7 @@ BYTE HealPlayer(Player *p1,WORD p2,WORD p3)
       if (p1->status == 5) {
         p1->status = 4;
       }
-      if ((p1->status == 4) && (GameMode != 5)) {
+      if ((p1->status == 4) && (GameMode != GM_COMBAT)) {
         p1->status = 0;
         p1->active = 1;
       }
@@ -74,7 +74,7 @@ BYTE ReviveCombatant(Player *p1,WORD p2,LONG p3)
     p1->active = 1;
     p1->hp = (UBYTE)p2;
     uVar1 = DAT_75e25;
-    if (GameMode == 5) {
+    if (GameMode == GM_COMBAT) {
       DAT_75e25 = 1;
       SetCombatantFrame(p1,3,0);
     }
@@ -152,8 +152,8 @@ void AgeClouds(WORD p1)
           cVar3 = (&DirDY)[(WORD)(UWORD)(UBYTE)(&DAT_71dc7)[(WORD)uVar5]] +
                   *(BYTE *)(p1_00 + 0x1d);
           bVar4 = false;
-          for (uVar6 = 1; (UBYTE)uVar6 <= DAT_768fe; uVar6 = (UWORD)(UBYTE)((UBYTE)uVar6 + 1)) {
-            if (((*(LONG *)(&DAT_768f6 + (LONG)(WORD)uVar6 * 10) != 0) &&
+          for (uVar6 = 1; (UBYTE)uVar6 <= BodyCount; uVar6 = (UWORD)(UBYTE)((UBYTE)uVar6 + 1)) {
+            if (((*(LONG *)(&Bodies + (LONG)(WORD)uVar6 * 10) != 0) &&
                 (*(WORD *)(&DAT_768fa + (LONG)(WORD)uVar6 * 10) == (WORD)cVar2)) &&
                (*(WORD *)(&DAT_768fc + (LONG)(WORD)uVar6 * 10) == (WORD)cVar3)) {
               bVar4 = true;
@@ -175,7 +175,7 @@ void AgeClouds(WORD p1)
       else {
         *(LONG *)(lVar7 + 4) = lVar1;
       }
-      PoolFree(p1_00,0x22,(UBYTE *)&DAT_75b92);
+      PoolFree(p1_00,0x22,(UBYTE *)&CloudPool);
       p1_00 = lVar7;
     }
     lVar7 = p1_00;

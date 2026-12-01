@@ -65,7 +65,7 @@ void DropMoney(Player *p1,LONG p2,WORD p3)
   *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) =
        *(WORD *)((LONG)p1->readied + (LONG)(WORD)(BYTE)p3 * 2 + 0x40) - (WORD)p2;
   SubtractEncumbrance(p1,(WORD)p2);
-  if (((GameMode == 6) || (GameMode == 1)) || (GameMode == '\n')) {
+  if (((GameMode == GM_AFTER_COMBAT) || (GameMode == GM_SHOP)) || (GameMode == '\n')) {
     (&PooledMoney)[(WORD)(BYTE)p3] = p2 + (&PooledMoney)[(WORD)(BYTE)p3];
   }
   return;

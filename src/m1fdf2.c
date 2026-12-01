@@ -5,9 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaJustEntered;
+extern volatile UBYTE AreaStyleBigPics;
+extern volatile UBYTE BitMasks;
 extern volatile UBYTE DAT_71bcb;
-extern volatile UBYTE DAT_71fa3;
-extern volatile UBYTE DAT_721a8;
 extern volatile UBYTE DAT_721a9;
 extern volatile UBYTE DAT_721aa;
 extern volatile UBYTE DAT_721ab;
@@ -15,21 +16,15 @@ extern volatile UBYTE DAT_721ac;
 extern volatile UBYTE DAT_721ad;
 extern volatile UBYTE DAT_721ae;
 extern volatile UBYTE DAT_721af;
-extern volatile BYTE DAT_757a2;
-extern volatile BYTE DAT_75b43;
 extern volatile UBYTE DAT_75e29;
-extern volatile LONG DAT_76e96;
 extern volatile BYTE DAT_76ea2;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_772b6;
-extern volatile UBYTE DAT_772b7;
 extern volatile UBYTE DAT_772b8;
-extern volatile ULONG DAT_772bc;
-extern volatile UBYTE DAT_772c0;
-extern volatile BYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
 extern volatile LONG EclCode;
+extern volatile UBYTE EclCompareFlags;
 extern volatile WORD EclEntryAfterCamp;
 extern volatile WORD EclEntryAfterStep;
 extern volatile WORD EclEntryCamp;
@@ -39,11 +34,16 @@ extern volatile UBYTE EclOperandHi;
 extern volatile UBYTE EclOperandLo;
 extern volatile UBYTE EclOperandType;
 extern volatile UWORD EclPC;
+extern volatile ULONG EclReturnStack;
+extern volatile BYTE GameJustLoaded;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile LONG ItemDataBlock;
 extern __far UBYTE LAB_20514;
+extern volatile BYTE LoopCounter;
 extern volatile UBYTE NextMonsterIconSlot;
 extern volatile UBYTE PartyFacing;
+extern volatile BYTE PartyGone;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
 extern volatile SpellInfo SpellTable[128];
@@ -63,7 +63,7 @@ void GrantStartingSpells(Player *p1)
       if ((SpellTable[uVar2].spell_class == 2) && (SpellTable[uVar2].spell_level < 4)) {
         iVar1 = (WORD)uVar2;
         p1->known_spells[(iVar1 + -1) / 8] =
-             (&DAT_721a8)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
+             (&BitMasks)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
       }
     }
   }
@@ -71,7 +71,7 @@ void GrantStartingSpells(Player *p1)
     p1->known_spells[10] = DAT_721a9 | p1->known_spells[10];
     p1->known_spells[10] = DAT_721ab | p1->known_spells[10];
     p1->known_spells[10] = DAT_721af | p1->known_spells[10];
-    p1->known_spells[10] = DAT_721a8 | p1->known_spells[10];
+    p1->known_spells[10] = BitMasks | p1->known_spells[10];
     p1->known_spells[10] = DAT_721aa | p1->known_spells[10];
     p1->known_spells[10] = DAT_721ac | p1->known_spells[10];
     p1->known_spells[10] = DAT_721ae | p1->known_spells[10];
@@ -83,7 +83,7 @@ void GrantStartingSpells(Player *p1)
     p1->known_spells[0xe] = DAT_721ae | p1->known_spells[0xe];
   }
   if (p1->spells_per_level[0x17] != 0) {
-    p1->known_spells[0xe] = DAT_721a8 | p1->known_spells[0xe];
+    p1->known_spells[0xe] = BitMasks | p1->known_spells[0xe];
     p1->known_spells[0xe] = DAT_721a9 | p1->known_spells[0xe];
     p1->known_spells[0xd] = DAT_721af | p1->known_spells[0xd];
     p1->known_spells[0xd] = DAT_721ae | p1->known_spells[0xd];
@@ -93,14 +93,14 @@ void GrantStartingSpells(Player *p1)
     p1->known_spells[0xe] = DAT_721ac | p1->known_spells[0xe];
   }
   if (p1->spells_per_level[0x19] != 0) {
-    p1->known_spells[0xf] = DAT_721a8 | p1->known_spells[0xf];
+    p1->known_spells[0xf] = BitMasks | p1->known_spells[0xf];
   }
   if (p1->spells_per_level[0x1a] != 0) {
     for (uVar2 = 1; (UBYTE)uVar2 < 0x7f; uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
       if (SpellTable[uVar2].spell_class == 2) {
         iVar1 = (WORD)uVar2;
         p1->known_spells[(iVar1 + -1) / 8] =
-             (&DAT_721a8)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
+             (&BitMasks)[(iVar1 + -1) % 8] | p1->known_spells[(iVar1 + -1) / 8];
       }
     }
   }
@@ -144,9 +144,9 @@ void GiveStartingEquipment(Player *p1)
     p1_00 = (Item *)NewItem();
     ClearMem((LONG)p1_00,4);
     bVar2 = (&DAT_71bcb)[(LONG)(WORD)(uVar4 - 1) * 2 + (LONG)(iVar3 + -1) * 0xc];
-    if ((bVar2 != 0) && (*(BYTE *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14) != -1)) {
+    if ((bVar2 != 0) && (*(BYTE *)(ItemDataBlock + (LONG)(WORD)(UWORD)bVar2 * 0x14) != -1)) {
       p1->item_count++;
-      CopyBytes((Player *)(DAT_76e96 + (LONG)(WORD)(UWORD)bVar2 * 0x14),(Player *)&p1_00->type,0x14
+      CopyBytes((Player *)(ItemDataBlock + (LONG)(WORD)(UWORD)bVar2 * 0x14),(Player *)&p1_00->type,0x14
                );
       p1_00->next = (Item *)0x0;
       p1_00->name[0x29] = '\0';
@@ -180,15 +180,15 @@ void GiveStartingEquipment(Player *p1)
 void RedrawView(void)
 
 {
-  if (DAT_75b43 == '\0') {
-    if (((GameVars->unk_022 == 1) && (GameVars->unk_024 == 0)) || (DAT_76ea2 == '\0')) {
-      if (GameMode != 4) {
+  if (PartyGone == '\0') {
+    if (((GameVars->dungeon_area == 1) && (GameVars->full_frame == 0)) || (DAT_76ea2 == '\0')) {
+      if (GameMode != GM_EXPLORE) {
         return;
       }
       Draw3DView((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
     }
     else {
-      LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
+      LoadBigPic((UWORD)(UBYTE)(&AreaStyleBigPics)[(WORD)(UWORD)GameVars->area_style]);
       ShowBigPic();
     }
     DAT_76ea2 = '\0';
@@ -246,13 +246,13 @@ void EclStartArea(void)
 
 {
   DAT_772b6 = 0;
-  DAT_772b7 = 1;
+  AreaJustEntered = 1;
   SetMem(&DAT_772b8,2,0);
   NextMonsterIconSlot = 8;
   EclPC = 0x8000;
   DAT_75e29 = 0;
-  DAT_772bc = 0;
-  SetMem(&DAT_772c0,4,0);
+  EclReturnStack = 0;
+  SetMem(&EclCompareFlags,4,0);
   GameVars->rest_encounter_period = 0;
   GameVars->rest_encounter_chance = 0;
   EclReadOperands(1);
@@ -265,9 +265,9 @@ void EclStartArea(void)
   EclEntryAfterCamp = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
   EclReadOperands(1);
   EclEntryStart = MakeWord((UWORD)DAT_76eec,(UWORD)DAT_76f2d);
-  if (DAT_772d0 == '\0') {
-    for (DAT_757a2 = '\0'; DAT_757a2 < '2'; DAT_757a2++) {
-      (&GameVars->unk_097)[(WORD)DAT_757a2] = 0;
+  if (GameJustLoaded == '\0') {
+    for (LoopCounter = '\0'; LoopCounter < '2'; LoopCounter++) {
+      (&GameVars->unk_097)[(WORD)LoopCounter] = 0;
     }
   }
   return;

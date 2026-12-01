@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE DAT_75b16;
-extern volatile UBYTE DAT_75b40;
-extern UBYTE DAT_77434;
-extern volatile ULONG DAT_77436;
+extern UBYTE EventPicture;
 extern __far BYTE LAB_3da50[];
+extern UBYTE LoadedPicFileName;
+extern volatile UBYTE LoadedPicId;
+extern volatile ULONG PicFilePicture;
 
 /*
  * UnloadPicFile   [$3da24, original module m3da24]
@@ -18,9 +18,9 @@ extern __far BYTE LAB_3da50[];
 void UnloadPicFile(void)
 
 {
-  FreePicture((UBYTE *)&DAT_77436);
-  ClearMem((LONG)&DAT_77434,6);
-  strcpy((LONG)&DAT_75b16,(LONG)LAB_3da50);
-  DAT_75b40 = 0xff;
+  FreePicture((UBYTE *)&PicFilePicture);
+  ClearMem((LONG)&EventPicture,6);
+  strcpy((LONG)&LoadedPicFileName,(LONG)LAB_3da50);
+  LoadedPicId = 0xff;
   return;
 }

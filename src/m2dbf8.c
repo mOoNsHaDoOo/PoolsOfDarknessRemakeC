@@ -5,56 +5,56 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaViewMode;
+extern volatile UBYTE BigPicId;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_757b0;
+extern UBYTE CurrentWallSet;
 extern volatile UBYTE DAT_757f0;
-extern volatile UBYTE DAT_75b16;
 extern volatile UBYTE DAT_75b2b;
-extern volatile UBYTE DAT_75b40;
-extern volatile UBYTE DAT_75b41;
 extern volatile UBYTE DAT_75b42;
-extern volatile UBYTE DAT_75b43;
 extern volatile UBYTE DAT_75b81;
-extern volatile UBYTE DAT_75b8a;
-extern volatile UWORD DAT_75b8c;
 extern volatile UBYTE DAT_75e24;
 extern volatile UBYTE DAT_75e25;
-extern UBYTE DAT_75f2c;
-extern volatile UBYTE DAT_76951;
 extern volatile UBYTE DAT_76958;
 extern volatile UBYTE DAT_76959;
 extern volatile UBYTE DAT_7695a;
-extern UBYTE * volatile DAT_76e96;
 extern volatile UBYTE DAT_772b6;
-extern volatile UBYTE DAT_772d0;
 extern volatile UBYTE DAT_772d1;
-extern volatile UBYTE DAT_77432;
 extern volatile UBYTE DAT_7743a;
-extern volatile UBYTE DAT_7743c;
-extern volatile UBYTE DAT_77703;
 extern volatile UBYTE DAT_77936;
 extern volatile ULONG DAT_77938;
 extern volatile UBYTE DAT_779c1;
 extern volatile UBYTE DAT_779c6;
-extern volatile UBYTE DAT_779e0;
 extern volatile UBYTE DAT_77a01;
 extern volatile UBYTE DAT_77a04;
 extern volatile UBYTE DAT_77a07;
 extern volatile UBYTE DAT_77a08;
-extern volatile UBYTE DAT_77a09;
 extern volatile UBYTE DAT_77a26;
 extern volatile UBYTE DAT_77a27;
 extern volatile UWORD DAT_77a48;
 extern volatile LONG EclCode;
 extern volatile UWORD EclPC;
+extern volatile UBYTE EffectHandlersDisabled;
+extern volatile UBYTE GameJustLoaded;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern UBYTE * volatile ItemDataBlock;
 extern __far BYTE LAB_2ddb6[];
+extern volatile UBYTE LoadedPicFileName;
+extern volatile UBYTE LoadedPicId;
+extern volatile UBYTE MenuSelection;
 extern volatile UBYTE MonstersLoaded;
 extern volatile UBYTE PartyFacing;
+extern volatile UBYTE PartyGone;
 extern Player * volatile PartyList;
 extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
+extern volatile UBYTE PrevGameMode;
+extern volatile UWORD RestEncounterCounter;
+extern volatile UBYTE RestInProgress;
+extern volatile UBYTE SavedGameFlags;
+extern volatile UBYTE SavedPicIndex;
+extern volatile UBYTE VaultSlot;
 
 /*
  * ResetGameState   [$2dbf8, original module m2dbf8]
@@ -65,9 +65,9 @@ void ResetGameState(void)
 {
   SetMem(&GameVars->unk_001,0x400,0);
   GameVars->difficulty = 3;
-  GameVars->unk_022 = 1;
+  GameVars->dungeon_area = 1;
   GameVars->unk_016 = 0;
-  DAT_779e0 = 0x5a;
+  VaultSlot = 0x5a;
   GameVars->print_colour = 0xb;
   SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);
   SetMem(&PartyX,6,0);
@@ -75,41 +75,41 @@ void ResetGameState(void)
   PartyY = 0xd;
   PartyFacing = 2;
   DAT_779c1 = 1;
-  ClearMem((LONG)&DAT_75f2c,4);
+  ClearMem((LONG)&CurrentWallSet,4);
   DAT_75e24 = 1;
-  DAT_772d0 = 0;
-  DAT_75b8c = 0;
+  GameJustLoaded = 0;
+  RestEncounterCounter = 0;
   PartyList = (Player *)0x0;
   CurrentPlayer = (Player *)0x0;
   DAT_77938 = 0;
   EclPC = 0x8000;
   GameVars->game_speed = 4;
-  DAT_77432 = 0;
+  AreaViewMode = 0;
   GameVars->party_count = 0;
   DAT_77a48 = 1;
-  DAT_75b8a = 0;
-  DAT_77a09 = 0;
+  RestInProgress = 0;
+  SavedGameFlags = 0;
   DAT_77a08 = 0;
   DAT_77a07 = 0;
   DAT_772b6 = 0;
-  DAT_75b43 = 0;
+  PartyGone = 0;
   DAT_7743a = 0;
   DAT_772d1 = 0;
-  DAT_75b16 = 0;
+  LoadedPicFileName = 0;
   DAT_75b2b = 0;
-  DAT_75b40 = 0xff;
-  DAT_75b41 = 0xff;
+  LoadedPicId = 0xff;
+  SavedPicIndex = 0xff;
   DAT_75b42 = 0;
   DAT_77a26 = 0xe8;
   DAT_77a27 = 0xdb;
   DAT_77a04 = 0;
   DAT_75e25 = 1;
-  DAT_76951 = 0xff;
+  BigPicId = 0xff;
   ClearStatusLine();
-  DAT_757b0 = 1;
-  GameMode = 4;
-  DAT_7743c = 0;
-  DAT_77703 = 0;
+  MenuSelection = 1;
+  GameMode = GM_EXPLORE;
+  PrevGameMode = 0;
+  EffectHandlersDisabled = 0;
   DAT_77a01 = 0;
   DAT_76958 = 0;
   DAT_76959 = 0;
@@ -131,8 +131,8 @@ WORD ReadItemDataBlock(WORD p1)
 {
   WORD sVar1;
   
-  SetMem(DAT_76e96,0x13ec,0xff);
-  sVar1 = FileRead(p1,(LONG)(DAT_76e96 + 0x14),0x13d8);
+  SetMem(ItemDataBlock,0x13ec,0xff);
+  sVar1 = FileRead(p1,(LONG)(ItemDataBlock + 0x14),0x13d8);
   return (WORD)(sVar1 == 0x13d8);
 }
 

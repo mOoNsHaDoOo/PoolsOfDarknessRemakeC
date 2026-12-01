@@ -6,11 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern void * volatile DAT_73f46;
-extern volatile UBYTE DAT_7572a;
-extern volatile UBYTE DAT_7572b;
-extern volatile UWORD DAT_7572c;
-extern Gadget * volatile DAT_7572e;
+extern Gadget * volatile GadgetBuffer;
+extern volatile UWORD GadgetCount;
 extern Gadget * volatile GadgetTable;
+extern volatile UBYTE GadgetsActive;
+extern volatile UBYTE GadgetsDrawn;
 
 /*
  * MainHookNop   [$58776, original module m58776]
@@ -45,9 +45,9 @@ LONG SetGadgetClass(WORD p1,UBYTE *p2)
 void BeginGadgets(void)
 
 {
-  GadgetTable = DAT_7572e;
-  DAT_7572c = 0;
-  DAT_7572b = 1;
-  DAT_7572a = 0;
+  GadgetTable = GadgetBuffer;
+  GadgetCount = 0;
+  GadgetsActive = 1;
+  GadgetsDrawn = 0;
   return;
 }

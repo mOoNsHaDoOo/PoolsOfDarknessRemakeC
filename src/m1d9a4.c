@@ -5,25 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_71040;
-extern volatile UBYTE DAT_71042;
-extern volatile UBYTE DAT_71044;
-extern volatile UBYTE DAT_71046;
-extern volatile UBYTE DAT_71047;
-extern volatile UBYTE DAT_71048;
-extern volatile UBYTE DAT_71049;
-extern volatile UBYTE DAT_7104a;
-extern volatile UBYTE DAT_7104b;
-extern volatile UBYTE DAT_7104c;
-extern volatile UBYTE DAT_7104d;
-extern volatile UBYTE DAT_7104e;
-extern volatile UBYTE DAT_7104f;
-extern volatile UBYTE DAT_7119e;
-extern volatile UBYTE DAT_711a0;
-extern volatile UBYTE DAT_711a2;
-extern volatile UBYTE DAT_711a4;
-extern volatile UBYTE DAT_711d8;
+extern volatile UBYTE ClassMinAbilities;
 extern __far BYTE LAB_1e6b4[];
+extern volatile UBYTE RaceAbilityLimits;
+extern volatile UBYTE RaceAgeLimit1;
+extern volatile UBYTE RaceAgeLimit2;
+extern volatile UBYTE RaceAgeLimit3;
+extern volatile UBYTE RaceAgeLimit4;
+extern volatile UBYTE RaceChaMax;
+extern volatile UBYTE RaceChaMin;
+extern volatile UBYTE RaceConMax;
+extern volatile UBYTE RaceConMin;
+extern volatile UBYTE RaceDexMax;
+extern volatile UBYTE RaceDexMin;
+extern volatile UBYTE RaceExcStrMax;
+extern volatile UBYTE RaceIntMax;
+extern volatile UBYTE RaceIntMin;
+extern volatile UBYTE RaceStrMax;
+extern volatile UBYTE RaceWisMax;
+extern volatile UBYTE RaceWisMin;
 
 /*
  * ApplyAbilityLimits   [$1dc30, original module m1d9a4]
@@ -40,104 +40,104 @@ void ApplyAbilityLimits(WORD p1,Player *p2)
     switch((WORD)(BYTE)p1) {
     case 0:
       if ((p2->ability[(WORD)(BYTE)p1].current != 0) &&
-         (*(UWORD *)(&DAT_7119e + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
+         (*(UWORD *)(&RaceAgeLimit1 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 + 1;
       }
       if ((p2->ability[(WORD)(BYTE)p1].current != 0) &&
-         (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
+         (*(UWORD *)(&RaceAgeLimit2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
       if ((p2->ability[(WORD)(BYTE)p1].current != 0) &&
-         (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
+         (*(UWORD *)(&RaceAgeLimit3 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 2;
       }
       if ((p2->ability[(WORD)(BYTE)p1].current != 0) &&
-         (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
+         (*(UWORD *)(&RaceAgeLimit4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age)) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_71040)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10]) {
+          (UBYTE)(&RaceAbilityLimits)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_71040)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10];
+             (&RaceAbilityLimits)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10];
       }
-      if ((UBYTE)(&DAT_71042)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10] <
+      if ((UBYTE)(&RaceStrMax)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10] <
           p2->ability[(WORD)(BYTE)p1].current) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_71042)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10];
+             (&RaceStrMax)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10];
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
+          (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
+             (&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
       }
       if ((p2->ability[AB_STR].current == 0x12) &&
          ((((p2->level[2] != 0 || (p2->level[4] != 0)) || (p2->level[3] != 0)) ||
           (p2->level[1] != 0)))) {
         sVar1 = Random(100);
         p2->exc_strength = (BYTE)sVar1 + 1;
-        if ((UBYTE)(&DAT_71044)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10] <
+        if ((UBYTE)(&RaceExcStrMax)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10] <
             p2->exc_strength) {
           p2->exc_strength =
-               (&DAT_71044)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10];
+               (&RaceExcStrMax)[(LONG)(WORD)(BYTE)p2->sex + (LONG)(WORD)(BYTE)p2->race * 0x10];
         }
       }
       break;
     case 1:
-      if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 + 1;
       }
-      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 + 1;
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_71046)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_71046)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+          (UBYTE)(&RaceIntMin)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceIntMin)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
-      if ((UBYTE)(&DAT_71047)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
+      if ((UBYTE)(&RaceIntMax)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
           p2->ability[(WORD)(BYTE)p1].current) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_71047)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceIntMax)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
+          (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
+             (&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
       }
       break;
     case 2:
-      if (p2->age <= *(UWORD *)(&DAT_7119e + (LONG)(WORD)(BYTE)p2->race * 10)) {
+      if (p2->age <= *(UWORD *)(&RaceAgeLimit1 + (LONG)(WORD)(BYTE)p2->race * 10)) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
-      if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 + 1;
       }
-      if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit3 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 + 1;
       }
-      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 + 1;
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_71048)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_71048)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+          (UBYTE)(&RaceWisMin)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceWisMin)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
-      if ((UBYTE)(&DAT_71049)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
+      if ((UBYTE)(&RaceWisMax)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
           p2->ability[(WORD)(BYTE)p1].current) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_71049)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceWisMax)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
+          (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
+             (&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
       }
       if (((p2->ability[(WORD)(BYTE)p1].current < 0xd) && ((BYTE)p2->char_class < '\t')) &&
          (11 < (BYTE)p2->char_class)) {
@@ -145,68 +145,68 @@ void ApplyAbilityLimits(WORD p1,Player *p2)
       }
       break;
     case 3:
-      if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit3 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 2;
       }
-      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_7104a)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_7104a)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+          (UBYTE)(&RaceDexMin)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceDexMin)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
-      if ((UBYTE)(&DAT_7104b)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
+      if ((UBYTE)(&RaceDexMax)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
           p2->ability[(WORD)(BYTE)p1].current) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_7104b)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceDexMax)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
+          (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
+             (&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
       }
       break;
     case 4:
-      if (*(UWORD *)(&DAT_711a0 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
-      if (*(UWORD *)(&DAT_711a2 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit3 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
-      if (*(UWORD *)(&DAT_711a4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
+      if (*(UWORD *)(&RaceAgeLimit4 + (LONG)(WORD)(BYTE)p2->race * 10) < p2->age) {
         pbVar2 = &p2->ability[(WORD)(BYTE)p1].current;
         *pbVar2 = *pbVar2 - 1;
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_7104c)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_7104c)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+          (UBYTE)(&RaceConMin)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceConMin)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
-      if ((UBYTE)(&DAT_7104d)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
+      if ((UBYTE)(&RaceConMax)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
           p2->ability[(WORD)(BYTE)p1].current) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_7104d)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceConMax)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
+          (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
+             (&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
       }
       break;
     case 5:
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_7104e)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_7104e)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+          (UBYTE)(&RaceChaMin)[(LONG)(WORD)(BYTE)p2->race * 0x10]) {
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceChaMin)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
-      if ((UBYTE)(&DAT_7104f)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
+      if ((UBYTE)(&RaceChaMax)[(LONG)(WORD)(BYTE)p2->race * 0x10] <
           p2->ability[(WORD)(BYTE)p1].current) {
-        p2->ability[(WORD)(BYTE)p1].current = (&DAT_7104f)[(LONG)(WORD)(BYTE)p2->race * 0x10];
+        p2->ability[(WORD)(BYTE)p1].current = (&RaceChaMax)[(LONG)(WORD)(BYTE)p2->race * 0x10];
       }
       if (p2->ability[(WORD)(BYTE)p1].current <
-          (UBYTE)(&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
+          (UBYTE)(&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6]) {
         p2->ability[(WORD)(BYTE)p1].current =
-             (&DAT_711d8)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
+             (&ClassMinAbilities)[(LONG)(WORD)(BYTE)p1 + (LONG)(WORD)(BYTE)p2->char_class * 6];
       }
     }
   }

@@ -15,7 +15,7 @@
 	xref	_ALV_707f2
 	xref	_ALV_70bdc
 	xref	_DAT_7132c
-	xref	_DAT_71e81
+	xref	_ClassMasks
 	xref	_SpellTable
 	xref	_DAT_757b1
 
@@ -425,7 +425,7 @@ _LAB_26036:
 	move.w	d0,-(sp)
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e81(a4),a0
+	lea	_ClassMasks(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.w	d1,-(sp)

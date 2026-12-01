@@ -9,16 +9,16 @@ extern volatile UBYTE DAT_73882;
 extern volatile LONG DAT_73884;
 extern volatile UBYTE DAT_73888;
 extern volatile UWORD DAT_7388a;
-extern volatile LONG DAT_73894;
-extern volatile LONG DAT_75098;
-extern volatile UBYTE DAT_7509c;
-extern volatile UBYTE DAT_7509d;
 extern volatile LONG DAT_752a6;
+extern volatile LONG DBBuffer;
 extern volatile LONG DiskPromptHook;
 extern __far UBYTE LAB_4fce4;
 extern __far BYTE LAB_4fce8[];
 extern __far BYTE LAB_4fdd8[];
 extern __far BYTE LAB_4fe0a[];
+extern volatile LONG ScanDirPattern;
+extern volatile UBYTE ScanWantDirs;
+extern volatile UBYTE ScanWantFiles;
 
 /*
  * SetDiskPromptHook   [$4fb90, original module m4fb90]
@@ -50,9 +50,9 @@ BYTE ScanDiskDirFirst(WORD p1,LONG p2,LONG p3,WORD p4,WORD p5)
   UBYTE uStack_53;
   UBYTE auStack_52 [142];   /* Ghidra: 78 */
   
-  DAT_75098 = p3;
-  DAT_7509d = (UBYTE)p5;
-  DAT_7509c = (UBYTE)p4;
+  ScanDirPattern = p3;
+  ScanWantDirs = (UBYTE)p5;
+  ScanWantFiles = (UBYTE)p4;
   if ((BYTE)p1 == 'S') {
     iVar4 = 4;
   }
@@ -150,8 +150,8 @@ void LoadTileLibrary(WORD p1,LONG p2,WORD p3)
 void AllocDBBuffer(LONG p1)
 
 {
-  DAT_73894 = AllocBlock(p1);
-  if (DAT_73894 == 0) {
+  DBBuffer = AllocBlock(p1);
+  if (DBBuffer == 0) {
     ShowError((LONG)LAB_4fe0a /* "Out of memory in DBInit" */);
   }
   DAT_752a6 = p1;

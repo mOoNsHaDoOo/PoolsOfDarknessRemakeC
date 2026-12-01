@@ -19,10 +19,10 @@
 	xref	_ALV_7072c
 	xref	_DAT_734c6
 	xref	_PartyList
-	xref	_DAT_75cf2
-	xref	_DAT_75cf3
-	xref	_DAT_75e21
-	xref	_DAT_75e22
+	xref	_SideCounts
+	xref	_EnemySideCount
+	xref	_CombatRound
+	xref	_CombatEndRound
 	xref	_DemoMode
 	xref	_Combatants
 
@@ -46,7 +46,7 @@ _EndCombatRound:
 	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
 	clr.w	-(sp)
 	jsr	_ALV_70174(a4)                     ; far call -> _AgeClouds
-	addq.b	#1,_DAT_75e21(a4)
+	addq.b	#1,_CombatRound(a4)
 	jsr	_ComputeEnemyStrength
 	move.l	_PartyList(a4),-4(a5)
 	moveq	#1,d2
@@ -102,20 +102,20 @@ _LAB_1423c:
 	addq.w	#3,a0
 	move.w	a0,-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	tst.b	_DAT_75cf2(a4)
+	tst.b	_SideCounts(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_1427c
-	tst.b	_DAT_75cf3(a4)
+	tst.b	_EnemySideCount(a4)
 	beq.w	_LAB_1427c
-	move.b	_DAT_75e21(a4),d0
-	cmp.b	_DAT_75e22(a4),d0
+	move.b	_CombatRound(a4),d0
+	cmp.b	_CombatEndRound(a4),d0
 	bcs.w	_LAB_14280
 _LAB_1427c:
 	move.b	#1,(a2)
 _LAB_14280:
-	tst.b	_DAT_75cf2(a4)
+	tst.b	_SideCounts(a4)
 	bls.w	_LAB_142a4
-	tst.b	_DAT_75cf3(a4)
+	tst.b	_EnemySideCount(a4)
 	bne.w	_LAB_142a4
 	tst.b	_DemoMode(a4)
 	bne.w	_LAB_142a4

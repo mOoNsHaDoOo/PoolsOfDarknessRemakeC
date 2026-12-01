@@ -10,11 +10,11 @@ extern Player * volatile DAT_77938;
 extern volatile UBYTE DAT_7793c;
 extern volatile UBYTE DAT_7793d;
 extern volatile UBYTE DAT_7793e;
-extern volatile BYTE DAT_7793f;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_28e2e[];
 extern Player * volatile PartyList;
+extern volatile BYTE PartyListRow;
 
 /*
  * PrintPartyRow   [$28cbc, original module m28cbc]
@@ -28,7 +28,7 @@ void PrintPartyRow(Player *p1,WORD p2)
   UBYTE bVar2;
   Player *p1_00;
   
-  if (((GameMode != 3) || (GameVars->unk_024 != 1)) && (DAT_77936 == '\0')) {
+  if (((GameMode != GM_OVERLAND) || (GameVars->full_frame != 1)) && (DAT_77936 == '\0')) {
     if (DAT_77938 == (Player *)0x0) {
       DAT_77938 = p1;
     }
@@ -40,11 +40,11 @@ void PrintPartyRow(Player *p1,WORD p2)
     }
     DAT_7793d = 4;
     DAT_7793e = 0x26;
-    DAT_7793f = 3;
+    PartyListRow = 3;
     p2_00 = 4;
     DAT_7793c = bVar2;
     for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
-      DAT_7793f++;
+      PartyListRow++;
       if ((p1_00 == DAT_77938) || (p1_00 == p1)) {
         if (((BYTE)p2 == '\0') || (p1_00 != p1)) {
           PrintPlayerName(p1_00,(UWORD)bVar2,p2_00,0);

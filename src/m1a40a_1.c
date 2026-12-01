@@ -5,20 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE Bodies;
+extern volatile UBYTE BodyCount;
 extern volatile ULONG Combatants;
 extern volatile UBYTE DAT_71c3a;
 extern UBYTE * volatile DAT_733f2;
 extern UBYTE * volatile DAT_734be;
 extern UBYTE * volatile DAT_73552;
-extern volatile BYTE DAT_757c6;
-extern volatile UBYTE DAT_75e26;
 extern volatile UBYTE DAT_75e29;
-extern volatile UBYTE DAT_768f6;
 extern volatile UBYTE DAT_768fa;
 extern volatile UBYTE DAT_768fc;
-extern volatile UBYTE DAT_768fe;
-extern volatile WORD DAT_76d46;
-extern volatile WORD DAT_76d48;
 extern volatile BYTE DAT_76d4a;
 extern volatile BYTE DAT_76d4b;
 extern volatile WORD DAT_76d4c;
@@ -26,6 +22,10 @@ extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern __far BYTE LAB_1aa1c[];
 extern volatile UBYTE MenuEntries;
+extern volatile UBYTE RedrawCombatPanel;
+extern volatile BYTE SpecialChoiceFlag;
+extern volatile WORD TargetCursorX;
+extern volatile WORD TargetCursorY;
 
 /*
  * TargetMenu   [$1a518, original module m1a40a_1]
@@ -51,8 +51,8 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
   SetMem((UBYTE *)p9,10,0);
   cVar1 = CombatantX(p2);
   cVar2 = CombatantY(p2);
-  DAT_76d46 = (WORD)cVar1;
-  DAT_76d48 = (WORD)cVar2;
+  TargetCursorX = (WORD)cVar1;
+  TargetCursorY = (WORD)cVar2;
   cVar3 = -1;
   p4_00 = 8;
   *p8 = 0;
@@ -78,15 +78,15 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       }
     }
     else {
-      cVar1 = (BYTE)DAT_76d46;
-      cVar2 = (BYTE)DAT_76d48;
+      cVar1 = (BYTE)TargetCursorX;
+      cVar2 = (BYTE)TargetCursorY;
     }
     CombatMapCell((WORD)cVar1,(WORD)cVar2,((UBYTE *)((UBYTE *)frame_ + 14)),&(*(UBYTE *)((UBYTE *)frame_ + 13)));
     FlushKeys();
     (*(UWORD *)((UBYTE *)frame_ + 10)) = 0xff;
     *p7 = 0;
-    DAT_76d46 = (WORD)cVar1;
-    DAT_76d48 = (WORD)cVar2;
+    TargetCursorX = (WORD)cVar1;
+    TargetCursorY = (WORD)cVar2;
     p5_01 = &(*(UWORD *)((UBYTE *)frame_ + 10));
     p4_01 = &(*(BYTE *)((UBYTE *)frame_ + 8));
     p3_00 = &(*(BYTE *)((UBYTE *)frame_ + 9));
@@ -113,10 +113,10 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
     if (*p7 != '\0') {
       if (((UBYTE *)((UBYTE *)frame_ + 14))[0] == 0) {
         if (((*(UBYTE *)((UBYTE *)frame_ + 13)) == 0x1f) || ((*(UBYTE *)((UBYTE *)frame_ + 13)) == 0x1e)) {
-          for ((*(UBYTE *)((UBYTE *)frame_ + 7)) = 1; (*(UBYTE *)((UBYTE *)frame_ + 7)) <= DAT_768fe; (*(UBYTE *)((UBYTE *)frame_ + 7)) = (*(UBYTE *)((UBYTE *)frame_ + 7)) + 1) {
+          for ((*(UBYTE *)((UBYTE *)frame_ + 7)) = 1; (*(UBYTE *)((UBYTE *)frame_ + 7)) <= BodyCount; (*(UBYTE *)((UBYTE *)frame_ + 7)) = (*(UBYTE *)((UBYTE *)frame_ + 7)) + 1) {
             if ((*(WORD *)(&DAT_768fa + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7)) * 10) == (WORD)cVar1) &&
                (*(WORD *)(&DAT_768fc + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7)) * 10) == (WORD)cVar2)) {
-              p1_00 = *(Player **)(&DAT_768f6 + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7)) * 10);
+              p1_00 = *(Player **)(&Bodies + (LONG)(WORD)(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 7)) * 10);
             }
           }
         }
@@ -129,7 +129,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       ClearTextArea(0x17,1,0x26,0x15);
     }
     else {
-      DAT_75e26 = 1;
+      RedrawCombatPanel = 1;
       ShowCombatantPanel(p1_00);
     }
     if (((p3 & 0xffU) < (*(UWORD *)((UBYTE *)frame_ + 10))) || ((&DAT_71c3a)[(ULONG)(*(UBYTE *)((UBYTE *)frame_ + 13)) * 4] == -1)) {
@@ -180,12 +180,12 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       DAT_76d4c = 0;
     }
     if (DAT_76d4a == '\0') {
-      if ((DAT_76d4b != '\0') || ((DAT_757c6 != '\0' && (cVar3 == '\r')))) {
-        DAT_757c6 = '\0';
+      if ((DAT_76d4b != '\0') || ((SpecialChoiceFlag != '\0' && (cVar3 == '\r')))) {
+        SpecialChoiceFlag = '\0';
         cVar3 = '\0';
         DAT_76d4b = '\0';
       }
-      if (DAT_757c6 == '\0') {
+      if (SpecialChoiceFlag == '\0') {
         if (cVar3 == '\0') {
           *p8 = 1;
           *(WORD *)(p9 + 4) = (WORD)cVar1;

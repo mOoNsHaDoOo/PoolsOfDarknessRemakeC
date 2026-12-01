@@ -10,21 +10,21 @@ extern UBYTE * volatile DAT_73322;
 extern UBYTE * volatile DAT_733e6;
 extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7359a;
-extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
 extern volatile UBYTE DAT_75b11;
 extern volatile UWORD DAT_75b14;
-extern UBYTE DAT_75b16;
 extern UBYTE DAT_75b2b;
-extern volatile UBYTE DAT_75b40;
-extern volatile UBYTE DAT_75b41;
 extern volatile BYTE DAT_75b42;
-extern volatile UBYTE DAT_75b43;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern UBYTE LoadedPicFileName;
+extern volatile UBYTE LoadedPicId;
+extern volatile BYTE LoopCounter;
 extern volatile UBYTE MenuEntries;
+extern volatile UBYTE MenuSelection;
+extern volatile UBYTE PartyGone;
 extern volatile UBYTE RestTimeField;
+extern volatile UBYTE SavedPicIndex;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * CampFixParty   [$12372, original module m12372]
@@ -109,11 +109,11 @@ void CampMenu(UBYTE *p1)
 
   
   uVar1 = GameMode;
-  GameMode = 2;
+  GameMode = GM_CAMP;
   DAT_75b14 = 0;
   SetMem(&RestTimeField,0xe,0);
-  strcpy((LONG)&DAT_75b2b,(LONG)&DAT_75b16);
-  DAT_75b41 = DAT_75b40;
+  strcpy((LONG)&DAT_75b2b,(LONG)&LoadedPicFileName);
+  SavedPicIndex = LoadedPicId;
   RedrawScreen();
   ClearTextArea(1,0x11,0x26,0x16);
   PrintAt(1,0x12,10,0,(LONG)DAT_733e6);
@@ -133,17 +133,17 @@ void CampMenu(UBYTE *p1)
       }
       SetMem(&MenuEntries,0x28,0xff);
       (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
-      for (DAT_757a2 = '\0'; DAT_757a2 < 8; DAT_757a2++) {
-        if ((((DAT_757a2 != 2) && (DAT_757a2 != 4)) ||
+      for (LoopCounter = '\0'; LoopCounter < 8; LoopCounter++) {
+        if ((((LoopCounter != 2) && (LoopCounter != 4)) ||
             (GameVars->rest_encounter_chance < 100)) || (GameVars->rest_encounter_period != 1)) {
-          MenuAddEntry((WORD)DAT_757a2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
+          MenuAddEntry((WORD)LoopCounter,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
         }
       }
-      DAT_757b0 = uVar4;
+      MenuSelection = uVar4;
       bVar2 = WaitContinue((LONG)DAT_7347a,DAT_7359a,1,
                            1);
-      uVar4 = DAT_757b0;
-      if (DAT_757c6 == '\0') break;
+      uVar4 = MenuSelection;
+      if (SpecialChoiceFlag == '\0') break;
       if (bVar2 == 0x1b) {
         bVar2 = 7;
       }
@@ -175,7 +175,7 @@ void CampMenu(UBYTE *p1)
         if (((CurrentPlayer == (Player *)0x0) || (DAT_75b42 != '\0')) ||
            (cVar3 = AskYesNo("Game not saved. Load anyway? "), cVar3 != '\0')) {
           SetLoadGameRequested(1);
-          DAT_75b43 = 1;
+          PartyGone = 1;
           return;
         }
         break;

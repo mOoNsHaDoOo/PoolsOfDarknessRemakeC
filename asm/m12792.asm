@@ -18,14 +18,14 @@
 	xref	_ALV_7036c
 	xref	_ALV_706cc
 	xref	_ALV_70a26
-	xref	_DAT_71dd2
+	xref	_TimeUnitSizes
 	xref	_PartyList
 	xref	_GameVars
 	xref	_RestTimeField
 	xref	_RestMinutes
 	xref	_RestTensOfMinutes
 	xref	_RestHours
-	xref	_DAT_757ba
+	xref	_RestDays
 	xref	_GameMode
 	xref	_DAT_75b44
 
@@ -82,7 +82,7 @@ _LAB_12856:
 	subq.w	#1,d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_71dd2(a4),a0
+	lea	_TimeUnitSizes(a4),a0
 	swap	d5
 	clr.w	d5
 	swap	d5
@@ -251,7 +251,7 @@ _DecrementRestTime:
 	movem.l	d2-d5,-(sp)
 	move.b	21(sp),d5
 	move.b	23(sp),d4
-	tst.w	_DAT_757ba(a4)
+	tst.w	_RestDays(a4)
 	bne.w	_LAB_12ac0
 	tst.w	_RestHours(a4)
 	bne.w	_LAB_12ac0
@@ -320,7 +320,7 @@ _LAB_12b14:
 	subq.w	#1,d0
 	ext.l	d0
 	add.l	d0,d0
-	lea	_DAT_71dd2(a4),a1
+	lea	_TimeUnitSizes(a4),a1
 	move.w	0(a1,d0.l),d0
 	add.w	d0,(a0)
 	subq.b	#1,d3

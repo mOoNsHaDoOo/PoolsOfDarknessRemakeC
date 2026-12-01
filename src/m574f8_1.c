@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_73f24;
+extern UBYTE * volatile AudioChannelRequests;
 extern UBYTE * volatile DAT_73f2c;
-extern volatile BYTE DAT_73f44;
-extern volatile BYTE DAT_73f45;
-extern volatile BYTE DAT_75720;
-extern UBYTE * volatile DAT_75722;
+extern UBYTE * volatile SampleBuffer;
+extern volatile BYTE SampleLibrary;
+extern volatile BYTE SampleLibrarySet;
+extern volatile BYTE SamplePlaying;
 
 /*
  * FreeSampleBuffer   [$5750c, original module m574f8_1]
@@ -19,11 +19,11 @@ extern UBYTE * volatile DAT_75722;
 void FreeSampleBuffer(void)
 
 {
-  if (DAT_73f44 != '\0') {
-    WaitIO(DAT_73f24);
+  if (SamplePlaying != '\0') {
+    WaitIO(AudioChannelRequests);
     WaitIO(DAT_73f2c);
   }
-  FreeMem(DAT_75722,0x3000);
+  FreeMem(SampleBuffer,0x3000);
   return;
 }
 
@@ -41,11 +41,11 @@ void PlaySampleAtRate(WORD p1,WORD p2,WORD p3)
   
   cVar1 = SoundEnabled();
   if (cVar1 != '\0') {
-    if (DAT_73f45 == '\0') {
+    if (SampleLibrarySet == '\0') {
       p1_01 = (Player *)ResourceAddr(p1);
     }
     else {
-      p1_00 = (UBYTE *)ResourceAddr((WORD)DAT_75720);
+      p1_00 = (UBYTE *)ResourceAddr((WORD)SampleLibrary);
       p1_01 = (Player *)GlibEntryAddr(p1_00,p1);
     }
     MoveMem((UBYTE *)p1_01,((UBYTE *)((UBYTE *)frame_ + 2)),2);

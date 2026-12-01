@@ -8,25 +8,25 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_73592;
 extern volatile WORD DAT_7385a;
-extern volatile ULONG DAT_7502e;
-extern volatile BYTE DAT_757a2;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
-extern volatile UWORD DAT_76ae0;
-extern volatile LONG DAT_76e96;
 extern volatile UBYTE DAT_779bf;
 extern Item * volatile DAT_779c8;
-extern volatile UBYTE DAT_779d2;
-extern volatile UBYTE DAT_779d3;
-extern volatile UBYTE DAT_779e0;
 extern volatile UBYTE DAT_77a3c;
 extern volatile UBYTE GameMode;
+extern volatile ULONG GenFramePicture;
+extern volatile LONG ItemDataBlock;
+extern volatile UWORD ItemPool;
 extern __far BYTE LAB_4df06[];
 extern __far UBYTE LAB_4e1b8;
+extern volatile BYTE LoopCounter;
 extern UBYTE MenuEntries;
+extern volatile UBYTE MenuSelection;
 extern UBYTE PooledMoney;
+extern volatile BYTE SpecialChoiceFlag;
+extern volatile UBYTE TreasureHasMoney;
 extern Item * volatile TreasureItems;
+extern volatile UBYTE VaultHasItems;
 extern volatile WORD VaultItemCountVar;
+extern volatile UBYTE VaultSlot;
 
 /*
  * FreeVaultItems   [$4d9b6, original module m4d9b6]
@@ -43,19 +43,19 @@ void FreeVaultItems(void)
   while (DAT_779c8 != (Item *)0x0) {
     if (DAT_779c8->type == 0x49) {
       pIVar2 = DAT_779c8->contents;
-      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)DAT_779c8->quantity;
-          DAT_757a2 = DAT_757a2 + 1) {
+      for (LoopCounter = 1; (WORD)LoopCounter <= (WORD)(UWORD)DAT_779c8->quantity;
+          LoopCounter = LoopCounter + 1) {
         pIVar1 = pIVar2;
         if (pIVar2 != (Item *)0x0) {
           pIVar1 = pIVar2->contents;
-          PoolFree((LONG)pIVar2,0x46,(UBYTE *)&DAT_76ae0);
+          PoolFree((LONG)pIVar2,0x46,(UBYTE *)&ItemPool);
         }
         pIVar2 = pIVar1;
       }
     }
     pIVar2 = DAT_779c8;
     DAT_779c8 = DAT_779c8->next;
-    PoolFree((LONG)pIVar2,0x46,(UBYTE *)&DAT_76ae0);
+    PoolFree((LONG)pIVar2,0x46,(UBYTE *)&ItemPool);
   }
   TreasureItems = (Item *)0x0;
   return;
@@ -114,8 +114,8 @@ LONG WriteVault(WORD p1)
         iVar2++;
         if (pIVar3->type == 0x49) {
           pIVar4 = pIVar3;
-          for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar3->quantity;
-              DAT_757a2 = DAT_757a2 + 1) {
+          for (LoopCounter = 1; (WORD)LoopCounter <= (WORD)(UWORD)pIVar3->quantity;
+              LoopCounter = LoopCounter + 1) {
             pIVar4 = pIVar4->contents;
             sVar1 = FileWrite(p1,(LONG)&pIVar4->type,0x14);
             if (sVar1 != 0x14) {
@@ -126,7 +126,7 @@ LONG WriteVault(WORD p1)
         }
       }
       if ((iVar2 < 200) &&
-         (sVar1 = FileWrite(p1,DAT_76e96,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
+         (sVar1 = FileWrite(p1,ItemDataBlock,(200 - iVar2) * 0x14), sVar1 != (200 - iVar2) * 0x14)) {
         return 0;
       }
       FreeVaultItems();
@@ -149,7 +149,7 @@ void VaultMenu(void)
   UBYTE uVar3;
 
   
-  GameMode = 10;
+  GameMode = GM_VAULT;
   DAT_779bf = 1;
   RedrawScreen();
   DAT_779bf = 1;
@@ -163,8 +163,8 @@ void VaultMenu(void)
     ClearMem((LONG)&MenuEntries,0x28);
     (*(UBYTE *)((UBYTE *)frame_ + 3)) = 0;
     MenuAddEntry(0,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
-    TreasureAvailable(&DAT_779d3,&DAT_779d2);
-    if ((DAT_779d3 != '\0') || (DAT_779d2 != '\0')) {
+    TreasureAvailable(&TreasureHasMoney,&VaultHasItems);
+    if ((TreasureHasMoney != '\0') || (VaultHasItems != '\0')) {
       MenuAddEntry(1,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
@@ -176,16 +176,16 @@ void VaultMenu(void)
       MenuAddEntry(4,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
     }
     MenuAddEntry(5,&(*(UBYTE *)((UBYTE *)frame_ + 3)));
-    DAT_757b0 = uVar3;
+    MenuSelection = uVar3;
     SetMenuMode(2);
     bVar2 = WaitContinue((LONG)LAB_4df06,DAT_73592,1,0);
-    uVar3 = DAT_757b0;
-    if ((DAT_757c6 != '\0') && (bVar2 == 0x1b)) {
-      DAT_757c6 = '\0';
+    uVar3 = MenuSelection;
+    if ((SpecialChoiceFlag != '\0') && (bVar2 == 0x1b)) {
+      SpecialChoiceFlag = '\0';
       bVar2 = 5;
     }
     (*(UBYTE *)((UBYTE *)frame_ + 2)) = 0;
-    if (DAT_757c6 == '\0') {
+    if (SpecialChoiceFlag == '\0') {
       if (bVar2 < 6) {
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar2 + (UWORD)bVar2) {
@@ -193,7 +193,7 @@ void VaultMenu(void)
           CharacterViewMenu(&(*(UBYTE *)((UBYTE *)frame_ + 2)));
           break;
         case 2:
-          TakeMenu(&DAT_779d3,&DAT_779d2);
+          TakeMenu(&TreasureHasMoney,&VaultHasItems);
           break;
         case 4:
           PoolPartyMoney();
@@ -217,7 +217,7 @@ void VaultMenu(void)
       PrintPartyRow(CurrentPlayer,1);
     }
   } while (!bVar1);
-  DAT_779e0 = 0x54;
+  VaultSlot = 0x54;
   SaveVaultFile();
   ClearLoadedMonsters();
   return;
@@ -356,16 +356,16 @@ void ShowGenFrame(void)
 
 {
   SetPictureGroup(0x33);
-  LoadPicture(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&DAT_7502e);
+  LoadPicture(&LAB_4e1b8 /* "gen" */,1,0,0,(UBYTE *)&GenFramePicture);
   DrawOnFrontScreen(0);
   ClearTextArea(1,1,0x26,0xd);
   DrawResourcePicture(8000,8000,1,1);
   DrawResourcePicture(8000,8000,1,2);
   DrawResourcePicture(8000,8000,1,3);
-  DrawPictureAtCell(0,0,DAT_7502e);
+  DrawPictureAtCell(0,0,GenFramePicture);
   SetCurrentPicture((UBYTE *)0x0);
   InvalidateMenuBar();
-  FreePicture((UBYTE *)&DAT_7502e);
+  FreePicture((UBYTE *)&GenFramePicture);
   return;
 }
 

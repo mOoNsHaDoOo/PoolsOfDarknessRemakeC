@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaCount;
 extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_757a2;
 extern volatile UBYTE DAT_76c50;
 extern volatile UBYTE DAT_76c54;
-extern volatile UBYTE DAT_76d44;
-extern volatile UWORD DAT_775a2;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
+extern volatile UWORD EffectPool;
 extern volatile BYTE GameMode;
 extern volatile BYTE IncomingEffect;
+extern volatile BYTE LoopCounter;
 extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
 
@@ -39,7 +39,7 @@ void MakeRandomScroll(UBYTE *p1)
   *(UWORD *)(p1 + 0xe) = 3000;
   p1[9] = 0;
   p1[0xc] = 0;
-  for (DAT_757a2 = 1; DAT_757a2 < 4; DAT_757a2++) {
+  for (LoopCounter = 1; LoopCounter < 4; LoopCounter++) {
     bVar1 = false;
     do {
       sVar2 = RollDice(1,0x7e);
@@ -47,7 +47,7 @@ void MakeRandomScroll(UBYTE *p1)
         bVar1 = true;
       }
     } while (!bVar1);
-    p1[(LONG)(WORD)DAT_757a2 + 0x10] = (UBYTE)sVar2;
+    p1[(LONG)(WORD)LoopCounter + 0x10] = (UBYTE)sVar2;
   }
   return;
 }
@@ -122,7 +122,7 @@ void KnockOut(Player *p1,WORD p2,LONG p3)
     }
     WaitShort();
     ClearMessageArea();
-    if (GameMode != 5) {
+    if (GameMode != GM_COMBAT) {
       ShowPartyList(CurrentPlayer);
     }
   }
@@ -156,7 +156,7 @@ void RemoveEffect(Player *p1,WORD p2,Player *p3)
       }
       pEVar1->next = *(Effect **)((LONG)&p3->effects + 2);
     }
-    PoolFree((LONG)p3,10,(UBYTE *)&DAT_775a2);
+    PoolFree((LONG)p3,10,(UBYTE *)&EffectPool);
     if ((BYTE)p2 == 0xe) {
       RecomputeStat(p1,5);
     }
@@ -222,7 +222,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
       while ((p1_00 != (Player *)0x0 && (!bVar1))) {
         cVar3 = FindEffect(p1_00,p2 & 0xff,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 0)));
         if (cVar3 != '\0') {
-          if (GameMode == 5) {
+          if (GameMode == GM_COMBAT) {
             if ((BYTE)p2 == '1') {
               sVar2 = 6;
             }
@@ -236,7 +236,7 @@ void EffectEventCheck(UBYTE *p1,WORD p2)
             p2_00 = (WORD)cVar3;
             cVar3 = CombatantX(p1_00);
             FindInArea((WORD)cVar3,p2_00,sVar2,p4,p5);
-            for (uVar5 = 1; (UBYTE)uVar5 <= DAT_76d44; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
+            for (uVar5 = 1; (UBYTE)uVar5 <= AreaCount; uVar5 = (ULONG)(UBYTE)((UBYTE)uVar5 + 1)) {
               sVar2 = CombatantIndex(*(Player **)p1);
               if ((BYTE)sVar2 == (&DAT_76c50)[uVar5 * 4]) {
                 bVar1 = true;

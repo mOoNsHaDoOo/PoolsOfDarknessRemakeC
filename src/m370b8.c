@@ -5,15 +5,15 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE CurrentWallSet;
 extern Player * volatile DAT_74e24;
-extern UBYTE DAT_75f2c;
 extern UBYTE DAT_75f2e;
-extern volatile LONG DAT_76e96;
-extern UBYTE DAT_7743c;
 extern UBYTE GameMode;
 extern volatile GameVars * GameVars;
+extern volatile LONG ItemDataBlock;
 extern Player * volatile PartyList;
 extern UBYTE PartyX;
+extern UBYTE PrevGameMode;
 
 /*
  * WriteSaveGame   [$370b8, original module m370b8]
@@ -38,9 +38,9 @@ LONG WriteSaveGame(WORD p1)
   
   sVar4 = FileWrite(p1,(LONG)&GameVars->unk_001,0x400);
   sVar5 = FileWrite(p1,(LONG)&PartyX,6);
-  sVar6 = FileWrite(p1,(LONG)&DAT_7743c,1);
+  sVar6 = FileWrite(p1,(LONG)&PrevGameMode,1);
   sVar7 = FileWrite(p1,(LONG)&GameMode,1);
-  sVar8 = FileWrite(p1,(LONG)&DAT_75f2c,2);
+  sVar8 = FileWrite(p1,(LONG)&CurrentWallSet,2);
   sVar9 = FileWrite(p1,(LONG)&DAT_75f2e,2);
   pPVar12 = PartyList;
   for (local_6 = 0; (pPVar12 != (Player *)0x0 && (local_6 < 8)); local_6++) {
@@ -58,7 +58,7 @@ LONG WriteSaveGame(WORD p1)
   }
   lVar2 = FileSeek(p1,0,1);
   if ((lVar2 < 0x2a4c) &&
-     (sVar4 = FileWrite(p1,DAT_76e96,0x2a4c - (WORD)lVar2), (LONG)sVar4 != 0x2a4c - lVar2)) {
+     (sVar4 = FileWrite(p1,ItemDataBlock,0x2a4c - (WORD)lVar2), (LONG)sVar4 != 0x2a4c - lVar2)) {
     uVar3 = 0;
   }
   else {

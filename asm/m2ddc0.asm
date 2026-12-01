@@ -27,16 +27,16 @@
 	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_75e27
-	xref	_DAT_76ae0
+	xref	_UndeadMonsterCount
+	xref	_ItemPool
 	xref	_DAT_76ead
 	xref	_DAT_76eee
 	xref	_DAT_76f2f
 	xref	_NextMonsterIconSlot
-	xref	_DAT_772d2
+	xref	_PlayerPool
 	xref	_EclOpcode
-	xref	_DAT_775a1
-	xref	_DAT_775a2
+	xref	_LoadedMonsterCount
+	xref	_EffectPool
 	xref	_MonstersLoaded
 
 	section	text,code
@@ -159,7 +159,7 @@ _EclLoadMonster:
 	moveq	#1,d3
 	move.w	#3,-(sp)
 	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	cmpi.b	#$30,_DAT_775a1(a4)
+	cmpi.b	#$30,_LoadedMonsterCount(a4)
 	addq.w	#4,sp
 	bcc.w	_LAB_2e412
 	suba.l	a2,a2
@@ -223,7 +223,7 @@ _LAB_2e246:
 	movea.l	-10(a5),a0
 	tst.b	90(a0)
 	beq.w	_LAB_2e254
-	addq.b	#1,_DAT_75e27(a4)
+	addq.b	#1,_UndeadMonsterCount(a4)
 _LAB_2e254:
 	move.l	-18(a5),d5
 	move.l	-22(a5),d6
@@ -259,14 +259,14 @@ _LAB_2e2ac:
 	move.l	-10(a5),(a2)
 	movea.l	(a2),a2
 	clr.l	(a2)
-	addq.b	#1,_DAT_775a1(a4)
+	addq.b	#1,_LoadedMonsterCount(a4)
 	addq.b	#1,d3
 _LAB_2e2ba:
 	cmp.b	d4,d3
 	bhi.w	_LAB_2e402
-	cmpi.b	#$3f,_DAT_775a1(a4)
+	cmpi.b	#$3f,_LoadedMonsterCount(a4)
 	bcc.w	_LAB_2e402
-	pea	_DAT_772d2(a4)
+	pea	_PlayerPool(a4)
 	move.w	#$194,-(sp)
 	pea	-6(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -283,13 +283,13 @@ _LAB_2e2ec:
 	clr.l	4(a2)
 	clr.l	8(a2)
 	addq.b	#1,d3
-	addq.b	#1,_DAT_775a1(a4)
+	addq.b	#1,_LoadedMonsterCount(a4)
 _LAB_2e302:
 	tst.l	-18(a5)
 	beq.w	_LAB_2e380
 	tst.l	8(a2)
 	bne.w	_LAB_2e340
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	8(a2),a0
 	move.l	a0,-(sp)
@@ -307,7 +307,7 @@ _LAB_2e32e:
 	bra.w	_LAB_2e374
 _LAB_2e340:
 	movea.l	8(a2),a3
-	pea	_DAT_76ae0(a4)
+	pea	_ItemPool(a4)
 	move.w	#$46,-(sp)
 	lea	8(a2),a0
 	move.l	a0,-(sp)
@@ -333,7 +333,7 @@ _LAB_2e384:
 	beq.w	_LAB_2e3fa
 	tst.l	4(a2)
 	bne.w	_LAB_2e3be
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	lea	4(a2),a0
 	move.l	a0,-(sp)
@@ -349,7 +349,7 @@ _LAB_2e384:
 	bra.w	_LAB_2e3ee
 _LAB_2e3be:
 	move.l	4(a2),d2
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	lea	4(a2),a0
 	move.l	a0,-(sp)

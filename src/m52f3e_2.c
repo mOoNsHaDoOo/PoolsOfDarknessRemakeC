@@ -6,11 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile BYTE Colours32;
-extern volatile LONG DAT_77f06;
 extern volatile LONG DAT_77f0a;
-extern volatile WORD DAT_77f3a;
-extern UBYTE * volatile DAT_77f42;
+extern UBYTE * volatile DrawAddress;
+extern volatile LONG GameScreen;
 extern UBYTE Palette;
+extern volatile WORD ScreenRowWords;
 
 /*
  * LoadPalette   [$53d88, original module m52f3e_2]
@@ -32,7 +32,7 @@ void LoadPalette(WORD p1)
   else {
     lVar1 = 0x20;
   }
-  LoadRGB4(DAT_77f06 + 0x2c,(LONG)&Palette,lVar1);
+  LoadRGB4(GameScreen + 0x2c,(LONG)&Palette,lVar1);
   if (Colours32 == '\0') {
     if ((BYTE)p1 == '\0') {
       lVar1 = 0x10;
@@ -59,8 +59,8 @@ void PutScreenBlock(UBYTE *p1,WORD p2,WORD p3,WORD p4)
   WORD sVar2;
   UBYTE *puVar3;
   
-  iVar1 = DAT_77f3a * 2;
-  puVar3 = DAT_77f42;
+  iVar1 = ScreenRowWords * 2;
+  puVar3 = DrawAddress;
   while (0 < p2) {
     sVar2 = p3;
     while (0 < sVar2) {
@@ -87,8 +87,8 @@ void PutMaskedBlock(UBYTE *p1,LONG p2,WORD p3,WORD p4,WORD p5)
   WORD sVar2;
   UBYTE *pbVar3;
   
-  iVar1 = DAT_77f3a * 2;
-  pbVar3 = DAT_77f42;
+  iVar1 = ScreenRowWords * 2;
+  pbVar3 = DrawAddress;
   while (0 < p3) {
     sVar2 = p4;
     while (0 < sVar2) {

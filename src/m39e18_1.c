@@ -7,14 +7,14 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_71db6;
-extern volatile UBYTE DAT_72368;
 extern volatile BYTE DAT_74f90;
-extern volatile UBYTE DAT_74f91;
-extern volatile UBYTE DAT_757a2;
 extern volatile UBYTE DAT_77b1f;
 extern volatile UBYTE DAT_77b20;
 extern __far BYTE LAB_3b020[];
 extern __far BYTE LAB_3b037[];
+extern volatile UBYTE LoopCounter;
+extern volatile UBYTE ModifyField;
+extern volatile UBYTE NameCursor;
 extern Player * volatile PartyList;
 
 /*
@@ -48,7 +48,7 @@ void EditCharacterName(void)
   do {
     uVar2 = GetTicks();
     if ((uVar2 & 0x1f) == 0) {
-      FillRect(0x1f44,(UWORD)DAT_74f91 * 4 + 0x1f44,0x1f48,(UWORD)DAT_74f91 * 4 + 0x1f48,0x10f);
+      FillRect(0x1f44,(UWORD)NameCursor * 4 + 0x1f44,0x1f48,(UWORD)NameCursor * 4 + 0x1f48,0x10f);
       do {
         uVar2 = GetTicks();
       } while ((uVar2 & 0x1f) == 0);
@@ -77,7 +77,7 @@ void EditCharacterName(void)
   if (uVar6 == 0x60) {
     uVar6 = 0x1b;
   }
-  DrawModifyField(1,(UWORD)DAT_72368);
+  DrawModifyField(1,(UWORD)ModifyField);
   uVar7 = uVar6;
   if ((0x1f < (WORD)uVar6) && ((WORD)uVar6 < 0x7b)) {
     uVar7 = 0xffff;
@@ -86,38 +86,38 @@ void EditCharacterName(void)
     sVar3 = StrLength((LONG)CurrentPlayer->name);
     if (sVar3 < 0xf) {
       sVar3 = StrLength((LONG)CurrentPlayer->name);
-      for (DAT_757a2 = (BYTE)sVar3 + 1; (WORD)(UWORD)DAT_74f91 < (WORD)(BYTE)DAT_757a2;
-          DAT_757a2 = DAT_757a2 - 1) {
-        CurrentPlayer->name[(WORD)(BYTE)DAT_757a2] =
-             CurrentPlayer->name[(LONG)(WORD)(BYTE)DAT_757a2 + -1];
+      for (LoopCounter = (BYTE)sVar3 + 1; (WORD)(UWORD)NameCursor < (WORD)(BYTE)LoopCounter;
+          LoopCounter = LoopCounter - 1) {
+        CurrentPlayer->name[(WORD)(BYTE)LoopCounter] =
+             CurrentPlayer->name[(LONG)(WORD)(BYTE)LoopCounter + -1];
       }
-      CurrentPlayer->name[(WORD)(UWORD)DAT_74f91] = (BYTE)uVar6;
+      CurrentPlayer->name[(WORD)(UWORD)NameCursor] = (BYTE)uVar6;
       CurrentPlayer->name[0xf] = '\0';
-      DAT_74f91++;
-      if (0xf < DAT_74f91) {
-        DAT_74f91 = 0xf;
+      NameCursor++;
+      if (0xf < NameCursor) {
+        NameCursor = 0xf;
       }
     }
   }
   else if (uVar7 == 8) {
-    if (DAT_74f91 != 0) {
-      DAT_74f91--;
+    if (NameCursor != 0) {
+      NameCursor--;
       sVar3 = StrLength((LONG)CurrentPlayer->name);
-      bVar5 = DAT_74f91;
-      if ((WORD)(UWORD)DAT_74f91 < sVar3 + -1) {
+      bVar5 = NameCursor;
+      if ((WORD)(UWORD)NameCursor < sVar3 + -1) {
         while( true ) {
-          DAT_757a2 = bVar5 + 1;
+          LoopCounter = bVar5 + 1;
           sVar3 = StrLength((LONG)CurrentPlayer->name);
-          if (sVar3 < (BYTE)DAT_757a2) break;
-          CurrentPlayer->name[(LONG)(WORD)(BYTE)DAT_757a2 + -1] =
-               CurrentPlayer->name[(WORD)(BYTE)DAT_757a2];
-          bVar5 = DAT_757a2;
+          if (sVar3 < (BYTE)LoopCounter) break;
+          CurrentPlayer->name[(LONG)(WORD)(BYTE)LoopCounter + -1] =
+               CurrentPlayer->name[(WORD)(BYTE)LoopCounter];
+          bVar5 = LoopCounter;
         }
       }
       else {
         sVar3 = StrLength((LONG)CurrentPlayer->name);
-        if (sVar3 - 1U == (UWORD)DAT_74f91) {
-          CurrentPlayer->name[(WORD)(UWORD)DAT_74f91] = '\0';
+        if (sVar3 - 1U == (UWORD)NameCursor) {
+          CurrentPlayer->name[(WORD)(UWORD)NameCursor] = '\0';
         }
       }
     }
@@ -126,21 +126,21 @@ void EditCharacterName(void)
     if (uVar7 != 0xd) {
       if (uVar7 == 0x82) {
         sVar3 = StrLength((LONG)CurrentPlayer->name);
-        if ((WORD)(UWORD)DAT_74f91 < sVar3) {
-          DAT_74f91++;
+        if ((WORD)(UWORD)NameCursor < sVar3) {
+          NameCursor++;
           return;
         }
-        DAT_74f91 = 0;
+        NameCursor = 0;
         return;
       }
       if ((uVar7 != 0x84) && (uVar7 != 0x85)) {
         if (uVar7 == 0x86) {
-          if (DAT_74f91 == 0) {
+          if (NameCursor == 0) {
             sVar3 = StrLength((LONG)CurrentPlayer->name);
-            DAT_74f91 = (BYTE)sVar3;
+            NameCursor = (BYTE)sVar3;
             return;
           }
-          DAT_74f91--;
+          NameCursor--;
           return;
         }
         if ((uVar7 == 0x87) || (uVar7 == 0x88)) {
@@ -155,7 +155,7 @@ void EditCharacterName(void)
             ShowMessageLine((LONG)LAB_3b037 /* "Already a %s in party!" */,4,0,CurrentPlayer->name);
             return;
           }
-          DrawModifyField(0,(UWORD)DAT_72368);
+          DrawModifyField(0,(UWORD)ModifyField);
           SelectModifyField(5);
           return;
         }
@@ -167,26 +167,26 @@ void EditCharacterName(void)
           return;
         }
         sVar3 = StrLength((LONG)CurrentPlayer->name);
-        if (sVar3 + -1 < (WORD)(UWORD)DAT_74f91) {
+        if (sVar3 + -1 < (WORD)(UWORD)NameCursor) {
           return;
         }
         sVar3 = StrLength((LONG)CurrentPlayer->name);
-        if (sVar3 - 1U == (UWORD)DAT_74f91) {
-          CurrentPlayer->name[(WORD)(UWORD)DAT_74f91] = '\0';
+        if (sVar3 - 1U == (UWORD)NameCursor) {
+          CurrentPlayer->name[(WORD)(UWORD)NameCursor] = '\0';
           return;
         }
         sVar3 = StrLength((LONG)CurrentPlayer->name);
-        bVar5 = DAT_74f91;
+        bVar5 = NameCursor;
         if (sVar3 == 0) {
           return;
         }
         while( true ) {
-          DAT_757a2 = bVar5 + 1;
+          LoopCounter = bVar5 + 1;
           sVar3 = StrLength((LONG)CurrentPlayer->name);
-          if (sVar3 < (BYTE)DAT_757a2) break;
-          CurrentPlayer->name[(LONG)(WORD)(BYTE)DAT_757a2 + -1] =
-               CurrentPlayer->name[(WORD)(BYTE)DAT_757a2];
-          bVar5 = DAT_757a2;
+          if (sVar3 < (BYTE)LoopCounter) break;
+          CurrentPlayer->name[(LONG)(WORD)(BYTE)LoopCounter + -1] =
+               CurrentPlayer->name[(WORD)(BYTE)LoopCounter];
+          bVar5 = LoopCounter;
         }
         return;
       }
@@ -202,7 +202,7 @@ void EditCharacterName(void)
       ShowMessageLine((LONG)LAB_3b020 /* "Already a %s in party!" */,4,0,CurrentPlayer->name);
     }
     else {
-      DrawModifyField(0,(UWORD)DAT_72368);
+      DrawModifyField(0,(UWORD)ModifyField);
       SelectModifyField(7);
     }
   }

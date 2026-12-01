@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_74e18;
 extern volatile UBYTE DAT_77a02;
+extern volatile UBYTE EclPlayerChanged;
 extern volatile BYTE LoadGameRequested;
 extern Player * volatile PartyList;
 
@@ -32,7 +32,7 @@ void EclLoadCharacter(void)
   UBYTE bVar2;
   Player *pPVar3;
   
-  DAT_74e18 = 1;
+  EclPlayerChanged = 1;
   EclReadOperands(1);
   bVar2 = 0;
   uVar1 = EclEvalOperand(1);

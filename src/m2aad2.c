@@ -6,13 +6,12 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_75b40;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_77433;
-extern volatile UBYTE DAT_77434;
 extern volatile BYTE DAT_779bf;
 extern volatile UBYTE DAT_779c0;
 extern volatile UBYTE DirectionNames;
+extern volatile UBYTE EventPicture;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
 extern __far UBYTE LAB_2ad26;
@@ -24,6 +23,7 @@ extern __far BYTE LAB_2aecc[];
 extern __far BYTE LAB_2aece[];
 extern __far BYTE LAB_2aed6[];
 extern __far BYTE LAB_2aee4[];
+extern volatile BYTE LoadedPicId;
 extern volatile UBYTE PartyFacing;
 extern volatile UBYTE PartyX;
 extern volatile UBYTE PartyY;
@@ -52,14 +52,14 @@ void RedrawScreen(void)
       break;
     case 2:
       DrawExploreFrame();
-      LoadPicFile(&LAB_2ad26 /* "PIC" */,0x80,0,&DAT_77434);
+      LoadPicFile(&LAB_2ad26 /* "PIC" */,0x80,0,&EventPicture);
       DrawPicFrame(3,3,1,0);
       ShowPartyList(CurrentPlayer);
       ShowPositionLine();
       DAT_77433 = 1;
       break;
     case 3:
-      if ((DAT_75b40 != '\t') && (GameVars->unk_024 == 1)) {
+      if ((LoadedPicId != '\t') && (GameVars->full_frame == 1)) {
         RedrawView();
       }
       break;
@@ -72,7 +72,7 @@ void RedrawScreen(void)
       break;
     case 6:
       DrawExploreFrame();
-      LoadPicFile(&LAB_2ad2a /* "PIC" */,0x81,0,&DAT_77434);
+      LoadPicFile(&LAB_2ad2a /* "PIC" */,0x81,0,&EventPicture);
       DrawPicFrame(3,3,1,0);
       ShowPartyList(CurrentPlayer);
       DAT_77433 = 1;
@@ -96,7 +96,7 @@ void ShowPositionLine(void)
   
   bVar2 = PartyY;
   bVar1 = PartyX;
-  if (GameMode != 3) {
+  if (GameMode != GM_OVERLAND) {
     ((UBYTE *)((UBYTE *)frame_ + 1))[0] = 0;
     TwoDigits((UWORD)GameVars->minutes + (UWORD)GameVars->minutes_tens * 10,((UBYTE *)((UBYTE *)frame_ + 42)));
     TwoDigits((UWORD)GameVars->hours,((UBYTE *)((UBYTE *)frame_ + 45)));
@@ -111,7 +111,7 @@ void ShowPositionLine(void)
     lVar3 = FormatText((LONG)LAB_2aece /* "%s%s:%s" */,((UBYTE *)((UBYTE *)frame_ + 1)),((UBYTE *)((UBYTE *)frame_ + 45)),((UBYTE *)((UBYTE *)frame_ + 42)));
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 1)),lVar3);
     ClearTextArea(0x11,0xf,0x26,0xf);
-    if (GameMode == 2) {
+    if (GameMode == GM_CAMP) {
       lVar3 = FormatText((LONG)LAB_2aed6 /* "%s%s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 1))," camping");
       PrintAt(0x11,0xf,10,0,lVar3);
     }

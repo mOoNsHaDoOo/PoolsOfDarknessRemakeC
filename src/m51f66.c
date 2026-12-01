@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_75590;
 extern volatile WORD DAT_75592;
 extern volatile LONG DAT_75594;
+extern volatile WORD GlibItemSize;
 extern __far BYTE LAB_520b2[];
 extern __far BYTE ReadTextEntry[];
 
@@ -37,10 +37,10 @@ WORD ReadGlibItemCallback(WORD p1)
   BYTE cVar3;
   
   lVar1 = GlibFileSeekItem(p1,DAT_75592);
-  DAT_75590 = (WORD)lVar1;
-  if (0 < DAT_75590) {
-    sVar2 = FileRead(p1,DAT_75594,DAT_75590);
-    if (sVar2 == DAT_75590) {
+  GlibItemSize = (WORD)lVar1;
+  if (0 < GlibItemSize) {
+    sVar2 = FileRead(p1,DAT_75594,GlibItemSize);
+    if (sVar2 == GlibItemSize) {
       cVar3 = 1;
       goto L_5205e;
     }
@@ -63,5 +63,5 @@ WORD LoadGlibItem(WORD p1,LONG p2,WORD p3,LONG p4)
   strcpy((LONG)auStack_53,p2);
   SetFileExtension(auStack_53,(LONG)LAB_520b2 /* "GLB" */,0);
   LoadFromDisk((WORD)(BYTE)p1,auStack_53,0,ReadGlibItemCallback);
-  return DAT_75590;
+  return GlibItemSize;
 }

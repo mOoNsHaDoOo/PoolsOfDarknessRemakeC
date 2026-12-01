@@ -19,8 +19,8 @@
 	xref	_DAT_74e24
 	xref	_PartyList
 	xref	_CurrentPlayer
-	xref	_DAT_772d2
-	xref	_DAT_775a2
+	xref	_PlayerPool
+	xref	_EffectPool
 
 	section	text,code
 
@@ -65,7 +65,7 @@ _LAB_36bbe:
 	moveq	#0,d3
 	bra.w	_LAB_36c86
 _LAB_36bcc:
-	pea	_DAT_772d2(a4)
+	pea	_PlayerPool(a4)
 	move.w	#$194,-(sp)
 	pea	-6(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -109,7 +109,7 @@ _LAB_36c38:
 	movea.l	-6(a5),a0
 	movea.l	4(a0),a0
 	movea.l	6(a0),a3
-	pea	_DAT_775a2(a4)
+	pea	_EffectPool(a4)
 	move.w	#$a,-(sp)
 	movea.l	-6(a5),a0
 	move.l	4(a0),-(sp)

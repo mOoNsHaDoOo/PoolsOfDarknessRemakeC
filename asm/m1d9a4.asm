@@ -16,9 +16,9 @@
 	xref	_ALV_70132
 	xref	_ALV_70426
 	xref	_ALV_70a20
-	xref	_DAT_74994
+	xref	_IconEditorDone
 	xref	_DAT_74996
-	xref	_DAT_7499a
+	xref	_IconUndoBuffer
 	xref	_DAT_749a0
 	xref	_DAT_749a1
 	xref	_IconEditorMode
@@ -43,9 +43,9 @@ _EditCombatIcon:
 	movea.l	_CurrentPlayer(a4),a0
 	move.b	#$f,189(a0)
 	lea	-404(a5),a0
-	move.l	a0,_DAT_7499a(a4)
+	move.l	a0,_IconUndoBuffer(a4)
 	move.w	#$194,-(sp)
-	move.l	_DAT_7499a(a4),-(sp)
+	move.l	_IconUndoBuffer(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	-808(a5),a0
@@ -55,18 +55,18 @@ _EditCombatIcon:
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	clr.b	_EditorCancelled(a4)
-	clr.b	_DAT_74994(a4)
+	clr.b	_IconEditorDone(a4)
 	clr.b	_IconEditorMode(a4)
 	lea	22(sp),sp
 _LAB_1da08:
-	tst.b	_DAT_74994(a4)
+	tst.b	_IconEditorDone(a4)
 	bne.w	_LAB_1da42
 	moveq	#0,d0
 	move.b	_IconEditorMode(a4),d0
 	bra.w	_LAB_1da32
 _LAB_1da16:
 	jsr	_IconEditorMain
-	move.b	d0,_DAT_74994(a4)
+	move.b	d0,_IconEditorDone(a4)
 	bra.w	_LAB_1da40
 _LAB_1da20:
 	jsr	_ChooseIconHead
@@ -92,7 +92,7 @@ _LAB_1da42:
 	beq.w	_LAB_1da5c
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	move.l	_DAT_7499a(a4),-(sp)
+	move.l	_IconUndoBuffer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	10(sp),sp
 _LAB_1da5c:

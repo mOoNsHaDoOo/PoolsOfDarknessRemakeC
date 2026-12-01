@@ -34,17 +34,17 @@
 	xref	_DAT_7347a
 	xref	_PartyList
 	xref	_GameVars
-	xref	_DAT_76954
+	xref	_LastThrownItem
 	xref	_PooledMoney
 	xref	_DAT_76c44
 	xref	_DAT_76c48
 	xref	_TreasureItems
-	xref	_DAT_779d3
-	xref	_DAT_77a0b
+	xref	_TreasureHasMoney
+	xref	_PartySurvived
 	xref	_DAT_77a10
 	xref	_DAT_77b21
 	xref	_DAT_77b22
-	xref	_DAT_77b23
+	xref	_TreasureHasItems
 
 	section	text,code
 
@@ -153,7 +153,7 @@ _LAB_3de10:
 _LAB_3de3c:
 	tst.l	d2
 	beq.w	_LAB_3de66
-	cmp.l	_DAT_76954(a4),d2
+	cmp.l	_LastThrownItem(a4),d2
 	beq.w	_LAB_3de66
 	movea.l	d2,a0
 	tst.b	51(a0)
@@ -376,7 +376,7 @@ _LAB_3e2f4:
 	addq.w	#6,sp
 	bra.w	_LAB_3e34c
 _LAB_3e304:
-	tst.b	_DAT_77a0b(a4)
+	tst.b	_PartySurvived(a4)
 	bne.w	_LAB_3e332
 	movea.l	_GameVars(a4),a0
 	tst.b	29(a0)
@@ -429,17 +429,17 @@ _LAB_3e34c:
 	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
 	lea	24(sp),sp
 _LAB_3e3b4:
-	clr.b	_DAT_779d3(a4)
-	clr.b	_DAT_77b23(a4)
-	pea	_DAT_77b23(a4)
-	pea	_DAT_779d3(a4)
+	clr.b	_TreasureHasMoney(a4)
+	clr.b	_TreasureHasItems(a4)
+	pea	_TreasureHasItems(a4)
+	pea	_TreasureHasMoney(a4)
 	jsr	_ALV_70552(a4)                     ; far call -> _TreasureAvailable
 	tst.b	_DAT_77b21(a4)
 	addq.w	#8,sp
 	beq.w	_LAB_3e412
-	tst.b	_DAT_779d3(a4)
+	tst.b	_TreasureHasMoney(a4)
 	bne.w	_LAB_3e3dc
-	tst.b	_DAT_77b23(a4)
+	tst.b	_TreasureHasItems(a4)
 	beq.w	_LAB_3e3f8
 _LAB_3e3dc:
 	move.l	_DAT_7342e(a4),-(sp)

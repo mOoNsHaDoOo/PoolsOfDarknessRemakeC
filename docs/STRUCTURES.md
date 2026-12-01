@@ -236,7 +236,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 
 ## `GameVars` ($402 byte)
 
-Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based).
+Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead.
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
@@ -261,6 +261,8 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$1F` | `UBYTE` | `no_combat_xp` | non zero: no experience after the combat (AwardExperience) |
 | `$20` | `UBYTE` | `party_count` | members in the party (max 8) |
 | `$21` | `UBYTE` | `left_area` | set when a step leaves the 16x16 area |
+| `$22` | `UBYTE` | `dungeon_area` | 1: dungeon area (3D view, facing in 4 steps for ECL var $11, dungeon combat backdrop) |
+| `$24` | `UBYTE` | `full_frame` | 1 on the overland map: full-screen picture frame instead of the party list (DrawPictureFrame) |
 | `$25` | `UBYTE` | `overland_x` | overland map: column (0..37) |
 | `$26` | `UBYTE` | `overland_y` | overland map: row |
 | `$27` | `UBYTE` | `difficulty` | difficulty level (DifficultyMenu; 3 at start; used by AttackRoll) |
@@ -383,3 +385,11 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 | `EF_FIRE_TOUCH` | 121 | effect $79: "Fire Touch" (EffectNames, DATA $71FA8) |
 | `EF_IRON_SKIN` | 122 | effect $7A: "Iron Skin" (EffectNames, DATA $71FA8) |
 | `EF_SHIELDED_BY_MIND_BLANK` | 123 | effect $7B: "Shielded by Mind Blank" (EffectNames, DATA $71FA8) |
+| `GM_PARTY_MENU` | 0 | GameMode: party/load menu |
+| `GM_SHOP` | 1 | GameMode: shop or temple |
+| `GM_CAMP` | 2 | GameMode: camp |
+| `GM_OVERLAND` | 3 | GameMode: overland map |
+| `GM_EXPLORE` | 4 | GameMode: exploring an area (3D view) |
+| `GM_COMBAT` | 5 | GameMode: combat |
+| `GM_AFTER_COMBAT` | 6 | GameMode: after the combat (treasure) |
+| `GM_VAULT` | 10 | GameMode: vault |

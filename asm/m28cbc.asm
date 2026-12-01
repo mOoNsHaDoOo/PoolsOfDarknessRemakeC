@@ -19,7 +19,7 @@
 	xref	_DAT_7793c
 	xref	_DAT_7793d
 	xref	_DAT_7793e
-	xref	_DAT_7793f
+	xref	_PartyListRow
 
 	section	text,code
 
@@ -57,7 +57,7 @@ _LAB_28e66:
 	move.b	d5,_DAT_7793c(a4)
 	move.b	#4,_DAT_7793d(a4)
 	move.b	#$26,_DAT_7793e(a4)
-	move.b	#3,_DAT_7793f(a4)
+	move.b	#3,_PartyListRow(a4)
 	moveq	#2,d2
 	pea	_LAB_28fc6(pc)
 	clr.w	-(sp)
@@ -83,7 +83,7 @@ _LAB_28e66:
 _LAB_28eba:
 	move.l	a2,d0
 	beq.w	_LAB_28fa0
-	addq.b	#1,_DAT_7793f(a4)
+	addq.b	#1,_PartyListRow(a4)
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)

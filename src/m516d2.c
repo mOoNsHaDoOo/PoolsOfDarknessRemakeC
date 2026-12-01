@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_752ac;
-extern volatile WORD DAT_752ae;
-extern volatile UBYTE DAT_752bc;
+extern volatile WORD GroupPurgeCount;
 extern __far BYTE LAB_51914[];
 extern __far BYTE LAB_5192e[];
+extern volatile WORD MemoryPurgeCount;
 extern volatile WORD ResourceGroupCount;
+extern volatile UBYTE ResourceGroupOrder;
 extern volatile UBYTE ResourceIndex;
 
 /*
@@ -35,18 +35,18 @@ BYTE PurgeResourceGroup(WORD p1)
   WORD iVar2;
   
   if ((BYTE)p1 == '\0') {
-    DAT_752ac++;
+    MemoryPurgeCount++;
   }
   else {
-    DAT_752ae++;
+    GroupPurgeCount++;
   }
   sVar1 = RandomBelow(3);
   if (sVar1 == 0) {
     iVar2 = ResourceGroupCount;
     while (iVar2 = iVar2 + -1, -1 < iVar2) {
-      sVar1 = FindByteIndex(&ResourceIndex,0x30,(WORD)(BYTE)(&DAT_752bc)[iVar2]);
+      sVar1 = FindByteIndex(&ResourceIndex,0x30,(WORD)(BYTE)(&ResourceGroupOrder)[iVar2]);
       if (0x2f < sVar1) {
-        DeleteResourceGroup((WORD)(BYTE)(&DAT_752bc)[iVar2]);
+        DeleteResourceGroup((WORD)(BYTE)(&ResourceGroupOrder)[iVar2]);
         return 1;
       }
     }

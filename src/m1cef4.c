@@ -6,14 +6,14 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_74994;
-extern volatile WORD DAT_749ac;
-extern volatile UWORD DAT_749ae;
-extern volatile UWORD DAT_749b0;
-extern volatile UBYTE DAT_76e77;
-extern volatile UBYTE DAT_76e7c;
 extern volatile UBYTE EditorCancelled;
+extern volatile WORD IconColourChoice;
+extern volatile UWORD IconColourNibble;
+extern volatile UWORD IconColourSlot;
+extern volatile UBYTE IconEditorDone;
 extern volatile UBYTE IconEditorMode;
+extern volatile UBYTE SavedIconBody;
+extern volatile UBYTE SavedIconHead;
 
 /*
  * LoadEditedIcon   [$1cef8, original module m1cef4]
@@ -33,8 +33,8 @@ void LoadEditedIcon(void)
 void IconColourSelected(void)
 
 {
-  DAT_749ae = (DAT_749ac - 1U) % 6;
-  DAT_749b0 = (DAT_749ac - 1U) / 6;
+  IconColourSlot = (IconColourChoice - 1U) % 6;
+  IconColourNibble = (IconColourChoice - 1U) / 6;
   return;
 }
 
@@ -63,7 +63,7 @@ void SetIconSize(WORD p1,WORD p2)
 void IconEditorDoneClick(void)
 
 {
-  DAT_74994 = 1;
+  IconEditorDone = 1;
   return;
 }
 
@@ -75,7 +75,7 @@ void IconEditorExitClick(void)
 
 {
   EditorCancelled = 1;
-  DAT_74994 = 1;
+  IconEditorDone = 1;
   return;
 }
 
@@ -87,7 +87,7 @@ void IconHeadPickClick(void)
 
 {
   ResetDoubleClickTimer();
-  DAT_76e77 = CurrentPlayer->icon_head;
+  SavedIconHead = CurrentPlayer->icon_head;
   IconEditorMode = 1;
   return;
 }
@@ -100,7 +100,7 @@ void IconBodyPickClick(void)
 
 {
   ResetDoubleClickTimer();
-  DAT_76e7c = CurrentPlayer->icon_body;
+  SavedIconBody = CurrentPlayer->icon_body;
   IconEditorMode = 2;
   return;
 }

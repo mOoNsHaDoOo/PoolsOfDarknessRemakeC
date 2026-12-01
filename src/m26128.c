@@ -20,7 +20,7 @@ extern volatile BYTE GameMode;
 void EffectDrainOneLevel(UBYTE *p1)
 
 {
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     DrainLevels(*(Player **)(*(LONG *)(p1 + 0x40) + 0xc),1);
   }
   return;
@@ -33,7 +33,7 @@ void EffectDrainOneLevel(UBYTE *p1)
 void EffectDrainTwoLevels(UBYTE *p1)
 
 {
-  if (GameMode == 5) {
+  if (GameMode == GM_COMBAT) {
     DrainLevels(*(Player **)(*(LONG *)(p1 + 0x40) + 0xc),2);
   }
   return;
@@ -63,7 +63,7 @@ void EffectFireDamage4d6(UBYTE *p1)
   WORD p2;
   WORD p3;
   
-  if ((GameMode == 5) &&
+  if ((GameMode == GM_COMBAT) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
@@ -165,7 +165,7 @@ void EffectFireDamage2d6(UBYTE *p1)
   WORD p2;
   WORD p3;
   
-  if ((GameMode == 5) &&
+  if ((GameMode == GM_COMBAT) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);

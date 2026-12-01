@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_721b1;
-extern volatile BYTE DAT_721b2;
-extern volatile UBYTE DAT_721b3;
+extern UBYTE * volatile CurrentPicture;
 extern volatile LONG DAT_721b4;
 extern volatile UBYTE DAT_74a48;
-extern volatile UBYTE DAT_74d18;
-extern UBYTE * volatile DAT_74d78;
+extern volatile BYTE DrawMode;
+extern volatile BYTE DrawingOnFront;
 extern volatile BYTE InputAccepted;
+extern volatile UBYTE PaletteChanged;
+extern volatile UBYTE PicturePalette;
 extern volatile UWORD PictureSlots;
 
 /*
@@ -125,12 +125,12 @@ void FindPictureFrameId(UBYTE *p1,WORD p2)
 void DrawOnFrontScreen(WORD p1)
 
 {
-  if ((DAT_721b1 == '\0') && (DAT_721b2 != 2)) {
+  if ((DrawingOnFront == '\0') && (DrawMode != 2)) {
     if ((BYTE)p1 != '\0') {
       CopyHiddenScreen();
     }
     SelectDrawBuffer(0);
-    DAT_721b1 = 1;
+    DrawingOnFront = 1;
   }
   return;
 }
@@ -145,7 +145,7 @@ void SetDrawMode(WORD p1)
   if ((BYTE)p1 == 2) {
     UpdateScreen();
   }
-  DAT_721b2 = (BYTE)p1;
+  DrawMode = (BYTE)p1;
   return;
 }
 
@@ -168,13 +168,13 @@ void SetCurrentPicture(UBYTE *p1)
   else {
     lVar1 = ResourceSize(*(WORD *)p1);
   }
-  if ((DAT_74d78 != p1) || (lVar1 != DAT_721b4)) {
-    DAT_721b3 = 1;
-    DAT_74d78 = p1;
+  if ((CurrentPicture != p1) || (lVar1 != DAT_721b4)) {
+    PaletteChanged = 1;
+    CurrentPicture = p1;
     DAT_721b4 = lVar1;
     if (p1 != (UBYTE *)0x0) {
       p3 = 0x60;
-      p2_00 = &DAT_74d18;
+      p2_00 = &PicturePalette;
       p2 = 0;
       p1_00 = (UBYTE *)ResourceAddr(*(WORD *)p1);
       lVar1 = GlibEntryAddr(p1_00,p2);
@@ -209,9 +209,9 @@ void FadeToPicturePalette(UBYTE *p1)
     lVar1 = GlibEntryAddr(p1_00,p2);
     MoveMem((UBYTE *)(lVar1 + 8),p2_00,p3);
   }
-  FadePalette(&DAT_74d18,auStack_64,0x48);
-  MoveMem(auStack_64,&DAT_74d18,0x60);
-  DAT_721b3 = 1;
+  FadePalette(&PicturePalette,auStack_64,0x48);
+  MoveMem(auStack_64,&PicturePalette,0x60);
+  PaletteChanged = 1;
   return;
 }
 
@@ -237,8 +237,8 @@ void SetPicturePalette(WORD p1,UBYTE *p2)
     lVar1 = GlibEntryAddr(p1_00,p2_00);
     MoveMem((UBYTE *)(lVar1 + 8),p2_01,p3);
     SetPaletteSwap((LONG)auStack_64);
-    MoveMem(auStack_64,&DAT_74d18,0x60);
-    DAT_721b3 = 1;
+    MoveMem(auStack_64,&PicturePalette,0x60);
+    PaletteChanged = 1;
   }
   else {
     FadeToPicturePalette((UBYTE *)0x0);

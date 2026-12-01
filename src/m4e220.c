@@ -6,12 +6,12 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_75032;
-extern volatile LONG DAT_77d94;
 extern __far BYTE LAB_4e5b4[];
 extern __far BYTE LAB_4e672[];
 extern volatile WORD PrintColour;
 extern volatile UWORD PrintX;
 extern volatile UWORD PrintY;
+extern volatile LONG RandomSeed;
 
 /*
  * InitSystem   [$4e220, original module m4e220]
@@ -189,7 +189,7 @@ LONG DirectionFromDelta(WORD p1,WORD p2,WORD p3,WORD p4)
 void SeedRandom(void)
 
 {
-  DAT_77d94 = TimerSeed();
+  RandomSeed = TimerSeed();
   return;
 }
 

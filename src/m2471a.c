@@ -29,7 +29,7 @@ void WeakenedEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 void CloudCoughing(Player *p1)
 
 {
-  if ((p1->turn != (CombatTurn *)0x0) && (GameMode == 5)) {
+  if ((p1->turn != (CombatTurn *)0x0) && (GameMode == GM_COMBAT)) {
     if (p1->turn->can_use_items != 0) {
       PlayerMessage(p1,"is coughing",10,1);
     }

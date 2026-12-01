@@ -8,12 +8,12 @@
 extern volatile UBYTE DAT_70e6c;
 extern volatile UBYTE DAT_70e7d;
 extern volatile LONG DAT_749c6;
-extern volatile WORD DAT_749ca;
 extern volatile WORD DAT_749cc;
-extern volatile WORD DAT_749ce;
-extern volatile UBYTE DAT_77703;
 extern volatile UWORD DamageAmount;
 extern volatile UWORD DamageType;
+extern volatile WORD DataBlockSize;
+extern volatile WORD DataFileEntryId;
+extern volatile UBYTE EffectHandlersDisabled;
 extern volatile BYTE GameMode;
 extern volatile UBYTE SaveRollValue;
 
@@ -69,7 +69,7 @@ void EffectFireTouch(UBYTE *p1)
   WORD p2;
   WORD p3;
   
-  if ((GameMode == 5) &&
+  if ((GameMode == GM_COMBAT) &&
      (p1_00 = *(Player **)(*(LONG *)(p1 + 0x40) + 0xc), p1_00 != (Player *)0x0)) {
     DamageType = 9;
     cVar1 = SavingThrow(p1_00,4,0);
@@ -149,7 +149,7 @@ void FUN_269f0(void)
 void EffectToggleItemEffect(Player *p1,UBYTE *p2,WORD p3)
 
 {
-  DAT_77703 = 0;
+  EffectHandlersDisabled = 0;
   if ((BYTE)p3 == '\0') {
     AddEffect(p1,(UWORD)(UBYTE)p2[0x40],0,0xff,1);
   }
@@ -217,17 +217,17 @@ LONG ReadDataFileBlock(WORD p1)
   WORD sVar2;
   LONG lVar1;
   
-  sVar2 = GlibFileHasEntry(p1,DAT_749ce);
+  sVar2 = GlibFileHasEntry(p1,DataFileEntryId);
   if (sVar2 < 0) {
     lVar1 = 0;
   }
   else {
-    if ((sVar2 == 0) && (sVar2 = GlibFileHasEntry(p1,DAT_749ce + DAT_749cc * 100), sVar2 < 0))
+    if ((sVar2 == 0) && (sVar2 = GlibFileHasEntry(p1,DataFileEntryId + DAT_749cc * 100), sVar2 < 0))
     {
       return 0;
     }
     if (sVar2 == 0) {
-      DAT_749ca = 0;
+      DataBlockSize = 0;
       lVar1 = 1;
     }
     else {
@@ -235,7 +235,7 @@ LONG ReadDataFileBlock(WORD p1)
       if (-1 < lVar1) {
         sVar2 = FileRead(p1,DAT_749c6,(WORD)lVar1);
         if (sVar2 == lVar1) {
-          DAT_749ca = (WORD)lVar1;
+          DataBlockSize = (WORD)lVar1;
           return 1;
         }
       }

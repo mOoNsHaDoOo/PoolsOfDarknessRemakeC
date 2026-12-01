@@ -28,11 +28,11 @@
 	xref	_DAT_73eb8
 	xref	_DAT_7570a
 	xref	_SoundOn
-	xref	_DAT_75710
-	xref	_DAT_75714
-	xref	_DAT_75718
-	xref	_DAT_7571c
-	xref	_DAT_77f86
+	xref	_NoiseWave
+	xref	_ToneWaveLong
+	xref	_ToneWaveMid
+	xref	_ToneWaveform
+	xref	_AudioRequest
 
 	section	text,code
 
@@ -47,48 +47,48 @@ _InitSound:
 	pea	($10003).l
 	pea	($44).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_DAT_77f86(a4)
+	move.l	d0,_AudioRequest(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
 	jsr	_CreatePort
-	movea.l	_DAT_77f86(a4),a0
+	movea.l	_AudioRequest(a4),a0
 	move.l	d0,14(a0)
 	jsr	_OpenAudio
 	pea	($10003).l
 	pea	($12).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_DAT_7571c(a4)
+	move.l	d0,_ToneWaveform(a4)
 	move.w	#$12,-(sp)
-	move.l	_DAT_7571c(a4),-(sp)
+	move.l	_ToneWaveform(a4),-(sp)
 	pea	_DAT_73e70(a4)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	pea	($10003).l
 	pea	($36).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_DAT_75718(a4)
+	move.l	d0,_ToneWaveMid(a4)
 	move.w	#$36,-(sp)
-	move.l	_DAT_75718(a4),-(sp)
+	move.l	_ToneWaveMid(a4),-(sp)
 	pea	_DAT_73e82(a4)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	52(sp),sp
 	pea	($10003).l
 	pea	($6c).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_DAT_75714(a4)
+	move.l	d0,_ToneWaveLong(a4)
 	move.w	#$6c,-(sp)
-	move.l	_DAT_75714(a4),-(sp)
+	move.l	_ToneWaveLong(a4),-(sp)
 	pea	_DAT_73eb8(a4)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	pea	($10003).l
 	pea	($200).w
 	jsr	_ALV_70c0c(a4)                     ; far call -> _AllocMem
-	move.l	d0,_DAT_75710(a4)
+	move.l	d0,_NoiseWave(a4)
 	moveq	#0,d2
 	lea	26(sp),sp
 _LAB_5714c:
 	move.w	#$100,-(sp)
 	jsr	_ALV_7087c(a4)                     ; far call -> _RandomBelow
-	movea.l	_DAT_75710(a4),a0
+	movea.l	_NoiseWave(a4),a0
 	move.b	d0,0(a0,d2.w)
 	addq.w	#2,sp
 	addq.w	#1,d2
@@ -110,7 +110,7 @@ _LAB_57168:
 	ext.l	d0
 	asl.l	#4,d0
 	movea.l	#$dff0a0,a0
-	move.l	_DAT_7571c(a4),0(a0,d0.l)
+	move.l	_ToneWaveform(a4),0(a0,d0.l)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#4,d0
@@ -195,7 +195,7 @@ _LAB_5731c:
 	ext.l	d0
 	asl.l	#4,d0
 	movea.l	#$dff0a0,a0
-	move.l	_DAT_7571c(a4),0(a0,d0.l)
+	move.l	_ToneWaveform(a4),0(a0,d0.l)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#4,d0
@@ -214,7 +214,7 @@ _LAB_5735a:
 	ext.l	d0
 	asl.l	#4,d0
 	movea.l	#$dff0a0,a0
-	move.l	_DAT_75718(a4),0(a0,d0.l)
+	move.l	_ToneWaveMid(a4),0(a0,d0.l)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#4,d0
@@ -237,7 +237,7 @@ _LAB_573a4:
 	ext.l	d0
 	asl.l	#4,d0
 	movea.l	#$dff0a0,a0
-	move.l	_DAT_75714(a4),0(a0,d0.l)
+	move.l	_ToneWaveLong(a4),0(a0,d0.l)
 	move.w	d2,d0
 	ext.l	d0
 	asl.l	#4,d0

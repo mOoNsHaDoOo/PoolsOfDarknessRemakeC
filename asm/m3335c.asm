@@ -27,8 +27,8 @@
 	xref	_DAT_732da
 	xref	_DAT_734e6
 	xref	_CurrentPlayer
-	xref	_DAT_757c2
-	xref	_DAT_757c6
+	xref	_TextListPool
+	xref	_SpecialChoiceFlag
 	xref	_DAT_77a6e
 
 	section	text,code
@@ -76,7 +76,7 @@ _LAB_333b6:
 	addq.w	#1,-20(a5)
 	tst.l	-10(a5)
 	bne.w	_LAB_333f2
-	move.l	_DAT_757c2(a4),-(sp)
+	move.l	_TextListPool(a4),-(sp)
 	move.w	#$2e,-(sp)
 	pea	-10(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -86,7 +86,7 @@ _LAB_333b6:
 	bra.w	_LAB_33416
 _LAB_333f2:
 	move.l	-10(a5),-14(a5)
-	move.l	_DAT_757c2(a4),-(sp)
+	move.l	_TextListPool(a4),-(sp)
 	move.w	#$2e,-(sp)
 	pea	-10(a5)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
@@ -186,7 +186,7 @@ _LAB_334d6:
 	cmpi.b	#1,d6
 	lea	38(sp),sp
 	beq.w	_LAB_33540
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_33544
 	cmpi.b	#$1b,d6
 	bne.w	_LAB_33544

@@ -6,9 +6,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_747a0;
-extern volatile BYTE DAT_74ff6;
-extern UBYTE * volatile DAT_74ff8;
+extern volatile BYTE ModuleSongPlaying;
 extern volatile BYTE MusicModuleLoaded;
+extern UBYTE * volatile SoundsData;
 
 /*
  * PlaySound   [$3faf0, original module m3faf0]
@@ -37,7 +37,7 @@ void PlaySound(WORD p1)
       }
     }
     else if (p1 == 2) {
-      if ((MusicModuleLoaded == '\0') || (DAT_74ff6 == '\0')) {
+      if ((MusicModuleLoaded == '\0') || (ModuleSongPlaying == '\0')) {
         while (cVar1 = MusicVoicesActive(), cVar1 != '\0') {
           UpdateMusic();
         }
@@ -52,7 +52,7 @@ void PlaySound(WORD p1)
     else if (((((((p1 == 3) || (p1 == 4)) || (p1 == 5)) || ((p1 == 6 || (p1 == 7)))) ||
               ((p1 == 8 || ((p1 == 9 || (p1 == 10)))))) || (p1 == 0xb)) ||
             ((p1 == 0xc || (p1 == 0xd)))) {
-      p2 = (Player *)GlibEntryAddr(DAT_74ff8,p1 + -3);
+      p2 = (Player *)GlibEntryAddr(SoundsData,p1 + -3);
       PlaySampleTimes(1,p2);
     }
     else if ((((p1 == 0xe) || (p1 == 0xf)) || (p1 == 0x10)) ||

@@ -35,25 +35,25 @@
 	xref	_ALV_70bc4
 	xref	_ALV_70bd6
 	xref	_ALV_70bdc
-	xref	_DAT_73f62
-	xref	_DAT_7572b
+	xref	_InputOpen
+	xref	_GadgetsActive
 	xref	_DAT_7574e
 	xref	_DAT_75757
 	xref	_DAT_7575c
 	xref	_DAT_75760
-	xref	_DAT_75764
-	xref	_DAT_75776
-	xref	_DAT_7577a
-	xref	_DAT_7577e
-	xref	_DAT_7577f
-	xref	_DAT_75780
-	xref	_DAT_75781
-	xref	_DAT_75782
-	xref	_DAT_75783
-	xref	_DAT_75784
-	xref	_DAT_75785
+	xref	_InputRequest
+	xref	_BlankPointerData
+	xref	_PointerImage
+	xref	_ShiftHeld
+	xref	_RightReleaseTaken
+	xref	_LeftReleaseTaken
+	xref	_RightButtonUp
+	xref	_LeftButtonUp
+	xref	_RightClickTaken
+	xref	_LeftClickTaken
+	xref	_LastClickRight
 	xref	_GadgetTable
-	xref	_DAT_77f8e
+	xref	_PointerShowCount
 
 	section	text,code
 
@@ -69,7 +69,7 @@ _GadgetBroadcast:
 	move.w	28(sp),d4
 	move.w	30(sp),d5
 	move.w	32(sp),d6
-	tst.b	_DAT_7572b(a4)
+	tst.b	_GadgetsActive(a4)
 	beq.w	_LAB_58db6
 _LAB_58d88:
 	cmp.w	d3,d2
@@ -803,16 +803,16 @@ _LAB_59a62:
 ;----------------------------------------------------------------------
 _OpenInput:
 	movem.l	a2,-(sp)
-	clr.b	_DAT_7577e(a4)
+	clr.b	_ShiftHeld(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
 	jsr	_CreatePort
 	movea.l	d0,a2
 	move.l	a2,-(sp)
 	jsr	_CreateStdIO
-	move.l	d0,_DAT_75764(a4)
+	move.l	d0,_InputRequest(a4)
 	clr.l	-(sp)
-	move.l	_DAT_75764(a4),-(sp)
+	move.l	_InputRequest(a4),-(sp)
 	clr.l	-(sp)
 	pea	_LAB_59b48(pc)
 	jsr	_OpenDevice
@@ -820,34 +820,34 @@ _OpenInput:
 	lea	_InputHandlerEntry,a0
 	move.l	a0,_DAT_75760(a4)
 	move.b	#$31,_DAT_75757(a4)
-	movea.l	_DAT_75764(a4),a0
+	movea.l	_InputRequest(a4),a0
 	move.w	#9,28(a0)
 	lea	_DAT_7574e(a4),a0
-	movea.l	_DAT_75764(a4),a1
+	movea.l	_InputRequest(a4),a1
 	move.l	a0,40(a1)
-	move.l	_DAT_75764(a4),-(sp)
+	move.l	_InputRequest(a4),-(sp)
 	jsr	_DoIO
 	pea	($10003).l
 	pea	($4c).w
 	jsr	_AllocMem
-	move.l	d0,_DAT_7577a(a4)
+	move.l	d0,_PointerImage(a4)
 	pea	($10003).l
 	pea	($4c).w
 	jsr	_AllocMem
-	move.l	d0,_DAT_75776(a4)
+	move.l	d0,_BlankPointerData(a4)
 	clr.l	-(sp)
 	jsr	_SetPointerImage
 	lea	52(sp),sp
-	move.w	#1,_DAT_77f8e(a4)
+	move.w	#1,_PointerShowCount(a4)
 	jsr	_HidePointer
-	move.b	#1,_DAT_7577f(a4)
-	move.b	#1,_DAT_75780(a4)
-	move.b	#1,_DAT_75782(a4)
-	move.b	#1,_DAT_75781(a4)
-	move.b	#1,_DAT_75783(a4)
-	move.b	#1,_DAT_75784(a4)
-	clr.b	_DAT_75785(a4)
-	move.b	#1,_DAT_73f62(a4)
+	move.b	#1,_RightReleaseTaken(a4)
+	move.b	#1,_LeftReleaseTaken(a4)
+	move.b	#1,_LeftButtonUp(a4)
+	move.b	#1,_RightButtonUp(a4)
+	move.b	#1,_RightClickTaken(a4)
+	move.b	#1,_LeftClickTaken(a4)
+	clr.b	_LastClickRight(a4)
+	move.b	#1,_InputOpen(a4)
 	movem.l	(sp)+,a2
 	rts
 _LAB_59b48:

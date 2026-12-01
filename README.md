@@ -93,6 +93,11 @@ degli incantesimi dalla tabella `SpellHandlers`, uno per incantesimo:
 console, audio). Gli effetti (benedizione, veleno,
 cecità, ...) sono costanti `EF_*` ricavate dalla tabella dei nomi degli
 effetti del gioco stesso (DATA $71FA8): `FindEffect(p1, EF_POISONED, ...)`.
+Le variabili globali con un nome sono 473 (i riferimenti `DAT_` nel C generato
+sono scesi da 4288 a 1692): orologio e tempo di riposo, tabelle per razza e
+classe (dadi vita, punteggi minimi, soglie di età), registri ombra del blitter,
+stato dei menu, del mouse e della musica, ... I valori di `GameMode` sono
+costanti `GM_*` (`GM_COMBAT`, `GM_EXPLORE`, `GM_CAMP`, ...).
 I nomi stanno in
 `tools/names.json` e valgono ovunque (C, assembler, test); quelli dati dopo
 il passaggio di Ghidra vengono tradotti da `ghidra2c.py`, anche nei sorgenti

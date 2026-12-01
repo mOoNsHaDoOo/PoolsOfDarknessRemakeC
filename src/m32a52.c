@@ -6,12 +6,12 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_76ad4;
-extern volatile BYTE DAT_779be;
 extern Item * volatile DAT_77a3e;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_32d6d[];
+extern volatile BYTE SpellFromItem;
 extern volatile SpellInfo SpellTable[128];
+extern volatile UBYTE TextRow;
 
 /*
  * UseItemInCombat   [$32a52, original module m32a52]
@@ -28,12 +28,12 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
   UWORD local_6;
   
   local_6 = 0xffff;
-  DAT_779be = '\0';
+  SpellFromItem = '\0';
   bVar4 = 0;
   cVar3 = ItemHoldsSpells(p1);
   if (cVar3 == '\0') {
     if ((*(BYTE *)&p1->turn != '\0') && (*(UBYTE *)((LONG)&p1->turn + 1) < 0x80)) {
-      DAT_779be = 1;
+      SpellFromItem = 1;
       bVar4 = *(UBYTE *)&p1->turn & 0x7f;
     }
   }
@@ -50,12 +50,12 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
     *p2 = 0;
   }
   else {
-    if ((GameMode == 5) && (CurrentPlayer->auto_control == 0)) {
+    if ((GameMode == GM_COMBAT) && (CurrentPlayer->auto_control == 0)) {
       CenterViewOnCursor();
     }
-    if (DAT_779be != '\0') {
+    if (SpellFromItem != '\0') {
       PlayerMessage(CurrentPlayer,"uses an item",10,0);
-      if (GameMode == 5) {
+      if (GameMode == GM_COMBAT) {
         PrintAt(0,0x17,10,0,(LONG)LAB_32d6d /* "Item:" */);
         PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)p1,5,0x17,0
                       ,1);
@@ -67,7 +67,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
       WaitShort();
       ClearMessageArea();
     }
-    DAT_779be = 1;
+    SpellFromItem = 1;
     cVar3 = ItemHoldsSpells(p1);
     if (cVar3 == '\0') {
       if (bVar4 == 0x39) {
@@ -111,7 +111,7 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
       if (((BYTE)sVar2 == '\0') && (sVar2 = ClassLevel(CurrentPlayer,0), (BYTE)sVar2 == '\0')) {
         sVar2 = ClassLevel(CurrentPlayer,6);
         if (((UBYTE)sVar2 < 10) || (sVar2 = RollDice(1,100), 0x4b < sVar2)) {
-          PlayerMessage(CurrentPlayer,"oops!",DAT_76ad4 + 1,1);
+          PlayerMessage(CurrentPlayer,"oops!",TextRow + 1,1);
         }
         else {
           CastSpell((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
@@ -121,8 +121,8 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
         CastSpell((UWORD)bVar4,(WORD)(BYTE)CurrentPlayer->auto_control,0,p2);
       }
     }
-    DAT_779be = '\0';
-    if ((GameMode == 5) && (SpellTable[bVar4].combat_usable != 0)) {
+    SpellFromItem = '\0';
+    if ((GameMode == GM_COMBAT) && (SpellTable[bVar4].combat_usable != 0)) {
       cVar3 = ResetCombatTurn(CurrentPlayer);
       *p2 = cVar3;
     }

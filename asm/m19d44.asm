@@ -17,9 +17,9 @@
 	xref	_SpellTable
 	xref	_CurrentPlayer
 	xref	_TurnOrder
-	xref	_DAT_75e20
+	xref	_TurnOrderIndex
 	xref	_DAT_75e25
-	xref	_DAT_75e26
+	xref	_RedrawCombatPanel
 
 	section	text,code
 
@@ -66,7 +66,7 @@ _LAB_19da8:
 	bne.w	_LAB_19dd4
 	jsr	_ALV_70294(a4)                     ; far call -> _CenterViewOnCursor
 	move.b	#1,_DAT_75e25(a4)
-	move.b	#1,_DAT_75e26(a4)
+	move.b	#1,_RedrawCombatPanel(a4)
 	move.w	#1,-(sp)
 	move.w	#3,-(sp)
 	move.l	a2,-(sp)
@@ -129,7 +129,7 @@ _LAB_19e5c:
 	movea.l	64(a2),a0
 	move.w	#1,4(a0)
 _LAB_19e66:
-	move.b	_DAT_75e20(a4),d2
+	move.b	_TurnOrderIndex(a4),d2
 	moveq	#0,d0
 	move.b	d2,d0
 	addq.w	#1,d0
@@ -178,9 +178,9 @@ _LAB_19edc:
 	lea	_TurnOrder(a4),a0
 	move.l	a2,0(a0,d0.l)
 	moveq	#0,d0
-	move.b	_DAT_75e20(a4),d0
+	move.b	_TurnOrderIndex(a4),d0
 	subq.w	#1,d0
-	move.b	d0,_DAT_75e20(a4)
+	move.b	d0,_TurnOrderIndex(a4)
 	movea.l	d4,a0
 	move.b	#1,(a0)
 _LAB_19efc:

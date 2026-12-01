@@ -5,11 +5,11 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_721a8;
-extern volatile BYTE DAT_757a2;
+extern volatile UBYTE BitMasks;
 extern volatile BYTE DAT_75b11;
 extern __far BYTE LAB_1318a[];
 extern __far BYTE LAB_13196[];
+extern volatile BYTE LoopCounter;
 extern volatile SpellInfo SpellTable[128];
 
 /*
@@ -34,16 +34,16 @@ BYTE ScribeNextScroll(Player *p1,LONG p2)
       if (cVar3 != '\0') {
         if (*(BYTE *)((LONG)p1_00->readied + 0x22) == 'I') {
           lVar5 = *(LONG *)((LONG)&p1_00->turn + 2);
-          for (DAT_757a2 = 1;
-              (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)((LONG)p1_00->readied + 0x2e);
-              DAT_757a2 = DAT_757a2 + 1) {
+          for (LoopCounter = 1;
+              (WORD)LoopCounter <= (WORD)(UWORD)*(UBYTE *)((LONG)p1_00->readied + 0x2e);
+              LoopCounter = LoopCounter + 1) {
             bVar4 = 1;
             while ((bVar4 < 4 && (bVar2 == 0))) {
               if (0x80 < *(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4)) {
                 if (*(BYTE *)p2 == '\0') {
                   bVar1 = *(UBYTE *)(lVar5 + 0x3e + (LONG)(WORD)(UWORD)bVar4) & 0x7f;
                   p1->known_spells[(WORD)(bVar1 - 1) / 8] =
-                       (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] |
+                       (&BitMasks)[(WORD)(bVar1 - 1) % 8] |
                        p1->known_spells[(WORD)(bVar1 - 1) / 8];
                   RemoveItemSpell(p1,p1_00,(UWORD)bVar1);
                   PrintRestTime(0);
@@ -67,7 +67,7 @@ BYTE ScribeNextScroll(Player *p1,LONG p2)
               if (*(BYTE *)p2 == '\0') {
                 bVar1 = *(UBYTE *)((LONG)p1_00->readied + (LONG)(WORD)(UWORD)bVar4 + 0x32) & 0x7f;
                 p1->known_spells[(WORD)(bVar1 - 1) / 8] =
-                     (&DAT_721a8)[(WORD)(bVar1 - 1) % 8] | p1->known_spells[(WORD)(bVar1 - 1) / 8];
+                     (&BitMasks)[(WORD)(bVar1 - 1) % 8] | p1->known_spells[(WORD)(bVar1 - 1) / 8];
                 RemoveItemSpell(p1,p1_00,(UWORD)bVar1);
                 PrintRestTime(0);
                 CastSpellMessage(p1,(LONG)LAB_13196 /* "has scribed" */,(UWORD)bVar1);

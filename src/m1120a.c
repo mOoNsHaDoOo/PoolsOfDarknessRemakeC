@@ -12,13 +12,13 @@ extern UBYTE * volatile DAT_734ba;
 extern UBYTE * volatile DAT_7353a;
 extern UBYTE * volatile DAT_7359e;
 extern UBYTE * volatile DAT_735a6;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_11326[];
 extern __far BYTE LAB_1171c[];
 extern volatile UBYTE MenuEntries;
+extern volatile UBYTE MenuSelection;
 extern Player * volatile PartyList;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * CampMagicMenu   [$1120c, original module m1120a]
@@ -34,7 +34,7 @@ void CampMagicMenu(UBYTE *p1)
   
   bVar1 = 0xff;
   uVar2 = 1;
-  while (((*p1 == '\0' && (bVar1 != 5)) && ((DAT_757c6 == '\0' || (bVar1 != 0x1b))))) {
+  while (((*p1 == '\0' && (bVar1 != 5)) && ((SpecialChoiceFlag == '\0' || (bVar1 != 0x1b))))) {
     SetMem(&MenuEntries,0x28,0xff);
     local_5 = 0;
     p1_00 = 0;
@@ -45,10 +45,10 @@ void CampMagicMenu(UBYTE *p1)
       }
       p1_00 = (UWORD)(UBYTE)(bVar1 + 1);
     }
-    DAT_757b0 = uVar2;
+    MenuSelection = uVar2;
     bVar1 = WaitContinue((LONG)LAB_11326,DAT_7359e,1,1);
-    uVar2 = DAT_757b0;
-    if (DAT_757c6 == '\0') {
+    uVar2 = MenuSelection;
+    if (SpecialChoiceFlag == '\0') {
       if (bVar1 < 5) {
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar1 + (UWORD)bVar1) {
@@ -168,10 +168,10 @@ void DifficultyMenu(void)
   UBYTE bVar2;
   
   bVar2 = GameVars->difficulty;
-  DAT_757b0 = bVar2;
+  MenuSelection = bVar2;
   MenuInitEntries(4);
   bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_735a6,0,1);
-  if (DAT_757c6 == '\0') {
+  if (SpecialChoiceFlag == '\0') {
     if (bVar1 < 5) {
       bVar2 = bVar1 + 1;
     }
@@ -213,10 +213,10 @@ void GameSpeedMenu(void)
       MenuAddEntry(1,&local_5);
     }
     MenuAddEntry(2,&local_5);
-    DAT_757b0 = uVar3;
+    MenuSelection = uVar3;
     cVar2 = ChooseMenu((LONG)DAT_734ba,DAT_7353a,1,1);
-    uVar3 = DAT_757b0;
-    if (DAT_757c6 == '\0') {
+    uVar3 = MenuSelection;
+    if (SpecialChoiceFlag == '\0') {
       if (cVar2 == '\0') {
         if (GameVars->game_speed != 0) {
           GameVars->game_speed--;

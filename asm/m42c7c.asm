@@ -24,8 +24,8 @@
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
 	xref	_DAT_76c50
-	xref	_DAT_76c51
-	xref	_DAT_76c53
+	xref	_TargetY
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -36,7 +36,7 @@
 ;----------------------------------------------------------------------
 _SpellConeOfCold:
 	movem.l	d2-d3/a2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	movea.l	_CurrentPlayer(a4),a2
 	clr.w	-(sp)
 	moveq	#0,d0
@@ -64,7 +64,7 @@ _LAB_42cc0:
 	move.b	d2,d0
 	move.w	d0,-(sp)
 	move.w	#2,-(sp)
-	move.b	_DAT_76c51(a4),d0
+	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	move.b	_DAT_76c50(a4),d0

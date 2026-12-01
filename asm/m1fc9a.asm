@@ -18,7 +18,7 @@
 	xref	_ALV_70a26
 	xref	_ALV_70be8
 	xref	_DAT_71ea6
-	xref	_DAT_7499e
+	xref	_EditorTextColour
 	xref	_CurrentPlayer
 	xref	_NewCharacter
 
@@ -78,7 +78,7 @@ _LAB_1fcf8:
 	move.b	#1,130(a0)
 	movea.l	_NewCharacter(a4),a0
 	move.b	#$d,189(a0)
-	move.w	#$a,_DAT_7499e(a4)
+	move.w	#$a,_EditorTextColour(a4)
 	movea.l	_CurrentPlayer(a4),a2
 	jsr	_PickRaceClassScreen
 	tst.b	d0

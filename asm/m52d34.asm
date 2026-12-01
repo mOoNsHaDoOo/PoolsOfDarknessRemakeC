@@ -15,7 +15,7 @@
 	xref	_ALV_70c66
 	xref	_ALV_70c6c
 	xref	_ALV_70c72
-	xref	_DAT_738d8
+	xref	_DisplaySuspended
 	xref	_GfxBase
 	xref	_IntuitionBase
 	xref	_Colours32
@@ -29,12 +29,12 @@
 	xref	_DAT_7397a
 	xref	_Palette
 	xref	_DAT_739cc
-	xref	_DAT_755b0
-	xref	_DAT_755b1
-	xref	_DAT_755b2
-	xref	_DAT_77f06
+	xref	_DrawBufferIndex
+	xref	_VisibleScreen
+	xref	_DrawHiddenFlag
+	xref	_GameScreen
 	xref	_DAT_77f0a
-	xref	_DAT_77f0e
+	xref	_ScreenPlanes
 	xref	_DAT_77f12
 	xref	_DAT_77f16
 	xref	_DAT_77f1a
@@ -44,10 +44,10 @@
 	xref	_DAT_77f2a
 	xref	_DAT_77f2e
 	xref	_DAT_77f32
-	xref	_DAT_77f36
-	xref	_DAT_77f3a
+	xref	_ScreenWindow0
+	xref	_ScreenRowWords
 	xref	_DAT_77f3c
-	xref	_DAT_77f3e
+	xref	_ScreenWindow1
 
 	section	text,code
 
@@ -75,23 +75,23 @@ _OpenDisplay:
 _LAB_52d76:
 	pea	_DAT_738ec(a4)
 	jsr	_ALV_70c60(a4)                     ; far call -> _OpenScreen
-	move.l	d0,_DAT_77f06(a4)
-	movea.l	_DAT_77f06(a4),a0
-	move.l	192(a0),_DAT_77f0e(a4)
-	movea.l	_DAT_77f06(a4),a0
+	move.l	d0,_GameScreen(a4)
+	movea.l	_GameScreen(a4),a0
+	move.l	192(a0),_ScreenPlanes(a4)
+	movea.l	_GameScreen(a4),a0
 	move.l	196(a0),_DAT_77f12(a4)
-	movea.l	_DAT_77f06(a4),a0
+	movea.l	_GameScreen(a4),a0
 	move.l	200(a0),_DAT_77f16(a4)
-	movea.l	_DAT_77f06(a4),a0
+	movea.l	_GameScreen(a4),a0
 	move.l	204(a0),_DAT_77f1a(a4)
 	tst.b	_Colours32(a4)
 	addq.w	#4,sp
 	beq.w	_LAB_52dbc
-	movea.l	_DAT_77f06(a4),a0
+	movea.l	_GameScreen(a4),a0
 	move.l	208(a0),_DAT_77f1e(a4)
 _LAB_52dbc:
 	clr.l	-(sp)
-	move.l	_DAT_77f06(a4),-(sp)
+	move.l	_GameScreen(a4),-(sp)
 	jsr	_ALV_70c72(a4)                     ; far call -> _ShowTitle
 	tst.b	_Colours32(a4)
 	beq.w	_LAB_52dd0
@@ -102,21 +102,21 @@ _LAB_52dd0:
 _LAB_52dd2:
 	move.l	d0,-(sp)
 	pea	_DAT_739cc(a4)
-	movea.l	_DAT_77f06(a4),a0
+	movea.l	_GameScreen(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
 	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
-	move.l	_DAT_77f06(a4),_DAT_7392a(a4)
+	move.l	_GameScreen(a4),_DAT_7392a(a4)
 	pea	_DAT_7390c(a4)
 	jsr	_ALV_70c66(a4)                     ; far call -> _OpenWindow
-	move.l	d0,_DAT_77f36(a4)
-	move.l	_DAT_77f36(a4),-(sp)
+	move.l	d0,_ScreenWindow0(a4)
+	move.l	_ScreenWindow0(a4),-(sp)
 	jsr	_ALV_70c4e(a4)                     ; far call -> _ClearMenuStrip
-	move.w	#$14,_DAT_77f3a(a4)
+	move.w	#$14,_ScreenRowWords(a4)
 	move.b	#1,_DAT_77f3c(a4)
-	move.b	#1,_DAT_755b2(a4)
-	clr.b	_DAT_755b1(a4)
-	clr.b	_DAT_755b0(a4)
+	move.b	#1,_DrawHiddenFlag(a4)
+	clr.b	_VisibleScreen(a4)
+	clr.b	_DrawBufferIndex(a4)
 	clr.w	-(sp)
 	jsr	_ALV_70882(a4)                     ; far call -> _FillScreenColour
 	tst.b	_Colours32(a4)
@@ -128,7 +128,7 @@ _LAB_52e2c:
 _LAB_52e2e:
 	move.l	d0,-(sp)
 	pea	_Palette(a4)
-	movea.l	_DAT_77f06(a4),a0
+	movea.l	_GameScreen(a4),a0
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
 	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
@@ -168,8 +168,8 @@ _LAB_52ea2:
 	move.l	_DAT_77f0a(a4),_DAT_7397a(a4)
 	pea	_DAT_7395c(a4)
 	jsr	_ALV_70c66(a4)                     ; far call -> _OpenWindow
-	move.l	d0,_DAT_77f3e(a4)
-	move.l	_DAT_77f3e(a4),-(sp)
+	move.l	d0,_ScreenWindow1(a4)
+	move.l	_ScreenWindow1(a4),-(sp)
 	jsr	_ALV_70c4e(a4)                     ; far call -> _ClearMenuStrip
 	clr.w	-(sp)
 	jsr	_SelectDrawBuffer
@@ -190,9 +190,9 @@ _LAB_52ef2:
 	adda.l	#$2c,a0
 	move.l	a0,-(sp)
 	jsr	_ALV_70c2a(a4)                     ; far call -> _LoadRGB4
-	move.l	_DAT_77f06(a4),-(sp)
+	move.l	_GameScreen(a4),-(sp)
 	jsr	_ALV_70c6c(a4)                     ; far call -> _ScreenToFront
-	clr.b	_DAT_738d8(a4)
+	clr.b	_DisplaySuspended(a4)
 	lea	50(sp),sp
 	rts
 _LAB_52f1a:

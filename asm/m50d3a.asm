@@ -16,13 +16,13 @@
 	xref	_ALV_70ac2
 	xref	_ALV_70be8
 	xref	_ALV_70c1e
-	xref	_DAT_752b0
-	xref	_DAT_752b6
+	xref	_PeakResourceGroups
+	xref	_ResourceMemEnd
 	xref	_ResourceGroupCount
 	xref	_DAT_752bb
-	xref	_DAT_752bc
+	xref	_ResourceGroupOrder
 	xref	_DAT_752bd
-	xref	_DAT_752ec
+	xref	_ResourceGroupNames
 	xref	_ResourceIndex
 	xref	_ResourceTable
 
@@ -36,7 +36,7 @@
 _FreeBlockMemory:
 	clr.l	-(sp)
 	jsr	_ResetResources
-	move.l	_DAT_752b6(a4),d0
+	move.l	_ResourceMemEnd(a4),d0
 	sub.l	_ResourceTable(a4),d0
 	move.l	d0,-(sp)
 	move.l	_ResourceTable(a4),-(sp)
@@ -77,7 +77,7 @@ _LAB_50d8c:
 	move.b	0(a0,d2.w),d0
 	ext.w	d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	move.w	d2,-(sp)
@@ -91,7 +91,7 @@ _LAB_50dc4:
 	pea	-79(a5)
 	move.w	d3,d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
@@ -102,14 +102,14 @@ _LAB_50dc4:
 	move.b	d3,0(a0,d2.w)
 	move.w	d3,-(sp)
 	move.w	_ResourceGroupCount(a4),-(sp)
-	pea	_DAT_752bc(a4)
+	pea	_ResourceGroupOrder(a4)
 	jsr	_ALV_70abc(a4)                     ; far call -> _FindByteIndex
 	addq.w	#8,sp
 	move.w	d0,-(sp)
 	pea	_DAT_752bd(a4)
-	pea	_DAT_752bc(a4)
+	pea	_ResourceGroupOrder(a4)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.b	d3,_DAT_752bc(a4)
+	move.b	d3,_ResourceGroupOrder(a4)
 	moveq	#1,d0
 	lea	10(sp),sp
 _LAB_50e10:
@@ -137,7 +137,7 @@ _LAB_50e44:
 	pea	-79(a5)
 	move.w	_ResourceGroupCount(a4),d0
 	muls.w	#$e,d0
-	lea	_DAT_752ec(a4),a0
+	lea	_ResourceGroupNames(a4),a0
 	add.l	a0,d0
 	move.l	d0,-(sp)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
@@ -145,9 +145,9 @@ _LAB_50e44:
 	move.b	_DAT_752bb(a4),0(a0,d2.w)
 	move.w	_ResourceGroupCount(a4),-(sp)
 	pea	_DAT_752bd(a4)
-	pea	_DAT_752bc(a4)
+	pea	_ResourceGroupOrder(a4)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.b	_DAT_752bb(a4),_DAT_752bc(a4)
+	move.b	_DAT_752bb(a4),_ResourceGroupOrder(a4)
 	addq.w	#1,_ResourceGroupCount(a4)
 	move.w	_ResourceGroupCount(a4),d0
 	subq.w	#1,d0
@@ -160,9 +160,9 @@ _LAB_50e44:
 	lea	_ResourceTable(a4),a1
 	move.l	0(a0,d0.l),0(a1,d1.l)
 	move.w	_ResourceGroupCount(a4),-(sp)
-	move.w	_DAT_752b0(a4),-(sp)
+	move.w	_PeakResourceGroups(a4),-(sp)
 	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
-	move.w	d0,_DAT_752b0(a4)
+	move.w	d0,_PeakResourceGroups(a4)
 	moveq	#0,d0
 	lea	22(sp),sp
 	bra.w	_LAB_50e10

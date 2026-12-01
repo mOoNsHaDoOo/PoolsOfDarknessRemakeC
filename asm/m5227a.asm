@@ -18,7 +18,7 @@
 	xref	_ALV_70948
 	xref	_ALV_70a1a
 	xref	_ALV_70a20
-	xref	_DAT_7558c
+	xref	_DecodeTableBuffer
 
 	section	text,code
 
@@ -96,7 +96,7 @@ _LAB_5233a:
 	lea	10(sp),sp
 	bra.w	_LAB_523c0
 _LAB_5234c:
-	move.l	_DAT_7558c(a4),-(sp)
+	move.l	_DecodeTableBuffer(a4),-(sp)
 	move.w	d2,-(sp)
 	move.l	a3,-(sp)
 	move.l	a2,-(sp)

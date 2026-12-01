@@ -30,9 +30,9 @@
 	xref	_PartyFacing
 	xref	_DAT_76961
 	xref	_EnemyStrength
-	xref	_DAT_76963
+	xref	_LastMoveDirection
 	xref	_DAT_76964
-	xref	_DAT_76965
+	xref	_HasAmmunition
 
 	section	text,code
 
@@ -267,7 +267,7 @@ _LAB_16dd0:
 	divs.w	#8,d0
 	swap	d0
 	moveq	#0,d1
-	move.b	_DAT_76963(a4),d1
+	move.b	_LastMoveDirection(a4),d1
 	cmp.w	d1,d0
 	bne.w	_LAB_16e56
 _LAB_16dee:
@@ -308,14 +308,14 @@ _LAB_16e32:
 _LAB_16e56:
 	cmpi.b	#6,d3
 	bcc.w	_LAB_16e62
-	move.b	d5,_DAT_76963(a4)
+	move.b	d5,_LastMoveDirection(a4)
 	bra.w	_LAB_16e64
 _LAB_16e62:
 	moveq	#1,d2
 _LAB_16e64:
 	tst.b	d2
 	bne.w	_LAB_16f0c
-	tst.b	_DAT_76965(a4)
+	tst.b	_HasAmmunition(a4)
 	bne.w	_LAB_16e84
 	clr.w	-(sp)
 	move.l	a2,-(sp)

@@ -5,16 +5,16 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_757c2;
-extern volatile LONG DAT_77b7c;
-extern volatile UBYTE DAT_77b80;
-extern volatile UBYTE DAT_77ce0;
 extern __far BYTE LAB_45716[];
 extern __far BYTE LAB_45719[];
 extern __far BYTE LAB_4571b[];
 extern __far BYTE LAB_45720[];
+extern volatile UBYTE SpellListCounts;
+extern volatile UBYTE SpellMenuIds;
+extern volatile LONG SpellMenuList;
 extern volatile UBYTE SpellNames;
 extern volatile SpellInfo SpellTable[128];
+extern UBYTE * volatile TextListPool;
 
 /*
  * InsertSpellEntry   [$45490, original module m45490]
@@ -32,23 +32,23 @@ void InsertSpellEntry(WORD p1)
   UBYTE uVar6;
 
   
-  (*(LONG *)((UBYTE *)frame_ + 4)) = DAT_77b7c;
+  (*(LONG *)((UBYTE *)frame_ + 4)) = SpellMenuList;
   bVar3 = false;
-  if (DAT_77b7c == 0) {
-    ClearMem((LONG)&DAT_77ce0,0x97);
-    PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),0x2e,DAT_757c2);
+  if (SpellMenuList == 0) {
+    ClearMem((LONG)&SpellListCounts,0x97);
+    PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 4)),0x2e,TextListPool);
     *(ULONG *)((*(LONG *)((UBYTE *)frame_ + 4)) + 0x2a) = 0;
-    DAT_77b7c = (*(LONG *)((UBYTE *)frame_ + 4));
+    SpellMenuList = (*(LONG *)((UBYTE *)frame_ + 4));
     uVar5 = 0;
-    DAT_77ce0 = 1;
+    SpellListCounts = 1;
   }
   else {
     uVar5 = 0;
     while (((*(LONG *)((UBYTE *)frame_ + 4)) != 0 && (!bVar3))) {
       if (*(BYTE *)((*(LONG *)((UBYTE *)frame_ + 4)) + 0x29) == '\0') {
         if ((SpellTable[(WORD)(p1 & 0x7f)].spell_level <
-             SpellTable[(UBYTE)(&DAT_77b80)[(WORD)uVar5]].spell_level) ||
-           ((UWORD)(UBYTE)(&DAT_77b80)[(WORD)uVar5] == (p1 & 0x7fU))) {
+             SpellTable[(UBYTE)(&SpellMenuIds)[(WORD)uVar5]].spell_level) ||
+           ((UWORD)(UBYTE)(&SpellMenuIds)[(WORD)uVar5] == (p1 & 0x7fU))) {
           bVar3 = true;
         }
         else {
@@ -61,29 +61,29 @@ void InsertSpellEntry(WORD p1)
         uVar5++;
       }
     }
-    if ((UWORD)(UBYTE)(&DAT_77b80)[(WORD)uVar5] == (p1 & 0x7fU)) {
-      (&DAT_77ce0)[(WORD)uVar5] = (&DAT_77ce0)[(WORD)uVar5] + 1;
+    if ((UWORD)(UBYTE)(&SpellMenuIds)[(WORD)uVar5] == (p1 & 0x7fU)) {
+      (&SpellListCounts)[(WORD)uVar5] = (&SpellListCounts)[(WORD)uVar5] + 1;
     }
     else {
-      lVar4 = DAT_77b7c;
-      if (DAT_77b7c == (*(LONG *)((UBYTE *)frame_ + 4))) {
-        PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),0x2e,DAT_757c2);
+      lVar4 = SpellMenuList;
+      if (SpellMenuList == (*(LONG *)((UBYTE *)frame_ + 4))) {
+        PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),0x2e,TextListPool);
         *(LONG *)((*(LONG *)((UBYTE *)frame_ + 0)) + 0x2a) = (*(LONG *)((UBYTE *)frame_ + 4));
-        DAT_77b7c = (*(LONG *)((UBYTE *)frame_ + 0));
+        SpellMenuList = (*(LONG *)((UBYTE *)frame_ + 0));
         (*(LONG *)((UBYTE *)frame_ + 4)) = (*(LONG *)((UBYTE *)frame_ + 0));
       }
       else {
         for (; *(LONG *)(lVar4 + 0x2a) != (*(LONG *)((UBYTE *)frame_ + 4)); lVar4 = *(LONG *)(lVar4 + 0x2a)) {
         }
-        PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),0x2e,DAT_757c2);
+        PoolAlloc((UBYTE *)&(*(LONG *)((UBYTE *)frame_ + 0)),0x2e,TextListPool);
         *(ULONG *)((*(LONG *)((UBYTE *)frame_ + 0)) + 0x2a) = *(ULONG *)(lVar4 + 0x2a);
         *(LONG *)(lVar4 + 0x2a) = (*(LONG *)((UBYTE *)frame_ + 0));
         (*(LONG *)((UBYTE *)frame_ + 4)) = (*(LONG *)((UBYTE *)frame_ + 0));
       }
       uVar6 = 1;
       for (uVar2 = uVar5; uVar2 < 0x8d; uVar2++) {
-        uVar1 = (&DAT_77ce0)[uVar2];
-        (&DAT_77ce0)[uVar2] = uVar6;
+        uVar1 = (&SpellListCounts)[uVar2];
+        (&SpellListCounts)[uVar2] = uVar6;
         uVar6 = uVar1;
       }
     }
@@ -99,18 +99,18 @@ void InsertSpellEntry(WORD p1)
                           0x10),(WORD)*(ULONG *)(&SpellNames + (LONG)(WORD)(p1 & 0x7f) * 4));
   strcpy((*(LONG *)((UBYTE *)frame_ + 4)),lVar4);
   *(UBYTE *)((*(LONG *)((UBYTE *)frame_ + 4)) + 0x29) = 0;
-  if (1 < (UBYTE)(&DAT_77ce0)[(WORD)uVar5]) {
-    lVar4 = ByteToText((UWORD)(UBYTE)(&DAT_77ce0)[(WORD)uVar5]);
+  if (1 < (UBYTE)(&SpellListCounts)[(WORD)uVar5]) {
+    lVar4 = ByteToText((UWORD)(UBYTE)(&SpellListCounts)[(WORD)uVar5]);
     lVar4 = FormatText((LONG)LAB_45720 /* "%s (%s)" */,(LONG)(*(LONG *)((UBYTE *)frame_ + 4)),
                        (LONG)lVar4);
     strcpy((*(LONG *)((UBYTE *)frame_ + 4)),lVar4);
   }
-  if ((UWORD)(UBYTE)(&DAT_77b80)[(WORD)uVar5] != (p1 & 0x7fU)) {
-    uVar6 = (&DAT_77b80)[(WORD)uVar5];
-    (&DAT_77b80)[(WORD)uVar5] = (UBYTE)p1 & 0x7f;
+  if ((UWORD)(UBYTE)(&SpellMenuIds)[(WORD)uVar5] != (p1 & 0x7fU)) {
+    uVar6 = (&SpellMenuIds)[(WORD)uVar5];
+    (&SpellMenuIds)[(WORD)uVar5] = (UBYTE)p1 & 0x7f;
     while (uVar5 = uVar5 + 1, uVar5 < 0x87) {
-      uVar1 = (&DAT_77b80)[uVar5];
-      (&DAT_77b80)[uVar5] = uVar6;
+      uVar1 = (&SpellMenuIds)[uVar5];
+      (&SpellMenuIds)[uVar5] = uVar6;
       uVar6 = uVar1;
     }
   }

@@ -30,9 +30,9 @@
 	xref	_ALV_70b6a
 	xref	_ALV_70ba0
 	xref	_ALV_70ba6
-	xref	_DAT_71e91
-	xref	_DAT_71e9f
-	xref	_DAT_74e20
+	xref	_MaxHitDiceLevels
+	xref	_ClassHitDice
+	xref	_CurrentListBox
 
 	section	text,code
 
@@ -115,7 +115,7 @@ _LAB_34136:
 _LAB_34138:
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	cmp.b	0(a0,d0.w),d3
 	bcc.w	_LAB_34186
 	tst.b	d5
@@ -134,7 +134,7 @@ _LAB_34160:
 	beq.w	_LAB_34182
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e9f(a4),a0
+	lea	_ClassHitDice(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.b	-3(a5),d0
@@ -156,7 +156,7 @@ _LAB_34186:
 	move.b	138(a2),d0
 	move.b	d2,d1
 	ext.w	d1
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
@@ -171,7 +171,7 @@ _LAB_34186:
 _LAB_341bc:
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	moveq	#0,d0
@@ -180,7 +180,7 @@ _LAB_341bc:
 	subq.w	#1,d1
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e9f(a4),a0
+	lea	_ClassHitDice(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
@@ -194,7 +194,7 @@ _LAB_341bc:
 	move.b	d3,d0
 	move.b	d2,d1
 	ext.w	d1
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
@@ -209,7 +209,7 @@ _LAB_34210:
 	move.b	d3,d0
 	move.b	d2,d1
 	ext.w	d1
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
@@ -219,7 +219,7 @@ _LAB_34210:
 	move.b	d1,d7
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e9f(a4),a0
+	lea	_ClassHitDice(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	move.b	-3(a5),d0
@@ -227,7 +227,7 @@ _LAB_34210:
 	add.w	d0,d1
 	move.b	d2,d0
 	ext.w	d0
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	move.w	d1,-(sp)
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
@@ -242,7 +242,7 @@ _LAB_3425a:
 	ext.w	d0
 	move.b	d2,d1
 	ext.w	d1
-	lea	_DAT_71e9f(a4),a0
+	lea	_ClassHitDice(a4),a0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	0(a0,d1.w),d0
@@ -778,7 +778,7 @@ _LAB_34a25:
 _ListBoxKeys:
 	movem.l	d2-d5/a2,-(sp)
 	move.w	26(sp),d4
-	movea.l	_DAT_74e20(a4),a2
+	movea.l	_CurrentListBox(a4),a2
 	move.w	4(a2),d3
 	subq.w	#1,d3
 _LAB_34b66:

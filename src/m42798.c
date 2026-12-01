@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UBYTE DAT_76c53;
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
 
@@ -26,7 +26,7 @@ void SpellConfusion(void)
   WORD p6;
   BYTE *p8;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   sVar1 = RollDice(2,8);
   if ((UBYTE)sVar1 < SpellTargetCount) {
     SpellTargetCount = (UBYTE)sVar1;
@@ -44,6 +44,6 @@ void SpellConfusion(void)
       ApplySpellEffect(p1,EF_CONFUSED,sVar1,p4,p5,p6,p7,p8);
     }
   }
-  DAT_76c53 = 0;
+  AreaSpell = 0;
   return;
 }

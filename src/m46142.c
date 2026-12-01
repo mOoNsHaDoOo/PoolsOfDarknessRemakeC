@@ -6,11 +6,11 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE CastingSpell;
+extern UBYTE * volatile CombatIconPic;
 extern volatile ULONG CombatTilesetPic;
 extern Player * volatile CurrentPlayer;
 extern volatile UWORD DAT_731a0;
 extern volatile UBYTE DAT_74ffc;
-extern UBYTE * volatile DAT_77942;
 extern volatile SpellInfo SpellTable[128];
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
@@ -203,12 +203,12 @@ void LoadCombatTileset(UBYTE *p1,WORD p2,WORD p3)
 void FreeCombatIcon(WORD p1)
 
 {
-  CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,p1 & 0xff);
+  CopyGlibEntry((UBYTE *)0x0,0,0,CombatIconPic,p1 & 0xff);
   if ((UBYTE)p1 < 0x25) {
-    CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x25);
+    CopyGlibEntry((UBYTE *)0x0,0,0,CombatIconPic,(p1 & 0xffU) + 0x25);
     if ((&DAT_74ffc)[(WORD)(p1 & 0xff)] != '\0') {
-      CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x4a);
-      CopyGlibEntry((UBYTE *)0x0,0,0,DAT_77942,(p1 & 0xffU) + 0x6f);
+      CopyGlibEntry((UBYTE *)0x0,0,0,CombatIconPic,(p1 & 0xffU) + 0x4a);
+      CopyGlibEntry((UBYTE *)0x0,0,0,CombatIconPic,(p1 & 0xffU) + 0x6f);
     }
   }
   return;

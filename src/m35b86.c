@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile DAT_74e24;
-extern volatile LONG DAT_74e2c;
+extern volatile LONG ImportPath;
 
 /*
  * LoadPcCharacter   [$35b86, original module m35b86]
@@ -33,7 +33,7 @@ void LoadImportCharacter(LONG p1,Player *p2)
   UBYTE auStack_53 [143];   /* Ghidra: 79 */
   
   DAT_74e24 = p2;
-  strcpy((LONG)auStack_53,DAT_74e2c);
+  strcpy((LONG)auStack_53,ImportPath);
   AppendPathPart(auStack_53,p1);
   LoadFromDisk(0,auStack_53,0,ReadImportCharacter);
   return;

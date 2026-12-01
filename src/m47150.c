@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE DAT_71c1c;
 extern volatile UBYTE DAT_71c24;
-extern volatile UBYTE DAT_731b2;
 extern volatile UBYTE DAT_75023;
-extern volatile UBYTE DAT_77a5c;
 extern volatile UBYTE DAT_77a73;
+extern volatile UBYTE MapIconSetIds;
+extern volatile UBYTE MapIconSets;
 
 /*
  * DrawMapIcon   [$47150, original module m47150]
@@ -28,24 +28,24 @@ void DrawMapIcon(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
       uVar2 = (ULONG)(UBYTE)((UBYTE)uVar2 + 1)) {
   }
   if ((p3 != 0) && ((UBYTE)uVar2 < 4)) {
-    if (*(LONG *)(&DAT_77a5c + uVar2 * 4) == 0) {
-      if (*(WORD *)(&DAT_731b2 + uVar2 * 2) < 0) {
+    if (*(LONG *)(&MapIconSets + uVar2 * 4) == 0) {
+      if (*(WORD *)(&MapIconSetIds + uVar2 * 2) < 0) {
         return;
       }
       DAT_77a73 = (&DAT_75023)[uVar2 * 2];
-      LoadMapIconSet(*(WORD *)(&DAT_731b2 + uVar2 * 2),(WORD)uVar2);
+      LoadMapIconSet(*(WORD *)(&MapIconSetIds + uVar2 * 2),(WORD)uVar2);
     }
     DAT_77a73 = uVar1;
     if ((BYTE)p4 == '\0') {
       DrawPictureFrameAtCell
                 ((WORD)(BYTE)p1,(WORD)(BYTE)p2,(p3 - *(WORD *)(&DAT_71c1c + uVar2 * 2)) + 1,
-                 *(UBYTE **)(&DAT_77a5c + uVar2 * 4));
+                 *(UBYTE **)(&MapIconSets + uVar2 * 4));
     }
     else {
       uVar3 = CONCAT22((p3 - *(WORD *)(&DAT_71c1c + uVar2 * 2)) + 1,p5) & 0xffff00ff;
       DrawFrameFrontAtCell
                 ((WORD)(BYTE)p1,(WORD)(BYTE)p2,(WORD)(uVar3 >> 0x10),(WORD)uVar3,
-                 *(UBYTE **)(&DAT_77a5c + uVar2 * 4));
+                 *(UBYTE **)(&MapIconSets + uVar2 * 4));
     }
   }
   return;
@@ -62,7 +62,7 @@ void FreeMapIconSets(void)
   
   iVar1 = 0;
   do {
-    FreePicture(&DAT_77a5c + (LONG)iVar1 * 4);
+    FreePicture(&MapIconSets + (LONG)iVar1 * 4);
     iVar1++;
   } while (iVar1 < 4);
   return;

@@ -20,7 +20,7 @@
 	xref	_KeepBestStrength
 	xref	_RecomputeStat
 	xref	_DamagePlayer
-	xref	_DAT_71e91
+	xref	_MaxHitDiceLevels
 
 	section	text,code
 
@@ -45,12 +45,12 @@ _AddConHitPointBonus:
 	movea.l	28(sp),a3
 	move.b	d3,d0
 	ext.w	d0
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	cmp.b	0(a0,d0.w),d2
 	bcs.w	_LAB_232dc
 	move.b	d3,d0
 	ext.w	d0
-	lea	_DAT_71e91(a4),a0
+	lea	_MaxHitDiceLevels(a4),a0
 	moveq	#0,d1
 	move.b	0(a0,d0.w),d1
 	subq.w	#1,d1

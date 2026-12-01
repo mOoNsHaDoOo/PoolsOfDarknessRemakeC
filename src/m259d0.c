@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile BYTE DAT_75e21;
-extern volatile UBYTE DAT_76c53;
+extern volatile UBYTE AreaSpell;
+extern volatile BYTE CombatRound;
 extern volatile UWORD DamageType;
 extern volatile BYTE HitRollValue;
 extern Player * volatile PartyList;
@@ -47,7 +47,7 @@ void EffectDisplacement(WORD p1,WORD p2,UBYTE *p3,WORD p4)
 
 {
   if ((BYTE)p4 == '\0') {
-    if ((DAT_75e21 == '\0') && (HitRollValue == '\0')) {
+    if ((CombatRound == '\0') && (HitRollValue == '\0')) {
       p3[4] = p3[4] & 0xf;
     }
     else if ((p3[4] & 0x10) == 0) {
@@ -141,7 +141,7 @@ void EffectTerrifyAura(UBYTE *p1)
   Player *p1_00;
   ULONG local_8;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   local_8 = 0;
   for (p1_00 = PartyList; p1_00 != (Player *)0x0; p1_00 = p1_00->next) {
     if ((p1_00->combat_side != p1[0x5f]) && (p1_00->status == 0)) {
@@ -154,6 +154,6 @@ void EffectTerrifyAura(UBYTE *p1)
       }
     }
   }
-  DAT_76c53 = 0;
+  AreaSpell = 0;
   return;
 }

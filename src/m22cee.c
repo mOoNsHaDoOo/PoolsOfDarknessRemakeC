@@ -7,14 +7,14 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE DAT_70e5b;
 extern volatile UBYTE DAT_762a1;
-extern volatile UWORD DAT_775a2;
 extern volatile BYTE DAT_77900;
-extern volatile UBYTE DAT_77901;
-extern volatile BYTE DAT_77903;
 extern volatile UBYTE DamageDiceCount;
+extern volatile UWORD EffectPool;
 extern volatile GameVars * GameVars;
 extern volatile BYTE HitRollValue;
 extern volatile UBYTE SaveRollValue;
+extern volatile UBYTE SaveSucceeded;
+extern volatile BYTE SavingThrowType;
 
 /*
  * EclAttackHits   [$22cee, original module m22cee]
@@ -126,7 +126,7 @@ BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
   UBYTE auStack_8 [68];   /* Ghidra: 4 */
   
   cVar1 = (BYTE)p2;
-  DAT_77901 = 1;
+  SaveSucceeded = 1;
   sVar2 = RollDice(1,0x14);
   SaveRollValue = (UBYTE)sVar2;
   cVar3 = FindEffect(p1,0x76,auStack_8);
@@ -134,18 +134,18 @@ BYTE SavingThrow(Player *p1,WORD p2,WORD p3)
     SaveRollValue = 1;
   }
   if (SaveRollValue == 1) {
-    DAT_77901 = false;
+    SaveSucceeded = false;
   }
   else if (SaveRollValue == 0x14) {
-    DAT_77901 = true;
+    SaveSucceeded = true;
   }
   else {
     SaveRollValue = (BYTE)p3 + p1->save_bonus + SaveRollValue;
-    DAT_77903 = cVar1;
+    SavingThrowType = cVar1;
     TriggerEvent(0xc,(UBYTE *)&p1);
-    DAT_77901 = p1->saving_throw[(WORD)cVar1] <= SaveRollValue;
+    SaveSucceeded = p1->saving_throw[(WORD)cVar1] <= SaveRollValue;
   }
-  return DAT_77901;
+  return SaveSucceeded;
 }
 
 /*
@@ -172,7 +172,7 @@ void AddEffect(Player *p1,WORD p2,WORD p3,WORD p4,WORD p5)
   Effect *pEVar1;
   Effect *local_8;
   
-  PoolAlloc((UBYTE *)&local_8,10,(UBYTE *)&DAT_775a2);
+  PoolAlloc((UBYTE *)&local_8,10,(UBYTE *)&EffectPool);
   if (p1->effects == (Effect *)0x0) {
     p1->effects = local_8;
   }

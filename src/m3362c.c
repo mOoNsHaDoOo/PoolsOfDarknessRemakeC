@@ -9,8 +9,6 @@ extern Player * volatile CurrentPlayer;
 extern void * volatile DAT_73252;
 extern UBYTE * volatile DAT_732d2;
 extern volatile LONG DAT_734e6;
-extern UBYTE * volatile DAT_757c2;
-extern volatile BYTE DAT_757c6;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_33946[];
 extern __far BYTE LAB_33947[];
@@ -19,6 +17,8 @@ extern __far BYTE LAB_33952[];
 extern __far BYTE LAB_3396e[];
 extern __far BYTE LAB_3398c[];
 extern __far BYTE LAB_339aa[];
+extern volatile BYTE SpecialChoiceFlag;
+extern UBYTE * volatile TextListPool;
 
 /*
  * ChooseCoinType   [$3362c, original module m3362c]
@@ -49,12 +49,12 @@ void ChooseCoinType(WORD p1)
       if (*(WORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40) != 0) {
         (*(WORD *)((UBYTE *)frame_ + 96)) = (*(WORD *)((UBYTE *)frame_ + 96)) + 1;
         if ((*(Player * *)((UBYTE *)frame_ + 90)) == (Player *)0x0) {
-          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 90)),0x2e,DAT_757c2);
+          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 90)),0x2e,TextListPool);
           *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 90))->readied + 0x1e) = 0;
         }
         else {
           (*(Player * *)((UBYTE *)frame_ + 86)) = (*(Player * *)((UBYTE *)frame_ + 90));
-          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 90)),0x2e,DAT_757c2);
+          PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 90)),0x2e,TextListPool);
           *(Player **)((LONG)(*(Player * *)((UBYTE *)frame_ + 90))->readied + 0x1e) = (*(Player * *)((UBYTE *)frame_ + 86));
         }
         lVar2 = WordToText(*(WORD *)((LONG)CurrentPlayer->readied + (LONG)(WORD)cVar5 * 2 + 0x40));
@@ -94,7 +94,7 @@ void ChooseCoinType(WORD p1)
                      ,(UWORD)(*(UBYTE *)((UBYTE *)frame_ + 1)),(UBYTE *)(*(Player * *)((UBYTE *)frame_ + 90)),1,1,&(*(UBYTE *)((UBYTE *)frame_ + 81)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 94)),
                      (UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 86)));
     if ((((*(Player * *)((UBYTE *)frame_ + 86)) == (Player *)0x0) || (cVar5 == 1)) ||
-       ((DAT_757c6 != '\0' && (cVar5 == 0x1b)))) {
+       ((SpecialChoiceFlag != '\0' && (cVar5 == 0x1b)))) {
       bVar1 = true;
     }
     else {

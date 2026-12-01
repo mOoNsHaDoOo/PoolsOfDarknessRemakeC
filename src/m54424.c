@@ -5,25 +5,25 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile WORD BlitAData;
+extern volatile WORD BlitAMod;
+extern volatile LONG BlitAPtr;
+extern volatile WORD BlitBMod;
+extern volatile LONG BlitBPtr;
+extern volatile WORD BlitCMod;
+extern volatile LONG BlitCPtr;
+extern volatile UWORD BlitCon0;
+extern volatile UWORD BlitCon1;
+extern volatile WORD BlitDMod;
+extern volatile LONG BlitDPtr;
+extern volatile UWORD BlitFirstMask;
+extern volatile UWORD BlitLastMask;
+extern volatile WORD BlitSize;
 extern volatile LONG DAT_755e8;
-extern volatile LONG DAT_755ec;
-extern UBYTE * volatile DAT_755f0;
 extern volatile BYTE DAT_77f3c;
-extern volatile LONG DAT_77f42;
-extern volatile UWORD DAT_77f5a;
-extern volatile UWORD DAT_77f5c;
-extern volatile UWORD DAT_77f5e;
-extern volatile UWORD DAT_77f60;
-extern volatile LONG DAT_77f62;
-extern volatile LONG DAT_77f66;
-extern volatile LONG DAT_77f6a;
-extern volatile LONG DAT_77f6e;
-extern volatile WORD DAT_77f72;
-extern volatile WORD DAT_77f74;
-extern volatile WORD DAT_77f76;
-extern volatile WORD DAT_77f78;
-extern volatile WORD DAT_77f7e;
-extern volatile WORD DAT_77f80;
+extern volatile LONG DrawAddress;
+extern volatile LONG TimerBaseSeconds;
+extern UBYTE * volatile TimerRequest;
 
 /*
  * CloseTimer   [$54462, original module m54424]
@@ -33,9 +33,9 @@ void CloseTimer(void)
 
 {
   StopMusicTask();
-  CloseDevice(DAT_755f0);
-  DeletePort(*(UBYTE **)(DAT_755f0 + 0xe));
-  FreeMem(DAT_755f0,0x28);
+  CloseDevice(TimerRequest);
+  DeletePort(*(UBYTE **)(TimerRequest + 0xe));
+  FreeMem(TimerRequest,0x28);
   return;
 }
 
@@ -56,7 +56,7 @@ WORD FUN_544d4(void)
 LONG TimerSeed(void)
 
 {
-  return DAT_755e8 + DAT_755ec * 0x400;
+  return DAT_755e8 + TimerBaseSeconds * 0x400;
 }
 
 /*
@@ -68,21 +68,21 @@ void BlitCopy(LONG p1,WORD p2,WORD p3,WORD p4)
 {
   WORD iVar1;
   
-  DAT_77f5a = 0x9f0;
-  DAT_77f5c = 0;
-  DAT_77f60 = 0xffff;
-  DAT_77f5e = 0xffff;
-  DAT_77f6a = p1;
-  DAT_77f6e = DrawPosAddr();
-  DAT_77f76 = p4;
+  BlitCon0 = 0x9f0;
+  BlitCon1 = 0;
+  BlitLastMask = 0xffff;
+  BlitFirstMask = 0xffff;
+  BlitAPtr = p1;
+  BlitDPtr = DrawPosAddr();
+  BlitAMod = p4;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
   }
   else {
     iVar1 = 0x28;
   }
-  DAT_77f78 = iVar1 - p3;
-  DAT_77f80 = (p3 >> 1) + p2 * 0x40;
+  BlitDMod = iVar1 - p3;
+  BlitSize = (p3 >> 1) + p2 * 0x40;
   BlitStart(0);
   return;
 }
@@ -96,25 +96,25 @@ void BlitMasked(LONG p1,LONG p2,WORD p3,WORD p4,WORD p5)
 {
   WORD iVar1;
   
-  DAT_77f5a = 0xfca;
-  DAT_77f5c = 0;
-  DAT_77f60 = 0xffff;
-  DAT_77f5e = 0xffff;
-  DAT_77f6a = p2;
-  DAT_77f66 = p1;
-  DAT_77f62 = DrawPosAddr();
-  DAT_77f74 = p5;
-  DAT_77f76 = p5;
+  BlitCon0 = 0xfca;
+  BlitCon1 = 0;
+  BlitLastMask = 0xffff;
+  BlitFirstMask = 0xffff;
+  BlitAPtr = p2;
+  BlitBPtr = p1;
+  BlitCPtr = DrawPosAddr();
+  BlitBMod = p5;
+  BlitAMod = p5;
   if (DAT_77f3c == '\0') {
     iVar1 = 0x50;
   }
   else {
     iVar1 = 0x28;
   }
-  DAT_77f72 = iVar1 - p4;
-  DAT_77f80 = (p4 >> 1) + p3 * 0x40;
-  DAT_77f6e = DAT_77f62;
-  DAT_77f78 = DAT_77f72;
+  BlitCMod = iVar1 - p4;
+  BlitSize = (p4 >> 1) + p3 * 0x40;
+  BlitDPtr = BlitCPtr;
+  BlitDMod = BlitCMod;
   BlitStart(0);
   return;
 }
@@ -142,23 +142,23 @@ void FillPlaneWords(WORD p1,WORD p2,WORD p3)
     else {
       iVar2 = 0x14;
     }
-    DAT_77f42 = iVar2 + DAT_77f42;
+    DrawAddress = iVar2 + DrawAddress;
   }
   else {
-    DAT_77f5a = 0x1f0;
-    DAT_77f5c = 0;
-    DAT_77f60 = 0xffff;
-    DAT_77f5e = 0xffff;
-    DAT_77f6e = DrawPosAddr();
+    BlitCon0 = 0x1f0;
+    BlitCon1 = 0;
+    BlitLastMask = 0xffff;
+    BlitFirstMask = 0xffff;
+    BlitDPtr = DrawPosAddr();
     if (DAT_77f3c == '\0') {
       iVar2 = 0x50;
     }
     else {
       iVar2 = 0x28;
     }
-    DAT_77f78 = iVar2 - p2;
-    DAT_77f7e = p3;
-    DAT_77f80 = (p2 >> 1) + p1 * 0x40;
+    BlitDMod = iVar2 - p2;
+    BlitAData = p3;
+    BlitSize = (p2 >> 1) + p1 * 0x40;
     BlitStart(0);
   }
   return;

@@ -16,33 +16,33 @@
 	xdef	_DAT_70e7e
 	xdef	_DAT_70e80
 	xdef	_DAT_70f34
-	xdef	_DAT_71040
-	xdef	_DAT_71042
-	xdef	_DAT_71044
-	xdef	_DAT_71046
-	xdef	_DAT_71047
-	xdef	_DAT_71048
-	xdef	_DAT_71049
-	xdef	_DAT_7104a
-	xdef	_DAT_7104b
-	xdef	_DAT_7104c
-	xdef	_DAT_7104d
-	xdef	_DAT_7104e
-	xdef	_DAT_7104f
+	xdef	_RaceAbilityLimits
+	xdef	_RaceStrMax
+	xdef	_RaceExcStrMax
+	xdef	_RaceIntMin
+	xdef	_RaceIntMax
+	xdef	_RaceWisMin
+	xdef	_RaceWisMax
+	xdef	_RaceDexMin
+	xdef	_RaceDexMax
+	xdef	_RaceConMin
+	xdef	_RaceConMax
+	xdef	_RaceChaMin
+	xdef	_RaceChaMax
 	xdef	_DAT_710a0
-	xdef	_DAT_710a1
-	xdef	_DAT_710f4
-	xdef	_DAT_7119e
-	xdef	_DAT_711a0
-	xdef	_DAT_711a2
-	xdef	_DAT_711a4
-	xdef	_DAT_711d8
+	xdef	_RaceAllowedClasses
+	xdef	_StartingAgeBase
+	xdef	_RaceAgeLimit1
+	xdef	_RaceAgeLimit2
+	xdef	_RaceAgeLimit3
+	xdef	_RaceAgeLimit4
+	xdef	_ClassMinAbilities
 	xdef	_DAT_711d9
 	xdef	_DAT_711da
 	xdef	_DAT_711db
 	xdef	_DAT_711dc
 	xdef	_DAT_711dd
-	xdef	_DAT_7123e
+	xdef	_ClassAlignmentTable
 	xdef	_DAT_7123f
 	xdef	_DAT_7130a
 	xdef	_DAT_71324
@@ -77,20 +77,20 @@
 	xdef	_DAT_71da6
 	xdef	_DAT_71db6
 	xdef	_DAT_71dc7
-	xdef	_DAT_71dd2
+	xdef	_TimeUnitSizes
 	xdef	_DAT_71dda
 	xdef	_DAT_71dde
-	xdef	_DAT_71de0
-	xdef	_DAT_71e7a
-	xdef	_DAT_71e81
-	xdef	_DAT_71e91
+	xdef	_ClassThac0Table
+	xdef	_ClassWeaponMasks
+	xdef	_ClassMasks
+	xdef	_MaxHitDiceLevels
 	xdef	_DAT_71e98
-	xdef	_DAT_71e9f
+	xdef	_ClassHitDice
 	xdef	_DAT_71ea6
 	xdef	_DAT_71eac
-	xdef	_DAT_71f3c
+	xdef	_RaceThiefAdjust
 	xdef	_DAT_71f6c
-	xdef	_DAT_71fa3
+	xdef	_AreaStyleBigPics
 	xdef	_EffectNames
 	xdef	_DAT_71fac
 	xdef	_DAT_71fb0
@@ -208,31 +208,31 @@ _DAT_70f34:
 	dc.b	'8<BH',0
 	dc.b	$00,$00,$00,$00,$00,$6c,$6d,$6e,$00,$00,$00,$00,$00,$00,$00,$72
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_71040:
+_RaceAbilityLimits:
 	dc.b	$03,$03
-_DAT_71042:
+_RaceStrMax:
 	dc.b	$12,$10
-_DAT_71044:
+_RaceExcStrMax:
 	dc.b	$4b,$00
-_DAT_71046:
+_RaceIntMin:
 	dc.b	$08
-_DAT_71047:
+_RaceIntMax:
 	dc.b	$12
-_DAT_71048:
+_RaceWisMin:
 	dc.b	$03
-_DAT_71049:
+_RaceWisMax:
 	dc.b	$12
-_DAT_7104a:
+_RaceDexMin:
 	dc.b	$07
-_DAT_7104b:
+_RaceDexMax:
 	dc.b	$13
-_DAT_7104c:
+_RaceConMin:
 	dc.b	$06
-_DAT_7104d:
+_RaceConMax:
 	dc.b	$12
-_DAT_7104e:
+_RaceChaMin:
 	dc.b	$08
-_DAT_7104f:
+_RaceChaMax:
 	dc.b	$12,$03,$03,$12,$11,$5a,$00,$04,$12,$03,$12,$06,$12,$06,$12,$03
 	dc.b	$12,$08,$08,$12,$11,$63,$00,$03,$12,$03,$12,$03,$11,$0c,$13,$03
 	dc.b	$10,$06,$06,$12,$0f,$32,$00,$07,$12,$03,$12,$03,$12,$08,$12,$03
@@ -241,14 +241,14 @@ _DAT_7104f:
 	dc.b	$12
 _DAT_710a0:
 	dc.b	$07
-_DAT_710a1:
+_RaceAllowedClasses:
 	dc.b	$02,$05,$06,$0d,$0e,$0f,$10,$00,$00,$00,$00,$00,$00,$0d,$00,$02
 	dc.b	$05,$06,$04,$08,$0a,$09,$0b,$0d,$0e,$0f,$10,$03,$02,$06,$0e,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$03,$02,$06,$0e,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$03,$02,$06,$0e,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$06,$00,$02,$05,$06,$03,$04,$00,$00,$00,$00
 	dc.b	$00,$00,$00
-_DAT_710f4:
+_StartingAgeBase:
 	dc.b	$02,$8a,$0a,$0a,$00,$00,$00,$00,$00,$82,$05,$06,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$96,$05,$06,$00,$64,$05,$06,$00,$28,$02,$04
 	dc.b	$00,$00,$00,$00,$00,$16,$03,$04,$00,$16,$00,$00,$00,$16,$00,$00
@@ -262,18 +262,18 @@ _DAT_710f4:
 	dc.b	$00,$18,$02,$04,$00,$12,$01,$04
 _DAT_7119c:
 	dc.b	$00,$af
-_DAT_7119e:
+_RaceAgeLimit1:
 	dc.b	$02,$26
-_DAT_711a0:
+_RaceAgeLimit2:
 	dc.b	$03,$6b
-_DAT_711a2:
+_RaceAgeLimit3:
 	dc.b	$04,$b0
-_DAT_711a4:
+_RaceAgeLimit4:
 	dc.b	$06,$40,$00,$28,$00,$64,$00,$af,$00,$fa,$01,$45,$00,$32,$00,$96
 	dc.b	$00,$fa,$01,$5e,$01,$c2,$00,$5a,$01,$2c,$01,$c2,$02,$58,$02,$ee
 	dc.b	$00,$21,$00,$44,$00,$65,$00,$90,$00,$c7,$00,$14,$00,$28,$00,$3c
 	dc.b	$00,$5a,$00,$78
-_DAT_711d8:
+_ClassMinAbilities:
 	dc.b	$06
 _DAT_711d9:
 	dc.b	$06
@@ -291,7 +291,7 @@ _DAT_711dd:
 	dc.b	$00,$00,$06,$00,$00,$09,$09,$00,$06,$09,$09,$00,$00,$00,$06,$09
 	dc.b	$00,$00,$09,$00,$06,$09,$09,$00,$09,$00,$06,$00,$09,$00,$09,$00
 	dc.b	$06
-_DAT_7123e:
+_ClassAlignmentTable:
 	dc.b	$09
 _DAT_7123f:
 	dc.b	$00,$01,$02,$03,$04,$05,$06,$07,$08,$00,$00,$05,$01,$03,$04,$05
@@ -538,28 +538,28 @@ _DAT_71db6:
 	dc.b	$00
 _DAT_71dc7:
 	dc.b	$81,$08,$02,$03,$04,$05,$06,$07,$00,$01,$00
-_DAT_71dd2:
+_TimeUnitSizes:
 	dc.b	$00,$0a,$00,$0a,$00,$06,$00,$18
 _DAT_71dda:
 	dc.b	$00,$1e,$00,$0c
 _DAT_71dde:
 	dc.b	$00,$64
-_DAT_71de0:
+_ClassThac0Table:
 	dc.b	'((((***,,,...000222333((((()))),,,,....00002'
 	dc.b	$27
 	dc.b	'((**,,..0022446688888(((**,,..0022446688888(((**,,..0022446688888'
 	dc.b	$27
 	dc.b	'((((())))),,,,,/////1((((()))),,,,....00002'
-_DAT_71e7a:
+_ClassWeaponMasks:
 	dc.b	$02,$10,$08,$40,$40,$01,$04
-_DAT_71e81:
+_ClassMasks:
 	dc.b	$02,$02,$08,$10,$20,$01,$04,$10,$10,$10
 	dc.b	'   @@@'
-_DAT_71e91:
+_MaxHitDiceLevels:
 	dc.b	$0a,$0a,$0a,$0a,$0b,$0c,$0b
 _DAT_71e98:
 	dc.b	$01,$02,$01,$01,$02,$01,$01
-_DAT_71e9f:
+_ClassHitDice:
 	dc.b	$08,$0a,$0a,$0a,$08,$04,$06
 _DAT_71ea6:
 	dc.b	$01,$02,$03,$04,$06,$07
@@ -583,7 +583,7 @@ _DAT_71eac:
 	dc.b	'c2ZHFVF#c7dMK^M#c<iRPcU(cAnWUc](cFs\Zcc2dK}a_cc2dP}cccc7dP'
 	dc.b	$82
 	dc.b	'cccc7dU'
-_DAT_71f3c:
+_RaceThiefAdjust:
 	dc.b	$05,$fb,$00,$05,$0a,$05,$00,$00,$0a,$00,$00,$00,$05,$00,$00,$00
 	dc.b	$00,$0a,$0f,$00,$00,$00,$f6,$fb,$00,$05,$0a,$05,$05,$0a,$f1,$00
 	dc.b	$05,$05,$05,$0a,$0f,$05,$f1,$fb,$fb,$05,$05,$00,$00,$05,$05,$f6
@@ -592,7 +592,7 @@ _DAT_71f6c:
 	dc.b	$00,$00,$fb,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$fb,$00,$00,$00,$05,$0a,$00,$05,$05,$0a,$0f,$05
 	dc.b	$0a,$0a,$0f,$14,$0a,$0c,$0c
-_DAT_71fa3:
+_AreaStyleBigPics:
 	dc.b	$f0,$f1,$f2,$f2,$f5
 _EffectNames:
 	dc.l	_LAB_2bb82

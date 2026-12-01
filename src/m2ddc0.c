@@ -6,33 +6,33 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern Player * volatile DAT_74e14;
-extern volatile BYTE DAT_74e18;
 extern volatile UBYTE DAT_768fc;
-extern volatile UBYTE DAT_76ad4;
 extern volatile UBYTE DAT_76eab;
 extern volatile UBYTE DAT_76eac;
 extern volatile UBYTE DAT_76eec;
 extern volatile UBYTE DAT_76eed;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_76f2e;
-extern volatile UBYTE DAT_76f96;
 extern volatile UBYTE DAT_76fbe;
 extern volatile UBYTE DAT_772b6;
 extern volatile UBYTE DAT_772b8;
-extern volatile LONG DAT_772bc;
-extern volatile UWORD DAT_7743e;
-extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77a08;
-extern volatile UBYTE DAT_77a1c;
-extern volatile UBYTE DAT_77a1d;
 extern volatile WORD EclPC;
+extern volatile BYTE EclPlayerChanged;
+extern volatile LONG EclReturnStack;
+extern volatile UWORD EclStackPool;
 extern volatile UBYTE EclStop;
+extern volatile UBYTE EclStringBuffer;
+extern volatile UBYTE EncounterPic;
+extern volatile UBYTE EncounterSprite;
 extern volatile GameVars * GameVars;
 extern volatile UBYTE LoadGameRequested;
 extern volatile UBYTE PartyFacing;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
+extern Player * volatile SavedCurrentPlayer;
+extern volatile UBYTE TextColumn;
+extern volatile UBYTE TextRow;
 
 /*
  * SetLoadGameRequested   [$2ddc0, original module m2ddc0]
@@ -54,21 +54,21 @@ void EclExit(void)
 {
   LONG lVar1;
   
-  if (DAT_74e18 != '\0') {
-    CurrentPlayer = DAT_74e14;
-    DAT_74e18 = '\0';
+  if (EclPlayerChanged != '\0') {
+    CurrentPlayer = SavedCurrentPlayer;
+    EclPlayerChanged = '\0';
   }
   SetMem(&DAT_772b8,2,0);
   DAT_772b6 = 0;
   EclStop = 1;
   EclPC++;
-  while (DAT_772bc != 0) {
-    lVar1 = *(LONG *)(DAT_772bc + 2);
-    PoolFree(DAT_772bc,6,(UBYTE *)&DAT_7743e);
-    DAT_772bc = lVar1;
+  while (EclReturnStack != 0) {
+    lVar1 = *(LONG *)(EclReturnStack + 2);
+    PoolFree(EclReturnStack,6,(UBYTE *)&EclStackPool);
+    EclReturnStack = lVar1;
   }
-  DAT_76ad4 = 0x11;
-  DAT_7759f = 1;
+  TextRow = 0x11;
+  TextColumn = 1;
   DAT_77a08 = 0;
   return;
 }
@@ -114,7 +114,7 @@ void EclCompare(void)
     SetCompareFlags(p1,p2);
   }
   else {
-    SetStringCompareFlags(&DAT_76f96,&DAT_76fbe);
+    SetStringCompareFlags(&EclStringBuffer,&DAT_76fbe);
   }
   return;
 }
@@ -159,7 +159,7 @@ void EclSave(void)
     EclWriteVar(p1,p2,(UWORD)DAT_76eac);
   }
   else {
-    EclWriteStringVar(p1,&DAT_76f96);
+    EclWriteStringVar(p1,&EclStringBuffer);
   }
   return;
 }
@@ -176,11 +176,11 @@ void EclSetupMonster(void)
   
   EclReadOperands(4);
   sVar1 = EclEvalOperand(1);
-  DAT_77a1d = (UBYTE)sVar1;
+  EncounterSprite = (UBYTE)sVar1;
   sVar1 = EclEvalOperand(2);
   GameVars->encounter_distance_start = (UBYTE)sVar1;
   sVar1 = EclEvalOperand(3);
-  DAT_77a1c = (UBYTE)sVar1;
+  EncounterPic = (UBYTE)sVar1;
   sVar1 = EclEvalOperand(4);
   DAT_768fc = (UBYTE)sVar1;
   bVar2 = FreeStepsInDirection((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
@@ -188,7 +188,7 @@ void EclSetupMonster(void)
   if (GameVars->encounter_distance_start < GameVars->encounter_distance) {
     GameVars->encounter_distance = GameVars->encounter_distance_start;
   }
-  LoadSprite((UWORD)DAT_77a1d,(UWORD)DAT_77a1c,(UWORD)GameVars->encounter_distance,&DAT_772b8)
+  LoadSprite((UWORD)EncounterSprite,(UWORD)EncounterPic,(UWORD)GameVars->encounter_distance,&DAT_772b8)
   ;
   return;
 }

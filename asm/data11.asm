@@ -10,17 +10,17 @@
 	xdef	_DAT_721e2
 	xdef	_DAT_721f8
 	xdef	_DAT_7234b
-	xdef	_DAT_7234e
+	xdef	_IconColourMap
 	xdef	_DAT_72356
 	xdef	_MenuMode
-	xdef	_DAT_72360
+	xdef	_MenuTimedOut
 	xdef	_DAT_72361
-	xdef	_DAT_72362
-	xdef	_DAT_72363
+	xdef	_PartyListReclick
+	xdef	_SpaceKeyPressed
 	xdef	_DAT_72364
 	xdef	_MenuBarDirty
 	xdef	_DAT_72366
-	xdef	_DAT_72368
+	xdef	_ModifyField
 	xdef	_DAT_7236a
 	xdef	_DAT_7236e
 	xdef	_DAT_7236f
@@ -286,19 +286,19 @@ _DAT_721f8:
 	dc.b	$00,$e9,$00
 _DAT_7234b:
 	dc.b	$ec,$53,$54
-_DAT_7234e:
+_IconColourMap:
 	dc.b	$00,$11,$05,$1f,$19,$0d,$13,$06
 _DAT_72356:
 	dc.b	$04,$12,$0b,$0a,$1c,$1b,$09,$0f
 _MenuMode:
 	dc.b	$00,$02
-_DAT_72360:
+_MenuTimedOut:
 	dc.b	$00
 _DAT_72361:
 	dc.b	$00
-_DAT_72362:
+_PartyListReclick:
 	dc.b	$00
-_DAT_72363:
+_SpaceKeyPressed:
 	dc.b	$00
 _DAT_72364:
 	dc.b	$00
@@ -306,7 +306,7 @@ _MenuBarDirty:
 	dc.b	$01
 _DAT_72366:
 	dc.b	$00,$00
-_DAT_72368:
+_ModifyField:
 	dc.b	$ff,$00
 _DAT_7236a:
 	dc.l	_LAB_3ec48

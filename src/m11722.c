@@ -5,22 +5,22 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE BitMasks;
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_721a8;
 extern volatile UBYTE DAT_721a9;
 extern volatile UBYTE DAT_721aa;
 extern volatile UBYTE DAT_721ab;
 extern volatile UBYTE DAT_721ac;
 extern volatile UBYTE DAT_721ae;
 extern UBYTE * volatile DAT_735a2;
-extern volatile UBYTE DAT_757b0;
-extern volatile BYTE DAT_757c6;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_117f2[];
+extern volatile UBYTE MenuSelection;
 extern Player * volatile PartyList;
 extern volatile WORD RestHours;
 extern volatile UWORD RestMinutes;
 extern volatile UWORD RestTensOfMinutes;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * AltMenu   [$11722, original module m11722]
@@ -33,44 +33,44 @@ void AltMenu(void)
   UBYTE bVar2;
   
   bVar2 = 0xff;
-  DAT_757b0 = 1;
+  MenuSelection = 1;
   while (bVar2 != 5) {
     MenuInitEntries(5);
     bVar2 = WaitContinue((LONG)LAB_117f2,DAT_735a2,1,1);
-    uVar1 = DAT_757b0;
-    if (DAT_757c6 == '\0') {
-      DAT_757b0 = uVar1;
+    uVar1 = MenuSelection;
+    if (SpecialChoiceFlag == '\0') {
+      MenuSelection = uVar1;
       if (bVar2 < 5) {
                     /* WARNING: Switch is manually overridden */
         switch((UWORD)bVar2 + (UWORD)bVar2) {
         case 0:
           PartyOrderMenu();
-          DAT_757b0 = uVar1;
+          MenuSelection = uVar1;
           break;
         case 2:
           if (1 < GameVars->party_count) {
             AskAreYouSure();
-            DAT_757b0 = uVar1;
+            MenuSelection = uVar1;
           }
           break;
         case 4:
           GameSpeedMenu();
-          DAT_757b0 = uVar1;
+          MenuSelection = uVar1;
           break;
         case 6:
           EditCombatIcon();
           RedrawScreen();
-          DAT_757b0 = uVar1;
+          MenuSelection = uVar1;
           break;
         case 8:
           DifficultyMenu();
-          DAT_757b0 = uVar1;
+          MenuSelection = uVar1;
         }
       }
     }
     else if (bVar2 == 0x1b) {
       bVar2 = 5;
-      DAT_757b0 = uVar1;
+      MenuSelection = uVar1;
     }
     else {
       PrintPartyRow(CurrentPlayer,0);
@@ -193,16 +193,16 @@ void CountHealingSpells(UBYTE *p1,LONG p2,LONG p3,LONG p4,UBYTE *p5,LONG p6,LONG
       if ((DAT_721aa & p1_00->known_spells[5]) != 0) {
         *(UWORD *)p5 = (UWORD)p1_00->spells_per_level[2] + *(WORD *)p5;
       }
-      if ((DAT_721a8 & p1_00->known_spells[0xb]) != 0) {
+      if ((BitMasks & p1_00->known_spells[0xb]) != 0) {
         *(UWORD *)p5 = (UWORD)p1_00->spells_per_level[0x14] + *(WORD *)p5;
       }
-      if ((DAT_721a8 & p1_00->known_spells[0xe]) != 0) {
+      if ((BitMasks & p1_00->known_spells[0xe]) != 0) {
         *(UWORD *)p4 = (UWORD)p1_00->spells_per_level[0x17] + *(WORD *)p4;
       }
       if ((DAT_721ac & p1_00->known_spells[4]) != 0) {
         *(UWORD *)p3 = (UWORD)p1_00->spells_per_level[2] + *(WORD *)p3;
       }
-      if ((DAT_721a8 & p1_00->known_spells[0xd]) != 0) {
+      if ((BitMasks & p1_00->known_spells[0xd]) != 0) {
         *(UWORD *)p2 = (UWORD)p1_00->spells_per_level[5] + *(WORD *)p2;
       }
     }

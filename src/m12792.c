@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile UWORD DAT_71dd2;
 extern volatile WORD DAT_71dda;
 extern volatile WORD DAT_71dde;
-extern volatile UWORD DAT_757ba;
 extern volatile WORD DAT_757bc;
 extern volatile UBYTE DAT_75b81;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_12bc2[];
 extern __far BYTE LAB_12bc6[];
 extern Player * volatile PartyList;
+extern volatile UWORD RestDays;
 extern volatile UBYTE RestTimeField;
+extern volatile UWORD TimeUnitSizes;
 
 /*
  * SetGameTime   [$12792, original module m12792]
@@ -49,7 +49,7 @@ void CarryTimeUnits(UBYTE *p1)
   Player *pPVar2;
   
   for (cVar1 = '\0'; cVar1 < 7; cVar1++) {
-    if ((UWORD)(UWORD)(&DAT_71dd2)[(WORD)cVar1] <= *(UWORD *)(p1 + (LONG)(WORD)cVar1 * 2)) {
+    if ((UWORD)(UWORD)(&TimeUnitSizes)[(WORD)cVar1] <= *(UWORD *)(p1 + (LONG)(WORD)cVar1 * 2)) {
       if (cVar1 == 6) {
         for (pPVar2 = PartyList; pPVar2 != (Player *)0x0; pPVar2 = pPVar2->next) {
           pPVar2->age++;
@@ -60,7 +60,7 @@ void CarryTimeUnits(UBYTE *p1)
       else {
         *(WORD *)(p1 + (LONG)(cVar1 + 1) * 2) = *(WORD *)(p1 + (LONG)(cVar1 + 1) * 2) + 1;
         *(WORD *)(p1 + (LONG)(WORD)cVar1 * 2) =
-             *(WORD *)(p1 + (LONG)(WORD)cVar1 * 2) - (&DAT_71dd2)[(WORD)cVar1];
+             *(WORD *)(p1 + (LONG)(WORD)cVar1 * 2) - (&TimeUnitSizes)[(WORD)cVar1];
       }
     }
   }
@@ -76,10 +76,10 @@ void NormalizeRestTime(void)
 {
   CarryTimeUnits(&RestTimeField);
   if (DAT_757bc != 0) {
-    DAT_757ba = DAT_71dda * DAT_757bc + DAT_757ba;
+    RestDays = DAT_71dda * DAT_757bc + RestDays;
     DAT_757bc = 0;
-    if (99 < DAT_757ba) {
-      DAT_757ba = 99;
+    if (99 < RestDays) {
+      RestDays = 99;
     }
   }
   return;

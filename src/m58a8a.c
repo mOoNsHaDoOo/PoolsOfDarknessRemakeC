@@ -5,10 +5,10 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_7385e;
-extern volatile WORD DAT_7572c;
-extern volatile WORD DAT_77d98;
+extern volatile WORD GadgetCount;
 extern Gadget * volatile GadgetTable;
+extern volatile WORD WaitPointerFrame;
+extern volatile WORD WaitPointerImage;
 
 /*
  * UpdateGadgetPointer   [$58c28, original module m58a8a]
@@ -27,20 +27,20 @@ WORD UpdateGadgetPointer(void)
   InputMousePos((LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)));
   iVar2 = 0;
   pGVar3 = GadgetTable;
-  while ((iVar2 < DAT_7572c &&
+  while ((iVar2 < GadgetCount &&
          (iVar1 = (*(CODE *)pGVar3->handler)
                             ((WORD)((ULONG)pGVar3 >> 0x10),(WORD)pGVar3,2,(*(UWORD *)((UBYTE *)frame_ + 2)),(*(UWORD *)((UBYTE *)frame_ + 0))), iVar1 == 0
          ))) {
     iVar2++;
     pGVar3++;
   }
-  if (iVar2 < DAT_7572c) {
+  if (iVar2 < GadgetCount) {
     if (pGVar3->pointer_image == 0) {
-      if (DAT_7385e < 0) {
+      if (WaitPointerImage < 0) {
         p2 = 1;
       }
       else {
-        p2 = DAT_77d98;
+        p2 = WaitPointerFrame;
       }
     }
     else {
@@ -48,11 +48,11 @@ WORD UpdateGadgetPointer(void)
     }
   }
   else {
-    if (DAT_7385e < 0) {
+    if (WaitPointerImage < 0) {
       p2 = 2;
     }
     else {
-      p2 = DAT_77d98 + 1;
+      p2 = WaitPointerFrame + 1;
     }
     iVar2 = -1;
   }
@@ -60,11 +60,11 @@ WORD UpdateGadgetPointer(void)
     SetPointerImage((UBYTE *)0x0);
   }
   else {
-    if (DAT_7385e < 0) {
+    if (WaitPointerImage < 0) {
       p1 = 0;
     }
     else {
-      p1 = DAT_7385e;
+      p1 = WaitPointerImage;
     }
     SetPointerFromImage(p1,p2);
   }

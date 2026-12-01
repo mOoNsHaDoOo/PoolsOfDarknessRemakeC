@@ -6,8 +6,8 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern Player * volatile DAT_74e14;
 extern volatile WORD EclPC;
+extern Player * volatile SavedCurrentPlayer;
 
 /*
  * EclDump   [$2fb4a, original module m2fa9a_1]
@@ -18,7 +18,7 @@ void EclDump(void)
 {
   EclPC++;
   RemoveCurrentMember(0,1);
-  DAT_74e14 = CurrentPlayer;
+  SavedCurrentPlayer = CurrentPlayer;
   ShowPartyList(CurrentPlayer);
   return;
 }

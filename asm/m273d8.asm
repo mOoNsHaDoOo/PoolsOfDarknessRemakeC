@@ -48,21 +48,21 @@
 	xref	_ALV_70bf4
 	xref	_DAT_7347a
 	xref	_DAT_734da
-	xref	_DAT_757a2
+	xref	_LoopCounter
 	xref	_CurrentPlayer
 	xref	_GameVars
 	xref	_GameMode
 	xref	_DemoMode
 	xref	_CheatCode
 	xref	_DAT_7791d
-	xref	_DAT_7791e
-	xref	_DAT_77922
+	xref	_MenuTimeout
+	xref	_MenuTimeoutKey
 	xref	_DAT_77923
 	xref	_DAT_77924
-	xref	_DAT_77929
-	xref	_DAT_7792a
+	xref	_GroundColour
+	xref	_HorizonColour
 	xref	_DAT_7792b
-	xref	_DAT_7792c
+	xref	_SkyColour
 
 	section	text,code
 
@@ -118,8 +118,8 @@ _LAB_2744e:
 	pea	_ShowDiskRequest
 	jsr	_ALV_708e8(a4)                     ; far call -> _SetDiskPromptHook
 	jsr	_ALV_702d0(a4)                     ; far call -> _ClearLoadedMonsters
-	move.l	#$1b58,_DAT_7791e(a4)
-	move.b	#1,_DAT_77922(a4)
+	move.l	#$1b58,_MenuTimeout(a4)
+	move.b	#1,_MenuTimeoutKey(a4)
 	move.w	#2,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	jsr	_ALV_70b88(a4)                     ; far call -> _ShowPointer
@@ -131,8 +131,8 @@ _LAB_2744e:
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
-	clr.l	_DAT_7791e(a4)
-	move.b	#1,_DAT_77922(a4)
+	clr.l	_MenuTimeout(a4)
+	move.b	#1,_MenuTimeoutKey(a4)
 	clr.b	_DAT_77923(a4)
 	cmpi.b	#1,d2
 	lea	32(sp),sp
@@ -177,19 +177,19 @@ _LAB_274f0:
 	bne.w	_LAB_2753e
 	jsr	_ALV_706d2(a4)                     ; far call -> _QuitGame
 _LAB_2753e:
-	move.b	#1,_DAT_757a2(a4)
+	move.b	#1,_LoopCounter(a4)
 	bra.w	_LAB_2755e
 _LAB_27546:
-	move.b	_DAT_757a2(a4),d0
+	move.b	_LoopCounter(a4),d0
 	ext.w	d0
 	lea	_DAT_77924(a4),a0
 	tst.b	0(a0,d0.w)
 	bne.w	_LAB_2755a
 	jsr	_ALV_706d2(a4)                     ; far call -> _QuitGame
 _LAB_2755a:
-	addq.b	#1,_DAT_757a2(a4)
+	addq.b	#1,_LoopCounter(a4)
 _LAB_2755e:
-	cmpi.b	#4,_DAT_757a2(a4)
+	cmpi.b	#4,_LoopCounter(a4)
 	blt.w	_LAB_27546
 _LAB_27566:
 	cmpi.b	#3,_GameMode(a4)
@@ -207,16 +207,16 @@ _LAB_27580:
 	addq.w	#4,sp
 _LAB_27592:
 	moveq	#0,d0
-	move.b	_DAT_77929(a4),d0
+	move.b	_GroundColour(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7792a(a4),d0
+	move.b	_HorizonColour(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	_DAT_7792b(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7792c(a4),d0
+	move.b	_SkyColour(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
 	jsr	_ALV_703b4(a4)                     ; far call -> _AdventureLoop
@@ -247,16 +247,16 @@ _LAB_275f6:
 	addq.w	#4,sp
 _LAB_27608:
 	moveq	#0,d0
-	move.b	_DAT_77929(a4),d0
+	move.b	_GroundColour(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7792a(a4),d0
+	move.b	_HorizonColour(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
 	move.b	_DAT_7792b(a4),d0
 	move.w	d0,-(sp)
 	moveq	#0,d0
-	move.b	_DAT_7792c(a4),d0
+	move.b	_SkyColour(a4),d0
 	move.w	d0,-(sp)
 	jsr	_ALV_70780(a4)                     ; far call -> _SetSkyGround
 	jsr	_ALV_703b4(a4)                     ; far call -> _AdventureLoop
@@ -296,8 +296,8 @@ _LAB_27694:
 	addq.w	#2,sp
 _LAB_2769c:
 	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
-	move.l	#$3e8,_DAT_7791e(a4)
-	move.b	#1,_DAT_77922(a4)
+	move.l	#$3e8,_MenuTimeout(a4)
+	move.b	#1,_MenuTimeoutKey(a4)
 	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
 	jsr	_PrintTitleCredits
 	move.w	#2,-(sp)
@@ -308,8 +308,8 @@ _LAB_2769c:
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
-	clr.l	_DAT_7791e(a4)
-	move.b	#$1b,_DAT_77922(a4)
+	clr.l	_MenuTimeout(a4)
+	move.b	#$1b,_MenuTimeoutKey(a4)
 	cmpi.b	#1,d2
 	lea	14(sp),sp
 	bne.w	_LAB_276e8

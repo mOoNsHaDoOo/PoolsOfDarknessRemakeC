@@ -5,12 +5,12 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE CharacterSource;
 extern Player * volatile DAT_74e24;
-extern volatile BYTE DAT_757a2;
-extern volatile BYTE DAT_77934;
 extern __far BYTE LAB_3657a[];
 extern __far BYTE LAB_3657d[];
 extern __far BYTE LAB_36588[];
+extern volatile BYTE LoopCounter;
 
 /*
  * ConvertImportCharacter   [$35fd8, original module m35fd8]
@@ -127,10 +127,10 @@ void LoadCharacter(UBYTE *p1,Player *p2)
 
 {
   SetMem((UBYTE *)p2,0x194,0);
-  if (DAT_77934 == 1) {
+  if (CharacterSource == 1) {
     LoadPcCharacter((LONG)p1,p2);
   }
-  else if (DAT_77934 == 2) {
+  else if (CharacterSource == 2) {
     LoadImportCharacter((LONG)p1,p2);
   }
   FlushKeys();
@@ -168,8 +168,8 @@ BYTE WriteCharacterFile(WORD p1)
     bVar5 = sVar1 != 0x14;
     if ((!bVar5) && (pIVar4->type == 0x49)) {
       pIVar2 = pIVar4;
-      for (DAT_757a2 = 1; (WORD)DAT_757a2 <= (WORD)(UWORD)pIVar4->quantity;
-          DAT_757a2 = DAT_757a2 + 1) {
+      for (LoopCounter = 1; (WORD)LoopCounter <= (WORD)(UWORD)pIVar4->quantity;
+          LoopCounter = LoopCounter + 1) {
         if (!bVar5) {
           pIVar2 = pIVar2->contents;
           sVar1 = FileWrite(p1,(LONG)&pIVar2->type,0x14);

@@ -48,19 +48,19 @@
 	xref	_PartyList
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_757b0
+	xref	_MenuSelection
 	xref	_DAT_757f0
 	xref	_DAT_75b11
 	xref	_GameMode
-	xref	_DAT_75b16
+	xref	_LoadedPicFileName
 	xref	_DAT_75b2b
-	xref	_DAT_75b40
-	xref	_DAT_75b41
+	xref	_LoadedPicId
+	xref	_SavedPicIndex
 	xref	_DAT_75b42
-	xref	_DAT_75b43
+	xref	_PartyGone
 	xref	_DAT_75b81
-	xref	_DAT_75b8a
-	xref	_DAT_75b8c
+	xref	_RestInProgress
+	xref	_RestEncounterCounter
 	xref	_CombatTilesetPic
 	xref	_DemoMode
 	xref	_DAT_75e24
@@ -69,53 +69,53 @@
 	xref	_PartyX
 	xref	_PartyY
 	xref	_PartyFacing
-	xref	_DAT_75f2c
+	xref	_CurrentWallSet
 	xref	_DAT_76950
-	xref	_DAT_76951
+	xref	_BigPicId
 	xref	_DAT_76958
 	xref	_DAT_76959
 	xref	_DAT_7695a
 	xref	_ItemTypes
 	xref	_TreasureItems
-	xref	_DAT_76e68
-	xref	_DAT_76e96
+	xref	_AreaTargetGrid
+	xref	_ItemDataBlock
 	xref	_EclPC
 	xref	_EclCode
 	xref	_DAT_772b6
-	xref	_DAT_772d0
+	xref	_GameJustLoaded
 	xref	_DAT_772d1
-	xref	_DAT_77432
-	xref	_DAT_77434
+	xref	_AreaViewMode
+	xref	_EventPicture
 	xref	_DAT_7743a
-	xref	_DAT_7743c
-	xref	_DAT_77703
+	xref	_PrevGameMode
+	xref	_EffectHandlersDisabled
 	xref	_DAT_77936
 	xref	_DAT_77938
-	xref	_DAT_77942
+	xref	_CombatIconPic
 	xref	_DAT_779c6
 	xref	_MonstersLoaded
-	xref	_DAT_779e0
-	xref	_DAT_779ec
-	xref	_DAT_779f4
+	xref	_VaultSlot
+	xref	_BackdropPicture
+	xref	_SkyGroundFrame
 	xref	_DAT_779f5
 	xref	_DAT_779f6
-	xref	_DAT_779f7
+	xref	_BackdropChanged
 	xref	_DAT_779fa
 	xref	_DAT_77a01
 	xref	_DAT_77a04
 	xref	_DAT_77a07
 	xref	_DAT_77a08
-	xref	_DAT_77a09
+	xref	_SavedGameFlags
 	xref	_DAT_77a26
 	xref	_DAT_77a27
 	xref	_DAT_77a48
 	xref	_BigPicture
-	xref	_DAT_77a5c
+	xref	_MapIconSets
 	xref	_DAT_77a6e
 	xref	_DAT_77a72
 	xref	_DAT_77a76
 	xref	_DAT_77a9a
-	xref	_DAT_77ad4
+	xref	_ComSprPicture
 	xref	_DAT_77ad8
 	xref	_DAT_77adc
 
@@ -150,13 +150,13 @@ _AllocGameMemory:
 	move.l	d0,_ItemTypes(a4)
 	move.w	#$ab2,-(sp)
 	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_DAT_76e68(a4)
+	move.l	d0,_AreaTargetGrid(a4)
 	move.w	#$4ec,-(sp)
 	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
 	move.l	d0,_Combatants(a4)
 	move.w	#$13ec,-(sp)
 	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_DAT_76e96(a4)
+	move.l	d0,_ItemDataBlock(a4)
 	move.w	#$3a,-(sp)
 	jsr	_InitPlayerPool
 	move.w	#$1c0,-(sp)
@@ -208,7 +208,7 @@ _InitGame:
 	jsr	_ALV_706f6(a4)                     ; far call -> _ResetCombatants
 	clr.l	_DAT_779fa(a4)
 	move.w	#4,-(sp)
-	pea	_DAT_77a5c(a4)
+	pea	_MapIconSets(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	clr.w	-(sp)
 	move.w	#4,-(sp)
@@ -227,7 +227,7 @@ _InitGame:
 	move.b	#1,34(a0)
 	movea.l	_GameVars(a4),a0
 	clr.b	22(a0)
-	move.b	#$5a,_DAT_779e0(a4)
+	move.b	#$5a,_VaultSlot(a4)
 	movea.l	_GameVars(a4),a0
 	move.b	#$b,57(a0)
 	clr.w	-(sp)
@@ -237,12 +237,12 @@ _InitGame:
 	move.l	a0,-(sp)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	move.w	#8,-(sp)
-	pea	_DAT_779ec(a4)
+	pea	_BackdropPicture(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	clr.b	_DAT_779f5(a4)
-	clr.b	_DAT_779f4(a4)
+	clr.b	_SkyGroundFrame(a4)
 	move.w	#$99,-(sp)
-	pea	_DAT_77942(a4)
+	pea	_CombatIconPic(a4)
 	jsr	_CreateEmptyPicture
 	move.w	#$24,-(sp)
 	pea	_DAT_77a76(a4)
@@ -278,7 +278,7 @@ _LAB_2d9de:
 	bls.w	_LAB_2d9ae
 	clr.w	-(sp)
 	move.w	#6,-(sp)
-	pea	_DAT_77434(a4)
+	pea	_EventPicture(a4)
 	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
 	clr.l	_BigPicture(a4)
 	clr.l	_TreasureItems(a4)
@@ -290,12 +290,12 @@ _LAB_2d9de:
 	move.b	#$d,_PartyY(a4)
 	clr.b	_PartyFacing(a4)
 	move.w	#4,-(sp)
-	pea	_DAT_75f2c(a4)
+	pea	_CurrentWallSet(a4)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	move.b	#1,_DAT_77a72(a4)
 	move.b	#1,_DAT_75e24(a4)
-	clr.b	_DAT_772d0(a4)
-	clr.w	_DAT_75b8c(a4)
+	clr.b	_GameJustLoaded(a4)
+	clr.w	_RestEncounterCounter(a4)
 	clr.l	_PartyList(a4)
 	clr.l	_CurrentPlayer(a4)
 	clr.l	_DAT_77a6e(a4)
@@ -304,38 +304,38 @@ _LAB_2d9de:
 	movea.l	_GameVars(a4),a0
 	move.b	#4,18(a0)
 	clr.b	_DemoMode(a4)
-	clr.b	_DAT_77432(a4)
+	clr.b	_AreaViewMode(a4)
 	movea.l	_GameVars(a4),a0
 	clr.b	32(a0)
 	move.w	#1,_DAT_77a48(a4)
-	clr.b	_DAT_75b8a(a4)
-	clr.b	_DAT_77a09(a4)
+	clr.b	_RestInProgress(a4)
+	clr.b	_SavedGameFlags(a4)
 	clr.b	_DAT_77a08(a4)
 	clr.b	_DAT_77a07(a4)
 	clr.b	_DAT_772b6(a4)
-	clr.b	_DAT_75b43(a4)
+	clr.b	_PartyGone(a4)
 	clr.b	_DAT_7743a(a4)
 	clr.b	_DAT_772d1(a4)
-	clr.b	_DAT_75b16(a4)
+	clr.b	_LoadedPicFileName(a4)
 	clr.b	_DAT_75b2b(a4)
-	move.b	#$ff,_DAT_75b40(a4)
-	move.b	#$ff,_DAT_75b41(a4)
+	move.b	#$ff,_LoadedPicId(a4)
+	move.b	#$ff,_SavedPicIndex(a4)
 	clr.b	_DAT_75b42(a4)
 	move.b	#$e8,_DAT_77a26(a4)
 	move.b	#$db,_DAT_77a27(a4)
 	clr.b	_DAT_77a04(a4)
 	clr.b	_DAT_757f0(a4)
 	move.b	#1,_DAT_75e25(a4)
-	move.b	#$ff,_DAT_76951(a4)
-	move.b	#1,_DAT_757b0(a4)
+	move.b	#$ff,_BigPicId(a4)
+	move.b	#1,_MenuSelection(a4)
 	move.b	#4,_GameMode(a4)
-	clr.b	_DAT_7743c(a4)
-	clr.b	_DAT_77703(a4)
+	clr.b	_PrevGameMode(a4)
+	clr.b	_EffectHandlersDisabled(a4)
 	clr.b	_DAT_75b11(a4)
 	clr.b	_DAT_76950(a4)
 	clr.b	_MonstersLoaded(a4)
 	clr.b	_DAT_77936(a4)
-	clr.l	_DAT_77ad4(a4)
+	clr.l	_ComSprPicture(a4)
 	clr.l	_DAT_77ad8(a4)
 	clr.l	_DAT_77adc(a4)
 	clr.b	_DAT_77a01(a4)
@@ -346,7 +346,7 @@ _LAB_2d9de:
 	clr.b	_DAT_75b81(a4)
 	move.w	#$31,-(sp)
 	jsr	_ALV_702e8(a4)                     ; far call -> _SetPictureGroup
-	pea	_DAT_77ad4(a4)
+	pea	_ComSprPicture(a4)
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.w	#$ffff,-(sp)
@@ -359,32 +359,32 @@ _LAB_2db34:
 	moveq	#0,d0
 	move.b	d2,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	d2,d0
 	subi.w	#$f,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77ad4(a4),-(sp)
+	move.l	_ComSprPicture(a4),-(sp)
 	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	moveq	#0,d0
 	move.b	d2,d0
 	addi.w	#$25,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77942(a4),-(sp)
+	move.l	_CombatIconPic(a4),-(sp)
 	move.w	#1,-(sp)
 	moveq	#0,d0
 	move.b	d2,d0
 	addi.w	#$71,d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77ad4(a4),-(sp)
+	move.l	_ComSprPicture(a4),-(sp)
 	jsr	_ALV_7033c(a4)                     ; far call -> _CopyGlibEntry
 	lea	28(sp),sp
 	addq.b	#1,d2
 _LAB_2db7e:
 	cmpi.b	#$24,d2
 	bls.w	_LAB_2db34
-	pea	_DAT_77ad4(a4)
+	pea	_ComSprPicture(a4)
 	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
 	pea	_ReadItemTypes
 	clr.w	-(sp)
@@ -392,7 +392,7 @@ _LAB_2db7e:
 	move.w	#$31,-(sp)
 	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
 	clr.b	_DAT_779f6(a4)
-	clr.b	_DAT_779f7(a4)
+	clr.b	_BackdropChanged(a4)
 	jsr	_ALV_70672(a4)                     ; far call -> _InitSpellHandlers
 	jsr	_InstallEffectHandlers
 	jsr	_InitMessageWindow

@@ -10,14 +10,14 @@ extern UBYTE * volatile DAT_733ee;
 extern UBYTE * volatile DAT_733f2;
 extern UBYTE * volatile DAT_734be;
 extern UBYTE * volatile DAT_7354e;
-extern volatile UBYTE DAT_757c6;
-extern volatile UBYTE DAT_75e26;
 extern volatile UBYTE DAT_76d45;
 extern volatile BYTE EnemyStrength;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1a404[];
 extern volatile UBYTE MenuEntries;
 extern Player * volatile PartyList;
+extern volatile UBYTE RedrawCombatPanel;
+extern volatile UBYTE SpecialChoiceFlag;
 
 /*
  * ShowMissileAttack   [$19fd4, original module m19f24]
@@ -124,7 +124,7 @@ BYTE ConfirmAttack(Player *p1,Player *p2)
   UBYTE bVar2;
   BYTE cVar3;
   
-  uVar1 = DAT_757c6;
+  uVar1 = SpecialChoiceFlag;
   bVar2 = IsPartySide(p2);
   if ((bVar2 == p1->combat_side) || (p1->auto_control != 0)) {
     cVar3 = 1;
@@ -141,7 +141,7 @@ BYTE ConfirmAttack(Player *p1,Player *p2)
       CountCombatSides();
     }
   }
-  DAT_757c6 = uVar1;
+  SpecialChoiceFlag = uVar1;
   return cVar3;
 }
 
@@ -214,7 +214,7 @@ BYTE AimMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7,WORD 
   }
   if (p2 != (Player *)0x0) {
     SetCombatantFrame(p2,3,1);
-    DAT_75e26 = 1;
+    RedrawCombatPanel = 1;
     ShowCombatantPanel(p2);
   }
   cVar3 = ChooseMenu((LONG)DAT_734be,DAT_7354e,1,0);

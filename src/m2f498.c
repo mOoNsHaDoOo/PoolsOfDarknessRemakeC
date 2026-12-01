@@ -7,16 +7,16 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_7695a;
-extern volatile BYTE DAT_76ad4;
-extern UBYTE DAT_76f96;
-extern volatile UBYTE DAT_7759f;
 extern volatile UBYTE DAT_77936;
 extern volatile UBYTE DAT_779c0;
 extern volatile UBYTE DAT_77a02;
 extern volatile BYTE DAT_77a07;
 extern volatile UBYTE DAT_77a08;
 extern volatile WORD EclPC;
+extern UBYTE EclStringBuffer;
 extern __far BYTE LAB_2f5cd[];
+extern volatile UBYTE TextColumn;
+extern volatile BYTE TextRow;
 
 /*
  * EclClock   [$2f498, original module m2f498]
@@ -46,8 +46,8 @@ void EclPrintReturn(void)
   if (DAT_77a07 != '\0') {
     DAT_77a07 = '\0';
   }
-  DAT_7759f = 1;
-  DAT_76ad4++;
+  TextColumn = 1;
+  TextRow++;
   return;
 }
 
@@ -85,7 +85,7 @@ void EclWho(void)
   DAT_77a02 = 0;
   EclReadOperands(1);
   ClearTextArea(1,0x11,0x26,0x16);
-  strcpy((LONG)auStack_55,(LONG)&DAT_76f96);
+  strcpy((LONG)auStack_55,(LONG)&EclStringBuffer);
   sVar2 = StringsEqualNoCase(auStack_55,"who will attempt to disarm the trap?");
   if (sVar2 != 0) {
     strcpy((LONG)auStack_55,(LONG)LAB_2f5cd /* "Who will try to disarm?" */);

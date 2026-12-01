@@ -30,8 +30,8 @@
 	xref	_EclCode
 	xref	_EclOperandLo
 	xref	_EclOperandHi
-	xref	_DAT_772bc
-	xref	_DAT_7743e
+	xref	_EclReturnStack
+	xref	_EclStackPool
 	xref	_EclOpcode
 
 	section	text,code
@@ -52,27 +52,27 @@
 _EclPushReturn:
 	movem.l	d2/a2,-(sp)
 	move.b	13(sp),d2
-	tst.l	_DAT_772bc(a4)
+	tst.l	_EclReturnStack(a4)
 	bne.w	_LAB_214aa
-	pea	_DAT_7743e(a4)
+	pea	_EclStackPool(a4)
 	move.w	#6,-(sp)
-	pea	_DAT_772bc(a4)
+	pea	_EclReturnStack(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_772bc(a4),a0
+	movea.l	_EclReturnStack(a4),a0
 	clr.l	2(a0)
 	lea	10(sp),sp
 	bra.w	_LAB_214ca
 _LAB_214aa:
-	movea.l	_DAT_772bc(a4),a2
-	pea	_DAT_7743e(a4)
+	movea.l	_EclReturnStack(a4),a2
+	pea	_EclStackPool(a4)
 	move.w	#6,-(sp)
-	pea	_DAT_772bc(a4)
+	pea	_EclReturnStack(a4)
 	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_DAT_772bc(a4),a0
+	movea.l	_EclReturnStack(a4),a0
 	move.l	a2,2(a0)
 	lea	10(sp),sp
 _LAB_214ca:
-	movea.l	_DAT_772bc(a4),a0
+	movea.l	_EclReturnStack(a4),a0
 	move.w	_EclPC(a4),(a0)
 	moveq	#0,d0
 	move.b	d2,d0

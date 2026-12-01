@@ -6,7 +6,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile UBYTE DAT_757b0;
+extern volatile UBYTE MenuSelection;
 
 /*
  * CampCastMenu   [$104ee, original module m104ee]
@@ -22,7 +22,7 @@ void CampCastMenu(void)
   
   bVar1 = false;
   (*(UWORD *)((UBYTE *)frame_ + 2)) = 0xffff;
-  DAT_757b0 = 1;
+  MenuSelection = 1;
   bVar2 = CanUseMagicHere(1);
   while (bVar2 != 0) {
     bVar2 = ChooseSpell(0,1,(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 1)));

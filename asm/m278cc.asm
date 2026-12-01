@@ -21,8 +21,8 @@
 	xref	_ALV_70b6a
 	xref	_DAT_73286
 	xref	_DAT_74a20
-	xref	_DAT_77930
-	xref	_DAT_77932
+	xref	_PartyListX
+	xref	_PartyListY
 
 	section	text,code
 
@@ -169,12 +169,12 @@ _PartyMenuGadgets:
 	pea	_PartyMenuKeyHandler
 	move.w	#7,-(sp)
 	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	move.w	#$1f50,_DAT_77930(a4)
-	move.w	#$1f44,_DAT_77932(a4)
+	move.w	#$1f50,_PartyListX(a4)
+	move.w	#$1f44,_PartyListY(a4)
 	move.w	#9,-(sp)
 	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
-	move.w	_DAT_77932(a4),-(sp)
-	move.w	_DAT_77930(a4),-(sp)
+	move.w	_PartyListY(a4),-(sp)
+	move.w	_PartyListX(a4),-(sp)
 	jsr	_ALV_704f2(a4)                     ; far call -> _AddPartyListGadget
 	moveq	#0,d2
 	lea	16(sp),sp

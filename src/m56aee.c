@@ -5,14 +5,14 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile LONG DAT_73e52;
-extern UBYTE * volatile DAT_755f4;
 extern volatile UBYTE DAT_755f8;
-extern volatile UWORD DAT_75700;
-extern volatile LONG DAT_75702;
+extern UBYTE * volatile DirFileInfo;
+extern volatile LONG DirLock;
 extern __far BYTE LAB_56ea0[];
 extern __far UBYTE LAB_56ea4;
 extern __far BYTE LAB_56ea6[];
+extern volatile LONG PrinterHandle;
+extern volatile UWORD PrinterReady;
 
 /*
  * ClosePrinter   [$56aee, original module m56aee]
@@ -20,7 +20,7 @@ extern __far BYTE LAB_56ea6[];
 void ClosePrinter(void)
 
 {
-  Close(DAT_75702);
+  Close(PrinterHandle);
   ShowFrontScreen();
   return;
 }
@@ -33,12 +33,12 @@ void PrinterPutChar(WORD p1)
 {
   LONG lVar1;
   
-  lVar1 = Write(DAT_75702,(LONG)&p1 + 1,1);
+  lVar1 = Write(PrinterHandle,(LONG)&p1 + 1,1);
   if (lVar1 == 1) {
-    DAT_75700 = 1;
+    PrinterReady = 1;
   }
   else {
-    DAT_75700 = 0;
+    PrinterReady = 0;
     ShowFrontScreen();
   }
   return;
@@ -50,7 +50,7 @@ void PrinterPutChar(WORD p1)
 WORD PrinterOk(void)
 
 {
-  return (WORD)(BYTE)DAT_75700;
+  return (WORD)(BYTE)PrinterReady;
 }
 
 /*
@@ -73,19 +73,19 @@ WORD ScanDirFirst(UBYTE *p1)
       return -1;
     }
   }
-  DAT_755f4 = &DAT_755f8;
-  if (DAT_73e52 != 0) {
-    UnLock(DAT_73e52);
-    DAT_73e52 = 0;
+  DirFileInfo = &DAT_755f8;
+  if (DirLock != 0) {
+    UnLock(DirLock);
+    DirLock = 0;
   }
-  DAT_73e52 = Lock((LONG)p1,-2);
-  if (DAT_73e52 != 0) {
-    lVar1 = Examine(DAT_73e52,(LONG)DAT_755f4);
+  DirLock = Lock((LONG)p1,-2);
+  if (DirLock != 0) {
+    lVar1 = Examine(DirLock,(LONG)DirFileInfo);
     if (lVar1 != 0) {
       return 0;
     }
-    UnLock(DAT_73e52);
-    DAT_73e52 = 0;
+    UnLock(DirLock);
+    DirLock = 0;
   }
   return -1;
 }
@@ -103,7 +103,7 @@ void GetCurrentDirPath(UBYTE *p1)
   WORD sVar5;
   LONG p1_00;
   
-  DAT_755f4 = &DAT_755f8;
+  DirFileInfo = &DAT_755f8;
   *p1 = 0;
   lVar1 = FindTask((UBYTE *)0x0);
   if (*(LONG *)(lVar1 + 0x98) == 0) {
@@ -115,13 +115,13 @@ void GetCurrentDirPath(UBYTE *p1)
   else {
     p1_00 = *(LONG *)(lVar1 + 0x98);
     while (p1_00 != 0) {
-      lVar3 = Examine(p1_00,(LONG)DAT_755f4);
+      lVar3 = Examine(p1_00,(LONG)DirFileInfo);
       if (lVar3 == 0) {
         ConsolePrintf((LONG)LAB_56ea6 /* "Examine failed" */);
       }
       sVar4 = ParentDir(p1_00);
       if ((LONG)sVar4 == 0) {
-        puVar2 = (UBYTE *)VolumeDeviceName((LONG)(DAT_755f4 + 8),2);
+        puVar2 = (UBYTE *)VolumeDeviceName((LONG)(DirFileInfo + 8),2);
         sVar5 = strlen(puVar2);
         sVar5 = MinWord(0x4f,sVar5 + 1);
         MoveMem(p1,p1 + sVar5,0x4f - sVar5);
@@ -129,10 +129,10 @@ void GetCurrentDirPath(UBYTE *p1)
         p1[(LONG)sVar5 + -1] = 0x3a;
       }
       else {
-        sVar5 = strlen(DAT_755f4 + 8);
+        sVar5 = strlen(DirFileInfo + 8);
         sVar5 = MinWord(0x4f,sVar5 + 1);
         MoveMem(p1,p1 + sVar5,0x4f - sVar5);
-        MoveMem(DAT_755f4 + 8,p1,sVar5);
+        MoveMem(DirFileInfo + 8,p1,sVar5);
         if (p1_00 != *(LONG *)(lVar1 + 0x98)) {
           p1[(LONG)sVar5 + -1] = 0x2f;
         }

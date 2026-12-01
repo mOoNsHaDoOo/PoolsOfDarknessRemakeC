@@ -19,15 +19,15 @@
 	xref	_DoIO
 	xref	_GetMsg
 	xref	_OpenDevice
-	xref	_DAT_73e12
+	xref	_GamePortOpen
 	xref	_DAT_73e13
-	xref	_DAT_755bc
-	xref	_DAT_755bd
-	xref	_DAT_755be
+	xref	_JoyButtonPressed
+	xref	_JoyButtonDown
+	xref	_JoystickDir
 	xref	_DAT_755c6
 	xref	_DAT_755ca
 	xref	_DAT_755cc
-	xref	_DAT_755d6
+	xref	_GamePortRequest
 
 	section	text,code
 
@@ -41,7 +41,7 @@
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _GamePortPoll:
-	movea.l	_DAT_755d6(a4),a0
+	movea.l	_GamePortRequest(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_GetMsg
 	tst.w	d0
@@ -49,13 +49,13 @@ _GamePortPoll:
 	beq.w	_LAB_54e32
 	cmpi.w	#$68,_DAT_755c6(a4)
 	bne.w	_LAB_54dfe
-	move.b	#1,_DAT_755bc(a4)
-	move.b	#1,_DAT_755bd(a4)
+	move.b	#1,_JoyButtonPressed(a4)
+	move.b	#1,_JoyButtonDown(a4)
 	bra.w	_LAB_54e0a
 _LAB_54dfe:
 	cmpi.w	#$e8,_DAT_755c6(a4)
 	bne.w	_LAB_54e0a
-	clr.b	_DAT_755bd(a4)
+	clr.b	_JoyButtonDown(a4)
 _LAB_54e0a:
 	move.w	_DAT_755cc(a4),d0
 	addq.w	#1,d0
@@ -68,7 +68,7 @@ _LAB_54e0a:
 	ext.l	d1
 	add.l	d1,d0
 	lea	_DAT_73e13(a4),a0
-	move.b	0(a0,d0.l),_DAT_755be(a4)
+	move.b	0(a0,d0.l),_JoystickDir(a4)
 	jsr	_GamePortQueueRead
 	bra.w	_GamePortPoll
 _LAB_54e32:
@@ -83,11 +83,11 @@ _LAB_54e32:
 _OpenGamePort:
 	link.w	a5,#$fff6
 	movem.l	a2,-(sp)
-	tst.b	_DAT_73e12(a4)
+	tst.b	_GamePortOpen(a4)
 	bne.w	_LAB_54fb8
-	clr.b	_DAT_755bc(a4)
-	clr.b	_DAT_755bd(a4)
-	clr.b	_DAT_755be(a4)
+	clr.b	_JoyButtonPressed(a4)
+	clr.b	_JoyButtonDown(a4)
+	clr.b	_JoystickDir(a4)
 	clr.l	-(sp)
 	clr.l	-(sp)
 	jsr	_CreatePort
@@ -103,7 +103,7 @@ _LAB_54ed6:
 _LAB_54ede:
 	move.l	a2,-(sp)
 	jsr	_CreateStdIO
-	move.l	d0,_DAT_755d6(a4)
+	move.l	d0,_GamePortRequest(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_54efc
 	move.l	a2,-(sp)
@@ -113,47 +113,47 @@ _LAB_54ede:
 	bra.w	_LAB_54ed6
 _LAB_54efc:
 	clr.l	-(sp)
-	move.l	_DAT_755d6(a4),-(sp)
+	move.l	_GamePortRequest(a4),-(sp)
 	pea	($1).w
 	pea	_LAB_54fe0(pc)
 	jsr	_OpenDevice
 	tst.w	d0
 	lea	16(sp),sp
 	beq.w	_LAB_54f36
-	movea.l	_DAT_755d6(a4),a0
+	movea.l	_GamePortRequest(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_DeletePort
-	move.l	_DAT_755d6(a4),-(sp)
+	move.l	_GamePortRequest(a4),-(sp)
 	jsr	_DeleteStdIO
 	moveq	#0,d0
 	addq.w	#8,sp
 	bra.w	_LAB_54ed6
 _LAB_54f36:
-	movea.l	_DAT_755d6(a4),a0
+	movea.l	_GamePortRequest(a4),a0
 	move.w	#$b,28(a0)
-	movea.l	_DAT_755d6(a4),a0
+	movea.l	_GamePortRequest(a4),a0
 	move.l	#1,36(a0)
 	move.b	#3,-9(a5)
 	lea	-9(a5),a0
-	movea.l	_DAT_755d6(a4),a1
+	movea.l	_GamePortRequest(a4),a1
 	move.l	a0,40(a1)
-	move.l	_DAT_755d6(a4),-(sp)
+	move.l	_GamePortRequest(a4),-(sp)
 	jsr	_DoIO
-	movea.l	_DAT_755d6(a4),a0
+	movea.l	_GamePortRequest(a4),a0
 	move.w	#$d,28(a0)
-	movea.l	_DAT_755d6(a4),a0
+	movea.l	_GamePortRequest(a4),a0
 	move.l	#8,36(a0)
 	lea	-8(a5),a0
-	movea.l	_DAT_755d6(a4),a1
+	movea.l	_GamePortRequest(a4),a1
 	move.l	a0,40(a1)
 	move.w	#3,-8(a5)
 	move.w	#$258,-6(a5)
 	move.w	#1,-4(a5)
 	move.w	#1,-2(a5)
-	move.l	_DAT_755d6(a4),-(sp)
+	move.l	_GamePortRequest(a4),-(sp)
 	jsr	_DoIO
 	jsr	_GamePortQueueRead
-	move.b	#1,_DAT_73e12(a4)
+	move.b	#1,_GamePortOpen(a4)
 	addq.w	#8,sp
 _LAB_54fb8:
 	jsr	_KeyPressed

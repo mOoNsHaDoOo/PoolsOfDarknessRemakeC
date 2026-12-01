@@ -5,6 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AnimLoopStart;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_75b42;
 extern volatile UBYTE DAT_76ea2;
@@ -16,9 +17,6 @@ extern volatile UBYTE DAT_76eee;
 extern volatile UBYTE DAT_76f2d;
 extern volatile UBYTE DAT_76f2e;
 extern volatile UBYTE DAT_76f2f;
-extern volatile UBYTE DAT_77ab7;
-extern volatile UBYTE DAT_77ab8;
-extern volatile UBYTE DAT_77ab9;
 extern volatile WORD EclEntryAfterCamp;
 extern volatile WORD EclEntryCamp;
 extern volatile GameVars * GameVars;
@@ -34,6 +32,8 @@ extern __far BYTE LAB_2fa88[];
 extern __far BYTE LAB_2fa8e[];
 extern __far BYTE LAB_2fa94[];
 extern Player * volatile PartyList;
+extern volatile UBYTE PicAnimFrame;
+extern volatile UBYTE PicLastFrame;
 
 /*
  * EclAddNpc   [$2f5e6, original module m2f5e6]
@@ -124,10 +124,10 @@ void EclCall(void)
     StepPosition();
   }
   else if (sVar1 == 3) {
-    DrawPicFrame(3,3,1,(UWORD)DAT_77ab9);
-    DAT_77ab9++;
-    if (DAT_77ab8 < DAT_77ab9) {
-      DAT_77ab9 = DAT_77ab7;
+    DrawPicFrame(3,3,1,(UWORD)PicAnimFrame);
+    PicAnimFrame++;
+    if (PicLastFrame < PicAnimFrame) {
+      PicAnimFrame = AnimLoopStart;
     }
     WaitShort();
   }
@@ -152,7 +152,7 @@ void EclCampMenu(void)
   }
   DAT_76ea2 = 1;
   RedrawView();
-  if ((GameVars->unk_022 == 0) || (GameVars->unk_024 == 1)) {
+  if ((GameVars->dungeon_area == 0) || (GameVars->full_frame == 1)) {
     DrawOverlandParty();
   }
   DAT_75b42 = 0;

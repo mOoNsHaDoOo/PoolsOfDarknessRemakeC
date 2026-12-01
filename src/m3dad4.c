@@ -5,9 +5,9 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE BigPicId;
 extern volatile ULONG BigPicture;
 extern volatile BYTE DAT_74ff0;
-extern volatile BYTE DAT_76951;
 extern volatile UBYTE DAT_77a73;
 extern __far BYTE LAB_3db30[];
 
@@ -25,7 +25,7 @@ void LoadBigPic(WORD p1)
   ULONG *p5;
   
   SwitchDisplayMode(3);
-  if (DAT_76951 != (BYTE)p1) {
+  if (BigPicId != (BYTE)p1) {
     SetPictureGroup(0x32);
     p5 = &BigPicture;
     p4 = 0;
@@ -33,7 +33,7 @@ void LoadBigPic(WORD p1)
     p2 = p1 & 0xff;
     p1_00 = (UBYTE *)FormatText((LONG)LAB_3db30 /* "bigpic%d" */,(UWORD)DAT_77a73);
     LoadPicture(p1_00,p2,p3,p4,(UBYTE *)p5);
-    DAT_76951 = (BYTE)p1;
+    BigPicId = (BYTE)p1;
     DAT_74ff0 = (BYTE)p1;
   }
   return;

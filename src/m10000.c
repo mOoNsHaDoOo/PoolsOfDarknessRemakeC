@@ -6,13 +6,13 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern volatile BYTE DAT_757a2;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_10484[];
 extern __far BYTE LAB_104a4[];
 extern __far BYTE LAB_104bb[];
 extern __far BYTE LAB_104cb[];
 extern __far BYTE LAB_104db[];
+extern volatile BYTE LoopCounter;
 extern Player * volatile PartyList;
 extern volatile SpellInfo SpellTable[128];
 
@@ -61,9 +61,9 @@ void CancelPendingScribe(Player *p1)
     if (cVar1 != '\0') {
       if (*(BYTE *)((LONG)p1_00->readied + 0x22) == 'I') {
         lVar3 = *(LONG *)((LONG)&p1_00->turn + 2);
-        for (DAT_757a2 = 1;
-            (WORD)DAT_757a2 <= (WORD)(UWORD)*(UBYTE *)((LONG)p1_00->readied + 0x2e);
-            DAT_757a2 = DAT_757a2 + 1) {
+        for (LoopCounter = 1;
+            (WORD)LoopCounter <= (WORD)(UWORD)*(UBYTE *)((LONG)p1_00->readied + 0x2e);
+            LoopCounter = LoopCounter + 1) {
           for (uVar2 = 1; (UBYTE)uVar2 < 4; uVar2 = (UWORD)(UBYTE)((UBYTE)uVar2 + 1)) {
             *(UBYTE *)(lVar3 + 0x3e + (LONG)(WORD)uVar2) =
                  *(UBYTE *)(lVar3 + 0x3e + (LONG)(WORD)uVar2) & 0x7f;

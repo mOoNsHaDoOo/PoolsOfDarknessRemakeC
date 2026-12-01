@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile UBYTE AreaSpell;
 extern volatile UBYTE CastingSpell;
-extern volatile UBYTE DAT_76c53;
 extern volatile BYTE GameMode;
 extern volatile UBYTE SpellTargetCount;
 extern volatile UBYTE SpellTargets;
@@ -30,7 +30,7 @@ void ApplySpellToSide(WORD p1,LONG p2)
   BYTE cVar1;
   ULONG uVar2;
   
-  DAT_76c53 = 1;
+  AreaSpell = 1;
   uVar2 = 1;
   do {
     if (SpellTargetCount < (UBYTE)uVar2) {
@@ -38,7 +38,7 @@ void ApplySpellToSide(WORD p1,LONG p2)
       return;
     }
     if (*(BYTE *)(*(LONG *)(&SpellTargets + uVar2 * 4) + 0x5f) == (BYTE)p1) {
-      if ((CastingSpell == 1) && (GameMode == 5)) {
+      if ((CastingSpell == 1) && (GameMode == GM_COMBAT)) {
         cVar1 = CombatantsNear(*(Player **)(&SpellTargets + uVar2 * 4),1,0);
         if (cVar1 != '\0') goto L_40578;
       }

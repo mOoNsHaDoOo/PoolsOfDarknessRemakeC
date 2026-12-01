@@ -5,27 +5,27 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE AreaJustEntered;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_70e49;
 extern volatile UBYTE DAT_70e53;
-extern volatile UWORD DAT_76ae0;
 extern volatile UBYTE DAT_76ea2;
 extern volatile BYTE DAT_772b6;
-extern volatile BYTE DAT_772b7;
 extern volatile UBYTE DAT_772b8;
-extern volatile UWORD DAT_772d2;
 extern volatile BYTE DAT_7743a;
 extern volatile BYTE DAT_7743b;
 extern volatile BYTE DAT_775a0;
-extern volatile UBYTE DAT_775a1;
-extern volatile UWORD DAT_775a2;
+extern volatile UWORD EffectPool;
 extern volatile GameVars * GameVars;
+extern volatile UWORD ItemPool;
 extern __far UBYTE LAB_21c42;
+extern volatile UBYTE LoadedMonsterCount;
 extern volatile UBYTE NextMonsterIconSlot;
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
+extern volatile UWORD PlayerPool;
 extern volatile BYTE SquareFlagsHere;
 extern volatile BYTE WallAhead;
 
@@ -37,14 +37,14 @@ void UpdateAfterMove(void)
 
 {
   SquareFlagsHere = SquareFlags((WORD)PartyX,(WORD)PartyY);
-  if ((((DAT_772b6 != '\0') || (DAT_7743a != '\0')) || (DAT_772b7 != '\0')) ||
+  if ((((DAT_772b6 != '\0') || (DAT_7743a != '\0')) || (AreaJustEntered != '\0')) ||
      ((DAT_7743b != '\0' || (DAT_775a0 != '\0')))) {
     SetMem(&DAT_772b8,2,0);
     DAT_76ea2 = 1;
     RedrawView();
     ShowPositionLine();
     DAT_775a0 = '\0';
-    DAT_772b7 = '\0';
+    AreaJustEntered = '\0';
     DAT_7743b = '\0';
     DAT_772b6 = '\0';
     DAT_7743a = '\0';
@@ -95,10 +95,10 @@ void AddAreaMonsterGroup(void)
   pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 14));
   pPVar15 = pPVar15->next;
   pPVar15->next = (Player *)0x0;
-  DAT_775a1++;
+  LoadedMonsterCount++;
   bVar8 = 2;
-  while ((bVar8 < 0xb && (DAT_775a1 < 0x3f))) {
-    PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 18)),0x194,(UBYTE *)&DAT_772d2);
+  while ((bVar8 < 0xb && (LoadedMonsterCount < 0x3f))) {
+    PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 18)),0x194,(UBYTE *)&PlayerPool);
     pPVar15->next = (*(Player * *)((UBYTE *)frame_ + 18));
     pPVar15 = pPVar15->next;
     iVar7 = 100;
@@ -114,10 +114,10 @@ void AddAreaMonsterGroup(void)
     pPVar15->effects = (Effect *)0x0;
     pPVar15->items = (Item *)0x0;
     bVar8++;
-    DAT_775a1++;
+    LoadedMonsterCount++;
     for (; (*(ULONG * *)((UBYTE *)frame_ + 6)) != (ULONG *)0x0; (*(ULONG * *)((UBYTE *)frame_ + 6)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 6)) + 0x2a)) {
       if (pPVar15->items == (Item *)0x0) {
-        PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&DAT_76ae0);
+        PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&ItemPool);
         iVar7 = 0x10;
         pIVar10 = pPVar15->items;
         puVar14 = (*(ULONG * *)((UBYTE *)frame_ + 6));
@@ -134,7 +134,7 @@ void AddAreaMonsterGroup(void)
       }
       else {
         pIVar10 = pPVar15->items;
-        PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&DAT_76ae0);
+        PoolAlloc((UBYTE *)&pPVar15->items,0x46,(UBYTE *)&ItemPool);
         iVar7 = 0x10;
         pIVar11 = pPVar15->items;
         puVar14 = (*(ULONG * *)((UBYTE *)frame_ + 6));
@@ -153,7 +153,7 @@ void AddAreaMonsterGroup(void)
     (*(ULONG * *)((UBYTE *)frame_ + 6)) = puVar6;
     for (; (*(ULONG * *)((UBYTE *)frame_ + 2)) != (ULONG *)0x0; (*(ULONG * *)((UBYTE *)frame_ + 2)) = *(ULONG **)((LONG)(*(ULONG * *)((UBYTE *)frame_ + 2)) + 6)) {
       if (pPVar15->effects == (Effect *)0x0) {
-        PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&DAT_775a2);
+        PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&EffectPool);
         pEVar2 = pPVar15->effects;
         uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));
         pEVar2->type = (BYTE)((ULONG)uVar1 >> 0x18);
@@ -165,7 +165,7 @@ void AddAreaMonsterGroup(void)
       }
       else {
         pEVar2 = pPVar15->effects;
-        PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&DAT_775a2);
+        PoolAlloc((UBYTE *)&pPVar15->effects,10,(UBYTE *)&EffectPool);
         pEVar3 = pPVar15->effects;
         uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));
         pEVar3->type = (BYTE)((ULONG)uVar1 >> 0x18);

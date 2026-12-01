@@ -15,7 +15,7 @@
 	xref	_ALV_7088e
 	xref	_ALV_70a38
 	xref	_ALV_70a98
-	xref	_DAT_7558c
+	xref	_DecodeTableBuffer
 
 	section	text,code
 
@@ -39,14 +39,14 @@ _LAB_520b2:
 _ReadDecodeTable:
 	movem.l	d2-d3,-(sp)
 	move.w	12(sp),d3
-	tst.l	_DAT_7558c(a4)
+	tst.l	_DecodeTableBuffer(a4)
 	bne.w	_LAB_520ec
 	move.w	d3,-(sp)
 	jsr	_FileSize
 	move.w	d0,d2
 	move.w	d2,-(sp)
 	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_DAT_7558c(a4)
+	move.l	d0,_DecodeTableBuffer(a4)
 	addq.w	#4,sp
 	bne.w	_LAB_520ec
 	pea	_LAB_52108(pc)
@@ -58,7 +58,7 @@ _LAB_520e6:
 	rts
 _LAB_520ec:
 	move.w	d2,-(sp)
-	move.l	_DAT_7558c(a4),-(sp)
+	move.l	_DecodeTableBuffer(a4),-(sp)
 	move.w	d3,-(sp)
 	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
 	cmp.w	d2,d0

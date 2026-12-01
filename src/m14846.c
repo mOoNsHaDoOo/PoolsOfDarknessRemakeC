@@ -5,17 +5,17 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern volatile BYTE CombatMapOffsetX;
+extern volatile BYTE CombatMapOffsetY;
 extern volatile LONG Combatants;
+extern volatile WORD CurrentWallSet;
 extern volatile UBYTE DAT_70cb0;
 extern volatile UBYTE DAT_71c3d;
-extern volatile BYTE DAT_75f1e;
-extern volatile BYTE DAT_75f1f;
 extern volatile BYTE DAT_75f26;
 extern volatile BYTE DAT_75f27;
 extern volatile BYTE DAT_75f28;
 extern volatile BYTE DAT_75f29;
 extern volatile UBYTE DAT_75f2a;
-extern volatile WORD DAT_75f2c;
 extern volatile UBYTE DirDX;
 extern volatile UBYTE DirDY;
 extern volatile GameVars * GameVars;
@@ -46,8 +46,8 @@ void SetCombatMapTile(WORD p1,WORD p2,WORD p3)
   BYTE cVar1;
   BYTE cVar2;
   
-  cVar2 = (BYTE)p1 + DAT_75f1f * 5 + DAT_75f1e * 6 + 0x15;
-  cVar1 = (BYTE)p2 + DAT_75f1f * 5 + '\n';
+  cVar2 = (BYTE)p1 + CombatMapOffsetY * 5 + CombatMapOffsetX * 6 + 0x15;
+  cVar1 = (BYTE)p2 + CombatMapOffsetY * 5 + '\n';
   if ((((-1 < cVar2) && (cVar2 < '2')) && (-1 < cVar1)) && (cVar1 < 0x19)) {
     *(BYTE *)(Combatants + 9 + (LONG)(WORD)cVar2 + (LONG)(WORD)cVar1 * 0x32) = (BYTE)p3 + 1;
   }
@@ -168,10 +168,10 @@ void BuildCombatMap(void)
 
   
   SetMem((UBYTE *)(Combatants + 9),0x4e2,0x16);
-  for (DAT_75f1f = -2; DAT_75f1f < 3; DAT_75f1f++) {
-    for (DAT_75f1e = -6; DAT_75f1e < 7; DAT_75f1e++) {
-      (*(BYTE *)((UBYTE *)frame_ + 3)) = DAT_75f1e + PartyX;
-      (*(BYTE *)((UBYTE *)frame_ + 2)) = DAT_75f1f + PartyY;
+  for (CombatMapOffsetY = -2; CombatMapOffsetY < 3; CombatMapOffsetY++) {
+    for (CombatMapOffsetX = -6; CombatMapOffsetX < 7; CombatMapOffsetX++) {
+      (*(BYTE *)((UBYTE *)frame_ + 3)) = CombatMapOffsetX + PartyX;
+      (*(BYTE *)((UBYTE *)frame_ + 2)) = CombatMapOffsetY + PartyY;
       DAT_75f26 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),6);
       DAT_75f27 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),0);
       DAT_75f28 = CombatWallBetween((WORD)(*(BYTE *)((UBYTE *)frame_ + 3)),(WORD)(*(BYTE *)((UBYTE *)frame_ + 2)),2);
@@ -408,7 +408,7 @@ void LoadCombatBackdrop(void)
 {
   UBYTE bVar1;
   
-  if (GameVars->unk_022 == 0) {
+  if (GameVars->dungeon_area == 0) {
     if ((GameVars->area_style == 1) || (GameVars->area_style == 2)) {
       bVar1 = GameVars->area_style;
     }
@@ -418,12 +418,12 @@ void LoadCombatBackdrop(void)
     LoadCombatTileset("WildCom1",(UWORD)bVar1,0);
   }
   else {
-    LoadCombatTileset("DungCom1",DAT_75f2c,0);
+    LoadCombatTileset("DungCom1",CurrentWallSet,0);
   }
   *(UBYTE *)(Combatants + 6) = 0;
   *(UBYTE *)(Combatants + 7) = 1;
   *(UBYTE *)(Combatants + 8) = 0;
-  if (GameVars->unk_022 == 0) {
+  if (GameVars->dungeon_area == 0) {
     GenerateWildernessMap();
   }
   else {

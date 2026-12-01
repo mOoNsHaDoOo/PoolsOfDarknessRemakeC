@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern volatile WORD DAT_76e88;
+extern volatile WORD RollScoresChoice;
 
 /*
  * AskRollScoresChoice   [$1e6c4, original module m1e6c4]
@@ -17,7 +17,7 @@ WORD AskRollScoresChoice(void)
   InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(1);
-  DAT_76e88 = RunGadgets((UBYTE *)0x0);
+  RollScoresChoice = RunGadgets((UBYTE *)0x0);
   EndGadgets();
-  return DAT_76e88;
+  return RollScoresChoice;
 }

@@ -16,7 +16,7 @@
 	xref	_SpellTargets
 	xref	_CastingSpell
 	xref	_SpellTargetCount
-	xref	_DAT_76c53
+	xref	_AreaSpell
 
 	section	text,code
 
@@ -28,7 +28,7 @@
 _SpellMassCharm:
 	link.w	a5,#$fffc
 	movem.l	d2-d6/a2,-(sp)
-	move.b	#1,_DAT_76c53(a4)
+	move.b	#1,_AreaSpell(a4)
 	moveq	#0,d5
 	moveq	#0,d3
 	moveq	#1,d2

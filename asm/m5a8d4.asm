@@ -103,20 +103,20 @@
 	xref	_DAT_74758
 	xref	_DAT_747a2
 	xref	_DAT_747fa
-	xref	_DAT_74800
+	xref	_MusicFilterOn
 	xref	_DAT_74876
 	xref	_DAT_7487a
 	xref	_DAT_74886
 	xref	_DOSBase
-	xref	_DAT_77f90
+	xref	_StartupStackPtr
 	xref	_SysBase
 	xref	_DAT_77f98
-	xref	_DAT_77fa2
-	xref	_DAT_77fa6
-	xref	_DAT_77faa
+	xref	_WBenchMsg
+	xref	_StartupArgv
+	xref	_StartupArgc
 	xref	_DAT_77fac
-	xref	_DAT_77fae
-	xref	_DAT_77fb6
+	xref	_CmdLineBuffer
+	xref	_ExitHandlerList
 	xref	_DAT_77fba
 	xref	_DAT_77fbe
 	xref	_DAT_77fc2
@@ -361,13 +361,13 @@ _LAB_5ab5e:
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
 _FUN_5ab88:
-	tst.l	_DAT_77fb6(a4)
+	tst.l	_ExitHandlerList(a4)
 	beq.w	_LAB_5aba2
-	movea.l	_DAT_77fb6(a4),a0
+	movea.l	_ExitHandlerList(a4),a0
 	movea.l	4(a0),a0
 	jsr	(a0)
-	movea.l	_DAT_77fb6(a4),a0
-	move.l	(a0),_DAT_77fb6(a4)
+	movea.l	_ExitHandlerList(a4),a0
+	move.l	(a0),_ExitHandlerList(a4)
 	bra.w	_FUN_5ab88
 _LAB_5aba2:
 	tst.l	_DAT_77fba(a4)
@@ -462,20 +462,20 @@ _LAB_5ac86:
 	dc.b	$42,$a7,$f3,$5f,$4e,$73
 _LAB_5ac8c:
 	movea.l	(sp)+,a5
-	tst.l	_DAT_77fa2(a4)
+	tst.l	_WBenchMsg(a4)
 	bne.w	_LAB_5acc4
-	tst.l	_DAT_77fae(a4)
+	tst.l	_CmdLineBuffer(a4)
 	beq.w	_LAB_5acc2
 	movea.w	_DAT_77fac(a4),a0
 	move.l	a0,d0
-	movea.l	_DAT_77fae(a4),a1
+	movea.l	_CmdLineBuffer(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
-	move.w	_DAT_77faa(a4),d0
+	move.w	_StartupArgc(a4),d0
 	addq.w	#1,d0
 	ext.l	d0
 	asl.l	#2,d0
-	movea.l	_DAT_77fa6(a4),a1
+	movea.l	_StartupArgv(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 _LAB_5acc2:
@@ -483,7 +483,7 @@ _LAB_5acc2:
 _LAB_5acc4:
 	movea.l	_SysBase(a4),a6
 	jsr	-132(a6)                           ; exec.library Forbid()
-	movea.l	_DAT_77fa2(a4),a1
+	movea.l	_WBenchMsg(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-378(a6)                           ; exec.library ReplyMsg(message:A1)
 _LAB_5acd8:
@@ -491,7 +491,7 @@ _LAB_5acd8:
 	movea.l	_SysBase(a4),a6
 	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
 	move.l	d3,d0
-	movea.l	_DAT_77f90(a4),sp
+	movea.l	_StartupStackPtr(a4),sp
 	rts
 
 ;----------------------------------------------------------------------
@@ -1271,7 +1271,7 @@ _LAB_5b7a4:
 	moveq	#1,d0
 	bra.w	_LAB_5b7c0
 _LAB_5b7ba:
-	move.w	_DAT_74800,d0
+	move.w	_MusicFilterOn,d0
 _LAB_5b7c0:
 	jsr	_FUN_5c2ba
 	bra.w	_LAB_5b81c

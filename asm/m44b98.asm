@@ -128,7 +128,7 @@
 	xref	_DAT_734f2
 	xref	_DAT_734f6
 	xref	_DAT_734fa
-	xref	_DAT_757b0
+	xref	_MenuSelection
 	xref	_DAT_757c0
 	xref	_DAT_758e8
 	xref	_DAT_758ec
@@ -265,12 +265,12 @@
 	xref	_DAT_7786c
 	xref	_DAT_77880
 	xref	_DAT_778f0
-	xref	_DAT_779be
+	xref	_SpellFromItem
 	xref	_DAT_77a3e
 	xref	_DAT_77a5a
-	xref	_DAT_77b7c
-	xref	_DAT_77b80
-	xref	_DAT_77c14
+	xref	_SpellMenuList
+	xref	_SpellMenuIds
+	xref	_SpellMenuItems
 
 	section	text,code
 
@@ -393,7 +393,7 @@ _InitSpellHandlers:
 	lea	_ALV_7068a(a4),a0
 	move.l	a0,_ChooseSpellTargetsHook(a4)
 	clr.b	_EffectAddSuppressed(a4)
-	clr.b	_DAT_779be(a4)
+	clr.b	_SpellFromItem(a4)
 	move.b	#1,_DAT_77a5a(a4)
 	lea	_SpellBlink,a0
 	move.l	a0,_DAT_75998(a4)
@@ -582,7 +582,7 @@ _SpellListMenu:
 	move.w	#1,-(sp)
 	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
 	clr.b	-89(a5)
-	move.b	#1,_DAT_757b0(a4)
+	move.b	#1,_MenuSelection(a4)
 	moveq	#0,d0
 	move.b	d5,d0
 	lea	10(sp),sp
@@ -698,7 +698,7 @@ _LAB_4523a:
 	move.b	d7,d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.l	_DAT_77b7c(a4),-(sp)
+	move.l	_SpellMenuList(a4),-(sp)
 	moveq	#0,d0
 	move.b	d4,d0
 	move.w	d0,-(sp)
@@ -717,7 +717,7 @@ _LAB_4523a:
 	cmpi.b	#$1b,d2
 	bne.w	_LAB_4523a
 _LAB_45288:
-	movea.l	_DAT_77b7c(a4),a2
+	movea.l	_SpellMenuList(a4),a2
 	moveq	#0,d3
 _LAB_4528e:
 	cmpa.l	-6(a5),a2
@@ -736,7 +736,7 @@ _LAB_452a2:
 _LAB_452ac:
 	moveq	#0,d0
 	move.w	d3,d0
-	lea	_DAT_77b80(a4),a0
+	lea	_SpellMenuIds(a4),a0
 	move.b	0(a0,d0.l),-1(a5)
 _LAB_452ba:
 	cmpi.b	#3,d5
@@ -744,10 +744,10 @@ _LAB_452ba:
 	moveq	#0,d0
 	move.w	d3,d0
 	asl.l	#2,d0
-	lea	_DAT_77c14(a4),a0
+	lea	_SpellMenuItems(a4),a0
 	move.l	0(a0,d0.l),_DAT_77a3e(a4)
 _LAB_452d0:
-	pea	_DAT_77b7c(a4)
+	pea	_SpellMenuList(a4)
 	jsr	_ALV_704ec(a4)                     ; far call -> _MenuFree
 	moveq	#0,d0
 	move.b	-1(a5),d0

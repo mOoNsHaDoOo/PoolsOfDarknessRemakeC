@@ -25,8 +25,8 @@
 	xref	_DAT_734b6
 	xref	_DAT_73536
 	xref	_CurrentPlayer
-	xref	_DAT_757b0
-	xref	_DAT_757c6
+	xref	_MenuSelection
+	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
 	xref	_DAT_757ca
 	xref	_DAT_757f0
@@ -56,7 +56,7 @@ _PartyOrderMenu:
 _LAB_11406:
 	cmpi.b	#2,d2
 	beq.w	_LAB_1152a
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_1141c
 	cmpi.b	#$1b,d2
 	beq.w	_LAB_1152a
@@ -75,15 +75,15 @@ _LAB_1143e:
 	clr.b	_MenuEntries(a4)
 _LAB_11442:
 	move.b	#2,_DAT_757ca(a4)
-	move.b	d3,_DAT_757b0(a4)
+	move.b	d3,_MenuSelection(a4)
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_73536(a4),-(sp)
 	move.l	_DAT_734b6(a4),-(sp)
 	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d2
-	move.b	_DAT_757b0(a4),d3
-	tst.b	_DAT_757c6(a4)
+	move.b	_MenuSelection(a4),d3
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	12(sp),sp
 	beq.w	_LAB_114da
 	jsr	_IsPartyOrderMoving
@@ -135,7 +135,7 @@ _LAB_114d8:
 _LAB_114da:
 	cmpi.b	#2,d2
 	bcs.w	_LAB_114ec
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	beq.w	_LAB_11526
 	cmpi.b	#$1b,d2
 	bne.w	_LAB_11526

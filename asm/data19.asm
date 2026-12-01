@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_76ad4
+	xdef	_TextRow
 	xdef	_DAT_76ad5
 	xdef	_DAT_76ad6
 	xdef	_DAT_76ad8
@@ -13,7 +13,7 @@
 	xdef	_DAT_76add
 	xdef	_DAT_76ade
 	xdef	_DAT_76adf
-	xdef	_DAT_76ae0
+	xdef	_ItemPool
 	xdef	_DAT_76ae2
 	xdef	_DAT_76ae4
 	xdef	_PooledMoney
@@ -21,53 +21,53 @@
 	xdef	_DAT_76c48
 	xdef	_TreasureItems
 	xdef	_DAT_76c50
-	xdef	_DAT_76c51
+	xdef	_TargetY
 	xdef	_SpellTargetCount
-	xdef	_DAT_76c53
+	xdef	_AreaSpell
 	xdef	_DAT_76c54
 	xdef	_DAT_76c58
-	xdef	_DAT_76d44
+	xdef	_AreaCount
 	xdef	_DAT_76d45
-	xdef	_DAT_76d46
-	xdef	_DAT_76d48
+	xdef	_TargetCursorX
+	xdef	_TargetCursorY
 	xdef	_DAT_76d4a
 	xdef	_DAT_76d4b
 	xdef	_DAT_76d4c
-	xdef	_DAT_76d4e
-	xdef	_DAT_76d50
-	xdef	_DAT_76e44
-	xdef	_DAT_76e45
-	xdef	_DAT_76e46
-	xdef	_DAT_76e47
-	xdef	_DAT_76e48
-	xdef	_DAT_76e4a
-	xdef	_DAT_76e4e
-	xdef	_DAT_76e4f
-	xdef	_DAT_76e50
+	xdef	_AimTargetIndex
+	xdef	_AimTargets
+	xdef	_AimTargetCount
+	xdef	_AimPrevX
+	xdef	_AimPrevY
+	xdef	_AimTargetX
+	xdef	_AimTargetY
+	xdef	_AimTarget
+	xdef	_AimRange
+	xdef	_AimCycleStep
+	xdef	_AimKey
 	xdef	_CheatCode
-	xdef	_DAT_76e68
-	xdef	_DAT_76e77
-	xdef	_DAT_76e78
-	xdef	_DAT_76e7a
-	xdef	_DAT_76e7c
-	xdef	_DAT_76e7e
-	xdef	_DAT_76e80
+	xdef	_AreaTargetGrid
+	xdef	_SavedIconHead
+	xdef	_HeadGridRow
+	xdef	_HeadGridCol
+	xdef	_SavedIconBody
+	xdef	_BodyGridRow
+	xdef	_BodyGridCol
 	xdef	_EditorCancelled
-	xdef	_DAT_76e84
+	xdef	_EditIconHead
 	xdef	_DAT_76e85
-	xdef	_DAT_76e86
+	xdef	_EditIconBody
 	xdef	_DAT_76e87
-	xdef	_DAT_76e88
+	xdef	_RollScoresChoice
 	xdef	_DAT_76e8a
-	xdef	_DAT_76e8b
+	xdef	_FreeTraining
 	xdef	_NewCharacter
-	xdef	_DAT_76e90
-	xdef	_DAT_76e91
-	xdef	_DAT_76e92
+	xdef	_ClassAlignmentCount
+	xdef	_AlignmentAllowed
+	xdef	_MoralAxisFitFound
 	xdef	_DAT_76e93
-	xdef	_DAT_76e94
+	xdef	_LawAxisFitFound
 	xdef	_DAT_76e95
-	xdef	_DAT_76e96
+	xdef	_ItemDataBlock
 	xdef	_DAT_76ea2
 	xdef	_EclPC
 	xdef	_EclCode
@@ -89,17 +89,17 @@
 	xdef	_DAT_76f30
 	xdef	_DAT_76f31
 	xdef	_DAT_76f32
-	xdef	_DAT_76f6e
-	xdef	_DAT_76f96
+	xdef	_EclStrings
+	xdef	_EclStringBuffer
 	xdef	_DAT_76fbe
 	xdef	_DAT_772aa
 	xdef	_DAT_772b6
-	xdef	_DAT_772b7
+	xdef	_AreaJustEntered
 	xdef	_DAT_772b8
 	xdef	_DAT_772b9
 	xdef	_NextMonsterIconSlot
-	xdef	_DAT_772bc
-	xdef	_DAT_772c0
+	xdef	_EclReturnStack
+	xdef	_EclCompareFlags
 	xdef	_DAT_772c1
 	xdef	_DAT_772c2
 	xdef	_DAT_772c3
@@ -110,21 +110,21 @@
 	xdef	_EclEntryCamp
 	xdef	_EclEntryAfterCamp
 	xdef	_EclEntryStart
-	xdef	_DAT_772d0
+	xdef	_GameJustLoaded
 	xdef	_DAT_772d1
-	xdef	_DAT_772d2
+	xdef	_PlayerPool
 	xdef	_DAT_772d4
 	xdef	_DAT_772d6
-	xdef	_DAT_77432
+	xdef	_AreaViewMode
 	xdef	_DAT_77433
-	xdef	_DAT_77434
+	xdef	_EventPicture
 	xdef	_DAT_77435
-	xdef	_DAT_77436
+	xdef	_PicFilePicture
 	xdef	_DAT_7743a
 	xdef	_DAT_7743b
 
 	section	__MERGED,bss
-_DAT_76ad4:
+_TextRow:
 	ds.b	1
 _DAT_76ad5:
 	ds.b	1
@@ -142,7 +142,7 @@ _DAT_76ade:
 	ds.b	1
 _DAT_76adf:
 	ds.b	1
-_DAT_76ae0:
+_ItemPool:
 	ds.b	2
 _DAT_76ae2:
 	ds.b	2
@@ -158,25 +158,25 @@ _TreasureItems:
 	ds.b	4
 _DAT_76c50:
 	ds.b	1
-_DAT_76c51:
+_TargetY:
 	ds.b	1
 _SpellTargetCount:
 	ds.b	1
-_DAT_76c53:
+_AreaSpell:
 	ds.b	1
 _DAT_76c54:
 	ds.b	4
 _DAT_76c58:
 	ds.b	236
-_DAT_76d44:
+_AreaCount:
 	ds.b	1
 _DAT_76d45:
 	ds.b	1
-_DAT_76d46:
+_TargetCursorX:
 	ds.b	1
 _DAT_76d47:
 	ds.b	1
-_DAT_76d48:
+_TargetCursorY:
 	ds.b	1
 _DAT_76d49:
 	ds.b	1
@@ -188,75 +188,75 @@ _DAT_76d4c:
 	ds.b	1
 _DAT_76d4d:
 	ds.b	1
-_DAT_76d4e:
+_AimTargetIndex:
 	ds.b	2
-_DAT_76d50:
+_AimTargets:
 	ds.b	244
-_DAT_76e44:
+_AimTargetCount:
 	ds.b	1
-_DAT_76e45:
+_AimPrevX:
 	ds.b	1
-_DAT_76e46:
+_AimPrevY:
 	ds.b	1
-_DAT_76e47:
+_AimTargetX:
 	ds.b	1
-_DAT_76e48:
+_AimTargetY:
 	ds.b	2
-_DAT_76e4a:
+_AimTarget:
 	ds.b	4
-_DAT_76e4e:
+_AimRange:
 	ds.b	1
-_DAT_76e4f:
+_AimCycleStep:
 	ds.b	1
-_DAT_76e50:
+_AimKey:
 	ds.b	2
 _CheatCode:
 	ds.b	22
-_DAT_76e68:
+_AreaTargetGrid:
 	ds.b	15
-_DAT_76e77:
+_SavedIconHead:
 	ds.b	1
-_DAT_76e78:
+_HeadGridRow:
 	ds.b	2
-_DAT_76e7a:
+_HeadGridCol:
 	ds.b	2
-_DAT_76e7c:
+_SavedIconBody:
 	ds.b	2
-_DAT_76e7e:
+_BodyGridRow:
 	ds.b	2
-_DAT_76e80:
+_BodyGridCol:
 	ds.b	2
 _EditorCancelled:
 	ds.b	2
-_DAT_76e84:
+_EditIconHead:
 	ds.b	1
 _DAT_76e85:
 	ds.b	1
-_DAT_76e86:
+_EditIconBody:
 	ds.b	1
 _DAT_76e87:
 	ds.b	1
-_DAT_76e88:
+_RollScoresChoice:
 	ds.b	2
 _DAT_76e8a:
 	ds.b	1
-_DAT_76e8b:
+_FreeTraining:
 	ds.b	1
 _NewCharacter:
 	ds.b	4
-_DAT_76e90:
+_ClassAlignmentCount:
 	ds.b	1
-_DAT_76e91:
+_AlignmentAllowed:
 	ds.b	1
-_DAT_76e92:
+_MoralAxisFitFound:
 	ds.b	1
 _DAT_76e93:
 	ds.b	1
-_DAT_76e94:
+_LawAxisFitFound:
 	ds.b	1
 _DAT_76e95:
 	ds.b	1
-_DAT_76e96:
+_ItemDataBlock:
 	ds.b	12
 _DAT_76ea2:
 	ds.b	2
@@ -300,9 +300,9 @@ _DAT_76f31:
 	ds.b	1
 _DAT_76f32:
 	ds.b	60
-_DAT_76f6e:
+_EclStrings:
 	ds.b	40
-_DAT_76f96:
+_EclStringBuffer:
 	ds.b	40
 _DAT_76fbe:
 	ds.b	748
@@ -310,7 +310,7 @@ _DAT_772aa:
 	ds.b	12
 _DAT_772b6:
 	ds.b	1
-_DAT_772b7:
+_AreaJustEntered:
 	ds.b	1
 _DAT_772b8:
 	ds.b	1
@@ -318,11 +318,11 @@ _DAT_772b9:
 	ds.b	1
 _NextMonsterIconSlot:
 	ds.b	2
-_DAT_772bc:
+_EclReturnStack:
 	ds.b	3
 _DAT_772bf:
 	ds.b	1
-_DAT_772c0:
+_EclCompareFlags:
 	ds.b	1
 _DAT_772c1:
 	ds.b	1
@@ -344,25 +344,25 @@ _EclEntryAfterCamp:
 	ds.b	2
 _EclEntryStart:
 	ds.b	2
-_DAT_772d0:
+_GameJustLoaded:
 	ds.b	1
 _DAT_772d1:
 	ds.b	1
-_DAT_772d2:
+_PlayerPool:
 	ds.b	2
 _DAT_772d4:
 	ds.b	2
 _DAT_772d6:
 	ds.b	348
-_DAT_77432:
+_AreaViewMode:
 	ds.b	1
 _DAT_77433:
 	ds.b	1
-_DAT_77434:
+_EventPicture:
 	ds.b	1
 _DAT_77435:
 	ds.b	1
-_DAT_77436:
+_PicFilePicture:
 	ds.b	4
 _DAT_7743a:
 	ds.b	1

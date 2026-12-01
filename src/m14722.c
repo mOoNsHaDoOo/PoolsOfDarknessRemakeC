@@ -7,11 +7,11 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern UBYTE * volatile DAT_734ba;
 extern UBYTE * volatile DAT_7353a;
-extern volatile BYTE DAT_757c6;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_1483a[];
 extern __far UBYTE LAB_14845;
 extern volatile UBYTE MenuEntries;
+extern volatile BYTE SpecialChoiceFlag;
 
 /*
  * CombatSpeedMenu   [$14722, original module m14722]
@@ -43,7 +43,7 @@ void CombatSpeedMenu(void)
     }
     MenuAddEntry(2,&(*(UBYTE *)((UBYTE *)frame_ + 2)));
     bVar3 = ChooseMenu((LONG)((UBYTE *)((UBYTE *)frame_ + 3)),DAT_7353a,0,0);
-    if (DAT_757c6 != '\0') {
+    if (SpecialChoiceFlag != '\0') {
       uVar2 = (UWORD)bVar3;
       if (uVar2 == 0x1b) {
         bVar3 = 2;

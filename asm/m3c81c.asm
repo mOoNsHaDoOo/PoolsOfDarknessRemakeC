@@ -37,8 +37,8 @@
 	xref	_DAT_7353e
 	xref	_CurrentPlayer
 	xref	_GameVars
-	xref	_DAT_757b0
-	xref	_DAT_757c6
+	xref	_MenuSelection
+	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
 	xref	_GameMode
 	xref	_PartyX
@@ -49,8 +49,8 @@
 	xref	_CheatCode
 	xref	_EclPC
 	xref	_EclEntryAfterStep
-	xref	_DAT_77432
-	xref	_DAT_779f7
+	xref	_AreaViewMode
+	xref	_BackdropChanged
 	xref	_DAT_77a05
 
 	section	text,code
@@ -133,7 +133,7 @@ _ExploreMenu:
 	movem.l	d2-d7,-(sp)
 	movea.l	_GameVars(a4),a0
 	clr.b	3(a0)
-	move.b	_DAT_757b0(a4),d4
+	move.b	_MenuSelection(a4),d4
 	move.b	_GameMode(a4),d0
 	ext.w	d0
 	bra.w	_LAB_3cef4
@@ -155,16 +155,16 @@ _LAB_3ca62:
 _LAB_3ca74:
 	cmpi.b	#6,d5
 	bls.w	_LAB_3ca62
-	move.b	d4,_DAT_757b0(a4)
+	move.b	d4,_MenuSelection(a4)
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_ExploreMenuChoice
 	move.b	d0,d2
-	move.b	_DAT_757b0(a4),d4
+	move.b	_MenuSelection(a4),d4
 	move.b	#1,_DAT_7695a(a4)
-	tst.b	_DAT_757c6(a4)
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	12(sp),sp
 	bne.w	_LAB_3cbe8
 	moveq	#0,d0
@@ -188,15 +188,15 @@ _LAB_3cabe:
 	addq.w	#8,sp
 	bne.w	_LAB_3cb18
 _LAB_3cae2:
-	tst.b	_DAT_77432(a4)
+	tst.b	_AreaViewMode(a4)
 	bne.w	_LAB_3caec
 	moveq	#1,d0
 	bra.w	_LAB_3caee
 _LAB_3caec:
 	moveq	#0,d0
 _LAB_3caee:
-	move.b	d0,_DAT_77432(a4)
-	move.b	#1,_DAT_779f7(a4)
+	move.b	d0,_AreaViewMode(a4)
+	move.b	#1,_BackdropChanged(a4)
 	moveq	#0,d0
 	move.b	_PartyFacing(a4),d0
 	move.w	d0,-(sp)
@@ -441,7 +441,7 @@ _LAB_3cd7c:
 	pea	-2(a5)
 	move.w	#4,-(sp)
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
-	move.b	d4,_DAT_757b0(a4)
+	move.b	d4,_MenuSelection(a4)
 	movea.l	_GameVars(a4),a0
 	move.b	37(a0),d7
 	movea.l	_GameVars(a4),a0
@@ -458,8 +458,8 @@ _LAB_3cd7c:
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_OverlandMenuChoice
 	move.b	d0,d2
-	move.b	_DAT_757b0(a4),d4
-	tst.b	_DAT_757c6(a4)
+	move.b	_MenuSelection(a4),d4
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	22(sp),sp
 	bne.w	_LAB_3ce04
 	moveq	#0,d0
@@ -488,7 +488,7 @@ _LAB_3ce08:
 	pea	-2(a5)
 	move.w	#4,-(sp)
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
-	move.b	d4,_DAT_757b0(a4)
+	move.b	d4,_MenuSelection(a4)
 	movea.l	_GameVars(a4),a0
 	move.b	37(a0),d7
 	movea.l	_GameVars(a4),a0
@@ -505,8 +505,8 @@ _LAB_3ce08:
 	move.l	_DAT_7347a(a4),-(sp)
 	jsr	_OverlandMenuChoice
 	move.b	d0,d2
-	move.b	_DAT_757b0(a4),d4
-	tst.b	_DAT_757c6(a4)
+	move.b	_MenuSelection(a4),d4
+	tst.b	_SpecialChoiceFlag(a4)
 	lea	30(sp),sp
 	bne.w	_LAB_3ce74
 	cmpi.b	#4,d2

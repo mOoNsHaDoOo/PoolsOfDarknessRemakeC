@@ -5,7 +5,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_74e20;
+extern UBYTE * volatile CurrentListBox;
 
 /*
  * ListBoxScrollBar   [$34c80, original module m33fc6_1]
@@ -18,27 +18,27 @@ void ListBoxScrollBar(WORD p1,WORD p2)
                     /* WARNING: Switch is manually overridden */
     switch(p2 + 2U) {
     case 0:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) - (*(WORD *)(DAT_74e20 + 4) + -1),
-                      *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      ListBoxScrollTo(*(WORD *)(CurrentListBox + 10) - (*(WORD *)(CurrentListBox + 4) + -1),
+                      *(WORD *)(CurrentListBox + 0xc),1,CurrentListBox);
       break;
     case 1:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) + -1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20
+      ListBoxScrollTo(*(WORD *)(CurrentListBox + 10) + -1,*(WORD *)(CurrentListBox + 0xc),1,CurrentListBox
                      );
       break;
     case 2:
       goto switchD_00034d3a_caseD_0;
     case 3:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10) + 1,*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20)
+      ListBoxScrollTo(*(WORD *)(CurrentListBox + 10) + 1,*(WORD *)(CurrentListBox + 0xc),1,CurrentListBox)
       ;
       break;
     case 4:
-      ListBoxScrollTo(*(WORD *)(DAT_74e20 + 4) + -1 + *(WORD *)(DAT_74e20 + 10),
-                      *(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+      ListBoxScrollTo(*(WORD *)(CurrentListBox + 4) + -1 + *(WORD *)(CurrentListBox + 10),
+                      *(WORD *)(CurrentListBox + 0xc),1,CurrentListBox);
     }
   }
   else {
 switchD_00034d3a_caseD_0:
-    ListBoxScrollTo(*(WORD *)(DAT_74e20 + 10),*(WORD *)(DAT_74e20 + 0xc),1,DAT_74e20);
+    ListBoxScrollTo(*(WORD *)(CurrentListBox + 10),*(WORD *)(CurrentListBox + 0xc),1,CurrentListBox);
   }
   return;
 }
@@ -54,7 +54,7 @@ void ListBoxInit(UBYTE *p1,WORD p2)
   WORD p1_00;
   WORD p2_00;
   
-  DAT_74e20 = p1;
+  CurrentListBox = p1;
   iVar1 = *(WORD *)(p1 + 4);
   p1_00 = *(WORD *)(p1 + 10);
   p2_00 = *(WORD *)(p1 + 0xc);

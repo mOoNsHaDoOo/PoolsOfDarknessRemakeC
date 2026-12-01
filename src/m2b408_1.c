@@ -5,8 +5,8 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UWORD * volatile DAT_757c2;
-extern volatile UWORD DAT_76ae0;
+extern volatile UWORD ItemPool;
+extern UWORD * volatile TextListPool;
 
 /*
  * InitTextListPool   [$2baba, original module m2b408_1]
@@ -15,6 +15,6 @@ extern volatile UWORD DAT_76ae0;
 void InitTextListPool(void)
 
 {
-  DAT_757c2 = &DAT_76ae0;
+  TextListPool = &ItemPool;
   return;
 }

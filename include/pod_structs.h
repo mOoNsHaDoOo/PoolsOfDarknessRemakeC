@@ -206,7 +206,7 @@ struct Player {
     UBYTE pad_193;                    /* +$193: alignment byte at the end of the record */
 };
 
-/* Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ($402 bytes) */
+/* Game state block saved with the game ($400 bytes from GameVars + 1: GameVars points one byte before it, the ECL variables are 1-based). ECL variable N is GameVars + N; the variables $10 (party detects magic), $11/$23 (facing), $2D (square flags), $32 (wall ahead), $34/$35 (x, y) are computed by EclReadVar instead. ($402 bytes) */
 struct GameVars {
     UBYTE unk_000, unk_001;              /* +$00..+$01: not known yet */
     UBYTE no_magic;                   /* +$02: non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI) */
@@ -237,7 +237,9 @@ struct GameVars {
     UBYTE no_combat_xp;               /* +$1F: non zero: no experience after the combat (AwardExperience) */
     UBYTE party_count;                /* +$20: members in the party (max 8) */
     UBYTE left_area;                  /* +$21: set when a step leaves the 16x16 area */
-    UBYTE unk_022, unk_023, unk_024;      /* +$22..+$24: not known yet */
+    UBYTE dungeon_area;               /* +$22: 1: dungeon area (3D view, facing in 4 steps for ECL var $11, dungeon combat backdrop) */
+    UBYTE unk_023;                      /* +$23..+$23: not known yet */
+    UBYTE full_frame;                 /* +$24: 1 on the overland map: full-screen picture frame instead of the party list (DrawPictureFrame) */
     UBYTE overland_x;                 /* +$25: overland map: column (0..37) */
     UBYTE overland_y;                 /* +$26: overland map: row */
     UBYTE difficulty;                 /* +$27: difficulty level (DifficultyMenu; 3 at start; used by AttackRoll) */
@@ -479,5 +481,13 @@ struct Gadget {
 #define EF_FIRE_TOUCH    121   /* effect $79: "Fire Touch" (EffectNames, DATA $71FA8) */
 #define EF_IRON_SKIN     122   /* effect $7A: "Iron Skin" (EffectNames, DATA $71FA8) */
 #define EF_SHIELDED_BY_MIND_BLANK 123   /* effect $7B: "Shielded by Mind Blank" (EffectNames, DATA $71FA8) */
+#define GM_PARTY_MENU    0   /* GameMode: party/load menu */
+#define GM_SHOP          1   /* GameMode: shop or temple */
+#define GM_CAMP          2   /* GameMode: camp */
+#define GM_OVERLAND      3   /* GameMode: overland map */
+#define GM_EXPLORE       4   /* GameMode: exploring an area (3D view) */
+#define GM_COMBAT        5   /* GameMode: combat */
+#define GM_AFTER_COMBAT  6   /* GameMode: after the combat (treasure) */
+#define GM_VAULT         10   /* GameMode: vault */
 
 #endif
