@@ -17,7 +17,7 @@ convertiti), leggibile e commentato.
 | Cross-check con Ghidra | 90.660 istruzioni in comune, **0 disaccordi di lunghezza**, 2 soli conflitti di confine, entrambi analizzati (`docs/CROSSCHECK.md`) |
 | Round trip ASM | il file unico rigenera con vasm un eseguibile **identico** (codice, dati, rilocazioni) — `make verify` |
 | Build modulare SAS/C | 353 moduli `asm/m*.asm` + `asm/data*.asm`, assemblati con SAS/C `asm`, linkati con `slink`; gira in FS-UAE |
-| C generato | funzioni convertite automaticamente in `src/mXXXXX.c` (elenco in `c_funcs.txt`), ognuna **verificata per equivalenza** con l'originale dal test differenziale (`tools/difftest.py`) |
+| C generato | funzioni convertite automaticamente in `src/<nome>.c` (elenco in `c_funcs.txt`), ognuna **verificata per equivalenza** con l'originale dal test differenziale (`tools/difftest.py`) |
 | C leggibile | funzioni riscritte a mano con nomi, strutture e commenti (`src/rest.c`, ...), verificate allo stesso modo; strutture in `include/pod_structs.h`, nomi in `tools/names.json` |
 
 ### Stato della conversione (ultimo giro)
@@ -117,13 +117,30 @@ scritti a mano. Un nome uguale a una funzione dell'NDK 1.3 viene rifiutato
 ```
 asm/            sorgenti assembler generati (un file per modulo oggetto Lattice
                 originale; data*.asm = l'hunk DATA nell'ordine originale)
-src/            funzioni ricostruite in C89 (SAS/C 6.58, SHORTINTEGERS)
-include/        pod.h e header: tipi, prototipi, strutture, chiamate AmigaOS 1.3
+src/            funzioni ricostruite in C89 (SAS/C 6.58, SHORTINTEGERS),
+                un file per modulo del programma originale
+include/        pod.h e header: tipi, strutture, chiamate AmigaOS 1.3 e un
+                header di prototipi per modulo (<nome>.h)
 tools/          tutta la catena di analisi e build (Python + script Ghidra)
 docs/           documentazione tecnica
 c_funcs.txt     funzioni prese dal C invece che dall'assembler
 c_skip.txt      funzioni lasciate in assembler (e perché)
 ```
+
+## Nomi dei file
+
+Il programma originale era composto da moduli oggetto separati (il
+linker li ha messi uno dopo l'altro); la ricostruzione li conserva: ogni
+modulo è `asm/mNNNNN.asm` (NNNNN = indirizzo d'inizio) e la sua parte in C è
+`src/<nome>.c`, con i prototipi in `include/<nome>.h`. Il nome dice che cosa
+c'è nel modulo: è quello della sua funzione più grande (per esempio
+`check_combat_outcome`), o un nome scelto a mano quando il modulo contiene
+più argomenti (`combat_outcome`, `ecl_menus`, `sound_driver`, ...); la
+tabella è `tools/file_names.json`, generata da `tools/gen_file_names.py`.
+L'intestazione di ogni file dice il modulo originale, l'intervallo di
+indirizzi e le funzioni che contiene; `include/pod_protos.h` include tutti
+gli header dei moduli. Un modulo con funzioni dai tipi incompatibili è
+diviso in `<nome>.c`, `<nome>_1.c`, ...
 
 ## Catena di strumenti
 

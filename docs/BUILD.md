@@ -36,7 +36,7 @@ spiazzamenti A4 cambiano di 2 ma sono tutti simbolici.
 ```
 asm/m*.asm      ->  SAS/C asm  ->  build/obj/*.o
 asm/data*.asm   ->  SAS/C asm  ->  build/obj/data*.o   (l'hunk DATA, in ordine)
-src/*.c         ->  SAS/C sc   ->  build/cobj/*.o
+src/*.c         ->  SAS/C sc   ->  build/cobj/*.o   (src/<nome>.c: tools/file_names.json)
 slink  (SMALLCODE SMALLDATA, sc.lib per gli helper aritmetici)  -> build/pod
 ```
 
