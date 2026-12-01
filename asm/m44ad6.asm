@@ -4,90 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_GazeAttack
-	xref	_ALV_70222
-	xref	_ALV_7023a
-	xref	_ALV_70240
-	xref	_ALV_70732
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_ALV_7076e
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
-	xref	_DAT_7590c
-	xref	_ChooseSpellTargetsHook
-	xref	_DamageType
-	xref	_DAT_76c50
-	xref	_TargetY
-	xref	_AreaSpell
+	xref	_GazeAttack
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _GazeAttack   [$44ad6]
-; called from: _InitSpellHandlersPart1
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_GazeAttack:
-	link.w	a5,#$fffe
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a2
-	pea	-1(a5)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	movea.l	_ChooseSpellTargetsHook(a4),a0
-	jsr	(a0)
-	tst.b	-1(a5)
-	addq.w	#8,sp
-	beq.w	_LAB_44b8a
-	move.b	#1,_AreaSpell(a4)
-	move.w	#$10,_DamageType(a4)
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_44b92(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.l	_FirstSpellTarget(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
-	move.b	d0,d2
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
-	move.w	#$13,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
-	move.w	#$32,-(sp)
-	move.w	#4,-(sp)
-	move.b	_TargetY(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
-	move.b	#$a,_CastingSpell(a4)
-	movea.l	_DAT_7590c(a4),a0
-	jsr	(a0)
-	clr.b	_AreaSpell(a4)
-	lea	44(sp),sp
-_LAB_44b8a:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
+; _GazeAttack [$44ad6-$44b92] is implemented in C (src/)
 _LAB_44b92:
 	dc.b	'gazes',0
 

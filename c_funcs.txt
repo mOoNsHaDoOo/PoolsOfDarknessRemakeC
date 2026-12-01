@@ -31,6 +31,7 @@
 0x11bb6 ComputeHealTime
 0x11d14 ComputeCureTime
 0x11ed2 DistributeHealing
+0x11f2e CampFix
 0x12372 CampFixParty
 0x12566 CampMenu
 0x12792 SetGameTime
@@ -46,7 +47,9 @@
 0x131a2 RestStudyTick
 0x13234 RestHourlyStudyTick
 0x13498 FUN_13498
+0x1349a EndCombatCleanup
 0x137fa BuildTurnOrder
+0x138e2 CombatMainLoop
 0x13a64 CombatantTurn
 0x13b8e PlayerCombatTurn
 0x13f6c BuildCombatMenu
@@ -204,6 +207,7 @@
 0x21e98 RemoveEffect
 0x21f76 CheckMagicResistance
 0x21fee EffectEventCheck
+0x22124 CallEffectHandler
 0x22176 TriggerEvent
 0x22cee EclAttackHits
 0x22d80 AttackRoll
@@ -565,6 +569,7 @@
 0x3430c AdjustLevelHitPoints
 0x34528 ConHpAdjustment
 0x345aa ListBoxCount
+0x345ec ListBoxScrollTo
 0x34a28 ListBoxPageScroll
 0x34a82 ListBoxClick
 0x34c80 ListBoxScrollBar
@@ -603,6 +608,7 @@
 0x37798 LineOfSight
 0x37ed4 MenuAddEntry
 0x37f0a MenuInitEntries
+0x37f40 ButtonClassProc
 0x38160 InstallButtonClass
 0x38174 PartyListReclicked
 0x3817c SetPartyListReclicked
@@ -806,6 +812,7 @@
 0x42f08 SpellCureLightWoundsAlt
 0x42f7e SpellBestowCurseAlt
 0x42f9e SpellRestoration
+0x43156 SpellEnergyDrain
 0x43178 SpellDestruction
 0x43200 SpellResurrection
 0x43264 SpellHoldAnimal
@@ -825,6 +832,9 @@
 0x4417a SpellSummon
 0x445ea ItemHoldsSpells
 0x4482c BreathPoison
+0x449c8 BreathLightning
+0x44ad6 GazeAttack
+0x44b98 InitSpellHandlersPart1
 0x44fde CanUseSpellClass
 0x450f2 SpellListMenu
 0x452ee AddSpellMenuEntry
@@ -893,6 +903,7 @@
 0x4a54c TempleNeutralizePoison
 0x4a61c TempleRemoveCurse
 0x4a696 TempleStoneToFlesh
+0x4a6e8 TempleRestoration
 0x4a74e TempleHealMenu
 0x4aa02 FullyRestoreParty
 0x4ab7c TempleMenu
@@ -981,12 +992,15 @@
 0x4f008 MusicVoicesActive
 0x4f036 SetMusicEnabled
 0x4f05e UpdateMusic
+0x4f06a CallMusicHook
 0x4f07e SongTimeToTicks
 0x4f100 ReadMusicFile
+0x4f1bc LoadSongLibrary
 0x4f206 AllocMusicBuffer
 0x4f248 PlayMusic
 0x4f278 StartSongVoices
 0x4f354 StartSong
+0x4f5ee AskForDisk
 0x4f784 ReadFileToEnd
 0x4f7b0 BuildDiskPath
 0x4fa6e LoadFromDisk
@@ -1221,6 +1235,7 @@
 0x572ae SetVoiceInstrument
 0x572d0 SoundTone
 0x57410 SoundNote
+0x57486 StartAudioIO
 0x574ba ErrorBuzz
 0x574f8 AllocSampleBuffer
 0x5750c FreeSampleBuffer
@@ -1240,10 +1255,12 @@
 0x587b0 BeginGadgets
 0x587c6 AddUiGadget
 0x58c28 UpdateGadgetPointer
+0x58d6a GadgetBroadcast
 0x58dbc GadgetQueryHandler
 0x58e2e SliderKnobPos
 0x58ef2 SliderDrawKnob
 0x59060 SliderUpdate
+0x590c4 SliderArrowRepeat
 0x592cc SliderDragKnob
 0x5995a MouseButtonEvent
 0x59a70 InputPollNop

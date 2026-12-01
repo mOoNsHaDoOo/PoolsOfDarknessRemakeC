@@ -4,43 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_LoadSongLibrary
+	xdef	_LAB_4f202
 	xdef	_LAB_4f22a
-	xref	_ReadMusicFile
+	xref	_LoadSongLibrary
 	xref	_AllocMusicBuffer
-	xref	_MusicTick
-	xref	_ALV_708e2
-	xref	_ALV_70aaa
-	xref	_ALV_70be8
-	xref	_MusicTickHook
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _LoadSongLibrary (unreferenced)   [$4f1bc]
-; stack parameters: 4(sp) byte, 6(sp) long
-;----------------------------------------------------------------------
-_LoadSongLibrary:
-	link.w	a5,#$ffb0
-	move.l	10(a5),-(sp)
-	pea	-79(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#1,-(sp)
-	pea	_LAB_4f202(pc)
-	pea	-79(a5)
-	jsr	_ALV_70aaa(a4)                     ; far call -> _SetFileExtension
-	pea	_ReadMusicFile
-	clr.w	-(sp)
-	pea	-79(a5)
-	move.b	9(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
-	lea	_MusicTick,a0
-	move.l	a0,_MusicTickHook(a4)
-	lea	30(sp),sp
-	unlk	a5
-	rts
+; _LoadSongLibrary [$4f1bc-$4f202] is implemented in C (src/)
 _LAB_4f202:
 	dc.b	$73,$6c,$62,$00
 

@@ -4,22 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_EndCombatCleanup
 	xdef	_CheckOldAge
 	xref	_FUN_13498
+	xref	_EndCombatCleanup
 	xref	_ALV_700f6
-	xref	_ALV_70144
 	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_ALV_702e2
 	xref	_ALV_70372
 	xref	_ALV_7038a
 	xref	_ALV_703a2
-	xref	_ALV_7059a
 	xref	_ALV_705d0
-	xref	_ALV_7068a
-	xref	_ALV_7069c
-	xref	_ALV_706ae
 	xref	_ALV_70be8
 	xref	_DAT_70ca4
 	xref	_DAT_731ba
@@ -35,84 +28,12 @@
 	xref	_DAT_737fa
 	xref	_PartyList
 	xref	_DAT_75b81
-	xref	_CloudList
-	xref	_CloudPool
-	xref	_EnemySideCount
-	xref	_CombatTilesetPic
-	xref	_ChooseSpellTargetsHook
 
 	section	text,code
 
 ; _FUN_13498 [$13498-$1349a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EndCombatCleanup   [$1349a]
-; called from: _CombatMainLoop
-; stack parameters: none
-;----------------------------------------------------------------------
-_EndCombatCleanup:
-	link.w	a5,#$fffc
-	movem.l	d2/a2-a3,-(sp)
-_LAB_134a2:
-	tst.l	_CloudList(a4)
-	beq.w	_LAB_134ca
-	movea.l	_CloudList(a4),a0
-	movea.l	4(a0),a3
-	pea	_CloudPool(a4)
-	move.w	#$22,-(sp)
-	move.l	_CloudList(a4),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
-	move.l	a3,_CloudList(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_134a2
-_LAB_134ca:
-	movea.l	_PartyList(a4),a2
-_LAB_134ce:
-	move.l	a2,d0
-	beq.w	_LAB_1350e
-	pea	-4(a5)
-	move.w	#$b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_13502
-	tst.b	94(a2)
-	bne.w	_LAB_13502
-	cmpi.b	#1,_EnemySideCount(a4)
-	bls.w	_LAB_134fe
-	move.b	#3,94(a2)
-	bra.w	_LAB_13502
-_LAB_134fe:
-	clr.b	94(a2)
-_LAB_13502:
-	move.l	a2,-(sp)
-	jsr	_ALV_70144(a4)                     ; far call -> _DropEffects
-	movea.l	(a2),a2
-	addq.w	#4,sp
-	bra.w	_LAB_134ce
-_LAB_1350e:
-	jsr	_ALV_706ae(a4)                     ; far call -> _FreeCombatTileset
-	move.b	#$94,d2
-	bra.w	_LAB_13526
-_LAB_13518:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7069c(a4)                     ; far call -> _FreeCombatIcon
-	addq.w	#2,sp
-	addq.b	#1,d2
-_LAB_13526:
-	cmpi.b	#$99,d2
-	bcs.w	_LAB_13518
-	pea	_CombatTilesetPic(a4)
-	jsr	_ALV_702e2(a4)                     ; far call -> _FreePicture
-	lea	_ALV_7068a(a4),a0
-	move.l	a0,_ChooseSpellTargetsHook(a4)
-	addq.w	#4,sp
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
+; _EndCombatCleanup [$1349a-$13546] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CheckOldAge   [$13546]

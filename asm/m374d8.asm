@@ -6,7 +6,6 @@
 
 	xdef	_InFrontArc
 	xdef	_FindInArea
-	xdef	_ButtonClassProc
 	xdef	_FUN_3815c
 	xdef	_ShowPressReturn
 	xref	_FUN_374d8
@@ -17,6 +16,7 @@
 	xref	_LineOfSight
 	xref	_MenuAddEntry
 	xref	_MenuInitEntries
+	xref	_ButtonClassProc
 	xref	_InstallButtonClass
 	xref	_PartyListReclicked
 	xref	_SetPartyListReclicked
@@ -38,16 +38,11 @@
 	xref	_ALV_7036c
 	xref	_ALV_706de
 	xref	_ALV_706fc
-	xref	_ALV_70888
-	xref	_ALV_70906
-	xref	_ALV_709d2
 	xref	_ALV_70b46
 	xref	_ALV_70b4c
 	xref	_ALV_70b52
-	xref	_ALV_70bb8
 	xref	_DirDX
 	xref	_DirDY
-	xref	_PrevButtonClassProc
 	xref	_CombatantPos
 	xref	_CombatantCount
 	xref	_DAT_76c50
@@ -753,212 +748,7 @@ _LAB_37ec0:
 
 ; _MenuInitEntries [$37f0a-$37f40] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ButtonClassProc   [$37f40]
-; called from: _InstallButtonClass
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
-;----------------------------------------------------------------------
-_ButtonClassProc:
-	link.w	a5,#$fff8
-	movem.l	d2-d6/a2,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d4
-	move.w	14(a5),d5
-	move.w	16(a5),d6
-	btst	#5,28(a2)
-	beq.w	_LAB_38146
-	cmpi.w	#1,d4
-	bne.w	_LAB_380c8
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bset	#7,d0
-	move.b	d0,(a0)
-	btst	#1,28(a2)
-	beq.w	_LAB_37f8a
-	moveq	#0,d0
-_LAB_37f82:
-	movem.l	(sp)+,d2-d6/a2
-	unlk	a5
-	rts
-_LAB_37f8a:
-	move.b	28(a2),d0
-	andi.b	#9,d0
-	beq.w	_LAB_37f98
-	moveq	#3,d2
-	bra.w	_LAB_37f9a
-_LAB_37f98:
-	moveq	#0,d2
-_LAB_37f9a:
-	move.w	d2,d0
-	addi.w	#$d,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	clr.w	-4(a5)
-	addq.w	#8,sp
-	bra.w	_LAB_37fe0
-_LAB_37fba:
-	move.w	d2,d0
-	addi.w	#$e,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	-4(a5),d0
-	asl.w	#2,d0
-	add.w	18(a2),d0
-	move.w	d0,-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	addq.w	#8,sp
-	addq.w	#1,-4(a5)
-_LAB_37fe0:
-	move.w	-4(a5),d0
-	cmp.w	24(a2),d0
-	blt.w	_LAB_37fba
-	move.w	d2,d0
-	addi.w	#$f,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	asl.w	#2,d0
-	add.w	18(a2),d0
-	move.w	d0,-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	tst.w	d2
-	addq.w	#8,sp
-	beq.w	_LAB_38014
-	moveq	#1,d2
-_LAB_38014:
-	move.w	18(a2),-4(a5)
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	-4(a5),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	btst	#0,28(a2)
-	lea	12(sp),sp
-	beq.w	_LAB_3803e
-	moveq	#$6e,d3
-	bra.w	_LAB_3805c
-_LAB_3803e:
-	btst	#6,28(a2)
-	beq.w	_LAB_38052
-	tst.w	d2
-	beq.w	_LAB_3804e
-	moveq	#$6a,d3
-	bra.w	_LAB_38050
-_LAB_3804e:
-	moveq	#$6f,d3
-_LAB_38050:
-	bra.w	_LAB_3805c
-_LAB_38052:
-	tst.w	d2
-	beq.w	_LAB_3805a
-	moveq	#$68,d3
-	bra.w	_LAB_3805c
-_LAB_3805a:
-	moveq	#$6a,d3
-_LAB_3805c:
-	tst.w	d2
-	beq.w	_LAB_3806c
-	jsr	_ALV_709d2(a4)                     ; far call -> _ScreenHeight
-	cmpi.w	#$12c,d0
-	blt.w	_LAB_3806c
-	moveq	#2,d2
-_LAB_3806c:
-	move.l	12(a2),-(sp)
-	move.w	d3,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	move.b	28(a2),d0
-	andi.b	#$41,d0
-	lea	10(sp),sp
-	bne.w	_LAB_380c2
-	movea.l	12(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	pea	_FUN_3815c(pc)
-	tst.w	d2
-	beq.w	_LAB_380a6
-	moveq	#$a,d0
-	bra.w	_LAB_380a8
-_LAB_380a6:
-	moveq	#$f,d0
-_LAB_380a8:
-	addi.w	#$60,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	12(sp),sp
-_LAB_380c2:
-	moveq	#0,d0
-	bra.w	_LAB_37f82
-_LAB_380c8:
-	cmpi.w	#2,d4
-	bne.w	_LAB_38146
-	move.b	28(a2),d0
-	andi.b	#3,d0
-	beq.w	_LAB_380de
-	moveq	#0,d0
-	bra.w	_LAB_37f82
-_LAB_380de:
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	18(a2),d0
-	subq.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	16(a2),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-8(a5)
-	pea	-6(a5)
-	move.w	24(a2),d0
-	asl.w	#2,d0
-	add.w	18(a2),d0
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	16(a2),d0
-	addq.w	#5,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	move.w	-2(a5),d0
-	cmp.w	d5,d0
-	lea	24(sp),sp
-	bgt.w	_LAB_38140
-	cmp.w	-6(a5),d5
-	bge.w	_LAB_38140
-	move.w	-4(a5),d0
-	cmp.w	d6,d0
-	bgt.w	_LAB_38140
-	cmp.w	-8(a5),d6
-	bge.w	_LAB_38140
-	moveq	#1,d0
-	bra.w	_LAB_38142
-_LAB_38140:
-	moveq	#0,d0
-_LAB_38142:
-	bra.w	_LAB_37f82
-_LAB_38146:
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	move.w	d4,-(sp)
-	move.l	a2,-(sp)
-	movea.l	_PrevButtonClassProc(a4),a0
-	jsr	(a0)
-	lea	10(sp),sp
-	bra.w	_LAB_37f82
+; _ButtonClassProc [$37f40-$3815c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_3815c   [$3815c]

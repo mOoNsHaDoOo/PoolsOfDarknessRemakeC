@@ -5,22 +5,18 @@
 	include	"pod.i"
 
 	xdef	_MusicTick
-	xdef	_AskForDisk
+	xdef	_LAB_4f725
+	xdef	_LAB_4f726
+	xdef	_LAB_4f75b
+	xdef	_LAB_4f76a
 	xref	_MusicVoicesActive
 	xref	_NoteDuration
 	xref	_StartSongVoices
-	xref	_DrawingHidden
-	xref	_ALV_708b8
-	xref	_ALV_709a2
-	xref	_ALV_709ae
-	xref	_ALV_70a44
+	xref	_AskForDisk
 	xref	_ALV_70b04
 	xref	_ALV_70b16
 	xref	_ALV_70b22
 	xref	_MusicTickLock
-	xref	_DAT_73888
-	xref	_DAT_75096
-	xref	_DiskPromptHook
 	xref	_MusicVoices
 	xref	_CurrentSong
 	xref	_MusicEnabled
@@ -252,137 +248,7 @@ _LAB_4f5e6:
 	addq.b	#1,_MusicTickLock(a4)
 	bra.w	_LAB_4f3c8
 
-;----------------------------------------------------------------------
-; _AskForDisk   [$4f5ee]
-; called from: _LoadFromDisk, _TryLoadFile
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) long
-;----------------------------------------------------------------------
-_AskForDisk:
-	link.w	a5,#$ff9c
-	movem.l	d2-d3,-(sp)
-	move.b	9(a5),d3
-	move.b	11(a5),d2
-	jsr	_ALV_709a2(a4)                     ; far call -> _ShowFrontScreen
-	move.b	d3,d0
-	ext.w	d0
-	bra.w	_LAB_4f6c6
-_LAB_4f60a:
-	tst.l	_DiskPromptHook(a4)
-	beq.w	_LAB_4f62a
-	pea	_LAB_4f724(pc)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	movea.l	_DiskPromptHook(a4),a0
-	jsr	(a0)
-	addq.w	#8,sp
-	bra.w	_LAB_4f634
-_LAB_4f62a:
-	pea	_LAB_4f725(pc)
-	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
-	addq.w	#4,sp
-_LAB_4f634:
-	move.b	_DAT_75096(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	addq.w	#2,sp
-	bra.w	_LAB_4f6d6
-_LAB_4f646:
-	cmpi.b	#$53,d2
-	bne.w	_LAB_4f650
-	move.b	_DAT_73888(a4),d2
-_LAB_4f650:
-	tst.b	d2
-	beq.w	_LAB_4f68a
-	cmpi.b	#$20,d2
-	beq.w	_LAB_4f670
-	cmpi.b	#$53,d2
-	beq.w	_LAB_4f668
-	lea	_LAB_4f740(pc),a0
-	move.l	a0,d0
-	bra.w	_LAB_4f66e
-_LAB_4f668:
-	lea	_LAB_4f748(pc),a0
-	move.l	a0,d0
-_LAB_4f66e:
-	bra.w	_LAB_4f676
-_LAB_4f670:
-	lea	_LAB_4f752(pc),a0
-	move.l	a0,d0
-_LAB_4f676:
-	move.l	d0,-(sp)
-	pea	_LAB_4f726(pc)
-	pea	-99(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	lea	12(sp),sp
-	bra.w	_LAB_4f69e
-_LAB_4f68a:
-	move.l	12(a5),-(sp)
-	pea	_LAB_4f75b(pc)
-	pea	-99(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	lea	12(sp),sp
-_LAB_4f69e:
-	bra.w	_LAB_4f6d6
-_LAB_4f6a0:
-	tst.b	d2
-	beq.w	_LAB_4f6ac
-	lea	_LAB_4f778(pc),a0
-	move.l	a0,d0
-	bra.w	_LAB_4f6b2
-_LAB_4f6ac:
-	lea	_LAB_4f77e(pc),a0
-	move.l	a0,d0
-_LAB_4f6b2:
-	move.l	d0,-(sp)
-	pea	_LAB_4f76a(pc)
-	pea	-99(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	lea	12(sp),sp
-	bra.w	_LAB_4f6d6
-_LAB_4f6c6:
-	tst.w	d0
-	beq.w	_LAB_4f60a
-	subq.w	#1,d0
-	beq.w	_LAB_4f646
-	subq.w	#1,d0
-	beq.w	_LAB_4f6a0
-_LAB_4f6d6:
-	tst.b	d3
-	beq.w	_LAB_4f71c
-	jsr	_DrawingHidden
-	move.b	d0,_DAT_75096(a4)
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	tst.l	_DiskPromptHook(a4)
-	addq.w	#2,sp
-	beq.w	_LAB_4f70c
-	pea	-99(a5)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	movea.l	_DiskPromptHook(a4),a0
-	jsr	(a0)
-	addq.w	#8,sp
-	bra.w	_LAB_4f71c
-_LAB_4f70c:
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	pea	-99(a5)
-	jsr	_ALV_708b8(a4)                     ; far call -> _PrintMessageNoWait
-	addq.w	#6,sp
-_LAB_4f71c:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
+; _AskForDisk [$4f5ee-$4f724] is implemented in C (src/)
 _LAB_4f724:
 	dc.b	$00
 _LAB_4f725:

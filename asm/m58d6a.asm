@@ -4,18 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_GadgetBroadcast
-	xdef	_SliderArrowRepeat
 	xdef	_SliderHandler
 	xdef	_InputHandler
 	xdef	_OpenInput
 	xref	_InputHandlerEntry
-	xref	_InputMouseRelease
 	xref	_GadgetDefaultHandler
+	xref	_GadgetBroadcast
 	xref	_GadgetQueryHandler
 	xref	_SliderKnobPos
 	xref	_SliderDrawKnob
 	xref	_SliderUpdate
+	xref	_SliderArrowRepeat
 	xref	_SliderDragKnob
 	xref	_MouseButtonEvent
 	xref	_InputPollNop
@@ -28,13 +27,9 @@
 	xref	_DoIO
 	xref	_OpenDevice
 	xref	_ALV_70906
-	xref	_ALV_7090c
-	xref	_ALV_709fc
-	xref	_ALV_70bb8
 	xref	_ALV_70bbe
 	xref	_ALV_70bc4
 	xref	_InputOpen
-	xref	_GadgetsActive
 	xref	_DAT_7574e
 	xref	_DAT_75757
 	xref	_DAT_7575c
@@ -50,48 +45,11 @@
 	xref	_RightClickTaken
 	xref	_LeftClickTaken
 	xref	_LastClickRight
-	xref	_GadgetTable
 	xref	_PointerShowCount
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _GadgetBroadcast   [$58d6a]
-; called from: _DrawGadgets, _EndGadgets, _RunGadgets
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) word
-;----------------------------------------------------------------------
-_GadgetBroadcast:
-	movem.l	d2-d6,-(sp)
-	move.w	24(sp),d2
-	move.w	26(sp),d3
-	move.w	28(sp),d4
-	move.w	30(sp),d5
-	move.w	32(sp),d6
-	tst.b	_GadgetsActive(a4)
-	beq.w	_LAB_58db6
-_LAB_58d88:
-	cmp.w	d3,d2
-	bgt.w	_LAB_58db6
-	move.w	d6,-(sp)
-	move.w	d5,-(sp)
-	move.w	d4,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#5,d0
-	add.l	_GadgetTable(a4),d0
-	move.l	d0,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#5,d0
-	movea.l	_GadgetTable(a4),a0
-	movea.l	0(a0,d0.l),a0
-	jsr	(a0)
-	addq.w	#1,d2
-	lea	10(sp),sp
-	bra.w	_LAB_58d88
-_LAB_58db6:
-	movem.l	(sp)+,d2-d6
-	rts
+; _GadgetBroadcast [$58d6a-$58dbc] is implemented in C (src/)
 
 ; _GadgetQueryHandler [$58dbc-$58e2e] is implemented in C (src/)
 
@@ -101,202 +59,7 @@ _LAB_58db6:
 
 ; _SliderUpdate [$59060-$590c4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SliderArrowRepeat   [$590c4]
-; called from: _SliderHandler
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word
-;----------------------------------------------------------------------
-_SliderArrowRepeat:
-	link.w	a5,#$fff2
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d6
-	move.w	14(a5),d7
-	move.w	16(a5),d3
-	move.w	18(a5),d5
-	moveq	#1,d2
-	tst.w	d3
-	blt.w	_LAB_59118
-	move.w	d3,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	pea	-14(a5)
-	pea	-12(a5)
-	pea	-10(a5)
-	pea	-8(a5)
-	move.w	d3,-(sp)
-	clr.w	-(sp)
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	jsr	_ALV_7090c(a4)                     ; far call -> _ImageScreenRect
-	lea	32(sp),sp
-	bra.w	_LAB_5917a
-_LAB_59118:
-	btst	#6,28(a2)
-	beq.w	_LAB_5914e
-	pea	-10(a5)
-	pea	-8(a5)
-	move.w	d6,-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-14(a5)
-	pea	-12(a5)
-	move.w	d7,-(sp)
-	move.w	16(a2),d0
-	addq.w	#6,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	lea	24(sp),sp
-	bra.w	_LAB_5917a
-_LAB_5914e:
-	pea	-10(a5)
-	pea	-8(a5)
-	move.w	18(a2),-(sp)
-	move.w	d6,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-14(a5)
-	pea	-12(a5)
-	move.w	18(a2),d0
-	addq.w	#6,d0
-	move.w	d0,-(sp)
-	move.w	d7,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	lea	24(sp),sp
-_LAB_5917a:
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	movea.l	d0,a3
-	move.w	-8(a5),-4(a5)
-	move.w	-10(a5),-6(a5)
-_LAB_5918c:
-	move.w	-8(a5),d0
-	cmp.w	-4(a5),d0
-	bgt.w	_LAB_591b8
-	move.w	-4(a5),d0
-	cmp.w	-12(a5),d0
-	bge.w	_LAB_591b8
-	move.w	-10(a5),d0
-	cmp.w	-6(a5),d0
-	bgt.w	_LAB_591b8
-	move.w	-6(a5),d0
-	cmp.w	-14(a5),d0
-	bge.w	_LAB_591b8
-	moveq	#1,d0
-	bra.w	_LAB_591ba
-_LAB_591b8:
-	moveq	#0,d0
-_LAB_591ba:
-	move.b	d0,d4
-	cmp.b	d4,d2
-	beq.w	_LAB_591e0
-	move.b	d4,d2
-	tst.w	d3
-	blt.w	_LAB_591e0
-	tst.b	d2
-	beq.w	_LAB_591ce
-	moveq	#1,d0
-	bra.w	_LAB_591d0
-_LAB_591ce:
-	moveq	#0,d0
-_LAB_591d0:
-	add.w	d3,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	addq.w	#8,sp
-_LAB_591e0:
-	tst.b	d2
-	beq.w	_LAB_59296
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	cmp.l	a3,d0
-	blt.w	_LAB_59296
-	jsr	_ALV_709fc(a4)                     ; far call -> _GetTicks
-	movea.l	d0,a3
-	addq.l	#7,a3
-	movea.l	8(a2),a0
-	move.w	(a0),-2(a5)
-	tst.l	4(a2)
-	beq.w	_LAB_5921a
-	move.w	d5,-(sp)
-	move.l	a2,d0
-	sub.l	_GadgetTable(a4),d0
-	asr.l	#5,d0
-	move.w	d0,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#4,sp
-_LAB_5921a:
-	move.w	-2(a5),-(sp)
-	move.l	a2,-(sp)
-	jsr	_SliderUpdate
-	tst.w	d3
-	addq.w	#6,sp
-	bge.w	_LAB_59296
-	movea.l	8(a2),a0
-	move.w	(a0),-(sp)
-	move.l	a2,-(sp)
-	jsr	_SliderKnobPos
-	move.w	d0,-2(a5)
-	btst	#6,28(a2)
-	addq.w	#6,sp
-	beq.w	_LAB_5926e
-	tst.w	d5
-	bge.w	_LAB_59250
-	move.w	-2(a5),-14(a5)
-	bra.w	_LAB_5926c
-_LAB_59250:
-	pea	-10(a5)
-	pea	-2(a5)
-	move.w	#$1f44,-(sp)
-	clr.w	-(sp)
-	move.w	-2(a5),-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	lea	16(sp),sp
-_LAB_5926c:
-	bra.w	_LAB_59296
-_LAB_5926e:
-	tst.w	d5
-	bge.w	_LAB_5927a
-	move.w	-2(a5),-12(a5)
-	bra.w	_LAB_59296
-_LAB_5927a:
-	pea	-2(a5)
-	pea	-8(a5)
-	clr.w	-(sp)
-	move.w	#$1f44,-(sp)
-	clr.w	-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	lea	16(sp),sp
-_LAB_59296:
-	pea	-6(a5)
-	pea	-4(a5)
-	jsr	_InputMouseRelease
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_5918c
-	tst.b	d2
-	beq.w	_LAB_592c0
-	tst.w	d3
-	blt.w	_LAB_592c0
-	move.w	d3,-(sp)
-	clr.w	-(sp)
-	move.w	d7,-(sp)
-	move.w	d6,-(sp)
-	jsr	_ALV_70906(a4)                     ; far call -> _DrawResourcePicture
-	addq.w	#8,sp
-_LAB_592c0:
-	move.b	d2,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _SliderArrowRepeat [$590c4-$592cc] is implemented in C (src/)
 
 ; _SliderDragKnob [$592cc-$5951a] is implemented in C (src/)
 
@@ -462,7 +225,7 @@ _LAB_5969a:
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderArrowRepeat(pc)
+	jsr	_SliderArrowRepeat
 	ext.w	d0
 	lea	12(sp),sp
 	bra.w	_LAB_59666
@@ -479,7 +242,7 @@ _LAB_596e6:
 	move.w	d0,-(sp)
 	move.w	16(a2),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderArrowRepeat(pc)
+	jsr	_SliderArrowRepeat
 	ext.w	d0
 	lea	12(sp),sp
 	bra.w	_LAB_59666
@@ -510,7 +273,7 @@ _LAB_59750:
 	subq.w	#5,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderArrowRepeat(pc)
+	jsr	_SliderArrowRepeat
 	ext.w	d0
 	lea	12(sp),sp
 	bra.w	_LAB_59666
@@ -527,7 +290,7 @@ _LAB_5977a:
 	addq.w	#5,d0
 	move.w	d0,-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderArrowRepeat(pc)
+	jsr	_SliderArrowRepeat
 	ext.w	d0
 	lea	12(sp),sp
 	bra.w	_LAB_59666
@@ -555,7 +318,7 @@ _LAB_597dc:
 	move.w	d2,-(sp)
 	move.w	-2(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderArrowRepeat(pc)
+	jsr	_SliderArrowRepeat
 	ext.w	d0
 	lea	12(sp),sp
 	bra.w	_LAB_59666
@@ -571,7 +334,7 @@ _LAB_59802:
 	move.w	d0,-(sp)
 	move.w	-6(a5),-(sp)
 	move.l	a2,-(sp)
-	jsr	_SliderArrowRepeat(pc)
+	jsr	_SliderArrowRepeat
 	ext.w	d0
 	lea	12(sp),sp
 	bra.w	_LAB_59666

@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_StartAudioIO
 	xref	_InitSound
 	xref	_CloseAudio
 	xref	_CloseSound
@@ -15,8 +14,8 @@
 	xref	_SetVoiceInstrument
 	xref	_SoundTone
 	xref	_SoundNote
+	xref	_StartAudioIO
 	xref	_ErrorBuzz
-	xref	_DoBeginIO
 
 	section	text,code
 
@@ -40,24 +39,7 @@
 
 ; _SoundNote [$57410-$57486] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StartAudioIO   [$57486]
-; called from: _PlaySample
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) word, 18(sp) word, 20(sp) word
-;----------------------------------------------------------------------
-_StartAudioIO:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.l	12(sp),34(a2)
-	move.l	16(sp),38(a2)
-	move.w	20(sp),42(a2)
-	move.w	22(sp),44(a2)
-	move.w	24(sp),46(a2)
-	move.l	a2,-(sp)
-	jsr	_DoBeginIO
-	addq.w	#4,sp
-	movem.l	(sp)+,a2
-	rts
+; _StartAudioIO [$57486-$574ba] is implemented in C (src/)
 
 ; _ErrorBuzz [$574ba-$574f4] is implemented in C (src/)
 	dc.b	'NuNu'

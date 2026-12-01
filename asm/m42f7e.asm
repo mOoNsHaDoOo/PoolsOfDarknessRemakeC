@@ -5,14 +5,11 @@
 	include	"pod.i"
 
 	xdef	_LAB_42f9c
-	xdef	_SpellEnergyDrain
 	xdef	_LAB_431e4
 	xref	_SpellBestowCurseAlt
 	xref	_SpellRestoration
+	xref	_SpellEnergyDrain
 	xref	_SpellDestruction
-	xref	_CurrentPlayer
-	xref	_FirstSpellTarget
-	xref	_DAT_77894
 
 	section	text,code
 
@@ -22,22 +19,7 @@ _LAB_42f9c:
 
 ; _SpellRestoration [$42f9e-$43156] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SpellEnergyDrain   [$43156]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellEnergyDrain:
-	movea.l	_CurrentPlayer(a4),a0
-	movea.l	64(a0),a0
-	move.l	_FirstSpellTarget(a4),12(a0)
-	clr.w	-(sp)
-	clr.l	-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	movea.l	_DAT_77894(a4),a0
-	jsr	(a0)
-	lea	10(sp),sp
-	rts
+; _SpellEnergyDrain [$43156-$43178] is implemented in C (src/)
 
 ; _SpellDestruction [$43178-$431e4] is implemented in C (src/)
 _LAB_431e4:

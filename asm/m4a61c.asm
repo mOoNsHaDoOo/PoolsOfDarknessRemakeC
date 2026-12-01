@@ -4,19 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_TempleRestoration
 	xdef	_LAB_4a9f6
 	xdef	_LAB_4a9f9
 	xdef	_LAB_4a9fd
-	xref	_TempleRefuse
 	xref	_TempleRemoveCurse
 	xref	_TempleStoneToFlesh
+	xref	_TempleRestoration
 	xref	_TempleHealMenu
-	xref	_DAT_73472
-	xref	_CurrentPlayer
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
-	xref	_DAT_75a7c
 
 	section	text,code
 
@@ -24,51 +18,7 @@
 
 ; _TempleStoneToFlesh [$4a696-$4a6e8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _TempleRestoration   [$4a6e8]
-; called from: _TempleHealMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_TempleRestoration:
-	movem.l	d2-d4,-(sp)
-	moveq	#0,d4
-	moveq	#1,d3
-	moveq	#0,d2
-	bra.w	_LAB_4a71a
-_LAB_4a6f4:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_CurrentPlayer(a4),a0
-	adda.w	#$9d,a0
-	move.b	d2,d1
-	ext.w	d1
-	movea.l	_CurrentPlayer(a4),a1
-	adda.w	#$96,a1
-	move.b	0(a0,d0.w),d0
-	cmp.b	0(a1,d1.w),d0
-	bcc.w	_LAB_4a718
-	moveq	#1,d4
-_LAB_4a718:
-	addq.b	#1,d2
-_LAB_4a71a:
-	cmpi.b	#6,d2
-	ble.w	_LAB_4a6f4
-	tst.b	d4
-	bne.w	_LAB_4a730
-	move.l	_DAT_73472(a4),-(sp)
-	jsr	_TempleRefuse
-	move.b	d0,d3
-	addq.w	#4,sp
-_LAB_4a730:
-	cmpi.b	#1,d3
-	bne.w	_LAB_4a748
-	move.l	_CurrentPlayer(a4),_FirstSpellTarget(a4)
-	move.b	#$66,_CastingSpell(a4)
-	movea.l	_DAT_75a7c(a4),a0
-	jsr	(a0)
-_LAB_4a748:
-	movem.l	(sp)+,d2-d4
-	rts
+; _TempleRestoration [$4a6e8-$4a74e] is implemented in C (src/)
 
 ; _TempleHealMenu [$4a74e-$4a9f6] is implemented in C (src/)
 _LAB_4a9f6:

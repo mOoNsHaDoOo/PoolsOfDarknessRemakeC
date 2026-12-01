@@ -4,46 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_InitSpellHandlersPart1
 	xdef	_InitSpellHandlers
 	xdef	_LAB_452e8
-	xref	_SpellBless
-	xref	_SpellCurse
-	xref	_SpellCureLightWounds
-	xref	_SpellCauseLightWounds
 	xref	_SpellDetection
 	xref	_SpellProtection
-	xref	_SpellResistCold
-	xref	_SpellBurningHands
-	xref	_SpellCharmPerson
-	xref	_SpellEnlarge
-	xref	_SpellReduce
-	xref	_SpellFriends
-	xref	_SpellMagicMissile
-	xref	_SpellShield
-	xref	_SpellShockingGrasp
-	xref	_SpellSleep
 	xref	_SpellHold
-	xref	_SpellResistFire
-	xref	_SpellSilence
-	xref	_SpellSlowPoison
-	xref	_SpellSnakeCharm
-	xref	_SpellSpiritualHammer
 	xref	_SpellInvisibility
-	xref	_SpellKnock
-	xref	_SpellMirrorImage
-	xref	_SpellRayOfEnfeeblement
 	xref	_SpellCreateCloud
-	xref	_SpellStrength
-	xref	_SpellHeal
-	xref	_SpellCureBlindness
-	xref	_SpellCauseBlindness
 	xref	_SpellCureDisease
-	xref	_SpellCauseDisease
 	xref	_SpellDispelMagic
-	xref	_SpellPrayer
 	xref	_RemoveCurse
-	xref	_SpellBestowCurse
 	xref	_SpellBlink
 	xref	_SpellFireball
 	xref	_SpellHaste
@@ -109,57 +79,10 @@
 	xref	_SpellMeteorSwarm
 	xref	_SpellPowerWordKill
 	xref	_SpellSummon
-	xref	_BreathWeapon
-	xref	_BreathPoison
-	xref	_BreathLightning
-	xref	_GazeAttack
+	xref	_InitSpellHandlersPart1
 	xref	_CanUseSpellClass
 	xref	_SpellListMenu
 	xref	_ALV_7068a
-	xref	_DAT_758e8
-	xref	_DAT_758ec
-	xref	_DAT_758f0
-	xref	_DAT_758f4
-	xref	_DAT_758f8
-	xref	_DAT_758fc
-	xref	_DAT_75900
-	xref	_DAT_75904
-	xref	_DAT_75908
-	xref	_DAT_7590c
-	xref	_DAT_75910
-	xref	_DAT_75914
-	xref	_DAT_75918
-	xref	_DAT_7591c
-	xref	_DAT_75920
-	xref	_DAT_75924
-	xref	_DAT_75928
-	xref	_DAT_7592c
-	xref	_DAT_75930
-	xref	_DAT_75934
-	xref	_DAT_75938
-	xref	_DAT_7593c
-	xref	_DAT_75940
-	xref	_DAT_75944
-	xref	_DAT_75948
-	xref	_DAT_7594c
-	xref	_DAT_75950
-	xref	_DAT_75954
-	xref	_DAT_75958
-	xref	_DAT_7595c
-	xref	_DAT_75960
-	xref	_DAT_75964
-	xref	_DAT_75968
-	xref	_DAT_7596c
-	xref	_DAT_75970
-	xref	_DAT_75974
-	xref	_DAT_75978
-	xref	_DAT_7597c
-	xref	_DAT_75980
-	xref	_DAT_75984
-	xref	_DAT_75988
-	xref	_DAT_7598c
-	xref	_DAT_75990
-	xref	_DAT_75994
 	xref	_DAT_75998
 	xref	_DAT_7599c
 	xref	_DAT_759a0
@@ -244,127 +167,12 @@
 	xref	_DAT_75b08
 	xref	_EffectAddSuppressed
 	xref	_ChooseSpellTargetsHook
-	xref	_DAT_7784c
-	xref	_DAT_77850
-	xref	_DAT_77854
-	xref	_DAT_77868
-	xref	_DAT_7786c
-	xref	_DAT_77880
-	xref	_DAT_778f0
 	xref	_SpellFromItem
 	xref	_DAT_77a5a
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _InitSpellHandlersPart1   [$44b98]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_InitSpellHandlersPart1:
-	lea	_SpellBless,a0
-	move.l	a0,_DAT_758e8(a4)
-	lea	_SpellCurse,a0
-	move.l	a0,_DAT_758ec(a4)
-	lea	_SpellCureLightWounds,a0
-	move.l	a0,_DAT_758f0(a4)
-	lea	_SpellCauseLightWounds,a0
-	move.l	a0,_DAT_758f4(a4)
-	lea	_SpellDetection,a0
-	move.l	a0,_DAT_758f8(a4)
-	lea	_SpellProtection,a0
-	move.l	a0,_DAT_758fc(a4)
-	lea	_SpellProtection,a0
-	move.l	a0,_DAT_75900(a4)
-	lea	_SpellResistCold,a0
-	move.l	a0,_DAT_75904(a4)
-	lea	_SpellBurningHands,a0
-	move.l	a0,_DAT_75908(a4)
-	lea	_SpellCharmPerson,a0
-	move.l	a0,_DAT_7590c(a4)
-	lea	_SpellDetection,a0
-	move.l	a0,_DAT_75910(a4)
-	lea	_SpellEnlarge,a0
-	move.l	a0,_DAT_75914(a4)
-	lea	_SpellReduce,a0
-	move.l	a0,_DAT_75918(a4)
-	lea	_SpellFriends,a0
-	move.l	a0,_DAT_7591c(a4)
-	lea	_SpellMagicMissile,a0
-	move.l	a0,_DAT_75920(a4)
-	lea	_SpellProtection,a0
-	move.l	a0,_DAT_75924(a4)
-	lea	_SpellProtection,a0
-	move.l	a0,_DAT_75928(a4)
-	lea	_SpellDetection,a0
-	move.l	a0,_DAT_7592c(a4)
-	lea	_SpellShield,a0
-	move.l	a0,_DAT_75930(a4)
-	lea	_SpellShockingGrasp,a0
-	move.l	a0,_DAT_75934(a4)
-	lea	_SpellSleep,a0
-	move.l	a0,_DAT_75938(a4)
-	lea	_SpellDetection,a0
-	move.l	a0,_DAT_7593c(a4)
-	lea	_SpellHold,a0
-	move.l	a0,_DAT_75940(a4)
-	lea	_SpellResistFire,a0
-	move.l	a0,_DAT_75944(a4)
-	lea	_SpellSilence,a0
-	move.l	a0,_DAT_75948(a4)
-	lea	_SpellSlowPoison,a0
-	move.l	a0,_DAT_7594c(a4)
-	lea	_SpellSnakeCharm,a0
-	move.l	a0,_DAT_75950(a4)
-	lea	_SpellSpiritualHammer,a0
-	move.l	a0,_DAT_75954(a4)
-	lea	_SpellDetection,a0
-	move.l	a0,_DAT_75958(a4)
-	lea	_SpellInvisibility,a0
-	move.l	a0,_DAT_7595c(a4)
-	lea	_SpellKnock,a0
-	move.l	a0,_DAT_75960(a4)
-	lea	_SpellMirrorImage,a0
-	move.l	a0,_DAT_75964(a4)
-	lea	_SpellRayOfEnfeeblement,a0
-	move.l	a0,_DAT_75968(a4)
-	lea	_SpellCreateCloud,a0
-	move.l	a0,_DAT_7596c(a4)
-	lea	_SpellStrength,a0
-	move.l	a0,_DAT_75970(a4)
-	lea	_SpellHeal,a0
-	move.l	a0,_DAT_75974(a4)
-	lea	_SpellCureBlindness,a0
-	move.l	a0,_DAT_75978(a4)
-	lea	_SpellCauseBlindness,a0
-	move.l	a0,_DAT_7597c(a4)
-	lea	_SpellCureDisease,a0
-	move.l	a0,_DAT_75980(a4)
-	lea	_SpellCauseDisease,a0
-	move.l	a0,_DAT_75984(a4)
-	lea	_SpellDispelMagic,a0
-	move.l	a0,_DAT_75988(a4)
-	lea	_SpellPrayer,a0
-	move.l	a0,_DAT_7598c(a4)
-	lea	_RemoveCurse,a0
-	move.l	a0,_DAT_75990(a4)
-	lea	_SpellBestowCurse,a0
-	move.l	a0,_DAT_75994(a4)
-	lea	_BreathLightning,a0
-	move.l	a0,_DAT_7786c(a4)
-	lea	_BreathWeapon,a0
-	move.l	a0,_DAT_77850(a4)
-	lea	_BreathWeapon,a0
-	move.l	a0,_DAT_7784c(a4)
-	lea	_BreathWeapon,a0
-	move.l	a0,_DAT_77854(a4)
-	lea	_BreathPoison,a0
-	move.l	a0,_DAT_77868(a4)
-	lea	_BreathWeapon,a0
-	move.l	a0,_DAT_77880(a4)
-	lea	_GazeAttack,a0
-	move.l	a0,_DAT_778f0(a4)
-	rts
+; _InitSpellHandlersPart1 [$44b98-$44d32] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _InitSpellHandlers   [$44d32]
@@ -541,7 +349,7 @@ _InitSpellHandlers:
 	move.l	a0,_DAT_75ad8(a4)
 	lea	_SpellSummon,a0
 	move.l	a0,_DAT_75adc(a4)
-	jsr	_InitSpellHandlersPart1(pc)
+	jsr	_InitSpellHandlersPart1
 	rts
 
 ; _CanUseSpellClass [$44fde-$450f2] is implemented in C (src/)

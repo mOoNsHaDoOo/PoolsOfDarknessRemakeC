@@ -3,7 +3,7 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: AltMenu, CountDrainedLevels, CountPartyAilments, IsPlayerOkay,
  *   CountHealingSpells, RollCampHealing, PartyHitPointsLost,
- *   ComputeHealTime, DistributeHealing
+ *   ComputeHealTime, DistributeHealing, CampFix
  * Prototypes: include/camp_fix.h;
  * the other functions of the module: asm/m11722.asm */
 
@@ -11,6 +11,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile UBYTE BitMasks;
+extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern volatile UBYTE DAT_721a9;
 extern volatile UBYTE DAT_721aa;
@@ -18,6 +19,9 @@ extern volatile UBYTE DAT_721ab;
 extern volatile UBYTE DAT_721ac;
 extern volatile UBYTE DAT_721ae;
 extern UBYTE * volatile DAT_735a2;
+extern UBYTE * volatile DAT_75a7c;
+extern volatile UBYTE EffectAddSuppressed;
+extern Player * volatile FirstSpellTarget;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_117f2[];
 extern volatile UBYTE MenuSelection;
@@ -351,6 +355,144 @@ void DistributeHealing(UBYTE *p1)
         if ((cVar1 != '\0') && (p2 <= *(UWORD *)p1)) {
           *(UWORD *)p1 = *(WORD *)p1 - p2;
         }
+      }
+    }
+  }
+  return;
+}
+
+/*
+ * CampFix   [$11f2e, original module m11722]
+ * called from: CampFixParty
+ */
+void CampFix(UBYTE *p1,UBYTE *p2,LONG p3,UBYTE *p4,UBYTE *p5,UBYTE *p6,
+            UBYTE *p7,LONG p8)
+
+{
+  UBYTE *pbVar1;
+  UBYTE bVar2;
+  BYTE cVar3;
+  UWORD uVar4;
+  BYTE cVar5;
+  UBYTE bVar6;
+  Player *p1_00;
+  UBYTE auStack_8 [68];   /* Ghidra: 4 */
+  
+  for (p1_00 = PartyList; p1_00 != 0; p1_00 = p1_00->next) {
+    bVar2 = false;
+    while( true ) {
+      cVar3 = CountDrainedLevels(p1_00);
+      if ((cVar3 == '\0') || (*(WORD *)p7 == 0)) break;
+      CastingSpell = 0x66;
+      FirstSpellTarget = p1_00;
+      (*(LONG (*)())DAT_75a7c)();
+      p7 = (UBYTE *)((LONG)p7 + -2);
+    }
+    if (*(WORD *)p6 != 0) {
+      cVar3 = FindEffect(p1_00,EF_MENTALLY_ENFEEBLED,auStack_8);
+      if (cVar3 != '\0') {
+        RemoveEffect(p1_00,EF_MENTALLY_ENFEEBLED,(Player *)0x0);
+        cVar3 = FindEffect(p1_00,EF_BLIND,auStack_8);
+        if (cVar3 != '\0') {
+          RemoveEffect(p1_00,EF_BLIND,(Player *)0x0);
+        }
+        bVar2 = true;
+        PlayerMessage(p1_00,"is healed",10,1);
+        *(WORD *)p6 = *(WORD *)p6 + -1;
+        RecomputeStat(p1_00,1);
+        RecomputeStat(p1_00,2);
+      }
+    }
+    if ((*(WORD *)p5 != 0) && (p1_00->status == 7)) {
+      p1_00->status = 0;
+      p1_00->active = 1;
+      p1_00->hp = 1;
+      PlayerMessage(p1_00,"is changed back to flesh",10,1);
+      *(WORD *)p5 = *(WORD *)p5 + -1;
+    }
+    if (*(WORD *)p4 != 0) {
+      cVar3 = FindEffect(p1_00,EF_POISONED,auStack_8);
+      if (cVar3 != '\0') {
+        if (p1_00->hp == 0) {
+          p1_00->hp = 1;
+        }
+        EffectAddSuppressed = 1;
+        RemoveEffect(p1_00,EF_POISONED,(Player *)0x0);
+        RemoveEffect(p1_00,0x16,(Player *)0x0);
+        RemoveEffect(p1_00,EF_SLOW_POISON,(Player *)0x0);
+        EffectAddSuppressed = 0;
+        p1_00->active = 1;
+        p1_00->status = 0;
+        PlayerMessage(p1_00,"is detoxified",10,1);
+        *(WORD *)p4 = *(WORD *)p4 + -1;
+      }
+    }
+    if ((((*(WORD *)p3 != 0) || (*(WORD *)p8 != 0)) && (p1_00->status == 6)) && (p1_00->race != 0)) {
+      EffectAddSuppressed = 1;
+      RemoveEffect(p1_00,EF_POISONED,(Player *)0x0);
+      EffectAddSuppressed = 0;
+      p1_00->hp = 1;
+      p1_00->status = 0;
+      p1_00->active = 1;
+      if (*(WORD *)p8 == 0) {
+        if ((p1_00->ability[AB_CON].current != 0) && (*(WORD *)p3 != 0)) {
+          pbVar1 = &p1_00->ability[AB_CON].current;
+          *pbVar1 = *pbVar1 - 1;
+        }
+        if (p1_00->hp_base < p1_00->hp_max) {
+          bVar6 = p1_00->hp_max - p1_00->hp_base;
+        }
+        else {
+          bVar6 = 0;
+        }
+        uVar4 = 0;
+        if (0xd < p1_00->ability[AB_CON].current) {
+          for (cVar3 = '\0'; cVar5 = (BYTE)uVar4, cVar3 < 7; cVar3++) {
+            if (p1_00->level[(WORD)cVar3] != 0) {
+              if (((cVar3 == 2) || (cVar3 == 3)) ||
+                 ((cVar3 == 4 || (cVar3 == 1)))) {
+                uVar4 = (UWORD)(UBYTE)(cVar5 + (p1_00->ability[AB_CON].current - 0xe) *
+                                             p1_00->level[(WORD)cVar3]);
+              }
+              else if (p1_00->ability[AB_CON].current < 0x10) {
+                uVar4 = (UWORD)(UBYTE)(p1_00->level[(WORD)cVar3] + cVar5);
+              }
+              else {
+                uVar4 = (UWORD)(UBYTE)(p1_00->level[(WORD)cVar3] * 2 + cVar5);
+              }
+            }
+          }
+          if (cVar5 != '\0') {
+            bVar6 = (UBYTE)((ULONG)(LONG)(WORD)(UWORD)bVar6 / (ULONG)(LONG)(WORD)uVar4);
+          }
+          if ((((p1_00->ability[AB_CON].current < 0x11) || (p1_00->level[2] != 0)) ||
+              (p1_00->level[3] != 0)) || (p1_00->dual_class_level < p1_00->level[2])) {
+            p1_00->hp_max -= bVar6;
+          }
+        }
+        PlayerMessage(p1_00,"has been raised from the dead",10,1);
+        *(WORD *)p3 = *(WORD *)p3 + -1;
+      }
+      else {
+        *(UWORD *)p3 = 0;
+        PlayerMessage(p1_00,"has been ressurected",10,1);
+        *(WORD *)p8 = *(WORD *)p8 + -1;
+      }
+    }
+    if (*(WORD *)p2 != 0) {
+      cVar3 = FindEffect(p1_00,EF_ACCURSED,auStack_8);
+      if (cVar3 != '\0') {
+        FirstSpellTarget = p1_00;
+        RemoveCurse();
+        PlayerMessage(p1_00,"is relieved of a curse",10,1);
+        *(WORD *)p2 = *(WORD *)p2 + -1;
+      }
+    }
+    if ((!bVar2) && (*(WORD *)p1 != 0)) {
+      cVar3 = FindEffect(p1_00,EF_BLIND,auStack_8);
+      if (cVar3 != '\0') {
+        RemoveEffect(CurrentPlayer,EF_BLIND,(Player *)0x0);
+        PlayerMessage(CurrentPlayer,"regains sight",10,1);
       }
     }
   }

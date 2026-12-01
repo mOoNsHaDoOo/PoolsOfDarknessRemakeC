@@ -3,8 +3,8 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: PickCharacterMenu, ResetDoubleClickTimer, IsDoubleClick,
  *   MaxPossibleHitPoints, AdjustLevelHitPoints, ConHpAdjustment,
- *   ListBoxCount, ListBoxClick, ListBoxSelect, ListBoxMove,
- *   RequestSaveDisk
+ *   ListBoxCount, ListBoxScrollTo, ListBoxClick, ListBoxSelect,
+ *   ListBoxMove, RequestSaveDisk
  * Prototypes: include/list_box.h;
  * the other functions of the module: asm/m33fc6.asm */
 
@@ -21,6 +21,12 @@ extern volatile UBYTE DAT_71ea3;
 extern volatile LONG DAT_73492;
 extern UBYTE * volatile DAT_734e6;
 extern volatile UBYTE DAT_779c1;
+extern __far BYTE LAB_34a16[];
+extern __far BYTE LAB_34a19[];
+extern __far BYTE LAB_34a1c[];
+extern __far BYTE LAB_34a1f[];
+extern __far BYTE LAB_34a22[];
+extern __far BYTE LAB_34a25[];
 extern __far BYTE LAB_350c4[];
 extern __far BYTE LAB_350c7[];
 extern __far BYTE LAB_351cc[];
@@ -341,6 +347,120 @@ WORD ListBoxCount(UBYTE *p1)
     iVar2++;
   }
   return iVar2;
+}
+
+/*
+ * ListBoxScrollTo   [$345ec, original module m33fc6]
+ * called from: ListBoxInit, ListBoxPageScroll, ListBoxScrollBar, ListBoxSelect
+ */
+WORD ListBoxScrollTo(WORD p1,WORD p2,WORD p3,UBYTE *p4)
+
+{
+    LONG frame_[10];   /* original stack frame: local_18=-$18, local_13=-$13, local_12=-$12, local_10=-$10, local_e=-$e, local_c=-$c, local_a=-$a, local_8=-$8, local_6=-$6 */
+  WORD p1_00;
+  WORD iVar1;
+  WORD p1_01;
+  WORD sVar4;
+  WORD sVar5;
+  WORD iVar6;
+  ULONG uVar2;
+  LONG lVar3;
+  WORD iVar7;
+  WORD p2_00;
+  UWORD uVar9;
+  UWORD uVar8;
+
+  
+  (*(WORD *)((UBYTE *)frame_ + 18)) = ListBoxCount(p4);
+  p2_00 = *(WORD *)(p4 + 4);
+  sVar4 = MaxWord((*(WORD *)((UBYTE *)frame_ + 18)),p2_00);
+  sVar4 = MinWord(sVar4 - p2_00,p1);
+  sVar4 = MaxWord(0,sVar4);
+  sVar5 = MinWord((*(WORD *)((UBYTE *)frame_ + 18)) + -1,p2);
+  iVar6 = MaxWord(0,sVar5);
+  (*(WORD *)((UBYTE *)frame_ + 14)) = *(WORD *)(p4 + 10);
+  (*(WORD *)((UBYTE *)frame_ + 12)) = *(WORD *)(p4 + 0xc);
+  uVar2 = (**(CODE **)(p4 + 0x10))((*(WORD *)((UBYTE *)frame_ + 12)),&(*(BYTE *)((UBYTE *)frame_ + 5)));
+  (*(ULONG *)((UBYTE *)frame_ + 0)) = (**(CODE **)(p4 + 0x10))(iVar6,&(*(BYTE *)((UBYTE *)frame_ + 5)));
+  if ((*(BYTE *)((UBYTE *)frame_ + 5)) == '\0') {
+    (*(WORD *)((UBYTE *)frame_ + 6)) = 1;
+  }
+  else {
+    (*(WORD *)((UBYTE *)frame_ + 6)) = -1;
+    iVar6 = (*(WORD *)((UBYTE *)frame_ + 12));
+    (*(ULONG *)((UBYTE *)frame_ + 0)) = uVar2;
+  }
+  if ((((BYTE)p3 == '\0') && ((*(WORD *)((UBYTE *)frame_ + 14)) == sVar4)) && ((*(WORD *)((UBYTE *)frame_ + 12)) == iVar6)) {
+    return 0;
+  }
+  p1_00 = *(WORD *)p4 + 8000;
+  iVar7 = *(WORD *)(p4 + 2) + 8000;
+  (*(WORD *)((UBYTE *)frame_ + 10)) = *(WORD *)(p4 + 6);
+  p1_01 = *(WORD *)(p4 + 2) >> 2;
+  iVar1 = *(WORD *)p4 >> 2;
+  (*(WORD *)((UBYTE *)frame_ + 16)) = sVar4;
+  if (((sVar4 == (*(WORD *)((UBYTE *)frame_ + 14))) || (sVar5 = Abs(sVar4 - (*(WORD *)((UBYTE *)frame_ + 14))), p2_00 <= sVar5)) || ((BYTE)p3 != '\0'))
+  {
+    iVar7 = 0;
+  }
+  else {
+    uVar8 = (UWORD)((ULONG)uVar2 >> 0x10);
+    uVar9 = (UWORD)((ULONG)(*(ULONG *)((UBYTE *)frame_ + 0)) >> 0x10);
+    if ((*(WORD *)((UBYTE *)frame_ + 14)) < sVar4) {
+      (*(WORD *)((UBYTE *)frame_ + 8)) = sVar4 - (*(WORD *)((UBYTE *)frame_ + 14));
+      if ((((*(WORD *)((UBYTE *)frame_ + 12)) != iVar6) && ((*(WORD *)((UBYTE *)frame_ + 8)) + (*(WORD *)((UBYTE *)frame_ + 14)) <= (*(WORD *)((UBYTE *)frame_ + 12)))) && ((*(WORD *)((UBYTE *)frame_ + 12)) < p2_00 + (*(WORD *)((UBYTE *)frame_ + 14)))) {
+        PrintAt(p1_01,((*(WORD *)((UBYTE *)frame_ + 12)) - (*(WORD *)((UBYTE *)frame_ + 14))) + iVar1,10,0,(LONG)LAB_34a16 /* "%s" */,uVar8,(WORD)uVar2);
+      }
+      ScrollArea(p1_00,iVar7,p1_00 + p2_00 * 4,iVar7 + (*(WORD *)((UBYTE *)frame_ + 10)) * 4,(*(WORD *)((UBYTE *)frame_ + 8)) * 4 + 8000,8000,0);
+      if ((((*(WORD *)((UBYTE *)frame_ + 12)) != iVar6) && (sVar4 <= iVar6)) && (iVar6 < (p2_00 + sVar4) - (*(WORD *)((UBYTE *)frame_ + 8)))) {
+        PrintAt(p1_01,(iVar6 - sVar4) + iVar1,0xf,0,(LONG)LAB_34a19 /* "%s" */,uVar9,(WORD)(*(ULONG *)((UBYTE *)frame_ + 0)));
+      }
+      iVar7 = (p2_00 - (*(WORD *)((UBYTE *)frame_ + 8))) * 4;
+      (*(WORD *)((UBYTE *)frame_ + 16)) = p2_00 + (*(WORD *)((UBYTE *)frame_ + 14));
+    }
+    else {
+      (*(WORD *)((UBYTE *)frame_ + 8)) = (*(WORD *)((UBYTE *)frame_ + 14)) - sVar4;
+      if ((((*(WORD *)((UBYTE *)frame_ + 12)) != iVar6) && ((*(WORD *)((UBYTE *)frame_ + 14)) <= (*(WORD *)((UBYTE *)frame_ + 12)))) && ((*(WORD *)((UBYTE *)frame_ + 12)) < (p2_00 + (*(WORD *)((UBYTE *)frame_ + 14))) - (*(WORD *)((UBYTE *)frame_ + 8))))
+      {
+        PrintAt(p1_01,((*(WORD *)((UBYTE *)frame_ + 12)) - (*(WORD *)((UBYTE *)frame_ + 14))) + iVar1,10,0,(LONG)LAB_34a1c /* "%s" */,uVar8,(WORD)uVar2);
+      }
+      ScrollArea(p1_00,iVar7,p1_00 + p2_00 * 4,iVar7 + (*(WORD *)((UBYTE *)frame_ + 10)) * 4,(*(WORD *)((UBYTE *)frame_ + 8)) * -4 + 8000,8000,0);
+      if ((((*(WORD *)((UBYTE *)frame_ + 12)) != iVar6) && ((*(WORD *)((UBYTE *)frame_ + 8)) + sVar4 <= iVar6)) && (iVar6 < p2_00 + sVar4)) {
+        PrintAt(p1_01,(iVar6 - sVar4) + iVar1,0xf,0,(LONG)LAB_34a1f /* "%s" */,uVar9,(WORD)(*(ULONG *)((UBYTE *)frame_ + 0)));
+      }
+      iVar7 = 0;
+      p2_00 = (*(WORD *)((UBYTE *)frame_ + 8));
+    }
+  }
+  lVar3 = (**(CODE **)(p4 + 0x10))((*(WORD *)((UBYTE *)frame_ + 16)),&(*(BYTE *)((UBYTE *)frame_ + 5)));
+  do {
+    ClearTextArea(p1_01,iVar7 + p1_00 + -8000 >> 2,(*(WORD *)((UBYTE *)frame_ + 10)) + p1_01 + -1,iVar7 + p1_00 + -8000 >> 2);
+    uVar8 = (UWORD)((ULONG)lVar3 >> 0x10);
+    if (iVar6 == (*(WORD *)((UBYTE *)frame_ + 16))) {
+      PrintAt(p1_01,iVar7 + p1_00 + -8000 >> 2,0xf,0,(LONG)LAB_34a25 /* "%s" */,uVar8,(WORD)lVar3);
+    }
+    else {
+      if ((*(BYTE *)((UBYTE *)frame_ + 5)) == '\0') {
+        sVar5 = 10;
+      }
+      else {
+        sVar5 = 0xf;
+      }
+      PrintAt(p1_01,iVar7 + p1_00 + -8000 >> 2,sVar5,0,(LONG)LAB_34a22 /* "%s" */,uVar8,(WORD)lVar3);
+    }
+    iVar7 += 4;
+    (*(WORD *)((UBYTE *)frame_ + 16)) = (*(WORD *)((UBYTE *)frame_ + 16)) + 1;
+  } while (((*(WORD *)((UBYTE *)frame_ + 16)) < p2_00 + sVar4) &&
+          (lVar3 = (**(CODE **)(p4 + 0x10))(0xffff,&(*(BYTE *)((UBYTE *)frame_ + 5))), lVar3 != 0));
+  ClearTextArea(p1_01,iVar7 + p1_00 + -8000 >> 2,(*(WORD *)((UBYTE *)frame_ + 10)) + p1_01 + -1,p2_00 + iVar1 + -1);
+  *(WORD *)(p4 + 0xc) = iVar6;
+  if (*(WORD *)(p4 + 8) == 2) {
+    GadgetMessage(*(WORD *)(p4 + 0xe) + 2,0x20,sVar4);
+  }
+  else {
+    *(WORD *)(p4 + 10) = sVar4;
+  }
+  return (*(WORD *)((UBYTE *)frame_ + 6));
 }
 
 /*

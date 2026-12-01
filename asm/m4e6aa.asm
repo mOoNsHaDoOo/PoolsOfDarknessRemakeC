@@ -12,7 +12,6 @@
 	xdef	_LAB_4ea93
 	xdef	_LAB_4eb40
 	xdef	_LAB_4ed08
-	xdef	_CallMusicHook
 	xdef	_NoteDuration
 	xdef	_LAB_4f19e
 	xref	_InputString
@@ -36,9 +35,9 @@
 	xref	_MusicVoicesActive
 	xref	_SetMusicEnabled
 	xref	_UpdateMusic
+	xref	_CallMusicHook
 	xref	_SongTimeToTicks
 	xref	_ReadMusicFile
-	xref	_MusicTickHook
 
 	section	text,code
 
@@ -100,20 +99,7 @@ _LAB_4ed08:
 
 ; _UpdateMusic [$4f05e-$4f06a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CallMusicHook   [$4f06a]
-; called from: $54c7a, _InitMusicTimer, _UpdateMusic
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_CallMusicHook:
-	tst.l	_MusicTickHook(a4)
-	beq.w	_LAB_4f07c
-	move.l	4(sp),-(sp)
-	movea.l	_MusicTickHook(a4),a0
-	jsr	(a0)
-	addq.w	#4,sp
-_LAB_4f07c:
-	rts
+; _CallMusicHook [$4f06a-$4f07e] is implemented in C (src/)
 
 ; _SongTimeToTicks [$4f07e-$4f0a6] is implemented in C (src/)
 

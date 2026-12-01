@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_CallEffectHandler
 	xdef	_CheckCombatantInCloud
 	xref	_MakeRandomScroll
 	xref	_EclWriteCharVar
@@ -12,6 +11,7 @@
 	xref	_RemoveEffect
 	xref	_CheckMagicResistance
 	xref	_EffectEventCheck
+	xref	_CallEffectHandler
 	xref	_TriggerEvent
 	xref	_SavingThrow
 	xref	_RollDice
@@ -35,9 +35,6 @@
 	xref	_DamageAmount
 	xref	_DamageType
 	xref	_AreaSpell
-	xref	_EffectHandlers
-	xref	_EffectHandlersDisabled
-	xref	_DAT_778fc
 
 	section	text,code
 
@@ -54,43 +51,7 @@
 
 ; _EffectEventCheck [$21fee-$22124] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CallEffectHandler   [$22124]
-; called from: $70104, _ApplyItemSpecial, _CheckCombatantInCloud, _ConfusionEffect, _DiseaseEffect, _EffectEventCheck, _RemoveCurse, _RemoveEffect ...
-; stack parameters: 4(sp) byte, 6(sp) ptr, 10(sp) ptr, 14(sp) byte
-;----------------------------------------------------------------------
-_CallEffectHandler:
-	movem.l	d2/a2-a3,-(sp)
-	movea.l	18(sp),a2
-	movea.l	22(sp),a3
-	move.b	27(sp),d2
-	tst.b	_EffectHandlersDisabled(a4)
-	beq.w	_LAB_22150
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	movea.l	_DAT_778fc(a4),a0
-	jsr	(a0)
-	lea	10(sp),sp
-	bra.w	_LAB_22170
-_LAB_22150:
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	moveq	#0,d0
-	move.b	27(sp),d0
-	asl.l	#2,d0
-	lea	_EffectHandlers(a4),a0
-	movea.l	0(a0,d0.l),a0
-	jsr	(a0)
-	lea	10(sp),sp
-_LAB_22170:
-	movem.l	(sp)+,d2/a2-a3
-	rts
+; _CallEffectHandler [$22124-$22176] is implemented in C (src/)
 
 ; _TriggerEvent [$22176-$22822] is implemented in C (src/)
 
@@ -205,7 +166,7 @@ _LAB_228c2:
 	move.l	-6(a5),-(sp)
 	move.l	8(a5),-(sp)
 	move.w	#$1e,-(sp)
-	jsr	_CallEffectHandler(pc)
+	jsr	_CallEffectHandler
 	movea.l	8(a5),a0
 	movea.l	64(a0),a0
 	tst.b	(a0)
@@ -258,7 +219,7 @@ _LAB_229c4:
 	move.l	-6(a5),-(sp)
 	move.l	8(a5),-(sp)
 	move.w	#$1f,-(sp)
-	jsr	_CallEffectHandler(pc)
+	jsr	_CallEffectHandler
 	lea	12(sp),sp
 _LAB_22a26:
 	move.l	a2,_CurrentPlayer(a4)

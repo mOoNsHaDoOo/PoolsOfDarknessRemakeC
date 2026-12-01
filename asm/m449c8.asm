@@ -4,116 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_BreathLightning
-	xref	_LightningBoltPath
-	xref	_ALV_701d4
-	xref	_ALV_70222
-	xref	_ALV_7023a
-	xref	_ALV_70240
-	xref	_ALV_70276
-	xref	_ALV_70636
-	xref	_ALV_70732
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_ALV_7076e
-	xref	_FirstSpellTarget
-	xref	_ChooseSpellTargetsHook
-	xref	_CombatRound
-	xref	_DAT_75e29
-	xref	_DamageType
-	xref	_DAT_76c50
-	xref	_TargetY
+	xref	_BreathLightning
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _BreathLightning   [$449c8]
-; called from: _InitSpellHandlersPart1
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_BreathLightning:
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	24(sp),a2
-	movea.l	28(sp),a3
-	tst.b	_CombatRound(a4)
-	beq.w	_LAB_449e2
-	cmpi.b	#3,4(a3)
-	bls.w	_LAB_449e8
-_LAB_449e2:
-	move.b	#3,4(a3)
-_LAB_449e8:
-	tst.b	4(a3)
-	bls.w	_LAB_44abc
-	move.w	#$24,_DamageType(a4)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	move.b	d0,d2
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	move.b	d0,d3
-	pea	_DAT_75e29(a4)
-	move.w	#1,-(sp)
-	move.w	#$33,-(sp)
-	movea.l	_ChooseSpellTargetsHook(a4),a0
-	jsr	(a0)
-	tst.b	_DAT_75e29(a4)
-	lea	16(sp),sp
-	beq.w	_LAB_44abc
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_44ac2(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	move.l	_FirstSpellTarget(a4),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7076e(a4)                     ; far call -> _DirectionToward
-	move.b	d0,d4
-	move.l	a2,-(sp)
-	jsr	_ALV_701d4(a4)                     ; far call -> _ShowCombatantPanel
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70732(a4)                     ; far call -> _CenterOnCombatant
-	move.w	#9,-(sp)
-	jsr	_ALV_70636(a4)                     ; far call -> _PlaySound
-	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
-	move.w	#$32,-(sp)
-	move.w	#4,-(sp)
-	move.b	_TargetY(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70240(a4)                     ; far call -> _AnimateMissile
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	129(a2),d0
-	move.w	d0,-(sp)
-	move.w	#9,-(sp)
-	jsr	_LightningBoltPath
-	lea	56(sp),sp
-	lea	4(a3),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	move.l	a2,-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
-	addq.w	#4,sp
-_LAB_44abc:
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
+; _BreathLightning [$449c8-$44ac2] is implemented in C (src/)
 _LAB_44ac2:
 	dc.b	'breathes lightning',0
 	dc.b	$00
