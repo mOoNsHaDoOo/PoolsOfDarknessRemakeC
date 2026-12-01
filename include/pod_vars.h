@@ -29,6 +29,7 @@ extern UBYTE *DifficultyMenuText;       /* $735A6 */
 extern char *GameSpeedLabel;            /* $733E2 */
 extern char *GameSpeedTitle;            /* $734BA */
 extern UBYTE *GameSpeedMenuText;        /* $7353A */
+extern UBYTE *AltMenuText;              /* $735A2 */
 
 /* spells */
 extern BYTE ExtraMageSpells;            /* $757B1 magic-user spells allowed beyond the table */
@@ -36,6 +37,12 @@ extern UBYTE SpellListFlag;             /* $757C0 flag passed to the spell list 
 
 /* game state */
 extern struct GameVars *GameVars;       /* $757AC saved game state (ECL variables) */
+
+/* spells */
+extern struct Player *FirstSpellTarget; /* $757F2 target of the spell being cast */
+extern UBYTE CastingSpell;              /* $758E2 spell being cast */
+extern void (*SpellHandlers[])(void);   /* $758E4 one handler per spell */
+extern UBYTE EffectAddSuppressed;       /* $75B10 RemoveEffect without the removal messages */
 
 /* rules tables */
 extern struct SpellInfo SpellTable[];   /* $72726 */

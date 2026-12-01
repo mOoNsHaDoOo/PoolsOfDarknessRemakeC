@@ -4,7 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_117f2
+	xdef	_EmptyTitle2
+	xdef	_MsgIsHealed
+	xdef	_MsgBackToFlesh
+	xdef	_MsgDetoxified
+	xdef	_MsgResurrected
+	xdef	_MsgRaisedFromDead
+	xdef	_MsgCurseRemoved
+	xdef	_MsgRegainsSight
 	xref	_AltMenu
 	xref	_CountDrainedLevels
 	xref	_CountPartyAilments
@@ -20,7 +27,7 @@
 	section	text,code
 
 ; _AltMenu [$11722-$117f2] is implemented in C (src/)
-_LAB_117f2:
+_EmptyTitle2:
 	dc.b	$00,$00
 
 ; _CountDrainedLevels [$117f4-$11862] is implemented in C (src/)
@@ -42,19 +49,19 @@ _LAB_117f2:
 ; _DistributeHealing [$11ed2-$11f2e] is implemented in C (src/)
 
 ; _CampFix [$11f2e-$122e8] is implemented in C (src/)
-_LAB_122e8:
+_MsgIsHealed:
 	dc.b	'is healed',0
-_LAB_122f2:
+_MsgBackToFlesh:
 	dc.b	'is changed back to flesh',0
-_LAB_1230b:
+_MsgDetoxified:
 	dc.b	'is detoxified',0
-_LAB_12319:
+_MsgResurrected:
 	dc.b	'has been ressurected',0
-_LAB_1232e:
+_MsgRaisedFromDead:
 	dc.b	'has been raised from the dead',0
-_LAB_1234c:
+_MsgCurseRemoved:
 	dc.b	'is relieved of a curse',0
-_LAB_12363:
+_MsgRegainsSight:
 	dc.b	'regains sight',0
 	dc.b	$00
 

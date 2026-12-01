@@ -123,13 +123,14 @@ class Runner:
             self.stop = True
             self.m.abort_execute()
             return
-        if pc < ACODE and not (0x60000 <= pc < 0x78000):
+        if pc < ACODE and pc not in ALV_ADDRS:
             # jump through a random code pointer (a small number, a heap
             # address, an address of the original program, which here is
             # loaded at ACODE): no code there, what runs depends on the
             # memory layout of the run, not on the function; ends the
             # comparable part like a fault (END_MAGIC is handled above; the
-            # DATA hunk holds the ALV thunks, jmp instructions made by blink)
+            # ALV thunks of the original, jmp instructions made by blink in
+            # the DATA hunk, are real code)
             self.events.append(('fault', 'jump'))
             self.stop = True
             self.m.abort_execute()
@@ -385,6 +386,9 @@ def mem_diff(ma, mb, ranges):
 _G = {}
 
 
+ALV_ADDRS = set()
+
+
 def setup():
     if _G:
         return _G
@@ -398,6 +402,8 @@ def setup():
         f = l.split()
         if f and f[0] == 'FUNC':
             apply[int(f[1], 16)] = (int(f[3]), f[4:])
+        elif f and f[0] == 'ALV':
+            ALV_ADDRS.add(int(f[1], 16))
     lvo = json.load(open(os.path.join(ROOT, 'tools/lvo.json')))
     for key, lib in (('_SysBase', 'exec'), ('_DOSBase', 'dos'), ('_GfxBase', 'graphics'),
                      ('_IntuitionBase', 'intuition')):

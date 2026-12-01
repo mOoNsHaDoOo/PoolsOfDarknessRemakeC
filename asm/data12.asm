@@ -148,7 +148,7 @@
 	xdef	_DAT_73592
 	xdef	_DAT_7359a
 	xdef	_CampMagicMenuText
-	xdef	_DAT_735a2
+	xdef	_AltMenuText
 	xdef	_DifficultyMenuText
 	xdef	_DAT_735ae
 	xdef	_DAT_735be
@@ -1021,7 +1021,7 @@ _DAT_7359a:
 	dc.l	_LAB_48268
 _CampMagicMenuText:
 	dc.l	_LAB_4828f
-_DAT_735a2:
+_AltMenuText:
 	dc.l	_LAB_482b6
 _DifficultyMenuText:
 	dc.l	_LAB_482d7

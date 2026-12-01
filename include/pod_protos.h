@@ -7,7 +7,6 @@
 #ifndef POD_PROTOS_H
 #define POD_PROTOS_H
 
-#include "camp_fix.h"
 #include "camp_fix_party.h"
 #include "rest_time.h"
 #include "rest_natural_healing.h"
@@ -348,5 +347,6 @@ void MakeDir(LONG p1);
 #include "scribe_menu.h"
 #include "party_spell_effects.h"
 #include "camp_options.h"
+#include "camp_fix.h"
 
 #endif

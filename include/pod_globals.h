@@ -3,7 +3,6 @@
 #ifndef POD_GLOBALS_H
 #define POD_GLOBALS_H
 
-extern UBYTE LAB_117f2;
 extern UBYTE LAB_12bc2;
 extern UBYTE LAB_12bc6;
 extern UBYTE LAB_12d54;
@@ -777,7 +776,6 @@ extern void * DAT_7358a;
 extern void * DAT_7358e;
 extern void * DAT_73592;
 extern void * DAT_7359a;
-extern void * DAT_735a2;
 extern UBYTE DAT_735ae;
 extern UBYTE DAT_735be;
 extern UBYTE DAT_735e2;

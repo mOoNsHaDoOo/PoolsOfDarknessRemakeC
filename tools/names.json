@@ -2048,5 +2048,14 @@
  "0x733e2": "GameSpeedLabel",
  "0x734ba": "GameSpeedTitle",
  "0x7353a": "GameSpeedMenuText",
- "0x1171c": "FmtTwoStrings"
+ "0x1171c": "FmtTwoStrings",
+ "0x122e8": "MsgIsHealed",
+ "0x122f2": "MsgBackToFlesh",
+ "0x1230b": "MsgDetoxified",
+ "0x12319": "MsgResurrected",
+ "0x1232e": "MsgRaisedFromDead",
+ "0x1234c": "MsgCurseRemoved",
+ "0x12363": "MsgRegainsSight",
+ "0x735a2": "AltMenuText",
+ "0x117f2": "EmptyTitle2"
 }
