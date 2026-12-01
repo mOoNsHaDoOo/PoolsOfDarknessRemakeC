@@ -54,7 +54,7 @@ void PrinterPutChar(WORD p1)
 WORD PrinterOk(void)
 
 {
-  return (WORD)(BYTE)PrinterReady;
+  return (WORD)(*(BYTE *)((UBYTE *)&PrinterReady + 1));
 }
 
 /*

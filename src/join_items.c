@@ -178,7 +178,7 @@ void JoinItems(Player *p1)
           *(UBYTE *)((LONG)pPVar4->readied + 0x2e) =
                *(BYTE *)((LONG)pPVar4->readied + 0x2e) - (-1 - bVar5);
           bVar5 = *(UBYTE *)((LONG)pPVar4->readied + 0x2e);
-          PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)pPVar4,0,
+          PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(*(WORD *)((UBYTE *)&CurrentPlayer + 2)),(Item *)pPVar4,0,
                         0,0,0);
           p1 = pPVar4;
         }

@@ -123,7 +123,6 @@
 	xdef	_DAT_76ace
 	xdef	_DamageAmount
 	xdef	_DamageType
-	xdef	_DAT_76ad3
 
 	section	__MERGED,bss
 _DAT_75ae4:

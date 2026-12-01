@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_GadgetBroadcast
 	xdef	_SliderArrowRepeat
 	xdef	_SliderHandler
 	xdef	_InputHandler
@@ -11,7 +12,6 @@
 	xref	_InputHandlerEntry
 	xref	_InputMouseRelease
 	xref	_GadgetDefaultHandler
-	xref	_GadgetBroadcast
 	xref	_GadgetQueryHandler
 	xref	_SliderKnobPos
 	xref	_SliderDrawKnob
@@ -34,6 +34,7 @@
 	xref	_ALV_70bbe
 	xref	_ALV_70bc4
 	xref	_InputOpen
+	xref	_GadgetsActive
 	xref	_DAT_7574e
 	xref	_DAT_75757
 	xref	_DAT_7575c
@@ -54,7 +55,43 @@
 
 	section	text,code
 
-; _GadgetBroadcast [$58d6a-$58dbc] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _GadgetBroadcast   [$58d6a]
+; called from: _DrawGadgets, _EndGadgets, _RunGadgets
+; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) word
+;----------------------------------------------------------------------
+_GadgetBroadcast:
+	movem.l	d2-d6,-(sp)
+	move.w	24(sp),d2
+	move.w	26(sp),d3
+	move.w	28(sp),d4
+	move.w	30(sp),d5
+	move.w	32(sp),d6
+	tst.b	_GadgetsActive(a4)
+	beq.w	_LAB_58db6
+_LAB_58d88:
+	cmp.w	d3,d2
+	bgt.w	_LAB_58db6
+	move.w	d6,-(sp)
+	move.w	d5,-(sp)
+	move.w	d4,-(sp)
+	move.w	d2,d0
+	ext.l	d0
+	asl.l	#5,d0
+	add.l	_GadgetTable(a4),d0
+	move.l	d0,-(sp)
+	move.w	d2,d0
+	ext.l	d0
+	asl.l	#5,d0
+	movea.l	_GadgetTable(a4),a0
+	movea.l	0(a0,d0.l),a0
+	jsr	(a0)
+	addq.w	#1,d2
+	lea	10(sp),sp
+	bra.w	_LAB_58d88
+_LAB_58db6:
+	movem.l	(sp)+,d2-d6
+	rts
 
 ; _GadgetQueryHandler [$58dbc-$58e2e] is implemented in C (src/)
 

@@ -78,11 +78,11 @@ void TakeMoney(void)
       cVar4 = ParseCoinType((*(Player * *)((UBYTE *)frame_ + 60)),((UBYTE *)((UBYTE *)frame_ + 4)));
       uVar5 = (UWORD)((ULONG)DAT_732b6 >> 0x10);
       if (cVar4 == 1) {
-        lVar2 = FormatText((LONG)LAB_3c0c4 /* "%s%s%s" */,(LONG)DAT_732b2,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),uVar5,(WORD)DAT_732b6);
+        lVar2 = FormatText((LONG)LAB_3c0c4 /* "%s%s%s" */,(LONG)DAT_732b2,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),uVar5,(*(WORD *)((UBYTE *)&DAT_732b6 + 2)));
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),lVar2);
       }
       else {
-        lVar2 = FormatText((LONG)LAB_3c0cb /* "%s%s%s" */,(LONG)DAT_732ba,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),uVar5,(WORD)DAT_732b6);
+        lVar2 = FormatText((LONG)LAB_3c0cb /* "%s%s%s" */,(LONG)DAT_732ba,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)),uVar5,(*(WORD *)((UBYTE *)&DAT_732b6 + 2)));
         strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),lVar2);
       }
       uVar3 = InputAmount((&PooledMoney)[(WORD)cVar4],((UBYTE *)((UBYTE *)frame_ + 4)),10);

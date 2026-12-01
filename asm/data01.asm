@@ -33,6 +33,7 @@
 	xdef	_ALV_70240
 	xdef	_ALV_70246
 	xdef	_ALV_7024c
+	xdef	_ALV_70252
 	xdef	_ALV_7025e
 	xdef	_ALV_70264
 	xdef	_ALV_7026a
@@ -47,7 +48,6 @@
 	xdef	_ALV_702b2
 	xdef	_ALV_702b8
 	xdef	_ALV_702be
-	xdef	_ALV_702c4
 	xref	_HealPlayer
 	xref	_ReviveCombatant
 	xref	_AgeClouds

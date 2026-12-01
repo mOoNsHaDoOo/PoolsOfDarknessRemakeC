@@ -182,3 +182,27 @@ il vecchio criterio.
 * Sono entrate 21 funzioni, fra cui `RunEcl`, `AdventureLoop`, `RollDice`,
   `RollAbilityScores`, `CampFix`, `UnpackBits`, `SetMem`, `LzwDecode`,
   `FadePalette`, `GetKey`, `ResizeResourceGroup`.
+
+## Parte bassa delle variabili globali, puntatori spezzati
+
+* **`(byte)X` di una variabile più larga.** Ghidra scrive `(byte)X` per il
+  byte basso di una variabile di 2 o 4 byte (SUBPIECE), cioè l'ultimo byte
+  in ordine big-endian; ma l'`extern` del file C può dichiarare `X` con la
+  dimensione di quell'accesso, e allora `(UBYTE)X` leggeva il primo byte.
+  Ora il convertitore scrive l'accesso esplicito,
+  `(*(UBYTE *)((UBYTE *)&X + 1))`, corretto qualunque sia la dichiarazione.
+  Esempio: l'originale controlla `btst #1,$76AD3` (byte basso di
+  `DamageType`) e il C leggeva `$76AD2`. Il test differenziale non se ne
+  era accorto in tutti i casi (dipende dai dati casuali): la regola ha
+  corretto anche funzioni che passavano già.
+* **Puntatori spezzati nelle chiamate variadiche.** Ghidra tipizza gli
+  argomenti variabili come word e mostra un puntatore spinto con `pea` come
+  due word (`1, 0x468a` per `$1468A`): il C passava l'indirizzo
+  dell'originale, sbagliato nel programma ricostruito. Il confronto esatto
+  degli argomenti contati dal formato (`VAF`) l'ha scoperto (funzioni come
+  `CombatMove`, `JournalWordCheck` sono tornate in assembler); ora il
+  convertitore ricompone la coppia quando forma l'indirizzo di
+  un'etichetta del programma.
+* **Salti fuori dal codice.** Un salto sotto `$600000` (dove il test non
+  carica codice), esclusa l'area DATA con i thunk ALV, chiude la parte
+  confrontabile come un errore di accesso.

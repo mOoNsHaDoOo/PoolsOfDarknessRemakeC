@@ -60,11 +60,11 @@ void UseItemInCombat(Player *p1,UBYTE *p2)
       PlayerMessage(CurrentPlayer,"uses an item",10,0);
       if (GameMode == GM_COMBAT) {
         PrintAt(0,0x17,10,0,(LONG)LAB_32d6d /* "Item:" */);
-        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)p1,5,0x17,0
+        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(*(WORD *)((UBYTE *)&CurrentPlayer + 2)),(Item *)p1,5,0x17,0
                       ,1);
       }
       else {
-        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,(Item *)p1,1,0x16,0
+        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(*(WORD *)((UBYTE *)&CurrentPlayer + 2)),(Item *)p1,1,0x16,0
                       ,1);
       }
       WaitShort();

@@ -22,6 +22,7 @@ extern volatile UBYTE ClassThac0Table;
 extern volatile UBYTE ClassWeaponMasks;
 extern volatile WORD CreationLabelColour;
 extern Player * volatile CurrentPlayer;
+extern UBYTE DAT_70007;
 extern volatile UBYTE DAT_70e26;
 extern volatile UBYTE DAT_710fc;
 extern volatile UBYTE DAT_710fe;
@@ -171,7 +172,7 @@ void RollAbilityScores(Player *p1)
     }
   }
   StrCat((LONG)local_2e,(LONG)LAB_1eb3c /* " " */);
-  PrintAt(7,7,0xf,0,(LONG)local_2e);
+  PrintAt((LONG)&DAT_70007,0xf,0,(LONG)local_2e);
   ShowCombatStats();
   ShowMoney();
   return;
@@ -334,7 +335,7 @@ void IconEditorCancel(void)
 void SetAlignmentFromAxes(void)
 
 {
-  NewCharacter->alignment = ((BYTE)AlignmentMoralAxis + (BYTE)AlignmentLawAxis * 3) - 4;
+  NewCharacter->alignment = ((*(BYTE *)((UBYTE *)&AlignmentMoralAxis + 1)) + (*(BYTE *)((UBYTE *)&AlignmentLawAxis + 1)) * 3) - 4;
   return;
 }
 
@@ -352,7 +353,7 @@ void FixAlignmentForClass(void)
   AlignmentAllowed = '\0';
   LoopCounter = '\0';
   while (((WORD)LoopCounter < (WORD)(UWORD)ClassAlignmentCount && (AlignmentAllowed == '\0'))) {
-    NewCharacter->alignment = ((BYTE)AlignmentMoralAxis + (BYTE)AlignmentLawAxis * 3) - 4;
+    NewCharacter->alignment = ((*(BYTE *)((UBYTE *)&AlignmentMoralAxis + 1)) + (*(BYTE *)((UBYTE *)&AlignmentLawAxis + 1)) * 3) - 4;
     if ((&DAT_7123f)
         [(LONG)(WORD)LoopCounter +
          (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
@@ -365,7 +366,7 @@ void FixAlignmentForClass(void)
     bVar1 = false;
     AlignmentMoralAxis = 1;
     while ((AlignmentMoralAxis < 4 && (!bVar1))) {
-      NewCharacter->alignment = ((BYTE)AlignmentMoralAxis + (BYTE)AlignmentLawAxis * 3) - 4;
+      NewCharacter->alignment = ((*(BYTE *)((UBYTE *)&AlignmentMoralAxis + 1)) + (*(BYTE *)((UBYTE *)&AlignmentLawAxis + 1)) * 3) - 4;
       LoopCounter = '\0';
       while (((WORD)LoopCounter < (WORD)(UWORD)ClassAlignmentCount && (!bVar1))) {
         if ((&DAT_7123f)
@@ -405,7 +406,7 @@ void UpdateAlignmentGadgets(void)
     bVar2 = false;
     LoopCounter = '\0';
     while (((WORD)LoopCounter < (WORD)(UWORD)bVar1 && (!bVar2))) {
-      NewCharacter->alignment = (bVar4 + (BYTE)AlignmentLawAxis * 3) - 4;
+      NewCharacter->alignment = (bVar4 + (*(BYTE *)((UBYTE *)&AlignmentLawAxis + 1)) * 3) - 4;
       if ((&DAT_7123f)
           [(LONG)(WORD)LoopCounter +
            (LONG)(WORD)((WORD)(BYTE)NewCharacter->char_class + (UWORD)DAT_70e26) * 0xc] ==
@@ -465,7 +466,7 @@ void GoodEvilGadgetClick(void)
 void SexGadgetClick(void)
 
 {
-  NewCharacter->sex = (BYTE)DAT_749b8 - 1;
+  NewCharacter->sex = (*(BYTE *)((UBYTE *)&DAT_749b8 + 1)) - 1;
   return;
 }
 

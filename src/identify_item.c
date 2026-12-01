@@ -34,7 +34,7 @@ void IdentifyItem(Player *p1,UBYTE *p2)
   }
   else {
     bVar1 = false;
-    PrintItemName((WORD)((ULONG)SheetPlayer >> 0x10),(WORD)SheetPlayer,(Item *)p1,0,0,0,0);
+    PrintItemName((WORD)((ULONG)SheetPlayer >> 0x10),(*(WORD *)((UBYTE *)&SheetPlayer + 2)),(Item *)p1,0,0,0,0);
     uVar5 = (UWORD)((ULONG)p1 >> 0x10);
     puVar2 = (UBYTE *)FormatText((LONG)LAB_332c8 /* "For 20 platinum pieces I'll identify your %s" */,uVar5,(WORD)p1);
     PrintTextBox(1,0x15,0x26,0x16,4,0,1,puVar2);
@@ -64,7 +64,7 @@ void IdentifyItem(Player *p1,UBYTE *p2)
       }
       else {
         *(UBYTE *)((LONG)p1->readied + 0x2a) = *(UBYTE *)((LONG)p1->readied + 0x2a) & 0xf8;
-        PrintItemName((WORD)((ULONG)SheetPlayer >> 0x10),(WORD)SheetPlayer,(Item *)p1,0,0,0,0);
+        PrintItemName((WORD)((ULONG)SheetPlayer >> 0x10),(*(WORD *)((UBYTE *)&SheetPlayer + 2)),(Item *)p1,0,0,0,0);
         puVar2 = (UBYTE *)FormatText((LONG)LAB_3333d /* "It looks like some sort of %s" */,uVar5,(WORD)p1);
         PrintTextBox(1,0x15,0x26,0x16,4,0,1,puVar2);
         *p2 = 1;

@@ -12,6 +12,7 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
+extern UBYTE ALV_70018;
 extern volatile UBYTE AreaCount;
 extern volatile LONG Combatants;
 extern volatile UBYTE DAT_71c12;
@@ -411,7 +412,7 @@ void ShowPressReturn(void)
   FlushKeys();
   DrawOnFrontScreen(1);
   ClearStatusLine();
-  PrintAt(7,0x18,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
+  PrintAt((LONG)&ALV_70018,10,6,(LONG)LAB_38374 /* "Press        to continue." */);
   InvalidateMenuBar();
   BeginGadgets();
   AddUiGadget(1);

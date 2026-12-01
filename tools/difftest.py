@@ -123,10 +123,13 @@ class Runner:
             self.stop = True
             self.m.abort_execute()
             return
-        if pc < 0x10000 or HEAP[0] <= pc < HEAP[1]:
-            # jump through a random code pointer (a small number or a heap
-            # address): what runs there depends on the memory layout of the
-            # run, not on the function; ends the comparable part like a fault
+        if pc < ACODE and not (0x60000 <= pc < 0x78000):
+            # jump through a random code pointer (a small number, a heap
+            # address, an address of the original program, which here is
+            # loaded at ACODE): no code there, what runs depends on the
+            # memory layout of the run, not on the function; ends the
+            # comparable part like a fault (END_MAGIC is handled above; the
+            # DATA hunk holds the ALV thunks, jmp instructions made by blink)
             self.events.append(('fault', 'jump'))
             self.stop = True
             self.m.abort_execute()

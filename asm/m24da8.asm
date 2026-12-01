@@ -4,21 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_FireShieldHotEffect
 	xdef	_LAB_2514c
 	xref	_HitPointDrainEffect
 	xref	_EffectToHitMinus4FlagBit2
 	xref	_EffectToHitMinus4FlagBit5
 	xref	_PrayerEffect
+	xref	_FireShieldHotEffect
 	xref	_FireShieldColdEffect
 	xref	_FUN_24f34
 	xref	_InvisibilityRingEffect
 	xref	_EffectGlobeOfInvulnerability
 	xref	_PetrifyingGaze
-	xref	_DamageAmount
-	xref	_DAT_76ad3
-	xref	_SaveSucceeded
-	xref	_SaveRollValue
 
 	section	text,code
 
@@ -30,43 +26,7 @@
 
 ; _PrayerEffect [$24e6a-$24ec4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FireShieldHotEffect   [$24ec4]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_FireShieldHotEffect:
-	tst.b	13(sp)
-	beq.w	_LAB_24ecc
-_LAB_24eca:
-	rts
-_LAB_24ecc:
-	btst	#1,_DAT_76ad3(a4)
-	beq.w	_LAB_24eda
-	addq.b	#2,_SaveRollValue(a4)
-	bra.w	_LAB_24f02
-_LAB_24eda:
-	tst.b	_SaveSucceeded(a4)
-	bne.w	_LAB_24ee4
-	moveq	#1,d0
-	bra.w	_LAB_24ee6
-_LAB_24ee4:
-	moveq	#0,d0
-_LAB_24ee6:
-	btst	#0,_DAT_76ad3(a4)
-	beq.w	_LAB_24ef2
-	moveq	#1,d1
-	bra.w	_LAB_24ef4
-_LAB_24ef2:
-	moveq	#0,d1
-_LAB_24ef4:
-	and.w	d1,d0
-	beq.w	_LAB_24f02
-	move.w	_DamageAmount(a4),d0
-	add.w	d0,d0
-	move.w	d0,_DamageAmount(a4)
-_LAB_24f02:
-	bra.w	_LAB_24eca
+; _FireShieldHotEffect [$24ec4-$24f04] is implemented in C (src/)
 
 ; _FireShieldColdEffect [$24f04-$24f34] is implemented in C (src/)
 

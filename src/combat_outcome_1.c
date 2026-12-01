@@ -12,6 +12,7 @@ extern volatile UBYTE BigPicId;
 extern volatile ULONG BigPicture;
 extern volatile ULONG CombatExperience;
 extern Player * volatile CurrentPlayer;
+extern UBYTE DAT_7000a;
 extern volatile UBYTE DAT_71da6;
 extern UBYTE * volatile DAT_731ba;
 extern UBYTE * volatile DAT_7341a;
@@ -230,7 +231,7 @@ void ShowCombatResults(LONG p1)
   strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),p2);
   if (GameVars->no_combat_xp == 0) {
     PrintAt(1,5,10,0,(LONG)((UBYTE *)((UBYTE *)frame_ + 4)));
-    PrintAt(1,7,10,0,(LONG)DAT_7343a);
+    PrintAt(1,(LONG)&DAT_7000a,0,(LONG)DAT_7343a);
   }
   TreasureHasMoney = '\0';
   TreasureHasItems = '\0';

@@ -3,8 +3,9 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: DispellingEvilEffect, ImmuneElectricityEffect,
  *   EffectToHitPlus1Flag2Bit2, ProtFromEvilEffect,
- *   ProtFromGoodEffect, CharmedEffect, BarkskinEffect, FUN_2428a,
- *   FUN_242fa, ShieldEffect, ResistCharmEffect, SilencedEffect
+ *   ProtFromGoodEffect, ResistColdEffect, CharmedEffect,
+ *   BarkskinEffect, FUN_2428a, FUN_242fa, ResistCharmEffect,
+ *   ResistFireEffect, SilencedEffect
  * Prototypes: include/effects_misc.h;
  * the other functions of the module: asm/m240e0.asm */
 
@@ -12,11 +13,10 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern volatile LONG ActionTarget;
-extern volatile BYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_71ffc;
 extern volatile UBYTE DAT_76961;
-extern volatile UWORD DamageAmount;
+extern volatile WORD DamageAmount;
 extern volatile UBYTE DamageType;
 extern volatile BYTE HitRollValue;
 extern __far BYTE LAB_243f6[];
@@ -96,6 +96,20 @@ void ProtFromGoodEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 }
 
 /*
+ * ResistColdEffect   [$241ae, original module m240e0]
+ * called from: InstallEffectHandlers
+ */
+void ResistColdEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+
+{
+  if (((BYTE)p5 == '\0') && (((*(UBYTE *)((UBYTE *)&DamageType + 1)) & 2) != 0)) {
+    DamageAmount = DamageAmount / 2;
+    SaveRollValue += 3;
+  }
+  return;
+}
+
+/*
  * CharmedEffect   [$241d0, original module m240e0]
  * called from: InstallEffectHandlers
  */
@@ -135,7 +149,7 @@ void BarkskinEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
 
 {
   if ((BYTE)p5 == '\0') {
-    if (((UBYTE)DamageType & 8) == 0) {
+    if (((*(UBYTE *)((UBYTE *)&DamageType + 1)) & 8) == 0) {
       SaveRollValue++;
     }
     HitRollValue = HitRollValue + -1;
@@ -164,25 +178,6 @@ void FUN_242fa(void)
 }
 
 /*
- * ShieldEffect   [$242fc, original module m240e0]
- * called from: InstallEffectHandlers
- */
-void ShieldEffect(UBYTE *p1,WORD p2,WORD p3,WORD p4)
-
-{
-  if ((BYTE)p4 == '\0') {
-    if ((UBYTE)p1[0x187] < 0x39) {
-      p1[0x187] = 0x39;
-    }
-    SaveRollValue++;
-    if (CastingSpell == 0xf) {
-      DamageAmount = 0;
-    }
-  }
-  return;
-}
-
-/*
  * ResistCharmEffect   [$2432e, original module m240e0]
  * called from: InstallEffectHandlers
  */
@@ -197,6 +192,20 @@ void ResistCharmEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
       CancelIncomingEffect(0xb);
       CancelIncomingEffect(0x35);
     }
+  }
+  return;
+}
+
+/*
+ * ResistFireEffect   [$2435c, original module m240e0]
+ * called from: InstallEffectHandlers
+ */
+void ResistFireEffect(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5)
+
+{
+  if (((BYTE)p5 == '\0') && (((*(UBYTE *)((UBYTE *)&DamageType + 1)) & 1) != 0)) {
+    DamageAmount = DamageAmount / 2;
+    SaveRollValue += 3;
   }
   return;
 }

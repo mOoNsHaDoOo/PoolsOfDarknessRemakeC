@@ -67,13 +67,13 @@ void DrawPackedImage(UBYTE *p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
 {
   if (p6 == 4) {
     DrawPacked4Planes(p1,p2,(UBYTE *)(&ScreenPlanes + (LONG)(WORD)DrawBufferIndex * 5),
-                      (WORD)DrawAddress -
+                      (*(WORD *)((UBYTE *)&DrawAddress + 2)) -
                       (WORD)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + (LONG)CurrentPlane],p3,p4,
                       p5,ScreenRowWords * 2 - p4);
   }
   else {
     DrawPacked5Planes(p1,p2,(UBYTE *)(&ScreenPlanes + (LONG)(WORD)DrawBufferIndex * 5),
-                      (WORD)DrawAddress -
+                      (*(WORD *)((UBYTE *)&DrawAddress + 2)) -
                       (WORD)(&ScreenPlanes)[(LONG)(WORD)DrawBufferIndex * 5 + (LONG)CurrentPlane],p3,p4,
                       p5,ScreenRowWords * 2 - p4);
   }

@@ -5,22 +5,35 @@
 	include	"pod.i"
 
 	xdef	_WriteSaveGame
-	xdef	_LAB_37346
-	xdef	_LAB_3735b
-	xdef	_LAB_37367
+	xdef	_ChooseSaveSlot
+	xref	_RequestSaveDisk
+	xref	_RetryFileAccess
 	xref	_WriteCharacterFile
-	xref	_ChooseSaveSlot
+	xref	_LoadVaultFile
+	xref	_SaveVaultFile
+	xref	_ALV_7036c
+	xref	_ALV_70498
+	xref	_ALV_704c2
+	xref	_ALV_7051c
+	xref	_ALV_70a44
 	xref	_ALV_70a6e
 	xref	_ALV_70a74
+	xref	_ALV_70aaa
+	xref	_DAT_734aa
+	xref	_DAT_73532
 	xref	_DAT_74e24
 	xref	_PartyList
 	xref	_GameVars
+	xref	_SpecialChoiceFlag
 	xref	_GameMode
+	xref	_DAT_75b42
 	xref	_PartyX
 	xref	_CurrentWallSet
 	xref	_DAT_75f2e
 	xref	_ItemDataBlock
 	xref	_PrevGameMode
+	xref	_CharacterSource
+	xref	_VaultSlot
 
 	section	text,code
 
@@ -215,7 +228,91 @@ _LAB_3725c:
 	ext.w	d0
 	bra.w	_LAB_3724a
 
-; _ChooseSaveSlot [$37260-$37346] is implemented in C (src/)
+;----------------------------------------------------------------------
+; _ChooseSaveSlot   [$37260]
+; called from: $70452, _CampMenu, _LoadGameMenu
+; stack parameters: none
+;----------------------------------------------------------------------
+_ChooseSaveSlot:
+	link.w	a5,#$ffd6
+	movem.l	d2-d3,-(sp)
+_LAB_37268:
+	move.w	#7,-(sp)
+	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
+	cmpi.b	#2,_GameMode(a4)
+	bne.w	_LAB_3727c
+	moveq	#1,d0
+	bra.w	_LAB_3727e
+_LAB_3727c:
+	moveq	#0,d0
+_LAB_3727e:
+	ext.w	d0
+	move.w	d0,-(sp)
+	clr.w	-(sp)
+	move.l	_DAT_73532(a4),-(sp)
+	move.l	_DAT_734aa(a4),-(sp)
+	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
+	move.b	d0,d2
+	lea	14(sp),sp
+	cmpi.b	#$a,d2
+	bcs.w	_LAB_372a8
+	tst.b	_SpecialChoiceFlag(a4)
+	beq.w	_LAB_37268
+	cmpi.b	#$1b,d2
+	bne.w	_LAB_37268
+_LAB_372a8:
+	cmpi.b	#9,d2
+	bls.w	_LAB_372b6
+_LAB_372ae:
+	movem.l	(sp)+,d2-d3
+	unlk	a5
+	rts
+_LAB_372b6:
+	move.b	d2,d3
+	addi.b	#$41,d3
+	jsr	_RequestSaveDisk
+	tst.b	d0
+	bne.w	_LAB_372c6
+	bra.w	_LAB_372ae
+_LAB_372c6:
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
+	pea	_LAB_37346(pc)
+	clr.w	-(sp)
+	move.w	#$a,-(sp)
+	move.w	#$18,-(sp)
+	clr.w	-(sp)
+	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
+	move.b	d3,d0
+	ext.w	d0
+	move.w	d0,-(sp)
+	pea	_LAB_37360(pc)
+	pea	_LAB_3735b(pc)
+	pea	-41(a5)
+	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
+	move.w	#1,-(sp)
+	pea	_LAB_37367(pc)
+	pea	-41(a5)
+	jsr	_ALV_70aaa(a4)                     ; far call -> _SetFileExtension
+	move.b	#1,_CharacterSource(a4)
+	pea	_WriteSaveGame(pc)
+	pea	-41(a5)
+	jsr	_RetryFileAccess
+	tst.b	d0
+	lea	44(sp),sp
+	bne.w	_LAB_37324
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
+	bra.w	_LAB_372ae
+_LAB_37324:
+	move.b	_VaultSlot(a4),d0
+	cmp.b	d3,d0
+	beq.w	_LAB_37338
+	jsr	_LoadVaultFile
+	move.b	d3,_VaultSlot(a4)
+	jsr	_SaveVaultFile
+_LAB_37338:
+	move.b	#1,_DAT_75b42(a4)
+	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
+	bra.w	_LAB_372ae
 _LAB_37346:
 	dc.b	'Saving...Please Wait',0
 _LAB_3735b:

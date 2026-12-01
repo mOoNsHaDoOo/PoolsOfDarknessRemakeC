@@ -90,6 +90,54 @@ def arith_ops(c):
         c = c[:m.start()] + '((%s)(%s) %s (%s)(%s))' % (ty, args[0], op, ty, args[1]) + c[j + 1:]
 
 
+
+def split_args(c, start):
+    """arguments of the call whose '(' is at c[start - 1]: (list, end index)"""
+    j, depth, args, st = start, 0, [], start
+    while j < len(c):
+        ch = c[j]
+        if ch in '([':
+            depth += 1
+        elif ch in ')]':
+            if depth == 0:
+                break
+            depth -= 1
+        elif ch == ',' and depth == 0:
+            args.append(c[st:j]); st = j + 1
+        j += 1
+    args.append(c[st:j])
+    return args, j
+
+
+def join_split_pointers(c, varnames, is_addr):
+    """variadic calls: Ghidra types the extra arguments as 16-bit words and
+    shows a pointer pushed with pea as two words (hi, lo); join them back
+    when hi:lo is an address of the program (is_addr gives its C name)"""
+    if not varnames:
+        return c
+    rx = re.compile(r'\b(%s)\(' % '|'.join(map(re.escape, sorted(varnames))))
+    pos = 0
+    while True:
+        m = rx.search(c, pos)
+        if not m:
+            return c
+        args, end = split_args(c, m.end())
+        out, i, changed = [], 0, False
+        while i < len(args):
+            a0 = args[i].strip()
+            if i + 1 < len(args) and re.fullmatch(r'[1-7]', a0) and \
+                    re.fullmatch(r'0x[0-9a-f]{1,4}|\d+', args[i + 1].strip()):
+                v = (int(a0) << 16) | int(args[i + 1].strip(), 0)
+                nm = is_addr(v)
+                if nm:
+                    out.append('(LONG)' + nm); i += 2; changed = True
+                    continue
+            out.append(args[i]); i += 1
+        if changed:
+            c = c[:m.end()] + ','.join(out) + c[end:]
+        pos = m.end()
+
+
 def split_struct(body):
     """True when the address of a local variable is passed to another
     function while other locals lie just above it in the original frame:
@@ -392,6 +440,10 @@ def main():
         return 'unk_%03x' % off
 
     gnames = {v for k, v in names.items() if p.in_data(k)}
+    varnames = {addr_name(f, names, p) for f, s in protos.items() if '...' in s}
+    # size of the scalar globals (globals.txt), by C name
+    gsize_by_name = {addr_name(g, names, p): n for g, (n, ty) in gtypes.items()
+                     if n in (2, 4) and '[' not in ty}
 
     def conv(text, a):
         t = text
@@ -491,6 +543,25 @@ def main():
                    if int(m.group(1), 16) in p.owner and p.fn_of.get(p.owner[int(m.group(1), 16)]) == a
                    else m.group(0), t)
         t = re.sub(r'goto LAB_([0-9a-f]{5});', lambda m: 'goto L_%s;' % m.group(1), t)
+        if a != -1:
+            def is_addr(v):
+                if (p.in_code(v) and (v in p.labels or v in p.funcs)) or p.in_data(v):
+                    used_globals[a].add(v); addrconst.setdefault(a, set()).add(v)
+                    return ('' if p.in_code(v) else '&') + addr_name(v, names, p)
+                return None
+            t = join_split_pointers(t, varnames, is_addr)
+        # (byte)X / (short)X of a wider global: Ghidra means its low part
+        # (SUBPIECE), i.e. the last bytes in big-endian order; the extern of
+        # the file may declare X with the size of this access, so the part
+        # is addressed explicitly (correct whatever the declaration)
+        def lowpart(m):
+            ty, nm = m.group(1), m.group(2)
+            n = gsize_by_name.get(nm, 0)
+            k = {'UBYTE': 1, 'BYTE': 1, 'UWORD': 2, 'WORD': 2}[ty]
+            if n not in (2, 4) or k >= n or a == -1:
+                return m.group(0)
+            return '(*(%s *)((UBYTE *)&%s + %d))' % (ty, nm, n - k)
+        t = re.sub(r'\((UBYTE|BYTE|UWORD|WORD)\)(\w+)\b(?!\s*[\[(.]|->)', lowpart, t)
         return t
 
     # prototypes: one header per original module, include/<name>.h, named

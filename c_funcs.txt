@@ -30,7 +30,6 @@
 0x11bb6 ComputeHealTime
 0x11d14 ComputeCureTime
 0x11ed2 DistributeHealing
-0x11f2e CampFix
 0x12372 CampFixParty
 0x12566 CampMenu
 0x12792 SetGameTime
@@ -48,9 +47,7 @@
 0x13a64 CombatantTurn
 0x13b8e PlayerCombatTurn
 0x13f6c BuildCombatMenu
-0x142c4 CombatMove
 0x146a4 AttackByMoving
-0x14722 CombatSpeedMenu
 0x14848 CombatQuick
 0x14880 SetCombatMapTile
 0x1490e OutsideArea
@@ -183,7 +180,6 @@
 0x215bc RobMoney
 0x21616 RobItems
 0x2181e PartySpeedRange
-0x2186a ShowDamage
 0x2199c UpdateAfterMove
 0x21a2a AddAreaMonsterGroup
 0x21c48 MakeRandomScroll
@@ -229,6 +225,7 @@
 0x2410e EffectToHitPlus1Flag2Bit2
 0x24148 ProtFromEvilEffect
 0x2417c ProtFromGoodEffect
+0x241ae ResistColdEffect
 0x241d0 CharmedEffect
 0x24272 BarkskinEffect
 0x2428a FUN_2428a
@@ -236,6 +233,7 @@
 0x242fa FUN_242fa
 0x242fc ShieldEffect
 0x2432e ResistCharmEffect
+0x2435c ResistFireEffect
 0x2437e SilencedEffect
 0x243fc PoisonedEffect
 0x2446a SpiritualHammerEffect
@@ -261,6 +259,7 @@
 0x24e2e EffectToHitMinus4FlagBit2
 0x24e4c EffectToHitMinus4FlagBit5
 0x24e6a PrayerEffect
+0x24ec4 FireShieldHotEffect
 0x24f04 FireShieldColdEffect
 0x24f34 FUN_24f34
 0x24f36 InvisibilityRingEffect
@@ -269,6 +268,7 @@
 0x25160 FUN_25160
 0x25162 EffectNeedsMagicWeapon
 0x251be EffectNeedsPlus3Weapon
+0x251c8 EffectFireResistRing
 0x25222 EffectRegeneration
 0x2526e EffectMinorGlobe
 0x2529a PoisonOnHit
@@ -382,7 +382,6 @@
 0x2ac02 RedrawScreen
 0x2ad2e ShowPositionLine
 0x2aef2 CenterViewOnCursor
-0x2af22 ChooseCharacter
 0x2b0b0 HasRangedWeapon
 0x2b0e6 IsThrowingWeaponReadied
 0x2b1aa MakeItem
@@ -433,7 +432,6 @@
 0x2cad8 LastInputAccepted
 0x2cae0 InitMessageWindow
 0x2cb00 PrintAt
-0x2cd42 PrintCharAt
 0x2cdc0 IsPunctuation
 0x2cde2 PrintTextBox
 0x2d0e4 PrintSpacesAt
@@ -536,7 +534,6 @@
 0x33ad4 CyclePartyMember
 0x33cd2 CanLayOnHands
 0x33d30 CanCureDisease
-0x33d78 LayOnHands
 0x33e7a PaladinCureDisease
 0x33fc6 PickCharacterMenu
 0x34060 ResetDoubleClickTimer
@@ -568,7 +565,6 @@
 0x368dc ReadSaveGame
 0x36a78 LoadSavedGame
 0x36cc8 LoadImportParty
-0x37260 ChooseSaveSlot
 0x3736c AddToParty
 0x37432 FreeMenuPair
 0x37446 LoadVaultFile
@@ -698,7 +694,6 @@
 0x3ea3a RemoveCombatMonsters
 0x3ead2 EndCombat
 0x3eece DecodeJournalWord
-0x3ef4a JournalWordCheck
 0x3f1c6 ShopBuyMenu
 0x3f49a ShowFunds
 0x3fa40 ResumeMusic
@@ -811,6 +806,7 @@
 0x45db4 SpellDuration
 0x45e88 ApplySpellToTargets
 0x46052 ChooseSpellTargets
+0x46142 CastSpell
 0x46516 LineInitPoints
 0x46552 ClampToCombatMap
 0x46588 TraceLineCells
@@ -1207,7 +1203,6 @@
 0x587b0 BeginGadgets
 0x587c6 AddUiGadget
 0x58c28 UpdateGadgetPointer
-0x58d6a GadgetBroadcast
 0x58dbc GadgetQueryHandler
 0x58e2e SliderKnobPos
 0x58ef2 SliderDrawKnob

@@ -153,7 +153,7 @@ void ToggleReadyItem(Player *p1)
         ShowStatus((LONG)LAB_32309 /* "Wrong Class" */);
         break;
       case 2:
-        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(WORD)CurrentPlayer,
+        PrintItemName((WORD)((ULONG)CurrentPlayer >> 0x10),(*(WORD *)((UBYTE *)&CurrentPlayer + 2)),
                       CurrentPlayer->readied[(WORD)(BYTE)bVar4],0,0,0,0);
         p1_00 = FormatText((LONG)LAB_32315 /* "already using %s" */,pPVar2->readied[(WORD)(BYTE)bVar4]);
         ShowStatus(p1_00);

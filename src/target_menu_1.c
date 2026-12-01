@@ -81,8 +81,8 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       }
     }
     else {
-      cVar1 = (BYTE)TargetCursorX;
-      cVar2 = (BYTE)TargetCursorY;
+      cVar1 = (*(BYTE *)((UBYTE *)&TargetCursorX + 1));
+      cVar2 = (*(BYTE *)((UBYTE *)&TargetCursorY + 1));
     }
     CombatMapCell((WORD)cVar1,(WORD)cVar2,((UBYTE *)((UBYTE *)frame_ + 14)),&(*(UBYTE *)((UBYTE *)frame_ + 13)));
     FlushKeys();
@@ -179,7 +179,7 @@ void TargetMenu(Player *p1,Player *p2,WORD p3,WORD p4,WORD p5,WORD p6,UBYTE *p7,
       cVar3 = TargetMenuChoice((LONG)DAT_734be,(LONG)DAT_73552,1,0);
     }
     else {
-      cVar3 = (BYTE)DAT_76d4c;
+      cVar3 = (*(BYTE *)((UBYTE *)&DAT_76d4c + 1));
       DAT_76d4c = 0;
     }
     if (DAT_76d4a == '\0') {

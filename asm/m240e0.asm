@@ -4,15 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_ResistColdEffect
 	xdef	_LAB_24270
-	xdef	_ResistFireEffect
 	xdef	_LAB_243f6
 	xref	_DispellingEvilEffect
 	xref	_ImmuneElectricityEffect
 	xref	_EffectToHitPlus1Flag2Bit2
 	xref	_ProtFromEvilEffect
 	xref	_ProtFromGoodEffect
+	xref	_ResistColdEffect
 	xref	_CharmedEffect
 	xref	_BarkskinEffect
 	xref	_FUN_2428a
@@ -20,10 +19,8 @@
 	xref	_FUN_242fa
 	xref	_ShieldEffect
 	xref	_ResistCharmEffect
+	xref	_ResistFireEffect
 	xref	_SilencedEffect
-	xref	_DamageAmount
-	xref	_DAT_76ad3
-	xref	_SaveRollValue
 
 	section	text,code
 
@@ -37,23 +34,7 @@
 
 ; _ProtFromGoodEffect [$2417c-$241ae] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ResistColdEffect   [$241ae]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_ResistColdEffect:
-	tst.b	13(sp)
-	bne.w	_LAB_241ce
-	btst	#1,_DAT_76ad3(a4)
-	beq.w	_LAB_241ce
-	move.w	_DamageAmount(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.w	d0,_DamageAmount(a4)
-	addq.b	#3,_SaveRollValue(a4)
-_LAB_241ce:
-	rts
+; _ResistColdEffect [$241ae-$241d0] is implemented in C (src/)
 
 ; _CharmedEffect [$241d0-$24270] is implemented in C (src/)
 _LAB_24270:
@@ -71,23 +52,7 @@ _LAB_24270:
 
 ; _ResistCharmEffect [$2432e-$2435c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ResistFireEffect   [$2435c]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_ResistFireEffect:
-	tst.b	13(sp)
-	bne.w	_LAB_2437c
-	btst	#0,_DAT_76ad3(a4)
-	beq.w	_LAB_2437c
-	move.w	_DamageAmount(a4),d0
-	ext.l	d0
-	divs.w	#2,d0
-	move.w	d0,_DamageAmount(a4)
-	addq.b	#3,_SaveRollValue(a4)
-_LAB_2437c:
-	rts
+; _ResistFireEffect [$2435c-$2437e] is implemented in C (src/)
 
 ; _SilencedEffect [$2437e-$243f6] is implemented in C (src/)
 _LAB_243f6:

@@ -4,20 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_EffectFireResistRing
 	xdef	_LAB_25334
 	xdef	_LAB_2533a
-	xref	_CancelIncomingEffect
 	xref	_FUN_25160
 	xref	_EffectNeedsMagicWeapon
 	xref	_EffectNeedsPlus3Weapon
+	xref	_EffectFireResistRing
 	xref	_EffectRegeneration
 	xref	_EffectMinorGlobe
 	xref	_PoisonOnHit
-	xref	_DamageAmount
-	xref	_DAT_76ad3
-	xref	_SaveRollValue
-	xref	_DamageDiceCount
 
 	section	text,code
 
@@ -27,47 +22,7 @@
 
 ; _EffectNeedsPlus3Weapon [$251be-$251c8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EffectFireResistRing   [$251c8]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_EffectFireResistRing:
-	movem.l	d2,-(sp)
-	tst.b	17(sp)
-	beq.w	_LAB_251d8
-_LAB_251d2:
-	movem.l	(sp)+,d2
-	rts
-_LAB_251d8:
-	btst	#0,_DAT_76ad3(a4)
-	beq.w	_LAB_25220
-	tst.w	_DamageAmount(a4)
-	ble.w	_LAB_25220
-	moveq	#1,d2
-	bra.w	_LAB_25206
-_LAB_251ea:
-	subq.w	#2,_DamageAmount(a4)
-	moveq	#0,d0
-	move.b	_DamageDiceCount(a4),d0
-	cmp.w	_DamageAmount(a4),d0
-	ble.w	_LAB_25204
-	moveq	#0,d0
-	move.b	_DamageDiceCount(a4),d0
-	move.w	d0,_DamageAmount(a4)
-_LAB_25204:
-	addq.b	#1,d2
-_LAB_25206:
-	cmp.b	_DamageDiceCount(a4),d2
-	bls.w	_LAB_251ea
-	addq.b	#4,_SaveRollValue(a4)
-	btst	#3,_DAT_76ad3(a4)
-	bne.w	_LAB_25220
-	clr.w	-(sp)
-	jsr	_CancelIncomingEffect
-	addq.w	#2,sp
-_LAB_25220:
-	bra.w	_LAB_251d2
+; _EffectFireResistRing [$251c8-$25222] is implemented in C (src/)
 
 ; _EffectRegeneration [$25222-$2526e] is implemented in C (src/)
 

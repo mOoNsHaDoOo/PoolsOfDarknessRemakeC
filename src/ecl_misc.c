@@ -3,7 +3,7 @@
  * compile with SAS/C 6.58 (see Makefile).
  * Functions: EclHorizontalChoice, EclListMenu, SetStringCompareFlags,
  *   SetCompareFlags, StepPosition, RobMoney, RobItems,
- *   PartySpeedRange, ShowDamage
+ *   PartySpeedRange
  * Prototypes: include/ecl_misc.h;
  * the other functions of the module: asm/m2121e.asm */
 
@@ -11,7 +11,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern UBYTE * volatile DAT_731ba;
 extern UBYTE * volatile DAT_731be;
 extern UBYTE * volatile DAT_734e2;
 extern volatile UBYTE DAT_772c1;
@@ -23,16 +22,12 @@ extern volatile UBYTE DAT_7743b;
 extern volatile UBYTE EclCompareFlags;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
-extern __far BYTE LAB_21962[];
-extern __far BYTE LAB_21971[];
 extern volatile UBYTE PartyFacing;
 extern Player * volatile PartyList;
 extern volatile BYTE PartyX;
 extern volatile BYTE PartyY;
 extern volatile BYTE SpecialChoiceFlag;
 extern volatile BYTE SquareFlagsHere;
-extern volatile UBYTE TextColumn;
-extern volatile UBYTE TextRow;
 extern volatile BYTE WallAhead;
 
 /*
@@ -294,42 +289,6 @@ void PartySpeedRange(UBYTE *p1,LONG p2)
     if (bVar1 < *(UBYTE *)p2) {
       *(UBYTE *)p2 = bVar1;
     }
-  }
-  return;
-}
-
-/*
- * ShowDamage   [$2186a, original module m2121e]
- * called from: EclDamage
- */
-void ShowDamage(WORD p1,Player *p2)
-
-{
-    LONG frame_[27];   /* original stack frame: auStack_59=-$59, auStack_55=-$55 */
-  UBYTE bVar1;
-  LONG p2_00;
-
-  
-  if (p2->active != 0) {
-    IntToText(p1,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)));
-    if (p2->hp + 10 < (UWORD)p1) {
-      FormatTo((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),(LONG)LAB_21962 /* "  %s%s" */,(LONG)p2->name," dies. ");
-    }
-    else {
-      p2_00 = FormatText((LONG)LAB_21971 /* "  %s%s%s%s" */,p2->name,2,0x197c,(LONG)((UBYTE *)((UBYTE *)frame_ + 3)),
-                         " points of Damage.");
-      strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 7)),p2_00);
-    }
-    bVar1 = 0x16 < TextRow;
-    if (bVar1) {
-      TextRow = 0x11;
-      ShowMessageAndWait(0xf,0,DAT_731ba);
-    }
-    TextColumn = 0x26;
-    PrintTextBox(1,0x11,0x26,0x16,0xf,0,(WORD)bVar1,((UBYTE *)((UBYTE *)frame_ + 7)));
-    UpdateDyingStatus(p2,p1);
-    ClearTextArea(0x11,1,0x26,0xf);
-    ShowPartyList(CurrentPlayer);
   }
   return;
 }

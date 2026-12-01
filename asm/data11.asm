@@ -26,9 +26,6 @@
 	xdef	_DAT_72366
 	xdef	_ModifyField
 	xdef	_DAT_7236a
-	xdef	_DAT_7236e
-	xdef	_DAT_7236f
-	xdef	_DAT_72372
 	xdef	_SpellNames
 	xdef	_SpellTable
 	xref	_LAB_3ec48
@@ -324,11 +321,7 @@ _ModifyField:
 	dc.b	$ff,$00
 _DAT_7236a:
 	dc.l	_LAB_3ec48
-_DAT_7236e:
-	dc.b	$01
-_DAT_7236f:
-	dc.b	$02,$03,$06
-_DAT_72372:
+	dc.b	$01,$02,$03,$06
 	dc.l	_LAB_3ec55
 	dc.l	_LAB_3ec59
 	dc.l	_LAB_3ec5f

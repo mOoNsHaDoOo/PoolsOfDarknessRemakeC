@@ -9,7 +9,7 @@
  *   ClearPictureSlots, FillHalfCellRect, SaveScreenArea,
  *   RestoreScreenArea, BackdropHookNop, FUN_2cad2, ViewHookNop1,
  *   ViewHookNop2, LastInputAccepted, InitMessageWindow, PrintAt,
- *   PrintCharAt, IsPunctuation
+ *   IsPunctuation
  * Prototypes: include/screen_text.h;
  * the other functions of the module: asm/m2c418.asm */
 
@@ -542,30 +542,6 @@ void PrintAt(WORD p1,WORD p2,WORD p3,WORD p4,LONG p5,...)
   }
   PrintAtColour((*(WORD *)((UBYTE *)frame_ + 54)),(UWORD)(UBYTE)p1 * 4 + 8000,(UWORD)(UBYTE)p3 + (UWORD)(UBYTE)p4 * 0x10,(LONG)LAB_2cd3f /* "%s" */,
                 ((UBYTE *)((UBYTE *)frame_ + 1)));
-  return;
-}
-
-/*
- * PrintCharAt   [$2cd42, original module m2c418]
- * called from: PrintTextBox
- */
-void PrintCharAt(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6)
-
-{
-  WORD iVar1;
-  
-  if ((UBYTE)p4 == 0) {
-    if ((UBYTE)p2 < 0x17) {
-      (*(UBYTE *)((UBYTE *)&p4 + 1)) = 0;
-    }
-    else {
-      (*(UBYTE *)((UBYTE *)&p4 + 1)) = 6;
-    }
-  }
-  for (iVar1 = 0; iVar1 < (WORD)(p5 & 0xffU); iVar1++) {
-    PrintAtColour((p2 & 0xffU) * 4 + 8000,(p1 & 0xffU) * 4 + 8000 + iVar1 * 4,
-                  (p3 & 0xffU) + (UWORD)(UBYTE)p4 * 0x10,(LONG)FUN_2cdbc,p6 & 0xff);
-  }
   return;
 }
 

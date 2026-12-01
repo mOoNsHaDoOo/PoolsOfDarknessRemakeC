@@ -24,7 +24,7 @@ void SpellCauseDisease(void)
   BYTE cVar1;
   Player *local_8;
   
-  p6 = FormatText((LONG)LAB_4154c /* "is %s" */,(WORD)((ULONG)DAT_72030 >> 0x10),(WORD)DAT_72030
+  p6 = FormatText((LONG)LAB_4154c /* "is %s" */,(WORD)((ULONG)DAT_72030 >> 0x10),(*(WORD *)((UBYTE *)&DAT_72030 + 2))
                  );
   ApplySpellToTargets((UWORD)CastingSpell,0,1,0,0,p6);
   cVar1 = FindEffect(FirstSpellTarget,EF_DISEASED,(UBYTE *)&local_8);

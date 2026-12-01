@@ -9,6 +9,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
+extern UBYTE DAT_70009;
 extern __far BYTE LAB_3148e[];
 extern __far BYTE LAB_31492[];
 extern __far BYTE LAB_31495[];
@@ -52,7 +53,7 @@ void PrintAbilityScore(WORD p1,WORD p2)
       strcpy((LONG)auStack_2d,(LONG)LAB_31492 /* "00" */);
     }
     lVar1 = FormatText((LONG)LAB_31495 /* "(%s)" */,(LONG)auStack_2d);
-    PrintAt(7,9,p3,0,lVar1);
+    PrintAt((LONG)&DAT_70009,p3,0,lVar1);
   }
   if ((CurrentPlayer->ability[(WORD)(BYTE)p1].current == CurrentPlayer->ability[(WORD)(BYTE)p1].base)
      && (((BYTE)p1 != '\0' || (CurrentPlayer->exc_strength_base == CurrentPlayer->exc_strength)))) {
