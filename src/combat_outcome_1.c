@@ -20,11 +20,11 @@ extern UBYTE * volatile DAT_7342e;
 extern UBYTE * volatile DAT_73432;
 extern UBYTE * volatile DAT_73436;
 extern UBYTE * volatile DAT_7343a;
-extern UBYTE * volatile DAT_7347a;
 extern volatile BYTE DAT_77a10;
 extern volatile BYTE DAT_77b21;
 extern volatile BYTE DAT_77b22;
 extern volatile BYTE DemoMode;
+extern UBYTE * volatile EmptyTextPtr;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_3e430[];
 extern __far BYTE LAB_3e443[];
@@ -243,6 +243,6 @@ void ShowCombatResults(LONG p1)
       PrintAt(1,10,10,0,(LONG)DAT_7342e);
     }
   }
-  ChooseMenu((LONG)DAT_7347a,DAT_731ba,1,0);
+  ChooseMenu((LONG)EmptyTextPtr,DAT_731ba,1,0);
   return;
 }

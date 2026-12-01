@@ -46,7 +46,7 @@
 	xref	_ALV_70b3a
 	xref	_ALV_70b88
 	xref	_ALV_70bf4
-	xref	_DAT_7347a
+	xref	_EmptyTextPtr
 	xref	_DAT_734da
 	xref	_LoopCounter
 	xref	_CurrentPlayer
@@ -128,7 +128,7 @@ _LAB_2744e:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_734da(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
 	clr.l	_MenuTimeout(a4)
@@ -305,7 +305,7 @@ _LAB_2769c:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_734da(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d2
 	clr.l	_MenuTimeout(a4)

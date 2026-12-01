@@ -2032,5 +2032,10 @@
  "0x10e2c": "MsgSpellAlreadyKnown",
  "0x10e48": "MsgAlreadyScribing",
  "0x10e6c": "MsgAlreadyScribing2",
- "0x10e90": "MsgCannotScribe"
+ "0x10e90": "MsgCannotScribe",
+ "0x7347a": "EmptyTextPtr",
+ "0x73542": "ExitTextPtr",
+ "0x111f2": "FmtIndentedString",
+ "0x111f6": "MsgNoSpellEffects",
+ "0x1120a": "TextBlankLine"
 }

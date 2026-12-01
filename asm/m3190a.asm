@@ -39,7 +39,7 @@
 	xref	_DAT_732ee
 	xref	_DAT_732f2
 	xref	_DAT_732f6
-	xref	_DAT_7347a
+	xref	_EmptyTextPtr
 	xref	_DAT_73512
 	xref	_CurrentPlayer
 	xref	_GameVars
@@ -243,7 +243,7 @@ _LAB_31b2c:
 	move.w	#5,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_73512(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_70522(a4)                     ; far call -> _ListMenu
 	move.b	d0,d3
 	movea.l	-10(a5),a2

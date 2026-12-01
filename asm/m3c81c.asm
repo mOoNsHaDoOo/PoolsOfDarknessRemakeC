@@ -33,7 +33,7 @@
 	xref	_DirDX
 	xref	_DirDY
 	xref	_DAT_733ea
-	xref	_DAT_7347a
+	xref	_EmptyTextPtr
 	xref	_DAT_7353e
 	xref	_CurrentPlayer
 	xref	_GameVars
@@ -159,7 +159,7 @@ _LAB_3ca74:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ExploreMenuChoice
 	move.b	d0,d2
 	move.b	_MenuSelection(a4),d4
@@ -455,7 +455,7 @@ _LAB_3cd7c:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_OverlandMenuChoice
 	move.b	d0,d2
 	move.b	_MenuSelection(a4),d4
@@ -502,7 +502,7 @@ _LAB_3ce08:
 	clr.w	-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_7353e(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_OverlandMenuChoice
 	move.b	d0,d2
 	move.b	_MenuSelection(a4),d4

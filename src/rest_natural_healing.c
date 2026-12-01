@@ -9,9 +9,9 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7350a;
 extern volatile UWORD DAT_75b14;
+extern UBYTE * volatile EmptyTextPtr;
 extern __far BYTE LAB_12e66[];
 extern volatile UBYTE MenuSelection;
 extern Player * volatile PartyList;
@@ -36,7 +36,7 @@ BYTE RestTimeMenu(void)
   do {
     PrintRestTime((WORD)cVar2);
     MenuInitEntries(6);
-    bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_7350a,1,0);
+    bVar1 = ChooseMenu((LONG)EmptyTextPtr,DAT_7350a,1,0);
     if (SpecialChoiceFlag == '\0') goto L_12d54;
     if (bVar1 - 0x82 < 7) {
                     /* WARNING: Switch is manually overridden */

@@ -112,7 +112,7 @@
 	xref	_ALV_70a26
 	xref	_DAT_7343e
 	xref	_DAT_73442
-	xref	_DAT_7347a
+	xref	_EmptyTextPtr
 	xref	_DAT_73586
 	xref	_CurrentPlayer
 	xref	_MenuSelection
@@ -254,7 +254,7 @@ _LAB_3e898:
 	move.w	#1,-(sp)
 	move.w	#1,-(sp)
 	move.l	_DAT_73586(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_70516(a4)                     ; far call -> _WaitContinue
 	move.b	d0,d4
 	move.b	_MenuSelection(a4),d7
@@ -351,7 +351,7 @@ _LAB_3e988:
 	move.w	#1,-(sp)
 	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
 	clr.w	-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
 	tst.b	d0
 	lea	42(sp),sp

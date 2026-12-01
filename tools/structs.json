@@ -4424,6 +4424,34 @@
      "colour (0: $F0 default)"
     ]
    ]
+  },
+  {
+   "name": "TextLine",
+   "size": 46,
+   "doc": "One line of a text list shown by ListMenu (character sheets, effect lists): allocated from TextListPool by PoolAlloc and AddTextListLine.",
+   "fields": [
+    [
+     0,
+     "char",
+     41,
+     "text",
+     "text of the line (up to 40 characters + NUL)"
+    ],
+    [
+     41,
+     "UBYTE",
+     1,
+     "header",
+     "non zero: a header line (a character name in the effect list)"
+    ],
+    [
+     42,
+     "TextLine *",
+     1,
+     "next",
+     "next line"
+    ]
+   ]
   }
  ],
  "globals": {

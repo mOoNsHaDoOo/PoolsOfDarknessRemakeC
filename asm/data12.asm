@@ -94,7 +94,7 @@
 	xdef	_DAT_7346e
 	xdef	_DAT_73472
 	xdef	_DAT_73476
-	xdef	_DAT_7347a
+	xdef	_EmptyTextPtr
 	xdef	_DAT_7347e
 	xdef	_DAT_73482
 	xdef	_DAT_73486
@@ -133,7 +133,7 @@
 	xdef	_DAT_73536
 	xdef	_DAT_7353a
 	xdef	_DAT_7353e
-	xdef	_DAT_73542
+	xdef	_ExitTextPtr
 	xdef	_DAT_73546
 	xdef	_DAT_7354a
 	xdef	_DAT_7354e
@@ -899,7 +899,7 @@ _DAT_73472:
 	dc.l	_LAB_47db0
 _DAT_73476:
 	dc.l	_LAB_47dc4
-_DAT_7347a:
+_EmptyTextPtr:
 	dc.l	_LAB_47ddc
 _DAT_7347e:
 	dc.l	_LAB_47dde
@@ -988,7 +988,7 @@ _DAT_7353a:
 	dc.l	_LAB_480f0
 _DAT_7353e:
 	dc.l	_LAB_48104
-_DAT_73542:
+_ExitTextPtr:
 	dc.l	_LAB_48130
 _DAT_73546:
 	dc.l	_LAB_48136

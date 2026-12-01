@@ -28,7 +28,7 @@
 	xref	_DAT_732c6
 	xref	_DAT_732ca
 	xref	_DAT_732ce
-	xref	_DAT_7347a
+	xref	_EmptyTextPtr
 	xref	_DAT_7348e
 	xref	_DAT_73502
 	xref	_DAT_73506
@@ -353,7 +353,7 @@ _LAB_3c460:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_73506(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
@@ -621,7 +621,7 @@ _LAB_3c71c:
 	clr.w	-(sp)
 	clr.w	-(sp)
 	move.l	_DAT_73506(a4),-(sp)
-	move.l	_DAT_7347a(a4),-(sp)
+	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
 	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine

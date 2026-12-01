@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_111f2
-	xdef	_LAB_111f6
-	xdef	_LAB_1120a
+	xdef	_FmtIndentedString
+	xdef	_MsgNoSpellEffects
+	xdef	_TextBlankLine
 	xref	_AddTextListLine
 	xref	_ShowPartySpellEffects
 
@@ -15,11 +15,11 @@
 ; _AddTextListLine [$10eb0-$10ef6] is implemented in C (src/)
 
 ; _ShowPartySpellEffects [$10ef6-$111f2] is implemented in C (src/)
-_LAB_111f2:
+_FmtIndentedString:
 	dc.b	$20,$25,$73,$00
-_LAB_111f6:
+_MsgNoSpellEffects:
 	dc.b	' <No Spell Effects>',0
-_LAB_1120a:
+_TextBlankLine:
 	dc.b	$20,$00
 
 	end

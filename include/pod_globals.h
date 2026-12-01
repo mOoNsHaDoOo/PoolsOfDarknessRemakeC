@@ -3,9 +3,6 @@
 #ifndef POD_GLOBALS_H
 #define POD_GLOBALS_H
 
-extern UBYTE LAB_111f2;
-extern BYTE LAB_111f6[];
-extern UBYTE LAB_1120a;
 extern UBYTE LAB_11326;
 extern UBYTE LAB_1171c;
 extern UBYTE LAB_117f2;
@@ -650,7 +647,6 @@ extern UBYTE DAT_71eac;
 extern UBYTE RaceThiefAdjust;
 extern UBYTE DAT_71f6c;
 extern UBYTE AreaStyleBigPics;
-extern void * EffectNames;
 extern void * DAT_71fac;
 extern UBYTE * DAT_71fd4;
 extern UBYTE * DAT_71ffc;
@@ -748,7 +744,7 @@ extern void * DAT_7346a;
 extern void * DAT_7346e;
 extern void * DAT_73472;
 extern void * DAT_73476;
-extern void * DAT_7347a;
+extern void * EmptyTextPtr;
 extern void * DAT_7347e;
 extern void * DAT_73482;
 extern void * DAT_73486;
@@ -773,7 +769,6 @@ extern void * DAT_7350e;
 extern ULONG DAT_73526;
 extern void * DAT_73532;
 extern void * DAT_7353a;
-extern void * DAT_73542;
 extern void * DAT_73546;
 extern void * DAT_7354a;
 extern void * DAT_7354e;

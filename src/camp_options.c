@@ -11,11 +11,11 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_733e2;
-extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_734ba;
 extern UBYTE * volatile DAT_7353a;
 extern UBYTE * volatile DAT_7359e;
 extern UBYTE * volatile DAT_735a6;
+extern UBYTE * volatile EmptyTextPtr;
 extern volatile GameVars * GameVars;
 extern __far BYTE LAB_11326[];
 extern __far BYTE LAB_1171c[];
@@ -174,7 +174,7 @@ void DifficultyMenu(void)
   bVar2 = GameVars->difficulty;
   MenuSelection = bVar2;
   MenuInitEntries(4);
-  bVar1 = ChooseMenu((LONG)DAT_7347a,DAT_735a6,0,1);
+  bVar1 = ChooseMenu((LONG)EmptyTextPtr,DAT_735a6,0,1);
   if (SpecialChoiceFlag == '\0') {
     if (bVar1 < 5) {
       bVar2 = bVar1 + 1;

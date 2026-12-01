@@ -15,10 +15,10 @@ extern UBYTE * volatile DAT_7346a;
 extern UBYTE * volatile DAT_7346e;
 extern UBYTE * volatile DAT_73472;
 extern UBYTE * volatile DAT_73476;
-extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7358a;
 extern volatile ULONG DAT_737fe;
 extern UBYTE * volatile DAT_75a7c;
+extern UBYTE * volatile EmptyTextPtr;
 extern Player * volatile FirstSpellTarget;
 extern __far BYTE LAB_4a9f6[];
 extern __far BYTE LAB_4a9f9[];
@@ -172,7 +172,7 @@ void TempleHealMenu(void)
             (WORD)((ULONG)DAT_73476 >> 0x10),
             (*(WORD *)((UBYTE *)&DAT_73476 + 2)));
     MenuInitEntries(1);
-    cVar5 = ListMenu((LONG)DAT_7347a,(LONG)DAT_7358a,2,3,0x26,0xf,(*(Player * *)((UBYTE *)frame_ + 22)),1,0
+    cVar5 = ListMenu((LONG)EmptyTextPtr,(LONG)DAT_7358a,2,3,0x26,0xf,(*(Player * *)((UBYTE *)frame_ + 22)),1,0
                      ,&(*(UBYTE *)((UBYTE *)frame_ + 17)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 14)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 18)));
     if (SpecialChoiceFlag == '\0') {
       if (cVar5 == '\0') {

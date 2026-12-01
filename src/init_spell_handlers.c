@@ -8,7 +8,6 @@
 #include "pod.h"
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
-extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_73486;
 extern volatile LONG DAT_734ae;
 extern volatile LONG DAT_734b2;
@@ -69,6 +68,7 @@ extern UBYTE * volatile DAT_7786c;
 extern UBYTE * volatile DAT_77880;
 extern UBYTE * volatile DAT_778f0;
 extern Item * volatile DAT_77a3e;
+extern UBYTE * volatile EmptyTextPtr;
 extern volatile BYTE GameMode;
 extern __far BYTE LAB_452e8[];
 extern volatile UBYTE MenuSelection;
@@ -246,7 +246,7 @@ BYTE SpellListMenu(WORD p1,UBYTE *p2)
   else {
 override_jmp_000451f4_case_0:
     cVar3 = -1;
-    strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 45)),(LONG)DAT_7347a);
+    strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 45)),(LONG)EmptyTextPtr);
     strcpy((LONG)((UBYTE *)((UBYTE *)frame_ + 4)),(LONG)LAB_452e8 /* "Exit" */);
   }
   if ((BYTE)p1 == 2) {

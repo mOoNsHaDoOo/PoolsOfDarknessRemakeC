@@ -11,12 +11,12 @@
 extern Player * volatile CurrentPlayer;
 extern UBYTE * volatile DAT_73322;
 extern UBYTE * volatile DAT_733e6;
-extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7359a;
 extern volatile UBYTE DAT_75b11;
 extern volatile UWORD DAT_75b14;
 extern UBYTE DAT_75b2b;
 extern volatile BYTE DAT_75b42;
+extern UBYTE * volatile EmptyTextPtr;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
 extern UBYTE LoadedPicFileName;
@@ -143,7 +143,7 @@ void CampMenu(UBYTE *p1)
         }
       }
       MenuSelection = uVar4;
-      bVar2 = WaitContinue((LONG)DAT_7347a,DAT_7359a,1,
+      bVar2 = WaitContinue((LONG)EmptyTextPtr,DAT_7359a,1,
                            1);
       uVar4 = MenuSelection;
       if (SpecialChoiceFlag == '\0') break;

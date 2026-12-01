@@ -9,7 +9,6 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern UBYTE * volatile DAT_7347a;
 extern volatile UBYTE DAT_7695a;
 extern volatile UBYTE DAT_76ea2;
 extern volatile UBYTE DAT_772b6;
@@ -25,6 +24,7 @@ extern volatile WORD EclEntryStep;
 extern volatile BYTE EclNewProgram;
 extern volatile WORD EclPC;
 extern volatile UBYTE EclPlayerChanged;
+extern UBYTE * volatile EmptyTextPtr;
 extern volatile BYTE GameJustLoaded;
 extern volatile BYTE GameMode;
 extern volatile GameVars * GameVars;
@@ -178,7 +178,7 @@ void EclPartySurprise(void)
   
   EclPC++;
   ClearMem((LONG)&EclCompareFlags,4);
-  cVar1 = AskYesNo(DAT_7347a);
+  cVar1 = AskYesNo(EmptyTextPtr);
   if (cVar1 == '\0') {
     DAT_772c1 = 1;
   }

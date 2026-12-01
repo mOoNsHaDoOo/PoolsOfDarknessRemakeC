@@ -19,6 +19,7 @@ typedef struct CombatTurn CombatTurn;
 typedef struct Player Player;
 typedef struct GameVars GameVars;
 typedef struct Gadget Gadget;
+typedef struct TextLine TextLine;
 
 /* Ability score: base (permanent) and current value, as in the Krynn games (CoK/DKK). ($2 bytes) */
 struct AbilityScore {
@@ -678,6 +679,13 @@ struct Gadget {
     UBYTE hotkey;                     /* +$1D: hotkey of the gadget (HotkeyMatches) */
     UBYTE hotkey2;                    /* +$1E: second hotkey (HotkeyMatches) */
     UBYTE colour;                     /* +$1F: colour (0: $F0 default) */
+};
+
+/* One line of a text list shown by ListMenu (character sheets, effect lists): allocated from TextListPool by PoolAlloc and AddTextListLine. ($2E bytes) */
+struct TextLine {
+    char text[41];                    /* +$00: text of the line (up to 40 characters + NUL) */
+    UBYTE header;                     /* +$29: non zero: a header line (a character name in the effect list) */
+    TextLine * next;                  /* +$2A: next line */
 };
 
 #define AB_STR           0   /* Player.ability[]: strength */

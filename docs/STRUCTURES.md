@@ -713,6 +713,16 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 | `$1E` | `UBYTE` | `hotkey2` | second hotkey (HotkeyMatches) |
 | `$1F` | `UBYTE` | `colour` | colour (0: $F0 default) |
 
+## `TextLine` ($2E byte)
+
+One line of a text list shown by ListMenu (character sheets, effect lists): allocated from TextListPool by PoolAlloc and AddTextListLine.
+
+| Offset | Tipo | Campo | Significato |
+|---|---|---|---|
+| `$00` | `char[41]` | `text` | text of the line (up to 40 characters + NUL) |
+| `$29` | `UBYTE` | `header` | non zero: a header line (a character name in the effect list) |
+| `$2A` | `TextLine *` | `next` | next line |
+
 ## Costanti
 
 | Nome | Valore | Significato |

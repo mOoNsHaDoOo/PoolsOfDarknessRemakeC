@@ -11,6 +11,11 @@ extern struct Player   *PartyList;      /* $757A4 first party member */
 extern struct Player   *CurrentPlayer;  /* $757A8 selected party member */
 extern UBYTE            PartyOrderMoving; /* $74990 party order menu: moving a member */
 
+/* menus and text lists */
+extern UBYTE *TextListPool;             /* $757C2 pool the text list lines come from */
+extern char  *EmptyTextPtr;             /* $7347A an empty string */
+extern char  *ExitTextPtr;              /* $73542 the "Exit" menu entry */
+
 /* menus */
 extern UBYTE MenuSelection;             /* $757B0 */
 
@@ -24,6 +29,7 @@ extern struct GameVars *GameVars;       /* $757AC saved game state (ECL variable
 /* rules tables */
 extern struct SpellInfo SpellTable[];   /* $72726 */
 extern UBYTE BitMasks[8];               /* $721A8 1 << n */
+extern char *EffectNames[];             /* $71FA8 name of each effect type (EF_ constants) */
 
 /* rest time shown in the camp menu ($757B2...) */
 extern UBYTE RestTimeField;             /* $757B2 */

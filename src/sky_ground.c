@@ -14,7 +14,6 @@ extern UBYTE * volatile BackdropPicture;
 extern volatile UBYTE CastingSpell;
 extern Player * volatile CurrentPlayer;
 extern volatile WORD CurrentWallSet;
-extern UBYTE * volatile DAT_7347a;
 extern UBYTE * volatile DAT_7358e;
 extern UBYTE * volatile DAT_75a7c;
 extern UBYTE * volatile DAT_75a88;
@@ -25,6 +24,7 @@ extern volatile BYTE DAT_779f6;
 extern volatile UBYTE DAT_77a3c;
 extern volatile UBYTE DiseaseEffects;
 extern volatile UBYTE EffectAddSuppressed;
+extern UBYTE * volatile EmptyTextPtr;
 extern Player * volatile FirstSpellTarget;
 extern volatile UBYTE GameMode;
 extern volatile GameVars * GameVars;
@@ -127,7 +127,7 @@ void TempleMenu(void)
   bVar1 = false;
   do {
     MenuInitEntries(3);
-    bVar2 = WaitContinue((LONG)DAT_7347a,DAT_7358e,1,0);
+    bVar2 = WaitContinue((LONG)EmptyTextPtr,DAT_7358e,1,0);
     if (SpecialChoiceFlag != '\0') {
       if (bVar2 == 0x1b) {
         bVar2 = 3;

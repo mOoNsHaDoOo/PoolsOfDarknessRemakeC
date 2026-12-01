@@ -9,7 +9,7 @@
 
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 extern Player * volatile CurrentPlayer;
-extern UBYTE * volatile DAT_7347a;
+extern UBYTE * volatile EmptyTextPtr;
 extern Player * volatile FirstSpellTarget;
 
 /*
@@ -38,7 +38,7 @@ void SpellIrresistibleDance(void)
   if (cVar3 != '\0') {
     uVar5 = 0;
     sVar4 = 0;
-    p8_00 = DAT_7347a;
+    p8_00 = EmptyTextPtr;
     uVar1 = SpellCasterLevel(0x79,1);
     uVar1 = uVar1 & 0xff;
     sVar2 = SpellDuration(0x79);
