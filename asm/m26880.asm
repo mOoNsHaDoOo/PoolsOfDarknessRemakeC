@@ -5,7 +5,9 @@
 	include	"pod.i"
 
 	xdef	_InstallEffectHandlers
-	xdef	_LoadDataFile
+	xdef	_LAB_27010
+	xdef	_LAB_27017
+	xdef	_LAB_2701a
 	xref	_EndTurnEffect
 	xref	_BlessEffect
 	xref	_CurseEffect
@@ -118,25 +120,8 @@
 	xref	_MakeFileName
 	xref	_SetLoadGroup
 	xref	_ReadDataFileBlock
+	xref	_LoadDataFile
 	xref	_ALV_70042
-	xref	_ALV_7088e
-	xref	_ALV_708e2
-	xref	_ALV_7092a
-	xref	_ALV_70930
-	xref	_ALV_7093c
-	xref	_ALV_70948
-	xref	_ALV_7094e
-	xref	_ALV_70a20
-	xref	_ALV_70a44
-	xref	_ALV_70a50
-	xref	_ALV_70be8
-	xref	_ALV_70bee
-	xref	_DAT_70e7d
-	xref	_DAT_749c2
-	xref	_DAT_749c6
-	xref	_DataBlockSize
-	xref	_DAT_749cc
-	xref	_DataFileEntryId
 	xref	_DAT_77704
 	xref	_DAT_77708
 	xref	_DAT_7770c
@@ -536,107 +521,7 @@ _InstallEffectHandlers:
 
 ; _ReadDataFileBlock [$26e6e-$26eea] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _LoadDataFile   [$26eea]
-; called from: $70188, _LoadAreaMap, _LoadEclProgram, _LoadWallSet, _ReadMonsterRecord
-; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte, 14(sp) ptr, 18(sp) ptr
-;----------------------------------------------------------------------
-_LoadDataFile:
-	link.w	a5,#$ff62
-	movem.l	d2-d4/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.b	17(a5),d4
-	movea.l	22(a5),a3
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,d2
-	subq.w	#1,d2
-	move.b	0(a2,d2.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)                     ; far call -> _IsDigitChar
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_26ffc
-	move.b	0(a2,d2.w),d0
-	ext.w	d0
-	move.w	d0,d3
-	subi.w	#$30,d3
-	move.l	a2,-(sp)
-	pea	-158(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	-158(a5),a0
-	clr.b	0(a0,d2.w)
-	pea	-158(a5)
-	pea	_LAB_27010(pc)
-	pea	-79(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	clr.b	-153(a5)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	pea	_LAB_27017(pc)
-	pea	-158(a5)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	addq.w	#4,sp
-	ext.l	d0
-	lea	-158(a5),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	move.w	#$13,-(sp)
-	pea	-158(a5)
-	jsr	_ALV_7092a(a4)                     ; far call -> _SetupResourceGroup
-	tst.b	d0
-	lea	36(sp),sp
-	beq.w	_LAB_26fac
-	move.w	#$13,-(sp)
-	jsr	_ALV_7094e(a4)                     ; far call -> _ResourceSize
-	move.w	d0,_DataBlockSize(a4)
-	move.w	_DataBlockSize(a4),-(sp)
-	move.l	a3,-(sp)
-	move.w	#$13,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	12(sp),sp
-	bra.w	_LAB_26fe8
-_LAB_26fac:
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,_DataFileEntryId(a4)
-	move.w	d3,_DAT_749cc(a4)
-	move.l	a3,_DAT_749c6(a4)
-	lea	-79(a5),a0
-	move.l	a0,_DAT_749c2(a4)
-	pea	_ReadDataFileBlock
-	clr.w	-(sp)
-	pea	-79(a5)
-	move.b	_DAT_70e7d(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
-	move.w	_DataBlockSize(a4),-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70930(a4)                     ; far call -> _AppendToLastGroup
-	lea	18(sp),sp
-_LAB_26fe8:
-	move.w	#$13,-(sp)
-	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
-	movea.l	18(a5),a0
-	move.w	_DataBlockSize(a4),(a0)
-	addq.w	#2,sp
-	bra.w	_LAB_27008
-_LAB_26ffc:
-	move.l	a2,-(sp)
-	pea	_LAB_2701a(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#8,sp
-_LAB_27008:
-	movem.l	(sp)+,d2-d4/a2-a3
-	unlk	a5
-	rts
+; _LoadDataFile [$26eea-$27010] is implemented in C (src/)
 _LAB_27010:
 	dc.b	'%s.glb',0
 _LAB_27017:

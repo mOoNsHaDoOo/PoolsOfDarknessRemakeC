@@ -356,6 +356,7 @@
 0x26e2a MakeFileName
 0x26e66 SetLoadGroup
 0x26e6e ReadDataFileBlock
+0x26eea LoadDataFile
 0x27030 FUN_27030
 0x27032 IconHookNop
 0x27034 SwitchDisplayMode
@@ -365,6 +366,7 @@
 0x2716e StoreSaveDiskPath
 0x27180 CheckSaveDisk
 0x27722 SliderHookNop
+0x27724 PartyMenuKeyHandler
 0x280e0 IsNameInParty
 0x283de DeleteCharacterMenu
 0x28604 AskAreYouSure
@@ -773,6 +775,7 @@
 0x40694 SpellProtection
 0x406c0 SpellResistCold
 0x406f0 SpellBurningHands
+0x40726 SpellCharmPerson
 0x407fa SpellEnlarge
 0x40964 SpellReduce
 0x409e6 SpellFriends
@@ -817,6 +820,7 @@
 0x421ee SpellCauseSeriousWounds
 0x42220 SpellNeutralizePoison
 0x422e8 SpellPoison
+0x42362 SpellSticksToSnakes
 0x42410 SpellCureCriticalWounds
 0x42446 SpellCauseCriticalWounds
 0x42478 SpellDispelEvil
@@ -832,6 +836,7 @@
 0x42bee SpellIceStorm
 0x42c24 SpellMinorGlobe
 0x42c50 SpellBarkskin
+0x42c7c SpellConeOfCold
 0x42df0 ScrollOfProtection
 0x42e10 SpellCharmPersonOrMammal
 0x42ee8 PotionOfInvisibility
@@ -850,6 +855,7 @@
 0x43802 SpellPowerWordStun
 0x4397c SpellFireTouch
 0x439ae SpellIronSkin
+0x439da SpellMassCharm
 0x43b38 SpellIrresistibleDance
 0x43c02 SpellPowerWordBlind
 0x43cea MeteorLineOfSight
@@ -1219,6 +1225,8 @@
 0x56034 MinUWord
 0x56050 MaxUWord
 0x5606c CompareStrings
+0x560a4 FileRead
+0x560c8 FileReadLong
 0x560ea FileClose
 0x56120 ConsolePutString
 0x56140 CharPosition

@@ -8,8 +8,6 @@
 	xdef	_ConsolePrintf
 	xdef	_FormatTo
 	xdef	_LAB_55c70
-	xdef	_FileRead
-	xdef	_FileReadLong
 	xdef	_FormatCore
 	xref	_AllocBlockShort
 	xref	_AllocBlock
@@ -41,6 +39,8 @@
 	xref	_MinUWord
 	xref	_MaxUWord
 	xref	_CompareStrings
+	xref	_FileRead
+	xref	_FileReadLong
 	xref	_FileClose
 	xref	_ConsolePutString
 	xref	_CharPosition
@@ -52,8 +52,6 @@
 	xref	_BaseNameOf
 	xref	_DirPartOf
 	xref	_AppendPathPart
-	xref	_Read
-	xref	_FileHandles
 	xref	_FormatToPtr
 
 	section	text,code
@@ -153,40 +151,9 @@ _LAB_55c70:
 
 ; _CompareStrings [$5606c-$560a4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FileRead   [$560a4]
-; called from: $70a9a, _GlibFileHasEntry, _GlibFileSeekItem, _ReadCharFileName, _ReadCharFileNameAt0, _ReadCharacterFile, _ReadDataFileBlock, _ReadDecodeTable ...
-; stack parameters: 4(sp) word, 6(sp) long, 10(sp) word
-;----------------------------------------------------------------------
-_FileRead:
-	movea.w	10(sp),a0
-	move.l	a0,-(sp)
-	move.l	10(sp),-(sp)
-	move.w	12(sp),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_FileHandles(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Read
-	lea	12(sp),sp
-	rts
+; _FileRead [$560a4-$560c8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FileReadLong   [$560c8]
-; called from: $70aa0, _GlibReadItem, _ReadFileIntoGroup, _ReadSoundsFile
-; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long
-;----------------------------------------------------------------------
-_FileReadLong:
-	move.l	10(sp),-(sp)
-	move.l	10(sp),-(sp)
-	move.w	12(sp),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_FileHandles(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_Read
-	lea	12(sp),sp
-	rts
+; _FileReadLong [$560c8-$560ea] is implemented in C (src/)
 
 ; _FileClose [$560ea-$56120] is implemented in C (src/)
 

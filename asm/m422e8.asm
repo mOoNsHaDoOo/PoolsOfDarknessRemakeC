@@ -5,16 +5,9 @@
 	include	"pod.i"
 
 	xdef	_LAB_42360
-	xdef	_SpellSticksToSnakes
+	xdef	_LAB_423fc
 	xref	_SpellPoison
-	xref	_ApplySpellToTargets
-	xref	_ALV_70102
-	xref	_ALV_701da
-	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_ALV_70282
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
+	xref	_SpellSticksToSnakes
 
 	section	text,code
 
@@ -22,63 +15,7 @@
 _LAB_42360:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _SpellSticksToSnakes   [$42362]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellSticksToSnakes:
-	link.w	a5,#$fffc
-	movea.l	_FirstSpellTarget(a4),a0
-	cmpi.b	#6,137(a0)
-	bcc.w	_LAB_423d2
-	pea	_LAB_423fc(pc)
-	move.w	#8,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToTargets
-	pea	-4(a5)
-	move.w	#3,-(sp)
-	move.l	_FirstSpellTarget(a4),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	24(sp),sp
-	beq.w	_LAB_423d0
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	move.l	_FirstSpellTarget(a4),-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
-	lea	12(sp),sp
-_LAB_423d0:
-	bra.w	_LAB_423f8
-_LAB_423d2:
-	move.l	_FirstSpellTarget(a4),-(sp)
-	jsr	_ALV_701da(a4)                     ; far call -> _IsHelpless
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_423f8
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_423fd(pc)
-	move.l	_FirstSpellTarget(a4),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-_LAB_423f8:
-	unlk	a5
-	rts
+; _SpellSticksToSnakes [$42362-$423fc] is implemented in C (src/)
 _LAB_423fc:
 	dc.b	$00
 _LAB_423fd:

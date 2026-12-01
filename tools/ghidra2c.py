@@ -259,6 +259,32 @@ def concat_address(body):
     return False
 
 
+def concat_fix(body):
+    """CONCAT22(hi, lo) forming a program address from constants: replaced by
+    the address as one number (turned into the object's name later, like any
+    address constant). None when a part has more than one possible value
+    (different addresses on different paths) or the address is not one
+    the later pass recognises"""
+    def consts(v):
+        if re.match(r'^(0x[0-9a-f]+|\d+)$', v):
+            return {int(v, 0)}
+        return {int(x, 0) for x in re.findall(r'\b%s\s*=\s*(0x[0-9a-f]+|\d+);' % re.escape(v), body)}
+    bad = [False]
+
+    def rep(m):
+        hs, ls = consts(m.group(1)), consts(m.group(2))
+        addrs = {(h << 16) | (l & 0xffff) for h in hs for l in ls}
+        prog = {a for a in addrs if 0x10000 <= a < 0x5d2e0 or 0x70000 <= a < 0x80000}
+        if not prog:
+            return m.group(0)
+        if len(hs) != 1 or len(ls) != 1 or min(prog) % 0x100 == 0:
+            bad[0] = True
+            return m.group(0)
+        return '0x%x' % prog.pop()
+    out = re.sub(r'CONCAT22\((\w+),\s*(\w+)\)', rep, body)
+    return None if bad[0] else out
+
+
 VARIADIC_NAMES = set()
 VARIADIC_FIXED = {}        # variadic function -> number of fixed parameters
 MERGE_RX = re.compile(r'\(WORD\)\(\(ULONG\)([A-Za-z_][\w.>-]*|\(\w+\)[A-Za-z_]\w*) >> 0x10\),\s*\(WORD\)\1(?=[,)])')
@@ -396,11 +422,18 @@ def main():
         sig = ' '.join(txt[:sig_end].split())
         sig = re.sub(r'/\*.*?\*/', '', sig).strip()
         protos[a] = sig
+        # "f(...);  return extraout_D0w;": the function returns what the
+        # call left in D0
+        txt = re.sub(r'(?m)^(\s*)(\w+\([^;\n]*\));\n\s*return (extraout_D0(?:w|b|u)?);',
+                     lambda m: '%sreturn (%s)%s;' % (m.group(1), {'extraout_D0w': 'short', 'extraout_D0b': 'char',
+                                                                'extraout_D0u': 'short'}.get(m.group(3), 'long'),
+                                                     m.group(2)), txt)
+        txt = re.sub(r'(?m)^\s+\w+ extraout_D0\w*;\n(?![\s\S]*\bextraout_D0)', '', txt)
         body = txt
         reason = None
         if a in manual:
             reason = 'hand-written (c_manual.txt)'
-        elif concat_address(body):
+        elif concat_address(body) and concat_fix(body) is None:
             reason = 'program address split into two words (CONCAT22)'
         elif a in a4gen:
             reason = 'a4 general'
@@ -422,6 +455,8 @@ def main():
         if reason:
             why[reason] += 1
             continue
+        if concat_address(body):
+            body = concat_fix(body)
         bodies[a] = body
     print('convertible', len(bodies), 'rejected', sum(why.values()))
     for k, v in why.most_common():

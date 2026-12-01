@@ -16,7 +16,6 @@
 	xdef	_ALV_701c8
 	xdef	_ALV_701ce
 	xdef	_ALV_701d4
-	xdef	_ALV_701da
 	xdef	_ALV_701e0
 	xdef	_ALV_701e6
 	xdef	_ALV_701ec

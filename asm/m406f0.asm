@@ -5,16 +5,9 @@
 	include	"pod.i"
 
 	xdef	_LAB_40724
-	xdef	_SpellCharmPerson
+	xdef	_LAB_407ee
 	xref	_SpellBurningHands
-	xref	_ApplySpellToTargets
-	xref	_ALV_70102
-	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_ALV_70282
-	xref	_CurrentPlayer
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
+	xref	_SpellCharmPerson
 
 	section	text,code
 
@@ -22,81 +15,7 @@
 _LAB_40724:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _SpellCharmPerson   [$40726]
-; called from: _InitSpellHandlersPart1
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellCharmPerson:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	_FirstSpellTarget(a4),a2
-	move.l	a2,d0
-	bne.w	_LAB_4073e
-_LAB_40736:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_4073e:
-	cmpi.b	#6,88(a2)
-	bne.w	_LAB_40754
-	tst.b	197(a2)
-	beq.w	_LAB_40750
-	moveq	#1,d0
-	bra.w	_LAB_40752
-_LAB_40750:
-	moveq	#0,d0
-_LAB_40752:
-	beq.w	_LAB_4075c
-_LAB_40754:
-	cmpi.b	#1,130(a2)
-	bls.w	_LAB_40774
-_LAB_4075c:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_407e0(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-	bra.w	_LAB_407dc
-_LAB_40774:
-	pea	_LAB_407ee(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	95(a0),d0
-	ext.w	d0
-	asl.w	#7,d0
-	add.w	d0,d1
-	move.w	d1,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToTargets
-	pea	-4(a5)
-	move.w	#$b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	24(sp),sp
-	beq.w	_LAB_407dc
-	clr.w	-(sp)
-	move.l	-4(a5),-(sp)
-	move.l	a2,-(sp)
-	move.w	#$b,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
-	lea	12(sp),sp
-_LAB_407dc:
-	bra.w	_LAB_40736
+; _SpellCharmPerson [$40726-$407e0] is implemented in C (src/)
 _LAB_407e0:
 	dc.b	'is unaffected',0
 _LAB_407ee:

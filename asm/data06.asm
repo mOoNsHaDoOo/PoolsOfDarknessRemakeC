@@ -20,10 +20,8 @@
 	xdef	_ALV_70912
 	xdef	_ALV_70918
 	xdef	_ALV_7092a
-	xdef	_ALV_70930
 	xdef	_ALV_7093c
 	xdef	_ALV_70948
-	xdef	_ALV_7094e
 	xdef	_ALV_7095a
 	xdef	_ALV_70960
 	xdef	_ALV_70966

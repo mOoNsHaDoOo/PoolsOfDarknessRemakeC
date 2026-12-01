@@ -4,103 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_SpellConeOfCold
+	xdef	_LAB_42d30
 	xdef	_SpellFeeblemind
 	xdef	_LAB_42e0e
 	xdef	_LAB_42ed8
 	xdef	_LAB_42ede
+	xref	_SpellConeOfCold
 	xref	_ScrollOfProtection
 	xref	_SpellCharmPersonOrMammal
 	xref	_ApplySpellToTargets
-	xref	_FindConeTargets
 	xref	_ALV_70102
-	xref	_ALV_7012c
 	xref	_ALV_7024c
-	xref	_ALV_70282
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_CurrentPlayer
 	xref	_FirstSpellTarget
 	xref	_CastingSpell
-	xref	_DAT_76c50
-	xref	_TargetY
-	xref	_AreaSpell
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellConeOfCold   [$42c7c]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellConeOfCold:
-	movem.l	d2-d3/a2,-(sp)
-	move.b	#1,_AreaSpell(a4)
-	movea.l	_CurrentPlayer(a4),a2
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
-	move.b	d0,d3
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
-	moveq	#0,d1
-	move.b	d0,d1
-	addq.w	#1,d1
-	ext.l	d1
-	divs.w	#2,d1
-	move.b	d1,d2
-	cmpi.b	#1,d2
-	addq.w	#8,sp
-	bcc.w	_LAB_42cc0
-	moveq	#1,d2
-_LAB_42cc0:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#2,-(sp)
-	move.b	_TargetY(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FindConeTargets
-	pea	_LAB_42d30(pc)
-	move.w	#$a,-(sp)
-	move.w	#4,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7012c(a4)                     ; far call -> _RollDamageDice
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d3,d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToTargets
-	lea	26(sp),sp
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _SpellConeOfCold [$42c7c-$42d30] is implemented in C (src/)
 _LAB_42d30:
 	dc.b	$00,$00
 

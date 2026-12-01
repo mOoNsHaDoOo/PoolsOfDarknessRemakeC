@@ -7,11 +7,12 @@
  *   ConsolePutChar, PutChar, FileOpenNew, GetFileHandle, FileWrite,
  *   FileSeekRecord, FileSeek, FileSize, IsPrefixNoCase, ParseInt,
  *   ConsoleReadLine, MinWord, MaxWord, Abs, MinUWord, MaxUWord,
- *   CompareStrings, FileClose, ConsolePutString, CharPosition,
- *   FormatDigits, FormatLongDigits, SetFileExtension, FilePartOf,
- *   ExtensionOf, BaseNameOf, DirPartOf, AppendPathPart, FindCharPtr,
- *   FindByteIndex, FindByteBackward, FindEitherByte, FindWordIndex,
- *   StringsEqualNoCase, StringAfterNoCase, OpenPrinter
+ *   CompareStrings, FileRead, FileReadLong, FileClose,
+ *   ConsolePutString, CharPosition, FormatDigits, FormatLongDigits,
+ *   SetFileExtension, FilePartOf, ExtensionOf, BaseNameOf, DirPartOf,
+ *   AppendPathPart, FindCharPtr, FindByteIndex, FindByteBackward,
+ *   FindEitherByte, FindWordIndex, StringsEqualNoCase,
+ *   StringAfterNoCase, OpenPrinter
  * Prototypes: include/format_strings.h;
  * the other functions of the module: asm/m55b50.asm */
 
@@ -561,6 +562,28 @@ WORD CompareStrings(UBYTE *p1,UBYTE *p2)
     sVar1 = 0;
   }
   return sVar1;
+}
+
+/*
+ * FileRead   [$560a4, original module m55b50]
+ * called from: GlibFileHasEntry, GlibFileSeekItem, ReadCharFileName, ReadCharFileNameAt0, ReadCharacterFile, ReadDataFileBlock, ReadDecodeTable, ReadFileToEnd ...
+ */
+WORD FileRead(WORD p1,LONG p2,WORD p3)
+
+{
+  
+  return (WORD)Read((&FileHandles)[p1],p2,(LONG)p3);
+}
+
+/*
+ * FileReadLong   [$560c8, original module m55b50]
+ * called from: GlibReadItem, ReadFileIntoGroup, ReadSoundsFile
+ */
+LONG FileReadLong(WORD p1,LONG p2,LONG p3)
+
+{
+  
+  return (LONG)Read((&FileHandles)[p1],p2,p3);
 }
 
 /*
