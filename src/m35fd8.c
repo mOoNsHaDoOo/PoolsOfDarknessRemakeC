@@ -61,8 +61,8 @@ void ConvertImportCharacter(UBYTE *p1,Player *p2)
   p2->weapon_mask = p1[0xcc];
   p2->hp_base = p1[0xcd];
   p2->monster_xp = *(UWORD *)(p1 + 0xea);
-  p2->unk_0b9 = p1[0xed];
-  p2->unk_0ba = p1[0xee];
+  p2->import_ed = p1[0xed];
+  p2->import_ee = p1[0xee];
   p2->icon_head = p1[0xef];
   p2->icon_body = p1[0xf0];
   p2->icon_slot = p1[0xf1];
@@ -107,8 +107,8 @@ void ConvertImportCharacter(UBYTE *p1,Player *p2)
   } while (p1_00 < 4);
   p2->dual_class_level = p1[0x89];
   p2->npc_share = p1[0x9b];
-  p2->unk_05b = p1[0x9c];
-  p2->unk_095 = p1[0x9d];
+  p2->import_9c = p1[0x9c];
+  p2->import_9d = p1[0x9d];
   CopyBytes((Player *)(p1 + 0xb3),(Player *)p2->level_former,7);
   p2->str_bonus_applies = p1[0xc5];
   p2->race--;

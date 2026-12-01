@@ -18,7 +18,7 @@
 	xref	_SliderUpdate
 	xref	_SliderDragKnob
 	xref	_MouseButtonEvent
-	xref	_FUN_59a70
+	xref	_InputPollNop
 	xref	_HidePointer
 	xref	_SetPointerImage
 	xref	_FUN_5a4ce
@@ -794,7 +794,7 @@ _LAB_59a62:
 	movem.l	(sp)+,a2-a3
 	rts
 
-; _FUN_59a70 [$59a70-$59a72] is implemented in C (src/)
+; _InputPollNop [$59a70-$59a72] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _OpenInput   [$59a72]

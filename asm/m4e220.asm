@@ -18,7 +18,7 @@
 	xref	_Beep
 	xref	_DirectionFromDelta
 	xref	_SeedRandom
-	xref	_FUN_4e440
+	xref	_ShutdownHookNop1
 	xref	_FillScreenColour
 	xref	_SetPrintColours
 	xref	_SetTextColour
@@ -30,9 +30,9 @@
 	xref	_PrintAtColour
 	xref	_ShowError
 	xref	_CloseMusic
-	xref	_FUN_4fd9a
+	xref	_ShutdownHookNop2
 	xref	_FreeBlockMemory
-	xref	_FUN_51966
+	xref	_ShutdownHookNop3
 	xref	_SuspendDisplay
 	xref	_CloseTimer
 	xref	_ALV_708ca
@@ -55,11 +55,11 @@
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _ShutdownSystem:
-	jsr	_FUN_4fd9a
-	jsr	_FUN_51966
+	jsr	_ShutdownHookNop2
+	jsr	_ShutdownHookNop3
 	jsr	_FreeBlockMemory
 	jsr	_ALV_70bb2(a4)                     ; far call -> _FUN_5a2de
-	jsr	_FUN_4e440
+	jsr	_ShutdownHookNop1
 	jsr	_CloseTimer
 	jsr	_ALV_70b7c(a4)                     ; far call -> _CloseInput
 	jsr	_CloseMusic
@@ -108,7 +108,7 @@ _LAB_4e36c:
 
 ; _SeedRandom [$4e436-$4e440] is implemented in C (src/)
 
-; _FUN_4e440 [$4e440-$4e442] is implemented in C (src/)
+; _ShutdownHookNop1 [$4e440-$4e442] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _RandomBelow   [$4e442]

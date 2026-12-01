@@ -56,10 +56,10 @@ void CloseSound(void)
 }
 
 /*
- * FUN_5726c   [$5726c, original module m5709c]
+ * MusicHookNop   [$5726c, original module m5709c]
  * called from: SetMusicEnabled, StartSongVoices
  */
-void FUN_5726c(void)
+void MusicHookNop(void)
 
 {
   return;
@@ -125,7 +125,7 @@ void ErrorBuzz(void)
   while( true ) {
     lVar2 = GetTicks();
     if (lVar1 + 8 <= lVar2) break;
-    FUN_59a70();
+    InputPollNop();
   }
   SoundStopAll();
   return;

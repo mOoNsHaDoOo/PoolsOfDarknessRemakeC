@@ -194,10 +194,10 @@ void SeedRandom(void)
 }
 
 /*
- * FUN_4e440   [$4e440, original module m4e220]
+ * ShutdownHookNop1   [$4e440, original module m4e220]
  * called from: ShutdownSystem
  */
-void FUN_4e440(void)
+void ShutdownHookNop1(void)
 
 {
   return;

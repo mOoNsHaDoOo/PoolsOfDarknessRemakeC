@@ -66,11 +66,11 @@ strutture di CoK/DKK) e da lì vanno sia nell'header sia in Ghidra:
    usati, costanti carattere → numeri, `+=`/`++`, testo delle stringhe
    dell'originale in commento: `PrintAt(1,0x11,0xf,0,(LONG)LAB_31290 /* "Armor Class" */)`).
 
-Stato dei nomi: `Player` ha 399 byte su 404 con un nome, `Item` 68 su 70,
-`SpellInfo` 16 su 16, `CombatTurn` 23 su 26, `ItemType` (la tabella dei tipi di
-oggetto) 14 su 16 (layout uguali a quelli di DKK); nuove `GameVars` (stato
+Stato dei nomi: tutti i byte di `Player`, `Item`, `SpellInfo`, `CombatTurn`,
+`Effect`, `ItemType` (la tabella dei tipi di oggetto) e `Gadget` hanno un nome
+(i pochi byte che il gioco non usa sono `pad_XX`/`import_XX`, con la spiegazione) (layout uguali a quelli di DKK); nuove `GameVars` (stato
 di gioco salvato: orologio, velocità, party, posizione sulla mappa esterna) e
-`Gadget` (elementi dell'interfaccia). 1418 delle 1494 funzioni del gioco hanno un
+`Gadget` (elementi dell'interfaccia). 1436 delle 1494 funzioni del gioco hanno un
 nome (la motivazione dei nomi dati in blocco è in `tools/names_evidence.json`): l'interprete degli script ECL (`RunEcl`, `EclDispatch` e
 i 60 handler degli opcode, da `EclGoto` a `EclAddExperience`), le regole
 (`RollDice`, `SavingThrow`, `ApplySpellEffect`, `DamagePlayer`, `DrainLevels`,

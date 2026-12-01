@@ -12,7 +12,7 @@
 	xref	_ScanDiskDirFirst
 	xref	_ScanDirNextFiltered
 	xref	_InitTileLibrary
-	xref	_FUN_4fd9a
+	xref	_ShutdownHookNop2
 	xref	_LoadTileLibrary
 	xref	_AllocDBBuffer
 
@@ -30,7 +30,7 @@ _LAB_4fce8:
 
 ; _InitTileLibrary [$4fd7e-$4fd9a] is implemented in C (src/)
 
-; _FUN_4fd9a [$4fd9a-$4fd9c] is implemented in C (src/)
+; _ShutdownHookNop2 [$4fd9a-$4fd9c] is implemented in C (src/)
 
 ; _LoadTileLibrary [$4fd9c-$4fdd8] is implemented in C (src/)
 _LAB_4fdd8:

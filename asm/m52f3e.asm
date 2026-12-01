@@ -34,12 +34,12 @@
 	xref	_ConvertPalette
 	xref	_SetPalette
 	xref	_SetPaletteSwap
-	xref	_FUN_53f10
+	xref	_PaletteHookNop
 	xref	_ScreenHeight
 	xref	_ScreenWidth
 	xref	_PixelByteShift
 	xref	_PlaneCount
-	xref	_FUN_53f30
+	xref	_PaletteLockedStub
 	xref	_SelectPlane
 	xref	_SetDrawPos
 	xref	_DrawPosAddr
@@ -298,7 +298,7 @@ _LAB_5364a:
 
 ; _SetPaletteSwap [$53e98-$53f10] is implemented in C (src/)
 
-; _FUN_53f10 [$53f10-$53f12] is implemented in C (src/)
+; _PaletteHookNop [$53f10-$53f12] is implemented in C (src/)
 
 ; _ScreenHeight [$53f12-$53f18] is implemented in C (src/)
 
@@ -308,7 +308,7 @@ _LAB_5364a:
 
 ; _PlaneCount [$53f22-$53f30] is implemented in C (src/)
 
-; _FUN_53f30 [$53f30-$53f34] is implemented in C (src/)
+; _PaletteLockedStub [$53f30-$53f34] is implemented in C (src/)
 
 ; _SelectPlane [$53f34-$53f88] is implemented in C (src/)
 

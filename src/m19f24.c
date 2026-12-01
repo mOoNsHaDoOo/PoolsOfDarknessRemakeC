@@ -23,7 +23,7 @@ extern Player * volatile PartyList;
  * ShowMissileAttack   [$19fd4, original module m19f24]
  * called from: AttackTarget
  */
-void ShowMissileAttack(Player *p1,Player *p2,UBYTE *p3)
+void ShowMissileAttack(Player *p1,Player *p2,Player *p3)
 
 {
   UBYTE bVar1;
@@ -37,7 +37,7 @@ void ShowMissileAttack(Player *p1,Player *p2,UBYTE *p3)
   bVar1 = DirectionToward(p1,p2);
   p5 = 1;
   p6 = 10;
-  cVar2 = p3[0x2e];
+  cVar2 = *(BYTE *)((LONG)p3->readied + 0x22);
   if ((cVar2 == 2) || (cVar2 == 3)) {
 L_1a01a:
     LoadMissileFrames(0x12);

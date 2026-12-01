@@ -18,7 +18,7 @@ void LoadBackdrop(WORD p1)
 {
   SetPictureGroup(0x32);
   LoadPicture("back1",p1 & 0xff,0,(UWORD)DAT_7792c,(UBYTE *)&DAT_779ec);
-  FUN_2cad0();
+  BackdropHookNop();
   DAT_779f7 = 1;
   return;
 }

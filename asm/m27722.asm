@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_PartyMenuKeyHandler
-	xref	_FUN_27722
+	xref	_SliderHookNop
 	xref	_ALV_701c2
 	xref	_ALV_70402
 	xref	_ALV_705ca
@@ -27,7 +27,7 @@
 
 	section	text,code
 
-; _FUN_27722 [$27722-$27724] is implemented in C (src/)
+; _SliderHookNop [$27722-$27724] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _PartyMenuKeyHandler   [$27724]

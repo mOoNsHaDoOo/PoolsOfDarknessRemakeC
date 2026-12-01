@@ -858,7 +858,7 @@ _LAB_46a36:
 
 ;----------------------------------------------------------------------
 ; _LoadCombatSprites   [$46cea]
-; called from: $706a4, _AddNpcToParty, _EclLoadMonster, _FUN_21a2a, _LoadCharacterIcon, _LoadImportParty, _LoadSavedGame
+; called from: $706a4, _AddAreaMonsterGroup, _AddNpcToParty, _EclLoadMonster, _LoadCharacterIcon, _LoadImportParty, _LoadSavedGame
 ; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
 ;----------------------------------------------------------------------
 _LoadCombatSprites:
@@ -1058,7 +1058,7 @@ _LAB_46ee2:
 	pea	_DAT_779e8(a4)
 	move.w	#$70,-(sp)
 	move.w	#$90,-(sp)
-	jsr	_ALV_70354(a4)                     ; far call -> _FUN_2cad0
+	jsr	_ALV_70354(a4)                     ; far call -> _BackdropHookNop
 	addq.w	#8,sp
 _LAB_46f0e:
 	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys

@@ -20,10 +20,10 @@ void InitLibrarySignatures(void)
 }
 
 /*
- * FUN_51966   [$51966, original module m51952]
+ * ShutdownHookNop3   [$51966, original module m51952]
  * called from: ShutdownSystem
  */
-void FUN_51966(void)
+void ShutdownHookNop3(void)
 
 {
   return;

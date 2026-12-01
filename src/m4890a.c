@@ -42,10 +42,10 @@ extern __far BYTE LAB_4a35a[];
 extern __far BYTE LAB_4a36a[];
 
 /*
- * FUN_4890a   [$4890a, original module m4890a]
+ * InitHookNop   [$4890a, original module m4890a]
  * called from: InitGame
  */
-void FUN_4890a(void)
+void InitHookNop(void)
 
 {
   return;

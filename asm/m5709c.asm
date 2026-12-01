@@ -11,7 +11,7 @@
 	xref	_OpenAudio
 	xref	_CloseAudio
 	xref	_CloseSound
-	xref	_FUN_5726c
+	xref	_MusicHookNop
 	xref	_SetSoundEnabled
 	xref	_SoundEnabled
 	xref	_SetVoiceInstrument
@@ -129,7 +129,7 @@ _LAB_57168:
 
 ; _CloseSound [$571da-$5726c] is implemented in C (src/)
 
-; _FUN_5726c [$5726c-$5726e] is implemented in C (src/)
+; _MusicHookNop [$5726c-$5726e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _SoundStopAll   [$5726e]

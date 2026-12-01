@@ -25,14 +25,14 @@ void SetGameTime(WORD p1,WORD p2,WORD p3,WORD p4,WORD p5,WORD p6,WORD p7)
 {
   UBYTE bVar1;
   
-  GameVars->unk_005 = (UBYTE)p1;
+  GameVars->clock_fraction = (UBYTE)p1;
   GameVars->minutes = (UBYTE)p2;
   GameVars->minutes_tens = (UBYTE)p3;
   GameVars->hours = (UBYTE)p4;
-  GameVars->unk_009 = (UBYTE)p5;
-  GameVars->unk_00a = (UBYTE)p6;
+  GameVars->days = (UBYTE)p5;
+  GameVars->months = (UBYTE)p6;
   bVar1 = LowByte(p7);
-  GameVars->unk_00b = bVar1;
+  GameVars->years = bVar1;
   bVar1 = HighByte(p7);
   GameVars->unk_00c = bVar1;
   return;

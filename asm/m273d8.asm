@@ -322,7 +322,7 @@ _LAB_276ea:
 _LAB_276ee:
 	bra.w	_LAB_274c8
 _LAB_276f2:
-	jsr	_ALV_70b3a(a4)                     ; far call -> _FUN_58776
+	jsr	_ALV_70b3a(a4)                     ; far call -> _MainHookNop
 	jsr	_ALV_70648(a4)                     ; far call -> _UnloadMusicModule
 	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
 	clr.w	-(sp)

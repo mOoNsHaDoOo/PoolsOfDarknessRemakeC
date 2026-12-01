@@ -103,7 +103,7 @@ BYTE GetMouseRelease(UBYTE *p1,UBYTE *p2)
 {
   BYTE cVar1;
   
-  FUN_59a70();
+  InputPollNop();
   if ((DAT_75785 == '\0') && (DAT_75780 == '\0')) {
     *(UWORD *)p1 = DAT_7578e;
     *(UWORD *)p2 = DAT_75790;
@@ -130,7 +130,7 @@ BYTE GetMouseRelease(UBYTE *p1,UBYTE *p2)
 void GetMousePos(UBYTE *p1,UBYTE *p2)
 
 {
-  FUN_59a70();
+  InputPollNop();
   *(UWORD *)p2 = DAT_7579e;
   *(UWORD *)p1 = DAT_757a0;
   return;

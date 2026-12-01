@@ -17,7 +17,7 @@
 	xdef	_LAB_273a4
 	xdef	_LAB_273b7
 	xref	_FUN_27030
-	xref	_FUN_27032
+	xref	_IconHookNop
 	xref	_SwitchDisplayMode
 	xref	_StoreSaveDiskPath
 	xref	_CheckSaveDisk
@@ -34,7 +34,7 @@
 
 ; _FUN_27030 [$27030-$27032] is implemented in C (src/)
 
-; _FUN_27032 [$27032-$27034] is implemented in C (src/)
+; _IconHookNop [$27032-$27034] is implemented in C (src/)
 
 ; _SwitchDisplayMode [$27034-$27090] is implemented in C (src/)
 

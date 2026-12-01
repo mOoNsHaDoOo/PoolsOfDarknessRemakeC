@@ -133,7 +133,7 @@
 0x1e640 AskCharacterName
 0x1e6c4 AskRollScoresChoice
 0x1ef0e InitNewCharacterClass
-0x1efec FUN_1efec
+0x1efec IconEditorCancel
 0x1eff4 SetAlignmentFromAxes
 0x1f016 FixAlignmentForClass
 0x1f160 UpdateAlignmentGadgets
@@ -166,7 +166,7 @@
 0x2181e PartySpeedRange
 0x2186a ShowDamage
 0x2199c UpdateAfterMove
-0x21a2a FUN_21a2a
+0x21a2a AddAreaMonsterGroup
 0x21c48 MakeRandomScroll
 0x21cda EclWriteCharVar
 0x21e06 KnockOut
@@ -304,13 +304,13 @@
 0x26e66 SetLoadGroup
 0x26e6e ReadDataFileBlock
 0x27030 FUN_27030
-0x27032 FUN_27032
+0x27032 IconHookNop
 0x27034 SwitchDisplayMode
 0x2716e StoreSaveDiskPath
 0x27180 CheckSaveDisk
-0x27722 FUN_27722
+0x27722 SliderHookNop
 0x280e0 IsNameInParty
-0x28748 FUN_28748
+0x28748 SetExploreFrameFlag
 0x2888c ApplyArmorMovement
 0x288f6 ApplyItemProtection
 0x289d6 ApplyEncumbranceMovement
@@ -393,10 +393,10 @@
 0x2c900 FillHalfCellRect
 0x2c956 SaveScreenArea
 0x2ca12 RestoreScreenArea
-0x2cad0 FUN_2cad0
+0x2cad0 BackdropHookNop
 0x2cad2 FUN_2cad2
-0x2cad4 FUN_2cad4
-0x2cad6 FUN_2cad6
+0x2cad4 ViewHookNop1
+0x2cad6 ViewHookNop2
 0x2cad8 LastInputAccepted
 0x2cae0 InitMessageWindow
 0x2cdc0 IsPunctuation
@@ -759,7 +759,7 @@
 0x47084 LoadMapIconSet
 0x47150 DrawMapIcon
 0x4724e FreeMapIconSets
-0x4890a FUN_4890a
+0x4890a InitHookNop
 0x4890c SetDemoAborted
 0x48914 IsDemoAborted
 0x4891c ClearMem
@@ -847,7 +847,7 @@
 0x4e376 Beep
 0x4e3da DirectionFromDelta
 0x4e436 SeedRandom
-0x4e440 FUN_4e440
+0x4e440 ShutdownHookNop1
 0x4e494 FillScreenColour
 0x4e4b2 SetPrintColours
 0x4e4c6 SetTextColour
@@ -885,7 +885,7 @@
 0x4fbaa ScanDiskDirFirst
 0x4fcec ScanDirNextFiltered
 0x4fd7e InitTileLibrary
-0x4fd9a FUN_4fd9a
+0x4fd9a ShutdownHookNop2
 0x4fd9c LoadTileLibrary
 0x4fddc AllocDBBuffer
 0x4fe22 TextHuffmanTable
@@ -899,7 +899,7 @@
 0x5050c DrawPicture
 0x505e6 DrawResourcePicture
 0x50608 DrawPictureById
-0x5062a FUN_5062a
+0x5062a SetTileGroup
 0x50632 ImageScreenRect
 0x5070c SetPointerFromImage
 0x50890 LoadResourcePalette
@@ -924,7 +924,7 @@
 0x51834 PurgeResourceGroup
 0x518d4 CheckResourceId
 0x51952 InitLibrarySignatures
-0x51966 FUN_51966
+0x51966 ShutdownHookNop3
 0x51968 RegisterLibSignature
 0x519c2 ReadGlibIntoGroup
 0x51a06 ReadGlibCallback
@@ -977,12 +977,12 @@
 0x53e28 ConvertPalette
 0x53e88 SetPalette
 0x53e98 SetPaletteSwap
-0x53f10 FUN_53f10
+0x53f10 PaletteHookNop
 0x53f12 ScreenHeight
 0x53f18 ScreenWidth
 0x53f1e PixelByteShift
 0x53f22 PlaneCount
-0x53f30 FUN_53f30
+0x53f30 PaletteLockedStub
 0x53f34 SelectPlane
 0x53f88 SetDrawPos
 0x53fc2 DrawPosAddr
@@ -1085,7 +1085,7 @@
 0x5703e OpenAudio
 0x571ca CloseAudio
 0x571da CloseSound
-0x5726c FUN_5726c
+0x5726c MusicHookNop
 0x5729a SetSoundEnabled
 0x572a6 SoundEnabled
 0x572ae SetVoiceInstrument
@@ -1100,7 +1100,7 @@
 0x580aa GadgetHandler2
 0x5836e GadgetHandler4
 0x5871c InitGadgets
-0x58776 FUN_58776
+0x58776 MainHookNop
 0x58778 SetGadgetClass
 0x587b0 BeginGadgets
 0x587c6 AddUiGadget
@@ -1110,7 +1110,7 @@
 0x59060 SliderUpdate
 0x592cc SliderDragKnob
 0x5995a MouseButtonEvent
-0x59a70 FUN_59a70
+0x59a70 InputPollNop
 0x59b56 StartInput
 0x59bca HidePointer
 0x59c0a FUN_59c0a

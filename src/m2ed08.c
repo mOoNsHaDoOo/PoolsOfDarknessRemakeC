@@ -116,7 +116,7 @@ void EclCombat(void)
   }
   else {
     UnloadPicFile();
-    FUN_21a2a();
+    AddAreaMonsterGroup();
     bVar2 = FreeStepsInDirection((WORD)PartyX,(WORD)PartyY,(UWORD)PartyFacing);
     if (bVar2 < GameVars->encounter_distance) {
       GameVars->encounter_distance = bVar2;

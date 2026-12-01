@@ -203,7 +203,7 @@ _InitGame:
 	jsr	_ALV_70642(a4)                     ; far call -> _LoadSounds
 	jsr	_ClearPictureSlots
 	jsr	_ALV_7049e(a4)                     ; far call -> _InstallButtonClass
-	jsr	_ALV_706ba(a4)                     ; far call -> _FUN_4890a
+	jsr	_ALV_706ba(a4)                     ; far call -> _InitHookNop
 	jsr	_InitCheatCode
 	jsr	_ALV_706f6(a4)                     ; far call -> _ResetCombatants
 	clr.l	_DAT_779fa(a4)

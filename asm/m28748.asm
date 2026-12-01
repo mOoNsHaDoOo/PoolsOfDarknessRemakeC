@@ -15,7 +15,7 @@
 	xdef	_LAB_28cb4
 	xdef	_LAB_28cb6
 	xdef	_LAB_28cb9
-	xref	_FUN_28748
+	xref	_SetExploreFrameFlag
 	xref	_ApplyArmorMovement
 	xref	_ApplyItemProtection
 	xref	_ApplyEncumbranceMovement
@@ -27,7 +27,7 @@
 
 	section	text,code
 
-; _FUN_28748 [$28748-$28750] is implemented in C (src/)
+; _SetExploreFrameFlag [$28748-$28750] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _ApplyWeaponStats   [$28750]

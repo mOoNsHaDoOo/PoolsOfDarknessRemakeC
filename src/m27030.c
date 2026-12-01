@@ -27,10 +27,10 @@ void FUN_27030(void)
 }
 
 /*
- * FUN_27032   [$27032, original module m27030]
+ * IconHookNop   [$27032, original module m27030]
  * called from: LoadCharacterIcon
  */
-void FUN_27032(void)
+void IconHookNop(void)
 
 {
   return;

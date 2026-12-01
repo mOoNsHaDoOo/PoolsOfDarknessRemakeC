@@ -154,6 +154,13 @@
      "type of the effect (code of the handler)"
     ],
     [
+     1,
+     "UBYTE",
+     1,
+     "pad_01",
+     "alignment byte before the word duration (as the DKK Effect)"
+    ],
+    [
      2,
      "UWORD",
      1,
@@ -245,6 +252,13 @@
      "damage kind"
     ],
     [
+     8,
+     "UBYTE",
+     1,
+     "unused_flag",
+     "as the DKK ItemType unused_flag; only copied with the record (ResolveAttack), never tested"
+    ],
+    [
      9,
      "UBYTE",
      1,
@@ -285,6 +299,13 @@
      1,
      "weapon_flags",
      "weapon flags (1, 2, 4, 8 missile, $10, $80)"
+    ],
+    [
+     15,
+     "UBYTE",
+     1,
+     "pad_0f",
+     "alignment byte at the end of the record"
     ]
    ]
   },
@@ -313,6 +334,13 @@
      1,
      "type",
      "item type; $27/$28 scrolls, 'I' container of spell items"
+    ],
+    [
+     47,
+     "UBYTE",
+     1,
+     "pad_2f",
+     "alignment byte before name_word (as the DKK Item)"
     ],
     [
      48,
@@ -371,6 +399,13 @@
      "identical pieces grouped"
     ],
     [
+     59,
+     "UBYTE",
+     1,
+     "pad_3b",
+     "alignment byte before the word value (as the DKK Item)"
+    ],
+    [
      60,
      "UWORD",
      1,
@@ -418,6 +453,13 @@
      1,
      "can_use_items",
      "can use items"
+    ],
+    [
+     3,
+     "UBYTE",
+     1,
+     "pad_03",
+     "alignment byte before the word initiative (as the DKK CombatTurn)"
     ],
     [
      4,
@@ -530,6 +572,20 @@
      1,
      "step_deviation",
      "step deviation sequence (1..6)"
+    ],
+    [
+     24,
+     "UBYTE",
+     1,
+     "initialised",
+     "set to 1 by InitCombatants; never read"
+    ],
+    [
+     25,
+     "UBYTE",
+     1,
+     "pad_19",
+     "alignment byte at the end of the record"
     ]
    ]
   },
@@ -649,6 +705,13 @@
      1,
      "undead_type",
      "undead type (0 = not undead), row of the turn undead table DATA $70D96"
+    ],
+    [
+     91,
+     "UBYTE",
+     1,
+     "import_9c",
+     "copied from offset $9C of an imported character (ConvertImportCharacter); not used otherwise"
     ],
     [
      92,
@@ -791,6 +854,13 @@
      "NPC share of the treasure (by position: after control, as CoK +$ED)"
     ],
     [
+     149,
+     "UBYTE",
+     1,
+     "import_9d",
+     "copied from offset $9D of an imported character; not used otherwise"
+    ],
+    [
      150,
      "UBYTE",
      7,
@@ -880,6 +950,20 @@
      1,
      "hp_base",
      "maximum hit points without the constitution bonus"
+    ],
+    [
+     185,
+     "UBYTE",
+     1,
+     "import_ed",
+     "copied from offset $ED of an imported character; not used otherwise"
+    ],
+    [
+     186,
+     "UBYTE",
+     1,
+     "import_ee",
+     "copied from offset $EE of an imported character; not used otherwise"
     ],
     [
      187,
@@ -1062,6 +1146,13 @@
      1,
      "movement",
      "current movement (sheet: Movement)"
+    ],
+    [
+     403,
+     "UBYTE",
+     1,
+     "pad_193",
+     "alignment byte at the end of the record"
     ]
    ]
   },
@@ -1076,6 +1167,13 @@
      1,
      "no_magic",
      "non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI)"
+    ],
+    [
+     5,
+     "UBYTE",
+     1,
+     "clock_fraction",
+     "clock: units below the minute (carry at 10; carry table DATA $71DD2)"
     ],
     [
      6,
@@ -1099,11 +1197,53 @@
      "clock: hours"
     ],
     [
+     9,
+     "UBYTE",
+     1,
+     "days",
+     "clock: days (carry at 30)"
+    ],
+    [
+     10,
+     "UBYTE",
+     1,
+     "months",
+     "clock: months (carry at 12)"
+    ],
+    [
+     11,
+     "UBYTE",
+     1,
+     "years",
+     "clock: last unit (carry at 100: the party ages one year, CarryTimeUnits)"
+    ],
+    [
+     15,
+     "UBYTE",
+     1,
+     "turn_undead_penalty",
+     "subtracted from the cleric level in TurnUndead"
+    ],
+    [
      18,
      "UBYTE",
      1,
      "game_speed",
      "game speed (message delays: WaitGameSpeed)"
+    ],
+    [
+     19,
+     "UBYTE",
+     1,
+     "area_map_request",
+     "area map to load (EclLoadFiles, LoadSavedGame -> LoadAreaMap)"
+    ],
+    [
+     21,
+     "UBYTE",
+     1,
+     "monsters_removed",
+     "counter of the monsters removed from the combat (RemoveCombatMonsters)"
     ],
     [
      23,
@@ -1132,6 +1272,27 @@
      1,
      "hide_coords",
      "non zero: the status line does not show x,y"
+    ],
+    [
+     28,
+     "BYTE",
+     1,
+     "party_movement_bonus",
+     "added to the movement of the party members in combat (ComputeMovement; minimum 1)"
+    ],
+    [
+     30,
+     "UBYTE",
+     1,
+     "no_monster_loot",
+     "1: the monsters' items are not collected after the combat"
+    ],
+    [
+     31,
+     "UBYTE",
+     1,
+     "no_combat_xp",
+     "non zero: no experience after the combat (AwardExperience)"
     ],
     [
      32,
@@ -1169,6 +1330,20 @@
      "difficulty level (DifficultyMenu; 3 at start; used by AttackRoll)"
     ],
     [
+     40,
+     "UBYTE",
+     1,
+     "shop_price_mode",
+     "price calculation of the shop (1: value / 16)"
+    ],
+    [
+     41,
+     "UBYTE",
+     1,
+     "div_remainder",
+     "remainder of the last ECL DIVIDE (EclArithmetic)"
+    ],
+    [
      43,
      "UBYTE",
      1,
@@ -1181,6 +1356,13 @@
      1,
      "rest_encounter_chance",
      "chance in % of an encounter at each check while resting"
+    ],
+    [
+     46,
+     "UBYTE",
+     1,
+     "surprised_sides",
+     "bit (combat_side + 1) set: that side is surprised, initiative -6"
     ],
     [
      55,
@@ -1197,6 +1379,13 @@
      "starting distance of the encounter (EclSetupMonster)"
     ],
     [
+     57,
+     "UBYTE",
+     1,
+     "print_colour",
+     "text colour of EclPrint (0: 10); 11 at start"
+    ],
+    [
      58,
      "UBYTE",
      1,
@@ -1209,6 +1398,13 @@
      1,
      "area_map",
      "id of the loaded area map (LoadAreaMap)"
+    ],
+    [
+     418,
+     "UBYTE",
+     1,
+     "wilderness_terrain",
+     "terrain kind of the wilderness combat map (GenerateWildernessMap)"
     ]
    ]
   },
@@ -1239,6 +1435,13 @@
      "pointer to the value it edits"
     ],
     [
+     12,
+     "ULONG",
+     1,
+     "text",
+     "pointer to the label text (message $27 sets it and marks the gadget to redraw)"
+    ],
+    [
      16,
      "WORD",
      1,
@@ -1251,6 +1454,13 @@
      1,
      "y",
      "top"
+    ],
+    [
+     20,
+     "WORD",
+     1,
+     "pointer_image",
+     "mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent)"
     ],
     [
      22,
@@ -1279,6 +1489,20 @@
      1,
      "flags",
      "$80 to be redrawn, $40 vertical, bits 0..3 state"
+    ],
+    [
+     29,
+     "UBYTE",
+     1,
+     "hotkey",
+     "hotkey of the gadget (HotkeyMatches)"
+    ],
+    [
+     30,
+     "UBYTE",
+     1,
+     "hotkey2",
+     "second hotkey (HotkeyMatches)"
     ],
     [
      31,

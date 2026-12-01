@@ -18,7 +18,7 @@ extern __far UBYTE LAB_20710;
 
 /*
  * LoadMonster   [$2051a, original module m2051a]
- * called from: EclLoadMonster, FUN_21a2a
+ * called from: AddAreaMonsterGroup, EclLoadMonster
  */
 void LoadMonster(WORD p1,UBYTE *p2,UBYTE *p3,UBYTE *p4)
 

@@ -14,7 +14,7 @@
 	xref	_ApplyAbilityLimits
 	xref	_AskRollScoresChoice
 	xref	_InitNewCharacterClass
-	xref	_FUN_1efec
+	xref	_IconEditorCancel
 	xref	_SetAlignmentFromAxes
 	xref	_FixAlignmentForClass
 	xref	_UpdateAlignmentGadgets
@@ -766,7 +766,7 @@ _LAB_1eefe:
 
 ; _InitNewCharacterClass [$1ef0e-$1efec] is implemented in C (src/)
 
-; _FUN_1efec [$1efec-$1eff4] is implemented in C (src/)
+; _IconEditorCancel [$1efec-$1eff4] is implemented in C (src/)
 
 ; _SetAlignmentFromAxes [$1eff4-$1f016] is implemented in C (src/)
 

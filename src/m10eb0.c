@@ -43,19 +43,19 @@ void ShowPartySpellEffects(void)
   BYTE cVar3;
   Effect *pEVar4;
   Player *pPVar5;
-  Player **p3;
+  UBYTE **p3;
 
   
-  PoolAlloc((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 48)),0x2e,DAT_757c2);
-  (*(Player * *)((UBYTE *)frame_ + 44)) = (*(Player * *)((UBYTE *)frame_ + 48));
-  *(UBYTE *)((LONG)(*(Player * *)((UBYTE *)frame_ + 48))->readied + 0x1d) = 1;
-  *(ULONG *)((LONG)(*(Player * *)((UBYTE *)frame_ + 48))->readied + 0x1e) = 0;
+  PoolAlloc((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)),0x2e,DAT_757c2);
+  (*(UBYTE * *)((UBYTE *)frame_ + 44)) = (*(UBYTE * *)((UBYTE *)frame_ + 48));
+  (*(UBYTE * *)((UBYTE *)frame_ + 48))[0x29] = 1;
+  *(ULONG *)((*(UBYTE * *)((UBYTE *)frame_ + 48)) + 0x2a) = 0;
   pPVar5 = PartyList;
-  strcpy((LONG)(*(Player * *)((UBYTE *)frame_ + 48)),(LONG)PartyList->name);
+  strcpy((LONG)(*(UBYTE * *)((UBYTE *)frame_ + 48)),(LONG)PartyList->name);
   for (; pPVar5 != (Player *)0x0; pPVar5 = pPVar5->next) {
     cVar3 = '\0';
     if (pPVar5 != PartyList) {
-      AddTextListLine(1,(LONG)pPVar5->name,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
+      AddTextListLine(1,(LONG)pPVar5->name,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
     }
     for (pEVar4 = pPVar5->effects; pEVar4 != (Effect *)0x0; pEVar4 = pEVar4->next) {
       bVar2 = true;
@@ -88,23 +88,23 @@ void ShowPartySpellEffects(void)
       }
       if (bVar2) {
         cVar3++;
-        p3 = &(*(Player * *)((UBYTE *)frame_ + 44));
+        p3 = &(*(UBYTE * *)((UBYTE *)frame_ + 44));
         p2 = FormatText((LONG)LAB_111f2 /* " %s" */,(LONG)((UBYTE *)((UBYTE *)frame_ + 2)));
         AddTextListLine(0,p2,(UBYTE *)p3);
       }
     }
     if (cVar3 == '\0') {
-      AddTextListLine(0,(LONG)LAB_111f6 /* " <No Spell Effects>" */,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
+      AddTextListLine(0,(LONG)LAB_111f6 /* " <No Spell Effects>" */,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
     }
-    AddTextListLine(0,(LONG)LAB_1120a /* " " */,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
+    AddTextListLine(0,(LONG)LAB_1120a /* " " */,(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
   }
   (*(UBYTE *)((UBYTE *)frame_ + 43)) = 1;
   (*(UWORD *)((UBYTE *)frame_ + 0)) = 0;
   DrawPlainFrame();
   MenuInitEntries(1);
-  ListMenu((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(Player * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
-           (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 44)));
-  MenuFree((UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 48)));
+  ListMenu((LONG)DAT_7347a,(LONG)DAT_73542,1,4,0x26,0x16,(*(UBYTE * *)((UBYTE *)frame_ + 48)),1,-1,&(*(UBYTE *)((UBYTE *)frame_ + 43)),
+           (UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 0)),(UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 44)));
+  MenuFree((UBYTE *)&(*(UBYTE * *)((UBYTE *)frame_ + 48)));
   RedrawScreen();
   return;
 }

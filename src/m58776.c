@@ -13,10 +13,10 @@ extern Gadget * volatile DAT_7572e;
 extern Gadget * volatile GadgetTable;
 
 /*
- * FUN_58776   [$58776, original module m58776]
+ * MainHookNop   [$58776, original module m58776]
  * called from: GameMain
  */
-void FUN_58776(void)
+void MainHookNop(void)
 
 {
   return;

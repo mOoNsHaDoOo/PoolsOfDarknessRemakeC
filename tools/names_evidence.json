@@ -4014,5 +4014,77 @@
  "0x75038": [
   "PrintY",
   "PrintFmtPutChar y"
+ ],
+ "0x27032": [
+  "IconHookNop",
+  "empty function called by LoadCharacterIcon"
+ ],
+ "0x27722": [
+  "SliderHookNop",
+  "empty function called by SliderDrawKnob"
+ ],
+ "0x2cad0": [
+  "BackdropHookNop",
+  "empty function called by DrawSkyGround and LoadBackdrop"
+ ],
+ "0x2cad4": [
+  "ViewHookNop1",
+  "empty function called by Draw3DView"
+ ],
+ "0x2cad6": [
+  "ViewHookNop2",
+  "empty function called by Draw3DView"
+ ],
+ "0x4890a": [
+  "InitHookNop",
+  "empty function called by InitGame"
+ ],
+ "0x4e440": [
+  "ShutdownHookNop1",
+  "empty function called by ShutdownSystem"
+ ],
+ "0x4fd9a": [
+  "ShutdownHookNop2",
+  "empty function called by ShutdownSystem"
+ ],
+ "0x51966": [
+  "ShutdownHookNop3",
+  "empty function called by ShutdownSystem"
+ ],
+ "0x53f10": [
+  "PaletteHookNop",
+  "empty function called by LoadImagePalette"
+ ],
+ "0x53f30": [
+  "PaletteLockedStub",
+  "always returns 0; called by LoadImagePalette and SetPointerFromImage"
+ ],
+ "0x5726c": [
+  "MusicHookNop",
+  "empty function called by SetMusicEnabled and StartSongVoices"
+ ],
+ "0x58776": [
+  "MainHookNop",
+  "empty function called by GameMain"
+ ],
+ "0x59a70": [
+  "InputPollNop",
+  "empty function called by ErrorBuzz and GetMouseClick (input polling hook)"
+ ],
+ "0x1efec": [
+  "IconEditorCancel",
+  "sets the icon editor cancel flag DAT_76e82 (unreferenced)"
+ ],
+ "0x28748": [
+  "SetExploreFrameFlag",
+  "stores its argument in DAT_77935; called by DrawExploreFrame"
+ ],
+ "0x5062a": [
+  "SetTileGroup",
+  "stores its argument in DAT_752aa; called by InitTileLibrary"
+ ],
+ "0x21a2a": [
+  "AddAreaMonsterGroup",
+  "LoadMonster from the area_style table DATA $70E49, status 9, clones it (up to ~10) into the combatant list; called by EclCombat"
  ]
 }

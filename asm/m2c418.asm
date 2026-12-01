@@ -27,10 +27,10 @@
 	xref	_FillHalfCellRect
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
-	xref	_FUN_2cad0
+	xref	_BackdropHookNop
 	xref	_FUN_2cad2
-	xref	_FUN_2cad4
-	xref	_FUN_2cad6
+	xref	_ViewHookNop1
+	xref	_ViewHookNop2
 	xref	_LastInputAccepted
 	xref	_InitMessageWindow
 	xref	_IsPunctuation
@@ -84,13 +84,13 @@
 
 ; _RestoreScreenArea [$2ca12-$2cad0] is implemented in C (src/)
 
-; _FUN_2cad0 [$2cad0-$2cad2] is implemented in C (src/)
+; _BackdropHookNop [$2cad0-$2cad2] is implemented in C (src/)
 
 ; _FUN_2cad2 [$2cad2-$2cad4] is implemented in C (src/)
 
-; _FUN_2cad4 [$2cad4-$2cad6] is implemented in C (src/)
+; _ViewHookNop1 [$2cad4-$2cad6] is implemented in C (src/)
 
-; _FUN_2cad6 [$2cad6-$2cad8] is implemented in C (src/)
+; _ViewHookNop2 [$2cad6-$2cad8] is implemented in C (src/)
 
 ; _LastInputAccepted [$2cad8-$2cae0] is implemented in C (src/)
 

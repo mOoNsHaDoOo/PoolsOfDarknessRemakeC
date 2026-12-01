@@ -554,10 +554,10 @@ void SetPalette(LONG p1)
 }
 
 /*
- * FUN_53f10   [$53f10, original module m52f3e]
+ * PaletteHookNop   [$53f10, original module m52f3e]
  * called from: LoadImagePalette
  */
-void FUN_53f10(void)
+void PaletteHookNop(void)
 
 {
   return;
@@ -612,10 +612,10 @@ WORD PlaneCount(void)
 }
 
 /*
- * FUN_53f30   [$53f30, original module m52f3e]
+ * PaletteLockedStub   [$53f30, original module m52f3e]
  * called from: LoadImagePalette, SetPointerFromImage
  */
-BYTE FUN_53f30(void)
+BYTE PaletteLockedStub(void)
 
 {
   return '\0';

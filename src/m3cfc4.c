@@ -189,7 +189,7 @@ void DeleteChars(UBYTE *p1,WORD p2,WORD p3)
 
 /*
  * PoolAlloc   [$3d302, original module m3cfc4]
- * called from: AddCharacterMenu, AddEffect, AddNpcToParty, AddSpellMenuEntry, AddTextListLine, AttackTarget, BuildSpellList, ChooseCoinType ...
+ * called from: AddAreaMonsterGroup, AddCharacterMenu, AddEffect, AddNpcToParty, AddSpellMenuEntry, AddTextListLine, AttackTarget, BuildSpellList ...
  */
 void PoolAlloc(UBYTE *p1,WORD p2,UBYTE *p3)
 

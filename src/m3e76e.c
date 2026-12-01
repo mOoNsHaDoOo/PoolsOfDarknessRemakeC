@@ -35,13 +35,13 @@ void RemoveCombatMonsters(void)
   Player *pPVar1;
   Player *pPVar2;
   
-  GameVars->unk_015 = 0;
+  GameVars->monsters_removed = 0;
   pPVar2 = PartyList;
   while (pPVar2 != (Player *)0x0) {
     if ((pPVar2->turn->not_party == 1) || (pPVar2->combat_side == 1)) {
       DAT_77b21 = 1;
       if (pPVar2->active == 0) {
-        GameVars->unk_015++;
+        GameVars->monsters_removed++;
       }
       pPVar1 = pPVar2->next;
       CurrentPlayer = pPVar2;
@@ -72,7 +72,7 @@ void EndCombat(void)
   Player *p1;
   Item *local_8;
   
-  GameVars->unk_02e = 0;
+  GameVars->surprised_sides = 0;
   ClearMem((LONG)&DAT_772c0,4);
   DAT_77b21 = 0;
   if (DemoMode == '\0') {
@@ -118,10 +118,10 @@ void EndCombat(void)
     DAT_75e24 = 1;
     GameVars->unk_001 = 0;
     GameVars->unk_02f = 0;
-    GameVars->unk_01c = 0;
-    GameVars->unk_01e = 0;
+    GameVars->party_movement_bonus = 0;
+    GameVars->no_monster_loot = 0;
     GameVars->unk_01d = 0;
-    GameVars->unk_01f = 0;
+    GameVars->no_combat_xp = 0;
     ClearLoadedMonsters();
   }
   return;

@@ -392,7 +392,7 @@ void GenerateWildernessMap(void)
 
 {
   SetMem((UBYTE *)(Combatants + 9),0x4e2,0x45);
-  DAT_75f2a = GameVars->unk_1a2;
+  DAT_75f2a = GameVars->wilderness_terrain;
   PlaceWildStrip();
   PlaceWildTallObjects();
   DecorateWildGround();

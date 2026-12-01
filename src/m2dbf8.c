@@ -68,7 +68,7 @@ void ResetGameState(void)
   GameVars->unk_022 = 1;
   GameVars->unk_016 = 0;
   DAT_779e0 = 0x5a;
-  GameVars->unk_039 = 0xb;
+  GameVars->print_colour = 0xb;
   SetMem((UBYTE *)(EclCode + 0x8000),0x1e00,0);
   SetMem(&PartyX,6,0);
   PartyX = 7;

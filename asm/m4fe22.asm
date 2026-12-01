@@ -18,7 +18,7 @@
 	xref	_DrawPicture
 	xref	_DrawResourcePicture
 	xref	_DrawPictureById
-	xref	_FUN_5062a
+	xref	_SetTileGroup
 	xref	_ImageScreenRect
 	xref	_SetPointerFromImage
 	xref	_LoadResourcePalette
@@ -466,7 +466,7 @@ _LAB_504e2:
 
 ; _DrawPictureById [$50608-$5062a] is implemented in C (src/)
 
-; _FUN_5062a [$5062a-$50632] is implemented in C (src/)
+; _SetTileGroup [$5062a-$50632] is implemented in C (src/)
 
 ; _ImageScreenRect [$50632-$5070c] is implemented in C (src/)
 

@@ -8,7 +8,7 @@
 	xdef	_RedrawCombatCell
 	xdef	_RebuildOccupancy
 	xdef	_DrawCombatCellAt
-	xref	_FUN_4890a
+	xref	_InitHookNop
 	xref	_SetDemoAborted
 	xref	_IsDemoAborted
 	xref	_ClearMem
@@ -60,7 +60,7 @@
 
 	section	text,code
 
-; _FUN_4890a [$4890a-$4890c] is implemented in C (src/)
+; _InitHookNop [$4890a-$4890c] is implemented in C (src/)
 
 ; _SetDemoAborted [$4890c-$48914] is implemented in C (src/)
 

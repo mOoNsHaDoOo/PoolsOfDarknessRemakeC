@@ -34,7 +34,7 @@ WORD GetMouseClick(WORD p1,UBYTE *p2,UBYTE *p3)
 {
   WORD sVar1;
   
-  FUN_59a70();
+  InputPollNop();
   if (((p1 & 1U) == 0) || (DAT_75784 != '\0')) {
     if (((p1 & 2U) == 0) || (DAT_75783 != '\0')) {
       GetMousePos(p2,p3);

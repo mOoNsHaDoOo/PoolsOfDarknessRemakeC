@@ -54,7 +54,7 @@ void LoadCharacterIcon(WORD p1)
     TranslatePictureColours((LONG)abStack_24,CurrentPlayer->icon_slot + 0x4a,DAT_77942);
     TranslatePictureColours((LONG)abStack_24,CurrentPlayer->icon_slot + 0x6f,DAT_77942);
   }
-  FUN_27032();
+  IconHookNop();
   FlushKeys();
   return;
 }

@@ -50,7 +50,7 @@ void StartSongVoices(WORD p1,LONG p2)
   lVar4 = DAT_75092 + (ULONG)*(UWORD *)(&DAT_7503e + (LONG)p1 * 2);
   sVar1 = FUN_4f07e(*psVar3);
   if (1 < *(UBYTE *)((LONG)psVar3 + 3)) {
-    FUN_5726c();
+    MusicHookNop();
   }
   while (p2 == 0) {
     p2 = GetMusicTicks();

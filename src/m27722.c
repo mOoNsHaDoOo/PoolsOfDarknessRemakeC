@@ -7,10 +7,10 @@
 /* DATA hunk objects used here (defined in asm/data*.asm) */
 
 /*
- * FUN_27722   [$27722, original module m27722]
+ * SliderHookNop   [$27722, original module m27722]
  * called from: SliderDrawKnob
  */
-void FUN_27722(void)
+void SliderHookNop(void)
 
 {
   return;

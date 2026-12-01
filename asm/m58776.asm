@@ -5,14 +5,14 @@
 	include	"pod.i"
 
 	xdef	_LAB_589a0
-	xref	_FUN_58776
+	xref	_MainHookNop
 	xref	_SetGadgetClass
 	xref	_BeginGadgets
 	xref	_AddUiGadget
 
 	section	text,code
 
-; _FUN_58776 [$58776-$58778] is implemented in C (src/)
+; _MainHookNop [$58776-$58778] is implemented in C (src/)
 
 ; _SetGadgetClass [$58778-$587b0] is implemented in C (src/)
 

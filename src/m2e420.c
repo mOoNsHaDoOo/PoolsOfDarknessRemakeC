@@ -176,7 +176,7 @@ void EclPrint(void)
   LONG p2;
   WORD p5;
   
-  if (GameVars->unk_039 == 0) {
+  if (GameVars->print_colour == 0) {
     p5 = 10;
   }
   else {
@@ -284,7 +284,7 @@ void EclLoadFiles(void)
   uVar1 = EclEvalOperand(1);
   uVar2 = EclEvalOperand(2);
   if (((UBYTE)uVar1 < 0x7f) && (GameVars->unk_022 != 0)) {
-    GameVars->unk_013 = (UBYTE)uVar1;
+    GameVars->area_map_request = (UBYTE)uVar1;
     LoadAreaMap(uVar1 & 0xff);
     GameVars->unk_003 = 0;
   }

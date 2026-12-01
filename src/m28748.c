@@ -21,10 +21,10 @@ extern __far BYTE LAB_28cb9[];
 extern Player * volatile PartyList;
 
 /*
- * FUN_28748   [$28748, original module m28748]
+ * SetExploreFrameFlag   [$28748, original module m28748]
  * called from: DrawExploreFrame
  */
-void FUN_28748(WORD p1)
+void SetExploreFrameFlag(WORD p1)
 
 {
   DAT_77935 = (UBYTE)p1;

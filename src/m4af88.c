@@ -303,12 +303,12 @@ void Draw3DView(WORD p1,WORD p2,WORD p3)
     UpdateScreen();
     if (DAT_779f7 != '\0') {
       if (DAT_779f6 == '\0') {
-        FUN_2cad6();
-        FUN_2cad4();
+        ViewHookNop2();
+        ViewHookNop1();
       }
       else {
-        FUN_2cad6();
-        FUN_2cad4();
+        ViewHookNop2();
+        ViewHookNop1();
       }
       DAT_779f7 = '\0';
     }

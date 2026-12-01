@@ -96,7 +96,7 @@ void SliderDrawKnob(Gadget *p1,WORD p2,WORD p3)
         if ((*(WORD *)((UBYTE *)frame_ + 0)) <= (WORD)(*(UWORD *)((UBYTE *)frame_ + 4))) {
           FUN_5a3dc((*(WORD *)((UBYTE *)frame_ + 6)),(*(UWORD *)((UBYTE *)frame_ + 4)),0,7999,(UBYTE *)&(*(WORD *)((UBYTE *)frame_ + 6)),(UBYTE *)&(*(UWORD *)((UBYTE *)frame_ + 4)));
         }
-        FUN_27722();
+        SliderHookNop();
       }
     }
     if ((p1->flags & 0x40) == 0) {
@@ -109,7 +109,7 @@ void SliderDrawKnob(Gadget *p1,WORD p2,WORD p3)
       DrawResourcePicture(p3,p1->y,p3_00,0x13);
     }
     else {
-      FUN_27722();
+      SliderHookNop();
     }
   }
   return;
@@ -267,10 +267,10 @@ void MouseButtonEvent(WORD p1,WORD p2,WORD p3)
 }
 
 /*
- * FUN_59a70   [$59a70, original module m58d6a]
+ * InputPollNop   [$59a70, original module m58d6a]
  * called from: ErrorBuzz, GetMouseClick, GetMousePos, GetMouseRelease, KeyPressed
  */
-void FUN_59a70(void)
+void InputPollNop(void)
 
 {
   return;

@@ -191,7 +191,7 @@ void LoadCombatTileset(UBYTE *p1,WORD p2,WORD p3)
     DAT_731a0 = p3 & 0xff;
     LoadPicture(p1,p2 & 0xff,0,0,(UBYTE *)&CombatTilesetPic);
   }
-  FUN_2cad0();
+  BackdropHookNop();
   FlushKeys();
   return;
 }

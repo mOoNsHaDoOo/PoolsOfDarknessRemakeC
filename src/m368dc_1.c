@@ -39,7 +39,7 @@ void LoadSavedGame(LONG p1)
     LoadBigPic((UWORD)(UBYTE)(&DAT_71fa3)[(WORD)(UWORD)GameVars->area_style]);
   }
   else if (0 < DAT_75f2c) {
-    LoadAreaMap((UWORD)GameVars->unk_013);
+    LoadAreaMap((UWORD)GameVars->area_map_request);
     LoadWallSet(DAT_75f2c,DAT_75f2e);
   }
   if (DAT_77ae8 != GameVars->area_style) {

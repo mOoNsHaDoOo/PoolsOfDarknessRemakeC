@@ -255,10 +255,10 @@ void DrawPictureById(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_5062a   [$5062a, original module m4fe22]
+ * SetTileGroup   [$5062a, original module m4fe22]
  * called from: InitTileLibrary
  */
-void FUN_5062a(WORD p1)
+void SetTileGroup(WORD p1)
 
 {
   DAT_752aa = p1;
@@ -374,7 +374,7 @@ void SetPointerFromImage(WORD p1,WORD p2)
     DAT_750a3 = (*(UBYTE *)((UBYTE *)frame_ + 5));
     DAT_750a4 = (UBYTE)(*(UWORD *)((UBYTE *)frame_ + 0));
     DAT_750a5 = (*(UBYTE *)((UBYTE *)frame_ + 6));
-    cVar5 = FUN_53f30();
+    cVar5 = PaletteLockedStub();
     if (cVar5 == '\0') {
       iVar4 = 1;
     }
@@ -382,7 +382,7 @@ void SetPointerFromImage(WORD p1,WORD p2)
       iVar4 = PlaneCount();
     }
     MoveMem(puVar1,&DAT_750a6,iVar4 * p2_00);
-    cVar5 = FUN_53f30();
+    cVar5 = PaletteLockedStub();
     if (cVar5 == '\0') {
       iVar4 = 1;
     }

@@ -50,7 +50,7 @@ BYTE AiRateWeapon(Player *p1,Player *p2)
   (*(UBYTE *)((UBYTE *)&uVar2 + 0)) = pIVar10->range;
   (*(UBYTE *)((UBYTE *)&uVar2 + 1)) = pIVar10->class_mask;
   (*(UBYTE *)((UBYTE *)&uVar2 + 2)) = pIVar10->weapon_flags;
-  (*(UBYTE *)((UBYTE *)&uVar2 + 3)) = pIVar10->unk_00f;
+  (*(UBYTE *)((UBYTE *)&uVar2 + 3)) = pIVar10->pad_0f;
   bVar7 = uVar5 * uVar4;
   if ('\0' < *(BYTE *)((LONG)p2->readied + 0x27)) {
     bVar7 = *(BYTE *)((LONG)p2->readied + 0x27) * 8 + bVar7;
@@ -221,7 +221,7 @@ void PrepareCombatTurn(Player *p1)
     if (p1->turn->initiative < 1) {
       p1->turn->initiative = 1;
     }
-    if (((WORD)(BYTE)p1->combat_side + 1U & (WORD)(BYTE)GameVars->unk_02e) != 0) {
+    if (((WORD)(BYTE)p1->combat_side + 1U & (WORD)(BYTE)GameVars->surprised_sides) != 0) {
       psVar5 = &p1->turn->initiative;
       *psVar5 = *psVar5 + -6;
     }

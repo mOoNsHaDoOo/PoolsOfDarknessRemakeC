@@ -23,7 +23,7 @@ void SetMusicEnabled(WORD p1)
   else {
     cVar1 = MusicVoicesActive();
     if (1 < cVar1) {
-      FUN_5726c();
+      MusicHookNop();
     }
   }
   return;

@@ -18,22 +18,19 @@ extern __far BYTE LAB_589a0[];
 void AddUiGadget(WORD p1)
 
 {
-  ULONG uVar1;
-  ULONG uVar2;
-  UWORD uVar3;
-  ULONG *puVar5;
-  ULONG *puVar4;
-  ULONG *puVar6;
-  Gadget *pGVar7;
+  ULONG *puVar2;
+  ULONG *puVar1;
+  ULONG *puVar3;
+  Gadget *pGVar4;
   Gadget *p1_00;
   
-  puVar5 = (ULONG *)&p1;
-  pGVar7 = GadgetTable + (LONG)DAT_7572c + -1;
+  puVar2 = (ULONG *)&p1;
+  pGVar4 = GadgetTable + (LONG)DAT_7572c + -1;
   do {
-    puVar4 = (ULONG *)((LONG)puVar5 + 2);
-    p1 = *(WORD *)puVar5;
-    puVar6 = puVar4;
-    p1_00 = pGVar7;
+    puVar1 = (ULONG *)((LONG)puVar2 + 2);
+    p1 = *(WORD *)puVar2;
+    puVar3 = puVar1;
+    p1_00 = pGVar4;
     if ((UWORD)p1 < 0x2b) {
                     /* WARNING: Switch is manually overridden */
       switch(p1) {
@@ -52,37 +49,33 @@ void AddUiGadget(WORD p1)
           return;
         }
         DAT_7572c++;
-        p1_00 = pGVar7 + 1;
+        p1_00 = pGVar4 + 1;
         SetMem((UBYTE *)p1_00,0x20,0);
         if (p1 == 8) {
-          p1_00->handler = *puVar4;
-          puVar6 = (ULONG *)((LONG)puVar5 + 6);
+          p1_00->handler = *puVar1;
+          puVar3 = (ULONG *)((LONG)puVar2 + 6);
         }
         else {
           p1_00->handler = (ULONG)(&DAT_73f46)[p1 + -1];
           if (p1 == 2) {
-            puVar6 = puVar5 + 1;
-            pGVar7[1].width = *(UWORD *)puVar4;
+            puVar3 = puVar2 + 1;
+            pGVar4[1].width = *(UWORD *)puVar1;
           }
           else if (p1 == 7) {
-            pGVar7[1].callback = *puVar4;
-            puVar6 = (ULONG *)((LONG)puVar5 + 6);
+            pGVar4[1].callback = *puVar1;
+            puVar3 = (ULONG *)((LONG)puVar2 + 6);
           }
           else {
-            pGVar7[1].x = *(UWORD *)puVar4;
-            pGVar7[1].y = *(UWORD *)(puVar5 + 1);
+            pGVar4[1].x = *(UWORD *)puVar1;
+            pGVar4[1].y = *(UWORD *)(puVar2 + 1);
             if (p1 == 5) {
-              pGVar7[1].width = *(UWORD *)((LONG)puVar5 + 6);
-              puVar6 = (ULONG *)((LONG)puVar5 + 10);
-              pGVar7[1].height = *(UWORD *)(puVar5 + 2);
+              pGVar4[1].width = *(UWORD *)((LONG)puVar2 + 6);
+              puVar3 = (ULONG *)((LONG)puVar2 + 10);
+              pGVar4[1].height = *(UWORD *)(puVar2 + 2);
             }
             else {
-              uVar1 = *(ULONG *)((LONG)puVar5 + 6);
-              pGVar7[1].unk_00c = (BYTE)((ULONG)uVar1 >> 0x18);
-              pGVar7[1].unk_00d = (BYTE)((ULONG)uVar1 >> 0x10);
-              pGVar7[1].unk_00e = (BYTE)((ULONG)uVar1 >> 8);
-              pGVar7[1].unk_00f = (BYTE)uVar1;
-              puVar6 = (ULONG *)((LONG)puVar5 + 10);
+              pGVar4[1].text = *(ULONG *)((LONG)puVar2 + 6);
+              puVar3 = (ULONG *)((LONG)puVar2 + 10);
             }
           }
         }
@@ -94,7 +87,7 @@ void AddUiGadget(WORD p1)
       case 0x14:
       case 0x15:
       case 0x16:
-        pGVar7->flags = pGVar7->flags | (UBYTE)(1 << (p1 - 0x10U & 0x3f));
+        pGVar4->flags = pGVar4->flags | (UBYTE)(1 << (p1 - 0x10U & 0x3f));
         break;
       case 0x18:
       case 0x19:
@@ -103,61 +96,55 @@ void AddUiGadget(WORD p1)
       case 0x1c:
       case 0x1d:
       case 0x1e:
-        pGVar7->flags = pGVar7->flags & ~(UBYTE)(1 << (p1 - 0x10U & 0x3f));
+        pGVar4->flags = pGVar4->flags & ~(UBYTE)(1 << (p1 - 0x10U & 0x3f));
         break;
       case 0x20:
-        pGVar7->unk_01d = (UBYTE)*(UWORD *)puVar4;
-        puVar6 = puVar5 + 1;
+        pGVar4->hotkey = (UBYTE)*(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
         break;
       case 0x21:
-        pGVar7->unk_01e = (UBYTE)*(UWORD *)puVar4;
-        puVar6 = puVar5 + 1;
+        pGVar4->hotkey2 = (UBYTE)*(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
         break;
       case 0x22:
-        pGVar7->callback = *puVar4;
-        puVar6 = (ULONG *)((LONG)puVar5 + 6);
+        pGVar4->callback = *puVar1;
+        puVar3 = (ULONG *)((LONG)puVar2 + 6);
         break;
       case 0x23:
-        pGVar7->value = *puVar4;
-        puVar6 = (ULONG *)((LONG)puVar5 + 6);
+        pGVar4->value = *puVar1;
+        puVar3 = (ULONG *)((LONG)puVar2 + 6);
         break;
       case 0x24:
-        pGVar7->height = *(UWORD *)puVar4;
-        puVar6 = puVar5 + 1;
+        pGVar4->height = *(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
         break;
       case 0x25:
-        pGVar7->image = *(UWORD *)puVar4;
-        puVar6 = puVar5 + 1;
+        pGVar4->image = *(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
         break;
       case 0x26:
-        pGVar7->colour = (UBYTE)*(UWORD *)puVar4;
-        puVar6 = puVar5 + 1;
+        pGVar4->colour = (UBYTE)*(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
         break;
       case 0x27:
-        uVar2 = *puVar4;
-        pGVar7->unk_00c = (BYTE)(uVar2 >> 0x18);
-        pGVar7->unk_00d = (BYTE)(uVar2 >> 0x10);
-        pGVar7->unk_00e = (BYTE)(uVar2 >> 8);
-        pGVar7->unk_00f = (BYTE)uVar2;
-        puVar6 = (ULONG *)((LONG)puVar5 + 6);
+        pGVar4->text = *puVar1;
+        puVar3 = (ULONG *)((LONG)puVar2 + 6);
         break;
       case 0x28:
-        pGVar7->x = *(UWORD *)puVar4;
-        pGVar7->y = *(UWORD *)(puVar5 + 1);
-        puVar6 = (ULONG *)((LONG)puVar5 + 6);
+        pGVar4->x = *(UWORD *)puVar1;
+        pGVar4->y = *(UWORD *)(puVar2 + 1);
+        puVar3 = (ULONG *)((LONG)puVar2 + 6);
         break;
       case 0x29:
-        uVar3 = *(UWORD *)puVar4;
-        pGVar7->unk_014 = (BYTE)(uVar3 >> 8);
-        pGVar7->unk_015 = (BYTE)uVar3;
-        puVar6 = puVar5 + 1;
+        pGVar4->pointer_image = *(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
         break;
       case 0x2a:
-        pGVar7->width = *(UWORD *)puVar4;
-        puVar6 = puVar5 + 1;
+        pGVar4->width = *(UWORD *)puVar1;
+        puVar3 = puVar2 + 1;
       }
     }
-    puVar5 = puVar6;
-    pGVar7 = p1_00;
+    puVar2 = puVar3;
+    pGVar4 = p1_00;
   } while( true );
 }

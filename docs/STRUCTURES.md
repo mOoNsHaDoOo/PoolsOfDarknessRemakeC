@@ -66,6 +66,7 @@ Effect/ability on a character ($0A bytes, pool DATA $775A2; list from Player.eff
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
 | `$00` | `UBYTE` | `type` | type of the effect (code of the handler) |
+| `$01` | `UBYTE` | `pad_01` | alignment byte before the word duration (as the DKK Effect) |
 | `$02` | `UWORD` | `duration` | remaining duration; 0 = permanent |
 | `$04` | `UBYTE` | `param` | parameter/level of the effect |
 | `$05` | `UBYTE` | `call_on_remove` | flag: on removal it first calls the handler |
@@ -85,12 +86,14 @@ Item type (ItemTypes, 128 x 16 bytes read from a file into the block pointed by 
 | `$05` | `UBYTE` | `rate` | attacks per round |
 | `$06` | `UBYTE` | `armor_class` | armour class given by the item |
 | `$07` | `UBYTE` | `damage_kind` | damage kind |
+| `$08` | `UBYTE` | `unused_flag` | as the DKK ItemType unused_flag; only copied with the record (ResolveAttack), never tested |
 | `$09` | `UBYTE` | `dice_count` | damage dice: number (into Player.damage_dice) |
 | `$0A` | `UBYTE` | `dice_sides` | damage dice: sides |
 | `$0B` | `BYTE` | `damage_bonus` | damage bonus |
 | `$0C` | `UBYTE` | `range` | range (< 2 melee) |
 | `$0D` | `UBYTE` | `class_mask` | classes that can use it (tested against Player.weapon_mask) |
 | `$0E` | `UBYTE` | `weapon_flags` | weapon flags (1, 2, 4, 8 missile, $10, $80) |
+| `$0F` | `UBYTE` | `pad_0f` | alignment byte at the end of the record |
 
 ## `Item` ($46 byte)
 
@@ -101,6 +104,7 @@ An item owned by a character ($46 bytes, pool DATA $76AE0; list through next).
 | `$00` | `char[42]` | `name` | name of the item (up to 41 characters + NUL) |
 | `$2A` | `Item *` | `next` | next item of the same owner |
 | `$2E` | `UBYTE` | `type` | item type; $27/$28 scrolls, 'I' container of spell items |
+| `$2F` | `UBYTE` | `pad_2f` | alignment byte before name_word (as the DKK Item) |
 | `$30` | `UBYTE[3]` | `name_word` | words of the name (indexes into the item name words), as in DKK |
 | `$33` | `BYTE` | `bonus` | magic bonus (+n) of the item |
 | `$34` | `BYTE` | `save_bonus` | saving throw bonus, added to Player.save_bonus when readied |
@@ -109,6 +113,7 @@ An item owned by a character ($46 bytes, pool DATA $76AE0; list through next).
 | `$37` | `UBYTE` | `cursed` | cursed item |
 | `$38` | `UWORD` | `weight` | unit weight (1 for a gem) |
 | `$3A` | `UBYTE` | `quantity` | identical pieces grouped |
+| `$3B` | `UBYTE` | `pad_3b` | alignment byte before the word value (as the DKK Item) |
 | `$3C` | `UWORD` | `value` | value (a gem kept as an item: twice its value in gold) |
 | `$3E` | `UBYTE[4]` | `spell_slot` | [1..3]: spells of a scroll (spell id \| $80 = to be scribed); on a magic item [1] charges, [2] spell, [3] effect type (bit 7 passive) |
 | `$42` | `Item *` | `contents` | next item inside a container |
@@ -122,6 +127,7 @@ Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): sam
 | `$00` | `UBYTE` | `spell` | spell being prepared (set by BeginCasting) |
 | `$01` | `UBYTE` | `can_cast` | can cast spells (cleared when attacking) |
 | `$02` | `UBYTE` | `can_use_items` | can use items |
+| `$03` | `UBYTE` | `pad_03` | alignment byte before the word initiative (as the DKK CombatTurn) |
 | `$04` | `WORD` | `initiative` | initiative of the round; <= 0: turn over |
 | `$06` | `UBYTE` | `attack_index` | current attack (1..2, index into Player.attacks) |
 | `$07` | `UBYTE` | `sweep_attacks` | sweep attacks available |
@@ -138,6 +144,8 @@ Combat turn block of a combatant (Player.turn, $1A bytes, pool DATA $75F30): sam
 | `$15` | `UBYTE` | `not_party` | non zero: combatant beyond the party members (DKK) |
 | `$16` | `UBYTE` | `fleeing` | fleeing (morale) |
 | `$17` | `UBYTE` | `step_deviation` | step deviation sequence (1..6) |
+| `$18` | `UBYTE` | `initialised` | set to 1 by InitCombatants; never read |
+| `$19` | `UBYTE` | `pad_19` | alignment byte at the end of the record |
 
 ## `Player` ($194 byte)
 
@@ -161,6 +169,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$58` | `UBYTE` | `race` | race: Elf, Half-Elf, Dwarf, Gnome, Halfling, Human, Monster (DATA $7320A) |
 | `$59` | `UBYTE` | `char_class` | class or class combination (names DATA $731C2) |
 | `$5A` | `UBYTE` | `undead_type` | undead type (0 = not undead), row of the turn undead table DATA $70D96 |
+| `$5B` | `UBYTE` | `import_9c` | copied from offset $9C of an imported character (ConvertImportCharacter); not used otherwise |
 | `$5C` | `UBYTE` | `sex` | 0 male, 1 female (DATA $7324A) |
 | `$5D` | `UBYTE` | `alignment` | alignment 0..8 (names DATA $73226) |
 | `$5E` | `UBYTE` | `status` | 0 Okay, Animated, tempgone, Running, Unconscious, Dying, Dead, Petrified, ... (DATA $7325E) |
@@ -181,6 +190,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$8B` | `UBYTE[8]` | `thief_skill` | thief skills (by position, as CoK +$E0; copied by ConvertImportCharacter) |
 | `$93` | `UBYTE` | `control` | control: < $80 player character, >= $80 NPC/AI ($B3 charmed), as in CoK/DKK |
 | `$94` | `UBYTE` | `npc_share` | NPC share of the treasure (by position: after control, as CoK +$ED) |
+| `$95` | `UBYTE` | `import_9d` | copied from offset $9D of an imported character; not used otherwise |
 | `$96` | `UBYTE[7]` | `level_max` | highest level reached per class (before a level drain; raised with level) |
 | `$9D` | `UBYTE[7]` | `level` | level per class (CL_*); sheet: Level |
 | `$A4` | `UBYTE[7]` | `level_former` | levels of the former class of a dual-class human |
@@ -194,6 +204,8 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$B6` | `UBYTE` | `hp_max_prev` | maximum hit points before a level drain |
 | `$B7` | `UBYTE` | `weapon_mask` | usable weapons: sum of the class masks (DATA $71E7A) |
 | `$B8` | `UBYTE` | `hp_base` | maximum hit points without the constitution bonus |
+| `$B9` | `UBYTE` | `import_ed` | copied from offset $ED of an imported character; not used otherwise |
+| `$BA` | `UBYTE` | `import_ee` | copied from offset $EE of an imported character; not used otherwise |
 | `$BB` | `UBYTE` | `icon_head` | icon head part (0..$0D) |
 | `$BC` | `UBYTE` | `icon_body` | icon body figure (> 31: special icons) |
 | `$BD` | `UBYTE` | `icon_slot` | slot of the combat icons (0..7) |
@@ -220,6 +232,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$18F` | `BYTE[2]` | `damage_bonus` | damage bonus (signed), attacks 1 and 2 |
 | `$191` | `UBYTE` | `hp` | current hit points |
 | `$192` | `UBYTE` | `movement` | current movement (sheet: Movement) |
+| `$193` | `UBYTE` | `pad_193` | alignment byte at the end of the record |
 
 ## `GameVars` ($402 byte)
 
@@ -228,25 +241,40 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
 | `$02` | `UBYTE` | `no_magic` | non zero: spells cannot be cast here (CanUseMagicHere, combat menu, AI) |
+| `$05` | `UBYTE` | `clock_fraction` | clock: units below the minute (carry at 10; carry table DATA $71DD2) |
 | `$06` | `UBYTE` | `minutes` | clock: minutes, units |
 | `$07` | `UBYTE` | `minutes_tens` | clock: minutes, tens |
 | `$08` | `UBYTE` | `hours` | clock: hours |
+| `$09` | `UBYTE` | `days` | clock: days (carry at 30) |
+| `$0A` | `UBYTE` | `months` | clock: months (carry at 12) |
+| `$0B` | `UBYTE` | `years` | clock: last unit (carry at 100: the party ages one year, CarryTimeUnits) |
+| `$0F` | `UBYTE` | `turn_undead_penalty` | subtracted from the cleric level in TurnUndead |
 | `$12` | `UBYTE` | `game_speed` | game speed (message delays: WaitGameSpeed) |
+| `$13` | `UBYTE` | `area_map_request` | area map to load (EclLoadFiles, LoadSavedGame -> LoadAreaMap) |
+| `$15` | `UBYTE` | `monsters_removed` | counter of the monsters removed from the combat (RemoveCombatMonsters) |
 | `$17` | `UBYTE` | `overland_prev_x` | overland map: previous column |
 | `$18` | `UBYTE` | `overland_prev_y` | overland map: previous row |
 | `$19` | `UBYTE` | `flags` | bit 0: search mode (status line) |
 | `$1A` | `UBYTE` | `hide_coords` | non zero: the status line does not show x,y |
+| `$1C` | `BYTE` | `party_movement_bonus` | added to the movement of the party members in combat (ComputeMovement; minimum 1) |
+| `$1E` | `UBYTE` | `no_monster_loot` | 1: the monsters' items are not collected after the combat |
+| `$1F` | `UBYTE` | `no_combat_xp` | non zero: no experience after the combat (AwardExperience) |
 | `$20` | `UBYTE` | `party_count` | members in the party (max 8) |
 | `$21` | `UBYTE` | `left_area` | set when a step leaves the 16x16 area |
 | `$25` | `UBYTE` | `overland_x` | overland map: column (0..37) |
 | `$26` | `UBYTE` | `overland_y` | overland map: row |
 | `$27` | `UBYTE` | `difficulty` | difficulty level (DifficultyMenu; 3 at start; used by AttackRoll) |
+| `$28` | `UBYTE` | `shop_price_mode` | price calculation of the shop (1: value / 16) |
+| `$29` | `UBYTE` | `div_remainder` | remainder of the last ECL DIVIDE (EclArithmetic) |
 | `$2B` | `UBYTE` | `rest_encounter_period` | rest intervals between encounter checks (0 = none) |
 | `$2C` | `UBYTE` | `rest_encounter_chance` | chance in % of an encounter at each check while resting |
+| `$2E` | `UBYTE` | `surprised_sides` | bit (combat_side + 1) set: that side is surprised, initiative -6 |
 | `$37` | `UBYTE` | `encounter_distance` | distance of the encounter (EclApproach decrements it) |
 | `$38` | `UBYTE` | `encounter_distance_start` | starting distance of the encounter (EclSetupMonster) |
+| `$39` | `UBYTE` | `print_colour` | text colour of EclPrint (0: 10); 11 at start |
 | `$3A` | `UBYTE` | `area_style` | style of the area: frame (LoadFrame), big picture table DATA $71FA3, combat backdrop |
 | `$C6` | `UBYTE` | `area_map` | id of the loaded area map (LoadAreaMap) |
+| `$1A2` | `UBYTE` | `wilderness_terrain` | terrain kind of the wilderness combat map (GenerateWildernessMap) |
 
 ## `Gadget` ($20 byte)
 
@@ -257,12 +285,16 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 | `$00` | `ULONG` | `handler` | message handler (function) |
 | `$04` | `ULONG` | `callback` | callback of the owner (function) |
 | `$08` | `ULONG` | `value` | pointer to the value it edits |
+| `$0C` | `ULONG` | `text` | pointer to the label text (message $27 sets it and marks the gadget to redraw) |
 | `$10` | `WORD` | `x` | left (virtual coordinates) |
 | `$12` | `WORD` | `y` | top |
+| `$14` | `WORD` | `pointer_image` | mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) |
 | `$16` | `WORD` | `width` | width |
 | `$18` | `WORD` | `height` | height |
 | `$1A` | `UWORD` | `image` | image / text attribute |
 | `$1C` | `UBYTE` | `flags` | $80 to be redrawn, $40 vertical, bits 0..3 state |
+| `$1D` | `UBYTE` | `hotkey` | hotkey of the gadget (HotkeyMatches) |
+| `$1E` | `UBYTE` | `hotkey2` | second hotkey (HotkeyMatches) |
 | `$1F` | `UBYTE` | `colour` | colour (0: $F0 default) |
 
 ## Costanti

@@ -57,13 +57,13 @@
 	xref	_MakeFileName
 	xref	_SetLoadGroup
 	xref	_LoadDataFile
-	xref	_FUN_27032
+	xref	_IconHookNop
 	xref	_SwitchDisplayMode
 	xref	_GameMain
-	xref	_FUN_27722
+	xref	_SliderHookNop
 	xref	_LoadGameMenu
 	xref	_AskAreYouSure
-	xref	_FUN_28748
+	xref	_SetExploreFrameFlag
 	xref	_PrintItemName
 	xref	_PrintPartyRow
 	xref	_ShowPartyList
@@ -126,19 +126,19 @@ _ALV_70180:
 _ALV_70186:
 	jmp	_LoadDataFile
 _ALV_7018c:
-	jmp	_FUN_27032
+	jmp	_IconHookNop
 _ALV_70192:
 	jmp	_SwitchDisplayMode
 _ALV_70198:
 	jmp	_GameMain
 _ALV_7019e:
-	jmp	_FUN_27722
+	jmp	_SliderHookNop
 _ALV_701a4:
 	jmp	_LoadGameMenu
 _ALV_701aa:
 	jmp	_AskAreYouSure
 _ALV_701b0:
-	jmp	_FUN_28748
+	jmp	_SetExploreFrameFlag
 _ALV_701b6:
 	jmp	_PrintItemName
 _ALV_701bc:

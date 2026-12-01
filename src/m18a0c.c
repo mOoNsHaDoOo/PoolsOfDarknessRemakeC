@@ -147,11 +147,11 @@ void TurnUndead(Player *p1)
       cVar9 = '\n';
     }
   }
-  if ((WORD)cVar9 < (WORD)(UWORD)GameVars->unk_00f) {
+  if ((WORD)cVar9 < (WORD)(UWORD)GameVars->turn_undead_penalty) {
     cVar9 = '\0';
   }
   else {
-    cVar9 -= GameVars->unk_00f;
+    cVar9 -= GameVars->turn_undead_penalty;
   }
   cVar6 = -1;
   while ((cVar5 = FindUndead(p1,(UBYTE *)&(*(Player * *)((UBYTE *)frame_ + 4)),(LONG)&(*(BYTE *)((UBYTE *)frame_ + 3))), cVar5 != '\0' &&

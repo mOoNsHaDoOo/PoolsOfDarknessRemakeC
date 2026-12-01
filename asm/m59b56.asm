@@ -12,7 +12,7 @@
 	xdef	_OpenConsole
 	xref	_MoveMem
 	xref	_IsDigitChar
-	xref	_FUN_59a70
+	xref	_InputPollNop
 	xref	_StartInput
 	xref	_HidePointer
 	xref	_FUN_59c0a
@@ -225,7 +225,7 @@ _LAB_59ebc:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _KeyPressed:
-	jsr	_FUN_59a70
+	jsr	_InputPollNop
 	tst.b	_DAT_75742(a4)
 	beq.w	_LAB_59f0a
 	moveq	#1,d0

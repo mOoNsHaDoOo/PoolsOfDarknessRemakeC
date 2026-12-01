@@ -221,7 +221,7 @@ void UpdateClassAbilities(Player *p1)
          ((p1->weapon_mask & ItemTypes[p1->readied[(WORD)cVar4]->type].class_mask) == 0)) &&
         (p1->readied[(WORD)cVar4]->cursed == 0)) && (p1->readied[(WORD)cVar4]->readied != 0)) {
       CurrentPlayer = p1;
-      ToggleReadyItem((Player *)p1->readied[(WORD)cVar4]);
+      ToggleReadyItem(p1->readied[(WORD)cVar4]->name);
     }
   }
   CurrentPlayer = pPVar1;

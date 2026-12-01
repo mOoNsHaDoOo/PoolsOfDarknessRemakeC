@@ -94,7 +94,7 @@
 	xref	_InitSound
 	xref	_CloseAudio
 	xref	_CloseSound
-	xref	_FUN_5726c
+	xref	_MusicHookNop
 	xref	_SoundStopAll
 	xref	_SetSoundEnabled
 	xref	_SoundEnabled
@@ -104,7 +104,7 @@
 	xref	_ErrorBuzz
 	xref	_PlaySampleTimes
 	xref	_InitGadgets
-	xref	_FUN_58776
+	xref	_MainHookNop
 
 	section	__MERGED,data
 _ALV_709d8:
@@ -206,7 +206,7 @@ _ALV_70af2:
 _ALV_70af8:
 	jmp	_CloseSound
 _ALV_70afe:
-	jmp	_FUN_5726c
+	jmp	_MusicHookNop
 _ALV_70b04:
 	jmp	_SoundStopAll
 _ALV_70b0a:
@@ -226,6 +226,6 @@ _ALV_70b2e:
 _ALV_70b34:
 	jmp	_InitGadgets
 _ALV_70b3a:
-	jmp	_FUN_58776
+	jmp	_MainHookNop
 
 	end

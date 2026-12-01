@@ -18,48 +18,45 @@ WORD UpdateGadgetPointer(void)
 {
     LONG frame_[6];   /* original stack frame: local_8=-$8, local_6=-$6 */
   WORD iVar1;
-  WORD iVar2;
   WORD p1;
-  WORD iVar3;
-  Gadget *pGVar4;
+  WORD iVar2;
+  WORD p2;
+  Gadget *pGVar3;
 
   
   InputMousePos((LONG)&(*(UWORD *)((UBYTE *)frame_ + 2)),(LONG)&(*(UWORD *)((UBYTE *)frame_ + 0)));
-  iVar3 = 0;
-  pGVar4 = GadgetTable;
-  while ((iVar3 < DAT_7572c &&
-         (iVar2 = (*(CODE *)pGVar4->handler)
-                            ((WORD)((ULONG)pGVar4 >> 0x10),(WORD)pGVar4,2,(*(UWORD *)((UBYTE *)frame_ + 2)),(*(UWORD *)((UBYTE *)frame_ + 0))), iVar2 == 0
+  iVar2 = 0;
+  pGVar3 = GadgetTable;
+  while ((iVar2 < DAT_7572c &&
+         (iVar1 = (*(CODE *)pGVar3->handler)
+                            ((WORD)((ULONG)pGVar3 >> 0x10),(WORD)pGVar3,2,(*(UWORD *)((UBYTE *)frame_ + 2)),(*(UWORD *)((UBYTE *)frame_ + 0))), iVar1 == 0
          ))) {
-    iVar3++;
-    pGVar4++;
+    iVar2++;
+    pGVar3++;
   }
-  if (iVar3 < DAT_7572c) {
-    (*(UBYTE *)((UBYTE *)&iVar1 + 0)) = pGVar4->unk_014;
-    (*(UBYTE *)((UBYTE *)&iVar1 + 1)) = pGVar4->unk_015;
-    if (iVar1 == 0) {
+  if (iVar2 < DAT_7572c) {
+    if (pGVar3->pointer_image == 0) {
       if (DAT_7385e < 0) {
-        iVar2 = 1;
+        p2 = 1;
       }
       else {
-        iVar2 = DAT_77d98;
+        p2 = DAT_77d98;
       }
     }
     else {
-      (*(UBYTE *)((UBYTE *)&iVar2 + 0)) = pGVar4->unk_014;
-      (*(UBYTE *)((UBYTE *)&iVar2 + 1)) = pGVar4->unk_015;
+      p2 = pGVar3->pointer_image;
     }
   }
   else {
     if (DAT_7385e < 0) {
-      iVar2 = 2;
+      p2 = 2;
     }
     else {
-      iVar2 = DAT_77d98 + 1;
+      p2 = DAT_77d98 + 1;
     }
-    iVar3 = -1;
+    iVar2 = -1;
   }
-  if (iVar2 < 0) {
+  if (p2 < 0) {
     SetPointerImage((UBYTE *)0x0);
   }
   else {
@@ -69,7 +66,7 @@ WORD UpdateGadgetPointer(void)
     else {
       p1 = DAT_7385e;
     }
-    SetPointerFromImage(p1,iVar2);
+    SetPointerFromImage(p1,p2);
   }
-  return iVar3;
+  return iVar2;
 }

@@ -92,7 +92,7 @@
 	xref	_DrawCombatIcon
 	xref	_FreeCombatTileset
 	xref	_FreeMapIconSets
-	xref	_FUN_4890a
+	xref	_InitHookNop
 	xref	_SetDemoAborted
 	xref	_IsDemoAborted
 	xref	_ClearMem
@@ -202,7 +202,7 @@ _ALV_706ae:
 _ALV_706b4:
 	jmp	_FreeMapIconSets
 _ALV_706ba:
-	jmp	_FUN_4890a
+	jmp	_InitHookNop
 _ALV_706c0:
 	jmp	_SetDemoAborted
 _ALV_706c6:

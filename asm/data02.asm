@@ -70,9 +70,9 @@
 	xref	_FillHalfCellRect
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
-	xref	_FUN_2cad0
-	xref	_FUN_2cad4
-	xref	_FUN_2cad6
+	xref	_BackdropHookNop
+	xref	_ViewHookNop1
+	xref	_ViewHookNop2
 	xref	_LastInputAccepted
 	xref	_PrintAt
 	xref	_PrintTextBox
@@ -155,11 +155,11 @@ _ALV_70348:
 _ALV_7034e:
 	jmp	_RestoreScreenArea
 _ALV_70354:
-	jmp	_FUN_2cad0
+	jmp	_BackdropHookNop
 _ALV_7035a:
-	jmp	_FUN_2cad4
+	jmp	_ViewHookNop1
 _ALV_70360:
-	jmp	_FUN_2cad6
+	jmp	_ViewHookNop2
 _ALV_70366:
 	jmp	_LastInputAccepted
 _ALV_7036c:

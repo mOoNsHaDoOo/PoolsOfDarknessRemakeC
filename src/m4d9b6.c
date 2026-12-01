@@ -288,7 +288,7 @@ void DrawExploreFrame(void)
   DrawPlainFrame();
   DrawFrameDivider(0x10);
   DrawResourcePicture(8000,8000,1,0xc);
-  FUN_28748(1);
+  SetExploreFrameFlag(1);
   return;
 }
 

@@ -73,7 +73,7 @@ void InitCombatants(void)
     {
       p1->control = GameVars->party_count + 0x80;
     }
-    p1->turn->unk_018 = 1;
+    p1->turn->initialised = 1;
   }
   return;
 }

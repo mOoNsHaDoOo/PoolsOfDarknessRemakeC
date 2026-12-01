@@ -190,7 +190,7 @@ void DrawSkyGround(void)
       FreePicture((UBYTE *)&DAT_779f0);
       SetPictureGroup(0x32);
       LoadPicture("skygrnd1",(WORD)DAT_779f4,0,7,(UBYTE *)&DAT_779f0);
-      FUN_2cad0();
+      BackdropHookNop();
       DAT_779f6 = 1;
     }
     if (DAT_779f6 != '\0') {

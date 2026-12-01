@@ -78,7 +78,7 @@
 	xref	_EclSkipCommand
 	xref	_ShowDamage
 	xref	_UpdateAfterMove
-	xref	_FUN_21a2a
+	xref	_AddAreaMonsterGroup
 	xref	_MakeRandomScroll
 	xref	_KnockOut
 	xref	_RemoveEffect
@@ -180,7 +180,7 @@ _ALV_700de:
 _ALV_700e4:
 	jmp	_UpdateAfterMove
 _ALV_700ea:
-	jmp	_FUN_21a2a
+	jmp	_AddAreaMonsterGroup
 _ALV_700f0:
 	jmp	_MakeRandomScroll
 _ALV_700f6:

@@ -46,7 +46,7 @@ void LoadWallSet(WORD p1,WORD p2)
   LoadMapIconSet(p1 & 0xff,p2 & 0xff);
   DAT_77433 = 1;
   LoadBackdrop(p1 & 0xff);
-  FUN_2cad0();
+  BackdropHookNop();
   DAT_75f2c = p1 & 0xff;
   DAT_75f2e = p2 & 0xff;
   return;

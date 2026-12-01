@@ -114,15 +114,15 @@ void InitTileLibrary(void)
 
 {
   RegisterLibSignature(0x54494c45,(LONG)InvertTileMaskCb);
-  FUN_5062a(8);
+  SetTileGroup(8);
   return;
 }
 
 /*
- * FUN_4fd9a   [$4fd9a, original module m4fb90]
+ * ShutdownHookNop2   [$4fd9a, original module m4fb90]
  * called from: ShutdownSystem
  */
-void FUN_4fd9a(void)
+void ShutdownHookNop2(void)
 
 {
   return;

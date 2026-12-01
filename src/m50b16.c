@@ -33,7 +33,7 @@ void LoadImagePalette(WORD p1,WORD p2)
   if (puVar1 != (UBYTE *)0x0) {
     if ((local_5 & 0xf) == 8) {
       if ((local_b & 1) == 0) {
-        cVar3 = FUN_53f30();
+        cVar3 = PaletteLockedStub();
         if (cVar3 == '\0') {
           sVar2 = PixelByteShift();
           if (sVar2 == 0) {
@@ -55,7 +55,7 @@ void LoadImagePalette(WORD p1,WORD p2)
       }
       MoveMem(puVar1,auStack_34c,iVar4 * 3);
       MoveMem(puVar1 + iVar4 * 3,auStack_4c,(UWORD)local_6 << 2);
-      FUN_53f10();
+      PaletteHookNop();
     }
     else {
       ShowError((LONG)LAB_50c04 /* "Invalid TPalette call %d %d" */,p1,p2);

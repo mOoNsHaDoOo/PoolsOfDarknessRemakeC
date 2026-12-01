@@ -57,10 +57,10 @@ void InitNewCharacterClass(void)
 }
 
 /*
- * FUN_1efec   [$1efec, original module m1e7ae]
+ * IconEditorCancel   [$1efec, original module m1e7ae]
  * called from: PickRaceClassScreen
  */
-void FUN_1efec(void)
+void IconEditorCancel(void)
 
 {
   EditorCancelled = 1;

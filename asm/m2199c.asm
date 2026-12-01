@@ -6,13 +6,13 @@
 
 	xdef	_LAB_21c42
 	xref	_UpdateAfterMove
-	xref	_FUN_21a2a
+	xref	_AddAreaMonsterGroup
 
 	section	text,code
 
 ; _UpdateAfterMove [$2199c-$21a2a] is implemented in C (src/)
 
-; _FUN_21a2a [$21a2a-$21c42] is implemented in C (src/)
+; _AddAreaMonsterGroup [$21a2a-$21c42] is implemented in C (src/)
 _LAB_21c42:
 	dc.b	'CPIC',0
 	dc.b	$00

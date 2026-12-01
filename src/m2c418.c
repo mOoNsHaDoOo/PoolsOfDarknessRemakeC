@@ -412,10 +412,10 @@ void RestoreScreenArea(WORD p1,WORD p2,WORD p3,WORD p4)
 }
 
 /*
- * FUN_2cad0   [$2cad0, original module m2c418]
+ * BackdropHookNop   [$2cad0, original module m2c418]
  * called from: DrawSkyGround, LoadBackdrop, LoadCombatSprites, LoadCombatTileset, LoadWallSet
  */
-void FUN_2cad0(void)
+void BackdropHookNop(void)
 
 {
   return;
@@ -431,20 +431,20 @@ void FUN_2cad2(void)
 }
 
 /*
- * FUN_2cad4   [$2cad4, original module m2c418]
+ * ViewHookNop1   [$2cad4, original module m2c418]
  * called from: Draw3DView
  */
-void FUN_2cad4(void)
+void ViewHookNop1(void)
 
 {
   return;
 }
 
 /*
- * FUN_2cad6   [$2cad6, original module m2c418]
+ * ViewHookNop2   [$2cad6, original module m2c418]
  * called from: Draw3DView
  */
-void FUN_2cad6(void)
+void ViewHookNop2(void)
 
 {
   return;

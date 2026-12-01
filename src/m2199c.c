@@ -54,10 +54,10 @@ void UpdateAfterMove(void)
 }
 
 /*
- * FUN_21a2a   [$21a2a, original module m2199c]
+ * AddAreaMonsterGroup   [$21a2a, original module m2199c]
  * called from: EclCombat
  */
-void FUN_21a2a(void)
+void AddAreaMonsterGroup(void)
 
 {
     LONG frame_[11];   /* original stack frame: local_1a=-$1a, local_16=-$16, local_12=-$12, local_e=-$e, local_a=-$a, local_5=-$5 */
@@ -157,7 +157,7 @@ void FUN_21a2a(void)
         pEVar2 = pPVar15->effects;
         uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));
         pEVar2->type = (BYTE)((ULONG)uVar1 >> 0x18);
-        pEVar2->unk_001 = (BYTE)((ULONG)uVar1 >> 0x10);
+        pEVar2->pad_01 = (BYTE)((ULONG)uVar1 >> 0x10);
         pEVar2->duration = (WORD)uVar1;
         *(ULONG *)&pEVar2->param = (*(ULONG * *)((UBYTE *)frame_ + 2))[1];
         *(UWORD *)((LONG)&pEVar2->next + 2) = *(UWORD *)((*(ULONG * *)((UBYTE *)frame_ + 2)) + 2);
@@ -169,7 +169,7 @@ void FUN_21a2a(void)
         pEVar3 = pPVar15->effects;
         uVar1 = *(*(ULONG * *)((UBYTE *)frame_ + 2));
         pEVar3->type = (BYTE)((ULONG)uVar1 >> 0x18);
-        pEVar3->unk_001 = (BYTE)((ULONG)uVar1 >> 0x10);
+        pEVar3->pad_01 = (BYTE)((ULONG)uVar1 >> 0x10);
         pEVar3->duration = (WORD)uVar1;
         *(ULONG *)&pEVar3->param = (*(ULONG * *)((UBYTE *)frame_ + 2))[1];
         *(UWORD *)((LONG)&pEVar3->next + 2) = *(UWORD *)((*(ULONG * *)((UBYTE *)frame_ + 2)) + 2);
