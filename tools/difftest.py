@@ -79,6 +79,11 @@ GADGET_MSG_ARGS = {0: 0, 1: 0, 2: 4, 3: 4, 4: 2, 5: 2, 6: 0, 7: 0,
                    0x27: 4, 0x28: 4, 0x29: 4, 0x2a: 2, 0x2b: 2, 0x2c: 4}
 # callees whose pointer parameters are only read (no output emulation)
 INPUT_ONLY = {'FUN_54008'}           # PutScreenBlock: the source block
+# initialised data that is all zeros in the file, only run-time state:
+# random like the BSS (the sound driver: instruments, voices, channels,
+# scores, player state; driver memory, samples of the instruments; the
+# audio.device base stays the fake one of LIBBASE)
+ZERO_DATA = [(0x73fb8, 0x7481a), (0x7486e, 0x7498a)]
 VARIADIC = set()                     # names of variadic callees                         # function name -> bytes of stack parameters
 RUNTIME = 0x5a000
 ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
@@ -469,8 +474,34 @@ def make_memory(seed, orig_data):
             mem[o:o + 2] = struct.pack('>H', rnd.randrange(0, 8))
         else:
             mem[o:o + 2] = struct.pack('>H', rnd.randrange(0, 0x10000) if r > 0.8 else 0)
+    # initialised data that is all zeros in the program and only working
+    # state at run time: filled like the BSS (own generator, so the rest of
+    # the memory image does not change)
+    rz = random.Random(seed * 7 + 3)
+    for lo, hi in ZERO_DATA:
+        o = lo
+        while o < hi:
+            r = rz.random()
+            if r < 0.15 and (o & 3) == 0 and o + 4 <= hi:
+                mem[o:o + 4] = struct.pack('>I', rz.randrange(HEAP[0], HEAP[1] - 0x400) & ~1)
+                o += 2
+            elif r < 0.5:
+                mem[o:o + 2] = struct.pack('>H', rz.randrange(0, 8))
+            else:
+                v = rz.randrange(0, 0x10000) if r > 0.8 else 0
+                while 0x60 <= v & 0xff < 0x80:
+                    # as the high word of a pointer it would point into a
+                    # code image: a write there changes the code B runs
+                    # but only a copy in A
+                    v = rz.randrange(0, 0x10000)
+                mem[o:o + 2] = struct.pack('>H', v)
+            o += 2
     for a, b in LIBBASE.items():
         mem[a:a + 4] = struct.pack('>I', b)
+    if seed % 4 == 3:
+        # one case in four with audio.device closed (the base NULL): the
+        # sound driver opens it then
+        mem[0x74886:0x7488a] = bytes(4)
     for a, n, vals in LIBFIELDS:
         mem[a:a + n] = vals[seed & 1].to_bytes(n, 'big')
     return mem
@@ -732,7 +763,19 @@ def test(addr, ncases=24):
                             x[st:st + 4] = y[st:st + 4] = b'\0\0\0\0'
                             break
                     else:
-                        break
+                        # a pointer to a local of the function stored in
+                        # memory (e.g. the data of an I/O request): the
+                        # frames differ, both are stack addresses (at any
+                        # offset: the structure may be at an odd address)
+                        for st in range(max(0, i - 3), i + 1):
+                            va = int.from_bytes(x[st:st + 4], 'big')
+                            vb = int.from_bytes(y[st:st + 4], 'big')
+                            if st + 4 <= len(x) and all(STACK_TOP - 0x40000 <= v & 0xffffff < STACK_TOP + 0x10000
+                                                        for v in (va, vb)):
+                                x[st:st + 4] = y[st:st + 4] = b'\0\0\0\0'
+                                break
+                        else:
+                            break
                 if x != y:
                     i = next(i for i in range(len(x)) if x[i] != y[i])
                     md = (s0 + i, bytes(x[i:i + 8]).hex(), bytes(y[i:i + 8]).hex())

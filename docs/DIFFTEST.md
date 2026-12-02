@@ -335,3 +335,29 @@ aggiunte, tutte simmetriche (stessi valori nelle due esecuzioni):
   nei dati casuali) fanno scattare l'eccezione in tutte e due le versioni
   (la routine di divisione di SAS/C usa `divu`): il caso finisce con un
   errore di accesso nello stesso punto della sequenza di eventi.
+
+## Driver musicale: stato iniziale, puntatori allo stack in memoria
+
+Regole aggiunte con `src/sound_driver.c` (modulo m5bcb0), simmetriche:
+
+* **Dati iniziali a zero (`ZERO_DATA`).** Lo stato del driver (strumenti,
+  voci, canali, partiture, variabili del lettore: `$73FB8-$7481A`; memoria
+  del driver, richieste, campioni degli strumenti: `$7486E-$7498A`) sta
+  nell'hunk DATA inizializzato, ma nel file è tutto a zero: con la memoria
+  del file il test provava sempre lo stesso stato vuoto (nessuna voce,
+  nessuna partitura). Ora queste zone sono riempite come il BSS, con un
+  generatore a parte (il resto della memoria non cambia). Le parole
+  casuali che, come metà alta di un puntatore, lo farebbero cadere in
+  un'immagine di codice (`$60xxxx-$7Fxxxx`) vengono riestratte: una
+  scrittura attraverso quel puntatore cambierebbe il codice eseguito da B
+  ma solo la copia inerte nella memoria di A.
+* **audio.device chiuso un caso su quattro.** La base finta di
+  audio.device (`LIBBASE`) è scritta dopo; nei casi con seme `% 4 == 3`
+  `SndAudioDevice` vale NULL, così `SndStart` apre il device (altrimenti
+  ritornerebbe sempre subito).
+* **Puntatori allo stack rimasti in memoria.** Una funzione può lasciare in
+  memoria l'indirizzo di una sua variabile locale (`SndStart` mette nella
+  richiesta di `OpenDevice` la mappa dei canali, che sta sullo stack): i
+  frame di Lattice e SAS/C sono diversi, quindi nel confronto della memoria
+  due longword che in A e in B sono entrambe indirizzi dello stack valgono
+  uguali (come `STK` negli argomenti), anche a un indirizzo dispari.

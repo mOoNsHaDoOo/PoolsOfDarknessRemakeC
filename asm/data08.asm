@@ -74,10 +74,10 @@
 	xref	_SndInit
 	xref	_SndShutdown
 	xref	_SndStop
-	xref	_FUN_5c796
-	xref	_FUN_5c84e
-	xref	_FUN_5c894
-	xref	_FUN_5cfd8
+	xref	_MusicPlaySong
+	xref	_MusicStopSong
+	xref	_MusicSelectScore
+	xref	_MusicLoadPerf
 
 	section	__MERGED,data
 _ALV_70b40:
@@ -191,13 +191,13 @@ _ALV_70c7e:
 _ALV_70c84:
 	jmp	_SndStop
 _ALV_70c8a:
-	jmp	_FUN_5c796
+	jmp	_MusicPlaySong
 _ALV_70c90:
-	jmp	_FUN_5c84e
+	jmp	_MusicStopSong
 _ALV_70c96:
-	jmp	_FUN_5c894
+	jmp	_MusicSelectScore
 _ALV_70c9c:
-	jmp	_FUN_5cfd8
+	jmp	_MusicLoadPerf
 	dc.b	$00,$00
 _RaceMaxAge:
 	dc.b	$06,$40,$01,$45,$02,$0d,$02,$0d,$00,$c7,$00,$78

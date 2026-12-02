@@ -195,7 +195,8 @@ struct SndEnvPoint {
 struct SndSample {
     struct SndSample *next;             /* +$00 */
     uint8_t *data;                      /* +$04 waveform (chip memory) */
-    uint32_t length;                    /* +$08 */
+    uint32_t length;                    /* +$08 played once */
+    uint32_t loop_length;               /* +$0C looped after it (follows length in data) */
 };
 
 struct SndInstrument {
@@ -266,7 +267,7 @@ struct SndVoice {
     uint8_t  note;                      /* +$2C */
     uint8_t  target_note;               /* +$2D portamento destination */
     uint8_t  hw_channel;                /* +$2E audio channel 0..3 */
-    uint8_t  unk_2f;                    /* +$2F */
+    uint8_t  link;                      /* +$2F other voice of a stereo sample (itself: none) */
     uint8_t  priority;                  /* +$30 */
     uint8_t  state;                     /* +$31 SVS_* */
     uint8_t  flags;                     /* +$32 SVF_* */
