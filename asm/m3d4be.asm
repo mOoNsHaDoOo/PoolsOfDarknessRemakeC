@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_GetProgramArg
+	xdef	_NoProgramArg
 	xdef	_TextPic
 	xdef	_MsgLoadingPicture
 	xdef	_FmtPicFileName
@@ -18,6 +18,7 @@
 	xref	_HighByte
 	xref	_LowByte
 	xref	_SetProgramArgs
+	xref	_GetProgramArg
 	xref	_FormatTextPutChar
 	xref	_FormatText
 	xref	_StringGreater
@@ -27,8 +28,6 @@
 	xref	_WaitMillis
 	xref	_DrawPicFrame
 	xref	_LoadPicFile
-	xref	_ProgramArgCount
-	xref	_ProgramArgv
 
 	section	text,code
 
@@ -46,39 +45,8 @@
 
 ; _SetProgramArgs [$3d516-$3d524] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GetProgramArg   [$3d524]
-; called from: $705cc, _ExploreMenu, _GameMain, _GodsIntervene, _ModifyCharacter, _PartyMenuKeyHandler
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_GetProgramArg:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	tst.l	_ProgramArgv(a4)
-	beq.w	_LAB_3d560
-	tst.w	d2
-	blt.w	_LAB_3d560
-	cmp.w	_ProgramArgCount(a4),d2
-	bge.w	_LAB_3d560
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	_ProgramArgv(a4),a0
-	tst.l	0(a0,d0.l)
-	beq.w	_LAB_3d560
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	_ProgramArgv(a4),a0
-	move.l	0(a0,d0.l),d0
-_LAB_3d55a:
-	movem.l	(sp)+,d2
-	rts
-_LAB_3d560:
-	lea	_LAB_3d568(pc),a0
-	move.l	a0,d0
-	bra.w	_LAB_3d55a
-_LAB_3d568:
+; _GetProgramArg [$3d524-$3d568] is implemented in C (src/)
+_NoProgramArg:
 	dc.b	$00,$00
 
 ; _FormatTextPutChar [$3d56a-$3d578] is implemented in C (src/)

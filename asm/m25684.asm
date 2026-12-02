@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_256b2
+	xdef	_HighlightedEffectTail
 	xdef	_MsgGoesBerserk2
 	xref	_EffectMagicallyHighlighted
 	xref	_EffectImmuneDragonBreath
@@ -16,7 +16,7 @@
 	section	text,code
 
 ; _EffectMagicallyHighlighted [$25684-$256b2] is implemented in C (src/)
-_LAB_256b2:
+_HighlightedEffectTail:
 	dc.b	$4e,$75
 
 ; _EffectImmuneDragonBreath [$256b4-$256d2] is implemented in C (src/)

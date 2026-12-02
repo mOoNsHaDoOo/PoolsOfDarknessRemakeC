@@ -6,7 +6,6 @@
  * dialog and messages to one gadget.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
- * EndGadgets stays in assembler, see include/wait_gadget_event.h.
  */
 #include <stdarg.h>
 #include "pod.h"
@@ -140,6 +139,19 @@ int16_t UpdateGadgetPointer(void)
         i = -1;
     }
     return i;
+}
+
+/*
+ * EndGadgets   [$58cd6]
+ * Sends GMSG_END to all the gadgets; the dialog is over.  The original
+ * pushes only the first three arguments (GadgetBroadcast then reads its
+ * own return address as the two message words); GMSG_END has no
+ * arguments, so zeros are passed here.
+ */
+void EndGadgets(void)
+{
+    GadgetBroadcast(0, GadgetCount - 1, GMSG_END, 0, 0);
+    GadgetsActive = 0;
 }
 
 /*

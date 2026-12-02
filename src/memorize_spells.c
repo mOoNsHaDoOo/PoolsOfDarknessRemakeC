@@ -7,6 +7,13 @@
  *
  * Hand-written from the original machine code; each function is checked
  * against the original by tools/difftest.py.
+ *
+ * StartupCode ($10000) stays in assembler (asm/m10000.asm): it is the
+ * entry point of the program, the first instruction of the code hunk
+ * (the assembler modules are linked before the C objects), and it jumps
+ * to the start-up code with the registers and the stack AmigaDOS gave
+ * the program (D0/A0: the command line), which a C function cannot pass
+ * on untouched.
  */
 #include "pod.h"
 #include "pod_vars.h"

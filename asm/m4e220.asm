@@ -4,11 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_ShutdownSystem
 	xdef	_PrintFmtCommands
 	xdef	_FmtNested2
 	xdef	_FmtError
 	xref	_InitSystem
+	xref	_ShutdownSystem
 	xref	_InputPending
 	xref	_FlushInput
 	xref	_WaitForInput
@@ -30,35 +30,12 @@
 	xref	_PrintFormatted
 	xref	_PrintAtColour
 	xref	_ShowError
-	xref	_CloseMusic
-	xref	_ShutdownHookNop2
-	xref	_FreeBlockMemory
-	xref	_ShutdownHookNop3
-	xref	_SuspendDisplay
-	xref	_CloseTimer
-	xref	_ALV_70b7c
-	xref	_ALV_70bb2
 
 	section	text,code
 
 ; _InitSystem [$4e220-$4e276] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ShutdownSystem   [$4e276]
-; called from: $70860, _GameMain, _LoadFromDisk, _QuitGame, _ShowError
-; stack parameters: none
-;----------------------------------------------------------------------
-_ShutdownSystem:
-	jsr	_ShutdownHookNop2
-	jsr	_ShutdownHookNop3
-	jsr	_FreeBlockMemory
-	jsr	_ALV_70bb2(a4)                     ; far call -> _FUN_5a2de
-	jsr	_ShutdownHookNop1
-	jsr	_CloseTimer
-	jsr	_ALV_70b7c(a4)                     ; far call -> _CloseInput
-	jsr	_CloseMusic
-	jsr	_SuspendDisplay
-	rts
+; _ShutdownSystem [$4e276-$4e29c] is implemented in C (src/)
 
 ; _InputPending [$4e29c-$4e2be] is implemented in C (src/)
 

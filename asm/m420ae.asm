@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_MsgIsParalyzed
-	xdef	_LAB_420f2
 	xref	_JavelinOfLightning
 	xref	_WandOfParalyzation
 

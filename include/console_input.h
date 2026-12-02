@@ -40,10 +40,6 @@ struct PointerSprite {
 
 void StartInput(void);
 
-/* CloseInput [$59B62] (in assembler): removes the input handler, closes
- * input.device (DeleteStdIO of the original runtime, which the SAS/C
- * amiga.lib replaces with a different one: the differential test sees the
- * freed request written differently), frees the pointer sprites. */
 void CloseInput(void);
 void HidePointer(void);
 void HidePointerAlias(void);

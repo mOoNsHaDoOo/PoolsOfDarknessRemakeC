@@ -6,8 +6,6 @@
  * eight directions).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
- * CloseInput stays in assembler (asm/m59b56.asm), see
- * include/console_input.h.
  */
 #include "pod.h"
 
@@ -42,6 +40,9 @@ extern uint16_t DefaultPointer[32];             /* $73F64 the arrow pointer (16 
 /* input.device */
 extern struct PodIOStdReq *InputRequest;    /* $75764 */
 extern uint8_t InputOpen;                 /* $73F62 */
+extern struct PodInterrupt InputInterrupt;  /* $7574E the input handler */
+#define IND_REMHANDLER         10
+#define POINTER_SPRITE_SIZE  0x4c       /* bytes of a pointer sprite (chip memory) */
 
 /* console.device */
 extern struct PodIOStdReq *ConsoleRequest1;   /* $7574A reads the keys of window 1 */
@@ -92,6 +93,24 @@ void StartInput(void)
 {
     if (!InputOpen)
         OpenInput();
+}
+
+/*
+ * CloseInput   [$59b62]
+ * Removes the input handler, closes input.device and frees the two
+ * pointer sprites.
+ */
+void CloseInput(void)
+{
+    InputRequest->command = IND_REMHANDLER;
+    InputRequest->data = &InputInterrupt;
+    DoIO((int32_t)InputRequest);
+    CloseDevice((int32_t)InputRequest);
+    DeletePort(InputRequest->reply_port);
+    DeleteStdIO(InputRequest);
+    FreeMem((int32_t)BlankPointerData, POINTER_SPRITE_SIZE);
+    FreeMem((int32_t)PointerImage, POINTER_SPRITE_SIZE);
+    InputOpen = 0;
 }
 
 /*

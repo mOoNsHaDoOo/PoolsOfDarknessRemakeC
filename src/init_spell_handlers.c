@@ -5,14 +5,12 @@
  * character can use; the menu listing spells to cast, memorize, scribe
  * or learn.
  * Hand-written from the original machine code; checked by tools/difftest.py.
- * InitSpellHandlers ($44D32) stays in assembler (asm/m44b98.asm): it
- * stores the address of an unnamed piece of code ($420F2) that the
- * differential test cannot match.
  */
 #include "pod.h"
 #include "pod_vars.h"
 #include "pod_keys.h"
 #include "pod_game.h"
+#include "inventory_vars.h"
 
 /* handlers of the monsters' special attacks, by effect type ($77700) */
 extern void (*EffectHandlers[])();
@@ -25,6 +23,7 @@ extern void (*EffectHandlers[])();
 #define EF_GAZE              0x7c
 
 extern void SpellSleep(void);            /* $40AFE, assembler */
+extern void (*ChooseSpellTargetsHook)(int16_t spell, int16_t unused, uint8_t *ok); /* $75CF8 */
 
 /* menus of spells (built by AddSpellMenuEntry) */
 extern struct TextLine *SpellMenuList;   /* $77B7C lines of the spell menu */
@@ -111,6 +110,103 @@ void InitSpellHandlersPart1(void)
     EffectHandlers[EF_BREATH_POISON] = BreathPoison;
     EffectHandlers[EF_BREATH_ACID] = BreathWeapon;
     EffectHandlers[EF_GAZE] = GazeAttack;
+}
+
+/*
+ * InitSpellHandlers   [$44d32]
+ * The hook choosing the targets of a spell, the flags of spell casting,
+ * the handlers of spells 45 and up and of the magic items (potions,
+ * wands, scrolls), then those of spells 1..44.
+ */
+void InitSpellHandlers(void)
+{
+    ChooseSpellTargetsHook = ChooseSpellTargets;
+    EffectAddSuppressed = 0;
+    SpellFromItem = 0;
+    ItemScreenDirty = 1;
+    SpellHandlers[45] = SpellBlink;
+    SpellHandlers[46] = SpellDispelMagic;
+    SpellHandlers[47] = SpellFireball;
+    SpellHandlers[48] = SpellHaste;
+    SpellHandlers[49] = SpellHold;
+    SpellHandlers[50] = SpellInvisibility;
+    SpellHandlers[51] = SpellLightningBolt;
+    SpellHandlers[52] = SpellProtection;
+    SpellHandlers[53] = SpellProtection;
+    SpellHandlers[54] = SpellProtection;
+    SpellHandlers[55] = SpellSlow;
+    SpellHandlers[56] = SpellHarm;
+    SpellHandlers[127] = PotionOfSpeed;
+    SpellHandlers[58] = SpellCureSeriousWounds;
+    SpellHandlers[128] = PotionOfFrost;
+    SpellHandlers[129] = JavelinOfLightning;
+    SpellHandlers[130] = WandOfParalyzation;
+    SpellHandlers[131] = PotionOfHealing;
+    SpellHandlers[132] = ElixirOfYouth;
+    SpellHandlers[133] = SpellFireball;
+    SpellHandlers[134] = WandOfMagicMissiles;
+    SpellHandlers[66] = SpellCauseSeriousWounds;
+    SpellHandlers[67] = SpellNeutralizePoison;
+    SpellHandlers[68] = SpellPoison;
+    SpellHandlers[69] = SpellProtection;
+    SpellHandlers[70] = SpellSticksToSnakes;
+    SpellHandlers[71] = SpellCureCriticalWounds;
+    SpellHandlers[72] = SpellCauseCriticalWounds;
+    SpellHandlers[73] = SpellDispelEvil;
+    SpellHandlers[74] = SpellFlameStrike;
+    SpellHandlers[75] = SpellRaiseDead;
+    SpellHandlers[76] = SpellSlayLiving;
+    SpellHandlers[77] = SpellDetection;
+    SpellHandlers[78] = SpellEntangle;
+    SpellHandlers[79] = SpellFaerieFire;
+    SpellHandlers[80] = SpellInvisibilityToAnimals;
+    SpellHandlers[81] = SpellCharmMonsters;
+    SpellHandlers[82] = SpellConfusion;
+    SpellHandlers[83] = SpellTeleport;
+    SpellHandlers[84] = SpellFear;
+    SpellHandlers[85] = SpellFireShield;
+    SpellHandlers[86] = SpellFumble;
+    SpellHandlers[87] = SpellIceStorm;
+    SpellHandlers[88] = SpellMinorGlobe;
+    SpellHandlers[89] = RemoveCurse;
+    SpellHandlers[90] = SpellBarkskin;
+    SpellHandlers[91] = SpellCreateCloud;
+    SpellHandlers[92] = SpellConeOfCold;
+    SpellHandlers[93] = SpellFeeblemind;
+    SpellHandlers[94] = SpellHold;
+    SpellHandlers[135] = ScrollOfProtection;
+    SpellHandlers[96] = SpellCharmPersonOrMammal;
+    SpellHandlers[136] = PotionOfInvisibility;
+    SpellHandlers[98] = SpellCureLightWoundsAlt;
+    SpellHandlers[137] = PotionOfExtraHealing;
+    SpellHandlers[100] = SpellBestowCurseAlt;
+    SpellHandlers[101] = SpellCreateCloud;
+    SpellHandlers[102] = SpellRestoration;
+    SpellHandlers[103] = SpellEnergyDrain;
+    SpellHandlers[104] = SpellDestruction;
+    SpellHandlers[105] = SpellResurrection;
+    SpellHandlers[106] = SpellCureDisease;
+    SpellHandlers[107] = SpellNeutralizePoison;
+    SpellHandlers[108] = SpellHoldAnimal;
+    SpellHandlers[109] = SpellProtectionFromFire;
+    SpellHandlers[110] = SpellDeathSpell;
+    SpellHandlers[111] = SpellDisintegrate;
+    SpellHandlers[112] = SpellGlobeOfInvulnerability;
+    SpellHandlers[113] = SpellStoneToFlesh;
+    SpellHandlers[114] = SpellFleshToStone;
+    SpellHandlers[115] = SpellFireball;
+    SpellHandlers[116] = SpellMassInvisibility;
+    SpellHandlers[117] = SpellPowerWordStun;
+    SpellHandlers[118] = SpellFireTouch;
+    SpellHandlers[119] = SpellIronSkin;
+    SpellHandlers[120] = SpellMassCharm;
+    SpellHandlers[121] = SpellIrresistibleDance;
+    SpellHandlers[122] = SpellProtection;
+    SpellHandlers[123] = SpellPowerWordBlind;
+    SpellHandlers[124] = SpellMeteorSwarm;
+    SpellHandlers[125] = SpellPowerWordKill;
+    SpellHandlers[126] = SpellSummon;
+    InitSpellHandlersPart1();
 }
 
 /*

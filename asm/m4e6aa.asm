@@ -12,7 +12,6 @@
 	xdef	_FmtStringSpace2
 	xdef	_FmtNumberPrompt
 	xdef	_FmtMessage
-	xdef	_NoteDuration
 	xdef	_MsgNoMemoryMLoad
 	xref	_InputString
 	xref	_InputNumber
@@ -37,6 +36,7 @@
 	xref	_UpdateMusic
 	xref	_CallMusicHook
 	xref	_SongTimeToTicks
+	xref	_NoteDuration
 	xref	_ReadMusicFile
 
 	section	text,code
@@ -103,51 +103,7 @@ _FmtMessage:
 
 ; _SongTimeToTicks [$4f07e-$4f0a6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _NoteDuration (unreferenced)   [$4f0a6]
-; called from: _MusicTick
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_NoteDuration:
-	movem.l	d2-d4,-(sp)
-	move.w	16(sp),d3
-	move.w	#$6900,d2
-	move.w	d3,d0
-	andi.w	#7,d0
-	lsr.w	d0,d2
-	btst	#3,d3
-	beq.w	_LAB_4f0d2
-	lsr.w	#1,d2
-	move.w	d2,d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	move.w	d0,d2
-_LAB_4f0d2:
-	move.w	d3,d0
-	andi.w	#$30,d0
-	beq.w	_LAB_4f0f8
-	move.w	d3,d0
-	andi.w	#$30,d0
-	move.w	d0,d4
-	asr.w	#3,d4
-	move.w	d4,d0
-	addq.w	#1,d0
-	swap	d2
-	clr.w	d2
-	swap	d2
-	divu.w	d0,d2
-	swap	d2
-	clr.w	d2
-	swap	d2
-	mulu.w	d4,d2
-_LAB_4f0f8:
-	move.w	d2,d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _NoteDuration [$4f0a6-$4f100] is implemented in C (src/)
 
 ; _ReadMusicFile [$4f100-$4f19e] is implemented in C (src/)
 _MsgNoMemoryMLoad:

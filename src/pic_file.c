@@ -5,9 +5,6 @@
  * delays) and the loading of a picture file (PIC, ...) for the events.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
- * GetProgramArg stays in assembler: when the argument is missing it returns
- * the address of an empty text in its own code, which cannot be the same
- * in a rebuilt program.
  */
 #include <stdarg.h>
 #include "pod.h"
@@ -20,6 +17,7 @@ extern char  *FormatTextPtr;            /* $74F94 where FormatText writes */
 extern char   TextScratchBuffer[];      /* $74F9E output of FormatText */
 extern uint16_t  ProgramArgCount;       /* $74F98 */
 extern char **ProgramArgv;              /* $74F9A */
+extern __far char NoProgramArg[];       /* $3D568 empty text, after GetProgramArg */
 extern uint8_t *PicFilePicture;         /* $77436 picture loaded from the file */
 extern char   LoadedPicFileName[];      /* $75B16 */
 extern uint8_t  LoadedPicId;            /* $75B40 */
@@ -98,7 +96,18 @@ void SetProgramArgs(int16_t count, int32_t argv)
     ProgramArgv = (char **)argv;
 }
 
-/* GetProgramArg [$3d524] is in assembler (see above). */
+/*
+ * GetProgramArg   [$3d524]
+ * The n-th argument of the program, or an empty text (the two zero bytes
+ * after the function) when there is no such argument.
+ */
+int32_t GetProgramArg(int16_t n)
+{
+    if (ProgramArgv != NULL && n >= 0 && n < (int16_t)ProgramArgCount &&
+        ProgramArgv[n] != NULL)
+        return (int32_t)ProgramArgv[n];
+    return (int32_t)NoProgramArg;
+}
 
 /*
  * FormatTextPutChar   [$3d56a]

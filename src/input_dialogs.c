@@ -28,6 +28,16 @@
 #define KEY_DELETE        0x106
 #define DEFAULT_MARK      1         /* byte after the NUL of a preset answer */
 
+/* note codes of the songs (NoteDuration) */
+#define WHOLE_NOTE        0x6900
+#define NOTE_DOTTED       0x08
+#define NOTE_TUPLET       0x30
+
+/* SAS/C built-in: the value a register holds at this point */
+extern long __builtin_getreg(int);
+#define getreg __builtin_getreg
+#define REG_D0 0
+
 #define INK(colours)      ((colours) & 0x0f)
 #define PAPER(colours)    (((colours) >> 4) & 0x0f)
 #define NARROW_FONT       0x0200    /* colours bit: characters 2 units wide */
@@ -551,6 +561,31 @@ int16_t SongTimeToTicks(int16_t tempo)
     int16_t base = GetAudioTimeBase() * 2;
 
     return (int16_t)((int32_t)((uint32_t)(uint16_t)tempo * 105) / base);
+}
+
+/*
+ * NoteDuration   [$4f0a6]
+ * The length of a note from its code: a whole note ($6900) halved by the
+ * value of bits 0-2; bit 3 adds half of it (dotted note); bits 4-5 give
+ * k = 2, 4 or 6 and the length becomes k/(k+1) of itself (tuplets).
+ * The original computes a word in D0: the high word of the result is
+ * what the caller had there, or 0 after a dotted note (sic: getreg).
+ */
+int32_t NoteDuration(int16_t code)
+{
+    uint32_t high = (uint32_t)getreg(REG_D0) & 0xffff0000UL;
+    uint16_t length = (uint16_t)(WHOLE_NOTE >> (code & 7));
+    uint16_t k;
+
+    if (code & NOTE_DOTTED) {
+        length = (uint16_t)((length >> 1) * 3);
+        high = 0;
+    }
+    if (code & NOTE_TUPLET) {
+        k = (uint16_t)((code & NOTE_TUPLET) >> 3);
+        length = (uint16_t)(length / (k + 1) * k);
+    }
+    return (int32_t)(high | length);
 }
 
 /*

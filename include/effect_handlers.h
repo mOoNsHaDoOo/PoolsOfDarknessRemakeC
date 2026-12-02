@@ -14,7 +14,7 @@ void EffectNeedsPlus2Weapon(void);
 void EffectAutoSaveDamageBit4(void);
 void EmptyEffectHandler5(void);
 void EffectToggleItemEffect(struct Player *pl, struct Item *item, int16_t removing);
-void InstallEffectHandlers(void);       /* assembler (see effect_handlers.c) */
+void InstallEffectHandlers(void);
 void StripChar(uint8_t *str, int16_t ch);
 void MakeFileName(uint8_t *name);
 void SetLoadGroup(int16_t group);

@@ -4,10 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70714
-	xdef	_ALV_7072c
-	xdef	_ALV_70768
-	xdef	_ALV_707ec
 	xref	_RedrawCombatCell
 	xref	_RebuildOccupancy
 	xref	_CombatMapCell

@@ -1,6 +1,6 @@
 /* pic_file.h - module m3d4be ($3D4BE-$3DA24): small helpers, comparisons
  * of texts, delays, loading a picture file.
- * Hand-written interface of src/pic_file.c (GetProgramArg: assembler). */
+ * Hand-written interface of src/pic_file.c. */
 #ifndef POD_PIC_FILE_H
 #define POD_PIC_FILE_H
 
@@ -18,7 +18,7 @@ int8_t PollKey(void);
 int8_t HighByte(int16_t value);
 int8_t LowByte(int16_t value);
 void SetProgramArgs(int16_t count, int32_t argv);
-int32_t GetProgramArg(int16_t n);             /* assembler */
+int32_t GetProgramArg(int16_t n);
 void FormatTextPutChar(int16_t c);
 int32_t FormatText(int32_t format, ...);  /* assembler (see the .c file) */
 int8_t StringGreater(uint8_t *a, uint8_t *b);

@@ -69,6 +69,7 @@
 0x14a1a CombatBlockFloorAndWest
 0x14ad6 CombatBlockNorthMiddle
 0x14b62 CombatBlockNorthWest
+0x14d4e CombatBlockNorthEast
 0x14f30 BuildCombatMap
 0x1502c WildernessTerrainFlags
 0x15058 PlaceWildStripCrossing
@@ -380,6 +381,7 @@
 0x269de EffectAutoSaveDamageBit4
 0x269f0 EmptyEffectHandler5
 0x269f2 EffectToggleItemEffect
+0x26a40 InstallEffectHandlers
 0x26e02 StripChar
 0x26e2a MakeFileName
 0x26e66 SetLoadGroup
@@ -624,6 +626,7 @@
 0x33b64 ChooseSpell
 0x33cd2 CanLayOnHands
 0x33d30 CanCureDisease
+0x33d78 LayOnHands
 0x33e7a PaladinCureDisease
 0x33fc6 PickCharacterMenu
 0x34060 ResetDoubleClickTimer
@@ -788,6 +791,7 @@
 0x3d4f8 HighByte
 0x3d508 LowByte
 0x3d516 SetProgramArgs
+0x3d524 GetProgramArg
 0x3d56a FormatTextPutChar
 0x3d578 FormatText
 0x3d5a4 StringGreater
@@ -859,6 +863,7 @@
 0x40e84 SpellKnock
 0x40eae SpellMirrorImage
 0x40f08 SpellRayOfEnfeeblement
+0x40f32 SpellCreateCloud
 0x411ce SpellStrength
 0x412e0 CureDiseaseEffects
 0x4134a SpellHeal
@@ -885,6 +890,7 @@
 0x4202a PotionOfFrost
 0x420ae JavelinOfLightning
 0x420c6 WandOfParalyzation
+0x420f8 PotionOfHealing
 0x42134 ElixirOfYouth
 0x421bc WandOfMagicMissiles
 0x421ee SpellCauseSeriousWounds
@@ -915,6 +921,7 @@
 0x42e10 SpellCharmPersonOrMammal
 0x42ee8 PotionOfInvisibility
 0x42f08 SpellCureLightWoundsAlt
+0x42f42 PotionOfExtraHealing
 0x42f7e SpellBestowCurseAlt
 0x42f9e SpellRestoration
 0x43156 SpellEnergyDrain
@@ -946,6 +953,7 @@
 0x449c8 BreathLightning
 0x44ad6 GazeAttack
 0x44b98 InitSpellHandlersPart1
+0x44d32 InitSpellHandlers
 0x44fde CanUseSpellClass
 0x450f2 SpellListMenu
 0x452ee AddSpellMenuEntry
@@ -1070,6 +1078,7 @@
 0x4e120 ShowGenFrame
 0x4e1bc LoadFrame
 0x4e220 InitSystem
+0x4e276 ShutdownSystem
 0x4e29c InputPending
 0x4e2be FlushInput
 0x4e2f2 WaitForInput
@@ -1115,6 +1124,7 @@
 0x4f05e UpdateMusic
 0x4f06a CallMusicHook
 0x4f07e SongTimeToTicks
+0x4f0a6 NoteDuration
 0x4f100 ReadMusicFile
 0x4f1bc LoadSongLibrary
 0x4f206 AllocMusicBuffer
@@ -1422,6 +1432,7 @@
 0x58a1a RunGadgets
 0x58a8a WaitGadgetEvent
 0x58c28 UpdateGadgetPointer
+0x58cd6 EndGadgets
 0x58cf0 GadgetMessage
 0x58d6a GadgetBroadcast
 0x58dbc GadgetQueryHandler
@@ -1436,6 +1447,7 @@
 0x59a70 InputPollNop
 0x59a72 OpenInput
 0x59b56 StartInput
+0x59b62 CloseInput
 0x59bca HidePointer
 0x59c0a HidePointerAlias
 0x59c0e ShowPointer

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_24270
+	xdef	_CharmedEffectTail
 	xdef	_FmtIsSilenced
 	xref	_DispellingEvilEffect
 	xref	_ImmuneElectricityEffect
@@ -37,7 +37,7 @@
 ; _ResistColdEffect [$241ae-$241d0] is implemented in C (src/)
 
 ; _CharmedEffect [$241d0-$24270] is implemented in C (src/)
-_LAB_24270:
+_CharmedEffectTail:
 	dc.b	$4e,$75
 
 ; _BarkskinEffect [$24272-$2428a] is implemented in C (src/)
