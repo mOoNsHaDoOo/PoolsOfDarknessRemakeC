@@ -33,12 +33,6 @@ struct SndMsgPort {
     uint8_t  msg_list[14];              /* +$14 */
 };
 
-/* SndSampleSlots[8] ($7475C): the samples loaded (count in 6-byte units) */
-struct SndSampleSlot {
-    uint8_t *data;
-    int32_t  count;
-};
-
 /* the memory of the driver (SndMemBlock, $440 bytes) */
 struct SndMemory {
     uint8_t  unk_000[0x330];

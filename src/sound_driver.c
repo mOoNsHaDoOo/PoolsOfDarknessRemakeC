@@ -39,13 +39,13 @@ extern struct SndPatch SndInstruments[64];      /* $73FB8 */
 extern struct SndVoice SndVoices[4];            /* $74538 */
 extern struct SndChannel SndChannels[16];       /* $74608 */
 extern struct SndChannel SndSfxChannel;         /* $74748 notes and samples of the game */
-extern struct SndScore SndSampleSlots[8];       /* $7475C the scores */
+extern struct SndScore SndScores[8];       /* $7475C the scores */
 extern uint16_t MusicScoreCount;                /* $7479C scores loaded (for the game) */
 extern uint8_t MusicTargetVolume;               /* $7479E */
 extern uint8_t MusicSyncValue;                  /* $7479F value of the last sync event */
 extern uint8_t MusicFading;                     /* $747A0 public copy of some SndFlags */
 extern uint8_t MusicVolumeChanged;              /* $747A1 */
-extern uint32_t SndVarsBase;                    /* $747A2 next handle of a sample played */
+extern uint32_t SndNextSampleHandle;                    /* $747A2 next handle of a sample played */
 extern uint32_t SndSongTime;                    /* $747AA (ticks << 8) since the start */
 extern uint32_t SndTempoStep;                   /* $747AE (ticks << 8) per vertical blank */
 extern int32_t SndTickTime;                     /* $747B2 (milliseconds << 8) per vertical blank */
@@ -54,7 +54,7 @@ extern uint32_t SndTempoRampElapsed;            /* $747BA */
 extern void *MusicSyncTask;                     /* $747BE task signalled by sync events */
 extern int32_t MusicSyncSignal;                 /* $747C2 */
 extern uint32_t SndEventTime;                   /* $747C6 tick of the last event played */
-extern struct SndScore *SndNextSampleSlot;      /* $747CA the score played */
+extern struct SndScore *SndCurrentScore;      /* $747CA the score played */
 extern struct SndEvent *SndNextEvent;           /* $747CE */
 extern struct SndEvent *SndRepeatEvents[4];     /* $747D2 */
 extern struct SndPendingOff SndPendingOffs[4];  /* $747E2 */
@@ -336,7 +336,7 @@ void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel, register
         request->cycles = 1;
         request->volume = 0;
         request->period = period;
-        request->unit = 1L << voice->hw_channel;
+        request->unit = CHANNEL_BIT(voice->hw_channel);
         request->data = sample->data;
         request->data_length = sample->length;
         SndBeginIO(request);
@@ -355,7 +355,7 @@ void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel, register
         request->flags = IOF_QUICK;
         request->error = 0;
         request->cycles = 0;
-        request->unit = 1L << voice->hw_channel;
+        request->unit = CHANNEL_BIT(voice->hw_channel);
         request->data_length = sample->loop_length;
         request->data = sample->data + sample->length;
         if (sample->length == 0) {
@@ -673,7 +673,7 @@ void __saveds SndTick(void)
                 }
             } else if (command == EV_END) {
                 if (SndFlags & SNDF_LOOP) {
-                    event = SndNextSampleSlot->events;
+                    event = SndCurrentScore->events;
                     SndSongTime = 0;
                     SndEventTime = 0;
                 } else {
@@ -770,7 +770,7 @@ void __saveds __asm SndAdvanceSong(register __d0 uint16_t marks)
     while (marks-- != 0) {
         for (;;) {
             if (event->command == EV_END) {
-                event = SndNextSampleSlot->events;
+                event = SndCurrentScore->events;
                 start = event;
                 break;
             }
@@ -826,7 +826,7 @@ int32_t __asm SndPlaySong(register __d0 int16_t song)
     MusicFading &= ~SNDF_PLAYING;
     SndFlags &= ~SNDF_LOOP;
     SndReleaseAllVoices();
-    SndNextEvent = SndNextSampleSlot->events;
+    SndNextEvent = SndCurrentScore->events;
     SndAdvanceSong(song);
     SndPendingOffs[0].note = -1;
     SndPendingOffs[1].note = -1;
@@ -894,7 +894,7 @@ int8_t MusicSelectScore(int32_t score)
         return 0;
     SndFlags &= ~SNDF_PLAYING;
     MusicFading &= ~SNDF_PLAYING;
-    SndNextSampleSlot = WORD_INDEX(SndSampleSlots, score);
+    SndCurrentScore = WORD_INDEX(SndScores, score);
     SndReleaseAllVoices();
     return 1;
 }
@@ -978,7 +978,7 @@ int32_t __saveds __asm SndCheckSample(register __a0 struct SndVoice *voice)
     request->command = CMD_READ;
     request->flags = 0;
     request->error = 0;
-    request->unit = 1L << voice->hw_channel;
+    request->unit = CHANNEL_BIT(voice->hw_channel);
     SndBeginIO(request);
     if (request->error == 0 && request->data != NULL) {
         playing = 1;
@@ -1011,7 +1011,7 @@ static void fill_sample_request(struct PodIOAudio *request, struct SndSampleCmd 
     request->cycles = 1;
     request->volume = cmd->volume;
     request->period = cmd->period;
-    request->unit = 1L << voice->hw_channel;
+    request->unit = CHANNEL_BIT(voice->hw_channel);
     request->data = (uint8_t *)cmd->data;
     request->data_length = cmd->length;
 }
@@ -1123,9 +1123,9 @@ static void command_play_sample(struct SndSampleCmd *cmd)
     voice->link = voice->hw_channel;
     if (request2 != NULL)
         voice->link = voice2->hw_channel;
-    voice->owner = (SndVarsBase | voice->hw_channel) | 0x80000000;
+    voice->owner = (SndNextSampleHandle | voice->hw_channel) | 0x80000000;
     SndCommandArg = voice->owner;
-    SndVarsBase = (SndVarsBase + 4) & ~3;
+    SndNextSampleHandle = (SndNextSampleHandle + 4) & ~3;
 }
 
 /*
@@ -1269,8 +1269,8 @@ static void free_scores(void *SysBase)
     uint16_t n;
     uint32_t size;
 
-    score = SndSampleSlots;
-    SndNextSampleSlot = score;
+    score = SndScores;
+    SndCurrentScore = score;
     n = SndScoresLoaded;
     while (n-- != 0) {
         if (score->count != 0) {
@@ -1378,7 +1378,7 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     if (result != 2)
         goto failed;
     n = buf.count;
-    score = SndSampleSlots;
+    score = SndScores;
     while (n-- != 0) {
         if (Read(fh, (LONG)&buf, 4) != 4)
             goto failed;

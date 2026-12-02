@@ -15,12 +15,6 @@
 
 #include "pod_shared.h"
 
-/* the start of a library or device base (struct Library) */
-struct SndLibrary {
-    uint8_t  node[0x14];
-    uint16_t version;                   /* +$14 lib_Version */
-};
-
 /* voices */
 uint16_t __asm SndVoiceVolume(register __a0 struct SndVoice *voice);
 struct SndVoice *__asm SndAllocVoice(register __d0 uint16_t want, register __d1 uint16_t priority,

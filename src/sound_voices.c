@@ -49,7 +49,7 @@ extern uint16_t MusicFilterOn;                  /* $74800 filter wanted by the m
 extern uint8_t SndVoicesInUse;                  /* $7480F */
 extern struct PodIOAudio *SndStopRequest;       /* $74876 ADCMD_FINISH on a channel */
 extern struct PodIOAudio *SndPerVolRequest;     /* $7487A ADCMD_PERVOL */
-extern struct SndLibrary *SndAudioDevice;       /* $74886 audio.device */
+extern struct SndDeviceBase *SndAudioDevice;       /* $74886 audio.device */
 
 /* the round robin of SndPickVoice: for each side, bit 1 of the audio
  * channel last given (two bytes in the code hunk) */
@@ -327,7 +327,7 @@ static void send_period_volume(struct SndVoice *voice, uint16_t volume)
 
     request->flags = IOF_QUICK;
     request->error = 0;
-    request->unit = 1L << voice->hw_channel;
+    request->unit = CHANNEL_BIT(voice->hw_channel);
     if (voice->period != 0) {
         request->period = voice->period;
         request->volume = volume;
@@ -403,14 +403,17 @@ void __saveds __asm SndUpdateVoices(register __d0 int32_t ticks)
 void __saveds __asm SndStopChannel(register __d0 uint16_t hw_channel)
 {
     struct PodIOAudio *request = SndStopRequest;
+    int16_t index;
 
-    request->unit = 1L << hw_channel;
+    request->unit = CHANNEL_BIT(hw_channel);
     request->flags = IOF_QUICK;
     SndBeginIO(request);
     if (SndAudioDevice->version < 37) {
-        /* one long write in the original */
-        CUSTOM->aud[hw_channel].per = 1;
-        CUSTOM->aud[hw_channel].vol = 0;
+        /* one long write in the original; the register offset
+         * (16 * channel) is added as a signed word (sic) */
+        index = (int16_t)(hw_channel << 4) >> 4;
+        CUSTOM->aud[index].per = 1;
+        CUSTOM->aud[index].vol = 0;
     }
 }
 

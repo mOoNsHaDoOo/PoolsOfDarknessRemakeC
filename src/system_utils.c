@@ -66,7 +66,7 @@ void ShutdownSystem(void)
     ShutdownHookNop2();
     ShutdownHookNop3();
     FreeBlockMemory();
-    FUN_5a2de();
+    CloseConsole();
     ShutdownHookNop1();
     CloseTimer();
     CloseInput();

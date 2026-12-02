@@ -53,11 +53,7 @@ struct SndEvent {
     } u;
 };
 
-/* a score: 8 at $7475C */
-struct SndScore {
-    struct SndEvent *events;
-    uint32_t count;
-};
+/* a score (struct SndScore): see pod_shared.h */
 
 /* a note to stop later, one per voice (4 at $747E2, 6 bytes each) */
 struct SndPendingOff {
@@ -89,12 +85,6 @@ struct SndSampleCmd {
     uint16_t volume;
     uint16_t period;
     uint16_t flags;             /* bit 0: right, bit 1: stereo pair, bit 3: priority */
-};
-
-/* the head of the audio.device base */
-struct SndDeviceBase {
-    uint8_t lib_node[20];
-    uint16_t version;           /* $14 */
 };
 
 /* the record of a patch in a performance file (20 bytes) */

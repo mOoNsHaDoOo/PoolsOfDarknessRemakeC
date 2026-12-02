@@ -229,7 +229,7 @@ class Runner:
             return
         cpu, mem = self.cpu, self.mem
         prev = getattr(self, 'prev_pc', 0)
-        if not 0xA00000 <= pc < 0xA50000 and prev and self.mem.r16(prev) == 0x4eae \
+        if not 0xA00000 <= pc < 0xA50000 and prev and prev + 4 <= RAM_KB * 1024 and self.mem.r16(prev) == 0x4eae \
                 and pc == (cpu.r_reg(MK.Register.A6) + self.mem.r16s(prev + 2)) & 0xffffffff:
             # jsr d16(a6): a library call through a base that is not one of
             # the emulated libraries (e.g. BeginIO through the io_Device of

@@ -274,4 +274,22 @@ struct SndVoice {
     uint8_t  volume;                    /* +$33 last volume sent, 0..64 */
 };
 
+/* the channel mask of an audio request for audio channel n: the original
+ * builds it with LSL.L, which counts modulo 64, so n = 32..63 gives no
+ * bit (sic; the game only uses channels 0..3) */
+#define CHANNEL_BIT(n)  (((n) & 0x20) ? 0L : 1L << ((n) & 0x1f))
+
+/* the head of the audio.device base (SndAudioDevice) */
+struct SndDeviceBase {
+    uint8_t  lib_node[20];
+    uint16_t version;                   /* +$14 lib_Version */
+};
+
+/* SndScores[8] ($7475C): the scores loaded */
+struct SndEvent;
+struct SndScore {
+    struct SndEvent *events;
+    uint32_t count;
+};
+
 #endif /* POD_SHARED_H */

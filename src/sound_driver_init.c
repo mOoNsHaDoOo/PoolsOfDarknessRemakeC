@@ -20,13 +20,13 @@
 #define PAL_CLOCK          3546895L
 
 extern struct SndChannel SndSfxChannel;         /* $74748 */
-extern struct SndSampleSlot SndSampleSlots[8];  /* $7475C */
+extern struct SndScore SndScores[8];          /* $7475C the scores */
 extern uint8_t MusicTargetVolume;               /* $7479E */
-extern int32_t SndVarsBase;                     /* $747A2 cleared, never read */
+extern uint32_t SndNextSampleHandle;             /* $747A2 handle of the next sample played */
 extern int32_t SndTimerClock;                   /* $747A6 */
 extern int32_t SndTickTime;                     /* $747B2 time of a tick (x256 ms) */
 extern int32_t SndTempoRampTime;                /* $747B6 */
-extern struct SndSampleSlot *SndNextSampleSlot; /* $747CA */
+extern struct SndScore *SndCurrentScore;      /* $747CA the score played */
 extern uint16_t SndVblankRate;                  /* $747FA */
 extern uint16_t MusicMasterVolume;              /* $747FE */
 extern uint8_t SndFlags;                        /* $74811 */
@@ -71,11 +71,11 @@ int32_t SndInit(void)
     rate = EXEC->vblank_frequency;
     SndVblankRate = rate;
     SndTickTime = 256000UL / rate;
-    SndNextSampleSlot = SndSampleSlots;
+    SndCurrentScore = SndScores;
     MusicMasterVolume = 64;
     MusicTargetVolume = 64;
     SndTempoRampTime = 0;
-    SndVarsBase = 0;
+    SndNextSampleHandle = 0;
     SndFlags = 0;
     if (EXEC->version < 36) {
         SndTimerClock = NTSC_CLOCK;

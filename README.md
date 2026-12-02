@@ -17,25 +17,33 @@ convertiti), leggibile e commentato.
 | Cross-check con Ghidra | 90.660 istruzioni in comune, **0 disaccordi di lunghezza**, 2 soli conflitti di confine, entrambi analizzati (`docs/CROSSCHECK.md`) |
 | Round trip ASM | il file unico rigenera con vasm un eseguibile **identico** (codice, dati, rilocazioni) — `make verify` |
 | Build modulare SAS/C | 353 moduli `asm/m*.asm` + `asm/data*.asm`, assemblati con SAS/C `asm`, linkati con `slink`; gira in FS-UAE |
-| C leggibile | 1464 funzioni riscritte a mano con nomi, strutture e commenti (`src/<nome>.c`), verificate per equivalenza con l'originale dal test differenziale (`tools/difftest.py`); strutture in `include/pod_structs.h` e `include/pod_shared.h`, nomi in `tools/names.json` |
+| C leggibile | 1537 funzioni riscritte a mano con nomi, strutture e commenti (`src/<nome>.c`), verificate per equivalenza con l'originale dal test differenziale (`tools/difftest.py`); strutture in `include/pod_structs.h` e `include/pod_shared.h`, nomi in `tools/names.json` |
 
 ### Stato della conversione (ultimo giro)
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea`
   non sono più prese per funzioni)
-* **1464 scritte a mano in C leggibile** in 333 file `src/<nome>.c`, con
-  l'interfaccia in `include/<nome>.h`; il C generato da Ghidra non c'è più
+* **1537 scritte a mano in C leggibile** in 339 file `src/<nome>.c`, con
+  l'interfaccia in `include/<nome>.h`: 1464 del gioco, 73 della runtime
+  Lattice e del driver audio; il C generato da Ghidra non c'è più
+* altre 57 sono prese dalle librerie di SAS/C (`strcpy`, `strlen`, le 7
+  funzioni di `amiga.lib`, i 48 stub delle librerie OS)
 * il test differenziale (`tools/difftest.py`, 48 casi per funzione) trova
-  **1456 delle 1462 funzioni del gioco equivalenti** all'originale; le 6
-  rimanenti sono elencate sotto
-* 156 ancora in assembler: 147 sono la runtime Lattice e il driver audio
-  (da `$5A000`); delle altre 9 solo `StartupCode` (`$10000`, il punto
-  d'ingresso: primo byte dell'hunk di codice, salta all'avvio con i
-  registri e lo stack dati da AmigaDOS) è una funzione vera; le altre sono
-  dati presi per funzioni (`$1CBA4`, `$1CEF4`, `$2BFF2`, `$2CDBC`,
-  `$2E61C`, `$3815C`: testi) o etichette dentro altre funzioni (`$55406`,
-  il corpo di `MergePlanes4` dopo il suo `LINK`; `$55618`, il corpo di
-  una routine mai chiamata che comincia a `$55614`)
+  **1531 delle 1537 funzioni scritte a mano equivalenti** all'originale
+  (tutte quelle della runtime e del driver audio); le 6 rimanenti sono
+  elencate sotto
+* in assembler restano solo le parti che il C non può esprimere:
+  `StartupCode` (`$10000`, il punto d'ingresso: primo byte dell'hunk di
+  codice, salta all'avvio con i registri e lo stack dati da AmigaDOS), lo
+  startup e la fine della runtime Lattice (`CallSavingA4`, `CStartup`,
+  `GetA4`, `RuntimeMain`, `RuntimeExit`: A4, stack pointer salvato e
+  ripreso, codice in supervisore), gli helper aritmetici a registri
+  (`LongMul`, `LongDivS`, `LongModS`, `LongDivU`, `LongDivModU`) e
+  `SndLongDivModU` del driver audio (quoziente e resto in due registri);
+  il resto sono dati presi per funzioni (`$1CBA4`, `$1CEF4`, `$2BFF2`,
+  `$2CDBC`, `$2E61C`, `$3815C`, `$5A7E4`, `$5A8D4`: testi) o etichette dentro
+  altre funzioni (`$55406`, il corpo di `MergePlanes4` dopo il suo `LINK`;
+  `$55618`, il corpo di una routine mai chiamata che comincia a `$55614`)
 * la build ibrida arriva all'intro e al titolo in FS-UAE; `make verify`
   rigenera ancora l'eseguibile identico dall'assembler
 
@@ -53,8 +61,8 @@ Funzioni con differenze nel test differenziale (sui dati casuali del test):
 `CheckOldAge`, `FullyRestoreParty`, `ScrollPlanes` e `MoveMemLong` sono
 passate con tre regole del test (limite di cicli, ritorno sbagliato,
 salti a 24 bit: `docs/DIFFTEST.md`). Fuori dal gioco differiscono ancora
-`DeleteStdIO`/`DeleteExtIO` della runtime, sostituite da quelle di
-amiga.lib, che segnano diversamente la richiesta liberata.
+`CreateStdIO`, `DeleteStdIO` e `DeleteExtIO` della runtime, sostituite da
+quelle di amiga.lib, che preparano e segnano diversamente la richiesta.
 
 ### Riscrittura a mano
 
@@ -87,10 +95,22 @@ di comando, il `WINDOW` dell'icona, `exit`, `close`). Restano in assembler
 lo startup e la fine del programma (A4, stack pointer salvato e ripreso,
 codice in supervisore), gli helper aritmetici a registri (usati ancora
 dalle funzioni in assembler, che si aspettano registri e flag conservati;
-nel C sono operatori) e il driver audio scritto a mano. I "punti
+nel C sono operatori). I "punti
 d'ingresso alternativi" di `strcat`/`strncat` erano in realtà le stringhe
 `"*"` e `" "` dello startup. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
 scrivono -1 anche nel reply port prima di `FreeMem` (memoria subito liberata).
+
+### Driver audio
+
+Il driver musicale (da `$5B12A` alla fine del codice) è in C in
+`src/sound_voices.c`, `src/sound_driver_init.c` e `src/sound_driver.c`:
+voci, inviluppi, controller, conversione nota→periodo, lettore della
+partitura, comandi, caricamento della performance, i tre server di
+interrupt. Le funzioni chiamate negli interrupt sono `__saveds` (lì A4 non
+punta ai dati); quelle con gli argomenti nei registri usano `__asm` con
+`register __dN/__aN`. Le strutture (`SndVoice`, `SndChannel`,
+`SndInstrument`, `SndSample`, `SndScore`, ...) sono in
+`include/pod_shared.h`. Resta in assembler solo `SndLongDivModU`.
 
 ### Leggibilità del C generato
 

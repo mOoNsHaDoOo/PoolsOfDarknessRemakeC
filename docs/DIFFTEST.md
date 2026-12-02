@@ -431,3 +431,14 @@ Tre regole hanno spiegato le ultime differenze "da analizzare":
   `$5F0000`) eseguiva memoria vuota fino a `$600000`, l'inizio del codice
   originale, e quindi il suo codice di avvio. `FullyRestoreParty`: la
   chiamata attraverso `SpellHandlers` con la tabella casuale.
+
+## Unione dei rami rt, s1, s2, gm
+
+* Il controllo `jsr d16(a6)` legge l'istruzione all'indirizzo precedente
+  solo se è dentro la RAM emulata: con i salti a 24 bit (`pc & 0xffffff`)
+  il `pc` precedente può essere un valore a 32 bit fuori dalla memoria, e
+  la lettura faceva fallire il test con `MemoryError` (22 funzioni).
+* Con il driver audio tutto in C, il bit del canale nelle richieste di
+  audio.device (`CHANNEL_BIT` in `include/pod_shared.h`) segue l'originale
+  anche per i numeri di canale casuali del test: `LSL.L` conta modulo 64,
+  quindi i canali 32..63 non danno nessun bit.
