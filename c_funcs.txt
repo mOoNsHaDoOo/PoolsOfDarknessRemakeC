@@ -1525,3 +1525,5 @@
 0x5b872 SndLongDivU
 0x5b8c6 SndLongMul
 0x5b8ea SndPitchToPeriod
+0x5bb32 SndInit
+0x5bc58 SndShutdown
