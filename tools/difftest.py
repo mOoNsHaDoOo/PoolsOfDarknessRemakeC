@@ -35,11 +35,41 @@ HEAP = (0x200000, 0x400000)          # random bytes, pointers point here
 STACK_TOP = 0x1F0000
 END_MAGIC = 0x0FF000                 # return address of the function under test
 LIBBASE = {0x77f94: 0xA10000, 0x77f82: 0xA20000, 0x77fb2: 0xA20000,
-           0x738da: 0xA30000, 0x738de: 0xA40000}
-LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'intuition'}
+           0x738da: 0xA30000, 0x738de: 0xA40000,
+           0x74886: 0xA50000}           # the sound driver's audio.device base
+LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'intuition',
+           0xA50000: 'audio'}
 ARGSIZE = {}
 ARGLAYOUT = {}
-LIBREGS = {}                         # (lib, lvo offset) -> argument registers (NDK 1.3 FD)
+LIBREGS = {('audio', 0x1e): ['A1']}  # (lib, lvo offset) -> argument registers (NDK 1.3 FD)
+                                     # (devices: BeginIO takes the request in A1)
+# fields of the fake library bases read by the game (same in both runs,
+# chosen by the case number): exec lib_Version, VBlankFrequency,
+# ex_EClockFrequency; graphics DisplayFlags (PAL/NTSC); audio.device
+# lib_Version (the sound driver silences a channel itself before V37)
+LIBFIELDS = [(0xA10014, 2, (34, 37)), (0xA10212, 1, (50, 60)), (0xA10238, 4, (709379, 715909)),
+             (0xA300CE, 2, (4, 1)), (0xA50014, 2, (37, 36))]
+# functions with arguments in registers: the random registers (heap
+# addresses) are outside their domain; per register either a range
+# (lo, hi) or ('ptr', {offset: choices}), a heap pointer to bytes chosen
+# among the choices.  Applied after the random registers, with a random
+# generator seeded by the case: the same values in both runs.
+REG_ARGS = {
+    0x5b170: {'D0': (0, 16), 'D1': (0, 0x100)},                 # SndAllocVoice
+    0x5b258: {'D0': (0, 8)},                                    # SndPickVoice
+    0x5b354: {'D1': (0, 0x10000)},                              # SndEnvSlope
+    0x5b386: {'D2': (0, 0x4000),                                # SndUpdateVoice
+              'A2': ('ptr', {0x31: range(0, 8), 0x32: range(0, 0x20)})},
+    0x5b57e: {'D0': (0, 0x4000)},                               # SndUpdateVoices
+    0x5b5bc: {'D0': (0, 4)},                                    # SndStopChannel
+    0x5b294: {'A0': ('ptr', {0x32: range(0, 0x20)})},           # SndVoicePeriod
+    0x5b680: {'A1': ('ptr', {0: (5, 6, 7, 10, 0x25, 0x40, 0x41, 0x51, 0x64, 0x65,
+                                 0x79, 0x7b, 0x7e, 0x7f, 0x1f),       # SndControlChange
+                             1: (0, 1, 0x18, 0x19, 0x3f, 0x40, 0x41, 0x7f, 0x80, 0xff)})},
+    0x5b8ea: {'D0': (0, 0x100000)},                             # SndPitchToPeriod
+}
+# return value not read by any caller (D0 is what a device call left)
+RET_SIZE = {0x5b5bc: 0}                                         # SndStopChannel
 VARIADIC_BY_USE = {0x58cf0: [2, 2],     # GadgetMessage
                    0x56262: [4, 4, 4, 4]}  # FormatCore (extra words for the caller's letters)
 # bytes of arguments after the message number of GadgetMessage (messages of
@@ -345,6 +375,15 @@ class Runner:
         for r in REGS:
             cpu.w_reg(r, rnd.randrange(0x200000, 0x400000) & ~1)
         cpu.w_reg(MK.Register.A4, self.a4)
+        rr = random.Random(regs_seed * 7 + 1)
+        for r, spec in REG_ARGS.get(CUR_ADDR[0], {}).items():
+            if spec[0] == 'ptr':
+                v = rr.randrange(HEAP[0], HEAP[1] - 0x400) & ~1
+                for off, choices in sorted(spec[1].items()):
+                    mem.w8(v + off, rr.choice(list(choices)))
+            else:
+                v = rr.randrange(*spec)
+            cpu.w_reg(getattr(MK.Register, r), v)
         cpu.w_sr(0x0000)               # user mode
         cpu.w_usp(sp)
         cpu.w_sp(sp)
@@ -432,6 +471,8 @@ def make_memory(seed, orig_data):
             mem[o:o + 2] = struct.pack('>H', rnd.randrange(0, 0x10000) if r > 0.8 else 0)
     for a, b in LIBBASE.items():
         mem[a:a + 4] = struct.pack('>I', b)
+    for a, n, vals in LIBFIELDS:
+        mem[a:a + n] = vals[seed & 1].to_bytes(n, 'big')
     return mem
 
 
@@ -546,7 +587,7 @@ def test(addr, ncases=24):
         return addr, 'nosym', ''
     fr = g['frames'].get(hex(addr), {})
     params = [(s, k) for o, s, k in fr.get('params', [])]
-    ret = g['apply'].get(addr, (4, []))[0]
+    ret = RET_SIZE.get(addr, g['apply'].get(addr, (4, []))[0])
     mask = {0: 0, 1: 0xff, 2: 0xffff, 4: 0xffffffff}[ret]
     nargs = sum(s for s, k in params)
     ranges = [(0x70000, 0x70000 + 0x7fdc), HEAP]

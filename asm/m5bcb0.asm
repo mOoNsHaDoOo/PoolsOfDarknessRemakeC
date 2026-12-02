@@ -9,7 +9,7 @@
 	xdef	_FUN_5be94
 	xdef	_SndWaitAudioDma
 	xdef	_FUN_5c17c
-	xdef	_FUN_5c1d6
+	xdef	_SndChannelNotesOff
 	xdef	_SndReleaseAllVoices
 	xdef	_SndGetInstrument
 	xdef	_FUN_5c266
@@ -45,14 +45,14 @@
 	xdef	_FUN_5d2a8
 	xdef	_SndTickServer
 	xdef	_SndCommandServer
-	xref	_FUN_5b170
-	xref	_FUN_5b294
+	xref	_SndAllocVoice
+	xref	_SndVoicePeriod
 	xref	_SndUpdateVoices
-	xref	_FUN_5b5bc
+	xref	_SndStopChannel
 	xref	_SndReleaseVoice
 	xref	_SndResetVoice
-	xref	_FUN_5b680
-	xref	_FUN_5b81e
+	xref	_SndControlChange
+	xref	_SndPitchBend
 	xref	_SndLongDivS
 	xref	_SndLongDivU
 	xref	_SndLongMul
@@ -60,27 +60,27 @@
 	xref	_DAT_73fb8
 	xref	_DAT_74102
 	xref	_DAT_74522
-	xref	_DAT_74538
+	xref	_SndVoices
 	xref	_DAT_745d4
-	xref	_DAT_74608
+	xref	_SndChannels
 	xref	_DAT_74734
-	xref	_DAT_74748
-	xref	_DAT_7475c
+	xref	_SndSfxChannel
+	xref	_SndSampleSlots
 	xref	_MusicScoreCount
 	xref	_MusicTargetVolume
 	xref	_DAT_7479f
 	xref	_MusicFading
 	xref	_MusicVolumeChanged
-	xref	_DAT_747a2
+	xref	_SndVarsBase
 	xref	_DAT_747aa
 	xref	_DAT_747ae
-	xref	_DAT_747b2
-	xref	_DAT_747b6
+	xref	_SndTickTime
+	xref	_SndTempoRampTime
 	xref	_DAT_747ba
 	xref	_MusicSyncTask
 	xref	_DAT_747c2
 	xref	_DAT_747c6
-	xref	_DAT_747ca
+	xref	_SndNextSampleSlot
 	xref	_DAT_747ce
 	xref	_DAT_747d2
 	xref	_DAT_747e2
@@ -96,21 +96,21 @@
 	xref	_DAT_74808
 	xref	_DAT_7480a
 	xref	_DAT_7480e
-	xref	_DAT_7480f
+	xref	_SndVoicesInUse
 	xref	_DAT_74810
-	xref	_DAT_74811
+	xref	_SndFlags
 	xref	_DAT_74812
 	xref	_DAT_74814
 	xref	_DAT_74816
 	xref	_DAT_74840
 	xref	_DAT_74856
-	xref	_DAT_7486e
-	xref	_DAT_74872
-	xref	_DAT_74876
-	xref	_DAT_7487a
-	xref	_DAT_7487e
-	xref	_DAT_74882
-	xref	_DAT_74886
+	xref	_SndMemBlock
+	xref	_SndOpenRequest
+	xref	_SndStopRequest
+	xref	_SndPerVolRequest
+	xref	_SndReplyPort
+	xref	_SndReplyPort2
+	xref	_SndAudioDevice
 	xref	_DAT_7488a
 	xref	_DOSBase
 	xref	_SysBase
@@ -124,13 +124,13 @@
 ;----------------------------------------------------------------------
 _SndStart:
 	movem.l	d2/a2-a3/a6,-(sp)
-	tst.l	_DAT_74886
+	tst.l	_SndAudioDevice
 	bne.w	_LAB_5be18
 	jsr	_GetAudioFilter(pc)
 	move.b	d0,_DAT_74812
-	bclr	#0,_DAT_74811
+	bclr	#0,_SndFlags
 	bclr	#0,_MusicFading
-	clr.b	_DAT_7480f
+	clr.b	_SndVoicesInUse
 	moveq	#$f,d2
 	movea.l	#_DAT_74734,a2
 	movea.l	#_DAT_74102,a3
@@ -157,21 +157,21 @@ _LAB_5bd24:
 	move.b	d2,46(a2)
 	lea	-52(a2),a2
 	dbra	d2,_LAB_5bd24
-	movea.l	_DAT_7487e,a1
+	movea.l	_SndReplyPort,a1
 	lea	20(a1),a1
 	move.l	a1,8(a1)
 	addq.l	#4,a1
 	clr.l	(a1)
 	move.l	a1,-(a1)
-	movea.l	_DAT_74882,a1
+	movea.l	_SndReplyPort2,a1
 	lea	20(a1),a1
 	move.l	a1,8(a1)
 	addq.l	#4,a1
 	clr.l	(a1)
 	move.l	a1,-(a1)
-	movea.l	_DAT_74872,a1
+	movea.l	_SndOpenRequest,a1
 	move.b	#$7f,9(a1)
-	move.l	_DAT_7487e,14(a1)
+	move.l	_SndReplyPort,14(a1)
 	move.w	#$f0f,-(sp)
 	move.l	sp,34(a1)
 	moveq	#1,d0
@@ -184,17 +184,17 @@ _LAB_5bd24:
 	addq.w	#2,sp
 	tst.l	d0
 	bne.w	_LAB_5be20
-	movea.l	_DAT_74872,a1
+	movea.l	_SndOpenRequest,a1
 	move.l	20(a1),d0
-	move.l	d0,_DAT_74886
-	movea.l	_DAT_74876,a2
-	move.l	_DAT_7487e,14(a2)
+	move.l	d0,_SndAudioDevice
+	movea.l	_SndStopRequest,a2
+	move.l	_SndReplyPort,14(a2)
 	move.l	d0,20(a2)
 	move.w	#8,28(a2)
 	move.b	#1,30(a2)
 	move.w	32(a1),32(a2)
 	moveq	#$b,d2
-	movea.l	_DAT_7486e,a3
+	movea.l	_SndMemBlock,a3
 _LAB_5bdd6:
 	movea.l	a2,a0
 	movea.l	a3,a1
@@ -206,12 +206,12 @@ _LAB_5bdd6:
 	lea	68(a3),a3
 	dbra	d2,_LAB_5bdd6
 	movea.l	a2,a0
-	movea.l	_DAT_7487a,a3
+	movea.l	_SndPerVolRequest,a3
 	movea.l	a3,a1
 	moveq	#$44,d0
 	jsr	-624(a6)                           ; exec.library CopyMem(source:A0, dest:A1, size:D0)
 	move.w	#$c,28(a3)
-	move.l	_DAT_74882,d0
+	move.l	_SndReplyPort2,d0
 	move.l	d0,14(a2)
 	move.l	d0,14(a3)
 _LAB_5be18:
@@ -230,18 +230,18 @@ _LAB_5be20:
 ;----------------------------------------------------------------------
 _SndStop:
 	movem.l	d2/a2/a6,-(sp)
-	tst.l	_DAT_74886
+	tst.l	_SndAudioDevice
 	beq.w	_LAB_5be8e
-	bclr	#0,_DAT_74811
+	bclr	#0,_SndFlags
 	bclr	#0,_MusicFading
 	bsr.w	_SndReleaseAllVoices
 	move.w	#3,d2
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 _LAB_5be52:
 	btst	#3,50(a2)
 	beq.w	_LAB_5be60
 	move.w	d2,d0
-	jsr	_FUN_5b5bc
+	jsr	_SndStopChannel
 _LAB_5be60:
 	clr.b	50(a2)
 	lea	52(a2),a2
@@ -249,10 +249,10 @@ _LAB_5be60:
 	moveq	#0,d0
 	move.b	_DAT_74812,d0
 	jsr	_SetAudioFilter(pc)
-	movea.l	_DAT_74872,a1
+	movea.l	_SndOpenRequest,a1
 	movea.l	_SysBase,a6
 	jsr	-450(a6)                           ; exec.library CloseDevice(ioRequest:A1)
-	clr.l	_DAT_74886
+	clr.l	_SndAudioDevice
 _LAB_5be8e:
 	movem.l	(sp)+,d2/a2/a6
 	rts
@@ -276,7 +276,7 @@ _FUN_5be94:
 	beq.w	_LAB_5bf2e
 	tst.b	14(a2)
 	beq.w	_LAB_5bf2e
-	lea	_DAT_74538,a5
+	lea	_SndVoices,a5
 	moveq	#3,d0
 _LAB_5bec4:
 	cmpa.l	(a5),a2
@@ -298,14 +298,14 @@ _LAB_5bef8:
 	move.b	(a3),45(a5)
 	move.b	(a3),17(a2)
 	move.w	#$80,d1
-	btst	#3,_DAT_74811
+	btst	#3,_SndFlags
 	beq.w	_LAB_5bf16
 	moveq	#0,d1
 	move.b	1(a3),d1
 	addq.b	#1,d1
 _LAB_5bf16:
 	move.w	d1,38(a5)
-	bset	#1,_DAT_74811
+	bset	#1,_SndFlags
 	move.b	46(a5),_DAT_74810
 	bra.w	_LAB_5c11a
 _LAB_5bf2e:
@@ -315,7 +315,7 @@ _LAB_5bf2e:
 	moveq	#1,d0
 _LAB_5bf3a:
 	move.w	d2,d1
-	jsr	_FUN_5b170
+	jsr	_SndAllocVoice
 	tst.l	d0
 	beq.w	_LAB_5c11a
 	movea.l	d0,a5
@@ -333,12 +333,12 @@ _LAB_5bf5e:
 	move.l	(a2),4(a5)
 	move.b	(a3),44(a5)
 	movea.l	a5,a0
-	jsr	_FUN_5b294
+	jsr	_SndVoicePeriod
 	move.l	d0,d3
 	move.b	d2,48(a5)
 	move.b	#6,49(a5)
 	move.w	#$80,d1
-	btst	#3,_DAT_74811
+	btst	#3,_SndFlags
 	beq.w	_LAB_5bf90
 	moveq	#0,d1
 	move.b	1(a3),d1
@@ -355,7 +355,7 @@ _LAB_5bfa6:
 	tst.l	8(a0)
 	beq.w	_LAB_5c026
 	movea.l	_SysBase,a6
-	movea.l	_DAT_7487e,a0
+	movea.l	_SndReplyPort,a0
 	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5c120
@@ -375,7 +375,7 @@ _LAB_5bfa6:
 	move.l	4(a0),34(a1)
 	move.l	8(a0),38(a1)
 	move.l	a1,d4
-	movea.l	_DAT_74886,a6
+	movea.l	_SndAudioDevice,a6
 	jsr	-30(a6)
 	movea.l	d4,a1
 	tst.b	31(a1)
@@ -390,7 +390,7 @@ _LAB_5c026:
 	tst.l	12(a0)
 	beq.w	_LAB_5c0bc
 	movea.l	_SysBase,a6
-	movea.l	_DAT_7487e,a0
+	movea.l	_SndReplyPort,a0
 	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5c120
@@ -416,7 +416,7 @@ _LAB_5c026:
 	move.w	d5,42(a1)
 _LAB_5c092:
 	move.l	a1,d4
-	movea.l	_DAT_74886,a6
+	movea.l	_SndAudioDevice,a6
 	jsr	-30(a6)
 	movea.l	d4,a1
 	tst.b	31(a1)
@@ -433,7 +433,7 @@ _LAB_5c0bc:
 	cmpi.b	#$10,15(a2)
 	beq.w	_LAB_5c10a
 	addq.b	#1,14(a2)
-	addq.b	#1,_DAT_7480f
+	addq.b	#1,_SndVoicesInUse
 	btst	#1,16(a2)
 	beq.w	_LAB_5c0fe
 	btst	#2,16(a2)
@@ -451,7 +451,7 @@ _LAB_5c0fe:
 	beq.w	_LAB_5c10a
 	move.b	(a3),17(a2)
 _LAB_5c10a:
-	bset	#1,_DAT_74811
+	bset	#1,_SndFlags
 	move.b	46(a5),_DAT_74810
 _LAB_5c11a:
 	movem.l	(sp)+,d2-d5/a2-a3/a5-a6
@@ -471,7 +471,7 @@ _LAB_5c120:
 ;----------------------------------------------------------------------
 _SndWaitAudioDma:
 	move.l	a1,d0
-	movea.l	_DAT_74886,a1
+	movea.l	_SndAudioDevice,a1
 	cmpi.w	#$24,20(a1)
 	bmi.w	_LAB_5c17a
 	movea.l	d0,a1
@@ -501,7 +501,7 @@ _FUN_5c17c:
 	move.l	a2,-(sp)
 	tst.b	14(a0)
 	beq.w	_LAB_5c1d2
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 	moveq	#0,d0
 	move.b	_DAT_74810,d0
 	mulu.w	#$34,d0
@@ -531,14 +531,14 @@ _LAB_5c1d2:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5c1d6   [$5c1d6]
-; called from: _FUN_5b680
+; _SndChannelNotesOff   [$5c1d6]
+; called from: _SndControlChange
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5c1d6:
+_SndChannelNotesOff:
 	tst.b	14(a0)
 	beq.w	_LAB_5c206
-	lea	_DAT_74538,a1
+	lea	_SndVoices,a1
 	moveq	#3,d0
 _LAB_5c1e4:
 	cmpa.l	(a1),a0
@@ -562,7 +562,7 @@ _LAB_5c206:
 ;----------------------------------------------------------------------
 _SndReleaseAllVoices:
 	movem.l	d2/a2,-(sp)
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 	moveq	#3,d2
 _LAB_5c214:
 	tst.l	(a2)
@@ -572,7 +572,7 @@ _LAB_5c214:
 _LAB_5c21e:
 	lea	52(a2),a2
 	dbra	d2,_LAB_5c214
-	lea	_DAT_74608,a2
+	lea	_SndChannels,a2
 	moveq	#$f,d2
 _LAB_5c22e:
 	movea.l	a2,a0
@@ -613,7 +613,7 @@ _FUN_5c266:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndSetTempo:
-	lea	_DAT_747a2,a0
+	lea	_SndVarsBase,a0
 	move.w	d0,98(a0)
 	lsr.w	#4,d0
 	mulu.w	#$c000,d0
@@ -630,7 +630,7 @@ _SndSetTempo:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SndGetTempo:
-	lea	_DAT_747a2,a0
+	lea	_SndVarsBase,a0
 	moveq	#0,d0
 	move.w	98(a0),d0
 	rts
@@ -642,7 +642,7 @@ _SndGetTempo:
 _FUN_5c29e:
 	movea.l	4(sp),a0
 	move.l	8(sp),d0
-	lea	_DAT_747a2,a1
+	lea	_SndVarsBase,a1
 	move.l	a0,28(a1)
 	move.l	d0,32(a1)
 	rts
@@ -656,7 +656,7 @@ _FUN_5c2b6:
 
 ;----------------------------------------------------------------------
 ; _SetAudioFilter   [$5c2ba]
-; called from: _FUN_5b680, _FUN_5c796, _SndStop
+; called from: _FUN_5c796, _SndControlChange, _SndStop
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _SetAudioFilter:
@@ -700,9 +700,9 @@ _SndTick:
 	move.w	d0,_MusicMasterVolume
 	move.b	_MusicFading,d0
 	andi.b	#8,d0
-	andi.b	#$f7,_DAT_74811
-	or.b	d0,_DAT_74811
-	lea	_DAT_74538,a0
+	andi.b	#$f7,_SndFlags
+	or.b	d0,_SndFlags
+	lea	_SndVoices,a0
 	moveq	#3,d2
 _LAB_5c326:
 	move.l	(a0),d0
@@ -721,7 +721,7 @@ _LAB_5c340:
 	moveq	#0,d5
 	moveq	#3,d2
 	lea	_DAT_747e2,a2
-	lea	_DAT_74538,a3
+	lea	_SndVoices,a3
 _LAB_5c364:
 	move.b	d5,_DAT_74810
 	tst.l	(a3)
@@ -737,7 +737,7 @@ _LAB_5c364:
 	bmi.w	_LAB_5c3a8
 	move.b	d0,(sp)
 	clr.b	1(sp)
-	lea	_DAT_74608,a0
+	lea	_SndChannels,a0
 	mulu.w	#$14,d1
 	adda.w	d1,a0
 	movea.l	sp,a1
@@ -748,12 +748,12 @@ _LAB_5c3a8:
 	sub.l	d3,2(a2)
 	bra.w	_LAB_5c3d0
 _LAB_5c3ae:
-	move.l	_DAT_747b2,d3
+	move.l	_SndTickTime,d3
 	cmp.l	2(a2),d3
 	bmi.w	_LAB_5c3a8
 	move.b	d0,(sp)
 	clr.b	1(sp)
-	lea	_DAT_74748,a0
+	lea	_SndSfxChannel,a0
 	movea.l	sp,a1
 	bsr.w	_FUN_5c17c
 	move.b	#$ff,(a2)
@@ -762,7 +762,7 @@ _LAB_5c3d0:
 	lea	6(a2),a2
 	lea	52(a3),a3
 	dbra	d2,_LAB_5c364
-	btst	#0,_DAT_74811
+	btst	#0,_SndFlags
 	beq.w	_LAB_5c666
 	movea.l	_DAT_747ce,a2
 _LAB_5c3f0:
@@ -774,7 +774,7 @@ _LAB_5c3f0:
 	move.l	d0,_DAT_747c6
 	move.b	(a2),d1
 	bmi.w	_LAB_5c47e
-	bclr	#1,_DAT_74811
+	bclr	#1,_SndFlags
 	move.b	d1,(sp)
 	move.b	1(a2),d1
 	moveq	#0,d2
@@ -784,12 +784,12 @@ _LAB_5c3f0:
 	move.b	d1,1(sp)
 	andi.b	#$f,d2
 	mulu.w	#$14,d2
-	lea	_DAT_74608,a0
+	lea	_SndChannels,a0
 	adda.w	d2,a0
 	movea.l	sp,a1
 	moveq	#0,d0
 	bsr.w	_FUN_5be94
-	btst	#1,_DAT_74811
+	btst	#1,_SndFlags
 	beq.w	_LAB_5c658
 	moveq	#0,d0
 	move.b	_DAT_74810,d0
@@ -816,7 +816,7 @@ _LAB_5c47e:
 	move.b	1(a2),d0
 	lsl.w	#4,d0
 	bsr.w	_SndSetTempo
-	clr.l	_DAT_747b6
+	clr.l	_SndTempoRampTime
 	bra.w	_LAB_5c658
 _LAB_5c4a8:
 	move.w	_DAT_74804,d0
@@ -829,21 +829,21 @@ _LAB_5c4a8:
 	moveq	#0,d0
 	move.w	4(a2),d0
 	lsl.l	#8,d0
-	move.l	d0,_DAT_747b6
+	move.l	d0,_SndTempoRampTime
 	clr.l	_DAT_747ba
 	bra.w	_LAB_5c658
 _LAB_5c4dc:
 	cmpi.b	#$ff,d1
 	bne.w	_LAB_5c510
-	btst	#4,_DAT_74811
+	btst	#4,_SndFlags
 	beq.w	_LAB_5c504
-	movea.l	_DAT_747ca,a0
+	movea.l	_SndNextSampleSlot,a0
 	movea.l	(a0),a2
 	clr.l	_DAT_747aa
 	clr.l	_DAT_747c6
 	bra.w	_LAB_5c660
 _LAB_5c504:
-	bclr	#0,_DAT_74811
+	bclr	#0,_SndFlags
 	bra.w	_LAB_5c660
 _LAB_5c510:
 	cmpi.b	#$e0,d1
@@ -857,10 +857,10 @@ _LAB_5c510:
 	move.b	1(a2),d0
 	andi.w	#$f,d0
 	mulu.w	#$14,d0
-	lea	_DAT_74608,a0
+	lea	_SndChannels,a0
 	adda.w	d0,a0
 	movea.l	sp,a1
-	jsr	_FUN_5b81e
+	jsr	_SndPitchBend
 	bra.w	_LAB_5c658
 _LAB_5c54a:
 	cmpi.b	#$b0,d1
@@ -870,10 +870,10 @@ _LAB_5c54a:
 	move.b	1(a2),d0
 	andi.w	#$f,d0
 	mulu.w	#$14,d0
-	lea	_DAT_74608,a0
+	lea	_SndChannels,a0
 	adda.w	d0,a0
 	movea.l	sp,a1
-	jsr	_FUN_5b680
+	jsr	_SndControlChange
 	bra.w	_LAB_5c658
 _LAB_5c578:
 	cmpi.b	#$c0,d1
@@ -882,7 +882,7 @@ _LAB_5c578:
 	move.b	1(a2),d0
 	andi.w	#$f,d0
 	mulu.w	#$14,d0
-	lea	_DAT_74608,a0
+	lea	_SndChannels,a0
 	adda.w	d0,a0
 	movea.l	sp,a1
 	bsr.w	_SndGetInstrument
@@ -947,7 +947,7 @@ _LAB_5c658:
 _LAB_5c660:
 	move.l	a2,_DAT_747ce
 _LAB_5c666:
-	move.l	_DAT_747b6,d0
+	move.l	_SndTempoRampTime,d0
 	beq.w	_LAB_5c6bc
 	move.l	_DAT_747ba,d1
 	add.l	_DAT_747ae,d1
@@ -957,26 +957,26 @@ _LAB_5c666:
 	move.w	_DAT_74806,d0
 	add.w	_DAT_74808,d0
 	bsr.w	_SndSetTempo
-	clr.l	_DAT_747b6
+	clr.l	_SndTempoRampTime
 	bra.w	_LAB_5c6bc
 _LAB_5c69c:
 	moveq	#0,d0
 	move.w	_DAT_74808,d0
 	jsr	_SndLongMul
-	move.l	_DAT_747b6,d1
+	move.l	_SndTempoRampTime,d1
 	jsr	_SndLongDivS
 	add.w	_DAT_74806,d0
 	bsr.w	_SndSetTempo
 _LAB_5c6bc:
-	move.l	_DAT_747b2,d0
+	move.l	_SndTickTime,d0
 	jsr	_SndUpdateVoices
-	bset	#2,_DAT_74811
-	lea	_DAT_74538,a2
+	bset	#2,_SndFlags
+	lea	_SndVoices,a2
 	moveq	#3,d2
 _LAB_5c6d6:
 	tst.l	(a2)
 	beq.w	_LAB_5c6e4
-	bclr	#2,_DAT_74811
+	bclr	#2,_SndFlags
 	bra.w	_LAB_5c6f2
 _LAB_5c6e4:
 	btst	#3,50(a2)
@@ -986,7 +986,7 @@ _LAB_5c6e4:
 _LAB_5c6f2:
 	lea	52(a2),a2
 	dbra	d2,_LAB_5c6d6
-	move.b	_DAT_74811,d0
+	move.b	_SndFlags,d0
 	andi.b	#$15,d0
 	andi.b	#$ea,_MusicFading
 	or.b	d0,_MusicFading
@@ -1006,7 +1006,7 @@ _FUN_5c71a:
 _LAB_5c724:
 	cmpi.b	#$ff,(a1)
 	bne.w	_LAB_5c736
-	movea.l	_DAT_747ca,a1
+	movea.l	_SndNextSampleSlot,a1
 	movea.l	(a1),a0
 	movea.l	a0,a1
 	bra.w	_LAB_5c752
@@ -1065,11 +1065,11 @@ _FUN_5c79a:
 	jsr	_SndStart(pc)
 	tst.l	d0
 	bne.w	_LAB_5c834
-	bclr	#0,_DAT_74811
+	bclr	#0,_SndFlags
 	bclr	#0,_MusicFading
-	bclr	#4,_DAT_74811
+	bclr	#4,_SndFlags
 	jsr	_SndReleaseAllVoices(pc)
-	movea.l	_DAT_747ca,a0
+	movea.l	_SndNextSampleSlot,a0
 	move.l	(a0),_DAT_747ce
 	move.w	d2,d0
 	jsr	_FUN_5c71a(pc)
@@ -1085,9 +1085,9 @@ _FUN_5c79a:
 	bsr.w	_SetAudioFilter
 	clr.b	_DAT_7480e
 	clr.l	_DAT_747c6
-	clr.l	_DAT_747b6
+	clr.l	_SndTempoRampTime
 	clr.l	_DAT_747aa
-	bset	#0,_DAT_74811
+	bset	#0,_SndFlags
 	bset	#0,_MusicFading
 	move.w	(sp)+,d2
 	moveq	#1,d0
@@ -1105,7 +1105,7 @@ _FUN_5c83a:
 	move.l	4(sp),d0
 	jsr	_FUN_5c79a(pc)
 	beq.w	_LAB_5c84c
-	bset	#4,_DAT_74811
+	bset	#4,_SndFlags
 _LAB_5c84c:
 	rts
 
@@ -1116,9 +1116,9 @@ _LAB_5c84c:
 ;----------------------------------------------------------------------
 _FUN_5c84e:
 	movem.l	d2/a2,-(sp)
-	bclr	#0,_DAT_74811
+	bclr	#0,_SndFlags
 	bclr	#0,_MusicFading
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 	moveq	#3,d2
 _LAB_5c86a:
 	tst.l	(a2)
@@ -1136,7 +1136,7 @@ _LAB_5c874:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5c882:
-	bset	#0,_DAT_74811
+	bset	#0,_SndFlags
 	bset	#0,_MusicFading
 	rts
 
@@ -1149,12 +1149,12 @@ _FUN_5c894:
 	move.l	4(sp),d0
 	cmp.w	_DAT_747fc,d0
 	bpl.w	_LAB_5c8c8
-	bclr	#0,_DAT_74811
+	bclr	#0,_SndFlags
 	bclr	#0,_MusicFading
-	lea	_DAT_7475c,a0
+	lea	_SndSampleSlots,a0
 	lsl.w	#3,d0
 	adda.w	d0,a0
-	move.l	a0,_DAT_747ca
+	move.l	a0,_SndNextSampleSlot
 	bsr.w	_SndReleaseAllVoices
 	moveq	#1,d0
 	rts
@@ -1270,7 +1270,7 @@ _FUN_5c9d0:
 	btst	#3,50(a2)
 	beq.w	_LAB_5ca58
 	movea.l	_SysBase,a6
-	movea.l	_DAT_7487e,a0
+	movea.l	_SndReplyPort,a0
 	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5ca58
@@ -1284,7 +1284,7 @@ _FUN_5c9d0:
 	lsl.l	d1,d0
 	move.l	d0,24(a3)
 	movea.l	a3,a1
-	movea.l	_DAT_74886,a6
+	movea.l	_SndAudioDevice,a6
 	jsr	-30(a6)
 	tst.b	31(a3)
 	bne.w	_LAB_5ca2e
@@ -1301,7 +1301,7 @@ _LAB_5ca2e:
 	cmp.b	46(a2),d0
 	beq.w	_LAB_5ca58
 	mulu.w	#$34,d0
-	lea	_DAT_74538,a0
+	lea	_SndVoices,a0
 	adda.w	d0,a0
 	jsr	_FUN_5c9d0(pc)
 _LAB_5ca58:
@@ -1344,7 +1344,7 @@ _SndCommandHandler:
 	bsr.w	_SndStart
 	tst.l	d0
 	bne.w	_LAB_5ce6a
-	lea	_DAT_74748,a0
+	lea	_SndSfxChannel,a0
 	clr.b	16(a0)
 	tst.w	8(a2)
 	beq.w	_LAB_5cada
@@ -1360,11 +1360,11 @@ _LAB_5cada:
 	bclr	#7,d0
 	move.b	d0,(sp)
 	move.b	7(a2),1(sp)
-	bclr	#1,_DAT_74811
+	bclr	#1,_SndFlags
 	movea.l	sp,a1
 	moveq	#1,d0
 	bsr.w	_FUN_5be94
-	btst	#1,_DAT_74811
+	btst	#1,_SndFlags
 	beq.w	_LAB_5cb46
 	moveq	#0,d0
 	move.b	_DAT_74810,d0
@@ -1398,14 +1398,14 @@ _LAB_5cb4c:
 _LAB_5cb78:
 	andi.w	#8,d1
 	bset	#1,d1
-	jsr	_FUN_5b170
+	jsr	_SndAllocVoice
 	tst.l	d0
 	beq.w	_LAB_5ce6a
 	movea.l	d0,a5
 	moveq	#0,d3
 	moveq	#0,d2
 	movea.l	_SysBase,a6
-	movea.l	_DAT_7487e,a0
+	movea.l	_SndReplyPort,a0
 	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5ce6a
@@ -1438,7 +1438,7 @@ _LAB_5cb78:
 	move.w	12(a2),d1
 	andi.w	#8,d1
 	bset	#1,d1
-	jsr	_FUN_5b170
+	jsr	_SndAllocVoice
 	tst.l	d0
 	beq.w	_LAB_5cc8a
 	movea.l	d0,a5
@@ -1447,7 +1447,7 @@ _LAB_5cb78:
 	btst	#1,d0
 	beq.w	_LAB_5cc8a
 	movea.l	_SysBase,a6
-	movea.l	_DAT_7487e,a0
+	movea.l	_SndReplyPort,a0
 	jsr	-372(a6)                           ; exec.library GetMsg(port:A0)
 	tst.l	d0
 	beq.w	_LAB_5cc8a
@@ -1481,7 +1481,7 @@ _LAB_5cc8a:
 _LAB_5cc98:
 	bset	#3,50(a5)
 	movea.l	a3,a1
-	movea.l	_DAT_74886,a6
+	movea.l	_SndAudioDevice,a6
 	jsr	-30(a6)
 	tst.l	d3
 	beq.w	_LAB_5ccb4
@@ -1538,7 +1538,7 @@ _LAB_5cd2e:
 	movea.l	d2,a0
 	move.b	46(a0),47(a5)
 _LAB_5cd4e:
-	move.l	_DAT_747a2,d0
+	move.l	_SndVarsBase,d0
 	move.l	d0,d1
 	or.b	46(a5),d0
 	bset	#$1f,d0
@@ -1546,7 +1546,7 @@ _LAB_5cd4e:
 	move.l	d0,_DAT_74816
 	addq.l	#4,d1
 	andi.b	#$fc,d1
-	move.l	d1,_DAT_747a2
+	move.l	d1,_SndVarsBase
 	bra.w	_LAB_5ce6a
 _LAB_5cd78:
 	cmpi.w	#3,d2
@@ -1555,7 +1555,7 @@ _LAB_5cd78:
 	move.l	d0,d1
 	andi.w	#3,d0
 	mulu.w	#$34,d0
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 	adda.w	d0,a2
 	cmp.l	12(a2),d1
 	bne.w	_LAB_5cdfa
@@ -1563,7 +1563,7 @@ _LAB_5cd78:
 	beq.w	_LAB_5cdc0
 	moveq	#0,d0
 	move.b	46(a2),d0
-	jsr	_FUN_5b5bc
+	jsr	_SndStopChannel
 	clr.b	49(a2)
 	clr.b	50(a2)
 	clr.b	48(a2)
@@ -1574,13 +1574,13 @@ _LAB_5cdc0:
 	cmp.b	46(a2),d0
 	beq.w	_LAB_5cdfa
 	mulu.w	#$34,d0
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 	adda.w	d0,a2
 	btst	#3,50(a2)
 	beq.w	_LAB_5cdfa
 	moveq	#0,d0
 	move.b	46(a2),d0
-	jsr	_FUN_5b5bc
+	jsr	_SndStopChannel
 	clr.b	49(a2)
 	clr.b	50(a2)
 	clr.b	48(a2)
@@ -1595,7 +1595,7 @@ _LAB_5ce02:
 	move.l	d0,d1
 	andi.w	#3,d0
 	mulu.w	#$34,d0
-	lea	_DAT_74538,a2
+	lea	_SndVoices,a2
 	adda.w	d0,a2
 	cmp.l	12(a2),d1
 	bne.w	_LAB_5ce3a
@@ -1614,7 +1614,7 @@ _LAB_5ce42:
 	bne.w	_LAB_5ce6a
 	move.l	_DAT_74816,d0
 	clr.l	_DAT_74816
-	btst	#0,_DAT_74811
+	btst	#0,_SndFlags
 	beq.w	_LAB_5ce6a
 	bsr.w	_FUN_5c71a
 	moveq	#1,d0
@@ -1754,8 +1754,8 @@ _LAB_5cf78:
 	cmpi.w	#2,d2
 	beq.w	_LAB_5cfd2
 	movea.l	_SysBase,a6
-	lea	_DAT_7475c,a2
-	move.l	a2,_DAT_747ca
+	lea	_SndSampleSlots,a2
+	move.l	a2,_SndNextSampleSlot
 	move.w	_DAT_747fc,d3
 	bra.w	_LAB_5cfb2
 _LAB_5cf98:
@@ -1830,11 +1830,11 @@ _LAB_5d01e:
 	move.w	d0,d1
 	andi.w	#1,d0
 	move.w	d0,_MusicFilterOn
-	bclr	#3,_DAT_74811
+	bclr	#3,_SndFlags
 	bclr	#3,_MusicFading
 	btst	#1,d1
 	beq.w	_LAB_5d08a
-	bset	#3,_DAT_74811
+	bset	#3,_SndFlags
 	bset	#3,_MusicFading
 _LAB_5d08a:
 	btst	#$f,d1
@@ -1851,7 +1851,7 @@ _LAB_5d09e:
 	cmp.l	d0,d3
 	bne.w	_LAB_5d294
 	move.w	(sp),d5
-	lea	_DAT_7475c,a3
+	lea	_SndSampleSlots,a3
 	bra.w	_LAB_5d132
 _LAB_5d0b8:
 	move.l	a2,d1
@@ -2026,7 +2026,7 @@ _LAB_5d2a4:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5d2a8:
-	tst.l	_DAT_74886
+	tst.l	_SndAudioDevice
 	bne.w	_LAB_5d2b4
 	moveq	#0,d0
 	rts

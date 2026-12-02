@@ -16,7 +16,6 @@ void FUN_55618(void);
 #include "sasc_startup.h"
 #include "sasc_strings.h"
 #include "runtime_lib.h"
-#include "sound_driver_init.h"
 #include "sound_driver.h"
 #include "memorize_spells.h"
 #include "camp_cast_menu.h"
@@ -346,5 +345,6 @@ void FUN_55618(void);
 #include "wait_gadget_event.h"
 #include "slider.h"
 #include "console_input.h"
+#include "sound_driver_init.h"
 
 #endif

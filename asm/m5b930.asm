@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_5b930
+	xdef	_SndPitchTable
 
 	section	text,code
-_LAB_5b930:
+_SndPitchTable:
 	dc.b	$00,$00,$00,$b2,$01,$64,$02,$17,$02,$ca,$03,$7d,$04,$31,$04,$e6
 	dc.b	$05,$9b,$06,$51,$07,$07,$07,$bd,$08,$74,$09,$2c,$09,$e4,$0a,$9c
 	dc.b	$0b,$56,$0c,$0f,$0c,$c9,$0d,$84,$0e,$3f,$0e,$fa,$0f,$b6,$10,$73
