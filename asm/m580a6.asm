@@ -4,249 +4,34 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_580a6
-	xdef	_GadgetHandler3
-	xdef	_GadgetHandler6
-	xdef	_LAB_58756
-	xref	_DrawGadgetFrame
-	xref	_GadgetDefaultHandler
+	xdef	_StrCharFormat
+	xdef	_MsgGadgetNoMemory
 	xref	_GadgetHandler2
+	xref	_GadgetHandler3
 	xref	_GadgetHandler4
 	xref	_GadgetHandler5
+	xref	_GadgetHandler6
 	xref	_GadgetHandler7
 	xref	_InitGadgets
-	xref	_ALV_70888
-	xref	_ALV_7090c
-	xref	_ALV_70bb8
-	xref	_ALV_70bc4
-	xref	_ALV_70bee
-	xref	_DAT_73f4a
-	xref	_GadgetTable
 
 	section	text,code
-_LAB_580a6:
+_StrCharFormat:
 	dc.b	$25,$63,$00,$00
 
 ; _GadgetHandler2 [$580aa-$581e4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GadgetHandler3   [$581e4]
-; called from: $73f4e, _GadgetHandler2, _GadgetHandler4
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
-;----------------------------------------------------------------------
-_GadgetHandler3:
-	link.w	a5,#$fff8
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.w	12(a5),d5
-	move.w	14(a5),d3
-	move.w	16(a5),d4
-	move.w	d5,d0
-	bra.w	_LAB_58356
-_LAB_58202:
-	move.w	#$10,-(sp)
-	move.l	a2,-(sp)
-	jsr	_DrawGadgetFrame
-	addq.w	#6,sp
-	bra.w	_LAB_58368
-_LAB_58212:
-	move.b	28(a2),d0
-	andi.b	#3,d0
-	beq.w	_LAB_58226
-	moveq	#0,d0
-_LAB_5821e:
-	movem.l	(sp)+,d2-d5/a2-a3
-	unlk	a5
-	rts
-_LAB_58226:
-	tst.w	26(a2)
-	beq.w	_LAB_58280
-	pea	-8(a5)
-	pea	-6(a5)
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	26(a2),d0
-	andi.w	#$3ff,d0
-	move.w	d0,-(sp)
-	move.w	26(a2),d0
-	moveq	#$a,d1
-	asr.w	d1,d0
-	move.w	d0,-(sp)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_7090c(a4)                     ; far call -> _ImageScreenRect
-	move.w	-2(a5),d0
-	cmp.w	d3,d0
-	lea	24(sp),sp
-	bgt.w	_LAB_58280
-	cmp.w	-6(a5),d3
-	bge.w	_LAB_58280
-	move.w	-4(a5),d0
-	cmp.w	d4,d0
-	bgt.w	_LAB_58280
-	cmp.w	-8(a5),d4
-	bge.w	_LAB_58280
-	moveq	#1,d0
-	bra.w	_LAB_5821e
-_LAB_58280:
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	cmp.w	-2(a5),d3
-	lea	12(sp),sp
-	blt.w	_LAB_582a4
-	cmp.w	-4(a5),d4
-	bge.w	_LAB_582aa
-_LAB_582a4:
-	moveq	#0,d0
-	bra.w	_LAB_5821e
-_LAB_582aa:
-	tst.l	12(a2)
-	beq.w	_LAB_582be
-	move.l	12(a2),-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,d2
-	addq.w	#4,sp
-	bra.w	_LAB_582c0
-_LAB_582be:
-	moveq	#0,d2
-_LAB_582c0:
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	d2,d0
-	add.w	22(a2),d0
-	asl.w	#2,d0
-	addi.w	#$1f48,d0
-	move.w	d0,-(sp)
-	move.w	#$1f44,-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bc4(a4)                     ; far call -> _FUN_5a3dc
-	cmp.w	-2(a5),d3
-	lea	16(sp),sp
-	bge.w	_LAB_582fa
-	cmp.w	-4(a5),d4
-	bge.w	_LAB_582fa
-	moveq	#1,d0
-	bra.w	_LAB_582fc
-_LAB_582fa:
-	moveq	#0,d0
-_LAB_582fc:
-	bra.w	_LAB_5821e
-_LAB_58300:
-	moveq	#0,d2
-	movea.l	a2,a3
-	bra.w	_LAB_5830e
-_LAB_58306:
-	addq.w	#1,d2
-	suba.l	#$20,a3
-_LAB_5830e:
-	movea.l	(a3),a0
-	cmpa.l	_DAT_73f4a(a4),a0
-	bne.w	_LAB_58306
-	clr.w	-(sp)
-	move.w	d2,-(sp)
-	move.w	#4,-(sp)
-	move.l	a3,-(sp)
-	jsr	_GadgetHandler2
-	tst.l	4(a2)
-	lea	10(sp),sp
-	beq.w	_LAB_58340
-	move.l	a2,d0
-	sub.l	_GadgetTable(a4),d0
-	asr.l	#5,d0
-	move.w	d0,-(sp)
-	movea.l	4(a2),a0
-	jsr	(a0)
-	addq.w	#2,sp
-_LAB_58340:
-	bra.w	_LAB_58368
-_LAB_58342:
-	move.w	d4,-(sp)
-	move.w	d3,-(sp)
-	move.w	d5,-(sp)
-	move.l	a2,-(sp)
-	jsr	_GadgetDefaultHandler
-	lea	10(sp),sp
-	bra.w	_LAB_5821e
-_LAB_58356:
-	subq.w	#1,d0
-	beq.w	_LAB_58202
-	subq.w	#1,d0
-	beq.w	_LAB_58212
-	subq.w	#2,d0
-	beq.w	_LAB_58300
-	bra.w	_LAB_58342
-_LAB_58368:
-	moveq	#0,d0
-	bra.w	_LAB_5821e
+; _GadgetHandler3 [$581e4-$5836e] is implemented in C (src/)
 
 ; _GadgetHandler4 [$5836e-$584a0] is implemented in C (src/)
 
 ; _GadgetHandler5 [$584a0-$58642] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GadgetHandler6   [$58642]
-; called from: $73f5a
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) word
-;----------------------------------------------------------------------
-_GadgetHandler6:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	move.w	16(sp),d2
-	move.w	d2,d0
-	bra.w	_LAB_586b4
-_LAB_58652:
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bset	#7,d0
-	move.b	d0,(a0)
-	btst	#1,28(a2)
-	beq.w	_LAB_58670
-	moveq	#0,d0
-_LAB_5866a:
-	movem.l	(sp)+,d2/a2
-	rts
-_LAB_58670:
-	move.w	22(a2),-(sp)
-	move.l	12(a2),-(sp)
-	tst.b	31(a2)
-	beq.w	_LAB_58686
-	moveq	#0,d0
-	move.b	31(a2),d0
-	bra.w	_LAB_5868a
-_LAB_58686:
-	move.w	#$f0,d0
-_LAB_5868a:
-	move.w	d0,-(sp)
-	move.w	18(a2),-(sp)
-	move.w	16(a2),-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	12(sp),sp
-	bra.w	_LAB_586ba
-_LAB_5869e:
-	move.w	20(sp),-(sp)
-	move.w	20(sp),-(sp)
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_GadgetDefaultHandler
-	lea	10(sp),sp
-	bra.w	_LAB_5866a
-_LAB_586b4:
-	subq.w	#1,d0
-	beq.w	_LAB_58652
-	bra.w	_LAB_5869e
-_LAB_586ba:
-	moveq	#0,d0
-	bra.w	_LAB_5866a
+; _GadgetHandler6 [$58642-$586be] is implemented in C (src/)
 
 ; _GadgetHandler7 [$586be-$5871c] is implemented in C (src/)
 
 ; _InitGadgets [$5871c-$58756] is implemented in C (src/)
-_LAB_58756:
+_MsgGadgetNoMemory:
 	dc.b	'Insufficient memory in DLInit'
 	dc.b	$0a,$00,$00
 

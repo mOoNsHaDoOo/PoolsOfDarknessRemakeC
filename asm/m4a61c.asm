@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4a9f6
-	xdef	_LAB_4a9f9
-	xdef	_LAB_4a9fd
+	xdef	_FmtTempleName
+	xdef	_FmtTempleMaxHp
+	xdef	_FmtTempleTitle
 	xref	_TempleRemoveCurse
 	xref	_TempleStoneToFlesh
 	xref	_TempleRestoration
@@ -21,11 +21,11 @@
 ; _TempleRestoration [$4a6e8-$4a74e] is implemented in C (src/)
 
 ; _TempleHealMenu [$4a74e-$4a9f6] is implemented in C (src/)
-_LAB_4a9f6:
+_FmtTempleName:
 	dc.b	$25,$73,$00
-_LAB_4a9f9:
+_FmtTempleMaxHp:
 	dc.b	$2f,$25,$73,$00
-_LAB_4a9fd:
+_FmtTempleTitle:
 	dc.b	'%s%s',0
 
 	end

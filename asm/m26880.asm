@@ -5,9 +5,9 @@
 	include	"pod.i"
 
 	xdef	_InstallEffectHandlers
-	xdef	_LAB_27010
-	xdef	_LAB_27017
-	xdef	_LAB_2701a
+	xdef	_FmtGlbName
+	xdef	_FmtEntryNumber
+	xdef	_MsgLoadingAsData
 	xref	_EndTurnEffect
 	xref	_BlessEffect
 	xref	_CurseEffect
@@ -21,9 +21,9 @@
 	xref	_CharmedEffect
 	xref	_LAB_24270
 	xref	_BarkskinEffect
-	xref	_FUN_2428a
+	xref	_EmptyEffectHandler
 	xref	_SlowPoisonEffect
-	xref	_FUN_242fa
+	xref	_EmptyEffectHandler2
 	xref	_ShieldEffect
 	xref	_ResistCharmEffect
 	xref	_ResistFireEffect
@@ -52,11 +52,11 @@
 	xref	_PrayerEffect
 	xref	_FireShieldHotEffect
 	xref	_FireShieldColdEffect
-	xref	_FUN_24f34
+	xref	_EmptyEffectHandler3
 	xref	_InvisibilityRingEffect
 	xref	_EffectGlobeOfInvulnerability
 	xref	_PetrifyingGaze
-	xref	_FUN_25160
+	xref	_EmptyEffectHandler4
 	xref	_EffectNeedsPlus3Weapon
 	xref	_EffectFireResistRing
 	xref	_EffectRegeneration
@@ -114,7 +114,7 @@
 	xref	_EffectMindBlank
 	xref	_EffectNeedsPlus2Weapon
 	xref	_EffectAutoSaveDamageBit4
-	xref	_FUN_269f0
+	xref	_EmptyEffectHandler5
 	xref	_EffectToggleItemEffect
 	xref	_StripChar
 	xref	_MakeFileName
@@ -216,7 +216,7 @@
 	xref	_DAT_77888
 	xref	_DAT_7788c
 	xref	_DAT_77890
-	xref	_DAT_77894
+	xref	_AttackHandler
 	xref	_DAT_77898
 	xref	_DAT_7789c
 	xref	_DAT_778a0
@@ -261,7 +261,7 @@
 
 ; _EffectAutoSaveDamageBit4 [$269de-$269f0] is implemented in C (src/)
 
-; _FUN_269f0 [$269f0-$269f2] is implemented in C (src/)
+; _EmptyEffectHandler5 [$269f0-$269f2] is implemented in C (src/)
 
 ; _EffectToggleItemEffect [$269f2-$26a40] is implemented in C (src/)
 
@@ -279,7 +279,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_7770c(a4)
 	lea	_DispellingEvilEffect,a0
 	move.l	a0,_DAT_77710(a4)
-	lea	_FUN_269f0,a0
+	lea	_EmptyEffectHandler5,a0
 	move.l	a0,_DAT_77714(a4)
 	lea	_ImmuneElectricityEffect,a0
 	move.l	a0,_DAT_77718(a4)
@@ -297,17 +297,17 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77730(a4)
 	lea	_BarkskinEffect,a0
 	move.l	a0,_DAT_77734(a4)
-	lea	_FUN_2428a,a0
+	lea	_EmptyEffectHandler,a0
 	move.l	a0,_DAT_77738(a4)
 	lea	_SlowPoisonEffect,a0
 	move.l	a0,_DAT_7773c(a4)
-	lea	_FUN_242fa,a0
+	lea	_EmptyEffectHandler2,a0
 	move.l	a0,_DAT_77740(a4)
 	lea	_ShieldEffect,a0
 	move.l	a0,_DAT_77744(a4)
 	lea	_ResistCharmEffect,a0
 	move.l	a0,_DAT_77748(a4)
-	lea	_FUN_269f0,a0
+	lea	_EmptyEffectHandler5,a0
 	move.l	a0,_DAT_7774c(a4)
 	lea	_ResistFireEffect,a0
 	move.l	a0,_DAT_77750(a4)
@@ -317,7 +317,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77758(a4)
 	lea	_SpiritualHammerEffect,a0
 	move.l	a0,_DAT_7775c(a4)
-	lea	_FUN_269f0,a0
+	lea	_EmptyEffectHandler5,a0
 	move.l	a0,_DAT_77760(a4)
 	lea	_InvisibleEffect,a0
 	move.l	a0,_DAT_77764(a4)
@@ -379,7 +379,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_777d4(a4)
 	lea	_FireShieldColdEffect,a0
 	move.l	a0,_DAT_777d8(a4)
-	lea	_FUN_24f34,a0
+	lea	_EmptyEffectHandler3,a0
 	move.l	a0,_DAT_777dc(a4)
 	lea	_InvisibilityRingEffect,a0
 	move.l	a0,_DAT_777e0(a4)
@@ -387,7 +387,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_777e4(a4)
 	lea	_PetrifyingGaze,a0
 	move.l	a0,_DAT_777e8(a4)
-	lea	_FUN_25160,a0
+	lea	_EmptyEffectHandler4,a0
 	move.l	a0,_DAT_777ec(a4)
 	lea	_EffectNeedsPlus3Weapon,a0
 	move.l	a0,_DAT_777f0(a4)
@@ -437,7 +437,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_77848(a4)
 	lea	_EffectPoisonAttackMinus2,a0
 	move.l	a0,_DAT_77858(a4)
-	lea	_FUN_269f0,a0
+	lea	_EmptyEffectHandler5,a0
 	move.l	a0,_DAT_7785c(a4)
 	lea	_EffectParalyzeAdjacentTarget,a0
 	move.l	a0,_DAT_77860(a4)
@@ -460,7 +460,7 @@ _InstallEffectHandlers:
 	lea	_EffectTerrifyAura,a0
 	move.l	a0,_DAT_77890(a4)
 	lea	_EffectDrainOneLevel,a0
-	move.l	a0,_DAT_77894(a4)
+	move.l	a0,_AttackHandler(a4)
 	lea	_EffectDrainTwoLevels,a0
 	move.l	a0,_DAT_77898(a4)
 	lea	_EffectNeedsPlus1Weapon,a0
@@ -475,7 +475,7 @@ _InstallEffectHandlers:
 	move.l	a0,_DAT_778ac(a4)
 	lea	_EffectFireDamage2d6,a0
 	move.l	a0,_DAT_778b0(a4)
-	lea	_FUN_269f0,a0
+	lea	_EmptyEffectHandler5,a0
 	move.l	a0,_DAT_778b4(a4)
 	lea	_EffectPaladinCureUses,a0
 	move.l	a0,_DAT_778b8(a4)
@@ -522,11 +522,11 @@ _InstallEffectHandlers:
 ; _ReadDataFileBlock [$26e6e-$26eea] is implemented in C (src/)
 
 ; _LoadDataFile [$26eea-$27010] is implemented in C (src/)
-_LAB_27010:
+_FmtGlbName:
 	dc.b	'%s.glb',0
-_LAB_27017:
+_FmtEntryNumber:
 	dc.b	$25,$64,$00
-_LAB_2701a:
+_MsgLoadingAsData:
 	dc.b	'Loading '
 	dc.b	$27,$25,$73,$27
 	dc.b	' as data',0

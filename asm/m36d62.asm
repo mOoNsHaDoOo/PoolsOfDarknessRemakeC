@@ -4,309 +4,40 @@
 
 	include	"pod.i"
 
-	xdef	_LoadGameFromWhere
-	xref	_RequestSaveDisk
-	xref	_LoadSavedGame
-	xref	_LoadImportParty
-	xref	_ALV_7036c
-	xref	_ALV_703a2
-	xref	_ALV_70498
-	xref	_ALV_704c2
-	xref	_ALV_7051c
-	xref	_ALV_706de
-	xref	_ALV_708ee
-	xref	_ALV_708f4
-	xref	_ALV_70a26
-	xref	_ALV_70a44
-	xref	_ALV_70a7a
-	xref	_ALV_70aaa
-	xref	_ALV_70ab6
-	xref	_DAT_734a2
-	xref	_DAT_734a6
-	xref	_DAT_7351a
-	xref	_DAT_73532
-	xref	_ImportPath
-	xref	_SpecialChoiceFlag
-	xref	_MenuEntries
-	xref	_GameMode
-	xref	_GameJustLoaded
-	xref	_CharacterSource
-	xref	_SaveSlotLetter
+	xdef	_ExtParty
+	xdef	_ExtSaved
+	xdef	_FmtSaveName
+	xdef	_SaveNameBase
+	xdef	_SecretSavePath
+	xdef	_MsgInsertSecretDisk
+	xdef	_OkExitMenu
+	xdef	_SecretSaveDiskPath
+	xdef	_SaveNamePrefix
+	xdef	_MsgLoading2
+	xref	_LoadGameFromWhere
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _LoadGameFromWhere   [$36d62]
-; called from: $7044c, _AdventureLoop, _LoadGameMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_LoadGameFromWhere:
-	link.w	a5,#$ffcc
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	move.w	#2,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	_DAT_7351a(a4),-(sp)
-	move.l	_DAT_734a2(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
-	move.b	d0,d2
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	22(sp),sp
-	bra.w	_LAB_36dd2
-_LAB_36da2:
-	move.b	#1,_CharacterSource(a4)
-	lea	_LAB_37044(pc),a3
-	bra.w	_LAB_36de0
-_LAB_36dae:
-	move.b	#2,_CharacterSource(a4)
-	lea	_LAB_37048(pc),a3
-	bra.w	_LAB_36de0
-_LAB_36dba:
-	movem.l	(sp)+,d2-d4/a2-a3
-	unlk	a5
-	rts
-_LAB_36dc2:
-	tst.b	_SpecialChoiceFlag(a4)
-	beq.w	_LAB_36dd0
-	cmpi.b	#$1b,d2
-	bne.w	_LAB_36dd0
-	bra.w	_LAB_36dba
-_LAB_36dd0:
-	bra.w	_LAB_36de0
-_LAB_36dd2:
-	tst.w	d0
-	beq.w	_LAB_36da2
-	subq.w	#1,d0
-	beq.w	_LAB_36dae
-	subq.w	#1,d0
-	beq.w	_LAB_36dba
-	bra.w	_LAB_36dc2
-_LAB_36de0:
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	-51(a5)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	pea	_LAB_37050(pc)
-	pea	_LAB_3704c(pc)
-	pea	-41(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	move.w	#1,-(sp)
-	move.l	a3,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70aaa(a4)                     ; far call -> _SetFileExtension
-	cmpi.b	#2,_CharacterSource(a4)
-	lea	30(sp),sp
-	bne.w	_LAB_36e80
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	a3,-(sp)
-	lea	_LAB_37057(pc),a0
-	move.l	a0,_ImportPath(a4)
-	move.l	_ImportPath(a4),-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
-	tst.b	d0
-	lea	14(sp),sp
-	bne.w	_LAB_36e7e
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
-	clr.w	-(sp)
-	clr.w	-(sp)
-	pea	_LAB_3708a(pc)
-	pea	_LAB_3706b(pc)
-	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
-	cmpi.b	#1,d0
-	lea	14(sp),sp
-	bne.w	_LAB_36e60
-	bra.w	_LAB_36dba
-_LAB_36e60:
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	a3,-(sp)
-	lea	_LAB_37092(pc),a0
-	move.l	a0,_ImportPath(a4)
-	move.l	_ImportPath(a4),-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
-	lea	14(sp),sp
-_LAB_36e7e:
-	bra.w	_LAB_36ea2
-_LAB_36e80:
-	jsr	_RequestSaveDisk
-	tst.b	d0
-	bne.w	_LAB_36e8c
-	bra.w	_LAB_36dba
-_LAB_36e8c:
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.l	a3,-(sp)
-	clr.l	-(sp)
-	move.w	#$53,-(sp)
-	jsr	_ALV_708ee(a4)                     ; far call -> _ScanDiskDirFirst
-	lea	14(sp),sp
-_LAB_36ea2:
-	pea	-52(a5)
-	jsr	_ALV_708f4(a4)                     ; far call -> _ScanDirNextFiltered
-	movea.l	d0,a2
-	tst.l	d0
-	addq.w	#4,sp
-	beq.w	_LAB_36ee4
-	move.l	a2,-(sp)
-	pea	_LAB_3709b(pc)
-	jsr	_ALV_70a7a(a4)                     ; far call -> _IsPrefixNoCase
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_36ee2
-	cmpi.b	#$41,6(a2)
-	blt.w	_LAB_36ee2
-	cmpi.b	#$4a,6(a2)
-	bgt.w	_LAB_36ee2
-	move.b	6(a2),d0
-	ext.w	d0
-	lea	-51(a5),a0
-	move.b	#1,-65(a0,d0.w)
-_LAB_36ee2:
-	bra.w	_LAB_36ea2
-_LAB_36ee4:
-	move.w	#$ff,-(sp)
-	move.w	#$28,-(sp)
-	pea	_MenuEntries(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	moveq	#0,d4
-	moveq	#0,d3
-	move.b	#$41,_SaveSlotLetter(a4)
-	addq.w	#8,sp
-	bra.w	_LAB_36f28
-_LAB_36f02:
-	move.b	_SaveSlotLetter(a4),d0
-	ext.w	d0
-	lea	-51(a5),a0
-	tst.b	-65(a0,d0.w)
-	beq.w	_LAB_36f22
-	moveq	#0,d0
-	move.b	d4,d0
-	add.l	d0,d0
-	lea	_MenuEntries(a4),a0
-	move.b	d3,0(a0,d0.l)
-	addq.b	#1,d4
-_LAB_36f22:
-	addq.b	#1,d3
-	addq.b	#1,_SaveSlotLetter(a4)
-_LAB_36f28:
-	cmpi.b	#$4a,_SaveSlotLetter(a4)
-	ble.w	_LAB_36f02
-	cmpi.b	#$ff,_MenuEntries(a4)
-	bne.w	_LAB_36f3c
-	bra.w	_LAB_36dba
-_LAB_36f3c:
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	_DAT_73532(a4),-(sp)
-	move.l	_DAT_734a6(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
-	move.b	d0,d2
-	tst.b	_SpecialChoiceFlag(a4)
-	lea	12(sp),sp
-	beq.w	_LAB_36f66
-	cmpi.b	#$1b,d2
-	bne.w	_LAB_36f66
-	move.b	#$1b,_SaveSlotLetter(a4)
-	bra.w	_LAB_36f70
-_LAB_36f66:
-	move.b	d2,d0
-	addi.b	#$41,d0
-	move.b	d0,_SaveSlotLetter(a4)
-_LAB_36f70:
-	cmpi.b	#$41,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$42,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$43,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$44,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$45,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$46,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$47,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$48,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$49,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$4a,_SaveSlotLetter(a4)
-	beq.w	_LAB_36fca
-	cmpi.b	#$1b,_SaveSlotLetter(a4)
-	bne.w	_LAB_36f3c
-_LAB_36fca:
-	cmpi.b	#$1b,_SaveSlotLetter(a4)
-	bne.w	_LAB_36fd6
-	bra.w	_LAB_36dba
-_LAB_36fd6:
-	move.w	#$2e,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70ab6(a4)                     ; far call -> _FindCharPtr
-	movea.l	d0,a0
-	move.b	_SaveSlotLetter(a4),-1(a0)
-	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	pea	_LAB_370a2(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$18,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.b	#1,_GameJustLoaded(a4)
-	move.b	_CharacterSource(a4),d0
-	ext.w	d0
-	lea	18(sp),sp
-	bra.w	_LAB_3702c
-_LAB_37014:
-	pea	-41(a5)
-	jsr	_LoadSavedGame
-	addq.w	#4,sp
-	bra.w	_LAB_37034
-_LAB_37020:
-	pea	-41(a5)
-	jsr	_LoadImportParty
-	addq.w	#4,sp
-	bra.w	_LAB_37034
-_LAB_3702c:
-	subq.w	#1,d0
-	beq.w	_LAB_37014
-	subq.w	#1,d0
-	beq.w	_LAB_37020
-_LAB_37034:
-	jsr	_ALV_706de(a4)                     ; far call -> _FlushKeys
-	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	clr.b	_GameMode(a4)
-	bra.w	_LAB_36dba
-_LAB_37044:
+; _LoadGameFromWhere [$36d62-$37044] is implemented in C (src/)
+_ExtParty:
 	dc.b	$70,$74,$79,$00
-_LAB_37048:
+_ExtSaved:
 	dc.b	$73,$61,$76,$00
-_LAB_3704c:
+_FmtSaveName:
 	dc.b	$25,$73,$58,$00
-_LAB_37050:
+_SaveNameBase:
 	dc.b	'SavGam',0
-_LAB_37057:
+_SecretSavePath:
 	dc.b	'/Secret Drawer/SAVE',0
-_LAB_3706b:
+_MsgInsertSecretDisk:
 	dc.b	'Place Secret save disk in DF0:',0
-_LAB_3708a:
+_OkExitMenu:
 	dc.b	'Ok Exit',0
-_LAB_37092:
+_SecretSaveDiskPath:
 	dc.b	'DF0:SAVE',0
-_LAB_3709b:
+_SaveNamePrefix:
 	dc.b	'SavGam',0
-_LAB_370a2:
+_MsgLoading2:
 	dc.b	'Loading...Please Wait',0
 
 	end

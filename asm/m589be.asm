@@ -4,105 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_DrawGadgets
-	xdef	_RunGadgets
-	xref	_WaitGadgetEvent
-	xref	_GadgetBroadcast
-	xref	_ALV_7088e
-	xref	_GadgetsDrawn
-	xref	_GadgetsActive
-	xref	_GadgetCount
-	xref	_GadgetTable
+	xdef	_MsgNotInDialog
+	xref	_DrawGadgets
+	xref	_RunGadgets
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _DrawGadgets   [$589be]
-; called from: $70b54, _ChooseIconBody, _ChooseIconHead, _IconEditorMain, _IconEditorUndoClick, _ListMenu, _PartyMenuGadgets, _PickRaceClassScreen ...
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_DrawGadgets:
-	movem.l	d2/a2,-(sp)
-	tst.b	_GadgetsDrawn(a4)
-	bne.w	_LAB_589e0
-	clr.w	-(sp)
-	move.w	_GadgetCount(a4),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_GadgetBroadcast
-	move.b	#1,_GadgetsDrawn(a4)
-	addq.w	#6,sp
-_LAB_589e0:
-	moveq	#0,d2
-	movea.l	_GadgetTable(a4),a2
-	bra.w	_LAB_58a0e
-_LAB_589e8:
-	tst.b	13(sp)
-	bne.w	_LAB_589fa
-	move.b	28(a2),d0
-	ext.w	d0
-	btst	#7,d0
-	bne.w	_LAB_58a06
-_LAB_589fa:
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	addq.w	#6,sp
-_LAB_58a06:
-	addq.w	#1,d2
-	adda.l	#$20,a2
-_LAB_58a0e:
-	cmp.w	_GadgetCount(a4),d2
-	blt.w	_LAB_589e8
-	movem.l	(sp)+,d2/a2
-	rts
+; _DrawGadgets [$589be-$58a1a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RunGadgets   [$58a1a]
-; called from: $70b5a, _AskRollScoresChoice, _ChooseIconBody, _ChooseIconHead, _IconEditorMain, _PartyMenuGadgets, _PickRaceClassScreen, _WaitPressReturn
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_RunGadgets:
-	movem.l	d2/a2,-(sp)
-	movea.l	12(sp),a2
-	tst.b	_GadgetsActive(a4)
-	bne.w	_LAB_58a34
-	pea	_LAB_58a70(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#4,sp
-	bra.w	_LAB_58a52
-_LAB_58a34:
-	tst.b	_GadgetsDrawn(a4)
-	bne.w	_LAB_58a52
-	clr.w	-(sp)
-	move.w	_GadgetCount(a4),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_GadgetBroadcast
-	move.b	#1,_GadgetsDrawn(a4)
-	addq.w	#6,sp
-_LAB_58a52:
-	jsr	_WaitGadgetEvent
-	move.w	d0,d2
-	blt.w	_LAB_58a60
-	move.w	d2,d0
-_LAB_58a5a:
-	movem.l	(sp)+,d2/a2
-	rts
-_LAB_58a60:
-	move.l	a2,d0
-	beq.w	_LAB_58a6e
-	jsr	(a2)
-	move.w	d0,d2
-	blt.w	_LAB_58a6e
-	move.w	d2,d0
-	bra.w	_LAB_58a5a
-_LAB_58a6e:
-	bra.w	_LAB_58a52
-_LAB_58a70:
+; _RunGadgets [$58a1a-$58a70] is implemented in C (src/)
+_MsgNotInDialog:
 	dc.b	'not in dialog in DLDialog',0
 
 	end

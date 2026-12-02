@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_35254
+	xdef	_MsgSaveError
+	xdef	_TryAgainMenuText
 	xref	_RetryFileAccess
 
 	section	text,code
 
 ; _RetryFileAccess [$351ea-$35254] is implemented in C (src/)
-_LAB_35254:
+_MsgSaveError:
 	dc.b	'Save error:',0
-_LAB_35260:
+_TryAgainMenuText:
 	dc.b	'Try again Exit',0
 	dc.b	$00
 

@@ -5,6 +5,7 @@
 	include	"pod.i"
 
 	xdef	_LAB_256b2
+	xdef	_MsgGoesBerserk2
 	xref	_EffectMagicallyHighlighted
 	xref	_EffectImmuneDragonBreath
 	xref	_EffectMagicalBootsSpeed
@@ -27,7 +28,7 @@ _LAB_256b2:
 ; _EffectImmuneDisease [$25742-$25756] is implemented in C (src/)
 
 ; _BerserkEffect [$25756-$2583e] is implemented in C (src/)
-_LAB_2583e:
+_MsgGoesBerserk2:
 	dc.b	'goes berserk',0
 	dc.b	$00
 

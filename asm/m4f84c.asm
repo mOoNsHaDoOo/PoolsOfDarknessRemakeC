@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4fa69
+	xdef	_SpinDiskFile
+	xdef	_TextDriveDF1
 	xref	_TryLoadFile
 
 	section	text,code
 
 ; _TryLoadFile [$4f84c-$4fa60] is implemented in C (src/)
-_LAB_4fa60:
+_SpinDiskFile:
 	dc.b	'spindisk',0
-_LAB_4fa69:
+_TextDriveDF1:
 	dc.b	$44,$46,$31,$00,$00
 
 	end

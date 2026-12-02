@@ -4,27 +4,31 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_316e4
-	xdef	_LAB_3187c
+	xdef	_EmptyViewTitle
+	xdef	_MsgMustBeUnreadied
+	xdef	_MsgScribeFromScroll
+	xdef	_MsgOkToLoseIt
+	xdef	_MsgScribeFromBundle
+	xdef	_MsgOkToLoseIt2
 	xref	_CharacterViewMenu
 	xref	_AskLoseScrollSpells
 
 	section	text,code
 
 ; _CharacterViewMenu [$3149e-$316e4] is implemented in C (src/)
-_LAB_316e4:
+_EmptyViewTitle:
 	dc.b	$00,$00
 
 ; _AskLoseScrollSpells [$316e6-$3187c] is implemented in C (src/)
-_LAB_3187c:
+_MsgMustBeUnreadied:
 	dc.b	'Must be unreadied',0
-_LAB_3188e:
+_MsgScribeFromScroll:
 	dc.b	' was going to scribe from that scroll',0
-_LAB_318b4:
+_MsgOkToLoseIt:
 	dc.b	'is it Okay to lose it? ',0
-_LAB_318cc:
+_MsgScribeFromBundle:
 	dc.b	' was going to scribe from that bundle',0
-_LAB_318f2:
+_MsgOkToLoseIt2:
 	dc.b	'is it Okay to lose it? ',0
 
 	end

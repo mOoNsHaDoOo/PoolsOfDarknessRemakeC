@@ -4,21 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40724
-	xdef	_LAB_407ee
+	xdef	_NoMsgBurningHands
+	xdef	_MsgCharmUnaffected
+	xdef	_MsgIsCharmed
 	xref	_SpellBurningHands
 	xref	_SpellCharmPerson
 
 	section	text,code
 
 ; _SpellBurningHands [$406f0-$40724] is implemented in C (src/)
-_LAB_40724:
+_NoMsgBurningHands:
 	dc.b	$00,$00
 
 ; _SpellCharmPerson [$40726-$407e0] is implemented in C (src/)
-_LAB_407e0:
+_MsgCharmUnaffected:
 	dc.b	'is unaffected',0
-_LAB_407ee:
+_MsgIsCharmed:
 	dc.b	'is charmed',0
 	dc.b	$00
 

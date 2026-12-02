@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3240a
-	xdef	_LAB_3241b
+	xdef	_MsgTradeWithWhom
+	xdef	_MsgOverloaded
 	xref	_TradeItem
 
 	section	text,code
 
 ; _TradeItem [$3237a-$3240a] is implemented in C (src/)
-_LAB_3240a:
+_MsgTradeWithWhom:
 	dc.b	'Trade with whom?',0
-_LAB_3241b:
+_MsgOverloaded:
 	dc.b	'Overloaded',0
 
 	end

@@ -4,83 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_ParseCoinType
-	xref	_ALV_70be8
+	xdef	_TextGems
+	xdef	_TextPlatinum
+	xdef	_TextPlatinum2
+	xdef	_TextJewelry
+	xref	_ParseCoinType
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _ParseCoinType   [$3bdf0]
-; called from: $7054e, _ChooseCoinType, _TakeMoney, _TradeMoney
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_ParseCoinType:
-	movem.l	d2-d3/a2-a3,-(sp)
-	movea.l	20(sp),a2
-	movea.l	24(sp),a3
-	moveq	#1,d2
-_LAB_3bdfe:
-	moveq	#0,d0
-	move.b	d2,d0
-	cmpi.b	#$20,-1(a2,d0.w)
-	bne.w	_LAB_3be0e
-	addq.b	#1,d2
-	bra.w	_LAB_3bdfe
-_LAB_3be0e:
-	moveq	#0,d0
-	move.b	d2,d0
-	move.b	-1(a2,d0.w),d0
-	ext.w	d0
-	bra.w	_LAB_3be5a
-_LAB_3be1a:
-	moveq	#1,d3
-	pea	_LAB_3be76(pc)
-	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_3be6c
-_LAB_3be2a:
-	pea	_LAB_3be7c(pc)
-	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#0,d3
-	addq.w	#8,sp
-	bra.w	_LAB_3be6c
-_LAB_3be3a:
-	pea	_LAB_3be86(pc)
-	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#0,d3
-	addq.w	#8,sp
-	bra.w	_LAB_3be6c
-_LAB_3be4a:
-	pea	_LAB_3be90(pc)
-	move.l	a3,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#2,d3
-	addq.w	#8,sp
-	bra.w	_LAB_3be6c
-_LAB_3be5a:
-	subi.w	#$47,d0
-	beq.w	_LAB_3be1a
-	subq.w	#3,d0
-	beq.w	_LAB_3be4a
-	subq.w	#6,d0
-	beq.w	_LAB_3be2a
-	subq.w	#3,d0
-	beq.w	_LAB_3be3a
-_LAB_3be6c:
-	move.b	d3,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
-_LAB_3be76:
+; _ParseCoinType [$3bdf0-$3be76] is implemented in C (src/)
+_TextGems:
 	dc.b	'Gems ',0
-_LAB_3be7c:
+_TextPlatinum:
 	dc.b	'Platinum ',0
-_LAB_3be86:
+_TextPlatinum2:
 	dc.b	'Platinum ',0
-_LAB_3be90:
+_TextJewelry:
 	dc.b	'Jewelry ',0
 	dc.b	$00
 

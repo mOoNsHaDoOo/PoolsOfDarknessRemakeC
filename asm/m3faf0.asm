@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3fc90
-	xdef	_LAB_3fc94
+	xdef	_DiskNamePod
+	xdef	_ModuleFileName
 	xref	_PlaySound
 	xref	_LoadModuleFromFile
 	xref	_LoadMusicData
@@ -17,9 +17,9 @@
 ; _LoadModuleFromFile [$3fc0e-$3fc3e] is implemented in C (src/)
 
 ; _LoadMusicData [$3fc3e-$3fc90] is implemented in C (src/)
-_LAB_3fc90:
+_DiskNamePod:
 	dc.b	$50,$6f,$64,$00
-_LAB_3fc94:
+_ModuleFileName:
 	dc.b	'pod.mx',0
 	dc.b	$00
 

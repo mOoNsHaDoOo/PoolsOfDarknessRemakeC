@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3f7b6
-	xdef	_LAB_3f7c2
-	xdef	_LAB_3f7d0
-	xdef	_LAB_3f7dc
+	xdef	_FmtBuysMany
+	xdef	_FmtBuysOne
+	xdef	_FmtBuysManyPooled
+	xdef	_FmtBuysOnePooled
 	xref	_ShopBuyItem
 
 	section	text,code
 
 ; _ShopBuyItem [$3f560-$3f7b6] is implemented in C (src/)
-_LAB_3f7b6:
+_FmtBuysMany:
 	dc.b	'%s buys %s ',0
-_LAB_3f7c2:
+_FmtBuysOne:
 	dc.b	'%s buys a %s ',0
-_LAB_3f7d0:
+_FmtBuysManyPooled:
 	dc.b	'%s buys %s ',0
-_LAB_3f7dc:
+_FmtBuysOnePooled:
 	dc.b	'%s buys a %s ',0
 
 	end

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2b3f2
+	xdef	_MsgDisposingNil
 	xref	_FreePlayer
 
 	section	text,code
 
 ; _FreePlayer [$2b2ea-$2b3f2] is implemented in C (src/)
-_LAB_2b3f2:
+_MsgDisposingNil:
 	dc.b	'disposing a nil char',0
 	dc.b	$00
 

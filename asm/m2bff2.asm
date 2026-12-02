@@ -7,24 +7,12 @@
 	xdef	_FUN_2bff2
 	xdef	_LAB_2bff3
 	xdef	_LAB_2bff4
-	xdef	_LoadPicture
+	xdef	_FmtLibraryName
+	xdef	_FmtPictureName
 	xref	_FreePicture
 	xref	_ReadPictureBlock
 	xref	_SetPictureGroup
-	xref	_ALV_708e2
-	xref	_ALV_708fa
-	xref	_ALV_7092a
-	xref	_ALV_70a44
-	xref	_ALV_70a50
-	xref	_ALV_70be8
-	xref	_ALV_70bee
-	xref	_PictureGroup
-	xref	_DAT_74d7c
-	xref	_DAT_74d7e
-	xref	_DAT_74d82
-	xref	_DAT_74d84
-	xref	_PictureLoadId
-	xref	_PictureSlots
+	xref	_LoadPicture
 
 	section	text,code
 
@@ -44,153 +32,10 @@ _LAB_2bff4	equ	_FUN_2bff2+2
 
 ; _SetPictureGroup [$2c166-$2c16e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _LoadPicture   [$2c16e]
-; called from: $702f0, _DrawSkyGround, _InitGame, _LoadBackdrop, _LoadBigPic, _LoadCombatSprites, _LoadCombatTileset, _LoadMapIconSet ...
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) ptr
-;----------------------------------------------------------------------
-_LoadPicture:
-	link.w	a5,#$ffa6
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	move.b	13(a5),d5
-	movea.l	18(a5),a3
-	tst.l	(a3)
-	beq.w	_LAB_2c18e
-	move.l	a3,-(sp)
-	jsr	_FreePicture
-	addq.w	#4,sp
-_LAB_2c18e:
-	moveq	#0,d2
-	bra.w	_LAB_2c194
-_LAB_2c192:
-	addq.w	#1,d2
-_LAB_2c194:
-	cmpi.w	#$10,d2
-	bge.w	_LAB_2c1b0
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_PictureSlots(a4),a0
-	tst.w	0(a0,d0.l)
-	bge.w	_LAB_2c192
-_LAB_2c1b0:
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_PictureSlots(a4),a0
-	add.l	a0,d0
-	move.l	d0,(a3)
-	move.w	d2,d0
-	addq.w	#2,d0
-	movea.l	(a3),a0
-	move.w	d0,(a0)
-	moveq	#0,d0
-	move.b	d5,d0
-	movea.l	(a3),a0
-	move.w	d0,2(a0)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	move.w	d0,d3
-	subq.w	#1,d3
-	move.b	0(a2,d3.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a50(a4)                     ; far call -> _IsDigitChar
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_2c2c2
-	movea.l	(a3),a0
-	clr.w	2(a0)
-	move.b	0(a2,d3.w),d0
-	ext.w	d0
-	move.w	d0,d4
-	subi.w	#$30,d4
-	move.l	a2,-(sp)
-	pea	-89(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	-89(a5),a0
-	clr.b	0(a0,d3.w)
-	pea	-89(a5)
-	pea	_LAB_2c2e0(pc)
-	pea	-79(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	move.l	a2,-(sp)
-	pea	-89(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	clr.b	-85(a5)
-	moveq	#0,d0
-	move.b	d5,d0
-	move.w	d0,-(sp)
-	move.w	d4,-(sp)
-	pea	-89(a5)
-	pea	_LAB_2c2e7(pc)
-	pea	-89(a5)
-	jsr	_ALV_70a44(a4)                     ; far call -> _FormatTo
-	move.w	d2,d0
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	pea	-89(a5)
-	jsr	_ALV_7092a(a4)                     ; far call -> _SetupResourceGroup
-	tst.b	d0
-	lea	50(sp),sp
-	bne.w	_LAB_2c2c0
-	lea	-89(a5),a0
-	move.l	a0,_DAT_74d7e(a4)
-	moveq	#0,d0
-	move.b	d5,d0
-	move.w	d0,_PictureLoadId(a4)
-	move.w	d2,d0
-	addq.w	#2,d0
-	move.w	d0,_DAT_74d84(a4)
-	move.w	d4,_DAT_74d82(a4)
-	cmpi.b	#3,15(a5)
-	bne.w	_LAB_2c28c
-	moveq	#1,d0
-	bra.w	_LAB_2c28e
-_LAB_2c28c:
-	moveq	#0,d0
-_LAB_2c28e:
-	move.b	d0,_DAT_74d7c(a4)
-	tst.b	_DAT_74d7c(a4)
-	beq.w	_LAB_2c2a6
-	cmpi.b	#$f,17(a5)
-	bne.w	_LAB_2c2a6
-	move.b	#2,_DAT_74d7c(a4)
-_LAB_2c2a6:
-	pea	_ReadPictureBlock
-	clr.w	-(sp)
-	pea	-79(a5)
-	move.b	_PictureGroup(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708e2(a4)                     ; far call -> _LoadFromDisk
-	lea	12(sp),sp
-_LAB_2c2c0:
-	bra.w	_LAB_2c2d8
-_LAB_2c2c2:
-	move.w	d2,d0
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	move.b	_PictureGroup(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708fa(a4)                     ; far call -> _LoadTileLibrary
-	addq.w	#8,sp
-_LAB_2c2d8:
-	movem.l	(sp)+,d2-d5/a2-a3
-	unlk	a5
-	rts
-_LAB_2c2e0:
+; _LoadPicture [$2c16e-$2c2e0] is implemented in C (src/)
+_FmtLibraryName:
 	dc.b	'%s.tlb',0
-_LAB_2c2e7:
+_FmtPictureName:
 	dc.b	'%s%d%03d',0
 
 	end

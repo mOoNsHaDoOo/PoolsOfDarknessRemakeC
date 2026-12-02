@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42630
+	xdef	_MsgIsSlain2
+	xdef	_MsgSlayUnaffected
 	xref	_SpellSlayLiving
 
 	section	text,code
 
 ; _SpellSlayLiving [$42584-$42630] is implemented in C (src/)
-_LAB_42630:
+_MsgIsSlain2:
 	dc.b	'is slain',0
-_LAB_42639:
+_MsgSlayUnaffected:
 	dc.b	'is unaffected',0
 	dc.b	$00
 

@@ -21,9 +21,9 @@
 	xref	_DoIO
 	xref	_FreeMem
 	xref	_PartyOrderMoving
-	xref	_DAT_7573e
-	xref	_DAT_75746
-	xref	_DAT_7574a
+	xref	_KeypadKeyMap
+	xref	_ConsoleRequest2
+	xref	_ConsoleRequest1
 	xref	_DOSBase
 	xref	_StartupStackPtr
 	xref	_SysBase
@@ -44,22 +44,22 @@ _CloseConsole:
 ; stack parameters: none
 ;----------------------------------------------------------------------
 _FUN_5a2de:
-	move.l	_DAT_7574a(a4),-(sp)
+	move.l	_ConsoleRequest1(a4),-(sp)
 	jsr	_CloseDevice
-	movea.l	_DAT_7574a(a4),a0
+	movea.l	_ConsoleRequest1(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_DeletePort
-	move.l	_DAT_7574a(a4),-(sp)
+	move.l	_ConsoleRequest1(a4),-(sp)
 	jsr	_DeleteStdIO
-	move.l	_DAT_75746(a4),-(sp)
+	move.l	_ConsoleRequest2(a4),-(sp)
 	jsr	_CloseDevice
-	movea.l	_DAT_75746(a4),a0
+	movea.l	_ConsoleRequest2(a4),a0
 	move.l	14(a0),-(sp)
 	jsr	_DeletePort
-	move.l	_DAT_75746(a4),-(sp)
+	move.l	_ConsoleRequest2(a4),-(sp)
 	jsr	_DeleteStdIO
 	pea	($100).w
-	move.l	_DAT_7573e(a4),-(sp)
+	move.l	_KeypadKeyMap(a4),-(sp)
 	jsr	_FreeMem
 	lea	32(sp),sp
 	rts

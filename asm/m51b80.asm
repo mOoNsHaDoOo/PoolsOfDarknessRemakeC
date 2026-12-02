@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51c06
-	xdef	_LAB_51c24
+	xdef	_MsgLBIBaseBadLib
+	xdef	_MsgAddrInvalidItem
 	xref	_GlibEntryAddr
 
 	section	text,code
 
 ; _GlibEntryAddr [$51b80-$51c06] is implemented in C (src/)
-_LAB_51c06:
+_MsgLBIBaseBadLib:
 	dc.b	'LBIBase: Invalid Library File',0
-_LAB_51c24:
+_MsgAddrInvalidItem:
 	dc.b	'Invalid item (%d/%d)',0
 	dc.b	$00
 

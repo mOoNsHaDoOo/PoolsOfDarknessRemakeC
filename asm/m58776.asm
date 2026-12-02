@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_589a0
+	xdef	_MsgTooManyGadgets
 	xref	_MainHookNop
 	xref	_SetGadgetClass
 	xref	_BeginGadgets
@@ -19,7 +19,7 @@
 ; _BeginGadgets [$587b0-$587c6] is implemented in C (src/)
 
 ; _AddUiGadget [$587c6-$589a0] is implemented in C (src/)
-_LAB_589a0:
+_MsgTooManyGadgets:
 	dc.b	'To many dialog items (%d/%d)',0
 	dc.b	$00
 

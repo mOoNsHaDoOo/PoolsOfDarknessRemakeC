@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_21218
+	xdef	_FmtAppendHotkey
 	xref	_ParseMenuHotkeys
 
 	section	text,code
 
 ; _ParseMenuHotkeys [$21160-$21218] is implemented in C (src/)
-_LAB_21218:
+_FmtAppendHotkey:
 	dc.b	'%s%c',0
 	dc.b	$00
 

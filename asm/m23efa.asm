@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgParalyzedByPoison
 	xref	_CheckDamageTypeImmunity
 	xref	_ParalyzingPoison
 
@@ -12,7 +13,7 @@
 ; _CheckDamageTypeImmunity [$23efa-$23f46] is implemented in C (src/)
 
 ; _ParalyzingPoison [$23f46-$23f9a] is implemented in C (src/)
-_LAB_23f9a:
+_MsgParalyzedByPoison:
 	dc.b	'paralyzed by poison',0
 
 	end

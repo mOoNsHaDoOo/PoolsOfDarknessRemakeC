@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgLostAnImage
 	xref	_InvisibleEffect
 	xref	_EffectToHitPlus1FlagBit7
 	xref	_MirrorImageEffect
@@ -15,7 +16,7 @@
 ; _EffectToHitPlus1FlagBit7 [$2461a-$24654] is implemented in C (src/)
 
 ; _MirrorImageEffect [$24654-$2470c] is implemented in C (src/)
-_LAB_2470c:
+_MsgLostAnImage:
 	dc.b	'lost an image',0
 
 	end

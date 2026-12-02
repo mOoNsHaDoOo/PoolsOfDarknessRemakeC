@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_436f2
+	xdef	_MsgNoLongerStatue
+	xdef	_MsgStoneToFlesh
 	xref	_SpellStoneToFlesh
 
 	section	text,code
 
 ; _SpellStoneToFlesh [$4358a-$436dc] is implemented in C (src/)
-_LAB_436dc:
+_MsgNoLongerStatue:
 	dc.b	'is no longer a statue',0
-_LAB_436f2:
+_MsgStoneToFlesh:
 	dc.b	$00,$00
 
 	end

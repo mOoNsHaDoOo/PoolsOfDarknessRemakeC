@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3657a
-	xdef	_LAB_3657d
-	xdef	_LAB_36588
+	xdef	_ExtPc
+	xdef	_FmtUpdateFile
+	xdef	_MsgNewFileName
 	xref	_ConvertImportCharacter
 	xref	_LoadCharacter
 	xref	_WriteCharacterFile
@@ -21,11 +21,11 @@
 ; _WriteCharacterFile [$36310-$3643e] is implemented in C (src/)
 
 ; _SaveCharacter [$3643e-$3657a] is implemented in C (src/)
-_LAB_3657a:
+_ExtPc:
 	dc.b	$70,$63,$00
-_LAB_3657d:
+_FmtUpdateFile:
 	dc.b	'Update %s?',0
-_LAB_36588:
+_MsgNewFileName:
 	dc.b	'New file name:',0
 	dc.b	$00
 

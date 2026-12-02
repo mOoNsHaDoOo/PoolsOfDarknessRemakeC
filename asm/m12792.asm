@@ -4,21 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_AdvanceTime
-	xdef	_LAB_12bc2
-	xdef	_LAB_12bc6
-	xdef	_PrintRestTime
+	xdef	_FmtTwoDigitsPadded
+	xdef	_FmtTwoDigits
+	xdef	_MsgRestTime
+	xdef	_TextColon
 	xref	_SetGameTime
 	xref	_ExpireEffects
 	xref	_CarryTimeUnits
 	xref	_NormalizeRestTime
+	xref	_AdvanceTime
 	xref	_DecrementRestTime
 	xref	_TwoDigits
-	xref	_ALV_7036c
-	xref	_GameVars
-	xref	_RestTimeField
-	xref	_RestMinutes
-	xref	_RestTensOfMinutes
+	xref	_PrintRestTime
 
 	section	text,code
 
@@ -30,188 +27,20 @@
 
 ; _NormalizeRestTime [$129c0-$129f6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AdvanceTime   [$129f6]
-; called from: $70026, _AskStopResting, _EclClock, _EndCombatRound, _ExploreMenu, _MoveOverland, _WalkForward
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_AdvanceTime:
-	link.w	a5,#$fff2
-	movem.l	d2-d5,-(sp)
-	move.b	9(a5),d4
-	move.b	11(a5),d5
-	moveq	#0,d2
-	bra.w	_LAB_12a2a
-_LAB_12a0a:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d1
-	move.b	5(a0,d0.w),d1
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	-14(a5),a0
-	move.w	d1,0(a0,d0.l)
-	addq.b	#1,d2
-_LAB_12a2a:
-	cmpi.b	#6,d2
-	ble.w	_LAB_12a0a
-	moveq	#1,d3
-	bra.w	_LAB_12a52
-_LAB_12a34:
-	move.b	d5,d0
-	ext.w	d0
-	ext.l	d0
-	movea.l	d0,a0
-	adda.l	a0,a0
-	lea	-14(a5),a1
-	adda.l	a1,a0
-	addq.w	#1,(a0)
-	pea	-14(a5)
-	jsr	_CarryTimeUnits
-	addq.w	#4,sp
-	addq.b	#1,d3
-_LAB_12a52:
-	cmp.b	d4,d3
-	bls.w	_LAB_12a34
-	moveq	#0,d2
-	bra.w	_LAB_12a76
-_LAB_12a5a:
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	-14(a5),a0
-	move.b	d2,d1
-	ext.w	d1
-	movea.l	_GameVars(a4),a1
-	move.b	1(a0,d0.l),5(a1,d1.w)
-	addq.b	#1,d2
-_LAB_12a76:
-	cmpi.b	#6,d2
-	ble.w	_LAB_12a5a
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	jsr	_ExpireEffects
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _AdvanceTime [$129f6-$12a96] is implemented in C (src/)
 
 ; _DecrementRestTime [$12a96-$12b80] is implemented in C (src/)
 
 ; _TwoDigits [$12b80-$12bc2] is implemented in C (src/)
-_LAB_12bc2:
+_FmtTwoDigitsPadded:
 	dc.b	$30,$25,$64,$00
-_LAB_12bc6:
+_FmtTwoDigits:
 	dc.b	$25,$64,$00,$00
 
-;----------------------------------------------------------------------
-; _PrintRestTime   [$12bca]
-; called from: _AskStopResting, _MemorizeNextSpell, _RestNaturalHealing, _RestTimeMenu, _ScribeNextScroll
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_PrintRestTime:
-	link.w	a5,#$ffc8
-	movem.l	d2-d3,-(sp)
-	moveq	#0,d2
-	bra.w	_LAB_12bea
-_LAB_12bd6:
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	-14(a5),a0
-	move.w	#$a,0(a0,d0.l)
-	addq.b	#1,d2
-_LAB_12bea:
-	cmpi.b	#6,d2
-	ble.w	_LAB_12bd6
-	move.b	9(a5),d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	-14(a5),a0
-	move.w	#$f,0(a0,d0.l)
-	pea	_LAB_12ccc(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	moveq	#$b,d3
-	moveq	#4,d2
-	lea	12(sp),sp
-	bra.w	_LAB_12c84
-_LAB_12c24:
-	pea	-55(a5)
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_RestTimeField(a4),a0
-	move.w	0(a0,d0.l),-(sp)
-	jsr	_TwoDigits
-	pea	-55(a5)
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	-14(a5),a0
-	move.w	0(a0,d0.l),-(sp)
-	move.w	#$11,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_12cd7(pc)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$11,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	addq.w	#3,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	addq.b	#3,d3
-	lea	30(sp),sp
-	subq.b	#1,d2
-_LAB_12c84:
-	cmpi.b	#3,d2
-	bge.w	_LAB_12c24
-	pea	-55(a5)
-	move.w	_RestTensOfMinutes(a4),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	mulu.w	#$a,d0
-	add.w	_RestMinutes(a4),d0
-	move.w	d0,-(sp)
-	jsr	_TwoDigits
-	pea	-55(a5)
-	clr.w	-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	#$11,-(sp)
-	moveq	#0,d0
-	move.b	d3,d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	18(sp),sp
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
-_LAB_12ccc:
+; _PrintRestTime [$12bca-$12ccc] is implemented in C (src/)
+_MsgRestTime:
 	dc.b	'Rest Time:',0
-_LAB_12cd7:
+_TextColon:
 	dc.b	$3a,$00,$00
 
 	end

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40f26
+	xdef	_MsgIsWeakened2
 	xref	_SpellRayOfEnfeeblement
 
 	section	text,code
 
 ; _SpellRayOfEnfeeblement [$40f08-$40f26] is implemented in C (src/)
-_LAB_40f26:
+_MsgIsWeakened2:
 	dc.b	'is weakened',0
 
 	end

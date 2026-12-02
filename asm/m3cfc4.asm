@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_MinUnsignedWord
-	xdef	_LAB_3d0cc
-	xdef	_LAB_3d3be
-	xdef	_LAB_3d3dd
+	xdef	_FmtDecimal
+	xdef	_MsgNewSizeError
+	xdef	_MsgOutOfMemory
 	xref	_DrawOverlandParty
 	xref	_EraseOverlandParty
 	xref	_UpcaseChar
 	xref	_AbsByte
+	xref	_MinUnsignedWord
 	xref	_IntToText
 	xref	_SubString
 	xref	_StrLength
@@ -32,28 +32,10 @@
 
 ; _AbsByte [$3d07a-$3d098] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MinUnsignedWord   [$3d098]
-; called from: $70578, _ComputeCureTime
-; stack parameters: 4(sp) word, 6(sp) word
-;----------------------------------------------------------------------
-_MinUnsignedWord:
-	movem.l	d2-d4,-(sp)
-	move.w	16(sp),d3
-	move.w	18(sp),d4
-	cmp.w	d4,d3
-	bls.w	_LAB_3d0ac
-	move.w	d4,d2
-	bra.w	_LAB_3d0ae
-_LAB_3d0ac:
-	move.w	d3,d2
-_LAB_3d0ae:
-	move.w	d2,d0
-	movem.l	(sp)+,d2-d4
-	rts
+; _MinUnsignedWord [$3d098-$3d0b6] is implemented in C (src/)
 
 ; _IntToText [$3d0b6-$3d0cc] is implemented in C (src/)
-_LAB_3d0cc:
+_FmtDecimal:
 	dc.b	$25,$64,$00,$00
 
 ; _SubString [$3d0d0-$3d10a] is implemented in C (src/)
@@ -71,9 +53,9 @@ _LAB_3d0cc:
 ; _DeleteChars [$3d2ae-$3d302] is implemented in C (src/)
 
 ; _PoolAlloc [$3d302-$3d3be] is implemented in C (src/)
-_LAB_3d3be:
+_MsgNewSizeError:
 	dc.b	'New memory size error! (%d/%d)',0
-_LAB_3d3dd:
+_MsgOutOfMemory:
 	dc.b	'Out of dynamic memory! (%d/%d)',0
 
 	end

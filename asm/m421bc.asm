@@ -4,8 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_421ec
-	xdef	_LAB_4221e
+	xdef	_NoMsgWandMissiles
+	xdef	_NoMsgCauseSerious
+	xdef	_MsgIsUnpoisoned
+	xdef	_MsgPoisonUnaffected
 	xref	_WandOfMagicMissiles
 	xref	_SpellCauseSeriousWounds
 	xref	_SpellNeutralizePoison
@@ -13,17 +15,17 @@
 	section	text,code
 
 ; _WandOfMagicMissiles [$421bc-$421ec] is implemented in C (src/)
-_LAB_421ec:
+_NoMsgWandMissiles:
 	dc.b	$00,$00
 
 ; _SpellCauseSeriousWounds [$421ee-$4221e] is implemented in C (src/)
-_LAB_4221e:
+_NoMsgCauseSerious:
 	dc.b	$00,$00
 
 ; _SpellNeutralizePoison [$42220-$422cc] is implemented in C (src/)
-_LAB_422cc:
+_MsgIsUnpoisoned:
 	dc.b	'is unpoisoned',0
-_LAB_422da:
+_MsgPoisonUnaffected:
 	dc.b	'is unaffected',0
 
 	end

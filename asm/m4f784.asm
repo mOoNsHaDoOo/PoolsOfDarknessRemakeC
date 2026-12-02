@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4f83c
-	xdef	_LAB_4f841
-	xdef	_LAB_4f846
+	xdef	_TextDriveDF0
+	xdef	_TextSaveVolume
+	xdef	_TextDiskVolume
 	xref	_ReadFileToEnd
 	xref	_BuildDiskPath
 
@@ -15,11 +15,11 @@
 ; _ReadFileToEnd [$4f784-$4f7b0] is implemented in C (src/)
 
 ; _BuildDiskPath [$4f7b0-$4f83c] is implemented in C (src/)
-_LAB_4f83c:
+_TextDriveDF0:
 	dc.b	'DF0:',0
-_LAB_4f841:
+_TextSaveVolume:
 	dc.b	'SAVE',0
-_LAB_4f846:
+_TextDiskVolume:
 	dc.b	'DISKA',0
 
 	end

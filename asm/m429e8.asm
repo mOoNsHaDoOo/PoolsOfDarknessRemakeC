@@ -4,134 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_SpellFireShield
-	xref	_SpellDuration
-	xref	_ALV_70126
-	xref	_ALV_70162
-	xref	_ALV_70498
-	xref	_ALV_704d4
-	xref	_ALV_7051c
-	xref	_DAT_732aa
-	xref	_DAT_7348a
-	xref	_DAT_734fe
-	xref	_CurrentPlayer
+	xdef	_MsgHotShield
+	xdef	_NoMsgHotShield
+	xdef	_MsgColdShield
+	xdef	_NoMsgColdShield
+	xref	_SpellFireShield
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellFireShield   [$429e8]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellFireShield:
-	movem.l	d2-d3,-(sp)
-	moveq	#0,d2
-_LAB_429ee:
-	movea.l	_CurrentPlayer(a4),a0
-	tst.b	389(a0)
-	beq.w	_LAB_42a0c
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	subq.w	#1,d0
-	move.b	d0,d3
-	addq.w	#4,sp
-	bra.w	_LAB_42a2a
-_LAB_42a0c:
-	move.w	#1,-(sp)
-	jsr	_ALV_70498(a4)                     ; far call -> _MenuInitEntries
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	_DAT_734fe(a4),-(sp)
-	move.l	_DAT_7348a(a4),-(sp)
-	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
-	move.b	d0,d3
-	lea	14(sp),sp
-_LAB_42a2a:
-	moveq	#0,d0
-	move.b	d3,d0
-	bra.w	_LAB_42ae4
-_LAB_42a32:
-	pea	_LAB_42afc(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$55,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$32,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	pea	_LAB_42b09(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$55,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$70,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	moveq	#1,d2
-	lea	40(sp),sp
-	bra.w	_LAB_42af0
-_LAB_42a82:
-	pea	_LAB_42b0a(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$55,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$36,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	pea	_LAB_42b17(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$55,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$70,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	moveq	#1,d2
-	lea	40(sp),sp
-	bra.w	_LAB_42af0
-_LAB_42ad2:
-	move.w	#1,-(sp)
-	move.l	_DAT_732aa(a4),-(sp)
-	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
-	move.b	d0,d2
-	addq.w	#6,sp
-	bra.w	_LAB_42af0
-_LAB_42ae4:
-	tst.w	d0
-	beq.w	_LAB_42a32
-	subq.w	#1,d0
-	beq.w	_LAB_42a82
-	bra.w	_LAB_42ad2
-_LAB_42af0:
-	tst.b	d2
-	beq.w	_LAB_429ee
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_42afc:
+; _SpellFireShield [$429e8-$42afc] is implemented in C (src/)
+_MsgHotShield:
 	dc.b	'is Protected',0
-_LAB_42b09:
+_NoMsgHotShield:
 	dc.b	$00
-_LAB_42b0a:
+_MsgColdShield:
 	dc.b	'is Protected',0
-_LAB_42b17:
+_NoMsgColdShield:
 	dc.b	$00
 
 	end

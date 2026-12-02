@@ -4,8 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_DrawRLEImage
-	xdef	_LAB_5091e
+	xdef	_FmtInvalidPalette
 	xref	_TextHuffmanTable
 	xref	_ImageHeader
 	xref	_ReadImageSize
@@ -13,7 +12,8 @@
 	xref	_InvertBytes
 	xref	_InvertImageMask
 	xref	_DrawImageBits
-	xref	_FUN_500c2
+	xref	_DrawImageType7
+	xref	_DrawRLEImage
 	xref	_DrawImageClipped
 	xref	_DrawPicture
 	xref	_DrawResourcePicture
@@ -22,12 +22,6 @@
 	xref	_ImageScreenRect
 	xref	_SetPointerFromImage
 	xref	_LoadResourcePalette
-	xref	_ChunkyToPlanar4
-	xref	_ALV_709de
-	xref	_ALV_709e4
-	xref	_ALV_709ea
-	xref	_ALV_709f6
-	xref	_ALV_70a1a
 
 	section	text,code
 
@@ -45,135 +39,9 @@
 
 ; _DrawImageBits [$4ff78-$500c2] is implemented in C (src/)
 
-; _FUN_500c2 [$500c2-$5011a] is implemented in C (src/)
+; _DrawImageType7 [$500c2-$5011a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DrawRLEImage   [$5011a]
-; called from: _DrawImageClipped
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) word, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) ptr
-;----------------------------------------------------------------------
-_DrawRLEImage:
-	link.w	a5,#$fdf8
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.w	8(a5),d7
-	movea.w	10(a5),a3
-	move.w	16(a5),d3
-	move.w	20(a5),d6
-	movea.l	24(a5),a2
-	move.w	14(a5),d4
-	muls.w	d3,d4
-	jsr	_ALV_709de(a4)                     ; far call -> _PlaneCount
-	cmp.w	d3,d0
-	beq.w	_LAB_5014c
-	cmpi.w	#4,d3
-	beq.w	_LAB_5014c
-	asl.w	#2,d4
-_LAB_5014c:
-	move.w	14(a5),d0
-	sub.w	d6,d0
-	move.w	d0,d5
-	sub.w	22(a5),d5
-_LAB_50158:
-	subq.w	#1,18(a5)
-	blt.w	_LAB_50172
-	move.w	d4,-(sp)
-	pea	-200(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
-	movea.l	d0,a2
-	lea	10(sp),sp
-	bra.w	_LAB_50158
-_LAB_50172:
-	cmpi.w	#4,d3
-	bne.w	_LAB_501e4
-_LAB_50178:
-	subq.w	#1,12(a5)
-	blt.w	_LAB_501e2
-	move.w	d4,-(sp)
-	pea	-200(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
-	movea.l	d0,a2
-	move.w	a3,-(sp)
-	move.w	d7,d0
-	addq.w	#1,d7
-	move.w	d0,-(sp)
-	jsr	_ALV_709ea(a4)                     ; far call -> _SetDrawPos
-	move.w	d4,-(sp)
-	move.w	#$28,-(sp)
-	pea	-520(a5)
-	pea	-200(a5)
-	jsr	_ChunkyToPlanar4
-	moveq	#0,d2
-	lea	26(sp),sp
-	bra.w	_LAB_501dc
-_LAB_501b2:
-	move.w	d2,-(sp)
-	jsr	_ALV_709e4(a4)                     ; far call -> _SelectPlane
-	clr.w	-(sp)
-	move.w	d5,-(sp)
-	move.w	#1,-(sp)
-	move.w	d2,d0
-	muls.w	#$28,d0
-	movea.w	d6,a0
-	add.l	a0,d0
-	lea	-520(a5),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_709f6(a4)                     ; far call -> _PutScreenBlock
-	lea	12(sp),sp
-	addq.w	#1,d2
-_LAB_501dc:
-	cmp.w	d3,d2
-	blt.w	_LAB_501b2
-	bra.w	_LAB_50178
-_LAB_501e2:
-	bra.w	_LAB_50246
-_LAB_501e4:
-	subq.w	#1,12(a5)
-	blt.w	_LAB_50246
-	move.w	d4,-(sp)
-	pea	-200(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
-	movea.l	d0,a2
-	move.w	a3,-(sp)
-	move.w	d7,d0
-	addq.w	#1,d7
-	move.w	d0,-(sp)
-	jsr	_ALV_709ea(a4)                     ; far call -> _SetDrawPos
-	cmpi.w	#4,d3
-	lea	14(sp),sp
-	bge.w	_LAB_50210
-	moveq	#4,d3
-_LAB_50210:
-	moveq	#0,d2
-	bra.w	_LAB_50240
-_LAB_50214:
-	move.w	d2,-(sp)
-	jsr	_ALV_709e4(a4)                     ; far call -> _SelectPlane
-	clr.w	-(sp)
-	move.w	d5,-(sp)
-	move.w	#1,-(sp)
-	move.w	14(a5),d0
-	muls.w	d2,d0
-	ext.l	d0
-	movea.w	d6,a0
-	add.l	a0,d0
-	lea	-200(a5),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_709f6(a4)                     ; far call -> _PutScreenBlock
-	lea	12(sp),sp
-	addq.w	#1,d2
-_LAB_50240:
-	cmp.w	d3,d2
-	blt.w	_LAB_50214
-	bra.w	_LAB_501e4
-_LAB_50246:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _DrawRLEImage [$5011a-$5024e] is implemented in C (src/)
 
 ; _DrawImageClipped [$5024e-$5050c] is implemented in C (src/)
 
@@ -190,7 +58,7 @@ _LAB_50246:
 ; _SetPointerFromImage [$5070c-$50890] is implemented in C (src/)
 
 ; _LoadResourcePalette [$50890-$5091e] is implemented in C (src/)
-_LAB_5091e:
+_FmtInvalidPalette:
 	dc.b	'Invalid TPalette call %d %d',0
 
 	end

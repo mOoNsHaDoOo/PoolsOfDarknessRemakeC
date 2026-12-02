@@ -4,7 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_25919
+	xdef	_MsgIsHealed2
+	xdef	_FmtIsSlowed
 	xref	_EffectMagicalStone
 	xref	_EffectFireHeals
 
@@ -13,9 +14,9 @@
 ; _EffectMagicalStone [$2584c-$2585a] is implemented in C (src/)
 
 ; _EffectFireHeals [$2585a-$2590e] is implemented in C (src/)
-_LAB_2590e:
+_MsgIsHealed2:
 	dc.b	'Is Healed.',0
-_LAB_25919:
+_FmtIsSlowed:
 	dc.b	'is %s',0
 	dc.b	$00
 

@@ -4,30 +4,32 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_332c8
-	xdef	_LAB_33304
-	xdef	_LAB_33315
-	xdef	_LAB_3333d
+	xdef	_MsgOutOfTheBundle
+	xdef	_FmtIdentifyOffer
+	xdef	_MsgIsItADeal
+	xdef	_MsgNotEnoughMoney
+	xdef	_FmtNothingNew
+	xdef	_FmtLooksLike
 	xref	_IdentifyItem
 
 	section	text,code
 
 ; _IdentifyItem [$330f4-$33296] is implemented in C (src/)
-_LAB_33296:
+_MsgOutOfTheBundle:
 	dc.b	'Fool! You must remove them from the bundle first!',0
-_LAB_332c8:
+_FmtIdentifyOffer:
 	dc.b	'For 20 platinum pieces I'
 	dc.b	$27
 	dc.b	'll identify your %s',0
-_LAB_332f5:
+_MsgIsItADeal:
 	dc.b	'Is It a Deal? ',0
-_LAB_33304:
+_MsgNotEnoughMoney:
 	dc.b	'Not Enough Money',0
-_LAB_33315:
+_FmtNothingNew:
 	dc.b	'I can'
 	dc.b	$27
 	dc.b	't tell anything new about your %s',0
-_LAB_3333d:
+_FmtLooksLike:
 	dc.b	'It looks like some sort of %s',0
 	dc.b	$00
 

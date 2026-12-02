@@ -22,22 +22,22 @@ extern __far char FmtNumber[];           /* $107A1 "%d" */
  * with the free slots of every level (levels without slots stay empty).
  * Returns non zero when the character can memorize anything at all.
  */
-BYTE ShowSpellsLeftTable(void)
+int8_t ShowSpellsLeftTable(void)
 {
-    BYTE uses_class[CLASSES];
-    BYTE left[LEVELS][CLASSES];     /* -1: no slots at that level */
-    UWORD selected;             /* a byte, given a word so that nothing shares it */
+    int8_t uses_class[CLASSES];
+    int8_t left[LEVELS][CLASSES];     /* -1: no slots at that level */
+    uint16_t selected;             /* a byte, given a word so that nothing shares it */
     char label[41];
-    BYTE any = 0;
-    BYTE cls;
-    UBYTE lvl, row, column;
-    BYTE n;
+    int8_t any = 0;
+    int8_t cls;
+    uint8_t lvl, row, column;
+    int8_t n;
 
     ExtraMageSpells = 0;
     for (cls = 0; cls < CLASSES; cls++) {
         uses_class[cls] = 0;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
-            left[lvl - 1][cls] = SpellsLeftToMemorize(lvl, cls, (UBYTE *)&selected);
+            left[lvl - 1][cls] = SpellsLeftToMemorize(lvl, cls, (uint8_t *)&selected);
             if (CurrentPlayer->spells_per_level[cls * 9 + lvl - 1] == 0) {
                 left[lvl - 1][cls] = -1;
             } else {
@@ -59,12 +59,12 @@ BYTE ShowSpellsLeftTable(void)
         case 1: strcpy(label, LabelDruidSpells);  break;
         case 2: strcpy(label, LabelMageSpells);   break;
         }
-        PrintAt(1, row + 0x11, 10, 0, (LONG)label);
+        PrintAt(1, row + 0x11, 10, 0, (int32_t)label);
         column = 13;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
             n = left[lvl - 1][cls];
             if (n >= 0)
-                PrintAt(column + 1, row + 0x11, 10, 0, (LONG)FmtNumber, (WORD)n);
+                PrintAt(column + 1, row + 0x11, 10, 0, (int32_t)FmtNumber, (int16_t)n);
             column += 3;
         }
         row++;

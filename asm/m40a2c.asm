@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40a88
-	xdef	_LAB_40aa8
+	xdef	_NoMsgMagicMissile
+	xdef	_MsgIsShielded
 	xref	_SpellMagicMissile
 	xref	_SpellShield
 
 	section	text,code
 
 ; _SpellMagicMissile [$40a2c-$40a88] is implemented in C (src/)
-_LAB_40a88:
+_NoMsgMagicMissile:
 	dc.b	$00,$00
 
 ; _SpellShield [$40a8a-$40aa8] is implemented in C (src/)
-_LAB_40aa8:
+_MsgIsShielded:
 	dc.b	'is shielded',0
 
 	end

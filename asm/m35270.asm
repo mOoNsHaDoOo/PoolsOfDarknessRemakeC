@@ -4,9 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_354d2
-	xdef	_LAB_354e6
-	xdef	_LAB_3550d
+	xdef	_PathSecretDrawer
+	xdef	_MsgPlaceSecretDisk
+	xdef	_OkExitMenuText
+	xdef	_PathDf0Save
 	xref	_ReadCharFileName
 	xref	_ReadCharFileNameAt0
 	xref	_ScanCharacterFiles
@@ -18,13 +19,13 @@
 ; _ReadCharFileNameAt0 [$352b6-$352d8] is implemented in C (src/)
 
 ; _ScanCharacterFiles [$352d8-$354d2] is implemented in C (src/)
-_LAB_354d2:
+_PathSecretDrawer:
 	dc.b	'/Secret Drawer/SAVE',0
-_LAB_354e6:
+_MsgPlaceSecretDisk:
 	dc.b	'Place Secret save disk in DF0:',0
-_LAB_35505:
+_OkExitMenuText:
 	dc.b	'Ok Exit',0
-_LAB_3550d:
+_PathDf0Save:
 	dc.b	'DF0:SAVE',0
 
 	end

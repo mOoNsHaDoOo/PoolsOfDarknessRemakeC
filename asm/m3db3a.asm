@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3e430
-	xdef	_LAB_3e443
-	xdef	_LAB_3e446
+	xdef	_MsgPartyHasWon
+	xdef	_FmtResultLong
+	xdef	_FmtExperience
 	xref	_ShowBigPic
 	xref	_FreeBigPic
 	xref	_FUN_3db86
@@ -33,11 +33,11 @@
 ; _CheckCombatOutcome [$3dfea-$3e296] is implemented in C (src/)
 
 ; _ShowCombatResults [$3e296-$3e430] is implemented in C (src/)
-_LAB_3e430:
+_MsgPartyHasWon:
 	dc.b	'The party has won.',0
-_LAB_3e443:
+_FmtResultLong:
 	dc.b	$25,$6c,$00
-_LAB_3e446:
+_FmtExperience:
 	dc.b	'%s%ld',0
 
 	end

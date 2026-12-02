@@ -4,35 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_SpellCurse
-	xref	_ApplySpellToSide
-	xref	_ALV_7025e
-	xref	_ALV_705d0
-	xref	_DAT_71fb0
-	xref	_CurrentPlayer
+	xdef	_FmtCurseIsEffect
+	xref	_SpellCurse
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellCurse   [$405da]
-; called from: _InitSpellHandlersPart1
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellCurse:
-	move.l	_DAT_71fb0(a4),-(sp)
-	pea	_LAB_40600(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_7025e(a4)                     ; far call -> _IsPartySide
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToSide
-	addq.w	#6,sp
-	rts
-_LAB_40600:
+; _SpellCurse [$405da-$40600] is implemented in C (src/)
+_FmtCurseIsEffect:
 	dc.b	'is %s',0
 
 	end

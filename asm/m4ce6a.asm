@@ -4,41 +4,41 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4ce6a
-	xdef	_LAB_4ce8b
-	xdef	_LAB_4ce90
-	xdef	_LAB_4cea2
-	xdef	_LAB_4ceb1
-	xdef	_LAB_4ceb6
-	xdef	_LAB_4cec8
-	xdef	_LAB_4cec9
-	xdef	_LAB_4ced5
-	xdef	_LAB_4cedd
+	xdef	_MsgOnlyConsciousHumans
+	xdef	_FmtDualClassName
+	xdef	_MsgDualClassNotQualified
+	xdef	_MsgPickNewClass
+	xdef	_FmtDualClassName2
+	xdef	_MsgDualClassNotQualified2
+	xdef	_TextDualClassTitle
+	xdef	_TextDualClassExit
+	xdef	_FmtDualClassBecomes
+	xdef	_MsgBecomesA
 
 	section	text,code
-_LAB_4ce6a:
+_MsgOnlyConsciousHumans:
 	dc.b	'only conscious humans may change',0
-_LAB_4ce8b:
+_FmtDualClassName:
 	dc.b	'%s%s',0
-_LAB_4ce90:
+_MsgDualClassNotQualified:
 	dc.b	' doesn'
 	dc.b	$27
 	dc.b	't qualify.',0
-_LAB_4cea2:
+_MsgPickNewClass:
 	dc.b	'Pick New Class',0
-_LAB_4ceb1:
+_FmtDualClassName2:
 	dc.b	'%s%s',0
-_LAB_4ceb6:
+_MsgDualClassNotQualified2:
 	dc.b	' doesn'
 	dc.b	$27
 	dc.b	't qualify.',0
-_LAB_4cec8:
+_TextDualClassTitle:
 	dc.b	$00
-_LAB_4cec9:
+_TextDualClassExit:
 	dc.b	'Select Exit',0
-_LAB_4ced5:
+_FmtDualClassBecomes:
 	dc.b	'%s%s%s.',0
-_LAB_4cedd:
+_MsgBecomesA:
 	dc.b	' becomes a ',0
 	dc.b	$00
 

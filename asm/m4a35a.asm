@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4a35a
-	xdef	_LAB_4a36a
+	xdef	_MsgNotDiseased2
+	xdef	_MsgIsCured3
 
 	section	text,code
-_LAB_4a35a:
+_MsgNotDiseased2:
 	dc.b	'is not Diseased',0
-_LAB_4a36a:
+_MsgIsCured3:
 	dc.b	'is cured',0
 	dc.b	$00
 

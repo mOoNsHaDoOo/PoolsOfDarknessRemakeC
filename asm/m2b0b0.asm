@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsBandaged
 	xref	_HasRangedWeapon
 	xref	_IsThrowingWeaponReadied
 	xref	_GetAmmunition
@@ -21,7 +22,7 @@
 ; _MakeItem [$2b1aa-$2b278] is implemented in C (src/)
 
 ; _BandageDying [$2b278-$2b2de] is implemented in C (src/)
-_LAB_2b2de:
+_MsgIsBandaged:
 	dc.b	'is bandaged',0
 
 	end

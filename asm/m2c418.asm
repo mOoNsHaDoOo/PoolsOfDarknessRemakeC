@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2cd3c
-	xdef	_LAB_2cd3f
-	xdef	_PrintCharAt
+	xdef	_FmtIndirect
+	xdef	_FmtPrintText
 	xdef	_FUN_2cdbc
+	xdef	_MsgPunctuation
 	xref	_PictureFrameCount
 	xref	_DrawFrameFrontAtCell
 	xref	_DrawFrameFrontAt
@@ -35,8 +35,8 @@
 	xref	_LastInputAccepted
 	xref	_InitMessageWindow
 	xref	_PrintAt
+	xref	_PrintCharAt
 	xref	_IsPunctuation
-	xref	_ALV_70888
 
 	section	text,code
 
@@ -93,68 +93,12 @@
 ; _InitMessageWindow [$2cae0-$2cb00] is implemented in C (src/)
 
 ; _PrintAt [$2cb00-$2cd3c] is implemented in C (src/)
-_LAB_2cd3c:
+_FmtIndirect:
 	dc.b	$25,$72,$00
-_LAB_2cd3f:
+_FmtPrintText:
 	dc.b	$25,$73,$00
 
-;----------------------------------------------------------------------
-; _PrintCharAt   [$2cd42]
-; called from: _PrintTextBox
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte, 10(sp) byte, 12(sp) byte, 14(sp) byte
-;----------------------------------------------------------------------
-_PrintCharAt:
-	movem.l	d2-d6,-(sp)
-	move.b	27(sp),d6
-	move.b	31(sp),d3
-	moveq	#0,d0
-	move.b	d6,d0
-	asl.w	#2,d0
-	move.w	d0,d4
-	addi.w	#$1f40,d4
-	moveq	#0,d0
-	move.b	25(sp),d0
-	asl.w	#2,d0
-	move.w	d0,d5
-	addi.w	#$1f40,d5
-	tst.b	d3
-	bne.w	_LAB_2cd78
-	cmpi.b	#$17,d6
-	bcs.w	_LAB_2cd76
-	moveq	#6,d3
-	bra.w	_LAB_2cd78
-_LAB_2cd76:
-	moveq	#0,d3
-_LAB_2cd78:
-	moveq	#0,d2
-	bra.w	_LAB_2cdac
-_LAB_2cd7c:
-	moveq	#0,d0
-	move.b	35(sp),d0
-	move.w	d0,-(sp)
-	pea	_FUN_2cdbc(pc)
-	moveq	#0,d0
-	move.b	d3,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	35(sp),d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	move.w	d2,d0
-	asl.w	#2,d0
-	add.w	d5,d0
-	move.w	d0,-(sp)
-	move.w	d4,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	12(sp),sp
-	addq.w	#1,d2
-_LAB_2cdac:
-	moveq	#0,d0
-	move.b	33(sp),d0
-	cmp.w	d2,d0
-	bgt.w	_LAB_2cd7c
-	movem.l	(sp)+,d2-d6
-	rts
+; _PrintCharAt [$2cd42-$2cdbc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_2cdbc   [$2cdbc]
@@ -165,7 +109,7 @@ _FUN_2cdbc:
 	move.l	-(a3),0(a2)
 
 ; _IsPunctuation [$2cdc0-$2cdda] is implemented in C (src/)
-_LAB_2cdda:
+_MsgPunctuation:
 	dc.b	'-.,?!:;',0
 
 	end

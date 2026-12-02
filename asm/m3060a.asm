@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_308c4
-	xdef	_LAB_30912
+	xdef	_PictureSuffix
+	xdef	_NameTitle
 	xref	_EclSurprise
 	xref	_EclParlay
 	xref	_EclEncounterMenu
 	xref	_EclProtection
-	xref	_FUN_307ca
+	xref	_DoNothing
 	xref	_WaitKeyTimeout
 	xref	_ShowFullPicture
 	xref	_ShowTitlePictures
@@ -25,16 +25,16 @@
 
 ; _EclProtection [$30686-$307ca] is implemented in C (src/)
 
-; _FUN_307ca [$307ca-$307cc] is implemented in C (src/)
+; _DoNothing [$307ca-$307cc] is implemented in C (src/)
 
 ; _WaitKeyTimeout [$307cc-$3084e] is implemented in C (src/)
 
 ; _ShowFullPicture [$3084e-$308c4] is implemented in C (src/)
-_LAB_308c4:
+_PictureSuffix:
 	dc.b	$31,$00
 
 ; _ShowTitlePictures [$308c6-$30912] is implemented in C (src/)
-_LAB_30912:
+_NameTitle:
 	dc.b	'title',0
 
 	end

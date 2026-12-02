@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2b0a8
-	xdef	_LAB_2b0ad
+	xdef	_FmtChoicePrompt
+	xdef	_MsgChoicePromptEnd
 	xref	_CenterViewOnCursor
 	xref	_ChooseCharacter
 
@@ -14,9 +14,9 @@
 ; _CenterViewOnCursor [$2aef2-$2af22] is implemented in C (src/)
 
 ; _ChooseCharacter [$2af22-$2b0a8] is implemented in C (src/)
-_LAB_2b0a8:
+_FmtChoicePrompt:
 	dc.b	'%s%s',0
-_LAB_2b0ad:
+_MsgChoicePromptEnd:
 	dc.b	$20,$00,$00
 
 	end

@@ -4,30 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_CheckOldAge
+	xdef	_FmtThreeStrings
+	xdef	_TextFullStop
+	xdef	_FmtTwoStrings2
+	xdef	_FmtTwoStrings3
+	xdef	_FmtThreeStrings2
 	xref	_FUN_13498
 	xref	_EndCombatCleanup
-	xref	_ALV_700f6
-	xref	_ALV_70222
-	xref	_ALV_70372
-	xref	_ALV_7038a
-	xref	_ALV_703a2
-	xref	_ALV_705d0
-	xref	_ALV_70be8
-	xref	_DAT_70ca4
-	xref	_DAT_731ba
-	xref	_DAT_737d6
-	xref	_DAT_737da
-	xref	_DAT_737de
-	xref	_DAT_737e2
-	xref	_DAT_737e6
-	xref	_DAT_737ea
-	xref	_DAT_737ee
-	xref	_DAT_737f2
-	xref	_DAT_737f6
-	xref	_DAT_737fa
-	xref	_PartyList
-	xref	_DAT_75b81
+	xref	_CheckOldAge
 
 	section	text,code
 
@@ -35,249 +19,16 @@
 
 ; _EndCombatCleanup [$1349a-$13546] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CheckOldAge   [$13546]
-; called from: _CombatMainLoop
-; stack parameters: none
-;----------------------------------------------------------------------
-_CheckOldAge:
-	link.w	a5,#$ffd0
-	movem.l	d2-d6/a2-a3,-(sp)
-	movea.l	_PartyList(a4),a3
-_LAB_13552:
-	move.l	a3,d0
-	beq.w	_LAB_137d2
-	cmpi.b	#6,94(a3)
-	bge.w	_LAB_137cc
-	movea.l	64(a3),a0
-	cmpi.b	#1,21(a0)
-	beq.w	_LAB_137cc
-	move.b	88(a3),d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_70ca4(a4),a0
-	move.w	0(a0,d0.l),d0
-	cmp.w	82(a3),d0
-	bcc.w	_LAB_1358c
-	moveq	#1,d0
-	bra.w	_LAB_1358e
-_LAB_1358c:
-	moveq	#0,d0
-_LAB_1358e:
-	move.b	d0,d5
-	tst.b	d5
-	bne.w	_LAB_135b8
-	move.b	88(a3),d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_DAT_70ca4(a4),a0
-	move.w	0(a0,d0.l),d0
-	addi.w	#$fff6,d0
-	cmp.w	82(a3),d0
-	bcc.w	_LAB_135b4
-	moveq	#1,d0
-	bra.w	_LAB_135b6
-_LAB_135b4:
-	moveq	#0,d0
-_LAB_135b6:
-	move.b	d0,d6
-_LAB_135b8:
-	tst.b	d6
-	beq.w	_LAB_135d2
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	move.l	_DAT_737d6(a4),-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-_LAB_135d2:
-	tst.b	d5
-	beq.w	_LAB_137cc
-	moveq	#$e,d2
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	pea	_LAB_137e5(pc)
-	lea	96(a3),a0
-	move.l	a0,-(sp)
-	move.l	_DAT_737da(a4),-(sp)
-	pea	_LAB_137de(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	16(sp),sp
-	move.l	d0,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	move.l	_DAT_731ba(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	tst.b	92(a3)
-	lea	42(sp),sp
-	bne.w	_LAB_1366a
-	move.l	_DAT_737e2(a4),-(sp)
-	pea	-6(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_13678
-_LAB_1366a:
-	move.l	_DAT_737e6(a4),-(sp)
-	pea	-6(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_13678:
-	move.l	_DAT_737de(a4),-(sp)
-	pea	-6(a5)
-	pea	_LAB_137e8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	move.l	_DAT_731ba(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	move.l	_DAT_737ea(a4),-(sp)
-	move.w	#8,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
-	movea.l	_PartyList(a4),a2
-	moveq	#0,d4
-	lea	44(sp),sp
-_LAB_136ea:
-	move.l	a2,d0
-	beq.w	_LAB_1370c
-	cmpi.b	#1,388(a2)
-	bne.w	_LAB_13708
-	tst.b	94(a2)
-	bne.w	_LAB_13708
-	cmpi.b	#1,95(a2)
-	beq.w	_LAB_13708
-	addq.b	#1,d4
-	move.l	a2,d3
-_LAB_13708:
-	movea.l	(a2),a2
-	bra.w	_LAB_136ea
-_LAB_1370c:
-	moveq	#0,d0
-	move.b	d4,d0
-	bra.w	_LAB_13776
-_LAB_13712:
-	move.l	_DAT_737ee(a4),-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_13780
-_LAB_13722:
-	move.l	_DAT_737f2(a4),-(sp)
-	movea.l	d3,a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_137ed(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_13780
-_LAB_1374a:
-	move.l	_DAT_737fa(a4),-(sp)
-	movea.l	d3,a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	move.l	_DAT_737f6(a4),-(sp)
-	pea	_LAB_137f2(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	16(sp),sp
-	move.l	d0,-(sp)
-	pea	-47(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_13780
-_LAB_13776:
-	tst.w	d0
-	beq.w	_LAB_13712
-	subq.w	#1,d0
-	beq.w	_LAB_13722
-	bra.w	_LAB_1374a
-_LAB_13780:
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	pea	-47(a5)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#9,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$26,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	#$17,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	move.l	_DAT_731ba(a4),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	jsr	_ALV_7038a(a4)                     ; far call -> _ShowMessageAndWait
-	lea	34(sp),sp
-_LAB_137cc:
-	movea.l	(a3),a3
-	bra.w	_LAB_13552
-_LAB_137d2:
-	clr.b	_DAT_75b81(a4)
-	movem.l	(sp)+,d2-d6/a2-a3
-	unlk	a5
-	rts
-_LAB_137de:
+; _CheckOldAge [$13546-$137de] is implemented in C (src/)
+_FmtThreeStrings:
 	dc.b	'%s%s%s',0
-_LAB_137e5:
+_TextFullStop:
 	dc.b	$2e,$09,$00
-_LAB_137e8:
+_FmtTwoStrings2:
 	dc.b	'%s%s',0
-_LAB_137ed:
+_FmtTwoStrings3:
 	dc.b	'%s%s',0
-_LAB_137f2:
+_FmtThreeStrings2:
 	dc.b	'%s%s%s',0
 	dc.b	$00
 

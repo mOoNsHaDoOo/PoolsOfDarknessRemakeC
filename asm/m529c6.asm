@@ -4,106 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_GlibResizeItem
-	xref	_ResourceShift
-	xref	_ALV_7088e
-	xref	_ALV_70948
-	xref	_ALV_7095a
-	xref	_ALV_70966
-	xref	_ALV_70a20
+	xdef	_MsgResizeInvalidItem
+	xref	_GlibResizeItem
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _GlibResizeItem   [$529c6]
-; called from: $7098c, _CopyGlibEntry, _GlibReadItem
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) long
-;----------------------------------------------------------------------
-_GlibResizeItem:
-	link.w	a5,#$ffec
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.w	8(a5),a3
-	move.w	10(a5),d3
-	move.w	a3,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	movea.l	d0,a2
-	tst.w	d3
-	addq.w	#2,sp
-	blt.w	_LAB_529f0
-	move.l	a2,-(sp)
-	jsr	_ALV_7095a(a4)                     ; far call -> _GlibCount
-	cmp.w	d3,d0
-	addq.w	#4,sp
-	bgt.w	_LAB_529fc
-_LAB_529f0:
-	move.w	d3,-(sp)
-	pea	_LAB_52aa2(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#6,sp
-_LAB_529fc:
-	move.w	d3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70966(a4)                     ; far call -> _GlibEntrySize
-	move.l	d0,d6
-	move.l	12(a5),d2
-	sub.l	d6,d2
-	addq.w	#6,sp
-	bne.w	_LAB_52a18
-_LAB_52a10:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_52a18:
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.w	-8(a5),d7
-	add.l	d2,-12(a5)
-	move.w	#$10,-(sp)
-	move.l	a2,-(sp)
-	pea	-16(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	16(a2),a2
-	moveq	#0,d4
-	lea	20(sp),sp
-	bra.w	_LAB_52a8c
-_LAB_52a48:
-	cmp.w	d3,d4
-	ble.w	_LAB_52a86
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.w	d3,d0
-	addq.w	#1,d0
-	cmp.w	d4,d0
-	lea	10(sp),sp
-	bne.w	_LAB_52a70
-	move.l	-20(a5),d5
-	tst.l	d2
-	bge.w	_LAB_52a70
-	add.l	d2,d5
-_LAB_52a70:
-	add.l	d2,-20(a5)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	pea	-20(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	10(sp),sp
-_LAB_52a86:
-	lea	4(a2),a2
-	addq.w	#1,d4
-_LAB_52a8c:
-	cmp.w	d7,d4
-	ble.w	_LAB_52a48
-	move.l	d2,-(sp)
-	move.l	d5,-(sp)
-	move.w	a3,-(sp)
-	jsr	_ResourceShift
-	lea	10(sp),sp
-	bra.w	_LAB_52a10
-_LAB_52aa2:
+; _GlibResizeItem [$529c6-$52aa2] is implemented in C (src/)
+_MsgResizeInvalidItem:
 	dc.b	'LBResize invalid item (%d)',0
 	dc.b	$00
 

@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3d484
-	xdef	_LAB_3d4a0
+	xdef	_MsgDisposeSizeError
+	xdef	_MsgDisposeRangeError
 	xref	_PoolFree
 
 	section	text,code
 
 ; _PoolFree [$3d3fc-$3d484] is implemented in C (src/)
-_LAB_3d484:
+_MsgDisposeSizeError:
 	dc.b	'Dispose size error! (%d/%d)',0
-_LAB_3d4a0:
+_MsgDisposeRangeError:
 	dc.b	'Dispose range error! (%d/%d)',0
 	dc.b	$00
 

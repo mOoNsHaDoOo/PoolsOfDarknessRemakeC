@@ -69,7 +69,7 @@
 	xref	_MusicScoreCount
 	xref	_MusicTargetVolume
 	xref	_DAT_7479f
-	xref	_DAT_747a0
+	xref	_MusicFading
 	xref	_MusicVolumeChanged
 	xref	_DAT_747a2
 	xref	_DAT_747aa
@@ -129,7 +129,7 @@ _SndStart:
 	jsr	_GetAudioFilter(pc)
 	move.b	d0,_DAT_74812
 	bclr	#0,_DAT_74811
-	bclr	#0,_DAT_747a0
+	bclr	#0,_MusicFading
 	clr.b	_DAT_7480f
 	moveq	#$f,d2
 	movea.l	#_DAT_74734,a2
@@ -233,7 +233,7 @@ _SndStop:
 	tst.l	_DAT_74886
 	beq.w	_LAB_5be8e
 	bclr	#0,_DAT_74811
-	bclr	#0,_DAT_747a0
+	bclr	#0,_MusicFading
 	bsr.w	_SndReleaseAllVoices
 	move.w	#3,d2
 	lea	_DAT_74538,a2
@@ -698,7 +698,7 @@ _SndTick:
 	moveq	#0,d0
 	move.b	_MusicTargetVolume,d0
 	move.w	d0,_MusicMasterVolume
-	move.b	_DAT_747a0,d0
+	move.b	_MusicFading,d0
 	andi.b	#8,d0
 	andi.b	#$f7,_DAT_74811
 	or.b	d0,_DAT_74811
@@ -988,8 +988,8 @@ _LAB_5c6f2:
 	dbra	d2,_LAB_5c6d6
 	move.b	_DAT_74811,d0
 	andi.b	#$15,d0
-	andi.b	#$ea,_DAT_747a0
-	or.b	d0,_DAT_747a0
+	andi.b	#$ea,_MusicFading
+	or.b	d0,_MusicFading
 	addq.w	#2,sp
 	movem.l	(sp)+,d2-d5/a2-a3/a6
 	rts
@@ -1066,7 +1066,7 @@ _FUN_5c79a:
 	tst.l	d0
 	bne.w	_LAB_5c834
 	bclr	#0,_DAT_74811
-	bclr	#0,_DAT_747a0
+	bclr	#0,_MusicFading
 	bclr	#4,_DAT_74811
 	jsr	_SndReleaseAllVoices(pc)
 	movea.l	_DAT_747ca,a0
@@ -1088,7 +1088,7 @@ _FUN_5c79a:
 	clr.l	_DAT_747b6
 	clr.l	_DAT_747aa
 	bset	#0,_DAT_74811
-	bset	#0,_DAT_747a0
+	bset	#0,_MusicFading
 	move.w	(sp)+,d2
 	moveq	#1,d0
 	rts
@@ -1117,7 +1117,7 @@ _LAB_5c84c:
 _FUN_5c84e:
 	movem.l	d2/a2,-(sp)
 	bclr	#0,_DAT_74811
-	bclr	#0,_DAT_747a0
+	bclr	#0,_MusicFading
 	lea	_DAT_74538,a2
 	moveq	#3,d2
 _LAB_5c86a:
@@ -1137,7 +1137,7 @@ _LAB_5c874:
 ;----------------------------------------------------------------------
 _FUN_5c882:
 	bset	#0,_DAT_74811
-	bset	#0,_DAT_747a0
+	bset	#0,_MusicFading
 	rts
 
 ;----------------------------------------------------------------------
@@ -1150,7 +1150,7 @@ _FUN_5c894:
 	cmp.w	_DAT_747fc,d0
 	bpl.w	_LAB_5c8c8
 	bclr	#0,_DAT_74811
-	bclr	#0,_DAT_747a0
+	bclr	#0,_MusicFading
 	lea	_DAT_7475c,a0
 	lsl.w	#3,d0
 	adda.w	d0,a0
@@ -1831,11 +1831,11 @@ _LAB_5d01e:
 	andi.w	#1,d0
 	move.w	d0,_MusicFilterOn
 	bclr	#3,_DAT_74811
-	bclr	#3,_DAT_747a0
+	bclr	#3,_MusicFading
 	btst	#1,d1
 	beq.w	_LAB_5d08a
 	bset	#3,_DAT_74811
-	bset	#3,_DAT_747a0
+	bset	#3,_MusicFading
 _LAB_5d08a:
 	btst	#$f,d1
 	beq.w	_LAB_5d09e

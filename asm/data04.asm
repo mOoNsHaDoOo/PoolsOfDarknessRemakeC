@@ -4,33 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_705a0
-	xdef	_ALV_705a6
 	xdef	_ALV_705ac
-	xdef	_ALV_705b2
-	xdef	_ALV_705c4
-	xdef	_ALV_705ca
 	xdef	_ALV_705d0
-	xdef	_ALV_7062a
-	xdef	_ALV_70636
-	xdef	_ALV_70642
-	xdef	_ALV_70648
-	xdef	_ALV_7064e
-	xdef	_ALV_70660
-	xdef	_ALV_70672
-	xdef	_ALV_70684
 	xdef	_ALV_7068a
-	xdef	_ALV_70690
-	xdef	_ALV_706a8
-	xdef	_ALV_706ba
-	xdef	_ALV_706c6
 	xdef	_ALV_706cc
-	xdef	_ALV_706d2
-	xdef	_ALV_706de
 	xdef	_ALV_706ea
-	xdef	_ALV_706f0
-	xdef	_ALV_706f6
-	xdef	_ALV_706fc
 	xref	_IsOdd
 	xref	_CopyBytes
 	xref	_Random

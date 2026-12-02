@@ -4,76 +4,109 @@
 
 	include	"pod.i"
 
+	xdef	_RaceElfText
+	xdef	_RaceHalfElfText
+	xdef	_RaceDwarfText
+	xdef	_RaceGnomeText
+	xdef	_RaceHalflingText
+	xdef	_RaceHumanText
+	xdef	_SexMaleText
+	xdef	_SexFemaleText
+	xdef	_ClassClericText
+	xdef	_ClassDruidText
+	xdef	_ClassFighterText
+	xdef	_ClassPaladinText
+	xdef	_ClassRangerText
+	xdef	_ClassMageText
+	xdef	_ClassThiefText
+	xdef	_ClassMonkText
+	xdef	_ClassClericFighterText
+	xdef	_ClassClericFighterMageText
+	xdef	_ClassClericRangerText
+	xdef	_ClassClericMageText
+	xdef	_ClassClericThiefText
+	xdef	_ClassFighterMageText
+	xdef	_ClassFighterThiefText
+	xdef	_ClassFighterMageThiefText
+	xdef	_ClassMageThiefText
+	xdef	_LawfulText
+	xdef	_LawNeutralText
+	xdef	_ChaoticText
+	xdef	_GoodText
+	xdef	_MoralNeutralText
+	xdef	_EvilText
+	xdef	_CreationDoneText
+	xdef	_CreationExitText
 	xref	_PickRaceClassScreen
 
 	section	text,code
 
 ; _PickRaceClassScreen [$1f6ca-$1fb66] is implemented in C (src/)
-_LAB_1fb66:
+_RaceElfText:
 	dc.b	$45,$4c,$46,$00
-_LAB_1fb6a:
+_RaceHalfElfText:
 	dc.b	'HALF-ELF',0
-_LAB_1fb73:
+_RaceDwarfText:
 	dc.b	'DWARF',0
-_LAB_1fb79:
+_RaceGnomeText:
 	dc.b	'GNOME',0
-_LAB_1fb7f:
+_RaceHalflingText:
 	dc.b	'HALFLING',0
-_LAB_1fb88:
+_RaceHumanText:
 	dc.b	'HUMAN',0
-_LAB_1fb8e:
+_SexMaleText:
 	dc.b	'MALE',0
-_LAB_1fb93:
+_SexFemaleText:
 	dc.b	'FEMALE',0
-_LAB_1fb9a:
+_ClassClericText:
 	dc.b	'CLERIC',0
-_LAB_1fba1:
+_ClassDruidText:
 	dc.b	'DRUID',0
-_LAB_1fba7:
+_ClassFighterText:
 	dc.b	'FIGHTER',0
-_LAB_1fbaf:
+_ClassPaladinText:
 	dc.b	'PALADIN',0
-_LAB_1fbb7:
+_ClassRangerText:
 	dc.b	'RANGER',0
-_LAB_1fbbe:
+_ClassMageText:
 	dc.b	'MAGIC-USER',0
-_LAB_1fbc9:
+_ClassThiefText:
 	dc.b	'THIEF',0
-_LAB_1fbcf:
+_ClassMonkText:
 	dc.b	'MONK',0
-_LAB_1fbd4:
+_ClassClericFighterText:
 	dc.b	'CLERIC/FIGHTER',0
-_LAB_1fbe3:
+_ClassClericFighterMageText:
 	dc.b	'CLERIC/FIGHTER/M-U',0
-_LAB_1fbf6:
+_ClassClericRangerText:
 	dc.b	'CLERIC/RANGER',0
-_LAB_1fc04:
+_ClassClericMageText:
 	dc.b	'CLERIC/MAGIC-USER',0
-_LAB_1fc16:
+_ClassClericThiefText:
 	dc.b	'CLERIC/THIEF',0
-_LAB_1fc23:
+_ClassFighterMageText:
 	dc.b	'FIGHTER/MAGIC-USER',0
-_LAB_1fc36:
+_ClassFighterThiefText:
 	dc.b	'FIGHTER/THIEF',0
-_LAB_1fc44:
+_ClassFighterMageThiefText:
 	dc.b	'FIGHTER/M-U/THIEF',0
-_LAB_1fc56:
+_ClassMageThiefText:
 	dc.b	'MAGIC-USER/THIEF',0
-_LAB_1fc67:
+_LawfulText:
 	dc.b	'LAWFUL',0
-_LAB_1fc6e:
+_LawNeutralText:
 	dc.b	'NEUTRAL',0
-_LAB_1fc76:
+_ChaoticText:
 	dc.b	'CHAOTIC',0
-_LAB_1fc7e:
+_GoodText:
 	dc.b	'GOOD',0
-_LAB_1fc83:
+_MoralNeutralText:
 	dc.b	'NEUTRAL',0
-_LAB_1fc8b:
+_EvilText:
 	dc.b	'EVIL',0
-_LAB_1fc90:
+_CreationDoneText:
 	dc.b	'Done',0
-_LAB_1fc95:
+_CreationExitText:
 	dc.b	'Exit',0
 
 	end

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_35fc6
+	xdef	_MsgScrollsDropped2
 	xref	_LoadPcCharacter
 	xref	_LoadImportCharacter
 	xref	_ReadImportCharacter
@@ -16,7 +16,7 @@
 ; _LoadImportCharacter [$35bb6-$35bf0] is implemented in C (src/)
 
 ; _ReadImportCharacter [$35bf0-$35fc6] is implemented in C (src/)
-_LAB_35fc6:
+_MsgScrollsDropped2:
 	dc.b	'SCROLLS DROPPED!',0
 	dc.b	$00
 

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40ce4
+	xdef	_MsgIsSilenced
 	xref	_SpellSilence
 
 	section	text,code
 
 ; _SpellSilence [$40cc6-$40ce4] is implemented in C (src/)
-_LAB_40ce4:
+_MsgIsSilenced:
 	dc.b	'is silenced',0
 
 	end

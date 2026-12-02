@@ -4,21 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42360
-	xdef	_LAB_423fc
+	xdef	_NoMsgPoison
+	xdef	_NoMsgSnakes
+	xdef	_MsgSmashesFlat
 	xref	_SpellPoison
 	xref	_SpellSticksToSnakes
 
 	section	text,code
 
 ; _SpellPoison [$422e8-$42360] is implemented in C (src/)
-_LAB_42360:
+_NoMsgPoison:
 	dc.b	$00,$00
 
 ; _SpellSticksToSnakes [$42362-$423fc] is implemented in C (src/)
-_LAB_423fc:
+_NoMsgSnakes:
 	dc.b	$00
-_LAB_423fd:
+_MsgSmashesFlat:
 	dc.b	'smashes them flat',0
 	dc.b	$00
 

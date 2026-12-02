@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_329cc
-	xdef	_LAB_329ef
-	xdef	_LAB_32a01
-	xdef	_LAB_32a2a
+	xdef	_FmtBundleLimit
+	xdef	_MsgTooManyBundles
+	xdef	_MsgNothingToJoin
+	xdef	_MsgCannotJoin
 	xref	_CountPartyContainerItems
 	xref	_JoinItems
 
@@ -16,13 +16,13 @@
 ; _CountPartyContainerItems [$32616-$3264e] is implemented in C (src/)
 
 ; _JoinItems [$3264e-$329cc] is implemented in C (src/)
-_LAB_329cc:
+_FmtBundleLimit:
 	dc.b	'Bundles are limited to %d scrolls.',0
-_LAB_329ef:
+_MsgTooManyBundles:
 	dc.b	'Too many Bundles!',0
-_LAB_32a01:
+_MsgNothingToJoin:
 	dc.b	'There are no similar items to join with.',0
-_LAB_32a2a:
+_MsgCannotJoin:
 	dc.b	'That cannot be joined with other items',0
 	dc.b	$00
 

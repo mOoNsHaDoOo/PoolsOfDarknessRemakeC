@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_17468
-	xdef	_LAB_17471
+	xdef	_MsgMagicOn
+	xdef	_MsgMagicOff
 	xref	_MonsterTurn
 	xref	_MonsterEndTurn
 	xref	_CheckCombatHotkeys
@@ -17,9 +17,9 @@
 ; _MonsterEndTurn [$17372-$173c0] is implemented in C (src/)
 
 ; _CheckCombatHotkeys [$173c0-$17468] is implemented in C (src/)
-_LAB_17468:
+_MsgMagicOn:
 	dc.b	'Magic On',0
-_LAB_17471:
+_MsgMagicOff:
 	dc.b	'Magic Off',0
 	dc.b	$00
 

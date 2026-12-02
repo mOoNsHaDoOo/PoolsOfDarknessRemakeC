@@ -4,25 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3148e
-	xdef	_LAB_31492
-	xdef	_LAB_31495
-	xdef	_LAB_3149a
-	xdef	_LAB_3149c
+	xdef	_FmtLeadingZero
+	xdef	_ExcStrength100
+	xdef	_FmtParentheses
+	xdef	_MarkChanged
+	xdef	_MarkUnchanged
 	xref	_PrintAbilityScore
 
 	section	text,code
 
 ; _PrintAbilityScore [$312d2-$3148e] is implemented in C (src/)
-_LAB_3148e:
+_FmtLeadingZero:
 	dc.b	$30,$25,$73,$00
-_LAB_31492:
+_ExcStrength100:
 	dc.b	$30,$30,$00
-_LAB_31495:
+_FmtParentheses:
 	dc.b	'(%s)',0
-_LAB_3149a:
+_MarkChanged:
 	dc.b	$2a,$00
-_LAB_3149c:
+_MarkUnchanged:
 	dc.b	$20,$00
 
 	end

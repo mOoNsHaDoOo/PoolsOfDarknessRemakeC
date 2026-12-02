@@ -4,144 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40afc
-	xdef	_SpellSleep
+	xdef	_NoMsgShockingGrasp
+	xdef	_MsgFallsAsleep
 	xref	_SpellShockingGrasp
-	xref	_ApplySpellToTargets
-	xref	_ALV_70126
-	xref	_ALV_7024c
-	xref	_SpellTargets
-	xref	_CastingSpell
-	xref	_SpellTargetCount
-	xref	_AreaSpell
-	xref	_DAT_77b7a
-	xref	_DAT_77b7b
+	xref	_SpellSleep
 
 	section	text,code
 
 ; _SpellShockingGrasp [$40ab4-$40afc] is implemented in C (src/)
-_LAB_40afc:
+_NoMsgShockingGrasp:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _SpellSleep   [$40afe]
-; called from: _InitSpellHandlersPart1
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellSleep:
-	link.w	a5,#$fffc
-	movem.l	d2,-(sp)
-	move.b	#1,_AreaSpell(a4)
-	move.w	#4,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	move.b	d0,_DAT_77b7a(a4)
-	moveq	#1,d2
-	addq.w	#4,sp
-	bra.w	_LAB_40c00
-_LAB_40b24:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	movea.l	0(a0,d0.l),a0
-	moveq	#0,d0
-	move.b	137(a0),d0
-	bra.w	_LAB_40b94
-_LAB_40b3a:
-	move.b	#1,_DAT_77b7b(a4)
-	bra.w	_LAB_40ba4
-_LAB_40b42:
-	move.b	#2,_DAT_77b7b(a4)
-	bra.w	_LAB_40ba4
-_LAB_40b4a:
-	move.b	#4,_DAT_77b7b(a4)
-	bra.w	_LAB_40ba4
-_LAB_40b52:
-	move.b	#6,_DAT_77b7b(a4)
-	bra.w	_LAB_40ba4
-_LAB_40b5a:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	movea.l	0(a0,d0.l),a0
-	cmpi.b	#6,88(a0)
-	bne.w	_LAB_40b78
-	move.b	#$a,_DAT_77b7b(a4)
-	bra.w	_LAB_40b7e
-_LAB_40b78:
-	move.b	#$14,_DAT_77b7b(a4)
-_LAB_40b7e:
-	bra.w	_LAB_40ba4
-_LAB_40b80:
-	move.b	#$14,_DAT_77b7b(a4)
-	bra.w	_LAB_40ba4
-_JTAB_40b88:
-	dc.w	_LAB_40b80-_LAB_40ba2
-	dc.w	_LAB_40b3a-_LAB_40ba2
-	dc.w	_LAB_40b42-_LAB_40ba2
-	dc.w	_LAB_40b4a-_LAB_40ba2
-	dc.w	_LAB_40b52-_LAB_40ba2
-	dc.w	_LAB_40b5a-_LAB_40ba2
-_LAB_40b94:
-	cmpi.w	#6,d0
-	bcc.w	_LAB_40b80
-	add.w	d0,d0
-	move.w	_JTAB_40b88(pc,d0.w),d0
-_LAB_40ba0:
-	jmp	_LAB_40ba2(pc,d0.w)
-_LAB_40ba2	equ	_LAB_40ba0+2
-_LAB_40ba4:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	movea.l	0(a0,d0.l),a0
-	cmpi.b	#1,94(a0)
-	beq.w	_LAB_40bf0
-	pea	-4(a5)
-	move.w	#$35,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_40bf0
-	move.b	_DAT_77b7a(a4),d0
-	cmp.b	_DAT_77b7b(a4),d0
-	bcs.w	_LAB_40bf0
-	move.b	_DAT_77b7b(a4),d0
-	sub.b	d0,_DAT_77b7a(a4)
-	bra.w	_LAB_40bfe
-_LAB_40bf0:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	clr.l	0(a0,d0.l)
-_LAB_40bfe:
-	addq.b	#1,d2
-_LAB_40c00:
-	cmp.b	_SpellTargetCount(a4),d2
-	bls.w	_LAB_40b24
-	pea	_LAB_40c2c(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToTargets
-	lea	14(sp),sp
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
-_LAB_40c2c:
+; _SpellSleep [$40afe-$40c2c] is implemented in C (src/)
+_MsgFallsAsleep:
 	dc.b	'falls asleep',0
 	dc.b	$00
 

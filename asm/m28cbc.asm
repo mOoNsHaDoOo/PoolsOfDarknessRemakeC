@@ -4,25 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_28e2e
-	xdef	_LAB_28fc6
-	xdef	_LAB_28fcb
-	xdef	_LAB_28fd1
+	xdef	_FmtSelectedName
+	xdef	_MsgListHeaderName
+	xdef	_MsgListHeaderAcHp
+	xdef	_FmtSelectedName2
 	xref	_PrintPartyRow
 	xref	_ShowPartyList
 
 	section	text,code
 
 ; _PrintPartyRow [$28cbc-$28e2e] is implemented in C (src/)
-_LAB_28e2e:
+_FmtSelectedName:
 	dc.b	$25,$73,$00,$00
 
 ; _ShowPartyList [$28e32-$28fc6] is implemented in C (src/)
-_LAB_28fc6:
+_MsgListHeaderName:
 	dc.b	'Name',0
-_LAB_28fcb:
+_MsgListHeaderAcHp:
 	dc.b	$41,$43,$09,$48,$50,$00
-_LAB_28fd1:
+_FmtSelectedName2:
 	dc.b	$25,$73,$00
 
 	end

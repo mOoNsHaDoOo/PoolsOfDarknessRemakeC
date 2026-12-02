@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4357c
+	xdef	_MsgGlobeProtected2
 	xref	_SpellGlobeOfInvulnerability
 
 	section	text,code
 
 ; _SpellGlobeOfInvulnerability [$4355e-$4357c] is implemented in C (src/)
-_LAB_4357c:
+_MsgGlobeProtected2:
 	dc.b	'is protected',0
 	dc.b	$00
 

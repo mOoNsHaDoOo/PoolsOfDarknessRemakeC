@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_357da
-	xdef	_LAB_35b74
+	xdef	_ExtCharacter
+	xdef	_MsgScrollsDropped
 	xref	_DeleteCharacterFile
 	xref	_ReadCharacterFile
 
 	section	text,code
 
 ; _DeleteCharacterFile [$35790-$357da] is implemented in C (src/)
-_LAB_357da:
+_ExtCharacter:
 	dc.b	$70,$63,$00,$00
 
 ; _ReadCharacterFile [$357de-$35b74] is implemented in C (src/)
-_LAB_35b74:
+_MsgScrollsDropped:
 	dc.b	'SCROLLS DROPPED!',0
 	dc.b	$00
 

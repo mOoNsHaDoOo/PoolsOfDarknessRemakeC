@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_45486
-	xdef	_LAB_45489
-	xdef	_LAB_4548b
+	xdef	_MsgSelectedMark
+	xdef	_MsgSpellIndent
+	xdef	_FmtSpellLine
 	xref	_AddSpellMenuEntry
 
 	section	text,code
 
 ; _AddSpellMenuEntry [$452ee-$45486] is implemented in C (src/)
-_LAB_45486:
+_MsgSelectedMark:
 	dc.b	$20,$2a,$00
-_LAB_45489:
+_MsgSpellIndent:
 	dc.b	$09,$00
-_LAB_4548b:
+_FmtSpellLine:
 	dc.b	'%s%s',0
 
 	end

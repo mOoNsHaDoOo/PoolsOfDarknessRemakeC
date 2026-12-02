@@ -4,163 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_ReadImportParty
-	xdef	_LAB_36d5c
-	xref	_ReadImportCharacter
+	xdef	_CombatPicPrefix3
+	xref	_ReadImportParty
 	xref	_LoadImportParty
-	xref	_AddToParty
-	xref	_ALV_701e6
-	xref	_ALV_702b8
-	xref	_ALV_70594
-	xref	_ALV_7059a
-	xref	_ALV_706f0
-	xref	_ALV_70a74
-	xref	_ALV_70a98
-	xref	_DAT_74e24
-	xref	_PartyList
-	xref	_CurrentPlayer
-	xref	_PlayerPool
-	xref	_EffectPool
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _ReadImportParty   [$36b78]
-; called from: _LoadImportParty
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_ReadImportParty:
-	link.w	a5,#$fffa
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.w	8(a5),d4
-	clr.w	-(sp)
-	pea	($1415).w
-	move.w	d4,-(sp)
-	jsr	_ALV_70a74(a4)                     ; far call -> _FileSeek
-	cmpi.l	#$1415,d0
-	addq.w	#8,sp
-	beq.w	_LAB_36b9e
-	moveq	#1,d0
-	bra.w	_LAB_36ba0
-_LAB_36b9e:
-	moveq	#0,d0
-_LAB_36ba0:
-	move.b	d0,d2
-	move.w	#2,-(sp)
-	pea	-2(a5)
-	move.w	d4,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
-	cmpi.w	#2,d0
-	addq.w	#8,sp
-	beq.w	_LAB_36bbc
-	moveq	#1,d0
-	bra.w	_LAB_36bbe
-_LAB_36bbc:
-	moveq	#0,d0
-_LAB_36bbe:
-	move.b	d2,d1
-	ext.w	d1
-	or.w	d1,d0
-	move.b	d0,d2
-	moveq	#0,d3
-	bra.w	_LAB_36c86
-_LAB_36bcc:
-	pea	_PlayerPool(a4)
-	move.w	#$194,-(sp)
-	pea	-6(a5)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	move.l	-6(a5),_DAT_74e24(a4)
-	move.w	d4,-(sp)
-	jsr	_ReadImportCharacter
-	tst.b	d0
-	lea	12(sp),sp
-	bne.w	_LAB_36bf4
-	moveq	#1,d0
-	bra.w	_LAB_36bf6
-_LAB_36bf4:
-	moveq	#0,d0
-_LAB_36bf6:
-	move.b	d2,d1
-	ext.w	d1
-	or.w	d1,d0
-	move.b	d0,d2
-	movea.l	-6(a5),a0
-	cmpi.b	#$80,147(a0)
-	bcs.w	_LAB_36c72
-_LAB_36c0a:
-	movea.l	-6(a5),a0
-	tst.l	8(a0)
-	beq.w	_LAB_36c38
-	movea.l	-6(a5),a0
-	movea.l	8(a0),a0
-	movea.l	42(a0),a2
-	movea.l	-6(a5),a0
-	addq.l	#8,a0
-	move.l	a0,-(sp)
-	jsr	_ALV_706f0(a4)                     ; far call -> _FreeItem
-	movea.l	-6(a5),a0
-	move.l	a2,8(a0)
-	addq.w	#4,sp
-	bra.w	_LAB_36c0a
-_LAB_36c38:
-	movea.l	-6(a5),a0
-	tst.l	4(a0)
-	beq.w	_LAB_36c70
-	movea.l	-6(a5),a0
-	movea.l	4(a0),a0
-	movea.l	6(a0),a3
-	pea	_EffectPool(a4)
-	move.w	#$a,-(sp)
-	movea.l	-6(a5),a0
-	move.l	4(a0),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
-	movea.l	-6(a5),a0
-	move.l	a3,4(a0)
-	lea	10(sp),sp
-	bra.w	_LAB_36c38
-_LAB_36c70:
-	bra.w	_LAB_36c84
-_LAB_36c72:
-	move.l	-6(a5),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
-	move.l	-6(a5),-(sp)
-	jsr	_AddToParty
-	addq.w	#8,sp
-_LAB_36c84:
-	addq.w	#1,d3
-_LAB_36c86:
-	tst.b	d2
-	bne.w	_LAB_36c92
-	cmp.w	-2(a5),d3
-	blt.w	_LAB_36bcc
-_LAB_36c92:
-	tst.b	d2
-	beq.w	_LAB_36cae
-_LAB_36c96:
-	tst.l	_PartyList(a4)
-	beq.w	_LAB_36cae
-	move.l	_PartyList(a4),_CurrentPlayer(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_702b8(a4)                     ; far call -> _RemoveCurrentMember
-	addq.w	#4,sp
-	bra.w	_LAB_36c96
-_LAB_36cae:
-	move.l	_PartyList(a4),_CurrentPlayer(a4)
-	tst.b	d2
-	bne.w	_LAB_36cbc
-	moveq	#1,d0
-	bra.w	_LAB_36cbe
-_LAB_36cbc:
-	moveq	#0,d0
-_LAB_36cbe:
-	ext.w	d0
-	movem.l	(sp)+,d2-d4/a2-a3
-	unlk	a5
-	rts
+; _ReadImportParty [$36b78-$36cc8] is implemented in C (src/)
 
 ; _LoadImportParty [$36cc8-$36d5c] is implemented in C (src/)
-_LAB_36d5c:
+_CombatPicPrefix3:
 	dc.b	'CPIC',0
 	dc.b	$00
 

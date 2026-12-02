@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40d74
+	xdef	_MsgSlowPoisonAffected
 	xref	_SpellSlowPoison
 
 	section	text,code
 
 ; _SpellSlowPoison [$40cf0-$40d74] is implemented in C (src/)
-_LAB_40d74:
+_MsgSlowPoisonAffected:
 	dc.b	'is affected',0
 
 	end

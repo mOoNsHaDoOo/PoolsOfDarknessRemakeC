@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsResurrected
 	xref	_SpellResurrection
 
 	section	text,code
 
 ; _SpellResurrection [$43200-$43254] is implemented in C (src/)
-_LAB_43254:
+_MsgIsResurrected:
 	dc.b	'is ressurected',0
 	dc.b	$00
 

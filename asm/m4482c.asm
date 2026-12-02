@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgBreathesPoison
 	xref	_BreathPoison
 
 	section	text,code
 
 ; _BreathPoison [$4482c-$449b8] is implemented in C (src/)
-_LAB_449b8:
+_MsgBreathesPoison:
 	dc.b	'breathes poison',0
 
 	end

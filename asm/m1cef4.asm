@@ -6,17 +6,16 @@
 
 	xdef	_FUN_1cef4
 	xdef	_IconEditorUndoClick
-	xdef	_StepIconHead
-	xdef	_StepIconBody
-	xdef	_LAB_1d554
-	xdef	_LAB_1d55d
-	xdef	_LAB_1d564
-	xdef	_LAB_1d56a
-	xdef	_LAB_1d57a
-	xdef	_LAB_1d582
-	xdef	_LAB_1d588
-	xdef	_LAB_1d590
-	xdef	_LAB_1d59f
+	xdef	_EditorNameFmt
+	xdef	_EditorNpcText
+	xdef	_EditorAgeFmt
+	xdef	_EditorClassFmt
+	xdef	_EditorPoseLabels
+	xdef	_EditorWeaponLabel
+	xdef	_EditorHeadLabel
+	xdef	_EditorHeightLabel
+	xdef	_EditorColoursLabel
+	xdef	_EditorSlotsLabel
 	xref	_DrawIconPreview
 	xref	_LoadEditedIcon
 	xref	_IconColourSelected
@@ -24,20 +23,19 @@
 	xref	_IconEditorDoneClick
 	xref	_IconEditorExitClick
 	xref	_PickIconColour
+	xref	_StepIconHead
+	xref	_StepIconBody
 	xref	_IconHeadPickClick
 	xref	_IconBodyPickClick
 	xref	_DrawIconEditor
-	xref	_ALV_70426
 	xref	_ALV_70a20
 	xref	_ALV_70b52
 	xref	_ALV_70b6a
-	xref	_DAT_74996
+	xref	_IconSpareCopy
 	xref	_IconUndoBuffer
 	xref	_CurrentPlayer
 	xref	_EditIconHead
-	xref	_DAT_76e85
 	xref	_EditIconBody
-	xref	_DAT_76e87
 
 	section	text,code
 
@@ -85,7 +83,7 @@ _LAB_1cfb4:
 	tst.b	d3
 	bne.w	_LAB_1cfde
 	move.w	#$194,-(sp)
-	move.l	_DAT_74996(a4),-(sp)
+	move.l	_IconSpareCopy(a4),-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#$194,-(sp)
@@ -97,10 +95,10 @@ _LAB_1cfb4:
 _LAB_1cfde:
 	move.w	#$194,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
-	move.l	_DAT_74996(a4),-(sp)
+	move.l	_IconSpareCopy(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	move.w	#$194,-(sp)
-	move.l	_DAT_74996(a4),-(sp)
+	move.l	_IconSpareCopy(a4),-(sp)
 	move.l	_IconUndoBuffer(a4),-(sp)
 	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
 	lea	20(sp),sp
@@ -142,116 +140,34 @@ _LAB_1d05e:
 
 ; _PickIconColour [$1d06e-$1d150] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StepIconHead   [$1d150]
-; called from: _IconEditorMain
-; stack parameters: 4(sp) word (unused), 6(sp) word
-;----------------------------------------------------------------------
-_StepIconHead:
-	movem.l	d2,-(sp)
-	move.w	10(sp),d2
-	cmpi.w	#2,d2
-	bne.w	_LAB_1d162
-	moveq	#3,d2
-	bra.w	_LAB_1d16a
-_LAB_1d162:
-	cmpi.w	#$fffe,d2
-	bne.w	_LAB_1d16a
-	moveq	#-3,d2
-_LAB_1d16a:
-	move.w	_EditIconHead(a4),d0
-	add.w	d2,d0
-	cmpi.w	#$d,d0
-	ble.w	_LAB_1d17e
-	move.w	#$d,_EditIconHead(a4)
-	bra.w	_LAB_1d190
-_LAB_1d17e:
-	move.w	_EditIconHead(a4),d0
-	add.w	d2,d0
-	bge.w	_LAB_1d18c
-	clr.w	_EditIconHead(a4)
-	bra.w	_LAB_1d190
-_LAB_1d18c:
-	add.w	d2,_EditIconHead(a4)
-_LAB_1d190:
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	_DAT_76e85(a4),187(a0)
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_DrawIconPreview
-	addq.w	#6,sp
-	movem.l	(sp)+,d2
-	rts
+; _StepIconHead [$1d150-$1d1b6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StepIconBody   [$1d1b6]
-; called from: _IconEditorMain
-; stack parameters: 4(sp) word (unused), 6(sp) word
-;----------------------------------------------------------------------
-_StepIconBody:
-	movem.l	d2,-(sp)
-	move.w	10(sp),d2
-	cmpi.w	#2,d2
-	bne.w	_LAB_1d1c8
-	moveq	#3,d2
-	bra.w	_LAB_1d1d0
-_LAB_1d1c8:
-	cmpi.w	#$fffe,d2
-	bne.w	_LAB_1d1d0
-	moveq	#-3,d2
-_LAB_1d1d0:
-	move.w	_EditIconBody(a4),d0
-	add.w	d2,d0
-	cmpi.w	#$1f,d0
-	ble.w	_LAB_1d1e4
-	move.w	#$1f,_EditIconBody(a4)
-	bra.w	_LAB_1d1f6
-_LAB_1d1e4:
-	move.w	_EditIconBody(a4),d0
-	add.w	d2,d0
-	bge.w	_LAB_1d1f2
-	clr.w	_EditIconBody(a4)
-	bra.w	_LAB_1d1f6
-_LAB_1d1f2:
-	add.w	d2,_EditIconBody(a4)
-_LAB_1d1f6:
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	_DAT_76e87(a4),188(a0)
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_DrawIconPreview
-	addq.w	#6,sp
-	movem.l	(sp)+,d2
-	rts
+; _StepIconBody [$1d1b6-$1d21c] is implemented in C (src/)
 
 ; _IconHeadPickClick [$1d21c-$1d232] is implemented in C (src/)
 
 ; _IconBodyPickClick [$1d232-$1d248] is implemented in C (src/)
 
 ; _DrawIconEditor [$1d248-$1d554] is implemented in C (src/)
-_LAB_1d554:
+_EditorNameFmt:
 	dc.b	$25,$73,$00
-_LAB_1d557:
+_EditorNpcText:
 	dc.b	'(NPC)',0
-_LAB_1d55d:
+_EditorAgeFmt:
 	dc.b	'Age %d',0
-_LAB_1d564:
+_EditorClassFmt:
 	dc.b	'%s/%s',0
-_LAB_1d56a:
+_EditorPoseLabels:
 	dc.b	'ready    action',0
-_LAB_1d57a:
+_EditorWeaponLabel:
 	dc.b	'Weapon:',0
-_LAB_1d582:
+_EditorHeadLabel:
 	dc.b	'Head:',0
-_LAB_1d588:
+_EditorHeightLabel:
 	dc.b	'Height:',0
-_LAB_1d590:
+_EditorColoursLabel:
 	dc.b	'Select Colors:',0
-_LAB_1d59f:
+_EditorSlotsLabel:
 	dc.b	'1st 2nd',0
 	dc.b	$00
 

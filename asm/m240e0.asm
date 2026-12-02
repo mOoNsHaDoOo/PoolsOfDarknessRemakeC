@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_LAB_24270
-	xdef	_LAB_243f6
+	xdef	_FmtIsSilenced
 	xref	_DispellingEvilEffect
 	xref	_ImmuneElectricityEffect
 	xref	_EffectToHitPlus1Flag2Bit2
@@ -14,9 +14,9 @@
 	xref	_ResistColdEffect
 	xref	_CharmedEffect
 	xref	_BarkskinEffect
-	xref	_FUN_2428a
+	xref	_EmptyEffectHandler
 	xref	_SlowPoisonEffect
-	xref	_FUN_242fa
+	xref	_EmptyEffectHandler2
 	xref	_ShieldEffect
 	xref	_ResistCharmEffect
 	xref	_ResistFireEffect
@@ -42,11 +42,11 @@ _LAB_24270:
 
 ; _BarkskinEffect [$24272-$2428a] is implemented in C (src/)
 
-; _FUN_2428a [$2428a-$2428c] is implemented in C (src/)
+; _EmptyEffectHandler [$2428a-$2428c] is implemented in C (src/)
 
 ; _SlowPoisonEffect [$2428c-$242fa] is implemented in C (src/)
 
-; _FUN_242fa [$242fa-$242fc] is implemented in C (src/)
+; _EmptyEffectHandler2 [$242fa-$242fc] is implemented in C (src/)
 
 ; _ShieldEffect [$242fc-$2432e] is implemented in C (src/)
 
@@ -55,7 +55,7 @@ _LAB_24270:
 ; _ResistFireEffect [$2435c-$2437e] is implemented in C (src/)
 
 ; _SilencedEffect [$2437e-$243f6] is implemented in C (src/)
-_LAB_243f6:
+_FmtIsSilenced:
 	dc.b	'is %s',0
 
 	end

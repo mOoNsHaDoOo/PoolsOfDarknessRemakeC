@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_41968
+	xdef	_MsgHasBeenCursed
 	xref	_SpellBestowCurse
 
 	section	text,code
 
 ; _SpellBestowCurse [$4194a-$41968] is implemented in C (src/)
-_LAB_41968:
+_MsgHasBeenCursed:
 	dc.b	'has been cursed!',0
 	dc.b	$00
 

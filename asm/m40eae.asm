@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40efa
+	xdef	_MsgIsDuplicated
 	xref	_SpellMirrorImage
 
 	section	text,code
 
 ; _SpellMirrorImage [$40eae-$40efa] is implemented in C (src/)
-_LAB_40efa:
+_MsgIsDuplicated:
 	dc.b	'is duplicated',0
 
 	end

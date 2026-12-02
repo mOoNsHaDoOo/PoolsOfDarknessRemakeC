@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgGetsZapped
 	xref	_EffectDrainOneLevel
 	xref	_EffectDrainTwoLevels
 	xref	_EffectNeedsPlus1Weapon
@@ -39,7 +40,7 @@
 ; _EffectFrightenedEnd [$2637e-$263b2] is implemented in C (src/)
 
 ; _EffectZapAttackers [$263b2-$26426] is implemented in C (src/)
-_LAB_26426:
+_MsgGetsZapped:
 	dc.b	'gets zapped',0
 
 	end

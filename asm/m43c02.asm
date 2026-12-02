@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsBlinded
 	xref	_SpellPowerWordBlind
 
 	section	text,code
 
 ; _SpellPowerWordBlind [$43c02-$43cde] is implemented in C (src/)
-_LAB_43cde:
+_MsgIsBlinded:
 	dc.b	'is blinded',0
 	dc.b	$00
 

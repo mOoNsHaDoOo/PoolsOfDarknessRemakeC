@@ -16,24 +16,24 @@ extern __far char MsgNoSpellsMemorized[];   /* $10594 */
  */
 void CampCastMenu(void)
 {
-    BYTE redraw = 0;
-    BYTE spell;
-    BYTE has_spells;            /* set by ChooseSpell: the list was not empty */
-    UBYTE cast_result;          /* output of CastSpell, not used here */
-    WORD cursor = -1;           /* position in the spell list, kept by ChooseSpell */
+    int8_t redraw = 0;
+    int8_t spell;
+    int8_t has_spells;            /* set by ChooseSpell: the list was not empty */
+    uint8_t cast_result;          /* output of CastSpell, not used here */
+    int16_t cursor = -1;           /* position in the spell list, kept by ChooseSpell */
 
     MenuSelection = 1;
     if (CanUseMagicHere(MAGIC_CAST)) {
         do {
-            spell = ChooseSpell(0, 1, (UBYTE *)&cursor, (LONG)&has_spells);
+            spell = ChooseSpell(0, 1, (uint8_t *)&cursor, (int32_t)&has_spells);
             if (spell != 0) {
                 redraw = 1;
                 ClearTextArea(1, 0x11, 0x26, 0x16);
-                CastSpell((UBYTE)spell, 0, 1, &cast_result);
+                CastSpell((uint8_t)spell, 0, 1, &cast_result);
             } else if (has_spells) {
                 redraw = 1;
             } else {
-                PlayerMessage(CurrentPlayer, (UBYTE *)MsgNoSpellsMemorized, 10, 1);
+                PlayerMessage(CurrentPlayer, (uint8_t *)MsgNoSpellsMemorized, 10, 1);
             }
         } while (spell != 0);
     }

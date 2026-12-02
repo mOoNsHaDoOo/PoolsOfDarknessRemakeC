@@ -8,12 +8,8 @@
  */
 #include "pod.h"
 
-/* shadow copy of the blitter registers prepared by the callers ($77F5A):
- * BLTCON0/1, AFWM/ALWM, BLTCPT, BLTBPT, BLTAPT, BLTDPT, BLTCMOD/BMOD,
- * BLTAMOD/DMOD, BLTCDAT/BDAT, BLTADAT, BLTSIZE */
-extern UWORD BlitCon0;
-
-#define CUSTOM_DMACONR_HI  (*(volatile UBYTE *)0xdff002)  /* bit 6 = BBUSY */
+/* shadow copy of the blitter registers prepared by the callers */
+extern union BlitShadowRegs BlitShadow;         /* $77F5A */
 
 /*
  * BlitStart   [$544e8]
@@ -21,24 +17,21 @@ extern UWORD BlitCon0;
  * the shadow copy and starts it by writing BLTSIZE.  keep != 0: the caller
  * starts more blits and disowns the blitter itself.
  */
-void BlitStart(WORD keep)
+void BlitStart(int16_t keep)
 {
-    const ULONG *src = (const ULONG *)&BlitCon0;
-    volatile ULONG *dst = (volatile ULONG *)0xdff040;    /* BLTCON0 */
-    int i;
+    int16_t i;
 
     OwnBlitter();
     do {
         WaitBlit();
-    } while (CUSTOM_DMACONR_HI & 0x40);
-    for (i = 0; i < 6; i++)                    /* $040-$057 */
-        dst[i] = src[i];
-    dst = (volatile ULONG *)0xdff060;           /* BLTCMOD..BLTDMOD */
-    dst[0] = src[6];
-    dst[1] = src[7];
-    *(volatile ULONG *)0xdff070 = src[8];       /* BLTCDAT, BLTBDAT */
-    *(volatile UWORD *)0xdff074 = ((const UWORD *)src)[18];  /* BLTADAT */
-    *(volatile UWORD *)0xdff058 = ((const UWORD *)src)[19];  /* BLTSIZE: go */
-    if ((BYTE)keep == 0)
+    } while (CUSTOM_CHIPS.dmaconr.high & 0x40);
+    for (i = 0; i < 6; i++)                     /* BLTCON0 ... BLTDPT */
+        CUSTOM_CHIPS.blt_regs[i] = BlitShadow.longs[i];
+    CUSTOM_CHIPS.blt_mods[0] = BlitShadow.longs[6];
+    CUSTOM_CHIPS.blt_mods[1] = BlitShadow.longs[7];
+    CUSTOM_CHIPS.blt_cb_data = BlitShadow.longs[8];
+    CUSTOM_CHIPS.bltadat = BlitShadow.regs.a_data;
+    CUSTOM_CHIPS.bltsize = BlitShadow.regs.size;    /* go */
+    if ((int8_t)keep == 0)
         DisownBlitter();
 }

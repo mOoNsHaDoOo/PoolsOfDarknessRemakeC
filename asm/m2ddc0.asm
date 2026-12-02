@@ -4,28 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_EclArithmetic
-	xdef	_LAB_2e41a
+	xdef	_NameCPic
 	xref	_SetLoadGameRequested
 	xref	_IsLoadGameRequested
 	xref	_EclExit
 	xref	_EclGoto
 	xref	_EclGosub
 	xref	_EclCompare
+	xref	_EclArithmetic
 	xref	_EclRandom
 	xref	_EclSave
 	xref	_EclLoadCharacter
 	xref	_EclSetupMonster
 	xref	_EclLoadMonster
-	xref	_ALV_70066
-	xref	_ALV_7006c
-	xref	_ALV_70090
-	xref	_ALV_70096
-	xref	_GameVars
-	xref	_DAT_76ead
-	xref	_DAT_76eee
-	xref	_DAT_76f2f
-	xref	_EclOpcode
 
 	section	text,code
 
@@ -41,89 +32,7 @@
 
 ; _EclCompare [$2de78-$2deca] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclArithmetic   [$2deca]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclArithmetic:
-	link.w	a5,#$fff8
-	movem.l	d2,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	move.w	#1,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.w	d0,-8(a5)
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.w	d0,-6(a5)
-	moveq	#0,d0
-	move.b	_DAT_76f2f(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eee(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
-	move.w	d0,-4(a5)
-	moveq	#0,d0
-	move.b	_EclOpcode(a4),d0
-	lea	10(sp),sp
-	bra.w	_LAB_2df6a
-_LAB_2df16:
-	move.w	-8(a5),d2
-	add.w	-6(a5),d2
-	bra.w	_LAB_2df7c
-_LAB_2df20:
-	move.w	-6(a5),d2
-	sub.w	-8(a5),d2
-	bra.w	_LAB_2df7c
-_LAB_2df2a:
-	move.w	-8(a5),d2
-	swap	d2
-	clr.w	d2
-	swap	d2
-	divu.w	-6(a5),d2
-	move.w	-8(a5),d0
-	swap	d0
-	clr.w	d0
-	swap	d0
-	divu.w	-6(a5),d0
-	swap	d0
-	movea.l	_GameVars(a4),a0
-	move.b	d0,41(a0)
-	bra.w	_LAB_2df7c
-_LAB_2df52:
-	move.w	-8(a5),d2
-	swap	d2
-	clr.w	d2
-	swap	d2
-	mulu.w	-6(a5),d2
-	bra.w	_LAB_2df7c
-_JTAB_2df62:
-	dc.w	_LAB_2df16-_LAB_2df7a
-	dc.w	_LAB_2df20-_LAB_2df7a
-	dc.w	_LAB_2df2a-_LAB_2df7a
-	dc.w	_LAB_2df52-_LAB_2df7a
-_LAB_2df6a:
-	subq.w	#4,d0
-	cmpi.w	#4,d0
-	bcc.w	_LAB_2df7c
-	add.w	d0,d0
-	move.w	_JTAB_2df62(pc,d0.w),d0
-_LAB_2df78:
-	jmp	_LAB_2df7a(pc,d0.w)
-_LAB_2df7a	equ	_LAB_2df78+2
-_LAB_2df7c:
-	moveq	#0,d0
-	move.b	_DAT_76ead(a4),d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	move.w	-4(a5),-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
-	addq.w	#6,sp
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
+; _EclArithmetic [$2deca-$2df98] is implemented in C (src/)
 
 ; _EclRandom [$2df98-$2dff8] is implemented in C (src/)
 
@@ -134,7 +43,7 @@ _LAB_2df7c:
 ; _EclSetupMonster [$2e0a8-$2e156] is implemented in C (src/)
 
 ; _EclLoadMonster [$2e156-$2e41a] is implemented in C (src/)
-_LAB_2e41a:
+_NameCPic:
 	dc.b	'CPIC',0
 	dc.b	$00
 

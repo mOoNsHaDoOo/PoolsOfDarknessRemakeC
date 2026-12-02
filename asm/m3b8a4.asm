@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3bde4
+	xdef	_MsgOverloaded22
 	xref	_PoolPartyMoney
 	xref	_CountPartyMembers
 	xref	_SharePooledMoney
@@ -22,7 +22,7 @@
 ; _DropMoney [$3bcbe-$3bd34] is implemented in C (src/)
 
 ; _TakePooledMoney [$3bd34-$3bde4] is implemented in C (src/)
-_LAB_3bde4:
+_MsgOverloaded22:
 	dc.b	'Overloaded',0
 	dc.b	$00
 

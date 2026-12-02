@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1b452
+	xdef	_MsgGodsIntervene
 	xref	_AimCycleTarget
 	xref	_BuildAimTargetList
 	xref	_AimCursor
@@ -22,7 +22,7 @@
 ; _AiPickTarget [$1b224-$1b3b4] is implemented in C (src/)
 
 ; _GodsIntervene [$1b3b4-$1b452] is implemented in C (src/)
-_LAB_1b452:
+_MsgGodsIntervene:
 	dc.b	'The Gods intervene!',0
 
 	end

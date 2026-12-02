@@ -4,9 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3e734
-	xdef	_LAB_3e74b
-	xdef	_LAB_3e75c
+	xdef	_TakeTitle
+	xdef	_TakeMoneyItemsMenu
+	xdef	_TakeTitle2
+	xdef	_TakeMoneyMenu
+	xdef	_TakeTitle3
+	xdef	_TakeItemsMenuText
 	xref	_TakeItemsMenu
 	xref	_PickUpItems
 	xref	_TakeMenu
@@ -18,17 +21,17 @@
 ; _PickUpItems [$3e4d4-$3e5d0] is implemented in C (src/)
 
 ; _TakeMenu [$3e5d0-$3e734] is implemented in C (src/)
-_LAB_3e734:
+_TakeTitle:
 	dc.b	'Take:',0
-_LAB_3e73a:
+_TakeMoneyItemsMenu:
 	dc.b	'Money Items Exit',0
-_LAB_3e74b:
+_TakeTitle2:
 	dc.b	'Take:',0
-_LAB_3e751:
+_TakeMoneyMenu:
 	dc.b	'Money Exit',0
-_LAB_3e75c:
+_TakeTitle3:
 	dc.b	'Take:',0
-_LAB_3e762:
+_TakeItemsMenuText:
 	dc.b	'Items Exit',0
 	dc.b	$00
 

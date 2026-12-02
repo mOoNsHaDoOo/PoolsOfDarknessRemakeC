@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_50af8
-	xref	_FUN_50a0e
+	xdef	_FmtInvalidClrTran
+	xref	_CopyColourMap
 	xref	_TranslateImageColours
 
 	section	text,code
 
-; _FUN_50a0e [$50a0e-$50a30] is implemented in C (src/)
+; _CopyColourMap [$50a0e-$50a30] is implemented in C (src/)
 
 ; _TranslateImageColours [$50a30-$50af8] is implemented in C (src/)
-_LAB_50af8:
+_FmtInvalidClrTran:
 	dc.b	'Invalid type (%x) to ClrTran',0
 	dc.b	$00
 

@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgGazes4
 	xref	_GazeAttack
 
 	section	text,code
 
 ; _GazeAttack [$44ad6-$44b92] is implemented in C (src/)
-_LAB_44b92:
+_MsgGazes4:
 	dc.b	'gazes',0
 
 	end

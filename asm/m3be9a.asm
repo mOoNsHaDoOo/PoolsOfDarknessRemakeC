@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3c0ba
-	xdef	_LAB_3c0be
-	xdef	_LAB_3c0c4
-	xdef	_LAB_3c0cb
+	xdef	_FmtPoolAmount
+	xdef	_FmtCoinLine3
+	xdef	_FmtHowMany
+	xdef	_FmtHowMuch
 	xref	_TakeMoney
 
 	section	text,code
 
 ; _TakeMoney [$3be9a-$3c0ba] is implemented in C (src/)
-_LAB_3c0ba:
+_FmtPoolAmount:
 	dc.b	$25,$6c,$64,$00
-_LAB_3c0be:
+_FmtCoinLine3:
 	dc.b	'%s %s',0
-_LAB_3c0c4:
+_FmtHowMany:
 	dc.b	'%s%s%s',0
-_LAB_3c0cb:
+_FmtHowMuch:
 	dc.b	'%s%s%s',0
 
 	end

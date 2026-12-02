@@ -4,15 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1eb3a
-	xdef	_LAB_1eb3c
+	xdef	_LevelSeparatorText
+	xdef	_LevelsEndText
 	xdef	_UpdateClassGadgets
 	xdef	_LawChaosGadgetClick
 	xdef	_ClassGadgetClick
-	xdef	_LAB_1f69a
-	xdef	_LAB_1f6a4
-	xdef	_LAB_1f6b3
-	xdef	_LAB_1f6bf
+	xdef	_LabelPickRace
+	xdef	_LabelPickAlignment
+	xdef	_LabelPickGender
+	xdef	_LabelPickClass
 	xref	_RollAbilityScores
 	xref	_RollStartingAge
 	xref	_InitNewCharacterClass
@@ -25,27 +25,27 @@
 	xref	_SexGadgetClick
 	xref	_DrawCreationLabels
 	xref	_ALV_70b6a
-	xref	_DAT_70e26
-	xref	_DAT_710a0
+	xref	_ClassAlignmentRowBase
+	xref	_RaceClassLists
 	xref	_ClassAlignmentTable
 	xref	_ClassListChoice
 	xref	_AlignmentMoralAxis
 	xref	_AlignmentLawAxis
-	xref	_DAT_749be
+	xref	_RaceChoice
 	xref	_LoopCounter
 	xref	_NewCharacter
 	xref	_ClassAlignmentCount
 	xref	_MoralAxisFitFound
-	xref	_DAT_76e93
+	xref	_MoralAxisTry
 	xref	_LawAxisFitFound
-	xref	_DAT_76e95
+	xref	_LawAxisTry
 
 	section	text,code
 
 ; _RollAbilityScores [$1e7b2-$1eb3a] is implemented in C (src/)
-_LAB_1eb3a:
+_LevelSeparatorText:
 	dc.b	$2f,$00
-_LAB_1eb3c:
+_LevelsEndText:
 	dc.b	$20,$00
 
 ; _RollStartingAge [$1eb3e-$1ef0e] is implemented in C (src/)
@@ -69,7 +69,7 @@ _LAB_1eb3c:
 ;----------------------------------------------------------------------
 _UpdateClassGadgets:
 	movem.l	d2-d6,-(sp)
-	move.w	_DAT_749be(a4),d0
+	move.w	_RaceChoice(a4),d0
 	addi.w	#$ffff,d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	d0,88(a0)
@@ -77,7 +77,7 @@ _UpdateClassGadgets:
 	move.b	88(a0),d0
 	ext.w	d0
 	muls.w	#$e,d0
-	lea	_DAT_710a0(a4),a0
+	lea	_RaceClassLists(a4),a0
 	move.b	0(a0,d0.l),d6
 	move.b	#$ff,d4
 	moveq	#0,d3
@@ -96,7 +96,7 @@ _LAB_1f2d2:
 	ext.w	d1
 	ext.l	d1
 	add.l	d1,d0
-	lea	_DAT_710a0(a4),a0
+	lea	_RaceClassLists(a4),a0
 	move.b	1(a0,d0.l),d0
 	ext.w	d0
 	moveq	#0,d1
@@ -163,7 +163,7 @@ _LAB_1f360:
 	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
 	addq.w	#6,sp
 _LAB_1f382:
-	clr.b	_DAT_70e26(a4)
+	clr.b	_ClassAlignmentRowBase(a4)
 	movem.l	(sp)+,d2-d6
 	rts
 
@@ -264,7 +264,7 @@ _LAB_1f48e:
 _LAB_1f490	equ	_LAB_1f48e+2
 _LAB_1f492:
 	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
+	move.b	_ClassAlignmentRowBase(a4),d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
@@ -273,7 +273,7 @@ _LAB_1f492:
 	lea	_ClassAlignmentTable(a4),a0
 	move.b	0(a0,d0.l),_ClassAlignmentCount(a4)
 	clr.b	_MoralAxisFitFound(a4)
-	move.b	#1,_DAT_76e93(a4)
+	move.b	#1,_MoralAxisTry(a4)
 	bra.w	_LAB_1f540
 _LAB_1f4c0:
 	clr.b	_LoopCounter(a4)
@@ -287,13 +287,13 @@ _LAB_1f4c6:
 	lsl.l	#1,d0
 	add.l	d1,d0
 	moveq	#0,d1
-	move.b	_DAT_76e93(a4),d1
+	move.b	_MoralAxisTry(a4),d1
 	add.w	d1,d0
 	addi.w	#$fffc,d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	d0,93(a0)
 	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
+	move.b	_ClassAlignmentRowBase(a4),d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
@@ -321,28 +321,28 @@ _LAB_1f526:
 	tst.b	_MoralAxisFitFound(a4)
 	beq.w	_LAB_1f4c6
 _LAB_1f53c:
-	addq.b	#1,_DAT_76e93(a4)
+	addq.b	#1,_MoralAxisTry(a4)
 _LAB_1f540:
-	cmpi.b	#3,_DAT_76e93(a4)
+	cmpi.b	#3,_MoralAxisTry(a4)
 	bhi.w	_LAB_1f550
 	tst.b	_MoralAxisFitFound(a4)
 	beq.w	_LAB_1f4c0
 _LAB_1f550:
-	addi.b	#$ff,_DAT_76e93(a4)
+	addi.b	#$ff,_MoralAxisTry(a4)
 	tst.b	_MoralAxisFitFound(a4)
 	beq.w	_LAB_1f564
 	jsr	_FixAlignmentForClass
 	bra.w	_LAB_1f616
 _LAB_1f564:
 	clr.b	_LawAxisFitFound(a4)
-	move.b	#1,_DAT_76e95(a4)
+	move.b	#1,_LawAxisTry(a4)
 	bra.w	_LAB_1f5ea
 _LAB_1f570:
 	clr.b	_LoopCounter(a4)
 	bra.w	_LAB_1f5d0
 _LAB_1f576:
 	moveq	#0,d0
-	move.b	_DAT_76e95(a4),d0
+	move.b	_LawAxisTry(a4),d0
 	ext.l	d0
 	move.l	d0,d1
 	lsl.l	#1,d0
@@ -352,7 +352,7 @@ _LAB_1f576:
 	movea.l	_NewCharacter(a4),a0
 	move.b	d0,93(a0)
 	moveq	#0,d0
-	move.b	_DAT_70e26(a4),d0
+	move.b	_ClassAlignmentRowBase(a4),d0
 	movea.l	_NewCharacter(a4),a0
 	move.b	89(a0),d1
 	ext.w	d1
@@ -380,18 +380,18 @@ _LAB_1f5d0:
 	tst.b	_LawAxisFitFound(a4)
 	beq.w	_LAB_1f576
 _LAB_1f5e6:
-	addq.b	#1,_DAT_76e95(a4)
+	addq.b	#1,_LawAxisTry(a4)
 _LAB_1f5ea:
-	cmpi.b	#3,_DAT_76e95(a4)
+	cmpi.b	#3,_LawAxisTry(a4)
 	bhi.w	_LAB_1f5fa
 	tst.b	_LawAxisFitFound(a4)
 	beq.w	_LAB_1f570
 _LAB_1f5fa:
-	addi.b	#$ff,_DAT_76e95(a4)
+	addi.b	#$ff,_LawAxisTry(a4)
 	tst.b	_LawAxisFitFound(a4)
 	beq.w	_LAB_1f612
 	moveq	#0,d0
-	move.b	_DAT_76e95(a4),d0
+	move.b	_LawAxisTry(a4),d0
 	move.w	d0,_AlignmentLawAxis(a4)
 	bra.w	_LAB_1f616
 _LAB_1f612:
@@ -410,13 +410,13 @@ _LAB_1f616:
 	rts
 
 ; _DrawCreationLabels [$1f640-$1f69a] is implemented in C (src/)
-_LAB_1f69a:
+_LabelPickRace:
 	dc.b	'PICK RACE',0
-_LAB_1f6a4:
+_LabelPickAlignment:
 	dc.b	'PICK ALIGNMENT',0
-_LAB_1f6b3:
+_LabelPickGender:
 	dc.b	'PICK GENDER',0
-_LAB_1f6bf:
+_LabelPickClass:
 	dc.b	'PICK CLASS',0
 
 	end

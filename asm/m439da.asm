@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_43b2c
+	xdef	_MsgCharmUnaffected2
+	xdef	_MsgIsCharmed2
 	xref	_SpellMassCharm
 
 	section	text,code
 
 ; _SpellMassCharm [$439da-$43b1e] is implemented in C (src/)
-_LAB_43b1e:
+_MsgCharmUnaffected2:
 	dc.b	'is unaffected',0
-_LAB_43b2c:
+_MsgIsCharmed2:
 	dc.b	'is charmed',0
 	dc.b	$00
 

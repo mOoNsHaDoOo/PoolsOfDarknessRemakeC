@@ -4,8 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_18e06
-	xdef	_LAB_18e1d
+	xdef	_MsgTurnsUndead
+	xdef	_MsgIsTurned
+	xdef	_MsgIsDestroyed
+	xdef	_MsgNothingHappens
 	xref	_ComputeAttacksThisRound
 	xref	_HalfRound
 	xref	_CanAttack
@@ -20,13 +22,13 @@
 ; _CanAttack [$18b30-$18be8] is implemented in C (src/)
 
 ; _TurnUndead [$18be8-$18df6] is implemented in C (src/)
-_LAB_18df6:
+_MsgTurnsUndead:
 	dc.b	'turns undead...',0
-_LAB_18e06:
+_MsgIsTurned:
 	dc.b	'is turned',0
-_LAB_18e10:
+_MsgIsDestroyed:
 	dc.b	'Is destroyed',0
-_LAB_18e1d:
+_MsgNothingHappens:
 	dc.b	'Nothing Happens...',0
 
 	end

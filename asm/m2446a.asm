@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgGainsAnItem
 	xref	_SpiritualHammerEffect
 
 	section	text,code
 
 ; _SpiritualHammerEffect [$2446a-$245e2] is implemented in C (src/)
-_LAB_245e2:
+_MsgGainsAnItem:
 	dc.b	'Gains an item',0
 
 	end

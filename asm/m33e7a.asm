@@ -4,22 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_33f7a
-	xdef	_LAB_33fb0
+	xdef	_MsgCureWhom
+	xdef	_MsgNotDiseased
+	xdef	_MsgCureAnyway
+	xdef	_FmtIsCured
+	xdef	_FmtCuresTheHealthy
 	xref	_PaladinCureDisease
 
 	section	text,code
 
 ; _PaladinCureDisease [$33e7a-$33f7a] is implemented in C (src/)
-_LAB_33f7a:
+_MsgCureWhom:
 	dc.b	'Cure whom? ',0
-_LAB_33f86:
+_MsgNotDiseased:
 	dc.b	'is not diseased',0
-_LAB_33f96:
+_MsgCureAnyway:
 	dc.b	'cure anyway: ',0
-_LAB_33fa4:
+_FmtIsCured:
 	dc.b	'%s is cured',0
-_LAB_33fb0:
+_FmtCuresTheHealthy:
 	dc.b	'%s cures the healthy',0
 	dc.b	$00
 

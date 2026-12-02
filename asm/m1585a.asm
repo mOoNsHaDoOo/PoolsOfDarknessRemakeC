@@ -4,11 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_DungeonTileset
+	xdef	_WildernessTileset
 
 	section	text,code
-_LAB_1585a:
+_DungeonTileset:
 	dc.b	'DungCom1',0
-_LAB_15863:
+_WildernessTileset:
 	dc.b	'WildCom1',0
 
 	end

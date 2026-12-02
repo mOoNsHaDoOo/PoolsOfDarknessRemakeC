@@ -4,10 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_46f1a
-	xdef	_LAB_46f26
-	xdef	_LAB_46f28
-	xdef	_LAB_46f2d
+	xdef	_NameCpic
+	xdef	_NameComspr
+	xdef	_NameSuffix1
+	xdef	_NameCpic2
+	xdef	_NameCpic3
 	xref	_CastSpell
 	xref	_LineInitPoints
 	xref	_ClampToCombatMap
@@ -40,15 +41,15 @@
 ; _FreeCombatIcon [$46c60-$46cea] is implemented in C (src/)
 
 ; _LoadCombatSprites [$46cea-$46f1a] is implemented in C (src/)
-_LAB_46f1a:
+_NameCpic:
 	dc.b	'CPIC',0
-_LAB_46f1f:
+_NameComspr:
 	dc.b	'COMSPR',0
-_LAB_46f26:
+_NameSuffix1:
 	dc.b	$31,$00
-_LAB_46f28:
+_NameCpic2:
 	dc.b	'CPIC',0
-_LAB_46f2d:
+_NameCpic3:
 	dc.b	'CPIC',0
 
 	end

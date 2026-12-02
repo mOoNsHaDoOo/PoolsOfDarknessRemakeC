@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgSweeps
 	xref	_CombatSweep
 
 	section	text,code
 
 ; _CombatSweep [$1c4d2-$1c624] is implemented in C (src/)
-_LAB_1c624:
+_MsgSweeps:
 	dc.b	'sweeps',0
 	dc.b	$00
 

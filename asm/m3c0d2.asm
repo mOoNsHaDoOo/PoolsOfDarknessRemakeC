@@ -5,6 +5,13 @@
 	include	"pod.i"
 
 	xdef	_AppraiseGems
+	xdef	_MsgNoGemsOrJewelry
+	xdef	_FmtGemsLine
+	xdef	_FmtJewelryLine
+	xdef	_FmtGemValue
+	xdef	_TextPlatinumDot
+	xdef	_FmtJewelValue
+	xdef	_TextPlatinumDot2
 	xref	_WouldBeOverloaded
 	xref	_AddPlatinum
 	xref	_TreasureAvailable
@@ -23,15 +30,15 @@
 	xref	_ALV_70822
 	xref	_ALV_70a26
 	xref	_ALV_70be8
-	xref	_DAT_732be
-	xref	_DAT_732c2
-	xref	_DAT_732c6
-	xref	_DAT_732ca
-	xref	_DAT_732ce
+	xref	_TextGemsLabel
+	xref	_TextJewelryLabel
+	xref	_TextFineCollection
+	xref	_TextGemValued
+	xref	_TextJewelValued
 	xref	_EmptyTextPtr
-	xref	_DAT_7348e
-	xref	_DAT_73502
-	xref	_DAT_73506
+	xref	_AppraiseTitle
+	xref	_AppraiseMenuText
+	xref	_SellKeepMenuText
 	xref	_CurrentPlayer
 	xref	_SpecialChoiceFlag
 	xref	_MenuEntries
@@ -58,7 +65,7 @@ _AppraiseGems:
 	movea.l	_CurrentPlayer(a4),a0
 	tst.w	80(a0)
 	bne.w	_LAB_3c14c
-	pea	_LAB_3c7da(pc)
+	pea	_MsgNoGemsOrJewelry(pc)
 	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
 	movea.l	d7,a0
 	clr.b	(a0)
@@ -84,16 +91,16 @@ _LAB_3c166:
 	move.w	80(a0),-(sp)
 	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
 	pea	-41(a5)
-	move.l	_DAT_732be(a4),-(sp)
-	pea	_LAB_3c7ed(pc)
+	move.l	_TextGemsLabel(a4),-(sp)
+	pea	_FmtGemsLine(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
 	pea	-41(a5)
 	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
 	pea	-82(a5)
-	move.l	_DAT_732c2(a4),-(sp)
-	pea	_LAB_3c7f2(pc)
+	move.l	_TextJewelryLabel(a4),-(sp)
+	pea	_FmtJewelryLine(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
@@ -105,7 +112,7 @@ _LAB_3c166:
 	move.w	#1,-(sp)
 	move.l	_CurrentPlayer(a4),-(sp)
 	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
-	move.l	_DAT_732c6(a4),-(sp)
+	move.l	_TextFineCollection(a4),-(sp)
 	clr.w	-(sp)
 	move.w	#$f,-(sp)
 	move.w	#7,-(sp)
@@ -151,8 +158,8 @@ _LAB_3c266:
 	jsr	_ALV_70492(a4)                     ; far call -> _MenuAddEntry
 	clr.w	-(sp)
 	move.w	#1,-(sp)
-	move.l	_DAT_73502(a4),-(sp)
-	move.l	_DAT_7348e(a4),-(sp)
+	move.l	_AppraiseMenuText(a4),-(sp)
+	move.l	_AppraiseTitle(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
 	tst.b	_SpecialChoiceFlag(a4)
@@ -313,10 +320,10 @@ _LAB_3c3da:
 	pea	-41(a5)
 	move.w	d2,-(sp)
 	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
-	pea	_LAB_3c7fe(pc)
+	pea	_TextPlatinumDot(pc)
 	pea	-41(a5)
-	move.l	_DAT_732ca(a4),-(sp)
-	pea	_LAB_3c7f7(pc)
+	move.l	_TextGemValued(a4),-(sp)
+	pea	_FmtGemValue(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	16(sp),sp
 	move.l	d0,-(sp)
@@ -352,7 +359,7 @@ _LAB_3c458:
 _LAB_3c460:
 	clr.w	-(sp)
 	clr.w	-(sp)
-	move.l	_DAT_73506(a4),-(sp)
+	move.l	_SellKeepMenuText(a4),-(sp)
 	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
@@ -581,10 +588,10 @@ _LAB_3c696:
 	pea	-82(a5)
 	move.w	d2,-(sp)
 	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
-	pea	_LAB_3c810(pc)
+	pea	_TextPlatinumDot2(pc)
 	pea	-82(a5)
-	move.l	_DAT_732ce(a4),-(sp)
-	pea	_LAB_3c809(pc)
+	move.l	_TextJewelValued(a4),-(sp)
+	pea	_FmtJewelValue(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	16(sp),sp
 	move.l	d0,-(sp)
@@ -620,7 +627,7 @@ _LAB_3c714:
 _LAB_3c71c:
 	clr.w	-(sp)
 	clr.w	-(sp)
-	move.l	_DAT_73506(a4),-(sp)
+	move.l	_SellKeepMenuText(a4),-(sp)
 	move.l	_EmptyTextPtr(a4),-(sp)
 	jsr	_ALV_7051c(a4)                     ; far call -> _ChooseMenu
 	move.b	d0,d3
@@ -690,19 +697,19 @@ _LAB_3c7d2:
 	movem.l	(sp)+,d2-d7/a2-a3
 	unlk	a5
 	rts
-_LAB_3c7da:
+_MsgNoGemsOrJewelry:
 	dc.b	'No Gems or Jewelry',0
-_LAB_3c7ed:
+_FmtGemsLine:
 	dc.b	'%s%s',0
-_LAB_3c7f2:
+_FmtJewelryLine:
 	dc.b	'%s%s',0
-_LAB_3c7f7:
+_FmtGemValue:
 	dc.b	'%s%s%s',0
-_LAB_3c7fe:
+_TextPlatinumDot:
 	dc.b	' platinum.',0
-_LAB_3c809:
+_FmtJewelValue:
 	dc.b	'%s%s%s',0
-_LAB_3c810:
+_TextPlatinumDot2:
 	dc.b	' platinum.',0
 	dc.b	$00
 

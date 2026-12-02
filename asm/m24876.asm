@@ -4,6 +4,10 @@
 
 	include	"pod.i"
 
+	xdef	_MsgRunsAway
+	xdef	_MsgIsConfused
+	xdef	_MsgGoesBerserk
+	xdef	_MsgIsEnraged
 	xref	_BlindnessEffect
 	xref	_DiseaseEffect
 	xref	_ConfusionEffect
@@ -15,13 +19,13 @@
 ; _DiseaseEffect [$248b2-$248f4] is implemented in C (src/)
 
 ; _ConfusionEffect [$248f4-$24b08] is implemented in C (src/)
-_LAB_24b08:
+_MsgRunsAway:
 	dc.b	'runs away',0
-_LAB_24b12:
+_MsgIsConfused:
 	dc.b	'is confused',0
-_LAB_24b1e:
+_MsgGoesBerserk:
 	dc.b	'goes berserk',0
-_LAB_24b2b:
+_MsgIsEnraged:
 	dc.b	'is enraged',0
 
 	end

@@ -4,30 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_GamePortPoll
-	xdef	_OpenGamePort
+	xdef	_GamePortDeviceName
 	xref	_StopMusicTask
 	xref	_GamePortQueueRead
+	xref	_GamePortPoll
 	xref	_CloseGamePort
-	xref	_JoystickButton
-	xref	_KeyPressed
-	xref	_GetKey
-	xref	_CreatePort
-	xref	_DeletePort
-	xref	_CreateStdIO
-	xref	_DeleteStdIO
-	xref	_DoIO
-	xref	_GetMsg
-	xref	_OpenDevice
-	xref	_GamePortOpen
-	xref	_DAT_73e13
-	xref	_JoyButtonPressed
-	xref	_JoyButtonDown
-	xref	_JoystickDir
-	xref	_DAT_755c6
-	xref	_DAT_755ca
-	xref	_DAT_755cc
-	xref	_GamePortRequest
+	xref	_OpenGamePort
 
 	section	text,code
 
@@ -35,143 +17,12 @@
 
 ; _GamePortQueueRead [$54da4-$54dd4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GamePortPoll   [$54dd4]
-; called from: _GamePortPoll, _JoystickButton, _JoystickDelta, _JoystickDirection
-; stack parameters: none
-;----------------------------------------------------------------------
-_GamePortPoll:
-	movea.l	_GamePortRequest(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_GetMsg
-	tst.w	d0
-	addq.w	#4,sp
-	beq.w	_LAB_54e32
-	cmpi.w	#$68,_DAT_755c6(a4)
-	bne.w	_LAB_54dfe
-	move.b	#1,_JoyButtonPressed(a4)
-	move.b	#1,_JoyButtonDown(a4)
-	bra.w	_LAB_54e0a
-_LAB_54dfe:
-	cmpi.w	#$e8,_DAT_755c6(a4)
-	bne.w	_LAB_54e0a
-	clr.b	_JoyButtonDown(a4)
-_LAB_54e0a:
-	move.w	_DAT_755cc(a4),d0
-	addq.w	#1,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	move.w	_DAT_755ca(a4),d1
-	addq.w	#1,d1
-	ext.l	d1
-	add.l	d1,d0
-	lea	_DAT_73e13(a4),a0
-	move.b	0(a0,d0.l),_JoystickDir(a4)
-	jsr	_GamePortQueueRead
-	bra.w	_GamePortPoll
-_LAB_54e32:
-	rts
+; _GamePortPoll [$54dd4-$54e34] is implemented in C (src/)
 
 ; _CloseGamePort [$54e34-$54ea6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _OpenGamePort   [$54ea6]
-; stack parameters: none
-;----------------------------------------------------------------------
-_OpenGamePort:
-	link.w	a5,#$fff6
-	movem.l	a2,-(sp)
-	tst.b	_GamePortOpen(a4)
-	bne.w	_LAB_54fb8
-	clr.b	_JoyButtonPressed(a4)
-	clr.b	_JoyButtonDown(a4)
-	clr.b	_JoystickDir(a4)
-	clr.l	-(sp)
-	clr.l	-(sp)
-	jsr	_CreatePort
-	movea.l	d0,a2
-	tst.l	d0
-	addq.w	#8,sp
-	bne.w	_LAB_54ede
-	moveq	#0,d0
-_LAB_54ed6:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_54ede:
-	move.l	a2,-(sp)
-	jsr	_CreateStdIO
-	move.l	d0,_GamePortRequest(a4)
-	addq.w	#4,sp
-	bne.w	_LAB_54efc
-	move.l	a2,-(sp)
-	jsr	_DeletePort
-	moveq	#0,d0
-	addq.w	#4,sp
-	bra.w	_LAB_54ed6
-_LAB_54efc:
-	clr.l	-(sp)
-	move.l	_GamePortRequest(a4),-(sp)
-	pea	($1).w
-	pea	_LAB_54fe0(pc)
-	jsr	_OpenDevice
-	tst.w	d0
-	lea	16(sp),sp
-	beq.w	_LAB_54f36
-	movea.l	_GamePortRequest(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_DeletePort
-	move.l	_GamePortRequest(a4),-(sp)
-	jsr	_DeleteStdIO
-	moveq	#0,d0
-	addq.w	#8,sp
-	bra.w	_LAB_54ed6
-_LAB_54f36:
-	movea.l	_GamePortRequest(a4),a0
-	move.w	#$b,28(a0)
-	movea.l	_GamePortRequest(a4),a0
-	move.l	#1,36(a0)
-	move.b	#3,-9(a5)
-	lea	-9(a5),a0
-	movea.l	_GamePortRequest(a4),a1
-	move.l	a0,40(a1)
-	move.l	_GamePortRequest(a4),-(sp)
-	jsr	_DoIO
-	movea.l	_GamePortRequest(a4),a0
-	move.w	#$d,28(a0)
-	movea.l	_GamePortRequest(a4),a0
-	move.l	#8,36(a0)
-	lea	-8(a5),a0
-	movea.l	_GamePortRequest(a4),a1
-	move.l	a0,40(a1)
-	move.w	#3,-8(a5)
-	move.w	#$258,-6(a5)
-	move.w	#1,-4(a5)
-	move.w	#1,-2(a5)
-	move.l	_GamePortRequest(a4),-(sp)
-	jsr	_DoIO
-	jsr	_GamePortQueueRead
-	move.b	#1,_GamePortOpen(a4)
-	addq.w	#8,sp
-_LAB_54fb8:
-	jsr	_KeyPressed
-	tst.b	d0
-	bne.w	_LAB_54fd0
-	jsr	_JoystickButton
-	tst.b	d0
-	beq.w	_LAB_54fce
-	moveq	#1,d0
-	bra.w	_LAB_54ed6
-_LAB_54fce:
-	bra.w	_LAB_54fb8
-_LAB_54fd0:
-	jsr	_GetKey
-	jsr	_CloseGamePort
-	moveq	#0,d0
-	bra.w	_LAB_54ed6
-_LAB_54fe0:
+; _OpenGamePort [$54ea6-$54fe0] is implemented in C (src/)
+_GamePortDeviceName:
 	dc.b	'gameport.device',0
 
 	end

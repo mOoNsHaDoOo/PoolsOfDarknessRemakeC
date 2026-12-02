@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_23ede
+	xdef	_MsgAirClears
 	xref	_HealPlayer
 	xref	_ReviveCombatant
 	xref	_PaintCloudCells
@@ -19,7 +19,7 @@
 ; _PaintCloudCells [$23cbe-$23d4a] is implemented in C (src/)
 
 ; _AgeClouds [$23d4a-$23ede] is implemented in C (src/)
-_LAB_23ede:
+_MsgAirClears:
 	dc.b	'The air clears a little...',0
 	dc.b	$00
 

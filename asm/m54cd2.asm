@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MusicTaskName
 	xref	_StartMusicTask
 
 	section	text,code
 
 ; _StartMusicTask [$54cd2-$54d60] is implemented in C (src/)
-_LAB_54d60:
+_MusicTaskName:
 	dc.b	'Music.task',0
 	dc.b	$00
 

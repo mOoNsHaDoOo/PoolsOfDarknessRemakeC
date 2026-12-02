@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_189f0
-	xdef	_LAB_189f9
+	xdef	_MsgGotAway
+	xdef	_MsgEscapeBlocked
 	xref	_GuardAttacks
 	xref	_CombatStep
 	xref	_CombatAttacks
@@ -20,9 +20,9 @@
 ; _CombatAttacks [$185cc-$1895c] is implemented in C (src/)
 
 ; _CombatFlee [$1895c-$189f0] is implemented in C (src/)
-_LAB_189f0:
+_MsgGotAway:
 	dc.b	'Got Away',0
-_LAB_189f9:
+_MsgEscapeBlocked:
 	dc.b	'Escape is blocked',0
 	dc.b	$00
 

@@ -4,16 +4,19 @@
 
 	include	"pod.i"
 
+	xdef	_MsgGazes3
+	xdef	_MsgReflectsIt2
+	xdef	_MsgParalyzed
 	xref	_ParalyzingGaze
 
 	section	text,code
 
 ; _ParalyzingGaze [$2646a-$26604] is implemented in C (src/)
-_LAB_26604:
+_MsgGazes3:
 	dc.b	'gazes...',0
-_LAB_2660d:
+_MsgReflectsIt2:
 	dc.b	'reflects it!',0
-_LAB_2661a:
+_MsgParalyzed:
 	dc.b	'paralyzed',0
 
 	end

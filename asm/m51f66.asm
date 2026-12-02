@@ -5,17 +5,13 @@
 	include	"pod.i"
 
 	xdef	_ReadTextEntry
-	xdef	_LAB_520b2
-	xdef	_ReadDecodeTable
+	xdef	_GlbExtension2
+	xdef	_MsgDecodeOutOfMemory
 	xref	_LoadTextLibrary
 	xref	_GlibReadText
 	xref	_ReadGlibItemCallback
 	xref	_LoadGlibItem
-	xref	_FileSize
-	xref	_ALV_7088e
-	xref	_ALV_70a38
-	xref	_ALV_70a98
-	xref	_DecodeTableBuffer
+	xref	_ReadDecodeTable
 
 	section	text,code
 
@@ -28,50 +24,11 @@ _ReadTextEntry:
 ; _ReadGlibItemCallback [$52024-$52066] is implemented in C (src/)
 
 ; _LoadGlibItem [$52066-$520b2] is implemented in C (src/)
-_LAB_520b2:
+_GlbExtension2:
 	dc.b	$47,$4c,$42,$00
 
-;----------------------------------------------------------------------
-; _ReadDecodeTable (unreferenced)   [$520b6]
-; called from: _LoadDecodeTable
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_ReadDecodeTable:
-	movem.l	d2-d3,-(sp)
-	move.w	12(sp),d3
-	tst.l	_DecodeTableBuffer(a4)
-	bne.w	_LAB_520ec
-	move.w	d3,-(sp)
-	jsr	_FileSize
-	move.w	d0,d2
-	move.w	d2,-(sp)
-	jsr	_ALV_70a38(a4)                     ; far call -> _AllocBlockShort
-	move.l	d0,_DecodeTableBuffer(a4)
-	addq.w	#4,sp
-	bne.w	_LAB_520ec
-	pea	_LAB_52108(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	moveq	#0,d0
-	addq.w	#4,sp
-_LAB_520e6:
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_520ec:
-	move.w	d2,-(sp)
-	move.l	_DecodeTableBuffer(a4),-(sp)
-	move.w	d3,-(sp)
-	jsr	_ALV_70a98(a4)                     ; far call -> _FileRead
-	cmp.w	d2,d0
-	addq.w	#8,sp
-	bne.w	_LAB_52102
-	moveq	#1,d0
-	bra.w	_LAB_52104
-_LAB_52102:
-	moveq	#0,d0
-_LAB_52104:
-	ext.w	d0
-	bra.w	_LAB_520e6
-_LAB_52108:
+; _ReadDecodeTable [$520b6-$52108] is implemented in C (src/)
+_MsgDecodeOutOfMemory:
 	dc.b	'Out of memory on LBDecode',0
 
 	end

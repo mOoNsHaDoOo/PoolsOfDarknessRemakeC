@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_24458
+	xdef	_MsgDiesFromPoison
 	xref	_PoisonedEffect
 
 	section	text,code
 
 ; _PoisonedEffect [$243fc-$24458] is implemented in C (src/)
-_LAB_24458:
+_MsgDiesFromPoison:
 	dc.b	'dies from poison',0
 	dc.b	$00
 

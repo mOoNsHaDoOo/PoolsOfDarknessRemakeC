@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgFleesInPanic
 	xref	_FleeInPanic
 
 	section	text,code
 
 ; _FleeInPanic [$1662c-$16818] is implemented in C (src/)
-_LAB_16818:
+_MsgFleesInPanic:
 	dc.b	'flees in panic',0
 	dc.b	$00
 

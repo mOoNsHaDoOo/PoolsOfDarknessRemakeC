@@ -4,117 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3f39a
-	xdef	_LAB_3f39d
-	xdef	_AddItemToPlayer
+	xdef	_FmtShopPriceU
+	xdef	_FmtShopPrice
+	xdef	_MsgTooManyBundles2
+	xdef	_MsgOverloaded2
 	xref	_ShopBuyMenu
-	xref	_ALV_701e6
-	xref	_ALV_7021c
-	xref	_ALV_703ea
-	xref	_ALV_703f0
-	xref	_ALV_703fc
-	xref	_ALV_706ea
-	xref	_CurrentPlayer
+	xref	_AddItemToPlayer
 
 	section	text,code
 
 ; _ShopBuyMenu [$3f1c6-$3f39a] is implemented in C (src/)
-_LAB_3f39a:
+_FmtShopPriceU:
 	dc.b	$25,$75,$00
-_LAB_3f39d:
+_FmtShopPrice:
 	dc.b	$25,$64,$00
 
-;----------------------------------------------------------------------
-; _AddItemToPlayer   [$3f3a0]
-; called from: _PickUpItems, _ShopBuyItem
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_AddItemToPlayer:
-	movem.l	d2-d3/a2-a3,-(sp)
-	movea.l	20(sp),a3
-	move.l	24(sp),d3
-	cmpi.b	#$49,46(a3)
-	bne.w	_LAB_3f3da
-	jsr	_ALV_703ea(a4)                     ; far call -> _CountPartyContainerItems
-	moveq	#0,d1
-	move.b	58(a3),d1
-	add.w	d1,d0
-	cmpi.w	#$78,d0
-	ble.w	_LAB_3f3da
-	pea	_LAB_3f47c(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
-	movea.l	d3,a0
-	move.b	#1,(a0)
-	addq.w	#4,sp
-	bra.w	_LAB_3f476
-_LAB_3f3da:
-	move.l	a3,-(sp)
-	move.w	#1,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_703fc(a4)                     ; far call -> _CannotCarry
-	tst.b	d0
-	lea	10(sp),sp
-	beq.w	_LAB_3f402
-	pea	_LAB_3f48e(pc)
-	jsr	_ALV_7021c(a4)                     ; far call -> _ShowStatus
-	movea.l	d3,a0
-	move.b	#1,(a0)
-	addq.w	#4,sp
-	bra.w	_LAB_3f476
-_LAB_3f402:
-	movea.l	d3,a0
-	clr.b	(a0)
-	movea.l	_CurrentPlayer(a4),a0
-	movea.l	8(a0),a2
-	move.l	a2,d0
-	bne.w	_LAB_3f434
-	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
-	movea.l	d0,a2
-	movea.l	a2,a0
-	movea.l	a3,a1
-	moveq	#$10,d0
-_LAB_3f41e:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_3f41e
-	move.w	(a1)+,(a0)+
-	clr.l	42(a2)
-	movea.l	_CurrentPlayer(a4),a0
-	move.l	a2,8(a0)
-	bra.w	_LAB_3f45e
-_LAB_3f434:
-	tst.l	42(a2)
-	beq.w	_LAB_3f440
-	movea.l	42(a2),a2
-	bra.w	_LAB_3f434
-_LAB_3f440:
-	jsr	_ALV_706ea(a4)                     ; far call -> _NewItem
-	move.l	d0,d2
-	movea.l	d2,a0
-	movea.l	a3,a1
-	moveq	#$10,d0
-_LAB_3f44c:
-	move.l	(a1)+,(a0)+
-	dbra	d0,_LAB_3f44c
-	move.w	(a1)+,(a0)+
-	movea.l	d2,a0
-	clr.l	42(a0)
-	move.l	d2,42(a2)
-_LAB_3f45e:
-	tst.b	58(a3)
-	bls.w	_LAB_3f46c
-	move.l	d2,-(sp)
-	jsr	_ALV_703f0(a4)                     ; far call -> _JoinItems
-	addq.w	#4,sp
-_LAB_3f46c:
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
-	addq.w	#4,sp
-_LAB_3f476:
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
-_LAB_3f47c:
+; _AddItemToPlayer [$3f3a0-$3f47c] is implemented in C (src/)
+_MsgTooManyBundles2:
 	dc.b	'Too many Bundles!',0
-_LAB_3f48e:
+_MsgOverloaded2:
 	dc.b	'OverLoaded',0
 	dc.b	$00
 

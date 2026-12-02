@@ -4,13 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_QuitGame
-	xdef	_RedrawCombatCell
-	xdef	_RebuildOccupancy
 	xref	_InitHookNop
 	xref	_SetDemoAborted
 	xref	_IsDemoAborted
 	xref	_ClearMem
+	xref	_QuitGame
 	xref	_ReadGameKey
 	xref	_FlushKeys
 	xref	_FlushKeyboard
@@ -21,6 +19,8 @@
 	xref	_UpdateViewPositions
 	xref	_SelectCombatTileset
 	xref	_RedrawGroundAt
+	xref	_RedrawCombatCell
+	xref	_RebuildOccupancy
 	xref	_CombatMapCell
 	xref	_DrawCombatCellAt
 	xref	_InView
@@ -44,19 +44,6 @@
 	xref	_TempleRefuse
 	xref	_TempleCureBlindness
 	xref	_TempleCureDisease
-	xref	_ALV_70648
-	xref	_ALV_706a8
-	xref	_ALV_706cc
-	xref	_ALV_7085e
-	xref	_ALV_7093c
-	xref	_ALV_70a14
-	xref	_ALV_70bf4
-	xref	_Combatants
-	xref	_CombatantPos
-	xref	_CombatOccupancy
-	xref	_CombatantCount
-	xref	_DAT_77945
-	xref	_CombatantViewY
 
 	section	text,code
 
@@ -68,20 +55,7 @@
 
 ; _ClearMem [$4891c-$4892e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _QuitGame   [$4892e]
-; called from: $706d4, _AimCycleTarget, _CampMenu, _CheckSaveDisk, _EclProgram, _GameMain, _LoadAreaMap, _LoadGameMenu ...
-; stack parameters: none
-;----------------------------------------------------------------------
-_QuitGame:
-	clr.w	-(sp)
-	jsr	_ALV_7093c(a4)                     ; far call -> _FreeResource
-	jsr	_ALV_70648(a4)                     ; far call -> _UnloadMusicModule
-	jsr	_ALV_7085e(a4)                     ; far call -> _ShutdownSystem
-	clr.w	-(sp)
-	jsr	_ALV_70bf4(a4)                     ; far call -> _RunExitHandlers
-	addq.w	#4,sp
-	rts
+; _QuitGame [$4892e-$48946] is implemented in C (src/)
 
 ; _ReadGameKey [$48946-$489ce] is implemented in C (src/)
 
@@ -103,217 +77,9 @@ _QuitGame:
 
 ; _RedrawGroundAt [$48b0e-$48cbc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RedrawCombatCell   [$48cbc]
-; called from: $7070a, _AimCursor, _CenterView, _ChooseCombatSpellTargets, _CombatantTurn, _TargetMenu
-; stack parameters: 4(sp) byte, 6(sp) byte
-;----------------------------------------------------------------------
-_RedrawCombatCell:
-	link.w	a5,#$fffe
-	movem.l	d2-d5,-(sp)
-	move.b	9(a5),d4
-	move.b	11(a5),d5
-	move.b	d4,d0
-	ext.w	d0
-	movea.l	_Combatants(a4),a0
-	sub.w	2(a0),d0
-	move.b	d0,d2
-	move.b	d5,d0
-	ext.w	d0
-	movea.l	_Combatants(a4),a0
-	sub.w	4(a0),d0
-	move.b	d0,d3
-	jsr	_ClipCombatView
-	clr.w	-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_DrawCombatCellAt
-	pea	-2(a5)
-	pea	-1(a5)
-	move.b	d5,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d4,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_CombatMapCell
-	tst.b	-1(a5)
-	lea	18(sp),sp
-	bls.w	_LAB_48d9e
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	asl.l	#2,d0
-	lea	_Combatants(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	jsr	_CombatantVisible
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_48d9e
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	asl.l	#2,d0
-	lea	_Combatants(a4),a0
-	movea.l	0(a0,d0.l),a0
-	moveq	#0,d0
-	move.b	189(a0),d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	asl.l	#2,d0
-	lea	_Combatants(a4),a0
-	movea.l	0(a0,d0.l),a0
-	movea.l	64(a0),a0
-	moveq	#0,d0
-	move.b	11(a0),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	lea	_CombatantViewY(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	lea	_DAT_77945(a4),a0
-	move.b	0(a0,d0.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_706a8(a4)                     ; far call -> _DrawCombatIcon
-	lea	10(sp),sp
-_LAB_48d9e:
-	jsr	_ALV_70a14(a4)                     ; far call -> _ResetClipRect
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
+; _RedrawCombatCell [$48cbc-$48daa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RebuildOccupancy   [$48daa]
-; called from: $70710, _CombatStep, _CombatantFalls, _LeaveCombat, _PlaceCombatant, _PlaceCombatants
-; stack parameters: none
-;----------------------------------------------------------------------
-_RebuildOccupancy:
-	link.w	a5,#$fffe
-	movem.l	d2-d3,-(sp)
-	move.w	#$4e2,-(sp)
-	pea	_CombatOccupancy(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
-	moveq	#1,d2
-	addq.w	#6,sp
-	bra.w	_LAB_48eca
-_LAB_48dc6:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	tst.b	5(a0,d0.l)
-	bls.w	_LAB_48ec8
-	moveq	#0,d3
-	bra.w	_LAB_48e6c
-_LAB_48de6:
-	pea	-2(a5)
-	pea	-1(a5)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	moveq	#0,d1
-	move.b	5(a0,d0.l),d1
-	move.w	d1,-(sp)
-	jsr	_ShapeCell
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_48e6a
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.w	2(a0,d0.l),d0
-	move.b	-2(a5),d1
-	ext.w	d1
-	add.w	d1,d0
-	muls.w	#$32,d0
-	move.l	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	move.b	-1(a5),d1
-	ext.w	d1
-	move.w	0(a0,d0.l),d0
-	add.w	d1,d0
-	ext.l	d0
-	move.l	(sp)+,d1
-	add.l	d0,d1
-	lea	_CombatOccupancy(a4),a0
-	move.b	d2,0(a0,d1.l)
-_LAB_48e6a:
-	addq.b	#1,d3
-_LAB_48e6c:
-	cmpi.b	#5,d3
-	bls.w	_LAB_48de6
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	movea.l	_Combatants(a4),a1
-	move.w	0(a0,d0.l),d0
-	sub.w	2(a1),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	lea	_DAT_77945(a4),a0
-	move.b	d0,0(a0,d1.w)
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	lea	_CombatantPos(a4),a0
-	movea.l	_Combatants(a4),a1
-	move.w	2(a0,d0.l),d0
-	sub.w	4(a1),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	lea	_CombatantViewY(a4),a0
-	move.b	d0,0(a0,d1.w)
-_LAB_48ec8:
-	addq.b	#1,d2
-_LAB_48eca:
-	cmp.b	_CombatantCount(a4),d2
-	bls.w	_LAB_48dc6
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
+; _RebuildOccupancy [$48daa-$48eda] is implemented in C (src/)
 
 ; _CombatMapCell [$48eda-$48f3e] is implemented in C (src/)
 

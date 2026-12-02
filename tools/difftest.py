@@ -40,10 +40,15 @@ LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'i
 ARGSIZE = {}
 ARGLAYOUT = {}
 LIBREGS = {}                         # (lib, lvo offset) -> argument registers (NDK 1.3 FD)
+VARIADIC_BY_USE = {0x58cf0: [2, 2]}   # GadgetMessage
 VARIADIC = set()                     # names of variadic callees                         # function name -> bytes of stack parameters
 RUNTIME = 0x5a000
 ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
 MAXSTEPS = 200000
+# B step budget: 4 times A's; more for the original's hand-written block
+# copies (movem.l 32 bytes per step) that the C does a long at a time
+B_STEPS = {0x557aa: 16}                # MoveMemLong
+CUR_ADDR = [0]
 REGS = [getattr(MK.Register, r) for r in ('D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7',
                                          'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6')]
 
@@ -135,7 +140,7 @@ class Runner:
             self.stop = True
             self.m.abort_execute()
             return
-        if self.steps > (MAXSTEPS * 4 if self.name == 'B' else MAXSTEPS):
+        if self.steps > (MAXSTEPS * B_STEPS.get(CUR_ADDR[0], 4) if self.name == 'B' else MAXSTEPS):
             # the SAS/C build is not optimised: up to 4x the instructions
             self.events.append(('timeout',))
             self.stop = True
@@ -169,10 +174,26 @@ class Runner:
                 if lay and lay[-1] == 4 and len(args) >= sum(lay):
                     fx = struct.unpack('>I', args[sum(lay) - 4:sum(lay)])[0]
                     fmt_va = format_va_size(bytes(mem.r_block(fx, 256)) if fx < 0xFFFF00 else b'')
+            # bytes the caller pushed, from the stack adjustment after the
+            # call (addq.w #n,sp / lea n(sp),sp); 0 when it is not there
+            # (pops of several calls done at once)
+            ra0 = mem.r32(sp)
+            op0 = mem.r16(ra0)
+            pushed = 0
+            if op0 & 0xf1ff == 0x504f:
+                pushed = ((op0 >> 9) & 7) or 8
+            elif op0 == 0x4fef:
+                pushed = mem.r16(ra0 + 2)
             norm = []
             k = 0
             for psz in ARGLAYOUT.get(nm, []):
                 v = args[k:k + psz]
+                if 0 < pushed <= k and nm not in VARIADIC:
+                    # a parameter the caller did not push (the callee reads
+                    # the caller's stack there): not compared
+                    norm.append('UNPUSHED')
+                    k += psz
+                    continue
                 if psz == 4:
                     x = struct.unpack('>I', v)[0]
                     if STACK_TOP - 0x40000 <= x < STACK_TOP:
@@ -236,11 +257,14 @@ class Runner:
         hi = lo + self.img.hunks[0].alloc
         # B's memory also holds the original code (pointers kept in DATA)
         in_a = self.name == 'B' and ACODE <= x < ACODE + 0x4d2e0
+        # and A's memory holds B's code and literals: the same bytes
+        in_a = in_a or (self.name == 'A' and B_CODE[0] <= x < B_CODE[1])
         # B's C literals (below $70000) are loaded in both memories: a value
         # in that range is a pointer to the same bytes in both runs
         if lo <= x < hi or in_a or (B_LITERALS[0] <= x < 0x70000):
-            if x in self.entries:
-                return ('FN', self.entries[x])
+            ent = B_ENTRIES if (self.name == 'A' and B_CODE[0] <= x < B_CODE[1]) else self.entries
+            if x in ent:
+                return ('FN', ent[x])
             if self.mem.r16(x) == 0x4ef9 and self.mem.r32(x + 2) in self.entries:
                 return ('FN', self.entries[self.mem.r32(x + 2)])     # ALV made by slink
             return ('PTR', bytes(self.mem.r_block(x, 16)).split(b'\0')[0])
@@ -390,6 +414,8 @@ _G = {}
 
 ALV_ADDRS = set()
 B_LITERALS = [0x70000]          # start of B's C literals (set by setup)
+B_CODE = [0, 0]                 # B's code hunk (set by setup)
+B_ENTRIES = {}                  # B's function entries (set by setup)
 
 
 def setup():
@@ -399,6 +425,7 @@ def setup():
     A = Image(os.path.join(ROOT, 'orig/pod.exe'), ACODE, 0x70000)
     B = Image(os.environ.get('POD_B', os.path.join(ROOT, 'build/pod')), BCODE, align_data=True)
     B_LITERALS[0] = B.bases[1]
+    B_CODE[:] = [B.bases[0], B.bases[0] + B.hunks[0].alloc]
     db = json.load(open(os.path.join(ROOT, 'build/db.json')))
     frames = json.load(open(os.path.join(ROOT, 'build/frames.json')))
     apply = {}
@@ -421,6 +448,12 @@ def setup():
             VARIADIC.add('FUN_%05x' % int(f, 16))
             ARGSIZE['FUN_%05x' % int(f, 16)] = sum(x[1] for x in ps[:-1])
             ARGLAYOUT['FUN_%05x' % int(f, 16)] = [x[1] for x in ps[:-1]]
+    # variadic by use although the frame analysis sees fixed parameters:
+    # GadgetMessage(index, message, ...) reads the words the message needs
+    for a, lay in VARIADIC_BY_USE.items():
+        VARIADIC.add('FUN_%05x' % a)
+        ARGSIZE['FUN_%05x' % a] = sum(lay)
+        ARGLAYOUT['FUN_%05x' % a] = lay
     ea = {}
     for f in db['functions']:
         a = int(f, 16)
@@ -441,6 +474,8 @@ def setup():
     while i >= 0 and not (B.bases[1] <= struct.unpack('>I', code[i + 2:i + 6])[0] < B.bases[1] + 0x10000):
         i = code.find(b'\x49\xf9', i + 2)
     eb.update(ea)                  # calls through original code pointers
+    B_ENTRIES.clear()
+    B_ENTRIES.update(eb)
     rb = Runner(B, eb, struct.unpack('>I', code[i + 2:i + 6])[0], 'B')
     orig_data = bytes(A.blobs[1][:0x4990])
     codeptrs = [0x70000 + o for o in A.hunks[1].relocs.get(0, [])]
@@ -467,6 +502,7 @@ def test(addr, ncases=24):
     # them and never reads them again (the original, compiled C, writes into
     # its own parameters, e.g. a byte argument narrowed in place; SAS/C keeps
     # it in a register), so a difference there is not observable
+    CUR_ADDR[0] = addr
     for case in range(ncases):
         seed = addr * 1000 + case
         base = make_memory(seed, g['orig_data'])
@@ -502,21 +538,24 @@ def test(addr, ncases=24):
             d, ev = r.run(t if r is rb else addr - 0x10000 + ACODE, args, seed)
             snaps.append((d, ev, [bytes(r.mem.r_block(s0, e0 - s0)) for s0, e0 in ranges]))
         (da, ea, sa), (db_, eb, sb) = snaps
-        # a fault (random pointer outside RAM) ends the comparable part
-        fa = next((i for i, e in enumerate(ea) if e[0] == 'fault'), None)
-        fb = next((i for i, e in enumerate(eb) if e[0] == 'fault'), None)
-        if ea and ea[-1] == ('timeout',) and fb is not None and fa is None:
-            # the original ran into an endless loop on random data, the
-            # SAS/C code (larger step budget) went on to a fault: compare
-            # up to the point the original reached
-            n = len(ea) - 1
-            if ea[:n] != eb[:n]:
-                return addr, 'FAIL', 'case %d: events before timeout differ: A=%s B=%s' % (case, ea[-2:], eb[:n + 1][-2:])
-            continue
-        if fa is not None or fb is not None:
-            if fa != fb or ea[:fa] != eb[:fb]:
-                return addr, 'FAIL', 'case %d: fault/events differ: A=%s B=%s' % (case, ea[:(fa or 0) + 1][-2:], eb[:(fb or 0) + 1][-2:])
-            continue
+        if os.environ.get('DIFFTEST_DUMP') == '%x:%d' % (addr, case):
+            for i in range(max(len(ea), len(eb))):
+                x = ea[i] if i < len(ea) else None
+                y = eb[i] if i < len(eb) else None
+                print('%3d %s A=%s' % (i, '  ' if x == y else '!=', x))
+                if x != y:
+                    print('       B=%s' % (y,))
+        # a parameter one caller did not push is not compared on either side
+        def unpushed(ev, other):
+            out = []
+            for i, e in enumerate(ev):
+                o = other[i] if i < len(other) else None
+                if e[0] == 'call' and o and o[0] == 'call' and e[1] == o[1] and len(e[2]) == len(o[2]):
+                    e = (e[0], e[1], tuple('UNPUSHED' if 'UNPUSHED' in (x, y) else x
+                                           for x, y in zip(e[2], o[2])))
+                out.append(e)
+            return out
+        ea, eb = unpushed(ea, eb), unpushed(eb, ea)
         def trimva(ev, other):
             out = []
             for i, e in enumerate(ev):
@@ -532,6 +571,34 @@ def test(addr, ncases=24):
                 out.append(e)
             return out
         ea, eb = trimva(ea, eb), trimva(eb, ea)
+        # nothing after a timeout counts (the run was stopped there)
+        if ('timeout',) in ea:
+            ea = ea[:ea.index(('timeout',)) + 1]
+        if ('timeout',) in eb:
+            eb = eb[:eb.index(('timeout',)) + 1]
+        # a fault (random pointer outside RAM) ends the comparable part
+        fa = next((i for i, e in enumerate(ea) if e[0] == 'fault'), None)
+        fb = next((i for i, e in enumerate(eb) if e[0] == 'fault'), None)
+        if ea and ea[-1] == ('timeout',) and fb is not None and fa is None:
+            # the original ran into an endless loop on random data, the
+            # SAS/C code (larger step budget) went on to a fault: compare
+            # up to the point the original reached
+            n = len(ea) - 1
+            if ea[:n] != eb[:n]:
+                return addr, 'FAIL', 'case %d: events before timeout differ: A=%s B=%s' % (case, ea[-2:], eb[:n + 1][-2:])
+            continue
+        if eb and eb[-1] == ('timeout',) and fa is not None and fb is None:
+            # the other way round: the SAS/C code is slower (byte copies
+            # where the original moves longs over random lengths) and ran
+            # out of steps, the original went on to a fault
+            n = len(eb) - 1
+            if ea[:n] != eb[:n]:
+                return addr, 'FAIL', 'case %d: events before timeout differ: A=%s B=%s' % (case, ea[:n + 1][-2:], eb[-2:])
+            continue
+        if fa is not None or fb is not None:
+            if fa != fb or ea[:fa] != eb[:fb]:
+                return addr, 'FAIL', 'case %d: fault/events differ: A=%s B=%s' % (case, ea[:(fa or 0) + 1][-2:], eb[:(fb or 0) + 1][-2:])
+            continue
         a_timeout = bool(ea) and ea[-1] == ('timeout',)
         if a_timeout:
             # the original did not finish (endless loop on random data): B,

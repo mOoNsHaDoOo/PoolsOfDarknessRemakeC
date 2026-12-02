@@ -4,18 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_285dc
-	xdef	_LAB_285e1
+	xdef	_FmtInParty2
+	xdef	_FmtDeleteForever
+	xdef	_MsgDeleteSure
 	xref	_DeleteCharacterMenu
 
 	section	text,code
 
 ; _DeleteCharacterMenu [$283de-$285dc] is implemented in C (src/)
-_LAB_285dc:
+_FmtInParty2:
 	dc.b	'* %s',0
-_LAB_285e1:
+_FmtDeleteForever:
 	dc.b	'Delete %s forever? ',0
-_LAB_285f5:
+_MsgDeleteSure:
 	dc.b	'Are you sure? ',0
 
 	end

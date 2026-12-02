@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgPartyKilled
 	xref	_EclClearMonsters
 	xref	_EclCheckParty
 	xref	_EclCombat
@@ -33,7 +34,7 @@
 ; _EclDelay [$2f1c0-$2f1d0] is implemented in C (src/)
 
 ; _EclDamage [$2f1d0-$2f47c] is implemented in C (src/)
-_LAB_2f47c:
+_MsgPartyKilled:
 	dc.b	'The entire party is killed!',0
 
 	end

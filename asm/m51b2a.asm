@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51b62
+	xdef	_MsgLBTypeBadLib
 	xref	_GlibType
 
 	section	text,code
 
 ; _GlibType [$51b2a-$51b62] is implemented in C (src/)
-_LAB_51b62:
+_MsgLBTypeBadLib:
 	dc.b	'LBType: Invalid Library File',0
 	dc.b	$00
 

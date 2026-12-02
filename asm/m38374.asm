@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_38374
+	xdef	_MsgPressReturn
+	xdef	_LabelReturn
 
 	section	text,code
-_LAB_38374:
+_MsgPressReturn:
 	dc.b	'Press        to continue.',0
-_LAB_3838e:
+_LabelReturn:
 	dc.b	'Return',0
 	dc.b	$00
 

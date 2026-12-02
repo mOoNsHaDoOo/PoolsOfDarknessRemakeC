@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_44168
-	xdef	_LAB_44171
+	xdef	_MsgIsSlain3
+	xdef	_MsgIsSlain22
 	xref	_MeteorLineOfSight
 	xref	_SpellMeteorSwarm
 	xref	_SpellPowerWordKill
@@ -17,9 +17,9 @@
 ; _SpellMeteorSwarm [$43dc4-$4408e] is implemented in C (src/)
 
 ; _SpellPowerWordKill [$4408e-$44168] is implemented in C (src/)
-_LAB_44168:
+_MsgIsSlain3:
 	dc.b	'is slain',0
-_LAB_44171:
+_MsgIsSlain22:
 	dc.b	'is slain',0
 
 	end

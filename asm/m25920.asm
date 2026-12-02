@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_259c6
+	xdef	_MsgIsSlain
 	xref	_EffectHalveDamageBelowPlus3
 	xref	_EffectHalveDamageBelowPlus4
 	xref	_EffectSlainByItemType4A
@@ -16,7 +16,7 @@
 ; _EffectHalveDamageBelowPlus4 [$25958-$25990] is implemented in C (src/)
 
 ; _EffectSlainByItemType4A [$25990-$259c6] is implemented in C (src/)
-_LAB_259c6:
+_MsgIsSlain:
 	dc.b	'is slain',0
 	dc.b	$00
 

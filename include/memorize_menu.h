@@ -4,7 +4,7 @@
 #ifndef POD_MEMORIZE_MENU_H
 #define POD_MEMORIZE_MENU_H
 
-void ComputeRestTime(UBYTE *result);
+void ComputeRestTime(uint8_t *result);
 void SortMemorizedSpells(void);
 void MemorizeMenu(void);
 

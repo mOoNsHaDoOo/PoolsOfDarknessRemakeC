@@ -68,3 +68,11 @@ Regole per riscrivere in C leggibile un modulo del programma originale
 * Assembler: `build/ghidra_full/insns.txt` (una riga per istruzione).
 * Strutture: `include/pod_structs.h` / `docs/STRUCTURES.md`; costanti
   `EF_*`, `AB_*`, `CL_*`; `include/pod_game.h`, `include/pod_keys.h`.
+
+## Strutture condivise
+
+Una struttura usata da più moduli si definisce una volta sola, in
+`include/pod_shared.h` (o in `tools/structs.json` per quelle di
+`pod_structs.h`), mai nell'header di un modulo: `pod_protos.h` include
+tutti gli header dei moduli, e due definizioni dello stesso tag non
+compilano. Prima di descrivere un record, cercare se ha già un nome.

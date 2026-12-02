@@ -4,32 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70888
-	xdef	_ALV_7088e
-	xdef	_ALV_7089a
-	xdef	_ALV_708a0
-	xdef	_ALV_708a6
-	xdef	_ALV_708b2
-	xdef	_ALV_708e2
-	xdef	_ALV_708e8
-	xdef	_ALV_708ee
-	xdef	_ALV_708f4
-	xdef	_ALV_708fa
-	xdef	_ALV_70906
-	xdef	_ALV_7090c
-	xdef	_ALV_70912
-	xdef	_ALV_70918
-	xdef	_ALV_7092a
-	xdef	_ALV_7093c
-	xdef	_ALV_70948
-	xdef	_ALV_7095a
-	xdef	_ALV_70960
-	xdef	_ALV_70966
-	xdef	_ALV_70996
-	xdef	_ALV_709ae
-	xdef	_ALV_709b4
-	xdef	_ALV_709ba
-	xdef	_ALV_709d2
 	xref	_WaitForInput
 	xref	_WaitTicks
 	xref	_RandomBelow

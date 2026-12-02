@@ -4,49 +4,41 @@
 
 	include	"pod.i"
 
-	xdef	_SetClipRect
-	xdef	_ChunkyToPlanar4
-	xdef	_MergePlanes4
 	xdef	_FUN_55406
-	xdef	_MergePlanes5
-	xdef	_ScrollPlanes
-	xdef	_InputHandlerEntry
 	xdef	_FUN_55618
-	xdef	_TranslatePlanes4
-	xdef	_TranslatePlanes5
-	xdef	_MoveMemLong
-	xdef	_DrawPacked4Planes
-	xdef	_DrawPacked5Planes
-	xdef	_LAB_55b48
-	xdef	_LAB_55b4b
-	xref	_ScreenHeight
-	xref	_ScreenWidth
+	xdef	_FmtRecursive
+	xdef	_MsgYes
 	xref	_JoystickButton
 	xref	_JoystickDelta
 	xref	_JoystickDirection
+	xref	_SetClipRect
 	xref	_ResetClipRect
 	xref	_IntersectClipRect
 	xref	_SaveClipRect
 	xref	_RestoreClipRect
 	xref	_ReverseBits
+	xref	_ChunkyToPlanar4
 	xref	_HuffmanDecode
 	xref	_UnpackBits
 	xref	_MoveMem
 	xref	_SetMem
+	xref	_MergePlanes4
+	xref	_MergePlanes5
+	xref	_ScrollPlanes
+	xref	_InputHandlerEntry
 	xref	_SwapWord
 	xref	_SwapLong
 	xref	_ReverseBytes
+	xref	_TranslatePlanes4
+	xref	_TranslatePlanes5
+	xref	_MoveMemLong
 	xref	_UnpackLZ
+	xref	_DrawPacked4Planes
+	xref	_DrawPacked5Planes
 	xref	_FreeFileSlot
 	xref	_FileOpenOld
 	xref	_FileDelete
 	xref	_ConsoleAskYesNo
-	xref	_InputHandler
-	xref	_VirtualToPixel
-	xref	_ClipBottom
-	xref	_ClipTop
-	xref	_ClipRight
-	xref	_ClipLeft
 
 	section	text,code
 
@@ -56,56 +48,7 @@
 
 ; _JoystickDirection [$55064-$5507a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SetClipRect   [$5507a]
-; called from: $70a10, _ClearMenuLine, _ClearStatusLine, _ClipCombatView, _Draw3DView, _SliderDrawKnob
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_SetClipRect:
-	pea	_ClipLeft(a4)
-	pea	_ClipTop(a4)
-	move.w	14(sp),-(sp)
-	move.w	14(sp),-(sp)
-	jsr	_VirtualToPixel
-	pea	_ClipRight(a4)
-	pea	_ClipBottom(a4)
-	move.w	30(sp),-(sp)
-	move.w	30(sp),-(sp)
-	jsr	_VirtualToPixel
-	tst.w	_ClipTop(a4)
-	lea	24(sp),sp
-	bge.w	_LAB_550b4
-	clr.w	_ClipTop(a4)
-_LAB_550b4:
-	tst.w	_ClipLeft(a4)
-	bge.w	_LAB_550be
-	clr.w	_ClipLeft(a4)
-_LAB_550be:
-	jsr	_ScreenHeight
-	cmp.w	_ClipBottom(a4),d0
-	bge.w	_LAB_550d4
-	jsr	_ScreenHeight
-	move.w	d0,_ClipBottom(a4)
-_LAB_550d4:
-	jsr	_ScreenWidth
-	cmp.w	_ClipRight(a4),d0
-	bge.w	_LAB_550ea
-	jsr	_ScreenWidth
-	move.w	d0,_ClipRight(a4)
-_LAB_550ea:
-	move.w	_ClipTop(a4),d0
-	cmp.w	_ClipBottom(a4),d0
-	bge.w	_LAB_550fe
-	move.w	_ClipLeft(a4),d0
-	cmp.w	_ClipRight(a4),d0
-	blt.w	_LAB_5510e
-_LAB_550fe:
-	clr.w	_ClipRight(a4)
-	clr.w	_ClipBottom(a4)
-	clr.w	_ClipLeft(a4)
-	clr.w	_ClipTop(a4)
-_LAB_5510e:
-	rts
+; _SetClipRect [$5507a-$55110] is implemented in C (src/)
 
 ; _ResetClipRect [$55110-$5512e] is implemented in C (src/)
 
@@ -117,100 +60,7 @@ _LAB_5510e:
 
 ; _ReverseBits [$55200-$55226] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ChunkyToPlanar4   [$55226]
-; called from: _DrawRLEImage
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) word, 14(sp) word
-;----------------------------------------------------------------------
-_ChunkyToPlanar4:
-	movea.l	4(sp),a0
-	movea.l	8(sp),a1
-	moveq	#0,d0
-	move.w	12(sp),d0
-	moveq	#0,d1
-	move.w	14(sp),d1
-	movem.l	d2-d5/a2-a4,-(sp)
-	asr.w	#2,d1
-	subq.w	#1,d1
-	movea.l	a1,a2
-	adda.l	d0,a2
-	movea.l	a2,a3
-	adda.l	d0,a3
-	movea.l	a3,a4
-	adda.l	d0,a4
-_LAB_5524e:
-	move.l	(a0)+,d0
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	asr.l	#1,d0
-	roxr.b	#1,d2
-	asr.l	#1,d0
-	roxr.b	#1,d3
-	asr.l	#1,d0
-	roxr.b	#1,d4
-	asr.l	#1,d0
-	roxr.b	#1,d5
-	move.b	d2,(a1)+
-	move.b	d3,(a2)+
-	move.b	d4,(a3)+
-	move.b	d5,(a4)+
-	dbra	d1,_LAB_5524e
-	movem.l	(sp)+,d2-d5/a2-a4
-	rts
+; _ChunkyToPlanar4 [$55226-$552e2] is implemented in C (src/)
 
 ; _HuffmanDecode [$552e2-$5535e] is implemented in C (src/)
 
@@ -220,13 +70,7 @@ _LAB_5524e:
 
 ; _SetMem [$553be-$55402] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MergePlanes4   [$55402]
-; called from: _MergeScreenPlanes
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) long, 28(sp) long, 32(sp) long
-;----------------------------------------------------------------------
-_MergePlanes4:
-	link.w	a6,#0
+; _MergePlanes4 [$55402-$55406] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _FUN_55406 (unreferenced)   [$55406]
@@ -296,139 +140,11 @@ _LAB_554a0:
 	unlk	a6
 	rts
 
-;----------------------------------------------------------------------
-; _MergePlanes5   [$554a8]
-; called from: _MergeScreenPlanes
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) long, 16(sp) long, 20(sp) ptr, 24(sp) ptr, 28(sp) long, 32(sp) long, 36(sp) long, 40(sp) ptr
-;----------------------------------------------------------------------
-_MergePlanes5:
-	link.w	a6,#0
-	movem.l	d2-d7/a2-a6,-(sp)
-	movea.l	8(a6),a3
-	movea.l	28(a6),a4
-	move.l	12(a6),d2
-	move.l	32(a6),d3
-	move.l	16(a6),d4
-	move.l	36(a6),d5
-	move.l	20(a6),d6
-	move.l	40(a6),d7
-	movea.l	24(a6),a5
-	movea.l	44(a6),a6
-	move.w	#0,d0
-_LAB_554dc:
-	move.w	d0,d1
-	lsr.w	#3,d1
-	movea.w	d1,a0
-	move.w	d0,d1
-	andi.w	#7,d1
-	btst	d1,0(a3,a0.w)
-	beq.w	_LAB_554f4
-	bset	d1,0(a4,a0.w)
-	bra.w	_LAB_554f8
-_LAB_554f4:
-	bclr	d1,0(a4,a0.w)
-_LAB_554f8:
-	movea.l	d2,a1
-	movea.l	d3,a2
-	btst	d1,0(a1,a0.w)
-	beq.w	_LAB_55508
-	bset	d1,0(a2,a0.w)
-	bra.w	_LAB_5550c
-_LAB_55508:
-	bclr	d1,0(a2,a0.w)
-_LAB_5550c:
-	movea.l	d4,a1
-	movea.l	d5,a2
-	btst	d1,0(a1,a0.w)
-	beq.w	_LAB_5551c
-	bset	d1,0(a2,a0.w)
-	bra.w	_LAB_55520
-_LAB_5551c:
-	bclr	d1,0(a2,a0.w)
-_LAB_55520:
-	movea.l	d6,a1
-	movea.l	d7,a2
-	btst	d1,0(a1,a0.w)
-	beq.w	_LAB_55530
-	bset	d1,0(a2,a0.w)
-	bra.w	_LAB_55534
-_LAB_55530:
-	bclr	d1,0(a2,a0.w)
-_LAB_55534:
-	btst	d1,0(a5,a0.w)
-	beq.w	_LAB_55540
-	bset	d1,0(a6,a0.w)
-	bra.w	_LAB_55544
-_LAB_55540:
-	bclr	d1,0(a6,a0.w)
-_LAB_55544:
-	addq.w	#1,d0
-	mulu.w	#$141,d0
-	tst.w	d0
-	beq.w	_LAB_55560
-	andi.l	#$ffff,d0
-	cmpi.l	#$fa00,d0
-	bge.w	_LAB_55544
-	bra.w	_LAB_554dc
-_LAB_55560:
-	movem.l	(sp)+,d2-d7/a2-a6
-	unlk	a6
-	rts
+; _MergePlanes5 [$554a8-$55568] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ScrollPlanes   [$55568]
-; called from: _ScrollScreenRows
-; stack parameters: 4(sp) ptr, 8(sp) ptr, 12(sp) ptr, 16(sp) ptr, 20(sp) word, 22(sp) word, 24(sp) word, 26(sp) word
-;----------------------------------------------------------------------
-_ScrollPlanes:
-	link.w	a6,#0
-	movem.l	d2-d7/a2-a4,-(sp)
-	movea.l	8(a6),a0
-	movea.l	12(a6),a1
-	movea.l	16(a6),a2
-	movea.l	20(a6),a3
-	moveq	#0,d0
-	move.w	24(a6),d0
-	moveq	#0,d1
-	move.w	26(a6),d1
-	move.w	28(a6),d2
-	subq.w	#1,d2
-	move.w	30(a6),d3
-	ext.l	d3
-_LAB_55598:
-	movem.l	0(a0,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,0(a0,d1.w)
-	movem.l	20(a0,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,20(a0,d1.w)
-	movem.l	0(a1,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,0(a1,d1.w)
-	movem.l	20(a1,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,20(a1,d1.w)
-	movem.l	0(a2,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,0(a2,d1.w)
-	movem.l	20(a2,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,20(a2,d1.w)
-	movem.l	0(a3,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,0(a3,d1.w)
-	movem.l	20(a3,d0.w),d4-d7/a4
-	movem.l	d4-d7/a4,20(a3,d1.w)
-	add.l	d3,d0
-	add.l	d3,d1
-	dbra	d2,_LAB_55598
-	movem.l	(sp)+,d2-d7/a2-a4
-	unlk	a6
-	rts
+; _ScrollPlanes [$55568-$55608] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _InputHandlerEntry   [$55608]
-; called from: $59aaa, _OpenInput
-; stack parameters: none
-;----------------------------------------------------------------------
-_InputHandlerEntry:
-	movem.l	a0-a1,-(sp)
-	jsr	_InputHandler
-	addq.l	#8,sp
-	rts
+; _InputHandlerEntry [$55608-$55614] is implemented in C (src/)
 	dc.b	$4e,$56,$00,$00
 
 ;----------------------------------------------------------------------
@@ -453,376 +169,17 @@ _FUN_55618:
 
 ; _ReverseBytes [$5564e-$556aa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _TranslatePlanes4   [$556aa]
-; called from: _TranslateImageColours
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) ptr
-;----------------------------------------------------------------------
-_TranslatePlanes4:
-	link.w	a6,#0
-	movem.l	d2-d6/a2-a4,-(sp)
-	movea.l	8(a6),a0
-	move.w	12(a6),d0
-	movea.l	a0,a1
-	adda.w	d0,a1
-	movea.l	a1,a2
-	adda.w	d0,a2
-	movea.l	a2,a3
-	adda.w	d0,a3
-	move.w	14(a6),d4
-	movea.l	16(a6),a4
-	subq.w	#1,d4
-	blt.w	_LAB_5571a
-_LAB_556d2:
-	move.b	(a0),d0
-	move.b	(a1),d1
-	move.b	(a2),d2
-	move.b	(a3),d3
-	moveq	#7,d5
-	moveq	#0,d6
-	roxr.b	#1,d3
-	roxl.b	#1,d6
-	roxr.b	#1,d2
-	roxl.b	#1,d6
-	roxr.b	#1,d1
-	roxl.b	#1,d6
-	roxr.b	#1,d0
-	roxl.b	#1,d6
-	move.b	0(a4,d6.w),d6
-_LAB_556f2:
-	roxr.b	#1,d6
-	roxr.b	#1,d0
-	roxr.b	#1,d6
-	roxr.b	#1,d1
-	roxr.b	#1,d6
-	roxr.b	#1,d2
-	roxr.b	#1,d6
-	roxr.b	#1,d3
-	roxr.b	#1,d6
-	lsr.b	#4,d6
-	move.b	0(a4,d6.w),d6
-	dbra	d5,_LAB_556f2
-	move.b	d0,(a0)+
-	move.b	d1,(a1)+
-	move.b	d2,(a2)+
-	move.b	d3,(a3)+
-	dbra	d4,_LAB_556d2
-_LAB_5571a:
-	movem.l	(sp)+,d2-d6/a2-a4
-	unlk	a6
-	rts
+; _TranslatePlanes4 [$556aa-$55722] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _TranslatePlanes5   [$55722]
-; called from: _TranslateImageColours
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) word, 12(sp) ptr
-;----------------------------------------------------------------------
-_TranslatePlanes5:
-	link.w	a6,#0
-	movem.l	d2-d7/a2-a5,-(sp)
-	movea.l	8(a6),a0
-	move.w	12(a6),d0
-	movea.l	a0,a1
-	adda.w	d0,a1
-	movea.l	a1,a2
-	adda.w	d0,a2
-	movea.l	a2,a3
-	adda.w	d0,a3
-	movea.l	a3,a4
-	adda.w	d0,a4
-	move.w	14(a6),d5
-	movea.l	16(a6),a5
-	subq.w	#1,d5
-	blt.w	_LAB_557a2
-_LAB_5574e:
-	move.b	(a0),d0
-	move.b	(a1),d1
-	move.b	(a2),d2
-	move.b	(a3),d3
-	move.b	(a4),d4
-	moveq	#7,d6
-	moveq	#0,d7
-	roxr.b	#1,d4
-	roxl.b	#1,d7
-	roxr.b	#1,d3
-	roxl.b	#1,d7
-	roxr.b	#1,d2
-	roxl.b	#1,d7
-	roxr.b	#1,d1
-	roxl.b	#1,d7
-	roxr.b	#1,d0
-	roxl.b	#1,d7
-	move.b	0(a5,d7.w),d7
-_LAB_55774:
-	roxr.b	#1,d7
-	roxr.b	#1,d0
-	roxr.b	#1,d7
-	roxr.b	#1,d1
-	roxr.b	#1,d7
-	roxr.b	#1,d2
-	roxr.b	#1,d7
-	roxr.b	#1,d3
-	roxr.b	#1,d7
-	roxr.b	#1,d4
-	roxr.b	#1,d7
-	lsr.b	#3,d7
-	move.b	0(a5,d7.w),d7
-	dbra	d6,_LAB_55774
-	move.b	d0,(a0)+
-	move.b	d1,(a1)+
-	move.b	d2,(a2)+
-	move.b	d3,(a3)+
-	move.b	d4,(a4)+
-	dbra	d5,_LAB_5574e
-_LAB_557a2:
-	movem.l	(sp)+,d2-d7/a2-a5
-	unlk	a6
-	rts
+; _TranslatePlanes5 [$55722-$557aa] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MoveMemLong   [$557aa]
-; called from: _MoveMem, _ResourceMoveBytes
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_MoveMemLong:
-	link.w	a6,#0
-	movem.l	d2-d7/a2-a3,-(sp)
-	movem.l	8(a6),d0-d2
-	tst.l	d2
-	ble.w	_LAB_55898
-	cmp.l	d0,d1
-	beq.w	_LAB_55898
-	blt.w	_LAB_5583a
-	add.l	d2,d0
-	add.l	d2,d1
-	movea.l	d0,a0
-	movea.l	d1,a1
-	cmpi.l	#$20,d2
-	blt.w	_LAB_5582a
-	sub.l	d0,d1
-	btst	#0,d1
-	bne.w	_LAB_5582a
-	btst	#0,d0
-	beq.w	_LAB_557e8
-	move.b	-(a0),-(a1)
-	subq.l	#1,d2
-_LAB_557e8:
-	move.l	d2,d0
-	lsr.l	#5,d0
-	andi.l	#$1f,d2
-	bra.w	_LAB_55806
-_LAB_557f4:
-	subq.w	#1,d0
-	swap	d0
-_LAB_557f8:
-	suba.l	#$20,a0
-	movem.l	(a0),d1/d3-d7/a2-a3
-	movem.l	d1/d3-d7/a2-a3,-(a1)
-_LAB_55806:
-	dbra	d0,_LAB_557f8
-	swap	d0
-	tst.w	d0
-	bne.w	_LAB_557f4
-	move.w	d2,d0
-	lsr.w	#2,d0
-	andi.w	#3,d2
-	bra.w	_LAB_5581c
-_LAB_5581a:
-	move.l	-(a0),-(a1)
-_LAB_5581c:
-	dbra	d0,_LAB_5581a
-	bra.w	_LAB_55824
-_LAB_55822:
-	move.b	-(a0),-(a1)
-_LAB_55824:
-	dbra	d2,_LAB_55822
-	bra.w	_LAB_55898
-_LAB_5582a:
-	move.b	-(a0),-(a1)
-	subq.l	#1,d2
-	bne.w	_LAB_5582a
-	bra.w	_LAB_55898
-_LAB_55832:
-	move.b	(a0)+,(a1)+
-	subq.l	#1,d2
-	bne.w	_LAB_55832
-	bra.w	_LAB_55898
-_LAB_5583a:
-	movea.l	d0,a0
-	movea.l	d1,a1
-	cmpi.l	#$20,d2
-	blt.w	_LAB_55832
-	sub.l	d1,d0
-	btst	#0,d0
-	bne.w	_LAB_55832
-	btst	#0,d1
-	beq.w	_LAB_55858
-	move.b	(a0)+,(a1)+
-	subq.l	#1,d2
-_LAB_55858:
-	move.l	d2,d0
-	lsr.l	#5,d0
-	andi.l	#$1f,d2
-	bra.w	_LAB_55876
-_LAB_55864:
-	subq.w	#1,d0
-	swap	d0
-_LAB_55868:
-	movem.l	(a0)+,d1/d3-d7/a2-a3
-	movem.l	d1/d3-d7/a2-a3,(a1)
-	adda.l	#$20,a1
-_LAB_55876:
-	dbra	d0,_LAB_55868
-	swap	d0
-	tst.w	d0
-	bne.w	_LAB_55864
-	move.w	d2,d0
-	lsr.w	#2,d0
-	andi.w	#3,d2
-	bra.w	_LAB_5588c
-_LAB_5588a:
-	move.l	(a0)+,(a1)+
-_LAB_5588c:
-	dbra	d0,_LAB_5588a
-	bra.w	_LAB_55894
-_LAB_55892:
-	move.b	(a0)+,(a1)+
-_LAB_55894:
-	dbra	d2,_LAB_55892
-_LAB_55898:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a6
-	rts
+; _MoveMemLong [$557aa-$558a0] is implemented in C (src/)
 
 ; _UnpackLZ [$558a0-$55958] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DrawPacked4Planes   [$55958]
-; called from: _DrawPackedImage
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) word, 22(sp) word
-;----------------------------------------------------------------------
-_DrawPacked4Planes:
-	link.w	a6,#0
-	movem.l	d2-d7/a2-a5,-(sp)
-	movea.l	8(a6),a0
-	moveq	#0,d0
-	move.w	12(a6),d0
-	movea.l	14(a6),a1
-	movem.l	(a1),a2-a5
-	moveq	#0,d1
-	move.w	18(a6),d1
-	adda.l	d1,a2
-	adda.l	d1,a3
-	adda.l	d1,a4
-	adda.l	d1,a5
-	move.w	20(a6),d1
-	subq.w	#1,d1
-	move.w	22(a6),d2
-	subq.w	#1,d2
-	moveq	#0,d3
-	move.w	24(a6),d3
-	moveq	#0,d4
-	move.w	26(a6),d4
-_LAB_55998:
-	move.w	d2,d5
-_LAB_5599a:
-	movea.l	a0,a1
-	addq.l	#1,a0
-	move.b	(a1),d6
-	adda.l	d0,a1
-	not.b	d6
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a2)
-	or.b	d7,(a2)+
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a3)
-	or.b	d7,(a3)+
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a4)
-	or.b	d7,(a4)+
-	move.b	(a1),d7
-	and.b	d6,(a5)
-	or.b	d7,(a5)+
-	dbra	d5,_LAB_5599a
-	adda.l	d4,a2
-	adda.l	d4,a3
-	adda.l	d4,a4
-	adda.l	d4,a5
-	adda.l	d3,a0
-	dbra	d1,_LAB_55998
-	movem.l	(sp)+,d2-d7/a2-a5
-	unlk	a6
-	rts
+; _DrawPacked4Planes [$55958-$559dc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DrawPacked5Planes   [$559dc]
-; called from: _DrawPackedImage
-; stack parameters: 4(sp) ptr, 8(sp) word, 10(sp) ptr, 14(sp) word, 16(sp) word, 18(sp) word, 20(sp) word, 22(sp) word
-;----------------------------------------------------------------------
-_DrawPacked5Planes:
-	link.w	a6,#0
-	movem.l	d2-d7/a2-a6,-(sp)
-	movea.l	8(a6),a0
-	moveq	#0,d0
-	move.w	12(a6),d0
-	movea.l	14(a6),a1
-	move.w	20(a6),d1
-	subq.w	#1,d1
-	move.w	22(a6),d2
-	subq.w	#1,d2
-	moveq	#0,d3
-	move.w	24(a6),d3
-	moveq	#0,d4
-	move.w	26(a6),d4
-	moveq	#0,d5
-	move.w	18(a6),d5
-	movem.l	(a1),a2-a6
-	adda.l	d5,a2
-	adda.l	d5,a3
-	adda.l	d5,a4
-	adda.l	d5,a5
-	adda.l	d5,a6
-_LAB_55a1e:
-	move.w	d2,d5
-_LAB_55a20:
-	movea.l	a0,a1
-	addq.l	#1,a0
-	move.b	(a1),d6
-	adda.l	d0,a1
-	not.b	d6
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a2)
-	or.b	d7,(a2)+
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a3)
-	or.b	d7,(a3)+
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a4)
-	or.b	d7,(a4)+
-	move.b	(a1),d7
-	adda.l	d0,a1
-	and.b	d6,(a5)
-	or.b	d7,(a5)+
-	move.b	(a1),d7
-	and.b	d6,(a6)
-	or.b	d7,(a6)+
-	dbra	d5,_LAB_55a20
-	adda.l	d4,a2
-	adda.l	d4,a3
-	adda.l	d4,a4
-	adda.l	d4,a5
-	adda.l	d4,a6
-	adda.l	d3,a0
-	dbra	d1,_LAB_55a1e
-	movem.l	(sp)+,d2-d7/a2-a6
-	unlk	a6
-	rts
+; _DrawPacked5Planes [$559dc-$55a6c] is implemented in C (src/)
 
 ; _FreeFileSlot [$55a6c-$55a9a] is implemented in C (src/)
 
@@ -831,9 +188,9 @@ _LAB_55a20:
 ; _FileDelete [$55ad4-$55aea] is implemented in C (src/)
 
 ; _ConsoleAskYesNo [$55aea-$55b48] is implemented in C (src/)
-_LAB_55b48:
+_FmtRecursive:
 	dc.b	$25,$72,$00
-_LAB_55b4b:
+_MsgYes:
 	dc.b	$59,$65,$73,$0a,$00
 
 	end

@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_45716
-	xdef	_LAB_45719
-	xdef	_LAB_4571b
-	xdef	_LAB_45720
+	xdef	_MsgSelectedMark2
+	xdef	_MsgSpellIndent2
+	xdef	_FmtSpellLine2
+	xdef	_FmtSpellCount
 	xref	_InsertSpellEntry
 
 	section	text,code
 
 ; _InsertSpellEntry [$45490-$45716] is implemented in C (src/)
-_LAB_45716:
+_MsgSelectedMark2:
 	dc.b	$20,$2a,$00
-_LAB_45719:
+_MsgSpellIndent2:
 	dc.b	$09,$00
-_LAB_4571b:
+_FmtSpellLine2:
 	dc.b	'%s%s',0
-_LAB_45720:
+_FmtSpellCount:
 	dc.b	'%s (%s)',0
 
 	end

@@ -4,120 +4,34 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42d30
-	xdef	_SpellFeeblemind
-	xdef	_LAB_42e0e
-	xdef	_LAB_42ed8
-	xdef	_LAB_42ede
+	xdef	_NoMsgConeOfCold
+	xdef	_NoMsgFeeblemind
+	xdef	_NoMsgScrollProtection
+	xdef	_FmtMammalIsEffect
+	xdef	_FmtMammalIsNotEffect
 	xref	_SpellConeOfCold
+	xref	_SpellFeeblemind
 	xref	_ScrollOfProtection
 	xref	_SpellCharmPersonOrMammal
-	xref	_ApplySpellToTargets
-	xref	_ALV_70102
-	xref	_ALV_7024c
-	xref	_FirstSpellTarget
-	xref	_CastingSpell
 
 	section	text,code
 
 ; _SpellConeOfCold [$42c7c-$42d30] is implemented in C (src/)
-_LAB_42d30:
+_NoMsgConeOfCold:
 	dc.b	$00,$00
 
-;----------------------------------------------------------------------
-; _SpellFeeblemind   [$42d32]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellFeeblemind:
-	link.w	a5,#$fffc
-	movem.l	d2-d3/a2,-(sp)
-	movea.l	_FirstSpellTarget(a4),a2
-	move.b	135(a2),d3
-	move.b	89(a2),d0
-	ext.w	d0
-	bra.w	_LAB_42d68
-_LAB_42d4a:
-	lea	135(a2),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	subq.w	#1,d0
-	move.b	d0,(a0)
-	bra.w	_LAB_42d72
-_LAB_42d58:
-	lea	135(a2),a0
-	addq.b	#4,(a0)
-	bra.w	_LAB_42d72
-_LAB_42d60:
-	lea	135(a2),a0
-	addq.b	#2,(a0)
-	bra.w	_LAB_42d72
-_LAB_42d68:
-	tst.w	d0
-	beq.w	_LAB_42d4a
-	subq.w	#5,d0
-	beq.w	_LAB_42d58
-	bra.w	_LAB_42d60
-_LAB_42d72:
-	pea	_LAB_42dee(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ApplySpellToTargets
-	pea	-4(a5)
-	move.w	#$44,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	24(sp),sp
-	beq.w	_LAB_42de2
-	moveq	#0,d2
-	bra.w	_LAB_42dca
-_LAB_42da4:
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	a2,a0
-	adda.w	#$cc,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	andi.w	#$80,d1
-	beq.w	_LAB_42dc8
-	moveq	#0,d0
-	move.b	d2,d0
-	movea.l	a2,a0
-	adda.w	#$cc,a0
-	clr.b	0(a0,d0.w)
-_LAB_42dc8:
-	addq.b	#1,d2
-_LAB_42dca:
-	cmpi.b	#$8c,d2
-	bls.w	_LAB_42da4
-	clr.w	-(sp)
-	clr.l	-(sp)
-	move.l	a2,-(sp)
-	move.w	#$44,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
-	lea	12(sp),sp
-_LAB_42de2:
-	move.b	d3,135(a2)
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
-_LAB_42dee:
+; _SpellFeeblemind [$42d32-$42dee] is implemented in C (src/)
+_NoMsgFeeblemind:
 	dc.b	$00,$00
 
 ; _ScrollOfProtection [$42df0-$42e0e] is implemented in C (src/)
-_LAB_42e0e:
+_NoMsgScrollProtection:
 	dc.b	$00,$00
 
 ; _SpellCharmPersonOrMammal [$42e10-$42ed8] is implemented in C (src/)
-_LAB_42ed8:
+_FmtMammalIsEffect:
 	dc.b	'is %s',0
-_LAB_42ede:
+_FmtMammalIsNotEffect:
 	dc.b	'is not %s',0
 
 	end

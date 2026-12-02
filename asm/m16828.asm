@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_16f4a
-	xdef	_LAB_16f67
+	xdef	_FmtMoveLeftPadded
+	xdef	_FmtMoveLeft2
 	xref	_AiTryTurnUndead
 	xref	_AiTryUseItem
 	xref	_AiTryCast
@@ -23,9 +23,9 @@
 ; _AiStepDirection [$169ca-$16b92] is implemented in C (src/)
 
 ; _MonsterMove [$16b92-$16f4a] is implemented in C (src/)
-_LAB_16f4a:
+_FmtMoveLeftPadded:
 	dc.b	'Move/Attack, Move Left = %s ',0
-_LAB_16f67:
+_FmtMoveLeft2:
 	dc.b	'Move/Attack, Move Left = %s',0
 	dc.b	$00
 

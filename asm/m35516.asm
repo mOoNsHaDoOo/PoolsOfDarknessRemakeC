@@ -4,20 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3558a
-	xdef	_LAB_3558d
+	xdef	_PatternPc
+	xdef	_PatternWho
+	xdef	_MsgNoneToDelete
+	xdef	_MsgNoneToLoad
 	xref	_ListCharacterFiles
 
 	section	text,code
 
 ; _ListCharacterFiles [$35516-$3558a] is implemented in C (src/)
-_LAB_3558a:
+_PatternPc:
 	dc.b	$70,$63,$00
-_LAB_3558d:
+_PatternWho:
 	dc.b	$77,$68,$6f,$00
-_LAB_35591:
+_MsgNoneToDelete:
 	dc.b	'No characters to delete.',0
-_LAB_355aa:
+_MsgNoneToLoad:
 	dc.b	'No characters to load.',0
 	dc.b	$00
 

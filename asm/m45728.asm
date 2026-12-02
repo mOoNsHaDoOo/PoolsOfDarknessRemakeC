@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4612e
+	xdef	_MsgCastOnWhom
 	xref	_AddItemSpells
 	xref	_GatherItemSpells
 	xref	_CollectItemSpells
@@ -31,7 +31,7 @@
 ; _ApplySpellToTargets [$45e88-$46052] is implemented in C (src/)
 
 ; _ChooseSpellTargets [$46052-$4612e] is implemented in C (src/)
-_LAB_4612e:
+_MsgCastOnWhom:
 	dc.b	'Cast Spell on whom',0
 	dc.b	$00
 

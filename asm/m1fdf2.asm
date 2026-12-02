@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_20514
+	xdef	_EclFileName
 	xref	_GrantStartingSpells
 	xref	_GiveStartingEquipment
 	xref	_RedrawView
@@ -31,7 +31,7 @@
 ; _EclStartArea [$203ba-$204da] is implemented in C (src/)
 
 ; _LoadEclProgram [$204da-$20514] is implemented in C (src/)
-_LAB_20514:
+_EclFileName:
 	dc.b	'ECL1',0
 	dc.b	$00
 

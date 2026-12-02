@@ -6,12 +6,12 @@
 
 	xdef	_GetProgramArg
 	xdef	_FormatText
-	xdef	_LAB_3d9f8
-	xdef	_LAB_3d9fc
-	xdef	_LAB_3da12
-	xdef	_LAB_3da17
-	xdef	_LAB_3da1b
-	xdef	_LAB_3da1f
+	xdef	_TextPic
+	xdef	_MsgLoadingPicture
+	xdef	_FmtPicFileName
+	xdef	_TextPic2
+	xdef	_TextPic3
+	xdef	_TextPic4
 	xref	_IsOdd
 	xref	_CopyBytes
 	xref	_Random
@@ -119,17 +119,17 @@ _FormatText:
 ; _DrawPicFrame [$3d83a-$3d8a4] is implemented in C (src/)
 
 ; _LoadPicFile [$3d8a4-$3d9f8] is implemented in C (src/)
-_LAB_3d9f8:
+_TextPic:
 	dc.b	$50,$49,$43,$00
-_LAB_3d9fc:
+_MsgLoadingPicture:
 	dc.b	'Loading...Please Wait',0
-_LAB_3da12:
+_FmtPicFileName:
 	dc.b	'%s%s',0
-_LAB_3da17:
+_TextPic2:
 	dc.b	$50,$49,$43,$00
-_LAB_3da1b:
+_TextPic3:
 	dc.b	$50,$49,$43,$00
-_LAB_3da1f:
+_TextPic4:
 	dc.b	$50,$49,$43,$00,$00
 
 	end

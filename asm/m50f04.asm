@@ -4,190 +4,28 @@
 
 	include	"pod.i"
 
-	xdef	_DumpResourceGroups
+	xdef	_FmtDumpGroup
+	xdef	_FmtDumpFreeGroup
+	xdef	_FmtDumpIndex
+	xdef	_FmtDumpTotals
+	xdef	_FmtDumpNeed
 	xref	_AppendToLastGroup
-	xref	_ResourceSize
-	xref	_ALV_70888
-	xref	_ALV_7088e
-	xref	_ALV_709ae
-	xref	_MemoryPurgeCount
-	xref	_GroupPurgeCount
-	xref	_PeakResourceGroups
-	xref	_ResourceMinFree
-	xref	_ResourceMemEnd
-	xref	_ResourceGroupCount
-	xref	_ResourceGroupOrder
-	xref	_ResourceGroupNames
-	xref	_ResourceIndex
-	xref	_ResourceTable
+	xref	_DumpResourceGroups
 
 	section	text,code
 
 ; _AppendToLastGroup [$50f04-$50f72] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _DumpResourceGroups   [$50f72]
-; called from: _EnsureFarMemory
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_DumpResourceGroups:
-	link.w	a5,#$ffd0
-	movem.l	d2-d4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	moveq	#0,d3
-	moveq	#0,d4
-	moveq	#0,d2
-	addq.w	#2,sp
-_LAB_50f8a:
-	lea	-48(a5),a0
-	clr.b	0(a0,d2.w)
-	addq.w	#1,d2
-	cmpi.w	#$30,d2
-	blt.w	_LAB_50f8a
-	moveq	#0,d2
-_LAB_50f9c:
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	btst	#7,d0
-	bne.w	_LAB_51016
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	muls.w	#$e,d0
-	lea	_ResourceGroupNames(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ResourceSize
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_5112a(pc)
-	move.w	#$f,-(sp)
-	move.w	#$1f40,-(sp)
-	move.w	d3,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	addq.w	#1,d3
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	lea	-48(a5),a0
-	move.b	#1,0(a0,d0.w)
-	move.w	d2,-(sp)
-	jsr	_ResourceSize
-	add.l	d0,d4
-	lea	24(sp),sp
-_LAB_51016:
-	addq.w	#1,d2
-	cmpi.w	#$30,d2
-	blt.w	_LAB_50f9c
-	moveq	#0,d2
-	bra.w	_LAB_51080
-_LAB_51024:
-	lea	-48(a5),a0
-	tst.b	0(a0,d2.w)
-	bne.w	_LAB_5107e
-	move.w	d2,d0
-	muls.w	#$e,d0
-	lea	_ResourceGroupNames(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	move.w	d2,d0
-	addq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	move.w	d2,d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	_ResourceTable(a4),a1
-	move.l	0(a0,d0.l),d0
-	sub.l	0(a1,d1.l),d0
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_51142(pc)
-	move.w	#$f,-(sp)
-	move.w	#$1f40,-(sp)
-	move.w	d3,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	addq.w	#1,d3
-	lea	20(sp),sp
-_LAB_5107e:
-	addq.w	#1,d2
-_LAB_51080:
-	cmp.w	_ResourceGroupCount(a4),d2
-	blt.w	_LAB_51024
-	moveq	#0,d2
-_LAB_51088:
-	lea	_ResourceGroupOrder(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	andi.w	#$ff,d0
-	move.w	d0,-(sp)
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	andi.w	#$ff,d0
-	move.w	d0,-(sp)
-	pea	_LAB_51159(pc)
-	move.w	#$f,-(sp)
-	move.w	#$1fcc,-(sp)
-	move.w	d2,d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	lea	14(sp),sp
-	addq.w	#1,d2
-	cmpi.w	#$30,d2
-	blt.w	_LAB_51088
-	move.w	_MemoryPurgeCount(a4),-(sp)
-	move.w	_GroupPurgeCount(a4),-(sp)
-	move.w	#$fffe,-(sp)
-	jsr	_ResourceSize
-	addq.w	#2,sp
-	sub.l	_ResourceMinFree(a4),d0
-	move.l	d0,-(sp)
-	move.w	#$30,-(sp)
-	move.w	_PeakResourceGroups(a4),-(sp)
-	pea	_LAB_51161(pc)
-	move.w	#$f,-(sp)
-	move.w	#$1f40,-(sp)
-	move.w	#$1f9c,-(sp)
-	jsr	_ALV_70888(a4)                     ; far call -> _PrintAtColour
-	move.l	_ResourceMemEnd(a4),d0
-	sub.l	_ResourceTable(a4),d0
-	move.l	d0,-(sp)
-	move.l	d4,-(sp)
-	move.l	8(a5),-(sp)
-	move.w	_ResourceGroupCount(a4),-(sp)
-	pea	_LAB_51182(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	lea	40(sp),sp
-	movem.l	(sp)+,d2-d4
-	unlk	a5
-	rts
-_LAB_5112a:
+; _DumpResourceGroups [$50f72-$5112a] is implemented in C (src/)
+_FmtDumpGroup:
 	dc.b	'Grp %2d/%2d Size %5l %s',0
-_LAB_51142:
+_FmtDumpFreeGroup:
 	dc.b	'Grp ##/%2d Size %5l %s',0
-_LAB_51159:
+_FmtDumpIndex:
 	dc.b	'%2x %2x',0
-_LAB_51161:
+_FmtDumpTotals:
 	dc.b	'%d/%d grps %l size %d cnt %d mem',0
-_LAB_51182:
+_FmtDumpNeed:
 	dc.b	'%d Need %l+%l/%l',0
 	dc.b	$00
 

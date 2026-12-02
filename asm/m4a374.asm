@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4a60a
+	xdef	_MsgNotPoisoned
 	xref	_TempleCureWounds
 	xref	_TempleRaiseDead
 	xref	_TempleNeutralizePoison
@@ -16,7 +16,7 @@
 ; _TempleRaiseDead [$4a4b2-$4a54c] is implemented in C (src/)
 
 ; _TempleNeutralizePoison [$4a54c-$4a60a] is implemented in C (src/)
-_LAB_4a60a:
+_MsgNotPoisoned:
 	dc.b	'is not poisoned.',0
 	dc.b	$00
 

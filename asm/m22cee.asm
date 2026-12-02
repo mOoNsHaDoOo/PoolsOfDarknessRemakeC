@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsCured
 	xref	_EclAttackHits
 	xref	_AttackRoll
 	xref	_SavingThrow
@@ -36,7 +37,7 @@
 ; _DropEffects [$230fc-$2315a] is implemented in C (src/)
 
 ; _CureEffect [$2315a-$231b8] is implemented in C (src/)
-_LAB_231b8:
+_MsgIsCured:
 	dc.b	'is Cured',0
 	dc.b	$00
 

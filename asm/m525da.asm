@@ -4,16 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_GlibInsertItem
-	xref	_ResourceShift
+	xdef	_MsgInsertInvalidItem
+	xdef	_MsgInsertInvalidSize
 	xref	_LzwPruneTable
 	xref	_LzwInitTable
 	xref	_LzwUnpack
 	xref	_CreateEmptyGlib
-	xref	_ALV_7088e
-	xref	_ALV_70948
-	xref	_ALV_7095a
-	xref	_ALV_70a20
+	xref	_GlibInsertItem
 
 	section	text,code
 
@@ -25,113 +22,10 @@
 
 ; _CreateEmptyGlib [$5271e-$5277e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GlibInsertItem   [$5277e]
-; called from: $70986, _CreateEmptyPicture, _ReadPictureBlock
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) long
-;----------------------------------------------------------------------
-_GlibInsertItem:
-	link.w	a5,#$ffec
-	movem.l	d2-d7/a2,-(sp)
-	move.w	8(a5),d5
-	move.w	10(a5),d2
-	move.l	12(a5),d4
-	move.w	d5,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	movea.l	d0,a2
-	tst.w	d2
-	addq.w	#2,sp
-	blt.w	_LAB_527ac
-	move.l	a2,-(sp)
-	jsr	_ALV_7095a(a4)                     ; far call -> _GlibCount
-	cmp.w	d2,d0
-	addq.w	#4,sp
-	bge.w	_LAB_527b8
-_LAB_527ac:
-	move.w	d2,-(sp)
-	pea	_LAB_52888(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#6,sp
-_LAB_527b8:
-	tst.l	d4
-	bge.w	_LAB_527c8
-	move.l	d4,-(sp)
-	pea	_LAB_528a3(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#8,sp
-_LAB_527c8:
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	addq.w	#1,-8(a5)
-	move.w	-8(a5),d7
-	move.l	-12(a5),d0
-	add.l	d4,d0
-	addq.l	#4,d0
-	move.l	d0,-12(a5)
-	move.w	#$10,-(sp)
-	move.l	a2,-(sp)
-	pea	-16(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	pea	($4).w
-	move.w	d2,d0
-	addq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	d0,a0
-	pea	16(a0)
-	move.w	d5,-(sp)
-	jsr	_ResourceShift
-	move.w	d5,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	movea.l	d0,a2
-	adda.l	#$10,a2
-	moveq	#0,d3
-	lea	32(sp),sp
-	bra.w	_LAB_5286e
-_LAB_52826:
-	move.w	d2,d0
-	addq.w	#1,d0
-	cmp.w	d3,d0
-	beq.w	_LAB_52844
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	addq.l	#4,-20(a5)
-	lea	10(sp),sp
-_LAB_52844:
-	cmp.w	d2,d3
-	bne.w	_LAB_5284e
-	move.l	-20(a5),d6
-	bra.w	_LAB_52856
-_LAB_5284e:
-	cmp.w	d2,d3
-	ble.w	_LAB_52856
-	add.l	d4,-20(a5)
-_LAB_52856:
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	pea	-20(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	4(a2),a2
-	lea	10(sp),sp
-	addq.w	#1,d3
-_LAB_5286e:
-	cmp.w	d7,d3
-	ble.w	_LAB_52826
-	move.l	d4,-(sp)
-	move.l	d6,-(sp)
-	move.w	d5,-(sp)
-	jsr	_ResourceShift
-	lea	10(sp),sp
-	movem.l	(sp)+,d2-d7/a2
-	unlk	a5
-	rts
-_LAB_52888:
+; _GlibInsertItem [$5277e-$52888] is implemented in C (src/)
+_MsgInsertInvalidItem:
 	dc.b	'LBInsert invalid item (%d)',0
-_LAB_528a3:
+_MsgInsertInvalidSize:
 	dc.b	'LBInsert invalid size (%l)',0
 
 	end

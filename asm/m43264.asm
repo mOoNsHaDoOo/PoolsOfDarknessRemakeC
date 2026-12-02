@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_432a4
+	xdef	_MsgIsHeld2
 	xref	_SpellHoldAnimal
 
 	section	text,code
 
 ; _SpellHoldAnimal [$43264-$432a4] is implemented in C (src/)
-_LAB_432a4:
+_MsgIsHeld2:
 	dc.b	'is held',0
 
 	end

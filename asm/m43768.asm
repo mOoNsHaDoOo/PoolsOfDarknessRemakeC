@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_437fc
+	xdef	_MsgIsEffect
 	xref	_SpellMassInvisibility
 
 	section	text,code
 
 ; _SpellMassInvisibility [$43768-$437fc] is implemented in C (src/)
-_LAB_437fc:
+_MsgIsEffect:
 	dc.b	'is %s',0
 
 	end

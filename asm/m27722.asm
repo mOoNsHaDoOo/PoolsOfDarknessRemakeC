@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_278ae
-	xdef	_LAB_278b3
-	xdef	_LAB_278bf
+	xdef	_ArgDebug
+	xdef	_MsgTrainingOn
+	xdef	_MsgTrainingOff
 	xref	_SliderHookNop
 	xref	_PartyMenuKeyHandler
 
@@ -15,11 +15,11 @@
 ; _SliderHookNop [$27722-$27724] is implemented in C (src/)
 
 ; _PartyMenuKeyHandler [$27724-$278ae] is implemented in C (src/)
-_LAB_278ae:
+_ArgDebug:
 	dc.b	'Woof',0
-_LAB_278b3:
+_MsgTrainingOn:
 	dc.b	'training on',0
-_LAB_278bf:
+_MsgTrainingOff:
 	dc.b	'training off',0
 
 	end

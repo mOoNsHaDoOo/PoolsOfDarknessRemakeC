@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_24be2
+	xdef	_MsgAges
 	xref	_AccursedEffect
 	xref	_BlinkEffect
 	xref	_HasteEffect
@@ -16,7 +16,7 @@
 ; _BlinkEffect [$24b4e-$24b80] is implemented in C (src/)
 
 ; _HasteEffect [$24b80-$24be2] is implemented in C (src/)
-_LAB_24be2:
+_MsgAges:
 	dc.b	'ages',0
 	dc.b	$00
 

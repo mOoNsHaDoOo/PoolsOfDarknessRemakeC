@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51cc2
-	xdef	_LAB_51ce0
+	xdef	_MsgLBISizeBadLib
+	xdef	_MsgSizeInvalidItem
 	xref	_GlibEntrySize
 
 	section	text,code
 
 ; _GlibEntrySize [$51c3a-$51cc2] is implemented in C (src/)
-_LAB_51cc2:
+_MsgLBISizeBadLib:
 	dc.b	'LBISize: Invalid Library File',0
-_LAB_51ce0:
+_MsgSizeInvalidItem:
 	dc.b	'Invalid item (%d/%d)',0
 	dc.b	$00
 

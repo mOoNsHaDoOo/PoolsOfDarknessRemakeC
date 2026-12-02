@@ -22,10 +22,10 @@ extern __far char MsgCannotMemorize2[];   /* $10AF5, same text */
  * party member, then lets the player edit it.  *result receives the answer
  * of the menu prompt.
  */
-void ComputeRestTime(UBYTE *result)
+void ComputeRestTime(uint8_t *result)
 {
     struct Player *pl;
-    UWORD minutes = 0, m;
+    uint16_t minutes = 0, m;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         m = PlayerMemorizeMinutes(pl);
@@ -36,7 +36,7 @@ void ComputeRestTime(UBYTE *result)
     RestTensOfMinutes = (minutes % 60) / 10;
     RestMinutes       = minutes % 10;
 
-    *result = (UBYTE)AskStopResting(1);
+    *result = (uint8_t)AskStopResting(1);
     SetMem(&RestTimeField, 0xe, 0);
     ShowPositionLine();
 }
@@ -49,8 +49,8 @@ void ComputeRestTime(UBYTE *result)
  */
 void SortMemorizedSpells(void)
 {
-    UBYTE *spells = CurrentPlayer->memorized;
-    UBYTE i, j, t;
+    uint8_t *spells = CurrentPlayer->memorized;
+    uint8_t i, j, t;
 
     for (i = 0; i < MEMORIZED_SIZE - 1; i++) {
         for (j = i + 1; j < MEMORIZED_SIZE; j++) {
@@ -74,17 +74,17 @@ void SortMemorizedSpells(void)
  */
 void MemorizeMenu(void)
 {
-    BYTE done;
-    UBYTE spell;
-    BYTE listed;            /* output of BuildSpellList/ChooseSpell: list not empty */
-    UBYTE selected;         /* output of SpellsLeftToMemorize, not used */
-    WORD cursor;            /* position in the spell list, kept by ChooseSpell */
-    UBYTE i;
+    int8_t done;
+    uint8_t spell;
+    int8_t listed;            /* output of BuildSpellList/ChooseSpell: list not empty */
+    uint8_t selected;         /* output of SpellsLeftToMemorize, not used */
+    int16_t cursor;            /* position in the spell list, kept by ChooseSpell */
+    uint8_t i;
     struct SpellInfo *info;
 
     if (!CanUseMagicHere(MAGIC_MEMORIZE)) {
         if (CurrentPlayer->active)
-            PlayerMessage(CurrentPlayer, (UBYTE *)MsgCannotMemorize2, 10, 1);
+            PlayerMessage(CurrentPlayer, (uint8_t *)MsgCannotMemorize2, 10, 1);
         return;
     }
 
@@ -94,13 +94,13 @@ void MemorizeMenu(void)
     listed = BuildSpellList(5);
     if (listed) {
         /* spells selected before: keep them or start again */
-        spell = ChooseSpell(5, 8, (UBYTE *)&cursor, (LONG)&listed);
+        spell = ChooseSpell(5, 8, (uint8_t *)&cursor, (int32_t)&listed);
         if (spell == 0)
             CancelPendingMemorize(CurrentPlayer);
         else
             done = 1;
     } else {
-        ChooseSpell(5, 5, (UBYTE *)&cursor, (LONG)&listed);
+        ChooseSpell(5, 5, (uint8_t *)&cursor, (int32_t)&listed);
         selected = 1;
     }
     cursor = -1;
@@ -109,17 +109,17 @@ void MemorizeMenu(void)
     while (!done) {
         done = !ShowSpellsLeftTable();
         if (done) {
-            PlayerMessage(CurrentPlayer, (UBYTE *)MsgCannotMemorize, 10, 1);
+            PlayerMessage(CurrentPlayer, (uint8_t *)MsgCannotMemorize, 10, 1);
             continue;
         }
-        spell = ChooseSpell(1, 2, (UBYTE *)&cursor, (LONG)&listed);
+        spell = ChooseSpell(1, 2, (uint8_t *)&cursor, (int32_t)&listed);
         if (spell == 0) {
             done = 1;
             continue;
         }
         info = &SpellTable[spell];
-        if ((UBYTE)SpellsLeftToMemorize(info->spell_level, (BYTE)info->spell_class, &selected) > 0 ||
-            (info->spell_class == CLASS_MAGIC_USER && (UBYTE)ExtraMageSpells > 0)) {
+        if ((uint8_t)SpellsLeftToMemorize(info->spell_level, (int8_t)info->spell_class, &selected) > 0 ||
+            (info->spell_class == CLASS_MAGIC_USER && (uint8_t)ExtraMageSpells > 0)) {
             SpellListFlag = 0;
             for (i = 0; CurrentPlayer->memorized[i] != 0; i++)
                 ;
@@ -131,7 +131,7 @@ void MemorizeMenu(void)
     if (cursor != -1) {
         /* the spells just selected: confirm them or clear them */
         cursor = -1;
-        spell = ChooseSpell(5, 8, (UBYTE *)&cursor, (LONG)&listed);
+        spell = ChooseSpell(5, 8, (uint8_t *)&cursor, (int32_t)&listed);
         if (listed && spell == 0)
             CancelPendingMemorize(CurrentPlayer);
     }

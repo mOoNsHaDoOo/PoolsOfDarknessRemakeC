@@ -4,24 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_286dc
-	xdef	_LAB_286fd
-	xdef	_LAB_28713
-	xdef	_LAB_28729
+	xdef	_FmtDropForever
+	xdef	_MsgDropSure
+	xdef	_FmtDumpedOutBack
+	xdef	_FmtBidsFarewell
+	xdef	_FmtSighOfRelief
 	xref	_AskAreYouSure
 
 	section	text,code
 
 ; _AskAreYouSure [$28604-$286dc] is implemented in C (src/)
-_LAB_286dc:
+_FmtDropForever:
 	dc.b	'Drop %s forever? ',0
-_LAB_286ee:
+_MsgDropSure:
 	dc.b	'Are you sure? ',0
-_LAB_286fd:
+_FmtDumpedOutBack:
 	dc.b	'You dump %s out back.',0
-_LAB_28713:
+_FmtBidsFarewell:
 	dc.b	'%s bids you farewell.',0
-_LAB_28729:
+_FmtSighOfRelief:
 	dc.b	'%s breathes a sigh of relief.',0
 	dc.b	$00
 

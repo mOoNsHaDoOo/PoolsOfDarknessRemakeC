@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgDiseaseCured
 	xref	_SpellCureDisease
 
 	section	text,code
 
 ; _SpellCureDisease [$414c6-$414e6] is implemented in C (src/)
-_LAB_414e6:
+_MsgDiseaseCured:
 	dc.b	'is cured',0
 	dc.b	$00
 

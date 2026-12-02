@@ -4,30 +4,30 @@
 
 	include	"pod.i"
 
-	xdef	_AiNextSpellCandidate
-	xdef	_LAB_18280
-	xdef	_LAB_1828c
-	xdef	_LAB_1829b
-	xdef	_LAB_182a3
-	xdef	_LAB_182b2
-	xdef	_LAB_182b3
-	xdef	_LAB_182c7
-	xdef	_LAB_182d8
-	xdef	_LAB_182e2
-	xdef	_LAB_182ed
-	xdef	_LAB_182f9
-	xdef	_LAB_1831d
+	xdef	_MsgBackstabs
+	xdef	_MsgSlaysHelpless
+	xdef	_MsgAttacks
+	xdef	_MsgFromBehind
+	xdef	_EmptyAttackText
+	xdef	_MsgOneCruelBlow
+	xdef	_FmtHittingFor
+	xdef	_FmtPoint
+	xdef	_FmtPoints
+	xdef	_FmtOfDamage
+	xdef	_FmtAndMisses
+	xdef	_MsgLostASpell
+	xdef	_MsgGoesDown
+	xdef	_MsgAndIsDying
+	xdef	_MsgIsKilled
 	xref	_AiRateWeapon
 	xref	_AiReadyBestWeapon
+	xref	_AiNextSpellCandidate
 	xref	_AiSortCombatSpells
 	xref	_AiChooseSpell
-	xref	_FUN_17d34
+	xref	_AiUnusedHook
 	xref	_PrepareCombatTurn
 	xref	_AttackDamage
 	xref	_DealDamage
-	xref	_AiSpellListIndex
-	xref	_AiSpellCandidates
-	xref	_AiSpellCandidate
 
 	section	text,code
 
@@ -35,89 +35,48 @@
 
 ; _AiReadyBestWeapon [$17710-$17ba6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AiNextSpellCandidate   [$17ba6]
-; called from: _AiChooseSpell
-; stack parameters: none
-;----------------------------------------------------------------------
-_AiNextSpellCandidate:
-	movem.l	d2,-(sp)
-	moveq	#0,d2
-_LAB_17bac:
-	move.w	_AiSpellListIndex(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_AiSpellCandidates(a4),a0
-	tst.w	0(a0,d0.l)
-	bne.w	_LAB_17bc6
-	moveq	#1,d2
-	clr.b	_AiSpellCandidate(a4)
-	bra.w	_LAB_17bfa
-_LAB_17bc6:
-	move.w	_AiSpellListIndex(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_AiSpellCandidates(a4),a0
-	moveq	#0,d1
-	move.b	_AiSpellCandidate(a4),d1
-	move.w	0(a0,d0.l),d0
-	cmp.w	d1,d0
-	beq.w	_LAB_17bf6
-	move.w	_AiSpellListIndex(a4),d0
-	ext.l	d0
-	add.l	d0,d0
-	lea	_AiSpellCandidates(a4),a0
-	move.b	1(a0,d0.l),_AiSpellCandidate(a4)
-	moveq	#1,d2
-	bra.w	_LAB_17bfa
-_LAB_17bf6:
-	addq.w	#1,_AiSpellListIndex(a4)
-_LAB_17bfa:
-	tst.b	d2
-	beq.w	_LAB_17bac
-	movem.l	(sp)+,d2
-	rts
+; _AiNextSpellCandidate [$17ba6-$17c04] is implemented in C (src/)
 
 ; _AiSortCombatSpells [$17c04-$17cc8] is implemented in C (src/)
 
 ; _AiChooseSpell [$17cc8-$17d34] is implemented in C (src/)
 
-; _FUN_17d34 [$17d34-$17d36] is implemented in C (src/)
+; _AiUnusedHook [$17d34-$17d36] is implemented in C (src/)
 
 ; _PrepareCombatTurn [$17d36-$17f1c] is implemented in C (src/)
 
 ; _AttackDamage [$17f1c-$17fdc] is implemented in C (src/)
 
 ; _DealDamage [$17fdc-$18280] is implemented in C (src/)
-_LAB_18280:
+_MsgBackstabs:
 	dc.b	'-Backstabs-',0
-_LAB_1828c:
+_MsgSlaysHelpless:
 	dc.b	'slays helpless',0
-_LAB_1829b:
+_MsgAttacks:
 	dc.b	'Attacks',0
-_LAB_182a3:
+_MsgFromBehind:
 	dc.b	'(from behind) ',0
-_LAB_182b2:
+_EmptyAttackText:
 	dc.b	$00
-_LAB_182b3:
+_MsgOneCruelBlow:
 	dc.b	'with one cruel blow',0
-_LAB_182c7:
+_FmtHittingFor:
 	dc.b	'%sHitting for %s',0
-_LAB_182d8:
+_FmtPoint:
 	dc.b	'%s point ',0
-_LAB_182e2:
+_FmtPoints:
 	dc.b	'%s points ',0
-_LAB_182ed:
+_FmtOfDamage:
 	dc.b	'%sof damage',0
-_LAB_182f9:
+_FmtAndMisses:
 	dc.b	'%sand Misses',0
-_LAB_18306:
+_MsgLostASpell:
 	dc.b	'lost a spell',0
-_LAB_18313:
+_MsgGoesDown:
 	dc.b	'goes down',0
-_LAB_1831d:
+_MsgAndIsDying:
 	dc.b	'and is Dying',0
-_LAB_1832a:
+_MsgIsKilled:
 	dc.b	'is killed',0
 
 	end

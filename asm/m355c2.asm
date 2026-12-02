@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_35780
-	xdef	_LAB_35788
+	xdef	_FmtBodySprites
+	xdef	_FmtHeadSprites
 	xref	_LoadCharacterIcon
 
 	section	text,code
 
 ; _LoadCharacterIcon [$355c2-$35780] is implemented in C (src/)
-_LAB_35780:
+_FmtBodySprites:
 	dc.b	'CBODY%c',0
-_LAB_35788:
+_FmtHeadSprites:
 	dc.b	'CHEAD%c',0
 
 	end

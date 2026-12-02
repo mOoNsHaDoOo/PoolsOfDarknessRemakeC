@@ -4,7 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2f5cd
+	xdef	_MsgWhoDisarmLong
+	xdef	_MsgWhoDisarm
 	xref	_EclClock
 	xref	_EclPrintReturn
 	xref	_EclClearBox
@@ -19,9 +20,9 @@
 ; _EclClearBox [$2f4f8-$2f522] is implemented in C (src/)
 
 ; _EclWho [$2f522-$2f5a8] is implemented in C (src/)
-_LAB_2f5a8:
+_MsgWhoDisarmLong:
 	dc.b	'who will attempt to disarm the trap?',0
-_LAB_2f5cd:
+_MsgWhoDisarm:
 	dc.b	'Who will try to disarm?',0
 	dc.b	$00
 

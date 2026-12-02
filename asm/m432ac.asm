@@ -4,74 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_SpellProtectionFromFire
-	xref	_SpellDuration
-	xref	_ALV_70162
-	xref	_ALV_70282
-	xref	_ALV_707ec
-	xref	_FirstSpellTarget
+	xdef	_MsgIsProtected2
+	xdef	_MsgIsProtected22
+	xref	_SpellProtectionFromFire
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellProtectionFromFire   [$432ac]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellProtectionFromFire:
-	movem.l	a2,-(sp)
-	movea.l	_FirstSpellTarget(a4),a2
-	move.l	a2,d0
-	beq.w	_LAB_4332c
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	tst.b	d0
-	addq.w	#6,sp
-	bls.w	_LAB_432f6
-	pea	_LAB_43332(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$6d,-(sp)
-	jsr	_ALV_70282(a4)                     ; far call -> _SpellCasterLevel
-	addq.w	#4,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	clr.w	-(sp)
-	move.w	#$77,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	lea	20(sp),sp
-	bra.w	_LAB_4332c
-_LAB_432f6:
-	pea	_LAB_4333f(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_707ec(a4)                     ; far call -> _ClassLevel
-	addq.w	#6,sp
-	moveq	#0,d1
-	move.b	d0,d1
-	move.w	d1,-(sp)
-	move.w	#$6d,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$14,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	lea	20(sp),sp
-_LAB_4332c:
-	movem.l	(sp)+,a2
-	rts
-_LAB_43332:
+; _SpellProtectionFromFire [$432ac-$43332] is implemented in C (src/)
+_MsgIsProtected2:
 	dc.b	'is Protected',0
-_LAB_4333f:
+_MsgIsProtected22:
 	dc.b	'is Protected',0
 
 	end

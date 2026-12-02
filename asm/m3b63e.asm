@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3b7f4
-	xdef	_LAB_3b7f7
+	xdef	_FmtLongNumber
+	xdef	_FmtAppendChar3
 	xref	_InputAmount
 
 	section	text,code
 
 ; _InputAmount [$3b63e-$3b7f4] is implemented in C (src/)
-_LAB_3b7f4:
+_FmtLongNumber:
 	dc.b	$25,$6c,$00
-_LAB_3b7f7:
+_FmtAppendChar3:
 	dc.b	'%s%c',0
 
 	end

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2a830
-	xdef	_LAB_2a840
+	xdef	_MsgFullyHealed
+	xdef	_MsgPartiallyHealed
 
 	section	text,code
-_LAB_2a830:
+_MsgFullyHealed:
 	dc.b	'is fully healed',0
-_LAB_2a840:
+_MsgPartiallyHealed:
 	dc.b	'is partially healed',0
 
 	end

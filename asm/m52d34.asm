@@ -4,6 +4,8 @@
 
 	include	"pod.i"
 
+	xdef	_GraphicsLibName
+	xdef	_IntuitionLibName
 	xref	_SetColourMode
 	xref	_OpenDisplay
 
@@ -12,9 +14,9 @@
 ; _SetColourMode [$52d34-$52d44] is implemented in C (src/)
 
 ; _OpenDisplay [$52d44-$52f1a] is implemented in C (src/)
-_LAB_52f1a:
+_GraphicsLibName:
 	dc.b	'graphics.library',0
-_LAB_52f2b:
+_IntuitionLibName:
 	dc.b	'intuition.library',0
 	dc.b	$00
 

@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgLoadUnsavedGame
 	xref	_CampFixParty
 	xref	_CampMenu
 
@@ -12,7 +13,7 @@
 ; _CampFixParty [$12372-$12566] is implemented in C (src/)
 
 ; _CampMenu [$12566-$12774] is implemented in C (src/)
-_LAB_12774:
+_MsgLoadUnsavedGame:
 	dc.b	'Game not saved. Load anyway? ',0
 
 	end

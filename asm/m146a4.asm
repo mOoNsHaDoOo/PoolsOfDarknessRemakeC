@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1470c
+	xdef	_MsgNotWithThatWeapon
 	xref	_AttackByMoving
 
 	section	text,code
 
 ; _AttackByMoving [$146a4-$1470c] is implemented in C (src/)
-_LAB_1470c:
+_MsgNotWithThatWeapon:
 	dc.b	'Not with that weapon',0
 	dc.b	$00
 

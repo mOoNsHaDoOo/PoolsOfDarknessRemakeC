@@ -4,43 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_702d0
-	xdef	_ALV_702dc
-	xdef	_ALV_702e2
-	xdef	_ALV_702e8
-	xdef	_ALV_702ee
-	xdef	_ALV_7031e
-	xdef	_ALV_70324
-	xdef	_ALV_7032a
-	xdef	_ALV_70330
-	xdef	_ALV_7033c
 	xdef	_ALV_7036c
-	xdef	_ALV_70372
-	xdef	_ALV_7037e
-	xdef	_ALV_70384
-	xdef	_ALV_7038a
-	xdef	_ALV_70390
-	xdef	_ALV_70396
-	xdef	_ALV_703a2
-	xdef	_ALV_703a8
-	xdef	_ALV_703ae
-	xdef	_ALV_703b4
-	xdef	_ALV_703ba
-	xdef	_ALV_703c0
-	xdef	_ALV_703cc
-	xdef	_ALV_703d8
-	xdef	_ALV_703e4
-	xdef	_ALV_703ea
-	xdef	_ALV_703f0
-	xdef	_ALV_703fc
-	xdef	_ALV_70402
-	xdef	_ALV_70408
-	xdef	_ALV_7040e
-	xdef	_ALV_70414
-	xdef	_ALV_7041a
-	xdef	_ALV_70420
-	xdef	_ALV_70426
-	xdef	_ALV_70432
 	xref	_ClearLoadedMonsters
 	xref	_LoadMissileFrameForDir
 	xref	_PercentChance

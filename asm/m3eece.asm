@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3ef44
-	xdef	_LAB_3ef45
+	xdef	_JournalEmptyText
+	xdef	_FmtJournalAddChar
 	xref	_DecodeJournalWord
 
 	section	text,code
 
 ; _DecodeJournalWord [$3eece-$3ef44] is implemented in C (src/)
-_LAB_3ef44:
+_JournalEmptyText:
 	dc.b	$00
-_LAB_3ef45:
+_FmtJournalAddChar:
 	dc.b	'%s%c',0
 
 	end

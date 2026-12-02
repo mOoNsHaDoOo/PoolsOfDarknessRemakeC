@@ -4,37 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70438
-	xdef	_ALV_7044a
-	xdef	_ALV_70450
-	xdef	_ALV_70456
-	xdef	_ALV_7045c
-	xdef	_ALV_70480
-	xdef	_ALV_7048c
 	xdef	_ALV_70492
-	xdef	_ALV_70498
-	xdef	_ALV_7049e
-	xdef	_ALV_704a4
-	xdef	_ALV_704aa
-	xdef	_ALV_704bc
 	xdef	_ALV_704c2
-	xdef	_ALV_704d4
-	xdef	_ALV_704ec
-	xdef	_ALV_704f2
-	xdef	_ALV_704f8
-	xdef	_ALV_704fe
-	xdef	_ALV_70516
 	xdef	_ALV_7051c
-	xdef	_ALV_70522
-	xdef	_ALV_70528
-	xdef	_ALV_7052e
-	xdef	_ALV_70540
-	xdef	_ALV_70552
 	xdef	_ALV_70564
 	xdef	_ALV_7057c
-	xdef	_ALV_70588
 	xdef	_ALV_70594
-	xdef	_ALV_7059a
 	xref	_SaveCharacter
 	xref	_ReadMonsterRecord
 	xref	_AddNpcToParty

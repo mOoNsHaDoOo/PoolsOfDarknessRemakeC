@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsCoughing
 	xref	_WeakenedEffect
 	xref	_CloudCoughing
 
@@ -12,7 +13,7 @@
 ; _WeakenedEffect [$2471a-$24730] is implemented in C (src/)
 
 ; _CloudCoughing [$24730-$247ac] is implemented in C (src/)
-_LAB_247ac:
+_MsgIsCoughing:
 	dc.b	'is coughing',0
 
 	end

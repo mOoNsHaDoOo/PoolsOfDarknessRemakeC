@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsFriendly
 	xref	_SpellFriends
 
 	section	text,code
 
 ; _SpellFriends [$409e6-$40a20] is implemented in C (src/)
-_LAB_40a20:
+_MsgIsFriendly:
 	dc.b	'is friendly',0
 
 	end

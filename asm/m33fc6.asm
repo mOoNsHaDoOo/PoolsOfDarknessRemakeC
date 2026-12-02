@@ -4,13 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_34a16
-	xdef	_LAB_34a19
-	xdef	_LAB_34a1c
-	xdef	_LAB_34a1f
-	xdef	_LAB_34a22
-	xdef	_LAB_34a25
-	xdef	_ListBoxKeys
+	xdef	_FmtListText1
+	xdef	_FmtListText2
+	xdef	_FmtListText3
+	xdef	_FmtListText4
+	xdef	_FmtListText5
+	xdef	_FmtListText6
 	xref	_PickCharacterMenu
 	xref	_ResetDoubleClickTimer
 	xref	_IsDoubleClick
@@ -21,14 +20,10 @@
 	xref	_ListBoxScrollTo
 	xref	_ListBoxPageScroll
 	xref	_ListBoxClick
+	xref	_ListBoxKeys
 	xref	_ListBoxScrollBar
 	xref	_ListBoxInit
 	xref	_ListBoxSelect
-	xref	_ListBoxMove
-	xref	_ALV_7064e
-	xref	_ALV_70ba0
-	xref	_ALV_70ba6
-	xref	_CurrentListBox
 
 	section	text,code
 
@@ -47,153 +42,24 @@
 ; _ListBoxCount [$345aa-$345ec] is implemented in C (src/)
 
 ; _ListBoxScrollTo [$345ec-$34a16] is implemented in C (src/)
-_LAB_34a16:
+_FmtListText1:
 	dc.b	$25,$73,$00
-_LAB_34a19:
+_FmtListText2:
 	dc.b	$25,$73,$00
-_LAB_34a1c:
+_FmtListText3:
 	dc.b	$25,$73,$00
-_LAB_34a1f:
+_FmtListText4:
 	dc.b	$25,$73,$00
-_LAB_34a22:
+_FmtListText5:
 	dc.b	$25,$73,$00
-_LAB_34a25:
+_FmtListText6:
 	dc.b	$25,$73,$00
 
 ; _ListBoxPageScroll [$34a28-$34a82] is implemented in C (src/)
 
 ; _ListBoxClick [$34a82-$34b54] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ListBoxKeys   [$34b54]
-; called from: _ListBoxInit
-; stack parameters: 4(sp) word (unused), 6(sp) word
-;----------------------------------------------------------------------
-_ListBoxKeys:
-	movem.l	d2-d5/a2,-(sp)
-	move.w	26(sp),d4
-	movea.l	_CurrentListBox(a4),a2
-	move.w	4(a2),d3
-	subq.w	#1,d3
-_LAB_34b66:
-	jsr	_ALV_70ba0(a4)                     ; far call -> _KeyPressed
-	tst.b	d0
-	beq.w	_LAB_34b84
-	jsr	_ALV_70ba6(a4)                     ; far call -> _GetKey
-	move.w	d0,d2
-	cmpi.w	#$13,d2
-	bne.w	_LAB_34b80
-	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
-	bra.w	_LAB_34b82
-_LAB_34b80:
-	move.w	d2,d4
-_LAB_34b82:
-	bra.w	_LAB_34b66
-_LAB_34b84:
-	move.w	d4,d0
-	bra.w	_LAB_34c4e
-_LAB_34b8a:
-	jsr	_ALV_7064e(a4)                     ; far call -> _ToggleSound
-	moveq	#0,d0
-_LAB_34b90:
-	movem.l	(sp)+,d2-d5/a2
-	rts
-_LAB_34b96:
-	move.w	10(a2),d5
-	move.l	a2,-(sp)
-	move.w	#$ffff,-(sp)
-	jsr	_ListBoxMove
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_34bc2
-	tst.w	d5
-	bne.w	_LAB_34bc2
-	move.l	a2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ListBoxCount
-	addq.w	#4,sp
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ListBoxMove
-	addq.w	#6,sp
-_LAB_34bc2:
-	bra.w	_LAB_34c7a
-_LAB_34bc6:
-	move.l	a2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ListBoxMove
-	tst.b	d0
-	addq.w	#6,sp
-	beq.w	_LAB_34be6
-	move.l	a2,-(sp)
-	move.w	12(a2),d0
-	neg.w	d0
-	move.w	d0,-(sp)
-	jsr	_ListBoxMove
-	addq.w	#6,sp
-_LAB_34be6:
-	bra.w	_LAB_34c7a
-_LAB_34bea:
-	move.w	12(a2),d0
-	cmp.w	10(a2),d0
-	bne.w	_LAB_34bfc
-	move.w	4(a2),d3
-	subq.w	#1,d3
-	bra.w	_LAB_34c04
-_LAB_34bfc:
-	move.w	12(a2),d3
-	sub.w	10(a2),d3
-_LAB_34c04:
-	move.l	a2,-(sp)
-	move.w	d3,d0
-	neg.w	d0
-	move.w	d0,-(sp)
-	jsr	_ListBoxMove
-	addq.w	#6,sp
-	bra.w	_LAB_34c7a
-_LAB_34c14:
-	move.w	10(a2),d0
-	add.w	4(a2),d0
-	subq.w	#1,d0
-	cmp.w	12(a2),d0
-	bne.w	_LAB_34c2c
-	move.w	4(a2),d3
-	subq.w	#1,d3
-	bra.w	_LAB_34c3c
-_LAB_34c2c:
-	move.w	10(a2),d0
-	add.w	4(a2),d0
-	subq.w	#1,d0
-	move.w	d0,d3
-	sub.w	12(a2),d3
-_LAB_34c3c:
-	move.l	a2,-(sp)
-	move.w	d3,-(sp)
-	jsr	_ListBoxMove
-	addq.w	#6,sp
-	bra.w	_LAB_34c7a
-_LAB_34c48:
-	moveq	#0,d0
-	bra.w	_LAB_34b90
-_LAB_34c4e:
-	subi.w	#$13,d0
-	beq.w	_LAB_34b8a
-	subi.w	#$ee,d0
-	beq.w	_LAB_34bea
-	subq.w	#2,d0
-	beq.w	_LAB_34c14
-	subq.w	#1,d0
-	beq.w	_LAB_34bc6
-	subq.w	#1,d0
-	beq.w	_LAB_34bc6
-	subq.w	#2,d0
-	beq.w	_LAB_34b96
-	subq.w	#1,d0
-	beq.w	_LAB_34b96
-	bra.w	_LAB_34c48
-_LAB_34c7a:
-	moveq	#1,d0
-	bra.w	_LAB_34b90
+; _ListBoxKeys [$34b54-$34c80] is implemented in C (src/)
 
 ; _ListBoxScrollBar [$34c80-$34d44] is implemented in C (src/)
 

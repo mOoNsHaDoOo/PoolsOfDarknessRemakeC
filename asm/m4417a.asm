@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4434e
+	xdef	_MsgGatesIn
+	xdef	_MsgNotAnswered
 	xref	_SpellSummon
 
 	section	text,code
 
 ; _SpellSummon [$4417a-$4434e] is implemented in C (src/)
-_LAB_4434e:
+_MsgGatesIn:
 	dc.b	'gates in',0
-_LAB_44357:
+_MsgNotAnswered:
 	dc.b	'summons is not answered',0
 	dc.b	$00
 

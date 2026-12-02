@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_420e4
+	xdef	_MsgIsParalyzed
 	xdef	_LAB_420f2
 	xref	_JavelinOfLightning
 	xref	_WandOfParalyzation
@@ -14,7 +14,7 @@
 ; _JavelinOfLightning [$420ae-$420c6] is implemented in C (src/)
 
 ; _WandOfParalyzation [$420c6-$420e4] is implemented in C (src/)
-_LAB_420e4:
+_MsgIsParalyzed:
 	dc.b	'is paralyzed',0
 	dc.b	$00
 _LAB_420f2:

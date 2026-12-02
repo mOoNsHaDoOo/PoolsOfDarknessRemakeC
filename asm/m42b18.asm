@@ -4,94 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_SpellFumble
-	xref	_SpellDuration
-	xref	_ALV_70102
-	xref	_ALV_70120
-	xref	_ALV_70162
-	xref	_ALV_7024c
-	xref	_FirstSpellTarget
-	xref	_DamageType
+	xdef	_MsgIsClumsy
+	xdef	_MsgFumbleSlowed
+	xref	_SpellFumble
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellFumble   [$42b18]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellFumble:
-	link.w	a5,#$fffc
-	movem.l	a2,-(sp)
-	movea.l	_FirstSpellTarget(a4),a2
-	move.w	#$40,_DamageType(a4)
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_42b88
-	pea	_LAB_42bda(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$56,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$1b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	pea	-4(a5)
-	move.w	#$1b,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	30(sp),sp
-	beq.w	_LAB_42b86
-	clr.w	-(sp)
-	clr.l	-(sp)
-	move.l	a2,-(sp)
-	move.w	#$1b,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
-	lea	12(sp),sp
-_LAB_42b86:
-	bra.w	_LAB_42bd2
-_LAB_42b88:
-	pea	_LAB_42be4(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$56,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$2a,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	pea	-4(a5)
-	move.w	#$2a,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	30(sp),sp
-	beq.w	_LAB_42bd2
-	clr.w	-(sp)
-	clr.l	-(sp)
-	move.l	a2,-(sp)
-	move.w	#$2a,-(sp)
-	jsr	_ALV_70102(a4)                     ; far call -> _CallEffectHandler
-	lea	12(sp),sp
-_LAB_42bd2:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
-_LAB_42bda:
+; _SpellFumble [$42b18-$42bda] is implemented in C (src/)
+_MsgIsClumsy:
 	dc.b	'is clumsy',0
-_LAB_42be4:
+_MsgFumbleSlowed:
 	dc.b	'is slowed',0
 
 	end

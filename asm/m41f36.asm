@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_41fb2
-	xdef	_LAB_41fb3
+	xdef	_NoMsgHarm
+	xdef	_FmtHarmIsEffect
 	xref	_SpellHarm
 
 	section	text,code
 
 ; _SpellHarm [$41f36-$41fb2] is implemented in C (src/)
-_LAB_41fb2:
+_NoMsgHarm:
 	dc.b	$00
-_LAB_41fb3:
+_FmtHarmIsEffect:
 	dc.b	'is %s',0
 	dc.b	$00
 

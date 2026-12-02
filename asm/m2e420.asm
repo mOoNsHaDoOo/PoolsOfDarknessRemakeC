@@ -4,21 +4,24 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2e53c
-	xdef	_LAB_2e5a8
-	xdef	_FUN_2e61c
-	xdef	_LAB_2e61d
-	xdef	_EclReturn
-	xdef	_LAB_2ebbe
-	xdef	_LAB_2ebbf
-	xdef	_EclHorizontalMenu
-	xref	_EclExit
+	xdef	_NamePic
+	xdef	_EmptyPrompt
+	xdef	_EmptyPrompt2
+	xdef	_OneSpace
+	xdef	_EmptyMenuTitle
+	xdef	_EmptyMenuTitle2
+	xdef	_MsgWhatDoYouDo
+	xdef	_EmptyChoices
+	xdef	_FmtChoiceNext
+	xdef	_FmtChoiceLast
+	xdef	_EmptyChoiceTitle
 	xref	_EclApproach
 	xref	_ShowEventPicture
 	xref	_EclPicture
 	xref	_EclInputNumber
 	xref	_EclInputString
 	xref	_EclPrint
+	xref	_EclReturn
 	xref	_EclCompareAnd
 	xref	_EclIf
 	xref	_EclNewEcl
@@ -27,79 +30,36 @@
 	xref	_EclGetTable
 	xref	_EclSaveTable
 	xref	_EclVerticalMenu
-	xref	_ALV_70066
-	xref	_ALV_7006c
-	xref	_ALV_70090
-	xref	_ALV_70096
-	xref	_ALV_700a8
-	xref	_ALV_70372
-	xref	_ALV_704c2
-	xref	_ALV_7059a
-	xref	_ALV_705d0
-	xref	_ALV_70be8
-	xref	_MenuSelection
-	xref	_EclPC
-	xref	_DAT_76eab
-	xref	_DAT_76eec
-	xref	_DAT_76f2d
-	xref	_EclStrings
-	xref	_DAT_772b6
-	xref	_EclReturnStack
-	xref	_EclStackPool
+	xref	_EclHorizontalMenu
 
 	section	text,code
 
 ; _EclApproach [$2e420-$2e46a] is implemented in C (src/)
 
 ; _ShowEventPicture [$2e46a-$2e53c] is implemented in C (src/)
-_LAB_2e53c:
+_NamePic:
 	dc.b	$50,$49,$43,$00
 
 ; _EclPicture [$2e540-$2e55c] is implemented in C (src/)
 
 ; _EclInputNumber [$2e55c-$2e5a8] is implemented in C (src/)
-_LAB_2e5a8:
+_EmptyPrompt:
 	dc.b	$00,$00
 
 ; _EclInputString [$2e5aa-$2e61c] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2e61c   [$2e61c]
+; _EmptyPrompt2   [$2e61c]
 ; called from: _EclInputString
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_2e61c:
+_EmptyPrompt2:
 	ori.b	#0,-(a0)
-_LAB_2e61d	equ	_FUN_2e61c+1
+_OneSpace	equ	_EmptyPrompt2+1
 
 ; _EclPrint [$2e620-$2e6de] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclReturn   [$2e6de]
-; called from: _EclDispatch
-; stack parameters: none
-;----------------------------------------------------------------------
-_EclReturn:
-	movem.l	a2,-(sp)
-	addq.w	#1,_EclPC(a4)
-	tst.l	_EclReturnStack(a4)
-	beq.w	_LAB_2e716
-	movea.l	_EclReturnStack(a4),a0
-	move.w	(a0),_EclPC(a4)
-	movea.l	_EclReturnStack(a4),a0
-	movea.l	2(a0),a2
-	pea	_EclStackPool(a4)
-	move.w	#6,-(sp)
-	move.l	_EclReturnStack(a4),-(sp)
-	jsr	_ALV_7059a(a4)                     ; far call -> _PoolFree
-	move.l	a2,_EclReturnStack(a4)
-	lea	10(sp),sp
-	bra.w	_LAB_2e71a
-_LAB_2e716:
-	jsr	_EclExit
-_LAB_2e71a:
-	movem.l	(sp)+,a2
-	rts
+; _EclReturn [$2e6de-$2e720] is implemented in C (src/)
 
 ; _EclCompareAnd [$2e720-$2e7e6] is implemented in C (src/)
 
@@ -116,125 +76,21 @@ _LAB_2e71a:
 ; _EclSaveTable [$2ea04-$2ea6a] is implemented in C (src/)
 
 ; _EclVerticalMenu [$2ea6a-$2ebbe] is implemented in C (src/)
-_LAB_2ebbe:
+_EmptyMenuTitle:
 	dc.b	$00
-_LAB_2ebbf:
+_EmptyMenuTitle2:
 	dc.b	$00
 
-;----------------------------------------------------------------------
-; _EclHorizontalMenu   [$2ebc0]
-; called from: _EclDispatch
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_EclHorizontalMenu:
-	link.w	a5,#$ffae
-	movem.l	d2-d6,-(sp)
-	tst.b	9(a5)
-	beq.w	_LAB_2ebf2
-	pea	_LAB_2ece8(pc)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70372(a4)                     ; far call -> _PrintTextBox
-	lea	18(sp),sp
-_LAB_2ebf2:
-	move.b	#1,_MenuSelection(a4)
-	pea	_LAB_2ecf8(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#2,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	moveq	#0,d0
-	move.b	_DAT_76f2d(a4),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_DAT_76eec(a4),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70090(a4)                     ; far call -> _MakeWord
-	move.w	d0,d5
-	move.b	_DAT_76eab(a4),d6
-	move.w	#2,-(sp)
-	jsr	_ALV_7006c(a4)                     ; far call -> _EclEvalOperand
-	move.b	d0,d2
-	addi.w	#$ffff,_EclPC(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70066(a4)                     ; far call -> _EclReadOperands
-	moveq	#1,d3
-	lea	18(sp),sp
-	bra.w	_LAB_2ec76
-_LAB_2ec48:
-	moveq	#0,d0
-	move.b	d3,d0
-	muls.w	#$28,d0
-	lea	_EclStrings(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	pea	_LAB_2ecf9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	addq.b	#1,d3
-_LAB_2ec76:
-	moveq	#0,d0
-	move.b	d3,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	subq.w	#1,d1
-	cmp.w	d1,d0
-	ble.w	_LAB_2ec48
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#$28,d0
-	lea	_EclStrings(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	pea	_LAB_2ed00(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.b	_DAT_772b6(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	pea	-81(a5)
-	pea	_LAB_2ed06(pc)
-	jsr	_ALV_700a8(a4)                     ; far call -> _EclHorizontalChoice
-	move.b	d0,d4
-	moveq	#0,d0
-	move.b	d6,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d4,d0
-	move.w	d0,-(sp)
-	move.w	d5,-(sp)
-	jsr	_ALV_70096(a4)                     ; far call -> _EclWriteVar
-	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-	lea	26(sp),sp
-	movem.l	(sp)+,d2-d6
-	unlk	a5
-	rts
-_LAB_2ece8:
+; _EclHorizontalMenu [$2ebc0-$2ece8] is implemented in C (src/)
+_MsgWhatDoYouDo:
 	dc.b	'what do you do?',0
-_LAB_2ecf8:
+_EmptyChoices:
 	dc.b	$00
-_LAB_2ecf9:
+_FmtChoiceNext:
 	dc.b	'%s~%s ',0
-_LAB_2ed00:
+_FmtChoiceLast:
 	dc.b	'%s~%s',0
-_LAB_2ed06:
+_EmptyChoiceTitle:
 	dc.b	$00,$00
 
 	end

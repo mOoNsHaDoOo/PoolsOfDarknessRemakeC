@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4f202
-	xdef	_LAB_4f22a
+	xdef	_SongLibraryExt
+	xdef	_MsgNoMemoryMLoadNl
 	xref	_LoadSongLibrary
 	xref	_AllocMusicBuffer
 
 	section	text,code
 
 ; _LoadSongLibrary [$4f1bc-$4f202] is implemented in C (src/)
-_LAB_4f202:
+_SongLibraryExt:
 	dc.b	$73,$6c,$62,$00
 
 ; _AllocMusicBuffer [$4f206-$4f22a] is implemented in C (src/)
-_LAB_4f22a:
+_MsgNoMemoryMLoadNl:
 	dc.b	'Insufficient memory in MLoad'
 	dc.b	$0a,$00
 

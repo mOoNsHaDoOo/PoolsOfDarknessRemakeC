@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2d122
+	xdef	_FmtSpaces
 	xref	_PrintTextBox
 	xref	_PrintSpacesAt
 
@@ -13,7 +13,7 @@
 ; _PrintTextBox [$2cde2-$2d0e4] is implemented in C (src/)
 
 ; _PrintSpacesAt [$2d0e4-$2d122] is implemented in C (src/)
-_LAB_2d122:
+_FmtSpaces:
 	dc.b	'%( %)',0
 
 	end

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_41fea
+	xdef	_MsgIsSpeedy
 	xref	_PotionOfSpeed
 
 	section	text,code
 
 ; _PotionOfSpeed [$41fba-$41fea] is implemented in C (src/)
-_LAB_41fea:
+_MsgIsSpeedy:
 	dc.b	'is Speedy',0
 
 	end

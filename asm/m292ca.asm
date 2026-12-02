@@ -4,11 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_29718
-	xdef	_StrengthIndex
-	xdef	_LAB_29bca
-	xdef	_LAB_29d78
-	xdef	_LAB_29d7b
+	xdef	_FmtUnsignedLong
+	xdef	_FmtStatus
+	xdef	_FmtPlayerName
+	xdef	_MsgPossessive
 	xref	_IsHelpless
 	xref	_ComputeMovement
 	xref	_RecalcStats
@@ -17,6 +16,7 @@
 	xref	_LongToText
 	xref	_DexterityAcBonus
 	xref	_DexterityMissileBonus
+	xref	_StrengthIndex
 	xref	_StrengthHitBonus
 	xref	_StrengthDamageBonus
 	xref	_StrengthWeightAllowance
@@ -51,78 +51,14 @@
 ; _WordToText [$296e6-$296fc] is implemented in C (src/)
 
 ; _LongToText [$296fc-$29718] is implemented in C (src/)
-_LAB_29718:
+_FmtUnsignedLong:
 	dc.b	$25,$6c,$75,$00
 
 ; _DexterityAcBonus [$2971c-$297a2] is implemented in C (src/)
 
 ; _DexterityMissileBonus [$297a2-$29812] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StrengthIndex   [$29812]
-; called from: _StrengthDamageBonus, _StrengthHitBonus, _StrengthWeightAllowance
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_StrengthIndex:
-	movem.l	d2-d4/a2,-(sp)
-	movea.l	20(sp),a2
-	move.b	113(a2),d4
-	tst.b	d4
-	bcs.w	_LAB_2982e
-	cmpi.b	#$11,d4
-	bhi.w	_LAB_2982e
-	move.b	113(a2),d2
-	bra.w	_LAB_2988a
-_LAB_2982e:
-	cmpi.b	#$12,d4
-	bne.w	_LAB_29878
-	move.b	124(a2),d3
-	tst.b	d3
-	bcc.w	_LAB_2983e
-	bra.w	_LAB_29876
-_LAB_2983e:
-	tst.b	d3
-	bne.w	_LAB_29846
-	moveq	#$12,d2
-	bra.w	_LAB_29876
-_LAB_29846:
-	cmpi.b	#$32,d3
-	bhi.w	_LAB_29850
-	moveq	#$13,d2
-	bra.w	_LAB_29876
-_LAB_29850:
-	cmpi.b	#$4b,d3
-	bhi.w	_LAB_2985a
-	moveq	#$14,d2
-	bra.w	_LAB_29876
-_LAB_2985a:
-	cmpi.b	#$5a,d3
-	bhi.w	_LAB_29864
-	moveq	#$15,d2
-	bra.w	_LAB_29876
-_LAB_29864:
-	cmpi.b	#$63,d3
-	bhi.w	_LAB_2986e
-	moveq	#$16,d2
-	bra.w	_LAB_29876
-_LAB_2986e:
-	cmpi.b	#$64,d3
-	bne.w	_LAB_29876
-	moveq	#$17,d2
-_LAB_29876:
-	bra.w	_LAB_2988a
-_LAB_29878:
-	cmpi.b	#$13,d4
-	bcs.w	_LAB_2988a
-	cmpi.b	#$19,d4
-	bhi.w	_LAB_2988a
-	move.b	113(a2),d2
-	addq.b	#5,d2
-_LAB_2988a:
-	moveq	#0,d0
-	move.b	d2,d0
-	movem.l	(sp)+,d2-d4/a2
-	rts
+; _StrengthIndex [$29812-$29894] is implemented in C (src/)
 
 ; _StrengthHitBonus [$29894-$29914] is implemented in C (src/)
 
@@ -137,7 +73,7 @@ _LAB_2988a:
 ; _GiveItemCopy [$29b3c-$29b9e] is implemented in C (src/)
 
 ; _ShowStatus [$29b9e-$29bca] is implemented in C (src/)
-_LAB_29bca:
+_FmtStatus:
 	dc.b	$25,$73,$00,$00
 
 ; _PlayerMessage [$29bce-$29ca6] is implemented in C (src/)
@@ -145,9 +81,9 @@ _LAB_29bca:
 ; _ClearMessageArea [$29ca6-$29cde] is implemented in C (src/)
 
 ; _PrintPlayerName [$29cde-$29d78] is implemented in C (src/)
-_LAB_29d78:
+_FmtPlayerName:
 	dc.b	$25,$73,$00
-_LAB_29d7b:
+_MsgPossessive:
 	dc.b	$27,$73,$00
 
 ; _CopyMissileFrame [$29d7e-$29dd6] is implemented in C (src/)

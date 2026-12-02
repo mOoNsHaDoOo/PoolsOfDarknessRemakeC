@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgDispelAffected
 	xref	_DispelRoll
 	xref	_SpellDispelMagic
 
@@ -12,7 +13,7 @@
 ; _DispelRoll [$41552-$415ce] is implemented in C (src/)
 
 ; _SpellDispelMagic [$415ce-$4181c] is implemented in C (src/)
-_LAB_4181c:
+_MsgDispelAffected:
 	dc.b	'is affected',0
 
 	end

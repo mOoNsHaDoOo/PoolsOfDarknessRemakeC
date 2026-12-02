@@ -4,19 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_EffectConSaveBonus
-	xdef	_EffectConSaveBonusMagic
+	xdef	_MsgIsTerrified
 	xref	_EffectPoisonAttackMinus2
 	xref	_EffectParalyzeAdjacentTarget
 	xref	_EffectDisplacement
 	xref	_EffectImmuneFear
 	xref	_EffectImmuneFire
+	xref	_EffectConSaveBonus
 	xref	_EffectResistCharmSleep90
+	xref	_EffectConSaveBonusMagic
 	xref	_EffectImmuneCold
 	xref	_EffectRandomSecondAttacks
 	xref	_EffectTerrifyAura
-	xref	_SaveRollValue
-	xref	_SavingThrowType
 
 	section	text,code
 
@@ -30,154 +29,18 @@
 
 ; _EffectImmuneFire [$25a80-$25a8c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EffectConSaveBonus   [$25a8c]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_EffectConSaveBonus:
-	movem.l	d2,-(sp)
-	tst.b	17(sp)
-	beq.w	_LAB_25a9c
-_LAB_25a96:
-	movem.l	(sp)+,d2
-	rts
-_LAB_25a9c:
-	cmpi.b	#4,_SavingThrowType(a4)
-	beq.w	_LAB_25ab2
-	cmpi.b	#2,_SavingThrowType(a4)
-	beq.w	_LAB_25ab2
-	tst.b	_SavingThrowType(a4)
-	bne.w	_LAB_25b0a
-_LAB_25ab2:
-	movea.l	8(sp),a0
-	moveq	#0,d0
-	move.b	121(a0),d0
-	bra.w	_LAB_25af4
-_LAB_25abe:
-	moveq	#1,d2
-	bra.w	_LAB_25b06
-_LAB_25ac2:
-	moveq	#2,d2
-	bra.w	_LAB_25b06
-_LAB_25ac6:
-	moveq	#3,d2
-	bra.w	_LAB_25b06
-_LAB_25aca:
-	moveq	#4,d2
-	bra.w	_LAB_25b06
-_LAB_25ace:
-	moveq	#5,d2
-	bra.w	_LAB_25b06
-_JTAB_25ad2:
-	dc.w	_LAB_25abe-_LAB_25b04
-	dc.w	_LAB_25abe-_LAB_25b04
-	dc.w	_LAB_25abe-_LAB_25b04
-	dc.w	_LAB_25ac2-_LAB_25b04
-	dc.w	_LAB_25ac2-_LAB_25b04
-	dc.w	_LAB_25ac2-_LAB_25b04
-	dc.w	_LAB_25ac2-_LAB_25b04
-	dc.w	_LAB_25ac6-_LAB_25b04
-	dc.w	_LAB_25ac6-_LAB_25b04
-	dc.w	_LAB_25ac6-_LAB_25b04
-	dc.w	_LAB_25aca-_LAB_25b04
-	dc.w	_LAB_25aca-_LAB_25b04
-	dc.w	_LAB_25aca-_LAB_25b04
-	dc.w	_LAB_25aca-_LAB_25b04
-	dc.w	_LAB_25ace-_LAB_25b04
-	dc.w	_LAB_25ace-_LAB_25b04
-	dc.w	_LAB_25ace-_LAB_25b04
-_LAB_25af4:
-	subq.w	#4,d0
-	cmpi.w	#$11,d0
-	bcc.w	_LAB_25b06
-	add.w	d0,d0
-	move.w	_JTAB_25ad2(pc,d0.w),d0
-_LAB_25b02:
-	jmp	_LAB_25b04(pc,d0.w)
-_LAB_25b04	equ	_LAB_25b02+2
-_LAB_25b06:
-	add.b	d2,_SaveRollValue(a4)
-_LAB_25b0a:
-	bra.w	_LAB_25a96
+; _EffectConSaveBonus [$25a8c-$25b0c] is implemented in C (src/)
 
 ; _EffectResistCharmSleep90 [$25b0c-$25b3c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EffectConSaveBonusMagic   [$25b3c]
-; called from: _InstallEffectHandlers
-; stack parameters: 4(sp) ptr, 8(sp) word (unused), 10(sp) word (unused), 12(sp) byte
-;----------------------------------------------------------------------
-_EffectConSaveBonusMagic:
-	movem.l	d2,-(sp)
-	tst.b	17(sp)
-	beq.w	_LAB_25b4c
-_LAB_25b46:
-	movem.l	(sp)+,d2
-	rts
-_LAB_25b4c:
-	cmpi.b	#4,_SavingThrowType(a4)
-	beq.w	_LAB_25b5c
-	cmpi.b	#2,_SavingThrowType(a4)
-	bne.w	_LAB_25bb4
-_LAB_25b5c:
-	movea.l	8(sp),a0
-	moveq	#0,d0
-	move.b	121(a0),d0
-	bra.w	_LAB_25b9e
-_LAB_25b68:
-	moveq	#1,d2
-	bra.w	_LAB_25bb0
-_LAB_25b6c:
-	moveq	#2,d2
-	bra.w	_LAB_25bb0
-_LAB_25b70:
-	moveq	#3,d2
-	bra.w	_LAB_25bb0
-_LAB_25b74:
-	moveq	#4,d2
-	bra.w	_LAB_25bb0
-_LAB_25b78:
-	moveq	#5,d2
-	bra.w	_LAB_25bb0
-_JTAB_25b7c:
-	dc.w	_LAB_25b68-_LAB_25bae
-	dc.w	_LAB_25b68-_LAB_25bae
-	dc.w	_LAB_25b68-_LAB_25bae
-	dc.w	_LAB_25b6c-_LAB_25bae
-	dc.w	_LAB_25b6c-_LAB_25bae
-	dc.w	_LAB_25b6c-_LAB_25bae
-	dc.w	_LAB_25b6c-_LAB_25bae
-	dc.w	_LAB_25b70-_LAB_25bae
-	dc.w	_LAB_25b70-_LAB_25bae
-	dc.w	_LAB_25b70-_LAB_25bae
-	dc.w	_LAB_25b74-_LAB_25bae
-	dc.w	_LAB_25b74-_LAB_25bae
-	dc.w	_LAB_25b74-_LAB_25bae
-	dc.w	_LAB_25b74-_LAB_25bae
-	dc.w	_LAB_25b78-_LAB_25bae
-	dc.w	_LAB_25b78-_LAB_25bae
-	dc.w	_LAB_25b78-_LAB_25bae
-_LAB_25b9e:
-	subq.w	#4,d0
-	cmpi.w	#$11,d0
-	bcc.w	_LAB_25bb0
-	add.w	d0,d0
-	move.w	_JTAB_25b7c(pc,d0.w),d0
-_LAB_25bac:
-	jmp	_LAB_25bae(pc,d0.w)
-_LAB_25bae	equ	_LAB_25bac+2
-_LAB_25bb0:
-	add.b	d2,_SaveRollValue(a4)
-_LAB_25bb4:
-	bra.w	_LAB_25b46
+; _EffectConSaveBonusMagic [$25b3c-$25bb6] is implemented in C (src/)
 
 ; _EffectImmuneCold [$25bb6-$25bd2] is implemented in C (src/)
 
 ; _EffectRandomSecondAttacks [$25bd2-$25c02] is implemented in C (src/)
 
 ; _EffectTerrifyAura [$25c02-$25c8a] is implemented in C (src/)
-_LAB_25c8a:
+_MsgIsTerrified:
 	dc.b	'is terrified',0
 	dc.b	$00
 

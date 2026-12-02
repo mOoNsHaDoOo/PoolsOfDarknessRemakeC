@@ -4,13 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_ListMenu
-	xdef	_LAB_39df4
-	xref	_ListBoxInit
-	xref	_ClearStatusLine
-	xref	_AddMenuBarGadgets
-	xref	_InvalidateMenuBar
-	xref	_PrepareMenuBar
+	xdef	_MsgEditName
 	xref	_WaitMenuEvent
 	xref	_WaitMenuChoice
 	xref	_SetMenuMode
@@ -24,24 +18,9 @@
 	xref	_OverlandMenuChoice
 	xref	_ChooseMenu
 	xref	_ListMenuGetEntry
-	xref	_FUN_39b4e
+	xref	_ListMenuRefresh
+	xref	_ListMenu
 	xref	_SelectModifyField
-	xref	_ALV_7031e
-	xref	_ALV_70324
-	xref	_ALV_70330
-	xref	_ALV_70a80
-	xref	_ALV_70a86
-	xref	_ALV_70b46
-	xref	_ALV_70b52
-	xref	_ALV_70b64
-	xref	_ALV_70b6a
-	xref	_MenuTimedOut
-	xref	_DAT_72366
-	xref	_ListMenuCurrentEntry
-	xref	_DAT_74e34
-	xref	_SpecialChoiceFlag
-	xref	_MenuEntries
-	xref	_MenuTimeoutKey
 
 	section	text,code
 
@@ -71,216 +50,12 @@
 
 ; _ListMenuGetEntry [$39ae4-$39b4e] is implemented in C (src/)
 
-; _FUN_39b4e [$39b4e-$39b60] is implemented in C (src/)
+; _ListMenuRefresh [$39b4e-$39b60] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ListMenu   [$39b60]
-; called from: $70524, _AddCharacterMenu, _ChooseCoinType, _DeleteCharacterMenu, _DropItemToVault, _DualClassMenu, _EclListMenu, _ShopBuyMenu ...
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) byte, 14(sp) byte, 16(sp) byte, 18(sp) byte, 20(sp) ptr, 24(sp) word (unused), 26(sp) word (unused), 28(sp) ptr, 32(sp) ptr, 36(sp) ptr
-;----------------------------------------------------------------------
-_ListMenu:
-	link.w	a5,#$ff90
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	36(a5),a3
-	tst.l	24(a5)
-	bne.w	_LAB_39b82
-	suba.l	a3,a3
-	clr.l	40(a5)
-	moveq	#$1b,d0
-_LAB_39b7a:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_39b82:
-	pea	-111(a5)
-	move.l	8(a5),-(sp)
-	pea	-110(a5)
-	move.l	12(a5),-(sp)
-	jsr	_PrepareMenuBar
-	move.w	d0,d5
-	move.w	_DAT_72366(a4),-(sp)
-	move.w	(a3),-(sp)
-	jsr	_ALV_70a80(a4)                     ; far call -> _MinWord
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
-	move.w	d0,-20(a5)
-	move.l	24(a5),_DAT_74e34(a4)
-	movea.l	24(a5),a2
-	moveq	#0,d3
-	lea	20(sp),sp
-_LAB_39bc0:
-	move.l	a2,d0
-	beq.w	_LAB_39bd8
-	cmp.w	(a3),d3
-	bne.w	_LAB_39bd0
-	tst.b	41(a2)
-	beq.w	_LAB_39bd0
-	addq.w	#1,(a3)
-_LAB_39bd0:
-	movea.l	42(a2),a2
-	addq.w	#1,d3
-	bra.w	_LAB_39bc0
-_LAB_39bd8:
-	move.b	19(a5),d0
-	ext.w	d0
-	asl.w	#2,d0
-	move.w	d0,-30(a5)
-	move.b	17(a5),d0
-	ext.w	d0
-	asl.w	#2,d0
-	move.w	d0,-28(a5)
-	move.b	23(a5),d0
-	ext.w	d0
-	move.b	19(a5),d1
-	ext.w	d1
-	sub.w	d1,d0
-	move.w	d0,-26(a5)
-	move.b	21(a5),d0
-	ext.w	d0
-	move.b	17(a5),d1
-	ext.w	d1
-	sub.w	d1,d0
-	move.w	d0,-24(a5)
-	move.b	23(a5),d0
-	ext.w	d0
-	move.b	19(a5),d1
-	ext.w	d1
-	sub.w	d1,d0
-	cmp.w	d3,d0
-	bge.w	_LAB_39c2e
-	move.w	#2,-22(a5)
-	bra.w	_LAB_39c32
-_LAB_39c2e:
-	clr.w	-22(a5)
-_LAB_39c32:
-	move.w	(a3),-18(a5)
-	move.w	d5,d0
-	addq.w	#1,d0
-	move.w	d0,-16(a5)
-	lea	_ListMenuGetEntry,a0
-	move.l	a0,-14(a5)
-	lea	_FUN_39b4e,a0
-	move.l	a0,-10(a5)
-	clr.l	-6(a5)
-	tst.w	-22(a5)
-	beq.w	_LAB_39c66
-	cmpi.b	#$26,21(a5)
-	bne.w	_LAB_39c64
-	subq.w	#1,-24(a5)
-_LAB_39c64:
-	bra.w	_LAB_39c72
-_LAB_39c66:
-	cmpi.b	#$26,21(a5)
-	beq.w	_LAB_39c72
-	addq.w	#1,-24(a5)
-_LAB_39c72:
-	jsr	_InvalidateMenuBar
-	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
-	move.w	#1,-(sp)
-	jsr	_ALV_7031e(a4)                     ; far call -> _DrawOnFrontScreen
-	move.w	#1,-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
-	jsr	_ClearStatusLine
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.l	8(a5),-(sp)
-	pea	-110(a5)
-	move.w	d5,-(sp)
-	jsr	_AddMenuBarGadgets
-	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
-	clr.w	-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	movea.l	32(a5),a0
-	move.b	(a0),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	pea	-30(a5)
-	jsr	_ListBoxInit
-	movea.l	32(a5),a0
-	clr.b	(a0)
-	move.w	#$40,-(sp)
-	move.w	#$21,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	clr.w	-(sp)
-	jsr	_WaitMenuEvent
-	move.w	d0,d6
-	tst.b	_MenuTimedOut(a4)
-	lea	36(sp),sp
-	beq.w	_LAB_39cf8
-	moveq	#0,d0
-	move.b	_MenuTimeoutKey(a4),d0
-	bra.w	_LAB_39b7a
-_LAB_39cf8:
-	jsr	_ALV_70b64(a4)                     ; far call -> _EndGadgets
-	tst.w	d6
-	bne.w	_LAB_39d0a
-	moveq	#$1b,d4
-	move.b	#1,_SpecialChoiceFlag(a4)
-	bra.w	_LAB_39d28
-_LAB_39d0a:
-	cmp.w	d5,d6
-	ble.w	_LAB_39d16
-	movea.l	-110(a5),a0
-	move.b	(a0),d4
-	bra.w	_LAB_39d28
-_LAB_39d16:
-	move.w	d6,d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	-110(a5),a0
-	movea.l	0(a0,d0.l),a0
-	move.b	(a0),d4
-_LAB_39d28:
-	moveq	#0,d2
-_LAB_39d2a:
-	cmpi.b	#$14,d2
-	bcc.w	_LAB_39d46
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_MenuEntries(a4),a0
-	move.b	1(a0,d0.l),d0
-	cmp.b	d4,d0
-	beq.w	_LAB_39d46
-	addq.b	#1,d2
-	bra.w	_LAB_39d2a
-_LAB_39d46:
-	cmpi.b	#$14,d2
-	bcc.w	_LAB_39d5c
-	moveq	#0,d0
-	move.b	d2,d0
-	add.l	d0,d0
-	lea	_MenuEntries(a4),a0
-	move.b	0(a0,d0.l),d7
-	bra.w	_LAB_39d6a
-_LAB_39d5c:
-	cmpi.b	#$1b,d4
-	beq.w	_LAB_39d68
-	move.b	#$ff,d7
-	bra.w	_LAB_39d6a
-_LAB_39d68:
-	moveq	#$1b,d7
-_LAB_39d6a:
-	move.w	-18(a5),(a3)
-	pea	-1(a5)
-	move.w	(a3),-(sp)
-	jsr	_ListMenuGetEntry
-	movea.l	40(a5),a0
-	move.l	_ListMenuCurrentEntry(a4),(a0)
-	move.w	-20(a5),_DAT_72366(a4)
-	moveq	#0,d0
-	move.b	d7,d0
-	addq.w	#6,sp
-	bra.w	_LAB_39b7a
+; _ListMenu [$39b60-$39d90] is implemented in C (src/)
 
 ; _SelectModifyField [$39d90-$39df4] is implemented in C (src/)
-_LAB_39df4:
+_MsgEditName:
 	dc.b	'Edit Name: Press return when done.',0
 	dc.b	$00
 

@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_InitSpellHandlers
-	xdef	_LAB_452e8
+	xdef	_MsgExit
 	xref	_SpellDetection
 	xref	_SpellProtection
 	xref	_SpellHold
@@ -168,7 +168,7 @@
 	xref	_EffectAddSuppressed
 	xref	_ChooseSpellTargetsHook
 	xref	_SpellFromItem
-	xref	_DAT_77a5a
+	xref	_ItemScreenDirty
 
 	section	text,code
 
@@ -184,7 +184,7 @@ _InitSpellHandlers:
 	move.l	a0,_ChooseSpellTargetsHook(a4)
 	clr.b	_EffectAddSuppressed(a4)
 	clr.b	_SpellFromItem(a4)
-	move.b	#1,_DAT_77a5a(a4)
+	move.b	#1,_ItemScreenDirty(a4)
 	lea	_SpellBlink,a0
 	move.l	a0,_DAT_75998(a4)
 	lea	_SpellDispelMagic,a0
@@ -355,7 +355,7 @@ _InitSpellHandlers:
 ; _CanUseSpellClass [$44fde-$450f2] is implemented in C (src/)
 
 ; _SpellListMenu [$450f2-$452e8] is implemented in C (src/)
-_LAB_452e8:
+_MsgExit:
 	dc.b	'Exit',0
 	dc.b	$00
 

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_406de
+	xdef	_MsgIsColdResistant
 	xref	_SpellResistCold
 
 	section	text,code
 
 ; _SpellResistCold [$406c0-$406de] is implemented in C (src/)
-_LAB_406de:
+_MsgIsColdResistant:
 	dc.b	'is cold-resistant',0
 
 	end

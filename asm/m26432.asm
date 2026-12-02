@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_26464
+	xdef	_FmtGainsStrength
 	xref	_EffectGiantStrength
 
 	section	text,code
 
 ; _EffectGiantStrength [$26432-$26464] is implemented in C (src/)
-_LAB_26464:
+_FmtGainsStrength:
 	dc.b	'%s%s',0
 	dc.b	$00
 

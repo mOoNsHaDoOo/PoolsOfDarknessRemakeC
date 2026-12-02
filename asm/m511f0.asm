@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_5169e
-	xdef	_LAB_516ba
+	xdef	_FmtInvalidOffset
+	xdef	_FmtBadLength
 	xref	_GrowLastGroup
 	xref	_DropLastGroup
 	xref	_FreeResource
@@ -41,9 +41,9 @@
 ; _ResizeResourceGroup [$514fc-$515ea] is implemented in C (src/)
 
 ; _ResourceShift [$515ea-$5169e] is implemented in C (src/)
-_LAB_5169e:
+_FmtInvalidOffset:
 	dc.b	'FCInsDel: Invalid offset %l',0
-_LAB_516ba:
+_FmtBadLength:
 	dc.b	'FCInsDel: bad length %l',0
 
 	end

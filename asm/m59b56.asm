@@ -5,15 +5,13 @@
 	include	"pod.i"
 
 	xdef	_CloseInput
-	xdef	_SetPointerImage
-	xdef	_KeyPressed
-	xdef	_FUN_5a10c
-	xdef	_OpenConsole
-	xref	_MoveMem
-	xref	_InputPollNop
+	xdef	_StrConsoleDevice
+	xdef	_StrCursorOff
+	xdef	_StrConsoleDevice2
+	xdef	_StrCursorOff2
 	xref	_StartInput
 	xref	_HidePointer
-	xref	_FUN_59c0a
+	xref	_HidePointerAlias
 	xref	_ShowPointer
 	xref	_ClearMouseClicks
 	xref	_GetMouseClick
@@ -21,41 +19,22 @@
 	xref	_GetMousePos
 	xref	_MouseButtonHeld
 	xref	_MouseClickPending
+	xref	_SetPointerImage
 	xref	_ConsoleQueueRead
+	xref	_KeyPressed
 	xref	_GetKey
-	xref	_ConsoleWrite
-	xref	_CreatePort
+	xref	_IsShiftHeld
+	xref	_OpenConsole
 	xref	_DeletePort
-	xref	_CreateStdIO
 	xref	_DeleteStdIO
-	xref	_AllocMem
 	xref	_CloseDevice
 	xref	_DoIO
 	xref	_FreeMem
-	xref	_GetMsg
-	xref	_OpenDevice
-	xref	_SetPointer
 	xref	_InputOpen
-	xref	_DAT_73f64
-	xref	_DAT_73fa4
-	xref	_DAT_75734
-	xref	_DAT_7573e
-	xref	_KeyAvailable
-	xref	_LastKeyChar
-	xref	_DAT_75744
-	xref	_DAT_75745
-	xref	_DAT_75746
-	xref	_DAT_7574a
-	xref	_DAT_7574e
+	xref	_InputInterrupt
 	xref	_InputRequest
-	xref	_PointerYOffset
-	xref	_PointerXOffset
 	xref	_BlankPointerData
 	xref	_PointerImage
-	xref	_ShiftHeld
-	xref	_ScreenWindow0
-	xref	_ScreenWindow1
-	xref	_PointerShowCount
 
 	section	text,code
 
@@ -69,7 +48,7 @@
 _CloseInput:
 	movea.l	_InputRequest(a4),a0
 	move.w	#$a,28(a0)
-	lea	_DAT_7574e(a4),a0
+	lea	_InputInterrupt(a4),a0
 	movea.l	_InputRequest(a4),a1
 	move.l	a0,40(a1)
 	move.l	_InputRequest(a4),-(sp)
@@ -93,7 +72,7 @@ _CloseInput:
 
 ; _HidePointer [$59bca-$59c0a] is implemented in C (src/)
 
-; _FUN_59c0a [$59c0a-$59c0e] is implemented in C (src/)
+; _HidePointerAlias [$59c0a-$59c0e] is implemented in C (src/)
 
 ; _ShowPointer [$59c0e-$59c64] is implemented in C (src/)
 
@@ -109,290 +88,24 @@ _CloseInput:
 
 ; _MouseClickPending [$59da0-$59db6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SetPointerImage   [$59db6]
-; called from: $70b9c, _OpenInput, _SetPointerFromImage, _UpdateGadgetPointer, _WaitGadgetEvent
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_SetPointerImage:
-	link.w	a5,#$ffc0
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a3
-	move.l	a3,d0
-	beq.w	_LAB_59e10
-	move.b	(a3),d0
-	ext.w	d0
-	move.w	d0,d4
-	neg.w	d4
-	move.b	1(a3),d0
-	ext.w	d0
-	move.w	d0,d5
-	neg.w	d5
-	lea	-64(a5),a0
-	movea.l	a0,a2
-	move.l	a3,d6
-	addq.l	#4,d6
-	move.l	a3,d3
-	addi.l	#$104,d3
-	move.l	a3,d7
-	addi.l	#$144,d7
-	moveq	#0,d2
-_LAB_59df4:
-	movea.l	d3,a0
-	addq.l	#2,d3
-	move.w	(a0),(a2)+
-	movea.l	d7,a0
-	addq.l	#2,d7
-	move.w	(a0),(a2)+
-	addq.w	#1,d2
-	cmpi.w	#$10,d2
-	blt.w	_LAB_59df4
-	lea	-64(a5),a0
-	movea.l	a0,a2
-	bra.w	_LAB_59e1a
-_LAB_59e10:
-	lea	_DAT_73f64(a4),a0
-	movea.l	a0,a2
-	moveq	#0,d5
-	move.w	d5,d4
-_LAB_59e1a:
-	cmp.w	_PointerYOffset(a4),d4
-	bne.w	_LAB_59e4e
-	cmp.w	_PointerXOffset(a4),d5
-	bne.w	_LAB_59e4e
-	move.l	a2,d6
-	move.l	_PointerImage(a4),d3
-	addq.l	#4,d3
-	moveq	#$10,d2
-_LAB_59e30:
-	subq.w	#1,d2
-	blt.w	_LAB_59e42
-	movea.l	d6,a0
-	addq.l	#2,d6
-	movea.l	d3,a1
-	addq.l	#2,d3
-	movea.w	(a0),a0
-	cmpa.w	(a1),a0
-	beq.w	_LAB_59e30
-_LAB_59e42:
-	tst.w	d2
-	bne.w	_LAB_59e4e
-_LAB_59e46:
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
-_LAB_59e4e:
-	move.w	d4,_PointerYOffset(a4)
-	move.w	d5,_PointerXOffset(a4)
-	move.w	#$40,-(sp)
-	movea.l	_PointerImage(a4),a0
-	addq.l	#4,a0
-	move.l	a0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_MoveMem
-	tst.w	_PointerShowCount(a4)
-	lea	10(sp),sp
-	ble.w	_LAB_59ebc
-	movea.w	_PointerYOffset(a4),a0
-	move.l	a0,-(sp)
-	movea.w	_PointerXOffset(a4),a0
-	move.l	a0,-(sp)
-	pea	($10).w
-	pea	($10).w
-	move.l	_PointerImage(a4),-(sp)
-	move.l	_ScreenWindow0(a4),-(sp)
-	jsr	_SetPointer
-	movea.w	_PointerYOffset(a4),a0
-	move.l	a0,-(sp)
-	movea.w	_PointerXOffset(a4),a0
-	move.l	a0,-(sp)
-	pea	($10).w
-	pea	($10).w
-	move.l	_PointerImage(a4),-(sp)
-	move.l	_ScreenWindow1(a4),-(sp)
-	jsr	_SetPointer
-	lea	48(sp),sp
-_LAB_59ebc:
-	bra.w	_LAB_59e46
+; _SetPointerImage [$59db6-$59ebe] is implemented in C (src/)
 
 ; _ConsoleQueueRead [$59ebe-$59efc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _KeyPressed   [$59efc]
-; called from: $54fba, $70ba2, _CombatMainLoop, _FlushKeyboard, _GetKey, _InputKeyPressed, _InputString, _ListBoxKeys ...
-; stack parameters: none
-;----------------------------------------------------------------------
-_KeyPressed:
-	jsr	_InputPollNop
-	tst.b	_KeyAvailable(a4)
-	beq.w	_LAB_59f0a
-	moveq	#1,d0
-_LAB_59f08:
-	rts
-_LAB_59f0a:
-	movea.l	_DAT_7574a(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_GetMsg
-	tst.l	d0
-	addq.w	#4,sp
-	beq.w	_LAB_59f36
-	move.b	_DAT_75744(a4),_LastKeyChar(a4)
-	move.b	#1,_KeyAvailable(a4)
-	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_ConsoleQueueRead
-	moveq	#1,d0
-	addq.w	#4,sp
-	bra.w	_LAB_59f08
-_LAB_59f36:
-	movea.l	_DAT_75746(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_GetMsg
-	tst.l	d0
-	addq.w	#4,sp
-	beq.w	_LAB_59f64
-	move.b	_DAT_75745(a4),_LastKeyChar(a4)
-	move.b	#1,_KeyAvailable(a4)
-	move.l	_DAT_75746(a4),-(sp)
-	jsr	_ConsoleQueueRead
-	moveq	#1,d0
-	addq.w	#4,sp
-	bra.w	_LAB_59f08
-_LAB_59f64:
-	moveq	#0,d0
-	bra.w	_LAB_59f08
+; _KeyPressed [$59efc-$59f68] is implemented in C (src/)
 
 ; _GetKey [$59f68-$5a10c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5a10c (unreferenced)   [$5a10c]
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5a10c:
-	move.b	_ShiftHeld(a4),d0
-	ext.w	d0
-	rts
+; _IsShiftHeld [$5a10c-$5a114] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _OpenConsole   [$5a114]
-; called from: $70bae, _InitSystem
-; stack parameters: none
-;----------------------------------------------------------------------
-_OpenConsole:
-	link.w	a5,#$ffe0
-	movem.l	d2/a2-a3,-(sp)
-	clr.l	-(sp)
-	clr.l	-(sp)
-	jsr	_CreatePort
-	movea.l	d0,a2
-	move.l	a2,-(sp)
-	jsr	_CreateStdIO
-	move.l	d0,_DAT_7574a(a4)
-	movea.l	_DAT_7574a(a4),a0
-	move.l	_ScreenWindow1(a4),40(a0)
-	movea.l	_DAT_7574a(a4),a0
-	move.l	#$88,36(a0)
-	clr.l	-(sp)
-	move.l	_DAT_7574a(a4),-(sp)
-	clr.l	-(sp)
-	pea	_LAB_5a2b6(pc)
-	jsr	_OpenDevice
-	move.w	#4,-(sp)
-	pea	_LAB_5a2c5(pc)
-	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_ConsoleWrite
-	movea.l	_DAT_7574a(a4),a0
-	move.w	#9,28(a0)
-	lea	-32(a5),a0
-	movea.l	_DAT_7574a(a4),a1
-	move.l	a0,40(a1)
-	movea.l	_DAT_7574a(a4),a0
-	move.l	#$20,36(a0)
-	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_DoIO
-	pea	($10003).l
-	pea	($100).w
-	jsr	_AllocMem
-	move.l	d0,_DAT_7573e(a4)
-	move.w	#$100,-(sp)
-	move.l	_DAT_7573e(a4),-(sp)
-	move.l	-28(a5),-(sp)
-	jsr	_MoveMem
-	lea	60(sp),sp
-	moveq	#0,d2
-_LAB_5a1c4:
-	lea	_DAT_73fa4(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	d0,a3
-	adda.l	_DAT_7573e(a4),a3
-	addq.l	#3,a3
-	lea	_DAT_75734(a4),a0
-	move.b	(a3),0(a0,d2.w)
-	move.w	d2,d0
-	addi.w	#$b0,d0
-	move.b	d0,(a3)
-	move.b	d0,-1(a3)
-	addq.w	#1,d2
-	cmpi.w	#9,d2
-	ble.w	_LAB_5a1c4
-	move.l	_DAT_7573e(a4),-28(a5)
-	movea.l	_DAT_7574a(a4),a0
-	move.w	#$a,28(a0)
-	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_DoIO
-	move.l	_DAT_7574a(a4),-(sp)
-	jsr	_ConsoleQueueRead
-	clr.l	-(sp)
-	clr.l	-(sp)
-	jsr	_CreatePort
-	movea.l	d0,a2
-	move.l	a2,-(sp)
-	jsr	_CreateStdIO
-	move.l	d0,_DAT_75746(a4)
-	movea.l	_DAT_75746(a4),a0
-	move.l	_ScreenWindow0(a4),40(a0)
-	movea.l	_DAT_75746(a4),a0
-	move.l	#$88,36(a0)
-	clr.l	-(sp)
-	move.l	_DAT_75746(a4),-(sp)
-	clr.l	-(sp)
-	pea	_LAB_5a2ca(pc)
-	jsr	_OpenDevice
-	move.w	#4,-(sp)
-	pea	_LAB_5a2d9(pc)
-	move.l	_DAT_75746(a4),-(sp)
-	jsr	_ConsoleWrite
-	movea.l	_DAT_75746(a4),a0
-	move.w	#$a,28(a0)
-	lea	-32(a5),a0
-	movea.l	_DAT_75746(a4),a1
-	move.l	a0,40(a1)
-	movea.l	_DAT_75746(a4),a0
-	move.l	#$20,36(a0)
-	move.l	_DAT_75746(a4),-(sp)
-	jsr	_DoIO
-	move.l	_DAT_75746(a4),-(sp)
-	jsr	_ConsoleQueueRead
-	lea	54(sp),sp
-_LAB_5a2a0:
-	jsr	_KeyPressed(pc)
-	tst.b	d0
-	beq.w	_LAB_5a2ae
-	jsr	_GetKey
-	bra.w	_LAB_5a2a0
-_LAB_5a2ae:
-	movem.l	(sp)+,d2/a2-a3
-	unlk	a5
-	rts
-_LAB_5a2b6:
+; _OpenConsole [$5a114-$5a2b6] is implemented in C (src/)
+_StrConsoleDevice:
 	dc.b	'console.device',0
-_LAB_5a2c5:
+_StrCursorOff:
 	dc.b	$9b,$30,$20,$70,$00
-_LAB_5a2ca:
+_StrConsoleDevice2:
 	dc.b	'console.device',0
-_LAB_5a2d9:
+_StrCursorOff2:
 	dc.b	$9b
 
 	end

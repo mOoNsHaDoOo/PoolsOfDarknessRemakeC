@@ -5,40 +5,15 @@
 	include	"pod.i"
 
 	xdef	_ALV_70168
-	xdef	_ALV_70180
-	xdef	_ALV_70186
-	xdef	_ALV_70192
 	xdef	_ALV_70198
-	xdef	_ALV_701a4
-	xdef	_ALV_701b6
 	xdef	_ALV_701bc
-	xdef	_ALV_701c2
-	xdef	_ALV_701c8
-	xdef	_ALV_701ce
-	xdef	_ALV_701d4
-	xdef	_ALV_701e0
 	xdef	_ALV_701e6
-	xdef	_ALV_701ec
-	xdef	_ALV_701f2
-	xdef	_ALV_701f8
-	xdef	_ALV_7020a
-	xdef	_ALV_70210
 	xdef	_ALV_7021c
-	xdef	_ALV_70222
-	xdef	_ALV_70228
 	xdef	_ALV_7022e
-	xdef	_ALV_7023a
-	xdef	_ALV_70240
 	xdef	_ALV_70246
-	xdef	_ALV_7024c
-	xdef	_ALV_7025e
-	xdef	_ALV_70276
 	xdef	_ALV_70282
 	xdef	_ALV_70288
-	xdef	_ALV_7028e
 	xdef	_ALV_7029a
-	xdef	_ALV_702b8
-	xdef	_ALV_702be
 	xref	_HealPlayer
 	xref	_ReviveCombatant
 	xref	_AgeClouds

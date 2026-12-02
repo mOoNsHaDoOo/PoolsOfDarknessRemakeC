@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_41aa8
-	xdef	_LAB_41ba6
+	xdef	_NoMsgFireball
+	xdef	_MsgIsHasted
 	xref	_SpellFireball
 	xref	_CounterEffectOnSide
 	xref	_SpellHaste
@@ -13,13 +13,13 @@
 	section	text,code
 
 ; _SpellFireball [$419a4-$41aa8] is implemented in C (src/)
-_LAB_41aa8:
+_NoMsgFireball:
 	dc.b	$00,$00
 
 ; _CounterEffectOnSide [$41aaa-$41b8a] is implemented in C (src/)
 
 ; _SpellHaste [$41b8a-$41ba6] is implemented in C (src/)
-_LAB_41ba6:
+_MsgIsHasted:
 	dc.b	'is Hasted',0
 
 	end

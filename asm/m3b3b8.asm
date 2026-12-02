@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3b616
+	xdef	_MsgOverloadedToPool
 	xref	_DrawModifyField
 	xref	_ForgetMageSpells
 	xref	_WouldBeOverloaded
@@ -28,7 +28,7 @@
 ; _AddEncumbrance [$3b57e-$3b598] is implemented in C (src/)
 
 ; _AddPlatinum [$3b598-$3b616] is implemented in C (src/)
-_LAB_3b616:
+_MsgOverloadedToPool:
 	dc.b	'Overloaded. Money will be put in Pool.',0
 	dc.b	$00
 

@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_14684
-	xdef	_LAB_1468a
+	xdef	_FmtMoveLeft
+	xdef	_MsgMoveAttack
 	xref	_CombatMove
 
 	section	text,code
 
 ; _CombatMove [$142c4-$14684] is implemented in C (src/)
-_LAB_14684:
+_FmtMoveLeft:
 	dc.b	'%s%2d',0
-_LAB_1468a:
+_MsgMoveAttack:
 	dc.b	'Move/Attack, Move Left = ',0
 
 	end

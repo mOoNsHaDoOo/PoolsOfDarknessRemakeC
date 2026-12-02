@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_426e6
+	xdef	_MsgIsHighlighted
 	xref	_SpellFaerieFire
 
 	section	text,code
 
 ; _SpellFaerieFire [$426d8-$426e6] is implemented in C (src/)
-_LAB_426e6:
+_MsgIsHighlighted:
 	dc.b	'is highlighted',0
 	dc.b	$00
 

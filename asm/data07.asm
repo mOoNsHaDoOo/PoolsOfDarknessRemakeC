@@ -4,41 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_709de
-	xdef	_ALV_709e4
-	xdef	_ALV_709ea
-	xdef	_ALV_709f6
-	xdef	_ALV_709fc
-	xdef	_ALV_70a14
-	xdef	_ALV_70a1a
 	xdef	_ALV_70a20
 	xdef	_ALV_70a26
-	xdef	_ALV_70a2c
-	xdef	_ALV_70a32
-	xdef	_ALV_70a38
-	xdef	_ALV_70a44
-	xdef	_ALV_70a50
-	xdef	_ALV_70a74
-	xdef	_ALV_70a7a
-	xdef	_ALV_70a80
-	xdef	_ALV_70a86
-	xdef	_ALV_70a8c
-	xdef	_ALV_70a92
-	xdef	_ALV_70a98
 	xdef	_ALV_70aa4
-	xdef	_ALV_70aaa
-	xdef	_ALV_70ab6
-	xdef	_ALV_70abc
-	xdef	_ALV_70ac2
-	xdef	_ALV_70ac8
-	xdef	_ALV_70ad4
-	xdef	_ALV_70ada
-	xdef	_ALV_70b04
-	xdef	_ALV_70b10
-	xdef	_ALV_70b16
-	xdef	_ALV_70b22
-	xdef	_ALV_70b28
-	xdef	_ALV_70b3a
 	xref	_PixelByteShift
 	xref	_PlaneCount
 	xref	_SelectPlane

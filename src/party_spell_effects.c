@@ -18,19 +18,19 @@ extern __far char TextBlankLine[];       /* $1120A " " */
  * is taken from TextListPool, linked after it and becomes the last.
  * 'header' marks a heading line.
  */
-void AddTextListLine(WORD header, LONG text, UBYTE *last)
+void AddTextListLine(int16_t header, int32_t text, uint8_t *last)
 {
     TextLine **tail = (TextLine **)last;
 
-    PoolAlloc((UBYTE *)&(*tail)->next, sizeof(TextLine), TextListPool);
+    PoolAlloc((uint8_t *)&(*tail)->next, sizeof(TextLine), TextListPool);
     *tail = (*tail)->next;
     (*tail)->next = NULL;
     strcpy((*tail)->text, (char *)text);
-    (*tail)->header = (UBYTE)header;
+    (*tail)->header = (uint8_t)header;
 }
 
 /* the effects that are shown in the list (the others are internal) */
-static BYTE is_listed_effect(UBYTE type)
+static int8_t is_listed_effect(uint8_t type)
 {
     switch (type) {
     case EF_BLESSED: case EF_CURSED: case EF_DISPELLING_EVIL: case EF_DETECTING_MAGIC:
@@ -67,11 +67,11 @@ void ShowPartySpellEffects(void)
     struct Player *pl;
     struct Effect *ef;
     char name[41];
-    UBYTE count;
-    BYTE redraw_flag;
-    WORD cursor;
+    uint8_t count;
+    int8_t redraw_flag;
+    int16_t cursor;
 
-    PoolAlloc((UBYTE *)&first, sizeof(TextLine), TextListPool);
+    PoolAlloc((uint8_t *)&first, sizeof(TextLine), TextListPool);
     last = first;
     last->header = 1;
     last->next = NULL;
@@ -80,25 +80,25 @@ void ShowPartySpellEffects(void)
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         count = 0;
         if (pl != PartyList)
-            AddTextListLine(1, (LONG)pl->name, (UBYTE *)&last);
+            AddTextListLine(1, (int32_t)pl->name, (uint8_t *)&last);
         for (ef = pl->effects; ef != NULL; ef = ef->next) {
             if (!is_listed_effect(ef->type))
                 continue;
             strcpy(name, EffectNames[ef->type]);
             count++;
-            AddTextListLine(0, FormatText((LONG)FmtIndentedString, (LONG)name), (UBYTE *)&last);
+            AddTextListLine(0, FormatText((int32_t)FmtIndentedString, (int32_t)name), (uint8_t *)&last);
         }
         if (count == 0)
-            AddTextListLine(0, (LONG)MsgNoSpellEffects, (UBYTE *)&last);
-        AddTextListLine(0, (LONG)TextBlankLine, (UBYTE *)&last);
+            AddTextListLine(0, (int32_t)MsgNoSpellEffects, (uint8_t *)&last);
+        AddTextListLine(0, (int32_t)TextBlankLine, (uint8_t *)&last);
     }
 
     redraw_flag = 1;
     cursor = 0;
     DrawPlainFrame();
     MenuInitEntries(1);
-    ListMenu((LONG)EmptyTextPtr, (LONG)ExitTextPtr, 1, 4, 0x26, 0x16, (Player *)first, 1, -1,
-             (UBYTE *)&redraw_flag, (UBYTE *)&cursor, (UBYTE *)&last);
-    MenuFree((UBYTE *)&first);
+    ListMenu((int32_t)EmptyTextPtr, (int32_t)ExitTextPtr, 1, 4, 0x26, 0x16, (Player *)first, 1, -1,
+             (uint8_t *)&redraw_flag, (uint8_t *)&cursor, (uint8_t *)&last);
+    MenuFree((uint8_t *)&first);
     RedrawScreen();
 }

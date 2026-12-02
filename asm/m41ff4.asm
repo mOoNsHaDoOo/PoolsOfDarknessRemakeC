@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgFrostStronger
 	xref	_SpellCureSeriousWounds
 	xref	_PotionOfFrost
 
@@ -12,7 +13,7 @@
 ; _SpellCureSeriousWounds [$41ff4-$4202a] is implemented in C (src/)
 
 ; _PotionOfFrost [$4202a-$420a2] is implemented in C (src/)
-_LAB_420a2:
+_MsgFrostStronger:
 	dc.b	'is stronger',0
 
 	end

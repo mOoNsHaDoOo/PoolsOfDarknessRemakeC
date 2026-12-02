@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_12f48
+	xdef	_MsgHasMemorized
 	xref	_MemorizeNextSpell
 
 	section	text,code
 
 ; _MemorizeNextSpell [$12e80-$12f48] is implemented in C (src/)
-_LAB_12f48:
+_MsgHasMemorized:
 	dc.b	'has memorized',0
 
 	end

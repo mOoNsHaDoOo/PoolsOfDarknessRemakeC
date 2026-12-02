@@ -4,36 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70708
 	xdef	_ALV_70714
-	xdef	_ALV_70726
 	xdef	_ALV_7072c
-	xdef	_ALV_70732
-	xdef	_ALV_70738
-	xdef	_ALV_7073e
-	xdef	_ALV_70744
-	xdef	_ALV_70750
 	xdef	_ALV_70768
-	xdef	_ALV_7076e
-	xdef	_ALV_70780
-	xdef	_ALV_7078c
-	xdef	_ALV_70798
-	xdef	_ALV_707ce
-	xdef	_ALV_707da
 	xdef	_ALV_707ec
-	xdef	_ALV_707f8
-	xdef	_ALV_70804
-	xdef	_ALV_7080a
 	xdef	_ALV_70822
-	xdef	_ALV_70828
-	xdef	_ALV_7082e
-	xdef	_ALV_70834
-	xdef	_ALV_70846
-	xdef	_ALV_7084c
-	xdef	_ALV_70852
-	xdef	_ALV_70858
-	xdef	_ALV_7085e
-	xdef	_ALV_70864
 	xref	_RedrawCombatCell
 	xref	_RebuildOccupancy
 	xref	_CombatMapCell

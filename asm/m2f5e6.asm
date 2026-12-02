@@ -4,17 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2fa58
-	xdef	_LAB_2fa5e
-	xdef	_LAB_2fa64
-	xdef	_LAB_2fa6a
-	xdef	_LAB_2fa70
-	xdef	_LAB_2fa76
-	xdef	_LAB_2fa7c
-	xdef	_LAB_2fa82
-	xdef	_LAB_2fa88
-	xdef	_LAB_2fa8e
-	xdef	_LAB_2fa94
+	xdef	_NameFinal
 	xref	_EclAddNpc
 	xref	_EclSpell
 	xref	_EclCall
@@ -32,7 +22,7 @@
 ; _EclCampMenu [$2f792-$2f7ec] is implemented in C (src/)
 
 ; _PlayFinale [$2f7ec-$2fa58] is implemented in C (src/)
-_LAB_2fa58:
+_NameFinal:
 	dc.b	'final',0
 _LAB_2fa5e:
 	dc.b	'final',0

@@ -4,31 +4,31 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_33946
-	xdef	_LAB_33947
-	xdef	_LAB_3394b
-	xdef	_LAB_33952
-	xdef	_LAB_3396e
-	xdef	_LAB_3398c
-	xdef	_LAB_339aa
+	xdef	_EmptyCoinText3
+	xdef	_FmtAddSpace2
+	xdef	_FmtCoinLine2
+	xdef	_FmtDepositLong
+	xdef	_FmtDepositMany
+	xdef	_FmtDepositMuch
+	xdef	_FmtDrop
 	xref	_ChooseCoinType
 
 	section	text,code
 
 ; _ChooseCoinType [$3362c-$33946] is implemented in C (src/)
-_LAB_33946:
+_EmptyCoinText3:
 	dc.b	$00
-_LAB_33947:
+_FmtAddSpace2:
 	dc.b	$25,$73,$20,$00
-_LAB_3394b:
+_FmtCoinLine2:
 	dc.b	'%s%s%s',0
-_LAB_33952:
+_FmtDepositLong:
 	dc.b	'How much %sdo you deposit? ',0
-_LAB_3396e:
+_FmtDepositMany:
 	dc.b	'How many %swill you deposit? ',0
-_LAB_3398c:
+_FmtDepositMuch:
 	dc.b	'How much %swill you deposit? ',0
-_LAB_339aa:
+_FmtDrop:
 	dc.b	'How much %swill you drop? ',0
 	dc.b	$00
 

@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_19f04
+	xdef	_MsgCampOnlySpell
+	xdef	_MsgBeginsCasting
 	xref	_BeginCasting
 
 	section	text,code
 
 ; _BeginCasting [$19d44-$19f04] is implemented in C (src/)
-_LAB_19f04:
+_MsgCampOnlySpell:
 	dc.b	'Camp Only Spell',0
-_LAB_19f14:
+_MsgBeginsCasting:
 	dc.b	'Begins Casting',0
 	dc.b	$00
 

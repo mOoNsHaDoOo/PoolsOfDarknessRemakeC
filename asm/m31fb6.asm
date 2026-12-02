@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_322fc
-	xdef	_LAB_32309
-	xdef	_LAB_32315
-	xdef	_LAB_32326
-	xdef	_LAB_3233b
-	xdef	_LAB_3234f
-	xdef	_LAB_32365
+	xdef	_MsgItemIsCursed
+	xdef	_MsgWrongClass
+	xdef	_FmtAlreadyUsing
+	xdef	_MsgHandsFull
+	xdef	_MsgWrongMagicalOrder
+	xdef	_MsgOnlyKender
+	xdef	_MsgThiefLevelTooLow
 	xref	_ApplyItemSpecial
 	xref	_ToggleReadyItem
 
@@ -19,20 +19,20 @@
 ; _ApplyItemSpecial [$31fb6-$3212a] is implemented in C (src/)
 
 ; _ToggleReadyItem [$3212a-$322fc] is implemented in C (src/)
-_LAB_322fc:
+_MsgItemIsCursed:
 	dc.b	$49,$74,$27
 	dc.b	's Cursed!',0
-_LAB_32309:
+_MsgWrongClass:
 	dc.b	'Wrong Class',0
-_LAB_32315:
+_FmtAlreadyUsing:
 	dc.b	'already using %s',0
-_LAB_32326:
+_MsgHandsFull:
 	dc.b	'Your hands are full!',0
-_LAB_3233b:
+_MsgWrongMagicalOrder:
 	dc.b	'Wrong Magical Order',0
-_LAB_3234f:
+_MsgOnlyKender:
 	dc.b	'Usable Only By Kender',0
-_LAB_32365:
+_MsgThiefLevelTooLow:
 	dc.b	'Thief Level Too Low',0
 	dc.b	$00
 

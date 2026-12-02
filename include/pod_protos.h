@@ -7,6 +7,25 @@
 #ifndef POD_PROTOS_H
 #define POD_PROTOS_H
 
+#include "load_picture.h"
+#include "screen_text.h"
+#include "ecl_menus.h"
+#include "find_in_area.h"
+void FUN_55406(void);
+void FUN_55618(void);
+#include "sasc_startup.h"
+#include "sasc_strings.h"
+#include "runtime_lib.h"
+#include "sound_driver_init.h"
+#include "sound_driver.h"
+#include "memorize_spells.h"
+#include "camp_cast_menu.h"
+#include "show_spells_left_table.h"
+#include "memorize_menu.h"
+#include "scribe_menu.h"
+#include "party_spell_effects.h"
+#include "camp_options.h"
+#include "camp_fix.h"
 #include "camp_fix_party.h"
 #include "rest_time.h"
 #include "rest_natural_healing.h"
@@ -101,16 +120,13 @@
 #include "make_item.h"
 #include "free_player.h"
 #include "spell_burst.h"
-#include "load_picture.h"
 #include "load_frame_library.h"
 #include "create_empty_picture.h"
-#include "screen_text.h"
 #include "print_text_box.h"
 #include "text_input.h"
 #include "init_game.h"
 #include "reset_game_state.h"
 #include "ecl_monsters.h"
-#include "ecl_menus.h"
 #include "ecl_combat.h"
 #include "ecl_who.h"
 #include "play_finale.h"
@@ -136,11 +152,6 @@
 #include "lay_on_hands.h"
 #include "paladin_cure_disease.h"
 #include "list_box.h"
-void ListBoxPageScroll(WORD p1);
-void GlibReadText(WORD p1,WORD p2,UBYTE *p3);
-void FUN_55406(void);
-void FUN_55618(void);
-void MakeDir(LONG p1);
 #include "retry_file_access.h"
 #include "scan_character_files.h"
 #include "list_character_files.h"
@@ -156,7 +167,6 @@ void MakeDir(LONG p1);
 #include "write_save_game.h"
 #include "add_to_party.h"
 #include "save_vault_file.h"
-#include "find_in_area.h"
 #include "menu_bar.h"
 #include "menu_choice.h"
 #include "modify_stats.h"
@@ -247,6 +257,7 @@ void MakeDir(LONG p1);
 #include "spell_resurrection.h"
 #include "spell_hold_animal.h"
 #include "spell_prot_from_fire.h"
+#include "spell_death_spell.h"
 #include "spell_disintegrate.h"
 #include "spell_globe.h"
 #include "spell_stone_to_flesh.h"
@@ -335,18 +346,5 @@ void MakeDir(LONG p1);
 #include "wait_gadget_event.h"
 #include "slider.h"
 #include "console_input.h"
-#include "sasc_startup.h"
-#include "sasc_strings.h"
-#include "runtime_lib.h"
-#include "sound_driver_init.h"
-#include "sound_driver.h"
-#include "memorize_spells.h"
-#include "camp_cast_menu.h"
-#include "show_spells_left_table.h"
-#include "memorize_menu.h"
-#include "scribe_menu.h"
-#include "party_spell_effects.h"
-#include "camp_options.h"
-#include "camp_fix.h"
 
 #endif

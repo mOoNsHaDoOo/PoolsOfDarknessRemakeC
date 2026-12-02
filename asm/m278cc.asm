@@ -4,243 +4,46 @@
 
 	include	"pod.i"
 
-	xdef	_PartyMenuGadgets
-	xref	_PartyMenuKeyHandler
-	xref	_ALV_70324
-	xref	_ALV_70330
-	xref	_ALV_704a4
-	xref	_ALV_704aa
-	xref	_ALV_704f2
-	xref	_ALV_704f8
-	xref	_ALV_704fe
-	xref	_ALV_70b46
-	xref	_ALV_70b4c
-	xref	_ALV_70b52
-	xref	_ALV_70b58
-	xref	_ALV_70b64
-	xref	_ALV_70b6a
-	xref	_DAT_73286
-	xref	_DAT_74a20
-	xref	_PartyListX
-	xref	_PartyListY
+	xdef	_MenuCreateCharacter
+	xdef	_MenuDeleteCharacter
+	xdef	_MenuModifyCharacter
+	xdef	_MenuTrainCharacter
+	xdef	_MenuHumanChangeClass
+	xdef	_MenuViewCharacter
+	xdef	_MenuAddCharacter
+	xdef	_MenuRemoveCharacter
+	xdef	_MenuLoadSavedGame
+	xdef	_MenuSaveCurrentGame
+	xdef	_MenuBeginAdventuring
+	xdef	_MenuExitFromGame
+	xref	_PartyMenuGadgets
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _PartyMenuGadgets   [$278cc]
-; called from: _LoadGameMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_PartyMenuGadgets:
-	movem.l	d2-d3,-(sp)
-	jsr	_ALV_704f8(a4)                     ; far call -> _InvalidateMenuBar
-	jsr	_ALV_70b46(a4)                     ; far call -> _BeginGadgets
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$54,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27bab(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f90,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$4d,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27b9a(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f89,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$44,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27b89(pc)
-	move.w	#$1f94,-(sp)
-	move.w	#$1f82,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$43,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27b78(pc)
-	move.w	#$1f94,-(sp)
-	move.w	#$1f7b,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	90(sp),sp
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$52,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27beb(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f82,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$41,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27bdd(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f7b,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$56,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27bce(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f9e,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$48,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27bbb(pc)
-	move.w	#$1f44,-(sp)
-	move.w	#$1f97,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	90(sp),sp
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$45,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27c30(pc)
-	move.w	#$1f94,-(sp)
-	move.w	#$1f9e,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$42,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27c1e(pc)
-	move.w	#$1f94,-(sp)
-	move.w	#$1f97,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$53,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27c0c(pc)
-	move.w	#$1f94,-(sp)
-	move.w	#$1f90,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$15,-(sp)
-	move.w	#$14,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$24,-(sp)
-	move.w	#$4c,-(sp)
-	move.w	#$20,-(sp)
-	pea	_LAB_27bfc(pc)
-	move.w	#$1f94,-(sp)
-	move.w	#$1f89,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	90(sp),sp
-	clr.w	-(sp)
-	move.w	#$14,-(sp)
-	pea	_PartyMenuKeyHandler
-	move.w	#7,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	move.w	#$1f50,_PartyListX(a4)
-	move.w	#$1f44,_PartyListY(a4)
-	move.w	#9,-(sp)
-	jsr	_ALV_704fe(a4)                     ; far call -> _SetMenuMode
-	move.w	_PartyListY(a4),-(sp)
-	move.w	_PartyListX(a4),-(sp)
-	jsr	_ALV_704f2(a4)                     ; far call -> _AddPartyListGadget
-	moveq	#0,d2
-	lea	16(sp),sp
-_LAB_27b0e:
-	lea	_DAT_73286(a4),a0
-	tst.b	0(a0,d2.w)
-	beq.w	_LAB_27b26
-	move.w	#$18,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#4,sp
-	bra.w	_LAB_27b32
-_LAB_27b26:
-	move.w	#$10,-(sp)
-	move.w	d2,-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#4,sp
-_LAB_27b32:
-	addq.w	#1,d2
-	cmpi.w	#$c,d2
-	blt.w	_LAB_27b0e
-	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
-	clr.w	-(sp)
-	jsr	_ALV_70324(a4)                     ; far call -> _SetDrawMode
-	jsr	_ALV_70330(a4)                     ; far call -> _UpdateScreen
-	clr.l	-(sp)
-	jsr	_ALV_70b58(a4)                     ; far call -> _RunGadgets
-	move.w	d0,d3
-	jsr	_ALV_704a4(a4)                     ; far call -> _PartyListReclicked
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_27b68
-	moveq	#5,d3
-	clr.w	-(sp)
-	jsr	_ALV_704aa(a4)                     ; far call -> _SetPartyListReclicked
-	addq.w	#2,sp
-_LAB_27b68:
-	move.w	d3,_DAT_74a20(a4)
-	jsr	_ALV_70b64(a4)                     ; far call -> _EndGadgets
-	move.w	d3,d0
-	movem.l	(sp)+,d2-d3
-	rts
-_LAB_27b78:
+; _PartyMenuGadgets [$278cc-$27b78] is implemented in C (src/)
+_MenuCreateCharacter:
 	dc.b	'Create Character',0
-_LAB_27b89:
+_MenuDeleteCharacter:
 	dc.b	'Delete Character',0
-_LAB_27b9a:
+_MenuModifyCharacter:
 	dc.b	'Modify Character',0
-_LAB_27bab:
+_MenuTrainCharacter:
 	dc.b	'Train Character',0
-_LAB_27bbb:
+_MenuHumanChangeClass:
 	dc.b	'Human Change Class',0
-_LAB_27bce:
+_MenuViewCharacter:
 	dc.b	'View Character',0
-_LAB_27bdd:
+_MenuAddCharacter:
 	dc.b	'Add Character',0
-_LAB_27beb:
+_MenuRemoveCharacter:
 	dc.b	'Remove Character',0
-_LAB_27bfc:
+_MenuLoadSavedGame:
 	dc.b	'Load Saved Game',0
-_LAB_27c0c:
+_MenuSaveCurrentGame:
 	dc.b	'Save Current Game',0
-_LAB_27c1e:
+_MenuBeginAdventuring:
 	dc.b	'Begin Adventuring',0
-_LAB_27c30:
+_MenuExitFromGame:
 	dc.b	'Exit From Game',0
 	dc.b	$00
 

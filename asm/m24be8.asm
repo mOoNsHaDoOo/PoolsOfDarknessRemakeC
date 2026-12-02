@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgAvoidsIt
 	xref	_EffectBlockSpellsBelow8
 	xref	_AvoidMissile
 
@@ -12,7 +13,7 @@
 ; _EffectBlockSpellsBelow8 [$24be8-$24c12] is implemented in C (src/)
 
 ; _AvoidMissile [$24c12-$24c80] is implemented in C (src/)
-_LAB_24c80:
+_MsgAvoidsIt:
 	dc.b	'Avoids it',0
 
 	end

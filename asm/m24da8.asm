@@ -4,14 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2514c
+	xdef	_MsgGazes
+	xdef	_MsgReflectsIt
+	xdef	_MsgTurnedToStone
 	xref	_HitPointDrainEffect
 	xref	_EffectToHitMinus4FlagBit2
 	xref	_EffectToHitMinus4FlagBit5
 	xref	_PrayerEffect
 	xref	_FireShieldHotEffect
 	xref	_FireShieldColdEffect
-	xref	_FUN_24f34
+	xref	_EmptyEffectHandler3
 	xref	_InvisibilityRingEffect
 	xref	_EffectGlobeOfInvulnerability
 	xref	_PetrifyingGaze
@@ -30,18 +32,18 @@
 
 ; _FireShieldColdEffect [$24f04-$24f34] is implemented in C (src/)
 
-; _FUN_24f34 [$24f34-$24f36] is implemented in C (src/)
+; _EmptyEffectHandler3 [$24f34-$24f36] is implemented in C (src/)
 
 ; _InvisibilityRingEffect [$24f36-$24f7c] is implemented in C (src/)
 
 ; _EffectGlobeOfInvulnerability [$24f7c-$24fa8] is implemented in C (src/)
 
 ; _PetrifyingGaze [$24fa8-$25136] is implemented in C (src/)
-_LAB_25136:
+_MsgGazes:
 	dc.b	'gazes...',0
-_LAB_2513f:
+_MsgReflectsIt:
 	dc.b	'reflects it!',0
-_LAB_2514c:
+_MsgTurnedToStone:
 	dc.b	'is turned to stone',0
 	dc.b	$00
 

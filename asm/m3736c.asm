@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_37484
+	xdef	_FmtVaultFile
 	xref	_AddToParty
 	xref	_FreeMenuPair
 	xref	_LoadVaultFile
@@ -16,7 +16,7 @@
 ; _FreeMenuPair [$37432-$37446] is implemented in C (src/)
 
 ; _LoadVaultFile [$37446-$37484] is implemented in C (src/)
-_LAB_37484:
+_FmtVaultFile:
 	dc.b	'Vault%c.DAT',0
 
 	end

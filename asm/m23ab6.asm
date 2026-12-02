@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsUnaffected
 	xref	_ApplySpellEffect
 
 	section	text,code
 
 ; _ApplySpellEffect [$23ab6-$23b90] is implemented in C (src/)
-_LAB_23b90:
+_MsgIsUnaffected:
 	dc.b	'is Unaffected',0
 
 	end

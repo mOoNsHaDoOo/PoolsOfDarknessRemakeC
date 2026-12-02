@@ -4,108 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_GlibDeleteItem
-	xref	_ResourceShift
-	xref	_ALV_7088e
-	xref	_ALV_70948
-	xref	_ALV_7095a
-	xref	_ALV_70966
-	xref	_ALV_70a20
+	xdef	_MsgDeleteInvalidItem
+	xref	_GlibDeleteItem
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _GlibDeleteItem (unreferenced)   [$528be]
-; stack parameters: 4(sp) word, 6(sp) word
-;----------------------------------------------------------------------
-_GlibDeleteItem:
-	link.w	a5,#$ffec
-	movem.l	d2-d7/a2,-(sp)
-	move.w	8(a5),d5
-	move.w	10(a5),d2
-	move.w	d5,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	movea.l	d0,a2
-	tst.w	d2
-	addq.w	#2,sp
-	blt.w	_LAB_528e8
-	move.l	a2,-(sp)
-	jsr	_ALV_7095a(a4)                     ; far call -> _GlibCount
-	cmp.w	d2,d0
-	addq.w	#4,sp
-	bgt.w	_LAB_528f4
-_LAB_528e8:
-	move.w	d2,-(sp)
-	pea	_LAB_529aa(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#6,sp
-_LAB_528f4:
-	move.w	d2,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70966(a4)                     ; far call -> _GlibEntrySize
-	move.l	d0,d4
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.w	-8(a5),d7
-	subq.w	#1,-8(a5)
-	move.l	d4,d0
-	addq.l	#4,d0
-	sub.l	d0,-12(a5)
-	move.w	#$10,-(sp)
-	move.l	a2,-(sp)
-	pea	-16(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	16(a2),a2
-	moveq	#0,d3
-	lea	26(sp),sp
-	bra.w	_LAB_52976
-_LAB_52936:
-	move.w	#4,-(sp)
-	pea	-20(a5)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	subq.l	#4,-20(a5)
-	cmp.w	d2,d3
-	lea	10(sp),sp
-	bne.w	_LAB_52956
-	move.l	-20(a5),d6
-	bra.w	_LAB_5295e
-_LAB_52956:
-	cmp.w	d2,d3
-	ble.w	_LAB_5295e
-	sub.l	d4,-20(a5)
-_LAB_5295e:
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	pea	-20(a5)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	4(a2),a2
-	lea	10(sp),sp
-	addq.w	#1,d3
-_LAB_52976:
-	cmp.w	d7,d3
-	ble.w	_LAB_52936
-	pea	(-$4).w
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	d0,a0
-	pea	16(a0)
-	move.w	d5,-(sp)
-	jsr	_ResourceShift
-	move.l	d4,d0
-	neg.l	d0
-	move.l	d0,-(sp)
-	move.l	d6,-(sp)
-	move.w	d5,-(sp)
-	jsr	_ResourceShift
-	lea	20(sp),sp
-	movem.l	(sp)+,d2-d7/a2
-	unlk	a5
-	rts
-_LAB_529aa:
+; _GlibDeleteItem [$528be-$529aa] is implemented in C (src/)
+_MsgDeleteInvalidItem:
 	dc.b	'LBDelete invalid item (%d)',0
 	dc.b	$00
 

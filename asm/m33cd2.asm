@@ -38,7 +38,7 @@ _LayOnHands:
 	pea	-4(a5)
 	clr.w	-(sp)
 	move.w	#1,-(sp)
-	pea	_LAB_33e4a(pc)
+	pea	_MsgHealWhom(pc)
 	jsr	_ALV_7029a(a4)                     ; far call -> _ChooseCharacter
 	tst.l	-4(a5)
 	lea	12(sp),sp
@@ -66,11 +66,11 @@ _LAB_33db6:
 	move.w	#1,-(sp)
 	move.l	-4(a5),-(sp)
 	jsr	_ALV_701bc(a4)                     ; far call -> _PrintPartyRow
-	pea	_LAB_33e5b(pc)
+	pea	_MsgFeelsBetter(pc)
 	movea.l	-4(a5),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
-	pea	_LAB_33e56(pc)
+	pea	_FmtTwoStrings32(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	lea	12(sp),sp
 	move.l	d0,-(sp)
@@ -81,7 +81,7 @@ _LAB_33e0e:
 	movea.l	-4(a5),a0
 	adda.l	#$60,a0
 	move.l	a0,-(sp)
-	pea	_LAB_33e69(pc)
+	pea	_FmtUnaffected(pc)
 	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
 	addq.w	#8,sp
 	move.l	d0,-(sp)
@@ -97,13 +97,13 @@ _LAB_33e2c:
 	jsr	_ShowCharacterSheet
 	lea	12(sp),sp
 	bra.w	_LAB_33dae
-_LAB_33e4a:
+_MsgHealWhom:
 	dc.b	'Heal whom? ',0
-_LAB_33e56:
+_FmtTwoStrings32:
 	dc.b	'%s%s',0
-_LAB_33e5b:
+_MsgFeelsBetter:
 	dc.b	' feels better',0
-_LAB_33e69:
+_FmtUnaffected:
 	dc.b	'%s is unaffected',0
 
 	end

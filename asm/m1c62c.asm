@@ -4,13 +4,15 @@
 
 	include	"pod.i"
 
+	xdef	_HeadDoneText
+	xdef	_HeadExitText
 	xref	_FindSweepTargets
-	xref	_FUN_1c70c
+	xref	_UnusedReturn1c70c
 	xref	_DefaultCombatIcon
 	xref	_SetModifyingNewCharacter
 	xref	_IsModifyingNewCharacter
 	xref	_DrawIconPreview
-	xref	_FUN_1c884
+	xref	_IconHeadDoneClick
 	xref	_CancelIconHeadPick
 	xref	_HeadGridClick
 	xref	_DrawHeadChoices
@@ -20,7 +22,7 @@
 
 ; _FindSweepTargets [$1c62c-$1c70c] is implemented in C (src/)
 
-; _FUN_1c70c [$1c70c-$1c70e] is implemented in C (src/)
+; _UnusedReturn1c70c [$1c70c-$1c70e] is implemented in C (src/)
 
 ; _DefaultCombatIcon [$1c70e-$1c7e4] is implemented in C (src/)
 
@@ -30,7 +32,7 @@
 
 ; _DrawIconPreview [$1c7f4-$1c884] is implemented in C (src/)
 
-; _FUN_1c884 [$1c884-$1c886] is implemented in C (src/)
+; _IconHeadDoneClick [$1c884-$1c886] is implemented in C (src/)
 
 ; _CancelIconHeadPick [$1c886-$1c892] is implemented in C (src/)
 
@@ -39,9 +41,9 @@
 ; _DrawHeadChoices [$1c9f0-$1cada] is implemented in C (src/)
 
 ; _ChooseIconHead [$1cada-$1cb9e] is implemented in C (src/)
-_LAB_1cb9e:
+_HeadDoneText:
 	dc.b	'Done',0
-_LAB_1cba3:
+_HeadExitText:
 	dc.b	$45
 
 	end

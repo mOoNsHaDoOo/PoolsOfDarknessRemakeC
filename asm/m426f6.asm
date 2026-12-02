@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42714
+	xdef	_MsgInvisibleToAnimals
 	xref	_SpellInvisibilityToAnimals
 
 	section	text,code
 
 ; _SpellInvisibilityToAnimals [$426f6-$42714] is implemented in C (src/)
-_LAB_42714:
+_MsgInvisibleToAnimals:
 	dc.b	'is invisible',0
 	dc.b	$00
 

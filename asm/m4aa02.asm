@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_StrSkyGround
 	xref	_FullyRestoreParty
 	xref	_TempleMenu
 	xref	_DrawOverheadMap
@@ -24,7 +25,7 @@
 ; _SetSkyGround [$4ade6-$4ae00] is implemented in C (src/)
 
 ; _DrawSkyGround [$4ae00-$4af7e] is implemented in C (src/)
-_LAB_4af7e:
+_StrSkyGround:
 	dc.b	'skygrnd1',0
 	dc.b	$00
 

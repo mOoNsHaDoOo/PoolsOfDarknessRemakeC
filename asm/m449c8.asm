@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgBreathesLightning
 	xref	_BreathLightning
 
 	section	text,code
 
 ; _BreathLightning [$449c8-$44ac2] is implemented in C (src/)
-_LAB_44ac2:
+_MsgBreathesLightning:
 	dc.b	'breathes lightning',0
 	dc.b	$00
 

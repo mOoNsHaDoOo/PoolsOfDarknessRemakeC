@@ -4,22 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3f536
-	xdef	_LAB_3f539
-	xdef	_LAB_3f54b
-	xdef	_LAB_3f54f
+	xdef	_FmtPersonalFundsNum
+	xdef	_MsgPersonalFunds
+	xdef	_FmtPooledFundsNum
+	xdef	_MsgPooledFunds
 	xref	_ShowFunds
 
 	section	text,code
 
 ; _ShowFunds [$3f49a-$3f536] is implemented in C (src/)
-_LAB_3f536:
+_FmtPersonalFundsNum:
 	dc.b	$25,$64,$00
-_LAB_3f539:
+_MsgPersonalFunds:
 	dc.b	'Personal funds:%s',0
-_LAB_3f54b:
+_FmtPooledFundsNum:
 	dc.b	$25,$6c,$64,$00
-_LAB_3f54f:
+_MsgPooledFunds:
 	dc.b	'Pooled funds: %s',0
 
 	end

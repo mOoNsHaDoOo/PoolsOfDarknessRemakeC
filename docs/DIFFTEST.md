@@ -248,3 +248,33 @@ variabile diventa un locale) e scarta solo `unaff_` di D0/D1 (un valore
 passato in un registro di lavoro) e di A4-A7; il test differenziale, con i
 registri iniziali casuali, scopre le funzioni che dipendono davvero dal
 valore del chiamante.
+
+## Giro dell'unione dei moduli scritti a mano
+
+Unendo i rami della riscrittura a mano, il test è stato esteso con altre
+regole, tutte simmetriche (valgono allo stesso modo per l'originale e per
+la versione C):
+
+* **Parametri non spinti.** Se dopo la chiamata il chiamante toglie dallo
+  stack meno byte di quelli che la funzione chiamata legge (`addq`/`lea`
+  subito dopo il `jsr`), le parole in più sono resti dello stack del
+  chiamante: non vengono confrontate, da nessuna delle due parti.
+* **Variadiche per uso.** `GadgetMessage(indice, messaggio, ...)` legge solo
+  le parole che il messaggio richiede: il test la tratta come variadica
+  (`VARIADIC_BY_USE`), contando gli argomenti dallo stack tolto dal
+  chiamante.
+* **Puntatori nell'altra immagine.** Ognuna delle due memorie contiene
+  anche il codice dell'altra versione; un puntatore casuale che cade nel
+  codice di B viene confrontato per contenuto (o per nome di funzione)
+  anche nell'esecuzione dell'originale.
+* **Argomenti variabili e errori.** La regola "l'ultimo elemento contato
+  dallo stack tolto può essere tagliato" vale anche quando l'esecuzione
+  finisce in un errore di accesso.
+* **Dopo un timeout non conta niente.** Gli eventi registrati dopo il
+  timeout (errori della CPU fermata a metà) vengono scartati.
+* **Timeout della versione C.** Se è la versione C a finire i passi mentre
+  l'originale arriva a un errore, il confronto si ferma al punto raggiunto
+  dalla versione C. `MoveMemLong` ha 16 volte i passi dell'originale invece
+  di 4: l'originale copia 32 byte per istruzione con `movem.l`.
+* `DIFFTEST_DUMP=indirizzo:caso` stampa gli eventi dei due lati, uno per
+  riga, con le differenze segnate.

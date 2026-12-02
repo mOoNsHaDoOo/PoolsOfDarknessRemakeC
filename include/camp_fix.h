@@ -5,24 +5,24 @@
 #define POD_CAMP_FIX_H
 
 void AltMenu(void);
-BYTE CountDrainedLevels(struct Player *pl);
-void CountPartyAilments(UWORD *dead, UWORD *cursed, UWORD *blind, UWORD *enfeebled,
-                        UWORD *poisoned, UWORD *petrified, UWORD *drained);
-BYTE IsPlayerOkay(struct Player *pl);
-void CountHealingSpells(UWORD *hit_points, UWORD *resurrection, UWORD *cure_blindness,
-                        UWORD *stone_to_flesh, UWORD *remove_curse, UWORD *raise_dead,
-                        UWORD *neutralize_poison, UWORD *heal);
-void RollCampHealing(UWORD *hit_points, UWORD *cure4, UWORD *cure3, UWORD *cure2, UWORD *cure1);
-WORD PartyHitPointsLost(void);
-void ComputeHealTime(UWORD *cure4, UWORD *cure3, UWORD *cure2, UWORD *cure1, UWORD *hit_points);
-void ComputeCureTime(UWORD *cursed, UWORD *blind, UWORD *poisoned, UWORD *petrified,
-                     UWORD *enfeebled, UWORD *dead, UWORD *drained,
-                     UWORD *cure_blindness, UWORD *remove_curse, UWORD *neutralize_poison,
-                     UWORD *raise_dead, UWORD *stone_to_flesh, UWORD *heal,
-                     UWORD *resurrection, UWORD *restoration);
-void DistributeHealing(UWORD *hit_points);
-void CampFix(UWORD *cure_blindness, UWORD *remove_curse, UWORD *raise_dead,
-             UWORD *neutralize_poison, UWORD *stone_to_flesh, UWORD *heal,
-             UWORD *restoration, UWORD *resurrection);
+int8_t CountDrainedLevels(struct Player *pl);
+void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint16_t *enfeebled,
+                        uint16_t *poisoned, uint16_t *petrified, uint16_t *drained);
+int8_t IsPlayerOkay(struct Player *pl);
+void CountHealingSpells(uint16_t *hit_points, uint16_t *resurrection, uint16_t *cure_blindness,
+                        uint16_t *stone_to_flesh, uint16_t *remove_curse, uint16_t *raise_dead,
+                        uint16_t *neutralize_poison, uint16_t *heal);
+void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1);
+int16_t PartyHitPointsLost(void);
+void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1, uint16_t *hit_points);
+void ComputeCureTime(uint16_t *cursed, uint16_t *blind, uint16_t *poisoned, uint16_t *petrified,
+                     uint16_t *enfeebled, uint16_t *dead, uint16_t *drained,
+                     uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *neutralize_poison,
+                     uint16_t *raise_dead, uint16_t *stone_to_flesh, uint16_t *heal,
+                     uint16_t *resurrection, uint16_t *restoration);
+void DistributeHealing(uint16_t *hit_points);
+void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_dead,
+             uint16_t *neutralize_poison, uint16_t *stone_to_flesh, uint16_t *heal,
+             uint16_t *restoration, uint16_t *resurrection);
 
 #endif

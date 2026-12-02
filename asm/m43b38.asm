@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgBeginsToDance
 	xref	_SpellIrresistibleDance
 
 	section	text,code
 
 ; _SpellIrresistibleDance [$43b38-$43bea] is implemented in C (src/)
-_LAB_43bea:
+_MsgBeginsToDance:
 	dc.b	'begins to dance wildly',0
 	dc.b	$00
 

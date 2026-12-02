@@ -4,18 +4,22 @@
 
 	include	"pod.i"
 
+	xdef	_RollDoneText
+	xdef	_RerollText
+	xdef	_RollModifyText
+	xdef	_RollExitText
 	xref	_AskRollScoresChoice
 
 	section	text,code
 
 ; _AskRollScoresChoice [$1e6c4-$1e794] is implemented in C (src/)
-_LAB_1e794:
+_RollDoneText:
 	dc.b	'Done',0
-_LAB_1e799:
+_RerollText:
 	dc.b	'Reroll Stats',0
-_LAB_1e7a6:
+_RollModifyText:
 	dc.b	'Modify',0
-_LAB_1e7ad:
+_RollExitText:
 	dc.b	'Exit',0
 
 	end

@@ -4,14 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_29068
-	xdef	_LAB_2906a
-	xdef	_LAB_2911e
-	xdef	_LAB_292a6
-	xdef	_LAB_292a8
-	xdef	_LAB_292b2
-	xdef	_LAB_292b5
-	xdef	_LAB_292c0
+	xdef	_MsgAcSpace
+	xdef	_FmtNegativeAc
+	xdef	_FmtMaxHitPoints
+	xdef	_MsgPanelBlank
+	xdef	_MsgPanelHitpoints
+	xdef	_MsgPanelAc
+	xdef	_MsgPanelHelpless
+	xdef	_MsgPanelCasting
 	xref	_PrintArmorClass
 	xref	_PrintHitPoints
 	xref	_ShowCombatantPanel
@@ -19,25 +19,25 @@
 	section	text,code
 
 ; _PrintArmorClass [$28fd4-$29068] is implemented in C (src/)
-_LAB_29068:
+_MsgAcSpace:
 	dc.b	$20,$00
-_LAB_2906a:
+_FmtNegativeAc:
 	dc.b	$2d,$25,$73,$00
 
 ; _PrintHitPoints [$2906e-$2911e] is implemented in C (src/)
-_LAB_2911e:
+_FmtMaxHitPoints:
 	dc.b	$2f,$25,$64,$00
 
 ; _ShowCombatantPanel [$29122-$292a6] is implemented in C (src/)
-_LAB_292a6:
+_MsgPanelBlank:
 	dc.b	$20,$00
-_LAB_292a8:
+_MsgPanelHitpoints:
 	dc.b	'Hitpoints',0
-_LAB_292b2:
+_MsgPanelAc:
 	dc.b	$41,$43,$00
-_LAB_292b5:
+_MsgPanelHelpless:
 	dc.b	'(Helpless)',0
-_LAB_292c0:
+_MsgPanelCasting:
 	dc.b	'(Casting)',0
 
 	end

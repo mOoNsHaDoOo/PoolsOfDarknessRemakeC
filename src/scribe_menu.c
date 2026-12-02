@@ -20,9 +20,9 @@ extern __far char MsgAlreadyScribing2[];   /* $10E6C, same text */
 extern __far char MsgCannotScribe[];       /* $10E90 */
 
 /* the character knows spell n: bit (n-1) % 8 of known_spells[(n-1) / 8] */
-static WORD knows_spell(UBYTE spell)
+static int16_t knows_spell(uint8_t spell)
 {
-    return (BYTE)CurrentPlayer->known_spells[(spell - 1) / 8] & BitMasks[(spell - 1) % 8];
+    return (int8_t)CurrentPlayer->known_spells[(spell - 1) / 8] & BitMasks[(spell - 1) % 8];
 }
 
 /* a spell slot of the scroll holds spell, already marked to be scribed */
@@ -30,11 +30,11 @@ static WORD knows_spell(UBYTE spell)
 
 /* looks for the spell already marked on a carried scroll; shows a message
  * for every match (the original does the same) */
-static BYTE already_scribing(UBYTE spell)
+static int8_t already_scribing(uint8_t spell)
 {
     struct Item *it, *scroll;
-    BYTE found = 0;
-    UBYTE n, slot;
+    int8_t found = 0;
+    uint8_t n, slot;
 
     for (it = CurrentPlayer->items; it != NULL && !found; it = it->next) {
         if (!ItemHoldsSpells(it))
@@ -44,7 +44,7 @@ static BYTE already_scribing(UBYTE spell)
             for (n = 1; n <= it->quantity; n++) {
                 for (slot = 1; slot <= 3; slot++) {
                     if (!found && MARKED(scroll->spell_slot[slot], spell)) {
-                        ShowStatus((LONG)MsgAlreadyScribing);
+                        ShowStatus((int32_t)MsgAlreadyScribing);
                         found = 1;
                     }
                 }
@@ -53,7 +53,7 @@ static BYTE already_scribing(UBYTE spell)
         } else {
             for (slot = 1; slot <= 3; slot++) {
                 if (MARKED(it->spell_slot[slot], spell)) {
-                    ShowStatus((LONG)MsgAlreadyScribing2);
+                    ShowStatus((int32_t)MsgAlreadyScribing2);
                     found = 1;
                 }
             }
@@ -64,11 +64,11 @@ static BYTE already_scribing(UBYTE spell)
 
 /* marks the first slot holding the spell on the first carried item (or
  * scroll inside a container) that has it */
-static void mark_for_scribing(UBYTE spell)
+static void mark_for_scribing(uint8_t spell)
 {
     struct Item *it, *scroll;
-    BYTE found = 0;
-    UBYTE n, slot;
+    int8_t found = 0;
+    uint8_t n, slot;
 
     for (it = CurrentPlayer->items; it != NULL && !found; it = it->next) {
         if (it->type == ITEM_CONTAINER) {
@@ -107,10 +107,10 @@ static void mark_for_scribing(UBYTE spell)
  */
 void ScribeMenu(void)
 {
-    BYTE done = 0, redraw;
-    UBYTE spell;
-    BYTE listed;            /* output of BuildSpellList/ChooseSpell: list not empty */
-    WORD cursor;            /* position in the list, kept by ChooseSpell */
+    int8_t done = 0, redraw;
+    uint8_t spell;
+    int8_t listed;            /* output of BuildSpellList/ChooseSpell: list not empty */
+    int16_t cursor;            /* position in the list, kept by ChooseSpell */
     struct SpellInfo *info;
 
     if (!CanUseMagicHere(MAGIC_SCRIBE))
@@ -120,7 +120,7 @@ void ScribeMenu(void)
     listed = BuildSpellList(6);
     if (listed) {
         redraw = 1;
-        spell = ChooseSpell(6, 9, (UBYTE *)&cursor, (LONG)&listed);
+        spell = ChooseSpell(6, 9, (uint8_t *)&cursor, (int32_t)&listed);
         if (spell == 0)
             CancelPendingScribe(CurrentPlayer);
         else
@@ -131,25 +131,25 @@ void ScribeMenu(void)
     cursor = -1;
 
     while (!done) {
-        spell = ChooseSpell(3, 3, (UBYTE *)&cursor, (LONG)&listed);
+        spell = ChooseSpell(3, 3, (uint8_t *)&cursor, (int32_t)&listed);
         if (spell == 0) {
             done = 1;
             if (listed)
                 redraw = 1;
             else
-                PlayerMessage(CurrentPlayer, (UBYTE *)MsgNoCopyableScrolls, 10, 1);
+                PlayerMessage(CurrentPlayer, (uint8_t *)MsgNoCopyableScrolls, 10, 1);
             continue;
         }
         redraw = 1;
         if (knows_spell(spell)) {
-            ShowStatus((LONG)MsgSpellAlreadyKnown);
+            ShowStatus((int32_t)MsgSpellAlreadyKnown);
             continue;
         }
         if (already_scribing(spell))
             continue;
         info = &SpellTable[spell];
-        if (CurrentPlayer->spells_per_level[(BYTE)info->spell_class * 9 + info->spell_level - 1] == 0)
-            ShowStatus((LONG)MsgCannotScribe);
+        if (CurrentPlayer->spells_per_level[(int8_t)info->spell_class * 9 + info->spell_level - 1] == 0)
+            ShowStatus((int32_t)MsgCannotScribe);
         else
             mark_for_scribing(spell);
     }
@@ -157,7 +157,7 @@ void ScribeMenu(void)
     if (cursor != -1) {
         /* the spells just marked: confirm them or clear them */
         cursor = -1;
-        spell = ChooseSpell(6, 9, (UBYTE *)&cursor, (LONG)&listed);
+        spell = ChooseSpell(6, 9, (uint8_t *)&cursor, (int32_t)&listed);
         if (spell == 0)
             CancelPendingScribe(CurrentPlayer);
     }

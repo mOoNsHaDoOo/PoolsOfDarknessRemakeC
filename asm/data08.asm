@@ -4,37 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70b46
-	xdef	_ALV_70b4c
 	xdef	_ALV_70b52
-	xdef	_ALV_70b58
-	xdef	_ALV_70b64
 	xdef	_ALV_70b6a
 	xdef	_ALV_70b7c
-	xdef	_ALV_70b88
-	xdef	_ALV_70b9a
-	xdef	_ALV_70ba0
-	xdef	_ALV_70ba6
 	xdef	_ALV_70bb2
-	xdef	_ALV_70bb8
-	xdef	_ALV_70bbe
-	xdef	_ALV_70bc4
-	xdef	_ALV_70bd6
 	xdef	_ALV_70be8
 	xdef	_ALV_70bee
 	xdef	_ALV_70bf4
-	xdef	_ALV_70c1e
-	xdef	_DAT_70ca4
-	xdef	_DAT_70cb0
-	xdef	_DAT_70cb1
-	xdef	_DAT_70cc1
-	xdef	_DAT_70cd1
-	xdef	_DAT_70cd5
-	xdef	_DAT_70cdd
-	xdef	_DAT_70ce5
-	xdef	_DAT_70ce6
-	xdef	_DAT_70d21
-	xdef	_DAT_70d42
+	xdef	_RaceMaxAge
+	xdef	_TerrainThinningFlags
+	xdef	_DeployMoveDirs
+	xdef	_DeployRingDirs
+	xdef	_CombatFacingOfDir
+	xdef	_DeployRingStartX
+	xdef	_DeployRingStartY
+	xdef	_DeployShapes
+	xdef	_TerrainFlagTable
+	xdef	_StepTurns
 	xref	_SetGadgetClass
 	xref	_BeginGadgets
 	xref	_AddUiGadget
@@ -215,32 +201,30 @@ _ALV_70c96:
 _ALV_70c9c:
 	jmp	_FUN_5cfd8
 	dc.b	$00,$00
-_DAT_70ca4:
+_RaceMaxAge:
 	dc.b	$06,$40,$01,$45,$02,$0d,$02,$0d,$00,$c7,$00,$78
-_DAT_70cb0:
+_TerrainThinningFlags:
 	dc.b	$02
-_DAT_70cb1:
+_DeployMoveDirs:
 	dc.b	$08,$04,$06,$02,$08,$06,$04,$00,$08,$00,$06,$02,$08,$02,$00,$04
-_DAT_70cc1:
+_DeployRingDirs:
 	dc.b	$00,$00,$02,$06,$02,$02,$00,$04,$04,$04,$02,$06,$06,$06,$04,$00
-_DAT_70cd1:
+_CombatFacingOfDir:
 	dc.b	$07,$02,$03,$06
-_DAT_70cd5:
+_DeployRingStartX:
 	dc.b	$05,$04,$05,$06,$03,$08,$07,$02
-_DAT_70cdd:
+_DeployRingStartY:
 	dc.b	$03,$02,$02,$03,$00,$02,$05,$03
-_DAT_70ce5:
-	dc.b	$01
-_DAT_70ce6:
-	dc.b	$00,$01,$00,$01,$00,$02,$09,$03,$0a,$04,$0a,$00,$02,$00,$03,$01
-	dc.b	$04,$02,$05,$03,$06,$04,$07,$00,$06,$00,$07,$01,$08,$01,$00,$01
-	dc.b	$00,$01,$00,$03,$06,$04,$07,$05,$08,$06,$09,$07,$0a,$08,$0a,$00
-	dc.b	$06,$00,$07,$01,$08,$02,$09,$03,$0a,$04,$0a
-_DAT_70d21:
+_DeployShapes:
+	dc.b	$01,$00,$01,$00,$01,$00,$02,$09,$03,$0a,$04,$0a,$00,$02,$00,$03
+	dc.b	$01,$04,$02,$05,$03,$06,$04,$07,$00,$06,$00,$07,$01,$08,$01,$00
+	dc.b	$01,$00,$01,$00,$03,$06,$04,$07,$05,$08,$06,$09,$07,$0a,$08,$0a
+	dc.b	$00,$06,$00,$07,$01,$08,$02,$09,$03,$0a,$04,$0a
+_TerrainFlagTable:
 	dc.b	$00,$18,$11,$15,$01,$01,$60,$14,$08,$01,$00,$21,$71,$09,$06,$04
 	dc.b	$01,$09,$09,$08,$59,$00,$11,$11,$00,$00,$01,$11,$00,$00,$20,$20
 	dc.b	$00
-_DAT_70d42:
+_StepTurns:
 	dc.b	$00,$08,$07,$06,$01,$02,$00,$08,$07,$06,$01,$02,$00,$08,$01,$02
 	dc.b	$07,$06,$00,$07,$01,$08,$06,$02,$00,$01,$07,$08,$02,$06,$00,$08
 	dc.b	$07,$06,$05,$04,$00,$08,$01,$02,$03,$04

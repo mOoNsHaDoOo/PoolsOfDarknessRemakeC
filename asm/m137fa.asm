@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_13f5a
+	xdef	_MsgDoesNotWork
 	xref	_BuildTurnOrder
 	xref	_CombatMainLoop
 	xref	_CombatantTurn
@@ -19,7 +19,7 @@
 ; _CombatantTurn [$13a64-$13b8e] is implemented in C (src/)
 
 ; _PlayerCombatTurn [$13b8e-$13f5a] is implemented in C (src/)
-_LAB_13f5a:
+_MsgDoesNotWork:
 	dc.b	'That doesn'
 	dc.b	$27
 	dc.b	't work',0

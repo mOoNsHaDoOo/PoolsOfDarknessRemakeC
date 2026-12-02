@@ -4,134 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_CreateCharacter
-	xref	_DefaultCombatIcon
-	xref	_EditCombatIcon
-	xref	_AskCharacterName
-	xref	_RollStartingAge
-	xref	_PickRaceClassScreen
-	xref	_GrantStartingSpells
-	xref	_GiveStartingEquipment
-	xref	_ALV_70438
-	xref	_ALV_704d4
-	xref	_ALV_705d0
-	xref	_ALV_70a26
-	xref	_ALV_70be8
-	xref	_DAT_71ea6
-	xref	_EditorTextColour
-	xref	_CurrentPlayer
-	xref	_NewCharacter
+	xdef	_FmtSaveQuestion
+	xdef	_EmptySaveName
+	xref	_CreateCharacter
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _CreateCharacter   [$1fc9a]
-; called from: $70056, _LoadGameMenu
-; stack parameters: none
-;----------------------------------------------------------------------
-_CreateCharacter:
-	link.w	a5,#$fe42
-	movem.l	d2/a2,-(sp)
-	lea	-404(a5),a0
-	move.l	a0,_NewCharacter(a4)
-	clr.w	-(sp)
-	move.w	#$194,-(sp)
-	move.l	_NewCharacter(a4),-(sp)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	moveq	#0,d2
-	addq.w	#8,sp
-	bra.w	_LAB_1fcf8
-_LAB_1fcbe:
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_71ea6(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_DAT_71ea6(a4),a0
-	move.w	d1,-(sp)
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	asl.w	#4,d1
-	move.w	(sp)+,d0
-	add.w	d1,d0
-	addi.w	#$80,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	movea.l	_NewCharacter(a4),a0
-	adda.w	#$bf,a0
-	move.b	d0,0(a0,d1.w)
-	addq.b	#1,d2
-_LAB_1fcf8:
-	cmpi.b	#6,d2
-	bcs.w	_LAB_1fcbe
-	movea.l	_NewCharacter(a4),a0
-	move.b	#$32,179(a0)
-	movea.l	_NewCharacter(a4),a0
-	move.b	#$28,127(a0)
-	movea.l	_NewCharacter(a4),a0
-	clr.b	94(a0)
-	movea.l	_NewCharacter(a4),a0
-	move.b	#1,388(a0)
-	movea.l	_NewCharacter(a4),a0
-	move.b	#1,130(a0)
-	movea.l	_NewCharacter(a4),a0
-	move.b	#$d,189(a0)
-	move.w	#$a,_EditorTextColour(a4)
-	movea.l	_CurrentPlayer(a4),a2
-	jsr	_PickRaceClassScreen
-	tst.b	d0
-	beq.w	_LAB_1fddc
-	move.l	_NewCharacter(a4),-(sp)
-	jsr	_RollStartingAge
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_1fddc
-	move.l	_NewCharacter(a4),-(sp)
-	jsr	_AskCharacterName
-	tst.b	d0
-	addq.w	#4,sp
-	beq.w	_LAB_1fddc
-	jsr	_DefaultCombatIcon
-	jsr	_EditCombatIcon
-	tst.b	d0
-	beq.w	_LAB_1fddc
-	movea.l	_NewCharacter(a4),a0
-	move.b	#2,197(a0)
-	movea.l	_NewCharacter(a4),a0
-	move.b	#2,198(a0)
-	movea.l	_NewCharacter(a4),a0
-	adda.l	#$60,a0
-	move.l	a0,-(sp)
-	pea	_LAB_1fde8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-445(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#1,-(sp)
-	pea	-445(a5)
-	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
-	tst.b	d0
-	lea	14(sp),sp
-	beq.w	_LAB_1fddc
-	move.l	_NewCharacter(a4),-(sp)
-	jsr	_GrantStartingSpells
-	move.l	_NewCharacter(a4),-(sp)
-	jsr	_GiveStartingEquipment
-	pea	_LAB_1fdf1(pc)
-	move.l	_NewCharacter(a4),-(sp)
-	jsr	_ALV_70438(a4)                     ; far call -> _SaveCharacter
-	lea	16(sp),sp
-_LAB_1fddc:
-	move.l	a2,_CurrentPlayer(a4)
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_1fde8:
+; _CreateCharacter [$1fc9a-$1fde8] is implemented in C (src/)
+_FmtSaveQuestion:
 	dc.b	'Save %s?',0
-_LAB_1fdf1:
+_EmptySaveName:
 	dc.b	$00
 
 	end

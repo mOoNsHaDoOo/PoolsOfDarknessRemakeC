@@ -4,31 +4,31 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_26860
-	xdef	_LAB_26861
-	xdef	_LAB_26866
-	xdef	_LAB_2686b
-	xdef	_LAB_26870
-	xdef	_LAB_26875
-	xdef	_LAB_2687a
+	xdef	_EmptyWeaponText
+	xdef	_FmtWeapon1
+	xdef	_FmtWeapon2
+	xdef	_FmtWeapon3
+	xdef	_FmtWeapon4
+	xdef	_FmtWeapon5
+	xdef	_FmtWeapon6
 	xref	_EffectChangingWeaponPlus4
 
 	section	text,code
 
 ; _EffectChangingWeaponPlus4 [$26678-$26860] is implemented in C (src/)
-_LAB_26860:
+_EmptyWeaponText:
 	dc.b	$00
-_LAB_26861:
+_FmtWeapon1:
 	dc.b	'%s%s',0
-_LAB_26866:
+_FmtWeapon2:
 	dc.b	'%s%s',0
-_LAB_2686b:
+_FmtWeapon3:
 	dc.b	'%s%s',0
-_LAB_26870:
+_FmtWeapon4:
 	dc.b	'%s%s',0
-_LAB_26875:
+_FmtWeapon5:
 	dc.b	'%s%s',0
-_LAB_2687a:
+_FmtWeapon6:
 	dc.b	'%s%s',0
 	dc.b	$00
 

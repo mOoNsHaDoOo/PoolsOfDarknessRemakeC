@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_28c96
-	xdef	_LAB_28c9c
-	xdef	_LAB_28ca2
-	xdef	_LAB_28ca5
-	xdef	_LAB_28ca7
-	xdef	_LAB_28caa
-	xdef	_LAB_28caf
-	xdef	_LAB_28cb4
-	xdef	_LAB_28cb6
-	xdef	_LAB_28cb9
+	xdef	_MsgReadiedYes
+	xdef	_MsgReadiedNo
+	xdef	_MsgMagicMark
+	xdef	_MsgQuantitySpace
+	xdef	_FmtItemCount
+	xdef	_FmtItemWord1
+	xdef	_FmtItemWord2
+	xdef	_MsgWordSpace1
+	xdef	_MsgPluralSpace
+	xdef	_MsgWordSpace2
 	xref	_SetExploreFrameFlag
 	xref	_ApplyWeaponStats
 	xref	_ApplyArmorMovement
@@ -34,26 +34,26 @@
 ; _ApplyEncumbranceMovement [$289d6-$28a28] is implemented in C (src/)
 
 ; _PrintItemName [$28a28-$28c96] is implemented in C (src/)
-_LAB_28c96:
+_MsgReadiedYes:
 	dc.b	' Yes'
 	dc.b	$09,$00
-_LAB_28c9c:
+_MsgReadiedNo:
 	dc.b	$20,$4e,$6f,$09,$20,$00
-_LAB_28ca2:
+_MsgMagicMark:
 	dc.b	$2a,$20,$00
-_LAB_28ca5:
+_MsgQuantitySpace:
 	dc.b	$20,$00
-_LAB_28ca7:
+_FmtItemCount:
 	dc.b	$25,$64,$00
-_LAB_28caa:
+_FmtItemWord1:
 	dc.b	'%s%s',0
-_LAB_28caf:
+_FmtItemWord2:
 	dc.b	'%s%s',0
-_LAB_28cb4:
+_MsgWordSpace1:
 	dc.b	$20,$00
-_LAB_28cb6:
+_MsgPluralSpace:
 	dc.b	$73,$20,$00
-_LAB_28cb9:
+_MsgWordSpace2:
 	dc.b	$20,$00,$00
 
 	end

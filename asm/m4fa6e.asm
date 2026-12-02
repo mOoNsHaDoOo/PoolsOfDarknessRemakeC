@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4fb88
+	xdef	_FmtOnFile
 	xref	_LoadFromDisk
 
 	section	text,code
 
 ; _LoadFromDisk [$4fa6e-$4fb88] is implemented in C (src/)
-_LAB_4fb88:
+_FmtOnFile:
 	dc.b	$4f,$6e,$20,$27,$25,$73,$27,$00
 
 	end

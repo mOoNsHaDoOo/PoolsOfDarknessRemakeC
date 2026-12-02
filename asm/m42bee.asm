@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42c22
-	xdef	_LAB_42c42
+	xdef	_NoMsgIceStorm
+	xdef	_MsgGlobeProtected
 	xref	_SpellIceStorm
 	xref	_SpellMinorGlobe
 
 	section	text,code
 
 ; _SpellIceStorm [$42bee-$42c22] is implemented in C (src/)
-_LAB_42c22:
+_NoMsgIceStorm:
 	dc.b	$00,$00
 
 ; _SpellMinorGlobe [$42c24-$42c42] is implemented in C (src/)
-_LAB_42c42:
+_MsgGlobeProtected:
 	dc.b	'is protected',0
 	dc.b	$00
 

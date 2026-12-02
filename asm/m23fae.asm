@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgFightingSnakes
 	xref	_CancelIncomingEffect
 	xref	_AddEffectUnlessSuppressed
 	xref	_CancelDamageOfType
@@ -30,7 +31,7 @@
 ; _CurseEffect [$2404c-$24072] is implemented in C (src/)
 
 ; _SnakesEffect [$24072-$240c8] is implemented in C (src/)
-_LAB_240c8:
+_MsgFightingSnakes:
 	dc.b	'is fighting with snakes',0
 
 	end

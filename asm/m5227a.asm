@@ -4,174 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_GlibUnpackEntry
-	xdef	_LAB_525a8
-	xdef	_LAB_525c3
-	xref	_TextHuffmanTable
-	xref	_ResourceShift
-	xref	_BuildTextHuffman
+	xdef	_MsgConvertBadHeader
+	xdef	_MsgInvalidLibHeader
 	xref	_UnpackLZBlock
+	xref	_GlibUnpackEntry
 	xref	_GlibConvert
-	xref	_LzwInitTable
-	xref	_LzwUnpack
-	xref	_HuffmanDecode
-	xref	_ALV_70948
-	xref	_ALV_70a1a
-	xref	_ALV_70a20
-	xref	_DecodeTableBuffer
 
 	section	text,code
 
 ; _UnpackLZBlock [$5227a-$52290] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _GlibUnpackEntry   [$52290]
-; called from: _GlibConvert
-; stack parameters: 4(sp) word, 6(sp) long, 10(sp) long, 14(sp) long, 18(sp) word
-;----------------------------------------------------------------------
-_GlibUnpackEntry:
-	link.w	a5,#$fffe
-	movem.l	d2-d7/a2-a3,-(sp)
-	move.w	8(a5),d6
-	move.l	10(a5),d7
-	move.w	22(a5),d4
-	move.l	18(a5),d3
-	subi.l	#$10,d3
-	move.l	18(a5),d5
-	sub.l	14(a5),d5
-	move.w	d6,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	movea.l	d7,a3
-	adda.l	d0,a3
-	adda.l	#$10,a3
-	move.w	#2,-(sp)
-	pea	-2(a5)
-	move.l	a3,-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	movea.w	-2(a5),a0
-	add.l	a0,d5
-	move.l	d5,-(sp)
-	movea.l	d7,a0
-	pea	16(a0)
-	move.w	d6,-(sp)
-	jsr	_ResourceShift
-	move.w	d6,-(sp)
-	jsr	_ALV_70948(a4)                     ; far call -> _ResourceAddr
-	movea.l	d7,a3
-	adda.l	d0,a3
-	adda.l	#$10,a3
-	movea.l	d5,a2
-	adda.l	a3,a2
-	addq.l	#2,a2
-	cmpi.w	#3,d4
-	lea	24(sp),sp
-	bne.w	_LAB_52316
-	jsr	_TextHuffmanTable
-	move.l	d0,-(sp)
-	jsr	_LzwInitTable
-	addq.w	#4,sp
-	bra.w	_LAB_52320
-_LAB_52316:
-	cmpi.w	#4,d4
-	bne.w	_LAB_52320
-	jsr	_BuildTextHuffman
-_LAB_52320:
-	tst.l	d3
-	ble.w	_LAB_523cc
-	cmpi.l	#$2000,d3
-	ble.w	_LAB_52334
-	move.w	#$2000,d2
-	bra.w	_LAB_52336
-_LAB_52334:
-	move.w	d3,d2
-_LAB_52336:
-	move.w	d4,d0
-	bra.w	_LAB_523b0
-_LAB_5233a:
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70a1a(a4)                     ; far call -> _UnpackBits
-	movea.l	d0,a2
-	lea	10(sp),sp
-	bra.w	_LAB_523c0
-_LAB_5234c:
-	move.l	_DecodeTableBuffer(a4),-(sp)
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_HuffmanDecode
-	movea.l	d0,a2
-	lea	14(sp),sp
-	bra.w	_LAB_523c0
-_LAB_52362:
-	jsr	_TextHuffmanTable
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_LzwUnpack
-	movea.l	d0,a2
-	lea	14(sp),sp
-	bra.w	_LAB_523c0
-_LAB_5237a:
-	jsr	_TextHuffmanTable
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_HuffmanDecode
-	movea.l	d0,a2
-	lea	14(sp),sp
-	bra.w	_LAB_523c0
-_LAB_52392:
-	move.w	d2,-(sp)
-	move.l	a3,-(sp)
-	move.l	a2,-(sp)
-	jsr	_UnpackLZBlock
-	movea.l	d0,a2
-	lea	10(sp),sp
-	bra.w	_LAB_523c0
-_JTAB_523a4:
-	dc.w	_LAB_523c0-_LAB_523be
-	dc.w	_LAB_5233a-_LAB_523be
-	dc.w	_LAB_5234c-_LAB_523be
-	dc.w	_LAB_52362-_LAB_523be
-	dc.w	_LAB_5237a-_LAB_523be
-	dc.w	_LAB_52392-_LAB_523be
-_LAB_523b0:
-	cmpi.w	#6,d0
-	bcc.w	_LAB_523c0
-	add.w	d0,d0
-	move.w	_JTAB_523a4(pc,d0.w),d0
-_LAB_523bc:
-	jmp	_LAB_523be(pc,d0.w)
-_LAB_523be	equ	_LAB_523bc+2
-_LAB_523c0:
-	movea.w	d2,a0
-	adda.l	a0,a3
-	movea.w	d2,a0
-	sub.l	a0,d3
-	bra.w	_LAB_52320
-_LAB_523cc:
-	move.w	-2(a5),d0
-	ext.l	d0
-	neg.l	d0
-	move.l	d0,-(sp)
-	move.l	d7,d0
-	add.l	18(a5),d0
-	move.l	d0,-(sp)
-	move.w	d6,-(sp)
-	jsr	_ResourceShift
-	lea	10(sp),sp
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _GlibUnpackEntry [$52290-$523f0] is implemented in C (src/)
 
 ; _GlibConvert [$523f0-$525a8] is implemented in C (src/)
-_LAB_525a8:
+_MsgConvertBadHeader:
 	dc.b	'_LBConvert: Bad Lib Header',0
-_LAB_525c3:
+_MsgInvalidLibHeader:
 	dc.b	'Invalid library header',0
 
 	end

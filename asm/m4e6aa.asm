@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4ea82
-	xdef	_LAB_4ea85
-	xdef	_LAB_4ea89
-	xdef	_LAB_4ea8d
-	xdef	_LAB_4ea8f
-	xdef	_LAB_4ea93
-	xdef	_LAB_4eb40
-	xdef	_LAB_4ed08
+	xdef	_FmtString2
+	xdef	_FmtStringSpace
+	xdef	_FmtSpaces2
+	xdef	_TextSpace
+	xdef	_FmtSpaces22
+	xdef	_FmtStringSpace2
+	xdef	_FmtNumberPrompt
+	xdef	_FmtMessage
 	xdef	_NoteDuration
-	xdef	_LAB_4f19e
+	xdef	_MsgNoMemoryMLoad
 	xref	_InputString
 	xref	_InputNumber
 	xref	_SetAltRandomSeed
@@ -42,21 +42,21 @@
 	section	text,code
 
 ; _InputString [$4e6aa-$4ea82] is implemented in C (src/)
-_LAB_4ea82:
+_FmtString2:
 	dc.b	$25,$73,$00
-_LAB_4ea85:
+_FmtStringSpace:
 	dc.b	$25,$73,$20,$00
-_LAB_4ea89:
+_FmtSpaces2:
 	dc.b	$25,$2a,$20,$00
-_LAB_4ea8d:
+_TextSpace:
 	dc.b	$20,$00
-_LAB_4ea8f:
+_FmtSpaces22:
 	dc.b	$25,$2a,$20,$00
-_LAB_4ea93:
+_FmtStringSpace2:
 	dc.b	$25,$73,$20,$00,$00
 
 ; _InputNumber [$4ea98-$4eb40] is implemented in C (src/)
-_LAB_4eb40:
+_FmtNumberPrompt:
 	dc.b	$25,$72,$00,$00
 
 ; _SetAltRandomSeed [$4eb44-$4eb62] is implemented in C (src/)
@@ -74,7 +74,7 @@ _LAB_4eb40:
 ; _PopMessageWindow [$4ec00-$4ec0c] is implemented in C (src/)
 
 ; _PrintMessageV [$4ec0c-$4ed08] is implemented in C (src/)
-_LAB_4ed08:
+_FmtMessage:
 	dc.b	$25,$72,$00,$00
 
 ; _PrintMessage [$4ed0c-$4ed1c] is implemented in C (src/)
@@ -150,7 +150,7 @@ _LAB_4f0f8:
 	rts
 
 ; _ReadMusicFile [$4f100-$4f19e] is implemented in C (src/)
-_LAB_4f19e:
+_MsgNoMemoryMLoad:
 	dc.b	'Insufficient memory in MLoad',0
 	dc.b	$00
 

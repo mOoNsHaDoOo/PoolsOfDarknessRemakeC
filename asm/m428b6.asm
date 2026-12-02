@@ -4,128 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_SpellFear
-	xref	_SpellDuration
-	xref	_FindConeTargets
-	xref	_ALV_70120
-	xref	_ALV_70162
-	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_CurrentPlayer
-	xref	_SpellTargets
-	xref	_GameMode
-	xref	_DAT_76c50
-	xref	_TargetY
-	xref	_SpellTargetCount
-	xref	_AreaSpell
+	xdef	_MsgFleesInTerror
+	xdef	_MsgFearUnaffected
+	xref	_SpellFear
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellFear   [$428b6]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellFear:
-	link.w	a5,#$fffc
-	movem.l	d2-d3/a2-a3,-(sp)
-	move.b	#1,_AreaSpell(a4)
-	cmpi.b	#5,_GameMode(a4)
-	beq.w	_LAB_428d4
-_LAB_428cc:
-	movem.l	(sp)+,d2-d3/a2-a3
-	unlk	a5
-	rts
-_LAB_428d4:
-	movea.l	_CurrentPlayer(a4),a3
-	move.w	#6,-(sp)
-	move.w	#3,-(sp)
-	move.b	_TargetY(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	a3,-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_FindConeTargets
-	moveq	#1,d2
-	lea	12(sp),sp
-	bra.w	_LAB_429ba
-_LAB_42916:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	movea.l	0(a0,d0.l),a2
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
-	move.b	d0,d3
-	tst.b	d3
-	addq.w	#8,sp
-	bne.w	_LAB_429a2
-	pea	_LAB_429ca(pc)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$54,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$6f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70162(a4)                     ; far call -> _ApplySpellEffect
-	pea	-4(a5)
-	move.w	#$6f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	30(sp),sp
-	beq.w	_LAB_429a0
-	movea.l	64(a2),a0
-	move.b	#1,18(a0)
-	move.b	#1,389(a2)
-	move.b	147(a2),d0
-	andi.b	#$80,d0
-	bne.w	_LAB_42998
-	move.b	#$b3,147(a2)
-_LAB_42998:
-	movea.l	64(a2),a0
-	clr.l	12(a0)
-_LAB_429a0:
-	bra.w	_LAB_429b8
-_LAB_429a2:
-	move.w	#1,-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_429da(pc)
-	move.l	a2,-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	lea	12(sp),sp
-_LAB_429b8:
-	addq.b	#1,d2
-_LAB_429ba:
-	cmp.b	_SpellTargetCount(a4),d2
-	bls.w	_LAB_42916
-	clr.b	_AreaSpell(a4)
-	bra.w	_LAB_428cc
-_LAB_429ca:
+; _SpellFear [$428b6-$429ca] is implemented in C (src/)
+_MsgFleesInTerror:
 	dc.b	'flees in terror',0
-_LAB_429da:
+_MsgFearUnaffected:
 	dc.b	'is unaffected',0
 
 	end

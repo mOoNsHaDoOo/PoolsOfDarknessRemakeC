@@ -4,256 +4,41 @@
 
 	include	"pod.i"
 
-	xdef	_ShowCombatStats
+	xdef	_LabelHitPoints
+	xdef	_LabelArmorClass
+	xdef	_LabelEncumbrance
+	xdef	_LabelThac0
+	xdef	_LabelMovement
+	xdef	_FmtDamageDice
+	xdef	_FmtPlusBonus
+	xdef	_FmtMinusBonus
+	xdef	_LabelDamage
 	xref	_ShowMoney
-	xref	_ALV_701c8
-	xref	_ALV_701ce
-	xref	_ALV_701e0
-	xref	_ALV_701e6
-	xref	_ALV_701ec
-	xref	_ALV_701f2
-	xref	_ALV_7036c
-	xref	_ALV_703a2
-	xref	_ALV_703a8
-	xref	_ALV_7057c
-	xref	_ALV_705d0
-	xref	_ALV_70a8c
-	xref	_ALV_70be8
-	xref	_CurrentPlayer
+	xref	_ShowCombatStats
 
 	section	text,code
 
 ; _ShowMoney [$30f1c-$30fe0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ShowCombatStats   [$30fe0]
-; called from: $703ce, _ModifyCharacter, _RollAbilityScores, _ShowCharacterSheet
-; stack parameters: none
-;----------------------------------------------------------------------
-_ShowCombatStats:
-	link.w	a5,#$ffd6
-	movem.l	d2/a2,-(sp)
-	movea.l	_CurrentPlayer(a4),a2
-	move.l	a2,-(sp)
-	jsr	_ALV_701e6(a4)                     ; far call -> _RecalcStats
-	pea	_LAB_31284(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#3,-(sp)
-	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.w	#3,-(sp)
-	move.w	#$25,-(sp)
-	move.w	#3,-(sp)
-	move.w	#$1f,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#3,-(sp)
-	move.w	#$1f,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_701ce(a4)                     ; far call -> _PrintHitPoints
-	pea	_LAB_31290(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	cmpi.b	#1,391(a2)
-	lea	48(sp),sp
-	bcs.w	_LAB_3105e
-	cmpi.b	#$32,391(a2)
-	bhi.w	_LAB_3105e
-	moveq	#$10,d2
-	bra.w	_LAB_31088
-_LAB_3105e:
-	cmpi.b	#$33,391(a2)
-	bcs.w	_LAB_31072
-	cmpi.b	#$3c,391(a2)
-	bhi.w	_LAB_31072
-	moveq	#$11,d2
-	bra.w	_LAB_31088
-_LAB_31072:
-	cmpi.b	#$3d,391(a2)
-	bcs.w	_LAB_31086
-	cmpi.b	#$45,391(a2)
-	bhi.w	_LAB_31086
-	moveq	#$10,d2
-	bra.w	_LAB_31088
-_LAB_31086:
-	moveq	#$f,d2
-_LAB_31088:
-	move.w	#$11,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#$f,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	move.w	#$11,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_701c8(a4)                     ; far call -> _PrintArmorClass
-	pea	_LAB_3129c(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.w	86(a2),-(sp)
-	jsr	_ALV_701f2(a4)                     ; far call -> _WordToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#5,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
-	pea	-41(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#$21,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	54(sp),sp
-	pea	_LAB_312a8(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	-41(a5)
-	moveq	#0,d0
-	move.b	390(a2),d0
-	moveq	#$3c,d1
-	sub.w	d0,d1
-	move.w	d1,-(sp)
-	jsr	_ALV_7057c(a4)                     ; far call -> _IntToText
-	move.w	#2,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
-	pea	-41(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$10,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_312b0(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.l	a2,-(sp)
-	jsr	_ALV_701e0(a4)                     ; far call -> _ComputeMovement
-	lea	52(sp),sp
-	moveq	#0,d0
-	move.b	402(a2),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.w	#3,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
-	pea	-41(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$12,-(sp)
-	move.w	#$23,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	moveq	#0,d0
-	move.b	397(a2),d0
-	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	moveq	#0,d0
-	move.b	395(a2),d0
-	move.w	d0,-(sp)
-	pea	_LAB_312b9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	10(sp),sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	tst.b	399(a2)
-	lea	34(sp),sp
-	ble.w	_LAB_31206
-	move.b	399(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	pea	_LAB_312bf(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_31206:
-	tst.b	399(a2)
-	bge.w	_LAB_31240
-	move.b	399(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70a8c(a4)                     ; far call -> _Abs
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	pea	_LAB_312c5(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_31240:
-	pea	_LAB_312cb(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$13,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.w	#7,-(sp)
-	pea	-41(a5)
-	jsr	_ALV_703a8(a4)                     ; far call -> _PadLeft
-	pea	-41(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#$13,-(sp)
-	move.w	#$b,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	30(sp),sp
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_31284:
+; _ShowCombatStats [$30fe0-$31284] is implemented in C (src/)
+_LabelHitPoints:
 	dc.b	'Hit Points ',0
-_LAB_31290:
+_LabelArmorClass:
 	dc.b	'Armor Class',0
-_LAB_3129c:
+_LabelEncumbrance:
 	dc.b	'Encumbrance',0
-_LAB_312a8:
+_LabelThac0:
 	dc.b	'THAC0'
 	dc.b	$09,$20,$00
-_LAB_312b0:
+_LabelMovement:
 	dc.b	'Movement',0
-_LAB_312b9:
+_FmtDamageDice:
 	dc.b	'%dd%s',0
-_LAB_312bf:
+_FmtPlusBonus:
 	dc.b	'%s+%s',0
-_LAB_312c5:
+_FmtMinusBonus:
 	dc.b	'%s-%s',0
-_LAB_312cb:
+_LabelDamage:
 	dc.b	'Damage',0
 
 	end

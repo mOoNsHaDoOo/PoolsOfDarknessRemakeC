@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ConHitPointBonus
 	xdef	_LAB_2bb82
 	xdef	_LAB_2bb83
 	xdef	_LAB_2bb8b
@@ -60,6 +59,7 @@
 	xref	_RemoveCurrentMember
 	xref	_CanAdvanceLevel
 	xref	_AnimateSpellBurst
+	xref	_ConHitPointBonus
 	xref	_ClearLoadedMonsters
 	xref	_LoadMissileFrameForDir
 	xref	_PercentChance
@@ -80,85 +80,7 @@
 
 ; _AnimateSpellBurst [$2b6c6-$2b8f0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ConHitPointBonus   [$2b8f0]
-; called from: $702cc, _CommitModifyCharacter, _MaxPossibleHitPoints, _SpellRestoration
-; stack parameters: 4(sp) ptr, 8(sp) byte
-;----------------------------------------------------------------------
-_ConHitPointBonus:
-	movem.l	d2-d4/a2,-(sp)
-	movea.l	20(sp),a2
-	move.b	25(sp),d3
-	moveq	#0,d0
-	move.b	121(a2),d0
-	bra.w	_LAB_2b964
-_LAB_2b904:
-	moveq	#-2,d2
-	bra.w	_LAB_2b976
-_LAB_2b908:
-	moveq	#-1,d2
-	bra.w	_LAB_2b976
-_LAB_2b90c:
-	moveq	#0,d2
-	bra.w	_LAB_2b976
-_LAB_2b910:
-	moveq	#1,d2
-	bra.w	_LAB_2b976
-_LAB_2b914:
-	moveq	#2,d2
-	bra.w	_LAB_2b976
-_LAB_2b918:
-	cmpi.b	#2,d3
-	beq.w	_LAB_2b930
-	cmpi.b	#4,d3
-	beq.w	_LAB_2b930
-	cmpi.b	#3,d3
-	beq.w	_LAB_2b930
-	cmpi.b	#1,d3
-	bne.w	_LAB_2b93e
-_LAB_2b930:
-	moveq	#0,d0
-	move.b	121(a2),d0
-	subi.w	#$e,d0
-	move.b	d0,d2
-	bra.w	_LAB_2b940
-_LAB_2b93e:
-	moveq	#2,d2
-_LAB_2b940:
-	bra.w	_LAB_2b976
-_JTAB_2b942:
-	dc.w	_LAB_2b904-_LAB_2b974
-	dc.w	_LAB_2b908-_LAB_2b974
-	dc.w	_LAB_2b908-_LAB_2b974
-	dc.w	_LAB_2b908-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b90c-_LAB_2b974
-	dc.w	_LAB_2b910-_LAB_2b974
-	dc.w	_LAB_2b914-_LAB_2b974
-	dc.w	_LAB_2b918-_LAB_2b974
-	dc.w	_LAB_2b918-_LAB_2b974
-	dc.w	_LAB_2b918-_LAB_2b974
-_LAB_2b964:
-	subq.w	#3,d0
-	cmpi.w	#$11,d0
-	bcc.w	_LAB_2b976
-	add.w	d0,d0
-	move.w	_JTAB_2b942(pc,d0.w),d0
-_LAB_2b972:
-	jmp	_LAB_2b974(pc,d0.w)
-_LAB_2b974	equ	_LAB_2b972+2
-_LAB_2b976:
-	move.b	d2,d4
-	move.b	d4,d0
-	ext.w	d0
-	movem.l	(sp)+,d2-d4/a2
-	rts
+; _ConHitPointBonus [$2b8f0-$2b982] is implemented in C (src/)
 
 ; _ClearLoadedMonsters [$2b982-$2b99a] is implemented in C (src/)
 

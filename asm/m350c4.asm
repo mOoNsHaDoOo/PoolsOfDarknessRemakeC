@@ -4,24 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_350c4
-	xdef	_LAB_350c7
-	xdef	_LAB_351cc
+	xdef	_FmtListText7
+	xdef	_FmtListText8
+	xdef	_MsgInsertSaveDisk
+	xdef	_SaveDiskMenuText
 	xref	_ListBoxMove
 	xref	_RequestSaveDisk
 
 	section	text,code
-_LAB_350c4:
+_FmtListText7:
 	dc.b	$25,$73,$00
-_LAB_350c7:
+_FmtListText8:
 	dc.b	$25,$73,$00
 
 ; _ListBoxMove [$350ca-$3516c] is implemented in C (src/)
 
 ; _RequestSaveDisk [$3516c-$351cc] is implemented in C (src/)
-_LAB_351cc:
+_MsgInsertSaveDisk:
 	dc.b	'Please insert disk 3.',0
-_LAB_351e2:
+_SaveDiskMenuText:
 	dc.b	'Ok Exit',0
 
 	end

@@ -4,11 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_38790
-	xdef	_LAB_38792
-	xdef	_AddPartyListGadget
-	xdef	_LAB_38ce6
-	xdef	_LAB_38ce7
+	xdef	_StrSpace
+	xdef	_FmtString
+	xdef	_EmptyString3
+	xdef	_FmtConcat
 	xref	_WaitPressReturn
 	xref	_PressReturnMenu
 	xref	_MenuAlloc
@@ -21,19 +20,12 @@
 	xref	_TargetMapClickHandler
 	xref	_PartyListClickCurrent
 	xref	_PartyListClickChosen
+	xref	_AddPartyListGadget
 	xref	_InvalidateMenuBar
 	xref	_PrepareMenuBar
 	xref	_SetMenuWordCount
 	xref	_MenuWordCount
 	xref	_BuildMenuHotkeys
-	xref	_ALV_70b4c
-	xref	_ALV_70b6a
-	xref	_MenuMode
-	xref	_DAT_74f2a
-	xref	_DAT_74f2c
-	xref	_MenuWordCountVar
-	xref	_PartyList
-	xref	_PartyListCount
 
 	section	text,code
 
@@ -54,9 +46,9 @@
 ; _AddMenuWordGadgets [$385d0-$386a4] is implemented in C (src/)
 
 ; _AddMenuBarGadgets [$386a4-$38790] is implemented in C (src/)
-_LAB_38790:
+_StrSpace:
 	dc.b	$20,$00
-_LAB_38792:
+_FmtString:
 	dc.b	$25,$73,$00,$00
 
 ; _TargetMapClickHandler [$38796-$387da] is implemented in C (src/)
@@ -65,105 +57,7 @@ _LAB_38792:
 
 ; _PartyListClickChosen [$388ac-$3896e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AddPartyListGadget   [$3896e]
-; called from: $704f4, _ChooseCharMenuChoice, _ExploreMenuChoice, _PartyMenuGadgets, _WaitContinue
-; stack parameters: 4(sp) word, 6(sp) word
-;----------------------------------------------------------------------
-_AddPartyListGadget:
-	movem.l	d2-d3/a2,-(sp)
-	move.w	16(sp),d3
-	move.w	18(sp),d2
-	movea.l	_PartyList(a4),a2
-	clr.w	_PartyListCount(a4)
-_LAB_38982:
-	move.l	a2,d0
-	beq.w	_LAB_38996
-	cmpi.w	#9,_PartyListCount(a4)
-	bge.w	_LAB_38996
-	movea.l	(a2),a2
-	addq.w	#1,_PartyListCount(a4)
-	bra.w	_LAB_38982
-_LAB_38996:
-	tst.b	_DAT_74f2c(a4)
-	bne.w	_LAB_389c0
-	move.w	_DAT_74f2a(a4),d0
-	cmp.w	_PartyListCount(a4),d0
-	beq.w	_LAB_389bc
-	move.w	_PartyListCount(a4),d0
-	asl.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	#$2a,-(sp)
-	move.w	_MenuWordCountVar(a4),-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#6,sp
-_LAB_389bc:
-	bra.w	_LAB_38a70
-_LAB_389c0:
-	cmpi.w	#7,_MenuMode(a4)
-	bne.w	_LAB_389fa
-	clr.w	-(sp)
-	pea	_PartyListClickChosen
-	move.w	#$22,-(sp)
-	move.w	#$a0,d0
-	sub.w	d2,d0
-	move.w	#$1fe0,d1
-	sub.w	d0,d1
-	move.w	d1,-(sp)
-	move.w	_PartyListCount(a4),d0
-	asl.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	move.w	d3,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	18(sp),sp
-	bra.w	_LAB_38a70
-_LAB_389fa:
-	cmpi.w	#9,_MenuMode(a4)
-	beq.w	_LAB_38a0a
-	cmpi.w	#$c,_MenuMode(a4)
-	bne.w	_LAB_38a40
-_LAB_38a0a:
-	clr.w	-(sp)
-	move.w	#$14,-(sp)
-	pea	_PartyListClickCurrent
-	move.w	#$22,-(sp)
-	move.w	#$a0,d0
-	sub.w	d2,d0
-	move.w	#$1fe0,d1
-	sub.w	d0,d1
-	move.w	d1,-(sp)
-	move.w	_PartyListCount(a4),d0
-	asl.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	move.w	d3,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	20(sp),sp
-	bra.w	_LAB_38a70
-_LAB_38a40:
-	clr.w	-(sp)
-	pea	_PartyListClickCurrent
-	move.w	#$22,-(sp)
-	move.w	#$a0,d0
-	sub.w	d2,d0
-	move.w	#$1fe0,d1
-	sub.w	d0,d1
-	move.w	d1,-(sp)
-	move.w	_PartyListCount(a4),d0
-	asl.w	#2,d0
-	move.w	d0,-(sp)
-	move.w	d2,-(sp)
-	move.w	d3,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70b4c(a4)                     ; far call -> _AddUiGadget
-	lea	18(sp),sp
-_LAB_38a70:
-	move.w	_PartyListCount(a4),_DAT_74f2a(a4)
-	movem.l	(sp)+,d2-d3/a2
-	rts
+; _AddPartyListGadget [$3896e-$38a7c] is implemented in C (src/)
 
 ; _InvalidateMenuBar [$38a7c-$38a84] is implemented in C (src/)
 
@@ -174,9 +68,9 @@ _LAB_38a70:
 ; _MenuWordCount [$38b7a-$38b80] is implemented in C (src/)
 
 ; _BuildMenuHotkeys [$38b80-$38ce6] is implemented in C (src/)
-_LAB_38ce6:
+_EmptyString3:
 	dc.b	$00
-_LAB_38ce7:
+_FmtConcat:
 	dc.b	'%s%s',0
 
 	end

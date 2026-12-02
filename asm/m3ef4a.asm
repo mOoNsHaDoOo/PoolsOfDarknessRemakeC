@@ -4,219 +4,40 @@
 
 	include	"pod.i"
 
-	xdef	_JournalWordCheck
-	xref	_DecodeJournalWord
-	xref	_ALV_701ec
-	xref	_ALV_7036c
-	xref	_ALV_7037e
-	xref	_ALV_703a2
-	xref	_ALV_705ac
-	xref	_ALV_705d0
-	xref	_ALV_706cc
-	xref	_ALV_70822
-	xref	_ALV_70ac2
-	xref	_ALV_70be8
-	xref	_DAT_7236a
-	xref	_DAT_77924
-	xref	_DAT_77925
-	xref	_DAT_77926
-	xref	_DAT_77927
-	xref	_DAT_77928
-	xref	_ProtectionTries
-	xref	_ProtectionAnswer
-	xref	_DAT_77b4e
-	xref	_ProtectionWordIndex
-	xref	_DAT_77b50
+	xdef	_JournalNoAnswer
+	xdef	_MsgJournalPage
+	xdef	_FmtJournalPage
+	xdef	_JournalOpenParen
+	xdef	_JournalCloseParen
+	xdef	_MsgJournalWordNumber
+	xdef	_FmtJournalWord
+	xdef	_JournalWordTabs
+	xdef	_MsgJournalTypeAny
+	xdef	_PromptJournalEnter
+	xref	_JournalWordCheck
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _JournalWordCheck   [$3ef4a]
-; called from: $7062c, _GameMain
-; stack parameters: none
-;----------------------------------------------------------------------
-_JournalWordCheck:
-	link.w	a5,#$ffd6
-	movem.l	d2,-(sp)
-	move.w	#5,-(sp)
-	pea	_DAT_77924(a4)
-	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
-	jsr	_ALV_70822(a4)                     ; far call -> _DrawPlainFrame
-	clr.b	_ProtectionTries(a4)
-	addq.w	#6,sp
-_LAB_3ef68:
-	addq.b	#1,_ProtectionTries(a4)
-	pea	_LAB_3f16e(pc)
-	pea	_ProtectionAnswer(a4)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.b	#1,_DAT_77925(a4)
-	move.w	#$15,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _Random
-	move.b	d0,_DAT_77b4e(a4)
-	lea	10(sp),sp
-_LAB_3ef8e:
-	move.w	#3,-(sp)
-	jsr	_ALV_705ac(a4)                     ; far call -> _Random
-	move.b	d0,_ProtectionWordIndex(a4)
-	addq.w	#2,sp
-	moveq	#0,d0
-	move.b	_DAT_77b4e(a4),d0
-	muls.w	#$14,d0
-	moveq	#0,d1
-	move.b	_ProtectionWordIndex(a4),d1
-	add.l	d1,d0
-	lea	_DAT_7236a(a4),a0
-	cmpi.b	#$ff,5(a0,d0.l)
-	beq.w	_LAB_3ef8e
-	moveq	#0,d0
-	move.b	_DAT_77b4e(a4),d0
-	muls.w	#$14,d0
-	moveq	#0,d1
-	move.b	_ProtectionWordIndex(a4),d1
-	asl.l	#2,d1
-	add.l	d1,d0
-	lea	_DAT_7236a(a4),a0
-	move.l	8(a0,d0.l),-(sp)
-	pea	_ProtectionAnswer(a4)
-	jsr	_DecodeJournalWord
-	pea	_LAB_3f16f(pc)
-	clr.w	-(sp)
-	move.w	#$b,-(sp)
-	move.w	#2,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_3f189(pc)
-	moveq	#0,d0
-	move.b	_DAT_77b4e(a4),d0
-	muls.w	#$14,d0
-	lea	_DAT_7236a(a4),a0
-	moveq	#0,d1
-	move.b	4(a0,d0.l),d1
-	move.w	d1,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	_LAB_3f186(pc)
-	pea	_LAB_3f17f(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	16(sp),sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#7,-(sp)
-	move.w	#2,-(sp)
-	move.w	#$11,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_3f190(pc)
-	clr.w	-(sp)
-	move.w	#$b,-(sp)
-	move.w	#4,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_3f1a6(pc)
-	moveq	#0,d0
-	move.b	_DAT_77b4e(a4),d0
-	muls.w	#$14,d0
-	moveq	#0,d1
-	move.b	_ProtectionWordIndex(a4),d1
-	add.l	d1,d0
-	lea	_DAT_7236a(a4),a0
-	moveq	#0,d1
-	move.b	5(a0,d0.l),d1
-	move.w	d1,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	_LAB_3f1a1(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#7,-(sp)
-	move.w	#4,-(sp)
-	move.w	#$13,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	56(sp),sp
-	pea	_LAB_3f1aa(pc)
-	clr.w	-(sp)
-	move.w	#$b,-(sp)
-	move.w	#6,-(sp)
-	move.w	#3,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.w	#8,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#8,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	moveq	#0,d0
-	move.b	_DAT_77b4e(a4),d0
-	muls.w	#$14,d0
-	lea	_DAT_7236a(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-41(a5)
-	jsr	_DecodeJournalWord
-	pea	-41(a5)
-	clr.w	-(sp)
-	move.w	#7,-(sp)
-	move.w	#8,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	move.w	#$14,-(sp)
-	clr.w	-(sp)
-	move.w	#9,-(sp)
-	pea	_LAB_3f1be(pc)
-	jsr	_ALV_7037e(a4)                     ; far call -> _InputTextLine
-	lea	10(sp),sp
-	move.l	d0,-(sp)
-	pea	_DAT_77b50(a4)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.b	#1,_DAT_77926(a4)
-	lea	48(sp),sp
-	cmpi.b	#3,_ProtectionTries(a4)
-	beq.w	_LAB_3f13e
-	pea	_ProtectionAnswer(a4)
-	pea	_ProtectionAnswer(a4)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_3ef68
-_LAB_3f13e:
-	move.b	#1,_DAT_77927(a4)
-	pea	_ProtectionAnswer(a4)
-	pea	_ProtectionAnswer(a4)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_3f15a
-	moveq	#1,d2
-	bra.w	_LAB_3f15c
-_LAB_3f15a:
-	moveq	#0,d2
-_LAB_3f15c:
-	move.b	#1,_DAT_77928(a4)
-	moveq	#0,d0
-	move.b	d2,d0
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
-_LAB_3f16e:
+; _JournalWordCheck [$3ef4a-$3f16e] is implemented in C (src/)
+_JournalNoAnswer:
 	dc.b	$00
-_LAB_3f16f:
+_MsgJournalPage:
 	dc.b	' journal, page ',0
-_LAB_3f17f:
+_FmtJournalPage:
 	dc.b	'%s%s%s',0
-_LAB_3f186:
+_JournalOpenParen:
 	dc.b	$20,$28,$00
-_LAB_3f189:
+_JournalCloseParen:
 	dc.b	$29,$09,$09,$09,$09,$20,$00
-_LAB_3f190:
+_MsgJournalWordNumber:
 	dc.b	' what is word # ',0
-_LAB_3f1a1:
+_FmtJournalWord:
 	dc.b	'%s%s',0
-_LAB_3f1a6:
+_JournalWordTabs:
 	dc.b	$09,$09,$20,$00
-_LAB_3f1aa:
+_MsgJournalTypeAny:
 	dc.b	' type anything.    ',0
-_LAB_3f1be:
+_PromptJournalEnter:
 	dc.b	'Enter ',0
 	dc.b	$00
 

@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_SoundsFileName
 	xref	_ReadSoundsFile
 	xref	_LoadSounds
 
@@ -12,7 +13,7 @@
 ; _ReadSoundsFile [$3fc9c-$3fcc0] is implemented in C (src/)
 
 ; _LoadSounds [$3fcc0-$3fce8] is implemented in C (src/)
-_LAB_3fce8:
+_SoundsFileName:
 	dc.b	'sounds.glb',0
 	dc.b	$00
 

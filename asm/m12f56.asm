@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1318a
-	xdef	_LAB_13196
+	xdef	_MsgHasScribed
+	xdef	_MsgHasScribed2
 	xref	_ScribeNextScroll
 
 	section	text,code
 
 ; _ScribeNextScroll [$12f56-$1318a] is implemented in C (src/)
-_LAB_1318a:
+_MsgHasScribed:
 	dc.b	'has scribed',0
-_LAB_13196:
+_MsgHasScribed2:
 	dc.b	'has scribed',0
 
 	end

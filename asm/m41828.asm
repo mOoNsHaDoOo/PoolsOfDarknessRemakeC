@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsPraying
 	xref	_SpellPrayer
 
 	section	text,code
 
 ; _SpellPrayer [$41828-$4186a] is implemented in C (src/)
-_LAB_4186a:
+_MsgIsPraying:
 	dc.b	'is praying',0
 	dc.b	$00
 

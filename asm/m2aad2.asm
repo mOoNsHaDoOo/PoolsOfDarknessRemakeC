@@ -4,15 +4,17 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2ad26
-	xdef	_LAB_2ad2a
-	xdef	_LAB_2aebc
-	xdef	_LAB_2aec3
-	xdef	_LAB_2aeca
-	xdef	_LAB_2aecc
-	xdef	_LAB_2aece
-	xdef	_LAB_2aed6
-	xdef	_LAB_2aee4
+	xdef	_MsgPicCamp
+	xdef	_MsgPicAfterCombat
+	xdef	_FmtCoordinates
+	xdef	_FmtCoordsFacing
+	xdef	_MsgFacingSpace
+	xdef	_MsgPositionSpace
+	xdef	_FmtPositionTime
+	xdef	_FmtCamping
+	xdef	_MsgCamping
+	xdef	_FmtSearching
+	xdef	_MsgSearching
 	xref	_SpellCasterLevel
 	xref	_RedrawScreen
 	xref	_ShowPositionLine
@@ -22,29 +24,29 @@
 ; _SpellCasterLevel [$2aad2-$2ac02] is implemented in C (src/)
 
 ; _RedrawScreen [$2ac02-$2ad26] is implemented in C (src/)
-_LAB_2ad26:
+_MsgPicCamp:
 	dc.b	$50,$49,$43,$00
-_LAB_2ad2a:
+_MsgPicAfterCombat:
 	dc.b	$50,$49,$43,$00
 
 ; _ShowPositionLine [$2ad2e-$2aebc] is implemented in C (src/)
-_LAB_2aebc:
+_FmtCoordinates:
 	dc.b	'%d,%d ',0
-_LAB_2aec3:
+_FmtCoordsFacing:
 	dc.b	'%s%s%s',0
-_LAB_2aeca:
+_MsgFacingSpace:
 	dc.b	$20,$00
-_LAB_2aecc:
+_MsgPositionSpace:
 	dc.b	$20,$00
-_LAB_2aece:
+_FmtPositionTime:
 	dc.b	'%s%s:%s',0
-_LAB_2aed6:
+_FmtCamping:
 	dc.b	'%s%s',0
-_LAB_2aedb:
+_MsgCamping:
 	dc.b	' camping',0
-_LAB_2aee4:
+_FmtSearching:
 	dc.b	'%s%s',0
-_LAB_2aee9:
+_MsgSearching:
 	dc.b	' search',0
 	dc.b	$00
 

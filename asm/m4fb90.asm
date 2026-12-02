@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4fce4
-	xdef	_LAB_4fce8
-	xdef	_LAB_4fdd8
-	xdef	_LAB_4fe0a
+	xdef	_TextAllFiles
+	xdef	_TextDriveDF1b
+	xdef	_TileLibraryExt
+	xdef	_MsgNoMemoryDBInit
 	xref	_SetDiskPromptHook
 	xref	_ScanDiskDirFirst
 	xref	_ScanDirNextFiltered
@@ -21,9 +21,9 @@
 ; _SetDiskPromptHook [$4fb90-$4fbaa] is implemented in C (src/)
 
 ; _ScanDiskDirFirst [$4fbaa-$4fce4] is implemented in C (src/)
-_LAB_4fce4:
+_TextAllFiles:
 	dc.b	$2a,$2e,$2a,$00
-_LAB_4fce8:
+_TextDriveDF1b:
 	dc.b	$44,$46,$31,$00
 
 ; _ScanDirNextFiltered [$4fcec-$4fd7e] is implemented in C (src/)
@@ -33,11 +33,11 @@ _LAB_4fce8:
 ; _ShutdownHookNop2 [$4fd9a-$4fd9c] is implemented in C (src/)
 
 ; _LoadTileLibrary [$4fd9c-$4fdd8] is implemented in C (src/)
-_LAB_4fdd8:
+_TileLibraryExt:
 	dc.b	$54,$4c,$42,$00
 
 ; _AllocDBBuffer [$4fddc-$4fe0a] is implemented in C (src/)
-_LAB_4fe0a:
+_MsgNoMemoryDBInit:
 	dc.b	'Out of memory in DBInit',0
 
 	end

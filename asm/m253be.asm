@@ -4,6 +4,8 @@
 
 	include	"pod.i"
 
+	xdef	_MsgLosesIntellect
+	xdef	_MsgLostASpell3
 	xref	_EffectHalveDamageKindLow
 	xref	_EffectHalveDamageKind80
 	xref	_IntellectDrain
@@ -15,9 +17,9 @@
 ; _EffectHalveDamageKind80 [$25402-$25442] is implemented in C (src/)
 
 ; _IntellectDrain [$25442-$254f6] is implemented in C (src/)
-_LAB_254f6:
+_MsgLosesIntellect:
 	dc.b	'loses intellect',0
-_LAB_25506:
+_MsgLostASpell3:
 	dc.b	'lost a spell',0
 	dc.b	$00
 

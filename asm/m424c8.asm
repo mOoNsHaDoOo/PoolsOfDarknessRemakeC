@@ -4,18 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_424fc
+	xdef	_NoMsgFlameStrike
+	xdef	_MsgIsRaised
 	xref	_SpellFlameStrike
 	xref	_SpellRaiseDead
 
 	section	text,code
 
 ; _SpellFlameStrike [$424c8-$424fc] is implemented in C (src/)
-_LAB_424fc:
+_NoMsgFlameStrike:
 	dc.b	$00,$00
 
 ; _SpellRaiseDead [$424fe-$4257a] is implemented in C (src/)
-_LAB_4257a:
+_MsgIsRaised:
 	dc.b	'is raised',0
 
 	end

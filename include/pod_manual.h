@@ -4,6 +4,5 @@
 #define POD_MANUAL_H
 
 
-BYTE ItemHoldsSpells(struct Item *it);
 
 #endif

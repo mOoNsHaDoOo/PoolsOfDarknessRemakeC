@@ -5,9 +5,9 @@
 	include	"pod.i"
 
 	xdef	_ShutdownSystem
-	xdef	_LAB_4e588
-	xdef	_LAB_4e5b4
-	xdef	_LAB_4e672
+	xdef	_PrintFmtCommands
+	xdef	_FmtNested2
+	xdef	_FmtError
 	xref	_InitSystem
 	xref	_InputPending
 	xref	_FlushInput
@@ -97,15 +97,15 @@ _ShutdownSystem:
 ; _PrintFmtPutChar [$4e538-$4e562] is implemented in C (src/)
 
 ; _PrintFormatted [$4e562-$4e588] is implemented in C (src/)
-_LAB_4e588:
+_PrintFmtCommands:
 	dc.b	$76,$6b,$61,$00
 
 ; _PrintAtColour [$4e58c-$4e5b4] is implemented in C (src/)
-_LAB_4e5b4:
+_FmtNested2:
 	dc.b	$25,$72,$00,$00
 
 ; _ShowError [$4e5b8-$4e672] is implemented in C (src/)
-_LAB_4e672:
+_FmtError:
 	dc.b	'Error: %r',0
 
 	end

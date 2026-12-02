@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_21c42
+	xdef	_CombatPicFileName
 	xref	_UpdateAfterMove
 	xref	_AddAreaMonsterGroup
 
@@ -13,7 +13,7 @@
 ; _UpdateAfterMove [$2199c-$21a2a] is implemented in C (src/)
 
 ; _AddAreaMonsterGroup [$21a2a-$21c42] is implemented in C (src/)
-_LAB_21c42:
+_CombatPicFileName:
 	dc.b	'CPIC',0
 	dc.b	$00
 

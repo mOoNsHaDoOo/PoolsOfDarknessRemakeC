@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1a404
+	xdef	_FmtRangeValue
 	xref	_IsBackstab
 	xref	_ShowMissileAttack
 	xref	_ComputeEnemyStrength
@@ -25,7 +25,7 @@
 ; _ConfirmAttack [$1a1f4-$1a252] is implemented in C (src/)
 
 ; _AimMenu [$1a252-$1a404] is implemented in C (src/)
-_LAB_1a404:
+_FmtRangeValue:
 	dc.b	'%s%d ',0
 
 	end

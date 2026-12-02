@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsWeakened
 	xref	_CurrentWeaponItem
 	xref	_ProtNormalMissilesEffect
 	xref	_SlowEffect
@@ -18,7 +19,7 @@
 ; _SlowEffect [$24d00-$24d2a] is implemented in C (src/)
 
 ; _StrengthDrainEffect [$24d2a-$24d9c] is implemented in C (src/)
-_LAB_24d9c:
+_MsgIsWeakened:
 	dc.b	'is weakened',0
 
 	end

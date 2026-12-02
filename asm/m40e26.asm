@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40e56
-	xdef	_LAB_40e76
+	xdef	_NoMsgSpiritualHammer
+	xdef	_MsgIsInvisible
 	xref	_SpellSpiritualHammer
 	xref	_SpellInvisibility
 
 	section	text,code
 
 ; _SpellSpiritualHammer [$40e26-$40e56] is implemented in C (src/)
-_LAB_40e56:
+_NoMsgSpiritualHammer:
 	dc.b	$00,$00
 
 ; _SpellInvisibility [$40e58-$40e76] is implemented in C (src/)
-_LAB_40e76:
+_MsgIsInvisible:
 	dc.b	'is invisible',0
 	dc.b	$00
 

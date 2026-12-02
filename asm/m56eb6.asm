@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_StrAudioDevice
 	xref	_InputMouseClick
 	xref	_InputMouseRelease
 	xref	_InputMousePos
@@ -33,7 +34,7 @@
 ; _InitAudioRequests [$56f10-$5703e] is implemented in C (src/)
 
 ; _OpenAudio [$5703e-$5708e] is implemented in C (src/)
-_LAB_5708e:
+_StrAudioDevice:
 	dc.b	'audio.device',0
 	dc.b	$00
 

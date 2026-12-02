@@ -4,174 +4,23 @@
 
 	include	"pod.i"
 
-	xdef	_FreeBlockMemory
-	xdef	_SetupResourceGroup
-	xref	_ResetResources
-	xref	_PurgeResourceGroup
-	xref	_FilePartOf
-	xref	_ALV_7088e
-	xref	_ALV_70a20
-	xref	_ALV_70a86
-	xref	_ALV_70abc
-	xref	_ALV_70ac2
-	xref	_ALV_70be8
-	xref	_ALV_70c1e
-	xref	_PeakResourceGroups
-	xref	_ResourceMemEnd
-	xref	_ResourceGroupCount
-	xref	_DAT_752bb
-	xref	_ResourceGroupOrder
-	xref	_DAT_752bd
-	xref	_ResourceGroupNames
-	xref	_ResourceIndex
-	xref	_ResourceTable
+	xdef	_FmtInvalidGroup
+	xdef	_FmtGroupInUse
+	xdef	_MsgTooManyGroups
+	xref	_FreeBlockMemory
+	xref	_SetupResourceGroup
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _FreeBlockMemory   [$50d3a]
-; called from: _ShutdownSystem
-; stack parameters: none
-;----------------------------------------------------------------------
-_FreeBlockMemory:
-	clr.l	-(sp)
-	jsr	_ResetResources
-	move.l	_ResourceMemEnd(a4),d0
-	sub.l	_ResourceTable(a4),d0
-	move.l	d0,-(sp)
-	move.l	_ResourceTable(a4),-(sp)
-	jsr	_ALV_70c1e(a4)                     ; far call -> _FreeMem
-	lea	12(sp),sp
-	rts
+; _FreeBlockMemory [$50d3a-$50d58] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _SetupResourceGroup   [$50d58]
-; called from: $7092c, _CreateEmptyGlib, _LoadDataFile, _LoadFrameLibrary, _LoadGlibFile, _LoadPicture, _LoadResourceFile
-; stack parameters: 4(sp) long, 8(sp) word
-;----------------------------------------------------------------------
-_SetupResourceGroup:
-	link.w	a5,#$ffb0
-	movem.l	d2-d3,-(sp)
-	move.w	12(a5),d2
-	pea	-79(a5)
-	move.l	8(a5),-(sp)
-	jsr	_FilePartOf
-	clr.b	-66(a5)
-	tst.w	d2
-	addq.w	#8,sp
-	blt.w	_LAB_50d80
-	cmpi.w	#$30,d2
-	blt.w	_LAB_50d8c
-_LAB_50d80:
-	move.w	d2,-(sp)
-	pea	_LAB_50eba(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#6,sp
-_LAB_50d8c:
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	btst	#7,d0
-	bne.w	_LAB_50dc0
-	lea	_ResourceIndex(a4),a0
-	move.b	0(a0,d2.w),d0
-	ext.w	d0
-	muls.w	#$e,d0
-	lea	_ResourceGroupNames(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_50ecd(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	lea	10(sp),sp
-_LAB_50dc0:
-	moveq	#0,d3
-	bra.w	_LAB_50e1a
-_LAB_50dc4:
-	pea	-79(a5)
-	move.w	d3,d0
-	muls.w	#$e,d0
-	lea	_ResourceGroupNames(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70ac2(a4)                     ; far call -> _StringsEqualNoCase
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_50e18
-	lea	_ResourceIndex(a4),a0
-	move.b	d3,0(a0,d2.w)
-	move.w	d3,-(sp)
-	move.w	_ResourceGroupCount(a4),-(sp)
-	pea	_ResourceGroupOrder(a4)
-	jsr	_ALV_70abc(a4)                     ; far call -> _FindByteIndex
-	addq.w	#8,sp
-	move.w	d0,-(sp)
-	pea	_DAT_752bd(a4)
-	pea	_ResourceGroupOrder(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.b	d3,_ResourceGroupOrder(a4)
-	moveq	#1,d0
-	lea	10(sp),sp
-_LAB_50e10:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
-_LAB_50e18:
-	addq.w	#1,d3
-_LAB_50e1a:
-	cmp.w	_ResourceGroupCount(a4),d3
-	blt.w	_LAB_50dc4
-	cmpi.w	#$30,_ResourceGroupCount(a4)
-	blt.w	_LAB_50e44
-	move.w	#1,-(sp)
-	jsr	_PurgeResourceGroup
-	tst.b	d0
-	addq.w	#2,sp
-	bne.w	_LAB_50e44
-	pea	_LAB_50ee6(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	moveq	#1,d0
-	addq.w	#4,sp
-	bra.w	_LAB_50e10
-_LAB_50e44:
-	pea	-79(a5)
-	move.w	_ResourceGroupCount(a4),d0
-	muls.w	#$e,d0
-	lea	_ResourceGroupNames(a4),a0
-	add.l	a0,d0
-	move.l	d0,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	lea	_ResourceIndex(a4),a0
-	move.b	_DAT_752bb(a4),0(a0,d2.w)
-	move.w	_ResourceGroupCount(a4),-(sp)
-	pea	_DAT_752bd(a4)
-	pea	_ResourceGroupOrder(a4)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.b	_DAT_752bb(a4),_ResourceGroupOrder(a4)
-	addq.w	#1,_ResourceGroupCount(a4)
-	move.w	_ResourceGroupCount(a4),d0
-	subq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	move.w	_ResourceGroupCount(a4),d1
-	ext.l	d1
-	asl.l	#2,d1
-	lea	_ResourceTable(a4),a1
-	move.l	0(a0,d0.l),0(a1,d1.l)
-	move.w	_ResourceGroupCount(a4),-(sp)
-	move.w	_PeakResourceGroups(a4),-(sp)
-	jsr	_ALV_70a86(a4)                     ; far call -> _MaxWord
-	move.w	d0,_PeakResourceGroups(a4)
-	moveq	#0,d0
-	lea	22(sp),sp
-	bra.w	_LAB_50e10
-_LAB_50eba:
+; _SetupResourceGroup [$50d58-$50eba] is implemented in C (src/)
+_FmtInvalidGroup:
 	dc.b	'Invalid group (%d)',0
-_LAB_50ecd:
+_FmtGroupInUse:
 	dc.b	'Group %d in use for '
 	dc.b	$27,$25,$73,$27,$00
-_LAB_50ee6:
+_MsgTooManyGroups:
 	dc.b	'FCSetup: too many file groups',0
 
 	end

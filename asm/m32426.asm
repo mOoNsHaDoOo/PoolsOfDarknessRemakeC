@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_32604
+	xdef	_MsgCannotHalve
 	xref	_HalveItem
 
 	section	text,code
 
 ; _HalveItem [$32426-$32604] is implemented in C (src/)
-_LAB_32604:
+_MsgCannotHalve:
 	dc.b	$43,$61,$6e,$27
 	dc.b	't halve that',0
 	dc.b	$00

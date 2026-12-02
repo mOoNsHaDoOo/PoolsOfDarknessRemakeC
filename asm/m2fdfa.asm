@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_301e2
-	xdef	_LAB_3046e
-	xdef	_LAB_305e2
-	xdef	_LAB_30608
+	xdef	_EmptyPicName
+	xdef	_EmptyChoiceTitle3
+	xdef	_FmtJournalEntry
+	xdef	_EmptyChoiceTitle4
 	xref	_EclDispatch
 	xref	_RunEcl
 	xref	_EnterArea
@@ -24,13 +24,13 @@
 ; _RunEcl [$30060-$30118] is implemented in C (src/)
 
 ; _EnterArea [$30118-$301e2] is implemented in C (src/)
-_LAB_301e2:
+_EmptyPicName:
 	dc.b	$00,$00
 
 ; _AdventureLoop [$301e4-$30436] is implemented in C (src/)
 
 ; _EclPartyStrength [$30436-$3046e] is implemented in C (src/)
-_LAB_3046e:
+_EmptyChoiceTitle3:
 	dc.b	$00,$00
 
 ; _EclPartySurprise [$30470-$304a8] is implemented in C (src/)
@@ -38,9 +38,9 @@ _LAB_3046e:
 ; _EclLoadPieces [$304a8-$30548] is implemented in C (src/)
 
 ; _EclJournalEntry [$30548-$305e2] is implemented in C (src/)
-_LAB_305e2:
+_FmtJournalEntry:
 	dc.b	'This is recorded as journal entry %s.',0
-_LAB_30608:
+_EmptyChoiceTitle4:
 	dc.b	$00,$00
 
 	end

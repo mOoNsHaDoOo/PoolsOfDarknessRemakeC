@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_50d20
+	xdef	_MsgNoFarMemory
 	xref	_MinLong
 	xref	_MaxLong
 	xref	_InitBlockMemory
@@ -16,7 +16,7 @@
 ; _MaxLong [$50c3c-$50c58] is implemented in C (src/)
 
 ; _InitBlockMemory [$50c58-$50d20] is implemented in C (src/)
-_LAB_50d20:
+_MsgNoFarMemory:
 	dc.b	'Insufficient FAR Memory!',0
 	dc.b	$00
 

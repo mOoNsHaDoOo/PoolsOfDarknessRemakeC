@@ -4,17 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_32d6d
+	xdef	_MsgUsesAnItem
+	xdef	_MsgItemLabel
+	xdef	_MsgOops
 	xref	_UseItemInCombat
 
 	section	text,code
 
 ; _UseItemInCombat [$32a52-$32d60] is implemented in C (src/)
-_LAB_32d60:
+_MsgUsesAnItem:
 	dc.b	'uses an item',0
-_LAB_32d6d:
+_MsgItemLabel:
 	dc.b	'Item:',0
-_LAB_32d73:
+_MsgOops:
 	dc.b	'oops!',0
 	dc.b	$00
 

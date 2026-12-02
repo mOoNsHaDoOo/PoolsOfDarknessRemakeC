@@ -4,27 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_EclPushReturn
-	xdef	_LAB_21962
-	xdef	_LAB_21971
-	xdef	_LAB_2197c
-	xref	_MakeWord
+	xdef	_FmtDies
+	xdef	_MsgDies
+	xdef	_FmtIsHit
+	xdef	_MsgIsHitFor
+	xdef	_MsgPointsOfDamage
 	xref	_EclHorizontalChoice
 	xref	_EclListMenu
 	xref	_SetStringCompareFlags
 	xref	_SetCompareFlags
+	xref	_EclPushReturn
 	xref	_StepPosition
 	xref	_RobMoney
 	xref	_RobItems
 	xref	_EclSkipCommand
 	xref	_PartySpeedRange
 	xref	_ShowDamage
-	xref	_ALV_70594
-	xref	_EclPC
-	xref	_EclOperandLo
-	xref	_EclOperandHi
-	xref	_EclReturnStack
-	xref	_EclStackPool
 
 	section	text,code
 
@@ -36,53 +31,7 @@
 
 ; _SetCompareFlags [$21420-$2147e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EclPushReturn   [$2147e]
-; called from: $700c2, _EclGosub, _EclOnGoto
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_EclPushReturn:
-	movem.l	d2/a2,-(sp)
-	move.b	13(sp),d2
-	tst.l	_EclReturnStack(a4)
-	bne.w	_LAB_214aa
-	pea	_EclStackPool(a4)
-	move.w	#6,-(sp)
-	pea	_EclReturnStack(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_EclReturnStack(a4),a0
-	clr.l	2(a0)
-	lea	10(sp),sp
-	bra.w	_LAB_214ca
-_LAB_214aa:
-	movea.l	_EclReturnStack(a4),a2
-	pea	_EclStackPool(a4)
-	move.w	#6,-(sp)
-	pea	_EclReturnStack(a4)
-	jsr	_ALV_70594(a4)                     ; far call -> _PoolAlloc
-	movea.l	_EclReturnStack(a4),a0
-	move.l	a2,2(a0)
-	lea	10(sp),sp
-_LAB_214ca:
-	movea.l	_EclReturnStack(a4),a0
-	move.w	_EclPC(a4),(a0)
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_EclOperandHi(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	d1,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	lea	_EclOperandLo(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	d1,-(sp)
-	jsr	_MakeWord
-	move.w	d0,_EclPC(a4)
-	addq.w	#4,sp
-	movem.l	(sp)+,d2/a2
-	rts
+; _EclPushReturn [$2147e-$21502] is implemented in C (src/)
 
 ; _StepPosition [$21502-$215bc] is implemented in C (src/)
 
@@ -95,15 +44,15 @@ _LAB_214ca:
 ; _PartySpeedRange [$2181e-$2186a] is implemented in C (src/)
 
 ; _ShowDamage [$2186a-$21962] is implemented in C (src/)
-_LAB_21962:
+_FmtDies:
 	dc.b	'  %s%s',0
-_LAB_21969:
+_MsgDies:
 	dc.b	' dies. ',0
-_LAB_21971:
+_FmtIsHit:
 	dc.b	'  %s%s%s%s',0
-_LAB_2197c:
+_MsgIsHitFor:
 	dc.b	' is hit FOR ',0
-_LAB_21989:
+_MsgPointsOfDamage:
 	dc.b	' points of Damage.',0
 
 	end

@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4278c
+	xdef	_MsgMonsterCharmed
 	xref	_SpellCharmMonsters
 
 	section	text,code
 
 ; _SpellCharmMonsters [$42722-$4278c] is implemented in C (src/)
-_LAB_4278c:
+_MsgMonsterCharmed:
 	dc.b	'is charmed',0
 	dc.b	$00
 

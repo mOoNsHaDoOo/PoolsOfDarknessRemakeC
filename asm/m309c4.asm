@@ -4,495 +4,58 @@
 
 	include	"pod.i"
 
-	xdef	_ShowCharacterSheet
-	xref	_ShowMoney
-	xref	_ShowCombatStats
-	xref	_PrintAbilityScore
-	xref	_ALV_701b6
-	xref	_ALV_701ec
-	xref	_ALV_701f8
-	xref	_ALV_7022e
-	xref	_ALV_7036c
-	xref	_ALV_70588
-	xref	_ALV_705d0
-	xref	_ALV_707da
-	xref	_ALV_70828
-	xref	_ALV_70be8
-	xref	_DAT_731c2
-	xref	_DAT_7320a
-	xref	_DAT_73226
-	xref	_DAT_7324a
-	xref	_DAT_7325e
-	xref	_CurrentPlayer
-	xref	_SheetPlayer
+	xdef	_LabelStatus
+	xdef	_FmtYears
+	xdef	_FmtTwoClasses
+	xdef	_LabelLevel
+	xdef	_EmptyLevels
+	xdef	_FmtAppendNumber
+	xdef	_FmtTwoLevels
+	xdef	_FmtAppendSlash
+	xdef	_FmtAppendText
+	xdef	_LabelExperience
+	xdef	_LabelStr
+	xdef	_LabelInt
+	xdef	_LabelWis
+	xdef	_LabelDex
+	xdef	_LabelCon
+	xdef	_LabelCha
+	xref	_ShowCharacterSheet
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _ShowCharacterSheet   [$309c4]
-; called from: $703c2, _CharacterViewMenu, _LayOnHands, _ModifyCharacter, _PaladinCureDisease, _RollStartingAge, _TradeMoney
-; stack parameters: none
-;----------------------------------------------------------------------
-_ShowCharacterSheet:
-	link.w	a5,#$ffae
-	movem.l	d2-d5,-(sp)
-	move.l	_CurrentPlayer(a4),_SheetPlayer(a4)
-	jsr	_ALV_70828(a4)                     ; far call -> _DrawCharacterFrame
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_7022e(a4)                     ; far call -> _PrintPlayerName
-	pea	_LAB_30ec0(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_SheetPlayer(a4),a0
-	move.b	94(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_7325e(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	move.w	#$1b,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_SheetPlayer(a4),a0
-	move.b	92(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_7324a(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#3,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	54(sp),sp
-	movea.l	_SheetPlayer(a4),a0
-	move.w	82(a0),-(sp)
-	pea	_LAB_30ec8(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#6,sp
-	move.l	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#3,-(sp)
-	move.w	#8,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_SheetPlayer(a4),a0
-	move.b	93(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_73226(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_SheetPlayer(a4),a0
-	move.b	88(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_7320a(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#4,-(sp)
-	move.w	#$14,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	lea	52(sp),sp
-	moveq	#0,d5
-	movea.l	_SheetPlayer(a4),a0
-	move.b	89(a0),d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_731c2(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	movea.l	_SheetPlayer(a4),a0
-	cmpi.b	#5,88(a0)
-	addq.w	#8,sp
-	bne.w	_LAB_30b88
-	moveq	#0,d2
-	bra.w	_LAB_30b82
-_LAB_30b22:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$a4,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_30b80
-	moveq	#1,d5
-	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_707da(a4)                     ; far call -> _DualClassLevel
-	move.b	d2,d1
-	ext.w	d1
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$a4,a0
-	cmp.b	0(a0,d1.w),d0
-	addq.w	#4,sp
-	bls.w	_LAB_30b80
-	move.b	d2,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_DAT_731c2(a4),a0
-	move.l	0(a0,d0.l),-(sp)
-	pea	-81(a5)
-	pea	_LAB_30ed1(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#6,d2
-	addq.w	#8,sp
-_LAB_30b80:
-	addq.b	#1,d2
-_LAB_30b82:
-	cmpi.b	#6,d2
-	ble.w	_LAB_30b22
-_LAB_30b88:
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#5,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_30ed7(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#7,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_30edd(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	tst.b	d5
-	lea	32(sp),sp
-	beq.w	_LAB_30c92
-	moveq	#0,d2
-	bra.w	_LAB_30c14
-_LAB_30bce:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$9d,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_30c12
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$9d,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	d1,-(sp)
-	pea	-81(a5)
-	pea	_LAB_30ede(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	10(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#6,d2
-	addq.w	#8,sp
-_LAB_30c12:
-	addq.b	#1,d2
-_LAB_30c14:
-	cmpi.b	#6,d2
-	ble.w	_LAB_30bce
-	moveq	#0,d2
-	bra.w	_LAB_30c88
-_LAB_30c1e:
-	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_707da(a4)                     ; far call -> _DualClassLevel
-	move.b	d2,d1
-	ext.w	d1
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$a4,a0
-	cmp.b	0(a0,d1.w),d0
-	addq.w	#4,sp
-	bls.w	_LAB_30c86
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$a4,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_30c86
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$a4,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	d1,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	pea	_LAB_30ee3(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#6,d2
-	addq.w	#8,sp
-_LAB_30c86:
-	addq.b	#1,d2
-_LAB_30c88:
-	cmpi.b	#6,d2
-	ble.w	_LAB_30c1e
-	bra.w	_LAB_30d26
-_LAB_30c92:
-	moveq	#0,d4
-	moveq	#0,d2
-	bra.w	_LAB_30d1e
-_LAB_30c9a:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$9d,a0
-	tst.b	0(a0,d0.w)
-	bls.w	_LAB_30d1c
-	tst.b	d4
-	beq.w	_LAB_30cca
-	pea	-81(a5)
-	pea	_LAB_30ee9(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	addq.w	#8,sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-_LAB_30cca:
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$9d,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.b	d2,d0
-	ext.w	d0
-	movea.l	_SheetPlayer(a4),a0
-	adda.w	#$a4,a0
-	move.w	d1,-(sp)
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	move.w	(sp)+,d0
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_701ec(a4)                     ; far call -> _ByteToText
-	addq.w	#2,sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	pea	_LAB_30eed(pc)
-	jsr	_ALV_705d0(a4)                     ; far call -> _FormatText
-	lea	12(sp),sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	moveq	#1,d4
-	addq.w	#8,sp
-_LAB_30d1c:
-	addq.b	#1,d2
-_LAB_30d1e:
-	cmpi.b	#6,d2
-	ble.w	_LAB_30c9a
-_LAB_30d26:
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#7,-(sp)
-	move.w	#7,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	pea	_LAB_30ef2(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#6,-(sp)
-	move.w	#$18,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	movea.l	_SheetPlayer(a4),a0
-	move.l	68(a0),-(sp)
-	jsr	_ALV_701f8(a4)                     ; far call -> _LongToText
-	addq.w	#4,sp
-	move.l	d0,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#7,-(sp)
-	pea	-81(a5)
-	jsr	_ALV_70588(a4)                     ; far call -> _StrLength
-	addq.w	#4,sp
-	moveq	#$14,d1
-	sub.w	d0,d1
-	ext.l	d1
-	divs.w	#2,d1
-	addi.w	#$14,d1
-	move.w	d1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	moveq	#0,d3
-	lea	44(sp),sp
-	bra.w	_LAB_30e50
-_LAB_30da0:
-	move.b	d3,d0
-	ext.w	d0
-	bra.w	_LAB_30e12
-_LAB_30da6:
-	pea	_LAB_30efe(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_30e22
-_LAB_30db6:
-	pea	_LAB_30f03(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_30e22
-_LAB_30dc6:
-	pea	_LAB_30f08(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_30e22
-_LAB_30dd6:
-	pea	_LAB_30f0d(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_30e22
-_LAB_30de6:
-	pea	_LAB_30f12(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_30e22
-_LAB_30df6:
-	pea	_LAB_30f17(pc)
-	pea	-81(a5)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	addq.w	#8,sp
-	bra.w	_LAB_30e22
-_JTAB_30e06:
-	dc.w	_LAB_30da6-_LAB_30e20
-	dc.w	_LAB_30db6-_LAB_30e20
-	dc.w	_LAB_30dc6-_LAB_30e20
-	dc.w	_LAB_30dd6-_LAB_30e20
-	dc.w	_LAB_30de6-_LAB_30e20
-	dc.w	_LAB_30df6-_LAB_30e20
-_LAB_30e12:
-	cmpi.w	#6,d0
-	bcc.w	_LAB_30e22
-	add.w	d0,d0
-	move.w	_JTAB_30e06(pc,d0.w),d0
-_LAB_30e1e:
-	jmp	_LAB_30e20(pc,d0.w)
-_LAB_30e20	equ	_LAB_30e1e+2
-_LAB_30e22:
-	pea	-81(a5)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	addi.w	#9,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	clr.w	-(sp)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_PrintAbilityScore
-	lea	16(sp),sp
-	addq.b	#1,d3
-_LAB_30e50:
-	cmpi.b	#5,d3
-	ble.w	_LAB_30da0
-	jsr	_ShowMoney
-	jsr	_ShowCombatStats
-	movea.l	_SheetPlayer(a4),a0
-	tst.l	12(a0)
-	beq.w	_LAB_30e8c
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$15,-(sp)
-	move.w	#1,-(sp)
-	movea.l	_SheetPlayer(a4),a0
-	move.l	12(a0),-(sp)
-	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
-	lea	16(sp),sp
-_LAB_30e8c:
-	movea.l	_SheetPlayer(a4),a0
-	tst.l	20(a0)
-	beq.w	_LAB_30eb8
-	move.w	#1,-(sp)
-	clr.w	-(sp)
-	move.w	#$16,-(sp)
-	move.w	#1,-(sp)
-	movea.l	_SheetPlayer(a4),a0
-	move.l	20(a0),-(sp)
-	move.l	_SheetPlayer(a4),-(sp)
-	jsr	_ALV_701b6(a4)                     ; far call -> _PrintItemName
-	lea	16(sp),sp
-_LAB_30eb8:
-	movem.l	(sp)+,d2-d5
-	unlk	a5
-	rts
-_LAB_30ec0:
+; _ShowCharacterSheet [$309c4-$30ec0] is implemented in C (src/)
+_LabelStatus:
 	dc.b	'Status:',0
-_LAB_30ec8:
+_FmtYears:
 	dc.b	'%d years',0
-_LAB_30ed1:
+_FmtTwoClasses:
 	dc.b	'%s/%s',0
-_LAB_30ed7:
+_LabelLevel:
 	dc.b	'Level',0
-_LAB_30edd:
+_EmptyLevels:
 	dc.b	$00
-_LAB_30ede:
+_FmtAppendNumber:
 	dc.b	'%s%d',0
-_LAB_30ee3:
+_FmtTwoLevels:
 	dc.b	'%s/%s',0
-_LAB_30ee9:
+_FmtAppendSlash:
 	dc.b	$25,$73,$2f,$00
-_LAB_30eed:
+_FmtAppendText:
 	dc.b	'%s%s',0
-_LAB_30ef2:
+_LabelExperience:
 	dc.b	'Experience:',0
-_LAB_30efe:
+_LabelStr:
 	dc.b	'STR ',0
-_LAB_30f03:
+_LabelInt:
 	dc.b	'INT ',0
-_LAB_30f08:
+_LabelWis:
 	dc.b	'WIS ',0
-_LAB_30f0d:
+_LabelDex:
 	dc.b	'DEX ',0
-_LAB_30f12:
+_LabelCon:
 	dc.b	'CON ',0
-_LAB_30f17:
+_LabelCha:
 	dc.b	'CHA ',0
 
 	end

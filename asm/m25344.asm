@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_253aa
+	xdef	_MsgTurnedToStone2
 	xref	_EffectPoisonAttack
 	xref	_EffectPetrifyingTouch
 
@@ -13,7 +13,7 @@
 ; _EffectPoisonAttack [$25344-$2535a] is implemented in C (src/)
 
 ; _EffectPetrifyingTouch [$2535a-$253aa] is implemented in C (src/)
-_LAB_253aa:
+_MsgTurnedToStone2:
 	dc.b	'is turned to stone',0
 	dc.b	$00
 

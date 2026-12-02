@@ -1,5 +1,4 @@
 # functions written by hand (readable), see src/*.c without the m prefix
-0x445ea ItemHoldsSpells
 0x544e8 BlitStart
 # amiga.lib stubs (stack -> registers): C code calls the OS directly through the
 # NDK 1.3 #pragma libcall (include/pod_lib13.h); assembler callers use the

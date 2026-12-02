@@ -4,112 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_EditCombatIcon
-	xdef	_LAB_1e6b4
-	xref	_ChooseIconHead
-	xref	_ChooseIconBody
-	xref	_IconEditorMain
+	xdef	_MsgCharacterName
+	xref	_EditCombatIcon
 	xref	_SetStartingLevels
 	xref	_ApplyAbilityLimits
 	xref	_ApplyRaceTraits
 	xref	_AskCharacterName
-	xref	_ALV_70426
-	xref	_ALV_70a20
-	xref	_IconEditorDone
-	xref	_DAT_74996
-	xref	_IconUndoBuffer
-	xref	_DAT_749a0
-	xref	_DAT_749a1
-	xref	_IconEditorMode
-	xref	_CurrentPlayer
-	xref	_EditorCancelled
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _EditCombatIcon   [$1d9a4]
-; called from: $70050, _AltMenu, _CreateCharacter
-; stack parameters: none
-;----------------------------------------------------------------------
-_EditCombatIcon:
-	link.w	a5,#$fcd8
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	189(a0),d0
-	move.w	d0,_DAT_749a0(a4)
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	#$f,189(a0)
-	lea	-404(a5),a0
-	move.l	a0,_IconUndoBuffer(a4)
-	move.w	#$194,-(sp)
-	move.l	_IconUndoBuffer(a4),-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	-808(a5),a0
-	move.l	a0,_DAT_74996(a4)
-	move.w	#$194,-(sp)
-	move.l	_DAT_74996(a4),-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	clr.b	_EditorCancelled(a4)
-	clr.b	_IconEditorDone(a4)
-	clr.b	_IconEditorMode(a4)
-	lea	22(sp),sp
-_LAB_1da08:
-	tst.b	_IconEditorDone(a4)
-	bne.w	_LAB_1da42
-	moveq	#0,d0
-	move.b	_IconEditorMode(a4),d0
-	bra.w	_LAB_1da32
-_LAB_1da16:
-	jsr	_IconEditorMain
-	move.b	d0,_IconEditorDone(a4)
-	bra.w	_LAB_1da40
-_LAB_1da20:
-	jsr	_ChooseIconHead
-	bra.w	_LAB_1da40
-_LAB_1da26:
-	jsr	_ChooseIconBody
-	bra.w	_LAB_1da40
-_LAB_1da2c:
-	clr.b	_IconEditorMode(a4)
-	bra.w	_LAB_1da40
-_LAB_1da32:
-	tst.w	d0
-	beq.w	_LAB_1da16
-	subq.w	#1,d0
-	beq.w	_LAB_1da20
-	subq.w	#1,d0
-	beq.w	_LAB_1da26
-	bra.w	_LAB_1da2c
-_LAB_1da40:
-	bra.w	_LAB_1da08
-_LAB_1da42:
-	tst.b	_EditorCancelled(a4)
-	beq.w	_LAB_1da5c
-	move.w	#$194,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	move.l	_IconUndoBuffer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	10(sp),sp
-_LAB_1da5c:
-	movea.l	_CurrentPlayer(a4),a0
-	move.b	_DAT_749a1(a4),189(a0)
-	move.w	#1,-(sp)
-	jsr	_ALV_70426(a4)                     ; far call -> _LoadCharacterIcon
-	tst.b	_EditorCancelled(a4)
-	addq.w	#2,sp
-	bne.w	_LAB_1da7a
-	moveq	#1,d0
-	bra.w	_LAB_1da7c
-_LAB_1da7a:
-	moveq	#0,d0
-_LAB_1da7c:
-	ext.w	d0
-	unlk	a5
-	rts
+; _EditCombatIcon [$1d9a4-$1da82] is implemented in C (src/)
 
 ; _SetStartingLevels [$1da82-$1dc30] is implemented in C (src/)
 
@@ -118,7 +22,7 @@ _LAB_1da7c:
 ; _ApplyRaceTraits [$1e524-$1e640] is implemented in C (src/)
 
 ; _AskCharacterName [$1e640-$1e6b4] is implemented in C (src/)
-_LAB_1e6b4:
+_MsgCharacterName:
 	dc.b	'Character name:',0
 
 	end

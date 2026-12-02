@@ -4,33 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_AskStopResting
-	xref	_AdvanceTime
-	xref	_DecrementRestTime
-	xref	_PrintRestTime
-	xref	_RestTimeMenu
-	xref	_RestNaturalHealing
+	xdef	_MsgStopResting
+	xdef	_MsgReposeInterrupted
 	xref	_RestStudyTick
 	xref	_RestHourlyStudyTick
-	xref	_ALV_70126
-	xref	_ALV_70228
-	xref	_ALV_7036c
-	xref	_ALV_70396
-	xref	_ALV_703a2
-	xref	_ALV_704c2
-	xref	_ALV_704d4
-	xref	_ALV_705b2
-	xref	_ALV_70a26
-	xref	_PartyList
-	xref	_GameVars
-	xref	_RestMinutes
-	xref	_RestTensOfMinutes
-	xref	_RestHours
-	xref	_RestDays
-	xref	_DAT_75b44
-	xref	_DAT_75b81
-	xref	_RestInProgress
-	xref	_RestEncounterCounter
+	xref	_AskStopResting
 
 	section	text,code
 
@@ -38,169 +16,10 @@
 
 ; _RestHourlyStudyTick [$13234-$132b2] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AskStopResting   [$132b2]
-; called from: _CampFixParty, _ComputeRestTime
-; stack parameters: 4(sp) byte
-;----------------------------------------------------------------------
-_AskStopResting:
-	link.w	a5,#$fffe
-	movem.l	d2-d6/a2,-(sp)
-	move.b	9(a5),d3
-	moveq	#0,d6
-	moveq	#1,d5
-	movea.l	_PartyList(a4),a2
-_LAB_132c6:
-	move.l	a2,d0
-	beq.w	_LAB_132dc
-	moveq	#0,d0
-	move.b	d5,d0
-	lea	_DAT_75b81(a4),a0
-	clr.b	0(a0,d0.w)
-	addq.b	#1,d5
-	movea.l	(a2),a2
-	bra.w	_LAB_132c6
-_LAB_132dc:
-	move.w	#1,-(sp)
-	move.w	#$3d,-(sp)
-	pea	_DAT_75b44(a4)
-	jsr	_ALV_70a26(a4)                     ; far call -> _SetMem
-	clr.b	-1(a5)
-	moveq	#0,d4
-	tst.b	d3
-	addq.w	#8,sp
-	beq.w	_LAB_13316
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	clr.w	-(sp)
-	jsr	_PrintRestTime
-	lea	10(sp),sp
-_LAB_13316:
-	move.b	#1,_RestInProgress(a4)
-	tst.b	d3
-	beq.w	_LAB_13332
-	jsr	_RestTimeMenu
-	tst.b	d0
-	bne.w	_LAB_1332c
-	moveq	#1,d0
-	bra.w	_LAB_1332e
-_LAB_1332c:
-	moveq	#0,d0
-_LAB_1332e:
-	move.b	d0,d2
-	bra.w	_LAB_13334
-_LAB_13332:
-	moveq	#0,d2
-_LAB_13334:
-	tst.b	d2
-	bne.w	_LAB_1343e
-	tst.w	_RestDays(a4)
-	bhi.w	_LAB_13354
-	tst.w	_RestHours(a4)
-	bhi.w	_LAB_13354
-	tst.w	_RestTensOfMinutes(a4)
-	bhi.w	_LAB_13354
-	tst.w	_RestMinutes(a4)
-	bls.w	_LAB_1343e
-_LAB_13354:
-	tst.b	d3
-	beq.w	_LAB_13380
-	jsr	_ALV_705b2(a4)                     ; far call -> _PollKey
-	tst.b	d0
-	beq.w	_LAB_13380
-	clr.w	-(sp)
-	jsr	_PrintRestTime
-	move.w	#1,-(sp)
-	pea	_LAB_13464(pc)
-	jsr	_ALV_704d4(a4)                     ; far call -> _AskYesNo
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_1337c
-	moveq	#1,d2
-	bra.w	_LAB_13380
-_LAB_1337c:
-	jsr	_ALV_704c2(a4)                     ; far call -> _ClearStatusLine
-_LAB_13380:
-	tst.b	d2
-	bne.w	_LAB_1343a
-	move.w	#1,-(sp)
-	move.w	#5,-(sp)
-	jsr	_DecrementRestTime
-	addq.b	#1,d4
-	tst.b	d3
-	addq.w	#4,sp
-	beq.w	_LAB_133aa
-	cmpi.b	#5,d4
-	bcs.w	_LAB_133aa
-	clr.w	-(sp)
-	jsr	_PrintRestTime
-	moveq	#0,d4
-	addq.w	#2,sp
-_LAB_133aa:
-	move.w	#1,-(sp)
-	move.w	#5,-(sp)
-	jsr	_AdvanceTime
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_RestNaturalHealing
-	jsr	_RestStudyTick
-	pea	-1(a5)
-	jsr	_RestHourlyStudyTick
-	movea.l	_GameVars(a4),a0
-	tst.b	43(a0)
-	lea	10(sp),sp
-	bls.w	_LAB_1343a
-	addq.w	#1,_RestEncounterCounter(a4)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	43(a0),d0
-	cmp.w	_RestEncounterCounter(a4),d0
-	bhi.w	_LAB_1343a
-	clr.w	_RestEncounterCounter(a4)
-	move.w	#$64,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d1
-	move.b	44(a0),d1
-	cmp.w	d1,d0
-	addq.w	#4,sp
-	bgt.w	_LAB_1343a
-	jsr	_ALV_70228(a4)                     ; far call -> _ClearMessageArea
-	clr.w	-(sp)
-	jsr	_PrintRestTime
-	pea	_LAB_13472(pc)
-	clr.w	-(sp)
-	move.w	#$f,-(sp)
-	move.w	#$13,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_7036c(a4)                     ; far call -> _PrintAt
-	moveq	#1,d2
-	moveq	#1,d6
-	jsr	_ALV_70396(a4)                     ; far call -> _WaitGameSpeed
-	lea	14(sp),sp
-_LAB_1343a:
-	bra.w	_LAB_13334
-_LAB_1343e:
-	move.w	#$16,-(sp)
-	move.w	#$26,-(sp)
-	move.w	#$11,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_703a2(a4)                     ; far call -> _ClearTextArea
-	clr.b	_RestInProgress(a4)
-	move.b	d6,d0
-	ext.w	d0
-	addq.w	#8,sp
-	movem.l	(sp)+,d2-d6/a2
-	unlk	a5
-	rts
-_LAB_13464:
+; _AskStopResting [$132b2-$13464] is implemented in C (src/)
+_MsgStopResting:
 	dc.b	'Stop Resting?',0
-_LAB_13472:
+_MsgReposeInterrupted:
 	dc.b	'Your repose is suddenly interrupted!',0
 	dc.b	$00
 

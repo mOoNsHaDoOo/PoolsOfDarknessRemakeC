@@ -4,7 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_33cc8
+	xdef	_TitleInMemory
+	xdef	_TitleInGrimoire
+	xdef	_TitleOnScroll
+	xdef	_TitleInBundle
+	xdef	_TitleOnScrolls
+	xdef	_TitleToChoose
+	xdef	_TitleToMemorize
+	xdef	_TitleToScribe
+	xdef	_TitleNone
+	xdef	_FmtSpellsTitle
 	xref	_CannotCarry
 	xref	_CyclePartyMember
 	xref	_ChooseSpell
@@ -16,25 +25,25 @@
 ; _CyclePartyMember [$33ad4-$33b64] is implemented in C (src/)
 
 ; _ChooseSpell [$33b64-$33c72] is implemented in C (src/)
-_LAB_33c72:
+_TitleInMemory:
 	dc.b	'in Memory',0
-_LAB_33c7c:
+_TitleInGrimoire:
 	dc.b	'in Grimoire',0
-_LAB_33c88:
+_TitleOnScroll:
 	dc.b	'on Scroll',0
-_LAB_33c92:
+_TitleInBundle:
 	dc.b	'in Bundle',0
-_LAB_33c9c:
+_TitleOnScrolls:
 	dc.b	'on Scrolls',0
-_LAB_33ca7:
+_TitleToChoose:
 	dc.b	'to Choose',0
-_LAB_33cb1:
+_TitleToMemorize:
 	dc.b	'to Memorize',0
-_LAB_33cbd:
+_TitleToScribe:
 	dc.b	'to Scribe',0
-_LAB_33cc7:
+_TitleNone:
 	dc.b	$00
-_LAB_33cc8:
+_FmtSpellsTitle:
 	dc.b	'Spells %s',0
 
 	end

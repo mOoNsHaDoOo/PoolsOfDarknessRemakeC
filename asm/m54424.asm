@@ -4,8 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_InitMusicTimer
-	xref	_CallMusicHook
+	xdef	_MusicTimerDeviceName
 	xref	_GetTicks
 	xref	_CloseTimer
 	xref	_GetMusicTicks
@@ -21,21 +20,7 @@
 	xref	_BlitTestOverlap
 	xref	_BlitShifted
 	xref	_BlitMaskedPlanes
-	xref	_CallSavingA4
-	xref	_CreatePort
-	xref	_DeletePort
-	xref	_LongDivU
-	xref	_AllocMem
-	xref	_CloseDevice
-	xref	_DoIO
-	xref	_FreeMem
-	xref	_OpenDevice
-	xref	_SetTaskPri
-	xref	_MusicTaskAlive
-	xref	_MusicTaskRun
-	xref	_MusicTimerRequest
-	xref	_MusicTask
-	xref	_TimerBaseSeconds
+	xref	_InitMusicTimer
 
 	section	text,code
 
@@ -69,84 +54,8 @@
 
 ; _BlitMaskedPlanes [$54a9a-$54bae] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _InitMusicTimer   [$54bae]
-; called from: _StartMusicTask
-; stack parameters: none
-;----------------------------------------------------------------------
-_InitMusicTimer:
-	jsr	_CallSavingA4
-	pea	($10003).l
-	pea	($28).w
-	jsr	_AllocMem
-	move.l	d0,_MusicTimerRequest(a4)
-	movea.l	_MusicTimerRequest(a4),a0
-	move.b	#5,8(a0)
-	movea.l	_MusicTimerRequest(a4),a0
-	clr.b	9(a0)
-	clr.l	-(sp)
-	clr.l	-(sp)
-	jsr	_CreatePort
-	movea.l	_MusicTimerRequest(a4),a0
-	move.l	d0,14(a0)
-	clr.l	-(sp)
-	move.l	_MusicTimerRequest(a4),-(sp)
-	clr.l	-(sp)
-	pea	_LAB_54cc4(pc)
-	jsr	_OpenDevice
-	lea	32(sp),sp
-_LAB_54c02:
-	tst.b	_MusicTaskRun(a4)
-	beq.w	_LAB_54c86
-	movea.l	_MusicTimerRequest(a4),a0
-	move.w	#9,28(a0)
-	movea.l	_MusicTimerRequest(a4),a0
-	clr.l	32(a0)
-	movea.l	_MusicTimerRequest(a4),a0
-	move.l	#$2710,36(a0)
-	move.l	_MusicTimerRequest(a4),-(sp)
-	jsr	_DoIO
-	movea.l	_MusicTimerRequest(a4),a0
-	move.w	#$a,28(a0)
-	move.l	_MusicTimerRequest(a4),-(sp)
-	jsr	_DoIO
-	movea.l	_MusicTimerRequest(a4),a0
-	move.l	32(a0),d0
-	sub.l	_TimerBaseSeconds(a4),d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	add.l	d1,d0
-	lsl.l	#3,d0
-	movea.l	_MusicTimerRequest(a4),a0
-	move.l	d0,-(sp)
-	move.l	36(a0),d0
-	move.l	#$1388,d1
-	jsr	_LongDivU
-	move.l	(sp)+,d1
-	add.l	d0,d1
-	move.l	d1,-(sp)
-	jsr	_CallMusicHook
-	lea	12(sp),sp
-	bra.w	_LAB_54c02
-_LAB_54c86:
-	move.l	_MusicTimerRequest(a4),-(sp)
-	jsr	_CloseDevice
-	movea.l	_MusicTimerRequest(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_DeletePort
-	pea	($28).w
-	move.l	_MusicTimerRequest(a4),-(sp)
-	jsr	_FreeMem
-	clr.b	_MusicTaskAlive(a4)
-	pea	(-$1).w
-	move.l	_MusicTask(a4),-(sp)
-	jsr	_SetTaskPri
-	lea	24(sp),sp
-_LAB_54cc2:
-	bra.w	_LAB_54cc2
-_LAB_54cc4:
+; _InitMusicTimer [$54bae-$54cc4] is implemented in C (src/)
+_MusicTimerDeviceName:
 	dc.b	'timer.device',0
 	dc.b	$00
 

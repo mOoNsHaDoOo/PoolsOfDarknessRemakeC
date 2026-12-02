@@ -4,7 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_20710
+	xdef	_SpriteFileName
+	xdef	_PicFileName
 	xref	_LoadMonster
 	xref	_FreeStepsInDirection
 	xref	_LoadSprite
@@ -16,9 +17,9 @@
 ; _FreeStepsInDirection [$20560-$20608] is implemented in C (src/)
 
 ; _LoadSprite [$20608-$2070a] is implemented in C (src/)
-_LAB_2070a:
+_SpriteFileName:
 	dc.b	'SPRIT',0
-_LAB_20710:
+_PicFileName:
 	dc.b	$50,$49,$43,$00
 
 	end

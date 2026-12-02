@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_43976
+	xdef	_MsgIsStunned
 	xref	_SpellPowerWordStun
 
 	section	text,code
 
 ; _SpellPowerWordStun [$43802-$43976] is implemented in C (src/)
-_LAB_43976:
+_MsgIsStunned:
 	dc.b	'is %s',0
 
 	end

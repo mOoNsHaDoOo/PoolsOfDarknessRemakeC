@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_12e66
+	xdef	_MsgWholePartyHealed
 	xref	_RestTimeMenu
 	xref	_RestNaturalHealing
 
@@ -13,7 +13,7 @@
 ; _RestTimeMenu [$12cda-$12dec] is implemented in C (src/)
 
 ; _RestNaturalHealing [$12dec-$12e66] is implemented in C (src/)
-_LAB_12e66:
+_MsgWholePartyHealed:
 	dc.b	'The Whole Party Is Healed',0
 
 	end

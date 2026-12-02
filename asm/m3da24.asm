@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3da50
-	xdef	_LAB_3dab4
+	xdef	_EmptyPicName2
+	xdef	_MsgIllegalSpriteRange
 	xref	_UnloadPicFile
 	xref	_Show3DSprite
 
 	section	text,code
 
 ; _UnloadPicFile [$3da24-$3da50] is implemented in C (src/)
-_LAB_3da50:
+_EmptyPicName2:
 	dc.b	$00,$00
 
 ; _Show3DSprite [$3da52-$3dab4] is implemented in C (src/)
-_LAB_3dab4:
+_MsgIllegalSpriteRange:
 	dc.b	'Illegal range in Show3DSprite.',0
 	dc.b	$00
 

@@ -4,48 +4,67 @@
 
 	include	"pod.i"
 
+	xdef	_SizeShortText
+	xdef	_SizeTallText
+	xdef	_BodyPickText
+	xdef	_HeadPickText
+	xdef	_UndoText
+	xdef	_EditorDoneText
+	xdef	_EditorExitText
+	xdef	_ColourButtonText1
+	xdef	_ColourButtonText2
+	xdef	_ColourButtonText3
+	xdef	_ColourButtonText4
+	xdef	_ColourButtonText5
+	xdef	_ColourButtonText6
+	xdef	_PartBodyText
+	xdef	_PartArmsText
+	xdef	_PartLegsText
+	xdef	_PartHeadText
+	xdef	_PartShieldText
+	xdef	_PartWeaponText
 	xref	_IconEditorMain
 
 	section	text,code
 
 ; _IconEditorMain [$1d5a8-$1d942] is implemented in C (src/)
-_LAB_1d942:
+_SizeShortText:
 	dc.b	'Short ',0
-_LAB_1d949:
+_SizeTallText:
 	dc.b	'Tall  ',0
-_LAB_1d950:
+_BodyPickText:
 	dc.b	'Body Pick',0
-_LAB_1d95a:
+_HeadPickText:
 	dc.b	'Head Pick',0
-_LAB_1d964:
+_UndoText:
 	dc.b	'Undo',0
-_LAB_1d969:
+_EditorDoneText:
 	dc.b	'Done',0
-_LAB_1d96e:
+_EditorExitText:
 	dc.b	'Exit',0
-_LAB_1d973:
+_ColourButtonText1:
 	dc.b	$00
-_LAB_1d974:
+_ColourButtonText2:
 	dc.b	$00
-_LAB_1d975:
+_ColourButtonText3:
 	dc.b	$00
-_LAB_1d976:
+_ColourButtonText4:
 	dc.b	$00
-_LAB_1d977:
+_ColourButtonText5:
 	dc.b	$00
-_LAB_1d978:
+_ColourButtonText6:
 	dc.b	$00
-_LAB_1d979:
+_PartBodyText:
 	dc.b	'Body  ',0
-_LAB_1d980:
+_PartArmsText:
 	dc.b	'Arms  ',0
-_LAB_1d987:
+_PartLegsText:
 	dc.b	'Legs  ',0
-_LAB_1d98e:
+_PartHeadText:
 	dc.b	'Head  ',0
-_LAB_1d995:
+_PartShieldText:
 	dc.b	'Shield',0
-_LAB_1d99c:
+_PartWeaponText:
 	dc.b	'Weapon',0
 	dc.b	$00
 

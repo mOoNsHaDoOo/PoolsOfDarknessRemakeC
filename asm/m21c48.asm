@@ -4,7 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_CheckCombatantInCloud
+	xdef	_MsgStartsToCough
+	xdef	_MsgLostASpell2
+	xdef	_MsgChokesFromNausea
+	xdef	_MsgIsPoisoned1
+	xdef	_MsgIsKilled1
+	xdef	_MsgIsPoisoned2
+	xdef	_MsgIsKilled2
+	xdef	_MsgIsPoisoned3
+	xdef	_MsgIsKilled3
+	xdef	_MsgCutByKnives
 	xref	_MakeRandomScroll
 	xref	_EclWriteCharVar
 	xref	_KnockOut
@@ -13,28 +22,7 @@
 	xref	_EffectEventCheck
 	xref	_CallEffectHandler
 	xref	_TriggerEvent
-	xref	_SavingThrow
-	xref	_RollDice
-	xref	_RollDamageDice
-	xref	_AddEffect
-	xref	_DamagePlayer
-	xref	_ApplySpellEffect
-	xref	_ALV_7020a
-	xref	_ALV_70222
-	xref	_ALV_7024c
-	xref	_ALV_70276
-	xref	_ALV_70390
-	xref	_ALV_70726
-	xref	_ALV_7072c
-	xref	_ALV_70738
-	xref	_ALV_7073e
-	xref	_ALV_70750
-	xref	_CurrentPlayer
-	xref	_CastingSpell
-	xref	_DAT_75e25
-	xref	_DamageAmount
-	xref	_DamageType
-	xref	_AreaSpell
+	xref	_CheckCombatantInCloud
 
 	section	text,code
 
@@ -55,387 +43,26 @@
 
 ; _TriggerEvent [$22176-$22822] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CheckCombatantInCloud   [$22822]
-; called from: $70110, _CombatMove, _EndCombatRound, _MonsterMove, _SpellCreateCloud
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
-;----------------------------------------------------------------------
-_CheckCombatantInCloud:
-	link.w	a5,#$fff4
-	movem.l	d2/a2,-(sp)
-	movea.l	8(a5),a0
-	tst.b	388(a0)
-	bne.w	_LAB_2283c
-_LAB_22834:
-	movem.l	(sp)+,d2/a2
-	unlk	a5
-	rts
-_LAB_2283c:
-	move.b	#1,_AreaSpell(a4)
-	pea	-11(a5)
-	pea	-1(a5)
-	pea	-2(a5)
-	move.w	#8,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70750(a4)                     ; far call -> _ProbeCombatStep
-	tst.b	-11(a5)
-	lea	18(sp),sp
-	beq.w	_LAB_22c5a
-	cmpi.b	#$1d,-11(a5)
-	bne.w	_LAB_22876
-	tst.b	15(a5)
-	bne.w	_LAB_22c5a
-_LAB_22876:
-	move.w	#1,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70726(a4)                     ; far call -> _CombatantVisible
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_228b8
-	tst.b	_DAT_75e25(a4)
-	beq.w	_LAB_228b8
-	move.w	#8,-(sp)
-	move.w	#$ff,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7073e(a4)                     ; far call -> _CombatantY
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70738(a4)                     ; far call -> _CombatantX
-	addq.w	#4,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
-	addq.w	#8,sp
-_LAB_228b8:
-	moveq	#0,d0
-	move.b	-11(a5),d0
-	bra.w	_LAB_22c46
-_LAB_228c2:
-	move.b	#$22,_CastingSpell(a4)
-	movea.l	8(a5),a0
-	tst.b	90(a0)
-	bne.w	_LAB_22a2a
-	pea	-6(a5)
-	move.w	#$1f,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	10(sp),sp
-	bne.w	_LAB_22a2a
-	movea.l	8(a5),a0
-	moveq	#0,d0
-	move.b	198(a0),d0
-	andi.w	#$18,d0
-	bne.w	_LAB_22a2a
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_SavingThrow
-	move.b	d0,d2
-	tst.b	d2
-	addq.w	#8,sp
-	beq.w	_LAB_229c4
-	movea.l	_CurrentPlayer(a4),a2
-	pea	_LAB_22c62(pc)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_RollDice
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#$1e,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ApplySpellEffect
-	clr.l	-10(a5)
-	pea	-10(a5)
-	move.w	#$1e,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	30(sp),sp
-	beq.w	_LAB_229be
-	clr.w	-(sp)
-	move.l	-6(a5),-(sp)
-	move.l	8(a5),-(sp)
-	move.w	#$1e,-(sp)
-	jsr	_CallEffectHandler
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	tst.b	(a0)
-	lea	12(sp),sp
-	bls.w	_LAB_229be
-	move.w	#1,-(sp)
-	move.w	#$c,-(sp)
-	pea	_LAB_22c72(pc)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	movea.l	8(a5),a0
-	movea.l	64(a0),a0
-	moveq	#0,d0
-	move.b	(a0),d0
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7020a(a4)                     ; far call -> _MarkSpellCast
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70276(a4)                     ; far call -> _ResetCombatTurn
-	lea	22(sp),sp
-_LAB_229be:
-	move.l	a2,_CurrentPlayer(a4)
-	bra.w	_LAB_22a2a
-_LAB_229c4:
-	movea.l	_CurrentPlayer(a4),a2
-	pea	_LAB_22c7f(pc)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_RollDice
-	addq.w	#4,sp
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	#$1f,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ApplySpellEffect
-	pea	-6(a5)
-	move.w	#$1f,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_7024c(a4)                     ; far call -> _FindEffect
-	tst.b	d0
-	lea	30(sp),sp
-	beq.w	_LAB_22a26
-	clr.w	-(sp)
-	move.l	-6(a5),-(sp)
-	move.l	8(a5),-(sp)
-	move.w	#$1f,-(sp)
-	jsr	_CallEffectHandler
-	lea	12(sp),sp
-_LAB_22a26:
-	move.l	a2,_CurrentPlayer(a4)
-_LAB_22a2a:
-	bra.w	_LAB_22c5a
-_LAB_22a2e:
-	move.b	#$5b,_CastingSpell(a4)
-	movea.l	8(a5),a0
-	tst.b	388(a0)
-	beq.w	_LAB_22c38
-	movea.l	8(a5),a0
-	moveq	#0,d0
-	move.b	198(a0),d0
-	andi.w	#$10,d0
-	bne.w	_LAB_22c38
-	movea.l	8(a5),a0
-	moveq	#0,d0
-	move.b	137(a0),d0
-	bra.w	_LAB_22b80
-_LAB_22a60:
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_22c9b(pc)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$37,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_AddEffect
-	pea	_LAB_22ca7(pc)
-	move.w	#6,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_KnockOut
-	lea	34(sp),sp
-	bra.w	_LAB_22b90
-_LAB_22aa2:
-	move.w	#$fffc,-(sp)
-	clr.w	-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_SavingThrow
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_22af4
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_22cb1(pc)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$37,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_AddEffect
-	pea	_LAB_22cbd(pc)
-	move.w	#6,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_KnockOut
-	lea	34(sp),sp
-_LAB_22af4:
-	bra.w	_LAB_22b90
-_LAB_22af8:
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_SavingThrow
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_22b48
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_22cc7(pc)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	clr.w	-(sp)
-	move.w	#$ff,-(sp)
-	clr.w	-(sp)
-	move.w	#$37,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_AddEffect
-	pea	_LAB_22cd3(pc)
-	move.w	#6,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_KnockOut
-	lea	34(sp),sp
-_LAB_22b48:
-	bra.w	_LAB_22b90
-_LAB_22b4a:
-	move.w	#$88,_DamageType(a4)
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	move.w	#1,-(sp)
-	jsr	_RollDamageDice
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_DamagePlayer
-	lea	10(sp),sp
-	bra.w	_LAB_22b90
-_JTAB_22b72:
-	dc.w	_LAB_22a60-_LAB_22b8e
-	dc.w	_LAB_22a60-_LAB_22b8e
-	dc.w	_LAB_22a60-_LAB_22b8e
-	dc.w	_LAB_22a60-_LAB_22b8e
-	dc.w	_LAB_22a60-_LAB_22b8e
-	dc.w	_LAB_22aa2-_LAB_22b8e
-	dc.w	_LAB_22af8-_LAB_22b8e
-_LAB_22b80:
-	cmpi.w	#7,d0
-	bcc.w	_LAB_22b4a
-	add.w	d0,d0
-	move.w	_JTAB_22b72(pc,d0.w),d0
-_LAB_22b8c:
-	jmp	_LAB_22b8e(pc,d0.w)
-_LAB_22b8e	equ	_LAB_22b8c+2
-_LAB_22b90:
-	bra.w	_LAB_22c5a
-_LAB_22b94:
-	move.b	#$65,_CastingSpell(a4)
-	move.w	#8,_DamageType(a4)
-	move.w	#$ff,_DamageAmount(a4)
-	pea	8(a5)
-	move.w	#9,-(sp)
-	jsr	_TriggerEvent
-	tst.w	_DamageAmount(a4)
-	addq.w	#6,sp
-	beq.w	_LAB_22c14
-	movea.l	8(a5),a0
-	tst.b	388(a0)
-	beq.w	_LAB_22c14
-	tst.b	13(a5)
-	beq.w	_LAB_22bde
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_SavingThrow
-	tst.b	d0
-	addq.w	#8,sp
-	bne.w	_LAB_22c14
-_LAB_22bde:
-	clr.w	-(sp)
-	move.w	#$a,-(sp)
-	pea	_LAB_22cdd(pc)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70222(a4)                     ; far call -> _PlayerMessage
-	jsr	_ALV_70390(a4)                     ; far call -> _WaitShort
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#8,-(sp)
-	move.w	#8,-(sp)
-	jsr	_RollDamageDice
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_DamagePlayer
-	lea	22(sp),sp
-_LAB_22c14:
-	bra.w	_LAB_22c5a
-_LAB_22c16:
-	clr.w	-(sp)
-	clr.w	-(sp)
-	move.w	#6,-(sp)
-	move.w	#1,-(sp)
-	jsr	_RollDamageDice
-	addq.w	#4,sp
-	move.w	d0,-(sp)
-	move.l	8(a5),-(sp)
-	jsr	_DamagePlayer
-	lea	10(sp),sp
-	bra.w	_LAB_22c5a
-_LAB_22c38:
-	bra.w	_LAB_22c5a
-_JTAB_22c3a:
-	dc.w	_LAB_22b94-_LAB_22c58
-	dc.w	_LAB_22a2e-_LAB_22c58
-	dc.w	_LAB_228c2-_LAB_22c58
-	dc.w	_LAB_22c5a-_LAB_22c58
-	dc.w	_LAB_22c5a-_LAB_22c58
-	dc.w	_LAB_22c16-_LAB_22c58
-_LAB_22c46:
-	subi.w	#$1b,d0
-	cmpi.w	#6,d0
-	bcc.w	_LAB_22c5a
-	add.w	d0,d0
-	move.w	_JTAB_22c3a(pc,d0.w),d0
-_LAB_22c56:
-	jmp	_LAB_22c58(pc,d0.w)
-_LAB_22c58	equ	_LAB_22c56+2
-_LAB_22c5a:
-	clr.b	_AreaSpell(a4)
-	bra.w	_LAB_22834
-_LAB_22c62:
+; _CheckCombatantInCloud [$22822-$22c62] is implemented in C (src/)
+_MsgStartsToCough:
 	dc.b	'starts to cough',0
-_LAB_22c72:
+_MsgLostASpell2:
 	dc.b	'lost a spell',0
-_LAB_22c7f:
+_MsgChokesFromNausea:
 	dc.b	'chokes and gags from nausea',0
-_LAB_22c9b:
+_MsgIsPoisoned1:
 	dc.b	'is Poisoned',0
-_LAB_22ca7:
+_MsgIsKilled1:
 	dc.b	'is killed',0
-_LAB_22cb1:
+_MsgIsPoisoned2:
 	dc.b	'is Poisoned',0
-_LAB_22cbd:
+_MsgIsKilled2:
 	dc.b	'is killed',0
-_LAB_22cc7:
+_MsgIsPoisoned3:
 	dc.b	'is Poisoned',0
-_LAB_22cd3:
+_MsgIsKilled3:
 	dc.b	'is killed',0
-_LAB_22cdd:
+_MsgCutByKnives:
 	dc.b	'is cut by knives',0
 
 	end

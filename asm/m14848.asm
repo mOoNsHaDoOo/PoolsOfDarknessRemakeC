@@ -4,31 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_CombatBlockNorthWest
 	xdef	_CombatBlockNorthEast
-	xdef	_WildernessTerrainFlags
-	xdef	_PlaceWildStrip
 	xref	_CombatQuick
 	xref	_SetCombatMapTile
 	xref	_OutsideArea
 	xref	_CombatWallBetween
 	xref	_CombatBlockFloorAndWest
 	xref	_CombatBlockNorthMiddle
+	xref	_CombatBlockNorthWest
 	xref	_BuildCombatMap
+	xref	_WildernessTerrainFlags
 	xref	_PlaceWildStripCrossing
+	xref	_PlaceWildStrip
 	xref	_PlaceWildTallObjects
 	xref	_DecorateWildGround
 	xref	_PlaceWildGroundTile
 	xref	_GenerateWildernessMap
 	xref	_LoadCombatBackdrop
-	xref	_ALV_70126
-	xref	_DAT_70d21
-	xref	_GameVars
-	xref	_Combatants
-	xref	_DAT_75f26
-	xref	_DAT_75f27
-	xref	_DAT_75f28
-	xref	_DAT_75f2a
+	xref	_CombatWallNorth
+	xref	_CombatWallEast
 
 	section	text,code
 
@@ -44,282 +38,7 @@
 
 ; _CombatBlockNorthMiddle [$14ad6-$14b62] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CombatBlockNorthWest   [$14b62]
-; called from: _BuildCombatMap
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_CombatBlockNorthWest:
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	36(sp),a2
-	movea.l	40(sp),a3
-	move.w	#6,-(sp)
-	move.b	(a3),d0
-	ext.w	d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_CombatWallBetween
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_14ba8
-	clr.w	-(sp)
-	move.b	(a3),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	(a2),d0
-	ext.w	d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_CombatWallBetween
-	tst.b	d0
-	addq.w	#6,sp
-	bne.w	_LAB_14ba8
-	moveq	#1,d4
-	bra.w	_LAB_14baa
-_LAB_14ba8:
-	moveq	#0,d4
-_LAB_14baa:
-	moveq	#0,d2
-	moveq	#1,d6
-	bra.w	_LAB_14cf8
-_LAB_14bb2:
-	moveq	#0,d0
-	move.b	d6,d0
-	bra.w	_LAB_14ce6
-_LAB_14bba:
-	move.b	_DAT_75f27(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14c0a
-_LAB_14bc2:
-	move.b	_DAT_75f26(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14bde
-_LAB_14bca:
-	moveq	#$16,d2
-	bra.w	_LAB_14bea
-_LAB_14bce:
-	moveq	#$d,d2
-	bra.w	_LAB_14bea
-_LAB_14bd2:
-	tst.b	d4
-	beq.w	_LAB_14bda
-	moveq	#0,d2
-	bra.w	_LAB_14bdc
-_LAB_14bda:
-	moveq	#$d,d2
-_LAB_14bdc:
-	bra.w	_LAB_14bea
-_LAB_14bde:
-	tst.w	d0
-	beq.w	_LAB_14bca
-	subq.w	#1,d0
-	beq.w	_LAB_14bd2
-	subq.w	#2,d0
-	beq.w	_LAB_14bce
-_LAB_14bea:
-	bra.w	_LAB_14c16
-_LAB_14bec:
-	tst.b	_DAT_75f26(a4)
-	bne.w	_LAB_14bfe
-	tst.b	d4
-	beq.w	_LAB_14bfa
-	moveq	#$f,d2
-	bra.w	_LAB_14bfc
-_LAB_14bfa:
-	moveq	#5,d2
-_LAB_14bfc:
-	bra.w	_LAB_14c08
-_LAB_14bfe:
-	tst.b	d4
-	beq.w	_LAB_14c06
-	moveq	#$12,d2
-	bra.w	_LAB_14c08
-_LAB_14c06:
-	moveq	#2,d2
-_LAB_14c08:
-	bra.w	_LAB_14c16
-_LAB_14c0a:
-	tst.w	d0
-	beq.w	_LAB_14bc2
-	subq.w	#1,d0
-	beq.w	_LAB_14bec
-	subq.w	#2,d0
-	beq.w	_LAB_14bec
-_LAB_14c16:
-	bra.w	_LAB_14cf6
-_LAB_14c1a:
-	move.b	_DAT_75f27(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14c2e
-_LAB_14c22:
-	moveq	#$16,d7
-	bra.w	_LAB_14c3a
-_LAB_14c26:
-	moveq	#$11,d7
-	bra.w	_LAB_14c3a
-_LAB_14c2a:
-	moveq	#5,d7
-	bra.w	_LAB_14c3a
-_LAB_14c2e:
-	tst.w	d0
-	beq.w	_LAB_14c22
-	subq.w	#1,d0
-	beq.w	_LAB_14c2a
-	subq.w	#2,d0
-	beq.w	_LAB_14c26
-_LAB_14c3a:
-	bra.w	_LAB_14cf6
-_LAB_14c3e:
-	move.b	_DAT_75f26(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14c74
-_LAB_14c46:
-	tst.b	_DAT_75f27(a4)
-	bne.w	_LAB_14c50
-	moveq	#$16,d3
-	bra.w	_LAB_14c5a
-_LAB_14c50:
-	tst.b	d4
-	beq.w	_LAB_14c58
-	moveq	#$10,d3
-	bra.w	_LAB_14c5a
-_LAB_14c58:
-	moveq	#$a,d3
-_LAB_14c5a:
-	bra.w	_LAB_14c80
-_LAB_14c5c:
-	tst.b	d4
-	beq.w	_LAB_14c64
-	moveq	#$14,d3
-	bra.w	_LAB_14c66
-_LAB_14c64:
-	moveq	#7,d3
-_LAB_14c66:
-	bra.w	_LAB_14c80
-_LAB_14c68:
-	tst.b	d4
-	beq.w	_LAB_14c70
-	moveq	#1,d3
-	bra.w	_LAB_14c72
-_LAB_14c70:
-	moveq	#3,d3
-_LAB_14c72:
-	bra.w	_LAB_14c80
-_LAB_14c74:
-	tst.w	d0
-	beq.w	_LAB_14c46
-	subq.w	#1,d0
-	beq.w	_LAB_14c68
-	subq.w	#2,d0
-	beq.w	_LAB_14c5c
-_LAB_14c80:
-	bra.w	_LAB_14cf6
-_LAB_14c82:
-	move.b	_DAT_75f26(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14cce
-_LAB_14c8a:
-	move.b	_DAT_75f27(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14c9e
-_LAB_14c92:
-	moveq	#$16,d5
-	bra.w	_LAB_14caa
-_LAB_14c96:
-	moveq	#$17,d5
-	bra.w	_LAB_14caa
-_LAB_14c9a:
-	moveq	#$a,d5
-	bra.w	_LAB_14caa
-_LAB_14c9e:
-	tst.w	d0
-	beq.w	_LAB_14c92
-	subq.w	#1,d0
-	beq.w	_LAB_14c9a
-	subq.w	#2,d0
-	beq.w	_LAB_14c96
-_LAB_14caa:
-	bra.w	_LAB_14cda
-_LAB_14cac:
-	move.b	_DAT_75f27(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14cc0
-_LAB_14cb4:
-	moveq	#$d,d5
-	bra.w	_LAB_14ccc
-_LAB_14cb8:
-	moveq	#$15,d5
-	bra.w	_LAB_14ccc
-_LAB_14cbc:
-	moveq	#6,d5
-	bra.w	_LAB_14ccc
-_LAB_14cc0:
-	tst.w	d0
-	beq.w	_LAB_14cb4
-	subq.w	#1,d0
-	beq.w	_LAB_14cbc
-	subq.w	#2,d0
-	beq.w	_LAB_14cb8
-_LAB_14ccc:
-	bra.w	_LAB_14cda
-_LAB_14cce:
-	tst.w	d0
-	beq.w	_LAB_14c8a
-	subq.w	#1,d0
-	beq.w	_LAB_14cac
-	subq.w	#2,d0
-	beq.w	_LAB_14c8a
-_LAB_14cda:
-	bra.w	_LAB_14cf6
-_JTAB_14cdc:
-	dc.w	_LAB_14cf6-_LAB_14cf4
-	dc.w	_LAB_14bba-_LAB_14cf4
-	dc.w	_LAB_14c1a-_LAB_14cf4
-	dc.w	_LAB_14c3e-_LAB_14cf4
-	dc.w	_LAB_14c82-_LAB_14cf4
-_LAB_14ce6:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_14cf6
-	add.w	d0,d0
-	move.w	_JTAB_14cdc(pc,d0.w),d0
-_LAB_14cf2:
-	jmp	_LAB_14cf4(pc,d0.w)
-_LAB_14cf4	equ	_LAB_14cf2+2
-_LAB_14cf6:
-	addq.b	#1,d6
-_LAB_14cf8:
-	cmpi.b	#4,d6
-	bls.w	_LAB_14bb2
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#1,-(sp)
-	jsr	_SetCombatMapTile
-	moveq	#0,d0
-	move.b	d7,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#2,-(sp)
-	jsr	_SetCombatMapTile
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	#1,-(sp)
-	jsr	_SetCombatMapTile
-	moveq	#0,d0
-	move.b	d5,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	#2,-(sp)
-	jsr	_SetCombatMapTile
-	lea	24(sp),sp
-	movem.l	(sp)+,d2-d7/a2-a3
-	rts
+; _CombatBlockNorthWest [$14b62-$14d4e] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CombatBlockNorthEast   [$14d4e]
@@ -368,7 +87,7 @@ _LAB_14daa:
 	move.b	d7,d0
 	bra.w	_LAB_14ec4
 _LAB_14db2:
-	move.b	_DAT_75f27(a4),d0
+	move.b	_CombatWallNorth(a4),d0
 	ext.w	d0
 	bra.w	_LAB_14dd0
 _LAB_14dba:
@@ -396,7 +115,7 @@ _LAB_14dd0:
 _LAB_14ddc:
 	bra.w	_LAB_14ed4
 _LAB_14de0:
-	tst.b	_DAT_75f27(a4)
+	tst.b	_CombatWallNorth(a4)
 	bne.w	_LAB_14e30
 	move.b	d6,d0
 	ext.w	d0
@@ -405,14 +124,14 @@ _LAB_14dec:
 	moveq	#$16,d2
 	bra.w	_LAB_14e2e
 _LAB_14df0:
-	tst.b	_DAT_75f28(a4)
+	tst.b	_CombatWallEast(a4)
 	bne.w	_LAB_14dfe
 	tst.b	d4
 	beq.w	_LAB_14dfe
 	moveq	#$18,d2
 	bra.w	_LAB_14e0a
 _LAB_14dfe:
-	tst.b	_DAT_75f28(a4)
+	tst.b	_CombatWallEast(a4)
 	bne.w	_LAB_14e08
 	moveq	#7,d2
 	bra.w	_LAB_14e0a
@@ -421,7 +140,7 @@ _LAB_14e08:
 _LAB_14e0a:
 	bra.w	_LAB_14e2e
 _LAB_14e0c:
-	tst.b	_DAT_75f28(a4)
+	tst.b	_CombatWallEast(a4)
 	bne.w	_LAB_14e1e
 	tst.b	d4
 	beq.w	_LAB_14e1a
@@ -445,7 +164,7 @@ _LAB_14e22:
 _LAB_14e2e:
 	bra.w	_LAB_14e4e
 _LAB_14e30:
-	tst.b	_DAT_75f28(a4)
+	tst.b	_CombatWallEast(a4)
 	beq.w	_LAB_14e3a
 	moveq	#9,d2
 	bra.w	_LAB_14e4e
@@ -464,7 +183,7 @@ _LAB_14e4c:
 _LAB_14e4e:
 	bra.w	_LAB_14ed4
 _LAB_14e52:
-	move.b	_DAT_75f27(a4),d0
+	move.b	_CombatWallNorth(a4),d0
 	ext.w	d0
 	bra.w	_LAB_14e72
 _LAB_14e5a:
@@ -486,14 +205,14 @@ _LAB_14e72:
 _LAB_14e7e:
 	bra.w	_LAB_14ed4
 _LAB_14e80:
-	tst.b	_DAT_75f27(a4)
+	tst.b	_CombatWallNorth(a4)
 	bne.w	_LAB_14ea4
 	tst.b	d6
 	bne.w	_LAB_14e8e
 	moveq	#$16,d3
 	bra.w	_LAB_14ea2
 _LAB_14e8e:
-	tst.b	_DAT_75f28(a4)
+	tst.b	_CombatWallEast(a4)
 	beq.w	_LAB_14e98
 	moveq	#4,d3
 	bra.w	_LAB_14ea2
@@ -507,7 +226,7 @@ _LAB_14ea0:
 _LAB_14ea2:
 	bra.w	_LAB_14eb8
 _LAB_14ea4:
-	tst.b	_DAT_75f28(a4)
+	tst.b	_CombatWallEast(a4)
 	beq.w	_LAB_14eae
 	moveq	#$e,d3
 	bra.w	_LAB_14eb8
@@ -570,199 +289,11 @@ _LAB_14ed6:
 
 ; _BuildCombatMap [$14f30-$1502c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _WildernessTerrainFlags   [$1502c]
-; called from: _DecorateWildGround, _PlaceWildTallObjects
-; stack parameters: none
-;----------------------------------------------------------------------
-_WildernessTerrainFlags:
-	link.w	a5,#$ffe0
-	lea	-32(a5),a0
-	lea	_DAT_70d21(a4),a1
-	moveq	#$1f,d0
-_LAB_1503a:
-	move.b	(a1)+,(a0)+
-	dbra	d0,_LAB_1503a
-	moveq	#0,d0
-	move.b	_DAT_75f2a(a4),d0
-	lea	-32(a5),a0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.w	(sp)+,d1
-	move.b	0(a0,d1.w),d0
-	unlk	a5
-	rts
+; _WildernessTerrainFlags [$1502c-$15058] is implemented in C (src/)
 
 ; _PlaceWildStripCrossing [$15058-$15128] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _PlaceWildStrip   [$15128]
-; called from: _GenerateWildernessMap
-; stack parameters: none
-;----------------------------------------------------------------------
-_PlaceWildStrip:
-	link.w	a5,#$fffe
-	movem.l	d2-d3,-(sp)
-	movea.l	_GameVars(a4),a0
-	tst.b	51(a0)
-	bne.w	_LAB_15142
-_LAB_1513a:
-	movem.l	(sp)+,d2-d3
-	unlk	a5
-	rts
-_LAB_15142:
-	move.w	#4,-(sp)
-	move.w	#5,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	moveq	#$22,d1
-	sub.w	d0,d1
-	move.b	d1,d2
-	addq.w	#4,sp
-_LAB_15156:
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#2,d0
-	ext.l	d0
-	divs.w	#7,d0
-	swap	d0
-	tst.w	d0
-	ble.w	_LAB_1516c
-	subq.b	#1,d2
-	bra.w	_LAB_15156
-_LAB_1516c:
-	move.b	#1,-1(a5)
-	moveq	#0,d3
-	bra.w	_LAB_152c2
-_LAB_15178:
-	cmpi.b	#$31,d2
-	bgt.w	_LAB_152c0
-	move.b	d3,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_Combatants(a4),a0
-	move.b	#$34,9(a0,d0.l)
-	cmpi.b	#$31,d2
-	bge.w	_LAB_15296
-	move.w	#$14,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	moveq	#0,d1
-	move.b	-1(a5),d1
-	cmp.w	d1,d0
-	addq.w	#4,sp
-	bgt.w	_LAB_151d6
-	pea	-1(a5)
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_PlaceWildStripCrossing
-	addq.w	#8,sp
-	bra.w	_LAB_15296
-_LAB_151d6:
-	addq.b	#1,-1(a5)
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	addi.w	#$34,d0
-	move.b	d3,d1
-	ext.w	d1
-	muls.w	#$32,d1
-	addq.w	#4,sp
-	move.b	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#1,d0
-	ext.l	d0
-	add.l	d0,d1
-	movea.l	_Combatants(a4),a0
-	move.b	(sp)+,d0
-	move.b	d0,9(a0,d1.l)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#1,d0
-	cmpi.w	#$31,d0
-	bge.w	_LAB_15232
-	move.b	d3,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d2,d1
-	ext.w	d1
-	addq.w	#2,d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_Combatants(a4),a0
-	move.b	#$37,9(a0,d0.l)
-_LAB_15232:
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#2,d0
-	cmpi.w	#$31,d0
-	bge.w	_LAB_1525a
-	move.b	d3,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d2,d1
-	ext.w	d1
-	addq.w	#3,d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_Combatants(a4),a0
-	move.b	#$37,9(a0,d0.l)
-_LAB_1525a:
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#3,d0
-	cmpi.w	#$31,d0
-	bge.w	_LAB_15296
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	addi.w	#$37,d0
-	move.b	d3,d1
-	ext.w	d1
-	muls.w	#$32,d1
-	addq.w	#4,sp
-	move.b	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#4,d0
-	ext.l	d0
-	add.l	d0,d1
-	movea.l	_Combatants(a4),a0
-	move.b	(sp)+,d0
-	move.b	d0,9(a0,d1.l)
-_LAB_15296:
-	move.b	d2,d0
-	ext.w	d0
-	addq.w	#4,d0
-	cmpi.w	#$31,d0
-	bge.w	_LAB_152be
-	move.b	d3,d0
-	ext.w	d0
-	muls.w	#$32,d0
-	move.b	d2,d1
-	ext.w	d1
-	addq.w	#5,d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_Combatants(a4),a0
-	move.b	#$34,9(a0,d0.l)
-_LAB_152be:
-	addq.b	#1,d2
-_LAB_152c0:
-	addq.b	#1,d3
-_LAB_152c2:
-	cmpi.b	#$18,d3
-	ble.w	_LAB_15178
-	bra.w	_LAB_1513a
+; _PlaceWildStrip [$15128-$152ce] is implemented in C (src/)
 
 ; _PlaceWildTallObjects [$152ce-$15468] is implemented in C (src/)
 

@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_56ea0
-	xdef	_LAB_56ea4
-	xdef	_LAB_56ea6
+	xdef	_StrSysAssign
+	xdef	_StrColon
+	xdef	_MsgExamineFailed
 	xref	_ClosePrinter
 	xref	_PrinterPutChar
 	xref	_PrinterOk
@@ -36,11 +36,11 @@
 ; _VolumeDeviceName [$56cba-$56d46] is implemented in C (src/)
 
 ; _GetCurrentDirPath [$56d46-$56ea0] is implemented in C (src/)
-_LAB_56ea0:
+_StrSysAssign:
 	dc.b	$53,$59,$53,$00
-_LAB_56ea4:
+_StrColon:
 	dc.b	$3a,$00
-_LAB_56ea6:
+_MsgExamineFailed:
 	dc.b	'Examine failed',0
 	dc.b	$00
 

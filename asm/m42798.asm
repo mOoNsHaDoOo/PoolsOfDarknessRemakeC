@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsConfused2
 	xref	_SpellConfusion
 
 	section	text,code
 
 ; _SpellConfusion [$42798-$4282c] is implemented in C (src/)
-_LAB_4282c:
+_MsgIsConfused2:
 	dc.b	'is confused',0
 
 	end

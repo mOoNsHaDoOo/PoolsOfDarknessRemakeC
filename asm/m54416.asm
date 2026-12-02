@@ -4,9 +4,10 @@
 
 	include	"pod.i"
 
+	xdef	_TimerDeviceName
 
 	section	text,code
-_LAB_54416:
+_TimerDeviceName:
 	dc.b	'timer.device',0
 	dc.b	$00
 

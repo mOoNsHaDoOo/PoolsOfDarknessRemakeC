@@ -4,14 +4,16 @@
 
 	include	"pod.i"
 
+	xdef	_NameIntro
+	xdef	_NameTitle2
 	xref	_PlayTitleIntro
 
 	section	text,code
 
 ; _PlayTitleIntro [$30918-$309b8] is implemented in C (src/)
-_LAB_309b8:
+_NameIntro:
 	dc.b	'intro',0
-_LAB_309be:
+_NameTitle2:
 	dc.b	'title',0
 
 	end

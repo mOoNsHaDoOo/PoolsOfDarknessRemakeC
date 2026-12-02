@@ -17,7 +17,7 @@ enum { MAGIC_MENU_CAST, MAGIC_MENU_MEMORIZE, MAGIC_MENU_SCRIBE, MAGIC_MENU_EFFEC
        MAGIC_MENU_REST, MAGIC_MENU_EXIT };
 
 /* highlight the next/previous party member after a cycling key */
-static void cycle_member(UBYTE key)
+static void cycle_member(uint8_t key)
 {
     PrintPartyRow(CurrentPlayer, 0);
     CyclePartyMember(key);
@@ -30,12 +30,12 @@ static void cycle_member(UBYTE key)
  * menu, i.e. the party rested).  The rest entry is hidden when resting
  * here is sure to be interrupted every turn.
  */
-void CampMagicMenu(UBYTE *done)
+void CampMagicMenu(uint8_t *done)
 {
-    UBYTE choice = 0xff;
-    UBYTE highlight = 1;
-    UBYTE entry;
-    UBYTE count;
+    uint8_t choice = 0xff;
+    uint8_t highlight = 1;
+    uint8_t entry;
+    uint8_t count;
 
     while (!*done && choice != MAGIC_MENU_EXIT && !(SpecialChoiceFlag && choice == KEY_ESC)) {
         SetMem(MenuEntries, 0x28, 0xff);
@@ -47,7 +47,7 @@ void CampMagicMenu(UBYTE *done)
             MenuAddEntry(entry, &count);
         }
         MenuSelection = highlight;
-        choice = WaitContinue((LONG)EmptyTitle, CampMagicMenuText, 1, 1);
+        choice = WaitContinue((int32_t)EmptyTitle, CampMagicMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             cycle_member(choice);
@@ -138,8 +138,8 @@ void MoveMemberDown(void)
  */
 void PartyOrderMenu(void)
 {
-    UBYTE choice = 0xff;
-    UBYTE highlight = 1;
+    uint8_t choice = 0xff;
+    uint8_t highlight = 1;
 
     SetPartyOrderMoving(0);
     while (choice != 2 && !(SpecialChoiceFlag && choice == KEY_ESC)) {
@@ -147,7 +147,7 @@ void PartyOrderMenu(void)
         MenuEntries[0] = IsPartyOrderMoving() ? 1 : 0;
         MenuEntries[2] = 2;
         MenuSelection = highlight;
-        choice = WaitContinue((LONG)PartyOrderTitle, PartyOrderMenuText, 1, 1);
+        choice = WaitContinue((int32_t)PartyOrderTitle, PartyOrderMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             if (!IsPartyOrderMoving()) {
@@ -177,12 +177,12 @@ void PartyOrderMenu(void)
  */
 void DifficultyMenu(void)
 {
-    UBYTE level = GameVars->difficulty;
-    UBYTE choice;
+    uint8_t level = GameVars->difficulty;
+    uint8_t choice;
 
     MenuSelection = level;
     MenuInitEntries(4);
-    choice = ChooseMenu((LONG)EmptyTextPtr, DifficultyMenuText, 0, 1);
+    choice = ChooseMenu((int32_t)EmptyTextPtr, DifficultyMenuText, 0, 1);
     if (SpecialChoiceFlag)
         cycle_member(choice);
     else if (choice < 5)
@@ -196,13 +196,13 @@ void DifficultyMenu(void)
  */
 void GameSpeedMenu(void)
 {
-    UBYTE choice;
-    UBYTE highlight = 1;
-    UBYTE count;
+    uint8_t choice;
+    uint8_t highlight = 1;
+    uint8_t count;
 
     do {
         PrintAt(1, 0x12, 10, 0,
-                FormatText((LONG)FmtTwoStrings, (LONG)GameSpeedLabel, ByteToText(GameVars->game_speed)));
+                FormatText((int32_t)FmtTwoStrings, (int32_t)GameSpeedLabel, ByteToText(GameVars->game_speed)));
         SetMem(MenuEntries, 0x28, 0xff);
         count = 0;
         if (GameVars->game_speed > 0)
@@ -211,7 +211,7 @@ void GameSpeedMenu(void)
             MenuAddEntry(1, &count);
         MenuAddEntry(2, &count);
         MenuSelection = highlight;
-        choice = ChooseMenu((LONG)GameSpeedTitle, GameSpeedMenuText, 1, 1);
+        choice = ChooseMenu((int32_t)GameSpeedTitle, GameSpeedMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             switch (choice) {

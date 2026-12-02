@@ -4,23 +4,24 @@
 
 	include	"pod.i"
 
-	xdef	_AddConHitPointBonus
-	xdef	_LAB_23a16
-	xdef	_LAB_23a34
-	xdef	_LAB_23a4d
-	xdef	_LAB_23a59
-	xdef	_LAB_23a65
-	xdef	_LAB_23a78
-	xdef	_LAB_23a92
-	xdef	_LAB_23a9c
-	xdef	_LAB_23aac
+	xdef	_FmtTakesDamage
+	xdef	_MsgPointsOfDamage2
+	xdef	_MsgTakes1Point
+	xdef	_FmtFromFire
+	xdef	_FmtFromCold
+	xdef	_FmtFromElectricity
+	xdef	_FmtFromMagic
+	xdef	_MsgLostASpell22
+	xdef	_MsgGoesDown2
+	xdef	_FmtAndIsDying
+	xdef	_MsgIsKilled4
 	xref	_StrengthEffectValue
 	xref	_DecodeStrengthValue
 	xref	_StrengthRaises
 	xref	_KeepBestStrength
+	xref	_AddConHitPointBonus
 	xref	_RecomputeStat
 	xref	_DamagePlayer
-	xref	_MaxHitDiceLevels
 
 	section	text,code
 
@@ -32,158 +33,32 @@
 
 ; _KeepBestStrength [$23270-$232a8] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _AddConHitPointBonus   [$232a8]
-; called from: _RecomputeStat
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) ptr, 12(sp) ptr
-;----------------------------------------------------------------------
-_AddConHitPointBonus:
-	movem.l	d2-d3/a2-a3,-(sp)
-	move.b	21(sp),d3
-	move.b	23(sp),d2
-	movea.l	24(sp),a2
-	movea.l	28(sp),a3
-	move.b	d3,d0
-	ext.w	d0
-	lea	_MaxHitDiceLevels(a4),a0
-	cmp.b	0(a0,d0.w),d2
-	bcs.w	_LAB_232dc
-	move.b	d3,d0
-	ext.w	d0
-	lea	_MaxHitDiceLevels(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.w),d1
-	subq.w	#1,d1
-	move.b	d1,d2
-_LAB_232dc:
-	cmpi.b	#4,d3
-	bne.w	_LAB_232e4
-	addq.b	#1,d2
-_LAB_232e4:
-	cmpi.b	#2,d3
-	beq.w	_LAB_232fe
-	cmpi.b	#3,d3
-	beq.w	_LAB_232fe
-	cmpi.b	#4,d3
-	beq.w	_LAB_232fe
-	cmpi.b	#1,d3
-	bne.w	_LAB_23388
-_LAB_232fe:
-	moveq	#0,d0
-	move.b	(a3),d0
-	bra.w	_LAB_23372
-_LAB_23304:
-	moveq	#0,d0
-	move.b	(a3),d0
-	subi.w	#$e,d0
-	moveq	#0,d1
-	move.b	d2,d1
-	muls.w	d1,d0
-	moveq	#0,d1
-	move.b	(a2),d1
-	add.w	d1,d0
-	move.b	d0,(a2)
-	bra.w	_LAB_23386
-_LAB_2331c:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#2,d0
-	add.l	d1,d0
-	moveq	#0,d1
-	move.b	(a2),d1
-	add.w	d1,d0
-	move.b	d0,(a2)
-	bra.w	_LAB_23386
-_LAB_23332:
-	moveq	#0,d0
-	move.b	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	moveq	#0,d1
-	move.b	(a2),d1
-	add.w	d1,d0
-	move.b	d0,(a2)
-	bra.w	_LAB_23386
-_LAB_2334a:
-	moveq	#0,d0
-	move.b	d2,d0
-	muls.w	#7,d0
-	moveq	#0,d1
-	move.b	(a2),d1
-	add.w	d1,d0
-	move.b	d0,(a2)
-	bra.w	_LAB_23386
-_JTAB_2335c:
-	dc.w	_LAB_23304-_LAB_23384
-	dc.w	_LAB_23304-_LAB_23384
-	dc.w	_LAB_23304-_LAB_23384
-	dc.w	_LAB_23304-_LAB_23384
-	dc.w	_LAB_23304-_LAB_23384
-	dc.w	_LAB_2331c-_LAB_23384
-	dc.w	_LAB_23332-_LAB_23384
-	dc.w	_LAB_23332-_LAB_23384
-	dc.w	_LAB_23332-_LAB_23384
-	dc.w	_LAB_2334a-_LAB_23384
-	dc.w	_LAB_2334a-_LAB_23384
-_LAB_23372:
-	subi.w	#$f,d0
-	cmpi.w	#$b,d0
-	bcc.w	_LAB_23386
-	add.w	d0,d0
-	move.w	_JTAB_2335c(pc,d0.w),d0
-_LAB_23382:
-	jmp	_LAB_23384(pc,d0.w)
-_LAB_23384	equ	_LAB_23382+2
-_LAB_23386:
-	bra.w	_LAB_233a6
-_LAB_23388:
-	cmpi.b	#$f,(a3)
-	bls.w	_LAB_2339e
-	moveq	#0,d0
-	move.b	(a2),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	add.w	d1,d1
-	add.w	d1,d0
-	move.b	d0,(a2)
-	bra.w	_LAB_233a6
-_LAB_2339e:
-	cmpi.b	#$f,(a3)
-	bne.w	_LAB_233a6
-	add.b	d2,(a2)
-_LAB_233a6:
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
+; _AddConHitPointBonus [$232a8-$233ac] is implemented in C (src/)
 
 ; _RecomputeStat [$233ac-$2376e] is implemented in C (src/)
 
 ; _DamagePlayer [$2376e-$23a16] is implemented in C (src/)
-_LAB_23a16:
+_FmtTakesDamage:
 	dc.b	'takes %d%s',0
-_LAB_23a21:
+_MsgPointsOfDamage2:
 	dc.b	' points of damage ',0
-_LAB_23a34:
+_MsgTakes1Point:
 	dc.b	'takes 1 point of damage ',0
-_LAB_23a4d:
+_FmtFromFire:
 	dc.b	'%sfrom Fire',0
-_LAB_23a59:
+_FmtFromCold:
 	dc.b	'%sfrom Cold',0
-_LAB_23a65:
+_FmtFromElectricity:
 	dc.b	'%sfrom Electricity',0
-_LAB_23a78:
+_FmtFromMagic:
 	dc.b	'%sfrom Magic',0
-_LAB_23a85:
+_MsgLostASpell22:
 	dc.b	'lost a spell',0
-_LAB_23a92:
+_MsgGoesDown2:
 	dc.b	'Goes Down',0
-_LAB_23a9c:
+_FmtAndIsDying:
 	dc.b	'%s and is Dying',0
-_LAB_23aac:
+_MsgIsKilled4:
 	dc.b	'is killed',0
 
 	end

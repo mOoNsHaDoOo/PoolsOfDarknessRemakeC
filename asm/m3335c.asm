@@ -4,25 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_33618
-	xdef	_LAB_33619
-	xdef	_LAB_3361d
-	xdef	_LAB_33624
-	xdef	_LAB_33625
+	xdef	_EmptyCoinText
+	xdef	_FmtAddSpace
+	xdef	_FmtCoinLine
+	xdef	_EmptyCoinText2
+	xdef	_FmtCoinPrompt
 	xref	_TradeMoney
 
 	section	text,code
 
 ; _TradeMoney [$3335c-$33618] is implemented in C (src/)
-_LAB_33618:
+_EmptyCoinText:
 	dc.b	$00
-_LAB_33619:
+_FmtAddSpace:
 	dc.b	$25,$73,$20,$00
-_LAB_3361d:
+_FmtCoinLine:
 	dc.b	'%s%s%s',0
-_LAB_33624:
+_EmptyCoinText2:
 	dc.b	$00
-_LAB_33625:
+_FmtCoinPrompt:
 	dc.b	'%s%s%s',0
 
 	end

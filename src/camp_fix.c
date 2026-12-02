@@ -54,13 +54,13 @@ enum { ALT_ORDER, ALT_DROP, ALT_SPEED, ALT_ICON, ALT_LEVEL, ALT_EXIT };
  */
 void AltMenu(void)
 {
-    UBYTE choice = 0xff;
-    UBYTE highlight;
+    uint8_t choice = 0xff;
+    uint8_t highlight;
 
     MenuSelection = 1;
     while (choice != ALT_EXIT) {
         MenuInitEntries(5);
-        choice = WaitContinue((LONG)EmptyTitle2, AltMenuText, 1, 1);
+        choice = WaitContinue((int32_t)EmptyTitle2, AltMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC) {
@@ -106,9 +106,9 @@ void AltMenu(void)
  * CountDrainedLevels   [$117f4]
  * Levels the character lost to level drain, all classes together.
  */
-BYTE CountDrainedLevels(struct Player *pl)
+int8_t CountDrainedLevels(struct Player *pl)
 {
-    BYTE cls, lost = 0;
+    int8_t cls, lost = 0;
 
     for (cls = 0; cls < 7; cls++) {
         if (pl->level[cls] < pl->level_max[cls])
@@ -124,11 +124,11 @@ BYTE CountDrainedLevels(struct Player *pl)
  * dead and the drained levels, but adds to the pointers instead of the
  * counters: *dead and *drained always stay 0.
  */
-void CountPartyAilments(UWORD *dead, UWORD *cursed, UWORD *blind, UWORD *enfeebled,
-                        UWORD *poisoned, UWORD *petrified, UWORD *drained)
+void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint16_t *enfeebled,
+                        uint16_t *poisoned, uint16_t *petrified, uint16_t *drained)
 {
     struct Player *pl;
-    UBYTE found[4];
+    uint8_t found[4];
 
     *drained = 0;
     *dead = 0;
@@ -155,7 +155,7 @@ void CountPartyAilments(UWORD *dead, UWORD *cursed, UWORD *blind, UWORD *enfeebl
 /*
  * IsPlayerOkay   [$11950]
  */
-BYTE IsPlayerOkay(struct Player *pl)
+int8_t IsPlayerOkay(struct Player *pl)
 {
     return pl->status == STATUS_OKAY;
 }
@@ -167,13 +167,13 @@ BYTE IsPlayerOkay(struct Player *pl)
  * cure serious, 27 per cure critical, 50 per heal) and how many of the
  * other healing spells he can memorize.
  */
-void CountHealingSpells(UWORD *hit_points, UWORD *resurrection, UWORD *cure_blindness,
-                        UWORD *stone_to_flesh, UWORD *remove_curse, UWORD *raise_dead,
-                        UWORD *neutralize_poison, UWORD *heal)
+void CountHealingSpells(uint16_t *hit_points, uint16_t *resurrection, uint16_t *cure_blindness,
+                        uint16_t *stone_to_flesh, uint16_t *remove_curse, uint16_t *raise_dead,
+                        uint16_t *neutralize_poison, uint16_t *heal)
 {
     struct Player *pl;
-    UWORD hp = 0;
-    UBYTE *slots;
+    uint16_t hp = 0;
+    uint8_t *slots;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (!IsPlayerOkay(pl))
@@ -212,10 +212,10 @@ void CountHealingSpells(UWORD *hit_points, UWORD *resurrection, UWORD *cure_blin
  * Rolls the hit points the cure spells give: 1d8, 2d8+1, 3d8+3 and 4d8+3
  * for the four counts.
  */
-void RollCampHealing(UWORD *hit_points, UWORD *cure4, UWORD *cure3, UWORD *cure2, UWORD *cure1)
+void RollCampHealing(uint16_t *hit_points, uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1)
 {
-    UWORD hp = 0;
-    UBYTE i;
+    uint16_t hp = 0;
+    uint8_t i;
 
     for (i = 1; i <= *cure1; i++)
         hp += RollDice(1, 8);
@@ -231,13 +231,13 @@ void RollCampHealing(UWORD *hit_points, UWORD *cure4, UWORD *cure3, UWORD *cure2
 /*
  * PartyHitPointsLost   [$11b8a]
  */
-WORD PartyHitPointsLost(void)
+int16_t PartyHitPointsLost(void)
 {
     struct Player *pl;
-    WORD lost = 0;
+    int16_t lost = 0;
 
     for (pl = PartyList; pl != NULL; pl = pl->next)
-        lost += (UWORD)pl->hp_max - (UWORD)pl->hp;
+        lost += (uint16_t)pl->hp_max - (uint16_t)pl->hp;
     return lost;
 }
 
@@ -250,12 +250,12 @@ WORD PartyHitPointsLost(void)
  * proportion.  A member not in good shape repeats the time of the member
  * before him (the original keeps the values).
  */
-void ComputeHealTime(UWORD *cure4, UWORD *cure3, UWORD *cure2, UWORD *cure1, UWORD *hit_points)
+void ComputeHealTime(uint16_t *cure4, uint16_t *cure3, uint16_t *cure2, uint16_t *cure1, uint16_t *hit_points)
 {
     struct Player *pl;
-    UWORD t_light = 0, t_druid = 0, t_serious = 0, t_critical = 0, t_heal = 0;
-    UWORD longest = 0, t;
-    UBYTE n;
+    uint16_t t_light = 0, t_druid = 0, t_serious = 0, t_critical = 0, t_heal = 0;
+    uint16_t longest = 0, t;
+    uint8_t n;
 
     *cure1 = 0;
     *cure2 = 0;
@@ -280,11 +280,11 @@ void ComputeHealTime(UWORD *cure4, UWORD *cure3, UWORD *cure2, UWORD *cure1, UWO
         if (longest < t)
             longest = t;
     }
-    if ((UWORD)PartyHitPointsLost() < *hit_points)
-        longest /= (UWORD)(*hit_points / (UWORD)PartyHitPointsLost());
+    if ((uint16_t)PartyHitPointsLost() < *hit_points)
+        longest /= (uint16_t)(*hit_points / (uint16_t)PartyHitPointsLost());
 
     RestHours = longest / 60;
-    RestTensOfMinutes = (UWORD)(longest - RestHours * 60) / 10;
+    RestTensOfMinutes = (uint16_t)(longest - RestHours * 60) / 10;
     RestMinutes = longest % 10;
 }
 
@@ -295,15 +295,15 @@ void ComputeHealTime(UWORD *cure4, UWORD *cure3, UWORD *cure2, UWORD *cure1, UWO
  * resurrection), 90 (heal, stone to flesh), 75 (raise dead, only without
  * resurrection), 60 (neutralize poison), 45 (cure blindness, remove curse).
  */
-void ComputeCureTime(UWORD *cursed, UWORD *blind, UWORD *poisoned, UWORD *petrified,
-                     UWORD *enfeebled, UWORD *dead, UWORD *drained,
-                     UWORD *cure_blindness, UWORD *remove_curse, UWORD *neutralize_poison,
-                     UWORD *raise_dead, UWORD *stone_to_flesh, UWORD *heal,
-                     UWORD *resurrection, UWORD *restoration)
+void ComputeCureTime(uint16_t *cursed, uint16_t *blind, uint16_t *poisoned, uint16_t *petrified,
+                     uint16_t *enfeebled, uint16_t *dead, uint16_t *drained,
+                     uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *neutralize_poison,
+                     uint16_t *raise_dead, uint16_t *stone_to_flesh, uint16_t *heal,
+                     uint16_t *resurrection, uint16_t *restoration)
 {
     struct Player *pl;
-    UBYTE *slots;
-    UWORD minutes;
+    uint8_t *slots;
+    uint16_t minutes;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (!IsPlayerOkay(pl))
@@ -320,17 +320,17 @@ void ComputeCureTime(UWORD *cursed, UWORD *blind, UWORD *poisoned, UWORD *petrif
         *cure_blindness += slots[SLOTS(SPELLS_CLERIC, 3)];
     }
     /* one call after the other, in the original order */
-    minutes  = (UWORD)MinUnsignedWord(*restoration, *drained) * 105;
-    minutes += (UWORD)MinUnsignedWord(*resurrection, *dead) * 105;
-    minutes += (UWORD)MinUnsignedWord(*heal, *enfeebled) * 90;
-    minutes += (UWORD)MinUnsignedWord(*stone_to_flesh, *petrified) * 90;
+    minutes  = (uint16_t)MinUnsignedWord(*restoration, *drained) * 105;
+    minutes += (uint16_t)MinUnsignedWord(*resurrection, *dead) * 105;
+    minutes += (uint16_t)MinUnsignedWord(*heal, *enfeebled) * 90;
+    minutes += (uint16_t)MinUnsignedWord(*stone_to_flesh, *petrified) * 90;
     if (*resurrection == 0) {
-        minutes += (UWORD)MinUnsignedWord(*raise_dead, *dead) * 75;
+        minutes += (uint16_t)MinUnsignedWord(*raise_dead, *dead) * 75;
         *raise_dead = 0;
     }
-    minutes += (UWORD)MinUnsignedWord(*neutralize_poison, *poisoned) * 60;
-    minutes += (UWORD)MinUnsignedWord(*cure_blindness, *blind) * 45;
-    minutes += (UWORD)MinUnsignedWord(*remove_curse, *cursed) * 45;
+    minutes += (uint16_t)MinUnsignedWord(*neutralize_poison, *poisoned) * 60;
+    minutes += (uint16_t)MinUnsignedWord(*cure_blindness, *blind) * 45;
+    minutes += (uint16_t)MinUnsignedWord(*remove_curse, *cursed) * 45;
 
     RestHours = minutes / 60;
     RestTensOfMinutes = (minutes % 60) / 10;
@@ -341,15 +341,15 @@ void ComputeCureTime(UWORD *cursed, UWORD *blind, UWORD *poisoned, UWORD *petrif
  * DistributeHealing   [$11ed2]
  * Shares the rolled hit points out among the wounded, in party order.
  */
-void DistributeHealing(UWORD *hit_points)
+void DistributeHealing(uint16_t *hit_points)
 {
     struct Player *pl;
-    UWORD need;
+    uint16_t need;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (pl->hp >= pl->hp_max)
             continue;
-        need = (UWORD)pl->hp_max - (UWORD)pl->hp;
+        need = (uint16_t)pl->hp_max - (uint16_t)pl->hp;
         if (need > *hit_points)
             need = *hit_points;
         if (need != 0 && HealPlayer(pl, need, 0) && need <= *hit_points)
@@ -359,10 +359,10 @@ void DistributeHealing(UWORD *hit_points)
 
 /* raise dead: the constitution bonus of the maximum hit points is lost,
  * level by level */
-static void lose_constitution_hit_points(struct Player *pl, UWORD *raise_dead)
+static void lose_constitution_hit_points(struct Player *pl, uint16_t *raise_dead)
 {
-    UBYTE bonus_hp, per_level;
-    BYTE cls;
+    uint8_t bonus_hp, per_level;
+    int8_t cls;
 
     if (CON(pl) != 0 && *raise_dead != 0)
         CON(pl)--;
@@ -381,7 +381,7 @@ static void lose_constitution_hit_points(struct Player *pl, UWORD *raise_dead)
             per_level += pl->level[cls] * 2;
     }
     if (per_level != 0)
-        bonus_hp = (UBYTE)((ULONG)bonus_hp / (ULONG)per_level);
+        bonus_hp = (uint8_t)((uint32_t)bonus_hp / (uint32_t)per_level);
     if (CON(pl) < 17 || pl->level[CL_FIGHTER] != 0 || pl->level[CL_PALADIN] != 0 ||
         pl->dual_class_level < pl->level[CL_FIGHTER])
         pl->hp_max -= bonus_hp;
@@ -395,13 +395,13 @@ static void lose_constitution_hit_points(struct Player *pl, UWORD *raise_dead)
  * word before it (in CampFixParty's frame); cure blindness heals the
  * current player instead of the member and is not counted.
  */
-void CampFix(UWORD *cure_blindness, UWORD *remove_curse, UWORD *raise_dead,
-             UWORD *neutralize_poison, UWORD *stone_to_flesh, UWORD *heal,
-             UWORD *restoration, UWORD *resurrection)
+void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_dead,
+             uint16_t *neutralize_poison, uint16_t *stone_to_flesh, uint16_t *heal,
+             uint16_t *restoration, uint16_t *resurrection)
 {
     struct Player *pl;
-    UBYTE found[4];
-    BYTE healed;
+    uint8_t found[4];
+    int8_t healed;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         healed = 0;
@@ -416,7 +416,7 @@ void CampFix(UWORD *cure_blindness, UWORD *remove_curse, UWORD *raise_dead,
             if (FindEffect(pl, EF_BLIND, found))
                 RemoveEffect(pl, EF_BLIND, NULL);
             healed = 1;
-            PlayerMessage(pl, (UBYTE *)MsgIsHealed, 10, 1);
+            PlayerMessage(pl, (uint8_t *)MsgIsHealed, 10, 1);
             (*heal)--;
             RecomputeStat(pl, 1);
             RecomputeStat(pl, 2);
@@ -425,7 +425,7 @@ void CampFix(UWORD *cure_blindness, UWORD *remove_curse, UWORD *raise_dead,
             pl->status = STATUS_OKAY;
             pl->active = 1;
             pl->hp = 1;
-            PlayerMessage(pl, (UBYTE *)MsgBackToFlesh, 10, 1);
+            PlayerMessage(pl, (uint8_t *)MsgBackToFlesh, 10, 1);
             (*stone_to_flesh)--;
         }
         if (*neutralize_poison != 0 && FindEffect(pl, EF_POISONED, found)) {
@@ -438,7 +438,7 @@ void CampFix(UWORD *cure_blindness, UWORD *remove_curse, UWORD *raise_dead,
             EffectAddSuppressed = 0;
             pl->active = 1;
             pl->status = STATUS_OKAY;
-            PlayerMessage(pl, (UBYTE *)MsgDetoxified, 10, 1);
+            PlayerMessage(pl, (uint8_t *)MsgDetoxified, 10, 1);
             (*neutralize_poison)--;
         }
         if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD && pl->race != 0) {
@@ -450,23 +450,23 @@ void CampFix(UWORD *cure_blindness, UWORD *remove_curse, UWORD *raise_dead,
             pl->active = 1;
             if (*resurrection == 0) {
                 lose_constitution_hit_points(pl, raise_dead);
-                PlayerMessage(pl, (UBYTE *)MsgRaisedFromDead, 10, 1);
+                PlayerMessage(pl, (uint8_t *)MsgRaisedFromDead, 10, 1);
                 (*raise_dead)--;
             } else {
                 *raise_dead = 0;
-                PlayerMessage(pl, (UBYTE *)MsgResurrected, 10, 1);
+                PlayerMessage(pl, (uint8_t *)MsgResurrected, 10, 1);
                 (*resurrection)--;
             }
         }
         if (*remove_curse != 0 && FindEffect(pl, EF_ACCURSED, found)) {
             FirstSpellTarget = pl;
             RemoveCurse();
-            PlayerMessage(pl, (UBYTE *)MsgCurseRemoved, 10, 1);
+            PlayerMessage(pl, (uint8_t *)MsgCurseRemoved, 10, 1);
             (*remove_curse)--;
         }
         if (!healed && *cure_blindness != 0 && FindEffect(pl, EF_BLIND, found)) {
             RemoveEffect(CurrentPlayer, EF_BLIND, NULL);     /* sic: CurrentPlayer */
-            PlayerMessage(CurrentPlayer, (UBYTE *)MsgRegainsSight, 10, 1);
+            PlayerMessage(CurrentPlayer, (uint8_t *)MsgRegainsSight, 10, 1);
         }
     }
 }

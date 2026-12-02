@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_47140
-	xdef	_LAB_47148
+	xdef	_FmtIconFileOutdoor
+	xdef	_FmtIconFileDungeon
 	xref	_DrawCombatIcon
 	xref	_FreeCombatTileset
 	xref	_FUN_47082
@@ -20,9 +20,9 @@
 ; _FUN_47082 [$47082-$47084] is implemented in C (src/)
 
 ; _LoadMapIconSet [$47084-$47140] is implemented in C (src/)
-_LAB_47140:
+_FmtIconFileOutdoor:
 	dc.b	'8x8DA%d',0
-_LAB_47148:
+_FmtIconFileDungeon:
 	dc.b	'8x8D%d',0
 	dc.b	$00
 

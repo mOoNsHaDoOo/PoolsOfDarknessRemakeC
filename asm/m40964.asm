@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgHasBeenReduced
 	xref	_SpellReduce
 
 	section	text,code
 
 ; _SpellReduce [$40964-$409d4] is implemented in C (src/)
-_LAB_409d4:
+_MsgHasBeenReduced:
 	dc.b	'has been reduced',0
 	dc.b	$00
 

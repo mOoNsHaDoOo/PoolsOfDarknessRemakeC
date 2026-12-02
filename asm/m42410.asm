@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42476
-	xdef	_LAB_424ba
-	xdef	_LAB_424bb
+	xdef	_NoMsgCauseCritical
+	xdef	_NoMsgDispelEvil
+	xdef	_MsgDispelEvilAffected
 	xref	_SpellCureCriticalWounds
 	xref	_SpellCauseCriticalWounds
 	xref	_SpellDispelEvil
@@ -16,13 +16,13 @@
 ; _SpellCureCriticalWounds [$42410-$42446] is implemented in C (src/)
 
 ; _SpellCauseCriticalWounds [$42446-$42476] is implemented in C (src/)
-_LAB_42476:
+_NoMsgCauseCritical:
 	dc.b	$00,$00
 
 ; _SpellDispelEvil [$42478-$424ba] is implemented in C (src/)
-_LAB_424ba:
+_NoMsgDispelEvil:
 	dc.b	$00
-_LAB_424bb:
+_MsgDispelEvilAffected:
 	dc.b	'is affected',0
 	dc.b	$00
 

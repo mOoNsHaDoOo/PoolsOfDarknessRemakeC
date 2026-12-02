@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_41998
+	xdef	_MsgIsBlinking
 	xref	_SpellBlink
 
 	section	text,code
 
 ; _SpellBlink [$4197a-$41998] is implemented in C (src/)
-_LAB_41998:
+_MsgIsBlinking:
 	dc.b	'is blinking',0
 
 	end

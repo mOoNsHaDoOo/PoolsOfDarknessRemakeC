@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40cb4
+	xdef	_MsgIsFireResistant
 	xref	_SpellResistFire
 
 	section	text,code
 
 ; _SpellResistFire [$40c96-$40cb4] is implemented in C (src/)
-_LAB_40cb4:
+_MsgIsFireResistant:
 	dc.b	'is fire resistant',0
 
 	end

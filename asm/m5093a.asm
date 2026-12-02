@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_509f2
+	xdef	_FmtInvalidMirror
 	xref	_MirrorImage
 
 	section	text,code
 
 ; _MirrorImage [$5093a-$509f2] is implemented in C (src/)
-_LAB_509f2:
+_FmtInvalidMirror:
 	dc.b	'Invalid type (%x) to Mirror',0
 
 	end

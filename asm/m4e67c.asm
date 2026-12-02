@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4e698
+	xdef	_FmtAssertFailed
 	xref	_AssertFailed
 
 	section	text,code
 
 ; _AssertFailed [$4e67c-$4e698] is implemented in C (src/)
-_LAB_4e698:
+_FmtAssertFailed:
 	dc.b	'!(%s) in %s ln %d',0
 
 	end

@@ -4,22 +4,25 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_52220
-	xdef	_LAB_52223
+	xdef	_HuffSymbols3Bits
+	xdef	_HuffSymbols4Bits
+	xdef	_HuffSymbols5Bits
+	xdef	_HuffSymbols6Bits
+	xdef	_HuffSymbols8Bits
 	xref	_BuildTextHuffman
 
 	section	text,code
 
 ; _BuildTextHuffman [$521e6-$52220] is implemented in C (src/)
-_LAB_52220:
+_HuffSymbols3Bits:
 	dc.b	$20,$65,$00
-_LAB_52223:
+_HuffSymbols4Bits:
 	dc.b	$74,$00
-_LAB_52225:
+_HuffSymbols5Bits:
 	dc.b	'oansirhlu',0
-_LAB_5222f:
+_HuffSymbols6Bits:
 	dc.b	'dmcywf.pg,',0
-_LAB_5223a:
+_HuffSymbols8Bits:
 	dc.b	$0a,$0d
 	dc.b	'bIvETANkSOR'
 	dc.b	$27

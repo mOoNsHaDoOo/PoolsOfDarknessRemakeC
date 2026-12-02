@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgCanSee
 	xref	_SpellCureBlindness
 
 	section	text,code
 
 ; _SpellCureBlindness [$4146e-$41496] is implemented in C (src/)
-_LAB_41496:
+_MsgCanSee:
 	dc.b	'can see',0
 
 	end

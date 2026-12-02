@@ -4,204 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_WaitGadgetEvent
 	xdef	_EndGadgets
-	xdef	_GadgetMessage
-	xref	_DrawGadgets
+	xdef	_MsgBadGadgetIndex
+	xref	_WaitGadgetEvent
 	xref	_UpdateGadgetPointer
+	xref	_GadgetMessage
 	xref	_GadgetBroadcast
-	xref	_ALV_7088e
-	xref	_ALV_70912
-	xref	_ALV_709ae
-	xref	_ALV_70ac8
-	xref	_ALV_70ad4
-	xref	_ALV_70ada
-	xref	_ALV_70b28
-	xref	_ALV_70b9a
-	xref	_WaitPointerImage
 	xref	_GadgetsActive
 	xref	_GadgetCount
-	xref	_WaitPointerFrame
-	xref	_GadgetTable
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _WaitGadgetEvent   [$58a8a]
-; called from: $70b60, _RunGadgets, _WaitMenuEvent
-; stack parameters: none
-;----------------------------------------------------------------------
-_WaitGadgetEvent:
-	link.w	a5,#$fffc
-	movem.l	d2-d3/a2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_709ae(a4)                     ; far call -> _SelectDrawBuffer
-	clr.w	-(sp)
-	jsr	_DrawGadgets
-	pea	-4(a5)
-	pea	-2(a5)
-	move.w	#7,-(sp)
-	jsr	_ALV_70ac8(a4)                     ; far call -> _InputMouseClick
-	move.w	d0,d3
-	moveq	#0,d2
-	movea.l	_GadgetTable(a4),a2
-	lea	14(sp),sp
-	bra.w	_LAB_58ac6
-_LAB_58abe:
-	addq.w	#1,d2
-	adda.l	#$20,a2
-_LAB_58ac6:
-	cmp.w	_GadgetCount(a4),d2
-	bge.w	_LAB_58ae6
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#2,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	tst.w	d0
-	lea	10(sp),sp
-	beq.w	_LAB_58abe
-_LAB_58ae6:
-	tst.w	d3
-	beq.w	_LAB_58b46
-	cmp.w	_GadgetCount(a4),d2
-	bge.w	_LAB_58b42
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#3,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	tst.w	d0
-	lea	10(sp),sp
-	beq.w	_LAB_58b40
-	move.w	-4(a5),-(sp)
-	move.w	-2(a5),-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	btst	#4,28(a2)
-	lea	10(sp),sp
-	beq.w	_LAB_58b32
-	move.w	d2,d0
-_LAB_58b2a:
-	movem.l	(sp)+,d2-d3/a2
-	unlk	a5
-	rts
-_LAB_58b32:
-	lea	28(a2),a0
-	move.b	(a0),d0
-	ext.w	d0
-	bclr	#7,d0
-	move.b	d0,(a0)
-_LAB_58b40:
-	bra.w	_LAB_58b46
-_LAB_58b42:
-	jsr	_ALV_70b28(a4)                     ; far call -> _ErrorBuzz
-_LAB_58b46:
-	cmp.w	_GadgetCount(a4),d2
-	bge.w	_LAB_58b6a
-	tst.w	20(a2)
-	beq.w	_LAB_58b58
-	move.w	20(a2),d3
-	bra.w	_LAB_58b68
-_LAB_58b58:
-	tst.w	_WaitPointerImage(a4)
-	bge.w	_LAB_58b62
-	moveq	#1,d0
-	bra.w	_LAB_58b66
-_LAB_58b62:
-	move.w	_WaitPointerFrame(a4),d0
-_LAB_58b66:
-	move.w	d0,d3
-_LAB_58b68:
-	bra.w	_LAB_58b7c
-_LAB_58b6a:
-	tst.w	_WaitPointerImage(a4)
-	bge.w	_LAB_58b74
-	moveq	#2,d0
-	bra.w	_LAB_58b7a
-_LAB_58b74:
-	move.w	_WaitPointerFrame(a4),d0
-	addq.w	#1,d0
-_LAB_58b7a:
-	move.w	d0,d3
-_LAB_58b7c:
-	tst.w	d3
-	blt.w	_LAB_58b9a
-	move.w	d3,-(sp)
-	tst.w	_WaitPointerImage(a4)
-	bge.w	_LAB_58b8c
-	moveq	#0,d0
-	bra.w	_LAB_58b90
-_LAB_58b8c:
-	move.w	_WaitPointerImage(a4),d0
-_LAB_58b90:
-	move.w	d0,-(sp)
-	jsr	_ALV_70912(a4)                     ; far call -> _SetPointerFromImage
-	addq.w	#4,sp
-	bra.w	_LAB_58ba2
-_LAB_58b9a:
-	clr.l	-(sp)
-	jsr	_ALV_70b9a(a4)                     ; far call -> _SetPointerImage
-	addq.w	#4,sp
-_LAB_58ba2:
-	jsr	_ALV_70ad4(a4)                     ; far call -> _InputKeyPressed
-	tst.b	d0
-	beq.w	_LAB_58c22
-	jsr	_ALV_70ada(a4)                     ; far call -> _InputGetKey
-	move.w	d0,d3
-	moveq	#0,d2
-	movea.l	_GadgetTable(a4),a2
-	bra.w	_LAB_58bc0
-_LAB_58bb8:
-	addq.w	#1,d2
-	adda.l	#$20,a2
-_LAB_58bc0:
-	cmp.w	_GadgetCount(a4),d2
-	bge.w	_LAB_58bd8
-	move.w	d3,-(sp)
-	move.w	#5,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	tst.w	d0
-	addq.w	#8,sp
-	beq.w	_LAB_58bb8
-_LAB_58bd8:
-	cmp.w	_GadgetCount(a4),d2
-	bge.w	_LAB_58c1e
-	move.w	#$13,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.w	#1,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.w	#$ffff,-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	move.w	#$1b,-(sp)
-	move.l	a2,-(sp)
-	movea.l	(a2),a0
-	jsr	(a0)
-	btst	#4,28(a2)
-	lea	26(sp),sp
-	beq.w	_LAB_58c1c
-	move.w	d2,d0
-	bra.w	_LAB_58b2a
-_LAB_58c1c:
-	bra.w	_LAB_58c22
-_LAB_58c1e:
-	jsr	_ALV_70b28(a4)                     ; far call -> _ErrorBuzz
-_LAB_58c22:
-	moveq	#-1,d0
-	bra.w	_LAB_58b2a
+; _WaitGadgetEvent [$58a8a-$58c28] is implemented in C (src/)
 
 ; _UpdateGadgetPointer [$58c28-$58cd6] is implemented in C (src/)
 
@@ -221,49 +35,8 @@ _EndGadgets:
 	addq.w	#6,sp
 	rts
 
-;----------------------------------------------------------------------
-; _GadgetMessage   [$58cf0]
-; called from: $70b6c, _AddPartyListGadget, _BodyGridClick, _ClassGadgetClick, _CombatMenuSpaceKey, _FUN_39b4e, _HeadGridClick, _IconEditorUndoClick ...
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word
-;----------------------------------------------------------------------
-_GadgetMessage:
-	movem.l	d2,-(sp)
-	move.w	8(sp),d2
-	tst.b	_GadgetsActive(a4)
-	bne.w	_LAB_58d04
-_LAB_58cfe:
-	movem.l	(sp)+,d2
-	rts
-_LAB_58d04:
-	tst.w	d2
-	blt.w	_LAB_58d0e
-	cmp.w	_GadgetCount(a4),d2
-	blt.w	_LAB_58d20
-_LAB_58d0e:
-	move.w	_GadgetCount(a4),-(sp)
-	move.w	d2,-(sp)
-	pea	_LAB_58d4e(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	addq.w	#8,sp
-	bra.w	_LAB_58cfe
-_LAB_58d20:
-	move.w	14(sp),-(sp)
-	move.w	14(sp),-(sp)
-	move.w	14(sp),-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#5,d0
-	add.l	_GadgetTable(a4),d0
-	move.l	d0,-(sp)
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#5,d0
-	movea.l	_GadgetTable(a4),a0
-	movea.l	0(a0,d0.l),a0
-	jsr	(a0)
-	lea	10(sp),sp
-	bra.w	_LAB_58cfe
-_LAB_58d4e:
+; _GadgetMessage [$58cf0-$58d4e] is implemented in C (src/)
+_MsgBadGadgetIndex:
 	dc.b	'DLItem index %d/%d invalid',0
 	dc.b	$00
 

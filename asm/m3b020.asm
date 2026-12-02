@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3b020
-	xdef	_LAB_3b037
+	xdef	_MsgNameInParty
+	xdef	_MsgNameInParty2
 
 	section	text,code
-_LAB_3b020:
+_MsgNameInParty:
 	dc.b	'Already a %s in party!',0
-_LAB_3b037:
+_MsgNameInParty2:
 	dc.b	'Already a %s in party!',0
 
 	end

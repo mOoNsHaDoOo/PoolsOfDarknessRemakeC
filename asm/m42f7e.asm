@@ -4,8 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_42f9c
-	xdef	_LAB_431e4
+	xdef	_NoMsgBestowCurse
+	xdef	_MsgIsDestroyed2
+	xdef	_MsgDestroyUnaffected
 	xref	_SpellBestowCurseAlt
 	xref	_SpellRestoration
 	xref	_SpellEnergyDrain
@@ -14,7 +15,7 @@
 	section	text,code
 
 ; _SpellBestowCurseAlt [$42f7e-$42f9c] is implemented in C (src/)
-_LAB_42f9c:
+_NoMsgBestowCurse:
 	dc.b	$00,$00
 
 ; _SpellRestoration [$42f9e-$43156] is implemented in C (src/)
@@ -22,9 +23,9 @@ _LAB_42f9c:
 ; _SpellEnergyDrain [$43156-$43178] is implemented in C (src/)
 
 ; _SpellDestruction [$43178-$431e4] is implemented in C (src/)
-_LAB_431e4:
+_MsgIsDestroyed2:
 	dc.b	'is destroyed',0
-_LAB_431f1:
+_MsgDestroyUnaffected:
 	dc.b	'is unaffected',0
 	dc.b	$00
 

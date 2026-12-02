@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgTeleports
 	xref	_SpellTeleport
 
 	section	text,code
 
 ; _SpellTeleport [$42838-$428ac] is implemented in C (src/)
-_LAB_428ac:
+_MsgTeleports:
 	dc.b	'teleports',0
 
 	end

@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_MsgIsEntangled
 	xref	_SpellEntangle
 
 	section	text,code
 
 ; _SpellEntangle [$42648-$426ca] is implemented in C (src/)
-_LAB_426ca:
+_MsgIsEntangled:
 	dc.b	'is entangled',0
 	dc.b	$00
 

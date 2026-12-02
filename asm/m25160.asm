@@ -4,9 +4,9 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_25334
-	xdef	_LAB_2533a
-	xref	_FUN_25160
+	xdef	_FmtIsPoisoned
+	xdef	_MsgIsKilled5
+	xref	_EmptyEffectHandler4
 	xref	_EffectNeedsMagicWeapon
 	xref	_EffectNeedsPlus3Weapon
 	xref	_EffectFireResistRing
@@ -16,7 +16,7 @@
 
 	section	text,code
 
-; _FUN_25160 [$25160-$25162] is implemented in C (src/)
+; _EmptyEffectHandler4 [$25160-$25162] is implemented in C (src/)
 
 ; _EffectNeedsMagicWeapon [$25162-$251be] is implemented in C (src/)
 
@@ -29,9 +29,9 @@
 ; _EffectMinorGlobe [$2526e-$2529a] is implemented in C (src/)
 
 ; _PoisonOnHit [$2529a-$25334] is implemented in C (src/)
-_LAB_25334:
+_FmtIsPoisoned:
 	dc.b	'is %s',0
-_LAB_2533a:
+_MsgIsKilled5:
 	dc.b	'is killed',0
 
 	end

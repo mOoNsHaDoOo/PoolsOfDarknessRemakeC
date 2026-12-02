@@ -4,68 +4,22 @@
 
 	include	"pod.i"
 
-	xdef	_BoltHitCell
+	xdef	_MsgIsSlowed
 	xref	_LightningBoltPath
+	xref	_BoltHitCell
 	xref	_SpellLightningBolt
 	xref	_SpellSlow
-	xref	_ALV_70120
-	xref	_ALV_7015c
-	xref	_ALV_7023a
-	xref	_ALV_70714
-	xref	_Combatants
 
 	section	text,code
 
 ; _LightningBoltPath [$41bb0-$41e5a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _BoltHitCell   [$41e5a]
-; called from: _LightningBoltPath
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) word
-;----------------------------------------------------------------------
-_BoltHitCell:
-	link.w	a5,#$fffe
-	movem.l	a2,-(sp)
-	pea	-2(a5)
-	pea	-1(a5)
-	move.b	11(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	9(a5),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70714(a4)                     ; far call -> _CombatMapCell
-	tst.b	-1(a5)
-	lea	12(sp),sp
-	bls.w	_LAB_41ec4
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	asl.l	#2,d0
-	lea	_Combatants(a4),a0
-	movea.l	0(a0,d0.l),a2
-	clr.w	-(sp)
-	move.w	#4,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70120(a4)                     ; far call -> _SavingThrow
-	addq.w	#8,sp
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.w	#2,-(sp)
-	move.w	12(a5),-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_7015c(a4)                     ; far call -> _DamagePlayer
-	move.w	#$14,-(sp)
-	jsr	_ALV_7023a(a4)                     ; far call -> _LoadMissileFrames
-	lea	12(sp),sp
-_LAB_41ec4:
-	movem.l	(sp)+,a2
-	unlk	a5
-	rts
+; _BoltHitCell [$41e5a-$41ecc] is implemented in C (src/)
 
 ; _SpellLightningBolt [$41ecc-$41f0e] is implemented in C (src/)
 
 ; _SpellSlow [$41f0e-$41f2c] is implemented in C (src/)
-_LAB_41f2c:
+_MsgIsSlowed:
 	dc.b	'is Slowed',0
 
 	end

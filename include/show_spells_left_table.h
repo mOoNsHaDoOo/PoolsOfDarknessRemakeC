@@ -4,6 +4,6 @@
 #ifndef POD_SHOW_SPELLS_LEFT_TABLE_H
 #define POD_SHOW_SPELLS_LEFT_TABLE_H
 
-BYTE ShowSpellsLeftTable(void);
+int8_t ShowSpellsLeftTable(void);
 
 #endif

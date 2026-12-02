@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2ddb6
+	xdef	_NameItemDat
 	xref	_ResetGameState
 	xref	_ReadItemDataBlock
 	xref	_LoadItemData
@@ -16,7 +16,7 @@
 ; _ReadItemDataBlock [$2dd50-$2dd8c] is implemented in C (src/)
 
 ; _LoadItemData [$2dd8c-$2ddb6] is implemented in C (src/)
-_LAB_2ddb6:
+_NameItemDat:
 	dc.b	'item.dat',0
 	dc.b	$00
 

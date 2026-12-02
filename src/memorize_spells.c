@@ -41,17 +41,17 @@ void UnusedReturn(void)
  * SetPartyOrderMoving   [$10008]
  * The party order menu is moving a member (non zero) or choosing one.
  */
-void SetPartyOrderMoving(WORD moving)
+void SetPartyOrderMoving(int16_t moving)
 {
-    PartyOrderMoving = (UBYTE)moving;
+    PartyOrderMoving = (uint8_t)moving;
 }
 
 /*
  * IsPartyOrderMoving   [$10010]
  */
-BYTE IsPartyOrderMoving(void)
+int8_t IsPartyOrderMoving(void)
 {
-    return (BYTE)PartyOrderMoving;
+    return (int8_t)PartyOrderMoving;
 }
 
 /*
@@ -62,13 +62,13 @@ BYTE IsPartyOrderMoving(void)
  * sets pl->rest_flag: 0 nothing to do, 4 something to learn, 6 a spell
  * above level 2.
  */
-WORD PlayerMemorizeMinutes(struct Player *pl)
+int16_t PlayerMemorizeMinutes(struct Player *pl)
 {
-    UBYTE i;
-    UBYTE lvl;
-    UBYTE book_max = 0, book_sum = 0;       /* spells being memorized */
-    UBYTE scroll_max = 0, scroll_sum = 0;   /* spells being scribed */
-    UBYTE flag;
+    uint8_t i;
+    uint8_t lvl;
+    uint8_t book_max = 0, book_sum = 0;       /* spells being memorized */
+    uint8_t scroll_max = 0, scroll_sum = 0;   /* spells being scribed */
+    uint8_t flag;
     struct Item *it, *holder;
 
     for (i = 0; i <= MEMORIZED_SIZE - 1; i++) {
@@ -105,7 +105,7 @@ WORD PlayerMemorizeMinutes(struct Player *pl)
         flag = 6;
     pl->rest_flag = flag;
 
-    return (WORD)(flag * 60 + book_sum * 15 + scroll_sum * 15);
+    return (int16_t)(flag * 60 + book_sum * 15 + scroll_sum * 15);
 }
 
 /*
@@ -114,7 +114,7 @@ WORD PlayerMemorizeMinutes(struct Player *pl)
  */
 void CancelPendingMemorize(struct Player *pl)
 {
-    UBYTE i;
+    uint8_t i;
 
     for (i = 0; i < MEMORIZED_SIZE; i++) {
         if (pl->memorized[i] & SPELL_SELECTED)
@@ -126,7 +126,7 @@ void CancelPendingMemorize(struct Player *pl)
 /* clears the "to be scribed" mark of the three spells of a scroll */
 static void unmark_scroll(struct Item *scroll)
 {
-    UBYTE slot;
+    uint8_t slot;
 
     for (slot = 1; slot <= 3; slot++)
         scroll->spell_slot[slot] &= SPELL_ID_MASK;
@@ -147,7 +147,7 @@ void CancelPendingScribe(struct Player *pl)
             continue;
         if (it->type == ITEM_CONTAINER) {
             inside = it->contents;
-            for (LoopCounter = 1; LoopCounter <= (WORD)it->quantity; LoopCounter++) {
+            for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 unmark_scroll(inside);
                 inside = inside->contents;
             }
@@ -175,13 +175,13 @@ void CancelPartyPendingScribes(void)
  * memorized already.  Magic-users need intelligence 12/14/16/18 for spell
  * levels 7/8/9 and above, clerics wisdom 17/18 for levels 7/8 and above.
  */
-BYTE SpellsLeftToMemorize(WORD level, WORD spell_class, UBYTE *selected)
+int8_t SpellsLeftToMemorize(int16_t level, int16_t spell_class, uint8_t *selected)
 {
     struct Player *pl = CurrentPlayer;
-    UBYTE lvl = (UBYTE)level;
-    UBYTE cls = (UBYTE)spell_class;
-    UBYTE i, count = 0, allowed, entry;
-    BYTE left;
+    uint8_t lvl = (uint8_t)level;
+    uint8_t cls = (uint8_t)spell_class;
+    uint8_t i, count = 0, allowed, entry;
+    int8_t left;
 
     for (i = 0; i < MEMORIZED_SIZE; i++) {
         entry = pl->memorized[i];
@@ -191,10 +191,10 @@ BYTE SpellsLeftToMemorize(WORD level, WORD spell_class, UBYTE *selected)
     }
     *selected = count;
 
-    allowed = pl->spells_per_level[(BYTE)cls * 9 + lvl - 1];
+    allowed = pl->spells_per_level[(int8_t)cls * 9 + lvl - 1];
     if (count > allowed)
         count = allowed;
-    left = (BYTE)(allowed - count);
+    left = (int8_t)(allowed - count);
 
     if (cls == CLASS_MAGIC_USER) {
         if (pl->ability[AB_INT].current < 12 && lvl > 6) left = 0;
@@ -215,23 +215,23 @@ BYTE SpellsLeftToMemorize(WORD level, WORD spell_class, UBYTE *selected)
  * no magic in this area (casting only) or the character is unconscious
  * or not active.
  */
-BYTE CanUseMagicHere(WORD action)
+int8_t CanUseMagicHere(int16_t action)
 {
     char why[41];
 
     why[0] = '\0';
-    if ((UBYTE)action == MAGIC_CAST && GameVars->no_magic != 0) {
+    if ((uint8_t)action == MAGIC_CAST && GameVars->no_magic != 0) {
         strcpy(why, MsgNoMagicHere);
     } else if (CurrentPlayer->status == 1 || CurrentPlayer->active == 0) {
         strcpy(why, MsgNotInCondition);
-        switch ((UBYTE)action) {
-        case MAGIC_CAST:     StrCat((LONG)why, (LONG)MsgToCastSpells); break;
-        case MAGIC_MEMORIZE: StrCat((LONG)why, (LONG)MsgToMemorize);   break;
-        case MAGIC_SCRIBE:   StrCat((LONG)why, (LONG)MsgToScribe);     break;
+        switch ((uint8_t)action) {
+        case MAGIC_CAST:     StrCat((int32_t)why, (int32_t)MsgToCastSpells); break;
+        case MAGIC_MEMORIZE: StrCat((int32_t)why, (int32_t)MsgToMemorize);   break;
+        case MAGIC_SCRIBE:   StrCat((int32_t)why, (int32_t)MsgToScribe);     break;
         }
     }
     if (why[0] != '\0') {
-        PlayerMessage(CurrentPlayer, (UBYTE *)why, 10, 1);
+        PlayerMessage(CurrentPlayer, (uint8_t *)why, 10, 1);
         return 0;
     }
     return 1;

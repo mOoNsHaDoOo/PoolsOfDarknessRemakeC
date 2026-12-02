@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_414bc
+	xdef	_MsgIsBlind
 	xref	_SpellCauseBlindness
 
 	section	text,code
 
 ; _SpellCauseBlindness [$4149e-$414bc] is implemented in C (src/)
-_LAB_414bc:
+_MsgIsBlind:
 	dc.b	'is blind',0
 	dc.b	$00
 

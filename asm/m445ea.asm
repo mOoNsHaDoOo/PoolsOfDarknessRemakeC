@@ -4,7 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_44822
+	xdef	_MsgCastsASpell
+	xdef	_MsgSpellName
 	xref	_ItemHoldsSpells
 	xref	_RemoveItemSpell
 	xref	_CastSpellMessage
@@ -16,9 +17,9 @@
 ; _RemoveItemSpell [$4461e-$44742] is implemented in C (src/)
 
 ; _CastSpellMessage [$44742-$44814] is implemented in C (src/)
-_LAB_44814:
+_MsgCastsASpell:
 	dc.b	'Casts a Spell',0
-_LAB_44822:
+_MsgSpellName:
 	dc.b	'Spell:%s',0
 	dc.b	$00
 

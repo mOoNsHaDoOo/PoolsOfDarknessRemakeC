@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_36b72
+	xdef	_CombatPicPrefix2
 	xref	_ReadSaveGame
 	xref	_LoadSavedGame
 
@@ -13,7 +13,7 @@
 ; _ReadSaveGame [$368dc-$36a78] is implemented in C (src/)
 
 ; _LoadSavedGame [$36a78-$36b72] is implemented in C (src/)
-_LAB_36b72:
+_CombatPicPrefix2:
 	dc.b	'CPIC',0
 	dc.b	$00
 

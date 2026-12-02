@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51f36
-	xdef	_LAB_51f50
+	xdef	_MsgSeekBadLib
+	xdef	_MsgSeekInvalidItem
 	xref	_GlibFindId
 	xref	_GlibFileHasEntry
 	xref	_GlibFileSeekItem
@@ -17,9 +17,9 @@
 ; _GlibFileHasEntry [$51db6-$51e4e] is implemented in C (src/)
 
 ; _GlibFileSeekItem [$51e4e-$51f36] is implemented in C (src/)
-_LAB_51f36:
+_MsgSeekBadLib:
 	dc.b	'Invalid Library File (%d)',0
-_LAB_51f50:
+_MsgSeekInvalidItem:
 	dc.b	'Invalid item (%d/%d)',0
 	dc.b	$00
 

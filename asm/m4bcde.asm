@@ -4,6 +4,7 @@
 
 	include	"pod.i"
 
+	xdef	_StrWallDefs
 	xref	_FreeBackdrop
 	xref	_LoadWallSet
 
@@ -12,7 +13,7 @@
 ; _FreeBackdrop [$4bcde-$4bcf6] is implemented in C (src/)
 
 ; _LoadWallSet [$4bcf6-$4bd90] is implemented in C (src/)
-_LAB_4bd90:
+_StrWallDefs:
 	dc.b	'WALLDEF1',0
 	dc.b	$00
 

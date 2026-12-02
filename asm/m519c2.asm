@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51aba
-	xdef	_LAB_51abe
+	xdef	_GlibExtension
+	xdef	_MsgBadLib
 	xref	_ReadGlibIntoGroup
 	xref	_ReadGlibCallback
 	xref	_LoadGlibFile
@@ -17,9 +17,9 @@
 ; _ReadGlibCallback [$51a06-$51a2a] is implemented in C (src/)
 
 ; _LoadGlibFile [$51a2a-$51aba] is implemented in C (src/)
-_LAB_51aba:
+_GlibExtension:
 	dc.b	$47,$4c,$42,$00
-_LAB_51abe:
+_MsgBadLib:
 	dc.b	'LBLoad: Bad Lib: '
 	dc.b	$27,$25,$73,$27,$00
 

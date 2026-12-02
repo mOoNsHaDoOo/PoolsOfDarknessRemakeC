@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_3b898
+	xdef	_MsgOverloaded3
 	xref	_GiveMoney
 
 	section	text,code
 
 ; _GiveMoney [$3b7fc-$3b898] is implemented in C (src/)
-_LAB_3b898:
+_MsgOverloaded3:
 	dc.b	'Overloaded',0
 	dc.b	$00
 

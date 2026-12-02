@@ -5,7 +5,7 @@
 	include	"pod.i"
 
 	xdef	_CreateDirectory
-	xdef	_LAB_56ae8
+	xdef	_PrinterDeviceName
 	xref	_MakeDir
 	xref	_FindCharPtr
 	xref	_FindByteIndex
@@ -37,7 +37,7 @@ _CreateDirectory:
 ; _StringAfterNoCase [$56a60-$56ace] is implemented in C (src/)
 
 ; _OpenPrinter [$56ace-$56ae8] is implemented in C (src/)
-_LAB_56ae8:
+_PrinterDeviceName:
 	dc.b	'PAR:',0
 	dc.b	$00
 

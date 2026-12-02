@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1aa1c
+	xdef	_FmtRangeTab
 	xref	_AimSelectTarget
 	xref	_TargetMenu
 
@@ -13,7 +13,7 @@
 ; _AimSelectTarget [$1a40a-$1a518] is implemented in C (src/)
 
 ; _TargetMenu [$1a518-$1aa1c] is implemented in C (src/)
-_LAB_1aa1c:
+_FmtRangeTab:
 	dc.b	'%s%d'
 	dc.b	$09,$00
 

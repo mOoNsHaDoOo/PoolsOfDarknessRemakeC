@@ -4,15 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_24854
+	xdef	_MsgIsDispelled
+	xdef	_MsgResistsDispelEvil
 	xref	_DispelEvilEffect
 
 	section	text,code
 
 ; _DispelEvilEffect [$247b8-$24854] is implemented in C (src/)
-_LAB_24854:
+_MsgIsDispelled:
 	dc.b	'is dispelled',0
-_LAB_24861:
+_MsgResistsDispelEvil:
 	dc.b	'resists dispel evil',0
 	dc.b	$00
 

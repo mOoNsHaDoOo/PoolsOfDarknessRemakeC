@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4f39c
+	xdef	_FmtSongOutOfRange
 	xref	_PlayMusic
 	xref	_StartSongVoices
 	xref	_StartSong
@@ -16,7 +16,7 @@
 ; _StartSongVoices [$4f278-$4f354] is implemented in C (src/)
 
 ; _StartSong [$4f354-$4f39c] is implemented in C (src/)
-_LAB_4f39c:
+_FmtSongOutOfRange:
 	dc.b	'Song out of range (%d/%d)',0
 
 	end

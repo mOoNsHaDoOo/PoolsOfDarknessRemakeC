@@ -4,16 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_272f5
-	xdef	_LAB_2730e
-	xdef	_LAB_27329
-	xdef	_LAB_2733e
-	xdef	_LAB_27358
-	xdef	_LAB_27372
-	xdef	_LAB_2738b
-	xdef	_LAB_273a4
-	xdef	_LAB_273b7
-	xref	_FUN_27030
+	xdef	_FileWriteMe
+	xdef	_MsgWriteProtect1
+	xdef	_MsgWriteProtect2
+	xdef	_MsgWriteProtect3
+	xdef	_MsgWriteProtect4
+	xdef	_MsgWriteProtect5
+	xdef	_MsgWriteProtect6
+	xdef	_MsgWriteProtect7
+	xdef	_MsgWriteProtect8
+	xdef	_MsgContinueAnyway
+	xdef	_MenuYesNo
+	xref	_DisplayHookNop
 	xref	_IconHookNop
 	xref	_SwitchDisplayMode
 	xref	_ShowDiskRequest
@@ -24,7 +26,7 @@
 
 	section	text,code
 
-; _FUN_27030 [$27030-$27032] is implemented in C (src/)
+; _DisplayHookNop [$27030-$27032] is implemented in C (src/)
 
 ; _IconHookNop [$27032-$27034] is implemented in C (src/)
 
@@ -39,27 +41,27 @@
 ; _StoreSaveDiskPath [$2716e-$27180] is implemented in C (src/)
 
 ; _CheckSaveDisk [$27180-$272ec] is implemented in C (src/)
-_LAB_272ec:
+_FileWriteMe:
 	dc.b	'write.me',0
-_LAB_272f5:
+_MsgWriteProtect1:
 	dc.b	'WARNING: You are playing',0
-_LAB_2730e:
+_MsgWriteProtect2:
 	dc.b	'on a write protected disk;',0
-_LAB_27329:
+_MsgWriteProtect3:
 	dc.b	'Please duplicate the',0
-_LAB_2733e:
+_MsgWriteProtect4:
 	dc.b	'Masters and continue play',0
-_LAB_27358:
+_MsgWriteProtect5:
 	dc.b	'off of the copies. If you',0
-_LAB_27372:
+_MsgWriteProtect6:
 	dc.b	'play off write protected',0
-_LAB_2738b:
+_MsgWriteProtect7:
 	dc.b	'disks you will be unable',0
-_LAB_273a4:
+_MsgWriteProtect8:
 	dc.b	'to save your game.',0
-_LAB_273b7:
+_MsgContinueAnyway:
 	dc.b	'Do you wish to continue? ',0
-_LAB_273d1:
+_MenuYesNo:
 	dc.b	'Yes No',0
 
 	end

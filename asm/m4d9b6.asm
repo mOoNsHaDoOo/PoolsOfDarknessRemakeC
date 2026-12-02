@@ -4,8 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4df06
-	xdef	_LAB_4e1b8
+	xdef	_VaultTitle
+	xdef	_GenFrameName
+	xdef	_FrameFileName
+	xdef	_FrameFileName2
 	xref	_FreeVaultItems
 	xref	_SetVaultItemCount
 	xref	_VaultItemCount
@@ -36,7 +38,7 @@
 ; _ReadVault [$4db74-$4dd14] is implemented in C (src/)
 
 ; _VaultMenu [$4dd14-$4df06] is implemented in C (src/)
-_LAB_4df06:
+_VaultTitle:
 	dc.b	$00,$00
 
 ; _DrawFrameDivider [$4df08-$4df80] is implemented in C (src/)
@@ -56,13 +58,13 @@ _LAB_4df06:
 ; _DrawTextOnlyFrame [$4e10a-$4e120] is implemented in C (src/)
 
 ; _ShowGenFrame [$4e120-$4e1b8] is implemented in C (src/)
-_LAB_4e1b8:
+_GenFrameName:
 	dc.b	$67,$65,$6e,$00
 
 ; _LoadFrame [$4e1bc-$4e214] is implemented in C (src/)
-_LAB_4e214:
+_FrameFileName:
 	dc.b	'frame',0
-_LAB_4e21a:
+_FrameFileName2:
 	dc.b	'frame',0
 
 	end

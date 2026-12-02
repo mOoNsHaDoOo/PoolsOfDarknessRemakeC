@@ -4,37 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_GlibIndexType
-	xref	_ALV_7088e
-	xref	_ALV_70a20
+	xdef	_MsgLBIndxTypeBadLib
+	xref	_GlibIndexType
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _GlibIndexType (unreferenced)   [$51cf6]
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_GlibIndexType:
-	link.w	a5,#$fff0
-	move.w	#$10,-(sp)
-	pea	-16(a5)
-	move.l	8(a5),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	cmpi.l	#$474c4942,-16(a5)
-	lea	10(sp),sp
-	beq.w	_LAB_51d28
-	pea	_LAB_51d30(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	moveq	#0,d0
-	addq.w	#4,sp
-_LAB_51d24:
-	unlk	a5
-	rts
-_LAB_51d28:
-	move.b	-5(a5),d0
-	ext.w	d0
-	bra.w	_LAB_51d24
-_LAB_51d30:
+; _GlibIndexType [$51cf6-$51d30] is implemented in C (src/)
+_MsgLBIndxTypeBadLib:
 	dc.b	'LBIndxType: Invalid Library File',0
 	dc.b	$00
 

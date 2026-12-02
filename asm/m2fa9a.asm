@@ -4,7 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2fdd4
+	xdef	_MsgPartyGainsXp
+	xdef	_FmtMemberGainsXp
 	xref	_EclProgram
 	xref	_EclDump
 	xref	_EclFindSpecial
@@ -22,9 +23,9 @@
 ; _EclDestroyItems [$2fbc2-$2fc4a] is implemented in C (src/)
 
 ; _EclAddExperience [$2fc4a-$2fda8] is implemented in C (src/)
-_LAB_2fda8:
+_MsgPartyGainsXp:
 	dc.b	'Congratulations the party gains experience!',0
-_LAB_2fdd4:
+_FmtMemberGainsXp:
 	dc.b	'Congratulations %s gains experience!',0
 	dc.b	$00
 

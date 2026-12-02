@@ -4,271 +4,44 @@
 
 	include	"pod.i"
 
-	xdef	_MusicTick
-	xdef	_LAB_4f725
-	xdef	_LAB_4f726
-	xdef	_LAB_4f75b
-	xdef	_LAB_4f76a
-	xref	_MusicVoicesActive
-	xref	_NoteDuration
-	xref	_StartSongVoices
+	xdef	_EmptyDiskPrompt
+	xdef	_EmptyDiskPrompt2
+	xdef	_FmtInsertDisk
+	xdef	_FmtDiskLetter
+	xdef	_TextSaveDisk
+	xdef	_TextTheDisk
+	xdef	_FmtFileNotFound
+	xdef	_FmtDiskError
+	xdef	_TextWrite
+	xdef	_TextRead
+	xref	_MusicTick
 	xref	_AskForDisk
-	xref	_ALV_70b04
-	xref	_ALV_70b16
-	xref	_ALV_70b22
-	xref	_MusicTickLock
-	xref	_MusicVoices
-	xref	_CurrentSong
-	xref	_MusicEnabled
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _MusicTick (unreferenced)   [$4f3b6]
-; called from: _LoadSongLibrary
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_MusicTick:
-	movem.l	d2-d4/a2-a3,-(sp)
-	move.l	24(sp),d4
-	subq.b	#1,_MusicTickLock(a4)
-	bgt.w	_LAB_4f3ce
-	addq.b	#1,_MusicTickLock(a4)
-_LAB_4f3c8:
-	movem.l	(sp)+,d2-d4/a2-a3
-	rts
-_LAB_4f3ce:
-	moveq	#0,d3
-	moveq	#0,d2
-	lea	_MusicVoices(a4),a0
-	movea.l	a0,a2
-	bra.w	_LAB_4f5ba
-_LAB_4f3dc:
-	tst.l	(a2)
-	beq.w	_LAB_4f5b2
-	move.l	(a2),d0
-	cmp.l	d4,d0
-	bgt.w	_LAB_4f5b2
-	tst.b	13(a2)
-	bne.w	_LAB_4f414
-	tst.b	_MusicEnabled(a4)
-	beq.w	_LAB_4f408
-	move.w	#$ffff,-(sp)
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
-	addq.w	#6,sp
-_LAB_4f408:
-	move.b	#3,13(a2)
-	addq.l	#1,(a2)
-	bra.w	_LAB_4f5b2
-_LAB_4f414:
-	movea.l	4(a2),a3
-_LAB_4f418:
-	cmpi.b	#$80,(a3)
-	bhi.w	_LAB_4f428
-	move.b	1(a3),d0
-	andi.b	#$80,d0
-	beq.w	_LAB_4f48a
-_LAB_4f428:
-	cmpi.b	#$ff,(a3)
-	beq.w	_LAB_4f48a
-	moveq	#0,d0
-	move.b	(a3),d0
-	bra.w	_LAB_4f478
-_LAB_4f434:
-	tst.b	_MusicEnabled(a4)
-	beq.w	_LAB_4f454
-	cmpi.b	#3,13(a2)
-	bge.w	_LAB_4f454
-	move.w	#$ffff,-(sp)
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
-	addq.w	#6,sp
-_LAB_4f454:
-	move.b	#3,13(a2)
-	moveq	#0,d0
-	move.b	1(a3),d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b16(a4)                     ; far call -> _SetVoiceInstrument
-	addq.w	#4,sp
-	bra.w	_LAB_4f482
-_LAB_4f470:
-	move.b	1(a3),12(a2)
-	bra.w	_LAB_4f482
-_LAB_4f478:
-	subi.w	#$81,d0
-	beq.w	_LAB_4f434
-	subq.w	#3,d0
-	beq.w	_LAB_4f470
-_LAB_4f482:
-	addq.l	#2,4(a2)
-	addq.l	#2,a3
-	bra.w	_LAB_4f418
-_LAB_4f48a:
-	cmpi.b	#$ff,(a3)
-	beq.w	_LAB_4f588
-	moveq	#0,d0
-	move.b	1(a3),d0
-	move.w	d0,-(sp)
-	jsr	_NoteDuration
-	swap	d0
-	clr.w	d0
-	swap	d0
-	divu.w	8(a2),d0
-	moveq	#0,d1
-	move.w	d0,d1
-	add.l	d1,(a2)
-	moveq	#0,d0
-	move.b	1(a3),d0
-	move.w	d0,-(sp)
-	jsr	_NoteDuration
-	swap	d0
-	clr.w	d0
-	swap	d0
-	divu.w	8(a2),d0
-	swap	d0
-	lea	10(a2),a0
-	add.w	d0,(a0)
-	move.w	10(a2),d0
-	cmp.w	8(a2),d0
-	addq.w	#4,sp
-	bcs.w	_LAB_4f4e4
-	addq.l	#1,(a2)
-	lea	10(a2),a0
-	move.w	8(a2),d0
-	sub.w	d0,(a0)
-_LAB_4f4e4:
-	cmpi.b	#$80,(a3)
-	bne.w	_LAB_4f512
-	tst.b	_MusicEnabled(a4)
-	beq.w	_LAB_4f50a
-	cmpi.b	#3,13(a2)
-	bge.w	_LAB_4f50a
-	move.w	#$ffff,-(sp)
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
-	addq.w	#6,sp
-_LAB_4f50a:
-	move.b	#3,13(a2)
-	bra.w	_LAB_4f582
-_LAB_4f512:
-	cmpi.b	#2,13(a2)
-	beq.w	_LAB_4f554
-	tst.b	_MusicEnabled(a4)
-	beq.w	_LAB_4f554
-	cmpi.b	#3,13(a2)
-	bge.w	_LAB_4f53a
-	move.w	#$ffff,-(sp)
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
-	addq.w	#6,sp
-_LAB_4f53a:
-	moveq	#0,d0
-	move.b	12(a2),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	(a3),d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
-	addq.w	#6,sp
-_LAB_4f554:
-	btst	#6,1(a3)
-	beq.w	_LAB_4f564
-	move.b	#2,13(a2)
-	bra.w	_LAB_4f582
-_LAB_4f564:
-	movea.l	4(a2),a0
-	movea.l	4(a2),a1
-	move.b	(a0),d0
-	cmp.b	2(a1),d0
-	bne.w	_LAB_4f57c
-	subq.l	#1,(a2)
-	clr.b	13(a2)
-	bra.w	_LAB_4f582
-_LAB_4f57c:
-	move.b	#1,13(a2)
-_LAB_4f582:
-	addq.l	#2,4(a2)
-	bra.w	_LAB_4f5b2
-_LAB_4f588:
-	clr.l	(a2)
-	tst.b	_MusicEnabled(a4)
-	beq.w	_LAB_4f5aa
-	cmpi.b	#3,13(a2)
-	bge.w	_LAB_4f5aa
-	move.w	#$ffff,-(sp)
-	clr.w	-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_ALV_70b22(a4)                     ; far call -> _SoundNote
-	addq.w	#6,sp
-_LAB_4f5aa:
-	move.b	#3,13(a2)
-	moveq	#1,d3
-_LAB_4f5b2:
-	addq.b	#1,d2
-	adda.l	#$e,a2
-_LAB_4f5ba:
-	cmpi.b	#5,d2
-	blt.w	_LAB_4f3dc
-	tst.b	d3
-	beq.w	_LAB_4f5e6
-	jsr	_MusicVoicesActive
-	tst.b	d0
-	bne.w	_LAB_4f5e6
-	tst.w	_CurrentSong(a4)
-	blt.w	_LAB_4f5e2
-	move.l	d4,-(sp)
-	move.w	_CurrentSong(a4),-(sp)
-	jsr	_StartSongVoices
-	addq.w	#6,sp
-	bra.w	_LAB_4f5e6
-_LAB_4f5e2:
-	jsr	_ALV_70b04(a4)                     ; far call -> _SoundStopAll
-_LAB_4f5e6:
-	addq.b	#1,_MusicTickLock(a4)
-	bra.w	_LAB_4f3c8
+; _MusicTick [$4f3b6-$4f5ee] is implemented in C (src/)
 
 ; _AskForDisk [$4f5ee-$4f724] is implemented in C (src/)
-_LAB_4f724:
+_EmptyDiskPrompt:
 	dc.b	$00
-_LAB_4f725:
+_EmptyDiskPrompt2:
 	dc.b	$00
-_LAB_4f726:
+_FmtInsertDisk:
 	dc.b	'Insert %s and Press a Key',0
-_LAB_4f740:
+_FmtDiskLetter:
 	dc.b	'Disk %c',0
-_LAB_4f748:
+_TextSaveDisk:
 	dc.b	'SAVE Disk',0
-_LAB_4f752:
+_TextTheDisk:
 	dc.b	'the Disk',0
-_LAB_4f75b:
+_FmtFileNotFound:
 	dc.b	$27,$25,$73,$27
 	dc.b	' not found',0
-_LAB_4f76a:
+_FmtDiskError:
 	dc.b	'Disk %s error',0
-_LAB_4f778:
+_TextWrite:
 	dc.b	'write',0
-_LAB_4f77e:
+_TextRead:
 	dc.b	'read',0
 	dc.b	$00
 

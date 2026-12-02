@@ -4,24 +4,28 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1c469
-	xdef	_LAB_1c495
-	xdef	_LAB_1c4b1
+	xdef	_MsgDisintegrateRay
+	xdef	_MsgIsDisintegrated
+	xdef	_MsgFleshToStoneRay
+	xdef	_MsgIsStoned
+	xdef	_MsgDeathRay
+	xdef	_MsgIsKilled6
+	xdef	_MsgCausesSeriousWounds
 
 	section	text,code
-_LAB_1c450:
+_MsgDisintegrateRay:
 	dc.b	'fires a disintegrate ray',0
-_LAB_1c469:
+_MsgIsDisintegrated:
 	dc.b	'is disintegrated',0
-_LAB_1c47a:
+_MsgFleshToStoneRay:
 	dc.b	'fires a flesh to stone ray',0
-_LAB_1c495:
+_MsgIsStoned:
 	dc.b	'is Stoned',0
-_LAB_1c49f:
+_MsgDeathRay:
 	dc.b	'fires a death ray',0
-_LAB_1c4b1:
+_MsgIsKilled6:
 	dc.b	'is killed',0
-_LAB_1c4bb:
+_MsgCausesSeriousWounds:
 	dc.b	'Causes Serious Wounds',0
 	dc.b	$00
 

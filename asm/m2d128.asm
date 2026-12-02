@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_InputNumberField
-	xdef	_LAB_2d49a
-	xdef	_LAB_2d774
+	xdef	_FmtNested
+	xdef	_MsgLoading
 	xref	_InputTextLine
+	xref	_InputNumberField
 	xref	_ShowMessageLine
 	xref	_ShowMessageAndWait
 	xref	_WaitShort
@@ -21,155 +21,15 @@
 	xref	_PrintWrapped
 	xref	_PressButtonToContinue
 	xref	_ShowLoadingMessage
-	xref	_ALV_7089a
-	xref	_ALV_708a0
-	xref	_ALV_708a6
-	xref	_ALV_708b2
-	xref	_ALV_709ba
-	xref	_ALV_70bb8
 
 	section	text,code
 
 ; _InputTextLine [$2d128-$2d2e0] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _InputNumberField   [$2d2e0]
-; called from: _EclInputNumber
-; stack parameters: 4(sp) ptr, 8(sp) byte, 10(sp) byte
-;----------------------------------------------------------------------
-_InputNumberField:
-	link.w	a5,#$fff0
-	movem.l	d2-d4/a2,-(sp)
-	movea.l	8(a5),a2
-	move.b	13(a5),d4
-	move.b	15(a5),d2
-	tst.b	d2
-	bne.w	_LAB_2d2fa
-	moveq	#6,d2
-_LAB_2d2fa:
-	cmp.b	d2,d4
-	bne.w	_LAB_2d300
-	moveq	#$a,d4
-_LAB_2d300:
-	pea	-16(a5)
-	pea	-2(a5)
-	move.w	#$1f40,-(sp)
-	move.w	#$1f9e,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	addq.w	#1,-2(a5)
-	clr.w	-16(a5)
-	addq.w	#1,-16(a5)
-	pea	-6(a5)
-	pea	-4(a5)
-	clr.w	-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	pea	-8(a5)
-	pea	-12(a5)
-	move.w	-16(a5),d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	move.w	#$1fa2,-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	addq.w	#1,-12(a5)
-	move.w	#$26,-6(a5)
-	pea	-10(a5)
-	pea	-14(a5)
-	move.w	-16(a5),d0
-	add.w	-6(a5),d0
-	asl.w	#2,d0
-	addi.w	#$1f40,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70bb8(a4)                     ; far call -> _VirtualToPixel
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#2,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	lea	58(sp),sp
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-4(a5),-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-8(a5),-(sp)
-	move.w	-12(a5),-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	move.w	-10(a5),-(sp)
-	move.w	-4(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	clr.w	-(sp)
-	move.w	-10(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-8(a5),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.w	-12(a5),-(sp)
-	jsr	_ALV_709ba(a4)                     ; far call -> _FillRect
-	move.w	#1,-(sp)
-	move.w	-2(a5),-(sp)
-	jsr	_ALV_708a0(a4)                     ; far call -> _PushMessageWindow
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.w	#4,d0
-	moveq	#0,d1
-	move.b	d4,d1
-	add.w	d1,d0
-	move.w	d0,-(sp)
-	jsr	_ALV_708a6(a4)                     ; far call -> _SetMessageColour
-	lea	46(sp),sp
-_LAB_2d43e:
-	move.l	a2,-(sp)
-	move.w	#$7fff,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_7089a(a4)                     ; far call -> _InputNumber
-	move.w	d0,d3
-	addq.w	#8,sp
-	bge.w	_LAB_2d452
-	bra.w	_LAB_2d43e
-_LAB_2d452:
-	jsr	_ALV_708b2(a4)                     ; far call -> _PopMessageWindow
-	move.w	d3,d0
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _InputNumberField [$2d2e0-$2d460] is implemented in C (src/)
 
 ; _ShowMessageLine [$2d460-$2d49a] is implemented in C (src/)
-_LAB_2d49a:
+_FmtNested:
 	dc.b	$25,$72,$00,$00
 
 ; _ShowMessageAndWait [$2d49e-$2d4f0] is implemented in C (src/)
@@ -195,7 +55,7 @@ _LAB_2d49a:
 ; _PressButtonToContinue [$2d730-$2d746] is implemented in C (src/)
 
 ; _ShowLoadingMessage [$2d746-$2d774] is implemented in C (src/)
-_LAB_2d774:
+_MsgLoading:
 	dc.b	'Loading...Please Wait',0
 
 	end

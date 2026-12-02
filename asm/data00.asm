@@ -4,30 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70006
-	xdef	_ALV_70012
 	xdef	_ALV_70024
 	xdef	_ALV_70042
-	xdef	_ALV_70048
-	xdef	_ALV_70054
-	xdef	_ALV_70066
-	xdef	_ALV_7006c
-	xdef	_ALV_70090
-	xdef	_ALV_70096
-	xdef	_ALV_700a8
-	xdef	_ALV_700f6
-	xdef	_ALV_700fc
-	xdef	_ALV_70102
-	xdef	_ALV_70108
 	xdef	_ALV_7010e
-	xdef	_ALV_70120
 	xdef	_ALV_70126
-	xdef	_ALV_7012c
 	xdef	_ALV_70132
-	xdef	_ALV_70150
-	xdef	_ALV_70156
-	xdef	_ALV_7015c
-	xdef	_ALV_70162
 	xref	_StartupCode
 	xref	_SetPartyOrderMoving
 	xref	_IsPartyOrderMoving

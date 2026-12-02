@@ -4,12 +4,13 @@
 
 	include	"pod.i"
 
+	xdef	_DecodeTableFileName
 	xref	_LoadDecodeTable
 
 	section	text,code
 
 ; _LoadDecodeTable [$52122-$5213a] is implemented in C (src/)
-_LAB_5213a:
+_DecodeTableFileName:
 	dc.b	'table.dec',0
 
 	end

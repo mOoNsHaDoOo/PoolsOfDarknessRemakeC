@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_405d4
-	xref	_FUN_40522
+	xdef	_FmtBlessIsEffect
+	xref	_SpellNoEffect
 	xref	_ApplySpellToSide
 	xref	_SpellBless
 
 	section	text,code
 
-; _FUN_40522 [$40522-$40524] is implemented in C (src/)
+; _SpellNoEffect [$40522-$40524] is implemented in C (src/)
 
 ; _ApplySpellToSide [$40524-$405b0] is implemented in C (src/)
 
 ; _SpellBless [$405b0-$405d4] is implemented in C (src/)
-_LAB_405d4:
+_FmtBlessIsEffect:
 	dc.b	'is %s',0
 
 	end

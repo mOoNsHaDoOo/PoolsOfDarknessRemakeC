@@ -4,51 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_EnsureFarMemory
-	xref	_DumpResourceGroups
-	xref	_PurgeResourceGroup
-	xref	_ALV_7088e
-	xref	_ResourceMemEnd
-	xref	_ResourceGroupCount
-	xref	_ResourceTable
+	xdef	_MsgOutOfFarMemory
+	xref	_EnsureFarMemory
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _EnsureFarMemory   [$51194]
-; called from: _GrowLastGroup, _ResizeResourceGroup, _ResourceShift
-; stack parameters: 4(sp) long
-;----------------------------------------------------------------------
-_EnsureFarMemory:
-	movem.l	d2,-(sp)
-	move.l	8(sp),d2
-_LAB_5119c:
-	move.w	_ResourceGroupCount(a4),d0
-	ext.l	d0
-	asl.l	#2,d0
-	lea	_ResourceTable(a4),a0
-	move.l	_ResourceMemEnd(a4),d1
-	sub.l	0(a0,d0.l),d1
-	cmp.l	d2,d1
-	blt.w	_LAB_511bc
-	moveq	#1,d0
-_LAB_511b6:
-	movem.l	(sp)+,d2
-	rts
-_LAB_511bc:
-	clr.w	-(sp)
-	jsr	_PurgeResourceGroup
-	tst.b	d0
-	addq.w	#2,sp
-	bne.w	_LAB_5119c
-	pea	_LAB_511dc(pc)
-	jsr	_ALV_7088e(a4)                     ; far call -> _ShowError
-	move.l	d2,-(sp)
-	jsr	_DumpResourceGroups
-	moveq	#0,d0
-	addq.w	#8,sp
-	bra.w	_LAB_511b6
-_LAB_511dc:
+; _EnsureFarMemory [$51194-$511dc] is implemented in C (src/)
+_MsgOutOfFarMemory:
 	dc.b	'Out of FAR memory!',0
 	dc.b	$00
 

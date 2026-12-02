@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_368d6
+	xdef	_CombatPicPrefix
 	xref	_AddNpcToParty
 
 	section	text,code
 
 ; _AddNpcToParty [$36856-$368d6] is implemented in C (src/)
-_LAB_368d6:
+_CombatPicPrefix:
 	dc.b	'CPIC',0
 	dc.b	$00
 

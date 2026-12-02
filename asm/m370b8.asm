@@ -4,10 +4,10 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_37346
-	xdef	_LAB_3735b
-	xdef	_LAB_37360
-	xdef	_LAB_37367
+	xdef	_MsgSaving
+	xdef	_FmtSaveSlotName
+	xdef	_SaveNameBase2
+	xdef	_ExtParty2
 	xref	_WriteSaveGame
 	xref	_ChooseSaveSlot
 
@@ -16,13 +16,13 @@
 ; _WriteSaveGame [$370b8-$37260] is implemented in C (src/)
 
 ; _ChooseSaveSlot [$37260-$37346] is implemented in C (src/)
-_LAB_37346:
+_MsgSaving:
 	dc.b	'Saving...Please Wait',0
-_LAB_3735b:
+_FmtSaveSlotName:
 	dc.b	'%s%c',0
-_LAB_37360:
+_SaveNameBase2:
 	dc.b	'SavGam',0
-_LAB_37367:
+_ExtParty2:
 	dc.b	$70,$74,$79,$00,$00
 
 	end

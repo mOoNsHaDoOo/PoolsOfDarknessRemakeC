@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_40668
-	xdef	_LAB_40688
+	xdef	_NoMsgCauseLight
+	xdef	_MsgDetectAffected
 	xref	_SpellCureLightWounds
 	xref	_SpellCauseLightWounds
 	xref	_SpellDetection
@@ -15,11 +15,11 @@
 ; _SpellCureLightWounds [$40606-$4063a] is implemented in C (src/)
 
 ; _SpellCauseLightWounds [$4063a-$40668] is implemented in C (src/)
-_LAB_40668:
+_NoMsgCauseLight:
 	dc.b	$00,$00
 
 ; _SpellDetection [$4066a-$40688] is implemented in C (src/)
-_LAB_40688:
+_MsgDetectAffected:
 	dc.b	'is affected',0
 
 	end

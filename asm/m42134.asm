@@ -4,14 +4,16 @@
 
 	include	"pod.i"
 
+	xdef	_MsgNowEighteen
+	xdef	_MsgBecomesYounger
 	xref	_ElixirOfYouth
 
 	section	text,code
 
 ; _ElixirOfYouth [$42134-$42198] is implemented in C (src/)
-_LAB_42198:
+_MsgNowEighteen:
 	dc.b	'is now 18 years old',0
-_LAB_421ac:
+_MsgBecomesYounger:
 	dc.b	'becomes younger',0
 
 	end

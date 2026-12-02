@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_406b2
+	xdef	_MsgIsProtected
 	xref	_SpellProtection
 
 	section	text,code
 
 ; _SpellProtection [$40694-$406b2] is implemented in C (src/)
-_LAB_406b2:
+_MsgIsProtected:
 	dc.b	'is protected',0
 	dc.b	$00
 

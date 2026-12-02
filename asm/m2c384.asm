@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2c412
+	xdef	_MsgActivePicture
 	xref	_CreateEmptyPicture
 
 	section	text,code
 
 ; _CreateEmptyPicture [$2c384-$2c412] is implemented in C (src/)
-_LAB_2c412:
+_MsgActivePicture:
 	dc.b	'activ',0
 
 	end

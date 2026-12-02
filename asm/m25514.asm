@@ -4,6 +4,8 @@
 
 	include	"pod.i"
 
+	xdef	_MsgGazes2
+	xdef	_MsgStaresBlankly
 	xref	_EffectInvisibleToAnimals
 	xref	_FeeblemindGaze
 
@@ -12,9 +14,9 @@
 ; _EffectInvisibleToAnimals [$25514-$25554] is implemented in C (src/)
 
 ; _FeeblemindGaze [$25554-$2566c] is implemented in C (src/)
-_LAB_2566c:
+_MsgGazes2:
 	dc.b	'gazes...',0
-_LAB_25675:
+_MsgStaresBlankly:
 	dc.b	'stares blankly',0
 
 	end

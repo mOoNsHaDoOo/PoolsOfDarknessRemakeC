@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_21156
-	xdef	_LAB_2115b
+	xdef	_FmtAppendChar
+	xdef	_FmtAppendChar2
 	xref	_MakeWord
 	xref	_DecodeEclChar
 	xref	_EclVarRegion
@@ -38,9 +38,9 @@
 ; _EclReadStringOperand [$20ee0-$2101c] is implemented in C (src/)
 
 ; _EclReadStringVar [$2101c-$21156] is implemented in C (src/)
-_LAB_21156:
+_FmtAppendChar:
 	dc.b	'%s%c',0
-_LAB_2115b:
+_FmtAppendChar2:
 	dc.b	'%s%c',0
 
 	end

@@ -4,62 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_SpellHold
-	xref	_AffectSpellTargets
-	xref	_CastingSpell
-	xref	_SpellTargetCount
+	xdef	_MsgIsHeld
+	xref	_SpellHold
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellHold   [$40c3a]
-; called from: _InitSpellHandlers, _InitSpellHandlersPart1
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellHold:
-	movem.l	d2,-(sp)
-	moveq	#0,d0
-	move.b	_SpellTargetCount(a4),d0
-	bra.w	_LAB_40c68
-_LAB_40c46:
-	cmpi.b	#$17,_CastingSpell(a4)
-	bne.w	_LAB_40c52
-	moveq	#-2,d2
-	bra.w	_LAB_40c54
-_LAB_40c52:
-	moveq	#-3,d2
-_LAB_40c54:
-	bra.w	_LAB_40c78
-_LAB_40c56:
-	moveq	#-1,d2
-	bra.w	_LAB_40c78
-_LAB_40c5a:
-	moveq	#0,d2
-	bra.w	_LAB_40c78
-_JTAB_40c5e:
-	dc.w	_LAB_40c78-_LAB_40c76
-	dc.w	_LAB_40c46-_LAB_40c76
-	dc.w	_LAB_40c56-_LAB_40c76
-	dc.w	_LAB_40c5a-_LAB_40c76
-	dc.w	_LAB_40c5a-_LAB_40c76
-_LAB_40c68:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_40c78
-	add.w	d0,d0
-	move.w	_JTAB_40c5e(pc,d0.w),d0
-_LAB_40c74:
-	jmp	_LAB_40c76(pc,d0.w)
-_LAB_40c76	equ	_LAB_40c74+2
-_LAB_40c78:
-	pea	_LAB_40c8e(pc)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_AffectSpellTargets
-	addq.w	#6,sp
-	movem.l	(sp)+,d2
-	rts
-_LAB_40c8e:
+; _SpellHold [$40c3a-$40c8e] is implemented in C (src/)
+_MsgIsHeld:
 	dc.b	'is held',0
 
 	end

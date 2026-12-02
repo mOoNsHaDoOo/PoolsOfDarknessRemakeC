@@ -4,14 +4,16 @@
 
 	include	"pod.i"
 
+	xdef	_MsgUncursed
+	xdef	_MsgItemUncursed
 	xref	_RemoveCurse
 
 	section	text,code
 
 ; _RemoveCurse [$41876-$41926] is implemented in C (src/)
-_LAB_41926:
+_MsgUncursed:
 	dc.b	'is un-cursed',0
-_LAB_41933:
+_MsgItemUncursed:
 	dc.b	'has an item un-cursed',0
 	dc.b	$00
 

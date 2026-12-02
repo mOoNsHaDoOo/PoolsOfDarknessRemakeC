@@ -4,133 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_SpellDeathSpell
-	xref	_ALV_700f6
-	xref	_ALV_70108
-	xref	_ALV_70126
-	xref	_SpellTargets
-	xref	_DamageAmount
-	xref	_DamageType
-	xref	_SpellTargetCount
-	xref	_AreaSpell
-	xref	_DAT_77b7a
-	xref	_DAT_77b7b
+	xdef	_MsgDropsDead
+	xref	_SpellDeathSpell
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _SpellDeathSpell   [$4334c]
-; called from: _InitSpellHandlers
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellDeathSpell:
-	link.w	a5,#$fffc
-	movem.l	d2,-(sp)
-	move.b	#1,_AreaSpell(a4)
-	move.w	#$40,_DamageType(a4)
-	move.w	#$14,-(sp)
-	move.w	#4,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	add.w	d0,d0
-	move.b	d0,_DAT_77b7a(a4)
-	moveq	#1,d2
-	addq.w	#4,sp
-	bra.w	_LAB_43466
-_LAB_4337a:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	move.l	0(a0,d0.l),-4(a5)
-	movea.l	-4(a5),a0
-	moveq	#0,d0
-	move.b	137(a0),d0
-	bra.w	_LAB_433f4
-_LAB_43396:
-	move.b	#1,_DAT_77b7b(a4)
-	bra.w	_LAB_43404
-_LAB_4339e:
-	move.b	#2,_DAT_77b7b(a4)
-	bra.w	_LAB_43404
-_LAB_433a6:
-	move.b	#8,_DAT_77b7b(a4)
-	bra.w	_LAB_43404
-_LAB_433ae:
-	move.b	#$10,_DAT_77b7b(a4)
-	bra.w	_LAB_43404
-_LAB_433b6:
-	movea.l	-4(a5),a0
-	cmpi.b	#$33,129(a0)
-	bhi.w	_LAB_433ca
-	move.b	#$10,_DAT_77b7b(a4)
-	bra.w	_LAB_433d0
-_LAB_433ca:
-	move.b	#$14,_DAT_77b7b(a4)
-_LAB_433d0:
-	bra.w	_LAB_43404
-_LAB_433d2:
-	move.b	#$14,_DAT_77b7b(a4)
-	bra.w	_LAB_43404
-_LAB_433da:
-	move.b	#$a2,_DAT_77b7b(a4)
-	bra.w	_LAB_43404
-_JTAB_433e2:
-	dc.w	_LAB_43396-_LAB_43402
-	dc.w	_LAB_4339e-_LAB_43402
-	dc.w	_LAB_433da-_LAB_43402
-	dc.w	_LAB_433a6-_LAB_43402
-	dc.w	_LAB_433da-_LAB_43402
-	dc.w	_LAB_433ae-_LAB_43402
-	dc.w	_LAB_433b6-_LAB_43402
-	dc.w	_LAB_433da-_LAB_43402
-	dc.w	_LAB_433d2-_LAB_43402
-_LAB_433f4:
-	cmpi.w	#9,d0
-	bcc.w	_LAB_433da
-	add.w	d0,d0
-	move.w	_JTAB_433e2(pc,d0.w),d0
-_LAB_43400:
-	jmp	_LAB_43402(pc,d0.w)
-_LAB_43402	equ	_LAB_43400+2
-_LAB_43404:
-	move.w	#$64,_DamageAmount(a4)
-	pea	-4(a5)
-	move.w	#9,-(sp)
-	jsr	_ALV_70108(a4)                     ; far call -> _TriggerEvent
-	movea.l	-4(a5),a0
-	moveq	#0,d0
-	move.b	198(a0),d0
-	andi.w	#8,d0
-	addq.w	#6,sp
-	bne.w	_LAB_43456
-	move.b	_DAT_77b7a(a4),d0
-	cmp.b	_DAT_77b7b(a4),d0
-	bcs.w	_LAB_43456
-	tst.w	_DamageAmount(a4)
-	beq.w	_LAB_43456
-	move.b	_DAT_77b7b(a4),d0
-	sub.b	d0,_DAT_77b7a(a4)
-	pea	_LAB_43476(pc)
-	move.w	#6,-(sp)
-	move.l	-4(a5),-(sp)
-	jsr	_ALV_700f6(a4)                     ; far call -> _KnockOut
-	lea	10(sp),sp
-	bra.w	_LAB_43464
-_LAB_43456:
-	moveq	#0,d0
-	move.b	d2,d0
-	asl.l	#2,d0
-	lea	_SpellTargets(a4),a0
-	clr.l	0(a0,d0.l)
-_LAB_43464:
-	addq.b	#1,d2
-_LAB_43466:
-	cmp.b	_SpellTargetCount(a4),d2
-	bls.w	_LAB_4337a
-	movem.l	(sp)+,d2
-	unlk	a5
-	rts
-_LAB_43476:
+; _SpellDeathSpell [$4334c-$43476] is implemented in C (src/)
+_MsgDropsDead:
 	dc.b	'drops dead',0
 	dc.b	$00
 

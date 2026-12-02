@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1483a
-	xdef	_LAB_14843
-	xdef	_LAB_14845
+	xdef	_FmtFourStrings
+	xdef	_TextOpenParen
+	xdef	_TextCloseParen
 	xref	_CombatSpeedMenu
 
 	section	text,code
 
 ; _CombatSpeedMenu [$14722-$1483a] is implemented in C (src/)
-_LAB_1483a:
+_FmtFourStrings:
 	dc.b	'%s%s%s%s',0
-_LAB_14843:
+_TextOpenParen:
 	dc.b	$28,$00
-_LAB_14845:
+_TextCloseParen:
 	dc.b	$29,$20,$00
 
 	end

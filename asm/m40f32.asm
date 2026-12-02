@@ -5,15 +5,14 @@
 	include	"pod.i"
 
 	xdef	_SpellCreateCloud
-	xdef	_SpellStrength
+	xdef	_MsgIsCured2
+	xdef	_MsgNoLongerBlind
+	xdef	_MsgRegainsIntellect
+	xdef	_MsgIsHealedSpell
+	xref	_SpellStrength
 	xref	_CureDiseaseEffects
 	xref	_SpellHeal
-	xref	_SpellDuration
 	xref	_ALV_7010e
-	xref	_ALV_70126
-	xref	_ALV_70132
-	xref	_ALV_70150
-	xref	_ALV_70156
 	xref	_ALV_70282
 	xref	_ALV_70594
 	xref	_ALV_706cc
@@ -22,15 +21,14 @@
 	xref	_ALV_70768
 	xref	_DirDX
 	xref	_DirDY
-	xref	_DAT_71c3a
-	xref	_DAT_71dc7
+	xref	_CombatTileInfo
+	xref	_CloudPartDir
 	xref	_CurrentPlayer
-	xref	_FirstSpellTarget
 	xref	_CastingSpell
 	xref	_CloudList
 	xref	_CloudPool
 	xref	_Combatants
-	xref	_DAT_76c50
+	xref	_TargetX
 	xref	_TargetY
 
 	section	text,code
@@ -54,7 +52,7 @@ _SpellCreateCloud:
 	move.l	-4(a5),-(sp)
 	jsr	_ALV_706cc(a4)                     ; far call -> _ClearMem
 	movea.l	-4(a5),a0
-	move.b	_DAT_76c50(a4),28(a0)
+	move.b	_TargetX(a4),28(a0)
 	movea.l	-4(a5),a0
 	move.b	_TargetY(a4),29(a0)
 	movea.l	-4(a5),a0
@@ -110,7 +108,7 @@ _LAB_41006:
 _LAB_4100c:
 	moveq	#0,d0
 	move.b	d2,d0
-	lea	_DAT_71dc7(a4),a0
+	lea	_CloudPartDir(a4),a0
 	move.b	0(a0,d0.w),d7
 	movea.l	-4(a5),a0
 	move.b	28(a0),d0
@@ -190,7 +188,7 @@ _LAB_410a6:
 	moveq	#0,d0
 	move.b	-5(a5),d0
 	asl.l	#2,d0
-	lea	_DAT_71c3a(a4),a0
+	lea	_CombatTileInfo(a4),a0
 	cmpi.b	#$ff,0(a0,d0.l)
 	bcc.w	_LAB_410f8
 	moveq	#1,d0
@@ -238,7 +236,7 @@ _LAB_4114a:
 	move.b	_TargetY(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
-	move.b	_DAT_76c50(a4),d0
+	move.b	_TargetX(a4),d0
 	ext.w	d0
 	move.w	d0,-(sp)
 	jsr	_ALV_7072c(a4)                     ; far call -> _CenterView
@@ -278,127 +276,18 @@ _LAB_411c2:
 	unlk	a5
 	rts
 
-;----------------------------------------------------------------------
-; _SpellStrength   [$411ce]
-; called from: _InitSpellHandlersPart1
-; stack parameters: none
-;----------------------------------------------------------------------
-_SpellStrength:
-	link.w	a5,#$fffe
-	movem.l	d2-d4/a2,-(sp)
-	moveq	#0,d3
-	movea.l	_FirstSpellTarget(a4),a2
-	tst.b	162(a2)
-	bls.w	_LAB_411f2
-	move.w	#4,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	move.b	d0,d4
-	addq.w	#4,sp
-_LAB_411f2:
-	tst.b	157(a2)
-	bhi.w	_LAB_411fe
-	tst.b	163(a2)
-	bls.w	_LAB_4120e
-_LAB_411fe:
-	move.w	#6,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	move.b	d0,d4
-	addq.w	#4,sp
-_LAB_4120e:
-	tst.b	159(a2)
-	bhi.w	_LAB_41226
-	tst.b	160(a2)
-	bhi.w	_LAB_41226
-	tst.b	158(a2)
-	bhi.w	_LAB_41226
-	tst.b	161(a2)
-	bls.w	_LAB_41236
-_LAB_41226:
-	move.w	#8,-(sp)
-	move.w	#1,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	move.b	d0,d4
-	addq.w	#4,sp
-_LAB_41236:
-	move.b	113(a2),d2
-	add.b	d4,d2
-	cmpi.b	#$12,d2
-	bls.w	_LAB_4127e
-	tst.b	159(a2)
-	bhi.w	_LAB_4125a
-	tst.b	160(a2)
-	bhi.w	_LAB_4125a
-	tst.b	158(a2)
-	bhi.w	_LAB_4125a
-	tst.b	161(a2)
-	bls.w	_LAB_4127c
-_LAB_4125a:
-	moveq	#0,d0
-	move.b	124(a2),d0
-	moveq	#0,d1
-	move.b	d2,d1
-	muls.w	#$a,d1
-	add.w	d1,d0
-	subi.w	#$b4,d0
-	move.b	d0,d3
-	cmpi.b	#$64,d3
-	bls.w	_LAB_41278
-	moveq	#$64,d3
-_LAB_41278:
-	moveq	#$12,d2
-	bra.w	_LAB_4127e
-_LAB_4127c:
-	moveq	#$12,d2
-_LAB_4127e:
-	pea	-1(a5)
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70150(a4)                     ; far call -> _StrengthRaises
-	tst.b	d0
-	lea	12(sp),sp
-	beq.w	_LAB_412d8
-	move.b	d4,d0
-	addi.b	#$64,d0
-	move.b	d0,-1(a5)
-	move.w	#1,-(sp)
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	moveq	#0,d0
-	move.b	_CastingSpell(a4),d0
-	move.w	d0,-(sp)
-	jsr	_SpellDuration
-	addq.w	#2,sp
-	move.w	d0,-(sp)
-	move.w	#$26,-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70132(a4)                     ; far call -> _AddEffect
-	clr.w	-(sp)
-	move.l	a2,-(sp)
-	jsr	_ALV_70156(a4)                     ; far call -> _RecomputeStat
-	lea	18(sp),sp
-_LAB_412d8:
-	movem.l	(sp)+,d2-d4/a2
-	unlk	a5
-	rts
+; _SpellStrength [$411ce-$412e0] is implemented in C (src/)
 
 ; _CureDiseaseEffects [$412e0-$4134a] is implemented in C (src/)
 
 ; _SpellHeal [$4134a-$41436] is implemented in C (src/)
-_LAB_41436:
+_MsgIsCured2:
 	dc.b	'is cured',0
-_LAB_4143f:
+_MsgNoLongerBlind:
 	dc.b	'is no longer blind',0
-_LAB_41452:
+_MsgRegainsIntellect:
 	dc.b	'regains intellect',0
-_LAB_41464:
+_MsgIsHealedSpell:
 	dc.b	'is Healed',0
 
 	end

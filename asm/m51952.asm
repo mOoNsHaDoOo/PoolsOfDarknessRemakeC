@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_519a6
+	xdef	_MsgTooManySignatures
 	xref	_InitLibrarySignatures
 	xref	_ShutdownHookNop3
 	xref	_RegisterLibSignature
@@ -16,7 +16,7 @@
 ; _ShutdownHookNop3 [$51966-$51968] is implemented in C (src/)
 
 ; _RegisterLibSignature [$51968-$519a6] is implemented in C (src/)
-_LAB_519a6:
+_MsgTooManySignatures:
 	dc.b	'Too many library signatures',0
 
 	end

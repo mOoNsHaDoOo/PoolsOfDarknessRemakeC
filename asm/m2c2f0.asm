@@ -4,16 +4,16 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_2c378
-	xdef	_LAB_2c37f
+	xdef	_FmtFrameLibrary
+	xdef	_FmtFrameGroup
 	xref	_LoadFrameLibrary
 
 	section	text,code
 
 ; _LoadFrameLibrary [$2c2f0-$2c378] is implemented in C (src/)
-_LAB_2c378:
+_FmtFrameLibrary:
 	dc.b	'%s.tlb',0
-_LAB_2c37f:
+_FmtFrameGroup:
 	dc.b	'%s%d',0
 
 	end

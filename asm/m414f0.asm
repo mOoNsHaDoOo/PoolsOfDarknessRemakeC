@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_4154c
+	xdef	_FmtDiseaseIsEffect
 	xref	_SpellCauseDisease
 
 	section	text,code
 
 ; _SpellCauseDisease [$414f0-$4154c] is implemented in C (src/)
-_LAB_4154c:
+_FmtDiseaseIsEffect:
 	dc.b	'is %s',0
 
 	end

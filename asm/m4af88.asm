@@ -4,15 +4,14 @@
 
 	include	"pod.i"
 
-	xdef	_WallType
+	xdef	_StrBackdrop
 	xref	_DrawMapSymbol
 	xref	_InsideArea
 	xref	_CanMove
+	xref	_WallType
 	xref	_SquareFlags
 	xref	_Draw3DView
 	xref	_LoadBackdrop
-	xref	_EclArea
-	xref	_GeoPlanes
 
 	section	text,code
 
@@ -22,145 +21,14 @@
 
 ; _CanMove [$4b094-$4b1de] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _WallType   [$4b1de]
-; called from: $7078e, _CanMove, _Draw3DView, _DrawOverheadMap, _ExploreMenu, _FreeStepsInDirection, _OutsideArea, _StepPosition ...
-; stack parameters: 4(sp) byte, 6(sp) byte, 8(sp) byte
-;----------------------------------------------------------------------
-_WallType:
-	movem.l	d2-d4,-(sp)
-	move.b	17(sp),d2
-	move.b	19(sp),d3
-	move.b	d3,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	d2,d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_InsideArea
-	tst.b	d0
-	addq.w	#4,sp
-	bne.w	_LAB_4b21a
-	tst.b	_EclArea(a4)
-	beq.w	_LAB_4b20e
-	cmpi.b	#$50,_EclArea(a4)
-	bne.w	_LAB_4b21a
-_LAB_4b20e:
-	moveq	#0,d4
-	moveq	#0,d0
-	move.b	d4,d0
-_LAB_4b214:
-	movem.l	(sp)+,d2-d4
-	rts
-_LAB_4b21a:
-	cmpi.b	#$f,d2
-	ble.w	_LAB_4b224
-	moveq	#0,d2
-	bra.w	_LAB_4b22a
-_LAB_4b224:
-	tst.b	d2
-	bge.w	_LAB_4b22a
-	moveq	#$f,d2
-_LAB_4b22a:
-	cmpi.b	#$f,d3
-	ble.w	_LAB_4b234
-	moveq	#0,d3
-	bra.w	_LAB_4b23a
-_LAB_4b234:
-	tst.b	d3
-	bge.w	_LAB_4b23a
-	moveq	#$f,d3
-_LAB_4b23a:
-	moveq	#0,d0
-	move.b	21(sp),d0
-	bra.w	_LAB_4b2e0
-_LAB_4b244:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#4,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_GeoPlanes(a4),a0
-	moveq	#0,d1
-	move.b	0(a0,d0.l),d1
-	andi.w	#$f0,d1
-	asr.w	#4,d1
-	move.b	d1,d4
-	bra.w	_LAB_4b2f0
-_LAB_4b26a:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#4,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_GeoPlanes(a4),a0
-	move.b	0(a0,d0.l),d4
-	andi.b	#$f,d4
-	bra.w	_LAB_4b2f0
-_LAB_4b288:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#4,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_GeoPlanes(a4),a0
-	adda.w	#$100,a0
-	moveq	#0,d1
-	move.b	0(a0,d0.l),d1
-	andi.w	#$f0,d1
-	asr.w	#4,d1
-	move.b	d1,d4
-	bra.w	_LAB_4b2f0
-_LAB_4b2b0:
-	move.b	d3,d0
-	ext.w	d0
-	ext.l	d0
-	asl.l	#4,d0
-	move.b	d2,d1
-	ext.w	d1
-	ext.l	d1
-	add.l	d1,d0
-	movea.l	_GeoPlanes(a4),a0
-	adda.w	#$100,a0
-	move.b	0(a0,d0.l),d4
-	andi.b	#$f,d4
-	bra.w	_LAB_4b2f0
-_JTAB_4b2d2:
-	dc.w	_LAB_4b244-_LAB_4b2ee
-	dc.w	_LAB_4b2f0-_LAB_4b2ee
-	dc.w	_LAB_4b26a-_LAB_4b2ee
-	dc.w	_LAB_4b2f0-_LAB_4b2ee
-	dc.w	_LAB_4b288-_LAB_4b2ee
-	dc.w	_LAB_4b2f0-_LAB_4b2ee
-	dc.w	_LAB_4b2b0-_LAB_4b2ee
-_LAB_4b2e0:
-	cmpi.w	#7,d0
-	bcc.w	_LAB_4b2f0
-	add.w	d0,d0
-	move.w	_JTAB_4b2d2(pc,d0.w),d0
-_LAB_4b2ec:
-	jmp	_LAB_4b2ee(pc,d0.w)
-_LAB_4b2ee	equ	_LAB_4b2ec+2
-_LAB_4b2f0:
-	moveq	#0,d0
-	move.b	d4,d0
-	bra.w	_LAB_4b214
+; _WallType [$4b1de-$4b2f8] is implemented in C (src/)
 
 ; _SquareFlags [$4b2f8-$4b374] is implemented in C (src/)
 
 ; _Draw3DView [$4b374-$4bc96] is implemented in C (src/)
 
 ; _LoadBackdrop [$4bc96-$4bcd8] is implemented in C (src/)
-_LAB_4bcd8:
+_StrBackdrop:
 	dc.b	'back1',0
 
 	end

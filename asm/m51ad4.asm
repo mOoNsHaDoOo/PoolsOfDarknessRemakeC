@@ -4,13 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_51b0c
+	xdef	_MsgLBCountBadLib
 	xref	_GlibCount
 
 	section	text,code
 
 ; _GlibCount [$51ad4-$51b0c] is implemented in C (src/)
-_LAB_51b0c:
+_MsgLBCountBadLib:
 	dc.b	'LBCount: Invalid Library File',0
 
 	end

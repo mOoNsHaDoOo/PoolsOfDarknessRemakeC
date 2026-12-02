@@ -4,7 +4,7 @@
 #ifndef POD_CAMP_OPTIONS_H
 #define POD_CAMP_OPTIONS_H
 
-void CampMagicMenu(UBYTE *done);
+void CampMagicMenu(uint8_t *done);
 void MoveMemberUp(void);
 void MoveMemberDown(void);
 void PartyOrderMenu(void);

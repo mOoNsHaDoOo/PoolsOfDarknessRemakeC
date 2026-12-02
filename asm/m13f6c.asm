@@ -4,19 +4,19 @@
 
 	include	"pod.i"
 
-	xdef	_LAB_1418e
-	xdef	_LAB_142ac
+	xdef	_EmptyTitle3
+	xdef	_MsgTeammateDying
 	xref	_BuildCombatMenu
 	xref	_EndCombatRound
 
 	section	text,code
 
 ; _BuildCombatMenu [$13f6c-$1418e] is implemented in C (src/)
-_LAB_1418e:
+_EmptyTitle3:
 	dc.b	$00,$00
 
 ; _EndCombatRound [$14190-$142ac] is implemented in C (src/)
-_LAB_142ac:
+_MsgTeammateDying:
 	dc.b	'Your Teammate is Dying',0
 	dc.b	$00
 
