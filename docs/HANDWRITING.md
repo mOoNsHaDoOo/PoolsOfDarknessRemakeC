@@ -19,15 +19,28 @@ Regole per riscrivere in C leggibile un modulo del programma originale
   stringhe nel codice), dando un nome in `tools/names.json` all'indirizzo.
   I testi del gioco non vanno copiati nel sorgente: si usano le etichette.
 
+## Tipi e strutture
+
+* Tipi interi a larghezza esatta di `stdint.h`: `int8_t`, `uint8_t`,
+  `int16_t`, `uint16_t`, `int32_t`, `uint32_t` (`include/pod_stdint.h`: su
+  SAS/C li definisce sugli stessi tipi di `BYTE`...`ULONG`, altrove include
+  `<stdint.h>`). Non `BYTE`/`UBYTE`/`WORD`/`UWORD`/`LONG`/`ULONG` nel codice
+  scritto a mano.
+* Nessun accesso a memoria con puntatore e offset (`*(uint16_t *)(p + 0x12)`,
+  `((UBYTE *)p)[0x29]`): ogni dato ha una struttura dichiarata in un file
+  `.h` e si usano i suoi campi (`p->hit_points`). Una struttura nuova va
+  nell'header del modulo (poi viene spostata in `tools/structs.json` /
+  `include/pod_structs.h`); le tabelle di dati sono array di strutture.
+
 ## ABI (non cambiare)
 
-* Argomenti byte e word: parametri `WORD`/`UWORD` (16 bit sullo stack, come
+* Argomenti byte e word: parametri `int16_t`/`uint16_t` (16 bit sullo stack, come
   il Lattice `-w` originale; il valore utile è il byte basso); long e
   puntatori: 32 bit. Il numero e l'ordine dei parametri sono quelli
   dell'originale (prototipo generato in `include/<nome>.h` prima della
   riscrittura).
 * Il valore restituito ha la stessa larghezza del prototipo generato
-  (`BYTE`, `WORD`, `LONG`): i chiamanti in assembler leggono solo quella.
+  (8, 16 o 32 bit): i chiamanti in assembler leggono solo quella.
 * Funzioni con valori nei registri: `__asm` con `register __d0` ecc.
   (SAS/C).
 * L'ordine delle chiamate deve essere quello dell'originale (in C l'ordine

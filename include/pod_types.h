@@ -8,6 +8,8 @@
 #ifndef POD_TYPES_H
 #define POD_TYPES_H
 
+#include "pod_stdint.h"
+
 #ifndef EXEC_TYPES_H
 typedef long            LONG;
 typedef unsigned long   ULONG;

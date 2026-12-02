@@ -236,7 +236,9 @@ class Runner:
         hi = lo + self.img.hunks[0].alloc
         # B's memory also holds the original code (pointers kept in DATA)
         in_a = self.name == 'B' and ACODE <= x < ACODE + 0x4d2e0
-        if lo <= x < hi or in_a or (self.name == 'B' and self.img.bases[1] <= x < 0x70000):
+        # B's C literals (below $70000) are loaded in both memories: a value
+        # in that range is a pointer to the same bytes in both runs
+        if lo <= x < hi or in_a or (B_LITERALS[0] <= x < 0x70000):
             if x in self.entries:
                 return ('FN', self.entries[x])
             if self.mem.r16(x) == 0x4ef9 and self.mem.r32(x + 2) in self.entries:
@@ -387,6 +389,7 @@ _G = {}
 
 
 ALV_ADDRS = set()
+B_LITERALS = [0x70000]          # start of B's C literals (set by setup)
 
 
 def setup():
@@ -395,6 +398,7 @@ def setup():
     # code far from the region that random small values can point to
     A = Image(os.path.join(ROOT, 'orig/pod.exe'), ACODE, 0x70000)
     B = Image(os.environ.get('POD_B', os.path.join(ROOT, 'build/pod')), BCODE, align_data=True)
+    B_LITERALS[0] = B.bases[1]
     db = json.load(open(os.path.join(ROOT, 'build/db.json')))
     frames = json.load(open(os.path.join(ROOT, 'build/frames.json')))
     apply = {}

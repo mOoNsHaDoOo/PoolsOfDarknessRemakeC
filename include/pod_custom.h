@@ -1,0 +1,53 @@
+/* pod_custom.h - the Amiga custom chip registers used by the game, as a
+ * structure at $DFF000 (same layout as struct Custom of the NDK
+ * hardware/custom.h, written with the types of pod_stdint.h so that it
+ * does not need exec/types.h). */
+#ifndef POD_CUSTOM_H
+#define POD_CUSTOM_H
+
+#include "pod_stdint.h"
+
+struct CustomChips {
+    uint16_t bltddat;        /* $000 */
+    uint16_t dmaconr;        /* $002 DMA control read: bit 14 blitter busy */
+    uint16_t vposr;          /* $004 */
+    uint16_t vhposr;         /* $006 */
+    uint16_t pad_008[28];    /* $008-$03F */
+    uint16_t bltcon0;        /* $040 */
+    uint16_t bltcon1;        /* $042 */
+    uint16_t bltafwm;        /* $044 first word mask of source A */
+    uint16_t bltalwm;        /* $046 last word mask of source A */
+    uint32_t bltcpt;         /* $048 */
+    uint32_t bltbpt;         /* $04C */
+    uint32_t bltapt;         /* $050 */
+    uint32_t bltdpt;         /* $054 */
+    uint16_t bltsize;        /* $058 writing it starts the blitter */
+    uint16_t pad_05a[3];     /* $05A-$05F */
+    uint16_t bltcmod;        /* $060 */
+    uint16_t bltbmod;        /* $062 */
+    uint16_t bltamod;        /* $064 */
+    uint16_t bltdmod;        /* $066 */
+    uint16_t pad_068[4];     /* $068-$06F */
+    uint16_t bltcdat;        /* $070 */
+    uint16_t bltbdat;        /* $072 */
+    uint16_t bltadat;        /* $074 */
+    uint16_t pad_076[16];    /* $076-$095 */
+    uint16_t dmacon;         /* $096 DMA control write */
+    uint16_t pad_098[4];     /* $098-$09F */
+    struct {                 /* $0A0 audio channels 0..3 */
+        uint32_t lc;         /* sample address */
+        uint16_t len;        /* length in words */
+        uint16_t per;        /* period */
+        uint16_t vol;        /* volume 0..64 */
+        uint16_t dat;
+        uint16_t pad[2];
+    } aud[4];
+};
+
+#define CUSTOM ((volatile struct CustomChips *)0xdff000)
+
+/* high byte of DMACONR, as the original tests it (btst #6 on $DFF002) */
+#define DMACONR_HIGH_BYTE (*(volatile uint8_t *)&CUSTOM->dmaconr)
+#define BLITTER_BUSY_BIT  0x40
+
+#endif
