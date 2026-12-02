@@ -302,3 +302,57 @@ Altre regole aggiunte nello stesso giro:
   dello stack, e non scrive per le funzioni che leggono soltanto
   (`INPUT_ONLY`: `PutScreenBlock`). I puntatori fino a 64 KB sopra la cima
   dello stack valgono come puntatori allo stack.
+
+## Giro delle ultime funzioni rimaste in assembler
+
+Regole aggiunte (tutte simmetriche: valgono allo stesso modo per le due
+esecuzioni):
+
+* **Etichette di codice con un nome.** Un puntatore a codice scritto in
+  memoria che non indica l'inizio di una funzione ma un'etichetta con un
+  nome in `tools/names.json` (per esempio il solo `rts` dopo
+  `CharmedEffect`, `CharmedEffectTail`, che `InstallEffectHandlers` mette
+  nella tabella dei gestori) si confronta per nome: in A l'indirizzo
+  originale, in B il simbolo con lo stesso nome.
+* **Ingresso vero prima di quello del disassemblatore** (`TRUE_ENTRY`).
+  `PotionOfHealing` e `PotionOfExtraHealing` cominciano 6 byte prima
+  dell'indirizzo del database (le prime due `push` sono in fondo al modulo
+  precedente, ed è quell'indirizzo che la tabella dei gestori contiene):
+  l'originale viene eseguito da lì, e quell'indirizzo indica la funzione.
+* **Routine della runtime sostituite da amiga.lib** (`REPLACED_RUNTIME`).
+  `DeleteStdIO`/`DeleteExtIO` dell'originale e quelle di amiga.lib
+  scrivono -1 in campi diversi della richiesta che liberano, poi
+  `FreeMem`; `DeletePort` di amiga.lib legge ExecBase dall'indirizzo 4
+  (l'originale da `SysBase`), che una scrittura attraverso un puntatore
+  casuale in memoria bassa può cambiare: sono intercettate come le funzioni del gioco in tutte e due
+  le esecuzioni (in A la routine originale, in B quella di amiga.lib).
+  Così sono entrate `CloseInput` e `ShutdownSystem`.
+* **`GadgetBroadcast` variadica per uso**, come `GadgetMessage`: le due
+  parole dopo il messaggio vanno ai gestori dei gadget, che leggono solo
+  quelle che il messaggio richiede (`GADGET_MSG_ARGS`); `EndGadgets`
+  spinge solo i primi tre argomenti.
+* **Valore restituito che punta al codice o a un letterale**: se i due
+  valori differiscono si confronta ciò a cui puntano (`GetProgramArg`
+  restituisce un testo vuoto del proprio modulo).
+
+Tre regole hanno spiegato le ultime differenze "da analizzare":
+
+* **Limite di cicli = timeout.** Oltre al limite di passi, ogni esecuzione
+  ha un limite di cicli della CPU (`execute` a blocchi); finiva senza
+  lasciare traccia, e la memoria veniva confrontata a metà lavoro. Ora è
+  registrato come un timeout. Le `movem.l` dell'originale costano molti
+  cicli per istruzione: `ScrollPlanes` (65536 righe con un numero di righe
+  0) si fermava lì mentre la versione C, con meno cicli per passo,
+  andava più avanti. Era anche la causa di `MoveMemLong`.
+* **Ritorno a un indirizzo sbagliato.** Se la funzione provata ritorna
+  (lo stack sale sopra il punto d'ingresso) ma non al chiamante, perché un
+  trabocco sui dati casuali ha riscritto il suo indirizzo di ritorno, la
+  parte confrontabile si chiude come per un errore di accesso: dove arriva
+  dipende dalla disposizione del frame. `CheckOldAge`: `FormatText`
+  intercettata restituisce un puntatore fittizio e `strcpy` copia una
+  stringa lunga nel buffer di 41 byte.
+* **Indirizzi a 24 bit nei salti.** Il controllo dei salti fuori dal codice
+  usa i 24 bit bassi del PC: un puntatore casuale come `$2D5F0000` (cioè
+  `$5F0000`) eseguiva memoria vuota fino a `$600000`, l'inizio del codice
+  originale, e quindi il suo codice di avvio. `FullyRestoreParty`: la
+  chiamata attraverso `SpellHandlers` con la tabella casuale.

@@ -17,21 +17,25 @@ convertiti), leggibile e commentato.
 | Cross-check con Ghidra | 90.660 istruzioni in comune, **0 disaccordi di lunghezza**, 2 soli conflitti di confine, entrambi analizzati (`docs/CROSSCHECK.md`) |
 | Round trip ASM | il file unico rigenera con vasm un eseguibile **identico** (codice, dati, rilocazioni) — `make verify` |
 | Build modulare SAS/C | 353 moduli `asm/m*.asm` + `asm/data*.asm`, assemblati con SAS/C `asm`, linkati con `slink`; gira in FS-UAE |
-| C leggibile | 1445 funzioni riscritte a mano con nomi, strutture e commenti (`src/<nome>.c`), verificate per equivalenza con l'originale dal test differenziale (`tools/difftest.py`); strutture in `include/pod_structs.h` e `include/pod_shared.h`, nomi in `tools/names.json` |
+| C leggibile | 1464 funzioni riscritte a mano con nomi, strutture e commenti (`src/<nome>.c`), verificate per equivalenza con l'originale dal test differenziale (`tools/difftest.py`); strutture in `include/pod_structs.h` e `include/pod_shared.h`, nomi in `tools/names.json` |
 
 ### Stato della conversione (ultimo giro)
 
 * 1620 funzioni (confini corretti: le stringhe corte puntate da `lea/pea`
   non sono più prese per funzioni)
-* **1452 scritte a mano in C leggibile** in 331 file `src/<nome>.c`, con
+* **1464 scritte a mano in C leggibile** in 333 file `src/<nome>.c`, con
   l'interfaccia in `include/<nome>.h`; il C generato da Ghidra non c'è più
 * il test differenziale (`tools/difftest.py`, 48 casi per funzione) trova
   **1442 funzioni equivalenti** all'originale; le 10 rimanenti sono elencate
   sotto
-* 168 ancora in assembler: 147 sono la runtime Lattice e il driver audio
-  (da `$5A000`), le altre 21 sono funzioni lasciate in assembler con il
-  motivo scritto nel loro modulo (registri passati dal chiamante, indirizzi
-  di ritorno usati come dati, ecc.) o etichette che non sono funzioni
+* 156 ancora in assembler: 147 sono la runtime Lattice e il driver audio
+  (da `$5A000`); delle altre 9 solo `StartupCode` (`$10000`, il punto
+  d'ingresso: primo byte dell'hunk di codice, salta all'avvio con i
+  registri e lo stack dati da AmigaDOS) è una funzione vera; le altre sono
+  dati presi per funzioni (`$1CBA4`, `$1CEF4`, `$2BFF2`, `$2CDBC`,
+  `$2E61C`, `$3815C`: testi) o etichette dentro altre funzioni (`$55406`,
+  il corpo di `MergePlanes4` dopo il suo `LINK`; `$55618`, il corpo di
+  una routine mai chiamata che comincia a `$55614`)
 * la build ibrida arriva all'intro e al titolo in FS-UAE; `make verify`
   rigenera ancora l'eseguibile identico dall'assembler
 
