@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_NoMsgPotionInvisibility
-	xdef	_LAB_42f3c
 	xref	_PotionOfInvisibility
 	xref	_SpellCureLightWoundsAlt
 

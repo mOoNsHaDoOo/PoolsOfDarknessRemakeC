@@ -4,16 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_75ae4
-	xdef	_DAT_75ae8
-	xdef	_DAT_75aec
-	xdef	_DAT_75af0
-	xdef	_DAT_75af4
-	xdef	_DAT_75af8
-	xdef	_DAT_75afc
-	xdef	_DAT_75b00
-	xdef	_DAT_75b04
-	xdef	_DAT_75b08
 	xdef	_EffectAddSuppressed
 	xdef	_FixingInCamp
 	xdef	_GameMode

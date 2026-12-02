@@ -58,6 +58,23 @@ void InitSystem(int16_t argc, uint8_t *argv, int16_t near_blocks, int16_t far_bl
 }
 
 /*
+ * ShutdownSystem   [$4e276]
+ * Closes everything InitSystem opened, roughly in the reverse order.
+ */
+void ShutdownSystem(void)
+{
+    ShutdownHookNop2();
+    ShutdownHookNop3();
+    FreeBlockMemory();
+    FUN_5a2de();
+    ShutdownHookNop1();
+    CloseTimer();
+    CloseInput();
+    CloseMusic();
+    SuspendDisplay();
+}
+
+/*
  * InputPending   [$4e29c]
  * A key, a mouse click or the joystick button is waiting.
  */

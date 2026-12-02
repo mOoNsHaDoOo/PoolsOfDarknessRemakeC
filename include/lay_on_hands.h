@@ -5,6 +5,6 @@
 
 int8_t CanLayOnHands(struct Player *pl);
 int8_t CanCureDisease(struct Player *pl);
-void LayOnHands(struct Player *paladin);      /* $33D78, assembler */
+void LayOnHands(struct Player *paladin);
 
 #endif

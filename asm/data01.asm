@@ -4,14 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70168
 	xdef	_ALV_70198
-	xdef	_ALV_701bc
-	xdef	_ALV_7021c
-	xdef	_ALV_70246
-	xdef	_ALV_70282
-	xdef	_ALV_70288
-	xdef	_ALV_7029a
 	xref	_HealPlayer
 	xref	_ReviveCombatant
 	xref	_AgeClouds

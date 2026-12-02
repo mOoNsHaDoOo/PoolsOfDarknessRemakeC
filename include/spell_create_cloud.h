@@ -24,11 +24,16 @@ struct CellType {
 };
 
 
-/* bytes of the original frame (-6, -5), in the same order: the outputs of
- * CombatMapCell are written as in the original */
-struct CloudCell {
-    uint8_t occupant;
-    uint8_t cell;
+/* the frame of SpellCreateCloud as in the original (-$18..+3 from its
+ * frame pointer): the outputs of CombatMapCell and the cloud pointer lie
+ * just after the list of combatants found, then the caller's frame
+ * pointer saved by LINK, then the return address */
+struct CloudFrame {
+    int16_t occupant[9];            /* -$18 combatant under each part (0 none) */
+    uint8_t who;                    /* -$06 combatant on the cell */
+    uint8_t cell;                   /* -$05 cell code */
+    struct Cloud *cloud;            /* -$04 the new cloud */
+    int32_t caller_frame;           /* +$00 the caller's A5 */
 };
 
 

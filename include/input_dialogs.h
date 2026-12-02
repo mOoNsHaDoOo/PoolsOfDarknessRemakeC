@@ -48,7 +48,7 @@ void SetMusicEnabled(int16_t on);
 void UpdateMusic(void);
 void CallMusicHook(int32_t now);
 int16_t SongTimeToTicks(int16_t tempo);
-int32_t NoteDuration(int16_t code);    /* assembler: returns a word, the high word of D0 is the caller's */
+int32_t NoteDuration(int16_t code);    /* a word; the high word of D0 is the caller's (sic) */
 int32_t ReadMusicFile(int16_t file);
 
 #endif

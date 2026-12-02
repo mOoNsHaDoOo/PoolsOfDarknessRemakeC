@@ -9,8 +9,6 @@
  * Also "Quick" of the combat menu (automatic control).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
- * CombatBlockNorthEast stays in assembler: for wall codes other than 0, 1
- * and 3 it passes registers and a stack byte it never set.
  */
 #include "pod.h"
 #include "pod_vars.h"
@@ -20,6 +18,7 @@ extern __far char WildernessTileset[];  /* $15863 "WildCom1" */
 
 /* SAS/C built-in: the value of a register (see CombatBlockNorthWest) */
 extern long __builtin_getreg(int);
+#define REG_D2  2
 #define REG_D3  3
 #define REG_D5  5
 #define REG_D7  7
@@ -258,6 +257,80 @@ void CombatBlockNorthWest(uint8_t *x, uint8_t *y)
     SetCombatMapTile(2, 0, north_east);
     SetCombatMapTile(1, 1, south_west);
     SetCombatMapTile(2, 1, south_east);
+}
+
+/*
+ * CombatBlockNorthEast   [$14d4e]
+ * The north-east corner of the block (2 x 2 tiles), from the north and
+ * east walls and the walls of the neighbours: the east wall of the north
+ * one, the north wall of the east one (open diagonal when neither is
+ * there).  As in CombatBlockNorthWest, a wall code other than 0, 1 or 3
+ * leaves a tile unset: the original passes what its caller left in D2
+ * and D5, and the byte of its frame it never wrote (sic).
+ */
+void CombatBlockNorthEast(uint8_t *x, uint8_t *y)
+{
+    uint8_t north_east = (uint8_t)__builtin_getreg(REG_D2);
+    uint8_t north_west = (uint8_t)__builtin_getreg(REG_D5);
+    uint8_t south_east = 0;
+    int8_t north_neighbour_east, east_neighbour_north;
+    struct NorthEastFrame f;
+
+    north_neighbour_east = CombatWallBetween((int8_t)*x, (int8_t)*y - 1, DIR_EAST);
+    east_neighbour_north = CombatWallBetween((int8_t)*x + 1, (int8_t)*y, DIR_NORTH);
+    f.open = north_neighbour_east == WALL_NONE && east_neighbour_north == WALL_NONE;
+
+    switch (CombatWallNorth) {
+    case WALL_NONE:  north_west = north_neighbour_east == WALL_SOLID ? 4 : 0x16; break;
+    case WALL_SOLID: north_west = 5; break;
+    case WALL_DOOR:  north_west = 0xf; break;
+    }
+    if (CombatWallNorth == WALL_NONE) {
+        switch (north_neighbour_east) {
+        case WALL_NONE:
+            north_east = 0x16;
+            break;
+        case WALL_SOLID:
+            if (CombatWallEast == WALL_NONE)
+                north_east = east_neighbour_north != WALL_NONE ? 0xb : 7;
+            else
+                north_east = 3;
+            break;
+        case WALL_DOOR:
+            if (CombatWallEast == WALL_NONE)
+                north_east = east_neighbour_north != WALL_NONE ? 0x18 : 7;
+            else
+                north_east = 1;
+            break;
+        }
+    } else if (CombatWallEast != WALL_NONE) {
+        north_east = 9;
+    } else if (east_neighbour_north != WALL_NONE) {
+        north_east = 5;
+    } else {
+        north_east = f.open ? 0x11 : 0x13;
+    }
+    switch (CombatWallNorth) {
+    case WALL_NONE:  f.south_west = 0x16; break;
+    case WALL_SOLID: f.south_west = 0xa; break;
+    case WALL_DOOR:  f.south_west = 0x10; break;
+    }
+    if (CombatWallNorth == WALL_NONE) {
+        if (north_neighbour_east == WALL_NONE)
+            south_east = 0x16;
+        else if (CombatWallEast != WALL_NONE)
+            south_east = 4;
+        else
+            south_east = east_neighbour_north != WALL_NONE ? 0xc : 8;
+    } else if (CombatWallEast != WALL_NONE) {
+        south_east = 0xe;
+    } else {
+        south_east = east_neighbour_north != WALL_NONE ? 0xa : 0x17;
+    }
+    SetCombatMapTile(5, 0, north_west);
+    SetCombatMapTile(6, 0, north_east);
+    SetCombatMapTile(5, 1, f.south_west);
+    SetCombatMapTile(6, 1, south_east);
 }
 
 /*

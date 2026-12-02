@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70b7c
-	xdef	_ALV_70bb2
+	xdef	_ALV_70be8
+	xdef	_ALV_70bee
 	xdef	_ALV_70bf4
 	xdef	_RaceMaxAge
 	xdef	_TerrainThinningFlags
@@ -36,7 +36,7 @@
 	xref	_KeyPressed
 	xref	_GetKey
 	xref	_OpenConsole
-	xref	_CloseConsole
+	xref	_FUN_5a2de
 	xref	_VirtualToPixel
 	xref	_FUN_5a3a4
 	xref	_FUN_5a3dc
@@ -72,10 +72,10 @@
 	xref	_SndInit
 	xref	_SndShutdown
 	xref	_SndStop
-	xref	_MusicPlaySong
-	xref	_MusicStopSong
-	xref	_MusicSelectScore
-	xref	_MusicLoadPerf
+	xref	_FUN_5c796
+	xref	_FUN_5c84e
+	xref	_FUN_5c894
+	xref	_FUN_5cfd8
 
 	section	__MERGED,data
 _ALV_70b40:
@@ -117,7 +117,7 @@ _ALV_70ba6:
 _ALV_70bac:
 	jmp	_OpenConsole
 _ALV_70bb2:
-	jmp	_CloseConsole
+	jmp	_FUN_5a2de
 _ALV_70bb8:
 	jmp	_VirtualToPixel
 _ALV_70bbe:
@@ -189,13 +189,13 @@ _ALV_70c7e:
 _ALV_70c84:
 	jmp	_SndStop
 _ALV_70c8a:
-	jmp	_MusicPlaySong
+	jmp	_FUN_5c796
 _ALV_70c90:
-	jmp	_MusicStopSong
+	jmp	_FUN_5c84e
 _ALV_70c96:
-	jmp	_MusicSelectScore
+	jmp	_FUN_5c894
 _ALV_70c9c:
-	jmp	_MusicLoadPerf
+	jmp	_FUN_5cfd8
 	dc.b	$00,$00
 _RaceMaxAge:
 	dc.b	$06,$40,$01,$45,$02,$0d,$02,$0d,$00,$c7,$00,$78

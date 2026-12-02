@@ -20,7 +20,7 @@ extern uint8_t EffectPool[];              /* $775A2 */
 extern void (*EffectHandlers[])(Player *, Effect *, int16_t);  /* $77700 one per effect type */
 extern uint8_t IncomingEffect;            /* $77702 effect a spell is about to give */
 extern uint8_t EffectHandlersDisabled;    /* $77703 */
-extern void (*DAT_778fc)(Player *, Effect *, int16_t);         /* $778FC used instead while disabled */
+#define HANDLER_WHILE_DISABLED  127   /* EffectHandlers[127] ($778FC), used instead while disabled */
 
 #define ITEM_SCROLL         0x27
 #define LAST_SPELL_ID       0x7e
@@ -277,7 +277,7 @@ void EffectEventCheck(uint8_t *target, int16_t type)
 void CallEffectHandler(int16_t type, Player *pl, Player *effect, int16_t removing)
 {
     if (EffectHandlersDisabled)
-        DAT_778fc(pl, (Effect *)effect, (int8_t)removing);
+        EffectHandlers[HANDLER_WHILE_DISABLED](pl, (Effect *)effect, (int8_t)removing);
     else
         EffectHandlers[(uint8_t)type](pl, (Effect *)effect, (int8_t)removing);
 }

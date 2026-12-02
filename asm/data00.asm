@@ -4,10 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70042
-	xdef	_ALV_7010e
-	xdef	_ALV_70126
-	xdef	_ALV_70132
 	xref	_StartupCode
 	xref	_SetPartyOrderMoving
 	xref	_IsPartyOrderMoving

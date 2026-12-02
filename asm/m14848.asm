@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_CombatBlockNorthEast
 	xref	_CombatQuick
 	xref	_SetCombatMapTile
 	xref	_OutsideArea
@@ -12,6 +11,7 @@
 	xref	_CombatBlockFloorAndWest
 	xref	_CombatBlockNorthMiddle
 	xref	_CombatBlockNorthWest
+	xref	_CombatBlockNorthEast
 	xref	_BuildCombatMap
 	xref	_WildernessTerrainFlags
 	xref	_PlaceWildStripCrossing
@@ -21,8 +21,6 @@
 	xref	_PlaceWildGroundTile
 	xref	_GenerateWildernessMap
 	xref	_LoadCombatBackdrop
-	xref	_CombatWallNorth
-	xref	_CombatWallEast
 
 	section	text,code
 
@@ -40,252 +38,7 @@
 
 ; _CombatBlockNorthWest [$14b62-$14d4e] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CombatBlockNorthEast   [$14d4e]
-; called from: _BuildCombatMap
-; stack parameters: 4(sp) ptr, 8(sp) ptr
-;----------------------------------------------------------------------
-_CombatBlockNorthEast:
-	link.w	a5,#$fffe
-	movem.l	d2-d7/a2-a3,-(sp)
-	movea.l	8(a5),a2
-	movea.l	12(a5),a3
-	move.w	#2,-(sp)
-	move.b	(a3),d0
-	ext.w	d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	jsr	_CombatWallBetween
-	move.b	d0,d6
-	clr.w	-(sp)
-	move.b	(a3),d0
-	ext.w	d0
-	move.w	d0,-(sp)
-	move.b	(a2),d0
-	ext.w	d0
-	addq.w	#1,d0
-	move.w	d0,-(sp)
-	jsr	_CombatWallBetween
-	move.b	d0,d4
-	tst.b	d6
-	lea	12(sp),sp
-	bne.w	_LAB_14da0
-	tst.b	d4
-	bne.w	_LAB_14da0
-	move.b	#1,-2(a5)
-	bra.w	_LAB_14da4
-_LAB_14da0:
-	clr.b	-2(a5)
-_LAB_14da4:
-	moveq	#1,d7
-	bra.w	_LAB_14ed6
-_LAB_14daa:
-	moveq	#0,d0
-	move.b	d7,d0
-	bra.w	_LAB_14ec4
-_LAB_14db2:
-	move.b	_CombatWallNorth(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14dd0
-_LAB_14dba:
-	cmpi.b	#1,d6
-	bne.w	_LAB_14dc4
-	moveq	#4,d5
-	bra.w	_LAB_14dc6
-_LAB_14dc4:
-	moveq	#$16,d5
-_LAB_14dc6:
-	bra.w	_LAB_14ddc
-_LAB_14dc8:
-	moveq	#$f,d5
-	bra.w	_LAB_14ddc
-_LAB_14dcc:
-	moveq	#5,d5
-	bra.w	_LAB_14ddc
-_LAB_14dd0:
-	tst.w	d0
-	beq.w	_LAB_14dba
-	subq.w	#1,d0
-	beq.w	_LAB_14dcc
-	subq.w	#2,d0
-	beq.w	_LAB_14dc8
-_LAB_14ddc:
-	bra.w	_LAB_14ed4
-_LAB_14de0:
-	tst.b	_CombatWallNorth(a4)
-	bne.w	_LAB_14e30
-	move.b	d6,d0
-	ext.w	d0
-	bra.w	_LAB_14e22
-_LAB_14dec:
-	moveq	#$16,d2
-	bra.w	_LAB_14e2e
-_LAB_14df0:
-	tst.b	_CombatWallEast(a4)
-	bne.w	_LAB_14dfe
-	tst.b	d4
-	beq.w	_LAB_14dfe
-	moveq	#$18,d2
-	bra.w	_LAB_14e0a
-_LAB_14dfe:
-	tst.b	_CombatWallEast(a4)
-	bne.w	_LAB_14e08
-	moveq	#7,d2
-	bra.w	_LAB_14e0a
-_LAB_14e08:
-	moveq	#1,d2
-_LAB_14e0a:
-	bra.w	_LAB_14e2e
-_LAB_14e0c:
-	tst.b	_CombatWallEast(a4)
-	bne.w	_LAB_14e1e
-	tst.b	d4
-	beq.w	_LAB_14e1a
-	moveq	#$b,d2
-	bra.w	_LAB_14e1c
-_LAB_14e1a:
-	moveq	#7,d2
-_LAB_14e1c:
-	bra.w	_LAB_14e20
-_LAB_14e1e:
-	moveq	#3,d2
-_LAB_14e20:
-	bra.w	_LAB_14e2e
-_LAB_14e22:
-	tst.w	d0
-	beq.w	_LAB_14dec
-	subq.w	#1,d0
-	beq.w	_LAB_14e0c
-	subq.w	#2,d0
-	beq.w	_LAB_14df0
-_LAB_14e2e:
-	bra.w	_LAB_14e4e
-_LAB_14e30:
-	tst.b	_CombatWallEast(a4)
-	beq.w	_LAB_14e3a
-	moveq	#9,d2
-	bra.w	_LAB_14e4e
-_LAB_14e3a:
-	tst.b	d4
-	beq.w	_LAB_14e42
-	moveq	#5,d2
-	bra.w	_LAB_14e4e
-_LAB_14e42:
-	tst.b	-2(a5)
-	beq.w	_LAB_14e4c
-	moveq	#$11,d2
-	bra.w	_LAB_14e4e
-_LAB_14e4c:
-	moveq	#$13,d2
-_LAB_14e4e:
-	bra.w	_LAB_14ed4
-_LAB_14e52:
-	move.b	_CombatWallNorth(a4),d0
-	ext.w	d0
-	bra.w	_LAB_14e72
-_LAB_14e5a:
-	move.b	#$16,-1(a5)
-	bra.w	_LAB_14e7e
-_LAB_14e62:
-	move.b	#$10,-1(a5)
-	bra.w	_LAB_14e7e
-_LAB_14e6a:
-	move.b	#$a,-1(a5)
-	bra.w	_LAB_14e7e
-_LAB_14e72:
-	tst.w	d0
-	beq.w	_LAB_14e5a
-	subq.w	#1,d0
-	beq.w	_LAB_14e6a
-	subq.w	#2,d0
-	beq.w	_LAB_14e62
-_LAB_14e7e:
-	bra.w	_LAB_14ed4
-_LAB_14e80:
-	tst.b	_CombatWallNorth(a4)
-	bne.w	_LAB_14ea4
-	tst.b	d6
-	bne.w	_LAB_14e8e
-	moveq	#$16,d3
-	bra.w	_LAB_14ea2
-_LAB_14e8e:
-	tst.b	_CombatWallEast(a4)
-	beq.w	_LAB_14e98
-	moveq	#4,d3
-	bra.w	_LAB_14ea2
-_LAB_14e98:
-	tst.b	d4
-	bne.w	_LAB_14ea0
-	moveq	#8,d3
-	bra.w	_LAB_14ea2
-_LAB_14ea0:
-	moveq	#$c,d3
-_LAB_14ea2:
-	bra.w	_LAB_14eb8
-_LAB_14ea4:
-	tst.b	_CombatWallEast(a4)
-	beq.w	_LAB_14eae
-	moveq	#$e,d3
-	bra.w	_LAB_14eb8
-_LAB_14eae:
-	tst.b	d4
-	bne.w	_LAB_14eb6
-	moveq	#$17,d3
-	bra.w	_LAB_14eb8
-_LAB_14eb6:
-	moveq	#$a,d3
-_LAB_14eb8:
-	bra.w	_LAB_14ed4
-_JTAB_14eba:
-	dc.w	_LAB_14ed4-_LAB_14ed2
-	dc.w	_LAB_14db2-_LAB_14ed2
-	dc.w	_LAB_14de0-_LAB_14ed2
-	dc.w	_LAB_14e52-_LAB_14ed2
-	dc.w	_LAB_14e80-_LAB_14ed2
-_LAB_14ec4:
-	cmpi.w	#5,d0
-	bcc.w	_LAB_14ed4
-	add.w	d0,d0
-	move.w	_JTAB_14eba(pc,d0.w),d0
-_LAB_14ed0:
-	jmp	_LAB_14ed2(pc,d0.w)
-_LAB_14ed2	equ	_LAB_14ed0+2
-_LAB_14ed4:
-	addq.b	#1,d7
-_LAB_14ed6:
-	cmpi.b	#4,d7
-	bls.w	_LAB_14daa
-	moveq	#0,d0
-	move.b	d5,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#5,-(sp)
-	jsr	_SetCombatMapTile
-	moveq	#0,d0
-	move.b	d2,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	move.w	#6,-(sp)
-	jsr	_SetCombatMapTile
-	moveq	#0,d0
-	move.b	-1(a5),d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	#5,-(sp)
-	jsr	_SetCombatMapTile
-	moveq	#0,d0
-	move.b	d3,d0
-	move.w	d0,-(sp)
-	move.w	#1,-(sp)
-	move.w	#6,-(sp)
-	jsr	_SetCombatMapTile
-	lea	24(sp),sp
-	movem.l	(sp)+,d2-d7/a2-a3
-	unlk	a5
-	rts
+; _CombatBlockNorthEast [$14d4e-$14f30] is implemented in C (src/)
 
 ; _BuildCombatMap [$14f30-$1502c] is implemented in C (src/)
 

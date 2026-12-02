@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70594
 	xref	_SaveCharacter
 	xref	_ReadMonsterRecord
 	xref	_AddNpcToParty

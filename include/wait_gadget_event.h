@@ -6,10 +6,6 @@
 
 int16_t WaitGadgetEvent(void);
 int16_t UpdateGadgetPointer(void);
-/* EndGadgets [$58CD6] (in assembler): sends GMSG_END to all the gadgets
- * and ends the dialog.  It calls GadgetBroadcast with three words only, so
- * the two message arguments are its own return address, which C cannot
- * pass without knowing the frame the compiler makes. */
 void EndGadgets(void);
 void GadgetMessage(int16_t index, int16_t message, ...);
 

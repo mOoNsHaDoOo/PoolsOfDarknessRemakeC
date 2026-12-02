@@ -4,12 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_CloseInput
 	xdef	_StrConsoleDevice
 	xdef	_StrCursorOff
 	xdef	_StrConsoleDevice2
 	xdef	_StrCursorOff2
 	xref	_StartInput
+	xref	_CloseInput
 	xref	_HidePointer
 	xref	_HidePointerAlias
 	xref	_ShowPointer
@@ -25,50 +25,12 @@
 	xref	_GetKey
 	xref	_IsShiftHeld
 	xref	_OpenConsole
-	xref	_DeletePort
-	xref	_DeleteStdIO
-	xref	_CloseDevice
-	xref	_DoIO
-	xref	_FreeMem
-	xref	_InputOpen
-	xref	_InputInterrupt
-	xref	_InputRequest
-	xref	_BlankPointerData
-	xref	_PointerImage
 
 	section	text,code
 
 ; _StartInput [$59b56-$59b62] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _CloseInput   [$59b62]
-; called from: $70b7e, _ShutdownSystem
-; stack parameters: none
-;----------------------------------------------------------------------
-_CloseInput:
-	movea.l	_InputRequest(a4),a0
-	move.w	#$a,28(a0)
-	lea	_InputInterrupt(a4),a0
-	movea.l	_InputRequest(a4),a1
-	move.l	a0,40(a1)
-	move.l	_InputRequest(a4),-(sp)
-	jsr	_DoIO
-	move.l	_InputRequest(a4),-(sp)
-	jsr	_CloseDevice
-	movea.l	_InputRequest(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_DeletePort
-	move.l	_InputRequest(a4),-(sp)
-	jsr	_DeleteStdIO
-	pea	($4c).w
-	move.l	_BlankPointerData(a4),-(sp)
-	jsr	_FreeMem
-	pea	($4c).w
-	move.l	_PointerImage(a4),-(sp)
-	jsr	_FreeMem
-	clr.b	_InputOpen(a4)
-	lea	32(sp),sp
-	rts
+; _CloseInput [$59b62-$59bca] is implemented in C (src/)
 
 ; _HidePointer [$59bca-$59c0a] is implemented in C (src/)
 

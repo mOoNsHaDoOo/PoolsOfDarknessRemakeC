@@ -4,20 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_778c4
-	xdef	_DAT_778c8
-	xdef	_DAT_778cc
-	xdef	_DAT_778d0
-	xdef	_DAT_778d4
-	xdef	_DAT_778d8
-	xdef	_DAT_778dc
-	xdef	_DAT_778e0
-	xdef	_DAT_778e4
-	xdef	_DAT_778e8
-	xdef	_DAT_778ec
-	xdef	_DAT_778f4
-	xdef	_DAT_778f8
-	xdef	_DAT_778fc
 	xdef	_CriticalHit
 	xdef	_SaveSucceeded
 	xdef	_SaveRollValue

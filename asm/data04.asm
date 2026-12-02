@@ -4,9 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_705d0
-	xdef	_ALV_7068a
-	xdef	_ALV_706cc
 	xref	_IsOdd
 	xref	_CopyBytes
 	xref	_Random

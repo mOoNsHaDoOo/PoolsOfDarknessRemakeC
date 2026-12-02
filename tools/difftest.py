@@ -71,9 +71,13 @@ REG_ARGS = {
 # return value not read by any caller (D0 is what a device call left)
 RET_SIZE = {0x5b5bc: 0}                                         # SndStopChannel
 VARIADIC_BY_USE = {0x58cf0: [2, 2],     # GadgetMessage
+                   0x58d6a: [2, 2, 2],  # GadgetBroadcast (first, last, message, ...)
                    0x56262: [4, 4, 4, 4]}  # FormatCore (extra words for the caller's letters)
 # bytes of arguments after the message number of GadgetMessage (messages of
-# include/gadget_handlers.h; the others are counted from the stack popped)
+# include/gadget_handlers.h; the others are counted from the stack popped);
+# GadgetBroadcast passes its two words to the gadget handlers, which read
+# them the same way
+GADGET_MSG_AT = {'FUN_58cf0': 2, 'FUN_58d6a': 4}    # offset of the message word
 GADGET_MSG_ARGS = {0: 0, 1: 0, 2: 4, 3: 4, 4: 2, 5: 2, 6: 0, 7: 0,
                    0x20: 2, 0x21: 2, 0x22: 4, 0x23: 4, 0x24: 2, 0x25: 2, 0x26: 2,
                    0x27: 4, 0x28: 4, 0x29: 4, 0x2a: 2, 0x2b: 2, 0x2c: 4}
@@ -97,6 +101,21 @@ MAXSTEPS = 200000
 # B step budget: 4 times A's; more for the original's hand-written block
 # copies (movem.l 32 bytes per step) that the C does a long at a time
 B_STEPS = {0x557aa: 16}                # MoveMemLong
+# functions of the original whose real entry is a few bytes before the
+# address the disassembly gives them (their first pushes lie at the end of
+# the previous module, and the code pointers to them hold the real entry):
+# the original is run from there, and that address names the function
+# routines of the original runtime that the rebuilt program takes from
+# amiga.lib instead, with a different implementation: DeleteExtIO marks
+# the request being freed with -1 in other fields; DeletePort reads
+# ExecBase from address 4 (the original from SysBase), which a write
+# through a random pointer into low memory can change.  Their only effects
+# are writes into memory given back to the system and exec calls, so both
+# runs intercept them like game functions (A: the original routine, B: the
+# amiga.lib one)
+REPLACED_RUNTIME = {0x5a9e2: 'DeletePort', 0x5aa38: 'DeleteStdIO', 0x5aa88: 'DeleteExtIO'}
+TRUE_ENTRY = {0x420f8: 0x420f2,         # PotionOfHealing
+              0x42f42: 0x42f3c}         # PotionOfExtraHealing
 CUR_ADDR = [0]
 REGS = [getattr(MK.Register, r) for r in ('D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7',
                                          'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6')]
@@ -177,10 +196,20 @@ class Runner:
             self.stop = True
             self.m.abort_execute()
             return
+        if self.cpu.r_sp() > self.entry_sp:
+            # the function under test returned, but not to its caller (a
+            # buffer overrun on random data rewrote its return address;
+            # where it lands depends on the frame layout): ends the
+            # comparable part like a fault
+            self.events.append(('fault', 'return'))
+            self.stop = True
+            self.m.abort_execute()
+            return
         if pc in getattr(self, 'thunks', ()):
             pc = self.thunks[pc]
             self.cpu.w_pc(pc)
-        if pc < ACODE and pc not in ALV_ADDRS:
+        if (pc & 0xffffff) < ACODE and pc not in ALV_ADDRS:
+            # (the 68000 has 24 address lines: $2D5F0000 is $5F0000)
             # jump through a random code pointer (a small number, a heap
             # address, an address of the original program, which here is
             # loaded at ACODE): no code there, what runs depends on the
@@ -298,9 +327,9 @@ class Runner:
                 elif op == 0x4fef:
                     npop = mem.r16(ra + 2)
                 extra = npop - n
-                if nm == 'FUN_58cf0' and len(args) >= 4:
+                if nm in GADGET_MSG_AT and len(args) >= GADGET_MSG_AT[nm] + 2:
                     # GadgetMessage: the message tells how many words follow
-                    gm = struct.unpack('>H', args[2:4])[0]
+                    gm = struct.unpack('>H', args[GADGET_MSG_AT[nm]:GADGET_MSG_AT[nm] + 2])[0]
                     if gm in GADGET_MSG_ARGS:
                         fmt_va = GADGET_MSG_ARGS[gm]
                         FMT_ITEMS[:] = [fmt_va] if fmt_va else []
@@ -415,6 +444,10 @@ class Runner:
         while not self.stop and n < 4000:
             self.m.execute(2000)
             n += 1
+        if not self.stop:
+            # the cycle limit of the run (not the step budget): the run did
+            # not finish either, record it like a timeout
+            self.events.append(('timeout',))
         d0 = cpu.r_reg(MK.Register.D0)
         return d0, self.events
 
@@ -449,9 +482,9 @@ FMT_ITEMS = []      # sizes of the items of the last format read
 def code_name(r, v):
     """name of the function at code address v in runner r (also through an
     ALV thunk made by the linker: jmp abs.l)"""
-    nm = r.entries.get(v)
+    nm = r.entries.get(v) or r.labels.get(v)
     if nm is None and v < RAM_KB * 1024 - 6 and r.mem.r16(v) == 0x4ef9:
-        nm = r.entries.get(r.mem.r32(v + 2))
+        nm = r.entries.get(r.mem.r32(v + 2)) or r.labels.get(r.mem.r32(v + 2))
     return nm
 
 
@@ -601,15 +634,35 @@ def setup():
         a = int(f, 16)
         if a < RUNTIME or a in EXEC_SUPPORT:
             ea[a - 0x10000 + ACODE] = 'FUN_%05x' % a
+    for a, t in TRUE_ENTRY.items():
+        ea[t - 0x10000 + ACODE] = 'FUN_%05x' % a
+    for a in REPLACED_RUNTIME:
+        ea[a - 0x10000 + ACODE] = 'FUN_%05x' % a
+        ARGSIZE['FUN_%05x' % a] = 4
+        ARGLAYOUT['FUN_%05x' % a] = [4]
     names = {int(k, 16): v for k, v in json.load(open(os.path.join(ROOT, 'tools/names.json'))).items()}
+    # named code labels that are not function entries (e.g. a lone rts that
+    # a table of handlers points to): a code pointer to one is compared by
+    # name, on both sides
+    fset = {int(f, 16) for f in db['functions']}
+    la, lb = {}, {}
+    for a, nm in names.items():
+        if 0x10000 <= a < RUNTIME and a not in fset and a not in TRUE_ENTRY.values():
+            v = B.sym.get('_' + nm)
+            if v is not None and B.bases[0] <= v < B.bases[0] + B.hunks[0].alloc:
+                la[a - 0x10000 + ACODE] = nm
+                lb[v] = nm
     eb = {}
     for a, nm in ea.items():
         f = a - ACODE + 0x10000
         v = B.sym.get('_' + names.get(f, nm))
         if v is not None:
             eb[v] = nm               # log calls under the address-based name
+    for a, nm in REPLACED_RUNTIME.items():
+        eb[B.sym['_' + nm]] = 'FUN_%05x' % a
     _G['names'] = names
     ra = Runner(A, ea, 0x77ffe, 'A')
+    ra.labels = la
     # B's A4: operand of the startup's LEA _LinkerDB,A4
     code = bytes(B.blobs[0])
     i = code.find(b'\x49\xf9')
@@ -619,6 +672,7 @@ def setup():
     B_ENTRIES.clear()
     B_ENTRIES.update(eb)
     rb = Runner(B, eb, struct.unpack('>I', code[i + 2:i + 6])[0], 'B')
+    rb.labels = lb
     orig_data = bytes(A.blobs[1][:0x4990])
     codeptrs = [0x70000 + o for o in A.hunks[1].relocs.get(0, [])]
     # A/B: copy code (data is in the shared random memory image)
@@ -683,9 +737,11 @@ def test(addr, ncases=24):
             load(r)
             r.cpu.set_instr_hook_callback(r.hook)
             r.mem.set_invalid_func(r.invalid)
-            d, ev = r.run(t if r is rb else addr - 0x10000 + ACODE, args, seed)
-            snaps.append((d, ev, [bytes(r.mem.r_block(s0, e0 - s0)) for s0, e0 in ranges]))
-        (da, ea, sa), (db_, eb, sb) = snaps
+            d, ev = r.run(t if r is rb else TRUE_ENTRY.get(addr, addr) - 0x10000 + ACODE, args, seed)
+            # a returned pointer into code or to a literal: what it points to
+            pd = r.norm_ptr(d & 0xffffff, None) if ret == 4 and d >> 24 == 0 else None
+            snaps.append((d, ev, [bytes(r.mem.r_block(s0, e0 - s0)) for s0, e0 in ranges], pd))
+        (da, ea, sa, pa), (db_, eb, sb, pb) = snaps
         if os.environ.get('DIFFTEST_DUMP') == '%x:%d' % (addr, case):
             for i in range(max(len(ea), len(eb))):
                 x = ea[i] if i < len(ea) else None
@@ -758,7 +814,7 @@ def test(addr, ncases=24):
                 case, k, ea[k] if k < len(ea) else None, eb[k] if k < len(eb) else None)
         if a_timeout or (ea and ea[-1][0] in ('timeout',)):
             continue
-        if (da & mask) != (db_ & mask):
+        if (da & mask) != (db_ & mask) and (pa is None or pa != pb):
             return addr, 'FAIL', 'case %d: d0 A=%x B=%x (ret size %d)' % (case, da & mask, db_ & mask, ret)
         md = None
         for (s0, e0), x, y in zip(ranges, sa, sb):

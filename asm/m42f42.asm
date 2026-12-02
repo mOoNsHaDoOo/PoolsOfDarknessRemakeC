@@ -4,37 +4,13 @@
 
 	include	"pod.i"
 
-	xdef	_PotionOfExtraHealing
-	xref	_ALV_70126
-	xref	_ALV_70168
-	xref	_ALV_70246
-	xref	_FirstSpellTarget
+	xdef	_MsgPotionExtraHealed
+	xref	_PotionOfExtraHealing
 
 	section	text,code
 
-;----------------------------------------------------------------------
-; _PotionOfExtraHealing (unreferenced)   [$42f42]
-; stack parameters: none
-;----------------------------------------------------------------------
-_PotionOfExtraHealing:
-	move.w	#2,-(sp)
-	jsr	_ALV_70126(a4)                     ; far call -> _RollDice
-	addq.w	#4,sp
-	addq.w	#2,d0
-	move.w	d0,-(sp)
-	move.l	_FirstSpellTarget(a4),-(sp)
-	jsr	_ALV_70168(a4)                     ; far call -> _HealPlayer
-	tst.b	d0
-	addq.w	#8,sp
-	beq.w	_LAB_42f72
-	pea	_LAB_42f74(pc)
-	move.w	#1,-(sp)
-	move.l	_FirstSpellTarget(a4),-(sp)
-	jsr	_ALV_70246(a4)                     ; far call -> _ShowCombatHit
-	lea	10(sp),sp
-_LAB_42f72:
-	rts
-_LAB_42f74:
+; _PotionOfExtraHealing [$42f42-$42f74] is implemented in C (src/)
+_MsgPotionExtraHealed:
 	dc.b	'is Healed',0
 
 	end

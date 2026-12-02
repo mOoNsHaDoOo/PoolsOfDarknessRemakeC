@@ -30,6 +30,13 @@ struct TerrainFlagTable {
     uint8_t flags[32];
 };
 
+/* the locals of CombatBlockNorthEast, laid out as in the original frame
+ * (-2, -1): the south-west tile is left unset for some wall codes */
+struct NorthEastFrame {
+    int8_t  open;               /* -2: the diagonal is open */
+    uint8_t south_west;         /* -1 */
+};
+
 void CombatQuick(struct Player *pl);
 void SetCombatMapTile(int16_t x, int16_t y, int16_t tile);
 int8_t OutsideArea(int16_t x, int16_t y, int16_t dir);
@@ -37,7 +44,7 @@ int8_t CombatWallBetween(int16_t x, int16_t y, int16_t dir);
 void CombatBlockFloorAndWest(void);
 void CombatBlockNorthMiddle(void);
 void CombatBlockNorthWest(uint8_t *x, uint8_t *y);
-void CombatBlockNorthEast(uint8_t *x, uint8_t *y);     /* assembler (see combat_terrain.c) */
+void CombatBlockNorthEast(uint8_t *x, uint8_t *y);
 void BuildCombatMap(void);
 int8_t WildernessTerrainFlags(void);
 void PlaceWildStripCrossing(int16_t x, int16_t y, uint8_t *width);

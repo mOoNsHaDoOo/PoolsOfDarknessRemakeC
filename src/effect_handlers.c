@@ -5,10 +5,10 @@
  * numbered entries, or a resource already in memory).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
- * InstallEffectHandlers stays in assembler (asm/m26880.asm): two of the
- * handlers it installs are the "rts" at the end of other functions
- * ($24270 after CharmedEffect, $256B2 after EffectMagicallyHighlighted),
- * which C cannot point to.
+ * Two of the handlers that InstallEffectHandlers installs are the "rts"
+ * at the end of other functions ($24270 after CharmedEffect, $256B2 after
+ * EffectMagicallyHighlighted): those two instructions stay in assembler
+ * under their own labels.
  */
 #include "pod.h"
 #include "pod_vars.h"
@@ -31,6 +31,13 @@ extern int16_t  DataFileNumber;  /* $749CC number of the data file (last digit o
 extern __far char FmtGlbName[];         /* $27010 "%s.glb" */
 extern __far char FmtEntryNumber[];     /* $27017 "%d" */
 extern __far char MsgLoadingAsData[];   /* $2701A */
+
+/* the table of the effect handlers, indexed by effect type */
+typedef void (*EffectHandler)(Player *pl, Effect *ef, int16_t removing);
+extern EffectHandler EffectHandlers[];   /* $77700 */
+#define SET_HANDLER(type, fn)  (EffectHandlers[type] = (EffectHandler)(fn))
+extern void CharmedEffectTail(void);     /* $24270 an "rts" alone (assembler) */
+extern void HighlightedEffectTail(void); /* $256B2 an "rts" alone (assembler) */
 
 #define DMG_FIRE            0x01
 #define DMG_MAGIC           0x08
@@ -173,6 +180,137 @@ void EffectToggleItemEffect(struct Player *pl, struct Item *item, int16_t removi
         RemoveEffect(pl, item->spell_slot[2], NULL);
     else
         AddEffect(pl, item->spell_slot[2], 0, 0xff, 1);
+}
+
+/*
+ * InstallEffectHandlers   [$26a40]
+ * Fills the table of the effect handlers, one per effect type (EF_*;
+ * the types not listed keep what they had).  Two entries are the bare
+ * "rts" left after CharmedEffect and after EffectMagicallyHighlighted
+ * (they do nothing, like the empty handlers).
+ */
+void InstallEffectHandlers(void)
+{
+    SET_HANDLER(EF_BLESSED, BlessEffect);
+    SET_HANDLER(EF_CURSED, CurseEffect);
+    SET_HANDLER(EF_HARRASSED_BY_SNAKES, SnakesEffect);
+    SET_HANDLER(EF_DISPELLING_EVIL, DispellingEvilEffect);
+    SET_HANDLER(EF_DETECTING_MAGIC, EmptyEffectHandler5);
+    SET_HANDLER(EF_IMMUNE_TO_ELECTRICITY, ImmuneElectricityEffect);
+    SET_HANDLER(7, EffectToHitPlus1Flag2Bit2);
+    SET_HANDLER(EF_PROTECTED_FROM_EVIL, ProtFromEvilEffect);
+    SET_HANDLER(EF_PROTECTED_FROM_GOOD, ProtFromGoodEffect);
+    SET_HANDLER(EF_RESISTANT_TO_COLD, ResistColdEffect);
+    SET_HANDLER(EF_CHARMED, CharmedEffect);
+    SET_HANDLER(EF_ENLARGED, CharmedEffectTail);
+    SET_HANDLER(EF_BARKSKIN, BarkskinEffect);
+    SET_HANDLER(EF_FRIENDLY, EmptyEffectHandler);
+    SET_HANDLER(EF_SLOW_POISON, SlowPoisonEffect);
+    SET_HANDLER(EF_READING_MAGIC, EmptyEffectHandler2);
+    SET_HANDLER(EF_SHIELDED, ShieldEffect);
+    SET_HANDLER(18, ResistCharmEffect);
+    SET_HANDLER(EF_ABLE_TO_FIND_TRAPS, EmptyEffectHandler5);
+    SET_HANDLER(EF_FIRE_RESISTANT_SPELL, ResistFireEffect);
+    SET_HANDLER(EF_SILENCED, SilencedEffect);
+    SET_HANDLER(22, PoisonedEffect);
+    SET_HANDLER(EF_CARRIES_SPIRITUAL_HAMMER, SpiritualHammerEffect);
+    SET_HANDLER(EF_SEES_INVISIBLE, EmptyEffectHandler5);
+    SET_HANDLER(EF_INVISIBLE_SPELL, InvisibleEffect);
+    SET_HANDLER(26, EffectToHitPlus1FlagBit7);
+    SET_HANDLER(EF_BEFUDDLED, EndTurnEffect);
+    SET_HANDLER(EF_DUPLICATED, MirrorImageEffect);
+    SET_HANDLER(EF_WEAKENED, WeakenedEffect);
+    SET_HANDLER(EF_NAUSEATED, CloudCoughing);
+    SET_HANDLER(EF_HELPLESS, EndTurnEffect);
+    SET_HANDLER(32, DispelEvilEffect);
+    SET_HANDLER(EF_BLIND, BlindnessEffect);
+    SET_HANDLER(EF_DISEASED, DiseaseEffect);
+    SET_HANDLER(EF_CONFUSED, ConfusionEffect);
+    SET_HANDLER(EF_ACCURSED, AccursedEffect);
+    SET_HANDLER(EF_BLINKING, BlinkEffect);
+    SET_HANDLER(EF_STRENGTHENED, CharmedEffectTail);
+    SET_HANDLER(EF_HASTENED, HasteEffect);
+    SET_HANDLER(40, EffectBlockSpellsBelow8);
+    SET_HANDLER(EF_PROTECTED_FROM_NORMAL_MISSILES, ProtNormalMissilesEffect);
+    SET_HANDLER(EF_SLOWED, SlowEffect);
+    SET_HANDLER(43, StrengthDrainEffect);
+    SET_HANDLER(44, HitPointDrainEffect);
+    SET_HANDLER(EF_PROTECTED_FROM_EVIL_10FT, ProtFromEvilEffect);
+    SET_HANDLER(EF_PROTECTED_FROM_GOOD_10FT, ProtFromGoodEffect);
+    SET_HANDLER(47, EffectToHitMinus4FlagBit2);
+    SET_HANDLER(48, EffectToHitMinus4FlagBit5);
+    SET_HANDLER(EF_AFFECTED_BY_PRAYER, PrayerEffect);
+    SET_HANDLER(EF_FIRE_SHIELD_HOT_FLAMES, FireShieldHotEffect);
+    SET_HANDLER(51, EndTurnEffect);
+    SET_HANDLER(EF_HELD, EndTurnEffect);
+    SET_HANDLER(EF_ASLEEP, EndTurnEffect);
+    SET_HANDLER(EF_FIRE_SHIELD_COLD_FLAMES, FireShieldColdEffect);
+    SET_HANDLER(EF_POISONED, EmptyEffectHandler3);
+    SET_HANDLER(EF_INVISIBLE_RING, InvisibilityRingEffect);
+    SET_HANDLER(EF_WITHIN_GLOBE_OF_INVULNERABILITY, EffectGlobeOfInvulnerability);
+    SET_HANDLER(58, PetrifyingGaze);
+    SET_HANDLER(59, EmptyEffectHandler4);
+    SET_HANDLER(60, EffectNeedsPlus3Weapon);
+    SET_HANDLER(EF_FIRE_RESISTANT_RING, EffectFireResistRing);
+    SET_HANDLER(62, EffectRegeneration);
+    SET_HANDLER(EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, EffectMinorGlobe);
+    SET_HANDLER(64, EffectPoisonAttack);
+    SET_HANDLER(65, EffectPetrifyingTouch);
+    SET_HANDLER(66, EffectHalveDamageKindLow);
+    SET_HANDLER(67, EffectHalveDamageKind80);
+    SET_HANDLER(EF_MENTALLY_ENFEEBLED, IntellectDrain);
+    SET_HANDLER(EF_INVISIBLE_TO_ANIMALS, EffectInvisibleToAnimals);
+    SET_HANDLER(70, FeeblemindGaze);
+    SET_HANDLER(EF_MAGICALLY_HIGHLIGHTED, EffectMagicallyHighlighted);
+    SET_HANDLER(72, HighlightedEffectTail);
+    SET_HANDLER(EF_IMMUNE_TO_DRAGON_BREATH, EffectImmuneDragonBreath);
+    SET_HANDLER(EF_WEARING_MAGICAL_BOOTS, EffectMagicalBootsSpeed);
+    SET_HANDLER(75, EffectSlayerDamage);
+    SET_HANDLER(EF_IMMUNE_TO_DISEASE, EffectImmuneDisease);
+    SET_HANDLER(EF_CONFUSED_4D, BerserkEffect);
+    SET_HANDLER(EF_CARRYING_MAGICAL_STONE, EffectMagicalStone);
+    SET_HANDLER(79, EffectFireHeals);
+    SET_HANDLER(80, EffectHalveDamageBelowPlus3);
+    SET_HANDLER(81, EffectHalveDamageBelowPlus4);
+    SET_HANDLER(82, EffectSlainByItemType4A);
+    SET_HANDLER(86, EffectPoisonAttackMinus2);
+    SET_HANDLER(87, EmptyEffectHandler5);
+    SET_HANDLER(88, EffectParalyzeAdjacentTarget);
+    SET_HANDLER(EF_WEARING_MAGICAL_CLOAK, EffectDisplacement);
+    SET_HANDLER(EF_IMMUNE_TO_FEAR, EffectImmuneFear);
+    SET_HANDLER(EF_IMMUNE_TO_FIRE, EffectImmuneFire);
+    SET_HANDLER(94, EffectConSaveBonus);
+    SET_HANDLER(95, EffectResistCharmSleep90);
+    SET_HANDLER(97, EffectConSaveBonusMagic);
+    SET_HANDLER(EF_IMMUNE_TO_COLD, EffectImmuneCold);
+    SET_HANDLER(99, EffectRandomSecondAttacks);
+    SET_HANDLER(100, EffectTerrifyAura);
+    SET_HANDLER(101, EffectDrainOneLevel);
+    SET_HANDLER(102, EffectDrainTwoLevels);
+    SET_HANDLER(103, EffectNeedsPlus1Weapon);
+    SET_HANDLER(104, EffectFireDamage4d6);
+    SET_HANDLER(105, EffectRangerGiantDamage);
+    SET_HANDLER(EF_STUNNED, EffectStunned);
+    SET_HANDLER(EF_BERSERK, CharmEffect);
+    SET_HANDLER(108, EffectFireDamage2d6);
+    SET_HANDLER(109, EmptyEffectHandler5);
+    SET_HANDLER(110, EffectPaladinCureUses);
+    SET_HANDLER(EF_FRIGHTENED, EffectFrightenedEnd);
+    SET_HANDLER(112, EffectZapAttackers);
+    SET_HANDLER(EF_GIANT_STRENGTH, EffectGiantStrength);
+    SET_HANDLER(114, ParalyzingGaze);
+    SET_HANDLER(EF_VORPAL_WEAPON, EffectVorpalWeapon);
+    SET_HANDLER(116, EffectChangingWeaponPlus4);
+    SET_HANDLER(117, MonsterRayAttack);
+    SET_HANDLER(118, EffectArmorClassMinus4);
+    SET_HANDLER(EF_RESIST_FIRE_DRUID, EffectResistFireDruid);
+    SET_HANDLER(120, EffectDamageAndHitMinus2);
+    SET_HANDLER(EF_FIRE_TOUCH, EffectFireTouch);
+    SET_HANDLER(EF_IRON_SKIN, EffectIronSkin);
+    SET_HANDLER(EF_SHIELDED_BY_MIND_BLANK, EffectMindBlank);
+    SET_HANDLER(125, EffectNeedsPlus2Weapon);
+    SET_HANDLER(126, EffectAutoSaveDamageBit4);
+    SET_HANDLER(127, EffectToggleItemEffect);
 }
 
 /*

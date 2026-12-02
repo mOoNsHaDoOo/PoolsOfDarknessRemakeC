@@ -4,14 +4,11 @@
 
 	include	"pod.i"
 
-	xdef	_EndGadgets
 	xdef	_MsgBadGadgetIndex
 	xref	_WaitGadgetEvent
 	xref	_UpdateGadgetPointer
+	xref	_EndGadgets
 	xref	_GadgetMessage
-	xref	_GadgetBroadcast
-	xref	_GadgetsActive
-	xref	_GadgetCount
 
 	section	text,code
 
@@ -19,21 +16,7 @@
 
 ; _UpdateGadgetPointer [$58c28-$58cd6] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _EndGadgets   [$58cd6]
-; called from: $70b66, _AskRollScoresChoice, _ChooseIconBody, _ChooseIconHead, _IconEditorMain, _ListMenu, _PartyMenuGadgets, _PickRaceClassScreen
-; stack parameters: none
-;----------------------------------------------------------------------
-_EndGadgets:
-	move.w	#6,-(sp)
-	move.w	_GadgetCount(a4),d0
-	subq.w	#1,d0
-	move.w	d0,-(sp)
-	clr.w	-(sp)
-	jsr	_GadgetBroadcast
-	clr.b	_GadgetsActive(a4)
-	addq.w	#6,sp
-	rts
+; _EndGadgets [$58cd6-$58cf0] is implemented in C (src/)
 
 ; _GadgetMessage [$58cf0-$58d4e] is implemented in C (src/)
 _MsgBadGadgetIndex:
