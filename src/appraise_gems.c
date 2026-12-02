@@ -58,12 +58,6 @@ void TreasureAvailable(uint8_t *money, uint8_t *items)
         *items = 1;
 }
 
-/* AppraiseGems [$3c114] stays in assembler: the test compares the stack words after the
- * arguments of the variadic PrintAt, i.e. the arguments of the earlier
- * calls left on the stack, and SAS/C reuses those slots differently
- * The C below is equivalent and documents it; enable it once the
- * test can compare it. */
-#if 0
 /* value in platinum of a gem: 1d100 on the table */
 static int16_t gem_value(uint8_t roll, int16_t value)
 {
@@ -130,7 +124,7 @@ static struct Item *new_gem_item(uint8_t name_word, int16_t value)
 }
 
 /*
- * AppraiseGems (kept in assembler)   [$3c114]
+ * AppraiseGems   [$3c114]
  * *acted is set when the character has gems or jewelry to appraise.
  * The menu comes back until "Exit" or nothing is left.  A value not on
  * the table (a roll outside 1..100, impossible) would keep the previous
@@ -232,4 +226,3 @@ void AppraiseGems(uint8_t *acted)
         RecalcStats(CurrentPlayer);
     } while (!done);
 }
-#endif

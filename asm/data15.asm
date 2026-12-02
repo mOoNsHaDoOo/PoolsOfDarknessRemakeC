@@ -108,7 +108,6 @@
 	xdef	_TextListPool
 	xdef	_SpecialChoiceFlag
 	xdef	_MenuEntries
-	xdef	_DAT_757ca
 	xdef	_SpellTargets
 
 	section	__MERGED,bss

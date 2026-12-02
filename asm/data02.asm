@@ -4,7 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_7036c
 	xref	_ClearLoadedMonsters
 	xref	_LoadMissileFrameForDir
 	xref	_PercentChance

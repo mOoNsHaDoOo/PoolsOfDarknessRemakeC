@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_GetProgramArg
-	xdef	_FormatText
 	xdef	_TextPic
 	xdef	_MsgLoadingPicture
 	xdef	_FmtPicFileName
@@ -20,6 +19,7 @@
 	xref	_LowByte
 	xref	_SetProgramArgs
 	xref	_FormatTextPutChar
+	xref	_FormatText
 	xref	_StringGreater
 	xref	_StringLess
 	xref	_StringStartsWith
@@ -27,11 +27,8 @@
 	xref	_WaitMillis
 	xref	_DrawPicFrame
 	xref	_LoadPicFile
-	xref	_ALV_70aa4
-	xref	_FormatTextPtr
 	xref	_ProgramArgCount
 	xref	_ProgramArgv
-	xref	_TextScratchBuffer
 
 	section	text,code
 
@@ -86,25 +83,7 @@ _LAB_3d568:
 
 ; _FormatTextPutChar [$3d56a-$3d578] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FormatText   [$3d578]
-; called from: $705d2, _AddCharacterMenu, _AddSpellMenuEntry, _AimMenu, _AppraiseGems, _AskAreYouSure, _BreathWeapon, _BuildMenuHotkeys ...
-; stack parameters: 4(sp) long, 8(sp) addr
-;----------------------------------------------------------------------
-_FormatText:
-	lea	_TextScratchBuffer(a4),a0
-	move.l	a0,_FormatTextPtr(a4)
-	clr.l	-(sp)
-	pea	_FormatTextPutChar
-	pea	16(sp)
-	move.l	16(sp),-(sp)
-	jsr	_ALV_70aa4(a4)                     ; far call -> _FormatCore
-	movea.l	_FormatTextPtr(a4),a0
-	clr.b	(a0)
-	lea	_TextScratchBuffer(a4),a0
-	move.l	a0,d0
-	lea	16(sp),sp
-	rts
+; _FormatText [$3d578-$3d5a4] is implemented in C (src/)
 
 ; _StringGreater [$3d5a4-$3d650] is implemented in C (src/)
 

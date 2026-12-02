@@ -115,14 +115,8 @@ void WalkForward(void)
         AdvanceTime(1, 1);
 }
 
-/* MoveOverland [$3c992] stays in assembler: one case of the test (21) behaves differently
- * already in the original image (it calls DrawOverlandParty and faults),
- * the same failure the generated C had
- * The C below is equivalent and documents it; enable it once the
- * test can compare it. */
-#if 0
 /*
- * MoveOverland (kept in assembler)   [$3c992]
+ * MoveOverland   [$3c992]
  * One step on the overland map (no wrapping); twelve time units pass.
  */
 void MoveOverland(void)
@@ -147,7 +141,6 @@ void MoveOverland(void)
     DrawOverlandParty();
     AdvanceTime(12, 3);
 }
-#endif
 
 /* turns the party by the given eighths and redraws the view */
 static void turn_party(uint8_t eighths)

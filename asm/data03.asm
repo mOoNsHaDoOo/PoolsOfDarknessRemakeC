@@ -4,11 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70492
-	xdef	_ALV_704c2
-	xdef	_ALV_7051c
-	xdef	_ALV_70564
-	xdef	_ALV_7057c
 	xdef	_ALV_70594
 	xref	_SaveCharacter
 	xref	_ReadMonsterRecord

@@ -5,7 +5,6 @@
 	include	"pod.i"
 
 	xdef	_FUN_1cef4
-	xdef	_IconEditorUndoClick
 	xdef	_EditorNameFmt
 	xdef	_EditorNpcText
 	xdef	_EditorAgeFmt
@@ -16,26 +15,18 @@
 	xdef	_EditorHeightLabel
 	xdef	_EditorColoursLabel
 	xdef	_EditorSlotsLabel
-	xref	_DrawIconPreview
 	xref	_LoadEditedIcon
 	xref	_IconColourSelected
 	xref	_SetIconSize
 	xref	_IconEditorDoneClick
 	xref	_IconEditorExitClick
+	xref	_IconEditorUndoClick
 	xref	_PickIconColour
 	xref	_StepIconHead
 	xref	_StepIconBody
 	xref	_IconHeadPickClick
 	xref	_IconBodyPickClick
 	xref	_DrawIconEditor
-	xref	_ALV_70a20
-	xref	_ALV_70b52
-	xref	_ALV_70b6a
-	xref	_IconSpareCopy
-	xref	_IconUndoBuffer
-	xref	_CurrentPlayer
-	xref	_EditIconHead
-	xref	_EditIconBody
 
 	section	text,code
 
@@ -57,86 +48,7 @@ _FUN_1cef4:
 
 ; _IconEditorExitClick [$1cf7e-$1cf8c] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _IconEditorUndoClick   [$1cf8c]
-; called from: _IconEditorMain
-; stack parameters: none
-;----------------------------------------------------------------------
-_IconEditorUndoClick:
-	movem.l	d2-d5/a2-a3,-(sp)
-	movea.l	_CurrentPlayer(a4),a2
-	movea.l	_IconUndoBuffer(a4),a3
-	moveq	#1,d3
-	moveq	#0,d2
-_LAB_1cf9c:
-	move.b	0(a2,d2.w),d4
-	move.b	0(a3,d2.w),d5
-	cmp.b	d5,d4
-	beq.w	_LAB_1cfac
-	moveq	#0,d3
-	bra.w	_LAB_1cfb4
-_LAB_1cfac:
-	addq.w	#1,d2
-	cmpi.w	#$194,d2
-	blt.w	_LAB_1cf9c
-_LAB_1cfb4:
-	tst.b	d3
-	bne.w	_LAB_1cfde
-	move.w	#$194,-(sp)
-	move.l	_IconSpareCopy(a4),-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.w	#$194,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	move.l	_IconUndoBuffer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	20(sp),sp
-	bra.w	_LAB_1d002
-_LAB_1cfde:
-	move.w	#$194,-(sp)
-	move.l	_CurrentPlayer(a4),-(sp)
-	move.l	_IconSpareCopy(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	move.w	#$194,-(sp)
-	move.l	_IconSpareCopy(a4),-(sp)
-	move.l	_IconUndoBuffer(a4),-(sp)
-	jsr	_ALV_70a20(a4)                     ; far call -> _MoveMem
-	lea	20(sp),sp
-_LAB_1d002:
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	187(a0),d0
-	move.w	d0,_EditIconHead(a4)
-	movea.l	_CurrentPlayer(a4),a0
-	moveq	#0,d0
-	move.b	188(a0),d0
-	move.w	d0,_EditIconBody(a4)
-	jsr	_LoadEditedIcon
-	move.w	#2,-(sp)
-	move.w	#1,-(sp)
-	jsr	_DrawIconPreview
-	movea.l	_CurrentPlayer(a4),a0
-	cmpi.b	#2,190(a0)
-	addq.w	#4,sp
-	bne.w	_LAB_1d04e
-	move.w	#2,-(sp)
-	move.w	#4,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#6,sp
-	bra.w	_LAB_1d05e
-_LAB_1d04e:
-	move.w	#1,-(sp)
-	move.w	#4,-(sp)
-	clr.w	-(sp)
-	jsr	_ALV_70b6a(a4)                     ; far call -> _GadgetMessage
-	addq.w	#6,sp
-_LAB_1d05e:
-	move.w	#1,-(sp)
-	jsr	_ALV_70b52(a4)                     ; far call -> _DrawGadgets
-	addq.w	#2,sp
-	movem.l	(sp)+,d2-d5/a2-a3
-	rts
+; _IconEditorUndoClick [$1cf8c-$1d06e] is implemented in C (src/)
 
 ; _PickIconColour [$1d06e-$1d150] is implemented in C (src/)
 

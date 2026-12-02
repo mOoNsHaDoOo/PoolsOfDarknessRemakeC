@@ -4,19 +4,12 @@
 
 	include	"pod.i"
 
-	xdef	_MoveOverland
 	xref	_FUN_3c81c
 	xref	_MoveForward
 	xref	_WalkForward
+	xref	_MoveOverland
 	xref	_ExploreMenu
 	xref	_DoMoveForward
-	xref	_EraseOverlandParty
-	xref	_ALV_70024
-	xref	_ALV_70564
-	xref	_DirDX
-	xref	_DirDY
-	xref	_GameVars
-	xref	_PartyFacing
 
 	section	text,code
 
@@ -26,67 +19,7 @@
 
 ; _WalkForward [$3c8c0-$3c992] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _MoveOverland   [$3c992]
-; called from: _DoMoveForward
-; stack parameters: none
-;----------------------------------------------------------------------
-_MoveOverland:
-	movem.l	d2-d3,-(sp)
-	jsr	_EraseOverlandParty
-	movea.l	_GameVars(a4),a0
-	movea.l	_GameVars(a4),a1
-	move.b	37(a0),23(a1)
-	movea.l	_GameVars(a4),a0
-	movea.l	_GameVars(a4),a1
-	move.b	38(a0),24(a1)
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	37(a0),d0
-	moveq	#0,d1
-	move.b	_PartyFacing(a4),d1
-	lea	_DirDX(a4),a0
-	move.b	0(a0,d1.w),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.b	d0,d2
-	movea.l	_GameVars(a4),a0
-	moveq	#0,d0
-	move.b	38(a0),d0
-	moveq	#0,d1
-	move.b	_PartyFacing(a4),d1
-	lea	_DirDY(a4),a0
-	move.b	0(a0,d1.w),d1
-	ext.w	d1
-	add.w	d1,d0
-	move.b	d0,d3
-	tst.b	d2
-	bge.w	_LAB_3c9f8
-	moveq	#0,d2
-_LAB_3c9f8:
-	cmpi.b	#$25,d2
-	ble.w	_LAB_3ca00
-	moveq	#$25,d2
-_LAB_3ca00:
-	tst.b	d3
-	bge.w	_LAB_3ca06
-	moveq	#0,d3
-_LAB_3ca06:
-	cmpi.b	#$e,d3
-	ble.w	_LAB_3ca0e
-	moveq	#$e,d3
-_LAB_3ca0e:
-	movea.l	_GameVars(a4),a0
-	move.b	d2,37(a0)
-	movea.l	_GameVars(a4),a0
-	move.b	d3,38(a0)
-	jsr	_ALV_70564(a4)                     ; far call -> _DrawOverlandParty
-	move.w	#3,-(sp)
-	move.w	#$c,-(sp)
-	jsr	_ALV_70024(a4)                     ; far call -> _AdvanceTime
-	addq.w	#4,sp
-	movem.l	(sp)+,d2-d3
-	rts
+; _MoveOverland [$3c992-$3ca36] is implemented in C (src/)
 
 ; _ExploreMenu [$3ca36-$3cf34] is implemented in C (src/)
 

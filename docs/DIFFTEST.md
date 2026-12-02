@@ -278,3 +278,27 @@ la versione C):
   di 4: l'originale copia 32 byte per istruzione con `movem.l`.
 * `DIFFTEST_DUMP=indirizzo:caso` stampa gli eventi dei due lati, uno per
   riga, con le differenze segnate.
+
+Altre regole aggiunte nello stesso giro:
+
+* **Thunk ALV protetti.** Una scrittura attraverso un puntatore casuale può
+  cadere su un thunk `jmp` dell'originale (nell'hunk DATA) e non sulla
+  versione C, che ha i thunk altrove: le chiamate attraverso i thunk
+  dell'originale usano la destinazione letta al caricamento.
+* **Ingressi raggiunti in sequenza.** Un indirizzo che il database considera
+  inizio di funzione ma che si raggiunge proseguendo dall'istruzione
+  precedente (non con `jsr`/`bsr`) è un'etichetta interna: non viene
+  intercettato come chiamata (`MergePlanes4`).
+* **Argomenti di `GadgetMessage` dal messaggio** (`GADGET_MSG_ARGS`) e
+  `FormatCore` variadica dopo i quattro argomenti fissi.
+* **Formato in un buffer dello stack.** Se la stringa di formato è un buffer
+  del chiamante che la funzione chiamata (emulata) non ha mai riempito, gli
+  argomenti variabili non si confrontano.
+* **Argomenti variabili per elemento.** Con il formato noto, gli argomenti
+  variabili si separano elemento per elemento (2 o 4 byte), così un
+  puntatore ai dati non viene letto a cavallo di due elementi.
+* **Parametri di uscita.** L'emulazione del parametro di uscita non scrive
+  sopra l'indirizzo di ritorno della funzione provata né oltre la cima
+  dello stack, e non scrive per le funzioni che leggono soltanto
+  (`INPUT_ONLY`: `PutScreenBlock`). I puntatori fino a 64 KB sopra la cima
+  dello stack valgono come puntatori allo stack.

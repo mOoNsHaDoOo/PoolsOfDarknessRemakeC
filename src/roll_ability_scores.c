@@ -406,15 +406,7 @@ void DefaultAlignmentAxes(void)
 }
 
 /*
- * The function below is equivalent to the original but stays in assembler:
- * the differential test reads one word past the three arguments of
- * GadgetMessage, and there the original has its caller's stack while
- * SAS/C has the padding word it pushes to keep the stack long-aligned.
- * Enable it when tools/difftest.py stops comparing that word.
- */
-#if 0
-/*
- * UpdateClassGadgets   (assembler, $1f294)
+ * UpdateClassGadgets   [$1f294]
  * A race was chosen: only the classes of the race stay enabled; if the
  * chosen class is not one of them, the first one is chosen.
  */
@@ -449,18 +441,9 @@ void UpdateClassGadgets(void)
         GadgetMessage(GAD_CLASS_LIST, GM_SET_VALUE, first + 1);
     ClassAlignmentRowBase = 0;
 }
-#endif
 
 /*
- * The function below is equivalent to the original but stays in assembler:
- * the differential test reads one word past the three arguments of
- * GadgetMessage, and there the original has its caller's stack while
- * SAS/C has the padding word it pushes to keep the stack long-aligned.
- * Enable it when tools/difftest.py stops comparing that word.
- */
-#if 0
-/*
- * LawChaosGadgetClick   (assembler, $1f38c)
+ * LawChaosGadgetClick   [$1f38c]
  */
 void LawChaosGadgetClick(void)
 {
@@ -469,7 +452,6 @@ void LawChaosGadgetClick(void)
     GadgetMessage(GAD_MORAL_AXIS, GM_SET_VALUE, AlignmentMoralAxis);
     SetAlignmentFromAxes();
 }
-#endif
 
 /*
  * GoodEvilGadgetClick   [$1f3ac]
@@ -488,15 +470,7 @@ void SexGadgetClick(void)
 }
 
 /*
- * The function below is equivalent to the original but stays in assembler:
- * the differential test reads one word past the three arguments of
- * GadgetMessage, and there the original has its caller's stack while
- * SAS/C has the padding word it pushes to keep the stack long-aligned.
- * Enable it when tools/difftest.py stops comparing that word.
- */
-#if 0
-/*
- * ClassGadgetClick   (assembler, $1f3c4)
+ * ClassGadgetClick   [$1f3c4]
  * A class was chosen: paladins and knights can only be lawful; then the
  * alignment is moved to one the class may have (first along good/evil,
  * else along law/chaos, else the default) and the radio groups follow.
@@ -560,7 +534,6 @@ void ClassGadgetClick(void)
     GadgetMessage(GAD_LAW_AXIS, GM_SET_VALUE, AlignmentLawAxis);
     GadgetMessage(GAD_MORAL_AXIS, GM_SET_VALUE, AlignmentMoralAxis);
 }
-#endif
 
 /*
  * DrawCreationLabels   [$1f640]

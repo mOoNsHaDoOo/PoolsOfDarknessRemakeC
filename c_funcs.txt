@@ -166,6 +166,7 @@
 0x1cf34 SetIconSize
 0x1cf76 IconEditorDoneClick
 0x1cf7e IconEditorExitClick
+0x1cf8c IconEditorUndoClick
 0x1d06e PickIconColour
 0x1d150 StepIconHead
 0x1d1b6 StepIconBody
@@ -187,8 +188,11 @@
 0x1f016 FixAlignmentForClass
 0x1f160 UpdateAlignmentGadgets
 0x1f23a DefaultAlignmentAxes
+0x1f294 UpdateClassGadgets
+0x1f38c LawChaosGadgetClick
 0x1f3ac GoodEvilGadgetClick
 0x1f3b2 SexGadgetClick
+0x1f3c4 ClassGadgetClick
 0x1f640 DrawCreationLabels
 0x1f6ca PickRaceClassScreen
 0x1fc9a CreateCharacter
@@ -755,9 +759,11 @@
 0x3bdf0 ParseCoinType
 0x3be9a TakeMoney
 0x3c0d2 TreasureAvailable
+0x3c114 AppraiseGems
 0x3c81c FUN_3c81c
 0x3c81e MoveForward
 0x3c8c0 WalkForward
+0x3c992 MoveOverland
 0x3ca36 ExploreMenu
 0x3cf34 DoMoveForward
 0x3cfc4 DrawOverlandParty
@@ -783,6 +789,7 @@
 0x3d508 LowByte
 0x3d516 SetProgramArgs
 0x3d56a FormatTextPutChar
+0x3d578 FormatText
 0x3d5a4 StringGreater
 0x3d650 StringLess
 0x3d6fc StringStartsWith

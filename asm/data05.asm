@@ -8,7 +8,6 @@
 	xdef	_ALV_7072c
 	xdef	_ALV_70768
 	xdef	_ALV_707ec
-	xdef	_ALV_70822
 	xref	_RedrawCombatCell
 	xref	_RebuildOccupancy
 	xref	_CombatMapCell

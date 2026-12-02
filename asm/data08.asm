@@ -4,8 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70b52
-	xdef	_ALV_70b6a
 	xdef	_ALV_70b7c
 	xdef	_ALV_70bb2
 	xdef	_ALV_70be8

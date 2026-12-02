@@ -117,15 +117,7 @@ void IconEditorExitClick(void)
 }
 
 /*
- * The function below is equivalent to the original but stays in assembler:
- * the differential test reads one word past the three arguments of
- * GadgetMessage, and there the original has its caller's stack while
- * SAS/C has the padding word it pushes to keep the stack long-aligned.
- * Enable it when tools/difftest.py stops comparing that word.
- */
-#if 0
-/*
- * IconEditorUndoClick   (assembler, $1cf8c)
+ * IconEditorUndoClick   [$1cf8c]
  * Swaps the character with the copy of the start of the editor (a
  * second click brings the changes back) and updates the page.
  */
@@ -162,7 +154,6 @@ void IconEditorUndoClick(void)
         GadgetMessage(0, 4, 1);
     DrawGadgets(1);
 }
-#endif
 
 /*
  * PickIconColour   [$1d06e]

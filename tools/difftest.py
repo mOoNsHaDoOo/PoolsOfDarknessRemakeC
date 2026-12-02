@@ -40,7 +40,15 @@ LIBNAME = {0xA10000: 'exec', 0xA20000: 'dos', 0xA30000: 'graphics', 0xA40000: 'i
 ARGSIZE = {}
 ARGLAYOUT = {}
 LIBREGS = {}                         # (lib, lvo offset) -> argument registers (NDK 1.3 FD)
-VARIADIC_BY_USE = {0x58cf0: [2, 2]}   # GadgetMessage
+VARIADIC_BY_USE = {0x58cf0: [2, 2],     # GadgetMessage
+                   0x56262: [4, 4, 4, 4]}  # FormatCore (extra words for the caller's letters)
+# bytes of arguments after the message number of GadgetMessage (messages of
+# include/gadget_handlers.h; the others are counted from the stack popped)
+GADGET_MSG_ARGS = {0: 0, 1: 0, 2: 4, 3: 4, 4: 2, 5: 2, 6: 0, 7: 0,
+                   0x20: 2, 0x21: 2, 0x22: 4, 0x23: 4, 0x24: 2, 0x25: 2, 0x26: 2,
+                   0x27: 4, 0x28: 4, 0x29: 4, 0x2a: 2, 0x2b: 2, 0x2c: 4}
+# callees whose pointer parameters are only read (no output emulation)
+INPUT_ONLY = {'FUN_54008'}           # PutScreenBlock: the source block
 VARIADIC = set()                     # names of variadic callees                         # function name -> bytes of stack parameters
 RUNTIME = 0x5a000
 ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
@@ -128,6 +136,9 @@ class Runner:
             self.stop = True
             self.m.abort_execute()
             return
+        if pc in getattr(self, 'thunks', ()):
+            pc = self.thunks[pc]
+            self.cpu.w_pc(pc)
         if pc < ACODE and pc not in ALV_ADDRS:
             # jump through a random code pointer (a small number, a heap
             # address, an address of the original program, which here is
@@ -152,12 +163,16 @@ class Runner:
             off = base - pc
             used = LIBREGS.get((LIBNAME.get(base), off))
             rl = used if used is not None else ['D0', 'D1', 'A0', 'A1']
-            regs = tuple(('STK' if STACK_TOP - 0x40000 <= v < STACK_TOP else self.norm_ptr(v, v))
+            regs = tuple(('STK' if STACK_TOP - 0x40000 <= v < STACK_TOP + 0x10000 else self.norm_ptr(v, v))
                          for v in (cpu.r_reg(getattr(MK.Register, r)) for r in rl))
             self.events.append(('lib', LIBNAME.get(base, hex(base)), off, regs))
             self.ret(hash_ret(self.events))
             return
-        if pc in self.entries and pc != self.target:
+        prev, self.prev_pc = getattr(self, 'prev_pc', 0), pc
+        if pc in self.entries and pc != self.target and 0 < pc - prev <= 6 \
+                and self.mem.r16(prev) & 0xff00 != 0x6100 and self.mem.r16(prev) & 0xffc0 != 0x4e80:
+            pass        # an entry reached by falling through: a label inside the function
+        elif pc in self.entries and pc != self.target:
             sp = cpu.r_sp()
             nm = self.entries[pc]
             n = ARGSIZE.get(nm, 0)
@@ -174,6 +189,11 @@ class Runner:
                 if lay and lay[-1] == 4 and len(args) >= sum(lay):
                     fx = struct.unpack('>I', args[sum(lay) - 4:sum(lay)])[0]
                     fmt_va = format_va_size(bytes(mem.r_block(fx, 256)) if fx < 0xFFFF00 else b'')
+                    if fmt_va is None and STACK_TOP - 0x40000 <= fx < STACK_TOP + 0x10000:
+                        # a format built in a buffer of the caller that the
+                        # (emulated) callee never filled: its words are not
+                        # known, the variable arguments are not compared
+                        fmt_va = 0
             # bytes the caller pushed, from the stack adjustment after the
             # call (addq.w #n,sp / lea n(sp),sp); 0 when it is not there
             # (pops of several calls done at once)
@@ -196,12 +216,17 @@ class Runner:
                     continue
                 if psz == 4:
                     x = struct.unpack('>I', v)[0]
-                    if STACK_TOP - 0x40000 <= x < STACK_TOP:
+                    if STACK_TOP - 0x40000 <= x < STACK_TOP + 0x10000:
                         # emulate an output parameter: same value in both
                         # bytes, so a char local reads it at an odd (Lattice)
                         # or even (SAS/C) address alike
+                        # (not above the stack top: a pointer computed past
+                        # the end of a local buffer, the place differs)
                         v = (len(self.events) * 37 + k) & 0x7f
-                        if x & 1:
+                        if x >= STACK_TOP or self.entry_sp <= x < self.entry_sp + 4 \
+                                or nm in INPUT_ONLY:
+                            pass        # nor over the return address of the tested function
+                        elif x & 1:
                             mem.w8(x, v)
                         else:
                             mem.w16(x, v * 0x101)
@@ -221,6 +246,12 @@ class Runner:
                 elif op == 0x4fef:
                     npop = mem.r16(ra + 2)
                 extra = npop - n
+                if nm == 'FUN_58cf0' and len(args) >= 4:
+                    # GadgetMessage: the message tells how many words follow
+                    gm = struct.unpack('>H', args[2:4])[0]
+                    if gm in GADGET_MSG_ARGS:
+                        fmt_va = GADGET_MSG_ARGS[gm]
+                        FMT_ITEMS[:] = [fmt_va] if fmt_va else []
                 if fmt_va is not None:
                     # the words past the arguments the format reads are the
                     # caller's stack (Lattice and SAS/C both pop the
@@ -230,19 +261,33 @@ class Runner:
                     # 'VAF': counted from the format, compared in full;
                     # 'VA': from the pop size, the last item may be cut
                     norm.append(('VAF' if fmt_va is not None else 'VA',
-                                 self.norm_va(bytes(mem.r_block(sp + 4 + n, extra)))))
+                                 self.norm_va(bytes(mem.r_block(sp + 4 + n, extra)),
+                                              list(FMT_ITEMS) if fmt_va is not None else None)))
             self.events.append(('call', nm, tuple(norm)))
             self.ret(hash_ret(self.events))
 
-    def norm_va(self, b):
+    def norm_va(self, b, sizes=None):
         """variadic bytes: replace 4-byte stack/code pointers (at any even
-        offset) by symbolic tokens, like the fixed arguments"""
+        offset) by symbolic tokens, like the fixed arguments; with the item
+        sizes of the format, item by item"""
         out = []
         i = 0
+        if sizes and sum(sizes) == len(b):
+            for sz in sizes:
+                v = b[i:i + sz]
+                if sz == 4:
+                    x = int.from_bytes(v, 'big')
+                    if STACK_TOP - 0x40000 <= x < STACK_TOP + 0x10000:
+                        v = 'STK'
+                    else:
+                        v = self.norm_ptr(x, v)
+                out.append(v)
+                i += sz
+            return tuple(out)
         while i < len(b):
             if i + 4 <= len(b):
                 x = int.from_bytes(b[i:i + 4], 'big')
-                if STACK_TOP - 0x40000 <= x < STACK_TOP:
+                if STACK_TOP - 0x40000 <= x < STACK_TOP + 0x10000:
                     out.append('STK'); i += 4; continue
                 v = self.norm_ptr(x, None)
                 if v is not None:
@@ -294,6 +339,7 @@ class Runner:
         sp -= len(args)
         sp -= 4
         mem.w32(sp, END_MAGIC)
+        self.entry_sp = sp
         cpu.w_sp(sp)
         rnd = random.Random(regs_seed)
         for r in REGS:
@@ -323,13 +369,19 @@ def format_va_size(b):
     if any(x < 9 or 13 < x < 32 or x > 126 for x in s):
         return None
     n = 0
+    FMT_ITEMS[:] = []
     for m in FMT.finditer(s):
         w, pr, l, c = m.groups()
         if c == b'%':
             continue
+        FMT_ITEMS.extend([2] * ((w == b'*') + (pr == b'*')))
+        FMT_ITEMS.append(4 if (l or c in b'sp') else 2)
         n += 2 * ((w == b'*') + (pr == b'*'))
         n += 4 if (l or c in b'sp') else 2
     return n
+
+
+FMT_ITEMS = []      # sizes of the items of the last format read
 
 
 def code_name(r, v):
@@ -530,6 +582,12 @@ def test(addr, ncases=24):
             r.mem.w16(END_MAGIC, 0x60fe)
             r.mem.w32(0, STACK_TOP)
             r.mem.w32(4, 0xA10000)
+            # the targets of the ALV thunks (jmp abs.l in DATA) as loaded: a
+            # write through a random pointer can hit a thunk in one image
+            # and not in the other, so calls through them use these
+            if r is ra:
+                r.thunks = {x: r.mem.r32(x + 2) for x in ALV_ADDRS
+                            if r.mem.r16(x) == 0x4ef9}
         snaps = []
         for r, t in ((ra, addr), (rb, tb)):
             load(r)

@@ -4,9 +4,6 @@
 
 	include	"pod.i"
 
-	xdef	_ALV_70a20
-	xdef	_ALV_70a26
-	xdef	_ALV_70aa4
 	xref	_PixelByteShift
 	xref	_PlaneCount
 	xref	_SelectPlane

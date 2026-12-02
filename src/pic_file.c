@@ -109,14 +109,8 @@ void FormatTextPutChar(int16_t c)
     *FormatTextPtr++ = (char)c;
 }
 
-/* FormatText [$3d578] stays in assembler: the test compares the stack word after the
- * arguments of the variadic FormatCore, which is the return address in
- * the original and a saved register in a C function
- * The C below is equivalent and documents it; enable it once the
- * test can compare it. */
-#if 0
 /*
- * FormatText (kept in assembler)   [$3d578]
+ * FormatText   [$3d578]
  * printf into a scratch buffer, returned.
  */
 int32_t FormatText(int32_t format, ...)
@@ -130,7 +124,6 @@ int32_t FormatText(int32_t format, ...)
     *FormatTextPtr = '\0';
     return (int32_t)TextScratchBuffer;
 }
-#endif
 
 /* comparisons of texts made by the scripts; StrLength is called the same
  * number of times, in the same order, as in the original */
