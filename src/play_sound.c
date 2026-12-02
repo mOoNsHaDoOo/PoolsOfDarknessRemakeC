@@ -24,7 +24,7 @@ extern uint8_t *SoundsData;             /* $74FF8 SOUNDS.GLB in memory */
 extern int8_t ModuleSongPlaying;        /* $74FF6 */
 extern int8_t MusicModuleLoaded;        /* $74FF7 */
 extern volatile uint8_t MusicFading;    /* $747A0 bit 0: the music player is fading */
-#define ModuleLoad   FUN_5cfd8          /* loads the music module from a file */
+#define ModuleLoad   MusicLoadPerf          /* loads the music module from a file */
 
 extern __far char DiskNamePod[];        /* $3FC90 */
 extern __far char ModuleFileName[];     /* $3FC94 */

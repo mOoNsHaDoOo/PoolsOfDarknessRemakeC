@@ -55,36 +55,30 @@
 	xdef	_DAT_73fae
 	xdef	_DAT_73fb0
 	xdef	_DAT_73fb4
-	xdef	_DAT_73fb8
-	xdef	_DAT_74102
-	xdef	_DAT_74522
-	xdef	_DAT_74538
-	xdef	_DAT_745d4
-	xdef	_DAT_74608
-	xdef	_DAT_74734
-	xdef	_DAT_74748
+	xdef	_SndInstruments
+	xdef	_SndVoices
+	xdef	_SndChannels
+	xdef	_SndSfxChannel
 	xdef	_DAT_74758
-	xdef	_DAT_7475c
+	xdef	_SndSampleSlots
 	xdef	_MusicScoreCount
 	xdef	_MusicTargetVolume
-	xdef	_DAT_7479f
+	xdef	_MusicSyncValue
 	xdef	_MusicFading
 	xdef	_MusicVolumeChanged
-	xdef	_DAT_747a2
-	xdef	_DAT_747aa
-	xdef	_DAT_747ae
-	xdef	_DAT_747b2
-	xdef	_DAT_747b6
-	xdef	_DAT_747ba
+	xdef	_SndVarsBase
+	xdef	_SndSongTime
+	xdef	_SndTempoStep
+	xdef	_SndTickTime
+	xdef	_SndTempoRampTime
+	xdef	_SndTempoRampElapsed
 	xdef	_MusicSyncTask
-	xdef	_DAT_747c2
-	xdef	_DAT_747c6
-	xdef	_DAT_747ca
-	xdef	_DAT_747ce
-	xdef	_DAT_747d2
-	xdef	_DAT_747e2
-	xdef	_DAT_747e8
-	xdef	_DAT_747ee
+	xdef	_MusicSyncSignal
+	xdef	_SndEventTime
+	xdef	_SndNextSampleSlot
+	xdef	_SndNextEvent
+	xdef	_SndRepeatEvents
+	xdef	_SndPendingOffs
 	xref	_LAB_52d1c
 	xref	_LAB_52d28
 	xref	_LAB_52d2e
@@ -407,7 +401,7 @@ _DAT_73fb0:
 	dc.b	$00,$00,$00,$00
 _DAT_73fb4:
 	dc.b	$00,$00,$00,$00
-_DAT_73fb8:
+_SndInstruments:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -499,7 +493,7 @@ _DAT_74102:
 _DAT_74522:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00
-_DAT_74538:
+_SndVoices:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -515,7 +509,7 @@ _DAT_745d4:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00
-_DAT_74608:
+_SndChannels:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -538,11 +532,11 @@ _DAT_74608:
 _DAT_74734:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00
-_DAT_74748:
+_SndSfxChannel:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 _DAT_74758:
 	dc.b	$00,$00,$00,$00
-_DAT_7475c:
+_SndSampleSlots:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
@@ -551,37 +545,37 @@ _MusicScoreCount:
 	dc.b	$00,$00
 _MusicTargetVolume:
 	dc.b	$00
-_DAT_7479f:
+_MusicSyncValue:
 	dc.b	$00
 _MusicFading:
 	dc.b	$00
 _MusicVolumeChanged:
 	dc.b	$00
-_DAT_747a2:
+_SndVarsBase:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_747aa:
+_SndSongTime:
 	dc.b	$00,$00,$00,$00
-_DAT_747ae:
+_SndTempoStep:
 	dc.b	$00,$00,$00,$00
-_DAT_747b2:
+_SndTickTime:
 	dc.b	$00,$00,$00,$00
-_DAT_747b6:
+_SndTempoRampTime:
 	dc.b	$00,$00,$00,$00
-_DAT_747ba:
+_SndTempoRampElapsed:
 	dc.b	$00,$00,$00,$00
 _MusicSyncTask:
 	dc.b	$00,$00,$00,$00
-_DAT_747c2:
+_MusicSyncSignal:
 	dc.b	$00,$00,$00,$00
-_DAT_747c6:
+_SndEventTime:
 	dc.b	$00,$00,$00,$00
-_DAT_747ca:
+_SndNextSampleSlot:
 	dc.b	$00,$00,$00,$00
-_DAT_747ce:
+_SndNextEvent:
 	dc.b	$00,$00,$00,$00
-_DAT_747d2:
+_SndRepeatEvents:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
-_DAT_747e2:
+_SndPendingOffs:
 	dc.b	$00,$00,$00,$00,$00,$00
 _DAT_747e8:
 	dc.b	$00,$00,$00,$00,$00,$00

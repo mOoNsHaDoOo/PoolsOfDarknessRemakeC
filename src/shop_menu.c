@@ -26,9 +26,9 @@ extern uint8_t *GoBackForItemsText;     /* $73416 text: go back for your treasur
 extern int8_t ModuleSongPlaying;        /* $74FF6 */
 extern int8_t MusicModuleLoaded;        /* $74FF7 */
 extern int8_t SoundWasEnabled;          /* $74FF5 sound effects on before the song */
-#define ModuleStop         FUN_5c84e    /* stops the module playing */
-#define ModuleSelectSong   FUN_5c894    /* selects a song of the module (0: not found) */
-#define ModulePlay         FUN_5c796    /* starts playing */
+#define ModuleStop         MusicStopSong    /* stops the module playing */
+#define ModuleSelectSong   MusicSelectScore    /* selects a song of the module (0: not found) */
+#define ModulePlay         MusicPlaySong    /* starts playing */
 
 extern __far char MsgSongNotFound[];    /* $3FADE */
 

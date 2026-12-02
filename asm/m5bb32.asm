@@ -6,19 +6,19 @@
 
 	xdef	_SndInit
 	xdef	_SndShutdown
-	xdef	_LAB_5bca2
+	xdef	_AudioDeviceName
 	xref	_SndResetVoice
 	xref	_SndLongDivU
 	xref	_SndStop
 	xref	_SndFreeAllSamples
 	xref	_GfxBase
-	xref	_DAT_74748
-	xref	_DAT_7475c
+	xref	_SndSfxChannel
+	xref	_SndSampleSlots
 	xref	_MusicTargetVolume
-	xref	_DAT_747a2
-	xref	_DAT_747b2
-	xref	_DAT_7482a
-	xref	_DAT_7486e
+	xref	_SndVarsBase
+	xref	_SndTickTime
+	xref	_SndVblankInterrupt
+	xref	_SndMemBlock
 	xref	_SysBase
 
 	section	text,code
@@ -30,13 +30,13 @@
 ;----------------------------------------------------------------------
 _SndInit:
 	move.l	a6,-(sp)
-	tst.l	_DAT_747b2
+	tst.l	_SndTickTime
 	bne.w	_LAB_5bc4a
 	move.l	#$440,d0
 	move.l	#$10001,d1
 	movea.l	_SysBase,a6
 	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	lea	_DAT_7486e,a0
+	lea	_SndMemBlock,a0
 	move.l	d0,(a0)
 	beq.w	_LAB_5bc50
 	movea.l	d0,a1
@@ -54,7 +54,7 @@ _SndInit:
 	move.b	#4,8(a1)
 	move.b	#2,14(a1)
 	move.l	a1,20(a0)
-	lea	_DAT_747a2,a0
+	lea	_SndVarsBase,a0
 	moveq	#0,d1
 	move.b	530(a6),d1
 	move.w	d1,88(a0)
@@ -63,7 +63,7 @@ _SndInit:
 	jsr	_SndLongDivU
 	movea.l	(sp)+,a0
 	move.l	d0,16(a0)
-	move.l	#_DAT_7475c,40(a0)
+	move.l	#_SndSampleSlots,40(a0)
 	moveq	#$40,d0
 	move.w	d0,92(a0)
 	move.b	d0,_MusicTargetVolume
@@ -87,13 +87,13 @@ _LAB_5bc0c:
 	add.l	d1,d0
 	move.l	d0,4(a0)
 _LAB_5bc1c:
-	lea	_DAT_74748,a0
+	lea	_SndSfxChannel,a0
 	move.b	#$10,15(a0)
 	move.b	#0,16(a0)
 	move.b	#1,14(a0)
 	jsr	_SndResetVoice
 	moveq	#5,d0
-	lea	_DAT_7482a,a1
+	lea	_SndVblankInterrupt,a1
 	movea.l	_SysBase,a6
 	jsr	-168(a6)                           ; exec.library AddIntServer(intNumber:D0, interrupt:A1)
 _LAB_5bc4a:
@@ -117,23 +117,23 @@ _SndShutdown:
 	moveq	#0,d0
 	jsr	_SndFreeAllSamples
 	movea.l	_SysBase,a6
-	tst.l	_DAT_747b2
+	tst.l	_SndTickTime
 	beq.w	_LAB_5bc84
 	moveq	#5,d0
-	lea	_DAT_7482a,a1
+	lea	_SndVblankInterrupt,a1
 	jsr	-174(a6)                           ; exec.library RemIntServer(intNumber:D0, interrupt:A1)
-	clr.l	_DAT_747b2
+	clr.l	_SndTickTime
 _LAB_5bc84:
-	move.l	_DAT_7486e,d0
+	move.l	_SndMemBlock,d0
 	beq.w	_LAB_5bc9e
 	movea.l	d0,a1
 	move.l	#$440,d0
 	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
-	clr.l	_DAT_7486e
+	clr.l	_SndMemBlock
 _LAB_5bc9e:
 	movea.l	(sp)+,a6
 	rts
-_LAB_5bca2:
+_AudioDeviceName:
 	dc.b	'audio.device',0
 	dc.b	$00
 

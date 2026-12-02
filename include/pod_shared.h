@@ -181,4 +181,97 @@ struct PlayerCoins {
     uint16_t amount[3];
 };
 
+/* ------------------------------------------------------------------ */
+/* music driver (modules m5a8d4 voices, m5bb32, m5bcb0)                */
+/* ------------------------------------------------------------------ */
+
+/* a point of a volume envelope: the level is reached after time ticks */
+struct SndEnvPoint {
+    uint16_t time;                      /* +$00 duration of the segment */
+    uint16_t level;                     /* +$02 0..$8000 */
+};
+
+/* a sample of an instrument; next is the same sound one octave lower */
+struct SndSample {
+    struct SndSample *next;             /* +$00 */
+    uint8_t *data;                      /* +$04 waveform (chip memory) */
+    uint32_t length;                    /* +$08 played once */
+    uint32_t loop_length;               /* +$0C looped after it (follows length in data) */
+};
+
+struct SndInstrument {
+    struct SndSample *sample;           /* +$00 highest octave first */
+    struct SndEnvPoint *attack;         /* +$04 envelope from note on */
+    struct SndEnvPoint *release;        /* +$08 envelope from note off */
+    uint16_t attack_points;             /* +$0C */
+    uint16_t release_points;            /* +$0E */
+    uint16_t sustain_level;             /* +$10 level without an attack envelope */
+    int16_t  fine_tune;                 /* +$12 in 1/24 of a semitone */
+};
+
+/* a MIDI channel of the music (SndChannels[16]) or of the sound
+ * effects (SndSfxChannel, number 16) */
+struct SndChannel {
+    struct SndInstrument **program;     /* +$00 slot of the program table */
+    uint8_t  rpn_msb;                   /* +$04 registered parameter number */
+    uint8_t  rpn_lsb;                   /* +$05 (0/0: pitch bend range) */
+    uint16_t glide_time;                /* +$06 portamento time (controllers 5/37) */
+    uint16_t bend;                      /* +$08 pitch wheel, $2000 = centre */
+    int16_t  bend_offset;               /* +$0A pitch offset, 1/256 semitone */
+    uint8_t  bend_range;                /* +$0C semitones */
+    uint8_t  volume;                    /* +$0D 0..$80 (bit 7: full volume) */
+    uint8_t  voices;                    /* +$0E voices playing for it */
+    uint8_t  number;                    /* +$0F 0..15, 16: sound effects */
+    uint8_t  flags;                     /* +$10 SCF_* */
+    uint8_t  last_note;                 /* +$11 $FF: none */
+    uint8_t  unk_12[2];                 /* +$12 */
+};
+
+#define SCF_PAIR_12    0x01             /* voices on audio channels 1/2 (pan) */
+#define SCF_MONO       0x02             /* mono mode (controllers 126/127) */
+#define SCF_GLIDE      0x04             /* portamento pedal (controller 65) */
+#define SCF_SUSTAIN    0x08             /* sustain pedal (controller 64) */
+#define SCF_UNUSED_10  0x10             /* cleared on reset, never set */
+#define SCF_CHANGED    0x80             /* volume/pitch changed this tick */
+
+/* voice states (SndVoice.state), the envelope runs from START down */
+#define SVS_FREE           0
+#define SVS_DONE           1            /* released: free the voice */
+#define SVS_RELEASE        2            /* release envelope running */
+#define SVS_RELEASE_START  3            /* note off: start the release */
+#define SVS_SUSTAIN        4            /* attack over, level held */
+#define SVS_ATTACK         5            /* attack envelope running */
+#define SVS_START          6            /* note on: start the attack */
+
+/* SndVoice.flags */
+#define SVF_GLIDE      0x02             /* sliding from note to target_note */
+#define SVF_HELD       0x04             /* note off kept by the sustain pedal */
+#define SVF_SAMPLE     0x08             /* playing a sampled sound effect */
+#define SVF_OCTAVE_SET 0x10             /* sample (octave) already chosen */
+
+/* one of the four Amiga audio channels (SndVoices[4]) */
+struct SndVoice {
+    struct SndChannel *channel;         /* +$00 NULL: free */
+    struct SndInstrument *instrument;   /* +$04 */
+    struct SndEnvPoint *env;            /* +$08 current envelope point */
+    int32_t  owner;                     /* +$0C */
+    int32_t  elapsed;                   /* +$10 time in the current state */
+    int32_t  seg_left;                  /* +$14 time left in the segment (x256) */
+    int32_t  glide_elapsed;             /* +$18 portamento time (x256) */
+    int32_t  slope;                     /* +$1C level change per time unit */
+    int32_t  octave_shift;              /* +$20 $10000 per octave below the top sample */
+    uint16_t env_left;                  /* +$24 envelope points left */
+    uint16_t velocity;                  /* +$26 */
+    uint16_t level;                     /* +$28 envelope level 0..$8000 */
+    uint16_t period;                    /* +$2A 0: not computed */
+    uint8_t  note;                      /* +$2C */
+    uint8_t  target_note;               /* +$2D portamento destination */
+    uint8_t  hw_channel;                /* +$2E audio channel 0..3 */
+    uint8_t  link;                      /* +$2F other voice of a stereo sample (itself: none) */
+    uint8_t  priority;                  /* +$30 */
+    uint8_t  state;                     /* +$31 SVS_* */
+    uint8_t  flags;                     /* +$32 SVF_* */
+    uint8_t  volume;                    /* +$33 last volume sent, 0..64 */
+};
+
 #endif /* POD_SHARED_H */

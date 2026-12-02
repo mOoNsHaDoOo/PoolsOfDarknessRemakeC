@@ -302,3 +302,62 @@ Altre regole aggiunte nello stesso giro:
   dello stack, e non scrive per le funzioni che leggono soltanto
   (`INPUT_ONLY`: `PutScreenBlock`). I puntatori fino a 64 KB sopra la cima
   dello stack valgono come puntatori allo stack.
+
+## Driver musicale: argomenti nei registri, audio.device
+
+Le funzioni del driver musicale (`src/sound_voices.c`, `src/sound_driver_init.c`)
+sono assembler scritto a mano con gli argomenti nei registri. Regole
+aggiunte, tutte simmetriche (stessi valori nelle due esecuzioni):
+
+* **Dominio degli argomenti nei registri (`REG_ARGS`).** I registri
+  casuali (indirizzi dello heap) sono fuori dal dominio di queste funzioni:
+  un numero di canale audio `$2xxxxx` indicizza la tabella delle voci a
+  megabyte di distanza. Per le funzioni elencate, dopo i registri casuali
+  il test assegna a certi registri un valore in un intervallo (`(lo, hi)`)
+  oppure un puntatore allo heap con alcuni byte scelti fra valori dati
+  (`('ptr', {offset: scelte})`): lo stato della voce per
+  `SndUpdateVoice`, il controller del messaggio per `SndControlChange`.
+  Il generatore è inizializzato dal caso.
+* **Base di audio.device.** Il driver chiama `BeginIO` attraverso la base
+  del device che tiene in `SndAudioDevice` (`$74886`): ora è una base finta
+  come quelle delle librerie (`audio`, `BeginIO` = -30 con la richiesta in
+  A1), così la chiamata viene registrata invece di saltare a un indirizzo
+  casuale e chiudere il caso.
+* **Campi delle basi finte (`LIBFIELDS`).** `SndInit` legge `lib_Version`,
+  `VBlankFrequency` ed `ex_EClockFrequency` di exec, `DisplayFlags` di
+  graphics, e `SndStopChannel` la versione di audio.device: questi campi
+  hanno valori plausibili, alternati con la parità del caso (V34/PAL/50 Hz
+  e V37/NTSC/60 Hz; audio.device V37 o V36).
+* **Valore restituito non letto (`RET_SIZE`).** `SndStopChannel` lascia in
+  D0 quello che restituisce `BeginIO`; nessun chiamante lo legge, quindi
+  non si confronta.
+* Le divisioni per zero (velocità del vblank o tempo di portamento a zero
+  nei dati casuali) fanno scattare l'eccezione in tutte e due le versioni
+  (la routine di divisione di SAS/C usa `divu`): il caso finisce con un
+  errore di accesso nello stesso punto della sequenza di eventi.
+
+## Driver musicale: stato iniziale, puntatori allo stack in memoria
+
+Regole aggiunte con `src/sound_driver.c` (modulo m5bcb0), simmetriche:
+
+* **Dati iniziali a zero (`ZERO_DATA`).** Lo stato del driver (strumenti,
+  voci, canali, partiture, variabili del lettore: `$73FB8-$7481A`; memoria
+  del driver, richieste, campioni degli strumenti: `$7486E-$7498A`) sta
+  nell'hunk DATA inizializzato, ma nel file è tutto a zero: con la memoria
+  del file il test provava sempre lo stesso stato vuoto (nessuna voce,
+  nessuna partitura). Ora queste zone sono riempite come il BSS, con un
+  generatore a parte (il resto della memoria non cambia). Le parole
+  casuali che, come metà alta di un puntatore, lo farebbero cadere in
+  un'immagine di codice (`$60xxxx-$7Fxxxx`) vengono riestratte: una
+  scrittura attraverso quel puntatore cambierebbe il codice eseguito da B
+  ma solo la copia inerte nella memoria di A.
+* **audio.device chiuso un caso su quattro.** La base finta di
+  audio.device (`LIBBASE`) è scritta dopo; nei casi con seme `% 4 == 3`
+  `SndAudioDevice` vale NULL, così `SndStart` apre il device (altrimenti
+  ritornerebbe sempre subito).
+* **Puntatori allo stack rimasti in memoria.** Una funzione può lasciare in
+  memoria l'indirizzo di una sua variabile locale (`SndStart` mette nella
+  richiesta di `OpenDevice` la mappa dei canali, che sta sullo stack): i
+  frame di Lattice e SAS/C sono diversi, quindi nel confronto della memoria
+  due longword che in A e in B sono entrambe indirizzi dello stack valgono
+  uguali (come `STK` negli argomenti), anche a un indirizzo dispari.

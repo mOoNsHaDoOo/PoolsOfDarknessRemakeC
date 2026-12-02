@@ -12,19 +12,11 @@ void RunExitHandlers(WORD p1);
 void FUN_5abba(WORD p1);
 void FUN_5acec(void);
 LONG FUN_5acf2(void);
-WORD FUN_5b12a(void);
-LONG FUN_5b170(void);
-LONG FUN_5b258(void);
-LONG FUN_5b294(void);
-LONG FUN_5b354(void);
+WORD SndVoiceVolume(void);
+LONG SndPickVoice(void);
+LONG SndEnvSlope(void);
 void SndUpdateVoice(void);
-void SndUpdateVoices(void);
-WORD FUN_5b5bc(void);
-void SndReleaseVoice(void);
-void SndResetVoice(void);
-void FUN_5b680(void);
-void FUN_5b81e(void);
 void SndLongDivModU(void);
-WORD FUN_5b8ea(void);
+WORD SndPitchToPeriod(void);
 
 #endif

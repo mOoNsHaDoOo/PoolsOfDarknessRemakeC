@@ -4,44 +4,43 @@
 
 	include	"pod.i"
 
-	xdef	_DAT_747f4
-	xdef	_DAT_747fa
-	xdef	_DAT_747fc
+	xdef	_SndVblankRate
+	xdef	_SndScoresLoaded
 	xdef	_MusicMasterVolume
 	xdef	_MusicFilterOn
 	xdef	_MusicInitialTempo
-	xdef	_DAT_74804
-	xdef	_DAT_74806
-	xdef	_DAT_74808
-	xdef	_DAT_7480a
-	xdef	_DAT_7480e
-	xdef	_DAT_7480f
-	xdef	_DAT_74810
-	xdef	_DAT_74811
-	xdef	_DAT_74812
-	xdef	_DAT_74814
-	xdef	_DAT_74816
-	xdef	_DAT_7482a
-	xdef	_DAT_74840
-	xdef	_DAT_74856
-	xdef	_DAT_7486e
-	xdef	_DAT_74872
-	xdef	_DAT_74876
-	xdef	_DAT_7487a
-	xdef	_DAT_7487e
-	xdef	_DAT_74882
-	xdef	_DAT_74886
-	xdef	_DAT_7488a
-	xref	_FUN_5d2a8
+	xdef	_SndTempo
+	xdef	_SndTempoRampStart
+	xdef	_SndTempoRampDelta
+	xdef	_SndRepeatCounts
+	xdef	_SndRepeatDepth
+	xdef	_SndVoicesInUse
+	xdef	_SndLastVoice
+	xdef	_SndFlags
+	xdef	_SndSavedFilter
+	xdef	_SndCommand
+	xdef	_SndCommandArg
+	xdef	_SndVblankInterrupt
+	xdef	_SndTickInterrupt
+	xdef	_SndCommandInterrupt
+	xdef	_SndMemBlock
+	xdef	_SndOpenRequest
+	xdef	_SndStopRequest
+	xdef	_SndPerVolRequest
+	xdef	_SndReplyPort
+	xdef	_SndReplyPort2
+	xdef	_SndAudioDevice
+	xdef	_SndInstrumentSamples
+	xref	_SndVblankServer
 	xref	_SndTickServer
 	xref	_SndCommandServer
 
 	section	__MERGED,data
 _DAT_747f4:
 	dc.b	$00,$00,$00,$00,$00,$00
-_DAT_747fa:
+_SndVblankRate:
 	dc.b	$00,$00
-_DAT_747fc:
+_SndScoresLoaded:
 	dc.b	$00,$00
 _MusicMasterVolume:
 	dc.b	$00,$00
@@ -49,60 +48,60 @@ _MusicFilterOn:
 	dc.b	$00,$00
 _MusicInitialTempo:
 	dc.b	$00,$00
-_DAT_74804:
+_SndTempo:
 	dc.b	$00,$00
-_DAT_74806:
+_SndTempoRampStart:
 	dc.b	$00,$00
-_DAT_74808:
+_SndTempoRampDelta:
 	dc.b	$00,$00
-_DAT_7480a:
+_SndRepeatCounts:
 	dc.b	$00,$00,$00,$00
-_DAT_7480e:
+_SndRepeatDepth:
 	dc.b	$00
-_DAT_7480f:
+_SndVoicesInUse:
 	dc.b	$00
-_DAT_74810:
+_SndLastVoice:
 	dc.b	$00
-_DAT_74811:
+_SndFlags:
 	dc.b	$00
-_DAT_74812:
+_SndSavedFilter:
 	dc.b	$00,$00
-_DAT_74814:
+_SndCommand:
 	dc.b	$00,$00
-_DAT_74816:
+_SndCommandArg:
 	dc.b	$00,$00,$00,$00
 _DAT_7481a:
 	dc.b	'MaxTrax_VBlank',0
 	dc.b	$00
-_DAT_7482a:
+_SndVblankInterrupt:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$05,$02
 	dc.l	_DAT_7481a
 	dc.b	$00,$00,$00,$00
-	dc.l	_FUN_5d2a8
-_DAT_74840:
+	dc.l	_SndVblankServer
+_SndTickInterrupt:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00
 	dc.l	_SndTickServer
-_DAT_74856:
+_SndCommandInterrupt:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$02,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00
 	dc.l	_SndCommandServer
 	dc.b	$00,$00
-_DAT_7486e:
+_SndMemBlock:
 	dc.b	$00,$00,$00,$00
-_DAT_74872:
+_SndOpenRequest:
 	dc.b	$00,$00,$00,$00
-_DAT_74876:
+_SndStopRequest:
 	dc.b	$00,$00,$00,$00
-_DAT_7487a:
+_SndPerVolRequest:
 	dc.b	$00,$00,$00,$00
-_DAT_7487e:
+_SndReplyPort:
 	dc.b	$00,$00,$00,$00
-_DAT_74882:
+_SndReplyPort2:
 	dc.b	$00,$00,$00,$00
-_DAT_74886:
+_SndAudioDevice:
 	dc.b	$00,$00,$00,$00
-_DAT_7488a:
+_SndInstrumentSamples:
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
 	dc.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
