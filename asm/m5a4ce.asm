@@ -5,31 +5,25 @@
 	include	"pod.i"
 
 	xdef	_GetA4
-	xdef	_FUN_5a4d6
-	xdef	_FUN_5a642
-	xdef	_FUN_5a7e4
-	xdef	_StrNCat
-	xdef	_FUN_5a80a
-	xref	_FUN_5a8d4
-	xref	_StrNCpy
+	xdef	_RuntimeMain
+	xdef	_StrArgSpace
+	xdef	_StrIconLibrary
+	xdef	_StrWindowToolType
+	xref	_ParseCommandLine
+	xref	_StrNCat
+	xref	_OpenToolWindow
 	xref	_ALV_70198
-	xref	_ALV_70be8
-	xref	_ALV_70bee
 	xref	_ALV_70bf4
-	xref	_DAT_73fae
-	xref	_DAT_73fb0
+	xref	_UfbCount
 	xref	_DOSBase
 	xref	_StartupStackPtr
 	xref	_SysBase
-	xref	_DAT_77f98
+	xref	_UfbTable
 	xref	_DAT_77f9c
 	xref	_DAT_77fa0
 	xref	_WBenchMsg
 	xref	_StartupArgv
 	xref	_StartupArgc
-	xref	_DAT_77fac
-	xref	_CmdLineBuffer
-	xref	_DAT_77fb2
 	xref	_LinkerDB
 
 	section	text,code
@@ -44,15 +38,15 @@ _GetA4:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5a4d6   [$5a4d6]
+; _RuntimeMain   [$5a4d6]
 ; called from: _CStartup
 ; stack parameters: 4(sp) word (unused), 6(sp) word (unused), 8(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_5a4d6:
+_RuntimeMain:
 	movem.l	a2-a3/a6,-(sp)
 	movea.l	20(sp),a3
 	move.l	#$10000,d1
-	move.w	_DAT_73fae(a4),d0
+	move.w	_UfbCount(a4),d0
 	move.l	d1,-(sp)
 	ext.l	d0
 	move.l	d0,d1
@@ -62,7 +56,7 @@ _FUN_5a4d6:
 	move.l	(sp)+,d1
 	movea.l	_SysBase(a4),a6
 	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	move.l	d0,_DAT_77f98(a4)
+	move.l	d0,_UfbTable(a4)
 	bne.w	_LAB_5a51c
 	move.l	d7,-(sp)
 	move.l	#$10000,d7
@@ -72,11 +66,11 @@ _FUN_5a4d6:
 	movea.l	_StartupStackPtr(a4),sp
 	rts
 _LAB_5a51c:
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	clr.w	4(a0)
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	move.w	#1,16(a0)
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	move.w	#1,10(a0)
 	movea.l	_StartupStackPtr(a4),a0
 	move.l	_StartupStackPtr(a4),d0
@@ -94,12 +88,12 @@ _LAB_5a51c:
 	move.l	a3,-(sp)
 	move.l	20(sp),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_5a642(pc)
+	jsr	_ParseCommandLine
 	move.w	#1,_DAT_77fa0(a4)
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	addq.l	#4,a0
 	bset	#7,(a0)
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	adda.l	#$a,a0
 	bset	#7,(a0)
 	lea	12(sp),sp
@@ -122,29 +116,29 @@ _LAB_5a596:
 	jsr	-126(a6)                           ; dos.library CurrentDir(lock:D1)
 	move.l	_WBenchMsg(a4),-(sp)
 	move.l	a2,-(sp)
-	jsr	_FUN_5a80a(pc)
+	jsr	_OpenToolWindow
 	addq.w	#8,sp
 _LAB_5a5da:
 	move.l	_WBenchMsg(a4),_StartupArgv(a4)
 _LAB_5a5e0:
 	movea.l	_DOSBase(a4),a6
 	jsr	-54(a6)                            ; dos.library Input()
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	move.l	d0,(a0)
 	movea.l	_DOSBase(a4),a6
 	jsr	-60(a6)                            ; dos.library Output()
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	move.l	d0,6(a0)
 	tst.l	164(a2)
 	beq.w	_LAB_5a624
 	move.l	d2,-(sp)
 	move.l	#$3ed,d2
-	lea	_LAB_5a640(pc),a0
+	lea	_StrConsoleStar(pc),a0
 	move.l	a0,d1
 	movea.l	_DOSBase(a4),a6
 	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
 	move.l	(sp)+,d2
-	movea.l	_DAT_77f98(a4),a0
+	movea.l	_UfbTable(a4),a0
 	move.l	d0,12(a0)
 _LAB_5a624:
 	move.l	_StartupArgv(a4),-(sp)
@@ -156,282 +150,25 @@ _LAB_5a624:
 	addq.w	#2,sp
 	movem.l	(sp)+,a2-a3/a6
 	rts
-_LAB_5a640:
+_StrConsoleStar:
 	dc.b	$2a,$00
 
-;----------------------------------------------------------------------
-; _FUN_5a642   [$5a642]
-; called from: _FUN_5a4d6
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5a642:
-	movem.l	d2-d5/a2-a3/a6,-(sp)
-	move.l	32(sp),d4
-	move.l	36(sp),d5
-	movea.l	40(sp),a3
-	movea.l	d4,a0
-	tst.l	172(a0)
-	beq.w	_LAB_5a670
-	movea.l	d4,a0
-	move.l	172(a0),d0
-	asl.l	#2,d0
-	move.l	d0,d3
-	movea.l	d3,a0
-	move.l	16(a0),d0
-	asl.l	#2,d0
-	movea.l	d0,a2
-	bra.w	_LAB_5a674
-_LAB_5a670:
-	movea.l	_DAT_73fb0(a4),a2
-_LAB_5a674:
-	move.b	(a2),d0
-	ext.w	d0
-	ext.l	d0
-	add.l	d5,d0
-	addq.l	#2,d0
-	move.w	d0,_DAT_77fac(a4)
-	moveq	#0,d1
-	movea.w	_DAT_77fac(a4),a0
-	move.l	a0,d0
-	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	move.l	d0,_CmdLineBuffer(a4)
-	bne.w	_LAB_5a69e
-_LAB_5a698:
-	movem.l	(sp)+,d2-d5/a2-a3/a6
-	rts
-_LAB_5a69e:
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,d2
-	movea.w	d2,a0
-	move.l	a0,-(sp)
-	lea	1(a2),a0
-	move.l	a0,-(sp)
-	move.l	_CmdLineBuffer(a4),-(sp)
-	jsr	_StrNCpy
-	pea	_FUN_5a7e4(pc)
-	movea.w	d2,a0
-	adda.l	_CmdLineBuffer(a4),a0
-	move.l	a0,-(sp)
-	jsr	_ALV_70be8(a4)                     ; far call -> _strcpy
-	move.l	d5,-(sp)
-	move.l	a3,-(sp)
-	move.l	_CmdLineBuffer(a4),-(sp)
-	jsr	_StrNCat(pc)
-	movea.l	_CmdLineBuffer(a4),a0
-	clr.b	0(a0,d2.w)
-	move.w	#1,_StartupArgc(a4)
-	movea.w	d2,a0
-	movea.l	a0,a2
-	adda.l	_CmdLineBuffer(a4),a2
-	addq.l	#1,a2
-	movea.l	a2,a3
-	lea	32(sp),sp
-_LAB_5a6f0:
-	move.b	(a2),d0
-	ext.w	d0
-	move.w	d0,d2
-	cmpi.w	#$20,d0
-	beq.w	_LAB_5a714
-	cmpi.w	#9,d2
-	beq.w	_LAB_5a714
-	cmpi.w	#$c,d2
-	beq.w	_LAB_5a714
-	cmpi.w	#$d,d2
-	beq.w	_LAB_5a714
-	cmpi.w	#$a,d2
-	bne.w	_LAB_5a718
-_LAB_5a714:
-	addq.l	#1,a2
-	bra.w	_LAB_5a6f0
-_LAB_5a718:
-	cmpi.b	#$20,(a2)
-	blt.w	_LAB_5a784
-	cmpi.b	#$22,(a2)
-	bne.w	_LAB_5a74a
-	addq.l	#1,a2
-_LAB_5a726:
-	move.b	(a2)+,d0
-	ext.w	d0
-	move.w	d0,d2
-	beq.w	_LAB_5a748
-	move.b	d2,(a3)+
-	cmpi.w	#$22,d2
-	bne.w	_LAB_5a746
-	cmpi.b	#$22,(a2)
-	bne.w	_LAB_5a740
-	addq.l	#1,a2
-	bra.w	_LAB_5a746
-_LAB_5a740:
-	clr.b	-1(a3)
-	bra.w	_LAB_5a748
-_LAB_5a746:
-	bra.w	_LAB_5a726
-_LAB_5a748:
-	bra.w	_LAB_5a776
-_LAB_5a74a:
-	move.b	(a2)+,d0
-	ext.w	d0
-	move.w	d0,d2
-	beq.w	_LAB_5a774
-	cmpi.w	#$20,d2
-	beq.w	_LAB_5a774
-	cmpi.w	#9,d2
-	beq.w	_LAB_5a774
-	cmpi.w	#$c,d2
-	beq.w	_LAB_5a774
-	cmpi.w	#$d,d2
-	beq.w	_LAB_5a774
-	cmpi.w	#$a,d2
-	beq.w	_LAB_5a774
-	move.b	d2,(a3)+
-	bra.w	_LAB_5a74a
-_LAB_5a774:
-	clr.b	(a3)+
-_LAB_5a776:
-	tst.w	d2
-	bne.w	_LAB_5a77c
-	subq.l	#1,a2
-_LAB_5a77c:
-	addq.w	#1,_StartupArgc(a4)
-	bra.w	_LAB_5a6f0
-_LAB_5a784:
-	clr.b	(a3)
-	moveq	#0,d1
-	move.w	_StartupArgc(a4),d0
-	addq.w	#1,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	_SysBase(a4),a6
-	jsr	-198(a6)                           ; exec.library AllocMem(byteSize:D0, requirements:D1)
-	move.l	d0,_StartupArgv(a4)
-	bne.w	_LAB_5a7a8
-	clr.w	_StartupArgc(a4)
-	bra.w	_LAB_5a698
-_LAB_5a7a8:
-	moveq	#0,d2
-	movea.l	_CmdLineBuffer(a4),a2
-	bra.w	_LAB_5a7cc
-_LAB_5a7b0:
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	_StartupArgv(a4),a0
-	move.l	a2,0(a0,d0.l)
-	move.l	a2,-(sp)
-	jsr	_ALV_70bee(a4)                     ; far call -> _strlen
-	adda.l	d0,a2
-	addq.l	#1,a2
-	addq.w	#4,sp
-	addq.w	#1,d2
-_LAB_5a7cc:
-	cmp.w	_StartupArgc(a4),d2
-	blt.w	_LAB_5a7b0
-	move.w	d2,d0
-	ext.l	d0
-	asl.l	#2,d0
-	movea.l	_StartupArgv(a4),a0
-	clr.l	0(a0,d0.l)
-	bra.w	_LAB_5a698
+; _ParseCommandLine [$5a642-$5a7e4] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5a7e4   [$5a7e4]
-; called from: _FUN_5a642
+; _StrArgSpace   [$5a7e4]
+; called from: _ParseCommandLine
 ; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
 ;----------------------------------------------------------------------
-_FUN_5a7e4:
+_StrArgSpace:
 	move.l	d0,d0
 
-;----------------------------------------------------------------------
-; _StrNCat   [$5a7e6]
-; called from: _FUN_5a642
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_StrNCat:
-	movem.l	4(sp),a0-a1
-	move.l	a0,d0
-	move.l	12(sp),d1
-_LAB_5a7f2:
-	tst.b	(a0)+
-	bne.w	_LAB_5a7f2
-	subq.l	#1,a0
-_LAB_5a7f8:
-	move.b	(a1)+,(a0)+
-	dbeq	d1,_LAB_5a7f8
-	subi.l	#$10000,d1
-	bpl.w	_LAB_5a7f8
-	clr.b	-(a0)
-	rts
+; _StrNCat [$5a7e6-$5a80a] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5a80a   [$5a80a]
-; called from: _FUN_5a4d6
-; stack parameters: 4(sp) ptr, 8(sp) long
-;----------------------------------------------------------------------
-_FUN_5a80a:
-	movem.l	d2-d5/a2-a3/a6,-(sp)
-	movea.l	32(sp),a3
-	move.l	36(sp),d5
-	moveq	#0,d0
-	lea	_LAB_5a8c0(pc),a1
-	movea.l	_SysBase(a4),a6
-	jsr	-552(a6)                           ; exec.library OpenLibrary(libName:A1, version:D0)
-	move.l	d0,_DAT_77fb2(a4)
-	bne.w	_LAB_5a830
-_LAB_5a82a:
-	movem.l	(sp)+,d2-d5/a2-a3/a6
-	rts
-_LAB_5a830:
-	movea.l	d5,a0
-	movea.l	36(a0),a0
-	movea.l	4(a0),a0
-	movea.l	_DAT_77fb2(a4),a6
-	jsr	-78(a6)                            ; dos.library Rename(oldName:D1, newName:D2)
-	movea.l	d0,a2
-	tst.l	d0
-	beq.w	_LAB_5a8ac
-	lea	_LAB_5a8cd(pc),a1
-	movea.l	54(a2),a0
-	movea.l	_DAT_77fb2(a4),a6
-	jsr	-96(a6)                            ; dos.library DupLock(lock:D1)
-	move.l	d0,d2
-	beq.w	_LAB_5a8a2
-	move.l	d2,-(sp)
-	move.l	#$3ed,d2
-	move.l	(sp),d1
-	movea.l	_DOSBase(a4),a6
-	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
-	move.l	(sp)+,d2
-	move.l	d0,d4
-	beq.w	_LAB_5a8a2
-	move.l	d4,d0
-	asl.l	#2,d0
-	move.l	d0,d3
-	movea.l	d3,a0
-	move.l	8(a0),164(a3)
-	move.l	d4,156(a3)
-	move.l	d2,-(sp)
-	move.l	#$3ed,d2
-	lea	_FUN_5a8d4,a0
-	move.l	a0,d1
-	movea.l	_DOSBase(a4),a6
-	jsr	-30(a6)                            ; dos.library Open(name:D1, accessMode:D2)
-	move.l	(sp)+,d2
-	move.l	d0,160(a3)
-_LAB_5a8a2:
-	movea.l	a2,a0
-	movea.l	_DAT_77fb2(a4),a6
-	jsr	-90(a6)                            ; dos.library UnLock(lock:D1)
-_LAB_5a8ac:
-	movea.l	_DAT_77fb2(a4),a1
-	movea.l	_SysBase(a4),a6
-	jsr	-414(a6)                           ; exec.library CloseLibrary(library:A1)
-	clr.l	_DAT_77fb2(a4)
-	bra.w	_LAB_5a82a
-_LAB_5a8c0:
+; _OpenToolWindow [$5a80a-$5a8c0] is implemented in C (src/)
+_StrIconLibrary:
 	dc.b	'icon.library',0
-_LAB_5a8cd:
+_StrWindowToolType:
 	dc.b	'WINDOW',0
 
 	end

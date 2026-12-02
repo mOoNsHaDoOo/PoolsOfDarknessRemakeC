@@ -67,17 +67,17 @@
 	xdef	_PointerShowCount
 	xdef	_StartupStackPtr
 	xdef	_SysBase
-	xdef	_DAT_77f98
+	xdef	_UfbTable
 	xdef	_DAT_77f9c
 	xdef	_DAT_77fa0
 	xdef	_WBenchMsg
 	xdef	_StartupArgv
 	xdef	_StartupArgc
-	xdef	_DAT_77fac
+	xdef	_CmdLineSize
 	xdef	_CmdLineBuffer
-	xdef	_DAT_77fb2
+	xdef	_IconBase
 	xdef	_ExitHandlerList
-	xdef	_DAT_77fba
+	xdef	_ExitCleanupHook
 	xdef	_DAT_77fbe
 	xdef	_DAT_77fc2
 	xdef	_DAT_77fc6
@@ -85,7 +85,7 @@
 	xdef	_DAT_77fce
 	xdef	_DAT_77fd2
 	xdef	_DAT_77fd6
-	xdef	_DAT_77fda
+	xdef	_RuntimeErrno
 
 	section	__MERGED,bss
 _SheetPlayer:
@@ -262,7 +262,7 @@ _StartupStackPtr:
 	ds.b	4
 _SysBase:
 	ds.b	4
-_DAT_77f98:
+_UfbTable:
 	ds.b	4
 _DAT_77f9c:
 	ds.b	4
@@ -274,15 +274,15 @@ _StartupArgv:
 	ds.b	4
 _StartupArgc:
 	ds.b	2
-_DAT_77fac:
+_CmdLineSize:
 	ds.b	2
 _CmdLineBuffer:
 	ds.b	4
-_DAT_77fb2:
+_IconBase:
 	ds.b	4
 _ExitHandlerList:
 	ds.b	4
-_DAT_77fba:
+_ExitCleanupHook:
 	ds.b	4
 _DAT_77fbe:
 	ds.b	4
@@ -298,7 +298,7 @@ _DAT_77fd2:
 	ds.b	4
 _DAT_77fd6:
 	ds.b	4
-_DAT_77fda:
+_RuntimeErrno:
 	ds.b	2
 
 	end

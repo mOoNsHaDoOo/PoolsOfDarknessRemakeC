@@ -361,3 +361,19 @@ Regole aggiunte con `src/sound_driver.c` (modulo m5bcb0), simmetriche:
   frame di Lattice e SAS/C sono diversi, quindi nel confronto della memoria
   due longword che in A e in B sono entrambe indirizzi dello stack valgono
   uguali (come `STK` negli argomenti), anche a un indirizzo dispari.
+
+## Giro della runtime Lattice
+
+* **Funzioni di supporto di exec prese da `amiga.lib`.** `CreatePort`,
+  `DeletePort`, `CreateStdIO`, `DeleteStdIO`, `CreateExtIO`, `DeleteExtIO`
+  e `NewList` della runtime originale (`EXEC_SUPPORT`) sono intercettate
+  come le funzioni del gioco, nei due lati: la build le prende da
+  `amiga.lib`, che le implementa diversamente (segna porte e richieste
+  prima di liberarle; con puntatori casuali che si sovrappongono le
+  differenze si vedono negli argomenti di `FreeMem`). Così si confronta la
+  funzione provata e non le due librerie (`CloseConsole`).
+* **`jsr d16(a6)` fuori dalle librerie emulate.** Una chiamata di libreria
+  attraverso una base che non è una delle librerie finte (`DoBeginIO`
+  chiama `BeginIO` attraverso l'`io_Device` di una richiesta casuale)
+  finisce la parte confrontabile come un accesso fuori RAM: il codice che
+  si troverebbe lì dipende dalla disposizione della memoria.

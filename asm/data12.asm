@@ -52,8 +52,8 @@
 	xdef	_InputOpen
 	xdef	_DefaultPointer
 	xdef	_KeypadRawKeys
-	xdef	_DAT_73fae
-	xdef	_DAT_73fb0
+	xdef	_UfbCount
+	xdef	_DefaultProgramName
 	xdef	_DAT_73fb4
 	xdef	_SndInstruments
 	xdef	_SndVoices
@@ -395,9 +395,9 @@ _DefaultPointer:
 _KeypadRawKeys:
 	dc.b	$0f,$1d,$1e,$1f
 	dc.b	'-./=>?'
-_DAT_73fae:
+_UfbCount:
 	dc.b	$00,$14
-_DAT_73fb0:
+_DefaultProgramName:
 	dc.b	$00,$00,$00,$00
 _DAT_73fb4:
 	dc.b	$00,$00,$00,$00

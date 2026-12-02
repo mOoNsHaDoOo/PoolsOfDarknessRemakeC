@@ -6,8 +6,6 @@
 
 	xdef	_ALV_70b7c
 	xdef	_ALV_70bb2
-	xdef	_ALV_70be8
-	xdef	_ALV_70bee
 	xdef	_ALV_70bf4
 	xdef	_RaceMaxAge
 	xdef	_TerrainThinningFlags
@@ -38,7 +36,7 @@
 	xref	_KeyPressed
 	xref	_GetKey
 	xref	_OpenConsole
-	xref	_FUN_5a2de
+	xref	_CloseConsole
 	xref	_VirtualToPixel
 	xref	_FUN_5a3a4
 	xref	_FUN_5a3dc
@@ -119,7 +117,7 @@ _ALV_70ba6:
 _ALV_70bac:
 	jmp	_OpenConsole
 _ALV_70bb2:
-	jmp	_FUN_5a2de
+	jmp	_CloseConsole
 _ALV_70bb8:
 	jmp	_VirtualToPixel
 _ALV_70bbe:
