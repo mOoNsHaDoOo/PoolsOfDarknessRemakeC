@@ -26,8 +26,8 @@ convertiti), leggibile e commentato.
 * **1464 scritte a mano in C leggibile** in 333 file `src/<nome>.c`, con
   l'interfaccia in `include/<nome>.h`; il C generato da Ghidra non c'è più
 * il test differenziale (`tools/difftest.py`, 48 casi per funzione) trova
-  **1442 funzioni equivalenti** all'originale; le 10 rimanenti sono elencate
-  sotto
+  **1456 delle 1462 funzioni del gioco equivalenti** all'originale; le 6
+  rimanenti sono elencate sotto
 * 156 ancora in assembler: 147 sono la runtime Lattice e il driver audio
   (da `$5A000`); delle altre 9 solo `StartupCode` (`$10000`, il punto
   d'ingresso: primo byte dell'hunk di codice, salta all'avvio con i
@@ -39,8 +39,7 @@ convertiti), leggibile e commentato.
 * la build ibrida arriva all'intro e al titolo in FS-UAE; `make verify`
   rigenera ancora l'eseguibile identico dall'assembler
 
-Funzioni con differenze nel test differenziale (sui dati casuali del test;
-il motivo, dove trovato):
+Funzioni con differenze nel test differenziale (sui dati casuali del test):
 
 * `GlibInsertItem`, `GlibDeleteItem`, `GlibResizeItem`: con un indice fuori
   dai limiti anche l'originale usa una variabile locale non inizializzata;
@@ -49,9 +48,13 @@ il motivo, dove trovato):
 * `FindInArea`: legge, come l'originale ("sic"), gli array locali con un
   indice preso dai registri del chiamante;
 * `QuitGame`: la runtime chiama i gestori d'uscita presi dalla memoria
-  casuale;
-* `MoveMemLong`: lunghezze casuali copiate sopra lo stack;
-* `CheckOldAge`, `FullyRestoreParty`, `ScrollPlanes`: da analizzare.
+  casuale.
+
+`CheckOldAge`, `FullyRestoreParty`, `ScrollPlanes` e `MoveMemLong` sono
+passate con tre regole del test (limite di cicli, ritorno sbagliato,
+salti a 24 bit: `docs/DIFFTEST.md`). Fuori dal gioco differiscono ancora
+`DeleteStdIO`/`DeleteExtIO` della runtime, sostituite da quelle di
+amiga.lib, che segnano diversamente la richiesta liberata.
 
 ### Riscrittura a mano
 
