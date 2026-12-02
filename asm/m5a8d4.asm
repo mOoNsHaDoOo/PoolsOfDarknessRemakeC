@@ -4,20 +4,15 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_5a8d4
-	xdef	_StrCat
-	xdef	_StrNCpy
+	xdef	_StrConsoleStar2
 	xdef	_LongMul
-	xdef	_DoBeginIO
 	xdef	_LongDivS
 	xdef	_LongModS
 	xdef	_LongModU
 	xdef	_LongDivU
 	xdef	_LongDivModU
-	xdef	_RunExitHandlers
-	xdef	_FUN_5abba
-	xdef	_FUN_5acec
-	xdef	_FUN_5acf2
+	xdef	_RuntimeExit
+	xdef	_RuntimeExitTail
 	xdef	_FUN_5b12a
 	xdef	_FUN_5b170
 	xdef	_FUN_5b258
@@ -36,6 +31,9 @@
 	xdef	_SndLongDivModU
 	xdef	_SndLongMul
 	xdef	_FUN_5b8ea
+	xref	_StrCat
+	xref	_StrNCpy
+	xref	_DoBeginIO
 	xref	_CreatePort
 	xref	_DeletePort
 	xref	_CreateStdIO
@@ -44,6 +42,8 @@
 	xref	_DeleteExtIO
 	xref	_strcpy
 	xref	_strlen
+	xref	_RunExitHandlers
+	xref	_CloseFileDesc
 	xref	_NewList
 	xref	_Close
 	xref	_CreateDir
@@ -96,7 +96,7 @@
 	xref	_LAB_5b930
 	xref	_FUN_5c1d6
 	xref	_SetAudioFilter
-	xref	_DAT_73fae
+	xref	_UfbCount
 	xref	_DAT_73fb4
 	xref	_DAT_74538
 	xref	_DAT_74608
@@ -110,14 +110,12 @@
 	xref	_DOSBase
 	xref	_StartupStackPtr
 	xref	_SysBase
-	xref	_DAT_77f98
+	xref	_UfbTable
 	xref	_WBenchMsg
 	xref	_StartupArgv
 	xref	_StartupArgc
-	xref	_DAT_77fac
+	xref	_CmdLineSize
 	xref	_CmdLineBuffer
-	xref	_ExitHandlerList
-	xref	_DAT_77fba
 	xref	_DAT_77fbe
 	xref	_DAT_77fc2
 	xref	_DAT_77fc6
@@ -125,60 +123,20 @@
 	xref	_DAT_77fce
 	xref	_DAT_77fd2
 	xref	_DAT_77fd6
-	xref	_DAT_77fda
 
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_5a8d4   [$5a8d4]
-; called from: _FUN_5a80a
+; _StrConsoleStar2   [$5a8d4]
+; called from: _OpenToolWindow
 ; stack parameters: 4(sp) long, 8(sp) long
 ;----------------------------------------------------------------------
-_FUN_5a8d4:
+_StrConsoleStar2:
 	move.l	d0,d5
 
-;----------------------------------------------------------------------
-; _StrCat   [$5a8d6]
-; called from: $70bd2, _AddMenuBarGadgets, _AppendPathPart, _BuildDiskPath, _CanUseMagicHere, _EclReadStringOperand, _LoadCombatSprites, _PrintArmorClass ...
-; stack parameters: 4(sp) long, 8(sp) long
-;----------------------------------------------------------------------
-_StrCat:
-	movem.l	4(sp),a0-a1
-	move.l	a0,d0
-_LAB_5a8de:
-	tst.b	(a0)+
-	bne.w	_LAB_5a8de
-	subq.w	#1,a0
-_LAB_5a8e4:
-	move.b	(a1)+,(a0)+
-	bne.w	_LAB_5a8e4
-	rts
+; _StrCat [$5a8d6-$5a8ea] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _StrNCpy   [$5a8ea]
-; called from: _FUN_5a642
-; stack parameters: 4(sp) long, 8(sp) long, 12(sp) long
-;----------------------------------------------------------------------
-_StrNCpy:
-	movem.l	4(sp),a0-a1
-	move.l	a0,d0
-	move.l	12(sp),d1
-	bra.w	_LAB_5a8fa
-_LAB_5a8f8:
-	move.b	(a1)+,(a0)+
-_LAB_5a8fa:
-	dbeq	d1,_LAB_5a8f8
-	beq.w	_LAB_5a90c
-	subi.l	#$10000,d1
-	bpl.w	_LAB_5a8f8
-	rts
-_LAB_5a90a:
-	clr.b	(a0)+
-_LAB_5a90c:
-	dbra	d1,_LAB_5a90a
-	subi.l	#$10000,d1
-	bpl.w	_LAB_5a90a
-	rts
+; _StrNCpy [$5a8ea-$5a91a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _LongMul   [$5a91a]
@@ -203,18 +161,7 @@ _LongMul:
 	movem.l	(sp)+,d2-d3
 	rts
 
-;----------------------------------------------------------------------
-; _DoBeginIO   [$5a93e]
-; called from: _StartAudioIO
-; stack parameters: 4(sp) ptr
-;----------------------------------------------------------------------
-_DoBeginIO:
-	move.l	a6,-(sp)
-	movea.l	8(sp),a1
-	movea.l	20(a1),a6
-	jsr	-30(a6)
-	movea.l	(sp)+,a6
-	rts
+; _DoBeginIO [$5a93e-$5a950] is implemented in C (src/)
 
 ; _CreatePort [$5a950-$5a9e2] is implemented in C (src/)
 
@@ -355,59 +302,36 @@ _LAB_5ab5e:
 
 ; _strlen [$5ab76-$5ab88] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _RunExitHandlers   [$5ab88]
-; called from: $70bf6, _AllocMusicBuffer, _FUN_5a4d6, _GameMain, _InitGadgets, _LoadFromDisk, _QuitGame, _RunExitHandlers ...
-; stack parameters: 4(sp) word
-;----------------------------------------------------------------------
-_RunExitHandlers:
-	tst.l	_ExitHandlerList(a4)
-	beq.w	_LAB_5aba2
-	movea.l	_ExitHandlerList(a4),a0
-	movea.l	4(a0),a0
-	jsr	(a0)
-	movea.l	_ExitHandlerList(a4),a0
-	move.l	(a0),_ExitHandlerList(a4)
-	bra.w	_RunExitHandlers
-_LAB_5aba2:
-	tst.l	_DAT_77fba(a4)
-	beq.w	_LAB_5abae
-	movea.l	_DAT_77fba(a4),a0
-	jsr	(a0)
-_LAB_5abae:
-	move.w	4(sp),-(sp)
-	jsr	_FUN_5abba(pc)
-	addq.w	#2,sp
-	rts
+; _RunExitHandlers [$5ab88-$5abba] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_5abba   [$5abba]
+; _RuntimeExit   [$5abba]
 ; called from: _RunExitHandlers
 ; stack parameters: 4(sp) word
 ;----------------------------------------------------------------------
-_FUN_5abba:
+_RuntimeExit:
 	movem.l	d2-d3/a6,-(sp)
 	movea.w	16(sp),a0
 	move.l	a0,d3
-	tst.l	_DAT_77f98(a4)
+	tst.l	_UfbTable(a4)
 	beq.w	_LAB_5abf8
 	moveq	#0,d2
 	bra.w	_LAB_5abd8
 _LAB_5abce:
 	move.w	d2,-(sp)
-	jsr	_FUN_5acf2(pc)
+	jsr	_CloseFileDesc
 	addq.w	#2,sp
 	addq.w	#1,d2
 _LAB_5abd8:
-	cmp.w	_DAT_73fae(a4),d2
+	cmp.w	_UfbCount(a4),d2
 	blt.w	_LAB_5abce
-	move.w	_DAT_73fae(a4),d0
+	move.w	_UfbCount(a4),d0
 	ext.l	d0
 	move.l	d0,d1
 	lsl.l	#1,d0
 	add.l	d1,d0
 	lsl.l	#1,d0
-	movea.l	_DAT_77f98(a4),a1
+	movea.l	_UfbTable(a4),a1
 	movea.l	_SysBase(a4),a6
 	jsr	-210(a6)                           ; exec.library FreeMem(memoryBlock:A1, byteSize:D0)
 _LAB_5abf8:
@@ -466,7 +390,7 @@ _LAB_5ac8c:
 	bne.w	_LAB_5acc4
 	tst.l	_CmdLineBuffer(a4)
 	beq.w	_LAB_5acc2
-	movea.w	_DAT_77fac(a4),a0
+	movea.w	_CmdLineSize(a4),a0
 	move.l	a0,d0
 	movea.l	_CmdLineBuffer(a4),a1
 	movea.l	_SysBase(a4),a6
@@ -495,53 +419,14 @@ _LAB_5acd8:
 	rts
 
 ;----------------------------------------------------------------------
-; _FUN_5acec (unreferenced)   [$5acec]
+; _RuntimeExitTail (unreferenced)   [$5acec]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_5acec:
+_RuntimeExitTail:
 	movem.l	(sp)+,d2-d3/a6
 	rts
 
-;----------------------------------------------------------------------
-; _FUN_5acf2   [$5acf2]
-; called from: _FUN_5abba
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5acf2:
-	jmp	_LAB_5acf6(pc)
-_LAB_5acf6:
-	movem.l	d2/a2/a6,-(sp)
-	move.w	16(sp),d2
-	move.w	d2,d0
-	ext.l	d0
-	move.l	d0,d1
-	lsl.l	#1,d0
-	add.l	d1,d0
-	lsl.l	#1,d0
-	movea.l	d0,a2
-	adda.l	_DAT_77f98(a4),a2
-	tst.w	d2
-	blt.w	_LAB_5ad1e
-	cmp.w	_DAT_73fae(a4),d2
-	bge.w	_LAB_5ad1e
-	tst.l	(a2)
-	bne.w	_LAB_5ad2c
-_LAB_5ad1e:
-	move.w	#3,_DAT_77fda(a4)
-	moveq	#-1,d0
-_LAB_5ad26:
-	movem.l	(sp)+,d2/a2/a6
-	rts
-_LAB_5ad2c:
-	btst	#7,4(a2)
-	bne.w	_LAB_5ad3e
-	move.l	(a2),d1
-	movea.l	_DOSBase(a4),a6
-	jsr	-36(a6)                            ; dos.library Close(file:D1)
-_LAB_5ad3e:
-	clr.l	(a2)
-	moveq	#0,d0
-	bra.w	_LAB_5ad26
+; _CloseFileDesc [$5acf2-$5ad44] is implemented in C (src/)
 
 ; _NewList [$5ad44-$5ad56] is implemented in C (src/)
 

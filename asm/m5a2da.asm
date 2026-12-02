@@ -4,26 +4,18 @@
 
 	include	"pod.i"
 
-	xdef	_CloseConsole
-	xdef	_FUN_5a2de
-	xdef	_ConsoleWrite
-	xdef	_VirtualToPixel
-	xdef	_FUN_5a3a4
-	xdef	_FUN_5a3dc
+	xdef	_CursorOff2Tail
 	xdef	_CallSavingA4
 	xdef	_ReturnRestoringA4
 	xdef	_CStartup
+	xref	_CloseConsole
+	xref	_ConsoleWrite
+	xref	_VirtualToPixel
+	xref	_FUN_5a3a4
+	xref	_FUN_5a3dc
 	xref	_GetA4
-	xref	_FUN_5a4d6
-	xref	_DeletePort
-	xref	_DeleteStdIO
-	xref	_CloseDevice
-	xref	_DoIO
-	xref	_FreeMem
+	xref	_RuntimeMain
 	xref	_PartyOrderMoving
-	xref	_KeypadKeyMap
-	xref	_ConsoleRequest2
-	xref	_ConsoleRequest1
 	xref	_DOSBase
 	xref	_StartupStackPtr
 	xref	_SysBase
@@ -31,160 +23,22 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _CloseConsole (unreferenced)   [$5a2da]
+; _CursorOff2Tail (unreferenced)   [$5a2da]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_CloseConsole:
+_CursorOff2Tail:
 	move.w	-(a0),d0
 	moveq	#0,d0
 
-;----------------------------------------------------------------------
-; _FUN_5a2de   [$5a2de]
-; called from: $70bb4, _ShutdownSystem
-; stack parameters: none
-;----------------------------------------------------------------------
-_FUN_5a2de:
-	move.l	_ConsoleRequest1(a4),-(sp)
-	jsr	_CloseDevice
-	movea.l	_ConsoleRequest1(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_DeletePort
-	move.l	_ConsoleRequest1(a4),-(sp)
-	jsr	_DeleteStdIO
-	move.l	_ConsoleRequest2(a4),-(sp)
-	jsr	_CloseDevice
-	movea.l	_ConsoleRequest2(a4),a0
-	move.l	14(a0),-(sp)
-	jsr	_DeletePort
-	move.l	_ConsoleRequest2(a4),-(sp)
-	jsr	_DeleteStdIO
-	pea	($100).w
-	move.l	_KeypadKeyMap(a4),-(sp)
-	jsr	_FreeMem
-	lea	32(sp),sp
-	rts
+; _CloseConsole [$5a2de-$5a336] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _ConsoleWrite   [$5a336]
-; called from: _OpenConsole
-; stack parameters: 4(sp) ptr, 8(sp) long, 12(sp) word
-;----------------------------------------------------------------------
-_ConsoleWrite:
-	movem.l	a2,-(sp)
-	movea.l	8(sp),a2
-	move.w	#3,28(a2)
-	move.l	12(sp),40(a2)
-	movea.w	16(sp),a0
-	move.l	a0,36(a2)
-	move.l	a2,-(sp)
-	jsr	_DoIO
-	addq.w	#4,sp
-	movem.l	(sp)+,a2
-	rts
+; _ConsoleWrite [$5a336-$5a362] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _VirtualToPixel   [$5a362]
-; called from: $5508c, $550a2, $55140, $55156, $70bba, _BlitScreenBox, _ButtonClassProc, _DrawPicture ...
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) ptr, 12(sp) ptr
-;----------------------------------------------------------------------
-_VirtualToPixel:
-	movem.l	d2-d3/a2-a3,-(sp)
-	move.w	20(sp),d2
-	move.w	22(sp),d3
-	movea.l	24(sp),a2
-	movea.l	28(sp),a3
-	cmpi.w	#$1770,d2
-	ble.w	_LAB_5a388
-	move.w	d2,d0
-	subi.w	#$1f40,d0
-	add.w	d0,d0
-	move.w	d0,(a2)
-	bra.w	_LAB_5a38a
-_LAB_5a388:
-	move.w	d2,(a2)
-_LAB_5a38a:
-	cmpi.w	#$1770,d3
-	ble.w	_LAB_5a39c
-	move.w	d3,d0
-	subi.w	#$1f40,d0
-	add.w	d0,d0
-	move.w	d0,(a3)
-	bra.w	_LAB_5a39e
-_LAB_5a39c:
-	move.w	d3,(a3)
-_LAB_5a39e:
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
+; _VirtualToPixel [$5a362-$5a3a4] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5a3a4   [$5a3a4]
-; called from: $70bc0, _BodyGridClick, _GadgetHandler1, _GadgetHandler5, _HeadGridClick, _ListBoxClick, _MessageAskYesNo, _PartyListClickChosen ...
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5a3a4:
-	pea	6(sp)
-	pea	8(sp)
-	move.w	14(sp),-(sp)
-	move.w	14(sp),-(sp)
-	bsr.w	_VirtualToPixel
-	move.w	20(sp),d0
-	sub.w	16(sp),d0
-	asr.w	#1,d0
-	movea.l	24(sp),a0
-	move.w	d0,(a0)
-	move.w	22(sp),d0
-	sub.w	18(sp),d0
-	asr.w	#1,d0
-	movea.l	28(sp),a0
-	move.w	d0,(a0)
-	lea	12(sp),sp
-	rts
+; _FUN_5a3a4 [$5a3a4-$5a3dc] is implemented in C (src/)
 
-;----------------------------------------------------------------------
-; _FUN_5a3dc   [$5a3dc]
-; called from: $70bc6, _DrawGadgetFrame, _GadgetHandler1, _GadgetHandler3, _InputString, _PrintMessageV, _ScrollArea, _SliderArrowRepeat ...
-; stack parameters: 4(sp) word, 6(sp) word, 8(sp) word, 10(sp) word, 12(sp) ptr, 16(sp) ptr
-;----------------------------------------------------------------------
-_FUN_5a3dc:
-	movem.l	d2-d3/a2-a3,-(sp)
-	move.w	24(sp),d2
-	move.w	26(sp),d3
-	movea.l	28(sp),a2
-	movea.l	32(sp),a3
-	pea	22(sp)
-	pea	24(sp)
-	move.w	30(sp),-(sp)
-	move.w	30(sp),-(sp)
-	jsr	_VirtualToPixel(pc)
-	cmpi.w	#$1770,d2
-	lea	12(sp),sp
-	ble.w	_LAB_5a41e
-	move.w	d2,d0
-	subi.w	#$1f40,d0
-	add.w	d0,d0
-	add.w	20(sp),d0
-	move.w	d0,(a2)
-	bra.w	_LAB_5a426
-_LAB_5a41e:
-	move.w	20(sp),d0
-	add.w	d2,d0
-	move.w	d0,(a2)
-_LAB_5a426:
-	cmpi.w	#$1770,d3
-	ble.w	_LAB_5a43c
-	move.w	d3,d0
-	subi.w	#$1f40,d0
-	add.w	d0,d0
-	add.w	22(sp),d0
-	move.w	d0,(a3)
-	bra.w	_LAB_5a444
-_LAB_5a43c:
-	move.w	22(sp),d0
-	add.w	d3,d0
-	move.w	d0,(a3)
-_LAB_5a444:
-	movem.l	(sp)+,d2-d3/a2-a3
-	rts
+; _FUN_5a3dc [$5a3dc-$5a44a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CallSavingA4   [$5a44a]
@@ -244,7 +98,7 @@ _LAB_5a4a0:
 	jsr	-108(a6)                           ; exec.library Alert(alertNum:D7, parameters:A5)
 	bra.w	_LAB_5a4be
 _LAB_5a4ba:
-	jsr	_FUN_5a4d6
+	jsr	_RuntimeMain
 _LAB_5a4be:
 	addq.w	#8,sp
 	rts

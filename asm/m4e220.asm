@@ -52,7 +52,7 @@ _ShutdownSystem:
 	jsr	_ShutdownHookNop2
 	jsr	_ShutdownHookNop3
 	jsr	_FreeBlockMemory
-	jsr	_ALV_70bb2(a4)                     ; far call -> _FUN_5a2de
+	jsr	_ALV_70bb2(a4)                     ; far call -> _CloseConsole
 	jsr	_ShutdownHookNop1
 	jsr	_CloseTimer
 	jsr	_ALV_70b7c(a4)                     ; far call -> _CloseInput

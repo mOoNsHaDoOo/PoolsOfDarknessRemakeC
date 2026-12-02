@@ -51,6 +51,12 @@ GADGET_MSG_ARGS = {0: 0, 1: 0, 2: 4, 3: 4, 4: 2, 5: 2, 6: 0, 7: 0,
 INPUT_ONLY = {'FUN_54008'}           # PutScreenBlock: the source block
 VARIADIC = set()                     # names of variadic callees                         # function name -> bytes of stack parameters
 RUNTIME = 0x5a000
+# exec support functions of the original runtime that the rebuild takes
+# from amiga.lib (CreatePort, DeletePort, CreateStdIO, DeleteStdIO,
+# CreateExtIO, DeleteExtIO, NewList): the two implementations differ (the
+# amiga.lib ones mark ports and requests before freeing them), so calls to
+# them are intercepted on both sides like calls to game functions
+EXEC_SUPPORT = {0x5a950, 0x5a9e2, 0x5aa28, 0x5aa38, 0x5aa44, 0x5aa88, 0x5ad44}
 ACODE, BCODE = 0x600000, 0x700000                    # original runtime library starts here: not intercepted
 MAXSTEPS = 200000
 # B step budget: 4 times A's; more for the original's hand-written block
@@ -158,6 +164,17 @@ class Runner:
             self.m.abort_execute()
             return
         cpu, mem = self.cpu, self.mem
+        prev = getattr(self, 'prev_pc', 0)
+        if not 0xA00000 <= pc < 0xA50000 and prev and self.mem.r16(prev) == 0x4eae \
+                and pc == (cpu.r_reg(MK.Register.A6) + self.mem.r16s(prev + 2)) & 0xffffffff:
+            # jsr d16(a6): a library call through a base that is not one of
+            # the emulated libraries (e.g. BeginIO through the io_Device of
+            # a random request): what runs there depends on the memory
+            # layout of the run; ends the comparable part like a fault
+            self.events.append(('fault', 'jump'))
+            self.stop = True
+            self.m.abort_execute()
+            return
         if 0xA00000 <= pc < 0xA50000:
             base = (pc + 0xffff) & ~0xffff
             off = base - pc
@@ -331,6 +348,7 @@ class Runner:
         cpu, mem = self.cpu, self.mem
         self.target = target
         self.events = []
+        self.prev_pc = 0
         self.steps = 0
         self.stop = False
         cpu.pulse_reset()
@@ -509,7 +527,7 @@ def setup():
     ea = {}
     for f in db['functions']:
         a = int(f, 16)
-        if a < RUNTIME:
+        if a < RUNTIME or a in EXEC_SUPPORT:
             ea[a - 0x10000 + ACODE] = 'FUN_%05x' % a
     names = {int(k, 16): v for k, v in json.load(open(os.path.join(ROOT, 'tools/names.json'))).items()}
     eb = {}

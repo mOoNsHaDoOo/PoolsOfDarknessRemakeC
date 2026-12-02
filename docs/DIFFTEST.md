@@ -302,3 +302,19 @@ Altre regole aggiunte nello stesso giro:
   dello stack, e non scrive per le funzioni che leggono soltanto
   (`INPUT_ONLY`: `PutScreenBlock`). I puntatori fino a 64 KB sopra la cima
   dello stack valgono come puntatori allo stack.
+
+## Giro della runtime Lattice
+
+* **Funzioni di supporto di exec prese da `amiga.lib`.** `CreatePort`,
+  `DeletePort`, `CreateStdIO`, `DeleteStdIO`, `CreateExtIO`, `DeleteExtIO`
+  e `NewList` della runtime originale (`EXEC_SUPPORT`) sono intercettate
+  come le funzioni del gioco, nei due lati: la build le prende da
+  `amiga.lib`, che le implementa diversamente (segna porte e richieste
+  prima di liberarle; con puntatori casuali che si sovrappongono le
+  differenze si vedono negli argomenti di `FreeMem`). Così si confronta la
+  funzione provata e non le due librerie (`CloseConsole`).
+* **`jsr d16(a6)` fuori dalle librerie emulate.** Una chiamata di libreria
+  attraverso una base che non è una delle librerie finte (`DoBeginIO`
+  chiama `BeginIO` attraverso l'`io_Device` di una richiesta casuale)
+  finisce la parte confrontabile come un accesso fuori RAM: il codice che
+  si troverebbe lì dipende dalla disposizione della memoria.

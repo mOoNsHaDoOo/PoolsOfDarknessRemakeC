@@ -73,12 +73,16 @@ avvio in FS-UAE, `make verify`).
 `strcpy` e `strlen` vengono da `scs.lib` (libreria C di SAS/C con int a 16 bit,
 come il gioco); `CreatePort`, `DeletePort`, `CreateExtIO`, `DeleteExtIO`,
 `CreateStdIO`, `DeleteStdIO`, `NewList` da `amiga.lib`; i 48 stub delle
-librerie OS sono chiamate dirette con le pragma dell'NDK 1.3. Restano in
-assembler lo startup/exit di Lattice (strutture dati proprie), gli helper
-aritmetici a registri (usati ancora dalle funzioni in assembler; nel C sono
-operatori), `strcat`/`strncat`/`strncpy` (lo startup usa dei loro
-ingressi alternativi che ricadono nel corpo della funzione) e il driver audio
-scritto a mano. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
+librerie OS sono chiamate dirette con le pragma dell'NDK 1.3. Il resto della
+runtime è scritto a mano (`src/sasc_startup.c`, `src/sasc_strings.c`,
+`src/runtime_lib.c`: `StrCat`, `StrNCat`, `StrNCpy`, la lettura della riga
+di comando, il `WINDOW` dell'icona, `exit`, `close`). Restano in assembler
+lo startup e la fine del programma (A4, stack pointer salvato e ripreso,
+codice in supervisore), gli helper aritmetici a registri (usati ancora
+dalle funzioni in assembler, che si aspettano registri e flag conservati;
+nel C sono operatori) e il driver audio scritto a mano. I "punti
+d'ingresso alternativi" di `strcat`/`strncat` erano in realtà le stringhe
+`"*"` e `" "` dello startup. Unica differenza nota: `DeleteExtIO`/`DeleteStdIO` di SAS/C
 scrivono -1 anche nel reply port prima di `FreeMem` (memoria subito liberata).
 
 ### Leggibilità del C generato
