@@ -4,13 +4,6 @@
 #ifndef POD_SHOP_MENU_H
 #define POD_SHOP_MENU_H
 
-/* the pooled money and the 8 bytes after it, cleared on entering a shop
- * (DATA $76C40) */
-struct ShopFunds {
-    int32_t pooled;               /* +$00: PooledMoney */
-    uint8_t unknown_04[8];        /* +$04: not identified */
-};
-
 /* the shop menu's locals that the original keeps in its stack frame, in
  * the same order (the redraw flag of the appraisal is tested even when it
  * was not set, see below) */

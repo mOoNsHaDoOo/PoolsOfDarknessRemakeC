@@ -17,7 +17,6 @@
 #define TILE_GROUP_ROWS  8
 
 /* disk settings */
-extern int32_t  DiskPromptHook;            /* $7509E AskForDisk hook */
 extern uint8_t UseDiskVolumes;                 /* $73882 the disks have volume names */
 extern int32_t  DiskPromptArg;                 /* $73884 set, never read here */
 extern uint8_t SaveDiskLetter;                 /* $73888 letter of the save disk */
@@ -42,7 +41,7 @@ extern __far char MsgNoMemoryDBInit[];  /* $4FE0A */
  */
 void SetDiskPromptHook(int32_t hook, int16_t use_volumes, int32_t unused, int16_t save_disk)
 {
-    DiskPromptHook = hook;
+    DiskPromptHook = (void (*)(int16_t, int16_t, char *))hook;
     UseDiskVolumes = (uint8_t)use_volumes;
     DiskPromptArg = unused;
     SaveDiskLetter = (uint8_t)save_disk;

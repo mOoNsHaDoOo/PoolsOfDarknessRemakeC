@@ -16,7 +16,6 @@
 
 extern __far char MonsterFileName[];     /* $3684E name of the monster file */
 extern uint8_t EffectPool[];               /* $775A2 */
-extern uint8_t ItemPool[];                 /* $76AE0 */
 extern uint8_t ClassWeaponMasks[7];        /* $71E7A weapons usable per class */
 extern uint8_t ReadingRecord;             /* $772D1 set while the lists are built */
 
@@ -84,7 +83,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
         if ((uint8_t)new_items)
             pl->items = (Item *)NewItem();
         else
-            PoolAlloc((uint8_t *)&pl->items, ITEM_SIZE, ItemPool);
+            PoolAlloc((uint8_t *)&pl->items, ITEM_SIZE, &ItemPool);
         it = pl->items;
         do {
             it->name[0] = '\0';
@@ -99,7 +98,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
                 if ((uint8_t)new_items)
                     it->next = (Item *)NewItem();
                 else
-                    PoolAlloc((uint8_t *)&it->next, ITEM_SIZE, ItemPool);
+                    PoolAlloc((uint8_t *)&it->next, ITEM_SIZE, &ItemPool);
                 it = it->next;
             }
         } while (--items != 0);

@@ -17,13 +17,10 @@ extern int8_t  PartyY;                    /* $75F21 */
 extern uint8_t PartyFacing;               /* $75F22 */
 extern uint8_t WallAhead;                 /* $75F23 */
 extern uint8_t SquareFlagsHere;           /* $75F24 */
-extern uint8_t ItemPool[];                /* $76AE0 */
 extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
 extern uint8_t YesNoKeys;                 /* $772B6: the close-up picture is shown */
 extern uint8_t AreaJustEntered;           /* $772B7 */
-extern uint8_t EncounterPicShown[];               /* $772B8: encounter sprite / picture shown */
 extern uint8_t NextMonsterIconSlot;       /* $772BA */
-extern uint8_t PlayerPool[];              /* $772D2 */
 extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sprite is loaded */
 extern uint8_t PartyMovedFlag;            /* $7743B: the party moved or turned */
 extern uint8_t ViewStaleFlag;             /* $775A0: the view must be redrawn */
@@ -102,7 +99,7 @@ void AddAreaMonsterGroup(void)
 
     count++;
     while (count <= max_count && LoadedMonsterCount < MAX_MONSTERS) {
-        PoolAlloc((uint8_t *)&copy, sizeof(struct Player), PlayerPool);
+        PoolAlloc((uint8_t *)&copy, sizeof(struct Player), &PlayerPool);
         last->next = copy;
         last = last->next;
         *last = *monster;
@@ -115,12 +112,12 @@ void AddAreaMonsterGroup(void)
         /* the items, in reverse order */
         for (; items != NULL; items = items->next) {
             if (last->items == NULL) {
-                PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), ItemPool);
+                PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), &ItemPool);
                 *last->items = *items;
                 last->items->next = NULL;
             } else {
                 item_below = last->items;
-                PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), ItemPool);
+                PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), &ItemPool);
                 *last->items = *items;
                 last->items->next = item_below;
             }

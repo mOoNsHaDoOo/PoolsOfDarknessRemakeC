@@ -24,7 +24,6 @@ extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern int16_t DamageAmount;               /* $76AD0 */
 extern uint8_t BlowsHit[3];              /* $76ADB [1..2] blows that hit, per attack */
 extern uint8_t BlowsTried[3];              /* $76ADD [1..2] blows tried, per attack */
-extern uint8_t ItemPool[];                /* $76AE0 pool of the item records */
 extern struct Item *TreasureItems;      /* $76C4C items left on the battlefield */
 extern struct Item *LastThrownItem;     /* $76954 last of them thrown in this combat */
 extern uint8_t TargetX;                 /* $76C50 square of the last target */
@@ -272,7 +271,7 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
             if (ammo->quantity == 0) {
                 if (IsThrowingWeaponReadied(attacker) && ammo->spell_slot[2] != SPELL_USED_UP) {
                     /* the thrown weapon lies on the battlefield */
-                    PoolAlloc((uint8_t *)&copy, ITEM_RECORD_SIZE, ItemPool);
+                    PoolAlloc((uint8_t *)&copy, ITEM_RECORD_SIZE, &ItemPool);
                     CopyBytes((struct Player *)ammo, (struct Player *)copy, ITEM_RECORD_SIZE);
                     it = TreasureItems;
                     if (it == NULL) {

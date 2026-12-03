@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int32_t PooledMoney;             /* $76C40 */
 
 extern __far char FmtPersonalFundsNum[]; /* $3F536 "%d" */
 extern __far char MsgPersonalFunds[];   /* $3F539 */
@@ -27,7 +26,7 @@ void ShowFunds(void)
     PadLeft((uint8_t *)amount, FUNDS_WIDTH);
     PrintAt(1, 20, 15, 0, FormatText((int32_t)MsgPersonalFunds, (int32_t)amount));
 
-    strcpy(amount, (char *)FormatText((int32_t)FmtPooledFundsNum, PooledMoney));
+    strcpy(amount, (char *)FormatText((int32_t)FmtPooledFundsNum, PooledMoney[COIN_PLATINUM]));
     PadLeft((uint8_t *)amount, FUNDS_WIDTH);
     PrintAt(1, 21, 15, 0, FormatText((int32_t)MsgPooledFunds, (int32_t)amount));
 }

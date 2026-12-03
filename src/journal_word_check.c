@@ -15,7 +15,6 @@
 #define MAX_TRIES            3
 
 extern struct JournalQuestion JournalQuestions[JOURNAL_QUESTIONS]; /* $7236A */
-extern struct JournalAnswers JournalAnswers; /* $77924 */
 extern uint8_t ProtectionTries;         /* $77B24 */
 extern char ProtectionAnswer[41];       /* $77B25 the word expected */
 extern uint8_t ProtectionQuestion;      /* $77B4E question asked */
@@ -45,13 +44,13 @@ int8_t JournalWordCheck(void)
     struct JournalQuestion *q;
     int8_t right;
 
-    ClearMem((int32_t)&JournalAnswers, 5);      /* the 5 marks (not the padding) */
+    ClearMem((int32_t)JournalAnswers, sizeof(JournalAnswers));
     DrawPlainFrame();
     ProtectionTries = 0;
     do {
         ProtectionTries++;
         strcpy(ProtectionAnswer, JournalNoAnswer);
-        JournalAnswers.asking = 1;
+        JournalAnswers[JA_ASKING] = 1;
         ProtectionQuestion = (uint8_t)Random(JOURNAL_QUESTIONS);
         do {
             ProtectionWordIndex = (uint8_t)Random(JOURNAL_WORDS);
@@ -73,12 +72,12 @@ int8_t JournalWordCheck(void)
         DecodeJournalWord((int32_t)hint, q->hint);
         PrintAt(4, 8, 7, 0, (int32_t)hint);
         strcpy(ProtectionTyped, (char *)InputTextLine((int32_t)PromptJournalEnter, 9, 0, 20));
-        JournalAnswers.answered = 1;
+        JournalAnswers[JA_ANSWERED] = 1;
     } while (ProtectionTries != MAX_TRIES &&
              !StringsEqualNoCase((uint8_t *)ProtectionAnswer, (uint8_t *)ProtectionAnswer)); /* sic */
 
-    JournalAnswers.checking = 1;
+    JournalAnswers[JA_CHECKING] = 1;
     right = StringsEqualNoCase((uint8_t *)ProtectionAnswer, (uint8_t *)ProtectionAnswer) != 0;
-    JournalAnswers.checked = 1;
+    JournalAnswers[JA_CHECKED] = 1;
     return right;
 }

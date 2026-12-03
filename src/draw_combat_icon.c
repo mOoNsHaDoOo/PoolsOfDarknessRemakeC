@@ -16,7 +16,6 @@ extern uint8_t *CombatTilesetPic;          /* $75CF4 */
 extern uint8_t IconIsLarge[];             /* $74FFC icon slot holds a large (2x2) icon */
 extern uint16_t MapIconSetIds[];            /* $731B2 picture block of each icon set */
 extern uint16_t MapIconSetIsDungeon[];      /* $75022 icon set from the dungeon files */
-extern uint8_t *MapIconSets[];             /* $77A5C pictures of the icon sets */
 
 extern __far char FmtIconFileOutdoor[];  /* $47140 */
 extern __far char FmtIconFileDungeon[];  /* $47148 */
@@ -93,7 +92,7 @@ void LoadMapIconSet(int16_t set, int16_t index)
         SetPictureGroup(0x31);
     else
         SetPictureGroup(0x32);
-    LoadPicture((uint8_t *)file, n, 1, 7, (uint8_t *)&MapIconSets[i]);
+    LoadPicture((uint8_t *)file, n, 1, 7, &MapIconSets[i]);
     if (!dungeon)
         SetPictureGroup(0x32);
     FlushKeys();

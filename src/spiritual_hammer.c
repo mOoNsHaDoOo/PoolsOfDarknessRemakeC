@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t ItemPool;                  /* $76AE0 pool of the item records */
 
 extern __far char MsgGainsAnItem[];     /* $245E2 */
 

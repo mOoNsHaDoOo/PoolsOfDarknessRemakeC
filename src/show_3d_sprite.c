@@ -7,7 +7,6 @@
  */
 #include "pod.h"
 
-extern struct PicInfo EventPicture;     /* $77434 the event picture (LoadPicFile) */
 extern uint8_t *PicFilePicture;         /* $77436 its picture */
 extern char   LoadedPicFileName[];      /* $75B16 */
 extern uint8_t  LoadedPicId;            /* $75B40 */

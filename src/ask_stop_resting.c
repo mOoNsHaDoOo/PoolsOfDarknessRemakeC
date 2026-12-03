@@ -19,7 +19,6 @@ extern uint8_t RestInProgress;            /* $75B8A */
 extern uint16_t RestDays;                  /* $757BA */
 extern uint16_t RestEncounterCounter;      /* $75B8C rest steps since the last encounter check */
 extern uint8_t MemberHasTimers[0x3d];     /* $75B44 per party member (from 1): has effects with a duration */
-extern struct StudyState StudyState;   /* $75B81 */
 /* member n (from 1) of the party */
 #define StudyDelay(n)    StudyState.delay[(n) - 1]
 

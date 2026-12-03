@@ -84,7 +84,7 @@ void SellItem(struct Item *item)
             ShowStatus((int32_t)MsgMoneyToPool);
             CurrentPlayer->platinum += (uint16_t)carried;
             price = price - (uint16_t)carried;
-            PooledMoney += (uint32_t)price;
+            PooledMoney[COIN_PLATINUM] += (uint32_t)price;
         } else {
             CurrentPlayer->platinum += price;
         }

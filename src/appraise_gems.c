@@ -14,7 +14,6 @@
 extern long __builtin_getreg(int);
 #define REG_D2  2
 
-extern uint32_t PooledMoney[3];         /* $76C40 coins in the pool, per type */
 extern struct Item *TreasureItems;      /* items of the treasure */
 extern char *TextGemsLabel;             /* "gems: " */
 extern char *TextJewelryLabel;          /* "jewelry: " */

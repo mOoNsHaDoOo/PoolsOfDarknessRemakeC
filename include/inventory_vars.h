@@ -25,9 +25,6 @@ struct SpellSlots {
 extern uint8_t  GameMode;               /* $75B12 GM_* */
 extern uint8_t  TextRow;                /* $76AD4 row of the message area */
 extern struct Player *SheetPlayer;      /* $77AE4 character of the sheet shown */
-extern int32_t  PooledMoney;            /* $76C40 platinum of the party pool */
-extern struct Player *LastTradePartner; /* $77A6E member chosen for the last trade */
-extern struct Player *PartyRowToRedraw; /* $77938 member highlighted before a cycling key */
 extern uint8_t  PartyListKeys;         /* $779C1 the menu keys pick the party member */
 
 /* items */
@@ -36,7 +33,6 @@ extern struct Item *TreasureItems;      /* $76C4C treasure here; in the vault, i
 extern struct Item *FreeingItem;          /* $779C8 last item of the vault list */
 extern uint8_t  ItemScreenDirty;        /* $77A5A set by others: draw the item screen again */
 extern struct Item *ScrollBeingRead;    /* $77A3E item whose spells the spell list shows */
-extern uint8_t  ItemPool[];             /* $76AE0 pool of the Item records */
 extern uint8_t  EffectPool[];           /* $775A2 pool of the Effect records */
 
 /* spells */

@@ -25,9 +25,7 @@ extern uint16_t TimeUnitSizes[7];          /* $71DD2 size of each unit in the on
 extern uint8_t GameMode;                  /* $75B12 GM_ constants */
 extern struct Player *PartyList;        /* $757A4 */
 extern struct GameVars *GameVars;       /* $757AC */
-extern struct RestTime RestTimeField;   /* $757B2 rest time of the camp menu */
 extern uint8_t MemberHasTimers[0x3d];     /* $75B44 per party member (from 1): has effects with a duration */
-extern struct StudyState StudyState;   /* $75B81 */
 
 
 

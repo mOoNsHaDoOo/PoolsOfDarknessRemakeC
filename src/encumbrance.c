@@ -12,7 +12,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint32_t PooledMoney;            /* $76C40 money left in the pool */
 
 extern __far char MsgOverloadedToPool[]; /* $3B616 */
 
@@ -131,6 +130,6 @@ void AddPlatinum(int16_t amount)
         ShowStatus((int32_t)MsgOverloadedToPool);
         CurrentPlayer->platinum += (uint16_t)room;
         AddEncumbrance(CurrentPlayer, (int16_t)room);
-        PooledMoney += (uint16_t)amount - room;
+        PooledMoney[COIN_PLATINUM] += (uint16_t)amount - room;
     }
 }

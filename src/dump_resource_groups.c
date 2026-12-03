@@ -16,10 +16,8 @@
 #define ROW(n)           (0x1f40 + (n) * 4)
 #define WHITE            0x0f
 
-extern uint8_t ResourceIndex[RESOURCE_IDS];       /* $77DF0 */
 extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
 extern int16_t  ResourceGroupCount;                /* $752BA */
-extern uint8_t ResourceGroupOrder[RESOURCE_IDS];  /* $752BC */
 extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
 extern uint8_t *ResourceMemEnd;                   /* $752B6 */
 extern int32_t  ResourceMinFree;                   /* $752B2 */
@@ -71,10 +69,10 @@ void DumpResourceGroups(int32_t need)
         if (ResourceIndex[i] & 0x80)
             continue;
         size = ResourceSize(i);
-        PrintAtColour(ROW(row), DUMP_X, WHITE, (int32_t)FmtDumpGroup, i, (int16_t)(int8_t)ResourceIndex[i],
-                      size, ResourceGroupNames[(int8_t)ResourceIndex[i]]);
+        PrintAtColour(ROW(row), DUMP_X, WHITE, (int32_t)FmtDumpGroup, i, (int16_t)ResourceIndex[i],
+                      size, ResourceGroupNames[ResourceIndex[i]]);
         row++;
-        listed[(int8_t)ResourceIndex[i]] = 1;
+        listed[ResourceIndex[i]] = 1;
         total += ResourceSize(i);
     }
     for (i = 0; i < ResourceGroupCount; i++) {

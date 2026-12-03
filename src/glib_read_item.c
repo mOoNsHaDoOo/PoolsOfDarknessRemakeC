@@ -10,11 +10,8 @@
 
 #define LZW_CODE_MASK    0x3ff      /* codes are 10 bits long */
 
-typedef int32_t (*GlibConverter)(int16_t group, int32_t offset, int32_t size);
-
 extern int16_t LibSignatureCount;                  /* $77EE4 */
 extern int32_t LibSignatures[];                    /* $77EE6 */
-extern GlibConverter LibConverters[];           /* $77EF6 */
 
 /*
  * GlibReadItem   [$52abe]

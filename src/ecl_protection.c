@@ -20,9 +20,7 @@ extern uint16_t EclPC;                  /* $76EA4 */
  * item list (ITEM.DAT records, $FF a random scroll) */
 #define SHOPS           11
 
-extern struct ItemRecord *ItemDataBlock; /* $76E96 item records of ITEM.DAT */
 extern struct Item *TreasureItems;      /* $76C4C */
-extern uint8_t ItemPool[];              /* $76AE0 */
 
 #define NO_ITEM            0xff
 #define IDENT_NAME_WORDS   0x07         /* Item.ident_flags: unidentified name words */
@@ -109,7 +107,7 @@ void EclProtection(void)
         stock.next = NULL;
         stock.name[41] = '\0';
         rest = TreasureItems;
-        PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), ItemPool);
+        PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
         *TreasureItems = stock;
         if (rest != NULL)
             TreasureItems->next = rest;

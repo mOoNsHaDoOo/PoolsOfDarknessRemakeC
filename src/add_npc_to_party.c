@@ -12,7 +12,6 @@
 #define PLAYER_SIZE     0x194
 #define CONTROL_NPC     0x80     /* Player.control: not a player character */
 
-extern uint8_t PlayerPool[];               /* $772D2 */
 extern __far char CombatPicPrefix[];     /* $368D6 prefix of the combat picture files */
 
 /*
@@ -28,7 +27,7 @@ void AddNpcToParty(int16_t monster)
 
     if (GameVars->party_count >= MAX_PARTY)
         return;
-    PoolAlloc((uint8_t *)&npc, PLAYER_SIZE, PlayerPool);
+    PoolAlloc((uint8_t *)&npc, PLAYER_SIZE, &PlayerPool);
     ReadMonsterRecord(number, 1, npc);
     AddToParty(npc);
     npc->control |= CONTROL_NPC;

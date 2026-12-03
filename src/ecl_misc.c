@@ -26,9 +26,7 @@ extern uint16_t EclPC;                     /* $76EA4 */
 extern uint8_t *EclCode;                  /* $76EA6 */
 extern uint8_t EclOperandLo[];            /* $76EEB */
 extern uint8_t EclOperandHi[];            /* $76F2C */
-extern struct EclReturnNode *EclReturnStack; /* $772BC */
 extern uint8_t EclCompareFlags[6];        /* $772C0: = <> < > <= >= of the last COMPARE */
-extern uint8_t EclStackPool[];            /* $7743E: pool of the return stack nodes */
 extern uint8_t PartyMovedFlag;            /* $7743B: the party moved or turned */
 extern uint8_t EclOpcode;                 /* $7759E */
 extern uint8_t TextColumn;                /* $7759F */
@@ -159,17 +157,17 @@ void SetCompareFlags(int16_t a, int16_t b)
  */
 void EclPushReturn(int16_t n)
 {
-    struct EclReturnNode *below;
+    struct EclReturn *below;
 
     if (EclReturnStack == NULL) {
-        PoolAlloc((uint8_t *)&EclReturnStack, sizeof(struct EclReturnNode), EclStackPool);
+        PoolAlloc((uint8_t *)&EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack->next = NULL;
     } else {
         below = EclReturnStack;
-        PoolAlloc((uint8_t *)&EclReturnStack, sizeof(struct EclReturnNode), EclStackPool);
+        PoolAlloc((uint8_t *)&EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack->next = below;
     }
-    EclReturnStack->pc = EclPC;
+    EclReturnStack->return_pc = EclPC;
     EclPC = MakeWord(EclOperandLo[(uint8_t)n], EclOperandHi[(uint8_t)n]);
 }
 

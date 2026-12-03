@@ -5,12 +5,6 @@
 #ifndef POD_ECL_MISC_H
 #define POD_ECL_MISC_H
 
-/* node of the GOSUB return stack (6 bytes, from EclStackPool) */
-struct EclReturnNode {
-    uint16_t pc;                           /* where RETURN goes back to */
-    struct EclReturnNode *next;
-};
-
 int8_t EclHorizontalChoice(uint8_t *title, uint8_t *text, int16_t allow_esc, int16_t flags);
 void EclListMenu(int32_t list, int32_t text, int16_t p3, int16_t p4, int16_t p5, int16_t p6,
                  Item *p7, int16_t p8, int32_t p9, int32_t p10, int32_t p11);

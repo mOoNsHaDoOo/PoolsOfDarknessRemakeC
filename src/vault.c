@@ -47,11 +47,8 @@ struct VaultHeader {
 };
 
 /* money and items left in the vault (the treasure records) */
-extern uint8_t  PooledMoney[MONEY_SIZE];  /* $76C40 */
 extern struct Item *TreasureItems;      /* $76C4C */
 extern struct Item *FreeingItem;          /* $779C8 the item being freed */
-extern uint16_t  ItemPool;                 /* $76AE0 pool of the Item records */
-extern uint8_t *ItemDataBlock;            /* $76E96 blank records to pad the vault file */
 extern uint8_t  VaultHasItems;            /* $779D2 */
 extern uint8_t  TreasureHasMoney;         /* $779D3 */
 extern uint8_t  VaultSlot;                /* $779E0 */
@@ -85,13 +82,13 @@ void FreeVaultItems(void)
                 if (inner != NULL) {
                     item = inner;
                     inner = inner->contents;
-                    PoolFree((int32_t)item, sizeof(struct Item), (uint8_t *)&ItemPool);
+                    PoolFree((int32_t)item, sizeof(struct Item), &ItemPool);
                 }
             }
         }
         item = FreeingItem;
         FreeingItem = FreeingItem->next;
-        PoolFree((int32_t)item, sizeof(struct Item), (uint8_t *)&ItemPool);
+        PoolFree((int32_t)item, sizeof(struct Item), &ItemPool);
     }
     TreasureItems = NULL;
 }
@@ -186,10 +183,10 @@ int32_t ReadVault(int16_t file)
             continue;
         /* append a new item to the list */
         if (TreasureItems != NULL) {
-            PoolAlloc((uint8_t *)&last->next, sizeof(struct Item), (uint8_t *)&ItemPool);
+            PoolAlloc((uint8_t *)&last->next, sizeof(struct Item), &ItemPool);
             last = last->next;
         } else {
-            PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), (uint8_t *)&ItemPool);
+            PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
             last = TreasureItems;
         }
         MoveMem((uint8_t *)&record, (uint8_t *)last, sizeof(struct Item));
@@ -206,7 +203,7 @@ int32_t ReadVault(int16_t file)
             if (failed) {
                 last->quantity = LoopCounter - 1;
             } else {
-                PoolAlloc((uint8_t *)&inner->contents, sizeof(struct Item), (uint8_t *)&ItemPool);
+                PoolAlloc((uint8_t *)&inner->contents, sizeof(struct Item), &ItemPool);
                 inner = inner->contents;
                 MoveMem((uint8_t *)&record, (uint8_t *)inner, sizeof(struct Item));
             }

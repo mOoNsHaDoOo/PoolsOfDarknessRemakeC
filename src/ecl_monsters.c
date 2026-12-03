@@ -32,17 +32,8 @@ extern uint8_t EclPlayerChanged;        /* $74E18 LOAD CHARACTER changed Current
 extern struct Player *SavedCurrentPlayer; /* $74E14 CurrentPlayer before the script changed it */
 extern uint8_t LoadGameRequested;       /* $74E12 */
 
-/* GOSUB return stack: a list of 6-byte nodes from a pool */
-struct EclReturn {
-    uint16_t return_pc;
-    struct EclReturn *next;
-};
-extern struct EclReturn *EclReturnStack; /* $772BC */
-extern uint8_t EclStackPool[];          /* $7743E */
-
 extern uint8_t TextRow;                 /* $76AD4 where EclPrint writes */
 extern uint8_t TextColumn;              /* $7759F */
-extern uint8_t EncounterPicShown[2];            /* $772B8 cleared at the end of a script */
 extern uint8_t YesNoKeys;               /* $772B6 */
 
 /* encounters and monsters */
@@ -55,7 +46,7 @@ extern uint8_t LoadedMonsterCount;      /* $775A1 combatants beyond the party */
 extern uint8_t NextMonsterIconSlot;     /* $772BA */
 extern int8_t UndeadMonsterCount;       /* $75E27 */
 extern uint8_t MonstersLoaded;          /* $779CC */
-extern uint8_t PlayerPool[], ItemPool[], EffectPool[]; /* object pools */
+extern uint8_t EffectPool[];            /* $775A2 pool of the Effect records */
 
 #define MAX_COMBATANTS_FIRST    0x30    /* LOAD MONSTER is ignored from here on */
 #define MAX_COMBATANTS          0x3f    /* no copies beyond this */
@@ -106,7 +97,7 @@ void EclExit(void)
     EclPC++;
     while (EclReturnStack != NULL) {
         next = EclReturnStack->next;
-        PoolFree((int32_t)EclReturnStack, sizeof(struct EclReturn), EclStackPool);
+        PoolFree((int32_t)EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack = next;
     }
     TextRow = 17;
@@ -335,7 +326,7 @@ void EclLoadMonster(void)
     LoadedMonsterCount++;
 
     for (n++; n <= count && LoadedMonsterCount < MAX_COMBATANTS; ) {
-        PoolAlloc((uint8_t *)&copy, sizeof(struct Player), PlayerPool);
+        PoolAlloc((uint8_t *)&copy, sizeof(struct Player), &PlayerPool);
         last->next = copy;
         last = last->next;
         *last = *monster;
@@ -348,7 +339,7 @@ void EclLoadMonster(void)
         /* items: each copy goes to the front of the list */
         for (; proto_items != NULL; proto_items = proto_items->next) {
             rest_items = last->items;
-            PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), &ItemPool);
             *last->items = *proto_items;
             last->items->next = rest_items;
         }

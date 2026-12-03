@@ -31,7 +31,6 @@ extern uint8_t AimRange;                  /* $76E4E */
 extern int8_t AimCycleStep;               /* $76E4F step of the cycling after each menu answer */
 extern uint16_t AimKey;                    /* $76E50 answer of the aiming menu */
 extern int16_t AimPendingKey;                  /* $76D4C key passed on to TargetMenu */
-extern uint8_t CheatCode[];               /* $76E52 */
 
 extern __far char MsgGodsIntervene[];   /* $1B452 */
 

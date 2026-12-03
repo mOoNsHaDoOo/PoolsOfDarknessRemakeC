@@ -21,7 +21,6 @@ extern int8_t  PartyX;                    /* $75F20 */
 extern int8_t  PartyY;                    /* $75F21 */
 extern uint8_t PartyFacing;               /* $75F22 */
 extern uint8_t CombatMenuAnswered;                 /* $75E29: cleared when an area starts */
-extern struct ItemTemplate *ItemDataBlock; /* $76E96: item templates */
 extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
 extern uint16_t EclPC;                     /* $76EA4: address of the next ECL byte */
 extern uint8_t *EclCode;                  /* $76EA6: ECL memory (program at +$8000) */
@@ -31,9 +30,7 @@ extern uint8_t EclOperandHi[];            /* $76F2C: high byte of operand n */
 extern char  EclStrings[][ECL_STRING_SIZE]; /* $76F6E: string operands (1-based) */
 extern uint8_t YesNoKeys;                 /* $772B6 */
 extern uint8_t AreaJustEntered;           /* $772B7 */
-extern uint8_t EncounterPicShown[];               /* $772B8: two bytes cleared when an area starts */
 extern uint8_t NextMonsterIconSlot;       /* $772BA */
-extern struct EclReturnNode *EclReturnStack; /* $772BC: GOSUB return stack */
 extern uint8_t EclCompareFlags[];         /* $772C0: results of the last COMPARE (4 bytes) */
 extern uint16_t EclEntryStep;              /* $772C6: entry points read from the */
 extern uint16_t EclEntryAfterStep;         /* $772C8   first five GOTOs of the program */
@@ -181,7 +178,7 @@ void GiveStartingEquipment(Player *pl)
         pl->item_count++;
         /* the template is the item from its type on */
         CopyBytes((Player *)&ItemDataBlock[number], (Player *)&item->type,
-                  sizeof(struct ItemTemplate));
+                  sizeof(struct ItemRecord));
         item->next = NULL;
         item->name[41] = '\0';
         if (pl->items == NULL) {

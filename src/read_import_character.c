@@ -120,11 +120,11 @@ int8_t ReadImportCharacter(int16_t file)
     more = (int32_t)LoadTarget->items;
     while (more != 0 && !error && !last) {
         if (first) {
-            PoolAlloc((uint8_t *)&LoadTarget->items, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&LoadTarget->items, sizeof(struct Item), &ItemPool);
             error = read_item(file, LoadTarget->items);
             it = LoadTarget->items;
         } else {
-            PoolAlloc((uint8_t *)&it->next, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&it->next, sizeof(struct Item), &ItemPool);
             error = read_item(file, it->next);
             prev = it;
             it = it->next;
@@ -141,13 +141,13 @@ int8_t ReadImportCharacter(int16_t file)
                     if (!error)
                         error = read_item(file, &skip);
                 }
-                PoolFree((int32_t)it, sizeof(struct Item), ItemPool);
+                PoolFree((int32_t)it, sizeof(struct Item), &ItemPool);
             } else {
                 first = 0;
                 for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                     if (error)
                         continue;
-                    PoolAlloc((uint8_t *)&scroll->contents, sizeof(struct Item), ItemPool);
+                    PoolAlloc((uint8_t *)&scroll->contents, sizeof(struct Item), &ItemPool);
                     error = read_item(file, scroll->contents);
                     if (!error) {
                         scroll = scroll->contents;
@@ -156,7 +156,7 @@ int8_t ReadImportCharacter(int16_t file)
                         convert_scroll(scroll);
                         scrolls_read++;
                     } else {
-                        PoolFree((int32_t)scroll->contents, sizeof(struct Item), ItemPool);
+                        PoolFree((int32_t)scroll->contents, sizeof(struct Item), &ItemPool);
                         scroll->contents = NULL;
                     }
                 }

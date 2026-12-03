@@ -35,15 +35,12 @@ enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
 #define SKY_OTHER               4
 #define PICTURE_GROUP_VIEW      0x32
 
-extern uint8_t PooledMoney[12];           /* $76C40 money pooled by the party */
 extern struct WallDef *WallDefs;        /* $77D78 wall definitions of the loaded sets */
 extern struct AreaMap *GeoPlanes;       /* $77D7C map of the area */
 extern uint8_t SkyColour;                 /* $7792C */
 extern uint8_t HorizonColour;             /* $7792A */
 extern uint8_t GroundColour;              /* $77929 */
 extern uint8_t SquareFlagsHere;           /* $75F24 flags of the party's square */
-extern int16_t CurrentWallSet;             /* $75F2C */
-extern uint8_t *BackdropPicture;          /* $779EC */
 extern uint8_t *SkyGroundPicture;         /* $779F0 */
 extern int8_t SkyGroundFrame;             /* $779F4 frame of the sky/ground picture (0: none) */
 extern uint8_t BackdropChanged;           /* $779F7 the view background changed */

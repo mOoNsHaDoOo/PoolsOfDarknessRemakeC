@@ -26,7 +26,6 @@ extern uint8_t *EclCode;                /* $76EA6 ECL program, indexed by ECL ad
 extern struct ItemType *ItemTypes;      /* $76968 */
 extern int32_t AreaTargetGrid;          /* $76E68 */
 extern int32_t Combatants;              /* $75E2A */
-extern struct ItemRecord *ItemDataBlock; /* $76E96 */
 
 /* pictures */
 extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
@@ -34,10 +33,6 @@ extern uint8_t *BigPicture;             /* $77A4A = LoadedPictures[0].picture */
 extern uint8_t *CombatIconPic;          /* $77942 */
 extern uint8_t *ComSprPicture;          /* $77AD4 */
 extern uint8_t CombatTilesetPic[];      /* $75CF4 */
-extern uint8_t EventPicture[];          /* $77434 */
-extern uint8_t BackdropPicture[];       /* $779EC */
-extern uint8_t MapIconSets[];           /* $77A5C */
-extern uint8_t CurrentWallSet[];        /* $75F2C */
 extern char LoadedPicFileName[];        /* $75B16 */
 extern uint8_t LoadedPicId;             /* $75B40 */
 extern uint8_t SavedPicIndex;           /* $75B41 */
@@ -65,11 +60,10 @@ extern uint8_t VaultSlot;               /* $779E0 */
 extern struct Item *TreasureItems;      /* $76C4C */
 
 /* other state without a name yet */
-extern int32_t  LastTradePartner, PartyRowToRedraw;
 extern uint8_t PrevSkyGroundFrame, BackdropShown, GameLoaded, CombatJustEnded, TurnIsVisible;
-extern uint8_t YesNoKeys, EncounterSpriteLoaded, ReadingRecord, CampPicFileName, GameSaved;
+extern uint8_t YesNoKeys, EncounterSpriteLoaded, ReadingRecord, GameSaved;
 extern uint8_t FixingInCamp, ViewRedrawFlag, PartyListHidden;
-extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, StudyState;
+extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart;
 
 /* data without a name before (names given for this module) */
 extern int32_t Unused779FA;             /* $779FA only cleared by InitGame */
@@ -165,7 +159,7 @@ void InitGame(void)
     VaultSlot = 0x5a;
     GameVars->print_colour = 11;
     SetMem(&EclCode[ECL_BASE], 0x1e00, 0);
-    ClearMem((int32_t)BackdropPicture, 8);
+    ClearMem((int32_t)&BackdropPicture, 8);    /* and SkyGroundPicture */
     PrevSkyGroundFrame = 0;
     SkyGroundFrame = 0;
     CreateEmptyPicture((uint8_t *)&CombatIconPic, 0x99);
@@ -175,22 +169,22 @@ void InitGame(void)
         LoadedPictures[i].id = 0xff;
         LoadedPictures[i].picture = NULL;
     }
-    SetMem(EventPicture, 6, 0);
+    SetMem((uint8_t *)&EventPicture, sizeof(EventPicture), 0);
     BigPicture = NULL;
     TreasureItems = NULL;
     SetMem(&PartyX, 6, 0);
     PartyX = 7;
     PartyY = 13;
     PartyFacing = 0;
-    ClearMem((int32_t)CurrentWallSet, 4);
+    ClearMem((int32_t)&CurrentWallSet, 4);   /* and CurrentWallSet2 */
     GameLoaded = 1;
     CombatJustEnded = 1;
     GameJustLoaded = 0;
     RestEncounterCounter = 0;
     PartyList = NULL;
     CurrentPlayer = NULL;
-    LastTradePartner = 0;
-    PartyRowToRedraw = 0;
+    LastTradePartner = NULL;
+    PartyRowToRedraw = NULL;
     EclPC = 0x8000;
     GameVars->game_speed = 4;
     DemoMode = 0;
@@ -207,7 +201,7 @@ void InitGame(void)
     EncounterSpriteLoaded = 0;
     ReadingRecord = 0;
     LoadedPicFileName[0] = '\0';
-    CampPicFileName = 0;
+    CampPicFileName[0] = '\0';
     LoadedPicId = 0xff;
     SavedPicIndex = 0xff;
     GameSaved = 0;
@@ -233,7 +227,7 @@ void InitGame(void)
     UnusedCombatFlag2 = 0;
     MenuHasKeys = 0;
     PrevKeyToStart = 0;
-    StudyState = 0;
+    StudyState.year_passed = 0;
 
     /* combat icons 15-36 and 52-73 come from the COMSPR picture */
     SetPictureGroup(DISK_GROUP);

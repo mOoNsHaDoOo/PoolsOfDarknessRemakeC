@@ -17,10 +17,8 @@
 #define GROUP_NAME_SIZE   14    /* bytes of a ResourceGroupNames entry */
 #define NOT_LOADED        0x80  /* bit 7 of a ResourceIndex entry */
 
-extern int8_t  ResourceIndex[RESOURCE_IDS];         /* $77DF0 id -> group */
 extern uint8_t *ResourceTable[];                    /* $77E20 group start addresses */
 extern int16_t  ResourceGroupCount;                  /* $752BA groups in use */
-extern int8_t  ResourceGroupOrder[RESOURCE_IDS];    /* $752BC groups, least recently used first */
 extern char  ResourceGroupNames[][GROUP_NAME_SIZE]; /* $752EC */
 extern int16_t  MemoryPurgeCount;                    /* $752AC */
 extern int16_t  GroupPurgeCount;                     /* $752AE */

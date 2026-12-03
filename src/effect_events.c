@@ -46,16 +46,16 @@ extern uint8_t EffectHandlersDisabled;    /* $77703 */
 
 /*
  * MakeRandomScroll   [$21c48]
- * Fills an item template (from Item.type on) with a scroll of three
+ * Fills an item record (from Item.type on) with a scroll of three
  * random magic-user spells, worth 3000.
  */
 void MakeRandomScroll(uint8_t *item)
 {
-    struct ItemTemplate *scroll = (struct ItemTemplate *)item;
+    struct ItemRecord *scroll = (struct ItemRecord *)item;
     uint8_t spell;
     uint8_t found;
 
-    ClearMem((int32_t)scroll, sizeof(struct ItemTemplate));
+    ClearMem((int32_t)scroll, sizeof(struct ItemRecord));
     scroll->type = ITEM_SCROLL;
     scroll->name_word[2] = 0x28;
     scroll->name_word[1] = 0x27;

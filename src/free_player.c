@@ -10,9 +10,7 @@
 #include "pod_vars.h"
 
 extern struct MemPool CombatTurnPool;    /* $75F30 */
-extern struct MemPool ItemPool;          /* $76AE0 */
 extern struct MemPool EffectPool;        /* $775A2 */
-extern struct MemPool PlayerPool;        /* $772D2 */
 extern struct Item *FreeingItem;           /* $779C8 item being freed */
 
 extern __far char MsgDisposingNil[];     /* $2B3F2 */
@@ -41,13 +39,13 @@ void FreePlayer(struct Player **ppl)
                 if (inside != NULL) {
                     it = inside;
                     inside = inside->contents;
-                    PoolFree((int32_t)it, sizeof(struct Item), (uint8_t *)&ItemPool);
+                    PoolFree((int32_t)it, sizeof(struct Item), &ItemPool);
                 }
             }
         }
         it = FreeingItem;
         FreeingItem = FreeingItem->next;
-        PoolFree((int32_t)it, sizeof(struct Item), (uint8_t *)&ItemPool);
+        PoolFree((int32_t)it, sizeof(struct Item), &ItemPool);
     }
     (*ppl)->items = NULL;
 
@@ -55,6 +53,6 @@ void FreePlayer(struct Player **ppl)
         next = effect->next;
         PoolFree((int32_t)effect, sizeof(struct Effect), (uint8_t *)&EffectPool);
     }
-    PoolFree((int32_t)*ppl, sizeof(struct Player), (uint8_t *)&PlayerPool);
+    PoolFree((int32_t)*ppl, sizeof(struct Player), &PlayerPool);
     *ppl = NULL;
 }

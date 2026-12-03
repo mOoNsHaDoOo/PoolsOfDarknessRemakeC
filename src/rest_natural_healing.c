@@ -17,7 +17,6 @@ extern struct Player *CurrentPlayer;    /* $757A8 */
 extern uint8_t MenuSelection;           /* $757B0 */
 extern uint8_t SpecialChoiceFlag;       /* $757C6 */
 extern char *EmptyTextPtr;              /* $7347A */
-extern struct RestTime RestTimeField;   /* $757B2 rest time of the camp menu */
 extern uint8_t *RestTimeMenuText;         /* $7350A entries of the rest time menu */
 extern uint16_t RestSteps;                 /* $75B14 rest steps since the last natural healing */
 

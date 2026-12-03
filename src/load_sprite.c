@@ -12,10 +12,8 @@
 extern uint8_t GameMode;                  /* $75B12 */
 extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
 extern uint8_t YesNoKeys;                 /* $772B6: the close-up picture is shown */
-extern uint8_t PlayerPool[];              /* $772D2: pool of the Player records */
 extern uint8_t AreaViewMode;              /* $77432 */
 extern uint8_t EventPictureShown;                 /* $77433: the picture frame must be redrawn */
-extern uint8_t EventPicture[];            /* $77434 */
 extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sprite is loaded */
 
 extern __far char SpriteFileName[];     /* $2070A base name of the sprite files */
@@ -40,7 +38,7 @@ void LoadMonster(int16_t id, uint8_t *monster, uint8_t *items, uint8_t *effects)
     Player **pl = (Player **)monster;
 
     *pl = NULL;
-    PoolAlloc(monster, PLAYER_SIZE, PlayerPool);
+    PoolAlloc(monster, PLAYER_SIZE, &PlayerPool);
     ReadMonsterRecord((uint8_t)id, 0, *pl);
     *(Item **)items = (*pl)->items;
     *(Effect **)effects = (*pl)->effects;
@@ -101,7 +99,7 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
                 RedrawView();
             }
             if (GameVars->dungeon_area) {
-                LoadPicFile((uint8_t *)SpriteFileName, spr, 1, EventPicture);
+                LoadPicFile((uint8_t *)SpriteFileName, spr, 1, &EventPicture);
                 shown[0] = 1;
                 EncounterSpriteLoaded = 1;
             }
@@ -114,7 +112,7 @@ void LoadSprite(int16_t sprite, int16_t picture, int16_t distance, uint8_t *show
     }
     if (!shown[1] && pic != 0xff && (dist == 0 || spr == 0xff) && GameMode == GM_EXPLORE) {
         YesNoKeys = 1;
-        LoadPicFile((uint8_t *)PicFileName, pic, 0, EventPicture);
+        LoadPicFile((uint8_t *)PicFileName, pic, 0, &EventPicture);
         shown[1] = 1;
         DrawPicFrame(3, 3, 1, 0);
         EventPictureShown = 1;

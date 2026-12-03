@@ -23,18 +23,6 @@
 #include "pod.h"
 #include "pod_custom.h"
 
-/* the part of a message port written here: its message list */
-struct SndMsgList {
-    void *head;
-    void *tail;
-    void *tail_pred;
-};
-
-struct SndPortHead {
-    uint8_t node_flags_task[20];
-    struct SndMsgList msg_list;                 /* $14 */
-};
-
 extern struct SndPatch SndInstruments[64];      /* $73FB8 */
 extern struct SndVoice SndVoices[4];            /* $74538 */
 extern struct SndChannel SndChannels[16];       /* $74608 */
@@ -49,7 +37,6 @@ extern uint32_t SndNextSampleHandle;                    /* $747A2 next handle of
 extern uint32_t SndSongTime;                    /* $747AA (ticks << 8) since the start */
 extern uint32_t SndTempoStep;                   /* $747AE (ticks << 8) per vertical blank */
 extern int32_t SndTickTime;                     /* $747B2 (milliseconds << 8) per vertical blank */
-extern uint32_t SndTempoRampTime;               /* $747B6 0: no tempo slide */
 extern uint32_t SndTempoRampElapsed;            /* $747BA */
 extern void *MusicSyncTask;                     /* $747BE task signalled by sync events */
 extern int32_t MusicSyncSignal;                 /* $747C2 */
@@ -80,8 +67,6 @@ extern struct SndMemory *SndMemBlock;           /* $7486E driver memory */
 extern struct PodIOAudio *SndOpenRequest;       /* $74872 */
 extern struct PodIOAudio *SndStopRequest;       /* $74876 CMD_FLUSH, model of the others */
 extern struct PodIOAudio *SndPerVolRequest;     /* $7487A */
-extern struct SndPortHead *SndReplyPort;        /* $7487E write requests not in use */
-extern struct SndPortHead *SndReplyPort2;       /* $74882 */
 extern struct SndDeviceBase *SndAudioDevice;    /* $74886 NULL: not open */
 extern struct SndSample *SndInstrumentSamples[64]; /* $7488A samples allocated for each instrument */
 

@@ -5,23 +5,6 @@
 #ifndef POD_STARTING_ITEMS_H
 #define POD_STARTING_ITEMS_H
 
-/* the 20 bytes of an item from type on (as in ItemDataBlock) */
-struct ItemTemplate {
-    uint8_t type;
-    uint8_t pad_01;
-    uint8_t name_word[3];
-    int8_t  bonus;
-    int8_t  save_bonus;
-    uint8_t readied;
-    uint8_t ident_flags;
-    uint8_t cursed;
-    uint16_t weight;
-    uint8_t quantity;
-    uint8_t pad_0d;
-    uint16_t value;
-    uint8_t spell_slot[4];
-};
-
 void GrantStartingSpells(Player *pl);
 void GiveStartingEquipment(Player *pl);
 void RedrawView(void);

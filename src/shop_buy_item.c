@@ -11,7 +11,6 @@
 #define SHOP_LIST_EXIT   1      /* the "Exit" entry of the menu under the list */
 
 extern Item *TreasureItems;             /* $76C4C goods of the shop */
-extern int32_t PooledMoney;             /* $76C40 */
 extern uint8_t ShopListRedraw;          /* $74FF2 the list must be drawn again */
 extern char *NotEnoughMoneyText;        /* $7340E message: not enough money */
 extern __far char FmtBuysMany[];        /* $3F7B6 */
@@ -65,7 +64,7 @@ void ShopBuyItem(void)
             price = 1;
 
         platinum = CurrentPlayer->platinum;
-        pooled = PooledMoney;
+        pooled = PooledMoney[COIN_PLATINUM];
         if (price <= platinum) {
             AddItemToPlayer(chosen, &refused);
             if (!refused) {
@@ -79,7 +78,7 @@ void ShopBuyItem(void)
             AddItemToPlayer(chosen, &refused);
             if (!refused) {
                 CurrentPlayer->platinum = 0;
-                PooledMoney -= (uint16_t)(price - platinum);
+                PooledMoney[COIN_PLATINUM] -= (uint16_t)(price - platinum);
                 if (chosen->quantity != 0)
                     ShowStatus(FormatText((int32_t)FmtBuysManyPooled, (int32_t)CurrentPlayer->name, (int32_t)chosen));
                 else

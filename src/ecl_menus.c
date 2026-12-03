@@ -51,20 +51,12 @@ extern uint8_t EclCompareFlags[6];      /* $772C0 */
 #define OP_PRINT_CLEAR  0x11            /* PRINT continues the text, PRINT CLEAR ($12) starts again */
 #define OP_AND          0x2f
 
-struct EclReturn {                      /* GOSUB return stack node */
-    uint16_t return_pc;
-    struct EclReturn *next;
-};
-extern struct EclReturn *EclReturnStack; /* $772BC */
-extern uint8_t EclStackPool[];          /* $7743E */
-
 extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 
 /* pictures and the 3D view */
 extern uint8_t EncounterSprite;         /* $77A1D */
 extern uint8_t EncounterPic;            /* $77A1C */
-extern uint8_t EncounterPicShown;               /* $772B8 a monster sprite is shown */
 extern uint8_t YesNoKeys;               /* $772B6 a picture covers the view */
 extern uint8_t EncounterSpriteLoaded;               /* $7743A */
 extern uint8_t EventPictureShown;               /* $77433 */
@@ -74,10 +66,8 @@ extern uint8_t PartyListHidden;               /* $77936 */
 extern uint8_t ExploreFrameDirty;               /* $779C0 the explore frame must be drawn again */
 extern uint8_t TextAreaClear;               /* $77A05 */
 extern uint8_t CombatJustEnded;               /* $75E24 a script is printing */
-extern uint8_t EventPicture[];          /* $77434 */
 extern uint8_t *BigPicture;             /* $77A4A */
 extern uint8_t BigPicId;                /* $76951 */
-extern uint16_t CurrentWallSet;         /* $75F2C */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PrevGameMode;            /* $7743C */
 
@@ -107,7 +97,7 @@ void EclApproach(void)
 {
     if (GameVars->encounter_distance > 0) {
         GameVars->encounter_distance--;
-        LoadSprite(EncounterSprite, EncounterPic, GameVars->encounter_distance, &EncounterPicShown);
+        LoadSprite(EncounterSprite, EncounterPic, GameVars->encounter_distance, EncounterPicShown);
     }
     EclPC++;
 }
@@ -133,7 +123,7 @@ void ShowEventPicture(int16_t picture)
             YesNoKeys = 0;
             EncounterSpriteLoaded = 0;
         }
-        EncounterPicShown = 0;
+        EncounterPicShown[0] = 0;
         EventPicShown = 0;
         return;
     }
@@ -150,7 +140,7 @@ void ShowEventPicture(int16_t picture)
             PartyListHidden = 1;
         ScreenRedrawn = 0;
     } else {
-        LoadPicFile((uint8_t *)NamePic, pic, 0, EventPicture);
+        LoadPicFile((uint8_t *)NamePic, pic, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         EventPictureShown = 1;
     }
@@ -239,7 +229,7 @@ void EclReturn(void)
     }
     EclPC = EclReturnStack->return_pc;
     next = EclReturnStack->next;
-    PoolFree((int32_t)EclReturnStack, sizeof(struct EclReturn), EclStackPool);
+    PoolFree((int32_t)EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
     EclReturnStack = next;
 }
 
@@ -301,7 +291,7 @@ void EclNewEcl(void)
     EclStartArea();
     EclStop = 1;
     EclNewProgram = 1;
-    SetMem(&EncounterPicShown, 2, 0);
+    SetMem(EncounterPicShown, sizeof(EncounterPicShown), 0);
 }
 
 /*
@@ -321,7 +311,7 @@ void EclLoadFiles(void)
         LoadAreaMap(map);
         GameVars->skip_next_step = 0;
     }
-    if (walls != 0xff && walls != CurrentWallSet) {
+    if (walls != 0xff && walls != (uint16_t)CurrentWallSet) {
         FreePicture((uint8_t *)&BigPicture);
         BigPicId = 0;
         LoadWallSet(walls, 0);

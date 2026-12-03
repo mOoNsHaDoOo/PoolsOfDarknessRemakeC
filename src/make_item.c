@@ -11,7 +11,6 @@
 #include "pod_game.h"
 
 extern struct ItemType *ItemTypes;       /* $76968 table of the item types */
-extern struct MemPool ItemPool;          /* $76AE0 */
 
 extern __far char MsgIsBandaged[];       /* $2B2DE */
 
@@ -94,7 +93,7 @@ int32_t MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int1
 {
     struct Item *it;
 
-    PoolAlloc((uint8_t *)&it, ITEM_SIZE, (uint8_t *)&ItemPool);
+    PoolAlloc((uint8_t *)&it, ITEM_SIZE, &ItemPool);
     SetMem((uint8_t *)it, ITEM_SIZE, 0);
     it->type = (uint8_t)type;
     it->name_word[0] = (uint8_t)word1;

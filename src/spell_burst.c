@@ -11,13 +11,9 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct MemPool PlayerPool;        /* $772D2 */
-extern struct MemPool ItemPool;          /* $76AE0 */
 extern struct MemPool EffectPool;        /* $775A2 */
 extern struct MemPool CloudPool;         /* $75B92 */
 extern struct MemPool CombatTurnPool;    /* $75F30 */
-extern struct MemPool EclStackPool;      /* $7743E */
-extern char CheatCode[];                 /* $76E52 */
 extern char *DefaultCheatCode;                  /* $73796 the cheat code at start */
 extern uint8_t UndeadMonsterCount;         /* $75E27 */
 extern uint8_t LoadedMonsterCount;         /* $775A1 */
@@ -337,7 +333,7 @@ void InitCombatTurnPool(int16_t count)
  */
 void InitEclStackPool(int16_t count)
 {
-    init_pool(&EclStackPool, count, 6);
+    init_pool(&EclStackPool, count, sizeof(struct EclReturn));
 }
 
 /*

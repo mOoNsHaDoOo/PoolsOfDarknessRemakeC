@@ -44,7 +44,6 @@ extern uint32_t TimerBaseMicros;                         /* $755E8 */
 extern struct TimeRequest *MusicTimerRequest;   /* $755DC */
 extern int8_t  MusicTaskRun;                      /* $755DB the task keeps running */
 extern int8_t  MusicTaskAlive;                    /* $755DA */
-extern void *MusicTask;                         /* $755E4 */
 
 extern __far char MusicTimerDeviceName[];       /* $54CC4 */
 

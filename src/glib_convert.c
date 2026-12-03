@@ -12,13 +12,8 @@
 
 #define MAX_CHUNK  0x2000   /* bytes unpacked per call */
 
-/* a converter: (group, offset of the entry in the group, size); returns
- * the new size of the entry, < 0 on failure */
-typedef int32_t (*GlibConverter)(int16_t group, int32_t offset, int32_t size);
-
 extern int16_t LibSignatureCount;                  /* $77EE4 */
 extern int32_t LibSignatures[];                    /* $77EE6 */
-extern GlibConverter LibConverters[];           /* $77EF6 */
 extern uint8_t *DecodeTableBuffer;                /* $7558C the decode table file */
 
 extern __far char MsgConvertBadHeader[];        /* $525A8 */

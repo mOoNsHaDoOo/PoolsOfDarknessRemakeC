@@ -14,7 +14,6 @@
 
 extern int16_t LibSignatureCount;                      /* $77EE4 */
 extern int32_t LibSignatures[MAX_LIB_SIGNATURES];      /* $77EE6 */
-extern int32_t LibConverters[MAX_LIB_SIGNATURES];      /* $77EF6 converter functions */
 
 extern __far char MsgTooManySignatures[];           /* $519A6 */
 
@@ -44,7 +43,7 @@ void RegisterLibSignature(int32_t signature, int32_t converter)
 {
     if (LibSignatureCount < MAX_LIB_SIGNATURES) {
         LibSignatures[LibSignatureCount] = signature;
-        LibConverters[LibSignatureCount] = converter;
+        LibConverters[LibSignatureCount] = (GlibConverter)converter;
         LibSignatureCount++;
     } else {
         ShowError((int32_t)MsgTooManySignatures);
