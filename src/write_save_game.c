@@ -21,10 +21,8 @@
 extern uint8_t PartyX[POSITION_SIZE];      /* $75F20 */
 extern uint8_t PrevGameMode;               /* $7743C */
 extern uint8_t GameMode;                   /* $75B12 */
-extern int16_t  CurrentWallSet;             /* $75F2C */
 extern int16_t  CurrentWallSet2;          /* $75F2E */
 extern struct Player *LoadTarget;    /* $74E24 */
-extern uint8_t *ItemDataBlock;             /* $76E96 used as padding */
 extern uint8_t CharacterSource;            /* $77934 */
 extern uint8_t VaultSlot;                  /* $779E0 slot of the vault file loaded */
 extern uint8_t GameSaved;                 /* $75B42 the game was saved */

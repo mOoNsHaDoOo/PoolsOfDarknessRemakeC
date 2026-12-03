@@ -34,7 +34,7 @@ static void halve_bundle(struct Item *bundle, uint8_t half)
     struct Item *copy;
     struct Item *last;          /* last scroll moved to the copy */
 
-    PoolAlloc((uint8_t *)&copy, sizeof(struct Item), ItemPool);
+    PoolAlloc((uint8_t *)&copy, sizeof(struct Item), &ItemPool);
     *copy = *bundle;
     if (half == 1) {
         /* a single scroll: the new item is the scroll itself */
@@ -90,7 +90,7 @@ void HalveItem(struct Item *item)
         halve_bundle(item, half);
     } else {
         rest = item->quantity - half;
-        PoolAlloc((uint8_t *)&copy, sizeof(struct Item), ItemPool);
+        PoolAlloc((uint8_t *)&copy, sizeof(struct Item), &ItemPool);
         CopyBytes((Player *)item, (Player *)copy, sizeof(struct Item));
         copy->quantity = half;
         copy->readied = 0;

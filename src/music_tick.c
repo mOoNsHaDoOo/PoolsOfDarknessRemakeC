@@ -31,7 +31,6 @@ extern uint8_t MusicEnabled;              /* $77DE2 */
 extern int8_t  MusicTickLock;             /* $73880 1: free (no reentry) */
 
 /* disk messages */
-extern void (*DiskPromptHook)(int16_t kind, int16_t disk, char *text);   /* $7509E */
 extern int8_t  SavedDrawBuffer;                 /* $75096 */
 extern uint8_t SaveDiskLetter;                 /* $73888 letter of the save disk */
 

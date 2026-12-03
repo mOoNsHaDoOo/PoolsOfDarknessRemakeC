@@ -15,7 +15,6 @@
 #define VAULT_IMPORT     'Z'      /* VaultSlot while importing */
 
 extern struct Player *LoadTarget;    /* $74E24 the record ReadImportCharacter fills */
-extern uint8_t PlayerPool[];               /* $772D2 */
 extern uint8_t EffectPool[];               /* $775A2 */
 extern uint8_t PrevAreaStyle;              /* $77AE8 */
 extern uint8_t VaultSlot;                  /* $779E0 */
@@ -43,7 +42,7 @@ int16_t ReadImportParty(int16_t file)
     failed |= FileRead(file, (int32_t)&members, 2) != 2;
 
     for (i = 0; !failed && i < members; i++) {
-        PoolAlloc((uint8_t *)&pl, PLAYER_SIZE, PlayerPool);
+        PoolAlloc((uint8_t *)&pl, PLAYER_SIZE, &PlayerPool);
         LoadTarget = pl;
         failed |= !ReadImportCharacter(file);
         if (pl->control < CONTROL_NPC) {

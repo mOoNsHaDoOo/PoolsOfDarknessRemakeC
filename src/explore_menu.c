@@ -24,7 +24,6 @@ extern uint8_t SquareFlagsHere;         /* $75F24 */
 extern int8_t  DirDX[8], DirDY[8];      /* $71C2C step of each facing */
 extern uint8_t AreaViewMode;            /* the area map is shown instead of the 3D view */
 extern uint8_t BackdropChanged;
-extern char  CheatCode[];               /* program argument that shows any area map */
 extern uint16_t EclPC;                  /* next instruction of the area script */
 extern uint16_t EclEntryAfterStep;      /* where the script goes after a step */
 extern uint8_t CombatMenuAnswered;            /* the party took a step */
@@ -231,7 +230,7 @@ static uint8_t area_menu(uint8_t *highlight)
             case EXPLORE_AREA:
                 /* the map, unless the area hides it (the cheat code shows it) */
                 if (GameVars->hide_coords &&
-                    CompareStrings((uint8_t *)GetProgramArg(3), (uint8_t *)CheatCode) != 0) {
+                    CompareStrings((uint8_t *)GetProgramArg(3), CheatCode) != 0) {
                     ShowMessageLine((int32_t)MsgNotHere, 4, 0);
                 } else {
                     AreaViewMode = !AreaViewMode;

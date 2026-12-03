@@ -21,18 +21,6 @@ struct SndGfxBase {
     uint16_t display_flags;             /* +$CE DisplayFlags: 4 = PAL */
 };
 
-/* struct MsgPort */
-struct SndMsgPort {
-    int32_t  succ, pred;
-    uint8_t  type;                      /* +$08 ln_Type */
-    int8_t   pri;
-    char    *name;
-    uint8_t  flags;                     /* +$0E mp_Flags */
-    uint8_t  sig_bit;
-    void    *sig_task;
-    uint8_t  msg_list[14];              /* +$14 */
-};
-
 /* the memory of the driver (SndMemBlock, $440 bytes) */
 struct SndMemory {
     struct PodIOAudio write_request[12]; /* +$000 the requests that play the samples */

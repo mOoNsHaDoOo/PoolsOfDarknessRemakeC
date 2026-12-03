@@ -8,5 +8,6 @@
 #include "pod_structs.h"
 #include "pod_manual.h"
 #include "pod_protos.h"
+#include "pod_vars.h"
 
 #endif

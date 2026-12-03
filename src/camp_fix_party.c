@@ -18,7 +18,6 @@ extern __far char MsgLoadUnsavedGame[]; /* $12774 */
 /* DATA hunk objects not named yet (addresses of the original) */
 extern uint8_t FixingInCamp;              /* $75B11 AskStopResting: the rest comes from "Fix" */
 extern uint16_t RestSteps;                 /* $75B14 rest steps since the last natural healing */
-extern char  CampPicFileName[];         /* $75B2B picture to show again after the camp */
 extern uint8_t GameSaved;                 /* $75B42 the game has been saved */
 extern uint8_t *TextCampTitle;            /* $733E6 title of the camp screen */
 extern uint8_t *TextQuitGame;             /* $73322 "quit the game?" question */
@@ -106,7 +105,7 @@ void CampFixParty(uint8_t *stopped)
 
     CountHealingSpells(&c.hit_points, &c.resurrection, &c.cure_blindness, &c.stone_to_flesh,
                        &c.remove_curse, &c.raise_dead, &c.neutralize_poison, &c.heal);
-    MoveMem(&RestTimeField, (uint8_t *)&c.saved_rest_time, REST_TIME_SIZE);
+    MoveMem((uint8_t *)&RestTimeField, (uint8_t *)&c.saved_rest_time, REST_TIME_SIZE);
     ComputeHealTime(&c.cure4, &c.cure3, &c.cure2, &c.cure1, &c.hit_points);
     *stopped = fix_rest();
     if (*stopped)
@@ -119,10 +118,10 @@ void CampFixParty(uint8_t *stopped)
     DistributeHealing(&c.hit_points);
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();
-    MoveMem((uint8_t *)&c.saved_rest_time, &RestTimeField, REST_TIME_SIZE);
+    MoveMem((uint8_t *)&c.saved_rest_time, (uint8_t *)&RestTimeField, REST_TIME_SIZE);
 
     /* the other ailments */
-    MoveMem(&RestTimeField, (uint8_t *)&c.saved_rest_time, REST_TIME_SIZE);
+    MoveMem((uint8_t *)&RestTimeField, (uint8_t *)&c.saved_rest_time, REST_TIME_SIZE);
     CountPartyAilments(&c.dead, &c.cursed, &c.blind, &c.enfeebled, &c.poisoned,
                        &c.petrified, &c.drained);
     ComputeCureTime(&c.cursed, &c.blind, &c.poisoned, &c.petrified, &c.enfeebled,
@@ -136,7 +135,7 @@ void CampFixParty(uint8_t *stopped)
             &c.stone_to_flesh, &c.heal, &c.restoration, &c.resurrection);
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();
-    MoveMem((uint8_t *)&c.saved_rest_time, &RestTimeField, REST_TIME_SIZE);
+    MoveMem((uint8_t *)&c.saved_rest_time, (uint8_t *)&RestTimeField, REST_TIME_SIZE);
 }
 
 /*
@@ -157,7 +156,7 @@ void CampMenu(uint8_t *done)
     old_mode = GameMode;
     GameMode = GM_CAMP;
     RestSteps = 0;
-    SetMem(&RestTimeField, REST_TIME_SIZE, 0);
+    SetMem((uint8_t *)&RestTimeField, REST_TIME_SIZE, 0);
     strcpy(CampPicFileName, LoadedPicFileName);
     SavedPicIndex = LoadedPicId;
     RedrawScreen();

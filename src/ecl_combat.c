@@ -40,17 +40,13 @@ extern uint8_t PartyFacing;             /* $75F22 */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PartyGone;               /* $75B43 no member is standing */
 extern uint8_t AreaStyleBigPics[];      /* $71FA3 big picture of each area style */
-extern uint8_t EncounterPicShown[2];            /* $772B8 */
 extern uint8_t YesNoKeys;               /* $772B6 */
 extern uint8_t EventPictureShown;               /* $77433 */
 extern uint8_t PartyListHidden;               /* $77936 */
 extern uint8_t MenuHasKeys;               /* $7695A */
 
 /* treasure */
-extern uint32_t PooledMoney[3];          /* $76C40 the three sums of TREASURE */
-extern struct ItemRecord *ItemDataBlock; /* $76E96 item records of ITEM.DAT */
 extern struct Item *TreasureItems;      /* $76C4C */
-extern uint8_t ItemPool[];              /* $76AE0 */
 #define NO_ITEM            0xff         /* empty record / TREASURE: a random scroll */
 
 /* DAMAGE: bits of the first operand */
@@ -218,7 +214,7 @@ void EclTreasure(void)
         treasure.next = NULL;
         treasure.name[41] = '\0';
         rest = TreasureItems;
-        PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), ItemPool);
+        PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
         *TreasureItems = treasure;
         if (rest != NULL)
             TreasureItems->next = rest;

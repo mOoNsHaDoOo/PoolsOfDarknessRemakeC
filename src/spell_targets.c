@@ -28,7 +28,6 @@ extern uint8_t ItemSpellCount;             /* $77D77 entries of SpellMenuItems *
 extern struct ItemType *ItemTypes;       /* $76968 */
 extern struct Item *ScrollBeingRead;
 #define SpellItem  ScrollBeingRead             /* $77A3E item whose spells are listed / used */
-extern struct Player *LastTradePartner;
 #define LastSpellTarget  LastTradePartner       /* $77A6E target chosen last time */
 /* $72FE6 header line of each spell level, 41 characters each (a table of
  * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */

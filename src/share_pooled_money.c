@@ -11,7 +11,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint32_t PooledMoney[3];         /* $76C40 coins in the pool, per type */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t ShopVisitFlag;            /* the pool is not empty */
 extern __far char MsgOverloaded22[];     /* $3BDE4 */
@@ -83,9 +82,9 @@ void SharePooledMoney(void)
     SetMem((uint8_t *)share, 4, 0);       /* 4 of the 6 bytes (no effect) */
     SetMem((uint8_t *)left, 4, 0);
     for (type = 0; type < COIN_TYPES; type++) {
-        if ((int32_t)PooledMoney[type] > 0) {
-            share[type] = (uint16_t)((int32_t)PooledMoney[type] / members);
-            left[type] = (uint16_t)((int32_t)PooledMoney[type] % members);
+        if (PooledMoney[type] > 0) {
+            share[type] = (uint16_t)(PooledMoney[type] / members);
+            left[type] = (uint16_t)(PooledMoney[type] % members);
         } else {
             share[type] = 0;
             left[type] = 0;
@@ -173,7 +172,7 @@ void TakePooledMoney(struct Player *pl, int32_t amount, int16_t coin_type)
         FlushKeys();
         return;
     }
-    if ((int32_t)PooledMoney[type] < amount)
+    if (PooledMoney[type] < amount)
         amount = PooledMoney[type];
     PooledMoney[type] -= amount;
     PLAYER_COINS(pl)[type] += (uint16_t)amount;

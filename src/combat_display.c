@@ -21,7 +21,6 @@ extern uint8_t MovementRate;               /* $7791C last movement computed (hal
 extern int16_t ReadiedWeight;               /* $77940 weight of the readied items */
 extern int8_t RestInProgress;              /* $75B8A the party is resting */
 extern uint8_t SideCounts[2];              /* $75CF2 combatants standing on each side */
-extern struct MemPool ItemPool;          /* $76AE0 */
 extern char ByteTextBuffer[];            /* $74A26 text of ByteToText */
 extern char WordTextBuffer[];            /* $74A30 text of WordToText */
 extern char LongTextBuffer[];            /* $74A3C text of LongToText */
@@ -495,7 +494,7 @@ void GiveItemCopy(struct Player *pl, struct Item *it)
     struct Item *copy;
     struct Item *last;
 
-    PoolAlloc((uint8_t *)&copy, ITEM_SIZE, (uint8_t *)&ItemPool);
+    PoolAlloc((uint8_t *)&copy, ITEM_SIZE, &ItemPool);
     CopyBytes((Player *)it, (Player *)copy, ITEM_SIZE);
     copy->next = NULL;
     last = pl->items;

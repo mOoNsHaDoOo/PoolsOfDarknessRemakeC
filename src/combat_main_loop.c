@@ -33,7 +33,6 @@ extern uint8_t UndeadMonsterCount;
 extern uint8_t MagicOn;                   /* cheat key: spells without limits */
 extern void (*ChooseSpellTargetsHook)(int16_t, int16_t, uint8_t *);  /* $75CF8 */
 extern void ChooseCombatSpellTargets(int16_t, int16_t, uint8_t *);   /* $1980A */
-extern struct StudyState StudyState;   /* $75B81 */
 extern uint8_t CombatJustEnded;           /* $75E24 a combat has just ended */
 extern uint8_t TurnIsVisible;             /* $75E25 the combatant taking his turn is seen by the party */
 extern uint8_t *TextMagicOn;              /* $733F6 status: magic on */

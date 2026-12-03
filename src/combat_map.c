@@ -69,7 +69,6 @@ extern int8_t CombatantViewY[];           /* $77981 view row of each combatant *
 extern uint8_t GameMode;                  /* $75B12 */
 extern int8_t DemoMode;                   /* $75E23 the demo is running */
 extern uint8_t DemoAbortedFlag;           /* $7502A */
-extern uint16_t ItemPool;                  /* $76AE0 pool of the Item records */
 extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] effects cured as disease */
 
 extern struct CombatTile CombatTileInfo[];  /* $71C3A by terrain code */
@@ -206,7 +205,7 @@ int32_t NewItem(void)
 {
     Item *item;
 
-    PoolAlloc((uint8_t *)&item, sizeof(Item), (uint8_t *)&ItemPool);
+    PoolAlloc((uint8_t *)&item, sizeof(Item), &ItemPool);
     return (int32_t)item;
 }
 
@@ -216,7 +215,7 @@ int32_t NewItem(void)
  */
 void FreeItem(uint8_t *item_ptr)
 {
-    PoolFree((int32_t)*(Item **)item_ptr, sizeof(Item), (uint8_t *)&ItemPool);
+    PoolFree((int32_t)*(Item **)item_ptr, sizeof(Item), &ItemPool);
 }
 
 /*

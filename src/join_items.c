@@ -83,7 +83,7 @@ static void join_scrolls(struct Item *bundle)
 
     if (bundle->type != ITEM_CONTAINER) {
         /* the scroll becomes a bundle holding a copy of itself */
-        PoolAlloc((uint8_t *)&bundle->contents, sizeof(struct Item), ItemPool);
+        PoolAlloc((uint8_t *)&bundle->contents, sizeof(struct Item), &ItemPool);
         last = bundle->contents;
         MoveMem((uint8_t *)bundle, (uint8_t *)last, sizeof(struct Item));
         last->contents = NULL;
@@ -111,7 +111,7 @@ static void join_scrolls(struct Item *bundle)
         if (!(it->type == ITEM_CONTAINER && it->quantity < BUNDLE_MAX &&
               (int16_t)(it->quantity + bundle->quantity) <= BUNDLE_MAX) && !IS_SCROLL(it))
             continue;
-        PoolAlloc((uint8_t *)&last->contents, sizeof(struct Item), ItemPool);
+        PoolAlloc((uint8_t *)&last->contents, sizeof(struct Item), &ItemPool);
         last = last->contents;
         if (it->type == ITEM_CONTAINER) {
             /* another bundle: its chain is appended (its first scroll is

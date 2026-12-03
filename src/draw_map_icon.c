@@ -13,7 +13,6 @@
 extern uint16_t MapIconSetIds[];            /* $731B2 picture block of each icon set */
 extern uint16_t MapIconSetIsDungeon[];      /* $75022 icon set from the dungeon files */
 #define SET_IS_DUNGEON(n)  ((uint8_t)MapIconSetIsDungeon[n])
-extern uint8_t *MapIconSets[];             /* $77A5C pictures of the icon sets */
 extern uint16_t MapIconSetBase[];           /* $71C1C icon number before the first of set n */
 extern uint16_t MapIconSetLast[];           /* $71C24 last icon number of set n */
 extern uint8_t PicFileNumber;                  /* $77A73 set while loading an icon set */
@@ -57,5 +56,5 @@ void FreeMapIconSets(void)
     int16_t i;
 
     for (i = 0; i < ICON_SETS; i++)
-        FreePicture((uint8_t *)&MapIconSets[i]);
+        FreePicture(&MapIconSets[i]);
 }

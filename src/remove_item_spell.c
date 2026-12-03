@@ -16,7 +16,6 @@
 
 extern uint8_t GameMode;
 extern char *SpellNames[];               /* $7250A name of each spell */
-extern uint16_t ItemPool;                   /* $76AE0 pool of the Item records */
 
 extern __far char MsgCastsASpell[];      /* $44814 */
 extern __far char MsgSpellName[];        /* $44822 format: "Spell:" and the name */
@@ -91,7 +90,7 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
         container->next = next;
     }
     if (scroll != NULL)
-        PoolFree((int32_t)scroll, sizeof(struct Item), (uint8_t *)&ItemPool);
+        PoolFree((int32_t)scroll, sizeof(struct Item), &ItemPool);
 }
 
 /*

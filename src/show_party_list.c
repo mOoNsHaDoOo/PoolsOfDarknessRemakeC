@@ -12,7 +12,6 @@
 extern uint8_t GameMode;                   /* $75B12 GM_* */
 extern uint8_t PartyListRow;               /* $7793F last row used by the list */
 extern uint8_t PartyListHidden;                  /* $77936 non zero: the party list is not shown */
-extern struct Player *PartyRowToRedraw;         /* $77938 member whose row PrintPartyRow redraws too */
 extern uint8_t PartyListLeft;                  /* $7793C left column of the list */
 extern uint8_t PartyListTop;                  /* $7793D first row */
 extern uint8_t PartyListRight;                  /* $7793E right column */

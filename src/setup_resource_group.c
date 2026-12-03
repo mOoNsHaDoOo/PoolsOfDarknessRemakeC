@@ -14,10 +14,8 @@
 #define GROUP_NAME_SIZE  14
 #define NO_GROUP         0xff
 
-extern uint8_t ResourceIndex[RESOURCE_IDS];       /* $77DF0 */
 extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
 extern int16_t  ResourceGroupCount;                /* $752BA */
-extern uint8_t ResourceGroupOrder[RESOURCE_IDS];  /* $752BC most recently used first */
 extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
 extern uint8_t *ResourceMemEnd;                   /* $752B6 */
 extern int16_t  PeakResourceGroups;                /* $752B0 */
@@ -52,14 +50,14 @@ int8_t SetupResourceGroup(int32_t name, int16_t id)
     if (id < 0 || id >= RESOURCE_IDS)
         ShowError((int32_t)FmtInvalidGroup, id);
     if (!(ResourceIndex[id] & 0x80))
-        ShowError((int32_t)FmtGroupInUse, id, ResourceGroupNames[(int8_t)ResourceIndex[id]]);
+        ShowError((int32_t)FmtGroupInUse, id, ResourceGroupNames[ResourceIndex[id]]);
     for (g = 0; g < ResourceGroupCount; g++) {
         if (StringsEqualNoCase((uint8_t *)ResourceGroupNames[g], (uint8_t *)base)) {
             /* already loaded: now the most recently used */
-            ResourceIndex[id] = (uint8_t)g;
-            MoveMem(ResourceGroupOrder, &ResourceGroupOrder[1],
-                    FindByteIndex(ResourceGroupOrder, ResourceGroupCount, g));
-            ResourceGroupOrder[0] = (uint8_t)g;
+            ResourceIndex[id] = (int8_t)g;
+            MoveMem((uint8_t *)ResourceGroupOrder, (uint8_t *)&ResourceGroupOrder[1],
+                    FindByteIndex((uint8_t *)ResourceGroupOrder, ResourceGroupCount, g));
+            ResourceGroupOrder[0] = (int8_t)g;
             return 1;
         }
     }
@@ -68,9 +66,9 @@ int8_t SetupResourceGroup(int32_t name, int16_t id)
         return 1;
     }
     strcpy(ResourceGroupNames[ResourceGroupCount], base);
-    ResourceIndex[id] = (uint8_t)ResourceGroupCount;
-    MoveMem(ResourceGroupOrder, &ResourceGroupOrder[1], ResourceGroupCount);
-    ResourceGroupOrder[0] = (uint8_t)ResourceGroupCount;
+    ResourceIndex[id] = (int8_t)ResourceGroupCount;
+    MoveMem((uint8_t *)ResourceGroupOrder, (uint8_t *)&ResourceGroupOrder[1], ResourceGroupCount);
+    ResourceGroupOrder[0] = (int8_t)ResourceGroupCount;
     ResourceGroupCount++;
     ResourceTable[ResourceGroupCount] = ResourceTable[ResourceGroupCount - 1];
     PeakResourceGroups = MaxWord(PeakResourceGroups, ResourceGroupCount);

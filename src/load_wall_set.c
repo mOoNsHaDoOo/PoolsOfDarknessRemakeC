@@ -13,10 +13,8 @@
 #define LOAD_GROUP_WALLS    0x32
 
 extern struct WallDef *WallDefs;        /* $77D78 */
-extern uint8_t *BackdropPicture;          /* $779EC */
 extern uint8_t *SkyGroundPicture;         /* $779F0 */
 extern int8_t SkyGroundFrame;             /* $779F4 */
-extern int16_t CurrentWallSet;             /* $75F2C */
 
 extern int16_t CurrentWallSet2;         /* $75F2E slot the current wall set went into */
 extern uint8_t EventPictureShown;           /* $77433 */
@@ -28,7 +26,7 @@ extern __far char StrWallDefs[];        /* $4BD90 name of the wall definition fi
  */
 void FreeBackdrop(void)
 {
-    FreePicture((uint8_t *)&BackdropPicture);
+    FreePicture(&BackdropPicture);
     FreePicture((uint8_t *)&SkyGroundPicture);
     SkyGroundFrame = 0;
 }

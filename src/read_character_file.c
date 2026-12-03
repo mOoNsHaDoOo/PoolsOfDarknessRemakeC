@@ -77,11 +77,11 @@ int8_t ReadCharacterFile(int16_t file)
     prev = NULL;
     while (more != 0 && !error) {
         if (LoadTarget->items != NULL) {
-            PoolAlloc((uint8_t *)&it->next, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&it->next, sizeof(struct Item), &ItemPool);
             prev = it;
             it = it->next;
         } else {
-            PoolAlloc((uint8_t *)&LoadTarget->items, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&LoadTarget->items, sizeof(struct Item), &ItemPool);
             it = LoadTarget->items;
             prev = NULL;
         }
@@ -104,10 +104,10 @@ int8_t ReadCharacterFile(int16_t file)
                     error = FileRead(file, (int32_t)skip, ITEM_FILE_PART) != ITEM_FILE_PART;
             }
             if (prev != NULL) {
-                PoolFree((int32_t)prev->next, sizeof(struct Item), ItemPool);
+                PoolFree((int32_t)prev->next, sizeof(struct Item), &ItemPool);
                 prev->next = NULL;
             } else {
-                PoolFree((int32_t)LoadTarget->items, sizeof(struct Item), ItemPool);
+                PoolFree((int32_t)LoadTarget->items, sizeof(struct Item), &ItemPool);
                 LoadTarget->items = NULL;
             }
             it = prev;
@@ -115,7 +115,7 @@ int8_t ReadCharacterFile(int16_t file)
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (error)
                     continue;
-                PoolAlloc((uint8_t *)&scroll->contents, sizeof(struct Item), ItemPool);
+                PoolAlloc((uint8_t *)&scroll->contents, sizeof(struct Item), &ItemPool);
                 scroll = scroll->contents;
                 SetMem((uint8_t *)scroll, sizeof(struct Item), 0);
                 error = read_item(file, scroll);
@@ -139,13 +139,13 @@ int8_t ReadCharacterFile(int16_t file)
                     if (scroll != NULL) {
                         gone = scroll;
                         scroll = scroll->contents;
-                        PoolFree((int32_t)gone, sizeof(struct Item), ItemPool);
+                        PoolFree((int32_t)gone, sizeof(struct Item), &ItemPool);
                     }
                 }
             }
             gone = it;
             it = it->next;
-            PoolFree((int32_t)gone, sizeof(struct Item), ItemPool);
+            PoolFree((int32_t)gone, sizeof(struct Item), &ItemPool);
         }
         LoadTarget->items = NULL;
     }

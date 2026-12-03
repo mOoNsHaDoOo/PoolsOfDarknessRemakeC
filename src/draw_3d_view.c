@@ -39,7 +39,6 @@ extern int8_t DirDY[];                    /* $71C35 */
 extern uint8_t EclArea;                   /* $77A0A */
 extern int8_t AreaViewMode;               /* $77432 overhead map instead of the 3D view */
 extern uint8_t SkyColour;                 /* $7792C */
-extern uint8_t *BackdropPicture;          /* $779EC */
 extern uint8_t BackdropChanged;           /* $779F7 */
 
 extern uint8_t SlotFirstSymbol[VIEW_SLOTS];  /* $73814 first symbol of the slot in a wall definition */
@@ -397,7 +396,7 @@ void Draw3DView(int16_t x, int16_t y, int16_t facing)
 void LoadBackdrop(int16_t wall_set)
 {
     SetPictureGroup(PICTURE_GROUP_VIEW);
-    LoadPicture((uint8_t *)StrBackdrop, (uint8_t)wall_set, 0, SkyColour, (uint8_t *)&BackdropPicture);
+    LoadPicture((uint8_t *)StrBackdrop, (uint8_t)wall_set, 0, SkyColour, &BackdropPicture);
     BackdropHookNop();          /* the original passes $90, $20 and the picture data */
     BackdropChanged = 1;
 }

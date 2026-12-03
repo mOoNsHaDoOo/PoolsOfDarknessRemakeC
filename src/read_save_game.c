@@ -20,11 +20,9 @@
 extern uint8_t PartyX[POSITION_SIZE];      /* $75F20 x, y, facing ... of the party */
 extern uint8_t PrevGameMode;               /* $7743C */
 extern uint8_t GameMode;                   /* $75B12 */
-extern int16_t  CurrentWallSet;             /* $75F2C wall sets of the area (0: none) */
 extern int16_t  CurrentWallSet2;          /* $75F2E second wall set */
 extern uint8_t GameLoaded;                /* $77A72 set once a saved game is read */
 extern struct Player *LoadTarget;    /* $74E24 the record ReadCharacterFile fills */
-extern uint8_t PlayerPool[];               /* $772D2 */
 extern uint8_t PrevAreaStyle;              /* $77AE8 */
 extern uint8_t SaveSlotLetter;             /* $77AE9 */
 extern uint8_t VaultSlot;                  /* $779E0 */
@@ -55,11 +53,11 @@ int16_t ReadSaveGame(int16_t file)
     GameLoaded = 1;
     GameVars->party_count = 0;
     for (i = 0; i < members && !failed; i++) {
-        PoolAlloc((uint8_t *)&pl, PLAYER_SIZE, PlayerPool);
+        PoolAlloc((uint8_t *)&pl, PLAYER_SIZE, &PlayerPool);
         LoadTarget = pl;
         failed |= !ReadCharacterFile(file);
         if (failed) {
-            PoolFree((int32_t)pl, PLAYER_SIZE, PlayerPool);
+            PoolFree((int32_t)pl, PLAYER_SIZE, &PlayerPool);
         } else {
             RecalcStats(pl);
             AddToParty(pl);

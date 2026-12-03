@@ -13,7 +13,6 @@ extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made 
 extern uint8_t MovementRate;      /* $7791C movement of the creature this round */
 extern uint8_t  RoundAttacks;  /* $76ACD attacks of the creature this round */
 extern uint8_t  AttackForbidden;  /* $76AD6 the attack misses (set by blink) */
-extern uint8_t  StudyState;  /* $75B81 a party member has aged (checked at rest) */
 extern __far char MsgAges[];    /* $24BE2 */
 
 #define HASTE_AGED      0x20    /* bit of the haste parameter: ageing done */
@@ -58,7 +57,7 @@ void HasteEffect(struct Player *pl, struct Effect *ef, int16_t removing)
         ef->param += HASTE_AGED;
         PlayerMessage(pl, (uint8_t *)MsgAges, 10, 1);
         pl->age++;
-        StudyState = 1;
+        StudyState.year_passed = 1;
     }
     MovementRate *= 2;
     RoundAttacks *= 2;

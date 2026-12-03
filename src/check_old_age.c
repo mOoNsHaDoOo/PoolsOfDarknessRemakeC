@@ -28,7 +28,6 @@ extern uint16_t CloudPool;                 /* $75B92 */
 extern uint8_t EnemySideCount;            /* $75CF3 */
 extern uint32_t CombatTilesetPic;          /* $75CF4 */
 extern void (*ChooseSpellTargetsHook)(int16_t, int16_t, uint8_t *);  /* $75CF8 */
-extern struct StudyState StudyState;   /* $75B81 */
 
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
 

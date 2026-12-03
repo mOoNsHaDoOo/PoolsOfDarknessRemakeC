@@ -17,7 +17,6 @@ extern int8_t  PartyY;                    /* $75F21 */
 extern uint8_t PartyFacing;               /* $75F22 */
 extern uint8_t WallAhead;                 /* $75F23 */
 extern uint8_t SquareFlagsHere;           /* $75F24 */
-extern uint16_t CurrentWallSet;            /* $75F2C */
 extern uint16_t EclPC;                     /* $76EA4 */
 extern uint8_t *EclCode;                  /* $76EA6 */
 extern char  EclStrings[][ECL_STRING_SIZE]; /* $76F6E: string operands */

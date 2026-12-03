@@ -49,10 +49,10 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
         if (platinum >= IDENTIFY_PRICE) {
             paid = 1;
             CurrentPlayer->platinum -= IDENTIFY_PRICE;
-        } else if (PooledMoney + platinum >= IDENTIFY_PRICE) {
+        } else if (PooledMoney[COIN_PLATINUM] + platinum >= IDENTIFY_PRICE) {
             paid = 1;
             CurrentPlayer->platinum = 0;
-            PooledMoney -= IDENTIFY_PRICE - platinum;
+            PooledMoney[COIN_PLATINUM] -= IDENTIFY_PRICE - platinum;
         } else {
             ShowStatus((int32_t)MsgNotEnoughMoney);
             WaitShort();

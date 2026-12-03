@@ -5,21 +5,9 @@
 #ifndef POD_REST_TIME_H
 #define POD_REST_TIME_H
 
-/* units of time (index of the clock and rest time arrays) */
-enum { TU_FRACTION, TU_MINUTES, TU_TENS, TU_HOURS, TU_DAYS, TU_MONTHS, TU_YEARS, TU_COUNT };
-
-/* the rest time of the camp menu (RestTimeField, $757B2; RestMinutes ...
- * RestDays are its words) */
-struct RestTime {
-    uint16_t unit[TU_COUNT];    /* +$00: count of each unit */
-};
-
-/* studying while resting ($75B81) */
-struct StudyState {
-    uint8_t year_passed;        /* +$00: a year has passed (CarryTimeUnits) */
-    uint8_t delay[0x3c];        /* +$01: per party member: rest steps before
-                                 * his next spell is learned */
-};
+/* the time units (TU_*), struct RestTime and struct StudyState are in
+ * pod_shared.h */
+#include "pod_shared.h"
 
 void SetGameTime(int16_t fraction, int16_t minutes, int16_t minutes_tens, int16_t hours, int16_t days,
                  int16_t months, int16_t years);

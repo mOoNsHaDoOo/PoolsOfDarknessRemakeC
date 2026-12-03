@@ -53,7 +53,6 @@ extern uint8_t SavedGameFlags;          /* $77A09 GameVars->flags kept during a 
 extern int8_t PartyX, PartyY;           /* $75F20, $75F21 */
 extern uint8_t SquareFlagsHere;         /* $75F24 */
 extern uint8_t SavedPicIndex;           /* $75B41 */
-extern char CampPicFileName[];                /* $75B2B name of a picture file */
 extern uint8_t ScreenRedrawn;               /* $76EA2 */
 extern uint8_t ExploreFrameDirty;               /* $779C0 */
 extern uint8_t MenuHasKeys;               /* $7695A */

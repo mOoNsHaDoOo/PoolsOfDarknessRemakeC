@@ -46,8 +46,6 @@ extern int8_t  Colours32;                         /* $738E2 32 colour mode */
 extern int8_t  DisplaySuspended;                  /* $738D8 */
 extern struct DisplayScreen *GameScreen[2];     /* $77F06 */
 extern uint8_t *ScreenPlanes[2][PLANES_MAX];      /* $77F0E */
-extern void *ScreenWindow0;                     /* $77F36 */
-extern void *ScreenWindow1;                     /* $77F3E */
 extern int16_t  ScreenRowWords;                    /* $77F3A */
 extern int8_t  DrawBufferIndex;                   /* $755B0 the screen drawn into */
 extern int8_t  VisibleScreen;                     /* $755B1 the screen in front */

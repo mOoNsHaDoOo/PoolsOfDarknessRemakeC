@@ -4,12 +4,7 @@
 #ifndef POD_PIC_FILE_H
 #define POD_PIC_FILE_H
 
-/* what LoadPicFile tells its caller about the picture */
-struct PicInfo {
-    uint8_t  frames;          /* +$00: frames of the animation */
-    uint8_t  has_backdrop;    /* +$01: PIC files: frame 1 is the backdrop */
-    uint8_t *picture;         /* +$02: the picture loaded */
-};
+#include "pod_shared.h"           /* struct PicInfo */
 
 int8_t IsOdd(int16_t value);
 void CopyBytes(void *from, void *to, int16_t length);

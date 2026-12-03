@@ -19,10 +19,8 @@
 #define SEEK_FROM_HERE   1
 #define SEEK_FROM_END    2
 
-extern uint8_t ResourceIndex[RESOURCE_IDS];       /* $77DF0 */
 extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
 extern int16_t  ResourceGroupCount;                /* $752BA */
-extern uint8_t ResourceGroupOrder[RESOURCE_IDS];  /* $752BC */
 extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
 extern uint8_t *ResourceMemEnd;                   /* $752B6 */
 extern int32_t  ResourceMinFree;                   /* $752B2 */
@@ -64,11 +62,11 @@ void DropLastGroup(void)
     ResourceGroupCount--;
     id = 0;
     do {
-        if ((int8_t)ResourceIndex[id] == ResourceGroupCount)
+        if (ResourceIndex[id] == ResourceGroupCount)
             ResourceIndex[id] = NO_GROUP;
         id++;
     } while (id < RESOURCE_IDS);
-    MoveMem(&ResourceGroupOrder[1], ResourceGroupOrder, ResourceGroupCount);
+    MoveMem((uint8_t *)&ResourceGroupOrder[1], (uint8_t *)ResourceGroupOrder, ResourceGroupCount);
 }
 
 /*
@@ -94,7 +92,7 @@ void ResetResources(uint8_t *name)
 
     if (name == NULL) {
         ResourceGroupCount = 0;
-        SetMem(ResourceIndex, sizeof(ResourceIndex), -1);
+        SetMem((uint8_t *)ResourceIndex, sizeof(ResourceIndex), -1);
         return;
     }
     FilePartOf(name, (int32_t)base);
@@ -155,7 +153,7 @@ void LoadResourceFile(int16_t disk, uint8_t *name, int16_t id)
 int32_t ResourceAddr(int16_t id)
 {
     CheckResourceId(id);
-    return (int32_t)ResourceTable[(int8_t)ResourceIndex[id]];
+    return (int32_t)ResourceTable[ResourceIndex[id]];
 }
 
 /*
@@ -172,7 +170,7 @@ int32_t ResourceSize(int16_t id)
         size = ResourceMemEnd - ResourceTable[0];
         if (id != RES_AREA_SIZE) {
             for (g = 0; g < ResourceGroupCount; g++) {
-                if (FindByteIndex(ResourceIndex, RESOURCE_IDS, g) < RESOURCE_IDS)
+                if (FindByteIndex((uint8_t *)ResourceIndex, RESOURCE_IDS, g) < RESOURCE_IDS)
                     size -= ResourceTable[g + 1] - ResourceTable[g];
             }
         }
@@ -180,7 +178,7 @@ int32_t ResourceSize(int16_t id)
     }
     if (id >= RESOURCE_IDS || (ResourceIndex[id] & 0x80))
         return 0;
-    return ResourceTable[(int8_t)ResourceIndex[id] + 1] - ResourceTable[(int8_t)ResourceIndex[id]];
+    return ResourceTable[ResourceIndex[id] + 1] - ResourceTable[ResourceIndex[id]];
 }
 
 /*
@@ -197,7 +195,7 @@ int32_t ResizeResourceGroup(int16_t id, int32_t delta)
     if (delta != 0) {
         if (delta > 0 && !EnsureFarMemory(delta))
             return 0;
-        g = (int8_t)ResourceIndex[id] + 1;
+        g = ResourceIndex[id] + 1;
         if (g < ResourceGroupCount)
             ResourceMoveBytes((void *)ResourceTable[g], (void *)(ResourceTable[g] + delta),
                               ResourceTable[ResourceGroupCount] - ResourceTable[g]);

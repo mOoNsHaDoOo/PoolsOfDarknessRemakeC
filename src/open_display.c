@@ -17,8 +17,6 @@ extern uint16_t BlackPalette[32];                     /* an all-black palette */
 extern uint16_t Palette[32];                       /* $7398C */
 extern struct DisplayScreen *GameScreen[2];     /* $77F06 the two screens */
 extern uint8_t *ScreenPlanes[2][SCREEN_PLANES_MAX]; /* $77F0E their bitplanes */
-extern void *ScreenWindow0;                     /* $77F36 */
-extern void *ScreenWindow1;                     /* $77F3E */
 extern uint16_t ScreenRowWords;                    /* $77F3A */
 extern uint8_t NarrowRows;                         /* set when the display is open */
 extern uint8_t DrawHiddenFlag;                    /* $755B2 */

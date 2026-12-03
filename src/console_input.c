@@ -33,8 +33,6 @@ extern struct PointerSprite *BlankPointerData;  /* $75776 an empty sprite */
 extern int16_t PointerXOffset;             /* $75774 */
 extern int16_t PointerYOffset;             /* $75772 */
 extern int16_t PointerShowCount;           /* $77F8E shown when > 0 */
-extern int32_t ScreenWindow0;              /* $77F36 */
-extern int32_t ScreenWindow1;              /* $77F3E */
 extern uint16_t DefaultPointer[32];             /* $73F64 the arrow pointer (16 lines, 2 planes) */
 
 /* input.device */
@@ -84,7 +82,7 @@ extern __far char StrCursorOff2[];      /* $5A2D9 */
 #define DEL             0x7f
 
 #define SET_POINTER(window, image, h, w) \
-    SetPointer(window, (int32_t)(image), h, w, PointerXOffset, PointerYOffset)
+    SetPointer((int32_t)(window), (int32_t)(image), h, w, PointerXOffset, PointerYOffset)
 
 /*
  * StartInput   [$59b56]
@@ -120,8 +118,8 @@ void CloseInput(void)
 void HidePointer(void)
 {
     if (--PointerShowCount == 0) {
-        SetPointer(ScreenWindow0, (int32_t)BlankPointerData, 1, 1, 0, 0);
-        SetPointer(ScreenWindow1, (int32_t)BlankPointerData, 1, 1, 0, 0);
+        SetPointer((int32_t)ScreenWindow0, (int32_t)BlankPointerData, 1, 1, 0, 0);
+        SetPointer((int32_t)ScreenWindow1, (int32_t)BlankPointerData, 1, 1, 0, 0);
     }
 }
 
@@ -427,7 +425,7 @@ void OpenConsole(void)
 
     port = CreatePort(NULL, 0);
     ConsoleRequest1 = CreateStdIO(port);
-    ConsoleRequest1->data = (void *)ScreenWindow1;
+    ConsoleRequest1->data = ScreenWindow1;
     ConsoleRequest1->io_length = WINDOW_SIZE;
     OpenDevice((int32_t)StrConsoleDevice, 0, (int32_t)ConsoleRequest1, 0);
     ConsoleWrite((uint8_t *)ConsoleRequest1, (int32_t)StrCursorOff, 4);
@@ -450,7 +448,7 @@ void OpenConsole(void)
 
     port = CreatePort(NULL, 0);
     ConsoleRequest2 = CreateStdIO(port);
-    ConsoleRequest2->data = (void *)ScreenWindow0;
+    ConsoleRequest2->data = ScreenWindow0;
     ConsoleRequest2->io_length = WINDOW_SIZE;
     OpenDevice((int32_t)StrConsoleDevice2, 0, (int32_t)ConsoleRequest2, 0);
     ConsoleWrite((uint8_t *)ConsoleRequest2, (int32_t)StrCursorOff2, 4);

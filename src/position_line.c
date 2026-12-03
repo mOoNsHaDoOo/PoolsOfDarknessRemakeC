@@ -17,7 +17,6 @@ extern uint8_t PartyX;                     /* $75F20 */
 extern uint8_t PartyY;                     /* $75F21 */
 extern uint8_t PartyFacing;                /* $75F22 */
 extern struct DirectionName DirectionNames[8];  /* $71BFA "N", "NE", ... */
-extern struct PictureSlot *EventPicture; /* $77434 the event picture */
 extern uint8_t ScreenRedrawn;                  /* $76EA2 the screen has been redrawn */
 extern uint8_t EventPictureShown;                  /* $77433 an event picture is shown */
 extern uint8_t ShopShows3DView;                  /* $779BF the shop frame shows the 3D view */
@@ -123,7 +122,7 @@ void RedrawScreen(void)
         break;
     case GM_CAMP:
         DrawExploreFrame();
-        LoadPicFile((uint8_t *)MsgPicCamp, 0x80, 0, (uint8_t *)&EventPicture);
+        LoadPicFile((uint8_t *)MsgPicCamp, 0x80, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
         ShowPositionLine();
@@ -142,7 +141,7 @@ void RedrawScreen(void)
         break;
     case GM_AFTER_COMBAT:
         DrawExploreFrame();
-        LoadPicFile((uint8_t *)MsgPicAfterCombat, 0x81, 0, (uint8_t *)&EventPicture);
+        LoadPicFile((uint8_t *)MsgPicAfterCombat, 0x81, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
         EventPictureShown = 1;

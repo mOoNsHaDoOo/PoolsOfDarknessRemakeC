@@ -13,12 +13,10 @@ extern __far char NameItemDat[];        /* $2DDB6 */
 #define DISK_GROUP          0x31
 
 extern uint8_t *EclCode;                /* $76EA6 ECL program, indexed by ECL address */
-extern struct ItemRecord *ItemDataBlock; /* $76E96 records of ITEM.DAT */
 
 extern uint8_t PartyX;                  /* $75F20 */
 extern uint8_t PartyY;                  /* $75F21 */
 extern uint8_t PartyFacing;             /* $75F22 */
-extern uint8_t CurrentWallSet[];        /* $75F2C */
 extern uint16_t EclPC;                  /* $76EA4 */
 extern uint8_t GameMode;                /* $75B12 GM_ constants */
 extern uint8_t PrevGameMode;            /* $7743C */
@@ -38,10 +36,9 @@ extern uint8_t BigPicId;                /* $76951 */
 extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
 
 /* other state without a name yet (also set by InitGame) */
-extern int32_t  PartyRowToRedraw;
 extern uint8_t PartyListKeys, CombatJustEnded, TurnIsVisible, YesNoKeys, EncounterSpriteLoaded;
-extern uint8_t ReadingRecord, CampPicFileName, GameSaved;
-extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, PartyListHidden, StudyState;
+extern uint8_t ReadingRecord, GameSaved;
+extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, PartyListHidden;
 
 /* data without a name before (names given for this module) */
 extern uint8_t Unused77A01;             /* $77A01 only cleared at the start */
@@ -71,13 +68,13 @@ void ResetGameState(void)
     PartyY = 13;
     PartyFacing = 2;
     PartyListKeys = 1;
-    ClearMem((int32_t)CurrentWallSet, 4);
+    ClearMem((int32_t)&CurrentWallSet, 4);   /* and CurrentWallSet2 */
     CombatJustEnded = 1;
     GameJustLoaded = 0;
     RestEncounterCounter = 0;
     PartyList = NULL;
     CurrentPlayer = NULL;
-    PartyRowToRedraw = 0;
+    PartyRowToRedraw = NULL;
     EclPC = 0x8000;
     GameVars->game_speed = 4;
     AreaViewMode = 0;
@@ -93,7 +90,7 @@ void ResetGameState(void)
     EncounterSpriteLoaded = 0;
     ReadingRecord = 0;
     LoadedPicFileName[0] = '\0';
-    CampPicFileName = 0;
+    CampPicFileName[0] = '\0';
     LoadedPicId = 0xff;
     SavedPicIndex = 0xff;
     GameSaved = 0;
@@ -114,7 +111,7 @@ void ResetGameState(void)
     PrevKeyToStart = 0;
     PlayerChoiceMode = 0;
     PartyListHidden = 0;
-    StudyState = 0;
+    StudyState.year_passed = 0;
     MonstersLoaded = 0;
 }
 

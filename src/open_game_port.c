@@ -22,7 +22,6 @@
 #define IECODE_LBUTTON     0x68
 #define IECODE_LBUTTON_UP  0xe8
 
-extern struct TaskData *MusicTask;          /* $755E4 */
 extern uint8_t *MusicTaskStack;               /* $755E0 */
 extern int8_t  MusicTaskAlive;                /* $755DA */
 extern int8_t  MusicTaskRun;                  /* $755DB */

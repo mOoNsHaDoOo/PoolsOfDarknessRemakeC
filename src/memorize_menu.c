@@ -37,7 +37,7 @@ void ComputeRestTime(uint8_t *result)
     RestMinutes       = minutes % 10;
 
     *result = (uint8_t)AskStopResting(1);
-    SetMem(&RestTimeField, 0xe, 0);
+    SetMem((uint8_t *)&RestTimeField, sizeof(RestTimeField), 0);
     ShowPositionLine();
 }
 

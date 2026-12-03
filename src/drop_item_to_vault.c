@@ -106,10 +106,10 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
         WaitShort();
         /* a copy of the item at the end of the vault list */
         if (TreasureItems == NULL) {
-            PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
             FreeingItem = TreasureItems;
         } else {
-            PoolAlloc((uint8_t *)&FreeingItem->next, sizeof(struct Item), ItemPool);
+            PoolAlloc((uint8_t *)&FreeingItem->next, sizeof(struct Item), &ItemPool);
             FreeingItem = FreeingItem->next;
         }
         *FreeingItem = *item;

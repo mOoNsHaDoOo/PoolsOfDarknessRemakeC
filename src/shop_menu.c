@@ -16,7 +16,6 @@ enum { SHOP_BUY, SHOP_VIEW, SHOP_TAKE, SHOP_POOL, SHOP_SHARE, SHOP_APPRAISE, SHO
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PrevGameMode;            /* $7743C */
 extern Item *TreasureItems;             /* $76C4C goods of the shop */
-extern struct ShopFunds PooledMoney;    /* $76C40 */
 extern uint8_t ShopShows3DView;             /* $779BF cleared while the screen is redrawn */
 extern uint8_t ShopVisitFlag;           /* $77A3C cleared on entering the shop */
 extern uint8_t *ShopMenuText;           /* $7355A entries of the shop menu */
@@ -57,7 +56,7 @@ void ShopMenu(void)
     RedrawScreen();
     ShopShows3DView = 1;
     ShowPartyList(CurrentPlayer);
-    ClearMem((int32_t)&PooledMoney, sizeof(struct ShopFunds));
+    ClearMem((int32_t)PooledMoney, sizeof(PooledMoney));
     ShopVisitFlag = 0;
     leave = 0;
     for (it = TreasureItems; it != NULL; it = it->next)

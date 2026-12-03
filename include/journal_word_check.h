@@ -12,15 +12,6 @@ struct JournalQuestion {
     uint8_t *word[3];             /* +$08: the scrambled words */
 };
 
-/* marks set while the check runs (DATA $77924, cleared at the start) */
-struct JournalAnswers {
-    uint8_t unused;               /* +$00: only cleared */
-    uint8_t asking;               /* +$01: a question was chosen */
-    uint8_t answered;             /* +$02: the player typed an answer */
-    uint8_t checking;             /* +$03: the tries are over */
-    uint8_t checked;              /* +$04: the answer was compared */
-};
-
 int8_t JournalWordCheck(void);
 
 #endif

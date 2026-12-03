@@ -14,7 +14,6 @@
 extern int8_t   BigPicId;               /* $76951 */
 extern uint8_t *BigPicture;             /* $77A4A */
 extern int8_t   LastBigPicId;           /* last big picture asked for */
-extern uint32_t  PooledMoney[3];        /* $76C40 coins in the pool, per type */
 extern struct Item *TreasureItems;      /* $76C4C */
 extern struct Item *LastThrownItem;     /* $76954 */
 extern uint8_t  PartyGone;              /* $75B43 the party is lost (no one left) */
@@ -190,8 +189,8 @@ void CollectMonsterLoot(int32_t *experience)
     }
 
     total += PooledMoney[0] * 2;
-    total += (int32_t)PooledMoney[1] * 250;
-    total += (int32_t)PooledMoney[2] * 2200;
+    total += PooledMoney[1] * 250;
+    total += PooledMoney[2] * 2200;
     for (it = TreasureItems; it != NULL && it != LastThrownItem; it = it->next) {
         if (it->bonus > 0)
             total += (int16_t)(it->bonus * 400);

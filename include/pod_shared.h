@@ -115,6 +115,71 @@ struct MemPool {
 };
 
 /* ------------------------------------------------------------------ */
+/* items                                                               */
+/* ------------------------------------------------------------------ */
+
+/* A record of ITEM.DAT (20 bytes): the part of an Item from Item.type
+ * on; the treasure and shop commands and the starting equipment copy it
+ * there.  ItemDataBlock holds ITEM_RECORDS of them; the file fills them
+ * from record 1 on. */
+struct ItemRecord {
+    uint8_t  type;                      /* +$00 $FF: empty record */
+    uint8_t  pad_01;
+    uint8_t  name_word[3];              /* +$02 */
+    int8_t   bonus;                     /* +$05 */
+    int8_t   save_bonus;                /* +$06 */
+    uint8_t  readied;                   /* +$07 */
+    uint8_t  ident_flags;               /* +$08 */
+    uint8_t  cursed;                    /* +$09 */
+    uint16_t weight;                    /* +$0A */
+    uint8_t  quantity;                  /* +$0C */
+    uint8_t  pad_0d;
+    uint16_t value;                     /* +$0E */
+    uint8_t  spell_slot[4];             /* +$10 */
+};
+
+/* ------------------------------------------------------------------ */
+/* ECL scripts                                                         */
+/* ------------------------------------------------------------------ */
+
+/* a node of the GOSUB return stack (6 bytes, from EclStackPool) */
+struct EclReturn {
+    uint16_t return_pc;                 /* +$00 where RETURN goes back to */
+    struct EclReturn *next;             /* +$02 the node below */
+};
+
+/* the marks set while the journal word check runs (JournalAnswers[5],
+ * $77924; cleared at the start of the check); the game quits unless
+ * marks 1..3 are set */
+#define JA_UNUSED    0                  /* only cleared */
+#define JA_ASKING    1                  /* a question was chosen */
+#define JA_ANSWERED  2                  /* the player typed an answer */
+#define JA_CHECKING  3                  /* the tries are over */
+#define JA_CHECKED   4                  /* the answer was compared */
+#define JA_MARKS     5
+
+/* ------------------------------------------------------------------ */
+/* time and rest                                                       */
+/* ------------------------------------------------------------------ */
+
+/* units of time (index of the clock and rest time arrays) */
+enum { TU_FRACTION, TU_MINUTES, TU_TENS, TU_HOURS, TU_DAYS, TU_MONTHS, TU_YEARS, TU_COUNT };
+
+/* the rest time of the camp menu (RestTimeField, $757B2; RestMinutes ...
+ * are names of its words) */
+struct RestTime {
+    uint16_t unit[TU_COUNT];            /* +$00 count of each unit (TU_*) */
+};
+
+/* studying while resting (StudyState, $75B81) */
+struct StudyState {
+    uint8_t  year_passed;               /* +$00 a party member has aged a year
+                                         *      (CarryTimeUnits, haste) */
+    uint8_t  delay[8];                  /* +$01 per party member (from 1): rest
+                                         *      steps before his next spell is learned */
+};
+
+/* ------------------------------------------------------------------ */
 /* pictures and lists                                                  */
 /* ------------------------------------------------------------------ */
 
@@ -124,6 +189,19 @@ struct PictureSlot {
     int16_t  entry;                     /* +$02 entry of the glib shown (palette) */
     int16_t  unused;
 };
+
+/* what LoadPicFile tells its caller about the picture (EventPicture,
+ * $77434) */
+struct PicInfo {
+    uint8_t  frames;                    /* +$00 frames of the animation */
+    uint8_t  has_backdrop;              /* +$01 PIC files: frame 1 is the backdrop */
+    uint8_t *picture;                   /* +$02 the picture loaded */
+};
+
+/* the converter registered with a library signature (LibConverters):
+ * prepares a loaded archive; (group, offset of the entry in the group,
+ * size), returns the new size of the entry, < 0 on failure */
+typedef int32_t (*GlibConverter)(int16_t group, int32_t offset, int32_t size);
 
 /* a scrolling list of entries (ListBoxRun) */
 struct ListBox {
@@ -287,6 +365,42 @@ struct SndVoice {
  * builds it with LSL.L, which counts modulo 64, so n = 32..63 gives no
  * bit (sic; the game only uses channels 0..3) */
 #define CHANNEL_BIT(n)  (((n) & 0x20) ? 0L : 1L << ((n) & 0x1f))
+
+/* exec struct List: the message list of a port */
+struct SndMsgList {
+    void    *head;                      /* +$00 lh_Head */
+    void    *tail;                      /* +$04 lh_Tail */
+    void    *tail_pred;                 /* +$08 lh_TailPred */
+    uint8_t  type;                      /* +$0C lh_Type */
+    uint8_t  pad;
+};
+
+/* exec struct MsgPort ($22 bytes): the reply ports of the driver
+ * (SndReplyPort, SndReplyPort2) */
+struct SndMsgPort {
+    int32_t  succ, pred;                /* +$00 ln_Succ, ln_Pred */
+    uint8_t  type;                      /* +$08 ln_Type */
+    int8_t   pri;                       /* +$09 ln_Pri */
+    char    *name;                      /* +$0A ln_Name */
+    uint8_t  flags;                     /* +$0E mp_Flags */
+    uint8_t  sig_bit;                   /* +$0F mp_SigBit */
+    void    *sig_task;                  /* +$10 mp_SigTask */
+    struct SndMsgList msg_list;         /* +$14 mp_MsgList */
+};
+
+/* exec struct Task ($5C bytes): the music task (MusicTask) */
+struct TaskData {
+    uint8_t  node_links[8];             /* +$00 ln_Succ, ln_Pred */
+    uint8_t  node_type;                 /* +$08 NT_TASK */
+    int8_t   node_pri;                  /* +$09 */
+    char    *node_name;                 /* +$0A */
+    uint8_t  state[0x36 - 0x0e];        /* +$0E flags, signals, traps */
+    void    *sp_reg;                    /* +$36 initial stack pointer */
+    void    *sp_lower;                  /* +$3A */
+    void    *sp_upper;                  /* +$3E */
+    uint8_t  rest[0x5c - 0x42];         /* +$42 switch, launch, memory list, user data */
+};
+#define NT_TASK  1
 
 /* the head of the audio.device base (SndAudioDevice) */
 struct SndDeviceBase {

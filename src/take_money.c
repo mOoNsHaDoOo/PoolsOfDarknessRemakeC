@@ -10,7 +10,6 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint32_t PooledMoney[3];         /* $76C40 coins in the pool, per type */
 extern uint8_t ShopVisitFlag;            /* the pool is not empty */
 extern char *CoinNames[3];              /* names of the coins */
 extern char *TextHowMany;               /* "How many " */
@@ -47,7 +46,7 @@ void TakeMoney(void)
         list = NULL;
         selected = NULL;
         for (type = 0; type < COIN_TYPES; type++) {
-            if ((int32_t)PooledMoney[type] <= 0)
+            if (PooledMoney[type] <= 0)
                 continue;
             if (list == NULL) {
                 PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
@@ -83,7 +82,7 @@ void TakeMoney(void)
             ShopVisitFlag = 0;
             done = 1;
             for (type = 0; type < COIN_TYPES; type++) {
-                if ((int32_t)PooledMoney[type] > 0) {
+                if (PooledMoney[type] > 0) {
                     ShopVisitFlag = 1;
                     done = 0;
                 }
