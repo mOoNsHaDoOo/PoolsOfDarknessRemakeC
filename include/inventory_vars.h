@@ -23,7 +23,6 @@ struct SpellSlots {
 
 /* game state */
 extern uint8_t  GameMode;               /* $75B12 GM_* */
-extern uint8_t  TextRow;                /* $76AD4 row of the message area */
 extern struct Player *SheetPlayer;      /* $77AE4 character of the sheet shown */
 extern int32_t  PooledMoney;            /* $76C40 platinum of the party pool */
 extern struct Player *LastTradePartner; /* $77A6E member chosen for the last trade */
@@ -66,7 +65,6 @@ extern char    *TextYour;               /* $732EE */
 extern char    *TextGoneForever;        /* $732F2 */
 extern char    *TextMustBeReadied;      /* $732F6 */
 extern char    *PickMenuTitle;          /* $73492 */
-extern char    *ChoiceMenuText;     /* $734E6 entries "Select Exit" */
 extern char    *ItemMenuText;           /* $73512 entries of the item menu */
 
 /* list box, mouse */

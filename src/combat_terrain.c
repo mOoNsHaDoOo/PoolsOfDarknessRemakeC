@@ -27,8 +27,6 @@ extern long __builtin_getreg(int);
 extern struct CombatantTable Combatants; /* $75E2A */
 extern int8_t CombatMapOffsetX;           /* $75F1E dungeon square being drawn, from the party */
 extern int8_t CombatMapOffsetY;           /* $75F1F */
-extern int8_t PartyX;                     /* $75F20 */
-extern int8_t PartyY;                     /* $75F21 */
 extern uint16_t CurrentWallSet;            /* $75F2C */
 extern int8_t DirDX[8];                   /* $71C2C step of each direction */
 extern int8_t DirDY[8];                   /* $71C35 */

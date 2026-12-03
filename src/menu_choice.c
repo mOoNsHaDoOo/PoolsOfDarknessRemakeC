@@ -45,12 +45,10 @@ extern uint8_t PartyListReclick;           /* $72362 */
 extern int16_t  PartyListX;                 /* $77930 */
 extern int16_t  PartyListY;                 /* $77932 */
 extern uint8_t GameMode;                   /* $75B12 */
-extern uint8_t BigPicId;                   /* $76951 */
 extern uint8_t LoadedPicId;                /* $75B40 */
 extern uint8_t PicLastFrame;               /* $77AB8 */
 extern uint8_t PicAnimFrame;               /* $77AB9 */
 extern uint8_t AnimLoopStart;              /* $77AB7 */
-extern int8_t  ModifyField;                /* $72368 */
 extern TextLine *ListMenuCurrentEntry;   /* $74E30 */
 extern uint8_t MenuBarDrawn;              /* $74F2C PrepareMenuBar drew the bar again */
 extern int16_t TargetMapClickX;           /* $74F88 */
@@ -596,7 +594,7 @@ int8_t ListMenu(int32_t prompt, int32_t hotkeys, int16_t left, int16_t top, int1
  */
 void SelectModifyField(int16_t field)
 {
-    int8_t new_field = (int8_t)field;
+    uint8_t new_field = (uint8_t)field;
 
     if (new_field == FIELD_NAME && ModifyField != FIELD_NAME) {
         HidePointer();

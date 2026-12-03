@@ -13,15 +13,11 @@
 #include "pod_keys.h"
 
 extern uint8_t *TextPressToContinue;                /* $731BA "press to continue" text */
-extern uint8_t *ContinueChoiceText;                /* $731BE the same, as a menu entry */
 extern uint8_t *SelectTitlePtr;           /* $734E2 title of the list menus */
 extern uint8_t GameMode;                  /* $75B12 */
-extern int8_t  PartyX;                    /* $75F20 */
-extern int8_t  PartyY;                    /* $75F21 */
 extern uint8_t PartyFacing;               /* $75F22 */
 extern uint8_t WallAhead;                 /* $75F23 */
 extern uint8_t SquareFlagsHere;           /* $75F24 */
-extern uint8_t TextRow;                   /* $76AD4 */
 extern uint16_t EclPC;                     /* $76EA4 */
 extern uint8_t *EclCode;                  /* $76EA6 */
 extern uint8_t EclOperandLo[];            /* $76EEB */

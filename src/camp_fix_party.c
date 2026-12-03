@@ -21,7 +21,6 @@ extern uint16_t RestSteps;                 /* $75B14 rest steps since the last n
 extern char  CampPicFileName[];         /* $75B2B picture to show again after the camp */
 extern uint8_t GameSaved;                 /* $75B42 the game has been saved */
 extern uint8_t *TextCampTitle;            /* $733E6 title of the camp screen */
-extern uint8_t *TextQuitGame;             /* $73322 "quit the game?" question */
 extern uint8_t *CampMenuText;             /* $7359A entries of the camp menu */
 extern uint8_t GameMode;                  /* $75B12 GM_ constants */
 extern char  LoadedPicFileName[];       /* $75B16 */
@@ -215,7 +214,7 @@ void CampMenu(uint8_t *done)
             break;
         case CAMP_SAVE:
             ChooseSaveSlot();
-            if (AskYesNo(TextQuitGame))
+            if (AskYesNo((uint8_t *)TextQuitGame))
                 QuitGame();
             break;
         }

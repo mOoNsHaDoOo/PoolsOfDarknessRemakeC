@@ -41,22 +41,15 @@ extern uint8_t CurrentWallSet[];        /* $75F2C */
 extern char LoadedPicFileName[];        /* $75B16 */
 extern uint8_t LoadedPicId;             /* $75B40 */
 extern uint8_t SavedPicIndex;           /* $75B41 */
-extern uint8_t BigPicId;                /* $76951 */
-extern uint8_t SkyGroundFrame;          /* $779F4 */
 extern uint8_t BackdropChanged;         /* $779F7 */
 
 /* position and modes */
-extern uint8_t PartyX;                  /* $75F20 */
-extern uint8_t PartyY;                  /* $75F21 */
 extern uint8_t PartyFacing;             /* $75F22 */
 extern uint16_t EclPC;                  /* $76EA4 */
 extern uint8_t GameMode;                /* $75B12 GM_ constants */
 extern uint8_t PrevGameMode;            /* $7743C */
-extern uint8_t DemoMode;                /* $75E23 */
-extern uint8_t AreaViewMode;            /* $77432 */
 extern uint8_t GameJustLoaded;          /* $772D0 */
 extern uint8_t SavedGameFlags;          /* $77A09 */
-extern uint8_t RestInProgress;          /* $75B8A */
 extern uint16_t RestEncounterCounter;   /* $75B8C */
 extern uint8_t PartyGone;               /* $75B43 */
 extern uint8_t MonstersLoaded;          /* $779CC */
@@ -66,8 +59,8 @@ extern struct Item *TreasureItems;      /* $76C4C */
 
 /* other state without a name yet */
 extern int32_t  LastTradePartner, PartyRowToRedraw;
-extern uint8_t PrevSkyGroundFrame, BackdropShown, GameLoaded, CombatJustEnded, TurnIsVisible;
-extern uint8_t YesNoKeys, EncounterSpriteLoaded, ReadingRecord, CampPicFileName, GameSaved;
+extern uint8_t BackdropShown, GameLoaded, CombatJustEnded, TurnIsVisible;
+extern uint8_t EncounterSpriteLoaded, ReadingRecord, CampPicFileName, GameSaved;
 extern uint8_t FixingInCamp, ViewRedrawFlag, PartyListHidden;
 extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, StudyState;
 
@@ -178,7 +171,7 @@ void InitGame(void)
     SetMem(EventPicture, 6, 0);
     BigPicture = NULL;
     TreasureItems = NULL;
-    SetMem(&PartyX, 6, 0);
+    SetMem((uint8_t *)&PartyX, 6, 0);
     PartyX = 7;
     PartyY = 13;
     PartyFacing = 0;

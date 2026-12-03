@@ -12,7 +12,6 @@
 
 extern char *FireShieldTitle;           /* $7348A title of the choice */
 extern uint8_t *FireShieldMenuText;     /* $734FE entries: hot, cold */
-extern uint8_t *FireShieldQuitText;     /* $732AA question when nothing was chosen */
 extern __far char MsgHotShield[];       /* $42AFC */
 extern __far char NoMsgHotShield[];     /* $42B09 "" */
 extern __far char MsgColdShield[];      /* $42B0A */
@@ -52,7 +51,7 @@ void SpellFireShield(void)
             done = 1;
             break;
         default:
-            done = AskYesNo(FireShieldQuitText);
+            done = AskYesNo((uint8_t *)FireShieldQuitText);
             break;
         }
     } while (!done);

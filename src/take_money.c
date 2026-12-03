@@ -17,7 +17,6 @@ extern char *TextHowMany;               /* "How many " */
 extern char *TextWillYouTake;           /* "... will you take?" */
 extern char *TextHowMuch;               /* "How much " */
 extern char *TextSelectCoin;           /* title: select the type of coin */
-extern char *ChoiceMenuText;            /* menu: "Select Exit" */
 extern __far char FmtPoolAmount[];      /* $3C0BA "%ld" */
 extern __far char FmtCoinLine3[];        /* $3C0BE "%s %s" */
 extern __far char FmtHowMany[];         /* $3C0C4 "%s%s%s" */

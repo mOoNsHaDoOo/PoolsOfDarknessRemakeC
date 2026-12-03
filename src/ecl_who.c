@@ -15,7 +15,6 @@ extern char EclStrings[][40];           /* $76F6E string operands, from [1] */
 #define EclStringBuffer    EclStrings[1]
 extern uint16_t EclPC;                  /* $76EA4 */
 
-extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 extern uint8_t PartyListHidden;               /* $77936 */
 extern uint8_t ExploreFrameDirty;               /* $779C0 */

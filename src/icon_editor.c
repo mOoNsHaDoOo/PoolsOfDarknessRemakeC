@@ -17,7 +17,6 @@
 extern uint8_t IconEditorDone;            /* $74994 leave the editor */
 extern struct Player *IconSpareCopy;    /* $74996 spare copy of the character (undo) */
 extern struct Player *IconUndoBuffer;   /* $7499A the character when the editor started */
-extern int16_t  EditorTextColour;          /* $7499E */
 extern int16_t  IconColourChoice;          /* $749AC colour gadget chosen (1..12) */
 extern uint16_t IconColourSlot;            /* $749AE part of the icon (index of icon_colour) */
 extern uint16_t IconColourNibble;          /* $749B0 0: first colour (high nibble), 1: second */

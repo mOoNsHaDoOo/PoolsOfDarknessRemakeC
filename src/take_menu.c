@@ -11,7 +11,6 @@
 
 extern uint8_t GameMode;                /* $75B12 */
 extern struct Item *TreasureItems;      /* $76C4C */
-extern int32_t  ShopListTitle;             /* title "items : " */
 extern char *TakeExitMenu;              /* menu "Take Exit" */
 extern __far char TakeTitle[];          /* $3E734 "Take:" */
 extern __far char TakeMoneyItemsMenu[]; /* $3E73A */
@@ -40,7 +39,7 @@ void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor
         PrintItemName(0, 0, it, 0, 0, 0, 0);    /* builds the item's name */
     it = TreasureItems;
     MenuInitEntries(1);
-    *answer = ListMenu(ShopListTitle, (int32_t)TakeExitMenu, 1, 1, 0x26, 0x16, (struct Player *)it,
+    *answer = ListMenu((int32_t)ShopListTitle, (int32_t)TakeExitMenu, 1, 1, 0x26, 0x16, (struct Player *)it,
                        1, 0, &redraw, (uint8_t *)top, (uint8_t *)cursor);
     *selected = *cursor;
 }

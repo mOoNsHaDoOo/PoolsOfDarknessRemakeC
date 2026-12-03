@@ -58,14 +58,12 @@ struct EclReturn {                      /* GOSUB return stack node */
 extern struct EclReturn *EclReturnStack; /* $772BC */
 extern uint8_t EclStackPool[];          /* $7743E */
 
-extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 
 /* pictures and the 3D view */
 extern uint8_t EncounterSprite;         /* $77A1D */
 extern uint8_t EncounterPic;            /* $77A1C */
 extern uint8_t EncounterPicShown;               /* $772B8 a monster sprite is shown */
-extern uint8_t YesNoKeys;               /* $772B6 a picture covers the view */
 extern uint8_t EncounterSpriteLoaded;               /* $7743A */
 extern uint8_t EventPictureShown;               /* $77433 */
 extern uint8_t ScreenRedrawn;               /* $76EA2 */
@@ -76,7 +74,6 @@ extern uint8_t TextAreaClear;               /* $77A05 */
 extern uint8_t CombatJustEnded;               /* $75E24 a script is printing */
 extern uint8_t EventPicture[];          /* $77434 */
 extern uint8_t *BigPicture;             /* $77A4A */
-extern uint8_t BigPicId;                /* $76951 */
 extern uint16_t CurrentWallSet;         /* $75F2C */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PrevGameMode;            /* $7743C */

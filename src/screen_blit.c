@@ -16,6 +16,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_vars.h"
 
 #define SCREEN_ROWS        200
 #define SCREEN_COLUMNS     320
@@ -42,16 +43,10 @@
 #define RLE_COUNT          0x3f     /* 0 with no flag: end of the row */
 
 /* display state (open_display.c) */
-extern int8_t  Colours32;                         /* $738E2 32 colour mode */
-extern int8_t  DisplaySuspended;                  /* $738D8 */
 extern struct DisplayScreen *GameScreen[2];     /* $77F06 */
 extern uint8_t *ScreenPlanes[2][PLANES_MAX];      /* $77F0E */
 extern void *ScreenWindow0;                     /* $77F36 */
 extern void *ScreenWindow1;                     /* $77F3E */
-extern int16_t  ScreenRowWords;                    /* $77F3A */
-extern int8_t  DrawBufferIndex;                   /* $755B0 the screen drawn into */
-extern int8_t  VisibleScreen;                     /* $755B1 the screen in front */
-extern int8_t  DrawHiddenFlag;                    /* $755B2 drawing to the hidden screen */
 extern uint16_t Palette[32];                       /* $7398C */
 
 /* drawing position of the blitter routines */
@@ -223,7 +218,7 @@ void MergeScreenPlanes(void)
  */
 void SelectDrawBuffer(int16_t hidden)
 {
-    int8_t flag = (int8_t)hidden;
+    uint8_t flag = (uint8_t)hidden;
 
     if (flag)
         flag = 1;
@@ -238,7 +233,7 @@ void SelectDrawBuffer(int16_t hidden)
  */
 int8_t DrawingHidden(void)
 {
-    return DrawHiddenFlag;
+    return (int8_t)DrawHiddenFlag;
 }
 
 /*

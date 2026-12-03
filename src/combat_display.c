@@ -19,7 +19,6 @@ extern struct ItemType *ItemTypes;       /* $76968 table of the item types */
 extern uint8_t HelplessEffects[4];         /* $71D9E effects that leave a combatant helpless */
 extern uint8_t MovementRate;               /* $7791C last movement computed (half squares) */
 extern int16_t ReadiedWeight;               /* $77940 weight of the readied items */
-extern int8_t RestInProgress;              /* $75B8A the party is resting */
 extern uint8_t SideCounts[2];              /* $75CF2 combatants standing on each side */
 extern struct MemPool ItemPool;          /* $76AE0 */
 extern char ByteTextBuffer[];            /* $74A26 text of ByteToText */

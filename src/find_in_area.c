@@ -41,7 +41,6 @@ extern uint8_t PartyListReclick;           /* $72362 */
 extern uint8_t TreasurePartyPick;         /* $72361 the party list picked a member in the treasure menu */
 extern Player *ChosenPlayer;              /* $74F8A member clicked in the party list */
 extern uint8_t *YesNoMenu;                /* $734DE */
-extern int8_t YesNoKeys;                  /* $772B6 passed to ChooseMenu by AskYesNo */
 
 extern __far char FmtButtonKey[];        /* $3815C "%c" */
 extern __far char MsgPressReturn[];      /* $38374 */
@@ -601,7 +600,7 @@ int8_t AskYesNo(uint8_t *question)
 
     MenuInitEntries(1);
     do {
-        choice = ChooseMenu((int32_t)question, YesNoMenu, 1, YesNoKeys);
+        choice = ChooseMenu((int32_t)question, YesNoMenu, 1, (int8_t)YesNoKeys);
         if (SpecialChoiceFlag) {
             if (choice == '\r')
                 choice = 0;

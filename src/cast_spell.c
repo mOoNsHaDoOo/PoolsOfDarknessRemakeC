@@ -48,7 +48,7 @@ extern uint8_t IconIsLarge[];             /* $74FFC icon slot holds a large (2x2
 extern uint16_t CombatTileset;              /* $731A0 */
 
 /* texts of the cast confirmation (pointers in DATA) */
-extern char *TextLoseIt, *FireShieldQuitText;
+extern char *TextLoseIt;
 extern char *MsgCantPtr, *MsgCombatOnlyPtr;
 extern char *MsgThatItemPtr, *MsgUseItPtr, *MsgCastsPtr, *MsgSpellAbortedPtr;
 #define MsgLoseIt          TextLoseIt     /* $73292 */

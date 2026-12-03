@@ -11,9 +11,7 @@
 
 extern uint8_t GameMode;                  /* $75B12 */
 extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
-extern uint8_t YesNoKeys;                 /* $772B6: the close-up picture is shown */
 extern uint8_t PlayerPool[];              /* $772D2: pool of the Player records */
-extern uint8_t AreaViewMode;              /* $77432 */
 extern uint8_t EventPictureShown;                 /* $77433: the picture frame must be redrawn */
 extern uint8_t EventPicture[];            /* $77434 */
 extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sprite is loaded */

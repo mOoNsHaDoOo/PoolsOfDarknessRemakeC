@@ -18,7 +18,6 @@
 #define FIRST_SLOT       'A'
 #define SOURCE_SAVED_GAME 1        /* CharacterSource */
 
-extern uint8_t PartyX[POSITION_SIZE];      /* $75F20 */
 extern uint8_t PrevGameMode;               /* $7743C */
 extern uint8_t GameMode;                   /* $75B12 */
 extern int16_t  CurrentWallSet;             /* $75F2C */
@@ -50,7 +49,7 @@ int32_t WriteSaveGame(int16_t file)
     int32_t pos;
 
     failed  = FileWrite(file, (int32_t)&GameVars->monster_hit_bonus, GAMEVARS_SAVED) != GAMEVARS_SAVED;
-    failed |= FileWrite(file, (int32_t)PartyX, POSITION_SIZE) != POSITION_SIZE;
+    failed |= FileWrite(file, (int32_t)&PartyX, POSITION_SIZE) != POSITION_SIZE;
     failed |= FileWrite(file, (int32_t)&PrevGameMode, 1) != 1;
     failed |= FileWrite(file, (int32_t)&GameMode, 1) != 1;
     failed |= FileWrite(file, (int32_t)&CurrentWallSet, 2) != 2;

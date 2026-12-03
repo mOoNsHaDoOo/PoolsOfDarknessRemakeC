@@ -17,12 +17,10 @@ extern long __builtin_getreg(int);
 #define REG_D2  2
 
 extern uint8_t GameMode;                /* $75B12 */
-extern int8_t  PartyX, PartyY;          /* $75F20 position in the area */
 extern uint8_t PartyFacing;             /* $75F22 0..7 (north, north-east, ...) */
 extern uint8_t WallAhead;               /* $75F23 */
 extern uint8_t SquareFlagsHere;         /* $75F24 */
 extern int8_t  DirDX[8], DirDY[8];      /* $71C2C step of each facing */
-extern uint8_t AreaViewMode;            /* the area map is shown instead of the 3D view */
 extern uint8_t BackdropChanged;
 extern char  CheatCode[];               /* program argument that shows any area map */
 extern uint16_t EclPC;                  /* next instruction of the area script */

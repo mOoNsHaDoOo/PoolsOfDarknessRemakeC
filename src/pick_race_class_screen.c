@@ -11,7 +11,6 @@
 
 extern struct Player *NewCharacter;     /* $76E8C the character being made */
 extern uint8_t EditorCancelled;           /* $76E82 "Exit" was used */
-extern int16_t  EditorTextColour;          /* $7499E */
 extern int16_t  CreationLabelColour;       /* $749B4 */
 extern int16_t  ClassListChoice;           /* $749B6 class radio buttons (class + 1) */
 extern uint16_t AlignmentMoralAxis;        /* $749BA 1 good, 2 neutral, 3 evil */

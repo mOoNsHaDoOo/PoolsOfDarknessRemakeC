@@ -15,7 +15,6 @@
 extern struct WallDef *WallDefs;        /* $77D78 */
 extern uint8_t *BackdropPicture;          /* $779EC */
 extern uint8_t *SkyGroundPicture;         /* $779F0 */
-extern int8_t SkyGroundFrame;             /* $779F4 */
 extern int16_t CurrentWallSet;             /* $75F2C */
 
 extern int16_t CurrentWallSet2;         /* $75F2E slot the current wall set went into */

@@ -39,7 +39,6 @@ extern int32_t ExperiencePerHighLevel[];                         /* $70F34 */
 extern uint8_t ClassMasks[];          /* $71E81 bit of each class (CL_*) */
 extern char *ClassNames[];           /* $731C2 class names */
 extern uint8_t FreeTraining;          /* $76E8B cheat: train without experience */
-extern uint8_t TrainingRefused;             /* $76E8A set when a character could not train */
 
 /* messages of the original program (code hunk) */
 extern __far char MsgOnlyConscious[];       /* $4D924 */

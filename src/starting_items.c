@@ -17,8 +17,6 @@ extern uint16_t StartingKits[4][6];        /* $71BCA: item numbers of each start
 extern uint8_t AreaStyleBigPics[];        /* $71FA3: big picture of each area style */
 extern uint8_t GameMode;                  /* $75B12 */
 extern uint8_t PartyGone;                 /* $75B43 */
-extern int8_t  PartyX;                    /* $75F20 */
-extern int8_t  PartyY;                    /* $75F21 */
 extern uint8_t PartyFacing;               /* $75F22 */
 extern uint8_t CombatMenuAnswered;                 /* $75E29: cleared when an area starts */
 extern struct ItemTemplate *ItemDataBlock; /* $76E96: item templates */
@@ -29,7 +27,6 @@ extern uint8_t EclOperandType[];          /* $76EAA: type of operand n (1-based)
 extern uint8_t EclOperandLo[];            /* $76EEB: value / low byte of operand n */
 extern uint8_t EclOperandHi[];            /* $76F2C: high byte of operand n */
 extern char  EclStrings[][ECL_STRING_SIZE]; /* $76F6E: string operands (1-based) */
-extern uint8_t YesNoKeys;                 /* $772B6 */
 extern uint8_t AreaJustEntered;           /* $772B7 */
 extern uint8_t EncounterPicShown[];               /* $772B8: two bytes cleared when an area starts */
 extern uint8_t NextMonsterIconSlot;       /* $772BA */

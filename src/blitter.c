@@ -10,6 +10,7 @@
  * Custom chip registers are accessed with the sizes of the original.
  */
 #include "pod.h"
+#include "pod_vars.h"
 
 /* minterms (BLTCON0: channels used and logic function) */
 #define BLT_COPY_A          0x09f0  /* D = A */
@@ -34,7 +35,6 @@ extern union BlitShadowRegs BlitShadow;         /* $77F5A */
 
 extern uint8_t *DrawAddress;                      /* $77F42 drawing position */
 /* set when the display is open: rows of 40 bytes (otherwise 80) */
-extern int8_t NarrowRows;
 #define BITMAP_ROW_BYTES  (NarrowRows ? 40 : 80)
 
 extern struct TimeRequest *TimerRequest;        /* $755F0 */

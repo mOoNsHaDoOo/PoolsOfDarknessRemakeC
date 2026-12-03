@@ -48,7 +48,6 @@ extern struct ClassMinimums ClassMinAbilities[];  /* $711D8 */
 extern uint8_t MaxHitDiceLevels[7];        /* $71E91 last level with a hit die, per class */
 extern uint8_t ModifyDone;                 /* $74F92 */
 extern uint8_t NameCursor;                 /* $74F91 */
-extern int8_t  ModifyField;                /* $72368 */
 extern uint8_t SavedHpMax;                 /* $77AF5 */
 extern uint8_t ModifyClicked;             /* $74F90 a field of the sheet was clicked */
 extern uint8_t SavedAbilities[6];         /* $77AEE abilities when the screen opened */
@@ -446,7 +445,7 @@ void EditCharacterName(void)
     }
     if (key == KEY_BACKQUOTE)
         key = KEY_ESC;
-    DrawModifyField(1, (uint8_t)ModifyField);
+    DrawModifyField(1, ModifyField);
 
     action = key;
     if (key >= ' ' && key <= 'z')
@@ -477,14 +476,14 @@ void EditCharacterName(void)
     case KEYPAD_NEXT1:
     case KEYPAD_NEXT2:
         if (name_is_unique(MsgNameInParty)) {
-            DrawModifyField(0, (uint8_t)ModifyField);
+            DrawModifyField(0, ModifyField);
             SelectModifyField(FIELD_HP);
         }
         break;
     case KEYPAD_PREV1:
     case KEYPAD_PREV2:
         if (name_is_unique(MsgNameInParty2)) {
-            DrawModifyField(0, (uint8_t)ModifyField);
+            DrawModifyField(0, ModifyField);
             SelectModifyField(FIELD_CHA);
         }
         break;

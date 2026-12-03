@@ -11,7 +11,6 @@
 
 extern uint8_t GameMode;          /* $75B12 GM_* */
 extern uint8_t PrevGameMode;      /* $7743C mode to go back to */
-extern uint8_t DemoMode;          /* $75E23 the demo is playing */
 extern uint8_t FreeTraining;      /* $76E8B training costs nothing */
 extern uint8_t PartyGone;         /* $75B43 the adventure must stop (party removed, game to load) */
 extern uint8_t GameJustLoaded;    /* $772D0 */
@@ -20,7 +19,6 @@ extern uint8_t  GameSaved;  /* $75B42 the game has been saved (no change since) 
 extern uint8_t  RebuildPartyMenu;  /* $7792E the party menu must be rebuilt */
 extern int16_t  PartyMenuUnusedA;  /* $74A24 set here, read nowhere */
 extern int16_t  PartyMenuUnusedB;  /* $74A22 set here, read nowhere */
-extern char *TextQuitGame;  /* $73322 "quit the game?" */
 extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
 /* the buttons enabled in the party menu (PartyMenuGadgets) */
 extern uint8_t PartyMenuEnabled[PM_BUTTONS];  /* $73286 */

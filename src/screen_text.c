@@ -23,7 +23,6 @@ extern uint8_t PicturePalette[0x60];       /* $74D18 32 colours, R G B */
 extern uint8_t PaletteChanged;             /* $721B3 */
 extern uint8_t DrawingOnFront;             /* $721B1 drawing on the visible screen */
 extern uint8_t DrawMode;                   /* $721B2 2: drawing animations (no updates) */
-extern int8_t InputAccepted;               /* $74DE8 the last text input was accepted */
 extern struct SavedPlane SavedScreenArea[];  /* $74A48 saved screen area, one block per plane */
 
 extern __far char FmtIndirect[];         /* $2CD3C "%r": format and argument list */
@@ -391,7 +390,7 @@ void ViewHookNop2(void)
  */
 int8_t LastInputAccepted(void)
 {
-    return InputAccepted;
+    return (int8_t)InputAccepted;
 }
 
 /*

@@ -25,7 +25,6 @@ extern uint8_t *TextPressToContinue;              /* $731BA the "press a button"
 #define PressButtonText      TextPressToContinue
 
 extern char InputLineBuffer[];          /* $74DEA the line typed by the player */
-extern uint8_t InputAccepted;           /* $74DE8 the line was confirmed (not Esc) */
 
 /* the text window used by PrintWrapped */
 extern uint8_t TextWindowLeft;          /* $77AD0 */

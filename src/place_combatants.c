@@ -31,8 +31,6 @@ extern uint8_t PartyFacing;
 extern uint8_t SavedPartyFacing;          /* $76412 */
 extern uint8_t DeployFacing;              /* $76413 facing the masks were made for */
 extern uint8_t DeployShape;               /* $76414 */
-extern int8_t PartyX;                     /* $75F20 */
-extern int8_t PartyY;                     /* $75F21 */
 extern int8_t DirDX[8];                   /* $71C2C */
 extern int8_t DirDY[8];                   /* $71C35 */
 extern struct CombatTile CombatTileInfo[]; /* $71C3A */
@@ -41,8 +39,6 @@ extern uint8_t SideCounts;                /* party members fighting */
 extern uint8_t EnemySideCount;            /* $75CF3 */
 extern uint8_t CombatRound;
 extern uint8_t CombatEndRound;
-extern uint8_t MagicOn;
-extern uint8_t BigPicId;
 extern uint8_t HitRollValue;
 extern uint32_t LastThrownItem;
 extern uint16_t CombatTurnPool;

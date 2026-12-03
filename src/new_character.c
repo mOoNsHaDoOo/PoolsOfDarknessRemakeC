@@ -12,7 +12,6 @@
 extern uint8_t IconEditorDone;            /* $74994 leave the editor */
 extern struct Player *IconSpareCopy;    /* $74996 spare copy of the character (undo) */
 extern struct Player *IconUndoBuffer;   /* $7499A the character when the editor started */
-extern int16_t  EditorTextColour;          /* $7499E */
 extern uint16_t SavedIconSlot;            /* $749A0 icon slot of the character, kept during the editor */
 extern uint8_t IconEditorMode;            /* $749B2 page of the editor: 0 main, 1 heads, 2 bodies */
 extern uint8_t EditorCancelled;           /* $76E82 "Exit": the changes are dropped */
