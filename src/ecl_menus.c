@@ -51,13 +51,11 @@ extern uint8_t EclCompareFlags[6];      /* $772C0 */
 #define OP_PRINT_CLEAR  0x11            /* PRINT continues the text, PRINT CLEAR ($12) starts again */
 #define OP_AND          0x2f
 
-extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 
 /* pictures and the 3D view */
 extern uint8_t EncounterSprite;         /* $77A1D */
 extern uint8_t EncounterPic;            /* $77A1C */
-extern uint8_t YesNoKeys;               /* $772B6 a picture covers the view */
 extern uint8_t EncounterSpriteLoaded;               /* $7743A */
 extern uint8_t EventPictureShown;               /* $77433 */
 extern uint8_t ScreenRedrawn;               /* $76EA2 */
@@ -67,7 +65,6 @@ extern uint8_t ExploreFrameDirty;               /* $779C0 the explore frame must
 extern uint8_t TextAreaClear;               /* $77A05 */
 extern uint8_t CombatJustEnded;               /* $75E24 a script is printing */
 extern uint8_t *BigPicture;             /* $77A4A */
-extern uint8_t BigPicId;                /* $76951 */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PrevGameMode;            /* $7743C */
 

@@ -12,13 +12,10 @@
 
 extern uint16_t AreaStyleMonsters[];      /* $70E48: monster of each area style */
 extern uint16_t AreaStyleMonsterPics[];   /* $70E52: its combat icons */
-extern int8_t  PartyX;                    /* $75F20 */
-extern int8_t  PartyY;                    /* $75F21 */
 extern uint8_t PartyFacing;               /* $75F22 */
 extern uint8_t WallAhead;                 /* $75F23 */
 extern uint8_t SquareFlagsHere;           /* $75F24 */
 extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
-extern uint8_t YesNoKeys;                 /* $772B6: the close-up picture is shown */
 extern uint8_t AreaJustEntered;           /* $772B7 */
 extern uint8_t NextMonsterIconSlot;       /* $772BA */
 extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sprite is loaded */

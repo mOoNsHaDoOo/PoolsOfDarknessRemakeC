@@ -20,7 +20,6 @@ extern uint8_t LastMoveDirection;         /* $76963 */
 extern uint8_t MonsterMoveCount;                 /* $76964 counter used by MonsterMove */
 extern uint8_t MonsterTurnScratch;       /* $76966 cleared at the start of the turn (not read) */
 extern int8_t HasAmmunition;              /* $76965 here: the target can be attacked now */
-extern int8_t MagicOn;                    /* $75E28 the computer casts spells */
 
 extern __far char MsgMagicOn[];         /* $17468 */
 extern __far char MsgMagicOff[];        /* $17471 */

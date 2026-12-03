@@ -27,10 +27,8 @@ extern uint8_t SideCounts;                /* party members still fighting */
 extern uint8_t EnemySideCount;            /* $75CF3 enemies still fighting */
 extern uint8_t CombatRound;
 extern uint8_t CombatEndRound;            /* round the scripts end the combat at */
-extern uint8_t DemoMode;
 extern uint8_t RedrawCombatPanel;
 extern uint8_t UndeadMonsterCount;
-extern uint8_t MagicOn;                   /* cheat key: spells without limits */
 extern void (*ChooseSpellTargetsHook)(int16_t, int16_t, uint8_t *);  /* $75CF8 */
 extern void ChooseCombatSpellTargets(int16_t, int16_t, uint8_t *);   /* $1980A */
 extern uint8_t CombatJustEnded;           /* $75E24 a combat has just ended */

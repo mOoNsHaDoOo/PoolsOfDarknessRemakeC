@@ -19,7 +19,6 @@ extern uint8_t SideCounts;                /* party members still fighting */
 extern uint8_t EnemySideCount;            /* $75CF3 enemies still fighting */
 extern uint8_t CombatRound;
 extern uint8_t CombatEndRound;            /* round the scripts end the combat at */
-extern uint8_t DemoMode;
 extern uint8_t UndeadMonsterCount;
 extern uint8_t *CombatMenuText;           /* $73546 entries of the combat menu */
 extern uint8_t *TextGoOnFighting;         /* $734C6 question: go on fighting? */

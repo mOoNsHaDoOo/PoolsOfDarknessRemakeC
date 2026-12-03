@@ -17,7 +17,6 @@
 #define AREA_STYLE_FRAME0 4      /* this area style uses frame 0 */
 #define FILE_SAVE_GAME   'S'     /* LoadFromDisk: kind of file */
 
-extern uint8_t PartyX[POSITION_SIZE];      /* $75F20 x, y, facing ... of the party */
 extern uint8_t PrevGameMode;               /* $7743C */
 extern uint8_t GameMode;                   /* $75B12 */
 extern int16_t  CurrentWallSet2;          /* $75F2E second wall set */
@@ -43,7 +42,7 @@ int16_t ReadSaveGame(int16_t file)
     Player *pl;
 
     failed  = FileRead(file, (int32_t)&GameVars->monster_hit_bonus, GAMEVARS_SAVED) != GAMEVARS_SAVED;
-    failed |= FileRead(file, (int32_t)PartyX, POSITION_SIZE) != POSITION_SIZE;
+    failed |= FileRead(file, (int32_t)&PartyX, POSITION_SIZE) != POSITION_SIZE;
     failed |= FileRead(file, (int32_t)&PrevGameMode, 1) != 1;
     failed |= FileRead(file, (int32_t)&GameMode, 1) != 1;
     failed |= FileRead(file, (int32_t)&CurrentWallSet, 2) != 2;

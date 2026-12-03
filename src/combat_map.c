@@ -67,7 +67,6 @@ extern uint8_t *CombatTilesetPic;         /* $75CF4 terrain tiles */
 extern uint8_t *CombatIconPic;            /* $77942 combat icons */
 extern int8_t CombatantViewY[];           /* $77981 view row of each combatant */
 extern uint8_t GameMode;                  /* $75B12 */
-extern int8_t DemoMode;                   /* $75E23 the demo is running */
 extern uint8_t DemoAbortedFlag;           /* $7502A */
 extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] effects cured as disease */
 

@@ -18,7 +18,6 @@ extern int32_t __builtin_getreg(int);
 #define PRICE_COLUMN      30    /* the prices end at this column of a line */
 
 extern Item *TreasureItems;             /* $76C4C goods of the shop */
-extern char *ShopListTitle;             /* $734CE title of the list */
 extern uint8_t *ShopListMenuText;       /* $73556 entries of the menu under the list */
 extern char ShopBlankLine[];            /* $7355E a line of blanks */
 extern uint8_t ShopListRedraw;          /* $74FF2 the list must be drawn again */

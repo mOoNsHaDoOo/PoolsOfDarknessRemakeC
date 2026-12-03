@@ -12,7 +12,6 @@
 #include "pod_game.h"
 
 extern uint8_t IconPartPens[6];              /* $71EA6: default icon colours */
-extern uint16_t EditorTextColour;          /* $7499E */
 extern struct Player *NewCharacter;     /* $76E8C: the character being created */
 
 extern __far char FmtSaveQuestion[];    /* $1FDE8 */

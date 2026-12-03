@@ -13,8 +13,6 @@
 extern uint8_t GameMode;                   /* $75B12 GM_* */
 extern uint8_t SpellFromItem;              /* $779BE the spell comes from an item */
 extern uint8_t LoadedPicId;                /* $75B40 picture shown on the overland map */
-extern uint8_t PartyX;                     /* $75F20 */
-extern uint8_t PartyY;                     /* $75F21 */
 extern uint8_t PartyFacing;                /* $75F22 */
 extern struct DirectionName DirectionNames[8];  /* $71BFA "N", "NE", ... */
 extern uint8_t ScreenRedrawn;                  /* $76EA2 the screen has been redrawn */

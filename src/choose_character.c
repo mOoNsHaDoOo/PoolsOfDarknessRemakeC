@@ -12,7 +12,6 @@
 
 extern uint8_t GameMode;                   /* $75B12 GM_* */
 extern struct CombatantTable Combatants; /* $75E2A the view, then the combatants */
-extern int32_t ChoiceMenuText;           /* $734E6 entries of the choice menu */
 extern uint8_t MenuHasKeys;                  /* $7695A flag cleared while the menu runs */
 extern uint8_t PartyListKeys;                  /* $779C1 flag kept across the menu */
 extern struct Player *ChoiceStartPlayer; /* $779C2 current member when the menu opened */
@@ -74,7 +73,7 @@ void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Pl
         else
             MenuInitEntries(0);
         strcpy(title, (char *)FormatText((int32_t)FmtChoicePrompt, prompt, MsgChoicePromptEnd));
-        choice = ChooseCharMenuChoice((int32_t)title, ChoiceMenuText, 1, in_camp);
+        choice = ChooseCharMenuChoice((int32_t)title, (int32_t)ChoiceMenuText, 1, in_camp);
         pick = (struct Player *)GetChosenPlayer();
         if (SpecialChoiceFlag) {
             switch (choice) {

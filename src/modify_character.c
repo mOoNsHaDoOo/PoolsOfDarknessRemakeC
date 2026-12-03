@@ -13,7 +13,6 @@
 #include "pod_keys.h"
 
 /* DATA hunk objects (asm/data*.asm) */
-extern uint8_t ModifyField;             /* $72368 field being edited (MODIFY_*) */
 extern uint8_t NameCursor;              /* $74F91 cursor in the name editor */
 extern uint8_t ModifyDone;              /* $74F92 the editor is left */
 extern uint8_t SavedHpMax;              /* $77AF5 */

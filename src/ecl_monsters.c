@@ -32,15 +32,12 @@ extern uint8_t EclPlayerChanged;        /* $74E18 LOAD CHARACTER changed Current
 extern struct Player *SavedCurrentPlayer; /* $74E14 CurrentPlayer before the script changed it */
 extern uint8_t LoadGameRequested;       /* $74E12 */
 
-extern uint8_t TextRow;                 /* $76AD4 where EclPrint writes */
 extern uint8_t TextColumn;              /* $7759F */
-extern uint8_t YesNoKeys;               /* $772B6 */
 
 /* encounters and monsters */
 extern uint8_t EncounterSprite;         /* $77A1D */
 extern uint8_t EncounterPic;            /* $77A1C */
 extern uint8_t EnemyDirections;               /* $768FC fourth operand of SETUP MONSTER */
-extern int8_t PartyX, PartyY;           /* $75F20, $75F21 */
 extern uint8_t PartyFacing;             /* $75F22 */
 extern uint8_t LoadedMonsterCount;      /* $775A1 combatants beyond the party */
 extern uint8_t NextMonsterIconSlot;     /* $772BA */

@@ -103,4 +103,48 @@ extern struct SndMsgPort *SndReplyPort2; /* $74882 reply port of the flush/volum
 extern uint32_t SndTempoRampTime;       /* $747B6 duration of the tempo slide (<< 8; 0: none) */
 extern struct TaskData *MusicTask;      /* $755E4 the music task (AllocMem) */
 
+/* program mode */
+extern uint8_t DemoMode;                  /* $75E23 the demo is playing */
+extern uint8_t MagicOn;                   /* $75E28 cheat key: monsters and party cast spells without limits */
+extern uint8_t RestInProgress;            /* $75B8A the party is resting (the rest menu is open) */
+extern uint8_t TrainingRefused;           /* $76E8A set when a character could not train
+                                           * (ends the training loop of a new character) */
+
+/* position of the party in the area; PartyX starts the 6 bytes saved in
+ * the game file (x, y, facing ...).  Signed: the original wraps them
+ * with signed tests */
+extern int8_t PartyX;                     /* $75F20 */
+extern int8_t PartyY;                     /* $75F21 */
+
+/* view and pictures */
+extern uint8_t AreaViewMode;              /* $77432 the overhead area map replaces the 3D view */
+extern uint8_t BigPicId;                  /* $76951 big picture loaded ($FF: none) */
+extern uint8_t YesNoKeys;                 /* $772B6 a close-up picture covers the view;
+                                           * also passed as the picture flag of the menus */
+extern int8_t SkyGroundFrame;             /* $779F4 frame of the sky/ground picture (0: none) */
+extern int8_t PrevSkyGroundFrame;         /* $779F5 the frame shown before */
+
+/* display (double buffered screens) */
+extern uint8_t Colours32;                 /* $738E2 32 colour mode (5 bitplanes) */
+extern uint8_t DisplaySuspended;          /* $738D8 the screens are closed */
+extern uint8_t NarrowRows;                /* $77F3C bitmap rows of 40 bytes instead of 80 */
+extern int16_t ScreenRowWords;            /* $77F3A bytes per bitplane row / 2 */
+extern int8_t DrawBufferIndex;            /* $755B0 the screen drawn into (0 or 1) */
+extern int8_t VisibleScreen;              /* $755B1 the screen in front (0 or 1) */
+extern uint8_t DrawHiddenFlag;            /* $755B2 drawing goes to the hidden screen */
+
+/* text */
+extern uint8_t TextRow;                   /* $76AD4 row of the message area where the next line goes */
+extern uint8_t InputAccepted;             /* $74DE8 the last text input was confirmed (not Esc) */
+extern uint16_t PrinterReady;             /* $75700 the last character got out to the printer */
+extern int16_t EditorTextColour;          /* $7499E colour of the labels of the editor screens */
+extern uint8_t ModifyField;               /* $72368 field being edited in the modify screen (MODIFY_*) */
+
+/* texts of the menus and questions (pointers to strings in DATA) */
+extern char *ChoiceMenuText;              /* $734E6 entries "Select Exit" */
+extern char *ShopListTitle;               /* $734CE title of the item lists */
+extern char *ContinueChoiceText;          /* $731BE text of the "continue" choice */
+extern char *FireShieldQuitText;          /* $732AA question when no fire shield type was chosen */
+extern char *TextQuitGame;                /* $73322 "quit the game?" question */
+
 #endif

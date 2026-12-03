@@ -10,7 +10,6 @@
 #include "pod_vars.h"
 
 extern uint8_t IconEditorDone;            /* $74994 leave the editor */
-extern int16_t  EditorTextColour;          /* $7499E */
 extern int16_t  IconColourChoice;          /* $749AC colour radio buttons (1..12) */
 extern int16_t  IconSizeChoice;            /* $749AA size radio buttons: 1 short, 2 tall */
 extern uint16_t IconColourSlot;            /* $749AE part of the icon */

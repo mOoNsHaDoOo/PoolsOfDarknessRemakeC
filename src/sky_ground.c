@@ -42,14 +42,12 @@ extern uint8_t HorizonColour;             /* $7792A */
 extern uint8_t GroundColour;              /* $77929 */
 extern uint8_t SquareFlagsHere;           /* $75F24 flags of the party's square */
 extern uint8_t *SkyGroundPicture;         /* $779F0 */
-extern int8_t SkyGroundFrame;             /* $779F4 frame of the sky/ground picture (0: none) */
 extern uint8_t BackdropChanged;           /* $779F7 the view background changed */
 extern uint8_t GameMode;                  /* $75B12 */
 extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] */
 
 extern uint8_t SkyLowColour;              /* $7792B second sky colour (set, never drawn here) */
 extern uint8_t ShopShows3DView;        /* $779BF RedrawScreen shows the party list */
-extern int8_t PrevSkyGroundFrame;       /* $779F5 */
 extern uint8_t BackdropShown;           /* $779F6 the backdrop picture is on the screen */
 extern uint8_t ShopVisitFlag;          /* $77A3C cleared on entering the temple */
 extern uint8_t *TempleMenuText;         /* $7358E */

@@ -10,7 +10,6 @@
 #include "pod_vars.h"
 
 extern uint8_t GameMode;          /* $75B12 GM_* */
-extern uint8_t DemoMode;          /* $75E23 the demo is playing */
 extern int32_t  MenuTimeout;       /* $7791E a menu answers by itself after this time */
 extern uint8_t MenuTimeoutKey;    /* $77922 ... with this answer */
 extern uint8_t SkyColour;         /* $7792C colours of the 3D view (SetSkyGround) */

@@ -46,20 +46,15 @@ extern uint16_t EclEntryAfterStep;      /* $772C8 after a step / a search */
 /* game state */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PrevGameMode;            /* $7743C */
-extern uint8_t DemoMode;                /* $75E23 */
 extern uint8_t PartyGone;               /* $75B43 */
 extern uint8_t GameJustLoaded;          /* $772D0 */
 extern uint8_t SavedGameFlags;          /* $77A09 GameVars->flags kept during a search */
-extern int8_t PartyX, PartyY;           /* $75F20, $75F21 */
 extern uint8_t SquareFlagsHere;         /* $75F24 */
 extern uint8_t SavedPicIndex;           /* $75B41 */
 extern uint8_t ScreenRedrawn;               /* $76EA2 */
 extern uint8_t ExploreFrameDirty;               /* $779C0 */
 extern uint8_t MenuHasKeys;               /* $7695A */
-extern uint8_t YesNoKeys;               /* $772B6 */
-extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
-extern char *ContinueChoiceText;                 /* $731BE text of the "continue" choice */
 
 #define KEY_SOUND        0x13           /* Ctrl-S: sound on/off */
 #define KEY_MUSIC        0x14           /* Ctrl-T: music on/off */

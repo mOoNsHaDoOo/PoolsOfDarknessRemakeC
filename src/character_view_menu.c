@@ -20,7 +20,6 @@ extern __far char MsgOkToLoseIt2[];     /* $318F2 same text */
 
 extern struct Player *SheetPlayer;      /* $77AE4 character shown on the sheet */
 extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 
 /* entries of the view menu */

@@ -18,7 +18,6 @@ extern uint8_t EclCompareFlags[6];      /* $772C0 =, <>, ... */
 #define CMP_NOT_EQUAL   1
 extern uint8_t EclPlayerChanged;        /* $74E18 */
 extern struct Player *SavedCurrentPlayer; /* $74E14 */
-extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 extern uint8_t LoadedPicId;             /* $75B40 */
 extern uint8_t MenuHasKeys;               /* $7695A */

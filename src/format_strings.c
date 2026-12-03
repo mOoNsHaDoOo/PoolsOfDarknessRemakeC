@@ -9,6 +9,7 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_vars.h"
 #include <stdarg.h>
 
 #define FILE_SLOTS          8
@@ -28,7 +29,6 @@ extern struct AllocHeader *AllocBlockList;      /* $73E4E */
 extern int32_t  FileHandles[FILE_SLOTS];           /* $73E2E -1 = free */
 extern char *FormatToPtr;                       /* $75706 */
 extern int32_t  PrinterHandle;                     /* $75702 */
-extern int16_t  PrinterReady;                      /* $75700 */
 
 /* $56924: "/" (the label was taken for a function, CreateDirectory) */
 extern __far char CreateDirectory[];

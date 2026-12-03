@@ -37,7 +37,6 @@ extern struct AreaMap *GeoPlanes;       /* $77D7C */
 extern int8_t DirDX[];                    /* $71C2C */
 extern int8_t DirDY[];                    /* $71C35 */
 extern uint8_t EclArea;                   /* $77A0A */
-extern int8_t AreaViewMode;               /* $77432 overhead map instead of the 3D view */
 extern uint8_t SkyColour;                 /* $7792C */
 extern uint8_t BackdropChanged;           /* $779F7 */
 

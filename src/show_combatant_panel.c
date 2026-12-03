@@ -11,7 +11,6 @@
 #include "pod_vars.h"
 
 extern uint8_t RedrawCombatPanel;          /* $75E26 non zero: ShowCombatantPanel redraws */
-extern uint8_t TextRow;                    /* $76AD4 row of the text printed by PrintTextBox */
 extern char *StatusNames[];                /* $7325E names of the Player.status values */
 
 extern __far char MsgAcSpace[];          /* $29068 after the armour class */

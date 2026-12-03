@@ -11,13 +11,11 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern int8_t   BigPicId;               /* $76951 */
 extern uint8_t *BigPicture;             /* $77A4A */
 extern int8_t   LastBigPicId;           /* last big picture asked for */
 extern struct Item *TreasureItems;      /* $76C4C */
 extern struct Item *LastThrownItem;     /* $76954 */
 extern uint8_t  PartyGone;              /* $75B43 the party is lost (no one left) */
-extern uint8_t  DemoMode;               /* $75E23 */
 extern uint8_t  PartySurvived;          /* $77A0B */
 extern int32_t   CombatExperience;      /* $77A0C experience of each member */
 extern uint8_t  TreasureHasMoney;       /* $779D3 */
@@ -67,7 +65,7 @@ extern __far char FmtExperience[];      /* $3E446 "%s%ld" */
  */
 void ShowBigPic(void)
 {
-    if (BigPicId == NO_PICTURE)
+    if ((int8_t)BigPicId == NO_PICTURE)
         LoadBigPic((uint8_t)LastBigPicId);
     DrawPictureFrame();
     DrawPictureFrameAtCell(1, 1, 1, BigPicture);
@@ -80,7 +78,7 @@ void ShowBigPic(void)
 void FreeBigPic(void)
 {
     FreePicture((uint8_t *)&BigPicture);
-    BigPicId = NO_PICTURE;
+    BigPicId = (uint8_t)NO_PICTURE;
 }
 
 /*

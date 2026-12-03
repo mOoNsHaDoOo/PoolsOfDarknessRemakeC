@@ -16,7 +16,6 @@
 
 extern struct Player *NewCharacter;     /* $76E8C the character being made */
 extern int16_t  RollScoresChoice;          /* $76E88 button under the scores */
-extern int8_t  TrainingRefused;       /* $76E8A set when the training of the new character is over */
 extern uint8_t FreeTraining;              /* $76E8B */
 extern uint8_t ModifyingNewCharacter;     /* $749C0 */
 extern uint8_t EditorCancelled;           /* $76E82 the creation was cancelled */

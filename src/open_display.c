@@ -8,21 +8,15 @@
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
 #include "pod.h"
+#include "pod_vars.h"
 
 #define SCREEN_ROW_WORDS    20      /* 320 pixels */
 
-extern uint8_t Colours32;                         /* $738E2 32 colour mode */
 extern struct ScreenSetup ScreenSetups[2];         /* the two screens */
 extern uint16_t BlackPalette[32];                     /* an all-black palette */
 extern uint16_t Palette[32];                       /* $7398C */
 extern struct DisplayScreen *GameScreen[2];     /* $77F06 the two screens */
 extern uint8_t *ScreenPlanes[2][SCREEN_PLANES_MAX]; /* $77F0E their bitplanes */
-extern uint16_t ScreenRowWords;                    /* $77F3A */
-extern uint8_t NarrowRows;                         /* set when the display is open */
-extern uint8_t DrawHiddenFlag;                    /* $755B2 */
-extern uint8_t VisibleScreen;                     /* $755B1 */
-extern uint8_t DrawBufferIndex;                   /* $755B0 */
-extern uint8_t DisplaySuspended;                  /* $738D8 */
 
 extern __far char GraphicsLibName[];            /* $52F1A */
 extern __far char IntuitionLibName[];           /* $52F2B */
