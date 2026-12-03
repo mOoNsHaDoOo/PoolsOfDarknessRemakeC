@@ -14,10 +14,7 @@
 #include "pod_keys.h"
 
 extern struct ItemType *ItemTypes;      /* $76968 */
-extern union CombatantIndex Combatants; /* $75E2A */
-extern struct CombatPos CombatantPos[]; /* $7629C */
 extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear */
-extern struct AreaHit AreaFound[];    /* $76C54 [0..AreaCount-1]: found by FindInArea */
 extern uint8_t AreaCount;                 /* $76D44 */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern struct Player *SavedAttackTarget;        /* $76AD8 target before the last step of AimCycleTarget */
@@ -36,7 +33,7 @@ extern __far char MsgGodsIntervene[];   /* $1B452 */
 
 
 #define NEAR_INDEX(n)     NearCombatants[(n) - 1]
-#define AIM_ENTRY_COMBATANT()  Combatants.by_index[AimTargets[AimTargetIndex].combatant]
+#define AIM_ENTRY_COMBATANT()  COMBATANT(AimTargets[AimTargetIndex].combatant)
 #define AIM_ENTRY_POS()        CombatantPos[AimTargets[AimTargetIndex].combatant]
 
 #define DIR_NONE          8
@@ -122,7 +119,7 @@ void BuildAimTargetList(struct Player *aimer)
     FindInArea(x, y, 0xff, 0xff, size);
     AimTargetCount = 0;
     for (i = 1; i <= AreaCount; i++) {
-        c = Combatants.by_index[AreaFound[i - 1].combatant];
+        c = COMBATANT(AreaFound[i - 1].combatant);
         if (CanAttack(aimer, c, 0)) {
             AimTargetCount++;
             AimTargets[AimTargetCount] = AreaFound[i - 1];
@@ -322,7 +319,7 @@ int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t
         while (left != 0 && !found && count != 0) {
             left--;
             if (NEAR_INDEX(pick) != 0) {
-                t = Combatants.by_index[NEAR_INDEX(pick)];
+                t = COMBATANT(NEAR_INDEX(pick));
                 if (((int8_t)retry_any && Combatants.map->sight_through) || CanAttack(pl, t, allies)) {
                     found = 1;
                     pl->turn->target = t;

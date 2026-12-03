@@ -12,13 +12,8 @@
 #include "pod_vars.h"
 
 extern uint8_t KnockOutEndsEffects[15];   /* $70E5C: effects that end when knocked out */
-extern struct CombatantPosition CombatantPos[]; /* $7629C */
-extern int8_t  HitRollValue;              /* $76952: the last d20 to hit */
-extern uint8_t EffectPool[];              /* $775A2 */
 extern uint8_t CriticalHit;                 /* $77900: the last hit was a critical one (roll above 16) */
 extern uint8_t SaveSucceeded;             /* $77901 */
-extern uint8_t SaveRollValue;             /* $77902 */
-extern int8_t  SavingThrowType;           /* $77903 */
 extern uint8_t DamageDiceCount;           /* $77904 */
 
 extern __far char MsgIsCured[];         /* $231B8 */
@@ -120,7 +115,7 @@ int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
     SaveRollValue = (uint8_t)RollDice(1, 20);
     if (FindEffect(pl, EF_DOOMED, found))
         SaveRollValue = 1;
-    switch (SaveRollValue) {
+    switch ((uint8_t)SaveRollValue) {
     case 1:
         SaveSucceeded = 0;
         break;
@@ -131,7 +126,7 @@ int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
         SaveRollValue = SaveRollValue + pl->save_bonus + (int8_t)bonus;
         SavingThrowType = kind;
         TriggerEvent(EV_SAVING_THROW, (uint8_t *)&pl);
-        SaveSucceeded = SaveRollValue >= pl->saving_throw[kind];
+        SaveSucceeded = (uint8_t)SaveRollValue >= pl->saving_throw[kind];   /* unsigned here */
         break;
     }
     return (int8_t)SaveSucceeded;
@@ -172,7 +167,7 @@ void AddEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_
     struct Effect *eff;
     struct Effect *last;
 
-    PoolAlloc((uint8_t *)&eff, sizeof(struct Effect), EffectPool);
+    PoolAlloc((uint8_t *)&eff, sizeof(struct Effect), &EffectPool);
     if (pl->effects == NULL) {
         pl->effects = eff;
     } else {
@@ -208,7 +203,7 @@ void LeaveCombat(Player *pl, int16_t status, int32_t message)
         pl->hp = 0;
     DrawCombatCellAt(0, 0, index);
     UpdateScreen();
-    CombatantPos[index].on_map = 0;
+    CombatantPos[index].shape = 0;
     RebuildOccupancy();
     if (ResetCombatTurn(pl))
         DropEffects(pl);

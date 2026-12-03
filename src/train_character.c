@@ -32,7 +32,6 @@
 #define FOREVER          0xff  /* AddEffect duration */
 
 /* experience needed for each level 0..11, per class */
-extern int32_t XpTable[][MAX_TABLE_LEVEL];        /* $7132C */
 /* experience for each level beyond 11, per class */
 extern int32_t ExperiencePerHighLevel[];                         /* $70F34 */
 
@@ -148,9 +147,9 @@ int32_t ExperienceForLevel(struct Player *pl, int16_t level, int16_t cls)
 
     if (lvl <= MAX_LEVEL) {
         if (lvl < MAX_TABLE_LEVEL)
-            needed = XpTable[c][lvl];
+            needed = XpTable[c].for_level[lvl];
         else
-            needed = XpTable[c][MAX_TABLE_LEVEL - 1]
+            needed = XpTable[c].for_level[MAX_TABLE_LEVEL - 1]
                    + (int32_t)(int16_t)(lvl - (MAX_TABLE_LEVEL - 1)) * ExperiencePerHighLevel[c];
     }
     return needed;

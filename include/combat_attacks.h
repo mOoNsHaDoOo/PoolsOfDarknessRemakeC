@@ -11,13 +11,6 @@
 #define MAP_ROWS     25
 #define MAP_COLUMNS  50
 
-/* Combatants (DATA $75E2A): [0] the map, [1..60] the combatants by index */
-union CombatantIndex {
-    struct CombatMap *map;
-    struct Player *by_index[61];
-};
-
-
 void GuardAttacks(struct Player *mover);
 void CombatStep(struct Player *mover, int16_t dir);
 void CombatAttacks(struct Player *mover, int16_t dir);

@@ -12,7 +12,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern union CombatantIndex Combatants; /* $75E2A */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern uint8_t EnemyStrength;             /* $76962 hit points left to the opponents, % (steps of 5) */
 extern uint8_t AttackedAlly;                 /* $76D45 the party attacked an ally */

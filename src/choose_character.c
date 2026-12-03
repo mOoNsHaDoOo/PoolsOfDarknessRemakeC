@@ -11,7 +11,6 @@
 #include "pod_keys.h"
 
 extern uint8_t GameMode;                   /* $75B12 GM_* */
-extern struct CombatantTable Combatants; /* $75E2A the view, then the combatants */
 extern uint8_t MenuHasKeys;                  /* $7695A flag cleared while the menu runs */
 extern uint8_t PartyListKeys;                  /* $779C1 flag kept across the menu */
 extern struct Player *ChoiceStartPlayer; /* $779C2 current member when the menu opened */

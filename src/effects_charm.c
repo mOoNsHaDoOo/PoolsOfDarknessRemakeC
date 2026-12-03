@@ -10,11 +10,8 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 extern uint8_t GameMode;          /* $75B12 GM_* */
-extern struct Player *Combatants[];     /* $75E2A every creature in the combat */
 extern uint8_t  FoundCombatant;  /* $76C58 combatant index of the first creature FindInArea found */
 extern __far char MsgGetsZapped[];      /* $26426 */
 
@@ -136,7 +133,7 @@ void CharmEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     y = CombatantY(pl);
     x = CombatantX(pl);
     FindInArea(x, y, 0xff, 0xff, size);
-    pl->turn->target = Combatants[FoundCombatant];
+    pl->turn->target = COMBATANT(FoundCombatant);
     pl->combat_side = pl->turn->target->combat_side ^ 1;
 }
 

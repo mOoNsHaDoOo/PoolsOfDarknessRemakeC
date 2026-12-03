@@ -16,14 +16,9 @@
 #define MISSILE_METEOR   0x20     /* missile frames of the meteor */
 
 extern uint8_t AreaSpell;
-extern uint16_t DamageType;
-extern int16_t  DamageAmount;
 extern uint8_t SpellTargetCount;
 extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern struct Player *Combatants[];      /* $75E2A combatants by number */
 extern uint8_t AreaCount;                  /* $76D44 combatants FindInArea found */
-extern int8_t TargetX, TargetY;            /* $76C50 aimed square */
-extern struct AreaHit AreaFound[];        /* $76C54 FindInArea's results */
 extern uint8_t TurnIsVisible;
 #define CombatViewChanged  TurnIsVisible     /* $75E25 the combat view must be redrawn */
 extern int16_t MeteorDX[], MeteorDY[];      /* $72FD6, $72FDE offset of meteor n from the target */
@@ -137,7 +132,7 @@ void SpellMeteorSwarm(void)
         FindInArea(end.x, end.y, 1, 0xff, 1);
         for (i = 1; i <= AreaCount; i++) {
             SpellTargetCount++;
-            SpellTargets[SpellTargetCount] = Combatants[AreaFound[i - 1].combatant];
+            SpellTargets[SpellTargetCount] = COMBATANT(AreaFound[i - 1].combatant);
         }
         meteor_damage(path_targets);
 

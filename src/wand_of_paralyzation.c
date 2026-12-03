@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t DamageType;              /* $76AD2 */
 
 extern __far char MsgIsParalyzed[];     /* $420E4 */
 

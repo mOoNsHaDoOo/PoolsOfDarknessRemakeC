@@ -12,8 +12,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct CombatantTable Combatants;    /* $75E2A */
-extern struct TargetEntry TargetX[];     /* $76C50 */
 extern uint8_t  AreaCount;                  /* $76D44 results of FindInArea (1-based) */
 extern int16_t  TargetCursorX;              /* $76D46 aiming cursor on the combat map */
 extern int16_t  TargetCursorY;              /* $76D48 */
@@ -21,9 +19,7 @@ extern uint8_t  MouseMovedCursor;             /* $76D4A the cursor has moved: re
 extern uint8_t  MouseChoseTarget;          /* $76D4B the cursor is already on the target */
 extern int8_t   DirDX[];                    /* $71C2C x step of the 8 directions */
 extern int8_t   DirDY[];                    /* $71C35 y step of the 8 directions */
-extern struct AreaGridColumn *AreaTargetGrid;   /* $76E68 */
 extern struct AreaShapeRow AreaShapeHalfWidth[7];   /* $70D6C */
-extern uint16_t DamageType;                 /* $76AD2 kind of the damage being done */
 
 /* texts of the rays (module m1c450, right after this one) */
 extern __far char MsgDisintegrateRay[];  /* $1C450 */
@@ -35,7 +31,7 @@ extern __far char MsgIsKilled6[];         /* $1C4B1 */
 extern __far char MsgCausesSeriousWounds[]; /* $1C4BB */
 
 #define COMBAT_MAP        (Combatants.map)
-#define AREA_TARGET(i)    (Combatants.combatant[TargetX[i].combatant - 1])
+#define AREA_TARGET(i)    COMBATANT(AreaFound[(i) - 1].combatant)
 #define AREA_SHAPE(dy, r) (AreaShapeHalfWidth[(dy) + 3].half_width[(r) - 1])
 
 /* the area grid: centre offsets -18..18 around the centre of the spell */

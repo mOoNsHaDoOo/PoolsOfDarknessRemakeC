@@ -10,11 +10,8 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct CombatantTable Combatants; /* $75E2A the view, then the combatants */
-extern struct AreaHit TargetX[];        /* $76C50 results of FindInArea ([1 .. AreaCount]) */
 extern uint8_t AreaCount;                /* $76D44 combatants found by FindInArea */
 extern uint8_t NearCombatants[];         /* $7696C combatants found by CombatantsNear */
-extern uint8_t SideCounts[2];            /* $75CF2 combatants standing on each side */
 
 extern __far char MsgGuarding[];         /* $2AAC8 */
 
@@ -47,7 +44,7 @@ void CountCombatSides(void)
 /*
  * CombatantsNear   [$2a8a8]
  * The combatants within range of pl that are on the other side (or on
- * his own side with own_side): they are left in TargetX[1..n] and their
+ * his own side with own_side): they are left in AreaFound[0..n-1] and their
  * indexes in NearCombatants[0..n-1].  Returns n.
  */
 int8_t CombatantsNear(struct Player *pl, int16_t range, int16_t own_side)
@@ -69,16 +66,16 @@ int8_t CombatantsNear(struct Player *pl, int16_t range, int16_t own_side)
         side = IsPartySide(pl);
     if (found > 0) {
         for (i = 1; i <= found; i++) {
-            if (Combatants.combatant[TargetX[i].combatant - 1]->combat_side == side) {
+            if (COMBATANT(AreaFound[i - 1].combatant)->combat_side == side) {
                 count++;
-                CopyBytes((Player *)&TargetX[i], (Player *)&TargetX[count], 4);
+                CopyBytes((Player *)&AreaFound[i - 1], (Player *)&AreaFound[count - 1], 4);
             }
         }
         found = count;
         AreaCount = count;
     }
     for (i = 1; i <= found; i++)
-        NearCombatants[i - 1] = TargetX[i].combatant;
+        NearCombatants[i - 1] = AreaFound[i - 1].combatant;
     return (int8_t)found;
 }
 
@@ -86,8 +83,8 @@ int8_t CombatantsNear(struct Player *pl, int16_t range, int16_t own_side)
  * CombatantDistance   [$2a994]
  * Distance in squares from pl to target, found with FindInArea over the
  * whole map.  The original means to save the area results around the
- * search, but copies only their first 4 bytes (entry 0) to and from its
- * 1020-byte buffer.  If target is not found the last result is used.
+ * search, but copies only the 4 bytes before them (TargetX, TargetY,
+ * SpellTargetCount, AreaSpell) to and from its 1020-byte buffer.  If target is not found the last result is used.
  */
 int8_t CombatantDistance(struct Player *pl, struct Player *target)
 {
@@ -95,7 +92,7 @@ int8_t CombatantDistance(struct Player *pl, struct Player *target)
     uint8_t size, i, distance;
     int8_t x, y;
 
-    CopyBytes((Player *)TargetX, (Player *)saved, 4);
+    CopyBytes((Player *)&TargetX, (Player *)saved, 4);   /* sic: TargetX .. AreaSpell */
     Combatants.map->sight_through = 1;
     size = CombatantSize(pl);
     y = CombatantY(pl);
@@ -103,10 +100,10 @@ int8_t CombatantDistance(struct Player *pl, struct Player *target)
     FindInArea(x, y, 0xff, 0xff, size);
     Combatants.map->sight_through = 0;
     i = 1;
-    while (Combatants.combatant[TargetX[i].combatant - 1] != target && i < AreaCount)
+    while (COMBATANT(AreaFound[i - 1].combatant) != target && i < AreaCount)
         i++;
-    distance = TargetX[i].distance / 2;
-    CopyBytes((Player *)saved, (Player *)TargetX, 4);
+    distance = AreaFound[i - 1].distance / 2;
+    CopyBytes((Player *)saved, (Player *)&TargetX, 4);
     return (int8_t)distance;
 }
 

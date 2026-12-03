@@ -14,7 +14,6 @@
 extern uint8_t *BigPicture;             /* $77A4A */
 extern int8_t   LastBigPicId;           /* last big picture asked for */
 extern struct Item *TreasureItems;      /* $76C4C */
-extern struct Item *LastThrownItem;     /* $76954 */
 extern uint8_t  PartyGone;              /* $75B43 the party is lost (no one left) */
 extern uint8_t  PartySurvived;          /* $77A0B */
 extern int32_t   CombatExperience;      /* $77A0C experience of each member */

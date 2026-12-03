@@ -13,19 +13,17 @@
 #include "pod_vars.h"
 
 /* combat state (DATA hunk) */
-extern union CombatantIndex Combatants; /* $75E2A */
 extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear (indexes of Combatants) */
 extern struct ItemType *ItemTypes;      /* $76968 */
 extern uint8_t LastMoveDirection;         /* $76963 */
 extern uint8_t MonsterMoveCount;                 /* $76964 counter used by MonsterMove */
 extern uint8_t MonsterTurnScratch;       /* $76966 cleared at the start of the turn (not read) */
-extern int8_t HasAmmunition;              /* $76965 here: the target can be attacked now */
 
 extern __far char MsgMagicOn[];         /* $17468 */
 extern __far char MsgMagicOff[];        /* $17471 */
 
 /* n-th (1-based) combatant found close by CombatantsNear */
-#define NEAR_COMBATANT(n)  Combatants.by_index[NearCombatants[(n) - 1]]
+#define NEAR_COMBATANT(n)  COMBATANT(NearCombatants[(n) - 1])
 
 #define INIT_TURN_OVER     20   /* CombatTurn.initiative: the turn is given up */
 #define NO_DIRECTION       8    /* LastMoveDirection: no step made yet */

@@ -10,8 +10,6 @@
 #define DAMAGE_PETRIFY   0x40     /* DamageType */
 #define SAVE_VS_SPELL    4
 
-extern uint16_t DamageType;
-extern int16_t  DamageAmount;
 
 extern __far char MsgTurnedToStone3[];    /* $43754 */
 

@@ -6,15 +6,6 @@
 
 #include "pod_shared.h"
 
-/* where a combatant stands (CombatantPos, $7629C, one entry per combatant) */
-struct CombatantPos {
-    int16_t x;                     /* +0: square on the combat map */
-    int16_t y;                     /* +2 */
-    uint8_t index;                /* +4: its index in Combatants */
-    uint8_t size;                 /* +5: size (0 = not on the map) */
-};
-
-
 #define DEPLOY_W        11      /* a deployment group: 11 x 6 squares */
 #define DEPLOY_H        6
 #define DEPLOY_MASKS    4       /* the masks of a side: [0] [2] [3] by direction, [1] square */

@@ -63,7 +63,6 @@ extern uint8_t ViewRedrawFlag;               /* $76950 */
 extern uint8_t PartyListHidden;               /* $77936 */
 extern uint8_t ExploreFrameDirty;               /* $779C0 the explore frame must be drawn again */
 extern uint8_t TextAreaClear;               /* $77A05 */
-extern uint8_t CombatJustEnded;               /* $75E24 a script is printing */
 extern uint8_t *BigPicture;             /* $77A4A */
 extern uint8_t GameMode;                /* $75B12 */
 extern uint8_t PrevGameMode;            /* $7743C */

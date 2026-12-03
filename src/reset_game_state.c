@@ -31,7 +31,7 @@ extern uint8_t SavedPicIndex;           /* $75B41 */
 extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
 
 /* other state without a name yet (also set by InitGame) */
-extern uint8_t PartyListKeys, CombatJustEnded, TurnIsVisible, EncounterSpriteLoaded;
+extern uint8_t PartyListKeys, TurnIsVisible, EncounterSpriteLoaded;
 extern uint8_t ReadingRecord, GameSaved;
 extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, PartyListHidden;
 

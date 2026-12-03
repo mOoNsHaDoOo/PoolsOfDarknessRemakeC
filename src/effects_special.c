@@ -10,10 +10,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint16_t DamageType;        /* $76AD2 kind of the damage */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
-extern uint8_t SavingThrowType;   /* $77903 kind of the saving throw being rolled */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern uint8_t CombatRound;       /* $75E21 round of the combat */
 extern uint8_t AreaSpell;         /* $76C53 the spell being cast hits an area */
 

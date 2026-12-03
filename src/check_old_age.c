@@ -23,11 +23,7 @@ extern __far char FmtThreeStrings2[];   /* $137F2 "%s%s%s" */
 extern long __builtin_getreg(int);
 #define REG_D6  6
 
-extern struct Cloud *CloudList;         /* $75B8E */
-extern uint16_t CloudPool;                 /* $75B92 */
 extern uint8_t EnemySideCount;            /* $75CF3 */
-extern uint32_t CombatTilesetPic;          /* $75CF4 */
-extern void (*ChooseSpellTargetsHook)(int16_t, int16_t, uint8_t *);  /* $75CF8 */
 
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
 
@@ -88,7 +84,7 @@ void EndCombatCleanup(void)
 
     while (CloudList != NULL) {
         next = CloudList->next;
-        PoolFree((int32_t)CloudList, CLOUD_SIZE, (uint8_t *)&CloudPool);
+        PoolFree((int32_t)CloudList, CLOUD_SIZE, &CloudPool);
         CloudList = next;
     }
     for (pl = PartyList; pl != NULL; pl = pl->next) {
@@ -103,7 +99,7 @@ void EndCombatCleanup(void)
     FreeCombatTileset();
     for (icon = FIRST_COMBAT_ICON; icon <= LAST_COMBAT_ICON; icon++)
         FreeCombatIcon(icon);
-    FreePicture((uint8_t *)&CombatTilesetPic);
+    FreePicture(&CombatTilesetPic);
     ChooseSpellTargetsHook = ChooseSpellTargets;
 }
 

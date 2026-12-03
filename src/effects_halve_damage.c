@@ -9,7 +9,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
 
 extern __far char MsgIsSlain[];         /* $259C6 */
 

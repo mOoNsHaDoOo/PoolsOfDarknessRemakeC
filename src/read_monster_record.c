@@ -15,7 +15,6 @@
 #define LOAD_GROUP_MONSTERS 0x32
 
 extern __far char MonsterFileName[];     /* $3684E name of the monster file */
-extern uint8_t EffectPool[];               /* $775A2 */
 extern uint8_t ClassWeaponMasks[7];        /* $71E7A weapons usable per class */
 extern uint8_t ReadingRecord;             /* $772D1 set while the lists are built */
 
@@ -65,7 +64,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     items = buf.record.item_count;
 
     if (effects != 0) {
-        PoolAlloc((uint8_t *)&pl->effects, EFFECT_SIZE, EffectPool);
+        PoolAlloc((uint8_t *)&pl->effects, EFFECT_SIZE, &EffectPool);
         ef = pl->effects;
         do {
             CopyBytes((Player *)&buf.record.lists[pos], (Player *)ef, sizeof(struct MonsterFileEffect));
@@ -73,7 +72,7 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
             ef->duration = SwapWord(ef->duration);
             pos += sizeof(struct MonsterFileEffect);
             if (effects > 1) {
-                PoolAlloc((uint8_t *)&ef->next, EFFECT_SIZE, EffectPool);
+                PoolAlloc((uint8_t *)&ef->next, EFFECT_SIZE, &EffectPool);
                 ef = ef->next;
             }
         } while (--effects != 0);

@@ -24,15 +24,9 @@ extern int32_t __builtin_getreg(int);
 #define CELL_CLOUDKILL       0x1c
 #define CELL_CLOUD_65        0x1b
 
-extern int8_t  TargetX;                    /* $76C50 target cell of the spell */
-extern int8_t  TargetY;                    /* $76C51 */
 extern int8_t  DirDX[];                    /* $71C2C column step of each direction */
 extern int8_t  DirDY[];                    /* $71C35 row step */
 extern uint8_t CloudPartDir[];             /* $71DC7 [1..9] direction of each cloud part */
-extern struct Cloud *CloudList;            /* $75B8E */
-extern struct MemPool CloudPool;           /* $75B92 */
-extern struct CombatantSlots Combatants;   /* $75E2A */
-extern struct CellType CombatTileInfo[];   /* $71C3A */
 
 #define EF_DISEASE_2B  0x2b         /* the effects cured with disease */
 #define EF_DISEASE_2C  0x2c
@@ -109,7 +103,7 @@ void SpellCreateCloud(void)
         }
         f.occupant[part - 1] = f.who;
         f.cell = (uint8_t)CombatCellWithOverlays(x, y);
-        f.cloud->present[part] = (f.cell != 0 && CombatTileInfo[f.cell].kind != 0xff);
+        f.cloud->present[part] = (f.cell != 0 && CombatTileInfo[f.cell].move_cost != 0xff);
         f.cloud->cell[part] = f.cell;
         if (f.cloud->present[part])
             Combatants.map->cell[y][x] = f.cloud->kind;
@@ -119,7 +113,7 @@ void SpellCreateCloud(void)
     CenterView(TargetX, TargetY, 0xff, 8);
     for (part = 1; part <= parts; part++) {
         if (f.occupant[part - 1] > 0)
-            CheckCombatantInCloud(Combatants.number[f.occupant[part - 1] - 1], 1, 0);
+            CheckCombatantInCloud(COMBATANT(f.occupant[part - 1]), 1, 0);
     }
 }
 

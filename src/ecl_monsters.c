@@ -41,9 +41,7 @@ extern uint8_t EnemyDirections;               /* $768FC fourth operand of SETUP 
 extern uint8_t PartyFacing;             /* $75F22 */
 extern uint8_t LoadedMonsterCount;      /* $775A1 combatants beyond the party */
 extern uint8_t NextMonsterIconSlot;     /* $772BA */
-extern int8_t UndeadMonsterCount;       /* $75E27 */
 extern uint8_t MonstersLoaded;          /* $779CC */
-extern uint8_t EffectPool[];            /* $775A2 pool of the Effect records */
 
 #define MAX_COMBATANTS_FIRST    0x30    /* LOAD MONSTER is ignored from here on */
 #define MAX_COMBATANTS          0x3f    /* no copies beyond this */
@@ -344,7 +342,7 @@ void EclLoadMonster(void)
 
         for (; proto_effects != NULL; proto_effects = proto_effects->next) {
             rest_effects = last->effects;
-            PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), EffectPool);
+            PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), &EffectPool);
             *last->effects = *proto_effects;
             last->effects->next = rest_effects;
         }

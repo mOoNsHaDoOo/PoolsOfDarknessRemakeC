@@ -19,8 +19,6 @@ extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1]
 extern uint8_t SpellTargetCount;        /* $76C52 */
 extern uint8_t AreaSpell;               /* $76C53 */
 extern uint8_t GameMode;                /* $75B12 */
-extern struct Cloud *CloudList;         /* $75B8E */
-extern int8_t TargetX, TargetY;         /* $76C50/1 cell aimed at */
 extern int8_t DirDX[], DirDY[];         /* $71C2C/$71C35 step of each direction */
 extern uint8_t CloudPartDir[];          /* $71DC7 [1..9]: directions of the cloud parts */
 extern uint8_t SpellWorkA, SpellWorkB;  /* $77B7A/B work bytes of the spells */

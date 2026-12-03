@@ -9,21 +9,6 @@
 #define MAP_WIDTH    50             /* combat map: 50 x 25 cells */
 #define MAP_HEIGHT   25
 
-/* Combatants (DATA $75E2A, $F4 bytes): the map, then the combatants by
- * number (the number kept on the map cells, from 1) */
-struct CombatantSlots {
-    struct CombatMap *map;          /* +$00 */
-    Player *number[60];             /* +$04: [n - 1]: combatant n */
-};
-
-
-/* kinds of the map cells: 4 bytes each, the first one tested here */
-struct CellType {
-    uint8_t kind;
-    uint8_t data[3];
-};
-
-
 /* the frame of SpellCreateCloud as in the original (-$18..+3 from its
  * frame pointer): the outputs of CombatMapCell and the cloud pointer lie
  * just after the list of combatants found, then the caller's frame

@@ -57,6 +57,31 @@ extern uint16_t RestMinutes;               /* $757B4 units of minutes */
 extern uint16_t RestTensOfMinutes;         /* $757B6 */
 extern uint16_t RestHours;                 /* $757B8 */
 
+/* combat */
+extern uint8_t SideCounts[2];             /* $75CF2 combatants standing on each side ([1]: EnemySideCount) */
+extern uint8_t CombatJustEnded;           /* $75E24 PrintTextBox prints slowly, one character at a time */
+extern uint8_t UndeadMonsterCount;        /* $75E27 undead among the monsters loaded */
+extern int8_t HitRollValue;               /* $76952 d20 rolled to hit (100: natural 20); events adjust it */
+extern struct Item *LastThrownItem;       /* $76954 last item thrown in this combat (in TreasureItems) */
+extern uint8_t HasAmmunition;             /* $76965 the monster can shoot at its target */
+extern int16_t DamageAmount;              /* $76AD0 damage being dealt (the effect events may change it) */
+extern uint16_t DamageType;               /* $76AD2 kind of that damage (DMG_* bits) */
+extern int8_t IgnoredTurnEnd;             /* $76AD5 output of AttackTarget, ResetCombatTurn; never read */
+extern uint8_t AttackForbidden;           /* $76AD6 the attack is not made (blink, the scripts) */
+extern int8_t SaveRollValue;              /* $77902 d20 of the saving throw being rolled, with bonuses */
+extern uint8_t SavingThrowType;           /* $77903 kind of that saving throw */
+
+/* $75CF8: chooses the targets of a spell: ChooseSpellTargets out of
+ * combat, ChooseCombatSpellTargets (ai: the computer chooses) in it;
+ * the outcome is left in *ok */
+extern void (*ChooseSpellTargetsHook)(int16_t spell, int16_t ai, uint8_t *ok);
+
+/* the handler of each effect type (EF_*), called by CallEffectHandler
+ * when the effect is added or removed and on the events it reacts to;
+ * [127] is called instead while EffectHandlersDisabled is set */
+typedef void (*EffectHandler)(struct Player *pl, struct Effect *ef, int16_t removing);
+extern EffectHandler EffectHandlers[];   /* $77700 */
+
 /* a global used by the original as a loop counter */
 extern int8_t LoopCounter;                /* $757A2 */
 

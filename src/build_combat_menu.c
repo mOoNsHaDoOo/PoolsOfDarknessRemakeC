@@ -14,12 +14,9 @@
 extern __far char EmptyTitle3[];        /* $1418E "" */
 extern __far char MsgTeammateDying[];   /* $142AC */
 
-extern struct CombatantTable Combatants; /* $75E2A */
-extern uint8_t SideCounts;                /* party members still fighting */
 extern uint8_t EnemySideCount;            /* $75CF3 enemies still fighting */
 extern uint8_t CombatRound;
 extern uint8_t CombatEndRound;            /* round the scripts end the combat at */
-extern uint8_t UndeadMonsterCount;
 extern uint8_t *CombatMenuText;           /* $73546 entries of the combat menu */
 extern uint8_t *TextGoOnFighting;         /* $734C6 question: go on fighting? */
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
@@ -140,9 +137,9 @@ void EndCombatRound(uint8_t *over)
         ShowStatus((int32_t)MsgTeammateDying);
     CountCombatSides();
     CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, 0xff, 8);
-    if (SideCounts == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound)
+    if (SideCounts[0] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound)
         *over = 1;
-    if (SideCounts > 0 && EnemySideCount == 0 && !DemoMode) {
+    if (SideCounts[0] > 0 && EnemySideCount == 0 && !DemoMode) {
         if (AskYesNo(TextGoOnFighting))
             *over = 0;
     }

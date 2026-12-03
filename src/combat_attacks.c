@@ -10,21 +10,17 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern union CombatantIndex Combatants; /* $75E2A */
-extern struct CombatPos CombatantPos[]; /* $7629C */
 extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear */
 extern int8_t DirDX[];                    /* $71C2C step of a direction (0..7, 8 none) */
 extern int8_t DirDY[];                    /* $71C35 */
-extern struct CombatTile CombatTileInfo[]; /* $71C3A */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern uint8_t TurnIsVisible;                 /* $75E25 the moves are shown on the map */
-extern int8_t IgnoredTurnEnd;                  /* $76AD5 AttackTarget output, not used */
 
 extern __far char MsgGotAway[];         /* $189F0 */
 extern __far char MsgEscapeBlocked[];   /* $189F9 */
 
 #define NEAR_INDEX(n)     NearCombatants[(n) - 1]
-#define NEAR_COMBATANT(n) Combatants.by_index[NEAR_INDEX(n)]
+#define NEAR_COMBATANT(n) COMBATANT(NEAR_INDEX(n))
 
 #define DIR_NONE          8
 #define SOUND_STEP        0x0b
@@ -161,7 +157,7 @@ void CombatAttacks(struct Player *mover, int16_t dir)
         RedrawCombatPanel = 1;
         TurnIsVisible = 1;
         attacked = 0;
-        enemy = Combatants.by_index[left_behind[i - 1]];
+        enemy = COMBATANT(left_behind[i - 1]);
         if (!CanAttack(enemy, mover, 0))
             continue;
         if (HasRangedWeapon(enemy) && !IsThrowingWeaponReadied(enemy))

@@ -19,14 +19,11 @@ extern struct ItemType *ItemTypes;       /* $76968 table of the item types */
 extern uint8_t HelplessEffects[4];         /* $71D9E effects that leave a combatant helpless */
 extern uint8_t MovementRate;               /* $7791C last movement computed (half squares) */
 extern int16_t ReadiedWeight;               /* $77940 weight of the readied items */
-extern uint8_t SideCounts[2];              /* $75CF2 combatants standing on each side */
 extern char ByteTextBuffer[];            /* $74A26 text of ByteToText */
 extern char WordTextBuffer[];            /* $74A30 text of WordToText */
 extern char LongTextBuffer[];            /* $74A3C text of LongToText */
-extern int32_t CombatIconPic;               /* $77942 picture of the combat icons and missiles */
 extern int8_t CombatantViewX[];          /* $77945 column of each combatant in the view */
 extern int8_t CombatantViewY[];            /* $77981 row of each combatant in the view */
-extern struct CombatantTable Combatants; /* $75E2A the view, then the combatants */
 extern int8_t DirDX[9];                    /* $71C2C step of each direction */
 extern int8_t DirDY[9];                    /* $71C35 */
 
@@ -585,10 +582,10 @@ void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t pos
  */
 void CopyMissileFrame(int16_t column, int16_t row, int16_t slot, int16_t mirror)
 {
-    CopyGlibEntry((struct PictureSlot *)CombatIconPic, (uint8_t)column + (uint8_t)row * 0x25, 0,
-                  (struct PictureSlot *)CombatIconPic, (uint8_t)slot + MISSILE_FRAME);
+    CopyGlibEntry(CombatIconPic, (uint8_t)column + (uint8_t)row * 0x25, 0,
+                  CombatIconPic, (uint8_t)slot + MISSILE_FRAME);
     if ((int8_t)mirror)
-        MirrorPictureFrame((struct PictureSlot *)CombatIconPic, (uint8_t)slot + MISSILE_FRAME);
+        MirrorPictureFrame(CombatIconPic, (uint8_t)slot + MISSILE_FRAME);
 }
 
 /*
@@ -638,7 +635,7 @@ static void flash_missile(int16_t x, int16_t y, uint8_t frame, int16_t millis)
     column = MissileCellToColumn(x);
     row = MissileCellToRow(y);
     SaveScreenArea(row, column, 12, 12);
-    DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, CombatIconPic);
+    DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, (int32_t)CombatIconPic);
     WaitMillis(millis);
     column = MissileCellToColumn(x);
     row = MissileCellToRow(y);
@@ -820,7 +817,7 @@ void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, 
             column = MissileCellToColumn(x);
             row = MissileCellToRow(y);
             SaveScreenArea(row, column, 12, 12);
-            DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, CombatIconPic);
+            DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, (int32_t)CombatIconPic);
             if ((uint8_t)delay > 0) {
                 UpdateScreen();
                 WaitMillis((uint8_t)delay * 2);

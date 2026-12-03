@@ -14,21 +14,15 @@
 #include "pod_game.h"
 
 extern struct ItemType *ItemTypes;      /* $76968 */
-extern union CombatantIndex Combatants; /* $75E2A */
 extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear */
 extern struct Player *SpellTargets[];   /* $757EE [1..]: targets of the spell being cast */
 extern uint8_t CombatRound;               /* $75E21 */
 extern uint8_t CombatEndRound;            /* $75E22 round the combat ends without attacks */
 extern uint8_t TurnIsVisible;                 /* $75E25 the moves are shown on the map */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
-extern int16_t DamageAmount;               /* $76AD0 */
 extern uint8_t BlowsHit[3];              /* $76ADB [1..2] blows that hit, per attack */
 extern uint8_t BlowsTried[3];              /* $76ADD [1..2] blows tried, per attack */
 extern struct Item *TreasureItems;      /* $76C4C items left on the battlefield */
-extern struct Item *LastThrownItem;     /* $76954 last of them thrown in this combat */
-extern uint8_t TargetX;                 /* $76C50 square of the last target */
-extern struct AreaHit AreaFound[];    /* $76C54 [0..AreaCount-1]: found by FindInArea */
-extern uint8_t TargetY;                   /* $76C51 */
 extern uint8_t SpellTargetCount;          /* $76C52 */
 extern uint8_t AreaSpell;                 /* $76C53 the targets are those of an area */
 extern uint8_t AreaCount;                 /* $76D44 combatants found by FindInArea */
@@ -37,8 +31,8 @@ extern __far char MsgAlreadyTargeted[];   /* $19D00 */
 extern __far char MsgCannotTargetSelf[];  /* $19D16 */
 extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 
-#define AREA_FOUND(i)        Combatants.by_index[AreaFound[(i) - 1].combatant]   /* i-th (1-based) in the area */
-#define NEAR_COMBATANT(n)    Combatants.by_index[NearCombatants[(n) - 1]]
+#define AREA_FOUND(i)        COMBATANT(AreaFound[(i) - 1].combatant)   /* i-th (1-based) in the area */
+#define NEAR_COMBATANT(n)    COMBATANT(NearCombatants[(n) - 1])
 #define BLOWS_HIT(a)         BlowsHit[a]
 #define BLOWS_TRIED(a)       BlowsTried[a]
 

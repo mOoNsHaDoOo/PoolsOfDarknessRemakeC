@@ -18,12 +18,9 @@
 extern __far char MsgBattleBegins[];    /* $16618 */
 
 
-extern struct CombatantTable Combatants; /* $75E2A */
-extern struct CombatantPos CombatantPos[]; /* $7629C */
 extern struct Body Bodies[];            /* $768F6 */
 extern uint8_t BodyCount;                 /* $768FE */
 extern uint8_t CombatantCount;            /* $768FD */
-extern uint8_t CombatOccupancy[COMBAT_MAP_W * COMBAT_MAP_H]; /* $7641A */
 extern uint8_t DeployMasks[2][DEPLOY_MASKS][DEPLOY_H][DEPLOY_W];  /* $76092 [side] */
 extern int8_t DeployGroupX[2];            /* $7640A group of each side, in dungeon squares */
 extern int8_t DeployGroupY[2];            /* $7640C */
@@ -33,16 +30,10 @@ extern uint8_t DeployFacing;              /* $76413 facing the masks were made f
 extern uint8_t DeployShape;               /* $76414 */
 extern int8_t DirDX[8];                   /* $71C2C */
 extern int8_t DirDY[8];                   /* $71C35 */
-extern struct CombatTile CombatTileInfo[]; /* $71C3A */
 extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t SideCounts;                /* party members fighting */
 extern uint8_t EnemySideCount;            /* $75CF3 */
 extern uint8_t CombatRound;
 extern uint8_t CombatEndRound;
-extern uint8_t HitRollValue;
-extern uint32_t LastThrownItem;
-extern uint16_t CombatTurnPool;
-extern void *CloudList;                 /* $75B8E */
 
 extern uint8_t DeployMoveDirs[][4];      /* $70CB1 [dir][k] directions the group may move to */
 extern uint8_t DeployRingDirs[][4];      /* $70CC1 [dir][k] direction the rings grow towards */
@@ -58,7 +49,6 @@ extern int8_t DeployCol;                  /* $76416 column being set / of a body
 extern uint8_t EnemyDeployDir;            /* $76417 direction the last enemy group came from */
 extern uint8_t PlacingIndex;              /* $76418 combatant being placed (index of Combatants) */
 extern uint8_t EnemyDirections;           /* $768FC directions (bits 0-3) the enemies come from */
-extern uint8_t CombatJustEnded;           /* $75E24 a combat has just ended */
 extern uint8_t ViewRedrawFlag, UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys;
 
 
@@ -83,7 +73,7 @@ void InitCombatants(void)
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         RecalcStats(pl);
         n++;
-        PoolAlloc((uint8_t *)&pl->turn, sizeof(struct CombatTurn), (uint8_t *)&CombatTurnPool);
+        PoolAlloc((uint8_t *)&pl->turn, sizeof(struct CombatTurn), &CombatTurnPool);
         SetMem((uint8_t *)pl->turn, sizeof(struct CombatTurn), 0);
         if (n > GameVars->party_count)
             pl->turn->not_party = 1;
@@ -334,11 +324,11 @@ void PlaceCombatants(void)
     EnemyDeployDir = 0;
     CountCombatSides();
     for (PlacingIndex = 1; PlacingIndex <= MAX_COMBATANTS; PlacingIndex++)
-        CombatantPos[PlacingIndex].size = 0;
-    SetMem(CombatOccupancy, sizeof(CombatOccupancy), 0);
+        CombatantPos[PlacingIndex].shape = 0;
+    SetMem(&CombatOccupancy[0][0], sizeof(CombatOccupancy), 0);
     DeployGroupX[0] = 0;
     DeployGroupY[0] = 0;
-    DeployFirstRing[0] = (SideCounts + 1) / 2;
+    DeployFirstRing[0] = (SideCounts[0] + 1) / 2;
     directions = 0;
     if ((EnemyDirections & 0xf) == 0) {
         directions++;
@@ -364,7 +354,7 @@ void PlaceCombatants(void)
         COMBATANT(PlacingIndex) = pl;
         PlacingSide = pl->combat_side;
         CombatantPos[PlacingIndex].index = PlacingIndex;
-        CombatantPos[PlacingIndex].size = pl->combat_size & 7;
+        CombatantPos[PlacingIndex].shape = pl->combat_size & 7;
         if (EnemyDirections) {
             if (pl->combat_side == 0) {
                 PartyFacing = SavedPartyFacing;
@@ -384,19 +374,19 @@ void PlaceCombatants(void)
         if (PlaceCombatantInSpiral(PlacingIndex)) {
             prev = pl;
             if (!pl->active) {
-                CombatantPos[PlacingIndex].size = 0;
+                CombatantPos[PlacingIndex].shape = 0;
                 if (!pl->turn->not_party && pl->status != STATUS_GONE)
                     lay_body(pl);
             }
             if (pl->status == STATUS_FLED) {
                 pl->active = 0;
-                CombatantPos[PlacingIndex].size = 0;
+                CombatantPos[PlacingIndex].shape = 0;
             }
             RebuildOccupancy();
             PlacingIndex++;
             CombatantCount++;
         } else {
-            CombatantPos[PlacingIndex].size = 0;
+            CombatantPos[PlacingIndex].shape = 0;
             if (pl->turn->not_party == 1) {
                 /* a summoned creature with no room: it goes */
                 COMBATANT(PlacingIndex) = NULL;
@@ -438,7 +428,7 @@ void StartCombat(void)
     HitRollValue = 0;
     BodyCount = 0;
     CloudList = NULL;
-    LastThrownItem = 0;
+    LastThrownItem = NULL;
     ClearMem((int32_t)&Bodies[1], 8 * sizeof(struct Body));
     GameVars->attacked_friendly = 0;
     LoadCombatBackdrop();

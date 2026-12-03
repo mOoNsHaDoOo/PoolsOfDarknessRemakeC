@@ -12,11 +12,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage (bit mask) */
 extern uint8_t IncomingEffect;    /* $77702 effect the attack or spell would cause */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern uint8_t  MoraleValue;  /* $76961 morale bonus (bless +5, curse -5) */
 extern __far char MsgFightingSnakes[];   /* $240C8 */
 

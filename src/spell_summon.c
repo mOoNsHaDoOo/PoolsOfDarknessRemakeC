@@ -14,7 +14,6 @@
 #define FLOOR_DUNGEON      0x17   /* free floor cell of the combat map */
 #define FLOOR_OUTDOORS     0x45
 
-extern struct CombatPos CombatantPos[];   /* $7629C */
 extern int8_t DirDX[8], DirDY[8];                /* $71C2C, $71C35 step of direction n */
 
 extern __far char MsgGatesIn[];          /* $4434E */

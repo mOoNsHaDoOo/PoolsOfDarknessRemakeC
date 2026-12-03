@@ -182,11 +182,11 @@ int8_t ReadImportCharacter(int16_t file)
 
     /* the effects */
     if (LoadTarget->effects != NULL && !error) {
-        PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), EffectPool);
+        PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
         error = FileRead(file, (int32_t)LoadTarget->effects, sizeof(struct Effect)) !=
                 sizeof(struct Effect);
         for (ef = LoadTarget->effects; ef->next != NULL && !error; ef = ef->next) {
-            PoolAlloc((uint8_t *)&ef->next, sizeof(struct Effect), EffectPool);
+            PoolAlloc((uint8_t *)&ef->next, sizeof(struct Effect), &EffectPool);
             error = FileRead(file, (int32_t)ef->next, sizeof(struct Effect)) != sizeof(struct Effect);
         }
     }

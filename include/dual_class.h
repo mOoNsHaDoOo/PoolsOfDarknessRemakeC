@@ -8,18 +8,6 @@
 #include "pod_shared.h"
 
 
-/* abilities a class requires (ClassMinAbilities, DATA $711D8): 9 or more
- * marks an ability the class needs */
-struct ClassAbilityMins {
-    uint8_t ability[6];
-};
-
-
-/* spells per spell level for each class level (DATA $7147C, $105 bytes) */
-struct SpellProgression {
-    uint8_t per_level[29][9];
-};
-
 /* saving throws per level, 5 kinds (DATA $7189E, $6E bytes per class) */
 struct ClassSaves {
     uint8_t level[22][5];

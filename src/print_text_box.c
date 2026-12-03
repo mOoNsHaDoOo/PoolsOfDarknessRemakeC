@@ -12,7 +12,6 @@
 #include "pod_vars.h"
 
 extern uint8_t TextColumn;                 /* $7759F text cursor */
-extern int8_t CombatJustEnded;                   /* $75E24 print the text slowly */
 
 extern __far char FmtSpaces[];           /* $2D122 "%( %)": count spaces */
 

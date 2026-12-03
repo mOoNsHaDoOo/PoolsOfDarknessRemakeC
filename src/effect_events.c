@@ -12,12 +12,7 @@
 #include "pod_game.h"
 
 extern uint8_t GameMode;                  /* $75B12 */
-extern struct AreaHit TargetX[];      /* $76C50: [1..AreaCount] found by FindInArea */
 extern uint8_t AreaCount;                 /* $76D44: entries found by FindInArea */
-extern uint16_t DamageAmount;              /* $76AD0 */
-extern uint16_t DamageType;                /* $76AD2 */
-extern uint8_t EffectPool[];              /* $775A2 */
-extern void (*EffectHandlers[])(Player *, Effect *, int16_t);  /* $77700 one per effect type */
 extern uint8_t IncomingEffect;            /* $77702 effect a spell is about to give */
 extern uint8_t EffectHandlersDisabled;    /* $77703 */
 #define HANDLER_WHILE_DISABLED  127   /* EffectHandlers[127] ($778FC), used instead while disabled */
@@ -182,7 +177,7 @@ void RemoveEffect(Player *pl, int16_t type, Player *effect)
             ;
         prev->next = eff->next;
     }
-    PoolFree((int32_t)eff, sizeof(struct Effect), EffectPool);
+    PoolFree((int32_t)eff, sizeof(struct Effect), &EffectPool);
     if (t == EF_FRIENDLY)
         RecomputeStat(pl, AB_CHA);
     if (t == EF_ENLARGED || t == EF_STRENGTHENED)
@@ -244,7 +239,7 @@ void EffectEventCheck(uint8_t *target, int16_t type)
         found = 1;
     } else if (t == EF_SILENCED || t == EF_PROTECTED_FROM_EVIL_10FT ||
                t == EF_PROTECTED_FROM_GOOD_10FT || t == EF_AFFECTED_BY_PRAYER) {
-        CopyBytes((Player *)&TargetX[1], (Player *)saved_area, sizeof(saved_area));
+        CopyBytes((Player *)AreaFound, (Player *)saved_area, sizeof(saved_area));
         for (; pl != NULL && !found; pl = pl->next) {
             if (!FindEffect(pl, t, (uint8_t *)&eff))
                 continue;
@@ -258,11 +253,11 @@ void EffectEventCheck(uint8_t *target, int16_t type)
             x = CombatantX(pl);
             FindInArea(x, y, radius, NO_FILTER, size);
             for (i = 1; i <= AreaCount; i++) {
-                if ((int8_t)CombatantIndex(*who) == (int8_t)TargetX[i].combatant)
+                if ((int8_t)CombatantIndex(*who) == (int8_t)AreaFound[i - 1].combatant)
                     found = 1;
             }
         }
-        CopyBytes((Player *)saved_area, (Player *)&TargetX[1], sizeof(saved_area));
+        CopyBytes((Player *)saved_area, (Player *)AreaFound, sizeof(saved_area));
     }
     if (found)
         CallEffectHandler(t, *who, (Player *)eff, 0);

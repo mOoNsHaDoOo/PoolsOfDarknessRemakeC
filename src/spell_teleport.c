@@ -6,7 +6,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int8_t TargetX, TargetY;         /* $76C50/1 cell aimed at */
 extern __far char MsgTeleports[];       /* $428AC */
 
 /*

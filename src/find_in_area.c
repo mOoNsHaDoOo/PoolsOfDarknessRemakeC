@@ -26,15 +26,11 @@ extern long __builtin_getreg(int);
 #define FACING_ANY       0xff    /* InFrontArc: any direction */
 #define FACING_ALL       8       /* InFrontArc: the whole circle */
 
-extern struct CombatMap *Combatants;      /* $75E2A the combat map */
-extern struct CombatPos CombatantPos[];  /* $7629C */
 extern uint8_t CombatantCount;             /* $768FD */
 extern uint8_t AreaCount;                  /* $76D44 */
-extern struct AreaHit TargetX[];         /* $76C50 */
 extern int8_t DirDX[9];                    /* $71C2C x step of each direction (8: none) */
 extern int8_t DirDY[9];                    /* $71C35 */
 extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1][sx + 1] */
-extern struct CombatTile CombatTileInfo[];  /* $71C3A one per terrain type */
 extern uint8_t GameMode;                   /* $75B12 */
 extern int32_t (*PrevButtonClassProc)();    /* $74F30 handler replaced by ButtonClassProc */
 extern uint8_t PartyListReclick;           /* $72362 */
@@ -86,14 +82,14 @@ void SortAreaResults(void)
         return;
     for (i = 1; i <= AreaCount - 1; i++) {
         for (j = i + 1; j <= AreaCount; j++) {
-            facing_i = TargetX[i].facing;
-            facing_j = TargetX[j].facing;
-            if (TargetX[j].distance < TargetX[i].distance ||
-                (TargetX[j].distance == TargetX[i].distance && facing_j < facing_i &&
+            facing_i = AreaFound[i - 1].facing;
+            facing_j = AreaFound[j - 1].facing;
+            if (AreaFound[j - 1].distance < AreaFound[i - 1].distance ||
+                (AreaFound[j - 1].distance == AreaFound[i - 1].distance && facing_j < facing_i &&
                  facing_j % 2 <= facing_i % 2)) {
-                swap = TargetX[i];
-                TargetX[i] = TargetX[j];
-                TargetX[j] = swap;
+                swap = AreaFound[i - 1];
+                AreaFound[i - 1] = AreaFound[j - 1];
+                AreaFound[j - 1] = swap;
             }
         }
     }
@@ -191,15 +187,15 @@ int8_t LineOfSight(int16_t from_x, int16_t from_y, uint8_t *to_x, int32_t to_y, 
     LineInit((uint8_t *)&path);
 
     sight.x0 = 0;
-    sight.y0 = CombatTileInfo[Combatants->cell[y][x]].eye_level;
+    sight.y0 = CombatTileInfo[Combatants.map->cell[y][x]].eye_level;
     sight.x1 = (path.dx > path.dy) ? path.dx : path.dy;
-    sight.y1 = CombatTileInfo[Combatants->cell[y][x]].eye_level;
+    sight.y1 = CombatTileInfo[Combatants.map->cell[y][x]].eye_level;
     LineInit((uint8_t *)&sight);
 
     arrived = 0;
     do {
-        if ((!Combatants->sight_through &&
-             (int16_t)CombatTileInfo[Combatants->cell[path.y][path.x]].obstacle > sight.y) ||
+        if ((!Combatants.map->sight_through &&
+             (int16_t)CombatTileInfo[Combatants.map->cell[path.y][path.x]].obstacle > sight.y) ||
             (uint16_t)path.length > range) {
             *to_x = (uint8_t)path.x;
             *(uint8_t *)to_y = (uint8_t)path.y;
@@ -281,7 +277,7 @@ int8_t InFrontArc(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, in
 
 /*
  * FindInArea   [$37bd4]
- * Lists in TargetX the combatants (AreaCount of them) one of whose cells
+ * Lists in AreaFound the combatants (AreaCount of them) one of whose cells
  * a cell of the shape `shape` at (x, y) sees, in the arc of `facing`,
  * within `range`; for each the shortest line and, when facing is not a
  * direction, the first direction whose arc holds it.  Then sorts them.
@@ -358,8 +354,8 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
             continue;
 
         AreaCount++;
-        TargetX[AreaCount].combatant = n;
-        TargetX[AreaCount].distance = (uint8_t)best;
+        AreaFound[AreaCount - 1].combatant = n;
+        AreaFound[AreaCount - 1].distance = (uint8_t)best;
         dir = 0;
         if ((uint8_t)facing < FACING_ALL) {
             dir = (uint8_t)facing;
@@ -368,7 +364,7 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
                                target_x[best_to], target_y[best_to], dir))
                 dir++;
         }
-        TargetX[AreaCount].facing = dir;
+        AreaFound[AreaCount - 1].facing = dir;
     }
     SortAreaResults();
 }

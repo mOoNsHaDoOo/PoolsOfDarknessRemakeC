@@ -11,7 +11,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct ClassExperience XpTable[];   /* $7132C one per class */
 extern uint8_t ClassMasks[];      /* $71E81 bit of each class (CL_*) */
 
 /* the builtin of SAS/C that reads a register (dos.h: getreg) */

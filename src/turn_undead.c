@@ -16,8 +16,6 @@ extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern int8_t TurnUndeadTable[];                /* $70D96 turn undead table: 11 cleric levels per undead type */
 extern uint8_t RoundAttacks;                 /* $76ACD attacks of the round (the effects may change it) */
 extern uint8_t RoundAttacksExtra;                 /* $76ACE cleared with it */
-extern int8_t IgnoredTurnEnd;                  /* $76AD5 result of ResetCombatTurn, not used */
-extern int8_t AttackForbidden;                  /* $76AD6 the scripts forbid the attack */
 extern struct Player *SavedAttackTarget;        /* $76AD8 target saved during the attack event */
 
 extern __far char MsgTurnsUndead[];     /* $18DF6 */

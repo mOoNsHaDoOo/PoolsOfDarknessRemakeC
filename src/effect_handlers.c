@@ -13,10 +13,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern uint8_t GameMode;          /* $75B12 GM_* */
 extern uint8_t EffectHandlersDisabled;    /* $77703 CallEffectHandler calls the stand-in handler */
 
@@ -32,9 +28,7 @@ extern __far char FmtGlbName[];         /* $27010 "%s.glb" */
 extern __far char FmtEntryNumber[];     /* $27017 "%d" */
 extern __far char MsgLoadingAsData[];   /* $2701A */
 
-/* the table of the effect handlers, indexed by effect type */
-typedef void (*EffectHandler)(Player *pl, Effect *ef, int16_t removing);
-extern EffectHandler EffectHandlers[];   /* $77700 */
+/* EffectHandlers: see pod_vars.h */
 #define SET_HANDLER(type, fn)  (EffectHandlers[type] = (EffectHandler)(fn))
 extern void CharmedEffectTail(void);     /* $24270 an "rts" alone (assembler) */
 extern void HighlightedEffectTail(void); /* $256B2 an "rts" alone (assembler) */

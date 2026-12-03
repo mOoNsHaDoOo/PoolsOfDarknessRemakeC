@@ -10,18 +10,13 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
 extern uint8_t SaveSucceeded;     /* $77901 the target made its saving throw */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 extern uint8_t GameMode;          /* $75B12 GM_* */
 extern uint8_t  GameSaved;  /* $75B42 the game has been saved (party menu) */
 extern uint8_t  CombatMenuAnswered;  /* $75E29 a target was chosen */
 /* chooses the targets of a spell or special attack (see the combat spell
  * code): kind, count, set to non zero when a target was found */
-extern void (*ChooseSpellTargetsHook)(int16_t kind, int16_t count, uint8_t *found);
 
 extern __far char MsgGazes[];           /* $25136 */
 extern __far char MsgReflectsIt[];      /* $2513F */

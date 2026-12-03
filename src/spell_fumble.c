@@ -9,7 +9,6 @@
 #define SPELL_FUMBLE    0x56
 #define SAVE_VS_SPELL   4       /* index of Player.saving_throw */
 
-extern int16_t DamageType;              /* $76AD2 */
 
 extern __far char MsgIsClumsy[];        /* $42BDA */
 extern __far char MsgFumbleSlowed[];    /* $42BE4 */

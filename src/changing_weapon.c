@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
 extern uint8_t  WeaponShape;  /* $76ADE shape the changing weapon takes this round */
 /* names of the shapes and of the bonus (pointers in the DATA hunk) */
 extern char *TextDagger;  /* $735BE "Dagger" */
