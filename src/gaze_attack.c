@@ -12,9 +12,6 @@
 #define MISSILE_GAZE       0x13
 
 extern uint8_t AreaSpell;
-extern uint16_t DamageType;
-extern int8_t TargetX, TargetY;            /* $76C50 aimed square */
-extern void (*ChooseSpellTargetsHook)(int16_t kind, int16_t count, uint8_t *chosen);
 
 extern __far char MsgGazes4[];            /* $44B92 */
 

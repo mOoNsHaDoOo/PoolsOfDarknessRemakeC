@@ -24,16 +24,12 @@ extern __far char NameItemsDat[];       /* $2DBEE file of the item types */
 /* memory blocks */
 extern uint8_t *EclCode;                /* $76EA6 ECL program, indexed by ECL address ($8000...) */
 extern struct ItemType *ItemTypes;      /* $76968 */
-extern int32_t AreaTargetGrid;          /* $76E68 */
-extern int32_t Combatants;              /* $75E2A */
 extern struct ItemRecord *ItemDataBlock; /* $76E96 */
 
 /* pictures */
 extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
 extern uint8_t *BigPicture;             /* $77A4A = LoadedPictures[0].picture */
-extern uint8_t *CombatIconPic;          /* $77942 */
 extern uint8_t *ComSprPicture;          /* $77AD4 */
-extern uint8_t CombatTilesetPic[];      /* $75CF4 */
 extern uint8_t EventPicture[];          /* $77434 */
 extern uint8_t BackdropPicture[];       /* $779EC */
 extern uint8_t MapIconSets[];           /* $77A5C */
@@ -66,7 +62,7 @@ extern struct Item *TreasureItems;      /* $76C4C */
 
 /* other state without a name yet */
 extern int32_t  LastTradePartner, PartyRowToRedraw;
-extern uint8_t PrevSkyGroundFrame, BackdropShown, GameLoaded, CombatJustEnded, TurnIsVisible;
+extern uint8_t PrevSkyGroundFrame, BackdropShown, GameLoaded, TurnIsVisible;
 extern uint8_t YesNoKeys, EncounterSpriteLoaded, ReadingRecord, CampPicFileName, GameSaved;
 extern uint8_t FixingInCamp, ViewRedrawFlag, PartyListHidden;
 extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, StudyState;
@@ -117,8 +113,8 @@ void AllocGameMemory(void)
     GameVars = (struct GameVars *)(AllocBlockShort(0x400) - 1);
     EclCode = (uint8_t *)(AllocBlockShort(0x1e00) - ECL_BASE);
     ItemTypes = (struct ItemType *)AllocBlockShort(ITEM_TYPES_SIZE + 0x10);
-    AreaTargetGrid = AllocBlockShort(0xab2);
-    Combatants = AllocBlockShort(0x4ec);
+    AreaTargetGrid = (struct AreaGridColumn *)AllocBlockShort(0xab2);
+    Combatants.map = (struct CombatMap *)AllocBlockShort(0x4ec);
     ItemDataBlock = (struct ItemRecord *)AllocBlockShort(ITEM_RECORDS * sizeof(struct ItemRecord));
     InitPlayerPool(58);
     InitItemPool(448);
@@ -157,7 +153,7 @@ void InitGame(void)
 
     Unused779FA = 0;
     ClearMem((int32_t)MapIconSets, 4);
-    SetMem(CombatTilesetPic, 4, 0);
+    SetMem((uint8_t *)&CombatTilesetPic, 4, 0);  /* the pointer itself */
     SetMem((uint8_t *)&GameVars->monster_hit_bonus, 0x400, 0);  /* all the ECL variables, from 1 */
     GameVars->difficulty = 3;
     GameVars->dungeon_area = 1;
@@ -168,7 +164,7 @@ void InitGame(void)
     ClearMem((int32_t)BackdropPicture, 8);
     PrevSkyGroundFrame = 0;
     SkyGroundFrame = 0;
-    CreateEmptyPicture((uint8_t *)&CombatIconPic, 0x99);
+    CreateEmptyPicture(&CombatIconPic, 0x99);
     ClearMem((int32_t)Unused77A76, 0x24);
     ClearMem((int32_t)Unused77A9A, 0x20);
     for (i = 1; i <= 2; i++) {

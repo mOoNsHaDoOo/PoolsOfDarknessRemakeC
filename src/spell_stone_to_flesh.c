@@ -12,9 +12,6 @@
 extern uint8_t GameMode;
 extern struct Body Bodies[];             /* $768F6 */
 extern uint8_t BodyCount;                  /* $768FE */
-extern struct CombatMap *Combatants;     /* $75E2A: the first entry of the combatant
-                                          * table points to the combat map */
-extern int8_t TargetX, TargetY;            /* $76C50 aimed square */
 
 extern __far char MsgNoLongerStatue[];   /* $436DC */
 extern __far char MsgStoneToFlesh[];     /* $436F2 "" */
@@ -27,7 +24,7 @@ static void raise_body(struct Player *pl)
 
     for (i = 1; Bodies[i].pl != pl; i++)
         ;
-    Combatants->cell[Bodies[i].y][Bodies[i].x] = Bodies[i].cell;
+    Combatants.map->cell[Bodies[i].y][Bodies[i].x] = Bodies[i].cell;
     for (j = i; j <= BodyCount - 1; j++)
         Bodies[j] = Bodies[j + 1];
     BodyCount--;

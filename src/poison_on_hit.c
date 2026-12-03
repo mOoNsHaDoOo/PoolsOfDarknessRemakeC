@@ -10,10 +10,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage */
 extern uint8_t DamageDiceCount;   /* $77904 dice rolled for that damage */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 
 extern __far char FmtIsPoisoned[];      /* $25334 "is <effect name>" */

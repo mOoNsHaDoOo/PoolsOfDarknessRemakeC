@@ -11,11 +11,7 @@
 #define COMBAT_MAP_W     50
 #define COMBAT_MAP_H     25
 
-/* Combatants ($75E2A): the map, then the combatants; combatant number n
- * (from 1, as CombatantPos and the occupancy map count them) is
- * combatant[n - 1] */
-#define MAX_COMBATANTS   60
-#define COMBATANT(n)     (Combatants.combatant[(n) - 1])
+#define MAX_COMBATANTS   60     /* entries of Combatants after the map */
 
 /* flags of each kind of wilderness terrain (TerrainFlagTable, $70D21) */
 struct TerrainFlagTable {

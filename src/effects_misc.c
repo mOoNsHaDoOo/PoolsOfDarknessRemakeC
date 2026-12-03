@@ -11,10 +11,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage (DMG_* bits) */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern uint8_t  MoraleValue;  /* $76961 morale bonus */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 extern uint8_t GameMode;          /* $75B12 GM_* */

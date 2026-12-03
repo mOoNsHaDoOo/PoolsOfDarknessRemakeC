@@ -7,12 +7,10 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint16_t DamageType;        /* $76AD2 kind of the damage */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 extern uint8_t  CombatMenuAnswered;  /* $75E29 a target was chosen */
 /* chooses the targets of a spell or special attack: kind, count, set to
  * non zero when a target was found */
-extern void (*ChooseSpellTargetsHook)(int16_t kind, int16_t count, uint8_t *found);
 
 extern __far char MsgGazes3[];          /* $26604 */
 extern __far char MsgReflectsIt2[];     /* $2660D */

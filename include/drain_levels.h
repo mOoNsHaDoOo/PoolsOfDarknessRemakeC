@@ -3,11 +3,6 @@
 #ifndef POD_DRAIN_LEVELS_H
 #define POD_DRAIN_LEVELS_H
 
-/* experience needed for each level of a class (XpTable, DATA $7132C) */
-struct ClassExperience {
-    int32_t for_level[12];
-};
-
 void TrimMemorizedSpells(struct Player *pl);
 void DrainLevels(struct Player *pl, int16_t levels);
 

@@ -22,15 +22,12 @@
 #define MISSILE_BREATH     0x13
 
 extern uint8_t AreaSpell;
-extern uint16_t DamageType;
 extern uint8_t CombatRound;                /* $75E1C 0 before the first round */
 extern uint8_t SpellTargetCount;
 extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern int8_t TargetX, TargetY;            /* $76C50 aimed square */
 extern uint8_t CombatMenuAnswered;
 #define TargetsChosen  CombatMenuAnswered         /* $75E29 the target choice was not cancelled */
 /* chooses the targets of an attack (AI or player) */
-extern void (*ChooseSpellTargetsHook)(int16_t kind, int16_t count, uint8_t *chosen);
 
 /* SAS/C builtin: value of a register (here: as the caller left it) */
 extern long __builtin_getreg(int);

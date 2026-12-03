@@ -14,16 +14,13 @@ extern __far char FmtMoveLeftPadded[];  /* $16F4A */
 extern __far char FmtMoveLeft2[];       /* $16F67 */
 
 extern uint8_t StepTurns[][6];           /* $70D42 [deviation][try] turn of the try-th step */
-extern struct CombatTile CombatTileInfo[]; /* $71C3A */
 extern uint8_t TurnIsVisible;             /* $75E25 the combatant taking his turn is seen by the party */
 extern uint8_t MoraleValue;                 /* bonus of the party's allies to dare an attack */
 extern uint8_t MonsterMoveCount;                 /* steps blocked in this turn */
 extern uint8_t EnemyStrength;
 extern uint8_t LastMoveDirection;
-extern uint8_t HasAmmunition;
 extern uint8_t PartyFacing;
 extern uint8_t MagicOn;
-extern uint8_t UndeadMonsterCount;
 /* SAS/C built-in: the value of a register (see MonsterMove) */
 extern long __builtin_getreg(int);
 #define REG_D5  5

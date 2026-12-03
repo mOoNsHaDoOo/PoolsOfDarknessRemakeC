@@ -54,17 +54,11 @@
 #define SOUND_FALL        6
 #define STATUS_GONE       8   /* Player.status: left the combat for good */
 
-extern union CombatantSlot Combatants[]; /* $75E2A [1..CombatantCount]; [0] points to the map */
 extern uint8_t CombatantCount;            /* $768FD */
-extern struct CombatPos CombatantPos[]; /* $7629C */
-extern uint8_t CombatOccupancy[MAP_HEIGHT][MAP_WIDTH];  /* $7641A combatant index per cell */
 extern struct Body Bodies[];            /* $768F6 */
 extern uint8_t BodyCount;                 /* $768FE */
-extern struct Cloud *CloudList;         /* $75B8E */
 extern int8_t DirDX[];                    /* $71C2C step of each direction 0..7 (8: none) */
 extern int8_t DirDY[];                    /* $71C35 */
-extern uint8_t *CombatTilesetPic;         /* $75CF4 terrain tiles */
-extern uint8_t *CombatIconPic;            /* $77942 combat icons */
 extern int8_t CombatantViewY[];           /* $77981 view row of each combatant */
 extern uint8_t GameMode;                  /* $75B12 */
 extern int8_t DemoMode;                   /* $75E23 the demo is running */
@@ -72,7 +66,6 @@ extern uint8_t DemoAbortedFlag;           /* $7502A */
 extern uint16_t ItemPool;                  /* $76AE0 pool of the Item records */
 extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] effects cured as disease */
 
-extern struct CombatTile CombatTileInfo[];  /* $71C3A by terrain code */
 extern struct Shape ShapeOffsets[];     /* $71D56 cells of each shape */
 extern uint8_t CloudPartDir[];         /* $71DC7 [1..9]: direction of a cloud cell from its centre */
 extern uint8_t TurnIsVisible;           /* $75E25 combat moves are shown on the screen */
@@ -80,7 +73,7 @@ extern uint8_t *TempleYesNoText;        /* $73446 question of the temple refusal
 extern uint8_t *TempleNotBlindText;     /* $73452 the character is not blind */
 extern int8_t CombatantViewX[];         /* $77945 view column of each combatant (index 0 unused) */
 
-#define MAP             (Combatants[0].map)
+#define MAP             (Combatants.map)
 #define MAP_CELL(x, y)  (MAP->cell[(int8_t)(y)][(int8_t)(x)])
 
 extern __far char MsgNotDiseased2[];     /* $4A35A */
@@ -295,8 +288,8 @@ void RedrawGroundAt(int16_t x, int16_t y)
             DrawCombatIcon(off.dx + view_x, off.dy + view_y, 0, 0, ICON_AIM_MARK);
     }
     CombatMapCell(map_x, map_y, &cell.who, &cell.terrain);
-    if (cell.who != 0 && CombatantVisible(Combatants[cell.who].pl, 0)) {
-        pl = Combatants[cell.who].pl;
+    if (cell.who != 0 && CombatantVisible(COMBATANT(cell.who), 0)) {
+        pl = COMBATANT(cell.who);
         DrawCombatIcon(CombatantViewX[cell.who], CombatantViewY[cell.who],
                        pl->turn->facing, 0, pl->icon_slot);
     }
@@ -319,8 +312,8 @@ void RedrawCombatCell(int16_t x, int16_t y)
     ClipCombatView();
     DrawCombatCellAt(view_x, view_y, 0);
     CombatMapCell(map_x, map_y, &cell.who, &cell.terrain);
-    if (cell.who != 0 && CombatantVisible(Combatants[cell.who].pl, 0)) {
-        pl = Combatants[cell.who].pl;
+    if (cell.who != 0 && CombatantVisible(COMBATANT(cell.who), 0)) {
+        pl = COMBATANT(cell.who);
         DrawCombatIcon(CombatantViewX[cell.who], CombatantViewY[cell.who],
                        pl->turn->facing, 0, pl->icon_slot);
     }
@@ -531,7 +524,7 @@ void CenterView(int16_t x, int16_t y, int16_t margin, int16_t dir)
     if (ScrollViewTo(target_x, target_y, (uint8_t)margin)) {
         ClipCombatView();
         for (i = 1; i <= CombatantCount; i++) {
-            pl = Combatants[i].pl;
+            pl = COMBATANT(i);
             if (pl != NULL && pl->active && CombatantPos[i].shape != 0 &&
                 CombatantVisible(pl, 0))
                 DrawCombatIcon(CombatantViewX[i], CombatantViewY[i], pl->turn->facing, 0,
@@ -620,7 +613,7 @@ int16_t CombatantIndex(Player *pl)
 
     do {
         i++;
-        if (Combatants[i].pl == pl)
+        if (COMBATANT(i) == pl)
             found = 1;
     } while (!found && i != CombatantCount);
     return found ? i : 0;

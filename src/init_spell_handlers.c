@@ -13,7 +13,6 @@
 #include "inventory_vars.h"
 
 /* handlers of the monsters' special attacks, by effect type ($77700) */
-extern void (*EffectHandlers[])();
 #define EF_BREATH_FIRE       0x53
 #define EF_BREATH_FIRE2      0x54
 #define EF_BREATH_COLD       0x55
@@ -23,7 +22,6 @@ extern void (*EffectHandlers[])();
 #define EF_GAZE              0x7c
 
 extern void SpellSleep(void);            /* $40AFE, assembler */
-extern void (*ChooseSpellTargetsHook)(int16_t spell, int16_t unused, uint8_t *ok); /* $75CF8 */
 
 /* menus of spells (built by AddSpellMenuEntry) */
 extern struct TextLine *SpellMenuList;   /* $77B7C lines of the spell menu */
@@ -103,13 +101,13 @@ void InitSpellHandlersPart1(void)
     SpellHandlers[42] = SpellPrayer;
     SpellHandlers[43] = RemoveCurse;
     SpellHandlers[44] = SpellBestowCurse;
-    EffectHandlers[EF_BREATH_LIGHTNING] = BreathLightning;
-    EffectHandlers[EF_BREATH_FIRE2] = BreathWeapon;
-    EffectHandlers[EF_BREATH_FIRE] = BreathWeapon;
-    EffectHandlers[EF_BREATH_COLD] = BreathWeapon;
-    EffectHandlers[EF_BREATH_POISON] = BreathPoison;
-    EffectHandlers[EF_BREATH_ACID] = BreathWeapon;
-    EffectHandlers[EF_GAZE] = GazeAttack;
+    EffectHandlers[EF_BREATH_LIGHTNING] = (EffectHandler)BreathLightning;
+    EffectHandlers[EF_BREATH_FIRE2] = (EffectHandler)BreathWeapon;
+    EffectHandlers[EF_BREATH_FIRE] = (EffectHandler)BreathWeapon;
+    EffectHandlers[EF_BREATH_COLD] = (EffectHandler)BreathWeapon;
+    EffectHandlers[EF_BREATH_POISON] = (EffectHandler)BreathPoison;
+    EffectHandlers[EF_BREATH_ACID] = (EffectHandler)BreathWeapon;
+    EffectHandlers[EF_GAZE] = (EffectHandler)GazeAttack;
 }
 
 /*

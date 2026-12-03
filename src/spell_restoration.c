@@ -13,8 +13,6 @@
 #define EVENT_ATTACKED  9       /* TriggerEvent: the target is attacked */
 #define NUM_CLASSES     7
 
-extern int16_t DamageType;              /* $76AD2 */
-extern int16_t DamageAmount;            /* $76AD0 the event may set it to 0 */
 extern uint8_t MaxHitDiceLevels[];      /* $71E91 per class: levels that roll hit dice */
 extern void (*AttackHandler)(Player *attacker, Player *target, int16_t flag); /* $77894 */
 

@@ -23,8 +23,6 @@ extern uint16_t AiSpellCandidates[141];    /* $769B2 combat spells, best first, 
 extern uint8_t AiSpellCandidate;          /* $76ACC spell being considered */
 extern uint8_t RoundAttacks;                 /* $76ACD attacks of the round (the effects may change it) */
 extern uint8_t RoundAttacksExtra;                 /* $76ACE cleared with it */
-extern int16_t DamageAmount;               /* $76AD0 damage of the attack */
-extern int16_t DamageType;                 /* $76AD2 kind of damage (0 weapon) */
 extern int8_t TextRow;                    /* $76AD4 row of the last message line */
 
 extern __far char MsgBackstabs[];       /* $18280 */

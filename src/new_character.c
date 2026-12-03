@@ -19,7 +19,6 @@ extern uint8_t EditorCancelled;           /* $76E82 "Exit": the changes are drop
 
 extern struct RaceAges RaceAgeTable[];          /* $7119C */
 extern struct RaceLimits RaceAbilityLimits[];   /* $71040 */
-extern struct ClassMinimums ClassMinAbilities[]; /* $711D8 */
 
 extern __far char MsgCharacterName[];   /* $1E6B4 */
 

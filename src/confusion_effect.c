@@ -7,8 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 
 extern __far char MsgRunsAway[];        /* $24B08 */
 extern __far char MsgIsConfused[];      /* $24B12 */

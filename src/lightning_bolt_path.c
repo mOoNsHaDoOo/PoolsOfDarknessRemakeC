@@ -22,10 +22,6 @@ extern int32_t __builtin_getreg(int);
 
 
 extern uint8_t AreaSpell;               /* $76C53 */
-extern struct CombatantSlots Combatants; /* $75E2A */
-extern int8_t TargetX, TargetY;         /* $76C50/1 cell aimed at */
-extern struct CellType CombatTileInfo[];     /* $71C3A */
-extern int16_t DamageType;              /* $76AD2 */
 
 extern __far char MsgIsSlowed[];        /* $41F2C */
 
@@ -84,7 +80,7 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
                     more = LineStep((uint8_t *)&bolt);
                     CombatMapCell(bolt.x, bolt.y, &c.occupant, &c.cell);
                 } while (more && (c.occupant == 0 || c.occupant == c.last_occupant) &&
-                         c.cell != 0 && CombatTileInfo[c.cell].kind <= 1 && bolt.steps < left);
+                         c.cell != 0 && CombatTileInfo[c.cell].move_cost <= 1 && bolt.steps < left);
             }
             if (c.cell == 0)
                 left = 0;
@@ -97,7 +93,7 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
                 BoltHitCell(bolt.x, bolt.y, damage);
             c.last_occupant = c.occupant;
 
-            if (CombatTileInfo[c.cell].kind > 1 && GameVars->dungeon_area == 1) {
+            if (CombatTileInfo[c.cell].move_cost > 1 && GameVars->dungeon_area == 1) {
                 /* bounce: a new line from here, back past the caster */
                 start_x = bolt.x;
                 start_y = bolt.y;
@@ -124,7 +120,7 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
             else
                 left = 0;
             run = bolt.steps;
-        } while (left != 0 && !(CombatTileInfo[c.cell].kind > 1 && GameVars->dungeon_area == 1));
+        } while (left != 0 && !(CombatTileInfo[c.cell].move_cost > 1 && GameVars->dungeon_area == 1));
     }
     AreaSpell = 0;
 }
@@ -141,7 +137,7 @@ void BoltHitCell(int16_t x, int16_t y, int16_t damage)
 
     CombatMapCell((int8_t)x, (int8_t)y, &c.occupant, &c.cell);
     if (c.occupant != 0) {
-        target = Combatants.number[c.occupant - 1];
+        target = COMBATANT(c.occupant);
         DamagePlayer(target, damage, DAMAGE_ELECTRIC, SavingThrow(target, SAVE_VS_SPELL, 0));
         LoadMissileFrames(MISSILE_BOLT);
     }

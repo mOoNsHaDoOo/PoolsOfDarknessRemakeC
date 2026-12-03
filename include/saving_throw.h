@@ -4,12 +4,6 @@
 #ifndef POD_SAVING_THROW_H
 #define POD_SAVING_THROW_H
 
-/* place of a combatant on the combat map (CombatantPos, 6 bytes) */
-struct CombatantPosition {
-    uint8_t unknown[5];
-    uint8_t on_map;                 /* cleared when he leaves the combat */
-};
-
 int8_t EclAttackHits(Player *target, int16_t bonus);
 /* the target (a Player*) is passed as two words, high word first */
 int8_t AttackRoll(Player *attacker, int16_t target_hi, int16_t target_lo, int16_t needed);

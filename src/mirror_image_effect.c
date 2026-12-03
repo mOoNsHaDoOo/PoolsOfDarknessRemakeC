@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int8_t  HitRollValue;              /* $76952 bonus to the attack roll being made */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 extern uint8_t GameMode;                  /* $75B12 GM_* */
 extern uint8_t AreaSpell;                 /* $76C53 the spell being cast hits an area */

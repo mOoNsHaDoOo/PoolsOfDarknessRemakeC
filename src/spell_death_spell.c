@@ -13,8 +13,6 @@
 #define COST_UNKILLABLE    0xa2     /* more than the pool can ever hold */
 
 extern uint8_t  AreaSpell;                 /* $76C54 the spell hits an area */
-extern uint16_t  DamageType;                /* kind of the damage being dealt */
-extern int16_t   DamageAmount;              /* damage being dealt (events may cancel it) */
 extern uint8_t  SpellTargetCount;          /* $76C52 */
 extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 extern uint8_t  SpellWorkA, SpellWorkB;

@@ -10,9 +10,7 @@
 #include "pod_vars.h"
 
 
-extern struct CombatantTable Combatants;    /* $75E2A */
 extern uint8_t NearCombatants[];          /* $7696C FindSweepTargets: combatant indexes */
-extern uint8_t IgnoredTurnEnd;        /* $76AD5 result flag of AttackTarget */
 
 extern __far char MsgSweeps[];          /* $1C624 */
 
@@ -66,7 +64,7 @@ int8_t CombatSweep(Player *attacker, Player *target)
         pl = SWEEP_TARGET(i);
         RecordAttack(attacker, pl);
         attacker->attacks[0] = 1;
-        AttackTarget(attacker, pl, 0, NULL, (int32_t)&IgnoredTurnEnd);
+        AttackTarget(attacker, pl, 0, NULL, &IgnoredTurnEnd);
         weak--;
     }
     swept = 1;

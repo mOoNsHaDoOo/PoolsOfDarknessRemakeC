@@ -13,8 +13,6 @@
 extern __far char FmtMoveLeft[];        /* $14684 "%s%2d" */
 extern __far char MsgMoveAttack[];      /* $1468A */
 
-extern struct CombatantTable Combatants; /* $75E2A */
-extern struct CombatTile CombatTileInfo[]; /* $71C3A */
 extern uint8_t *TextLeaveCombat;          /* $733FE question: leave the combat (flee)? */
 extern uint8_t *TextNoMovementLeft;       /* $73402 status: not enough movement */
 extern uint8_t *MoveMenuText;             /* $7354A entries of the move menu */

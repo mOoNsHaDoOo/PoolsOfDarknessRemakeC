@@ -34,10 +34,8 @@
 
 extern ItemType *ItemTypes;             /* $76968 */
 extern struct RaceClasses RaceClassLists[];     /* $710A0 by race */
-extern struct ClassAbilityMins ClassMinAbilities[];  /* $711D8 by class */
 extern struct ClassAlignments ClassAlignmentTable[]; /* $7123E by class */
 extern uint8_t ClassSpellTable[];       /* $71324 [class]: its spell progression ($FF: none) */
-extern struct SpellProgression SpellSlotTable[];  /* $7147C */
 extern struct ClassSaves ClassSaveTable[];      /* $7189E by class */
 extern struct ClassThac0 ClassThac0Table[];     /* $71DE0 by class */
 extern uint8_t ClassWeaponMasks[];      /* $71E7A */
@@ -74,7 +72,7 @@ extern __far char MsgBecomesA[];              /* $4CEDD */
 /* spells of a spell level the class's table gives at a class level */
 static uint8_t progression(uint8_t table, uint8_t level, uint8_t spell_level)
 {
-    return SpellSlotTable[table].per_level[level - 1][spell_level - 1];
+    return SpellSlotTable[table][level - 1].per_spell_level[spell_level - 1];
 }
 
 /* the character knows spell n from now on */

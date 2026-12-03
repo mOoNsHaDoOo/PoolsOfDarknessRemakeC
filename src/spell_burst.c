@@ -13,19 +13,12 @@
 
 extern struct MemPool PlayerPool;        /* $772D2 */
 extern struct MemPool ItemPool;          /* $76AE0 */
-extern struct MemPool EffectPool;        /* $775A2 */
-extern struct MemPool CloudPool;         /* $75B92 */
-extern struct MemPool CombatTurnPool;    /* $75F30 */
 extern struct MemPool EclStackPool;      /* $7743E */
 extern char CheatCode[];                 /* $76E52 */
 extern char *DefaultCheatCode;                  /* $73796 the cheat code at start */
-extern uint8_t UndeadMonsterCount;         /* $75E27 */
 extern uint8_t LoadedMonsterCount;         /* $775A1 */
 extern uint8_t MonstersLoaded;             /* $779CC */
 extern uint8_t NextMonsterIconSlot;        /* $772BA */
-extern struct AreaHit TargetX[];        /* $76C50 [0]: cell of the spell's target (column, row) */
-extern int8_t TargetY;                   /* $76C51 the same row, TargetX[0].distance */
-extern int32_t CombatIconPic;               /* $77942 picture of the combat icons and missiles */
 extern int8_t SineTable[180];              /* $70E80 sine * 100, 2 degrees a step */
 extern struct RaceMaxLevels RaceLevelLimits[];  /* $71BA0 by race */
 
@@ -168,8 +161,8 @@ void AnimateSpellBurst(int16_t radius, int16_t missile, int16_t sound)
     uint8_t ring, rings, frame;
     int16_t ring_word, count, angle;
 
-    CenterView((int8_t)TargetX[0].combatant, TargetY, 0xff, 8);
-    cell_x = (int8_t)TargetX[0].combatant;
+    CenterView(TargetX, TargetY, 0xff, 8);
+    cell_x = TargetX;
     cell_y = TargetY;
     PlaySound((uint8_t)sound);
     CopyMissileFrame((uint8_t)missile, 0, 0, 0);
@@ -197,12 +190,12 @@ void AnimateSpellBurst(int16_t radius, int16_t missile, int16_t sound)
             y = centre_y + (SineTable[angle] * ring_word + 50) / 100;
             if (x >= -9 && x <= 9 && y >= -9 && y <= 9) {
                 frame = (uint8_t)Random(4);
-                DrawMissileFrame(x + 9, y + 9, frame + MISSILE_FRAME, 4, CombatIconPic);
+                DrawMissileFrame(x + 9, y + 9, frame + MISSILE_FRAME, 4, (int32_t)CombatIconPic);
             }
         }
         UpdateScreen();
     }
-    CenterView((int8_t)TargetX[0].combatant, TargetY, 0xff, 8);
+    CenterView(TargetX, TargetY, 0xff, 8);
 }
 
 /*

@@ -16,7 +16,6 @@ extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1]
 extern uint8_t SpellTargetCount;        /* $76C52 */
 extern uint8_t AreaSpell;               /* $76C53 */
 extern uint8_t GameMode;                /* $75B12 */
-extern int8_t TargetX, TargetY;         /* $76C50/1 cell aimed at */
 extern __far char MsgFleesInTerror[];   /* $429CA */
 extern __far char MsgFearUnaffected[];  /* $429DA */
 

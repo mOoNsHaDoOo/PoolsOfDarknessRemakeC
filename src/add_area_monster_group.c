@@ -28,7 +28,6 @@ extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sp
 extern uint8_t PartyMovedFlag;            /* $7743B: the party moved or turned */
 extern uint8_t ViewStaleFlag;             /* $775A0: the view must be redrawn */
 extern uint8_t LoadedMonsterCount;        /* $775A1 */
-extern uint8_t EffectPool[];              /* $775A2 */
 
 extern __far char CombatPicFileName[];  /* $21C42 base name of the combat icon files */
 
@@ -130,12 +129,12 @@ void AddAreaMonsterGroup(void)
         /* the effects, in reverse order */
         for (; effects != NULL; effects = effects->next) {
             if (last->effects == NULL) {
-                PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), EffectPool);
+                PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), &EffectPool);
                 *last->effects = *effects;
                 last->effects->next = NULL;
             } else {
                 effect_below = last->effects;
-                PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), EffectPool);
+                PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), &EffectPool);
                 *last->effects = *effects;
                 last->effects->next = effect_below;
             }

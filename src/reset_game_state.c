@@ -39,7 +39,7 @@ extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
 
 /* other state without a name yet (also set by InitGame) */
 extern int32_t  PartyRowToRedraw;
-extern uint8_t PartyListKeys, CombatJustEnded, TurnIsVisible, YesNoKeys, EncounterSpriteLoaded;
+extern uint8_t PartyListKeys, TurnIsVisible, YesNoKeys, EncounterSpriteLoaded;
 extern uint8_t ReadingRecord, CampPicFileName, GameSaved;
 extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, PartyListHidden, StudyState;
 

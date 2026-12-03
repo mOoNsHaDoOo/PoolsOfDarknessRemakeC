@@ -6,7 +6,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t DamageType;              /* $76AD2 */
 
 extern __far char NoMsgHarm[];          /* $41FB2 "" */
 extern __far char FmtHarmIsEffect[];    /* $41FB3 "is %s" */

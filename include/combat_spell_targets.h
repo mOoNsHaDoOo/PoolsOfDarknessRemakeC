@@ -16,24 +16,10 @@ struct SpellAim {
 
 
 
-/* TargetX (DATA $76C50): entry 0 is the target square of a spell
- * (TargetX, TargetY, ...), entries 1..AreaCount the combatants found by
- * FindInArea */
-struct TargetEntry {
-    uint8_t combatant;                  /* +$00: index in Combatants (entry 0: x) */
-    uint8_t unused_01[3];               /* never read by the code */
-};
-
 /* AreaShapeHalfWidth (DATA $70D6C): half width of an area spell for each
  * row offset -3..3 of its centre, by radius 1..3 */
 struct AreaShapeRow {
     int16_t half_width[3];
-};
-
-/* AreaTargetGrid (DATA $76E68) points to 37 x 37 words: worth of each
- * centre -18..18 around the centre of the spell */
-struct AreaGridColumn {
-    int16_t worth[37];
 };
 
 void StepAimCursor(int16_t dir);

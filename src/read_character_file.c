@@ -157,10 +157,10 @@ int8_t ReadCharacterFile(int16_t file)
         ef = NULL;
         while (more != 0 && !error) {
             if (LoadTarget->effects != NULL) {
-                PoolAlloc((uint8_t *)&ef->next, sizeof(struct Effect), EffectPool);
+                PoolAlloc((uint8_t *)&ef->next, sizeof(struct Effect), &EffectPool);
                 ef = ef->next;
             } else {
-                PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), EffectPool);
+                PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
                 ef = LoadTarget->effects;
             }
             error = FileRead(file, (int32_t)ef, sizeof(struct Effect)) != sizeof(struct Effect);
@@ -171,7 +171,7 @@ int8_t ReadCharacterFile(int16_t file)
             for (ef = LoadTarget->effects; ef != NULL; ) {
                 ef_gone = ef;
                 ef = ef->next;
-                PoolFree((int32_t)ef_gone, sizeof(struct Effect), EffectPool);
+                PoolFree((int32_t)ef_gone, sizeof(struct Effect), &EffectPool);
             }
             LoadTarget->effects = NULL;
         }

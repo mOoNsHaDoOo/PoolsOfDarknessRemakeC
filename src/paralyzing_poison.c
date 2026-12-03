@@ -9,8 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint16_t DamageAmount;              /* $76AD0 */
-extern uint16_t DamageType;                /* $76AD2 */
 extern uint8_t IncomingEffect;            /* $77702 */
 extern Player *ActionTarget;            /* $77918 */
 

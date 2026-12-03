@@ -14,10 +14,7 @@
 extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
 extern uint8_t SpellTargetCount;        /* $76C52 */
 extern uint8_t AreaSpell;               /* $76C53 */
-extern struct CombatantSlots Combatants; /* $75E2A */
 extern uint8_t AreaCount;               /* $76D44 combatants found by FindInArea */
-extern int8_t TargetX, TargetY;         /* $76C50/1 cell aimed at */
-extern struct AreaHit AreaFound[];    /* $76C54 combatants found by FindInArea */
 
 extern __far char NoMsgFireball[];      /* $41AA8 "" */
 extern __far char MsgIsHasted[];        /* $41BA6 */
@@ -41,7 +38,7 @@ void SpellFireball(void)
     if (GameVars->dungeon_area == 0) {
         FindInArea(TargetX, TargetY, 2, 0xff, 1);
         for (i = 1; i <= AreaCount; i++)
-            SpellTargets[i] = Combatants.number[AreaFound[i - 1].combatant - 1];
+            SpellTargets[i] = COMBATANT(AreaFound[i - 1].combatant);
         SpellTargetCount = AreaCount;
     }
     CenterView(TargetX, TargetY, 0, 8);

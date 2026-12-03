@@ -8,12 +8,9 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint16_t DamageType;        /* $76AD2 kind of the damage */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern struct Player *ActionTarget;     /* $77918 target of the current action */
 /* chooses the targets of a spell or special attack: kind, count, set to
  * non zero when a target was found */
-extern void (*ChooseSpellTargetsHook)(int16_t kind, int16_t count, uint8_t *found);
 
 extern __far char MsgGazes2[];          /* $2566C */
 extern __far char MsgStaresBlankly[];   /* $25675 */

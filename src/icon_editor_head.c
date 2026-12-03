@@ -11,8 +11,6 @@
 #include "pod_vars.h"
 
 
-extern struct CombatantTable Combatants;    /* $75E2A */
-extern struct TargetEntry TargetX[];     /* $76C50 FindInArea results (1..AreaCount) */
 extern uint8_t AreaCount;                 /* $76D44 results of FindInArea (1-based) */
 extern uint8_t NearCombatants[];          /* $7696C combatant indexes for CombatSweep */
 extern uint8_t ModifyingNewCharacter;     /* $749C0 the character being edited is a new one */
@@ -27,7 +25,7 @@ extern int16_t  HeadGridCol;               /* $76E7A */
 extern __far char HeadDoneText[];       /* $1CB9E */
 extern __far char HeadExitText[];       /* $1CBA3 */
 
-#define AREA_INDEX(i)    (TargetX[i].combatant)
+#define AREA_INDEX(i)    (AreaFound[(i) - 1].combatant)
 #define SWEEP_INDEX(i)   (NearCombatants[(i) - 1])
 
 #define RACE_HALFLING    4
@@ -85,9 +83,9 @@ int8_t FindSweepTargets(Player *attacker, int16_t reach)
     kept = 0;
     if (count != 0) {
         for (i = 1; i <= count; i++) {
-            if ((uint8_t)IsPartySide(attacker) == Combatants.combatant[AREA_INDEX(i) - 1]->combat_side) {
+            if ((uint8_t)IsPartySide(attacker) == COMBATANT(AREA_INDEX(i))->combat_side) {
                 kept++;
-                CopyBytes((Player *)&TargetX[i], (Player *)&TargetX[kept], (int16_t)sizeof(struct TargetEntry));
+                CopyBytes((Player *)&AreaFound[i - 1], (Player *)&AreaFound[kept - 1], (int16_t)sizeof(struct AreaHit));
             }
         }
         count = kept;

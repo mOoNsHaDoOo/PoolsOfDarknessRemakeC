@@ -23,18 +23,14 @@ extern __far char MsgDoesNotWork[];     /* $13F5A */
 extern struct Player *TurnOrder[TURN_ORDER_SIZE]; /* $75CFC combatants in order of initiative */
 extern uint8_t TurnOrderIndex;            /* $75E20 entry of TurnOrder taking its turn */
 extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t SideCounts;                /* party members still fighting */
 extern uint8_t EnemySideCount;            /* $75CF3 enemies still fighting */
 extern uint8_t CombatRound;
 extern uint8_t CombatEndRound;            /* round the scripts end the combat at */
 extern uint8_t DemoMode;
 extern uint8_t RedrawCombatPanel;
-extern uint8_t UndeadMonsterCount;
 extern uint8_t MagicOn;                   /* cheat key: spells without limits */
-extern void (*ChooseSpellTargetsHook)(int16_t, int16_t, uint8_t *);  /* $75CF8 */
 extern void ChooseCombatSpellTargets(int16_t, int16_t, uint8_t *);   /* $1980A */
 extern struct StudyState StudyState;   /* $75B81 */
-extern uint8_t CombatJustEnded;           /* $75E24 a combat has just ended */
 extern uint8_t TurnIsVisible;             /* $75E25 the combatant taking his turn is seen by the party */
 extern uint8_t *TextMagicOn;              /* $733F6 status: magic on */
 extern uint8_t *TextMagicOff;             /* $733FA status: magic off */
@@ -128,7 +124,7 @@ void CombatMainLoop(void)
     SetCombatControl();
     StartCombat();
     over = 0;
-    if (SideCounts == 0 || EnemySideCount == 0)
+    if (SideCounts[0] == 0 || EnemySideCount == 0)
         over = 1;
     for (pl = PartyList; pl != NULL; pl = pl->next)
         TriggerEvent(EVENT_COMBAT_START, (uint8_t *)&pl);
@@ -149,7 +145,7 @@ void CombatMainLoop(void)
             else
                 pl = TurnOrder[TurnOrderIndex];
             CountCombatSides();
-            if ((SideCounts == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound) &&
+            if ((SideCounts[0] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound) &&
                 !end_seen) {
                 over = 1;
                 end_seen = 1;

@@ -23,8 +23,6 @@ extern int32_t  CombatExperience;       /* $77A0C */
 extern uint8_t EclCompareFlags[4];      /* $772C0 flags the area script tests */
 extern uint8_t TextColumn;              /* $7759F */
 extern uint8_t TextRow;                 /* $76AD4 */
-extern struct MemPool CombatTurnPool;   /* $75F30 pool of the CombatTurn blocks */
-extern uint8_t CombatJustEnded;         /* a combat just ended */
 extern uint8_t MonstersFought;          /* there were monsters in the fight */
 extern uint8_t PartyFled;               /* the party fled */
 extern char *MsgTreasureLeft;           /* "there is still treasure left." */

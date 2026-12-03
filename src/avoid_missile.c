@@ -8,8 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern int8_t  HitRollValue;      /* $76952 bonus to the attack roll being made */
 extern int8_t  AttacksLeft;  /* $76ADC attacks left to the attacker this round */
 extern __far char MsgAvoidsIt[];        /* $24C80 */
 

@@ -16,7 +16,6 @@
 #define SPELL_SELECTED   0x80   /* selected, not memorized yet */
 
 extern uint8_t AreaSpell;               /* $76C53 */
-extern int8_t TargetX, TargetY;         /* $76C50/1 cell aimed at */
 extern __far char NoMsgConeOfCold[];    /* $42D30 "" */
 extern __far char NoMsgFeeblemind[];    /* $42DEE "" */
 extern __far char NoMsgScrollProtection[]; /* $42E0E "" */

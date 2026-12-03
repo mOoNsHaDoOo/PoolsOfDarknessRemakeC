@@ -16,7 +16,6 @@ extern uint8_t *BigPicture;             /* $77A4A */
 extern int8_t   LastBigPicId;           /* last big picture asked for */
 extern uint32_t  PooledMoney[3];        /* $76C40 coins in the pool, per type */
 extern struct Item *TreasureItems;      /* $76C4C */
-extern struct Item *LastThrownItem;     /* $76954 */
 extern uint8_t  PartyGone;              /* $75B43 the party is lost (no one left) */
 extern uint8_t  DemoMode;               /* $75E23 */
 extern uint8_t  PartySurvived;          /* $77A0B */

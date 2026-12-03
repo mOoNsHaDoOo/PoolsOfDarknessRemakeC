@@ -8,9 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  DamageAmount;      /* $76AD0 damage of the incoming attack or spell */
-extern uint16_t DamageType;        /* $76AD2 kind of that damage */
-extern int8_t  SaveRollValue;     /* $77902 bonus to the saving throw being rolled */
 
 extern __far char MsgIsHealed2[];       /* $2590E */
 extern __far char FmtIsSlowed[];        /* $25919 "is <effect name>" */

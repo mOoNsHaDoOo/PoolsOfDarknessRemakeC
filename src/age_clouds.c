@@ -14,10 +14,7 @@ extern int8_t  DirDX[];                   /* $71C2C */
 extern int8_t  DirDY[];                   /* $71C35 */
 extern uint8_t CloudPartDir[];               /* $71DC7: [1..9] direction of each cloud cell */
 extern uint8_t GameMode;                  /* $75B12 */
-extern struct Cloud *CloudList;         /* $75B8E */
-extern uint8_t CloudPool[];               /* $75B92 */
 extern uint8_t TurnIsVisible;                 /* $75E25: follow the combatants with the view */
-extern struct CombatMap *Combatants;      /* $75E2A: the combat map */
 extern struct Body Bodies[];            /* $768F6 */
 extern uint8_t BodyCount;                 /* $768FE */
 
@@ -104,7 +101,7 @@ void PaintCloudCells(void)
             if (!c->present[i])
                 continue;
             dir = CLOUD_CELL_DIR[i];
-            Combatants->cell[c->y + DirDY[dir]][c->x + DirDX[dir]] = c->kind;
+            Combatants.map->cell[c->y + DirDY[dir]][c->x + DirDX[dir]] = c->kind;
         }
     }
 }
@@ -154,16 +151,16 @@ void AgeClouds(int16_t dispel)
                     body = 1;
             }
             if (body)
-                Combatants->cell[y][x] = CELL_BODY;
+                Combatants.map->cell[y][x] = CELL_BODY;
             else
-                Combatants->cell[y][x] = c->cell[i];
+                Combatants.map->cell[y][x] = c->cell[i];
         }
         cleared = 1;
         if (prev == NULL)
             CloudList = next;
         else
             prev->next = next;
-        PoolFree((int32_t)c, sizeof(struct Cloud), CloudPool);
+        PoolFree((int32_t)c, sizeof(struct Cloud), &CloudPool);
         c = next;
     }
     if (cleared) {

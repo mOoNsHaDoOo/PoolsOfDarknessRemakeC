@@ -34,7 +34,6 @@ extern struct Player *LastTradePartner;
  * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */
 extern char SpellLevelHeaders[][41];
 extern uint8_t SpellFromItem;              /* $779BE the spell comes from an item */
-extern uint16_t DamageType;
 extern uint8_t SpellTargetCount;
 extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 

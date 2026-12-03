@@ -44,7 +44,6 @@
 #define KEY_TYPED     (-1)        /* a character to insert in the name */
 
 extern struct RaceLimits RaceAbilityLimits[];  /* $71040 */
-extern struct ClassMinimums ClassMinAbilities[];  /* $711D8 */
 extern uint8_t MaxHitDiceLevels[7];        /* $71E91 last level with a hit die, per class */
 extern uint8_t ModifyDone;                 /* $74F92 */
 extern uint8_t NameCursor;                 /* $74F91 */

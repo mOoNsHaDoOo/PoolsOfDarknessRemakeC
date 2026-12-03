@@ -13,12 +13,9 @@
 #define MISSILE_BREATH     0x13
 
 extern uint8_t AreaSpell;
-extern uint16_t DamageType;
 extern uint8_t CombatRound;                /* 0 before the first round */
 extern uint8_t SpellTargetCount;
 extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern int8_t TargetX, TargetY;            /* $76C50 aimed square */
-extern void (*ChooseSpellTargetsHook)(int16_t kind, int16_t count, uint8_t *chosen);
 
 extern __far char MsgBreathesPoison[];   /* $449B8 */
 

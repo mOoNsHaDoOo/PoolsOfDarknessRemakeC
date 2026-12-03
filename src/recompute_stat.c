@@ -18,8 +18,6 @@ extern uint8_t MaxHitDiceLevels[];        /* $71E91: per class, levels that roll
 extern uint8_t GameMode;                  /* $75B12 */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern uint8_t TextRow;                   /* $76AD4 */
-extern uint16_t DamageAmount;              /* $76AD0 */
-extern uint16_t DamageType;                /* $76AD2 */
 
 extern __far char FmtTakesDamage[];     /* $23A16 */
 extern __far char MsgPointsOfDamage2[]; /* $23A21 */

@@ -33,17 +33,19 @@ struct CombatMap {
 };
 
 /* Combatants ($75E2A): the map, then the combatants; combatant number n
- * (1..) is combatant[n - 1] */
+ * (1.., as CombatantPos, the occupancy map and the FindInArea results
+ * count them) is combatant[n - 1], i.e. COMBATANT(n) */
 struct CombatantTable {
     struct CombatMap *map;              /* +$00 */
     struct Player *combatant[COMBATANT_SLOTS]; /* +$04 */
 };
 
-/* the same table seen as an array: [0].map, [n].pl for combatant n */
-union CombatantSlot {
-    struct CombatMap *map;
-    struct Player *pl;
-};
+extern struct CombatantTable Combatants;    /* $75E2A */
+#define COMBATANT(n)     (Combatants.combatant[(n) - 1])
+
+/* CombatOccupancy[y][x] ($7641A): number of the combatant standing on each
+ * cell of the combat map (0: nobody) */
+extern uint8_t CombatOccupancy[MAP_HEIGHT][MAP_WIDTH];   /* $7641A */
 
 /* CombatTileInfo[code] ($71C3A): the terrain of a combat map cell */
 struct CombatTile {
@@ -54,13 +56,17 @@ struct CombatTile {
                                          *      frame of its tile (pictures: + 1, icons: + $F) */
 };
 
-/* CombatantPos[n] ($76A4A): where combatant n stands */
+extern struct CombatTile CombatTileInfo[];  /* $71C3A one per terrain code */
+
+/* CombatantPos[n] ($7629C, n = 0..60): where combatant n stands */
 struct CombatPos {
     int16_t  x;                         /* +$00 map cell (the low byte is used) */
     int16_t  y;                         /* +$02 */
-    uint8_t  unused_04;                 /* +$04 never read by the code */
-    uint8_t  shape;                     /* +$05 shape/size on the map (0: not drawn) */
+    uint8_t  index;                     /* +$04 n itself (set by PlaceCombatants, never read) */
+    uint8_t  shape;                     /* +$05 shape/size on the map (0: not on the map) */
 };
+
+extern struct CombatPos CombatantPos[];     /* $7629C */
 
 /* Bodies[1..8] ($768F6): the dead lying on the combat map */
 struct Body {
@@ -84,6 +90,8 @@ struct Cloud {
     uint8_t  pad_21;
 };
 
+extern struct Cloud *CloudList;             /* $75B8E the clouds on the combat map */
+
 /* one entry of the list built by FindInArea (AreaFound) */
 struct AreaHit {
     uint8_t  combatant;                 /* +$00 combatant number */
@@ -91,6 +99,22 @@ struct AreaHit {
     uint8_t  facing;                    /* +$02 direction from the origin */
     uint8_t  unused;
 };
+
+/* the square aimed at by a spell or a breath (TargetX, TargetY), then
+ * SpellTargetCount and AreaSpell ($76C52, $76C53), then the combatants
+ * FindInArea found: AreaFound[0 .. AreaCount - 1].  (The original code
+ * indexes the list from 1 with the base folded to $76C50.) */
+extern int8_t TargetX;                      /* $76C50 map column */
+extern int8_t TargetY;                      /* $76C51 map row */
+extern struct AreaHit AreaFound[];          /* $76C54 */
+
+/* AreaTargetGrid (DATA $76E68) points to 37 x 37 words: worth of each
+ * centre -18..18 around the centre of the spell (CombatSpellTargets) */
+struct AreaGridColumn {
+    int16_t worth[37];
+};
+
+extern struct AreaGridColumn *AreaTargetGrid;   /* $76E68 */
 
 /* a straight line walked cell by cell on the map (LineInit / LineStep) */
 struct MapLine {
@@ -114,6 +138,12 @@ struct MemPool {
     uint8_t  used[1];                   /* +$08 bitmap, (blocks + 7) / 8 bytes */
 };
 
+/* the pools of the effect and combat records (InitEffectPool, InitCloudPool,
+ * InitCombatTurnPool) */
+extern struct MemPool CloudPool;            /* $75B92 struct Cloud */
+extern struct MemPool CombatTurnPool;       /* $75F30 struct CombatTurn */
+extern struct MemPool EffectPool;           /* $775A2 struct Effect */
+
 /* ------------------------------------------------------------------ */
 /* pictures and lists                                                  */
 /* ------------------------------------------------------------------ */
@@ -124,6 +154,10 @@ struct PictureSlot {
     int16_t  entry;                     /* +$02 entry of the glib shown (palette) */
     int16_t  unused;
 };
+
+/* pictures of the combat map */
+extern struct PictureSlot *CombatTilesetPic;    /* $75CF4 tiles of the terrain */
+extern struct PictureSlot *CombatIconPic;       /* $77942 icons of the combatants, then the missiles */
 
 /* a scrolling list of entries (ListBoxRun) */
 struct ListBox {
@@ -169,10 +203,32 @@ struct RaceClasses {
     uint8_t  cls[13];                   /* Player.char_class */
 };
 
-/* ClassMinAbilities[class] ($711D8) */
+/* ClassMinAbilities[class] ($711D8): least score of each ability for
+ * the class; 9 or more marks an ability the class needs */
 struct ClassMinimums {
     uint8_t  ability[6];                /* AB_* */
 };
+
+extern struct ClassMinimums ClassMinAbilities[];    /* $711D8 by class (CL_*) */
+
+/* XpTable[class] ($7132C): experience needed for each level */
+struct ClassExperience {
+    int32_t  for_level[12];
+};
+
+extern struct ClassExperience XpTable[];    /* $7132C by class (CL_*) */
+
+/* spells a caster can memorize at one class level: one byte per spell
+ * level 1..9 (a row of SpellSlotTable) */
+struct SpellSlots {
+    uint8_t  per_spell_level[9];
+};
+
+#define CLASS_LEVELS_MAX 29             /* rows of each table of SpellSlotTable */
+
+/* SpellSlotTable[table][level - 1] ($7147C): one table per casting class
+ * (ClassSpellTable gives the table of a class) */
+extern struct SpellSlots SpellSlotTable[][CLASS_LEVELS_MAX];   /* $7147C */
 
 /* ClassAlignmentTable[class] ($7123E) */
 struct ClassAlignments {

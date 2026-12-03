@@ -27,23 +27,17 @@ extern uint8_t GameMode;
 extern uint8_t SpellFromItem;              /* $779BE the spell comes from an item */
 extern uint8_t SpellTargetCount;
 extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern struct Player *Combatants[];      /* $75E2A combatants by number */
 extern uint8_t AreaCount;                  /* $76D44 combatants FindInArea found */
 extern int8_t  DirDX[8], DirDY[8];         /* step of direction n */
 extern char *SpellNames[];               /* $7250A */
-extern int8_t TargetX, TargetY;            /* $76C50 aimed square */
-extern struct AreaHit AreaFound[];        /* $76C54 FindInArea's results */
 extern uint8_t TurnIsVisible;
 #define CombatViewChanged  TurnIsVisible     /* $75E25 */
-extern void (*ChooseSpellTargetsHook)(int16_t spell, int16_t flag, uint8_t *ok);
 
 /* the cone's sides: offsets of the two side lines by direction */
 extern int8_t ConeSideAX[8], ConeSideAY[8];   /* $73180, $73188 */
 extern int8_t ConeSideBX[8], ConeSideBY[8];   /* $73190, $73198 */
 
 /* combat graphics */
-extern uint8_t *CombatIconPic;             /* $77942 icons of the combatants */
-extern uint8_t *CombatTilesetPic;          /* $75CF4 */
 extern uint8_t IconIsLarge[];             /* $74FFC icon slot holds a large (2x2) icon */
 extern uint16_t CombatTileset;              /* $731A0 */
 
@@ -373,9 +367,9 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     SpellTargetCount = 0;
     if (f.found[0] != 0) {
         do {
-            if (Combatants[f.found[i - 1]] != CurrentPlayer) {
+            if (COMBATANT(f.found[i - 1]) != CurrentPlayer) {
                 SpellTargetCount++;
-                SpellTargets[t] = Combatants[f.found[i - 1]];
+                SpellTargets[t] = COMBATANT(f.found[i - 1]);
                 t++;
             }
             i++;
@@ -461,7 +455,7 @@ void LoadCombatTileset(uint8_t *file, int16_t block, int16_t tileset)
     SetPictureGroup(0x32);
     if ((uint8_t)tileset)
         CombatTileset = (uint8_t)tileset;
-    LoadPicture(file, (uint8_t)block, 0, 0, (uint8_t *)&CombatTilesetPic);
+    LoadPicture(file, (uint8_t)block, 0, 0, &CombatTilesetPic);
     BackdropHookNop();
     FlushKeys();
 }
