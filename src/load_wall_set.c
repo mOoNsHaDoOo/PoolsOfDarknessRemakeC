@@ -12,11 +12,7 @@
 #define WALL_SET_SIZE       (WALLS_PER_SET * WALL_SYMBOLS)   /* $30C */
 #define LOAD_GROUP_WALLS    0x32
 
-extern struct WallDef *WallDefs;        /* $77D78 */
-extern uint8_t *SkyGroundPicture;         /* $779F0 */
 
-extern int16_t CurrentWallSet2;         /* $75F2E slot the current wall set went into */
-extern uint8_t EventPictureShown;           /* $77433 */
 
 extern __far char StrWallDefs[];        /* $4BD90 name of the wall definition files */
 

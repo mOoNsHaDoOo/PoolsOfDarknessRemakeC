@@ -7,6 +7,7 @@
 #define POD_VARS_H
 
 #include "pod_shared.h"
+#include "inventory_vars.h"           /* the variables of the item screens */
 
 /* party */
 extern struct Player   *PartyList;      /* $757A4 first party member */
@@ -171,5 +172,337 @@ extern char *ShopListTitle;               /* $734CE title of the item lists */
 extern char *ContinueChoiceText;          /* $731BE text of the "continue" choice */
 extern char *FireShieldQuitText;          /* $732AA question when no fire shield type was chosen */
 extern char *TextQuitGame;                /* $73322 "quit the game?" question */
+
+
+/* sizes of the tables below */
+#define FILE_SLOTS          8           /* FileHandles: files open at once */
+#define GROUP_NAME_SIZE     14          /* bytes of a ResourceGroupNames entry */
+#define MAX_LIB_SIGNATURES  3           /* LibSignatures: library formats known */
+#define TURN_ORDER_SIZE     73          /* TurnOrder: entries 1..72 are used */
+
+/* ------------------------------------------------------------------ */
+/* variables used by several modules                                   */
+/* ------------------------------------------------------------------ */
+
+extern struct RaceLimits RaceAbilityLimits[];    /* $71040 */
+extern struct RaceClasses RaceClassLists[];      /* $710A0 by race */
+extern struct ClassAlignments ClassAlignmentTable[]; /* $7123E by class */
+extern int8_t DirDX[9];                          /* $71C2C step of each direction 0..7 (x; 8: none) */
+extern int8_t DirDY[8];                          /* $71C35 step of each direction (y) */
+extern uint8_t DiseaseEffects[];                 /* $71DA2 [1..4] effects cured as disease */
+extern uint8_t CloudPartDir[];                   /* $71DC7 [1..9]: direction of a cloud cell from its centre */
+extern struct ClassThac0 ClassThac0Table[];      /* $71DE0 by class */
+extern uint8_t ClassWeaponMasks[7];              /* $71E7A weapons usable by each class */
+extern uint8_t AreaStyleBigPics[];               /* $71FA3: big picture of each area style */
+extern uint16_t MenuMode;                        /* $7235E */
+extern uint8_t PartyListReclick;                 /* $72362 */
+extern char *SpellNames[];                       /* $7250A name of each spell */
+extern char SpellLevelHeaders[][41];             /* $72FE6 */
+extern uint16_t MapIconSetIds[];                 /* $731B2 picture block of each icon set */
+extern uint8_t *TextPressToContinue;             /* $731BA menu text meaning "Press Return" */
+extern char *ClassNames[];                       /* $731C2 classes and class combinations */
+extern char *RaceNames[];                        /* $7320A races */
+extern char *AlignmentNames[];                   /* $73226 alignments */
+extern char *SexNames[];                         /* $7324A sexes */
+extern char *StatusNames[];                      /* $7325E names of the Player.status values */
+extern uint8_t PartyMenuEnabled[PM_BUTTONS];     /* $73286 the buttons enabled (one flag each) */
+extern char *AimRangeLabel;                      /* $733F2 label of the range */
+extern char *AimMenuTitle;                       /* $734BE title of the aiming menu */
+extern uint8_t *SourceMenuText;                  /* $7351A its entries: this game, secret disk, exit */
+extern uint8_t *SaveSlotMenu;                    /* $73532 entries A .. J */
+extern int16_t WaitPointerImage;                 /* $7385E pointer library (< 0: the default pointers) */
+extern uint8_t UseDiskVolumes;                   /* $73882 the disks have volume names */
+extern uint8_t SaveDiskLetter;                   /* $73888 letter of the save disk */
+extern int16_t DriveOfDisk[];                    /* $7388A drive of each disk (0 none, 1 DF0:, 2 DF1:) */
+extern uint8_t *DBBuffer;                        /* $73894 */
+extern uint16_t Palette[32];                     /* $7398C */
+extern int8_t GamePortOpen;                      /* $73E12 */
+extern int32_t  FileHandles[FILE_SLOTS];         /* $73E2E -1 = free */
+extern struct AudioChannel AudioChannelRequests[4]; /* $73F24 */
+extern uint32_t GadgetClasses[7];                /* $73F46 handler of each class (1..7) */
+extern uint8_t InputOpen;                        /* $73F62 */
+extern struct SndVoice SndVoices[4];             /* $74538 */
+extern struct SndChannel SndChannels[16];        /* $74608 */
+extern struct SndChannel SndSfxChannel;          /* $74748 notes and samples of the game */
+extern struct SndScore SndScores[8];             /* $7475C the scores */
+extern uint8_t MusicTargetVolume;                /* $7479E volume the module player fades to */
+extern volatile uint8_t MusicFading;             /* $747A0 bit 0: the music player is fading */
+extern uint8_t MusicVolumeChanged;               /* $747A1 */
+extern uint32_t SndNextSampleHandle;             /* $747A2 handle of the next sample played */
+extern int32_t SndTickTime;                      /* $747B2 (milliseconds << 8) per vertical blank */
+extern struct SndScore *SndCurrentScore;         /* $747CA the score played */
+extern uint16_t SndVblankRate;                   /* $747FA ticks per second */
+extern uint16_t MusicMasterVolume;               /* $747FE 0..64 */
+extern uint16_t MusicFilterOn;                   /* $74800 filter wanted by the music */
+extern uint8_t SndVoicesInUse;                   /* $7480F */
+extern uint8_t SndFlags;                         /* $74811 SNDF_* */
+extern struct SndMemory *SndMemBlock;            /* $7486E driver memory */
+extern struct PodIOAudio *SndOpenRequest;        /* $74872 */
+extern struct PodIOAudio *SndStopRequest;        /* $74876 CMD_FLUSH, model of the others */
+extern struct PodIOAudio *SndPerVolRequest;      /* $7487A ADCMD_PERVOL */
+extern struct SndDeviceBase *SndAudioDevice;     /* $74886 NULL: not open */
+extern uint8_t IconEditorDone;                   /* $74994 leave the editor */
+extern struct Player *IconSpareCopy;             /* $74996 spare copy of the character (undo) */
+extern struct Player *IconUndoBuffer;            /* $7499A the character when the editor started */
+extern int16_t  IconGridClickY;                  /* $749A6 */
+extern int16_t  IconGridClickX;                  /* $749A8 where the grid was clicked last */
+extern int16_t  IconColourChoice;                /* $749AC colour gadget chosen (1..12) */
+extern uint16_t IconColourSlot;                  /* $749AE part of the icon (index of icon_colour) */
+extern uint16_t IconColourNibble;                /* $749B0 0: first colour (high nibble), 1: second */
+extern uint8_t IconEditorMode;                   /* $749B2 page of the editor: 0 main, 1 heads, 2 bodies */
+extern int16_t  CreationLabelColour;             /* $749B4 */
+extern int16_t  ClassListChoice;                 /* $749B6 class radio buttons (class + 1) */
+extern int16_t  SexChoice;                       /* $749B8 sex radio buttons (sex + 1) */
+extern uint16_t AlignmentMoralAxis;              /* $749BA 1 good, 2 neutral, 3 evil */
+extern uint16_t AlignmentLawAxis;                /* $749BC 1 lawful, 2 neutral, 3 chaotic */
+extern int16_t  RaceChoice;                      /* $749BE race radio buttons (race + 1) */
+extern uint8_t ModifyingNewCharacter;            /* $749C0 the character being edited is a new one */
+extern uint8_t PictureLoadMode;                  /* $74D7C how to read it (0: into the group) */
+extern char *PictureLoadName;                    /* $74D7E name of the resource group */
+extern int16_t PictureLoadVariant;               /* $74D82 variant: digit at the end of the name */
+extern int16_t PictureLoadGroup;                 /* $74D84 resource group receiving it */
+extern int16_t PictureLoadId;                    /* $74D86 number of the picture to read */
+extern struct PictureSlot PictureSlots[16];      /* $74D88 */
+extern struct Player *SavedCurrentPlayer;        /* $74E14 CurrentPlayer before the script changed it */
+extern uint8_t EclPlayerChanged;                 /* $74E18 LOAD CHARACTER changed CurrentPlayer */
+extern uint8_t EclNewProgram;                    /* $74E19 a NEW ECL replaced the program */
+extern uint8_t EclStop;                          /* $74E1A the program stops */
+extern uint8_t MenuBarDrawn;                     /* $74F2C the last PrepareMenuBar drew the bar */
+extern int16_t  MenuBarKey;                      /* $74F2E key accepted by the filters */
+extern int16_t TargetMapClickY;                  /* $74F86 */
+extern int16_t TargetMapClickX;                  /* $74F88 cell clicked on the combat map */
+extern uint8_t NameCursor;                       /* $74F91 cursor in the name editor */
+extern uint8_t ModifyDone;                       /* $74F92 the editor is left */
+extern char   TextScratchBuffer[];               /* $74F9E output of FormatText */
+extern int8_t   LastBigPicId;                    /* $74FF0 last big picture asked for */
+extern uint8_t ShopListRedraw;                   /* $74FF2 the list must be drawn again */
+extern int8_t MusicOnFlag;                       /* $74FF4 */
+extern int8_t ModuleSongPlaying;                 /* $74FF6 */
+extern int8_t MusicModuleLoaded;                 /* $74FF7 */
+extern uint8_t *SoundsData;                      /* $74FF8 SOUNDS.GLB in memory */
+extern uint8_t IconIsLarge[];                    /* $74FFC icon slot holds a large (2x2) icon */
+extern uint16_t MapIconSetIsDungeon[];           /* $75022 icon set from the dungeon files */
+extern uint16_t SongOffsets[];                   /* $7503E start of each song, end of the last */
+extern struct SongLibraryHeader SongLibrary;     /* $75088 */
+extern uint8_t *MusicBuffer;                     /* $75092 */
+extern int16_t  MemoryPurgeCount;                /* $752AC */
+extern int16_t  GroupPurgeCount;                 /* $752AE */
+extern int16_t  PeakResourceGroups;              /* $752B0 */
+extern int32_t  ResourceMinFree;                 /* $752B2 least room left so far */
+extern uint8_t *ResourceMemEnd;                  /* $752B6 */
+extern int16_t  ResourceGroupCount;              /* $752BA groups in use */
+extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE]; /* $752EC */
+extern uint8_t *DecodeTableBuffer;               /* $7558C the decode table file */
+extern int8_t  JoyButtonPressed;                 /* $755BC set by a press, cleared by the reader */
+extern int8_t JoyButtonDown;                     /* $755BD */
+extern int8_t JoystickDir;                       /* $755BE 0 centre, 1-8 */
+extern int8_t  MusicTaskAlive;                   /* $755DA */
+extern int8_t  MusicTaskRun;                     /* $755DB the task keeps running */
+extern uint8_t *MusicTaskStack;                  /* $755E0 */
+extern uint32_t TimerBaseMicros;                 /* $755E8 */
+extern uint32_t TimerBaseSeconds;                /* $755EC */
+extern struct TimeRequest *TimerRequest;         /* $755F0 */
+extern int32_t PrinterHandle;                    /* $75702 file handle of PRT: */
+extern uint8_t *ToneWaveform;                    /* $7571C short waveform in chip memory */
+extern uint8_t GadgetsDrawn;                     /* $7572A the gadgets received GMSG_INIT */
+extern uint8_t GadgetsActive;                    /* $7572B a dialog is being built or run */
+extern int16_t GadgetCount;                      /* $7572C */
+extern Gadget *GadgetBuffer;                     /* $7572E room for MaxGadgets gadgets */
+extern int16_t MaxGadgets;                       /* $75732 */
+extern struct PodKeyMapEntry *KeypadKeyMap;      /* $7573E the keymap changed for the keypad */
+extern struct PodIOStdReq *ConsoleRequest2;      /* $75746 reads the keys of window 0 */
+extern struct PodIOStdReq *ConsoleRequest1;      /* $7574A reads the keys of window 1 */
+extern struct PodInterrupt InputInterrupt;       /* $7574E the input handler */
+extern struct PodIOStdReq *InputRequest;         /* $75764 */
+extern struct PointerSprite *BlankPointerData;   /* $75776 an empty sprite */
+extern struct PointerSprite *PointerImage;       /* $7577A sprite data of the pointer */
+extern uint8_t ShiftHeld;                        /* $7577E */
+extern uint8_t RightReleaseTaken;                /* $7577F */
+extern uint8_t LeftReleaseTaken;                 /* $75780 release of the left click not come yet / read */
+extern uint8_t RightButtonUp;                    /* $75781 */
+extern uint8_t LeftButtonUp;                     /* $75782 */
+extern uint8_t RightClickTaken;                  /* $75783 */
+extern uint8_t LeftClickTaken;                   /* $75784 no left click pending */
+extern uint8_t LastClickRight;                   /* $75785 the click being read is a right one */
+extern int16_t RightReleaseX;                    /* $75786 release of the right click (x) */
+extern int16_t RightReleaseY;                    /* $75788 release of the right click (y) */
+extern int16_t RightUpX;                         /* $7578A where the right button came up (x) */
+extern int16_t RightUpY;                         /* $7578C where the right button came up (y) */
+extern int16_t LeftReleaseX;                     /* $7578E release of the click being read (x) */
+extern int16_t LeftReleaseY;                     /* $75790 release of the click being read (y) */
+extern int16_t LeftUpX;                          /* $75792 where the left button came up (x) */
+extern int16_t LeftUpY;                          /* $75794 where the left button came up (y) */
+extern int16_t RightDownX;                       /* $75796 where the right button went down (x) */
+extern int16_t RightDownY;                       /* $75798 where the right button went down (y) */
+extern int16_t LeftDownX;                        /* $7579A where the left button went down (x) */
+extern int16_t LeftDownY;                        /* $7579C where the left button went down (y) */
+extern int16_t MouseY;                           /* $7579E */
+extern int16_t MouseX;                           /* $757A0 */
+extern struct Player *SpellTargets[];            /* $757EE [1..]: targets of the spell being cast */
+extern uint8_t FixingInCamp;                     /* $75B11 AskStopResting: the rest comes from "Fix" */
+extern uint16_t RestSteps;                       /* $75B14 rest steps since the last natural healing */
+extern char  LoadedPicFileName[];                /* $75B16 */
+extern uint8_t LoadedPicId;                      /* $75B40 picture shown on the overland map */
+extern uint8_t SavedPicIndex;                    /* $75B41 */
+extern uint8_t  GameSaved;                       /* $75B42 the game has been saved (no change since) */
+extern uint8_t PartyGone;                        /* $75B43 the adventure must stop (party removed, game to load) */
+extern uint8_t MemberHasTimers[0x3d];            /* $75B44 per party member (from 1): has effects with a duration */
+extern uint16_t RestEncounterCounter;            /* $75B8C rest steps since the last encounter check */
+extern uint8_t EnemySideCount;                   /* $75CF3 enemies still fighting */
+extern struct Player *TurnOrder[TURN_ORDER_SIZE]; /* $75CFC combatants by initiative, NULL ends */
+extern uint8_t TurnOrderIndex;                   /* $75E20 entry of TurnOrder taking its turn */
+extern uint8_t CombatRound;                      /* $75E21 combat round (0 before the first one) */
+extern uint8_t CombatEndRound;                   /* $75E22 round the combat ends without attacks */
+extern uint8_t TurnIsVisible;                    /* $75E25 the combatant taking his turn is seen by the party */
+extern uint8_t RedrawCombatPanel;                /* $75E26 non zero: ShowCombatantPanel redraws */
+extern uint8_t CombatMenuAnswered;               /* $75E29 (here) result of the turn after turning undead */
+extern uint8_t PartyFacing;                      /* $75F22 0..7 (north, north-east, ...) */
+extern uint8_t WallAhead;                        /* $75F23 */
+extern uint8_t SquareFlagsHere;                  /* $75F24 flags of the party's square */
+extern int16_t CurrentWallSet2;                  /* $75F2E slot the current wall set went into */
+extern struct Body Bodies[];                     /* $768F6 */
+extern uint8_t EnemyDirections;                  /* $768FC directions (bits 0-3) the enemies come from */
+extern uint8_t CombatantCount;                   /* $768FD */
+extern uint8_t BodyCount;                        /* $768FE */
+extern uint8_t ViewRedrawFlag;                   /* $76950 cleared before every 3D view */
+extern uint8_t UnusedCombatFlag1;                /* $76958 */
+extern uint8_t UnusedCombatFlag2;                /* $76959 */
+extern uint8_t MenuHasKeys;                      /* $7695A the menu has the keyboard (Esc: the keypad moves) */
+extern uint8_t MoraleValue;                      /* $76961 morale value checked (scripts may change it) */
+extern uint8_t EnemyStrength;                    /* $76962 hit points left to the opponents, % (steps of 5) */
+extern uint8_t LastMoveDirection;                /* $76963 */
+extern uint8_t MonsterMoveCount;                 /* $76964 counter used by MonsterMove */
+extern uint8_t NearCombatants[];                 /* $7696C combatants found by CombatantsNear (indexes of Combatants) */
+extern uint8_t RoundAttacks;                     /* $76ACD attacks of the round (the effects may change it) */
+extern uint8_t RoundAttacksExtra;                /* $76ACE cleared with it */
+extern struct Player *SavedAttackTarget;         /* $76AD8 target before the last step of AimCycleTarget */
+extern uint8_t SpellTargetCount;                 /* $76C52 targets chosen for the spell */
+extern uint8_t AreaSpell;                        /* $76C53 the spell being cast hits an area */
+extern uint8_t  FoundCombatant;                  /* $76C58 combatant index of the first creature FindInArea found */
+extern uint8_t  AreaCount;                       /* $76D44 results of FindInArea (1-based) */
+extern int16_t TargetCursorX;                    /* $76D46 cursor square (the mouse may move it) */
+extern int16_t  TargetCursorY;                   /* $76D48 */
+extern uint8_t  MouseMovedCursor;                /* $76D4A the cursor has moved: redraw it */
+extern uint8_t  MouseChoseTarget;                /* $76D4B the cursor is already on the target */
+extern int16_t AimPendingKey;                    /* $76D4C key waiting from the mouse (low byte), 0 none */
+extern uint8_t SavedIconHead;                    /* $76E77 head before the choice (also: head of cell 0) */
+extern uint8_t SavedIconBody;                    /* $76E7C body before the choice (also: body of cell 0) */
+extern uint8_t EditorCancelled;                  /* $76E82 "Exit": the changes are dropped */
+extern int16_t  EditIconHead;                    /* $76E84 head slider */
+extern int16_t  EditIconBody;                    /* $76E86 body slider */
+extern int16_t RollScoresChoice;                 /* $76E88 button chosen (gadget number) */
+extern uint8_t FreeTraining;                     /* $76E8B cheat: train without experience */
+extern struct Player *NewCharacter;              /* $76E8C: the character being created */
+extern uint8_t ScreenRedrawn;                    /* $76EA2: a big picture replaces the 3D view */
+extern uint16_t EclPC;                           /* $76EA4: address of the next ECL byte */
+extern uint8_t *EclCode;                         /* $76EA6 ECL program, indexed by ECL address ($8000...) */
+extern uint8_t EclOperandType[];                 /* $76EAA operand kinds: 0 byte, 1/3 variable, 2 word, $80 string, $81 string variable */
+extern uint8_t EclOperandLo[];                   /* $76EEB: value / low byte of operand n */
+extern uint8_t EclOperandHi[];                   /* $76F2C: high byte of operand n */
+extern char  EclStrings[][ECL_STRING_SIZE];      /* $76F6E: string operands (1-based) */
+extern uint8_t AreaJustEntered;                  /* $772B7 */
+extern uint8_t NextMonsterIconSlot;              /* $772BA */
+extern uint8_t EclCompareFlags[6];               /* $772C0 results of the last COMPARE (CMP_*) */
+extern uint16_t EclEntryStep;                    /* $772C6: entry points read from the */
+extern uint16_t EclEntryAfterStep;               /* $772C8 first five GOTOs of the program */
+extern uint16_t EclEntryCamp;                    /* $772CA script run when the party camps */
+extern uint16_t EclEntryAfterCamp;               /* $772CC script run after resting */
+extern uint16_t EclEntryStart;                   /* $772CE entering the area */
+extern uint8_t GameJustLoaded;                   /* $772D0 */
+extern uint8_t ReadingRecord;                    /* $772D1: cleared before loading a program */
+extern uint8_t EventPictureShown;                /* $77433: the picture frame must be redrawn */
+extern uint8_t *PicFilePicture;                  /* $77436 picture loaded from the file */
+extern uint8_t EncounterSpriteLoaded;            /* $7743A: an encounter sprite is loaded */
+extern uint8_t PartyMovedFlag;                   /* $7743B: the party moved or turned */
+extern uint8_t PrevGameMode;                     /* $7743C mode to go back to */
+extern uint8_t EclOpcode;                        /* $7759E opcode of the current command */
+extern uint8_t TextColumn;                       /* $7759F text cursor */
+extern uint8_t LoadedMonsterCount;               /* $775A1 combatants beyond the party */
+extern uint8_t IncomingEffect;                   /* $77702: the effect arriving; 0 when cancelled */
+extern uint8_t CriticalHit;                      /* $77900: the last hit was a critical one (roll above 16) */
+extern uint8_t SaveSucceeded;                    /* $77901 the target made its saving throw */
+extern uint8_t DamageDiceCount;                  /* $77904 dice rolled for that damage */
+extern struct Player *ActionTarget;              /* $77918 target of the current action */
+extern uint8_t MovementRate;                     /* $7791C last movement computed (half squares) */
+extern int32_t  MenuTimeout;                     /* $7791E a menu answers by itself after this time */
+extern uint8_t MenuTimeoutKey;                   /* $77922 answer of a timed-out menu */
+extern uint8_t GroundColour;                     /* $77929 */
+extern uint8_t HorizonColour;                    /* $7792A */
+extern uint8_t SkyLowColour;                     /* $7792B second sky colour (set, never drawn here) */
+extern uint8_t SkyColour;                        /* $7792C colours of the 3D view (SetSkyGround) */
+extern uint8_t  RebuildPartyMenu;                /* $7792E the party menu must be rebuilt */
+extern int16_t  PartyListX;                      /* $77930 position of the party list gadget */
+extern int16_t  PartyListY;                      /* $77932 */
+extern uint8_t PartyListHidden;                  /* $77936 non zero: the party list is not shown */
+extern int8_t CombatantViewX[];                  /* $77945 view column of each combatant (index 0 unused) */
+extern int8_t CombatantViewY[];                  /* $77981 row of each combatant in the view */
+extern uint8_t ShopShows3DView;                  /* $779BF cleared while the screen is redrawn */
+extern uint8_t ExploreFrameDirty;                /* $779C0 the explore frame must be drawn again */
+extern uint8_t PrevKeyToStart;                   /* $779C6 the "previous" keys go back to that member */
+extern uint8_t MonstersLoaded;                   /* $779CC */
+extern uint8_t  TreasureHasMoney;                /* $779D3 */
+extern uint8_t VaultSlot;                        /* $779E0 slot of the vault file loaded */
+extern uint8_t *SkyGroundPicture;                /* $779F0 */
+extern uint8_t BackdropShown;                    /* $779F6 the backdrop picture is on the screen */
+extern uint8_t BackdropChanged;                  /* $779F7 the view background changed */
+extern uint8_t LeaveAdventure;                   /* $77A00 the adventure loop must start again (a game was loaded) */
+extern uint8_t Unused77A01;                      /* $77A01 only cleared at the start */
+extern uint8_t NoSuchMember;                     /* $77A02 LOAD CHARACTER: no member with that index */
+extern uint8_t Unused77A04;                      /* $77A04 only cleared at the start */
+extern uint8_t TextAreaClear;                    /* $77A05 the text area is clear */
+extern uint8_t PrintReturnPending;               /* $77A07 cleared by PRINT RETURN */
+extern uint8_t TextBoxCleared;                   /* $77A08 set by CLEAR BOX, cleared by EXIT */
+extern uint8_t SavedGameFlags;                   /* $77A09 GameVars->flags kept during a search */
+extern uint8_t EclArea;                          /* $77A0A area whose program is loaded */
+extern int32_t   CombatExperience;               /* $77A0C experience of each member */
+extern uint8_t EncounterPic;                     /* $77A1C */
+extern uint8_t EncounterSprite;                  /* $77A1D */
+extern uint8_t Unused77A26;                      /* $77A26 only set at the start */
+extern uint8_t Unused77A27;                      /* $77A27 only set at the start */
+extern uint8_t ShopVisitFlag;                    /* $77A3C cleared on entering the temple */
+extern struct LoadedPicture LoadedPictures[3];   /* $77A48 */
+extern uint8_t *BigPicture;                      /* $77A4A = LoadedPictures[0].picture */
+extern uint8_t GameLoaded;                       /* $77A72 set once a saved game is read */
+extern uint8_t PicFileNumber;                    /* $77A73 set while loading an icon set */
+extern uint8_t  AnimLoopStart;                   /* $77AB7 frame the animation loops back to */
+extern uint8_t PicLastFrame;                     /* $77AB8 */
+extern uint8_t PicAnimFrame;                     /* $77AB9 frame of the animated picture */
+extern uint8_t PrevAreaStyle;                    /* $77AE8 */
+extern uint8_t SaveSlotLetter;                   /* $77AE9 slot being loaded */
+extern uint8_t SavedAbilities[6];                /* $77AEE abilities when the screen opened */
+extern uint8_t SavedExcStrength;                 /* $77AF4 exceptional strength before */
+extern uint8_t SavedHpMax;                       /* $77AF5 */
+extern char SavedName[];                         /* $77AF6 name before */
+extern uint8_t NameEditing;                      /* $77B20 set when the editor starts */
+extern uint8_t  MonstersFought;                  /* $77B21 there were monsters in the fight */
+extern uint8_t  PartyFled;                       /* $77B22 the party fled */
+extern uint8_t  TreasureHasItems;                /* $77B23 */
+extern uint8_t SpellWorkA;                       /* $77B7A work byte of the spells */
+extern uint8_t SpellWorkB;                       /* $77B7B work byte of the spells */
+extern struct TextLine *SpellMenuList;           /* $77B7C lines of the spell menu */
+extern uint8_t SpellMenuIds[];                   /* $77B80 spell of each spell line */
+extern struct Item *SpellMenuItems[];            /* $77C14 item holding each spell */
+extern struct WallDef *WallDefs;                 /* $77D78 wall definitions of the loaded sets */
+extern struct AreaMap *GeoPlanes;                /* $77D7C map of the area */
+extern int32_t  RandomSeed;                      /* $77D94 */
+extern int16_t WaitPointerFrame;                 /* $77D98 its normal pointer (+1: outside the gadgets) */
+extern struct MusicVoice MusicVoices[MUSIC_VOICES]; /* $77D9A */
+extern int16_t  CurrentSong;                     /* $77DE0 (-1: none) */
+extern uint8_t MusicEnabled;                     /* $77DE2 */
+extern void (*MusicTickHook)(int32_t now);       /* $77DE4 */
+extern int16_t ClipBottom;                       /* $77DE8 clipping rectangle of the drawing: bottom */
+extern int16_t ClipTop;                          /* $77DEA top */
+extern int16_t ClipRight;                        /* $77DEC right */
+extern int16_t ClipLeft;                         /* $77DEE left */
+extern uint8_t *ResourceTable[RESOURCE_IDS + 1]; /* $77E20 start of each group, end of the last */
+extern int16_t LibSignatureCount;                /* $77EE4 */
+extern int32_t LibSignatures[MAX_LIB_SIGNATURES]; /* $77EE6 */
+extern struct DisplayScreen *GameScreen[2];      /* $77F06 the two screens */
+extern uint8_t *ScreenPlanes[2][SCREEN_PLANES_MAX]; /* $77F0E their bitplanes */
+extern uint8_t *DrawAddress;                     /* $77F42 drawing position */
+extern union BlitShadowRegs BlitShadow;          /* $77F5A */
+extern struct PodIOAudio *AudioRequest;          /* $77F86 the allocation request */
+extern Gadget *GadgetTable;                      /* $77F8A gadgets of the current dialog */
+extern int16_t PointerShowCount;                 /* $77F8E shown when > 0 */
 
 #endif

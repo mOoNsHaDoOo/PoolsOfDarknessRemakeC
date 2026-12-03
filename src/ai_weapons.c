@@ -12,7 +12,6 @@
 #include "pod_game.h"
 
 /* DATA hunk */
-extern struct ItemType *ItemTypes;      /* $76968 */
 extern int8_t TargetResistsBlunt;                  /* $769A8 target resists blunt/edged weapons (effect $42) */
 extern int8_t TargetResistsOther;                  /* $769A9 target resists other weapons (effect $43) */
 extern uint8_t TargetMinWeaponPlus;       /* $769AA magic bonus a missile weapon needs to hurt the target */
@@ -21,8 +20,6 @@ extern uint8_t FoundEffectBuf[4];              /* $769AC effect found (FindEffec
 extern int16_t AiSpellListIndex;           /* $769B0 position in AiSpellCandidates */
 extern uint16_t AiSpellCandidates[141];    /* $769B2 combat spells, best first, 0 ends */
 extern uint8_t AiSpellCandidate;          /* $76ACC spell being considered */
-extern uint8_t RoundAttacks;                 /* $76ACD attacks of the round (the effects may change it) */
-extern uint8_t RoundAttacksExtra;                 /* $76ACE cleared with it */
 
 extern __far char MsgBackstabs[];       /* $18280 */
 extern __far char MsgSlaysHelpless[];   /* $1828C */

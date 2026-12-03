@@ -15,11 +15,6 @@
 #define SAVE_VS_SPELL    4
 #define MISSILE_METEOR   0x20     /* missile frames of the meteor */
 
-extern uint8_t AreaSpell;
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern uint8_t AreaCount;                  /* $76D44 combatants FindInArea found */
-extern uint8_t TurnIsVisible;
 #define CombatViewChanged  TurnIsVisible     /* $75E25 the combat view must be redrawn */
 extern int16_t MeteorDX[], MeteorDY[];      /* $72FD6, $72FDE offset of meteor n from the target */
 

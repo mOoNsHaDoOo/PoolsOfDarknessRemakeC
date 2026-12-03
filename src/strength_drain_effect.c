@@ -9,8 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t MovementRate;      /* $7791C movement of the creature this round */
-extern uint8_t  RoundAttacks;  /* $76ACD attacks of the creature this round */
 extern __far char MsgIsWeakened[];      /* $24D9C */
 
 #define EF_STRENGTH_DRAIN_TICK  0x2b    /* the drain comes back as this effect */

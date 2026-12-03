@@ -25,14 +25,10 @@
 
 #define NOTE_OFF         (-1)
 
-extern struct MusicVoice MusicVoices[MUSIC_VOICES];  /* $77D9A */
-extern int16_t  CurrentSong;               /* $77DE0 (-1: none) */
-extern uint8_t MusicEnabled;              /* $77DE2 */
 extern int8_t  MusicTickLock;             /* $73880 1: free (no reentry) */
 
 /* disk messages */
 extern int8_t  SavedDrawBuffer;                 /* $75096 */
-extern uint8_t SaveDiskLetter;                 /* $73888 letter of the save disk */
 
 extern __far char EmptyDiskPrompt[];    /* $4F724 "" */
 extern __far char EmptyDiskPrompt2[];   /* $4F725 "" */

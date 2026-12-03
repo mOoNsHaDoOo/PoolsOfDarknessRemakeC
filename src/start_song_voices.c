@@ -17,11 +17,6 @@ struct SongHeader {
     uint16_t voice_offset[MUSIC_VOICES];   /* events of each voice, from the end of the header */
 };
 
-extern struct MusicVoice MusicVoices[MUSIC_VOICES];  /* $77D9A */
-extern int16_t   CurrentSong;              /* $77DE0 (-1: none) */
-extern struct SongLibraryHeader SongLibrary;    /* $75088 */
-extern uint16_t  SongOffsets[];            /* $7503E */
-extern uint8_t *MusicBuffer;              /* $75092 */
 
 extern __far char FmtSongOutOfRange[];  /* $4F39C */
 

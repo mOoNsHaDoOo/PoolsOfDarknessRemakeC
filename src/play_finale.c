@@ -13,17 +13,7 @@
 extern __far char NameFinal[];          /* $2FA58 */
 
 /* operands of the current command (index 1..) */
-extern uint8_t EclOperandType[];        /* $76EAA */
-extern uint8_t EclOperandLo[];          /* $76EEB */
-extern uint8_t EclOperandHi[];          /* $76F2C */
 
-extern uint16_t EclEntryCamp;           /* $772CA script run when the party camps */
-extern uint16_t EclEntryAfterCamp;      /* $772CC script run after resting */
-extern uint8_t PicAnimFrame;            /* $77AB9 frame of the animated picture */
-extern uint8_t PicLastFrame;            /* $77AB8 */
-extern uint8_t AnimLoopStart;           /* $77AB7 */
-extern uint8_t ScreenRedrawn;               /* $76EA2 */
-extern uint8_t GameSaved;               /* $75B42 */
 
 #define MEMORIZED_LAST   0x8c           /* last index of Player.memorized */
 #define CONTROL_NPC      0x80           /* Player.control: not a player character */

@@ -9,14 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct Player *NewCharacter;     /* $76E8C the character being made */
-extern uint8_t EditorCancelled;           /* $76E82 "Exit" was used */
-extern int16_t  CreationLabelColour;       /* $749B4 */
-extern int16_t  ClassListChoice;           /* $749B6 class radio buttons (class + 1) */
-extern uint16_t AlignmentMoralAxis;        /* $749BA 1 good, 2 neutral, 3 evil */
-extern uint16_t AlignmentLawAxis;          /* $749BC 1 lawful, 2 neutral, 3 chaotic */
-extern int16_t  SexChoice;                 /* $749B8 sex radio buttons (sex + 1) */
-extern int16_t  RaceChoice;                /* $749BE race radio buttons (race + 1) */
 
 /* labels of the gadgets */
 extern __far char RaceElfText[];              /* $1FB66 */

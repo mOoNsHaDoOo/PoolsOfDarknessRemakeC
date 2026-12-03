@@ -21,20 +21,11 @@
 /* the character knows spell n */
 #define KNOWS(pl, n)  ((int8_t)(pl)->known_spells[((n) - 1) >> 3] & BitMasks[((n) - 1) & 7])
 
-extern struct TextLine *SpellMenuList;   /* $77B7C lines of the spell menu */
-extern uint8_t SpellMenuIds[];             /* $77B80 spell of each line */
-extern struct Item *SpellMenuItems[];    /* $77C14 item holding each spell */
 extern uint8_t ItemSpellCount;             /* $77D77 entries of SpellMenuItems */
-extern struct ItemType *ItemTypes;       /* $76968 */
-extern struct Item *ScrollBeingRead;
 #define SpellItem  ScrollBeingRead             /* $77A3E item whose spells are listed / used */
 #define LastSpellTarget  LastTradePartner       /* $77A6E target chosen last time */
 /* $72FE6 header line of each spell level, 41 characters each (a table of
  * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */
-extern char SpellLevelHeaders[][41];
-extern uint8_t SpellFromItem;              /* $779BE the spell comes from an item */
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 
 extern __far char MsgCastOnWhom[];       /* $4612E */
 

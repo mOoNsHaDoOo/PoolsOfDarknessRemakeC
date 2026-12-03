@@ -11,8 +11,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t ShopVisitFlag;            /* the pool is not empty */
 extern __far char MsgOverloaded22[];     /* $3BDE4 */
 
 #define COIN_TYPES      3

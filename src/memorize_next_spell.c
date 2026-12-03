@@ -11,7 +11,6 @@
 
 extern __far char MsgHasMemorized[];    /* $12F48 */
 
-extern uint8_t FixingInCamp;              /* $75B11 the rest comes from "Fix" (no studying) */
 
 #define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
 #define SPELL_SELECTED   0x80   /* selected, not memorized yet */

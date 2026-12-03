@@ -11,7 +11,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct ItemType *ItemTypes;       /* $76968 table of the item types */
 extern char *ItemNameWords[];                /* $735AE words the item names are made of */
 extern uint8_t ExploreFrameFlag;                  /* $77935 flag of the exploration frame */
 

@@ -13,7 +13,6 @@
 #define KEY_CANCEL       'C'
 #define KEY_WHICH_FILE   '?'
 
-extern int16_t DriveOfDisk[];                /* $7388A drive of each disk */
 
 extern __far char FmtOnFile[];          /* $4FB88 */
 

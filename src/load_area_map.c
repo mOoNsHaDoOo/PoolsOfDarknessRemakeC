@@ -10,7 +10,6 @@
 #define LOAD_GROUP_MAPS     0x33
 #define AREA_MAP_SIZE       sizeof(struct AreaMap)    /* $400 */
 
-extern struct AreaMap *GeoPlanes;       /* $77D7C */
 
 extern __far char StrGeo[];             /* $4BDF0 name of the map files */
 extern __far char MsgGeoLoadError[];    /* $4BDF5 */

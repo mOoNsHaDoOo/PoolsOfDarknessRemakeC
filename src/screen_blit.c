@@ -43,17 +43,12 @@
 #define RLE_COUNT          0x3f     /* 0 with no flag: end of the row */
 
 /* display state (open_display.c) */
-extern struct DisplayScreen *GameScreen[2];     /* $77F06 */
-extern uint8_t *ScreenPlanes[2][PLANES_MAX];      /* $77F0E */
-extern uint16_t Palette[32];                       /* $7398C */
 
 /* drawing position of the blitter routines */
-extern uint8_t *DrawAddress;                      /* $77F42 */
 extern int16_t  CurrentPlane;                      /* $755AE */
 extern struct RastPortData *DrawRastPort;       /* $7559A RastPort of the pen (SetPen) */
 
 /* clipping rectangle (mem_planes.c) */
-extern int16_t ClipBottom, ClipTop, ClipRight, ClipLeft;   /* $77DE8... */
 
 /* the 8x8 font: 96 glyphs from the space, then 32 more for the codes
  * below the space when the font file has them */
@@ -68,9 +63,6 @@ extern struct GlyphMasks GlyphMasks[4];          /* $7559E */
 extern int16_t GlyphMaskColour;                          /* $73E10 colour of those masks */
 
 /* the timer */
-extern struct TimeRequest *TimerRequest;        /* $755F0 */
-extern uint32_t TimerBaseSeconds;                  /* $755EC */
-extern uint32_t TimerBaseMicros;                         /* $755E8 */
 
 extern __far char FontExtension[];              /* $5341A */
 extern __far char TimerDeviceName[];            /* $54416 */

@@ -26,8 +26,6 @@ extern long __builtin_getreg(int);
 
 extern int8_t CombatMapOffsetX;           /* $75F1E dungeon square being drawn, from the party */
 extern int8_t CombatMapOffsetY;           /* $75F1F */
-extern int8_t DirDX[8];                   /* $71C2C step of each direction */
-extern int8_t DirDY[8];                   /* $71C35 */
 extern uint8_t TerrainThinningFlags;      /* $70CB0 terrain flags that thin out the tall objects */
 extern struct TerrainFlagTable TerrainFlagTable; /* $70D21 */
 extern int8_t CombatWallWest;             /* $75F26 walls of the dungeon square being drawn: west */

@@ -11,15 +11,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t PartyFacing;               /* $75F22 */
-extern uint8_t WallAhead;                 /* $75F23 */
-extern uint8_t SquareFlagsHere;           /* $75F24 */
-extern uint16_t EclPC;                     /* $76EA4 */
-extern uint8_t *EclCode;                  /* $76EA6 */
-extern char  EclStrings[][ECL_STRING_SIZE]; /* $76F6E: string operands */
-extern uint8_t PartyMovedFlag;            /* $7743B: the party moved or turned */
-extern uint8_t PrevGameMode;              /* $7743C */
 
 extern __far char FmtAppendChar[];      /* $21156 "%s%c" */
 extern __far char FmtAppendChar2[];     /* $2115B the same */

@@ -20,7 +20,6 @@ extern void *IconBase;                          /* $77FB2 open only inside OpenT
 
 extern __far char StrIconLibrary[];             /* $5A8C0 "icon.library" */
 extern __far char StrWindowToolType[];          /* $5A8CD "WINDOW" */
-extern __far char StrConsoleStar2[];            /* $5A8D4 "*" */
 
 /* icon.library (version 33) */
 struct PodDiskObject *GetDiskObject(char *name);

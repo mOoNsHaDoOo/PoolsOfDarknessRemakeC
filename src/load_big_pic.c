@@ -7,9 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t *BigPicture;             /* $77A4A */
-extern uint8_t  PicFileNumber;          /* number of the picture files */
-extern int8_t   LastBigPicId;           /* last big picture asked for */
 extern __far char FmtBigPicFile[];      /* $3DB30 "bigpic%d" */
 
 #define DISPLAY_BIG_PICTURE  3          /* SwitchDisplayMode */

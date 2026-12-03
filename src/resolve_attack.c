@@ -13,19 +13,8 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct ItemType *ItemTypes;      /* $76968 */
-extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear */
-extern struct Player *SpellTargets[];   /* $757EE [1..]: targets of the spell being cast */
-extern uint8_t CombatRound;               /* $75E21 */
-extern uint8_t CombatEndRound;            /* $75E22 round the combat ends without attacks */
-extern uint8_t TurnIsVisible;                 /* $75E25 the moves are shown on the map */
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern uint8_t BlowsHit[3];              /* $76ADB [1..2] blows that hit, per attack */
 extern uint8_t BlowsTried[3];              /* $76ADD [1..2] blows tried, per attack */
-extern struct Item *TreasureItems;      /* $76C4C items left on the battlefield */
-extern uint8_t SpellTargetCount;          /* $76C52 */
-extern uint8_t AreaSpell;                 /* $76C53 the targets are those of an area */
-extern uint8_t AreaCount;                 /* $76D44 combatants found by FindInArea */
 
 extern __far char MsgAlreadyTargeted[];   /* $19D00 */
 extern __far char MsgCannotTargetSelf[];  /* $19D16 */

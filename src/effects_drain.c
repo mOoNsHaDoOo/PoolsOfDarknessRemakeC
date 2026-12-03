@@ -10,11 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t SaveSucceeded;     /* $77901 the target made its saving throw */
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
-extern uint8_t GameMode;          /* $75B12 GM_* */
-extern uint8_t  GameSaved;  /* $75B42 the game has been saved (party menu) */
-extern uint8_t  CombatMenuAnswered;  /* $75E29 a target was chosen */
 /* chooses the targets of a spell or special attack (see the combat spell
  * code): kind, count, set to non zero when a target was found */
 

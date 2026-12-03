@@ -40,16 +40,6 @@
 #define CC_MONO             126
 #define CC_POLY             127
 
-extern struct SndVoice SndVoices[4];            /* $74538 */
-extern struct SndChannel SndChannels[16];       /* $74608 */
-extern struct SndChannel SndSfxChannel;         /* $74748 */
-extern uint16_t SndVblankRate;                  /* $747FA ticks per second */
-extern uint16_t MusicMasterVolume;              /* $747FE 0..64 */
-extern uint16_t MusicFilterOn;                  /* $74800 filter wanted by the music */
-extern uint8_t SndVoicesInUse;                  /* $7480F */
-extern struct PodIOAudio *SndStopRequest;       /* $74876 ADCMD_FINISH on a channel */
-extern struct PodIOAudio *SndPerVolRequest;     /* $7487A ADCMD_PERVOL */
-extern struct SndDeviceBase *SndAudioDevice;       /* $74886 audio.device */
 
 /* the round robin of SndPickVoice: for each side, bit 1 of the audio
  * channel last given (two bytes in the code hunk) */

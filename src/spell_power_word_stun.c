@@ -9,7 +9,6 @@
 
 #define SPELL_POWER_WORD_STUN  0x75
 
-extern uint8_t AreaSpell;
 
 extern __far char MsgIsStunned[];        /* $43976 "is <effect name>" format */
 

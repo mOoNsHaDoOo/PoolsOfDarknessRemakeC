@@ -15,9 +15,6 @@
  */
 #include "pod.h"
 
-extern struct PodIOStdReq *ConsoleRequest1;     /* $7574A */
-extern struct PodIOStdReq *ConsoleRequest2;     /* $75746 */
-extern struct PodKeyMapEntry *KeypadKeyMap;     /* $7573E */
 
 #define CMD_WRITE           3
 #define KEYMAP_SIZE         0x100       /* the copy of the keymap made by OpenConsole */

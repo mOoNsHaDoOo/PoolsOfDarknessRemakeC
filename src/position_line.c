@@ -10,15 +10,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;                   /* $75B12 GM_* */
-extern uint8_t SpellFromItem;              /* $779BE the spell comes from an item */
-extern uint8_t LoadedPicId;                /* $75B40 picture shown on the overland map */
-extern uint8_t PartyFacing;                /* $75F22 */
 extern struct DirectionName DirectionNames[8];  /* $71BFA "N", "NE", ... */
-extern uint8_t ScreenRedrawn;                  /* $76EA2 the screen has been redrawn */
-extern uint8_t EventPictureShown;                  /* $77433 an event picture is shown */
-extern uint8_t ShopShows3DView;                  /* $779BF the shop frame shows the 3D view */
-extern uint8_t ExploreFrameDirty;                  /* $779C0 cleared when the 3D view is redrawn */
 
 extern __far char MsgPicCamp[];          /* $2AD26 file of the camp picture */
 extern __far char MsgPicAfterCombat[];   /* $2AD2A file of the treasure picture */

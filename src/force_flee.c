@@ -10,8 +10,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t MoraleValue;                 /* $76961 morale value checked (scripts may change it) */
-extern uint8_t EnemyStrength;             /* $76962 strength of the side (ComputeEnemyStrength) */
 
 extern __far char MsgForcedToFlee[];    /* $175D0 */
 extern __far char MsgSurrenders[];      /* $175E2 */

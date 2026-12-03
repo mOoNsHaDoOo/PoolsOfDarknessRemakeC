@@ -10,8 +10,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t AreaCount;                /* $76D44 combatants found by FindInArea */
-extern uint8_t NearCombatants[];         /* $7696C combatants found by CombatantsNear */
 
 extern __far char MsgGuarding[];         /* $2AAC8 */
 

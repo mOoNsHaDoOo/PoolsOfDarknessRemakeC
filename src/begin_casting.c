@@ -10,10 +10,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct Player *TurnOrder[];      /* $75CFC combatants by initiative, NULL ends */
-extern uint8_t TurnOrderIndex;            /* $75E20 position of the combatant playing */
-extern uint8_t TurnIsVisible;                 /* $75E25 the moves are shown on the map */
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
 
 extern __far char MsgCampOnlySpell[];   /* $19F04 */
 extern __far char MsgBeginsCasting[];   /* $19F14 */

@@ -8,7 +8,6 @@
 
 #define SAVE_VS_SPELL  4        /* index of Player.saving_throw */
 
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char MsgHasBeenReduced[];  /* $409D4 */
 

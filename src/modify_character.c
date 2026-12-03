@@ -13,14 +13,7 @@
 #include "pod_keys.h"
 
 /* DATA hunk objects (asm/data*.asm) */
-extern uint8_t NameCursor;              /* $74F91 cursor in the name editor */
-extern uint8_t ModifyDone;              /* $74F92 the editor is left */
-extern uint8_t SavedHpMax;              /* $77AF5 */
 extern char *MsgCannotBeModified;       /* text: "... can't be modified" */
-extern uint8_t SavedAbilities[6];       /* ability scores before the changes */
-extern uint8_t SavedExcStrength;        /* exceptional strength before */
-extern char SavedName[];                /* name before */
-extern uint8_t NameEditing;           /* set when the editor starts */
 /* code hunk texts */
 extern __far char ModifyCheatWord[];    /* $3B382 program argument that allows any change */
 extern __far char FmtCannotModify[];    /* $3B38A "%s%s" */

@@ -17,15 +17,6 @@
 #define AREA_STYLE_FRAME0 4      /* this area style uses frame 0 */
 #define FILE_SAVE_GAME   'S'     /* LoadFromDisk: kind of file */
 
-extern uint8_t PrevGameMode;               /* $7743C */
-extern uint8_t GameMode;                   /* $75B12 */
-extern int16_t  CurrentWallSet2;          /* $75F2E second wall set */
-extern uint8_t GameLoaded;                /* $77A72 set once a saved game is read */
-extern struct Player *LoadTarget;    /* $74E24 the record ReadCharacterFile fills */
-extern uint8_t PrevAreaStyle;              /* $77AE8 */
-extern uint8_t SaveSlotLetter;             /* $77AE9 */
-extern uint8_t VaultSlot;                  /* $779E0 */
-extern uint8_t AreaStyleBigPics[];         /* $71FA3 big picture of each area style */
 
 extern __far char CombatPicPrefix2[];    /* $36B72 prefix of the combat picture files */
 

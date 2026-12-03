@@ -30,42 +30,19 @@ extern __far char FmtChoiceLast[];      /* $2ED00 the same for the last one */
 extern __far char EmptyChoiceTitle[];   /* $2ED06 "" */
 
 /* operands of the current command (index 1..) */
-extern uint8_t EclOperandType[];        /* $76EAA */
-extern uint8_t EclOperandLo[];          /* $76EEB */
-extern uint8_t EclOperandHi[];          /* $76F2C */
-extern char EclStrings[][40];           /* $76F6E string operands, from [1] */
 #define EclStringBuffer    EclStrings[1]
 #define OPERAND_STRING     0x80
 
-extern uint16_t EclPC;                  /* $76EA4 */
-extern uint8_t EclOpcode;               /* $7759E */
-extern uint8_t EclStop;                 /* $74E1A */
-extern uint8_t EclNewProgram;           /* $74E19 a NEW ECL replaced the program */
-extern uint8_t EclArea;                 /* $77A0A area whose program is loaded */
 
 /* flags set by COMPARE, tested by IF =, IF <>, IF <, IF >, IF <=, IF >= */
-extern uint8_t EclCompareFlags[6];      /* $772C0 */
 #define CMP_EQUAL       0
 #define CMP_NOT_EQUAL   1
 #define OP_IF_EQUAL     0x16            /* first of the six IF opcodes */
 #define OP_PRINT_CLEAR  0x11            /* PRINT continues the text, PRINT CLEAR ($12) starts again */
 #define OP_AND          0x2f
 
-extern uint8_t TextColumn;              /* $7759F */
 
 /* pictures and the 3D view */
-extern uint8_t EncounterSprite;         /* $77A1D */
-extern uint8_t EncounterPic;            /* $77A1C */
-extern uint8_t EncounterSpriteLoaded;               /* $7743A */
-extern uint8_t EventPictureShown;               /* $77433 */
-extern uint8_t ScreenRedrawn;               /* $76EA2 */
-extern uint8_t ViewRedrawFlag;               /* $76950 */
-extern uint8_t PartyListHidden;               /* $77936 */
-extern uint8_t ExploreFrameDirty;               /* $779C0 the explore frame must be drawn again */
-extern uint8_t TextAreaClear;               /* $77A05 */
-extern uint8_t *BigPicture;             /* $77A4A */
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t PrevGameMode;            /* $7743C */
 
 #define NO_PICTURE      0xff
 #define FIRST_BIG_PIC   0xf0            /* pictures from here on fill the view */

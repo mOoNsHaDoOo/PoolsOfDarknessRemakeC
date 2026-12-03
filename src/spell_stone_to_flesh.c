@@ -9,9 +9,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t GameMode;
-extern struct Body Bodies[];             /* $768F6 */
-extern uint8_t BodyCount;                  /* $768FE */
 
 extern __far char MsgNoLongerStatue[];   /* $436DC */
 extern __far char MsgStoneToFlesh[];     /* $436F2 "" */

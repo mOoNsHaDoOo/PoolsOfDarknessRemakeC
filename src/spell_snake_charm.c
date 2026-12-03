@@ -10,9 +10,6 @@
 #define CREATURE_SNAKE  0x10    /* Player.creature_flags */
 #define EF_SNAKE_CHARMED  0x33  /* effect $33: already charmed */
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t SpellWorkA;              /* $77B7A work byte of the spells */
 #define CharmHitPoints  SpellWorkA       /* hit points still charmable */
 
 extern __far char FmtSnakeCharmIsEffect[]; /* $40E20 "is %s" */

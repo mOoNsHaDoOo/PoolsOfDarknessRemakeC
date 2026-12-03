@@ -12,9 +12,6 @@
 #include "pod_vars.h"
 
 extern char *DefaultCheatCode;                  /* $73796 the cheat code at start */
-extern uint8_t LoadedMonsterCount;         /* $775A1 */
-extern uint8_t MonstersLoaded;             /* $779CC */
-extern uint8_t NextMonsterIconSlot;        /* $772BA */
 extern int8_t SineTable[180];              /* $70E80 sine * 100, 2 degrees a step */
 extern struct RaceMaxLevels RaceLevelLimits[];  /* $71BA0 by race */
 

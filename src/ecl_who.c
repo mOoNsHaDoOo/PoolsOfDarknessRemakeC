@@ -11,19 +11,10 @@
 extern __far char MsgWhoDisarmLong[];   /* $2F5A8 question of the scripts, too long */
 extern __far char MsgWhoDisarm[];       /* $2F5CD shorter question shown instead */
 
-extern char EclStrings[][40];           /* $76F6E string operands, from [1] */
 #define EclStringBuffer    EclStrings[1]
-extern uint16_t EclPC;                  /* $76EA4 */
 
-extern uint8_t TextColumn;              /* $7759F */
-extern uint8_t PartyListHidden;               /* $77936 */
-extern uint8_t ExploreFrameDirty;               /* $779C0 */
-extern uint8_t MenuHasKeys;               /* $7695A */
 
 /* data without a name before (names given for this module) */
-extern uint8_t NoSuchMember;            /* $77A02 LOAD CHARACTER: no member with that index */
-extern uint8_t PrintReturnPending;      /* $77A07 cleared by PRINT RETURN */
-extern uint8_t TextBoxCleared;          /* $77A08 set by CLEAR BOX, cleared by EXIT */
 
 /*
  * EclClock   [$2f498]

@@ -10,9 +10,6 @@
 #define CF2_CHARMABLE    0x02     /* Player.creature_flags2: can be charmed */
 #define SAVE_VS_SPELL    4
 
-extern uint8_t AreaSpell;
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 
 extern __far char MsgCharmUnaffected2[];  /* $43B1E */
 extern __far char MsgIsCharmed2[];        /* $43B2C */

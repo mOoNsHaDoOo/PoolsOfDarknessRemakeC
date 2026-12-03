@@ -19,19 +19,12 @@
 #include "pod.h"
 #include "pod_keys.h"
 
-extern struct AudioChannel AudioChannelRequests[4];   /* $73F24 */
 extern uint8_t SamplePlaying;             /* $73F44 a sample is being played */
 extern uint8_t SampleLibrarySet;          /* $73F45 samples come from a library */
 extern uint8_t SampleLibrary;             /* $75720 resource of that library */
 extern uint8_t *SampleBuffer;             /* $75722 chip memory copy of the sample */
 
-extern Gadget *GadgetTable;             /* $77F8A gadgets of the current dialog */
-extern Gadget *GadgetBuffer;            /* $7572E room for MaxGadgets gadgets */
-extern int16_t MaxGadgets;                 /* $75732 */
-extern uint8_t GadgetsDrawn;              /* $7572A the dialog received GMSG_INIT */
-extern uint8_t GadgetsActive;             /* $7572B a dialog is being built or run */
 extern int32_t GadgetRepeatTicks;          /* $75726 next auto repeat of a held button */
-extern uint32_t GadgetClasses[7];              /* $73F46 handler of each class (1..7) */
 
 extern __far char StrCharFormat[];      /* $580A6 */
 extern __far char MsgGadgetNoMemory[];  /* $58756 */

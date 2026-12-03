@@ -10,12 +10,9 @@
 
 #define ICON_SETS   4
 
-extern uint16_t MapIconSetIds[];            /* $731B2 picture block of each icon set */
-extern uint16_t MapIconSetIsDungeon[];      /* $75022 icon set from the dungeon files */
 #define SET_IS_DUNGEON(n)  ((uint8_t)MapIconSetIsDungeon[n])
 extern uint16_t MapIconSetBase[];           /* $71C1C icon number before the first of set n */
 extern uint16_t MapIconSetLast[];           /* $71C24 last icon number of set n */
-extern uint8_t PicFileNumber;                  /* $77A73 set while loading an icon set */
 
 /*
  * DrawMapIcon   [$47150]

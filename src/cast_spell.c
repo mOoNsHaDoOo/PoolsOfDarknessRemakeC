@@ -22,15 +22,6 @@
 /* SAS/C builtin: value of a register (here: as the caller left it) */
 extern long __builtin_getreg(int);
 
-extern uint8_t AreaSpell;
-extern uint8_t GameMode;
-extern uint8_t SpellFromItem;              /* $779BE the spell comes from an item */
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern uint8_t AreaCount;                  /* $76D44 combatants FindInArea found */
-extern int8_t  DirDX[8], DirDY[8];         /* step of direction n */
-extern char *SpellNames[];               /* $7250A */
-extern uint8_t TurnIsVisible;
 #define CombatViewChanged  TurnIsVisible     /* $75E25 */
 
 /* the cone's sides: offsets of the two side lines by direction */
@@ -38,11 +29,9 @@ extern int8_t ConeSideAX[8], ConeSideAY[8];   /* $73180, $73188 */
 extern int8_t ConeSideBX[8], ConeSideBY[8];   /* $73190, $73198 */
 
 /* combat graphics */
-extern uint8_t IconIsLarge[];             /* $74FFC icon slot holds a large (2x2) icon */
 extern uint16_t CombatTileset;              /* $731A0 */
 
 /* texts of the cast confirmation (pointers in DATA) */
-extern char *TextLoseIt;
 extern char *MsgCantPtr, *MsgCombatOnlyPtr;
 extern char *MsgThatItemPtr, *MsgUseItPtr, *MsgCastsPtr, *MsgSpellAbortedPtr;
 #define MsgLoseIt          TextLoseIt     /* $73292 */

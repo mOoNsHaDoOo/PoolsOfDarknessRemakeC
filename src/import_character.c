@@ -23,8 +23,6 @@
 /* TryLoadFile: file kind of a saved character */
 #define FILE_CHARACTER   's'
 
-extern uint8_t CharacterSource;            /* $77934 */
-extern struct Player *LoadTarget;    /* $74E24 the character WriteCharacterFile writes */
 
 extern __far char ExtPc[];               /* $3657A file extension of a character */
 extern __far char FmtUpdateFile[];       /* $3657D question: overwrite the file? */

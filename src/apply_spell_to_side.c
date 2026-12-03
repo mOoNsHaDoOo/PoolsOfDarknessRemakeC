@@ -10,10 +10,6 @@
 
 #define SPELL_BLESS  1
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t AreaSpell;               /* $76C53 the spell has several targets */
-extern uint8_t GameMode;                /* $75B12 */
 
 extern __far char FmtBlessIsEffect[];   /* $405D4 "is %s" */
 

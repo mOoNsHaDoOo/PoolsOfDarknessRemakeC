@@ -9,9 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t  PartyListX;        /* $77930 position of the party list gadget */
-extern int16_t  PartyListY;        /* $77932 */
-extern uint8_t PartyMenuEnabled[PM_BUTTONS];  /* $73286 the buttons enabled (one flag each) */
 extern int16_t  LastPartyMenuChoice;  /* $74A20 the last button chosen */
 /* AddUiGadget takes a list of gadgets, ended by 0 (its prototype only
  * shows the first argument) */

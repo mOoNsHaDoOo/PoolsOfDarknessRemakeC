@@ -11,8 +11,6 @@
 #define SOUND_LIGHTNING      9
 #define MISSILE_LIGHTNING    0x14
 
-extern uint8_t CombatRound;                /* 0 before the first round */
-extern uint8_t CombatMenuAnswered;
 #define TargetsChosen  CombatMenuAnswered         /* $75E29 the target choice was not cancelled */
 
 extern __far char MsgBreathesLightning[]; /* $44AC2 */

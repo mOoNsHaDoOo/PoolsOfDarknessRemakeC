@@ -18,15 +18,7 @@
 #define FIRST_SLOT       'A'
 #define SOURCE_SAVED_GAME 1        /* CharacterSource */
 
-extern uint8_t PrevGameMode;               /* $7743C */
-extern uint8_t GameMode;                   /* $75B12 */
-extern int16_t  CurrentWallSet2;          /* $75F2E */
-extern struct Player *LoadTarget;    /* $74E24 */
-extern uint8_t CharacterSource;            /* $77934 */
-extern uint8_t VaultSlot;                  /* $779E0 slot of the vault file loaded */
-extern uint8_t GameSaved;                 /* $75B42 the game was saved */
 extern char *SaveWhichGameTitle;          /* $734AA */
-extern uint8_t *SaveSlotMenu;             /* $73532 entries A .. J */
 
 extern __far char MsgSaving[];           /* $37346 */
 extern __far char FmtSaveSlotName[];     /* $3735B "%s" and the slot letter */

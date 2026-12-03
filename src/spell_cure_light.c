@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char NoMsgCauseLight[];    /* $40668 "" */
 extern __far char MsgDetectAffected[];  /* $40688 */

@@ -9,7 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct PictureSlot PictureSlots[16];  /* $74D88 */
 
 extern __far char MsgActivePicture[];    /* $2C412 name of the glib */
 

@@ -9,8 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t IncomingEffect;            /* $77702 */
-extern Player *ActionTarget;            /* $77918 */
 
 extern __far char MsgParalyzedByPoison[];  /* $23F9A */
 

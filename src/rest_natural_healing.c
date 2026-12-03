@@ -12,13 +12,7 @@
 
 extern __far char MsgWholePartyHealed[]; /* $12E66 */
 
-extern struct Player *PartyList;        /* $757A4 */
-extern struct Player *CurrentPlayer;    /* $757A8 */
-extern uint8_t MenuSelection;           /* $757B0 */
-extern uint8_t SpecialChoiceFlag;       /* $757C6 */
-extern char *EmptyTextPtr;              /* $7347A */
 extern uint8_t *RestTimeMenuText;         /* $7350A entries of the rest time menu */
-extern uint16_t RestSteps;                 /* $75B14 rest steps since the last natural healing */
 
 
 #define HEALING_PERIOD  0x120           /* rest steps for one hit point */

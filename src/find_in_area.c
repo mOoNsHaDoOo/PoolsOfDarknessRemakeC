@@ -26,19 +26,12 @@ extern long __builtin_getreg(int);
 #define FACING_ANY       0xff    /* InFrontArc: any direction */
 #define FACING_ALL       8       /* InFrontArc: the whole circle */
 
-extern uint8_t CombatantCount;             /* $768FD */
-extern uint8_t AreaCount;                  /* $76D44 */
-extern int8_t DirDX[9];                    /* $71C2C x step of each direction (8: none) */
-extern int8_t DirDY[9];                    /* $71C35 */
 extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1][sx + 1] */
-extern uint8_t GameMode;                   /* $75B12 */
 extern int32_t (*PrevButtonClassProc)();    /* $74F30 handler replaced by ButtonClassProc */
-extern uint8_t PartyListReclick;           /* $72362 */
 extern uint8_t TreasurePartyPick;         /* $72361 the party list picked a member in the treasure menu */
 extern Player *ChosenPlayer;              /* $74F8A member clicked in the party list */
 extern uint8_t *YesNoMenu;                /* $734DE */
 
-extern __far char FmtButtonKey[];        /* $3815C "%c" */
 extern __far char MsgPressReturn[];      /* $38374 */
 extern __far char LabelReturn[];         /* $3838E */
 

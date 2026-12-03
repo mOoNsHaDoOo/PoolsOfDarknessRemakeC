@@ -10,13 +10,7 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct ItemType *ItemTypes;      /* $76968 */
-extern uint8_t CombatRound;               /* $75E21 */
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern int8_t TurnUndeadTable[];                /* $70D96 turn undead table: 11 cleric levels per undead type */
-extern uint8_t RoundAttacks;                 /* $76ACD attacks of the round (the effects may change it) */
-extern uint8_t RoundAttacksExtra;                 /* $76ACE cleared with it */
-extern struct Player *SavedAttackTarget;        /* $76AD8 target saved during the attack event */
 
 extern __far char MsgTurnsUndead[];     /* $18DF6 */
 extern __far char MsgIsTurned[];        /* $18E06 */

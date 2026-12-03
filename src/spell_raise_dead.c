@@ -9,7 +9,6 @@
 
 #define STATUS_ANIMATED  1      /* Player.status: animated dead */
 
-extern uint8_t AreaSpell;               /* $76C53 */
 
 extern __far char NoMsgFlameStrike[];   /* $424FC "" */
 extern __far char MsgIsRaised[];        /* $4257A */

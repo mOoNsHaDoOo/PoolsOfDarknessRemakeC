@@ -6,7 +6,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t AreaSpell;               /* $76C53 */
 
 extern __far char NoMsgIceStorm[];      /* $42C22 "" */
 extern __far char MsgGlobeProtected[];  /* $42C42 */

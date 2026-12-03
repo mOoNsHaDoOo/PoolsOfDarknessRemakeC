@@ -12,20 +12,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t *TextPressToContinue;                /* $731BA "press to continue" text */
 extern uint8_t *SelectTitlePtr;           /* $734E2 title of the list menus */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t PartyFacing;               /* $75F22 */
-extern uint8_t WallAhead;                 /* $75F23 */
-extern uint8_t SquareFlagsHere;           /* $75F24 */
-extern uint16_t EclPC;                     /* $76EA4 */
-extern uint8_t *EclCode;                  /* $76EA6 */
-extern uint8_t EclOperandLo[];            /* $76EEB */
-extern uint8_t EclOperandHi[];            /* $76F2C */
-extern uint8_t EclCompareFlags[6];        /* $772C0: = <> < > <= >= of the last COMPARE */
-extern uint8_t PartyMovedFlag;            /* $7743B: the party moved or turned */
-extern uint8_t EclOpcode;                 /* $7759E */
-extern uint8_t TextColumn;                /* $7759F */
 
 extern __far char FmtDies[];            /* $21962 */
 extern __far char MsgDies[];            /* $21969 */

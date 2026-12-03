@@ -9,10 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
-extern uint8_t EventPictureShown;                 /* $77433: the picture frame must be redrawn */
-extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sprite is loaded */
 
 extern __far char SpriteFileName[];     /* $2070A base name of the sprite files */
 extern __far char PicFileName[];        /* $20710 base name of the picture files */

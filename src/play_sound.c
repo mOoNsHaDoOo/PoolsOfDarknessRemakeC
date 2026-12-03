@@ -20,10 +20,6 @@
 #define SOUNDS_SIZE   0xec00    /* size of the block for SOUNDS.GLB */
 #define DISK_POD        0x31    /* disk of the files ('1') */
 
-extern uint8_t *SoundsData;             /* $74FF8 SOUNDS.GLB in memory */
-extern int8_t ModuleSongPlaying;        /* $74FF6 */
-extern int8_t MusicModuleLoaded;        /* $74FF7 */
-extern volatile uint8_t MusicFading;    /* $747A0 bit 0: the music player is fading */
 #define ModuleLoad   MusicLoadPerf          /* loads the music module from a file */
 
 extern __far char DiskNamePod[];        /* $3FC90 */

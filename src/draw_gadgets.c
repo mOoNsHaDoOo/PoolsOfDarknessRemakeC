@@ -6,10 +6,6 @@
  */
 #include "pod.h"
 
-extern Gadget *GadgetTable;             /* $77F8A */
-extern int16_t GadgetCount;                /* $7572C */
-extern uint8_t GadgetsDrawn;              /* $7572A the gadgets received GMSG_INIT */
-extern uint8_t GadgetsActive;             /* $7572B */
 
 extern __far char MsgNotInDialog[];     /* $58A70 */
 

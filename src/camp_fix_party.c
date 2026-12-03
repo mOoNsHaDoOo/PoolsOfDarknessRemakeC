@@ -16,16 +16,8 @@
 extern __far char MsgLoadUnsavedGame[]; /* $12774 */
 
 /* DATA hunk objects not named yet (addresses of the original) */
-extern uint8_t FixingInCamp;              /* $75B11 AskStopResting: the rest comes from "Fix" */
-extern uint16_t RestSteps;                 /* $75B14 rest steps since the last natural healing */
-extern uint8_t GameSaved;                 /* $75B42 the game has been saved */
 extern uint8_t *TextCampTitle;            /* $733E6 title of the camp screen */
 extern uint8_t *CampMenuText;             /* $7359A entries of the camp menu */
-extern uint8_t GameMode;                  /* $75B12 GM_ constants */
-extern char  LoadedPicFileName[];       /* $75B16 */
-extern uint8_t LoadedPicId;               /* $75B40 */
-extern uint8_t SavedPicIndex;             /* $75B41 */
-extern uint8_t PartyGone;                 /* $75B43 leave the adventure loop */
 
 
 /* entries of the camp menu */

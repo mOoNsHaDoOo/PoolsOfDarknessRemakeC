@@ -10,10 +10,6 @@
 #define STATUS_ANIMATED  1      /* Player.status: animated dead */
 #define RACE_MONSTER     6      /* Player.race */
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t AreaSpell;               /* $76C53 the spell has several targets */
-extern uint8_t SpellWorkA, SpellWorkB;  /* $77B7A/B work bytes of the spells */
 #define SleepHitDice   SpellWorkA        /* hit dice the spell can still put to sleep */
 #define SleepCost      SpellWorkB        /* hit dice of the target */
 

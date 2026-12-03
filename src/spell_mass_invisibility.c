@@ -6,10 +6,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t AreaSpell;
-extern uint8_t GameMode;
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 
 extern __far char MsgIsEffect[];         /* $437FC "is <effect name>" format */
 

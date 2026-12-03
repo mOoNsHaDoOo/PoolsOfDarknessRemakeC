@@ -9,9 +9,6 @@
 
 #define MAX_TOTAL_HP   100
 
-extern uint8_t AreaSpell;
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 
 extern __far char MsgIsBlinded[];        /* $43CDE */
 

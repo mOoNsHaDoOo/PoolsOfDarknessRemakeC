@@ -14,24 +14,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t IconEditorDone;            /* $74994 leave the editor */
-extern struct Player *IconSpareCopy;    /* $74996 spare copy of the character (undo) */
-extern struct Player *IconUndoBuffer;   /* $7499A the character when the editor started */
-extern int16_t  IconColourChoice;          /* $749AC colour gadget chosen (1..12) */
-extern uint16_t IconColourSlot;            /* $749AE part of the icon (index of icon_colour) */
-extern uint16_t IconColourNibble;          /* $749B0 0: first colour (high nibble), 1: second */
-extern uint8_t IconEditorMode;            /* $749B2 page of the editor: 0 main, 1 heads, 2 bodies */
-extern uint8_t EditorCancelled;           /* $76E82 "Exit": the changes are dropped */
-extern int16_t  EditIconHead;              /* $76E84 head shown */
-extern int16_t  EditIconBody;              /* $76E86 body shown */
-extern uint8_t SavedIconHead;             /* $76E77 head before the head page */
-extern uint8_t SavedIconBody;             /* $76E7C body before the body page */
-extern uint8_t IconColourMap[];           /* $7234E icon colour -> palette colour */
 extern struct PaletteColumn IconPaletteColours[4];  /* $70E28 the colour grid */
-extern char *ClassNames[];              /* $731C2 */
-extern char *RaceNames[];               /* $7320A */
-extern char *AlignmentNames[];          /* $73226 */
-extern char *SexNames[];                /* $7324A */
 
 extern __far char EditorNameFmt[];      /* $1D554 */
 extern __far char EditorNpcText[];      /* $1D557 */

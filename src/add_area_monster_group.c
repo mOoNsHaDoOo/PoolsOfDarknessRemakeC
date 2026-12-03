@@ -12,16 +12,7 @@
 
 extern uint16_t AreaStyleMonsters[];      /* $70E48: monster of each area style */
 extern uint16_t AreaStyleMonsterPics[];   /* $70E52: its combat icons */
-extern uint8_t PartyFacing;               /* $75F22 */
-extern uint8_t WallAhead;                 /* $75F23 */
-extern uint8_t SquareFlagsHere;           /* $75F24 */
-extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
-extern uint8_t AreaJustEntered;           /* $772B7 */
-extern uint8_t NextMonsterIconSlot;       /* $772BA */
-extern uint8_t EncounterSpriteLoaded;                 /* $7743A: an encounter sprite is loaded */
-extern uint8_t PartyMovedFlag;            /* $7743B: the party moved or turned */
 extern uint8_t ViewStaleFlag;             /* $775A0: the view must be redrawn */
-extern uint8_t LoadedMonsterCount;        /* $775A1 */
 
 extern __far char CombatPicFileName[];  /* $21C42 base name of the combat icon files */
 

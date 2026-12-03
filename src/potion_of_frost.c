@@ -9,7 +9,6 @@
 
 #define FROST_GIANT_STRENGTH  21
 
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char MsgFrostStronger[];   /* $420A2 */
 

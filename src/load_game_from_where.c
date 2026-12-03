@@ -27,15 +27,8 @@ extern long __builtin_getreg(int);
 
 enum { FROM_POOLS, FROM_SECRET, FROM_EXIT };
 
-extern uint8_t CharacterSource;            /* $77934 */
-extern uint8_t SaveSlotLetter;             /* $77AE9 slot being loaded */
-extern uint8_t GameJustLoaded;             /* $772D0 */
-extern uint8_t GameMode;                   /* $75B12 */
-extern char *ImportPath;                 /* $74E2C directory of the files to import */
-extern uint8_t *SourceMenuText;        /* $7351A its entries: this game, secret disk, exit */
 extern char *LoadFromWhereTitle;          /* $734A2 title of the first menu */
 extern char *LoadWhichGameTitle;          /* $734A6 */
-extern uint8_t *SaveSlotMenu;             /* $73532 entries A .. J */
 
 extern __far char ExtParty[];            /* $37044 extension of a saved game */
 extern __far char ExtSaved[];            /* $37048 extension of an imported party */

@@ -13,11 +13,6 @@
 #include "pod_game.h"
 #include "pod_keys.h"
 
-extern struct ItemType *ItemTypes;      /* $76968 */
-extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear */
-extern uint8_t AreaCount;                 /* $76D44 */
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
-extern struct Player *SavedAttackTarget;        /* $76AD8 target before the last step of AimCycleTarget */
 extern struct AreaHit AimTargets[];   /* $76D50 [1..AimTargetCount] */
 extern uint8_t AimTargetIndex;            /* $76D4E */
 extern uint8_t AimTargetCount;            /* $76E44 */
@@ -27,7 +22,6 @@ extern struct Player *AimTarget;        /* $76E4A */
 extern uint8_t AimRange;                  /* $76E4E */
 extern int8_t AimCycleStep;               /* $76E4F step of the cycling after each menu answer */
 extern uint16_t AimKey;                    /* $76E50 answer of the aiming menu */
-extern int16_t AimPendingKey;                  /* $76D4C key passed on to TargetMenu */
 
 extern __far char MsgGodsIntervene[];   /* $1B452 */
 

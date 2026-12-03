@@ -43,17 +43,8 @@
 #define KEY_BACKQUOTE 0x60
 #define KEY_TYPED     (-1)        /* a character to insert in the name */
 
-extern struct RaceLimits RaceAbilityLimits[];  /* $71040 */
-extern uint8_t MaxHitDiceLevels[7];        /* $71E91 last level with a hit die, per class */
-extern uint8_t ModifyDone;                 /* $74F92 */
-extern uint8_t NameCursor;                 /* $74F91 */
-extern uint8_t SavedHpMax;                 /* $77AF5 */
 extern uint8_t ModifyClicked;             /* $74F90 a field of the sheet was clicked */
-extern uint8_t SavedAbilities[6];         /* $77AEE abilities when the screen opened */
-extern uint8_t SavedExcStrength;          /* $77AF4 */
-extern char  SavedName[];                 /* $77AF6 */
 extern uint8_t NameKeyFromKeypad;         /* $77B1F the last key came from the keypad */
-extern uint8_t NameEditing;               /* $77B20 */
 extern uint16_t KeypadDigitKeys[];        /* $71DB6 the keys '1'..'9' stand for (keypad) */
 
 extern __far char MsgNameInParty[];      /* $3B020 */

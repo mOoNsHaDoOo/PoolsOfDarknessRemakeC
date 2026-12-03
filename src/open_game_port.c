@@ -22,16 +22,9 @@
 #define IECODE_LBUTTON     0x68
 #define IECODE_LBUTTON_UP  0xe8
 
-extern uint8_t *MusicTaskStack;               /* $755E0 */
-extern int8_t  MusicTaskAlive;                /* $755DA */
-extern int8_t  MusicTaskRun;                  /* $755DB */
 
 extern struct IOStdRequest *GamePortRequest; /* $755D6 */
-extern int8_t  GamePortOpen;                  /* $73E12 */
 extern struct JoyEvent JoyEvent;           /* $755C0 */
-extern int8_t  JoyButtonPressed;              /* $755BC set by a press, cleared by the reader */
-extern int8_t  JoyButtonDown;                 /* $755BD */
-extern int8_t  JoystickDir;                   /* $755BE */
 /* direction (0 centre, 1 up, then clockwise) of each (y + 1) * 3 + x + 1 */
 extern int8_t  JoyDirections[3][3];
 

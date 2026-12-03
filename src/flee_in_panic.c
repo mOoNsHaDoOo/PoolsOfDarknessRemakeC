@@ -13,7 +13,6 @@
 
 extern __far char MsgFleesInPanic[];    /* $16818 */
 
-extern uint8_t CombatMenuAnswered;        /* $75E29 (here) result of the turn after turning undead */
 
 /*
  * FleeInPanic   [$1662c]

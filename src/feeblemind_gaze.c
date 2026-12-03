@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
 /* chooses the targets of a spell or special attack: kind, count, set to
  * non zero when a target was found */
 

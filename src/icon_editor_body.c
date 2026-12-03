@@ -12,12 +12,8 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t IconEditorMode;            /* $749B2 page of the icon editor (0 main) */
 extern int16_t  BodyGridLastCell;          /* $74992 cell of the body grid clicked last */
-extern int16_t  IconGridClickX;            /* $749A8 where the grid was clicked last */
-extern int16_t  IconGridClickY;            /* $749A6 */
 extern int16_t  IconGridCleared;           /* $749A4 cleared with the body page */
-extern uint8_t SavedIconBody;             /* $76E7C body before the choice (also: body of cell 0) */
 extern int16_t  BodyGridRow;               /* $76E7E cell clicked */
 extern int16_t  BodyGridCol;               /* $76E80 */
 

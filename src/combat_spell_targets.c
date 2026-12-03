@@ -12,13 +12,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t  AreaCount;                  /* $76D44 results of FindInArea (1-based) */
-extern int16_t  TargetCursorX;              /* $76D46 aiming cursor on the combat map */
-extern int16_t  TargetCursorY;              /* $76D48 */
-extern uint8_t  MouseMovedCursor;             /* $76D4A the cursor has moved: redraw it */
-extern uint8_t  MouseChoseTarget;          /* $76D4B the cursor is already on the target */
-extern int8_t   DirDX[];                    /* $71C2C x step of the 8 directions */
-extern int8_t   DirDY[];                    /* $71C35 y step of the 8 directions */
 extern struct AreaShapeRow AreaShapeHalfWidth[7];   /* $70D6C */
 
 /* texts of the rays (module m1c450, right after this one) */

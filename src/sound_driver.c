@@ -24,50 +24,30 @@
 #include "pod_custom.h"
 
 extern struct SndPatch SndInstruments[64];      /* $73FB8 */
-extern struct SndVoice SndVoices[4];            /* $74538 */
-extern struct SndChannel SndChannels[16];       /* $74608 */
-extern struct SndChannel SndSfxChannel;         /* $74748 notes and samples of the game */
-extern struct SndScore SndScores[8];       /* $7475C the scores */
 extern uint16_t MusicScoreCount;                /* $7479C scores loaded (for the game) */
-extern uint8_t MusicTargetVolume;               /* $7479E */
 extern uint8_t MusicSyncValue;                  /* $7479F value of the last sync event */
-extern uint8_t MusicFading;                     /* $747A0 public copy of some SndFlags */
-extern uint8_t MusicVolumeChanged;              /* $747A1 */
-extern uint32_t SndNextSampleHandle;                    /* $747A2 next handle of a sample played */
 extern uint32_t SndSongTime;                    /* $747AA (ticks << 8) since the start */
 extern uint32_t SndTempoStep;                   /* $747AE (ticks << 8) per vertical blank */
-extern int32_t SndTickTime;                     /* $747B2 (milliseconds << 8) per vertical blank */
 extern uint32_t SndTempoRampElapsed;            /* $747BA */
 extern void *MusicSyncTask;                     /* $747BE task signalled by sync events */
 extern int32_t MusicSyncSignal;                 /* $747C2 */
 extern uint32_t SndEventTime;                   /* $747C6 tick of the last event played */
-extern struct SndScore *SndCurrentScore;      /* $747CA the score played */
 extern struct SndEvent *SndNextEvent;           /* $747CE */
 extern struct SndEvent *SndRepeatEvents[4];     /* $747D2 */
 extern struct SndPendingOff SndPendingOffs[4];  /* $747E2 */
-extern uint16_t SndVblankRate;                  /* $747FA 50 or 60 */
 extern uint16_t SndScoresLoaded;                /* $747FC */
-extern uint16_t MusicMasterVolume;              /* $747FE */
-extern uint16_t MusicFilterOn;                  /* $74800 */
 extern uint16_t MusicInitialTempo;              /* $74802 */
 extern uint16_t SndTempo;                       /* $74804 (beats per minute) << 4 */
 extern uint16_t SndTempoRampStart;              /* $74806 */
 extern uint16_t SndTempoRampDelta;              /* $74808 */
 extern uint8_t SndRepeatCounts[4];              /* $7480A */
 extern uint8_t SndRepeatDepth;                  /* $7480E */
-extern uint8_t SndVoicesInUse;                  /* $7480F */
 extern uint8_t SndLastVoice;                    /* $74810 voice of the last note started */
-extern uint8_t SndFlags;                        /* $74811 SNDF_* */
 extern uint8_t SndSavedFilter;                  /* $74812 audio filter before SndStart */
 extern volatile int16_t SndCommand;             /* $74814 SC_*, 0 when done */
 extern volatile int32_t SndCommandArg;          /* $74816 argument, then result */
 extern struct PodInterrupt SndTickInterrupt;    /* $74840 runs SndTickServer */
 extern struct PodInterrupt SndCommandInterrupt; /* $74856 runs SndCommandServer */
-extern struct SndMemory *SndMemBlock;           /* $7486E driver memory */
-extern struct PodIOAudio *SndOpenRequest;       /* $74872 */
-extern struct PodIOAudio *SndStopRequest;       /* $74876 CMD_FLUSH, model of the others */
-extern struct PodIOAudio *SndPerVolRequest;     /* $7487A */
-extern struct SndDeviceBase *SndAudioDevice;    /* $74886 NULL: not open */
 extern struct SndSample *SndInstrumentSamples[64]; /* $7488A samples allocated for each instrument */
 
 extern __far char AudioDeviceName[];            /* $5BCA2 */

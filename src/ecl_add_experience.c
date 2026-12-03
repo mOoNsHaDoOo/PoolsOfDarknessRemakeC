@@ -12,15 +12,8 @@
 extern __far char MsgPartyGainsXp[];    /* $2FDA8 */
 extern __far char FmtMemberGainsXp[];   /* $2FDD4 the same for one member (%s: name) */
 
-extern uint16_t EclPC;                  /* $76EA4 */
-extern uint8_t EclCompareFlags[6];      /* $772C0 =, <>, ... */
 #define CMP_EQUAL       0
 #define CMP_NOT_EQUAL   1
-extern uint8_t EclPlayerChanged;        /* $74E18 */
-extern struct Player *SavedCurrentPlayer; /* $74E14 */
-extern uint8_t TextColumn;              /* $7759F */
-extern uint8_t LoadedPicId;             /* $75B40 */
-extern uint8_t MenuHasKeys;               /* $7695A */
 
 /* PROGRAM n */
 #define PROGRAM_LOAD_GAME   0
@@ -32,7 +25,6 @@ extern uint8_t MenuHasKeys;               /* $7695A */
 #define DESTROY_TYPE        0x7f
 
 /* data without a name before (names given for this module) */
-extern uint8_t LeaveAdventure;          /* $77A00 the adventure loop must start again (a game was loaded) */
 
 /*
  * EclProgram   [$2fa9a]

@@ -8,10 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t MovementRate;      /* $7791C movement of the creature this round */
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
-extern uint8_t GameMode;          /* $75B12 GM_* */
-extern uint8_t  FoundCombatant;  /* $76C58 combatant index of the first creature FindInArea found */
 extern __far char MsgGoesBerserk2[];    /* $2583E */
 
 #define DMG_DRAGON_BREATH   0x20

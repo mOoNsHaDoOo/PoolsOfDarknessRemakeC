@@ -10,8 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t DamageDiceCount;   /* $77904 dice rolled for that damage */
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
 
 extern __far char FmtIsPoisoned[];      /* $25334 "is <effect name>" */
 extern __far char MsgIsKilled5[];        /* $2533A */

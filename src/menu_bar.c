@@ -38,22 +38,14 @@
 #define GM_SELECT        0x14
 #define GM_SET_HEIGHT    0x2a
 
-extern uint16_t MenuMode;                   /* $7235E */
 extern uint8_t MenuBarDirty;               /* $72365 the bar must be drawn again */
-extern int16_t  MenuBarKey;                 /* $74F2E key accepted by the filters */
 extern char  MenuBarText[];              /* $74F34 the words of the bar */
 extern int16_t  MenuWordCountVar;           /* $74F8E */
 extern int16_t  PartyListCount;             /* $779DE members shown in the party list */
-extern int16_t  PartyListX;                 /* $77930 */
-extern int16_t  PartyListY;                 /* $77932 */
-extern uint8_t PartyListReclick;           /* $72362 */
 extern char PrevMenuBarText[];            /* $74E8A the words of the bar drawn last */
 extern char PrevMenuPrompt[];             /* $74E3A the prompt drawn last */
 extern char MenuWordBuffer[];             /* $74EDA copy of the words, cut by SplitMenuWords */
-extern uint8_t MenuBarDrawn;              /* $74F2C the last PrepareMenuBar drew the bar */
 extern int16_t PrevPartyListCount;        /* $74F2A */
-extern int16_t TargetMapClickX;           /* $74F88 cell clicked on the combat map */
-extern int16_t TargetMapClickY;           /* $74F86 */
 extern uint8_t MenuWordMarked;            /* $72364 a word of the bar is marked with '@' */
 extern uint8_t MarkedMenuWord;            /* $74F85 index of that word */
 

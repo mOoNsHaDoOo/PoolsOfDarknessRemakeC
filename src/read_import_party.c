@@ -14,10 +14,6 @@
 #define IMPORT_PARTY_POS 0x1415   /* offset of the member count in the file */
 #define VAULT_IMPORT     'Z'      /* VaultSlot while importing */
 
-extern struct Player *LoadTarget;    /* $74E24 the record ReadImportCharacter fills */
-extern uint8_t PrevAreaStyle;              /* $77AE8 */
-extern uint8_t VaultSlot;                  /* $779E0 */
-extern char *ImportPath;                 /* $74E2C directory of the files to import */
 
 extern __far char CombatPicPrefix3[];    /* $36D5C prefix of the combat picture files */
 

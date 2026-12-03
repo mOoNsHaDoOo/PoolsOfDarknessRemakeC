@@ -12,9 +12,6 @@
 
 #define MAX_CHUNK  0x2000   /* bytes unpacked per call */
 
-extern int16_t LibSignatureCount;                  /* $77EE4 */
-extern int32_t LibSignatures[];                    /* $77EE6 */
-extern uint8_t *DecodeTableBuffer;                /* $7558C the decode table file */
 
 extern __far char MsgConvertBadHeader[];        /* $525A8 */
 extern __far char MsgInvalidLibHeader[];        /* $525C3 */

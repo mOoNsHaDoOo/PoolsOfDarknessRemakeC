@@ -7,9 +7,6 @@
  */
 #include "pod.h"
 
-extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
-extern int16_t  ResourceGroupCount;                /* $752BA */
-extern uint8_t *ResourceMemEnd;                   /* $752B6 */
 
 extern __far char MsgOutOfFarMemory[];          /* $511DC */
 

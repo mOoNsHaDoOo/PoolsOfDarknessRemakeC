@@ -9,7 +9,6 @@
 #define EF_POISON_ATTACK  0x40  /* handler: the poison of the attack */
 #define EVENT_ATTACKED    9     /* TriggerEvent: the target is attacked */
 
-extern uint8_t IncomingEffect;          /* $77702 effect the event may stop */
 
 extern __far char NoMsgPoison[];        /* $42360 "" */
 extern __far char NoMsgSnakes[];        /* $423FC "" */

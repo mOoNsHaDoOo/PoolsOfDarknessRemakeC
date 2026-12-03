@@ -18,43 +18,16 @@ extern __far char FmtJournalEntry[];    /* $305E2 (%s: number of the entry) */
 extern __far char EmptyChoiceTitle4[];  /* $30608 "" */
 
 /* operands of the current command (index 1..) */
-extern uint8_t EclOperandType[];        /* $76EAA */
-extern uint8_t EclOperandLo[];          /* $76EEB */
-extern uint8_t EclOperandHi[];          /* $76F2C */
-extern char EclStrings[][40];           /* $76F6E string operands, from [1] */
 #define EclStringBuffer    EclStrings[1]
 
 /* the interpreter */
-extern uint8_t *EclCode;                /* $76EA6 program, minus $8000 */
-extern uint16_t EclPC;                  /* $76EA4 */
-extern uint8_t EclOpcode;               /* $7759E */
 extern uint8_t EclPrevOpcode;           /* $77A1F */
-extern uint8_t EclStop;                 /* $74E1A */
-extern uint8_t EclNewProgram;           /* $74E19 a NEW ECL replaced the program */
-extern uint8_t EclPlayerChanged;        /* $74E18 */
-extern struct Player *SavedCurrentPlayer; /* $74E14 */
-extern uint8_t EclArea;                 /* $77A0A */
-extern uint8_t EclCompareFlags[6];      /* $772C0 =, <>, ... */
 #define CMP_EQUAL       0
 #define CMP_NOT_EQUAL   1
 
 /* entry points of the area program (read by EclStartArea) */
-extern uint16_t EclEntryStart;          /* $772CE entering the area */
-extern uint16_t EclEntryStep;           /* $772C6 before a step */
-extern uint16_t EclEntryAfterStep;      /* $772C8 after a step / a search */
 
 /* game state */
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t PrevGameMode;            /* $7743C */
-extern uint8_t PartyGone;               /* $75B43 */
-extern uint8_t GameJustLoaded;          /* $772D0 */
-extern uint8_t SavedGameFlags;          /* $77A09 GameVars->flags kept during a search */
-extern uint8_t SquareFlagsHere;         /* $75F24 */
-extern uint8_t SavedPicIndex;           /* $75B41 */
-extern uint8_t ScreenRedrawn;               /* $76EA2 */
-extern uint8_t ExploreFrameDirty;               /* $779C0 */
-extern uint8_t MenuHasKeys;               /* $7695A */
-extern uint8_t TextColumn;              /* $7759F */
 
 #define KEY_SOUND        0x13           /* Ctrl-S: sound on/off */
 #define KEY_MUSIC        0x14           /* Ctrl-T: music on/off */
@@ -69,7 +42,6 @@ extern uint8_t TextColumn;              /* $7759F */
 #define CONTROL_NPC      0x80
 
 /* data without a name before (names given for this module) */
-extern uint8_t LeaveAdventure;          /* $77A00 the adventure loop must start again (a game was loaded) */
 
 /*
  * EclDispatch   [$2fdfa]

@@ -32,12 +32,7 @@ struct ImagePart {
 };
 
 /* the clip rectangle (pixels) */
-extern int16_t ClipBottom;                 /* $77DE8 */
-extern int16_t ClipTop;                    /* $77DEA */
-extern int16_t ClipRight;                  /* $77DEC */
-extern int16_t ClipLeft;                   /* $77DEE */
 extern int16_t TileGroupRows;                  /* $752AA rows of the masked part of IMG_TILE_SPLIT */
-extern uint8_t *DBBuffer;                 /* $73894 */
 
 /* the mouse pointer (struct PointerImage, image_draw.h) */
 extern struct PointerImage CustomPointerImage;  /* $750A2 */

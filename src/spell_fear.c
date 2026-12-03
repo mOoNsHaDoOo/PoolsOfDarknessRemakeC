@@ -12,10 +12,6 @@
 #define CONTROL_NPC     0x80    /* Player.control: computer controlled */
 #define CONTROL_FLEEING 0xb3    /* Player.control given to a frightened character */
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t AreaSpell;               /* $76C53 */
-extern uint8_t GameMode;                /* $75B12 */
 extern __far char MsgFleesInTerror[];   /* $429CA */
 extern __far char MsgFearUnaffected[];  /* $429DA */
 

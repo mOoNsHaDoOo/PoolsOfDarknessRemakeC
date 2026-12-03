@@ -10,8 +10,6 @@
 
 #define SHOP_LIST_EXIT   1      /* the "Exit" entry of the menu under the list */
 
-extern Item *TreasureItems;             /* $76C4C goods of the shop */
-extern uint8_t ShopListRedraw;          /* $74FF2 the list must be drawn again */
 extern char *NotEnoughMoneyText;        /* $7340E message: not enough money */
 extern __far char FmtBuysMany[];        /* $3F7B6 */
 extern __far char FmtBuysOne[];         /* $3F7C2 */

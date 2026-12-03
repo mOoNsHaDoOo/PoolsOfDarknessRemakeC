@@ -9,7 +9,6 @@
 #include "pod.h"
 
 /* shadow copy of the blitter registers prepared by the callers */
-extern union BlitShadowRegs BlitShadow;         /* $77F5A */
 
 /*
  * BlitStart   [$544e8]

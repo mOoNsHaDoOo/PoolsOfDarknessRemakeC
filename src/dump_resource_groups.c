@@ -9,21 +9,12 @@
  */
 #include "pod.h"
 
-#define GROUP_NAME_SIZE  14
 #define DUMP_X           0x1f40         /* virtual coordinates */
 #define DUMP_INDEX_X     0x1fcc
 #define DUMP_TOTALS_Y    0x1f9c
 #define ROW(n)           (0x1f40 + (n) * 4)
 #define WHITE            0x0f
 
-extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
-extern int16_t  ResourceGroupCount;                /* $752BA */
-extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
-extern uint8_t *ResourceMemEnd;                   /* $752B6 */
-extern int32_t  ResourceMinFree;                   /* $752B2 */
-extern int16_t  MemoryPurgeCount;                  /* $752AC */
-extern int16_t  GroupPurgeCount;                   /* $752AE */
-extern int16_t  PeakResourceGroups;                /* $752B0 */
 
 extern __far char FmtDumpGroup[];               /* $5112A */
 extern __far char FmtDumpFreeGroup[];           /* $51142 */

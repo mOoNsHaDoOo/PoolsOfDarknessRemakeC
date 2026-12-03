@@ -14,7 +14,6 @@
 extern long __builtin_getreg(int);
 #define REG_D2  2
 
-extern struct Item *TreasureItems;      /* items of the treasure */
 extern char *TextGemsLabel;             /* "gems: " */
 extern char *TextJewelryLabel;          /* "jewelry: " */
 extern char *TextFineCollection;        /* you have a fine collection of... */

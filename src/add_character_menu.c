@@ -10,9 +10,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t CharacterSource;   /* $77934 where characters are added from */
 extern uint8_t *AskSourceText;  /* $73366 "add from where?" */
-extern uint8_t *SourceMenuText;  /* $7351A its entries */
 extern uint8_t *AddTitleText;  /* $7336A "add a character:" */
 extern uint8_t *AddMenuText;  /* $73522 its entries */
 /* the builtin of SAS/C that reads a register (dos.h: getreg) */

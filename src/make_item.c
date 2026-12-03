@@ -10,7 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct ItemType *ItemTypes;       /* $76968 table of the item types */
 
 extern __far char MsgIsBandaged[];       /* $2B2DE */
 

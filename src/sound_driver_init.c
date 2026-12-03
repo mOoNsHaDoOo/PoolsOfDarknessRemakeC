@@ -19,21 +19,8 @@
 #define NTSC_CLOCK         3579546L     /* colour clock, Hz */
 #define PAL_CLOCK          3546895L
 
-extern struct SndChannel SndSfxChannel;         /* $74748 */
-extern struct SndScore SndScores[8];          /* $7475C the scores */
-extern uint8_t MusicTargetVolume;               /* $7479E */
-extern uint32_t SndNextSampleHandle;             /* $747A2 handle of the next sample played */
 extern int32_t SndTimerClock;                   /* $747A6 */
-extern int32_t SndTickTime;                     /* $747B2 time of a tick (x256 ms) */
-extern struct SndScore *SndCurrentScore;      /* $747CA the score played */
-extern uint16_t SndVblankRate;                  /* $747FA */
-extern uint16_t MusicMasterVolume;              /* $747FE */
-extern uint8_t SndFlags;                        /* $74811 */
 extern struct PodInterrupt SndVblankInterrupt;  /* $7482A */
-extern struct SndMemory *SndMemBlock;           /* $7486E */
-extern struct PodIOAudio *SndOpenRequest;       /* $74872 */
-extern struct PodIOAudio *SndStopRequest;       /* $74876 */
-extern struct PodIOAudio *SndPerVolRequest;     /* $7487A */
 
 #define EXEC  ((struct SndExecBase *)SysBase)
 #define GFX   ((struct SndGfxBase *)GfxBase)

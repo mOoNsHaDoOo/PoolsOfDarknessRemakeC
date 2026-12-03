@@ -11,14 +11,7 @@
 #include "pod_vars.h"
 
 
-extern uint8_t AreaCount;                 /* $76D44 results of FindInArea (1-based) */
-extern uint8_t NearCombatants[];          /* $7696C combatant indexes for CombatSweep */
-extern uint8_t ModifyingNewCharacter;     /* $749C0 the character being edited is a new one */
-extern uint8_t IconEditorMode;            /* $749B2 page of the icon editor (0 main) */
 extern int16_t  HeadGridLastCell;          /* $749A2 cell of the grid clicked last */
-extern int16_t  IconGridClickX;            /* $749A8 where the grid was clicked last */
-extern int16_t  IconGridClickY;            /* $749A6 */
-extern uint8_t SavedIconHead;             /* $76E77 head before the choice (also: head of cell 0) */
 extern int16_t  HeadGridRow;               /* $76E78 cell clicked */
 extern int16_t  HeadGridCol;               /* $76E7A */
 

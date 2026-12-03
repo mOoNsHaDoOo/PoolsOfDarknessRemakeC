@@ -6,7 +6,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t SpellWorkA, SpellWorkB;  /* $77B7A/B work bytes of the spells */
 #define EnlargeStrength     SpellWorkA
 #define EnlargeExcStrength  SpellWorkB
 

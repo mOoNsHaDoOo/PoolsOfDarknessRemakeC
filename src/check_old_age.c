@@ -23,12 +23,10 @@ extern __far char FmtThreeStrings2[];   /* $137F2 "%s%s%s" */
 extern long __builtin_getreg(int);
 #define REG_D6  6
 
-extern uint8_t EnemySideCount;            /* $75CF3 */
 
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
 
 /* texts (DATA) */
-extern uint8_t *TextPressToContinue;      /* $731BA prompt to go on */
 extern uint8_t *TextLookingVeryOld;       /* $737D6 warning: the member is near his end */
 extern uint8_t *TextStrainOfBattle;       /* $737DA first line of the death notice */
 extern uint8_t *TextLastBreath;           /* $737DE second line, after the pronoun */

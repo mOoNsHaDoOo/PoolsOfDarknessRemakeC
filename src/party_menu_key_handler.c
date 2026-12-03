@@ -10,10 +10,8 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t FreeTraining;      /* $76E8B training costs nothing */
 extern uint8_t MenuTrainEnabled;  /* $73289 the "Train" entry of the party menu */
 extern int8_t  CouldChangeClass;  /* $7792D the member before the key could change class */
-extern uint8_t  RebuildPartyMenu;  /* $7792E the party menu must be rebuilt */
 extern __far char ArgDebug[];           /* $278AE argument that allows free training */
 extern __far char MsgTrainingOn[];      /* $278B3 */
 extern __far char MsgTrainingOff[];     /* $278BF */

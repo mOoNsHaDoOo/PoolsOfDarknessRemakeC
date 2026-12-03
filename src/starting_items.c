@@ -14,28 +14,6 @@
 
 /* data of the original program (DATA hunk) */
 extern uint16_t StartingKits[4][6];        /* $71BCA: item numbers of each starting kit */
-extern uint8_t AreaStyleBigPics[];        /* $71FA3: big picture of each area style */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t PartyGone;                 /* $75B43 */
-extern uint8_t PartyFacing;               /* $75F22 */
-extern uint8_t CombatMenuAnswered;                 /* $75E29: cleared when an area starts */
-extern uint8_t ScreenRedrawn;                 /* $76EA2: a big picture replaces the 3D view */
-extern uint16_t EclPC;                     /* $76EA4: address of the next ECL byte */
-extern uint8_t *EclCode;                  /* $76EA6: ECL memory (program at +$8000) */
-extern uint8_t EclOperandType[];          /* $76EAA: type of operand n (1-based) */
-extern uint8_t EclOperandLo[];            /* $76EEB: value / low byte of operand n */
-extern uint8_t EclOperandHi[];            /* $76F2C: high byte of operand n */
-extern char  EclStrings[][ECL_STRING_SIZE]; /* $76F6E: string operands (1-based) */
-extern uint8_t AreaJustEntered;           /* $772B7 */
-extern uint8_t NextMonsterIconSlot;       /* $772BA */
-extern uint8_t EclCompareFlags[];         /* $772C0: results of the last COMPARE (4 bytes) */
-extern uint16_t EclEntryStep;              /* $772C6: entry points read from the */
-extern uint16_t EclEntryAfterStep;         /* $772C8   first five GOTOs of the program */
-extern uint16_t EclEntryCamp;              /* $772CA */
-extern uint16_t EclEntryAfterCamp;         /* $772CC */
-extern uint16_t EclEntryStart;             /* $772CE */
-extern uint8_t GameJustLoaded;            /* $772D0 */
-extern uint8_t ReadingRecord;                 /* $772D1: cleared before loading a program */
 
 /* code hunk */
 extern __far char EclFileName[];        /* $20514 base name of the ECL files */

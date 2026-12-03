@@ -10,13 +10,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern int8_t  DirDX[];                   /* $71C2C */
-extern int8_t  DirDY[];                   /* $71C35 */
-extern uint8_t CloudPartDir[];               /* $71DC7: [1..9] direction of each cloud cell */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t TurnIsVisible;                 /* $75E25: follow the combatants with the view */
-extern struct Body Bodies[];            /* $768F6 */
-extern uint8_t BodyCount;                 /* $768FE */
 
 extern __far char MsgAirClears[];       /* $23EDE */
 

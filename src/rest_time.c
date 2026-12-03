@@ -22,10 +22,6 @@ extern long __builtin_getreg(int);
 #define REG_A5  13
 
 extern uint16_t TimeUnitSizes[7];          /* $71DD2 size of each unit in the one below */
-extern uint8_t GameMode;                  /* $75B12 GM_ constants */
-extern struct Player *PartyList;        /* $757A4 */
-extern struct GameVars *GameVars;       /* $757AC */
-extern uint8_t MemberHasTimers[0x3d];     /* $75B44 per party member (from 1): has effects with a duration */
 
 
 

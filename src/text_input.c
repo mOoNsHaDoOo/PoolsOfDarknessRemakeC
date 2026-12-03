@@ -21,7 +21,6 @@ extern __far char FmtNested[];          /* $2D49A "%r": a format and its argumen
 extern __far char MsgLoading[];         /* $2D774 */
 
 /* DATA hunk */
-extern uint8_t *TextPressToContinue;              /* $731BA the "press a button" text */
 #define PressButtonText      TextPressToContinue
 
 extern char InputLineBuffer[];          /* $74DEA the line typed by the player */

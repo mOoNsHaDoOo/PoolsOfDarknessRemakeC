@@ -10,7 +10,6 @@
 #include "pod_vars.h"
 
 
-extern uint8_t NearCombatants[];          /* $7696C FindSweepTargets: combatant indexes */
 
 extern __far char MsgSweeps[];          /* $1C624 */
 

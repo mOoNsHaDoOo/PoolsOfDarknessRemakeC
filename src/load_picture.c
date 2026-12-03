@@ -14,13 +14,7 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct PictureSlot PictureSlots[16];  /* $74D88 */
 extern int8_t PictureGroup;                /* $721B0 disk group the pictures are read from */
-extern int16_t PictureLoadId;               /* $74D86 number of the picture to read */
-extern uint8_t PictureLoadMode;                  /* $74D7C how to read it (READ_*) */
-extern char *PictureLoadName;                  /* $74D7E name of the resource group */
-extern int16_t PictureLoadVariant;                   /* $74D82 variant: digit at the end of the name */
-extern int16_t PictureLoadGroup;                   /* $74D84 resource group receiving it */
 
 extern __far char FmtLibraryName[];      /* $2C2E0 "%s.tlb" */
 extern __far char FmtPictureName[];      /* $2C2E7 "%s%d%03d" */

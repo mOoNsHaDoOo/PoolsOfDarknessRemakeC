@@ -12,7 +12,6 @@
 #include "pod_vars.h"
 #include <stdarg.h>
 
-#define FILE_SLOTS          8
 #define MODE_OLDFILE        1005
 #define MODE_NEWFILE        1006
 #define OFFSET_BEGINNING    -1
@@ -26,9 +25,7 @@
 #define DEBUG_LINE_SIZE     256
 
 extern struct AllocHeader *AllocBlockList;      /* $73E4E */
-extern int32_t  FileHandles[FILE_SLOTS];           /* $73E2E -1 = free */
 extern char *FormatToPtr;                       /* $75706 */
-extern int32_t  PrinterHandle;                     /* $75702 */
 
 /* $56924: "/" (the label was taken for a function, CreateDirectory) */
 extern __far char CreateDirectory[];

@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern int16_t RollScoresChoice;           /* $76E88 button chosen (gadget number) */
 
 extern __far char RollDoneText[];       /* $1E794 */
 extern __far char RerollText[];         /* $1E799 */

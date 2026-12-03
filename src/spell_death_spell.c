@@ -12,10 +12,6 @@
 #define CF2_DEATH_IMMUNE   0x08     /* Player.creature_flags2: cannot be slain */
 #define COST_UNKILLABLE    0xa2     /* more than the pool can ever hold */
 
-extern uint8_t  AreaSpell;                 /* $76C54 the spell hits an area */
-extern uint8_t  SpellTargetCount;          /* $76C52 */
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern uint8_t  SpellWorkA, SpellWorkB;
 #define DeathPool  SpellWorkA             /* $77B7A hit dice the spell can still slay */
 #define DeathCost  SpellWorkB             /* $77B7B cost of the current target */
 

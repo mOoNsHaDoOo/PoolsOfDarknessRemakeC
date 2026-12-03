@@ -9,8 +9,6 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t GameMode;                /* $75B12 */
-extern struct Item *TreasureItems;      /* $76C4C */
 extern char *TakeExitMenu;              /* menu "Take Exit" */
 extern __far char TakeTitle[];          /* $3E734 "Take:" */
 extern __far char TakeMoneyItemsMenu[]; /* $3E73A */

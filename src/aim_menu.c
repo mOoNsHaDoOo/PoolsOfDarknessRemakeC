@@ -12,12 +12,8 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
-extern uint8_t EnemyStrength;             /* $76962 hit points left to the opponents, % (steps of 5) */
 extern uint8_t AttackedAlly;                 /* $76D45 the party attacked an ally */
 extern uint8_t *AttackAllyQuestion;                /* $733EE question: attack an ally? */
-extern char *AimRangeLabel;                 /* $733F2 label of the range */
-extern char *AimMenuTitle;                 /* $734BE title of the aiming menu */
 extern uint8_t *AimMenuText;                /* $7354E entries of the aiming menu */
 
 extern __far char FmtRangeValue[];      /* $1A404 */

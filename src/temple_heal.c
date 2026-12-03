@@ -25,7 +25,6 @@ enum { HEAL_CURE_BLINDNESS, HEAL_CURE_DISEASE, HEAL_CURE_LIGHT, HEAL_CURE_SERIOU
 #define LIST_SELECTED       0
 #define LIST_EXIT           1
 
-extern char *SpellNames[];              /* $7250A name of each spell */
 
 extern uint8_t *TempleNotCursedText;    /* $7346A */
 extern uint8_t *TempleNotStoneText;     /* $7346E */

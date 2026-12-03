@@ -10,8 +10,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t CombatRound;       /* $75E21 round of the combat */
-extern uint8_t AreaSpell;         /* $76C53 the spell being cast hits an area */
 
 /* the builtin of SAS/C that reads a register (dos.h: getreg) */
 extern long __builtin_getreg(int);

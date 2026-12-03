@@ -32,21 +32,12 @@
 #define PICTURE_GROUP_VIEW  0x32
 #define MAP_ICON_SET        0xca
 
-extern struct WallDef *WallDefs;        /* $77D78 */
-extern struct AreaMap *GeoPlanes;       /* $77D7C */
-extern int8_t DirDX[];                    /* $71C2C */
-extern int8_t DirDY[];                    /* $71C35 */
-extern uint8_t EclArea;                   /* $77A0A */
-extern uint8_t SkyColour;                 /* $7792C */
-extern uint8_t BackdropChanged;           /* $779F7 */
 
 extern uint8_t SlotFirstSymbol[VIEW_SLOTS];  /* $73814 first symbol of the slot in a wall definition */
 extern uint8_t SlotWidth[VIEW_SLOTS];   /* $7381E cells of the slot */
 extern uint8_t SlotHeight[VIEW_SLOTS];  /* $73828 */
 extern int16_t SlotX[VIEW_SLOTS];       /* $73832 view cell of the slot */
 extern int16_t SlotY[VIEW_SLOTS];       /* $73846 */
-extern uint8_t ViewRedrawFlag;          /* $76950 cleared before every 3D view */
-extern uint8_t BackdropShown;           /* $779F6 */
 extern int32_t MapIconSetLoaded;        /* $77A68 */
 
 extern __far char StrBackdrop[];        /* $4BCD8 name of the backdrop pictures */

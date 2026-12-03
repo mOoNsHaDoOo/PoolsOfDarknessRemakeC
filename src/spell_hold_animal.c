@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t SpellTargetCount;           /* $76C52 targets chosen for the spell */
 extern __far char MsgIsHeld2[];           /* $432A4 */
 
 /*

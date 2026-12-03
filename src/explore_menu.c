@@ -16,18 +16,6 @@
 extern long __builtin_getreg(int);
 #define REG_D2  2
 
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t PartyFacing;             /* $75F22 0..7 (north, north-east, ...) */
-extern uint8_t WallAhead;               /* $75F23 */
-extern uint8_t SquareFlagsHere;         /* $75F24 */
-extern int8_t  DirDX[8], DirDY[8];      /* $71C2C step of each facing */
-extern uint8_t BackdropChanged;
-extern uint16_t EclPC;                  /* next instruction of the area script */
-extern uint16_t EclEntryAfterStep;      /* where the script goes after a step */
-extern uint8_t CombatMenuAnswered;            /* the party took a step */
-extern uint8_t ScreenRedrawn;               /* a step forward was tried */
-extern uint8_t MenuHasKeys;             /* the menu has the keyboard (Esc: the keypad moves) */
-extern uint8_t TextAreaClear;           /* the text area is clear */
 extern char *MsgNotHere;                /* "... not here" */
 extern char *ExploreMenuText;           /* menu: Move Area Cast View Encamp Search Look */
 #define AREA_LAST       15              /* last row/column of an area */

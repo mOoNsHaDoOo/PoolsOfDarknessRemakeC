@@ -8,8 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;          /* $75B12 GM_* */
-extern struct ItemType *ItemTypes;      /* $76968 table of the item types */
 
 extern __far char MsgLosesIntellect[];  /* $254F6 */
 extern __far char MsgLostASpell3[];      /* $25506 */

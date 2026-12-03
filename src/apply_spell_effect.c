@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t IncomingEffect;            /* $77702: the effect arriving; 0 when cancelled */
 
 extern __far char MsgIsUnaffected[];    /* $23B90 */
 

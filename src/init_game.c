@@ -22,46 +22,16 @@ extern __far char NameItemsDat[];       /* $2DBEE file of the item types */
 #define ITEM_TYPES_SIZE     0x800       /* bytes of ITEMS.DAT */
 
 /* memory blocks */
-extern uint8_t *EclCode;                /* $76EA6 ECL program, indexed by ECL address ($8000...) */
-extern struct ItemType *ItemTypes;      /* $76968 */
 
 /* pictures */
-extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
-extern uint8_t *BigPicture;             /* $77A4A = LoadedPictures[0].picture */
 extern uint8_t *ComSprPicture;          /* $77AD4 */
-extern char LoadedPicFileName[];        /* $75B16 */
-extern uint8_t LoadedPicId;             /* $75B40 */
-extern uint8_t SavedPicIndex;           /* $75B41 */
-extern uint8_t BackdropChanged;         /* $779F7 */
 
 /* position and modes */
-extern uint8_t PartyFacing;             /* $75F22 */
-extern uint16_t EclPC;                  /* $76EA4 */
-extern uint8_t GameMode;                /* $75B12 GM_ constants */
-extern uint8_t PrevGameMode;            /* $7743C */
-extern uint8_t GameJustLoaded;          /* $772D0 */
-extern uint8_t SavedGameFlags;          /* $77A09 */
-extern uint16_t RestEncounterCounter;   /* $75B8C */
-extern uint8_t PartyGone;               /* $75B43 */
-extern uint8_t MonstersLoaded;          /* $779CC */
-extern uint8_t EffectHandlersDisabled;  /* $77703 */
-extern uint8_t VaultSlot;               /* $779E0 */
-extern struct Item *TreasureItems;      /* $76C4C */
 
 /* other state without a name yet */
-extern uint8_t BackdropShown, GameLoaded, TurnIsVisible;
-extern uint8_t EncounterSpriteLoaded, ReadingRecord, GameSaved;
-extern uint8_t FixingInCamp, ViewRedrawFlag, PartyListHidden;
-extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart;
 
 /* data without a name before (names given for this module) */
 extern int32_t Unused779FA;             /* $779FA only cleared by InitGame */
-extern uint8_t Unused77A01;             /* $77A01 only cleared at the start */
-extern uint8_t Unused77A04;             /* $77A04 only cleared at the start */
-extern uint8_t PrintReturnPending;      /* $77A07 cleared by PRINT RETURN */
-extern uint8_t TextBoxCleared;          /* $77A08 set by CLEAR BOX, cleared by EXIT */
-extern uint8_t Unused77A26;             /* $77A26 only set at the start */
-extern uint8_t Unused77A27;             /* $77A27 only set at the start */
 extern uint8_t Unused77A76[];           /* $77A76 36 bytes cleared by InitGame */
 extern uint8_t Unused77A9A[];           /* $77A9A 32 bytes cleared by InitGame */
 extern int32_t Unused77AD8;             /* $77AD8 only cleared by InitGame */

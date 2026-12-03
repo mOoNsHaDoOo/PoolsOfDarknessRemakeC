@@ -15,7 +15,6 @@ extern int32_t __builtin_getreg(int);
 
 #define SPELL_HOLD_PERSON  0x17
 
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char MsgIsHeld[];          /* $40C8E */
 

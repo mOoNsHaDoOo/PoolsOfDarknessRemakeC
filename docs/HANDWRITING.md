@@ -76,3 +76,16 @@ Una struttura usata da più moduli si definisce una volta sola, in
 `pod_structs.h`), mai nell'header di un modulo: `pod_protos.h` include
 tutti gli header dei moduli, e due definizioni dello stesso tag non
 compilano. Prima di descrivere un record, cercare se ha già un nome.
+
+## Variabili globali
+
+Ogni variabile globale ha una sola dichiarazione `extern`, con il suo
+indirizzo e un commento: in `include/pod_vars.h` (o in
+`include/inventory_vars.h`, che `pod_vars.h` include) se la usano più
+moduli, nel file `.c` se la usa un modulo solo. Le dimensioni degli array
+condivisi sono costanti con nome negli header. Il tipo è quello che
+l'originale usa davvero (segno compreso: `int8_t` se il codice estende o
+confronta con segno); dove un modulo legge la stessa variabile con un altro
+segno, il cast va nel punto d'uso. `python3 tools/globals.py` elenca le
+variabili dichiarate con tipi diversi (`--dups`: quelle dichiarate più
+volte): deve non elencarne nessuna.

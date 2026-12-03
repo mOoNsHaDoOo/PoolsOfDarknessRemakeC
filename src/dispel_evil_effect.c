@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
 
 extern __far char MsgIsDispelled[];        /* $24854 */
 extern __far char MsgResistsDispelEvil[];  /* $24861 */

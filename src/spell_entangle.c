@@ -10,9 +10,6 @@
 #define SPELL_ENTANGLE  0x4e
 #define SAVE_VS_SPELL   4       /* index of Player.saving_throw */
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t AreaSpell;               /* $76C53 */
 
 extern __far char MsgIsEntangled[];     /* $426CA */
 

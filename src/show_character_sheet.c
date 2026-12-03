@@ -26,14 +26,8 @@ extern __far char LabelDex[];           /* $30F0D */
 extern __far char LabelCon[];           /* $30F12 */
 extern __far char LabelCha[];           /* $30F17 */
 
-extern struct Player *SheetPlayer;      /* $77AE4 character shown on the sheet */
 
 /* names (DATA) */
-extern char *StatusNames[];               /* $7325E status names */
-extern char *SexNames[];               /* $7324A sexes */
-extern char *AlignmentNames[];               /* $73226 alignments */
-extern char *RaceNames[];               /* $7320A races */
-extern char *ClassNames[];               /* $731C2 classes and class combinations */
 
 #define RACE_HUMAN      5              /* only humans change class */
 #define CLASSES         7              /* Player.level[] */

@@ -13,20 +13,9 @@
 extern long __builtin_getreg(int);
 #define REG_D5  5
 
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t PartyGone;               /* $75B43 */
-extern uint8_t TreasureHasMoney;        /* $779D3 */
-extern uint8_t TreasureHasItems;        /* $77B23 */
-extern struct Item *TreasureItems;      /* $76C4C */
-extern int32_t  CombatExperience;       /* $77A0C */
-extern uint8_t EclCompareFlags[4];      /* $772C0 flags the area script tests */
-extern uint8_t TextColumn;              /* $7759F */
-extern uint8_t MonstersFought;          /* there were monsters in the fight */
-extern uint8_t PartyFled;               /* the party fled */
 extern char *MsgTreasureLeft;           /* "there is still treasure left." */
 extern char *MsgGoBackForIt;            /* "do you want to go back and claim it?" */
 extern uint8_t *TreasureMenuText;       /* menu: View Take Pool Share Detect Exit */
-extern uint8_t *TextPressToContinue;        /* menu: press button or enter */
 extern __far char MsgMonstersRejoice[]; /* $3EC10 */
 
 #define GM_AFTER_COMBAT   6
@@ -200,7 +189,7 @@ void EndCombat(void)
     struct Item *it, *item;
 
     GameVars->surprised_sides = 0;
-    ClearMem((int32_t)EclCompareFlags, sizeof(EclCompareFlags));
+    ClearMem((int32_t)EclCompareFlags, 4);   /* only 4 of the 6 flags (sic) */
     MonstersFought = 0;
     if (!DemoMode)
         CheckCombatOutcome();

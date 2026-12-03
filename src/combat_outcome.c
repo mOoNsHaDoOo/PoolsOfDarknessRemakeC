@@ -11,25 +11,15 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t *BigPicture;             /* $77A4A */
-extern int8_t   LastBigPicId;           /* last big picture asked for */
-extern struct Item *TreasureItems;      /* $76C4C */
-extern uint8_t  PartyGone;              /* $75B43 the party is lost (no one left) */
 extern uint8_t  PartySurvived;          /* $77A0B */
-extern int32_t   CombatExperience;      /* $77A0C experience of each member */
-extern uint8_t  TreasureHasMoney;       /* $779D3 */
-extern uint8_t  TreasureHasItems;       /* $77B23 */
 extern uint8_t  CombatEndEffects[15];   /* effects that end with the combat */
 extern uint8_t  MembersDown;            /* members that did not stand to the end */
-extern uint8_t  MonstersFought;         /* there were monsters in the fight */
-extern uint8_t  PartyFled;              /* the party fled */
 extern char  *MsgPartyFled;             /* "the party has fled." */
 extern char  *MsgLostTheFight;          /* "you have lost the fight." */
 extern char  *MsgFoundTreasure;         /* "the party has found treasure" */
 extern char  *MsgNoTreasure;            /* "the party has found no treasure" */
 extern char  *MsgEachReceives;          /* "each character receives " */
 extern char  *MsgExperiencePts;         /* "experience points." */
-extern uint8_t *TextPressToContinue;        /* menu: press button or enter */
 extern __far char MsgPartyHasWon[];     /* $3E430 */
 extern __far char FmtResultLong[];      /* $3E443 "%l" */
 extern __far char FmtExperience[];      /* $3E446 "%s%ld" */

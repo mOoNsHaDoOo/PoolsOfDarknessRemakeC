@@ -16,19 +16,10 @@
 
 extern __far char MsgDoesNotWork[];     /* $13F5A */
 
-#define TURN_ORDER_SIZE  73             /* entries 1..72 are used */
 #define TURN_ORDER_LAST  72
 #define TURN_ORDER_SORTED 65            /* insertion looks at entries 1..64 */
 
-extern struct Player *TurnOrder[TURN_ORDER_SIZE]; /* $75CFC combatants in order of initiative */
-extern uint8_t TurnOrderIndex;            /* $75E20 entry of TurnOrder taking its turn */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t EnemySideCount;            /* $75CF3 enemies still fighting */
-extern uint8_t CombatRound;
-extern uint8_t CombatEndRound;            /* round the scripts end the combat at */
-extern uint8_t RedrawCombatPanel;
 extern void ChooseCombatSpellTargets(int16_t, int16_t, uint8_t *);   /* $1980A */
-extern uint8_t TurnIsVisible;             /* $75E25 the combatant taking his turn is seen by the party */
 extern uint8_t *TextMagicOn;              /* $733F6 status: magic on */
 extern uint8_t *TextMagicOff;             /* $733FA status: magic off */
 

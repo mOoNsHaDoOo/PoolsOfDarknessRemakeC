@@ -10,46 +10,21 @@
 #include "pod.h"
 
 /* mouse state kept by MouseButtonEvent (see slider.c) */
-extern int16_t MouseX;                     /* $757A0 */
-extern int16_t MouseY;                     /* $7579E */
-extern int16_t LeftDownX, LeftDownY;       /* $7579A/C where the left button went down */
-extern int16_t LeftUpX, LeftUpY;       /* $75792/4 where it came up */
-extern int16_t RightDownX, RightDownY;       /* $75796/8 where the right button went down */
-extern int16_t RightUpX, RightUpY;       /* $7578A/C where it came up */
-extern int16_t LeftReleaseX, LeftReleaseY; /* $7578E/90 release of the click being read */
-extern int16_t RightReleaseX, RightReleaseY;   /* $75786/8 */
-extern uint8_t LeftClickTaken;            /* $75784 no left click pending */
-extern uint8_t RightClickTaken;           /* $75783 */
-extern uint8_t LeftButtonUp;              /* $75782 */
-extern uint8_t RightButtonUp;             /* $75781 */
-extern uint8_t LeftReleaseTaken;          /* $75780 release not come yet, or read */
-extern uint8_t RightReleaseTaken;         /* $7577F */
-extern uint8_t LastClickRight;            /* $75785 the click being read is a right one */
-extern uint8_t ShiftHeld;                 /* $7577E */
 
 /* the pointer */
-extern struct PointerSprite *PointerImage;      /* $7577A */
-extern struct PointerSprite *BlankPointerData;  /* $75776 an empty sprite */
 extern int16_t PointerXOffset;             /* $75774 */
 extern int16_t PointerYOffset;             /* $75772 */
-extern int16_t PointerShowCount;           /* $77F8E shown when > 0 */
 extern uint16_t DefaultPointer[32];             /* $73F64 the arrow pointer (16 lines, 2 planes) */
 
 /* input.device */
-extern struct PodIOStdReq *InputRequest;    /* $75764 */
-extern uint8_t InputOpen;                 /* $73F62 */
-extern struct PodInterrupt InputInterrupt;  /* $7574E the input handler */
 #define IND_REMHANDLER         10
 #define POINTER_SPRITE_SIZE  0x4c       /* bytes of a pointer sprite (chip memory) */
 
 /* console.device */
-extern struct PodIOStdReq *ConsoleRequest1;   /* $7574A reads the keys of window 1 */
-extern struct PodIOStdReq *ConsoleRequest2;   /* $75746 reads the keys of window 0 */
 extern uint8_t ConsoleChar1;                 /* $75744 character read by the first */
 extern uint8_t ConsoleChar2;                 /* $75745 character read by the second */
 extern uint8_t LastKeyChar;               /* $75743 */
 extern uint8_t KeyAvailable;              /* $75742 LastKeyChar not read yet */
-extern struct PodKeyMapEntry *KeypadKeyMap; /* $7573E the keymap changed for the keypad */
 extern uint8_t SavedKeypadChars[10];             /* $75734 the keypad characters it replaced */
 extern int8_t KeypadRawKeys[10];              /* $73FA4 raw key codes of the keypad 0..9 */
 

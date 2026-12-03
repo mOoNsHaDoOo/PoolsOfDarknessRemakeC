@@ -8,8 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t MovementRate;      /* $7791C movement of the creature this round */
-extern uint8_t  RoundAttacks;  /* $76ACD attacks of the creature this round */
 extern __far char MsgAges[];    /* $24BE2 */
 
 #define HASTE_AGED      0x20    /* bit of the haste parameter: ageing done */

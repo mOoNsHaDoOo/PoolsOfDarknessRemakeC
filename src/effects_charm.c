@@ -10,9 +10,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
-extern uint8_t GameMode;          /* $75B12 GM_* */
-extern uint8_t  FoundCombatant;  /* $76C58 combatant index of the first creature FindInArea found */
 extern __far char MsgGetsZapped[];      /* $26426 */
 
 #define DMG_FIRE            0x01

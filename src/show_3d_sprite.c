@@ -7,9 +7,6 @@
  */
 #include "pod.h"
 
-extern uint8_t *PicFilePicture;         /* $77436 its picture */
-extern char   LoadedPicFileName[];      /* $75B16 */
-extern uint8_t  LoadedPicId;            /* $75B40 */
 
 extern __far char EmptyPicName2[];       /* $3DA50 "" */
 extern __far char MsgIllegalSpriteRange[]; /* $3DAB4 */

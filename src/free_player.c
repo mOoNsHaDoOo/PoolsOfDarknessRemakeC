@@ -9,7 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern struct Item *FreeingItem;           /* $779C8 item being freed */
 
 extern __far char MsgDisposingNil[];     /* $2B3F2 */
 

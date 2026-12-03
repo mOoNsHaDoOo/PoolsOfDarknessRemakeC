@@ -16,10 +16,7 @@
 
 #define MEMF_PUBLIC_CHIP_CLEAR  0x10003
 
-extern struct AudioChannel AudioChannelRequests[4];   /* $73F24 */
-extern struct PodIOAudio *AudioRequest; /* $77F86 */
 extern uint8_t SoundOn;                   /* $7570E */
-extern uint8_t *ToneWaveform;             /* $7571C 18 bytes: high notes */
 extern uint8_t *ToneWaveMid;              /* $75718 54 bytes */
 extern uint8_t *ToneWaveLong;             /* $75714 108 bytes: low notes */
 extern uint8_t *NoiseWave;                /* $75710 512 random bytes */

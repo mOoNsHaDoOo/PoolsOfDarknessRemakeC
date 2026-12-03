@@ -8,7 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char NoMsgPotionInvisibility[]; /* $42F06 "" */
 

@@ -18,22 +18,12 @@
 extern __far char MsgBattleBegins[];    /* $16618 */
 
 
-extern struct Body Bodies[];            /* $768F6 */
-extern uint8_t BodyCount;                 /* $768FE */
-extern uint8_t CombatantCount;            /* $768FD */
 extern uint8_t DeployMasks[2][DEPLOY_MASKS][DEPLOY_H][DEPLOY_W];  /* $76092 [side] */
 extern int8_t DeployGroupX[2];            /* $7640A group of each side, in dungeon squares */
 extern int8_t DeployGroupY[2];            /* $7640C */
-extern uint8_t PartyFacing;
 extern uint8_t SavedPartyFacing;          /* $76412 */
 extern uint8_t DeployFacing;              /* $76413 facing the masks were made for */
 extern uint8_t DeployShape;               /* $76414 */
-extern int8_t DirDX[8];                   /* $71C2C */
-extern int8_t DirDY[8];                   /* $71C35 */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t EnemySideCount;            /* $75CF3 */
-extern uint8_t CombatRound;
-extern uint8_t CombatEndRound;
 
 extern uint8_t DeployMoveDirs[][4];      /* $70CB1 [dir][k] directions the group may move to */
 extern uint8_t DeployRingDirs[][4];      /* $70CC1 [dir][k] direction the rings grow towards */
@@ -48,8 +38,6 @@ extern int8_t DeployRow;                  /* $76415 row being set / of a body */
 extern int8_t DeployCol;                  /* $76416 column being set / of a body */
 extern uint8_t EnemyDeployDir;            /* $76417 direction the last enemy group came from */
 extern uint8_t PlacingIndex;              /* $76418 combatant being placed (index of Combatants) */
-extern uint8_t EnemyDirections;           /* $768FC directions (bits 0-3) the enemies come from */
-extern uint8_t ViewRedrawFlag, UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys;
 
 
 #define STATUS_GONE      8      /* not in the combat (no body) */

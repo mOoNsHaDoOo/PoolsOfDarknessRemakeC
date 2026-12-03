@@ -30,20 +30,13 @@
 #define MUSIC_TICK_MICROS   10000   /* the music task wakes 100 times a second */
 
 /* the blitter registers prepared for BlitStart */
-extern union BlitShadowRegs BlitShadow;         /* $77F5A */
 #define Blit BlitShadow.regs
 
-extern uint8_t *DrawAddress;                      /* $77F42 drawing position */
 /* set when the display is open: rows of 40 bytes (otherwise 80) */
 #define BITMAP_ROW_BYTES  (NarrowRows ? 40 : 80)
 
-extern struct TimeRequest *TimerRequest;        /* $755F0 */
-extern uint32_t TimerBaseSeconds;                  /* $755EC */
-extern uint32_t TimerBaseMicros;                         /* $755E8 */
 
 extern struct TimeRequest *MusicTimerRequest;   /* $755DC */
-extern int8_t  MusicTaskRun;                      /* $755DB the task keeps running */
-extern int8_t  MusicTaskAlive;                    /* $755DA */
 
 extern __far char MusicTimerDeviceName[];       /* $54CC4 */
 

@@ -11,19 +11,6 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern struct Body Bodies[];            /* $768F6 */
-extern uint8_t BodyCount;                 /* $768FE */
-extern int8_t DirDX[];                    /* $71C2C step of a direction */
-extern int8_t DirDY[];                    /* $71C35 */
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
-extern uint8_t CombatMenuAnswered;                 /* $75E29 cleared when a target is chosen */
-extern int16_t TargetCursorX;              /* $76D46 cursor square (the mouse may move it) */
-extern int16_t TargetCursorY;              /* $76D48 */
-extern uint8_t MouseMovedCursor;                 /* $76D4A the mouse moved the cursor */
-extern uint8_t MouseChoseTarget;                 /* $76D4B the mouse chose the target */
-extern int16_t AimPendingKey;                  /* $76D4C key waiting from the mouse (low byte), 0 none */
-extern char *AimRangeLabel;                 /* $733F2 label of the range */
-extern char *AimMenuTitle;                 /* $734BE title of the menu */
 extern uint8_t *TargetMenuText;                /* $73552 entries Target, Center, Exit */
 
 extern __far char FmtRangeTab[];        /* $1AA1C */

@@ -12,36 +12,11 @@ extern __far char NameItemDat[];        /* $2DDB6 */
 
 #define DISK_GROUP          0x31
 
-extern uint8_t *EclCode;                /* $76EA6 ECL program, indexed by ECL address */
 
-extern uint8_t PartyFacing;             /* $75F22 */
-extern uint16_t EclPC;                  /* $76EA4 */
-extern uint8_t GameMode;                /* $75B12 GM_ constants */
-extern uint8_t PrevGameMode;            /* $7743C */
-extern uint8_t GameJustLoaded;          /* $772D0 */
-extern uint8_t SavedGameFlags;          /* $77A09 */
-extern uint16_t RestEncounterCounter;   /* $75B8C */
-extern uint8_t PartyGone;               /* $75B43 */
-extern uint8_t MonstersLoaded;          /* $779CC */
-extern uint8_t EffectHandlersDisabled;  /* $77703 */
-extern uint8_t VaultSlot;               /* $779E0 */
-extern char LoadedPicFileName[];        /* $75B16 */
-extern uint8_t LoadedPicId;             /* $75B40 */
-extern uint8_t SavedPicIndex;           /* $75B41 */
-extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
 
 /* other state without a name yet (also set by InitGame) */
-extern uint8_t PartyListKeys, TurnIsVisible, EncounterSpriteLoaded;
-extern uint8_t ReadingRecord, GameSaved;
-extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, PartyListHidden;
 
 /* data without a name before (names given for this module) */
-extern uint8_t Unused77A01;             /* $77A01 only cleared at the start */
-extern uint8_t Unused77A04;             /* $77A04 only cleared at the start */
-extern uint8_t PrintReturnPending;      /* $77A07 cleared by PRINT RETURN */
-extern uint8_t TextBoxCleared;          /* $77A08 set by CLEAR BOX, cleared by EXIT */
-extern uint8_t Unused77A26;             /* $77A26 only set at the start */
-extern uint8_t Unused77A27;             /* $77A27 only set at the start */
 
 /*
  * ResetGameState   [$2dbf8]

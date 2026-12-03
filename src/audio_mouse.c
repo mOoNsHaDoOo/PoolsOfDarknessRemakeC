@@ -9,9 +9,6 @@
  */
 #include "pod.h"
 
-extern struct AudioChannel AudioChannelRequests[4];   /* $73F24 */
-extern struct PodIOAudio *AudioRequest;  /* $77F86 the allocation request */
-extern uint8_t *ToneWaveform;              /* $7571C short waveform in chip memory */
 extern uint8_t AudioChannelMap;                  /* $73E6E channel combinations to allocate */
 
 extern __far char StrAudioDevice[];      /* $5708E */

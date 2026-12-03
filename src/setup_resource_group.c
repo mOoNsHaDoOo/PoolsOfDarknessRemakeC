@@ -11,14 +11,8 @@
  */
 #include "pod.h"
 
-#define GROUP_NAME_SIZE  14
 #define NO_GROUP         0xff
 
-extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
-extern int16_t  ResourceGroupCount;                /* $752BA */
-extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
-extern uint8_t *ResourceMemEnd;                   /* $752B6 */
-extern int16_t  PeakResourceGroups;                /* $752B0 */
 
 extern __far char FmtInvalidGroup[];            /* $50EBA */
 extern __far char FmtGroupInUse[];              /* $50ECD */

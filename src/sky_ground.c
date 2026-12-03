@@ -35,21 +35,7 @@ enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
 #define SKY_OTHER               4
 #define PICTURE_GROUP_VIEW      0x32
 
-extern struct WallDef *WallDefs;        /* $77D78 wall definitions of the loaded sets */
-extern struct AreaMap *GeoPlanes;       /* $77D7C map of the area */
-extern uint8_t SkyColour;                 /* $7792C */
-extern uint8_t HorizonColour;             /* $7792A */
-extern uint8_t GroundColour;              /* $77929 */
-extern uint8_t SquareFlagsHere;           /* $75F24 flags of the party's square */
-extern uint8_t *SkyGroundPicture;         /* $779F0 */
-extern uint8_t BackdropChanged;           /* $779F7 the view background changed */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] */
 
-extern uint8_t SkyLowColour;              /* $7792B second sky colour (set, never drawn here) */
-extern uint8_t ShopShows3DView;        /* $779BF RedrawScreen shows the party list */
-extern uint8_t BackdropShown;           /* $779F6 the backdrop picture is on the screen */
-extern uint8_t ShopVisitFlag;          /* $77A3C cleared on entering the temple */
 extern uint8_t *TempleMenuText;         /* $7358E */
 
 extern __far char StrSkyGround[];       /* $4AF7E name of the sky/ground picture */

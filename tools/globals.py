@@ -6,7 +6,8 @@ usage: globals.py [--conflicts | --dups | --json FILE] [NAME...]
 Every `extern` line of src/*.c and include/*.h that declares objects (not
 functions) is split into its declarators; the type of each object is
 normalised (qualifiers `const`, `volatile`, `__far`, `__chip` dropped,
-array sizes dropped, `Player` = `struct Player`, ...) so that two
+array sizes compared apart (declarations with
+different explicit sizes are a conflict too), `Player` = `struct Player`, ...) so that two
 declarations of the same object can be compared.
 
   --conflicts   objects declared with different types (default)
@@ -15,6 +16,7 @@ declarations of the same object can be compared.
 """
 import glob, json, os, re, sys, collections
 
+SIZES = {}                              # (name, declarator) -> array sizes
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TYPEDEFS = {'Player': 'struct Player', 'Item': 'struct Item', 'ItemType': 'struct ItemType',
@@ -77,6 +79,7 @@ def parse_line(line):
             t = t[:-1].strip()
             ptr += 1
         out.append((dm.group(2), t + ' ' + '*' * ptr + '[]' * dims, d))
+        SIZES[dm.group(2), d] = re.sub(r'\s+', '', dm.group(3))
     return out
 
 
@@ -88,7 +91,8 @@ def collect():
             if not line.lstrip().startswith('extern'):
                 continue
             for name, t, d in parse_line(line.strip()):
-                decl[name].append({'file': rel, 'line': i, 'type': t.strip(), 'text': line.strip()})
+                decl[name].append({'file': rel, 'line': i, 'type': t.strip(), 'text': line.strip(),
+                                   'sizes': SIZES.get((name, d), '')})
     return decl
 
 
@@ -106,6 +110,9 @@ def main():
     for name in names:
         v = decl.get(name, [])
         types = {x['type'] for x in v}
+        sizes = {x['sizes'] for x in v if x['sizes'] and '[]' not in x['sizes']}
+        if len(sizes) > 1:                      # the same array with different sizes
+            types |= sizes
         if (mode == '--conflicts' and len(types) > 1) or (mode == '--dups' and len(v) > 1) or args:
             n += 1
             print('## %s  (%s)' % (name, ' | '.join(sorted(types))))

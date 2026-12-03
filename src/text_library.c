@@ -24,7 +24,6 @@ extern __far char MsgDecodeOutOfMemory[];   /* $52108 */
 extern int16_t GlibItemEntry;                      /* entry number */
 extern uint8_t *GlibItemDest;                    /* where to put it */
 extern int16_t GlibItemSize;                   /* $75590 bytes read, or <= 0 */
-extern uint8_t *DecodeTableBuffer;            /* $7558C */
 
 /* SAS/C built-in: the value of a register at this point */
 extern long __builtin_getreg(int);

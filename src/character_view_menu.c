@@ -18,9 +18,6 @@ extern __far char MsgOkToLoseIt[];      /* $318B4 */
 extern __far char MsgScribeFromBundle[]; /* $318CC */
 extern __far char MsgOkToLoseIt2[];     /* $318F2 same text */
 
-extern struct Player *SheetPlayer;      /* $77AE4 character shown on the sheet */
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t TextColumn;              /* $7759F */
 
 /* entries of the view menu */
 enum { VIEW_ITEMS, VIEW_SPELLS, VIEW_TRADE, VIEW_VAULT_MONEY, VIEW_MONEY, VIEW_LAY_ON_HANDS,

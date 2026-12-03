@@ -9,7 +9,6 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t CharacterSource;   /* $77934 where characters are listed from */
 extern uint8_t *DeleteTitleText;  /* $7336E "delete a character:" */
 extern uint8_t *DeleteMenuText;  /* $73526 its entries */
 /* functions called with other arguments than their generated prototypes

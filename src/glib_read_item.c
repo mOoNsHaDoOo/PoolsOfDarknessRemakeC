@@ -10,8 +10,6 @@
 
 #define LZW_CODE_MASK    0x3ff      /* codes are 10 bits long */
 
-extern int16_t LibSignatureCount;                  /* $77EE4 */
-extern int32_t LibSignatures[];                    /* $77EE6 */
 
 /*
  * GlibReadItem   [$52abe]

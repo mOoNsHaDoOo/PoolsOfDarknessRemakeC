@@ -1,9 +1,7 @@
-/* inventory_vars.h - readable declarations of the global data used by the
- * hand-written modules $3190A-$35FD8 (item screen, coins, spell lists,
- * list box, character files).  Like pod_vars.h it is included by the
- * hand-written sources only: the generated modules declare the same
- * objects with the types Ghidra inferred.  Objects are defined by
- * asm/data*.asm at the addresses of the original program. */
+/* inventory_vars.h - declarations of the global data of the item
+ * screens, coins, spell lists, list box and character files ($3190A-
+ * $35FD8), included by pod_vars.h.  Objects are defined by asm/data*.asm
+ * at the addresses of the original program. */
 #ifndef POD_INVENTORY_VARS_H
 #define POD_INVENTORY_VARS_H
 

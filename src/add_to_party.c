@@ -15,7 +15,6 @@
 #define VAULT_NONE     'Z'       /* VaultSlot: no vault (imported party) */
 #define FILE_SAVE_GAME 'S'
 
-extern uint8_t VaultSlot;                  /* $779E0 */
 extern __far char FmtVaultFile[];        /* $37484 name of a vault file */
 
 /*

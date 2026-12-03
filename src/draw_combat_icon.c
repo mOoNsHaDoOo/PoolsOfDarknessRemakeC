@@ -11,9 +11,6 @@
 #define ICON_SCRATCH   0x94   /* entry used to mirror an icon */
 #define SCREEN_ORIGIN  8004   /* DrawFrameFrontAt: coordinates in 1/12 cells */
 
-extern uint8_t IconIsLarge[];             /* $74FFC icon slot holds a large (2x2) icon */
-extern uint16_t MapIconSetIds[];            /* $731B2 picture block of each icon set */
-extern uint16_t MapIconSetIsDungeon[];      /* $75022 icon set from the dungeon files */
 
 extern __far char FmtIconFileOutdoor[];  /* $47140 */
 extern __far char FmtIconFileDungeon[];  /* $47148 */

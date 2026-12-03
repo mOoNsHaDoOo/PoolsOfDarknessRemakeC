@@ -12,8 +12,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t IncomingEffect;    /* $77702 effect the attack or spell would cause */
-extern uint8_t  MoraleValue;  /* $76961 morale bonus (bless +5, curse -5) */
 extern __far char MsgFightingSnakes[];   /* $240C8 */
 
 /*

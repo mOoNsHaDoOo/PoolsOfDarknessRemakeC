@@ -12,10 +12,7 @@
 #define MAX_LINES        0x8d   /* SpellListCounts entries shifted */
 #define MAX_IDS          0x87   /* SpellMenuIds entries shifted */
 
-extern struct TextLine *SpellMenuList;   /* $77B7C lines of the spell menu */
-extern uint8_t SpellMenuIds[];             /* $77B80 spell of each line */
 extern uint8_t SpellListCounts[];          /* $77CE0 copies of the spell of each line */
-extern char *SpellNames[];               /* $7250A */
 
 extern __far char MsgSelectedMark2[];    /* $45716 mark of a selected spell */
 extern __far char MsgSpellIndent2[];     /* $45719 a tab */

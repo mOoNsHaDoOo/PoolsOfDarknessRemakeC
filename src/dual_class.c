@@ -32,17 +32,10 @@
 #define ITEM_DOUBLE_MAGE5   0x41        /* doubles the 5th level magic-user spells */
 
 
-extern ItemType *ItemTypes;             /* $76968 */
-extern struct RaceClasses RaceClassLists[];     /* $710A0 by race */
-extern struct ClassAlignments ClassAlignmentTable[]; /* $7123E by class */
-extern uint8_t ClassSpellTable[];       /* $71324 [class]: its spell progression ($FF: none) */
 extern struct ClassSaves ClassSaveTable[];      /* $7189E by class */
-extern struct ClassThac0 ClassThac0Table[];     /* $71DE0 by class */
-extern uint8_t ClassWeaponMasks[];      /* $71E7A */
 extern struct ThiefSkills ThiefSkillTable[];    /* $71EAC by thief level - 1 */
 extern struct RaceThiefSkills RaceThiefAdjust[];  /* $71F3C by race */
 extern struct DexThiefSkills DexThiefAdjust[];  /* $71F6C by dexterity - 9 */
-extern char *ClassNames[];              /* $731C2 */
 extern uint8_t *DualClassMenuList;      /* $77D82 the menu of the new classes */
 extern uint8_t DualClassCount;          /* $77D80 classes of the race */
 extern TextLine *DualClassLine;         /* $77D86 line of the menu */

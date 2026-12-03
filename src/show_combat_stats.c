@@ -20,7 +20,6 @@ extern __far char FmtPlusBonus[];       /* $312BF "%s+%s" */
 extern __far char FmtMinusBonus[];      /* $312C5 "%s-%s" */
 extern __far char LabelDamage[];        /* $312CB */
 
-extern char *CoinNames[];               /* $73252 names of platinum, gems, jewelry */
 #define MoneyNames  CoinNames
 #define MONEY_KINDS 3                  /* Player.platinum, gems, jewelry */
 

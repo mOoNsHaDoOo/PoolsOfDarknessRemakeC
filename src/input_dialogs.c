@@ -48,25 +48,15 @@ extern int16_t  MessageWindowY[5];         /* $73860 row (virtual coordinates) *
 extern int16_t  MessageWindowX[5];         /* $7386A first column * 4 */
 extern int16_t  MessageWindowColours[5];   /* $73874 ink | paper << 4 */
 extern uint8_t MessageBeepFlag;           /* $73880 */
-extern int16_t  WaitPointerImage;          /* $7385E pointer shown while waiting (-1: none) */
-extern int16_t  WaitPointerFrame;          /* $77D98 */
 
 #define WIN_Y        MessageWindowY[MessageWindowDepth]
 #define WIN_X        MessageWindowX[MessageWindowDepth]
 #define WIN_COLOURS  MessageWindowColours[MessageWindowDepth]
 
 /* random generators */
-extern int32_t  RandomSeed;                /* $77D94 */
 extern int32_t  AltRandomSeed;             /* $7503A */
 
 /* music */
-extern struct MusicVoice MusicVoices[MUSIC_VOICES];  /* $77D9A */
-extern int16_t  CurrentSong;               /* $77DE0 (-1: none) */
-extern uint8_t MusicEnabled;              /* $77DE2 */
-extern void (*MusicTickHook)(int32_t now); /* $77DE4 */
-extern struct SongLibraryHeader SongLibrary;    /* $75088 */
-extern uint16_t SongOffsets[];             /* $7503E start of each song, end of the last */
-extern uint8_t *MusicBuffer;              /* $75092 */
 
 extern __far char FmtString2[];          /* $4EA82 "%s" */
 extern __far char FmtStringSpace[];     /* $4EA85 "%s " */

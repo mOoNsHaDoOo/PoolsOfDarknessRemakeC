@@ -14,9 +14,6 @@
 
 extern struct ScreenSetup ScreenSetups[2];         /* the two screens */
 extern uint16_t BlackPalette[32];                     /* an all-black palette */
-extern uint16_t Palette[32];                       /* $7398C */
-extern struct DisplayScreen *GameScreen[2];     /* $77F06 the two screens */
-extern uint8_t *ScreenPlanes[2][SCREEN_PLANES_MAX]; /* $77F0E their bitplanes */
 
 extern __far char GraphicsLibName[];            /* $52F1A */
 extern __far char IntuitionLibName[];           /* $52F2B */

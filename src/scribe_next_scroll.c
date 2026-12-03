@@ -13,7 +13,6 @@
 extern __far char MsgHasScribed[];      /* $1318A */
 extern __far char MsgHasScribed2[];     /* $13196, same text */
 
-extern uint8_t FixingInCamp;              /* $75B11 the rest comes from "Fix" (no studying) */
 
 #define SPELL_SELECTED   0x80   /* marked to be scribed */
 #define SPELL_ID_MASK    0x7f

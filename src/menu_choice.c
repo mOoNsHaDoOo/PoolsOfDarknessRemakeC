@@ -35,29 +35,13 @@
 #define LIST_RIGHT_EDGE  0x26      /* right column of a full-width list */
 #define CELL             12        /* pixels of a combat map cell */
 
-extern uint16_t MenuMode;                   /* $7235E */
 extern uint8_t MenuTimedOut;               /* $72360 */
-extern uint8_t MenuTimeoutKey;             /* $77922 answer of a timed-out menu */
-extern int32_t  MenuTimeout;                /* $7791E ticks before a menu times out (0 never) */
 extern uint8_t SpaceKeyPressed;            /* $72363 */
-extern int16_t  MenuBarKey;                 /* $74F2E */
-extern uint8_t PartyListReclick;           /* $72362 */
-extern int16_t  PartyListX;                 /* $77930 */
-extern int16_t  PartyListY;                 /* $77932 */
-extern uint8_t GameMode;                   /* $75B12 */
-extern uint8_t LoadedPicId;                /* $75B40 */
-extern uint8_t PicLastFrame;               /* $77AB8 */
-extern uint8_t PicAnimFrame;               /* $77AB9 */
-extern uint8_t AnimLoopStart;              /* $77AB7 */
 extern TextLine *ListMenuCurrentEntry;   /* $74E30 */
-extern uint8_t MenuBarDrawn;              /* $74F2C PrepareMenuBar drew the bar again */
-extern int16_t TargetMapClickX;           /* $74F88 */
-extern int16_t TargetMapClickY;           /* $74F86 */
 extern uint8_t PicAnimStopped;            /* $77ABA the picture is not animated */
 extern uint8_t PicAnimEnabled;            /* $77435 */
 extern uint8_t CombatMenuX;               /* $74E39 cell the combat direction areas were made for */
 extern uint8_t CombatMenuY;               /* $74E38 */
-extern uint8_t *TextPressToContinue;          /* $731BA menu text meaning "Press Return" */
 extern TextLine *ListMenuFirst;           /* $74E34 first line of the list shown */
 extern int16_t ListMenuFirstShown;        /* $72366 */
 

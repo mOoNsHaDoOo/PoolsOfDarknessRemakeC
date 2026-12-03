@@ -11,10 +11,6 @@
 #define SPELL_FIREBALL_73    0x73   /* the fireball that adds its dice to the damage */
 #define EVENT_SPELL_EFFECT   0x12   /* TriggerEvent: a spell effect was added */
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t AreaSpell;               /* $76C53 */
-extern uint8_t AreaCount;               /* $76D44 combatants found by FindInArea */
 
 extern __far char NoMsgFireball[];      /* $41AA8 "" */
 extern __far char MsgIsHasted[];        /* $41BA6 */

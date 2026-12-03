@@ -17,10 +17,7 @@
 #define TILE_GROUP_ROWS  8
 
 /* disk settings */
-extern uint8_t UseDiskVolumes;                 /* $73882 the disks have volume names */
 extern int32_t  DiskPromptArg;                 /* $73884 set, never read here */
-extern uint8_t SaveDiskLetter;                 /* $73888 letter of the save disk */
-extern int16_t  DriveOfDisk[];               /* $7388A drive of each disk */
 
 /* directory scan */
 extern uint8_t *ScanDirPattern;           /* $75098 extension wanted (NULL: any) */
@@ -28,7 +25,6 @@ extern uint8_t ScanWantFiles;             /* $7509C */
 extern uint8_t ScanWantDirs;              /* $7509D */
 
 /* decode buffer */
-extern uint8_t *DBBuffer;                 /* $73894 */
 extern int32_t  DBBufferSize;                 /* $752A6 */
 
 extern __far char TextAllFiles[];       /* $4FCE4 "*.*" */

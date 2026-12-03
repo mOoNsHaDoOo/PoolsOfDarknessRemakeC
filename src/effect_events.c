@@ -11,10 +11,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t AreaCount;                 /* $76D44: entries found by FindInArea */
-extern uint8_t IncomingEffect;            /* $77702 effect a spell is about to give */
-extern uint8_t EffectHandlersDisabled;    /* $77703 */
 #define HANDLER_WHILE_DISABLED  127   /* EffectHandlers[127] ($778FC), used instead while disabled */
 
 #define ITEM_SCROLL         0x27
@@ -497,8 +493,6 @@ void TriggerEvent(int16_t event, uint8_t *target)
 #define DAMAGE_MAGICAL          0x08    /* DamageType bits */
 #define DAMAGE_POISON           0x80
 
-extern uint8_t TurnIsVisible;                 /* $75E25: follow the combatants with the view */
-extern uint8_t AreaSpell;                 /* $76C53: an area spell is being applied */
 
 extern __far char MsgStartsToCough[];   /* $22C62 */
 extern __far char MsgLostASpell2[];      /* $22C72 */

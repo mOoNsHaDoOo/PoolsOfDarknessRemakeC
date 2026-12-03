@@ -10,11 +10,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t GameMode;                   /* $75B12 GM_* */
-extern uint8_t MenuHasKeys;                  /* $7695A flag cleared while the menu runs */
-extern uint8_t PartyListKeys;                  /* $779C1 flag kept across the menu */
 extern struct Player *ChoiceStartPlayer; /* $779C2 current member when the menu opened */
-extern uint8_t PrevKeyToStart;                  /* $779C6 the "previous" keys go back to that member */
 
 
 extern __far char FmtChoicePrompt[];     /* $2B0A8 "%s%s" */

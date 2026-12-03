@@ -21,11 +21,6 @@
 #define SAVE_VS_BREATH     3
 #define MISSILE_BREATH     0x13
 
-extern uint8_t AreaSpell;
-extern uint8_t CombatRound;                /* $75E1C 0 before the first round */
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
-extern uint8_t CombatMenuAnswered;
 #define TargetsChosen  CombatMenuAnswered         /* $75E29 the target choice was not cancelled */
 /* chooses the targets of an attack (AI or player) */
 

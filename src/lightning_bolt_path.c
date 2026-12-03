@@ -21,7 +21,6 @@ extern int32_t __builtin_getreg(int);
 
 
 
-extern uint8_t AreaSpell;               /* $76C53 */
 
 extern __far char MsgIsSlowed[];        /* $41F2C */
 

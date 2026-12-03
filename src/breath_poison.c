@@ -12,10 +12,6 @@
 #define SAVE_VS_BREATH     3
 #define MISSILE_BREATH     0x13
 
-extern uint8_t AreaSpell;
-extern uint8_t CombatRound;                /* 0 before the first round */
-extern uint8_t SpellTargetCount;
-extern struct Player *SpellTargets[];    /* targets 1..SpellTargetCount */
 
 extern __far char MsgBreathesPoison[];   /* $449B8 */
 

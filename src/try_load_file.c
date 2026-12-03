@@ -13,7 +13,6 @@
 #define SAVE_DISK_SLOT   4
 #define MAX_DRIVE        2
 
-extern int16_t DriveOfDisk[];                /* $7388A drive of each disk (0 none, 1 DF0:, 2 DF1:) */
 
 extern __far char SpinDiskFile[];       /* $4FA60 */
 extern __far char TextDriveDF1[];       /* $4FA69 */

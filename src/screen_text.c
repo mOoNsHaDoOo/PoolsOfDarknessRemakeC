@@ -15,8 +15,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;                   /* $75B12 GM_* */
-extern struct PictureSlot PictureSlots[16];  /* $74D88 */
 extern struct PictureSlot *CurrentPicture;   /* $74D78 picture whose palette is shown */
 extern int32_t CurrentPictureSize;                   /* $721B4 size of its resource when chosen */
 extern uint8_t PicturePalette[0x60];       /* $74D18 32 colours, R G B */

@@ -14,13 +14,9 @@
 extern __far char EmptyTitle3[];        /* $1418E "" */
 extern __far char MsgTeammateDying[];   /* $142AC */
 
-extern uint8_t EnemySideCount;            /* $75CF3 enemies still fighting */
-extern uint8_t CombatRound;
-extern uint8_t CombatEndRound;            /* round the scripts end the combat at */
 extern uint8_t *CombatMenuText;           /* $73546 entries of the combat menu */
 extern uint8_t *TextGoOnFighting;         /* $734C6 question: go on fighting? */
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
-extern uint8_t CombatMenuAnswered;        /* $75E29 the combat menu got an answer */
 
 
 #define MEMORIZED_SIZE   0x8d

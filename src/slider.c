@@ -9,34 +9,10 @@
  */
 #include "pod.h"
 
-extern Gadget *GadgetTable;             /* $77F8A */
-extern uint8_t GadgetsActive;             /* $7572B */
 
 /* mouse state kept by MouseButtonEvent (positions as words) */
-extern int16_t MouseX;                     /* $757A0 */
-extern int16_t MouseY;                     /* $7579E */
-extern int16_t LeftDownX, LeftDownY;       /* $7579A/C where the left button went down */
-extern int16_t LeftUpX, LeftUpY;       /* $75792/4 where it came up */
-extern int16_t RightDownX, RightDownY;       /* $75796/8 where the right button went down */
-extern int16_t RightUpX, RightUpY;       /* $7578A/C where it came up */
-extern int16_t LeftReleaseX, LeftReleaseY; /* $7578E/90 release of the click being read */
-extern int16_t RightReleaseX, RightReleaseY;   /* $75786/8 */
-extern uint8_t LeftClickTaken;            /* $75784 no left click pending */
-extern uint8_t RightClickTaken;           /* $75783 */
-extern uint8_t LeftButtonUp;              /* $75782 */
-extern uint8_t RightButtonUp;             /* $75781 */
-extern uint8_t LeftReleaseTaken;          /* $75780 release of the left click not come yet / read */
-extern uint8_t RightReleaseTaken;         /* $7577F */
-extern uint8_t LastClickRight;            /* $75785 */
-extern uint8_t ShiftHeld;                 /* $7577E */
 
 /* input.device */
-extern struct PodIOStdReq *InputRequest;    /* $75764 */
-extern struct PodInterrupt InputInterrupt;   /* $7574E the input handler */
-extern struct PointerSprite *PointerImage;      /* $7577A sprite data of the pointer */
-extern struct PointerSprite *BlankPointerData;  /* $75776 an empty sprite */
-extern int16_t PointerShowCount;           /* $77F8E */
-extern uint8_t InputOpen;                 /* $73F62 */
 
 extern __far char StrInputDevice[];     /* $59B48 */
 

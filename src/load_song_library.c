@@ -8,8 +8,6 @@
  */
 #include "pod.h"
 
-extern uint8_t *MusicBuffer;              /* $75092 */
-extern void (*MusicTickHook)(int32_t now); /* $77DE4 */
 
 extern __far char SongLibraryExt[];     /* $4F202 "slb" */
 extern __far char MsgNoMemoryMLoadNl[]; /* $4F22A */

@@ -9,9 +9,6 @@
 #define SPELL_CONFUSION  0x52
 #define SAVE_VS_SPELL    4      /* index of Player.saving_throw */
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
-extern uint8_t AreaSpell;               /* $76C53 */
 
 extern __far char MsgIsConfused2[];      /* $4282C */
 

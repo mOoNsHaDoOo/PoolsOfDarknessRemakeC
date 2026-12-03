@@ -12,9 +12,6 @@
 #include "pod_vars.h"
 
 extern uint8_t KnockOutEndsEffects[15];   /* $70E5C: effects that end when knocked out */
-extern uint8_t CriticalHit;                 /* $77900: the last hit was a critical one (roll above 16) */
-extern uint8_t SaveSucceeded;             /* $77901 */
-extern uint8_t DamageDiceCount;           /* $77904 */
 
 extern __far char MsgIsCured[];         /* $231B8 */
 

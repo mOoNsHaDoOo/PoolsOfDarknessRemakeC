@@ -47,15 +47,8 @@ struct VaultHeader {
 };
 
 /* money and items left in the vault (the treasure records) */
-extern struct Item *TreasureItems;      /* $76C4C */
-extern struct Item *FreeingItem;          /* $779C8 the item being freed */
 extern uint8_t  VaultHasItems;            /* $779D2 */
-extern uint8_t  TreasureHasMoney;         /* $779D3 */
-extern uint8_t  VaultSlot;                /* $779E0 */
 extern uint16_t  VaultItemCountVar;        /* $7502C */
-extern uint8_t  GameMode;                 /* $75B12 */
-extern uint8_t  ShopShows3DView;                /* $779BF */
-extern uint8_t  ShopVisitFlag;                /* $77A3C */
 extern uint8_t *VaultMenuText;                /* $73592 entries of the vault menu */
 extern uint16_t  LoadedFrame;                /* $7385A frame loaded ($FFFF none) */
 extern uint8_t *GenFramePicture;          /* $7502E */

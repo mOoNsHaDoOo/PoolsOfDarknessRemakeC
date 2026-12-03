@@ -13,17 +13,11 @@
  */
 #include "pod.h"
 
-#define GROUP_NAME_SIZE  14
 #define NO_GROUP         0xff
 #define SEEK_FROM_START  0
 #define SEEK_FROM_HERE   1
 #define SEEK_FROM_END    2
 
-extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 */
-extern int16_t  ResourceGroupCount;                /* $752BA */
-extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
-extern uint8_t *ResourceMemEnd;                   /* $752B6 */
-extern int32_t  ResourceMinFree;                   /* $752B2 */
 
 extern __far char FmtInvalidOffset[];           /* $5169E */
 extern __far char FmtBadLength[];               /* $516BA */

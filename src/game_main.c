@@ -9,13 +9,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;          /* $75B12 GM_* */
-extern int32_t  MenuTimeout;       /* $7791E a menu answers by itself after this time */
-extern uint8_t MenuTimeoutKey;    /* $77922 ... with this answer */
-extern uint8_t SkyColour;         /* $7792C colours of the 3D view (SetSkyGround) */
-extern uint8_t  SkyLowColour;  /* $7792B second colour of the sky */
-extern uint8_t HorizonColour;     /* $7792A */
-extern uint8_t GroundColour;      /* $77929 */
 extern uint8_t  GameStarted;  /* $7791D a real game (not the demo) was started */
 extern uint8_t  SkipLoadMenu;  /* $77923 skip the load menu (never set) */
 extern uint8_t *TitleMenuText;  /* $734DA entries of the title menu */

@@ -17,10 +17,8 @@ extern int32_t __builtin_getreg(int);
 #define MAX_BUNDLED      120    /* items the party can keep in bundles */
 #define PRICE_COLUMN      30    /* the prices end at this column of a line */
 
-extern Item *TreasureItems;             /* $76C4C goods of the shop */
 extern uint8_t *ShopListMenuText;       /* $73556 entries of the menu under the list */
 extern char ShopBlankLine[];            /* $7355E a line of blanks */
-extern uint8_t ShopListRedraw;          /* $74FF2 the list must be drawn again */
 extern __far char FmtShopPriceU[];      /* $3F39A "%u" */
 extern __far char FmtShopPrice[];       /* $3F39D "%d" */
 extern __far char MsgTooManyBundles2[];  /* $3F47C */

@@ -15,7 +15,6 @@
 #define MEMORIZED_SIZE   0x8d   /* entries in Player.memorized */
 #define SPELL_SELECTED   0x80   /* selected, not memorized yet */
 
-extern uint8_t AreaSpell;               /* $76C53 */
 extern __far char NoMsgConeOfCold[];    /* $42D30 "" */
 extern __far char NoMsgFeeblemind[];    /* $42DEE "" */
 extern __far char NoMsgScrollProtection[]; /* $42E0E "" */

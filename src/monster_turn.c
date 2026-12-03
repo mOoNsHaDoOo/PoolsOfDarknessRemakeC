@@ -13,10 +13,6 @@
 #include "pod_vars.h"
 
 /* combat state (DATA hunk) */
-extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear (indexes of Combatants) */
-extern struct ItemType *ItemTypes;      /* $76968 */
-extern uint8_t LastMoveDirection;         /* $76963 */
-extern uint8_t MonsterMoveCount;                 /* $76964 counter used by MonsterMove */
 extern uint8_t MonsterTurnScratch;       /* $76966 cleared at the start of the turn (not read) */
 
 extern __far char MsgMagicOn[];         /* $17468 */

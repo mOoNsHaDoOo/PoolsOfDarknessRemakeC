@@ -10,11 +10,6 @@
 #include <stdarg.h>
 #include "pod.h"
 
-extern Gadget *GadgetTable;             /* $77F8A */
-extern int16_t GadgetCount;                /* $7572C */
-extern uint8_t GadgetsActive;             /* $7572B */
-extern int16_t WaitPointerImage;           /* $7385E pointer library (< 0: the default pointers) */
-extern int16_t WaitPointerFrame;           /* $77D98 its normal pointer (+1: outside the gadgets) */
 
 extern __far char MsgBadGadgetIndex[];  /* $58D4E */
 

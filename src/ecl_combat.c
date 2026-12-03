@@ -16,34 +16,17 @@
 extern __far char MsgPartyKilled[];     /* $2F47C */
 
 /* operands of the current command (index 1..) */
-extern uint8_t EclOperandType[];        /* $76EAA */
-extern uint8_t EclOperandLo[];          /* $76EEB */
-extern uint8_t EclOperandHi[];          /* $76F2C */
 #define OPERAND_VARIABLE   1
 
-extern uint16_t EclPC;                  /* $76EA4 */
-extern uint8_t EclOpcode;               /* $7759E */
-extern uint8_t EclCompareFlags[6];      /* $772C0 =, <>, <, >, <=, >= */
 #define CMP_EQUAL       0
 #define CMP_NOT_EQUAL   1
 #define OP_ON_GOTO      0x25            /* ON GOSUB is $26 */
 
-extern uint8_t TextColumn;              /* $7759F */
-extern uint8_t *TextPressToContinue;              /* $731BA the "press a button" text */
 #define PressButtonText  TextPressToContinue
 
 /* encounter and view state */
-extern uint8_t MonstersLoaded;          /* $779CC */
-extern uint8_t PartyFacing;             /* $75F22 */
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t PartyGone;               /* $75B43 no member is standing */
-extern uint8_t AreaStyleBigPics[];      /* $71FA3 big picture of each area style */
-extern uint8_t EventPictureShown;               /* $77433 */
-extern uint8_t PartyListHidden;               /* $77936 */
-extern uint8_t MenuHasKeys;               /* $7695A */
 
 /* treasure */
-extern struct Item *TreasureItems;      /* $76C4C */
 #define NO_ITEM            0xff         /* empty record / TREASURE: a random scroll */
 
 /* DAMAGE: bits of the first operand */

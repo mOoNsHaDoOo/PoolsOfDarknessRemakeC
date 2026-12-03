@@ -10,19 +10,10 @@
  */
 #include "pod.h"
 
-#define GROUP_NAME_SIZE  14
 #define KEEP_FREE        0xa000         /* memory left to the system */
 #define MEMF_CHIP        2
 #define MEMF_LARGEST     0x20000
 
-extern uint8_t *ResourceTable[RESOURCE_IDS + 1];  /* $77E20 start of each group, end of the last */
-extern int16_t  ResourceGroupCount;                /* $752BA */
-extern char  ResourceGroupNames[RESOURCE_IDS][GROUP_NAME_SIZE];  /* $752EC */
-extern uint8_t *ResourceMemEnd;                   /* $752B6 */
-extern int32_t  ResourceMinFree;                   /* $752B2 least room left so far */
-extern int16_t  MemoryPurgeCount;                  /* $752AC */
-extern int16_t  GroupPurgeCount;                   /* $752AE */
-extern int16_t  PeakResourceGroups;                /* $752B0 */
 
 extern __far char MsgNoFarMemory[];             /* $50D20 */
 

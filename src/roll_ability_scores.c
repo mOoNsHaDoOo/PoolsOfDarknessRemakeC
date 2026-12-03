@@ -14,29 +14,14 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct Player *NewCharacter;     /* $76E8C the character being made */
-extern int16_t  RollScoresChoice;          /* $76E88 button under the scores */
-extern uint8_t FreeTraining;              /* $76E8B */
-extern uint8_t ModifyingNewCharacter;     /* $749C0 */
-extern uint8_t EditorCancelled;           /* $76E82 the creation was cancelled */
-extern int16_t  CreationLabelColour;       /* $749B4 */
-extern int16_t  ClassListChoice;           /* $749B6 class gadget chosen (class + 1) */
-extern uint16_t AlignmentMoralAxis;        /* $749BA 1 good, 2 neutral, 3 evil */
-extern uint16_t AlignmentLawAxis;          /* $749BC 1 lawful, 2 neutral, 3 chaotic */
 extern uint8_t ClassAlignmentCount;       /* $76E90 alignments allowed to the class */
 extern int8_t  AlignmentAllowed;          /* $76E91 */
 extern uint8_t MoralAxisFitFound;         /* $76E92 */
 extern uint8_t LawAxisFitFound;           /* $76E94 */
-extern int16_t  SexChoice;                 /* $749B8 sex gadget chosen (sex + 1) */
-extern int16_t  RaceChoice;                /* $749BE race gadget chosen (race + 1) */
 extern uint8_t MoralAxisTry;              /* $76E93 good/evil step tried */
 extern uint8_t LawAxisTry;                /* $76E95 law/chaos step tried */
 extern uint8_t ClassAlignmentRowBase;     /* $70E26 first row of ClassAlignmentTable (always 0 here) */
 extern struct RaceStartingAges StartingAgeBase[];  /* $710F4 */
-extern struct RaceClasses RaceClassLists[];        /* $710A0 */
-extern struct ClassAlignments ClassAlignmentTable[];  /* $7123E */
-extern struct ClassThac0 ClassThac0Table[];        /* $71DE0 */
-extern uint8_t ClassWeaponMasks[];        /* $71E7A weapons usable by each class */
 
 extern __far char LevelSeparatorText[]; /* $1EB3A */
 extern __far char LevelsEndText[];      /* $1EB3C */

@@ -14,9 +14,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t MaxHitDiceLevels[];        /* $71E91: per class, levels that roll hit dice */
-extern uint8_t GameMode;                  /* $75B12 */
-extern uint8_t RedrawCombatPanel;         /* $75E26 */
 
 extern __far char FmtTakesDamage[];     /* $23A16 */
 extern __far char MsgPointsOfDamage2[]; /* $23A21 */

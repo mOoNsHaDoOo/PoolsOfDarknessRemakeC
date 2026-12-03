@@ -13,17 +13,10 @@
 enum { SHOP_BUY, SHOP_VIEW, SHOP_TAKE, SHOP_POOL, SHOP_SHARE, SHOP_APPRAISE, SHOP_EXIT };
 #define NO_CHOICE  0xff
 
-extern uint8_t GameMode;                /* $75B12 */
-extern uint8_t PrevGameMode;            /* $7743C */
-extern Item *TreasureItems;             /* $76C4C goods of the shop */
-extern uint8_t ShopShows3DView;             /* $779BF cleared while the screen is redrawn */
-extern uint8_t ShopVisitFlag;           /* $77A3C cleared on entering the shop */
 extern uint8_t *ShopMenuText;           /* $7355A entries of the shop menu */
 extern uint8_t *ShopkeeperSaysText;     /* $73412 text: the shopkeeper speaks as you leave */
 extern uint8_t *GoBackForItemsText;     /* $73416 text: go back for your treasure? */
 /* the music module player (code at the end of the program) */
-extern int8_t ModuleSongPlaying;        /* $74FF6 */
-extern int8_t MusicModuleLoaded;        /* $74FF7 */
 extern int8_t SoundWasEnabled;          /* $74FF5 sound effects on before the song */
 #define ModuleStop         MusicStopSong    /* stops the module playing */
 #define ModuleSelectSong   MusicSelectScore    /* selects a song of the module (0: not found) */

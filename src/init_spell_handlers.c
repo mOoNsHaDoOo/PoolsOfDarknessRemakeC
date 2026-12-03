@@ -24,12 +24,7 @@
 extern void SpellSleep(void);            /* $40AFE, assembler */
 
 /* menus of spells (built by AddSpellMenuEntry) */
-extern struct TextLine *SpellMenuList;   /* $77B7C lines of the spell menu */
-extern uint8_t SpellMenuIds[];             /* $77B80 spell of each line */
-extern struct Item *SpellMenuItems[];    /* $77C14 item holding each spell */
-extern struct Item *ScrollBeingRead;
 #define SelectedSpellItem  ScrollBeingRead     /* $77A3E scroll of the spell chosen to scribe */
-extern uint8_t GameMode;
 
 /* titles and prompts of the spell menu (pointers in DATA) */
 extern char *TitleChooseSpell;           /* $73486 */

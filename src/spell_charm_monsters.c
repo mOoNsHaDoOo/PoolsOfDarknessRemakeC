@@ -7,8 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern Player *SpellTargets[];          /* $757EE targets of the spell, from [1] */
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char MsgMonsterCharmed[];  /* $4278C */
 

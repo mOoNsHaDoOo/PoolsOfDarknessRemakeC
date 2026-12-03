@@ -14,8 +14,6 @@
 #define SPELL_ID_MASK     0x7f
 #define SCROLL_EMPTY      100    /* a scroll whose first name word falls below this is used up */
 
-extern uint8_t GameMode;
-extern char *SpellNames[];               /* $7250A name of each spell */
 
 extern __far char MsgCastsASpell[];      /* $44814 */
 extern __far char MsgSpellName[];        /* $44822 format: "Spell:" and the name */

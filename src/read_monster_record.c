@@ -15,8 +15,6 @@
 #define LOAD_GROUP_MONSTERS 0x32
 
 extern __far char MonsterFileName[];     /* $3684E name of the monster file */
-extern uint8_t ClassWeaponMasks[7];        /* $71E7A weapons usable per class */
-extern uint8_t ReadingRecord;             /* $772D1 set while the lists are built */
 
 /*
  * ReadMonsterRecord   [$36598]

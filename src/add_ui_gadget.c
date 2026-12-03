@@ -9,13 +9,6 @@
 #include <stdarg.h>
 #include "pod.h"
 
-extern Gadget *GadgetTable;             /* $77F8A gadgets of the current dialog */
-extern Gadget *GadgetBuffer;            /* $7572E */
-extern int16_t GadgetCount;                /* $7572C */
-extern int16_t MaxGadgets;                 /* $75732 */
-extern uint8_t GadgetsDrawn;              /* $7572A */
-extern uint8_t GadgetsActive;             /* $7572B */
-extern uint32_t GadgetClasses[7];              /* $73F46 handler of each class (1..7) */
 
 extern __far char MsgTooManyGadgets[];  /* $589A0 */
 

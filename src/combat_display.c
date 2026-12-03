@@ -14,18 +14,11 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern uint8_t GameMode;                   /* $75B12 GM_* */
-extern struct ItemType *ItemTypes;       /* $76968 table of the item types */
 extern uint8_t HelplessEffects[4];         /* $71D9E effects that leave a combatant helpless */
-extern uint8_t MovementRate;               /* $7791C last movement computed (half squares) */
 extern int16_t ReadiedWeight;               /* $77940 weight of the readied items */
 extern char ByteTextBuffer[];            /* $74A26 text of ByteToText */
 extern char WordTextBuffer[];            /* $74A30 text of WordToText */
 extern char LongTextBuffer[];            /* $74A3C text of LongToText */
-extern int8_t CombatantViewX[];          /* $77945 column of each combatant in the view */
-extern int8_t CombatantViewY[];            /* $77981 row of each combatant in the view */
-extern int8_t DirDX[9];                    /* $71C2C step of each direction */
-extern int8_t DirDY[9];                    /* $71C35 */
 
 
 /* SAS/C built-in: the value of a register (dos.h) */

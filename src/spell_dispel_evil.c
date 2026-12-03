@@ -9,7 +9,6 @@
 
 #define SPELL_DISPEL_EVIL  0x49
 
-extern uint8_t SpellTargetCount;        /* $76C52 */
 
 extern __far char NoMsgCauseCritical[]; /* $42476 "" */
 extern __far char NoMsgDispelEvil[];    /* $424BA "" */

@@ -11,12 +11,8 @@
 #define SPELL_SELECTED   0x80
 #define SPELL_ID_MASK    0x7f
 
-extern struct TextLine *SpellMenuList;   /* $77B7C lines of the spell menu */
-extern uint8_t SpellMenuIds[];             /* $77B80 spell of each spell line */
-extern char *SpellNames[];               /* $7250A */
 /* $72FE6 header line of each spell level, 41 characters each (a table of
  * strings: a struct of 41 bytes would be padded to 42 by SAS/C) */
-extern char SpellLevelHeaders[][41];
 
 extern __far char MsgSelectedMark[];     /* $45486 mark of a selected spell */
 extern __far char MsgSpellIndent[];      /* $45489 a tab */

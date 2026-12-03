@@ -11,7 +11,6 @@
 #include "pod_vars.h"
 
 /* objects of the DATA hunk */
-extern int32_t PrinterHandle;              /* $75702 file handle of PRT: */
 extern int32_t DirLock;                    /* $73E52 lock of the directory being scanned */
 extern struct PodFileInfoBlock *DirFileInfo;  /* $755F4 (longword aligned in DirFibBuffer) */
 extern uint8_t DirFibBuffer[];          /* $755F8 room for the FileInfoBlock */

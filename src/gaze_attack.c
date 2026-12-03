@@ -11,7 +11,6 @@
 #define DAMAGE_GAZE        0x10   /* DamageType */
 #define MISSILE_GAZE       0x13
 
-extern uint8_t AreaSpell;
 
 extern __far char MsgGazes4[];            /* $44B92 */
 

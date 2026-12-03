@@ -13,7 +13,6 @@
 #define EVENT_ATTACKED  9       /* TriggerEvent: the target is attacked */
 #define NUM_CLASSES     7
 
-extern uint8_t MaxHitDiceLevels[];      /* $71E91 per class: levels that roll hit dice */
 extern void (*AttackHandler)(Player *attacker, Player *target, int16_t flag); /* $77894 */
 
 /* ExperienceForLevel takes a character, a level and a class */

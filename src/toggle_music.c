@@ -8,10 +8,6 @@
 
 #define MUSIC_FULL_VOLUME  0x40
 
-extern int8_t MusicModuleLoaded;        /* $74FF7 */
-extern int8_t MusicOnFlag;              /* $74FF4 */
-extern uint8_t MusicTargetVolume;       /* $7479E volume the module player fades to */
-extern uint8_t MusicVolumeChanged;      /* $747A1 */
 
 /*
  * UnloadMusicModule   [$3fcf4]

@@ -13,8 +13,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;          /* $75B12 GM_* */
-extern uint8_t EffectHandlersDisabled;    /* $77703 CallEffectHandler calls the stand-in handler */
 
 /* data files */
 extern char  BadFileNameChars[];  /* $70E6C characters not allowed in a file name (17) */

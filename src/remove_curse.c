@@ -11,7 +11,6 @@
 #define EF_ITEM_PASSIVE    0x7f     /* handler call: the passive effect of an item */
 #define SLOT_PASSIVE_BIT   0x80     /* Item.spell_slot[3]: the effect works while readied */
 
-extern uint8_t EffectHandlersDisabled;  /* $77703 */
 
 extern __far char MsgUncursed[];        /* $41926 */
 extern __far char MsgItemUncursed[];    /* $41933 */

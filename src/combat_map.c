@@ -54,22 +54,11 @@
 #define SOUND_FALL        6
 #define STATUS_GONE       8   /* Player.status: left the combat for good */
 
-extern uint8_t CombatantCount;            /* $768FD */
-extern struct Body Bodies[];            /* $768F6 */
-extern uint8_t BodyCount;                 /* $768FE */
-extern int8_t DirDX[];                    /* $71C2C step of each direction 0..7 (8: none) */
-extern int8_t DirDY[];                    /* $71C35 */
-extern int8_t CombatantViewY[];           /* $77981 view row of each combatant */
-extern uint8_t GameMode;                  /* $75B12 */
 extern uint8_t DemoAbortedFlag;           /* $7502A */
-extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] effects cured as disease */
 
 extern struct Shape ShapeOffsets[];     /* $71D56 cells of each shape */
-extern uint8_t CloudPartDir[];         /* $71DC7 [1..9]: direction of a cloud cell from its centre */
-extern uint8_t TurnIsVisible;           /* $75E25 combat moves are shown on the screen */
 extern uint8_t *TempleYesNoText;        /* $73446 question of the temple refusals */
 extern uint8_t *TempleNotBlindText;     /* $73452 the character is not blind */
-extern int8_t CombatantViewX[];         /* $77945 view column of each combatant (index 0 unused) */
 
 #define MAP             (Combatants.map)
 #define MAP_CELL(x, y)  (MAP->cell[(int8_t)(y)][(int8_t)(x)])

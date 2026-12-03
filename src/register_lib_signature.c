@@ -9,11 +9,8 @@
  */
 #include "pod.h"
 
-#define MAX_LIB_SIGNATURES  3
 #define SIG_GLIB            0x474c4942L     /* 'GLIB' */
 
-extern int16_t LibSignatureCount;                      /* $77EE4 */
-extern int32_t LibSignatures[MAX_LIB_SIGNATURES];      /* $77EE6 */
 
 extern __far char MsgTooManySignatures[];           /* $519A6 */
 

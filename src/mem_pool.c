@@ -14,7 +14,6 @@
 extern long __builtin_getreg(int);
 #define REG_D0  0
 
-extern char TextScratchBuffer[];        /* $74F9E result of SubString */
 
 extern __far char FmtDecimal[];         /* $3D0CC "%d" */
 extern __far char MsgNewSizeError[];    /* $3D3BE */

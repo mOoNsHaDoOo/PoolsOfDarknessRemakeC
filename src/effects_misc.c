@@ -11,9 +11,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t  MoraleValue;  /* $76961 morale bonus */
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
-extern uint8_t GameMode;          /* $75B12 GM_* */
 
 extern __far char FmtIsSilenced[];      /* $243F6 "is <effect name>" */
 

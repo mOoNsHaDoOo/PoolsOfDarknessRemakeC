@@ -14,13 +14,11 @@
 extern __far char PictureSuffix[];      /* $308C4 added to the name of a full picture */
 extern __far char NameTitle[];          /* $30912 file of the title pictures */
 
-extern uint16_t EclPC;                  /* $76EA4 */
 
 /* the stocks of the shops of command $3C: items first .. last of the
  * item list (ITEM.DAT records, $FF a random scroll) */
 #define SHOPS           11
 
-extern struct Item *TreasureItems;      /* $76C4C */
 
 #define NO_ITEM            0xff
 #define IDENT_NAME_WORDS   0x07         /* Item.ident_flags: unidentified name words */

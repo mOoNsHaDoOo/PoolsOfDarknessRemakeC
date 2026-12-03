@@ -19,29 +19,12 @@
 extern __far char NameCPic[];           /* $2E41A file of the monster combat icons */
 
 /* operands of the current command (index 1..) */
-extern uint8_t EclOperandType[];        /* $76EAA operand kinds: 0 byte, 1/3 variable, 2 word, $80 string, $81 string variable */
-extern uint8_t EclOperandLo[];          /* $76EEB */
-extern uint8_t EclOperandHi[];          /* $76F2C */
-extern char EclStrings[][40];           /* $76F6E string operands, from [1] */
 #define OPERAND_STRING     0x80         /* types >= $80 are strings */
 
-extern uint16_t EclPC;                  /* $76EA4 address of the next command */
-extern uint8_t EclOpcode;               /* $7759E opcode of the current command */
-extern uint8_t EclStop;                 /* $74E1A the program stops */
-extern uint8_t EclPlayerChanged;        /* $74E18 LOAD CHARACTER changed CurrentPlayer */
-extern struct Player *SavedCurrentPlayer; /* $74E14 CurrentPlayer before the script changed it */
 extern uint8_t LoadGameRequested;       /* $74E12 */
 
-extern uint8_t TextColumn;              /* $7759F */
 
 /* encounters and monsters */
-extern uint8_t EncounterSprite;         /* $77A1D */
-extern uint8_t EncounterPic;            /* $77A1C */
-extern uint8_t EnemyDirections;               /* $768FC fourth operand of SETUP MONSTER */
-extern uint8_t PartyFacing;             /* $75F22 */
-extern uint8_t LoadedMonsterCount;      /* $775A1 combatants beyond the party */
-extern uint8_t NextMonsterIconSlot;     /* $772BA */
-extern uint8_t MonstersLoaded;          /* $779CC */
 
 #define MAX_COMBATANTS_FIRST    0x30    /* LOAD MONSTER is ignored from here on */
 #define MAX_COMBATANTS          0x3f    /* no copies beyond this */
@@ -54,8 +37,6 @@ extern uint8_t MonstersLoaded;          /* $779CC */
 #define OP_MULTIPLY     7
 
 /* data without a name before (names given for this module) */
-extern uint8_t NoSuchMember;            /* $77A02 LOAD CHARACTER: no member with that index */
-extern uint8_t TextBoxCleared;          /* $77A08 set by CLEAR BOX, cleared by EXIT */
 
 /*
  * SetLoadGameRequested   [$2ddc0]

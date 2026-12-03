@@ -9,7 +9,6 @@
 #include "pod_vars.h"
 #include "pod_game.h"
 
-extern struct Player *ActionTarget;     /* $77918 target of the current action */
 
 extern __far char MsgTurnedToStone2[];  /* $253AA */
 

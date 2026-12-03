@@ -7,7 +7,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-extern uint8_t GameMode;          /* $75B12 GM_* */
 
 extern __far char MsgIsCoughing[];      /* $247AC */
 

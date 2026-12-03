@@ -29,7 +29,6 @@ extern int16_t  PrintColour;               /* $75034 low byte ink, high byte pap
 extern uint8_t PrintPaper;                 /* $75032 high byte of PrintColour */
 extern int16_t  PrintX;                    /* $75036 */
 extern int16_t  PrintY;                    /* $75038 */
-extern int32_t  RandomSeed;                /* $77D94 */
 
 extern __far char PrintFmtCommands[];   /* $4E588 the format commands: row, column, colour */
 extern __far char FmtNested2[];          /* $4E5B4 "%r": a format and its arguments */

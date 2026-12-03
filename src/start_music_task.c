@@ -6,9 +6,6 @@
 #define MUSIC_STACK_SIZE   0x300
 #define MEMF_PUBLIC_CLEAR  0x10003L
 
-extern uint8_t *MusicTaskStack;               /* $755E0 */
-extern int8_t  MusicTaskAlive;                /* $755DA */
-extern int8_t  MusicTaskRun;                  /* $755DB */
 
 extern __far char MusicTaskName[];          /* $54D60 */
 

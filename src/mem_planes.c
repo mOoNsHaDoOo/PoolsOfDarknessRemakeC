@@ -16,27 +16,17 @@
 
 #define SCREEN_PIXELS      64000U   /* 320 x 200 */
 #define DISSOLVE_STEP      0x141    /* the pixel order of the dissolve */
-#define FILE_SLOTS         8
 #define MODE_NEWFILE       1006
 #define KEY_BACKSPACE      8
 #define KEY_DELETE         0x7f
 
 /* joystick (open_game_port.c) */
-extern int8_t GamePortOpen;                   /* $73E12 */
-extern int8_t JoyButtonPressed;               /* $755BC */
-extern int8_t JoyButtonDown;                  /* $755BD */
-extern int8_t JoystickDir;                    /* $755BE 0 centre, 1-8 */
 extern int8_t JoyDeltaX[9];                   /* $73E1C column step of each direction */
 extern int8_t JoyDeltaY[9];                   /* $73E25 row step */
 
 /* the clipping rectangle in pixels, and its saved copy */
-extern int16_t ClipBottom;                     /* $77DE8 */
-extern int16_t ClipTop;                        /* $77DEA */
-extern int16_t ClipRight;                      /* $77DEC */
-extern int16_t ClipLeft;                       /* $77DEE */
 extern int16_t SavedClipBottom, SavedClipRight, SavedClipTop, SavedClipLeft;
 
-extern int32_t FileHandles[FILE_SLOTS];        /* $73E2E -1 = free */
 
 extern __far char FmtRecursive[];           /* $55B48 "%r": format and argument pointer */
 extern __far char MsgYes[];                 /* $55B4B */

@@ -14,17 +14,9 @@ extern long __builtin_getreg(int);
 #define REG_D5  5
 
 extern char  *FormatTextPtr;            /* $74F94 where FormatText writes */
-extern char   TextScratchBuffer[];      /* $74F9E output of FormatText */
 extern uint16_t  ProgramArgCount;       /* $74F98 */
 extern char **ProgramArgv;              /* $74F9A */
 extern __far char NoProgramArg[];       /* $3D568 empty text, after GetProgramArg */
-extern uint8_t *PicFilePicture;         /* $77436 picture loaded from the file */
-extern char   LoadedPicFileName[];      /* $75B16 */
-extern uint8_t  LoadedPicId;            /* $75B40 */
-extern uint8_t  AnimLoopStart;          /* $77AB7 frame the animation loops back to */
-extern uint8_t  PicLastFrame;           /* $77AB8 */
-extern uint8_t  PicAnimFrame;           /* $77AB9 */
-extern uint8_t  PicFileNumber;          /* number added to the file name */
 extern uint8_t  PicAnimCounter;         /* animation counter */
 extern __far char TextPic[];            /* $3D9F8 "PIC" */
 extern __far char MsgLoadingPicture[];  /* $3D9FC */
