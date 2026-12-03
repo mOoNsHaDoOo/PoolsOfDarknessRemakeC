@@ -35,7 +35,7 @@ void MergePlanes5(uint8_t *s0, uint8_t *s1, uint8_t *s2, uint8_t *s3, uint8_t *s
 void ScrollPlanes(uint8_t *p0, uint8_t *p1, uint8_t *p2, uint8_t *p3, uint16_t from, uint16_t to,
                   int16_t rows, int16_t step);
 int32_t __asm InputHandlerEntry(register __a0 uint8_t *events, register __a1 void *data);
-int32_t FUN_55614(void *base, int32_t offset, int32_t d0, void *a1);     /* in assembler */
+int32_t UnusedPlaneRoutine(void *base, int32_t offset, int32_t d0, void *a1);     /* in assembler */
 int16_t SwapWord(int16_t value);
 int32_t SwapLong(int32_t value);
 void ReverseBytes(uint8_t *row, int16_t count);

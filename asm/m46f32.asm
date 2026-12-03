@@ -8,7 +8,7 @@
 	xdef	_FmtIconFileDungeon
 	xref	_DrawCombatIcon
 	xref	_FreeCombatTileset
-	xref	_FUN_47082
+	xref	_DrawCombatIconStub
 	xref	_LoadMapIconSet
 
 	section	text,code
@@ -17,7 +17,7 @@
 
 ; _FreeCombatTileset [$47076-$47082] is implemented in C (src/)
 
-; _FUN_47082 [$47082-$47084] is implemented in C (src/)
+; _DrawCombatIconStub [$47082-$47084] is implemented in C (src/)
 
 ; _LoadMapIconSet [$47084-$47140] is implemented in C (src/)
 _FmtIconFileOutdoor:

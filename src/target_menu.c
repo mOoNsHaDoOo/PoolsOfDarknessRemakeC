@@ -16,7 +16,7 @@ extern struct Body Bodies[];            /* $768F6 */
 extern uint8_t BodyCount;                 /* $768FE */
 extern int8_t DirDX[];                    /* $71C2C step of a direction */
 extern int8_t DirDY[];                    /* $71C35 */
-extern struct TerrainInfo CombatTileInfo[]; /* $71C3A */
+extern struct CombatTile CombatTileInfo[]; /* $71C3A */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern uint8_t CombatMenuAnswered;                 /* $75E29 cleared when a target is chosen */
 extern int16_t TargetCursorX;              /* $76D46 cursor square (the mouse may move it) */

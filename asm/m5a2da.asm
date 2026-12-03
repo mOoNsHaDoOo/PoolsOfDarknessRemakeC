@@ -11,8 +11,8 @@
 	xref	_CloseConsole
 	xref	_ConsoleWrite
 	xref	_VirtualToPixel
-	xref	_FUN_5a3a4
-	xref	_FUN_5a3dc
+	xref	_VirtualDistance
+	xref	_VirtualOffsetToPixel
 	xref	_GetA4
 	xref	_RuntimeMain
 	xref	_PartyOrderMoving
@@ -36,9 +36,9 @@ _CursorOff2Tail:
 
 ; _VirtualToPixel [$5a362-$5a3a4] is implemented in C (src/)
 
-; _FUN_5a3a4 [$5a3a4-$5a3dc] is implemented in C (src/)
+; _VirtualDistance [$5a3a4-$5a3dc] is implemented in C (src/)
 
-; _FUN_5a3dc [$5a3dc-$5a44a] is implemented in C (src/)
+; _VirtualOffsetToPixel [$5a3dc-$5a44a] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
 ; _CallSavingA4   [$5a44a]

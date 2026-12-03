@@ -28,7 +28,7 @@ extern struct Player *SheetPlayer;      /* $77AE4 character of the sheet shown *
 extern int32_t  PooledMoney;            /* $76C40 platinum of the party pool */
 extern struct Player *LastTradePartner; /* $77A6E member chosen for the last trade */
 extern struct Player *PartyRowToRedraw; /* $77938 member highlighted before a cycling key */
-extern uint8_t  DAT_779c1;         /* $779C1 the menu keys pick the party member */
+extern uint8_t  PartyListKeys;         /* $779C1 the menu keys pick the party member */
 
 /* items */
 extern ItemType *ItemTypes;             /* $76968 one entry per Item.type */

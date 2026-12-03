@@ -72,7 +72,7 @@ extern uint8_t DemoAbortedFlag;           /* $7502A */
 extern uint16_t ItemPool;                  /* $76AE0 pool of the Item records */
 extern uint8_t DiseaseEffects[];          /* $71DA2 [1..4] effects cured as disease */
 
-extern struct CombatTerrain CombatTileInfo[];  /* $71C3A by terrain code */
+extern struct CombatTile CombatTileInfo[];  /* $71C3A by terrain code */
 extern struct Shape ShapeOffsets[];     /* $71D56 cells of each shape */
 extern uint8_t CloudPartDir[];         /* $71DC7 [1..9]: direction of a cloud cell from its centre */
 extern uint8_t TurnIsVisible;           /* $75E25 combat moves are shown on the screen */
@@ -940,7 +940,7 @@ void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y
     code = MAP_CELL(map_x, map_y);
     if (code > TERRAIN_LAST || code == 0)
         code = TERRAIN_DEFAULT;
-    frame = CombatTileInfo[code].frame;
+    frame = CombatTileInfo[code].kind;
     if (code == CELL_CLOUD_C || code == CELL_CLOUD_B || code == CELL_CLOUD_A ||
         code == CELL_BODY || code == CELL_STONE_BODY) {
         code = CombatCellWithOverlays((int8_t)map_x, (int8_t)map_y);
@@ -952,7 +952,7 @@ void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y
         }
         if (code > TERRAIN_LAST || code == 0)
             code = TERRAIN_DEFAULT;
-        DrawFrameFrontAt(sx, sy, CombatTileInfo[code].frame + 1, 0, CombatTilesetPic);
+        DrawFrameFrontAt(sx, sy, CombatTileInfo[code].kind + 1, 0, CombatTilesetPic);
         DrawFrameFrontAt(sx, sy, frame + 0xf, 1, CombatIconPic);
     } else {
         DrawFrameFrontAt(sx, sy, frame + 1, 0, CombatTilesetPic);

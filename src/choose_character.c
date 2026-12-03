@@ -14,9 +14,9 @@ extern uint8_t GameMode;                   /* $75B12 GM_* */
 extern struct CombatantTable Combatants; /* $75E2A the view, then the combatants */
 extern int32_t ChoiceMenuText;           /* $734E6 entries of the choice menu */
 extern uint8_t MenuHasKeys;                  /* $7695A flag cleared while the menu runs */
-extern uint8_t DAT_779c1;                  /* $779C1 flag kept across the menu */
+extern uint8_t PartyListKeys;                  /* $779C1 flag kept across the menu */
 extern struct Player *ChoiceStartPlayer; /* $779C2 current member when the menu opened */
-extern uint8_t DAT_779c6;                  /* $779C6 the "previous" keys go back to that member */
+extern uint8_t PrevKeyToStart;                  /* $779C6 the "previous" keys go back to that member */
 
 
 extern __far char FmtChoicePrompt[];     /* $2B0A8 "%s%s" */
@@ -55,7 +55,7 @@ void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Pl
     struct Player *pick;
 
     SetChosenPlayer(*chosen);
-    saved_flag = DAT_779c1;
+    saved_flag = PartyListKeys;
     PlayerChoiceMode = (uint8_t)mode;
     ChoiceStartPlayer = CurrentPlayer;
     choice = 0xff;
@@ -65,8 +65,8 @@ void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Pl
         ShowPartyList(*chosen);
         in_camp = (GameMode == GM_CAMP || GameMode == GM_AFTER_COMBAT);
         if (GameMode == GM_PARTY_MENU)
-            DAT_779c1 = 1;              /* overwritten at once */
-        DAT_779c1 = saved_flag;
+            PartyListKeys = 1;              /* overwritten at once */
+        PartyListKeys = saved_flag;
         pick = *chosen;
         SetChosenPlayer(*chosen);
         if ((int8_t)allow_none)
@@ -93,7 +93,7 @@ void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Pl
                 break;
             case KEY_PREV1:
             case KEY_PREV2:
-                if (DAT_779c6) {
+                if (PrevKeyToStart) {
                     pick = PlayerChoiceMode ? ChoiceStartPlayer : CurrentPlayer;
                 } else {
                     pick = PartyList;

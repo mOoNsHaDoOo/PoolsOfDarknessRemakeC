@@ -809,7 +809,7 @@
      "UBYTE",
      5,
      "saving_throw",
-     "saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88)"
+     "saving throws, 5 kinds (d20 + bonus >= value saves; SavingThrow)"
     ],
     [
      136,
@@ -4282,6 +4282,13 @@
      1,
      "bane_crystal_destroyed",
      "set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15)"
+    ],
+    [
+     751,
+     "UBYTE",
+     1,
+     "unused_2ef",
+     "not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code)"
     ],
     [
      752,

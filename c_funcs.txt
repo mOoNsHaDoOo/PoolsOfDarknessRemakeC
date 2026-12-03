@@ -50,7 +50,7 @@
 0x131a2 RestStudyTick
 0x13234 RestHourlyStudyTick
 0x132b2 AskStopResting
-0x13498 FUN_13498
+0x13498 CheckOldAgeStub
 0x1349a EndCombatCleanup
 0x13546 CheckOldAge
 0x137fa BuildTurnOrder
@@ -200,7 +200,7 @@
 0x1fdf2 GrantStartingSpells
 0x20054 GiveStartingEquipment
 0x20192 RedrawView
-0x20206 FUN_20206
+0x20206 StartingItemsStub
 0x20208 EclReadOperands
 0x20324 EclEvalOperand
 0x203ba EclStartArea
@@ -503,7 +503,7 @@
 0x2c956 SaveScreenArea
 0x2ca12 RestoreScreenArea
 0x2cad0 BackdropHookNop
-0x2cad2 FUN_2cad2
+0x2cad2 ScreenTextStub
 0x2cad4 ViewHookNop1
 0x2cad6 ViewHookNop2
 0x2cad8 LastInputAccepted
@@ -763,7 +763,7 @@
 0x3be9a TakeMoney
 0x3c0d2 TreasureAvailable
 0x3c114 AppraiseGems
-0x3c81c FUN_3c81c
+0x3c81c ExploreMenuStub
 0x3c81e MoveForward
 0x3c8c0 WalkForward
 0x3c992 MoveOverland
@@ -806,7 +806,7 @@
 0x3dad4 LoadBigPic
 0x3db3a ShowBigPic
 0x3db74 FreeBigPic
-0x3db86 FUN_3db86
+0x3db86 CombatOutcomeStub
 0x3db88 StackTreasureItem
 0x3dd32 CollectMonsterLoot
 0x3dea2 AwardExperience
@@ -972,13 +972,13 @@
 0x46588 TraceLineCells
 0x46614 FindConeTargets
 0x46a3e AffectSpellTargets
-0x46bea FUN_46bea
+0x46bea CastSpellStub
 0x46bec LoadCombatTileset
 0x46c60 FreeCombatIcon
 0x46cea LoadCombatSprites
 0x46f32 DrawCombatIcon
 0x47076 FreeCombatTileset
-0x47082 FUN_47082
+0x47082 DrawCombatIconStub
 0x47084 LoadMapIconSet
 0x47150 DrawMapIcon
 0x4724e FreeMapIconSets
@@ -1228,7 +1228,7 @@
 0x52f3e ResumeDisplay
 0x52f4e CloseDisplay
 0x52f8e SuspendDisplay
-0x52f98 FUN_52f98
+0x52f98 SwapScreensEntry2
 0x52f9c SwapScreens
 0x52fe0 ShowFrontScreen
 0x53000 CopyHiddenScreen
@@ -1466,8 +1466,8 @@
 0x5a2de CloseConsole
 0x5a336 ConsoleWrite
 0x5a362 VirtualToPixel
-0x5a3a4 FUN_5a3a4
-0x5a3dc FUN_5a3dc
+0x5a3a4 VirtualDistance
+0x5a3dc VirtualOffsetToPixel
 0x5a642 ParseCommandLine
 0x5a7e6 StrNCat
 0x5a80a OpenToolWindow

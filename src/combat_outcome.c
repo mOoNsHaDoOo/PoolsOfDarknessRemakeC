@@ -85,10 +85,10 @@ void FreeBigPic(void)
 }
 
 /*
- * FUN_3db86   [$3db86]
+ * CombatOutcomeStub   [$3db86]
  * An empty function; nothing calls it.
  */
-void FUN_3db86(void)
+void CombatOutcomeStub(void)
 {
 }
 

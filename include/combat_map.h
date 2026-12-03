@@ -15,14 +15,6 @@
 
 
 
-/* terrain table (DATA $71C3A, 4 bytes per terrain code) */
-struct CombatTerrain {
-    uint8_t move_cost;                    /* movement points to enter; $FF impassable */
-    uint8_t unk_01;
-    uint8_t unk_02;
-    uint8_t frame;                        /* frame of the tile (pictures: + 1, icons: + $F) */
-};
-
 /* one cell of a shape: offset from the combatant's position (dx < 0: none) */
 struct ShapeCellOffset {
     int8_t dx;

@@ -61,10 +61,10 @@ void FreeCombatTileset(void)
 }
 
 /*
- * FUN_47082   [$47082]
+ * DrawCombatIconStub   [$47082]
  * An empty function; nothing calls it.
  */
-void FUN_47082(void)
+void DrawCombatIconStub(void)
 {
 }
 

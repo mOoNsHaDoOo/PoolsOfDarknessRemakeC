@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1cba4
+	xdef	_IconEditorBodyTextEnd
 	xdef	_BodyDoneText
 	xdef	_BodyExitText
 	xref	_IconBodyDoneClick
@@ -16,10 +16,10 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_1cba4 (unreferenced)   [$1cba4]
+; _IconEditorBodyTextEnd (unreferenced)   [$1cba4]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1cba4:
+_IconEditorBodyTextEnd:
 	moveq	#$69,d4
 	moveq	#0,d2
 

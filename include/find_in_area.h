@@ -11,14 +11,6 @@
 #define MAP_HEIGHT       25
 
 
-/* A terrain type (CombatTileInfo, DATA $71C3A). */
-struct TerrainType {
-    uint8_t unknown_0;
-    uint8_t eye_level;                /* height of the eyes of who stands there */
-    uint8_t obstacle;                 /* height of what stands there */
-    uint8_t unknown_3;
-};
-
 /* A line from (x0, y0) to (x1, y1), walked one cell at a time by LineStep
  * (LineInit, LineStep and their callers pass it as a byte pointer). */
 struct Line {

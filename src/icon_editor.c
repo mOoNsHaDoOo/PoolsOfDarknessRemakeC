@@ -6,7 +6,7 @@
  * six parts of the icon; "Undo" swaps the character with the copy taken
  * when the editor started.
  * The module starts with the end of the "Exit" text of the body page
- * ($1CEF4, taken for code by the disassembler: FUN_1cef4 stays in
+ * ($1CEF4, taken for code by the disassembler: IconEditorTextEnd stays in
  * assembler).
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
@@ -161,12 +161,12 @@ void IconEditorUndoClick(void)
  */
 void PickIconColour(int16_t gadget, int16_t x, int16_t y)
 {
-    int16_t rel_x, rel_y;          /* output of FUN_5a3a4 */
+    int16_t rel_x, rel_y;          /* output of VirtualDistance */
     int16_t col, row;
     int16_t colour;
     uint8_t *part;
 
-    FUN_5a3a4(PALETTE_X, PALETTE_Y, x, y, (uint8_t *)&rel_x, (uint8_t *)&rel_y);
+    VirtualDistance(PALETTE_X, PALETTE_Y, x, y, (uint8_t *)&rel_x, (uint8_t *)&rel_y);
     col = rel_x / PALETTE_SQUARE;
     row = rel_y / PALETTE_SQUARE;
     colour = FindByteIndex(IconColourMap, 15, IconPaletteColours[col].colour[row]);

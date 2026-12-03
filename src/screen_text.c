@@ -7,7 +7,7 @@
  * text cell (the status line at row 24 gets a box around it).
  * Coordinates are "virtual": 8000 + 4 * cell (rows first).
  * Two pieces of the module are not code and stay in assembler: $2CDBC
- * (FUN_2cdbc) is the format "%c" of PrintCharAt.
+ * (FmtPrintChar) is the format "%c" of PrintCharAt.
  *
  * Hand-written from the original machine code; checked by tools/difftest.py.
  */
@@ -28,10 +28,8 @@ extern struct SavedPlane SavedScreenArea[];  /* $74A48 saved screen area, one bl
 
 extern __far char FmtIndirect[];         /* $2CD3C "%r": format and argument list */
 extern __far char FmtPrintText[];        /* $2CD3F "%s" */
-extern __far char FUN_2cdbc[];           /* $2CDBC "%c" (not code) */
 extern __far char MsgPunctuation[];      /* $2CDDA */
 
-#define FmtPrintChar  FUN_2cdbc
 
 /* the glib of a picture (the prototypes of the glib functions take it as
  * a Player *) */
@@ -368,9 +366,9 @@ void BackdropHookNop(void)
 }
 
 /*
- * FUN_2cad2   [$2cad2]
+ * ScreenTextStub   [$2cad2]
  */
-void FUN_2cad2(void)
+void ScreenTextStub(void)
 {
 }
 

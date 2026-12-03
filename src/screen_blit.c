@@ -123,10 +123,10 @@ void SuspendDisplay(void)
 }
 
 /*
- * FUN_52f98   [$52f98]
+ * SwapScreensEntry2   [$52f98]
  * Another entry of SwapScreens; nothing calls it.
  */
-void FUN_52f98(void)
+void SwapScreensEntry2(void)
 {
     SwapScreens();
 }
@@ -473,7 +473,7 @@ void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_
 
     VirtualToPixel(top, left, (uint8_t *)&top, (uint8_t *)&left);
     VirtualToPixel(bottom, right, (uint8_t *)&bottom, (uint8_t *)&right);
-    FUN_5a3dc(top, left, to_row, to_column, (uint8_t *)&to_row, (uint8_t *)&to_column);
+    VirtualOffsetToPixel(top, left, to_row, to_column, (uint8_t *)&to_row, (uint8_t *)&to_column);
     to_row -= top;              /* now the distances */
     to_column -= left;
     top = MaxWord(0, top);

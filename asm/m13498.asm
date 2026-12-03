@@ -9,13 +9,13 @@
 	xdef	_FmtTwoStrings2
 	xdef	_FmtTwoStrings3
 	xdef	_FmtThreeStrings2
-	xref	_FUN_13498
+	xref	_CheckOldAgeStub
 	xref	_EndCombatCleanup
 	xref	_CheckOldAge
 
 	section	text,code
 
-; _FUN_13498 [$13498-$1349a] is implemented in C (src/)
+; _CheckOldAgeStub [$13498-$1349a] is implemented in C (src/)
 
 ; _EndCombatCleanup [$1349a-$13546] is implemented in C (src/)
 

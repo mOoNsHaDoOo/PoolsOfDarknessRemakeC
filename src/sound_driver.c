@@ -76,7 +76,7 @@ extern volatile int16_t SndCommand;             /* $74814 SC_*, 0 when done */
 extern volatile int32_t SndCommandArg;          /* $74816 argument, then result */
 extern struct PodInterrupt SndTickInterrupt;    /* $74840 runs SndTickServer */
 extern struct PodInterrupt SndCommandInterrupt; /* $74856 runs SndCommandServer */
-extern struct PodIOAudio *SndMemBlock;          /* $7486E driver memory: 12 write requests first */
+extern struct SndMemory *SndMemBlock;           /* $7486E driver memory */
 extern struct PodIOAudio *SndOpenRequest;       /* $74872 */
 extern struct PodIOAudio *SndStopRequest;       /* $74876 CMD_FLUSH, model of the others */
 extern struct PodIOAudio *SndPerVolRequest;     /* $7487A */
@@ -201,7 +201,7 @@ int32_t __saveds SndStart(void)
     flush->flags = IOF_QUICK;
     flush->alloc_key = open->alloc_key;
     /* the write requests, made from the flush one, start in the free port */
-    request = SndMemBlock;
+    request = SndMemBlock->write_request;
     for (i = 11; i >= 0; i--) {
         CopyMem((LONG)flush, (LONG)request, sizeof (struct PodIOAudio));
         request->command = CMD_WRITE;

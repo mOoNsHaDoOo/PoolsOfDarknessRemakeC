@@ -4,7 +4,7 @@
 #ifndef POD_EXPLORE_MENU_H
 #define POD_EXPLORE_MENU_H
 
-void FUN_3c81c(void);
+void ExploreMenuStub(void);
 void MoveForward(void);
 void WalkForward(void);
 void MoveOverland(void);               /* assembler (see the .c file) */

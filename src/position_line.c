@@ -21,7 +21,7 @@ extern struct PictureSlot *EventPicture; /* $77434 the event picture */
 extern uint8_t ScreenRedrawn;                  /* $76EA2 the screen has been redrawn */
 extern uint8_t EventPictureShown;                  /* $77433 an event picture is shown */
 extern uint8_t ShopShows3DView;                  /* $779BF the shop frame shows the 3D view */
-extern uint8_t DAT_779c0;                  /* $779C0 cleared when the 3D view is redrawn */
+extern uint8_t ExploreFrameDirty;                  /* $779C0 cleared when the 3D view is redrawn */
 
 extern __far char MsgPicCamp[];          /* $2AD26 file of the camp picture */
 extern __far char MsgPicAfterCombat[];   /* $2AD2A file of the treasure picture */
@@ -138,7 +138,7 @@ void RedrawScreen(void)
         RedrawView();
         ShowPartyList(CurrentPlayer);
         ShowPositionLine();
-        DAT_779c0 = 0;
+        ExploreFrameDirty = 0;
         break;
     case GM_AFTER_COMBAT:
         DrawExploreFrame();

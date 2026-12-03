@@ -21,7 +21,7 @@ struct SpellAim {
  * FindInArea */
 struct TargetEntry {
     uint8_t combatant;                  /* +$00: index in Combatants (entry 0: x) */
-    uint8_t unk_01[3];
+    uint8_t unused_01[3];               /* never read by the code */
 };
 
 /* AreaShapeHalfWidth (DATA $70D6C): half width of an area spell for each

@@ -34,7 +34,7 @@ extern struct AreaHit TargetX[];         /* $76C50 */
 extern int8_t DirDX[9];                    /* $71C2C x step of each direction (8: none) */
 extern int8_t DirDY[9];                    /* $71C35 */
 extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1][sx + 1] */
-extern struct TerrainType CombatTileInfo[];  /* $71C3A one per terrain type */
+extern struct CombatTile CombatTileInfo[];  /* $71C3A one per terrain type */
 extern uint8_t GameMode;                   /* $75B12 */
 extern int32_t (*PrevButtonClassProc)();    /* $74F30 handler replaced by ButtonClassProc */
 extern uint8_t PartyListReclick;           /* $72362 */

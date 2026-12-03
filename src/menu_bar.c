@@ -316,7 +316,7 @@ void TargetMapClickHandler(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
 {
     int16_t y, x;
 
-    FUN_5a3a4(BAR_LEFT, BAR_LEFT, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualDistance(BAR_LEFT, BAR_LEFT, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
     TargetMapClickX = x / 12;
     TargetMapClickY = y / 12;
 }
@@ -330,13 +330,13 @@ void TargetMapClickHandler(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
  */
 void PartyListClickCurrent(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
 {
-    int16_t y, x;                      /* outputs of FUN_5a3a4 */
+    int16_t y, x;                      /* outputs of VirtualDistance */
     int16_t row, index;
     int8_t found;
     Player *pl;
 
     PartyListReclick = 0;
-    FUN_5a3a4(PartyListX, PartyListY, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
     row = x / 4;
     index = 0;
     pl = PartyList;
@@ -378,7 +378,7 @@ void PartyListClickChosen(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
     int8_t found;
     Player *pl;
 
-    FUN_5a3a4(PartyListX, PartyListY, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
     row = x / 4;
     index = 0;
     pl = PartyList;

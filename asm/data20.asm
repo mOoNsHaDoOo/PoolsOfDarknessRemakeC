@@ -38,10 +38,10 @@
 	xdef	_CombatantViewY
 	xdef	_SpellFromItem
 	xdef	_ShopShows3DView
-	xdef	_DAT_779c0
-	xdef	_DAT_779c1
+	xdef	_ExploreFrameDirty
+	xdef	_PartyListKeys
 	xdef	_ChoiceStartPlayer
-	xdef	_DAT_779c6
+	xdef	_PrevKeyToStart
 	xdef	_FreeingItem
 	xdef	_MonstersLoaded
 	xdef	_VaultHasItems
@@ -210,13 +210,13 @@ _SpellFromItem:
 	ds.b	1
 _ShopShows3DView:
 	ds.b	1
-_DAT_779c0:
+_ExploreFrameDirty:
 	ds.b	1
-_DAT_779c1:
+_PartyListKeys:
 	ds.b	1
 _ChoiceStartPlayer:
 	ds.b	4
-_DAT_779c6:
+_PrevKeyToStart:
 	ds.b	2
 _FreeingItem:
 	ds.b	4

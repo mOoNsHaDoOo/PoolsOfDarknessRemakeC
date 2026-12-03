@@ -39,9 +39,9 @@ extern struct LoadedPicture LoadedPictures[3]; /* $77A48 */
 
 /* other state without a name yet (also set by InitGame) */
 extern int32_t  PartyRowToRedraw;
-extern uint8_t DAT_779c1, CombatJustEnded, TurnIsVisible, YesNoKeys, EncounterSpriteLoaded;
+extern uint8_t PartyListKeys, CombatJustEnded, TurnIsVisible, YesNoKeys, EncounterSpriteLoaded;
 extern uint8_t ReadingRecord, CampPicFileName, GameSaved;
-extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, DAT_779c6, PartyListHidden, StudyState;
+extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, PartyListHidden, StudyState;
 
 /* data without a name before (names given for this module) */
 extern uint8_t Unused77A01;             /* $77A01 only cleared at the start */
@@ -70,7 +70,7 @@ void ResetGameState(void)
     PartyX = 7;
     PartyY = 13;
     PartyFacing = 2;
-    DAT_779c1 = 1;
+    PartyListKeys = 1;
     ClearMem((int32_t)CurrentWallSet, 4);
     CombatJustEnded = 1;
     GameJustLoaded = 0;
@@ -111,7 +111,7 @@ void ResetGameState(void)
     UnusedCombatFlag1 = 0;
     UnusedCombatFlag2 = 0;
     MenuHasKeys = 0;
-    DAT_779c6 = 0;
+    PrevKeyToStart = 0;
     PlayerChoiceMode = 0;
     PartyListHidden = 0;
     StudyState = 0;

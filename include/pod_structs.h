@@ -155,7 +155,7 @@ struct Player {
     UBYTE cure_disease_uses;          /* +$80: paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease) */
     UBYTE hp_max;                     /* +$81: maximum hit points (healing stops here) */
     UBYTE combat_size;                /* +$82: shape/size on the combat map (bits 0-2, > 1 large) */
-    UBYTE saving_throw[5];            /* +$83: saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88) */
+    UBYTE saving_throw[5];            /* +$83: saving throws, 5 kinds (d20 + bonus >= value saves; SavingThrow) */
     UBYTE movement_base;              /* +$88: base movement, copied into movement */
     UBYTE highest_level;              /* +$89: highest level (hit dice) */
     UBYTE dual_class_level;           /* +$8A: level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) */
@@ -655,7 +655,7 @@ struct GameVars {
     UBYTE jumper_menu_choice;         /* +$2E6: debug JUMPER (area 1): last chosen action (jump, train, go to ECL), dispatched by ON GOTO */
     UBYTE unused_2e7[7];              /* +$2E7: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE bane_crystal_destroyed;     /* +$2EE: set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15) */
-    UBYTE unk_2ef;                      /* +$2EF..+$2EF: not known yet */
+    UBYTE unused_2ef;                 /* +$2EF: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE unused_2f0[149];            /* +$2F0: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */
     UBYTE saved_area_vars[51];        /* +$385: 51-byte table where an area saves V097.. before switching to its companion program and restores them after (areas 20-29, 39, 42, 45, 48, 49) */
     UBYTE unused_3b8[49];             /* +$3B8: not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) */

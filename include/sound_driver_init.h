@@ -35,7 +35,7 @@ struct SndMsgPort {
 
 /* the memory of the driver (SndMemBlock, $440 bytes) */
 struct SndMemory {
-    uint8_t  unk_000[0x330];
+    struct PodIOAudio write_request[12]; /* +$000 the requests that play the samples */
     struct PodIOAudio open_request;     /* +$330 */
     struct PodIOAudio stop_request;     /* +$374 */
     struct PodIOAudio pervol_request;   /* +$3B8 */

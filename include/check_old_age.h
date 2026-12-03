@@ -3,7 +3,7 @@
 #ifndef POD_CHECK_OLD_AGE_H
 #define POD_CHECK_OLD_AGE_H
 
-void FUN_13498(void);
+void CheckOldAgeStub(void);
 void EndCombatCleanup(void);
 void CheckOldAge(void);
 

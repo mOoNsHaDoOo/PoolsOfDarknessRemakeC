@@ -15,7 +15,7 @@
 	xref	_TraceLineCells
 	xref	_FindConeTargets
 	xref	_AffectSpellTargets
-	xref	_FUN_46bea
+	xref	_CastSpellStub
 	xref	_LoadCombatTileset
 	xref	_FreeCombatIcon
 	xref	_LoadCombatSprites
@@ -34,7 +34,7 @@
 
 ; _AffectSpellTargets [$46a3e-$46bea] is implemented in C (src/)
 
-; _FUN_46bea [$46bea-$46bec] is implemented in C (src/)
+; _CastSpellStub [$46bea-$46bec] is implemented in C (src/)
 
 ; _LoadCombatTileset [$46bec-$46c60] is implemented in C (src/)
 

@@ -110,11 +110,11 @@ int16_t SliderKnobPos(Gadget *slider, int16_t value)
 
     VirtualToPixel(slider->x, slider->y, (uint8_t *)&start, (uint8_t *)&other);
     if (VERTICAL(slider)) {
-        FUN_5a3dc(start, other, 0, slider->width + VIRTUAL_REL, (uint8_t *)&unused,
+        VirtualOffsetToPixel(start, other, 0, slider->width + VIRTUAL_REL, (uint8_t *)&unused,
                   (uint8_t *)&end);
         start = other;
     } else {
-        FUN_5a3dc(start, other, slider->width + VIRTUAL_REL, 0, (uint8_t *)&end,
+        VirtualOffsetToPixel(start, other, slider->width + VIRTUAL_REL, 0, (uint8_t *)&end,
                   (uint8_t *)&unused);
     }
     if (slider->height > 1)
@@ -146,11 +146,11 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos)
                 y &= ~1;
             VirtualToPixel(0, slider->y + slider->width, (uint8_t *)&unused, (uint8_t *)&bottom);
             if (y >= bottom)
-                FUN_5a3dc(x, y, 0, VIRTUAL_REL - 1, (uint8_t *)&x, (uint8_t *)&y);
+                VirtualOffsetToPixel(x, y, 0, VIRTUAL_REL - 1, (uint8_t *)&x, (uint8_t *)&y);
             DrawVerticalSlider(x, y, 0, 0x2c, 2);
         } else {
             x = old_pos;
-            FUN_5a3dc(old_pos, VIRTUAL_REL, VIRTUAL_REL + 4, 0, (uint8_t *)&x, (uint8_t *)&y);
+            VirtualOffsetToPixel(old_pos, VIRTUAL_REL, VIRTUAL_REL + 4, 0, (uint8_t *)&x, (uint8_t *)&y);
             SetClipRect(old_pos, VIRTUAL_REL, x, VIRTUAL_REL + 0xa0);
             DrawResourcePicture(slider->x, slider->y, (int16_t)slider->image >> 10,
                                 slider->image & 0x3ff);
@@ -239,13 +239,13 @@ int8_t SliderArrowRepeat(Gadget *slider, int16_t x, int16_t y, int16_t picture, 
                     if (step < 0)
                         bottom = value;
                     else
-                        FUN_5a3dc(0, value, 0, VIRTUAL_REL + 4, (uint8_t *)&value,
+                        VirtualOffsetToPixel(0, value, 0, VIRTUAL_REL + 4, (uint8_t *)&value,
                                   (uint8_t *)&top);
                 } else {
                     if (step < 0)
                         right = value;
                     else
-                        FUN_5a3dc(value, 0, VIRTUAL_REL + 4, 0, (uint8_t *)&left,
+                        VirtualOffsetToPixel(value, 0, VIRTUAL_REL + 4, 0, (uint8_t *)&left,
                                   (uint8_t *)&value);
                 }
             }
@@ -352,13 +352,13 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
         break;
 
     case GMSG_HIT:
-        FUN_5a3a4(slider->x, slider->y, arg1, arg2, (uint8_t *)&dx, (uint8_t *)&dy);
+        VirtualDistance(slider->x, slider->y, arg1, arg2, (uint8_t *)&dx, (uint8_t *)&dy);
         if (vertical)
             return dx >= 0 && dx < 4 && dy >= -6 && dy < slider->width + 10;
         return dx >= -6 && dx < slider->width + 10 && dy >= 0 && dy < 4;
 
     case GMSG_TRACK:
-        FUN_5a3a4(slider->x, slider->y, arg1, arg2, (uint8_t *)&dx, (uint8_t *)&dy);
+        VirtualDistance(slider->x, slider->y, arg1, arg2, (uint8_t *)&dx, (uint8_t *)&dy);
         if (vertical) {
             if (dy < 0) {
                 result = (*(CODE *)SliderArrowRepeat)(slider, slider->x, slider->y - 6,
@@ -371,7 +371,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *(int16_t *)slider->value);
-            FUN_5a3dc(0, knob, 0, VIRTUAL_REL + 4, (uint8_t *)&unused, (uint8_t *)&end);
+            VirtualOffsetToPixel(0, knob, 0, VIRTUAL_REL + 4, (uint8_t *)&unused, (uint8_t *)&end);
             arg1 = arg2;
             start = slider->y;
         } else {
@@ -386,7 +386,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *(int16_t *)slider->value);
-            FUN_5a3dc(knob, 0, VIRTUAL_REL + 4, 0, (uint8_t *)&end, (uint8_t *)&unused);
+            VirtualOffsetToPixel(knob, 0, VIRTUAL_REL + 4, 0, (uint8_t *)&end, (uint8_t *)&unused);
             start = slider->x;
         }
         /* arg1: the mouse along the slider; before the knob, on it, after */

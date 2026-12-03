@@ -55,7 +55,7 @@ extern uint8_t SquareFlagsHere;         /* $75F24 */
 extern uint8_t SavedPicIndex;           /* $75B41 */
 extern char CampPicFileName[];                /* $75B2B name of a picture file */
 extern uint8_t ScreenRedrawn;               /* $76EA2 */
-extern uint8_t DAT_779c0;               /* $779C0 */
+extern uint8_t ExploreFrameDirty;               /* $779C0 */
 extern uint8_t MenuHasKeys;               /* $7695A */
 extern uint8_t YesNoKeys;               /* $772B6 */
 extern uint8_t TextRow;                 /* $76AD4 */
@@ -290,7 +290,7 @@ void AdventureLoop(void)
         else
             EnterArea();
         if (GameMode != GM_OVERLAND && GameJustLoaded) {
-            if (DAT_779c0 == 1)
+            if (ExploreFrameDirty == 1)
                 RedrawScreen();
             ScreenRedrawn = 1;
             RedrawView();

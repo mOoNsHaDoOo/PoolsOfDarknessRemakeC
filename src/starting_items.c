@@ -222,10 +222,10 @@ void RedrawView(void)
 }
 
 /*
- * FUN_20206   [$20206]
+ * StartingItemsStub   [$20206]
  * An empty function; nothing calls it.
  */
-void FUN_20206(void)
+void StartingItemsStub(void)
 {
 }
 

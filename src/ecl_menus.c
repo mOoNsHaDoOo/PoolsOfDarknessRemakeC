@@ -71,7 +71,7 @@ extern uint8_t EventPictureShown;               /* $77433 */
 extern uint8_t ScreenRedrawn;               /* $76EA2 */
 extern uint8_t ViewRedrawFlag;               /* $76950 */
 extern uint8_t PartyListHidden;               /* $77936 */
-extern uint8_t DAT_779c0;               /* $779C0 the explore frame must be drawn again */
+extern uint8_t ExploreFrameDirty;               /* $779C0 the explore frame must be drawn again */
 extern uint8_t TextAreaClear;               /* $77A05 */
 extern uint8_t CombatJustEnded;               /* $75E24 a script is printing */
 extern uint8_t EventPicture[];          /* $77434 */
@@ -326,11 +326,11 @@ void EclLoadFiles(void)
         BigPicId = 0;
         LoadWallSet(walls, 0);
     }
-    if (PrevGameMode == GM_OVERLAND && GameMode != GM_OVERLAND && DAT_779c0) {
+    if (PrevGameMode == GM_OVERLAND && GameMode != GM_OVERLAND && ExploreFrameDirty) {
         DrawExploreFrame();
         ShowPartyList(CurrentPlayer);
         ShowPositionLine();
-        DAT_779c0 = 0;
+        ExploreFrameDirty = 0;
     }
 }
 

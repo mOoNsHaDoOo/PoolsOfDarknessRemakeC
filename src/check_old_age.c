@@ -67,10 +67,10 @@ static void show_box(int16_t color, uint8_t *text)
 }
 
 /*
- * FUN_13498   [$13498]
+ * CheckOldAgeStub   [$13498]
  * An empty function; nothing calls it.
  */
-void FUN_13498(void)
+void CheckOldAgeStub(void)
 {
 }
 

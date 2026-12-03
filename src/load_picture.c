@@ -5,7 +5,7 @@
  * tile library ("name.TLB") as a whole, or, for a name ending in a digit,
  * reads one picture of a numbered library through LoadFromDisk with the
  * callback ReadPictureBlock.
- * The first 4 bytes of the module ($2BFF2, FUN_2bff2) are not code: they
+ * The first 4 bytes of the module ($2BFF2, LoadPictureEmptyStrings) are not code: they
  * end the string table of the module before (empty strings) and stay in
  * assembler.
  *

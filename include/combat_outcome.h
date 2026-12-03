@@ -6,7 +6,7 @@
 
 void ShowBigPic(void);
 void FreeBigPic(void);
-void FUN_3db86(void);
+void CombatOutcomeStub(void);
 void StackTreasureItem(struct Item *item);
 void CollectMonsterLoot(int32_t *experience);
 void AwardExperience(int32_t experience);

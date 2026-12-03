@@ -44,7 +44,7 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
 #define DEFAULT_PICTURE     14          /* button picture when image is 0 */
 #define DEFAULT_COLOUR      0xf0
 #define DISABLED_COLOUR     0x1e
-#define VIRTUAL_REL         8000        /* coordinates from here on: relative (FUN_5a3dc) */
+#define VIRTUAL_REL         8000        /* coordinates from here on: relative (VirtualOffsetToPixel) */
 #define LABEL_OFFSET        6           /* the label: below the gadget (relative 6 = 12 pixels) */
 
 /* calling the handler and the owner of a gadget */
@@ -248,10 +248,10 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
     } else {
         colour = gadget->colour ? gadget->colour : DEFAULT_COLOUR;
     }
-    FUN_5a3dc(gadget->x, gadget->y, 0, VIRTUAL_REL + LABEL_OFFSET, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualOffsetToPixel(gadget->x, gadget->y, 0, VIRTUAL_REL + LABEL_OFFSET, (uint8_t *)&x, (uint8_t *)&y);
     /* the original pushes the arguments of PrintAtColour over those of
-     * FUN_5a3dc, still on the stack: a '%' in the label would print them.
-     * FUN_5a3dc has turned its first two into the pixel position of the
+     * VirtualOffsetToPixel, still on the stack: a '%' in the label would print them.
+     * VirtualOffsetToPixel has turned its first two into the pixel position of the
      * gadget (x, y - 2 * LABEL_OFFSET); they are passed again so that the
      * stack is the same. */
     PrintAtColour(x, y, colour, gadget->text,
@@ -424,11 +424,11 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             ImageScreenRect(gadget->x, gadget->y, IMAGE_LIB(gadget),
                             IMAGE_PIC(gadget, DEFAULT_PICTURE), (uint8_t *)&left,
                             (uint8_t *)&top, (int32_t)&right, (int32_t)&bottom);
-            FUN_5a3a4(VIRTUAL_REL, VIRTUAL_REL, left, top, (uint8_t *)&left, (uint8_t *)&top);
-            FUN_5a3a4(left + VIRTUAL_REL, top + VIRTUAL_REL, right, bottom,
+            VirtualDistance(VIRTUAL_REL, VIRTUAL_REL, left, top, (uint8_t *)&left, (uint8_t *)&top);
+            VirtualDistance(left + VIRTUAL_REL, top + VIRTUAL_REL, right, bottom,
                       (uint8_t *)&right, (uint8_t *)&bottom);
             length = strlen((char *)gadget->text);
-            FUN_5a3dc(0, top + VIRTUAL_REL, 0, (bottom >> 1) + VIRTUAL_REL - length * 2,
+            VirtualOffsetToPixel(0, top + VIRTUAL_REL, 0, (bottom >> 1) + VIRTUAL_REL - length * 2,
                       (uint8_t *)&left, (uint8_t *)&top);
         }
         VirtualToPixel(gadget->x, top, (uint8_t *)&left, (uint8_t *)&top);
@@ -462,7 +462,7 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
                             (uint8_t *)&top, (int32_t)&right, (int32_t)&bottom);
         } else if ((int16_t)gadget->image == -1) {
             VirtualToPixel(gadget->x, gadget->y, (uint8_t *)&left, (uint8_t *)&top);
-            FUN_5a3dc(left, top, VIRTUAL_REL + 4,
+            VirtualOffsetToPixel(left, top, VIRTUAL_REL + 4,
                       strlen((char *)gadget->text) * 4 + VIRTUAL_REL,
                       (uint8_t *)&right, (uint8_t *)&bottom);
         } else {
@@ -566,7 +566,7 @@ int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         if (arg1 < left || arg2 < top)
             return 0;
         length = gadget->text ? strlen((char *)gadget->text) : 0;
-        FUN_5a3dc(left, top, VIRTUAL_REL + 4, ((length + gadget->width) << 2) + VIRTUAL_REL + 8,
+        VirtualOffsetToPixel(left, top, VIRTUAL_REL + 4, ((length + gadget->width) << 2) + VIRTUAL_REL + 8,
                   (uint8_t *)&left, (uint8_t *)&top);
         return arg1 < left && arg2 < top;
     case GMSG_ACTIVATE:
@@ -640,7 +640,7 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
     case GMSG_HIT:
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
-        FUN_5a3a4(gadget->x, gadget->y, arg1, arg2, (uint8_t *)&x, (uint8_t *)&y);
+        VirtualDistance(gadget->x, gadget->y, arg1, arg2, (uint8_t *)&x, (uint8_t *)&y);
         if (x >= 0 && x < gadget->width && y >= 0 && y < gadget->height) {
             if (!(gadget->flags & GADF_VERTICAL) || !gadget->callback
                 || (int16_t)CALLBACK(gadget)(-2, arg1, arg2) != 0)

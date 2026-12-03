@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_1cef4
+	xdef	_IconEditorTextEnd
 	xdef	_EditorNameFmt
 	xdef	_EditorNpcText
 	xdef	_EditorAgeFmt
@@ -31,10 +31,10 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_1cef4 (unreferenced)   [$1cef4]
+; _IconEditorTextEnd (unreferenced)   [$1cef4]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_1cef4:
+_IconEditorTextEnd:
 	moveq	#$69,d4
 	moveq	#0,d2
 

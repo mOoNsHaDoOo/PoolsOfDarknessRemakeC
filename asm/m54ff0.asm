@@ -4,8 +4,8 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_55406
-	xdef	_FUN_55618
+	xdef	_MergePlanes4Body
+	xdef	_UnusedPlaneRoutineBody
 	xdef	_FmtRecursive
 	xdef	_MsgYes
 	xref	_JoystickButton
@@ -73,10 +73,10 @@
 ; _MergePlanes4 [$55402-$55406] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_55406 (unreferenced)   [$55406]
+; _MergePlanes4Body (unreferenced)   [$55406]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_55406:
+_MergePlanes4Body:
 	movem.l	d2-d7/a2-a4,-(sp)
 	movea.l	8(a6),a3
 	movea.l	24(a6),a4
@@ -148,10 +148,10 @@ _LAB_554a0:
 	dc.b	$4e,$56,$00,$00
 
 ;----------------------------------------------------------------------
-; _FUN_55618 (unreferenced)   [$55618]
+; _UnusedPlaneRoutineBody (unreferenced)   [$55618]
 ; stack parameters: none
 ;----------------------------------------------------------------------
-_FUN_55618:
+_UnusedPlaneRoutineBody:
 	movem.l	d1-d7/a0-a6,-(sp)
 	movea.l	8(a6),a0
 	move.l	12(a6),d1

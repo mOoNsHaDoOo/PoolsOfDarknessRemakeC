@@ -17,14 +17,6 @@
 #define MAX_COMBATANTS   60
 #define COMBATANT(n)     (Combatants.combatant[(n) - 1])
 
-/* the tiles of the combat tileset (CombatTileInfo, $71C3A) */
-struct CombatTile {
-    uint8_t move_cost;          /* +$00: movement points per half square; $FF impassable */
-    uint8_t unknown_1;          /* +$01 */
-    uint8_t unknown_2;          /* +$02 */
-    uint8_t kind;               /* +$03: kind of ground ($25 open ground) */
-};
-
 /* flags of each kind of wilderness terrain (TerrainFlagTable, $70D21) */
 struct TerrainFlagTable {
     uint8_t flags[32];

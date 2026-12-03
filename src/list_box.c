@@ -73,10 +73,10 @@ typedef void (*GadgetAdder)(int16_t kind, ...);
  */
 int16_t PickCharacterMenu(void)
 {
-    uint8_t keys_before = DAT_779c1;
+    uint8_t keys_before = PartyListKeys;
     uint8_t choice;
 
-    DAT_779c1 = 1;
+    PartyListKeys = 1;
     do {
         MenuInitEntries(1);
         choice = ChooseMenu((int32_t)PickMenuTitle, (uint8_t *)ChoiceMenuText, 1, 0);
@@ -92,7 +92,7 @@ int16_t PickCharacterMenu(void)
         }
     } while (SpecialChoiceFlag || choice <= 1);
     PrintPartyRow(CurrentPlayer, 1);
-    DAT_779c1 = keys_before;
+    PartyListKeys = keys_before;
     return choice == 0;
 }
 
@@ -449,14 +449,14 @@ void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
     struct ListBox *box = CurrentListBox;
     int16_t row, column;
 
-    FUN_5a3a4(box->top + ORIGIN, box->left + ORIGIN, x, y, (uint8_t *)&row, (uint8_t *)&column);
+    VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, (uint8_t *)&row, (uint8_t *)&column);
     if (ListBoxSelect((row >> 2) + box->first, 1, box) == 1 && box->activate != NULL) {
         if (box->activate())
             GadgetMessage(gadget, 0x14);
         return;
     }
     while (!GetMouseRelease((uint8_t *)&x, (uint8_t *)&y)) {
-        FUN_5a3a4(box->top + ORIGIN, box->left + ORIGIN, x, y, (uint8_t *)&row, (uint8_t *)&column);
+        VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, (uint8_t *)&row, (uint8_t *)&column);
         ListBoxSelect((row >> 2) + box->first, 0, box);
     }
 }

@@ -47,10 +47,10 @@ enum { EXPLORE_MOVE, EXPLORE_AREA, EXPLORE_CAST, EXPLORE_VIEW, EXPLORE_ENCAMP,
        EXPLORE_SEARCH, EXPLORE_LOOK };
 
 /*
- * FUN_3c81c   [$3c81c]
+ * ExploreMenuStub   [$3c81c]
  * An empty function; nothing calls it.
  */
-void FUN_3c81c(void)
+void ExploreMenuStub(void)
 {
 }
 

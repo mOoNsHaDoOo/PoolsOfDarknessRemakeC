@@ -22,7 +22,7 @@ struct Player;
 
 /* the combat map; Combatants.map points to it */
 struct CombatMap {
-    uint16_t unk_00;                    /* +$00 */
+    uint16_t unused_00;                 /* +$00 never read by the code */
     int16_t  view_x;                    /* +$02 map column at the left of the view */
     int16_t  view_y;                    /* +$04 map row at the top of the view */
     uint8_t  cursor_mark;               /* +$06 draw the aim mark on the cursor cells */
@@ -45,11 +45,20 @@ union CombatantSlot {
     struct Player *pl;
 };
 
+/* CombatTileInfo[code] ($71C3A): the terrain of a combat map cell */
+struct CombatTile {
+    uint8_t  move_cost;                 /* +$00 movement points per half square; $FF impassable */
+    uint8_t  eye_level;                 /* +$01 height of the eyes of who stands there */
+    uint8_t  obstacle;                  /* +$02 height of what stands there (blocks the sight) */
+    uint8_t  kind;                      /* +$03 kind of ground ($25 open ground), also the
+                                         *      frame of its tile (pictures: + 1, icons: + $F) */
+};
+
 /* CombatantPos[n] ($76A4A): where combatant n stands */
 struct CombatPos {
     int16_t  x;                         /* +$00 map cell (the low byte is used) */
     int16_t  y;                         /* +$02 */
-    uint8_t  unk_04;                    /* +$04 */
+    uint8_t  unused_04;                 /* +$04 never read by the code */
     uint8_t  shape;                     /* +$05 shape/size on the map (0: not drawn) */
 };
 
@@ -224,7 +233,7 @@ struct SndChannel {
     uint8_t  number;                    /* +$0F 0..15, 16: sound effects */
     uint8_t  flags;                     /* +$10 SCF_* */
     uint8_t  last_note;                 /* +$11 $FF: none */
-    uint8_t  unk_12[2];                 /* +$12 */
+    uint8_t  unused_12[2];              /* +$12 never read by the code */
 };
 
 #define SCF_PAIR_12    0x01             /* voices on audio channels 1/2 (pan) */

@@ -18,7 +18,7 @@ extern uint16_t EclPC;                  /* $76EA4 */
 extern uint8_t TextRow;                 /* $76AD4 */
 extern uint8_t TextColumn;              /* $7759F */
 extern uint8_t PartyListHidden;               /* $77936 */
-extern uint8_t DAT_779c0;               /* $779C0 */
+extern uint8_t ExploreFrameDirty;               /* $779C0 */
 extern uint8_t MenuHasKeys;               /* $7695A */
 
 /* data without a name before (names given for this module) */
@@ -66,7 +66,7 @@ void EclClearBox(void)
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();
     ShowPositionLine();
-    DAT_779c0 = 0;
+    ExploreFrameDirty = 0;
     TextBoxCleared = 1;
 }
 

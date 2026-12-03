@@ -6,7 +6,7 @@
 
 	xdef	_FmtIndirect
 	xdef	_FmtPrintText
-	xdef	_FUN_2cdbc
+	xdef	_FmtPrintChar
 	xdef	_MsgPunctuation
 	xref	_PictureFrameCount
 	xref	_DrawFrameFrontAtCell
@@ -29,7 +29,7 @@
 	xref	_SaveScreenArea
 	xref	_RestoreScreenArea
 	xref	_BackdropHookNop
-	xref	_FUN_2cad2
+	xref	_ScreenTextStub
 	xref	_ViewHookNop1
 	xref	_ViewHookNop2
 	xref	_LastInputAccepted
@@ -82,7 +82,7 @@
 
 ; _BackdropHookNop [$2cad0-$2cad2] is implemented in C (src/)
 
-; _FUN_2cad2 [$2cad2-$2cad4] is implemented in C (src/)
+; _ScreenTextStub [$2cad2-$2cad4] is implemented in C (src/)
 
 ; _ViewHookNop1 [$2cad4-$2cad6] is implemented in C (src/)
 
@@ -101,11 +101,11 @@ _FmtPrintText:
 ; _PrintCharAt [$2cd42-$2cdbc] is implemented in C (src/)
 
 ;----------------------------------------------------------------------
-; _FUN_2cdbc   [$2cdbc]
+; _FmtPrintChar   [$2cdbc]
 ; called from: _PrintCharAt
 ; stack parameters: 4(sp) byte
 ;----------------------------------------------------------------------
-_FUN_2cdbc:
+_FmtPrintChar:
 	move.l	-(a3),0(a2)
 
 ; _IsPunctuation [$2cdc0-$2cdda] is implemented in C (src/)

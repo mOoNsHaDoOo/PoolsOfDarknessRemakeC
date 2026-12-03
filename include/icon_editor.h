@@ -10,7 +10,7 @@ struct PaletteColumn {
     uint16_t colour[4];
 };
 
-void FUN_1cef4(void);       /* assembler: the end of a text, not code */
+void IconEditorTextEnd(void);       /* assembler: the end of a text, not code */
 void LoadEditedIcon(void);
 void IconColourSelected(void);
 void SetIconSize(int16_t gadget, int16_t size);

@@ -443,10 +443,10 @@ void AffectSpellTargets(int16_t save_modifier, int32_t text)
 }
 
 /*
- * FUN_46bea   [$46bea]
+ * CastSpellStub   [$46bea]
  * An empty function; nothing calls it.
  */
-void FUN_46bea(void)
+void CastSpellStub(void)
 {
 }
 

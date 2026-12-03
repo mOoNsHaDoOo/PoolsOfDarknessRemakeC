@@ -8,7 +8,7 @@
 	xref	_GrantStartingSpells
 	xref	_GiveStartingEquipment
 	xref	_RedrawView
-	xref	_FUN_20206
+	xref	_StartingItemsStub
 	xref	_EclReadOperands
 	xref	_EclEvalOperand
 	xref	_EclStartArea
@@ -22,7 +22,7 @@
 
 ; _RedrawView [$20192-$20206] is implemented in C (src/)
 
-; _FUN_20206 [$20206-$20208] is implemented in C (src/)
+; _StartingItemsStub [$20206-$20208] is implemented in C (src/)
 
 ; _EclReadOperands [$20208-$20324] is implemented in C (src/)
 

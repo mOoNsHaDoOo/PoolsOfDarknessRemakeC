@@ -9,7 +9,7 @@
 	xdef	_FmtExperience
 	xref	_ShowBigPic
 	xref	_FreeBigPic
-	xref	_FUN_3db86
+	xref	_CombatOutcomeStub
 	xref	_StackTreasureItem
 	xref	_CollectMonsterLoot
 	xref	_AwardExperience
@@ -22,7 +22,7 @@
 
 ; _FreeBigPic [$3db74-$3db86] is implemented in C (src/)
 
-; _FUN_3db86 [$3db86-$3db88] is implemented in C (src/)
+; _CombatOutcomeStub [$3db86-$3db88] is implemented in C (src/)
 
 ; _StackTreasureItem [$3db88-$3dd32] is implemented in C (src/)
 

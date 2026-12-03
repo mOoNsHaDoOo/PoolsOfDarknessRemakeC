@@ -6,7 +6,7 @@
 
 void DrawCombatIcon(int16_t col, int16_t row, int16_t facing, int16_t frame, int16_t slot);
 void FreeCombatTileset(void);
-void FUN_47082(void);
+void DrawCombatIconStub(void);
 void LoadMapIconSet(int16_t set, int16_t index);
 
 #endif

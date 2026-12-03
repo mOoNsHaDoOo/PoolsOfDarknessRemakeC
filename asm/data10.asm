@@ -98,7 +98,7 @@
 	xref	_LAB_2bfd0
 	xref	_LAB_2bfda
 	xref	_LAB_2bff1
-	xref	_FUN_2bff2
+	xref	_LoadPictureEmptyStrings
 	xref	_LAB_2bff3
 	xref	_LAB_2bff4
 	xref	_LAB_3ec48
@@ -397,7 +397,7 @@ _DAT_7216c:
 	dc.l	_LAB_2bfd0
 	dc.l	_LAB_2bfda
 	dc.l	_LAB_2bff1
-	dc.l	_FUN_2bff2
+	dc.l	_LoadPictureEmptyStrings
 	dc.l	_LAB_2bff3
 	dc.l	_LAB_2bff4
 _BitMasks:

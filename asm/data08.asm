@@ -36,8 +36,8 @@
 	xref	_OpenConsole
 	xref	_CloseConsole
 	xref	_VirtualToPixel
-	xref	_FUN_5a3a4
-	xref	_FUN_5a3dc
+	xref	_VirtualDistance
+	xref	_VirtualOffsetToPixel
 	xref	_CStartup
 	xref	_StrCat
 	xref	_LongMul
@@ -119,9 +119,9 @@ _ALV_70bb2:
 _ALV_70bb8:
 	jmp	_VirtualToPixel
 _ALV_70bbe:
-	jmp	_FUN_5a3a4
+	jmp	_VirtualDistance
 _ALV_70bc4:
-	jmp	_FUN_5a3dc
+	jmp	_VirtualOffsetToPixel
 _ALV_70bca:
 	jmp	_CStartup
 _ALV_70bd0:

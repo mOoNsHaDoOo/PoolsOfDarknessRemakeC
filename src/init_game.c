@@ -69,7 +69,7 @@ extern int32_t  LastTradePartner, PartyRowToRedraw;
 extern uint8_t PrevSkyGroundFrame, BackdropShown, GameLoaded, CombatJustEnded, TurnIsVisible;
 extern uint8_t YesNoKeys, EncounterSpriteLoaded, ReadingRecord, CampPicFileName, GameSaved;
 extern uint8_t FixingInCamp, ViewRedrawFlag, PartyListHidden;
-extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, DAT_779c6, StudyState;
+extern uint8_t UnusedCombatFlag1, UnusedCombatFlag2, MenuHasKeys, PrevKeyToStart, StudyState;
 
 /* data without a name before (names given for this module) */
 extern int32_t Unused779FA;             /* $779FA only cleared by InitGame */
@@ -232,7 +232,7 @@ void InitGame(void)
     UnusedCombatFlag1 = 0;
     UnusedCombatFlag2 = 0;
     MenuHasKeys = 0;
-    DAT_779c6 = 0;
+    PrevKeyToStart = 0;
     StudyState = 0;
 
     /* combat icons 15-36 and 52-73 come from the COMSPR picture */

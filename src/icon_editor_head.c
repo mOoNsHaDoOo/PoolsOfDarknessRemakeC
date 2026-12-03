@@ -64,7 +64,7 @@ extern __far char HeadExitText[];       /* $1CBA3 */
 #define G_HOTKEY2        0x21
 #define G_CALLBACK       0x22
 #define G_HEIGHT         0x24
-#define G_CENTRE         0x1f44 /* virtual coordinate of the centre (see FUN_5a3a4) */
+#define G_CENTRE         0x1f44 /* virtual coordinate of the centre (see VirtualDistance) */
 
 /*
  * FindSweepTargets   [$1c62c]
@@ -192,11 +192,11 @@ void CancelIconHeadPick(void)
  */
 void HeadGridClick(int16_t gadget, int16_t x, int16_t y)
 {
-    int16_t grid_row, grid_col;    /* output of FUN_5a3a4 */
+    int16_t grid_row, grid_col;    /* output of VirtualDistance */
     int16_t cell;
 
     DrawOnFrontScreen(1);
-    FUN_5a3a4(G_CENTRE, G_CENTRE, x, y, (uint8_t *)&grid_row, (uint8_t *)&grid_col);
+    VirtualDistance(G_CENTRE, G_CENTRE, x, y, (uint8_t *)&grid_row, (uint8_t *)&grid_col);
     HeadGridRow = grid_row / GRID_CELL;
     HeadGridCol = grid_col / GRID_CELL;
     cell = HeadGridRow * GRID_LINE + HeadGridCol;

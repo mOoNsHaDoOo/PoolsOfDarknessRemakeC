@@ -38,14 +38,14 @@ void FillHalfCellRect(int16_t row, int16_t column, int16_t height, int16_t width
 void SaveScreenArea(int16_t y, int16_t x, int16_t height, int16_t width);
 void RestoreScreenArea(int16_t y, int16_t x, int16_t height, int16_t width);
 void BackdropHookNop(void);
-void FUN_2cad2(void);
+void ScreenTextStub(void);
 void ViewHookNop1(void);
 void ViewHookNop2(void);
 int8_t LastInputAccepted(void);
 void InitMessageWindow(void);
 void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, int32_t format, ...);
 void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background, int16_t count, int16_t ch);
-extern __far char FUN_2cdbc[];          /* $2CDBC: not code, the format "%c" (assembler) */
+extern __far char FmtPrintChar[];          /* $2CDBC: not code, the format "%c" (assembler) */
 int8_t IsPunctuation(int16_t ch);
 
 #endif

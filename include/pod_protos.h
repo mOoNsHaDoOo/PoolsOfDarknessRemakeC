@@ -11,8 +11,8 @@
 #include "screen_text.h"
 #include "ecl_menus.h"
 #include "find_in_area.h"
-void FUN_55406(void);
-void FUN_55618(void);
+void MergePlanes4Body(void);
+void UnusedPlaneRoutineBody(void);
 #include "sasc_startup.h"
 #include "sasc_strings.h"
 #include "runtime_lib.h"

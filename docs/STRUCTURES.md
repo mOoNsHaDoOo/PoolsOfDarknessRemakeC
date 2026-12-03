@@ -13,7 +13,7 @@ Definizioni C: `include/pod_structs.h`.
 | Indirizzo | Nome | Tipo |
 |---|---|---|
 | `$72726` | `SpellTable` | `SpellInfo[128]` |
-| `$74E24` | `DAT_00074e24` | `Player *` |
+| `$74E24` | `LoadTarget` | `Player *` |
 | `$757A4` | `PartyList` | `Player *` |
 | `$757A8` | `CurrentPlayer` | `Player *` |
 | `$757AC` | `GameVars` | `GameVars *` |
@@ -21,10 +21,10 @@ Definizioni C: `include/pod_structs.h`.
 | `$76968` | `ItemTypes` | `ItemType *` |
 | `$76C4C` | `TreasureItems` | `Item *` |
 | `$76E8C` | `NewCharacter` | `Player *` |
-| `$77A3E` | `DAT_00077a3e` | `Item *` |
+| `$77A3E` | `ScrollBeingRead` | `Item *` |
 | `$77AE4` | `SheetPlayer` | `Player *` |
-| `$77D86` | `DAT_00077d86` | `Item *` |
-| `$77D90` | `DAT_00077d90` | `Item *` |
+| `$77D86` | `DualClassLine` | `Item *` |
+| `$77D90` | `DualClassItem` | `Item *` |
 | `$77F8A` | `GadgetTable` | `Gadget *` |
 
 ## `AbilityScore` ($2 byte)
@@ -183,7 +183,7 @@ Party member or combatant in memory ($194 bytes, pool DATA $772D2; copied as 100
 | `$80` | `UBYTE` | `cure_disease_uses` | paladin: Cure Disease uses left (CanCureDisease, PaladinCureDisease) |
 | `$81` | `UBYTE` | `hp_max` | maximum hit points (healing stops here) |
 | `$82` | `UBYTE` | `combat_size` | shape/size on the combat map (bits 0-2, > 1 large) |
-| `$83` | `UBYTE[5]` | `saving_throw` | saving throws, 5 kinds (d20 + bonus >= value saves; FUN_22e88) |
+| `$83` | `UBYTE[5]` | `saving_throw` | saving throws, 5 kinds (d20 + bonus >= value saves; SavingThrow) |
 | `$88` | `UBYTE` | `movement_base` | base movement, copied into movement |
 | `$89` | `UBYTE` | `highest_level` | highest level (hit dice) |
 | `$8A` | `UBYTE` | `dual_class_level` | level of the former class when a human changed class: it works again once the new class goes beyond (FormerClassActive) |
@@ -686,6 +686,7 @@ Game state block saved with the game ($400 bytes from GameVars + 1: GameVars poi
 | `$2E6` | `UBYTE` | `jumper_menu_choice` | debug JUMPER (area 1): last chosen action (jump, train, go to ECL), dispatched by ON GOTO |
 | `$2E7` | `UBYTE[7]` | `unused_2e7` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$2EE` | `UBYTE` | `bane_crystal_destroyed` | set to 255 in area 47 when Bane's crystal turns to dust (end game); tested in Phlan and other towns (6, 8, 12, 13, 15) |
+| `$2EF` | `UBYTE` | `unused_2ef` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$2F0` | `UBYTE[149]` | `unused_2f0` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |
 | `$385` | `UBYTE[51]` | `saved_area_vars` | 51-byte table where an area saves V097.. before switching to its companion program and restores them after (areas 20-29, 39, 42, 45, 48, 49) |
 | `$3B8` | `UBYTE[49]` | `unused_3b8` | not referenced by the engine nor by the scripts (static analysis: tools/ecldis.py and the decompiled code) |

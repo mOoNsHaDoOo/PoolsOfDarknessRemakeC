@@ -18,12 +18,6 @@ union CombatantIndex {
 };
 
 
-/* a kind of terrain (CombatTileInfo, DATA $71C3A) */
-struct TerrainInfo {
-    uint8_t move_cost;                /* +0 movement points per half step ($FF: wall) */
-    uint8_t unk[3];
-};
-
 void GuardAttacks(struct Player *mover);
 void CombatStep(struct Player *mover, int16_t dir);
 void CombatAttacks(struct Player *mover, int16_t dir);

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xref	_FUN_3c81c
+	xref	_ExploreMenuStub
 	xref	_MoveForward
 	xref	_WalkForward
 	xref	_MoveOverland
@@ -13,7 +13,7 @@
 
 	section	text,code
 
-; _FUN_3c81c [$3c81c-$3c81e] is implemented in C (src/)
+; _ExploreMenuStub [$3c81c-$3c81e] is implemented in C (src/)
 
 ; _MoveForward [$3c81e-$3c8c0] is implemented in C (src/)
 

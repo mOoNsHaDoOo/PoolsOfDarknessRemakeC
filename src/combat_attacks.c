@@ -15,7 +15,7 @@ extern struct CombatPos CombatantPos[]; /* $7629C */
 extern uint8_t NearCombatants[];               /* $7696C combatants found by CombatantsNear */
 extern int8_t DirDX[];                    /* $71C2C step of a direction (0..7, 8 none) */
 extern int8_t DirDY[];                    /* $71C35 */
-extern struct TerrainInfo CombatTileInfo[]; /* $71C3A */
+extern struct CombatTile CombatTileInfo[]; /* $71C3A */
 extern uint8_t RedrawCombatPanel;         /* $75E26 */
 extern uint8_t TurnIsVisible;                 /* $75E25 the moves are shown on the map */
 extern int8_t IgnoredTurnEnd;                  /* $76AD5 AttackTarget output, not used */

@@ -107,7 +107,7 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
     ink = INK(WIN_COLOURS);
     paper = PAPER(WIN_COLOURS);
     char_width = (WIN_COLOURS & NARROW_FONT) ? 2 : 4;
-    FUN_5a3dc(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
+    VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
               (uint8_t *)&bottom, (uint8_t *)&right);
     if (prompt != 0) {
         FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, (int8_t)paper);
@@ -321,7 +321,7 @@ void PrintMessageV(int32_t format, int32_t args)
     uint8_t text[80];
     int16_t bottom, right;
 
-    FUN_5a3dc(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
+    VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
               (uint8_t *)&bottom, (uint8_t *)&right);
     FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, PAPER(WIN_COLOURS));
     FormatTo((int32_t)text, (int32_t)FmtMessage, format, args);
@@ -412,7 +412,7 @@ int16_t MessageAskYesNo(uint8_t *format, ...)
         }
         clicked = (int8_t)GetMouseClick(MOUSE_BUTTONS, (uint8_t *)&row, (uint8_t *)&column);
         /* the pointer position in characters of the message window */
-        FUN_5a3a4(WIN_Y, WIN_X + VIRTUAL_X0, row, column, (uint8_t *)&row, (uint8_t *)&column);
+        VirtualDistance(WIN_Y, WIN_X + VIRTUAL_X0, row, column, (uint8_t *)&row, (uint8_t *)&column);
         inside = (row >= 0 && row < 4 && column >= 0 && column < 0xa0 - WIN_X);
         if (clicked) {
             answer = inside;

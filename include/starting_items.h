@@ -25,7 +25,7 @@ struct ItemTemplate {
 void GrantStartingSpells(Player *pl);
 void GiveStartingEquipment(Player *pl);
 void RedrawView(void);
-void FUN_20206(void);                   /* empty, unused */
+void StartingItemsStub(void);                   /* empty, unused */
 void EclReadOperands(int16_t count);
 int16_t EclEvalOperand(int16_t n);
 void EclStartArea(void);

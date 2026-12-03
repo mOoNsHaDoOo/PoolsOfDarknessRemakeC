@@ -11,7 +11,7 @@
 #define POD_PICTURE_SLOT
 #endif
 
-extern __far char FUN_2bff2[];          /* $2BFF2: not code (3 empty strings), in assembler */
+extern __far char LoadPictureEmptyStrings[];          /* $2BFF2: not code (3 empty strings), in assembler */
 void FreePicture(struct PictureSlot **handle);
 int32_t ReadPictureBlock(int16_t file);
 void SetPictureGroup(int16_t group);

@@ -4,7 +4,7 @@
 
 	include	"pod.i"
 
-	xdef	_FUN_2bff2
+	xdef	_LoadPictureEmptyStrings
 	xdef	_LAB_2bff3
 	xdef	_LAB_2bff4
 	xdef	_FmtLibraryName
@@ -17,14 +17,14 @@
 	section	text,code
 
 ;----------------------------------------------------------------------
-; _FUN_2bff2   [$2bff2]
+; _LoadPictureEmptyStrings   [$2bff2]
 ; called from: $7219c
 ; stack parameters: 4(sp) ptr
 ;----------------------------------------------------------------------
-_FUN_2bff2:
+_LoadPictureEmptyStrings:
 	ori.b	#0,d0
-_LAB_2bff3	equ	_FUN_2bff2+1
-_LAB_2bff4	equ	_FUN_2bff2+2
+_LAB_2bff3	equ	_LoadPictureEmptyStrings+1
+_LAB_2bff4	equ	_LoadPictureEmptyStrings+2
 
 ; _FreePicture [$2bff6-$2c020] is implemented in C (src/)
 
