@@ -28,7 +28,7 @@ void SpellSnakeCharm(void)
     SpellTargetCount = 0;
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if ((pl->creature_flags & CREATURE_SNAKE) && pl->active &&
-            !FindEffect(pl, EF_SNAKE_CHARMED, (uint8_t *)&found) &&
+            !FindEffect(pl, EF_SNAKE_CHARMED, &found) &&
             pl->hp <= CharmHitPoints) {
             CharmHitPoints -= pl->hp;
             SpellTargetCount++;
@@ -36,5 +36,5 @@ void SpellSnakeCharm(void)
         }
     }
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0,
-                        FormatText((int32_t)FmtSnakeCharmIsEffect, (int32_t)EffectNames[EF_CHARMED]));
+                        FormatText(FmtSnakeCharmIsEffect, EffectNames[EF_CHARMED]));
 }

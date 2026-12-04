@@ -31,7 +31,7 @@ void EffectInvisibleToAnimals(struct Player *pl, struct Effect *ef, int16_t remo
     struct Effect *found;
 
     if (!(uint8_t)removing && (pl->creature_flags & CREATURE_ANIMAL) &&
-        !FindEffect(pl, EF_SEES_INVISIBLE, (uint8_t *)&found))
+        !FindEffect(pl, EF_SEES_INVISIBLE, &found))
         HitRollValue -= 4;
 }
 
@@ -63,7 +63,7 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     from_x = CombatantX(pl);
     AnimateMissile(from_x, from_y, to_x, to_y, 4, 0x2d);
     if (!SavingThrow(ActionTarget, SAVE_VS_SPELL, 0) &&
-        !FindEffect(ActionTarget, EF_MIND_PROTECTED, (uint8_t *)&found))
+        !FindEffect(ActionTarget, EF_MIND_PROTECTED, &found))
         ApplySpellEffect(ActionTarget, EF_CONFUSED, RollDice(1, 10) + 2, (int8_t)pl->combat_side,
                          1, 1, 0, (uint8_t *)MsgStaresBlankly);
 }

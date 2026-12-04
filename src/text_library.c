@@ -72,7 +72,7 @@ void GlibReadText(int16_t group, int16_t entry, uint8_t *dest)
 int16_t ReadGlibItemCallback(int16_t file)
 {
     GlibItemSize = (int16_t)GlibFileSeekItem(file, GlibItemEntry);
-    if (GlibItemSize > 0 && FileRead(file, (int32_t)GlibItemDest, GlibItemSize) == GlibItemSize)
+    if (GlibItemSize > 0 && FileRead(file, GlibItemDest, GlibItemSize) == GlibItemSize)
         return 1;
     return 0;
 }
@@ -110,9 +110,9 @@ int32_t ReadDecodeTable(int16_t file)
         size = (int16_t)FileSize(file);
         DecodeTableBuffer = (uint8_t *)AllocBlockShort(size);
         if (DecodeTableBuffer == NULL) {
-            ShowError((int32_t)MsgDecodeOutOfMemory);
+            ShowError(MsgDecodeOutOfMemory);
             return 0;
         }
     }
-    return FileRead(file, (int32_t)DecodeTableBuffer, size) == size;
+    return FileRead(file, DecodeTableBuffer, size) == size;
 }

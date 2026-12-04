@@ -86,7 +86,7 @@ int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_
             return 0;
         if (++DriveOfDisk[slot] > MAX_DRIVE) {
             DriveOfDisk[slot] = 0;
-        } else if (DriveOfDisk[slot] == 2 && IsVolumeMounted((int32_t)TextDriveDF1b) < 1) {
+        } else if (DriveOfDisk[slot] == 2 && IsVolumeMounted(TextDriveDF1b) < 1) {
             DriveOfDisk[slot] = 0;
             tries--;
         }
@@ -122,7 +122,7 @@ char *ScanDirNextFiltered(uint8_t *is_dir)
         }
         if (ScanDirPattern == NULL)
             break;
-        ExtensionOf((uint8_t *)name, (int32_t)ext);
+        ExtensionOf((uint8_t *)name, ext);
         if (StringsEqualNoCase(ScanDirPattern, (uint8_t *)ext))
             break;
     }
@@ -136,7 +136,7 @@ char *ScanDirNextFiltered(uint8_t *is_dir)
  */
 void InitTileLibrary(void)
 {
-    RegisterLibSignature(TILE_SIGNATURE, (int32_t)InvertTileMaskCb);
+    RegisterLibSignature(TILE_SIGNATURE, InvertTileMaskCb);
     SetTileGroup(TILE_GROUP_ROWS);
 }
 
@@ -157,8 +157,8 @@ void LoadTileLibrary(int16_t disk, char *name, int16_t group)
     char path[79];
 
     strcpy(path, name);
-    SetFileExtension((uint8_t *)path, (int32_t)TileLibraryExt, 1);
-    LoadGlibFile((int8_t)disk, (int32_t)path, group);
+    SetFileExtension((uint8_t *)path, TileLibraryExt, 1);
+    LoadGlibFile((int8_t)disk, path, group);
 }
 
 /*
@@ -169,6 +169,6 @@ void AllocDBBuffer(int32_t size)
 {
     DBBuffer = (uint8_t *)AllocBlock(size);
     if (DBBuffer == NULL)
-        ShowError((int32_t)MsgNoMemoryDBInit);
+        ShowError(MsgNoMemoryDBInit);
     DBBufferSize = size;
 }

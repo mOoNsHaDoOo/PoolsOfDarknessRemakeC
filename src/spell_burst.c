@@ -183,7 +183,7 @@ void AnimateSpellBurst(int16_t radius, int16_t missile, int16_t sound)
             y = centre_y + (SineTable[angle] * ring_word + 50) / 100;
             if (x >= -9 && x <= 9 && y >= -9 && y <= 9) {
                 frame = (uint8_t)Random(4);
-                DrawMissileFrame(x + 9, y + 9, frame + MISSILE_FRAME, 4, (int32_t)CombatIconPic);
+                DrawMissileFrame(x + 9, y + 9, frame + MISSILE_FRAME, 4, CombatIconPic);
             }
         }
         UpdateScreen();

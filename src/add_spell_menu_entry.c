@@ -21,7 +21,7 @@ extern __far char FmtSpellLine[];        /* $4548B two strings */
 /* a new line at the end of the list (after last) */
 static struct TextLine *append_line(struct TextLine *last)
 {
-    PoolAlloc((uint8_t *)&last->next, sizeof(struct TextLine), TextListPool);
+    PoolAlloc((uint8_t *)&last->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
     return last->next;
 }
 
@@ -37,7 +37,7 @@ void AddSpellMenuEntry(int16_t entry)
     uint8_t spell = (uint8_t)entry & SPELL_ID_MASK;
 
     if (SpellMenuList == NULL) {
-        PoolAlloc((uint8_t *)&line, sizeof(struct TextLine), TextListPool);
+        PoolAlloc((uint8_t *)&line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
         SpellMenuList = line;
         last_level = 0;
         index = 0;
@@ -62,7 +62,7 @@ void AddSpellMenuEntry(int16_t entry)
         strcpy(line->text, MsgSelectedMark);
     else
         strcpy(line->text, MsgSpellIndent);
-    strcpy(line->text, (char *)FormatText((int32_t)FmtSpellLine, line->text, SpellNames[spell]));
+    strcpy(line->text, (char *)FormatText(FmtSpellLine, line->text, SpellNames[spell]));
     line->header = 0;
     SpellMenuIds[index] = spell;
 }

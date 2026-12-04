@@ -72,6 +72,6 @@ void StartSong(int16_t song)
     if (song < SongLibrary.song_count && song >= 0)
         StartSongVoices(song, 0);
     else
-        ShowError((int32_t)FmtSongOutOfRange, song, (int16_t)SongLibrary.song_count);
+        ShowError(FmtSongOutOfRange, song, (int16_t)SongLibrary.song_count);
     CurrentSong = current;
 }

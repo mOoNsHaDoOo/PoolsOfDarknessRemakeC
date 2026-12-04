@@ -14,6 +14,6 @@ extern __far char MsgIsFriendly[];      /* $40A20 */
  */
 void SpellFriends(void)
 {
-    ApplySpellToTargets(CastingSpell, RollDice(2, 4), 1, 0, 0, (int32_t)MsgIsFriendly);
+    ApplySpellToTargets(CastingSpell, RollDice(2, 4), 1, 0, 0, MsgIsFriendly);
     RecomputeStat(CurrentPlayer, AB_CHA);
 }

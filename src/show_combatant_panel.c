@@ -37,10 +37,10 @@ void PrintArmorClass(struct Player *pl, int16_t column, int16_t row)
     int16_t ac_below_zero = pl->armor_class - AC_ZERO;
 
     strcpy(text, (char *)ByteToText(Abs(pl->armor_class - AC_ZERO)));
-    StrCat((int32_t)text, (int32_t)MsgAcSpace);
+    StrCat(text, MsgAcSpace);
     if (ac_below_zero > 0)
-        strcpy(text, (char *)FormatText((int32_t)FmtNegativeAc, text));
-    PrintAt((uint8_t)column, (uint8_t)row, COLOUR_NORMAL, 0, (int32_t)text);
+        strcpy(text, (char *)FormatText(FmtNegativeAc, text));
+    PrintAt((uint8_t)column, (uint8_t)row, COLOUR_NORMAL, 0, text);
 }
 
 /*
@@ -57,11 +57,11 @@ void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t high
     if ((int8_t)highlight)
         colour = COLOUR_HIGHLIGHT;
     strcpy(text, (char *)ByteToText(pl->hp));
-    PrintAt((uint8_t)column, (uint8_t)row, colour, 0, (int32_t)text);
+    PrintAt((uint8_t)column, (uint8_t)row, colour, 0, text);
     if ((int8_t)show_max) {
-        length = (uint8_t)StrLength((int32_t)text);
+        length = (uint8_t)StrLength(text);
         PrintAt((uint8_t)column + length, (uint8_t)row, COLOUR_NORMAL, 0,
-                FormatText((int32_t)FmtMaxHitPoints, (uint16_t)pl->hp_max));
+                FormatText(FmtMaxHitPoints, (uint16_t)pl->hp_max));
     }
 }
 
@@ -83,10 +83,10 @@ void ShowCombatantPanel(struct Player *pl)
     row = 1;
     PlayerMessage(pl, (uint8_t *)MsgPanelBlank, row, 0);
     row++;
-    PrintAt(PANEL_LEFT, row + 1, COLOUR_NORMAL, 0, (int32_t)MsgPanelHitpoints);
+    PrintAt(PANEL_LEFT, row + 1, COLOUR_NORMAL, 0, MsgPanelHitpoints);
     PrintHitPoints(pl, 0x21, row + 1, 0, 0);
     row += 2;
-    PrintAt(PANEL_LEFT, row + 1, COLOUR_NORMAL, 0, (int32_t)MsgPanelAc);
+    PrintAt(PANEL_LEFT, row + 1, COLOUR_NORMAL, 0, MsgPanelAc);
     PrintArmorClass(pl, 0x1a, row + 1);
     TextRow = row + 1;
     weapon = pl->readied[0];
@@ -98,9 +98,9 @@ void ShowCombatantPanel(struct Player *pl)
     }
     row = TextRow + 1;
     if (!pl->active)
-        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, (int32_t)StatusNames[(int8_t)pl->status]);
+        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, StatusNames[(int8_t)pl->status]);
     else if (IsHelpless(pl))
-        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, (int32_t)MsgPanelHelpless);
+        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, MsgPanelHelpless);
     else if (pl->turn->spell > 0)
-        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, (int32_t)MsgPanelCasting);
+        PrintAt(PANEL_LEFT, row + 1, COLOUR_HIGHLIGHT, 0, MsgPanelCasting);
 }

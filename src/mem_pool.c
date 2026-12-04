@@ -209,7 +209,7 @@ void PoolAlloc(void *block, int16_t size, struct MemPool *pool)
     int16_t slot;
 
     if (size > pool->block_size) {
-        ShowError((int32_t)MsgNewSizeError, size, pool->block_size);
+        ShowError(MsgNewSizeError, size, pool->block_size);
         return;
     }
     /* the first byte of the bitmap with a free block */
@@ -219,7 +219,7 @@ void PoolAlloc(void *block, int16_t size, struct MemPool *pool)
         ;
     slot = index * 8 + bit;
     if (slot >= pool->blocks) {
-        ShowError((int32_t)MsgOutOfMemory, slot + 1, pool->blocks);
+        ShowError(MsgOutOfMemory, slot + 1, pool->blocks);
         *(uint8_t **)block = NULL;
         return;
     }

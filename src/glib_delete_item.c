@@ -21,7 +21,7 @@ void GlibDeleteItem(int16_t group, int16_t index)
 
     glib = ResourceAddr(group);
     if (index < 0 || GlibCount(glib) <= index)
-        ShowError((int32_t)MsgDeleteInvalidItem, index);
+        ShowError(MsgDeleteInvalidItem, index);
     size = GlibEntrySize(glib, index);
     MoveMem(glib, (uint8_t *)&header, sizeof(header));
     count = header.count--;

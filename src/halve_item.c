@@ -85,7 +85,7 @@ void HalveItem(struct Item *item)
     struct Item *copy;
 
     if (half == 0) {
-        ShowStatus((int32_t)MsgCannotHalve);
+        ShowStatus(MsgCannotHalve);
     } else if (item->type == ITEM_CONTAINER) {
         halve_bundle(item, half);
     } else {

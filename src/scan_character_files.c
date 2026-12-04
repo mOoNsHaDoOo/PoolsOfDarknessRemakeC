@@ -33,7 +33,7 @@ int32_t ReadCharFileName(int16_t file)
 {
     if (FileSeek(file, (int32_t)offsetof(struct Player, name), 0) < 0)
         return 0;
-    return FileRead(file, (int32_t)CharNameDest, NAME_SIZE) == NAME_SIZE;
+    return FileRead(file, CharNameDest, NAME_SIZE) == NAME_SIZE;
 }
 
 /*
@@ -42,7 +42,7 @@ int32_t ReadCharFileName(int16_t file)
  */
 int16_t ReadCharFileNameAt0(int16_t file)
 {
-    return FileRead(file, (int32_t)CharNameDest, NAME_SIZE) == NAME_SIZE;
+    return FileRead(file, CharNameDest, NAME_SIZE) == NAME_SIZE;
 }
 
 /*
@@ -53,7 +53,7 @@ int16_t ReadCharFileNameAt0(int16_t file)
 void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine **files)
 {
     struct TextLine *name_line, *file_line;
-    int32_t file_name;
+    char *file_name;
     int8_t first;
     uint8_t kind;
     char path[80];
@@ -62,25 +62,25 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
     *names = NULL;
     if (CharacterSource == SOURCE_IMPORT) {
         ImportPath = PathSecretDrawer;
-        if (!ScanDiskDirFirst(0, (int32_t)ImportPath, pattern, 1, 0)) {
+        if (!ScanDiskDirFirst(0, ImportPath, pattern, 1, 0)) {
             MenuInitEntries(1);
-            if (ChooseMenu((int32_t)MsgPlaceSecretDisk, (uint8_t *)OkExitMenuText, 0, 0) == ENTRY_EXIT)
+            if (ChooseMenu(MsgPlaceSecretDisk, (uint8_t *)OkExitMenuText, 0, 0) == ENTRY_EXIT)
                 return;
             ImportPath = PathDf0Save;
-            ScanDiskDirFirst(0, (int32_t)ImportPath, pattern, 1, 0);
+            ScanDiskDirFirst(0, ImportPath, pattern, 1, 0);
         }
     } else {
         ScanDiskDirFirst(DISK_SAVE, 0, pattern, 1, 0);
     }
 
     file_name = ScanDirNextFiltered(&kind);
-    if (file_name == 0)
+    if (file_name == NULL)
         return;
     first = 1;
     do {
         if (first) {
-            PoolAlloc((uint8_t *)&name_line, sizeof(struct TextLine), TextListPool);
-            PoolAlloc((uint8_t *)&file_line, sizeof(struct TextLine), TextListPool);
+            PoolAlloc((uint8_t *)&name_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc((uint8_t *)&file_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
             if (file_line == NULL) {
                 *names = NULL;
                 *files = NULL;
@@ -90,8 +90,8 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
             *names = name_line;
             first = 0;
         } else {
-            PoolAlloc((uint8_t *)&name_line->next, sizeof(struct TextLine), TextListPool);
-            PoolAlloc((uint8_t *)&file_line->next, sizeof(struct TextLine), TextListPool);
+            PoolAlloc((uint8_t *)&name_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc((uint8_t *)&file_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
             if (file_line->next == NULL) {
                 /* out of lines: the first ones are used again */
                 name_line->next = *names;
@@ -104,18 +104,18 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
         }
         SetMem((uint8_t *)name_line, sizeof(struct TextLine), 0);
         SetMem((uint8_t *)file_line, sizeof(struct TextLine), 0);
-        strcpy(file_line->text, (char *)file_name);
+        strcpy(file_line->text, file_name);
         CharNameDest = name_line;
         switch (CharacterSource) {
         case SOURCE_SAVE_DISK:
-            LoadFromDisk(DISK_SAVE, (uint8_t *)file_name, 0, (uint8_t *)ReadCharFileName);
+            LoadFromDisk(DISK_SAVE, file_name, 0, (uint8_t *)ReadCharFileName);
             break;
         case SOURCE_IMPORT:
             strcpy(path, ImportPath);
-            AppendPathPart((uint8_t *)path, file_name);
-            LoadFromDisk(0, (uint8_t *)path, 0, (uint8_t *)ReadCharFileNameAt0);
+            AppendPathPart(path, file_name);
+            LoadFromDisk(0, path, 0, (uint8_t *)ReadCharFileNameAt0);
             break;
         }
         file_name = ScanDirNextFiltered(&kind);
-    } while (file_name != 0);
+    } while (file_name != NULL);
 }

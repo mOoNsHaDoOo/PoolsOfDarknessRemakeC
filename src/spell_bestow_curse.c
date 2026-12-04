@@ -13,5 +13,5 @@ extern __far char MsgHasBeenCursed[];   /* $41968 */
  */
 void SpellBestowCurse(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgHasBeenCursed);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgHasBeenCursed);
 }

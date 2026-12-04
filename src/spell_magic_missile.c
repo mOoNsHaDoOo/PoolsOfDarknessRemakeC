@@ -22,7 +22,7 @@ void SpellMagicMissile(void)
 
     missiles2 = (uint8_t)SpellCasterLevel(CastingSpell, 0) + 1;
     damage = RollDamageDice(missiles2 / 2, 4);
-    ApplySpellToTargets(CastingSpell, 0, 0, damage + missiles2 / 2, 8, (int32_t)NoMsgMagicMissile);
+    ApplySpellToTargets(CastingSpell, 0, 0, damage + missiles2 / 2, 8, NoMsgMagicMissile);
 }
 
 /*
@@ -30,5 +30,5 @@ void SpellMagicMissile(void)
  */
 void SpellShield(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsShielded);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsShielded);
 }

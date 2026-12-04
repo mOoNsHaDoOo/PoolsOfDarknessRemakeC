@@ -26,10 +26,10 @@ void SpellPoison(void)
 
     if (CurrentPlayer->turn == NULL)
         return;
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 8, (int32_t)NoMsgPoison);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 8, NoMsgPoison);
     target = CurrentPlayer->turn->target;
     IncomingEffect = EF_POISON_ATTACK;
-    TriggerEvent(EVENT_ATTACKED, (uint8_t *)&target);
+    TriggerEvent(EVENT_ATTACKED, &target);
     if (IncomingEffect == EF_POISON_ATTACK)
         CallEffectHandler(EF_POISON_ATTACK, CurrentPlayer, NULL, 0);
 }
@@ -44,9 +44,9 @@ void SpellSticksToSnakes(void)
 
     if (FirstSpellTarget->highest_level < 6) {
         ApplySpellToTargets(CastingSpell, (uint8_t)SpellCasterLevel(CastingSpell, 1), 0, 0, 8,
-                            (int32_t)NoMsgSnakes);
-        if (FindEffect(FirstSpellTarget, EF_HARRASSED_BY_SNAKES, (uint8_t *)&snakes))
-            CallEffectHandler(EF_HARRASSED_BY_SNAKES, FirstSpellTarget, (Player *)snakes, 0);
+                            NoMsgSnakes);
+        if (FindEffect(FirstSpellTarget, EF_HARRASSED_BY_SNAKES, &snakes))
+            CallEffectHandler(EF_HARRASSED_BY_SNAKES, FirstSpellTarget, snakes, 0);
     } else if (!IsHelpless(FirstSpellTarget)) {
         PlayerMessage(FirstSpellTarget, (uint8_t *)MsgSmashesFlat, 10, 1);
     }

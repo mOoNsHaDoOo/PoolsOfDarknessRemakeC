@@ -94,13 +94,13 @@ void MemorizeMenu(void)
     listed = BuildSpellList(5);
     if (listed) {
         /* spells selected before: keep them or start again */
-        spell = ChooseSpell(5, 8, (uint8_t *)&cursor, (int32_t)&listed);
+        spell = ChooseSpell(5, 8, &cursor, &listed);
         if (spell == 0)
             CancelPendingMemorize(CurrentPlayer);
         else
             done = 1;
     } else {
-        ChooseSpell(5, 5, (uint8_t *)&cursor, (int32_t)&listed);
+        ChooseSpell(5, 5, &cursor, &listed);
         selected = 1;
     }
     cursor = -1;
@@ -112,7 +112,7 @@ void MemorizeMenu(void)
             PlayerMessage(CurrentPlayer, (uint8_t *)MsgCannotMemorize, 10, 1);
             continue;
         }
-        spell = ChooseSpell(1, 2, (uint8_t *)&cursor, (int32_t)&listed);
+        spell = ChooseSpell(1, 2, &cursor, &listed);
         if (spell == 0) {
             done = 1;
             continue;
@@ -131,7 +131,7 @@ void MemorizeMenu(void)
     if (cursor != -1) {
         /* the spells just selected: confirm them or clear them */
         cursor = -1;
-        spell = ChooseSpell(5, 8, (uint8_t *)&cursor, (int32_t)&listed);
+        spell = ChooseSpell(5, 8, &cursor, &listed);
         if (listed && spell == 0)
             CancelPendingMemorize(CurrentPlayer);
     }

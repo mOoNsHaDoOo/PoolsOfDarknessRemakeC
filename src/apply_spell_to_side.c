@@ -49,8 +49,8 @@ void ApplySpellToSide(int16_t side, char *message)
  */
 void SpellBless(void)
 {
-    int32_t message;
+    char *message;
 
-    message = FormatText((int32_t)FmtBlessIsEffect, (int32_t)EffectNames[EF_BLESSED]);
+    message = FormatText(FmtBlessIsEffect, EffectNames[EF_BLESSED]);
     ApplySpellToSide((int8_t)CurrentPlayer->combat_side, message);
 }

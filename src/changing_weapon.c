@@ -44,27 +44,27 @@ void EffectChangingWeaponPlus4(struct Player *pl, struct Effect *ef, int16_t rem
     switch (WeaponShape) {
     case 1:
         DamageAmount = RollDice(1, 10) + str_bonus + WEAPON_BONUS;
-        strcpy(text, (char *)FormatText((int32_t)FmtWeapon1, TextTwoHandedSword, TextPlus4));
+        strcpy(text, (char *)FormatText(FmtWeapon1, TextTwoHandedSword, TextPlus4));
         break;
     case 2:
         DamageAmount = RollDice(2, 4) + str_bonus + WEAPON_BONUS;
-        strcpy(text, (char *)FormatText((int32_t)FmtWeapon2, TextBastardSword, TextPlus4));
+        strcpy(text, (char *)FormatText(FmtWeapon2, TextBastardSword, TextPlus4));
         break;
     case 3:
         DamageAmount = RollDice(1, 8) + str_bonus + WEAPON_BONUS;
-        strcpy(text, (char *)FormatText((int32_t)FmtWeapon3, TextLongSword, TextPlus4));
+        strcpy(text, (char *)FormatText(FmtWeapon3, TextLongSword, TextPlus4));
         break;
     case 4:
         DamageAmount = RollDice(1, 8) + str_bonus + WEAPON_BONUS;
-        strcpy(text, (char *)FormatText((int32_t)FmtWeapon4, TextScimitar, TextPlus4));
+        strcpy(text, (char *)FormatText(FmtWeapon4, TextScimitar, TextPlus4));
         break;
     case 5:
         DamageAmount = RollDice(1, 4) + str_bonus + WEAPON_BONUS;
-        strcpy(text, (char *)FormatText((int32_t)FmtWeapon5, TextDagger, TextPlus4));
+        strcpy(text, (char *)FormatText(FmtWeapon5, TextDagger, TextPlus4));
         break;
     case 6:
         DamageAmount = RollDice(1, 6) + str_bonus + WEAPON_BONUS;
-        strcpy(text, (char *)FormatText((int32_t)FmtWeapon6, TextSpear, TextPlus4));
+        strcpy(text, (char *)FormatText(FmtWeapon6, TextSpear, TextPlus4));
         break;
     }
     PrintTextBox(0x17, 7, 0x26, 9, 10, 0, 1, (uint8_t *)text);

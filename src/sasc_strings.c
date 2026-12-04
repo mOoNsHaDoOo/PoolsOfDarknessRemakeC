@@ -107,7 +107,7 @@ void ParseCommandLine(struct PodStartupProcess *process, int32_t arg_length, cha
         StartupArgc++;
     }
     *out = '\0';
-    StartupArgv = (char **)AllocMem((int32_t)(StartupArgc + 1) * 4, 0);
+    StartupArgv = AllocMem((int32_t)(StartupArgc + 1) * 4, 0);
     if (StartupArgv == NULL) {
         StartupArgc = 0;
         return;
@@ -166,22 +166,22 @@ void OpenToolWindow(struct PodStartupProcess *process, struct PodWBStartup *mess
     char *window;
     int32_t file;
 
-    IconBase = (void *)OpenLibrary((int32_t)StrIconLibrary, 0);
+    IconBase = (void *)OpenLibrary(StrIconLibrary, 0);
     if (IconBase == NULL)
         return;
     icon = GetDiskObject(message->arg_list->name);
     if (icon != NULL) {
         window = FindToolType(icon->tool_types, StrWindowToolType);
         if (window != NULL) {
-            file = Open((int32_t)window, MODE_OLDFILE);
+            file = Open(window, MODE_OLDFILE);
             if (file != 0) {
                 process->console_task = ((struct PodFileHandle *)BADDR(file))->type;
                 process->cis = file;
-                process->cos = Open((int32_t)StrConsoleStar2, MODE_OLDFILE);
+                process->cos = Open(StrConsoleStar2, MODE_OLDFILE);
             }
         }
         FreeDiskObject(icon);
     }
-    CloseLibrary((int32_t)IconBase);
+    CloseLibrary(IconBase);
     IconBase = NULL;
 }

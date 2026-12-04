@@ -165,7 +165,7 @@ void TakePooledMoney(struct Player *pl, int32_t amount, int16_t coin_type)
     uint32_t room;
 
     if (WouldBeOverloaded(pl, amount, &room)) {
-        ShowStatus((int32_t)MsgOverloaded22);
+        ShowStatus(MsgOverloaded22);
         WaitShort();
         FlushKeys();
         return;

@@ -28,16 +28,16 @@ void AskAreYouSure(void)
     char question[41];
 
     if (CurrentPlayer != NULL) {
-        strcpy(question, (char *)FormatText((int32_t)FmtDropForever, CurrentPlayer->name));
+        strcpy(question, (char *)FormatText(FmtDropForever, CurrentPlayer->name));
         if (ASK_YES_NO(question, 0) && ASK_YES_NO(MsgDropSure, 0)) {
             if (!CurrentPlayer->active)
-                ShowStatus(FormatText((int32_t)FmtDumpedOutBack, CurrentPlayer->name));
+                ShowStatus(FormatText(FmtDumpedOutBack, CurrentPlayer->name));
             else
-                ShowStatus(FormatText((int32_t)FmtBidsFarewell, CurrentPlayer->name));
+                ShowStatus(FormatText(FmtBidsFarewell, CurrentPlayer->name));
             DeleteCharacterFile(CurrentPlayer);
             RemoveCurrentMember(0, 1);
         } else {
-            ShowStatus(FormatText((int32_t)FmtSighOfRelief, CurrentPlayer->name));
+            ShowStatus(FormatText(FmtSighOfRelief, CurrentPlayer->name));
         }
     }
     ShowPartyList(CurrentPlayer);

@@ -65,8 +65,8 @@ void AddAreaMonsterGroup(void)
     uint8_t max_count;
     uint8_t picture;
 
-    LoadMonster(AREA_MONSTER(GameVars->area_style), (uint8_t *)&monster,
-                (uint8_t *)&items, (uint8_t *)&effects);
+    LoadMonster(AREA_MONSTER(GameVars->area_style), &monster,
+                &items, &effects);
     monster->status = STATUS_MONSTER_GROUP;
     monster->control |= CONTROL_MONSTER;
     first_item = items;

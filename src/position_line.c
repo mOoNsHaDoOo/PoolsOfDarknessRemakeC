@@ -160,18 +160,18 @@ void ShowPositionLine(void)
     TwoDigits(GameVars->minutes_tens * 10 + GameVars->minutes, (uint8_t *)minutes);
     TwoDigits(GameVars->hours, (uint8_t *)hours);
     if (!GameVars->hide_coords)
-        FormatTo((int32_t)line, (int32_t)FmtCoordinates, (uint16_t)x, (uint16_t)y);
-    strcpy(line, (char *)FormatText((int32_t)FmtCoordsFacing, line,
+        FormatTo(line, FmtCoordinates, (uint16_t)x, (uint16_t)y);
+    strcpy(line, (char *)FormatText(FmtCoordsFacing, line,
                                     DirectionNames[PartyFacing].text, MsgFacingSpace));
-    StrCat((int32_t)line, (int32_t)MsgPositionSpace);
-    strcpy(line, (char *)FormatText((int32_t)FmtPositionTime, line, hours, minutes));
+    StrCat(line, MsgPositionSpace);
+    strcpy(line, (char *)FormatText(FmtPositionTime, line, hours, minutes));
     ClearTextArea(STATUS_LINE_LEFT, STATUS_LINE_ROW, 0x26, STATUS_LINE_ROW);
     if (GameMode == GM_CAMP)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,
-                FormatText((int32_t)FmtCamping, line, MsgCamping));
+                FormatText(FmtCamping, line, MsgCamping));
     else if (GameVars->flags & 1)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,
-                FormatText((int32_t)FmtSearching, line, MsgSearching));
+                FormatText(FmtSearching, line, MsgSearching));
     else
-        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0, (int32_t)line);
+        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0, line);
 }

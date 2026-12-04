@@ -57,7 +57,7 @@ int8_t MonsterTurn(struct Player *mon)
     tries = 0;
     going = 1;
     done = 0;
-    TriggerEvent(EVENT_TURN_START, (uint8_t *)&mon);
+    TriggerEvent(EVENT_TURN_START, &mon);
     if (mon->combat_side == 0 && BandageDying(1))
         mon->turn->initiative = 0;      /* a party member bandaged a friend */
     if (mon->turn->initiative == 0)
@@ -98,8 +98,8 @@ int8_t MonsterTurn(struct Player *mon)
             Combatants.map->sight_through = 0;
             my_y = CombatantY(mon);
             my_x = CombatantX(mon);
-            if (LineOfSight(my_x, my_y, (uint8_t *)&target_x, (int32_t)&target_y,
-                            (uint8_t *)&distance) &&
+            if (LineOfSight(my_x, my_y, (uint8_t *)&target_x, &target_y,
+                            &distance) &&
                 (distance >> 1) <= reach)
                 HasAmmunition = 1;
         }
@@ -142,7 +142,7 @@ int8_t MonsterTurn(struct Player *mon)
                 RecordAttack(mon, target);
                 ammo = NULL;
                 if (HasRangedWeapon(mon)) {
-                    HasAmmunition = GetAmmunition(mon, (uint8_t *)&ammo);
+                    HasAmmunition = GetAmmunition(mon, &ammo);
                     if (IsThrowingWeaponReadied(mon) && CombatantDistance(mon, target) == 1)
                         ammo = NULL;    /* next to the target: strikes with it */
                 }
@@ -187,9 +187,9 @@ int8_t CheckCombatHotkeys(struct Player *mon)
         case KEY_RETURN:
             MagicOn = !MagicOn;
             if (MagicOn)
-                ShowStatus((int32_t)MsgMagicOn);
+                ShowStatus(MsgMagicOn);
             else
-                ShowStatus((int32_t)MsgMagicOff);
+                ShowStatus(MsgMagicOff);
             break;
         case KEY_CTRL_X:
             GodsIntervene();

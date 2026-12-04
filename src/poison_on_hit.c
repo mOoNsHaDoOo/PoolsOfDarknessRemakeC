@@ -122,8 +122,8 @@ void PoisonOnHit(struct Player *pl, int16_t save_bonus)
     ActionTarget = pl->turn->target;
     saved = SavingThrow(ActionTarget, SAVE_VS_POISON, (int8_t)save_bonus);
     ApplySpellEffect(ActionTarget, EF_POISONED, 0, 0xff, 0, 1, saved,
-                     (uint8_t *)FormatText((int32_t)FmtIsPoisoned, EffectNames[EF_POISONED]));
+                     (uint8_t *)FormatText(FmtIsPoisoned, EffectNames[EF_POISONED]));
     WaitShort();
-    if (FindEffect(ActionTarget, EF_POISONED, (uint8_t *)&found))
-        KnockOut(ActionTarget, STATUS_DEAD, (int32_t)MsgIsKilled5);
+    if (FindEffect(ActionTarget, EF_POISONED, &found))
+        KnockOut(ActionTarget, STATUS_DEAD, MsgIsKilled5);
 }

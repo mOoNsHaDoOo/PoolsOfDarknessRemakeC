@@ -13,5 +13,5 @@ extern __far char MsgIsFireResistant[]; /* $40CB4 */
  */
 void SpellResistFire(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsFireResistant);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsFireResistant);
 }

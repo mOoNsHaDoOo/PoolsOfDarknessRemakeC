@@ -28,9 +28,9 @@ static void scribe(struct Player *pl, struct Item *scroll, uint8_t slot_value, c
     uint8_t spell = slot_value & SPELL_ID_MASK;
 
     pl->known_spells[(spell - 1) / 8] |= BitMasks[(spell - 1) % 8];
-    RemoveItemSpell(pl, (struct Player *)scroll, spell);
+    RemoveItemSpell(pl, scroll, spell);
     PrintRestTime(0);
-    CastSpellMessage(pl, (int32_t)msg, spell);
+    CastSpellMessage(pl, msg, spell);
 }
 
 /*

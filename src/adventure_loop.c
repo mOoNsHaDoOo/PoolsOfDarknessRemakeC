@@ -340,7 +340,7 @@ void EclPartyStrength(void)
 void EclPartySurprise(void)
 {
     EclPC++;
-    ClearMem((int32_t)EclCompareFlags, 4);
+    ClearMem(EclCompareFlags, 4);
     if (AskYesNo((uint8_t *)EmptyTextPtr))
         EclCompareFlags[CMP_EQUAL] = 1;
     else
@@ -395,7 +395,7 @@ void EclJournalEntry(void)
     entry = EclEvalOperand(1);
     TextRow = 17;
     TextColumn = 1;
-    strcpy(text, (char *)FormatText((int32_t)FmtJournalEntry, ByteToText(entry)));
+    strcpy(text, (char *)FormatText(FmtJournalEntry, ByteToText(entry)));
     PrintTextBox(1, 17, 38, 22, 10, 0, 1, (uint8_t *)text);
     strcpy(text, ContinueChoiceText);
     EclHorizontalChoice((uint8_t *)EmptyChoiceTitle4, (uint8_t *)text, 1, (int8_t)YesNoKeys);

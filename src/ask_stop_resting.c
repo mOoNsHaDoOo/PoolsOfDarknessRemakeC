@@ -147,7 +147,7 @@ int8_t AskStopResting(int16_t show)
                 if (RollDice(1, 100) <= (int16_t)GameVars->rest_encounter_chance) {
                     ClearMessageArea();
                     PrintRestTime(0);
-                    PrintAt(1, 0x13, 0xf, 0, (int32_t)MsgReposeInterrupted);
+                    PrintAt(1, 0x13, 0xf, 0, MsgReposeInterrupted);
                     stop = 1;
                     interrupted = 1;
                     WaitGameSpeed();

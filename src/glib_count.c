@@ -15,7 +15,7 @@ int16_t GlibCount(void *glib)
 
     MoveMem(glib, (uint8_t *)&header, sizeof(header));
     if (header.magic != GLIB_MAGIC) {
-        ShowError((int32_t)MsgLBCountBadLib);
+        ShowError(MsgLBCountBadLib);
         return 0;
     }
     return header.count;

@@ -57,7 +57,7 @@ void InitBlockMemory(int16_t min_kb, int16_t max_kb)
     ResourceMemEnd = area + size;
     ResourceTable[0] = area;
     if (area == NULL || ((int32_t)min_kb << 10) > size)
-        ShowError((int32_t)MsgNoFarMemory);
+        ShowError(MsgNoFarMemory);
     ResourceMinFree = size;
     MemoryPurgeCount = 0;
     GroupPurgeCount = 0;

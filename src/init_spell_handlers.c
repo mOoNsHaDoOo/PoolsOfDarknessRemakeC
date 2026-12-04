@@ -303,9 +303,9 @@ int8_t SpellListMenu(int16_t mode, int16_t *selection)
 
     chosen_line = NULL;
     do {
-        key = ListMenu((int32_t)title, (int32_t)prompt, 1, 5, 0x26, rows,
-                       (struct Player *)SpellMenuList, has_exit, exit_entry,
-                       &list_flag, (uint8_t *)selection, (uint8_t *)&chosen_line);
+        key = ListMenu(title, prompt, 1, 5, 0x26, rows,
+                       SpellMenuList, has_exit, exit_entry,
+                       &list_flag, selection, &chosen_line);
     } while (key != 0 && key != 1 && key != KEY_ESC);
 
     /* the chosen line's number among the spell lines (headers skipped) */
@@ -317,6 +317,6 @@ int8_t SpellListMenu(int16_t mode, int16_t *selection)
     spell = (key == 0) ? SpellMenuIds[index] : 0;
     if ((uint8_t)mode == LIST_SCRIBE)
         SelectedSpellItem = SpellMenuItems[index];
-    MenuFree((uint8_t *)&SpellMenuList);
+    MenuFree(&SpellMenuList);
     return (int8_t)spell;
 }

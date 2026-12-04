@@ -73,7 +73,7 @@ void EclExit(void)
     EclPC++;
     while (EclReturnStack != NULL) {
         next = EclReturnStack->next;
-        PoolFree((int32_t)EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
+        PoolFree(EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack = next;
     }
     TextRow = 17;
@@ -270,7 +270,7 @@ void EclLoadMonster(void)
 
     copy = NULL;
     id = (uint8_t)EclEvalOperand(1);
-    LoadMonster(id, (uint8_t *)&monster, (uint8_t *)&proto_items, (uint8_t *)&proto_effects);
+    LoadMonster(id, &monster, &proto_items, &proto_effects);
 
     if (monster->combat_side == SIDE_MONSTERS && GameVars->difficulty > 0 &&
         GameVars->difficulty < 6) {

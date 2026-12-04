@@ -75,7 +75,7 @@ void SpellDispelMagic(void)
             else
                 DispelChance = 50;
             if (RollDice(1, 100) <= (int16_t)DispelChance) {
-                RemoveEffect(target, ef->type, (Player *)ef);
+                RemoveEffect(target, ef->type, ef);
                 dispelled = 1;
             }
         }

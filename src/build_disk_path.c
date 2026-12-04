@@ -26,7 +26,7 @@ int32_t ReadFileToEnd(int16_t file)
 {
     uint8_t buffer[512];
 
-    while (FileRead(file, (int32_t)buffer, sizeof(buffer)) > 0)
+    while (FileRead(file, buffer, sizeof(buffer)) > 0)
         ;
     return 1;
 }
@@ -51,9 +51,9 @@ void BuildDiskPath(char *path, int16_t disk, int16_t drive, char *name)
     }
     if (UseDiskVolumes) {
         if (d == DISK_SAVE) {
-            StrCat((int32_t)path, (int32_t)TextSaveVolume);
+            StrCat(path, TextSaveVolume);
         } else if (d > ' ') {
-            StrCat((int32_t)path, (int32_t)TextDiskVolume);
+            StrCat(path, TextDiskVolume);
             path[(int16_t)strlen(path) - 1] = d;
         }
     }

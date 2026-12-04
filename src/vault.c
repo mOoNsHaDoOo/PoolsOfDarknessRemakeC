@@ -51,7 +51,7 @@ extern uint8_t  VaultHasItems;            /* $779D2 */
 extern uint16_t  VaultItemCountVar;        /* $7502C */
 extern uint8_t *VaultMenuText;                /* $73592 entries of the vault menu */
 extern uint16_t  LoadedFrame;                /* $7385A frame loaded ($FFFF none) */
-extern uint8_t *GenFramePicture;          /* $7502E */
+extern struct PictureSlot *GenFramePicture; /* $7502E */
 
 extern __far char VaultTitle[];         /* $4DF06 "" */
 extern __far char GenFrameName[];       /* $4E1B8 */
@@ -67,7 +67,7 @@ void FreeVaultItems(void)
 {
     struct Item *inner, *item;
 
-    ClearMem((int32_t)PooledMoney, MONEY_SIZE);
+    ClearMem(PooledMoney, MONEY_SIZE);
     for (FreeingItem = TreasureItems; FreeingItem != NULL; ) {
         if (FreeingItem->type == ITEM_CONTAINER) {
             inner = FreeingItem->contents;
@@ -75,13 +75,13 @@ void FreeVaultItems(void)
                 if (inner != NULL) {
                     item = inner;
                     inner = inner->contents;
-                    PoolFree((int32_t)item, sizeof(struct Item), &ItemPool);
+                    PoolFree(item, sizeof(struct Item), &ItemPool);
                 }
             }
         }
         item = FreeingItem;
         FreeingItem = FreeingItem->next;
-        PoolFree((int32_t)item, sizeof(struct Item), &ItemPool);
+        PoolFree(item, sizeof(struct Item), &ItemPool);
     }
     TreasureItems = NULL;
 }
@@ -115,31 +115,31 @@ int32_t WriteVault(int16_t file)
     struct Item *item, *inner;
     int16_t written;
 
-    if (FileWrite(file, (int32_t)PooledMoney, MONEY_SIZE) != MONEY_SIZE)
+    if (FileWrite(file, PooledMoney, MONEY_SIZE) != MONEY_SIZE)
         return 0;
     header.count = 0;
     for (item = TreasureItems; item != NULL; item = item->next)
         header.count++;
     header.marker = 0xffff;
     written = 0;
-    if (FileWrite(file, (int32_t)&header, sizeof(header)) != sizeof(header))
+    if (FileWrite(file, &header, sizeof(header)) != sizeof(header))
         return 0;
     for (item = TreasureItems; item != NULL; item = item->next) {
-        if (FileWrite(file, (int32_t)&item->type, ITEM_RECORD) != ITEM_RECORD)
+        if (FileWrite(file, &item->type, ITEM_RECORD) != ITEM_RECORD)
             return 0;
         written++;
         if (item->type == ITEM_CONTAINER) {
             inner = item;
             for (LoopCounter = 1; LoopCounter <= (int16_t)item->quantity; LoopCounter++) {
                 inner = inner->contents;
-                if (FileWrite(file, (int32_t)&inner->type, ITEM_RECORD) != ITEM_RECORD)
+                if (FileWrite(file, &inner->type, ITEM_RECORD) != ITEM_RECORD)
                     return 0;
                 written++;
             }
         }
     }
     if (written < VAULT_ITEMS
-        && FileWrite(file, (int32_t)ItemDataBlock, (VAULT_ITEMS - written) * ITEM_RECORD)
+        && FileWrite(file, ItemDataBlock, (VAULT_ITEMS - written) * ITEM_RECORD)
            != (int16_t)((VAULT_ITEMS - written) * ITEM_RECORD))
         return 0;
     FreeVaultItems();
@@ -161,16 +161,16 @@ int32_t ReadVault(int16_t file)
     uint16_t count = 0;
 
     FreeVaultItems();
-    if (FileRead(file, (int32_t)PooledMoney, MONEY_SIZE) != MONEY_SIZE)
+    if (FileRead(file, PooledMoney, MONEY_SIZE) != MONEY_SIZE)
         return 0;
     VaultHasItems = 0;
-    if (FileRead(file, (int32_t)&header, sizeof(header)) != sizeof(header))
+    if (FileRead(file, &header, sizeof(header)) != sizeof(header))
         return 0;
     failed = 0;
     last = NULL;
     for (; header.count != 0 && !failed; header.count--) {
         SetMem((uint8_t *)&record, sizeof(record), 0);
-        if (FileRead(file, (int32_t)&record.type, ITEM_RECORD) != ITEM_RECORD)
+        if (FileRead(file, &record.type, ITEM_RECORD) != ITEM_RECORD)
             failed = 1;
         if (failed)
             continue;
@@ -191,7 +191,7 @@ int32_t ReadVault(int16_t file)
         inner = last;
         for (LoopCounter = 1; LoopCounter <= (int16_t)last->quantity && !failed; LoopCounter++) {
             SetMem((uint8_t *)&record, sizeof(record), 0);
-            if (FileRead(file, (int32_t)&record.type, ITEM_RECORD) != ITEM_RECORD)
+            if (FileRead(file, &record.type, ITEM_RECORD) != ITEM_RECORD)
                 failed = 1;
             if (failed) {
                 last->quantity = LoopCounter - 1;
@@ -234,7 +234,7 @@ void VaultMenu(void)
     done = 0;
     highlight = 1;
     do {
-        ClearMem((int32_t)MenuEntries, sizeof(MenuEntries));
+        ClearMem(MenuEntries, sizeof(MenuEntries));
         entries = 0;
         MenuAddEntry(VAULT_VIEW, &entries);
         TreasureAvailable(&TreasureHasMoney, &VaultHasItems);
@@ -249,7 +249,7 @@ void VaultMenu(void)
         MenuAddEntry(VAULT_EXIT, &entries);
         MenuSelection = highlight;
         SetMenuMode(2);
-        choice = WaitContinue((int32_t)VaultTitle, VaultMenuText, 1, 0);
+        choice = WaitContinue(VaultTitle, VaultMenuText, 1, 0);
         highlight = MenuSelection;
         if (SpecialChoiceFlag && choice == KEY_ESC) {
             SpecialChoiceFlag = 0;
@@ -272,7 +272,7 @@ void VaultMenu(void)
                 ClearTextArea(1, 17, 38, 22);
                 break;
             case VAULT_DROP:
-                DropItemToVault((int32_t)&redraw);
+                DropItemToVault(&redraw);
                 RedrawScreen();
                 break;
             case VAULT_EXIT:
@@ -401,7 +401,7 @@ void DrawTextOnlyFrame(void)
 void ShowGenFrame(void)
 {
     SetPictureGroup(FRAME_GROUP);
-    LoadPicture((uint8_t *)GenFrameName, 1, 0, 0, (uint8_t *)&GenFramePicture);
+    LoadPicture((uint8_t *)GenFrameName, 1, 0, 0, &GenFramePicture);
     DrawOnFrontScreen(0);
     ClearTextArea(1, 1, 38, 13);
     DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_TOP);
@@ -410,7 +410,7 @@ void ShowGenFrame(void)
     DrawPictureAtCell(0, 0, GenFramePicture);
     SetCurrentPicture(NULL);
     InvalidateMenuBar();
-    FreePicture((uint8_t *)&GenFramePicture);
+    FreePicture(&GenFramePicture);
 }
 
 /*

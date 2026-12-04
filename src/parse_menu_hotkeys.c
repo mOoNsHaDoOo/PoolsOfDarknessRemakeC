@@ -26,13 +26,13 @@ void ParseMenuHotkeys(char *text, char *hotkeys, uint8_t *count)
 
     *hotkeys = '\0';
     *count = 0;
-    for (i = 0; StrLength((int32_t)text) > i; i++) {
+    for (i = 0; StrLength(text) > i; i++) {
         c = (int8_t)text[i];
         if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))
             text[i] += 0x20;
         if (text[i] == HOTKEY_MARK) {
             DeleteChars((uint8_t *)text, i + 1, 1);
-            FormatTo((int32_t)hotkeys, (int32_t)FmtAppendHotkey, (int32_t)hotkeys, (int8_t)text[i]);
+            FormatTo(hotkeys, FmtAppendHotkey, hotkeys, (int8_t)text[i]);
             (*count)++;
         }
     }

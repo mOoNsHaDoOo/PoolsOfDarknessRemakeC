@@ -26,7 +26,7 @@ void SpellCureLightWounds(void)
  */
 void SpellCauseLightWounds(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(1, 8), 8, (int32_t)NoMsgCauseLight);
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(1, 8), 8, NoMsgCauseLight);
 }
 
 /*
@@ -35,5 +35,5 @@ void SpellCauseLightWounds(void)
  */
 void SpellDetection(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgDetectAffected);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgDetectAffected);
 }

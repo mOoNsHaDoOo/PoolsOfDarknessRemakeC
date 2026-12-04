@@ -29,7 +29,7 @@ extern __far char MsgScrollsDropped[];   /* $35B74 */
 /* reads the file part of an item; true on an error */
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return FileRead(file, (int32_t)&it->type, ITEM_FILE_PART) != ITEM_FILE_PART;
+    return FileRead(file, &it->type, ITEM_FILE_PART) != ITEM_FILE_PART;
 }
 
 /*
@@ -41,8 +41,8 @@ void DeleteCharacterFile(struct Player *pl)
 
     strcpy(file_name, pl->name);
     MakeFileName((uint8_t *)file_name);
-    SetFileExtension((uint8_t *)file_name, (int32_t)ExtCharacter, 1);
-    TryLoadFile(DISK_SAVE, (int32_t)file_name, ACCESS_DELETE, NULL);
+    SetFileExtension((uint8_t *)file_name, ExtCharacter, 1);
+    TryLoadFile(DISK_SAVE, file_name, ACCESS_DELETE, NULL);
 }
 
 /*
@@ -62,7 +62,7 @@ int8_t ReadCharacterFile(int16_t file)
     int8_t dropped;
     uint8_t skip[ITEM_FILE_PART];
 
-    error = FileRead(file, (int32_t)LoadTarget, sizeof(struct Player)) != sizeof(struct Player);
+    error = FileRead(file, LoadTarget, sizeof(struct Player)) != sizeof(struct Player);
     if (error)
         return 0;
     scrolls_read = 0;
@@ -101,13 +101,13 @@ int8_t ReadCharacterFile(int16_t file)
             dropped = 1;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (!error)
-                    error = FileRead(file, (int32_t)skip, ITEM_FILE_PART) != ITEM_FILE_PART;
+                    error = FileRead(file, skip, ITEM_FILE_PART) != ITEM_FILE_PART;
             }
             if (prev != NULL) {
-                PoolFree((int32_t)prev->next, sizeof(struct Item), &ItemPool);
+                PoolFree(prev->next, sizeof(struct Item), &ItemPool);
                 prev->next = NULL;
             } else {
-                PoolFree((int32_t)LoadTarget->items, sizeof(struct Item), &ItemPool);
+                PoolFree(LoadTarget->items, sizeof(struct Item), &ItemPool);
                 LoadTarget->items = NULL;
             }
             it = prev;
@@ -139,13 +139,13 @@ int8_t ReadCharacterFile(int16_t file)
                     if (scroll != NULL) {
                         gone = scroll;
                         scroll = scroll->contents;
-                        PoolFree((int32_t)gone, sizeof(struct Item), &ItemPool);
+                        PoolFree(gone, sizeof(struct Item), &ItemPool);
                     }
                 }
             }
             gone = it;
             it = it->next;
-            PoolFree((int32_t)gone, sizeof(struct Item), &ItemPool);
+            PoolFree(gone, sizeof(struct Item), &ItemPool);
         }
         LoadTarget->items = NULL;
     }
@@ -163,7 +163,7 @@ int8_t ReadCharacterFile(int16_t file)
                 PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
                 ef = LoadTarget->effects;
             }
-            error = FileRead(file, (int32_t)ef, sizeof(struct Effect)) != sizeof(struct Effect);
+            error = FileRead(file, ef, sizeof(struct Effect)) != sizeof(struct Effect);
             more = (int32_t)ef->next;
             ef->next = NULL;
         }
@@ -171,7 +171,7 @@ int8_t ReadCharacterFile(int16_t file)
             for (ef = LoadTarget->effects; ef != NULL; ) {
                 ef_gone = ef;
                 ef = ef->next;
-                PoolFree((int32_t)ef_gone, sizeof(struct Effect), &EffectPool);
+                PoolFree(ef_gone, sizeof(struct Effect), &EffectPool);
             }
             LoadTarget->effects = NULL;
         }
@@ -179,6 +179,6 @@ int8_t ReadCharacterFile(int16_t file)
     LoadTarget->turn = NULL;
     LoadTarget->next = NULL;
     if (!error && dropped)
-        ShowMessageLine((int32_t)MsgScrollsDropped, 4, 0);
+        ShowMessageLine(MsgScrollsDropped, 4, 0);
     return !error;
 }

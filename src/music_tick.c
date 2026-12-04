@@ -162,7 +162,7 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
         if (DiskPromptHook != NULL)
             DiskPromptHook(k, d, EmptyDiskPrompt);
         else
-            PrintMessageNoWait((int32_t)EmptyDiskPrompt2);
+            PrintMessageNoWait(EmptyDiskPrompt2);
         SelectDrawBuffer(SavedDrawBuffer);
         break;
     case DISK_INSERT:
@@ -175,14 +175,14 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
                 what = TextSaveDisk;
             else
                 what = FmtDiskLetter;   /* its %c is the disk letter, below */
-            FormatTo((int32_t)text, (int32_t)FmtInsertDisk, what);
+            FormatTo(text, FmtInsertDisk, what);
         } else {
-            FormatTo((int32_t)text, (int32_t)FmtFileNotFound, file);
+            FormatTo(text, FmtFileNotFound, file);
         }
         break;
     case DISK_ERROR:
         what = (d != 0) ? TextWrite : TextRead;
-        FormatTo((int32_t)text, (int32_t)FmtDiskError, what);
+        FormatTo(text, FmtDiskError, what);
         break;
     }
     if (k != DISK_RESTORE) {
@@ -191,6 +191,6 @@ void AskForDisk(int16_t kind, int16_t disk, char *file)
         if (DiskPromptHook != NULL)
             DiskPromptHook(k, d, text);
         else
-            PrintMessageNoWait((int32_t)text, (int16_t)d);
+            PrintMessageNoWait(text, (int16_t)d);
     }
 }

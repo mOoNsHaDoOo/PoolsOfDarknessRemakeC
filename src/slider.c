@@ -84,14 +84,14 @@ int16_t SliderKnobPos(Gadget *slider, int16_t value)
 {
     int16_t start, other, end, unused;
 
-    VirtualToPixel(slider->x, slider->y, (uint8_t *)&start, (uint8_t *)&other);
+    VirtualToPixel(slider->x, slider->y, &start, &other);
     if (VERTICAL(slider)) {
-        VirtualOffsetToPixel(start, other, 0, slider->width + VIRTUAL_REL, (uint8_t *)&unused,
-                  (uint8_t *)&end);
+        VirtualOffsetToPixel(start, other, 0, slider->width + VIRTUAL_REL, &unused,
+                  &end);
         start = other;
     } else {
-        VirtualOffsetToPixel(start, other, slider->width + VIRTUAL_REL, 0, (uint8_t *)&end,
-                  (uint8_t *)&unused);
+        VirtualOffsetToPixel(start, other, slider->width + VIRTUAL_REL, 0, &end,
+                  &unused);
     }
     if (slider->height > 1)
         return (int16_t)(start + (int32_t)value * (end - start) / (slider->height - 1));
@@ -120,13 +120,13 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos)
                 y -= y % 3;
             else
                 y &= ~1;
-            VirtualToPixel(0, slider->y + slider->width, (uint8_t *)&unused, (uint8_t *)&bottom);
+            VirtualToPixel(0, slider->y + slider->width, &unused, &bottom);
             if (y >= bottom)
-                VirtualOffsetToPixel(x, y, 0, VIRTUAL_REL - 1, (uint8_t *)&x, (uint8_t *)&y);
+                VirtualOffsetToPixel(x, y, 0, VIRTUAL_REL - 1, &x, &y);
             DrawVerticalSlider(x, y, 0, 0x2c, 2);
         } else {
             x = old_pos;
-            VirtualOffsetToPixel(old_pos, VIRTUAL_REL, VIRTUAL_REL + 4, 0, (uint8_t *)&x, (uint8_t *)&y);
+            VirtualOffsetToPixel(old_pos, VIRTUAL_REL, VIRTUAL_REL + 4, 0, &x, &y);
             SetClipRect(old_pos, VIRTUAL_REL, x, VIRTUAL_REL + 0xa0);
             DrawResourcePicture(slider->x, slider->y, (int16_t)slider->image >> 10,
                                 slider->image & 0x3ff);
@@ -183,14 +183,14 @@ int8_t SliderArrowRepeat(Gadget *slider, int16_t x, int16_t y, int16_t picture, 
     inside = 1;
     if (picture >= 0) {
         DrawResourcePicture(x, y, 0, picture + 1);
-        ImageScreenRect(x, y, 0, picture, (uint8_t *)&left, (uint8_t *)&top, (int32_t)&right,
-                        (int32_t)&bottom);
+        ImageScreenRect(x, y, 0, picture, &left, &top, &right,
+                        &bottom);
     } else if (VERTICAL(slider)) {
-        VirtualToPixel(slider->x, x, (uint8_t *)&left, (uint8_t *)&top);
-        VirtualToPixel(slider->x + 6, y, (uint8_t *)&right, (uint8_t *)&bottom);
+        VirtualToPixel(slider->x, x, &left, &top);
+        VirtualToPixel(slider->x + 6, y, &right, &bottom);
     } else {
-        VirtualToPixel(x, slider->y, (uint8_t *)&left, (uint8_t *)&top);
-        VirtualToPixel(y, slider->y + 6, (uint8_t *)&right, (uint8_t *)&bottom);
+        VirtualToPixel(x, slider->y, &left, &top);
+        VirtualToPixel(y, slider->y + 6, &right, &bottom);
     }
     next = GetTicks();
     mouse_x = left;
@@ -215,18 +215,18 @@ int8_t SliderArrowRepeat(Gadget *slider, int16_t x, int16_t y, int16_t picture, 
                     if (step < 0)
                         bottom = value;
                     else
-                        VirtualOffsetToPixel(0, value, 0, VIRTUAL_REL + 4, (uint8_t *)&value,
-                                  (uint8_t *)&top);
+                        VirtualOffsetToPixel(0, value, 0, VIRTUAL_REL + 4, &value,
+                                  &top);
                 } else {
                     if (step < 0)
                         right = value;
                     else
-                        VirtualOffsetToPixel(value, 0, VIRTUAL_REL + 4, 0, (uint8_t *)&left,
-                                  (uint8_t *)&value);
+                        VirtualOffsetToPixel(value, 0, VIRTUAL_REL + 4, 0, &left,
+                                  &value);
                 }
             }
         }
-    } while (!InputMouseRelease((int32_t)&mouse_x, (int32_t)&mouse_y));
+    } while (!InputMouseRelease(&mouse_x, &mouse_y));
     if (inside && picture >= 0)
         DrawResourcePicture(x, y, 0, picture);
     return inside;
@@ -248,22 +248,22 @@ int8_t SliderDragKnob(Gadget *slider, int16_t grab_offset)
     int8_t released;
 
     if (VERTICAL(slider)) {
-        VirtualToPixel(slider->x - 8, slider->y - 20, (uint8_t *)&left, (uint8_t *)&top);
-        VirtualToPixel(slider->x + 14, slider->y + slider->width + 20, (uint8_t *)&right,
-                       (uint8_t *)&bottom);
-        VirtualToPixel(0, slider->y, (uint8_t *)&unused, (uint8_t *)&min);
-        VirtualToPixel(0, slider->y + slider->width, (uint8_t *)&unused, (uint8_t *)&max);
-        VirtualToPixel(slider->x, 0, (uint8_t *)&unused, (uint8_t *)&pos);
+        VirtualToPixel(slider->x - 8, slider->y - 20, &left, &top);
+        VirtualToPixel(slider->x + 14, slider->y + slider->width + 20, &right,
+                       &bottom);
+        VirtualToPixel(0, slider->y, &unused, &min);
+        VirtualToPixel(0, slider->y + slider->width, &unused, &max);
+        VirtualToPixel(slider->x, 0, &unused, &pos);
     } else {
-        VirtualToPixel(slider->x - 20, slider->y - 6, (uint8_t *)&left, (uint8_t *)&top);
-        VirtualToPixel(slider->x + slider->width + 20, slider->y + 10, (uint8_t *)&right,
-                       (uint8_t *)&bottom);
-        VirtualToPixel(slider->x, 0, (uint8_t *)&min, (uint8_t *)&unused);
-        VirtualToPixel(slider->x + slider->width, 0, (uint8_t *)&max, (uint8_t *)&unused);
+        VirtualToPixel(slider->x - 20, slider->y - 6, &left, &top);
+        VirtualToPixel(slider->x + slider->width + 20, slider->y + 10, &right,
+                       &bottom);
+        VirtualToPixel(slider->x, 0, &min, &unused);
+        VirtualToPixel(slider->x + slider->width, 0, &max, &unused);
     }
     start = drawn = SliderKnobPos(slider, *(int16_t *)slider->value);
     do {
-        released = InputMouseRelease((int32_t)&mouse_x, (int32_t)&mouse_y);
+        released = InputMouseRelease(&mouse_x, &mouse_y);
         if (mouse_x < left || mouse_x >= right || mouse_y < top || mouse_y >= bottom) {
             pos = start;
         } else {
@@ -328,13 +328,13 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
         break;
 
     case GMSG_HIT:
-        VirtualDistance(slider->x, slider->y, arg1, arg2, (uint8_t *)&dx, (uint8_t *)&dy);
+        VirtualDistance(slider->x, slider->y, arg1, arg2, &dx, &dy);
         if (vertical)
             return dx >= 0 && dx < 4 && dy >= -6 && dy < slider->width + 10;
         return dx >= -6 && dx < slider->width + 10 && dy >= 0 && dy < 4;
 
     case GMSG_TRACK:
-        VirtualDistance(slider->x, slider->y, arg1, arg2, (uint8_t *)&dx, (uint8_t *)&dy);
+        VirtualDistance(slider->x, slider->y, arg1, arg2, &dx, &dy);
         if (vertical) {
             if (dy < 0) {
                 result = (*(CODE *)SliderArrowRepeat)(slider, slider->x, slider->y - 6,
@@ -347,7 +347,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *(int16_t *)slider->value);
-            VirtualOffsetToPixel(0, knob, 0, VIRTUAL_REL + 4, (uint8_t *)&unused, (uint8_t *)&end);
+            VirtualOffsetToPixel(0, knob, 0, VIRTUAL_REL + 4, &unused, &end);
             arg1 = arg2;
             start = slider->y;
         } else {
@@ -362,7 +362,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                 return BYTE_RESULT(result);
             }
             knob = SliderKnobPos(slider, *(int16_t *)slider->value);
-            VirtualOffsetToPixel(knob, 0, VIRTUAL_REL + 4, 0, (uint8_t *)&end, (uint8_t *)&unused);
+            VirtualOffsetToPixel(knob, 0, VIRTUAL_REL + 4, 0, &end, &unused);
             start = slider->x;
         }
         /* arg1: the mouse along the slider; before the knob, on it, after */
@@ -501,13 +501,13 @@ void OpenInput(void)
     ShiftHeld = 0;
     port = CreatePort(NULL, 0);
     InputRequest = CreateStdIO(port);
-    OpenDevice((int32_t)StrInputDevice, 0, (int32_t)InputRequest, 0);
+    OpenDevice(StrInputDevice, 0, InputRequest, 0);
     InputInterrupt.data = NULL;
     InputInterrupt.code = (void *)InputHandlerEntry;
     InputInterrupt.pri = INPUT_HANDLER_PRI;
     InputRequest->command = IND_ADDHANDLER;
     InputRequest->data = &InputInterrupt;
-    DoIO((int32_t)InputRequest);
+    DoIO(InputRequest);
     PointerImage = (struct PointerSprite *)AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
     BlankPointerData = (struct PointerSprite *)AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
     SetPointerImage(NULL);

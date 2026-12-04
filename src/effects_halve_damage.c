@@ -47,5 +47,5 @@ void EffectSlainByItemType4A(struct Player *pl, struct Effect *ef, int16_t remov
     struct Item *weapon = CurrentWeaponItem(CurrentPlayer);
 
     if (weapon != NULL && weapon->type == ITEM_TYPE_SLAYER)
-        KnockOut(pl, STATUS_DEAD, (int32_t)MsgIsSlain);
+        KnockOut(pl, STATUS_DEAD, MsgIsSlain);
 }
