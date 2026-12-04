@@ -61,7 +61,7 @@ uint8_t *ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info)
         image = GlibEntryAddr(glib, entry);
     else
         image = glib;
-    MoveMem(image, (uint8_t *)info, sizeof(struct ImageInfo));
+    MoveMem(image, info, sizeof(struct ImageInfo));
     return image + sizeof(struct ImageInfo);
 }
 
@@ -73,7 +73,7 @@ uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_siz
 {
     uint16_t sizes[2];
 
-    MoveMem(data, (uint8_t *)sizes, sizeof(sizes));
+    MoveMem(data, sizes, sizeof(sizes));
     *packed_size = sizes[0];
     *plane_size = sizes[1];
     return data + 4;
@@ -149,7 +149,7 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
         if (!(width & 1) && !(skip & 1) && !((x >> PixelByteShift()) & 1)) {
             for (p = 0; p < planes; p++) {
                 SelectPlane(p);
-                BlitCopy((int32_t)data, rows, width, skip);
+                BlitCopy(data, rows, width, skip);
                 data += plane_size;
             }
         } else {
@@ -167,7 +167,7 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
             for (p = 0; p < planes; p++) {
                 data += plane_size;
                 SelectPlane(p);
-                BlitMasked((int32_t)data, (int32_t)mask, rows, width, skip);
+                BlitMasked(data, mask, rows, width, skip);
             }
         } else if (planes >= 4) {
             DrawPackedImage(data, plane_size, rows, width, skip, planes);
@@ -176,7 +176,7 @@ void DrawImageBits(uint8_t *data, int16_t y, int16_t x, int16_t plane_size, int1
             for (p = 0; p < planes; p++) {
                 data += plane_size;
                 SelectPlane(p);
-                PutMaskedBlock(data, (int32_t)mask, rows, width, skip);
+                PutMaskedBlock(data, mask, rows, width, skip);
             }
         }
         break;
@@ -220,10 +220,10 @@ void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t pla
         line_size <<= 2;
     visible = width - skip_left - skip_right;
     while (--skip_top >= 0)
-        data = (uint8_t *)UnpackBits(data, line, line_size);
+        data = UnpackBits(data, line, line_size);
     if (planes == 4) {
         while (--rows >= 0) {
-            data = (uint8_t *)UnpackBits(data, line, line_size);
+            data = UnpackBits(data, line, line_size);
             SetDrawPos(y++, x);
             ChunkyToPlanar4(line, chunky_planes[0], CHUNKY_STRIDE, line_size);
             for (p = 0; p < planes; p++) {
@@ -233,7 +233,7 @@ void DrawRLEImage(int16_t y, int16_t x, int16_t rows, int16_t width, int16_t pla
         }
     } else {
         while (--rows >= 0) {
-            data = (uint8_t *)UnpackBits(data, line, line_size);
+            data = UnpackBits(data, line, line_size);
             SetDrawPos(y++, x);
             if (planes < 4)
                 planes = 4;     /* sic: 4 planes are drawn from the line */
@@ -310,7 +310,7 @@ void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, i
             SelectPlane(p);
             SetDrawPos(y, x);
             UnpackRleClipped(skip_top, height, skip_left, width - skip_left - skip_right,
-                             (int32_t)packed, data);
+                             packed, data);
             data += (uint16_t)plane_size;
         }
     } else if ((uint8_t)format == IMG_RLE) {
@@ -340,7 +340,7 @@ void DrawPicture(int16_t y, int16_t x, uint8_t *glib, int16_t entry)
     uint8_t *data;
     int16_t count, i;
 
-    VirtualToPixel(y, x, (uint8_t *)&y, (uint8_t *)&x);
+    VirtualToPixel(y, x, &y, &x);
     data = ImageHeader(glib, entry, &info);
     if (data == NULL)
         return;
@@ -349,7 +349,7 @@ void DrawPicture(int16_t y, int16_t x, uint8_t *glib, int16_t entry)
     if (KIND(info.format) == IMG_COMPOSITE) {
         count = 1;
         for (i = 0; i < count; i++) {
-            MoveMem(data, (uint8_t *)&part, sizeof(part));
+            MoveMem(data, &part, sizeof(part));
             data += sizeof(part);
             DrawPicture(y + part.dy, x + part.dx, glib, part.entry);
             count = part.count;
@@ -398,7 +398,7 @@ void ImageScreenRect(int16_t y, int16_t x, int16_t res, int16_t entry, int16_t *
 
     if (ImageHeader(ResourceAddr(res), entry, &info) == NULL)
         return;
-    VirtualToPixel(y, x, (uint8_t *)&y, (uint8_t *)&x);
+    VirtualToPixel(y, x, &y, &x);
     x -= info.x_origin;
     y -= info.y_origin;
     y_end = y + info.height;
@@ -437,7 +437,7 @@ void SetPointerFromImage(int16_t res, int16_t entry)
         info.width = (uint8_t)MinWord(info.width, ScreenWidth() > 400 ? 32 : 16);
         copy_size = (int16_t)sizeof(CustomPointerImage.image) / PlaneCount();
     }
-    SetMem((uint8_t *)&CustomPointerImage, sizeof(CustomPointerImage), 0);
+    SetMem(&CustomPointerImage, sizeof(CustomPointerImage), 0);
     CustomPointerImage.hot_y = (uint8_t)info.y_origin;
     CustomPointerImage.hot_x = (uint8_t)info.x_origin;
     CustomPointerImage.height = (uint8_t)info.height;
@@ -451,7 +451,7 @@ void SetPointerFromImage(int16_t res, int16_t entry)
             SetMem(CustomPointerImage.planes[p], copy_size, 0);
         data += plane_size;
     }
-    SetPointerImage((uint8_t *)&CustomPointerImage);
+    SetPointerImage((struct PointerPicture *)&CustomPointerImage);  /* same data, console_input.h view */
 }
 
 /*
@@ -470,12 +470,12 @@ void LoadResourcePalette(int16_t res, int16_t entry, int16_t swap, ...)
     if (data == NULL)
         return;
     if (KIND(info.format) != IMG_PALETTE) {
-        ShowError((int32_t)FmtInvalidPalette, res, entry);
+        ShowError(FmtInvalidPalette, res, entry);
         return;
     }
     MoveMem(data, palette, sizeof(palette));
     if ((int8_t)swap)
-        SetPaletteSwap((int32_t)palette);
+        SetPaletteSwap(palette);
     else
-        SetPalette((int32_t)palette);
+        SetPalette(palette);
 }

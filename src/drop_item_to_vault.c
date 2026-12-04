@@ -39,7 +39,7 @@ enum { ITEM_READY, ITEM_USE, ITEM_TRADE, ITEM_DEPOSIT, ITEM_DROP, ITEM_HALVE,
 
 static void show_box(char *text)
 {
-    PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 4, 0, 1, (uint8_t *)text);
+    PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 4, 0, 1, text);
 }
 
 /* PrintItemName takes the owner as two words (high, low) */
@@ -101,28 +101,28 @@ static void deposit_item(struct Player *pl, struct Item *item, uint8_t *redraw_l
         ;
     PRINT_ITEM_NAME(pl, item, 0, 0, 0, 0);
     if (GameMode == GM_VAULT) {
-        show_box((char *)FormatText((int32_t)MsgLeftInVault, item));
+        show_box(FormatText(MsgLeftInVault, item));
         SetVaultItemCount(VaultItemCount() + pieces);
         WaitShort();
         /* a copy of the item at the end of the vault list */
         if (TreasureItems == NULL) {
-            PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&TreasureItems, sizeof(struct Item), &ItemPool);
             FreeingItem = TreasureItems;
         } else {
-            PoolAlloc((uint8_t *)&FreeingItem->next, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&FreeingItem->next, sizeof(struct Item), &ItemPool);
             FreeingItem = FreeingItem->next;
         }
         *FreeingItem = *item;
         FreeingItem->next = NULL;
         if (item->type == ITEM_CONTAINER)
             item->contents = NULL;          /* the scrolls go with the copy */
-        DestroyItem(pl, (Player *)item);
+        DestroyItem(pl, item);
         *redraw_list = 1;
     } else {
-        show_box((char *)FormatText((int32_t)MsgItemGoneForever, item));
+        show_box(FormatText(MsgItemGoneForever, item));
         /* (the original pushes one more word, 1, that AskYesNo ignores) */
-        if (AskYesNo((uint8_t *)MsgDropIt)) {
-            DestroyItem(CurrentPlayer, (Player *)item);
+        if (AskYesNo(MsgDropIt)) {
+            DestroyItem(CurrentPlayer, item);
             *redraw_list = 1;
         }
     }
@@ -156,17 +156,17 @@ void DropItemToVault(uint8_t *done)
             if (redraw_frame || ItemScreenDirty) {
                 DrawTextOnlyFrame();
                 PrintPlayerName(pl, 1, 1, 1);
-                PrintAt(StrLength((int32_t)pl->name) + 4, 1, 10, 0, (int32_t)TextItems);
-                PrintAt(1, 3, 15, 0, (int32_t)TextReadyItem);
+                PrintAt(StrLength(pl->name) + 4, 1, 10, 0, TextItems);
+                PrintAt(1, 3, 15, 0, TextReadyItem);
                 redraw_list = 1;
                 redraw_frame = 0;
                 ItemScreenDirty = 0;
             }
             MenuSelection = highlight;
             selected = item;
-            choice = ListMenu((int32_t)EmptyTextPtr, (int32_t)ItemMenuText, 1, 5, 0x26, 0x16,
-                              (Player *)pl->items, 1, 8, &redraw_list, (uint8_t *)&top,
-                              (uint8_t *)&selected);
+            choice = ListMenu(EmptyTextPtr, ItemMenuText, 1, 5, 0x26, 0x16,
+                              (TextLine *)pl->items, 1, 8, &redraw_list, &top,
+                              (TextLine **)&selected);  /* an Item starts as a TextLine */
             item = selected;
             highlight = MenuSelection;
             if (SpecialChoiceFlag && choice == KEY_ESC)
@@ -179,7 +179,7 @@ void DropItemToVault(uint8_t *done)
                     break;
                 case ITEM_USE:
                     if (!item->readied) {
-                        ShowStatus((int32_t)TextMustBeReadied);
+                        ShowStatus(TextMustBeReadied);
                         choice = 0xff;
                     } else if (ItemHoldsSpells(item) ||
                                (item->spell_slot[2] != 0 && item->spell_slot[3] < 0x80)) {
@@ -192,26 +192,26 @@ void DropItemToVault(uint8_t *done)
                     }
                     break;
                 case ITEM_TRADE:
-                    if (AskLoseScrollSpells((Player *)item))
+                    if (AskLoseScrollSpells(item))
                         TradeItem(item);
                     else
                         choice = 0xff;
                     redraw_frame = 1;
                     break;
                 case ITEM_DEPOSIT:
-                    if (AskLoseScrollSpells((Player *)item))
+                    if (AskLoseScrollSpells(item))
                         deposit_item(pl, item, &redraw_list);
                     else
                         choice = 0xff;
                     break;
                 case ITEM_DROP:
-                    if (AskLoseScrollSpells((Player *)item)) {
+                    if (AskLoseScrollSpells(item)) {
                         PRINT_ITEM_NAME(pl, item, 0, 0, 0, 0);
-                        show_box((char *)FormatText((int32_t)FmtThreeStrings3, TextYour, item,
+                        show_box(FormatText(FmtThreeStrings3, TextYour, item,
                                                     TextGoneForever));
                         /* (the original pushes one more word, 0, that AskYesNo ignores) */
-                        if (AskYesNo((uint8_t *)TextLoseIt)) {
-                            DestroyItem(CurrentPlayer, (Player *)item);
+                        if (AskYesNo(TextLoseIt)) {
+                            DestroyItem(CurrentPlayer, item);
                             redraw_list = 1;
                         }
                         ClearTextArea(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM);
@@ -226,7 +226,7 @@ void DropItemToVault(uint8_t *done)
                     JoinItems(item);
                     break;
                 case ITEM_SELL:
-                    if (AskLoseScrollSpells((Player *)item))
+                    if (AskLoseScrollSpells(item))
                         SellItem(item);
                     else
                         choice = 0xff;

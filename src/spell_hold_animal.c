@@ -24,5 +24,5 @@ void SpellHoldAnimal(void)
     case 3:  save_modifier = -1; break;
     default: save_modifier = 0;  break;
     }
-    AffectSpellTargets(save_modifier, (int32_t)MsgIsHeld2);
+    AffectSpellTargets(save_modifier, MsgIsHeld2);
 }

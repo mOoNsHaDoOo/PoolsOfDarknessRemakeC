@@ -32,7 +32,7 @@ int8_t ForceFlee(struct Player *mon)
     mon->turn->fleeing = 0;
     if (mon->turn->forced_flee) {
         mon->turn->fleeing = 1;
-        PlayerMessage(mon, (uint8_t *)MsgForcedToFlee, 10, 1);
+        PlayerMessage(mon, MsgForcedToFlee, 10, 1);
         return result;
     }
     if (!(mon->control & CONTROL_AI))
@@ -40,14 +40,14 @@ int8_t ForceFlee(struct Player *mon)
 
     /* its own morale against the hit points it has lost (in %) */
     MoraleValue = (uint8_t)((mon->control & 0x7f) * 2);
-    TriggerEvent(EVENT_MORALE, (uint8_t *)&mon);
+    TriggerEvent(EVENT_MORALE, &mon);
     if (100 - (int16_t)(mon->hp * 100) / (int16_t)mon->hp_max <= (int16_t)MoraleValue &&
         MoraleValue != 0)
         return result;
 
     /* the strength of its side against the monsters' morale of the area */
     MoraleValue = EnemyStrength;
-    TriggerEvent(EVENT_MORALE, (uint8_t *)&mon);
+    TriggerEvent(EVENT_MORALE, &mon);
     if (100 - (int16_t)GameVars->monster_morale <= (int16_t)MoraleValue &&
         MoraleValue != 0 && mon->combat_side != 0)
         return result;
@@ -56,7 +56,7 @@ int8_t ForceFlee(struct Player *mon)
     if ((uint8_t)ComputeMovement(mon) / 2 >= side_movement) {
         mon->turn->fleeing = 1;
     } else if (mon->ability[AB_INT].current >= MIN_INT_SURRENDER) {
-        LeaveCombat(mon, LEAVE_SURRENDER, (int32_t)MsgSurrenders);
+        LeaveCombat(mon, LEAVE_SURRENDER, MsgSurrenders);
         result = ResetCombatTurn(mon);
     }
     return result;

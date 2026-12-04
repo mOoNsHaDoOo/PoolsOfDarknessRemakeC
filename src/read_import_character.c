@@ -43,7 +43,7 @@ extern __far char MsgScrollsDropped2[];  /* $35FC6 */
 
 static int8_t read_item(int16_t file, struct Item *it)
 {
-    return FileRead(file, (int32_t)it, sizeof(struct Item)) != sizeof(struct Item);
+    return FileRead(file, it, sizeof(struct Item)) != sizeof(struct Item);
 }
 
 /* the scroll gets the type and name words of this game */
@@ -71,7 +71,7 @@ void LoadPcCharacter(char *file_name, struct Player *pl)
 
     strcpy(name, file_name);
     LoadTarget = pl;
-    LoadFromDisk(DISK_SAVE, (uint8_t *)name, 0, (uint8_t *)ReadCharacterFile);
+    LoadFromDisk(DISK_SAVE, name, 0, (uint8_t *)ReadCharacterFile);
 }
 
 /*
@@ -84,7 +84,7 @@ void LoadImportCharacter(char *file_name, struct Player *pl)
     LoadTarget = pl;
     strcpy(path, ImportPath);
     AppendPathPart(path, file_name);
-    LoadFromDisk(0, (uint8_t *)path, 0, (uint8_t *)ReadImportCharacter);
+    LoadFromDisk(0, path, 0, (uint8_t *)ReadImportCharacter);
 }
 
 /*
@@ -94,20 +94,20 @@ void LoadImportCharacter(char *file_name, struct Player *pl)
  */
 int8_t ReadImportCharacter(int16_t file)
 {
-    uint8_t record[IMPORT_RECORD];
+    struct ImportRecord record;
     struct Item skip;
     int8_t error;
     int8_t fix_stats = 0;
     uint8_t scrolls_read;
     int8_t any_dropped, drop_now, last, first;
-    int32_t more;
+    struct Item *more;
     struct Item *it, *prev, *scroll;
     struct Effect *ef;
 
-    error = FileRead(file, (int32_t)record, IMPORT_RECORD) != IMPORT_RECORD;
+    error = FileRead(file, &record, IMPORT_RECORD) != IMPORT_RECORD;
     if (error)
         return 0;
-    ConvertImportCharacter(record, LoadTarget);
+    ConvertImportCharacter(&record, LoadTarget);
 
     /* the items */
     scrolls_read = 0;
@@ -117,14 +117,14 @@ int8_t ReadImportCharacter(int16_t file)
     first = 1;
     it = NULL;
     prev = NULL;
-    more = (int32_t)LoadTarget->items;
-    while (more != 0 && !error && !last) {
+    more = LoadTarget->items;
+    while (more != NULL && !error && !last) {
         if (first) {
-            PoolAlloc((uint8_t *)&LoadTarget->items, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&LoadTarget->items, sizeof(struct Item), &ItemPool);
             error = read_item(file, LoadTarget->items);
             it = LoadTarget->items;
         } else {
-            PoolAlloc((uint8_t *)&it->next, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&it->next, sizeof(struct Item), &ItemPool);
             error = read_item(file, it->next);
             prev = it;
             it = it->next;
@@ -141,13 +141,13 @@ int8_t ReadImportCharacter(int16_t file)
                     if (!error)
                         error = read_item(file, &skip);
                 }
-                PoolFree((int32_t)it, sizeof(struct Item), &ItemPool);
+                PoolFree(it, sizeof(struct Item), &ItemPool);
             } else {
                 first = 0;
                 for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                     if (error)
                         continue;
-                    PoolAlloc((uint8_t *)&scroll->contents, sizeof(struct Item), &ItemPool);
+                    PoolAlloc(&scroll->contents, sizeof(struct Item), &ItemPool);
                     error = read_item(file, scroll->contents);
                     if (!error) {
                         scroll = scroll->contents;
@@ -156,7 +156,7 @@ int8_t ReadImportCharacter(int16_t file)
                         convert_scroll(scroll);
                         scrolls_read++;
                     } else {
-                        PoolFree((int32_t)scroll->contents, sizeof(struct Item), &ItemPool);
+                        PoolFree(scroll->contents, sizeof(struct Item), &ItemPool);
                         scroll->contents = NULL;
                     }
                 }
@@ -176,24 +176,24 @@ int8_t ReadImportCharacter(int16_t file)
                     prev->next = NULL;
             }
         } else {
-            more = (int32_t)it->next;
+            more = it->next;
         }
     }
 
     /* the effects */
     if (LoadTarget->effects != NULL && !error) {
-        PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
-        error = FileRead(file, (int32_t)LoadTarget->effects, sizeof(struct Effect)) !=
+        PoolAlloc(&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
+        error = FileRead(file, LoadTarget->effects, sizeof(struct Effect)) !=
                 sizeof(struct Effect);
         for (ef = LoadTarget->effects; ef->next != NULL && !error; ef = ef->next) {
-            PoolAlloc((uint8_t *)&ef->next, sizeof(struct Effect), &EffectPool);
-            error = FileRead(file, (int32_t)ef->next, sizeof(struct Effect)) != sizeof(struct Effect);
+            PoolAlloc(&ef->next, sizeof(struct Effect), &EffectPool);
+            error = FileRead(file, ef->next, sizeof(struct Effect)) != sizeof(struct Effect);
         }
     }
     LoadTarget->turn = NULL;
     LoadTarget->next = NULL;
     if (!error && any_dropped)
-        ShowMessageLine((int32_t)MsgScrollsDropped2, 4, 0);
+        ShowMessageLine(MsgScrollsDropped2, 4, 0);
     if (!error) {
         for (it = LoadTarget->items; it != NULL; it = it->next) {
             if (it->type == TYPE_SPECIAL_48 && it->spell_slot[3] == EFFECT_83) {

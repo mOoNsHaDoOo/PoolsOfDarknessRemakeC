@@ -10,17 +10,17 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t *AskSourceText;  /* $73366 "add from where?" */
-extern uint8_t *AddTitleText;  /* $7336A "add a character:" */
-extern uint8_t *AddMenuText;  /* $73522 its entries */
+extern char *AskSourceText;  /* $73366 "add from where?" */
+extern char *AddTitleText;  /* $7336A "add a character:" */
+extern char *AddMenuText;  /* $73522 its entries */
 /* the builtin of SAS/C that reads a register (dos.h: getreg) */
 extern long __builtin_getreg(int);
 #define REG_D2  2
 
 /* functions called with more (or other) arguments than their generated
  * prototypes show */
-typedef void (*LoadCharacterFn)(uint8_t *file, struct Player *pl, int16_t a, int16_t b);
-typedef void (*FreeMenuPairFn)(struct TextLine *names, uint8_t *files);
+typedef void (*LoadCharacterFn)(char *file, struct Player *pl, int16_t a, int16_t b);
+typedef void (*FreeMenuPairFn)(struct TextLine *names, struct TextLine *files);
 
 extern __far char FmtInParty[];         /* $283BA "* %s" */
 extern __far char FmtAdded[];           /* $283BF "* %s" */
@@ -45,7 +45,7 @@ int8_t IsNameInParty(char *name)
     struct Player *pl;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (StringsEqualNoCase((uint8_t *)pl->name, (uint8_t *)name))
+        if (StringsEqualNoCase(pl->name, name))
             return 1;
     }
     return 0;
@@ -67,7 +67,7 @@ void AddCharacterMenu(void)
     uint8_t players = (uint8_t)__builtin_getreg(REG_D2);    /* see above */
     uint8_t rangers;
     int8_t choice;
-    uint8_t *file;
+    char *file;
     struct Player *member;
     struct {
         uint8_t pad;
@@ -75,13 +75,13 @@ void AddCharacterMenu(void)
         int16_t selected;          /* ListMenu: line chosen */
         struct Player *pl;      /* the character being added */
         struct TextLine *line;  /* ListMenu: the line chosen */
-        uint8_t *files;           /* file names, one per line */
+        struct TextLine *files; /* file names, one per line */
         struct TextLine *names; /* the list shown */
     } v;
 
     ClearTextArea(1, 1, 0x26, 0x16);
     MenuInitEntries(2);
-    choice = ChooseMenu((int32_t)AskSourceText, SourceMenuText, 0, 0);
+    choice = ChooseMenu(AskSourceText, (char *)SourceMenuText, 0, 0);  /* pod_vars.h: uint8_t * */
     if (SpecialChoiceFlag && choice == KEY_ESC)
         choice = SOURCE_EXIT;
     switch ((uint8_t)choice) {
@@ -98,7 +98,7 @@ void AddCharacterMenu(void)
         break;
     }
 
-    ListCharacterFiles((uint8_t *)&v.names, (uint8_t *)&v.files, 0);
+    ListCharacterFiles(&v.names, &v.files, 0);
     if (v.names == NULL)
         return;
     v.line = v.names;
@@ -106,22 +106,22 @@ void AddCharacterMenu(void)
     do {
         for (v.line = v.names; v.line != NULL; v.line = v.line->next) {
             if (IsNameInParty(v.line->text))
-                strcpy(v.line->text, (char *)FormatText((int32_t)FmtInParty, v.line));
+                strcpy(v.line->text, FormatText(FmtInParty, v.line));
         }
         v.redraw = 1;
         MenuInitEntries(1);
-        choice = ListMenu((int32_t)AddTitleText, (int32_t)AddMenuText, 1, 2, 0x26, 0x16,
-                          (struct Player *)v.names, 1, 0,
-                          &v.redraw, (uint8_t *)&v.selected, (uint8_t *)&v.line);
+        choice = ListMenu(AddTitleText, AddMenuText, 1, 2, 0x26, 0x16,
+                          v.names, 1, 0,
+                          &v.redraw, &v.selected, &v.line);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             choice = ADD_EXIT;
         if (choice != ADD_CHOSEN || v.line->text[0] == MARK_IN_PARTY)
             continue;
 
-        PoolAlloc((uint8_t *)&v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
-        file = (uint8_t *)MenuEntryAt(v.selected, v.files);
+        PoolAlloc(&v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
+        file = MenuEntryAt(v.selected, v.files)->text;
         ((LoadCharacterFn)LoadCharacter)(file, v.pl, 0, 1);
-        strcpy(v.line->text, (char *)FormatText((int32_t)FmtAdded, v.line));
+        strcpy(v.line->text, FormatText(FmtAdded, v.line));
         players = 0;
         if (PartyList == NULL) {
             GameVars->party_count = 0;
@@ -147,8 +147,8 @@ void AddCharacterMenu(void)
             continue;
         }
         if (v.pl->level[CL_RANGER] > 0 && rangers >= MAX_RANGERS)
-            ShowStatus((int32_t)MsgTooManyRangers);
-        PoolFree((int32_t)v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
+            ShowStatus(MsgTooManyRangers);
+        PoolFree(v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
     } while (choice != ADD_EXIT && players < MAX_PLAYER_CHARACTERS &&
              GameVars->party_count < MAX_PARTY);
     ((FreeMenuPairFn)FreeMenuPair)(v.names, v.files);

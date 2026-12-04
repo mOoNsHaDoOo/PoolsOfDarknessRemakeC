@@ -37,7 +37,7 @@ void TranslateImageColours(uint8_t *glib, int16_t entry, uint8_t *map)
     uint8_t *data;
     int16_t plane_size;
 
-    data = (uint8_t *)ImageHeader(glib, entry, &info);
+    data = ImageHeader(glib, entry, &info);
     if (data == NULL)
         return;
     CopyColourMap(map, map_copy);
@@ -45,7 +45,7 @@ void TranslateImageColours(uint8_t *glib, int16_t entry, uint8_t *map)
     if ((info.format & 0x0f) == IMG_MASKED)
         data += plane_size;
     else if ((info.format & 0x0f) != IMG_PLANES && (info.format & 0x0f) != IMG_TRANSPARENT)
-        ShowError((int32_t)FmtInvalidClrTran, (int16_t)info.format);
+        ShowError(FmtInvalidClrTran, (int16_t)info.format);
     if (PlaneCount() == 5 && (info.format & 0xf0) == 0xe0)
         TranslatePlanes5(data, plane_size, plane_size, map_copy);
     else

@@ -45,7 +45,7 @@ int8_t EclAttackHits(Player *target, int16_t bonus)
     CriticalHit = HitRollValue > CRITICAL_ABOVE;
     if (HitRollValue == 20)
         HitRollValue = ROLL_NATURAL_20;
-    TriggerEvent(EV_ATTACKED, (uint8_t *)&target);
+    TriggerEvent(EV_ATTACKED, &target);
     if (HitRollValue < 0)
         return hit;
     if (HitRollValue + (uint8_t)bonus > target->armor_class)
@@ -105,11 +105,11 @@ int8_t AttackRoll(Player *attacker, Player *target, int16_t needed)
 int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
 {
     int8_t kind = (int8_t)type;
-    uint8_t found[4];
+    struct Effect *found;
 
     SaveSucceeded = 1;
     SaveRollValue = (uint8_t)RollDice(1, 20);
-    if (FindEffect(pl, EF_DOOMED, found))
+    if (FindEffect(pl, EF_DOOMED, &found))
         SaveRollValue = 1;
     switch ((uint8_t)SaveRollValue) {
     case 1:
@@ -121,7 +121,7 @@ int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus)
     default:
         SaveRollValue = SaveRollValue + pl->save_bonus + (int8_t)bonus;
         SavingThrowType = kind;
-        TriggerEvent(EV_SAVING_THROW, (uint8_t *)&pl);
+        TriggerEvent(EV_SAVING_THROW, &pl);
         SaveSucceeded = (uint8_t)SaveRollValue >= pl->saving_throw[kind];   /* unsigned here */
         break;
     }
@@ -163,7 +163,7 @@ void AddEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_
     struct Effect *eff;
     struct Effect *last;
 
-    PoolAlloc((uint8_t *)&eff, sizeof(struct Effect), &EffectPool);
+    PoolAlloc(&eff, sizeof(struct Effect), &EffectPool);
     if (pl->effects == NULL) {
         pl->effects = eff;
     } else {
@@ -211,9 +211,9 @@ void LeaveCombat(Player *pl, int16_t status, char *message)
  */
 void RemoveInvisibility(Player *pl)
 {
-    Player *eff;
+    struct Effect *eff;
 
-    while (FindEffect(pl, EF_INVISIBLE_SPELL, (uint8_t *)&eff))
+    while (FindEffect(pl, EF_INVISIBLE_SPELL, &eff))
         RemoveEffect(pl, EF_INVISIBLE_SPELL, eff);
 }
 
@@ -225,11 +225,11 @@ void RemoveInvisibility(Player *pl)
 void DropEffects(Player *pl)
 {
     uint8_t i;
-    uint8_t found[4];
+    struct Effect *found;
 
     for (i = 1; i <= 15; i++)
         RemoveEffect(pl, KnockOutEndsEffects[i - 1], NULL);
-    if (FindEffect(pl, EF_CONFUSED_4D, found) && pl->control == CONTROL_CHARMED)
+    if (FindEffect(pl, EF_CONFUSED_4D, &found) && pl->control == CONTROL_CHARMED)
         pl->combat_side = 0;
 }
 
@@ -240,10 +240,10 @@ void DropEffects(Player *pl)
 int8_t CureEffect(Player *pl, int16_t type)
 {
     int8_t cured = 0;
-    Player *eff;
+    struct Effect *eff;
 
-    if (FindEffect(pl, (uint8_t)type, (uint8_t *)&eff)) {
-        PlayerMessage(pl, (uint8_t *)MsgIsCured, 10, 1);
+    if (FindEffect(pl, (uint8_t)type, &eff)) {
+        PlayerMessage(pl, MsgIsCured, 10, 1);
         RemoveEffect(pl, (uint8_t)type, eff);
         cured = 1;
     }

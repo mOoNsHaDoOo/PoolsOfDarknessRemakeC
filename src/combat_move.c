@@ -13,9 +13,9 @@
 extern __far char FmtMoveLeft[];        /* $14684 "%s%2d" */
 extern __far char MsgMoveAttack[];      /* $1468A */
 
-extern uint8_t *TextLeaveCombat;          /* $733FE question: leave the combat (flee)? */
-extern uint8_t *TextNoMovementLeft;       /* $73402 status: not enough movement */
-extern uint8_t *MoveMenuText;             /* $7354A entries of the move menu */
+extern char *TextLeaveCombat;             /* $733FE question: leave the combat (flee)? */
+extern char *TextNoMovementLeft;          /* $73402 status: not enough movement */
+extern char *MoveMenuText;                /* $7354A entries of the move menu */
 extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /* assembler */
 
 #define IMPASSABLE       0xff
@@ -74,13 +74,13 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
     dir = NO_DIRECTION;
     while (!*done && key != 0 && key != KEY_CTRL('A') && key != KEY_CTRL('M')) {
         if (key == NO_KEY) {
-            FormatTo((int32_t)title, (int32_t)FmtMoveLeft, (int32_t)MsgMoveAttack,
+            FormatTo(title, FmtMoveLeft, MsgMoveAttack,
                      (int16_t)(pl->turn->movement_left / 2));
             rel_y = (int8_t)CombatantY(pl) - Combatants.map->view_y;
             rel_x = (int8_t)CombatantX(pl) - Combatants.map->view_x;
             SetMenuMode(MENU_MODE_MOVING);
             MenuInitEntries(1);
-            key = CombatMenuChoice((int32_t)title, (int32_t)MoveMenuText, 1, 0, rel_y, rel_x);
+            key = CombatMenuChoice(title, MoveMenuText, 1, 0, rel_y, rel_x);
         }
         dir = NO_DIRECTION;
         if (SpecialChoiceFlag) {
@@ -129,7 +129,7 @@ void CombatMove(struct Player *pl, int16_t key_word, uint8_t *done)
                 if (CombatTileInfo[probe.tile].move_cost == IMPASSABLE)
                     cost = IMPASSABLE;
                 if (cost > pl->turn->movement_left) {
-                    ShowStatus((int32_t)TextNoMovementLeft);
+                    ShowStatus(TextNoMovementLeft);
                 } else {
                     CombatAttacks(pl, dir);
                     if (!pl->active) {

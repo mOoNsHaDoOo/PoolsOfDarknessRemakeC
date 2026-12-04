@@ -17,7 +17,7 @@ extern __far char MsgGlobeProtected[];  /* $42C42 */
 void SpellIceStorm(void)
 {
     AreaSpell = 1;
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(3, 10), 8, (int32_t)NoMsgIceStorm);
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(3, 10), 8, NoMsgIceStorm);
 }
 
 /*
@@ -25,5 +25,5 @@ void SpellIceStorm(void)
  */
 void SpellMinorGlobe(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgGlobeProtected);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgGlobeProtected);
 }

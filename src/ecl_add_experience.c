@@ -88,12 +88,12 @@ void EclDump(void)
 void EclFindSpecial(void)
 {
     uint8_t effect;
-    uint8_t found[4];
+    struct Effect *found;
 
     SetMem(EclCompareFlags, 6, 0);
     EclReadOperands(1);
     effect = (uint8_t)EclEvalOperand(1);
-    if (FindEffect(CurrentPlayer, effect, found))
+    if (FindEffect(CurrentPlayer, effect, &found))
         EclCompareFlags[CMP_EQUAL] = 1;
     else
         EclCompareFlags[CMP_NOT_EQUAL] = 1;
@@ -124,8 +124,8 @@ void EclDestroyItems(void)
                 continue;
             CurrentPlayer = pl;
             if (it->readied)
-                ToggleReadyItem((struct Player *)it);
-            DestroyItem(pl, (struct Player *)it);
+                ToggleReadyItem(it);
+            DestroyItem(pl, it);
             destroyed = 1;
         }
         if (destroyed)
@@ -166,7 +166,7 @@ void EclAddExperience(void)
     TextRow = 17;
     TextColumn = 1;
     if (all) {
-        PrintTextBox(1, 17, 38, 22, 10, 0, 1, (uint8_t *)MsgPartyGainsXp);
+        PrintTextBox(1, 17, 38, 22, 10, 0, 1, MsgPartyGainsXp);
         WaitShort();
         for (pl = PartyList; pl != NULL; pl = pl->next) {
             if (pl->active)
@@ -177,7 +177,7 @@ void EclAddExperience(void)
         pl = CurrentPlayer;
         if (pl->active) {
             PrintTextBox(1, 17, 38, 22, 10, 0, 1,
-                         (uint8_t *)FormatText((int32_t)FmtMemberGainsXp, pl->name));
+                         FormatText(FmtMemberGainsXp, pl->name));
             WaitShort();
             add_experience(pl, amount);
         }

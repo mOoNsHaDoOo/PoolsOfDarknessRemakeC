@@ -53,7 +53,7 @@ void *AllocBlock(int32_t size)
 
     if (AvailMem(MEMF_LARGEST_PUBLIC) < size + ALLOC_RESERVE)
         return NULL;
-    block = (struct AllocHeader *)AllocMem(size + sizeof(struct AllocHeader), MEMF_PUBLIC);
+    block = AllocMem(size + sizeof(struct AllocHeader), MEMF_PUBLIC);
     block->next = AllocBlockList;
     block->size = size + sizeof(struct AllocHeader);
     AllocBlockList = block;
@@ -69,7 +69,7 @@ void FreeAllBlocks(void)
 
     while (AllocBlockList != NULL) {
         next = AllocBlockList->next;
-        FreeMem((int32_t)AllocBlockList, AllocBlockList->size);
+        FreeMem(AllocBlockList, AllocBlockList->size);
         AllocBlockList = next;
     }
 }
@@ -130,7 +130,7 @@ void DebugPrintf(char *fmt, ...)
 
     FormatTo(line, FmtRecursive2, fmt, (uint8_t *)(&fmt + 1));
     length = (int16_t)strlen(line);
-    Write(Output(), (int32_t)line, ((int32_t)length << 16) | ((uint32_t)line >> 16));
+    Write(Output(), line, ((int32_t)length << 16) | ((uint32_t)line >> 16));
 }
 
 /*
@@ -210,7 +210,7 @@ void PutChar(int16_t c)
 {
     char ch = (char)c;
 
-    Write(Output(), (int32_t)&ch, 1);
+    Write(Output(), &ch, 1);
 }
 
 /*
@@ -226,7 +226,7 @@ int16_t FileOpenNew(char *name)
     slot = FreeFileSlot();
     if (slot < 0)
         return -1;
-    handle = Open((int32_t)name, MODE_OLDFILE);
+    handle = Open(name, MODE_OLDFILE);
     if (handle == 0)
         return -1;
     FileHandles[slot] = handle;
@@ -246,7 +246,7 @@ int32_t GetFileHandle(int16_t slot)
  */
 int16_t FileWrite(int16_t slot, void *buffer, int16_t length)
 {
-    return (int16_t)Write(FileHandles[slot], (int32_t)buffer, length);
+    return (int16_t)Write(FileHandles[slot], buffer, length);
 }
 
 /*
@@ -422,7 +422,7 @@ int16_t CompareStrings(char *a, char *b)
  */
 int16_t FileRead(int16_t slot, void *buffer, int16_t length)
 {
-    return (int16_t)Read(FileHandles[slot], (int32_t)buffer, length);
+    return (int16_t)Read(FileHandles[slot], buffer, length);
 }
 
 /*
@@ -430,7 +430,7 @@ int16_t FileRead(int16_t slot, void *buffer, int16_t length)
  */
 int32_t FileReadLong(int16_t slot, void *buffer, int32_t length)
 {
-    return Read(FileHandles[slot], (int32_t)buffer, length);
+    return Read(FileHandles[slot], buffer, length);
 }
 
 /*
@@ -865,9 +865,9 @@ void AppendPathPart(char *path, char *part)
     if (*path) {
         last = path[(int32_t)(int16_t)strlen(path) - 1];
         if (last != '/' && last != ':')
-            StrCat((int32_t)path, (int32_t)PathSeparator);
+            StrCat(path, PathSeparator);
     }
-    StrCat((int32_t)path, (int32_t)part);
+    StrCat(path, part);
 }
 
 /*
@@ -878,7 +878,7 @@ void MakeDir(char *name)
 {
     int32_t lock;
 
-    lock = CreateDir((int32_t)name);
+    lock = CreateDir(name);
     if (lock)
         UnLock(lock);
 }
@@ -995,6 +995,6 @@ int16_t StringAfterNoCase(char *a, char *b)
  */
 void OpenPrinter(void)
 {
-    PrinterHandle = Open((int32_t)PrinterDeviceName, MODE_NEWFILE);
+    PrinterHandle = Open(PrinterDeviceName, MODE_NEWFILE);
     PrinterReady = 1;
 }

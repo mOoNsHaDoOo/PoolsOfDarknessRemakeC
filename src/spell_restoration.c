@@ -28,7 +28,7 @@ extern __far char MsgDestroyUnaffected[];/* $431F1 */
  */
 void SpellBestowCurseAlt(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)NoMsgBestowCurse);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, NoMsgBestowCurse);
 }
 
 /*
@@ -108,9 +108,9 @@ void SpellDestruction(void)
 
     DamageType = 0x48;
     DamageAmount = 0xff;
-    TriggerEvent(EVENT_ATTACKED, (uint8_t *)&target);
+    TriggerEvent(EVENT_ATTACKED, &target);
     if (!(target->creature_flags2 & CREATURE2_UNDESTROYABLE) && DamageAmount != 0)
-        KnockOut(target, STATUS_GONE, (int32_t)MsgIsDestroyed2);
+        KnockOut(target, STATUS_GONE, MsgIsDestroyed2);
     else
-        PlayerMessage(target, (uint8_t *)MsgDestroyUnaffected, 10, 1);
+        PlayerMessage(target, MsgDestroyUnaffected, 10, 1);
 }

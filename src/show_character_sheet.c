@@ -66,15 +66,15 @@ void ShowCharacterSheet(void)
     SheetPlayer = CurrentPlayer;
     DrawCharacterFrame();
     PrintPlayerName(SheetPlayer, 1, 1, 0);
-    PrintAt(20, 1, 15, 0, (int32_t)LabelStatus);
-    PrintAt(27, 1, 10, 0, (int32_t)StatusNames[(int8_t)SheetPlayer->status]);
+    PrintAt(20, 1, 15, 0, LabelStatus);
+    PrintAt(27, 1, 10, 0, StatusNames[(int8_t)SheetPlayer->status]);
     strcpy(text, SexNames[(int8_t)SheetPlayer->sex]);
-    PrintAt(1, 3, 15, 0, (int32_t)text);
-    PrintAt(8, 3, 15, 0, FormatText((int32_t)FmtYears, SheetPlayer->age));
+    PrintAt(1, 3, 15, 0, text);
+    PrintAt(8, 3, 15, 0, FormatText(FmtYears, SheetPlayer->age));
     strcpy(text, AlignmentNames[(int8_t)SheetPlayer->alignment]);
-    PrintAt(1, 4, 15, 0, (int32_t)text);
+    PrintAt(1, 4, 15, 0, text);
     strcpy(text, RaceNames[(int8_t)SheetPlayer->race]);
-    PrintAt(20, 4, 15, 0, (int32_t)text);
+    PrintAt(20, 4, 15, 0, text);
 
     /* class */
     strcpy(text, ClassNames[(int8_t)SheetPlayer->char_class]);
@@ -84,20 +84,20 @@ void ShowCharacterSheet(void)
                 continue;
             dual_class = 1;
             if (DualClassLevel(SheetPlayer) > SheetPlayer->level_former[cls]) {
-                strcpy(text, (char *)FormatText((int32_t)FmtTwoClasses, text, ClassNames[cls]));
+                strcpy(text, FormatText(FmtTwoClasses, text, ClassNames[cls]));
                 cls = CLASSES - 1;
             }
         }
     }
-    PrintAt(1, 5, 15, 0, (int32_t)text);
+    PrintAt(1, 5, 15, 0, text);
 
     /* levels */
-    PrintAt(1, 7, 15, 0, (int32_t)LabelLevel);
+    PrintAt(1, 7, 15, 0, LabelLevel);
     strcpy(text, EmptyLevels);
     if (dual_class) {
         for (cls = 0; cls < CLASSES; cls++) {
             if (SheetPlayer->level[cls] > 0) {
-                strcpy(text, (char *)FormatText((int32_t)FmtAppendNumber, text,
+                strcpy(text, FormatText(FmtAppendNumber, text,
                                                 (uint16_t)SheetPlayer->level[cls]));
                 cls = CLASSES - 1;
             }
@@ -105,7 +105,7 @@ void ShowCharacterSheet(void)
         for (cls = 0; cls < CLASSES; cls++) {
             if (DualClassLevel(SheetPlayer) > SheetPlayer->level_former[cls] &&
                 SheetPlayer->level_former[cls] > 0) {
-                strcpy(text, (char *)FormatText((int32_t)FmtTwoLevels, text,
+                strcpy(text, FormatText(FmtTwoLevels, text,
                                                 ByteToText(SheetPlayer->level_former[cls])));
                 cls = CLASSES - 1;
             }
@@ -116,23 +116,23 @@ void ShowCharacterSheet(void)
             if (SheetPlayer->level[cls] == 0)
                 continue;
             if (separator)
-                strcpy(text, (char *)FormatText((int32_t)FmtAppendSlash, text));
-            strcpy(text, (char *)FormatText((int32_t)FmtAppendText, text,
+                strcpy(text, FormatText(FmtAppendSlash, text));
+            strcpy(text, FormatText(FmtAppendText, text,
                                             ByteToText(SheetPlayer->level[cls] +
                                                        SheetPlayer->level_former[cls])));
             separator = 1;
         }
     }
-    PrintAt(7, 7, 15, 0, (int32_t)text);
+    PrintAt(7, 7, 15, 0, text);
 
     /* experience, centred in columns 20-39 */
-    PrintAt(24, 6, 15, 0, (int32_t)LabelExperience);
-    strcpy(text, (char *)LongToText(SheetPlayer->experience));
-    PrintAt((20 - StrLength((int32_t)text)) / 2 + 20, 7, 10, 0, (int32_t)text);
+    PrintAt(24, 6, 15, 0, LabelExperience);
+    strcpy(text, LongToText(SheetPlayer->experience));
+    PrintAt((20 - StrLength(text)) / 2 + 20, 7, 10, 0, text);
 
     for (ability = AB_STR; ability <= AB_CHA; ability++) {
         strcpy(text, ability_label(ability));
-        PrintAt(1, ability + 9, 10, 0, (int32_t)text);
+        PrintAt(1, ability + 9, 10, 0, text);
         PrintAbilityScore(ability, 0);
     }
     ShowMoney();

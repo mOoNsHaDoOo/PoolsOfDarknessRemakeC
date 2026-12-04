@@ -25,17 +25,17 @@ void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param,
                       int16_t save_kind, int16_t saved, char *message)
 {
     uint8_t t = (uint8_t)type;
-    Player *eff;
+    struct Effect *eff;
 
     IncomingEffect = t;
-    TriggerEvent(EV_SPELL, (uint8_t *)&pl);
+    TriggerEvent(EV_SPELL, &pl);
     if (!IncomingEffect || ((int8_t)saved && (int8_t)save_kind == SAVE_NEGATES)) {
-        PlayerMessage(pl, (uint8_t *)MsgIsUnaffected, 10, 1);
+        PlayerMessage(pl, MsgIsUnaffected, 10, 1);
         return;
     }
     /* the effect already there is replaced, unless it is permanent */
-    if (FindEffect(pl, IncomingEffect, (uint8_t *)&eff) &&
-        ((struct Effect *)eff)->duration != 0)
+    if (FindEffect(pl, IncomingEffect, &eff) &&
+        eff->duration != 0)
         RemoveEffect(pl, t, eff);
     AddEffect(pl, t, duration, (uint8_t)param, (int8_t)call_on_remove);
     if (message != NULL && *message != '\0') {

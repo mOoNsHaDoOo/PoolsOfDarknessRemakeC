@@ -36,7 +36,7 @@ enum { TEMPLE_HEAL, TEMPLE_VIEW, TEMPLE_RESTORE_PARTY, TEMPLE_EXIT };
 #define PICTURE_GROUP_VIEW      0x32
 
 
-extern uint8_t *TempleMenuText;         /* $7358E */
+extern char *TempleMenuText;            /* $7358E */
 
 extern __far char StrSkyGround[];       /* $4AF7E name of the sky/ground picture */
 
@@ -62,7 +62,7 @@ static int8_t has_drained_levels(Player *pl)
 void FullyRestoreParty(void)
 {
     Player *pl;
-    uint8_t found[4];
+    struct Effect *found;
     uint8_t i;
     int8_t ability, drained;
 
@@ -71,7 +71,7 @@ void FullyRestoreParty(void)
         RemoveEffect(pl, EF_BLIND, NULL);
         for (i = 1; i <= 4; i++)
             RemoveEffect(pl, DiseaseEffects[i], NULL);
-        if (FindEffect(pl, EF_POISONED, found)) {
+        if (FindEffect(pl, EF_POISONED, &found)) {
             if (pl->hp == 0)
                 pl->hp = 1;
             EffectAddSuppressed = 1;
@@ -124,12 +124,12 @@ void TempleMenu(void)
     RedrawScreen();
     ShopShows3DView = 1;
     ShowPartyList(CurrentPlayer);
-    ClearMem((int32_t)PooledMoney, sizeof(PooledMoney));
+    ClearMem(PooledMoney, sizeof(PooledMoney));
     ShopVisitFlag = 0;
     done = 0;
     do {
         MenuInitEntries(3);
-        choice = WaitContinue((int32_t)EmptyTextPtr, TempleMenuText, 1, 0);
+        choice = WaitContinue(EmptyTextPtr, TempleMenuText, 1, 0);
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC) {
                 choice = TEMPLE_EXIT;
@@ -201,8 +201,8 @@ void DrawOverheadMap(int16_t x, int16_t y, int16_t facing)
  */
 void AllocViewMemory(void)
 {
-    WallDefs = (struct WallDef *)AllocBlockShort(3 * WALLS_PER_SET * sizeof(struct WallDef));
-    GeoPlanes = (struct AreaMap *)AllocBlockShort(sizeof(struct AreaMap));
+    WallDefs = AllocBlockShort(3 * WALLS_PER_SET * sizeof(struct WallDef));
+    GeoPlanes = AllocBlockShort(sizeof(struct AreaMap));
 }
 
 /*
@@ -251,9 +251,9 @@ void DrawSkyGround(void)
         SkyGroundFrame = SKY_OTHER;
     }
     if (PrevSkyGroundFrame != SkyGroundFrame) {
-        FreePicture((uint8_t *)&SkyGroundPicture);
+        FreePicture((struct PictureSlot **)&SkyGroundPicture);   /* pod_vars.h: uint8_t * */
         SetPictureGroup(PICTURE_GROUP_VIEW);
-        LoadPicture((uint8_t *)StrSkyGround, SkyGroundFrame, 0, 7, (uint8_t *)&SkyGroundPicture);
+        LoadPicture(StrSkyGround, SkyGroundFrame, 0, 7, (struct PictureSlot **)&SkyGroundPicture);
         BackdropHookNop();      /* the original passes $90, $20, SkyGroundPalette */
         BackdropShown = 1;
     }
@@ -261,5 +261,5 @@ void DrawSkyGround(void)
         BackdropChanged = 1;
         BackdropShown = 0;
     }
-    DrawFrameFrontAtCell(cell_x, cell_y, 1, 0, SkyGroundPicture);
+    DrawFrameFrontAtCell(cell_x, cell_y, 1, 0, (struct PictureSlot *)SkyGroundPicture);
 }

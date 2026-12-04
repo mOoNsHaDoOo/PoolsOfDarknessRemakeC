@@ -21,8 +21,8 @@ void PoisonedEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 
     if ((uint8_t)removing)
         return;
-    if (FindEffect(pl, EF_POISONED, (uint8_t *)&found))
-        KnockOut(pl, STATUS_DEAD, (int32_t)MsgDiesFromPoison);
+    if (FindEffect(pl, EF_POISONED, &found))
+        KnockOut(pl, STATUS_DEAD, MsgDiesFromPoison);
     EffectAddSuppressed = 1;
     RemoveEffect(pl, EF_SLOW_POISON, NULL);
     EffectAddSuppressed = 0;

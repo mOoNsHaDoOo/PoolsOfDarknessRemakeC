@@ -16,8 +16,8 @@
 extern __far char MsgLoadUnsavedGame[]; /* $12774 */
 
 /* DATA hunk objects not named yet (addresses of the original) */
-extern uint8_t *TextCampTitle;            /* $733E6 title of the camp screen */
-extern uint8_t *CampMenuText;             /* $7359A entries of the camp menu */
+extern char *TextCampTitle;               /* $733E6 title of the camp screen */
+extern char *CampMenuText;                /* $7359A entries of the camp menu */
 
 
 /* entries of the camp menu */
@@ -96,7 +96,7 @@ void CampFixParty(uint8_t *stopped)
 
     CountHealingSpells(&c.hit_points, &c.resurrection, &c.cure_blindness, &c.stone_to_flesh,
                        &c.remove_curse, &c.raise_dead, &c.neutralize_poison, &c.heal);
-    MoveMem((uint8_t *)&RestTimeField, (uint8_t *)&c.saved_rest_time, REST_TIME_SIZE);
+    MoveMem(&RestTimeField, &c.saved_rest_time, REST_TIME_SIZE);
     ComputeHealTime(&c.cure4, &c.cure3, &c.cure2, &c.cure1, &c.hit_points);
     *stopped = fix_rest();
     if (*stopped)
@@ -109,10 +109,10 @@ void CampFixParty(uint8_t *stopped)
     DistributeHealing(&c.hit_points);
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();
-    MoveMem((uint8_t *)&c.saved_rest_time, (uint8_t *)&RestTimeField, REST_TIME_SIZE);
+    MoveMem(&c.saved_rest_time, &RestTimeField, REST_TIME_SIZE);
 
     /* the other ailments */
-    MoveMem((uint8_t *)&RestTimeField, (uint8_t *)&c.saved_rest_time, REST_TIME_SIZE);
+    MoveMem(&RestTimeField, &c.saved_rest_time, REST_TIME_SIZE);
     CountPartyAilments(&c.dead, &c.cursed, &c.blind, &c.enfeebled, &c.poisoned,
                        &c.petrified, &c.drained);
     ComputeCureTime(&c.cursed, &c.blind, &c.poisoned, &c.petrified, &c.enfeebled,
@@ -126,7 +126,7 @@ void CampFixParty(uint8_t *stopped)
             &c.stone_to_flesh, &c.heal, &c.restoration, &c.resurrection);
     ShowPartyList(CurrentPlayer);
     ShowPositionLine();
-    MoveMem((uint8_t *)&c.saved_rest_time, (uint8_t *)&RestTimeField, REST_TIME_SIZE);
+    MoveMem(&c.saved_rest_time, &RestTimeField, REST_TIME_SIZE);
 }
 
 /*
@@ -147,12 +147,12 @@ void CampMenu(uint8_t *done)
     old_mode = GameMode;
     GameMode = GM_CAMP;
     RestSteps = 0;
-    SetMem((uint8_t *)&RestTimeField, REST_TIME_SIZE, 0);
+    SetMem(&RestTimeField, REST_TIME_SIZE, 0);
     strcpy(CampPicFileName, LoadedPicFileName);
     SavedPicIndex = LoadedPicId;
     RedrawScreen();
     ClearTextArea(1, 0x11, 0x26, 0x16);
-    PrintAt(1, 0x12, 10, 0, (int32_t)TextCampTitle);
+    PrintAt(1, 0x12, 10, 0, TextCampTitle);
     CancelPartyPendingScribes();
     *done = 0;
     choice = 0xff;
@@ -168,7 +168,7 @@ void CampMenu(uint8_t *done)
             MenuAddEntry(LoopCounter, &count);
         }
         MenuSelection = highlight;
-        choice = WaitContinue((int32_t)EmptyTextPtr, CampMenuText, 1, 1);
+        choice = WaitContinue(EmptyTextPtr, CampMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC) {
@@ -197,7 +197,7 @@ void CampMenu(uint8_t *done)
             CampFixParty(done);
             break;
         case CAMP_LOAD:
-            if (CurrentPlayer == NULL || GameSaved || AskYesNo((uint8_t *)MsgLoadUnsavedGame)) {
+            if (CurrentPlayer == NULL || GameSaved || AskYesNo(MsgLoadUnsavedGame)) {
                 SetLoadGameRequested(1);
                 PartyGone = 1;
                 return;
@@ -205,7 +205,7 @@ void CampMenu(uint8_t *done)
             break;
         case CAMP_SAVE:
             ChooseSaveSlot();
-            if (AskYesNo((uint8_t *)TextQuitGame))
+            if (AskYesNo(TextQuitGame))
                 QuitGame();
             break;
         }

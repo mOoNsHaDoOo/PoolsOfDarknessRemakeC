@@ -37,8 +37,9 @@ void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor
         PrintItemName(0, 0, it, 0, 0, 0, 0);    /* builds the item's name */
     it = TreasureItems;
     MenuInitEntries(1);
-    *answer = ListMenu((int32_t)ShopListTitle, (int32_t)TakeExitMenu, 1, 1, 0x26, 0x16, (struct Player *)it,
-                       1, 0, &redraw, (uint8_t *)top, (uint8_t *)cursor);
+    /* the items are listed as TextLines (the name comes first) */
+    *answer = ListMenu(ShopListTitle, TakeExitMenu, 1, 1, 0x26, 0x16, (TextLine *)it,
+                       1, 0, &redraw, (int16_t *)top, (TextLine **)cursor);
     *selected = *cursor;
 }
 
@@ -65,7 +66,7 @@ void PickUpItems(void)
             continue;
         }
         done = 0;
-        AddItemToPlayer((struct Player *)selected, (int32_t)&refused);
+        AddItemToPlayer(selected, &refused);
         if (refused)
             continue;
         prev = TreasureItems;
@@ -85,7 +86,7 @@ void PickUpItems(void)
         }
         selected->next = NULL;
         if (selected != NULL)
-            FreeItem((uint8_t *)&selected);
+            FreeItem(&selected);
         if (TreasureItems == NULL)
             done = 1;
     } while (!done);
@@ -124,15 +125,15 @@ void TakeMenu(uint8_t *money, uint8_t *items)
     do {
         if (*money && *items) {
             MenuInitEntries(2);
-            choice = WaitContinue((int32_t)TakeTitle, (uint8_t *)TakeMoneyItemsMenu, 1, 1);
+            choice = WaitContinue(TakeTitle, TakeMoneyItemsMenu, 1, 1);
         } else if (*money) {
             MenuInitEntries(1);
-            choice = WaitContinue((int32_t)TakeTitle2, (uint8_t *)TakeMoneyMenu, 1, 1);
+            choice = WaitContinue(TakeTitle2, TakeMoneyMenu, 1, 1);
             if (choice == 1)
                 choice = TAKE_EXIT;
         } else {
             MenuInitEntries(1);
-            choice = WaitContinue((int32_t)TakeTitle3, (uint8_t *)TakeItemsMenuText, 1, 1);
+            choice = WaitContinue(TakeTitle3, TakeItemsMenuText, 1, 1);
             choice++;                       /* "Items" is entry 1 */
         }
         if (SpecialChoiceFlag) {

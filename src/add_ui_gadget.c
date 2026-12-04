@@ -78,13 +78,13 @@ void AddUiGadget(int16_t kind, ...)
         case TAG_BUTTON: case TAG_RADIO_GROUP: case TAG_RADIO: case TAG_CHECK_BOX:
         case TAG_AREA: case TAG_LABEL: case TAG_HOTKEY: case TAG_CUSTOM:
             if (GadgetCount >= MaxGadgets) {
-                ShowError((int32_t)MsgTooManyGadgets, GadgetCount, MaxGadgets);
+                ShowError(MsgTooManyGadgets, GadgetCount, MaxGadgets);
                 va_end(ap);
                 return;
             }
             GadgetCount++;
             g++;
-            SetMem((uint8_t *)g, sizeof(Gadget), 0);
+            SetMem(g, sizeof(Gadget), 0);
             if (kind == TAG_CUSTOM) {
                 g->handler = va_arg(ap, uint32_t);
                 break;

@@ -78,7 +78,7 @@ void SpellSummon(void)
                 CombatantPos[n].shape = summoned->combat_size & 7;
                 CombatantPos[n].x = x;
                 CombatantPos[n].y = y;
-                placed = ReviveCombatant(summoned, summoned->hp_max, (int32_t)MsgGatesIn);
+                placed = ReviveCombatant(summoned, summoned->hp_max, MsgGatesIn);
                 if (placed) {
                     cell.count++;
                     summoned = summoned->next;
@@ -91,5 +91,5 @@ void SpellSummon(void)
     } while (!done);
 
     if (cell.count == 0)
-        PlayerMessage(CurrentPlayer, (uint8_t *)MsgNotAnswered, 10, 1);
+        PlayerMessage(CurrentPlayer, MsgNotAnswered, 10, 1);
 }

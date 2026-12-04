@@ -34,19 +34,19 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     int8_t i;
 
     SetLoadGroup(LOAD_GROUP_MONSTERS);
-    LoadDataFile((uint8_t *)MonsterFileName, 0, 0, (uint8_t)monster, (uint8_t *)&packed_len, buf.raw);
+    LoadDataFile(MonsterFileName, 0, 0, (uint8_t)monster, &packed_len, buf.raw);
     /* the first two bytes: length of the unpacked data (big-endian) */
     unpacked_len = (uint16_t)(buf.file.length_high << 8) | buf.file.length_low;
     MoveMem(buf.file.packed, &buf.raw[(int32_t)MONSTER_PACKED_END - (int32_t)packed_len], packed_len);
     packed = &buf.raw[(int32_t)MONSTER_PACKED_END - (int32_t)packed_len];
     UnpackBits(packed, buf.raw, unpacked_len);
 
-    MoveMem(buf.record.player, (uint8_t *)pl, PLAYER_SIZE);
+    MoveMem(buf.record.player, pl, PLAYER_SIZE);
     pl->items = NULL;
     pl->effects = NULL;
     pl->next = NULL;
     pl->turn = NULL;
-    SetMem((uint8_t *)pl->readied, sizeof(pl->readied), 0);
+    SetMem(pl->readied, sizeof(pl->readied), 0);
     pl->age = SwapWord(pl->age);
     pl->platinum = SwapWord(pl->platinum);
     pl->gems = SwapWord(pl->gems);
@@ -62,15 +62,15 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
     items = buf.record.item_count;
 
     if (effects != 0) {
-        PoolAlloc((uint8_t *)&pl->effects, EFFECT_SIZE, &EffectPool);
+        PoolAlloc(&pl->effects, EFFECT_SIZE, &EffectPool);
         ef = pl->effects;
         do {
-            CopyBytes((Player *)&buf.record.lists[pos], (Player *)ef, sizeof(struct MonsterFileEffect));
+            CopyBytes(&buf.record.lists[pos], ef, sizeof(struct MonsterFileEffect));
             ef->next = NULL;
             ef->duration = SwapWord(ef->duration);
             pos += sizeof(struct MonsterFileEffect);
             if (effects > 1) {
-                PoolAlloc((uint8_t *)&ef->next, EFFECT_SIZE, &EffectPool);
+                PoolAlloc(&ef->next, EFFECT_SIZE, &EffectPool);
                 ef = ef->next;
             }
         } while (--effects != 0);
@@ -78,24 +78,24 @@ void ReadMonsterRecord(int16_t monster, int16_t new_items, Player *pl)
 
     if (items != 0) {
         if ((uint8_t)new_items)
-            pl->items = (Item *)NewItem();
+            pl->items = NewItem();
         else
-            PoolAlloc((uint8_t *)&pl->items, ITEM_SIZE, &ItemPool);
+            PoolAlloc(&pl->items, ITEM_SIZE, &ItemPool);
         it = pl->items;
         do {
             it->name[0] = '\0';
             it->name[41] = '\0';
             it->next = NULL;
-            CopyBytes((Player *)&buf.record.lists[pos], (Player *)&it->type, sizeof(struct MonsterFileItem));
+            CopyBytes(&buf.record.lists[pos], &it->type, sizeof(struct MonsterFileItem));
             it->contents = NULL;
             it->weight = SwapWord(it->weight);
             it->value = SwapWord(it->value);
             pos += sizeof(struct MonsterFileItem);
             if (items > 1) {
                 if ((uint8_t)new_items)
-                    it->next = (Item *)NewItem();
+                    it->next = NewItem();
                 else
-                    PoolAlloc((uint8_t *)&it->next, ITEM_SIZE, &ItemPool);
+                    PoolAlloc(&it->next, ITEM_SIZE, &ItemPool);
                 it = it->next;
             }
         } while (--items != 0);

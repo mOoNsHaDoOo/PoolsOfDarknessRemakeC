@@ -25,7 +25,7 @@ extern __far char MsgTooManyGroups[];           /* $50EE6 */
 void FreeBlockMemory(void)
 {
     ResetResources(NULL);
-    FreeMem((int32_t)ResourceTable[0], ResourceMemEnd - ResourceTable[0]);
+    FreeMem(ResourceTable[0], ResourceMemEnd - ResourceTable[0]);
 }
 
 /*
@@ -39,29 +39,29 @@ int8_t SetupResourceGroup(char *name, int16_t id)
     char base[79];
     int16_t g;
 
-    FilePartOf(name, (int32_t)base);
+    FilePartOf(name, base);
     base[GROUP_NAME_SIZE - 1] = 0;
     if (id < 0 || id >= RESOURCE_IDS)
-        ShowError((int32_t)FmtInvalidGroup, id);
+        ShowError(FmtInvalidGroup, id);
     if (!(ResourceIndex[id] & 0x80))
-        ShowError((int32_t)FmtGroupInUse, id, ResourceGroupNames[ResourceIndex[id]]);
+        ShowError(FmtGroupInUse, id, ResourceGroupNames[ResourceIndex[id]]);
     for (g = 0; g < ResourceGroupCount; g++) {
-        if (StringsEqualNoCase((uint8_t *)ResourceGroupNames[g], (uint8_t *)base)) {
+        if (StringsEqualNoCase(ResourceGroupNames[g], base)) {
             /* already loaded: now the most recently used */
             ResourceIndex[id] = (int8_t)g;
-            MoveMem((uint8_t *)ResourceGroupOrder, (uint8_t *)&ResourceGroupOrder[1],
+            MoveMem(ResourceGroupOrder, &ResourceGroupOrder[1],
                     FindByteIndex((uint8_t *)ResourceGroupOrder, ResourceGroupCount, g));
             ResourceGroupOrder[0] = (int8_t)g;
             return 1;
         }
     }
     if (ResourceGroupCount >= RESOURCE_IDS && !PurgeResourceGroup(1)) {
-        ShowError((int32_t)MsgTooManyGroups);
+        ShowError(MsgTooManyGroups);
         return 1;
     }
     strcpy(ResourceGroupNames[ResourceGroupCount], base);
     ResourceIndex[id] = (int8_t)ResourceGroupCount;
-    MoveMem((uint8_t *)ResourceGroupOrder, (uint8_t *)&ResourceGroupOrder[1], ResourceGroupCount);
+    MoveMem(ResourceGroupOrder, &ResourceGroupOrder[1], ResourceGroupCount);
     ResourceGroupOrder[0] = (int8_t)ResourceGroupCount;
     ResourceGroupCount++;
     ResourceTable[ResourceGroupCount] = ResourceTable[ResourceGroupCount - 1];

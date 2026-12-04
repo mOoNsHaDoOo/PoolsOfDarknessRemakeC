@@ -28,7 +28,7 @@ void TakeMoney(void)
 {
     char text[50];                  /* amount, then the question */
     uint8_t redraw;
-    uint16_t top;                      /* first line shown, kept by ListMenu */
+    int16_t top;                       /* first line shown, kept by ListMenu */
     struct TextLine *list, *selected, *first;
     uint16_t amount;
     int8_t type, answer, done;
@@ -44,23 +44,23 @@ void TakeMoney(void)
             if (PooledMoney[type] <= 0)
                 continue;
             if (list == NULL) {
-                PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                 list->next = NULL;
             } else {
                 selected = list;
-                PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                 list->next = selected;
             }
-            FormatTo((int32_t)text, (int32_t)FmtPoolAmount, PooledMoney[type]);
-            strcpy(list->text, (char *)FormatText((int32_t)FmtCoinLine3, CoinNames[type], text));
+            FormatTo(text, FmtPoolAmount, PooledMoney[type]);
+            strcpy(list->text, FormatText(FmtCoinLine3, CoinNames[type], text));
             list->header = 0;
         }
         selected = list;
         first = list;
         MenuInitEntries(1);
-        answer = ListMenu((int32_t)TextSelectCoin, (int32_t)ChoiceMenuText, 2, 2, 0x12, 8,
-                          (struct Player *)list, 1, 0,
-                          &redraw, (uint8_t *)&top, (uint8_t *)&selected);
+        answer = ListMenu(TextSelectCoin, ChoiceMenuText, 2, 2, 0x12, 8,
+                          list, 1, 0,
+                          &redraw, &top, &selected);
         if (selected == NULL || answer == MENU_EXIT ||
             (SpecialChoiceFlag && answer == KEY_ESC)) {
             done = 1;                   /* sic: the list is not freed */
@@ -68,12 +68,12 @@ void TakeMoney(void)
             done = 0;
             type = ParseCoinType(selected->text, text);
             if (type == COIN_GEMS)
-                strcpy(text, (char *)FormatText((int32_t)FmtHowMany, TextHowMany, text, TextWillYouTake));
+                strcpy(text, FormatText(FmtHowMany, TextHowMany, text, TextWillYouTake));
             else
-                strcpy(text, (char *)FormatText((int32_t)FmtHowMuch, TextHowMuch, text, TextWillYouTake));
-            amount = InputAmount(PooledMoney[type], (uint8_t *)text, COLOUR_PROMPT);
+                strcpy(text, FormatText(FmtHowMuch, TextHowMuch, text, TextWillYouTake));
+            amount = InputAmount(PooledMoney[type], text, COLOUR_PROMPT);
             TakePooledMoney(CurrentPlayer, amount, type);
-            MenuFree((uint8_t *)&first);
+            MenuFree(&first);
             ShopVisitFlag = 0;
             done = 1;
             for (type = 0; type < COIN_TYPES; type++) {

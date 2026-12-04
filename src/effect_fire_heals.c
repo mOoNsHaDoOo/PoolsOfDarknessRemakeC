@@ -36,7 +36,7 @@ void EffectFireHeals(struct Player *pl, struct Effect *ef, int16_t removing)
     uint16_t healed;
 
     if ((DamageType & DMG_FIRE) && (DamageType & DMG_MAGIC)) {
-        PlayerMessage(pl, (uint8_t *)MsgIsHealed2, 10, 1);
+        PlayerMessage(pl, MsgIsHealed2, 10, 1);
         healed = pl->hp + DamageAmount;
         if (pl->hp_max < healed)
             pl->hp = pl->hp_max;
@@ -45,7 +45,7 @@ void EffectFireHeals(struct Player *pl, struct Effect *ef, int16_t removing)
         CancelIncomingEffect(0);
     } else if (DamageType & DMG_ELECTRICITY) {
         AddEffect(pl, EF_SLOWED, 3, 0xff, 0);
-        PlayerMessage(pl, (uint8_t *)FormatText((int32_t)FmtIsSlowed, EffectNames[EF_SLOWED]), 10, 1);
+        PlayerMessage(pl, FormatText(FmtIsSlowed, EffectNames[EF_SLOWED]), 10, 1);
         CancelIncomingEffect(0);
     } else {
         CancelIncomingEffect(0);

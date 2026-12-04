@@ -26,19 +26,19 @@ extern __far char NameItemDat[];        /* $2DDB6 */
  */
 void ResetGameState(void)
 {
-    SetMem((uint8_t *)&GameVars->monster_hit_bonus, 0x400, 0);  /* ECL variables from 1 */
+    SetMem(&GameVars->monster_hit_bonus, 0x400, 0);  /* ECL variables from 1 */
     GameVars->difficulty = 3;
     GameVars->dungeon_area = 1;
     GameVars->current_area = 0;
     VaultSlot = 0x5a;
     GameVars->print_colour = 11;
     SetMem(&EclCode[ECL_BASE], 0x1e00, 0);
-    SetMem((uint8_t *)&PartyX, 6, 0);
+    SetMem(&PartyX, 6, 0);
     PartyX = 7;
     PartyY = 13;
     PartyFacing = 2;
     PartyListKeys = 1;
-    ClearMem((int32_t)&CurrentWallSet, 4);   /* and CurrentWallSet2 */
+    ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSet2 */
     CombatJustEnded = 1;
     GameJustLoaded = 0;
     RestEncounterCounter = 0;
@@ -92,8 +92,8 @@ void ResetGameState(void)
  */
 int16_t ReadItemDataBlock(int16_t file)
 {
-    SetMem((uint8_t *)ItemDataBlock, ITEM_RECORDS * sizeof(struct ItemRecord), 0xff);
-    return FileRead(file, (int32_t)&ItemDataBlock[1], ITEM_FILE_SIZE) == ITEM_FILE_SIZE;
+    SetMem(ItemDataBlock, ITEM_RECORDS * sizeof(struct ItemRecord), 0xff);
+    return FileRead(file, &ItemDataBlock[1], ITEM_FILE_SIZE) == ITEM_FILE_SIZE;
 }
 
 /*
@@ -104,5 +104,5 @@ void LoadItemData(void)
     char file_name[21];
 
     strcpy(file_name, NameItemDat);
-    LoadFromDisk(DISK_GROUP, (uint8_t *)file_name, 0, (uint8_t *)ReadItemDataBlock);
+    LoadFromDisk(DISK_GROUP, file_name, 0, (uint8_t *)ReadItemDataBlock);
 }

@@ -207,7 +207,7 @@ void MoveAimCursorTo(int16_t mode, int16_t row, int16_t column)
 }
 
 /* the combatant has the effect */
-#define HAS(pl, ef)  FindEffect((pl), (ef), found)
+#define HAS(pl, ef)  FindEffect((pl), (ef), &found)
 
 /*
  * AiSpellWorth   [$1b680]
@@ -222,7 +222,7 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
     uint8_t spell = (uint8_t)spell_w;
     uint8_t effect, level;
     int8_t worth = 0;
-    uint8_t found[4];
+    struct Effect *found;
 
     if (pl->combat_side != (uint8_t)side)
         return -10;
@@ -234,7 +234,7 @@ int8_t AiSpellWorth(Player *pl, int16_t spell_w, int16_t side)
             worth = 1;
         break;
     case SP_PRAYER:
-        if (!FindEffect(CurrentPlayer, EF_AFFECTED_BY_PRAYER, found))
+        if (!FindEffect(CurrentPlayer, EF_AFFECTED_BY_PRAYER, &found))
             worth = 1;
         break;
     case SP_CURE_LIGHT_WOUNDS:
@@ -393,7 +393,7 @@ int8_t CombatSpellTargets(int16_t spell_w, struct SpellAim *aim)
     int16_t worth, best;
     int16_t dx, dy, dy_end, x, x_end;
     int16_t from_x, from_y, best_dx, best_dy;
-    int16_t range;
+    uint16_t range;
 
     if (SpellTable[spell].ai_needs_target == 0)
         side = CurrentPlayer->combat_side;
@@ -431,7 +431,7 @@ int8_t CombatSpellTargets(int16_t spell_w, struct SpellAim *aim)
     in_max_x = cx + span;
     in_max_y = cy + span;
 
-    ClearMem((int32_t)AreaTargetGrid, (int16_t)(GRID_SIDE * sizeof(struct AreaGridColumn)));
+    ClearMem(AreaTargetGrid, (int16_t)(GRID_SIDE * sizeof(struct AreaGridColumn)));
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         px = CombatantX(pl);
@@ -481,7 +481,7 @@ int8_t CombatSpellTargets(int16_t spell_w, struct SpellAim *aim)
             if (cx + dx < 0 || cx + dx > MAP_LAST_COLUMN ||
                 cy + dy < 0 || cy + dy >= MAP_ROWS)
                 continue;
-            if (LineOfSight(cx + dx, cy + dy, (uint8_t *)&px, (int32_t)&py, (uint8_t *)&range)) {
+            if (LineOfSight(cx + dx, cy + dy, &px, &py, &range)) {
                 best_dx = dx;
                 best_dy = dy;
                 best = worth;
@@ -591,7 +591,7 @@ void AiPickRayTarget(int16_t first, uint16_t *distance, Player *attacker, uint8_
     ty = CombatantY(attacker->turn->target);
     ay = CombatantY(attacker);
     ax = CombatantX(attacker);
-    if (LineOfSight(ax, ay, (uint8_t *)&tx, (int32_t)&ty, (uint8_t *)distance))
+    if (LineOfSight(ax, ay, &tx, &ty, distance))
         *no_target = 0;
 }
 
@@ -630,29 +630,29 @@ void MonsterRayAttack(Player *monster)
             continue;
         if (distance <= 2 && !(used & RAY_DISINTEGRATE)) {
             used |= RAY_DISINTEGRATE;
-            PlayerMessage(monster, (uint8_t *)MsgDisintegrateRay, 10, 1);
+            PlayerMessage(monster, MsgDisintegrateRay, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             if (!SavingThrow(target, 3, 0))
-                KnockOut(target, 8, (int32_t)MsgIsDisintegrated);
+                KnockOut(target, 8, MsgIsDisintegrated);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 3 && !(used & RAY_FLESH_TO_STONE)) {
             used |= RAY_FLESH_TO_STONE;
-            PlayerMessage(monster, (uint8_t *)MsgFleshToStoneRay, 10, 1);
+            PlayerMessage(monster, MsgFleshToStoneRay, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             if (!SavingThrow(target, 1, 0))
-                KnockOut(target, 7, (int32_t)MsgIsStoned);
+                KnockOut(target, 7, MsgIsStoned);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 4 && !(used & RAY_DEATH)) {
             DamageType = 0x48;
             used |= RAY_DEATH;
-            PlayerMessage(monster, (uint8_t *)MsgDeathRay, 10, 1);
+            PlayerMessage(monster, MsgDeathRay, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             if (!SavingThrow(target, 0, 0))
-                KnockOut(target, 6, (int32_t)MsgIsKilled6);
+                KnockOut(target, 6, MsgIsKilled6);
             AiPickRayTarget(0, &distance, monster, &no_target);
         } else if (distance <= 5 && !(used & RAY_CAUSE_WOUNDS)) {
             used |= RAY_CAUSE_WOUNDS;
-            PlayerMessage(monster, (uint8_t *)MsgCausesSeriousWounds, 10, 1);
+            PlayerMessage(monster, MsgCausesSeriousWounds, 10, 1);
             AnimateRay(MISSILE_RAY, target, monster);
             CastingSpell = SP_CAUSE_SERIOUS_WOUNDS;
             DamagePlayer(target, RollDamageDice(2, 8) + 1, 0, 0);

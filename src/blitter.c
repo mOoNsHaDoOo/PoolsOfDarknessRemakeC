@@ -52,7 +52,7 @@ int32_t GetTicks(void)
 {
     int32_t ticks;
 
-    DoIO((int32_t)TimerRequest);
+    DoIO(TimerRequest);
     ticks = (TimerRequest->seconds - TimerBaseSeconds) * 72;
     return ticks + (int32_t)(TimerRequest->micros / 13888);
 }
@@ -63,9 +63,9 @@ int32_t GetTicks(void)
 void CloseTimer(void)
 {
     StopMusicTask();
-    CloseDevice((int32_t)TimerRequest);
+    CloseDevice(TimerRequest);
     DeletePort(TimerRequest->reply_port);
-    FreeMem((int32_t)TimerRequest, sizeof(struct TimeRequest));
+    FreeMem(TimerRequest, sizeof(struct TimeRequest));
 }
 
 /*
@@ -76,7 +76,7 @@ int32_t GetMusicTicks(void)
 {
     int32_t ticks;
 
-    DoIO((int32_t)TimerRequest);
+    DoIO(TimerRequest);
     ticks = (TimerRequest->seconds - TimerBaseSeconds) * 200;
     return ticks + (int32_t)(TimerRequest->micros / 5000);
 }
@@ -110,7 +110,7 @@ void BlitCopy(uint8_t *src, int16_t rows, int16_t bytes, int16_t skip)
     Blit.last_mask = 0xffff;
     Blit.first_mask = 0xffff;
     Blit.a_ptr = src;
-    Blit.d_ptr = (uint8_t *)DrawPosAddr();
+    Blit.d_ptr = DrawPosAddr();
     Blit.a_mod = skip;
     Blit.d_mod = BITMAP_ROW_BYTES - bytes;
     Blit.size = BLT_SIZE(rows, bytes);
@@ -130,7 +130,7 @@ void BlitMasked(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes, int1
     Blit.first_mask = 0xffff;
     Blit.a_ptr = mask;
     Blit.b_ptr = image;
-    Blit.d_ptr = Blit.c_ptr = (uint8_t *)DrawPosAddr();
+    Blit.d_ptr = Blit.c_ptr = DrawPosAddr();
     Blit.a_mod = Blit.b_mod = skip;
     Blit.c_mod = Blit.d_mod = BITMAP_ROW_BYTES - bytes;
     Blit.size = BLT_SIZE(rows, bytes);
@@ -152,7 +152,7 @@ void BlitMaskedShifted(uint8_t *image, uint8_t *mask, int16_t rows, int16_t byte
     Blit.con1 = con1;
     Blit.a_ptr = mask;
     Blit.b_ptr = image;
-    Blit.d_ptr = Blit.c_ptr = (uint8_t *)DrawPosAddr();
+    Blit.d_ptr = Blit.c_ptr = DrawPosAddr();
     Blit.a_mod = Blit.b_mod = skip - 2;
     Blit.c_mod = Blit.d_mod = BITMAP_ROW_BYTES - bytes - 2;
     Blit.size = BLT_SIZE(rows, bytes) + 1;
@@ -181,7 +181,7 @@ void FillPlaneWords(int16_t rows, int16_t bytes, int16_t pattern)
         Blit.con1 = 0;
         Blit.last_mask = 0xffff;
         Blit.first_mask = 0xffff;
-        Blit.d_ptr = (uint8_t *)DrawPosAddr();
+        Blit.d_ptr = DrawPosAddr();
         Blit.d_mod = BITMAP_ROW_BYTES - bytes;
         Blit.a_data = pattern;
         Blit.size = BLT_SIZE(rows, bytes);
@@ -212,7 +212,7 @@ void MaskPlaneWords(int16_t xor_mask, int16_t and_mask, int16_t rows, int16_t by
         Blit.con1 = 0;
         Blit.last_mask = 0xffff;
         Blit.first_mask = 0xffff;
-        Blit.d_ptr = Blit.c_ptr = (uint8_t *)DrawPosAddr();
+        Blit.d_ptr = Blit.c_ptr = DrawPosAddr();
         Blit.c_mod = Blit.d_mod = BITMAP_ROW_BYTES - bytes;
         Blit.a_data = and_mask;
         Blit.b_data = xor_mask;
@@ -234,7 +234,7 @@ void BlitPatternRows(int16_t rows, int16_t bytes, uint16_t *patterns, int16_t fi
     Blit.con1 = 0;
     Blit.last_mask = 0xffff;
     Blit.first_mask = 0xffff;
-    Blit.d_ptr = (uint8_t *)DrawPosAddr();
+    Blit.d_ptr = DrawPosAddr();
     Blit.d_mod = BITMAP_ROW_BYTES - bytes;
     Blit.a_data = patterns[first & 0xf];
     Blit.size = size = BLT_SIZE(1, bytes);
@@ -270,7 +270,7 @@ int8_t BlitTestOverlap(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip
     Blit.con1 = BLT_SHIFT(shift);
     Blit.con0 = Blit.con1 + BLT_TEST_AND;
     Blit.a_ptr = image;
-    Blit.c_ptr = (uint8_t *)DrawPosAddr();
+    Blit.c_ptr = DrawPosAddr();
     Blit.a_mod = skip;
     Blit.c_mod = BITMAP_ROW_BYTES - bytes;
     Blit.size = BLT_SIZE(rows, bytes);
@@ -314,7 +314,7 @@ void BlitShifted(uint8_t *image, int16_t rows, int16_t bytes, int16_t skip, int1
     Blit.con1 = BLT_SHIFT(shift);
     Blit.con0 = Blit.con1 + BLT_SHIFTED;
     Blit.a_ptr = image;
-    Blit.d_ptr = Blit.c_ptr = (uint8_t *)DrawPosAddr();
+    Blit.d_ptr = Blit.c_ptr = DrawPosAddr();
     Blit.a_mod = skip;
     Blit.c_mod = Blit.d_mod = BITMAP_ROW_BYTES - bytes;
     Blit.size = BLT_SIZE(rows, bytes);
@@ -351,7 +351,7 @@ void BlitMaskedPlanes(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes
     Blit.con0 = Blit.con1 + BLT_MASKED;
     Blit.a_ptr = mask;
     Blit.b_ptr = image;
-    Blit.d_ptr = Blit.c_ptr = (uint8_t *)DrawPosAddr();
+    Blit.d_ptr = Blit.c_ptr = DrawPosAddr();
     Blit.a_mod = Blit.b_mod = skip;
     Blit.c_mod = Blit.d_mod = BITMAP_ROW_BYTES - bytes;
     Blit.size = BLT_SIZE(rows, bytes);
@@ -384,27 +384,27 @@ void BlitMaskedPlanes(uint8_t *image, uint8_t *mask, int16_t rows, int16_t bytes
 void InitMusicTimer(void)
 {
     CallSavingA4();
-    MusicTimerRequest = (struct TimeRequest *)AllocMem(sizeof(struct TimeRequest),
+    MusicTimerRequest = AllocMem(sizeof(struct TimeRequest),
                                                        MEMF_PUBLIC_CLEAR);
     MusicTimerRequest->node_type = NT_MESSAGE;
     MusicTimerRequest->node_pri = 0;
     MusicTimerRequest->reply_port = CreatePort(NULL, 0);
-    OpenDevice((int32_t)MusicTimerDeviceName, 0, (int32_t)MusicTimerRequest, 0);
+    OpenDevice(MusicTimerDeviceName, 0, MusicTimerRequest, 0);
     while (MusicTaskRun) {
         MusicTimerRequest->command = TR_ADDREQUEST;
         MusicTimerRequest->seconds = 0;
         MusicTimerRequest->micros = MUSIC_TICK_MICROS;
-        DoIO((int32_t)MusicTimerRequest);
+        DoIO(MusicTimerRequest);
         MusicTimerRequest->command = TR_GETSYSTIME;
-        DoIO((int32_t)MusicTimerRequest);
+        DoIO(MusicTimerRequest);
         CallMusicHook((MusicTimerRequest->seconds - TimerBaseSeconds) * 200
                       + MusicTimerRequest->micros / 5000);
     }
-    CloseDevice((int32_t)MusicTimerRequest);
+    CloseDevice(MusicTimerRequest);
     DeletePort(MusicTimerRequest->reply_port);
-    FreeMem((int32_t)MusicTimerRequest, sizeof(struct TimeRequest));
+    FreeMem(MusicTimerRequest, sizeof(struct TimeRequest));
     MusicTaskAlive = 0;
-    SetTaskPri((int32_t)MusicTask, -1);
+    SetTaskPri(MusicTask, -1);
     for (;;)
         ;
 }

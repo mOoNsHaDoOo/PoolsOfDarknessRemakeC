@@ -41,9 +41,9 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
 {
     int16_t row;
 
-    ClearMem((int32_t)pl, PLAYER_SIZE);
-    CopyBytes((Player *)rec->name, (Player *)pl->name, 16);
-    CopyBytes((Player *)rec->ability, (Player *)pl->ability, 12);
+    ClearMem(pl, PLAYER_SIZE);
+    CopyBytes(rec->name, pl->name, 16);
+    CopyBytes(rec->ability, pl->ability, 12);
     pl->exc_strength      = rec->exc_strength;
     pl->exc_strength_base = rec->exc_strength_base;
     pl->rest_flag         = rec->rest_flag;
@@ -54,16 +54,16 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
     pl->age               = rec->age;
     pl->hp_max            = rec->hp_max;
     pl->combat_size       = rec->combat_size;
-    CopyBytes((Player *)rec->saving_throw, (Player *)pl->saving_throw, 5);
+    CopyBytes(rec->saving_throw, pl->saving_throw, 5);
     pl->movement_base     = rec->movement_base;
     pl->highest_level     = rec->highest_level;
     pl->undead_type       = rec->undead_type;
-    CopyBytes((Player *)rec->thief_skill, (Player *)pl->thief_skill, 8);
+    CopyBytes(rec->thief_skill, pl->thief_skill, 8);
     pl->effects           = rec->effects;
     pl->control           = rec->control;
-    CopyBytes((Player *)rec->coins, (Player *)&pl->platinum, 6);   /* platinum, gems, jewelry */
+    CopyBytes(rec->coins, &pl->platinum, 6);   /* platinum, gems, jewelry */
     /* 8 bytes: the first former level too (copied again below) */
-    CopyBytes((Player *)rec->level, (Player *)pl->level, 8);
+    CopyBytes(rec->level, pl->level, 8);
     pl->sex               = rec->sex;
     pl->alignment         = rec->alignment;
     pl->attacks_base[0]      = rec->attacks_base[0];
@@ -86,7 +86,7 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
     pl->icon_body         = rec->icon_body;
     pl->icon_slot         = rec->icon_slot;
     pl->icon_size         = rec->icon_size;
-    CopyBytes((Player *)rec->icon_colour, (Player *)pl->icon_colour, 6);
+    CopyBytes(rec->icon_colour, pl->icon_colour, 6);
     pl->creature_flags    = rec->creature_flags;
     pl->creature_flags2   = rec->creature_flags2;
     pl->item_count        = rec->item_count;
@@ -102,7 +102,7 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
     pl->combat_side       = rec->combat_side;
     pl->auto_control      = rec->auto_control;
     pl->thac0             = rec->thac0;
-    CopyBytes((Player *)rec->armor_class, (Player *)&pl->armor_class, 2);  /* front and rear */
+    CopyBytes(rec->armor_class, &pl->armor_class, 2);  /* front and rear */
     pl->attacks[0]        = rec->attacks[0];
     pl->attacks[1]        = rec->attacks[1];
     pl->damage_dice[0]    = rec->damage_dice[0];
@@ -113,19 +113,19 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
     pl->damage_bonus[1]   = rec->damage_bonus[1];
     pl->hp                = rec->hp;
     pl->movement          = rec->movement;
-    CopyBytes((Player *)rec->known_spells, (Player *)pl->known_spells, 15);
+    CopyBytes(rec->known_spells, pl->known_spells, 15);
 
     for (row = 0; row <= 3; row++) {
         if (row != 2)
-            CopyBytes((Player *)rec->spells_per_level[row],
-                      (Player *)&pl->spells_per_level[(int32_t)MinWord(row, 2) * 9], 7);
+            CopyBytes(rec->spells_per_level[row],
+                      &pl->spells_per_level[(int32_t)MinWord(row, 2) * 9], 7);
     }
 
     pl->dual_class_level  = rec->dual_class_level;
     pl->npc_share         = rec->npc_share;
     pl->import_9c         = rec->import_9c;
     pl->import_9d         = rec->import_9d;
-    CopyBytes((Player *)rec->level_former, (Player *)pl->level_former, 7);
+    CopyBytes(rec->level_former, pl->level_former, 7);
     pl->str_bonus_applies = rec->str_bonus_applies;
     pl->race--;
     pl->turn = NULL;
@@ -141,7 +141,7 @@ void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
  */
 void LoadCharacter(char *file_name, Player *pl)
 {
-    SetMem((uint8_t *)pl, PLAYER_SIZE, 0);
+    SetMem(pl, PLAYER_SIZE, 0);
     switch (CharacterSource) {
     case SOURCE_PC_FILE: LoadPcCharacter(file_name, pl); break;
     case SOURCE_IMPORT:  LoadImportCharacter(file_name, pl); break;
@@ -168,25 +168,25 @@ int8_t WriteCharacterFile(int16_t file)
     for (it = LoadTarget->items; it != NULL; it = it->next)
         count++;
     items = LoadTarget->items;
-    LoadTarget->items = (Item *)(int32_t)count;
-    failed = FileWrite(file, (int32_t)LoadTarget, PLAYER_SIZE) != PLAYER_SIZE;
+    LoadTarget->items = (Item *)(int32_t)count;    /* the file keeps the count here */
+    failed = FileWrite(file, LoadTarget, PLAYER_SIZE) != PLAYER_SIZE;
     LoadTarget->items = items;
 
     for (it = LoadTarget->items; it != NULL && !failed; it = it->next) {
-        failed = FileWrite(file, (int32_t)&it->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
+        failed = FileWrite(file, &it->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
         if (!failed && it->type == ITEM_CONTAINER) {
             inside = it;
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (!failed) {
                     inside = inside->contents;
-                    failed = FileWrite(file, (int32_t)&inside->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
+                    failed = FileWrite(file, &inside->type, ITEM_DISK_SIZE) != ITEM_DISK_SIZE;
                 }
             }
         }
     }
 
     for (ef = LoadTarget->effects; ef != NULL && !failed; ef = ef->next)
-        failed = FileWrite(file, (int32_t)ef, EFFECT_DISK_SIZE) != EFFECT_DISK_SIZE;
+        failed = FileWrite(file, ef, EFFECT_DISK_SIZE) != EFFECT_DISK_SIZE;
 
     return (int8_t)!failed;
 }
@@ -206,33 +206,33 @@ void SaveCharacter(Player *pl, char *file_name)
 
     if (*file_name == '\0') {
         strcpy(path, pl->name);
-        MakeFileName((uint8_t *)path);
-        SetFileExtension((uint8_t *)path, (int32_t)ExtPc, 1);
+        MakeFileName(path);
+        SetFileExtension(path, ExtPc, 1);
         confirmed = 0;
     } else {
         strcpy(path, file_name);
-        SetFileExtension((uint8_t *)path, (int32_t)ExtPc, 1);
+        SetFileExtension(path, ExtPc, 1);
         confirmed = 1;
     }
     if (!RequestSaveDisk())
         return;
 
-    while (!confirmed && TryLoadFile(FILE_CHARACTER, (int32_t)path, 0, NULL)) {
+    while (!confirmed && TryLoadFile(FILE_CHARACTER, path, 0, NULL)) {
         /* the file exists already */
         DrawPlainFrame();
-        strcpy(question, (char *)FormatText((int32_t)FmtUpdateFile, (int32_t)pl->name));
-        confirmed = AskYesNo((uint8_t *)question);
+        strcpy(question, FormatText(FmtUpdateFile, pl->name));
+        confirmed = AskYesNo(question);
         if (confirmed)
             continue;
         ClearStatusLine();
         do {
-            strcpy(path, (char *)InputTextLine((int32_t)MsgNewFileName, 10, 0, 15));
-            MakeFileName((uint8_t *)path);
+            strcpy(path, InputTextLine(MsgNewFileName, 10, 0, 15));
+            MakeFileName(path);
         } while (path[0] == '\0' && LastInputAccepted());
         if (!LastInputAccepted())
             return;
-        SetFileExtension((uint8_t *)path, (int32_t)ExtPc, 1);
+        SetFileExtension(path, ExtPc, 1);
     }
     LoadTarget = pl;
-    RetryFileAccess((uint8_t *)path, (uint8_t *)WriteCharacterFile);
+    RetryFileAccess(path, (uint8_t *)WriteCharacterFile);
 }

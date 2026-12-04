@@ -15,7 +15,7 @@ extern long __builtin_getreg(int);
 
 extern char *MsgTreasureLeft;           /* "there is still treasure left." */
 extern char *MsgGoBackForIt;            /* "do you want to go back and claim it?" */
-extern uint8_t *TreasureMenuText;       /* menu: View Take Pool Share Detect Exit */
+extern char *TreasureMenuText;          /* menu: View Take Pool Share Detect Exit */
 extern __far char MsgMonstersRejoice[]; /* $3EC10 */
 
 #define GM_AFTER_COMBAT   6
@@ -91,7 +91,7 @@ void TreasureMenu(void)
         }
         MenuSelection = highlight;
         SetMenuMode(MENU_MODE_TREASURE);
-        choice = WaitContinue((int32_t)EmptyTextPtr, TreasureMenuText, 1, 1);
+        choice = WaitContinue(EmptyTextPtr, TreasureMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             switch (choice) {
@@ -133,9 +133,9 @@ void TreasureMenu(void)
             if (!TreasureHasMoney && !TreasureHasItems) {
                 done = 1;
             } else {
-                PrintTextBox(1, 0x11, 0x26, 0x16, 10, 0, 1, (uint8_t *)MsgTreasureLeft);
-                PrintTextBox(1, 0x11, 0x26, 0x16, 4, 0, 0, (uint8_t *)MsgGoBackForIt);
-                if (!AskYesNo((uint8_t *)EmptyTextPtr))
+                PrintTextBox(1, 0x11, 0x26, 0x16, 10, 0, 1, MsgTreasureLeft);
+                PrintTextBox(1, 0x11, 0x26, 0x16, 4, 0, 0, MsgGoBackForIt);
+                if (!AskYesNo(EmptyTextPtr))
                     done = 1;
                 else
                     ClearTextArea(1, 0x11, 0x26, 0x16);
@@ -168,7 +168,7 @@ void RemoveCombatMonsters(void)
             pl = next;
         } else {
             if (pl->turn != NULL) {
-                PoolFree((int32_t)pl->turn, COMBAT_TURN_SIZE, &CombatTurnPool);
+                PoolFree(pl->turn, COMBAT_TURN_SIZE, &CombatTurnPool);
                 pl->turn = NULL;
             }
             pl = pl->next;
@@ -189,7 +189,7 @@ void EndCombat(void)
     struct Item *it, *item;
 
     GameVars->surprised_sides = 0;
-    ClearMem((int32_t)EclCompareFlags, 4);   /* only 4 of the 6 flags (sic) */
+    ClearMem(EclCompareFlags, 4);   /* only 4 of the 6 flags (sic) */
     MonstersFought = 0;
     if (!DemoMode)
         CheckCombatOutcome();
@@ -206,7 +206,7 @@ void EndCombat(void)
             for (it = TreasureItems; it != NULL; ) {
                 item = it;
                 it = it->next;
-                FreeItem((uint8_t *)&item);
+                FreeItem(&item);
             }
             TreasureItems = NULL;
         } else {
@@ -223,8 +223,8 @@ void EndCombat(void)
         DrawPlainFrame();
         TextColumn = 2;
         TextRow = 6;
-        PrintTextBox(2, 5, 0x25, 0x16, 10, 0, 1, (uint8_t *)MsgMonstersRejoice);
-        ShowMessageAndWait(10, 0, TextPressToContinue);
+        PrintTextBox(2, 5, 0x25, 0x16, 10, 0, 1, MsgMonstersRejoice);
+        ShowMessageAndWait(10, 0, (char *)TextPressToContinue);  /* pod_vars.h: uint8_t * */
     }
     CombatJustEnded = 1;
     GameVars->monster_hit_bonus = 0;

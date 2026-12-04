@@ -25,9 +25,9 @@ void FreePlayer(struct Player **ppl)
     struct Effect *effect, *next;
 
     if (ppl == NULL)
-        ShowStatus((int32_t)MsgDisposingNil);
+        ShowStatus(MsgDisposingNil);
     if ((*ppl)->turn != NULL)
-        PoolFree((int32_t)(*ppl)->turn, sizeof(struct CombatTurn), &CombatTurnPool);
+        PoolFree((*ppl)->turn, sizeof(struct CombatTurn), &CombatTurnPool);
 
     for (FreeingItem = (*ppl)->items; FreeingItem != NULL; ) {
         if (FreeingItem->type == IT_BUNDLE) {
@@ -36,20 +36,20 @@ void FreePlayer(struct Player **ppl)
                 if (inside != NULL) {
                     it = inside;
                     inside = inside->contents;
-                    PoolFree((int32_t)it, sizeof(struct Item), &ItemPool);
+                    PoolFree(it, sizeof(struct Item), &ItemPool);
                 }
             }
         }
         it = FreeingItem;
         FreeingItem = FreeingItem->next;
-        PoolFree((int32_t)it, sizeof(struct Item), &ItemPool);
+        PoolFree(it, sizeof(struct Item), &ItemPool);
     }
     (*ppl)->items = NULL;
 
     for (effect = (*ppl)->effects; effect != NULL; effect = next) {
         next = effect->next;
-        PoolFree((int32_t)effect, sizeof(struct Effect), &EffectPool);
+        PoolFree(effect, sizeof(struct Effect), &EffectPool);
     }
-    PoolFree((int32_t)*ppl, sizeof(struct Player), &PlayerPool);
+    PoolFree(*ppl, sizeof(struct Player), &PlayerPool);
     *ppl = NULL;
 }

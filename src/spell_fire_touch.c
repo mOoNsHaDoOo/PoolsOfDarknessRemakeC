@@ -13,5 +13,5 @@ extern __far char MsgCoveredInFlame[];   /* $4399A */
  */
 void SpellFireTouch(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgCoveredInFlame);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgCoveredInFlame);
 }
