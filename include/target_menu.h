@@ -6,7 +6,6 @@
 
 #include "pod_shared.h"
 
-#include "resolve_attack.h"              /* struct TargetSel */
 
 
 void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, int8_t *done,

@@ -16,7 +16,7 @@ extern __far char HuffSymbols8Bits[];       /* $5223A */
  */
 void BuildTextHuffman(void)
 {
-    MakeHuffmanTable((uint8_t *)TextHuffmanTable(),
+    MakeHuffmanTable(TextHuffmanTable(),
                      (int16_t)3, HuffSymbols3Bits, (int16_t)4, HuffSymbols4Bits,
                      (int16_t)5, HuffSymbols5Bits, (int16_t)6, HuffSymbols6Bits,
                      (int16_t)8, HuffSymbols8Bits, (int16_t)0);

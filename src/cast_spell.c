@@ -171,13 +171,13 @@ void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t 
  * LineInitPoints   [$46516]
  * Starts a line from (x0, y0) to (x1, y1) on the combat map.
  */
-void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct MapLine *line)
+void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct Line *line)
 {
     line->x0 = (int8_t)x0;
     line->y0 = (int8_t)y0;
     line->x1 = (int8_t)x1;
     line->y1 = (int8_t)y1;
-    LineInit((struct Line *)line);   /* struct MapLine is the same record */
+    LineInit(line);
 }
 
 /*
@@ -200,14 +200,14 @@ void ClampToCombatMap(int8_t *x, int8_t *y)
  * Follows the line to its end and adds every combatant met to found (a
  * list of combatant numbers ended by 0, each one once).
  */
-void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct MapLine *line,
+void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct Line *line,
                     uint8_t *done)
 {
     uint8_t i;
     int8_t stored;
 
     do {
-        *done = !LineStep((struct Line *)line);
+        *done = !LineStep(line);
         if (*done)
             break;
         CombatMapCell(line->x, line->y, occupant, floor);
@@ -249,7 +249,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
         uint8_t steps[50];              /* directions of the steps of the line */
         int8_t last_step;
         uint8_t done;
-        struct MapLine line;
+        struct Line line;
         int8_t end2_y, end2_x;          /* ends of the two side lines */
         int8_t end1_y, end1_x;
         int8_t pad_x, end_x;            /* the end of the line (x1, y1): at odd */
@@ -265,9 +265,9 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     n = 0;
     LineInitPoints((int8_t)x0, (int8_t)y0, (int8_t)x1, (int8_t)y1, &f.line);
     do {
-        f.done = !LineStep((struct Line *)&f.line);
+        f.done = !LineStep(&f.line);
         if (!f.done)
-            f.steps[n++] = f.line.dir;
+            f.steps[n++] = f.line.direction;
     } while (!f.done);
     f.last_step = n - 1;
 
@@ -276,7 +276,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     width = (uint8_t)length * 2;
     f.end_x = (int8_t)x1;
     f.end_y = (int8_t)y1;
-    travelled = f.line.steps;
+    travelled = f.line.length;
     f.done = 0;
     while (travelled < width && !f.done) {
         if (f.end_x < MAP_WIDTH - 1 && f.end_x > 0 &&
@@ -303,7 +303,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     ClearMem(f.found, sizeof(f.found));
     count = 1;
     do {
-        f.done = !LineStep((struct Line *)&f.line);
+        f.done = !LineStep(&f.line);
         if (f.done)
             break;
         CombatMapCell(f.line.x, f.line.y, &f.occupant, &f.floor);
@@ -322,7 +322,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
             f.found[count - 1] = f.occupant;
             count++;
         }
-        last_dir = f.line.dir;
+        last_dir = f.line.direction;
     } while (!f.done);
 
     /* the side lines */

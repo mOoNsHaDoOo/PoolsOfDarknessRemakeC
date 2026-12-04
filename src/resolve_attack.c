@@ -367,7 +367,7 @@ int8_t SelectSpellTarget(int16_t spell, int16_t ai, int16_t area, struct TargetS
     } else if (SpellTable[(uint8_t)spell].targeting == TARGET_AREA) {
         ok = AiSelectSpellTarget(sel, &side, &target, &spell_id, &worth);
     } else {
-        ok = CombatSpellTargets((uint8_t)spell, (struct SpellAim *)sel);  /* the first fields of a TargetSel */
+        ok = CombatSpellTargets((uint8_t)spell, sel);
     }
     if (ok) {
         result = 1;

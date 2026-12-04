@@ -5,7 +5,6 @@
 #ifndef POD_AIM_CURSOR_H
 #define POD_AIM_CURSOR_H
 
-#include "resolve_attack.h"              /* struct TargetSel */
 
 struct Player *AimCycleTarget(int16_t step, struct Player *aimer);
 void BuildAimTargetList(struct Player *aimer);

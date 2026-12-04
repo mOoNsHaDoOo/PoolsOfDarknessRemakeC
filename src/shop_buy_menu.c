@@ -32,7 +32,7 @@ extern __far char MsgOverloaded2[];      /* $3F48E */
  * *choice gets the key/entry chosen, *chosen the item highlighted;
  * 'selected' and 'cursor' are kept by the list between calls.
  */
-void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, uint16_t *cursor)
+void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, int16_t *cursor)
 {
     Item *it, *list;
     uint16_t price;
@@ -74,10 +74,10 @@ void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, uint16_t *curs
     list = TreasureItems;
     MenuSelection = 0;
     MenuInitEntries(1);
-    /* the items are listed as text lines (the name first, next at $2A) */
+    /* the items shown as text lines (see ListMenu, menu_choice.h) */
     *choice = ListMenu(ShopListTitle, ShopListMenuText, 1, 1, 38, 18,
                        (TextLine *)list, 1, 0, &ShopListRedraw,
-                       (int16_t *)cursor, (TextLine **)selected);
+                       cursor, (TextLine **)selected);
     *chosen = *selected;
 
     for (it = TreasureItems; it != NULL; it = it->next)

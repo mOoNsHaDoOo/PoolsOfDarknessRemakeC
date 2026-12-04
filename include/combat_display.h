@@ -21,13 +21,6 @@ struct ArmorClassParts {
     int8_t magic_armor;
 };
 
-/* the state of LineInit / LineStep: a line walked cell by cell */
-struct LineWalk {
-    int16_t from_x, from_y, to_x, to_y;
-    uint8_t work[15];
-    uint8_t dir;                        /* direction (0..7) of the last step */
-};
-
 int8_t IsHelpless(struct Player *pl);
 int8_t ComputeMovement(struct Player *pl);
 void RecalcStats(struct Player *pl);

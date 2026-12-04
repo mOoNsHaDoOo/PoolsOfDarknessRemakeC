@@ -10,9 +10,9 @@
 
 
 void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t *ok);
-void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct MapLine *line);
+void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct Line *line);
 void ClampToCombatMap(int8_t *x, int8_t *y);
-void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct MapLine *line,
+void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct Line *line,
                     uint8_t *done);
 void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spread, int16_t length);
 void AffectSpellTargets(int16_t save_modifier, char *text);

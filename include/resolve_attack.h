@@ -8,14 +8,6 @@
 #include "pod_shared.h"
 
 
-/* a target chosen on the combat map ($A bytes, cleared when none) */
-struct TargetSel {
-    struct Player *target;    /* +0 combatant aimed at (NULL: a square) */
-    int16_t x;                   /* +4 square aimed at */
-    int16_t y;                   /* +6 */
-    int16_t unk8;                /* +8 */
-};
-
 int8_t FindUndead(struct Player *cleric, struct Player **found, int8_t *max_type);
 void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t from_behind,
                    uint8_t *done, struct Item *ammo);

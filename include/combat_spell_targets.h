@@ -7,15 +7,6 @@
 
 #include "pod_shared.h"
 
-/* where the computer casts an area spell (CombatSpellTargets) */
-struct SpellAim {
-    struct Player *target;              /* +$00: always cleared here */
-    int16_t x;                          /* +$04: square on the combat map */
-    int16_t y;                          /* +$06 */
-};
-
-
-
 /* AreaShapeHalfWidth (DATA $70D6C): half width of an area spell for each
  * row offset -3..3 of its centre, by radius 1..3 */
 struct AreaShapeRow {
@@ -26,7 +17,7 @@ void StepAimCursor(int16_t dir);
 void MoveAimCursorTo(int16_t mode, int16_t row, int16_t column);
 int8_t AiSpellWorth(struct Player *pl, int16_t spell, int16_t side);
 int8_t AiSpellTargetScore(struct Player *caster, int16_t spell);
-int8_t CombatSpellTargets(int16_t spell, struct SpellAim *aim);
+int8_t CombatSpellTargets(int16_t spell, struct TargetSel *aim);
 int8_t PaladinLeadershipRoll(struct Player *paladin);
 void SetCombatControl(void);
 void AnimateRay(int16_t missile, struct Player *target, struct Player *attacker);
