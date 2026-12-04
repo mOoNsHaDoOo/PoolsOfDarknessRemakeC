@@ -67,7 +67,7 @@ extern struct Item *LastThrownItem;       /* $76954 last item thrown in this com
 extern uint8_t HasAmmunition;             /* $76965 the monster can shoot at its target */
 extern int16_t DamageAmount;              /* $76AD0 damage being dealt (the effect events may change it) */
 extern uint16_t DamageType;               /* $76AD2 kind of that damage (DMG_* bits) */
-extern int8_t IgnoredTurnEnd;             /* $76AD5 output of AttackTarget, ResetCombatTurn; never read */
+extern uint8_t IgnoredTurnEnd;            /* $76AD5 output of AttackTarget, ResetCombatTurn; never read */
 extern uint8_t AttackForbidden;           /* $76AD6 the attack is not made (blink, the scripts) */
 extern int8_t SaveRollValue;              /* $77902 d20 of the saving throw being rolled, with bonuses */
 extern uint8_t SavingThrowType;           /* $77903 kind of that saving throw */

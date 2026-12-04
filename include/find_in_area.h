@@ -59,6 +59,7 @@ int16_t MenuLength(struct TextLine *list);
 void ClearStatusLine(void);
 void ClearMenuLine(void);
 void RedrawFrameResetMenu(void);
+/* many callers push one more word (0 or 1) that AskYesNo never reads */
 int8_t AskYesNo(char *question);
 void ShowPressReturn(void);
 

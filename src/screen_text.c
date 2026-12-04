@@ -333,7 +333,7 @@ void SaveScreenArea(int16_t y, int16_t x, int16_t height, int16_t width)
     SetDrawPos(y, x);
     for (plane = 0; plane < PlaneCount(); plane++) {
         SelectPlane(plane);
-        GetScreenBlock((uint16_t *)SavedScreenArea[plane].bytes, rows, width);
+        GetScreenBlock(SavedScreenArea[plane].bytes, rows, width);
     }
 }
 

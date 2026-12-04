@@ -21,7 +21,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
                    uint8_t *done, struct Item *ammo);
 void RecordAttack(struct Player *attacker, struct Player *defender);
 void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from_behind,
-                  struct Item *ammo, int8_t *done);
+                  struct Item *ammo, uint8_t *done);
 void RangePenalty(struct Player *attacker, struct Player *defender, uint8_t *armor_class);
 int8_t AiSelectSpellTarget(struct TargetSel *sel, int8_t *side, struct Player **target,
                          uint8_t *spell, uint8_t *worth);

@@ -456,7 +456,7 @@ void __asm SndResetVoice(register __a0 struct SndChannel *channel)
  * pedal released marks no last note there instead of in the channel.
  */
 void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
-                                     register __a1 uint8_t *msg,
+                                     register __a1 struct SndMidiArgs *msg,
                                      register __a2 struct SndChannel *caller_a2)
 {
     struct SndVoice *voice;
@@ -464,18 +464,18 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
     uint8_t value;
     int16_t i;
 
-    switch (msg[0]) {
+    switch (msg->data1) {
     case CC_GLIDE_TIME:
-        channel->glide_time = (uint16_t)msg[1] << 7;
+        channel->glide_time = (uint16_t)msg->data2 << 7;
         break;
     case CC_GLIDE_TIME_LSB:
-        channel->glide_time = (channel->glide_time & 0x3f80) | msg[1];
+        channel->glide_time = (channel->glide_time & 0x3f80) | msg->data2;
         break;
     case CC_DATA_ENTRY:
         if (channel->rpn_msb != 0 || channel->rpn_lsb != 0)
             break;
         /* parameter 0: the pitch wheel range */
-        value = msg[1];
+        value = msg->data2;
         if ((int8_t)value > 24)
             value = 24;
         channel->bend_range = value;
@@ -488,20 +488,20 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
         }
         break;
     case CC_VOLUME:
-        value = msg[1];
+        value = msg->data2;
         if (value != 0)
             value++;
         channel->volume = value;
         break;
     case CC_PAN:
-        value = msg[1];
+        value = msg->data2;
         if ((int8_t)(value - 0x40) < 0 || (value == 0x40 && !(channel->number & 1)))
             channel->flags |= SCF_PAIR_12;
         else
             channel->flags &= ~SCF_PAIR_12;
         break;
     case CC_SUSTAIN:
-        if (msg[1] & 0x40) {
+        if (msg->data2 & 0x40) {
             channel->flags |= SCF_SUSTAIN;
         } else {
             /* pedal up: the notes it held start their release */
@@ -516,7 +516,7 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
         }
         break;
     case CC_GLIDE:
-        if (msg[1] & 0x40) {
+        if (msg->data2 & 0x40) {
             channel->flags |= SCF_GLIDE;
         } else {
             channel->flags &= ~SCF_GLIDE;
@@ -524,7 +524,7 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
         }
         break;
     case CC_FILTER:
-        value = msg[1];
+        value = msg->data2;
         if (value == 0x40)
             SetAudioFilter(MusicFilterOn);
         else if ((int8_t)(value - 0x40) < 0)
@@ -533,10 +533,10 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
             SetAudioFilter(1);
         break;
     case CC_RPN_LSB:
-        channel->rpn_lsb = msg[1];
+        channel->rpn_lsb = msg->data2;
         break;
     case CC_RPN_MSB:
-        channel->rpn_msb = msg[1];
+        channel->rpn_msb = msg->data2;
         break;
     case CC_RESET:
         SndResetVoice(channel);
@@ -560,12 +560,12 @@ void __saveds __asm SndControlChange(register __a0 struct SndChannel *channel,
  * A pitch wheel message (low 7 bits, high 7 bits) for a channel: the
  * pitch offset is the wheel times the range, in 1/256 semitone.
  */
-void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 uint8_t *msg)
+void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg)
 {
-    uint16_t bend = (uint16_t)msg[1] << 7;
+    uint16_t bend = (uint16_t)msg->data2 << 7;
 
     /* sic: a byte add, the carry is lost (none with MIDI data below $80) */
-    bend = (bend & 0xff00) | (uint8_t)(bend + msg[0]);
+    bend = (bend & 0xff00) | (uint8_t)(bend + msg->data1);
     channel->bend = bend;
     channel->bend_offset = divs_w((int32_t)(int16_t)(bend - 0x2000)
                                   * (int16_t)((uint16_t)channel->bend_range << 8), 0x2000);

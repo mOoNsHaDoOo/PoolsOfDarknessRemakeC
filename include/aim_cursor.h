@@ -10,7 +10,7 @@
 struct Player *AimCycleTarget(int16_t step, struct Player *aimer);
 void BuildAimTargetList(struct Player *aimer);
 void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square_ok, int16_t combatant_ok,
-               int8_t *done, struct TargetSel *sel);
+               uint8_t *done, struct TargetSel *sel);
 int8_t AiPickTarget(struct Player *pl, int16_t range, int16_t retry_any, int16_t force_new,
                   int16_t same_side_ok);
 int8_t GodsIntervene(void);

@@ -304,6 +304,8 @@ void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, i
     height -= skip_top;
 
     if ((uint8_t)format == IMG_RLE_CLIPPED) {
+        /* plane_size is signed in the other formats; here it is the
+         * unsigned word ReadImageSize reads */
         packed = ReadImageSize(data, &packed_size, (uint16_t *)&plane_size);
         data = packed + packed_size;
         for (p = 0; p < planes; p++) {

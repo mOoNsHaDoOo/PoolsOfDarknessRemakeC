@@ -39,7 +39,7 @@ void FlushKeyboard(void);
 Item *NewItem(void);
 void FreeItem(Item **item_ptr);
 void ResetCombatants(void);
-int8_t ShapeCell(int16_t shape, int16_t part, uint8_t *dx, uint8_t *dy);
+int8_t ShapeCell(int16_t shape, int16_t part, int8_t *dx, int8_t *dy);
 void UpdateViewPositions(void);
 void SelectCombatTileset(void);
 void RedrawGroundAt(int16_t x, int16_t y);

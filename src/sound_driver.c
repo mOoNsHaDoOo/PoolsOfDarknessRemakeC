@@ -648,13 +648,13 @@ void __saveds SndTick(void)
             } else if (command == EV_BEND) {
                 args.data1 = event->u.param[1] & 0x7f;
                 args.data2 = event->u.param[0] & 0x7f;
-                SndPitchBend(&SndChannels[event->data & 0x0f], (uint8_t *)&args);
+                SndPitchBend(&SndChannels[event->data & 0x0f], &args);
             } else if (command == EV_CONTROL) {
                 args.data1 = event->u.param[0];
                 args.data2 = event->u.param[1];
                 /* the event goes along in A2: SndControlChange writes through it
                  * (controller $41 off: a byte $11 past the event, sic) */
-                SndControlChange(&SndChannels[event->data & 0x0f], (uint8_t *)&args,
+                SndControlChange(&SndChannels[event->data & 0x0f], &args,
                                  (struct SndChannel *)event);
             } else if (command == EV_PROGRAM) {
                 args.data1 = event->u.param[1];

@@ -436,9 +436,9 @@ void ScrollPlanes(uint8_t *p0, uint8_t *p1, uint8_t *p2, uint8_t *p3, uint16_t f
  * InputHandlerEntry   [$55608]
  * The input handler given to input.device: events in A0, data in A1.
  */
-int32_t __asm InputHandlerEntry(register __a0 uint8_t *events, register __a1 void *data)
+int32_t __asm InputHandlerEntry(register __a0 struct PodInputEvent *events, register __a1 void *data)
 {
-    return InputHandler((struct PodInputEvent *)events);  /* mem_planes.h: uint8_t * */
+    return InputHandler(events);
 }
 
 /*

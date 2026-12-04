@@ -658,26 +658,27 @@ void SetDrawPos(int16_t row, int16_t column)
  * DrawPosAddr   [$53fc2]
  * The drawing position rounded down to a word.
  */
-uint8_t *DrawPosAddr(void)
+void *DrawPosAddr(void)
 {
-    return (uint8_t *)((int32_t)DrawAddress & ~1L);
+    return (void *)((int32_t)DrawAddress & ~1L);   /* the address as a number */
 }
 
 /*
  * GetScreenBlock   [$53fcc]
  * Copies rows x bytes (whole words) from the drawing position to dest.
  */
-void GetScreenBlock(uint16_t *dest, int16_t rows, int16_t bytes)
+void GetScreenBlock(void *dest, int16_t rows, int16_t bytes)
 {
+    uint16_t *to = dest;
     uint16_t *row, *src;
     int16_t words = bytes >> 1;
     int16_t n;
 
-    row = (uint16_t *)DrawPosAddr();
+    row = DrawPosAddr();
     while (--rows >= 0) {
         src = row;
         for (n = words; --n >= 0; )
-            *dest++ = *src++;
+            *to++ = *src++;
         row += ScreenRowWords;
     }
 }
@@ -687,16 +688,17 @@ void GetScreenBlock(uint16_t *dest, int16_t rows, int16_t bytes)
  * Copies rows x bytes from src (skip bytes after each row) to the drawing
  * position.
  */
-void PutScreenBlock(uint8_t *src, int16_t rows, int16_t bytes, int16_t skip)
+void PutScreenBlock(void *src, int16_t rows, int16_t bytes, int16_t skip)
 {
+    uint8_t *from = src;
     uint8_t *dst = DrawAddress;
     int16_t next_row = ScreenRowWords + ScreenRowWords - bytes;
     int16_t n;
 
     while (--rows >= 0) {
         for (n = bytes; --n >= 0; )
-            *dst++ = *src++;
-        src += skip;
+            *dst++ = *from++;
+        from += skip;
         dst += next_row;
     }
 }

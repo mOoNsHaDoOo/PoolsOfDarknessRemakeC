@@ -8,10 +8,6 @@
 #include "pod.h"
 #include "pod_vars.h"
 
-/* AskYesNo is called with a second argument its prototype leaves out */
-typedef int8_t (*AskYesNoFn)(char *question, int16_t flag);
-#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((q), (flag)))
-
 extern __far char FmtDropForever[];     /* $286DC */
 extern __far char MsgDropSure[];     /* $286EE */
 extern __far char FmtDumpedOutBack[];   /* $286FD the member was not active */
@@ -29,7 +25,8 @@ void AskAreYouSure(void)
 
     if (CurrentPlayer != NULL) {
         strcpy(question, FormatText(FmtDropForever, CurrentPlayer->name));
-        if (ASK_YES_NO(question, 0) && ASK_YES_NO(MsgDropSure, 0)) {
+        /* (the original pushes one more word, 0, that AskYesNo ignores) */
+        if (AskYesNo(question) && AskYesNo(MsgDropSure)) {
             if (!CurrentPlayer->active)
                 ShowStatus(FormatText(FmtDumpedOutBack, CurrentPlayer->name));
             else

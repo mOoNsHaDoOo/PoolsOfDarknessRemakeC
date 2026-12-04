@@ -19,7 +19,6 @@ extern long __builtin_getreg(int);
 
 /* functions called with more (or other) arguments than their generated
  * prototypes show */
-typedef void (*LoadCharacterFn)(char *file, struct Player *pl, int16_t a, int16_t b);
 typedef void (*FreeMenuPairFn)(struct TextLine *names, struct TextLine *files);
 
 extern __far char FmtInParty[];         /* $283BA "* %s" */
@@ -120,7 +119,9 @@ void AddCharacterMenu(void)
 
         PoolAlloc(&v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
         file = MenuEntryAt(v.selected, v.files)->text;
-        ((LoadCharacterFn)LoadCharacter)(file, v.pl, 0, 1);
+        /* (the original pushes two more words, 0 and 1, that LoadCharacter
+         * ignores) */
+        LoadCharacter(file, v.pl);
         strcpy(v.line->text, FormatText(FmtAdded, v.line));
         players = 0;
         if (PartyList == NULL) {

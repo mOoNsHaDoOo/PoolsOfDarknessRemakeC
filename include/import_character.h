@@ -92,6 +92,7 @@ struct ImportRecord {
 };
 
 void ConvertImportCharacter(struct ImportRecord *rec, Player *pl);
+/* AddCharacterMenu pushes two more words that LoadCharacter never reads */
 void LoadCharacter(char *file_name, Player *pl);
 int8_t WriteCharacterFile(int16_t file);
 void SaveCharacter(Player *pl, char *file_name);

@@ -271,7 +271,7 @@ void PlayerCombatTurn(struct Player *pl)
                 CombatMove(pl, menu.choice, &menu.done);
                 break;
             case CMB_AIM:
-                AimCursor(pl, 0xff, 1, 0, 1, (int8_t *)&menu.done, &aim_result);
+                AimCursor(pl, 0xff, 1, 0, 1, &menu.done, &aim_result);
                 break;
             case CMB_USE:
                 MenuSelection = 2;

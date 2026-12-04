@@ -27,9 +27,10 @@ void __asm SndUpdateVoices(register __d0 int32_t ticks);
 void __asm SndStopChannel(register __d0 uint16_t hw_channel);
 void __asm SndReleaseVoice(register __a0 struct SndVoice *voice);
 void __asm SndResetVoice(register __a0 struct SndChannel *channel);
-void __asm SndControlChange(register __a0 struct SndChannel *channel, register __a1 uint8_t *msg,
+struct SndMidiArgs;                     /* sound_driver.h */
+void __asm SndControlChange(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg,
                             register __a2 struct SndChannel *caller_a2);
-void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 uint8_t *msg);
+void __asm SndPitchBend(register __a0 struct SndChannel *channel, register __a1 struct SndMidiArgs *msg);
 uint16_t __asm SndPitchToPeriod(register __d0 uint32_t pitch);
 
 /* arithmetic of the driver (arguments in D0/D1) */

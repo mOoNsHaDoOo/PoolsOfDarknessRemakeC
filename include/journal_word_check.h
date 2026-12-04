@@ -6,10 +6,10 @@
 
 /* a question of the journal check (DATA $7236A, 21 entries of $14 bytes) */
 struct JournalQuestion {
-    uint8_t *hint;                /* +$00: scrambled text shown under the question */
+    char *hint;                   /* +$00: scrambled text shown under the question */
     uint8_t page;                 /* +$04: page of the journal */
     uint8_t word_number[3];       /* +$05: number of the word on the page ($FF: none) */
-    uint8_t *word[3];             /* +$08: the scrambled words */
+    char *word[3];                /* +$08: the scrambled words */
 };
 
 int8_t JournalWordCheck(void);

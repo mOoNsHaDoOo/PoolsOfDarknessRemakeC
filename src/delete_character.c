@@ -13,8 +13,6 @@ extern uint8_t *DeleteTitleText;  /* $7336E "delete a character:" */
 extern uint8_t *DeleteMenuText;  /* $73526 its entries */
 /* functions called with other arguments than their generated prototypes
  * show */
-typedef int8_t (*AskYesNoFn)(char *question, int16_t flag);
-#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((q), (flag)))
 typedef void (*FreeMenuPairFn)(struct TextLine *names, struct TextLine *files);
 
 extern __far char FmtInParty2[];        /* $285DC "* %s" */
@@ -89,7 +87,8 @@ void DeleteCharacterMenu(void)
             continue;
         strcpy(v.question, FormatText(FmtDeleteForever,
                    v.line->text + (v.line->text[0] == MARK_IN_PARTY ? 2 : 0)));
-        if (!ASK_YES_NO(v.question, 0) || !ASK_YES_NO(MsgDeleteSure, 0))
+        /* (the original pushes one more word, 0, that AskYesNo ignores) */
+        if (!AskYesNo(v.question) || !AskYesNo(MsgDeleteSure))
             continue;
         file = MenuEntryAt(v.selected, v.files);
         TryLoadFile(GROUP_SAVE_DISK, file->text, FILE_DELETE, NULL);

@@ -38,7 +38,7 @@ void LoadWallSet(int16_t wall_set, int16_t slot)
 
     SetLoadGroup(LOAD_GROUP_WALLS);
     LoadDataFile(StrWallDefs, 0, 0, (uint8_t)wall_set, &size,
-                 (uint8_t *)&WallDefs[(uint8_t)slot * WALLS_PER_SET]);
+                 &WallDefs[(uint8_t)slot * WALLS_PER_SET]);
     /* the original counts the sets in the file and forgets the count */
     counted = 0;
     sets = 1;

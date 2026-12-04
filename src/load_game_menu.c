@@ -13,10 +13,6 @@ extern int16_t  PartyMenuUnusedA;  /* $74A24 set here, read nowhere */
 extern int16_t  PartyMenuUnusedB;  /* $74A22 set here, read nowhere */
 extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
 /* the buttons enabled in the party menu (PartyMenuGadgets) */
-/* AskYesNo is called with a second argument its prototype leaves out */
-typedef int8_t (*AskYesNoFn)(char *question, int16_t flag);
-#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((q), (flag)))
-
 extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */
 
@@ -93,7 +89,7 @@ void LoadGameMenu(int16_t in_game)
     int16_t choice;
     int16_t members;
     struct Player *pl;
-    int16_t view_result;
+    uint8_t view_result;          /* output of CharacterViewMenu, not used */
 
     PartyMenuUnusedA = 10;
     PrevGameMode = GameMode;
@@ -177,7 +173,7 @@ void LoadGameMenu(int16_t in_game)
             break;
         case PM_VIEW:
             if (PartyMenuEnabled[PM_VIEW])
-                CharacterViewMenu((uint8_t *)&view_result);
+                CharacterViewMenu(&view_result);
             break;
         case PM_ADD:
             if (PartyMenuEnabled[PM_ADD]) {
@@ -206,7 +202,8 @@ void LoadGameMenu(int16_t in_game)
         case PM_LOAD:
             if (!PartyMenuEnabled[PM_LOAD])
                 break;
-            if (CurrentPlayer != NULL && !GameSaved && !ASK_YES_NO(MsgLoadNotSaved, 1))
+            /* (the original pushes one more word, 1, that AskYesNo ignores) */
+            if (CurrentPlayer != NULL && !GameSaved && !AskYesNo(MsgLoadNotSaved))
                 break;
             if (!(uint8_t)in_game) {
                 SetLoadGameRequested(1);
@@ -239,10 +236,12 @@ void LoadGameMenu(int16_t in_game)
             }
             break;
         case PM_EXIT:
-            if (PartyMenuEnabled[PM_EXIT] && ASK_YES_NO(TextQuitGame, 0)) {
+            /* (here and below the original pushes one more word, 0, that
+             * AskYesNo ignores) */
+            if (PartyMenuEnabled[PM_EXIT] && AskYesNo(TextQuitGame)) {
                 if (PartyList == NULL || GameSaved)
                     QuitGame();
-                else if (!ASK_YES_NO(AskQuitNotSaved, 0))
+                else if (!AskYesNo(AskQuitNotSaved))
                     ChooseSaveSlot();
                 else
                     QuitGame();

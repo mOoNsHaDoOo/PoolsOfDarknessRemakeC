@@ -33,7 +33,7 @@ extern __far char FmtRangeTab[];        /* $1AA1C */
  * throwing weapon strikes in melee next to the target).  *done: chosen
  * (attack: the attacker's turn is over); sel cleared otherwise.
  */
-void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, int8_t *done,
+void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, uint8_t *done,
                      struct TargetSel *sel)
 {
     struct Item *ammo = NULL;
@@ -69,7 +69,7 @@ void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, 
  * *chosen and sel: the choice.
  */
 void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16_t attacking,
-                int16_t square_ok, int16_t combatant_ok, uint8_t *can_target, uint8_t *chosen,
+                int16_t square_ok, int16_t combatant_ok, int8_t *can_target, int8_t *chosen,
                 struct TargetSel *sel, int16_t unused1, int16_t unused2)
 {
     int8_t x, y;
