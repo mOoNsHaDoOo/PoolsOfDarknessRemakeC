@@ -20,7 +20,7 @@ void GlibResizeItem(int16_t group, int16_t index, int32_t new_size)
     int32_t delta, offset, change_at;
     int16_t i, count;
 
-    glib = (uint8_t *)ResourceAddr(group);
+    glib = ResourceAddr(group);
     if (index < 0 || GlibCount(glib) <= index)
         ShowError((int32_t)MsgResizeInvalidItem, index);
     delta = new_size - GlibEntrySize(glib, index);

@@ -21,7 +21,7 @@ extern __far char MsgTooManySignatures[];           /* $519A6 */
 void InitLibrarySignatures(void)
 {
     LibSignatureCount = 0;
-    RegisterLibSignature(SIG_GLIB, (int32_t)GlibConvert);
+    RegisterLibSignature(SIG_GLIB, GlibConvert);
 }
 
 /*
@@ -36,11 +36,11 @@ void ShutdownHookNop3(void)
  * RegisterLibSignature   [$51968]
  * Adds a signature and its converter (address of the function).
  */
-void RegisterLibSignature(int32_t signature, int32_t converter)
+void RegisterLibSignature(int32_t signature, GlibConverter converter)
 {
     if (LibSignatureCount < MAX_LIB_SIGNATURES) {
         LibSignatures[LibSignatureCount] = signature;
-        LibConverters[LibSignatureCount] = (GlibConverter)converter;
+        LibConverters[LibSignatureCount] = converter;
         LibSignatureCount++;
     } else {
         ShowError((int32_t)MsgTooManySignatures);

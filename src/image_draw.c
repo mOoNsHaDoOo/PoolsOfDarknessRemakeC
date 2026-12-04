@@ -43,9 +43,9 @@ extern __far char FmtInvalidPalette[];  /* $5091E */
  * TextHuffmanTable   [$4fe22]
  * The decode tables of the texts are kept in DBBuffer.
  */
-int32_t TextHuffmanTable(void)
+uint8_t *TextHuffmanTable(void)
 {
-    return (int32_t)DBBuffer;
+    return DBBuffer;
 }
 
 /*
@@ -53,30 +53,30 @@ int32_t TextHuffmanTable(void)
  * Copies the ImageInfo of entry 'entry' of a library (entry < 0: 'glib'
  * is the image itself) and returns the address of its data.
  */
-int32_t ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info)
+uint8_t *ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info)
 {
     uint8_t *image;
 
     if (entry >= 0)
-        image = (uint8_t *)GlibEntryAddr(glib, entry);
+        image = GlibEntryAddr(glib, entry);
     else
         image = glib;
     MoveMem(image, (uint8_t *)info, sizeof(struct ImageInfo));
-    return (int32_t)(image + sizeof(struct ImageInfo));
+    return image + sizeof(struct ImageInfo);
 }
 
 /*
  * ReadImageSize   [$4fe64]
  * The two words before IMG_RLE_CLIPPED data; returns the data after them.
  */
-int32_t ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_size)
+uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_size)
 {
     uint16_t sizes[2];
 
     MoveMem(data, (uint8_t *)sizes, sizeof(sizes));
     *packed_size = sizes[0];
     *plane_size = sizes[1];
-    return (int32_t)(data + 4);
+    return data + 4;
 }
 
 /*
@@ -112,7 +112,7 @@ void InvertImageMask(int16_t id, int32_t offset)
     uint8_t *data, *mask;
     int16_t size;
 
-    data = (uint8_t *)ImageHeader((uint8_t *)ResourceAddr(id) + offset, -1, &info);
+    data = ImageHeader(ResourceAddr(id) + offset, -1, &info);
     if (data == NULL)
         return;
     switch (KIND(info.format)) {
@@ -304,7 +304,7 @@ void DrawImageClipped(uint8_t *data, int16_t height, int16_t width, int16_t y, i
     height -= skip_top;
 
     if ((uint8_t)format == IMG_RLE_CLIPPED) {
-        packed = (uint8_t *)ReadImageSize(data, &packed_size, (uint16_t *)&plane_size);
+        packed = ReadImageSize(data, &packed_size, (uint16_t *)&plane_size);
         data = packed + packed_size;
         for (p = 0; p < planes; p++) {
             SelectPlane(p);
@@ -341,7 +341,7 @@ void DrawPicture(int16_t y, int16_t x, uint8_t *glib, int16_t entry)
     int16_t count, i;
 
     VirtualToPixel(y, x, (uint8_t *)&y, (uint8_t *)&x);
-    data = (uint8_t *)ImageHeader(glib, entry, &info);
+    data = ImageHeader(glib, entry, &info);
     if (data == NULL)
         return;
     y -= info.y_origin;
@@ -365,7 +365,7 @@ void DrawPicture(int16_t y, int16_t x, uint8_t *glib, int16_t entry)
  */
 void DrawResourcePicture(int16_t y, int16_t x, int16_t res, int16_t entry)
 {
-    DrawPicture(y, x, (uint8_t *)ResourceAddr(res), entry);
+    DrawPicture(y, x, ResourceAddr(res), entry);
 }
 
 /*
@@ -374,7 +374,7 @@ void DrawResourcePicture(int16_t y, int16_t x, int16_t res, int16_t entry)
  */
 void DrawPictureById(int16_t y, int16_t x, int16_t res, int16_t entry)
 {
-    DrawPicture(y, x, (uint8_t *)ResourceAddr(res), entry);
+    DrawPicture(y, x, ResourceAddr(res), entry);
 }
 
 /*
@@ -396,7 +396,7 @@ void ImageScreenRect(int16_t y, int16_t x, int16_t res, int16_t entry, int16_t *
     struct ImageInfo info;
     int16_t y_end, x_end;
 
-    if (ImageHeader((uint8_t *)ResourceAddr(res), entry, &info) == 0)
+    if (ImageHeader(ResourceAddr(res), entry, &info) == NULL)
         return;
     VirtualToPixel(y, x, (uint8_t *)&y, (uint8_t *)&x);
     x -= info.x_origin;
@@ -426,7 +426,7 @@ void SetPointerFromImage(int16_t res, int16_t entry)
     uint8_t *data;
     int16_t plane_size, copy_size, p;
 
-    data = (uint8_t *)ImageHeader((uint8_t *)ResourceAddr(res), entry, &info);
+    data = ImageHeader(ResourceAddr(res), entry, &info);
     if (data == NULL)
         return;
     plane_size = info.width * info.height;
@@ -466,7 +466,7 @@ void LoadResourcePalette(int16_t res, int16_t entry, int16_t swap, ...)
     uint8_t palette[0x300];
     uint8_t *data;
 
-    data = (uint8_t *)ImageHeader((uint8_t *)ResourceAddr(res), entry, &info);
+    data = ImageHeader(ResourceAddr(res), entry, &info);
     if (data == NULL)
         return;
     if (KIND(info.format) != IMG_PALETTE) {

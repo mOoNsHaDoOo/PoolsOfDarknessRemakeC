@@ -3,7 +3,7 @@
 #ifndef POD_GLIB_CONVERT_H
 #define POD_GLIB_CONVERT_H
 
-int32_t UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size);
+uint8_t *UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size);
 void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t unpacked_size, int16_t method);
 int32_t GlibConvert(int16_t group, int32_t offset, int32_t size);
 

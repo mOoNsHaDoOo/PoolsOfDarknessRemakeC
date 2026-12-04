@@ -3,7 +3,7 @@
 #ifndef POD_PARTY_SPELL_EFFECTS_H
 #define POD_PARTY_SPELL_EFFECTS_H
 
-void AddTextListLine(int16_t header, int32_t text, uint8_t *last);
+void AddTextListLine(int16_t header, char *text, TextLine **last);
 void ShowPartySpellEffects(void);
 
 #endif

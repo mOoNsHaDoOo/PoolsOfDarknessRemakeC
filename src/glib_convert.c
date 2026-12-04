@@ -24,9 +24,9 @@ extern __far char MsgInvalidLibHeader[];        /* $525C3 */
  * Unpacker of GLIB_PACK_LZ: the whole stream at once, size not used (the
  * original passes it on to UnpackLZ, which ignores it).
  */
-int32_t UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size)
+uint8_t *UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size)
 {
-    return UnpackLZ(src, dst);
+    return (uint8_t *)UnpackLZ(src, dst);
 }
 
 /*
@@ -65,13 +65,13 @@ void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t
             src = (uint8_t *)HuffmanDecode(src, dst, chunk, DecodeTableBuffer);
             break;
         case GLIB_PACK_LZW:
-            src = (uint8_t *)LzwUnpack(src, dst, chunk, (struct LzwTable *)TextHuffmanTable());
+            src = LzwUnpack(src, dst, chunk, (struct LzwTable *)TextHuffmanTable());
             break;
         case GLIB_PACK_TEXT:
-            src = (uint8_t *)HuffmanDecode(src, dst, chunk, (uint8_t *)TextHuffmanTable());
+            src = (uint8_t *)HuffmanDecode(src, dst, chunk, TextHuffmanTable());
             break;
         case GLIB_PACK_LZ:
-            src = (uint8_t *)UnpackLZBlock(src, dst, chunk);
+            src = UnpackLZBlock(src, dst, chunk);
             break;
         }
         dst += chunk;

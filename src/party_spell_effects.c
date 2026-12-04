@@ -18,14 +18,14 @@ extern __far char TextBlankLine[];       /* $1120A " " */
  * is taken from TextListPool, linked after it and becomes the last.
  * 'header' marks a heading line.
  */
-void AddTextListLine(int16_t header, int32_t text, uint8_t *last)
+void AddTextListLine(int16_t header, char *text, TextLine **last)
 {
-    TextLine **tail = (TextLine **)last;
+    TextLine **tail = last;
 
     PoolAlloc((uint8_t *)&(*tail)->next, sizeof(TextLine), TextListPool);
     *tail = (*tail)->next;
     (*tail)->next = NULL;
-    strcpy((*tail)->text, (char *)text);
+    strcpy((*tail)->text, text);
     (*tail)->header = (uint8_t)header;
 }
 

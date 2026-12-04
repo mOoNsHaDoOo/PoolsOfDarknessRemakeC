@@ -39,15 +39,15 @@ enum { CMP_EQUAL, CMP_NOT_EQUAL, CMP_LESS, CMP_GREATER, CMP_LESS_EQUAL, CMP_GREA
  * cycle the party member are handled here (in a dungeon), Esc ends the
  * menu (answer 0) only when allow_esc is set.
  */
-int8_t EclHorizontalChoice(uint8_t *title, uint8_t *text, int16_t allow_esc, int16_t flags)
+int8_t EclHorizontalChoice(char *title, char *text, int16_t allow_esc, int16_t flags)
 {
     int8_t press_return;
     uint8_t choice;
     uint8_t count;
-    uint8_t hotkeys[41];
+    char hotkeys[41];
 
     press_return = StringsEqualNoCase(ContinueChoiceText, text) != 0;
-    ParseMenuHotkeys(text, hotkeys, (int32_t)&count);
+    ParseMenuHotkeys(text, hotkeys, &count);
     if (press_return) {
         PressReturnMenu((int8_t)flags);
         return 0;
@@ -55,7 +55,7 @@ int8_t EclHorizontalChoice(uint8_t *title, uint8_t *text, int16_t allow_esc, int
 
     MenuInitEntries(count - 1);
     for (;;) {
-        choice = ChooseMenu((int32_t)title, text, 1, (int8_t)flags);
+        choice = ChooseMenu(title, text, 1, (int8_t)flags);
         if (SpecialChoiceFlag && choice != KEY_ESC) {
             if (GameMode != GM_OVERLAND && GameVars->dungeon_area == 1) {
                 PrintPartyRow(CurrentPlayer, 0);
@@ -80,18 +80,18 @@ int8_t EclHorizontalChoice(uint8_t *title, uint8_t *text, int16_t allow_esc, int
  * The hotkeys of text are parsed on a copy that is never used (the
  * original does the same).
  */
-void EclListMenu(int32_t list, int32_t text, int16_t p3, int16_t p4, int16_t p5, int16_t p6,
-                 Item *p7, int16_t p8, int32_t p9, int32_t p10, int32_t p11)
+void EclListMenu(char *prompt, char *text, int16_t left, int16_t top, int16_t right, int16_t bottom,
+                 TextLine *list, int16_t p8, uint8_t *redraw, int16_t *position, TextLine **chosen)
 {
     uint8_t count;
-    uint8_t copy[51];
-    uint8_t hotkeys[41];
+    char copy[51];
+    char hotkeys[41];
 
-    strcpy((char *)copy, (char *)text);
-    ParseMenuHotkeys(copy, hotkeys, (int32_t)&count);
+    strcpy(copy, text);
+    ParseMenuHotkeys(copy, hotkeys, &count);
     MenuInitEntries(0);
-    ListMenu(list, (int32_t)SelectTitlePtr, (int8_t)p3, (int8_t)p4, (int8_t)p5, (int8_t)p6,
-             (Player *)p7, (int8_t)p8, 0, (uint8_t *)p9, (uint8_t *)p10, (uint8_t *)p11);
+    ListMenu(prompt, (char *)SelectTitlePtr, (int8_t)left, (int8_t)top, (int8_t)right, (int8_t)bottom,
+             list, (int8_t)p8, 0, redraw, position, chosen);
 }
 
 /*
@@ -99,7 +99,7 @@ void EclListMenu(int32_t list, int32_t text, int16_t p3, int16_t p4, int16_t p5,
  * COMPARE of two strings.  The flags after "not equal" are those of the
  * string helpers, whatever their names say.
  */
-void SetStringCompareFlags(uint8_t *a, uint8_t *b)
+void SetStringCompareFlags(char *a, char *b)
 {
     SetMem(EclCompareFlags, 6, 0);
     if (CompareStrings(a, b) == 0)
@@ -277,9 +277,8 @@ void EclSkipCommand(void)
  * Highest and lowest combat movement (halved) of the party members,
  * starting from the first member's current movement.
  */
-void PartySpeedRange(uint8_t *fastest, int32_t slowest_ptr)
+void PartySpeedRange(uint8_t *fastest, uint8_t *slowest)
 {
-    uint8_t *slowest = (uint8_t *)slowest_ptr;
     struct Player *pl = PartyList;
     uint8_t speed;
 

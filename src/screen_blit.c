@@ -658,9 +658,9 @@ void SetDrawPos(int16_t row, int16_t column)
  * DrawPosAddr   [$53fc2]
  * The drawing position rounded down to a word.
  */
-int32_t DrawPosAddr(void)
+uint8_t *DrawPosAddr(void)
 {
-    return (int32_t)DrawAddress & ~1L;
+    return (uint8_t *)((int32_t)DrawAddress & ~1L);
 }
 
 /*

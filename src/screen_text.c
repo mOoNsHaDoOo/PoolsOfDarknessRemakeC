@@ -28,9 +28,8 @@ extern __far char FmtPrintText[];        /* $2CD3F "%s" */
 extern __far char MsgPunctuation[];      /* $2CDDA */
 
 
-/* the glib of a picture (the prototypes of the glib functions take it as
- * a Player *) */
-#define GLIB(pic)  ((Player *)ResourceAddr((pic)->resource))
+/* the glib of a picture */
+#define GLIB(pic)  ResourceAddr((pic)->resource)
 
 /* the palette of entry n of a glib */
 #define ENTRY_PALETTE(glib, n) \

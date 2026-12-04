@@ -26,7 +26,7 @@ extern __far char TextDriveDF1[];       /* $4FA69 */
  * file moves on to the next drive, three tries in all.  After a write the
  * save disk is read once.  Returns 1 when done.
  */
-int8_t TryLoadFile(int16_t disk, int32_t name, int16_t mode, uint8_t *callback)
+int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
 {
     int8_t (*done)(int16_t file, uint8_t *path) = (int8_t (*)(int16_t, uint8_t *))callback;
     uint8_t d = (uint8_t)disk;

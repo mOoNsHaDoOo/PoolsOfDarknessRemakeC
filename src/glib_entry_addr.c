@@ -12,7 +12,7 @@ extern __far char MsgAddrInvalidItem[]; /* $51C24 */
  * archive or the number is not valid).  The header and the offset are
  * copied out byte by byte: the archive need not be aligned.
  */
-int32_t GlibEntryAddr(void *glib, int16_t entry)
+uint8_t *GlibEntryAddr(void *glib, int16_t entry)
 {
     struct GlibHeader header;
     int32_t offset;
@@ -20,12 +20,12 @@ int32_t GlibEntryAddr(void *glib, int16_t entry)
     MoveMem(glib, (uint8_t *)&header, sizeof(header));
     if (header.magic != GLIB_MAGIC) {
         ShowError((int32_t)MsgLBIBaseBadLib);
-        return 0;
+        return NULL;
     }
     if (entry < 0 || entry >= header.count) {
         ShowError((int32_t)MsgAddrInvalidItem, entry, header.count);
-        return 0;
+        return NULL;
     }
     MoveMem((uint8_t *)&((struct GlibFile *)glib)->offsets[entry], (uint8_t *)&offset, 4);
-    return (int32_t)glib + offset;
+    return (uint8_t *)glib + offset;
 }

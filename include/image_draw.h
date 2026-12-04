@@ -33,9 +33,9 @@ struct PointerImage {
 #define IMG_COMPOSITE    9      /* a list of other images of the library */
 #define IMG_TILE_SPLIT   10     /* masked top part, plain bottom (SetTileGroup rows) */
 
-int32_t TextHuffmanTable(void);
-int32_t ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info);  /* returns the data */
-int32_t ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_size);
+uint8_t *TextHuffmanTable(void);
+uint8_t *ImageHeader(uint8_t *glib, int16_t entry, struct ImageInfo *info);  /* returns the data */
+uint8_t *ReadImageSize(uint8_t *data, uint16_t *packed_size, uint16_t *plane_size);
 int32_t InvertTileMaskCb(int16_t id, int32_t offset, int32_t result);
 void InvertBytes(uint8_t *end, uint8_t *data, int16_t count);
 void InvertImageMask(int16_t id, int32_t offset);

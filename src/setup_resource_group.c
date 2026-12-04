@@ -34,12 +34,12 @@ void FreeBlockMemory(void)
  * (returns 1, nothing to load) or a new empty one at the end (returns 0:
  * the caller loads the file into it).
  */
-int8_t SetupResourceGroup(int32_t name, int16_t id)
+int8_t SetupResourceGroup(char *name, int16_t id)
 {
     char base[79];
     int16_t g;
 
-    FilePartOf((uint8_t *)name, (int32_t)base);
+    FilePartOf(name, (int32_t)base);
     base[GROUP_NAME_SIZE - 1] = 0;
     if (id < 0 || id >= RESOURCE_IDS)
         ShowError((int32_t)FmtInvalidGroup, id);

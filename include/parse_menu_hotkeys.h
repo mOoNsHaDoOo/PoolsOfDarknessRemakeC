@@ -4,7 +4,6 @@
 #ifndef POD_PARSE_MENU_HOTKEYS_H
 #define POD_PARSE_MENU_HOTKEYS_H
 
-/* count_ptr: address of a uint8_t */
-void ParseMenuHotkeys(uint8_t *text, uint8_t *hotkeys, int32_t count_ptr);
+void ParseMenuHotkeys(char *text, char *hotkeys, uint8_t *count);
 
 #endif

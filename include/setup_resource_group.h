@@ -5,6 +5,6 @@
 #define POD_SETUP_RESOURCE_GROUP_H
 
 void FreeBlockMemory(void);
-int8_t SetupResourceGroup(int32_t name, int16_t id);    /* name: char * */
+int8_t SetupResourceGroup(char *name, int16_t id);
 
 #endif

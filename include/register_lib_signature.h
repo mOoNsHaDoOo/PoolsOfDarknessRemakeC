@@ -3,9 +3,10 @@
  * src/register_lib_signature.c. */
 #ifndef POD_REGISTER_LIB_SIGNATURE_H
 #define POD_REGISTER_LIB_SIGNATURE_H
+#include "pod_shared.h"
 
 void InitLibrarySignatures(void);
 void ShutdownHookNop3(void);
-void RegisterLibSignature(int32_t signature, int32_t converter);
+void RegisterLibSignature(int32_t signature, GlibConverter converter);
 
 #endif
