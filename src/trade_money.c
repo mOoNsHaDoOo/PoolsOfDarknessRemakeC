@@ -56,7 +56,7 @@ void TradeMoney(void)
     do {
         to = LastTradePartner;
         RedrawScreen();
-        ChooseCharacter((int32_t)TextTradeTo, 1, 1, (uint8_t *)&to);
+        ChooseCharacter(TextTradeTo, 1, 1, &to);
         if (to == NULL) {
             all_given = 1;
             break;
@@ -75,40 +75,40 @@ void TradeMoney(void)
                     continue;
                 lines++;
                 if (list == NULL) {
-                    PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
+                    PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                     list->next = NULL;
                 } else {
                     line = list;
-                    PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
+                    PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                     list->next = line;
                 }
-                strcpy(number, (char *)WordToText(COINS(CurrentPlayer, n)));
+                strcpy(number, WordToText(COINS(CurrentPlayer, n)));
                 pad = COIN_COLUMN - strlen(CoinNames[n]);
                 pad -= strlen(number);
                 strcpy(spaces, EmptyCoinText);
                 for (i = 1; i <= pad; i++)
-                    strcpy(spaces, (char *)FormatText((int32_t)FmtAddSpace, spaces));
-                strcpy(list->text, (char *)FormatText((int32_t)FmtCoinLine, CoinNames[n], spaces,
-                                                      number, 0L));
+                    strcpy(spaces, FormatText(FmtAddSpace, spaces));
+                strcpy(list->text, FormatText(FmtCoinLine, CoinNames[n], spaces,
+                                              number, 0L));
                 list->header = 0;
             }
             head = list;
             top = 0;
             redraw = 1;
             MenuInitEntries(1);
-            choice = ListMenu((int32_t)TextSelectCoin, (int32_t)ChoiceMenuText, 0x14, 9, 0x26, 0xf,
-                              (Player *)list, 1, 1, &redraw, (uint8_t *)&top, (uint8_t *)&line);
+            choice = ListMenu(TextSelectCoin, ChoiceMenuText, 0x14, 9, 0x26, 0xf,
+                              list, 1, 1, &redraw, &top, &line);
             if (choice == ENTRY_EXIT || (SpecialChoiceFlag && choice == KEY_ESC))
                 line = NULL;
             if (line == NULL) {
                 list_done = 1;
             } else {
                 strcpy(prompt, EmptyCoinText2);
-                coin = ParseCoinType((Player *)line, (uint8_t *)prompt);
-                strcpy(prompt, (char *)FormatText((int32_t)FmtCoinPrompt, TextHowMuch, prompt,
-                                                  TextWillYouTrade));
-                amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), (uint8_t *)prompt, 10);
-                GiveMoney((uint8_t *)&CurrentPlayer, (uint8_t *)&to, (uint32_t)amount, coin);
+                coin = ParseCoinType(line->text, prompt);
+                strcpy(prompt, FormatText(FmtCoinPrompt, TextHowMuch, prompt,
+                                          TextWillYouTrade));
+                amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, 10);
+                GiveMoney(&CurrentPlayer, &to, (uint32_t)amount, coin);
                 list_done = 1;
                 all_given = 1;
                 for (n = 0; n < COIN_KINDS; n++) {
@@ -119,7 +119,7 @@ void TradeMoney(void)
                 }
             }
             if (head != NULL)
-                MenuFree((uint8_t *)&head);
+                MenuFree(&head);
         } while (!list_done);
     } while (!all_given);
 }

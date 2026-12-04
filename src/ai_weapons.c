@@ -16,7 +16,7 @@ extern int8_t TargetResistsBlunt;                  /* $769A8 target resists blun
 extern int8_t TargetResistsOther;                  /* $769A9 target resists other weapons (effect $43) */
 extern uint8_t TargetMinWeaponPlus;       /* $769AA magic bonus a missile weapon needs to hurt the target */
 extern uint8_t TargetMinMeleePlus;                 /* $769AB magic bonus a melee weapon needs to hurt the target */
-extern uint8_t FoundEffectBuf[4];              /* $769AC effect found (FindEffect, not used) */
+extern struct Effect *FoundEffectBuf;          /* $769AC effect found (FindEffect, not used) */
 extern int16_t AiSpellListIndex;           /* $769B0 position in AiSpellCandidates */
 extern uint16_t AiSpellCandidates[141];    /* $769B2 combat spells, best first, 0 ends */
 extern uint8_t AiSpellCandidate;          /* $76ACC spell being considered */
@@ -133,20 +133,20 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
     /* what the target is protected by */
     TargetMinMeleePlus = 0;
     if (target != NULL) {
-        if (FindEffect(target, EFX_NEEDS_PLUS2, FoundEffectBuf))
+        if (FindEffect(target, EFX_NEEDS_PLUS2, &FoundEffectBuf))
             TargetMinMeleePlus = 2;
-        if (FindEffect(target, EFX_NEEDS_PLUS3, FoundEffectBuf))
+        if (FindEffect(target, EFX_NEEDS_PLUS3, &FoundEffectBuf))
             TargetMinMeleePlus = 3;
-        if (FindEffect(target, EFX_NEEDS_PLUS1_A, FoundEffectBuf) ||
-            FindEffect(target, EFX_NEEDS_PLUS1_B, FoundEffectBuf) ||
-            FindEffect(target, EFX_NEEDS_PLUS1_C, FoundEffectBuf))
+        if (FindEffect(target, EFX_NEEDS_PLUS1_A, &FoundEffectBuf) ||
+            FindEffect(target, EFX_NEEDS_PLUS1_B, &FoundEffectBuf) ||
+            FindEffect(target, EFX_NEEDS_PLUS1_C, &FoundEffectBuf))
             TargetMinMeleePlus = 1;
         TargetMinWeaponPlus = TargetMinMeleePlus;
         if (TargetMinWeaponPlus == 0 &&
-            FindEffect(target, EF_PROTECTED_FROM_NORMAL_MISSILES, FoundEffectBuf))
+            FindEffect(target, EF_PROTECTED_FROM_NORMAL_MISSILES, &FoundEffectBuf))
             TargetMinWeaponPlus = 1;
-        TargetResistsBlunt = FindEffect(target, EFX_RESISTS_BLUNT, FoundEffectBuf);
-        TargetResistsOther = FindEffect(target, EFX_RESISTS_OTHER, FoundEffectBuf);
+        TargetResistsBlunt = FindEffect(target, EFX_RESISTS_BLUNT, &FoundEffectBuf);
+        TargetResistsOther = FindEffect(target, EFX_RESISTS_OTHER, &FoundEffectBuf);
     } else {
         TargetMinWeaponPlus = 0;
         TargetResistsOther = 0;
@@ -231,12 +231,12 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
         swap = 0;
     if (swap) {
         if (pl->readied[0] != NULL)
-            ToggleReadyItem((struct Player *)pl->readied[0]);
+            ToggleReadyItem(pl->readied[0]);
         RecalcStats(pl);
         if (pl->readied[1] != NULL && !pl->readied[1]->cursed)
             pl->hands_used -= ITEM_TYPE(pl->readied[1])->hands;
         if (weapon != NULL)
-            ToggleReadyItem((struct Player *)weapon);
+            ToggleReadyItem(weapon);
         changed = 1;
     }
     RecalcStats(pl);
@@ -249,16 +249,16 @@ void AiReadyBestWeapon(struct Player *pl, struct Player *target)
     if (pl->hands_used > 2) {
         /* too many hands: drop the shield, or the weapon when it cannot */
         if (pl->readied[1] == NULL || pl->readied[1]->cursed)
-            ToggleReadyItem((struct Player *)weapon);
+            ToggleReadyItem(weapon);
         else
-            ToggleReadyItem((struct Player *)pl->readied[1]);
+            ToggleReadyItem(pl->readied[1]);
         changed = 1;
     } else if (pl->hands_used < 2 && swap) {
         if (pl->readied[1] != NULL)
-            ToggleReadyItem((struct Player *)pl->readied[1]);
+            ToggleReadyItem(pl->readied[1]);
         RecalcStats(pl);
         if (best_shield != NULL)
-            ToggleReadyItem((struct Player *)best_shield);
+            ToggleReadyItem(best_shield);
         changed = 1;
     }
     RecalcStats(pl);
@@ -332,7 +332,7 @@ int8_t AiChooseSpell(struct Player *pl)
 {
     uint8_t worth;
 
-    ClearMem((int32_t)AiSpellCandidates, sizeof(AiSpellCandidates));
+    ClearMem(AiSpellCandidates, sizeof(AiSpellCandidates));
     AiSortCombatSpells(AiSpellCandidates, pl);
     worth = 0;
     AiSpellCandidate = 0;
@@ -381,7 +381,7 @@ void PrepareCombatTurn(struct Player *pl)
     ComputeAttacksThisRound(pl);
     RoundAttacks = pl->attacks_base[1];
     RoundAttacksExtra = 0;
-    TriggerEvent(EVENT_ROUND_ATTACKS, (uint8_t *)&pl);
+    TriggerEvent(EVENT_ROUND_ATTACKS, &pl);
     pl->attacks[1] = HalfRound(RoundAttacks);
 
     if (pl->active) {
@@ -414,8 +414,8 @@ void AttackDamage(struct Player *attacker, struct Player *defender, int16_t atta
                    attacker->damage_bonus[a];
     if (DamageAmount < 0)
         DamageAmount = 0;
-    TriggerEvent(EVENT_ATTACKER, (uint8_t *)&attacker);
-    TriggerEvent(EVENT_DEFENDER, (uint8_t *)&defender);
+    TriggerEvent(EVENT_ATTACKER, &attacker);
+    TriggerEvent(EVENT_DEFENDER, &defender);
     if (IsBackstab(attacker, defender)) {
         multiplier = ((int16_t)(uint8_t)ClassLevel(attacker, CL_THIEF) - 1) / 4 + 2;
         if (multiplier > 5)
@@ -444,7 +444,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
     case ATTACK_HELPLESS: strcpy(text, MsgSlaysHelpless); break;
     default:              strcpy(text, MsgAttacks);       break;
     }
-    PlayerMessage(attacker, (uint8_t *)text, 10, 0);
+    PlayerMessage(attacker, text, 10, 0);
     row = 12;
     PrintPlayerName(defender, 0x17, row, 0);
     row++;
@@ -458,26 +458,26 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
             strcpy(text, MsgOneCruelBlow);
         } else {
             number = ByteToText(shown_damage);
-            strcpy(text, (char *)FormatText((int32_t)FmtHittingFor, text, number));
+            strcpy(text, FormatText(FmtHittingFor, text, number));
             if (shown_damage == 1)
-                strcpy(text, (char *)FormatText((int32_t)FmtPoint, text));
+                strcpy(text, FormatText(FmtPoint, text));
             else
-                strcpy(text, (char *)FormatText((int32_t)FmtPoints, text));
-            strcpy(text, (char *)FormatText((int32_t)FmtOfDamage, text));
+                strcpy(text, FormatText(FmtPoints, text));
+            strcpy(text, FormatText(FmtOfDamage, text));
         }
         UpdateDyingStatus(defender, damage);
     } else {
-        strcpy(text, (char *)FormatText((int32_t)FmtAndMisses, text));
+        strcpy(text, FormatText(FmtAndMisses, text));
     }
     if (defender->status != STATUS_GONE)
-        PrintTextBox(0x17, row, 0x26, row + 3, 10, 0, 1, (uint8_t *)text);
+        PrintTextBox(0x17, row, 0x26, row + 3, 10, 0, 1, text);
 
     row = TextRow + 1;
     if (damage != 0) {
         defender->turn->can_cast = 0;
         if (defender->turn->spell != 0) {
             WaitShort();
-            PlayerMessage(defender, (uint8_t *)MsgLostASpell, 12, 1);
+            PlayerMessage(defender, MsgLostASpell, 12, 1);
             MarkSpellCast(defender, defender->turn->spell);
             ResetCombatTurn(defender);
         } else {
@@ -488,14 +488,14 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
     }
 
     if (!defender->active) {
-        PlayerMessage(defender, (uint8_t *)MsgGoesDown, row, 0);
+        PlayerMessage(defender, MsgGoesDown, row, 0);
         if (!(defender->creature_flags2 & CF2_NO_DEATH_TEXT)) {
             row += 2;
             if (defender->status == STATUS_DYING)
-                PrintAt(0x17, row, 10, 0, (int32_t)MsgAndIsDying);
+                PrintAt(0x17, row, 10, 0, MsgAndIsDying);
             else if (defender->status == STATUS_DEAD || defender->status == STATUS_GONE ||
                      defender->status == STATUS_PETRIFIED)
-                PlayerMessage(defender, (uint8_t *)MsgIsKilled, row, 0);
+                PlayerMessage(defender, MsgIsKilled, row, 0);
             row += 2;
         }
         DropEffects(defender);

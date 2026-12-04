@@ -36,7 +36,7 @@ extern struct ClassSaves ClassSaveTable[];      /* $7189E by class */
 extern struct ThiefSkills ThiefSkillTable[];    /* $71EAC by thief level - 1 */
 extern struct RaceThiefSkills RaceThiefAdjust[];  /* $71F3C by race */
 extern struct DexThiefSkills DexThiefAdjust[];  /* $71F6C by dexterity - 9 */
-extern uint8_t *DualClassMenuList;      /* $77D82 the menu of the new classes */
+extern TextLine *DualClassMenuList;     /* $77D82 the menu of the new classes */
 extern uint8_t DualClassCount;          /* $77D80 classes of the race */
 extern TextLine *DualClassLine;         /* $77D86 line of the menu */
 extern int16_t DualClassEntries;        /* $77D8A lines; then the entry chosen */
@@ -222,7 +222,7 @@ void UpdateClassAbilities(Player *pl)
             !it->cursed && it->readied) {
             saved = CurrentPlayer;
             CurrentPlayer = pl;
-            ToggleReadyItem((Player *)pl->readied[slot]);
+            ToggleReadyItem(pl->readied[slot]);
             CurrentPlayer = saved;
         }
     }
@@ -441,18 +441,18 @@ int8_t DualClassMenu(Player *pl)
     uint8_t former_level;
 
     if (CurrentPlayer->status != STATUS_OKAY) {
-        ShowMessageLine((int32_t)MsgOnlyConsciousHumans, 4, 0);
+        ShowMessageLine(MsgOnlyConsciousHumans, 4, 0);
         return CLASS_NONE;
     }
     if (!IsHuman(CurrentPlayer) || HumanFormerClass(CurrentPlayer) != CLASS_NONE) {
-        ShowMessageLine((int32_t)FmtDualClassName, 4, 0, pl->name, MsgDualClassNotQualified);
+        ShowMessageLine(FmtDualClassName, 4, 0, pl->name, MsgDualClassNotQualified);
         return CLASS_NONE;
     }
 
     /* the menu: a title line, then the classes he qualifies for */
     DualClassCount = RaceClassLists[(int8_t)pl->race].count;
-    PoolAlloc((uint8_t *)&DualClassMenuList, sizeof(TextLine), TextListPool);
-    DualClassLine = (TextLine *)DualClassMenuList;
+    PoolAlloc(&DualClassMenuList, sizeof(TextLine), (struct MemPool *)TextListPool);
+    DualClassLine = DualClassMenuList;
     DualClassLine->next = NULL;
     DualClassLine->header = 1;
     strcpy(DualClassLine->text, MsgPickNewClass);
@@ -460,7 +460,7 @@ int8_t DualClassMenu(Player *pl)
     for (LoopCounter = 1; LoopCounter <= DualClassCount; LoopCounter++) {
         cls = RaceClassLists[(int8_t)pl->race].cls[LoopCounter - 1];
         if (CanDualClassTo((int8_t)cls, pl)) {
-            PoolAlloc((uint8_t *)&DualClassLine->next, sizeof(TextLine), TextListPool);
+            PoolAlloc(&DualClassLine->next, sizeof(TextLine), (struct MemPool *)TextListPool);
             DualClassLine = DualClassLine->next;
             DualClassLine->next = NULL;
             DualClassLine->header = 0;
@@ -469,21 +469,21 @@ int8_t DualClassMenu(Player *pl)
         }
     }
     if (DualClassEntries == 1) {
-        ShowMessageLine((int32_t)FmtDualClassName2, 4, 6, pl->name, MsgDualClassNotQualified2);
-        MenuFree((uint8_t *)&DualClassMenuList);
+        ShowMessageLine(FmtDualClassName2, 4, 6, pl->name, MsgDualClassNotQualified2);
+        MenuFree(&DualClassMenuList);
         return CLASS_NONE;
     }
 
-    DualClassLine = (TextLine *)DualClassMenuList;
+    DualClassLine = DualClassMenuList;
     DualClassEntries = 0;
     DualClassFirst = 1;
     DualClassRedraw = 1;
     for (;;) {
         MenuInitEntries(1);
-        DualClassChoice = ListMenu((int32_t)TextDualClassTitle, (int32_t)TextDualClassExit, 1, 2, 0x26,
-                                   0x16, (Player *)DualClassMenuList, DualClassFirst, 0,
-                                   (uint8_t *)&DualClassRedraw, (uint8_t *)&DualClassEntries,
-                                   (uint8_t *)&DualClassLine);
+        DualClassChoice = ListMenu(TextDualClassTitle, TextDualClassExit, 1, 2, 0x26,
+                                   0x16, DualClassMenuList, DualClassFirst, 0,
+                                   &DualClassRedraw, &DualClassEntries,
+                                   &DualClassLine);
         if ((SpecialChoiceFlag && DualClassChoice == KEY_ESC) || DualClassChoice == 1)
             return CLASS_NONE;
         if (DualClassChoice == 0)
@@ -494,10 +494,10 @@ int8_t DualClassMenu(Player *pl)
     pl->experience = 0;
     pl->attacks_base[0] = 2;
     for (new_class = 0; new_class <= 6; new_class++) {
-        if (StringsEqualNoCase((uint8_t *)ClassNames[new_class], (uint8_t *)DualClassLine->text))
+        if (StringsEqualNoCase(ClassNames[new_class], DualClassLine->text))
             break;
     }
-    MenuFree((uint8_t *)&DualClassMenuList);
+    MenuFree(&DualClassMenuList);
     former_level = DualClassLevel(pl);
     pl->level_former[HumanCurrentClass(pl)] = former_level;
     pl->dual_class_level = pl->highest_level;
@@ -505,8 +505,8 @@ int8_t DualClassMenu(Player *pl)
     pl->level[HumanCurrentClass(pl)] = 0;
     pl->level[new_class] = 1;
     SetMem(pl->spells_per_level, sizeof(pl->spells_per_level), 0);
-    ClearMem((int32_t)pl->level_max, sizeof(pl->level_max));
-    ClearMem((int32_t)pl->memorized, sizeof(pl->memorized));
+    ClearMem(pl->level_max, sizeof(pl->level_max));
+    ClearMem(pl->memorized, sizeof(pl->memorized));
     switch (new_class) {
     case CL_CLERIC:
         pl->spells_per_level[SLOTS(SPELLS_CLERIC, 1)] = 1;
@@ -521,7 +521,7 @@ int8_t DualClassMenu(Player *pl)
     }
     pl->char_class = new_class;
     ClearStatusLine();
-    ShowMessageLine((int32_t)FmtDualClassBecomes, 10, 0, pl->name, MsgBecomesA, ClassNames[new_class]);
+    ShowMessageLine(FmtDualClassBecomes, 10, 0, pl->name, MsgBecomesA, ClassNames[new_class]);
     SetMem(pl->memorized, sizeof(pl->memorized), 0);
     UpdateClassAbilities(pl);
     ComputeClericSpells(pl);
@@ -531,7 +531,7 @@ int8_t DualClassMenu(Player *pl)
     for (DualClassItem = pl->items; DualClassItem != NULL; DualClassItem = DualClassItem->next) {
         if ((pl->weapon_mask & ItemTypes[DualClassItem->type].class_mask) == 0 &&
             !DualClassItem->cursed && DualClassItem->readied)
-            ToggleReadyItem((Player *)DualClassItem);
+            ToggleReadyItem(DualClassItem);
     }
     RecalcStats(pl);
     return new_class;

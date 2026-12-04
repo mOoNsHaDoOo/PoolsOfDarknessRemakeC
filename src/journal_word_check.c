@@ -44,7 +44,7 @@ int8_t JournalWordCheck(void)
     struct JournalQuestion *q;
     int8_t right;
 
-    ClearMem((int32_t)JournalAnswers, sizeof(JournalAnswers));
+    ClearMem(JournalAnswers, sizeof(JournalAnswers));
     DrawPlainFrame();
     ProtectionTries = 0;
     do {
@@ -56,28 +56,28 @@ int8_t JournalWordCheck(void)
             ProtectionWordIndex = (uint8_t)Random(JOURNAL_WORDS);
         } while (JournalQuestions[ProtectionQuestion].word_number[ProtectionWordIndex] == NO_WORD);
         q = &JournalQuestions[ProtectionQuestion];
-        DecodeJournalWord((int32_t)ProtectionAnswer, q->word[ProtectionWordIndex]);
+        DecodeJournalWord(ProtectionAnswer, q->word[ProtectionWordIndex]);
 
-        PrintAt(3, 2, 11, 0, (int32_t)MsgJournalPage);
+        PrintAt(3, 2, 11, 0, MsgJournalPage);
         PrintAt(17, 2, 7, 0,
-                FormatText((int32_t)FmtJournalPage, (int32_t)JournalOpenParen,
-                           ByteToText(q->page), (int32_t)JournalCloseParen));
-        PrintAt(3, 4, 11, 0, (int32_t)MsgJournalWordNumber);
+                FormatText(FmtJournalPage, JournalOpenParen,
+                           ByteToText(q->page), JournalCloseParen));
+        PrintAt(3, 4, 11, 0, MsgJournalWordNumber);
         PrintAt(19, 4, 7, 0,
-                FormatText((int32_t)FmtJournalWord,
+                FormatText(FmtJournalWord,
                            ByteToText(q->word_number[ProtectionWordIndex]),
-                           (int32_t)JournalWordTabs));
-        PrintAt(3, 6, 11, 0, (int32_t)MsgJournalTypeAny);
+                           JournalWordTabs));
+        PrintAt(3, 6, 11, 0, MsgJournalTypeAny);
         ClearTextArea(4, 8, 38, 8);
-        DecodeJournalWord((int32_t)hint, q->hint);
-        PrintAt(4, 8, 7, 0, (int32_t)hint);
-        strcpy(ProtectionTyped, (char *)InputTextLine((int32_t)PromptJournalEnter, 9, 0, 20));
+        DecodeJournalWord(hint, q->hint);
+        PrintAt(4, 8, 7, 0, hint);
+        strcpy(ProtectionTyped, InputTextLine(PromptJournalEnter, 9, 0, 20));
         JournalAnswers[JA_ANSWERED] = 1;
     } while (ProtectionTries != MAX_TRIES &&
-             !StringsEqualNoCase((uint8_t *)ProtectionAnswer, (uint8_t *)ProtectionAnswer)); /* sic */
+             !StringsEqualNoCase(ProtectionAnswer, ProtectionAnswer)); /* sic */
 
     JournalAnswers[JA_CHECKING] = 1;
-    right = StringsEqualNoCase((uint8_t *)ProtectionAnswer, (uint8_t *)ProtectionAnswer) != 0;
+    right = StringsEqualNoCase(ProtectionAnswer, ProtectionAnswer) != 0;
     JournalAnswers[JA_CHECKED] = 1;
     return right;
 }

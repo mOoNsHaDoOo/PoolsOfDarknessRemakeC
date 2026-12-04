@@ -68,15 +68,15 @@ int32_t PartyMenuKeyHandler(int16_t gadget, int16_t key)
         return 0;
 
     if (key == 'J' || key == 'j') {
-        if (CompareStrings((uint8_t *)GetProgramArg(2), (uint8_t *)ArgDebug) != 0) {
+        if (CompareStrings(GetProgramArg(2), ArgDebug) != 0) {
             FreeTraining = 0;
             return 0;
         }
         FreeTraining = !FreeTraining;
         if (FreeTraining)
-            ShowError((int32_t)MsgTrainingOn);
+            ShowError(MsgTrainingOn);
         else
-            ShowError((int32_t)MsgTrainingOff);
+            ShowError(MsgTrainingOff);
         if (!GameVars->training_allowed)
             MenuTrainEnabled = 0;
         GadgetMessage(gadget, GADGET_REDRAW);

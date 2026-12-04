@@ -54,9 +54,6 @@ extern __far char FmtString[];           /* $38792 "%s" */
 extern __far char EmptyString3[];        /* $38CE6 "" */
 extern __far char FmtConcat[];           /* $38CE7 "%s%s" */
 
-/* AddUiGadget reads a list of tags and values, ended by 0 */
-typedef void (*GadgetListFn)(int16_t tag, ...);
-#define AddGadgetList ((GadgetListFn)AddUiGadget)
 
 #define IS_CAPITAL(c)  ((int8_t)(c) >= 'A' && (int8_t)(c) <= 'Z')
 #define IS_DIGIT(c)    ((int8_t)(c) >= '0' && (int8_t)(c) <= '9')
@@ -93,7 +90,7 @@ void MenuAlloc(int16_t count, TextLine **list)
     TextLine *line;
     int16_t n;
 
-    PoolAlloc((uint8_t *)list, TEXT_LINE_SIZE, TextListPool);
+    PoolAlloc(list, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);
     if (*first == NULL)
         return;
     (*first)->next = NULL;
@@ -101,7 +98,7 @@ void MenuAlloc(int16_t count, TextLine **list)
     (*first)->text[0] = '\0';
     line = *first;
     for (n = 1; n < count; n++) {
-        PoolAlloc((uint8_t *)&line->next, TEXT_LINE_SIZE, TextListPool);
+        PoolAlloc(&line->next, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);
         if (line->next == NULL)
             return;
         line = line->next;
@@ -125,7 +122,7 @@ void MenuFree(TextLine **list)
         line = next;
         next = line->next;
         if (line != NULL)
-            PoolFree((int32_t)line, TEXT_LINE_SIZE, TextListPool);
+            PoolFree(line, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);
     }
 }
 
@@ -250,8 +247,8 @@ void AddMenuWordGadgets(int16_t x, int16_t count, char **words)
             row = BAR_ROW;
         lower = ToLowerCase((int8_t)words[n][0]);
         upper = ToUpperCase((int8_t)words[n][0]);
-        AddGadgetList(1, row, x, (int32_t)words[n], 0x24, length, 0x20, upper, 0x21, lower,
-                      0x14, 0x15, 0);
+        AddUiGadget(1, row, x, words[n], 0x24, length, 0x20, upper, 0x21, lower,
+                    0x14, 0x15, 0);
         if (MenuWordMarked && MarkedMenuWord == n)
             x = start_x;
         else
@@ -283,16 +280,16 @@ void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_ke
                 text[length] = '\0';
             }
         } else if (prompt[length - 1] != ':') {
-            StrCat((int32_t)text, (int32_t)StrSpace);
+            StrCat(text, StrSpace);
             length++;
         }
         if ((int8_t)show)
-            PrintAt(0, 0x18, 10, 6, (int32_t)FmtString, (int32_t)text);
+            PrintAt(0, 0x18, 10, 6, FmtString, text);
         x = length * 4 + BAR_LEFT;
     }
     if (!(int8_t)show)
         return;
-    AddGadgetList(7, (int8_t)all_keys ? (int32_t)MenuBarKeyFilter : (int32_t)MenuBarEscKeyFilter, 0x14, 0);
+    AddUiGadget(7, (int8_t)all_keys ? MenuBarKeyFilter : MenuBarEscKeyFilter, 0x14, 0);
     if (*words[0] != '\0')
         AddMenuWordGadgets(x, count, words);
 }
@@ -306,7 +303,7 @@ void TargetMapClickHandler(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
 {
     int16_t y, x;
 
-    VirtualDistance(BAR_LEFT, BAR_LEFT, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualDistance(BAR_LEFT, BAR_LEFT, mouse_x, mouse_y, &x, &y);
     TargetMapClickX = x / 12;
     TargetMapClickY = y / 12;
 }
@@ -326,7 +323,7 @@ void PartyListClickCurrent(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
     Player *pl;
 
     PartyListReclick = 0;
-    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, &x, &y);
     row = x / 4;
     index = 0;
     pl = PartyList;
@@ -368,13 +365,13 @@ void PartyListClickChosen(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
     int8_t found;
     Player *pl;
 
-    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualDistance(PartyListX, PartyListY, mouse_x, mouse_y, &x, &y);
     row = x / 4;
     index = 0;
     pl = PartyList;
     found = 0;
     while (found != 1) {
-        if ((Player *)GetChosenPlayer() == pl) {
+        if (GetChosenPlayer() == pl) {
             found = 1;
         } else {
             pl = pl->next;
@@ -386,12 +383,12 @@ void PartyListClickChosen(int16_t gadget, int16_t mouse_x, int16_t mouse_y)
         PartyListReclick = 1;
     }
     while (index != row) {
-        SetChosenPlayer(((Player *)GetChosenPlayer())->next);
+        SetChosenPlayer(GetChosenPlayer()->next);
         if (GetChosenPlayer() == 0)
             SetChosenPlayer(PartyList);
         index = (index + 1) % PartyListCount;
     }
-    ShowPartyList((Player *)GetChosenPlayer());
+    ShowPartyList(GetChosenPlayer());
 }
 
 /*
@@ -410,14 +407,14 @@ void AddPartyListGadget(int16_t x, int16_t y)
         if (PrevPartyListCount != PartyListCount)
             GadgetMessage(MenuWordCountVar, GM_SET_HEIGHT, PartyListCount * 4);
     } else if (MenuMode == MODE_CHOOSE_CHAR) {
-        AddGadgetList(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
-                      (int32_t)PartyListClickChosen, 0);
+        AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
+                    PartyListClickChosen, 0);
     } else if (MenuMode == MODE_PARTY || MenuMode == MODE_TREASURE) {
-        AddGadgetList(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
-                      (int32_t)PartyListClickCurrent, 0x14, 0);
+        AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
+                    PartyListClickCurrent, 0x14, 0);
     } else {
-        AddGadgetList(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
-                      (int32_t)PartyListClickCurrent, 0);
+        AddUiGadget(5, x, y, PartyListCount * 4, 0x1fe0 - (0xa0 - y), 0x22,
+                    PartyListClickCurrent, 0);
     }
     PrevPartyListCount = PartyListCount;
 }
@@ -443,8 +440,8 @@ int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *a
     int16_t count;
 
     BuildMenuHotkeys(hotkey_text);
-    if (CompareStrings((uint8_t *)PrevMenuBarText, (uint8_t *)MenuBarText) != 0 ||
-        CompareStrings((uint8_t *)PrevMenuPrompt, prompt) != 0)
+    if (CompareStrings(PrevMenuBarText, MenuBarText) != 0 ||
+        CompareStrings(PrevMenuPrompt, prompt) != 0)
         MenuBarDirty = 1;
     else if (MenuMode == MODE_MODIFY)
         MenuBarDirty = 0;
@@ -501,7 +498,7 @@ void BuildMenuHotkeys(char *text)
     uint8_t entry = 0;                /* entries kept so far */
     int8_t word_number = 0;
 
-    length = (uint8_t)StrLength((int32_t)text);
+    length = (uint8_t)StrLength(text);
     strcpy(MenuBarText, EmptyString3);
     i = 0;
     while (i < length) {
@@ -515,15 +512,15 @@ void BuildMenuHotkeys(char *text)
             i++;
             while (!IS_CAPITAL(text[i]) && i < length)
                 i++;
-            strcpy(word, (char *)SubString((int32_t)text, start + 1, i - start));
-            strcpy(MenuBarText, (char *)FormatText((int32_t)FmtConcat, (int32_t)MenuBarText, (int32_t)word));
+            strcpy(word, SubString(text, start + 1, i - start));
+            strcpy(MenuBarText, FormatText(FmtConcat, MenuBarText, word));
             entry++;
         } else {
             i++;
         }
         word_number++;
     }
-    length = (uint8_t)StrLength((int32_t)MenuBarText);
+    length = (uint8_t)StrLength(MenuBarText);
     if (MenuBarText[length - 1] == ' ' || MenuBarText[length - 1] == '@')
-        DeleteChars((uint8_t *)MenuBarText, length, 1);
+        DeleteChars(MenuBarText, length, 1);
 }

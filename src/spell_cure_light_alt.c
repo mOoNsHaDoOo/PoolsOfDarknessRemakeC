@@ -16,7 +16,7 @@ extern __far char NoMsgPotionInvisibility[]; /* $42F06 "" */
  */
 void PotionOfInvisibility(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)NoMsgPotionInvisibility);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, NoMsgPotionInvisibility);
 }
 
 /*

@@ -65,8 +65,8 @@ void AddAreaMonsterGroup(void)
     uint8_t max_count;
     uint8_t picture;
 
-    LoadMonster(AREA_MONSTER(GameVars->area_style), (uint8_t *)&monster,
-                (uint8_t *)&items, (uint8_t *)&effects);
+    LoadMonster(AREA_MONSTER(GameVars->area_style), &monster,
+                &items, &effects);
     monster->status = STATUS_MONSTER_GROUP;
     monster->control |= CONTROL_MONSTER;
     first_item = items;
@@ -74,7 +74,7 @@ void AddAreaMonsterGroup(void)
     max_count = GROUP_SIZE;
     picture = AREA_MONSTER_PIC(GameVars->area_style);
     last = PartyList;
-    LoadCombatSprites((uint8_t *)CombatPicFileName, picture, NextMonsterIconSlot);
+    LoadCombatSprites(CombatPicFileName, picture, NextMonsterIconSlot);
     monster->icon_slot = NextMonsterIconSlot;
 
     while (last->next != NULL)
@@ -86,7 +86,7 @@ void AddAreaMonsterGroup(void)
 
     count++;
     while (count <= max_count && LoadedMonsterCount < MAX_MONSTERS) {
-        PoolAlloc((uint8_t *)&copy, sizeof(struct Player), &PlayerPool);
+        PoolAlloc(&copy, sizeof(struct Player), &PlayerPool);
         last->next = copy;
         last = last->next;
         *last = *monster;
@@ -99,12 +99,12 @@ void AddAreaMonsterGroup(void)
         /* the items, in reverse order */
         for (; items != NULL; items = items->next) {
             if (last->items == NULL) {
-                PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), &ItemPool);
+                PoolAlloc(&last->items, sizeof(struct Item), &ItemPool);
                 *last->items = *items;
                 last->items->next = NULL;
             } else {
                 item_below = last->items;
-                PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), &ItemPool);
+                PoolAlloc(&last->items, sizeof(struct Item), &ItemPool);
                 *last->items = *items;
                 last->items->next = item_below;
             }
@@ -114,12 +114,12 @@ void AddAreaMonsterGroup(void)
         /* the effects, in reverse order */
         for (; effects != NULL; effects = effects->next) {
             if (last->effects == NULL) {
-                PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), &EffectPool);
+                PoolAlloc(&last->effects, sizeof(struct Effect), &EffectPool);
                 *last->effects = *effects;
                 last->effects->next = NULL;
             } else {
                 effect_below = last->effects;
-                PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), &EffectPool);
+                PoolAlloc(&last->effects, sizeof(struct Effect), &EffectPool);
                 *last->effects = *effects;
                 last->effects->next = effect_below;
             }

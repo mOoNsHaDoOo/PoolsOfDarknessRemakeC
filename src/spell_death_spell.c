@@ -47,11 +47,11 @@ void SpellDeathSpell(void)
         target = SpellTargets[i];
         set_death_cost(target);
         DamageAmount = 100;
-        TriggerEvent(9, (uint8_t *)&target);      /* may cancel the damage */
+        TriggerEvent(9, &target);      /* may cancel the damage */
         if (!(target->creature_flags2 & CF2_DEATH_IMMUNE) && DeathPool >= DeathCost &&
             DamageAmount != 0) {
             DeathPool -= DeathCost;
-            KnockOut(target, STATUS_DEAD, (int32_t)MsgDropsDead);
+            KnockOut(target, STATUS_DEAD, MsgDropsDead);
         } else {
             SpellTargets[i] = NULL;
         }

@@ -296,14 +296,14 @@ int16_t EclReadVar(int16_t var, int16_t size)
     uint8_t bytes = (uint8_t)size > 1 ? 2 : 1;
     uint16_t result = 0;
     struct Player *pl;
-    uint8_t found[4];
+    struct Effect *found;
 
     switch (EclVarRegion(v)) {
     case REGION_GAME:
         switch (v) {
         case VAR_DETECTS_MAGIC:
             for (pl = PartyList; pl != NULL; pl = pl->next) {
-                if (FindEffect(pl, EF_DETECTING_MAGIC, found))
+                if (FindEffect(pl, EF_DETECTING_MAGIC, &found))
                     break;
             }
             result = pl != NULL;
@@ -362,10 +362,10 @@ void EclWriteStringVar(int16_t var, char *text)
     uint8_t length;
 
     region = EclVarRegion(v);
-    length = (uint8_t)StrLength((int32_t)text);
+    length = (uint8_t)StrLength(text);
     switch (region) {
     case REGION_GAME:
-        CopyBytes((Player *)text, (Player *)&ECL_VARS->var[v], length);
+        CopyBytes(text, &ECL_VARS->var[v], length);
         ECL_VARS->var[(uint16_t)(v + length)] = '\0';
         break;
     case REGION_CHAR:
@@ -411,7 +411,7 @@ void EclReadStringOperand(int16_t length, int16_t string_no)
             phase = 1;
         if (code != 0) {
             one[0] = DecodeEclChar(code);
-            StrCat((int32_t)EclStrings[n], (int32_t)one);
+            StrCat(EclStrings[n], one);
         }
     }
     /* the last character of a complete group of 3 bytes */
@@ -419,7 +419,7 @@ void EclReadStringOperand(int16_t length, int16_t string_no)
         code = cur & 0x3f;
         if (code != 0) {
             one[0] = DecodeEclChar(code);
-            StrCat((int32_t)EclStrings[n], (int32_t)one);
+            StrCat(EclStrings[n], one);
         }
     }
 }
@@ -435,7 +435,7 @@ void EclReadStringVar(int16_t string_no, int16_t var)
     uint16_t v = var;
     int8_t region;
     uint8_t i;
-    int32_t text;
+    char *text;
 
     region = EclVarRegion(v);
     EclStrings[n][0] = '\0';
@@ -443,8 +443,8 @@ void EclReadStringVar(int16_t string_no, int16_t var)
     switch (region) {
     case REGION_GAME:
         while (ECL_VARS->var[(uint16_t)(v + i)] != 0) {
-            text = FormatText((int32_t)FmtAppendChar, EclStrings[n], ECL_VARS->var[(uint16_t)(v + i)]);
-            strcpy(EclStrings[n], (char *)text);
+            text = FormatText(FmtAppendChar, EclStrings[n], ECL_VARS->var[(uint16_t)(v + i)]);
+            strcpy(EclStrings[n], text);
             i++;
         }
         break;
@@ -454,8 +454,8 @@ void EclReadStringVar(int16_t string_no, int16_t var)
         break;
     case REGION_MEMORY:
         while (EclCode[(uint16_t)(v + i)] != 0) {
-            text = FormatText((int32_t)FmtAppendChar2, EclStrings[n], EclCode[(uint16_t)(v + i)]);
-            strcpy(EclStrings[n], (char *)text);
+            text = FormatText(FmtAppendChar2, EclStrings[n], EclCode[(uint16_t)(v + i)]);
+            strcpy(EclStrings[n], text);
             i++;
         }
         break;

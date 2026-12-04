@@ -13,5 +13,5 @@ extern __far char MsgIsBlinking[];      /* $41998 */
  */
 void SpellBlink(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsBlinking);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsBlinking);
 }

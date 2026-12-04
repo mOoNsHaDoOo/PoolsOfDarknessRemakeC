@@ -13,5 +13,5 @@ extern __far char MsgIsProtected[];     /* $406B2 */
  */
 void SpellProtection(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsProtected);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsProtected);
 }

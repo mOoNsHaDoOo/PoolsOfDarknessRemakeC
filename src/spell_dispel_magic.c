@@ -75,12 +75,12 @@ void SpellDispelMagic(void)
             else
                 DispelChance = 50;
             if (RollDice(1, 100) <= (int16_t)DispelChance) {
-                RemoveEffect(target, ef->type, (Player *)ef);
+                RemoveEffect(target, ef->type, ef);
                 dispelled = 1;
             }
         }
         if (dispelled)
-            ShowCombatHit(target, 1, (uint8_t *)MsgDispelAffected);
+            ShowCombatHit(target, 1, MsgDispelAffected);
     }
 
     if (GameMode != GM_COMBAT)

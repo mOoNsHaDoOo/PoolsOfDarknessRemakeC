@@ -136,7 +136,7 @@ void ParseTrailingNumberU(char *text, uint32_t *value, uint16_t *digits_at)
     uint16_t part;
 
     *value = 0;
-    for (p = (char *)FindCharPtr((uint8_t *)text, '\0') - 1; p >= text; p--) {
+    for (p = FindCharPtr(text, '\0') - 1; p >= text; p--) {
         if (!IsDigitChar(*p)) {
             *digits_at = (uint16_t)strlen(text) - digits - 1;
             return;
@@ -161,7 +161,7 @@ void ParseTrailingNumber(char *text, int32_t *value, uint16_t *digits_at)
     int32_t part;
 
     *value = 0;
-    for (p = (char *)FindCharPtr((uint8_t *)text, '\0') - 1; p >= text; p--) {
+    for (p = FindCharPtr(text, '\0') - 1; p >= text; p--) {
         if (!IsDigitChar(*p)) {
             *digits_at = (uint16_t)strlen(text) - digits - 1;
             return;
@@ -209,7 +209,7 @@ void PoolAlloc(void *block, int16_t size, struct MemPool *pool)
     int16_t slot;
 
     if (size > pool->block_size) {
-        ShowError((int32_t)MsgNewSizeError, size, pool->block_size);
+        ShowError(MsgNewSizeError, size, pool->block_size);
         return;
     }
     /* the first byte of the bitmap with a free block */
@@ -219,7 +219,7 @@ void PoolAlloc(void *block, int16_t size, struct MemPool *pool)
         ;
     slot = index * 8 + bit;
     if (slot >= pool->blocks) {
-        ShowError((int32_t)MsgOutOfMemory, slot + 1, pool->blocks);
+        ShowError(MsgOutOfMemory, slot + 1, pool->blocks);
         *(uint8_t **)block = NULL;
         return;
     }

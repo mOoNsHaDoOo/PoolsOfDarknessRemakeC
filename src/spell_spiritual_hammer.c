@@ -15,7 +15,7 @@ extern __far char MsgIsInvisible[];     /* $40E76 */
  */
 void SpellSpiritualHammer(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 1, 0, 0, (int32_t)NoMsgSpiritualHammer);
+    ApplySpellToTargets(CastingSpell, 0, 1, 0, 0, NoMsgSpiritualHammer);
     CallEffectHandler(EF_CARRIES_SPIRITUAL_HAMMER, FirstSpellTarget, NULL, 0);
 }
 
@@ -24,5 +24,5 @@ void SpellSpiritualHammer(void)
  */
 void SpellInvisibility(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsInvisible);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsInvisible);
 }

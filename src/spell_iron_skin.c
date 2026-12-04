@@ -13,5 +13,5 @@ extern __far char MsgIronSkinProtected[]; /* $439CC */
  */
 void SpellIronSkin(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIronSkinProtected);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIronSkinProtected);
 }

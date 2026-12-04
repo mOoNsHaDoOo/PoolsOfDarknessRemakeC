@@ -57,8 +57,8 @@ void ShowBigPic(void)
     if ((int8_t)BigPicId == NO_PICTURE)
         LoadBigPic((uint8_t)LastBigPicId);
     DrawPictureFrame();
-    DrawPictureFrameAtCell(1, 1, 1, BigPicture);
-    SetCurrentPicture(BigPicture);
+    DrawPictureFrameAtCell(1, 1, 1, (struct PictureSlot *)BigPicture);
+    SetCurrentPicture((struct PictureSlot *)BigPicture);
 }
 
 /*
@@ -66,7 +66,7 @@ void ShowBigPic(void)
  */
 void FreeBigPic(void)
 {
-    FreePicture((uint8_t *)&BigPicture);
+    FreePicture((struct PictureSlot **)&BigPicture);
     BigPicId = (uint8_t)NO_PICTURE;
 }
 
@@ -120,7 +120,7 @@ void StackTreasureItem(struct Item *item)
                     prev = prev->next;
             }
             prev->next = other->next;
-            FreeItem((uint8_t *)&other);
+            FreeItem(&other);
         } else {
             item->quantity = 255;
             other->quantity -= 255 - count;
@@ -379,34 +379,34 @@ void ShowCombatResults(int32_t experience)
     DrawPlainFrame();
     if (MonstersFought) {
         if (PartyFled) {
-            PrintAt(1, 3, 10, 0, (int32_t)MsgPartyFled);
+            PrintAt(1, 3, 10, 0, MsgPartyFled);
             experience = 0;
             for (it = TreasureItems; it != NULL; it = next) {
                 next = it->next;
-                FreeItem((uint8_t *)&it);
+                FreeItem(&it);
             }
-            ClearMem((int32_t)PooledMoney, sizeof(PooledMoney));
+            ClearMem(PooledMoney, sizeof(PooledMoney));
         } else if (!PartySurvived && GameVars->combat_nonlethal) {
-            PrintAt(1, 3, 10, 0, (int32_t)MsgLostTheFight);
+            PrintAt(1, 3, 10, 0, MsgLostTheFight);
             experience = 0;
         } else {
-            PrintAt(1, 3, 10, 0, (int32_t)MsgPartyHasWon);
+            PrintAt(1, 3, 10, 0, MsgPartyHasWon);
         }
     }
-    FormatTo((int32_t)number, (int32_t)FmtResultLong, experience);
-    strcpy(line, (char *)FormatText((int32_t)FmtExperience, MsgEachReceives, experience));
+    FormatTo(number, FmtResultLong, experience);
+    strcpy(line, FormatText(FmtExperience, MsgEachReceives, experience));
     if (!GameVars->no_combat_xp) {
-        PrintAt(1, 5, 10, 0, (int32_t)line);
-        PrintAt(1, 7, 10, 0, (int32_t)MsgExperiencePts);
+        PrintAt(1, 5, 10, 0, line);
+        PrintAt(1, 7, 10, 0, MsgExperiencePts);
     }
     TreasureHasMoney = 0;
     TreasureHasItems = 0;
     TreasureAvailable(&TreasureHasMoney, &TreasureHasItems);
     if (MonstersFought) {
         if (TreasureHasMoney || TreasureHasItems)
-            PrintAt(1, 10, 10, 0, (int32_t)MsgFoundTreasure);
+            PrintAt(1, 10, 10, 0, MsgFoundTreasure);
         else
-            PrintAt(1, 10, 10, 0, (int32_t)MsgNoTreasure);
+            PrintAt(1, 10, 10, 0, MsgNoTreasure);
     }
-    ChooseMenu((int32_t)EmptyTextPtr, TextPressToContinue, 1, 0);
+    ChooseMenu(EmptyTextPtr, TextPressToContinue, 1, 0);
 }

@@ -24,5 +24,5 @@ void EffectVorpalWeapon(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
     target = pl->turn->target;
     if (!(target->creature_flags2 & CREATURE2_NO_HEAD))
-        KnockOut(target, STATUS_DEAD, (int32_t)MsgIsBeheaded);
+        KnockOut(target, STATUS_DEAD, MsgIsBeheaded);
 }

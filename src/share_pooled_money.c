@@ -40,7 +40,7 @@ void PoolPartyMoney(void)
             PooledMoney[type] += PLAYER_COINS(pl)[type];
             SubtractEncumbrance(pl, PLAYER_COINS(pl)[type]);
         }
-        SetMem((uint8_t *)PLAYER_COINS(pl), sizeof(struct PlayerCoins), 0);
+        SetMem(PLAYER_COINS(pl), sizeof(struct PlayerCoins), 0);
     }
 }
 
@@ -77,8 +77,8 @@ void SharePooledMoney(void)
     int8_t type;
 
     members = CountPartyMembers();
-    SetMem((uint8_t *)share, 4, 0);       /* 4 of the 6 bytes (no effect) */
-    SetMem((uint8_t *)left, 4, 0);
+    SetMem(share, 4, 0);       /* 4 of the 6 bytes (no effect) */
+    SetMem(left, 4, 0);
     for (type = 0; type < COIN_TYPES; type++) {
         if (PooledMoney[type] > 0) {
             share[type] = (uint16_t)(PooledMoney[type] / members);
@@ -165,7 +165,7 @@ void TakePooledMoney(struct Player *pl, int32_t amount, int16_t coin_type)
     uint32_t room;
 
     if (WouldBeOverloaded(pl, amount, &room)) {
-        ShowStatus((int32_t)MsgOverloaded22);
+        ShowStatus(MsgOverloaded22);
         WaitShort();
         FlushKeys();
         return;

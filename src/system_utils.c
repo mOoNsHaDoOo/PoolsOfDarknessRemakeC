@@ -94,7 +94,7 @@ void FlushInput(void)
 
     while (InputKeyPressed())
         InputGetKey();
-    while (InputMouseClick(7, (int32_t)&y, (int32_t)&x) != 0)
+    while (InputMouseClick(7, &y, &x) != 0)
         ;
     InputJoyButton();
 }
@@ -259,7 +259,7 @@ void SetTextColour(int16_t colour)
  */
 void SetTextPos(int16_t x, int16_t y)
 {
-    VirtualToPixel(x, y, (uint8_t *)&PrintY, (uint8_t *)&PrintX);
+    VirtualToPixel(x, y, &PrintY, &PrintX);
 }
 
 /*
@@ -269,7 +269,7 @@ void SetTextPos(int16_t x, int16_t y)
  */
 void PrintFmtSetRow(int16_t row, int16_t column)
 {
-    VirtualToPixel(column, row, (uint8_t *)&PrintY, (uint8_t *)&row);
+    VirtualToPixel(column, row, &PrintY, &row);
 }
 
 /*
@@ -278,7 +278,7 @@ void PrintFmtSetRow(int16_t row, int16_t column)
  */
 void PrintFmtSetColumn(int16_t column, int16_t row)
 {
-    VirtualToPixel(column, row, (uint8_t *)&column, (uint8_t *)&PrintX);
+    VirtualToPixel(column, row, &column, &PrintX);
 }
 
 /*
@@ -310,8 +310,8 @@ void PrintFormatted(char *format, ...)
     va_list args;
 
     va_start(args, format);
-    FormatCore(format, (int32_t)args, (uint8_t *)PrintFmtPutChar,
-               (int32_t)PrintFmtCommands, PrintFmtSetRow, PrintFmtSetColumn, PrintFmtSetColour);
+    FormatCore(format, args, PrintFmtPutChar,
+               PrintFmtCommands, PrintFmtSetRow, PrintFmtSetColumn, PrintFmtSetColour);
 }
 
 /*
@@ -325,7 +325,7 @@ void PrintAtColour(int16_t x, int16_t y, int16_t colour, char *format, ...)
     va_start(args, format);
     SetTextColour(colour);
     SetTextPos(x, y);
-    PrintFormatted((int32_t)FmtNested2, format, args);
+    PrintFormatted(FmtNested2, format, args);
 }
 
 /*
@@ -345,7 +345,7 @@ void ShowError(char *format, ...)
     FillRect(ERROR_X0, ERROR_Y0, ERROR_X1, ERROR_Y1, COLOUR_WHITE);
     SetTextColour(COLOUR_ERROR);
     SetTextPos(ERROR_X0, ERROR_Y0);
-    PrintFormatted((int32_t)FmtError, format, args);
+    PrintFormatted(FmtError, format, args);
     ErrorBuzz();
     FlushInput();
     while (!InputPending())

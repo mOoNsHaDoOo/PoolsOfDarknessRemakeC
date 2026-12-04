@@ -112,7 +112,7 @@ void RedrawScreen(void)
         break;
     case GM_CAMP:
         DrawExploreFrame();
-        LoadPicFile((uint8_t *)MsgPicCamp, 0x80, 0, &EventPicture);
+        LoadPicFile(MsgPicCamp, 0x80, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
         ShowPositionLine();
@@ -131,7 +131,7 @@ void RedrawScreen(void)
         break;
     case GM_AFTER_COMBAT:
         DrawExploreFrame();
-        LoadPicFile((uint8_t *)MsgPicAfterCombat, 0x81, 0, &EventPicture);
+        LoadPicFile(MsgPicAfterCombat, 0x81, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
         EventPictureShown = 1;
@@ -157,21 +157,21 @@ void ShowPositionLine(void)
     line[0] = '\0';
     x = PartyX;
     y = PartyY;
-    TwoDigits(GameVars->minutes_tens * 10 + GameVars->minutes, (uint8_t *)minutes);
-    TwoDigits(GameVars->hours, (uint8_t *)hours);
+    TwoDigits(GameVars->minutes_tens * 10 + GameVars->minutes, minutes);
+    TwoDigits(GameVars->hours, hours);
     if (!GameVars->hide_coords)
-        FormatTo((int32_t)line, (int32_t)FmtCoordinates, (uint16_t)x, (uint16_t)y);
-    strcpy(line, (char *)FormatText((int32_t)FmtCoordsFacing, line,
-                                    DirectionNames[PartyFacing].text, MsgFacingSpace));
-    StrCat((int32_t)line, (int32_t)MsgPositionSpace);
-    strcpy(line, (char *)FormatText((int32_t)FmtPositionTime, line, hours, minutes));
+        FormatTo(line, FmtCoordinates, (uint16_t)x, (uint16_t)y);
+    strcpy(line, FormatText(FmtCoordsFacing, line,
+                            DirectionNames[PartyFacing].text, MsgFacingSpace));
+    StrCat(line, MsgPositionSpace);
+    strcpy(line, FormatText(FmtPositionTime, line, hours, minutes));
     ClearTextArea(STATUS_LINE_LEFT, STATUS_LINE_ROW, 0x26, STATUS_LINE_ROW);
     if (GameMode == GM_CAMP)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,
-                FormatText((int32_t)FmtCamping, line, MsgCamping));
+                FormatText(FmtCamping, line, MsgCamping));
     else if (GameVars->flags & 1)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,
-                FormatText((int32_t)FmtSearching, line, MsgSearching));
+                FormatText(FmtSearching, line, MsgSearching));
     else
-        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0, (int32_t)line);
+        PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0, line);
 }

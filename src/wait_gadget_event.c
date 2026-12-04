@@ -61,7 +61,7 @@ int16_t WaitGadgetEvent(void)
 
     SelectDrawBuffer(1);
     DrawGadgets(0);
-    clicked = InputMouseClick(BUTTON_ANY, (int32_t)px, (int32_t)py);
+    clicked = InputMouseClick(BUTTON_ANY, px, py);
     message = GMSG_HIT;
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
         if ((int16_t)HANDLER(g)(g, message, x, y))
@@ -122,7 +122,7 @@ int16_t UpdateGadgetPointer(void)
     register int16_t i;
     Gadget *g;
 
-    InputMousePos((int32_t)px, (int32_t)py);
+    InputMousePos(px, py);
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
         if ((int16_t)HANDLER(g)(g, message, x, y))
             break;
@@ -162,7 +162,7 @@ void GadgetMessage(int16_t index, int16_t message, ...)
     if (!GadgetsActive)
         return;
     if (index < 0 || index >= GadgetCount) {
-        ShowError((int32_t)MsgBadGadgetIndex, index, GadgetCount);
+        ShowError(MsgBadGadgetIndex, index, GadgetCount);
         return;
     }
     va_start(ap, message);

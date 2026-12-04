@@ -178,14 +178,14 @@ void RollAbilityScores(Player *pl)
             ((uint8_t)DualClassLevel(CurrentPlayer) > CurrentPlayer->level_former[cls] &&
              CurrentPlayer->level_former[cls] != 0)) {
             if (any)
-                StrCat((int32_t)levels, (int32_t)LevelSeparatorText);
-            StrCat((int32_t)levels, ByteToText((uint16_t)CurrentPlayer->level[cls] +
+                StrCat(levels, LevelSeparatorText);
+            StrCat(levels, ByteToText((uint16_t)CurrentPlayer->level[cls] +
                                             CurrentPlayer->level_former[cls]));
             any = 1;
         }
     }
-    StrCat((int32_t)levels, (int32_t)LevelsEndText);
-    PrintAt(7, 7, 15, 0, (int32_t)levels);
+    StrCat(levels, LevelsEndText);
+    PrintAt(7, 7, 15, 0, levels);
     ShowCombatStats();
     ShowMoney();
 }
@@ -525,8 +525,8 @@ void ClassGadgetClick(void)
 void DrawCreationLabels(void)
 {
     DrawPlainFrame();
-    PrintAtColour(0x1f46, 0x1f46, CreationLabelColour, (int32_t)LabelPickRace);
-    PrintAtColour(0x1f68, 0x1f46, CreationLabelColour, (int32_t)LabelPickAlignment);
-    PrintAtColour(0x1f8c, 0x1f46, CreationLabelColour, (int32_t)LabelPickGender);
-    PrintAtColour(0x1f4c, 0x1f84, CreationLabelColour, (int32_t)LabelPickClass);
+    PrintAtColour(0x1f46, 0x1f46, CreationLabelColour, LabelPickRace);
+    PrintAtColour(0x1f68, 0x1f46, CreationLabelColour, LabelPickAlignment);
+    PrintAtColour(0x1f8c, 0x1f46, CreationLabelColour, LabelPickGender);
+    PrintAtColour(0x1f4c, 0x1f84, CreationLabelColour, LabelPickClass);
 }

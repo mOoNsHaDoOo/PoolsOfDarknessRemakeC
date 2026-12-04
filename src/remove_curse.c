@@ -28,7 +28,7 @@ void RemoveCurse(void)
     int8_t ability;
 
     if (CureEffect(FirstSpellTarget, EF_CURSE_2B)) {
-        ShowCombatHit(FirstSpellTarget, 1, (uint8_t *)MsgUncursed);
+        ShowCombatHit(FirstSpellTarget, 1, MsgUncursed);
         return;
     }
     found = 0;
@@ -39,11 +39,12 @@ void RemoveCurse(void)
         it->readied = 0;
         if (it->spell_slot[3] & SLOT_PASSIVE_BIT) {
             EffectHandlersDisabled = 1;
-            CallEffectHandler(EF_ITEM_PASSIVE, FirstSpellTarget, (Player *)it, 1);
+            /* the passive handler gets the item in place of an effect */
+            CallEffectHandler(EF_ITEM_PASSIVE, FirstSpellTarget, (struct Effect *)it, 1);
             for (ability = AB_STR; ability <= AB_CHA; ability++)
                 RecomputeStat(FirstSpellTarget, ability);
         }
     }
     if (found)
-        ShowCombatHit(FirstSpellTarget, 1, (uint8_t *)MsgItemUncursed);
+        ShowCombatHit(FirstSpellTarget, 1, MsgItemUncursed);
 }

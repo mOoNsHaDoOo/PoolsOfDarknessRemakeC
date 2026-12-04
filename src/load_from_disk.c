@@ -45,7 +45,7 @@ void LoadFromDisk(int16_t disk, char *name, int16_t mode, uint8_t *callback)
         } else if (key == KEY_CANCEL) {
             return;
         } else if (key == KEY_WHICH_FILE) {
-            ShowError((int32_t)FmtOnFile, name);
+            ShowError(FmtOnFile, name);
         }
         if (d == DISK_SAVE)
             slot = SAVE_DISK_SLOT;

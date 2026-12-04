@@ -42,17 +42,17 @@ void InitSound(void)
     int16_t i;
 
     AllocSampleBuffer();
-    AudioRequest = (struct PodIOAudio *)AllocMem(sizeof(struct PodIOAudio),
-                                                 MEMF_PUBLIC_CHIP_CLEAR);
+    AudioRequest = AllocMem(sizeof(struct PodIOAudio),
+                            MEMF_PUBLIC_CHIP_CLEAR);
     AudioRequest->reply_port = CreatePort(NULL, 0);
     OpenAudio();
-    ToneWaveform = (uint8_t *)AllocMem(SHORT_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
+    ToneWaveform = AllocMem(SHORT_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(ToneWaveShortData, ToneWaveform, SHORT_WAVE);
-    ToneWaveMid = (uint8_t *)AllocMem(MID_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
+    ToneWaveMid = AllocMem(MID_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(ToneWaveMidData, ToneWaveMid, MID_WAVE);
-    ToneWaveLong = (uint8_t *)AllocMem(LONG_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
+    ToneWaveLong = AllocMem(LONG_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(ToneWaveLongData, ToneWaveLong, LONG_WAVE);
-    NoiseWave = (uint8_t *)AllocMem(NOISE_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    NoiseWave = AllocMem(NOISE_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
     for (i = 0; i < NOISE_SIZE; i++)
         NoiseWave[i] = RandomBelow(0x100);
     for (i = 0; i < 4; i++) {
@@ -71,7 +71,7 @@ void InitSound(void)
 void CloseAudio(void)
 {
     SoundStopAll();
-    CloseDevice((int32_t)AudioRequest);
+    CloseDevice(AudioRequest);
 }
 
 /*
@@ -85,15 +85,15 @@ void CloseSound(void)
     FreeSampleBuffer();
     for (ch = 0; ch <= 3; ch++) {
         if (AudioChannelRequests[ch].request != NULL)
-            FreeMem((int32_t)AudioChannelRequests[ch].request, sizeof(struct PodIOAudio));
+            FreeMem(AudioChannelRequests[ch].request, sizeof(struct PodIOAudio));
     }
     CloseAudio();
-    FreeMem((int32_t)ToneWaveform, SHORT_WAVE);
-    FreeMem((int32_t)ToneWaveMid, MID_WAVE);
-    FreeMem((int32_t)ToneWaveLong, LONG_WAVE);
-    FreeMem((int32_t)NoiseWave, NOISE_SIZE);
+    FreeMem(ToneWaveform, SHORT_WAVE);
+    FreeMem(ToneWaveMid, MID_WAVE);
+    FreeMem(ToneWaveLong, LONG_WAVE);
+    FreeMem(NoiseWave, NOISE_SIZE);
     DeletePort(AudioRequest->reply_port);
-    FreeMem((int32_t)AudioRequest, sizeof(struct PodIOAudio));
+    FreeMem(AudioRequest, sizeof(struct PodIOAudio));
     SoundOn = 0;
 }
 

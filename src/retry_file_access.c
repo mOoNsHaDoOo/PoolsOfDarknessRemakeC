@@ -32,7 +32,7 @@ int8_t RetryFileAccess(char *file_name, uint8_t *handler)
         ok = TryLoadFile(DISK_SAVE, file_name, ACCESS_WRITE, handler);
         if (ok)
             return ok;
-        if (ChooseMenu((int32_t)MsgSaveError, (uint8_t *)TryAgainMenuText, 0,
+        if (ChooseMenu(MsgSaveError, TryAgainMenuText, 0,
                        GameMode == GM_CAMP) == ENTRY_EXIT)
             return 1;
         MenuInitEntries(1);

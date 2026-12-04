@@ -123,7 +123,7 @@ int8_t AskStopResting(int16_t show)
     while (!stop && (RestDays > 0 || RestHours > 0 || RestTensOfMinutes > 0 || RestMinutes > 0)) {
         if ((int8_t)show && PollKey()) {
             PrintRestTime(0);
-            if (AskYesNo((uint8_t *)MsgStopResting))
+            if (AskYesNo(MsgStopResting))
                 stop = 1;
             else
                 ClearStatusLine();
@@ -147,7 +147,7 @@ int8_t AskStopResting(int16_t show)
                 if (RollDice(1, 100) <= (int16_t)GameVars->rest_encounter_chance) {
                     ClearMessageArea();
                     PrintRestTime(0);
-                    PrintAt(1, 0x13, 0xf, 0, (int32_t)MsgReposeInterrupted);
+                    PrintAt(1, 0x13, 0xf, 0, MsgReposeInterrupted);
                     stop = 1;
                     interrupted = 1;
                     WaitGameSpeed();
