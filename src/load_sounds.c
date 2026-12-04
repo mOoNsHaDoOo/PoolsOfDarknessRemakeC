@@ -17,7 +17,7 @@ extern __far char SoundsFileName[];     /* $3FCE8 */
  */
 int16_t ReadSoundsFile(int16_t file)
 {
-    return (int16_t)(FileReadLong(file, (int32_t)SoundsData, SOUNDS_SIZE) > 0);
+    return (int16_t)(FileReadLong(file, SoundsData, SOUNDS_SIZE) > 0);
 }
 
 /*
@@ -27,6 +27,6 @@ void LoadSounds(void)
 {
     if (MusicModuleLoaded)
         StopMusicTask();
-    LoadFromDisk(DISK_POD, (uint8_t *)SoundsFileName, 0, (uint8_t *)ReadSoundsFile);
+    LoadFromDisk(DISK_POD, SoundsFileName, 0, (uint8_t *)ReadSoundsFile);
     MusicOnFlag = 1;
 }

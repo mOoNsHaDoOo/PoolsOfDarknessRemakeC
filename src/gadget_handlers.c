@@ -56,7 +56,7 @@ extern __far char MsgGadgetNoMemory[];  /* $58756 */
  */
 void AllocSampleBuffer(void)
 {
-    SampleBuffer = (uint8_t *)AllocMem(SAMPLE_BUFFER_SIZE, MEMF_CHIP_PUBLIC);
+    SampleBuffer = AllocMem(SAMPLE_BUFFER_SIZE, MEMF_CHIP_PUBLIC);
 }
 
 /*
@@ -66,10 +66,10 @@ void AllocSampleBuffer(void)
 void FreeSampleBuffer(void)
 {
     if (SamplePlaying) {
-        WaitIO((int32_t)AudioChannelRequests[0].request);
-        WaitIO((int32_t)AudioChannelRequests[1].request);
+        WaitIO(AudioChannelRequests[0].request);
+        WaitIO(AudioChannelRequests[1].request);
     }
-    FreeMem((int32_t)SampleBuffer, SAMPLE_BUFFER_SIZE);
+    FreeMem(SampleBuffer, SAMPLE_BUFFER_SIZE);
 }
 
 /*
@@ -86,7 +86,7 @@ void SetSampleLibrary(int16_t library)
 static struct Sample *FindSample(int16_t sample)
 {
     if (SampleLibrarySet)
-        return (struct Sample *)GlibEntryAddr((uint8_t *)ResourceAddr((int8_t)SampleLibrary), sample);
+        return (struct Sample *)GlibEntryAddr(ResourceAddr((int8_t)SampleLibrary), sample);
     return (struct Sample *)ResourceAddr(sample);
 }
 
@@ -104,15 +104,15 @@ void PlaySampleAtRate(int16_t sample, int16_t rate, int16_t times)
     if (!SoundEnabled())
         return;
     s = FindSample(sample);
-    MoveMem((uint8_t *)s, (uint8_t *)&saved_rate, 2);
+    MoveMem(s, &saved_rate, 2);
     new_rate = rate;
-    MoveMem((uint8_t *)&new_rate, (uint8_t *)s, 2);
+    MoveMem(&new_rate, s, 2);
     while (--times >= 0) {
         PlaySample(s);
         if (InputPending())
             break;
     }
-    MoveMem((uint8_t *)&saved_rate, (uint8_t *)s, 2);
+    MoveMem(&saved_rate, s, 2);
 }
 
 /*
@@ -167,13 +167,13 @@ void PlaySample(void *sample)
     length = s->length;
     period = ((int32_t)rate / 2 + PAL_CLOCK) / (int32_t)rate;    /* rounded */
     if (SamplePlaying) {
-        WaitIO((int32_t)AudioChannelRequests[0].request);
-        WaitIO((int32_t)AudioChannelRequests[1].request);
+        WaitIO(AudioChannelRequests[0].request);
+        WaitIO(AudioChannelRequests[1].request);
     }
     MoveMem(s->data, SampleBuffer, MinWord(SAMPLE_BUFFER_SIZE, (int16_t)length));
-    StartAudioIO((uint8_t *)AudioChannelRequests[0].request, (int32_t)SampleBuffer, length,
+    StartAudioIO(AudioChannelRequests[0].request, SampleBuffer, length,
                  (int16_t)period, SAMPLE_VOLUME, 1);
-    StartAudioIO((uint8_t *)AudioChannelRequests[1].request, (int32_t)SampleBuffer, length,
+    StartAudioIO(AudioChannelRequests[1].request, SampleBuffer, length,
                  (int16_t)period, SAMPLE_VOLUME, 1);
     SamplePlaying = 1;
 }
@@ -229,7 +229,7 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
     if ((int16_t)gadget->image >= 0)
         DrawResourcePicture(gadget->x, gadget->y, IMAGE_LIB(gadget),
                             IMAGE_PIC(gadget, picture) + state);
-    if (gadget->text == 0)
+    if (gadget->text == 0)          /* a ULONG field: (char *) below */
         return;
     if (gadget->flags & GADF_DISABLED) {
         if (gadget->colour == 0)
@@ -241,13 +241,13 @@ void DrawGadgetFrame(Gadget *gadget, int16_t picture)
     } else {
         colour = gadget->colour ? gadget->colour : DEFAULT_COLOUR;
     }
-    VirtualOffsetToPixel(gadget->x, gadget->y, 0, VIRTUAL_REL + LABEL_OFFSET, (uint8_t *)&x, (uint8_t *)&y);
+    VirtualOffsetToPixel(gadget->x, gadget->y, 0, VIRTUAL_REL + LABEL_OFFSET, &x, &y);
     /* the original pushes the arguments of PrintAtColour over those of
      * VirtualOffsetToPixel, still on the stack: a '%' in the label would print them.
      * VirtualOffsetToPixel has turned its first two into the pixel position of the
      * gadget (x, y - 2 * LABEL_OFFSET); they are passed again so that the
      * stack is the same. */
-    PrintAtColour(x, y, colour, gadget->text,
+    PrintAtColour(x, y, colour, (char *)gadget->text,
                   x, y - 2 * LABEL_OFFSET, 0, VIRTUAL_REL + LABEL_OFFSET, &x, &y);
 }
 
@@ -276,7 +276,7 @@ int32_t GadgetDefaultHandler(Gadget *gadget, int16_t message, int32_t arg)
         HANDLER(gadget)(gadget, GMSG_DRAW);
         HANDLER(gadget)(gadget, GMSG_TICK);
         do {
-            released = InputMouseRelease((int32_t)&x, (int32_t)&y);
+            released = InputMouseRelease(&x, &y);
             now = (int16_t)HANDLER(gadget)(gadget, GMSG_HIT, x, y) != 0;
             if (inside != now) {
                 inside = now;
@@ -415,16 +415,16 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         } else {
             /* centre the label on the picture */
             ImageScreenRect(gadget->x, gadget->y, IMAGE_LIB(gadget),
-                            IMAGE_PIC(gadget, DEFAULT_PICTURE), (uint8_t *)&left,
-                            (uint8_t *)&top, (int32_t)&right, (int32_t)&bottom);
-            VirtualDistance(VIRTUAL_REL, VIRTUAL_REL, left, top, (uint8_t *)&left, (uint8_t *)&top);
+                            IMAGE_PIC(gadget, DEFAULT_PICTURE), &left,
+                            &top, &right, &bottom);
+            VirtualDistance(VIRTUAL_REL, VIRTUAL_REL, left, top, &left, &top);
             VirtualDistance(left + VIRTUAL_REL, top + VIRTUAL_REL, right, bottom,
-                      (uint8_t *)&right, (uint8_t *)&bottom);
+                      &right, &bottom);
             length = strlen((char *)gadget->text);
             VirtualOffsetToPixel(0, top + VIRTUAL_REL, 0, (bottom >> 1) + VIRTUAL_REL - length * 2,
-                      (uint8_t *)&left, (uint8_t *)&top);
+                      &left, &top);
         }
-        VirtualToPixel(gadget->x, top, (uint8_t *)&left, (uint8_t *)&top);
+        VirtualToPixel(gadget->x, top, &left, &top);
         if (gadget->flags & GADF_DISABLED) {
             if (gadget->colour == 0)
                 bottom = DISABLED_COLOUR;
@@ -440,9 +440,9 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         /* pressed: the label moves right (2 pixels on a tall screen) */
         if (state && ScreenHeight() >= 300)
             state = 2;
-        PrintAtColour(left + state, top, bottom, gadget->text);
+        PrintAtColour(left + state, top, bottom, (char *)gadget->text);
         if ((gadget->flags & GADF_UNDERLINE) && !(gadget->flags & GADF_DISABLED))
-            PrintAtColour(left + state, top, (gadget->colour & 0xf0) | 4, (int32_t)StrCharFormat,
+            PrintAtColour(left + state, top, (gadget->colour & 0xf0) | 4, StrCharFormat,
                           (int16_t)*(int8_t *)gadget->text);
         return 0;
 
@@ -451,17 +451,17 @@ int32_t GadgetHandler1(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             return 0;
         if ((int16_t)gadget->image >= 0) {
             ImageScreenRect(gadget->x, gadget->y, IMAGE_LIB(gadget),
-                            IMAGE_PIC(gadget, DEFAULT_PICTURE), (uint8_t *)&left,
-                            (uint8_t *)&top, (int32_t)&right, (int32_t)&bottom);
+                            IMAGE_PIC(gadget, DEFAULT_PICTURE), &left,
+                            &top, &right, &bottom);
         } else if ((int16_t)gadget->image == -1) {
-            VirtualToPixel(gadget->x, gadget->y, (uint8_t *)&left, (uint8_t *)&top);
+            VirtualToPixel(gadget->x, gadget->y, &left, &top);
             VirtualOffsetToPixel(left, top, VIRTUAL_REL + 4,
                       strlen((char *)gadget->text) * 4 + VIRTUAL_REL,
-                      (uint8_t *)&right, (uint8_t *)&bottom);
+                      &right, &bottom);
         } else {
-            VirtualToPixel(gadget->x - 1, gadget->y - 2, (uint8_t *)&left, (uint8_t *)&top);
+            VirtualToPixel(gadget->x - 1, gadget->y - 2, &left, &top);
             VirtualToPixel(gadget->x + 5, (gadget->height << 2) + gadget->y + 2,
-                           (uint8_t *)&right, (uint8_t *)&bottom);
+                           &right, &bottom);
         }
         return left <= arg1 && arg1 < right && top <= arg2 && arg2 < bottom;
 
@@ -549,18 +549,18 @@ int32_t GadgetHandler3(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
             return 0;
         if (gadget->image != 0) {
             ImageScreenRect(gadget->x, gadget->y, (int16_t)gadget->image >> 10,
-                            gadget->image & 0x3ff, (uint8_t *)&left, (uint8_t *)&top,
-                            (int32_t)&right, (int32_t)&bottom);
+                            gadget->image & 0x3ff, &left, &top,
+                            &right, &bottom);
             if (left <= arg1 && arg1 < right && top <= arg2 && arg2 < bottom)
                 return 1;
         }
         /* the picture and the label */
-        VirtualToPixel(gadget->x, gadget->y, (uint8_t *)&left, (uint8_t *)&top);
+        VirtualToPixel(gadget->x, gadget->y, &left, &top);
         if (arg1 < left || arg2 < top)
             return 0;
         length = gadget->text ? strlen((char *)gadget->text) : 0;
         VirtualOffsetToPixel(left, top, VIRTUAL_REL + 4, ((length + gadget->width) << 2) + VIRTUAL_REL + 8,
-                  (uint8_t *)&left, (uint8_t *)&top);
+                  &left, &top);
         return arg1 < left && arg2 < top;
     case GMSG_ACTIVATE:
         number = 0;
@@ -633,7 +633,7 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
     case GMSG_HIT:
         if (gadget->flags & (GADF_DISABLED | GADF_HIDDEN))
             return 0;
-        VirtualDistance(gadget->x, gadget->y, arg1, arg2, (uint8_t *)&x, (uint8_t *)&y);
+        VirtualDistance(gadget->x, gadget->y, arg1, arg2, &x, &y);
         if (x >= 0 && x < gadget->width && y >= 0 && y < gadget->height) {
             if (!(gadget->flags & GADF_VERTICAL) || !gadget->callback
                 || (int16_t)CALLBACK(gadget)(-2, arg1, arg2) != 0)
@@ -661,7 +661,7 @@ int16_t GadgetHandler5(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
                     CALLBACK(gadget)(-3, item, (int16_t)inside);
                 inside = now;
             }
-        } while (!InputMouseRelease((int32_t)&x, (int32_t)&y));
+        } while (!InputMouseRelease(&x, &y));
         if (inside && gadget->callback)
             CALLBACK(gadget)(-4, item);
         return inside;
@@ -684,7 +684,7 @@ int32_t GadgetHandler6(Gadget *gadget, int16_t message, int16_t arg1, int16_t ar
         if (gadget->flags & GADF_HIDDEN)
             return 0;
         PrintAtColour(gadget->x, gadget->y, gadget->colour ? gadget->colour : DEFAULT_COLOUR,
-                      gadget->text, gadget->width);
+                      (char *)gadget->text, gadget->width);
         return 0;
     }
     return GadgetDefaultHandler(gadget, message, ARG(arg1, arg2));
@@ -716,7 +716,7 @@ void InitGadgets(int16_t max_gadgets)
     MaxGadgets = max_gadgets;
     GadgetBuffer = (Gadget *)AllocBlockShort(MaxGadgets << 5);
     if (GadgetBuffer == NULL) {
-        ConsolePrintf((int32_t)MsgGadgetNoMemory);
+        ConsolePrintf(MsgGadgetNoMemory);
         RunExitHandlers(1);
     }
     GadgetsDrawn = 0;

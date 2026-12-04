@@ -32,22 +32,22 @@ int16_t ReadSaveGame(int16_t file)
     int16_t members, i;
     Player *pl;
 
-    failed  = FileRead(file, (int32_t)&GameVars->monster_hit_bonus, GAMEVARS_SAVED) != GAMEVARS_SAVED;
-    failed |= FileRead(file, (int32_t)&PartyX, POSITION_SIZE) != POSITION_SIZE;
-    failed |= FileRead(file, (int32_t)&PrevGameMode, 1) != 1;
-    failed |= FileRead(file, (int32_t)&GameMode, 1) != 1;
-    failed |= FileRead(file, (int32_t)&CurrentWallSet, 2) != 2;
-    failed |= FileRead(file, (int32_t)&CurrentWallSet2, 2) != 2;
-    failed |= FileRead(file, (int32_t)&members, 2) != 2;
+    failed  = FileRead(file, &GameVars->monster_hit_bonus, GAMEVARS_SAVED) != GAMEVARS_SAVED;
+    failed |= FileRead(file, &PartyX, POSITION_SIZE) != POSITION_SIZE;
+    failed |= FileRead(file, &PrevGameMode, 1) != 1;
+    failed |= FileRead(file, &GameMode, 1) != 1;
+    failed |= FileRead(file, &CurrentWallSet, 2) != 2;
+    failed |= FileRead(file, &CurrentWallSet2, 2) != 2;
+    failed |= FileRead(file, &members, 2) != 2;
 
     GameLoaded = 1;
     GameVars->party_count = 0;
     for (i = 0; i < members && !failed; i++) {
-        PoolAlloc((uint8_t *)&pl, PLAYER_SIZE, &PlayerPool);
+        PoolAlloc(&pl, PLAYER_SIZE, &PlayerPool);
         LoadTarget = pl;
         failed |= !ReadCharacterFile(file);
         if (failed) {
-            PoolFree((int32_t)pl, PLAYER_SIZE, &PlayerPool);
+            PoolFree(pl, PLAYER_SIZE, &PlayerPool);
         } else {
             RecalcStats(pl);
             AddToParty(pl);

@@ -20,7 +20,7 @@ extern long __builtin_getreg(int);
 
 /* ChooseMenu is called here with more arguments than its prototype
  * declares (the original pushes eight) */
-typedef int8_t (*ChooseMenu8Fn)(int32_t prompt, uint8_t *choices, int16_t x, int16_t y, int16_t colour,
+typedef int8_t (*ChooseMenu8Fn)(char *prompt, char *choices, int16_t x, int16_t y, int16_t colour,
                               int16_t a, int16_t b, int16_t c);
 
 extern __far char FileWriteMe[];        /* $272EC "write.me" */
@@ -105,8 +105,8 @@ void ShowDiskRequest(int16_t show, int16_t disk, char *format)
 
     ClearStatusLine();
     if ((uint8_t)show) {
-        FormatTo((int32_t)text, format, (int16_t)disk_number((int8_t)disk));
-        PrintAt(0, 0x18, 10, 6, (int32_t)text);
+        FormatTo(text, format, (int16_t)disk_number((int8_t)disk));
+        PrintAt(0, 0x18, 10, 6, text);
     }
     UpdateScreen();
 }
@@ -127,8 +127,8 @@ void InsertDiskMessage(int16_t unused, int16_t disk, char *format)
  */
 void PrintTitleCredits(void)
 {
-    PrintAt(0x0b, 5, 10, 0, (int32_t)TitleText);
-    PrintAt(4, 6, 10, 0, (int32_t)CreditsText);
+    PrintAt(0x0b, 5, 10, 0, TitleText);
+    PrintAt(4, 6, 10, 0, CreditsText);
 }
 
 /*
@@ -156,13 +156,13 @@ void CheckSaveDisk(void)
     int8_t protected;
     int8_t key;
 
-    LoadFromDisk(GROUP_SAVE_DISK, (uint8_t *)FileWriteMe, 0, (uint8_t *)StoreSaveDiskPath);
+    LoadFromDisk(GROUP_SAVE_DISK, FileWriteMe, 0, (uint8_t *)StoreSaveDiskPath);
     protected = 1;
-    lock = Lock((int32_t)SaveDiskPath, ACCESS_READ);
+    lock = Lock(SaveDiskPath, ACCESS_READ);
     if (lock != 0) {
         /* Info wants a longword aligned block */
         info = (struct DiskInfoData *)(((uint32_t)buffer + 3) & ~3UL);
-        if (Info(lock, (int32_t)info) != 0 && info->disk_state == ID_VALIDATED)
+        if (Info(lock, info) != 0 && info->disk_state == ID_VALIDATED)
             protected = 0;
         UnLock(lock);
     }
@@ -171,17 +171,17 @@ void CheckSaveDisk(void)
 
     SetDrawMode(1);
     DrawPlainFrame();
-    PrintAt(6, 4, 15, 0, (int32_t)MsgWriteProtect1);
-    PrintAt(6, 6, 15, 0, (int32_t)MsgWriteProtect2);
-    PrintAt(6, 8, 15, 0, (int32_t)MsgWriteProtect3);
-    PrintAt(6, 10, 15, 0, (int32_t)MsgWriteProtect4);
-    PrintAt(6, 12, 15, 0, (int32_t)MsgWriteProtect5);
-    PrintAt(6, 14, 15, 0, (int32_t)MsgWriteProtect6);
-    PrintAt(6, 16, 15, 0, (int32_t)MsgWriteProtect7);
-    PrintAt(6, 18, 15, 0, (int32_t)MsgWriteProtect8);
+    PrintAt(6, 4, 15, 0, MsgWriteProtect1);
+    PrintAt(6, 6, 15, 0, MsgWriteProtect2);
+    PrintAt(6, 8, 15, 0, MsgWriteProtect3);
+    PrintAt(6, 10, 15, 0, MsgWriteProtect4);
+    PrintAt(6, 12, 15, 0, MsgWriteProtect5);
+    PrintAt(6, 14, 15, 0, MsgWriteProtect6);
+    PrintAt(6, 16, 15, 0, MsgWriteProtect7);
+    PrintAt(6, 18, 15, 0, MsgWriteProtect8);
     SetDrawMode(0);
     UpdateScreen();
-    key = ((ChooseMenu8Fn)ChooseMenu)((int32_t)MsgContinueAnyway, (uint8_t *)MenuYesNo,
+    key = ((ChooseMenu8Fn)ChooseMenu)(MsgContinueAnyway, MenuYesNo,
                                       10, 10, 15, 0, 0, (int8_t)d5);
     if (key == 'N')
         QuitGame();

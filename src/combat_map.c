@@ -57,8 +57,8 @@
 extern uint8_t DemoAbortedFlag;           /* $7502A */
 
 extern struct Shape ShapeOffsets[];     /* $71D56 cells of each shape */
-extern uint8_t *TempleYesNoText;        /* $73446 question of the temple refusals */
-extern uint8_t *TempleNotBlindText;     /* $73452 the character is not blind */
+extern char *TempleYesNoText;           /* $73446 question of the temple refusals */
+extern char *TempleNotBlindText;        /* $73452 the character is not blind */
 
 #define MAP             (Combatants.map)
 #define MAP_CELL(x, y)  (MAP->cell[(int8_t)(y)][(int8_t)(x)])
@@ -205,7 +205,7 @@ void FreeItem(Item **item_ptr)
  */
 void ResetCombatants(void)
 {
-    ClearMem((int32_t)&CombatantPos[1], MAX_COMBATANTS * sizeof(struct CombatPos));
+    ClearMem(&CombatantPos[1], MAX_COMBATANTS * sizeof(struct CombatPos));
     CombatantCount = 0;
 }
 
@@ -318,7 +318,7 @@ void RebuildOccupancy(void)
     uint8_t i, part;
     struct ShapeOut off;
 
-    ClearMem((int32_t)CombatOccupancy, MAP_HEIGHT * MAP_WIDTH);
+    ClearMem(CombatOccupancy, MAP_HEIGHT * MAP_WIDTH);
     for (i = 1; i <= CombatantCount; i++) {
         if (CombatantPos[i].shape == 0)
             continue;
@@ -764,7 +764,7 @@ int8_t PlaceCombatant(Player *pl, int16_t x, int16_t y, int16_t revive)
             if (Bodies[i].pl == pl) {
                 if (Bodies[i].cell != CELL_BODY)
                     l.terrain = Bodies[i].cell;
-                SetMem((uint8_t *)&Bodies[i], sizeof(struct Body), 0);
+                SetMem(&Bodies[i], sizeof(struct Body), 0);
             }
         }
         body_left = 0;
@@ -947,7 +947,7 @@ int8_t TempleRefuse(char *message)
 {
     int8_t answer;
 
-    PlayerMessage(CurrentPlayer, (uint8_t *)message, 0, 0);
+    PlayerMessage(CurrentPlayer, message, 0, 0);
     answer = AskYesNo(TempleYesNoText);
     ClearMessageArea();
     return answer;
@@ -960,14 +960,14 @@ int8_t TempleRefuse(char *message)
 void TempleCureBlindness(void)
 {
     char message[41];
-    uint8_t found[4];
+    struct Effect *found;
     int8_t go_on = 1;
 
-    if (!FindEffect(CurrentPlayer, EF_BLIND, found))
-        go_on = TempleRefuse((int32_t)TempleNotBlindText);
+    if (!FindEffect(CurrentPlayer, EF_BLIND, &found))
+        go_on = TempleRefuse(TempleNotBlindText);
     if (go_on == 1)
         RemoveEffect(CurrentPlayer, EF_BLIND, NULL);
-    PlayerMessage(CurrentPlayer, (uint8_t *)message, 10, 1);
+    PlayerMessage(CurrentPlayer, message, 10, 1);
 }
 
 /*
@@ -977,12 +977,12 @@ void TempleCureBlindness(void)
 void TempleCureDisease(void)
 {
     char message[41];
-    uint8_t found[4];
+    struct Effect *found;
     int8_t diseased = 0;
     uint8_t i;
 
     for (i = 1; i <= 4; i++) {
-        if (FindEffect(CurrentPlayer, DiseaseEffects[i], found)) {
+        if (FindEffect(CurrentPlayer, DiseaseEffects[i], &found)) {
             diseased = 1;
             break;
         }
@@ -997,5 +997,5 @@ void TempleCureDisease(void)
     } else {
         strcpy(message, MsgNotDiseased2);
     }
-    PlayerMessage(CurrentPlayer, (uint8_t *)message, 0, 1);
+    PlayerMessage(CurrentPlayer, message, 0, 1);
 }

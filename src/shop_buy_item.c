@@ -68,9 +68,9 @@ void ShopBuyItem(void)
             if (!refused) {
                 CurrentPlayer->platinum -= price;
                 if (chosen->quantity != 0)
-                    ShowStatus(FormatText((int32_t)FmtBuysMany, (int32_t)CurrentPlayer->name, (int32_t)chosen));
+                    ShowStatus(FormatText(FmtBuysMany, CurrentPlayer->name, chosen));
                 else
-                    ShowStatus(FormatText((int32_t)FmtBuysOne, (int32_t)CurrentPlayer->name, (int32_t)chosen));
+                    ShowStatus(FormatText(FmtBuysOne, CurrentPlayer->name, chosen));
             }
         } else if ((int32_t)price <= pooled + platinum) {
             AddItemToPlayer(chosen, &refused);
@@ -78,12 +78,12 @@ void ShopBuyItem(void)
                 CurrentPlayer->platinum = 0;
                 PooledMoney[COIN_PLATINUM] -= (uint16_t)(price - platinum);
                 if (chosen->quantity != 0)
-                    ShowStatus(FormatText((int32_t)FmtBuysManyPooled, (int32_t)CurrentPlayer->name, (int32_t)chosen));
+                    ShowStatus(FormatText(FmtBuysManyPooled, CurrentPlayer->name, chosen));
                 else
-                    ShowStatus(FormatText((int32_t)FmtBuysOnePooled, (int32_t)CurrentPlayer->name, (int32_t)chosen));
+                    ShowStatus(FormatText(FmtBuysOnePooled, CurrentPlayer->name, chosen));
             }
         } else {
-            ShowStatus((int32_t)NotEnoughMoneyText);
+            ShowStatus(NotEnoughMoneyText);
         }
     } while (!done);
 }

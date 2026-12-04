@@ -33,7 +33,7 @@ extern __far char MsgPunctuation[];      /* $2CDDA */
 
 /* the palette of entry n of a glib */
 #define ENTRY_PALETTE(glib, n) \
-    (((struct GlibPaletteEntry *)GlibEntryAddr((uint8_t *)(glib), (n)))->colours)
+    (((struct GlibPaletteEntry *)GlibEntryAddr((glib), (n)))->colours)
 
 #define VIRTUAL(cell)    ((cell) * 4 + 8000)    /* text cell to virtual coordinate */
 #define VIRTUAL_MAP(n)   ((n) * 4 + 0x1f44)     /* third of a map cell (one cell in) */
@@ -189,14 +189,14 @@ void UpdateScreen(void)
         if (!PaletteChanged)
             SwapScreens();
         else if (CurrentPicture != NULL)
-            SetPaletteSwap((int32_t)palette);
+            SetPaletteSwap(palette);
         else
             LoadResourcePalette(0, 0, 1, 1);
         SelectDrawBuffer(1);
         DrawingOnFront = 0;
     } else if (PaletteChanged) {
         if (CurrentPicture != NULL)
-            SetPalette((int32_t)palette);
+            SetPalette(palette);
         else
             LoadResourcePalette(0, 0, 0);
     }
@@ -238,7 +238,7 @@ void SetPicturePalette(int16_t fade, struct PictureSlot *pic)
         return;
     }
     MoveMem(ENTRY_PALETTE(GLIB(pic), pic->entry), palette, PALETTE_SIZE);
-    SetPaletteSwap((int32_t)palette);
+    SetPaletteSwap(palette);
     MoveMem(palette, PicturePalette, PALETTE_SIZE);
     PaletteChanged = 1;
 }
@@ -272,12 +272,12 @@ void CopyGlibEntry(struct PictureSlot *src, int16_t frame, int16_t by_id, struct
         entry = GlibFindId(GLIB(src), (uint8_t)frame);
     else
         entry = (uint8_t)frame;
-    size = GlibEntrySize((uint8_t *)GLIB(src), entry);
+    size = GlibEntrySize(GLIB(src), entry);
     if ((uint8_t)dst_frame < 0x94 ||
-        GlibEntrySize((uint8_t *)GLIB(dst), (uint8_t)dst_frame) < size)
+        GlibEntrySize(GLIB(dst), (uint8_t)dst_frame) < size)
         GlibResizeItem(dst->resource, (uint8_t)dst_frame, size);
-    to = (uint8_t *)GlibEntryAddr((uint8_t *)GLIB(dst), (uint8_t)dst_frame);
-    from = (uint8_t *)GlibEntryAddr((uint8_t *)GLIB(src), entry);
+    to = GlibEntryAddr(GLIB(dst), (uint8_t)dst_frame);
+    from = GlibEntryAddr(GLIB(src), entry);
     MoveMem(from, to, (int16_t)size);
 }
 
@@ -311,10 +311,10 @@ void FillHalfCellRect(int16_t row, int16_t column, int16_t height, int16_t width
  * 8-pixel mode), *rows the pixel rows, *width the bytes of a line */
 static void screen_area(int16_t *y, int16_t *x, int16_t height, int16_t *width, int16_t *rows)
 {
-    VirtualToPixel(*y, *x, (uint8_t *)y, (uint8_t *)x);
+    VirtualToPixel(*y, *x, y, x);
     if (PixelByteShift() == 3)
         *x &= 0xfff0;
-    VirtualToPixel(height + 8000, *width + 8000, (uint8_t *)rows, (uint8_t *)width);
+    VirtualToPixel(height + 8000, *width + 8000, rows, width);
     *width = (*width >> 3) << (3 - PixelByteShift());
     if (*width & 1)
         (*width)++;
@@ -333,7 +333,7 @@ void SaveScreenArea(int16_t y, int16_t x, int16_t height, int16_t width)
     SetDrawPos(y, x);
     for (plane = 0; plane < PlaneCount(); plane++) {
         SelectPlane(plane);
-        GetScreenBlock((int32_t)SavedScreenArea[plane].bytes, rows, width);
+        GetScreenBlock((uint16_t *)SavedScreenArea[plane].bytes, rows, width);
     }
 }
 
@@ -420,7 +420,7 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
     uint8_t bg = (uint8_t)background;
 
     va_start(args, format);
-    FormatTo((int32_t)text, (int32_t)FmtIndirect, format, (int32_t)args);
+    FormatTo(text, FmtIndirect, format, args);
     va_end(args);
     UpdateScreen();
     if (bg == 0) {
@@ -435,14 +435,14 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
         }
     }
     if (line == STATUS_ROW) {
-        VirtualToPixel(0x1f9e, 8000, (uint8_t *)&text_y, (uint8_t *)&top);
+        VirtualToPixel(0x1f9e, 8000, &text_y, &top);
         text_y++;
         col++;
-        VirtualToPixel(text_y, 0, (uint8_t *)&top, (uint8_t *)&length);
-        VirtualToPixel(0x1fa2, VIRTUAL(col), (uint8_t *)&bottom, (uint8_t *)&left);
+        VirtualToPixel(text_y, 0, &top, &length);
+        VirtualToPixel(0x1fa2, VIRTUAL(col), &bottom, &left);
         bottom++;
         length = strlen(text);
-        VirtualToPixel(0, VIRTUAL(col + length), (uint8_t *)&scratch, (uint8_t *)&right);
+        VirtualToPixel(0, VIRTUAL(col + length), &scratch, &right);
         FillRect(top - 2, left - 1, top - 1, right + 1, 0);
         FillRect(top - 1, left, top, right, bg);
         FillRect(top - 1, left - 1, bottom, left, 0);
@@ -451,13 +451,13 @@ void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, ch
     } else if (GameMode == GM_COMBAT && line == MESSAGE_ROW) {
         text_y = 0x1f99;
         col++;
-        VirtualToPixel(text_y, VIRTUAL(col), (uint8_t *)&bottom, (uint8_t *)&left);
+        VirtualToPixel(text_y, VIRTUAL(col), &bottom, &left);
         length = strlen(text);
         FillRect(bottom - 1, VIRTUAL(col), bottom, VIRTUAL(col + length), bg);
     } else {
         text_y = VIRTUAL(line);
     }
-    PrintAtColour(text_y, VIRTUAL(col), bg * 16 + fg, (int32_t)FmtPrintText, text);
+    PrintAtColour(text_y, VIRTUAL(col), bg * 16 + fg, FmtPrintText, text);
 }
 
 /*
@@ -476,7 +476,7 @@ void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background
     if (bg == 0)
         bg = ((uint8_t)row >= MESSAGE_ROW) ? BACKGROUND_LOW : 0;
     for (i = 0; i < (uint8_t)count; i++)
-        PrintAtColour(y, i * 4 + x, bg * 16 + (uint8_t)colour, (int32_t)FmtPrintChar, (uint16_t)(uint8_t)ch);
+        PrintAtColour(y, i * 4 + x, bg * 16 + (uint8_t)colour, FmtPrintChar, (uint16_t)(uint8_t)ch);
 }
 
 /*
@@ -485,5 +485,5 @@ void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background
  */
 int8_t IsPunctuation(int16_t ch)
 {
-    return *(int8_t *)FindCharPtr((uint8_t *)MsgPunctuation, (int8_t)ch);
+    return *FindCharPtr(MsgPunctuation, (int8_t)ch);
 }

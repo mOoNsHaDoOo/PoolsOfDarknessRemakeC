@@ -47,7 +47,7 @@ void AddItemSpells(int16_t selected_only, int16_t skip_wands)
 
     if ((int8_t)skip_wands && ItemTypes[SpellItem->type].slot == SLOT_WAND)
         return;
-    if (FindEffect(CurrentPlayer, EF_READING_MAGIC, (uint8_t *)&found) ||
+    if (FindEffect(CurrentPlayer, EF_READING_MAGIC, &found) ||
         ((uint8_t)ClassLevel(CurrentPlayer, CL_CLERIC) != 0 &&
          ItemTypes[SpellItem->type].slot == SLOT_WAND))
         SpellItem->ident_flags &= 0xf8;
@@ -117,7 +117,8 @@ static void add_level_headers(void)
     uint8_t level, prev_level;
 
     level = SpellTable[SpellMenuIds[i]].spell_level;
-    PoolAlloc((uint8_t *)&added, sizeof(struct TextLine), TextListPool);
+    /* TextListPool (pod_vars.h) is declared uint8_t * */
+    PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
     added->next = SpellMenuList;
     SpellMenuList = added;
     strcpy(SpellMenuList->text, SpellLevelHeaders[SpellTable[SpellMenuIds[i]].spell_level]);
@@ -128,7 +129,7 @@ static void add_level_headers(void)
         if (SpellMenuIds[i] != 0)
             level = SpellTable[SpellMenuIds[i]].spell_level;
         if (prev_level < level) {
-            PoolAlloc((uint8_t *)&added, sizeof(struct TextLine), TextListPool);
+            PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
             added->next = line->next;
             line->next = added;
             line = line->next;
@@ -158,7 +159,7 @@ int8_t BuildSpellList(int16_t kind)
     int8_t found = 0;
 
     SpellMenuList = NULL;
-    ClearMem((int32_t)SpellMenuIds, 0x93);
+    ClearMem(SpellMenuIds, 0x93);
     switch ((uint8_t)kind) {
     case LIST_MEMORIZED:
         for (i = 0; i < MEMORIZED_SIZE; i++) {
@@ -342,7 +343,7 @@ void ChooseSpellTargets(int16_t spell, int16_t unused, uint8_t *ok)
         RedrawScreen();
         if (LastSpellTarget != NULL)
             FirstSpellTarget = LastSpellTarget;
-        ChooseCharacter((int32_t)MsgCastOnWhom, 1, 1, (uint8_t *)&FirstSpellTarget);
+        ChooseCharacter(MsgCastOnWhom, 1, 1, &FirstSpellTarget);
         LastSpellTarget = FirstSpellTarget;
         if (FirstSpellTarget == NULL) {
             SpellTargetCount = 0;

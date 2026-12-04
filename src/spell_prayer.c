@@ -19,5 +19,5 @@ void SpellPrayer(void)
     /* the caster level first, then the side (the original order) */
     level = (uint8_t)SpellCasterLevel(CastingSpell, 1);
     ApplySpellToTargets(CastingSpell, ((int8_t)CurrentPlayer->combat_side << 7) + level,
-                        0, 0, 0, (int32_t)MsgIsPraying);
+                        0, 0, 0, MsgIsPraying);
 }

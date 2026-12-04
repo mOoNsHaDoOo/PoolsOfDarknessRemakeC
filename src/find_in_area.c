@@ -30,7 +30,7 @@ extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1
 extern int32_t (*PrevButtonClassProc)();    /* $74F30 handler replaced by ButtonClassProc */
 extern uint8_t TreasurePartyPick;         /* $72361 the party list picked a member in the treasure menu */
 extern Player *ChosenPlayer;              /* $74F8A member clicked in the party list */
-extern uint8_t *YesNoMenu;                /* $734DE */
+extern char *YesNoMenu;                   /* $734DE */
 
 extern __far char MsgPressReturn[];      /* $38374 */
 extern __far char LabelReturn[];         /* $3838E */
@@ -278,7 +278,7 @@ int8_t InFrontArc(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, in
 static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_to)
 {
     int16_t x = arg->x, y = arg->y, range = arg->range, facing = arg->facing, shape = arg->shape;
-    int16_t distance;                  /* in/out of LineOfSight */
+    uint16_t distance;                 /* in/out of LineOfSight */
     int8_t target_y[SHAPE_CELLS];
     int8_t target_x[SHAPE_CELLS];
     int8_t origin_y[SHAPE_CELLS];
@@ -330,10 +330,10 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
                 v.seen_x = target_x[to];
                 v.seen_y = target_y[to];
                 distance = range;
-                if (LineOfSight(origin_x[from], origin_y[from], (uint8_t *)&v.seen_x,
-                                (int32_t)&v.seen_y, (uint8_t *)&distance)) {
+                if (LineOfSight(origin_x[from], origin_y[from], &v.seen_x,
+                                &v.seen_y, &distance)) {
                     v.found = 1;
-                    if ((uint16_t)distance < best) {
+                    if (distance < best) {
                         best = distance;
                         best_from = from;
                         best_to = to;
@@ -428,7 +428,7 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
         if (style)
             style = 1;                                           /* pressed */
         top = g->y;
-        VirtualToPixel(g->x, top, (uint8_t *)&left, (uint8_t *)&top);
+        VirtualToPixel(g->x, top, &left, &top);
         if (g->flags & 0x01)
             colour = 0x6e;
         else if (g->flags & 0x40)
@@ -437,9 +437,9 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
             colour = style ? 0x68 : 0x6a;
         if (style && ScreenHeight() >= 300)
             style = 2;
-        PrintAtColour(left + 1, top, colour, (int32_t)g->text);
+        PrintAtColour(left + 1, top, colour, (char *)g->text);   /* text: a ULONG field */
         if (!(g->flags & 0x41))
-            PrintAtColour(left + 1, top, (style ? 0x0a : 0x0f) + 0x60, (int32_t)FmtButtonKey,
+            PrintAtColour(left + 1, top, (style ? 0x0a : 0x0f) + 0x60, FmtButtonKey,
                           (int16_t)*(char *)g->text);
         return 0;
     }
@@ -447,8 +447,8 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
     if (message == 2) {
         if (g->flags & 0x03)
             return 0;
-        VirtualToPixel(g->x - 1, g->y - 2, (uint8_t *)&left, (uint8_t *)&top);
-        VirtualToPixel(g->x + 5, g->y + g->height * 4 + 2, (uint8_t *)&right, (uint8_t *)&bottom);
+        VirtualToPixel(g->x - 1, g->y - 2, &left, &top);
+        VirtualToPixel(g->x + 5, g->y + g->height * 4 + 2, &right, &bottom);
         return left <= mouse_x && mouse_x < right && top <= mouse_y && mouse_y < bottom;
     }
 
@@ -584,7 +584,7 @@ int8_t AskYesNo(char *question)
 
     MenuInitEntries(1);
     do {
-        choice = ChooseMenu((int32_t)question, YesNoMenu, 1, (int8_t)YesNoKeys);
+        choice = ChooseMenu(question, YesNoMenu, 1, (int8_t)YesNoKeys);
         if (SpecialChoiceFlag) {
             if (choice == '\r')
                 choice = 0;
@@ -606,10 +606,10 @@ void ShowPressReturn(void)
     FlushKeys();
     DrawOnFrontScreen(1);
     ClearStatusLine();
-    PrintAt(7, 0x18, 10, 6, (int32_t)MsgPressReturn);
+    PrintAt(7, 0x18, 10, 6, MsgPressReturn);
     InvalidateMenuBar();
     BeginGadgets();
-    AddGadgetList(1, 0x1f9e, 0x1f78, (int32_t)LabelReturn, 0x24, 6, 0x20, 0x40,
+    AddGadgetList(1, 0x1f9e, 0x1f78, LabelReturn, 0x24, 6, 0x20, 0x40,
                   0x14, 0x16, 0x15, 0);
     DrawGadgets(1);
     UpdateScreen();

@@ -23,10 +23,10 @@ void DecodeJournalWord(char *dest, uint8_t *scrambled)
     uint8_t i;
     char word[41];
 
-    length = (uint8_t)StrLength((int32_t)scrambled);
+    length = (uint8_t)StrLength((char *)scrambled);
     strcpy(word, JournalEmptyText);
     for (i = length; i >= 1; i--) {
-        strcpy(word, (char *)FormatText((int32_t)FmtJournalAddChar, (int32_t)word,
+        strcpy(word, FormatText(FmtJournalAddChar, word,
                                         (int16_t)((int8_t)scrambled[i - 1] - (int16_t)length)));
     }
     strcpy(dest, word);

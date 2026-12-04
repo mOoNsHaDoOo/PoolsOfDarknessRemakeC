@@ -26,11 +26,11 @@ enum { HEAL_CURE_BLINDNESS, HEAL_CURE_DISEASE, HEAL_CURE_LIGHT, HEAL_CURE_SERIOU
 #define LIST_EXIT           1
 
 
-extern uint8_t *TempleNotCursedText;    /* $7346A */
-extern uint8_t *TempleNotStoneText;     /* $7346E */
-extern uint8_t *TempleNoDrainText;      /* $73472 */
-extern uint8_t *TempleHealTitleText;    /* $73476 shown after the character's name */
-extern uint8_t *HealMenuText;           /* $7358A */
+extern char *TempleNotCursedText;       /* $7346A */
+extern char *TempleNotStoneText;        /* $7346E */
+extern char *TempleNoDrainText;         /* $73472 */
+extern char *TempleHealTitleText;       /* $73476 shown after the character's name */
+extern char *HealMenuText;              /* $7358A */
 extern int16_t HealMenuSpells[HEAL_MENU_ENTRIES];  /* $737FE spell shown for each entry */
 
 extern __far char FmtTempleName[];      /* $4A9F6 "%s" */
@@ -45,7 +45,7 @@ extern __far char FmtTempleTitle[];     /* $4A9FD "%s%s" */
  */
 void TempleRemoveCurse(void)
 {
-    uint8_t found[4];
+    struct Effect *found;
     Item *it;
     int8_t cursed = 0;
 
@@ -53,8 +53,8 @@ void TempleRemoveCurse(void)
         if (it->cursed)
             cursed = 1;
     }
-    if (!cursed && !FindEffect(CurrentPlayer, EF_ACCURSED, found) &&
-        TempleRefuse((int32_t)TempleNotCursedText) == 1) {
+    if (!cursed && !FindEffect(CurrentPlayer, EF_ACCURSED, &found) &&
+        TempleRefuse(TempleNotCursedText) == 1) {
         FirstSpellTarget = CurrentPlayer;
         RemoveCurse();
     }
@@ -68,7 +68,7 @@ void TempleStoneToFlesh(void)
     int8_t go_on = 1;
 
     if (CurrentPlayer->status != STATUS_PETRIFIED)
-        go_on = TempleRefuse((int32_t)TempleNotStoneText);
+        go_on = TempleRefuse(TempleNotStoneText);
     if (go_on == 1 && CurrentPlayer->status == STATUS_PETRIFIED) {
         CurrentPlayer->status = STATUS_OKAY;
         CurrentPlayer->active = 1;
@@ -91,7 +91,7 @@ void TempleRestoration(void)
             drained = 1;
     }
     if (!drained)
-        go_on = TempleRefuse((int32_t)TempleNoDrainText);
+        go_on = TempleRefuse(TempleNoDrainText);
     if (go_on == 1) {
         FirstSpellTarget = CurrentPlayer;
         CastingSpell = SPELL_RESTORATION;
@@ -103,7 +103,7 @@ void TempleRestoration(void)
 struct HealMenuState {
     int16_t cursor;                        /* entry chosen */
     uint8_t pad;
-    int8_t redraw;
+    uint8_t redraw;
     TextLine *top;                      /* list handed to ListMenu */
     TextLine *first;                    /* the list */
 };
@@ -122,7 +122,7 @@ void TempleHealMenu(void)
     done = 0;
     m.first = NULL;
     m.top = NULL;
-    MenuAlloc(HEAL_MENU_ENTRIES, (uint8_t *)&m.first);
+    MenuAlloc(HEAL_MENU_ENTRIES, &m.first);
     m.top = m.first;
     for (i = 1; m.first != NULL; m.first = m.first->next, i++) {
         strcpy(m.first->text, SpellNames[HealMenuSpells[i - 1]]);
@@ -136,19 +136,19 @@ void TempleHealMenu(void)
     do {
         /* name and hit points of the character, the title */
         ClearTextArea(1, TEXT_ROW, 0x26, TEXT_ROW);
-        PrintAt(1, TEXT_ROW, COLOUR_WHITE, 0, (int32_t)FmtTempleName, CurrentPlayer->name);
-        strcpy(text, (char *)WordToText(CurrentPlayer->hp));
-        width = (uint8_t)StrLength((int32_t)text);
+        PrintAt(1, TEXT_ROW, COLOUR_WHITE, 0, FmtTempleName, CurrentPlayer->name);
+        strcpy(text, WordToText(CurrentPlayer->hp));
+        width = (uint8_t)StrLength(text);
         colour = (CurrentPlayer->hp == CurrentPlayer->hp_max) ? COLOUR_WHITE : COLOUR_WOUNDED;
-        PrintAt(0x12, TEXT_ROW, colour, 0, (int32_t)text);
-        FormatTo((int32_t)text, (int32_t)FmtTempleMaxHp, WordToText(CurrentPlayer->hp_max));
-        PrintAt(width + 0x12, TEXT_ROW, COLOUR_WHITE, 0, (int32_t)text);
-        PrintAt(1, 1, COLOUR_WHITE, 0, (int32_t)FmtTempleTitle, CurrentPlayer->name,
+        PrintAt(0x12, TEXT_ROW, colour, 0, text);
+        FormatTo(text, FmtTempleMaxHp, WordToText(CurrentPlayer->hp_max));
+        PrintAt(width + 0x12, TEXT_ROW, COLOUR_WHITE, 0, text);
+        PrintAt(1, 1, COLOUR_WHITE, 0, FmtTempleTitle, CurrentPlayer->name,
                 TempleHealTitleText);
         MenuInitEntries(1);
-        choice = ListMenu((int32_t)EmptyTextPtr, (int32_t)HealMenuText, 2, 3, 0x26, 0xf,
-                          (Player *)m.first, 1, 0, (uint8_t *)&m.redraw, (uint8_t *)&m.cursor,
-                          (uint8_t *)&m.top);
+        choice = ListMenu(EmptyTextPtr, HealMenuText, 2, 3, 0x26, 0xf,
+                          m.first, 1, 0, &m.redraw, &m.cursor,
+                          &m.top);
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC)
                 done = 1;
@@ -175,7 +175,7 @@ void TempleHealMenu(void)
         case HEAL_EXIT:              done = 1; break;
         }
     } while (!done);
-    MenuFree((uint8_t *)&m.first);
+    MenuFree(&m.first);
     RedrawScreen();
     ShowPartyList(CurrentPlayer);
 }

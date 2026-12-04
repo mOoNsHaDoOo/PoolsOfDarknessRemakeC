@@ -27,16 +27,16 @@ extern long __builtin_getreg(int);
 extern uint16_t RaceMaxAge[];              /* $70CA4 oldest age of each race */
 
 /* texts (DATA) */
-extern uint8_t *TextLookingVeryOld;       /* $737D6 warning: the member is near his end */
-extern uint8_t *TextStrainOfBattle;       /* $737DA first line of the death notice */
-extern uint8_t *TextLastBreath;           /* $737DE second line, after the pronoun */
-extern uint8_t *TextHe;                   /* $737E2 pronoun, male */
-extern uint8_t *TextShe;                  /* $737E6 pronoun, female */
-extern uint8_t *TextDiesFromAge;          /* $737EA cause of death */
-extern uint8_t *TextNoWitness;            /* $737EE nobody alive saw it */
-extern uint8_t *TextWitnessWeeps;         /* $737F2 after the name of the one witness */
-extern uint8_t *TextMournersSearch;       /* $737F6 several witnesses: before the name */
-extern uint8_t *TextMournersBody;         /* $737FA several witnesses: after the name */
+extern char *TextLookingVeryOld;          /* $737D6 warning: the member is near his end */
+extern char *TextStrainOfBattle;          /* $737DA first line of the death notice */
+extern char *TextLastBreath;              /* $737DE second line, after the pronoun */
+extern char *TextHe;                      /* $737E2 pronoun, male */
+extern char *TextShe;                     /* $737E6 pronoun, female */
+extern char *TextDiesFromAge;             /* $737EA cause of death */
+extern char *TextNoWitness;               /* $737EE nobody alive saw it */
+extern char *TextWitnessWeeps;            /* $737F2 after the name of the one witness */
+extern char *TextMournersSearch;          /* $737F6 several witnesses: before the name */
+extern char *TextMournersBody;            /* $737FA several witnesses: after the name */
 #define STATUS_RUNNING   3      /* fled from the combat */
 #define STATUS_OLD_AGE   8      /* KnockOut: dead of old age */
 #define FIRST_COMBAT_ICON 0x94  /* icons $94-$98 loaded for the combat */
@@ -56,7 +56,7 @@ static void clear_box(void)
 static void show_box(int16_t color, char *text)
 {
     PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, color, 0, 1, text);
-    ShowMessageAndWait(10, 0, TextPressToContinue);
+    ShowMessageAndWait(10, 0, (char *)TextPressToContinue);
 }
 
 /*
@@ -77,16 +77,16 @@ void EndCombatCleanup(void)
 {
     struct Cloud *next;
     struct Player *pl;
-    uint8_t found[4];
+    struct Effect *found;
     uint8_t icon;
 
     while (CloudList != NULL) {
         next = CloudList->next;
-        PoolFree((int32_t)CloudList, CLOUD_SIZE, &CloudPool);
+        PoolFree(CloudList, CLOUD_SIZE, &CloudPool);
         CloudList = next;
     }
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (FindEffect(pl, EF_CHARMED, found) && pl->status == STATUS_OKAY) {
+        if (FindEffect(pl, EF_CHARMED, &found) && pl->status == STATUS_OKAY) {
             if (EnemySideCount > 1)
                 pl->status = STATUS_RUNNING;
             else
@@ -131,16 +131,16 @@ void CheckOldAge(void)
             continue;
 
         clear_box();
-        show_box(0xf, (uint8_t *)FormatText((int32_t)FmtThreeStrings, TextStrainOfBattle, pl->name,
+        show_box(0xf, FormatText(FmtThreeStrings, TextStrainOfBattle, pl->name,
                                           TextFullStop));
         clear_box();
         if (pl->sex == 0)
-            strcpy(pronoun, (char *)TextHe);
+            strcpy(pronoun, TextHe);
         else
-            strcpy(pronoun, (char *)TextShe);
-        show_box(0xf, (uint8_t *)FormatText((int32_t)FmtTwoStrings2, pronoun, TextLastBreath));
+            strcpy(pronoun, TextShe);
+        show_box(0xf, FormatText(FmtTwoStrings2, pronoun, TextLastBreath));
         clear_box();
-        KnockOut(pl, STATUS_OLD_AGE, (int32_t)TextDiesFromAge);
+        KnockOut(pl, STATUS_OLD_AGE, TextDiesFromAge);
 
         witnesses = 0;
         for (other = PartyList; other != NULL; other = other->next) {
@@ -151,18 +151,18 @@ void CheckOldAge(void)
         }
         switch (witnesses) {
         case 0:
-            strcpy(text, (char *)TextNoWitness);
+            strcpy(text, TextNoWitness);
             break;
         case 1:
-            strcpy(text, (char *)FormatText((int32_t)FmtTwoStrings3, witness->name, TextWitnessWeeps));
+            strcpy(text, FormatText(FmtTwoStrings3, witness->name, TextWitnessWeeps));
             break;
         default:
-            strcpy(text, (char *)FormatText((int32_t)FmtThreeStrings2, TextMournersSearch, witness->name,
+            strcpy(text, FormatText(FmtThreeStrings2, TextMournersSearch, witness->name,
                                             TextMournersBody));
             break;
         }
         clear_box();
-        show_box(9, (uint8_t *)text);
+        show_box(9, text);
     }
     StudyState.year_passed = 0;
 }

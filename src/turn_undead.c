@@ -46,7 +46,7 @@ void ComputeAttacksThisRound(struct Player *pl)
 
     before = pl->attacks[0];
     pl->attacks[0] = pl->attacks_base[0];
-    if (HasRangedWeapon(pl) && GetAmmunition(pl, (uint8_t *)&ammo)) {
+    if (HasRangedWeapon(pl) && GetAmmunition(pl, &ammo)) {
         missile = 1;
         attacks = ItemTypes[pl->readied[0]->type].rate;
         if (attacks < 2)
@@ -56,7 +56,7 @@ void ComputeAttacksThisRound(struct Player *pl)
         RoundAttacks = pl->attacks[0];
     }
     RoundAttacksExtra = 0;
-    TriggerEvent(EVENT_ROUND_ATTACKS, (uint8_t *)&pl);
+    TriggerEvent(EVENT_ROUND_ATTACKS, &pl);
     attacks = HalfRound(RoundAttacks);
     if (missile && ammo != NULL) {
         ammo_left = 1;
@@ -103,12 +103,12 @@ int8_t CanAttack(struct Player *attacker, struct Player *target, int16_t same_si
     AttackForbidden = 0;
     saved = CurrentPlayer;
     CurrentPlayer = attacker;
-    TriggerEvent(EVENT_IS_TARGET, (uint8_t *)&target);
+    TriggerEvent(EVENT_IS_TARGET, &target);
     CurrentPlayer = saved;
     if (!AttackForbidden && (target->combat_side != attacker->combat_side || (int8_t)same_side_ok)) {
         SavedAttackTarget = attacker->turn->target;
         attacker->turn->target = target;
-        TriggerEvent(EVENT_MAY_ATTACK, (uint8_t *)&attacker);
+        TriggerEvent(EVENT_MAY_ATTACK, &attacker);
         attacker->turn->target = SavedAttackTarget;
     } else {
         AttackForbidden = 1;
@@ -132,7 +132,7 @@ void TurnUndead(struct Player *cleric)
     struct Player *undead;
     int8_t search;
 
-    PlayerMessage(cleric, (uint8_t *)MsgTurnsUndead, 10, 0);
+    PlayerMessage(cleric, MsgTurnsUndead, 10, 0);
     ClearStatusLine();
     WaitShort();
     cleric->turn->turned_undead++;
@@ -168,9 +168,9 @@ void TurnUndead(struct Player *cleric)
         RedrawCombatPanel = 1;
         ShowCombatantPanel(undead);
         if (chance > 0) {
-            LeaveCombat(undead, LEAVE_TURNED, (int32_t)MsgIsTurned);
+            LeaveCombat(undead, LEAVE_TURNED, MsgIsTurned);
         } else {
-            PlayerMessage(undead, (uint8_t *)MsgIsDestroyed, 10, 0);
+            PlayerMessage(undead, MsgIsDestroyed, 10, 0);
             CombatantFalls(undead);
             undead->status = STATUS_GONE;
             undead->active = 0;
@@ -183,7 +183,7 @@ void TurnUndead(struct Player *cleric)
         ClearMessageArea();
     }
     if (!any)
-        ShowStatus((int32_t)MsgNothingHappens);
+        ShowStatus(MsgNothingHappens);
     CountCombatSides();
     IgnoredTurnEnd = ResetCombatTurn(cleric);
     ClearMessageArea();

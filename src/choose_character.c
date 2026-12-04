@@ -67,8 +67,8 @@ void ChooseCharacter(char *prompt, int16_t allow_none, int16_t mode, struct Play
             MenuInitEntries(1);
         else
             MenuInitEntries(0);
-        strcpy(title, (char *)FormatText((int32_t)FmtChoicePrompt, prompt, MsgChoicePromptEnd));
-        choice = ChooseCharMenuChoice((int32_t)title, (int32_t)ChoiceMenuText, 1, in_camp);
+        strcpy(title, FormatText(FmtChoicePrompt, prompt, MsgChoicePromptEnd));
+        choice = ChooseCharMenuChoice(title, ChoiceMenuText, 1, in_camp);
         pick = GetChosenPlayer();
         if (SpecialChoiceFlag) {
             switch (choice) {

@@ -26,14 +26,14 @@ void LoadFrameLibrary(int16_t disk_char, char *name, int16_t id, int16_t group)
     char *library = work;               /* "name.tlb" */
     char *group_name = work + 79;       /* "name<id>" */
 
-    FormatTo((int32_t)library, (int32_t)FmtFrameLibrary, name);
-    FormatTo((int32_t)group_name, (int32_t)FmtFrameGroup, name, id);
-    if (SetupResourceGroup((int32_t)group_name, group))
+    FormatTo(library, FmtFrameLibrary, name);
+    FormatTo(group_name, FmtFrameGroup, name, id);
+    if (SetupResourceGroup(group_name, group))
         return;
     PictureLoadName = group_name;
     PictureLoadId = id;
     PictureLoadGroup = group;
     PictureLoadVariant = (int8_t)disk_char - '0';
     PictureLoadMode = READ_INTO_GROUP;
-    LoadFromDisk((int8_t)disk_char, (uint8_t *)library, 0, (uint8_t *)ReadPictureBlock);
+    LoadFromDisk((int8_t)disk_char, library, 0, (uint8_t *)ReadPictureBlock);
 }

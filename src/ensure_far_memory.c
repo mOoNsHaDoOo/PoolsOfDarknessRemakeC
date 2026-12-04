@@ -20,7 +20,7 @@ int8_t EnsureFarMemory(int32_t need)
 {
     while (ResourceMemEnd - ResourceTable[ResourceGroupCount] < need) {
         if (!PurgeResourceGroup(0)) {
-            ShowError((int32_t)MsgOutOfFarMemory);
+            ShowError(MsgOutOfFarMemory);
             DumpResourceGroups(need);
             return 0;
         }

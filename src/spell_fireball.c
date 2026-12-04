@@ -40,7 +40,7 @@ void SpellFireball(void)
     CenterView(TargetX, TargetY, 0, 8);
     extra = (CastingSpell == SPELL_FIREBALL_73) ? dice : 0;
     ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(dice, 6) + extra, 9,
-                        (int32_t)NoMsgFireball);
+                        NoMsgFireball);
 }
 
 /*
@@ -78,5 +78,5 @@ void CounterEffectOnSide(int16_t effect, int16_t side, char *message)
  */
 void SpellHaste(void)
 {
-    CounterEffectOnSide(EF_SLOWED, (int8_t)CurrentPlayer->combat_side, (int32_t)MsgIsHasted);
+    CounterEffectOnSide(EF_SLOWED, (int8_t)CurrentPlayer->combat_side, MsgIsHasted);
 }

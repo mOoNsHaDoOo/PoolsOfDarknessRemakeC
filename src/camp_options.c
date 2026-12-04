@@ -9,6 +9,8 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
+/* the menu texts and MsgHasBeenSelected are declared uint8_t * in
+ * pod_vars.h: (char *) where they are passed as text */
 extern __far char EmptyTitle[];          /* $11326 "" */
 extern __far char FmtTwoStrings[];       /* $1171C "%s%s" */
 
@@ -47,7 +49,7 @@ void CampMagicMenu(uint8_t *done)
             MenuAddEntry(entry, &count);
         }
         MenuSelection = highlight;
-        choice = WaitContinue((int32_t)EmptyTitle, CampMagicMenuText, 1, 1);
+        choice = WaitContinue(EmptyTitle, (char *)CampMagicMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             cycle_member(choice);
@@ -147,7 +149,7 @@ void PartyOrderMenu(void)
         MenuEntries[0] = IsPartyOrderMoving() ? 1 : 0;
         MenuEntries[2] = 2;
         MenuSelection = highlight;
-        choice = WaitContinue((int32_t)PartyOrderTitle, PartyOrderMenuText, 1, 1);
+        choice = WaitContinue(PartyOrderTitle, (char *)PartyOrderMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             if (!IsPartyOrderMoving()) {
@@ -162,7 +164,7 @@ void PartyOrderMenu(void)
         } else if (choice < 2) {
             SetPartyOrderMoving(!IsPartyOrderMoving());
             if (IsPartyOrderMoving())
-                PlayerMessage(CurrentPlayer, MsgHasBeenSelected, 10, 0);
+                PlayerMessage(CurrentPlayer, (char *)MsgHasBeenSelected, 10, 0);
             else
                 ClearMessageArea();
         }
@@ -182,7 +184,7 @@ void DifficultyMenu(void)
 
     MenuSelection = level;
     MenuInitEntries(4);
-    choice = ChooseMenu((int32_t)EmptyTextPtr, DifficultyMenuText, 0, 1);
+    choice = ChooseMenu(EmptyTextPtr, (char *)DifficultyMenuText, 0, 1);
     if (SpecialChoiceFlag)
         cycle_member(choice);
     else if (choice < 5)
@@ -202,7 +204,7 @@ void GameSpeedMenu(void)
 
     do {
         PrintAt(1, 0x12, 10, 0,
-                FormatText((int32_t)FmtTwoStrings, (int32_t)GameSpeedLabel, ByteToText(GameVars->game_speed)));
+                FormatText(FmtTwoStrings, GameSpeedLabel, ByteToText(GameVars->game_speed)));
         SetMem(MenuEntries, 0x28, 0xff);
         count = 0;
         if (GameVars->game_speed > 0)
@@ -211,7 +213,7 @@ void GameSpeedMenu(void)
             MenuAddEntry(1, &count);
         MenuAddEntry(2, &count);
         MenuSelection = highlight;
-        choice = ChooseMenu((int32_t)GameSpeedTitle, GameSpeedMenuText, 1, 1);
+        choice = ChooseMenu(GameSpeedTitle, (char *)GameSpeedMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             switch (choice) {

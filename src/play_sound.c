@@ -58,7 +58,7 @@ void PlaySound(int16_t command)
         break;
     case 3: case 4: case 5: case 6: case 7: case 8:
     case 9: case 10: case 11: case 12: case 13:
-        PlaySampleTimes(1, (Player *)GlibEntryAddr(SoundsData, command - SOUND_SAMPLE_1));
+        PlaySampleTimes(1, GlibEntryAddr(SoundsData, command - SOUND_SAMPLE_1));
         break;
     case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21:
         PlayModuleSong(command - SOUND_SONG_1);
@@ -91,11 +91,11 @@ int32_t LoadModuleFromFile(int16_t file)
  */
 void LoadMusicData(void)
 {
-    SoundsData = (uint8_t *)AllocBlock(SOUNDS_SIZE);
+    SoundsData = AllocBlock(SOUNDS_SIZE);
     MusicModuleLoaded = 0;
     if (SndInit() == 0) {
-        SetDiskPromptHook(0, 1, (int32_t)DiskNamePod, 0x33);
-        if (!TryLoadFile(DISK_POD, (int32_t)ModuleFileName, 0, (uint8_t *)LoadModuleFromFile))
+        SetDiskPromptHook(0, 1, DiskNamePod, 0x33);
+        if (!TryLoadFile(DISK_POD, ModuleFileName, 0, (uint8_t *)LoadModuleFromFile))
             SndShutdown();
     }
 }

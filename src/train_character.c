@@ -222,14 +222,14 @@ void TrainCharacter(void)
     int8_t blocked;
     int32_t next, highest, exp_cap = 0, best;
     uint8_t row, class_count, old_mage_level;
-    uint16_t spell_cursor;
-    uint8_t more_spells;
+    int16_t spell_cursor;
+    int8_t more_spells;
     uint8_t spell;
-    uint8_t found[4];
+    struct Effect *found;
     char *text;
 
     if (CurrentPlayer->status != STATUS_OKAY) {
-        ShowMessageLine((int32_t)MsgOnlyConscious, 4, 0);
+        ShowMessageLine(MsgOnlyConscious, 4, 0);
         return;
     }
 
@@ -307,7 +307,7 @@ void TrainCharacter(void)
         TrainingRefused = 1;
         CurrentPlayer->can_advance_level = 0;
         if (!IsModifyingNewCharacter())
-            ShowMessageLine((int32_t)MsgNotEnoughExperience, 4, 0);
+            ShowMessageLine(MsgNotEnoughExperience, 4, 0);
         return;
     }
 
@@ -316,25 +316,25 @@ void TrainCharacter(void)
         ClearTextArea(1, 1, 38, 22);
         row = 4;
         PrintPlayerName(CurrentPlayer, 4, row, 0);
-        PrintAt(StrLength((int32_t)CurrentPlayer->name) + 4, row, 10, 0, (int32_t)MsgWillBecome);
+        PrintAt(StrLength(CurrentPlayer->name) + 4, row, 10, 0, MsgWillBecome);
         for (cls = 0; cls < NUM_CLASSES; cls++) {
             if (CurrentPlayer->level[cls] == 0 || !(ClassMasks[cls] & train_mask))
                 continue;
             row++;
             if (row == 5)
-                text = (char *)FormatText((int32_t)FmtFirstNewLevel,
+                text = FormatText(FmtFirstNewLevel,
                                           ByteToText(CurrentPlayer->level[cls] + 1),
                                           ClassNames[cls]);
             else
-                text = (char *)FormatText((int32_t)FmtNextNewLevel,
+                text = FormatText(FmtNextNewLevel,
                                           ByteToText(CurrentPlayer->level[cls] + 1),
                                           ClassNames[cls]);
-            PrintAt(6, row, 10, 0, (int32_t)text);
+            PrintAt(6, row, 10, 0, text);
         }
         /* the original also pushes a word 1 the function does not read */
-        if (!AskYesNo((uint8_t *)MsgWishToTrain))
+        if (!AskYesNo(MsgWishToTrain))
             return;
-        ShowStatus((int32_t)MsgCongratulations);
+        ShowStatus(MsgCongratulations);
     }
 
     class_count = 0;
@@ -353,19 +353,19 @@ void TrainCharacter(void)
         /* a new magic-user level (or a ranger above 8) teaches a spell */
         if (CurrentPlayer->level[CL_MAGE] > old_mage_level
             || CurrentPlayer->level[CL_RANGER] > 8) {
-            spell_cursor = 0xffff;
+            spell_cursor = -1;
             do {
-                spell = ChooseSpell(4, 4, (uint8_t *)&spell_cursor, (int32_t)&more_spells);
+                spell = ChooseSpell(4, 4, &spell_cursor, &more_spells);
             } while (spell == 0 && more_spells != 0);
             if (spell != 0)
                 CurrentPlayer->known_spells[(spell - 1) / 8] |= BitMasks[(spell - 1) % 8];
         }
         if (FormerClassActive(CurrentPlayer)) {
             if (CurrentPlayer->level_former[CL_RANGER] != 0
-                && !FindEffect(CurrentPlayer, EF_RANGER_FORMER, found))
+                && !FindEffect(CurrentPlayer, EF_RANGER_FORMER, &found))
                 AddEffect(CurrentPlayer, EF_RANGER_FORMER, 0, FOREVER, 0);
             if (CurrentPlayer->level_former[CL_PALADIN] != 0
-                && !FindEffect(CurrentPlayer, EF_PALADIN_FORMER, found))
+                && !FindEffect(CurrentPlayer, EF_PALADIN_FORMER, &found))
                 AddEffect(CurrentPlayer, EF_PALADIN_FORMER, 0, FOREVER, 0);
         }
     }

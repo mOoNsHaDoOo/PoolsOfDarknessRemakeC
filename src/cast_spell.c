@@ -124,21 +124,21 @@ void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t 
 
     if (GameMode != GM_COMBAT && SpellTable[id].target_choice == 0) {
         if (!SpellFromItem) {
-            PrintAt(1, 0x13, 10, 0, (int32_t)SpellNames[id]);
-            PrintAt(1, 0x14, 10, 0, (int32_t)MsgCant);
-            if (AskYesNo((uint8_t *)MsgLoseIt))
+            PrintAt(1, 0x13, 10, 0, SpellNames[id]);
+            PrintAt(1, 0x14, 10, 0, MsgCant);
+            if (AskYesNo(MsgLoseIt))
                 MarkSpellCast(caster, id);
         } else {
-            PrintAt(1, 0x13, 10, 0, (int32_t)MsgThatItem);
-            PrintAt(1, 0x14, 10, 0, (int32_t)MsgCombatOnly);
-            if (AskYesNo((uint8_t *)MsgUseIt))
+            PrintAt(1, 0x13, 10, 0, MsgThatItem);
+            PrintAt(1, 0x14, 10, 0, MsgCombatOnly);
+            if (AskYesNo(MsgUseIt))
                 *ok = 1;
         }
         show_message &= 0xff00;     /* the original clears the low byte */
         again = 0;
     }
     if ((uint8_t)show_message && !SpellFromItem)
-        CastSpellMessage(caster, (int32_t)MsgCasts, id);
+        CastSpellMessage(caster, MsgCasts, id);
 
     while (again) {
         (*ChooseSpellTargetsHook)(id, (int8_t)no_confirm, ok);
@@ -155,8 +155,8 @@ void CastSpell(int16_t spell, int16_t no_confirm, int16_t show_message, uint8_t 
             AreaSpell = 0;
         } else if (GameMode != GM_COMBAT) {
             again = 0;
-        } else if ((int8_t)no_confirm || AskYesNo((uint8_t *)MsgAbortSpell)) {
-            ShowStatus((int32_t)MsgSpellAborted);
+        } else if ((int8_t)no_confirm || AskYesNo(MsgAbortSpell)) {
+            ShowStatus(MsgSpellAborted);
             if (!SpellFromItem && id != 0)
                 MarkSpellCast(caster, id);
             again = 0;
@@ -177,7 +177,7 @@ void LineInitPoints(int16_t x0, int16_t y0, int16_t x1, int16_t y1, struct MapLi
     line->y0 = (int8_t)y0;
     line->x1 = (int8_t)x1;
     line->y1 = (int8_t)y1;
-    LineInit((uint8_t *)line);
+    LineInit((struct Line *)line);   /* struct MapLine is the same record */
 }
 
 /*
@@ -207,7 +207,7 @@ void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct Ma
     int8_t stored;
 
     do {
-        *done = !LineStep((uint8_t *)line);
+        *done = !LineStep((struct Line *)line);
         if (*done)
             break;
         CombatMapCell(line->x, line->y, occupant, floor);
@@ -265,7 +265,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     n = 0;
     LineInitPoints((int8_t)x0, (int8_t)y0, (int8_t)x1, (int8_t)y1, &f.line);
     do {
-        f.done = !LineStep((uint8_t *)&f.line);
+        f.done = !LineStep((struct Line *)&f.line);
         if (!f.done)
             f.steps[n++] = f.line.dir;
     } while (!f.done);
@@ -295,15 +295,15 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
     }
     ClampToCombatMap(&f.end_x, &f.end_y);
     f.distance = width;
-    LineOfSight((int8_t)x0, (int8_t)y0, (uint8_t *)&f.end_x, (int32_t)&f.end_y,
-                (uint8_t *)&f.distance);
+    LineOfSight((int8_t)x0, (int8_t)y0, &f.end_x, &f.end_y,
+                &f.distance);
     LineInitPoints((int8_t)x0, (int8_t)y0, f.end_x, f.end_y, &f.line);
 
     /* the combatants on the line */
-    ClearMem((int32_t)f.found, sizeof(f.found));
+    ClearMem(f.found, sizeof(f.found));
     count = 1;
     do {
-        f.done = !LineStep((uint8_t *)&f.line);
+        f.done = !LineStep((struct Line *)&f.line);
         if (f.done)
             break;
         CombatMapCell(f.line.x, f.line.y, &f.occupant, &f.floor);
@@ -478,7 +478,7 @@ void FreeCombatIcon(int16_t slot)
 void LoadCombatSprites(char *name, int16_t block, int16_t slot)
 {
     char file[0x4f];
-    uint8_t *pic;
+    struct PictureSlot *pic;
     uint8_t blk = (uint8_t)block;
     uint8_t n = (uint8_t)slot;
     int16_t group;
@@ -487,7 +487,7 @@ void LoadCombatSprites(char *name, int16_t block, int16_t slot)
         IconIsLarge[n % ICON_SLOTS] = (name[1] == 'H');
         if (UpcaseChar((int8_t)name[strlen(name) - 1]) == 'T')
             blk += 0x40;
-        name = (char *)SubString((int32_t)name, 1, (int16_t)(strlen(name) - 1));
+        name = SubString(name, 1, (int16_t)(strlen(name) - 1));
     } else {
         IconIsLarge[n] = 0;
     }
@@ -500,22 +500,22 @@ void LoadCombatSprites(char *name, int16_t block, int16_t slot)
         group = 0x33;
     SetPictureGroup(group);
     strcpy(file, name);
-    StrCat((int32_t)file, (int32_t)NameSuffix1);
+    StrCat(file, NameSuffix1);
     if (StringsEqualNoCase(name, NameCpic2)) {
         LoadPicture(file, blk, 3, (name[0] == 'C' && name[1] == 'H') ? 0 : 15,
-                    (uint8_t *)&pic);
+                    &pic);
         CopyGlibEntry(pic, 0, 0, CombatIconPic, n);
         CopyGlibEntry(pic, (name[0] == 'C' && name[1] == 'H') ? 0 : 1, 0, CombatIconPic,
                       n + ICON_SLOTS);
     } else {
-        LoadPicture(name, -1, 1, 0, (uint8_t *)&pic);
+        LoadPicture(name, -1, 1, 0, &pic);
         CopyGlibEntry(pic, blk, 1, CombatIconPic, n);
         if (name[0] == 'C' && name[1] == 'H')
             CopyGlibEntry(pic, blk, 1, CombatIconPic, n + ICON_SLOTS);
         else
             CopyGlibEntry(pic, blk + 0x80, 1, CombatIconPic, n + ICON_SLOTS);
     }
-    FreePicture((uint8_t *)&pic);
+    FreePicture(&pic);
     if (StringsEqualNoCase(name, NameCpic3))
         BackdropHookNop();          /* the original passes $90, $70, &DAT_779E8 */
     FlushKeys();

@@ -109,7 +109,7 @@ void CombatAttacks(struct Player *mover, int16_t dir)
     uint8_t idx, count, count_after, i, j, k, attack;
     uint8_t facing;
     uint8_t left_behind[MAX_NEAR];   /* indexes into Combatants, 0 = none */
-    uint8_t found[4];
+    struct Effect *found;
     uint8_t still_near, attacked;
     struct Player *enemy, *old_target;
     int8_t ex, ey, mx, my;
@@ -119,11 +119,11 @@ void CombatAttacks(struct Player *mover, int16_t dir)
     if (count == 0)
         return;
 
-    ClearMem((int32_t)left_behind, MAX_NEAR);
+    ClearMem(left_behind, MAX_NEAR);
     k = 1;
     for (i = 1; i <= count; i++) {
         if (!IsHelpless(NEAR_COMBATANT(i)) && !NEAR_COMBATANT(i)->turn->forced_flee &&
-            !FindEffect(NEAR_COMBATANT(i), EF_BEFUDDLED, found)) {
+            !FindEffect(NEAR_COMBATANT(i), EF_BEFUDDLED, &found)) {
             left_behind[k - 1] = NEAR_INDEX(i);
             k++;
         }
@@ -211,8 +211,8 @@ int8_t CombatFlee(struct Player *pl)
             escaped = 1;
     }
     if (escaped)
-        LeaveCombat(pl, LEAVE_ESCAPED, (int32_t)MsgGotAway);
+        LeaveCombat(pl, LEAVE_ESCAPED, MsgGotAway);
     else
-        ShowStatus((int32_t)MsgEscapeBlocked);
+        ShowStatus(MsgEscapeBlocked);
     return ResetCombatTurn(pl);
 }

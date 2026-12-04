@@ -19,12 +19,12 @@ extern __far char MsgNotWithThatWeapon[]; /* $1470C */
 void AttackByMoving(struct Player *attacker, struct Player *target, uint8_t *done)
 {
     if (HasRangedWeapon(attacker) && !IsThrowingWeaponReadied(attacker)) {
-        ShowStatus((int32_t)MsgNotWithThatWeapon);
+        ShowStatus(MsgNotWithThatWeapon);
         return;
     }
     if (ConfirmAttack(attacker, target)) {
         attacker->turn->target = target;
         RecordAttack(attacker, target);
-        AttackTarget(attacker, target, 0, NULL, (int32_t)done);
+        AttackTarget(attacker, target, 0, NULL, (int8_t *)done);
     }
 }

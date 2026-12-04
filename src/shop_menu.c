@@ -13,9 +13,9 @@
 enum { SHOP_BUY, SHOP_VIEW, SHOP_TAKE, SHOP_POOL, SHOP_SHARE, SHOP_APPRAISE, SHOP_EXIT };
 #define NO_CHOICE  0xff
 
-extern uint8_t *ShopMenuText;           /* $7355A entries of the shop menu */
-extern uint8_t *ShopkeeperSaysText;     /* $73412 text: the shopkeeper speaks as you leave */
-extern uint8_t *GoBackForItemsText;     /* $73416 text: go back for your treasure? */
+extern char *ShopMenuText;              /* $7355A entries of the shop menu */
+extern char *ShopkeeperSaysText;        /* $73412 text: the shopkeeper speaks as you leave */
+extern char *GoBackForItemsText;        /* $73416 text: go back for your treasure? */
 /* the music module player (code at the end of the program) */
 extern int8_t SoundWasEnabled;          /* $74FF5 sound effects on before the song */
 #define ModuleStop         MusicStopSong    /* stops the module playing */
@@ -49,7 +49,7 @@ void ShopMenu(void)
     RedrawScreen();
     ShopShows3DView = 1;
     ShowPartyList(CurrentPlayer);
-    ClearMem((int32_t)PooledMoney, sizeof(PooledMoney));
+    ClearMem(PooledMoney, sizeof(PooledMoney));
     ShopVisitFlag = 0;
     leave = 0;
     for (it = TreasureItems; it != NULL; it = it->next)
@@ -69,7 +69,7 @@ void ShopMenu(void)
             }
         }
         MenuSelection = highlight;
-        choice = WaitContinue((int32_t)EmptyTextPtr, ShopMenuText, 1, 0);
+        choice = WaitContinue(EmptyTextPtr, ShopMenuText, 1, 0);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             switch (choice) {
@@ -91,7 +91,7 @@ void ShopMenu(void)
         case SHOP_TAKE:     TakeMoney(); break;
         case SHOP_POOL:     PoolPartyMoney(); break;
         case SHOP_SHARE:    SharePooledMoney(); break;
-        case SHOP_APPRAISE: AppraiseGems((int32_t)&f.appraise_redraw); break;
+        case SHOP_APPRAISE: AppraiseGems(&f.appraise_redraw); break;
         case SHOP_EXIT:
             TreasureAvailable(&f.has_treasure, &f.has_money);
             if (!f.has_treasure) {
@@ -100,7 +100,7 @@ void ShopMenu(void)
                 PrintTextBox(1, 17, 38, 22, 10, 0, 1, ShopkeeperSaysText);
                 PrintTextBox(1, 17, 38, 22, 15, 0, 0, GoBackForItemsText);
                 /* the original also pushes a word 1 after the text */
-                if (!AskYesNo((uint8_t *)EmptyTextPtr))
+                if (!AskYesNo(EmptyTextPtr))
                     leave = 1;
                 else
                     ClearTextArea(1, 17, 38, 22);
@@ -159,7 +159,7 @@ void PlayModuleSong(int16_t song)
         SetSoundEnabled(0);
         CloseAudio();
         if (!ModuleSelectSong((int32_t)song))
-            ShowError((int32_t)MsgSongNotFound, song);
+            ShowError(MsgSongNotFound, song);
         ModulePlay(0);
         ModuleSongPlaying = 1;
     }

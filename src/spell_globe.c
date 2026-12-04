@@ -14,5 +14,5 @@ extern __far char MsgGlobeProtected2[];   /* $4357C */
  */
 void SpellGlobeOfInvulnerability(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgGlobeProtected2);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgGlobeProtected2);
 }

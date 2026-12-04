@@ -29,7 +29,7 @@ void SpellCureCriticalWounds(void)
  */
 void SpellCauseCriticalWounds(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(3, 8) + 3, 8, (int32_t)NoMsgCauseCritical);
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(3, 8) + 3, 8, NoMsgCauseCritical);
 }
 
 /*
@@ -40,6 +40,6 @@ void SpellCauseCriticalWounds(void)
 void SpellDispelEvil(void)
 {
     ApplySpellEffect(CurrentPlayer, EF_DISPELLING_EVIL, SpellDuration(SPELL_DISPEL_EVIL),
-                     0, 0, 0, 0, (uint8_t *)NoMsgDispelEvil);
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgDispelEvilAffected);
+                     0, 0, 0, 0, NoMsgDispelEvil);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgDispelEvilAffected);
 }

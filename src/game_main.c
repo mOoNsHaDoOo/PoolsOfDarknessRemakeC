@@ -11,7 +11,7 @@
 
 extern uint8_t  GameStarted;  /* $7791D a real game (not the demo) was started */
 extern uint8_t  SkipLoadMenu;  /* $77923 skip the load menu (never set) */
-extern uint8_t *TitleMenuText;  /* $734DA entries of the title menu */
+extern char *TitleMenuText;     /* $734DA entries of the title menu */
 extern __far char DiskNamePod1[];       /* $2770C name of the game disk */
 extern __far char ArgNoIntro[];         /* $27710 argument that skips the intro */
 extern __far char DiskNamePod2[];       /* $27715 */
@@ -67,17 +67,17 @@ void GameMain(int16_t argc, char **argv)
     AllocGameMemory();
     SetColourMode(1);
     InitSystem(argc, argv, 0x96, 400);
-    SetProgramArgs(argc, (int32_t)argv);
-    SetDiskPromptHook((int32_t)InsertDiskMessage, 1, (int32_t)DiskNamePod1, GROUP_GAME_DISK);
+    SetProgramArgs(argc, argv);
+    SetDiskPromptHook(InsertDiskMessage, 1, DiskNamePod1, GROUP_GAME_DISK);
     InitGame();
     GameStarted = 0;
     PushMessageWindow(MESSAGE_WINDOW_SIZE, 0);
-    if (CompareStrings((uint8_t *)GetProgramArg(2), (uint8_t *)ArgNoIntro) != 0)
+    if (CompareStrings(GetProgramArg(2), ArgNoIntro) != 0)
         PlayTitleIntro();
     LoadFrame(0);
     PopMessageWindow();
     SetCurrentPicture(NULL);
-    SetDiskPromptHook((int32_t)ShowDiskRequest, 1, (int32_t)DiskNamePod2, GROUP_GAME_DISK);
+    SetDiskPromptHook(ShowDiskRequest, 1, DiskNamePod2, GROUP_GAME_DISK);
     ClearLoadedMonsters();
 
     MenuTimeout = 7000;
@@ -86,7 +86,7 @@ void GameMain(int16_t argc, char **argv)
     ShowPointer();
     DrawPlainFrame();
     PrintTitleCredits();
-    choice = ChooseMenu((int32_t)EmptyTextPtr, TitleMenuText, 0, 0);
+    choice = ChooseMenu(EmptyTextPtr, TitleMenuText, 0, 0);
     MenuTimeout = 0;
     MenuTimeoutKey = TITLE_DEMO;
     SkipLoadMenu = 0;
@@ -104,7 +104,7 @@ void GameMain(int16_t argc, char **argv)
         if (!DemoMode && !SkipLoadMenu) {
             PlaySound(MUSIC_STOP);
             LoadGameMenu(1);
-            if (CompareStrings((uint8_t *)GetProgramArg(3), CheatCode) != 0 && !DemoMode) {
+            if (CompareStrings(GetProgramArg(3), CheatCode) != 0 && !DemoMode) {
                 if (!JournalWordCheck())
                     QuitGame();
                 for (LoopCounter = 1; LoopCounter < 4; LoopCounter++) {
@@ -120,11 +120,11 @@ void GameMain(int16_t argc, char **argv)
         if (DemoMode) {
             if (!IsDemoAborted()) {
                 PushMessageWindow(MESSAGE_WINDOW_SIZE, 0);
-                SetDiskPromptHook((int32_t)InsertDiskMessage, 1, (int32_t)DiskNamePod3, GROUP_GAME_DISK);
+                SetDiskPromptHook(InsertDiskMessage, 1, DiskNamePod3, GROUP_GAME_DISK);
                 PlayTitleIntro();
                 LoadFrame(0);
                 PopMessageWindow();
-                SetDiskPromptHook((int32_t)ShowDiskRequest, 1, (int32_t)DiskNamePod4, GROUP_GAME_DISK);
+                SetDiskPromptHook(ShowDiskRequest, 1, DiskNamePod4, GROUP_GAME_DISK);
             } else {
                 LoadFrame(0);
             }
@@ -134,7 +134,7 @@ void GameMain(int16_t argc, char **argv)
             DrawPlainFrame();
             PrintTitleCredits();
             MenuInitEntries(2);
-            choice = ChooseMenu((int32_t)EmptyTextPtr, TitleMenuText, 0, 0);
+            choice = ChooseMenu(EmptyTextPtr, TitleMenuText, 0, 0);
             MenuTimeout = 0;
             MenuTimeoutKey = 0x1b;
             DemoMode = (choice == TITLE_DEMO);

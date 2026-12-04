@@ -18,8 +18,8 @@ void StartMusicTask(void)
 {
     uint8_t *top;
 
-    MusicTaskStack = (uint8_t *)AllocMem(MUSIC_STACK_SIZE, MEMF_PUBLIC_CLEAR);
-    MusicTask = (struct TaskData *)AllocMem(sizeof(struct TaskData), MEMF_PUBLIC_CLEAR);
+    MusicTaskStack = AllocMem(MUSIC_STACK_SIZE, MEMF_PUBLIC_CLEAR);
+    MusicTask = AllocMem(sizeof(struct TaskData), MEMF_PUBLIC_CLEAR);
     MusicTask->sp_lower = MusicTaskStack;
     top = MusicTaskStack + MUSIC_STACK_SIZE;
     MusicTask->sp_upper = top;
@@ -29,5 +29,5 @@ void StartMusicTask(void)
     MusicTask->node_name = MusicTaskName;
     MusicTaskAlive = 1;
     MusicTaskRun = 1;
-    AddTask((int32_t)MusicTask, (int32_t)InitMusicTimer, 0);
+    AddTask(MusicTask, InitMusicTimer, 0);
 }

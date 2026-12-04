@@ -76,10 +76,10 @@ void LoadMapIconSet(int16_t set, int16_t index)
 
     if (n >= 200) {
         dungeon = 0;
-        FormatTo((int32_t)file, (int32_t)FmtIconFileOutdoor, dungeon);
+        FormatTo(file, FmtIconFileOutdoor, dungeon);
     } else {
         dungeon = 1;
-        FormatTo((int32_t)file, (int32_t)FmtIconFileDungeon, dungeon);
+        FormatTo(file, FmtIconFileDungeon, dungeon);
     }
     MapIconSetIds[i] = n;
     MapIconSetIsDungeon[i] = dungeon;
@@ -87,7 +87,7 @@ void LoadMapIconSet(int16_t set, int16_t index)
         SetPictureGroup(0x31);
     else
         SetPictureGroup(0x32);
-    LoadPicture((uint8_t *)file, n, 1, 7, &MapIconSets[i]);
+    LoadPicture(file, n, 1, 7, &MapIconSets[i]);
     if (!dungeon)
         SetPictureGroup(0x32);
     FlushKeys();

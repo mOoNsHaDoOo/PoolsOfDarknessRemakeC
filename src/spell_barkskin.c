@@ -13,5 +13,5 @@ extern __far char MsgIsToughened[];     /* $42C6E */
  */
 void SpellBarkskin(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsToughened);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsToughened);
 }

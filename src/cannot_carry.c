@@ -124,7 +124,7 @@ int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)
     uint8_t kind = (uint8_t)list;
     uint8_t how = (uint8_t)mode;
     char *title;
-    int32_t text;
+    char *text;
     int16_t column;
 
     switch (kind) {
@@ -148,8 +148,8 @@ int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)
             DrawTextOnlyFrame();
     }
     PrintPlayerName(CurrentPlayer, 1, 1, 1);
-    text = FormatText((int32_t)FmtSpellsTitle, title);
-    column = StrLength((int32_t)CurrentPlayer->name) + 4;
+    text = FormatText(FmtSpellsTitle, title);
+    column = StrLength(CurrentPlayer->name) + 4;
     PrintAt(column, 1, 10, 0, text);
     return SpellListMenu(how, cursor);
 }

@@ -22,11 +22,11 @@ void ShowFunds(void)
 {
     char amount[12];
 
-    strcpy(amount, (char *)FormatText((int32_t)FmtPersonalFundsNum, CurrentPlayer->platinum));
-    PadLeft((uint8_t *)amount, FUNDS_WIDTH);
-    PrintAt(1, 20, 15, 0, FormatText((int32_t)MsgPersonalFunds, (int32_t)amount));
+    strcpy(amount, FormatText(FmtPersonalFundsNum, CurrentPlayer->platinum));
+    PadLeft(amount, FUNDS_WIDTH);
+    PrintAt(1, 20, 15, 0, FormatText(MsgPersonalFunds, amount));
 
-    strcpy(amount, (char *)FormatText((int32_t)FmtPooledFundsNum, PooledMoney[COIN_PLATINUM]));
-    PadLeft((uint8_t *)amount, FUNDS_WIDTH);
-    PrintAt(1, 21, 15, 0, FormatText((int32_t)MsgPooledFunds, (int32_t)amount));
+    strcpy(amount, FormatText(FmtPooledFundsNum, PooledMoney[COIN_PLATINUM]));
+    PadLeft(amount, FUNDS_WIDTH);
+    PrintAt(1, 21, 15, 0, FormatText(MsgPooledFunds, amount));
 }

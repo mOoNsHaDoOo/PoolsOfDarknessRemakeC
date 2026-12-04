@@ -40,7 +40,7 @@ int8_t MemorizeNextSpell(struct Player *pl, uint8_t *learned)
         } else {
             pl->memorized[i] -= SPELL_SELECTED;
             PrintRestTime(0);
-            CastSpellMessage(pl, (int32_t)MsgHasMemorized, pl->memorized[i]);
+            CastSpellMessage(pl, MsgHasMemorized, pl->memorized[i]);
             *learned = 1;
         }
     }

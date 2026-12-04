@@ -149,7 +149,7 @@ static uint8_t overland_menu(uint8_t *highlight, uint8_t choice)
             count = 0;
             MenuAddEntry(EXPLORE_ENCAMP, &count);
             MenuSelection = *highlight;
-            choice = OverlandMenuChoice((int32_t)EmptyTextPtr, (int32_t)ExploreMenuText, 1, 0,
+            choice = OverlandMenuChoice(EmptyTextPtr, ExploreMenuText, 1, 0,
                                         GameVars->overland_y, GameVars->overland_x);
             *highlight = MenuSelection;
             if (!SpecialChoiceFlag) {
@@ -165,7 +165,7 @@ static uint8_t overland_menu(uint8_t *highlight, uint8_t choice)
             SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
             MenuAddEntry(EXPLORE_ENCAMP, &count);
             MenuSelection = *highlight;
-            choice = OverlandMenuChoice((int32_t)EmptyTextPtr, (int32_t)ExploreMenuText, 1, 0,
+            choice = OverlandMenuChoice(EmptyTextPtr, ExploreMenuText, 1, 0,
                                         GameVars->overland_y, GameVars->overland_x);
             *highlight = MenuSelection;
             if (!SpecialChoiceFlag) {
@@ -204,7 +204,7 @@ static uint8_t area_menu(uint8_t *highlight)
         for (entry = EXPLORE_AREA; entry <= EXPLORE_LOOK; entry++)
             MenuAddEntry(entry, &count);
         MenuSelection = *highlight;
-        choice = ExploreMenuChoice((int32_t)EmptyTextPtr, (int32_t)ExploreMenuText, 1, 0);
+        choice = ExploreMenuChoice(EmptyTextPtr, ExploreMenuText, 1, 0);
         *highlight = MenuSelection;
         MenuHasKeys = 1;
         if (!SpecialChoiceFlag) {
@@ -216,8 +216,8 @@ static uint8_t area_menu(uint8_t *highlight)
             case EXPLORE_AREA:
                 /* the map, unless the area hides it (the cheat code shows it) */
                 if (GameVars->hide_coords &&
-                    CompareStrings((uint8_t *)GetProgramArg(3), CheatCode) != 0) {
-                    ShowMessageLine((int32_t)MsgNotHere, 4, 0);
+                    CompareStrings(GetProgramArg(3), CheatCode) != 0) {
+                    ShowMessageLine(MsgNotHere, 4, 0);
                 } else {
                     AreaViewMode = !AreaViewMode;
                     BackdropChanged = 1;
