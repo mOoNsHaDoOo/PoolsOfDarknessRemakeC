@@ -67,9 +67,9 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
     if (ItemHoldsSpells(item)) {
         ScrollBeingRead = item;
         if (ScrollBeingRead->type == ITEM_CONTAINER)
-            spell = ChooseSpell(LIST_BUNDLE, 1, (uint8_t *)&cursor, (int32_t)&has_spells);
+            spell = ChooseSpell(LIST_BUNDLE, 1, &cursor, &has_spells);
         else
-            spell = ChooseSpell(LIST_SCROLL, 1, (uint8_t *)&cursor, (int32_t)&has_spells);
+            spell = ChooseSpell(LIST_SCROLL, 1, &cursor, &has_spells);
     } else if (item->spell_slot[2] != 0 && item->spell_slot[3] < EFFECT_PASSIVE) {
         SpellFromItem = 1;
         spell = item->spell_slot[2] & 0x7f;
@@ -82,9 +82,9 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
     if (GameMode == GM_COMBAT && !CurrentPlayer->auto_control)
         CenterViewOnCursor();
     if (SpellFromItem) {
-        PlayerMessage(CurrentPlayer, (uint8_t *)MsgUsesAnItem, 10, 0);
+        PlayerMessage(CurrentPlayer, MsgUsesAnItem, 10, 0);
         if (GameMode == GM_COMBAT) {
-            PrintAt(0, 0x17, 10, 0, (int32_t)MsgItemLabel);
+            PrintAt(0, 0x17, 10, 0, MsgItemLabel);
             PrintItemName((int16_t)((uint32_t)CurrentPlayer >> 16), (int16_t)(uint32_t)CurrentPlayer,
                           item, 5, 0x17, 0, 1);
         } else {
@@ -105,7 +105,7 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
                  RollDice(1, 100) <= 75)
             cast(spell, done);
         else
-            PlayerMessage(CurrentPlayer, (uint8_t *)MsgOops, TextRow + 1, 1);
+            PlayerMessage(CurrentPlayer, MsgOops, TextRow + 1, 1);
     } else {
         spell = item_spell(spell);
         cast(spell, done);
@@ -118,14 +118,14 @@ void UseItemInCombat(struct Item *item, uint8_t *done)
         return;
     /* the spell was cast: it is used up */
     if (ItemHoldsSpells(item)) {
-        RemoveItemSpell(CurrentPlayer, (Player *)item, spell);
+        RemoveItemSpell(CurrentPlayer, item, spell);
     } else if (item->spell_slot[1] != 0) {
         if (item->quantity > 1) {
             item->quantity--;
         } else {
             item->spell_slot[1]--;
             if (item->spell_slot[1] == 0)
-                DestroyItem(CurrentPlayer, (Player *)item);
+                DestroyItem(CurrentPlayer, item);
         }
     }
 }

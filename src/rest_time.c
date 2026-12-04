@@ -97,7 +97,7 @@ void ExpireEffects(int16_t count, int16_t unit)
                     eff = eff->next;
                 } else {
                     next = eff->next;
-                    RemoveEffect(pl, eff->type, (struct Player *)eff);
+                    RemoveEffect(pl, eff->type, eff);
                     eff = next;
                 }
             }
@@ -204,7 +204,7 @@ void DecrementRestTime(int16_t count, int16_t unit)
         while (RestTimeField.unit[from] == 0 && from < TU_MONTHS)
             from++;
         if (from == TU_MONTHS) {
-            ClearMem((int32_t)&RestTimeField, sizeof(RestTimeField));
+            ClearMem(&RestTimeField, sizeof(RestTimeField));
             amount = 0;
         } else {
             for (i = from; i >= u + 1; i--) {
@@ -224,9 +224,9 @@ void DecrementRestTime(int16_t count, int16_t unit)
 void TwoDigits(int16_t value, char *text)
 {
     if ((uint8_t)value < 10)
-        FormatTo((int32_t)text, (int32_t)FmtTwoDigitsPadded, (uint8_t)value);
+        FormatTo(text, FmtTwoDigitsPadded, (uint8_t)value);
     else
-        FormatTo((int32_t)text, (int32_t)FmtTwoDigits, (uint8_t)value);
+        FormatTo(text, FmtTwoDigits, (uint8_t)value);
 }
 
 /*
@@ -241,7 +241,7 @@ void PrintRestTime(int16_t edited)
      * address) */
     struct {
         uint8_t pad;
-        uint8_t text[41];
+        char text[41];
         uint16_t color[TU_COUNT];
         uint32_t frame_pointer;
     } f;
@@ -253,17 +253,17 @@ void PrintRestTime(int16_t edited)
     for (u = 0; u < TU_COUNT; u++)
         f.color[u] = 10;
     f.color[(int8_t)edited] = 15;
-    PrintAt(1, 0x11, 10, 0, (int32_t)MsgRestTime);
+    PrintAt(1, 0x11, 10, 0, MsgRestTime);
     column = 11;
     for (u = TU_DAYS; u >= TU_HOURS; u--) {
         TwoDigits(RestTimeField.unit[u], f.text);
-        PrintAt(column + 1, 0x11, f.color[u], 0, (int32_t)f.text);
-        PrintAt(column + 3, 0x11, 10, 0, (int32_t)TextColon);
+        PrintAt(column + 1, 0x11, f.color[u], 0, f.text);
+        PrintAt(column + 3, 0x11, 10, 0, TextColon);
         column += 3;
     }
     minutes = RestTimeField.unit[TU_TENS] * 10 + RestTimeField.unit[TU_MINUTES];
     TwoDigits(minutes, f.text);
     /* the original leaves the arguments of TwoDigits on the stack under
      * those of PrintAt (which ignores them): passed again here */
-    PrintAt(column + 1, 0x11, f.color[TU_TENS], 0, (int32_t)f.text, minutes, f.text);
+    PrintAt(column + 1, 0x11, f.color[TU_TENS], 0, f.text, minutes, f.text);
 }

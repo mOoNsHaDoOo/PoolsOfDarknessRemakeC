@@ -20,12 +20,12 @@ extern __far char MsgGeoLoadError[];    /* $4BDF5 */
  */
 void LoadAreaMap(int16_t map)
 {
-    int16_t size;
+    uint16_t size;
 
     SetLoadGroup(LOAD_GROUP_MAPS);
-    LoadDataFile((uint8_t *)StrGeo, 0, 0, (uint8_t)map, (uint8_t *)&size, (uint8_t *)GeoPlanes);
+    LoadDataFile(StrGeo, 0, 0, (uint8_t)map, &size, (uint8_t *)GeoPlanes);
     if (size != AREA_MAP_SIZE) {
-        ShowError((int32_t)MsgGeoLoadError);
+        ShowError(MsgGeoLoadError);
         QuitGame();
     }
     GameVars->area_map = (uint8_t)map;

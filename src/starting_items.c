@@ -145,14 +145,14 @@ void GiveStartingEquipment(Player *pl)
 
     pl->item_count = 0;
     for (n = 1; n <= KIT_ITEMS; n++) {
-        item = (struct Item *)NewItem();
-        ClearMem((int32_t)item, 4);
+        item = NewItem();
+        ClearMem(item, 4);
         number = STARTING_ITEM(kit, n);
         if (number == 0 || ItemDataBlock[number].type == NO_ITEM)
             continue;
         pl->item_count++;
         /* the template is the item from its type on */
-        CopyBytes((Player *)&ItemDataBlock[number], (Player *)&item->type,
+        CopyBytes(&ItemDataBlock[number], &item->type,
                   sizeof(struct ItemRecord));
         item->next = NULL;
         item->name[41] = '\0';
@@ -316,6 +316,6 @@ void LoadEclProgram(int16_t area)
 
     ReadingRecord = 0;
     SetLoadGroup(0x33);
-    LoadDataFile((uint8_t *)EclFileName, 0, 0, (uint8_t)area, (uint8_t *)&size,
+    LoadDataFile(EclFileName, 0, 0, (uint8_t)area, &size,
                  EclCode + ECL_PROGRAM);
 }

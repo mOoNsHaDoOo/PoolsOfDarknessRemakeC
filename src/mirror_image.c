@@ -20,7 +20,7 @@ void MirrorImage(uint8_t *glib, int16_t entry)
     uint8_t *data;
     int16_t width, planes, rows;
 
-    data = (uint8_t *)ImageHeader(glib, entry, &info);
+    data = ImageHeader(glib, entry, &info);
     if (data == NULL)
         return;
     width = info.width;
@@ -33,7 +33,7 @@ void MirrorImage(uint8_t *glib, int16_t entry)
     if ((info.format & 0x0f) == IMG_MASKED)
         planes++;
     else if ((info.format & 0x0f) != IMG_PLANES && (info.format & 0x0f) != IMG_TRANSPARENT)
-        ShowError((int32_t)FmtInvalidMirror, (int16_t)info.format);
+        ShowError(FmtInvalidMirror, (int16_t)info.format);
     while (--planes >= 0) {
         for (rows = info.height; --rows >= 0; ) {
             ReverseBytes(data, width);

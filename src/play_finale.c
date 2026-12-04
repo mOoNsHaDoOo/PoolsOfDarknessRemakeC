@@ -148,7 +148,7 @@ static void wait_until(int32_t end)
 /* one picture of the finale, then the screen is cleared */
 static void show_final(int16_t picture, int16_t palette)
 {
-    ShowFullPicture((int32_t)NameFinal, picture, palette, 1);
+    ShowFullPicture(NameFinal, picture, palette, 1);
     FillScreenColour(0);
 }
 

@@ -13,9 +13,9 @@ int32_t GlibType(void *glib)
 {
     struct GlibHeader header;
 
-    MoveMem(glib, (uint8_t *)&header, sizeof(header));
+    MoveMem(glib, &header, sizeof(header));
     if (header.magic != GLIB_MAGIC) {
-        ShowError((int32_t)MsgLBTypeBadLib);
+        ShowError(MsgLBTypeBadLib);
         return 0;
     }
     return header.type;

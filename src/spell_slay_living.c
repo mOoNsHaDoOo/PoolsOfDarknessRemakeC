@@ -26,13 +26,13 @@ void SpellSlayLiving(void)
 
     DamageType = 0x40;
     DamageAmount = 0x43;
-    TriggerEvent(EVENT_ATTACKED, (uint8_t *)&target);
+    TriggerEvent(EVENT_ATTACKED, &target);
     if (DamageAmount == 0) {
-        PlayerMessage(target, (uint8_t *)MsgSlayUnaffected, 10, 1);
+        PlayerMessage(target, MsgSlayUnaffected, 10, 1);
         return;
     }
     if (!SavingThrow(target, SAVE_VS_SPELL, 0) && target->creature_flags2 == 0) {
-        KnockOut(target, STATUS_DEAD, (int32_t)MsgIsSlain2);
+        KnockOut(target, STATUS_DEAD, MsgIsSlain2);
     } else {
         DamageType = 8;
         DamagePlayer(target, RollDamageDice(2, 8) + 1, 0, 0);

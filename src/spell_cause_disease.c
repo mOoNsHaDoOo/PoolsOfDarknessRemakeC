@@ -16,7 +16,7 @@ void SpellCauseDisease(void)
     Effect *disease;
 
     ApplySpellToTargets(CastingSpell, 0, 1, 0, 0,
-                        FormatText((int32_t)FmtDiseaseIsEffect, (int32_t)EffectNames[EF_DISEASED]));
-    if (FindEffect(FirstSpellTarget, EF_DISEASED, (uint8_t *)&disease))
-        CallEffectHandler(EF_DISEASED, FirstSpellTarget, (Player *)disease, 0);
+                        FormatText(FmtDiseaseIsEffect, EffectNames[EF_DISEASED]));
+    if (FindEffect(FirstSpellTarget, EF_DISEASED, &disease))
+        CallEffectHandler(EF_DISEASED, FirstSpellTarget, disease, 0);
 }

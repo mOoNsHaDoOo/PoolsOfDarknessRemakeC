@@ -59,7 +59,7 @@ static void join_scrolls(struct Item *bundle)
     uint8_t joinable, loose, n;
 
     if (bundle->quantity >= BUNDLE_MAX) {
-        ShowStatus(FormatText((int32_t)FmtBundleLimit, BUNDLE_MAX));
+        ShowStatus(FormatText(FmtBundleLimit, BUNDLE_MAX));
         return;
     }
     joinable = 0;
@@ -73,19 +73,19 @@ static void join_scrolls(struct Item *bundle)
             loose++;
     }
     if ((int16_t)(CountPartyContainerItems() + loose) > PARTY_SCROLLS_MAX) {
-        ShowStatus((int32_t)MsgTooManyBundles);
+        ShowStatus(MsgTooManyBundles);
         return;
     }
     if (joinable < 2) {
-        ShowStatus((int32_t)MsgNothingToJoin);
+        ShowStatus(MsgNothingToJoin);
         return;
     }
 
     if (bundle->type != ITEM_CONTAINER) {
         /* the scroll becomes a bundle holding a copy of itself */
-        PoolAlloc((uint8_t *)&bundle->contents, sizeof(struct Item), &ItemPool);
+        PoolAlloc(&bundle->contents, sizeof(struct Item), &ItemPool);
         last = bundle->contents;
-        MoveMem((uint8_t *)bundle, (uint8_t *)last, sizeof(struct Item));
+        MoveMem(bundle, last, sizeof(struct Item));
         last->contents = NULL;
         bundle->readied = 0;
         bundle->name_word[2] = BUNDLE_WORD_2;
@@ -111,18 +111,18 @@ static void join_scrolls(struct Item *bundle)
         if (!(it->type == ITEM_CONTAINER && it->quantity < BUNDLE_MAX &&
               (int16_t)(it->quantity + bundle->quantity) <= BUNDLE_MAX) && !IS_SCROLL(it))
             continue;
-        PoolAlloc((uint8_t *)&last->contents, sizeof(struct Item), &ItemPool);
+        PoolAlloc(&last->contents, sizeof(struct Item), &ItemPool);
         last = last->contents;
         if (it->type == ITEM_CONTAINER) {
             /* another bundle: its chain is appended (its first scroll is
              * copied, the others are taken over) */
-            MoveMem((uint8_t *)it->contents, (uint8_t *)last, sizeof(struct Item));
+            MoveMem(it->contents, last, sizeof(struct Item));
             bundle->value += it->value;
             bundle->quantity += it->quantity;
             for (n = 1; (int16_t)n <= (int16_t)(it->quantity - 1); n++)
                 last = last->contents;
         } else {
-            MoveMem((uint8_t *)it, (uint8_t *)last, sizeof(struct Item));
+            MoveMem(it, last, sizeof(struct Item));
             bundle->quantity++;
             bundle->value += last->value;
             last->contents = NULL;
@@ -130,7 +130,7 @@ static void join_scrolls(struct Item *bundle)
         bundle->name_word[1] = bundle->quantity;
         bundle->weight = bundle->quantity;
         it->contents = NULL;
-        DestroyItem(CurrentPlayer, (Player *)it);
+        DestroyItem(CurrentPlayer, it);
     }
 }
 
@@ -158,7 +158,7 @@ void JoinItems(struct Item *item)
         return;
     }
     if (item->quantity == 0) {
-        ShowStatus((int32_t)MsgCannotJoin);
+        ShowStatus(MsgCannotJoin);
         return;
     }
     total = item->quantity;
@@ -168,7 +168,7 @@ void JoinItems(struct Item *item)
             continue;
         if ((int16_t)(total + it->quantity) <= GROUP_MAX) {
             total += it->quantity;
-            DestroyItem(CurrentPlayer, (Player *)it);
+            DestroyItem(CurrentPlayer, it);
         } else {
             /* the group is full: the rest stays in the other item, which
              * then gathers the following ones */

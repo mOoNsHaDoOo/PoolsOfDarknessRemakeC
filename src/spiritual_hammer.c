@@ -42,19 +42,19 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
             it = it->next;
     }
     if ((uint8_t)removing && it != NULL)
-        DestroyItem(pl, (struct Player *)it);
+        DestroyItem(pl, it);
 
     if (!(uint8_t)removing && !found && pl->item_count < MAX_ITEMS) {
-        PoolAlloc((uint8_t *)&it, ITEM_RECORD_SIZE, &ItemPool);
-        ClearMem((int32_t)it, ITEM_RECORD_SIZE);
+        PoolAlloc(&it, ITEM_RECORD_SIZE, &ItemPool);
+        ClearMem(it, ITEM_RECORD_SIZE);
         it->type = ITEM_HAMMER;
         it->name_word[1] = NAME_HAMMER;
         it->name_word[2] = NAME_SPIRITUAL;
         it->bonus = HAMMER_BONUS;
         it->spell_slot[2] = EF_HAMMER_ITEM;
         it->spell_slot[3] = ITEM_EFFECT_PASSIVE;
-        GiveItemCopy(pl, (struct Player *)it);
-        PoolFree((int32_t)it, ITEM_RECORD_SIZE, &ItemPool);
+        GiveItemCopy(pl, it);
+        PoolFree(it, ITEM_RECORD_SIZE, &ItemPool);
 
         /* find the copy the cleric now carries (same test, other order) */
         it = pl->items;
@@ -68,11 +68,11 @@ void SpiritualHammerEffect(struct Player *pl, struct Effect *ef, int16_t removin
         saved = CurrentPlayer;
         CurrentPlayer = pl;
         if (it != NULL && pl->readied[0] == NULL) {
-            ToggleReadyItem((struct Player *)it);
+            ToggleReadyItem(it);
             it->readied = 1;
         }
         CurrentPlayer = saved;
-        PlayerMessage(pl, (uint8_t *)MsgGainsAnItem, 10, 1);
+        PlayerMessage(pl, MsgGainsAnItem, 10, 1);
     }
     RecalcStats(pl);
 }

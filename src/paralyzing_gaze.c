@@ -55,16 +55,16 @@ void ParalyzingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
 
     DamageType = DMG_GAZE;
     ActionTarget = FirstSpellTarget;
-    PlayerMessage(pl, (uint8_t *)MsgGazes3, 10, 0);
+    PlayerMessage(pl, MsgGazes3, 10, 0);
     LoadMissileFrames(MISSILE_GAZE);
     gaze_missile(pl, ActionTarget);
-    if (FindEffect(pl, EF_GAZE_REFLECTABLE, (uint8_t *)&found) &&
-        FindEffect(ActionTarget, EF_REFLECTS_GAZE, (uint8_t *)&found)) {
-        PlayerMessage(ActionTarget, (uint8_t *)MsgReflectsIt2, 12, 0);
+    if (FindEffect(pl, EF_GAZE_REFLECTABLE, &found) &&
+        FindEffect(ActionTarget, EF_REFLECTS_GAZE, &found)) {
+        PlayerMessage(ActionTarget, MsgReflectsIt2, 12, 0);
         gaze_missile(ActionTarget, pl);
         ActionTarget = pl;
     }
     resisted = SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 3) ||
-               FindEffect(ActionTarget, EF_MIND_PROTECTED, (uint8_t *)&found);
-    ApplySpellEffect(ActionTarget, EF_HELD, 10, 12, 0, 1, resisted, (uint8_t *)MsgParalyzed);
+               FindEffect(ActionTarget, EF_MIND_PROTECTED, &found);
+    ApplySpellEffect(ActionTarget, EF_HELD, 10, 12, 0, 1, resisted, MsgParalyzed);
 }

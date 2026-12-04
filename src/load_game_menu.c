@@ -14,8 +14,8 @@ extern int16_t  PartyMenuUnusedB;  /* $74A22 set here, read nowhere */
 extern char *AskQuitNotSaved;  /* $73326 "not saved, quit?" */
 /* the buttons enabled in the party menu (PartyMenuGadgets) */
 /* AskYesNo is called with a second argument its prototype leaves out */
-typedef int8_t (*AskYesNoFn)(uint8_t *question, int16_t flag);
-#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((uint8_t *)(q), (flag)))
+typedef int8_t (*AskYesNoFn)(char *question, int16_t flag);
+#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((q), (flag)))
 
 extern __far char EmptyCharacterFile[]; /* $280C0 "" */
 extern __far char MsgLoadNotSaved[];    /* $280C1 */
@@ -63,9 +63,9 @@ static void change_class(void)
 
     new_class = DualClassMenu(CurrentPlayer);
     if (new_class != DUAL_CLASS_NONE) {
-        if (FindEffect(CurrentPlayer, EF_PALADIN_POWERS, (uint8_t *)&found))
+        if (FindEffect(CurrentPlayer, EF_PALADIN_POWERS, &found))
             RemoveEffect(CurrentPlayer, EF_PALADIN_POWERS, NULL);
-        if (FindEffect(CurrentPlayer, EF_RANGER_POWERS, (uint8_t *)&found))
+        if (FindEffect(CurrentPlayer, EF_RANGER_POWERS, &found))
             RemoveEffect(CurrentPlayer, EF_RANGER_POWERS, NULL);
         switch (new_class) {
         case DUAL_CLASS_PALADIN:
@@ -188,7 +188,7 @@ void LoadGameMenu(int16_t in_game)
         case PM_REMOVE:
             if (PartyMenuEnabled[PM_REMOVE] && CurrentPlayer != NULL) {
                 if (!(CurrentPlayer->control & CONTROL_NPC)) {
-                    SaveCharacter(CurrentPlayer, (int32_t)EmptyCharacterFile);
+                    SaveCharacter(CurrentPlayer, EmptyCharacterFile);
                     RemoveCurrentMember(0, 1);
                 } else {
                     DrawPlainFrame();

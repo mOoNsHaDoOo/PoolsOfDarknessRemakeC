@@ -13,7 +13,7 @@
 extern __far char MsgBeginsToDance[];    /* $43BEA */
 
 /* adds one of the two effects of the dance for the spell's duration */
-static void add_dance_effect(struct Player *target, uint16_t type, uint8_t *text)
+static void add_dance_effect(struct Player *target, uint16_t type, char *text)
 {
     uint8_t level = (uint8_t)SpellCasterLevel(SPELL_IRRESISTIBLE_DANCE, 1);
     int16_t duration = SpellDuration(SPELL_IRRESISTIBLE_DANCE);
@@ -30,9 +30,9 @@ void SpellIrresistibleDance(void)
     struct Player *target = FirstSpellTarget;
 
     RecalcStats(target);
-    TriggerEvent(11, (uint8_t *)&target);
+    TriggerEvent(11, &target);
     if (AttackRoll(CurrentPlayer, target, target->armor_class)) {
-        add_dance_effect(target, EF_BEFUDDLED, (uint8_t *)EmptyTextPtr);
-        add_dance_effect(target, EF_DANCING, (uint8_t *)MsgBeginsToDance);
+        add_dance_effect(target, EF_BEFUDDLED, EmptyTextPtr);
+        add_dance_effect(target, EF_DANCING, MsgBeginsToDance);
     }
 }

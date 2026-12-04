@@ -12,7 +12,7 @@
 
 extern __far char MsgWholePartyHealed[]; /* $12E66 */
 
-extern uint8_t *RestTimeMenuText;         /* $7350A entries of the rest time menu */
+extern char *RestTimeMenuText;            /* $7350A entries of the rest time menu */
 
 
 #define HEALING_PERIOD  0x120           /* rest steps for one hit point */
@@ -41,7 +41,7 @@ int8_t RestTimeMenu(void)
     do {
         PrintRestTime(unit);
         MenuInitEntries(6);
-        choice = ChooseMenu((int32_t)EmptyTextPtr, RestTimeMenuText, 1, 0);
+        choice = ChooseMenu(EmptyTextPtr, RestTimeMenuText, 1, 0);
         if (SpecialChoiceFlag) {
             switch (choice) {
             case KEYPAD(2):
@@ -111,7 +111,7 @@ void RestNaturalHealing(int16_t show_time)
     }
     if ((int8_t)show_time)
         PrintRestTime(0);
-    PrintAt(1, 0x13, 10, 0, (int32_t)MsgWholePartyHealed);
+    PrintAt(1, 0x13, 10, 0, MsgWholePartyHealed);
     if (healed)
         ShowPartyList(CurrentPlayer);
     WaitGameSpeed();

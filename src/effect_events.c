@@ -45,7 +45,7 @@ void MakeRandomScroll(struct ItemRecord *scroll)
     uint8_t spell;
     uint8_t found;
 
-    ClearMem((int32_t)scroll, sizeof(struct ItemRecord));
+    ClearMem(scroll, sizeof(struct ItemRecord));
     scroll->type = ITEM_SCROLL;
     scroll->name_word[2] = 0x28;
     scroll->name_word[1] = 0x27;
@@ -171,7 +171,7 @@ void RemoveEffect(Player *pl, int16_t type, struct Effect *effect)
             ;
         prev->next = eff->next;
     }
-    PoolFree((int32_t)eff, sizeof(struct Effect), &EffectPool);
+    PoolFree(eff, sizeof(struct Effect), &EffectPool);
     if (t == EF_FRIENDLY)
         RecomputeStat(pl, AB_CHA);
     if (t == EF_ENLARGED || t == EF_STRENGTHENED)
@@ -226,13 +226,13 @@ void EffectEventCheck(Player **who, int16_t type)
     uint8_t size;
     int8_t y, x;
 
-    if (FindEffect(*who, t, (uint8_t *)&eff)) {
+    if (FindEffect(*who, t, &eff)) {
         found = 1;
     } else if (t == EF_SILENCED || t == EF_PROTECTED_FROM_EVIL_10FT ||
                t == EF_PROTECTED_FROM_GOOD_10FT || t == EF_AFFECTED_BY_PRAYER) {
-        CopyBytes((Player *)AreaFound, (Player *)saved_area, sizeof(saved_area));
+        CopyBytes(AreaFound, saved_area, sizeof(saved_area));
         for (; pl != NULL && !found; pl = pl->next) {
-            if (!FindEffect(pl, t, (uint8_t *)&eff))
+            if (!FindEffect(pl, t, &eff))
                 continue;
             if (GameMode != GM_COMBAT) {
                 found = 1;
@@ -248,7 +248,7 @@ void EffectEventCheck(Player **who, int16_t type)
                     found = 1;
             }
         }
-        CopyBytes((Player *)saved_area, (Player *)AreaFound, sizeof(saved_area));
+        CopyBytes(saved_area, AreaFound, sizeof(saved_area));
     }
     if (found)
         CallEffectHandler(t, *who, eff, 0);
@@ -503,10 +503,10 @@ extern __far char MsgCutByKnives[];     /* $22CDD */
 /* Cloudkill: poisoned and killed */
 static void poisoned_to_death(Player *pl, char *poisoned, char *killed)
 {
-    PlayerMessage(pl, (uint8_t *)poisoned, 10, 0);
+    PlayerMessage(pl, poisoned, 10, 0);
     WaitShort();
     AddEffect(pl, EF_POISONED, 0, 0xff, 0);
-    KnockOut(pl, STATUS_DEAD, (int32_t)killed);
+    KnockOut(pl, STATUS_DEAD, killed);
 }
 
 /*
@@ -547,10 +547,10 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
         CastingSpell = SP_BLADE_BARRIER;
         DamageType = DAMAGE_MAGICAL;
         DamageAmount = 0xff;
-        TriggerEvent(9, (uint8_t *)&pl);
+        TriggerEvent(9, &pl);
         if (DamageAmount && pl->active &&
             (!(uint8_t)save_allowed || !SavingThrow(pl, 4, 0))) {
-            PlayerMessage(pl, (uint8_t *)MsgCutByKnives, 10, 0);
+            PlayerMessage(pl, MsgCutByKnives, 10, 0);
             WaitShort();
             DamagePlayer(pl, RollDamageDice(8, 8), 0, 0);
         }
@@ -581,29 +581,29 @@ void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking
 
     case CLOUD_STINKING:
         CastingSpell = SP_STINKING_CLOUD;
-        if (pl->undead_type != 0 || FindEffect(pl, EF_HELPLESS, (uint8_t *)&f.helpless) ||
+        if (pl->undead_type != 0 || FindEffect(pl, EF_HELPLESS, &f.helpless) ||
             (pl->creature_flags2 & CREATURE2_NO_NAUSEA))
             break;
         saved = SavingThrow(pl, 0, 0);
         saved_player = CurrentPlayer;
         if (saved) {
             ApplySpellEffect(pl, EF_NAUSEATED, RollDice(1, 4) + 1, 0xff, 0, 0, saved,
-                             (uint8_t *)MsgStartsToCough);
+                             MsgStartsToCough);
             f.nausea = NULL;
-            if (FindEffect(pl, EF_NAUSEATED, (uint8_t *)&f.nausea)) {
-                CallEffectHandler(EF_NAUSEATED, pl, (Player *)f.helpless, 0);  /* sic */
+            if (FindEffect(pl, EF_NAUSEATED, &f.nausea)) {
+                CallEffectHandler(EF_NAUSEATED, pl, f.helpless, 0);  /* sic */
                 if (pl->turn->spell > 0) {
                     /* a spell being prepared is lost */
-                    PlayerMessage(pl, (uint8_t *)MsgLostASpell2, 12, 1);
+                    PlayerMessage(pl, MsgLostASpell2, 12, 1);
                     MarkSpellCast(pl, pl->turn->spell);
                     ResetCombatTurn(pl);
                 }
             }
         } else {
             ApplySpellEffect(pl, EF_HELPLESS, RollDice(1, 4) + 1, 0xff, 0, 0, saved,
-                             (uint8_t *)MsgChokesFromNausea);
-            if (FindEffect(pl, EF_HELPLESS, (uint8_t *)&f.helpless))
-                CallEffectHandler(EF_HELPLESS, pl, (Player *)f.helpless, 0);
+                             MsgChokesFromNausea);
+            if (FindEffect(pl, EF_HELPLESS, &f.helpless))
+                CallEffectHandler(EF_HELPLESS, pl, f.helpless, 0);
         }
         CurrentPlayer = saved_player;
         break;

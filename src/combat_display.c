@@ -181,7 +181,7 @@ void RecalcStats(struct Player *pl)
         pl->damage_bonus[n - 1] = pl->damage_bonus_base[n - 1];
     }
 
-    ClearMem((int32_t)ac.part, AC_PARTS);
+    ClearMem(ac.part, AC_PARTS);
     ac.magic_armor = 0;
     pl->save_bonus = 0;
     pl->armor_class = pl->armor_class_base;
@@ -223,7 +223,7 @@ void RecalcStats(struct Player *pl)
  */
 char *ByteToText(int16_t value)
 {
-    IntToText((uint8_t)value, (int32_t)ByteTextBuffer);
+    IntToText((uint8_t)value, ByteTextBuffer);
     return ByteTextBuffer;
 }
 
@@ -232,7 +232,7 @@ char *ByteToText(int16_t value)
  */
 char *WordToText(int16_t value)
 {
-    IntToText(value, (int32_t)WordTextBuffer);
+    IntToText(value, WordTextBuffer);
     return WordTextBuffer;
 }
 
@@ -241,7 +241,7 @@ char *WordToText(int16_t value)
  */
 char *LongToText(int32_t value)
 {
-    FormatTo((int32_t)LongTextBuffer, (int32_t)FmtUnsignedLong, value);
+    FormatTo(LongTextBuffer, FmtUnsignedLong, value);
     return LongTextBuffer;
 }
 
@@ -458,7 +458,7 @@ void DestroyItem(struct Player *owner, struct Item *it)
         while (it->contents != NULL) {
             prev = it->contents;
             it->contents = prev->contents;
-            FreeItem((uint8_t *)&prev);
+            FreeItem(&prev);
         }
     }
     prev = owner->items;
@@ -471,7 +471,7 @@ void DestroyItem(struct Player *owner, struct Item *it)
     /* when the item was the first one prev is the item itself: no harm */
     prev->next = it->next;
     it->next = NULL;
-    FreeItem((uint8_t *)&it);
+    FreeItem(&it);
 }
 
 /*
@@ -483,8 +483,8 @@ void GiveItemCopy(struct Player *pl, struct Item *it)
     struct Item *copy;
     struct Item *last;
 
-    PoolAlloc((uint8_t *)&copy, ITEM_SIZE, &ItemPool);
-    CopyBytes((Player *)it, (Player *)copy, ITEM_SIZE);
+    PoolAlloc(&copy, ITEM_SIZE, &ItemPool);
+    CopyBytes(it, copy, ITEM_SIZE);
     copy->next = NULL;
     last = pl->items;
     if (last == NULL) {
@@ -503,7 +503,7 @@ void GiveItemCopy(struct Player *pl, struct Item *it)
 void ShowStatus(char *text)
 {
     ClearStatusLine();
-    PrintAt(0, 0x18, COLOUR_NORMAL, 6, (int32_t)FmtStatus, text);
+    PrintAt(0, 0x18, COLOUR_NORMAL, 6, FmtStatus, text);
     WaitGameSpeed();
     ClearStatusLine();
 }
@@ -562,10 +562,10 @@ void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t pos
         colour = 13;
     else
         colour = COLOUR_NORMAL;
-    PrintAt((uint8_t)column, (uint8_t)row, colour, 0, (int32_t)FmtPlayerName, pl->name);
+    PrintAt((uint8_t)column, (uint8_t)row, colour, 0, FmtPlayerName, pl->name);
     if ((int8_t)possessive)
-        PrintAt((uint8_t)column + StrLength((int32_t)pl->name), (uint8_t)row, colour, 0,
-                (int32_t)MsgPossessive);
+        PrintAt((uint8_t)column + StrLength(pl->name), (uint8_t)row, colour, 0,
+                MsgPossessive);
 }
 
 /*
@@ -628,7 +628,7 @@ static void flash_missile(int16_t x, int16_t y, uint8_t frame, int16_t millis)
     column = MissileCellToColumn(x);
     row = MissileCellToRow(y);
     SaveScreenArea(row, column, 12, 12);
-    DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, (int32_t)CombatIconPic);
+    DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, CombatIconPic);
     WaitMillis(millis);
     column = MissileCellToColumn(x);
     row = MissileCellToRow(y);
@@ -650,7 +650,7 @@ static void flash_missile(int16_t x, int16_t y, uint8_t frame, int16_t millis)
  */
 void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames, int16_t delay)
 {
-    struct LineWalk line;
+    struct Line line;
     uint8_t dirs[0x94];                   /* direction of each step */
     uint8_t frame;                        /* frame being shown, 0 .. frames - 1 */
     uint8_t last;                         /* steps to walk */
@@ -671,17 +671,17 @@ void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, 
     if (to_y < 0) to_y = 0; else if (to_y > 0x18) to_y = 0x18;
 
     SetMem(dirs, sizeof(dirs), 8);
-    SetMem((uint8_t *)&line, 0x18, 0);
+    SetMem(&line, sizeof(line), 0);
     step = 0;
     frame = 0;
-    line.from_x = from_x * 3;
-    line.from_y = from_y * 3;
-    line.to_x = to_x * 3;
-    line.to_y = to_y * 3;
-    LineInit((uint8_t *)&line);
+    line.x0 = from_x * 3;
+    line.y0 = from_y * 3;
+    line.x1 = to_x * 3;
+    line.y1 = to_y * 3;
+    LineInit(&line);
     do {
-        more = LineStep((uint8_t *)&line);
-        dirs[step++] = line.dir;
+        more = LineStep(&line);
+        dirs[step++] = line.direction;
     } while (more);
     if (step < 4)
         return;
@@ -810,7 +810,7 @@ void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, 
             column = MissileCellToColumn(x);
             row = MissileCellToRow(y);
             SaveScreenArea(row, column, 12, 12);
-            DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, (int32_t)CombatIconPic);
+            DrawMissileFrame(x, y, frame + MISSILE_FRAME, 5, CombatIconPic);
             if ((uint8_t)delay > 0) {
                 UpdateScreen();
                 WaitMillis((uint8_t)delay * 2);
@@ -936,7 +936,7 @@ void ReportHealing(struct Player *pl)
         strcpy(text, MsgFullyHealed);
     else
         strcpy(text, MsgPartiallyHealed);
-    PlayerMessage(pl, (uint8_t *)text, COLOUR_NORMAL, 1);
+    PlayerMessage(pl, text, COLOUR_NORMAL, 1);
     if (GameMode != GM_COMBAT)
         PrintPartyRow(pl, pl == CurrentPlayer);
 }

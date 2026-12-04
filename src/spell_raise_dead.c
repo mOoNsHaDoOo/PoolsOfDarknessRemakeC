@@ -20,7 +20,7 @@ extern __far char MsgIsRaised[];        /* $4257A */
 void SpellFlameStrike(void)
 {
     AreaSpell = 1;
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(6, 8), 9, (int32_t)NoMsgFlameStrike);
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(6, 8), 9, NoMsgFlameStrike);
 }
 
 /*
@@ -43,6 +43,6 @@ void SpellRaiseDead(void)
         target->ability[AB_CON].base--;
         RecomputeStat(target, AB_CON);
         target->hp = 1;
-        PlayerMessage(target, (uint8_t *)MsgIsRaised, 10, 1);
+        PlayerMessage(target, MsgIsRaised, 10, 1);
     }
 }

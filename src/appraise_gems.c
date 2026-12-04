@@ -20,8 +20,8 @@ extern char *TextFineCollection;        /* you have a fine collection of... */
 extern char *TextGemValued;             /* the gem is valued at */
 extern char *TextJewelValued;           /* the jewel is valued at */
 extern char *AppraiseTitle;             /* title "Appraise" */
-extern uint8_t *AppraiseMenuText;       /* menu: gems, jewelry, exit */
-extern uint8_t *SellKeepMenuText;       /* menu: sell, keep */
+extern char *AppraiseMenuText;          /* menu: gems, jewelry, exit */
+extern char *SellKeepMenuText;          /* menu: sell, keep */
 extern __far char MsgNoGemsOrJewelry[]; /* $3C7DA */
 extern __far char FmtGemsLine[];        /* $3C7ED "%s%s" */
 extern __far char FmtJewelryLine[];     /* $3C7F2 "%s%s" */
@@ -98,7 +98,7 @@ static int8_t ask_sell_or_keep(int8_t *cannot_keep)
     } else {
         *cannot_keep = 1;
     }
-    answer = ChooseMenu((int32_t)EmptyTextPtr, SellKeepMenuText, 0, 0);
+    answer = ChooseMenu(EmptyTextPtr, SellKeepMenuText, 0, 0);
     ClearStatusLine();
     return answer;
 }
@@ -106,9 +106,9 @@ static int8_t ask_sell_or_keep(int8_t *cannot_keep)
 /* a new item for the gem or jewel kept, worth twice its value */
 static struct Item *new_gem_item(uint8_t name_word, int16_t value)
 {
-    struct Item *it = (struct Item *)NewItem();
+    struct Item *it = NewItem();
 
-    SetMem((uint8_t *)it, sizeof(struct Item), 0);
+    SetMem(it, sizeof(struct Item), 0);
     it->next = NULL;
     it->readied = 0;
     it->name_word[2] = name_word;
@@ -139,7 +139,7 @@ void AppraiseGems(uint8_t *acted)
 
     *acted = 1;
     if (CurrentPlayer->gems == 0 && CurrentPlayer->jewelry == 0) {
-        ShowStatus((int32_t)MsgNoGemsOrJewelry);
+        ShowStatus(MsgNoGemsOrJewelry);
         *acted = 0;
         return;
     }
@@ -150,15 +150,15 @@ void AppraiseGems(uint8_t *acted)
             continue;
         }
         done = 0;
-        IntToText(CurrentPlayer->gems, (int32_t)gems_text);
-        IntToText(CurrentPlayer->jewelry, (int32_t)jewelry_text);
-        strcpy(gems_text, (char *)FormatText((int32_t)FmtGemsLine, TextGemsLabel, gems_text));
-        strcpy(jewelry_text, (char *)FormatText((int32_t)FmtJewelryLine, TextJewelryLabel, jewelry_text));
+        IntToText(CurrentPlayer->gems, gems_text);
+        IntToText(CurrentPlayer->jewelry, jewelry_text);
+        strcpy(gems_text, FormatText(FmtGemsLine, TextGemsLabel, gems_text));
+        strcpy(jewelry_text, FormatText(FmtJewelryLine, TextJewelryLabel, jewelry_text));
         DrawPlainFrame();
         PrintPlayerName(CurrentPlayer, 1, 1, 0);
-        PrintAt(1, 7, 15, 0, (int32_t)TextFineCollection);
-        PrintAt(1, 9, 15, 0, (int32_t)gems_text);
-        PrintAt(1, 10, 15, 0, (int32_t)jewelry_text);
+        PrintAt(1, 7, 15, 0, TextFineCollection);
+        PrintAt(1, 9, 15, 0, gems_text);
+        PrintAt(1, 10, 15, 0, jewelry_text);
 
         SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
         count = 0;
@@ -167,7 +167,7 @@ void AppraiseGems(uint8_t *acted)
         if (CurrentPlayer->jewelry != 0)
             MenuAddEntry(APPRAISE_JEWELRY, &count);
         MenuAddEntry(APPRAISE_EXIT, &count);
-        choice = ChooseMenu((int32_t)AppraiseTitle, AppraiseMenuText, 1, 0);
+        choice = ChooseMenu(AppraiseTitle, AppraiseMenuText, 1, 0);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             choice = APPRAISE_EXIT;
 
@@ -177,10 +177,10 @@ void AppraiseGems(uint8_t *acted)
                 break;
             CurrentPlayer->gems--;
             value = gem_value((uint8_t)RollDice(1, 100), value);
-            IntToText(value, (int32_t)gems_text);
-            strcpy(gems_text, (char *)FormatText((int32_t)FmtGemValue, TextGemValued, gems_text,
+            IntToText(value, gems_text);
+            strcpy(gems_text, FormatText(FmtGemValue, TextGemValued, gems_text,
                                                  TextPlatinumDot));
-            PrintAt(1, 12, 15, 0, (int32_t)gems_text);
+            PrintAt(1, 12, 15, 0, gems_text);
             if (ask_sell_or_keep(&cannot_keep) != KEEP || cannot_keep) {
                 AddPlatinum(value);
             } else {
@@ -200,10 +200,10 @@ void AppraiseGems(uint8_t *acted)
                 break;
             CurrentPlayer->jewelry--;
             value = jewel_value((uint8_t)RollDice(1, 100), value);
-            IntToText(value, (int32_t)jewelry_text);
-            strcpy(gems_text, (char *)FormatText((int32_t)FmtJewelValue, TextJewelValued, jewelry_text,
+            IntToText(value, jewelry_text);
+            strcpy(gems_text, FormatText(FmtJewelValue, TextJewelValued, jewelry_text,
                                                  TextPlatinumDot2));
-            PrintAt(1, 12, 15, 0, (int32_t)gems_text);
+            PrintAt(1, 12, 15, 0, gems_text);
             if (ask_sell_or_keep(&cannot_keep) != KEEP || cannot_keep) {
                 AddPlatinum(value);
             } else {

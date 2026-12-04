@@ -42,7 +42,7 @@ int8_t IsOdd(int16_t value)
  */
 void CopyBytes(void *from, void *to, int16_t length)
 {
-    MoveMem((uint8_t *)from, (uint8_t *)to, length);
+    MoveMem(from, to, length);
 }
 
 /*
@@ -98,7 +98,7 @@ char *GetProgramArg(int16_t n)
     if (ProgramArgv != NULL && n >= 0 && n < (int16_t)ProgramArgCount &&
         ProgramArgv[n] != NULL)
         return ProgramArgv[n];
-    return (char *)NoProgramArg;
+    return NoProgramArg;
 }
 
 /*
@@ -138,13 +138,13 @@ int8_t StringGreater(char *a, char *b)
     int16_t len, i;
     int8_t decided, greater;
 
-    if (StrLength((int32_t)a) < StrLength((int32_t)b))
-        len = StrLength((int32_t)a);
+    if (StrLength(a) < StrLength(b))
+        len = StrLength(a);
     else
-        len = StrLength((int32_t)b);
+        len = StrLength(b);
     if (len == 0) {
         decided = 1;
-        greater = StrLength((int32_t)a) != 0;
+        greater = StrLength(a) != 0;
     } else {
         decided = 0;
     }
@@ -155,7 +155,7 @@ int8_t StringGreater(char *a, char *b)
         }
     }
     if (!decided)
-        greater = StrLength((int32_t)a) > StrLength((int32_t)b);
+        greater = StrLength(a) > StrLength(b);
     return greater;
 }
 
@@ -168,13 +168,13 @@ int8_t StringLess(char *a, char *b)
     int16_t len, i;
     int8_t decided, less;
 
-    if (StrLength((int32_t)a) < StrLength((int32_t)b))
-        len = StrLength((int32_t)a);
+    if (StrLength(a) < StrLength(b))
+        len = StrLength(a);
     else
-        len = StrLength((int32_t)b);
+        len = StrLength(b);
     if (len == 0) {
         decided = 1;
-        less = StrLength((int32_t)b) != 0;
+        less = StrLength(b) != 0;
     } else {
         decided = 0;
     }
@@ -185,7 +185,7 @@ int8_t StringLess(char *a, char *b)
         }
     }
     if (!decided)
-        less = StrLength((int32_t)a) < StrLength((int32_t)b);
+        less = StrLength(a) < StrLength(b);
     return less;
 }
 
@@ -202,11 +202,11 @@ int8_t StringStartsWith(char *text, char *start)
     int16_t i;
     int8_t decided, result;
 
-    if (StrLength((int32_t)text) < StrLength((int32_t)start)) {
+    if (StrLength(text) < StrLength(start)) {
         decided = 1;
         result = 0;
     } else {
-        len = StrLength((int32_t)start);
+        len = StrLength(start);
         decided = 0;
     }
     if (len == 0) {
@@ -235,11 +235,11 @@ int8_t StringIsPrefix(char *start, char *text)
     int16_t i;
     int8_t decided, result;
 
-    if (StrLength((int32_t)text) < StrLength((int32_t)start)) {
+    if (StrLength(text) < StrLength(start)) {
         decided = 1;
         result = 0;
     } else {
-        len = StrLength((int32_t)start);
+        len = StrLength(start);
         decided = 0;
     }
     if (len == 0) {
@@ -289,13 +289,14 @@ void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame)
 {
     if (PicFilePicture == NULL)
         return;
+    /* PicFilePicture (pod_vars.h) is declared uint8_t * */
     if ((int8_t)draw) {
         DrawOnFrontScreen(1);
         if ((uint8_t)frame > 0)
-            DrawPictureFrameAtCell(x, y, 1, PicFilePicture);
-        DrawPictureFrameAtCell(x, y, (uint8_t)frame + 1, PicFilePicture);
+            DrawPictureFrameAtCell(x, y, 1, (struct PictureSlot *)PicFilePicture);
+        DrawPictureFrameAtCell(x, y, (uint8_t)frame + 1, (struct PictureSlot *)PicFilePicture);
     }
-    SetCurrentPicture(PicFilePicture);
+    SetCurrentPicture((struct PictureSlot *)PicFilePicture);
     UpdateScreen();
 }
 
@@ -311,31 +312,32 @@ void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
     uint8_t pic = (uint8_t)id;
     char number[2];
 
-    SwitchDisplayMode(StringsEqualNoCase(name, (uint8_t *)TextPic) ? 2 : 0);
-    if ((StringsEqualNoCase(name, (uint8_t *)LoadedPicFileName) && pic == LoadedPicId) ||
+    SwitchDisplayMode(StringsEqualNoCase(name, TextPic) ? 2 : 0);
+    if ((StringsEqualNoCase(name, LoadedPicFileName) && pic == LoadedPicId) ||
         pic == NO_PICTURE)
         return;
 
     ClearStatusLine();
-    PrintAt(0, 0x18, 10, 0, (int32_t)MsgLoadingPicture);
+    PrintAt(0, 0x18, 10, 0, MsgLoadingPicture);
     UnloadPicFile();
     strcpy(LoadedPicFileName, name);
     LoadedPicId = pic;
-    IntToText(PicFileNumber, (int32_t)number);
+    IntToText(PicFileNumber, number);
     SetPictureGroup(PIC_GROUP);
-    LoadPicture((uint8_t *)FormatText((int32_t)FmtPicFileName, name, number), pic, 0, 0,
-                (uint8_t *)&info->picture);
-    info->frames = PictureFrameCount(info->picture);
-    if (StringsEqualNoCase(name, (uint8_t *)TextPic2)) {
+    /* the picture field of the record is declared uint8_t * */
+    LoadPicture(FormatText(FmtPicFileName, name, number), pic, 0, 0,
+                (struct PictureSlot **)&info->picture);
+    info->frames = PictureFrameCount((struct PictureSlot *)info->picture);
+    if (StringsEqualNoCase(name, TextPic2)) {
         info->frames--;
         info->has_backdrop = 1;
     } else {
         info->has_backdrop = 0;
     }
     PicLastFrame = info->frames - 1;
-    if (StringsEqualNoCase(name, (uint8_t *)TextPic3) && (pic == 0x2c || pic == 0x89))
+    if (StringsEqualNoCase(name, TextPic3) && (pic == 0x2c || pic == 0x89))
         AnimLoopStart = 3;
-    else if (StringsEqualNoCase(name, (uint8_t *)TextPic4) && pic == 0x8f)
+    else if (StringsEqualNoCase(name, TextPic4) && pic == 0x8f)
         AnimLoopStart = 1;
     else
         AnimLoopStart = 0;

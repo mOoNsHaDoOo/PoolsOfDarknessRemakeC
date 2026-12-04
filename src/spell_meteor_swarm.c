@@ -53,7 +53,7 @@ int8_t MeteorLineOfSight(int16_t attempt, int16_t meteor, int8_t *from_y, int8_t
         *end_x = *target_x;
         break;
     }
-    seen = LineOfSight(*from_x, *from_y, (uint8_t *)end_x, (int32_t)end_y, (uint8_t *)distance);
+    seen = LineOfSight(*from_x, *from_y, end_x, end_y, distance);
     *distance >>= 1;
     return seen;
 }
@@ -101,7 +101,7 @@ void SpellMeteorSwarm(void)
     target.y = TargetY;
 
     for (meteor = 1; meteor <= METEORS; meteor++) {
-        ClearMem((int32_t)SpellTargets, 4);            /* entry 0 */
+        ClearMem(SpellTargets, 4);            /* entry 0 */
         attempt = 1;
         do {
             seen = MeteorLineOfSight(attempt, meteor, &from.y, &from.x, &target.y, &end.y,
@@ -153,17 +153,17 @@ void SpellPowerWordKill(void)
     if (FirstSpellTarget != NULL && FirstSpellTarget->hp_max <= 60 &&
         FirstSpellTarget->hp_max > 10) {
         DamageAmount = 0xff;
-        TriggerEvent(9, (uint8_t *)&FirstSpellTarget);
+        TriggerEvent(9, &FirstSpellTarget);
         if (DamageAmount != 0)
-            KnockOut(FirstSpellTarget, STATUS_DEAD, (int32_t)MsgIsSlain3);
+            KnockOut(FirstSpellTarget, STATUS_DEAD, MsgIsSlain3);
         return;
     }
     for (i = 1; i <= SpellTargetCount; i++) {
         if (SpellTargets[i] != NULL && SpellTargets[i]->hp_max <= 10) {
             DamageAmount = 0xff;
-            TriggerEvent(9, (uint8_t *)&SpellTargets[i]);
+            TriggerEvent(9, &SpellTargets[i]);
             if (DamageAmount != 0)
-                KnockOut(SpellTargets[i], STATUS_DEAD, (int32_t)MsgIsSlain22);
+                KnockOut(SpellTargets[i], STATUS_DEAD, MsgIsSlain22);
         }
     }
 }

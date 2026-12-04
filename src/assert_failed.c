@@ -15,6 +15,6 @@ extern __far char FmtAssertFailed[];    /* $4E698 condition, file, line */
  */
 int32_t AssertFailed(char *condition, char *file, int16_t line)
 {
-    ShowError((int32_t)FmtAssertFailed, condition, file, line);
+    ShowError(FmtAssertFailed, condition, file, line);
     return 1;
 }

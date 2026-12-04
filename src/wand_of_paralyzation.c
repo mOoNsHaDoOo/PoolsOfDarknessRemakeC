@@ -25,5 +25,5 @@ void JavelinOfLightning(void)
  */
 void WandOfParalyzation(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsParalyzed);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsParalyzed);
 }

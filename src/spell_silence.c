@@ -13,5 +13,5 @@ extern __far char MsgIsSilenced[];      /* $40CE4 */
  */
 void SpellSilence(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsSilenced);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsSilenced);
 }

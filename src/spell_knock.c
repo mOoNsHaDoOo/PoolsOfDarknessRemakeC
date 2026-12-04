@@ -13,5 +13,5 @@ extern __far char MsgKnockKnock[];      /* $40EA2 */
  */
 void SpellKnock(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgKnockKnock);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgKnockKnock);
 }

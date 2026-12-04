@@ -68,9 +68,9 @@ int8_t EditCombatIcon(void)
     SavedIconSlot = CurrentPlayer->icon_slot;
     CurrentPlayer->icon_slot = ICON_SLOT_EDITED;
     IconUndoBuffer = &undo_copy;
-    MoveMem((uint8_t *)CurrentPlayer, (uint8_t *)IconUndoBuffer, PLAYER_SIZE);
+    MoveMem(CurrentPlayer, IconUndoBuffer, PLAYER_SIZE);
     IconSpareCopy = &spare_copy;
-    MoveMem((uint8_t *)CurrentPlayer, (uint8_t *)IconSpareCopy, PLAYER_SIZE);
+    MoveMem(CurrentPlayer, IconSpareCopy, PLAYER_SIZE);
     EditorCancelled = 0;
     IconEditorDone = 0;
     IconEditorMode = 0;
@@ -85,7 +85,7 @@ int8_t EditCombatIcon(void)
     }
 
     if (EditorCancelled)
-        MoveMem((uint8_t *)IconUndoBuffer, (uint8_t *)CurrentPlayer, PLAYER_SIZE);
+        MoveMem(IconUndoBuffer, CurrentPlayer, PLAYER_SIZE);
     CurrentPlayer->icon_slot = (uint8_t)SavedIconSlot;
     LoadCharacterIcon(1);
     return (int8_t)!EditorCancelled;
@@ -323,12 +323,12 @@ void ApplyRaceTraits(Player *pl)
  */
 int8_t AskCharacterName(Player *pl)
 {
-    int8_t file_name[16];
+    char file_name[16];
 
     for (;;) {
-        strcpy(pl->name, (char *)InputTextLine((int32_t)MsgCharacterName, 10, 0, 15));
-        strcpy((char *)file_name, pl->name);
-        MakeFileName((uint8_t *)file_name);
+        strcpy(pl->name, InputTextLine(MsgCharacterName, 10, 0, 15));
+        strcpy(file_name, pl->name);
+        MakeFileName(file_name);
         if (file_name[0] == '\0' && LastInputAccepted())
             continue;
         if (file_name[0] < '0' || file_name[0] > '9')

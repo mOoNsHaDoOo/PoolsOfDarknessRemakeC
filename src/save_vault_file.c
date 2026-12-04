@@ -21,6 +21,6 @@ void SaveVaultFile(void)
 
     if (VaultSlot == VAULT_NONE)
         return;
-    FormatTo((int32_t)path, (int32_t)FmtVaultFile2, (int16_t)(int8_t)VaultSlot);
-    LoadFromDisk(FILE_SAVE_GAME, (uint8_t *)path, 1, (uint8_t *)WriteVault);
+    FormatTo(path, FmtVaultFile2, (int16_t)(int8_t)VaultSlot);
+    LoadFromDisk(FILE_SAVE_GAME, path, 1, (uint8_t *)WriteVault);
 }

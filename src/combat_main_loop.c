@@ -20,8 +20,8 @@ extern __far char MsgDoesNotWork[];     /* $13F5A */
 #define TURN_ORDER_SORTED 65            /* insertion looks at entries 1..64 */
 
 extern void ChooseCombatSpellTargets(int16_t, int16_t, uint8_t *);   /* $1980A */
-extern uint8_t *TextMagicOn;              /* $733F6 status: magic on */
-extern uint8_t *TextMagicOff;             /* $733FA status: magic off */
+extern char *TextMagicOn;                 /* $733F6 status: magic on */
+extern char *TextMagicOff;                /* $733FA status: magic off */
 
 
 /* events of TriggerEvent */
@@ -62,7 +62,7 @@ void BuildTurnOrder(void)
     int8_t mine, theirs;
 
     pl = PartyList;
-    SetMem((uint8_t *)TurnOrder, sizeof(TurnOrder), 0);
+    SetMem(TurnOrder, sizeof(TurnOrder), 0);
     for (; pl != NULL; pl = pl->next) {
         pos = 1;
         searching = 1;
@@ -102,7 +102,7 @@ void BuildTurnOrder(void)
 void CombatMainLoop(void)
 {
     struct Player *pl;          /* its address goes to TriggerEvent */
-    int8_t over;                  /* its address goes to EndCombatRound */
+    uint8_t over;                 /* its address goes to EndCombatRound */
     int8_t aborted = 0;           /* demo stopped with Esc or ` */
     int8_t end_seen = 0;
     uint8_t key;
@@ -115,7 +115,7 @@ void CombatMainLoop(void)
     if (SideCounts[0] == 0 || EnemySideCount == 0)
         over = 1;
     for (pl = PartyList; pl != NULL; pl = pl->next)
-        TriggerEvent(EVENT_COMBAT_START, (uint8_t *)&pl);
+        TriggerEvent(EVENT_COMBAT_START, &pl);
 
     while (!over) {
         CountCombatSides();
@@ -148,7 +148,7 @@ void CombatMainLoop(void)
                     aborted = 1;
             }
         }
-        EndCombatRound((uint8_t *)&over);
+        EndCombatRound(&over);
         if (aborted) {
             over = 1;
             SetDemoAborted(1);
@@ -174,7 +174,7 @@ void CombatantTurn(struct Player *pl)
     pl->turn->attacks_received = 0;
     pl->turn->off_facing_sum = 0;
     pl->turn->guarding = 0;
-    TriggerEvent(EVENT_TURN_START, (uint8_t *)&pl);
+    TriggerEvent(EVENT_TURN_START, &pl);
     if (pl->turn->initiative <= 0)
         return;
     if (pl->turn->initiative == INITIATIVE_QUICK)
@@ -188,9 +188,9 @@ void CombatantTurn(struct Player *pl)
     RecalcStats(pl);
     RedrawCombatPanel = 1;
     ShowCombatantPanel(pl);
-    TriggerEvent(EVENT_TURN_BEGUN, (uint8_t *)&pl);
+    TriggerEvent(EVENT_TURN_BEGUN, &pl);
     if (pl->turn->spell == 0)
-        TriggerEvent(EVENT_NO_SPELL, (uint8_t *)&pl);
+        TriggerEvent(EVENT_NO_SPELL, &pl);
     if (pl->turn->initiative > 0) {
         if (pl->auto_control)
             FleeInPanic(pl);
@@ -242,11 +242,11 @@ void PlayerCombatTurn(struct Player *pl)
     /* addresses passed to the actions and to BuildCombatMenu; in the
      * order of the original frame (the test writes a word at each) */
     struct {
-        int8_t done;
+        uint8_t done;
         uint8_t choice;
     } menu;
     uint8_t spell;
-    uint8_t aim_result[10];       /* output of AimCursor, not used */
+    struct TargetSel aim_result;  /* output of AimCursor, not used */
     struct Player *member;
 
     if (!pl->active) {
@@ -256,7 +256,7 @@ void PlayerCombatTurn(struct Player *pl)
     if (pl->turn->spell > 0) {
         spell = pl->turn->spell;
         pl->turn->spell = 0;
-        CastSpell(spell, 0, 1, (uint8_t *)&menu.done);
+        CastSpell(spell, 0, 1, &menu.done);
         menu.done = ResetCombatTurn(pl);
         return;
     }
@@ -268,20 +268,20 @@ void PlayerCombatTurn(struct Player *pl)
         if (!SpecialChoiceFlag) {
             switch (menu.choice) {
             case CMB_MOVE:
-                CombatMove(pl, menu.choice, (uint8_t *)&menu.done);
+                CombatMove(pl, menu.choice, &menu.done);
                 break;
             case CMB_AIM:
-                AimCursor(pl, 0xff, 1, 0, 1, (int32_t)&menu.done, aim_result);
+                AimCursor(pl, 0xff, 1, 0, 1, (int8_t *)&menu.done, &aim_result);
                 break;
             case CMB_USE:
                 MenuSelection = 2;
-                DropItemToVault((int32_t)&menu.done);
+                DropItemToVault(&menu.done);
                 ComputeAttacksThisRound(pl);
                 if (!menu.done)
                     CenterViewOnCursor();
                 break;
             case CMB_CAST:
-                BeginCasting(0, 0, (int32_t)&menu.done);
+                BeginCasting(0, 0, &menu.done);
                 break;
             case CMB_TURN:
                 if (((uint8_t)ClassLevel(pl, CLASS_CLERIC) > 0 ||
@@ -311,7 +311,7 @@ void PlayerCombatTurn(struct Player *pl)
                 menu.done = ResetCombatTurn(pl);
                 break;
             case CMB_VIEW:
-                CharacterViewMenu((uint8_t *)&menu.done);
+                CharacterViewMenu(&menu.done);
                 ComputeAttacksThisRound(pl);
                 if (!menu.done)
                     CenterViewOnCursor();
@@ -333,16 +333,16 @@ void PlayerCombatTurn(struct Player *pl)
             case KEY_CTRL('M'):
                 MagicOn = !MagicOn;
                 if (MagicOn)
-                    ShowStatus((int32_t)TextMagicOn);
+                    ShowStatus(TextMagicOn);
                 else
-                    ShowStatus((int32_t)TextMagicOff);
+                    ShowStatus(TextMagicOff);
                 break;
             case KEY_CTRL('X'):
                 if (GodsIntervene()) {
                     SetCombatantFrame(pl, FRAME_DONE, 0);
                     menu.done = 1;
                 } else {
-                    ShowStatus((int32_t)MsgDoesNotWork);
+                    ShowStatus(MsgDoesNotWork);
                 }
                 break;
             case KEY_SPACE:
@@ -354,7 +354,7 @@ void PlayerCombatTurn(struct Player *pl)
                 break;
             case KEYPAD(1): case KEYPAD(2): case KEYPAD(3): case KEYPAD(4):
             case KEYPAD(5): case KEYPAD(6): case KEYPAD(7): case KEYPAD(8):
-                CombatMove(pl, menu.choice, (uint8_t *)&menu.done);
+                CombatMove(pl, menu.choice, &menu.done);
                 break;
             }
         }

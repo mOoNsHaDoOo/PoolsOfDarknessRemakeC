@@ -35,10 +35,10 @@ static int8_t is_paladin(struct Player *pl)
  */
 int8_t CanLayOnHands(struct Player *pl)
 {
-    uint8_t found[4];
+    struct Effect *found;
 
     return is_paladin(pl) && GameMode != GM_COMBAT && pl->status == 0 &&
-           !FindEffect(pl, EF_LAID_ON_HANDS, found);
+           !FindEffect(pl, EF_LAID_ON_HANDS, &found);
 }
 
 /*
@@ -62,16 +62,16 @@ void LayOnHands(struct Player *paladin)
 
     RedrawScreen();
     chosen = PartyList;
-    ChooseCharacter((int32_t)MsgHealWhom, 1, 0, &chosen);
+    ChooseCharacter(MsgHealWhom, 1, 0, &chosen);
     if (chosen == NULL) {
         ShowCharacterSheet();
         return;
     }
     if (HealPlayer(chosen, (uint8_t)ClassLevel(paladin, CL_PALADIN) * HEAL_PER_LEVEL, 0)) {
         PrintPartyRow(chosen, 1);
-        ShowStatus(FormatText((int32_t)FmtTwoStrings32, chosen->name, MsgFeelsBetter));
+        ShowStatus(FormatText(FmtTwoStrings32, chosen->name, MsgFeelsBetter));
     } else {
-        ShowStatus(FormatText((int32_t)FmtUnaffected, chosen->name));
+        ShowStatus(FormatText(FmtUnaffected, chosen->name));
     }
     AddEffect(paladin, EF_LAID_ON_HANDS, LAID_ON_HANDS_TIME, 0, 0);
     ShowCharacterSheet();

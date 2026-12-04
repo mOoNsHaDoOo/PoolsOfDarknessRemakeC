@@ -37,12 +37,12 @@ void SpellPowerWordStun(void)
     struct SpellInfo *spell = &SpellTable[SPELL_POWER_WORD_STUN];
     uint8_t rounds;
     uint8_t level;
-    uint8_t *text;
+    char *text;
 
     AreaSpell = 1;
     target = FirstSpellTarget;
     rounds = stun_rounds(target->hp);
-    text = (uint8_t *)FormatText((int32_t)MsgIsStunned, EffectNames[EF_STUNNED]);
+    text = FormatText(MsgIsStunned, EffectNames[EF_STUNNED]);
     level = (uint8_t)SpellCasterLevel(SPELL_POWER_WORD_STUN, 1);
     ApplySpellEffect(target, spell->effect, rounds, level, 0, (int8_t)spell->save_kind, 0, text);
 }

@@ -27,14 +27,14 @@ void SpellDisintegrate(void)
     DamageType = DAMAGE_DISINTEGRATE;
     target = FirstSpellTarget;
     DamageAmount = 0xff;
-    TriggerEvent(9, (uint8_t *)&target);
+    TriggerEvent(9, &target);
     if (DamageAmount == 0) {
-        PlayerMessage(target, (uint8_t *)MsgUnaffected, 10, 1);
+        PlayerMessage(target, MsgUnaffected, 10, 1);
     } else if (SavingThrow(target, SAVE_VS_SPELL, 0)) {
-        PlayerMessage(target, (uint8_t *)MsgUnaffectedSaved, 10, 1);
+        PlayerMessage(target, MsgUnaffectedSaved, 10, 1);
     } else {
-        KnockOut(target, STATUS_DEAD, (int32_t)MsgDisintegrates);
+        KnockOut(target, STATUS_DEAD, MsgDisintegrates);
         while (target->items != NULL)
-            DestroyItem(target, (struct Player *)target->items);   /* (item) */
+            DestroyItem(target, target->items);
     }
 }

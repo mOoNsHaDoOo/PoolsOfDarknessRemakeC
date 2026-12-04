@@ -19,7 +19,7 @@ extern __far char MsgIsCharmed[];       /* $407EE */
 void SpellBurningHands(void)
 {
     ApplySpellToTargets(CastingSpell, 0, 0, (uint8_t)SpellCasterLevel(CastingSpell, 0), 9,
-                        (int32_t)NoMsgBurningHands);
+                        NoMsgBurningHands);
 }
 
 /*
@@ -38,13 +38,13 @@ void SpellCharmPerson(void)
         return;
     if ((target->race == RACE_MONSTER && target->creature_flags == 0) ||
         target->combat_size > 1) {
-        PlayerMessage(target, (uint8_t *)MsgCharmUnaffected, 10, 1);
+        PlayerMessage(target, MsgCharmUnaffected, 10, 1);
         return;
     }
     /* the caster level first, then the side (the original order) */
     level = (uint8_t)SpellCasterLevel(CastingSpell, 1);
     ApplySpellToTargets(CastingSpell, ((int8_t)CurrentPlayer->combat_side << 7) + level,
-                        1, 0, 0, (int32_t)MsgIsCharmed);
-    if (FindEffect(target, EF_CHARMED, (uint8_t *)&charm))
-        CallEffectHandler(EF_CHARMED, target, (Player *)charm, 0);
+                        1, 0, 0, MsgIsCharmed);
+    if (FindEffect(target, EF_CHARMED, &charm))
+        CallEffectHandler(EF_CHARMED, target, charm, 0);
 }

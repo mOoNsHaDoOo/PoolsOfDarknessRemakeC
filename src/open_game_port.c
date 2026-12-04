@@ -39,9 +39,9 @@ void StopMusicTask(void)
     MusicTaskRun = 0;
     while (MusicTaskAlive)
         ;
-    RemTask((int32_t)MusicTask);
-    FreeMem((int32_t)MusicTaskStack, MUSIC_STACK_SIZE);
-    FreeMem((int32_t)MusicTask, sizeof(struct TaskData));
+    RemTask(MusicTask);
+    FreeMem(MusicTaskStack, MUSIC_STACK_SIZE);
+    FreeMem(MusicTask, sizeof(struct TaskData));
 }
 
 /*
@@ -53,7 +53,7 @@ void GamePortQueueRead(void)
     GamePortRequest->command = CMD_READ;
     GamePortRequest->data = &JoyEvent;
     GamePortRequest->length = sizeof(struct JoyEvent);
-    SendIO((int32_t)GamePortRequest);
+    SendIO(GamePortRequest);
 }
 
 /*
@@ -63,7 +63,7 @@ void GamePortQueueRead(void)
  */
 void GamePortPoll(void)
 {
-    while ((int16_t)GetMsg((int32_t)GamePortRequest->reply_port)) {
+    while ((int16_t)GetMsg(GamePortRequest->reply_port)) {
         if (JoyEvent.code == IECODE_LBUTTON) {
             JoyButtonPressed = 1;
             JoyButtonDown = 1;
@@ -85,13 +85,13 @@ void CloseGamePort(void)
 
     if (!GamePortOpen)
         return;
-    AbortIO((int32_t)GamePortRequest);
+    AbortIO(GamePortRequest);
     GamePortRequest->command = GPD_SETCTYPE;
     GamePortRequest->length = 1;
     type = GPCT_NOCONTROLLER;
     GamePortRequest->data = &type;
-    DoIO((int32_t)GamePortRequest);
-    CloseDevice((int32_t)GamePortRequest);
+    DoIO(GamePortRequest);
+    CloseDevice(GamePortRequest);
     DeletePort(GamePortRequest->reply_port);
     DeleteStdIO(GamePortRequest);
     GamePortOpen = 0;
@@ -116,12 +116,12 @@ int32_t OpenGamePort(void)
         port = CreatePort(NULL, 0);
         if (port == NULL)
             return 0;
-        GamePortRequest = (struct IOStdRequest *)CreateStdIO(port);
+        GamePortRequest = CreateStdIO(port);
         if (GamePortRequest == NULL) {
             DeletePort(port);
             return 0;
         }
-        if ((int16_t)OpenDevice((int32_t)GamePortDeviceName, JOYSTICK_UNIT, (int32_t)GamePortRequest, 0)) {
+        if ((int16_t)OpenDevice(GamePortDeviceName, JOYSTICK_UNIT, GamePortRequest, 0)) {
             DeletePort(GamePortRequest->reply_port);
             DeleteStdIO(GamePortRequest);
             return 0;
@@ -130,7 +130,7 @@ int32_t OpenGamePort(void)
         GamePortRequest->length = 1;
         type = GPCT_ABSJOYSTICK;
         GamePortRequest->data = &type;
-        DoIO((int32_t)GamePortRequest);
+        DoIO(GamePortRequest);
         GamePortRequest->command = GPD_SETTRIGGER;
         GamePortRequest->length = sizeof(trigger);
         GamePortRequest->data = &trigger;
@@ -138,7 +138,7 @@ int32_t OpenGamePort(void)
         trigger.timeout = TRIGGER_TIMEOUT;
         trigger.x_delta = 1;
         trigger.y_delta = 1;
-        DoIO((int32_t)GamePortRequest);
+        DoIO(GamePortRequest);
         GamePortQueueRead();
         GamePortOpen = 1;
     }

@@ -31,7 +31,7 @@ enum { VIEW_ITEMS, VIEW_SPELLS, VIEW_TRADE, VIEW_VAULT_MONEY, VIEW_MONEY, VIEW_L
 #define STATUS_ANIMATED  1
 
 /* data without a name before (names given for this module) */
-extern uint8_t *ViewMenuText;           /* $7350E entries of the character view menu */
+extern char *ViewMenuText;              /* $7350E entries of the character view menu */
 
 /* the amount of one kind of money (0 platinum, 1 gems, 2 jewelry) */
 static uint16_t money_amount(struct Player *pl, int8_t kind)
@@ -56,7 +56,7 @@ void CharacterViewMenu(uint8_t *done)
     uint8_t choice = 0xff;
     uint8_t highlight;
     uint8_t count;                    /* entries added (MenuAddEntry) */
-    uint8_t has_spells;               /* also the "list not empty" flag of ChooseSpell */
+    int8_t has_spells;                /* also the "list not empty" flag of ChooseSpell */
     int8_t has_money;
     int16_t cursor;                    /* position in the spell list */
     uint8_t i;
@@ -99,17 +99,17 @@ void CharacterViewMenu(uint8_t *done)
         MenuAddEntry(VIEW_EXIT, &count);
 
         MenuSelection = highlight;
-        choice = ChooseMenu((int32_t)EmptyViewTitle, ViewMenuText, 0, 0);
+        choice = ChooseMenu(EmptyViewTitle, ViewMenuText, 0, 0);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             choice = VIEW_EXIT;
         highlight = MenuSelection;
         cursor = -1;
         switch (choice) {
         case VIEW_ITEMS:
-            DropItemToVault((int32_t)done);
+            DropItemToVault(done);
             break;
         case VIEW_SPELLS:
-            ChooseSpell(0, 0, (uint8_t *)&cursor, (int32_t)&has_spells);
+            ChooseSpell(0, 0, &cursor, &has_spells);
             break;
         case VIEW_TRADE:
             TradeMoney();
@@ -143,10 +143,10 @@ void CharacterViewMenu(uint8_t *done)
 static int8_t ask_lose(char *message, char *question)
 {
     PrintPlayerName(CurrentPlayer, 1, 21, 0);
-    TextColumn = (uint8_t)(StrLength((int32_t)CurrentPlayer->name) + 2);
+    TextColumn = (uint8_t)(StrLength(CurrentPlayer->name) + 2);
     TextRow = 21;
-    PrintTextBox(1, 21, 38, 22, 4, 0, 0, (uint8_t *)message);
-    return AskYesNo((uint8_t *)question);
+    PrintTextBox(1, 21, 38, 22, 4, 0, 0, message);
+    return AskYesNo(question);
 }
 
 /*
@@ -163,7 +163,7 @@ int8_t AskLoseScrollSpells(struct Item *item)
     int8_t allowed = 0;
 
     if (item->readied) {
-        ShowStatus((int32_t)MsgMustBeUnreadied);
+        ShowStatus(MsgMustBeUnreadied);
     } else if (!ItemHoldsSpells(item)) {
         allowed = 1;
     } else if (MARKED(item)) {
