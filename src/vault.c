@@ -169,20 +169,20 @@ int32_t ReadVault(int16_t file)
     failed = 0;
     last = NULL;
     for (; header.count != 0 && !failed; header.count--) {
-        SetMem((uint8_t *)&record, sizeof(record), 0);
+        SetMem(&record, sizeof(record), 0);
         if (FileRead(file, &record.type, ITEM_RECORD) != ITEM_RECORD)
             failed = 1;
         if (failed)
             continue;
         /* append a new item to the list */
         if (TreasureItems != NULL) {
-            PoolAlloc((uint8_t *)&last->next, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&last->next, sizeof(struct Item), &ItemPool);
             last = last->next;
         } else {
-            PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&TreasureItems, sizeof(struct Item), &ItemPool);
             last = TreasureItems;
         }
-        MoveMem((uint8_t *)&record, (uint8_t *)last, sizeof(struct Item));
+        MoveMem(&record, last, sizeof(struct Item));
         VaultHasItems = 1;
         count++;
         if (last->type != ITEM_CONTAINER)
@@ -190,15 +190,15 @@ int32_t ReadVault(int16_t file)
         /* the items inside follow the container */
         inner = last;
         for (LoopCounter = 1; LoopCounter <= (int16_t)last->quantity && !failed; LoopCounter++) {
-            SetMem((uint8_t *)&record, sizeof(record), 0);
+            SetMem(&record, sizeof(record), 0);
             if (FileRead(file, &record.type, ITEM_RECORD) != ITEM_RECORD)
                 failed = 1;
             if (failed) {
                 last->quantity = LoopCounter - 1;
             } else {
-                PoolAlloc((uint8_t *)&inner->contents, sizeof(struct Item), &ItemPool);
+                PoolAlloc(&inner->contents, sizeof(struct Item), &ItemPool);
                 inner = inner->contents;
-                MoveMem((uint8_t *)&record, (uint8_t *)inner, sizeof(struct Item));
+                MoveMem(&record, inner, sizeof(struct Item));
             }
         }
         count += last->quantity;
@@ -401,7 +401,7 @@ void DrawTextOnlyFrame(void)
 void ShowGenFrame(void)
 {
     SetPictureGroup(FRAME_GROUP);
-    LoadPicture((uint8_t *)GenFrameName, 1, 0, 0, &GenFramePicture);
+    LoadPicture(GenFrameName, 1, 0, 0, &GenFramePicture);
     DrawOnFrontScreen(0);
     ClearTextArea(1, 1, 38, 13);
     DrawResourcePicture(FRAME_RES, FRAME_RES, 1, FRAME_TOP);
@@ -422,9 +422,9 @@ void LoadFrame(int16_t frame)
 {
     if (frame == (int16_t)LoadedFrame)
         return;
-    LoadFrameLibrary(FRAME_GROUP, (uint8_t *)FrameFileName, frame + 1, RES_FRAME_ALT);
+    LoadFrameLibrary(FRAME_GROUP, FrameFileName, frame + 1, RES_FRAME_ALT);
     FreeResource(RES_FRAME);
-    LoadFrameLibrary(FRAME_GROUP, (uint8_t *)FrameFileName2, frame + 1, RES_FRAME);
+    LoadFrameLibrary(FRAME_GROUP, FrameFileName2, frame + 1, RES_FRAME);
     FreeResource(RES_FRAME_ALT);
     LoadedFrame = frame;
 }

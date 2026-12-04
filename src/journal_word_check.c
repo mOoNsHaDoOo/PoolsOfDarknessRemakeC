@@ -71,13 +71,13 @@ int8_t JournalWordCheck(void)
         ClearTextArea(4, 8, 38, 8);
         DecodeJournalWord(hint, q->hint);
         PrintAt(4, 8, 7, 0, hint);
-        strcpy(ProtectionTyped, (char *)InputTextLine(PromptJournalEnter, 9, 0, 20));
+        strcpy(ProtectionTyped, InputTextLine(PromptJournalEnter, 9, 0, 20));
         JournalAnswers[JA_ANSWERED] = 1;
     } while (ProtectionTries != MAX_TRIES &&
-             !StringsEqualNoCase((uint8_t *)ProtectionAnswer, (uint8_t *)ProtectionAnswer)); /* sic */
+             !StringsEqualNoCase(ProtectionAnswer, ProtectionAnswer)); /* sic */
 
     JournalAnswers[JA_CHECKING] = 1;
-    right = StringsEqualNoCase((uint8_t *)ProtectionAnswer, (uint8_t *)ProtectionAnswer) != 0;
+    right = StringsEqualNoCase(ProtectionAnswer, ProtectionAnswer) != 0;
     JournalAnswers[JA_CHECKED] = 1;
     return right;
 }

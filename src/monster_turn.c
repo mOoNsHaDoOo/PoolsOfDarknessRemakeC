@@ -98,7 +98,7 @@ int8_t MonsterTurn(struct Player *mon)
             Combatants.map->sight_through = 0;
             my_y = CombatantY(mon);
             my_x = CombatantX(mon);
-            if (LineOfSight(my_x, my_y, (uint8_t *)&target_x, &target_y,
+            if (LineOfSight(my_x, my_y, &target_x, &target_y,
                             &distance) &&
                 (distance >> 1) <= reach)
                 HasAmmunition = 1;

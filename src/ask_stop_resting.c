@@ -123,7 +123,7 @@ int8_t AskStopResting(int16_t show)
     while (!stop && (RestDays > 0 || RestHours > 0 || RestTensOfMinutes > 0 || RestMinutes > 0)) {
         if ((int8_t)show && PollKey()) {
             PrintRestTime(0);
-            if (AskYesNo((uint8_t *)MsgStopResting))
+            if (AskYesNo(MsgStopResting))
                 stop = 1;
             else
                 ClearStatusLine();

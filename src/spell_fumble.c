@@ -25,12 +25,12 @@ void SpellFumble(void)
     DamageType = 0x40;
     if (!SavingThrow(target, SAVE_VS_SPELL, 0)) {
         ApplySpellEffect(target, EF_BEFUDDLED, SpellDuration(SPELL_FUMBLE), 0, 0, 0, 0,
-                         (uint8_t *)MsgIsClumsy);
+                         MsgIsClumsy);
         if (FindEffect(target, EF_BEFUDDLED, &found))
             CallEffectHandler(EF_BEFUDDLED, target, NULL, 0);
     } else {
         ApplySpellEffect(target, EF_SLOWED, SpellDuration(SPELL_FUMBLE), 0, 0, 0, 0,
-                         (uint8_t *)MsgFumbleSlowed);
+                         MsgFumbleSlowed);
         if (FindEffect(target, EF_SLOWED, &found))
             CallEffectHandler(EF_SLOWED, target, NULL, 0);
     }

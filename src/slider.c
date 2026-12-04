@@ -508,8 +508,8 @@ void OpenInput(void)
     InputRequest->command = IND_ADDHANDLER;
     InputRequest->data = &InputInterrupt;
     DoIO(InputRequest);
-    PointerImage = (struct PointerSprite *)AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
-    BlankPointerData = (struct PointerSprite *)AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    PointerImage = AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    BlankPointerData = AllocMem(POINTER_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
     SetPointerImage(NULL);
     PointerShowCount = 1;
     HidePointer();

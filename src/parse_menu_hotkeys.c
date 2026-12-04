@@ -31,7 +31,7 @@ void ParseMenuHotkeys(char *text, char *hotkeys, uint8_t *count)
         if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))
             text[i] += 0x20;
         if (text[i] == HOTKEY_MARK) {
-            DeleteChars((uint8_t *)text, i + 1, 1);
+            DeleteChars(text, i + 1, 1);
             FormatTo(hotkeys, FmtAppendHotkey, hotkeys, (int8_t)text[i]);
             (*count)++;
         }

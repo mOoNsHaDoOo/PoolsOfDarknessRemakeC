@@ -59,7 +59,7 @@ void ParseCommandLine(struct PodStartupProcess *process, int32_t arg_length, cha
     } else
         name = DefaultProgramName;
     CmdLineSize = (int8_t)name->length + arg_length + 2;
-    CmdLineBuffer = (char *)AllocMem(CmdLineSize, 0);
+    CmdLineBuffer = AllocMem(CmdLineSize, 0);
     if (CmdLineBuffer == NULL)
         return;
     name_length = (int8_t)name->length;
@@ -166,7 +166,7 @@ void OpenToolWindow(struct PodStartupProcess *process, struct PodWBStartup *mess
     char *window;
     int32_t file;
 
-    IconBase = (void *)OpenLibrary(StrIconLibrary, 0);
+    IconBase = OpenLibrary(StrIconLibrary, 0);
     if (IconBase == NULL)
         return;
     icon = GetDiskObject(message->arg_list->name);

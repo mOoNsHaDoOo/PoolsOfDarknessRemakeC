@@ -40,8 +40,8 @@ void DeleteCharacterFile(struct Player *pl)
     char file_name[81];
 
     strcpy(file_name, pl->name);
-    MakeFileName((uint8_t *)file_name);
-    SetFileExtension((uint8_t *)file_name, ExtCharacter, 1);
+    MakeFileName(file_name);
+    SetFileExtension(file_name, ExtCharacter, 1);
     TryLoadFile(DISK_SAVE, file_name, ACCESS_DELETE, NULL);
 }
 
@@ -54,7 +54,8 @@ int8_t ReadCharacterFile(int16_t file)
 {
     struct Player *pl;
     int8_t error;
-    int32_t more;                  /* items (then effects) still to read */
+    int32_t more;                  /* items (then effects) still to read: the original keeps
+                                      the count, then the pointers read, in this integer */
     int16_t left;
     struct Item *it, *prev, *scroll, *gone;
     struct Effect *ef, *ef_gone;
@@ -77,15 +78,15 @@ int8_t ReadCharacterFile(int16_t file)
     prev = NULL;
     while (more != 0 && !error) {
         if (LoadTarget->items != NULL) {
-            PoolAlloc((uint8_t *)&it->next, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&it->next, sizeof(struct Item), &ItemPool);
             prev = it;
             it = it->next;
         } else {
-            PoolAlloc((uint8_t *)&LoadTarget->items, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&LoadTarget->items, sizeof(struct Item), &ItemPool);
             it = LoadTarget->items;
             prev = NULL;
         }
-        SetMem((uint8_t *)it, sizeof(struct Item), 0);
+        SetMem(it, sizeof(struct Item), 0);
         error = read_item(file, it);
         if (--left > 0)
             more = (int32_t)it;
@@ -115,9 +116,9 @@ int8_t ReadCharacterFile(int16_t file)
             for (LoopCounter = 1; LoopCounter <= (int16_t)it->quantity; LoopCounter++) {
                 if (error)
                     continue;
-                PoolAlloc((uint8_t *)&scroll->contents, sizeof(struct Item), &ItemPool);
+                PoolAlloc(&scroll->contents, sizeof(struct Item), &ItemPool);
                 scroll = scroll->contents;
-                SetMem((uint8_t *)scroll, sizeof(struct Item), 0);
+                SetMem(scroll, sizeof(struct Item), 0);
                 error = read_item(file, scroll);
                 scroll->next = NULL;
                 scroll->contents = NULL;
@@ -157,10 +158,10 @@ int8_t ReadCharacterFile(int16_t file)
         ef = NULL;
         while (more != 0 && !error) {
             if (LoadTarget->effects != NULL) {
-                PoolAlloc((uint8_t *)&ef->next, sizeof(struct Effect), &EffectPool);
+                PoolAlloc(&ef->next, sizeof(struct Effect), &EffectPool);
                 ef = ef->next;
             } else {
-                PoolAlloc((uint8_t *)&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
+                PoolAlloc(&LoadTarget->effects, sizeof(struct Effect), &EffectPool);
                 ef = LoadTarget->effects;
             }
             error = FileRead(file, ef, sizeof(struct Effect)) != sizeof(struct Effect);

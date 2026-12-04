@@ -36,10 +36,10 @@ void PrintArmorClass(struct Player *pl, int16_t column, int16_t row)
     char text[81];
     int16_t ac_below_zero = pl->armor_class - AC_ZERO;
 
-    strcpy(text, (char *)ByteToText(Abs(pl->armor_class - AC_ZERO)));
+    strcpy(text, ByteToText(Abs(pl->armor_class - AC_ZERO)));
     StrCat(text, MsgAcSpace);
     if (ac_below_zero > 0)
-        strcpy(text, (char *)FormatText(FmtNegativeAc, text));
+        strcpy(text, FormatText(FmtNegativeAc, text));
     PrintAt((uint8_t)column, (uint8_t)row, COLOUR_NORMAL, 0, text);
 }
 
@@ -56,7 +56,7 @@ void PrintHitPoints(struct Player *pl, int16_t column, int16_t row, int16_t high
     colour = (pl->hp < pl->hp_max) ? COLOUR_HURT : COLOUR_NORMAL;
     if ((int8_t)highlight)
         colour = COLOUR_HIGHLIGHT;
-    strcpy(text, (char *)ByteToText(pl->hp));
+    strcpy(text, ByteToText(pl->hp));
     PrintAt((uint8_t)column, (uint8_t)row, colour, 0, text);
     if ((int8_t)show_max) {
         length = (uint8_t)StrLength(text);
@@ -81,7 +81,7 @@ void ShowCombatantPanel(struct Player *pl)
     RedrawCombatPanel = 0;
     ClearTextArea(PANEL_LEFT, 1, PANEL_RIGHT, 0x15);
     row = 1;
-    PlayerMessage(pl, (uint8_t *)MsgPanelBlank, row, 0);
+    PlayerMessage(pl, MsgPanelBlank, row, 0);
     row++;
     PrintAt(PANEL_LEFT, row + 1, COLOUR_NORMAL, 0, MsgPanelHitpoints);
     PrintHitPoints(pl, 0x21, row + 1, 0, 0);
@@ -94,7 +94,7 @@ void ShowCombatantPanel(struct Player *pl)
         row += 2;
         PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl, weapon, 0, 0, 0, 0);
         PrintTextBox(PANEL_LEFT, row + 1, PANEL_RIGHT, row + 3, COLOUR_NORMAL, 0, 1,
-                     (uint8_t *)pl->readied[0]->name);
+                     pl->readied[0]->name);
     }
     row = TextRow + 1;
     if (!pl->active)

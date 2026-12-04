@@ -444,7 +444,7 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
     case ATTACK_HELPLESS: strcpy(text, MsgSlaysHelpless); break;
     default:              strcpy(text, MsgAttacks);       break;
     }
-    PlayerMessage(attacker, (uint8_t *)text, 10, 0);
+    PlayerMessage(attacker, text, 10, 0);
     row = 12;
     PrintPlayerName(defender, 0x17, row, 0);
     row++;
@@ -458,26 +458,26 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
             strcpy(text, MsgOneCruelBlow);
         } else {
             number = ByteToText(shown_damage);
-            strcpy(text, (char *)FormatText(FmtHittingFor, text, number));
+            strcpy(text, FormatText(FmtHittingFor, text, number));
             if (shown_damage == 1)
-                strcpy(text, (char *)FormatText(FmtPoint, text));
+                strcpy(text, FormatText(FmtPoint, text));
             else
-                strcpy(text, (char *)FormatText(FmtPoints, text));
-            strcpy(text, (char *)FormatText(FmtOfDamage, text));
+                strcpy(text, FormatText(FmtPoints, text));
+            strcpy(text, FormatText(FmtOfDamage, text));
         }
         UpdateDyingStatus(defender, damage);
     } else {
-        strcpy(text, (char *)FormatText(FmtAndMisses, text));
+        strcpy(text, FormatText(FmtAndMisses, text));
     }
     if (defender->status != STATUS_GONE)
-        PrintTextBox(0x17, row, 0x26, row + 3, 10, 0, 1, (uint8_t *)text);
+        PrintTextBox(0x17, row, 0x26, row + 3, 10, 0, 1, text);
 
     row = TextRow + 1;
     if (damage != 0) {
         defender->turn->can_cast = 0;
         if (defender->turn->spell != 0) {
             WaitShort();
-            PlayerMessage(defender, (uint8_t *)MsgLostASpell, 12, 1);
+            PlayerMessage(defender, MsgLostASpell, 12, 1);
             MarkSpellCast(defender, defender->turn->spell);
             ResetCombatTurn(defender);
         } else {
@@ -488,14 +488,14 @@ void DealDamage(struct Player *attacker, struct Player *defender, int16_t kind, 
     }
 
     if (!defender->active) {
-        PlayerMessage(defender, (uint8_t *)MsgGoesDown, row, 0);
+        PlayerMessage(defender, MsgGoesDown, row, 0);
         if (!(defender->creature_flags2 & CF2_NO_DEATH_TEXT)) {
             row += 2;
             if (defender->status == STATUS_DYING)
                 PrintAt(0x17, row, 10, 0, MsgAndIsDying);
             else if (defender->status == STATUS_DEAD || defender->status == STATUS_GONE ||
                      defender->status == STATUS_PETRIFIED)
-                PlayerMessage(defender, (uint8_t *)MsgIsKilled, row, 0);
+                PlayerMessage(defender, MsgIsKilled, row, 0);
             row += 2;
         }
         DropEffects(defender);

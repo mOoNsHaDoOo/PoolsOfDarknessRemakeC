@@ -136,7 +136,7 @@ void ParseTrailingNumberU(char *text, uint32_t *value, uint16_t *digits_at)
     uint16_t part;
 
     *value = 0;
-    for (p = (char *)FindCharPtr((uint8_t *)text, '\0') - 1; p >= text; p--) {
+    for (p = FindCharPtr(text, '\0') - 1; p >= text; p--) {
         if (!IsDigitChar(*p)) {
             *digits_at = (uint16_t)strlen(text) - digits - 1;
             return;
@@ -161,7 +161,7 @@ void ParseTrailingNumber(char *text, int32_t *value, uint16_t *digits_at)
     int32_t part;
 
     *value = 0;
-    for (p = (char *)FindCharPtr((uint8_t *)text, '\0') - 1; p >= text; p--) {
+    for (p = FindCharPtr(text, '\0') - 1; p >= text; p--) {
         if (!IsDigitChar(*p)) {
             *digits_at = (uint16_t)strlen(text) - digits - 1;
             return;

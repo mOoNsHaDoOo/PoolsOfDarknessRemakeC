@@ -37,7 +37,7 @@ void ComputeRestTime(uint8_t *result)
     RestMinutes       = minutes % 10;
 
     *result = (uint8_t)AskStopResting(1);
-    SetMem((uint8_t *)&RestTimeField, sizeof(RestTimeField), 0);
+    SetMem(&RestTimeField, sizeof(RestTimeField), 0);
     ShowPositionLine();
 }
 
@@ -84,7 +84,7 @@ void MemorizeMenu(void)
 
     if (!CanUseMagicHere(MAGIC_MEMORIZE)) {
         if (CurrentPlayer->active)
-            PlayerMessage(CurrentPlayer, (uint8_t *)MsgCannotMemorize2, 10, 1);
+            PlayerMessage(CurrentPlayer, MsgCannotMemorize2, 10, 1);
         return;
     }
 
@@ -109,7 +109,7 @@ void MemorizeMenu(void)
     while (!done) {
         done = !ShowSpellsLeftTable();
         if (done) {
-            PlayerMessage(CurrentPlayer, (uint8_t *)MsgCannotMemorize, 10, 1);
+            PlayerMessage(CurrentPlayer, MsgCannotMemorize, 10, 1);
             continue;
         }
         spell = ChooseSpell(1, 2, &cursor, &listed);

@@ -75,21 +75,21 @@ void TradeMoney(void)
                     continue;
                 lines++;
                 if (list == NULL) {
-                    PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+                    PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                     list->next = NULL;
                 } else {
                     line = list;
-                    PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+                    PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                     list->next = line;
                 }
-                strcpy(number, (char *)WordToText(COINS(CurrentPlayer, n)));
+                strcpy(number, WordToText(COINS(CurrentPlayer, n)));
                 pad = COIN_COLUMN - strlen(CoinNames[n]);
                 pad -= strlen(number);
                 strcpy(spaces, EmptyCoinText);
                 for (i = 1; i <= pad; i++)
-                    strcpy(spaces, (char *)FormatText(FmtAddSpace, spaces));
-                strcpy(list->text, (char *)FormatText(FmtCoinLine, CoinNames[n], spaces,
-                                                      number, 0L));
+                    strcpy(spaces, FormatText(FmtAddSpace, spaces));
+                strcpy(list->text, FormatText(FmtCoinLine, CoinNames[n], spaces,
+                                              number, 0L));
                 list->header = 0;
             }
             head = list;
@@ -105,9 +105,9 @@ void TradeMoney(void)
             } else {
                 strcpy(prompt, EmptyCoinText2);
                 coin = ParseCoinType(line->text, prompt);
-                strcpy(prompt, (char *)FormatText(FmtCoinPrompt, TextHowMuch, prompt,
-                                                  TextWillYouTrade));
-                amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), (uint8_t *)prompt, 10);
+                strcpy(prompt, FormatText(FmtCoinPrompt, TextHowMuch, prompt,
+                                          TextWillYouTrade));
+                amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, 10);
                 GiveMoney(&CurrentPlayer, &to, (uint32_t)amount, coin);
                 list_done = 1;
                 all_given = 1;

@@ -64,7 +64,7 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
         ImportPath = PathSecretDrawer;
         if (!ScanDiskDirFirst(0, ImportPath, pattern, 1, 0)) {
             MenuInitEntries(1);
-            if (ChooseMenu(MsgPlaceSecretDisk, (uint8_t *)OkExitMenuText, 0, 0) == ENTRY_EXIT)
+            if (ChooseMenu(MsgPlaceSecretDisk, OkExitMenuText, 0, 0) == ENTRY_EXIT)
                 return;
             ImportPath = PathDf0Save;
             ScanDiskDirFirst(0, ImportPath, pattern, 1, 0);
@@ -79,8 +79,8 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
     first = 1;
     do {
         if (first) {
-            PoolAlloc((uint8_t *)&name_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
-            PoolAlloc((uint8_t *)&file_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&name_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&file_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
             if (file_line == NULL) {
                 *names = NULL;
                 *files = NULL;
@@ -90,8 +90,8 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
             *names = name_line;
             first = 0;
         } else {
-            PoolAlloc((uint8_t *)&name_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
-            PoolAlloc((uint8_t *)&file_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&name_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&file_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
             if (file_line->next == NULL) {
                 /* out of lines: the first ones are used again */
                 name_line->next = *names;
@@ -102,8 +102,8 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
             name_line = name_line->next;
             file_line = file_line->next;
         }
-        SetMem((uint8_t *)name_line, sizeof(struct TextLine), 0);
-        SetMem((uint8_t *)file_line, sizeof(struct TextLine), 0);
+        SetMem(name_line, sizeof(struct TextLine), 0);
+        SetMem(file_line, sizeof(struct TextLine), 0);
         strcpy(file_line->text, file_name);
         CharNameDest = name_line;
         switch (CharacterSource) {

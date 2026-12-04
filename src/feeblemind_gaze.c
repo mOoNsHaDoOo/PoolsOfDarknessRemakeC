@@ -55,7 +55,7 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
 
     DamageType = DMG_GAZE;
-    PlayerMessage(pl, (uint8_t *)MsgGazes2, 10, 0);
+    PlayerMessage(pl, MsgGazes2, 10, 0);
     LoadMissileFrames(MISSILE_GAZE);
     to_y = CombatantY(ActionTarget);
     to_x = CombatantX(ActionTarget);
@@ -65,5 +65,5 @@ void FeeblemindGaze(struct Player *pl, struct Effect *ef, int16_t removing)
     if (!SavingThrow(ActionTarget, SAVE_VS_SPELL, 0) &&
         !FindEffect(ActionTarget, EF_MIND_PROTECTED, &found))
         ApplySpellEffect(ActionTarget, EF_CONFUSED, RollDice(1, 10) + 2, (int8_t)pl->combat_side,
-                         1, 1, 0, (uint8_t *)MsgStaresBlankly);
+                         1, 1, 0, MsgStaresBlankly);
 }

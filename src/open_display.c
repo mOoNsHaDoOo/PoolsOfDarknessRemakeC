@@ -35,7 +35,7 @@ void SetColourMode(int16_t mode)
  * title bar no more; black colours while it is drawn */
 static void open_game_screen(int16_t n)
 {
-    GameScreen[n] = (struct DisplayScreen *)OpenScreen(&ScreenSetups[n].new_screen);
+    GameScreen[n] = OpenScreen(&ScreenSetups[n].new_screen);
     ScreenPlanes[n][0] = GameScreen[n]->bitmap.planes[0];
     ScreenPlanes[n][1] = GameScreen[n]->bitmap.planes[1];
     ScreenPlanes[n][2] = GameScreen[n]->bitmap.planes[2];
@@ -54,14 +54,14 @@ static void open_game_screen(int16_t n)
  */
 void OpenDisplay(void)
 {
-    GfxBase = (void *)OpenLibrary(GraphicsLibName, 0);
-    IntuitionBase = (void *)OpenLibrary(IntuitionLibName, 0);
+    GfxBase = OpenLibrary(GraphicsLibName, 0);
+    IntuitionBase = OpenLibrary(IntuitionLibName, 0);
     if (Colours32) {
         ScreenSetups[0].new_screen.depth = 5;
         ScreenSetups[1].new_screen.depth = 5;
     }
     open_game_screen(0);
-    ScreenWindow0 = (void *)OpenWindow(&ScreenSetups[0].new_window);
+    ScreenWindow0 = OpenWindow(&ScreenSetups[0].new_window);
     ClearMenuStrip(ScreenWindow0);
     ScreenRowWords = SCREEN_ROW_WORDS;
     NarrowRows = 1;
@@ -72,7 +72,7 @@ void OpenDisplay(void)
     LoadRGB4(&GameScreen[0]->viewport, Palette, COLOUR_COUNT);
 
     open_game_screen(1);
-    ScreenWindow1 = (void *)OpenWindow(&ScreenSetups[1].new_window);
+    ScreenWindow1 = OpenWindow(&ScreenSetups[1].new_window);
     ClearMenuStrip(ScreenWindow1);
     SelectDrawBuffer(0);
     FillScreenColour(0);

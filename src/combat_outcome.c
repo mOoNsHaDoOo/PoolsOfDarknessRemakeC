@@ -394,7 +394,7 @@ void ShowCombatResults(int32_t experience)
         }
     }
     FormatTo(number, FmtResultLong, experience);
-    strcpy(line, (char *)FormatText(FmtExperience, MsgEachReceives, experience));
+    strcpy(line, FormatText(FmtExperience, MsgEachReceives, experience));
     if (!GameVars->no_combat_xp) {
         PrintAt(1, 5, 10, 0, line);
         PrintAt(1, 7, 10, 0, MsgExperiencePts);

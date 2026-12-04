@@ -26,13 +26,13 @@ static struct TextLine *insert_line_before(struct TextLine *line)
 
     prev = SpellMenuList;
     if (prev == line) {
-        PoolAlloc((uint8_t *)&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+        PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
         added->next = line;
         SpellMenuList = added;
     } else {
         while (prev->next != line)
             prev = prev->next;
-        PoolAlloc((uint8_t *)&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+        PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
         added->next = prev->next;
         prev->next = added;
     }
@@ -56,7 +56,7 @@ void InsertSpellEntry(int16_t entry)
 
     if (SpellMenuList == NULL) {
         ClearMem(SpellListCounts, 0x97);
-        PoolAlloc((uint8_t *)&line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+        PoolAlloc(&line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
         line->next = NULL;
         SpellMenuList = line;
         index = 0;
@@ -91,11 +91,11 @@ void InsertSpellEntry(int16_t entry)
         strcpy(line->text, MsgSelectedMark2);
     else
         strcpy(line->text, MsgSpellIndent2);
-    strcpy(line->text, (char *)FormatText(FmtSpellLine2, line->text, SpellNames[spell]));
+    strcpy(line->text, FormatText(FmtSpellLine2, line->text, SpellNames[spell]));
     line->header = 0;
     if (SpellListCounts[index] > 1)
-        strcpy(line->text, (char *)FormatText(FmtSpellCount, line->text,
-                                              ByteToText(SpellListCounts[index])));
+        strcpy(line->text, FormatText(FmtSpellCount, line->text,
+                                      ByteToText(SpellListCounts[index])));
 
     if (SpellMenuIds[index] != spell) {
         carry = SpellMenuIds[index];

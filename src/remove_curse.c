@@ -28,7 +28,7 @@ void RemoveCurse(void)
     int8_t ability;
 
     if (CureEffect(FirstSpellTarget, EF_CURSE_2B)) {
-        ShowCombatHit(FirstSpellTarget, 1, (uint8_t *)MsgUncursed);
+        ShowCombatHit(FirstSpellTarget, 1, MsgUncursed);
         return;
     }
     found = 0;
@@ -46,5 +46,5 @@ void RemoveCurse(void)
         }
     }
     if (found)
-        ShowCombatHit(FirstSpellTarget, 1, (uint8_t *)MsgItemUncursed);
+        ShowCombatHit(FirstSpellTarget, 1, MsgItemUncursed);
 }

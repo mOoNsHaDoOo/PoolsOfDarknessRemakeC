@@ -42,17 +42,17 @@ void InitSound(void)
     int16_t i;
 
     AllocSampleBuffer();
-    AudioRequest = (struct PodIOAudio *)AllocMem(sizeof(struct PodIOAudio),
-                                                 MEMF_PUBLIC_CHIP_CLEAR);
+    AudioRequest = AllocMem(sizeof(struct PodIOAudio),
+                            MEMF_PUBLIC_CHIP_CLEAR);
     AudioRequest->reply_port = CreatePort(NULL, 0);
     OpenAudio();
-    ToneWaveform = (uint8_t *)AllocMem(SHORT_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
+    ToneWaveform = AllocMem(SHORT_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(ToneWaveShortData, ToneWaveform, SHORT_WAVE);
-    ToneWaveMid = (uint8_t *)AllocMem(MID_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
+    ToneWaveMid = AllocMem(MID_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(ToneWaveMidData, ToneWaveMid, MID_WAVE);
-    ToneWaveLong = (uint8_t *)AllocMem(LONG_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
+    ToneWaveLong = AllocMem(LONG_WAVE, MEMF_PUBLIC_CHIP_CLEAR);
     MoveMem(ToneWaveLongData, ToneWaveLong, LONG_WAVE);
-    NoiseWave = (uint8_t *)AllocMem(NOISE_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
+    NoiseWave = AllocMem(NOISE_SIZE, MEMF_PUBLIC_CHIP_CLEAR);
     for (i = 0; i < NOISE_SIZE; i++)
         NoiseWave[i] = RandomBelow(0x100);
     for (i = 0; i < 4; i++) {

@@ -451,7 +451,7 @@ int8_t DualClassMenu(Player *pl)
 
     /* the menu: a title line, then the classes he qualifies for */
     DualClassCount = RaceClassLists[(int8_t)pl->race].count;
-    PoolAlloc((uint8_t *)&DualClassMenuList, sizeof(TextLine), (struct MemPool *)TextListPool);
+    PoolAlloc(&DualClassMenuList, sizeof(TextLine), (struct MemPool *)TextListPool);
     DualClassLine = DualClassMenuList;
     DualClassLine->next = NULL;
     DualClassLine->header = 1;
@@ -460,7 +460,7 @@ int8_t DualClassMenu(Player *pl)
     for (LoopCounter = 1; LoopCounter <= DualClassCount; LoopCounter++) {
         cls = RaceClassLists[(int8_t)pl->race].cls[LoopCounter - 1];
         if (CanDualClassTo((int8_t)cls, pl)) {
-            PoolAlloc((uint8_t *)&DualClassLine->next, sizeof(TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&DualClassLine->next, sizeof(TextLine), (struct MemPool *)TextListPool);
             DualClassLine = DualClassLine->next;
             DualClassLine->next = NULL;
             DualClassLine->header = 0;
@@ -482,7 +482,7 @@ int8_t DualClassMenu(Player *pl)
         MenuInitEntries(1);
         DualClassChoice = ListMenu(TextDualClassTitle, TextDualClassExit, 1, 2, 0x26,
                                    0x16, DualClassMenuList, DualClassFirst, 0,
-                                   (uint8_t *)&DualClassRedraw, &DualClassEntries,
+                                   &DualClassRedraw, &DualClassEntries,
                                    &DualClassLine);
         if ((SpecialChoiceFlag && DualClassChoice == KEY_ESC) || DualClassChoice == 1)
             return CLASS_NONE;
@@ -494,7 +494,7 @@ int8_t DualClassMenu(Player *pl)
     pl->experience = 0;
     pl->attacks_base[0] = 2;
     for (new_class = 0; new_class <= 6; new_class++) {
-        if (StringsEqualNoCase((uint8_t *)ClassNames[new_class], (uint8_t *)DualClassLine->text))
+        if (StringsEqualNoCase(ClassNames[new_class], DualClassLine->text))
             break;
     }
     MenuFree(&DualClassMenuList);

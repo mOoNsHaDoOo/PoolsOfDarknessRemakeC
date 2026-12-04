@@ -112,7 +112,7 @@ void RedrawScreen(void)
         break;
     case GM_CAMP:
         DrawExploreFrame();
-        LoadPicFile((uint8_t *)MsgPicCamp, 0x80, 0, &EventPicture);
+        LoadPicFile(MsgPicCamp, 0x80, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
         ShowPositionLine();
@@ -131,7 +131,7 @@ void RedrawScreen(void)
         break;
     case GM_AFTER_COMBAT:
         DrawExploreFrame();
-        LoadPicFile((uint8_t *)MsgPicAfterCombat, 0x81, 0, &EventPicture);
+        LoadPicFile(MsgPicAfterCombat, 0x81, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         ShowPartyList(CurrentPlayer);
         EventPictureShown = 1;
@@ -157,14 +157,14 @@ void ShowPositionLine(void)
     line[0] = '\0';
     x = PartyX;
     y = PartyY;
-    TwoDigits(GameVars->minutes_tens * 10 + GameVars->minutes, (uint8_t *)minutes);
-    TwoDigits(GameVars->hours, (uint8_t *)hours);
+    TwoDigits(GameVars->minutes_tens * 10 + GameVars->minutes, minutes);
+    TwoDigits(GameVars->hours, hours);
     if (!GameVars->hide_coords)
         FormatTo(line, FmtCoordinates, (uint16_t)x, (uint16_t)y);
-    strcpy(line, (char *)FormatText(FmtCoordsFacing, line,
-                                    DirectionNames[PartyFacing].text, MsgFacingSpace));
+    strcpy(line, FormatText(FmtCoordsFacing, line,
+                            DirectionNames[PartyFacing].text, MsgFacingSpace));
     StrCat(line, MsgPositionSpace);
-    strcpy(line, (char *)FormatText(FmtPositionTime, line, hours, minutes));
+    strcpy(line, FormatText(FmtPositionTime, line, hours, minutes));
     ClearTextArea(STATUS_LINE_LEFT, STATUS_LINE_ROW, 0x26, STATUS_LINE_ROW);
     if (GameMode == GM_CAMP)
         PrintAt(STATUS_LINE_LEFT, STATUS_LINE_ROW, 10, 0,

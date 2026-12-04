@@ -112,7 +112,7 @@ void EclCompare(void)
 
     EclReadOperands(2);
     if (EclOperandType[1] >= OPERAND_STRING || EclOperandType[2] >= OPERAND_STRING) {
-        SetStringCompareFlags((uint8_t *)EclStrings[1], (uint8_t *)EclStrings[2]);
+        SetStringCompareFlags(EclStrings[1], EclStrings[2]);
     } else {
         a = EclEvalOperand(1);
         b = EclEvalOperand(2);
@@ -189,7 +189,7 @@ void EclSave(void)
         value = EclEvalOperand(1);
         EclWriteVar(target, value, EclOperandType[2]);
     } else {
-        EclWriteStringVar(target, (uint8_t *)EclStrings[1]);
+        EclWriteStringVar(target, EclStrings[1]);
     }
 }
 
@@ -292,7 +292,7 @@ void EclLoadMonster(void)
     icons = (uint8_t)EclEvalOperand(3);
 
     last = PartyList;
-    LoadCombatSprites((uint8_t *)NameCPic, icons, NextMonsterIconSlot);
+    LoadCombatSprites(NameCPic, icons, NextMonsterIconSlot);
     monster->icon_slot = NextMonsterIconSlot;
     while (last->next != NULL)
         last = last->next;
@@ -302,7 +302,7 @@ void EclLoadMonster(void)
     LoadedMonsterCount++;
 
     for (n++; n <= count && LoadedMonsterCount < MAX_COMBATANTS; ) {
-        PoolAlloc((uint8_t *)&copy, sizeof(struct Player), &PlayerPool);
+        PoolAlloc(&copy, sizeof(struct Player), &PlayerPool);
         last->next = copy;
         last = last->next;
         *last = *monster;
@@ -315,7 +315,7 @@ void EclLoadMonster(void)
         /* items: each copy goes to the front of the list */
         for (; proto_items != NULL; proto_items = proto_items->next) {
             rest_items = last->items;
-            PoolAlloc((uint8_t *)&last->items, sizeof(struct Item), &ItemPool);
+            PoolAlloc(&last->items, sizeof(struct Item), &ItemPool);
             *last->items = *proto_items;
             last->items->next = rest_items;
         }
@@ -323,7 +323,7 @@ void EclLoadMonster(void)
 
         for (; proto_effects != NULL; proto_effects = proto_effects->next) {
             rest_effects = last->effects;
-            PoolAlloc((uint8_t *)&last->effects, sizeof(struct Effect), &EffectPool);
+            PoolAlloc(&last->effects, sizeof(struct Effect), &EffectPool);
             *last->effects = *proto_effects;
             last->effects->next = rest_effects;
         }

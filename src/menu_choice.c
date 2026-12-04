@@ -217,12 +217,12 @@ int8_t ModifyMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn) {
         AddUiGadget(5, 0x1f64, 0x1f40, 4, 0x50, 0x14,
-                      5, 0x1f68, 0x1f40, 4, 0x50, 0x14,
-                      5, 0x1f6c, 0x1f40, 4, 0x50, 0x14,
-                      5, 0x1f70, 0x1f40, 4, 0x50, 0x14,
-                      5, 0x1f74, 0x1f40, 4, 0x50, 0x14,
-                      5, 0x1f78, 0x1f40, 4, 0x50, 0x14,
-                      5, 0x1f44, 0x1f40, 4, 0x50, 0x14, 0);
+                    5, 0x1f68, 0x1f40, 4, 0x50, 0x14,
+                    5, 0x1f6c, 0x1f40, 4, 0x50, 0x14,
+                    5, 0x1f70, 0x1f40, 4, 0x50, 0x14,
+                    5, 0x1f74, 0x1f40, 4, 0x50, 0x14,
+                    5, 0x1f78, 0x1f40, 4, 0x50, 0x14,
+                    5, 0x1f44, 0x1f40, 4, 0x50, 0x14, 0);
         if (IsModifyingNewCharacter())
             AddUiGadget(0x11, 0);
         AddUiGadget(5, 0x1f4c, 0x1f90, 4, 0x50, 0x14, 0);
@@ -264,14 +264,14 @@ int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
         AddUiGadget(5, x * CELL + 0x1f44, 0x1f40, 0xc, y * CELL + 4, 0x29, 9, 0x14,
-                      5, 0x1f40, y * CELL + 0x1f44, x * CELL + 2, 0xc, 0x29, 0xb, 0x14,
-                      5, x * CELL + 0x1f44, y * CELL + 0x1f4e, 0xc, (6 - y) * CELL + 6, 0x29, 5, 0x14,
-                      5, x * CELL + 0x1f52, y * CELL + 0x1f42, (6 - x) * CELL + 4, 0xc, 0x29, 7, 0x14, 0);
+                    5, 0x1f40, y * CELL + 0x1f44, x * CELL + 2, 0xc, 0x29, 0xb, 0x14,
+                    5, x * CELL + 0x1f44, y * CELL + 0x1f4e, 0xc, (6 - y) * CELL + 6, 0x29, 5, 0x14,
+                    5, x * CELL + 0x1f52, y * CELL + 0x1f42, (6 - x) * CELL + 4, 0xc, 0x29, 7, 0x14, 0);
     if (MenuBarDrawn)
         AddUiGadget(5, 0x1f40, 0x1f40, x * CELL + 4, y * CELL + 4, 0x29, 0xa, 0x14,
-                      5, 0x1f40, y * CELL + 0x1f50, x * CELL + 4, (6 - y) * CELL + 4, 0x29, 4, 0x14,
-                      5, x * CELL + 0x1f50, y * CELL + 0x1f50, (6 - x) * CELL + 4, (6 - y) * CELL + 4, 0x29, 6, 0x14,
-                      5, x * CELL + 0x1f50, 0x1f40, (6 - x) * CELL + 4, y * CELL + 4, 0x29, 8, 0x14, 0);
+                    5, 0x1f40, y * CELL + 0x1f50, x * CELL + 4, (6 - y) * CELL + 4, 0x29, 4, 0x14,
+                    5, x * CELL + 0x1f50, y * CELL + 0x1f50, (6 - x) * CELL + 4, (6 - y) * CELL + 4, 0x29, 6, 0x14,
+                    5, x * CELL + 0x1f50, 0x1f40, (6 - x) * CELL + 4, y * CELL + 4, 0x29, 8, 0x14, 0);
     if (MenuBarDrawn)
         AddUiGadget(7, CombatMenuSpaceKey, 0);
     SetMenuMode(MODE_MAP);
@@ -296,13 +296,13 @@ int8_t TargetMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t p
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
         AddUiGadget(5, 0x1f44, 0x1f40, 0x54, 4, 0x29, 9, 0x14, 0x22, TargetMapClickHandler,
-                      5, 0x1f40, 0x1f44, 4, 0x54, 0x29, 0xb, 0x14, 0x22, TargetMapClickHandler,
-                      5, 0x1f44, 0x1f98, 0x54, 8, 0x29, 5, 0x14, 0x22, TargetMapClickHandler,
-                      5, 0x1f98, 0x1f44, 0xc, 0x54, 0x29, 7, 0x14, 0x22, TargetMapClickHandler,
-                      0);
+                    5, 0x1f40, 0x1f44, 4, 0x54, 0x29, 0xb, 0x14, 0x22, TargetMapClickHandler,
+                    5, 0x1f44, 0x1f98, 0x54, 8, 0x29, 5, 0x14, 0x22, TargetMapClickHandler,
+                    5, 0x1f98, 0x1f44, 0xc, 0x54, 0x29, 7, 0x14, 0x22, TargetMapClickHandler,
+                    0);
     if (MenuBarDrawn)
         AddUiGadget(5, 0x1f44, 0x1f44, 0x54, 0x54, 0x29, 0x1c, 0x14, 0x22,
-                      TargetMapClickHandler, 0);
+                    TargetMapClickHandler, 0);
     return WaitMenuChoice((int8_t)pic_id, words);
 }
 
@@ -377,9 +377,9 @@ int8_t ExploreMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t 
     AddPartyListGadget(PartyListX, PartyListY);
     if (MenuBarDrawn)
         AddUiGadget(5, 0x1f40, 0x1f40, 0x32, 0x14, 0x29, 0x1a, 0x14,
-                      5, 0x1f40, 0x1f54, 0x32, 0x1c, 0x29, 0xb, 0x14,
-                      5, 0x1f40, 0x1f70, 0x32, 0x14, 0x29, 0x19, 0x14,
-                      5, 0x1f72, 0x1f40, 0x1e, 0x44, 0x29, 0x1b, 0x14, 0);
+                    5, 0x1f40, 0x1f54, 0x32, 0x1c, 0x29, 0xb, 0x14,
+                    5, 0x1f40, 0x1f70, 0x32, 0x14, 0x29, 0x19, 0x14,
+                    5, 0x1f72, 0x1f40, 0x1e, 0x44, 0x29, 0x1b, 0x14, 0);
     return WaitMenuChoice((int8_t)pic_id, words);
 }
 
@@ -401,14 +401,14 @@ int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
         AddUiGadget(5, x + 0x1f42, 0x1f3f, 6, y + 3, 0x29, 9, 0x14,
-                      5, 0x1f3f, y + 0x1f42, x + 3, 6, 0x29, 0xb, 0x14,
-                      5, x + 0x1f42, y + 0x1f48, 6, 0xff - y, 0x29, 5, 0x14,
-                      5, x + 0x1f48, y + 0x1f42, 0xff - x, 6, 0x29, 7, 0x14, 0);
+                    5, 0x1f3f, y + 0x1f42, x + 3, 6, 0x29, 0xb, 0x14,
+                    5, x + 0x1f42, y + 0x1f48, 6, 0xff - y, 0x29, 5, 0x14,
+                    5, x + 0x1f48, y + 0x1f42, 0xff - x, 6, 0x29, 7, 0x14, 0);
     if (MenuBarDrawn)
         AddUiGadget(5, 0x1f3f, 0x1f3f, x + 3, y + 3, 0x29, 0xa, 0x14,
-                      5, 0x1f3f, y + 0x1f48, x + 3, 0xff - y, 0x29, 4, 0x14,
-                      5, x + 0x1f48, y + 0x1f48, 0xff - x, 0xff - y, 0x29, 6, 0x14,
-                      5, x + 0x1f48, 0x1f3f, 0xff - x, y + 3, 0x29, 8, 0x14, 0);
+                    5, 0x1f3f, y + 0x1f48, x + 3, 0xff - y, 0x29, 4, 0x14,
+                    5, x + 0x1f48, y + 0x1f48, 0xff - x, 0xff - y, 0x29, 6, 0x14,
+                    5, x + 0x1f48, 0x1f3f, 0xff - x, y + 3, 0x29, 8, 0x14, 0);
     if (MenuBarDrawn)
         AddUiGadget(5, x + 0x1f42, y + 0x1f42, 6, 6, 0x29, 3, 0);
     return WaitMenuChoice((int8_t)pic_id, words);

@@ -266,7 +266,7 @@ static void init_pool(struct MemPool *pool, int16_t count, uint16_t size)
 {
     pool->blocks = count;
     pool->block_size = size;
-    pool->base = (uint8_t *)AllocBlockShort(count * size);
+    pool->base = AllocBlockShort(count * size);
 }
 
 /*

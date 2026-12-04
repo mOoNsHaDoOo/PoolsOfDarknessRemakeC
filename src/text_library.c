@@ -52,14 +52,14 @@ void GlibReadText(int16_t group, int16_t entry, uint8_t *dest)
     uint8_t *glib, *text;
     uint16_t length;
 
-    glib = (uint8_t *)ResourceAddr(group);
+    glib = ResourceAddr(group);
     length = (uint16_t)GlibEntrySize(glib, entry);
-    text = (uint8_t *)GlibEntryAddr(glib, entry);
+    text = GlibEntryAddr(glib, entry);
     MoveMem(text, dest, length);
     if (dest[0] & TEXT_PACKED) {
         length = ((dest[0] & 0x7f) << 8) | dest[1];
         BuildTextHuffman();
-        HuffmanDecode(text + 2, dest, length, (uint8_t *)TextHuffmanTable());
+        HuffmanDecode(text + 2, dest, length, TextHuffmanTable());
     }
     dest[(int16_t)length] = '\0';
 }
@@ -90,7 +90,7 @@ int16_t LoadGlibItem(int16_t disk, char *name, int16_t entry, uint8_t *dest)
     GlibItemDest = dest;
     strcpy(file_name, name);
     SetFileExtension(file_name, GlbExtension2, 0);
-    LoadFromDisk((int8_t)disk, (uint8_t *)file_name, 0, (uint8_t *)ReadGlibItemCallback);
+    LoadFromDisk((int8_t)disk, file_name, 0, (uint8_t *)ReadGlibItemCallback);
     return GlibItemSize;
 }
 
@@ -108,7 +108,7 @@ int32_t ReadDecodeTable(int16_t file)
 
     if (DecodeTableBuffer == NULL) {
         size = (int16_t)FileSize(file);
-        DecodeTableBuffer = (uint8_t *)AllocBlockShort(size);
+        DecodeTableBuffer = AllocBlockShort(size);
         if (DecodeTableBuffer == NULL) {
             ShowError(MsgDecodeOutOfMemory);
             return 0;

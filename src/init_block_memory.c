@@ -44,15 +44,15 @@ void InitBlockMemory(int16_t min_kb, int16_t max_kb)
     uint8_t *area;
 
     ResourceGroupCount = 0;
-    SetMem((uint8_t *)ResourceIndex, sizeof(ResourceIndex), -1);
-    SetMem((uint8_t *)ResourceGroupNames, sizeof(ResourceGroupNames), 0);
+    SetMem(ResourceIndex, sizeof(ResourceIndex), -1);
+    SetMem(ResourceGroupNames, sizeof(ResourceGroupNames), 0);
     max_size = (int32_t)max_kb << 10;
     size = MaxLong((int32_t)min_kb << 10, AvailMem(MEMF_LARGEST | MEMF_CHIP) - KEEP_FREE);
     size = MinLong(size, max_size);
-    area = (uint8_t *)AllocMem(size, MEMF_CHIP);
+    area = AllocMem(size, MEMF_CHIP);
     if (area == NULL) {
         size = (int32_t)min_kb << 10;
-        area = (uint8_t *)AllocMem(size, MEMF_CHIP);
+        area = AllocMem(size, MEMF_CHIP);
     }
     ResourceMemEnd = area + size;
     ResourceTable[0] = area;

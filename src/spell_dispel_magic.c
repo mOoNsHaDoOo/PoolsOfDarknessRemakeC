@@ -80,7 +80,7 @@ void SpellDispelMagic(void)
             }
         }
         if (dispelled)
-            ShowCombatHit(target, 1, (uint8_t *)MsgDispelAffected);
+            ShowCombatHit(target, 1, MsgDispelAffected);
     }
 
     if (GameMode != GM_COMBAT)

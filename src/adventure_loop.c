@@ -329,7 +329,7 @@ void EclPartyStrength(void)
 
     EclPC++;
     strcpy(choices, ContinueChoiceText);
-    EclHorizontalChoice((uint8_t *)EmptyChoiceTitle3, (uint8_t *)choices, 1, (int8_t)YesNoKeys);
+    EclHorizontalChoice(EmptyChoiceTitle3, choices, 1, (int8_t)YesNoKeys);
     ClearStatusLine();
 }
 
@@ -341,7 +341,7 @@ void EclPartySurprise(void)
 {
     EclPC++;
     ClearMem(EclCompareFlags, 4);
-    if (AskYesNo((uint8_t *)EmptyTextPtr))
+    if (AskYesNo(EmptyTextPtr))
         EclCompareFlags[CMP_EQUAL] = 1;
     else
         EclCompareFlags[CMP_NOT_EQUAL] = 1;
@@ -367,7 +367,7 @@ void EclLoadPieces(void)
     strcpy(name, EclStringBuffer);
     target = MakeWord(EclOperandLo[2], EclOperandHi[2]);
     for (pl = PartyList; pl != NULL && !found; ) {
-        if (StringsEqualNoCase((uint8_t *)pl->name, (uint8_t *)name) && (pl->control & CONTROL_NPC)) {
+        if (StringsEqualNoCase(pl->name, name) && (pl->control & CONTROL_NPC)) {
             found = 1;
         } else {
             pl = pl->next;
@@ -395,9 +395,9 @@ void EclJournalEntry(void)
     entry = EclEvalOperand(1);
     TextRow = 17;
     TextColumn = 1;
-    strcpy(text, (char *)FormatText(FmtJournalEntry, ByteToText(entry)));
-    PrintTextBox(1, 17, 38, 22, 10, 0, 1, (uint8_t *)text);
+    strcpy(text, FormatText(FmtJournalEntry, ByteToText(entry)));
+    PrintTextBox(1, 17, 38, 22, 10, 0, 1, text);
     strcpy(text, ContinueChoiceText);
-    EclHorizontalChoice((uint8_t *)EmptyChoiceTitle4, (uint8_t *)text, 1, (int8_t)YesNoKeys);
+    EclHorizontalChoice(EmptyChoiceTitle4, text, 1, (int8_t)YesNoKeys);
     ClearStatusLine();
 }
