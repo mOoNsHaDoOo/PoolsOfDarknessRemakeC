@@ -206,7 +206,7 @@ void RecordAttack(struct Player *attacker, struct Player *defender)
  * battlefield (TreasureItems).  *done: the attacker's turn is over.
  */
 void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from_behind,
-                  struct Item *ammo, int8_t *done)
+                  struct Item *ammo, uint8_t *done)
 {
     uint8_t facing;
     struct Player *saved;
@@ -243,7 +243,7 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
     if (attacker->attacks[0] != 0 || attacker->attacks[1] != 0) {
         saved = CurrentPlayer;
         CurrentPlayer = attacker;
-        ResolveAttack(attacker, defender, (int8_t)from_behind, (uint8_t *)done, ammo);
+        ResolveAttack(attacker, defender, (int8_t)from_behind, done, ammo);
         if (ammo != NULL) {
             if (ammo->quantity != 0)
                 ammo->quantity -= BLOWS_TRIED(1);
@@ -349,7 +349,7 @@ int8_t AiSelectSpellTarget(struct TargetSel *sel, int8_t *side, struct Player **
  */
 int8_t SelectSpellTarget(int16_t spell, int16_t ai, int16_t area, struct TargetSel *sel)
 {
-    int8_t ok = 0;
+    uint8_t ok = 0;               /* AimCursor output; only tested */
     int8_t result;
     uint8_t on_combatant;
     int8_t side;

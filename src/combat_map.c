@@ -214,7 +214,7 @@ void ResetCombatants(void)
  * Offset of cell 'part' (0..5) of a shape from its position; false when
  * the shape has no such cell (or the shape is 0).
  */
-int8_t ShapeCell(int16_t shape, int16_t part, uint8_t *dx, uint8_t *dy)
+int8_t ShapeCell(int16_t shape, int16_t part, int8_t *dx, int8_t *dy)
 {
     struct ShapeCellOffset *offset;
 
@@ -223,7 +223,7 @@ int8_t ShapeCell(int16_t shape, int16_t part, uint8_t *dx, uint8_t *dy)
     offset = &ShapeOffsets[(uint8_t)shape].part[(uint8_t)part];
     *dx = offset->dx;
     *dy = offset->dy;
-    return (int8_t)((int8_t)*dx >= 0);
+    return (int8_t)(*dx >= 0);
 }
 
 /*
@@ -266,7 +266,7 @@ void RedrawGroundAt(int16_t x, int16_t y)
     view_y = (int8_t)(map_y - MAP->view_y);
     ClipCombatView();
     for (part = 0; part < SHAPE_PARTS; part++) {
-        if (!ShapeCell(MAP->cursor_shape, part, (uint8_t *)&off.dx, (uint8_t *)&off.dy))
+        if (!ShapeCell(MAP->cursor_shape, part, &off.dx, &off.dy))
             continue;
         if (!InView(off.dx + view_x, off.dy + view_y))
             continue;
@@ -323,7 +323,7 @@ void RebuildOccupancy(void)
         if (CombatantPos[i].shape == 0)
             continue;
         for (part = 0; part < SHAPE_PARTS; part++) {
-            if (ShapeCell(CombatantPos[i].shape, part, (uint8_t *)&off.dx, (uint8_t *)&off.dy))
+            if (ShapeCell(CombatantPos[i].shape, part, &off.dx, &off.dy))
                 occupancy[(int32_t)(int16_t)(CombatantPos[i].y + off.dy) * MAP_WIDTH
                           + (int16_t)(CombatantPos[i].x + off.dx)] = i;
         }
@@ -386,7 +386,7 @@ void DrawCombatCellAt(int16_t view_x, int16_t view_y, int16_t who)
         map_y = (int8_t)(vy + MAP->view_y);
         shape = CombatantPos[cell.who].shape;
         for (part = 0; part < SHAPE_PARTS; part++) {
-            if (ShapeCell(shape, part, (uint8_t *)&off.dx, (uint8_t *)&off.dy) &&
+            if (ShapeCell(shape, part, &off.dx, &off.dy) &&
                 InView(off.dx + vx, off.dy + vy))
                 DrawCombatCell(off.dx + vx, off.dy + vy, off.dx + map_x, off.dy + map_y);
         }
@@ -421,7 +421,7 @@ int8_t CombatantVisible(Player *pl, int16_t whole)
     if (CombatantPos[index].shape == 0)
         return 0;
     for (part = 0; part < SHAPE_PARTS; part++) {
-        if (!ShapeCell(CombatantPos[index].shape, part, (uint8_t *)&off.dx, (uint8_t *)&off.dy))
+        if (!ShapeCell(CombatantPos[index].shape, part, &off.dx, &off.dy))
             continue;
         if (InView(off.dx + CombatantViewX[index], off.dy + CombatantViewY[index])) {
             visible = 1;
@@ -637,7 +637,7 @@ void ProbeCombatStep(Player *pl, int16_t dir, uint8_t *occupant, uint8_t *terrai
     x = (int8_t)CombatantPos[index].x;
     l.y = (int8_t)CombatantPos[index].y;
     for (part = 0; part < SHAPE_PARTS; part++) {
-        if (!ShapeCell(CombatantPos[index].shape, part, (uint8_t *)&l.dx, (uint8_t *)&l.dy))
+        if (!ShapeCell(CombatantPos[index].shape, part, &l.dx, &l.dy))
             continue;
         cell_x = (int8_t)(x + l.dx + DirDX[(uint8_t)dir]);
         cell_y = (int8_t)(l.y + l.dy + DirDY[(uint8_t)dir]);
@@ -691,7 +691,7 @@ void CombatantFalls(Player *pl)
     ClipCombatView();
     for (step = 0; step < 9; step++) {
         for (part = 0; part < SHAPE_PARTS; part++) {
-            if (ShapeCell(CombatantPos[index].shape, part, (uint8_t *)&off.dx, (uint8_t *)&off.dy) &&
+            if (ShapeCell(CombatantPos[index].shape, part, &off.dx, &off.dy) &&
                 InView(off.dx + CombatantViewX[index], off.dy + CombatantViewY[index]))
                 DrawCombatIcon(off.dx + CombatantViewX[index], off.dy + CombatantViewY[index],
                                3, step & 1, ICON_FALLING);

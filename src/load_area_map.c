@@ -23,7 +23,7 @@ void LoadAreaMap(int16_t map)
     uint16_t size;
 
     SetLoadGroup(LOAD_GROUP_MAPS);
-    LoadDataFile(StrGeo, 0, 0, (uint8_t)map, &size, (uint8_t *)GeoPlanes);
+    LoadDataFile(StrGeo, 0, 0, (uint8_t)map, &size, GeoPlanes);
     if (size != AREA_MAP_SIZE) {
         ShowError(MsgGeoLoadError);
         QuitGame();

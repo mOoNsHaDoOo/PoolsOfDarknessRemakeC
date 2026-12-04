@@ -172,7 +172,7 @@ void FillPlaneWords(int16_t rows, int16_t bytes, int16_t pattern)
 
     if (rows <= 1) {
         words = bytes >> 1;
-        dst = (uint16_t *)DrawPosAddr();
+        dst = DrawPosAddr();
         while (--words >= 0)
             *dst++ = pattern;
         DrawAddress += NarrowRows ? 20 : 40;
@@ -201,7 +201,7 @@ void MaskPlaneWords(int16_t xor_mask, int16_t and_mask, int16_t rows, int16_t by
 
     if (rows <= 1) {
         words = bytes >> 1;
-        dst = (uint16_t *)DrawPosAddr();
+        dst = DrawPosAddr();
         while (--words >= 0) {
             *dst = (*dst & and_mask) ^ xor_mask;
             dst++;

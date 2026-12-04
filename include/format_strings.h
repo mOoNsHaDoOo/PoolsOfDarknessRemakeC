@@ -67,7 +67,7 @@ void DirPartOf(char *path, char *dest);
 void AppendPathPart(char *path, char *part);
 void MakeDir(char *name);
 char *FindCharPtr(char *s, int16_t c);
-int16_t FindByteIndex(uint8_t *p, int16_t count, int16_t c);
+int16_t FindByteIndex(void *p, int16_t count, int16_t c);
 int16_t FindByteBackward(uint8_t *p, int16_t count, int16_t c);
 int16_t FindEitherByte(uint8_t *p, int16_t count, int16_t c1, int16_t c2);
 int16_t FindWordIndex(int16_t *p, int16_t count, int16_t w);

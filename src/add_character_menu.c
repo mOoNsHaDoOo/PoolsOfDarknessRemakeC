@@ -17,10 +17,6 @@ extern char *AddMenuText;  /* $73522 its entries */
 extern long __builtin_getreg(int);
 #define REG_D2  2
 
-/* functions called with more (or other) arguments than their generated
- * prototypes show */
-typedef void (*LoadCharacterFn)(char *file, struct Player *pl, int16_t a, int16_t b);
-
 extern __far char FmtInParty[];         /* $283BA "* %s" */
 extern __far char FmtAdded[];           /* $283BF "* %s" */
 extern __far char MsgTooManyRangers[];  /* $283C4 */
@@ -119,7 +115,9 @@ void AddCharacterMenu(void)
 
         PoolAlloc(&v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
         file = MenuEntryAt(v.selected, v.files)->text;
-        ((LoadCharacterFn)LoadCharacter)(file, v.pl, 0, 1);
+        /* (the original pushes two more words, 0 and 1, that LoadCharacter
+         * ignores) */
+        LoadCharacter(file, v.pl);
         strcpy(v.line->text, FormatText(FmtAdded, v.line));
         players = 0;
         if (PartyList == NULL) {

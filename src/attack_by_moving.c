@@ -25,6 +25,6 @@ void AttackByMoving(struct Player *attacker, struct Player *target, uint8_t *don
     if (ConfirmAttack(attacker, target)) {
         attacker->turn->target = target;
         RecordAttack(attacker, target);
-        AttackTarget(attacker, target, 0, NULL, (int8_t *)done);
+        AttackTarget(attacker, target, 0, NULL, done);
     }
 }

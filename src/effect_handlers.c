@@ -382,7 +382,7 @@ int32_t ReadDataFileBlock(int16_t file)
  * the resource "GEO<entry>" when it is in memory, else from "GEO.glb" on
  * disk.  (The two words before entry are not used; the callers pass 0.)
  */
-void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, uint16_t *size_out, uint8_t *buffer)
+void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, uint16_t *size_out, void *buffer)
 {
     char resource[79];          /* the name without its digit, then + entry */
     char glb_name[79];

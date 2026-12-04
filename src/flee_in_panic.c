@@ -20,7 +20,7 @@ extern __far char MsgFleesInPanic[];    /* $16818 */
  */
 void FleeInPanic(struct Player *pl)
 {
-    int8_t done;                  /* address passed to CastSpell */
+    uint8_t done;                 /* address passed to CastSpell */
     uint8_t deviation;
 
     if (pl->turn->target == NULL)
@@ -52,7 +52,7 @@ void FleeInPanic(struct Player *pl)
     if (AiTryUseItem(pl)) {
         done = ResetCombatTurn(pl);
     } else if (pl->turn->spell > 0) {
-        CastSpell(pl->turn->spell, 1, 1, (uint8_t *)&done);
+        CastSpell(pl->turn->spell, 1, 1, &done);
         done = ResetCombatTurn(pl);
     } else if (AiTryTurnUndead(pl)) {
         CombatMenuAnswered = ResetCombatTurn(pl);   /* sic: not the turn's result */

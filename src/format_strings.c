@@ -898,12 +898,13 @@ char *FindCharPtr(char *s, int16_t c)
  * FindByteIndex   [$56968]
  * Index of the first byte c in the count bytes at p, count if none.
  */
-int16_t FindByteIndex(uint8_t *p, int16_t count, int16_t c)
+int16_t FindByteIndex(void *p, int16_t count, int16_t c)
 {
+    uint8_t *b = p;
     int16_t i;
 
     for (i = 0; i < count; i++) {
-        if (*p++ == (uint8_t)c)
+        if (*b++ == (uint8_t)c)
             break;
     }
     return i;

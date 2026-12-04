@@ -8,10 +8,10 @@
 
 
 
-void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, int8_t *done,
+void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, uint8_t *done,
                      struct TargetSel *sel);
 void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16_t attacking,
-                int16_t square_ok, int16_t combatant_ok, uint8_t *can_target, uint8_t *chosen,
+                int16_t square_ok, int16_t combatant_ok, int8_t *can_target, int8_t *chosen,
                 struct TargetSel *sel, int16_t unused1, int16_t unused2);
 
 /* AimSelectTarget mode */

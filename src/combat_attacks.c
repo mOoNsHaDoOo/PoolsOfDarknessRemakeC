@@ -31,7 +31,7 @@ void GuardAttacks(struct Player *mover)
 {
     uint8_t count, i;
     struct Player *guard;
-    int8_t ended;               /* AttackTarget output, not used */
+    uint8_t ended;              /* AttackTarget output, not used */
     int8_t x, y;
 
     count = CombatantsNear(mover, 1, 0);

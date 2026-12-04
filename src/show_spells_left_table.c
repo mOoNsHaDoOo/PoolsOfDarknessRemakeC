@@ -26,7 +26,9 @@ int8_t ShowSpellsLeftTable(void)
 {
     int8_t uses_class[CLASSES];
     int8_t left[LEVELS][CLASSES];     /* -1: no slots at that level */
-    uint16_t selected;             /* a byte, given a word so that nothing shares it */
+    uint16_t selected;             /* a byte output (not used), given a word so that
+                                    * nothing shares it: the differential test
+                                    * writes a word at &selected, hence the cast */
     char label[41];
     int8_t any = 0;
     int8_t cls;

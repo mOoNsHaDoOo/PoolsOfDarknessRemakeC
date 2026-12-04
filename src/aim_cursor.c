@@ -128,7 +128,7 @@ void BuildAimTargetList(struct Player *aimer)
 
 /* the target is taken: fill sel, attack it in attack mode, and recentre
  * the view when nothing was done */
-static void take_target(struct Player *aimer, int16_t mode, int8_t *done, struct TargetSel *sel,
+static void take_target(struct Player *aimer, int16_t mode, uint8_t *done, struct TargetSel *sel,
                         int8_t x, int8_t y)
 {
     if (AimTarget != NULL)
@@ -151,7 +151,7 @@ static void take_target(struct Player *aimer, int16_t mode, int8_t *done, struct
  * *done: a target was taken (attack: the turn is over); sel: the target.
  */
 void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square_ok, int16_t combatant_ok,
-               int8_t *done, struct TargetSel *sel)
+               uint8_t *done, struct TargetSel *sel)
 {
     uint8_t finished;
     int8_t can_target;          /* TargetMenu output */
@@ -206,7 +206,7 @@ void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square
                 break;
             case AIM_MANUAL:
                 TargetMenu(aimer, AimTarget, AimRange, (uint8_t)mode, (int8_t)square_ok,
-                           (int8_t)combatant_ok, (uint8_t *)&can_target, (uint8_t *)&chosen, sel, x, y);
+                           (int8_t)combatant_ok, &can_target, &chosen, sel, x, y);
                 if (chosen) {
                     AimTarget = sel->target;
                     x = (int8_t)sel->x;
@@ -248,7 +248,7 @@ void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square
             /* a keypad key starts manual aiming with that step */
             AimPendingKey = AimKey;
             TargetMenu(aimer, AimTarget, AimRange, (uint8_t)mode, (int8_t)square_ok,
-                       (int8_t)combatant_ok, (uint8_t *)&can_target, (uint8_t *)&chosen, sel, x, y);
+                       (int8_t)combatant_ok, &can_target, &chosen, sel, x, y);
             if (chosen) {
                 AimTarget = sel->target;
                 x = (int8_t)sel->x;

@@ -41,7 +41,7 @@ int8_t MonsterTurn(struct Player *mon)
 {
     uint8_t tries;              /* rounds of the main loop */
     uint8_t going;              /* the turn goes on */
-    int8_t done;                /* nothing more to do in this round */
+    uint8_t done;               /* nothing more to do in this round */
     uint8_t reach;              /* reach of the readied weapon (1 melee) */
     uint8_t near_count, pick;
     struct Player *target;

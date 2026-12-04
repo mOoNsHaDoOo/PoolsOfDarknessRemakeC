@@ -296,7 +296,7 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
     uint16_t best;
 
     for (n = 0; n < SHAPE_CELLS; n++) {
-        if (ShapeCell((uint8_t)shape, n, (uint8_t *)&v.cell_x, (uint8_t *)&v.cell_y)) {
+        if (ShapeCell((uint8_t)shape, n, &v.cell_x, &v.cell_y)) {
             origin_x[n] = (int8_t)x + v.cell_x;
             origin_y[n] = (int8_t)y + v.cell_y;
         } else {
@@ -311,7 +311,7 @@ static void find_in_area(struct AreaArgs *arg, uint8_t best_from, uint8_t best_t
         v.found = 0;
         best = 0xff;
         for (to = 0; to < SHAPE_CELLS; to++) {
-            if (ShapeCell(CombatantPos[n].shape, to, (uint8_t *)&v.cell_x, (uint8_t *)&v.cell_y)) {
+            if (ShapeCell(CombatantPos[n].shape, to, &v.cell_x, &v.cell_y)) {
                 target_x[to] = CombatantPos[n].x + v.cell_x;
                 target_y[to] = CombatantPos[n].y + v.cell_y;
             } else {

@@ -17,13 +17,13 @@ extern __far char FmtJournalAddChar[];  /* $3EF45 "%s%c" */
  * character first, each one shifted down by the length.  The word is
  * built with FormatText one character at a time (as the original does).
  */
-void DecodeJournalWord(char *dest, uint8_t *scrambled)
+void DecodeJournalWord(char *dest, char *scrambled)
 {
     uint8_t length;
     uint8_t i;
     char word[41];
 
-    length = (uint8_t)StrLength((char *)scrambled);
+    length = (uint8_t)StrLength(scrambled);
     strcpy(word, JournalEmptyText);
     for (i = length; i >= 1; i--) {
         strcpy(word, FormatText(FmtJournalAddChar, word,

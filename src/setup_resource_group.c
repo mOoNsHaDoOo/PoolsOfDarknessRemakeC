@@ -50,7 +50,7 @@ int8_t SetupResourceGroup(char *name, int16_t id)
             /* already loaded: now the most recently used */
             ResourceIndex[id] = (int8_t)g;
             MoveMem(ResourceGroupOrder, &ResourceGroupOrder[1],
-                    FindByteIndex((uint8_t *)ResourceGroupOrder, ResourceGroupCount, g));
+                    FindByteIndex(ResourceGroupOrder, ResourceGroupCount, g));
             ResourceGroupOrder[0] = (int8_t)g;
             return 1;
         }
