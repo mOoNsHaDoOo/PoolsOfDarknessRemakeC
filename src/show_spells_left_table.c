@@ -59,12 +59,12 @@ int8_t ShowSpellsLeftTable(void)
         case 1: strcpy(label, LabelDruidSpells);  break;
         case 2: strcpy(label, LabelMageSpells);   break;
         }
-        PrintAt(1, row + 0x11, 10, 0, (int32_t)label);
+        PrintAt(1, row + 0x11, 10, 0, label);
         column = 13;
         for (lvl = 1; lvl <= LEVELS; lvl++) {
             n = left[lvl - 1][cls];
             if (n >= 0)
-                PrintAt(column + 1, row + 0x11, 10, 0, (int32_t)FmtNumber, (int16_t)n);
+                PrintAt(column + 1, row + 0x11, 10, 0, FmtNumber, (int16_t)n);
             column += 3;
         }
         row++;

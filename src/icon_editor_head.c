@@ -78,7 +78,7 @@ int8_t FindSweepTargets(Player *attacker, int16_t reach)
         for (i = 1; i <= count; i++) {
             if ((uint8_t)IsPartySide(attacker) == COMBATANT(AREA_INDEX(i))->combat_side) {
                 kept++;
-                CopyBytes((Player *)&AreaFound[i - 1], (Player *)&AreaFound[kept - 1], (int16_t)sizeof(struct AreaHit));
+                CopyBytes(&AreaFound[i - 1], &AreaFound[kept - 1], (int16_t)sizeof(struct AreaHit));
             }
         }
         count = kept;
@@ -187,7 +187,7 @@ void HeadGridClick(int16_t gadget, int16_t x, int16_t y)
     int16_t cell;
 
     DrawOnFrontScreen(1);
-    VirtualDistance(G_CENTRE, G_CENTRE, x, y, (uint8_t *)&grid_row, (uint8_t *)&grid_col);
+    VirtualDistance(G_CENTRE, G_CENTRE, x, y, &grid_row, &grid_col);
     HeadGridRow = grid_row / GRID_CELL;
     HeadGridCol = grid_col / GRID_CELL;
     cell = HeadGridRow * GRID_LINE + HeadGridCol;

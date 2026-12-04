@@ -232,13 +232,13 @@ int8_t CanUseMagicHere(int16_t action)
     } else if (CurrentPlayer->status == 1 || CurrentPlayer->active == 0) {
         strcpy(why, MsgNotInCondition);
         switch ((uint8_t)action) {
-        case MAGIC_CAST:     StrCat((int32_t)why, (int32_t)MsgToCastSpells); break;
-        case MAGIC_MEMORIZE: StrCat((int32_t)why, (int32_t)MsgToMemorize);   break;
-        case MAGIC_SCRIBE:   StrCat((int32_t)why, (int32_t)MsgToScribe);     break;
+        case MAGIC_CAST:     StrCat(why, MsgToCastSpells); break;
+        case MAGIC_MEMORIZE: StrCat(why, MsgToMemorize);   break;
+        case MAGIC_SCRIBE:   StrCat(why, MsgToScribe);     break;
         }
     }
     if (why[0] != '\0') {
-        PlayerMessage(CurrentPlayer, (uint8_t *)why, 10, 1);
+        PlayerMessage(CurrentPlayer, why, 10, 1);
         return 0;
     }
     return 1;

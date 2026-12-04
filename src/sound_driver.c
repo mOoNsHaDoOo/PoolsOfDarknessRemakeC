@@ -155,7 +155,7 @@ int32_t __saveds SndStart(void)
     channel_map[1] = 0x0f;
     open->data = channel_map;
     open->data_length = 1;
-    if (OpenDevice((LONG)AudioDeviceName, 0, (LONG)open, 0) != 0)
+    if (OpenDevice(AudioDeviceName, 0, open, 0) != 0)
         return 2;
     open = SndOpenRequest;
     SndAudioDevice = open->device;
@@ -168,13 +168,13 @@ int32_t __saveds SndStart(void)
     /* the write requests, made from the flush one, start in the free port */
     request = SndMemBlock->write_request;
     for (i = 11; i >= 0; i--) {
-        CopyMem((LONG)flush, (LONG)request, sizeof (struct PodIOAudio));
+        CopyMem(flush, request, sizeof (struct PodIOAudio));
         request->command = CMD_WRITE;
-        ReplyMsg((LONG)request);
+        ReplyMsg(request);
         request++;
     }
     request = SndPerVolRequest;
-    CopyMem((LONG)flush, (LONG)request, sizeof (struct PodIOAudio));
+    CopyMem(flush, request, sizeof (struct PodIOAudio));
     request->command = ADCMD_PERVOL;
     flush->reply_port = SndReplyPort2;
     request->reply_port = SndReplyPort2;
@@ -205,7 +205,7 @@ void SndStop(void)
         voice++;
     }
     SetAudioFilter(SndSavedFilter);
-    CloseDevice((LONG)SndOpenRequest);
+    CloseDevice(SndOpenRequest);
     SndAudioDevice = NULL;
 }
 
@@ -292,7 +292,7 @@ void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel, register
         period = 1000;
     if (sample->length != 0) {
         /* the attack part, played once */
-        request = (struct PodIOAudio *)GetMsg((LONG)SndReplyPort);
+        request = GetMsg(SndReplyPort);
         if (request == NULL)
             goto failed;
         request->command = CMD_WRITE;
@@ -306,14 +306,14 @@ void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel, register
         request->data_length = sample->length;
         SndBeginIO(request);
         if (request->error != 0) {
-            ReplyMsg((LONG)request);
+            ReplyMsg(request);
             goto failed;
         }
         SndWaitAudioDma(request);
     }
     if (sample->loop_length != 0) {
         /* the looped part (cycles 0: for ever), after the attack */
-        request = (struct PodIOAudio *)GetMsg((LONG)SndReplyPort);
+        request = GetMsg(SndReplyPort);
         if (request == NULL)
             goto failed;
         request->command = CMD_WRITE;
@@ -330,7 +330,7 @@ void __saveds __asm SndNoteOn(register __a0 struct SndChannel *channel, register
         }
         SndBeginIO(request);
         if (request->error != 0) {
-            ReplyMsg((LONG)request);
+            ReplyMsg(request);
             if (sample->length == 0)
                 goto failed;
         } else {
@@ -664,7 +664,7 @@ void __saveds SndTick(void)
                 if (event->u.param[0] == SP_SYNC) {
                     if (MusicSyncTask != NULL) {
                         MusicSyncValue = value;
-                        Signal((LONG)MusicSyncTask, MusicSyncSignal);
+                        Signal(MusicSyncTask, MusicSyncSignal);
                     }
                 } else if (event->u.param[0] == SP_REPEAT) {
                     depth = SndRepeatDepth;
@@ -755,7 +755,7 @@ static int32_t send_command(int16_t command, int32_t argument)
 {
     SndCommand = command;
     SndCommandArg = argument;
-    Cause((LONG)&SndCommandInterrupt);
+    Cause(&SndCommandInterrupt);
     while (SndCommand != 0)
         ;
     return SndCommandArg;
@@ -887,7 +887,7 @@ int32_t __asm SndPlayNote(register __d0 int16_t note, register __d1 int16_t patc
     cmd.duration = duration;
     cmd.volume = volume;
     cmd.pan = pan;
-    return send_command(SC_PLAY_NOTE, (int32_t)&cmd);
+    return send_command(SC_PLAY_NOTE, (int32_t)&cmd);    /* argument: a pointer or a handle */
 }
 
 /*
@@ -937,7 +937,7 @@ int32_t __saveds __asm SndCheckSample(register __a0 struct SndVoice *voice)
 
     if (!(voice->flags & SVF_SAMPLE))
         return playing;
-    request = (struct PodIOAudio *)GetMsg((LONG)SndReplyPort);
+    request = GetMsg(SndReplyPort);
     if (request == NULL)
         return playing;
     request->command = CMD_READ;
@@ -1034,7 +1034,7 @@ static void command_play_sample(struct SndSampleCmd *cmd)
         return;
     request2 = NULL;
     voice2 = NULL;
-    request = (struct PodIOAudio *)GetMsg((LONG)SndReplyPort);
+    request = GetMsg(SndReplyPort);
     if (request == NULL)
         return;
     fill_sample_request(request, cmd, voice);
@@ -1044,7 +1044,7 @@ static void command_play_sample(struct SndSampleCmd *cmd)
         if (found != NULL) {
             voice2 = found;
             if ((uint8_t)(found->hw_channel - 1) & 2) {
-                request2 = (struct PodIOAudio *)GetMsg((LONG)SndReplyPort);
+                request2 = GetMsg(SndReplyPort);
                 if (request2 != NULL) {
                     fill_sample_request(request2, cmd, found);
                     if (found->channel != NULL)
@@ -1063,7 +1063,7 @@ static void command_play_sample(struct SndSampleCmd *cmd)
     if (request->error == 0) {
         SndWaitAudioDma(request);
     } else {
-        ReplyMsg((LONG)request);
+        ReplyMsg(request);
         request = NULL;
         voice->flags &= ~SVF_SAMPLE;
     }
@@ -1077,7 +1077,7 @@ static void command_play_sample(struct SndSampleCmd *cmd)
             voice2->priority = 2;
             voice2->link = voice2->hw_channel;
         } else {
-            ReplyMsg((LONG)request2);
+            ReplyMsg(request2);
             request2 = NULL;
             voice2->flags &= ~SVF_SAMPLE;
         }
@@ -1157,12 +1157,12 @@ struct SndSample *__asm SndAllocSample(register __a0 struct SndSample *previous,
 {
     struct SndSample *sample;
 
-    sample = (struct SndSample *)AllocMem(sizeof (struct SndSample), MEMF_CLEAR);
+    sample = AllocMem(sizeof (struct SndSample), MEMF_CLEAR);
     if (sample == NULL)
         return NULL;
-    sample->data = (uint8_t *)AllocMem(attack_size + sustain_size, MEMF_CHIP);
+    sample->data = AllocMem(attack_size + sustain_size, MEMF_CHIP);
     if (sample->data == NULL) {
-        FreeMem((LONG)sample, sizeof (struct SndSample));
+        FreeMem(sample, sizeof (struct SndSample));
         return NULL;
     }
     sample->length = attack_size;
@@ -1189,9 +1189,9 @@ void __asm SndFreeSampleSlot(register __d0 int16_t patch)
     while (sample != NULL) {
         waveform = sample->data;
         size = sample->length + sample->loop_length;
-        FreeMem((LONG)waveform, size);
+        FreeMem(waveform, size);
         next = sample->next;
-        FreeMem((LONG)sample, sizeof (struct SndSample));
+        FreeMem(sample, sizeof (struct SndSample));
         sample = next;
     }
 }
@@ -1206,11 +1206,11 @@ void __asm SndFreeInstrument(register __d0 int16_t patch)
 
     p = WORD_INDEX(SndInstruments, patch);
     if (p->inst.attack != NULL) {
-        FreeMem((LONG)p->inst.attack, (uint32_t)p->inst.attack_points * sizeof (struct SndEnvPoint));
+        FreeMem(p->inst.attack, (uint32_t)p->inst.attack_points * sizeof (struct SndEnvPoint));
         p->inst.attack = NULL;
     }
     if (p->inst.release != NULL) {
-        FreeMem((LONG)p->inst.release, (uint32_t)p->inst.release_points * sizeof (struct SndEnvPoint));
+        FreeMem(p->inst.release, (uint32_t)p->inst.release_points * sizeof (struct SndEnvPoint));
         p->inst.release = NULL;
     }
     p->inst.sample = NULL;
@@ -1240,7 +1240,7 @@ static void free_scores(void *SysBase)
     while (n-- != 0) {
         if (score->count != 0) {
             size = SndLongMul(score->count, sizeof (struct SndEvent));
-            FreeMem((LONG)score->events, size);
+            FreeMem(score->events, size);
             score->events = NULL;
             score->count = 0;
         }
@@ -1303,7 +1303,8 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     struct SndSample **slot;
     struct SndSample *sample;
     uint32_t size;
-    int32_t fh, result, mem;
+    int32_t fh, result;
+    void *mem;
     uint16_t header_flags;      /* (not set when what == 2: see below) */
     uint16_t n;
     int16_t i;
@@ -1312,17 +1313,17 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     SndFreeAllSamples((int16_t)what);
     if (name != NULL) {
         file = 0;               /* the file is ours: closed at the end */
-        fh = Open((LONG)name, MODE_OLDFILE);
+        fh = Open(name, MODE_OLDFILE);
         if (fh == 0)
             return 0;
     } else {
         fh = file;
     }
-    if (Read(fh, (LONG)&buf, 4) != 4)
+    if (Read(fh, &buf, 4) != 4)
         goto failed;
     if (buf.magic != PERF_MAGIC)
         goto failed;
-    if (Read(fh, (LONG)&buf, 4) != 4)
+    if (Read(fh, &buf, 4) != 4)
         goto failed;
     if ((int16_t)what != 2) {
         MusicInitialTempo = buf.header.tempo;
@@ -1339,13 +1340,13 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
      * dos.library Read instead of the header flags */
     if (header_flags & 0x8000)
         Seek(fh, 0x100, OFFSET_CURRENT);
-    result = Read(fh, (LONG)&buf, 2);
+    result = Read(fh, &buf, 2);
     if (result != 2)
         goto failed;
     n = buf.count;
     score = SndScores;
     while (n-- != 0) {
-        if (Read(fh, (LONG)&buf, 4) != 4)
+        if (Read(fh, &buf, 4) != 4)
             goto failed;
         size = SndLongMul(buf.score.events, sizeof (struct SndEvent));
         buf.score.size = size;
@@ -1354,9 +1355,9 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
             continue;
         }
         mem = AllocMem(size, MEMF_CLEAR);
-        if (mem == 0)
+        if (mem == NULL)
             goto failed;
-        score->events = (struct SndEvent *)mem;
+        score->events = mem;
         score->count = buf.score.events;
         SndScoresLoaded++;
         MusicScoreCount++;
@@ -1367,11 +1368,11 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
     }
     if ((int16_t)what == 1)
         return (int8_t)result;  /* sic: the last DOS result, the file not closed */
-    if (Read(fh, (LONG)&buf, 2) != 2)
+    if (Read(fh, &buf, 2) != 2)
         goto failed;
     n = buf.count;
     while (n-- != 0) {
-        if (Read(fh, (LONG)&buf, sizeof (struct SndPatchRecord)) != sizeof (struct SndPatchRecord))
+        if (Read(fh, &buf, sizeof (struct SndPatchRecord)) != sizeof (struct SndPatchRecord))
             goto failed;
         slot = WORD_INDEX(SndInstrumentSamples, buf.patch.number);
         patch = WORD_INDEX(SndInstruments, buf.patch.number);
@@ -1379,17 +1380,17 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
         patch->inst.sustain_level = buf.patch.volume;
         size = (uint32_t)buf.patch.attack_count * sizeof (struct SndEnvPoint);
         mem = AllocMem(size, 0);
-        if (mem == 0)
+        if (mem == NULL)
             goto failed;
-        patch->inst.attack = (struct SndEnvPoint *)mem;
+        patch->inst.attack = mem;
         patch->inst.attack_points = buf.patch.attack_count;
         if (Read(fh, mem, size) != size)
             goto failed;
         size = (uint32_t)buf.patch.release_count * sizeof (struct SndEnvPoint);
         mem = AllocMem(size, 0);
-        if (mem == 0)
+        if (mem == NULL)
             goto failed;
-        patch->inst.release = (struct SndEnvPoint *)mem;
+        patch->inst.release = mem;
         patch->inst.release_points = buf.patch.release_count;
         if (Read(fh, mem, size) != size)
             goto failed;
@@ -1403,7 +1404,7 @@ int8_t MusicLoadPerf(char *name, int32_t what, int32_t file)
                 patch->inst.sample = sample;
             }
             size = buf.patch.attack_size + buf.patch.sustain_size;
-            if (Read(fh, (LONG)sample->data, size) != size)
+            if (Read(fh, sample->data, size) != size)
                 goto failed;
             /* the next octave has twice the samples */
             buf.patch.attack_size += buf.patch.attack_size;
@@ -1433,7 +1434,7 @@ failed:
 int32_t __saveds SndVblankServer(void)
 {
     if (SndAudioDevice != NULL)
-        Cause((LONG)&SndTickInterrupt);
+        Cause(&SndTickInterrupt);
     return 0;
 }
 

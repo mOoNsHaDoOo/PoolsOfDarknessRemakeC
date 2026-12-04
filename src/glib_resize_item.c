@@ -22,19 +22,19 @@ void GlibResizeItem(int16_t group, int16_t index, int32_t new_size)
 
     glib = ResourceAddr(group);
     if (index < 0 || GlibCount(glib) <= index)
-        ShowError((int32_t)MsgResizeInvalidItem, index);
+        ShowError(MsgResizeInvalidItem, index);
     delta = new_size - GlibEntrySize(glib, index);
     if (delta == 0)
         return;
-    MoveMem(glib, (uint8_t *)&header, sizeof(header));
+    MoveMem(glib, &header, sizeof(header));
     count = header.count;
     header.file_size += delta;
-    MoveMem((uint8_t *)&header, glib, sizeof(header));
+    MoveMem(&header, glib, sizeof(header));
     slot = ((struct GlibFile *)glib)->offsets;
     for (i = 0; i <= count; i++, slot++) {
         if (i <= index)
             continue;
-        MoveMem((uint8_t *)slot, (uint8_t *)&offset, 4);
+        MoveMem(slot, &offset, 4);
         if (i == index + 1) {
             /* the end of the entry: grow there, or cut the last bytes */
             change_at = offset;
@@ -42,7 +42,7 @@ void GlibResizeItem(int16_t group, int16_t index, int32_t new_size)
                 change_at += delta;
         }
         offset += delta;
-        MoveMem((uint8_t *)&offset, (uint8_t *)slot, 4);
+        MoveMem(&offset, slot, 4);
     }
     ResourceShift(group, change_at, delta);
 }

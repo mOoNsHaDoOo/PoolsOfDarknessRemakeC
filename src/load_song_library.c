@@ -22,7 +22,7 @@ void LoadSongLibrary(int16_t disk, char *name)
     char path[79];
 
     strcpy(path, name);
-    SetFileExtension((uint8_t *)path, (int32_t)SongLibraryExt, 1);
+    SetFileExtension(path, SongLibraryExt, 1);
     LoadFromDisk((int8_t)disk, path, 0, (uint8_t *)ReadMusicFile);
     MusicTickHook = MusicTick;
 }
@@ -33,9 +33,9 @@ void LoadSongLibrary(int16_t disk, char *name)
  */
 void AllocMusicBuffer(int16_t size)
 {
-    MusicBuffer = (uint8_t *)AllocBlockShort(size);
+    MusicBuffer = AllocBlockShort(size);
     if (MusicBuffer == NULL) {
-        ConsolePrintf((int32_t)MsgNoMemoryMLoadNl);
+        ConsolePrintf(MsgNoMemoryMLoadNl);
         RunExitHandlers(1);
     }
 }

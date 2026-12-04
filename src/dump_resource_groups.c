@@ -35,7 +35,7 @@ int32_t AppendToLastGroup(void *source, int16_t length)
     old_size = ResourceTable[ResourceGroupCount] - ResourceTable[ResourceGroupCount - 1];
     if (!GrowLastGroup(length))
         return 0;
-    MoveMem((uint8_t *)source, ResourceTable[ResourceGroupCount - 1] + old_size, length + 1);
+    MoveMem(source, ResourceTable[ResourceGroupCount - 1] + old_size, length + 1);
     return 1;
 }
 
@@ -60,7 +60,7 @@ void DumpResourceGroups(int32_t need)
         if (ResourceIndex[i] & 0x80)
             continue;
         size = ResourceSize(i);
-        PrintAtColour(ROW(row), DUMP_X, WHITE, (int32_t)FmtDumpGroup, i, (int16_t)ResourceIndex[i],
+        PrintAtColour(ROW(row), DUMP_X, WHITE, FmtDumpGroup, i, (int16_t)ResourceIndex[i],
                       size, ResourceGroupNames[ResourceIndex[i]]);
         row++;
         listed[ResourceIndex[i]] = 1;
@@ -69,16 +69,16 @@ void DumpResourceGroups(int32_t need)
     for (i = 0; i < ResourceGroupCount; i++) {
         if (listed[i])
             continue;
-        PrintAtColour(ROW(row), DUMP_X, WHITE, (int32_t)FmtDumpFreeGroup, i,
+        PrintAtColour(ROW(row), DUMP_X, WHITE, FmtDumpFreeGroup, i,
                       ResourceTable[i + 1] - ResourceTable[i], ResourceGroupNames[i]);
         row++;
     }
     for (i = 0; i < RESOURCE_IDS; i++)
-        PrintAtColour(ROW(i), DUMP_INDEX_X, WHITE, (int32_t)FmtDumpIndex,
+        PrintAtColour(ROW(i), DUMP_INDEX_X, WHITE, FmtDumpIndex,
                       ResourceIndex[i] & 0xff, ResourceGroupOrder[i] & 0xff);
     size = ResourceSize(RES_AREA_SIZE) - ResourceMinFree;
-    PrintAtColour(DUMP_TOTALS_Y, DUMP_X, WHITE, (int32_t)FmtDumpTotals, PeakResourceGroups,
+    PrintAtColour(DUMP_TOTALS_Y, DUMP_X, WHITE, FmtDumpTotals, PeakResourceGroups,
                   RESOURCE_IDS, size, GroupPurgeCount, MemoryPurgeCount);
-    ShowError((int32_t)FmtDumpNeed, ResourceGroupCount, need, total,
+    ShowError(FmtDumpNeed, ResourceGroupCount, need, total,
               ResourceMemEnd - ResourceTable[0]);
 }

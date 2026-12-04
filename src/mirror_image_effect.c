@@ -26,7 +26,7 @@ void InvisibleEffect(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     struct Effect *found;
 
-    if (!(uint8_t)removing && !FindEffect(CurrentPlayer, EF_SEES_INVISIBLE, (uint8_t *)&found))
+    if (!(uint8_t)removing && !FindEffect(CurrentPlayer, EF_SEES_INVISIBLE, &found))
         HitRollValue -= 4;
 }
 
@@ -63,7 +63,7 @@ void MirrorImageEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     if (AreaSpell && !(CastingSpell != 0 && SpellTable[CastingSpell].ai_needs_target == 0))
         return;
     CancelIncomingEffect(0);
-    PlayerMessage(pl, (uint8_t *)MsgLostAnImage, 10, 1);
+    PlayerMessage(pl, MsgLostAnImage, 10, 1);
     images = (uint8_t)((ef->param >> IMAGE_SHIFT) - 1);
     if (images == 0)
         RemoveEffect(pl, EF_DUPLICATED, NULL);

@@ -202,13 +202,13 @@ void RecomputeStat(Player *pl, int16_t stat)
                 f.cand_exc = EXC_MAX;
             break;
         }
-        KeepBestStrength(&f.best_exc, (int32_t)&f.cand_exc, (int32_t)&f.value, &f.cand);
+        KeepBestStrength(&f.best_exc, &f.cand_exc, &f.value, &f.cand);
     }
 
     switch (st) {
     case AB_STR:
-        if (FindEffect(pl, EF_STRENGTHENED, (uint8_t *)&f.eff)) {
-            DecodeStrengthValue((uint8_t *)f.eff, &f.cand, &f.cand_exc);
+        if (FindEffect(pl, EF_STRENGTHENED, &f.eff)) {
+            DecodeStrengthValue(f.eff, &f.cand, &f.cand_exc);
             if (f.value <= STR_18 && f.best_exc < EXC_MAX) {
                 f.cand += f.value;
                 if (f.cand > STR_18) {
@@ -222,15 +222,15 @@ void RecomputeStat(Player *pl, int16_t stat)
                     }
                 }
             }
-            KeepBestStrength(&f.best_exc, (int32_t)&f.cand_exc, (int32_t)&f.value, &f.cand);
+            KeepBestStrength(&f.best_exc, &f.cand_exc, &f.value, &f.cand);
         }
-        if (FindEffect(pl, EF_GIANT_STRENGTH, (uint8_t *)&f.eff)) {
-            DecodeStrengthValue((uint8_t *)f.eff, &f.cand, &f.cand_exc);
-            KeepBestStrength(&f.best_exc, (int32_t)&f.cand_exc, (int32_t)&f.value, &f.cand);
+        if (FindEffect(pl, EF_GIANT_STRENGTH, &f.eff)) {
+            DecodeStrengthValue(f.eff, &f.cand, &f.cand_exc);
+            KeepBestStrength(&f.best_exc, &f.cand_exc, &f.value, &f.cand);
         }
-        if (FindEffect(pl, EF_ENLARGED, (uint8_t *)&f.eff)) {
-            DecodeStrengthValue((uint8_t *)f.eff, &f.cand, &f.cand_exc);
-            KeepBestStrength(&f.best_exc, (int32_t)&f.cand_exc, (int32_t)&f.value, &f.cand);
+        if (FindEffect(pl, EF_ENLARGED, &f.eff)) {
+            DecodeStrengthValue(f.eff, &f.cand, &f.cand_exc);
+            KeepBestStrength(&f.best_exc, &f.cand_exc, &f.value, &f.cand);
         }
         pl->ability[AB_STR].current = f.value;
         pl->exc_strength = f.best_exc;
@@ -238,7 +238,7 @@ void RecomputeStat(Player *pl, int16_t stat)
 
     case AB_INT:
     case AB_WIS:
-        if (FindEffect(pl, EF_MENTALLY_ENFEEBLED, (uint8_t *)&f.eff))
+        if (FindEffect(pl, EF_MENTALLY_ENFEEBLED, &f.eff))
             f.value = 3;
         pl->ability[st].current = f.value;
         break;
@@ -282,7 +282,7 @@ void RecomputeStat(Player *pl, int16_t stat)
         break;
 
     case AB_CHA:
-        if (FindEffect(pl, EF_FRIENDLY, (uint8_t *)&f.eff))
+        if (FindEffect(pl, EF_FRIENDLY, &f.eff))
             f.value += f.eff->param;
         pl->ability[AB_CHA].current = f.value;
         break;
@@ -304,7 +304,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
     char text[81];
 
     DamageAmount = (uint8_t)damage;
-    TriggerEvent(EV_DAMAGE, (uint8_t *)&pl);
+    TriggerEvent(EV_DAMAGE, &pl);
     if ((int8_t)saved) {
         switch ((int8_t)on_save) {
         case SAVE_NO_DAMAGE:
@@ -315,7 +315,7 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
             break;
         }
     } else {
-        TriggerEvent(EV_FIRE_SHIELD, (uint8_t *)&pl);
+        TriggerEvent(EV_FIRE_SHIELD, &pl);
     }
     if ((int16_t)DamageAmount <= 0 || !pl->active)
         return;
@@ -323,31 +323,31 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
     if (DamageAmount == 1)
         strcpy(text, MsgTakes1Point);
     else
-        FormatTo((int32_t)text, (int32_t)FmtTakesDamage, DamageAmount, MsgPointsOfDamage2);
+        FormatTo(text, FmtTakesDamage, DamageAmount, MsgPointsOfDamage2);
     switch (DamageType & ~DAMAGE_MAGICAL) {
     case DAMAGE_FIRE:
-        strcpy(text, (char *)FormatText((int32_t)FmtFromFire, text));
+        strcpy(text, FormatText(FmtFromFire, text));
         break;
     case DAMAGE_COLD:
-        strcpy(text, (char *)FormatText((int32_t)FmtFromCold, text));
+        strcpy(text, FormatText(FmtFromCold, text));
         break;
     case DAMAGE_ELECTRICITY:
-        strcpy(text, (char *)FormatText((int32_t)FmtFromElectricity, text));
+        strcpy(text, FormatText(FmtFromElectricity, text));
         break;
     default:
         if ((DamageType & DAMAGE_MAGICAL) == DamageType)
-            strcpy(text, (char *)FormatText((int32_t)FmtFromMagic, text));
+            strcpy(text, FormatText(FmtFromMagic, text));
         break;
     }
     RedrawCombatPanel = 1;
     ShowCombatantPanel(pl);
-    ShowCombatHit(pl, 0, (uint8_t *)text);
+    ShowCombatHit(pl, 0, text);
     UpdateDyingStatus(pl, DamageAmount);
 
     if (GameMode == GM_COMBAT) {
         pl->turn->can_cast = 0;
         if (pl->turn->spell > 0) {
-            PlayerMessage(pl, (uint8_t *)MsgLostASpell22, 12, 1);
+            PlayerMessage(pl, MsgLostASpell22, 12, 1);
             MarkSpellCast(pl, pl->turn->spell);
             ResetCombatTurn(pl);
         }
@@ -356,17 +356,17 @@ void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved)
         strcpy(text, MsgGoesDown2);
         if (!(pl->creature_flags2 & CREATURE2_NO_DYING)) {
             if (pl->status == STATUS_DYING)
-                strcpy(text, (char *)FormatText((int32_t)FmtAndIsDying, text));
+                strcpy(text, FormatText(FmtAndIsDying, text));
             if (pl->status == STATUS_DEAD || pl->status == STATUS_GONE ||
                 pl->status == STATUS_PETRIFIED)
                 strcpy(text, MsgIsKilled4);
         }
-        PlayerMessage(pl, (uint8_t *)text, TextRow + 1, 0);
+        PlayerMessage(pl, text, TextRow + 1, 0);
         if (GameMode != GM_COMBAT) {
             WaitGameSpeed();
         } else {
             DropEffects(pl);
-            TriggerEvent(EV_KNOCKED_OUT, (uint8_t *)&pl);
+            TriggerEvent(EV_KNOCKED_OUT, &pl);
             if (!pl->active && pl->status != STATUS_10)
                 CombatantFalls(pl);
             else

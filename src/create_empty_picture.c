@@ -33,7 +33,7 @@ void CreateEmptyPicture(struct PictureSlot **handle, int16_t items)
     slot += FIRST_GROUP;
     (*handle)->resource = slot;
     (*handle)->entry = -1;
-    CreateEmptyGlib((int32_t)MsgActivePicture, slot, GLIB_TYPE);
+    CreateEmptyGlib(MsgActivePicture, slot, GLIB_TYPE);
     while (left-- > 0)
         GlibInsertItem(slot, 0, 0);
 }

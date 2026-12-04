@@ -20,7 +20,7 @@ void GiveMoney(struct Player **from, struct Player **to, int32_t amount, int16_t
     int8_t type = (int8_t)coin_type;
 
     if ((int32_t)(uint16_t)MaxEncumbrance(*to) < (int32_t)(*to)->encumbrance + amount) {
-        ShowStatus((int32_t)MsgOverloaded3);
+        ShowStatus(MsgOverloaded3);
         WaitShort();
         FlushKeys();
         return;

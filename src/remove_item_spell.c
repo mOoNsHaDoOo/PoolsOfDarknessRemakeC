@@ -56,7 +56,7 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
         item->spell_slot[found_slot] = 0;
         item->name_word[0]--;
         if (item->name_word[0] < SCROLL_EMPTY)
-            DestroyItem(owner, (struct Player *)item);     /* (item) */
+            DestroyItem(owner, item);     /* (item) */
         return;
     }
 
@@ -83,12 +83,12 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
     container->quantity--;
     if (container->quantity == 1) {
         next = container->next;
-        MoveMem((uint8_t *)container->contents, (uint8_t *)container, sizeof(struct Item));
+        MoveMem(container->contents, container, sizeof(struct Item));
         container->contents = NULL;
         container->next = next;
     }
     if (scroll != NULL)
-        PoolFree((int32_t)scroll, sizeof(struct Item), &ItemPool);
+        PoolFree(scroll, sizeof(struct Item), &ItemPool);
 }
 
 /*
@@ -99,20 +99,20 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
  */
 void CastSpellMessage(struct Player *caster, char *text, int16_t spell)
 {
-    int32_t line;
+    char *line;
     int16_t column;
 
     if (GameMode == GM_COMBAT) {
-        PlayerMessage(caster, (uint8_t *)MsgCastsASpell, 10, 1);
+        PlayerMessage(caster, MsgCastsASpell, 10, 1);
         ClearMenuLine();
-        line = FormatText((int32_t)MsgSpellName, SpellNames[(uint8_t)spell]);
+        line = FormatText(MsgSpellName, SpellNames[(uint8_t)spell]);
         PrintAt(0, 0x17, 10, 0, line);
     } else {
         ClearTextArea(1, 0x12, 0x26, 0x16);
         PrintPlayerName(caster, 1, 0x13, 0);
-        column = StrLength((int32_t)caster->name) + 2;
+        column = StrLength(caster->name) + 2;
         PrintAt(column, 0x13, 10, 0, text);
-        PrintAt(1, 0x14, 10, 0, (int32_t)SpellNames[(uint8_t)spell]);
+        PrintAt(1, 0x14, 10, 0, SpellNames[(uint8_t)spell]);
         WaitGameSpeed();
         ClearMessageArea();
     }

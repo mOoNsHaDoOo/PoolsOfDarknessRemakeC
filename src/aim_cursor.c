@@ -162,7 +162,7 @@ void AimCursor(struct Player *aimer, int16_t range, int16_t mode, int16_t square
     MenuSelection = 1;
     AimPendingKey = 0;
     CopyMissileFrame(0x1e, 0, 0, 0);
-    SetMem((uint8_t *)sel, sizeof(struct TargetSel), 0);
+    SetMem(sel, sizeof(struct TargetSel), 0);
     *done = 0;
     AimRange = (uint8_t)range;
     if (AimRange == 0xff) {
@@ -352,9 +352,9 @@ int8_t GodsIntervene(void)
 {
     struct Player *pl;
 
-    if (CompareStrings((uint8_t *)GetProgramArg(CHEAT_ARG), CheatCode) != 0)
+    if (CompareStrings(GetProgramArg(CHEAT_ARG), CheatCode) != 0)
         return 0;
-    ShowStatus((int32_t)MsgGodsIntervene);
+    ShowStatus(MsgGodsIntervene);
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         if (pl->combat_side == SIDE_OPPONENTS) {
             pl->active = 0;

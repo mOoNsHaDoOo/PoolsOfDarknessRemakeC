@@ -188,17 +188,17 @@ void PetrifyingGaze(struct Player *pl, struct Effect *ef, int16_t removing)
         return;
 
     ActionTarget = FirstSpellTarget;
-    PlayerMessage(pl, (uint8_t *)MsgGazes, 10, 0);
+    PlayerMessage(pl, MsgGazes, 10, 0);
     LoadMissileFrames(MISSILE_GAZE);
     gaze_missile(pl, ActionTarget);
-    if (FindEffect(pl, EF_GAZE_REFLECTABLE, (uint8_t *)&found) &&
-        FindEffect(ActionTarget, EF_REFLECTS_GAZE, (uint8_t *)&found)) {
-        PlayerMessage(ActionTarget, (uint8_t *)MsgReflectsIt, 12, 0);
+    if (FindEffect(pl, EF_GAZE_REFLECTABLE, &found) &&
+        FindEffect(ActionTarget, EF_REFLECTS_GAZE, &found)) {
+        PlayerMessage(ActionTarget, MsgReflectsIt, 12, 0);
         gaze_missile(ActionTarget, pl);
         ActionTarget = pl;
     }
     if (!SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 0) &&
-        !FindEffect(ActionTarget, EF_STONE_IMMUNE_A, (uint8_t *)&found) &&
-        !FindEffect(ActionTarget, EF_STONE_IMMUNE_B, (uint8_t *)&found))
-        KnockOut(ActionTarget, STATUS_PETRIFIED, (int32_t)MsgTurnedToStone);
+        !FindEffect(ActionTarget, EF_STONE_IMMUNE_A, &found) &&
+        !FindEffect(ActionTarget, EF_STONE_IMMUNE_B, &found))
+        KnockOut(ActionTarget, STATUS_PETRIFIED, MsgTurnedToStone);
 }

@@ -29,10 +29,10 @@ int16_t GlibFindId(void *glib, int16_t id)
     struct GlibIdRecord rec;
 
     table = (struct GlibIdTable *)GlibEntryAddr(glib, 0);
-    MoveMem((uint8_t *)&table->count, (uint8_t *)&left, 2);
+    MoveMem(&table->count, &left, 2);
     next = table->records;
     while (--left >= 0) {
-        MoveMem((uint8_t *)next, (uint8_t *)&rec, 4);
+        MoveMem(next, &rec, 4);
         next++;
         if (rec.id == id)
             return rec.entry;
@@ -53,10 +53,10 @@ int16_t GlibFileHasEntry(int16_t file, int16_t id)
     struct GlibIdRecord rec;
 
     start = FileSeek(file, 0, SEEK_FROM_CURRENT);
-    if (GlibFileSeekItem(file, 0) <= 0 || FileRead(file, (int32_t)&left, 2) != 2)
+    if (GlibFileSeekItem(file, 0) <= 0 || FileRead(file, &left, 2) != 2)
         return -1;
     while (--left >= 0) {
-        if (FileRead(file, (int32_t)&rec, 4) != 4)
+        if (FileRead(file, &rec, 4) != 4)
             return -1;
         if (rec.id == id) {
             FileSeek(file, start, SEEK_FROM_START);
@@ -81,19 +81,19 @@ int32_t GlibFileSeekItem(int16_t file, int16_t entry)
     int32_t start, pos;
 
     start = FileSeek(file, 0, SEEK_FROM_CURRENT);
-    if (FileRead(file, (int32_t)&header, sizeof(header)) != sizeof(header))
+    if (FileRead(file, &header, sizeof(header)) != sizeof(header))
         return -1;
     if (header.magic != GLIB_MAGIC || header.packing != 0) {
-        ShowError((int32_t)MsgSeekBadLib, (int16_t)header.packing);
+        ShowError(MsgSeekBadLib, (int16_t)header.packing);
         return -1;
     }
     if (entry < 0 || entry >= header.count) {
-        ShowError((int32_t)MsgSeekInvalidItem, entry, header.count);
+        ShowError(MsgSeekInvalidItem, entry, header.count);
         return 0;
     }
     pos = start + (int32_t)sizeof(header) + (int32_t)entry * sizeof(int32_t);  /* offsets[entry] */
     if (FileSeek(file, pos, SEEK_FROM_START) != pos
-            || FileRead(file, (int32_t)offsets, 8) != 8)
+            || FileRead(file, offsets, 8) != 8)
         return -1;
     if (FileSeek(file, start + offsets[0], SEEK_FROM_START) < 0)
         return -1;

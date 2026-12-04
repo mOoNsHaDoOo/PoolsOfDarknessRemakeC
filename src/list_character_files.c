@@ -32,12 +32,12 @@ void ListCharacterFiles(struct TextLine **names, struct TextLine **files, int16_
     }
     switch (CharacterSource) {
     case SOURCE_SAVE_DISK:
-        ScanCharacterFiles((int32_t)PatternPc, names, files);
+        ScanCharacterFiles(PatternPc, names, files);
         break;
     case SOURCE_IMPORT:
-        ScanCharacterFiles((int32_t)PatternWho, names, files);
+        ScanCharacterFiles(PatternWho, names, files);
         break;
     }
     if (*names == NULL)
-        ShowStatus((int32_t)((int8_t)deleting ? MsgNoneToDelete : MsgNoneToLoad));
+        ShowStatus((int8_t)deleting ? MsgNoneToDelete : MsgNoneToLoad);
 }

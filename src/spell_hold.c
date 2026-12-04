@@ -40,5 +40,5 @@ void SpellHold(void)
         modifier = 0;
         break;
     }
-    AffectSpellTargets(modifier, (int32_t)MsgIsHeld);
+    AffectSpellTargets(modifier, MsgIsHeld);
 }

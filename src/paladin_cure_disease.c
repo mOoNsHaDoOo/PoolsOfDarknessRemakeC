@@ -28,19 +28,19 @@ void PaladinCureDisease(struct Player *paladin)
     struct Player *target;
     int8_t diseased = 0;          /* never set: nothing tells a disease */
     int8_t cure = 1;
-    uint8_t found[4];
+    struct Effect *found;
 
     RedrawScreen();
     target = PartyList;
-    ChooseCharacter((int32_t)MsgCureWhom, 1, 0, (uint8_t *)&target);
+    ChooseCharacter(MsgCureWhom, 1, 0, &target);
     if (target == NULL) {
         ShowCharacterSheet();
         return;
     }
     if (!diseased) {
-        PlayerMessage(target, (uint8_t *)MsgNotDiseased, 0, 0);
+        PlayerMessage(target, MsgNotDiseased, 0, 0);
         /* (the original pushes one more word, 0, that AskYesNo ignores) */
-        cure = AskYesNo((uint8_t *)MsgCureAnyway);
+        cure = AskYesNo(MsgCureAnyway);
         ClearMessageArea();
     }
     if (cure == 1) {
@@ -48,12 +48,12 @@ void PaladinCureDisease(struct Player *paladin)
         EffectAddSuppressed = 0;
         if (paladin->cure_disease_uses != 0)
             paladin->cure_disease_uses--;
-        if (!FindEffect(paladin, EF_CURE_DISEASE_USED, found))
+        if (!FindEffect(paladin, EF_CURE_DISEASE_USED, &found))
             AddEffect(paladin, EF_CURE_DISEASE_USED, CURE_DISEASE_TIME, 0, 1);
         if (diseased)
-            ShowStatus(FormatText((int32_t)FmtIsCured, target->name));
+            ShowStatus(FormatText(FmtIsCured, target->name));
         else
-            ShowStatus(FormatText((int32_t)FmtCuresTheHealthy, paladin->name));
+            ShowStatus(FormatText(FmtCuresTheHealthy, paladin->name));
     }
     ShowCharacterSheet();
 }

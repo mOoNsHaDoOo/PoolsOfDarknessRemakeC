@@ -36,7 +36,7 @@ int32_t SndInit(void)
 
     if (SndTickTime != 0)
         return 0;
-    mem = (struct SndMemory *)AllocMem(sizeof(struct SndMemory), MEMF_PUBLIC_CLEAR);
+    mem = AllocMem(sizeof(struct SndMemory), MEMF_PUBLIC_CLEAR);
     SndMemBlock = mem;
     if (mem == NULL) {
         SndShutdown();
@@ -78,7 +78,7 @@ int32_t SndInit(void)
     SndSfxChannel.flags = 0;
     SndSfxChannel.voices = 1;
     SndResetVoice(&SndSfxChannel);
-    AddIntServer(INTB_VERTB, (int32_t)&SndVblankInterrupt);
+    AddIntServer(INTB_VERTB, &SndVblankInterrupt);
     return 0;
 }
 
@@ -92,11 +92,11 @@ void SndShutdown(void)
     SndStop();
     SndFreeAllSamples(0);
     if (SndTickTime != 0) {
-        RemIntServer(INTB_VERTB, (int32_t)&SndVblankInterrupt);
+        RemIntServer(INTB_VERTB, &SndVblankInterrupt);
         SndTickTime = 0;
     }
     if (SndMemBlock != NULL) {
-        FreeMem((int32_t)SndMemBlock, sizeof(struct SndMemory));
+        FreeMem(SndMemBlock, sizeof(struct SndMemory));
         SndMemBlock = NULL;
     }
 }

@@ -13,5 +13,5 @@ extern __far char MsgIsColdResistant[]; /* $406DE */
  */
 void SpellResistCold(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsColdResistant);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsColdResistant);
 }

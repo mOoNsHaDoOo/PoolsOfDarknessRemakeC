@@ -38,9 +38,9 @@ void DrawModifyField(int16_t highlight, int16_t field)
     case FIELD_NAME:
         if (hl) {
             PrintSpacesAt(1, 1, 0, 16);
-            PrintAt(1, 1, 15, 0, (int32_t)CurrentPlayer->name);
+            PrintAt(1, 1, 15, 0, CurrentPlayer->name);
         } else {
-            PrintAt(1, 1, 10, 0, (int32_t)CurrentPlayer->name);
+            PrintAt(1, 1, 10, 0, CurrentPlayer->name);
         }
         break;
     case FIELD_HP:
@@ -127,7 +127,7 @@ void AddPlatinum(int16_t amount)
         CurrentPlayer->platinum += amount;
         AddEncumbrance(CurrentPlayer, amount);
     } else {
-        ShowStatus((int32_t)MsgOverloadedToPool);
+        ShowStatus(MsgOverloadedToPool);
         CurrentPlayer->platinum += (uint16_t)room;
         AddEncumbrance(CurrentPlayer, (int16_t)room);
         PooledMoney[COIN_PLATINUM] += (uint16_t)amount - room;

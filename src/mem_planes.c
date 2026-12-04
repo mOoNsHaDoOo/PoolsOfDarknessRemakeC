@@ -92,8 +92,8 @@ static void check_clip_empty(void)
  */
 void SetClipRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
-    VirtualToPixel(top, left, (uint8_t *)&ClipTop, (uint8_t *)&ClipLeft);
-    VirtualToPixel(bottom, right, (uint8_t *)&ClipBottom, (uint8_t *)&ClipRight);
+    VirtualToPixel(top, left, &ClipTop, &ClipLeft);
+    VirtualToPixel(bottom, right, &ClipBottom, &ClipRight);
     if (ClipTop < 0)
         ClipTop = 0;
     if (ClipLeft < 0)
@@ -123,8 +123,8 @@ void ResetClipRect(void)
  */
 void IntersectClipRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
-    VirtualToPixel(top, left, (uint8_t *)&top, (uint8_t *)&left);
-    VirtualToPixel(bottom, right, (uint8_t *)&bottom, (uint8_t *)&right);
+    VirtualToPixel(top, left, &top, &left);
+    VirtualToPixel(bottom, right, &bottom, &right);
     ClipTop = MaxWord(ClipTop, top);
     ClipLeft = MaxWord(ClipLeft, left);
     ClipBottom = MinWord(ClipBottom, bottom);
@@ -438,7 +438,7 @@ void ScrollPlanes(uint8_t *p0, uint8_t *p1, uint8_t *p2, uint8_t *p3, uint16_t f
  */
 int32_t __asm InputHandlerEntry(register __a0 uint8_t *events, register __a1 void *data)
 {
-    return InputHandler(events);
+    return InputHandler((struct PodInputEvent *)events);  /* mem_planes.h: uint8_t * */
 }
 
 /*
@@ -786,7 +786,7 @@ int16_t FileOpenOld(char *name)
     slot = FreeFileSlot();
     if (slot < 0)
         return -1;
-    handle = Open((int32_t)name, MODE_NEWFILE);
+    handle = Open(name, MODE_NEWFILE);
     if (handle == 0)
         return -1;
     FileHandles[slot] = handle;
@@ -799,7 +799,7 @@ int16_t FileOpenOld(char *name)
  */
 int32_t FileDelete(char *name)
 {
-    if (DeleteFile((int32_t)name) == 0)
+    if (DeleteFile(name) == 0)
         return -1;
     return 0;
 }

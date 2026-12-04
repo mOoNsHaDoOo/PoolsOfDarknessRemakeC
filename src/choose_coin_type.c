@@ -67,20 +67,20 @@ void ChooseCoinType(int16_t from_sheet)
                 continue;
             lines++;
             if (list == NULL) {
-                PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                 list->next = NULL;
             } else {
                 line = list;
-                PoolAlloc((uint8_t *)&list, sizeof(struct TextLine), TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
                 list->next = line;
             }
-            strcpy(number, (char *)WordToText(COINS(CurrentPlayer, n)));
-            pad = COIN_COLUMN - StrLength((int32_t)CoinNames[n]);
-            pad -= StrLength((int32_t)number);
+            strcpy(number, WordToText(COINS(CurrentPlayer, n)));
+            pad = COIN_COLUMN - StrLength(CoinNames[n]);
+            pad -= StrLength(number);
             strcpy(spaces, EmptyCoinText3);
             for (i = 1; i <= pad; i++)
-                strcpy(spaces, (char *)FormatText((int32_t)FmtAddSpace2, spaces));
-            strcpy(list->text, (char *)FormatText((int32_t)FmtCoinLine2, CoinNames[n], spaces,
+                strcpy(spaces, FormatText(FmtAddSpace2, spaces));
+            strcpy(list->text, FormatText(FmtCoinLine2, CoinNames[n], spaces,
                                                   number));
             list->header = 0;
         }
@@ -93,24 +93,24 @@ void ChooseCoinType(int16_t from_sheet)
         } else {
             left = 1; right = 0x26; top_row = 0x11; bottom = 0x16;
         }
-        choice = ListMenu((int32_t)TextSelectCoin, (int32_t)ChoiceMenuText, left, top_row, right, bottom,
-                          (Player *)list, 1, 1, &redraw, (uint8_t *)&top, (uint8_t *)&line);
+        choice = ListMenu(TextSelectCoin, ChoiceMenuText, left, top_row, right, bottom,
+                          list, 1, 1, &redraw, &top, &line);
         if (line == NULL || choice == ENTRY_EXIT || (SpecialChoiceFlag && choice == KEY_ESC)) {
             done = 1;
         } else {
             prompt[0] = '\0';
-            coin = ParseCoinType((Player *)line, (uint8_t *)prompt);
+            coin = ParseCoinType(line->text, prompt);
             if (GameMode == GM_VAULT) {
-                if (StrLength((int32_t)prompt) > 7)
-                    strcpy(prompt, (char *)FormatText((int32_t)FmtDepositLong, prompt));
+                if (StrLength(prompt) > 7)
+                    strcpy(prompt, FormatText(FmtDepositLong, prompt));
                 else if (coin == COIN_GEMS)
-                    strcpy(prompt, (char *)FormatText((int32_t)FmtDepositMany, prompt));
+                    strcpy(prompt, FormatText(FmtDepositMany, prompt));
                 else
-                    strcpy(prompt, (char *)FormatText((int32_t)FmtDepositMuch, prompt));
+                    strcpy(prompt, FormatText(FmtDepositMuch, prompt));
             } else {
-                strcpy(prompt, (char *)FormatText((int32_t)FmtDrop, prompt));
+                strcpy(prompt, FormatText(FmtDrop, prompt));
             }
-            amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), (uint8_t *)prompt, 10);
+            amount = InputAmount((uint32_t)COINS(CurrentPlayer, coin), prompt, 10);
             DropMoney(CurrentPlayer, (uint32_t)amount, coin);
             done = 1;
             for (n = 0; n < COIN_KINDS; n++) {
@@ -119,6 +119,6 @@ void ChooseCoinType(int16_t from_sheet)
             }
         }
         if (head != NULL)
-            MenuFree((uint8_t *)&head);
+            MenuFree(&head);
     } while (!done);
 }

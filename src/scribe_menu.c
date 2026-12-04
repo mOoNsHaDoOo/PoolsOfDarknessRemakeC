@@ -44,7 +44,7 @@ static int8_t already_scribing(uint8_t spell)
             for (n = 1; n <= it->quantity; n++) {
                 for (slot = 1; slot <= 3; slot++) {
                     if (!found && MARKED(scroll->spell_slot[slot], spell)) {
-                        ShowStatus((int32_t)MsgAlreadyScribing);
+                        ShowStatus(MsgAlreadyScribing);
                         found = 1;
                     }
                 }
@@ -53,7 +53,7 @@ static int8_t already_scribing(uint8_t spell)
         } else {
             for (slot = 1; slot <= 3; slot++) {
                 if (MARKED(it->spell_slot[slot], spell)) {
-                    ShowStatus((int32_t)MsgAlreadyScribing2);
+                    ShowStatus(MsgAlreadyScribing2);
                     found = 1;
                 }
             }
@@ -120,7 +120,7 @@ void ScribeMenu(void)
     listed = BuildSpellList(6);
     if (listed) {
         redraw = 1;
-        spell = ChooseSpell(6, 9, (uint8_t *)&cursor, (int32_t)&listed);
+        spell = ChooseSpell(6, 9, &cursor, &listed);
         if (spell == 0)
             CancelPendingScribe(CurrentPlayer);
         else
@@ -131,25 +131,25 @@ void ScribeMenu(void)
     cursor = -1;
 
     while (!done) {
-        spell = ChooseSpell(3, 3, (uint8_t *)&cursor, (int32_t)&listed);
+        spell = ChooseSpell(3, 3, &cursor, &listed);
         if (spell == 0) {
             done = 1;
             if (listed)
                 redraw = 1;
             else
-                PlayerMessage(CurrentPlayer, (uint8_t *)MsgNoCopyableScrolls, 10, 1);
+                PlayerMessage(CurrentPlayer, MsgNoCopyableScrolls, 10, 1);
             continue;
         }
         redraw = 1;
         if (knows_spell(spell)) {
-            ShowStatus((int32_t)MsgSpellAlreadyKnown);
+            ShowStatus(MsgSpellAlreadyKnown);
             continue;
         }
         if (already_scribing(spell))
             continue;
         info = &SpellTable[spell];
         if (CurrentPlayer->spells_per_level[(int8_t)info->spell_class * 9 + info->spell_level - 1] == 0)
-            ShowStatus((int32_t)MsgCannotScribe);
+            ShowStatus(MsgCannotScribe);
         else
             mark_for_scribing(spell);
     }
@@ -157,7 +157,7 @@ void ScribeMenu(void)
     if (cursor != -1) {
         /* the spells just marked: confirm them or clear them */
         cursor = -1;
-        spell = ChooseSpell(6, 9, (uint8_t *)&cursor, (int32_t)&listed);
+        spell = ChooseSpell(6, 9, &cursor, &listed);
         if (spell == 0)
             CancelPendingScribe(CurrentPlayer);
     }

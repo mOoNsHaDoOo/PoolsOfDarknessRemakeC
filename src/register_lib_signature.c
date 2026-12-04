@@ -43,6 +43,6 @@ void RegisterLibSignature(int32_t signature, GlibConverter converter)
         LibConverters[LibSignatureCount] = converter;
         LibSignatureCount++;
     } else {
-        ShowError((int32_t)MsgTooManySignatures);
+        ShowError(MsgTooManySignatures);
     }
 }

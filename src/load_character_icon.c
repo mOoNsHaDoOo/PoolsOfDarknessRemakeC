@@ -29,10 +29,10 @@ void LoadCharacterIcon(int16_t with_colours)
     uint8_t i;
     uint8_t colour;
 
-    LoadCombatSprites((uint8_t *)FormatText((int32_t)FmtBodySprites,
+    LoadCombatSprites(FormatText(FmtBodySprites,
                                           IconSizeLetters[CurrentPlayer->icon_size]),
                       CurrentPlayer->icon_body, CurrentPlayer->icon_slot);
-    LoadCombatSprites((uint8_t *)FormatText((int32_t)FmtHeadSprites,
+    LoadCombatSprites(FormatText(FmtHeadSprites,
                                           IconSizeLetters[CurrentPlayer->icon_size]),
                       CurrentPlayer->icon_head, CurrentPlayer->icon_slot + HEAD_FRAME);
     if ((int8_t)with_colours) {
@@ -44,11 +44,11 @@ void LoadCharacterIcon(int16_t with_colours)
             colour = CurrentPlayer->icon_colour[i];
             map[IconColourMap[IconPartPens[i] + 8]] = IconColourMap[(colour & 0xf0) >> 4];
         }
-        TranslatePictureColours((int32_t)map, CurrentPlayer->icon_slot, CombatIconPic);
-        TranslatePictureColours((int32_t)map, CurrentPlayer->icon_slot + FRAME_STEP, CombatIconPic);
-        TranslatePictureColours((int32_t)map, CurrentPlayer->icon_slot + 2 * FRAME_STEP,
+        TranslatePictureColours(map, CurrentPlayer->icon_slot, CombatIconPic);
+        TranslatePictureColours(map, CurrentPlayer->icon_slot + FRAME_STEP, CombatIconPic);
+        TranslatePictureColours(map, CurrentPlayer->icon_slot + 2 * FRAME_STEP,
                                 CombatIconPic);
-        TranslatePictureColours((int32_t)map, CurrentPlayer->icon_slot + 3 * FRAME_STEP,
+        TranslatePictureColours(map, CurrentPlayer->icon_slot + 3 * FRAME_STEP,
                                 CombatIconPic);
     }
     IconHookNop();

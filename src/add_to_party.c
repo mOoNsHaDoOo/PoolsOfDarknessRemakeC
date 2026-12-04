@@ -38,7 +38,7 @@ void AddToParty(Player *pl)
     }
     CurrentPlayer = pl;
 
-    SetMem((uint8_t *)used, ICON_SLOTS, 0);
+    SetMem(used, ICON_SLOTS, 0);
     for (p = PartyList; p != NULL; p = p->next) {
         if (p->icon_slot < ICON_SLOTS)
             used[p->icon_slot] = 1;
@@ -61,8 +61,8 @@ void AddToParty(Player *pl)
  */
 void FreeMenuPair(int16_t first_high, int16_t first_low, int16_t second_high)
 {
-    MenuFree((uint8_t *)&first_high);
-    MenuFree((uint8_t *)&second_high);
+    MenuFree((TextLine **)&first_high);   /* the long first_high:first_low */
+    MenuFree((TextLine **)&second_high);  /* the long that starts here */
 }
 
 /*
@@ -76,6 +76,6 @@ void LoadVaultFile(void)
     FreeVaultItems();
     if (VaultSlot == VAULT_NONE)
         return;
-    FormatTo((int32_t)path, (int32_t)FmtVaultFile, (int16_t)(int8_t)VaultSlot);
-    LoadFromDisk(FILE_SAVE_GAME, (uint8_t *)path, 0, (uint8_t *)ReadVault);
+    FormatTo(path, FmtVaultFile, (int16_t)(int8_t)VaultSlot);
+    LoadFromDisk(FILE_SAVE_GAME, path, 0, (uint8_t *)ReadVault);
 }

@@ -43,7 +43,7 @@ void SpellMassCharm(void)
             continue;
         if (!(target->creature_flags2 & CF2_CHARMABLE) || target->combat_size > 1 ||
             target->combat_side == CurrentPlayer->combat_side) {
-            PlayerMessage(target, (uint8_t *)MsgCharmUnaffected2, 10, 1);
+            PlayerMessage(target, MsgCharmUnaffected2, 10, 1);
             continue;
         }
         hit_dice = target->highest_level;
@@ -57,8 +57,8 @@ void SpellMassCharm(void)
         param += (int16_t)(int8_t)CurrentPlayer->combat_side << 7;
         duration = SpellDuration(CastingSpell);
         ApplySpellEffect(target, EF_CHARMED, duration, param, 1, 1, saved,
-                         (uint8_t *)MsgIsCharmed2);
-        if (FindEffect(target, EF_CHARMED, (uint8_t *)&charm))
-            CallEffectHandler(EF_CHARMED, target, (struct Player *)charm, 0);  /* (effect) */
+                         MsgIsCharmed2);
+        if (FindEffect(target, EF_CHARMED, &charm))
+            CallEffectHandler(EF_CHARMED, target, charm, 0);  /* (effect) */
     }
 }

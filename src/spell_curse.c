@@ -14,8 +14,8 @@ extern __far char FmtCurseIsEffect[];   /* $40600 "is %s" */
  */
 void SpellCurse(void)
 {
-    int32_t message;
+    char *message;
 
-    message = FormatText((int32_t)FmtCurseIsEffect, (int32_t)EffectNames[EF_CURSED]);
+    message = FormatText(FmtCurseIsEffect, EffectNames[EF_CURSED]);
     ApplySpellToSide(IsPartySide(CurrentPlayer), message);
 }

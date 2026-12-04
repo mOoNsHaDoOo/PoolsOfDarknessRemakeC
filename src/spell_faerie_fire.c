@@ -14,5 +14,5 @@ extern __far char MsgIsHighlighted[];   /* $426E6 */
  */
 void SpellFaerieFire(void)
 {
-    AffectSpellTargets(0, (int32_t)MsgIsHighlighted);
+    AffectSpellTargets(0, MsgIsHighlighted);
 }

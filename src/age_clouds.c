@@ -153,11 +153,11 @@ void AgeClouds(int16_t dispel)
             CloudList = next;
         else
             prev->next = next;
-        PoolFree((int32_t)c, sizeof(struct Cloud), &CloudPool);
+        PoolFree(c, sizeof(struct Cloud), &CloudPool);
         c = next;
     }
     if (cleared) {
         PaintCloudCells();
-        ShowStatus((int32_t)MsgAirClears);
+        ShowStatus(MsgAirClears);
     }
 }

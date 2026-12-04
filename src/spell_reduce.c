@@ -23,9 +23,9 @@ void SpellReduce(void)
         return;
     if (SavingThrow(target, SAVE_VS_SPELL, 0))
         return;
-    if (FindEffect(target, EF_ENLARGED, (uint8_t *)&found)) {
+    if (FindEffect(target, EF_ENLARGED, &found)) {
         RemoveEffect(target, EF_ENLARGED, NULL);
         RecomputeStat(target, AB_STR);
-        PlayerMessage(target, (uint8_t *)MsgHasBeenReduced, 10, 1);
+        PlayerMessage(target, MsgHasBeenReduced, 10, 1);
     }
 }

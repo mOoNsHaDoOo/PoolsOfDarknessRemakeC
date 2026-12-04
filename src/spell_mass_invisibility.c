@@ -18,7 +18,7 @@ void SpellMassInvisibility(void)
 {
     uint8_t i;
     struct Player *target;
-    int32_t text;
+    char *text;
 
     AreaSpell = 1;
     for (i = 1; i <= SpellTargetCount; i++) {
@@ -27,6 +27,6 @@ void SpellMassInvisibility(void)
             (GameMode == GM_COMBAT && CombatantsNear(SpellTargets[i], 1, 0)))
             SpellTargets[i] = NULL;
     }
-    text = FormatText((int32_t)MsgIsEffect, EffectNames[EF_INVISIBLE_SPELL]);
+    text = FormatText(MsgIsEffect, EffectNames[EF_INVISIBLE_SPELL]);
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, text);
 }

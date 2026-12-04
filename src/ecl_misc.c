@@ -12,7 +12,7 @@
 #include "pod_vars.h"
 #include "pod_keys.h"
 
-extern uint8_t *SelectTitlePtr;           /* $734E2 title of the list menus */
+extern char *SelectTitlePtr;              /* $734E2 title of the list menus */
 
 extern __far char FmtDies[];            /* $21962 */
 extern __far char MsgDies[];            /* $21969 */
@@ -90,7 +90,7 @@ void EclListMenu(char *prompt, char *text, int16_t left, int16_t top, int16_t ri
     strcpy(copy, text);
     ParseMenuHotkeys(copy, hotkeys, &count);
     MenuInitEntries(0);
-    ListMenu(prompt, (char *)SelectTitlePtr, (int8_t)left, (int8_t)top, (int8_t)right, (int8_t)bottom,
+    ListMenu(prompt, SelectTitlePtr, (int8_t)left, (int8_t)top, (int8_t)right, (int8_t)bottom,
              list, (int8_t)p8, 0, redraw, position, chosen);
 }
 
@@ -143,11 +143,11 @@ void EclPushReturn(int16_t n)
     struct EclReturn *below;
 
     if (EclReturnStack == NULL) {
-        PoolAlloc((uint8_t *)&EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
+        PoolAlloc(&EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack->next = NULL;
     } else {
         below = EclReturnStack;
-        PoolAlloc((uint8_t *)&EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
+        PoolAlloc(&EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
         EclReturnStack->next = below;
     }
     EclReturnStack->return_pc = EclPC;
@@ -212,8 +212,8 @@ void RobItems(int16_t chance, Player *pl)
         next = item->next;
         if (roll <= pct) {
             if (item->readied)
-                ToggleReadyItem((Player *)item);
-            DestroyItem(pl, (Player *)item);
+                ToggleReadyItem(item);
+            DestroyItem(pl, item);
         }
     }
 }
@@ -308,19 +308,19 @@ void ShowDamage(int16_t damage, Player *pl)
     if (!pl->active)
         return;
     scrolled = 0;
-    IntToText(damage, (int32_t)number);
+    IntToText(damage, number);
     if ((uint16_t)(pl->hp + 10) < (uint16_t)damage)
-        FormatTo((int32_t)text, (int32_t)FmtDies, (int32_t)pl->name, MsgDies);
+        FormatTo(text, FmtDies, pl->name, MsgDies);
     else
-        strcpy(text, (char *)FormatText((int32_t)FmtIsHit, pl->name, MsgIsHitFor, number,
+        strcpy(text, FormatText(FmtIsHit, pl->name, MsgIsHitFor, number,
                                         MsgPointsOfDamage));
     if (TextRow > 22) {
         TextRow = 17;
         scrolled = 1;
-        ShowMessageAndWait(15, 0, TextPressToContinue);
+        ShowMessageAndWait(15, 0, (char *)TextPressToContinue);  /* pod_vars.h: uint8_t * */
     }
     TextColumn = 38;
-    PrintTextBox(1, 17, 38, 22, 15, 0, scrolled, (uint8_t *)text);
+    PrintTextBox(1, 17, 38, 22, 15, 0, scrolled, text);
     UpdateDyingStatus(pl, damage);
     ClearTextArea(17, 1, 38, 15);
     ShowPartyList(CurrentPlayer);

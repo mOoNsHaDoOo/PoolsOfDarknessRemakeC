@@ -46,15 +46,15 @@ extern void CheckCombatantInCloud(struct Player *pl, int16_t p2, int16_t p3);  /
 int8_t AiTryTurnUndead(struct Player *pl)
 {
     int8_t turned = 0;
-    uint8_t found[4];             /* outputs of FindUndead */
-    uint8_t range;
+    struct Player *found;         /* output of FindUndead */
+    int8_t range;
 
     if (pl->turn->fleeing)
         return 0;
     range = 0xd;
     if (pl->turn->turned_undead < UndeadMonsterCount &&
         ((uint8_t)ClassLevel(pl, CLASS_CLERIC) > 0 || (uint8_t)ClassLevel(pl, CLASS_PALADIN) > 2) &&
-        FindUndead(pl, found, (int32_t)&range)) {
+        FindUndead(pl, &found, &range)) {
         turned = 1;
         TurnUndead(pl);
     }
@@ -100,7 +100,7 @@ int8_t AiTryCast(struct Player *pl)
     sum += (uint8_t)ClassLevel(pl, CLASS_DRUID);
     levels = (uint8_t)sum << 2;
     if (spell && RollDice(1, 100) > levels && RollDice(1, 5) <= SpellTable[spell].ai_level)
-        BeginCasting(spell, 1, (int32_t)&result);
+        BeginCasting(spell, 1, &result);
     cast = result;
     return cast;
 }
@@ -117,7 +117,7 @@ int8_t AiTryCast(struct Player *pl)
 int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, uint8_t *off_map)
 {
     uint8_t occupant, tile, cloud;    /* outputs of ProbeCombatStep */
-    uint8_t found[4];
+    struct Effect *found;
     int8_t ok = 0;
     uint8_t dir, cost, turn;
 
@@ -143,13 +143,13 @@ int8_t AiStepDirection(struct Player *pl, int16_t try_word, int16_t base_word, u
             cost = pl->turn->movement_left + 1;
         break;
     case CLOUD_FIRE:
-        if (!FindEffect(pl, EF_WITHIN_GLOBE_OF_INVULNERABILITY, found) &&
+        if (!FindEffect(pl, EF_WITHIN_GLOBE_OF_INVULNERABILITY, &found) &&
             !(pl->creature_flags2 & 0x10) && !pl->turn->forced_flee)
             cost = pl->turn->movement_left + 1;
         break;
     case CLOUD_POISON:
-        if (!FindEffect(pl, EF_NAUSEATED, found) &&
-            !FindEffect(pl, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, found) &&
+        if (!FindEffect(pl, EF_NAUSEATED, &found) &&
+            !FindEffect(pl, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, &found) &&
             !pl->turn->forced_flee &&
             ((pl->creature_flags2 == 0) & 0x18))           /* sic: always 0 */
             cost = pl->turn->movement_left + 1;
@@ -182,10 +182,10 @@ void MonsterMove(struct Player *pl)
     done = 0;
     if (pl->turn->movement_left / 2 < 10)
         PrintAt(0, 0x18, 10, 0,
-                FormatText((int32_t)FmtMoveLeftPadded, ByteToText(pl->turn->movement_left / 2)));
+                FormatText(FmtMoveLeftPadded, ByteToText(pl->turn->movement_left / 2)));
     else
         PrintAt(0, 0x18, 10, 0,
-                FormatText((int32_t)FmtMoveLeft2, ByteToText(pl->turn->movement_left / 2)));
+                FormatText(FmtMoveLeft2, ByteToText(pl->turn->movement_left / 2)));
     if (CheckCombatHotkeys(pl))
         return;
 

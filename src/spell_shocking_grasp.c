@@ -26,7 +26,7 @@ void SpellShockingGrasp(void)
 
     damage = RollDamageDice(1, 8);
     damage += (uint8_t)SpellCasterLevel(CastingSpell, 0);
-    ApplySpellToTargets(CastingSpell, 0, 0, damage, 12, (int32_t)NoMsgShockingGrasp);
+    ApplySpellToTargets(CastingSpell, 0, 0, damage, 12, NoMsgShockingGrasp);
 }
 
 /*
@@ -58,11 +58,11 @@ void SpellSleep(void)
         default: SleepCost = 20; break;
         }
         if (SpellTargets[i]->status == STATUS_ANIMATED ||
-            FindEffect(SpellTargets[i], EF_ASLEEP, (uint8_t *)&found) ||
+            FindEffect(SpellTargets[i], EF_ASLEEP, &found) ||
             SleepHitDice < SleepCost)
             SpellTargets[i] = NULL;
         else
             SleepHitDice -= SleepCost;
     }
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgFallsAsleep);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgFallsAsleep);
 }

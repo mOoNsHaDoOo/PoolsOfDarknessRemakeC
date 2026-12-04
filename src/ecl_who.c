@@ -77,9 +77,9 @@ void EclWho(void)
     EclReadOperands(1);
     ClearTextArea(1, 17, 38, 22);
     strcpy(question, EclStringBuffer);
-    if (StringsEqualNoCase((uint8_t *)question, (uint8_t *)MsgWhoDisarmLong))
+    if (StringsEqualNoCase(question, MsgWhoDisarmLong))
         strcpy(question, MsgWhoDisarm);
-    ChooseCharacter((int32_t)question, 0, 0, (uint8_t *)&CurrentPlayer);
+    ChooseCharacter(question, 0, 0, &CurrentPlayer);
     MenuHasKeys = saved_7695a;
-    CurrentPlayer = (struct Player *)GetChosenPlayer();
+    CurrentPlayer = GetChosenPlayer();
 }

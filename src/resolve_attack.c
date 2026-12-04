@@ -121,7 +121,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
                                         weapon.large_damage_bonus;
         }
         RecalcStats(defender);
-        TriggerEvent(EVENT_DEFENDS, (uint8_t *)&defender);
+        TriggerEvent(EVENT_DEFENDS, &defender);
 
         /* armour class to hit: from behind when it is busy with others */
         rear = 0;
@@ -156,7 +156,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
                 if (defender->active)
                     DealDamage(attacker, defender, kind, DamageAmount, DamageAmount, 1);
                 if (defender->active && DamageAmount > 0)
-                    TriggerEvent(EVENT_HIT_BASE + a, (uint8_t *)&attacker);
+                    TriggerEvent(EVENT_HIT_BASE + a, &attacker);
                 if (!defender->active)
                     defender_down = 1;
                 if (!attacker->active)
@@ -234,10 +234,10 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
     attacker->turn->target = defender;
     WaitMillis(100);
     if (ammo != NULL)
-        ShowMissileAttack(attacker, defender, (uint8_t *)ammo);
+        ShowMissileAttack(attacker, defender, ammo);
     if (attacker->readied[0]->type == ITEM_TYPE_DART_A ||       /* sic: no NULL check */
         attacker->readied[0]->type == ITEM_TYPE_DART_B)
-        ShowMissileAttack(attacker, defender, (uint8_t *)attacker->readied[0]);
+        ShowMissileAttack(attacker, defender, attacker->readied[0]);
 
     *done = 1;
     if (attacker->attacks[0] != 0 || attacker->attacks[1] != 0) {
@@ -250,8 +250,8 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
             if (ammo->quantity == 0) {
                 if (IsThrowingWeaponReadied(attacker) && ammo->spell_slot[2] != SPELL_USED_UP) {
                     /* the thrown weapon lies on the battlefield */
-                    PoolAlloc((uint8_t *)&copy, ITEM_RECORD_SIZE, &ItemPool);
-                    CopyBytes((struct Player *)ammo, (struct Player *)copy, ITEM_RECORD_SIZE);
+                    PoolAlloc(&copy, ITEM_RECORD_SIZE, &ItemPool);
+                    CopyBytes(ammo, copy, ITEM_RECORD_SIZE);
                     it = TreasureItems;
                     if (it == NULL) {
                         TreasureItems = copy;
@@ -263,10 +263,10 @@ void AttackTarget(struct Player *attacker, struct Player *defender, int16_t from
                         it->next = copy;
                     }
                     copy->readied = 0;
-                    DestroyItem(attacker, (struct Player *)ammo);
+                    DestroyItem(attacker, ammo);
                     LastThrownItem = copy;
                 } else {
-                    DestroyItem(attacker, (struct Player *)ammo);
+                    DestroyItem(attacker, ammo);
                 }
             }
         }
@@ -367,7 +367,7 @@ int8_t SelectSpellTarget(int16_t spell, int16_t ai, int16_t area, struct TargetS
     } else if (SpellTable[(uint8_t)spell].targeting == TARGET_AREA) {
         ok = AiSelectSpellTarget(sel, &side, &target, &spell_id, &worth);
     } else {
-        ok = CombatSpellTargets((uint8_t)spell, (uint8_t *)sel);
+        ok = CombatSpellTargets((uint8_t)spell, (struct SpellAim *)sel);  /* the first fields of a TargetSel */
     }
     if (ok) {
         result = 1;
@@ -375,7 +375,7 @@ int8_t SelectSpellTarget(int16_t spell, int16_t ai, int16_t area, struct TargetS
         TargetY = (uint8_t)sel->y;
     } else {
         result = 0;
-        SetMem((uint8_t *)sel, sizeof(struct TargetSel), 0);
+        SetMem(sel, sizeof(struct TargetSel), 0);
     }
     return result;
 }
@@ -416,7 +416,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
     struct TargetSel sel;
     uint8_t n, i, duplicate, total, left, enough;
 
-    ClearMem((int32_t)SpellTargets, 4);
+    ClearMem(SpellTargets, 4);
     *ok = 1;
     SpellTargetCount = 0;
     AreaSpell = 0;
@@ -469,7 +469,7 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                 } else if (by_ai) {
                     left--;
                 } else {
-                    ShowStatus((int32_t)MsgAlreadyTargeted);
+                    ShowStatus(MsgAlreadyTargeted);
                 }
                 redraw_target(sel.target);
             } else {
@@ -527,9 +527,9 @@ void ChooseCombatSpellTargets(int16_t spell, int16_t ai, uint8_t *ok)
                 TargetY = CombatantY(sel.target);
             } else if (!by_ai) {
                 if (sel.target == CurrentPlayer)
-                    ShowStatus((int32_t)MsgCannotTargetSelf);
+                    ShowStatus(MsgCannotTargetSelf);
                 else
-                    ShowStatus((int32_t)MsgAlreadyTargeted2);
+                    ShowStatus(MsgAlreadyTargeted2);
             } else {
                 left--;
             }

@@ -13,5 +13,5 @@ extern __far char MsgIsWeakened2[];      /* $40F26 */
  */
 void SpellRayOfEnfeeblement(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsWeakened2);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsWeakened2);
 }

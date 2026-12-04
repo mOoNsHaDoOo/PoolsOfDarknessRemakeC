@@ -31,7 +31,7 @@ void CreateCharacter(void)
     uint8_t i;
 
     NewCharacter = &frame.character;
-    SetMem((uint8_t *)NewCharacter, sizeof(struct Player), 0);
+    SetMem(NewCharacter, sizeof(struct Player), 0);
     for (i = 0; i < 6; i++)
         NewCharacter->icon_colour[i] = DEFAULT_ICON_COLOURS[i] * 0x11 + 0x80;
     NewCharacter->armor_class_base = 50;        /* AC 10 */
@@ -49,12 +49,12 @@ void CreateCharacter(void)
         if (EditCombatIcon()) {
             NewCharacter->creature_flags = 2;
             NewCharacter->creature_flags2 = 2;
-            strcpy(frame.question, (char *)FormatText((int32_t)FmtSaveQuestion, NewCharacter->name));
+            strcpy(frame.question, FormatText(FmtSaveQuestion, NewCharacter->name));
             /* the original also pushes a word 1, which AskYesNo does not read */
-            if (AskYesNo((uint8_t *)frame.question)) {
+            if (AskYesNo(frame.question)) {
                 GrantStartingSpells(NewCharacter);
                 GiveStartingEquipment(NewCharacter);
-                SaveCharacter(NewCharacter, (int32_t)EmptySaveName);
+                SaveCharacter(NewCharacter, EmptySaveName);
             }
         }
     }

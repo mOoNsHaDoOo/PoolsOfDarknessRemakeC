@@ -32,7 +32,7 @@ extern __far char MsgMoneyToPool[];      /* $330CD */
 
 static void show_box(char *text)
 {
-    PrintTextBox(1, 0x15, 0x26, 0x16, 4, 0, 1, (uint8_t *)text);
+    PrintTextBox(1, 0x15, 0x26, 0x16, 4, 0, 1, text);
 }
 
 /*
@@ -42,7 +42,7 @@ void SellItem(struct Item *item)
 {
     uint16_t price = 0;
     uint16_t pool;
-    int32_t carried;               /* platinum the character can take */
+    uint32_t carried;              /* platinum the character can take */
     char question[41];
 
     if (item->value > 0)
@@ -54,34 +54,35 @@ void SellItem(struct Item *item)
             price = item->quantity * price;
     }
 
+    /* PrintItemName takes the owner as two words */
     PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer, item, 0, 0, 0, 0);
     if (price > 0) {
-        show_box((char *)FormatText((int32_t)FmtIllGiveYou, price, item));
+        show_box(FormatText(FmtIllGiveYou, price, item));
         strcpy(question, MsgWillYouSell);
         if (item->quantity < 2 || item->type == ITEM_CONTAINER)
-            strcpy(question, (char *)FormatText((int32_t)FmtSellIt, question));
+            strcpy(question, FormatText(FmtSellIt, question));
         else
-            strcpy(question, (char *)FormatText((int32_t)FmtSellThem, question));
+            strcpy(question, FormatText(FmtSellThem, question));
     } else if (item->quantity < 2) {
-        show_box((char *)FormatText((int32_t)FmtWorthlessOne, item));
+        show_box(FormatText(FmtWorthlessOne, item));
         strcpy(question, MsgDisposeOfIt);
     } else {
-        show_box((char *)FormatText((int32_t)FmtWorthlessMany, item));
+        show_box(FormatText(FmtWorthlessMany, item));
         strcpy(question, MsgDiscardThem);
     }
 
     /* (the original pushes one more word, 1, that AskYesNo ignores) */
-    if (AskYesNo((uint8_t *)question)) {
+    if (AskYesNo(question)) {
         if (price > 0)
-            ShowStatus((int32_t)MsgSold);
+            ShowStatus(MsgSold);
         else if (item->quantity < 2)
-            ShowStatus((int32_t)MsgGiveToMySons);
+            ShowStatus(MsgGiveToMySons);
         else
-            ShowStatus((int32_t)MsgIllTakeThem);
-        DestroyItem(CurrentPlayer, (Player *)item);
+            ShowStatus(MsgIllTakeThem);
+        DestroyItem(CurrentPlayer, item);
         pool = price;
-        if (WouldBeOverloaded(CurrentPlayer, (uint32_t)pool, (uint8_t *)&carried)) {
-            ShowStatus((int32_t)MsgMoneyToPool);
+        if (WouldBeOverloaded(CurrentPlayer, (uint32_t)pool, &carried)) {
+            ShowStatus(MsgMoneyToPool);
             CurrentPlayer->platinum += (uint16_t)carried;
             price = price - (uint16_t)carried;
             PooledMoney[COIN_PLATINUM] += (uint32_t)price;
