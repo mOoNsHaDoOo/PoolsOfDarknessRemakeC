@@ -1,9 +1,58 @@
 #!/usr/bin/env python3
 """include/pod_lib13.h: prototypes and SAS/C '#pragma libcall' lines for the
 AmigaOS 1.3 libraries, generated from tools/lvo.json (NDK 1.3 .fd files).
-All arguments are declared LONG: the game passes pointers and numbers
-through the same registers, exactly as the original Lattice code did."""
+Every argument gets the type of its use: `char *` for names and texts,
+`void *` for the other pointers (structures of the OS the project does not
+declare: libraries, ports, messages, requests, windows, screens, rast
+ports, buffers), int32_t/uint32_t for numbers, flags and the BPTRs of
+dos.library (locks, file handles, segment lists).  The registers come from
+the '#pragma' lines only, so the types do not change the calls."""
 import json, sys
+
+# texts (any register)
+TEXT_ARGS = {'name', 'libName', 'devName', 'resName', 'string', 'String', 'fileName',
+             'oldName', 'newName', 'comment', 'windowtitle', 'screentitle'}
+# pointers passed in data registers (dos.library)
+DATA_PTR_ARGS = {'buffer', 'fileInfoBlock', 'parameterBlock', 'date', 'packet'}
+# numbers passed in address registers
+ADDR_NUM_ARGS = {('SetFunction', 'funcOffset'): 'int32_t', ('UnlockIBase', 'IBLock'): 'uint32_t',
+                 ('SetFunction', 'funcEntry'): 'void *'}
+UNSIGNED_ARGS = {'requirements', 'signalSet', 'newSignals', 'attributes', 'byteSize'}
+# results that are pointers (the others are int32_t, or void below)
+PTR_RESULTS = {'FindResident', 'MakeLibrary', 'InitResident', 'Allocate', 'AllocMem',
+               'AllocAbs', 'AllocEntry', 'RemHead', 'RemTail', 'FindName', 'FindTask',
+               'GetMsg', 'WaitPort', 'FindPort', 'OldOpenLibrary', 'OpenLibrary',
+               'SetFunction', 'OpenResource', 'FindSemaphore', 'OpenFont', 'AllocRaster',
+               'NewRegion', 'GetColorMap', 'ItemAddress', 'OpenScreen', 'OpenWindow',
+               'ViewAddress', 'ViewPortAddress', 'GetDefPrefs', 'GetPrefs', 'AllocRemember',
+               'BuildSysRequest'}
+VOID_RESULTS = {'Disable', 'Enable', 'Forbid', 'Permit', 'Cause', 'AddIntServer',
+                'RemIntServer', 'FreeMem', 'Deallocate', 'FreeEntry', 'Insert', 'AddHead',
+                'AddTail', 'Remove', 'Enqueue', 'RemTask', 'FreeSignal', 'AddPort',
+                'RemPort', 'PutMsg', 'ReplyMsg', 'AddLibrary', 'CloseLibrary', 'AddDevice',
+                'CloseDevice', 'SendIO', 'AbortIO', 'AddResource', 'CopyMem', 'CopyMemQuick',
+                'InitSemaphore', 'ObtainSemaphore', 'ReleaseSemaphore', 'Exit', 'UnLock',
+                'Delay', 'UnLoadSeg', 'LoadRGB4', 'WaitBlit', 'Move', 'Draw', 'RectFill',
+                'SetAPen', 'SetBPen', 'SetDrMd', 'ScrollRaster', 'OwnBlitter',
+                'DisownBlitter', 'WaitTOF', 'SetRast', 'InitRastPort', 'InitBitMap',
+                'CloseFont', 'ClearMenuStrip', 'CloseScreen', 'CloseWindow', 'ScreenToFront',
+                'ScreenToBack', 'SetPointer', 'ClearPointer', 'ShowTitle', 'DisplayBeep',
+                'MoveScreen', 'MoveWindow', 'SizeWindow', 'WindowToBack', 'WindowToFront',
+                'RefreshGadgets', 'ActivateWindow'}
+
+
+def arg_type(func, name, reg):
+    if (func, name) in ADDR_NUM_ARGS:
+        return ADDR_NUM_ARGS[func, name]
+    if name in TEXT_ARGS:
+        return 'char *'
+    if reg[0] == 'A' or name in DATA_PTR_ARGS:
+        return 'void *'
+    return 'uint32_t' if name in UNSIGNED_ARGS else 'int32_t'
+
+
+def result_type(func):
+    return 'void *' if func in PTR_RESULTS else 'void ' if func in VOID_RESULTS else 'int32_t '
 lvo = json.load(open(sys.argv[1]))
 want = {'_SysBase': 'SysBase', '_DOSBase': 'DOSBase', '_GfxBase': 'GfxBase',
         '_IntuitionBase': 'IntuitionBase'}
@@ -25,7 +74,8 @@ for b, base in want.items():
         if len(al) != len(rl):
             continue
         codes = ''.join('%x' % ((ord(r[1]) - 48) + (8 if r[0] == 'A' else 0)) for r in rl)
-        L.append('LONG %s(%s);%s' % (name, ', '.join('LONG' for a in al) or 'void',
+        L.append('%s%s(%s);%s' % (result_type(name), name,
+                                   ', '.join(arg_type(name, a, r).rstrip() for a, r in zip(al, rl)) or 'void',
                                      ('   /* %s */' % ', '.join('%s:%s' % x for x in zip(al, rl))) if al else ''))
         L.append('#pragma libcall %s %s %x %s0%d' % (base, name, -int(off), codes[::-1], len(rl)))
     L.append('')

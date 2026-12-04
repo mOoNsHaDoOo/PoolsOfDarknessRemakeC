@@ -42,33 +42,30 @@ void CloseConsole(void)
  * ConsoleWrite   [$5a336]
  * Writes length bytes at data to the console of the request (waits).
  */
-void ConsoleWrite(void *request, int32_t data, int16_t length)
+void ConsoleWrite(void *request, char *data, int16_t length)
 {
     struct PodIOStdReq *req = request;
 
     req->command = CMD_WRITE;
-    req->data = (void *)data;
+    req->data = data;
     req->io_length = length;
-    DoIO((int32_t)req);
+    DoIO(req);
 }
 
 /*
  * VirtualToPixel   [$5a362]
  * Converts a virtual position to pixels: *pixel_y, *pixel_x (words).
  */
-void VirtualToPixel(int16_t y, int16_t x, void *pixel_y, void *pixel_x)
+void VirtualToPixel(int16_t y, int16_t x, int16_t *pixel_y, int16_t *pixel_x)
 {
-    int16_t *out_y = pixel_y;
-    int16_t *out_x = pixel_x;
-
     if (y > VIRTUAL_LIMIT)
-        *out_y = (y - VIRTUAL_ORIGIN) * 2;
+        *pixel_y = (y - VIRTUAL_ORIGIN) * 2;
     else
-        *out_y = y;
+        *pixel_y = y;
     if (x > VIRTUAL_LIMIT)
-        *out_x = (x - VIRTUAL_ORIGIN) * 2;
+        *pixel_x = (x - VIRTUAL_ORIGIN) * 2;
     else
-        *out_x = x;
+        *pixel_x = x;
 }
 
 /*
@@ -77,11 +74,11 @@ void VirtualToPixel(int16_t y, int16_t x, void *pixel_y, void *pixel_x)
  * (origin_y, origin_x), in units of two pixels (rounded down).  Only the
  * origin is converted: y and x are pixels already.
  */
-void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, void *half_dy, void *half_dx)
+void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, int16_t *half_dy, int16_t *half_dx)
 {
     VirtualToPixel(origin_y, origin_x, &origin_y, &origin_x);
-    *(int16_t *)half_dy = (int16_t)(y - origin_y) >> 1;
-    *(int16_t *)half_dx = (int16_t)(x - origin_x) >> 1;
+    *half_dy = (int16_t)(y - origin_y) >> 1;
+    *half_dx = (int16_t)(x - origin_x) >> 1;
 }
 
 /*
@@ -90,18 +87,16 @@ void VirtualDistance(int16_t origin_y, int16_t origin_x, int16_t y, int16_t x, v
  * position, the offsets dy, dx are pixels, or virtual (relative to 8000)
  * when above 6000.
  */
-void VirtualOffsetToPixel(int16_t origin_y, int16_t origin_x, int16_t dy, int16_t dx, void *pixel_y, void *pixel_x)
+void VirtualOffsetToPixel(int16_t origin_y, int16_t origin_x, int16_t dy, int16_t dx, int16_t *pixel_y,
+                          int16_t *pixel_x)
 {
-    int16_t *out_y = pixel_y;
-    int16_t *out_x = pixel_x;
-
     VirtualToPixel(origin_y, origin_x, &origin_y, &origin_x);
     if (dy > VIRTUAL_LIMIT)
-        *out_y = (dy - VIRTUAL_ORIGIN) * 2 + origin_y;
+        *pixel_y = (dy - VIRTUAL_ORIGIN) * 2 + origin_y;
     else
-        *out_y = origin_y + dy;
+        *pixel_y = origin_y + dy;
     if (dx > VIRTUAL_LIMIT)
-        *out_x = (dx - VIRTUAL_ORIGIN) * 2 + origin_x;
+        *pixel_x = (dx - VIRTUAL_ORIGIN) * 2 + origin_x;
     else
-        *out_x = origin_x + dx;
+        *pixel_x = origin_x + dx;
 }

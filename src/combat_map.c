@@ -105,9 +105,9 @@ int8_t IsDemoAborted(void)
 /*
  * ClearMem   [$4891c]
  */
-void ClearMem(int32_t address, int16_t size)
+void ClearMem(void *address, int16_t size)
 {
-    SetMem((uint8_t *)address, size, 0);
+    SetMem(address, size, 0);
 }
 
 /*
@@ -182,21 +182,21 @@ void FlushKeyboard(void)
  * NewItem   [$489e4]
  * A new Item record from the item pool.
  */
-int32_t NewItem(void)
+Item *NewItem(void)
 {
     Item *item;
 
-    PoolAlloc((uint8_t *)&item, sizeof(Item), &ItemPool);
-    return (int32_t)item;
+    PoolAlloc(&item, sizeof(Item), &ItemPool);
+    return item;
 }
 
 /*
  * FreeItem   [$48a04]
- * Gives the item *item_ptr (an Item **) back to the pool.
+ * Gives the item *item_ptr back to the pool.
  */
-void FreeItem(uint8_t *item_ptr)
+void FreeItem(Item **item_ptr)
 {
-    PoolFree((int32_t)*(Item **)item_ptr, sizeof(Item), &ItemPool);
+    PoolFree(*item_ptr, sizeof(Item), &ItemPool);
 }
 
 /*
@@ -943,7 +943,7 @@ void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y
  * TempleRefuse   [$4a206]
  * Shows why the cure is not needed and asks whether to pay anyway.
  */
-int8_t TempleRefuse(int32_t message)
+int8_t TempleRefuse(char *message)
 {
     int8_t answer;
 

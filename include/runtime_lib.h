@@ -34,7 +34,7 @@ struct Ufb {
  * bytes for an instruction falling into StrCat. */
 extern __far char StrConsoleStar2[];
 
-int32_t StrCat(int32_t dest, int32_t src);
+char *StrCat(char *dest, const char *src);
 char *StrNCpy(char *dest, const char *src, int32_t count);
 
 /* LongMul [$5A91A], LongDivS [$5AAC2], LongModS [$5AAEA], LongModU

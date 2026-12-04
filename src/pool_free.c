@@ -11,12 +11,11 @@ extern __far char MsgDisposeRangeError[]; /* $3D4A0 */
 
 /*
  * PoolFree   [$3d3fc]
- * Marks the block at address block as free; a block too big for the pool
+ * Marks the block as free; a block too big for the pool
  * or outside it is refused with a message.
  */
-void PoolFree(int32_t block, int16_t size, void *pool_ptr)
+void PoolFree(void *block, int16_t size, struct MemPool *pool)
 {
-    struct MemPool *pool = (struct MemPool *)pool_ptr;
     int16_t slot;
     uint8_t index, bit;
 
@@ -24,7 +23,7 @@ void PoolFree(int32_t block, int16_t size, void *pool_ptr)
         ShowError((int32_t)MsgDisposeSizeError, size, pool->block_size);
         return;
     }
-    slot = (int16_t)((block - (int32_t)pool->base) / (int32_t)pool->block_size);
+    slot = (int16_t)(((int32_t)block - (int32_t)pool->base) / (int32_t)pool->block_size);
     if (slot < 0 || slot >= pool->blocks) {
         ShowError((int32_t)MsgDisposeRangeError, slot + 1, pool->blocks);
         return;

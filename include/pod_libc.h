@@ -10,9 +10,9 @@
 char *strcpy(char *dst, const char *src);   /* was $5AB68 */
 unsigned long strlen(const char *s);         /* was $5AB76 */
 
-void *CreatePort(char *name, LONG pri);      /* was $5A950 */
+void *CreatePort(char *name, int32_t pri);      /* was $5A950 */
 void  DeletePort(void *port);                /* was $5A9E2 */
-void *CreateExtIO(void *port, LONG size);    /* was $5AA44 */
+void *CreateExtIO(void *port, int32_t size);    /* was $5AA44 */
 void  DeleteExtIO(void *io);                 /* was $5AA88 */
 void *CreateStdIO(void *port);               /* was $5AA28 */
 void  DeleteStdIO(void *io);                 /* was $5AA38 */

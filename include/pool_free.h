@@ -3,6 +3,8 @@
 #ifndef POD_POOL_FREE_H
 #define POD_POOL_FREE_H
 
-void PoolFree(int32_t block, int16_t size, void *pool);
+#include "pod_shared.h"
+
+void PoolFree(void *block, int16_t size, struct MemPool *pool);
 
 #endif

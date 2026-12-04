@@ -206,16 +206,14 @@ void SoundNote(int16_t voice, int16_t note, int16_t volume)
  * StartAudioIO   [$57486]
  * Starts an audio.device write of the given sample.
  */
-void StartAudioIO(uint8_t *request, int32_t data, int32_t length, int16_t period, int16_t volume,
-                  int16_t cycles)
+void StartAudioIO(struct PodIOAudio *request, uint8_t *data, int32_t length, int16_t period,
+                  int16_t volume, int16_t cycles)
 {
-    struct PodIOAudio *req = (struct PodIOAudio *)request;
-
-    req->data = (uint8_t *)data;
-    req->data_length = length;
-    req->period = period;
-    req->volume = volume;
-    req->cycles = cycles;
+    request->data = data;
+    request->data_length = length;
+    request->period = period;
+    request->volume = volume;
+    request->cycles = cycles;
     DoBeginIO(request);
 }
 

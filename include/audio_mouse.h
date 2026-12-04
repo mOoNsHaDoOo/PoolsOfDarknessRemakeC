@@ -32,9 +32,9 @@ struct AudioChannel {
     int32_t unused;
 };
 
-int16_t InputMouseClick(int16_t buttons, int32_t x, int32_t y);
-int8_t InputMouseRelease(int32_t x, int32_t y);
-void InputMousePos(int32_t x, int32_t y);
+int16_t InputMouseClick(int16_t buttons, int16_t *x, int16_t *y);
+int8_t InputMouseRelease(int16_t *x, int16_t *y);
+void InputMousePos(int16_t *x, int16_t *y);
 int8_t InputClickPending(void);
 int8_t InputKeyPressed(void);
 int16_t InputGetKey(void);

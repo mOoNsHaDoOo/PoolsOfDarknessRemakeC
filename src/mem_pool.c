@@ -82,9 +82,9 @@ int32_t MinUnsignedWord(uint16_t a, uint16_t b)
 /*
  * IntToText   [$3d0b6]
  */
-void IntToText(int16_t value, int32_t text)
+void IntToText(int16_t value, char *text)
 {
-    FormatTo(text, (int32_t)FmtDecimal, value);
+    FormatTo(text, FmtDecimal, value);
 }
 
 /*
@@ -92,19 +92,19 @@ void IntToText(int16_t value, int32_t text)
  * Copies length characters from position start (1-based) into a scratch
  * buffer and returns it.
  */
-int32_t SubString(int32_t text, int16_t start, int16_t length)
+char *SubString(char *text, int16_t start, int16_t length)
 {
-    MoveMem((uint8_t *)(text + start - 1), (uint8_t *)TextScratchBuffer, length);
+    MoveMem(text + start - 1, TextScratchBuffer, length);
     TextScratchBuffer[length] = '\0';
-    return (int32_t)TextScratchBuffer;
+    return TextScratchBuffer;
 }
 
 /*
  * StrLength   [$3d10a]
  */
-int16_t StrLength(int32_t text)
+int16_t StrLength(char *text)
 {
-    return (int16_t)strlen((char *)text);
+    return (int16_t)strlen(text);
 }
 
 /*
@@ -112,12 +112,12 @@ int16_t StrLength(int32_t text)
  * Position (0-based) of the first occurrence of word in text, ignoring
  * case; 0 also when it is not there.
  */
-int16_t FindStringNoCase(int32_t word, uint8_t *text)
+int16_t FindStringNoCase(char *word, char *text)
 {
     int16_t pos;
 
     for (pos = 0; *text != '\0'; text++, pos++) {
-        if (IsPrefixNoCase((uint8_t *)word, text))
+        if (IsPrefixNoCase(word, text))
             return pos;
     }
     return 0;
@@ -179,12 +179,12 @@ void ParseTrailingNumber(char *text, int32_t *value, uint16_t *digits_at)
  * InsertString   [$3d262]
  * Inserts insert into text before position pos (1-based).
  */
-void InsertString(uint8_t *insert, int32_t text, int16_t pos)
+void InsertString(char *insert, char *text, int16_t pos)
 {
-    int16_t length = (int16_t)strlen((char *)insert);
-    uint8_t *at = (uint8_t *)(text + pos - 1);
+    int16_t length = (int16_t)strlen(insert);
+    char *at = text + pos - 1;
 
-    MoveMem(at, at + length, (int16_t)strlen((char *)at) + 1);
+    MoveMem(at, at + length, (int16_t)strlen(at) + 1);
     MoveMem(insert, at, length);
 }
 
@@ -192,10 +192,10 @@ void InsertString(uint8_t *insert, int32_t text, int16_t pos)
  * DeleteChars   [$3d2ae]
  * Removes count characters of text from position pos (1-based).
  */
-void DeleteChars(uint8_t *text, int16_t pos, int16_t count)
+void DeleteChars(char *text, int16_t pos, int16_t count)
 {
     MoveMem(text + pos + count - 1, text + pos - 1,
-            (int16_t)strlen((char *)(text + pos + count - 1)) + 1);
+            (int16_t)strlen(text + pos + count - 1) + 1);
 }
 
 /*
@@ -203,9 +203,8 @@ void DeleteChars(uint8_t *text, int16_t pos, int16_t count)
  * Takes the first free block of the pool (*block = NULL when the pool is
  * full); a block bigger than the pool's is refused with a message.
  */
-void PoolAlloc(void *block, int16_t size, void *pool_ptr)
+void PoolAlloc(void *block, int16_t size, struct MemPool *pool)
 {
-    struct MemPool *pool = (struct MemPool *)pool_ptr;
     uint8_t index = 0, bits, bit;
     int16_t slot;
 

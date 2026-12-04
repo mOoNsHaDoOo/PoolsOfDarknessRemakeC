@@ -214,7 +214,7 @@ void ChunkyToPlanar4(uint8_t *src, uint8_t *dest, uint16_t plane_size, uint16_t 
  * not output and the low 4 bits of the length are consumed).  Returns the
  * address of the first byte not entirely used.
  */
-int32_t HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table)
+uint8_t *HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table)
 {
     uint16_t bits;             /* the input, its next bits at the top */
     int16_t left = 8;          /* bits of the low byte still to come */
@@ -253,7 +253,7 @@ int32_t HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table
     src--;
     if (left == 8)
         src--;
-    return (int32_t)src;
+    return src;
 }
 
 /*
@@ -262,7 +262,7 @@ int32_t HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table
  * negative one by a byte to repeat 1 - n times, until count bytes are
  * done.  Returns where the packed data ends.
  */
-int32_t UnpackBits(uint8_t *src, uint8_t *dest, int16_t count)
+uint8_t *UnpackBits(uint8_t *src, uint8_t *dest, int16_t count)
 {
     int16_t left = count;
     uint16_t n, k;
@@ -286,14 +286,14 @@ int32_t UnpackBits(uint8_t *src, uint8_t *dest, int16_t count)
         }
         left -= n;
     } while (--left > 0);
-    return (int32_t)src;
+    return src;
 }
 
 /*
  * MoveMem   [$553a0]
  * Moves count bytes (up to 65535) from src to dest.
  */
-void MoveMem(uint8_t *src, uint8_t *dest, int16_t count)
+void MoveMem(void *src, void *dest, int16_t count)
 {
     MoveMemLong(src, dest, (uint32_t)(uint16_t)count);
 }
@@ -303,22 +303,23 @@ void MoveMem(uint8_t *src, uint8_t *dest, int16_t count)
  * Fills count bytes with value; by longs when dest is even and count a
  * multiple of 4.
  */
-void SetMem(uint8_t *dest, int16_t count, int16_t value)
+void SetMem(void *dest, int16_t count, int16_t value)
 {
+    uint8_t *to = dest;
     uint16_t n;
     uint32_t fill;
 
-    if (((uint32_t)dest & 1) || (count & 3)) {
+    if (((uint32_t)to & 1) || (count & 3)) {
         for (n = count; n-- != 0; )
-            *dest++ = (uint8_t)value;
+            *to++ = (uint8_t)value;
         return;
     }
     fill = (uint8_t)value;
     fill |= fill << 8;
     fill |= fill << 16;
     for (n = (uint16_t)count >> 2; n-- != 0; ) {
-        *(uint32_t *)dest = fill;
-        dest += 4;
+        *(uint32_t *)to = fill;
+        to += 4;
     }
 }
 
@@ -573,50 +574,52 @@ void TranslatePlanes5(uint8_t *planes, int16_t plane_size, int16_t count, uint8_
  * backwards when dest is above src).  From 32 bytes on, when both
  * addresses can be made even together, by longs.
  */
-void MoveMemLong(uint8_t *src, uint8_t *dest, int32_t count)
+void MoveMemLong(void *src, void *dest, int32_t count)
 {
+    uint8_t *from = src;
+    uint8_t *to = dest;
     uint32_t longs;
 
-    if (count <= 0 || src == dest)
+    if (count <= 0 || from == to)
         return;
-    if ((int32_t)dest < (int32_t)src) {
-        if (count < 32 || (((int32_t)src - (int32_t)dest) & 1)) {
+    if ((int32_t)to < (int32_t)from) {
+        if (count < 32 || (((int32_t)from - (int32_t)to) & 1)) {
             do
-                *dest++ = *src++;
+                *to++ = *from++;
             while (--count);
             return;
         }
-        if ((int32_t)dest & 1) {
-            *dest++ = *src++;
+        if ((int32_t)to & 1) {
+            *to++ = *from++;
             count--;
         }
         for (longs = (uint32_t)count >> 2; longs; longs--) {
-            *(uint32_t *)dest = *(uint32_t *)src;
-            dest += 4;
-            src += 4;
+            *(uint32_t *)to = *(uint32_t *)from;
+            to += 4;
+            from += 4;
         }
         for (count &= 3; count; count--)
-            *dest++ = *src++;
+            *to++ = *from++;
     } else {
-        src += count;
-        dest += count;
-        if (count < 32 || (((int32_t)dest - (int32_t)src) & 1)) {
+        from += count;
+        to += count;
+        if (count < 32 || (((int32_t)to - (int32_t)from) & 1)) {
             do
-                *--dest = *--src;
+                *--to = *--from;
             while (--count);
             return;
         }
-        if ((int32_t)src & 1) {
-            *--dest = *--src;
+        if ((int32_t)from & 1) {
+            *--to = *--from;
             count--;
         }
         for (longs = (uint32_t)count >> 2; longs; longs--) {
-            src -= 4;
-            dest -= 4;
-            *(uint32_t *)dest = *(uint32_t *)src;
+            from -= 4;
+            to -= 4;
+            *(uint32_t *)to = *(uint32_t *)from;
         }
         for (count &= 3; count; count--)
-            *--dest = *--src;
+            *--to = *--from;
     }
 }
 
@@ -634,7 +637,7 @@ void MoveMemLong(uint8_t *src, uint8_t *dest, int32_t count)
  *   111xxxxx:  end.
  * Returns the address after the end code.  The size is not checked.
  */
-int32_t UnpackLZ(uint8_t *src, uint8_t *dest)
+uint8_t *UnpackLZ(uint8_t *src, uint8_t *dest)
 {
     uint8_t c, d, e;
     uint16_t offset, n;
@@ -667,7 +670,7 @@ int32_t UnpackLZ(uint8_t *src, uint8_t *dest)
                 n = (n + 1) * 4;
             COPY_BYTES(dest, src, n)
         } else {
-            return (int32_t)src;
+            return src;
         }
     }
 }
