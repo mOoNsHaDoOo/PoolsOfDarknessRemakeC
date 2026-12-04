@@ -35,5 +35,5 @@ void LoadFrameLibrary(int16_t disk_char, char *name, int16_t id, int16_t group)
     PictureLoadGroup = group;
     PictureLoadVariant = (int8_t)disk_char - '0';
     PictureLoadMode = READ_INTO_GROUP;
-    LoadFromDisk((int8_t)disk_char, library, 0, (uint8_t *)ReadPictureBlock);
+    LoadFromDisk((int8_t)disk_char, library, 0, (FileCallback)ReadPictureBlock);
 }

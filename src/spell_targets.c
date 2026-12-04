@@ -117,8 +117,7 @@ static void add_level_headers(void)
     uint8_t level, prev_level;
 
     level = SpellTable[SpellMenuIds[i]].spell_level;
-    /* TextListPool (pod_vars.h) is declared uint8_t * */
-    PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+    PoolAlloc(&added, sizeof(struct TextLine), TextListPool);
     added->next = SpellMenuList;
     SpellMenuList = added;
     strcpy(SpellMenuList->text, SpellLevelHeaders[SpellTable[SpellMenuIds[i]].spell_level]);
@@ -129,7 +128,7 @@ static void add_level_headers(void)
         if (SpellMenuIds[i] != 0)
             level = SpellTable[SpellMenuIds[i]].spell_level;
         if (prev_level < level) {
-            PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&added, sizeof(struct TextLine), TextListPool);
             added->next = line->next;
             line->next = added;
             line = line->next;

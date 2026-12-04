@@ -67,11 +67,11 @@ void ChooseCoinType(int16_t from_sheet)
                 continue;
             lines++;
             if (list == NULL) {
-                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), TextListPool);
                 list->next = NULL;
             } else {
                 line = list;
-                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), TextListPool);
                 list->next = line;
             }
             strcpy(number, WordToText(COINS(CurrentPlayer, n)));

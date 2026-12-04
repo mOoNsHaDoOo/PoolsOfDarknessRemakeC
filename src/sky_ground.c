@@ -251,9 +251,9 @@ void DrawSkyGround(void)
         SkyGroundFrame = SKY_OTHER;
     }
     if (PrevSkyGroundFrame != SkyGroundFrame) {
-        FreePicture((struct PictureSlot **)&SkyGroundPicture);   /* pod_vars.h: uint8_t * */
+        FreePicture(&SkyGroundPicture);
         SetPictureGroup(PICTURE_GROUP_VIEW);
-        LoadPicture(StrSkyGround, SkyGroundFrame, 0, 7, (struct PictureSlot **)&SkyGroundPicture);
+        LoadPicture(StrSkyGround, SkyGroundFrame, 0, 7, &SkyGroundPicture);
         BackdropHookNop();      /* the original passes $90, $20, SkyGroundPalette */
         BackdropShown = 1;
     }
@@ -261,5 +261,5 @@ void DrawSkyGround(void)
         BackdropChanged = 1;
         BackdropShown = 0;
     }
-    DrawFrameFrontAtCell(cell_x, cell_y, 1, 0, (struct PictureSlot *)SkyGroundPicture);
+    DrawFrameFrontAtCell(cell_x, cell_y, 1, 0, SkyGroundPicture);
 }

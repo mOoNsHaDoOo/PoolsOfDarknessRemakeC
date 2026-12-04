@@ -27,6 +27,6 @@ void LoadSounds(void)
 {
     if (MusicModuleLoaded)
         StopMusicTask();
-    LoadFromDisk(DISK_POD, SoundsFileName, 0, (uint8_t *)ReadSoundsFile);
+    LoadFromDisk(DISK_POD, SoundsFileName, 0, (FileCallback)ReadSoundsFile);
     MusicOnFlag = 1;
 }

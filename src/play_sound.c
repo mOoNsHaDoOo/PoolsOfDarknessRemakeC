@@ -95,7 +95,7 @@ void LoadMusicData(void)
     MusicModuleLoaded = 0;
     if (SndInit() == 0) {
         SetDiskPromptHook(0, 1, DiskNamePod, 0x33);
-        if (!TryLoadFile(DISK_POD, ModuleFileName, 0, (uint8_t *)LoadModuleFromFile))
+        if (!TryLoadFile(DISK_POD, ModuleFileName, 0, (FileCallback)LoadModuleFromFile))
             SndShutdown();
     }
 }

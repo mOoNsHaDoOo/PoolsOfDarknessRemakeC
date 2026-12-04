@@ -57,8 +57,8 @@ void ShowBigPic(void)
     if ((int8_t)BigPicId == NO_PICTURE)
         LoadBigPic((uint8_t)LastBigPicId);
     DrawPictureFrame();
-    DrawPictureFrameAtCell(1, 1, 1, (struct PictureSlot *)BigPicture);
-    SetCurrentPicture((struct PictureSlot *)BigPicture);
+    DrawPictureFrameAtCell(1, 1, 1, BigPicture);
+    SetCurrentPicture(BigPicture);
 }
 
 /*
@@ -66,7 +66,7 @@ void ShowBigPic(void)
  */
 void FreeBigPic(void)
 {
-    FreePicture((struct PictureSlot **)&BigPicture);
+    FreePicture(&BigPicture);
     BigPicId = (uint8_t)NO_PICTURE;
 }
 

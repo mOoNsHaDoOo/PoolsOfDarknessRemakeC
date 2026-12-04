@@ -125,7 +125,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
                      length * char_width + text_x + char_width, (int8_t)cursor_colour);
         }
         /* a click only beeps (the original reuses 'right' for it) */
-        if (GetMouseClick(MOUSE_BUTTONS, (uint8_t *)&mouse_x, (uint8_t *)&right) != 0)
+        if (GetMouseClick(MOUSE_BUTTONS, &mouse_x, &right) != 0)
             Beep();
         if (!KeyPressed())
             continue;
@@ -400,7 +400,7 @@ int16_t MessageAskYesNo(char *format, ...)
             }
             Beep();
         }
-        clicked = (int8_t)GetMouseClick(MOUSE_BUTTONS, (uint8_t *)&row, (uint8_t *)&column);
+        clicked = (int8_t)GetMouseClick(MOUSE_BUTTONS, &row, &column);
         /* the pointer position in characters of the message window */
         VirtualDistance(WIN_Y, WIN_X + VIRTUAL_X0, row, column, &row, &column);
         inside = (row >= 0 && row < 4 && column >= 0 && column < 0xa0 - WIN_X);

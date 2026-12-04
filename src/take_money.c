@@ -44,11 +44,11 @@ void TakeMoney(void)
             if (PooledMoney[type] <= 0)
                 continue;
             if (list == NULL) {
-                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), TextListPool);
                 list->next = NULL;
             } else {
                 selected = list;
-                PoolAlloc(&list, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+                PoolAlloc(&list, sizeof(struct TextLine), TextListPool);
                 list->next = selected;
             }
             FormatTo(text, FmtPoolAmount, PooledMoney[type]);

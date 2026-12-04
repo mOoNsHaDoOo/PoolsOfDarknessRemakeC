@@ -285,7 +285,7 @@ void EclLoadFiles(void)
         GameVars->skip_next_step = 0;
     }
     if (walls != 0xff && walls != (uint16_t)CurrentWallSet) {
-        FreePicture((struct PictureSlot **)&BigPicture);    /* pod_vars.h: uint8_t * */
+        FreePicture(&BigPicture);
         BigPicId = 0;
         LoadWallSet(walls, 0);
     }

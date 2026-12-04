@@ -71,7 +71,7 @@ void LoadPcCharacter(char *file_name, struct Player *pl)
 
     strcpy(name, file_name);
     LoadTarget = pl;
-    LoadFromDisk(DISK_SAVE, name, 0, (uint8_t *)ReadCharacterFile);
+    LoadFromDisk(DISK_SAVE, name, 0, (FileCallback)ReadCharacterFile);
 }
 
 /*
@@ -84,7 +84,7 @@ void LoadImportCharacter(char *file_name, struct Player *pl)
     LoadTarget = pl;
     strcpy(path, ImportPath);
     AppendPathPart(path, file_name);
-    LoadFromDisk(0, path, 0, (uint8_t *)ReadImportCharacter);
+    LoadFromDisk(0, path, 0, (FileCallback)ReadImportCharacter);
 }
 
 /*

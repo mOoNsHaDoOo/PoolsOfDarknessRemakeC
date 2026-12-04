@@ -156,7 +156,7 @@ void CheckSaveDisk(void)
     int8_t protected;
     int8_t key;
 
-    LoadFromDisk(GROUP_SAVE_DISK, FileWriteMe, 0, (uint8_t *)StoreSaveDiskPath);
+    LoadFromDisk(GROUP_SAVE_DISK, FileWriteMe, 0, (FileCallback)StoreSaveDiskPath);
     protected = 1;
     lock = Lock(SaveDiskPath, ACCESS_READ);
     if (lock != 0) {

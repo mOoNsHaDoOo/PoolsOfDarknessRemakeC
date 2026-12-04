@@ -154,5 +154,5 @@ void LoadPicture(char *name, int16_t id, int16_t kind, int16_t mask, struct Pict
     PictureLoadMode = ((uint8_t)kind == 3) ? READ_NEW_GLIB : READ_INTO_GROUP;
     if (PictureLoadMode && (uint8_t)mask == 0xf)
         PictureLoadMode = READ_WITH_MASK;
-    LoadFromDisk(PictureGroup, library, 0, (uint8_t *)ReadPictureBlock);   /* the callback: a code address */
+    LoadFromDisk(PictureGroup, library, 0, (FileCallback)ReadPictureBlock);
 }

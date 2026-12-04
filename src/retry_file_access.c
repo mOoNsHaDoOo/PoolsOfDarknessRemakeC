@@ -23,7 +23,7 @@ extern __far char TryAgainMenuText[];    /* $35260 */
  * RetryFileAccess   [$351ea]
  * The result of TryLoadFile, or 1 when the player gives up.
  */
-int8_t RetryFileAccess(char *file_name, uint8_t *handler)
+int8_t RetryFileAccess(char *file_name, FileCallback handler)
 {
     int8_t ok;
 

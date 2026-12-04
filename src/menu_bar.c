@@ -90,7 +90,7 @@ void MenuAlloc(int16_t count, TextLine **list)
     TextLine *line;
     int16_t n;
 
-    PoolAlloc(list, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);
+    PoolAlloc(list, TEXT_LINE_SIZE, TextListPool);
     if (*first == NULL)
         return;
     (*first)->next = NULL;
@@ -98,7 +98,7 @@ void MenuAlloc(int16_t count, TextLine **list)
     (*first)->text[0] = '\0';
     line = *first;
     for (n = 1; n < count; n++) {
-        PoolAlloc(&line->next, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);
+        PoolAlloc(&line->next, TEXT_LINE_SIZE, TextListPool);
         if (line->next == NULL)
             return;
         line = line->next;
@@ -122,7 +122,7 @@ void MenuFree(TextLine **list)
         line = next;
         next = line->next;
         if (line != NULL)
-            PoolFree(line, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);
+            PoolFree(line, TEXT_LINE_SIZE, TextListPool);
     }
 }
 

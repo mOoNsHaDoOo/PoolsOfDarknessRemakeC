@@ -81,7 +81,7 @@ void AddCharacterMenu(void)
 
     ClearTextArea(1, 1, 0x26, 0x16);
     MenuInitEntries(2);
-    choice = ChooseMenu(AskSourceText, (char *)SourceMenuText, 0, 0);  /* pod_vars.h: uint8_t * */
+    choice = ChooseMenu(AskSourceText, SourceMenuText, 0, 0);
     if (SpecialChoiceFlag && choice == KEY_ESC)
         choice = SOURCE_EXIT;
     switch ((uint8_t)choice) {

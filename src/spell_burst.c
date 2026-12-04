@@ -291,7 +291,7 @@ void InitItemPool(int16_t count)
  */
 void InitTextListPool(void)
 {
-    TextListPool = (uint8_t *)&ItemPool;
+    TextListPool = &ItemPool;
 }
 
 /*

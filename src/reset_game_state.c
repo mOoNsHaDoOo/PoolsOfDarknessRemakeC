@@ -104,5 +104,5 @@ void LoadItemData(void)
     char file_name[21];
 
     strcpy(file_name, NameItemDat);
-    LoadFromDisk(DISK_GROUP, file_name, 0, (uint8_t *)ReadItemDataBlock);
+    LoadFromDisk(DISK_GROUP, file_name, 0, (FileCallback)ReadItemDataBlock);
 }

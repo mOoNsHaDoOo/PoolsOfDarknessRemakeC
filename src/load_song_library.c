@@ -23,7 +23,7 @@ void LoadSongLibrary(int16_t disk, char *name)
 
     strcpy(path, name);
     SetFileExtension(path, SongLibraryExt, 1);
-    LoadFromDisk((int8_t)disk, path, 0, (uint8_t *)ReadMusicFile);
+    LoadFromDisk((int8_t)disk, path, 0, (FileCallback)ReadMusicFile);
     MusicTickHook = MusicTick;
 }
 

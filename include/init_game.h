@@ -9,7 +9,7 @@
 struct LoadedPicture {
     uint8_t id;                     /* $FF: none */
     uint8_t loaded;
-    uint8_t *picture;
+    struct PictureSlot *picture;
 };
 
 /* EclCode points $8000 before the ECL program: it is indexed by the ECL

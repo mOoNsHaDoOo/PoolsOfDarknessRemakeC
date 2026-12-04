@@ -79,8 +79,8 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
     first = 1;
     do {
         if (first) {
-            PoolAlloc(&name_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
-            PoolAlloc(&file_line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&name_line, sizeof(struct TextLine), TextListPool);
+            PoolAlloc(&file_line, sizeof(struct TextLine), TextListPool);
             if (file_line == NULL) {
                 *names = NULL;
                 *files = NULL;
@@ -90,8 +90,8 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
             *names = name_line;
             first = 0;
         } else {
-            PoolAlloc(&name_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
-            PoolAlloc(&file_line->next, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&name_line->next, sizeof(struct TextLine), TextListPool);
+            PoolAlloc(&file_line->next, sizeof(struct TextLine), TextListPool);
             if (file_line->next == NULL) {
                 /* out of lines: the first ones are used again */
                 name_line->next = *names;
@@ -108,12 +108,12 @@ void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine 
         CharNameDest = name_line;
         switch (CharacterSource) {
         case SOURCE_SAVE_DISK:
-            LoadFromDisk(DISK_SAVE, file_name, 0, (uint8_t *)ReadCharFileName);
+            LoadFromDisk(DISK_SAVE, file_name, 0, (FileCallback)ReadCharFileName);
             break;
         case SOURCE_IMPORT:
             strcpy(path, ImportPath);
             AppendPathPart(path, file_name);
-            LoadFromDisk(0, path, 0, (uint8_t *)ReadCharFileNameAt0);
+            LoadFromDisk(0, path, 0, (FileCallback)ReadCharFileNameAt0);
             break;
         }
         file_name = ScanDirNextFiltered(&kind);

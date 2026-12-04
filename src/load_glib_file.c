@@ -58,7 +58,7 @@ void LoadGlibFile(int16_t disk, char *name, int16_t group)
     SetFileExtension(file_name, GlibExtension, 0);
     if (!SetupResourceGroup(file_name, group)) {
         PendingGlibGroup = group;
-        LoadFromDisk((int8_t)disk, file_name, 0, (uint8_t *)ReadGlibCallback);   /* the callback: a code address */
+        LoadFromDisk((int8_t)disk, file_name, 0, (FileCallback)ReadGlibCallback);
     }
     MoveMem(ResourceAddr(group), header, GLIB_HEADER_SIZE);
     if (header[0] != SIG_GLIB)

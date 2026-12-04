@@ -56,7 +56,7 @@ static void clear_box(void)
 static void show_box(int16_t color, char *text)
 {
     PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, color, 0, 1, text);
-    ShowMessageAndWait(10, 0, (char *)TextPressToContinue);
+    ShowMessageAndWait(10, 0, TextPressToContinue);
 }
 
 /*

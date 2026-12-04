@@ -11,6 +11,6 @@
 #define FILE_CREATE    4    /* create a new file */
 
 /* callback: int8_t callback(int16_t file, uint8_t *path), non zero when done */
-int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback);
+int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback);
 
 #endif

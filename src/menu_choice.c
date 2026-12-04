@@ -74,7 +74,7 @@ int16_t WaitMenuEvent(int16_t pic_id)
     int8_t input;
 
     clock_a = clock_b = anim_start = 0;   /* unset in the original (see above) */
-    GetMouseClick(7, (uint8_t *)&click_x, (uint8_t *)&click_y);
+    GetMouseClick(7, &click_x, &click_y);
     MenuTimedOut = 0;
     if (PicAnimStopped)
         pic = 0;

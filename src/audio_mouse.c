@@ -26,7 +26,7 @@ extern __far char StrAudioDevice[];      /* $5708E */
  */
 int16_t InputMouseClick(int16_t buttons, int16_t *x, int16_t *y)
 {
-    return GetMouseClick((int8_t)buttons, (uint8_t *)x, (uint8_t *)y);
+    return GetMouseClick((int8_t)buttons, x, y);
 }
 
 /*
@@ -34,7 +34,7 @@ int16_t InputMouseClick(int16_t buttons, int16_t *x, int16_t *y)
  */
 int8_t InputMouseRelease(int16_t *x, int16_t *y)
 {
-    return GetMouseRelease((uint8_t *)x, (uint8_t *)y);
+    return GetMouseRelease(x, y);
 }
 
 /*
@@ -42,7 +42,7 @@ int8_t InputMouseRelease(int16_t *x, int16_t *y)
  */
 void InputMousePos(int16_t *x, int16_t *y)
 {
-    GetMousePos((uint8_t *)x, (uint8_t *)y);
+    GetMousePos(x, y);
 }
 
 /*

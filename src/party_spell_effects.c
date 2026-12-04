@@ -22,7 +22,7 @@ void AddTextListLine(int16_t header, char *text, TextLine **last)
 {
     TextLine **tail = last;
 
-    PoolAlloc(&(*tail)->next, sizeof(TextLine), (struct MemPool *)TextListPool);  /* pod_vars.h: uint8_t * */
+    PoolAlloc(&(*tail)->next, sizeof(TextLine), TextListPool);
     *tail = (*tail)->next;
     (*tail)->next = NULL;
     strcpy((*tail)->text, text);
@@ -71,7 +71,7 @@ void ShowPartySpellEffects(void)
     int8_t redraw_flag;
     int16_t cursor;
 
-    PoolAlloc(&first, sizeof(TextLine), (struct MemPool *)TextListPool);
+    PoolAlloc(&first, sizeof(TextLine), TextListPool);
     last = first;
     last->header = 1;
     last->next = NULL;

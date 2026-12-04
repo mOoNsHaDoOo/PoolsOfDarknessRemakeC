@@ -20,7 +20,7 @@ extern __far char MsgIllegalSpriteRange[]; /* $3DAB4 */
  */
 void UnloadPicFile(void)
 {
-    FreePicture((struct PictureSlot **)&PicFilePicture);
+    FreePicture(&PicFilePicture);
     ClearMem(&EventPicture, sizeof(EventPicture));
     strcpy(LoadedPicFileName, EmptyPicName2);
     LoadedPicId = NO_PICTURE;
@@ -41,8 +41,8 @@ void Show3DSprite(int16_t frame)
     }
     if (PicFilePicture == NULL)
         return;
-    DrawPictureFrameAtCell(SPRITE_CELL, SPRITE_CELL, f, (struct PictureSlot *)PicFilePicture);
-    SetCurrentPicture((struct PictureSlot *)PicFilePicture);
+    DrawPictureFrameAtCell(SPRITE_CELL, SPRITE_CELL, f, PicFilePicture);
+    SetCurrentPicture(PicFilePicture);
     WaitMillis(300);
     UpdateScreen();
 }

@@ -21,14 +21,13 @@ extern __far char TextDriveDF1[];       /* $4FA69 */
  * TryLoadFile   [$4f84c]
  * Opens 'name' on disk 'disk' (a letter, 'S' the save disk, a digit, or 0
  * for a plain path; lower case or bit 7: only the drive remembered) and
- * passes it to the callback (int8_t callback(int16_t file, uint8_t *path), non
- * zero when done).  A read or write error is shown and retried; a missing
- * file moves on to the next drive, three tries in all.  After a write the
- * save disk is read once.  Returns 1 when done.
+ * passes it to the callback (non zero when done).  A read or write error
+ * is shown and retried; a missing file moves on to the next drive, three
+ * tries in all.  After a write the save disk is read once.  Returns 1 when
+ * done.
  */
-int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
+int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, FileCallback callback)
 {
-    int8_t (*done)(int16_t file, char *path) = (int8_t (*)(int16_t, char *))callback;  /* header: uint8_t * */
     uint8_t d = (uint8_t)disk;
     int8_t fixed;
     int16_t slot, tries, file;
@@ -63,12 +62,12 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
             } else if (mode == FILE_CREATE) {
                 file = FileOpenOld(path);
             }
-            if (file >= 0 && (done == NULL || done(file, path))) {
+            if (file >= 0 && (callback == NULL || callback(file, path))) {
                 FileClose(file);
                 if (mode == FILE_DELETE)
                     FileDelete(path);
                 if (mode != FILE_READ)
-                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ, (uint8_t *)ReadFileToEnd);   /* the callback: a code address */
+                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ, (FileCallback)ReadFileToEnd);
                 ShowFrontScreen();
                 return 1;
             }

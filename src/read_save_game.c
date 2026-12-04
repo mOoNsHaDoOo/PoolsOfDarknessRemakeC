@@ -67,7 +67,7 @@ void LoadSavedGame(char *file_name)
 {
     PrevAreaStyle = GameVars->area_style;
     VaultSlot = SaveSlotLetter;
-    LoadFromDisk(FILE_SAVE_GAME, file_name, 0, (uint8_t *)ReadSaveGame);
+    LoadFromDisk(FILE_SAVE_GAME, file_name, 0, (FileCallback)ReadSaveGame);
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)

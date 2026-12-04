@@ -22,7 +22,7 @@ extern __far char FmtOnFile[];          /* $4FB88 */
  * a key: Q quits the game, C gives up, ? shows the file name.  A disk
  * never found in a drive is looked for in DF0: next time.
  */
-void LoadFromDisk(int16_t disk, char *name, int16_t mode, uint8_t *callback)
+void LoadFromDisk(int16_t disk, char *name, int16_t mode, FileCallback callback)
 {
     int8_t d = (int8_t)disk;
     int16_t key, slot;

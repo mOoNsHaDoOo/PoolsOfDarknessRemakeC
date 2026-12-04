@@ -13,5 +13,5 @@ extern __far char DecodeTableFileName[];    /* $5213A */
  */
 void LoadDecodeTable(void)
 {
-    LoadFromDisk(DISK_GAME, (uint8_t *)DecodeTableFileName, 0, (uint8_t *)ReadDecodeTable);
+    LoadFromDisk(DISK_GAME, DecodeTableFileName, 0, (FileCallback)ReadDecodeTable);
 }

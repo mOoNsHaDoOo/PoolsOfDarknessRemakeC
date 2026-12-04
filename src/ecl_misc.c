@@ -317,7 +317,7 @@ void ShowDamage(int16_t damage, Player *pl)
     if (TextRow > 22) {
         TextRow = 17;
         scrolled = 1;
-        ShowMessageAndWait(15, 0, (char *)TextPressToContinue);  /* pod_vars.h: uint8_t * */
+        ShowMessageAndWait(15, 0, TextPressToContinue);
     }
     TextColumn = 38;
     PrintTextBox(1, 17, 38, 22, 15, 0, scrolled, text);

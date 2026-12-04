@@ -26,13 +26,13 @@ static struct TextLine *insert_line_before(struct TextLine *line)
 
     prev = SpellMenuList;
     if (prev == line) {
-        PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+        PoolAlloc(&added, sizeof(struct TextLine), TextListPool);
         added->next = line;
         SpellMenuList = added;
     } else {
         while (prev->next != line)
             prev = prev->next;
-        PoolAlloc(&added, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+        PoolAlloc(&added, sizeof(struct TextLine), TextListPool);
         added->next = prev->next;
         prev->next = added;
     }
@@ -56,7 +56,7 @@ void InsertSpellEntry(int16_t entry)
 
     if (SpellMenuList == NULL) {
         ClearMem(SpellListCounts, 0x97);
-        PoolAlloc(&line, sizeof(struct TextLine), (struct MemPool *)TextListPool);
+        PoolAlloc(&line, sizeof(struct TextLine), TextListPool);
         line->next = NULL;
         SpellMenuList = line;
         index = 0;

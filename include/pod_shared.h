@@ -225,13 +225,18 @@ struct PictureSlot {
 struct PicInfo {
     uint8_t  frames;                    /* +$00 frames of the animation */
     uint8_t  has_backdrop;              /* +$01 PIC files: frame 1 is the backdrop */
-    uint8_t *picture;                   /* +$02 the picture loaded */
+    struct PictureSlot *picture;        /* +$02 the picture loaded */
 };
 
 /* the converter registered with a library signature (LibConverters):
  * prepares a loaded archive; (group, offset of the entry in the group,
  * size), returns the new size of the entry, < 0 on failure */
 typedef int32_t (*GlibConverter)(int16_t group, int32_t offset, int32_t size);
+
+/* what TryLoadFile and LoadFromDisk do with the open file: (file handle,
+ * full path), non zero when done.  The callbacks return a byte, a word or
+ * a long: only the low byte is tested */
+typedef int8_t (*FileCallback)(int16_t file, char *path);
 
 /* pictures of the combat map */
 extern struct PictureSlot *CombatTilesetPic;    /* $75CF4 tiles of the terrain */

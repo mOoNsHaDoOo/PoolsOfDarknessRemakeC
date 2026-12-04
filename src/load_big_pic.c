@@ -26,7 +26,7 @@ void LoadBigPic(int16_t id)
         return;
     SetPictureGroup(PIC_GROUP);
     LoadPicture(FormatText(FmtBigPicFile, (uint16_t)PicFileNumber), (uint8_t)pic,
-                0, 0, (struct PictureSlot **)&BigPicture);
+                0, 0, &BigPicture);
     BigPicId = pic;
     LastBigPicId = pic;
 }

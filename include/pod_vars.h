@@ -15,7 +15,7 @@ extern struct Player   *CurrentPlayer;  /* $757A8 selected party member */
 extern uint8_t            PartyOrderMoving; /* $74990 party order menu: moving a member */
 
 /* menus and text lists */
-extern uint8_t *TextListPool;             /* $757C2 pool the text list lines come from */
+extern struct MemPool *TextListPool;      /* $757C2 pool the text list lines come from */
 extern char  *EmptyTextPtr;             /* $7347A an empty string */
 extern char  *ExitTextPtr;              /* $73542 the "Exit" menu entry */
 
@@ -24,14 +24,14 @@ extern uint8_t MenuSelection;             /* $757B0 entry highlighted in the cur
 extern uint8_t SpecialChoiceFlag;         /* $757C6 the last menu answer was a key (member cycling, Esc) */
 extern uint8_t MenuEntries[40];           /* $757C8 enabled entries of the next menu ($FF = all) */
 extern uint8_t PlayerChoiceMode;          /* $757F0 menus pick a party member */
-extern uint8_t *CampMagicMenuText;        /* $7359E entries of the camp magic menu */
+extern char *CampMagicMenuText;        /* $7359E entries of the camp magic menu */
 extern char *PartyOrderTitle;           /* $734B6 */
-extern uint8_t *PartyOrderMenuText;       /* $73536 */
-extern uint8_t *MsgHasBeenSelected;       /* $733DE */
-extern uint8_t *DifficultyMenuText;       /* $735A6 */
+extern char *PartyOrderMenuText;       /* $73536 */
+extern char *MsgHasBeenSelected;       /* $733DE */
+extern char *DifficultyMenuText;       /* $735A6 */
 extern char *GameSpeedLabel;            /* $733E2 */
 extern char *GameSpeedTitle;            /* $734BA */
-extern uint8_t *GameSpeedMenuText;        /* $7353A */
+extern char *GameSpeedMenuText;        /* $7353A */
 extern uint8_t *AltMenuText;              /* $735A2 */
 
 /* spells */
@@ -199,7 +199,7 @@ extern uint8_t PartyListReclick;                 /* $72362 */
 extern char *SpellNames[];                       /* $7250A name of each spell */
 extern char SpellLevelHeaders[][41];             /* $72FE6 */
 extern uint16_t MapIconSetIds[];                 /* $731B2 picture block of each icon set */
-extern uint8_t *TextPressToContinue;             /* $731BA menu text meaning "Press Return" */
+extern char *TextPressToContinue;             /* $731BA menu text meaning "Press Return" */
 extern char *ClassNames[];                       /* $731C2 classes and class combinations */
 extern char *RaceNames[];                        /* $7320A races */
 extern char *AlignmentNames[];                   /* $73226 alignments */
@@ -208,7 +208,7 @@ extern char *StatusNames[];                      /* $7325E names of the Player.s
 extern uint8_t PartyMenuEnabled[PM_BUTTONS];     /* $73286 the buttons enabled (one flag each) */
 extern char *AimRangeLabel;                      /* $733F2 label of the range */
 extern char *AimMenuTitle;                       /* $734BE title of the aiming menu */
-extern uint8_t *SourceMenuText;                  /* $7351A its entries: this game, secret disk, exit */
+extern char *SourceMenuText;                  /* $7351A its entries: this game, secret disk, exit */
 extern uint8_t *SaveSlotMenu;                    /* $73532 entries A .. J */
 extern int16_t WaitPointerImage;                 /* $7385E pointer library (< 0: the default pointers) */
 extern uint8_t UseDiskVolumes;                   /* $73882 the disks have volume names */
@@ -411,7 +411,7 @@ extern uint16_t EclEntryStart;                   /* $772CE entering the area */
 extern uint8_t GameJustLoaded;                   /* $772D0 */
 extern uint8_t ReadingRecord;                    /* $772D1: cleared before loading a program */
 extern uint8_t EventPictureShown;                /* $77433: the picture frame must be redrawn */
-extern uint8_t *PicFilePicture;                  /* $77436 picture loaded from the file */
+extern struct PictureSlot *PicFilePicture;                  /* $77436 picture loaded from the file */
 extern uint8_t EncounterSpriteLoaded;            /* $7743A: an encounter sprite is loaded */
 extern uint8_t PartyMovedFlag;                   /* $7743B: the party moved or turned */
 extern uint8_t PrevGameMode;                     /* $7743C mode to go back to */
@@ -442,7 +442,7 @@ extern uint8_t PrevKeyToStart;                   /* $779C6 the "previous" keys g
 extern uint8_t MonstersLoaded;                   /* $779CC */
 extern uint8_t  TreasureHasMoney;                /* $779D3 */
 extern uint8_t VaultSlot;                        /* $779E0 slot of the vault file loaded */
-extern uint8_t *SkyGroundPicture;                /* $779F0 */
+extern struct PictureSlot *SkyGroundPicture;                /* $779F0 */
 extern uint8_t BackdropShown;                    /* $779F6 the backdrop picture is on the screen */
 extern uint8_t BackdropChanged;                  /* $779F7 the view background changed */
 extern uint8_t LeaveAdventure;                   /* $77A00 the adventure loop must start again (a game was loaded) */
@@ -461,7 +461,7 @@ extern uint8_t Unused77A26;                      /* $77A26 only set at the start
 extern uint8_t Unused77A27;                      /* $77A27 only set at the start */
 extern uint8_t ShopVisitFlag;                    /* $77A3C cleared on entering the temple */
 extern struct LoadedPicture LoadedPictures[3];   /* $77A48 */
-extern uint8_t *BigPicture;                      /* $77A4A = LoadedPictures[0].picture */
+extern struct PictureSlot *BigPicture;                      /* $77A4A = LoadedPictures[0].picture */
 extern uint8_t GameLoaded;                       /* $77A72 set once a saved game is read */
 extern uint8_t PicFileNumber;                    /* $77A73 set while loading an icon set */
 extern uint8_t  AnimLoopStart;                   /* $77AB7 frame the animation loops back to */

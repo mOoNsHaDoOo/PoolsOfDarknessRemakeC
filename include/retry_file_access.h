@@ -4,6 +4,6 @@
 #define POD_RETRY_FILE_ACCESS_H
 
 /* handler: the function that writes the open file (as for TryLoadFile) */
-int8_t RetryFileAccess(char *file_name, uint8_t *handler);
+int8_t RetryFileAccess(char *file_name, FileCallback handler);
 
 #endif

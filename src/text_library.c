@@ -90,7 +90,7 @@ int16_t LoadGlibItem(int16_t disk, char *name, int16_t entry, uint8_t *dest)
     GlibItemDest = dest;
     strcpy(file_name, name);
     SetFileExtension(file_name, GlbExtension2, 0);
-    LoadFromDisk((int8_t)disk, file_name, 0, (uint8_t *)ReadGlibItemCallback);
+    LoadFromDisk((int8_t)disk, file_name, 0, (FileCallback)ReadGlibItemCallback);
     return GlibItemSize;
 }
 

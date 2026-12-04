@@ -133,7 +133,7 @@ void ClearMouseClicks(void)
  * none.  The release of that click is made available to GetMouseRelease
  * now, or by the input handler when it comes.
  */
-int16_t GetMouseClick(int16_t buttons, uint8_t *x, uint8_t *y)
+int16_t GetMouseClick(int16_t buttons, int16_t *x, int16_t *y)
 {
     InputPollNop();
     if ((buttons & 1) && !LeftClickTaken) {
@@ -144,8 +144,8 @@ int16_t GetMouseClick(int16_t buttons, uint8_t *x, uint8_t *y)
         } else {
             LeftReleaseTaken = 1;
         }
-        *(int16_t *)x = LeftDownX;
-        *(int16_t *)y = LeftDownY;
+        *x = LeftDownX;
+        *y = LeftDownY;
         LeftClickTaken = 1;
         LastClickRight = 0;
         return 1;
@@ -158,8 +158,8 @@ int16_t GetMouseClick(int16_t buttons, uint8_t *x, uint8_t *y)
         } else {
             RightReleaseTaken = 1;
         }
-        *(int16_t *)x = RightDownX;
-        *(int16_t *)y = RightDownY;
+        *x = RightDownX;
+        *y = RightDownY;
         RightClickTaken = 1;
         LastClickRight = 1;
         return 2;
@@ -173,18 +173,18 @@ int16_t GetMouseClick(int16_t buttons, uint8_t *x, uint8_t *y)
  * Has the button of the last click been released?  Then where (and 1),
  * else the pointer position (and 0).
  */
-int8_t GetMouseRelease(uint8_t *x, uint8_t *y)
+int8_t GetMouseRelease(int16_t *x, int16_t *y)
 {
     InputPollNop();
     if (!LastClickRight && !LeftReleaseTaken) {
-        *(int16_t *)x = LeftReleaseX;
-        *(int16_t *)y = LeftReleaseY;
+        *x = LeftReleaseX;
+        *y = LeftReleaseY;
         LeftReleaseTaken = 1;
         return 1;
     }
     if (LastClickRight && !RightReleaseTaken) {
-        *(int16_t *)x = RightReleaseX;
-        *(int16_t *)y = RightReleaseY;
+        *x = RightReleaseX;
+        *y = RightReleaseY;
         RightReleaseTaken = 1;
         return 1;
     }
@@ -195,11 +195,11 @@ int8_t GetMouseRelease(uint8_t *x, uint8_t *y)
 /*
  * GetMousePos   [$59d74]
  */
-void GetMousePos(uint8_t *x, uint8_t *y)
+void GetMousePos(int16_t *x, int16_t *y)
 {
     InputPollNop();
-    *(int16_t *)y = MouseY;
-    *(int16_t *)x = MouseX;
+    *y = MouseY;
+    *x = MouseX;
 }
 
 /*

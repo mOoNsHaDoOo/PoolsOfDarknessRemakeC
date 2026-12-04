@@ -411,7 +411,7 @@ void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, u
         DataFileNumber = number;
         DataFileBuffer = buffer;
         DataFileName = glb_name;
-        LoadFromDisk(LoadGroup, glb_name, 0, (uint8_t *)ReadDataFileBlock);   /* the callback: a code address */
+        LoadFromDisk(LoadGroup, glb_name, 0, (FileCallback)ReadDataFileBlock);
         AppendToLastGroup(buffer, DataBlockSize);
     }
     FreeResource(RESOURCE_DATA);

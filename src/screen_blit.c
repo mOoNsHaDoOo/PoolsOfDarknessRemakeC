@@ -251,7 +251,7 @@ void LoadPaletteFile(int16_t disk, char *name)
     strcpy(file_name, name);
     ColourRemapLoaded = 0;
     SetFileExtension(file_name, FontExtension, 1);
-    LoadFromDisk((int8_t)disk, file_name, 0, (uint8_t *)ReadPaletteFile);   /* the callback: a code address */
+    LoadFromDisk((int8_t)disk, file_name, 0, (FileCallback)ReadPaletteFile);
 }
 
 /*

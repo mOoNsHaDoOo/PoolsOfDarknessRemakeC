@@ -22,7 +22,7 @@ extern __far char StrWallDefs[];        /* $4BD90 name of the wall definition fi
 void FreeBackdrop(void)
 {
     FreePicture(&BackdropPicture);
-    FreePicture((struct PictureSlot **)&SkyGroundPicture);  /* pod_vars.h: uint8_t * */
+    FreePicture(&SkyGroundPicture);
     SkyGroundFrame = 0;
 }
 

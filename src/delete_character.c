@@ -40,7 +40,7 @@ static void remove_line(struct TextLine **list, struct TextLine *line)
             ;
         prev->next = prev->next->next;
     }
-    PoolFree(line, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);  /* pod_vars.h: uint8_t * */
+    PoolFree(line, TEXT_LINE_SIZE, TextListPool);
 }
 
 /*

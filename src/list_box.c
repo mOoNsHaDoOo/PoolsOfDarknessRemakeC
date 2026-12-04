@@ -455,7 +455,7 @@ void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
             GadgetMessage(gadget, 0x14);
         return;
     }
-    while (!GetMouseRelease((uint8_t *)&x, (uint8_t *)&y)) {
+    while (!GetMouseRelease(&x, &y)) {
         VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, &row, &column);
         ListBoxSelect((row >> 2) + box->first, 0, box);
     }

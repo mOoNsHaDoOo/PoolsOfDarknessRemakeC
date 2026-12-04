@@ -224,7 +224,7 @@ void EndCombat(void)
         TextColumn = 2;
         TextRow = 6;
         PrintTextBox(2, 5, 0x25, 0x16, 10, 0, 1, MsgMonstersRejoice);
-        ShowMessageAndWait(10, 0, (char *)TextPressToContinue);  /* pod_vars.h: uint8_t * */
+        ShowMessageAndWait(10, 0, TextPressToContinue);
     }
     CombatJustEnded = 1;
     GameVars->monster_hit_bonus = 0;

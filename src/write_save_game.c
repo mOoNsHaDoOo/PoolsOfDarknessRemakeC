@@ -90,7 +90,7 @@ void ChooseSaveSlot(void)
     FormatTo(path, FmtSaveSlotName, SaveNameBase2, (int16_t)slot);
     SetFileExtension(path, ExtParty2, 1);
     CharacterSource = SOURCE_SAVED_GAME;
-    if (!RetryFileAccess(path, (uint8_t *)WriteSaveGame)) {   /* the handler: a code address */
+    if (!RetryFileAccess(path, (FileCallback)WriteSaveGame)) {
         ClearStatusLine();
         return;
     }

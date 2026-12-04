@@ -289,14 +289,13 @@ void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame)
 {
     if (PicFilePicture == NULL)
         return;
-    /* PicFilePicture (pod_vars.h) is declared uint8_t * */
     if ((int8_t)draw) {
         DrawOnFrontScreen(1);
         if ((uint8_t)frame > 0)
-            DrawPictureFrameAtCell(x, y, 1, (struct PictureSlot *)PicFilePicture);
-        DrawPictureFrameAtCell(x, y, (uint8_t)frame + 1, (struct PictureSlot *)PicFilePicture);
+            DrawPictureFrameAtCell(x, y, 1, PicFilePicture);
+        DrawPictureFrameAtCell(x, y, (uint8_t)frame + 1, PicFilePicture);
     }
-    SetCurrentPicture((struct PictureSlot *)PicFilePicture);
+    SetCurrentPicture(PicFilePicture);
     UpdateScreen();
 }
 
@@ -324,10 +323,9 @@ void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
     LoadedPicId = pic;
     IntToText(PicFileNumber, number);
     SetPictureGroup(PIC_GROUP);
-    /* the picture field of the record is declared uint8_t * */
     LoadPicture(FormatText(FmtPicFileName, name, number), pic, 0, 0,
-                (struct PictureSlot **)&info->picture);
-    info->frames = PictureFrameCount((struct PictureSlot *)info->picture);
+                &info->picture);
+    info->frames = PictureFrameCount(info->picture);
     if (StringsEqualNoCase(name, TextPic2)) {
         info->frames--;
         info->has_backdrop = 1;

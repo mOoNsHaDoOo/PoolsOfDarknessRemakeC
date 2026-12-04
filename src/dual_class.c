@@ -451,7 +451,7 @@ int8_t DualClassMenu(Player *pl)
 
     /* the menu: a title line, then the classes he qualifies for */
     DualClassCount = RaceClassLists[(int8_t)pl->race].count;
-    PoolAlloc(&DualClassMenuList, sizeof(TextLine), (struct MemPool *)TextListPool);
+    PoolAlloc(&DualClassMenuList, sizeof(TextLine), TextListPool);
     DualClassLine = DualClassMenuList;
     DualClassLine->next = NULL;
     DualClassLine->header = 1;
@@ -460,7 +460,7 @@ int8_t DualClassMenu(Player *pl)
     for (LoopCounter = 1; LoopCounter <= DualClassCount; LoopCounter++) {
         cls = RaceClassLists[(int8_t)pl->race].cls[LoopCounter - 1];
         if (CanDualClassTo((int8_t)cls, pl)) {
-            PoolAlloc(&DualClassLine->next, sizeof(TextLine), (struct MemPool *)TextListPool);
+            PoolAlloc(&DualClassLine->next, sizeof(TextLine), TextListPool);
             DualClassLine = DualClassLine->next;
             DualClassLine->next = NULL;
             DualClassLine->header = 0;
