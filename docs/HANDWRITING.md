@@ -100,3 +100,12 @@ nei `.clog` di `build/cobj/` non ne deve restare nessuno. Un cast resta
 solo dove l'originale usa davvero un oggetto come un altro (un intero come
 puntatore, un indirizzo di codice come dato, una sovrapposizione di
 record), e in quel caso un commento spiega perché.
+
+I puntatori a funzione hanno un typedef con il prototipo con cui il codice
+li chiama (`FileCallback` per i callback di `TryLoadFile`/`LoadFromDisk`,
+`GadgetHandler` e `GadgetCallback` per i gadget): una chiamata senza
+prototipo spingerebbe interi a 32 bit e cambierebbe il codice. Un record
+ha un solo tag; quando l'originale legge un record attraverso un altro
+(una lista di `Item` mostrata come lista di `TextLine`), il cast resta e
+la sovrapposizione è descritta una volta sola, vicino alla funzione che la
+usa.
