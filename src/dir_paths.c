@@ -135,18 +135,18 @@ int16_t ScanDirFirst(char *path)
 
 /*
  * ScanDirNext   [$56c70]
- * Name of the next entry of the directory, 0 at the end (the lock is
+ * Name of the next entry of the directory, NULL at the end (the lock is
  * released).
  */
-int32_t ScanDirNext(void)
+char *ScanDirNext(void)
 {
     if (DirLock == 0)
-        return 0;
-    if (ExNext(DirLock, (int32_t)DirFileInfo))
-        return (int32_t)DirFileInfo->file_name;
+        return NULL;
+    if (ExNext(DirLock, DirFileInfo))
+        return DirFileInfo->file_name;
     UnLock(DirLock);
     DirLock = 0;
-    return 0;
+    return NULL;
 }
 
 /*
@@ -163,11 +163,11 @@ int16_t DirEntryIsDir(void)
 /*
  * VolumeDeviceName   [$56cba]
  * Finds the entry of the device list with this name and type (a volume or
- * an assign) and returns the name of the device it is in (0 if none).
+ * an assign) and returns the name of the device it is in (NULL if none).
  * When no device matches, the original goes on with the outer scan from
  * the null pointer the inner loop left behind (sic: it reads address 0).
  */
-int32_t VolumeDeviceName(char *name, int16_t type)
+char *VolumeDeviceName(char *name, int16_t type)
 {
     struct PodDosListEntry *first, *entry;
     int32_t task;
@@ -178,11 +178,11 @@ int32_t VolumeDeviceName(char *name, int16_t type)
             task = entry->task;
             for (entry = first; entry != NULL; entry = BADDR(entry->next)) {
                 if (entry->type == DLT_DEVICE && entry->task == task)
-                    return (int32_t)DL_NAME(entry);
+                    return DL_NAME(entry);
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 /*

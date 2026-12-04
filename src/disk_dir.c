@@ -17,7 +17,7 @@
 #define TILE_GROUP_ROWS  8
 
 /* disk settings */
-extern int32_t  DiskPromptArg;                 /* $73884 set, never read here */
+extern char    *DiskPromptArg;                 /* $73884 name of the game disk: set, never read here */
 
 /* directory scan */
 extern uint8_t *ScanDirPattern;           /* $75098 extension wanted (NULL: any) */
@@ -35,11 +35,12 @@ extern __far char MsgNoMemoryDBInit[];  /* $4FE0A */
 /*
  * SetDiskPromptHook   [$4fb90]
  */
-void SetDiskPromptHook(int32_t hook, int16_t use_volumes, int32_t unused, int16_t save_disk)
+void SetDiskPromptHook(void (*hook)(int16_t kind, int16_t disk, char *text), int16_t use_volumes,
+                       char *disk_name, int16_t save_disk)
 {
-    DiskPromptHook = (void (*)(int16_t, int16_t, char *))hook;
+    DiskPromptHook = hook;
     UseDiskVolumes = (uint8_t)use_volumes;
-    DiskPromptArg = unused;
+    DiskPromptArg = disk_name;
     SaveDiskLetter = (uint8_t)save_disk;
 }
 
@@ -50,7 +51,7 @@ void SetDiskPromptHook(int32_t hook, int16_t use_volumes, int32_t unused, int16_
  * then returns the files with extension 'extension' and/or the
  * directories.  Returns 1 when the directory was found.
  */
-int8_t ScanDiskDirFirst(int16_t disk, int32_t path, int32_t extension, int16_t want_files, int16_t want_dirs)
+int8_t ScanDiskDirFirst(int16_t disk, char *path, char *extension, int16_t want_files, int16_t want_dirs)
 {
     int8_t d = (int8_t)disk;
     int8_t dirs = (int8_t)want_dirs;
@@ -75,7 +76,7 @@ int8_t ScanDiskDirFirst(int16_t disk, int32_t path, int32_t extension, int16_t w
             BuildDiskPath((uint8_t *)dir, d, DriveOfDisk[slot], (uint8_t *)TextAllFiles);
             dir[(int16_t)strlen(dir) - 4] = 0;
         } else {
-            strcpy(dir, (char *)path);
+            strcpy(dir, path);
         }
         /* the original also passes DIR_ATTR (0 without directories),
          * which ScanDirFirst does not read */
@@ -97,18 +98,18 @@ int8_t ScanDiskDirFirst(int16_t disk, int32_t path, int32_t extension, int16_t w
  * ScanDirNextFiltered   [$4fcec]
  * The next entry of the scan, of the kinds wanted ("." and ".." left
  * out, files filtered by extension); *is_dir tells which.  Returns the
- * name, or 0 at the end.
+ * name, or NULL at the end.
  */
-int32_t ScanDirNextFiltered(uint8_t *is_dir)
+char *ScanDirNextFiltered(uint8_t *is_dir)
 {
     char *name;
     int16_t dir;
     char ext[79];
 
     for (;;) {
-        name = (char *)ScanDirNext();
+        name = ScanDirNext();
         if (name == NULL)
-            return 0;
+            return NULL;
         dir = DirEntryIsDir() & DIR_ATTR;
         if (dir != 0 && !ScanWantDirs)
             continue;
@@ -126,7 +127,7 @@ int32_t ScanDirNextFiltered(uint8_t *is_dir)
             break;
     }
     *is_dir = (dir != 0) ? 1 : 0;
-    return (int32_t)name;
+    return name;
 }
 
 /*
@@ -151,11 +152,11 @@ void ShutdownHookNop2(void)
  * LoadTileLibrary   [$4fd9c]
  * Loads 'name' (extension .TLB) into resource group 'group'.
  */
-void LoadTileLibrary(int16_t disk, int32_t name, int16_t group)
+void LoadTileLibrary(int16_t disk, char *name, int16_t group)
 {
     char path[79];
 
-    strcpy(path, (char *)name);
+    strcpy(path, name);
     SetFileExtension((uint8_t *)path, (int32_t)TileLibraryExt, 1);
     LoadGlibFile((int8_t)disk, (int32_t)path, group);
 }

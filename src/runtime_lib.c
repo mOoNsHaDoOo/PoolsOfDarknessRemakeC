@@ -33,10 +33,10 @@ void DevBeginIO(void *request);
  * StrCat   [$5a8d6]
  * strcat: appends src to dest; returns dest.
  */
-int32_t StrCat(int32_t dest, int32_t src)
+char *StrCat(char *dest, const char *src)
 {
-    char *to = (char *)dest;
-    char *from = (char *)src;
+    char *to = dest;
+    const char *from = src;
 
     while (*to++ != '\0')
         ;

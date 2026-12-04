@@ -24,10 +24,10 @@ void SaveClipRect(void);
 void RestoreClipRect(void);
 int16_t ReverseBits(int32_t value);
 void ChunkyToPlanar4(uint8_t *src, uint8_t *dest, uint16_t plane_size, uint16_t count);
-int32_t HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table);
-int32_t UnpackBits(uint8_t *src, uint8_t *dest, int16_t count);
-void MoveMem(uint8_t *src, uint8_t *dest, int16_t count);
-void SetMem(uint8_t *dest, int16_t count, int16_t value);
+uint8_t *HuffmanDecode(uint8_t *src, uint8_t *dest, int16_t count, uint8_t *table);
+uint8_t *UnpackBits(uint8_t *src, uint8_t *dest, int16_t count);
+void MoveMem(void *src, void *dest, int16_t count);
+void SetMem(void *dest, int16_t count, int16_t value);
 void MergePlanes4(uint8_t *s0, uint8_t *s1, uint8_t *s2, uint8_t *s3,
                   uint8_t *d0, uint8_t *d1, uint8_t *d2, uint8_t *d3);
 void MergePlanes5(uint8_t *s0, uint8_t *s1, uint8_t *s2, uint8_t *s3, uint8_t *s4,
@@ -41,8 +41,8 @@ int32_t SwapLong(int32_t value);
 void ReverseBytes(uint8_t *row, int16_t count);
 void TranslatePlanes4(uint8_t *planes, int16_t plane_size, int16_t count, uint8_t *table);
 void TranslatePlanes5(uint8_t *planes, int16_t plane_size, int16_t count, uint8_t *table);
-void MoveMemLong(uint8_t *src, uint8_t *dest, int32_t count);
-int32_t UnpackLZ(uint8_t *src, uint8_t *dest);
+void MoveMemLong(void *src, void *dest, int32_t count);
+uint8_t *UnpackLZ(uint8_t *src, uint8_t *dest);
 void DrawPacked4Planes(uint8_t *image, uint16_t plane_size, uint8_t **planes, uint16_t offset,
                        int16_t rows, int16_t bytes, uint16_t src_skip, uint16_t dest_skip);
 void DrawPacked5Planes(uint8_t *image, uint16_t plane_size, uint8_t **planes, uint16_t offset,

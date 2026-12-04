@@ -4,6 +4,8 @@
 #ifndef POD_SOUND_TONE_H
 #define POD_SOUND_TONE_H
 
+#include "audio_mouse.h"            /* struct PodIOAudio */
+
 /* the registers of one audio channel ($DFF0A0 + 16 * n); the same layout
  * as the aud[] array of struct CustomChips (include/pod_custom.h) */
 struct AudioRegs {
@@ -25,8 +27,8 @@ int8_t SoundEnabled(void);
 void SetVoiceInstrument(int16_t voice, int16_t instrument);
 void SoundTone(int16_t voice, int16_t period, int16_t volume);
 void SoundNote(int16_t voice, int16_t note, int16_t volume);
-void StartAudioIO(uint8_t *request, int32_t data, int32_t length, int16_t period, int16_t volume,
-                  int16_t cycles);
+void StartAudioIO(struct PodIOAudio *request, uint8_t *data, int32_t length, int16_t period,
+                  int16_t volume, int16_t cycles);
 void ErrorBuzz(void);
 
 #endif

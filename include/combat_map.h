@@ -31,13 +31,13 @@ struct Shape {
 void InitHookNop(void);
 void SetDemoAborted(int16_t aborted);
 int8_t IsDemoAborted(void);
-void ClearMem(int32_t address, int16_t size);
+void ClearMem(void *address, int16_t size);
 void QuitGame(void);
 int8_t ReadGameKey(void);
 void FlushKeys(void);
 void FlushKeyboard(void);
-int32_t NewItem(void);
-void FreeItem(uint8_t *item_ptr);
+Item *NewItem(void);
+void FreeItem(Item **item_ptr);
 void ResetCombatants(void);
 int8_t ShapeCell(int16_t shape, int16_t part, uint8_t *dx, uint8_t *dy);
 void UpdateViewPositions(void);
@@ -65,7 +65,7 @@ int8_t CombatCellWithOverlays(int16_t x, int16_t y);
 int8_t DirectionBetween(int16_t x1, int16_t y1, int16_t x2, int16_t y2);
 int8_t DirectionToward(Player *from, Player *to);
 void DrawCombatCell(int16_t view_x, int16_t view_y, int16_t map_x, int16_t map_y);
-int8_t TempleRefuse(int32_t message);
+int8_t TempleRefuse(char *message);
 void TempleCureBlindness(void);
 void TempleCureDisease(void);
 

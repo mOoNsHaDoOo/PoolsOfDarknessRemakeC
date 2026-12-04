@@ -59,9 +59,9 @@ void PrinterPutChar(int16_t ch);
 int16_t PrinterOk(void);
 int16_t IsVolumeMounted(char *device);
 int16_t ScanDirFirst(char *path);
-int32_t ScanDirNext(void);
+char *ScanDirNext(void);
 int16_t DirEntryIsDir(void);
-int32_t VolumeDeviceName(char *name, int16_t type);
+char *VolumeDeviceName(char *name, int16_t type);
 void GetCurrentDirPath(char *path);
 
 #endif
