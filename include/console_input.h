@@ -20,16 +20,6 @@ struct PodKeyMap {                      /* struct KeyMap */
     uint8_t *hi_repeatable;
 };
 
-/* a mouse pointer picture given to SetPointerImage */
-struct PointerPicture {
-    int8_t hot_y;                       /* hot spot (negated offsets) */
-    int8_t hot_x;
-    uint8_t unused[0x102];
-    uint16_t plane0[16];                /* $104 */
-    uint8_t unused2[0x20];
-    uint16_t plane1[16];                /* $144 */
-};
-
 /* sprite data of the pointer (PointerImage, BlankPointerData) */
 struct PointerSprite {
     uint16_t control[2];

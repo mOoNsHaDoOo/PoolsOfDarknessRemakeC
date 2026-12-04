@@ -52,7 +52,7 @@ void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t
     dst = (uint8_t *)glib_at(group, offset)->offsets;
     src = dst + grow + 2;
     if (method == GLIB_PACK_LZW)
-        LzwInitTable((struct LzwTable *)TextHuffmanTable());     /* the same buffer */
+        LzwInitTable(TextHuffmanTable());
     else if (method == GLIB_PACK_TEXT)
         BuildTextHuffman();
     while (left > 0) {
@@ -65,7 +65,7 @@ void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t
             src = HuffmanDecode(src, dst, chunk, DecodeTableBuffer);
             break;
         case GLIB_PACK_LZW:
-            src = LzwUnpack(src, dst, chunk, (struct LzwTable *)TextHuffmanTable());
+            src = LzwUnpack(src, dst, chunk, TextHuffmanTable());
             break;
         case GLIB_PACK_TEXT:
             src = HuffmanDecode(src, dst, chunk, TextHuffmanTable());

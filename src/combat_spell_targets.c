@@ -378,7 +378,7 @@ int8_t AiSpellTargetScore(Player *caster, int16_t spell_w)
  * cloud kill only spread downwards from the centre.  Returns 1 with the
  * square in *aim, 0 when no centre is worth anything.
  */
-int8_t CombatSpellTargets(int16_t spell_w, struct SpellAim *aim)
+int8_t CombatSpellTargets(int16_t spell_w, struct TargetSel *aim)
 {
     uint8_t spell = (uint8_t)spell_w;
     int8_t side;

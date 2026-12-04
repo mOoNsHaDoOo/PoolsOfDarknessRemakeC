@@ -117,15 +117,27 @@ struct AreaGridColumn {
 
 extern struct AreaGridColumn *AreaTargetGrid;   /* $76E68 */
 
-/* a straight line walked cell by cell on the map (LineInit / LineStep) */
-struct MapLine {
-    int16_t  x0, y0;                    /* +$00 start */
-    int16_t  x1, y1;                    /* +$04 end */
-    int16_t  work[3];                   /* +$08 */
-    int16_t  x, y;                      /* +$0E current cell */
-    int16_t  work2[2];                  /* +$12 */
-    uint8_t  steps;                     /* +$16 length so far (half squares) */
-    uint8_t  dir;                       /* +$17 direction of the last step */
+/* a target chosen on the combat map ($A bytes, cleared when none): by the
+ * player with AimCursor / the target menu, or by the computer
+ * (CombatSpellTargets fills the first three fields) */
+struct TargetSel {
+    struct Player *target;              /* +0 combatant aimed at (NULL: a square) */
+    int16_t x;                          /* +4 square aimed at */
+    int16_t y;                          /* +6 */
+    int16_t unk8;                       /* +8 */
+};
+
+/* A line from (x0, y0) to (x1, y1) on the combat map, walked one cell at
+ * a time by LineStep (LineInit, LineInitPoints, LineStep, TraceLineCells) */
+struct Line {
+    int16_t x0, y0;                   /* +$00 start */
+    int16_t x1, y1;                   /* +$04 end */
+    int16_t error;                    /* +$08 accumulated error (twice the deltas) */
+    int16_t dx, dy;                   /* +$0A absolute deltas */
+    int16_t x, y;                     /* +$0E current cell */
+    int16_t step_x, step_y;           /* +$12 -1, 0 or 1 */
+    uint8_t length;                   /* +$16 length so far (half squares): 2 per straight step, 3 per diagonal */
+    uint8_t direction;                /* +$17 direction of the last step (0..7, 8 none) */
 };
 
 /* ------------------------------------------------------------------ */
@@ -258,6 +270,17 @@ struct ListBox {
     struct TextLine *(*get_entry)(int16_t n, uint8_t *disabled);
     int32_t  (*activate)(void);         /* +$14 the selected entry is clicked again */
     void     (*on_change)(void);        /* +$18 the selection changed (or NULL) */
+};
+
+/* a mouse pointer picture: the custom pointer made from an image
+ * (CustomPointerImage, DATA $750A2, $204 bytes, SetPointerFromImage), given
+ * to SetPointerImage, which takes the hot spot and the first 16 words of the
+ * first two colour planes */
+struct PointerPicture {
+    int8_t   hot_y, hot_x;              /* +$000 hot spot (negated offsets) */
+    uint8_t  height, width;             /* +$002 rows, pixels */
+    uint8_t  image[0x100];              /* +$004 mask/image planes */
+    uint16_t planes[4][0x20];           /* +$104 colour planes */
 };
 
 /* ------------------------------------------------------------------ */

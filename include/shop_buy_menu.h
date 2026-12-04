@@ -4,7 +4,7 @@
 #ifndef POD_SHOP_BUY_MENU_H
 #define POD_SHOP_BUY_MENU_H
 
-void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, uint16_t *cursor);
+void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, int16_t *cursor);
 void AddItemToPlayer(Item *item, uint8_t *refused);
 
 #endif

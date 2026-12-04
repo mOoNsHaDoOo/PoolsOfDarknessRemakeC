@@ -34,16 +34,18 @@ struct ImagePart {
 /* the clip rectangle (pixels) */
 extern int16_t TileGroupRows;                  /* $752AA rows of the masked part of IMG_TILE_SPLIT */
 
-/* the mouse pointer (struct PointerImage, image_draw.h) */
-extern struct PointerImage CustomPointerImage;  /* $750A2 */
+/* the mouse pointer made from an image */
+extern struct PointerPicture CustomPointerImage;  /* $750A2 */
 
 extern __far char FmtInvalidPalette[];  /* $5091E */
 
 /*
  * TextHuffmanTable   [$4fe22]
- * The decode tables of the texts are kept in DBBuffer.
+ * The work buffer DBBuffer: it holds the decode tables of the texts
+ * (MakeHuffmanTable, HuffmanDecode) or the LZW dictionary of an entry
+ * being unpacked (struct LzwTable, GlibUnpackEntry).
  */
-uint8_t *TextHuffmanTable(void)
+void *TextHuffmanTable(void)
 {
     return DBBuffer;
 }
@@ -438,8 +440,8 @@ void SetPointerFromImage(int16_t res, int16_t entry)
         copy_size = (int16_t)sizeof(CustomPointerImage.image) / PlaneCount();
     }
     SetMem(&CustomPointerImage, sizeof(CustomPointerImage), 0);
-    CustomPointerImage.hot_y = (uint8_t)info.y_origin;
-    CustomPointerImage.hot_x = (uint8_t)info.x_origin;
+    CustomPointerImage.hot_y = (int8_t)info.y_origin;
+    CustomPointerImage.hot_x = (int8_t)info.x_origin;
     CustomPointerImage.height = (uint8_t)info.height;
     CustomPointerImage.width = info.width;
     MoveMem(data, CustomPointerImage.image, (PaletteLockedStub() ? PlaneCount() : 1) * copy_size);
@@ -451,7 +453,7 @@ void SetPointerFromImage(int16_t res, int16_t entry)
             SetMem(CustomPointerImage.planes[p], copy_size, 0);
         data += plane_size;
     }
-    SetPointerImage((struct PointerPicture *)&CustomPointerImage);  /* same data, console_input.h view */
+    SetPointerImage(&CustomPointerImage);
 }
 
 /*

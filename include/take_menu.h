@@ -3,7 +3,7 @@
 #ifndef POD_TAKE_MENU_H
 #define POD_TAKE_MENU_H
 
-void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor, uint16_t *top);
+void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor, int16_t *top);
 void PickUpItems(void);
 void TakeMenu(uint8_t *money, uint8_t *items);
 

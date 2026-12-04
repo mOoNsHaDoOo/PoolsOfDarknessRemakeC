@@ -34,6 +34,10 @@ int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t
 int8_t ChooseMenu(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id);
 TextLine *ListMenuGetEntry(int16_t index, uint8_t *header);
 int32_t ListMenuRefresh(void);
+/* ListMenu also shows lists of items (ShopBuyMenu, TakeItemsMenu,
+ * DropItemToVault): a struct Item starts like a struct TextLine, the name
+ * as the text (its last byte, $29, is read as the header flag)
+ * and the next one at $2A, so the callers cast the Item pointers. */
 int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t right, int16_t bottom,
               TextLine *list, int16_t unused_8, int16_t unused_9, uint8_t *redraw, int16_t *position,
               TextLine **chosen);

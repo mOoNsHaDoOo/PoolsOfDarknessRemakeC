@@ -28,7 +28,7 @@ enum { TAKE_MONEY, TAKE_ITEMS, TAKE_EXIT };
  * *selected the item highlighted.  *cursor and *top keep the position in
  * the list between calls.
  */
-void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor, uint16_t *top)
+void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor, int16_t *top)
 {
     struct Item *it;
     uint8_t redraw = 1;
@@ -37,9 +37,9 @@ void TakeItemsMenu(uint8_t *answer, struct Item **selected, struct Item **cursor
         PrintItemName(0, 0, it, 0, 0, 0, 0);    /* builds the item's name */
     it = TreasureItems;
     MenuInitEntries(1);
-    /* the items are listed as TextLines (the name comes first) */
+    /* the items shown as text lines (see ListMenu, menu_choice.h) */
     *answer = ListMenu(ShopListTitle, TakeExitMenu, 1, 1, 0x26, 0x16, (TextLine *)it,
-                       1, 0, &redraw, (int16_t *)top, (TextLine **)cursor);
+                       1, 0, &redraw, top, (TextLine **)cursor);
     *selected = *cursor;
 }
 
@@ -53,7 +53,7 @@ void PickUpItems(void)
     struct Item *selected = NULL;
     struct Item *cursor = TreasureItems;
     struct Item *prev;
-    uint16_t top = 0;
+    int16_t top = 0;
     uint8_t answer, refused;
     int8_t done;
 

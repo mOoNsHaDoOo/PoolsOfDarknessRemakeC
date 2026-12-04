@@ -166,7 +166,7 @@ void DropItemToVault(uint8_t *done)
             selected = item;
             choice = ListMenu(EmptyTextPtr, ItemMenuText, 1, 5, 0x26, 0x16,
                               (TextLine *)pl->items, 1, 8, &redraw_list, &top,
-                              (TextLine **)&selected);  /* an Item starts as a TextLine */
+                              (TextLine **)&selected);  /* Items as TextLines: menu_choice.h */
             item = selected;
             highlight = MenuSelection;
             if (SpecialChoiceFlag && choice == KEY_ESC)

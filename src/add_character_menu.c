@@ -20,7 +20,6 @@ extern long __builtin_getreg(int);
 /* functions called with more (or other) arguments than their generated
  * prototypes show */
 typedef void (*LoadCharacterFn)(char *file, struct Player *pl, int16_t a, int16_t b);
-typedef void (*FreeMenuPairFn)(struct TextLine *names, struct TextLine *files);
 
 extern __far char FmtInParty[];         /* $283BA "* %s" */
 extern __far char FmtAdded[];           /* $283BF "* %s" */
@@ -151,5 +150,5 @@ void AddCharacterMenu(void)
         PoolFree(v.pl, PLAYER_RECORD_SIZE, &PlayerPool);
     } while (choice != ADD_EXIT && players < MAX_PLAYER_CHARACTERS &&
              GameVars->party_count < MAX_PARTY);
-    ((FreeMenuPairFn)FreeMenuPair)(v.names, v.files);
+    FreeMenuPair(v.names, v.files);
 }

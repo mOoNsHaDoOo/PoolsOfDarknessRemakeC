@@ -28,7 +28,7 @@ void ShopBuyItem(void)
 {
     Item *chosen = NULL;
     Item *selected = TreasureItems;     /* kept by the list */
-    uint16_t cursor = 0;                   /* kept by the list */
+    int16_t cursor = 0;                    /* kept by the list */
     uint8_t choice;
     uint8_t refused;
     int8_t done;

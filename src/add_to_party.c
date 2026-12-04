@@ -54,15 +54,13 @@ void AddToParty(Player *pl)
 
 /*
  * FreeMenuPair   [$37432]
- * Frees two menu lists.  The arguments are really two list pointers
- * (longs): the first is first_high:first_low, the second starts with
- * second_high and goes on in the caller's next stack word.  MenuFree gets
- * their addresses on the stack, as in the original.
+ * Frees two menu lists.  MenuFree gets the addresses of the parameters,
+ * as in the original.
  */
-void FreeMenuPair(int16_t first_high, int16_t first_low, int16_t second_high)
+void FreeMenuPair(TextLine *first, TextLine *second)
 {
-    MenuFree((TextLine **)&first_high);   /* the long first_high:first_low */
-    MenuFree((TextLine **)&second_high);  /* the long that starts here */
+    MenuFree(&first);
+    MenuFree(&second);
 }
 
 /*

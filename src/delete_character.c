@@ -15,7 +15,6 @@ extern uint8_t *DeleteMenuText;  /* $73526 its entries */
  * show */
 typedef int8_t (*AskYesNoFn)(char *question, int16_t flag);
 #define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((q), (flag)))
-typedef void (*FreeMenuPairFn)(struct TextLine *names, struct TextLine *files);
 
 extern __far char FmtInParty2[];        /* $285DC "* %s" */
 extern __far char FmtDeleteForever[];   /* $285E1 */
@@ -96,5 +95,5 @@ void DeleteCharacterMenu(void)
         remove_line(&v.names, v.line);
         remove_line(&v.files, file);
     } while (choice != DELETE_EXIT && v.names != NULL);
-    ((FreeMenuPairFn)FreeMenuPair)(v.names, v.files);
+    FreeMenuPair(v.names, v.files);
 }

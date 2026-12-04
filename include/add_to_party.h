@@ -5,7 +5,7 @@
 #define POD_ADD_TO_PARTY_H
 
 void AddToParty(Player *pl);
-void FreeMenuPair(int16_t first_high, int16_t first_low, int16_t second_high);
+void FreeMenuPair(TextLine *first, TextLine *second);
 void LoadVaultFile(void);
 
 #endif

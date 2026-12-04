@@ -237,8 +237,8 @@ void SetPointerImage(struct PointerPicture *image)
         y_offset = -image->hot_y;
         x_offset = -image->hot_x;
         for (i = 0; i < 16; i++) {
-            buffer[i][0] = image->plane0[i];
-            buffer[i][1] = image->plane1[i];
+            buffer[i][0] = image->planes[0][i];
+            buffer[i][1] = image->planes[1][i];
         }
         data = &buffer[0][0];
     } else {

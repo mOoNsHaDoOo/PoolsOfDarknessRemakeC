@@ -11,21 +11,6 @@
 #define MAP_HEIGHT       25
 
 
-/* A line from (x0, y0) to (x1, y1), walked one cell at a time by LineStep
- * (LineInit, LineStep and their callers pass it as a byte pointer). */
-struct Line {
-    int16_t x0, y0;                   /* +$00 start */
-    int16_t x1, y1;                   /* +$04 end */
-    int16_t error;                    /* +$08 accumulated error (twice the deltas) */
-    int16_t dx, dy;                   /* +$0A absolute deltas */
-    int16_t x, y;                     /* +$0E current cell */
-    int16_t step_x, step_y;           /* +$12 -1, 0 or 1 */
-    uint8_t length;                   /* +$16 length so far: 2 per straight step, 3 per diagonal */
-    uint8_t direction;                /* +$17 direction of the last step (0..7, 8 none) */
-};
-
-
-
 /* The stack arguments of InFrontArc and FindInArea, as their workers
  * read them. */
 struct ArcArgs {
