@@ -82,10 +82,10 @@ int8_t LowByte(int16_t value)
 /*
  * SetProgramArgs   [$3d516]
  */
-void SetProgramArgs(int16_t count, int32_t argv)
+void SetProgramArgs(int16_t count, char **argv)
 {
     ProgramArgCount = count;
-    ProgramArgv = (char **)argv;
+    ProgramArgv = argv;
 }
 
 /*
@@ -93,12 +93,12 @@ void SetProgramArgs(int16_t count, int32_t argv)
  * The n-th argument of the program, or an empty text (the two zero bytes
  * after the function) when there is no such argument.
  */
-int32_t GetProgramArg(int16_t n)
+char *GetProgramArg(int16_t n)
 {
     if (ProgramArgv != NULL && n >= 0 && n < (int16_t)ProgramArgCount &&
         ProgramArgv[n] != NULL)
-        return (int32_t)ProgramArgv[n];
-    return (int32_t)NoProgramArg;
+        return ProgramArgv[n];
+    return (char *)NoProgramArg;
 }
 
 /*
@@ -114,16 +114,16 @@ void FormatTextPutChar(int16_t c)
  * FormatText   [$3d578]
  * printf into a scratch buffer, returned.
  */
-int32_t FormatText(int32_t format, ...)
+char *FormatText(char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
     FormatTextPtr = TextScratchBuffer;
-    FormatCore((uint8_t *)format, (int32_t)args, (uint8_t *)FormatTextPutChar, 0L);
+    FormatCore(format, (uint8_t *)args, FormatTextPutChar, NULL);
     va_end(args);
     *FormatTextPtr = '\0';
-    return (int32_t)TextScratchBuffer;
+    return TextScratchBuffer;
 }
 
 /* comparisons of texts made by the scripts; StrLength is called the same
@@ -133,7 +133,7 @@ int32_t FormatText(int32_t format, ...)
  * StringGreater   [$3d5a4]
  * a > b in dictionary order (characters compared as signed bytes).
  */
-int8_t StringGreater(uint8_t *a, uint8_t *b)
+int8_t StringGreater(char *a, char *b)
 {
     int16_t len, i;
     int8_t decided, greater;
@@ -163,7 +163,7 @@ int8_t StringGreater(uint8_t *a, uint8_t *b)
  * StringLess   [$3d650]
  * a < b in dictionary order.
  */
-int8_t StringLess(uint8_t *a, uint8_t *b)
+int8_t StringLess(char *a, char *b)
 {
     int16_t len, i;
     int8_t decided, less;
@@ -196,7 +196,7 @@ int8_t StringLess(uint8_t *a, uint8_t *b)
  * whatever the caller left there): if it happens to be 0 the answer is
  * true (sic).  Kept by reading D5.
  */
-int8_t StringStartsWith(uint8_t *text, uint8_t *start)
+int8_t StringStartsWith(char *text, char *start)
 {
     int16_t len = (int16_t)__builtin_getreg(REG_D5);     /* sic: undefined */
     int16_t i;
@@ -229,7 +229,7 @@ int8_t StringStartsWith(uint8_t *text, uint8_t *start)
  * start is the beginning of text (the same test with the arguments the
  * other way round, and the same slip).
  */
-int8_t StringIsPrefix(uint8_t *start, uint8_t *text)
+int8_t StringIsPrefix(char *start, char *text)
 {
     int16_t len = (int16_t)__builtin_getreg(REG_D5);     /* sic: undefined */
     int16_t i;
@@ -306,7 +306,7 @@ void DrawPicFrame(int16_t x, int16_t y, int16_t draw, int16_t frame)
  * animation.  "PIC" files have the backdrop as first frame; three of
  * their pictures loop back to frame 3 or 1.
  */
-void LoadPicFile(uint8_t *name, int16_t id, int16_t unused, struct PicInfo *info)
+void LoadPicFile(char *name, int16_t id, int16_t unused, struct PicInfo *info)
 {
     uint8_t pic = (uint8_t)id;
     char number[2];
@@ -319,7 +319,7 @@ void LoadPicFile(uint8_t *name, int16_t id, int16_t unused, struct PicInfo *info
     ClearStatusLine();
     PrintAt(0, 0x18, 10, 0, (int32_t)MsgLoadingPicture);
     UnloadPicFile();
-    strcpy(LoadedPicFileName, (char *)name);
+    strcpy(LoadedPicFileName, name);
     LoadedPicId = pic;
     IntToText(PicFileNumber, (int32_t)number);
     SetPictureGroup(PIC_GROUP);

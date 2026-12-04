@@ -88,7 +88,7 @@ static void open_input_box(uint8_t background)
  * background of 0 means the default one; text in the background colour
  * is made visible with the default text colour.
  */
-int32_t InputTextLine(int32_t prompt, int16_t text_colour, int16_t background, int16_t max_length)
+char *InputTextLine(char *prompt, int16_t text_colour, int16_t background, int16_t max_length)
 {
     uint8_t colour = (uint8_t)text_colour;
     uint8_t back = (uint8_t)background;
@@ -108,7 +108,7 @@ int32_t InputTextLine(int32_t prompt, int16_t text_colour, int16_t background, i
                                 COLOURS(colour, back)) != 0;
     PopMessageWindow();
     UpperCaseString((uint8_t *)InputLineBuffer);
-    return (int32_t)InputLineBuffer;
+    return InputLineBuffer;
 }
 
 /*
@@ -119,7 +119,7 @@ int32_t InputTextLine(int32_t prompt, int16_t text_colour, int16_t background, i
  * is whatever lies there on the stack, the high word of the caller's D2,
  * which is reproduced here.
  */
-int16_t InputNumberField(uint8_t *prompt, int16_t text_colour, int16_t background)
+int16_t InputNumberField(char *prompt, int16_t text_colour, int16_t background)
 {
     int32_t callers_d2 = getreg(REG_D2);
     uint8_t colour = (uint8_t)text_colour;
@@ -145,7 +145,7 @@ int16_t InputNumberField(uint8_t *prompt, int16_t text_colour, int16_t backgroun
  * Prints a formatted message on the status line, waits as long as the
  * game speed says and clears the line again.
  */
-void ShowMessageLine(int32_t format, int16_t colour, int16_t background, ...)
+void ShowMessageLine(char *format, int16_t colour, int16_t background, ...)
 {
     va_list arguments;
 
@@ -165,7 +165,7 @@ void ShowMessageLine(int32_t format, int16_t colour, int16_t background, ...)
  * Shows a message and waits for the player; the "press a button" text
  * itself is shown by WaitPressReturn.
  */
-void ShowMessageAndWait(int16_t colour, int16_t background, uint8_t *text)
+void ShowMessageAndWait(int16_t colour, int16_t background, char *text)
 {
     uint8_t back = (uint8_t)background;
 
@@ -177,7 +177,7 @@ void ShowMessageAndWait(int16_t colour, int16_t background, uint8_t *text)
         back = DEFAULT_BACKGROUND;
     SetMessageColour(COLOURS(colour, back));
     UpdateScreen();
-    PrintMessageNoWait((int32_t)text);
+    PrintMessageNoWait(text);
     WaitForInput();
 }
 
@@ -269,7 +269,7 @@ void SetTextWindow(int16_t left, int16_t top, int16_t right, int16_t bottom, int
  * not the width of the window).  When the window is full, the player is asked to press
  * a button and the window is cleared.
  */
-void PrintWrapped(int16_t colour, uint8_t *text)
+void PrintWrapped(int16_t colour, char *text)
 {
     int16_t split;
 
@@ -279,9 +279,9 @@ void PrintWrapped(int16_t colour, uint8_t *text)
             split--;
         if (split < 0)
             split = (uint16_t)TextWindowRight - 1;
-        PrintWrapped((uint8_t)colour, (uint8_t *)SubString((int32_t)text, 0, split - 1));
+        PrintWrapped((uint8_t)colour, (char *)SubString((int32_t)text, 0, split - 1));
         PrintWrapped((uint8_t)colour,
-                     (uint8_t *)SubString((int32_t)text, split + 1, StrLength((int32_t)text) - split));
+                     (char *)SubString((int32_t)text, split + 1, StrLength((int32_t)text) - split));
         return;
     }
     if (TextWindowRow > TextWindowTop && !TextWindowHasText) {
@@ -291,7 +291,7 @@ void PrintWrapped(int16_t colour, uint8_t *text)
             PressButtonToContinue();
         ClearTextWindow();
     }
-    PrintAt(TextWindowColumn, TextWindowRow, (uint8_t)colour, TextWindowColour, (int32_t)text);
+    PrintAt(TextWindowColumn, TextWindowRow, (uint8_t)colour, TextWindowColour, text);
     TextWindowHasText = 1;
     TextWindowRow++;
 }

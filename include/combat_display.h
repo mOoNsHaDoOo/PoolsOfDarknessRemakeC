@@ -31,9 +31,9 @@ struct LineWalk {
 int8_t IsHelpless(struct Player *pl);
 int8_t ComputeMovement(struct Player *pl);
 void RecalcStats(struct Player *pl);
-int32_t ByteToText(int16_t value);
-int32_t WordToText(int16_t value);
-int32_t LongToText(int32_t value);
+char *ByteToText(int16_t value);
+char *WordToText(int16_t value);
+char *LongToText(int32_t value);
 int8_t DexterityAcBonus(struct Player *pl);
 int8_t DexterityMissileBonus(struct Player *pl);
 int8_t StrengthIndex(struct Player *pl);
@@ -43,18 +43,18 @@ int16_t StrengthWeightAllowance(struct Player *pl);
 void MarkSpellCast(struct Player *pl, int16_t spell);
 void DestroyItem(struct Player *owner, struct Item *it);
 void GiveItemCopy(struct Player *pl, struct Item *it);
-void ShowStatus(int32_t text);
-void PlayerMessage(struct Player *pl, uint8_t *text, int16_t row, int16_t wait);
+void ShowStatus(char *text);
+void PlayerMessage(struct Player *pl, char *text, int16_t row, int16_t wait);
 void ClearMessageArea(void);
 void PrintPlayerName(struct Player *pl, int16_t column, int16_t row, int16_t possessive);
 void CopyMissileFrame(int16_t column, int16_t row, int16_t slot, int16_t mirror);
 void LoadMissileFrames(int16_t column);
 int16_t MissileCellToRow(int16_t third);
 int16_t MissileCellToColumn(int16_t third);
-void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, int32_t picture);
+void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, struct PictureSlot *picture);
 void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t frames, int16_t delay);
-void ShowCombatHit(struct Player *pl, int16_t healed, uint8_t *text);
-int8_t FindEffect(struct Player *pl, int16_t type, void *found);   /* *found: struct Effect * */
+void ShowCombatHit(struct Player *pl, int16_t healed, char *text);
+int8_t FindEffect(struct Player *pl, int16_t type, struct Effect **found);
 void UpdateDyingStatus(struct Player *pl, int16_t damage);
 void ReportHealing(struct Player *pl);
 
