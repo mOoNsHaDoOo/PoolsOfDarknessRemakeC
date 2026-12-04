@@ -163,12 +163,12 @@ int8_t WaitKeyTimeout(int16_t delay)
  * Shows picture index of the file name + "1" over the whole screen, with
  * its palette (palette) and fading in (fade).
  */
-void ShowFullPicture(int32_t name, int16_t index, int16_t palette, int16_t fade)
+void ShowFullPicture(char *name, int16_t index, int16_t palette, int16_t fade)
 {
     uint8_t *picture = NULL;
     char file[12];
 
-    strcpy(file, (char *)name);
+    strcpy(file, name);
     StrCat((int32_t)file, (int32_t)PictureSuffix);
     LoadPicture((uint8_t *)file, (uint8_t)index, 3, (uint8_t)fade ? 15 : 0, (uint8_t *)&picture);
     DrawPictureFrameAtCell(0, 0, 1, picture);

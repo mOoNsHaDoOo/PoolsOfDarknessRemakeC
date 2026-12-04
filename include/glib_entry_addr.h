@@ -3,6 +3,6 @@
 #ifndef POD_GLIB_ENTRY_ADDR_H
 #define POD_GLIB_ENTRY_ADDR_H
 
-int32_t GlibEntryAddr(void *glib, int16_t entry);
+uint8_t *GlibEntryAddr(void *glib, int16_t entry);
 
 #endif

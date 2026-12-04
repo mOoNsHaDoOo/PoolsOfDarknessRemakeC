@@ -4,7 +4,7 @@
 #ifndef POD_DUMP_RESOURCE_GROUPS_H
 #define POD_DUMP_RESOURCE_GROUPS_H
 
-int32_t AppendToLastGroup(int32_t source, int16_t length);
+int32_t AppendToLastGroup(void *source, int16_t length);
 void DumpResourceGroups(int32_t need);
 
 #endif

@@ -20,7 +20,7 @@ struct LzwTable {
 
 int16_t LzwPruneTable(int16_t keep, struct LzwTable *table, int16_t lowest);
 void LzwInitTable(struct LzwTable *table);
-int32_t LzwUnpack(uint8_t *src, uint8_t *dst, int16_t count, struct LzwTable *table);
+uint8_t *LzwUnpack(uint8_t *src, uint8_t *dst, int16_t count, struct LzwTable *table);
 void CreateEmptyGlib(char *name, int16_t group, int32_t type);
 void GlibInsertItem(int16_t group, int16_t index, int32_t size);
 

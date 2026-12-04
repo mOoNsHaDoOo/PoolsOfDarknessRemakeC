@@ -11,11 +11,11 @@
 int8_t GrowLastGroup(int32_t bytes);
 void DropLastGroup(void);
 int16_t FreeResource(int16_t id);
-void ResetResources(uint8_t *name);
+void ResetResources(char *name);
 int16_t ReadRestIntoGroup(int16_t file);
 int8_t ReadFileIntoGroup(int16_t file, int32_t size);
-void LoadResourceFile(int16_t disk, uint8_t *name, int16_t id);
-int32_t ResourceAddr(int16_t id);
+void LoadResourceFile(int16_t disk, char *name, int16_t id);
+uint8_t *ResourceAddr(int16_t id);
 int32_t ResourceSize(int16_t id);
 int32_t ResizeResourceGroup(int16_t id, int32_t delta);
 void ResourceShift(int16_t id, int32_t offset, int32_t delta);

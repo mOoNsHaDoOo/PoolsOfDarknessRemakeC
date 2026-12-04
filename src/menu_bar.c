@@ -87,13 +87,13 @@ void PressReturnMenu(int16_t key)
  * Allocates a list of `count` empty text lines into *list (fewer when the
  * pool runs out).
  */
-void MenuAlloc(int16_t count, uint8_t *list)
+void MenuAlloc(int16_t count, TextLine **list)
 {
-    TextLine **first = (TextLine **)list;
+    TextLine **first = list;
     TextLine *line;
     int16_t n;
 
-    PoolAlloc(list, TEXT_LINE_SIZE, TextListPool);
+    PoolAlloc((uint8_t *)list, TEXT_LINE_SIZE, TextListPool);
     if (*first == NULL)
         return;
     (*first)->next = NULL;
@@ -116,11 +116,11 @@ void MenuAlloc(int16_t count, uint8_t *list)
  * Gives the lines of the list *list back to the pool (*list is left as
  * it is).
  */
-void MenuFree(uint8_t *list)
+void MenuFree(TextLine **list)
 {
     TextLine *line, *next;
 
-    next = *(TextLine **)list;
+    next = *list;
     while (next != NULL) {
         line = next;
         next = line->next;
@@ -193,23 +193,22 @@ int32_t MenuBarEscKeyFilter(int16_t gadget, int16_t key)
  * word before); words[] gets a pointer to each.  A word holding '@' is
  * the marked one (MarkedMenuWord).  Returns the number of words.
  */
-int16_t SplitMenuWords(uint8_t *text, uint8_t *words)
+int16_t SplitMenuWords(char *text, char **words)
 {
-    uint8_t **word = (uint8_t **)words;
     int16_t count = 0;
-    uint8_t *before;
+    char *before;
     int8_t last, marked;
 
     MenuWordMarked = 0;
     while (*text == ' ')
         text++;
     if (*text == '\0') {
-        word[0] = NULL;
+        words[0] = NULL;
         return 0;
     }
     last = 0;
     do {
-        word[count] = text;
+        words[count] = text;
         marked = 0;
         do {
             before = text;          /* the character before the next word */
@@ -238,21 +237,20 @@ int16_t SplitMenuWords(uint8_t *text, uint8_t *words)
  * marked word the words up to it go on the upper row and the next ones
  * on the lower row starting again from x.
  */
-void AddMenuWordGadgets(int16_t x, int16_t count, uint8_t *words)
+void AddMenuWordGadgets(int16_t x, int16_t count, char **words)
 {
-    uint8_t **word = (uint8_t **)words;
     int16_t start_x = x;
     int16_t n, length, row, lower, upper;
 
     for (n = 0; n < count; n++) {
-        length = strlen((char *)word[n]);
+        length = strlen(words[n]);
         if (MenuWordMarked)
             row = (MarkedMenuWord >= n) ? BAR_ROW_HIGH : BAR_ROW_LOW;
         else
             row = BAR_ROW;
-        lower = ToLowerCase((int8_t)word[n][0]);
-        upper = ToUpperCase((int8_t)word[n][0]);
-        AddGadgetList(1, row, x, (int32_t)word[n], 0x24, length, 0x20, upper, 0x21, lower,
+        lower = ToLowerCase((int8_t)words[n][0]);
+        upper = ToUpperCase((int8_t)words[n][0]);
+        AddGadgetList(1, row, x, (int32_t)words[n], 0x24, length, 0x20, upper, 0x21, lower,
                       0x14, 0x15, 0);
         if (MenuWordMarked && MarkedMenuWord == n)
             x = start_x;
@@ -268,7 +266,7 @@ void AddMenuWordGadgets(int16_t x, int16_t count, uint8_t *words)
  * filter of the bar (all keys or Esc only) and the word buttons after
  * the prompt.
  */
-void AddMenuBarGadgets(int16_t count, uint8_t *words, uint8_t *prompt, int16_t all_keys, int16_t show)
+void AddMenuBarGadgets(int16_t count, char **words, char *prompt, int16_t all_keys, int16_t show)
 {
     char text[41];
     int16_t length, x;
@@ -277,7 +275,7 @@ void AddMenuBarGadgets(int16_t count, uint8_t *words, uint8_t *prompt, int16_t a
     if (*prompt == '\0') {
         x = BAR_LEFT;
     } else {
-        strcpy(text, (char *)prompt);
+        strcpy(text, prompt);
         length = strlen(text);
         if (prompt[length - 1] == ' ' || prompt[length - 1] == '@') {
             if (prompt[length - 2] == ':') {
@@ -295,7 +293,7 @@ void AddMenuBarGadgets(int16_t count, uint8_t *words, uint8_t *prompt, int16_t a
     if (!(int8_t)show)
         return;
     AddGadgetList(7, (int8_t)all_keys ? (int32_t)MenuBarKeyFilter : (int32_t)MenuBarEscKeyFilter, 0x14, 0);
-    if (**(uint8_t **)words != '\0')
+    if (*words[0] != '\0')
         AddMenuWordGadgets(x, count, words);
 }
 
@@ -440,11 +438,11 @@ void InvalidateMenuBar(void)
  * drawn again even when invalidated.  words[] receives the words; the
  * byte *all_keys picks the key filter.  Returns the number of words.
  */
-int16_t PrepareMenuBar(int32_t hotkey_text, uint8_t *words, uint8_t *prompt, uint8_t *all_keys)
+int16_t PrepareMenuBar(char *hotkey_text, char **words, char *prompt, uint8_t *all_keys)
 {
     int16_t count;
 
-    BuildMenuHotkeys((uint8_t *)hotkey_text);
+    BuildMenuHotkeys(hotkey_text);
     if (CompareStrings((uint8_t *)PrevMenuBarText, (uint8_t *)MenuBarText) != 0 ||
         CompareStrings((uint8_t *)PrevMenuPrompt, prompt) != 0)
         MenuBarDirty = 1;
@@ -452,8 +450,8 @@ int16_t PrepareMenuBar(int32_t hotkey_text, uint8_t *words, uint8_t *prompt, uin
         MenuBarDirty = 0;
     strcpy(MenuWordBuffer, MenuBarText);
     strcpy(PrevMenuBarText, MenuBarText);
-    strcpy(PrevMenuPrompt, (char *)prompt);
-    count = SplitMenuWords((uint8_t *)MenuWordBuffer, words);
+    strcpy(PrevMenuPrompt, prompt);
+    count = SplitMenuWords(MenuWordBuffer, words);
     SetMenuWordCount(count);
 
     if (MenuBarDirty) {
@@ -496,7 +494,7 @@ int16_t MenuWordCount(void)
  * their first letter becomes the hot key of the entry.  A trailing space
  * or '@' is removed.
  */
-void BuildMenuHotkeys(uint8_t *text)
+void BuildMenuHotkeys(char *text)
 {
     char word[81];
     uint8_t length, i, start;

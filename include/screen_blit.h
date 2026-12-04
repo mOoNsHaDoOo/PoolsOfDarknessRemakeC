@@ -46,7 +46,7 @@ int16_t PlaneCount(void);
 int8_t PaletteLockedStub(void);
 void SelectPlane(int16_t plane);
 void SetDrawPos(int16_t row, int16_t column);
-int32_t DrawPosAddr(void);
+uint8_t *DrawPosAddr(void);
 void GetScreenBlock(uint16_t *dest, int16_t rows, int16_t bytes);
 void PutScreenBlock(uint8_t *src, int16_t rows, int16_t bytes, int16_t skip);
 void DrawPackedImage(uint8_t *image, int16_t p2, int16_t p3, int16_t bytes, int16_t p5, int16_t planes);

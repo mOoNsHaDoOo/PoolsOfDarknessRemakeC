@@ -11,7 +11,7 @@ void EclEncounterMenu(void);
 void EclProtection(void);
 void DoNothing(void);
 int8_t WaitKeyTimeout(int16_t delay);
-void ShowFullPicture(int32_t name, int16_t index, int16_t palette, int16_t fade);
+void ShowFullPicture(char *name, int16_t index, int16_t palette, int16_t fade);
 void ShowTitlePictures(void);
 
 #endif

@@ -25,20 +25,20 @@ int8_t GlibReadItem(int16_t file, int32_t size, int16_t group, int16_t index, in
     int32_t new_size, offset;
     int32_t *slot;
 
-    GlibResizeItem(group, index, size - GlibEntrySize((void *)ResourceAddr(group), index));
-    if (FileReadLong(file, GlibEntryAddr((void *)ResourceAddr(group), index), size) != size)
+    GlibResizeItem(group, index, size - GlibEntrySize(ResourceAddr(group), index));
+    if (FileReadLong(file, GlibEntryAddr(ResourceAddr(group), index), size) != size)
         return 0;
     for (i = 0; LibSignatures[i] != type && i < LibSignatureCount; i++)
         ;
     if (i < LibSignatureCount) {
-        offset = GlibEntryAddr((void *)ResourceAddr(group), index);
-        offset -= ResourceAddr(group);
+        offset = (int32_t)GlibEntryAddr(ResourceAddr(group), index);
+        offset -= (int32_t)ResourceAddr(group);
         new_size = LibConverters[i](group, offset, size);
         if (new_size < 0)
             return 0;
         if (new_size != size) {
             slot = &((struct GlibFile *)ResourceAddr(group))->offsets[index + 1];
-            for (i = index + 1; GlibCount((void *)ResourceAddr(group)) >= i; i++) {
+            for (i = index + 1; GlibCount(ResourceAddr(group)) >= i; i++) {
                 MoveMem((uint8_t *)slot, (uint8_t *)&offset, 4);
                 offset += new_size - size;
                 MoveMem((uint8_t *)&offset, (uint8_t *)slot, 4);
@@ -75,8 +75,8 @@ int8_t LzwOutputCode(uint8_t **dst, int16_t code, struct LzwTable *table)
  * the first byte of this one, in the next free slot (the table is pruned
  * when it is full).  Returns where the stream continues.
  */
-int32_t LzwDecode(int16_t bits, int16_t prev, uint8_t *src, int16_t next_code, int32_t end,
-                  struct LzwTable *table, uint8_t **dst)
+uint8_t *LzwDecode(int16_t bits, int16_t prev, uint8_t *src, int16_t next_code, uint8_t *end,
+                   struct LzwTable *table, uint8_t **dst)
 {
     int16_t unused = 6;        /* bits below the current code */
     int16_t code;
@@ -109,5 +109,5 @@ int32_t LzwDecode(int16_t bits, int16_t prev, uint8_t *src, int16_t next_code, i
         prev = code;
     }
     table->next_code = next_code;
-    return (int32_t)src;
+    return src;
 }

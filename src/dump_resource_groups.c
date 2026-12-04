@@ -28,7 +28,7 @@ extern __far char FmtDumpNeed[];                /* $51182 */
  * (length + 1 bytes: the terminating NUL of a string).  Returns 1, or 0
  * without room.
  */
-int32_t AppendToLastGroup(int32_t source, int16_t length)
+int32_t AppendToLastGroup(void *source, int16_t length)
 {
     int32_t old_size;
 

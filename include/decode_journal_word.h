@@ -4,6 +4,6 @@
 #ifndef POD_DECODE_JOURNAL_WORD_H
 #define POD_DECODE_JOURNAL_WORD_H
 
-void DecodeJournalWord(int32_t dest, uint8_t *scrambled);
+void DecodeJournalWord(char *dest, uint8_t *scrambled);
 
 #endif

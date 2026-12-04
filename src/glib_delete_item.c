@@ -19,7 +19,7 @@ void GlibDeleteItem(int16_t group, int16_t index)
     int32_t size, offset, delete_at;
     int16_t i, count;
 
-    glib = (uint8_t *)ResourceAddr(group);
+    glib = ResourceAddr(group);
     if (index < 0 || GlibCount(glib) <= index)
         ShowError((int32_t)MsgDeleteInvalidItem, index);
     size = GlibEntrySize(glib, index);

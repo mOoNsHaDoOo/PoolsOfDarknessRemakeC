@@ -79,7 +79,7 @@ int16_t FreeResource(int16_t id)
  * NULL: forgets all the groups; otherwise deletes the groups of file
  * 'name'.
  */
-void ResetResources(uint8_t *name)
+void ResetResources(char *name)
 {
     char base[79];
     int16_t g;
@@ -134,20 +134,20 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
  * Resource 'id' becomes file 'name' of disk 'disk', loaded unless it
  * already is.
  */
-void LoadResourceFile(int16_t disk, uint8_t *name, int16_t id)
+void LoadResourceFile(int16_t disk, char *name, int16_t id)
 {
-    if (!SetupResourceGroup((int32_t)name, id))
-        LoadFromDisk((int8_t)disk, name, FILE_READ, (uint8_t *)ReadRestIntoGroup);
+    if (!SetupResourceGroup(name, id))
+        LoadFromDisk((int8_t)disk, (uint8_t *)name, FILE_READ, (uint8_t *)ReadRestIntoGroup);
 }
 
 /*
  * ResourceAddr   [$51420]
  * Address of resource 'id' (checked).
  */
-int32_t ResourceAddr(int16_t id)
+uint8_t *ResourceAddr(int16_t id)
 {
     CheckResourceId(id);
-    return (int32_t)ResourceTable[ResourceIndex[id]];
+    return ResourceTable[ResourceIndex[id]];
 }
 
 /*
@@ -224,12 +224,12 @@ void ResourceShift(int16_t id, int32_t offset, int32_t delta)
         return;
     }
     if (delta < 0) {
-        at = (uint8_t *)ResourceAddr(id) + offset;
+        at = ResourceAddr(id) + offset;
         ResourceMoveBytes((void *)(at - delta), (void *)at, size - offset + delta);
     }
     ResizeResourceGroup(id, delta);
     if (delta > 0) {
-        at = (uint8_t *)ResourceAddr(id) + offset;
+        at = ResourceAddr(id) + offset;
         ResourceMoveBytes((void *)at, (void *)(at + delta), size - offset);
     }
 }

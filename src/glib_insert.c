@@ -77,9 +77,9 @@ void LzwInitTable(struct LzwTable *table)
  * high bits of the first two bytes (it is a byte), the other 6 bits start
  * the stream LzwDecode reads.
  */
-int32_t LzwUnpack(uint8_t *src, uint8_t *dst, int16_t count, struct LzwTable *table)
+uint8_t *LzwUnpack(uint8_t *src, uint8_t *dst, int16_t count, struct LzwTable *table)
 {
-    int32_t end = (int32_t)dst + count;
+    uint8_t *end = dst + count;
     uint16_t bits;
     int16_t first;
 
@@ -100,7 +100,7 @@ void CreateEmptyGlib(char *name, int16_t group, int32_t type)
     int32_t end_offset;
     struct GlibHeader header;
 
-    if (!SetupResourceGroup((int32_t)name, group)) {
+    if (!SetupResourceGroup(name, group)) {
         header.magic = GLIB_MAGIC;
         end_offset = sizeof(header) + 4;
         header.file_size = sizeof(header) + 4;
@@ -108,8 +108,8 @@ void CreateEmptyGlib(char *name, int16_t group, int32_t type)
         header.packing = 0;
         header.index_type = 0;
         header.type = type;
-        AppendToLastGroup((int32_t)&header, sizeof(header));
-        AppendToLastGroup((int32_t)&end_offset, 4);
+        AppendToLastGroup(&header, sizeof(header));
+        AppendToLastGroup(&end_offset, 4);
     }
 }
 
@@ -127,7 +127,7 @@ void GlibInsertItem(int16_t group, int16_t index, int32_t size)
     int32_t offset, insert_at;
     int16_t i, count;
 
-    glib = (uint8_t *)ResourceAddr(group);
+    glib = ResourceAddr(group);
     if (index < 0 || GlibCount(glib) < index)
         ShowError((int32_t)MsgInsertInvalidItem, index);
     if (size < 0)

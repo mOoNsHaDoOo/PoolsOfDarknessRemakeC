@@ -127,9 +127,8 @@ int16_t WaitMenuEvent(int16_t pic_id)
  * a member clicked again gives 'S', the other keys are returned with
  * SpecialChoiceFlag set.  The menu mode goes back to MODE_PLAIN.
  */
-int8_t WaitMenuChoice(int16_t pic_id, uint8_t *words)
+int8_t WaitMenuChoice(int16_t pic_id, char **words)
 {
-    uint8_t **word = (uint8_t **)words;
     int16_t event, count;
     uint8_t choice, hotkey, n;
 
@@ -183,7 +182,7 @@ int8_t WaitMenuChoice(int16_t pic_id, uint8_t *words)
             }
         } else {
             /* a word: the entry of its hot key */
-            hotkey = word[event - 1][0];
+            hotkey = (uint8_t)words[event - 1][0];
             for (n = 0; n < MAX_HOTKEYS && MenuEntries[(uint32_t)n * 2 + 1] != hotkey; n++)
                 ;
             if (n < MAX_HOTKEYS)
@@ -213,11 +212,11 @@ void SetMenuMode(int16_t mode)
  * The menu of the modify character screen: the fields of the sheet are
  * clickable areas (one more for a new character).
  */
-int8_t ModifyMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16_t pic_id)
+int8_t ModifyMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
 {
-    uint8_t *words[20];
+    char *words[20];
 
-    SetMenuWordCount(PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+    SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn) {
         AddGadgetList(5, 0x1f64, 0x1f40, 4, 0x50, 0x14,
@@ -232,7 +231,7 @@ int8_t ModifyMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16
         AddGadgetList(5, 0x1f4c, 0x1f90, 4, 0x50, 0x14, 0);
     }
     SetMenuMode(MODE_MODIFY);
-    return WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+    return WaitMenuChoice((int8_t)pic_id, words);
 }
 
 /*
@@ -253,9 +252,9 @@ int32_t CombatMenuSpaceKey(int16_t gadget, int16_t key)
  * The combat menu: the eight areas around the combatant's cell (x, y) of
  * the 7 x 7 view answer the directions, Space answers ' '.
  */
-int8_t CombatMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16_t pic_id, int16_t cell_x, int16_t cell_y)
+int8_t CombatMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id, int16_t cell_x, int16_t cell_y)
 {
-    uint8_t *words[20];
+    char *words[20];
     uint8_t x = (uint8_t)cell_x, y = (uint8_t)cell_y;
     uint8_t choice;
 
@@ -264,7 +263,7 @@ int8_t CombatMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16
         CombatMenuX = x;
         CombatMenuY = y;
     }
-    SetMenuWordCount(PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+    SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
         AddGadgetList(5, x * CELL + 0x1f44, 0x1f40, 0xc, y * CELL + 4, 0x29, 9, 0x14,
@@ -279,7 +278,7 @@ int8_t CombatMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16
     if (MenuBarDrawn)
         AddGadgetList(7, (int32_t)CombatMenuSpaceKey, 0);
     SetMenuMode(MODE_MAP);
-    choice = WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+    choice = WaitMenuChoice((int8_t)pic_id, words);
     if (SpaceKeyPressed) {
         SpaceKeyPressed = 0;
         choice = ' ';
@@ -292,11 +291,11 @@ int8_t CombatMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16
  * The aim menu: the four edges of the combat map scroll it (direction
  * keys), a click inside goes to TargetMapClickHandler.
  */
-int8_t TargetMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16_t pic_id)
+int8_t TargetMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
 {
-    uint8_t *words[20];
+    char *words[20];
 
-    SetMenuWordCount(PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+    SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
         AddGadgetList(5, 0x1f44, 0x1f40, 0x54, 4, 0x29, 9, 0x14, 0x22, (int32_t)TargetMapClickHandler,
@@ -307,19 +306,19 @@ int8_t TargetMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16
     if (MenuBarDrawn)
         AddGadgetList(5, 0x1f44, 0x1f44, 0x54, 0x54, 0x29, 0x1c, 0x14, 0x22,
                       (int32_t)TargetMapClickHandler, 0);
-    return WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+    return WaitMenuChoice((int8_t)pic_id, words);
 }
 
 /*
  * ChooseCharMenuChoice   [$395e0]
  * Choosing a member: the party list (higher up in the party menu).
  */
-int8_t ChooseCharMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16_t pic_id)
+int8_t ChooseCharMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
 {
-    uint8_t *words[20];
+    char *words[20];
 
     SetMenuMode(MODE_CHOOSE_CHAR);
-    SetMenuWordCount(PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+    SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (GameMode == GM_PARTY_MENU) {
         PartyListX = 0x1f50;
@@ -330,7 +329,7 @@ int8_t ChooseCharMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, i
     }
     AddPartyListGadget(PartyListX, PartyListY);
     PartyListReclick = 0;
-    return WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+    return WaitMenuChoice((int8_t)pic_id, words);
 }
 
 /*
@@ -338,9 +337,9 @@ int8_t ChooseCharMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, i
  * A menu with the party list; the "Press Return" text gives the prompt
  * to go on instead (answer Return).
  */
-int8_t WaitContinue(int32_t prompt, uint8_t *hotkeys, int16_t all_keys, int16_t pic_id)
+int8_t WaitContinue(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
 {
-    uint8_t *words[20];
+    char *words[20];
     uint8_t choice;
 
     PartyListX = 0x1f50;
@@ -356,10 +355,10 @@ int8_t WaitContinue(int32_t prompt, uint8_t *hotkeys, int16_t all_keys, int16_t 
     } else {
         if (MenuMode != MODE_TREASURE && MenuMode != MODE_PARTY_ORDER)
             SetMenuMode(MODE_PLAIN);
-        SetMenuWordCount(PrepareMenuBar((int32_t)hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+        SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                         &((struct WordBytes *)&all_keys)->low));
         AddPartyListGadget(PartyListX, PartyListY);
-        choice = WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+        choice = WaitMenuChoice((int8_t)pic_id, words);
     }
     return (int8_t)choice;
 }
@@ -369,14 +368,14 @@ int8_t WaitContinue(int32_t prompt, uint8_t *hotkeys, int16_t all_keys, int16_t 
  * The menu of the 3D view: the party list and four areas of the view
  * (turn left, forward, turn right, turn around).
  */
-int8_t ExploreMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16_t pic_id)
+int8_t ExploreMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
 {
-    uint8_t *words[20];
+    char *words[20];
 
     PartyListX = 0x1f50;
     PartyListY = 0x1f84;
     SetMenuMode(MODE_EXPLORE);
-    SetMenuWordCount(PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+    SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     AddPartyListGadget(PartyListX, PartyListY);
     if (MenuBarDrawn)
@@ -384,7 +383,7 @@ int8_t ExploreMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int1
                       5, 0x1f40, 0x1f54, 0x32, 0x1c, 0x29, 0xb, 0x14,
                       5, 0x1f40, 0x1f70, 0x32, 0x14, 0x29, 0x19, 0x14,
                       5, 0x1f72, 0x1f40, 0x1e, 0x44, 0x29, 0x1b, 0x14, 0);
-    return WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+    return WaitMenuChoice((int8_t)pic_id, words);
 }
 
 /*
@@ -392,16 +391,16 @@ int8_t ExploreMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int1
  * The overland map: the eight areas around the party's square (x, y),
  * 4 units per square, and the square itself.
  */
-int8_t OverlandMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int16_t pic_id, int16_t square_x, int16_t square_y)
+int8_t OverlandMenuChoice(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id, int16_t square_x, int16_t square_y)
 {
-    uint8_t *words[20];
+    char *words[20];
     uint8_t x = (uint8_t)square_x, y = (uint8_t)square_y;
 
     InvalidateMenuBar();
     x <<= 2;
     y <<= 2;
     SetMenuMode(MODE_MAP);
-    SetMenuWordCount(PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt,
+    SetMenuWordCount(PrepareMenuBar(hotkeys, words, prompt,
                                     &((struct WordBytes *)&all_keys)->low));
     if (MenuBarDrawn)
         AddGadgetList(5, x + 0x1f42, 0x1f3f, 6, y + 3, 0x29, 9, 0x14,
@@ -415,7 +414,7 @@ int8_t OverlandMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int
                       5, x + 0x1f48, 0x1f3f, 0xff - x, y + 3, 0x29, 8, 0x14, 0);
     if (MenuBarDrawn)
         AddGadgetList(5, x + 0x1f42, y + 0x1f42, 6, 6, 0x29, 3, 0);
-    return WaitMenuChoice((int8_t)pic_id, (uint8_t *)words);
+    return WaitMenuChoice((int8_t)pic_id, words);
 }
 
 /*
@@ -423,9 +422,9 @@ int8_t OverlandMenuChoice(int32_t prompt, int32_t hotkeys, int16_t all_keys, int
  * The plain menu: prompt and words; the "Press Return" text gives the
  * prompt to go on instead (answer Return).
  */
-int8_t ChooseMenu(int32_t prompt, uint8_t *hotkeys, int16_t all_keys, int16_t pic_id)
+int8_t ChooseMenu(char *prompt, char *hotkeys, int16_t all_keys, int16_t pic_id)
 {
-    uint8_t *words[20];
+    char *words[20];
     int8_t pic = (int8_t)pic_id;
     uint8_t choice;
 
@@ -434,8 +433,8 @@ int8_t ChooseMenu(int32_t prompt, uint8_t *hotkeys, int16_t all_keys, int16_t pi
         choice = '\r';
         SpecialChoiceFlag = 0;
     } else {
-        PrepareMenuBar((int32_t)hotkeys, (uint8_t *)words, (uint8_t *)prompt, &((struct WordBytes *)&all_keys)->low);
-        choice = WaitMenuChoice(pic, (uint8_t *)words);
+        PrepareMenuBar(hotkeys, words, prompt, &((struct WordBytes *)&all_keys)->low);
+        choice = WaitMenuChoice(pic, words);
     }
     return (int8_t)choice;
 }
@@ -445,26 +444,26 @@ int8_t ChooseMenu(int32_t prompt, uint8_t *hotkeys, int16_t all_keys, int16_t pi
  * The line `index` of the list shown (index < 0: the line after the
  * current one); *header gets its header flag.  NULL past the end.
  */
-int32_t ListMenuGetEntry(int16_t index, uint8_t *header)
+TextLine *ListMenuGetEntry(int16_t index, uint8_t *header)
 {
     int16_t n;
 
     if (index < 0) {
         if (ListMenuCurrentEntry->next == NULL)
-            return 0;
+            return NULL;
         ListMenuCurrentEntry = ListMenuCurrentEntry->next;
     } else {
         ListMenuCurrentEntry = ListMenuFirst;
         for (n = 0; n < index; n++) {
             if (ListMenuCurrentEntry == NULL)
-                return 0;
+                return NULL;
             ListMenuCurrentEntry = ListMenuCurrentEntry->next;
         }
     }
     if (ListMenuCurrentEntry == NULL)
-        return 0;
+        return NULL;
     *header = ListMenuCurrentEntry->header;
-    return (int32_t)ListMenuCurrentEntry;
+    return ListMenuCurrentEntry;
 }
 
 /*
@@ -487,15 +486,15 @@ int32_t ListMenuRefresh(void)
  * is passed to the list box and cleared.  Without a list the answer is
  * KEY_ESC and only the copy of `chosen` on the stack is cleared (sic).
  */
-int8_t ListMenu(int32_t prompt, int32_t hotkeys, int16_t left, int16_t top, int16_t right, int16_t bottom,
-              Player *list, int16_t unused_8, int16_t unused_9, uint8_t *redraw, uint8_t *position,
-              uint8_t *chosen)
+int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t right, int16_t bottom,
+              TextLine *list, int16_t unused_8, int16_t unused_9, uint8_t *redraw, int16_t *position,
+              TextLine **chosen)
 {
-    uint8_t *words[20];
+    char *words[20];
     union WordOrBytes all_keys;       /* never set: PrepareMenuBar reads its low byte */
     struct ListBox box;
     union WordOrBytes header;         /* ListMenuGetEntry writes its low byte */
-    int16_t *pos = (int16_t *)position;
+    int16_t *pos = position;
     int16_t count, event, lines;
     TextLine *line;
     uint8_t key, choice, n;
@@ -504,11 +503,11 @@ int8_t ListMenu(int32_t prompt, int32_t hotkeys, int16_t left, int16_t top, int1
         chosen = NULL;              /* sic: the argument, not *chosen */
         return KEY_ESC;
     }
-    count = PrepareMenuBar(hotkeys, (uint8_t *)words, (uint8_t *)prompt, &all_keys.bytes.low);
+    count = PrepareMenuBar(hotkeys, words, prompt, &all_keys.bytes.low);
     box.first = MaxWord(0, MinWord(*pos, ListMenuFirstShown));
-    ListMenuFirst = (TextLine *)list;
+    ListMenuFirst = list;
     lines = 0;
-    for (line = (TextLine *)list; line != NULL; line = line->next) {
+    for (line = list; line != NULL; line = line->next) {
         if (lines == *pos && line->header)
             (*pos)++;
         lines++;
@@ -535,7 +534,7 @@ int8_t ListMenu(int32_t prompt, int32_t hotkeys, int16_t left, int16_t top, int1
     DrawOnFrontScreen(1);
     SetDrawMode(1);
     ClearStatusLine();
-    AddMenuBarGadgets(count, (uint8_t *)words, (uint8_t *)prompt, 0, 1);
+    AddMenuBarGadgets(count, words, prompt, 0, 1);
     DrawGadgets(1);
     SetDrawMode(0);
     UpdateScreen();
@@ -566,7 +565,7 @@ int8_t ListMenu(int32_t prompt, int32_t hotkeys, int16_t left, int16_t top, int1
 
     *pos = box.selected;
     ListMenuGetEntry(*pos, &header.bytes.low);
-    *(TextLine **)chosen = ListMenuCurrentEntry;
+    *chosen = ListMenuCurrentEntry;
     ListMenuFirstShown = box.first;
     return (int8_t)choice;
 }
