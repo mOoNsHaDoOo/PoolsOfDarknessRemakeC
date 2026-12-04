@@ -242,6 +242,15 @@ class Runner:
         if 0xA00000 <= pc < 0xA50000:
             base = (pc + 0xffff) & ~0xffff
             off = base - pc
+            if off == 0:
+                # the base itself (a random code pointer equal to a library
+                # base): no library function is there; what follows depends
+                # on the registers left by earlier code, like a jump into
+                # random memory
+                self.events.append(('fault', 'jump'))
+                self.stop = True
+                self.m.abort_execute()
+                return
             used = LIBREGS.get((LIBNAME.get(base), off))
             rl = used if used is not None else ['D0', 'D1', 'A0', 'A1']
             regs = tuple(('STK' if STACK_TOP - 0x40000 <= v < STACK_TOP + 0x10000 else self.norm_ptr(v, v))

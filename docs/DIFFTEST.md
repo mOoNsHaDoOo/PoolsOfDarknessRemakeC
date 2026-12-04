@@ -442,3 +442,12 @@ Tre regole hanno spiegato le ultime differenze "da analizzare":
   audio.device (`CHANNEL_BIT` in `include/pod_shared.h`) segue l'originale
   anche per i numeri di canale casuali del test: `LSL.L` conta modulo 64,
   quindi i canali 32..63 non danno nessun bit.
+
+## Salto alla base di una libreria
+
+Un puntatore a funzione casuale può essere uguale alla base di una delle
+librerie finte (offset 0): lì non c'è nessuna funzione della libreria, e i
+"registri degli argomenti" che il test registrerebbe sono quelli lasciati
+dal codice eseguito prima, che cambiano tra Lattice e SAS/C. Il caso
+finisce come un salto nella memoria casuale (`('fault', 'jump')`), in
+tutte e due le esecuzioni (`WaitGadgetEvent`, `UpdateGadgetPointer`).
