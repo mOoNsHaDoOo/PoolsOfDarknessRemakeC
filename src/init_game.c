@@ -67,8 +67,8 @@ void AllocGameMemory(void)
 {
     AllocDBBuffer(0x410);
     InitGadgets(40);
-    GameVars = (struct GameVars *)(AllocBlockShort(0x400) - 1);
-    EclCode = (uint8_t *)(AllocBlockShort(0x1e00) - ECL_BASE);
+    GameVars = (struct GameVars *)((uint8_t *)AllocBlockShort(0x400) - 1);
+    EclCode = (uint8_t *)AllocBlockShort(0x1e00) - ECL_BASE;
     ItemTypes = (struct ItemType *)AllocBlockShort(ITEM_TYPES_SIZE + 0x10);
     AreaTargetGrid = (struct AreaGridColumn *)AllocBlockShort(0xab2);
     Combatants.map = (struct CombatMap *)AllocBlockShort(0x4ec);

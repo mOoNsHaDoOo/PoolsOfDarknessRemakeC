@@ -36,7 +36,7 @@ extern __far char PrinterDeviceName[];          /* $56AE8 */
 /*
  * AllocBlockShort   [$55b54]
  */
-int32_t AllocBlockShort(int16_t size)
+void *AllocBlockShort(int16_t size)
 {
     return AllocBlock(size);
 }
@@ -47,17 +47,17 @@ int32_t AllocBlockShort(int16_t size)
  * largest free block is not $38 bytes bigger.  (The result of AllocMem is
  * not checked.)
  */
-int32_t AllocBlock(int32_t size)
+void *AllocBlock(int32_t size)
 {
     struct AllocHeader *block;
 
     if (AvailMem(MEMF_LARGEST_PUBLIC) < size + ALLOC_RESERVE)
-        return 0;
+        return NULL;
     block = (struct AllocHeader *)AllocMem(size + sizeof(struct AllocHeader), MEMF_PUBLIC);
     block->next = AllocBlockList;
     block->size = size + sizeof(struct AllocHeader);
     AllocBlockList = block;
-    return (int32_t)(block + 1);
+    return block + 1;
 }
 
 /*
@@ -244,7 +244,7 @@ int32_t GetFileHandle(int16_t slot)
 /*
  * FileWrite   [$55de2]
  */
-int16_t FileWrite(int16_t slot, uint8_t *buffer, int16_t length)
+int16_t FileWrite(int16_t slot, void *buffer, int16_t length)
 {
     return (int16_t)Write(FileHandles[slot], (int32_t)buffer, length);
 }
@@ -420,17 +420,17 @@ int16_t CompareStrings(char *a, char *b)
 /*
  * FileRead   [$560a4]
  */
-int16_t FileRead(int16_t slot, int32_t buffer, int16_t length)
+int16_t FileRead(int16_t slot, void *buffer, int16_t length)
 {
-    return (int16_t)Read(FileHandles[slot], buffer, length);
+    return (int16_t)Read(FileHandles[slot], (int32_t)buffer, length);
 }
 
 /*
  * FileReadLong   [$560c8]
  */
-int32_t FileReadLong(int16_t slot, int32_t buffer, int32_t length)
+int32_t FileReadLong(int16_t slot, void *buffer, int32_t length)
 {
-    return Read(FileHandles[slot], buffer, length);
+    return Read(FileHandles[slot], (int32_t)buffer, length);
 }
 
 /*
@@ -887,11 +887,11 @@ void MakeDir(char *name)
  * FindCharPtr   [$56946]
  * strchr, but returns the end of s when c is not there.
  */
-int32_t FindCharPtr(char *s, int16_t c)
+char *FindCharPtr(char *s, int16_t c)
 {
     while (*s && *s != (char)c)
         s++;
-    return (int32_t)s;
+    return s;
 }
 
 /*

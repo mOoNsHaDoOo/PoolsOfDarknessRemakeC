@@ -6,7 +6,7 @@
 #ifndef POD_SYSTEM_UTILS_H
 #define POD_SYSTEM_UTILS_H
 
-void InitSystem(int16_t argc, uint8_t *argv, int16_t near_blocks, int16_t far_blocks);
+void InitSystem(int16_t argc, char **argv, int16_t near_blocks, int16_t far_blocks);
 void ShutdownSystem(void);
 int8_t InputPending(void);
 void FlushInput(void);
@@ -26,8 +26,8 @@ void PrintFmtSetRow(int16_t row, int16_t column);
 void PrintFmtSetColumn(int16_t column, int16_t row);
 void PrintFmtSetColour(int16_t unused, int16_t colour);
 void PrintFmtPutChar(int16_t c);
-void PrintFormatted(int32_t format, ...);              /* format: char * */
-void PrintAtColour(int16_t x, int16_t y, int16_t colour, int32_t format, ...);
-void ShowError(int32_t format, ...);                   /* format: char * */
+void PrintFormatted(char *format, ...);
+void PrintAtColour(int16_t x, int16_t y, int16_t colour, char *format, ...);
+void ShowError(char *format, ...);
 
 #endif

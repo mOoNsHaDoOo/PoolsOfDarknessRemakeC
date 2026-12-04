@@ -42,7 +42,7 @@ extern __far char FmtError[];           /* $4E672 */
  * library.  The original also passes 'argc' and 'argv' to the first three,
  * which do not read them.
  */
-void InitSystem(int16_t argc, uint8_t *argv, int16_t near_blocks, int16_t far_blocks)
+void InitSystem(int16_t argc, char **argv, int16_t near_blocks, int16_t far_blocks)
 {
     ResumeDisplay();
     InitMusic();
@@ -305,12 +305,12 @@ void PrintFmtPutChar(int16_t c)
  * PrintFormatted   [$4e562]
  * printf-like print in pixels at the text cursor.
  */
-void PrintFormatted(int32_t format, ...)
+void PrintFormatted(char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
-    FormatCore((uint8_t *)format, (int32_t)args, (uint8_t *)PrintFmtPutChar,
+    FormatCore(format, (int32_t)args, (uint8_t *)PrintFmtPutChar,
                (int32_t)PrintFmtCommands, PrintFmtSetRow, PrintFmtSetColumn, PrintFmtSetColour);
 }
 
@@ -318,7 +318,7 @@ void PrintFormatted(int32_t format, ...)
  * PrintAtColour   [$4e58c]
  * Formatted print in a colour at a position (virtual coordinates).
  */
-void PrintAtColour(int16_t x, int16_t y, int16_t colour, int32_t format, ...)
+void PrintAtColour(int16_t x, int16_t y, int16_t colour, char *format, ...)
 {
     va_list args;
 
@@ -333,7 +333,7 @@ void PrintAtColour(int16_t x, int16_t y, int16_t colour, int32_t format, ...)
  * Shows "Error: ..." on a line at the top of the screen and waits for
  * input; Q quits the game.
  */
-void ShowError(int32_t format, ...)
+void ShowError(char *format, ...)
 {
     int8_t hidden;
     va_list args;

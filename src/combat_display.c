@@ -221,28 +221,28 @@ void RecalcStats(struct Player *pl)
  * The number as text, in a buffer of its own (overwritten by the next
  * call).
  */
-int32_t ByteToText(int16_t value)
+char *ByteToText(int16_t value)
 {
     IntToText((uint8_t)value, (int32_t)ByteTextBuffer);
-    return (int32_t)ByteTextBuffer;
+    return ByteTextBuffer;
 }
 
 /*
  * WordToText   [$296e6]
  */
-int32_t WordToText(int16_t value)
+char *WordToText(int16_t value)
 {
     IntToText(value, (int32_t)WordTextBuffer);
-    return (int32_t)WordTextBuffer;
+    return WordTextBuffer;
 }
 
 /*
  * LongToText   [$296fc]
  */
-int32_t LongToText(int32_t value)
+char *LongToText(int32_t value)
 {
     FormatTo((int32_t)LongTextBuffer, (int32_t)FmtUnsignedLong, value);
-    return (int32_t)LongTextBuffer;
+    return LongTextBuffer;
 }
 
 /*
@@ -500,7 +500,7 @@ void GiveItemCopy(struct Player *pl, struct Item *it)
  * ShowStatus   [$29b9e]
  * A message on the status line, for the time of the game speed.
  */
-void ShowStatus(int32_t text)
+void ShowStatus(char *text)
 {
     ClearStatusLine();
     PrintAt(0, 0x18, COLOUR_NORMAL, 6, (int32_t)FmtStatus, text);
@@ -514,7 +514,7 @@ void ShowStatus(int32_t text)
  * the combat map (from row), else under the picture (one row lower while
  * resting).  With wait, waits for the game speed and clears it.
  */
-void PlayerMessage(struct Player *pl, uint8_t *text, int16_t row, int16_t wait)
+void PlayerMessage(struct Player *pl, char *text, int16_t row, int16_t wait)
 {
     uint8_t top;
 
@@ -614,9 +614,9 @@ int16_t MissileCellToColumn(int16_t third)
 /*
  * DrawMissileFrame   [$29e4a]
  */
-void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, int32_t picture)
+void DrawMissileFrame(int16_t x, int16_t y, int16_t frame, int16_t mode, struct PictureSlot *picture)
 {
-    DrawFrameFrontAtCell(x, y, (uint8_t)frame, (uint8_t)mode, (struct PictureSlot *)picture);
+    DrawFrameFrontAtCell(x, y, (uint8_t)frame, (uint8_t)mode, picture);
 }
 
 /* draws a missile frame at a third of cell, waits and restores the screen */
@@ -830,7 +830,7 @@ void AnimateMissile(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, 
  * when healed is set) on him, once more for each game speed step when
  * healed.  Out of combat only the message.
  */
-void ShowCombatHit(struct Player *pl, int16_t healed, uint8_t *text)
+void ShowCombatHit(struct Player *pl, int16_t healed, char *text)
 {
     uint8_t repeats, n, frame;
     int8_t x, y;
@@ -870,9 +870,9 @@ void ShowCombatHit(struct Player *pl, int16_t healed, uint8_t *text)
  * Looks for an effect of the type on the character; *found (a struct
  * Effect *) receives it, or the end of the list.
  */
-int8_t FindEffect(struct Player *pl, int16_t type, void *found)
+int8_t FindEffect(struct Player *pl, int16_t type, struct Effect **found)
 {
-    struct Effect **effect = (struct Effect **)found;
+    struct Effect **effect = found;
     int8_t present = 0;
 
     *effect = pl->effects;

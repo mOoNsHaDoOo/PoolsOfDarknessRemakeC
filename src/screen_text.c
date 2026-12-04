@@ -247,7 +247,7 @@ void SetPicturePalette(int16_t fade, struct PictureSlot *pic)
 /*
  * TranslatePictureColours   [$2c7e4]
  */
-void TranslatePictureColours(int32_t table, int16_t frame, struct PictureSlot *pic)
+void TranslatePictureColours(uint8_t *table, int16_t frame, struct PictureSlot *pic)
 {
     TranslateImageColours(GLIB(pic), frame, table);
 }
@@ -409,7 +409,7 @@ void InitMessageWindow(void)
  * one column right in a box drawn around it; in combat row 23 one column
  * right on a filled line.
  */
-void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, int32_t format, ...)
+void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, char *format, ...)
 {
     char text[41];
     va_list args;

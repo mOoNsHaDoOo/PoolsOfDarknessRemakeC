@@ -30,7 +30,7 @@ void SetCurrentPicture(struct PictureSlot *pic);
 void UpdateScreen(void);
 void FadeToPicturePalette(struct PictureSlot *pic);
 void SetPicturePalette(int16_t fade, struct PictureSlot *pic);
-void TranslatePictureColours(int32_t table, int16_t frame, struct PictureSlot *pic);
+void TranslatePictureColours(uint8_t *table, int16_t frame, struct PictureSlot *pic);
 void CopyGlibEntry(struct PictureSlot *src, int16_t frame, int16_t by_id, struct PictureSlot *dst,
                    int16_t dst_frame);
 void ClearPictureSlots(void);
@@ -43,7 +43,7 @@ void ViewHookNop1(void);
 void ViewHookNop2(void);
 int8_t LastInputAccepted(void);
 void InitMessageWindow(void);
-void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, int32_t format, ...);
+void PrintAt(int16_t column, int16_t row, int16_t colour, int16_t background, char *format, ...);
 void PrintCharAt(int16_t column, int16_t row, int16_t colour, int16_t background, int16_t count, int16_t ch);
 extern __far char FmtPrintChar[];          /* $2CDBC: not code, the format "%c" (assembler) */
 int8_t IsPunctuation(int16_t ch);

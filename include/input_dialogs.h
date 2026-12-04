@@ -25,8 +25,8 @@ struct SongLibraryHeader {
     uint8_t pad;
 };
 
-int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_offset);
-int16_t InputNumber(int16_t min, int16_t max, uint8_t *prompt, int16_t first_arg);  /* prompt: format, arguments follow */
+int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset);
+int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg);  /* prompt: format, arguments follow */
 void SetAltRandomSeed(int16_t seed);
 int16_t AltRandomBelow(int16_t n);
 void SetWaitPointer(int16_t image, int16_t frame);
@@ -34,11 +34,11 @@ int32_t PushMessageWindow(int16_t y, int16_t column);
 int32_t SetMessageColour(int16_t colours);
 void SetMessageBeep(int16_t on);
 void PopMessageWindow(void);
-void PrintMessageV(int32_t format, int32_t args);
-void PrintMessage(int32_t format, ...);
-void PrintMessageNoWait(int32_t format, ...);
-void PrintMessageWait(int32_t format, ...);
-int16_t MessageAskYesNo(uint8_t *format, ...);
+void PrintMessageV(char *format, uint8_t *args);
+void PrintMessage(char *format, ...);
+void PrintMessageNoWait(char *format, ...);
+void PrintMessageWait(char *format, ...);
+int16_t MessageAskYesNo(char *format, ...);
 void FadePalette(uint8_t *from, uint8_t *to, int16_t steps);
 void InitMusic(void);
 void CloseMusic(void);

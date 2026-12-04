@@ -77,10 +77,10 @@ extern __far char MsgNoMemoryMLoad[];   /* $4F19E */
  * shown, Return accepts it, any other key replaces it.  Returns 1 with
  * Return (not on an empty line), 0 with Esc.
  */
-int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_offset)
+int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset)
 {
     int8_t preset;
-    uint8_t *end;             /* end of the text typed */
+    char *end;                /* end of the text typed */
     int16_t length;            /* characters typed (-1: preset shown) */
     uint8_t ink, paper, cursor_colour;
     int16_t char_width, text_x, key;
@@ -90,7 +90,7 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
     int8_t accepted;
 
     HidePointer();
-    preset = (*buffer != 0 && buffer[(int16_t)strlen((char *)buffer) + 1] == DEFAULT_MARK);
+    preset = (*buffer != 0 && buffer[(int16_t)strlen(buffer) + 1] == DEFAULT_MARK);
     end = buffer;
     length = 0;
     SelectDrawBuffer(1);
@@ -99,13 +99,13 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
     char_width = (WIN_COLOURS & NARROW_FONT) ? 2 : 4;
     VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
               (uint8_t *)&bottom, (uint8_t *)&right);
-    if (prompt != 0) {
+    if (prompt != NULL) {
         FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, (int8_t)paper);
         PrintAtColour(WIN_Y, WIN_X + VIRTUAL_X0, WIN_COLOURS, (int32_t)FmtString2, prompt);
     }
     text_x = WIN_X + char_width + VIRTUAL_X0;
-    if (prompt != 0)
-        text_x += (int16_t)strlen((char *)prompt) * char_width;
+    if (prompt != NULL)
+        text_x += (int16_t)strlen(prompt) * char_width;
     else
         text_x += x_offset;
     if (preset) {
@@ -140,7 +140,7 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
         case KEY_LF:
         case KEY_RETURN:
             if (preset) {
-                length = strlen((char *)buffer);
+                length = strlen(buffer);
                 preset = 0;
             }
             if (length != 0) {
@@ -156,7 +156,7 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
             if (preset) {
                 /* erase the preset answer */
                 PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, (int32_t)FmtSpaces2,
-                              (int16_t)strlen((char *)buffer) + 1);
+                              (int16_t)strlen(buffer) + 1);
                 *end = 0;
                 length = 0;
                 preset = 0;
@@ -174,11 +174,11 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
             }
             if (preset) {
                 PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, (int32_t)FmtSpaces22,
-                              (int16_t)strlen((char *)buffer) + 1);
+                              (int16_t)strlen(buffer) + 1);
                 length = 0;
                 preset = 0;
             }
-            *end++ = (uint8_t)key;
+            *end++ = (char)key;
             *end = 0;
             length++;
             break;
@@ -195,7 +195,7 @@ int8_t InputString(int32_t prompt, uint8_t *buffer, int16_t max_len, int16_t x_o
  * format with its arguments after it; without a prompt the first of them
  * is the offset of the entry (see InputString).
  */
-int16_t InputNumber(int16_t min, int16_t max, uint8_t *prompt, int16_t first_arg)
+int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg)
 {
     uint8_t typed[8];
     uint8_t prompt_text[80];
@@ -306,7 +306,7 @@ void PopMessageWindow(void)
  * it, cut to the width of the window.  (The text is passed on as a
  * format: a '%' in it is read as a command.)
  */
-void PrintMessageV(int32_t format, int32_t args)
+void PrintMessageV(char *format, uint8_t *args)
 {
     uint8_t text[80];
     int16_t bottom, right;
@@ -323,25 +323,25 @@ void PrintMessageV(int32_t format, int32_t args)
 /*
  * PrintMessage   [$4ed0c]
  */
-void PrintMessage(int32_t format, ...)
+void PrintMessage(char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
-    PrintMessageV(format, (int32_t)args);
+    PrintMessageV(format, (uint8_t *)args);
 }
 
 /*
  * PrintMessageNoWait   [$4ed1c]
  * The message on the visible screen.
  */
-void PrintMessageNoWait(int32_t format, ...)
+void PrintMessageNoWait(char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, (int32_t)args);
+    PrintMessageV(format, (uint8_t *)args);
 }
 
 /*
@@ -349,13 +349,13 @@ void PrintMessageNoWait(int32_t format, ...)
  * The message on the visible screen, then waits for a key or a click
  * (with the wait pointer, and a beep if SetMessageBeep asked for it).
  */
-void PrintMessageWait(int32_t format, ...)
+void PrintMessageWait(char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, (int32_t)args);
+    PrintMessageV(format, (uint8_t *)args);
     if (MessageBeepFlag)
         Beep();
     if (WaitPointerImage >= 0)
@@ -371,7 +371,7 @@ void PrintMessageWait(int32_t format, ...)
  * click: 1 inside the message window, 0 outside.  The wait pointer shows
  * which answer a click gives.
  */
-int16_t MessageAskYesNo(uint8_t *format, ...)
+int16_t MessageAskYesNo(char *format, ...)
 {
     int16_t row, column;
     int16_t key;
@@ -383,7 +383,7 @@ int16_t MessageAskYesNo(uint8_t *format, ...)
 
     SelectDrawBuffer(1);
     if (format != NULL)
-        PrintMessageV((int32_t)format, (int32_t)args);
+        PrintMessageV(format, (uint8_t *)args);
     Beep();
     FlushInput();
     for (;;) {
