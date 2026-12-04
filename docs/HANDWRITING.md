@@ -89,3 +89,14 @@ confronta con segno); dove un modulo legge la stessa variabile con un altro
 segno, il cast va nel punto d'uso. `python3 tools/globals.py` elenca le
 variabili dichiarate con tipi diversi (`--dups`: quelle dichiarate più
 volte): deve non elencarne nessuna.
+
+## Prototipi e cast
+
+I prototipi usano i tipi veri: `char *` per i testi, `void *` o
+`uint8_t *` per i buffer, puntatori a struttura per i record. Una chiamata
+non ha bisogno di cast se gli argomenti hanno già il tipo giusto; SAS/C
+segnala ogni discordanza con il Warning 88 ("argument type incorrect"), e
+nei `.clog` di `build/cobj/` non ne deve restare nessuno. Un cast resta
+solo dove l'originale usa davvero un oggetto come un altro (un intero come
+puntatore, un indirizzo di codice come dato, una sovrapposizione di
+record), e in quel caso un commento spiega perché.
