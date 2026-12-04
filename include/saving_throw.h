@@ -6,12 +6,12 @@
 
 int8_t EclAttackHits(Player *target, int16_t bonus);
 /* the target (a Player*) is passed as two words, high word first */
-int8_t AttackRoll(Player *attacker, int16_t target_hi, int16_t target_lo, int16_t needed);
+int8_t AttackRoll(Player *attacker, Player *target, int16_t needed);
 int8_t SavingThrow(Player *pl, int16_t type, int16_t bonus);
 int16_t RollDice(int16_t count, int16_t sides);
 int16_t RollDamageDice(int16_t count, int16_t sides);
 void AddEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_t call_on_remove);
-void LeaveCombat(Player *pl, int16_t status, int32_t message);
+void LeaveCombat(Player *pl, int16_t status, char *message);
 void RemoveInvisibility(Player *pl);
 void DropEffects(Player *pl);
 int8_t CureEffect(Player *pl, int16_t type);

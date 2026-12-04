@@ -5,6 +5,6 @@
 #define POD_MUSIC_TICK_H
 
 void MusicTick(int32_t now);
-void AskForDisk(int16_t kind, int16_t disk, int32_t file);  /* file: char * */
+void AskForDisk(int16_t kind, int16_t disk, char *file);
 
 #endif

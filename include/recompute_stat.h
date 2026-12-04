@@ -18,9 +18,9 @@ struct RecomputeStatFrame {
 };
 
 int8_t StrengthEffectValue(int16_t strength, int16_t exceptional);
-void DecodeStrengthValue(uint8_t *effect, uint8_t *strength, uint8_t *exceptional);
+void DecodeStrengthValue(struct Effect *effect, uint8_t *strength, uint8_t *exceptional);
 int8_t StrengthRaises(Player *pl, int16_t strength, int16_t exceptional, uint8_t *code);
-void KeepBestStrength(uint8_t *best_exc, int32_t cand_exc, int32_t best, uint8_t *cand);
+void KeepBestStrength(uint8_t *best_exc, uint8_t *cand_exc, uint8_t *best, uint8_t *cand);
 void AddConHitPointBonus(int16_t cls, int16_t levels, uint8_t *bonus, uint8_t *con);
 void RecomputeStat(Player *pl, int16_t stat);
 void DamagePlayer(Player *pl, int16_t damage, int16_t on_save, int16_t saved);

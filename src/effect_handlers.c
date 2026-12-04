@@ -309,9 +309,9 @@ void InstallEffectHandlers(void)
  * StripChar   [$26e02]
  * Removes every occurrence of the character from the string.
  */
-void StripChar(uint8_t *str, int16_t ch)
+void StripChar(char *str, int16_t ch)
 {
-    uint8_t *from = str, *to = str;
+    uint8_t *from = (uint8_t *)str, *to = (uint8_t *)str;
 
     while (*from) {
         if (*from != (uint8_t)ch)
@@ -326,7 +326,7 @@ void StripChar(uint8_t *str, int16_t ch)
  * Turns a name into a file name: no forbidden characters, at most 8
  * characters, upper case.
  */
-void MakeFileName(uint8_t *name)
+void MakeFileName(char *name)
 {
     uint8_t i;
 
@@ -382,7 +382,7 @@ int32_t ReadDataFileBlock(int16_t file)
  * the resource "GEO<entry>" when it is in memory, else from "GEO.glb" on
  * disk.  (The two words before entry are not used; the callers pass 0.)
  */
-void LoadDataFile(uint8_t *name, int16_t unused1, int16_t unused2, int16_t entry, uint8_t *size_out, uint8_t *buffer)
+void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, uint16_t *size_out, uint8_t *buffer)
 {
     char resource[79];          /* the name without its digit, then + entry */
     char glb_name[79];
@@ -390,13 +390,13 @@ void LoadDataFile(uint8_t *name, int16_t unused1, int16_t unused2, int16_t entry
     int16_t number;
     int32_t addr;
 
-    last = strlen((char *)name) - 1;
+    last = strlen(name) - 1;
     if (!IsDigitChar((int8_t)name[last])) {
         ShowError((int32_t)MsgLoadingAsData, name);
         return;
     }
     number = (int8_t)name[last] - '0';
-    strcpy(resource, (char *)name);
+    strcpy(resource, name);
     resource[last] = 0;
     FormatTo((int32_t)glb_name, (int32_t)FmtGlbName, resource);
     resource[5] = 0;
@@ -411,9 +411,9 @@ void LoadDataFile(uint8_t *name, int16_t unused1, int16_t unused2, int16_t entry
         DataFileNumber = number;
         DataFileBuffer = buffer;
         DataFileName = glb_name;
-        LoadFromDisk(LoadGroup, (uint8_t *)glb_name, 0, (uint8_t *)ReadDataFileBlock);
+        LoadFromDisk(LoadGroup, glb_name, 0, (uint8_t *)ReadDataFileBlock);
         AppendToLastGroup((int32_t)buffer, DataBlockSize);
     }
     FreeResource(RESOURCE_DATA);
-    *(uint16_t *)size_out = DataBlockSize;
+    *size_out = DataBlockSize;
 }

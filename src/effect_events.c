@@ -40,9 +40,8 @@
  * Fills an item record (from Item.type on) with a scroll of three
  * random magic-user spells, worth 3000.
  */
-void MakeRandomScroll(uint8_t *item)
+void MakeRandomScroll(struct ItemRecord *scroll)
 {
-    struct ItemRecord *scroll = (struct ItemRecord *)item;
     uint8_t spell;
     uint8_t found;
 
@@ -123,9 +122,9 @@ void EclWriteCharVar(int16_t var, int16_t value)
  * gone, gives him the new status with 0 hit points: his effects end, the
  * knock-out event runs and, if still down, he falls on the combat map.
  */
-void KnockOut(Player *pl, int16_t status, int32_t message)
+void KnockOut(Player *pl, int16_t status, char *message)
 {
-    PlayerMessage(pl, (uint8_t *)message, 10, 0);
+    PlayerMessage(pl, message, 10, 0);
     switch ((int8_t)pl->status) {
     case STATUS_DEAD:
     case STATUS_PETRIFIED:
@@ -136,7 +135,7 @@ void KnockOut(Player *pl, int16_t status, int32_t message)
     pl->active = 0;
     pl->hp = 0;
     DropEffects(pl);
-    TriggerEvent(13, (uint8_t *)&pl);
+    TriggerEvent(13, &pl);
     if (!pl->active)
         CombatantFalls(pl);
     WaitShort();
@@ -150,11 +149,10 @@ void KnockOut(Player *pl, int16_t status, int32_t message)
  * Removes an effect of the character: the given one, or (NULL) the first
  * of that type.  Its handler is called first when the effect asks for it;
  * the abilities the effect changed are computed again.
- * (effect is an Effect*.)
  */
-void RemoveEffect(Player *pl, int16_t type, Player *effect)
+void RemoveEffect(Player *pl, int16_t type, struct Effect *effect)
 {
-    struct Effect *eff = (struct Effect *)effect;
+    struct Effect *eff = effect;
     struct Effect *prev;
     uint8_t t = (uint8_t)type;
 
@@ -165,7 +163,7 @@ void RemoveEffect(Player *pl, int16_t type, Player *effect)
     if (eff == NULL)
         return;
     if (eff->call_on_remove)
-        CallEffectHandler(t, pl, (Player *)eff, 1);
+        CallEffectHandler(t, pl, eff, 1);
     if (pl->effects == eff) {
         pl->effects = eff->next;
     } else {
@@ -190,9 +188,8 @@ void RemoveEffect(Player *pl, int16_t type, Player *effect)
  * resists with d100 <= resistance + 5 x (11 - caster level).  Resisted,
  * the damage is cancelled, and the effect too unless it is $5B or $52.
  */
-void CheckMagicResistance(uint8_t *target)
+void CheckMagicResistance(Player *pl)
 {
-    struct Player *pl = (struct Player *)target;
     uint16_t resistance = pl->magic_resistance;
     uint8_t caster_level;
     int16_t needed;
@@ -216,11 +213,9 @@ void CheckMagicResistance(uint8_t *target)
  * it.  Silence, protection from evil/good 10' and prayer also work from a
  * party member who has them: anywhere out of combat, in combat only when
  * the character is within 1 square (prayer: 6) of him.
- * (target is a Player**.)
  */
-void EffectEventCheck(uint8_t *target, int16_t type)
+void EffectEventCheck(Player **who, int16_t type)
 {
-    struct Player **who = (struct Player **)target;
     struct Effect *eff;
     struct AreaHit saved_area[60];
     struct Player *pl = PartyList;
@@ -256,7 +251,7 @@ void EffectEventCheck(uint8_t *target, int16_t type)
         CopyBytes((Player *)saved_area, (Player *)AreaFound, sizeof(saved_area));
     }
     if (found)
-        CallEffectHandler(t, *who, (Player *)eff, 0);
+        CallEffectHandler(t, *who, eff, 0);
 }
 
 /*
@@ -265,22 +260,22 @@ void EffectEventCheck(uint8_t *target, int16_t type)
  * handlers are disabled) with the character, the effect (an Effect*) and
  * removing (1 when the effect is being removed).
  */
-void CallEffectHandler(int16_t type, Player *pl, Player *effect, int16_t removing)
+void CallEffectHandler(int16_t type, Player *pl, struct Effect *effect, int16_t removing)
 {
     if (EffectHandlersDisabled)
-        EffectHandlers[HANDLER_WHILE_DISABLED](pl, (Effect *)effect, (int8_t)removing);
+        EffectHandlers[HANDLER_WHILE_DISABLED](pl, effect, (int8_t)removing);
     else
-        EffectHandlers[(uint8_t)type](pl, (Effect *)effect, (int8_t)removing);
+        EffectHandlers[(uint8_t)type](pl, effect, (int8_t)removing);
 }
 
 /*
  * TriggerEvent   [$22176]
- * Something happens to the character *target (a Player**): every effect
+ * Something happens to the character *target: every effect
  * that reacts to that event is checked, in the original's order.  The
  * events: 6 damage, 9 spell, 13 knocked out; the others by the effects
  * they check (unnamed effect types in hex).
  */
-void TriggerEvent(int16_t event, uint8_t *target)
+void TriggerEvent(int16_t event, Player **target)
 {
     switch ((uint8_t)event) {
     case 1:     /* seen: invisibility */
@@ -330,7 +325,7 @@ void TriggerEvent(int16_t event, uint8_t *target)
         EffectEventCheck(target, 0x7d);
         break;
     case 6:     /* damage: resistances and immunities */
-        CheckMagicResistance(*(uint8_t **)target);
+        CheckMagicResistance(*target);
         EffectEventCheck(target, EF_RESISTANT_TO_COLD);
         EffectEventCheck(target, EF_SHIELDED);
         EffectEventCheck(target, EF_FIRE_RESISTANT_SPELL);
@@ -347,7 +342,7 @@ void TriggerEvent(int16_t event, uint8_t *target)
         EffectEventCheck(target, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY);
         EffectEventCheck(target, EF_WITHIN_GLOBE_OF_INVULNERABILITY);
         EffectEventCheck(target, EF_RESIST_FIRE_DRUID);
-        CheckDamageTypeImmunity(*(uint8_t **)target);
+        CheckDamageTypeImmunity(*target);
         break;
     case 7:     /* can he act */
         EffectEventCheck(target, EF_HARRASSED_BY_SNAKES);
@@ -364,7 +359,7 @@ void TriggerEvent(int16_t event, uint8_t *target)
         EffectEventCheck(target, 0x64);
         break;
     case 9:     /* a spell reaches him */
-        CheckMagicResistance(*(uint8_t **)target);
+        CheckMagicResistance(*target);
         EffectEventCheck(target, 0x12);
         EffectEventCheck(target, EF_DUPLICATED);
         EffectEventCheck(target, 0x28);

@@ -355,7 +355,7 @@ int16_t EclReadVar(int16_t var, int16_t size)
  * Stores a string into GameVars variables (from var on, NUL ended) or,
  * at $401, as the name of the current character.
  */
-void EclWriteStringVar(int16_t var, uint8_t *text)
+void EclWriteStringVar(int16_t var, char *text)
 {
     uint16_t v = var;
     int8_t region;
@@ -370,7 +370,7 @@ void EclWriteStringVar(int16_t var, uint8_t *text)
         break;
     case REGION_CHAR:
         if (v == CV_NAME)
-            strcpy(CurrentPlayer->name, (char *)text);
+            strcpy(CurrentPlayer->name, text);
         break;
     }
 }

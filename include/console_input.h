@@ -51,7 +51,7 @@ void GetMousePos(uint8_t *x, uint8_t *y);
 int16_t MouseButtonHeld(void);
 int8_t MouseClickPending(void);
 void SetPointerImage(struct PointerPicture *image);
-void ConsoleQueueRead(uint8_t *request);
+void ConsoleQueueRead(struct PodIOStdReq *req);
 int8_t KeyPressed(void);
 int16_t GetKey(void);
 int16_t IsShiftHeld(void);

@@ -5,7 +5,7 @@
 #define POD_APPLY_SPELL_TO_SIDE_H
 
 void SpellNoEffect(void);
-void ApplySpellToSide(int16_t side, int32_t message);
+void ApplySpellToSide(int16_t side, char *message);
 void SpellBless(void);
 
 #endif

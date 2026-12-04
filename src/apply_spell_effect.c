@@ -22,7 +22,7 @@ extern __far char MsgIsUnaffected[];    /* $23B90 */
  * is replaced by the new one, and message (if any) is shown.
  */
 void ApplySpellEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_t call_on_remove,
-                      int16_t save_kind, int16_t saved, uint8_t *message)
+                      int16_t save_kind, int16_t saved, char *message)
 {
     uint8_t t = (uint8_t)type;
     Player *eff;

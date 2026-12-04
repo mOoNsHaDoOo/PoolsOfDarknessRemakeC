@@ -97,7 +97,7 @@ void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell)
  * menu line.  Elsewhere: caster's name, the text (e.g. "casts") and the
  * spell's name in the text area, shown for the game speed's delay.
  */
-void CastSpellMessage(struct Player *caster, int32_t text, int16_t spell)
+void CastSpellMessage(struct Player *caster, char *text, int16_t spell)
 {
     int32_t line;
     int16_t column;

@@ -92,9 +92,8 @@ void SortAreaResults(void)
  * LineInit   [$37608]
  * Prepares a line (struct Line) whose ends are set.
  */
-void LineInit(uint8_t *line_ptr)
+void LineInit(struct Line *ln)
 {
-    struct Line *ln = (struct Line *)line_ptr;
 
     ln->x = ln->x0;
     ln->y = ln->y0;
@@ -111,9 +110,8 @@ void LineInit(uint8_t *line_ptr)
  * Moves to the next cell of the line; false when the end was reached
  * already.  Also sets the direction of the step.
  */
-int8_t LineStep(uint8_t *line_ptr)
+int8_t LineStep(struct Line *ln)
 {
-    struct Line *ln = (struct Line *)line_ptr;
     int8_t moved = 0;
     int8_t sx = 1, sy = 1;            /* step + 1: index into StepDirection */
 
@@ -163,7 +161,7 @@ int8_t LineStep(uint8_t *line_ptr)
  * the length of the line; otherwise also *to_x, *to_y get the cell where
  * the sight stopped.
  */
-int8_t LineOfSight(int16_t from_x, int16_t from_y, uint8_t *to_x, int32_t to_y, uint8_t *distance)
+int8_t LineOfSight(int16_t from_x, int16_t from_y, int8_t *to_x, int8_t *to_y, uint16_t *distance)
 {
     struct Line sight;              /* height of the eyes along the way */
     struct Line path;
@@ -172,33 +170,33 @@ int8_t LineOfSight(int16_t from_x, int16_t from_y, uint8_t *to_x, int32_t to_y, 
     uint8_t eye;
     int8_t arrived;
 
-    range = *(uint16_t *)distance * 2 + 1;
+    range = *distance * 2 + 1;
     path.x0 = x;
     path.y0 = y;
-    path.x1 = (int8_t)*to_x;
-    path.y1 = *(int8_t *)to_y;
-    LineInit((uint8_t *)&path);
+    path.x1 = *to_x;
+    path.y1 = *to_y;
+    LineInit(&path);
 
     sight.x0 = 0;
     sight.y0 = CombatTileInfo[Combatants.map->cell[y][x]].eye_level;
     sight.x1 = (path.dx > path.dy) ? path.dx : path.dy;
     sight.y1 = CombatTileInfo[Combatants.map->cell[y][x]].eye_level;
-    LineInit((uint8_t *)&sight);
+    LineInit(&sight);
 
     arrived = 0;
     do {
         if ((!Combatants.map->sight_through &&
              (int16_t)CombatTileInfo[Combatants.map->cell[path.y][path.x]].obstacle > sight.y) ||
             (uint16_t)path.length > range) {
-            *to_x = (uint8_t)path.x;
-            *(uint8_t *)to_y = (uint8_t)path.y;
-            *(uint16_t *)distance = path.length;
+            *to_x = (int8_t)path.x;
+            *to_y = (int8_t)path.y;
+            *distance = path.length;
             return 0;
         }
-        LineStep((uint8_t *)&sight);
-        arrived = !LineStep((uint8_t *)&path);
+        LineStep(&sight);
+        arrived = !LineStep(&path);
     } while (!arrived);
-    *(uint16_t *)distance = path.length;
+    *distance = path.length;
     return 1;
 }
 
@@ -409,15 +407,14 @@ void MenuInitEntries(int16_t last)
  * again in another colour); message 2 tells whether the pointer (mouse_x,
  * mouse_y) is on it.  The button is `height` cells of 4 units long.
  */
-int32_t ButtonClassProc(uint8_t *gadget_ptr, int16_t message, int16_t mouse_x, int16_t mouse_y)
+int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mouse_y)
 {
-    Gadget *g = (Gadget *)gadget_ptr;
     int16_t bottom, right, top, left;
     int16_t style, colour;
     int16_t cell;
 
     if (!(g->flags & 0x20))
-        return (*PrevButtonClassProc)(gadget_ptr, message, mouse_x, mouse_y);
+        return (*PrevButtonClassProc)(g, message, mouse_x, mouse_y);
 
     if (message == 1) {
         g->flags |= 0x80;
@@ -455,7 +452,7 @@ int32_t ButtonClassProc(uint8_t *gadget_ptr, int16_t message, int16_t mouse_x, i
         return left <= mouse_x && mouse_x < right && top <= mouse_y && mouse_y < bottom;
     }
 
-    return (*PrevButtonClassProc)(gadget_ptr, message, mouse_x, mouse_y);
+    return (*PrevButtonClassProc)(g, message, mouse_x, mouse_y);
 }
 
 /*
@@ -493,9 +490,9 @@ void SetChosenPlayer(Player *pl)
 /*
  * GetChosenPlayer   [$3818c]
  */
-int32_t GetChosenPlayer(void)
+Player *GetChosenPlayer(void)
 {
-    return (int32_t)ChosenPlayer;
+    return ChosenPlayer;
 }
 
 /*
@@ -518,27 +515,25 @@ int8_t TreasurePartyPicked(void)
  * MenuEntryAt   [$381a2]
  * The index-th line of a menu list (TextLine), NULL beyond the end.
  */
-int32_t MenuEntryAt(int16_t index, uint8_t *list)
+struct TextLine *MenuEntryAt(int16_t index, struct TextLine *line)
 {
-    TextLine *line = (TextLine *)list;
     int16_t n;
 
     for (n = 0; line != NULL && n != index; n++)
         line = line->next;
     if (n != index)
-        return 0;
-    return (int32_t)line;
+        return NULL;
+    return line;
 }
 
 /*
  * MenuLength   [$381d0]
  */
-int16_t MenuLength(uint8_t *list)
+int16_t MenuLength(struct TextLine *line)
 {
-    TextLine *line;
     int16_t n = 0;
 
-    for (line = (TextLine *)list; line != NULL; line = line->next)
+    for (; line != NULL; line = line->next)
         n++;
     return n;
 }
@@ -583,7 +578,7 @@ void RedrawFrameResetMenu(void)
  * Asks `question` with the Yes/No menu until one of them is chosen
  * (Return means yes, Esc and ` no).  True for yes.
  */
-int8_t AskYesNo(uint8_t *question)
+int8_t AskYesNo(char *question)
 {
     uint8_t choice;
 

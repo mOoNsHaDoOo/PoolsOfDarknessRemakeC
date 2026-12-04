@@ -91,9 +91,9 @@ struct ImportRecord {
     uint8_t movement;                 /* +$153 */
 };
 
-void ConvertImportCharacter(uint8_t *rec, Player *pl);
-void LoadCharacter(uint8_t *file_name, Player *pl);
+void ConvertImportCharacter(struct ImportRecord *rec, Player *pl);
+void LoadCharacter(char *file_name, Player *pl);
 int8_t WriteCharacterFile(int16_t file);
-void SaveCharacter(Player *pl, int32_t file_name);
+void SaveCharacter(Player *pl, char *file_name);
 
 #endif

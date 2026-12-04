@@ -4,6 +4,6 @@
 #define POD_READ_IMPORT_PARTY_H
 
 int16_t ReadImportParty(int16_t file);
-void LoadImportParty(int32_t file_name);
+void LoadImportParty(char *file_name);
 
 #endif

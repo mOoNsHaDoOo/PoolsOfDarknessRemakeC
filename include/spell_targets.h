@@ -11,7 +11,7 @@ int8_t BuildSpellList(int16_t kind);
 int8_t SpellRange(int16_t spell);
 int16_t SpellDuration(int16_t spell);
 void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t damage, int16_t damage_type,
-                         int32_t text);
+                         char *text);
 void ChooseSpellTargets(int16_t spell, int16_t unused, uint8_t *ok);
 
 #endif

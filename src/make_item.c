@@ -86,7 +86,7 @@ int8_t GetAmmunition(struct Player *pl, struct Item **ammo)
  * A new item from the item pool with the given fields, everything else
  * zero.  Returns the item.
  */
-int32_t MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int16_t bonus, int16_t save_bonus,
+struct Item *MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int16_t bonus, int16_t save_bonus,
               int16_t readied, int16_t ident_flags, int16_t cursed, int16_t weight, int16_t quantity,
               int16_t value, int16_t slot1, int16_t slot2, int16_t slot3)
 {
@@ -109,7 +109,7 @@ int32_t MakeItem(int16_t type, int16_t word1, int16_t word2, int16_t word3, int1
     it->spell_slot[1] = (uint8_t)slot1;
     it->spell_slot[2] = (uint8_t)slot2;
     it->spell_slot[3] = (uint8_t)slot3;
-    return (int32_t)it;
+    return it;
 }
 
 /*

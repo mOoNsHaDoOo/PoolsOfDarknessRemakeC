@@ -25,10 +25,6 @@ extern __far char MsgAlreadyTargeted2[];  /* $19D2D, same text */
 #define BLOWS_HIT(a)         BlowsHit[a]
 #define BLOWS_TRIED(a)       BlowsTried[a]
 
-/* AttackRoll's prototype takes the defender as two words */
-#define ATTACK_ROLL(att, def, ac) \
-    AttackRoll((att), (int16_t)((uint32_t)(def) >> 16), (int16_t)(uint32_t)(def), (ac))
-
 #define SOUND_HIT            8
 #define SOUND_MISS           10
 #define EVENT_DEFENDS        0x0b       /* TriggerEvent: the defender is attacked */
@@ -151,7 +147,7 @@ void ResolveAttack(struct Player *attacker, struct Player *defender, int16_t fro
                 attacker->attacks[a - 1]--;
                 attacker->turn->attack_index = a;
                 BLOWS_TRIED(a)++;
-                if (!ATTACK_ROLL(attacker, defender, target_ac) && !IsHelpless(defender))
+                if (!AttackRoll(attacker, defender, target_ac) && !IsHelpless(defender))
                     continue;
                 BLOWS_HIT(a)++;
                 PlaySound(SOUND_HIT);

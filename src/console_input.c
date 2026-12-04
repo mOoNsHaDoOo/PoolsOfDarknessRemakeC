@@ -267,9 +267,8 @@ void SetPointerImage(struct PointerPicture *image)
  * ConsoleQueueRead   [$59ebe]
  * Starts the read of one character.
  */
-void ConsoleQueueRead(uint8_t *request)
+void ConsoleQueueRead(struct PodIOStdReq *req)
 {
-    struct PodIOStdReq *req = (struct PodIOStdReq *)request;
 
     req->command = CMD_READ;
     if (req == ConsoleRequest2)

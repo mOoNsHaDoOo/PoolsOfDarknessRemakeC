@@ -3,6 +3,6 @@
 #ifndef POD_INPUT_AMOUNT_H
 #define POD_INPUT_AMOUNT_H
 
-int16_t InputAmount(int32_t max, uint8_t *prompt, int16_t colour);
+int16_t InputAmount(int32_t max, char *prompt, int16_t colour);
 
 #endif

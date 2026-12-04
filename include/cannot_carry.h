@@ -8,6 +8,6 @@ int8_t CannotCarry(struct Player *pl, int16_t may_stack, struct Item *item);
 void CyclePartyMember(int16_t key);
 /* cursor: the address of an int16_t (position in the list, -1 at first);
  * has_spells: the address of an int8_t, set to "the list is not empty" */
-int8_t ChooseSpell(int16_t list, int16_t mode, uint8_t *cursor, int32_t has_spells);
+int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *has_spells);
 
 #endif

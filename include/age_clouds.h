@@ -10,7 +10,7 @@
 
 
 int8_t HealPlayer(Player *pl, int16_t amount, int16_t limit);
-int8_t ReviveCombatant(Player *pl, int16_t hp, int32_t message);
+int8_t ReviveCombatant(Player *pl, int16_t hp, char *message);
 void PaintCloudCells(void);
 void AgeClouds(int16_t dispel);
 

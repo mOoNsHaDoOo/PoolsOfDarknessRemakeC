@@ -15,10 +15,10 @@ void EffectAutoSaveDamageBit4(void);
 void EmptyEffectHandler5(void);
 void EffectToggleItemEffect(struct Player *pl, struct Item *item, int16_t removing);
 void InstallEffectHandlers(void);
-void StripChar(uint8_t *str, int16_t ch);
-void MakeFileName(uint8_t *name);
+void StripChar(char *str, int16_t ch);
+void MakeFileName(char *name);
 void SetLoadGroup(int16_t group);
 int32_t ReadDataFileBlock(int16_t file);
-void LoadDataFile(uint8_t *name, int16_t unused1, int16_t unused2, int16_t entry, uint8_t *size_out, uint8_t *buffer);
+void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, uint16_t *size_out, uint8_t *buffer);
 
 #endif

@@ -221,7 +221,7 @@ void DecrementRestTime(int16_t count, int16_t unit)
  * TwoDigits   [$12b80]
  * Writes value with at least two digits ("05").
  */
-void TwoDigits(int16_t value, uint8_t *text)
+void TwoDigits(int16_t value, char *text)
 {
     if ((uint8_t)value < 10)
         FormatTo((int32_t)text, (int32_t)FmtTwoDigitsPadded, (uint8_t)value);

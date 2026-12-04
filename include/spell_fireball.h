@@ -7,7 +7,7 @@
 
 
 void SpellFireball(void);
-void CounterEffectOnSide(int16_t effect, int16_t side, int32_t message);
+void CounterEffectOnSide(int16_t effect, int16_t side, char *message);
 void SpellHaste(void);
 
 #endif

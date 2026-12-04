@@ -24,7 +24,7 @@ extern __far char FmtAppendChar3[];      /* $3B7F7 "%s%c" */
  * Prints the prompt in the given colour on the status line and reads a
  * number between 0 and max.
  */
-int16_t InputAmount(int32_t max, uint8_t *prompt, int16_t colour)
+int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
 {
     struct {
         char typed[7];      /* the digits typed so far */
@@ -37,7 +37,7 @@ int16_t InputAmount(int32_t max, uint8_t *prompt, int16_t colour)
 
     ClearStatusLine();
     PrintAt(0, STATUS_ROW, (uint8_t)colour, 0, (int32_t)prompt);
-    prompt_len = (uint8_t)strlen((char *)prompt);
+    prompt_len = (uint8_t)strlen(prompt);
     cursor = prompt_len;
     FormatTo((int32_t)text.max_text, (int32_t)FmtLongNumber, max);
     text.typed[0] = '\0';

@@ -5,6 +5,6 @@
 #define POD_CHOOSE_CHARACTER_H
 
 void CenterViewOnCursor(void);
-void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Player **chosen);
+void ChooseCharacter(char *prompt, int16_t allow_none, int16_t mode, struct Player **chosen);
 
 #endif

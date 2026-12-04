@@ -12,11 +12,6 @@
 
 extern __far char MsgBeginsToDance[];    /* $43BEA */
 
-/* AttackRoll(attacker, defender, armour class): the generated prototype
- * splits the defender pointer into two words */
-#define ATTACK_ROLL(att, def, ac) \
-    AttackRoll((att), (int16_t)((uint32_t)(def) >> 16), (int16_t)(uint32_t)(def), (ac))
-
 /* adds one of the two effects of the dance for the spell's duration */
 static void add_dance_effect(struct Player *target, uint16_t type, uint8_t *text)
 {
@@ -36,7 +31,7 @@ void SpellIrresistibleDance(void)
 
     RecalcStats(target);
     TriggerEvent(11, (uint8_t *)&target);
-    if (ATTACK_ROLL(CurrentPlayer, target, target->armor_class)) {
+    if (AttackRoll(CurrentPlayer, target, target->armor_class)) {
         add_dance_effect(target, EF_BEFUDDLED, (uint8_t *)EmptyTextPtr);
         add_dance_effect(target, EF_DANCING, (uint8_t *)MsgBeginsToDance);
     }

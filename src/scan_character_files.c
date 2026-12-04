@@ -50,7 +50,7 @@ int16_t ReadCharFileNameAt0(int16_t file)
  * *names: the names of the characters, *files: their file names (two
  * text lists of the same length).
  */
-void ScanCharacterFiles(int32_t pattern, struct TextLine **names, struct TextLine **files)
+void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine **files)
 {
     struct TextLine *name_line, *file_line;
     int32_t file_name;

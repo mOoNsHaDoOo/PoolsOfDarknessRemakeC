@@ -41,10 +41,10 @@ extern int32_t Unused77ADC;             /* $77ADC only cleared by InitGame */
  * PadLeft   [$2d78a]
  * Puts spaces before the text until it is width characters long.
  */
-void PadLeft(uint8_t *text, int16_t width)
+void PadLeft(char *text, int16_t width)
 {
     while (StrLength((int32_t)text) < (uint8_t)width)
-        strcpy((char *)text, (char *)FormatText((int32_t)FmtSpaceString, text));
+        strcpy(text, (char *)FormatText((int32_t)FmtSpaceString, text));
 }
 
 /*

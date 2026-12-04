@@ -16,7 +16,7 @@ void CarryTimeUnits(uint16_t *time);
 void NormalizeRestTime(void);
 void AdvanceTime(int16_t count, int16_t unit);
 void DecrementRestTime(int16_t count, int16_t unit);
-void TwoDigits(int16_t value, uint8_t *text);
+void TwoDigits(int16_t value, char *text);
 void PrintRestTime(int16_t edited);
 
 #endif

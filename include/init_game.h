@@ -16,7 +16,7 @@ struct LoadedPicture {
  * address of a byte (docs/ECL.md) */
 #define ECL_BASE        0x8000
 
-void PadLeft(uint8_t *text, int16_t width);
+void PadLeft(char *text, int16_t width);
 int16_t ReadItemTypes(int16_t file);
 void AllocGameMemory(void);
 void InitGame(void);

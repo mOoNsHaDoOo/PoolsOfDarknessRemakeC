@@ -37,9 +37,8 @@ extern __far char MsgNewFileName[];      /* $36588 prompt for another file name 
  * levels: rows 0, 1 and 3 become the cleric, druid and magic-user rows
  * (row 2 is skipped, row 3 goes to MinWord(3, 2) = 2).
  */
-void ConvertImportCharacter(uint8_t *record, Player *pl)
+void ConvertImportCharacter(struct ImportRecord *rec, Player *pl)
 {
-    struct ImportRecord *rec = (struct ImportRecord *)record;
     int16_t row;
 
     ClearMem((int32_t)pl, PLAYER_SIZE);
@@ -140,12 +139,12 @@ void ConvertImportCharacter(uint8_t *record, Player *pl)
  * Reads the character named file_name into pl, from a .pc file or from
  * an import file as CharacterSource says, and computes its statistics.
  */
-void LoadCharacter(uint8_t *file_name, Player *pl)
+void LoadCharacter(char *file_name, Player *pl)
 {
     SetMem((uint8_t *)pl, PLAYER_SIZE, 0);
     switch (CharacterSource) {
-    case SOURCE_PC_FILE: LoadPcCharacter((int32_t)file_name, pl); break;
-    case SOURCE_IMPORT:  LoadImportCharacter((int32_t)file_name, pl); break;
+    case SOURCE_PC_FILE: LoadPcCharacter(file_name, pl); break;
+    case SOURCE_IMPORT:  LoadImportCharacter(file_name, pl); break;
     }
     FlushKeys();
     RecalcStats(pl);
@@ -199,19 +198,19 @@ int8_t WriteCharacterFile(int16_t file)
  * the player is asked whether to update it, or else for another name
  * (an empty name with the input cancelled gives up).
  */
-void SaveCharacter(Player *pl, int32_t file_name)
+void SaveCharacter(Player *pl, char *file_name)
 {
     char path[41];
     char question[41];
     int8_t confirmed;
 
-    if (*(char *)file_name == '\0') {
+    if (*file_name == '\0') {
         strcpy(path, pl->name);
         MakeFileName((uint8_t *)path);
         SetFileExtension((uint8_t *)path, (int32_t)ExtPc, 1);
         confirmed = 0;
     } else {
-        strcpy(path, (char *)file_name);
+        strcpy(path, file_name);
         SetFileExtension((uint8_t *)path, (int32_t)ExtPc, 1);
         confirmed = 1;
     }

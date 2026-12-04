@@ -115,15 +115,14 @@ void CyclePartyMember(int16_t key)
  * ChooseSpell   [$33b64]
  * Shows a spell list (BuildSpellList) with the title "Spells ..." and
  * lets the player choose; 0 when the list is empty or nothing was chosen.
- * *cursor (an int16_t) is the position in the list, -1 the first time: the
- * frame is drawn then, or always with mode 1 (but never with mode 2).
- * *has_spells (an int8_t): the list is not empty.
+ * *cursor is the position in the list, -1 the first time: the frame is
+ * drawn then, or always with mode 1 (but never with mode 2).
+ * *listed: the list is not empty.
  */
-int8_t ChooseSpell(int16_t list, int16_t mode, uint8_t *cursor, int32_t has_spells)
+int8_t ChooseSpell(int16_t list, int16_t mode, int16_t *cursor, int8_t *listed)
 {
     uint8_t kind = (uint8_t)list;
     uint8_t how = (uint8_t)mode;
-    int8_t *listed = (int8_t *)has_spells;
     char *title;
     int32_t text;
     int16_t column;
@@ -142,7 +141,7 @@ int8_t ChooseSpell(int16_t list, int16_t mode, uint8_t *cursor, int32_t has_spel
     *listed = BuildSpellList(kind);
     if (!*listed)
         return 0;
-    if (*(int16_t *)cursor < 0 || how == 1) {
+    if (*cursor < 0 || how == 1) {
         if (GameMode == GM_COMBAT)
             DrawPlainFrame();
         else if (how != 2)

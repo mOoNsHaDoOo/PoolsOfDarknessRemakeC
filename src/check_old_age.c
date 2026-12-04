@@ -53,7 +53,7 @@ static void clear_box(void)
     ClearTextArea(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM);
 }
 
-static void show_box(int16_t color, uint8_t *text)
+static void show_box(int16_t color, char *text)
 {
     PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, color, 0, 1, text);
     ShowMessageAndWait(10, 0, TextPressToContinue);

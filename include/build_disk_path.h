@@ -5,6 +5,6 @@
 #define POD_BUILD_DISK_PATH_H
 
 int32_t ReadFileToEnd(int16_t file);
-void BuildDiskPath(uint8_t *path, int16_t disk, int16_t drive, uint8_t *name);
+void BuildDiskPath(char *path, int16_t disk, int16_t drive, char *name);
 
 #endif

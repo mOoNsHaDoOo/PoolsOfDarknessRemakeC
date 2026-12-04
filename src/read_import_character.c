@@ -65,11 +65,11 @@ static void convert_scroll(struct Item *scroll)
 /*
  * LoadPcCharacter   [$35b86]
  */
-void LoadPcCharacter(int32_t file_name, struct Player *pl)
+void LoadPcCharacter(char *file_name, struct Player *pl)
 {
     char name[41];
 
-    strcpy(name, (char *)file_name);
+    strcpy(name, file_name);
     LoadTarget = pl;
     LoadFromDisk(DISK_SAVE, (uint8_t *)name, 0, (uint8_t *)ReadCharacterFile);
 }
@@ -77,13 +77,13 @@ void LoadPcCharacter(int32_t file_name, struct Player *pl)
 /*
  * LoadImportCharacter   [$35bb6]
  */
-void LoadImportCharacter(int32_t file_name, struct Player *pl)
+void LoadImportCharacter(char *file_name, struct Player *pl)
 {
     char path[79];
 
     LoadTarget = pl;
     strcpy(path, ImportPath);
-    AppendPathPart((uint8_t *)path, file_name);
+    AppendPathPart(path, file_name);
     LoadFromDisk(0, (uint8_t *)path, 0, (uint8_t *)ReadImportCharacter);
 }
 

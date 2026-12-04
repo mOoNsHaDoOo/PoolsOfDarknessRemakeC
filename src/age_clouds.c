@@ -56,7 +56,7 @@ int8_t HealPlayer(Player *pl, int16_t amount, int16_t limit)
  * Puts the combatant back on the map where he was, with hp hit points;
  * false when there is no room.
  */
-int8_t ReviveCombatant(Player *pl, int16_t hp, int32_t message)
+int8_t ReviveCombatant(Player *pl, int16_t hp, char *message)
 {
     int8_t y, x;
     uint8_t follow;
@@ -74,7 +74,7 @@ int8_t ReviveCombatant(Player *pl, int16_t hp, int32_t message)
         SetCombatantFrame(pl, 3, 0);
         TurnIsVisible = follow;
     }
-    ShowCombatHit(pl, 1, (uint8_t *)message);
+    ShowCombatHit(pl, 1, message);
     CountCombatSides();
     return 1;
 }

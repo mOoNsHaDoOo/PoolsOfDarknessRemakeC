@@ -26,7 +26,7 @@ extern __far char TextDriveDF1[];       /* $4FA69 */
  * file moves on to the next drive, three tries in all.  After a write the
  * save disk is read once.  Returns 1 when done.
  */
-int8_t TryLoadFile(int16_t disk, int32_t name, int16_t mode, uint8_t *callback)
+int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
 {
     int8_t (*done)(int16_t file, uint8_t *path) = (int8_t (*)(int16_t, uint8_t *))callback;
     uint8_t d = (uint8_t)disk;
@@ -53,7 +53,7 @@ int8_t TryLoadFile(int16_t disk, int32_t name, int16_t mode, uint8_t *callback)
         slot = 0;
 
     for (tries = 3; --tries >= 0; ) {
-        BuildDiskPath((uint8_t *)path, (int8_t)d, d != 0 ? DriveOfDisk[slot] : 0, (uint8_t *)name);
+        BuildDiskPath(path, (int8_t)d, d != 0 ? DriveOfDisk[slot] : 0, name);
         /* the original also passes the mode (0 for FILE_DELETE) to the
          * open functions, which do not read it */
         if (mode == FILE_CREATE || (file = FileOpenNew((int32_t)path)) >= 0) {
@@ -68,7 +68,7 @@ int8_t TryLoadFile(int16_t disk, int32_t name, int16_t mode, uint8_t *callback)
                 if (mode == FILE_DELETE)
                     FileDelete((int32_t)path);
                 if (mode != FILE_READ)
-                    LoadFromDisk(DISK_SAVE, (uint8_t *)SpinDiskFile, FILE_READ, (uint8_t *)ReadFileToEnd);
+                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ, (uint8_t *)ReadFileToEnd);
                 ShowFrontScreen();
                 return 1;
             }

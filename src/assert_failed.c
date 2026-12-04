@@ -13,7 +13,7 @@ extern __far char FmtAssertFailed[];    /* $4E698 condition, file, line */
  * AssertFailed   [$4e67c]
  * Shows "!(condition) in file ln line" and returns 1.
  */
-int32_t AssertFailed(int32_t condition, int32_t file, int16_t line)
+int32_t AssertFailed(char *condition, char *file, int16_t line)
 {
     ShowError((int32_t)FmtAssertFailed, condition, file, line);
     return 1;

@@ -99,7 +99,7 @@ void SwitchDisplayMode(int16_t mode)
  * Clears the status line and, when show is set, prints the request with
  * the number of the disk.
  */
-void ShowDiskRequest(int16_t show, int16_t disk, int32_t format)
+void ShowDiskRequest(int16_t show, int16_t disk, char *format)
 {
     char text[39];
 
@@ -114,7 +114,7 @@ void ShowDiskRequest(int16_t show, int16_t disk, int32_t format)
 /*
  * InsertDiskMessage   [$270fa]
  */
-void InsertDiskMessage(int16_t unused, int16_t disk, int32_t format)
+void InsertDiskMessage(int16_t unused, int16_t disk, char *format)
 {
     int8_t number = disk_number((int8_t)disk);
 
@@ -135,9 +135,9 @@ void PrintTitleCredits(void)
  * StoreSaveDiskPath   [$2716e]
  * Called by LoadFromDisk with the path where "write.me" was found.
  */
-int32_t StoreSaveDiskPath(int16_t unused, int32_t path)
+int32_t StoreSaveDiskPath(int16_t unused, char *path)
 {
-    strcpy(SaveDiskPath, (char *)path);
+    strcpy(SaveDiskPath, path);
     return 1;
 }
 
