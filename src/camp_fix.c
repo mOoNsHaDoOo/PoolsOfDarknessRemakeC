@@ -60,7 +60,7 @@ void AltMenu(void)
     MenuSelection = 1;
     while (choice != ALT_EXIT) {
         MenuInitEntries(5);
-        choice = WaitContinue((int32_t)EmptyTitle2, AltMenuText, 1, 1);
+        choice = WaitContinue(EmptyTitle2, AltMenuText, 1, 1);
         highlight = MenuSelection;
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC) {
@@ -128,7 +128,7 @@ void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint1
                         uint16_t *poisoned, uint16_t *petrified, uint16_t *drained)
 {
     struct Player *pl;
-    uint8_t found[4];
+    struct Effect *found;
 
     *drained = 0;
     *dead = 0;
@@ -141,13 +141,13 @@ void CountPartyAilments(uint16_t *dead, uint16_t *cursed, uint16_t *blind, uint1
         CountDrainedLevels(pl);             /* result lost (see above) */
         if (pl->status == STATUS_PETRIFIED)
             (*petrified)++;
-        if (FindEffect(pl, EF_ACCURSED, found))
+        if (FindEffect(pl, EF_ACCURSED, &found))
             (*cursed)++;
-        if (FindEffect(pl, EF_POISONED, found))
+        if (FindEffect(pl, EF_POISONED, &found))
             (*poisoned)++;
-        if (FindEffect(pl, EF_MENTALLY_ENFEEBLED, found))
+        if (FindEffect(pl, EF_MENTALLY_ENFEEBLED, &found))
             (*enfeebled)++;
-        else if (FindEffect(pl, EF_BLIND, found))
+        else if (FindEffect(pl, EF_BLIND, &found))
             (*blind)++;
     }
 }
@@ -400,7 +400,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
              uint16_t *restoration, uint16_t *resurrection)
 {
     struct Player *pl;
-    uint8_t found[4];
+    struct Effect *found;
     int8_t healed;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
@@ -411,12 +411,12 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             SpellHandlers[SPELL_RESTORATION]();
             restoration--;                      /* sic: the pointer */
         }
-        if (*heal != 0 && FindEffect(pl, EF_MENTALLY_ENFEEBLED, found)) {
+        if (*heal != 0 && FindEffect(pl, EF_MENTALLY_ENFEEBLED, &found)) {
             RemoveEffect(pl, EF_MENTALLY_ENFEEBLED, NULL);
-            if (FindEffect(pl, EF_BLIND, found))
+            if (FindEffect(pl, EF_BLIND, &found))
                 RemoveEffect(pl, EF_BLIND, NULL);
             healed = 1;
-            PlayerMessage(pl, (uint8_t *)MsgIsHealed, 10, 1);
+            PlayerMessage(pl, MsgIsHealed, 10, 1);
             (*heal)--;
             RecomputeStat(pl, 1);
             RecomputeStat(pl, 2);
@@ -425,10 +425,10 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             pl->status = STATUS_OKAY;
             pl->active = 1;
             pl->hp = 1;
-            PlayerMessage(pl, (uint8_t *)MsgBackToFlesh, 10, 1);
+            PlayerMessage(pl, MsgBackToFlesh, 10, 1);
             (*stone_to_flesh)--;
         }
-        if (*neutralize_poison != 0 && FindEffect(pl, EF_POISONED, found)) {
+        if (*neutralize_poison != 0 && FindEffect(pl, EF_POISONED, &found)) {
             if (pl->hp == 0)
                 pl->hp = 1;
             EffectAddSuppressed = 1;
@@ -438,7 +438,7 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             EffectAddSuppressed = 0;
             pl->active = 1;
             pl->status = STATUS_OKAY;
-            PlayerMessage(pl, (uint8_t *)MsgDetoxified, 10, 1);
+            PlayerMessage(pl, MsgDetoxified, 10, 1);
             (*neutralize_poison)--;
         }
         if ((*raise_dead != 0 || *resurrection != 0) && pl->status == STATUS_DEAD && pl->race != 0) {
@@ -450,23 +450,23 @@ void CampFix(uint16_t *cure_blindness, uint16_t *remove_curse, uint16_t *raise_d
             pl->active = 1;
             if (*resurrection == 0) {
                 lose_constitution_hit_points(pl, raise_dead);
-                PlayerMessage(pl, (uint8_t *)MsgRaisedFromDead, 10, 1);
+                PlayerMessage(pl, MsgRaisedFromDead, 10, 1);
                 (*raise_dead)--;
             } else {
                 *raise_dead = 0;
-                PlayerMessage(pl, (uint8_t *)MsgResurrected, 10, 1);
+                PlayerMessage(pl, MsgResurrected, 10, 1);
                 (*resurrection)--;
             }
         }
-        if (*remove_curse != 0 && FindEffect(pl, EF_ACCURSED, found)) {
+        if (*remove_curse != 0 && FindEffect(pl, EF_ACCURSED, &found)) {
             FirstSpellTarget = pl;
             RemoveCurse();
-            PlayerMessage(pl, (uint8_t *)MsgCurseRemoved, 10, 1);
+            PlayerMessage(pl, MsgCurseRemoved, 10, 1);
             (*remove_curse)--;
         }
-        if (!healed && *cure_blindness != 0 && FindEffect(pl, EF_BLIND, found)) {
+        if (!healed && *cure_blindness != 0 && FindEffect(pl, EF_BLIND, &found)) {
             RemoveEffect(CurrentPlayer, EF_BLIND, NULL);     /* sic: CurrentPlayer */
-            PlayerMessage(CurrentPlayer, (uint8_t *)MsgRegainsSight, 10, 1);
+            PlayerMessage(CurrentPlayer, MsgRegainsSight, 10, 1);
         }
     }
 }

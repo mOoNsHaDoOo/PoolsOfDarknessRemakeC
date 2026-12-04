@@ -36,10 +36,10 @@ int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
     uint8_t prompt_len, cursor, key;
 
     ClearStatusLine();
-    PrintAt(0, STATUS_ROW, (uint8_t)colour, 0, (int32_t)prompt);
+    PrintAt(0, STATUS_ROW, (uint8_t)colour, 0, prompt);
     prompt_len = (uint8_t)strlen(prompt);
     cursor = prompt_len;
-    FormatTo((int32_t)text.max_text, (int32_t)FmtLongNumber, max);
+    FormatTo(text.max_text, FmtLongNumber, max);
     text.typed[0] = '\0';
     UpdateScreen();
 
@@ -48,14 +48,14 @@ int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
         switch (key) {
         case KEY_BACKSPACE:
             if ((int16_t)strlen(text.typed) > 0) {
-                strcpy(text.typed, (char *)SubString((int32_t)text.typed, 1, (int16_t)strlen(text.typed) - 1));
+                strcpy(text.typed, SubString(text.typed, 1, (int16_t)strlen(text.typed) - 1));
                 cursor--;
                 PrintSpacesAt(cursor, STATUS_ROW, 0, 1);
             }
             break;
         case '0': case '1': case '2': case '3': case '4':
         case '5': case '6': case '7': case '8': case '9':
-            FormatTo((int32_t)text.typed, (int32_t)FmtAppendChar3, (int32_t)text.typed, (uint16_t)key);
+            FormatTo(text.typed, FmtAppendChar3, text.typed, (uint16_t)key);
             ParseTrailingNumber(text.typed, &value, &digits_at);
             if (value > max) {
                 strcpy(text.typed, text.max_text);
@@ -63,7 +63,7 @@ int16_t InputAmount(int32_t max, char *prompt, int16_t colour)
             } else {
                 cursor++;
             }
-            PrintAt(prompt_len, STATUS_ROW, COLOUR_INPUT, 0, (int32_t)text.typed);
+            PrintAt(prompt_len, STATUS_ROW, COLOUR_INPUT, 0, text.typed);
             break;
         }
     } while (key != KEY_RETURN && key != KEY_ESC && key != KEY_BACKQUOTE);

@@ -36,11 +36,11 @@ void LoadImagePalette(int16_t res, int16_t entry)
     uint8_t *data;
     int16_t first, count;
 
-    data = (uint8_t *)ImageHeader((uint8_t *)ResourceAddr(res), entry, (struct ImageInfo *)&info);
+    data = ImageHeader(ResourceAddr(res), entry, (struct ImageInfo *)&info);
     if (data == NULL)
         return;
     if ((info.format & 0x0f) != IMG_PALETTE) {
-        ShowError((int32_t)FmtInvalidPalette2, res, entry);
+        ShowError(FmtInvalidPalette2, res, entry);
         return;
     }
     if (info.flags & PAL_RANGE) {

@@ -369,7 +369,7 @@ int32_t ReadDataFileBlock(int16_t file)
         return 1;
     }
     length = GlibFileSeekItem(file, index);
-    if (length < 0 || (int32_t)FileRead(file, (int32_t)DataFileBuffer, (int16_t)length) != length)
+    if (length < 0 || (int32_t)FileRead(file, DataFileBuffer, (int16_t)length) != length)
         return 0;
     DataBlockSize = (uint16_t)length;
     return 1;
@@ -388,31 +388,31 @@ void LoadDataFile(char *name, int16_t unused1, int16_t unused2, int16_t entry, u
     char glb_name[79];
     int16_t last;
     int16_t number;
-    int32_t addr;
+    uint8_t *addr;
 
     last = strlen(name) - 1;
     if (!IsDigitChar((int8_t)name[last])) {
-        ShowError((int32_t)MsgLoadingAsData, name);
+        ShowError(MsgLoadingAsData, name);
         return;
     }
     number = (int8_t)name[last] - '0';
     strcpy(resource, name);
     resource[last] = 0;
-    FormatTo((int32_t)glb_name, (int32_t)FmtGlbName, resource);
+    FormatTo(glb_name, FmtGlbName, resource);
     resource[5] = 0;
-    FormatTo((int32_t)(resource + strlen(resource)), (int32_t)FmtEntryNumber, (uint8_t)entry);
+    FormatTo(resource + strlen(resource), FmtEntryNumber, (uint8_t)entry);
 
-    if (SetupResourceGroup((int32_t)resource, RESOURCE_DATA)) {
+    if (SetupResourceGroup(resource, RESOURCE_DATA)) {
         DataBlockSize = (uint16_t)ResourceSize(RESOURCE_DATA);
         addr = ResourceAddr(RESOURCE_DATA);
-        MoveMem((uint8_t *)addr, buffer, DataBlockSize);
+        MoveMem(addr, buffer, DataBlockSize);
     } else {
         DataFileEntryId = (uint8_t)entry;
         DataFileNumber = number;
         DataFileBuffer = buffer;
         DataFileName = glb_name;
-        LoadFromDisk(LoadGroup, glb_name, 0, (uint8_t *)ReadDataFileBlock);
-        AppendToLastGroup((int32_t)buffer, DataBlockSize);
+        LoadFromDisk(LoadGroup, glb_name, 0, (uint8_t *)ReadDataFileBlock);   /* the callback: a code address */
+        AppendToLastGroup(buffer, DataBlockSize);
     }
     FreeResource(RESOURCE_DATA);
     *size_out = DataBlockSize;

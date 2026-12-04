@@ -64,7 +64,8 @@ void ApplyItemSpecial(struct Item *item, int16_t readying)
     switch (item->spell_slot[3] & EFFECT_MASK) {
     case POWER_EFFECT:
         EffectHandlersDisabled = 1;
-        CallEffectHandler(item->spell_slot[2], pl, (Player *)item, (int8_t)readying == 0);
+        /* the item takes the place of the effect record */
+        CallEffectHandler(item->spell_slot[2], pl, (struct Effect *)item, (int8_t)readying == 0);
         break;
     case POWER_WIZARDRY:
         if ((int8_t)readying) {
@@ -120,7 +121,7 @@ void ToggleReadyItem(struct Item *item)
 
     if (item->readied) {
         if (item->cursed) {
-            ShowStatus((int32_t)MsgItemIsCursed);
+            ShowStatus(MsgItemIsCursed);
         } else {
             item->readied = 0;
             if (passive)
@@ -159,16 +160,16 @@ void ToggleReadyItem(struct Item *item)
             ApplyItemSpecial(item, 1);
         break;
     case READY_WRONG_CLASS:
-        ShowStatus((int32_t)MsgWrongClass);
+        ShowStatus(MsgWrongClass);
         break;
     case READY_SLOT_USED:
         PrintItemName((int16_t)((uint32_t)pl >> 16), (int16_t)(uint32_t)pl, pl->readied[slot], 0, 0, 0, 0);
-        ShowStatus(FormatText((int32_t)FmtAlreadyUsing, pl->readied[slot]));
+        ShowStatus(FormatText(FmtAlreadyUsing, pl->readied[slot]));
         break;
     case READY_HANDS_FULL:
         /* (not shown for a character the computer moves in combat) */
         if (GameMode != GM_COMBAT || !pl->auto_control)
-            ShowStatus((int32_t)MsgHandsFull);
+            ShowStatus(MsgHandsFull);
         break;
     }
 }

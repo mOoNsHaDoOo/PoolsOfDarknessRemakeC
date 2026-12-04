@@ -19,8 +19,8 @@ void SpellHarm(void)
     Player *target = FirstSpellTarget;
 
     DamageType = 8;
-    ApplySpellEffect(target, EF_DISEASED, 0, 0, 0, 0, 0, (uint8_t *)NoMsgHarm);
-    PlayerMessage(target, (uint8_t *)FormatText((int32_t)FmtHarmIsEffect, (int32_t)EffectNames[EF_DISEASED]),
+    ApplySpellEffect(target, EF_DISEASED, 0, 0, 0, 0, 0, NoMsgHarm);
+    PlayerMessage(target, FormatText(FmtHarmIsEffect, EffectNames[EF_DISEASED]),
                   10, 1);
     if (target->hp > 4)
         DamagePlayer(target, target->hp - RollDice(1, 4), 0, 0);

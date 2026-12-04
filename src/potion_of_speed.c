@@ -14,5 +14,5 @@ extern __far char MsgIsSpeedy[];        /* $41FEA */
 void PotionOfSpeed(void)
 {
     if (!CureEffect(FirstSpellTarget, EF_SLOWED))
-        ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsSpeedy);
+        ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsSpeedy);
 }

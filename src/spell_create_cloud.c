@@ -61,9 +61,9 @@ void SpellCreateCloud(void)
     register int16_t y;
 
     f.caller_frame = getreg(REG_A5);
-    ClearMem((int32_t)f.occupant, sizeof(f.occupant));
+    ClearMem(f.occupant, sizeof(f.occupant));
     PoolAlloc(&f.cloud, sizeof(struct Cloud), &CloudPool);
-    ClearMem((int32_t)f.cloud, sizeof(struct Cloud));
+    ClearMem(f.cloud, sizeof(struct Cloud));
     f.cloud->x = TargetX;
     f.cloud->y = TargetY;
     f.cloud->caster = CurrentPlayer;
@@ -186,11 +186,11 @@ void SpellHeal(void)
     uint8_t roll, heal;
 
     if (CureDiseaseEffects())
-        PlayerMessage(target, (uint8_t *)MsgIsCured2, 10, 0);
+        PlayerMessage(target, MsgIsCured2, 10, 0);
     if (CureEffect(target, EF_BLIND))
-        PlayerMessage(target, (uint8_t *)MsgNoLongerBlind, 10, 0);
+        PlayerMessage(target, MsgNoLongerBlind, 10, 0);
     if (CureEffect(target, EF_MENTALLY_ENFEEBLED)) {
-        PlayerMessage(target, (uint8_t *)MsgRegainsIntellect, 10, 0);
+        PlayerMessage(target, MsgRegainsIntellect, 10, 0);
         RecomputeStat(target, AB_INT);
         RecomputeStat(target, AB_WIS);
     }
@@ -200,5 +200,5 @@ void SpellHeal(void)
     else
         heal = target->hp_max - target->hp - roll;
     if (HealPlayer(target, heal, 0))
-        PlayerMessage(target, (uint8_t *)MsgIsHealedSpell, 10, 0);
+        PlayerMessage(target, MsgIsHealedSpell, 10, 0);
 }

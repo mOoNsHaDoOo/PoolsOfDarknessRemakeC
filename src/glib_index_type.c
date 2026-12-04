@@ -15,9 +15,9 @@ int32_t GlibIndexType(void *glib)
 {
     struct GlibHeader header;
 
-    MoveMem(glib, (uint8_t *)&header, sizeof(header));
+    MoveMem(glib, &header, sizeof(header));
     if (header.magic != GLIB_MAGIC) {
-        ShowError((int32_t)MsgLBIndxTypeBadLib);
+        ShowError(MsgLBIndxTypeBadLib);
         return 0;
     }
     return (uint16_t)(int16_t)header.index_type;

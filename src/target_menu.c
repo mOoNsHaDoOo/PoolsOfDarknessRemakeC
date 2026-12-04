@@ -42,7 +42,7 @@ void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, 
     if ((uint8_t)mode == AIM_FOR_ATTACK && !ConfirmAttack(aimer, target))
         *done = 0;
     if (!*done) {
-        SetMem((uint8_t *)sel, sizeof(struct TargetSel), 0);
+        SetMem(sel, sizeof(struct TargetSel), 0);
         return;
     }
     sel->target = target;
@@ -52,7 +52,7 @@ void AimSelectTarget(struct Player *aimer, struct Player *target, int16_t mode, 
     CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, 3, DIR_NONE);
     if ((uint8_t)mode == AIM_FOR_ATTACK) {
         RecordAttack(aimer, target);
-        if (HasRangedWeapon(aimer) && GetAmmunition(aimer, (uint8_t *)&ammo) &&
+        if (HasRangedWeapon(aimer) && GetAmmunition(aimer, &ammo) &&
             IsThrowingWeaponReadied(aimer) && CombatantDistance(aimer, target) == 1)
             ammo = NULL;
         AttackTarget(aimer, target, 0, ammo, done);
@@ -82,7 +82,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
     struct Player *who;
     struct Item *ammo;
 
-    SetMem((uint8_t *)sel, sizeof(struct TargetSel), 0);
+    SetMem(sel, sizeof(struct TargetSel), 0);
     x = CombatantX(start);
     y = CombatantY(start);
     TargetCursorX = x;
@@ -120,10 +120,10 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
         TargetCursorY = y;
         from_y = CombatantY(aimer);
         from_x = CombatantX(aimer);
-        if (LineOfSight(from_x, from_y, (uint8_t *)&sight_x, (int32_t)&sight_y, (uint8_t *)&distance)) {
+        if (LineOfSight(from_x, from_y, &sight_x, &sight_y, &distance)) {
             *can_target = 1;
             if ((int8_t)attacking)
-                PrintAt(0, 0x17, 10, 0, FormatText((int32_t)FmtRangeTab, AimRangeLabel, distance >> 1));
+                PrintAt(0, 0x17, 10, 0, FormatText(FmtRangeTab, AimRangeLabel, distance >> 1));
         } else if ((int8_t)attacking) {
             ClearMenuLine();
         }
@@ -157,7 +157,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
                 if (aimer == who || (occupant == 0 && terrain == TERRAIN_BODY_GONE)) {
                     *can_target = 0;
                 } else if (HasRangedWeapon(aimer)) {
-                    if (!GetAmmunition(aimer, (uint8_t *)&ammo))
+                    if (!GetAmmunition(aimer, &ammo))
                         *can_target = 0;
                     else if (CombatantsNear(aimer, 1, 0) && !IsThrowingWeaponReadied(aimer))
                         *can_target = 0;
@@ -180,7 +180,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
         MouseMovedCursor = 0;
         MouseChoseTarget = 0;
         if (AimPendingKey == 0) {
-            key = TargetMenuChoice((int32_t)AimMenuTitle, (int32_t)TargetMenuText, 1, 0);
+            key = TargetMenuChoice(AimMenuTitle, TargetMenuText, 1, 0);
         } else {
             key = (uint8_t)AimPendingKey;
             AimPendingKey = 0;
@@ -198,7 +198,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
             switch (key) {
             case KEY_ESC:
                 RedrawCombatCell(x, y);
-                SetMem((uint8_t *)sel, sizeof(struct TargetSel), 0);
+                SetMem(sel, sizeof(struct TargetSel), 0);
                 *chosen = 0;
                 key = MANUAL_EXIT;
                 break;
@@ -236,7 +236,7 @@ void TargetMenu(struct Player *aimer, struct Player *start, int16_t range, int16
                 break;
             case MANUAL_EXIT:
                 RedrawCombatCell(x, y);
-                SetMem((uint8_t *)sel, sizeof(struct TargetSel), 0);
+                SetMem(sel, sizeof(struct TargetSel), 0);
                 *chosen = 0;
                 break;
             default:

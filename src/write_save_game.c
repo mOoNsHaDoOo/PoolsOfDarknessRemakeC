@@ -38,17 +38,17 @@ int32_t WriteSaveGame(int16_t file)
     Player *pl;
     int32_t pos;
 
-    failed  = FileWrite(file, (int32_t)&GameVars->monster_hit_bonus, GAMEVARS_SAVED) != GAMEVARS_SAVED;
-    failed |= FileWrite(file, (int32_t)&PartyX, POSITION_SIZE) != POSITION_SIZE;
-    failed |= FileWrite(file, (int32_t)&PrevGameMode, 1) != 1;
-    failed |= FileWrite(file, (int32_t)&GameMode, 1) != 1;
-    failed |= FileWrite(file, (int32_t)&CurrentWallSet, 2) != 2;
-    failed |= FileWrite(file, (int32_t)&CurrentWallSet2, 2) != 2;
+    failed  = FileWrite(file, &GameVars->monster_hit_bonus, GAMEVARS_SAVED) != GAMEVARS_SAVED;
+    failed |= FileWrite(file, &PartyX, POSITION_SIZE) != POSITION_SIZE;
+    failed |= FileWrite(file, &PrevGameMode, 1) != 1;
+    failed |= FileWrite(file, &GameMode, 1) != 1;
+    failed |= FileWrite(file, &CurrentWallSet, 2) != 2;
+    failed |= FileWrite(file, &CurrentWallSet2, 2) != 2;
 
     members = 0;
     for (pl = PartyList; pl != NULL && members < MAX_PARTY; pl = pl->next)
         members++;
-    failed |= FileWrite(file, (int32_t)&members, 2) != 2;
+    failed |= FileWrite(file, &members, 2) != 2;
 
     for (pl = PartyList; pl != NULL && members < MAX_PARTY; pl = pl->next) {
         LoadTarget = pl;
@@ -57,7 +57,7 @@ int32_t WriteSaveGame(int16_t file)
 
     pos = FileSeek(file, 0, 1);
     if (pos < SAVE_FILE_SIZE &&
-        (int32_t)FileWrite(file, (int32_t)ItemDataBlock, (int16_t)(SAVE_FILE_SIZE - pos)) != SAVE_FILE_SIZE - pos)
+        (int32_t)FileWrite(file, ItemDataBlock, (int16_t)(SAVE_FILE_SIZE - pos)) != SAVE_FILE_SIZE - pos)
         return 0;
     return !failed;
 }
@@ -75,7 +75,7 @@ void ChooseSaveSlot(void)
 
     do {
         MenuInitEntries(7);
-        choice = ChooseMenu((int32_t)SaveWhichGameTitle, SaveSlotMenu, 0, GameMode == GM_CAMP);
+        choice = ChooseMenu(SaveWhichGameTitle, SaveSlotMenu, 0, GameMode == GM_CAMP);
         if (choice < SLOT_COUNT)
             break;
     } while (!SpecialChoiceFlag || choice != KEY_ESC);
@@ -86,11 +86,11 @@ void ChooseSaveSlot(void)
     if (!RequestSaveDisk())
         return;
     ClearStatusLine();
-    PrintAt(0, 0x18, 10, 0, (int32_t)MsgSaving);
-    FormatTo((int32_t)path, (int32_t)FmtSaveSlotName, (int32_t)SaveNameBase2, (int16_t)slot);
-    SetFileExtension((uint8_t *)path, (int32_t)ExtParty2, 1);
+    PrintAt(0, 0x18, 10, 0, MsgSaving);
+    FormatTo(path, FmtSaveSlotName, SaveNameBase2, (int16_t)slot);
+    SetFileExtension(path, ExtParty2, 1);
     CharacterSource = SOURCE_SAVED_GAME;
-    if (!RetryFileAccess((uint8_t *)path, (uint8_t *)WriteSaveGame)) {
+    if (!RetryFileAccess(path, (uint8_t *)WriteSaveGame)) {   /* the handler: a code address */
         ClearStatusLine();
         return;
     }

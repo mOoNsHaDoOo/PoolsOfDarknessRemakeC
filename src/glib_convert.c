@@ -26,7 +26,7 @@ extern __far char MsgInvalidLibHeader[];        /* $525C3 */
  */
 uint8_t *UnpackLZBlock(uint8_t *src, uint8_t *dst, int16_t size)
 {
-    return (uint8_t *)UnpackLZ(src, dst);
+    return UnpackLZ(src, dst);
 }
 
 /*
@@ -46,29 +46,29 @@ void GlibUnpackEntry(int16_t group, int32_t offset, int32_t packed_size, int32_t
     uint8_t *src, *dst;
 
     dst = (uint8_t *)glib_at(group, offset)->offsets;   /* the data after the header */
-    MoveMem(dst, (uint8_t *)&extra, 2);
+    MoveMem(dst, &extra, 2);
     grow += extra;
     ResourceShift(group, offset + sizeof(struct GlibHeader), grow);
     dst = (uint8_t *)glib_at(group, offset)->offsets;
     src = dst + grow + 2;
     if (method == GLIB_PACK_LZW)
-        LzwInitTable((struct LzwTable *)TextHuffmanTable());
+        LzwInitTable((struct LzwTable *)TextHuffmanTable());     /* the same buffer */
     else if (method == GLIB_PACK_TEXT)
         BuildTextHuffman();
     while (left > 0) {
         chunk = left > MAX_CHUNK ? MAX_CHUNK : (int16_t)left;
         switch ((uint16_t)method) {
         case GLIB_PACK_BITS:
-            src = (uint8_t *)UnpackBits(src, dst, chunk);
+            src = UnpackBits(src, dst, chunk);
             break;
         case GLIB_PACK_HUFFMAN:
-            src = (uint8_t *)HuffmanDecode(src, dst, chunk, DecodeTableBuffer);
+            src = HuffmanDecode(src, dst, chunk, DecodeTableBuffer);
             break;
         case GLIB_PACK_LZW:
             src = LzwUnpack(src, dst, chunk, (struct LzwTable *)TextHuffmanTable());
             break;
         case GLIB_PACK_TEXT:
-            src = (uint8_t *)HuffmanDecode(src, dst, chunk, TextHuffmanTable());
+            src = HuffmanDecode(src, dst, chunk, TextHuffmanTable());
             break;
         case GLIB_PACK_LZ:
             src = UnpackLZBlock(src, dst, chunk);
@@ -99,9 +99,9 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
     int32_t *slot;
 
     archive = glib_at(group, offset);
-    MoveMem((uint8_t *)archive, (uint8_t *)&header, sizeof(header));
+    MoveMem(archive, &header, sizeof(header));
     if (header.magic != GLIB_MAGIC)
-        ShowError((int32_t)MsgConvertBadHeader);
+        ShowError(MsgConvertBadHeader);
     if (header.packing) {
         GlibUnpackEntry(group, offset, size, header.file_size, header.packing);
         size = header.file_size;
@@ -111,7 +111,7 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
     if (header.file_size & 1)           /* the file was padded to even */
         header.file_size++;
     if (header.magic != GLIB_MAGIC || header.file_size != size) {
-        ShowError((int32_t)MsgInvalidLibHeader);
+        ShowError(MsgInvalidLibHeader);
         return -1;
     }
     for (i = 0; LibSignatures[i] != header.type && i < LibSignatureCount; i++)
@@ -119,12 +119,12 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
     if (i < LibSignatureCount) {
         convert = LibConverters[i];
         slot = archive->offsets;
-        MoveMem((uint8_t *)slot, (uint8_t *)&next, 4);
+        MoveMem(slot, &next, 4);
         growth = 0;
         for (i = 0; i < header.count; ) {
             start = next;
             slot++;
-            MoveMem((uint8_t *)slot, (uint8_t *)&next, 4);
+            MoveMem(slot, &next, 4);
             next += growth;
             if (i != 0 || !header.index_type) {
                 new_size = convert(group, offset + start, next - start);
@@ -136,10 +136,10 @@ int32_t GlibConvert(int16_t group, int32_t offset, int32_t size)
             i++;
             /* the corrected offset of the next entry */
             slot = &glib_at(group, offset)->offsets[i];
-            MoveMem((uint8_t *)&next, (uint8_t *)slot, 4);
+            MoveMem(&next, slot, 4);
         }
         header.file_size += growth;
     }
-    MoveMem((uint8_t *)&header, (uint8_t *)glib_at(group, offset), sizeof(header));
+    MoveMem(&header, glib_at(group, offset), sizeof(header));
     return header.file_size;
 }

@@ -48,7 +48,7 @@ void DeleteResourceGroup(int16_t group)
             /* the group leaves the use order; the entry that slides into
              * place i is then renumbered too */
             if (ResourceGroupOrder[i] == group)
-                MoveMem((uint8_t *)&ResourceGroupOrder[i + 1], (uint8_t *)&ResourceGroupOrder[i],
+                MoveMem(&ResourceGroupOrder[i + 1], &ResourceGroupOrder[i],
                         ResourceGroupCount - i - 1);
             if (ResourceGroupOrder[i] > group)
                 ResourceGroupOrder[i]--;
@@ -82,14 +82,14 @@ int8_t PurgeResourceGroup(int16_t for_group)
         MemoryPurgeCount++;
     if (RandomBelow(3) != 0) {
         for (i = ResourceGroupCount - 1; i >= 0; i--) {
-            if (FindByteIndex((uint8_t *)ResourceIndex, RESOURCE_IDS, i) >= RESOURCE_IDS) {
+            if (FindByteIndex(ResourceIndex, RESOURCE_IDS, i) >= RESOURCE_IDS) {
                 DeleteResourceGroup(i);
                 return 1;
             }
         }
     } else {
         for (i = ResourceGroupCount - 1; i >= 0; i--) {
-            if (FindByteIndex((uint8_t *)ResourceIndex, RESOURCE_IDS, ResourceGroupOrder[i])
+            if (FindByteIndex(ResourceIndex, RESOURCE_IDS, ResourceGroupOrder[i])
                     >= RESOURCE_IDS) {
                 DeleteResourceGroup(ResourceGroupOrder[i]);
                 return 1;
@@ -106,7 +106,7 @@ int8_t PurgeResourceGroup(int16_t for_group)
 void CheckResourceId(int16_t id)
 {
     if (id < 0 || id >= RESOURCE_IDS)
-        ShowError((int32_t)MsgInvalidGroup, id);
+        ShowError(MsgInvalidGroup, id);
     if (ResourceIndex[id] & NOT_LOADED)
-        ShowError((int32_t)MsgGroupNotLoaded, id);
+        ShowError(MsgGroupNotLoaded, id);
 }

@@ -91,7 +91,7 @@ void InitAudioRequests(void)
     for (ch = 0; ch <= 3; ch++) {
         if (AudioChannelRequests[ch].request == NULL)
             AudioChannelRequests[ch].request =
-                (struct PodIOAudio *)AllocMem(sizeof(struct PodIOAudio), MEMF_PUBLIC_CHIP_CLEAR);
+                AllocMem(sizeof(struct PodIOAudio), MEMF_PUBLIC_CHIP_CLEAR);
         req = AudioChannelRequests[ch].request;
         req->reply_port = AudioRequest->reply_port;
         req->device = AudioRequest->device;
@@ -119,6 +119,6 @@ void OpenAudio(void)
     AudioRequest->flags = ADIOF_NOWAIT;
     AudioRequest->data = &AudioChannelMap;
     AudioRequest->data_length = 1;
-    OpenDevice((int32_t)StrAudioDevice, 0, (int32_t)AudioRequest, 0);
+    OpenDevice(StrAudioDevice, 0, AudioRequest, 0);
     InitAudioRequests();
 }

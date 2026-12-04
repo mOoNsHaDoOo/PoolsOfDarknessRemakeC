@@ -32,9 +32,9 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
     *done = 0;
     id = (uint8_t)spell;
     if (id == 0)
-        id = ChooseSpell(0, 1, (uint8_t *)&choose_index, (int32_t)&choose_flag);
+        id = ChooseSpell(0, 1, &choose_index, &choose_flag);
     if (id != 0 && !SpellTable[id].combat_usable) {
-        ShowStatus((int32_t)MsgCampOnlySpell);
+        ShowStatus(MsgCampOnlySpell);
         id = 0;
     }
     if (!(int8_t)ai) {
@@ -55,7 +55,7 @@ void BeginCasting(int16_t spell, int16_t ai, uint8_t *done)
     }
 
     *done = 1;
-    PlayerMessage(caster, (uint8_t *)MsgBeginsCasting, 10, 1);
+    PlayerMessage(caster, MsgBeginsCasting, 10, 1);
     caster->turn->spell = id;
     if (delay < caster->turn->initiative)
         caster->turn->initiative -= delay;

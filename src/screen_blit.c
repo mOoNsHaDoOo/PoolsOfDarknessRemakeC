@@ -88,13 +88,13 @@ void ResumeDisplay(void)
  */
 void CloseDisplay(void)
 {
-    CloseWindow((int32_t)ScreenWindow0);
-    CloseWindow((int32_t)ScreenWindow1);
-    CloseScreen((int32_t)GameScreen[0]);
-    CloseScreen((int32_t)GameScreen[1]);
+    CloseWindow(ScreenWindow0);
+    CloseWindow(ScreenWindow1);
+    CloseScreen(GameScreen[0]);
+    CloseScreen(GameScreen[1]);
     FreeAllBlocks();
-    CloseLibrary((int32_t)GfxBase);
-    CloseLibrary((int32_t)IntuitionBase);
+    CloseLibrary(GfxBase);
+    CloseLibrary(IntuitionBase);
     DisplaySuspended = 1;
 }
 
@@ -127,7 +127,7 @@ void SwapScreens(void)
 
     VisibleScreen = 1 - VisibleScreen;
     DrawBufferIndex = 1 - DrawBufferIndex;
-    ScreenToFront((int32_t)GameScreen[VisibleScreen]);
+    ScreenToFront(GameScreen[VisibleScreen]);
     ticks = GetTicks();
     while (GetTicks() == ticks)
         ;
@@ -140,7 +140,7 @@ void SwapScreens(void)
 void ShowFrontScreen(void)
 {
     if (!DisplaySuspended)
-        ScreenToFront((int32_t)GameScreen[VisibleScreen]);
+        ScreenToFront(GameScreen[VisibleScreen]);
 }
 
 /*
@@ -233,9 +233,9 @@ int8_t DrawingHidden(void)
  */
 int32_t ReadPaletteFile(int16_t file)
 {
-    if (FileRead(file, (int32_t)FontGlyphs, 96 * GLYPH_ROWS) != 96 * GLYPH_ROWS)
+    if (FileRead(file, FontGlyphs, 96 * GLYPH_ROWS) != 96 * GLYPH_ROWS)
         return 0;
-    if (FileRead(file, (int32_t)FontExtraGlyphs, 32 * GLYPH_ROWS) == 32 * GLYPH_ROWS)
+    if (FileRead(file, FontExtraGlyphs, 32 * GLYPH_ROWS) == 32 * GLYPH_ROWS)
         ColourRemapLoaded = 1;
     return 1;
 }
@@ -251,7 +251,7 @@ void LoadPaletteFile(int16_t disk, char *name)
     strcpy(file_name, name);
     ColourRemapLoaded = 0;
     SetFileExtension(file_name, FontExtension, 1);
-    LoadFromDisk((int8_t)disk, (uint8_t *)file_name, 0, (uint8_t *)ReadPaletteFile);
+    LoadFromDisk((int8_t)disk, file_name, 0, (uint8_t *)ReadPaletteFile);   /* the callback: a code address */
 }
 
 /*
@@ -342,11 +342,11 @@ int16_t PlotPixel(int16_t row, int16_t column, int16_t ch, int16_t colour)
 static void set_pen(struct RastPortData *rp, int16_t pen)
 {
     if (pen & PEN_COMPLEMENT) {
-        SetDrMd((int32_t)rp, DRAW_MODE_COMPLEMENT);
+        SetDrMd(rp, DRAW_MODE_COMPLEMENT);
         rp->mask = pen & PEN_COLOUR;
     } else {
-        SetAPen((int32_t)rp, (int32_t)(int16_t)(pen & PEN_COLOUR));
-        SetDrMd((int32_t)rp, DRAW_MODE_JAM1);
+        SetAPen(rp, (int32_t)(int16_t)(pen & PEN_COLOUR));
+        SetDrMd(rp, DRAW_MODE_JAM1);
     }
 }
 
@@ -359,8 +359,8 @@ void FillRect(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t 
 {
     struct RastPortData *rp;
 
-    VirtualToPixel(top, left, (uint8_t *)&top, (uint8_t *)&left);
-    VirtualToPixel(bottom, right, (uint8_t *)&bottom, (uint8_t *)&right);
+    VirtualToPixel(top, left, &top, &left);
+    VirtualToPixel(bottom, right, &bottom, &right);
     if (top < ClipTop)
         top = ClipTop;
     if (left < ClipLeft)
@@ -373,7 +373,7 @@ void FillRect(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_t 
         return;
     rp = &GameScreen[DrawBufferIndex]->rastport;
     set_pen(rp, pen);
-    RectFill((int32_t)rp, left, top, (int32_t)right - 1, (int32_t)bottom - 1);
+    RectFill(rp, left, top, (int32_t)right - 1, (int32_t)bottom - 1);
     rp->mask = 0xff;
 }
 
@@ -394,7 +394,7 @@ void SetPen(int16_t pen)
  */
 void DrawRect(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
-    RectFill((int32_t)DrawRastPort, left, top, (int32_t)right - 1, (int32_t)bottom - 1);
+    RectFill(DrawRastPort, left, top, (int32_t)right - 1, (int32_t)bottom - 1);
 }
 
 /*
@@ -456,9 +456,9 @@ void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_
 {
     struct RastPortData *rp;
 
-    VirtualToPixel(top, left, (uint8_t *)&top, (uint8_t *)&left);
-    VirtualToPixel(bottom, right, (uint8_t *)&bottom, (uint8_t *)&right);
-    VirtualOffsetToPixel(top, left, to_row, to_column, (uint8_t *)&to_row, (uint8_t *)&to_column);
+    VirtualToPixel(top, left, &top, &left);
+    VirtualToPixel(bottom, right, &bottom, &right);
+    VirtualOffsetToPixel(top, left, to_row, to_column, &to_row, &to_column);
     to_row -= top;              /* now the distances */
     to_column -= left;
     top = MaxWord(0, top);
@@ -471,8 +471,8 @@ void ScrollArea(int16_t top, int16_t left, int16_t bottom, int16_t right, int16_
         ScrollScreenRows(top, bottom, to_row, fill);
     } else {
         rp = &GameScreen[DrawBufferIndex]->rastport;
-        SetBPen((int32_t)rp, (int32_t)(int16_t)(fill & PEN_COLOUR));
-        ScrollRaster((int32_t)rp, to_column, to_row, left, top, (int32_t)right - 1, (int32_t)bottom - 1);
+        SetBPen(rp, (int32_t)(int16_t)(fill & PEN_COLOUR));
+        ScrollRaster(rp, to_column, to_row, left, top, (int32_t)right - 1, (int32_t)bottom - 1);
     }
 }
 
@@ -486,8 +486,8 @@ void BlitScreenBox(int16_t top, int16_t left, int16_t bottom, int16_t right)
 {
     int16_t rows, bytes;
 
-    VirtualToPixel(top, left, (uint8_t *)&top, (uint8_t *)&left);
-    VirtualToPixel(bottom, right, (uint8_t *)&bottom, (uint8_t *)&right);
+    VirtualToPixel(top, left, &top, &left);
+    VirtualToPixel(bottom, right, &bottom, &right);
     rows = bottom - top;
     bytes = ((right + 7) >> 3) - (left >> 3);
     if (rows <= 0 || bytes <= 0)
@@ -530,9 +530,9 @@ void LoadPalette(int16_t extra)
 {
     int8_t more = (int8_t)extra;
 
-    LoadRGB4((int32_t)&GameScreen[0]->viewport, (int32_t)Palette,
+    LoadRGB4(&GameScreen[0]->viewport, Palette,
              Colours32 ? 32L : more ? 20L : 16L);
-    LoadRGB4((int32_t)&GameScreen[1]->viewport, (int32_t)Palette,
+    LoadRGB4(&GameScreen[1]->viewport, Palette,
              Colours32 ? 32L : more ? 20L : 16L);
 }
 
@@ -580,9 +580,9 @@ void SetPalette(uint8_t *rgb)
 void SetPaletteSwap(uint8_t *rgb)
 {
     ConvertPalette(rgb);
-    LoadRGB4((int32_t)&GameScreen[1 - VisibleScreen]->viewport, (int32_t)Palette, COLOUR_COUNT);
+    LoadRGB4(&GameScreen[1 - VisibleScreen]->viewport, Palette, COLOUR_COUNT);
     SwapScreens();
-    LoadRGB4((int32_t)&GameScreen[1 - VisibleScreen]->viewport, (int32_t)Palette, COLOUR_COUNT);
+    LoadRGB4(&GameScreen[1 - VisibleScreen]->viewport, Palette, COLOUR_COUNT);
 }
 
 /*
@@ -899,13 +899,13 @@ void UnpackRleClipped(int16_t skip_rows, int16_t rows, int16_t skip_columns, int
  */
 void OpenTimer(void)
 {
-    TimerRequest = (struct TimeRequest *)AllocMem(sizeof(struct TimeRequest), MEMF_PUBLIC_CLEAR);
+    TimerRequest = AllocMem(sizeof(struct TimeRequest), MEMF_PUBLIC_CLEAR);
     TimerRequest->node_type = NT_MESSAGE;
     TimerRequest->node_pri = 0;
     TimerRequest->reply_port = CreatePort(NULL, 0);
-    OpenDevice((int32_t)TimerDeviceName, TIMER_UNIT_MICROHZ, (int32_t)TimerRequest, 0);
+    OpenDevice(TimerDeviceName, TIMER_UNIT_MICROHZ, TimerRequest, 0);
     TimerRequest->command = TR_GETSYSTIME;
-    DoIO((int32_t)TimerRequest);
+    DoIO(TimerRequest);
     TimerBaseSeconds = TimerRequest->seconds;
     TimerBaseMicros = TimerRequest->micros;
     StartMusicTask();

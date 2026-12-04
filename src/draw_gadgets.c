@@ -55,7 +55,7 @@ int16_t RunGadgets(uint8_t *idle)
     int16_t result;
 
     if (!GadgetsActive) {
-        ShowError((int32_t)MsgNotInDialog);
+        ShowError(MsgNotInDialog);
     } else if (!GadgetsDrawn) {
         BroadcastInit(caller_d2);
         GadgetsDrawn = 1;

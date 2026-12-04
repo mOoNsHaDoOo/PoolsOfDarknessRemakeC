@@ -30,7 +30,7 @@ void CombatSpeedMenu(void)
     char title[41];
 
     while (choice != SPEED_EXIT) {
-        strcpy(title, (char *)FormatText((int32_t)FmtFourStrings, GameSpeedTitle, TextOpenParen,
+        strcpy(title, FormatText(FmtFourStrings, GameSpeedTitle, TextOpenParen,
                                          ByteToText(GameVars->game_speed), TextCloseParen));
         SetMem(MenuEntries, 0x28, 0xff);
         count = 0;
@@ -39,7 +39,7 @@ void CombatSpeedMenu(void)
         if (GameVars->game_speed < MAX_GAME_SPEED)
             MenuAddEntry(SPEED_SLOWER, &count);
         MenuAddEntry(SPEED_EXIT, &count);
-        choice = ChooseMenu((int32_t)title, GameSpeedMenuText, 0, 0);
+        choice = ChooseMenu(title, GameSpeedMenuText, 0, 0);
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC)
                 choice = SPEED_EXIT;

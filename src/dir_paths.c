@@ -58,7 +58,7 @@ void PrinterPutChar(int16_t ch)
 {
     uint8_t c = (uint8_t)ch;
 
-    if (Write(PrinterHandle, (int32_t)&c, 1) == 1) {
+    if (Write(PrinterHandle, &c, 1) == 1) {
         PrinterReady = 1;
     } else {
         PrinterReady = 0;
@@ -123,9 +123,9 @@ int16_t ScanDirFirst(char *path)
         UnLock(DirLock);
         DirLock = 0;
     }
-    DirLock = Lock((int32_t)path, ACCESS_READ);
+    DirLock = Lock(path, ACCESS_READ);
     if (DirLock != 0) {
-        if (Examine(DirLock, (int32_t)DirFileInfo))
+        if (Examine(DirLock, DirFileInfo))
             return 0;
         UnLock(DirLock);
         DirLock = 0;
@@ -203,21 +203,21 @@ void GetCurrentDirPath(char *path)
 
     DirFileInfo = (struct PodFileInfoBlock *)((uint32_t)DirFibBuffer & ~3L);
     *path = '\0';
-    task = (struct PodProcess *)FindTask(0);
+    task = FindTask(NULL);
     if (task->current_dir == 0) {
-        name = (char *)VolumeDeviceName(StrSysAssign, DLT_DIRECTORY);
+        name = VolumeDeviceName(StrSysAssign, DLT_DIRECTORY);
         len = strlen(name);
         MoveMem(name, path, len);
         MoveMem(StrColon, path + len, 2);
         return;
     }
     for (lock = task->current_dir; lock != 0; lock = parent) {
-        if (!Examine(lock, (int32_t)DirFileInfo))
-            ConsolePrintf((int32_t)MsgExamineFailed);
+        if (!Examine(lock, DirFileInfo))
+            ConsolePrintf(MsgExamineFailed);
         parent = (int16_t)ParentDir(lock);
         if (parent == 0) {
             /* the root: the name of the volume becomes "device:" */
-            name = (char *)VolumeDeviceName(DirFileInfo->file_name, DLT_VOLUME);
+            name = VolumeDeviceName(DirFileInfo->file_name, DLT_VOLUME);
             len = MinWord(PATH_SIZE, strlen(name) + 1);
             MoveMem(path, path + len, PATH_SIZE - len);
             MoveMem(name, path, len);

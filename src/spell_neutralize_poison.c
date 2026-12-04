@@ -22,7 +22,7 @@ extern __far char MsgPoisonUnaffected[]; /* $422DA */
  */
 void WandOfMagicMissiles(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(2, 4) + 2, 8, (int32_t)NoMsgWandMissiles);
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(2, 4) + 2, 8, NoMsgWandMissiles);
 }
 
 /*
@@ -31,7 +31,7 @@ void WandOfMagicMissiles(void)
  */
 void SpellCauseSeriousWounds(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(2, 8) + 1, 8, (int32_t)NoMsgCauseSerious);
+    ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(2, 8) + 1, 8, NoMsgCauseSerious);
 }
 
 /*
@@ -48,8 +48,8 @@ void SpellNeutralizePoison(void)
         FirstSpellTarget = NULL;
         return;
     }
-    if (!FindEffect(target, EF_POISONED, (uint8_t *)&found)) {
-        PlayerMessage(target, (uint8_t *)MsgPoisonUnaffected, 10, 1);
+    if (!FindEffect(target, EF_POISONED, &found)) {
+        PlayerMessage(target, MsgPoisonUnaffected, 10, 1);
         return;
     }
     if (target->hp == 0)
@@ -59,7 +59,7 @@ void SpellNeutralizePoison(void)
     RemoveEffect(target, EF_POISON_16, NULL);
     RemoveEffect(target, EF_SLOW_POISON, NULL);
     EffectAddSuppressed = 0;
-    PlayerMessage(target, (uint8_t *)MsgIsUnpoisoned, 10, 1);
+    PlayerMessage(target, MsgIsUnpoisoned, 10, 1);
     target->active = 1;
     target->status = STATUS_OKAY;
 }

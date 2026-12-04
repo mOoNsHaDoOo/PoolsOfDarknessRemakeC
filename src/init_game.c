@@ -24,7 +24,7 @@ extern __far char NameItemsDat[];       /* $2DBEE file of the item types */
 /* memory blocks */
 
 /* pictures */
-extern uint8_t *ComSprPicture;          /* $77AD4 */
+extern struct PictureSlot *ComSprPicture; /* $77AD4 */
 
 /* position and modes */
 
@@ -43,8 +43,8 @@ extern int32_t Unused77ADC;             /* $77ADC only cleared by InitGame */
  */
 void PadLeft(char *text, int16_t width)
 {
-    while (StrLength((int32_t)text) < (uint8_t)width)
-        strcpy(text, (char *)FormatText((int32_t)FmtSpaceString, text));
+    while (StrLength(text) < (uint8_t)width)
+        strcpy(text, FormatText(FmtSpaceString, text));
 }
 
 /*
@@ -54,7 +54,7 @@ void PadLeft(char *text, int16_t width)
  */
 int16_t ReadItemTypes(int16_t file)
 {
-    return FileRead(file, (int32_t)ItemTypes, ITEM_TYPES_SIZE) == ITEM_TYPES_SIZE;
+    return FileRead(file, ItemTypes, ITEM_TYPES_SIZE) == ITEM_TYPES_SIZE;
 }
 
 /*
@@ -69,10 +69,10 @@ void AllocGameMemory(void)
     InitGadgets(40);
     GameVars = (struct GameVars *)((uint8_t *)AllocBlockShort(0x400) - 1);
     EclCode = (uint8_t *)AllocBlockShort(0x1e00) - ECL_BASE;
-    ItemTypes = (struct ItemType *)AllocBlockShort(ITEM_TYPES_SIZE + 0x10);
-    AreaTargetGrid = (struct AreaGridColumn *)AllocBlockShort(0xab2);
-    Combatants.map = (struct CombatMap *)AllocBlockShort(0x4ec);
-    ItemDataBlock = (struct ItemRecord *)AllocBlockShort(ITEM_RECORDS * sizeof(struct ItemRecord));
+    ItemTypes = AllocBlockShort(ITEM_TYPES_SIZE + 0x10);
+    AreaTargetGrid = AllocBlockShort(0xab2);
+    Combatants.map = AllocBlockShort(0x4ec);
+    ItemDataBlock = AllocBlockShort(ITEM_RECORDS * sizeof(struct ItemRecord));
     InitPlayerPool(58);
     InitItemPool(448);
     InitEclStackPool(50);
@@ -94,10 +94,10 @@ void InitGame(void)
 {
     uint8_t i;
 
-    LoadPaletteFile(DISK_GROUP, (int32_t)NamePalette);
+    LoadPaletteFile(DISK_GROUP, NamePalette);
     ResetDoubleClickTimer();
-    PrintAtColour(0x1fa0, 0x1f40, 11, (int32_t)MsgLoadingWait);
-    LoadTileLibrary(DISK_GROUP, (int32_t)NameTileLibrary, 0);
+    PrintAtColour(0x1fa0, 0x1f40, 11, MsgLoadingWait);
+    LoadTileLibrary(DISK_GROUP, NameTileLibrary, 0);
     /* the original pushes three words; the fourth one LoadResourcePalette
      * reads is the group (0x31) still on the stack from the call before */
     LoadResourcePalette(0, 0, 0, DISK_GROUP);
@@ -109,33 +109,33 @@ void InitGame(void)
     ResetCombatants();
 
     Unused779FA = 0;
-    ClearMem((int32_t)MapIconSets, 4);
-    SetMem((uint8_t *)&CombatTilesetPic, 4, 0);  /* the pointer itself */
-    SetMem((uint8_t *)&GameVars->monster_hit_bonus, 0x400, 0);  /* all the ECL variables, from 1 */
+    ClearMem(MapIconSets, 4);
+    SetMem(&CombatTilesetPic, 4, 0);  /* the pointer itself */
+    SetMem(&GameVars->monster_hit_bonus, 0x400, 0);  /* all the ECL variables, from 1 */
     GameVars->difficulty = 3;
     GameVars->dungeon_area = 1;
     GameVars->current_area = 0;
     VaultSlot = 0x5a;
     GameVars->print_colour = 11;
     SetMem(&EclCode[ECL_BASE], 0x1e00, 0);
-    ClearMem((int32_t)&BackdropPicture, 8);    /* and SkyGroundPicture */
+    ClearMem(&BackdropPicture, 8);    /* and SkyGroundPicture */
     PrevSkyGroundFrame = 0;
     SkyGroundFrame = 0;
     CreateEmptyPicture(&CombatIconPic, 0x99);
-    ClearMem((int32_t)Unused77A76, 0x24);
-    ClearMem((int32_t)Unused77A9A, 0x20);
+    ClearMem(Unused77A76, 0x24);
+    ClearMem(Unused77A9A, 0x20);
     for (i = 1; i <= 2; i++) {
         LoadedPictures[i].id = 0xff;
         LoadedPictures[i].picture = NULL;
     }
-    SetMem((uint8_t *)&EventPicture, sizeof(EventPicture), 0);
+    SetMem(&EventPicture, sizeof(EventPicture), 0);
     BigPicture = NULL;
     TreasureItems = NULL;
-    SetMem((uint8_t *)&PartyX, 6, 0);
+    SetMem(&PartyX, 6, 0);
     PartyX = 7;
     PartyY = 13;
     PartyFacing = 0;
-    ClearMem((int32_t)&CurrentWallSet, 4);   /* and CurrentWallSet2 */
+    ClearMem(&CurrentWallSet, 4);   /* and CurrentWallSet2 */
     GameLoaded = 1;
     CombatJustEnded = 1;
     GameJustLoaded = 0;
@@ -190,14 +190,14 @@ void InitGame(void)
 
     /* combat icons 15-36 and 52-73 come from the COMSPR picture */
     SetPictureGroup(DISK_GROUP);
-    LoadPicture((uint8_t *)NameComSpr, -1, 1, 0, (uint8_t *)&ComSprPicture);
+    LoadPicture(NameComSpr, -1, 1, 0, &ComSprPicture);
     for (i = 15; i <= 36; i++) {
         CopyGlibEntry(ComSprPicture, i - 15, 1, CombatIconPic, i);
         CopyGlibEntry(ComSprPicture, i + 0x71, 1, CombatIconPic, i + 37);
     }
-    FreePicture((uint8_t *)&ComSprPicture);
+    FreePicture(&ComSprPicture);
 
-    LoadFromDisk(DISK_GROUP, (uint8_t *)NameItemsDat, 0, (uint8_t *)ReadItemTypes);
+    LoadFromDisk(DISK_GROUP, NameItemsDat, 0, (uint8_t *)ReadItemTypes);   /* the callback: a code address */
     BackdropShown = 0;
     BackdropChanged = 0;
     InitSpellHandlers();

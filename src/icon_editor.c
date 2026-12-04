@@ -118,12 +118,12 @@ void IconEditorUndoClick(void)
     }
     if (!same) {
         /* undo: keep the changes in the spare copy */
-        MoveMem((uint8_t *)CurrentPlayer, (uint8_t *)IconSpareCopy, PLAYER_SIZE);
-        MoveMem((uint8_t *)IconUndoBuffer, (uint8_t *)CurrentPlayer, PLAYER_SIZE);
+        MoveMem(CurrentPlayer, IconSpareCopy, PLAYER_SIZE);
+        MoveMem(IconUndoBuffer, CurrentPlayer, PLAYER_SIZE);
     } else {
         /* redo: the changes come back */
-        MoveMem((uint8_t *)IconSpareCopy, (uint8_t *)CurrentPlayer, PLAYER_SIZE);
-        MoveMem((uint8_t *)IconUndoBuffer, (uint8_t *)IconSpareCopy, PLAYER_SIZE);
+        MoveMem(IconSpareCopy, CurrentPlayer, PLAYER_SIZE);
+        MoveMem(IconUndoBuffer, IconSpareCopy, PLAYER_SIZE);
     }
     EditIconHead = CurrentPlayer->icon_head;
     EditIconBody = CurrentPlayer->icon_body;
@@ -148,7 +148,7 @@ void PickIconColour(int16_t gadget, int16_t x, int16_t y)
     int16_t colour;
     uint8_t *part;
 
-    VirtualDistance(PALETTE_X, PALETTE_Y, x, y, (uint8_t *)&rel_x, (uint8_t *)&rel_y);
+    VirtualDistance(PALETTE_X, PALETTE_Y, x, y, &rel_x, &rel_y);
     col = rel_x / PALETTE_SQUARE;
     row = rel_y / PALETTE_SQUARE;
     colour = FindByteIndex(IconColourMap, 15, IconPaletteColours[col].colour[row]);
@@ -238,22 +238,22 @@ void DrawIconEditor(void)
     DrawPlainFrame();
     SetCurrentPicture(NULL);
     DrawResourcePicture(PALETTE_X, PALETTE_Y, 1, 0x17);
-    PrintAt(1, 1, TEXT_COLOUR, 0, (int32_t)EditorNameFmt, CurrentPlayer->name);
+    PrintAt(1, 1, TEXT_COLOUR, 0, EditorNameFmt, CurrentPlayer->name);
     if (CurrentPlayer->control & NPC_CONTROL)
-        PrintAt((int16_t)strlen(CurrentPlayer->name) + 3, 1, TEXT_COLOUR, 0, (int32_t)EditorNpcText);
+        PrintAt((int16_t)strlen(CurrentPlayer->name) + 3, 1, TEXT_COLOUR, 0, EditorNpcText);
 
     /* line 2: sex, race, age one after the other */
     col = 1;
     strcpy(text, SexNames[(int8_t)CurrentPlayer->sex]);
-    PrintAt(col, 2, TEXT_COLOUR, 0, (int32_t)text);
+    PrintAt(col, 2, TEXT_COLOUR, 0, text);
     col = (uint8_t)((int16_t)strlen(text) + col + 1);
     strcpy(text, RaceNames[(int8_t)CurrentPlayer->race]);
-    PrintAt(col, 2, TEXT_COLOUR, 0, (int32_t)text);
+    PrintAt(col, 2, TEXT_COLOUR, 0, text);
     col = (uint8_t)((int16_t)strlen(text) + col + 1);
-    PrintAt(col, 2, TEXT_COLOUR, 0, FormatText((int32_t)EditorAgeFmt, CurrentPlayer->age));
+    PrintAt(col, 2, TEXT_COLOUR, 0, FormatText(EditorAgeFmt, CurrentPlayer->age));
 
     strcpy(text, AlignmentNames[(int8_t)CurrentPlayer->alignment]);
-    PrintAt(1, 3, TEXT_COLOUR, 0, (int32_t)text);
+    PrintAt(1, 3, TEXT_COLOUR, 0, text);
 
     strcpy(text, ClassNames[(int8_t)CurrentPlayer->char_class]);
     if (CurrentPlayer->race == RACE_HUMAN) {
@@ -261,19 +261,19 @@ void DrawIconEditor(void)
         for (cls = 0; cls <= 6; cls++) {
             if (CurrentPlayer->level_former[cls] != 0 &&
                 (uint8_t)DualClassLevel(CurrentPlayer) > CurrentPlayer->level_former[cls]) {
-                strcpy(text, (char *)FormatText((int32_t)EditorClassFmt, text, ClassNames[cls]));
+                strcpy(text, FormatText(EditorClassFmt, text, ClassNames[cls]));
                 cls = 6;
             }
         }
     }
-    PrintAt(1, 4, TEXT_COLOUR, 0, (int32_t)text);
+    PrintAt(1, 4, TEXT_COLOUR, 0, text);
 
-    PrintAtColour(0x1f69, 0x1f50, EditorTextColour, (int32_t)EditorPoseLabels);
-    PrintAtColour(0x1f74, 0x1f48, EditorTextColour, (int32_t)EditorWeaponLabel);
-    PrintAtColour(0x1f74, 0x1f6c, EditorTextColour, (int32_t)EditorHeadLabel);
-    PrintAtColour(0x1f82, 0x1f82, EditorTextColour, (int32_t)EditorHeightLabel);
-    PrintAtColour(0x1f70, 0x1fa4, EditorTextColour, (int32_t)EditorColoursLabel);
-    PrintAtColour(0x1f78, 0x1fa4, EditorTextColour, (int32_t)EditorSlotsLabel);
+    PrintAtColour(0x1f69, 0x1f50, EditorTextColour, EditorPoseLabels);
+    PrintAtColour(0x1f74, 0x1f48, EditorTextColour, EditorWeaponLabel);
+    PrintAtColour(0x1f74, 0x1f6c, EditorTextColour, EditorHeadLabel);
+    PrintAtColour(0x1f82, 0x1f82, EditorTextColour, EditorHeightLabel);
+    PrintAtColour(0x1f70, 0x1fa4, EditorTextColour, EditorColoursLabel);
+    PrintAtColour(0x1f78, 0x1fa4, EditorTextColour, EditorSlotsLabel);
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++)

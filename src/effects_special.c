@@ -188,8 +188,8 @@ void EffectTerrifyAura(struct Player *pl, struct Effect *ef, int16_t removing)
         if (member->combat_side == pl->combat_side || member->status != 0)
             continue;
         if (!SavingThrow(member, SAVE_PETRIFY, -4) &&
-            !FindEffect(member, EF_TERRIFIED, (uint8_t *)&found))
-            ApplySpellEffect(member, EF_TERRIFIED, 0, 0, 1, 1, 0, (uint8_t *)MsgIsTerrified);
+            !FindEffect(member, EF_TERRIFIED, &found))
+            ApplySpellEffect(member, EF_TERRIFIED, 0, 0, 1, 1, 0, MsgIsTerrified);
     }
     AreaSpell = 0;
 }

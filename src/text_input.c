@@ -63,14 +63,14 @@ static void open_input_box(uint8_t background)
     int16_t bottom, right;
     int16_t width, unused;
 
-    VirtualToPixel(0x1f9e, VIRT(0), (uint8_t *)&row, (uint8_t *)&margin);
+    VirtualToPixel(0x1f9e, VIRT(0), &row, &margin);
     row++;
     margin = 1;
-    VirtualToPixel(row, 0, (uint8_t *)&top, (uint8_t *)&width);
-    VirtualToPixel(0x1fa2, VIRT(margin), (uint8_t *)&bottom, (uint8_t *)&left);
+    VirtualToPixel(row, 0, &top, &width);
+    VirtualToPixel(0x1fa2, VIRT(margin), &bottom, &left);
     bottom++;
     width = INPUT_BOX_WIDTH;
-    VirtualToPixel(0, VIRT(margin + width), (uint8_t *)&unused, (uint8_t *)&right);
+    VirtualToPixel(0, VIRT(margin + width), &unused, &right);
 
     FillRect(top - 2, left - 1, top - 1, right + 1, 0);        /* frame above */
     FillRect(top - 1, left, top, right, background);           /* the line */
@@ -104,10 +104,10 @@ char *InputTextLine(char *prompt, int16_t text_colour, int16_t background, int16
 
     open_input_box(back);
     SetMessageColour(COLOURS(colour, back));
-    InputAccepted = InputString(prompt, (uint8_t *)InputLineBuffer, length,
+    InputAccepted = InputString(prompt, InputLineBuffer, length,
                                 COLOURS(colour, back)) != 0;
     PopMessageWindow();
-    UpperCaseString((uint8_t *)InputLineBuffer);
+    UpperCaseString(InputLineBuffer);
     return InputLineBuffer;
 }
 
@@ -152,7 +152,7 @@ void ShowMessageLine(char *format, int16_t colour, int16_t background, ...)
     va_start(arguments, background);
     ClearStatusLine();
     /* "%r": the format and a pointer to its arguments */
-    PrintAt(0, STATUS_ROW, (uint8_t)colour, (uint8_t)background, (int32_t)FmtNested, format,
+    PrintAt(0, STATUS_ROW, (uint8_t)colour, (uint8_t)background, FmtNested, format,
             arguments);
     va_end(arguments);
     UpdateScreen();
@@ -273,15 +273,15 @@ void PrintWrapped(int16_t colour, char *text)
 {
     int16_t split;
 
-    if (StrLength((int32_t)text) > (int16_t)((uint16_t)TextWindowRight - (uint16_t)TextWindowLeft + 1)) {
+    if (StrLength(text) > (int16_t)((uint16_t)TextWindowRight - (uint16_t)TextWindowLeft + 1)) {
         split = (uint16_t)TextWindowRight - 1;
         while (text[split] != ' ')
             split--;
         if (split < 0)
             split = (uint16_t)TextWindowRight - 1;
-        PrintWrapped((uint8_t)colour, (char *)SubString((int32_t)text, 0, split - 1));
+        PrintWrapped((uint8_t)colour, SubString(text, 0, split - 1));
         PrintWrapped((uint8_t)colour,
-                     (char *)SubString((int32_t)text, split + 1, StrLength((int32_t)text) - split));
+                     SubString(text, split + 1, StrLength(text) - split));
         return;
     }
     if (TextWindowRow > TextWindowTop && !TextWindowHasText) {
@@ -312,5 +312,5 @@ void PressButtonToContinue(void)
 void ShowLoadingMessage(void)
 {
     ClearTextArea(21, STATUS_ROW, 39, STATUS_ROW);
-    PrintAt(0, STATUS_ROW, 10, 0, (int32_t)MsgLoading);
+    PrintAt(0, STATUS_ROW, 10, 0, MsgLoading);
 }

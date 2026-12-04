@@ -34,10 +34,10 @@ int16_t ReadImportParty(int16_t file)
     Effect *next_effect;
 
     failed  = FileSeek(file, IMPORT_PARTY_POS, 0) != IMPORT_PARTY_POS;
-    failed |= FileRead(file, (int32_t)&members, 2) != 2;
+    failed |= FileRead(file, &members, 2) != 2;
 
     for (i = 0; !failed && i < members; i++) {
-        PoolAlloc((uint8_t *)&pl, PLAYER_SIZE, &PlayerPool);
+        PoolAlloc(&pl, PLAYER_SIZE, &PlayerPool);
         LoadTarget = pl;
         failed |= !ReadImportCharacter(file);
         if (pl->control < CONTROL_NPC) {
@@ -46,12 +46,12 @@ int16_t ReadImportParty(int16_t file)
         } else {
             while (pl->items != NULL) {
                 next_item = pl->items->next;
-                FreeItem((uint8_t *)&pl->items);
+                FreeItem(&pl->items);
                 pl->items = next_item;
             }
             while (pl->effects != NULL) {
                 next_effect = pl->effects->next;
-                PoolFree((int32_t)pl->effects, EFFECT_SIZE, &EffectPool);
+                PoolFree(pl->effects, EFFECT_SIZE, &EffectPool);
                 pl->effects = next_effect;
             }
         }
@@ -80,7 +80,7 @@ void LoadImportParty(char *file_name)
     VaultSlot = VAULT_IMPORT;
     strcpy(path, ImportPath);
     AppendPathPart(path, file_name);
-    LoadFromDisk(0, (uint8_t *)path, 0, (uint8_t *)ReadImportParty);
+    LoadFromDisk(0, path, 0, (uint8_t *)ReadImportParty);   /* the callback: a code address */
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)

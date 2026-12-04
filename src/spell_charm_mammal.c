@@ -41,7 +41,7 @@ void SpellConeOfCold(void)
     x = CombatantX(caster);
     FindConeTargets(x, y, TargetX, TargetY, 2, length);
     ApplySpellToTargets(CastingSpell, 0, 0, RollDamageDice(level, 4) + level, 10,
-                        (int32_t)NoMsgConeOfCold);
+                        NoMsgConeOfCold);
 }
 
 /*
@@ -63,8 +63,8 @@ void SpellFeeblemind(void)
     case CLASS_MAGIC_USER: target->saving_throw[SAVE_VS_SPELL] += 4; break;
     default:               target->saving_throw[SAVE_VS_SPELL] += 2; break;
     }
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)NoMsgFeeblemind);
-    if (FindEffect(target, EF_MENTALLY_ENFEEBLED, (uint8_t *)&found)) {
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, NoMsgFeeblemind);
+    if (FindEffect(target, EF_MENTALLY_ENFEEBLED, &found)) {
         for (i = 0; i < MEMORIZED_SIZE; i++) {
             if (target->memorized[i] & SPELL_SELECTED)
                 target->memorized[i] = 0;
@@ -79,7 +79,7 @@ void SpellFeeblemind(void)
  */
 void ScrollOfProtection(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)NoMsgScrollProtection);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, NoMsgScrollProtection);
 }
 
 /*
@@ -92,21 +92,21 @@ void SpellCharmPersonOrMammal(void)
     uint8_t level;
     Player *target = FirstSpellTarget;
     Effect *charm;
-    int32_t message;
+    char *message;
 
     if (target == NULL)
         return;
     if ((int8_t)target->race < RACE_MONSTER || (target->creature_flags & CREATURE_MAMMAL)) {
-        message = FormatText((int32_t)FmtMammalIsEffect, (int32_t)EffectNames[EF_CHARMED]);
+        message = FormatText(FmtMammalIsEffect, EffectNames[EF_CHARMED]);
         /* the caster level first, then the side (the original order) */
         level = (uint8_t)SpellCasterLevel(CastingSpell, 1);
         ApplySpellToTargets(CastingSpell, ((int8_t)CurrentPlayer->combat_side << 7) + level,
                             1, 0, 0, message);
-        if (FindEffect(target, EF_CHARMED, (uint8_t *)&charm))
-            CallEffectHandler(EF_CHARMED, target, (Player *)charm, 0);
+        if (FindEffect(target, EF_CHARMED, &charm))
+            CallEffectHandler(EF_CHARMED, target, charm, 0);
     } else {
         PlayerMessage(target,
-                      (uint8_t *)FormatText((int32_t)FmtMammalIsNotEffect, (int32_t)EffectNames[EF_CHARMED]),
+                      FormatText(FmtMammalIsNotEffect, EffectNames[EF_CHARMED]),
                       10, 1);
     }
 }

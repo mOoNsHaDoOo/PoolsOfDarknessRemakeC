@@ -60,7 +60,7 @@ void DropLastGroup(void)
             ResourceIndex[id] = NO_GROUP;
         id++;
     } while (id < RESOURCE_IDS);
-    MoveMem((uint8_t *)&ResourceGroupOrder[1], (uint8_t *)ResourceGroupOrder, ResourceGroupCount);
+    MoveMem(&ResourceGroupOrder[1], ResourceGroupOrder, ResourceGroupCount);
 }
 
 /*
@@ -86,13 +86,13 @@ void ResetResources(char *name)
 
     if (name == NULL) {
         ResourceGroupCount = 0;
-        SetMem((uint8_t *)ResourceIndex, sizeof(ResourceIndex), -1);
+        SetMem(ResourceIndex, sizeof(ResourceIndex), -1);
         return;
     }
-    FilePartOf(name, (int32_t)base);
+    FilePartOf(name, base);
     base[GROUP_NAME_SIZE - 1] = 0;
     for (g = 0; g < ResourceGroupCount; g++) {
-        if (StringsEqualNoCase((uint8_t *)ResourceGroupNames[g], (uint8_t *)base))
+        if (StringsEqualNoCase(ResourceGroupNames[g], base))
             DeleteResourceGroup(g--);
     }
 }
@@ -125,7 +125,7 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
     old_size = LAST_GROUP_SIZE;
     if (!GrowLastGroup(size + ((size & 1) ? 1 : 0)))
         return 0;
-    return (int8_t)(FileReadLong(file, (int32_t)(ResourceTable[ResourceGroupCount - 1] + old_size), size)
+    return (int8_t)(FileReadLong(file, (ResourceTable[ResourceGroupCount - 1] + old_size), size)
                   == size);
 }
 
@@ -137,7 +137,7 @@ int8_t ReadFileIntoGroup(int16_t file, int32_t size)
 void LoadResourceFile(int16_t disk, char *name, int16_t id)
 {
     if (!SetupResourceGroup(name, id))
-        LoadFromDisk((int8_t)disk, (uint8_t *)name, FILE_READ, (uint8_t *)ReadRestIntoGroup);
+        LoadFromDisk((int8_t)disk, name, FILE_READ, (uint8_t *)ReadRestIntoGroup);   /* the callback: a code address */
 }
 
 /*
@@ -164,7 +164,7 @@ int32_t ResourceSize(int16_t id)
         size = ResourceMemEnd - ResourceTable[0];
         if (id != RES_AREA_SIZE) {
             for (g = 0; g < ResourceGroupCount; g++) {
-                if (FindByteIndex((uint8_t *)ResourceIndex, RESOURCE_IDS, g) < RESOURCE_IDS)
+                if (FindByteIndex(ResourceIndex, RESOURCE_IDS, g) < RESOURCE_IDS)
                     size -= ResourceTable[g + 1] - ResourceTable[g];
             }
         }
@@ -191,7 +191,7 @@ int32_t ResizeResourceGroup(int16_t id, int32_t delta)
             return 0;
         g = ResourceIndex[id] + 1;
         if (g < ResourceGroupCount)
-            ResourceMoveBytes((void *)ResourceTable[g], (void *)(ResourceTable[g] + delta),
+            ResourceMoveBytes(ResourceTable[g], (ResourceTable[g] + delta),
                               ResourceTable[ResourceGroupCount] - ResourceTable[g]);
         for (; g <= ResourceGroupCount; g++)
             ResourceTable[g] += delta;
@@ -212,12 +212,12 @@ void ResourceShift(int16_t id, int32_t offset, int32_t delta)
 
     size = ResourceSize(id);
     if (offset < 0 || offset > size) {
-        ShowError((int32_t)FmtInvalidOffset, offset);
+        ShowError(FmtInvalidOffset, offset);
         return;
     }
     if (delta < 0) {
         if (offset - delta > size) {
-            ShowError((int32_t)FmtBadLength, delta);
+            ShowError(FmtBadLength, delta);
             return;
         }
     } else if (!EnsureFarMemory(delta)) {
@@ -225,11 +225,11 @@ void ResourceShift(int16_t id, int32_t offset, int32_t delta)
     }
     if (delta < 0) {
         at = ResourceAddr(id) + offset;
-        ResourceMoveBytes((void *)(at - delta), (void *)at, size - offset + delta);
+        ResourceMoveBytes((at - delta), at, size - offset + delta);
     }
     ResizeResourceGroup(id, delta);
     if (delta > 0) {
         at = ResourceAddr(id) + offset;
-        ResourceMoveBytes((void *)at, (void *)(at + delta), size - offset);
+        ResourceMoveBytes(at, (at + delta), size - offset);
     }
 }

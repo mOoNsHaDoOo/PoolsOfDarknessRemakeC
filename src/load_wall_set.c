@@ -22,7 +22,7 @@ extern __far char StrWallDefs[];        /* $4BD90 name of the wall definition fi
 void FreeBackdrop(void)
 {
     FreePicture(&BackdropPicture);
-    FreePicture((uint8_t *)&SkyGroundPicture);
+    FreePicture((struct PictureSlot **)&SkyGroundPicture);  /* pod_vars.h: uint8_t * */
     SkyGroundFrame = 0;
 }
 
@@ -37,7 +37,7 @@ void LoadWallSet(int16_t wall_set, int16_t slot)
     int16_t sets;
 
     SetLoadGroup(LOAD_GROUP_WALLS);
-    LoadDataFile((uint8_t *)StrWallDefs, 0, 0, (uint8_t)wall_set, (uint8_t *)&size,
+    LoadDataFile(StrWallDefs, 0, 0, (uint8_t)wall_set, &size,
                  (uint8_t *)&WallDefs[(uint8_t)slot * WALLS_PER_SET]);
     /* the original counts the sets in the file and forgets the count */
     counted = 0;

@@ -57,5 +57,5 @@ void MakeHuffmanTable(uint8_t *table, ...)
         table++;
     }
     if (count != HUFF_ENTRIES)
-        ShowError((int32_t)MsgMakeTableCount, count);
+        ShowError(MsgMakeTableCount, count);
 }

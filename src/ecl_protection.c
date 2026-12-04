@@ -94,18 +94,18 @@ void EclProtection(void)
     for (i = (uint8_t)first; i <= last; i++) {
         id = (uint8_t)ShopItems[i - 1];
         if (id == NO_ITEM)
-            MakeRandomScroll((uint8_t *)&record);
+            MakeRandomScroll(&record);
         else
             record = ItemDataBlock[id];
         if (record.type == NO_ITEM)
             continue;
-        CopyBytes((struct Player *)&record, (struct Player *)&stock.type, sizeof(struct ItemRecord));
+        CopyBytes(&record, &stock.type, sizeof(struct ItemRecord));
         stock.ident_flags &= ~IDENT_NAME_WORDS;
         stock.contents = NULL;
         stock.next = NULL;
         stock.name[41] = '\0';
         rest = TreasureItems;
-        PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
+        PoolAlloc(&TreasureItems, sizeof(struct Item), &ItemPool);
         *TreasureItems = stock;
         if (rest != NULL)
             TreasureItems->next = rest;
@@ -165,15 +165,15 @@ int8_t WaitKeyTimeout(int16_t delay)
  */
 void ShowFullPicture(char *name, int16_t index, int16_t palette, int16_t fade)
 {
-    uint8_t *picture = NULL;
+    struct PictureSlot *picture = NULL;
     char file[12];
 
     strcpy(file, name);
-    StrCat((int32_t)file, (int32_t)PictureSuffix);
-    LoadPicture((uint8_t *)file, (uint8_t)index, 3, (uint8_t)fade ? 15 : 0, (uint8_t *)&picture);
+    StrCat(file, PictureSuffix);
+    LoadPicture(file, (uint8_t)index, 3, (uint8_t)fade ? 15 : 0, &picture);
     DrawPictureFrameAtCell(0, 0, 1, picture);
     SetPicturePalette((int8_t)palette, picture);
-    FreePicture((uint8_t *)&picture);
+    FreePicture(&picture);
 }
 
 /*
@@ -186,7 +186,7 @@ void ShowTitlePictures(void)
 
     SetPictureGroup(0x31);
     for (picture = 2; picture <= 5; picture++) {
-        ShowFullPicture((int32_t)NameTitle, picture, 1, 1);
+        ShowFullPicture(NameTitle, picture, 1, 1);
         if (WaitKeyTimeout(10) == KEY_ESC)
             break;
     }

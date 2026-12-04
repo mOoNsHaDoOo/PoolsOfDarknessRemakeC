@@ -54,12 +54,12 @@ void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, uint16_t *curs
         case 0x80: price = it->value << 3; break;
         default:   price = it->value;      break;
         }
-        FormatTo((int32_t)price_text, (int32_t)FmtShopPriceU, price);
+        FormatTo(price_text, FmtShopPriceU, price);
         if (it->quantity > 1)
             price *= it->quantity;
         if (price == 0)
             price = 1;
-        strcpy(price_text, (char *)FormatText((int32_t)FmtShopPrice, price));
+        strcpy(price_text, FormatText(FmtShopPrice, price));
 
         /* the price right-aligned at PRICE_COLUMN, the name at the start */
         length = (uint8_t)strlen(price_text);
@@ -74,9 +74,10 @@ void ShopBuyMenu(uint8_t *choice, Item **chosen, Item **selected, uint16_t *curs
     list = TreasureItems;
     MenuSelection = 0;
     MenuInitEntries(1);
-    *choice = ListMenu((int32_t)ShopListTitle, (int32_t)ShopListMenuText, 1, 1, 38, 18,
-                       (Player *)list, 1, 0, &ShopListRedraw,
-                       (uint8_t *)cursor, (uint8_t *)selected);
+    /* the items are listed as text lines (the name first, next at $2A) */
+    *choice = ListMenu(ShopListTitle, ShopListMenuText, 1, 1, 38, 18,
+                       (TextLine *)list, 1, 0, &ShopListRedraw,
+                       (int16_t *)cursor, (TextLine **)selected);
     *chosen = *selected;
 
     for (it = TreasureItems; it != NULL; it = it->next)
@@ -99,31 +100,31 @@ void AddItemToPlayer(Item *item, uint8_t *refused)
 
     if (item->type == ITEM_CONTAINER &&
         (int16_t)(CountPartyContainerItems() + item->quantity) > MAX_BUNDLED) {
-        ShowStatus((int32_t)MsgTooManyBundles2);
+        ShowStatus(MsgTooManyBundles2);
         *refused = 1;
         return;
     }
-    if (CannotCarry(CurrentPlayer, 1, (Player *)item)) {
-        ShowStatus((int32_t)MsgOverloaded2);
+    if (CannotCarry(CurrentPlayer, 1, item)) {
+        ShowStatus(MsgOverloaded2);
         *refused = 1;
         return;
     }
     *refused = 0;
     last = CurrentPlayer->items;
     if (last == NULL) {
-        last = (Item *)NewItem();
+        last = NewItem();
         *last = *item;
         last->next = NULL;
         CurrentPlayer->items = last;
     } else {
         while (last->next != NULL)
             last = last->next;
-        copy = (Item *)NewItem();
+        copy = NewItem();
         *copy = *item;
         copy->next = NULL;
         last->next = copy;
     }
     if (item->quantity != 0)
-        JoinItems((Player *)copy);
+        JoinItems(copy);
     RecalcStats(CurrentPlayer);
 }

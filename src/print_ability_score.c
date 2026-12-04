@@ -37,19 +37,19 @@ void PrintAbilityScore(int16_t ability, int16_t highlight)
 
     pl = CurrentPlayer;
     if (ab == AB_STR && pl->ability[AB_STR].current == 18 && pl->exc_strength > 0) {
-        strcpy(text, (char *)ByteToText(CurrentPlayer->exc_strength));
+        strcpy(text, ByteToText(CurrentPlayer->exc_strength));
         if (CurrentPlayer->exc_strength < 10)
-            strcpy(text, (char *)FormatText((int32_t)FmtLeadingZero, text));
+            strcpy(text, FormatText(FmtLeadingZero, text));
         if (CurrentPlayer->exc_strength == 100)
             strcpy(text, ExcStrength100);
-        PrintAt(7, FIRST_ROW, colour, 0, FormatText((int32_t)FmtParentheses, text));
+        PrintAt(7, FIRST_ROW, colour, 0, FormatText(FmtParentheses, text));
     }
 
     pl = CurrentPlayer;
     score = &pl->ability[ab];
     if (score->current == score->base &&
         (ab != AB_STR || pl->exc_strength_base == pl->exc_strength))
-        PrintAt(12, ab + FIRST_ROW, colour, 0, (int32_t)MarkUnchanged);
+        PrintAt(12, ab + FIRST_ROW, colour, 0, MarkUnchanged);
     else
-        PrintAt(12, ab + FIRST_ROW, colour, 0, (int32_t)MarkChanged);
+        PrintAt(12, ab + FIRST_ROW, colour, 0, MarkChanged);
 }

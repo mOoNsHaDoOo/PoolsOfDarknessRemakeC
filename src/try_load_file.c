@@ -28,7 +28,7 @@ extern __far char TextDriveDF1[];       /* $4FA69 */
  */
 int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
 {
-    int8_t (*done)(int16_t file, uint8_t *path) = (int8_t (*)(int16_t, uint8_t *))callback;
+    int8_t (*done)(int16_t file, char *path) = (int8_t (*)(int16_t, char *))callback;  /* header: uint8_t * */
     uint8_t d = (uint8_t)disk;
     int8_t fixed;
     int16_t slot, tries, file;
@@ -56,19 +56,19 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
         BuildDiskPath(path, (int8_t)d, d != 0 ? DriveOfDisk[slot] : 0, name);
         /* the original also passes the mode (0 for FILE_DELETE) to the
          * open functions, which do not read it */
-        if (mode == FILE_CREATE || (file = FileOpenNew((int32_t)path)) >= 0) {
+        if (mode == FILE_CREATE || (file = FileOpenNew(path)) >= 0) {
             if (mode == FILE_REWRITE) {
                 FileClose(file);
-                file = FileOpenOld((int32_t)path);
+                file = FileOpenOld(path);
             } else if (mode == FILE_CREATE) {
-                file = FileOpenOld((int32_t)path);
+                file = FileOpenOld(path);
             }
-            if (file >= 0 && (done == NULL || done(file, (uint8_t *)path))) {
+            if (file >= 0 && (done == NULL || done(file, path))) {
                 FileClose(file);
                 if (mode == FILE_DELETE)
-                    FileDelete((int32_t)path);
+                    FileDelete(path);
                 if (mode != FILE_READ)
-                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ, (uint8_t *)ReadFileToEnd);
+                    LoadFromDisk(DISK_SAVE, SpinDiskFile, FILE_READ, (uint8_t *)ReadFileToEnd);   /* the callback: a code address */
                 ShowFrontScreen();
                 return 1;
             }
@@ -85,7 +85,7 @@ int8_t TryLoadFile(int16_t disk, char *name, int16_t mode, uint8_t *callback)
         /* the next drive */
         if (++DriveOfDisk[slot] > MAX_DRIVE) {
             DriveOfDisk[slot] = 0;
-        } else if (DriveOfDisk[slot] == 2 && IsVolumeMounted((int32_t)TextDriveDF1) < 1) {
+        } else if (DriveOfDisk[slot] == 2 && IsVolumeMounted(TextDriveDF1) < 1) {
             DriveOfDisk[slot] = 0;
             tries--;
         }

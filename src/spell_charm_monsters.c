@@ -18,9 +18,9 @@ void SpellCharmMonsters(void)
     uint8_t i;
     Effect *charm;
 
-    AffectSpellTargets(0, (int32_t)MsgMonsterCharmed);
+    AffectSpellTargets(0, MsgMonsterCharmed);
     for (i = 1; i <= SpellTargetCount; i++) {
-        if (FindEffect(SpellTargets[i], EF_CHARMED, (uint8_t *)&charm))
-            CallEffectHandler(EF_CHARMED, SpellTargets[i], (Player *)charm, 0);
+        if (FindEffect(SpellTargets[i], EF_CHARMED, &charm))
+            CallEffectHandler(EF_CHARMED, SpellTargets[i], charm, 0);
     }
 }

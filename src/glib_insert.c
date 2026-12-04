@@ -61,12 +61,12 @@ void LzwInitTable(struct LzwTable *table)
 {
     int16_t i;
 
-    SetMem((uint8_t *)table->state, 0x100, -1);
-    SetMem((uint8_t *)&table->state[LZW_FIRST_CODE], 0x300, 0);
+    SetMem(table->state, 0x100, -1);
+    SetMem(&table->state[LZW_FIRST_CODE], 0x300, 0);
     SetMem(table->unused, 2, 0);
     for (i = 0; i < 0x100; i++)
         table->suffix[i] = (uint8_t)i;
-    SetMem((uint8_t *)table->prefix, 0x200, -1);        /* codes 0-255 */
+    SetMem(table->prefix, 0x200, -1);        /* codes 0-255 */
     table->next_code = LZW_FIRST_CODE;
 }
 
@@ -129,26 +129,26 @@ void GlibInsertItem(int16_t group, int16_t index, int32_t size)
 
     glib = ResourceAddr(group);
     if (index < 0 || GlibCount(glib) < index)
-        ShowError((int32_t)MsgInsertInvalidItem, index);
+        ShowError(MsgInsertInvalidItem, index);
     if (size < 0)
-        ShowError((int32_t)MsgInsertInvalidSize, size);
-    MoveMem(glib, (uint8_t *)&header, sizeof(header));
+        ShowError(MsgInsertInvalidSize, size);
+    MoveMem(glib, &header, sizeof(header));
     count = ++header.count;
     header.file_size += size + 4;
-    MoveMem((uint8_t *)&header, glib, sizeof(header));
+    MoveMem(&header, glib, sizeof(header));
     ResourceShift(group, (int32_t)sizeof(struct GlibHeader) + (int32_t)(index + 1) * sizeof(int32_t), 4);
     slot = ((struct GlibFile *)ResourceAddr(group))->offsets;
     for (i = 0; i <= count; i++, slot++) {
         /* the new slot (index + 1) keeps the previous offset */
         if (i != index + 1) {
-            MoveMem((uint8_t *)slot, (uint8_t *)&offset, 4);
+            MoveMem(slot, &offset, 4);
             offset += 4;
         }
         if (i == index)
             insert_at = offset;
         else if (i > index)
             offset += size;
-        MoveMem((uint8_t *)&offset, (uint8_t *)slot, 4);
+        MoveMem(&offset, slot, 4);
     }
     ResourceShift(group, insert_at, size);
 }
