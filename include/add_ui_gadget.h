@@ -4,7 +4,7 @@
 #define POD_ADD_UI_GADGET_H
 
 void MainHookNop(void);
-int32_t SetGadgetClass(int16_t class_number, uint8_t *handler);
+GadgetHandler *SetGadgetClass(int16_t class_number, GadgetHandler *handler);
 void BeginGadgets(void);
 void AddUiGadget(int16_t kind, ...);
 

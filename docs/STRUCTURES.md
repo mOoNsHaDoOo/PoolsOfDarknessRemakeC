@@ -699,10 +699,10 @@ User interface gadget (GadgetTable, $20 bytes each): the handler of its class re
 
 | Offset | Tipo | Campo | Significato |
 |---|---|---|---|
-| `$00` | `ULONG` | `handler` | message handler (function) |
-| `$04` | `ULONG` | `callback` | callback of the owner (function) |
-| `$08` | `ULONG` | `value` | pointer to the value it edits |
-| `$0C` | `ULONG` | `text` | pointer to the label text (message $27 sets it and marks the gadget to redraw) |
+| `$00` | `GadgetHandler *` | `handler` | message handler (function) |
+| `$04` | `GadgetCallback *` | `callback` | callback of the owner (function) |
+| `$08` | `WORD *` | `value` | pointer to the value it edits |
+| `$0C` | `char *` | `text` | pointer to the label text (message $27 sets it and marks the gadget to redraw) |
 | `$10` | `WORD` | `x` | left (virtual coordinates) |
 | `$12` | `WORD` | `y` | top |
 | `$14` | `WORD` | `pointer_image` | mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) |

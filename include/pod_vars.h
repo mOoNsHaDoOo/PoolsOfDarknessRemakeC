@@ -219,7 +219,7 @@ extern uint16_t Palette[32];                     /* $7398C */
 extern int8_t GamePortOpen;                      /* $73E12 */
 extern int32_t  FileHandles[FILE_SLOTS];         /* $73E2E -1 = free */
 extern struct AudioChannel AudioChannelRequests[4]; /* $73F24 */
-extern uint32_t GadgetClasses[7];                /* $73F46 handler of each class (1..7) */
+extern GadgetHandler *GadgetClasses[7];          /* $73F46 handler of each class (1..7) */
 extern uint8_t InputOpen;                        /* $73F62 */
 extern struct SndVoice SndVoices[4];             /* $74538 */
 extern struct SndChannel SndChannels[16];        /* $74608 */

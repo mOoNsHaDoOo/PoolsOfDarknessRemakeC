@@ -36,13 +36,13 @@ void MainHookNop(void)
  * Replaces the handler of a class (when handler is not 0); returns the
  * previous one.
  */
-int32_t SetGadgetClass(int16_t class_number, uint8_t *handler)
+GadgetHandler *SetGadgetClass(int16_t class_number, GadgetHandler *handler)
 {
-    uint32_t old = GadgetClasses[class_number - 1];
+    GadgetHandler *old = GadgetClasses[class_number - 1];
 
     if (handler != NULL)
-        GadgetClasses[class_number - 1] = (uint32_t)handler;
-    return (int32_t)old;
+        GadgetClasses[class_number - 1] = handler;
+    return old;
 }
 
 /*
@@ -86,14 +86,14 @@ void AddUiGadget(int16_t kind, ...)
             g++;
             SetMem(g, sizeof(Gadget), 0);
             if (kind == TAG_CUSTOM) {
-                g->handler = va_arg(ap, uint32_t);
+                g->handler = va_arg(ap, GadgetHandler *);
                 break;
             }
             g->handler = GadgetClasses[kind - 1];
             if (kind == TAG_RADIO_GROUP) {
                 g->width = va_arg(ap, int16_t);
             } else if (kind == TAG_HOTKEY) {
-                g->callback = va_arg(ap, uint32_t);
+                g->callback = va_arg(ap, GadgetCallback *);
             } else {
                 g->x = va_arg(ap, int16_t);
                 g->y = va_arg(ap, int16_t);
@@ -101,7 +101,7 @@ void AddUiGadget(int16_t kind, ...)
                     g->width = va_arg(ap, int16_t);
                     g->height = va_arg(ap, int16_t);
                 } else {
-                    g->text = va_arg(ap, uint32_t);
+                    g->text = va_arg(ap, char *);
                 }
             }
             break;
@@ -118,10 +118,10 @@ void AddUiGadget(int16_t kind, ...)
             g->hotkey2 = (uint8_t)va_arg(ap, int16_t);
             break;
         case GMSG_CALLBACK:
-            g->callback = va_arg(ap, uint32_t);
+            g->callback = va_arg(ap, GadgetCallback *);
             break;
         case GMSG_VALUE:
-            g->value = va_arg(ap, uint32_t);
+            g->value = va_arg(ap, int16_t *);
             break;
         case GMSG_HEIGHT:
             g->height = va_arg(ap, int16_t);
@@ -133,7 +133,7 @@ void AddUiGadget(int16_t kind, ...)
             g->colour = (uint8_t)va_arg(ap, int16_t);
             break;
         case GMSG_TEXT:
-            g->text = va_arg(ap, uint32_t);
+            g->text = va_arg(ap, char *);
             break;
         case GMSG_POSITION:
             g->x = va_arg(ap, int16_t);

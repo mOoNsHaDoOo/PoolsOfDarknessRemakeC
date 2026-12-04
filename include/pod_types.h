@@ -32,6 +32,15 @@ typedef void           *APTR;
 /* a function returning LONG: used for function pointers */
 typedef LONG CODE();
 
+/* the gadgets of the dialogs (struct Gadget in pod_structs.h, which uses
+ * these types): the handler of a gadget receives the message and up to
+ * two words, the callback of its owner the index of the gadget (or a
+ * negative code) and up to two words; both are called with as many
+ * arguments as each message needs */
+struct Gadget;
+typedef int32_t GadgetHandler(struct Gadget *gadget, int16_t message, ...);
+typedef int32_t GadgetCallback(int16_t index, ...);
+
 /* Helpers that Ghidra's decompiler uses for partial-register operations */
 #define CONCAT11(h,l)  ((UWORD)(((UWORD)(UBYTE)(h) << 8) | (UBYTE)(l)))
 #define CONCAT22(h,l)  ((ULONG)(((ULONG)(UWORD)(h) << 16) | (UWORD)(l)))

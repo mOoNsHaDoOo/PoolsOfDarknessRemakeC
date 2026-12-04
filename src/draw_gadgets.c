@@ -39,7 +39,7 @@ void DrawGadgets(int16_t all)
     }
     for (i = 0, g = GadgetTable; i < GadgetCount; i++, g++) {
         if ((int8_t)all || !(g->flags & GADF_DRAWN))
-            (*(CODE *)g->handler)(g, GMSG_DRAW);
+            g->handler(g, GMSG_DRAW);
     }
 }
 

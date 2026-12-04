@@ -35,7 +35,6 @@ extern __far char StrInputDevice[];     /* $59B48 */
 #define KNOB_PICTURE  0x13
 #define REPEAT_TICKS  7
 
-#define CALLBACK(g)   (*(CODE *)(g)->callback)
 #define VERTICAL(g)   ((g)->flags & GADF_VERTICAL)
 
 /* a vertical slider is drawn by a function that does nothing (the
@@ -56,7 +55,7 @@ void GadgetBroadcast(int16_t first, int16_t last, int16_t message, int16_t arg1,
     if (!GadgetsActive)
         return;
     for (; first <= last; first++)
-        (*(CODE *)GadgetTable[first].handler)(&GadgetTable[first], message, arg1, arg2);
+        GadgetTable[first].handler(&GadgetTable[first], message, arg1, arg2);
 }
 
 /*
@@ -147,16 +146,16 @@ void SliderDrawKnob(Gadget *slider, int16_t old_pos, int16_t new_pos)
  */
 void SliderUpdate(Gadget *slider, int16_t old_value)
 {
-    int16_t value = *(int16_t *)slider->value;
+    int16_t value = *slider->value;
     int16_t new_pos, old_pos;
 
     if (value >= slider->height) {
         value = slider->height - 1;
-        *(int16_t *)slider->value = value;
+        *slider->value = value;
     }
     if (value < 0) {
         value = 0;
-        *(int16_t *)slider->value = value;
+        *slider->value = value;
     }
     if (value == old_value)
         return;
@@ -204,13 +203,13 @@ int8_t SliderArrowRepeat(Gadget *slider, int16_t x, int16_t y, int16_t picture, 
         }
         if (inside && GetTicks() >= next) {
             next = GetTicks() + REPEAT_TICKS;
-            value = *(int16_t *)slider->value;
+            value = *slider->value;
             if (slider->callback)
-                CALLBACK(slider)(GADGET_INDEX(slider), step);
+                slider->callback(GADGET_INDEX(slider), step);
             SliderUpdate(slider, value);
             if (picture < 0) {
                 /* the region ends at the knob now */
-                value = SliderKnobPos(slider, *(int16_t *)slider->value);
+                value = SliderKnobPos(slider, *slider->value);
                 if (VERTICAL(slider)) {
                     if (step < 0)
                         bottom = value;
@@ -261,7 +260,7 @@ int8_t SliderDragKnob(Gadget *slider, int16_t grab_offset)
         VirtualToPixel(slider->x, 0, &min, &unused);
         VirtualToPixel(slider->x + slider->width, 0, &max, &unused);
     }
-    start = drawn = SliderKnobPos(slider, *(int16_t *)slider->value);
+    start = drawn = SliderKnobPos(slider, *slider->value);
     do {
         released = InputMouseRelease(&mouse_x, &mouse_y);
         if (mouse_x < left || mouse_x >= right || mouse_y < top || mouse_y >= bottom) {
@@ -278,11 +277,11 @@ int8_t SliderDragKnob(Gadget *slider, int16_t grab_offset)
     if (pos == start)
         return 0;
     /* the value nearest to the knob position */
-    *(int16_t *)slider->value = ((int32_t)(pos - min) * (slider->height - 1)
+    *slider->value = ((int32_t)(pos - min) * (slider->height - 1)
                               + (int16_t)((max - min) >> 1)) / (max - min);
     if (slider->callback)
-        CALLBACK(slider)(GADGET_INDEX(slider), 0);
-    drawn = SliderKnobPos(slider, *(int16_t *)slider->value);
+        slider->callback(GADGET_INDEX(slider), 0);
+    drawn = SliderKnobPos(slider, *slider->value);
     if (drawn != pos)
         SliderDrawKnob(slider, pos, drawn);
     return 1;
@@ -307,10 +306,10 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
     switch (message) {
     case GMSG_INIT:
         /* the value at most height (not height - 1, sic) */
-        if (*(int16_t *)slider->value < 0)
-            *(int16_t *)slider->value = 0;
-        else if (*(int16_t *)slider->value >= slider->height)
-            *(int16_t *)slider->value = slider->height;
+        if (*slider->value < 0)
+            *slider->value = 0;
+        else if (*slider->value >= slider->height)
+            *slider->value = slider->height;
         break;
 
     case GMSG_DRAW:
@@ -346,7 +345,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                                                       slider->y + slider->width + 2, 0x15, 1);
                 return BYTE_RESULT(result);
             }
-            knob = SliderKnobPos(slider, *(int16_t *)slider->value);
+            knob = SliderKnobPos(slider, *slider->value);
             VirtualOffsetToPixel(0, knob, 0, VIRTUAL_REL + 4, &unused, &end);
             arg1 = arg2;
             start = slider->y;
@@ -361,7 +360,7 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
                                                       slider->y, 0xe, 1);
                 return BYTE_RESULT(result);
             }
-            knob = SliderKnobPos(slider, *(int16_t *)slider->value);
+            knob = SliderKnobPos(slider, *slider->value);
             VirtualOffsetToPixel(knob, 0, VIRTUAL_REL + 4, 0, &end, &unused);
             start = slider->x;
         }
@@ -380,17 +379,17 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
         break;
 
     case GMSG_HOTKEY1:                  /* set the value */
-        old = *(int16_t *)slider->value;
+        old = *slider->value;
         if (arg1 != old) {
-            *(int16_t *)slider->value = arg1;
+            *slider->value = arg1;
             SliderUpdate(slider, old);
         }
         break;
 
     case GMSG_VALUE:
-        old = *(int16_t *)slider->value;
-        slider->value = arg;
-        if (old != *(int16_t *)slider->value)
+        old = *slider->value;
+        slider->value = (int16_t *)arg;    /* the address is the two words of the message */
+        if (old != *slider->value)
             SliderUpdate(slider, old);
         break;
 
@@ -398,11 +397,11 @@ int32_t SliderHandler(Gadget *slider, int16_t message, int32_t arg)
         if (arg1 < 0)
             arg1 = 0;
         if (slider->height != arg1) {
-            old = SliderKnobPos(slider, *(int16_t *)slider->value);
+            old = SliderKnobPos(slider, *slider->value);
             slider->height = arg1;
-            if (*(int16_t *)slider->value >= arg1)
-                *(int16_t *)slider->value = arg1 - 1;
-            SliderDrawKnob(slider, old, SliderKnobPos(slider, *(int16_t *)slider->value));
+            if (*slider->value >= arg1)
+                *slider->value = arg1 - 1;
+            SliderDrawKnob(slider, old, SliderKnobPos(slider, *slider->value));
         }
         break;
 

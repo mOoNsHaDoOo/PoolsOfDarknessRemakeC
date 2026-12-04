@@ -27,7 +27,7 @@ extern long __builtin_getreg(int);
 #define FACING_ALL       8       /* InFrontArc: the whole circle */
 
 extern uint8_t StepDirection[3][3];       /* $71C12 direction of a step: [sy + 1][sx + 1] */
-extern int32_t (*PrevButtonClassProc)();    /* $74F30 handler replaced by ButtonClassProc */
+extern GadgetHandler *PrevButtonClassProc; /* $74F30 handler replaced by ButtonClassProc */
 extern uint8_t TreasurePartyPick;         /* $72361 the party list picked a member in the treasure menu */
 extern Player *ChosenPlayer;              /* $74F8A member clicked in the party list */
 extern char *YesNoMenu;                   /* $734DE */
@@ -437,10 +437,10 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
             colour = style ? 0x68 : 0x6a;
         if (style && ScreenHeight() >= 300)
             style = 2;
-        PrintAtColour(left + 1, top, colour, (char *)g->text);   /* text: a ULONG field */
+        PrintAtColour(left + 1, top, colour, g->text);
         if (!(g->flags & 0x41))
             PrintAtColour(left + 1, top, (style ? 0x0a : 0x0f) + 0x60, FmtButtonKey,
-                          (int16_t)*(char *)g->text);
+                          (int16_t)g->text[0]);
         return 0;
     }
 
@@ -460,7 +460,9 @@ int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mou
  */
 void InstallButtonClass(void)
 {
-    PrevButtonClassProc = (int32_t (*)())SetGadgetClass(1, (uint8_t *)ButtonClassProc);
+    /* a handler is called with the arguments of each message (two or four
+     * words): ButtonClassProc declares all four */
+    PrevButtonClassProc = SetGadgetClass(1, (GadgetHandler *)ButtonClassProc);
 }
 
 /*

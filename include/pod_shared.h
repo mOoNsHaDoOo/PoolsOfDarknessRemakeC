@@ -11,6 +11,7 @@
 #include "pod_stdint.h"
 
 struct Player;
+struct TextLine;
 
 /* ------------------------------------------------------------------ */
 /* combat map                                                          */
@@ -252,10 +253,10 @@ struct ListBox {
     int16_t  first;                     /* +$0A entry on the first line */
     int16_t  selected;                  /* +$0C entry highlighted */
     int16_t  gadget;                    /* +$0E gadget number of the list */
-    /* +$10: text of entry n (n = -1: the one after the entry asked last),
-     * 0 past the end; *disabled is set for an entry that cannot be chosen */
-    int32_t  (*get_entry)(int16_t n, uint8_t *disabled);
-    int8_t   (*activate)(void);         /* +$14 the selected entry is clicked again */
+    /* +$10: entry n (n = -1: the one after the entry asked last), NULL
+     * past the end; *disabled is set for an entry that cannot be chosen */
+    struct TextLine *(*get_entry)(int16_t n, uint8_t *disabled);
+    int32_t  (*activate)(void);         /* +$14 the selected entry is clicked again */
     void     (*on_change)(void);        /* +$18 the selection changed (or NULL) */
 };
 

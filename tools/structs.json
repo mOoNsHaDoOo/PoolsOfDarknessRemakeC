@@ -4334,28 +4334,28 @@
    "fields": [
     [
      0,
-     "ULONG",
+     "GadgetHandler *",
      1,
      "handler",
      "message handler (function)"
     ],
     [
      4,
-     "ULONG",
+     "GadgetCallback *",
      1,
      "callback",
      "callback of the owner (function)"
     ],
     [
      8,
-     "ULONG",
+     "WORD *",
      1,
      "value",
      "pointer to the value it edits"
     ],
     [
      12,
-     "ULONG",
+     "char *",
      1,
      "text",
      "pointer to the label text (message $27 sets it and marks the gadget to redraw)"

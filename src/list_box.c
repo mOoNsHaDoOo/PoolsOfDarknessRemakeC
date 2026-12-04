@@ -314,10 +314,10 @@ int16_t ListBoxCount(struct ListBox *box)
 {
     int16_t count = 0;
     uint8_t disabled;
-    int32_t text;
+    TextLine *line;
 
-    for (text = box->get_entry(0, &disabled); text != 0;
-         text = box->get_entry(NEXT_ENTRY, &disabled))
+    for (line = box->get_entry(0, &disabled); line != NULL;
+         line = box->get_entry(NEXT_ENTRY, &disabled))
         count++;
     return count;
 }
@@ -333,7 +333,7 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
 {
     int16_t count, lines, old_first, old_selected, width, shift, result;
     int16_t top, left, offset, entry;
-    int32_t old_text, new_text, text;
+    TextLine *old_line, *new_line, *line;
     uint8_t disabled;
 
     count = ListBoxCount(box);
@@ -342,11 +342,11 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
     selected = MaxWord(0, MinWord(count - 1, selected));
     old_first = box->first;
     old_selected = box->selected;
-    old_text = box->get_entry(old_selected, &disabled);
-    new_text = box->get_entry(selected, &disabled);
+    old_line = box->get_entry(old_selected, &disabled);
+    new_line = box->get_entry(selected, &disabled);
     if (disabled) {
         selected = old_selected;
-        new_text = old_text;
+        new_line = old_line;
         result = -1;
     } else {
         result = 1;
@@ -364,13 +364,13 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
             if (old_selected != selected && old_first + shift <= old_selected &&
                 old_first + lines > old_selected)
                 PrintAt(CELL(left), CELL(top) + (old_selected - old_first), COLOUR_NORMAL, 0,
-                        FmtListText1, old_text);
+                        FmtListText1, old_line->text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
                        shift * 4 + ORIGIN, ORIGIN, 0);
             if (old_selected != selected && selected >= first &&
                 first + lines - shift > selected)
                 PrintAt(CELL(left), CELL(top) + (selected - first), COLOUR_SELECTED, 0,
-                        FmtListText2, new_text);
+                        FmtListText2, new_line->text);
             offset = (lines - shift) * 4;
             entry = old_first + lines;
         } else {
@@ -379,13 +379,13 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
             if (old_selected != selected && old_selected >= old_first &&
                 old_first + lines - shift > old_selected)
                 PrintAt(CELL(left), CELL(top) + (old_selected - old_first), COLOUR_NORMAL, 0,
-                        FmtListText3, old_text);
+                        FmtListText3, old_line->text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
                        ORIGIN - shift * 4, ORIGIN, 0);
             if (old_selected != selected && first + shift <= selected &&
                 first + lines > selected)
                 PrintAt(CELL(left), CELL(top) + (selected - first), COLOUR_SELECTED, 0,
-                        FmtListText4, new_text);
+                        FmtListText4, new_line->text);
             offset = 0;
             entry = first;
             lines = shift;          /* only the new lines are drawn */
@@ -396,20 +396,20 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
     }
 
     /* the lines to draw, then the rest of the box is cleared */
-    text = box->get_entry(entry, &disabled);
+    line = box->get_entry(entry, &disabled);
     do {
         ClearTextArea(CELL(left), CELL(top + offset), CELL(left) + width - 1, CELL(top + offset));
         if (selected != entry)
             PrintAt(CELL(left), CELL(top + offset), disabled ? COLOUR_SELECTED : COLOUR_NORMAL, 0,
-                    FmtListText5, text);
+                    FmtListText5, line->text);
         else
-            PrintAt(CELL(left), CELL(top + offset), COLOUR_SELECTED, 0, FmtListText6, text);
+            PrintAt(CELL(left), CELL(top + offset), COLOUR_SELECTED, 0, FmtListText6, line->text);
         offset += 4;
         entry++;
         if (first + lines <= entry)
             break;
-        text = box->get_entry(NEXT_ENTRY, &disabled);
-    } while (text != 0);
+        line = box->get_entry(NEXT_ENTRY, &disabled);
+    } while (line != NULL);
     ClearTextArea(CELL(left), CELL(top + offset), CELL(left) + width - 1, CELL(top) + lines - 1);
 
     box->selected = selected;
@@ -451,7 +451,7 @@ void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
 
     VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, &row, &column);
     if (ListBoxSelect((row >> 2) + box->first, 1, box) == 1 && box->activate != NULL) {
-        if (box->activate())
+        if ((int8_t)box->activate())        /* the original tests the low byte */
             GadgetMessage(gadget, 0x14);
         return;
     }
@@ -603,7 +603,7 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
     int16_t top = box->top + ORIGIN;
     int16_t left = box->left + ORIGIN;
     int16_t count, row, result;
-    int32_t text;
+    TextLine *line;
     uint8_t disabled;
 
     count = ListBoxCount(box);
@@ -613,7 +613,7 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
     } else if (first + lines <= n) {
         result = ListBoxScrollTo(n - lines + 1, n, 0, box);
     } else {
-        text = box->get_entry(n, &disabled);
+        line = box->get_entry(n, &disabled);
         if (disabled)
             return -1;
         result = n == selected;
@@ -622,10 +622,10 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
         if (selected >= first && selected - first < lines && selected < count) {
             row = (selected - first) * 4 + top;
             PrintAt(CELL(left), CELL(row), COLOUR_NORMAL, 0, FmtListText7,
-                    box->get_entry(selected, &disabled));
+                    box->get_entry(selected, &disabled)->text);
         }
         row = (n - first) * 4 + top;
-        PrintAt(CELL(left), CELL(row), COLOUR_SELECTED, 0, FmtListText8, text);
+        PrintAt(CELL(left), CELL(row), COLOUR_SELECTED, 0, FmtListText8, line->text);
         box->selected = n;
     }
     if (result == 0 && box->on_change != NULL)

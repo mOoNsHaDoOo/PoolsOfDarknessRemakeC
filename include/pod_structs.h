@@ -665,10 +665,10 @@ struct GameVars {
 
 /* User interface gadget (GadgetTable, $20 bytes each): the handler of its class receives the messages (1 draw, 2 click, ...). ($20 bytes) */
 struct Gadget {
-    ULONG handler;                    /* +$00: message handler (function) */
-    ULONG callback;                   /* +$04: callback of the owner (function) */
-    ULONG value;                      /* +$08: pointer to the value it edits */
-    ULONG text;                       /* +$0C: pointer to the label text (message $27 sets it and marks the gadget to redraw) */
+    GadgetHandler * handler;          /* +$00: message handler (function) */
+    GadgetCallback * callback;        /* +$04: callback of the owner (function) */
+    WORD * value;                     /* +$08: pointer to the value it edits */
+    char * text;                      /* +$0C: pointer to the label text (message $27 sets it and marks the gadget to redraw) */
     WORD x;                           /* +$10: left (virtual coordinates) */
     WORD y;                           /* +$12: top */
     WORD pointer_image;               /* +$14: mouse pointer shown over the gadget (0: default; UpdateGadgetPointer, WaitGadgetEvent) */

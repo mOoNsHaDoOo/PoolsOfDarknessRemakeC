@@ -516,8 +516,8 @@ int8_t ListMenu(char *prompt, char *hotkeys, int16_t left, int16_t top, int16_t 
     box.scroll_bar = ((int8_t)bottom - (int8_t)top < lines) ? 2 : 0;
     box.selected = *pos;
     box.gadget = count + 1;
-    box.get_entry = (int32_t (*)(int16_t, uint8_t *))ListMenuGetEntry;
-    box.activate = (int8_t (*)(void))ListMenuRefresh;
+    box.get_entry = ListMenuGetEntry;
+    box.activate = ListMenuRefresh;
     box.on_change = 0;
     if (box.scroll_bar) {
         if ((int8_t)right == LIST_RIGHT_EDGE)
