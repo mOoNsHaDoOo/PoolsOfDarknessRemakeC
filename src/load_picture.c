@@ -76,7 +76,7 @@ int32_t ReadPictureBlock(int16_t file)
         return 1;
     }
     DropLastGroup();
-    CreateEmptyGlib((int32_t)PictureLoadName, PictureLoadGroup, GLIB_TYPE);
+    CreateEmptyGlib(PictureLoadName, PictureLoadGroup, GLIB_TYPE);
     GlibInsertItem(PictureLoadGroup, 0, 0);
     if (!GlibReadItem(file, offset, PictureLoadGroup, 0, GLIB_TYPE))
         return drop_new_glib();
@@ -134,18 +134,18 @@ void LoadPicture(char *name, int16_t id, int16_t kind, int16_t mask, struct Pict
 
     last = strlen(name) - 1;
     if (!IsDigitChar(name[last])) {
-        LoadTileLibrary(PictureGroup, (int32_t)name, slot + FIRST_GROUP);
+        LoadTileLibrary(PictureGroup, name, slot + FIRST_GROUP);
         return;
     }
     (*handle)->entry = 0;
     variant = name[last] - '0';
     strcpy(short_name, name);
     short_name[last] = '\0';
-    FormatTo((int32_t)library, (int32_t)FmtLibraryName, short_name);
+    FormatTo(library, FmtLibraryName, short_name);
     strcpy(short_name, name);
     short_name[4] = '\0';
-    FormatTo((int32_t)short_name, (int32_t)FmtPictureName, short_name, variant, (uint16_t)(uint8_t)id);
-    if (SetupResourceGroup((int32_t)short_name, slot + FIRST_GROUP))
+    FormatTo(short_name, FmtPictureName, short_name, variant, (uint16_t)(uint8_t)id);
+    if (SetupResourceGroup(short_name, slot + FIRST_GROUP))
         return;
     PictureLoadName = short_name;
     PictureLoadId = (uint8_t)id;
@@ -154,5 +154,5 @@ void LoadPicture(char *name, int16_t id, int16_t kind, int16_t mask, struct Pict
     PictureLoadMode = ((uint8_t)kind == 3) ? READ_NEW_GLIB : READ_INTO_GROUP;
     if (PictureLoadMode && (uint8_t)mask == 0xf)
         PictureLoadMode = READ_WITH_MASK;
-    LoadFromDisk(PictureGroup, (uint8_t *)library, 0, (uint8_t *)ReadPictureBlock);
+    LoadFromDisk(PictureGroup, library, 0, (uint8_t *)ReadPictureBlock);   /* the callback: a code address */
 }

@@ -29,13 +29,13 @@
  */
 void CloseConsole(void)
 {
-    CloseDevice((int32_t)ConsoleRequest1);
+    CloseDevice(ConsoleRequest1);
     DeletePort(ConsoleRequest1->reply_port);
     DeleteStdIO(ConsoleRequest1);
-    CloseDevice((int32_t)ConsoleRequest2);
+    CloseDevice(ConsoleRequest2);
     DeletePort(ConsoleRequest2->reply_port);
     DeleteStdIO(ConsoleRequest2);
-    FreeMem((int32_t)KeypadKeyMap, KEYMAP_SIZE);
+    FreeMem(KeypadKeyMap, KEYMAP_SIZE);
 }
 
 /*

@@ -183,18 +183,18 @@ void EclTreasure(void)
         if (id != NO_ITEM && ItemDataBlock[id].type == NO_ITEM)
             continue;
         if (id == NO_ITEM) {
-            MakeRandomScroll((uint8_t *)&scroll);
-            CopyBytes((struct Player *)&scroll, (struct Player *)&treasure.type,
+            MakeRandomScroll(&scroll);
+            CopyBytes(&scroll, &treasure.type,
                       sizeof(struct ItemRecord));
             treasure.contents = NULL;
         } else {
-            CopyBytes((struct Player *)&ItemDataBlock[id], (struct Player *)&treasure.type,
+            CopyBytes(&ItemDataBlock[id], &treasure.type,
                       sizeof(struct ItemRecord));
         }
         treasure.next = NULL;
         treasure.name[41] = '\0';
         rest = TreasureItems;
-        PoolAlloc((uint8_t *)&TreasureItems, sizeof(struct Item), &ItemPool);
+        PoolAlloc(&TreasureItems, sizeof(struct Item), &ItemPool);
         *TreasureItems = treasure;
         if (rest != NULL)
             TreasureItems->next = rest;
@@ -352,7 +352,7 @@ void EclDamage(void)
         DrawPlainFrame();
         TextColumn = 2;
         TextRow = 2;
-        PrintTextBox(1, 1, 38, 22, 10, 0, 1, (uint8_t *)MsgPartyKilled);
+        PrintTextBox(1, 1, 38, 22, 10, 0, 1, MsgPartyKilled);
         WaitMillis(3000);
     }
     CurrentPlayer = saved_player;

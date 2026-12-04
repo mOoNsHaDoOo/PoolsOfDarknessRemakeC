@@ -13,8 +13,8 @@ extern uint8_t *DeleteTitleText;  /* $7336E "delete a character:" */
 extern uint8_t *DeleteMenuText;  /* $73526 its entries */
 /* functions called with other arguments than their generated prototypes
  * show */
-typedef int8_t (*AskYesNoFn)(uint8_t *question, int16_t flag);
-#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((uint8_t *)(q), (flag)))
+typedef int8_t (*AskYesNoFn)(char *question, int16_t flag);
+#define ASK_YES_NO(q, flag)  (((AskYesNoFn)AskYesNo)((q), (flag)))
 typedef void (*FreeMenuPairFn)(struct TextLine *names, struct TextLine *files);
 
 extern __far char FmtInParty2[];        /* $285DC "* %s" */
@@ -40,7 +40,7 @@ static void remove_line(struct TextLine **list, struct TextLine *line)
             ;
         prev->next = prev->next->next;
     }
-    PoolFree((int32_t)line, TEXT_LINE_SIZE, TextListPool);
+    PoolFree(line, TEXT_LINE_SIZE, (struct MemPool *)TextListPool);  /* pod_vars.h: uint8_t * */
 }
 
 /*
@@ -67,32 +67,32 @@ void DeleteCharacterMenu(void)
 
     ClearTextArea(1, 1, 0x26, 0x16);
     CharacterSource = 1;
-    ListCharacterFiles((uint8_t *)&v.names, (uint8_t *)&v.files, 1);
+    ListCharacterFiles(&v.names, &v.files, 1);
     if (v.names == NULL)
         return;
     v.line = v.names;
     v.selected = 0;
     for (v.line = v.names; v.line != NULL; v.line = v.line->next) {
         if (IsNameInParty(v.line->text))
-            strcpy(v.line->text, (char *)FormatText((int32_t)FmtInParty2, v.line));
+            strcpy(v.line->text, FormatText(FmtInParty2, v.line->text));
     }
 
     do {
         v.redraw = 1;
         MenuInitEntries(1);
-        choice = ListMenu((int32_t)DeleteTitleText, (int32_t)DeleteMenuText, 1, 2, 0x26, 0x16,
-                          (struct Player *)v.names, 1, 0,
-                          &v.redraw, (uint8_t *)&v.selected, (uint8_t *)&v.line);
+        choice = ListMenu(DeleteTitleText, DeleteMenuText, 1, 2, 0x26, 0x16,
+                          v.names, 1, 0,
+                          &v.redraw, &v.selected, &v.line);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             choice = DELETE_EXIT;
         if (choice != DELETE_CHOSEN)
             continue;
-        strcpy(v.question, (char *)FormatText((int32_t)FmtDeleteForever,
+        strcpy(v.question, FormatText(FmtDeleteForever,
                    v.line->text + (v.line->text[0] == MARK_IN_PARTY ? 2 : 0)));
         if (!ASK_YES_NO(v.question, 0) || !ASK_YES_NO(MsgDeleteSure, 0))
             continue;
-        file = (struct TextLine *)MenuEntryAt(v.selected, (uint8_t *)v.files);
-        TryLoadFile(GROUP_SAVE_DISK, (int32_t)file, FILE_DELETE, NULL);
+        file = MenuEntryAt(v.selected, v.files);
+        TryLoadFile(GROUP_SAVE_DISK, file->text, FILE_DELETE, NULL);
         remove_line(&v.names, v.line);
         remove_line(&v.files, file);
     } while (choice != DELETE_EXIT && v.names != NULL);

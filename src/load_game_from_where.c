@@ -58,13 +58,13 @@ static void load_game_from_where(char *extension)
         int16_t even;                /* puts the structure on an even address */
     } scan;
     char path[41];
-    uint8_t *name;
+    char *name;
     char *dot;
     uint8_t choice, entry, count;
 
     ClearTextArea(1, 1, 0x26, 0x16);
     MenuInitEntries(2);
-    choice = ChooseMenu((int32_t)LoadFromWhereTitle, SourceMenuText, 0, 0);
+    choice = ChooseMenu(LoadFromWhereTitle, SourceMenuText, 0, 0);
     switch (choice) {
     case FROM_POOLS:
         CharacterSource = SOURCE_SAVED_GAME;
@@ -82,28 +82,28 @@ static void load_game_from_where(char *extension)
         break;
     }
 
-    SetMem((uint8_t *)scan.found, SLOT_COUNT, 0);
-    FormatTo((int32_t)path, (int32_t)FmtSaveName, (int32_t)SaveNameBase);
-    SetFileExtension((uint8_t *)path, (int32_t)extension, 1);
+    SetMem(scan.found, SLOT_COUNT, 0);
+    FormatTo(path, FmtSaveName, SaveNameBase);
+    SetFileExtension(path, extension, 1);
 
     if (CharacterSource == SOURCE_IMPORT) {
         ImportPath = SecretSavePath;
-        if (!ScanDiskDirFirst(0, (int32_t)ImportPath, (int32_t)extension, 1, 0)) {
+        if (!ScanDiskDirFirst(0, ImportPath, extension, 1, 0)) {
             MenuInitEntries(1);
-            if (ChooseMenu((int32_t)MsgInsertSecretDisk, (uint8_t *)OkExitMenu, 0, 0) == 1)
+            if (ChooseMenu(MsgInsertSecretDisk, OkExitMenu, 0, 0) == 1)
                 return;
             ImportPath = SecretSaveDiskPath;
-            ScanDiskDirFirst(0, (int32_t)ImportPath, (int32_t)extension, 1, 0);
+            ScanDiskDirFirst(0, ImportPath, extension, 1, 0);
         }
     } else {
         if (!RequestSaveDisk())
             return;
-        ScanDiskDirFirst('S', 0, (int32_t)extension, 1, 0);
+        ScanDiskDirFirst('S', 0, extension, 1, 0);
     }
 
     /* the slots that hold a saved game */
-    while ((name = (uint8_t *)ScanDirNextFiltered(&scan.is_dir)) != NULL) {
-        if (IsPrefixNoCase((uint8_t *)SaveNamePrefix, name) &&
+    while ((name = ScanDirNextFiltered(&scan.is_dir)) != NULL) {
+        if (IsPrefixNoCase(SaveNamePrefix, name) &&
             (int8_t)name[NAME_SLOT_POS] >= FIRST_SLOT && (int8_t)name[NAME_SLOT_POS] <= LAST_SLOT)
             scan.found[(int8_t)name[NAME_SLOT_POS] - FIRST_SLOT] = 1;
     }
@@ -123,7 +123,7 @@ static void load_game_from_where(char *extension)
         return;                           /* no saved game */
 
     do {
-        choice = ChooseMenu((int32_t)LoadWhichGameTitle, SaveSlotMenu, 0, 0);
+        choice = ChooseMenu(LoadWhichGameTitle, SaveSlotMenu, 0, 0);
         if (SpecialChoiceFlag && choice == KEY_ESC)
             SaveSlotLetter = KEY_ESC;
         else
@@ -136,14 +136,14 @@ static void load_game_from_where(char *extension)
         return;
 
     /* the slot letter goes just before the extension */
-    dot = (char *)FindCharPtr((uint8_t *)path, '.');
+    dot = FindCharPtr(path, '.');
     path[dot - path - 1] = SaveSlotLetter;
     ClearStatusLine();
-    PrintAt(0, 0x18, 10, 0, (int32_t)MsgLoading2);
+    PrintAt(0, 0x18, 10, 0, MsgLoading2);
     GameJustLoaded = 1;
     switch (CharacterSource) {
-    case SOURCE_SAVED_GAME: LoadSavedGame((int32_t)path); break;
-    case SOURCE_IMPORT:     LoadImportParty((int32_t)path); break;
+    case SOURCE_SAVED_GAME: LoadSavedGame(path); break;
+    case SOURCE_IMPORT:     LoadImportParty(path); break;
     }
     FlushKeys();
     ClearStatusLine();

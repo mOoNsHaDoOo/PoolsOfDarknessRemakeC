@@ -30,7 +30,7 @@ void PlayTitleIntro(void)
     HidePointer();
     for (scene = 0; scene <= 9; scene++) {
         /* scene 0: the title picture, then the intro pictures 1-9 */
-        ShowFullPicture(scene != 0 ? (int32_t)NameIntro : (int32_t)NameTitle2, MaxWord(1, scene), 1, 1);
+        ShowFullPicture(scene != 0 ? NameIntro : NameTitle2, MaxWord(1, scene), 1, 1);
         key = WaitKeyTimeout(10);
         if (key == KEY_ESC) {
             ShowPointer();

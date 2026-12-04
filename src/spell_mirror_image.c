@@ -18,5 +18,5 @@ void SpellMirrorImage(void)
 
     param = (uint8_t)(RollDice(1, 4) << 5);
     param |= (uint8_t)SpellCasterLevel(CastingSpell, 1);
-    ApplySpellToTargets(CastingSpell, param, 0, 0, 0, (int32_t)MsgIsDuplicated);
+    ApplySpellToTargets(CastingSpell, param, 0, 0, 0, MsgIsDuplicated);
 }

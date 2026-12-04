@@ -13,5 +13,5 @@ extern __far char MsgInvisibleToAnimals[]; /* $42714 */
  */
 void SpellInvisibilityToAnimals(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgInvisibleToAnimals);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgInvisibleToAnimals);
 }

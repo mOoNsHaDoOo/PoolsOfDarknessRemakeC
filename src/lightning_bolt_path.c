@@ -39,7 +39,7 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
     int16_t prev_x = (int16_t)getreg(REG_D5);
     int16_t prev_y = (int16_t)getreg(REG_D6);
     struct BoltCell c;
-    struct MapLine bolt, back;
+    struct Line bolt, back;
     int16_t caster_x, caster_y;
     int16_t start_x, start_y;
     uint16_t left;
@@ -62,12 +62,12 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
     dir = 1;
 
     while (left != 0) {
-        ClearMem((int32_t)&bolt, sizeof(bolt));
+        ClearMem(&bolt, sizeof(bolt));
         bolt.x0 = start_x;
         bolt.y0 = start_y;
         bolt.x1 = (start_x - caster_x) * dir * left + start_x;
         bolt.y1 = (start_y - caster_y) * dir * left + start_y;
-        LineInit((uint8_t *)&bolt);
+        LineInit(&bolt);
         do {
             from_x = (int8_t)bolt.x;
             from_y = (int8_t)bolt.y;
@@ -76,10 +76,10 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
                 do {
                     prev_x = bolt.x;
                     prev_y = bolt.y;
-                    more = LineStep((uint8_t *)&bolt);
+                    more = LineStep(&bolt);
                     CombatMapCell(bolt.x, bolt.y, &c.occupant, &c.cell);
                 } while (more && (c.occupant == 0 || c.occupant == c.last_occupant) &&
-                         c.cell != 0 && CombatTileInfo[c.cell].move_cost <= 1 && bolt.steps < left);
+                         c.cell != 0 && CombatTileInfo[c.cell].move_cost <= 1 && bolt.length < left);
             }
             if (c.cell == 0)
                 left = 0;
@@ -97,28 +97,28 @@ void LightningBoltPath(int16_t length, int16_t damage, int16_t can_rebound)
                 start_x = bolt.x;
                 start_y = bolt.y;
                 dir = -1;
-                ClearMem((int32_t)&back, sizeof(back));
+                ClearMem(&back, sizeof(back));
                 back.x0 = start_x;
                 back.y0 = start_y;
                 back.x1 = caster_x;
                 back.y1 = caster_y;
-                LineInit((uint8_t *)&back);
-                while (LineStep((uint8_t *)&back))
+                LineInit(&back);
+                while (LineStep(&back))
                     ;
-                if ((int8_t)can_rebound && back.steps <= 8)
-                    bolt.steps *= 2;
+                if ((int8_t)can_rebound && back.length <= 8)
+                    bolt.length *= 2;
                 can_rebound = 0;
             }
 
             /* every stop costs at least 2 half cells */
-            run = bolt.steps - run;
+            run = bolt.length - run;
             if (run < 2)
                 run = 2;
             if (run < left)
                 left -= run;
             else
                 left = 0;
-            run = bolt.steps;
+            run = bolt.length;
         } while (left != 0 && !(CombatTileInfo[c.cell].move_cost > 1 && GameVars->dungeon_area == 1));
     }
     AreaSpell = 0;
@@ -161,5 +161,5 @@ void SpellLightningBolt(void)
  */
 void SpellSlow(void)
 {
-    CounterEffectOnSide(EF_HASTENED, IsPartySide(CurrentPlayer), (int32_t)MsgIsSlowed);
+    CounterEffectOnSide(EF_HASTENED, IsPartySide(CurrentPlayer), MsgIsSlowed);
 }

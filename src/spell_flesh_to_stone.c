@@ -24,7 +24,7 @@ void SpellFleshToStone(void)
     DamageType = DAMAGE_PETRIFY;
     target = FirstSpellTarget;
     DamageAmount = 0xff;
-    TriggerEvent(9, (uint8_t *)&target);
+    TriggerEvent(9, &target);
     if (DamageAmount != 0 && !SavingThrow(target, SAVE_VS_SPELL, 0))
-        KnockOut(target, STATUS_PETRIFIED, (int32_t)MsgTurnedToStone3);
+        KnockOut(target, STATUS_PETRIFIED, MsgTurnedToStone3);
 }

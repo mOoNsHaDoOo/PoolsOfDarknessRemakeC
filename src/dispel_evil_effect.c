@@ -32,10 +32,10 @@ void DispelEvilEffect(struct Player *pl, struct Effect *ef, int16_t removing)
     ActionTarget = pl->turn->target;
     failed = !SavingThrow(ActionTarget, SAVE_VS_SPELL, 0);
     if (failed & (ActionTarget->creature_flags & CREATURE_EVIL)) {
-        KnockOut(ActionTarget, STATUS_GONE, (int32_t)MsgIsDispelled);
+        KnockOut(ActionTarget, STATUS_GONE, MsgIsDispelled);
         RemoveEffect(pl, EF_DISPELLING_EVIL, NULL);
         RemoveEffect(pl, EF_DISPEL_EVIL_HIT, NULL);
     } else {
-        PlayerMessage(ActionTarget, (uint8_t *)MsgResistsDispelEvil, 10, 1);
+        PlayerMessage(ActionTarget, MsgResistsDispelEvil, 10, 1);
     }
 }

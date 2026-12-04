@@ -220,15 +220,15 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
     /* a party member detecting magic marks the magic and cursed items */
     magic_seen = 0;
     for (pl = PartyList; pl != NULL && !magic_seen; pl = pl->next) {
-        if (FindEffect(pl, EF_DETECTING_MAGIC, (uint8_t *)&effect))
+        if (FindEffect(pl, EF_DETECTING_MAGIC, &effect))
             magic_seen = 1;
     }
     if (magic_seen && (it->bonus > 0 || it->save_bonus > 0 || it->cursed))
-        StrCat((int32_t)it->name, (int32_t)MsgMagicMark);
+        StrCat(it->name, MsgMagicMark);
 
     if (it->quantity > 0 && it->type != IT_SPELL_HOLDER) {
-        StrCat((int32_t)it->name, ByteToText(it->quantity));
-        StrCat((int32_t)it->name, (int32_t)MsgQuantitySpace);
+        StrCat(it->name, ByteToText(it->quantity));
+        StrCat(it->name, MsgQuantitySpace);
     }
 
     /* bit n-1 of known: word n is present and identified */
@@ -243,14 +243,14 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
         if (!((known >> (n - 1)) & 1))
             continue;
         if (it->type == IT_SPELL_HOLDER && n == 2) {
-            strcpy(count, (char *)FormatText((int32_t)FmtItemCount, (uint16_t)it->quantity));
-            strcpy(it->name, (char *)FormatText((int32_t)FmtItemWord1, it->name, count));
+            strcpy(count, FormatText(FmtItemCount, (uint16_t)it->quantity));
+            strcpy(it->name, FormatText(FmtItemWord1, it->name, count));
         } else {
-            strcpy(it->name, (char *)FormatText((int32_t)FmtItemWord2, it->name,
+            strcpy(it->name, FormatText(FmtItemWord2, it->name,
                                                 ItemNameWords[it->name_word[n - 1]]));
         }
         if (it->quantity < 2 || plural) {
-            StrCat((int32_t)it->name, (int32_t)MsgWordSpace1);
+            StrCat(it->name, MsgWordSpace1);
         } else if ((1 << (n - 1)) == known ||
                    (n == 1 && known > 4) ||
                    (n == 1 && it->type == IT_SPELL_HOLDER) ||
@@ -258,13 +258,13 @@ void PrintItemName(int16_t unused_hi, int16_t unused_lo, struct Item *it, int16_
                    (n == 3 && (it->type == 0x37 || it->type == 0x1e || it->type == 5 ||
                                it->type == 7 || it->type == 0xc) &&
                     it->name_word[2] != 0x5d)) {
-            StrCat((int32_t)it->name, (int32_t)MsgPluralSpace);
+            StrCat(it->name, MsgPluralSpace);
             plural = 1;
         } else {
-            StrCat((int32_t)it->name, (int32_t)MsgWordSpace2);
+            StrCat(it->name, MsgWordSpace2);
         }
     }
 
     if ((int8_t)print)
-        PrintAt((uint8_t)column, (uint8_t)row, 10, 0, (int32_t)it->name);
+        PrintAt((uint8_t)column, (uint8_t)row, 10, 0, it->name);
 }

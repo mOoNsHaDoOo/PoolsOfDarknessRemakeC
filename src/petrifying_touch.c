@@ -34,5 +34,5 @@ void EffectPetrifyingTouch(struct Player *pl, struct Effect *ef, int16_t removin
         return;
     ActionTarget = pl->turn->target;
     if (!SavingThrow(ActionTarget, SAVE_VS_PETRIFY, 0))
-        KnockOut(ActionTarget, STATUS_PETRIFIED, (int32_t)MsgTurnedToStone2);
+        KnockOut(ActionTarget, STATUS_PETRIFIED, MsgTurnedToStone2);
 }

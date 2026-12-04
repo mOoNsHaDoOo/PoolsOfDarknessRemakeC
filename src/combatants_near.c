@@ -66,7 +66,7 @@ int8_t CombatantsNear(struct Player *pl, int16_t range, int16_t own_side)
         for (i = 1; i <= found; i++) {
             if (COMBATANT(AreaFound[i - 1].combatant)->combat_side == side) {
                 count++;
-                CopyBytes((Player *)&AreaFound[i - 1], (Player *)&AreaFound[count - 1], 4);
+                CopyBytes(&AreaFound[i - 1], &AreaFound[count - 1], 4);
             }
         }
         found = count;
@@ -90,7 +90,7 @@ int8_t CombatantDistance(struct Player *pl, struct Player *target)
     uint8_t size, i, distance;
     int8_t x, y;
 
-    CopyBytes((Player *)&TargetX, (Player *)saved, 4);   /* sic: TargetX .. AreaSpell */
+    CopyBytes(&TargetX, saved, 4);   /* sic: TargetX .. AreaSpell */
     Combatants.map->sight_through = 1;
     size = CombatantSize(pl);
     y = CombatantY(pl);
@@ -101,7 +101,7 @@ int8_t CombatantDistance(struct Player *pl, struct Player *target)
     while (COMBATANT(AreaFound[i - 1].combatant) != target && i < AreaCount)
         i++;
     distance = AreaFound[i - 1].distance / 2;
-    CopyBytes((Player *)saved, (Player *)&TargetX, 4);
+    CopyBytes(saved, &TargetX, 4);
     return (int8_t)distance;
 }
 
@@ -129,7 +129,7 @@ int8_t CombatGuard(struct Player *pl)
 
     if (!pl->turn->forced_flee) {
         pl->turn->guarding = 1;
-        ShowStatus((int32_t)MsgGuarding);
+        ShowStatus(MsgGuarding);
     }
     return result;
 }

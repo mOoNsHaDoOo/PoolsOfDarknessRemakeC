@@ -98,10 +98,10 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
     paper = PAPER(WIN_COLOURS);
     char_width = (WIN_COLOURS & NARROW_FONT) ? 2 : 4;
     VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
-              (uint8_t *)&bottom, (uint8_t *)&right);
+              &bottom, &right);
     if (prompt != NULL) {
         FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, (int8_t)paper);
-        PrintAtColour(WIN_Y, WIN_X + VIRTUAL_X0, WIN_COLOURS, (int32_t)FmtString2, prompt);
+        PrintAtColour(WIN_Y, WIN_X + VIRTUAL_X0, WIN_COLOURS, FmtString2, prompt);
     }
     text_x = WIN_X + char_width + VIRTUAL_X0;
     if (prompt != NULL)
@@ -109,7 +109,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
     else
         text_x += x_offset;
     if (preset) {
-        PrintAtColour(WIN_Y, text_x, WIN_COLOURS, (int32_t)FmtStringSpace, buffer);
+        PrintAtColour(WIN_Y, text_x, WIN_COLOURS, FmtStringSpace, buffer);
         length = -1;
     } else {
         *end = 0;
@@ -155,14 +155,14 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
         case KEY_DELETE:
             if (preset) {
                 /* erase the preset answer */
-                PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, (int32_t)FmtSpaces2,
+                PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, FmtSpaces2,
                               (int16_t)strlen(buffer) + 1);
                 *end = 0;
                 length = 0;
                 preset = 0;
             }
             if (length > 0) {
-                PrintAtColour(WIN_Y, length * char_width + text_x, WIN_COLOURS, (int32_t)TextSpace);
+                PrintAtColour(WIN_Y, length * char_width + text_x, WIN_COLOURS, TextSpace);
                 length--;
                 *--end = 0;
             }
@@ -173,7 +173,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
                 break;
             }
             if (preset) {
-                PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, (int32_t)FmtSpaces22,
+                PrintAtColour(WIN_Y, text_x - char_width, WIN_COLOURS, FmtSpaces22,
                               (int16_t)strlen(buffer) + 1);
                 length = 0;
                 preset = 0;
@@ -183,7 +183,7 @@ int8_t InputString(char *prompt, char *buffer, int16_t max_len, int16_t x_offset
             length++;
             break;
         }
-        PrintAtColour(WIN_Y, text_x, WIN_COLOURS, (int32_t)FmtStringSpace2, buffer);
+        PrintAtColour(WIN_Y, text_x, WIN_COLOURS, FmtStringSpace2, buffer);
     } while (editing);
     return accepted;
 }
@@ -206,10 +206,10 @@ int16_t InputNumber(int16_t min, int16_t max, char *prompt, int16_t first_arg)
     for (rest = -Abs(max); rest <= -10; rest /= 10)
         digits++;
     if (prompt != NULL)
-        FormatTo((int32_t)prompt_text, (int32_t)FmtNumberPrompt, prompt, &first_arg);
+        FormatTo(prompt_text, FmtNumberPrompt, prompt, &first_arg);
     for (;;) {
         typed[0] = 0;
-        if (!InputString(prompt != NULL ? (int32_t)prompt_text : 0, typed, digits, first_arg))
+        if (!InputString(prompt != NULL ? prompt_text : NULL, typed, digits, first_arg))
             return min - 1;
         value = ParseInt(typed);
         if (value >= min && value <= max)
@@ -312,12 +312,12 @@ void PrintMessageV(char *format, uint8_t *args)
     int16_t bottom, right;
 
     VirtualOffsetToPixel(WIN_Y, MESSAGE_RIGHT - WIN_X, MESSAGE_HEIGHT, 0,
-              (uint8_t *)&bottom, (uint8_t *)&right);
+              &bottom, &right);
     FillRect(WIN_Y, WIN_X + VIRTUAL_X0, bottom, right, PAPER(WIN_COLOURS));
-    FormatTo((int32_t)text, (int32_t)FmtMessage, format, args);
+    FormatTo(text, FmtMessage, format, args);
     text[MESSAGE_COLUMNS - (WIN_X >> 1)] = 0;
-    PrintAtColour(WIN_Y, MESSAGE_CENTRE - (int16_t)strlen((char *)text) * 2, WIN_COLOURS,
-                  (int32_t)text);
+    PrintAtColour(WIN_Y, MESSAGE_CENTRE - (int16_t)strlen(text) * 2, WIN_COLOURS,
+                  text);
 }
 
 /*
@@ -328,7 +328,7 @@ void PrintMessage(char *format, ...)
     va_list args;
 
     va_start(args, format);
-    PrintMessageV(format, (uint8_t *)args);
+    PrintMessageV(format, args);
 }
 
 /*
@@ -341,7 +341,7 @@ void PrintMessageNoWait(char *format, ...)
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, (uint8_t *)args);
+    PrintMessageV(format, args);
 }
 
 /*
@@ -355,7 +355,7 @@ void PrintMessageWait(char *format, ...)
 
     va_start(args, format);
     SelectDrawBuffer(1);
-    PrintMessageV(format, (uint8_t *)args);
+    PrintMessageV(format, args);
     if (MessageBeepFlag)
         Beep();
     if (WaitPointerImage >= 0)
@@ -383,7 +383,7 @@ int16_t MessageAskYesNo(char *format, ...)
 
     SelectDrawBuffer(1);
     if (format != NULL)
-        PrintMessageV(format, (uint8_t *)args);
+        PrintMessageV(format, args);
     Beep();
     FlushInput();
     for (;;) {
@@ -402,7 +402,7 @@ int16_t MessageAskYesNo(char *format, ...)
         }
         clicked = (int8_t)GetMouseClick(MOUSE_BUTTONS, (uint8_t *)&row, (uint8_t *)&column);
         /* the pointer position in characters of the message window */
-        VirtualDistance(WIN_Y, WIN_X + VIRTUAL_X0, row, column, (uint8_t *)&row, (uint8_t *)&column);
+        VirtualDistance(WIN_Y, WIN_X + VIRTUAL_X0, row, column, &row, &column);
         inside = (row >= 0 && row < 4 && column >= 0 && column < 0xa0 - WIN_X);
         if (clicked) {
             answer = inside;
@@ -444,7 +444,7 @@ void FadePalette(uint8_t *from, uint8_t *to, int16_t steps)
             vb = (b != NULL) ? *b++ : 0;
             *out++ = (uint8_t)((int16_t)((vb - va) * step) / steps + va);
         }
-        SetPalette((int32_t)palette);
+        SetPalette(palette);
         while (GetTicks() <= tick)
             ;
         tick++;
@@ -586,15 +586,15 @@ int32_t NoteDuration(int16_t code)
  */
 int32_t ReadMusicFile(int16_t file)
 {
-    FileRead(file, (int32_t)&SongLibrary, sizeof(SongLibrary));
-    FileRead(file, (int32_t)SongOffsets, (SongLibrary.song_count + 1) * 2);
+    FileRead(file, &SongLibrary, sizeof(SongLibrary));
+    FileRead(file, SongOffsets, (SongLibrary.song_count + 1) * 2);
     if (MusicBuffer == NULL) {
-        MusicBuffer = (uint8_t *)AllocBlockShort(SongOffsets[SongLibrary.song_count]);
+        MusicBuffer = AllocBlockShort(SongOffsets[SongLibrary.song_count]);
         if (MusicBuffer == NULL) {
-            ShowError((int32_t)MsgNoMemoryMLoad);
+            ShowError(MsgNoMemoryMLoad);
             return 0;
         }
     }
-    return (int16_t)(FileRead(file, (int32_t)MusicBuffer, SongOffsets[SongLibrary.song_count])
+    return (int16_t)(FileRead(file, MusicBuffer, SongOffsets[SongLibrary.song_count])
                   == (int16_t)SongOffsets[SongLibrary.song_count]);
 }

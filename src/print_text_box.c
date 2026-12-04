@@ -61,7 +61,7 @@ void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int1
     }
 
     start = 0;
-    last = StrLength((int32_t)s) - 1;
+    last = StrLength(s) - 1;
     if (last < 0)
         return;
     do {
@@ -117,6 +117,6 @@ void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int1
  */
 void PrintSpacesAt(int16_t column, int16_t row, int16_t colour, int16_t count)
 {
-    PrintAt((uint8_t)column, (uint8_t)row, (uint8_t)colour, (uint8_t)colour, (int32_t)FmtSpaces,
+    PrintAt((uint8_t)column, (uint8_t)row, (uint8_t)colour, (uint8_t)colour, FmtSpaces,
             (uint16_t)(uint8_t)count);
 }

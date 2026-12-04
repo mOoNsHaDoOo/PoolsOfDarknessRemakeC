@@ -97,7 +97,7 @@ void ModifyCharacter(void)
         CurrentPlayer->experience != START_XP_2 &&
         CurrentPlayer->experience != START_XP_3 &&
         GetProgramArg(3) != (char *)ModifyCheatWord) {              /* sic */
-        ShowMessageLine((int32_t)FmtCannotModify, 4, 0, CurrentPlayer->name, MsgCannotBeModified);
+        ShowMessageLine(FmtCannotModify, 4, 0, CurrentPlayer->name, MsgCannotBeModified);
         return;
     }
 
@@ -120,7 +120,7 @@ void ModifyCharacter(void)
         if (ModifyField != MODIFY_NAME) {
             SetModifyFieldClicked(0);
             MenuInitEntries(5);
-            choice = ModifyMenuChoice((int32_t)ModifyTitle, (int32_t)ModifyMenuText, 1, 0);
+            choice = ModifyMenuChoice(ModifyTitle, ModifyMenuText, 1, 0);
             if (ModifyFieldClicked()) {
                 /* a click on another field of the sheet selects it */
                 DrawModifyField(0, ModifyField);

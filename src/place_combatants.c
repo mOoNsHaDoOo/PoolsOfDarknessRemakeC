@@ -61,8 +61,8 @@ void InitCombatants(void)
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         RecalcStats(pl);
         n++;
-        PoolAlloc((uint8_t *)&pl->turn, sizeof(struct CombatTurn), &CombatTurnPool);
-        SetMem((uint8_t *)pl->turn, sizeof(struct CombatTurn), 0);
+        PoolAlloc(&pl->turn, sizeof(struct CombatTurn), &CombatTurnPool);
+        SetMem(pl->turn, sizeof(struct CombatTurn), 0);
         if (n > GameVars->party_count)
             pl->turn->not_party = 1;
         pl->turn->facing = CombatFacingOfDir[PartyFacing / 2];
@@ -409,7 +409,7 @@ void StartCombat(void)
     GameMode = GM_EXPLORE;
     ClearStatusLine();
     GameMode = GM_COMBAT;
-    PrintAt(0, 0x18, 10, 0, (int32_t)MsgBattleBegins);
+    PrintAt(0, 0x18, 10, 0, MsgBattleBegins);
     MagicOn = 0;
     CombatRound = 0;
     CombatEndRound = 15;
@@ -417,7 +417,7 @@ void StartCombat(void)
     BodyCount = 0;
     CloudList = NULL;
     LastThrownItem = NULL;
-    ClearMem((int32_t)&Bodies[1], 8 * sizeof(struct Body));
+    ClearMem(&Bodies[1], 8 * sizeof(struct Body));
     GameVars->attacked_friendly = 0;
     LoadCombatBackdrop();
     FlushKeyboard();
@@ -431,7 +431,7 @@ void StartCombat(void)
     SetCurrentPicture(NULL);
     for (pl = PartyList; pl != NULL; pl = pl->next) {
         pl->turn->turned_undead = 0;
-        TriggerEvent(EVENT_COMBAT_TURN, (uint8_t *)&pl);
+        TriggerEvent(EVENT_COMBAT_TURN, &pl);
     }
     ComputeEnemyStrength();
     UnusedCombatFlag1 = 0;

@@ -13,5 +13,5 @@ extern __far char MsgIsBlind[];         /* $414BC */
  */
 void SpellCauseBlindness(void)
 {
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgIsBlind);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgIsBlind);
 }

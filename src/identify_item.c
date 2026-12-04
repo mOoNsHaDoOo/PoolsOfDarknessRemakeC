@@ -25,7 +25,7 @@ extern __far char FmtLooksLike[];        /* $3333D */
 
 static void show_box(char *text)
 {
-    PrintTextBox(1, 0x15, 0x26, 0x16, 4, 0, 1, (uint8_t *)text);
+    PrintTextBox(1, 0x15, 0x26, 0x16, 4, 0, 1, text);
 }
 
 /*
@@ -42,9 +42,9 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
         return;
     }
     PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer, item, 0, 0, 0, 0);
-    show_box((char *)FormatText((int32_t)FmtIdentifyOffer, item));
+    show_box(FormatText(FmtIdentifyOffer, item));
     /* (the original pushes one more word, 1, that AskYesNo ignores) */
-    if (AskYesNo((uint8_t *)MsgIsItADeal)) {
+    if (AskYesNo(MsgIsItADeal)) {
         platinum = CurrentPlayer->platinum;
         if (platinum >= IDENTIFY_PRICE) {
             paid = 1;
@@ -54,18 +54,18 @@ void IdentifyItem(struct Item *item, uint8_t *redraw)
             CurrentPlayer->platinum = 0;
             PooledMoney[COIN_PLATINUM] -= IDENTIFY_PRICE - platinum;
         } else {
-            ShowStatus((int32_t)MsgNotEnoughMoney);
+            ShowStatus(MsgNotEnoughMoney);
             WaitShort();
         }
     }
     if (paid) {
         if ((item->ident_flags & UNIDENTIFIED) == 0) {
-            show_box((char *)FormatText((int32_t)FmtNothingNew, item));
+            show_box(FormatText(FmtNothingNew, item));
         } else {
             item->ident_flags &= ~UNIDENTIFIED;
             PrintItemName((int16_t)((uint32_t)SheetPlayer >> 16), (int16_t)(uint32_t)SheetPlayer,
                           item, 0, 0, 0, 0);
-            show_box((char *)FormatText((int32_t)FmtLooksLike, item));
+            show_box(FormatText(FmtLooksLike, item));
             *redraw = 1;
         }
     }

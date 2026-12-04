@@ -25,12 +25,12 @@ void SpellSlowPoison(void)
         FirstSpellTarget = NULL;
         return;
     }
-    if (FindEffect(target, EF_POISONED, (uint8_t *)&found)) {
+    if (FindEffect(target, EF_POISONED, &found)) {
         if (target->hp == 0)
             target->hp = 1;
         target->status = STATUS_OKAY;
         target->active = 1;
-        ApplySpellToTargets(CastingSpell, 0xff, 1, 0, 0, (int32_t)MsgSlowPoisonAffected);
+        ApplySpellToTargets(CastingSpell, 0xff, 1, 0, 0, MsgSlowPoisonAffected);
         AddEffect(target, EF_SLOW_POISON, 10, 0xff, 1);
     }
 }

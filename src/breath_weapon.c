@@ -55,7 +55,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
     uint8_t dir;
     uint8_t i;
     char kind[21];
-    uint8_t *text;
+    char *text;
     int8_t tx, ty;
 
     AreaSpell = 1;
@@ -101,7 +101,7 @@ void BreathWeapon(struct Player *monster, struct Effect *breath)
                 TargetsChosen = 0;
         }
         if (SpellTargetCount != 0 && TargetsChosen) {
-            text = (uint8_t *)FormatText((int32_t)MsgBreathes, kind);
+            text = FormatText(MsgBreathes, kind);
             PlayerMessage(monster, text, 10, 1);
             dir = DirectionToward(monster, FirstSpellTarget);
             ShowCombatantPanel(monster);

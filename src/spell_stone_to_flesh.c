@@ -44,9 +44,9 @@ void SpellStoneToFlesh(void)
         target->status = STATUS_OKAY;
         target->active = 1;
         target->hp = 1;
-        PlayerMessage(target, (uint8_t *)MsgNoLongerStatue, 10, 0);
+        PlayerMessage(target, MsgNoLongerStatue, 10, 0);
         if (GameMode == GM_COMBAT)
             raise_body(target);
     }
-    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, (int32_t)MsgStoneToFlesh);
+    ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, MsgStoneToFlesh);
 }

@@ -69,7 +69,7 @@ void BodyGridClick(int16_t gadget, int16_t x, int16_t y)
     int16_t cell;
 
     DrawOnFrontScreen(1);
-    VirtualDistance(G_CENTRE, G_CENTRE, x, y, (uint8_t *)&grid_row, (uint8_t *)&grid_col);
+    VirtualDistance(G_CENTRE, G_CENTRE, x, y, &grid_row, &grid_col);
     BodyGridRow = grid_row / GRID_CELL;
     BodyGridCol = grid_col / GRID_CELL;
     cell = BodyGridRow * GRID_LINE + BodyGridCol;

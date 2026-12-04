@@ -17,15 +17,15 @@ uint8_t *GlibEntryAddr(void *glib, int16_t entry)
     struct GlibHeader header;
     int32_t offset;
 
-    MoveMem(glib, (uint8_t *)&header, sizeof(header));
+    MoveMem(glib, &header, sizeof(header));
     if (header.magic != GLIB_MAGIC) {
-        ShowError((int32_t)MsgLBIBaseBadLib);
+        ShowError(MsgLBIBaseBadLib);
         return NULL;
     }
     if (entry < 0 || entry >= header.count) {
-        ShowError((int32_t)MsgAddrInvalidItem, entry, header.count);
+        ShowError(MsgAddrInvalidItem, entry, header.count);
         return NULL;
     }
-    MoveMem((uint8_t *)&((struct GlibFile *)glib)->offsets[entry], (uint8_t *)&offset, 4);
+    MoveMem(&((struct GlibFile *)glib)->offsets[entry], &offset, 4);
     return (uint8_t *)glib + offset;
 }

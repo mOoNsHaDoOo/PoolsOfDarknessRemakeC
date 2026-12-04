@@ -46,7 +46,7 @@ void TrimMemorizedSpells(struct Player *pl)
     int8_t cls;
     uint8_t lvl;
 
-    ClearMem((int32_t)counts, sizeof(counts));
+    ClearMem(counts, sizeof(counts));
 
     for (i = 0; i <= MEMORIZED_SIZE - 1; i++) {
         if (pl->memorized[i] == 0 || (pl->memorized[i] & SPELL_SELECTED))
@@ -100,7 +100,7 @@ void DrainLevels(struct Player *pl, int16_t levels)
 
     if (pl == NULL)
         return;
-    PlayerMessage(pl, (uint8_t *)MsgGetsDrained, 10, 0);
+    PlayerMessage(pl, MsgGetsDrained, 10, 0);
     WaitShort();
 
     for (n = 1; n <= (uint8_t)levels; n++) {
@@ -160,7 +160,7 @@ void DrainLevels(struct Player *pl, int16_t levels)
             any_level = 1;
     }
     if (!any_level || pl->hp_max == 0)
-        KnockOut(pl, STATUS_GONE, (int32_t)MsgDiesFromDraining);
+        KnockOut(pl, STATUS_GONE, MsgDiesFromDraining);
     else if (pl->hp == 0)
-        KnockOut(pl, STATUS_UNCONSCIOUS, (int32_t)MsgCollapsesFromDraining);
+        KnockOut(pl, STATUS_UNCONSCIOUS, MsgCollapsesFromDraining);
 }

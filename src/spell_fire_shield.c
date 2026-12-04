@@ -33,25 +33,25 @@ void SpellFireShield(void)
             kind = (uint8_t)(RollDice(1, 2) - 1);
         } else {
             MenuInitEntries(1);
-            kind = ChooseMenu((int32_t)FireShieldTitle, FireShieldMenuText, 0, 0);
+            kind = ChooseMenu(FireShieldTitle, FireShieldMenuText, 0, 0);
         }
         switch (kind) {
         case SHIELD_HOT:
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_HOT_FLAMES,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, (uint8_t *)MsgHotShield);
+                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, MsgHotShield);
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_70,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, (uint8_t *)NoMsgHotShield);
+                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, NoMsgHotShield);
             done = 1;
             break;
         case SHIELD_COLD:
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_COLD_FLAMES,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, (uint8_t *)MsgColdShield);
+                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, MsgColdShield);
             ApplySpellEffect(CurrentPlayer, EF_FIRE_SHIELD_70,
-                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, (uint8_t *)NoMsgColdShield);
+                             SpellDuration(SPELL_FIRE_SHIELD), 0, 0, 0, 0, NoMsgColdShield);
             done = 1;
             break;
         default:
-            done = AskYesNo((uint8_t *)FireShieldQuitText);
+            done = AskYesNo(FireShieldQuitText);
             break;
         }
     } while (!done);

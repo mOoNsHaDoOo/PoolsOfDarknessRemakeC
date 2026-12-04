@@ -381,11 +381,11 @@ static int8_t name_is_unique(char *message)
     int8_t taken = 0;
 
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        if (StringsEqualNoCase((uint8_t *)pl->name, (uint8_t *)CurrentPlayer->name) && pl != CurrentPlayer)
+        if (StringsEqualNoCase(pl->name, CurrentPlayer->name) && pl != CurrentPlayer)
             taken = 1;
     }
     if (taken)
-        ShowMessageLine((int32_t)message, 4, 0, (int32_t)CurrentPlayer->name);
+        ShowMessageLine(message, 4, 0, CurrentPlayer->name);
     return (int8_t)!taken;
 }
 
@@ -394,7 +394,7 @@ static void name_close_gap(uint8_t at)
 {
     char *name = CurrentPlayer->name;
 
-    for (LoopCounter = at + 1; StrLength((int32_t)name) >= LoopCounter; LoopCounter++)
+    for (LoopCounter = at + 1; StrLength(name) >= LoopCounter; LoopCounter++)
         name[LoopCounter - 1] = name[LoopCounter];
 }
 
@@ -443,8 +443,8 @@ void EditCharacterName(void)
 
     switch (action) {
     case KEY_TYPED:
-        if (StrLength((int32_t)name) < NAME_MAX) {
-            for (LoopCounter = StrLength((int32_t)name) + 1; LoopCounter > NameCursor; LoopCounter--)
+        if (StrLength(name) < NAME_MAX) {
+            for (LoopCounter = StrLength(name) + 1; LoopCounter > NameCursor; LoopCounter--)
                 name[LoopCounter] = name[LoopCounter - 1];
             name[NameCursor] = (char)key;
             name[NAME_MAX] = '\0';
@@ -456,9 +456,9 @@ void EditCharacterName(void)
     case KEY_BACKSPACE:
         if (NameCursor > 0) {
             NameCursor--;
-            if (StrLength((int32_t)name) - 1 > NameCursor)
+            if (StrLength(name) - 1 > NameCursor)
                 name_close_gap(NameCursor);
-            else if (StrLength((int32_t)name) - 1 == NameCursor)
+            else if (StrLength(name) - 1 == NameCursor)
                 name[NameCursor] = '\0';
         }
         break;
@@ -478,25 +478,25 @@ void EditCharacterName(void)
         }
         break;
     case KEYPAD_UP:                 /* cursor right, wrapping */
-        if (StrLength((int32_t)name) > NameCursor)
+        if (StrLength(name) > NameCursor)
             NameCursor++;
         else
             NameCursor = 0;
         break;
     case KEYPAD_DOWN:               /* cursor left, wrapping */
         if (NameCursor == 0)
-            NameCursor = (uint8_t)StrLength((int32_t)name);
+            NameCursor = (uint8_t)StrLength(name);
         else
             NameCursor--;
         break;
     case KEYPAD_DELETE:
-        if (StrLength((int32_t)name) <= 0)
+        if (StrLength(name) <= 0)
             break;
-        if (StrLength((int32_t)name) - 1 < NameCursor)
+        if (StrLength(name) - 1 < NameCursor)
             break;
-        if (StrLength((int32_t)name) - 1 == NameCursor)
+        if (StrLength(name) - 1 == NameCursor)
             name[NameCursor] = '\0';
-        else if (StrLength((int32_t)name) != 0)
+        else if (StrLength(name) != 0)
             name_close_gap(NameCursor);
         break;
     }

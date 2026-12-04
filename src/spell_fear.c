@@ -38,12 +38,12 @@ void SpellFear(void)
     for (i = 1; i <= SpellTargetCount; i++) {
         target = SpellTargets[i];
         if (SavingThrow(target, SAVE_VS_SPELL, 0)) {
-            PlayerMessage(target, (uint8_t *)MsgFearUnaffected, 10, 1);
+            PlayerMessage(target, MsgFearUnaffected, 10, 1);
             continue;
         }
         ApplySpellEffect(target, EF_FRIGHTENED, SpellDuration(SPELL_FEAR), 0, 1, 1, 0,
-                         (uint8_t *)MsgFleesInTerror);
-        if (FindEffect(target, EF_FRIGHTENED, (uint8_t *)&found)) {
+                         MsgFleesInTerror);
+        if (FindEffect(target, EF_FRIGHTENED, &found)) {
             target->turn->forced_flee = 1;
             target->auto_control = 1;
             if (!(target->control & CONTROL_NPC))

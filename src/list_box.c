@@ -79,7 +79,7 @@ int16_t PickCharacterMenu(void)
     PartyListKeys = 1;
     do {
         MenuInitEntries(1);
-        choice = ChooseMenu((int32_t)PickMenuTitle, (uint8_t *)ChoiceMenuText, 1, 0);
+        choice = ChooseMenu(PickMenuTitle, ChoiceMenuText, 1, 0);
         if (SpecialChoiceFlag) {
             if (choice == KEY_ESC) {
                 choice = 1;
@@ -364,13 +364,13 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
             if (old_selected != selected && old_first + shift <= old_selected &&
                 old_first + lines > old_selected)
                 PrintAt(CELL(left), CELL(top) + (old_selected - old_first), COLOUR_NORMAL, 0,
-                        (int32_t)FmtListText1, old_text);
+                        FmtListText1, old_text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
                        shift * 4 + ORIGIN, ORIGIN, 0);
             if (old_selected != selected && selected >= first &&
                 first + lines - shift > selected)
                 PrintAt(CELL(left), CELL(top) + (selected - first), COLOUR_SELECTED, 0,
-                        (int32_t)FmtListText2, new_text);
+                        FmtListText2, new_text);
             offset = (lines - shift) * 4;
             entry = old_first + lines;
         } else {
@@ -379,13 +379,13 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
             if (old_selected != selected && old_selected >= old_first &&
                 old_first + lines - shift > old_selected)
                 PrintAt(CELL(left), CELL(top) + (old_selected - old_first), COLOUR_NORMAL, 0,
-                        (int32_t)FmtListText3, old_text);
+                        FmtListText3, old_text);
             ScrollArea(top, left, top + lines * 4, left + width * 4,
                        ORIGIN - shift * 4, ORIGIN, 0);
             if (old_selected != selected && first + shift <= selected &&
                 first + lines > selected)
                 PrintAt(CELL(left), CELL(top) + (selected - first), COLOUR_SELECTED, 0,
-                        (int32_t)FmtListText4, new_text);
+                        FmtListText4, new_text);
             offset = 0;
             entry = first;
             lines = shift;          /* only the new lines are drawn */
@@ -401,9 +401,9 @@ int16_t ListBoxScrollTo(int16_t first, int16_t selected, int16_t redraw, struct 
         ClearTextArea(CELL(left), CELL(top + offset), CELL(left) + width - 1, CELL(top + offset));
         if (selected != entry)
             PrintAt(CELL(left), CELL(top + offset), disabled ? COLOUR_SELECTED : COLOUR_NORMAL, 0,
-                    (int32_t)FmtListText5, text);
+                    FmtListText5, text);
         else
-            PrintAt(CELL(left), CELL(top + offset), COLOUR_SELECTED, 0, (int32_t)FmtListText6, text);
+            PrintAt(CELL(left), CELL(top + offset), COLOUR_SELECTED, 0, FmtListText6, text);
         offset += 4;
         entry++;
         if (first + lines <= entry)
@@ -449,14 +449,14 @@ void ListBoxClick(int16_t gadget, int16_t x, int16_t y)
     struct ListBox *box = CurrentListBox;
     int16_t row, column;
 
-    VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, (uint8_t *)&row, (uint8_t *)&column);
+    VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, &row, &column);
     if (ListBoxSelect((row >> 2) + box->first, 1, box) == 1 && box->activate != NULL) {
         if (box->activate())
             GadgetMessage(gadget, 0x14);
         return;
     }
     while (!GetMouseRelease((uint8_t *)&x, (uint8_t *)&y)) {
-        VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, (uint8_t *)&row, (uint8_t *)&column);
+        VirtualDistance(box->top + ORIGIN, box->left + ORIGIN, x, y, &row, &column);
         ListBoxSelect((row >> 2) + box->first, 0, box);
     }
 }
@@ -621,11 +621,11 @@ int16_t ListBoxSelect(int16_t n, int16_t clicked, struct ListBox *box)
             return 1;
         if (selected >= first && selected - first < lines && selected < count) {
             row = (selected - first) * 4 + top;
-            PrintAt(CELL(left), CELL(row), COLOUR_NORMAL, 0, (int32_t)FmtListText7,
+            PrintAt(CELL(left), CELL(row), COLOUR_NORMAL, 0, FmtListText7,
                     box->get_entry(selected, &disabled));
         }
         row = (n - first) * 4 + top;
-        PrintAt(CELL(left), CELL(row), COLOUR_SELECTED, 0, (int32_t)FmtListText8, text);
+        PrintAt(CELL(left), CELL(row), COLOUR_SELECTED, 0, FmtListText8, text);
         box->selected = n;
     }
     if (result == 0 && box->on_change != NULL)
@@ -677,7 +677,7 @@ int8_t RequestSaveDisk(void)
         }
         MenuInitEntries(1);
         ShowFrontScreen();
-        if (ChooseMenu((int32_t)MsgInsertSaveDisk, (uint8_t *)SaveDiskMenuText, 0, 0) == 1)
+        if (ChooseMenu(MsgInsertSaveDisk, SaveDiskMenuText, 0, 0) == 1)
             return 0;
     }
 }

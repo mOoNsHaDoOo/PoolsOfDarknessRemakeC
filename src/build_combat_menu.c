@@ -87,7 +87,7 @@ void BuildCombatMenu(struct Player *pl, uint8_t *choice)
             SetMenuMode(MENU_MODE_MOVING);
         else
             SetMenuMode(MENU_MODE_STILL);
-        *choice = CombatMenuChoice((int32_t)EmptyTitle3, (int32_t)CombatMenuText, 1, 0, rel_y, rel_x);
+        *choice = CombatMenuChoice(EmptyTitle3, CombatMenuText, 1, 0, rel_y, rel_x);
         if (SpecialChoiceFlag) {
             key = *choice;
             if (key == KEY_CTRL('A') || key == KEY_CTRL('Q') || key == KEY_CTRL('M') ||
@@ -121,7 +121,7 @@ void EndCombatRound(uint8_t *over)
     CombatRound++;
     ComputeEnemyStrength();
     for (pl = PartyList; pl != NULL; pl = pl->next) {
-        TriggerEvent(EVENT_ROUND_END, (uint8_t *)&pl);
+        TriggerEvent(EVENT_ROUND_END, &pl);
         CheckCombatantInCloud(pl, 0, 1);
         if (pl->status == STATUS_DYING) {
             pl->turn->rounds_below_zero++;
@@ -130,7 +130,7 @@ void EndCombatRound(uint8_t *over)
         }
     }
     if (BandageDying(0))
-        ShowStatus((int32_t)MsgTeammateDying);
+        ShowStatus(MsgTeammateDying);
     CountCombatSides();
     CenterView(Combatants.map->view_x + 3, Combatants.map->view_y + 3, 0xff, 8);
     if (SideCounts[0] == 0 || EnemySideCount == 0 || CombatRound >= CombatEndRound)

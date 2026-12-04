@@ -80,11 +80,11 @@ void TempleRaiseDead(void)
         bad_race = 1;
     if (!dead || bad_race) {
         if (bad_race)
-            go_on = TempleRefuse((int32_t)TempleCannotRaiseText);
+            go_on = TempleRefuse(TempleCannotRaiseText);
         else if (gone)
-            go_on = TempleRefuse((int32_t)TempleGoneText);
+            go_on = TempleRefuse(TempleGoneText);
         else
-            go_on = TempleRefuse((int32_t)TempleNotDeadText);
+            go_on = TempleRefuse(TempleNotDeadText);
     }
     if (go_on == 1 && dead && !bad_race && !gone) {
         FirstSpellTarget = pl;
@@ -98,15 +98,15 @@ void TempleRaiseDead(void)
  */
 void TempleNeutralizePoison(void)
 {
-    uint8_t found[4];
+    struct Effect *found;
     int8_t poisoned = 0;
     int8_t go_on = 1;
 
-    if (FindEffect(CurrentPlayer, EF_POISONED, found))
+    if (FindEffect(CurrentPlayer, EF_POISONED, &found))
         poisoned = 1;
     if (!poisoned)
-        go_on = TempleRefuse((int32_t)MsgNotPoisoned);
-    if (go_on == 1 && poisoned && FindEffect(CurrentPlayer, EF_POISONED, found)) {
+        go_on = TempleRefuse(MsgNotPoisoned);
+    if (go_on == 1 && poisoned && FindEffect(CurrentPlayer, EF_POISONED, &found)) {
         if (CurrentPlayer->hp == 0)
             CurrentPlayer->hp = 1;
         EffectAddSuppressed = 1;

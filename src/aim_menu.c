@@ -190,11 +190,11 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
     Combatants.map->sight_through = 1;
     from_y = CombatantY(aimer);
     from_x = CombatantX(aimer);
-    LineOfSight(from_x, from_y, (uint8_t *)&to_x, (int32_t)&to_y, (uint8_t *)&distance);
+    LineOfSight(from_x, from_y, &to_x, &to_y, &distance);
     Combatants.map->sight_through = saved_flag;
     distance >>= 1;
     if ((int8_t)attacking)
-        PrintAt(0, 0x17, 10, 0, FormatText((int32_t)FmtRangeValue, AimRangeLabel, distance));
+        PrintAt(0, 0x17, 10, 0, FormatText(FmtRangeValue, AimRangeLabel, distance));
 
     SetMem(MenuEntries, sizeof(MenuEntries), 0xff);
     count = 0;
@@ -211,7 +211,7 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
         } else if (aimer != target) {
             if (!HasRangedWeapon(aimer))
                 MenuAddEntry(AIM_TARGET, &count);
-            else if (GetAmmunition(aimer, (uint8_t *)&ammo) &&
+            else if (GetAmmunition(aimer, &ammo) &&
                      (!CombatantsNear(aimer, 1, 0) || IsThrowingWeaponReadied(aimer)))
                 MenuAddEntry(AIM_TARGET, &count);
         }
@@ -221,5 +221,5 @@ int8_t AimMenu(struct Player *aimer, struct Player *target, int16_t range, int16
         RedrawCombatPanel = 1;
         ShowCombatantPanel(target);
     }
-    return ChooseMenu((int32_t)AimMenuTitle, AimMenuText, 1, 0);
+    return ChooseMenu(AimMenuTitle, AimMenuText, 1, 0);
 }

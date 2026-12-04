@@ -25,7 +25,7 @@ void CampCastMenu(void)
     MenuSelection = 1;
     if (CanUseMagicHere(MAGIC_CAST)) {
         do {
-            spell = ChooseSpell(0, 1, (uint8_t *)&cursor, (int32_t)&has_spells);
+            spell = ChooseSpell(0, 1, &cursor, &has_spells);
             if (spell != 0) {
                 redraw = 1;
                 ClearTextArea(1, 0x11, 0x26, 0x16);
@@ -33,7 +33,7 @@ void CampCastMenu(void)
             } else if (has_spells) {
                 redraw = 1;
             } else {
-                PlayerMessage(CurrentPlayer, (uint8_t *)MsgNoSpellsMemorized, 10, 1);
+                PlayerMessage(CurrentPlayer, MsgNoSpellsMemorized, 10, 1);
             }
         } while (spell != 0);
     }

@@ -17,6 +17,6 @@ extern __far char FmtGainsStrength[];   /* $26464 "%s%s" */
 void EffectGiantStrength(struct Player *pl, struct Effect *ef, int16_t removing)
 {
     if (!(uint8_t)removing)
-        PlayerMessage(pl, (uint8_t *)FormatText((int32_t)FmtGainsStrength, TextGains,
+        PlayerMessage(pl, FormatText(FmtGainsStrength, TextGains,
                                               EffectNames[EF_GIANT_STRENGTH]), 10, 1);
 }

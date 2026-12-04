@@ -40,12 +40,12 @@ void SpellEnlarge(void)
     default: EnlargeStrength = 22;    break;
     }
     if (!StrengthRaises(target, EnlargeStrength, EnlargeExcStrength, &param) ||
-        FindEffect(target, EF_WITHIN_GLOBE_OF_INVULNERABILITY, (uint8_t *)&found) ||
-        FindEffect(target, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, (uint8_t *)&found)) {
-        PlayerMessage(target, (uint8_t *)MsgEnlargeUnaffected, 10, 1);
+        FindEffect(target, EF_WITHIN_GLOBE_OF_INVULNERABILITY, &found) ||
+        FindEffect(target, EF_IN_MINOR_GLOBE_OF_INVULNERABILITY, &found)) {
+        PlayerMessage(target, MsgEnlargeUnaffected, 10, 1);
         return;
     }
-    PlayerMessage(target, (uint8_t *)MsgIsStronger, 10, 1);
+    PlayerMessage(target, MsgIsStronger, 10, 1);
     AddEffect(target, EF_ENLARGED, SpellDuration(CastingSpell), param, 1);
     RecomputeStat(target, AB_STR);
 }

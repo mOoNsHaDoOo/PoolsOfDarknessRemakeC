@@ -24,17 +24,17 @@ void TradeItem(struct Item *item)
     struct Player *to = LastTradePartner;
 
     RedrawScreen();
-    ChooseCharacter((int32_t)MsgTradeWithWhom, 1, 1, (uint8_t *)&to);
+    ChooseCharacter(MsgTradeWithWhom, 1, 1, &to);
     if (to == NULL)
         return;
     LastTradePartner = to;
     if (CannotCarry(to, 0, item)) {
-        ShowStatus((int32_t)MsgOverloaded);
+        ShowStatus(MsgOverloaded);
         return;
     }
-    GiveItemCopy(to, (Player *)item);
+    GiveItemCopy(to, item);
     if (item->type == ITEM_CONTAINER)
         item->contents = NULL;          /* the scrolls now belong to the copy */
-    DestroyItem(CurrentPlayer, (Player *)item);
+    DestroyItem(CurrentPlayer, item);
     RecalcStats(to);
 }

@@ -113,7 +113,7 @@ void ShowEventPicture(int16_t picture)
             PartyListHidden = 1;
         ScreenRedrawn = 0;
     } else {
-        LoadPicFile((uint8_t *)NamePic, pic, 0, &EventPicture);
+        LoadPicFile(NamePic, pic, 0, &EventPicture);
         DrawPicFrame(3, 3, 1, 0);
         EventPictureShown = 1;
     }
@@ -140,7 +140,7 @@ void EclInputNumber(void)
 
     EclReadOperands(2);
     target = operand_address(2);
-    number = InputNumberField((uint8_t *)EmptyPrompt, 10, 0);
+    number = InputNumberField(EmptyPrompt, 10, 0);
     EclWriteVar(target, number, EclOperandType[2]);
 }
 
@@ -155,10 +155,10 @@ void EclInputString(void)
 
     EclReadOperands(2);
     target = operand_address(2);
-    strcpy(answer, (char *)InputTextLine((int32_t)EmptyPrompt2, 10, 0, 40));
+    strcpy(answer, InputTextLine(EmptyPrompt2, 10, 0, 40));
     if (answer[0] == '\0')
         strcpy(answer, OneSpace);
-    EclWriteStringVar(target, (uint8_t *)answer);
+    EclWriteStringVar(target, answer);
 }
 
 /*
@@ -174,15 +174,15 @@ void EclPrint(void)
     TextAreaClear = 0;
     CombatJustEnded = 1;
     if (EclOperandType[1] < OPERAND_STRING)
-        strcpy(EclStringBuffer, (char *)WordToText(EclEvalOperand(1)));
+        strcpy(EclStringBuffer, WordToText(EclEvalOperand(1)));
     if (EclOpcode == OP_PRINT_CLEAR) {
         PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, colour, 0, 0,
-                     (uint8_t *)EclStringBuffer);
+                     EclStringBuffer);
     } else {
         TextRow = BOX_TOP;
         TextColumn = BOX_LEFT;
         PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, colour, 0, 1,
-                     (uint8_t *)EclStringBuffer);
+                     EclStringBuffer);
     }
     CombatJustEnded = 0;
 }
@@ -202,7 +202,7 @@ void EclReturn(void)
     }
     EclPC = EclReturnStack->return_pc;
     next = EclReturnStack->next;
-    PoolFree((int32_t)EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
+    PoolFree(EclReturnStack, sizeof(struct EclReturn), &EclStackPool);
     EclReturnStack = next;
 }
 
@@ -216,7 +216,7 @@ void EclCompareAnd(void)
     int8_t first, second;
     int16_t a;
 
-    ClearMem((int32_t)EclCompareFlags, 4);
+    ClearMem(EclCompareFlags, 4);
     EclReadOperands(4);
     if (EclOperandType[1] < OPERAND_STRING) {
         a = EclEvalOperand(1);
@@ -285,7 +285,7 @@ void EclLoadFiles(void)
         GameVars->skip_next_step = 0;
     }
     if (walls != 0xff && walls != (uint16_t)CurrentWallSet) {
-        FreePicture((uint8_t *)&BigPicture);
+        FreePicture((struct PictureSlot **)&BigPicture);    /* pod_vars.h: uint8_t * */
         BigPicId = 0;
         LoadWallSet(walls, 0);
     }
@@ -366,9 +366,9 @@ void EclVerticalMenu(void)
     uint8_t var_type = (uint8_t)getreg(REG_D3);
     uint8_t i, count;
     int16_t target;
-    struct Item *line, *first;      /* menu lines are allocated as items */
+    TextLine *line, *first;
     uint8_t first_shown;
-    uint16_t choice;
+    int16_t choice;
     char text[81];
 
     MenuSelection = 1;
@@ -381,24 +381,24 @@ void EclVerticalMenu(void)
     count = (uint8_t)EclEvalOperand(3);
     EclPC--;                        /* read again with the choices */
     EclReadOperands(count);
-    MenuAlloc(count, (uint8_t *)&line);
+    MenuAlloc(count, &line);
     first = line;
     TextColumn = BOX_LEFT;
     TextRow = BOX_TOP;
-    PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 10, 0, 1, (uint8_t *)text);
+    PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 10, 0, 1, text);
     for (; line != NULL; line = line->next) {
         var_type = EclOperandType[1];
-        strcpy(line->name, EclStrings[i]);
-        line->name[41] = '\0';
+        strcpy(line->text, EclStrings[i]);
+        line->header = '\0';        /* byte $29: ends a 41-character text */
         i++;
     }
     line = first;
     choice = 0;
-    EclListMenu((int32_t)EmptyMenuTitle, (int32_t)EmptyMenuTitle2, BOX_LEFT, TextRow + 1,
-                BOX_RIGHT, BOX_BOTTOM, line, 0, (int32_t)&first_shown, (int32_t)&choice,
-                (int32_t)&first);
+    EclListMenu(EmptyMenuTitle, EmptyMenuTitle2, BOX_LEFT, TextRow + 1,
+                BOX_RIGHT, BOX_BOTTOM, line, 0, &first_shown, &choice,
+                &first);
     EclWriteVar(target, choice, var_type);
-    MenuFree((uint8_t *)&line);
+    MenuFree(&line);
     ClearTextArea(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM);
 }
 
@@ -415,7 +415,7 @@ void EclHorizontalMenu(int16_t show_prompt)
     char choices[81];
 
     if ((uint8_t)show_prompt)
-        PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 10, 0, 0, (uint8_t *)MsgWhatDoYouDo);
+        PrintTextBox(BOX_LEFT, BOX_TOP, BOX_RIGHT, BOX_BOTTOM, 10, 0, 0, MsgWhatDoYouDo);
     MenuSelection = 1;
     strcpy(choices, EmptyChoices);
     EclReadOperands(2);
@@ -425,9 +425,9 @@ void EclHorizontalMenu(int16_t show_prompt)
     EclPC--;                        /* read again with the choices */
     EclReadOperands(count);
     for (i = 1; i <= count - 1; i++)
-        strcpy(choices, (char *)FormatText((int32_t)FmtChoiceNext, choices, EclStrings[i]));
-    strcpy(choices, (char *)FormatText((int32_t)FmtChoiceLast, choices, EclStrings[count]));
-    choice = EclHorizontalChoice((uint8_t *)EmptyChoiceTitle, (uint8_t *)choices, 0, (int8_t)YesNoKeys);
+        strcpy(choices, FormatText(FmtChoiceNext, choices, EclStrings[i]));
+    strcpy(choices, FormatText(FmtChoiceLast, choices, EclStrings[count]));
+    choice = EclHorizontalChoice(EmptyChoiceTitle, choices, 0, (int8_t)YesNoKeys);
     EclWriteVar(target, choice, var_type);
     ClearStatusLine();
 }
