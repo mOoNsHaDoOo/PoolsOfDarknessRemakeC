@@ -71,13 +71,12 @@ int8_t StrengthEffectValue(int16_t strength, int16_t exceptional)
 
 /*
  * DecodeStrengthValue   [$231e6]
- * Strength and exceptional strength from the parameter of an effect
- * (an Effect*).
+ * Strength and exceptional strength from the parameter of an effect.
  */
-void DecodeStrengthValue(uint8_t *effect, uint8_t *strength, uint8_t *exceptional)
+void DecodeStrengthValue(struct Effect *effect, uint8_t *strength, uint8_t *exceptional)
 {
     *exceptional = 0;
-    *strength = ((struct Effect *)effect)->param & 0x7f;
+    *strength = effect->param & 0x7f;
     if (*strength <= 101) {
         *exceptional = *strength - 1;
         *strength = STR_18;
@@ -106,16 +105,13 @@ int8_t StrengthRaises(Player *pl, int16_t strength, int16_t exceptional, uint8_t
 /*
  * KeepBestStrength   [$23270]
  * The candidate strength replaces the best one when it is higher (or the
- * same 18 with more exceptional strength).  (cand_exc and best: uint8_t*.)
+ * same 18 with more exceptional strength).
  */
-void KeepBestStrength(uint8_t *best_exc, int32_t cand_exc, int32_t best, uint8_t *cand)
+void KeepBestStrength(uint8_t *best_exc, uint8_t *cand_exc, uint8_t *best, uint8_t *cand)
 {
-    uint8_t *candidate_exc = (uint8_t *)cand_exc;
-    uint8_t *best_str = (uint8_t *)best;
-
-    if (*cand > *best_str || (*cand == STR_18 && *candidate_exc > *best_exc)) {
-        *best_str = *cand;
-        *best_exc = *candidate_exc;
+    if (*cand > *best || (*cand == STR_18 && *cand_exc > *best_exc)) {
+        *best = *cand;
+        *best_exc = *cand_exc;
     }
 }
 

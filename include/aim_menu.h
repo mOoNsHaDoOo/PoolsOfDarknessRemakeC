@@ -5,7 +5,7 @@
 #define POD_AIM_MENU_H
 
 int8_t IsBackstab(struct Player *attacker, struct Player *defender);
-void ShowMissileAttack(struct Player *attacker, struct Player *defender, uint8_t *missile);
+void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct Item *missile);
 void ComputeEnemyStrength(void);
 int8_t SideMaxMovement(struct Player *pl);
 int8_t ConfirmAttack(struct Player *attacker, struct Player *target);

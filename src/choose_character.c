@@ -40,7 +40,7 @@ void CenterViewOnCursor(void)
  * Esc or the "none" entry leave NULL in *chosen.  mode is kept in
  * PlayerChoiceMode while the menu runs.
  */
-void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Player **chosen)
+void ChooseCharacter(char *prompt, int16_t allow_none, int16_t mode, struct Player **chosen)
 {
     char title[41];
     uint8_t saved_flag, saved_text_flag;
@@ -69,7 +69,7 @@ void ChooseCharacter(int32_t prompt, int16_t allow_none, int16_t mode, struct Pl
             MenuInitEntries(0);
         strcpy(title, (char *)FormatText((int32_t)FmtChoicePrompt, prompt, MsgChoicePromptEnd));
         choice = ChooseCharMenuChoice((int32_t)title, (int32_t)ChoiceMenuText, 1, in_camp);
-        pick = (struct Player *)GetChosenPlayer();
+        pick = GetChosenPlayer();
         if (SpecialChoiceFlag) {
             switch (choice) {
             case KEY_RETURN:

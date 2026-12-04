@@ -29,11 +29,6 @@ extern uint8_t ItemSpellCount;             /* $77D77 entries of SpellMenuItems *
 
 extern __far char MsgCastOnWhom[];       /* $4612E */
 
-/* AttackRoll(attacker, defender, armour class): the generated prototype
- * splits the defender pointer into two words */
-#define ATTACK_ROLL(att, def, ac) \
-    AttackRoll((att), (int16_t)((uint32_t)(def) >> 16), (int16_t)(uint32_t)(def), (ac))
-
 /* kinds of list for BuildSpellList */
 enum { LIST_MEMORIZED, LIST_KNOWN, LIST_ITEM, LIST_SCROLLS, LIST_LEARNABLE,
        LIST_SELECTED, LIST_SCROLLS_SELECTED, LIST_CONTAINER };
@@ -290,7 +285,7 @@ int16_t SpellDuration(int16_t spell)
  * targets too (sic), and counts as a saving throw.
  */
 void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t damage, int16_t damage_type,
-                         int32_t text)
+                         char *text)
 {
     struct SpellInfo *si = &SpellTable[(uint8_t)spell];
     uint8_t dmg = (uint8_t)damage;
@@ -312,8 +307,8 @@ void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t da
             saved = SavingThrow(SpellTargets[i], (int8_t)si->save_type, 0);
         if (SpellTable[CastingSpell].range_base == RANGE_TOUCH) {
             RecalcStats(SpellTargets[i]);
-            TriggerEvent(11, (uint8_t *)&SpellTargets[i]);
-            if (!ATTACK_ROLL(CurrentPlayer, SpellTargets[i], SpellTargets[i]->armor_class)) {
+            TriggerEvent(11, &SpellTargets[i]);
+            if (!AttackRoll(CurrentPlayer, SpellTargets[i], SpellTargets[i]->armor_class)) {
                 dmg = 0;
                 saved = 1;
             }
@@ -323,7 +318,7 @@ void ApplySpellToTargets(int16_t spell, int16_t level, int16_t param, int16_t da
         if (si->effect != 0) {
             duration = SpellDuration((uint8_t)spell);
             ApplySpellEffect(SpellTargets[i], si->effect, duration, lvl, (int8_t)param,
-                             (int8_t)si->save_kind, saved, (uint8_t *)text);
+                             (int8_t)si->save_kind, saved, text);
         }
     }
     DamageType = 0;

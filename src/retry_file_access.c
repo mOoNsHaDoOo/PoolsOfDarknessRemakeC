@@ -23,13 +23,13 @@ extern __far char TryAgainMenuText[];    /* $35260 */
  * RetryFileAccess   [$351ea]
  * The result of TryLoadFile, or 1 when the player gives up.
  */
-int8_t RetryFileAccess(uint8_t *file_name, uint8_t *handler)
+int8_t RetryFileAccess(char *file_name, uint8_t *handler)
 {
     int8_t ok;
 
     MenuInitEntries(1);
     for (;;) {
-        ok = TryLoadFile(DISK_SAVE, (int32_t)file_name, ACCESS_WRITE, handler);
+        ok = TryLoadFile(DISK_SAVE, file_name, ACCESS_WRITE, handler);
         if (ok)
             return ok;
         if (ChooseMenu((int32_t)MsgSaveError, (uint8_t *)TryAgainMenuText, 0,

@@ -60,7 +60,7 @@ static void play(void)
  * demo (or when it is interrupted) the title menu comes back; it answers
  * by itself after a while (play the demo).
  */
-void GameMain(int16_t argc, uint8_t *argv)
+void GameMain(int16_t argc, char **argv)
 {
     int8_t choice;
 

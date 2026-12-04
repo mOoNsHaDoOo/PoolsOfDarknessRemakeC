@@ -38,28 +38,28 @@ struct AreaArgs {
 void EmptyFunction(void);
 int16_t SignOf(int16_t n);
 void SortAreaResults(void);
-void LineInit(uint8_t *line_ptr);
-int8_t LineStep(uint8_t *line_ptr);
-int8_t LineOfSight(int16_t from_x, int16_t from_y, uint8_t *to_x, int32_t to_y, uint8_t *distance);
+void LineInit(struct Line *ln);
+int8_t LineStep(struct Line *ln);
+int8_t LineOfSight(int16_t from_x, int16_t from_y, int8_t *to_x, int8_t *to_y, uint16_t *distance);
 int8_t InFrontArc(int16_t from_x, int16_t from_y, int16_t to_x, int16_t to_y, int16_t facing);
 void FindInArea(int16_t x, int16_t y, int16_t range, int16_t facing, int16_t shape);
 int32_t MenuAddEntry(int16_t entry, uint8_t *count);
 void MenuInitEntries(int16_t last);
-int32_t ButtonClassProc(uint8_t *gadget_ptr, int16_t message, int16_t mouse_x, int16_t mouse_y);
+int32_t ButtonClassProc(Gadget *g, int16_t message, int16_t mouse_x, int16_t mouse_y);
 extern __far char FmtButtonKey[];      /* $3815C: data ("%c"), listed as a function */
 void InstallButtonClass(void);
 int8_t PartyListReclicked(void);
 void SetPartyListReclicked(int16_t reclicked);
 void SetChosenPlayer(Player *pl);
-int32_t GetChosenPlayer(void);
+Player *GetChosenPlayer(void);
 void SetTreasurePartyPick(int16_t picked);
 int8_t TreasurePartyPicked(void);
-int32_t MenuEntryAt(int16_t index, uint8_t *list);
-int16_t MenuLength(uint8_t *list);
+struct TextLine *MenuEntryAt(int16_t index, struct TextLine *list);
+int16_t MenuLength(struct TextLine *list);
 void ClearStatusLine(void);
 void ClearMenuLine(void);
 void RedrawFrameResetMenu(void);
-int8_t AskYesNo(uint8_t *question);
+int8_t AskYesNo(char *question);
 void ShowPressReturn(void);
 
 #endif

@@ -59,10 +59,9 @@ int8_t EclAttackHits(Player *target, int16_t bonus)
  * A combatant attacks: he stops being invisible, then hits when d20 +
  * his THAC0 (encoded) + bonus reaches needed.  The bonus of the party
  * depends on the difficulty level, the monsters' is set by the scripts.
- * The target pointer is passed as two words (target_hi, target_lo), as
- * the generated callers do; the effects see it through its address.
+ * The effects see the target through its address.
  */
-int8_t AttackRoll(Player *attacker, int16_t target_hi, int16_t target_lo, int16_t needed)
+int8_t AttackRoll(Player *attacker, Player *target, int16_t needed)
 {
     int8_t hit = 0;
     int8_t result = 0;
@@ -75,8 +74,8 @@ int8_t AttackRoll(Player *attacker, int16_t target_hi, int16_t target_lo, int16_
     CriticalHit = HitRollValue > CRITICAL_ABOVE;
     if (HitRollValue == 20)
         HitRollValue = ROLL_NATURAL_20;
-    TriggerEvent(EV_TO_HIT, (uint8_t *)&attacker);
-    TriggerEvent(EV_ATTACKED, (uint8_t *)&target_hi);   /* the Player* of the target */
+    TriggerEvent(EV_TO_HIT, &attacker);
+    TriggerEvent(EV_ATTACKED, &target);
 
     if (attacker->combat_side == 0) {
         bonus = GameVars->party_hit_bonus;
@@ -185,7 +184,7 @@ void AddEffect(Player *pl, int16_t type, int16_t duration, int16_t param, int16_
  * figure goes, he gets the new status (and 0 hit points unless running);
  * if his turn was under way, his effects of the moment end.
  */
-void LeaveCombat(Player *pl, int16_t status, int32_t message)
+void LeaveCombat(Player *pl, int16_t status, char *message)
 {
     uint8_t index;
 
@@ -193,7 +192,7 @@ void LeaveCombat(Player *pl, int16_t status, int32_t message)
         return;
     index = (uint8_t)CombatantIndex(pl);
     SetCombatantFrame(pl, 3, 0);
-    PlayerMessage(pl, (uint8_t *)message, 10, 1);
+    PlayerMessage(pl, message, 10, 1);
     pl->active = 0;
     pl->status = (uint8_t)status;
     if (pl->status != STATUS_RUNNING)

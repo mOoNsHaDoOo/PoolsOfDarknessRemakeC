@@ -49,7 +49,7 @@ void SpellFireball(void)
  * target that has 'effect' (the opposite spell) it is only cancelled.
  * The others get the spell, and the event of a new effect.
  */
-void CounterEffectOnSide(int16_t effect, int16_t side, int32_t message)
+void CounterEffectOnSide(int16_t effect, int16_t side, char *message)
 {
     uint8_t left;
     uint8_t i;
@@ -68,7 +68,7 @@ void CounterEffectOnSide(int16_t effect, int16_t side, int32_t message)
     ApplySpellToTargets(CastingSpell, 0, 0, 0, 0, message);
     for (i = 1; i <= SpellTargetCount; i++) {
         if (SpellTargets[i] != NULL)
-            TriggerEvent(EVENT_SPELL_EFFECT, (uint8_t *)&SpellTargets[i]);
+            TriggerEvent(EVENT_SPELL_EFFECT, &SpellTargets[i]);
     }
 }
 

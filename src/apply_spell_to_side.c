@@ -27,7 +27,7 @@ void SpellNoEffect(void)
  * bless does not reach a member with enemies close to him.  Then the
  * spell is applied to the targets left, with the given message.
  */
-void ApplySpellToSide(int16_t side, int32_t message)
+void ApplySpellToSide(int16_t side, char *message)
 {
     uint8_t i;
     Player *target;

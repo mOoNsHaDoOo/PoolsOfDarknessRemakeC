@@ -36,26 +36,26 @@ int32_t ReadFileToEnd(int16_t file)
  * path = drive (1: DF0:, 2: DF1:, 0: none) + volume of the disk + name;
  * disk 0: the name as it is.
  */
-void BuildDiskPath(uint8_t *path, int16_t disk, int16_t drive, uint8_t *name)
+void BuildDiskPath(char *path, int16_t disk, int16_t drive, char *name)
 {
     int8_t d = (int8_t)disk;
 
     if (d == 0) {
-        strcpy((char *)path, (char *)name);
+        strcpy(path, name);
         return;
     }
     path[0] = 0;
     if (drive != 0) {
-        strcpy((char *)path, TextDriveDF0);
-        path[2] = (int8_t)path[2] + drive - 1;
+        strcpy(path, TextDriveDF0);
+        path[2] = path[2] + drive - 1;
     }
     if (UseDiskVolumes) {
         if (d == DISK_SAVE) {
             StrCat((int32_t)path, (int32_t)TextSaveVolume);
         } else if (d > ' ') {
             StrCat((int32_t)path, (int32_t)TextDiskVolume);
-            path[(int16_t)strlen((char *)path) - 1] = d;
+            path[(int16_t)strlen(path) - 1] = d;
         }
     }
-    AppendPathPart(path, (int32_t)name);
+    AppendPathPart(path, name);
 }

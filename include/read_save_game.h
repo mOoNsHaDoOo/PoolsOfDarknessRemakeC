@@ -4,6 +4,6 @@
 #define POD_READ_SAVE_GAME_H
 
 int16_t ReadSaveGame(int16_t file);
-void LoadSavedGame(int32_t file_name);
+void LoadSavedGame(char *file_name);
 
 #endif

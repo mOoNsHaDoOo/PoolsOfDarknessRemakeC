@@ -3,6 +3,6 @@
 #ifndef POD_GAME_MAIN_H
 #define POD_GAME_MAIN_H
 
-void GameMain(int16_t argc, uint8_t *argv);
+void GameMain(int16_t argc, char **argv);
 
 #endif

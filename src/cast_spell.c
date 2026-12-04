@@ -375,7 +375,7 @@ void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spr
  * $17 and $31, a creature without flag $40 against $6C.  The parameter
  * of spell $51 adds $80 for a caster of side 1.
  */
-void AffectSpellTargets(int16_t save_modifier, int32_t text)
+void AffectSpellTargets(int16_t save_modifier, char *text)
 {
     struct Player *target;
     struct SpellInfo *si;
@@ -420,8 +420,7 @@ void AffectSpellTargets(int16_t save_modifier, int32_t text)
         }
         si = &SpellTable[CastingSpell];
         duration = SpellDuration(CastingSpell);
-        ApplySpellEffect(target, si->effect, duration, param, side_flag, kind, saved,
-                         (uint8_t *)text);
+        ApplySpellEffect(target, si->effect, duration, param, side_flag, kind, saved, text);
     }
 }
 
@@ -439,7 +438,7 @@ void CastSpellStub(void)
  * tileset number when given).  BackdropHookNop gets 32, 32 and a pointer
  * in the original, unused.
  */
-void LoadCombatTileset(uint8_t *file, int16_t block, int16_t tileset)
+void LoadCombatTileset(char *file, int16_t block, int16_t tileset)
 {
     SetPictureGroup(0x32);
     if ((uint8_t)tileset)
@@ -476,7 +475,7 @@ void FreeCombatIcon(int16_t slot)
  * files hold the icons of the characters (block, 3 frames); others are
  * sprite files.
  */
-void LoadCombatSprites(uint8_t *name, int16_t block, int16_t slot)
+void LoadCombatSprites(char *name, int16_t block, int16_t slot)
 {
     char file[0x4f];
     uint8_t *pic;
@@ -486,24 +485,24 @@ void LoadCombatSprites(uint8_t *name, int16_t block, int16_t slot)
 
     if (name[0] == 'C' && (name[1] == 'H' || name[1] == 'B')) {
         IconIsLarge[n % ICON_SLOTS] = (name[1] == 'H');
-        if (UpcaseChar((int8_t)name[strlen((char *)name) - 1]) == 'T')
+        if (UpcaseChar((int8_t)name[strlen(name) - 1]) == 'T')
             blk += 0x40;
-        name = (uint8_t *)SubString((int32_t)name, 1, (int16_t)(strlen((char *)name) - 1));
+        name = (char *)SubString((int32_t)name, 1, (int16_t)(strlen(name) - 1));
     } else {
         IconIsLarge[n] = 0;
     }
     pic = NULL;
-    if (StringsEqualNoCase(name, (uint8_t *)NameCpic))
+    if (StringsEqualNoCase(name, NameCpic))
         group = 0x32;
-    else if (StringsEqualNoCase(name, (uint8_t *)NameComspr))
+    else if (StringsEqualNoCase(name, NameComspr))
         group = 0x31;
     else
         group = 0x33;
     SetPictureGroup(group);
-    strcpy(file, (char *)name);
+    strcpy(file, name);
     StrCat((int32_t)file, (int32_t)NameSuffix1);
-    if (StringsEqualNoCase(name, (uint8_t *)NameCpic2)) {
-        LoadPicture((uint8_t *)file, blk, 3, (name[0] == 'C' && name[1] == 'H') ? 0 : 15,
+    if (StringsEqualNoCase(name, NameCpic2)) {
+        LoadPicture(file, blk, 3, (name[0] == 'C' && name[1] == 'H') ? 0 : 15,
                     (uint8_t *)&pic);
         CopyGlibEntry(pic, 0, 0, CombatIconPic, n);
         CopyGlibEntry(pic, (name[0] == 'C' && name[1] == 'H') ? 0 : 1, 0, CombatIconPic,
@@ -517,7 +516,7 @@ void LoadCombatSprites(uint8_t *name, int16_t block, int16_t slot)
             CopyGlibEntry(pic, blk + 0x80, 1, CombatIconPic, n + ICON_SLOTS);
     }
     FreePicture((uint8_t *)&pic);
-    if (StringsEqualNoCase(name, (uint8_t *)NameCpic3))
+    if (StringsEqualNoCase(name, NameCpic3))
         BackdropHookNop();          /* the original passes $90, $70, &DAT_779E8 */
     FlushKeys();
 }

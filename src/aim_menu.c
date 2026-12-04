@@ -59,7 +59,7 @@ int8_t IsBackstab(struct Player *attacker, struct Player *defender)
  * defender; its picture, number of frames, speed and sound depend on the
  * item type.
  */
-void ShowMissileAttack(struct Player *attacker, struct Player *defender, uint8_t *missile)
+void ShowMissileAttack(struct Player *attacker, struct Player *defender, struct Item *missile)
 {
     uint8_t dir, frames, delay;
     int8_t ax, ay, dx, dy;
@@ -67,7 +67,7 @@ void ShowMissileAttack(struct Player *attacker, struct Player *defender, uint8_t
     dir = DirectionToward(attacker, defender);
     frames = 1;
     delay = 10;
-    switch (((struct Item *)missile)->type) {
+    switch (missile->type) {
     case 0x02: case 0x03: case 0x06:
         LoadMissileFrames(0x12);
         frames = 4;

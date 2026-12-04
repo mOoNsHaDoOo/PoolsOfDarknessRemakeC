@@ -63,17 +63,17 @@ int16_t ReadSaveGame(int16_t file)
  * (the combat pictures of the NPCs), the big picture of the area or its
  * map and wall sets, and the screen frame when the area style changed.
  */
-void LoadSavedGame(int32_t file_name)
+void LoadSavedGame(char *file_name)
 {
     PrevAreaStyle = GameVars->area_style;
     VaultSlot = SaveSlotLetter;
-    LoadFromDisk(FILE_SAVE_GAME, (uint8_t *)file_name, 0, (uint8_t *)ReadSaveGame);
+    LoadFromDisk(FILE_SAVE_GAME, file_name, 0, (uint8_t *)ReadSaveGame);
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)
             LoadCharacterIcon(1);
         else
-            LoadCombatSprites((uint8_t *)CombatPicPrefix2, CurrentPlayer->id, CurrentPlayer->icon_slot);
+            LoadCombatSprites(CombatPicPrefix2, CurrentPlayer->id, CurrentPlayer->icon_slot);
     }
     CurrentPlayer = PartyList;
 

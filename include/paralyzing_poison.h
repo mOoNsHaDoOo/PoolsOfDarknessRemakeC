@@ -4,7 +4,7 @@
 #ifndef POD_PARALYZING_POISON_H
 #define POD_PARALYZING_POISON_H
 
-void CheckDamageTypeImmunity(uint8_t *target);
+void CheckDamageTypeImmunity(struct Player *pl);
 void ParalyzingPoison(Player *attacker, int16_t unused, int16_t bonus);
 
 #endif

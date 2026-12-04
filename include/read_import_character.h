@@ -4,8 +4,8 @@
 #ifndef POD_READ_IMPORT_CHARACTER_H
 #define POD_READ_IMPORT_CHARACTER_H
 
-void LoadPcCharacter(int32_t file_name, struct Player *pl);
-void LoadImportCharacter(int32_t file_name, struct Player *pl);
+void LoadPcCharacter(char *file_name, struct Player *pl);
+void LoadImportCharacter(char *file_name, struct Player *pl);
 int8_t ReadImportCharacter(int16_t file);
 
 #endif

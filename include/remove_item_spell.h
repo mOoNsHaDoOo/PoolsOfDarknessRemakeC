@@ -6,6 +6,6 @@
 
 int8_t ItemHoldsSpells(struct Item *it);
 void RemoveItemSpell(struct Player *owner, struct Item *item, int16_t spell);
-void CastSpellMessage(struct Player *caster, int32_t text, int16_t spell);
+void CastSpellMessage(struct Player *caster, char *text, int16_t spell);
 
 #endif

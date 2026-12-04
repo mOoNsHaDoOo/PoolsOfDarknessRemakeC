@@ -21,7 +21,7 @@ int32_t PartyIndex(Player *pl);
 int16_t EclReadCharVar(int16_t var, int16_t size);
 void EclWriteVar(int16_t var, int16_t value, int16_t size);
 int16_t EclReadVar(int16_t var, int16_t size);
-void EclWriteStringVar(int16_t var, uint8_t *text);
+void EclWriteStringVar(int16_t var, char *text);
 void EclReadStringOperand(int16_t length, int16_t string_no);
 void EclReadStringVar(int16_t string_no, int16_t var);
 

@@ -19,14 +19,14 @@ struct CloudCheckFrame {
     uint8_t x, y;                   /* -$02, -$01 */
 };
 
-void MakeRandomScroll(uint8_t *item);
+void MakeRandomScroll(struct ItemRecord *item);
 void EclWriteCharVar(int16_t var, int16_t value);
-void KnockOut(Player *pl, int16_t status, int32_t message);
-void RemoveEffect(Player *pl, int16_t type, Player *effect);
-void CheckMagicResistance(uint8_t *target);
-void EffectEventCheck(uint8_t *target, int16_t type);
-void CallEffectHandler(int16_t type, Player *pl, Player *effect, int16_t removing);
-void TriggerEvent(int16_t event, uint8_t *target);
+void KnockOut(Player *pl, int16_t status, char *message);
+void RemoveEffect(Player *pl, int16_t type, struct Effect *effect);
+void CheckMagicResistance(Player *pl);
+void EffectEventCheck(Player **target, int16_t type);
+void CallEffectHandler(int16_t type, Player *pl, struct Effect *effect, int16_t removing);
+void TriggerEvent(int16_t event, Player **target);
 void CheckCombatantInCloud(Player *pl, int16_t save_allowed, int16_t no_stinking);
 
 #endif

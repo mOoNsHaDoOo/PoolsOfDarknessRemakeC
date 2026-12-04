@@ -4,6 +4,6 @@
 #ifndef POD_LOAD_FROM_DISK_H
 #define POD_LOAD_FROM_DISK_H
 
-void LoadFromDisk(int16_t disk, uint8_t *name, int16_t mode, uint8_t *callback);
+void LoadFromDisk(int16_t disk, char *name, int16_t mode, uint8_t *callback);
 
 #endif

@@ -36,12 +36,12 @@ static void put_char(uint8_t colour, uint8_t background, char ch)
  * the rows (lower window from row 23).
  */
 void PrintTextBox(int16_t left, int16_t top, int16_t right, int16_t bottom, int16_t colour, int16_t background,
-                  int16_t clear, uint8_t *text)
+                  int16_t clear, char *text)
 {
     uint8_t x0 = (uint8_t)left, y0 = (uint8_t)top, x1 = (uint8_t)right, y1 = (uint8_t)bottom;
     uint8_t fg = (uint8_t)colour;
     uint8_t bg = (uint8_t)background;
-    char *s = (char *)text;
+    char *s = text;
     int16_t start, end, last;
 
     UpdateScreen();

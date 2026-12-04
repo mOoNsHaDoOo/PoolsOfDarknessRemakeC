@@ -3,7 +3,7 @@
 #ifndef POD_LOAD_SONG_LIBRARY_H
 #define POD_LOAD_SONG_LIBRARY_H
 
-void LoadSongLibrary(int16_t disk, int32_t name);     /* name: char * */
+void LoadSongLibrary(int16_t disk, char *name);
 void AllocMusicBuffer(int16_t size);
 
 #endif

@@ -15,10 +15,10 @@ void ClampToCombatMap(int8_t *x, int8_t *y);
 void TraceLineCells(uint8_t *found, uint8_t *floor, uint8_t *occupant, struct MapLine *line,
                     uint8_t *done);
 void FindConeTargets(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t spread, int16_t length);
-void AffectSpellTargets(int16_t save_modifier, int32_t text);
+void AffectSpellTargets(int16_t save_modifier, char *text);
 void CastSpellStub(void);
-void LoadCombatTileset(uint8_t *file, int16_t block, int16_t tileset);
+void LoadCombatTileset(char *file, int16_t block, int16_t tileset);
 void FreeCombatIcon(int16_t slot);
-void LoadCombatSprites(uint8_t *name, int16_t block, int16_t slot);
+void LoadCombatSprites(char *name, int16_t block, int16_t slot);
 
 #endif

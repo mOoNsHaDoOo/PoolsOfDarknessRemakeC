@@ -17,13 +17,13 @@ extern __far char MsgNoMemoryMLoadNl[]; /* $4F22A */
  * Loads the song library 'name' (extension .slb) from a disk of the game
  * and starts the music player on the timer.
  */
-void LoadSongLibrary(int16_t disk, int32_t name)
+void LoadSongLibrary(int16_t disk, char *name)
 {
     char path[79];
 
-    strcpy(path, (char *)name);
+    strcpy(path, name);
     SetFileExtension((uint8_t *)path, (int32_t)SongLibraryExt, 1);
-    LoadFromDisk((int8_t)disk, (uint8_t *)path, 0, (uint8_t *)ReadMusicFile);
+    LoadFromDisk((int8_t)disk, path, 0, (uint8_t *)ReadMusicFile);
     MusicTickHook = MusicTick;
 }
 

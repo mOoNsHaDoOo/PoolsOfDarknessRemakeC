@@ -25,9 +25,8 @@ extern __far char MsgParalyzedByPoison[];  /* $23F9A */
  * Poison (and damage type $40) does nothing to creatures immune to it:
  * the damage and the incoming effect are cancelled.
  */
-void CheckDamageTypeImmunity(uint8_t *target)
+void CheckDamageTypeImmunity(struct Player *pl)
 {
-    struct Player *pl = (struct Player *)target;
     int8_t immune = 0;
 
     if ((DamageType & DAMAGE_POISON) && (pl->creature_flags2 & CREATURE2_NO_POISON))

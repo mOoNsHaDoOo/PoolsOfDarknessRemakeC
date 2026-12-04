@@ -25,17 +25,14 @@ extern __far char PicFileName[];        /* $20710 base name of the picture files
  * LoadMonster   [$2051a]
  * Allocates a Player record for monster number id and reads it from the
  * monster file; *items and *effects receive its lists.
- * (The three outputs are pointers to Player*, Item*, Effect* variables.)
  */
-void LoadMonster(int16_t id, uint8_t *monster, uint8_t *items, uint8_t *effects)
+void LoadMonster(int16_t id, Player **pl, Item **items, Effect **effects)
 {
-    Player **pl = (Player **)monster;
-
     *pl = NULL;
-    PoolAlloc(monster, PLAYER_SIZE, &PlayerPool);
+    PoolAlloc(pl, PLAYER_SIZE, &PlayerPool);
     ReadMonsterRecord((uint8_t)id, 0, *pl);
-    *(Item **)items = (*pl)->items;
-    *(Effect **)effects = (*pl)->effects;
+    *items = (*pl)->items;
+    *effects = (*pl)->effects;
 }
 
 /*

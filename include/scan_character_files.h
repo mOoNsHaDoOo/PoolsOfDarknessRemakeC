@@ -6,6 +6,6 @@
 
 int32_t ReadCharFileName(int16_t file);
 int16_t ReadCharFileNameAt0(int16_t file);
-void ScanCharacterFiles(int32_t pattern, struct TextLine **names, struct TextLine **files);
+void ScanCharacterFiles(char *pattern, struct TextLine **names, struct TextLine **files);
 
 #endif

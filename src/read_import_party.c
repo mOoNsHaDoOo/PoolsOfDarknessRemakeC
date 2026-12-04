@@ -72,21 +72,21 @@ int16_t ReadImportParty(int16_t file)
  * Imports the party saved in file_name (in the import directory) and
  * loads the icons of the members.
  */
-void LoadImportParty(int32_t file_name)
+void LoadImportParty(char *file_name)
 {
     char path[79];
 
     PrevAreaStyle = GameVars->area_style;
     VaultSlot = VAULT_IMPORT;
     strcpy(path, ImportPath);
-    AppendPathPart((uint8_t *)path, file_name);
+    AppendPathPart(path, file_name);
     LoadFromDisk(0, (uint8_t *)path, 0, (uint8_t *)ReadImportParty);
 
     for (; CurrentPlayer != NULL; CurrentPlayer = CurrentPlayer->next) {
         if (CurrentPlayer->control < CONTROL_NPC)
             LoadCharacterIcon(1);
         else
-            LoadCombatSprites((uint8_t *)CombatPicPrefix3, CurrentPlayer->id, CurrentPlayer->icon_slot);
+            LoadCombatSprites(CombatPicPrefix3, CurrentPlayer->id, CurrentPlayer->icon_slot);
     }
     CurrentPlayer = PartyList;
 }

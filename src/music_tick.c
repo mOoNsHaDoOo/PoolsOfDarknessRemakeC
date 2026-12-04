@@ -149,7 +149,7 @@ void MusicTick(int32_t now)
  *    with disk 0, "'file' not found";
  *  DISK_ERROR: read error (disk 0) or write error.
  */
-void AskForDisk(int16_t kind, int16_t disk, int32_t file)
+void AskForDisk(int16_t kind, int16_t disk, char *file)
 {
     char text[99];
     char *what;

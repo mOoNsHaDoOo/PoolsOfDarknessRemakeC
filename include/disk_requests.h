@@ -20,10 +20,10 @@ struct DiskInfoData {
 void DisplayHookNop(void);
 void IconHookNop(void);
 void SwitchDisplayMode(int16_t mode);
-void ShowDiskRequest(int16_t show, int16_t disk, int32_t format);
-void InsertDiskMessage(int16_t unused, int16_t disk, int32_t format);
+void ShowDiskRequest(int16_t show, int16_t disk, char *format);
+void InsertDiskMessage(int16_t unused, int16_t disk, char *format);
 void PrintTitleCredits(void);
-int32_t StoreSaveDiskPath(int16_t unused, int32_t path);
+int32_t StoreSaveDiskPath(int16_t unused, char *path);
 void CheckSaveDisk(void);
 
 #endif
